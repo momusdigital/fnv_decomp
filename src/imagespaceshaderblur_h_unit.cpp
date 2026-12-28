@@ -2,59 +2,61 @@
 
 #include "imagespaceshaderblur.h"
 
-extern int DAT_010b1640;
-extern int DAT_010b1620;
-void __cdecl FUN_00c03a20();
+extern int kBlurShaderPrimaryVtable;
+extern int kBlurShaderSecondaryVtable;
+void __cdecl SpawnedSecondary();
 void __cdecl _delete(void* p, int size);
 
-struct FUN_00b8e420_shell
+struct DeleteBlurShaderVariant0_Class
 {
     int m_vft;
     int m_06c;
-    FUN_00b8e420_shell* FUN_00b8e420(int);
+    DeleteBlurShaderVariant0_Class* DeleteBlurShaderVariant0(int);
 };
 
-// Sets two vtable pointers, calls FUN_00c03a20, and if f has bit 1 set, deletes this with size 0xd0.
+// Sets two vtable pointers, calls SpawnedSecondary, and if f has bit 1 set, deletes this with size 0xd0.
 // @fnv 0x00b8e420
+// src: GUESS 0x00b8e420 (confidence: medium)
 // pdb: ImageSpaceShaderBrightPassBlur3::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-FUN_00b8e420_shell* FUN_00b8e420_shell::FUN_00b8e420(int aiFlags)
+DeleteBlurShaderVariant0_Class* DeleteBlurShaderVariant0_Class::DeleteBlurShaderVariant0(int aiFlags)
 {
-    m_vft = (int)&DAT_010b1640;
-    *(int*)((char*)this + 0x6c) = (int)&DAT_010b1620;
-    FUN_00c03a20();
+    m_vft = (int)&kBlurShaderPrimaryVtable;
+    *(int*)((char*)this + 0x6c) = (int)&kBlurShaderSecondaryVtable;
+    SpawnedSecondary();
     if (aiFlags & 1)
         _delete(this, 0xd0);
     return this;
 }
 
-extern int DAT_010b17f8;
-extern int DAT_010b17d8;
-extern void __cdecl FUN_00aa1460(void* object, unsigned int size);
+extern int ImageSpaceShaderVariant4_vtable_010b17f8;
+extern int ImageSpaceShaderVariant4_vtable;
+extern void __cdecl _delete_00aa1460(void* object, unsigned int size);
 
-struct FUN_00b8e5c0_class
+struct DeleteBlurShaderVariant4_Class_00b8e5c0
 {
-    void FUN_00c03a20();
-    void* FUN_00b8e5c0(unsigned int flags);
+    void SpawnedSecondary();
+    void* DeleteBlurShaderVariant4(unsigned int flags);
 };
 
 // @fnv 0x00b8e5c0
+// src: GUESS 0x00b8e5c0 (confidence: high)
 // pdb: ImageSpaceShaderBrightPassBlur5::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* FUN_00b8e5c0_class::FUN_00b8e5c0(unsigned int flags)
+void* DeleteBlurShaderVariant4_Class_00b8e5c0::DeleteBlurShaderVariant4(unsigned int flags)
 {
-    *reinterpret_cast<int**>(this) = &DAT_010b17f8;
-    *reinterpret_cast<int**>(reinterpret_cast<char*>(this) + 0x6c) = &DAT_010b17d8;
-    FUN_00c03a20();
+    *reinterpret_cast<int**>(this) = &ImageSpaceShaderVariant4_vtable_010b17f8;
+    *reinterpret_cast<int**>(reinterpret_cast<char*>(this) + 0x6c) = &ImageSpaceShaderVariant4_vtable;
+    SpawnedSecondary();
     if (flags & 1)
     {
-        FUN_00aa1460(this, 0xd0);
+        _delete_00aa1460(this, 0xd0);
     }
     return this;
 }
 
-extern char DAT_010b1c90;
-extern char DAT_010b1c70;
-void __cdecl FUN_00c03a20();
-void __cdecl FUN_00aa1460(void* object, unsigned int size);
+extern char ImageSpaceShaderVariant1_vtable_010b1c90;
+extern char ImageSpaceShaderVariant1_vtable;
+void __cdecl SpawnedSecondary();
+void __cdecl _delete_00aa1460(void* object, unsigned int size);
 
 struct FNVObjectToDispose
 {
@@ -86,27 +88,28 @@ struct FNVObjectToDispose
     unsigned int m_unknown64;
     unsigned int m_unknown68;
     void* m_secondaryVtable;
-    FNVObjectToDispose* FUN_00b8eaa0(unsigned char flags);
+    FNVObjectToDispose* DeleteBlurShaderVariant1(unsigned char flags);
 };
 
 // @fnv 0x00b8eaa0
+// src: GUESS 0x00b8eaa0 (confidence: high)
 // pdb: ImageSpaceShaderBrightPassBlur11::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-FNVObjectToDispose* FNVObjectToDispose::FUN_00b8eaa0(unsigned char flags)
+FNVObjectToDispose* FNVObjectToDispose::DeleteBlurShaderVariant1(unsigned char flags)
 {
-    m_primaryVtable = &DAT_010b1c90;
-    m_secondaryVtable = &DAT_010b1c70;
-    FUN_00c03a20();
+    m_primaryVtable = &ImageSpaceShaderVariant1_vtable_010b1c90;
+    m_secondaryVtable = &ImageSpaceShaderVariant1_vtable;
+    SpawnedSecondary();
     if (flags & 1)
-        FUN_00aa1460(this, 208);
+        _delete_00aa1460(this, 208);
     return this;
 }
 
-extern int DAT_010b1e20;
-extern int DAT_010b1dfc;
-extern void __cdecl FUN_00c03a20();
-extern void __cdecl FUN_00aa1460(void* object, unsigned int size);
+extern int ImageSpaceShaderVariant2_vtable_010b1e20;
+extern int ImageSpaceShaderVariant2_vtable;
+extern void __cdecl SpawnedSecondary();
+extern void __cdecl _delete_00aa1460(void* object, unsigned int size);
 
-struct FUN_00b8ec40_cls
+struct DeleteBlurShaderVariant2_Class
 {
     void* m_primaryVtable;
     unsigned int m_unk04;
@@ -137,54 +140,57 @@ struct FUN_00b8ec40_cls
     unsigned int m_unk68;
     void* m_secondaryVtable;
 
-    FUN_00b8ec40_cls* FUN_00b8ec40(unsigned int flags);
+    DeleteBlurShaderVariant2_Class* DeleteBlurShaderVariant2(unsigned int flags);
 };
 
 // @fnv 0x00b8ec40
+// src: GUESS 0x00b8ec40 (confidence: high)
 // pdb: ImageSpaceShaderBrightPassBlur13::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-FUN_00b8ec40_cls* FUN_00b8ec40_cls::FUN_00b8ec40(unsigned int flags)
+DeleteBlurShaderVariant2_Class* DeleteBlurShaderVariant2_Class::DeleteBlurShaderVariant2(unsigned int flags)
 {
-    m_primaryVtable = (void*)&DAT_010b1e20;
-    m_secondaryVtable = (void*)&DAT_010b1dfc;
-    FUN_00c03a20();
+    m_primaryVtable = (void*)&ImageSpaceShaderVariant2_vtable_010b1e20;
+    m_secondaryVtable = (void*)&ImageSpaceShaderVariant2_vtable;
+    SpawnedSecondary();
     if (flags & 1)
     {
-        FUN_00aa1460(this, 0xd0);
+        _delete_00aa1460(this, 0xd0);
     }
     return this;
 }
 
 
-struct S_00b8e450_B2
+struct BlurShaderVirtualStub_0_B2
 {
-    virtual void FUN_00b8e450();
+    virtual void BlurShaderVirtualStub_0();
 };
 
-struct S_00b8e450 : BSShader, S_00b8e450_B2
+struct BlurShaderVirtualStub_0_Class : BSShader, BlurShaderVirtualStub_0_B2
 {
-    S_00b8e450();
+    BlurShaderVirtualStub_0_Class();
 // @fnv 0x00b8e450
-    virtual void FUN_00b8e450();
+// src: GUESS 0x00b8e450 (confidence: low)
+    virtual void BlurShaderVirtualStub_0();
 };
 
-S_00b8e450::S_00b8e450()
+BlurShaderVirtualStub_0_Class::BlurShaderVirtualStub_0_Class()
 {}
 
 
 struct ThunkBaseSecondary
 {
-    virtual void* FUN_00b8e5f0(unsigned int flags);
+    virtual void* DeleteBlurShaderThunk_4(unsigned int flags);
 };
 
-struct FUN_00b8e5c0_host : BSShader, ThunkBaseSecondary
+struct DeleteBlurShaderVariant4_Class : BSShader, ThunkBaseSecondary
 {
 // @fnv 0x00b8e5f0
-    void* FUN_00b8e5f0(unsigned int flags);
+// src: GUESS 0x00b8e5f0 (confidence: low)
+    void* DeleteBlurShaderThunk_4(unsigned int flags);
 };
 
-static FUN_00b8e5c0_host s_thunkInst;
+static DeleteBlurShaderVariant4_Class s_thunkInst;
 
-extern int DAT_010b1960;
+extern int ImageSpaceShaderVariant5_vtable;
 
 struct BlurShaderBase : BSShader
 {
@@ -203,78 +209,82 @@ struct BlurShaderBase : BSShader
     virtual ~BlurShaderBase();
 };
 
-struct FUN_00b8e760 : BlurShaderBase
+struct DestroyBlurShaderVariant5_Class : BlurShaderBase
 {
-    virtual ~FUN_00b8e760();
+    virtual ~DestroyBlurShaderVariant5_Class();
     static void operator delete(void* object, unsigned int size);
 };
 
-// Destructor that sets effectVft to the address of DAT_010b1960.
+// Destructor that sets effectVft to the address of ImageSpaceShaderVariant5_vtable.
 // @fnv 0x00b8e760
+// src: GUESS 0x00b8e760 (confidence: medium)
 // pdb: ImageSpaceShaderBrightPassBlur7::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-FUN_00b8e760::~FUN_00b8e760()
+DestroyBlurShaderVariant5_Class::~DestroyBlurShaderVariant5_Class()
 {
-    effectVft = &DAT_010b1960;
+    effectVft = &ImageSpaceShaderVariant5_vtable;
 }
 
-// FUN_00b8e790 : MSVC this-adjusting thunk  (sub ecx, 0x6c ; jmp <impl>)
-struct A2_00b8e790
+// BlurShaderVirtualStub_5 : MSVC this-adjusting thunk  (sub ecx, 0x6c ; jmp <impl>)
+struct BlurShaderVirtualStub_5_A2
 {
-    A2_00b8e790();
-    virtual void FUN_00b8e790();
+    BlurShaderVirtualStub_5_A2();
+    virtual void BlurShaderVirtualStub_5();
 };
-struct Own_00b8e790 : BSShader, A2_00b8e790
+struct BlurShaderVirtualStub_5_Own : BSShader, BlurShaderVirtualStub_5_A2
 {
-    Own_00b8e790();
+    BlurShaderVirtualStub_5_Own();
     virtual void key_fn();
 // @fnv 0x00b8e790
-    void FUN_00b8e790();
+// src: GUESS 0x00b8e790 (confidence: low)
+    void BlurShaderVirtualStub_5();
 };
-Own_00b8e790::Own_00b8e790()
+BlurShaderVirtualStub_5_Own::BlurShaderVirtualStub_5_Own()
 {}
-void Own_00b8e790::key_fn()
+void BlurShaderVirtualStub_5_Own::key_fn()
 {}
-Own_00b8e790* make_00b8e790()
+BlurShaderVirtualStub_5_Own* BlurShaderVirtualStub_5_00b8e790()
 {
-    static Own_00b8e790 o;
+    static BlurShaderVirtualStub_5_Own o;
     return &o;
 }
 
-extern int DAT_010b1ae8;
+extern int ImageSpaceShaderVariant6_vtable;
 
-struct FUN_00b8e900 : BlurShaderBase
+struct DestroyBlurShaderVariant6_Class : BlurShaderBase
 {
-    virtual ~FUN_00b8e900();
+    virtual ~DestroyBlurShaderVariant6_Class();
     static void operator delete(void* object, unsigned int size);
 };
 
-// Destructor that sets effectVft to the address of DAT_010b1ae8.
+// Destructor that sets effectVft to the address of ImageSpaceShaderVariant6_vtable.
 // @fnv 0x00b8e900
+// src: GUESS 0x00b8e900 (confidence: medium)
 // pdb: ImageSpaceShaderBrightPassBlur9::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-FUN_00b8e900::~FUN_00b8e900()
+DestroyBlurShaderVariant6_Class::~DestroyBlurShaderVariant6_Class()
 {
-    effectVft = &DAT_010b1ae8;
+    effectVft = &ImageSpaceShaderVariant6_vtable;
 }
 
-// Adjustor thunk for FUN_00b8e930: "sub ecx, 0x6c; jmp FUN_00b8e900".
+// Adjustor thunk for BlurShaderVirtualStub_6: "sub ecx, 0x6c; jmp DestroyBlurShaderVariant6_Class".
 // Derived overrides a virtual inherited from a secondary base; the thunk moves this back by the BSShader primary base size (0x6c).
 
 struct SecondaryBase
 {
-    virtual void FUN_00b8e930();
+    virtual void BlurShaderVirtualStub_6();
 };
 
 struct Derived : BSShader, SecondaryBase
 {
     Derived();
 // @fnv 0x00b8e930
-    virtual void FUN_00b8e930();
+// src: GUESS 0x00b8e930 (confidence: low)
+    virtual void BlurShaderVirtualStub_6();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_00b8ead0 {
+namespace fnv_BlurShaderVirtualStub_1 {
 // This-call adjustor thunk (MSVC "this adjusting thunk"):
 //     sub ecx, 0x6c
 //     jmp  <implementation of the secondary base virtual>
@@ -286,22 +296,23 @@ namespace fnv_00b8ead0 {
 
 struct SecondaryBase
 {
-    virtual void FUN_00b8ead0();
+    virtual void BlurShaderVirtualStub_1();
 };
 
 struct Derived : BSShader, SecondaryBase
 {
     Derived();
 // @fnv 0x00b8ead0
-    virtual void FUN_00b8ead0();
+// src: GUESS 0x00b8ead0 (confidence: low)
+    virtual void BlurShaderVirtualStub_1();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00b8ead0
+}  // namespace fnv_BlurShaderVirtualStub_1
 
-namespace fnv_00b8ec70 {
-// Adjustor thunk for FUN_00b8ec70: "sub ecx, 0x6c; jmp FUN_00b8ec40".
+namespace fnv_BlurShaderVirtualStub_2 {
+// Adjustor thunk for BlurShaderVirtualStub_2: "sub ecx, 0x6c; jmp DeleteBlurShaderVariant2".
 //
 // MSVC "this adjusting thunk": the derived class inherits a virtual function
 // from a secondary base, so the thunk converts the secondary base sub-object
@@ -311,16 +322,17 @@ namespace fnv_00b8ec70 {
 
 struct SecondaryBase
 {
-    virtual void FUN_00b8ec70();
+    virtual void BlurShaderVirtualStub_2();
 };
 
 struct Derived : BSShader, SecondaryBase
 {
     Derived();
 // @fnv 0x00b8ec70
-    virtual void FUN_00b8ec70();
+// src: GUESS 0x00b8ec70 (confidence: low)
+    virtual void BlurShaderVirtualStub_2();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00b8ec70
+}  // namespace fnv_BlurShaderVirtualStub_2

@@ -36,7 +36,7 @@ struct _D3DXCONSTANTTABLE_DESC
     unsigned long Version;
     unsigned int Constants;
 };
-struct FakeConstantTable00e96d10
+struct NiD3DHLSLPixelShader_FakeConstantTable
 {
     virtual long __stdcall F0();
     virtual long __stdcall F1();
@@ -46,7 +46,7 @@ struct FakeConstantTable00e96d10
     virtual long __stdcall GetDesc(_D3DXCONSTANTTABLE_DESC* pDesc);
 };
 // @fnv 0x00e96d10
-// src: GAMEBRYO_LIB 0x00e96d10
+// src: XBOX_RETAIL_PDB 0x00e96d10
 // pdb: NiD3DHLSLPixelShader::GetVariableCount | NiD3DHLSLPixelShader.obj | retail, upstream name already matches, high
 // pdb locals: kDesc
 unsigned int NiD3DHLSLPixelShader::GetVariableCount()
@@ -54,11 +54,11 @@ unsigned int NiD3DHLSLPixelShader::GetVariableCount()
     _D3DXCONSTANTTABLE_DESC kDesc;
     if (!m_pkConstantTable)
         return 0;
-    return reinterpret_cast<FakeConstantTable00e96d10*>(m_pkConstantTable)->GetDesc(&kDesc) < 0 ? 0 : kDesc.Constants;
+    return reinterpret_cast<NiD3DHLSLPixelShader_FakeConstantTable*>(m_pkConstantTable)->GetDesc(&kDesc) < 0 ? 0 : kDesc.Constants;
 }
 
 
-struct FUN_00e96d40_Out
+struct NiD3DHLSLPixelShader_Out
 {
     unsigned int u0;
     unsigned int u1;
@@ -78,12 +78,13 @@ typedef unsigned int(__thiscall* FNC_F20)(void*, void*, unsigned int, unsigned i
 typedef long(__thiscall* FNC_F18)(void*, void*, unsigned int, unsigned int*, unsigned int&);
 
 // @fnv 0x00e96d40
+// src: XBOX_RETAIL_PDB 0x00e96d40
 // pdb: NiD3DHLSLPixelShader::GetVariableName | NiD3DHLSLPixelShader.obj | retail, upstream name already matches, high
 // pdb params: uiIndex
 // pdb locals: kDesc, uiCount, hConstant
 char* NiD3DHLSLPixelShader::GetVariableName(unsigned int uiIndex)
 {
-    FUN_00e96d40_Out out;
+    NiD3DHLSLPixelShader_Out out;
     unsigned int r1 = (*(FNC_F20*)((char*)(unsigned int)*(int*)m_pkConstantTable + 0x20))(
         (void*)(unsigned int)*(int*)m_pkConstantTable, m_pkConstantTable, 0u, uiIndex);
     if (r1 == 0)
@@ -104,23 +105,23 @@ void __thiscall NiD3DHLSLPixelShader::BuildVertexShader()
 
 #include <stddef.h>
 #include <windows.h>
-extern char* DAT_0109b220;
-extern int DAT_011f5fc4[];
+extern char* ms_pcEmptyString_0109b220_2;
+extern int g_auiSCAttributeTypes_011f5fc4[];
 
 inline void NiFixedString::Release()
 {
-    if (m_kHandle != DAT_0109b220)
+    if (m_kHandle != ms_pcEmptyString_0109b220_2)
         InterlockedDecrement((LONG*)(m_kHandle - 8));
 }
 
 inline bool NiFixedString::Exists()
 {
-    return m_kHandle != DAT_0109b220;
+    return m_kHandle != ms_pcEmptyString_0109b220_2;
 }
 
 inline bool NiFixedString::Exists() const
 {
-    return m_kHandle != DAT_0109b220;
+    return m_kHandle != ms_pcEmptyString_0109b220_2;
 }
 
 inline NiFixedString::operator const char*() const
@@ -164,7 +165,7 @@ struct __declspec(align(16)) Matrix16
     float m[16];
 };
 
-Matrix16* __stdcall D3DXMatrixTranspose_00ee6dd4(Matrix16* pOut, const Matrix16* pM);
+Matrix16* __stdcall Transpose_00ee6dd4(Matrix16* pOut, const Matrix16* pM);
 void __cdecl Object_DoNothing(const char* pcFormat, ...);
 
 // The shared entry does not yet declare the name setter or the resolved byte.
@@ -1400,6 +1401,7 @@ struct D3DRenderer
 
 // Resolves the constant register for pkEntry and uploads uiNumEntries matrix blocks from pvDataSource to the pixel shader via SetPixelShaderConstantF.
 // @fnv 0x00e96fb0
+// src: XBOX_RETAIL_PDB 0x00e96fb0
 // pdb: NiD3DHLSLPixelShader::SetShaderConstantArray | NiD3DHLSLPixelShader.obj | retail, string-set bridge, high
 // pdb params: pkEntry, pvDataSource, uiNumEntries, uiRegistersPerEntry, pusReorderArray
 // pdb locals: bReturn, pkVariable, kVariableName, kDesc, hr, uiCount, kMat, uiBaseRegister, i, pkEntryHandle, usNewIndex, pfDataSourceIterator
@@ -1410,7 +1412,7 @@ bool NiD3DHLSLPixelShader::SetShaderConstantArray(NiShaderConstantMapEntry* pkEn
     if (m_pkConstantTable == NULL || m_pkD3DDevice == NULL)
         return false;
 
-    int eType = DAT_011f5fc4[pkEntry->m_uiFlags & 0xff];
+    int eType = g_auiSCAttributeTypes_011f5fc4[pkEntry->m_uiFlags & 0xff];
     if (eType != 8 && eType != 9)
         return false;
 
@@ -1455,7 +1457,7 @@ bool NiD3DHLSLPixelShader::SetShaderConstantArray(NiShaderConstantMapEntry* pkEn
         {
             Matrix16 kMatrix;
             bSuccess = false;
-            D3DXMatrixTranspose_00ee6dd4(&kMatrix,
+            Transpose_00ee6dd4(&kMatrix,
                          (const Matrix16*)((const char*)pvDataSource + pusReorderArray[i] * uiRegistersPerEntry * 16));
             HRESULT hr =
                 reinterpret_cast<D3DRenderer*>(m_pkD3DRenderState)->GetD3DDevice()->SetPixelShaderConstantF(uiRegister, kMatrix.m, uiRegistersPerEntry);
@@ -1474,7 +1476,7 @@ bool NiD3DHLSLPixelShader::SetShaderConstantArray(NiShaderConstantMapEntry* pkEn
         for (unsigned int i = 0; i < uiNumEntries; i++)
         {
             Matrix16 kMatrix;
-            D3DXMatrixTranspose_00ee6dd4(&kMatrix, (const Matrix16*)pVector4);
+            Transpose_00ee6dd4(&kMatrix, (const Matrix16*)pVector4);
             bSuccess = false;
             D3DRenderer* pkRenderer = reinterpret_cast<D3DRenderer*>(m_pkD3DRenderState);
             if (pkRenderer->m_pkDevice->lpVtbl->SetPixelShaderConstantF(pkRenderer->m_pkDevice, uiRegister, kMatrix.m,
@@ -1488,20 +1490,20 @@ bool NiD3DHLSLPixelShader::SetShaderConstantArray(NiShaderConstantMapEntry* pkEn
     return bSuccess;
 }
 
-namespace fnv_00e96da0 {
+namespace fnv_SetShaderConstant {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 
-extern char* DAT_0109b220;
-extern int DAT_011f5fc4[];
-extern char DAT_010f13f0[];
+extern char* ms_pcEmptyString_0109b220_2;
+extern int g_auiSCAttributeTypes_011f5fc4[];
+extern char str_NiD3DHLSLPixelShader[];
 void Object_DoNothing(const char* format, ...);
-void __stdcall D3DXMatrixTranspose_00ee6dd4(void* value, int source);
+void __stdcall Transpose_00ee6dd4(void* value, int source);
 
 
 inline void ReleaseString(char* p)
 {
-    if (p != DAT_0109b220)
+    if (p != ms_pcEmptyString_0109b220_2)
         InterlockedDecrement((volatile long*)(p - 8));
 }
 
@@ -2753,19 +2755,20 @@ struct Handler
 
 
 
-}  // namespace fnv_00e96da0
+}  // namespace fnv_SetShaderConstant
 
 // Resolves the entry's shader register and uploads constants through the renderer.
 // @fnv 0x00e96da0
+// src: XBOX_RETAIL_PDB 0x00e96da0
 // pdb: NiD3DHLSLPixelShader::SetShaderConstant | NiD3DHLSLPixelShader.obj | retail, string-set bridge, high
 // pdb params: pkEntry, pvDataSource, __formal
 // pdb locals: bReturn, pkVariable, kVariableName, kDesc, hr, uiCount, kMat
 bool NiD3DHLSLPixelShader::SetShaderConstant(NiShaderConstantMapEntry* pkEntry, void* pvDataSource, unsigned int extra)
 {
-    using fnv_00e96da0::SoundInfo;
-    using fnv_00e96da0::ReleaseString;
+    using fnv_SetShaderConstant::SoundInfo;
+    using fnv_SetShaderConstant::ReleaseString;
     SoundInfo info;
-    if (reinterpret_cast<fnv_00e96da0::Library*>(m_pkConstantTable) == 0 || m_pkD3DDevice == 0)
+    if (reinterpret_cast<fnv_SetShaderConstant::Library*>(m_pkConstantTable) == 0 || m_pkD3DDevice == 0)
         return false;
     if (pvDataSource == 0)
         pvDataSource = pkEntry->m_pvDataSource;
@@ -2779,11 +2782,11 @@ bool NiD3DHLSLPixelShader::SetShaderConstant(NiShaderConstantMapEntry* pkEntry, 
             static_cast<ShaderConstantEntryOperations*>(pkEntry)->NiShaderConstantMapEntry_SetVariableName(name);
         }
         char* text = name.m_kHandle;
-        int handle = reinterpret_cast<fnv_00e96da0::Library*>(m_pkConstantTable)->Find(0, text);
+        int handle = reinterpret_cast<fnv_SetShaderConstant::Library*>(m_pkConstantTable)->Find(0, text);
         if (handle != 0)
         {
             int count = 1;
-            reinterpret_cast<fnv_00e96da0::Library*>(m_pkConstantTable)->GetInfo(handle, &info, &count);
+            reinterpret_cast<fnv_SetShaderConstant::Library*>(m_pkConstantTable)->GetInfo(handle, &info, &count);
             pkEntry->m_uiShaderRegister = info.unk08;
             pkEntry->m_uiRegisterCount = info.unk0c;
             IsEntryResolved(pkEntry) = true;
@@ -2791,12 +2794,12 @@ bool NiD3DHLSLPixelShader::SetShaderConstant(NiShaderConstantMapEntry* pkEntry, 
         }
         else
         {
-            fnv_00e96da0::Object_DoNothing(fnv_00e96da0::DAT_010f13f0, m_pszName, text);
+            fnv_SetShaderConstant::Object_DoNothing(fnv_SetShaderConstant::str_NiD3DHLSLPixelShader, m_pszName, text);
             ReleaseString(text);
             return false;
         }
     }
-    int type = DAT_011f5fc4[pkEntry->m_uiFlags & 0xff];
+    int type = g_auiSCAttributeTypes_011f5fc4[pkEntry->m_uiFlags & 0xff];
     bool ok = false;
     if (type != 8 && type != 9)
     {
@@ -2804,35 +2807,35 @@ bool NiD3DHLSLPixelShader::SetShaderConstant(NiShaderConstantMapEntry* pkEntry, 
         {
             int count = pkEntry->m_uiRegisterCount;
             int id = pkEntry->m_uiShaderRegister;
-            if (reinterpret_cast<fnv_00e96da0::Handler*>(m_pkD3DRenderState)->NiDX9RenderState_SetPixelShaderConstantF(id, (int)pvDataSource, count, 0))
+            if (reinterpret_cast<fnv_SetShaderConstant::Handler*>(m_pkD3DRenderState)->NiDX9RenderState_SetPixelShaderConstantF(id, (int)pvDataSource, count, 0))
                 ok = true;
         }
         else if (type == 4)
         {
             int count = pkEntry->m_uiRegisterCount;
             int id = pkEntry->m_uiShaderRegister;
-            if (reinterpret_cast<fnv_00e96da0::Handler*>(m_pkD3DRenderState)->NiDX9RenderState_SetPixelShaderConstantF(id, (int)pvDataSource, count, 0))
+            if (reinterpret_cast<fnv_SetShaderConstant::Handler*>(m_pkD3DRenderState)->NiDX9RenderState_SetPixelShaderConstantF(id, (int)pvDataSource, count, 0))
                 ok = true;
         }
         else if (type == 3)
         {
             int count = pkEntry->m_uiRegisterCount;
             int id = pkEntry->m_uiShaderRegister;
-            if (reinterpret_cast<fnv_00e96da0::Handler*>(m_pkD3DRenderState)->NiDX9RenderState_SetPixelShaderConstantI(id, (int)pvDataSource, count, 0))
+            if (reinterpret_cast<fnv_SetShaderConstant::Handler*>(m_pkD3DRenderState)->NiDX9RenderState_SetPixelShaderConstantI(id, (int)pvDataSource, count, 0))
                 ok = true;
         }
         else if (type == 1)
         {
             int count = pkEntry->m_uiRegisterCount;
             int id = pkEntry->m_uiShaderRegister;
-            if (reinterpret_cast<fnv_00e96da0::Handler*>(m_pkD3DRenderState)->NiDX9RenderState_SetPixelShaderConstantB(id, (int)pvDataSource, count, 0))
+            if (reinterpret_cast<fnv_SetShaderConstant::Handler*>(m_pkD3DRenderState)->NiDX9RenderState_SetPixelShaderConstantB(id, (int)pvDataSource, count, 0))
                 ok = true;
         }
     }
     else
     {
-        fnv_00e96da0::D3DXMatrixTranspose_00ee6dd4(&info, (int)pvDataSource);
-        if (reinterpret_cast<fnv_00e96da0::Handler*>(m_pkD3DRenderState)->Upload(pkEntry->m_uiShaderRegister, &info, pkEntry->m_uiRegisterCount))
+        fnv_SetShaderConstant::Transpose_00ee6dd4(&info, (int)pvDataSource);
+        if (reinterpret_cast<fnv_SetShaderConstant::Handler*>(m_pkD3DRenderState)->Upload(pkEntry->m_uiShaderRegister, &info, pkEntry->m_uiRegisterCount))
             ok = true;
     }
     return ok;

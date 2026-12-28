@@ -30,10 +30,10 @@ public:
 
     hkDataMemberInfo* FindEntry(const char* name);
     void setParent(hkDataClassDict* p);
-    void FUN_00dc9470(const char* name) throw();
-    void FUN_00dc9f20(const char* name, int type,
+    void removeMember(const char* name) throw();
+    void addMember(const char* name, int type,
                      const hkRefPtrDC82<hkRefObjDC82>& typeName, int count) throw();
-    __declspec(noalias) void FUN_00dc9f20(const char* name, int type,
+    __declspec(noalias) void addMember(const char* name, int type,
                                        const struct hkHandleDC82& typeName, int count);
 
     // The vptr and reference counts at +0x00 through +0x0b belong to the base.

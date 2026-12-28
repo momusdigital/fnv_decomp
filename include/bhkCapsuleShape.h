@@ -28,7 +28,7 @@ public:
     virtual unsigned int slotA8();
     virtual MoppCodeHeader* slotB4(char* pAllocated);
     virtual void bhkShape_CopyMembers(void* object, ArgB* arg);
-    virtual void BuildDisplayGeometry_00ca6b60(NiNode* parent, int arg);
+    virtual void BuildDisplayGeometry(NiNode* parent, int arg);
 
     hkpCapsuleShape* Gethk();
     hkpCapsuleShape* operator*();

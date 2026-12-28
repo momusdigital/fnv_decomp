@@ -11,7 +11,7 @@ struct NiStream2
     void BSStream_FreeAllObjects();
 };
 // @fnv 0x00c3b370
-// src: COMMUNITY 0x00c3b370
+// src: XBOX_RETAIL_PDB 0x00c3b370
 // pdb: BSStream::FreeAllObjects | BSStream.obj | retail, upstream name already matches, high
 void NiStream2::BSStream_FreeAllObjects()
 {
@@ -85,13 +85,13 @@ struct S_Obj
 
 struct S_Stream
 {
-    unsigned int __thiscall FUN_00a63460();
-    S_Obj* __thiscall FUN_00a63430();
+    unsigned int __thiscall GetLinkID();
+    S_Obj* __thiscall GetLoadedObject_00a63430();
 };
 
 struct S_Arr
 {
-    void __thiscall FUN_00c4c920(unsigned int count);
+    void __thiscall SetSize_00c4c920(unsigned int count);
 };
 
 struct S_Class
@@ -104,25 +104,25 @@ struct S_Class
 };
 
 // @fnv 0x00c64ad0
-// src: XBOX_PDB 0x00c64ad0
+// src: XBOX_RETAIL_PDB 0x00c64ad0
 // pdb: BSNodeReferences::LinkObject | BSReference.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: iIDs, I, pparent, pchild
 void __thiscall S_Class::BSNodeReferences_LinkObject(S_Stream* arStream)
 {
     nullsub_3(arStream);
-    unsigned int count = arStream->FUN_00a63460();
+    unsigned int count = arStream->GetLinkID();
     if (count)
     {
-        unk08.FUN_00c4c920(count);
+        unk08.SetSize_00c4c920(count);
         count >>= 1;
         for (unsigned int i = 0; i < count; i++)
         {
             int pkParent[3];
             S_Obj* pkA;
             S_Obj* ref;
-            ref = arStream->FUN_00a63430();
-            pkA = arStream->FUN_00a63430();
+            ref = arStream->GetLoadedObject_00a63430();
+            pkA = arStream->GetLoadedObject_00a63430();
             if (ref && pkA)
             {
                 ref->vfn_dc(pkA, 0);

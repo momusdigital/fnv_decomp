@@ -28,7 +28,7 @@ __forceinline hkTransform::hkTransform() {}
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C" void __cdecl hkpBoxBoxAgent_staticGetClosestPoints(void* bodyA, void* bodyB, void* input, void* collector);
 // @fnv 0x00d406a0
-// src: HAVOK_SRC 0x00d406a0
+// src: XBOX_RETAIL_PDB 0x00d406a0
 extern "C" void __stdcall hkpBoxBoxAgent_getClosestPoints(void* a, void* b, void* c, void* d)
 {
     hkpBoxBoxAgent_staticGetClosestPoints(a, b, c, d);
@@ -68,21 +68,21 @@ struct RotatedDir_d409
     hkVector4 m_dirCopy;
     hkVector4 m_localDir;
 
-    void UpdateFields_00d40940();
+    void UpdateRotatedInverseDirection();
 };
 
 // @fnv 0x00d40940
-// src: GUESS 0x00d40940 (confidence: low)
+// src: GUESS 0x00d40940 (confidence: medium)
 // pdb: hkpBoxBoxCollisionDetection::getPenetrations | hkpBoxBoxAgent.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkpBoxBoxAgent::`scalar deleting destructor'
-void RotatedDir_d409::UpdateFields_00d40940()
+void RotatedDir_d409::UpdateRotatedInverseDirection()
 {
     m_dirCopy.m_vComponents = m_dir.m_vComponents;
     setRotatedInverseDir_d409(m_localDir, m_rotation, m_dirCopy);
 }
 
 extern "C" unsigned __int64 __rdtsc(void);
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void _ReadWriteBarrier();
 struct Parameters
@@ -124,7 +124,7 @@ class Manager
 };
 inline void timer(const char* tag)
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     hkMonitorStream::TimerCommand* r = reinterpret_cast<hkMonitorStream::TimerCommand*>(s->m_end.m_storage);
     if (r < reinterpret_cast<hkMonitorStream::TimerCommand*>(s->m_capacityMinus16.m_storage))
     {
@@ -140,7 +140,7 @@ inline __m128 splat(float v)
     return _mm_set1_ps(v);
 }
 // @fnv 0x00d40280
-// src: HAVOK_SRC 0x00d40280
+// src: XBOX_RETAIL_PDB 0x00d40280
 // pdb: hkpBoxBoxAgent::processCollision | hkpBoxBoxAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: rB, detector, rA, aTb, assertBuf, ostr
@@ -187,7 +187,7 @@ void Manager::hkpBoxBoxAgent_processCollision(hkpCdBody* bodyA, hkpCdBody* bodyB
     timer("Et");
 }
 
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void _ReadWriteBarrier();
 struct Query
@@ -207,8 +207,8 @@ struct Query
     int unkB8;
     int unkBC;
     hkVector4 translationC0, translationD0, separationE0, separationF0, axis100, axis110, axis120;
-    void UpdateFields_00d40940();
-    int ProcessAndReturnValue_00db0ec0(hkVector4*);
+    void UpdateRotatedInverseDirection();
+    int CheckBoxIntersection(hkVector4*);
     __forceinline void init(hkpCdBody* a, hkpCdBody* b, const hkTransform& t, const V4& minA, const V4& minB, float tolerance,
                             float epsilon)
     {
@@ -233,7 +233,7 @@ struct Query
     }
 };
 // @fnv 0x00d406c0
-// src: XBOX_PDB 0x00d406c0
+// src: XBOX_RETAIL_PDB 0x00d406c0
 // pdb: hkpBoxBoxAgent::staticGetPenetrations | hkpBoxBoxAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: rB, detector, rA, aTb
@@ -257,8 +257,8 @@ void __cdecl hkpBoxBoxAgent_staticGetPenetrations(hkpCdBody* bodyA, hkpCdBody* b
     Query* __restrict query = &work.query;
     transform->hkTransform_setMulInverseMul(bodyA->m_motion, bodyB->m_motion);
     query->init(bodyA, bodyB, *transform, *minA, *minB, input->offset08, 0.01f);
-    query->UpdateFields_00d40940();
-    if (!query->ProcessAndReturnValue_00db0ec0(&query->tolerance80))
+    query->UpdateRotatedInverseDirection();
+    if (!query->CheckBoxIntersection(&query->tolerance80))
         collector->AddCdBodyPair(*bodyA, *bodyB);
     timer("Et");
 }

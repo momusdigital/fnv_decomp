@@ -47,16 +47,16 @@ public:
     void UpdateBookMenu(BookInput* input, int value);
     void LoadBookFile();
 
-    void FUN_00a1dc70(BookTile*, bool);
-    void FUN_00a1dc20(bool);
-    void* FUN_00726070();
-    int GetClass_0073acf0();
-    void* FUN_0073ad00(unsigned int flags);
-    void SetVtableAndProcessState_0073ad30();
+    void Menu_SetMenuTile(BookTile*, bool);
+    void Menu_PrepForVisibility(bool);
+    void* BSstrcat_00726070();
+    int ScalarDeletingDestructor();
+    void* ScalarDeletingDestructor_0073ad00(unsigned int flags);
+    void BookMenu_Destruct();
     bool IsWellFormedMenu();
     void DoDownClick(int aiID, Tile* apTarget);
     void DoStillDown(int aiID, Tile* apTarget);
-    void FUN_00a1c520();
+    void Menu_Destruct();
     int GetCurrentStatesActorValue();
     bool TurnPage(bool);
 };

@@ -8,7 +8,7 @@
 // src/fallout/magic/magiclight.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/magic/magiclight.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_0081c470_shell
+struct MagicLight_Fade_Class
 {
     char pad0[0x10];
     float m_fFadeInTime;
@@ -19,7 +19,7 @@ struct FUN_0081c470_shell
 
 // @fnv 0x0081c470
 // src: XBOX_PDB 0x0081c470
-void FUN_0081c470_shell::MagicLight_Fade(bool abIn, float afTime)
+void MagicLight_Fade_Class::MagicLight_Fade(bool abIn, float afTime)
 {
     bFadeInActive = abIn;
     m_fFadeOutTime = afTime;
@@ -34,7 +34,7 @@ class MagicLightFormOperations : public TESObjectLIGH
     void UpdatePointLight(GO* apLight, int apExtra);
 };
 
-extern double _DAT_01012060;
+extern double _gModifierZero_01012060_2;
 
 struct MagicEffectCollection
 {
@@ -63,7 +63,7 @@ void MagicEffectCollection::MagicLight_Update(float afDelta)
 
     if (m_pFadeTarget)
     {
-        if (m_fFadeOutTime > _DAT_01012060)
+        if (m_fFadeOutTime > _gModifierZero_01012060_2)
         {
             m_fFadeInTime += afDelta;
 
@@ -83,7 +83,7 @@ void MagicEffectCollection::MagicLight_Update(float afDelta)
                 m_fFadeOutTime = 0.0f;
                 flightScale = 1.0f;
             }
-            else if (flightScale < _DAT_01012060)
+            else if (flightScale < _gModifierZero_01012060_2)
             {
                 m_fFadeOutTime = 0.0f;
                 flightScale = 0.0f;
@@ -98,11 +98,11 @@ void MagicEffectCollection::MagicLight_Update(float afDelta)
     }
 }
 
-class S4ee810
+class BSSimpleList_NiPointer_bhkSerializable
 {
   public:
-    S4ee810(int iValue);
-    ~S4ee810();
+    BSSimpleList_NiPointer_bhkSerializable(int iValue);
+    ~BSSimpleList_NiPointer_bhkSerializable();
     int unk00;
 };
 
@@ -116,10 +116,10 @@ template <> NiPointer<NiRefObject>::~NiPointer() FNV64_NIPOINTER_EXCEPTION_SPEC;
 template <> NiPointer<NiRefObject>& NiPointer<NiRefObject>::operator=(NiRefObject*) FNV64_NIPOINTER_EXCEPTION_SPEC;
 
 
-class FUN_0081bf80 : public S4ee810
+class MagicLight : public BSSimpleList_NiPointer_bhkSerializable
 {
   public:
-    FUN_0081bf80(int a, int b);
+    MagicLight(int a, int b);
     void Init(int a, int b);
 
     int m_iFadeIndex;
@@ -132,9 +132,10 @@ class FUN_0081bf80 : public S4ee810
 
 // Initialises the base with 0, clears the solution reference, sets scale to 1.0, clears the done flag and values, then calls Init(a, b).
 // @fnv 0x0081bf80
+// src: XBOX_RETAIL_PDB 0x0081bf80
 // pdb: MagicLight::MagicLight | MagicLight.obj | retail, call graph (shared callers), medium
 // pdb params: aiLightID, apRef
-FUN_0081bf80::FUN_0081bf80(int a, int b) : S4ee810(0)
+MagicLight::MagicLight(int a, int b) : BSSimpleList_NiPointer_bhkSerializable(0)
 {
     m_iFadeIndex = 0;
     m_kSolution.operator=(static_cast<NiRefObject*>(0));
@@ -198,7 +199,7 @@ void MagicLightObject::CreatePointLight(unsigned int auiFormID, NiNode* apNode)
         kDiffuseColor /= 255.0f;
         ((NiPointLight*)m_pMenuLight)->SetEffectColor(reinterpret_cast<const NiPoint3&>(kDiffuseColor));
         MLPoint3 kAttenuation(g_fMagicLightAttenuation, 0.0f, 0.0f);
-        ((NiPointLight*)m_pMenuLight)->FUN_0050dd50(reinterpret_cast<const NiPoint3&>(kAttenuation));
+        ((NiPointLight*)m_pMenuLight)->NiLight_SetSpecularColor(reinterpret_cast<const NiPoint3&>(kAttenuation));
         ((NiPointLight*)m_pMenuLight)->NiLight_SetDimmer(pLightForm->GetRadius());
         ShadowSceneNode* pShadowNode5 = MLGetShadowSceneNode(0);
         if (pShadowNode5)
@@ -208,31 +209,32 @@ void MagicLightObject::CreatePointLight(unsigned int auiFormID, NiNode* apNode)
     }
 }
 
-ShadowSceneNode* FUN_00450b80(int i);
-class FUN_00418f40 : public NiPointer<NiNode>
+ShadowSceneNode* GetShadowSceneNodeForIndex_00450b80(int i);
+class REFR_LIGHT : public NiPointer<NiNode>
 {
   public:
-    ~FUN_00418f40();
+    ~REFR_LIGHT();
     using NiPointer<NiNode>::operator=;
 };
-class FUN_0081c240
+class DestroyMagicLight_Class
 {
   public:
     NiPointer<NiAVObject> m_pReferencedObject;
     unsigned int m_uiValue1;
-    FUN_00418f40 m_spNode;
-    ~FUN_0081c240();
+    REFR_LIGHT m_spNode;
+    ~DestroyMagicLight_Class();
 };
 // Calls the referenced object's virtual method and the shadow scene node with m_spNode, then clears the members.
 // @fnv 0x0081c240
+// src: GUESS 0x0081c240 (confidence: medium)
 // pdb: MagicLight::~MagicLight | MagicLight.obj | retail, object-file run extension, low
 // pdb locals: pnode
-FUN_0081c240::~FUN_0081c240()
+DestroyMagicLight_Class::~DestroyMagicLight_Class()
 {
     if (m_pReferencedObject)
         static_cast<NiNode*>(m_pReferencedObject.operator->())->RemoveObject(m_spNode);
     m_pReferencedObject = 0;
-    ShadowSceneNode* pShadow = FUN_00450b80(0);
+    ShadowSceneNode* pShadow = GetShadowSceneNodeForIndex_00450b80(0);
     if (pShadow)
         pShadow->ShadowSceneNode_RemoveLight(m_spNode);
     m_spNode = 0;

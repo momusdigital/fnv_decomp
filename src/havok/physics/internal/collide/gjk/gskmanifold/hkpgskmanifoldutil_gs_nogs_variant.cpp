@@ -5,21 +5,21 @@
 
 // src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct S_00dad640_Entry
+struct hkGskManifold_cleanup_Entry
 {
     unsigned short unk0;
     unsigned short id;
     unsigned int unk4;
 };
-struct S_00dad640_Set
+struct hkGskManifold_cleanup_Set
 {
     unsigned char unk0;
     unsigned char unk1;
     unsigned char count;
     unsigned char unk3;
-    S_00dad640_Entry entries[1];
+    hkGskManifold_cleanup_Entry entries[1];
 };
-struct S_00dad640_Target
+struct hkGskManifold_cleanup_Target
 {
     virtual void unk0();
     virtual void unk4();
@@ -28,14 +28,14 @@ struct S_00dad640_Target
     virtual void unk10();
     virtual void Release(unsigned short id, void* arg);
 };
-void hkGskManifold_cleanup(S_00dad640_Set* manifold, S_00dad640_Target* mgr, void* constraintOwner);
-struct S_00dad4d0_Key
+void hkGskManifold_cleanup(hkGskManifold_cleanup_Set* manifold, hkGskManifold_cleanup_Target* mgr, void* constraintOwner);
+struct FindAndPromoteEntry_Key
 {
     unsigned short ids[4];
     unsigned char numA;
     unsigned char numB;
 };
-struct S_00dad4d0_Entry
+struct FindAndPromoteEntry_Entry
 {
     unsigned char numA;
     unsigned char numB;
@@ -43,30 +43,30 @@ struct S_00dad4d0_Entry
     unsigned char unk3;
     unsigned char offs[4];
 };
-struct S_00dad4d0_Raw
+struct FindAndPromoteEntry_Raw
 {
     unsigned int lo;
     unsigned int hi;
 };
-struct S_00dad4d0_Set
+struct FindAndPromoteEntry_Set
 {
     unsigned char unk0;
     unsigned char unk1;
     unsigned char count;
     unsigned char unk3;
-    S_00dad4d0_Entry entries[1];
+    FindAndPromoteEntry_Entry entries[1];
 
     unsigned short Id(unsigned char off)
     {
         return *(unsigned short*)((char*)&entries[count] + (off >> 3));
     }
 };
-bool FindAndPromoteEntry(S_00dad4d0_Set* set, S_00dad4d0_Key* key);
-void __fastcall hkGskManifold_garbageCollect(int unused, S_00dad640_Set* set);
-void __cdecl _hkGskManifold_removePoint(S_00dad640_Set* set, unsigned int index);
+bool FindAndPromoteEntry(FindAndPromoteEntry_Set* set, FindAndPromoteEntry_Key* key);
+void __fastcall hkGskManifold_garbageCollect(int unused, hkGskManifold_cleanup_Set* set);
+void __cdecl _hkGskManifold_removePoint(hkGskManifold_cleanup_Set* set, unsigned int index);
 
 #include <xmmintrin.h>
-struct S_00dad6a0_Vec
+struct ConvertPointPointToContact_Vec
 {
     __m128 m_afExtents[16];
     __m128 m_v100;
@@ -76,22 +76,22 @@ struct S_00dad6a0_Vec
     float m_pFreeList;
 };
 
-struct S_00dad6a0_Out
+struct ConvertPointPointToContact_Out
 {
     __m128 m_v0;
     __m128 m_v10;
     __m128 m_v20;
 };
 
-struct S_00dad6a0_Rec
+struct ConvertPointPointToContact_Rec
 {
     int unk0;
     unsigned char m_kPointA;
     unsigned char m_kPointB;
 };
 // @fnv 0x00dad6a0
-// src: GUESS 0x00dad6a0 (confidence: low)
-static __declspec(noinline) int Object_ProcessAndReturnValue_00dad6a0(S_00dad6a0_Rec* rec, S_00dad6a0_Vec* vecs, S_00dad6a0_Out* out)
+// src: GUESS 0x00dad6a0 (confidence: high)
+static __declspec(noinline) int ConvertPointPointToContact_00dad6a0(ConvertPointPointToContact_Rec* rec, ConvertPointPointToContact_Vec* vecs, ConvertPointPointToContact_Out* out)
 {
     const __m128& pa = *(__m128*)((char*)vecs + rec->m_kPointA);
     const __m128& pb = *(__m128*)((char*)vecs + rec->m_kPointB);
@@ -113,9 +113,9 @@ extern volatile int g_rec;
 extern volatile int g_vecs;
 extern volatile int g_out;
 extern volatile int g_res;
-void CallTarget_dad6a0()
+void ConvertPointPointToContact()
 {
-    S_00dad6a0_Out* o = (S_00dad6a0_Out*)g_out;
-    g_res = Object_ProcessAndReturnValue_00dad6a0((S_00dad6a0_Rec*)g_rec, (S_00dad6a0_Vec*)g_vecs, o);
-    g_res = Object_ProcessAndReturnValue_00dad6a0((S_00dad6a0_Rec*)g_rec, (S_00dad6a0_Vec*)g_vecs, o);
+    ConvertPointPointToContact_Out* o = (ConvertPointPointToContact_Out*)g_out;
+    g_res = ConvertPointPointToContact_00dad6a0((ConvertPointPointToContact_Rec*)g_rec, (ConvertPointPointToContact_Vec*)g_vecs, o);
+    g_res = ConvertPointPointToContact_00dad6a0((ConvertPointPointToContact_Rec*)g_rec, (ConvertPointPointToContact_Vec*)g_vecs, o);
 }

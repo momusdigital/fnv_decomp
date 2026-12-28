@@ -23,11 +23,11 @@ public:
 
     NiAVObject* GetTerminalScreenObject();
     NiAVObject* GetParentNodeToRender();
-    void FUN_007060d0();
+    void DestroyTerminalMenu();
     void* DestroyIfFlagged(unsigned int);
     void FORenderedTerminal_FadeOut();
-    void FUN_00984f60(TilePX* item);
-    void SetTarget_00705fc0(NiNode* node);
+    void FORenderedTerminal_Construct_00984f60(TilePX* item);
+    void NiPick_SetTarget(NiNode* node);
     void Refresh();
 
     NiPoint3 OriginalPos; // src: XBOX_RETAIL_PDB +0xd8 (old: pt)

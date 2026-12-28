@@ -4,32 +4,33 @@
 
 #include "../../../../../../../include/BSAudio.h"
 
-struct FUN_00df67d0_Base
+struct DestroySimpleLocalFrame_Base
 {
     virtual void v0();
-    void FUN_00df67d0();
+    void DestroySimpleLocalFrame();
 };
-struct FUN_00da0860_manager
+struct hkBaseObject_manager
 {
     virtual void v0();
     virtual void v1();
-    virtual void FUN_00da0860_release(void*, unsigned short);
+    virtual void ScalarDeletingDestructor_release(void*, unsigned short);
 };
 BSAudio* hkMemoryRouter_getInstance();
-struct FUN_00da0860_class : FUN_00df67d0_Base
+struct hkBaseObject : DestroySimpleLocalFrame_Base
 {
     unsigned short unk04;
-    FUN_00da0860_class* FUN_00da0860(unsigned int flags);
+    hkBaseObject* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00da0860
+// src: EXE 0x00da0860
 // pdb: hkSimpleLocalFrame::`scalar deleting destructor' | hkLocalFrameClass.obj | retail, vtable slot, high
-FUN_00da0860_class* FUN_00da0860_class::FUN_00da0860(unsigned int flags)
+hkBaseObject* hkBaseObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00df67d0_Base::FUN_00df67d0();
+    DestroySimpleLocalFrame_Base::DestroySimpleLocalFrame();
     if (flags & 1)
     {
         BSAudio* audio = hkMemoryRouter_getInstance();
-        ((FUN_00da0860_manager*)audio->pListener)->FUN_00da0860_release(this, unk04);
+        ((hkBaseObject_manager*)audio->pListener)->ScalarDeletingDestructor_release(this, unk04);
     }
     return this;
 }
@@ -73,11 +74,11 @@ void* DA0890Object::GetUntaggedPointer() const
     return (void*)(m_taggedPointer & ~1u);
 }
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vtable;
 
-struct FUN_00cb0c00_class
+struct release_Class
 {
-    void Object_UpdateFields_00cb0c00();
+    void release_00cb0c00();
 };
 
 
@@ -85,21 +86,22 @@ struct SomeClass
 {
     void* vptr;
     unsigned short unk04;
-    void* FUN_00da0800(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls a virtual method on the object at offset 8, sets the vtable, and if flags bit 0 is set releases this via the audio manager using unk04.
 // @fnv 0x00da0800
+// src: EXE 0x00da0800
 // pdb: hkLocalFrameGroup::`scalar deleting destructor' | hkLocalFrameClass.obj | retail, vtable slot, high
-void* SomeClass::FUN_00da0800(unsigned int flags)
+void* SomeClass::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00cb0c00_class*)((char*)this + 8))->Object_UpdateFields_00cb0c00();
-    this->vptr = (void*)&DAT_0102e388;
+    ((release_Class*)((char*)this + 8))->release_00cb0c00();
+    this->vptr = (void*)&hkBaseObject_vtable;
     if (flags & 1)
     {
         BSAudio* a = hkMemoryRouter_getInstance();
         unsigned short d = this->unk04;
-        ((FUN_00da0860_manager*)a->pListener)->FUN_00da0860_release(this, d);
+        ((hkBaseObject_manager*)a->pListener)->ScalarDeletingDestructor_release(this, d);
     }
     return this;
 }
@@ -141,7 +143,7 @@ void DA0850Object::hkSimpleLocalFrame_setParentFrame(int value)
     m_uiFilterValue = value;
 }
 
-struct FUN_00da0840_Obj
+struct hkLocalFrame
 {
     int unk00;
     int unk04;
@@ -168,12 +170,12 @@ struct FUN_00da0840_Obj
     int unk58;
     int unk5C;
 
-    int GetUnk5C_00da0840();
+    int ScalarDeletingDestructor();
 };
 
 // @fnv 0x00da0840
-// src: GUESS 0x00da0840 (confidence: low)
-int FUN_00da0840_Obj::GetUnk5C_00da0840()
+// src: EXE 0x00da0840
+int hkLocalFrame::ScalarDeletingDestructor()
 {
     return unk5C;
 }

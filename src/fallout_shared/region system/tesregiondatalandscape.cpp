@@ -14,6 +14,7 @@ void __cdecl operator delete(void*);
 #include "../../../include/TESRegionData.h"
 #include "../../../include/TESRegionDataLandscape.h"
 // @fnv 0x004f2a20
+// src: XBOX_RETAIL_PDB 0x004f2a20
 // pdb: TESRegionDataLandscape::LoadRegionDataLandscape | TESRegionDataLandscape.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: chunk
@@ -32,6 +33,7 @@ bool TESRegionDataLandscape::ReadLandscapeData(TESFile* apFile)
 }
 
 // @fnv 0x004f2790
+// src: XBOX_RETAIL_PDB 0x004f2790
 // pdb: TESRegionDataLandscape::TESRegionDataLandscape | TESRegionDataLandscape.obj | retail, unique string literal, high
 TESRegionDataLandscape::TESRegionDataLandscape()
 {
@@ -49,22 +51,22 @@ int* __fastcall InitIntArray(int* pIntArray)
     return pIntArray;
 }
 
-struct FUN_004f32b0_This
+struct NiTexturingProperty_Map
 {
     void SetMaskedBits(unsigned short, unsigned short, unsigned short);
 };
 
-struct FUN_004f32b0_Arg
+struct NiTexturingProperty_Map_Arg
 {
     unsigned short val;
 };
 
 // Calls SetMaskedBits with the argument's val, 0x3000 and 0xc.
 // @fnv 0x004f32b0
-// src: XBOX_PDB 0x004f32b0
+// src: XBOX_DEBUG_PDB 0x004f32b0
 // pdb: NiTexturingProperty::Map::SetClampMode | TESRegionDataLandscape.obj | debug, upstream name already matches, high
 // pdb params: eClampMode
-void __fastcall NiTexturingProperty_Map_SetClampMode(FUN_004f32b0_This* this_ptr, FUN_004f32b0_Arg aValue)
+void __fastcall NiTexturingProperty_Map_SetClampMode(NiTexturingProperty_Map* this_ptr, NiTexturingProperty_Map_Arg aValue)
 {
     this_ptr->SetMaskedBits(aValue.val, 0x3000, 0xc);
 }
@@ -76,6 +78,7 @@ struct LandscapeDeleter : TESRegionDataLandscape
 
 // Destroys the landscape, deletes it when flags has bit 0 set, and returns this.
 // @fnv 0x004f2840
+// src: EXE 0x004f2840
 // pdb: TESRegionDataLandscape::`scalar deleting destructor' | TESRegionDataLandscape.obj | retail, vtable slot, high
 void* LandscapeDeleter::DestroyLandscape(unsigned int flags)
 {
@@ -116,6 +119,7 @@ struct LandscapeOperations : TESRegionDataLandscape
 
 // Returns true if the landscape texture has a non-empty path.
 // @fnv 0x004f2eb0
+// src: XBOX_DEBUG_PDB 0x004f2eb0
 // pdb: TESRegionDataLandscape::Validate | TESRegionDataLandscape.obj | debug, vtable slot, medium
 bool __thiscall LandscapeOperations::HasModel()
 {
@@ -138,6 +142,7 @@ void LandscapeOperations::SetFullName(BSStringT<char>& aDest)
 }
 
 // @fnv 0x004f29f0
+// src: XBOX_RETAIL_PDB 0x004f29f0
 // pdb: TESRegionDataLandscape::Save | TESRegionDataLandscape.obj | retail, vtable slot, high
 void __thiscall LandscapeOperations::SaveLandscapeData()
 {
@@ -151,6 +156,7 @@ struct Flt
 };
 int __cdecl CompareTexturePaths(const char*, const char*);
 // @fnv 0x004f2ab0
+// src: XBOX_RETAIL_PDB 0x004f2ab0
 // pdb: TESRegionDataLandscape::SetCanopyShadowTexture | TESRegionDataLandscape.obj | retail, vtable slot, high
 // pdb params: aCanopyShadowTexture
 bool __thiscall LandscapeOperations::SetTextureName(const Flt& aCanopyShadowTexture)
@@ -174,9 +180,9 @@ struct TextureFormatPreferences
     int m_iWordAt04;
     int m_8;
 };
-extern GO g_011c7f0c;
+extern GO g_spDefaultFullMaskTextureProp;
 float RandomFloat(float, float);
-// Creates a 64x64 random RGBA NiPixelData, wraps it in a texturing property named DefaultFullMaskTextureProp, caches it in g_011c7f0c and returns it.
+// Creates a 64x64 random RGBA NiPixelData, wraps it in a texturing property named DefaultFullMaskTextureProp, caches it in g_spDefaultFullMaskTextureProp and returns it.
 // @fnv 0x004f2ee0
 // src: XBOX_RETAIL_PDB 0x004f2ee0
 // pdb: TESRegionDataLandscape::GetDefaultFullMaskTextureProp | TESRegionDataLandscape.obj | retail, string-set bridge, high
@@ -188,8 +194,8 @@ NiTexturingProperty* TESRegionDataLandscape_GetDefaultFullMaskTextureProp()
     unsigned int iy;
     TextureFormatPreferences myPrefs;
     unsigned int ix;
-    if ((NiTexturingProperty*)g_011c7f0c)
-        return g_011c7f0c;
+    if ((NiTexturingProperty*)g_spDefaultFullMaskTextureProp)
+        return g_spDefaultFullMaskTextureProp;
     ppixeldata = new NiPixelData(64, 64, &gNiPoint3StartupSrc, 1, 1);
     ppixels = ppixeldata->NiPixelData_GetPixels(0, 0);
     for (iy = 0; iy < 64; iy++)
@@ -204,9 +210,9 @@ NiTexturingProperty* TESRegionDataLandscape_GetDefaultFullMaskTextureProp()
     }
     ppixeldata->AddString();
     InitIntArray((int*)&myPrefs);
-    g_011c7f0c = new NiTexturingProperty(ppixeldata, NiFixedString("DefaultFullMaskTextureProp"), myPrefs);
-    ((NiTexturingProperty*)g_011c7f0c)->SetBaseMapClampMode(0);
-    return g_011c7f0c;
+    g_spDefaultFullMaskTextureProp = new NiTexturingProperty(ppixeldata, NiFixedString("DefaultFullMaskTextureProp"), myPrefs);
+    ((NiTexturingProperty*)g_spDefaultFullMaskTextureProp)->SetBaseMapClampMode(0);
+    return g_spDefaultFullMaskTextureProp;
 }
 
 // The shared landscape header has no explicit copy constructor. Retain this
@@ -222,6 +228,7 @@ class LandscapeCopy : public TESRegionData
 
 // Allocates a copy of this landscape region and its texture.
 // @fnv 0x004f2b10
+// src: XBOX_RETAIL_PDB 0x004f2b10
 // pdb: TESRegionDataLandscape::Copy | TESRegionDataLandscape.obj | retail, vtable slot, high
 // pdb locals: pdata
 LandscapeCopy* LandscapeOperations::CloneLandscapeData()
@@ -231,6 +238,7 @@ LandscapeCopy* LandscapeOperations::CloneLandscapeData()
 }
 
 // @fnv 0x004f2930
+// src: XBOX_DEBUG_PDB 0x004f2930
 // pdb: TESRegionDataLandscape::~TESRegionDataLandscape | TESRegionDataLandscape.obj | debug, upstream name already matches, high
 TESRegionDataLandscape::~TESRegionDataLandscape()
 {
@@ -244,7 +252,7 @@ TESRegionDataLandscape::~TESRegionDataLandscape()
     }
 }
 
-extern double DAT_01023b88;
+extern double kDouble_0p005;
 float __cdecl floor(float);
 
 // The shared landscape virtual string accessors have no parameters, and its
@@ -267,13 +275,14 @@ struct ThisT
     unsigned char m_05;
     unsigned char m_06;
     unsigned char TESRegionData_GetOverride();
-    void FUN_004f15a0(int v);
-    bool FUN_004f15c0(unsigned char v);
+    void SetFormType_004f15a0(int v);
+    bool SetPriority_004f15c0(unsigned char v);
     unsigned char TESRegionData_GetPriority();
     void __thiscall UpdateFromSource(ThisT* apRegionData, int aiTotalBlending);
 };
 
 // @fnv 0x004f2b90
+// src: XBOX_RETAIL_PDB 0x004f2b90
 // pdb: TESRegionDataLandscape::BlendInto | TESRegionDataLandscape.obj | retail, vtable slot, high
 // pdb params: apRegionData, aiTotalBlending
 // pdb locals: pdataIn, strtemp, fnewPriority
@@ -286,8 +295,8 @@ void __thiscall ThisT::UpdateFromSource(ThisT* apRegionData, int aiTotalBlending
         return;
     if (m_05)
     {
-        FUN_004f15a0(a1p->TESRegionData_GetOverride());
-        FUN_004f15c0(a1p->TESRegionData_GetPriority());
+        SetFormType_004f15a0(a1p->TESRegionData_GetOverride());
+        SetPriority_004f15c0(a1p->TESRegionData_GetPriority());
         a1p->Slot10(&str3);
         Slot11(&str3);
     }
@@ -305,8 +314,8 @@ void __thiscall ThisT::UpdateFromSource(ThisT* apRegionData, int aiTotalBlending
                 {
                     if (a1p->TESRegionData_GetPriority() > TESRegionData_GetPriority())
                     {
-                        FUN_004f15a0(a1p->TESRegionData_GetOverride());
-                        FUN_004f15c0(a1p->TESRegionData_GetPriority());
+                        SetFormType_004f15a0(a1p->TESRegionData_GetOverride());
+                        SetPriority_004f15c0(a1p->TESRegionData_GetPriority());
                         a1p->Slot10(&str3);
                         Slot11(&str3);
                     }
@@ -317,8 +326,8 @@ void __thiscall ThisT::UpdateFromSource(ThisT* apRegionData, int aiTotalBlending
             {
                 if (a1p->TESRegionData_GetOverride())
                 {
-                    FUN_004f15a0(a1p->TESRegionData_GetOverride());
-                    FUN_004f15c0(a1p->TESRegionData_GetPriority());
+                    SetFormType_004f15a0(a1p->TESRegionData_GetOverride());
+                    SetPriority_004f15c0(a1p->TESRegionData_GetPriority());
                     a1p->Slot10(&str3);
                     Slot11(&str3);
                 }
@@ -332,8 +341,8 @@ void __thiscall ThisT::UpdateFromSource(ThisT* apRegionData, int aiTotalBlending
                     f = (float)(TESRegionData_GetPriority() * TESRegionData_GetPriority() + (100 - TESRegionData_GetPriority()) * a1p->TESRegionData_GetPriority());
                     f += (float)((100 - a1p->TESRegionData_GetPriority()) * TESRegionData_GetPriority() +
                                  a1p->TESRegionData_GetPriority() * a1p->TESRegionData_GetPriority());
-                    f *= DAT_01023b88;
-                    FUN_004f15c0((unsigned char)floor(f));
+                    f *= kDouble_0p005;
+                    SetPriority_004f15c0((unsigned char)floor(f));
                 }
             }
         }

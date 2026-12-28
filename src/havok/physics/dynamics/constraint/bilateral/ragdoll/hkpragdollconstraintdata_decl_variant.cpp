@@ -2,40 +2,40 @@
 typedef ::__m128 LocalM128;
 
 // src/havok/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00cdf090: the skeleton of src/havok/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp
-// with declarations corrected to what the original code does (hkBase.h: typedef char hkBool; -> class hkBool { public: __forceinline hkBool() {} _; hkpRagdollConstraintData.h: hkpRagdollConstraintData += hkBool FUN_00cdf090() const;; hkBase.h: struct hkRotation : hkMatrix3 {}; -> struct hkRotation : hkMatrix3 { hkBool FUN_00cb2e7). Move the function to its real unit once
+// with declarations corrected to what the original code does (hkBase.h: typedef char hkBool; -> class hkBool { public: __forceinline hkBool() {} _; hkpRagdollConstraintData.h: hkpRagdollConstraintData += hkBool isValid() const;; hkBase.h: struct hkRotation : hkMatrix3 {}; -> struct hkRotation : hkMatrix3 { hkBool FUN_00cb2e7). Move the function to its real unit once
 // that unit declares it this way.
 
 // src/havok/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "havok/hkpRagdollConstraintData_decl_hkpragdollconstraintdata.h"
 void __stdcall hkpRagdollConstraintData_getRuntimeInfo(int* a, int* b);
-struct FUN_00cde980_cls
+struct setBodyToNotify_Class
 {
-    void __thiscall FUN_00cde980(int a);
+    void __thiscall setBodyToNotify(int a);
 };
-struct FUN_00cde960_cls
+struct SetBallSocketMaxImpulse_Class
 {
-    void __thiscall FUN_00cde960(float a);
+    void __thiscall SetBallSocketMaxImpulse(float a);
 };
 void* __cdecl hkpConstraintData_getConstraintInfoUtil(void* a, int b, int infoOut);
-struct FUN_00cde9b0_cls
+struct GetRagdollConstraintInfo_Class
 {
-    char* FUN_00cde9b0(int a);
+    char* GetRagdollConstraintInfo(int a);
 };
-extern int DAT_010cb71c;
-extern int _DAT_0102e388;
+extern int getVtablehkpRagdollConstraintData;
+extern int hkBaseObject_vtable;
 struct DDCC60World
 {
     void __thiscall removeReference(void);
 };
-struct FUN_00cdf1f0
+struct hkpRagdollConstraintData_View
 {
     void* m_ppVirtualMethodTable;          // +0x00
     char pad[0xdc];          // +0x04 .. +0xdf
     DDCC60World* m_refs[3];  // +0xe0
-    ~FUN_00cdf1f0();
+    ~hkpRagdollConstraintData_View();
 };
-struct FUN_00cde970_cls
+struct GetBallSocketMaxImpulse_Class
 {
     int unk00;
     int unk04;
@@ -117,9 +117,9 @@ struct FUN_00cde970_cls
     int unk134;
     int unk138;
     float m_13c;
-    float FUN_00cde970();
+    float GetBallSocketMaxImpulse();
 };
-// FUN_00cde9a0
+// getNotifiedBodyIndex
 //   movzx eax, byte ptr [ecx + 0x13a]
 //   shr   eax, 1
 //   ret
@@ -130,24 +130,24 @@ struct FUN_00cde970_cls
 // The getter returns that byte shifted right by one bit.
 struct RagdollBodiesToNotify : public hkpRagdollConstraintData
 {
-    int __thiscall FUN_00cde9a0();
+    int __thiscall getNotifiedBodyIndex();
 };
 int __cdecl hkpRagdollConstraintData_ReturnConstant_7();
 typedef ::__m128 LocalM128;
-struct __declspec(align(16)) FUN_00cdf190_Vec
+struct __declspec(align(16)) CopyVectorsToOut_Vec
 {
     float x;
     float y;
     float z;
     float w;
 };
-struct FUN_00cdf190_Out
+struct CopyVectorsToOut_Out
 {
-    FUN_00cdf190_Vec a;
-    FUN_00cdf190_Vec b;
-    FUN_00cdf190_Vec c;
+    CopyVectorsToOut_Vec a;
+    CopyVectorsToOut_Vec b;
+    CopyVectorsToOut_Vec c;
 };
-struct FUN_00cdf190_Class
+struct CopyVectorsToOut_Class
 {
     int unk00;
     int unk04;
@@ -157,38 +157,38 @@ struct FUN_00cdf190_Class
     int unk14;
     int unk18;
     int unk1C;
-    FUN_00cdf190_Vec v20;
-    FUN_00cdf190_Vec v30;
-    FUN_00cdf190_Vec v40;
-    void CopyVectorsToOut(FUN_00cdf190_Out* out);
+    CopyVectorsToOut_Vec v20;
+    CopyVectorsToOut_Vec v30;
+    CopyVectorsToOut_Vec v40;
+    void CopyVectorsToOut(CopyVectorsToOut_Out* out);
 };
-struct FnvCpu_FUN_00cdf530_CpuAllocator
+struct hkBaseObject_FnvCpu_FUN_CpuAllocator
 {
     virtual void slot00();
     virtual void slot04();
     virtual void Invoke(void* block, unsigned int size);
 };
-struct FnvCpu_FUN_00cdf530_CpuAllocatorHolder
+struct hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    FnvCpu_FUN_00cdf530_CpuAllocator* allocator;
+    hkBaseObject_FnvCpu_FUN_CpuAllocator* allocator;
 };
-FnvCpu_FUN_00cdf530_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00cdf530_CpuObject
+hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
+struct hkpRagdollConstraintData_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00cdf1f0();
-    FnvCpu_FUN_00cdf530_CpuObject* FUN_00cdf530(unsigned int flags);
+    void hkpRagdollConstraintData_View();
+    hkpRagdollConstraintData_FnvCpu_FUN_CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00cdf090
-// src: HAVOK_LIB 0x00cdf090
+// src: XBOX_RETAIL_PDB 0x00cdf090
 // pdb: hkpRagdollConstraintData::isValid | hkpRagdollConstraintData.obj | retail, vtable slot, high
-hkBool hkpRagdollConstraintData::isValid_00cdf090() const
+hkBool hkpRagdollConstraintData::isValid() const
 {
     hkBool valid = true;
     valid = valid && m_kBridgeAtoms.m_kTransforms.m_transformA.m_rotation.IsOrthonormal(0.001f);

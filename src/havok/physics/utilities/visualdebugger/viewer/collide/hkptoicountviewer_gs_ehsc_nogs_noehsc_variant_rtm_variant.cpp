@@ -14,11 +14,11 @@
 // to their real unit once identified.
 void __stdcall ClearTwoInts(int* a, int* b);
 extern int g_D67960Value;
-int __cdecl Object_GetG_D67960Value_00d67960();
+int __cdecl GetToiCountViewerTag();
 struct Item;
 struct Sink
 {
-    void removeEntityListener_00c9c670(Item*);
+    void hkpEntity_removeEntityListener(Item*);
 };
 struct Link
 {
@@ -28,7 +28,7 @@ struct Item
 {
     int value;
     Link link;
-    void ProcessState_00d67bc0(Sink*);
+    void entityDeletedCallback(Sink*);
 };
 struct Prefix
 {
@@ -65,10 +65,10 @@ class WorldListener
     virtual void world2();
     int unk04;
 };
-class FUN_00ddccb0 : public PrimaryBase, public ProcessBase, public WorldListener
+class hkpWorldViewerBase_Class : public PrimaryBase, public ProcessBase, public WorldListener
 {
   public:
-    FUN_00ddccb0(int);
+    hkpWorldViewerBase_Class(int);
 };
 struct CountArray
 {
@@ -80,7 +80,7 @@ struct CountArray
     void EnsureCapacity(void*, int);
 };
 BSAudio* hkMemoryRouter_getInstance();
-class FUN_00d67ce0 : public FUN_00ddccb0,
+class hkpToiCountViewer_View : public hkpWorldViewerBase_Class,
                      public hkpContactListener,
                      public hkpWorldPostSimulationListener,
                      public hkpEntityListener
@@ -102,7 +102,7 @@ class FUN_00d67ce0 : public FUN_00ddccb0,
     virtual void contact0();
     virtual void contact1();
     virtual void contact2();
-    virtual ~FUN_00d67ce0() throw();
+    virtual ~hkpToiCountViewer_View() throw();
     virtual void postSimulationCallback(hkpWorld* world);
     virtual void EntityRemovalCallback(hkpEntity* entity);
     virtual void EntityAddedCallback(hkpEntity* entity);
@@ -111,15 +111,15 @@ class FUN_00d67ce0 : public FUN_00ddccb0,
     virtual void entitySetMotionTypeCallback(hkpEntity* entity);
     virtual void EntityDeletionCallback(hkpEntity* entity);
     CountArray counts;
-    FUN_00d67ce0(int contexts);
+    hkpToiCountViewer_View(int contexts);
 };
 void* hkpToiCountViewer_create();
-struct S_00d67e10_Registry
+struct hkProcessFactory_Registry
 {
     int Register(const char* viewerName, void* (*creationFunction)());
 };
-extern S_00d67e10_Registry* g_00d67e10_registry;
-extern int g_00d67e10_toiCounterId;
+extern hkProcessFactory_Registry* registerViewer_registry;
+extern int registerViewer_toiCounterId;
 void hkpToiCountViewer_registerViewer();
 __declspec(nothrow) BSAudio* hkMemoryRouter_getInstance();
 struct ItemList
@@ -179,10 +179,10 @@ struct Member : MemberBase
         Release(hkMemoryRouter_getInstance()->pListener);
     }
 };
-struct FUN_00d67fa0 : Base0, Iface1, Iface2, Iface3
+struct hkpToiCountViewer_Class : Base0, Iface1, Iface2, Iface3
 {
     Member member;
-    ~FUN_00d67fa0();
+    ~hkpToiCountViewer_Class();
     virtual void p0();
 };
 struct EntryListNode
@@ -234,19 +234,19 @@ struct Context
 {
     void ProcessQuery(Query* world);
 };
-struct FUN_00d67970_helper
+struct hkpWorld_helper
 {
     void __thiscall c93920(void* worldListener);
     void __thiscall c93a20(void* collisionListener);
 };
-struct FUN_00d67970_class
+struct worldAddedCallback_Class
 {
     void* unk00;
     void* unk04;
     void* unk08;
     void* unk0c;
 
-    void __thiscall hkpToiCountViewer_worldAddedCallback(FUN_00d67970_helper* w);
+    void __thiscall hkpToiCountViewer_worldAddedCallback(hkpWorld_helper* w);
 };
 struct OwnerBinding
 {
@@ -257,7 +257,7 @@ struct SubLink
     int unk00;
     void Attach(int* p);
 };
-struct FUN_00d67b90_cls
+struct entityRemovedCallback_Class
 {
     int unk00;
     SubLink m_sub;
@@ -287,7 +287,7 @@ struct ItemNode
     ListItem** m_items;  // +0x6c
     int m_uiItemCount;   // +0x70
 };
-struct FUN_00d67bf0_cls
+struct init_Class
 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14;
     ItemVisitor m_visitor;        // +0x18
@@ -306,7 +306,7 @@ struct SpawnedObject
     unsigned int unk00;
     unsigned int unk04;
     SpawnedObject* m_08;
-    void removeEntityListener_00c9c670(void* listener) throw();
+    void hkpEntity_removeEntityListener(void* listener) throw();
     void hkpWorld_removeContactListener(void* collisionListener) throw();
     void ClearValue(void* listener) throw();
 };
@@ -368,7 +368,7 @@ struct Array
         }
     }
 };
-class FUN_00d67e30_cls
+class worldRemovedCallback_Class
 {
   public:
     unsigned int unk00;
@@ -381,7 +381,7 @@ class FUN_00d67e30_cls
     void RemoveEntriesForObject(SpawnedObject* w);
 };
 #include <xmmintrin.h>
-extern const __m128 DAT_01017d10;
+extern const __m128 absMask_01017d10;
 __declspec(align(16)) struct SquaredLanes
 {
     float m_uiX;
@@ -392,7 +392,7 @@ __declspec(align(16)) struct SquaredLanes
 int __cdecl Object_GetSignedLargestComponentIndex(const __m128* v);
 struct PtrMapEntryObj
 {
-    void removeEntityListener_00c9c670(void* arg);
+    void hkpEntity_removeEntityListener(void* arg);
 };
 struct PtrMapEntry
 {
@@ -407,7 +407,7 @@ struct PtrMapStorage
 
     void clear();
 };
-struct FUN_00d67da0_cls
+struct reset_Class
 {
     int unk00;
     int unk04;
@@ -502,7 +502,7 @@ extern void __cdecl hkpToiCountViewer_displayTextAtBody(int handler, int tag, vo
 struct D681E0Primary
 {
     virtual void vfunc00();
-    virtual void AdjustThisAndForward_00d681e0();
+    virtual void DeleteToiViewerViaListenerBase();
 
     int unk04;
     int unk08;
@@ -514,7 +514,7 @@ struct D681E0Primary
 };
 struct D681E0Secondary
 {
-    virtual void AdjustThisAndForward_00d681e0();
+    virtual void DeleteToiViewerViaListenerBase();
 };
 struct D681E0Object : D681E0Primary, D681E0Secondary
 {
@@ -522,16 +522,16 @@ struct D681E0Object : D681E0Primary, D681E0Secondary
 
 // @fnv 0x00d681e0
 // src: GUESS 0x00d681e0 (confidence: low)
-    virtual void AdjustThisAndForward_00d681e0();
+    virtual void DeleteToiViewerViaListenerBase();
 };
 D681E0Object::D681E0Object()
 {}
-// FUN_00d68200: thiscall adjustor thunk (sub ecx,0x28; jmp FUN_00d68230).
+// ScalarDeletingDestructor: thiscall adjustor thunk (sub ecx,0x28; jmp hkBaseObject).
 // Written as multiple inheritance: the primary base is 0x28 bytes (vptr + 9 ints),
 // so the secondary base sits at +0x28 and MSVC emits the this-adjusting thunk.
 struct AdjPrimaryBase
 {
-    virtual void AdjustThisAndForward_00d68200();
+    virtual void hkpContactListener_ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0C;
@@ -544,21 +544,21 @@ struct AdjPrimaryBase
 };
 struct AdjSecondaryBase
 {
-    virtual void AdjustThisAndForward_00d68200();
+    virtual void hkpContactListener_ScalarDeletingDestructor();
 };
 struct AdjDerived : AdjPrimaryBase, AdjSecondaryBase
 {
     AdjDerived();
 // @fnv 0x00d68200
-// src: GUESS 0x00d68200 (confidence: low)
-    virtual void AdjustThisAndForward_00d68200();
+// src: EXE 0x00d68200
+    virtual void hkpContactListener_ScalarDeletingDestructor();
 };
 AdjDerived::AdjDerived()
 {}
 
-extern __m128 DAT_01267e30;
+extern __m128 g_vZero_01267e30;
 extern "C" double __cdecl fabs(double);
-class S00d67a50_Shape377
+class hkpToiCountViewer_Shape377
 {
   public:
     virtual void v00();
@@ -570,7 +570,7 @@ class S00d67a50_Shape377
     virtual void v18();
     virtual void GetAabb(void* body, float zero, __m128* out);
 };
-class S00d67a50_Owner377
+class hkpToiCountViewer_Owner377
 {
   public:
     virtual void v00();
@@ -602,13 +602,13 @@ __declspec(align(16)) struct Vector377
 {
     float values[4];
 };
-struct S00d67a50_Context377
+struct hkpToiCountViewer_Context377
 {
     unsigned int unk000;
     unsigned int unk004;
     unsigned int unk008;
     unsigned int unk00c;
-    S00d67a50_Shape377* shape;
+    hkpToiCountViewer_Shape377* shape;
     unsigned int unk014;
     unsigned int unk018;
     unsigned int unk01c;
@@ -669,12 +669,12 @@ struct S00d67a50_Context377
     unsigned int unk130, unk134, unk138, unk13c;
     unsigned int unk140;
 };
-struct S00d67a50_Scalar377
+struct hkpToiCountViewer_Scalar377
 {
     __m128 v;
-    S00d67a50_Scalar377(float x) : v(::_mm_load_ss(&x))
+    hkpToiCountViewer_Scalar377(float x) : v(::_mm_load_ss(&x))
     {}
-    S00d67a50_Scalar377(__m128 x) : v(x)
+    hkpToiCountViewer_Scalar377(__m128 x) : v(x)
     {}
     __m128 all() const
     {
@@ -687,34 +687,34 @@ struct S00d67a50_Scalar377
         return x;
     }
 };
-struct S00d67a50_MathVector377
+struct hkpToiCountViewer_MathVector377
 {
     union
     {
         __m128 v;
         float coordinates[4];
     };
-    void sum(const S00d67a50_MathVector377& a, const S00d67a50_MathVector377& b)
+    void sum(const hkpToiCountViewer_MathVector377& a, const hkpToiCountViewer_MathVector377& b)
     {
         v = ::_mm_add_ps(a.v, b.v);
     }
-    void difference(const S00d67a50_MathVector377& a, const S00d67a50_MathVector377& b)
+    void difference(const hkpToiCountViewer_MathVector377& a, const hkpToiCountViewer_MathVector377& b)
     {
         v = ::_mm_sub_ps(a.v, b.v);
     }
-    void scale(const S00d67a50_Scalar377& s)
+    void scale(const hkpToiCountViewer_Scalar377& s)
     {
         v = ::_mm_mul_ps(s.all(), v);
     }
-    S00d67a50_Scalar377 dot(const S00d67a50_MathVector377& b) const
+    hkpToiCountViewer_Scalar377 dot(const hkpToiCountViewer_MathVector377& b) const
     {
         __m128 p = ::_mm_mul_ps(v, b.v);
         __m128 y = ::_mm_shuffle_ps(p, p, 0x55);
         __m128 z = ::_mm_shuffle_ps(p, p, 0xaa);
-        return S00d67a50_Scalar377(::_mm_add_ss(z, ::_mm_add_ss(y, p)));
+        return hkpToiCountViewer_Scalar377(::_mm_add_ss(z, ::_mm_add_ss(y, p)));
     }
-    void offset(const S00d67a50_MathVector377& base, const S00d67a50_Scalar377& amount,
-                const S00d67a50_MathVector377& direction)
+    void offset(const hkpToiCountViewer_MathVector377& base, const hkpToiCountViewer_Scalar377& amount,
+                const hkpToiCountViewer_MathVector377& direction)
     {
         v = ::_mm_add_ps(base.v, ::_mm_mul_ps(amount.all(), direction.v));
     }
@@ -729,24 +729,24 @@ inline double abs377(float x)
 // pdb: hkpToiCountViewer::displayTextAtBody | hkpToiCountViewer.obj | retail, call graph, high
 // pdb params: handler, tag, body, pos, text, color, extraDistance, drawLine
 // pdb locals: faceCenter, aabb, textPosition, assertBuf, ostr, axis
-void hkpToiCountViewer_displayTextAtBody(S00d67a50_Owner377* handler, int tag, S00d67a50_Context377* body, int i, int text, int color, float extraDistance,
+void hkpToiCountViewer_displayTextAtBody(hkpToiCountViewer_Owner377* handler, int tag, hkpToiCountViewer_Context377* body, int i, int text, int color, float extraDistance,
                   unsigned char drawLine)
 {
     Bounds377 box;
-    S00d67a50_Shape377** p10 = &body->shape;
+    hkpToiCountViewer_Shape377** p10 = &body->shape;
     (*p10)->GetAabb(&body->rotation0, 0.0f, (__m128*)&box);
-    S00d67a50_MathVector377 center, extent;
-    center.sum(*(S00d67a50_MathVector377*)&box.mxx, *(S00d67a50_MathVector377*)&box.mnx);
-    center.scale(S00d67a50_Scalar377(0.5f));
-    extent.difference(*(S00d67a50_MathVector377*)&box.mxx, center);
-    S00d67a50_MathVector377 direction;
-    direction.v = DAT_01267e30;
+    hkpToiCountViewer_MathVector377 center, extent;
+    center.sum(*(hkpToiCountViewer_MathVector377*)&box.mxx, *(hkpToiCountViewer_MathVector377*)&box.mnx);
+    center.scale(hkpToiCountViewer_Scalar377(0.5f));
+    extent.difference(*(hkpToiCountViewer_MathVector377*)&box.mxx, center);
+    hkpToiCountViewer_MathVector377 direction;
+    direction.v = g_vZero_01267e30;
     int q = i / 3;
     int r = i - q * 3;
     direction.coordinates[r] = 1.0f - 2.0f * (float)q;
-    S00d67a50_MathVector377 anchor, pos;
-    anchor.offset(center, S00d67a50_Scalar377(abs377((float)extent.dot(direction))), direction);
-    pos.offset(anchor, S00d67a50_Scalar377(extraDistance), direction);
+    hkpToiCountViewer_MathVector377 anchor, pos;
+    anchor.offset(center, hkpToiCountViewer_Scalar377(abs377((float)extent.dot(direction))), direction);
+    pos.offset(anchor, hkpToiCountViewer_Scalar377(extraDistance), direction);
     handler->v0c(text, (__m128*)&pos, color, p10, tag);
     if (drawLine)
         handler->v09((__m128*)&anchor, &body->unk140, color, p10, tag);

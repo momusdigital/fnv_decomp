@@ -47,7 +47,7 @@ void __cdecl _hk1dLinearVelocityMotorCommitJacobian(VectorA* pVectorA, VectorB* 
 }
 
 #include <xmmintrin.h>
-struct __declspec(align(16)) S_00dd0260_Vector4
+struct __declspec(align(16)) ComputeJacobian_Vector4
 {
     float x;
     float y;
@@ -63,7 +63,7 @@ struct __declspec(align(16)) S_00dd0260_Vector4
         return reinterpret_cast<const __m128&>(*this);
     }
 
-    void operator=(const S_00dd0260_Vector4& v)
+    void operator=(const ComputeJacobian_Vector4& v)
     {
         q() = v.q();
     }
@@ -72,27 +72,27 @@ struct __declspec(align(16)) S_00dd0260_Vector4
         return (&x)[i];
     }
 
-    void setSub4(const S_00dd0260_Vector4& a, const S_00dd0260_Vector4& b)
+    void setSub4(const ComputeJacobian_Vector4& a, const ComputeJacobian_Vector4& b)
     {
         q() = _mm_sub_ps(a.q(), b.q());
     }
-    void setAdd4(const S_00dd0260_Vector4& a, const S_00dd0260_Vector4& b)
+    void setAdd4(const ComputeJacobian_Vector4& a, const ComputeJacobian_Vector4& b)
     {
         q() = _mm_add_ps(a.q(), b.q());
     }
-    void setMul4(const S_00dd0260_Vector4& a, const S_00dd0260_Vector4& b)
+    void setMul4(const ComputeJacobian_Vector4& a, const ComputeJacobian_Vector4& b)
     {
         q() = _mm_mul_ps(a.q(), b.q());
     }
-    void mul4(const S_00dd0260_Vector4& a)
+    void mul4(const ComputeJacobian_Vector4& a)
     {
         q() = _mm_mul_ps(q(), a.q());
     }
-    void add4(const S_00dd0260_Vector4& a)
+    void add4(const ComputeJacobian_Vector4& a)
     {
         q() = _mm_add_ps(q(), a.q());
     }
-    void setCross(const S_00dd0260_Vector4& v1, const S_00dd0260_Vector4& v2)
+    void setCross(const ComputeJacobian_Vector4& v1, const ComputeJacobian_Vector4& v2)
     {
         const __m128 cross0 = _mm_mul_ps(_mm_shuffle_ps(v1.q(), v1.q(), _MM_SHUFFLE(3, 0, 2, 1)),
                                          _mm_shuffle_ps(v2.q(), v2.q(), _MM_SHUFFLE(3, 1, 0, 2)));
@@ -100,7 +100,7 @@ struct __declspec(align(16)) S_00dd0260_Vector4
                                          _mm_shuffle_ps(v2.q(), v2.q(), _MM_SHUFFLE(3, 0, 2, 1)));
         q() = _mm_sub_ps(cross0, cross1);
     }
-    void setXYZ_W(const S_00dd0260_Vector4& xyz, const S_00dd0260_Vector4& ww)
+    void setXYZ_W(const ComputeJacobian_Vector4& xyz, const ComputeJacobian_Vector4& ww)
     {
         q() = _mm_shuffle_ps(xyz.q(), _mm_unpackhi_ps(xyz.q(), ww.q()), _MM_SHUFFLE(3, 0, 1, 0));
     }
@@ -116,15 +116,15 @@ struct __declspec(align(16)) S_00dd0260_Vector4
 };
 
 // local form of hkMatrix3: 0x00dd0260 needs inline column q accessors; shared form gives 305 bytes vs exe 338.
-struct S_00dd0260_Matrix3
+struct ComputeJacobian_Matrix3
 {
-    S_00dd0260_Vector4 m_kColumn0;
-    S_00dd0260_Vector4 m_kColumn1;
-    S_00dd0260_Vector4 m_kColumn2;
+    ComputeJacobian_Vector4 m_kColumn0;
+    ComputeJacobian_Vector4 m_kColumn1;
+    ComputeJacobian_Vector4 m_kColumn2;
 };
 
-static inline void S_00dd0260_setRotatedDir(S_00dd0260_Vector4& out, const S_00dd0260_Matrix3& a,
-                                            const S_00dd0260_Vector4& b)
+static inline void ComputeJacobian_setRotatedDir(ComputeJacobian_Vector4& out, const ComputeJacobian_Matrix3& a,
+                                            const ComputeJacobian_Vector4& b)
 {
     const __m128 b0 = _mm_shuffle_ps(b.q(), b.q(), _MM_SHUFFLE(0, 0, 0, 0));
     const __m128 r0 = _mm_mul_ps(a.m_kColumn0.q(), b0);
@@ -135,7 +135,7 @@ static inline void S_00dd0260_setRotatedDir(S_00dd0260_Vector4& out, const S_00d
     out.q() = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-struct S_00dd0260_Accumulator
+struct ComputeJacobian_Accumulator
 {
     int unk0;
     int unk4;
@@ -149,12 +149,12 @@ struct S_00dd0260_Accumulator
     int unk24;
     int unk28;
     int unk2c;
-    S_00dd0260_Vector4 m_vInverseInertiaAndMass;
-    S_00dd0260_Vector4 m_kCenterOfMass1;
-    S_00dd0260_Matrix3 m_kInverseInertiaMatrix;
+    ComputeJacobian_Vector4 m_vInverseInertiaAndMass;
+    ComputeJacobian_Vector4 m_kCenterOfMass1;
+    ComputeJacobian_Matrix3 m_kInverseInertiaMatrix;
 };
 
-struct S_00dd0260_QueryIn
+struct ComputeJacobian_QueryIn
 {
     int unk0;
     int unk4;
@@ -168,22 +168,22 @@ struct S_00dd0260_QueryIn
     int unk24;
     int unk28;
     int unk2c;
-    const S_00dd0260_Accumulator* m_pBodyA;
-    const S_00dd0260_Accumulator* m_pBodyB;
+    const ComputeJacobian_Accumulator* m_pBodyA;
+    const ComputeJacobian_Accumulator* m_pBodyB;
 };
 
-struct S_00dd0260_Jacobian
+struct ComputeJacobian_Jacobian
 {
-    S_00dd0260_Vector4 m_kLinearJacobian;
-    S_00dd0260_Vector4 m_kAngularVelocity[2];
+    ComputeJacobian_Vector4 m_kLinearJacobian;
+    ComputeJacobian_Vector4 m_kAngularVelocity[2];
 
-    __forceinline float getDiag(const S_00dd0260_Accumulator& mA, const S_00dd0260_Accumulator& mB) const
+    __forceinline float getDiag(const ComputeJacobian_Accumulator& mA, const ComputeJacobian_Accumulator& mB) const
     {
-        S_00dd0260_Vector4 mass01;
+        ComputeJacobian_Vector4 mass01;
         mass01.setAdd4(mA.m_vInverseInertiaAndMass, mB.m_vInverseInertiaAndMass);
-        S_00dd0260_Vector4 dia;
+        ComputeJacobian_Vector4 dia;
         dia.setMul4(m_kAngularVelocity[0], m_kAngularVelocity[0]);
-        S_00dd0260_Vector4 dib;
+        ComputeJacobian_Vector4 dib;
         dib.setMul4(m_kAngularVelocity[1], m_kAngularVelocity[1]);
         dia.mul4(mA.m_vInverseInertiaAndMass);
         dib.mul4(mB.m_vInverseInertiaAndMass);
@@ -193,16 +193,16 @@ struct S_00dd0260_Jacobian
     }
 };
 
-struct S_00dd0260_PadJac
+struct ComputeJacobian_PadJac
 {
-    S_00dd0260_Jacobian* m_kStorage;
-    S_00dd0260_Jacobian* val() const
+    ComputeJacobian_Jacobian* m_kStorage;
+    ComputeJacobian_Jacobian* val() const
     {
         return m_kStorage;
     }
 };
 
-struct S_00dd0260_PadSpu
+struct ComputeJacobian_PadSpu
 {
     float* m_kStorage;
     float* val() const
@@ -211,30 +211,30 @@ struct S_00dd0260_PadSpu
     }
 };
 
-static const double DAT_010c9300 = 1.1920928955078125e-07;
+static const double g_dD6C180Offset_010c9300 = 1.1920928955078125e-07;
 
 // Fills a Jacobian from dir and pos, computes its diagonal plus a small epsilon, stores the inverse in the Jacobian and writes it to invDiagOut.
 // @fnv 0x00dd0260
-void ComputeJacobian(const S_00dd0260_Vector4& dir, const S_00dd0260_Vector4& pos, const S_00dd0260_QueryIn& in,
-                     S_00dd0260_PadJac pjac, S_00dd0260_PadSpu invDiagOut)
+void ComputeJacobian(const ComputeJacobian_Vector4& dir, const ComputeJacobian_Vector4& pos, const ComputeJacobian_QueryIn& in,
+                     ComputeJacobian_PadJac pjac, ComputeJacobian_PadSpu invDiagOut)
 {
-    const S_00dd0260_Accumulator* mA = in.m_pBodyA;
-    const S_00dd0260_Accumulator* mB = in.m_pBodyB;
+    const ComputeJacobian_Accumulator* mA = in.m_pBodyA;
+    const ComputeJacobian_Accumulator* mB = in.m_pBodyB;
 
-    S_00dd0260_Jacobian& jac = *pjac.val();
+    ComputeJacobian_Jacobian& jac = *pjac.val();
     jac.m_kLinearJacobian = dir;
-    S_00dd0260_Vector4 r0;
+    ComputeJacobian_Vector4 r0;
     r0.setSub4(pos, mA->m_kCenterOfMass1);
-    S_00dd0260_Vector4 r1;
+    ComputeJacobian_Vector4 r1;
     r1.setSub4(pos, mB->m_kCenterOfMass1);
-    S_00dd0260_Vector4 vCrossA;
+    ComputeJacobian_Vector4 vCrossA;
     vCrossA.setCross(r0, dir);
-    S_00dd0260_Vector4 vCrossB;
+    ComputeJacobian_Vector4 vCrossB;
     vCrossB.setCross(dir, r1);
-    S_00dd0260_setRotatedDir(jac.m_kAngularVelocity[0], mA->m_kInverseInertiaMatrix, vCrossA);
-    S_00dd0260_setRotatedDir(jac.m_kAngularVelocity[1], mB->m_kInverseInertiaMatrix, vCrossB);
+    ComputeJacobian_setRotatedDir(jac.m_kAngularVelocity[0], mA->m_kInverseInertiaMatrix, vCrossA);
+    ComputeJacobian_setRotatedDir(jac.m_kAngularVelocity[1], mB->m_kInverseInertiaMatrix, vCrossB);
 
-    float diag = jac.getDiag(*mA, *mB) + DAT_010c9300;
+    float diag = jac.getDiag(*mA, *mB) + g_dD6C180Offset_010c9300;
     float* out = invDiagOut.val();
     jac.m_kAngularVelocity[1](3) = diag;
     float invDiag = 1.0f / diag;

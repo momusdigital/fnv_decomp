@@ -4,7 +4,7 @@
 
 void __cdecl NiStream_UnregisterLoader(const char* pcClassName);
 void __cdecl DestroyManager();
-extern bool g_bInitialized_012024d0;
+extern bool g_bNiParticleSDMInitialized_012024d0;
 
 static const char s_sz00[] = "NiMeshParticleSystem";
 static const char s_sz01[] = "NiMeshPSysData";
@@ -60,13 +60,13 @@ static const char s_sz50[] = "NiPSysVortexFieldModifier";
 __declspec(selectany) extern const char g_szShutdownEnd[] = "";
 
 // @fnv 0x00c1a7d0
-// src: COMMUNITY 0x00c1a7d0
+// src: XBOX_RETAIL_PDB 0x00c1a7d0
 // pdb: NiParticleSDM::Shutdown | NiParticleSDM.obj | retail, string-set bridge, high
 void __cdecl NiParticleSDM_Shutdown()
 {
-    if (!g_bInitialized_012024d0)
+    if (!g_bNiParticleSDMInitialized_012024d0)
         return;
-    g_bInitialized_012024d0 = false;
+    g_bNiParticleSDMInitialized_012024d0 = false;
     NiStream_UnregisterLoader(s_sz00);
     NiStream_UnregisterLoader(s_sz01);
     NiStream_UnregisterLoader(s_sz02);
@@ -122,8 +122,8 @@ void __cdecl NiParticleSDM_Shutdown()
 }
 
 #include <windows.h>
-typedef void* (*S_00c1aa00_CreateFunc)();
-void FUN_00a64900(const char* pcName, S_00c1aa00_CreateFunc pfnFunc);
+typedef void* (*Init_CreateFunc)();
+void RegisterLoader(const char* pcName, Init_CreateFunc pfnFunc);
 
 void* NiMeshParticleSystem_CreateObject();
 void* CreateNiMeshPSysData();
@@ -165,7 +165,7 @@ void* CreateC29E50Object();
 void* CreateNiPSysMeshEmitterObject();
 void* CreateModifier();
 void* NiPSysModifierActiveCtlr_CreateObject();
-void* FUN_00c29af0();
+void* CreatePlanarCollider();
 void* NiPSysPositionModifier_CreateObject();
 void* NiPSysRadialFieldModifier_CreateObject();
 void* NiPSysResetOnLoopCtlr_CreateObject();
@@ -177,74 +177,74 @@ void* NiPSysTurbulenceFieldModifier_CreateObject();
 void* NiPSysUpdateCtlr_CreateObject();
 void* NiPSysVortexFieldModifier_CreateObject();
 void* BSStripParticleSystem_CreateObject();
-void* CreateFUN_00c24c90();
+void* NiPSysData_Construct();
 
-bool DAT_012024d0;
-DWORD DAT_012024dc;
+bool g_bNiParticleSDMInitialized;
+DWORD g_uiParticleMainThreadID;
 
-// Registers particle system class factories with FUN_00a64900 and stores the calling thread ID in DAT_012024dc.
+// Registers particle system class factories with RegisterLoader and stores the calling thread ID in g_uiParticleMainThreadID.
 // @fnv 0x00c1aa00
 // src: XBOX_RETAIL_PDB 0x00c1aa00
 // pdb: NiParticleSDM::Init | NiParticleSDM.obj | retail, string-set bridge, high
 void NiParticleSDM_Init()
 {
-    if (DAT_012024d0)
+    if (g_bNiParticleSDMInitialized)
         return;
-    DAT_012024d0 = true;
+    g_bNiParticleSDMInitialized = true;
 
-    FUN_00a64900("NiMeshParticleSystem", NiMeshParticleSystem_CreateObject);
-    FUN_00a64900("NiMeshPSysData", CreateNiMeshPSysData);
-    FUN_00a64900("NiParticleSystem", NiParticleSystem_CreateObject);
-    FUN_00a64900("NiPSysAirFieldAirFrictionCtlr", NiPSysAirFieldAirFrictionCtlr_CreateObject);
-    FUN_00a64900("NiPSysAirFieldInheritVelocityCtlr", NiPSysAirFieldInheritVelocityCtlr_CreateObject);
-    FUN_00a64900("NiPSysAirFieldModifier", CreateAirTmp);
-    FUN_00a64900("NiPSysAirFieldSpreadCtlr", NiPSysAirFieldSpreadCtlr_CreateObject);
-    FUN_00a64900("NiPSysAgeDeathModifier", NiPSysAgeDeathModifier_CreateObject);
-    FUN_00a64900("NiPSysBombModifier", NiPSysBombModifier_CreateObject);
-    FUN_00a64900("NiPSysBoundUpdateModifier", CreateNiPSysModC2D);
-    FUN_00a64900("NiPSysBoxEmitter", NiPSysBoxEmitter_CreateObject);
-    FUN_00a64900("NiPSysColliderManager", NiPSysColliderManager_CreateObject);
-    FUN_00a64900("NiPSysColorModifier", CreateColorModifier);
-    FUN_00a64900("NiPSysCylinderEmitter", NiPSysCylinderEmitter_CreateObject);
-    FUN_00a64900("NiPSysData", NiPSysData_CreateObject);
-    FUN_00a64900("NiPSysDragFieldModifier", NiPSysDragFieldModifier_CreateObject);
-    FUN_00a64900("NiPSysDragModifier", NiPSysDragModifier_CreateObject);
-    FUN_00a64900("NiPSysEmitterCtlr", NiPSysEmitterCtlr_CreateObject);
-    FUN_00a64900("NiPSysEmitterCtlrData", NiPSysEmitterCtlrData_CreateObject);
-    FUN_00a64900("NiPSysEmitterDeclinationCtlr", NiPSysEmitterDeclinationCtlr_CreateObject);
-    FUN_00a64900("NiPSysEmitterDeclinationVarCtlr", NiPSysEmitterDeclinationVarCtlr_CreateObject);
-    FUN_00a64900("NiPSysEmitterInitialRadiusCtlr", NiPSysEmitterInitialRadiusCtlr_CreateObject);
-    FUN_00a64900("NiPSysEmitterLifeSpanCtlr", NiPSysEmitterLifeSpanCtlr_CreateObject);
-    FUN_00a64900("NiPSysEmitterPlanarAngleCtlr", CreatePSysFactoryObjectB52);
-    FUN_00a64900("NiPSysEmitterPlanarAngleVarCtlr", CreatePSysFactoryObject);
-    FUN_00a64900("NiPSysEmitterSpeedCtlr", CreateParticleEmitterAllocation);
-    FUN_00a64900("NiPSysFieldAttenuationCtlr", NiPSysFieldAttenuationCtlr_CreateObject);
-    FUN_00a64900("NiPSysFieldMagnitudeCtlr", NiPSysFieldMagnitudeCtlr_CreateObject);
-    FUN_00a64900("NiPSysFieldMaxDistanceCtlr", NiPSysFieldMaxDistanceCtlr_CreateObject);
-    FUN_00a64900("NiPSysGravityModifier", NiPSysGravityModifier_CreateObject);
-    FUN_00a64900("NiPSysGravityFieldModifier", CreateGravityFieldModifier);
-    FUN_00a64900("NiPSysGravityStrengthCtlr", NiPSysGravityStrengthCtlr_CreateObject);
-    FUN_00a64900("NiPSysGrowFadeModifier", NiPSysGrowFadeModifier_CreateObject);
-    FUN_00a64900("NiPSysInitialRotAngleCtlr", CreateParticleObjectFactory);
-    FUN_00a64900("NiPSysInitialRotAngleVarCtlr", NiPSysInitialRotAngleVarCtlr_CreateObject);
-    FUN_00a64900("NiPSysInitialRotSpeedCtlr", CreateParticleFactoryObject);
-    FUN_00a64900("NiPSysInitialRotSpeedVarCtlr", CreateC29E50Object);
-    FUN_00a64900("NiPSysMeshEmitter", CreateNiPSysMeshEmitterObject);
-    FUN_00a64900("NiPSysMeshUpdateModifier", CreateModifier);
-    FUN_00a64900("NiPSysModifierActiveCtlr", NiPSysModifierActiveCtlr_CreateObject);
-    FUN_00a64900("NiPSysPlanarCollider", FUN_00c29af0);
-    FUN_00a64900("NiPSysPositionModifier", NiPSysPositionModifier_CreateObject);
-    FUN_00a64900("NiPSysRadialFieldModifier", NiPSysRadialFieldModifier_CreateObject);
-    FUN_00a64900("NiPSysResetOnLoopCtlr", NiPSysResetOnLoopCtlr_CreateObject);
-    FUN_00a64900("NiPSysRotationModifier", NiPSysRotationModifier_CreateObject);
-    FUN_00a64900("NiPSysSpawnModifier", NiPSysSpawnModifier_CreateObject);
-    FUN_00a64900("NiPSysSphereEmitter", NiPSysSphereEmitter_CreateObject);
-    FUN_00a64900("NiPSysSphericalCollider", CreateCollider);
-    FUN_00a64900("NiPSysTurbulenceFieldModifier", NiPSysTurbulenceFieldModifier_CreateObject);
-    FUN_00a64900("NiPSysUpdateCtlr", NiPSysUpdateCtlr_CreateObject);
-    FUN_00a64900("NiPSysVortexFieldModifier", NiPSysVortexFieldModifier_CreateObject);
-    FUN_00a64900("BSStripParticleSystem", BSStripParticleSystem_CreateObject);
-    FUN_00a64900("BSStripPSysData", CreateFUN_00c24c90);
+    RegisterLoader("NiMeshParticleSystem", NiMeshParticleSystem_CreateObject);
+    RegisterLoader("NiMeshPSysData", CreateNiMeshPSysData);
+    RegisterLoader("NiParticleSystem", NiParticleSystem_CreateObject);
+    RegisterLoader("NiPSysAirFieldAirFrictionCtlr", NiPSysAirFieldAirFrictionCtlr_CreateObject);
+    RegisterLoader("NiPSysAirFieldInheritVelocityCtlr", NiPSysAirFieldInheritVelocityCtlr_CreateObject);
+    RegisterLoader("NiPSysAirFieldModifier", CreateAirTmp);
+    RegisterLoader("NiPSysAirFieldSpreadCtlr", NiPSysAirFieldSpreadCtlr_CreateObject);
+    RegisterLoader("NiPSysAgeDeathModifier", NiPSysAgeDeathModifier_CreateObject);
+    RegisterLoader("NiPSysBombModifier", NiPSysBombModifier_CreateObject);
+    RegisterLoader("NiPSysBoundUpdateModifier", CreateNiPSysModC2D);
+    RegisterLoader("NiPSysBoxEmitter", NiPSysBoxEmitter_CreateObject);
+    RegisterLoader("NiPSysColliderManager", NiPSysColliderManager_CreateObject);
+    RegisterLoader("NiPSysColorModifier", CreateColorModifier);
+    RegisterLoader("NiPSysCylinderEmitter", NiPSysCylinderEmitter_CreateObject);
+    RegisterLoader("NiPSysData", NiPSysData_CreateObject);
+    RegisterLoader("NiPSysDragFieldModifier", NiPSysDragFieldModifier_CreateObject);
+    RegisterLoader("NiPSysDragModifier", NiPSysDragModifier_CreateObject);
+    RegisterLoader("NiPSysEmitterCtlr", NiPSysEmitterCtlr_CreateObject);
+    RegisterLoader("NiPSysEmitterCtlrData", NiPSysEmitterCtlrData_CreateObject);
+    RegisterLoader("NiPSysEmitterDeclinationCtlr", NiPSysEmitterDeclinationCtlr_CreateObject);
+    RegisterLoader("NiPSysEmitterDeclinationVarCtlr", NiPSysEmitterDeclinationVarCtlr_CreateObject);
+    RegisterLoader("NiPSysEmitterInitialRadiusCtlr", NiPSysEmitterInitialRadiusCtlr_CreateObject);
+    RegisterLoader("NiPSysEmitterLifeSpanCtlr", NiPSysEmitterLifeSpanCtlr_CreateObject);
+    RegisterLoader("NiPSysEmitterPlanarAngleCtlr", CreatePSysFactoryObjectB52);
+    RegisterLoader("NiPSysEmitterPlanarAngleVarCtlr", CreatePSysFactoryObject);
+    RegisterLoader("NiPSysEmitterSpeedCtlr", CreateParticleEmitterAllocation);
+    RegisterLoader("NiPSysFieldAttenuationCtlr", NiPSysFieldAttenuationCtlr_CreateObject);
+    RegisterLoader("NiPSysFieldMagnitudeCtlr", NiPSysFieldMagnitudeCtlr_CreateObject);
+    RegisterLoader("NiPSysFieldMaxDistanceCtlr", NiPSysFieldMaxDistanceCtlr_CreateObject);
+    RegisterLoader("NiPSysGravityModifier", NiPSysGravityModifier_CreateObject);
+    RegisterLoader("NiPSysGravityFieldModifier", CreateGravityFieldModifier);
+    RegisterLoader("NiPSysGravityStrengthCtlr", NiPSysGravityStrengthCtlr_CreateObject);
+    RegisterLoader("NiPSysGrowFadeModifier", NiPSysGrowFadeModifier_CreateObject);
+    RegisterLoader("NiPSysInitialRotAngleCtlr", CreateParticleObjectFactory);
+    RegisterLoader("NiPSysInitialRotAngleVarCtlr", NiPSysInitialRotAngleVarCtlr_CreateObject);
+    RegisterLoader("NiPSysInitialRotSpeedCtlr", CreateParticleFactoryObject);
+    RegisterLoader("NiPSysInitialRotSpeedVarCtlr", CreateC29E50Object);
+    RegisterLoader("NiPSysMeshEmitter", CreateNiPSysMeshEmitterObject);
+    RegisterLoader("NiPSysMeshUpdateModifier", CreateModifier);
+    RegisterLoader("NiPSysModifierActiveCtlr", NiPSysModifierActiveCtlr_CreateObject);
+    RegisterLoader("NiPSysPlanarCollider", CreatePlanarCollider);
+    RegisterLoader("NiPSysPositionModifier", NiPSysPositionModifier_CreateObject);
+    RegisterLoader("NiPSysRadialFieldModifier", NiPSysRadialFieldModifier_CreateObject);
+    RegisterLoader("NiPSysResetOnLoopCtlr", NiPSysResetOnLoopCtlr_CreateObject);
+    RegisterLoader("NiPSysRotationModifier", NiPSysRotationModifier_CreateObject);
+    RegisterLoader("NiPSysSpawnModifier", NiPSysSpawnModifier_CreateObject);
+    RegisterLoader("NiPSysSphereEmitter", NiPSysSphereEmitter_CreateObject);
+    RegisterLoader("NiPSysSphericalCollider", CreateCollider);
+    RegisterLoader("NiPSysTurbulenceFieldModifier", NiPSysTurbulenceFieldModifier_CreateObject);
+    RegisterLoader("NiPSysUpdateCtlr", NiPSysUpdateCtlr_CreateObject);
+    RegisterLoader("NiPSysVortexFieldModifier", NiPSysVortexFieldModifier_CreateObject);
+    RegisterLoader("BSStripParticleSystem", BSStripParticleSystem_CreateObject);
+    RegisterLoader("BSStripPSysData", NiPSysData_Construct);
 
-    DAT_012024dc = GetCurrentThreadId();
+    g_uiParticleMainThreadID = GetCurrentThreadId();
 }

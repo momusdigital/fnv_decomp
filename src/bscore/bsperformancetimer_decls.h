@@ -15,7 +15,7 @@ struct BSPerformanceTimerFrameData
     NiPointer<NiAVObject> object;
     unsigned char tail[8];
 };
-extern BSPerformanceTimerFrameData DAT_011d8830[3];
+extern BSPerformanceTimerFrameData g_akPerformanceTimerFrames[3];
 class PerformanceTimerManager
 {
   public:

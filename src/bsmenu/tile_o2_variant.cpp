@@ -6,14 +6,14 @@
 #include "../../include/MemoryManager.h"
 #include "../../include/NiBound.h"
 
-struct FUN_00bb79d0_class
+struct TileShaderProperty_SetUseScissorTest_Class
 {
     void __thiscall TileShaderProperty_SetUseScissorTest(bool value);
 };
 
 // @fnv 0x00bb79d0
 // src: COMMUNITY 0x00bb79d0
-void __thiscall FUN_00bb79d0_class::TileShaderProperty_SetUseScissorTest(bool value)
+void __thiscall TileShaderProperty_SetUseScissorTest_Class::TileShaderProperty_SetUseScissorTest(bool value)
 {
     *(char*)((char*)this + 0xac) = value;
 }
@@ -26,12 +26,12 @@ struct SharedData_S
 {
     char pad[0xc];
     int m_uiRefCount;
-    void ForwardCall_00a8a670();
+    void FreeMemberAt04();
     void DecRefCount()
     {
         if (--m_uiRefCount == 0)
         {
-            ForwardCall_00a8a670();
+            FreeMemberAt04();
             ::operator delete(this, 0x10);
         }
     }
@@ -90,7 +90,7 @@ struct GeomData_S
 };
 
 // @fnv 0x00a670c0
-// src: XBOX_PDB 0x00a670c0
+// src: XBOX_RETAIL_PDB 0x00a670c0
 // pdb: NiGeometryData::Replace | NiGeometryData.obj | retail, upstream name already matches, high
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod
 // pdb locals: usActiveVertices

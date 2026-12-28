@@ -23,7 +23,7 @@ public:
     bool operator==(const NiPlane& other) const;
     bool operator==(const NiPoint3& point);
 
-    bool FUN_00439090(const NiPlane* other);
+    bool Equal_00439090(const NiPlane* other);
     bool HasEqualComponents(const NiPlane& other);
     bool HasEqualComponents(const NiPoint3& point);
 
@@ -33,6 +33,6 @@ public:
     float Distance(const NiPoint3& kPoint) const;
     const NiPoint3& GetPlaneNormal() const;
     float GetPlaneConstant() const;
-    float FUN_0084d030() const;
+    float BSPerformanceTimer_Start() const;
     void LoadBinary(NiStream& kStream);
 };

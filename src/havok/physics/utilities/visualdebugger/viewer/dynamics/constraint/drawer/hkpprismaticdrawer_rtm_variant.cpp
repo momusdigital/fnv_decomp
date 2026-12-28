@@ -5,7 +5,7 @@
 // src/havok/physics/utilities/visualdebugger/viewer/dynamics/constraint/drawer/hkpprismaticdrawer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/constraint/drawer/hkpprismaticdrawer.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00de7730 FUN_00de7730: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00de7730 DrawPrismaticConstraint: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct
@@ -74,21 +74,21 @@ struct Simulation
     void hkpConstraintDrawer_updateCommonParameters(Input*, Matrix*, Matrix*);
     void hkpConstraintDrawer_drawPivots(int, int);
     void hkpConstraintDrawer_drawBodyFrames(int, int);
-    void ComputeValues_00de7730(Input*, Draw*, int, int);
+    void DrawPrismaticConstraint(Input*, Draw*, int, int);
 };
 extern "C" unsigned int __cdecl PackColorBigEndian(float, float, float, float);
 
 // @fnv 0x00de7730
-// src: GUESS 0x00de7730 (confidence: low)
-void Simulation::ComputeValues_00de7730(Input* input, Draw* draw, int a, int b)
+// src: GUESS 0x00de7730 (confidence: high)
+void Simulation::DrawPrismaticConstraint(Input* input, Draw* draw, int a, int b)
 {
     Shape* shape = input->unk00c;
     unk0c0.hkpPrimitiveDrawer_setDisplayHandler(draw);
     Matrix transform0, transform1;
     hkpConstraintDrawer_updateCommonParameters(input, &transform0, &transform1);
     // Matrix has the hkTransform layout (rotation columns + translation); 0x00c7f640 = hkVector4::_setTransformedPos.
-    unk050.setTransformedPos_00c7f640(reinterpret_cast<const hkTransform&>(transform0), shape->unk090);
-    unk040.setTransformedPos_00c7f640(reinterpret_cast<const hkTransform&>(transform1), shape->unk050);
+    unk050.SetTransformedPoint_00c7f640(reinterpret_cast<const hkTransform&>(transform0), shape->unk090);
+    unk040.SetTransformedPoint_00c7f640(reinterpret_cast<const hkTransform&>(transform1), shape->unk050);
     hkpConstraintDrawer_drawPivots(a, b);
     hkpConstraintDrawer_drawBodyFrames(a, b);
     hkVector4 dir0, dir1;

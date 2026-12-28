@@ -12,23 +12,23 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 #include "havok/hkpSphereShape.h"
 #include "../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../include/hkMonitorStream.h"
-extern char const* const g_01268970_arg1;
+extern char const* const hkpConvexTransformShapeBaseClass_arg1;
 void __cdecl hkReferencedObject_calcContentStatistics(char const* const*, char const* const*);
 void __cdecl hkpSphereShape_calcContentStatistics(char const* const* a1, char const* const* a2);
-extern int DAT_010cb5ac;
-struct FUN_00cd8160
+extern int hkpSphereShape_vtable;
+struct ConstructSphereShape_Class
 {
-    FUN_00cd8160(float radius);
+    ConstructSphereShape_Class(float radius);
 };
 int __cdecl hkpSphereShape_ReturnOne();
 int __stdcall hkpSphereShape_ReturnConstant_0x20(int a1, int a2);
-// Exe 0x00cd85c0 FUN_00cd85c0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cd85c0 CastRayAgainstSphere: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 
 extern "C" LocalM128 _mm_load_ps1(const float*);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
-struct Shape_00cd8100
+struct GetAabb_Shape
 {
     int unk00;
     int unk04;
@@ -36,7 +36,7 @@ struct Shape_00cd8100
     int unk0c;
     float m_fSphereRadius;
 };
-struct Vec_00cd8100
+struct GetAabb_Vec
 {
     int unk00;
     int unk04;
@@ -52,23 +52,23 @@ struct Vec_00cd8100
     int unk2c;
     LocalM128 m_pos;
 };
-struct Aabb_00cd8100
+struct GetAabb_Aabb
 {
     LocalM128 m_kMinimumCorner;
     LocalM128 m_kMaximumCorner;
 };
-struct Shape_00cd8100_cls
+struct GetAabb_Shape_cls
 {
-    void GetAabb(const Vec_00cd8100* t, float tol, Aabb_00cd8100* out);
-    Shape_00cd8100 self;
+    void GetAabb(const GetAabb_Vec* t, float tol, GetAabb_Aabb* out);
+    GetAabb_Shape self;
 };
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long DAT_0126835c;
-extern const char DAT_010cb5f4[];
-extern const char DAT_010c41f8[];
-void* __cdecl Object_ProcessAndReturnValue_00cd85c0(void* pvResult, float fValue, int a, int b);
+extern unsigned long g_pMonitorStream_0126835c;
+extern const char str_TtrcSphere[];
+extern const char g_CFFCF0TimerEnd_010c41f8[];
+void* __cdecl CastRayAgainstSphere(void* pvResult, float fValue, int a, int b);
 class HostCD81
 {
   public:
@@ -96,7 +96,7 @@ extern "C" LocalM128 _mm_unpacklo_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
 extern "C" int _mm_movemask_ps(LocalM128);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
 class RayMask
@@ -275,7 +275,7 @@ static __forceinline void transposeVectors(LocalM128& r0, LocalM128& r1, LocalM1
     r3 = _mm_shuffle_ps(t2, t3, 0xdd);
 }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
 struct ProbeSphere : hkpSphereShape
@@ -298,14 +298,14 @@ struct __declspec(align(16)) CentreVectorCD80
     }
 };
 CentreVectorCD80 __stdcall hkpSphereShape_getCentreImpl();
-struct FUN_00cd8140_Result
+struct hkpSphereShape_getCollisionSpheresImpl_Result
 {
     int unk00;
     int unk04;
     int unk08;
     float unk0C;
 };
-struct FUN_00cd8140_Obj
+struct hkpSphereShape_getCollisionSpheresImpl_Class
 {
     int unk00;
     int unk04;
@@ -313,7 +313,7 @@ struct FUN_00cd8140_Obj
     int unk0C;
     float unk10;
 
-    void hkpSphereShape_getCollisionSpheresImpl(FUN_00cd8140_Result* result);
+    void hkpSphereShape_getCollisionSpheresImpl(hkpSphereShape_getCollisionSpheresImpl_Result* result);
 };
 void __stdcall hkpSphereShape_getFirstVertex(float* output);
 
@@ -340,7 +340,7 @@ struct RayIn
     LocalM128 m_vTo;
 };
 
-extern const LocalM128 DAT_010ec7f0;
+extern const LocalM128 ones_010ec7f0;
 
 static __forceinline float dot3(LocalM128 a, LocalM128 b)
 {
@@ -356,13 +356,13 @@ static __forceinline LocalM128 lerp(LocalM128 a, LocalM128 b, const float& t)
 {
     LocalM128 scalar = _mm_load_ss(&t);
     LocalM128 ts = _mm_shuffle_ps(scalar, scalar, 0);
-    LocalM128 one = DAT_010ec7f0;
+    LocalM128 one = ones_010ec7f0;
     return _mm_add_ps(_mm_mul_ps(a, _mm_sub_ps(one, ts)), _mm_mul_ps(b, ts));
 }
 
 // @fnv 0x00cd85c0
-// src: GUESS 0x00cd85c0 (confidence: low)
-FnvBool __cdecl Object_ProcessAndReturnValue_00cd85c0(float radius, const RayIn& input, RayHit& results)
+// src: GUESS 0x00cd85c0 (confidence: high)
+FnvBool __cdecl CastRayAgainstSphere(float radius, const RayIn& input, RayHit& results)
 {
     float extra, p2, gap, disc, negative, root, nearDist;
     LocalM128 point;

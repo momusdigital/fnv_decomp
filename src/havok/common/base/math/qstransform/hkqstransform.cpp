@@ -35,12 +35,12 @@ bool* Matrix::HasFiniteValues(bool* pbFinite)
 }
 
 #include <xmmintrin.h>
-struct S_00ce5070_Vector4
+struct hkQsTransform_Vector4
 {
     __m128 m_vComponents;
 };
 
-extern const S_00ce5070_Vector4 DAT_010c7170;
+extern const hkQsTransform_Vector4 g_rowMask_010c7170;
 
 
 #include "../../../../../../include/hkRotation.h"
@@ -55,16 +55,16 @@ extern const S_00ce5070_Vector4 DAT_010c7170;
 #include "../../../../../../include/hkTransform.h"
 
 
-// Copies rotation and translation from a Transform into the QsTransform, and sets scale to the constant DAT_010c7170.
+// Copies rotation and translation from a Transform into the QsTransform, and sets scale to the constant g_rowMask_010c7170.
 // @fnv 0x00ce5070
-// src: COMMUNITY 0x00ce5070
+// src: XBOX_RETAIL_PDB 0x00ce5070
 // pdb: hkQsTransform::setFromTransformNoScale | hkQsTransform.obj | retail, upstream name already matches, high
 // pdb params: transform
 void hkQsTransform::setFromTransformNoScale(const hkTransform& transform)
 {
-    m_rotation.FUN_00cb26e0(transform.m_rotation);
+    m_rotation.SetFromRotation_00cb26e0(transform.m_rotation);
     m_vTranslation.m_vComponents = transform.m_vTranslation;
-    m_vScale.m_vComponents = DAT_010c7170.m_vComponents;
+    m_vScale.m_vComponents = g_rowMask_010c7170.m_vComponents;
 }
 
 class CB2FC0Object
@@ -73,7 +73,7 @@ class CB2FC0Object
     void hkRotation_set(void* snapshot);
 };
 
-class FUN_00ce50b0_cls
+class CopyRotationAndTranslationToTarget_Class
 {
   public:
     void CopyRotationAndTranslationToTarget(CB2FC0Object* target);
@@ -83,7 +83,7 @@ class FUN_00ce50b0_cls
 // src: GUESS 0x00ce50b0 (confidence: medium)
 // pdb: hkQsTransform::copyToTransformNoScale | hkQsTransform.obj | retail, object-file run extension, low
 // pdb params: transformOut
-void FUN_00ce50b0_cls::CopyRotationAndTranslationToTarget(CB2FC0Object* target)
+void CopyRotationAndTranslationToTarget_Class::CopyRotationAndTranslationToTarget(CB2FC0Object* target)
 {
     Matrix* self = (Matrix*)this;
     target->hkRotation_set(&self->values[4]);
@@ -92,12 +92,12 @@ void FUN_00ce50b0_cls::CopyRotationAndTranslationToTarget(CB2FC0Object* target)
 }
 
 #include "../../../../../../include/hkVector4.h"
-struct FUN_008cd6a0_Class
+struct set_Class
 {
     hkVector4 row0, row1, row2;
     void hkRotation_set(void*);
 };
-struct FUN_00cdf250_class
+struct hkMatrix3_View
 {
     hkVector4 row0, row1, row2;
     void hkMatrix3_setMul(int*, int);
@@ -115,7 +115,7 @@ struct QsTransformFloats
     float scaleX, scaleY, scaleZ;
     void BuildMatrixFromRotationScaleAndPosition(int);
 };
-// Builds a matrix from rotation, scale, and position, then passes out to FUN_00cb2050.
+// Builds a matrix from rotation, scale, and position, then passes out to CopyMaskedMatrixRows.
 // @fnv 0x00ce51f0
 // src: GUESS 0x00ce51f0 (confidence: medium)
 // pdb: hkQsTransform::get4x4ColumnMajor | hkQsTransform.obj | retail, object-file run extension, low
@@ -123,16 +123,16 @@ struct QsTransformFloats
 // pdb locals: scaMatrix, rotMatrix, temp, rotSca
 void QsTransformFloats::BuildMatrixFromRotationScaleAndPosition(int out)
 {
-    FUN_008cd6a0_Class rotMatrix;
+    set_Class rotMatrix;
     rotMatrix.hkRotation_set(&rotationX);
-    FUN_00cdf250_class scaleMatrix;
+    hkMatrix3_View scaleMatrix;
     *(__m128*)&scaleMatrix.row0 = _mm_setzero_ps();
     scaleMatrix.row0.x = scaleX;
     *(__m128*)&scaleMatrix.row1 = _mm_setzero_ps();
     scaleMatrix.row1.y = scaleY;
     *(__m128*)&scaleMatrix.row2 = _mm_setzero_ps();
     scaleMatrix.row2.z = scaleZ;
-    FUN_00cdf250_class combinedMatrix;
+    hkMatrix3_View combinedMatrix;
     combinedMatrix.hkMatrix3_setMul((int*)&rotMatrix, (int)&scaleMatrix);
     TransformMatrix resultMatrix;
     *(__m128*)&resultMatrix.row0 = *(__m128*)&combinedMatrix.row0;
@@ -142,7 +142,7 @@ void QsTransformFloats::BuildMatrixFromRotationScaleAndPosition(int out)
     resultMatrix.CopyMaskedMatrixRows(out);
 }
 
-struct S_00ce5290_Vector4
+struct SetFromInput_Vector4
 {
     float x, y, z, w;
     __m128& q()
@@ -155,20 +155,20 @@ struct S_00ce5290_Vector4
     }
 };
 
-struct S_00ce5290_Bool
+struct SetFromInput_Bool
 {
     char m_cBooleanValue;
-    S_00ce5290_Bool(bool b)
+    SetFromInput_Bool(bool b)
     {
         m_cBooleanValue = b;
     }
 };
 
-struct S_00ce5290_Result
+struct SetFromInput_Result
 {
-    S_00ce5290_Vector4 m_v0;
-    S_00ce5290_Vector4 m_v1;
-    S_00ce5290_Vector4 m_v2;
+    SetFromInput_Vector4 m_v0;
+    SetFromInput_Vector4 m_v1;
+    SetFromInput_Vector4 m_v2;
     char unk30;
     char unk31;
     short unk32;
@@ -221,24 +221,24 @@ struct S_00ce5290_Result
     int unkEC;
 };
 
-void hkMathUtil_decompose4x4ColTransform(const void* matrixIn, S_00ce5290_Result* decompOut);
+void hkMathUtil_decompose4x4ColTransform(const void* matrixIn, SetFromInput_Result* decompOut);
 
-struct S_00ce5290
+struct SetFromInput_Class
 {
-    S_00ce5290_Vector4 m_v0;
-    S_00ce5290_Vector4 m_v1;
-    S_00ce5290_Vector4 m_v2;
-    S_00ce5290_Bool SetFromInput(const void* input);
+    SetFromInput_Vector4 m_v0;
+    SetFromInput_Vector4 m_v1;
+    SetFromInput_Vector4 m_v2;
+    SetFromInput_Bool SetFromInput(const void* input);
 };
 
-// Calls FUN_00d72e90 to compute a result from input, copies the three vector fields into m_v0, m_v1, m_v2, and returns whether res.unk31 is zero.
+// Calls decompose4x4ColTransform to compute a result from input, copies the three vector fields into m_v0, m_v1, m_v2, and returns whether res.unk31 is zero.
 // @fnv 0x00ce5290
 // pdb: hkQsTransform::set4x4ColumnMajor | hkQsTransform.obj | retail, object-file run extension, low
 // pdb params: p
 // pdb locals: decomposition
-S_00ce5290_Bool S_00ce5290::SetFromInput(const void* input)
+SetFromInput_Bool SetFromInput_Class::SetFromInput(const void* input)
 {
-    __declspec(align(16)) S_00ce5290_Result result;
+    __declspec(align(16)) SetFromInput_Result result;
     hkMathUtil_decompose4x4ColTransform(input, &result);
     m_v0.q() = result.m_v0.q();
     m_v1.q() = result.m_v1.q();

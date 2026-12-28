@@ -17,7 +17,7 @@ inline hkRotation::hkRotation() {}
 struct __declspec(align(16)) DisplayBoxVector
 {
     float x, y, z, w;
-    void setTransformedPos_00c7f640(const hkTransform& t, const DisplayBoxVector& p);
+    void SetTransformedPoint_00c7f640(const hkTransform& t, const DisplayBoxVector& p);
     void set(const DisplayBoxVector& o)
     {
         *(__m128*)&x = *(const __m128*)&o.x;
@@ -58,6 +58,7 @@ struct hkBoxGeometry
 };
 
 // @fnv 0x00de2050
+// src: XBOX_RETAIL_PDB 0x00de2050
 // pdb: hkDisplayBox::getWireframeGeometry | hkDisplayBox.obj | retail, vtable slot, high
 // pdb params: lines, a
 // pdb locals: points, v
@@ -75,7 +76,7 @@ void hkBoxGeometry::GetEdgeLines(hkVector4Array& lines, hkMemoryAllocator& a)
             halfExtent.y *= -1.0;
         if (iVertex & 4)
             halfExtent.z *= -1.0;
-        verts[iVertex].setTransformedPos_00c7f640(m_kMotionTransform, halfExtent);
+        verts[iVertex].SetTransformedPoint_00c7f640(m_kMotionTransform, halfExtent);
     }
 
     int n = 0;
@@ -150,10 +151,10 @@ struct ShapeD22DC0 : public ReferencedD22DC0
     hkTransform m_kMotionTransform;
     int m_type;
 };
-struct FUN_00d58510 : public ShapeD22DC0
+struct hkDisplayCylinder : public ShapeD22DC0
 {
-    FUN_00d58510(const Vector4D22DC0& kA, const Vector4D22DC0& kB, float fRadius, int iA, int iB) throw();
-    virtual ~FUN_00d58510() throw();
+    hkDisplayCylinder(const Vector4D22DC0& kA, const Vector4D22DC0& kB, float fRadius, int iA, int iB) throw();
+    virtual ~hkDisplayCylinder() throw();
     Vector4D22DC0 m_kA;
     Vector4D22DC0 m_kB;
     float m_fBoundRadius;
@@ -162,9 +163,10 @@ struct FUN_00d58510 : public ShapeD22DC0
 };
 
 // @fnv 0x00d58510
+// src: GUESS 0x00d58510 (confidence: medium)
 // pdb: hkDisplayCylinder::hkDisplayCylinder | hkDisplayCylinder.obj | retail, object-file run extension, low
 // pdb params: top, bottom, radius, numSides, numHeightSegments
-FUN_00d58510::FUN_00d58510(const Vector4D22DC0& kA, const Vector4D22DC0& kB, float afBoundRadius, int iA,
+hkDisplayCylinder::hkDisplayCylinder(const Vector4D22DC0& kA, const Vector4D22DC0& kB, float afBoundRadius, int iA,
                            int iB) throw()
     : ShapeD22DC0(9), m_iA(iA), m_iB(iB)
 {

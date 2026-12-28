@@ -115,23 +115,23 @@ public:
     DialogueActor* Second();
     DialogueActor* Target();
     void CopyFromPackage(TESForm*);
-    void Copy_009ee060(TESForm* apCopy);
-    unsigned short GetSaveSize_009ef560();
-    void SaveGame_009ef6e0();
-    void InitLoadGame_009f0740(BGSLoadFormBuffer* apLoadGameBuffer);
-    void LoadGame_009f0460(BGSLoadFormBuffer* apLoadGameBuffer);
+    void Copy(TESForm* apCopy);
+    unsigned short DialoguePackage_GetSaveSize();
+    void DialoguePackage_SaveGame();
+    void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void DialoguePackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     void LoadSaveData();
     void ResolveReferences();
     void* Destroy(unsigned int flags);
-    void FUN_0083dec0();
+    void MenuTopic_Class();
     bool IsPointerMatch(const void* apValue);
     unsigned char GetByteAtBC();
-    Actor* FUN_008d80e0(); // 0x008d80e0
+    Actor* GetProcessInteger(); // 0x008d80e0
     Actor* DialoguePackage_GetActorStartedConversation(); // 0x009ee040
-    bool FUN_008e95e0(); // 0x008e95e0
-    bool FUN_008e95a0(); // 0x008e95a0
-    void FUN_008e9600(int); // 0x008e9600
+    bool GetByteAtOffsetC0(); // 0x008e95e0
+    bool GetByteAtBD(); // 0x008e95a0
+    void SetByteAtOffsetC2(int); // 0x008e9600
     bool __thiscall DialoguePackage_GetTargetContinueMoving();
-    bool FUN_0087eed0();                     // 0x0087eed0 (HighProcess::Update 0x008eeec0)
+    bool GetByteAtOffsetBE();                     // 0x0087eed0 (HighProcess::Update 0x008eeec0)
     void DialoguePackage_Speak(bool process);
 };

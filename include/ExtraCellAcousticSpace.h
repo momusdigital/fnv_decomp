@@ -10,7 +10,7 @@ class ExtraCellAcousticSpace : public BSExtraData
 public:
     ExtraCellAcousticSpace(BGSAcousticSpace*);
     bool Compare(BSExtraData* apCompare) override;
-    bool FUN_0040f000(BSExtraData* apCompare);
+    bool ExtraCellAcousticSpace_Compare(BSExtraData* apCompare);
 
     BGSAcousticSpace* pSpace; // src: XBOX_RETAIL_PDB +0xc (old: m_pPathingCell)
 };

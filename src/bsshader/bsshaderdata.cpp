@@ -98,7 +98,7 @@ struct ShaderPropertyConversionData
 typedef char _sizecheck_BSShaderData[sizeof(ShaderPropertyConversionData) == 184 ? 1 : -1];
 #endif
 #line 97
-struct FUN_00bb0180_shell : public ShaderPropertyConversionData
+struct BSShaderData : public ShaderPropertyConversionData
 {
     void BSShaderData_Convert(NiAVObject*, unsigned int);
 };
@@ -108,7 +108,7 @@ struct FUN_00bb0180_shell : public ShaderPropertyConversionData
 // src: XBOX_RETAIL_PDB 0x00bb0180
 // pdb: BSShaderData::Convert | BSShaderData.obj | retail, call graph (shared callers), high
 // pdb params: apTarget, auiProperties
-void FUN_00bb0180_shell::BSShaderData_Convert(NiAVObject* apTarget, unsigned int auiProperties)
+void BSShaderData::BSShaderData_Convert(NiAVObject* apTarget, unsigned int auiProperties)
 {
     if (auiProperties & 1)
         BSShaderData_AddShaderProperty(apTarget);
@@ -118,13 +118,13 @@ void FUN_00bb0180_shell::BSShaderData_Convert(NiAVObject* apTarget, unsigned int
         BSShaderData_AddAlphaProperty(apTarget);
 }
 
-extern int DAT_012005e0;
+extern int g_spSharedResource;
 
 // The unused EDX parameter preserves the original ECX-based member entry convention.
 // @fnv 0x00bb0490
 void __fastcall ClearPrecipitationTextureStages(BSShader* shader, void*)
 {
-    shader->ClearTextureStages(reinterpret_cast<NiD3DPass*>(DAT_012005e0));
+    shader->ClearTextureStages(reinterpret_cast<NiD3DPass*>(g_spSharedResource));
 }
 
 #include "../../include/_D3DXMACRO.h"
@@ -156,7 +156,7 @@ template <class T> struct ShaderPtr
         return *this;
     }
 };
-extern ShaderPtr<NiD3DPixelShader> DAT_012005c8[2];
+extern ShaderPtr<NiD3DPixelShader> g_aspSmall[2];
 void* _fnv_zlib_memset(void*, int, unsigned int);
 int _sprintf_s(char*, unsigned int, const char*, ...);
 struct PrecipShaderDef
@@ -186,7 +186,7 @@ void __fastcall PrecipitationShader_LoadPixelShaders(BSShader* shader, void*)
     {
         BSShader::GetShaderPath(ShaderDefs[i].pFile, acPath);
         _sprintf_s(acName, 260, "PRECIP%03i.pso", i);
-        DAT_012005c8[i] = shader->CompilePixelShader(acPath, ShaderDefs[i].Macros,
+        g_aspSmall[i] = shader->CompilePixelShader(acPath, ShaderDefs[i].Macros,
                                              NiD3DGPUProgramCache::GetPixelShaderProfile(false), acName);
     }
 }
@@ -201,7 +201,7 @@ inline void NiD3DVertexShader::DecRefCount()
     if (InterlockedDecrement(reinterpret_cast<long volatile*>(&m_uiRefCount)) == 0)
         DeleteThis();
 }
-extern ShaderPtr<NiD3DVertexShader> DAT_012005d0[4];
+extern ShaderPtr<NiD3DVertexShader> g_aspLarge[4];
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 
 // @fnv 0x00bb01c0
@@ -241,7 +241,7 @@ void __fastcall PrecipitationShader_LoadVertexShaders(BSShader* shader, void*)
         char shaderPath[260];
         BSShader::GetShaderPath(shaderDefs[i].pFile, shaderPath);
         _sprintf_s(shaderName, 260, "PRECIP%03i.vso", i);
-        DAT_012005d0[i] =
+        g_aspLarge[i] =
             shader->CompileVertexShader(shaderPath, shaderDefs[i].Macros, NiD3DGPUProgramCache::GetVertexShaderProfile(), shaderName);
     }
 }

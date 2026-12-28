@@ -13,32 +13,32 @@ struct Host_CreatureInit;
 
 struct FormObj_CreatureInit
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 
 struct Sub30_CreatureInit
 {
-    void FUN_0047d8b0(void*);
+    void TESActorBaseData_InitItem(void*);
     int u00, u04, u08, u0c, u10, u14, u18, u1c, u20, u24, u28, u2c, u30;
-    bool FUN_00461580(unsigned int) const;
-    unsigned int FUN_0059bb30();
+    bool TESForm_LoadGameDataOLD(unsigned int) const;
+    unsigned int GetThreadID_0059bb30();
 };
 
 struct Sub64_CreatureInit
 {
-    void FUN_00481bb0(void*);
+    void TESContainer_InitItem(void*);
     int u00, u04, u08;
 };
 
 struct Sub70_CreatureInit
 {
-    void FUN_0047beb0(void*);
+    void BGSTouchSpellForm_InitItem(void*);
     int u00, u04, u08;
 };
 
 struct Sub7c_CreatureInit
 {
-    void FUN_0048d400(void*);
+    void TESSpellList_InitItem(void*);
     int u00, u04, u08, u0c, u10;
 };
 
@@ -72,14 +72,14 @@ struct Subdc_CreatureInit
     struct ScriptInit
     {
         int u00, u04, u08;
-        void FUN_0048cd90(void*);
+        void TESScriptableForm_InitItem(void*);
     } script;
     int u24;
 };
 
 struct Sub104_CreatureInit
 {
-    void FUN_00478be0(void*);
+    void BGSDestructibleObjectForm_InitItem(void*);
     int u00, u04;
     int u08, u0c;
 };
@@ -224,36 +224,36 @@ struct Host_CreatureInit
     int m_154;
     BGSListForm* m_158;
 
-    bool FUN_004013e0() const;
-    void* FUN_00484e60(int);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    bool IsFormInitialized() const;
+    void* TESForm_GetFile(int);
+    unsigned int GetFormID_0084e3a0_2();
     void TESObjectREFR_SetHasTemp3D(bool);
-    void FUN_00484ab0(int);
+    void SetInitializationState_00484ab0(int);
     void TESCreature_InitItem();
 };
 
-extern "C" void __cdecl FUN_00485d50(unsigned int*, void*);
+extern "C" void __cdecl AddCompileIndex(unsigned int*, void*);
 extern "C" class TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void __cdecl Warning_005b5e40(const char*, ...);
 TESCombatStyle* __cdecl TESCombatStyle_GetDefaultCombatStyle();
-extern "C" const char DAT_010495e0[], DAT_01049598[], DAT_01049548[], DAT_010494f8[], DAT_0102c740[], DAT_010494bc[];
+extern "C" const char str_MASTERFILESoundCreatureNotFoundIn[], str_MASTERFILEInvalidSoundCreatureOn[], str_MASTERFILECombatStyleNotFoundIn[], str_MASTERFILEBodyPartDataNotFoundIn[], str_MASTERFILECouldNotFindImpactDataSet[], str_CouldNotFindListFormForWeapon[];
 
 // @fnv 0x005f9340
-// src: XBOX_PDB 0x005f9340
+// src: XBOX_RETAIL_PDB 0x005f9340
 // pdb: TESCreature::InitItem | TESCreature.obj | retail, string-set bridge, high
 // pdb locals: itempInt, tempint
 void Host_CreatureInit::TESCreature_InitItem()
 {
     unsigned int formId;
-    if (FUN_004013e0())
+    if (IsFormInitialized())
         return;
-    m_dc.script.FUN_0048cd90(this);
-    m_64.FUN_00481bb0(this);
-    m_7c.FUN_0048d400(this);
-    m_70.FUN_0047beb0(this);
+    m_dc.script.TESScriptableForm_InitItem(this);
+    m_64.TESContainer_InitItem(this);
+    m_7c.TESSpellList_InitItem(this);
+    m_70.BGSTouchSpellForm_InitItem(this);
     m_90.TESAIForm_InitItem(this);
-    m_30.FUN_0047d8b0(this);
-    m_104.FUN_00478be0(this);
+    m_30.TESActorBaseData_InitItem(this);
+    m_104.BGSDestructibleObjectForm_InitItem(this);
     if (m_30.u04 & 1)
     {
         m_30.u04 &= ~0x40;
@@ -262,20 +262,20 @@ void Host_CreatureInit::TESCreature_InitItem()
         m_30.u04 &= ~0x40000;
         m_30.u04 &= ~0x800000;
     }
-    if (!m_30.FUN_00461580(0x100))
+    if (!m_30.TESForm_LoadGameDataOLD(0x100))
     {
         unsigned int soundId = (unsigned int)m_128;
         if (soundId)
         {
-            FUN_00485d50(&soundId, FUN_00484e60(-1));
+            AddCompileIndex(&soundId, TESForm_GetFile(-1));
             m_128 = (struct Host_CreatureInit*)dynamic_cast<TESCreature*>(TESForm_GetFormByNumericID(soundId));
             if (!m_128)
             {
-                Warning_005b5e40(DAT_010495e0, soundId, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), v76());
+                Warning_005b5e40(str_MASTERFILESoundCreatureNotFoundIn, soundId, GetFormID_0084e3a0_2(), v76());
             }
-            else if (m_128 == this || m_128->m_30.FUN_0059bb30())
+            else if (m_128 == this || m_128->m_30.GetThreadID_0059bb30())
             {
-                Warning_005b5e40(DAT_01049598, m_128->v76(), m_128->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), v76(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                Warning_005b5e40(str_MASTERFILEInvalidSoundCreatureOn, m_128->v76(), m_128->GetFormID_0084e3a0_2(), v76(), GetFormID_0084e3a0_2());
                 m_128 = 0;
             }
         }
@@ -285,11 +285,11 @@ void Host_CreatureInit::TESCreature_InitItem()
         unsigned int combatId = (unsigned int)v98();
         if (combatId)
         {
-            FUN_00485d50(&combatId, FUN_00484e60(-1));
+            AddCompileIndex(&combatId, TESForm_GetFile(-1));
             m_140 = dynamic_cast<TESCombatStyle*>(TESForm_GetFormByNumericID(combatId));
             if (!m_140)
             {
-                Warning_005b5e40(DAT_01049548, combatId, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), v76());
+                Warning_005b5e40(str_MASTERFILECombatStyleNotFoundIn, combatId, GetFormID_0084e3a0_2(), v76());
             }
         }
     }
@@ -300,41 +300,41 @@ void Host_CreatureInit::TESCreature_InitItem()
         unsigned int bodyId = (unsigned int)m_144;
         if (bodyId)
         {
-            FUN_00485d50(&bodyId, FUN_00484e60(-1));
+            AddCompileIndex(&bodyId, TESForm_GetFile(-1));
             m_144 = dynamic_cast<BGSBodyPartData*>(TESForm_GetFormByNumericID(bodyId));
             if (!m_144)
             {
-                Warning_005b5e40(DAT_010494f8, bodyId, GetHavokWorldObjectCountInSceneGraph_0084e3a0(), v76());
+                Warning_005b5e40(str_MASTERFILEBodyPartDataNotFoundIn, bodyId, GetFormID_0084e3a0_2(), v76());
             }
         }
     }
     formId = (unsigned int)m_14c;
     if (formId)
     {
-        FUN_00485d50(&formId, FUN_00484e60(-1));
+        AddCompileIndex(&formId, TESForm_GetFile(-1));
         m_14c = dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(formId));
         if (!m_14c)
-            Warning_005b5e40(DAT_0102c740, formId, v76(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            Warning_005b5e40(str_MASTERFILECouldNotFindImpactDataSet, formId, v76(), GetFormID_0084e3a0_2());
     }
     formId = (unsigned int)m_158;
     if (formId)
     {
-        FUN_00485d50(&formId, FUN_00484e60(-1));
+        AddCompileIndex(&formId, TESForm_GetFile(-1));
         m_158 = dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(formId));
         if (!m_158)
-            Warning_005b5e40(DAT_010494bc, formId, v76(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            Warning_005b5e40(str_CouldNotFindListFormForWeapon, formId, v76(), GetFormID_0084e3a0_2());
     }
     if (m_90.packages.Size() <= 0)
         TESObjectREFR_SetHasTemp3D(true);
-    FUN_00484ab0(1);
+    SetInitializationState_00484ab0(1);
 }
 
-namespace fnv_005fb270 {
+namespace fnv_LoadGame {
 ::TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int formId);
 
 struct TESCreatureCall_1b30
 {
-    void LoadGame_005f1b30(int a1, int aiCurrentFlags);
+    void TESActorBase_LoadGame(int a1, int aiCurrentFlags);
 };
 
 struct TESCreatureCall_0d00
@@ -352,13 +352,13 @@ __if_exists(::TESCreature::m_ucField00)
 }
 
 // @fnv 0x005fb270
-// src: XBOX_PDB 0x005fb270
+// src: XBOX_RETAIL_PDB 0x005fb270
 // pdb: TESCreature::LoadGame | TESCreature.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: icombatstyleID, pcombatstyle
 void TESCreatureLoad::TESCreature_LoadGame(int aiFlags, int aiCurrentFlags)
 {
-    ((TESCreatureCall_1b30*)this)->LoadGame_005f1b30(aiFlags, aiCurrentFlags);
+    ((TESCreatureCall_1b30*)this)->TESActorBase_LoadGame(aiFlags, aiCurrentFlags);
     if (aiFlags & 0x200)
     {
         ((TESCreatureCall_0d00*)this)->TESForm_LoadGameDataOLD(&m_ucField00, 1);
@@ -376,4 +376,4 @@ void TESCreatureLoad::TESCreature_LoadGame(int aiFlags, int aiCurrentFlags)
         }
     }
 }
-}  // namespace fnv_005fb270
+}  // namespace fnv_LoadGame

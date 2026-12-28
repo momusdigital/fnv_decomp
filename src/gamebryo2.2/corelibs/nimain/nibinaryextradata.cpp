@@ -7,10 +7,10 @@
 #include "../../../../include/NiBinaryStream.h"
 #include "../../../../include/NiStream.h"
 
-extern int DAT_0102e394;
+extern int NiBinaryExtraData_vtable;
 
 // @fnv 0x00a7f8e0
-// src: EXE 0x00a7f8e0
+// src: XBOX_RETAIL_PDB 0x00a7f8e0
 // pdb: NiBinaryExtraData::CreateObject | NiBinaryExtraData.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiBinaryExtraData_CreateObject()
@@ -18,8 +18,8 @@ void* __cdecl NiBinaryExtraData_CreateObject()
     void* p = BSFadeNode::operator new(0x14);
     if (p)
     {
-        ((NiExtraData*)p)->FUN_00a7b2e0();
-        *reinterpret_cast<void**>(p) = &DAT_0102e394;
+        ((NiExtraData*)p)->NiExtraData_Class();
+        *reinterpret_cast<void**>(p) = &NiBinaryExtraData_vtable;
         *reinterpret_cast<int*>(reinterpret_cast<char*>(p) + 0x10) = 0;
         *reinterpret_cast<int*>(reinterpret_cast<char*>(p) + 0xc) = 0;
         return p;
@@ -65,14 +65,14 @@ template <class T> inline void ReadBinaryValue(NiStream& stream, T* array, unsig
 
 void* NiMalloc(unsigned int size);
 
-// Calls FUN_00a7b4a0, reads m_uiSize from the stream, and if nonzero allocates m_pData and reads m_uiSize bytes into it.
+// Calls NiExtraData_LoadBinary, reads m_uiSize from the stream, and if nonzero allocates m_pData and reads m_uiSize bytes into it.
 // @fnv 0x00a7f9a0
-// src: XBOX_PDB 0x00a7f9a0
+// src: XBOX_RETAIL_PDB 0x00a7f9a0
 // pdb: NiBinaryExtraData::LoadBinary | NiBinaryExtraData.obj | retail, vtable slot, high
 // pdb params: kStream
-void NiBinaryExtraData::LoadBinary_00a7f9a0(NiStream& kStream)
+void NiBinaryExtraData::NiBinaryExtraData_LoadBinary(NiStream& kStream)
 {
-    FUN_00a7b4a0(kStream);
+    NiExtraData_LoadBinary(kStream);
     ReadBinaryValue(kStream, m_uiSize);
     if (m_uiSize <= 0)
         return;
@@ -80,8 +80,8 @@ void NiBinaryExtraData::LoadBinary_00a7f9a0(NiStream& kStream)
     ReadBinaryValue(kStream, m_pData, m_uiSize);
 }
 
-namespace fnv_00a7fa20 {
-// FUN_00a7fa20 - NiBinaryExtraData::SaveBinary (vtable slot 22 of
+namespace fnv_SaveBinary {
+// SaveBinary - NiBinaryExtraData::SaveBinary (vtable slot 22 of
 // NiBinaryExtraData, overriding NiExtraData::SaveBinary).
 //
 //   this  : the extra-data object
@@ -103,16 +103,16 @@ struct FadeNode
     int (*unk0c)(FadeNode* node, void* arg2, unsigned int arg3, int* arg4, int arg5);
 };
 
-}  // namespace fnv_00a7fa20
+}  // namespace fnv_SaveBinary
 
 // @fnv 0x00a7fa20
-// src: XBOX_PDB 0x00a7fa20
+// src: XBOX_RETAIL_PDB 0x00a7fa20
 // pdb: NiBinaryExtraData::SaveBinary | NiBinaryExtraData.obj | retail, vtable slot, high
 // pdb params: kStream
-void NiBinaryExtraData::SaveBinary_00a7fa20(NiStream* kStream)
+void NiBinaryExtraData::NiBinaryExtraData_SaveBinary(NiStream* kStream)
 {
-    this->FUN_00a7b2c0(kStream);
-    fnv_00a7fa20::FadeNode* node = *reinterpret_cast<fnv_00a7fa20::FadeNode**>(reinterpret_cast<char*>(kStream) + 0x250);
+    this->NiExtraData_SaveBinary(kStream);
+    fnv_SaveBinary::FadeNode* node = *reinterpret_cast<fnv_SaveBinary::FadeNode**>(reinterpret_cast<char*>(kStream) + 0x250);
     {
         int flag = 4;
         node->unk04 += node->unk0c(node, &this->m_uiSize, 4, &flag, 1);
@@ -120,7 +120,7 @@ void NiBinaryExtraData::SaveBinary_00a7fa20(NiStream* kStream)
     unsigned int count = this->m_uiSize;
     if (count > 0)
     {
-        fnv_00a7fa20::FadeNode* node = *reinterpret_cast<fnv_00a7fa20::FadeNode**>(reinterpret_cast<char*>(kStream) + 0x250);
+        fnv_SaveBinary::FadeNode* node = *reinterpret_cast<fnv_SaveBinary::FadeNode**>(reinterpret_cast<char*>(kStream) + 0x250);
         void* data = this->m_pData;
         {
             int flag = 1;
@@ -129,58 +129,59 @@ void NiBinaryExtraData::SaveBinary_00a7fa20(NiStream* kStream)
     }
 }
 
-extern unsigned int DAT_011f4ab8;
-extern char str_0109df4c[];
+extern unsigned int g_kNiBinaryExtraDataRTTI;
+extern char str_MUiSize[];
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(unsigned int v);
 void* __cdecl NiGetViewerString_00a7d510(const char* fmt, void* v);
 
 // @fnv 0x00a7fa90
-// src: XBOX_PDB 0x00a7fa90
+// src: XBOX_RETAIL_PDB 0x00a7fa90
 // pdb: NiBinaryExtraData::GetViewerStrings | NiBinaryExtraData.obj | retail, vtable slot, high
 // pdb params: pStrings
-void NiBinaryExtraData::GetViewerStrings_00a7fa90(NiStream* pStrings)
+void NiBinaryExtraData::NiBinaryExtraData_GetViewerStrings(NiStream* pStrings)
 {
-    FUN_00a7b580(pStrings);
-    void* r = NiViewerStrings_NiGetViewerString_Title(DAT_011f4ab8);
+    NiExtraData_GetViewerStrings(pStrings);
+    void* r = NiViewerStrings_NiGetViewerString_Title(g_kNiBinaryExtraDataRTTI);
     unsigned int a = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pStrings) + 0x0a);
     if (a >= *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pStrings) + 0x08))
     {
-        pStrings->FUN_0096ad30(a + *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pStrings) + 0x0e));
+        pStrings->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(a + *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pStrings) + 0x0e));
     }
-    pStrings->FUN_0096ae90(a, reinterpret_cast<const unsigned int*>(&r));
-    r = NiGetViewerString_00a7d510(str_0109df4c, data);
+    pStrings->SetAt_0096ae90(a, reinterpret_cast<const unsigned int*>(&r));
+    r = NiGetViewerString_00a7d510(str_MUiSize, data);
     a = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pStrings) + 0x0a);
     if (a >= *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pStrings) + 0x08))
     {
-        pStrings->FUN_0096ad30(a + *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pStrings) + 0x0e));
+        pStrings->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(a + *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pStrings) + 0x0e));
     }
-    pStrings->FUN_0096ae90(a, reinterpret_cast<const unsigned int*>(&r));
+    pStrings->SetAt_0096ae90(a, reinterpret_cast<const unsigned int*>(&r));
 }
 
-struct FUN_00cb9c70_cls
+struct NiExtraData_View
 {
     bool Check(int);
 };
 // @fnv 0x00a89ae0
-// src: XBOX_PDB 0x00a89ae0
+// src: XBOX_RETAIL_PDB 0x00a89ae0
 bool NiBinaryExtraData::RegisterStreamables_00a89ae0(void* a)
 {
-    return ((FUN_00cb9c70_cls*)this)->Check(reinterpret_cast<int>(a));
+    return ((NiExtraData_View*)this)->Check(reinterpret_cast<int>(a));
 }
 
-extern void __cdecl FUN_00a7b3b0();
+extern void __cdecl NiExtraData_LinkObject();
 // @fnv 0x00a9af00
-// src: XBOX_PDB 0x00a9af00
+// src: XBOX_DEBUG_PDB 0x00a9af00
 // pdb: NiBinaryExtraData::LinkObject | NiBinaryExtraData.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl NiBinaryExtraData_LinkObject()
 {
-    FUN_00a7b3b0();
+    NiExtraData_LinkObject();
 }
 
 #include <string.h>
 // Returns true when pkOther is non-null, has the same m_uiSize, and its m_pByteBuffer matches this one via memcmp.
 // @fnv 0x00a7f870
+// src: XBOX_DEBUG_PDB 0x00a7f870
 // pdb: NiBinaryExtraData::IsEqual | NiBinaryExtraData.obj | debug, upstream name already matches, high
 // pdb params: pObject
 // pdb locals: pExtra
@@ -200,11 +201,11 @@ extern void* __cdecl NiMalloc(unsigned int stSize);
 
 // Creates a new NiBinaryExtraData, copies member data, and duplicates the byte buffer when m_uiSize is non-zero.
 // @fnv 0x00a7f920
-// src: XBOX_PDB 0x00a7f920
+// src: XBOX_RETAIL_PDB 0x00a7f920
 // pdb: NiBinaryExtraData::CreateClone | NiBinaryExtraData.obj | retail, vtable slot, high
 // pdb params: kCloning
 // pdb locals: pkObject
-NiExtraData* NiBinaryExtraData::CreateClone_00a7f920(CloningProcess& kCloning)
+NiExtraData* NiBinaryExtraData::CreateClone(CloningProcess& kCloning)
 {
     NiBinaryExtraData* pkClone = (NiBinaryExtraData*)NiBinaryExtraData_CreateObject();
     CopyMembers_00a7b330(pkClone, &kCloning);

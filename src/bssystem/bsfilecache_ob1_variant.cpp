@@ -5,7 +5,7 @@
 
 #include "bsfilecache.h"
 
-BSFileCache* FUN_00aff100();
+BSFileCache* BSFileCache_QInstance();
 
 inline bool IsCacheFinished(BSFileCache* m_pAabbCache)
 {
@@ -18,25 +18,25 @@ inline bool IsCachePaused(BSFileCache* m_pAabbCache)
            m_pAabbCache->eFileCacheState == FILE_CACHING_FORCE_PAUSED;
 }
 
-struct Cls00b01220
+struct AutoPauseFileCaching
 {
     unsigned char unk00;
-    Cls00b01220* __thiscall AutoPauseFileCaching_AutoPauseFileCaching(int apMessage);
+    AutoPauseFileCaching* __thiscall AutoPauseFileCaching_AutoPauseFileCaching(int apMessage);
 };
 
 // @fnv 0x00b01220
-// src: COMMUNITY 0x00b01220
+// src: XBOX_RETAIL_PDB 0x00b01220
 // pdb: AutoPauseFileCaching::AutoPauseFileCaching | BSFileCache.obj | retail, upstream name already matches, high
 // pdb params: apMessage
-Cls00b01220* __thiscall Cls00b01220::AutoPauseFileCaching_AutoPauseFileCaching(int apMessage)
+AutoPauseFileCaching* __thiscall AutoPauseFileCaching::AutoPauseFileCaching_AutoPauseFileCaching(int apMessage)
 {
-    BSFileCache* pCache1 = FUN_00aff100();
+    BSFileCache* pCache1 = BSFileCache_QInstance();
     if (!IsCacheFinished(pCache1))
     {
-        BSFileCache* pCache2 = FUN_00aff100();
+        BSFileCache* pCache2 = BSFileCache_QInstance();
         this->unk00 = IsCachePaused(pCache2);
 
-        BSFileCache* pCache3 = FUN_00aff100();
+        BSFileCache* pCache3 = BSFileCache_QInstance();
         if (pCache3->eFileCacheState == FILE_CACHING_IN_PROGRESS)
         {
             pCache3->eFileCacheState = FILE_CACHING_PAUSED;
@@ -46,8 +46,8 @@ Cls00b01220* __thiscall Cls00b01220::AutoPauseFileCaching_AutoPauseFileCaching(i
     return this;
 }
 
-BSFileCache* FUN_00aff100();
-class FUN_00b012a0_cls
+BSFileCache* BSFileCache_QInstance();
+class AutoPauseFileCaching_View
 {
   public:
     unsigned char m_00;
@@ -56,12 +56,12 @@ class FUN_00b012a0_cls
 // @fnv 0x00b012a0
 // src: XBOX_RETAIL_PDB 0x00b012a0
 // pdb: AutoPauseFileCaching::~AutoPauseFileCaching | BSFileCache.obj | retail, object-file run extension, high
-void FUN_00b012a0_cls::AutoPauseFileCaching_dtor()
+void AutoPauseFileCaching_View::AutoPauseFileCaching_dtor()
 {
-    BSFileCache* cache = FUN_00aff100();
+    BSFileCache* cache = BSFileCache_QInstance();
     if (!IsCacheFinished(cache) && m_00 == 0)
     {
-        BSFileCache* cache2 = FUN_00aff100();
+        BSFileCache* cache2 = BSFileCache_QInstance();
         if (cache2->eFileCacheState == FILE_CACHING_PAUSED)
             cache2->eFileCacheState = FILE_CACHING_IN_PROGRESS;
     }

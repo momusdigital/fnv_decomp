@@ -5,16 +5,17 @@
 #include "../../../../../include/hkReferencedObject.h"
 #include "../../../../../include/hkVtableClassRegistry.h"
 
-struct FUN_00d47770
+struct hkRefVariant_View
 {
     hkReferencedObject* m_pObject;
     void __thiscall SetObject(hkReferencedObject* object, int extra);
 };
 
 // @fnv 0x00d47770
+// src: XBOX_DEBUG_PDB 0x00d47770
 // pdb: hkRefVariant::set | hkRefVariant.obj | debug, call graph, medium
 // pdb params: o, k
-void __thiscall FUN_00d47770::SetObject(hkReferencedObject* object, int extra)
+void __thiscall hkRefVariant_View::SetObject(hkReferencedObject* object, int extra)
 {
     if (object)
         object->addReference();
@@ -23,7 +24,7 @@ void __thiscall FUN_00d47770::SetObject(hkReferencedObject* object, int extra)
     m_pObject = object;
 }
 
-extern hkVtableClassRegistry* DAT_01269b10;
+extern hkVtableClassRegistry* g_pVtableClassRegistry;
 
 struct ReferencedObjectHolder
 {
@@ -32,17 +33,17 @@ struct ReferencedObjectHolder
 };
 
 // @fnv 0x00d477a0
-// src: HAVOK_LIB 0x00d477a0
+// src: XBOX_DEBUG_PDB 0x00d477a0
 // pdb: hkRefVariant::getClass | hkRefVariant.obj | debug, upstream name already matches, high
 void* ReferencedObjectHolder::hkRefVariant_getClass()
 {
     hkReferencedObject* object = m_pObject;
     if (object)
-        return const_cast<hkClass*>(DAT_01269b10->GetClassFromVirtualInstance(object));
+        return const_cast<hkClass*>(g_pVtableClassRegistry->GetClassFromVirtualInstance(object));
     return 0;
 }
 
-extern int DAT_010cf9c8;
+extern int hkBinaryTagfileWriter_vtable;
 
 struct SetBlk
 {
@@ -51,17 +52,17 @@ struct SetBlk
     unsigned short f06;
 };
 
-extern int(__thiscall* DAT_010cf9d4)(SetBlk* object, int value, int extra, int result);
+extern int(__thiscall* g_pfnSaveTagfile)(SetBlk* object, int value, int extra, int result);
 
 extern "C" int stub_a(void);
 extern "C" int stub_b(void);
 extern "C" int stub_c(void);
 
-// FUN_00d48560 is reached by the game with a private register convention:
+// saveTagfile is reached by the game with a private register convention:
 // the enable flag arrives in eax, the extra word in edx, the value on the
 // stack. The trailing stub_caller exists only so VC9 negotiates that
 // convention for the out-of-line body above.
-// If enable is set, builds a SetBlk with f06=1 and f00 pointing to DAT_010cf9c8, then calls DAT_010cf9d4; otherwise returns 1.
+// If enable is set, builds a SetBlk with f06=1 and f00 pointing to hkBinaryTagfileWriter_vtable, then calls g_pfnSaveTagfile; otherwise returns 1.
 // @fnv 0x00d48560
 // src: XBOX_RETAIL_PDB 0x00d48560
 // pdb: _saveTagfile | hkSerializeUtil.obj | retail, object-file gap fill, high
@@ -72,8 +73,8 @@ static __declspec(noinline) int _saveTagfile(int enable, int extra, int value)
     if (enable)
     {
         v.f06 = 1;
-        v.f00 = (void*)&DAT_010cf9c8;
-        return DAT_010cf9d4(&v, value, enable, extra);
+        v.f00 = (void*)&hkBinaryTagfileWriter_vtable;
+        return g_pfnSaveTagfile(&v, value, enable, extra);
     }
     return 1;
 }
@@ -84,8 +85,8 @@ int stub_caller(void)
 }
 
 // @fnv 0x00d48620
-// src: GUESS 0x00d48620 (confidence: low)
-int __cdecl Object_ForwardCall_00d48620(int iThirdArg, int iFirstArg, int iUnused)
+// src: GUESS 0x00d48620 (confidence: medium)
+int __cdecl SaveTagfileWithDefaults(int iThirdArg, int iFirstArg, int iUnused)
 {
     return _saveTagfile(iFirstArg, 0, iThirdArg);
 }

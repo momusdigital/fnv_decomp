@@ -10,7 +10,7 @@ public:
     ~PathBuilderDetailedPathInfos();
 
     void Clear(bool abFree);
-    Nav*& FUN_00877a30(unsigned);
+    Nav*& NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned);
     NavMeshInfo*& GetFirstForm();
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
 

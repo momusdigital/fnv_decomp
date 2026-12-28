@@ -56,21 +56,21 @@ class LocalPoint3Ext
     AimVector SubtractIntoVector(const AimVector& point) const;
     LocalPoint3Ext SubtractIntoVector(const NiPoint3& point) const;
     NiPoint3* SubtractIntoVector(NiPoint3* output, const NiPoint3& point) const;
-    AimVector FUN_00439e90(const AimVector& point) const;
-    bool FUN_00439090(const AimVector& point) const;
-    float FUN_00457990() const;
+    AimVector ProjectileLaunched_00439e90(const AimVector& point) const;
+    bool Equal_00439090(const AimVector& point) const;
+    float Length_00457990() const;
     void Unitize_004a0c10();
-    void FUN_006815c0();
-    float FUN_004a7290() const;
-    float FUN_00457910();
-    LocalPoint3Ext& ComputeValue_0063c8a0(const NiPoint3& point);
+    void GetItem_Class_006815c0();
+    float BSMultiBound_QShape() const;
+    float NiPoint3_UnitizeGetLength();
+    LocalPoint3Ext& AddTo_0063c8a0(const NiPoint3& point);
     NiPoint3 GetNegatedVector() const;
 };
-extern int DAT_0109cb9c;
-void __fastcall ReleaseStorage_00a5a390(void* p);
-struct FUN_00a6fae0_Class
+extern int g_NiCameraVftable_0109cb9c;
+void __fastcall BaseTeardown(void* p);
+struct DestroyNiCamera_Class
 {
-    void __thiscall UpdateFields_00a6fae0();
+    void __thiscall DestroyNiCamera();
 };
 // Lazily create the shader property for this geometry, picking the shader type by whether the geometry is skinned.
 class B9F30MemoryManager
@@ -255,16 +255,16 @@ class B9F30Owner
     B9F30Property* WaterShaderProperty_GetWaterPass(B9F30Geometry* apGeometry);
 };
 
-struct B006815c0
+struct NiMatrix3_View
 {
     float m11, m12, m13, m14, m21, m22, m23, m24, m31, m32, m33, m34, m41, m42, m43, m44;
-    B006815c0();
+    NiMatrix3_View();
 };
 struct NiMatrix
 {
     float m11, m12, m13, m14, m21, m22, m23, m24, m31, m32, m33, m34, m41, m42, m43, m44;
     void* CopyFrom(const void*);
-    NiMatrix ProcessAndReturnValue_004ed140(const NiMatrix&);
+    NiMatrix MultiplyMatrix(const NiMatrix&);
 };
 struct NiMatrixEx : NiMatrix
 {
@@ -293,13 +293,13 @@ struct WaterPlaneHost
     void TESWaterSystem_SetClipPlane(float, float, float, float, int);
 };
 // @fnv 0x004ecef0
-// src: COMMUNITY 0x004ecef0
+// src: XBOX_RETAIL_PDB 0x004ecef0
 // pdb: TESWaterSystem::SetClipPlane | TESWater.obj | retail, upstream name already matches, high
 // pdb params: afData, aiPlane
 // pdb locals: kD3DView, kplane, kclipplane, kD3DProj, kview, kinv, koutplane, kprojection, kworldtoclip
 void WaterPlaneHost::TESWaterSystem_SetClipPlane(float x, float y, float z, float w, int unused)
 {
-    B006815c0 view, projection, inverse;
+    NiMatrix3_View view, projection, inverse;
     NiMatrixEx translated;
     translated.CopyFrom(BSShaderManager_GetRenderer()->GetOffset980());
     translated.m41 =
@@ -310,7 +310,7 @@ void WaterPlaneHost::TESWaterSystem_SetClipPlane(float x, float y, float z, floa
         -reinterpret_cast<LocalPoint3Ext*>(BSShader_GetCameraWorldTranslate())->Dot(NiPoint3(translated.m13, translated.m23, translated.m33));
     NiMatrixEx project;
     project.CopyFrom(BSShaderManager_GetRenderer()->GetOffsetPointer());
-    NiMatrix transform = translated.ProcessAndReturnValue_004ed140(project);
+    NiMatrix transform = translated.MultiplyMatrix(project);
     D3DXMatrixInverse(&inverse, 0, &transform);
     D3DXMatrixTranspose(&transform, &inverse);
     hkVector4 plane, result;

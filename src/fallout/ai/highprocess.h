@@ -121,7 +121,7 @@ bool HighProcess::IsAsleep() const
 }
 
 // @fnv 0x008d93f0
-double HighProcess::GetDetectionStrength(void)
+float HighProcess::GetDetectionStrength(void)
 {
     return fDetectionTimer;
 }
@@ -339,7 +339,7 @@ void HighProcess::SetCombatAlerted(bool value)
 // @fnv 0x008d9570
 void HighProcess::StopAllActorSounds()
 {
-    fDetectionModifierTimer = *originalRuntimeFloatSetting244.Float();
+    fDetectionModifierTimer = *fDetectionActionTimer.Float();
 }
 
 // @fnv 0x008d8e60

@@ -7,29 +7,29 @@
 #include "../../../../include/NiPoint3.h"
 #include "../../../../include/Setting.h"
 
-struct FUN_009b7040_shell
+struct GetField168_Class
 {
     float GetField168();
 };
 
 // @fnv 0x009b7040
-float FUN_009b7040_shell::GetField168()
+float GetField168_Class::GetField168()
 {
     return *(float*)((char*)this + 0x168);
 }
 
-struct FUN_009b73b0_shell
+struct GetByteAtOffset_Class
 {
     char GetByteAtOffset() const;
 };
 
 // @fnv 0x009b73b0
-char FUN_009b73b0_shell::GetByteAtOffset() const
+char GetByteAtOffset_Class::GetByteAtOffset() const
 {
     return *(char*)((char*)this + 0x1c8);
 }
 
-struct FUN_009b7840_shell
+struct RaiseMaxValue_Class
 {
     void RaiseMaxValue(float a);
 };
@@ -38,7 +38,7 @@ struct FUN_009b7840_shell
 // @fnv 0x009b7840
 // pdb: HitData::HitData | HitData.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSWeightedRandom<BGSBodyPart *>::BSWeightedRandom<BGSBodyPart *>
-void FUN_009b7840_shell::RaiseMaxValue(float afValue)
+void RaiseMaxValue_Class::RaiseMaxValue(float afValue)
 {
     if (afValue > *((float*)((char*)this + 0x5c)))
     {
@@ -66,8 +66,8 @@ bool ActionPoints_IsMeleeAttackAction(int a)
     }
 }
 
-extern float DAT_011f4270;
-extern float DAT_011f4274;
+extern float g_fZeroVectorY;
+extern float g_fZeroVectorZ;
 
 extern NiPoint3 _NiPoint3_ZERO;
 
@@ -98,7 +98,7 @@ class HitData
     float fBonusMult; // src: XBOX_RETAIL_PDB +0x5c (old: m_fHitValueAtOffset5C)
     int iRefCount; // src: XBOX_RETAIL_PDB +0x60 (old: BackgroundTask)
     void ClearData_009b4dc0();
-    void Copy_009b4ec0(const HitData& src);
+    void CopyHitData(const HitData& src);
 };
 
 // @fnv 0x009b4dc0
@@ -128,33 +128,33 @@ void HitData::ClearData_009b4dc0()
     fBonusMult = 0.0f;
 }
 
-struct GlobalObject_00869f00
+struct ConstructNavMeshArray_GlobalObject
 {
     void Clear(bool a);
 };
 
-extern int DAT_0108f9e8;
+extern int BSSimpleArray_PAVBGSBodyPart_vtable;
 
-struct FUN_009b7970_shell
+struct BSSimpleArray_BGSBodyPart_1024_View
 {
     void InitializeAndClear();
 };
 
 // @fnv 0x009b7970
-void FUN_009b7970_shell::InitializeAndClear()
+void BSSimpleArray_BGSBodyPart_1024_View::InitializeAndClear()
 {
-    *reinterpret_cast<int*>(this) = (int)&DAT_0108f9e8;
-    reinterpret_cast<GlobalObject_00869f00*>(this)->Clear(true);
+    *reinterpret_cast<int*>(this) = (int)&BSSimpleArray_PAVBGSBodyPart_vtable;
+    reinterpret_cast<ConstructNavMeshArray_GlobalObject*>(this)->Clear(true);
 }
 
-struct FUN_009b7010_shell
+struct Projectile_GetMovementDirection_Class
 {
     NiPoint3& Projectile_GetMovementDirection(NiPoint3& akDest);
 };
 // Copies the NiPoint3 stored at offset 0x104 of this object into akDest and returns it.
 // @fnv 0x009b7010
 // src: COMMUNITY 0x009b7010
-NiPoint3& FUN_009b7010_shell::Projectile_GetMovementDirection(NiPoint3& akDest)
+NiPoint3& Projectile_GetMovementDirection_Class::Projectile_GetMovementDirection(NiPoint3& akDest)
 {
     akDest = *reinterpret_cast<const NiPoint3*>(reinterpret_cast<const char*>(this) + 0x104);
     return akDest;
@@ -164,17 +164,17 @@ struct AX
 {
     void BSSimpleArray_float_1024_InitialSetup(unsigned int a, unsigned int b);
 };
-struct FUN_009b7940_shell
+struct Initialize_Class
 {
     int* vtable;
     void BSSimpleArray_float_1024_InitialSetup(unsigned int a, unsigned int b);
-    FUN_009b7940_shell* Initialize();
+    Initialize_Class* Initialize();
 };
-// Sets the vtable to DAT_0108f9e8, calls FUN_006b3eb0 with 0, 0, and returns this.
+// Sets the vtable to BSSimpleArray_PAVBGSBodyPart_vtable, calls BSSimpleArray_float_1024_InitialSetup with 0, 0, and returns this.
 // @fnv 0x009b7940
-FUN_009b7940_shell* FUN_009b7940_shell::Initialize()
+Initialize_Class* Initialize_Class::Initialize()
 {
-    vtable = &DAT_0108f9e8;
+    vtable = &BSSimpleArray_PAVBGSBodyPart_vtable;
     BSSimpleArray_float_1024_InitialSetup(0, 0);
     return this;
 }
@@ -197,7 +197,7 @@ void WeightedResultList::BSWeightedRandom_BGSBodyPart_AddWeightedResult(BGSBodyP
 }
 
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_009ca4c0_shell
+struct VATS_COMMAND
 {
     void VATS_COMMAND_dtor();
 };
@@ -205,7 +205,7 @@ struct FUN_009ca4c0_shell
 // @fnv 0x009ca4c0
 // src: XBOX_DEBUG_PDB 0x009ca4c0
 // pdb: VATS_COMMAND::~VATS_COMMAND | VATS.obj | debug, call graph, high
-void FUN_009ca4c0_shell::VATS_COMMAND_dtor()
+void VATS_COMMAND::VATS_COMMAND_dtor()
 {
     if (*(void**)((char*)this + 0x14))
     {
@@ -220,23 +220,24 @@ struct BaseS
     char data[12];
     BaseS();
 };
-struct FUN_009b4d90
+struct ConstructHitData_Class
 {
     char _pad[56];
     BaseS m1;
     BaseS m2;
-    FUN_009b4d90();
+    ConstructHitData_Class();
 };
-// Constructs the object by calling FUN_009b4dc0 on this.
+// Constructs the object by calling ClearData on this.
 // @fnv 0x009b4d90
-FUN_009b4d90::FUN_009b4d90()
+// src: GUESS 0x009b4d90 (confidence: high)
+ConstructHitData_Class::ConstructHitData_Class()
 {
     ((HitData*)this)->ClearData_009b4dc0();
 }
 
 // @fnv 0x009b4ec0
-// src: XBOX_PDB 0x009b4ec0
-void HitData::Copy_009b4ec0(const HitData& src)
+// src: GUESS 0x009b4ec0 (confidence: high)
+void HitData::CopyHitData(const HitData& src)
 {
     pAggressor = src.pAggressor;
     pTarget = src.pTarget;
@@ -295,13 +296,13 @@ struct SpawnLocal
     unsigned int unk60;
     unsigned int unk64;
     SpawnLocal();
-    void FUN_00407e00(unsigned int a, bool b);
+    void SetFlag(unsigned int a, bool b);
 };
 
 void __cdecl SetContextInfo(SpawnLocal* apData, SpawnObj* apVATSCommand);
 
 // @fnv 0x009b4fe0
-// src: COMMUNITY 0x009b4fe0
+// src: XBOX_RETAIL_PDB 0x009b4fe0
 // pdb: HitData::PredictVATSCommandHealthDamage | HitData.obj | retail, upstream name already matches, high
 // pdb params: apVATSCommand
 // pdb locals: hitData, bsuccess
@@ -312,8 +313,8 @@ float __cdecl HitData_PredictVATSCommandHealthDamage(SpawnObj* apVATSCommand)
         return 0.0f;
     }
     SpawnLocal L;
-    L.FUN_00407e00(0x800, true);
-    L.FUN_00407e00(0x1000, true);
+    L.SetFlag(0x800, true);
+    L.SetFlag(0x1000, true);
     unsigned char saved = apVATSCommand->flag4;
     apVATSCommand->flag4 = 1;
     SetContextInfo(&L, apVATSCommand);
@@ -334,32 +335,33 @@ struct SpawnedBase
     {}
 };
 
-struct FUN_009b7870 : SpawnedBase
+struct ConstructSpawnedObject_Class : SpawnedBase
 {
     unsigned int unk00[4];
     SpawnedSub m10;
     unsigned int m20;
-    FUN_009b7870();
+    ConstructSpawnedObject_Class();
 };
 
 // Initializes the object by setting m20 to 0.
 // @fnv 0x009b7870
-FUN_009b7870::FUN_009b7870()
+// src: GUESS 0x009b7870 (confidence: low)
+ConstructSpawnedObject_Class::ConstructSpawnedObject_Class()
 {
     m20 = 0;
 }
 
 void __cdecl ApplyPerkModifiers(int aeEntry, Actor* apActor, ...);
 float __cdecl GetWeaponDPS(void* apOwner, void* apWeapon);
-float& __fastcall Setting_Float_00403e20(float* apSetting);
-unsigned int __cdecl FUN_00487f50();
-extern unsigned int DAT_011ca278;
-extern int DAT_011ce46c;
-extern int DAT_011ce858;
-extern int DAT_011ce57c;
-extern const double DAT_01012060;
+float& __fastcall Float_00403e20(float* apSetting);
+unsigned int __cdecl Random_00487f50();
+extern unsigned int g_uiConditionFunctionState_011ca278;
+extern int fVATSCriticalChanceBonus;
+extern int fCombatSneakAttackBonusMult;
+extern int fCombatUnarmedCritDamageMult;
+extern const double _gModifierZero_01012060;
 
-struct FUN_009b7060_weapon
+struct ApplyCriticalHit_weapon
 {
     unsigned short GetShortAtOffset1C0();
     bool GetByteAtOffset();
@@ -373,26 +375,26 @@ struct ActorDetectionQuery
     bool Actor_LineOfSight(int, Actor*, int, int, int);
 };
 
-struct FUN_009b7060_shell
+struct ApplyCriticalHit_Class
 {
     Actor* pSource;
     Actor* pTarget;
     char pad[0x14 - 0x08];
     float afDamageAmount;
     char padCur[0x30 - 0x18];
-    FUN_009b7060_weapon* pWeapon;
+    ApplyCriticalHit_weapon* pWeapon;
     char kad[0x50 - 0x34];
     unsigned int uiValue;
     int iValue;
     bool EffectSetting_IsFlagSetAny(int aeFlag);
-    void FUN_00407e00(int aeFlag, bool abSet);
+    void SetFlag(int aeFlag, bool abSet);
     void ApplyCriticalHit();
 };
 
 // @fnv 0x009b7060
 // pdb: HitData::CheckCriticalStrike | HitData.obj | retail, call graph, low
 // pdb locals: fchance, fcriticalBonus, idieRoll, icurrentdetection, blineSight, puseWeapon
-void FUN_009b7060_shell::ApplyCriticalHit()
+void ApplyCriticalHit_Class::ApplyCriticalHit()
 {
     if (pTarget && reinterpret_cast<MagicTarget*>((char*)pTarget + 0x94)->CanReceiveMagicEffects())
         return;
@@ -401,45 +403,45 @@ void FUN_009b7060_shell::ApplyCriticalHit()
 
     float fLimbDamage4 = 0.0f;
     float fCritChance =
-        GetWeaponDPS(pSource ? (char*)pSource + 0xa4 : 0, pWeapon ? pWeapon : (FUN_009b7060_weapon*)DAT_011ca278);
-    ApplyPerkModifiers(1, pSource, pWeapon ? pWeapon : (FUN_009b7060_weapon*)DAT_011ca278, pTarget, &fCritChance);
-    ApplyPerkModifiers(0x24, pTarget, pWeapon ? pWeapon : (FUN_009b7060_weapon*)DAT_011ca278, pSource, &fCritChance);
+        GetWeaponDPS(pSource ? (char*)pSource + 0xa4 : 0, pWeapon ? pWeapon : (ApplyCriticalHit_weapon*)g_uiConditionFunctionState_011ca278);
+    ApplyPerkModifiers(1, pSource, pWeapon ? pWeapon : (ApplyCriticalHit_weapon*)g_uiConditionFunctionState_011ca278, pTarget, &fCritChance);
+    ApplyPerkModifiers(0x24, pTarget, pWeapon ? pWeapon : (ApplyCriticalHit_weapon*)g_uiConditionFunctionState_011ca278, pSource, &fCritChance);
     if (iValue)
-        fCritChance += Setting_Float_00403e20((float*)&DAT_011ce46c);
+        fCritChance += Float_00403e20((float*)&fVATSCriticalChanceBonus);
     fCritChance *= 10.0;
 
     if (pSource && pSource->IsPlayerRef() && pTarget && pTarget->IsActor() &&
-        !pTarget->HasHealth(false) && pSource->FUN_004997b0() &&
+        !pTarget->HasHealth(false) && pSource->Actor_IsSneaking() &&
         !pTarget->IsCombatTargetHostile(pSource))
     {
         bool cDetected = reinterpret_cast<ActorDetectionQuery*>(pTarget)->Actor_LineOfSight(0, pSource, 1, 0, 0);
         int iDetection = pTarget->CalculateDetectionLevel(0, pSource, &cDetected, false, 0, false, 0);
         if (iDetection <= 0)
         {
-            fCritChance *= Setting_Float_00403e20((float*)&DAT_011ce858);
-            FUN_00407e00(0x400, true);
+            fCritChance *= Float_00403e20((float*)&fCombatSneakAttackBonusMult);
+            SetFlag(0x400, true);
         }
     }
 
-    int iNewRoll = FUN_00487f50() % 1000;
+    int iNewRoll = Random_00487f50() % 1000;
     if (iNewRoll < (int)fCritChance)
     {
-        FUN_00407e00(4, true);
-        FUN_009b7060_weapon* pCritWeapon = pWeapon ? pWeapon : (FUN_009b7060_weapon*)DAT_011ca278;
+        SetFlag(4, true);
+        ApplyCriticalHit_weapon* pCritWeapon = pWeapon ? pWeapon : (ApplyCriticalHit_weapon*)g_uiConditionFunctionState_011ca278;
         if (pCritWeapon)
         {
             fLimbDamage4 =
-                pWeapon ? (double)pWeapon->GetShortAtOffset1C0() : afDamageAmount * Setting_Float_00403e20((float*)&DAT_011ce57c);
+                pWeapon ? (double)pWeapon->GetShortAtOffset1C0() : afDamageAmount * Float_00403e20((float*)&fCombatUnarmedCritDamageMult);
             ApplyPerkModifiers(2, pSource, pCritWeapon, pTarget, &fLimbDamage4);
-            if (fLimbDamage4 > DAT_01012060)
+            if (fLimbDamage4 > _gModifierZero_01012060)
                 afDamageAmount += fLimbDamage4;
-            FUN_00407e00(8, pCritWeapon->GetByteAtOffset());
+            SetFlag(8, pCritWeapon->GetByteAtOffset());
             uiValue = pCritWeapon->GetField1CC();
         }
     }
 }
 
-namespace fnv_009b73d0 {
+namespace fnv_DetermineOutcome {
 struct Item;
 struct Process;
 struct ActorBase;
@@ -660,9 +662,9 @@ struct Weapon
 {
     bool Check();
 };
-extern Setting originalRuntimeFloatSetting748;
-extern Setting g_011cf794;
-extern Weapon* DAT_011ca278;
+extern Setting fCombatDamageBonusMeleeSneakingMult;
+extern Setting fCombatDamageBonusSneakingMult;
+extern Weapon* g_uiConditionFunctionState_011ca278;
 void Compute(ActorValueOwner*, Weapon*, int, int, int, bool, bool*, bool*);
 struct Hit
 {
@@ -692,6 +694,7 @@ struct Hit
     void ApplyDamageEffects();
 };
 // @fnv 0x009b73d0
+// src: XBOX_RETAIL_PDB 0x009b73d0
 // pdb: HitData::DetermineOutcome | HitData.obj | retail, call graph, high
 // pdb locals: bexplodeAbsolute, fcurrentHealth, balwaysExplode, fshotMultiplier, iexplodeChance, ptargetWeaponItem, ptargetWeapon, pbodyPartData, pbodyPart, econditionAV, flimbCondition, bexplode, bdismember
 void Hit::ApplyDamageEffects()
@@ -705,9 +708,9 @@ void Hit::ApplyDamageEffects()
         if (bonus >= 1.0 && GetFlag(0x400))
         {
             if (!weapon || weapon->Check())
-                bonus *= *originalRuntimeFloatSetting748.Float();
+                bonus *= *fCombatDamageBonusMeleeSneakingMult.Float();
             else
-                bonus *= *g_011cf794.Float();
+                bonus *= *fCombatDamageBonusSneakingMult.Float();
         }
         health *= bonus;
         if (source && !source->IsCreature() && skill == 45)
@@ -722,7 +725,7 @@ void Hit::ApplyDamageEffects()
     bool criticalFlagX = false;
     if (limb == 14)
     {
-        Item* item_ = reinterpret_cast<Process*>(target->FUN_008d8520())->GetItem();
+        Item* item_ = reinterpret_cast<Process*>(target->BSShaderNoLightingProperty_GetBaseTexture())->GetItem();
         Parts* flags_ = item_ ? item_->Flags() : 0;
         if (flags_)
         {
@@ -763,7 +766,7 @@ void Hit::ApplyDamageEffects()
             bool explodeTmp = false;
             bool dismember8 = guaranteed;
             if (!dismember8)
-                Compute(static_cast<ActorValueOwner*>(target), weapon ? weapon : (skill == 45 ? DAT_011ca278 : 0),
+                Compute(static_cast<ActorValueOwner*>(target), weapon ? weapon : (skill == 45 ? g_uiConditionFunctionState_011ca278 : 0),
                         current, 0, 0, criticalFlagX, &explodeTmp, &dismember8);
             if (explodeTmp)
                 SetFlag(0x20, true);
@@ -772,35 +775,36 @@ void Hit::ApplyDamageEffects()
         }
     }
 }
-}  // namespace fnv_009b73d0
+}  // namespace fnv_DetermineOutcome
 
-struct FUN_00438690
+struct BSSimpleArray_BGSBodyPart_1024
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    ~FUN_00438690();
+    ~BSSimpleArray_BGSBodyPart_1024();
 };
 
-struct Base_009b78e0
+struct DestroySpawnedObject_Base
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    ~Base_009b78e0();
+    ~DestroySpawnedObject_Base();
 };
 
-struct FUN_009b78e0 : Base_009b78e0
+struct DestroySpawnedObject_Class : DestroySpawnedObject_Base
 {
-    FUN_00438690 m10;
+    BSSimpleArray_BGSBodyPart_1024 m10;
     int m20;
-    ~FUN_009b78e0();
+    ~DestroySpawnedObject_Class();
 };
 
 // @fnv 0x009b78e0
-FUN_009b78e0::~FUN_009b78e0()
+// src: GUESS 0x009b78e0 (confidence: low)
+DestroySpawnedObject_Class::~DestroySpawnedObject_Class()
 {}
 
 namespace n9b {
@@ -892,7 +896,7 @@ struct Tgt
 };
 struct Mgr
 {
-    Tgt* FUN_008d8520();
+    Tgt* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct Info
 {
@@ -907,10 +911,11 @@ struct Ctx
     Info* m_54;
 };
 }
-extern n9b::Mgr* DAT_011dea3c;
+extern n9b::Mgr* g_thePlayer_011dea3c_2;
 bool __cdecl ActionPoints_IsMeleeAttackAction(int v);
 void __cdecl InitHitData(n9b::Ctx* ctx, n9b::Mgr* mgr, n9b::Tgt* t, int v, bool flag);
 // @fnv 0x009b5050
+// src: XBOX_RETAIL_PDB 0x009b5050
 // pdb: HitData::InitializeHitData | HitData.obj | retail, call graph (shared callers), high
 // pdb params: apData, apVATSCommand
 // pdb locals: bpowerAttack
@@ -920,5 +925,5 @@ void __cdecl SetContextInfo(n9b::Ctx* apData, n9b::Info* apVATSCommand)
         return;
     apData->m_54 = apVATSCommand;
     bool flag = ActionPoints_IsMeleeAttackAction(apVATSCommand->m_iWordAt00) && apVATSCommand->m_iWordAt04;
-    InitHitData(apData, DAT_011dea3c, apVATSCommand->m_iThirdValue->v40() ? apVATSCommand->m_iThirdValue : 0, DAT_011dea3c->FUN_008d8520()->v52(), flag);
+    InitHitData(apData, g_thePlayer_011dea3c_2, apVATSCommand->m_iThirdValue->v40() ? apVATSCommand->m_iThirdValue : 0, g_thePlayer_011dea3c_2->BSShaderNoLightingProperty_GetBaseTexture()->v52(), flag);
 }

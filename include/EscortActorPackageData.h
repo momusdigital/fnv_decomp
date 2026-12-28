@@ -19,7 +19,7 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* apBuffer);
     virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    void FUN_0067d920();
+    void ConstructActorPackageData();
     void RegisterActor(Actor* apActor);
     void RemoveActorFromList(Actor* actor);
     int GetNumEscortedActorsOfType(Actor* apEscorter, void* apType);

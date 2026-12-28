@@ -8,6 +8,7 @@
 #include "../../../include/EffectItem.h"
 
 // @fnv 0x00829b90
+// src: XBOX_DEBUG_PDB 0x00829b90
 // pdb: DispelEffect::CopyData | DispelEffect.obj | debug, upstream name already matches, high
 // pdb params: apDestination
 void DispelEffect::CopyData(ActiveEffect* apDestination)
@@ -17,6 +18,7 @@ void DispelEffect::CopyData(ActiveEffect* apDestination)
 
 // Returns true if apTarget is a Character, using a dynamic_cast.
 // @fnv 0x0082d060
+// src: XBOX_RETAIL_PDB 0x0082d060
 // pdb: VampirismEffect::CheckTarget | VampirismEffect.obj | retail, object-file gap fill, high
 // pdb params: apTarget
 bool DispelEffect::IsEffectValid(MagicTarget* apTarget)
@@ -27,6 +29,7 @@ bool DispelEffect::IsEffectValid(MagicTarget* apTarget)
 void* operator new(unsigned int size) throw();
 
 // @fnv 0x0080d950
+// src: XBOX_RETAIL_PDB 0x0080d950
 // pdb: DispelEffect::Copy | DispelEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
 ActiveEffect* DispelEffect::Copy()
@@ -59,9 +62,9 @@ struct ItemObj
 
 struct DatObj
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern DatObj DAT_011d1b20;
+extern DatObj fMagicDispelMagnitudeMult;
 
 
 // This accessor has no shared member declaration. Its single ECX argument
@@ -69,12 +72,13 @@ extern DatObj DAT_011d1b20;
 MagicCaster* __fastcall GetEffectCaster(ActiveEffect*);
 
 // @fnv 0x0080da00
+// src: XBOX_RETAIL_PDB 0x0080da00
 // pdb: DispelEffect::Start | DispelEffect.obj | retail, upstream name already matches, high
 // pdb locals: plist, bselfCast, pcasterActor, pnext, peffect, pspell
 void DispelEffect::Start()
 {
-    BSSimpleList<ActiveEffect*>* cur = FUN_0059bb30()->GetActiveEffectList();
-    bool b9 = GetHavokWorldObjectCountInSceneGraph_0084e3a0()->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == 0;
+    BSSimpleList<ActiveEffect*>* cur = GetThreadID_0059bb30()->GetActiveEffectList();
+    bool b9 = GetFormID_0084e3a0_2()->GetFormID_0084e3a0_2() == 0;
     Actor* x = GetEffectCaster(this) ? GetEffectCaster(this)->GetCasterActor() : 0;
     while (cur != 0 && !cur->IsEmpty())
     {
@@ -82,10 +86,10 @@ void DispelEffect::Start()
         BSSimpleList<ActiveEffect*>* nextItem = cur->GetNext();
         if (t5 != 0 && (void*)t5 != (void*)this)
         {
-            ItemObj* u2 = reinterpret_cast<ItemObj*>(t5->FUN_0044ddc0());
+            ItemObj* u2 = reinterpret_cast<ItemObj*>(t5->GetFlags_0044ddc0_2());
             if (u2->i6() == 0)
             {
-                if (u2->m_0c.s2(b9 ? x : 0) <= GetFloatAtOffset1C() * *DAT_011d1b20.Setting_Float_00403e20())
+                if (u2->m_0c.s2(b9 ? x : 0) <= GetFloatAtOffset1C() * *fMagicDispelMagnitudeMult.Float_00403e20())
                     t5->Dispel(false);
             }
         }

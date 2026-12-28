@@ -14,6 +14,7 @@
 typedef float hkReal;
 
 // @fnv 0x00cb8a90
+// src: XBOX_DEBUG_PDB 0x00cb8a90
 // pdb: hkpLimitedHingeConstraintData::setBodyToNotify | hkpLimitedHingeConstraintData.obj | debug, vtable slot, medium
 // pdb params: bodyIdx
 // pdb locals: assertBuf, ostr
@@ -45,6 +46,7 @@ void __thiscall hkpLimitedHingeConstraintData::vf03(float v)
 
 // The shared header has no motor setter; keep its implementation as a local helper.
 // @fnv 0x00cb8ac0
+// src: XBOX_DEBUG_PDB 0x00cb8ac0
 // pdb: hkpLimitedHingeConstraintData::setMotor | hkpLimitedHingeConstraintData.obj | debug, call graph, medium
 // pdb params: motor
 void __fastcall SetLimitedHingeMotor(hkpLimitedHingeConstraintData* self, void*, hkReferencedObject* pObject)
@@ -57,22 +59,22 @@ void __fastcall SetLimitedHingeMotor(hkpLimitedHingeConstraintData* self, void*,
     *(hkReferencedObject**)((char*)self + 0xb0) = pObject;
 }
 
-extern int DAT_010c89e4;
-extern int DAT_0102e388;
+extern int hkpLimitedHingeConstraintData_vtable;
+extern int hkBaseObject_vtable;
 
 // @fnv 0x00cb8b40
 void __fastcall DestroyLimitedHingeMotor(hkpLimitedHingeConstraintData* self, void*)
 {
     hkReferencedObject* p = (hkReferencedObject*)*((int*)self + 44);
-    *((int*)self) = (int)&DAT_010c89e4;
+    *((int*)self) = (int)&hkpLimitedHingeConstraintData_vtable;
     if (p)
         p->removeReference();
-    *((int*)self) = (int)&DAT_0102e388;
+    *((int*)self) = (int)&hkBaseObject_vtable;
 }
 
 // Stores b at self+0xa2 and its negation at self+0xb6; if a is non-null, zeroes four floats at a->0x30->0x1c.
 // @fnv 0x00cb8fe0
-// src: HAVOK_LIB 0x00cb8fe0
+// src: XBOX_DEBUG_PDB 0x00cb8fe0
 // pdb: hkpLimitedHingeConstraintData::setMotorActive | hkpLimitedHingeConstraintData.obj | debug, upstream name already matches, high
 // pdb params: instance, toBeEnabled
 void __fastcall hkpLimitedHingeConstraintData_setMotorActive(char* self, int, int a, bool b)
@@ -103,6 +105,7 @@ float hkpLimitedHingeConstraintData::vf04()
 }
 
 // @fnv 0x00cb8ab0
+// src: XBOX_DEBUG_PDB 0x00cb8ab0
 // pdb: hkpLimitedHingeConstraintData::getNotifiedBodyIndex | hkpLimitedHingeConstraintData.obj | debug, vtable slot, medium
 // pdb locals: assertBuf, ostr
 unsigned char __thiscall hkpLimitedHingeConstraintData::vf06()
@@ -117,6 +120,7 @@ int hkpLimitedHingeConstraintData::vf08()
 }
 
 // @fnv 0x00cb9020
+// src: XBOX_RETAIL_PDB 0x00cb9020
 // pdb: hkpLimitedHingeConstraintData::isValid | hkpLimitedHingeConstraintData.obj | retail, vtable slot, high
 hkBool hkpLimitedHingeConstraintData::vf07() const
 {
@@ -127,21 +131,21 @@ hkBool hkpLimitedHingeConstraintData::vf07() const
            (!reinterpret_cast<const bool*>(this)[0xa2] || reinterpret_cast<const bool*>(this)[0xc2]);
 }
 
-struct FnvCpu_FUN_00cb9220_CpuAllocator
+struct Destroy_FnvCpu_FUN_CpuAllocator
 {
     virtual void slot00();
     virtual void slot04();
     virtual void Invoke(void* block, unsigned int size);
 };
-struct FnvCpu_FUN_00cb9220_CpuAllocatorHolder
+struct Destroy_FnvCpu_FUN_CpuAllocatorHolder
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    FnvCpu_FUN_00cb9220_CpuAllocator* allocator;
+    Destroy_FnvCpu_FUN_CpuAllocator* allocator;
 };
-FnvCpu_FUN_00cb9220_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
+Destroy_FnvCpu_FUN_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
 
 // Destroys the hinge and, when requested, frees its recorded allocation size through the Havok allocator.
 // @fnv 0x00cb9220
@@ -151,18 +155,18 @@ hkpLimitedHingeConstraintData* __fastcall DeleteLimitedHinge(hkpLimitedHingeCons
     reinterpret_cast<void (__thiscall*)(hkpLimitedHingeConstraintData*)>(DestroyLimitedHingeMotor)(self);
     if (flags & 1)
     {
-        FnvCpu_FUN_00cb9220_CpuAllocatorHolder* pAllocatorHolder = hkMemoryRouter_getInstance();
+        Destroy_FnvCpu_FUN_CpuAllocatorHolder* pAllocatorHolder = hkMemoryRouter_getInstance();
         pAllocatorHolder->allocator->Invoke(self, self->m_memSizeAndFlags);
     }
     return self;
 }
 
-struct FUN_00b5aea0_self
+struct RemoveRange_Class
 {
     void BSSimpleArray_ShadowSceneLight_1024_MoveItems(int* a, int* b, unsigned int c);
 };
 
-struct FUN_00cb9ce0_cls
+struct BSSimpleArray_Resize_Class
 {
     virtual void v0();
     virtual void* v1(int a);
@@ -177,7 +181,7 @@ struct FUN_00cb9ce0_cls
 
 // @fnv 0x00cb9ce0
 // src: COMMUNITY 0x00cb9ce0
-void FUN_00cb9ce0_cls::BSSimpleArray_Resize(int a, int b)
+void BSSimpleArray_Resize_Class::BSSimpleArray_Resize(int a, int b)
 {
     if (m_004)
     {
@@ -188,7 +192,7 @@ void FUN_00cb9ce0_cls::BSSimpleArray_Resize(int a, int b)
         else
         {
             int r = reinterpret_cast<int>(v1(a));
-            reinterpret_cast<FUN_00b5aea0_self*>(this)->BSSimpleArray_ShadowSceneLight_1024_MoveItems(reinterpret_cast<int*>(r),
+            reinterpret_cast<RemoveRange_Class*>(this)->BSSimpleArray_ShadowSceneLight_1024_MoveItems(reinterpret_cast<int*>(r),
                                                                      reinterpret_cast<int*>(m_004), b);
             v2(m_004);
             m_004 = r;
@@ -293,6 +297,7 @@ class PrismaticConstraintConstruction : public hkpConstraintData
 };
 
 // @fnv 0x00d4fe80
+// src: XBOX_RETAIL_PDB 0x00d4fe80
 // pdb: hkpPrismaticConstraintData::hkpPrismaticConstraintData | hkpPrismaticConstraintData.obj | retail, call graph (shared callers), medium
 PrismaticConstraintConstruction::PrismaticConstraintConstruction() throw()
 {

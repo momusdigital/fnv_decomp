@@ -8,9 +8,9 @@ class NumericIDBufferMap : public NiTPointerMap<unsigned int, void*>
 {
 public:
     virtual ~NumericIDBufferMap();
-    void FUN_008555b0();
-    void* FUN_00855580(unsigned int flags);
-    void* FUN_004b9ba0();
-    void FUN_006b7f20(void** node, unsigned int* key, void** value);
-    void FUN_00438af0();
+    void NumericIDBufferMap_Destruct();
+    void* ScalarDeletingDestructor(unsigned int flags);
+    void* GetFirstPos_004b9ba0();
+    void AddSwappedImpactData(void** node, unsigned int* key, void** value);
+    void RemoveAll_00438af0();
 };

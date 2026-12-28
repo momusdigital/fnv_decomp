@@ -9,7 +9,7 @@ struct P03MM
     void* __thiscall Allocate(unsigned int);
 };
 extern P03MM g_memoryManager;
-extern void* DAT_0109ded8;
+extern void* NiBSPackedAGDDataBlock_vtable;
 
 struct NiAGDDataBlock
 {
@@ -22,6 +22,7 @@ struct NiAGDDataBlock
 
 // Allocates a 16-byte NiAGDDataBlock, initialises its fields to zero, sets its vtable, and returns it (or null on failure).
 // @fnv 0x00a7f650
+// src: XBOX_RETAIL_PDB 0x00a7f650
 // pdb: BSPackedAdditionalGeometryData::CreateAGDDataBlock | BSPackedAdditionalGeometryData.obj | retail, vtable slot, high
 NiAGDDataBlock* __cdecl CreateNiAGDDataBlock()
 {
@@ -31,7 +32,7 @@ NiAGDDataBlock* __cdecl CreateNiAGDDataBlock()
         pDataBlock->m_uiRef = 0;
         pDataBlock->m_uiSize = 0;
         pDataBlock->m_bFlag = 0;
-        *(void**)(void*)pDataBlock = (void*)&DAT_0109ded8;
+        *(void**)(void*)pDataBlock = (void*)&NiBSPackedAGDDataBlock_vtable;
         pDataBlock->m_bFlag2 = 0;
         return pDataBlock;
     }
@@ -95,6 +96,7 @@ void __fastcall ReleasePackedAGDBuffer(BSPackedAdditionalGeometryData::NiBSPacke
 }
 
 // @fnv 0x00a7f620
+// src: XBOX_RETAIL_PDB 0x00a7f620
 // pdb: BSPackedAdditionalGeometryData::IsEqual | BSPackedAdditionalGeometryData.obj | retail, vtable slot, high
 // pdb params: pkObject
 // pdb locals: pkData
@@ -148,7 +150,7 @@ struct Vec88
     }
 };
 
-extern Vec88 DAT_011f426c;
+extern Vec88 ZERO_011f426c;
 
 extern "C" double __cdecl sqrt(double);
 
@@ -162,6 +164,7 @@ struct Bound88
 };
 
 // @fnv 0x00a7ee30
+// src: XBOX_RETAIL_PDB 0x00a7ee30
 // pdb: NiBound::ComputeFromData | NiBound_Xenon.obj | retail, call graph, medium
 // pdb params: iQuantity, pkData
 // pdb locals: kMax, kMin, fRadiusSqr, i, diff, fLengthSqr
@@ -170,7 +173,7 @@ void Bound88::ComputeBoundingSphere(int count, const Vec88* points)
 
     if (count <= 0)
     {
-        center = DAT_011f426c;
+        center = ZERO_011f426c;
         radius = 0;
         return;
     }
@@ -346,7 +349,7 @@ struct Sphere
 
 // Sets this sphere to the other when it contains this; otherwise adjusts center and radius to enclose both.
 // @fnv 0x00a7f3f0
-// src: GAMEBRYO_LIB 0x00a7f3f0
+// src: XBOX_DEBUG_PDB 0x00a7f3f0
 // pdb: NiBound::Merge | NiBound_Xenon.obj | debug, upstream name already matches, high
 // pdb params: pBound
 // pdb locals: selComp, dif, tmp1, c2, tmp2, calcCenter, c1, reclength, length, containedCenter, calcRadius, res, alpha

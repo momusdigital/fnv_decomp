@@ -50,7 +50,7 @@ public:
         kIgnoreLocks = 0
     };
 
-    bool FUN_00460340();
+    bool GetDeleted_00460340();
     NavMeshInfo* FindReferenceByFormId();
     TESObjectREFR* FindReferenceByFormId(unsigned int);
 

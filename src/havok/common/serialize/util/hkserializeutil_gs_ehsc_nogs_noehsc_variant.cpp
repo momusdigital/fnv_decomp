@@ -9,20 +9,20 @@
 #include "../../../../../include/Pair.h"
 #include "../../../../../include/hkStringPtr.h"
 
-void __cdecl Object_ForwardCall_00d48620(int a, int b, int c);
-void __cdecl Object_ForwardCall_00d48640(int a, int b);
+void __cdecl SaveTagfileWithDefaults(int a, int b, int c);
+void __cdecl ForwardWithOptionEnabled(int a, int b);
 extern "C" void __cdecl hkSerializeUtil_saveTagfile(int, int, int, int, int);
-void __cdecl Object_ForwardCall_00d48660(int a, int b, int c);
-extern int DAT_0102e388;
-extern int DAT_010d7540;
-struct FUN_00dcc160_cls
+void __cdecl SaveTagfileWithDefaults_00d48660(int a, int b, int c);
+extern int hkBaseObject_vtable;
+extern int hkIstream_vtable;
+struct hkIstream
 {
     void* vtbl;
     int a;
     hkReferencedObject* b;
-    void SetVirtualTable_00dcc160();
+    void hkIstream_Destruct();
 };
-struct FUN_00dbc670_storage
+struct hkBinaryPackfileWriter_storage
 {
     void* vtbl;
     int unk04;
@@ -78,12 +78,12 @@ struct FUN_00dbc670_storage
     int unkCC;
     int unkD0;
 };
-struct FUN_00dbc670_shell
+struct hkBinaryPackfileWriter_View
 {
-    void FUN_00dbc670();
+    void hkBinaryPackfileWriter();
     void hkPackfileWriter_setContents(int, int, int);
     int ProcessPoly(int, int);
-    void SetVirtualTableAndProcessState_00dbc6e0();
+    void DestroyBinaryPackfileWriter();
 };
 struct GlobalDispatch
 {
@@ -92,36 +92,36 @@ struct GlobalDispatch
     virtual int V2();
     virtual int Dispatch(int, int, int, int, int);
 };
-extern GlobalDispatch* DAT_01269b74;
+extern GlobalDispatch* g_pSerializeLoader;
 int __cdecl hkSerializeUtil_savePackfile(int object, int klass, int writer, int options, int binary, int userListener);
 extern void* hkSerializeUtil_load(void* streamIn, int errorOut, int classReg);
 struct CtorBox
 {
     CtorBox* hkIstream_ctor(void* fname);
-    void SetVirtualTable_00dcc160();
+    void hkIstream_Destruct();
 
     void* f0;
     int f4;
     void* b;
 };
-void* __cdecl hkSerializeUtil_load_00d48ec0(void* filename, int resultOut, int classReg);
-struct S_00d49310_Lock
+void* __cdecl load_00d48ec0(void* filename, int resultOut, int classReg);
+struct detectFormat_Lock
 {
     int unk0;
     int unk4;
-    S_00d49310_Lock() throw();
-    ~S_00d49310_Lock() throw();
+    detectFormat_Lock() throw();
+    ~detectFormat_Lock() throw();
 };
-struct S_00d49310_Result
+struct detectFormat_Result
 {
     int m_uiFilterValue;
-    S_00d49310_Result(int v) : m_uiFilterValue(v)
+    detectFormat_Result(int v) : m_uiFilterValue(v)
     {}
 };
 void hkSerializeUtil_detectFormat(void* reader, int* details) throw();
-S_00d49310_Result hkSerializeUtil_detectFormat_00d49310(void* reader);
+detectFormat_Result detectFormat(void* reader);
 int hkString_strCmp(const char* a, const char* b);
-static inline int S_00d49350_Compare(const char* a, const char* b)
+static inline int Equals_Compare(const char* a, const char* b)
 {
     if (a)
     {
@@ -131,7 +131,7 @@ static inline int S_00d49350_Compare(const char* a, const char* b)
     }
     return b ? -1 : 0;
 }
-struct FUN_00d493a0_cls
+struct hkVersionPatchManager
 {
     char m_00;
     char m_01;
@@ -178,13 +178,13 @@ struct GlobalObj
 struct Obj5
 {
     void* hkDataClass_getName();
-    void Object_DoNothing_00dba660();
+    void DoNothingDataObjectStub();
 };
 struct Obj2
 {
     void GetObjectValue(Obj5* apOut);
     int hkDataObject_isNull();
-    void Object_DoNothing_00dba660();
+    void DoNothingDataObjectStub();
     void GetSourcePair(Pair* apOut);
 };
 struct Obj1
@@ -198,8 +198,8 @@ struct PairVt
     virtual void unk08();
     virtual void unk0c(void** apFirst, void** apSecond);
 };
-extern int DAT_01268b08;
-struct FUN_00d49420_cls
+extern int g_pkBuiltinTypeRegistryN;
+struct ProcessPair_Class
 {
     int unk00;
     int unk04;
@@ -208,7 +208,7 @@ struct FUN_00d49420_cls
     Obj1* ProcessPair(Obj1* apArg1, Obj2* apArg2);
     void unk20(Obj1* apA, void* apB, void* apC);
 };
-extern volatile int DAT_01269b70;
+extern volatile int g_pVersionPatchManager;
 // src: XBOX_RETAIL_PDB 0x00d48950
 static __declspec(noinline) int anonymous_namespace_checkTagfileWorld(int world, int errorOut, int versionManager, int classReg)
 {
@@ -222,13 +222,13 @@ static __declspec(noinline) int anonymous_namespace_checkTagfileWorld(int world,
 struct Holder_cls
 {
     int unk00;
-    void ReleaseStorage_00dba7f0();
+    void release_00dba7f0();
 };
 struct Pending_cls
 {
     int unk00;
     int unk04;
-    void FUN_00dc5d30();
+    void ConstructBinaryTagfileReader_Class();
     void hkBinaryTagfileReader_load(Holder_cls* h, int a, int b);
 };
 struct Owner_cls
@@ -236,56 +236,56 @@ struct Owner_cls
     int hkVersionPatchManager_applyPatches(int worldToUpdate, int finalClassesReg);
 };
 static int anonymous_namespace_loadBinaryTagfileIntoWorld(int streamIn, int world, int errorOut, int classReg);
-int __cdecl S00d48a90_Entry(int a1);
-struct S00d48d30_Bool
+int __cdecl LoadBinaryTagfileIntoWorld_Entry(int a1);
+struct hkSerializeUtil_Bool
 {
     char m_cBooleanValue;
-    S00d48d30_Bool()
+    hkSerializeUtil_Bool()
     {}
 };
-struct S00d48d30_Stream
+struct hkSerializeUtil_Stream
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual S00d48d30_Bool IsStreamValid() const;
+    virtual hkSerializeUtil_Bool IsStreamValid() const;
 };
-struct S00d48d30_Result
+struct hkSerializeUtil_Result
 {
     int m_iResultCode;
     hkStringPtr m_message;
 };
-struct S00d48d30_Lock
+struct hkSerializeUtil_Lock
 {
     int unk00;
     int unk04;
-    S00d48d30_Lock() throw();
-    ~S00d48d30_Lock() throw();
+    hkSerializeUtil_Lock() throw();
+    ~hkSerializeUtil_Lock() throw();
 };
-struct S00d48d30_Ref
+struct hkSerializeUtil_Ref
 {
     int unk00;
-    S00d48d30_Ref(const S00d48d30_Ref&) throw();
-    ~S00d48d30_Ref() throw();
+    hkSerializeUtil_Ref(const hkSerializeUtil_Ref&) throw();
+    ~hkSerializeUtil_Ref() throw();
 };
-struct S00d48d30_Format
+struct hkSerializeUtil_Format
 {
     int m_type;
-    int attach(struct S00d48d30_Stream* s, struct S00d48d30_Result* out);
+    int attach(struct hkSerializeUtil_Stream* s, struct hkSerializeUtil_Result* out);
 };
-struct S00d48d30_Reader
+struct hkDataWorldDict_Reader
 {
     int unk00;
     int unk04;
     int unk08;
-    S00d48d30_Reader() throw();
-    ~S00d48d30_Reader() throw();
-    S00d48d30_Ref ForwardToReceiver();
+    hkDataWorldDict_Reader() throw();
+    ~hkDataWorldDict_Reader() throw();
+    hkSerializeUtil_Ref ForwardToReceiver();
     void prepare();
-    int open(S00d48d30_Stream* s);
+    int open(hkSerializeUtil_Stream* s);
     void close();
 };
-struct S00d48d30_Service
+struct hkSerializeUtil_Service
 {
     virtual void s0();
     virtual void s1();
@@ -293,14 +293,14 @@ struct S00d48d30_Service
     virtual int getLoadOptions();
     virtual int getDefaultOptions();
 };
-extern const char str_010cfacc[];
-extern const char str_010cfab8[];
-extern const char str_010cfa94[];
-int S00d48d30_Finish(int opts);
+extern const char str_StreamPointerIsNull[];
+extern const char str_StreamIsNotOk[];
+extern const char str_UnableToDetectFormatFromStream[];
+int load_Finish(int opts);
 void hkSerializeUtil_detectFormat(void* reader, int* details) throw();
-int __cdecl hkDataObjectUtil_toResourceWithRegistry(const S00d48d30_Ref& r, int classReg);
+int __cdecl hkDataObjectUtil_toResourceWithRegistry(const hkSerializeUtil_Ref& r, int classReg);
 // src: XBOX_RETAIL_PDB 0x00d48a90
-static __declspec(noinline) int anonymous_namespace_loadBinaryTagfileIntoWorld(S00d48d30_Stream* streamIn, S00d48d30_Reader* world, S00d48d30_Result* errorOut)
+static __declspec(noinline) int anonymous_namespace_loadBinaryTagfileIntoWorld(hkSerializeUtil_Stream* streamIn, hkDataWorldDict_Reader* world, hkSerializeUtil_Result* errorOut)
 {
     world->prepare();
     if (world->open(streamIn) == 0)
@@ -308,7 +308,7 @@ static __declspec(noinline) int anonymous_namespace_loadBinaryTagfileIntoWorld(S
         if (errorOut != 0)
         {
             errorOut->m_iResultCode = 3;
-            errorOut->m_message = str_010cfa94;
+            errorOut->m_message = str_UnableToDetectFormatFromStream;
         }
         world->close();
         return 1;
@@ -316,7 +316,7 @@ static __declspec(noinline) int anonymous_namespace_loadBinaryTagfileIntoWorld(S
     return 0;
 }
 // src: XBOX_RETAIL_PDB 0x00d48760
-static __declspec(noinline) int anonymous_namespace_loadPackfile(S00d48d30_Stream* streamIn, S00d48d30_Format* details, S00d48d30_Result* errorOut,
+static __declspec(noinline) int anonymous_namespace_loadPackfile(hkSerializeUtil_Stream* streamIn, hkSerializeUtil_Format* details, hkSerializeUtil_Result* errorOut,
                                              int typeReg)
 {
     if (details->m_type < 2)
@@ -335,33 +335,33 @@ static __declspec(noinline) int anonymous_namespace_loadPackfile(S00d48d30_Strea
     {
         return 0;
     }
-    return S00d48d30_Finish(typeReg);
+    return load_Finish(typeReg);
 }
-int __cdecl hkSerializeUtil_load(S00d48d30_Stream* streamIn, S00d48d30_Result* errorOut, int classReg) throw();
-struct S00d48680_Arr
+int __cdecl hkSerializeUtil_load(hkSerializeUtil_Stream* streamIn, hkSerializeUtil_Result* errorOut, int classReg) throw();
+struct LoadStreamIntoBuffer_Arr
 {
     char* m_data;
     int m_iElementCount;
     unsigned int m_capFlags;
 };
-struct S00d48680_Alloc
+struct LoadStreamIntoBuffer_Alloc
 {
     int unk00;
 };
-struct S00d48680_Sys
+struct LoadStreamIntoBuffer_Sys
 {
     int unk00;
     int unk04;
     int unk08;
-    S00d48680_Alloc* heap;
-    S00d48680_Alloc& getHeap()
+    LoadStreamIntoBuffer_Alloc* heap;
+    LoadStreamIntoBuffer_Alloc& getHeap()
     {
         return *heap;
     }
 };
-extern "C" S00d48680_Sys* __cdecl hkMemoryRouter_getInstance();
-extern "C" void __cdecl hkArrayUtil__reserve(S00d48680_Alloc* mem, S00d48680_Arr* array, int numElem, int sizeElem);
-struct S00d48680_Obj
+extern "C" LoadStreamIntoBuffer_Sys* __cdecl hkMemoryRouter_getInstance();
+extern "C" void __cdecl hkArrayUtil__reserve(LoadStreamIntoBuffer_Alloc* mem, LoadStreamIntoBuffer_Arr* array, int numElem, int sizeElem);
+struct LoadStreamIntoBuffer_Class
 {
     virtual void v0();
     virtual void v1();
@@ -376,8 +376,8 @@ struct S00d48680_Obj
     virtual void v10(int a, int b);
     virtual int v11();
 };
-static void anonymous_namespace_loadStreamIntoBuffer(S00d48680_Obj* stream, S00d48680_Arr* buf);
-void __cdecl S00d48680_Entry(S00d48680_Obj* obj, S00d48680_Arr* arr);
+static void anonymous_namespace_loadStreamIntoBuffer(LoadStreamIntoBuffer_Class* stream, LoadStreamIntoBuffer_Arr* buf);
+void __cdecl LoadStreamIntoBuffer_Entry(LoadStreamIntoBuffer_Class* obj, LoadStreamIntoBuffer_Arr* arr);
 
 struct VersionedDataBlock
 {
@@ -480,7 +480,7 @@ struct BufferedText
     {
         return array.begin();
     }
-    void FUN_00d61a50(const char*);
+    void hkStringBuf(const char*);
 };
 inline const char* stringText(const hkStringPtr& s)
 {
@@ -522,8 +522,8 @@ struct SmallBool
     }
 };
 void __cdecl hkMemUtil_memSet(void*, int, int);
-void __cdecl hkMemUtil_memCpy_00d2caa0(void*, const void*, int);
-void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
+void __cdecl hkMemUtil_memCpy(void*, const void*, int);
+void* __cdecl _fnv_zlib_memset_00ec61c0(void*, int, unsigned int);
 void __cdecl hkString_memSet(void*, int, int);
 inline unsigned int reverseWord(unsigned int word)
 {
@@ -549,7 +549,7 @@ const char* __cdecl hkString_strChr(const char*, int);
 int __cdecl CallWithZeroMiddleArg(const char*, int);
 
 // src: GUESS 0x00d48420 (confidence: low)
-static __declspec(noinline) const char* Object_ProcessEntries_00d48420(const char* p)
+static __declspec(noinline) const char* skip_00d48420(const char* p)
 {
     while (*p && *p == ' ')
         ++p;
@@ -561,11 +561,11 @@ static __declspec(noinline) int ParseQuotedValue(const char* text, const char* k
     if (!first)
         return 0;
     first += hkString_strLen(key);
-    first = Object_ProcessEntries_00d48420(first);
+    first = skip_00d48420(first);
     if (*first != '=')
         return 0;
     ++first;
-    first = Object_ProcessEntries_00d48420(first);
+    first = skip_00d48420(first);
     if (*first != '"')
         return 0;
     ++first;
@@ -583,7 +583,7 @@ static __forceinline void detect(VersionedDataBlock* reader, FormatInfo& out)
     out.version = 0;
     hkMemUtil_memSet(&out.layout, 0, 4);
     char bytes[128];
-    FUN_00ec61c0(bytes, 0, 128);
+    _fnv_zlib_memset_00ec61c0(bytes, 0, 128);
     reader->mark(128);
     int count = reader->read(bytes, 128);
     reader->rewind();
@@ -599,13 +599,13 @@ static __forceinline void detect(VersionedDataBlock* reader, FormatInfo& out)
     {
         out.type = 2;
         out.version = binary->version;
-        hkMemUtil_memCpy_00d2caa0(&out.layout, binary->layout, 4);
+        hkMemUtil_memCpy(&out.layout, binary->layout, 4);
     }
     else if (hkString_strStr(bytes, "<hkpackfile ") || hkString_strStr(bytes, "<hkpackfile>"))
     {
         out.type = 3;
         BufferedText header;
-        header.FUN_00d61a50(hkString_strStr(bytes, "<hkpackfile"));
+        header.hkStringBuf(hkString_strStr(bytes, "<hkpackfile"));
         hkStringPtr version;
         if (ParseQuotedValue(header.cString(), "classversion", version))
         {
@@ -634,7 +634,7 @@ static __forceinline void detect(VersionedDataBlock* reader, FormatInfo& out)
     }
 }
 // @fnv 0x00d48af0
-// src: XBOX_PDB 0x00d48af0
+// src: XBOX_RETAIL_PDB 0x00d48af0
 // pdb: hkSerializeUtil::detectFormat | hkSerializeUtil.obj | retail, string-set bridge, high
 // pdb params: reader, details
 // pdb locals: buf, packfileActual, assertBuf, ostr, header, classVersionString

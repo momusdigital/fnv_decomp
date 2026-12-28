@@ -10,24 +10,24 @@
 // src/gamebryo2.2/corelibs/nianimation/nifloatinterpcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nifloatinterpcontroller.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern "C" void __stdcall FUN_00a390a0(StrArr*);
+extern "C" void __stdcall NiSingleInterpController_GetViewerStrings(StrArr*);
 extern "C" char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
-extern "C" const char* const g_011f3ec8_arg1;
-extern const NiRTTI g_011f3738;
+extern "C" const char* const BSFrustumFOVController_ms_RTTI_arg1;
+extern const NiRTTI g_pcC940ClassName_011f3738;
 
 // These entry points supply the float constructor and pose setter that are
 // not yet declared by the shared NiFloatInterpolator header.
-extern "C" void FUN_00a3c390();
-extern "C" void FUN_00a3c500();
+extern "C" void NiFloatInterpolator_Class();
+extern "C" void SetPoseValue();
 
 // @fnv 0x00a576c0
-// src: XBOX_PDB 0x00a576c0
+// src: XBOX_RETAIL_PDB 0x00a576c0
 // pdb: NiFloatInterpController::GetViewerStrings | NiFloatInterpController.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiFloatInterpController_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a390a0(pkStrings);
-    char* pStr = NiViewerStrings_NiGetViewerString_Title(g_011f3ec8_arg1);
+    NiSingleInterpController_GetViewerStrings(pkStrings);
+    char* pStr = NiViewerStrings_NiGetViewerString_Title(BSFrustumFOVController_ms_RTTI_arg1);
     unsigned int idx = pkStrings->m_usSize;
     unsigned int cnt = pkStrings->m_usMaxSize;
     if (idx >= cnt)
@@ -46,7 +46,7 @@ NiFloatInterpolator* NiFloatInterpController::CreateFadeNodeFromValue(unsigned s
     UpdateFloatValue(&fValue);
     NiFloatInterpolator* pkInterp = static_cast<NiFloatInterpolator*>(BSFadeNode::operator new(sizeof(NiFloatInterpolator)));
     if (pkInterp)
-        return reinterpret_cast<NiFloatInterpolator* (__thiscall*)(NiFloatInterpolator*, float)>(&FUN_00a3c390)(pkInterp, fValue);
+        return reinterpret_cast<NiFloatInterpolator* (__thiscall*)(NiFloatInterpolator*, float)>(&NiFloatInterpolator_Class)(pkInterp, fValue);
     return 0;
 }
 
@@ -63,12 +63,13 @@ void NiFloatInterpController::SetInterpolatorValue(NiInterpolator* pkInterp, uns
     if (!pkInterp)
         pkFloatInterp = 0;
     else
-        pkFloatInterp = static_cast<NiFloatInterpolator*>(pkInterp->DynamicCast(&g_011f3738));
+        pkFloatInterp = static_cast<NiFloatInterpolator*>(pkInterp->DynamicCast(&g_pcC940ClassName_011f3738));
     UpdateFloatValue(&fValue);
-    reinterpret_cast<void (__thiscall*)(NiFloatInterpolator*, float)>(&FUN_00a3c500)(pkFloatInterp, fValue);
+    reinterpret_cast<void (__thiscall*)(NiFloatInterpolator*, float)>(&SetPoseValue)(pkFloatInterp, fValue);
 }
 
 // @fnv 0x00a57630
+// src: XBOX_DEBUG_PDB 0x00a57630
 // pdb: NiFloatInterpController::LinkObject | NiFloatInterpController.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiFloatInterpController::LinkObject(NiStream& kStream)
@@ -77,6 +78,7 @@ void NiFloatInterpController::LinkObject(NiStream& kStream)
 }
 
 // @fnv 0x00a57c70
+// src: XBOX_DEBUG_PDB 0x00a57c70
 // pdb: NiFloatInterpController::LoadBinary | NiFloatInterpController.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiFloatInterpController::LoadBinary(NiStream& kStream)

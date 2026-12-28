@@ -4,20 +4,20 @@
 
 #include "../../../include/BGSZoneTargetListener.h"
 
-extern int DAT_0104d9e0;
+extern int BGSZoneTargetListener_vtable;
 
 // The shared header has no constructor declaration; ECX carries the listener here.
 // @fnv 0x0061ffb0
 void* __fastcall ConstructZoneTargetListener(BGSZoneTargetListener* listener)
 {
-    *reinterpret_cast<void**>(listener) = &DAT_0104d9e0;
+    *reinterpret_cast<void**>(listener) = &BGSZoneTargetListener_vtable;
     listener->pZones = 0;
     return listener;
 }
 
 void __cdecl _Deallocate(void* p);
 
-// Calls FUN_00620110, then deallocates this if flags has bit 0 set, and returns this.
+// Calls BGSZoneTargetListener::~BGSZoneTargetListener, then deallocates this if flags has bit 0 set, and returns this.
 // @fnv 0x006200e0
 // pdb: BGSZoneTargetListener::`scalar deleting destructor' | BGSZoneTargetListener.obj | retail, vtable slot, high
 void* __thiscall BGSZoneTargetListener::Destroy(unsigned int flags)
@@ -55,31 +55,31 @@ void CallWithParam(int param)
     ourMemalignFree(param);
 }
 
-struct FUN_0061fc10_shell
+struct ZoneEntry_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
-    void __thiscall FUN_0061fc10(unsigned int apRef, unsigned int apCol);
+    void __thiscall ZoneEntry(unsigned int apRef, unsigned int apCol);
 };
 
-extern void* DAT_0104e3e8;
+extern void* TrapEntry_vtable;
 
-struct FUN_0062d840_shell
+struct TrapEntry
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* __thiscall TrapEntry_TrapEntry(unsigned int apRef, unsigned int apCol);
 };
 
-// Calls FUN_0061fc10 with a and b, sets the first field to point at DAT_0104e3e8, and returns this.
+// Calls ZoneEntry with a and b, sets the first field to point at TrapEntry_vtable, and returns this.
 // @fnv 0x0062d840
-// src: EXE 0x0062d840
+// src: XBOX_DEBUG_PDB 0x0062d840
 // pdb: TrapEntry::TrapEntry | TESTrapListener.obj | debug, upstream name already matches, high
 // pdb params: apRef, apCol
-void* __thiscall FUN_0062d840_shell::TrapEntry_TrapEntry(unsigned int apRef, unsigned int apCol)
+void* __thiscall TrapEntry::TrapEntry_TrapEntry(unsigned int apRef, unsigned int apCol)
 {
-    ((FUN_0061fc10_shell*)this)->FUN_0061fc10(apRef, apCol);
-    m_iWordAt00 = &DAT_0104e3e8;
+    ((ZoneEntry_Class*)this)->ZoneEntry(apRef, apCol);
+    m_iWordAt00 = &TrapEntry_vtable;
     return this;
 }
 
@@ -87,57 +87,58 @@ struct Member140
 {
     void __thiscall bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR(unsigned int a, unsigned int b);
 };
-extern int DAT_0104d9cc[];
-struct FUN_0061fc10
+extern int ZoneEntry_vtable[];
+struct ZoneEntry
 {
     void* m0;
     char _4[16];
     int _14;
-    FUN_0061fc10(unsigned int apRef, unsigned int apCol);
+    ZoneEntry(unsigned int apRef, unsigned int apCol);
 };
-// Calls FUN_00620720 on the member at offset 4 with a and b, then sets m0 to DAT_0104d9cc and _14 to 0.
+// Calls bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR on the member at offset 4 with a and b, then sets m0 to ZoneEntry_vtable and _14 to 0.
 // @fnv 0x0061fc10
+// src: XBOX_DEBUG_PDB 0x0061fc10
 // pdb: ZoneEntry::ZoneEntry | BGSZoneTargetListener.obj | debug, call graph (shared callers), high
 // pdb params: apRef, apCol
-FUN_0061fc10::FUN_0061fc10(unsigned int apRef, unsigned int apCol)
+ZoneEntry::ZoneEntry(unsigned int apRef, unsigned int apCol)
 {
     ((Member140*)((char*)this + 4))->bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR(apRef, apCol);
-    m0 = DAT_0104d9cc;
+    m0 = ZoneEntry_vtable;
     _14 = 0;
 }
 
-extern int DAT_0104d9d8;
-struct FUN_0061fe70_shell
+extern int TrapTargetEntry_vtable;
+struct TargetEntry_View
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void __thiscall TargetEntry_TargetEntry(unsigned int apRef, unsigned int apCol);
     void* __thiscall Construct(unsigned int a, unsigned int b);
 };
-// Calls FUN_0061fba0 with a and b, stores the address of DAT_0104d9d8 at this, and returns this.
+// Calls TargetEntry::TargetEntry with a and b, stores the address of TrapTargetEntry_vtable at this, and returns this.
 // @fnv 0x0061fe70
 // pdb: TrapTargetEntry::TrapTargetEntry | BGSZoneTargetListener.obj | debug, object-file run extension, low
 // pdb params: apRef, apCol
-void* __thiscall FUN_0061fe70_shell::Construct(unsigned int a, unsigned int b)
+void* __thiscall TargetEntry_View::Construct(unsigned int a, unsigned int b)
 {
     TargetEntry_TargetEntry(a, b);
-    *reinterpret_cast<void**>(this) = &DAT_0104d9d8;
+    *reinterpret_cast<void**>(this) = &TrapTargetEntry_vtable;
     return this;
 }
 
-struct FUN_00620720_shell
+struct bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
     void* m_iThirdValue;
-    FUN_00620720_shell* __thiscall bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR(void* a, void* b);
+    bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR_Class* __thiscall bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR(void* a, void* b);
 };
 
 // Stores the two arguments into the object's fields and clears the other two pointers, then returns this.
 // @fnv 0x00620720
 // src: XBOX_PDB 0x00620720
-FUN_00620720_shell* __thiscall FUN_00620720_shell::bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR(void* pFirst, void* pSecond)
+bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR_Class* __thiscall bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR_Class::bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR(void* pFirst, void* pSecond)
 {
     m_iThirdValue = pFirst;
     m_8 = pSecond;
@@ -146,11 +147,11 @@ FUN_00620720_shell* __thiscall FUN_00620720_shell::bhkTTNode_TESObjectREFR_bhkTT
     return this;
 }
 
-struct FUN_0061fef0_Node
+struct TargetEntry_QNextEntry_Node
 {
     void* TargetEntry_QNextEntry();
 };
-struct FUN_0061fea0_shell
+struct ClearList_Class
 {
     char _pad[0x14];
     void* m_14;
@@ -159,7 +160,7 @@ struct FUN_0061fea0_shell
 // @fnv 0x0061fea0
 // pdb: ZoneEntry::EmptyList | BGSZoneTargetListener.obj | debug, object-file run extension, low
 // pdb locals: pa, pnext
-void FUN_0061fea0_shell::ClearList()
+void ClearList_Class::ClearList()
 {
     void* pNode;
     pNode = m_14;
@@ -167,7 +168,7 @@ void FUN_0061fea0_shell::ClearList()
     {
         void* tmp;
         void* pNext;
-        pNext = ((FUN_0061fef0_Node*)pNode)->TargetEntry_QNextEntry();
+        pNext = ((TargetEntry_QNextEntry_Node*)pNode)->TargetEntry_QNextEntry();
         tmp = pNode;
         CallWithParam((int)tmp);
         pNode = pNext;
@@ -175,13 +176,14 @@ void FUN_0061fea0_shell::ClearList()
     m_14 = 0;
 }
 
-// Allocates and constructs a new FUN_0061fc10 object from the two unsigned int arguments and returns it.
+// Allocates and constructs a new ZoneEntry object from the two unsigned int arguments and returns it.
 // @fnv 0x0061ffe0
+// src: XBOX_RETAIL_PDB 0x0061ffe0
 // pdb: BGSZoneTargetListener::CreateZoneEntry | BGSZoneTargetListener.obj | retail, vtable slot, high
 // pdb params: apZone, apCol
 void* BGSZoneTargetListener::Create(unsigned int apZone, unsigned int apCol)
 {
-    return new FUN_0061fc10(apZone, apCol);
+    return new ZoneEntry(apZone, apCol);
 }
 
 struct ZoneBase
@@ -227,6 +229,7 @@ struct ZoneList
 
 // Looks up a node by key in the list, creating, initializing and prepending a new one if not found, then returns it.
 // @fnv 0x0061fc70
+// src: XBOX_RETAIL_PDB 0x0061fc70
 // pdb: ZoneEntry::AddTarget | BGSZoneTargetListener.obj | retail, vtable slot, high
 // pdb params: apTarget, apCol, aiFlags
 // pdb locals: pa
@@ -270,7 +273,7 @@ struct Holder
 void CallWithParam(int value);
 
 // @fnv 0x0061ff30
-// src: COMMUNITY 0x0061ff30
+// src: XBOX_RETAIL_PDB 0x0061ff30
 // pdb: ZoneEntry::RemoveTargetEntry | BGSZoneTargetListener.obj | retail, upstream name already matches, high
 // pdb params: apTarget
 void Holder::ZoneEntry_RemoveTargetEntry(Node* apTarget)
@@ -312,6 +315,7 @@ struct ZoneTargetNode
 
 // Allocates and constructs a ZoneTargetNode from the two given values and returns it.
 // @fnv 0x00620060
+// src: XBOX_RETAIL_PDB 0x00620060
 // pdb: BGSZoneTargetListener::CreateTargetEntry | BGSZoneTargetListener.obj | retail, vtable slot, high
 // pdb params: apZone, apCol
 void* BGSZoneTargetListener::CreateZoneTargetNode(unsigned int apZone, unsigned int apCol)
@@ -319,49 +323,49 @@ void* BGSZoneTargetListener::CreateZoneTargetNode(unsigned int apZone, unsigned 
     return new ZoneTargetNode(apZone, apCol);
 }
 
-extern int DAT_0104d9c4;
+extern int TargetEntry_vtable;
 
-struct S_0061fba0_Member
+struct TargetEntry_Member
 {
     void __thiscall bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR(unsigned int a, unsigned int b);
 };
 
-struct S_0061fba0_Sub
+struct TargetEntry_Sub
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    void __thiscall FUN_006815c0();
+    void __thiscall GetItem_Class_006815c0();
     void __thiscall hkVector4_setZero4();
 };
 
-struct S_0061fba0_Obj
+struct TargetEntry
 {
     const void* vtbl;
     int unk04;
     int unk08;
     int unk0c;
-    S_0061fba0_Member m_10;
+    TargetEntry_Member m_10;
     int unk14;
     int unk18;
     int unk1c;
-    S_0061fba0_Sub m_20;
-    S_0061fba0_Sub m_30;
+    TargetEntry_Sub m_20;
+    TargetEntry_Sub m_30;
     int unk40;
-    S_0061fba0_Obj* __thiscall TargetEntry_TargetEntry(unsigned int apRef, unsigned int apCol);
+    TargetEntry* __thiscall TargetEntry_TargetEntry(unsigned int apRef, unsigned int apCol);
 };
 
 // @fnv 0x0061fba0
-// src: XBOX_PDB 0x0061fba0
+// src: XBOX_DEBUG_PDB 0x0061fba0
 // pdb: TargetEntry::TargetEntry | BGSZoneTargetListener.obj | debug, upstream name already matches, high
 // pdb params: apRef, apCol
-S_0061fba0_Obj* __thiscall S_0061fba0_Obj::TargetEntry_TargetEntry(unsigned int apRef, unsigned int apCol)
+TargetEntry* __thiscall TargetEntry::TargetEntry_TargetEntry(unsigned int apRef, unsigned int apCol)
 {
     m_10.bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR(apRef, apCol);
-    vtbl = (const void*)&DAT_0104d9c4;
-    m_20.FUN_006815c0();
-    m_30.FUN_006815c0();
+    vtbl = (const void*)&TargetEntry_vtable;
+    m_20.GetItem_Class_006815c0();
+    m_30.GetItem_Class_006815c0();
     m_20.hkVector4_setZero4();
     m_30.hkVector4_setZero4();
     unk40 = 0x24;
@@ -371,7 +375,7 @@ S_0061fba0_Obj* __thiscall S_0061fba0_Obj::TargetEntry_TargetEntry(unsigned int 
 struct EmbeddedLink
 {
     unsigned int unk00;
-    EmbeddedLink* FUN_00726070();
+    EmbeddedLink* BSstrcat_00726070();
 };
 
 struct OwnerPrefix
@@ -393,9 +397,9 @@ struct LinkedOwnerLayout : OwnerPrefix, EmbeddedLink
 // pdb note: debug build links it to TargetEntry::QNextEntry
 // pdb params: apZone
 // pdb locals: icount, pextra
-void* FUN_0061fef0_Node::TargetEntry_QNextEntry()
+void* TargetEntry_QNextEntry_Node::TargetEntry_QNextEntry()
 {
-    return static_cast<LinkedOwnerLayout*>(reinterpret_cast<LinkedOwnerLayout*>(this)->FUN_00726070());
+    return static_cast<LinkedOwnerLayout*>(reinterpret_cast<LinkedOwnerLayout*>(this)->BSstrcat_00726070());
 }
 
 struct Construct : ZoneNode
@@ -403,7 +407,7 @@ struct Construct : ZoneNode
     Construct(unsigned int key, unsigned int data);
 };
 
-struct FUN_0057b700_class
+struct ZoneEntry_View
 {
     int unk00;
     int unk04;
@@ -414,13 +418,13 @@ struct FUN_0057b700_class
     ZoneNode* __thiscall ZoneEntry_AddTrapTarget(unsigned int apTarget, unsigned int apCol, unsigned int aiFlags);
 };
 
-// Finds a ZoneNode by key in the list, or creates and attaches a new FUN_0061fe70 node with the given key, arg2, and arg3 values.
+// Finds a ZoneNode by key in the list, or creates and attaches a new Construct node with the given key, arg2, and arg3 values.
 // @fnv 0x0061fd70
-// src: COMMUNITY 0x0061fd70
+// src: XBOX_RETAIL_PDB 0x0061fd70
 // pdb: ZoneEntry::AddTrapTarget | BGSZoneTargetListener.obj | retail, upstream name already matches, high
 // pdb params: apTarget, apCol, aiFlags
 // pdb locals: pa
-ZoneNode* FUN_0057b700_class::ZoneEntry_AddTrapTarget(unsigned int apTarget, unsigned int apCol, unsigned int aiFlags)
+ZoneNode* ZoneEntry_View::ZoneEntry_AddTrapTarget(unsigned int apTarget, unsigned int apCol, unsigned int aiFlags)
 {
     ZoneNode* result = (unk14 != 0) ? ((ZoneList*)this)->Find(apTarget) : 0;
     if (result == 0)

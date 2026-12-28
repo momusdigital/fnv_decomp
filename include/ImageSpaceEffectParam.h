@@ -6,6 +6,6 @@ class ImageSpaceEffectParam
 public:
     ImageSpaceEffectParam();
     ~ImageSpaceEffectParam();
-    void FUN_004eba90();
+    void ImageSpaceEffectParam_View();
     void* DestroyIfFlagged(unsigned int);
 };

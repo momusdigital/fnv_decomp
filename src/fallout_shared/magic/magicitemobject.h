@@ -10,6 +10,7 @@
 #include "../../../include/MagicItemForm.h"
 
 // @fnv 0x00402990
+// src: XBOX_DEBUG_PDB 0x00402990
 // pdb: MagicItemForm::SetAltered | EnchantmentItem.obj | debug, upstream name already matches, high
 // pdb params: abValue
 void MagicItemForm::SetAltered(bool abValue)

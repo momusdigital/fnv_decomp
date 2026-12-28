@@ -16,7 +16,7 @@ class ScriptLoader : public Script
 };
 
 // @fnv 0x005ab9f0
-// src: XBOX_PDB 0x005ab9f0
+// src: XBOX_RETAIL_PDB 0x005ab9f0
 // pdb: Script::Load | TESScript.obj | retail, string-set bridge, high
 // pdb params: pFile
 // pdb locals: chunkid, pNewVariable, n, pMessage, pNewItem, tempID, refvidx

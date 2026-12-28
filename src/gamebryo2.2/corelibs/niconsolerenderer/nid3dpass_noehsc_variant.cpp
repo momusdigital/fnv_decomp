@@ -11,20 +11,20 @@ class NiD3DVertexShader;
 #include "nid3dpass_types_NiTArray_NiPointer_NiD3DTextureStage__NiTNewInterface_NiPointer_NiD3DTextureStage_____.h"
 #include "nid3dpass_decls.h"
 
-struct FUN_00e7ee80 : SNAEntry
+struct ConstructStateCounters_Class : SNAEntry
 {
     unsigned int extra;
-    FUN_00e7ee80() throw();
-    ~FUN_00e7ee80() throw();
+    ConstructStateCounters_Class() throw();
+    ~ConstructStateCounters_Class() throw();
 };
 // @fnv 0x00e7f0a0
 // src: GUESS 0x00e7f0a0 (confidence: medium)
-FUN_00e7ee80* Object_CreateElementArray(unsigned int count)
+ConstructStateCounters_Class* Object_CreateElementArray(unsigned int count)
 {
-    return new FUN_00e7ee80[count];
+    return new ConstructStateCounters_Class[count];
 }
 
-namespace fnv_00e7e880 {
+namespace fnv_AllocateSpawnedObjectArray {
 class SpawnedObject
 {
   public:
@@ -61,9 +61,9 @@ class SpawnedObject
 };
 
 // @fnv 0x00e7e880
-// src: GUESS 0x00e7e880 (confidence: low)
-SpawnedObject* Object_GetIndexedValue_00e7e880(unsigned int count)
+// src: GUESS 0x00e7e880 (confidence: medium)
+SpawnedObject* AllocateSpawnedObjectArray(unsigned int count)
 {
     return new SpawnedObject[count];
 }
-}  // namespace fnv_00e7e880
+}  // namespace fnv_AllocateSpawnedObjectArray

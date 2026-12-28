@@ -13,36 +13,36 @@
 
 class GameSettingCollection;
 
-extern SettingT<GameSettingCollection> DAT_011f6da8;
-extern SettingT<GameSettingCollection> DAT_011f6db4;
+extern SettingT<GameSettingCollection> fDialogMinDistance;
+extern SettingT<GameSettingCollection> fDialogMaxDistance;
 
-class GlobalObject_00559cc0
+class NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BGSFormChanges_GlobalObject
 {
   public:
     bool RemoveAt(unsigned int);
 };
-extern GlobalObject_00559cc0 g_011ca304;
+extern NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BGSFormChanges_GlobalObject g_kPendingMultiBoundRefMap;
 
-class GlobalObject_00593240
+class ConstructDecalData_GlobalObject
 {
   public:
     char storage[4];
 };
-extern GlobalObject_00593240 g_011ca8b4;
+extern ConstructDecalData_GlobalObject g_kDefaultDecalData;
 
-class GlobalObject_00878030
+class MemoryLevelManager_GlobalObject
 {
   public:
     char storage[4];
 };
-extern GlobalObject_00878030 g_011deffc;
+extern MemoryLevelManager_GlobalObject g_kMemoryLevelManager;
 
 class GarbageCollectorUpdateState;
 
 class BGSEncounterZone;
-extern BGSEncounterZone* DAT_011c9520;
-extern unsigned char DAT_011c7a58;
-extern unsigned char DAT_011dd435;
+extern BGSEncounterZone* ms_pDefaultEncounterZone_011c9520;
+extern unsigned char waterOverride;
+extern unsigned char g_bRadioCellInitialized;
 
 
 class DurationData

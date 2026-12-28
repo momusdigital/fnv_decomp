@@ -31,7 +31,7 @@ public:
     void BSWindModifier_LinkObject(NiStream& arStream);
     void __thiscall BSPSysStripUpdateModifier_CopyMembers(NiPSysModifier* pkDest, CloningProcess& kCloning);
     void NiPSysPositionModifier_LoadBinary(NiStream& kStream);
-    void FUN_00c31950(NiStream& kStream);
+    void NiPSysModifier_SaveBinary(NiStream& kStream);
     const NiFixedString& GetName() const;
     void SetName(const NiFixedString& name);
     unsigned int GetOrder() const;

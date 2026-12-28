@@ -17,7 +17,7 @@
 // Retained locally: the shared header omits the +0x24..+0x2f storage, so
 // MSVC places a derived entity-listener base at +0x24 instead of +0x30.
 // local form of hkpCollisionFilter: 0x00e467d0/0x00e46820 need the post-type padding so derived filter members retain their exe offsets (shared form differs by 2/5 bytes).
-class __declspec(align(16)) CollisionFilterBaseLocal_00e467d0 : public hkReferencedObject,
+class __declspec(align(16)) hkpDisableEntityCollisionFilter_CollisionFilterBaseLocal : public hkReferencedObject,
                                              public hkpCollidableCollidableFilter,
                                              public hkpShapeCollectionFilter,
                                              public hkpRayShapeCollectionFilter,
@@ -42,7 +42,7 @@ class __declspec(align(16)) CollisionFilterBaseLocal_00e467d0 : public hkReferen
 
 // No approved include/ header exists for this class yet.
 // pdb: class hkpDisableEntityCollisionFilter, size 0x40, bases: hkpCollisionFilter, hkpEntityListener, 1 members
-class hkpDisableEntityCollisionFilter : public CollisionFilterBaseLocal_00e467d0, public hkpEntityListener
+class hkpDisableEntityCollisionFilter : public hkpDisableEntityCollisionFilter_CollisionFilterBaseLocal, public hkpEntityListener
 {
   public:
     virtual ~hkpDisableEntityCollisionFilter() throw();
@@ -55,49 +55,49 @@ class hkpDisableEntityCollisionFilter : public CollisionFilterBaseLocal_00e467d0
 };
 
 // @fnv 0x00e467b0
-// src: GUESS 0x00e467b0 (confidence: low)
-void __stdcall hkpDisableEntityCollisionFilter_UpdateState_00e467b0(char* flag, int a, int b)
+// src: XBOX_RETAIL_PDB 0x00e467b0
+void __stdcall hkpRayCollidableFilter_isCollisionEnabled(char* flag, int a, int b)
 {
     *flag = 1;
 }
 
 // @fnv 0x00e46780
-// src: GUESS 0x00e46780 (confidence: low)
-void __stdcall Object_UpdateFields_00e46780(unsigned char* flag, int p2, int p3, int p4, int p5, int p6)
+// src: XBOX_RETAIL_PDB 0x00e46780
+void __stdcall isCollisionEnabled(unsigned char* flag, int p2, int p3, int p4, int p5, int p6)
 {
     *flag = 1;
 }
 
 // @fnv 0x00e46790
-// src: GUESS 0x00e46790 (confidence: low)
-void __stdcall hkpDisableEntityCollisionFilter_UpdateState_00e46790(char* flag, int a, int b, int c, int d)
+// src: XBOX_RETAIL_PDB 0x00e46790
+void __stdcall hkpRayShapeCollectionFilter_isCollisionEnabled(char* flag, int a, int b, int c, int d)
 {
     *flag = 1;
 }
 
 // @fnv 0x00e467a0
-// src: GUESS 0x00e467a0 (confidence: low)
-void __stdcall Object_UpdateFields_00e467a0(char* flag, int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+// src: XBOX_RETAIL_PDB 0x00e467a0
+void __stdcall hkpShapeCollectionFilter_isCollisionEnabled(char* flag, int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
     *flag = 1;
 }
 
 void* __cdecl hkMemoryRouter_getInstance(void);
 
-struct FUN_00dff930_Alloc
+struct DeleteInstance_Alloc
 {
     virtual void slot00();
     virtual void slot04();
     virtual void slot08(void* p, int n);
 };
 
-struct FUN_00dff930_Mgr
+struct DeleteInstance_Mgr
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    FUN_00dff930_Alloc* m_10;
+    DeleteInstance_Alloc* m_10;
 };
 
 // @fnv 0x00dff930
@@ -107,7 +107,7 @@ void* hkpDisableEntityCollisionFilter::DeleteInstance(unsigned char uiFlags)
     this->hkpDisableEntityCollisionFilter::~hkpDisableEntityCollisionFilter();
     if (uiFlags & 1)
     {
-        FUN_00dff930_Mgr* mgr = reinterpret_cast<FUN_00dff930_Mgr*>(hkMemoryRouter_getInstance());
+        DeleteInstance_Mgr* mgr = reinterpret_cast<DeleteInstance_Mgr*>(hkMemoryRouter_getInstance());
         mgr->m_10->slot08(this, m_memSizeAndFlags);
     }
     return this;
@@ -121,6 +121,7 @@ void __stdcall nullsub_87(unsigned int a1)
 
 // 0x00e467d0 uses this at the +0x08 collidable-filter base: its +0x2c array is the complete object's +0x34 disabled entities.
 // @fnv 0x00e467d0
+// src: XBOX_DEBUG_PDB 0x00e467d0
 // pdb: hkpDisableEntityCollisionFilter::isCollisionEnabled | hkpDisableEntityCollisionFilter.obj | debug, vtable slot, medium
 // pdb params: a, b
 hkBool hkpDisableEntityCollisionFilter::IsCollisionEnabled(const hkpCollidable& kA, const hkpCollidable& kB) const
@@ -136,6 +137,7 @@ hkBool hkpDisableEntityCollisionFilter::IsCollisionEnabled(const hkpCollidable& 
 
 // Remove the entity by swapping in the last element; return whether it was found.
 // @fnv 0x00e46820
+// src: XBOX_DEBUG_PDB 0x00e46820
 // pdb: hkpDisableEntityCollisionFilter::removeEntityFromFilter | hkpDisableEntityCollisionFilter.obj | debug, call graph, medium
 // pdb params: new_entity
 hkBool hkpDisableEntityCollisionFilter::removeEntity(hkpEntity* entity)
@@ -161,6 +163,7 @@ hkBool hkpDisableEntityCollisionFilter::removeEntity(hkpEntity* entity)
 
 // Remove the disabled entity, then unregister this entity listener.
 // @fnv 0x00e46880
+// src: XBOX_RETAIL_PDB 0x00e46880
 // pdb: hkpDisableEntityCollisionFilter::entityRemovedCallback | hkpDisableEntityCollisionFilter.obj | retail, vtable slot, high
 // pdb params: entity
 void hkpDisableEntityCollisionFilter::EntityRemovedCallback(hkpEntity* entity)
@@ -176,13 +179,13 @@ void hkpDisableEntityCollisionFilter::EntityRemovedCallback(hkpEntity* entity)
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (8).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00dff960();
+    virtual void DeleteEntityFilterViaPairBase();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00dff960();
+    virtual void DeleteEntityFilterViaPairBase();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -190,66 +193,67 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00dff960
 // src: GUESS 0x00dff960 (confidence: low)
-    virtual void AdjustThisAndForward_00dff960();
+    virtual void DeleteEntityFilterViaPairBase();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_00dff970 {
+namespace fnv_DeleteEntityFilterViaShapeBase {
 // sub ecx,0xc; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0xc).
 struct PrimaryBase
 {
-    virtual void FUN_00dff970();
+    virtual void DeleteEntityFilterViaShapeBase();
     int unk04;
     int unk08;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00dff970();
+    virtual void DeleteEntityFilterViaShapeBase();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00dff970
-    virtual void FUN_00dff970();
+// src: GUESS 0x00dff970 (confidence: low)
+    virtual void DeleteEntityFilterViaShapeBase();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00dff970
+}  // namespace fnv_DeleteEntityFilterViaShapeBase
 
-namespace fnv_00dff980 {
+namespace fnv_DeleteEntityFilterViaRayShapeBase {
 struct Base1
 {
-    virtual void AdjustThisAndForward_00dff980();
+    virtual void DeleteEntityFilterViaRayShapeBase();
     int unk04;
     int unk08;
     int unk0C;
 };
 struct Base2
 {
-    virtual void AdjustThisAndForward_00dff980();
+    virtual void DeleteEntityFilterViaRayShapeBase();
 };
 struct Derived : Base1, Base2
 {
     Derived();
 // @fnv 0x00dff980
 // src: GUESS 0x00dff980 (confidence: low)
-    virtual void AdjustThisAndForward_00dff980();
+    virtual void DeleteEntityFilterViaRayShapeBase();
 };
 Derived::Derived()
 {}
-}  // namespace fnv_00dff980
+}  // namespace fnv_DeleteEntityFilterViaRayShapeBase
 
-namespace fnv_00dff990 {
+namespace fnv_DeleteEntityFilterViaListenerBase {
 // sub ecx,0x30; jmp target == MSVC adjustor thunk (Derived overrides a virtual both bases declare).
 struct PrimaryBase
 {
-    virtual void FUN_00dff990();
+    virtual void DeleteEntityFilterViaListenerBase();
     int unk04;
     int unk08;
     int unk0C;
@@ -265,22 +269,23 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00dff990();
+    virtual void DeleteEntityFilterViaListenerBase();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00dff990
-    virtual void FUN_00dff990();
+// src: GUESS 0x00dff990 (confidence: low)
+    virtual void DeleteEntityFilterViaListenerBase();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00dff990
+}  // namespace fnv_DeleteEntityFilterViaListenerBase
 
-namespace fnv_00dff9a0 {
-// Adjustor thunk for FUN_00dff9a0: "sub ecx, 0x14; jmp FUN_00dff930".
+namespace fnv_DeleteEntityFilterViaRayBase {
+// Adjustor thunk for DeleteEntityFilterViaRayBase: "sub ecx, 0x14; jmp DeleteInstance".
 //
 // This is the MSVC "this adjusting thunk" emitted for a virtual function
 // inherited from a secondary base: it moves the secondary-base sub-object
@@ -294,7 +299,7 @@ namespace fnv_00dff9a0 {
 // the vtables and the adjusting thunk.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00dff9a0();
+    virtual void DeleteEntityFilterViaRayBase();
     int unk04;
     int unk08;
     int unk0C;
@@ -303,7 +308,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00dff9a0();
+    virtual void DeleteEntityFilterViaRayBase();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -311,9 +316,9 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00dff9a0
 // src: GUESS 0x00dff9a0 (confidence: low)
-    virtual void AdjustThisAndForward_00dff9a0();
+    virtual void DeleteEntityFilterViaRayBase();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00dff9a0
+}  // namespace fnv_DeleteEntityFilterViaRayBase

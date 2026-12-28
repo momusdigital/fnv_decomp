@@ -11,7 +11,7 @@ struct OriginDirectionPair
     NiPoint3 NiSegment_GetPoint(float fS);
 };
 // @fnv 0x00eb6090
-// src: GAMEBRYO_LIB 0x00eb6090
+// src: XBOX_DEBUG_PDB 0x00eb6090
 // pdb: NiSegment::GetPoint | NiSegment.obj | debug, upstream name already matches, high
 // pdb params: fS
 NiPoint3 OriginDirectionPair::NiSegment_GetPoint(float fS)

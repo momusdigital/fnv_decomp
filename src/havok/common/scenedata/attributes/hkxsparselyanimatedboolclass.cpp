@@ -15,14 +15,15 @@ inline void hkReferencedObject::operator delete(void* p)
     hkMemoryRouter_getInstance()->heap().blockFree(p, b->m_memSizeAndFlags);
 }
 
-struct FUN_00e01ac0 : hkReferencedObject
+struct hkBaseObject_View : hkReferencedObject
 {
-    FUN_00e01ac0();
-    virtual ~FUN_00e01ac0();
+    hkBaseObject_View();
+    virtual ~hkBaseObject_View();
 };
 
-// Default constructor for the FUN_00e01ac0 class, which inherits from hkReferencedObject.
+// Default constructor for the hkBaseObject_View class, which inherits from hkReferencedObject.
 // @fnv 0x00e01ac0
+// src: EXE 0x00e01ac0
 // pdb: hkxSparselyAnimatedBool::`scalar deleting destructor' | hkxSparselyAnimatedBoolClass.obj | retail, vtable slot, high
-FUN_00e01ac0::FUN_00e01ac0()
+hkBaseObject_View::hkBaseObject_View()
 {}

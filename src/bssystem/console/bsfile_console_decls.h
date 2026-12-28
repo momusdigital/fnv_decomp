@@ -1,5 +1,5 @@
 // bssystem/console/bsfile_console_decls.h: pointer-map declarations
 class TESFile;
-extern int DAT_010a2480;
-extern int DAT_010a2484;
-extern int DAT_010a2488;
+extern int kSeekFromStart;
+extern int g_iSeekFromCurrent;
+extern int xg_FileMode;

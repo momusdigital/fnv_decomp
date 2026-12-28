@@ -22,18 +22,19 @@ public:
 // @fnv 0x00bc2940
 void BSShaderInitializer::InitializeMultiBounds()
 {
-    if (!DAT_01201f70)
+    if (!g_bMultiBoundsInitialized)
     {
         BSFadeNode::InitializeMultiBounds();
         BSShaderRenderUtility_bsshadersdm::InitSDM();
-        DAT_01201f70 = true;
+        g_bMultiBoundsInitialized = true;
     }
 }
 
 void __stdcall BoltShaderProperty_ExtendBolt(float, float);
 void __stdcall BoltShaderProperty_CleanupBolt(float, float);
-// Calls FUN_00bc2660 with a and b when flag is false, otherwise calls FUN_00bc1cc0 with a and c.
+// Calls ExtendBolt with a and b when flag is false, otherwise calls CleanupBolt with a and c.
 // @fnv 0x00bc28b0
+// src: XBOX_DEBUG_PDB 0x00bc28b0
 // pdb: BoltShaderProperty::UpdateBolt | BoltShaderProperty.obj | debug, call graph (shared callers), medium
 // pdb params: afTimeDelta, afDesiredBoltDistance, afSpeed, abCleanup
 void __stdcall DispatchFloatPair(float afFirst, float afSecond, float afThird, bool abUseThird)
@@ -47,20 +48,20 @@ void __stdcall DispatchFloatPair(float afFirst, float afSecond, float afThird, b
 }
 
 void __stdcall WriteToSettingArray(StrArr*);
-char* _FUN_00a7d330(const char*);
-struct GlobalObjectO2_00a7b610
+char* NiGetViewerString_00a7d330(const char*);
+struct ConstructRtti_GlobalObjectO2
 {
     const char* f0;
 };
-extern GlobalObjectO2_00a7b610 BoltShaderProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01201f68 (old: g_01201f68/g_target_00bc1f90)
+extern ConstructRtti_GlobalObjectO2 BoltShaderProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01201f68 (old: g_01201f68/g_target_00bc1f90)
 // @fnv 0x00bc28f0
-// src: XBOX_PDB 0x00bc28f0
+// src: XBOX_RETAIL_PDB 0x00bc28f0
 // pdb: BoltShaderProperty::GetViewerStrings | BoltShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 void __stdcall BoltShaderProperty_GetViewerStrings(StrArr* apStrings)
 {
     WriteToSettingArray(apStrings);
-    char* pStr = _FUN_00a7d330(BoltShaderProperty_ms_RTTI.f0);
+    char* pStr = NiGetViewerString_00a7d330(BoltShaderProperty_ms_RTTI.f0);
     unsigned int uiIndex = apStrings->m_usSize;
     unsigned int cnt = apStrings->m_usMaxSize;
     if (uiIndex >= cnt)

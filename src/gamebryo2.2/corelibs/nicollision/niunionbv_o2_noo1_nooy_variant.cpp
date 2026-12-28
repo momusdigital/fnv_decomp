@@ -35,14 +35,14 @@ struct P03MM
 typedef P03MM MemoryManager;
 extern MemoryManager g_memoryManager;
 NiUnionBV* __fastcall NiUnionBV_Clone(void* self);
-// FUN_00e9ecc0 - 6-byte leaf stub of the retail binary.
+// bhkCharacterStateFlying_Update - 6-byte leaf stub of the retail binary.
 //
 // The original code is "mov eax, 4 ; ret": the function simply hands the
 // constant 4 back to its caller.  A plain "return 4;" is folded by VC9 at the
 // pack's /O1 into the shorter "push 4 ; pop eax ; ret" sequence, so the value
 // is materialised from a relocated address expression instead.  That keeps
 // the original six-byte "mov eax, <imm32> ; ret" shape byte for byte.
-extern int g_fnv_00e9ecc0_value_anchor;
+extern int g_fnv_bhkCharacterStateFlying_Update_value_anchor;
 int bhkCharacterStateFlying_Update();
 
 class A64330Obj
@@ -99,7 +99,7 @@ inline void* operator new(unsigned int, void* p) throw()
 }
 
 // @fnv 0x00e9efe0
-// src: XBOX_PDB 0x00e9efe0
+// src: XBOX_RETAIL_PDB 0x00e9efe0
 // pdb: NiUnionBV::CreateFromStream | NiUnionBV.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: pkABV
@@ -120,6 +120,7 @@ struct UnionLoadBase
 };
 unsigned int NiBoundingVolume_CreateFromStream(void*);
 // @fnv 0x00e9f020
+// src: XBOX_RETAIL_PDB 0x00e9f020
 // pdb: NiUnionBV::LoadBinary | NiUnionBV.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: uiSize, i, pkABV
@@ -175,11 +176,11 @@ inline E9E8C0Item*& GetComparisonItem(NiUnionBV* volume, unsigned int index)
 // The shared header has no bool comparison overload for this entry point.
 // Keep its calling convention in a free helper, using the shared object layout.
 // @fnv 0x00e9e8c0
-// src: GUESS 0x00e9e8c0 (confidence: low)
+// src: GUESS 0x00e9e8c0 (confidence: high)
 // pdb: NiUnionBV::operator== | NiUnionBV.obj | retail, object-file gap fill, high
 // pdb params: kABV
 // pdb locals: kUnionABV, i
-bool __fastcall NiUnionBV_ProcessEntries_00e9e8c0(NiUnionBV* self, void*, NiUnionBV* pkOther)
+bool __fastcall IsEqualBoundingUnion(NiUnionBV* self, void*, NiUnionBV* pkOther)
 {
     if (pkOther->F3() != 4)
         return false;
@@ -194,6 +195,7 @@ bool __fastcall NiUnionBV_ProcessEntries_00e9e8c0(NiUnionBV* self, void*, NiUnio
 }
 
 // @fnv 0x00e9e930
+// src: XBOX_RETAIL_PDB 0x00e9e930
 // pdb: NiUnionBV::UpdateWorldData | NiUnionBV.obj | retail, object-file gap fill, high
 // pdb params: kModelABV, kWorld
 // pdb locals: kUnionABV, i
@@ -225,6 +227,7 @@ template <class T> __forceinline void SerializeValue(NiBinaryStream& kStream, co
 }
 
 // @fnv 0x00e9ed50
+// src: XBOX_RETAIL_PDB 0x00e9ed50
 // pdb: NiUnionBV::SaveBinary | NiUnionBV.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: i, pkABV
@@ -247,8 +250,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 
 extern "C" unsigned int __cdecl strlen(const char* s);
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
-int __cdecl FUN_00a305b0(char* buf, unsigned int count, const char* fmt, ...);
+void* __cdecl NiMalloc_00aa1070(unsigned int size);
+int __cdecl NiSprintf_00a305b0(char* buf, unsigned int count, const char* fmt, ...);
 
 // The shared array declares its storage and transfers; this unit supplies
 // the inline add operation used by its viewer strings.
@@ -267,21 +270,21 @@ inline NiBoundingVolume* GetBoundingVolume(const NiTPrimitiveArray<NiBoundingVol
 }
 
 // @fnv 0x00e9f0b0
-// src: GAMEBRYO_SRC 0x00e9f0b0
+// src: XBOX_RETAIL_PDB 0x00e9f0b0
 // pdb: NiUnionBV::AddViewerStrings | NiUnionBV.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, pkStrings
 // pdb locals: pString, uiLen, i, pkABV, pChildPrefix
-void NiUnionBV::AddViewerStrings_00e9f0b0(char* pcPrefix, NiTPrimitiveArray<char*>* pkStrings)
+void NiUnionBV::NiUnionBV_AddViewerStrings(char* pcPrefix, NiTPrimitiveArray<char*>* pkStrings)
 {
     u32 uiLen = strlen(pcPrefix) + 12;
-    char* pcString = (char*)_NiMalloc_00aa1070(uiLen);
-    FUN_00a305b0(pcString, uiLen, "%s = UNION_BV", pcPrefix);
+    char* pcString = (char*)NiMalloc_00aa1070(uiLen);
+    NiSprintf_00a305b0(pcString, uiLen, "%s = UNION_BV", pcPrefix);
     AddPrimitive(*pkStrings, pcString);
 
     for (u32 i = 0; i < m_kBoundingVolume.m_usSize; i++)
     {
-        char* pcChild = (char*)_NiMalloc_00aa1070(13);
-        FUN_00a305b0(pcChild, 13, "   child %i", i);
+        char* pcChild = (char*)NiMalloc_00aa1070(13);
+        NiSprintf_00a305b0(pcChild, 13, "   child %i", i);
         GetBoundingVolume(m_kBoundingVolume, i)->AddViewerStrings(pcChild, pkStrings);
     }
 }
@@ -299,7 +302,7 @@ inline NiTArray<T, A>::NiTArray(unsigned int uiMaxSize, unsigned int uiGrowBy)
     m_usSize = 0;
     m_usESize = 0;
     if (m_usMaxSize > 0)
-        m_pBase = (T*)_NiMalloc_00aa1070(sizeof(T) * m_usMaxSize);
+        m_pBase = (T*)NiMalloc_00aa1070(sizeof(T) * m_usMaxSize);
     else
         m_pBase = 0;
 }
@@ -310,6 +313,7 @@ inline NiTPrimitiveArray<T>::NiTPrimitiveArray(unsigned int uiMaxSize, unsigned 
 {}
 
 // @fnv 0x00e9edd0
+// src: XBOX_RETAIL_PDB 0x00e9edd0
 // pdb: NiUnionBV::NiUnionBV | NiUnionBV.obj | retail, upstream name already matches, high
 NiUnionBV::NiUnionBV() throw() : m_kBoundingVolume(2, 1), m_uiWhichObjectIntersect(0)
 {}

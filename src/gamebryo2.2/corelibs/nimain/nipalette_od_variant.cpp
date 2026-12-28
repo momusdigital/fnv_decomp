@@ -7,7 +7,7 @@
 extern "C" void* NiPalette_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5c08 (old: g_011f5c08)
 void* __cdecl NiPalette_GetRTTI();
 
-// MemoryManager::FUN_00aa4060 - release a block that was handed out by one
+// MemoryManager::Deallocate - release a block that was handed out by one
 // of the manager's heaps.
 //
 // The pointer is looked up in a 256 entry page table (one entry per 16 MB of
@@ -137,7 +137,7 @@ struct FNV_MemoryManager
 };
 
 // @fnv 0x00aa4060
-// src: XBOX_PDB 0x00aa4060
+// src: XBOX_RETAIL_PDB 0x00aa4060
 // pdb: MemoryManager::Deallocate | MemoryManager.obj | retail, upstream name already matches, high
 // pdb params: apMem
 // pdb locals: ppool, pdefaultHeap, pheap

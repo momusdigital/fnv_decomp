@@ -29,6 +29,7 @@ __forceinline void NiBinaryStream::ReadScalar(void* data, unsigned int bytes)
 
 // Reads translation, rotation and scale from the stream; for older versions reads validity bytes and sets invalid components to kInvalidTransformValue.
 // @fnv 0x00a38bb0
+// src: XBOX_RETAIL_PDB 0x00a38bb0
 // pdb: NiQuatTransform::LoadBinary | NiQuatTransform.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bValid
@@ -52,39 +53,39 @@ void NiQuatTransform::LoadBinary(NiStream& kStream)
     }
 }
 
-struct Inner_00a6db50
+struct D3DXShader_Compiler_Inner
 {
     void __thiscall Set(float, float, float, float);
 };
-struct Outer_00a2bdb0
+struct ClearInnerVector_Outer
 {
     int _0;
-    Inner_00a6db50 _4;
-    Outer_00a2bdb0* __thiscall ClearInnerVector();
+    D3DXShader_Compiler_Inner _4;
+    ClearInnerVector_Outer* __thiscall ClearInnerVector();
 };
 // Calls the inner object's method with four zero floats and returns this.
 // @fnv 0x00a2bdb0
 // src: GUESS 0x00a2bdb0 (confidence: medium)
 // pdb: NiTCBRotKey::NiTCBRotKey | NiTCBRotKey.obj | debug, object-file run extension, low
-Outer_00a2bdb0* __thiscall Outer_00a2bdb0::ClearInnerVector()
+ClearInnerVector_Outer* __thiscall ClearInnerVector_Outer::ClearInnerVector()
 {
     _4.Set(0.0f, 0.0f, 0.0f, 0.0f);
     return this;
 }
 
-extern NiPoint3 DAT_011a8400;
-extern NiQuaternion DAT_011f3704;
+extern NiPoint3 g_kDefaultTranslate;
+extern NiQuaternion g_kDefaultRotate;
 struct QQuatOps
 {
     NiQuaternion MultiplyQuaternion(const NiQuaternion& q) const;
-    void FUN_00a38560();
+    void MakeUnitLength_00a38560();
 };
 struct QXform
 {
     NiPoint3 m_kTranslate;
     NiQuaternion m_kRotate;
     float m_fScale;
-    QXform() : m_kTranslate(DAT_011a8400), m_kRotate(DAT_011f3704), m_fScale(kInvalidTransformValue)
+    QXform() : m_kTranslate(g_kDefaultTranslate), m_kRotate(g_kDefaultRotate), m_fScale(kInvalidTransformValue)
     {}
     bool IsScaleValid() const
     {
@@ -110,14 +111,14 @@ struct QXform
     {
         m_kTranslate.x = kInvalidTransformValue;
     }
-    QXform ProcessAndReturnValue_00a38a00(const QXform& kTransform) const;
+    QXform CombineTransforms(const QXform& kTransform) const;
 };
 // @fnv 0x00a38a00
 // src: GUESS 0x00a38a00 (confidence: low)
 // pdb: NiQuatTransform::operator* | NiQuatTransform.obj | retail, object-file gap fill, high
 // pdb params: kTransform
 // pdb locals: kDest, fScale, kTempRot
-QXform QXform::ProcessAndReturnValue_00a38a00(const QXform& kTransform) const
+QXform QXform::CombineTransforms(const QXform& kTransform) const
 {
     QXform kResult;
     if (IsScaleValid() && kTransform.IsScaleValid())
@@ -127,7 +128,7 @@ QXform QXform::ProcessAndReturnValue_00a38a00(const QXform& kTransform) const
     if (IsRotateValid() && kTransform.IsRotateValid())
     {
         NiQuaternion kRotate = ((const QQuatOps*)&m_kRotate)->MultiplyQuaternion(kTransform.m_kRotate);
-        ((QQuatOps*)&kRotate)->FUN_00a38560();
+        ((QQuatOps*)&kRotate)->MakeUnitLength_00a38560();
         *(NiQuaternionValue*)&kResult.m_kRotate = *(NiQuaternionValue*)&kRotate;
     }
     else
@@ -184,7 +185,7 @@ struct QXformViewer : QXform
 
 // Appends the class name and, when valid, the translate, rotate and scale members to the viewer string list.
 // @fnv 0x00a38cb0
-// src: XBOX_PDB 0x00a38cb0
+// src: XBOX_RETAIL_PDB 0x00a38cb0
 // pdb: NiQuatTransform::GetViewerStrings | NiQuatTransform.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void QXformViewer::NiQuatTransform_GetViewerStrings(ViewerStrings* pkStrings)
@@ -208,8 +209,8 @@ void QXformViewer::NiQuatTransform_GetViewerStrings(ViewerStrings* pkStrings)
     }
 }
 
-extern NiPoint3 DAT_011a8400;
-extern NiQuaternion DAT_011f3704;
+extern NiPoint3 g_kDefaultTranslate;
+extern NiQuaternion g_kDefaultRotate;
 
 struct QMat3
 {
@@ -247,7 +248,7 @@ struct QXform2
     NiPoint3 m_kTranslate;
     NiQuaternion m_kRotate;
     float m_fScale;
-    QXform2() : m_kTranslate(DAT_011a8400), m_kRotate(DAT_011f3704), m_fScale(kInvalidTransformValue)
+    QXform2() : m_kTranslate(g_kDefaultTranslate), m_kRotate(g_kDefaultRotate), m_fScale(kInvalidTransformValue)
     {}
     bool IsScaleValid() const
     {
@@ -265,7 +266,7 @@ struct QXform2
 };
 
 // @fnv 0x00a38830
-// src: COMMUNITY 0x00a38830
+// src: XBOX_RETAIL_PDB 0x00a38830
 // pdb: NiQuatTransform::HierApply | NiQuatTransform.obj | retail, upstream name already matches, high
 // pdb params: kTransform
 // pdb locals: kDest, fScale, kRotate, kTempRot
@@ -287,7 +288,7 @@ QXform2 QXform2::NiQuatTransform_HierApply(const QXform2& kTransform) const
     if (IsRotateValid() && kTransform.IsRotateValid())
     {
         NiQuaternion kQ = ((const QQuatOps*)&m_kRotate)->MultiplyQuaternion(kTransform.m_kRotate);
-        ((QQuatOps*)&kQ)->FUN_00a38560();
+        ((QQuatOps*)&kQ)->MakeUnitLength_00a38560();
         *(NiQuaternionValue*)&kRes.m_kRotate = *(NiQuaternionValue*)&kQ;
         ((const QQuatRot*)&m_kRotate)->ToRotationMatrix(kRot);
     }
@@ -334,6 +335,7 @@ template <class T> inline void SaveBinaryValue(NiStream& kStream, const T& value
 // The former DataA38 is a 32-byte transform: its calls bind to NiColor::SaveBinary (0x00a69780)
 // for translation and NiQuaternion::SaveBinary (0x00a6e4a0) for rotation, followed by scale.
 // @fnv 0x00a38b60
+// src: XBOX_RETAIL_PDB 0x00a38b60
 // pdb: NiQuatTransform::SaveBinary | NiQuatTransform.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiQuatTransform::SaveBinary(NiStream* kStream)
@@ -417,35 +419,36 @@ struct QuatRotate
 {
     void NiQuaternion_ToRotation(NiMatrix3& kRot) const;
 };
-extern char DAT_011a9448;
-static const double DAT_010241b0 = -3.4028234663852886e+38;
-static const float DAT_01096b8c = -3.402823466e+38f;
-struct FUN_00a386a0_shell : NiQuatTransform
+extern char IDENTITY_011a9448_2;
+static const double kDouble_m3p40282e38_010241b0 = -3.4028234663852886e+38;
+static const float kInvalidTransformValue_01096b8c = -3.402823466e+38f;
+struct NiMatrix3_View : NiQuatTransform
 {
     void Inverse(NiQuatTransform& kDest);
 };
 
 // Computes the inverse transform into kDest by inverting scale, conjugating and rotating the quaternion, and transforming the translation.
 // @fnv 0x00a386a0
+// src: XBOX_RETAIL_PDB 0x00a386a0
 // pdb: NiMatrix3::Inverse | GlobalFunc.obj | retail, upstream name already matches, medium
 // pdb note: debug build links it to NiQuatTransform::HierInvert
 // pdb locals: inv
-void FUN_00a386a0_shell::Inverse(NiQuatTransform& kDest)
+void NiMatrix3_View::Inverse(NiQuatTransform& kDest)
 {
     float fInvScale = 1.0f;
-    if (m_fScale == DAT_010241b0)
+    if (m_fScale == kDouble_m3p40282e38_010241b0)
     {
-        kDest.m_fScale = DAT_01096b8c;
+        kDest.m_fScale = kInvalidTransformValue_01096b8c;
     }
     else
     {
         kDest.m_fScale = 1.0f / m_fScale;
         fInvScale = kDest.m_fScale;
     }
-    NiMatrix3 kRot = *(NiMatrix3*)&DAT_011a9448;
-    if (qy == DAT_010241b0)
+    NiMatrix3 kRot = *(NiMatrix3*)&IDENTITY_011a9448_2;
+    if (qy == kDouble_m3p40282e38_010241b0)
     {
-        kDest.qy = DAT_01096b8c;
+        kDest.qy = kInvalidTransformValue_01096b8c;
     }
     else
     {
@@ -453,9 +456,9 @@ void FUN_00a386a0_shell::Inverse(NiQuatTransform& kDest)
             NiQuaternionConjugate(*(LocalQuaternionConjugateValue*)&m_kRotate);
         ((QuatRotate*)&kDest.m_kRotate)->NiQuaternion_ToRotation(kRot);
     }
-    if (m_kTranslate == DAT_010241b0)
+    if (m_kTranslate == kDouble_m3p40282e38_010241b0)
     {
-        kDest.m_kTranslate = DAT_01096b8c;
+        kDest.m_kTranslate = kInvalidTransformValue_01096b8c;
     }
     else
     {

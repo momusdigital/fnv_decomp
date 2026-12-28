@@ -22,7 +22,7 @@ class NiBound
     NiPoint3 m_kCenter;
     float m_fBoundRadius;
     const NiPoint3& GetNavMeshData() const;
-    float FUN_0084d030() const;
+    float BSPerformanceTimer_Start() const;
 };
 FNV_STATIC_ASSERT(sizeof(NiBound) == 0x10);
 

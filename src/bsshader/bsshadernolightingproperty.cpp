@@ -51,10 +51,10 @@ struct ScopedRef
 
 struct Sub24Object
 {
-    void NiAVObject_AttachProperty_00439fd0(ScopedRef* apRef);
+    void AttachProperty(ScopedRef* apRef);
 };
 
-struct FUN_00439410_cls
+struct NiAVObject
 {
     int unk00;
     int unk04;
@@ -70,16 +70,16 @@ struct FUN_00439410_cls
     void NiAVObject_AttachProperty(ArgObject* pkProperty);
 };
 
-// If apArg's count is below 7, constructs a ScopedRef from apArg and passes it to m_k24.FUN_00439fd0.
+// If apArg's count is below 7, constructs a ScopedRef from apArg and passes it to m_k24.AttachProperty.
 // @fnv 0x00439410
-// src: XBOX_PDB 0x00439410
+// src: XBOX_RETAIL_PDB 0x00439410
 // pdb: NiAVObject::AttachProperty | MultiBoundMarkerData.obj | retail, upstream name already matches, high
 // pdb params: pkProperty
-void FUN_00439410_cls::NiAVObject_AttachProperty(ArgObject* pkProperty)
+void NiAVObject::NiAVObject_AttachProperty(ArgObject* pkProperty)
 {
     if (pkProperty->GetCount() < 7)
     {
         ScopedRef ref(pkProperty);
-        m_k24.NiAVObject_AttachProperty_00439fd0(&ref);
+        m_k24.AttachProperty(&ref);
     }
 }

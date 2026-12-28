@@ -3,7 +3,7 @@
 
 class NavMesh;
 #include "../../../include/NavMeshPtr.h"
-class GlobalObject_00869f00
+class ConstructNavMeshArray_GlobalObject
 {
   public:
     unsigned int GetSize();

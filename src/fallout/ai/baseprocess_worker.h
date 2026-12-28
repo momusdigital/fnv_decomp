@@ -8,8 +8,8 @@ class ActorPackageCall
     void ActorPackage_InitFromPackage(TESPackage*, TESObjectREFR*);
     void LoadGame(BGSLoadFormBuffer*);
     void ActorPackage_FinishLoadGame(BGSLoadFormBuffer*);
-    void FUN_008c6970(BGSLoadFormBuffer*);
-    void FUN_008c6c80(BGSLoadFormBuffer*);
+    void InitLoadGame(BGSLoadFormBuffer*);
+    void Revert(BGSLoadFormBuffer*);
 };
 class CachedValuesCall
 {
@@ -33,10 +33,10 @@ class MiddleHighProcessCall
   public:
     void CopyProcessDataFrom(MiddleHighProcessCall*);
 };
-class CopyCall00914c60
+class MiddleHighProcess_CopyCall
 {
   public:
-    void MiddleHighProcess_MiddleHighCopy(CopyCall00914c60*);
+    void MiddleHighProcess_MiddleHighCopy(MiddleHighProcess_CopyCall*);
 };
 class CachedValuesCopyCall
 {
@@ -48,10 +48,10 @@ class LowProcessCachedCopyCall
   public:
     void HandlePackageChange(LowProcessCachedCopyCall*);
 };
-extern char DAT_0118a6b8;
-extern char DAT_0118a6d4;
-extern char DAT_0118c64c;
-extern char DAT_011a3668;
-extern char DAT_011a364c;
+extern char RTTI_BaseProcess;
+extern char RTTI_HighProcess;
+extern char RTTI_MiddleHighProcess;
+extern char RTTI_MiddleLowProcess;
+extern char RTTI_LowProcess;
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 #endif

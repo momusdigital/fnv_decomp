@@ -13,13 +13,13 @@ void __cdecl NiRenderer__SDMShutdown()
     NiRenderer::ms_pRenderer = 0;
 }
 
-extern char const* const g_0126f0f0_arg1;
+extern char const* const NiDX9Renderer_ms_RTTI_base;
 
 // @fnv 0x00a62b50
 // src: COMMUNITY 0x00a62b50
 char const* const* __cdecl NiRenderer_GetRTTI()
 {
-    return &g_0126f0f0_arg1;
+    return &NiDX9Renderer_ms_RTTI_base;
 }
 
 // The shared base destructor has another binary entry point. Keep these
@@ -37,16 +37,16 @@ void* __fastcall DeleteRenderer(NiRenderer* renderer, void*, unsigned int flags)
 }
 
 void __stdcall AppendCameraPathEntries(StrArr*);
-char* __cdecl _FUN_00a7d330(const char*);
-// Appends the string returned by _FUN_00a7d330 to the StrArr, growing its size when it is full.
+char* __cdecl NiGetViewerString_00a7d330(const char*);
+// Appends the string returned by NiGetViewerString_00a7d330 to the StrArr, growing its size when it is full.
 // @fnv 0x00a63260
-// src: XBOX_PDB 0x00a63260
+// src: XBOX_RETAIL_PDB 0x00a63260
 // pdb: NiRenderer::GetViewerStrings | NiRenderer.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiRenderer_GetViewerStrings(StrArr* pkStrings)
 {
     AppendCameraPathEntries(pkStrings);
-    char* psz = _FUN_00a7d330(g_0126f0f0_arg1);
+    char* psz = NiGetViewerString_00a7d330(NiDX9Renderer_ms_RTTI_base);
     unsigned int uSize = pkStrings->m_usSize;
     unsigned int uMax = pkStrings->m_usMaxSize;
     if (uSize >= uMax)
@@ -76,12 +76,12 @@ void __fastcall DestroyRenderer(NiRenderer* renderer)
     DeleteCriticalSection(renderer->m_kRendererLock);
     ReleaseRendererObject(*reinterpret_cast<NiObject**>(renderer->m_spErrorShader));
     ReleaseRendererObject(*reinterpret_cast<NiObject**>(renderer->m_spAccum));
-    renderer->FUN_00a5d3d0();
+    renderer->NiRefObject_Class_00a5d3d0();
 }
 
 #include <math.h>
-extern float DAT_0109bb88;
-extern const double DAT_0101a6b0;
+extern float kFloat_3p14159;
+extern const double b4225_kCompareConst;
 
 inline float NiPoint3::GetY() const
 {
@@ -143,18 +143,18 @@ inline NiPoint3 NiPoint3::Add(const NiPoint3& pt) const
     return r;
 }
 
-// The rotation matrix local of FUN_00a62be0 is trivially constructed (a POD 3x3 float matrix): the shared
+// The rotation matrix local of PackParticleStripUtil_GetVerts is trivially constructed (a POD 3x3 float matrix): the shared
 // NiMatrix3's empty user-declared constructor alone reschedules 20 x87 bytes of the inlined row products,
 // so this unit keeps its own POD view under a non-colliding name (its two methods bound to 0x004168a0 and 0x004b4500).
-struct FUN_00a62be0_Matrix3
+struct NiMatrix3_Matrix3
 {
     float m[3][3];
-    void __thiscall FUN_004168a0(float fAngle, float x, float y, float z);
+    void __thiscall MakeRotation(float fAngle, float x, float y, float z);
     void MakeAxisAngleRotation(float angle, const NiPoint3& axis)
     {
-        FUN_004168a0(angle, axis.x, axis.y, axis.z);
+        MakeRotation(angle, axis.x, axis.y, axis.z);
     }
-    NiPoint3 FUN_004b4500(const NiPoint3& p) const
+    NiPoint3 Transform_004b4500(const NiPoint3& p) const
     {
         return NiPoint3(m[0][0] * p.x + m[0][1] * p.y + m[0][2] * p.z, m[1][0] * p.x + m[1][1] * p.y + m[1][2] * p.z,
                         m[2][0] * p.x + m[2][1] * p.y + m[2][2] * p.z);
@@ -164,25 +164,25 @@ struct FUN_00a62be0_Matrix3
 // NiACos: inlined until the inline budget runs out, called after that
 inline float AcosClamped(float v)
 {
-    if (v > DAT_0101a6b0)
+    if (v > b4225_kCompareConst)
     {
         if (v < 1.0f)
             return acos(v);
         return 0.0f;
     }
-    return DAT_0109bb88;
+    return kFloat_3p14159;
 }
 
 // Computes four corner points and right/up axes around a center, using a basis or target direction and a given width.
 // @fnv 0x00a62be0
-// src: XBOX_PDB 0x00a62be0
+// src: XBOX_RETAIL_PDB 0x00a62be0
 // pdb: NiRenderer::PackParticleStripUtil_GetVerts | NiRenderer.obj | retail, upstream name already matches, high
 // pdb params: aPreviousDir, aPoint, aNextPoint, afSize, aOutPoint, aOutNormal, aOutDir
 // pdb locals: right, rotation, up, temp
 bool __cdecl NiRenderer_PackParticleStripUtil_GetVerts(const NiPoint3** aPreviousDir, const NiPoint3* aPoint, const NiPoint3* aNextPoint, float afSize,
                           NiPoint3* aOutPoint, NiPoint3* aOutNormal, NiPoint3& aOutDir)
 {
-    FUN_00a62be0_Matrix3 rotMatrix;
+    NiMatrix3_Matrix3 rotMatrix;
     NiPoint3 right, up;
     const NiPoint3* normal = aPreviousDir[0];
     if (!normal && !aNextPoint)
@@ -195,11 +195,11 @@ bool __cdecl NiRenderer_PackParticleStripUtil_GetVerts(const NiPoint3** aPreviou
         const NiPoint3& currentNormal = *current;
         NiPoint3 axis = aOutDir.Cross(*aPreviousDir[0]);
         axis.Unitize_004a0c10();
-        rotMatrix.FUN_004168a0(AcosClamped(currentNormal * aOutDir), axis.x, axis.y, axis.z);
+        rotMatrix.MakeRotation(AcosClamped(currentNormal * aOutDir), axis.x, axis.y, axis.z);
         const NiPoint3& basisRight = *aPreviousDir[1];
-        right = rotMatrix.FUN_004b4500(basisRight);
+        right = rotMatrix.Transform_004b4500(basisRight);
         normal = aPreviousDir[2];
-        up = rotMatrix.FUN_004b4500(*normal);
+        up = rotMatrix.Transform_004b4500(*normal);
     }
     else if (!aPreviousDir[0])
     {
@@ -222,8 +222,8 @@ bool __cdecl NiRenderer_PackParticleStripUtil_GetVerts(const NiPoint3** aPreviou
         axis.Unitize_004a0c10();
         float angle = AcosClamped(aOutDir * currentNormal);
         rotMatrix.MakeAxisAngleRotation(angle, axis);
-        right = rotMatrix.FUN_004b4500(*aPreviousDir[1]);
-        up = rotMatrix.FUN_004b4500(*aPreviousDir[2]);
+        right = rotMatrix.Transform_004b4500(*aPreviousDir[1]);
+        up = rotMatrix.Transform_004b4500(*aPreviousDir[2]);
     }
     aOutDir.Unitize_004a0c10();
     aOutPoint[0] = center->Add(up * (float)(afSize * 0.5));

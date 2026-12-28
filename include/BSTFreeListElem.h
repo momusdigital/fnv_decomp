@@ -13,6 +13,6 @@ public:
     void ConstructElem(const T& arItem);
     void DestructElem();
     T& Elem();
-    void ForwardCall_006ecce0();
+    void DestroyWithoutFreeing();
     void Destroy_Thunk();
 };

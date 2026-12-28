@@ -15,7 +15,7 @@
 class ThunkCommonBase
 {
   public:
-    virtual void FUN_00503bb0();
+    virtual void ForwardAmmoModelSlot4();
 };
 
 class ThunkPrimaryBase : public ThunkCommonBase
@@ -33,7 +33,8 @@ class ThunkDerived : public ThunkPrimaryBase, public ThunkSecondaryBase
 {
   public:
 // @fnv 0x00503bb0
-    virtual void FUN_00503bb0();
+// src: GUESS 0x00503bb0 (confidence: low)
+    virtual void ForwardAmmoModelSlot4();
     ThunkDerived();
 };
 

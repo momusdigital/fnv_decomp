@@ -110,15 +110,15 @@ struct NiPSysSphericalCollider : NiPSysCollider
     NiTransform m_kCachedNodeTransform;
     NiTransform m_kCachedOwnerTransform;
 
-    void LoadBinary_00c28070(NiStream&);
+    void NiObject_LoadBinary(NiStream&);
     void BaseResolve(float fInitialTime, NiPSysData* pkData, unsigned short usCurrentParticle);
     void ResolveSphericalCollision(float fInitialTime, NiPSysData* pkData, unsigned short usCurrentParticle);
 };
 // @fnv 0x00c28070
-// src: XBOX_PDB 0x00c28070
+// src: XBOX_RETAIL_PDB 0x00c28070
 // pdb: NiPSysSphericalCollider::LoadBinary | NiPSysSphericalCollider.obj | retail, object-file run extension, low
 // pdb params: kStream
-void NiPSysSphericalCollider::LoadBinary_00c28070(NiStream& kStream)
+void NiPSysSphericalCollider::NiObject_LoadBinary(NiStream& kStream)
 {
     NiPSysCollider::LoadBinary(kStream);
     kStream.ResetStreamState();
@@ -126,7 +126,7 @@ void NiPSysSphericalCollider::LoadBinary_00c28070(NiStream& kStream)
         kStream.GetBinaryStream()->ReadFloat(m_fBoundRadius);
 }
 
-namespace fnv_00c28200 {
+namespace fnv_ScalarDeletingDestructor {
 void __cdecl _delete(void*, unsigned int);
 
 struct NiPSysSphericalCollider : NiRefObject
@@ -134,12 +134,13 @@ struct NiPSysSphericalCollider : NiRefObject
     char _pad[0x20];
     NiRefObject* m_ptr;
     char _pad2[0xB0 - 0x2C];
-    void* FUN_00c28200(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // Releases m_ptr, runs the base destructor, and frees this with _delete when flags has bit 0 set; returns this.
 // @fnv 0x00c28200
+// src: EXE 0x00c28200
 // pdb: NiPSysSphericalCollider::`scalar deleting destructor' | NiPSysSphericalCollider.obj | retail, object-file run extension, low
-void* NiPSysSphericalCollider::FUN_00c28200(unsigned int flags)
+void* NiPSysSphericalCollider::ScalarDeletingDestructor(unsigned int flags)
 {
     if (m_ptr)
         m_ptr->DecRefCount();
@@ -148,7 +149,7 @@ void* NiPSysSphericalCollider::FUN_00c28200(unsigned int flags)
         _delete(this, 0xb0);
     return this;
 }
-}  // namespace fnv_00c28200
+}  // namespace fnv_ScalarDeletingDestructor
 
 struct Collider : BSFadeNode
 {
@@ -165,7 +166,7 @@ Collider* CreateCollider()
     return 0;
 }
 
-namespace fnv_00c29450 {
+namespace fnv_ProcessClone {
 using ::NiMemObject;
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 struct CloningProcess
@@ -198,6 +199,7 @@ struct PlanarColliderClone : NiPSysPlanarCollider
     void ProcessPlanarClone(CloningProcess&);
 };
 // @fnv 0x00c29450
+// src: XBOX_RETAIL_PDB 0x00c29450
 void PlanarColliderClone::ProcessPlanarClone(CloningProcess& kCloning)
 {
     NiPSysCollider::ProcessClone(reinterpret_cast<::CloningProcess&>(kCloning));
@@ -213,7 +215,7 @@ void PlanarColliderClone::ProcessPlanarClone(CloningProcess& kCloning)
             pkDest->m_pkColliderObj = m_pkColliderObj;
     }
 }
-}  // namespace fnv_00c29450
+}  // namespace fnv_ProcessClone
 
 struct SphericalColliderClone : NiPSysSphericalCollider
 {
@@ -283,7 +285,7 @@ void UpdateCollider::UpdateColliderTransform()
         NiTransform ownerTransform;
         memcpy(&ownerTransform, &owner->GetNode()->m_kWorld, sizeof(ownerTransform));
         NiTransform inverse;
-        ownerTransform.FUN_004b4880(inverse);
+        ownerTransform.Invert_004b4880(inverse);
         NiTransform relative = inverse * nodeTransform;
         float newRadius = radius * relative.m_fScale;
         center = reinterpret_cast<const ColliderPoint&>(relative.m_Translate);
@@ -306,7 +308,7 @@ struct SphericalColliderReader : NiPSysCollider
     {
         return *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x30);
     }
-    void FUN_00c32900(NiStream& stream);
+    void NiPSysCollider_SaveBinary(NiStream& stream);
     void ReadSphericalCollider(NiStream& stream);
 };
 // Reads the base collider data, then reads the link id and radius float from the stream.
@@ -315,7 +317,7 @@ struct SphericalColliderReader : NiPSysCollider
 // pdb params: kStream
 void SphericalColliderReader::ReadSphericalCollider(NiStream& stream)
 {
-    FUN_00c32900(stream);
+    NiPSysCollider_SaveBinary(stream);
     stream.SaveLinkID(reinterpret_cast<const NiObject*>(linkId()));
     stream.Istr().Write(&radius());
 }
@@ -351,9 +353,9 @@ void NiPSysSphericalCollider::ResolveSphericalCollision(float fInitialTime, NiPS
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const void*);
 char* __cdecl NiGetViewerString_00a7d5e0(const char*, const char*);
 char* __cdecl NiGetViewerString_00a7d550(const char*, float);
-extern const char DAT_010be8cc[];
-extern const char DAT_01015a9c[];
-extern const char DAT_0102909c[];
+extern const char str_ColliderObject[];
+extern const char str_Radius[];
+extern const char str_None[];
 struct InfoName
 {
     int unk00;
@@ -379,7 +381,7 @@ struct ColliderInfo
     void NiPSysSphericalCollider_GetViewerStrings(StrArr* pkStrings);
 };
 // @fnv 0x00c282d0
-// src: XBOX_PDB 0x00c282d0
+// src: XBOX_RETAIL_PDB 0x00c282d0
 // pdb: NiPSysSphericalCollider::GetViewerStrings | NiPSysSphericalCollider.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: pcColliderObj
@@ -387,8 +389,8 @@ void ColliderInfo::NiPSysSphericalCollider_GetViewerStrings(StrArr* pkStrings)
 {
     AppendProperties(pkStrings);
     pkStrings->AppendInline(NiViewerStrings_NiGetViewerString_Title(NiPSysSphericalCollider_ms_RTTI));
-    pkStrings->AppendInline(NiGetViewerString_00a7d5e0(DAT_010be8cc, info ? info->name : DAT_0102909c));
-    pkStrings->AppendInline(NiGetViewerString_00a7d550(DAT_01015a9c, radius));
+    pkStrings->AppendInline(NiGetViewerString_00a7d5e0(str_ColliderObject, info ? info->name : str_None));
+    pkStrings->AppendInline(NiGetViewerString_00a7d550(str_Radius, radius));
 }
 
 struct SphericalColliderComparison
@@ -413,7 +415,7 @@ extern "C" void ColliderIsEqual();
 
 // Returns false if the base comparison, collider-object comparison, or bound-radius comparison fails.
 // @fnv 0x00c27ae0
-// src: XBOX_PDB 0x00c27ae0
+// src: XBOX_RETAIL_PDB 0x00c27ae0
 // pdb: NiPSysSphericalCollider::IsEqual | NiPSysSphericalCollider.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -439,7 +441,7 @@ bool SphericalColliderComparison::NiPSysSphericalCollider_IsEqual(SphericalColli
 }
 
 #include <math.h>
-extern "C" float g_010be824;
+extern "C" float kSphericalColliderTolerance;
 struct CollisionVector
 {
     float x, y, z;
@@ -492,10 +494,10 @@ struct SphereCollision
     NiAVObject* node;
     float radius, scaledRadius, squaredRadius;
     CollisionVector center;
-    SphereCollision* FUN_00c32450(float, float&, CollisionParticles*, unsigned short);
+    SphereCollision* ResolveThroughNextCollider(float, float&, CollisionParticles*, unsigned short);
     SphereCollision* TestSphereCollision(float, float&, CollisionParticles*, unsigned short);
 };
-// Tests if a particle at the given index hits this sphere, updating earliest and hitPoint if so, then delegates to FUN_00c32450.
+// Tests if a particle at the given index hits this sphere, updating earliest and hitPoint if so, then delegates to ResolveThroughNextCollider.
 // @fnv 0x00c27b40
 // pdb: NiPSysSphericalCollider::Resolve | NiPSysSphericalCollider.obj | retail, object-file run extension, low
 // pdb params: fInitialTime, fCollisionTime, pkData, usCurParticle
@@ -508,8 +510,8 @@ SphereCollision* SphereCollision::TestSphereCollision(float time, float& earlies
     const CollisionVector& velocity = data->particles[index].velocity;
     CollisionVector difference = position - center;
     float c = difference.SquaredLength() - squaredRadius;
-    bool inside = -c > g_010be824;
-    if (inside || c > g_010be824)
+    bool inside = -c > kSphericalColliderTolerance;
+    if (inside || c > kSphericalColliderTolerance)
     {
         float projection = -(difference * velocity);
         if (inside || projection > 0.0f)
@@ -536,7 +538,7 @@ SphereCollision* SphereCollision::TestSphereCollision(float time, float& earlies
             }
         }
     }
-    SphereCollision* result = FUN_00c32450(time, earliest, data, index);
+    SphereCollision* result = ResolveThroughNextCollider(time, earliest, data, index);
     return result ? result : (hit ? this : 0);
 }
 
@@ -562,7 +564,7 @@ struct ColliderMatrix
     }
 };
 extern const NiPoint3 NiPoint3_ZERO;
-extern const ColliderMatrix DAT_011a9448;
+extern const ColliderMatrix IDENTITY_011a9448_2;
 struct PlanarColliderUpdate
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
@@ -588,7 +590,7 @@ void PlanarColliderUpdate::Update()
         (node && (cachedNode != node->m_kWorld || cachedOwner != owner->GetNode()->m_kWorld)))
     {
         memcpy(&center, &NiPoint3_ZERO, sizeof(center));
-        rotation = DAT_011a9448;
+        rotation = IDENTITY_011a9448_2;
         ColliderNormal normal = ColliderNormal::Cross(
             reinterpret_cast<const CollisionVector&>(axis2), reinterpret_cast<const CollisionVector&>(axis1));
         reinterpret_cast<NiPoint3&>(normal).Unitize_004a0c10();
@@ -601,7 +603,7 @@ void PlanarColliderUpdate::Update()
             NiTransform ownerWorld;
             memcpy(&ownerWorld, &owner->GetNode()->m_kWorld, sizeof(ownerWorld));
             NiTransform inverse;
-            ownerWorld.FUN_004b4880(inverse);
+            ownerWorld.Invert_004b4880(inverse);
             NiTransform relative = inverse * nodeWorld;
             memcpy(&center, &relative.m_Translate, sizeof(center));
             rotation = reinterpret_cast<const ColliderMatrix&>(relative.m_Rotate.m_pEntry[0][0]);
@@ -622,14 +624,14 @@ void PlanarColliderUpdate::Update()
         next->vf37();
 }
 
-extern const ColliderMatrix DAT_011f4248;
-extern const char DAT_010be834[];
+extern const ColliderMatrix g_kIdentityMatrix3;
+extern const char NiPSysSphericalCollider_vtable[];
 // The shared collider has no constructor entry point for this initializer.
 extern "C" void InitializeColliderBase();
 
 // Initializes collider fields, passes settings to the base initializer, sets a nonnegative radius, and initializes cached transforms.
 // @fnv 0x00c28110
-// src: EXE 0x00c28110
+// src: XBOX_RETAIL_PDB 0x00c28110
 // pdb: NiPSysSphericalCollider::NiPSysSphericalCollider | NiPSysSphericalCollider.obj | retail, upstream name already matches, high
 // pdb params: fBounce, bSpawnOnCollide, bDieOnCollide, pkSpawnModifier, pkColliderObj, fRadius
 Collider* Collider::NiPSysSphericalCollider_NiPSysSphericalCollider(float fBounce, int bSpawnOnCollide, int bDieOnCollide, int pkSpawnModifier,
@@ -641,14 +643,14 @@ Collider* Collider::NiPSysSphericalCollider_NiPSysSphericalCollider(float fBounc
     p->node = (NiAVObject*)pkColliderObj;
     p->radius = 1.0f;
     p->squaredRadius = 1.0f;
-    *(const void**)this = DAT_010be834;
+    *(const void**)this = NiPSysSphericalCollider_vtable;
     p->center = reinterpret_cast<const ColliderPoint&>(NiPoint3_ZERO);
     if (fRadius >= 0.0f)
         p->radius = fRadius;
     ColliderPoint kMaxPoint = {-3.402823466e+38F, -3.402823466e+38F, -3.402823466e+38F};
     reinterpret_cast<ColliderPoint&>(p->cachedNode.m_Translate) = reinterpret_cast<ColliderPoint&>(p->cachedOwner.m_Translate) = kMaxPoint;
     reinterpret_cast<ColliderMatrix&>(p->cachedNode.m_Rotate.m_pEntry[0][0]) = reinterpret_cast<ColliderMatrix&>(p->cachedOwner.m_Rotate.m_pEntry[0][0]) =
-        DAT_011f4248;
+        g_kIdentityMatrix3;
     p->cachedNode.m_fScale = p->cachedOwner.m_fScale = -3.402823466e+38F;
     return this;
 }

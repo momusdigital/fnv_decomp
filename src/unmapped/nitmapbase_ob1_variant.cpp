@@ -23,31 +23,31 @@ public:
     ~CombatThreatRecord_nitmapbase_ob1_variant();
     bool IsXLessThan(float);
     void LoadGame(BGSLoadGameBuffer*);
-    void __thiscall SetVtableAndProcessState_009a5e50();
+    void __thiscall NiTMapBase_DFALL_NiTMapItem_unsigned_int_CombatThreat_unsigned_int_CombatThreat_Destruct();
 };
 
-extern int DAT_01189c40;
-struct FUN_00404b10_class
+extern int g_uiSettingMapBucketCount;
+struct SettingCollectionMap_Setting_View
 {
     void* m_p;
-    void __thiscall FUN_00404b90(int);
+    void __thiscall SettingCollectionMap_Setting(int);
     void* __thiscall Initialize();
 };
-extern int DAT_01012188;
-struct FUN_00404d00_class
+extern int SettingCollection_VSetting_vtable;
+struct ConstructSettingCollection_Class
 {
     void* m_vtbl;
     unsigned char m_kPointB;
     int m_auiShapeKeys[0x41];
     int m_i;
-    FUN_00404d00_class();
+    ConstructSettingCollection_Class();
 };
 void* __cdecl FormHeap_Allocate(unsigned int size);
-extern void* DAT_011c8048;
-struct SpawnedObj404a80
+extern void* g_pGameSettingCollection;
+struct EnsureGameSettingCollection_SpawnedObj
 {
     char m00[0x120];
-    SpawnedObj404a80();
+    EnsureGameSettingCollection_SpawnedObj();
     static void* operator new(unsigned int size)
     {
         return FormHeap_Allocate(size);
@@ -133,11 +133,11 @@ struct B90Buffer
 
     int unk00;
 };
-class FUN_00404b90 : public B90Base
+class SettingCollectionMap_Setting : public B90Base
 {
   public:
-    FUN_00404b90(int iSize);
-    virtual ~FUN_00404b90();
+    SettingCollectionMap_Setting(int iSize);
+    virtual ~SettingCollectionMap_Setting();
 
     B90Buffer m_kBuffer;
 };
@@ -211,14 +211,14 @@ struct MapOwnerStandIn
     int unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
     NiTPointerMap<unsigned int, void*> m_kFormatEntries;
 
-    void ReleaseStorage_00ec2e50();
+    void DeleteBinkPaths();
 };
 
 // @fnv 0x00ec2e50
-// src: GUESS 0x00ec2e50 (confidence: low)
+// src: GUESS 0x00ec2e50 (confidence: high)
 // pdb: MoviePlayer::DeleteBinkPaths | MoviePlayer.obj | debug, object-file run extension, low
 // pdb locals: it, pfileName, ppath
-void MapOwnerStandIn::ReleaseStorage_00ec2e50()
+void MapOwnerStandIn::DeleteBinkPaths()
 {
     NiTMapIterator pos = m_kFormatEntries.GetFirstPos();
     while (pos)

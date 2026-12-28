@@ -6,8 +6,8 @@
 #include "../../include/Menu.h"
 #include "../../include/Tile.h"
 #include "../../include/TileShaderProperty.h"
-// ActorValueUtility_blk_00780000_od: local type (was include/ActorValueUtility.h, which had no evidence of one real class); its methods are 0x00648b50 GamePlayFormulas::GetRequiredExperiencePoints
-class ActorValueUtility_blk_00780000_od
+// GamePlayFormulas_ActorValueUtility_blk_od: local type (was include/ActorValueUtility.h, which had no evidence of one real class); its methods are 0x00648b50 GamePlayFormulas::GetRequiredExperiencePoints
+class GamePlayFormulas_ActorValueUtility_blk_od
 {
 public:
     static int __cdecl GamePlayFormulas_GetRequiredExperiencePoints(int);
@@ -19,7 +19,7 @@ public:
 #include "../../include/BSSystemUtility.h"
 #include "../../include/GO.h"
 
-struct FUN_007832e0_class
+struct ListBox_ItemChange
 {
     void UpdateCurrentValueTile(int abPlayFocusSound);
     void ListBox_ItemChange_SetListState(float afNewHighlightIndex, float afNewScrollbarValue);
@@ -27,24 +27,24 @@ struct FUN_007832e0_class
 
 // Stores two floats at offsets 9 and 10 of this object, then calls UpdateCurrentValueTile with 1.
 // @fnv 0x007832e0
-// src: XBOX_PDB 0x007832e0
+// src: XBOX_DEBUG_PDB 0x007832e0
 // pdb: ListBox<ItemChange *>::SetListState | InventoryMenu.obj | debug, call graph, high
 // pdb params: afNewHighlightIndex, afNewScrollbarValue
-void FUN_007832e0_class::ListBox_ItemChange_SetListState(float afNewHighlightIndex, float afNewScrollbarValue)
+void ListBox_ItemChange::ListBox_ItemChange_SetListState(float afNewHighlightIndex, float afNewScrollbarValue)
 {
     ((float*)this)[9] = afNewHighlightIndex;
     ((float*)this)[10] = afNewScrollbarValue;
     UpdateCurrentValueTile(1);
 }
 
-struct FUN_00788330
+struct Alloc_Class
 {
     void* __thiscall Alloc(int a);
 };
 
 // Allocates a block of a * 20 bytes via operator new and returns the pointer.
 // @fnv 0x00788330
-void* __thiscall FUN_00788330::Alloc(int a)
+void* __thiscall Alloc_Class::Alloc(int a)
 {
     void* result = operator new(a * 20);
     return result;
@@ -53,6 +53,7 @@ void* __thiscall FUN_00788330::Alloc(int a)
 
 // If the BSSystemUtility singleton exists, sets its byte at offset 0x4a to 1 and calls Update().
 // @fnv 0x0078d050
+// src: XBOX_DEBUG_PDB 0x0078d050
 // pdb: LoadingMenu::SetThreadExiting | LoadingMenu.obj | debug, object-file gap fill, medium
 void UpdateSystemUtility()
 {
@@ -63,45 +64,46 @@ void UpdateSystemUtility()
     }
 }
 
-struct FUN_00792780_Class
+struct SetByteAtOffset30_Class
 {
     void SetByteAtOffset30(unsigned char param);
 };
 
 // @fnv 0x00792780
-void FUN_00792780_Class::SetByteAtOffset30(unsigned char aucValue)
+void SetByteAtOffset30_Class::SetByteAtOffset30(unsigned char aucValue)
 {
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x30) = aucValue;
 }
 
-struct GlobalObject_00788300
+struct ConstructEffectItemDataArray_GlobalObject
 {
-    ~GlobalObject_00788300();
+    ~ConstructEffectItemDataArray_GlobalObject();
     void* __thiscall Destroy(unsigned int flags);
 };
 // Runs the destructor and, when flags has bit 0 set, frees the object with operator delete; returns this.
 // @fnv 0x00788360
 // pdb: BSSimpleArray<EffectItemData,1024>::`scalar deleting destructor' | LevelUpMenu.obj | retail, vtable slot, high
-void* __thiscall GlobalObject_00788300::Destroy(unsigned int flags)
+void* __thiscall ConstructEffectItemDataArray_GlobalObject::Destroy(unsigned int flags)
 {
-    GlobalObject_00788300::~GlobalObject_00788300();
+    ConstructEffectItemDataArray_GlobalObject::~ConstructEffectItemDataArray_GlobalObject();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_0078d8d0_Class
+struct BSSimpleArray_TESLoadScreen_1024
 {
     void __thiscall BSSimpleArray_TESLoadScreen_1024_dtor();
-    void* __thiscall FUN_0078d8d0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 void __cdecl Deallocate(void*);
 
-// Calls FUN_0078d8b0, then deallocates this if bit 0 of flags is set, and returns this.
+// Calls BSSimpleArray_TESLoadScreen_1024::~BSSimpleArray_TESLoadScreen_1024, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x0078d8d0
+// src: EXE 0x0078d8d0
 // pdb: BSSimpleArray<TESLoadScreen *,1024>::`scalar deleting destructor' | LoadingMenu.obj | retail, vtable slot, high
-void* __thiscall FUN_0078d8d0_Class::FUN_0078d8d0(unsigned int flags)
+void* __thiscall BSSimpleArray_TESLoadScreen_1024::ScalarDeletingDestructor(unsigned int flags)
 {
     BSSimpleArray_TESLoadScreen_1024_dtor();
     if (flags & 1)
@@ -109,7 +111,7 @@ void* __thiscall FUN_0078d8d0_Class::FUN_0078d8d0(unsigned int flags)
     return this;
 }
 
-struct FUN_0078e090_class
+struct LockPickMenu_HasTiles_Class
 {
     char __thiscall LockPickMenu_HasTiles();
 };
@@ -117,7 +119,7 @@ struct FUN_0078e090_class
 // Checks the 16 int slots at offset 0x2c and returns 1 only if every one is non-zero, otherwise 0.
 // @fnv 0x0078e090
 // src: COMMUNITY 0x0078e090
-char __thiscall FUN_0078e090_class::LockPickMenu_HasTiles()
+char __thiscall LockPickMenu_HasTiles_Class::LockPickMenu_HasTiles()
 {
     for (int i = 0; i < 16; ++i)
     {
@@ -142,16 +144,17 @@ struct PropHelper
     void* GetProperty(unsigned int id);
 };
 int __cdecl NiShadeProperty_GetType(void);
-struct FUN_0078cf10_Class
+struct LoadingMenu_View
 {
     void __thiscall SetAlphaRecursive(NiAVObject* object, float alpha);
 };
 // Recursively applies alpha to the object's children and, if the object has a shader property, sets its alpha.
 // @fnv 0x0078cf10
+// src: XBOX_DEBUG_PDB 0x0078cf10
 // pdb: LoadingMenu::FadeIn3D | LoadingMenu.obj | debug, object-file gap fill, medium
 // pdb params: apObject, afPct
 // pdb locals: pnode, i, ptsp
-void __thiscall FUN_0078cf10_Class::SetAlphaRecursive(NiAVObject* object, float alpha)
+void __thiscall LoadingMenu_View::SetAlphaRecursive(NiAVObject* object, float alpha)
 {
     if (!object)
         return;
@@ -174,11 +177,11 @@ struct S5460
     unsigned int BSSimpleArray_NavMeshInfo_1024_GetNewSizeForGrow();
     unsigned int BSSimpleArray_CombatMember_1024_AddUninitialized();
 };
-struct FUN_0098f040_shell
+struct ResizeBufferStorage_Class
 {
     void UpdateThreat(unsigned int a, unsigned int b);
 };
-// If FUN_00438b90 succeeds, initializes or advances the id at offset 0xc, then increments the counter at offset 8 and returns its previous value.
+// If BSSimpleArray_NavMeshInfo_1024_ShouldGrow succeeds, initializes or advances the id at offset 0xc, then increments the counter at offset 8 and returns its previous value.
 // @fnv 0x007881d0
 // src: XBOX_PDB 0x007881d0
 // pdb: BSSimpleArray<UnreachableLocation,1024>::AddUninitialized | CombatState.obj | retail, call graph (shared callers), low
@@ -197,7 +200,7 @@ unsigned int S5460::BSSimpleArray_CombatMember_1024_AddUninitialized()
         else
         {
             unsigned int id = BSSimpleArray_NavMeshInfo_1024_GetNewSizeForGrow();
-            ((FUN_0098f040_shell*)this)->UpdateThreat(id, *(unsigned int*)((char*)this + 8));
+            ((ResizeBufferStorage_Class*)this)->UpdateThreat(id, *(unsigned int*)((char*)this + 8));
             *(unsigned int*)((char*)this + 0xc) = id;
         }
     }
@@ -205,9 +208,9 @@ unsigned int S5460::BSSimpleArray_CombatMember_1024_AddUninitialized()
     return *(unsigned int*)((char*)this + 8) - 1;
 }
 
-struct FUN_007883b0
+struct RecordRequestedSize_Class
 {
-    virtual ~FUN_007883b0();
+    virtual ~RecordRequestedSize_Class();
     virtual void* Write(unsigned int size);
     void ConstructElems(void* data, unsigned int size);
     void RecordRequestedSize(unsigned int requested, unsigned int savedSize);
@@ -219,7 +222,7 @@ struct FUN_007883b0
 // @fnv 0x007883b0
 // pdb: BSSimpleArray<EffectItemData,1024>::_InitialSetup | LevelUpMenu.obj | debug, object-file run extension, low
 // pdb params: aiReserveSize, aiInitialSize
-void FUN_007883b0::RecordRequestedSize(unsigned int requested, unsigned int savedSize)
+void RecordRequestedSize_Class::RecordRequestedSize(unsigned int requested, unsigned int savedSize)
 {
     iSize = 0;
     iPosition = 0;
@@ -240,7 +243,7 @@ void FUN_007883b0::RecordRequestedSize(unsigned int requested, unsigned int save
     }
 }
 
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
     int* Int();
 };
@@ -252,7 +255,7 @@ struct Player
     virtual float v3(int);
 };
 extern Actor* g_thePlayer;
-extern GlobalObject_0045cfe0 g_011d0c60;
+extern ConstructIntSetting_GlobalObject iMaxCharacterLevel;
 void FNV_Warning(int a, const char* format, int b, int c, double d);
 
 // Returns the player's progress fraction between the current and next level XP thresholds, warning if current XP is below the low threshold.
@@ -262,14 +265,14 @@ void FNV_Warning(int a, const char* format, int b, int c, double d);
 // pdb locals: fhave, ilow, ihigh, ilevel
 float LoadingMenu_GetPlayerLevelProgress()
 {
-    if (g_thePlayer->GetLevel() >= *g_011d0c60.Int())
+    if (g_thePlayer->GetLevel() >= *iMaxCharacterLevel.Int())
         return 0.0f;
 
     int lowXP;
     int highXP;
     int level = g_thePlayer->GetLevel();
-    lowXP = ActorValueUtility_blk_00780000_od::GamePlayFormulas_GetRequiredExperiencePoints(level);
-    highXP = ActorValueUtility_blk_00780000_od::GamePlayFormulas_GetRequiredExperiencePoints(level + 1);
+    lowXP = GamePlayFormulas_ActorValueUtility_blk_od::GamePlayFormulas_GetRequiredExperiencePoints(level);
+    highXP = GamePlayFormulas_ActorValueUtility_blk_od::GamePlayFormulas_GetRequiredExperiencePoints(level + 1);
     float currentXP = ((Player*)(char*)g_thePlayer + 0xa4 / 4)->v3(0x18);
     if (currentXP < lowXP)
         FNV_Warning(0x12, "Loading Menu:  Invalid Level Progress Values\n  LowXP=%d, HighXP=%d, CurrXP=%.2f", lowXP,
@@ -283,19 +286,19 @@ struct BlkOffset08View
     unsigned int GetFlags();
 };
 
-struct FUN_004bddd0_t : public BlkOffset08View
+struct ItemChange : public BlkOffset08View
 {
     bool ItemChange_GetWorn(bool a);
 };
 
-struct FUN_007832a0_class
+struct InventoryMenu_AddToChangedItemsListIfWorn_Class
 {
-    void __cdecl InventoryMenu_AddToChangedItemsListIfWorn(FUN_004bddd0_t* a);
+    void __cdecl InventoryMenu_AddToChangedItemsListIfWorn(ItemChange* a);
 };
 
 // @fnv 0x007832a0
 // src: COMMUNITY 0x007832a0
-void __cdecl FUN_007832a0_class::InventoryMenu_AddToChangedItemsListIfWorn(FUN_004bddd0_t* a)
+void __cdecl InventoryMenu_AddToChangedItemsListIfWorn_Class::InventoryMenu_AddToChangedItemsListIfWorn(ItemChange* a)
 {
     if (a != 0 && a->ItemChange_GetWorn(false))
     {
@@ -309,27 +312,28 @@ void __cdecl FUN_007832a0_class::InventoryMenu_AddToChangedItemsListIfWorn(FUN_0
 
 
 
-extern GO DAT_011da24c;
-extern GO g_011da224;
-extern int DAT_011da204;
+extern GO xg_spNode_11da24c_011da24c_2;
+extern GO g_spLockPickCamera;
+extern int g_pLockPickMenu;
 
-struct FUN_0078e0f0 : Menu
+struct DestroyLockPickMenu_Class : Menu
 {
-    ~FUN_0078e0f0();
+    ~DestroyLockPickMenu_Class();
 };
 
 // @fnv 0x0078e0f0
+// src: GUESS 0x0078e0f0 (confidence: medium)
 // pdb: LockPickMenu::~LockPickMenu | LockPickMenu.obj | debug, object-file run extension, low
-FUN_0078e0f0::~FUN_0078e0f0()
+DestroyLockPickMenu_Class::~DestroyLockPickMenu_Class()
 {
     NiAdditionalGeometryData::GetShadowSceneNodeForIndex(1)
-        ->RemoveObject((NiAVObject*)DAT_011da24c.operator unsigned int());
+        ->RemoveObject((NiAVObject*)xg_spNode_11da24c_011da24c_2.operator unsigned int());
 
-    ((NiNode*)DAT_011da24c.operator unsigned int())->DetachAllChildren();
+    ((NiNode*)xg_spNode_11da24c_011da24c_2.operator unsigned int())->DetachAllChildren();
 
-    DAT_011da24c.operator=(0);
-    g_011da224.operator=(0);
-    DAT_011da204 = 0;
+    xg_spNode_11da24c_011da24c_2.operator=(0);
+    g_spLockPickCamera.operator=(0);
+    g_pLockPickMenu = 0;
 
     NiAdditionalGeometryData::GetShadowSceneNodeForIndex(1)->RemoveAllLights();
 }
@@ -376,8 +380,8 @@ void FNV_Warning(const char* fmt, ...);
 void CloseLoveTester();
 void SetLoveTesterEnabled(bool b);
 
-extern LoveTesterMenu* DAT_011da2c8;
-extern NodePtr g_011da2f4;
+extern LoveTesterMenu* scene170_011da2c8;
+extern NodePtr g_spLoveTesterCamera;
 
 // @fnv 0x007915f0
 void __cdecl CreateLoveTesterMenu(int aiValue)
@@ -387,18 +391,18 @@ void __cdecl CreateLoveTesterMenu(int aiValue)
     if (menu && menu->GetClass() == GetLoveTesterMenuID())
     {
         menu->SetTileMenu(reinterpret_cast<TileMenu*>(pTile), false);
-        DAT_011da2c8 = (LoveTesterMenu*)menu;
+        scene170_011da2c8 = (LoveTesterMenu*)menu;
         int missing;
-        if (!DAT_011da2c8->InitializeCollection(&missing))
+        if (!scene170_011da2c8->InitializeCollection(&missing))
         {
             FNV_Warning("MENUS:  Special book menu creation failed... Missing index = #%d", missing);
             delete pTile;
             CloseLoveTester();
             return;
         }
-        DAT_011da2c8->unk58 = aiValue;
-        DAT_011da2c8->Setup();
-        g_011da2f4 = DAT_011da2c8->InitCamera();
+        scene170_011da2c8->unk58 = aiValue;
+        scene170_011da2c8->Setup();
+        g_spLoveTesterCamera = scene170_011da2c8->InitCamera();
         SetLoveTesterEnabled(true);
         menu->SetMenuVisibility(false);
     }
@@ -466,11 +470,11 @@ struct SmallMember
     SmallMember();
     ~SmallMember();
 };
-struct SmallMember_d00483710 : SmallMember
+struct TutorialMenu_SmallMember_d : SmallMember
 {
-    SmallMember_d00483710()
+    TutorialMenu_SmallMember_d()
     {}
-    ~SmallMember_d00483710();
+    ~TutorialMenu_SmallMember_d();
 };
 struct SmartMember
 {
@@ -530,9 +534,9 @@ struct Renderer
     virtual void GetView(ViewParam*);
 };
 Renderer* GetRenderer();
-bool extern DAT_011a0294;
+bool extern g_bStartMenuFlag_011a0294;
 void* memset(void*, int, unsigned int);
-struct FUN_00788440 : Menu
+struct LoadingMenu : Menu
 {
     int unk028;
     int unk02c;
@@ -584,7 +588,7 @@ struct FUN_00788440 : Menu
     ListMember* current;
     ItemValue* selected;
     int unk1e0, unk1e4, unk1e8, unk1ec, unk1f0;
-    SmallMember_d00483710 small0, small1;
+    TutorialMenu_SmallMember_d small0, small1;
     SmartMember nodes[4];
     int unk21c;
     unsigned short unk220, unk222;
@@ -819,16 +823,17 @@ struct FUN_00788440 : Menu
     int unk5b4;
     int unk5b8;
     int unk5bc;
-    FUN_00788440();
-    virtual ~FUN_00788440();
+    LoadingMenu();
+    virtual ~LoadingMenu();
     void SetFlag(int, bool);
     void CalcLoadScreenTypeTextWindowFaces(void*);
 };
 // Initializes the view, clears the node and index arrays, queries the renderer view, sets flags, and applies the first item's data.
 // @fnv 0x00788440
+// src: XBOX_DEBUG_PDB 0x00788440
 // pdb: LoadingMenu::LoadingMenu | LoadingMenu.obj | debug, call graph, high
 // pdb locals: i, pType
-FUN_00788440::FUN_00788440() : view(0.0f, 0.0f, 0.0f, 0.0f)
+LoadingMenu::LoadingMenu() : view(0.0f, 0.0f, 0.0f, 0.0f)
 {
     memset(&unk028, 0, 0x98);
     unk1e4 = 0;
@@ -848,7 +853,7 @@ FUN_00788440::FUN_00788440() : view(0.0f, 0.0f, 0.0f, 0.0f)
     unk1ec = 0;
     current = &items;
     unk5b4 = 0;
-    SetFlag(0, !DAT_011a0294);
+    SetFlag(0, !g_bStartMenuFlag_011a0294);
     SetFlag(4, true);
     selected = *current->GetItem();
     if (selected)
@@ -882,7 +887,7 @@ class C1540Menu
 
 // Returns true if the input manager reports control state for device 2, 3, 0 or 1 for the given control.
 // @fnv 0x00791540
-// src: XBOX_PDB 0x00791540
+// src: XBOX_DEBUG_PDB 0x00791540
 // pdb: LockPickMenu::IsTurningLock | LockPickMenu.obj | debug, upstream name already matches, high
 // pdb params: aiStateFlag
 bool C1540Menu::LockPickMenu_IsTurningLock(int aiStateFlag)
@@ -893,7 +898,7 @@ bool C1540Menu::LockPickMenu_IsTurningLock(int aiStateFlag)
            g_pkC1540OSGlobals->GetInputManager()->GetControlState(1, aiStateFlag);
 }
 
-extern int(__stdcall* DAT_00fdf1b0)(void*);
+extern int(__stdcall* g_pfnTryEnterCriticalSection)(void*);
 
 class CriticalSectionEntry
 {
@@ -905,5 +910,5 @@ class CriticalSectionEntry
 // src: COMMUNITY 0x0078d1d0
 void CriticalSectionEntry::NiCriticalSection_TryEnterCriticalSection()
 {
-    DAT_00fdf1b0(this);
+    g_pfnTryEnterCriticalSection(this);
 }

@@ -7,6 +7,6 @@
 // @fnv 0x004dc060
 BSShaderManager::etShaderLevel __cdecl BSShaderManager::GetSupportedShaderLevel(bool particleShader)
 {
-    return static_cast<etShaderLevel>(particleShader ? DAT_011f91bc : fnv_particle_shader_renderer_level);
+    return static_cast<etShaderLevel>(particleShader ? shaderMode : fnv_particle_shader_renderer_level);
 }
 #endif

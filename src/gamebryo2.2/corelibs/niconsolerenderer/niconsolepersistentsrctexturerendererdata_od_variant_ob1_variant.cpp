@@ -31,11 +31,11 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(T* pObject)
 }
 
 // @fnv 0x00c35fe0
-// src: XBOX_PDB 0x00c35fe0
+// src: XBOX_DEBUG_PDB 0x00c35fe0
 // pdb: BSMultiBound::CopyMembers | BSMultiBound.obj | debug, call graph, medium
 // pdb params: pDest, arCloneData
 // pdb locals: pshape
-void BSMultiBound::CopyMembers_00c35fe0(BSMultiBound* pkDest, int kCloning)
+void BSMultiBound::CopyMembers(BSMultiBound* pkDest, int kCloning)
 {
     CopyMembersStream((unsigned int)pkDest, (void*)kCloning);
     BSMultiBoundShape* pNewInstance = (BSMultiBoundShape*)spShape->MakeClone(*(CloningProcess*)kCloning);
@@ -43,6 +43,7 @@ void BSMultiBound::CopyMembers_00c35fe0(BSMultiBound* pkDest, int kCloning)
 }
 
 // @fnv 0x00c360a0
+// src: XBOX_RETAIL_PDB 0x00c360a0
 // pdb: BSMultiBound::RegisterStreamables | BSMultiBound.obj | retail, upstream name already matches, high
 // pdb params: arStream
 bool BSMultiBound::RegisterStreamables(NiStream& arStream)
@@ -54,7 +55,7 @@ bool BSMultiBound::RegisterStreamables(NiStream& arStream)
 }
 
 // @fnv 0x00c36240
-// src: XBOX_PDB 0x00c36240
+// src: XBOX_DEBUG_PDB 0x00c36240
 // pdb: BSMultiBound::QPointWithin | BSMultiBound.obj | debug, upstream name already matches, high
 // pdb params: aPoint
 unsigned char BSMultiBound::QPointWithin(int aPoint)

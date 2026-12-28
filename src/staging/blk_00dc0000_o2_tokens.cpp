@@ -3,7 +3,7 @@
 // classes (inline functions passing __m128 by value) that make VC9 drop the private register convention of every static
 // function compiled after them; this function takes an argument in eax, so it gets a file without them.
 
-struct S00dcc240_Stream
+struct readInteger64_Stream
 {
     virtual void v0();
     virtual void v1();
@@ -15,7 +15,7 @@ struct S00dcc240_Stream
     virtual void Mark(int n);
     virtual void Restore();
 };
-static __declspec(noinline) void SkipWhitespace(S00dcc240_Stream* stream)
+static __declspec(noinline) void SkipWhitespace(readInteger64_Stream* stream)
 {
     int storage[16];
     char* buffer = (char*)storage;
@@ -46,11 +46,11 @@ static __declspec(noinline) void SkipWhitespace(S00dcc240_Stream* stream)
 
 // Skips whitespace, then parses an optional sign and a decimal, octal, or hexadecimal integer from the stream, storing the sign in negative.
 // @fnv 0x00dcc240
-// src: HAVOK_LIB 0x00dcc240
+// src: XBOX_RETAIL_PDB 0x00dcc240
 // pdb: readInteger64 | hkIStream.obj | retail, upstream name already matches, high
 // pdb params: reader, negOut
 // pdb locals: storage
-static __declspec(noinline) unsigned __int64 readInteger64(S00dcc240_Stream* stream, bool* negative)
+static __declspec(noinline) unsigned __int64 readInteger64(readInteger64_Stream* stream, bool* negative)
 {
     int storage[64];
 
@@ -108,7 +108,7 @@ static __declspec(noinline) unsigned __int64 readInteger64(S00dcc240_Stream* str
     }
     return 0;
 }
-unsigned __int64 S00dcc240_Caller(S00dcc240_Stream* s, bool* neg)
+unsigned __int64 readInteger64_Caller(readInteger64_Stream* s, bool* neg)
 {
     return readInteger64(s, neg);
 }

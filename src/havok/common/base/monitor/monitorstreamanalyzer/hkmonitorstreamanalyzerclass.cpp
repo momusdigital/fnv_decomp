@@ -22,11 +22,12 @@ struct CpuObject
     unsigned int unk00;
     unsigned short size;
     void ResetAndDestroy();
-    CpuObject* FUN_00dfe050(unsigned int flags);
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dfe050
+// src: EXE 0x00dfe050
 // pdb: hkMonitorStreamColorTable::`scalar deleting destructor' | hkMonitorStreamAnalyzerClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dfe050(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
     ResetAndDestroy();
     if (flags & 1)

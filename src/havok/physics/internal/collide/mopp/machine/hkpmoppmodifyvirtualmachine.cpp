@@ -63,19 +63,19 @@ struct Diagnostic {
 
 };
 
-extern Diagnostic* DAT_01268360;
-extern const char str_010d5100[];
-extern const char str_010ed0ac[];
+extern Diagnostic* s_instance_01268360;
+extern const char str_UnknownCommandThisMoppDataHasBeen[];
+extern const char str_CollideMoppMachine[];
 
 struct MessageStream {
 
     int unk00; int unk04; int unk08;
 
-    void FUN_00cb1600(char*, int);
+    void hkErrStream_View(char*, int);
 
-    void ProcessAndReturnValue_00cc01c0(const char*);
+    void Append(const char*);
 
-    void FUN_00cc00e0();
+    void hkOstream_View();
 
 };
 
@@ -109,7 +109,7 @@ __forceinline int read24(const Byte* p) { return (int(p[0])*256+p[1])*256+p[2]; 
 __forceinline int read32(const Byte* p) { return ((int(p[0])*256+p[1])*256+p[2])*256+p[3]; }
 
 // @fnv 0x00e66950
-// src: HAVOK_LIB 0x00e66950
+// src: XBOX_RETAIL_PDB 0x00e66950
 // pdb: hkpMoppModifyVirtualMachine::queryModicationPointsRecursive | hkpMoppModifyVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: query, PC, chunkOffset
 // pdb locals: scaledQuery, assertBuf, ostr
@@ -235,13 +235,13 @@ BranchWork work;
 
                 int buffer[128]; MessageStream message;
 
-                message.FUN_00cb1600((char*)buffer, 512);
+                message.hkErrStream_View((char*)buffer, 512);
 
-                message.ProcessAndReturnValue_00cc01c0("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
+                message.Append("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
 
-                if (DAT_01268360->report(3, 0x1298fedd, (char*)buffer, ".\\Collide\\Mopp\\Machine\\hkpMoppModifyVirtualMachine.cpp", 0x125)) __debugbreak();
+                if (s_instance_01268360->report(3, 0x1298fedd, (char*)buffer, ".\\Collide\\Mopp\\Machine\\hkpMoppModifyVirtualMachine.cpp", 0x125)) __debugbreak();
 
-                message.FUN_00cc00e0();
+                message.hkOstream_View();
 
             }
 
@@ -388,45 +388,45 @@ BranchWork work;
 
 }
 
-struct S00e67230_Code {
+struct hkpMoppModifyVirtualMachine_Code {
     int unk00; int unk04; int unk08; int unk0c;
     float offsetX; float offsetY; float offsetZ; float scale;
     const Byte* data;
 };
-struct S00e67230_Aabb {
+struct hkpMoppModifyVirtualMachine_Aabb {
     float minX; float minY; float minZ; float minW;
     float maxX; float maxY; float maxZ; float maxW;
 };
-extern BoolResult DAT_0126efbc;
-extern "C" void __cdecl FUN_00df22f0(BoolResult* flag);
+extern BoolResult g_bMoppModifyKeyCodeValid;
+extern "C" void __cdecl ValidateHavokKeyCode(BoolResult* flag);
 
-__forceinline int S00e67230_toIntMin(float r) { return fnv_FloatToInt(r) - 1; }
-__forceinline int S00e67230_toIntMax(float r) { return fnv_FloatToInt(r) + 1; }
+__forceinline int queryAabb_toIntMin(float r) { return fnv_FloatToInt(r) - 1; }
+__forceinline int queryAabb_toIntMax(float r) { return fnv_FloatToInt(r) + 1; }
 
-struct S00e67230_Machine {
+struct hkpMoppModifyVirtualMachine_Machine {
     int primitives; int unk04; int unk08; int unk0c;
     int xHi; int yHi; int zHi; int unk1c;
     int xLo; int yLo; int zLo; int unk2c;
-    const S00e67230_Code* code; int unk34; int unk38; int unk3c;
+    const hkpMoppModifyVirtualMachine_Code* code; int unk34; int unk38; int unk3c;
     BoolResult active; Byte unk41; Byte unk42; Byte unk43;
     Visitor* modifier;
     int mask;
 
     BoolResult hkpMoppModifyVirtualMachine_queryModicationPointsRecursive(const VMState* state, const Byte* base, int offset);
 
-    __forceinline void generateQueryFromAabb(const S00e67230_Aabb& aabb, VMState& query)
+    __forceinline void generateQueryFromAabb(const hkpMoppModifyVirtualMachine_Aabb& aabb, VMState& query)
     {
-        const S00e67230_Code* info = code;
+        const hkpMoppModifyVirtualMachine_Code* info = code;
         const float scale = info->scale;
         const float x = info->offsetX;
-        xLo = S00e67230_toIntMin((aabb.minX - x) * scale);
-        xHi = S00e67230_toIntMax((aabb.maxX - x) * scale);
+        xLo = queryAabb_toIntMin((aabb.minX - x) * scale);
+        xHi = queryAabb_toIntMax((aabb.maxX - x) * scale);
         const float y = info->offsetY;
-        yLo = S00e67230_toIntMin((aabb.minY - y) * scale);
-        yHi = S00e67230_toIntMax((aabb.maxY - y) * scale);
+        yLo = queryAabb_toIntMin((aabb.minY - y) * scale);
+        yHi = queryAabb_toIntMax((aabb.maxY - y) * scale);
         const float z = info->offsetZ;
-        zLo = S00e67230_toIntMin((aabb.minZ - z) * scale);
-        zHi = S00e67230_toIntMax((aabb.maxZ - z) * scale);
+        zLo = queryAabb_toIntMin((aabb.minZ - z) * scale);
+        zHi = queryAabb_toIntMax((aabb.maxZ - z) * scale);
         query.lower[0] = xLo >> 16;
         query.upper[0] = (xHi >> 16) + 1;
         query.lower[1] = yLo >> 16;
@@ -441,19 +441,19 @@ struct S00e67230_Machine {
         query.properties[0] = 0;
     }
 
-    void hkpMoppModifyVirtualMachine_queryAabb(const S00e67230_Code* codeIn, const S00e67230_Aabb& aabb, Visitor* modifierOut);
+    void hkpMoppModifyVirtualMachine_queryAabb(const hkpMoppModifyVirtualMachine_Code* codeIn, const hkpMoppModifyVirtualMachine_Aabb& aabb, Visitor* modifierOut);
 };
 
 // @fnv 0x00e67230
-// src: HAVOK_LIB 0x00e67230
+// src: XBOX_RETAIL_PDB 0x00e67230
 // pdb: hkpMoppModifyVirtualMachine::queryAabb | hkpMoppModifyVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: code, aabb, modifierOut
 // pdb locals: query, shouldRemove
-void S00e67230_Machine::hkpMoppModifyVirtualMachine_queryAabb(const S00e67230_Code* codeIn, const S00e67230_Aabb& aabb, Visitor* modifierOut)
+void hkpMoppModifyVirtualMachine_Machine::hkpMoppModifyVirtualMachine_queryAabb(const hkpMoppModifyVirtualMachine_Code* codeIn, const hkpMoppModifyVirtualMachine_Aabb& aabb, Visitor* modifierOut)
 {
-    if (!DAT_0126efbc) {
-        FUN_00df22f0(&DAT_0126efbc);
-        if (!DAT_0126efbc) {
+    if (!g_bMoppModifyKeyCodeValid) {
+        ValidateHavokKeyCode(&g_bMoppModifyKeyCodeValid);
+        if (!g_bMoppModifyKeyCodeValid) {
             return;
         }
     }

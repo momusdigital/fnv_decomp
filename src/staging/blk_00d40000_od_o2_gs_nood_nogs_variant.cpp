@@ -8,7 +8,7 @@
 #include "../../include/layout_support.h"
 
 #include <xmmintrin.h>
-extern float DAT_01017718, DAT_01011d78, DAT_01016248;
+extern float kFloat_3_01017718, g_fZeroE36120_01011d78, kFloat_0p5_01016248;
 
 struct FloatMatrix3
 {
@@ -19,7 +19,7 @@ struct ConstraintBasis
 {
     __m128 unk00, unk10;
     __m128 basisA[3], basisB[3];
-    void ComputeValues_00d4f3d0(const FloatMatrix3*, const FloatMatrix3*, const __m128*, const __m128*);
+    void SetRagdollBasisInWorldSpace(const FloatMatrix3*, const FloatMatrix3*, const __m128*, const __m128*);
 };
 
 static __forceinline __m128 NormalizeAxis(__m128 value)
@@ -28,9 +28,9 @@ static __forceinline __m128 NormalizeAxis(__m128 value)
     __m128 dot =
         _mm_add_ss(_mm_shuffle_ps(square, square, 0xaa), _mm_add_ss(_mm_shuffle_ps(square, square, 0x55), square));
     __m128 reciprocal = _mm_rsqrt_ss(dot);
-    __m128 correction = _mm_sub_ss(_mm_set_ss(DAT_01017718), _mm_mul_ss(_mm_mul_ss(dot, reciprocal), reciprocal));
-    __m128 factor = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248), reciprocal), correction);
-    factor = _mm_andnot_ps(_mm_cmpeq_ss(dot, _mm_set_ss(DAT_01011d78)), factor);
+    __m128 correction = _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), _mm_mul_ss(_mm_mul_ss(dot, reciprocal), reciprocal));
+    __m128 factor = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248), reciprocal), correction);
+    factor = _mm_andnot_ps(_mm_cmpeq_ss(dot, _mm_set_ss(g_fZeroE36120_01011d78)), factor);
     return _mm_mul_ps(_mm_shuffle_ps(factor, factor, 0), value);
 }
 
@@ -54,11 +54,11 @@ static __forceinline void Transform(const FloatMatrix3* m, const __m128* basis, 
 }
 
 // @fnv 0x00d4f3d0
-// src: GUESS 0x00d4f3d0 (confidence: low)
+// src: GUESS 0x00d4f3d0 (confidence: medium)
 // pdb: hkpRagdollLimitsData::setInWorldSpace | hkpRagdollLimitsData.obj | retail, object-file run extension, low
 // pdb params: bodyATransform, bodyBTransform, twistAxisW, planeAxisW
 // pdb locals: assertBuf, ostr, constraintBaseInW
-void ConstraintBasis::ComputeValues_00d4f3d0(const FloatMatrix3* a, const FloatMatrix3* b, const __m128* axisA,
+void ConstraintBasis::SetRagdollBasisInWorldSpace(const FloatMatrix3* a, const FloatMatrix3* b, const __m128* axisA,
                                    const __m128* axisB)
 {
     __m128 basis[3];

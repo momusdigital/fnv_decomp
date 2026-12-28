@@ -25,10 +25,10 @@ public:
     bool Load(TESFile* apFile);
     SpellItem* GetSpell();
     HungerStageData* GetData();
-    HungerStageData* FUN_00500940();
+    HungerStageData* GetHeader_00500940();
     void CopyFromForm(TESForm* apCopy);
-    void FUN_00401ac0();
-    void* FUN_00401a90(unsigned int flags);
+    void BGSHungerStage_View();
+    void* TESForm_ScalarDeletingDestructor(unsigned int flags);
 
     static void ClearStageData(BGSHungerStage* stage);
 };

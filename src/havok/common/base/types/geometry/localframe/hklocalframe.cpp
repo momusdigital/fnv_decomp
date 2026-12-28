@@ -60,15 +60,16 @@ __forceinline hkSimdReal hkVector4::length3() const
     return r;
 }
 
-struct FUN_00df6550
+struct hkSimpleLocalFrame_View
 {
     void AddObjectReference(hkReferencedObject* group);
 };
 
 // @fnv 0x00df6550
+// src: XBOX_RETAIL_PDB 0x00df6550
 // pdb: hkSimpleLocalFrame::setGroup | hkLocalFrame.obj | retail, vtable slot, high
 // pdb params: group
-void FUN_00df6550::AddObjectReference(hkReferencedObject* group)
+void hkSimpleLocalFrame_View::AddObjectReference(hkReferencedObject* group)
 {
     if (group)
         group->addReference();
@@ -78,7 +79,7 @@ void FUN_00df6550::AddObjectReference(hkReferencedObject* group)
     *(hkReferencedObject**)((char*)this + 0x60) = group;
 }
 
-struct FUN_00df6690_StandIn
+struct getChildFrame_Class
 {
     char pad[0x50];
     int** m_table;
@@ -87,15 +88,15 @@ struct FUN_00df6690_StandIn
 };
 
 // @fnv 0x00df6690
-// src: HAVOK_LIB 0x00df6690
+// src: XBOX_DEBUG_PDB 0x00df6690
 // pdb: hkSimpleLocalFrame::getChildFrame | hkLocalFrame.obj | debug, upstream name already matches, high
 // pdb params: i
-int* FUN_00df6690_StandIn::hkSimpleLocalFrame_getChildFrame(int i)
+int* getChildFrame_Class::hkSimpleLocalFrame_getChildFrame(int i)
 {
     return m_table[i];
 }
 
-struct FnvCpu_FUN_00df6680_CpuObject
+struct GetLocalFrameValue_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -119,16 +120,16 @@ struct FnvCpu_FUN_00df6680_CpuObject
     unsigned int unk4c;
     unsigned int unk50;
     int value;
-    int GetValue_00df6680();
+    int GetLocalFrameValue();
 };
 // @fnv 0x00df6680
-// src: GUESS 0x00df6680 (confidence: high)
-int FnvCpu_FUN_00df6680_CpuObject::GetValue_00df6680()
+// src: GUESS 0x00df6680 (confidence: low)
+int GetLocalFrameValue_FnvCpu_FUN_CpuObject::GetLocalFrameValue()
 {
     return value;
 }
 
-class FUN_00df66a0_Node
+class GetWorldTransform_Node
 {
   public:
     virtual void v0();
@@ -139,7 +140,7 @@ class FUN_00df66a0_Node
     virtual void v5();
     virtual void v6();
     virtual void v7();
-    virtual FUN_00df66a0_Node* v8();
+    virtual GetWorldTransform_Node* v8();
     void GetWorldTransform(hkTransform* dest);
 };
 // Computes the node's world transform: if it has a parent, combines the parent's transform with the local transform, otherwise writes the local transform to dest.
@@ -148,7 +149,7 @@ class FUN_00df66a0_Node
 // pdb note: debug build links it to NiAVObject::GetWorldTransform
 // pdb params: transform
 // pdb locals: rootFromParent, parentFromMe
-void FUN_00df66a0_Node::GetWorldTransform(hkTransform* dest)
+void GetWorldTransform_Node::GetWorldTransform(hkTransform* dest)
 {
     if (v8())
     {
@@ -198,7 +199,7 @@ class hkpDF65Node : public hkReferencedObject
 };
 
 // @fnv 0x00df65d0
-// src: HAVOK_SRC 0x00df65d0
+// src: XBOX_RETAIL_PDB 0x00df65d0
 // pdb: hkSimpleLocalFrame::getNearbyFrames | hkLocalFrame.obj | retail, upstream name already matches, high
 // pdb params: target, maxDistance, collector
 // pdb locals: localTarget
@@ -236,7 +237,7 @@ struct df6710_frame
     virtual df6710_frame* unk08();
 };
 
-// 'this' of FUN_00df6710: vtable slot 0x14 registers the matrix, slot 0x20 returns first frame
+// 'this' of getPositionInRoot: vtable slot 0x14 registers the matrix, slot 0x20 returns first frame
 struct df6710_self
 {
     virtual void unk00();
@@ -251,9 +252,9 @@ struct df6710_self
     void hkLocalFrame_getPositionInRoot(hkVector4* position);
 };
 
-// Calls unk05 with m, then walks the unk08 chain and passes each unk03 output and m to FUN_00c7f640.
+// Calls unk05 with m, then walks the unk08 chain and passes each unk03 output and m to SetTransformedPoint.
 // @fnv 0x00df6710
-// src: HAVOK_LIB 0x00df6710
+// src: XBOX_RETAIL_PDB 0x00df6710
 // pdb: hkLocalFrame::getPositionInRoot | hkLocalFrame.obj | retail, upstream name already matches, high
 // pdb params: position
 // pdb locals: parentTransform
@@ -264,11 +265,11 @@ void df6710_self::hkLocalFrame_getPositionInRoot(hkVector4* position)
     for (df6710_frame* p = unk08(); p; p = p->unk08())
     {
         p->unk03(&buf);
-        position->setTransformedPos_00c7f640(buf, *position);
+        position->SetTransformedPoint_00c7f640(buf, *position);
     }
 }
 
-namespace fnv_00df6770 {
+namespace fnv_GetTranslation {
 struct LocalFrameStandIn
 {
     virtual void v0();
@@ -288,9 +289,9 @@ void LocalFrameStandIn::GetTranslation(hkVector4* apTranslation)
     getTransform(&localTransform);
     apTranslation->m_vComponents = localTransform.m_vTranslation;
 }
-}  // namespace fnv_00df6770
+}  // namespace fnv_GetTranslation
 
-class FUN_00df67a0_cls
+class GetMotionTransform_Class
 {
   public:
     int m_00;
@@ -304,7 +305,7 @@ class FUN_00df67a0_cls
 
 // Returns the m_kMotionTransform member of the class.
 // @fnv 0x00df67a0
-hkTransform FUN_00df67a0_cls::GetMotionTransform() const
+hkTransform GetMotionTransform_Class::GetMotionTransform() const
 {
     return m_kMotionTransform;
 }
@@ -323,18 +324,18 @@ __forceinline hkArray<T, Allocator>::~hkArray() throw()
     m_iCapacityState = 0x80000000;
 }
 
-struct FUN_00cb0c00_class
+struct release_Class
 {
     const char* m_pcText;
-    void Object_UpdateFields_00cb0c00() throw();
-    ~FUN_00cb0c00_class() throw()
+    void release_00cb0c00() throw();
+    ~release_Class() throw()
     {
-        Object_UpdateFields_00cb0c00();
+        release_00cb0c00();
     }
 };
 
 // pdb: class hkSimpleLocalFrame, size 0x70 (here 0x68), bases: hkLocalFrame, 5 members
-class hkSimpleLocalFrame : public hkReferencedObject // src: EXE 0x010d461c (vtable; old: FUN_00df67d0)
+class hkSimpleLocalFrame : public hkReferencedObject // src: EXE 0x010d461c (vtable; old: DestroySimpleLocalFrame)
 {
   public:
     int unk08;
@@ -343,13 +344,14 @@ class hkSimpleLocalFrame : public hkReferencedObject // src: EXE 0x010d461c (vta
     hkArray<hkReferencedObject*> m_children;
     hkReferencedObject* m_pParentFrame;
     hkReferencedObject* m_kGroupData;
-    FUN_00cb0c00_class m_name;
+    release_Class m_name;
 
     virtual ~hkSimpleLocalFrame();
 };
 
-// Calls FUN_00c905b0 on each entry in m_children and on m_kGroupData when it is nonnull.
+// Calls hkReferencedObject_removeReference on each entry in m_children and on m_kGroupData when it is nonnull.
 // @fnv 0x00df67d0
+// src: GUESS 0x00df67d0 (confidence: high)
 hkSimpleLocalFrame::~hkSimpleLocalFrame()
 {
     int n = m_children.m_iElementCount;
@@ -359,7 +361,7 @@ hkSimpleLocalFrame::~hkSimpleLocalFrame()
         m_kGroupData->removeReference();
 }
 
-struct FnvCpu_FUN_00df6580_CpuObject
+struct CopyFrom_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -373,7 +375,7 @@ struct FnvCpu_FUN_00df6580_CpuObject
 };
 // Copies the transform columns into the local-frame transform at +0x10.
 // @fnv 0x00df6580
-void FnvCpu_FUN_00df6580_CpuObject::CopyFrom(hkTransform* apCpuData)
+void CopyFrom_FnvCpu_FUN_CpuObject::CopyFrom(hkTransform* apCpuData)
 {
     this->field10 = apCpuData->m_kColumn0;
     this->field20 = apCpuData->m_kColumn1;
@@ -381,8 +383,8 @@ void FnvCpu_FUN_00df6580_CpuObject::CopyFrom(hkTransform* apCpuData)
     this->field40 = apCpuData->m_vTranslation;
 }
 
-namespace fnv_00df65b0 {
-class FUN_00df65b0_cls
+namespace fnv_hkSimpleLocalFrame_getLocalPosition {
+class hkSimpleLocalFrame_getLocalPosition_Class
 {
   public:
     int unk00;
@@ -408,8 +410,8 @@ class FUN_00df65b0_cls
 
 // @fnv 0x00df65b0
 // src: HAVOK_SRC 0x00df65b0
-hkVector4 FUN_00df65b0_cls::hkSimpleLocalFrame_getLocalPosition() const
+hkVector4 hkSimpleLocalFrame_getLocalPosition_Class::hkSimpleLocalFrame_getLocalPosition() const
 {
     return m_vector;
 }
-}  // namespace fnv_00df65b0
+}  // namespace fnv_hkSimpleLocalFrame_getLocalPosition

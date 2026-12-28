@@ -21,6 +21,7 @@ NiFloatInterpolator::NiFloatInterpolator(NiFloatData* pkFloatData)
 
 // Loads the float value and a NiFloatData reference from the stream, releasing the old data and incrementing the new one's ref count.
 // @fnv 0x00a3c800
+// src: XBOX_RETAIL_PDB 0x00a3c800
 // pdb: NiFloatInterpolator::LoadBinary | NiFloatInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiFloatInterpolator::LoadBinary(NiStream& kStream)
@@ -43,7 +44,7 @@ void NiFloatInterpolator::LoadBinary(NiStream& kStream)
 }
 
 // @fnv 0x00a3c3c0
-// src: COMMUNITY 0x00a3c3c0
+// src: XBOX_DEBUG_PDB 0x00a3c3c0
 // pdb: NiFloatInterpolator::GetKeyType | NiFloatInterpolator.obj | debug, upstream name already matches, high
 // pdb params: usChannel
 // pdb locals: uiNumKeys, ucSize, eType
@@ -56,7 +57,7 @@ int __fastcall NiFloatInterpolator_GetKeyType(void* thisPtr, int, unsigned short
 }
 
 // @fnv 0x00a3c3d0
-// src: COMMUNITY 0x00a3c3d0
+// src: XBOX_DEBUG_PDB 0x00a3c3d0
 // pdb: NiFloatInterpolator::GetKeyStride | NiFloatInterpolator.obj | debug, upstream name already matches, high
 // pdb params: usChannel
 // pdb locals: uiNumKeys, ucSize, eType
@@ -68,22 +69,22 @@ unsigned char __fastcall NiFloatInterpolator_GetKeyStride(const void* self, int,
     return *(const unsigned char*)(p + 0x14);
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     int pad;
 };
-extern GlobalObjectO2_00a7b610 g_011f3738;
+extern ConstructRtti_GlobalObjectO2 g_pcC940ClassName_011f3738;
 
 // @fnv 0x00a3c380
 // src: COMMUNITY 0x00a3c380
-const GlobalObjectO2_00a7b610* __cdecl NiFloatInterpolator_GetRTTI()
+const ConstructRtti_GlobalObjectO2* __cdecl NiFloatInterpolator_GetRTTI()
 {
-    return &g_011f3738;
+    return &g_pcC940ClassName_011f3738;
 }
 
 struct FloatDataHelper : NiFloatData
 {
-    void FUN_00a3cc40(float a, float b);
+    void SetFloatDataRange(float a, float b);
 };
 struct FloatInterpView
 {
@@ -91,27 +92,28 @@ struct FloatInterpView
     FloatDataHelper* m_spFloatData;
 };
 
-// If m_spFloatData is set, forwards the two float arguments to its FUN_00a3cc40 method.
+// If m_spFloatData is set, forwards the two float arguments to its SetFloatDataRange method.
 // @fnv 0x00a3c540
-// src: XBOX_PDB 0x00a3c540
+// src: XBOX_DEBUG_PDB 0x00a3c540
 // pdb: NiFloatInterpolator::GuaranteeTimeRange | NiFloatInterpolator.obj | debug, upstream name already matches, high
 // pdb params: fStartTime, fEndTime
 void __fastcall NiFloatInterpolator_GuaranteeTimeRange(FloatInterpView* self, int edx, float m_fStartTime, float m_fMaximumDistance)
 {
     if (self->m_spFloatData)
-        self->m_spFloatData->FUN_00a3cc40(m_fStartTime, m_fMaximumDistance);
+        self->m_spFloatData->SetFloatDataRange(m_fStartTime, m_fMaximumDistance);
 }
 
-struct FUN_00a3c500_shell : NiFloatInterpolator
+struct SetPoseValue_Class : NiFloatInterpolator
 {
     void SetFloatValue(float value);
 };
 
 // Releases the NiFloatData pointer at offset 0x10 if set, then stores value at offset 0xc.
 // @fnv 0x00a3c500
+// src: XBOX_DEBUG_PDB 0x00a3c500
 // pdb: NiFloatInterpolator::SetPoseValue | NiFloatInterpolator.obj | debug, object-file gap fill, medium
 // pdb params: fPoseValue
-void FUN_00a3c500_shell::SetFloatValue(float value)
+void SetPoseValue_Class::SetFloatValue(float value)
 {
     if (reinterpret_cast<NiPointer<NiFloatData>*>(reinterpret_cast<char*>(this) + 0x10)->m_pObject)
     {
@@ -121,12 +123,12 @@ void FUN_00a3c500_shell::SetFloatValue(float value)
     *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xc) = value;
 }
 
-extern char DAT_01096f34;
-extern float DAT_0109a918;
+extern char NiFloatInterpolator_vtable;
+extern float kFloat_m3p40282e38;
 
-extern void(__stdcall* FUN_00fdf1c0)(int);
+extern void(__stdcall* g_pfnInterlockedIncrement)(int);
 
-struct S_00a3c340_Class
+struct NiFloatInterpolator_Class_00a3c340
 {
     void* unk00;
     int unk04;
@@ -135,24 +137,25 @@ struct S_00a3c340_Class
     void* unk10;
     int unk14;
 
-    void FUN_00a3ca10();
-    S_00a3c340_Class* Initialize(int arg);
+    void NiKeyBasedInterpolator_Construct();
+    NiFloatInterpolator_Class_00a3c340* Initialize(int arg);
 };
 
 // @fnv 0x00a3c340
+// src: XBOX_RETAIL_PDB 0x00a3c340
 // pdb: NiFloatInterpolator::NiFloatInterpolator | NiFloatInterpolator.obj | retail, call graph, medium
 // pdb params: pkFloatData
-S_00a3c340_Class* S_00a3c340_Class::Initialize(int arg)
+NiFloatInterpolator_Class_00a3c340* NiFloatInterpolator_Class_00a3c340::Initialize(int arg)
 {
-    FUN_00a3ca10();
+    NiKeyBasedInterpolator_Construct();
 
-    unk00 = &DAT_01096f34;
-    unk0c = DAT_0109a918;
+    unk00 = &NiFloatInterpolator_vtable;
+    unk0c = kFloat_m3p40282e38;
     unk10 = (void*)arg;
 
     if (arg != 0)
     {
-        FUN_00fdf1c0(arg + 4);
+        g_pfnInterlockedIncrement(arg + 4);
     }
 
     unk14 = 0;
@@ -160,11 +163,11 @@ S_00a3c340_Class* S_00a3c340_Class::Initialize(int arg)
 }
 
 // NiFloatInterpolator::NiFloatInterpolator(float)
-class FUN_00a3c390 : public NiKeyBasedInterpolator
+class NiFloatInterpolator_Class : public NiKeyBasedInterpolator
 {
   public:
-    FUN_00a3c390(float fPoseValue);
-    virtual ~FUN_00a3c390();
+    NiFloatInterpolator_Class(float fPoseValue);
+    virtual ~NiFloatInterpolator_Class();
 
     float m_fFloatValue;
     NiPointer<NiFloatData> m_spFloatData;
@@ -173,33 +176,34 @@ class FUN_00a3c390 : public NiKeyBasedInterpolator
 
 // Constructs a float interpolator, initialising the pose value from the argument and clearing the float data pointer and the extra field.
 // @fnv 0x00a3c390
+// src: XBOX_RETAIL_PDB 0x00a3c390
 // pdb: NiFloatInterpolator::NiFloatInterpolator | NiFloatInterpolator.obj | retail, call graph, medium
 // pdb params: pkFloatData
-FUN_00a3c390::FUN_00a3c390(float fPoseValue) : m_fFloatValue(fPoseValue), m_spFloatData(0), m_uiLastKeyIndex(0)
+NiFloatInterpolator_Class::NiFloatInterpolator_Class(float fPoseValue) : m_fFloatValue(fPoseValue), m_spFloatData(0), m_uiLastKeyIndex(0)
 {}
 
-namespace fnv_00a3c3f0 {
-extern const volatile float DAT_0109a918;
+namespace fnv_GetChannelPosed {
+extern const volatile float kFloat_m3p40282e38;
 
-struct NiFloatInterpolatorShell_00a3c3f0 : NiFloatInterpolator
+struct NiFloatInterpolator_NiFloatInterpolatorShell : NiFloatInterpolator
 {
     unsigned char NiFloatInterpolator_GetChannelPosed(unsigned int usChannel) const;
 };
 
-// Returns 0 if m_spFloatData.m_pObject is set or m_fFloatValue equals DAT_0109a918, otherwise returns 1.
+// Returns 0 if m_spFloatData.m_pObject is set or m_fFloatValue equals kFloat_m3p40282e38, otherwise returns 1.
 // @fnv 0x00a3c3f0
-// src: GAMEBRYO_LIB 0x00a3c3f0
+// src: XBOX_DEBUG_PDB 0x00a3c3f0
 // pdb: NiFloatInterpolator::GetChannelPosed | NiFloatInterpolator.obj | debug, upstream name already matches, high
 // pdb params: usChannel
-unsigned char NiFloatInterpolatorShell_00a3c3f0::NiFloatInterpolator_GetChannelPosed(unsigned int usChannel) const
+unsigned char NiFloatInterpolator_NiFloatInterpolatorShell::NiFloatInterpolator_GetChannelPosed(unsigned int usChannel) const
 {
     if (m_spFloatData.m_pObject)
         return 0;
-    if (m_fFloatValue == DAT_0109a918)
+    if (m_fFloatValue == kFloat_m3p40282e38)
         return 0;
     return 1;
 }
-}  // namespace fnv_00a3c3f0
+}  // namespace fnv_GetChannelPosed
 
 // Base equality operation absent from the shared key-based declaration.
 struct KeyBasedInterpolatorEqualityOps : NiKeyBasedInterpolator
@@ -211,7 +215,7 @@ struct NiFloatInterpolatorEquality : NiFloatInterpolator
     bool NiFloatInterpolator_IsEqual(const NiObject* pkObject);
 };
 // @fnv 0x00a3c5e0
-// src: XBOX_PDB 0x00a3c5e0
+// src: XBOX_RETAIL_PDB 0x00a3c5e0
 // pdb: NiFloatInterpolator::IsEqual | NiFloatInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -259,7 +263,7 @@ class A3C640Interpolator
 };
 
 // @fnv 0x00a3c640
-// src: XBOX_PDB 0x00a3c640
+// src: XBOX_RETAIL_PDB 0x00a3c640
 // pdb: NiFloatInterpolator::GetSequenceInterpolator | NiFloatInterpolator.obj | retail, upstream name already matches, high
 // pdb params: fStartTime, fEndTime
 // pdb locals: pkSeqInterp, spNewFloatData
@@ -344,17 +348,17 @@ bool BA3C6D0Interpolator::EvaluateFloatAtTime(float fTime, void* pkInterpTarget,
     return true;
 }
 
-struct FUN_00a3c780_cls : NiFloatInterpolator
+struct NiKeyBasedInterpolator_View : NiFloatInterpolator
 {
     void CopyBase(NiFloatInterpolator* dst, unsigned int uiArg);
     void NiFloatInterpolator_CopyMembers(NiFloatInterpolator* pkDest, unsigned int kCloning);
 };
 
 // @fnv 0x00a3c780
-// src: GAMEBRYO_LIB 0x00a3c780
+// src: XBOX_DEBUG_PDB 0x00a3c780
 // pdb: NiFloatInterpolator::CopyMembers | NiFloatInterpolator.obj | debug, upstream name already matches, high
 // pdb params: pkDest, kCloning
-void FUN_00a3c780_cls::NiFloatInterpolator_CopyMembers(NiFloatInterpolator* pkDest, unsigned int kCloning)
+void NiKeyBasedInterpolator_View::NiFloatInterpolator_CopyMembers(NiFloatInterpolator* pkDest, unsigned int kCloning)
 {
     CopyBase(pkDest, kCloning);
     *(volatile float*)&pkDest->m_fFloatValue = m_fFloatValue;
@@ -436,7 +440,7 @@ class C940FloatInterpolator
 
 // Appends the base viewer strings plus the class name, m_fFloatValue and m_spFloatData entries to pkStrings.
 // @fnv 0x00a3c940
-// src: XBOX_PDB 0x00a3c940
+// src: XBOX_RETAIL_PDB 0x00a3c940
 // pdb: NiFloatInterpolator::GetViewerStrings | NiFloatInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void C940FloatInterpolator::NiFloatInterpolator_GetViewerStrings(C940StringArray* pkStrings)
@@ -465,6 +469,7 @@ class NiFloatInterpolatorW : public NiFloatInterpolator
 };
 
 // @fnv 0x00a3c880
+// src: XBOX_RETAIL_PDB 0x00a3c880
 // pdb: NiFloatInterpolator::SaveBinary | NiFloatInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void NiFloatInterpolatorW::SaveToStream(NiStream& kStream)
@@ -511,9 +516,9 @@ template <class T> FNV_FORCEINLINE void NiPointerAssign(NiPointer<T>& sp, T* pOb
     }
 }
 
-extern float DAT_0109a918;
+extern float kFloat_m3p40282e38;
 
-class FUN_00a3c420_cls : public NiFloatInterpolator
+class NiFloatInterpolator_View : public NiFloatInterpolator
 {
   public:
     void CollapseConstantKeys();
@@ -521,9 +526,10 @@ class FUN_00a3c420_cls : public NiFloatInterpolator
 
 // When the key data is empty or collapsible, clears m_spFloatData and stores a float value in m_fFloatValue.
 // @fnv 0x00a3c420
+// src: XBOX_DEBUG_PDB 0x00a3c420
 // pdb: NiFloatInterpolator::Collapse | NiFloatInterpolator.obj | debug, object-file gap fill, medium
 // pdb locals: uiNumKeys, pkKeys, ucSize, eType, bCollapse, fValue, ui
-void FUN_00a3c420_cls::CollapseConstantKeys()
+void NiFloatInterpolator_View::CollapseConstantKeys()
 {
     if (m_spFloatData.m_pObject)
     {
@@ -535,7 +541,7 @@ void FUN_00a3c420_cls::CollapseConstantKeys()
         if (uiNumKeys == 0)
         {
             NiPointerAssign<NiFloatData>(m_spFloatData, 0);
-            m_fFloatValue = DAT_0109a918;
+            m_fFloatValue = kFloat_m3p40282e38;
             return;
         }
 
@@ -559,7 +565,7 @@ void FUN_00a3c420_cls::CollapseConstantKeys()
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern float DAT_0109a918;
+extern float kFloat_m3p40282e38;
 class A3C8D0_Object : public NiKeyBasedInterpolator
 {
   public:
@@ -571,7 +577,7 @@ class A3C8D0_Object : public NiKeyBasedInterpolator
     {
         return Object_DispatchCommandFour(size);
     }
-    A3C8D0_Object() : m_0C(DAT_0109a918), m_10(0)
+    A3C8D0_Object() : m_0C(kFloat_m3p40282e38), m_10(0)
     {}
     virtual void vf00();
     virtual unsigned short GetKeyChannelCount() const;
@@ -587,8 +593,9 @@ struct A3C8D0_Owner
     void NiFloatInterpolator_CopyMembers(A3C8D0_Object* pkDest, int kCloning);
     A3C8D0_Object* CreateObject(int kCloning);
 };
-// Allocates an A3C8D0_Object, calls FUN_00a3c780 with the object and arg, and returns the object.
+// Allocates an A3C8D0_Object, calls CopyMembers with the object and arg, and returns the object.
 // @fnv 0x00a3c8d0
+// src: XBOX_RETAIL_PDB 0x00a3c8d0
 // pdb: NiFloatInterpolator::CreateClone | NiFloatInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject

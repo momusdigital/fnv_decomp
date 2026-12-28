@@ -9,6 +9,7 @@
 // fallout/ai/combat/continuousbeamprojectile.cpp: ContinuousBeamProjectile (7 functions)
 
 // @fnv 0x009da760
+// src: XBOX_RETAIL_PDB 0x009da760
 // pdb: ContinuousBeamProjectile::Initialize | ContinuousBeamProjectile.obj | retail, upstream name already matches, high
 // pdb locals: pActor
 int ContinuousBeamProjectile::Initialize()
@@ -19,10 +20,10 @@ int ContinuousBeamProjectile::Initialize()
 bool __cdecl Projectile_IsValidImpact(void*, void*, void*, void*);
 
 // @fnv 0x009ab9c0
-// src: XBOX_PDB 0x009ab9c0
+// src: XBOX_RETAIL_PDB 0x009ab9c0
 // pdb: ContinuousBeamProjectile::AddImpact | ContinuousBeamProjectile.obj | retail, vtable slot, high
 // pdb params: apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aiKey, aeForceMaterial
-bool ContinuousBeamProjectile::AddImpact_009ab9c0(void* apCollidee, NiPoint3* aContactPoint, void* aContactNormal, void* apTargetCollidable, void* aiKey, void* aeForceMaterial)
+bool ContinuousBeamProjectile::AddImpact(void* apCollidee, NiPoint3* aContactPoint, void* aContactNormal, void* apTargetCollidable, void* aiKey, void* aeForceMaterial)
 {
     if (Projectile_IsValidImpact(apCollidee, apTargetCollidable, this, GetActorBase()) && !Projectile_IsFlagSet(0x20) &&
         ProcessHit(apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aiKey, aeForceMaterial))
@@ -39,7 +40,7 @@ bool ContinuousBeamProjectile::AddImpact_009ab9c0(void* apCollidee, NiPoint3* aC
 }
 
 bool __cdecl NiObject_IsKindOf(NiRTTI const*, NiAVObject*);
-extern char const* const g_011f4a48_arg1;
+extern char const* const NiLines_ms_RTTI_arg1;
 
 // Recursively walks a NiAVObject tree; for NiGeometry objects it marks their geometry data mutable, otherwise recurses into child nodes.
 // @fnv 0x009abe40
@@ -47,7 +48,7 @@ void ContinuousBeamProjectile::MarkGeometryDataMutable(NiAVObject* ap3D)
 {
     if (ap3D)
     {
-        if (NiObject_IsKindOf((const NiRTTI*)&g_011f4a48_arg1, ap3D))
+        if (NiObject_IsKindOf((const NiRTTI*)&NiLines_ms_RTTI_arg1, ap3D))
         {
             NiGeometry* pgeom = (NiGeometry*)ap3D;
             NiGeometryData* pdata = pgeom->GetModelData();
@@ -71,16 +72,16 @@ void ContinuousBeamProjectile::MarkGeometryDataMutable(NiAVObject* ap3D)
     }
 }
 
-struct S_009ab280_Target
+struct InitContinuousBeam_Target
 {
     void FOHUDEffectManager_SetBlurIntensityHUD(float f);
 };
-struct S_009ab280_Sub
+struct ImageSpaceManager_Sub
 {
     int unk00;
-    S_009ab280_Target* Modelloader_GetReferencedThis();
+    InitContinuousBeam_Target* Modelloader_GetReferencedThis();
 };
-struct S_009ab280_Owner
+struct InitContinuousBeam_Owner
 {
     int unk00;
     int unk04;
@@ -166,7 +167,7 @@ struct S_009ab280_Owner
     int unk144;
     int unk148;
     int unk14c;
-    S_009ab280_Sub m150;
+    ImageSpaceManager_Sub m150;
     int unk154;
     int unk158;
     int unk15c;
@@ -190,7 +191,7 @@ struct S_009ab280_Owner
 };
 void __cdecl Warning_005b5e40(const char* msg);
 
-// Sets several flags via FUN_005de0a0, clears unk154, updates m150, and registers this as the owner's unk1a0 or logs an error and calls FUN_009bc8f0.
+// Sets several flags via Projectile_SetFlag, clears unk154, updates m150, and registers this as the owner's unk1a0 or logs an error and calls Kill.
 // @fnv 0x009ab280
 void ContinuousBeamProjectile::InitContinuousBeam()
 {
@@ -205,11 +206,11 @@ void ContinuousBeamProjectile::InitContinuousBeam()
     // The shared class does not yet name the trailing state at +0x154.
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x154) = 0;
     Projectile_Initialize();
-    if (reinterpret_cast<S_009ab280_Sub*>(&m_spUnk150)->Modelloader_GetReferencedThis())
+    if (reinterpret_cast<ImageSpaceManager_Sub*>(&m_spUnk150)->Modelloader_GetReferencedThis())
     {
-        reinterpret_cast<S_009ab280_Sub*>(&m_spUnk150)->Modelloader_GetReferencedThis()->FOHUDEffectManager_SetBlurIntensityHUD(GetFirstLightParameter());
+        reinterpret_cast<ImageSpaceManager_Sub*>(&m_spUnk150)->Modelloader_GetReferencedThis()->FOHUDEffectManager_SetBlurIntensityHUD(GetFirstLightParameter());
     }
-    S_009ab280_Owner* owner = reinterpret_cast<S_009ab280_Owner*>(Projectile_GetShooter());
+    InitContinuousBeam_Owner* owner = reinterpret_cast<InitContinuousBeam_Owner*>(Projectile_GetShooter());
     if (owner)
     {
         if (owner->unk1a0)
@@ -233,14 +234,14 @@ struct ScPoint2
 {
     float x, y;
 };
-extern ScPoint3 g_kZero_011f426c;
+extern ScPoint3 g_kZero_ZERO;
 struct ScRTTI
 {
     int unk;
 };
-extern ScRTTI g_kRTTI_01202558;
-extern ScRTTI g_kRTTI_012024e0;
-extern ScRTTI g_kRTTI_01202508;
+extern ScRTTI g_kBeamGeometryRTTI;
+extern ScRTTI g_SceneNodeTypeRTTI;
+extern ScRTTI g_kPrecipitationGeometryRTTI;
 
 struct ScTransform
 {
@@ -251,7 +252,7 @@ struct ScTransform
 struct ScData
 {
     virtual void v00();
-    unsigned short FUN_0047d370();
+    unsigned short GetLevel();
 };
 struct ScGeomData
 {
@@ -296,22 +297,22 @@ struct ScAccess
 {
     ScAccess();
     void NiGeometryDataIteratorNiPoint3_Get(int iIndex, ScPoint3* pkPt);
-    void FUN_0065b390(int iIndex, ScPoint3* pkPt);
+    void SetVertex(int iIndex, ScPoint3* pkPt);
     int pad[3];
 };
 struct ScGeom
 {
     ScGeomData* NiTimeController_GetNext();
-    bool FUN_00a67360(int bWriteAccess);
+    bool LockPackedVertexData(int bWriteAccess);
     void NiGeometryData_GetVerticesIterator(ScAccess* arIterator);
     void NiGeometryData_UnlockPackedVertexData();
     ScPoint3* BGSSaveFormBuffer_GetForm();
-    unsigned short FUN_004a8ae0();
-    ScPoint2* FUN_0055b980();
+    unsigned short GetFatigue();
+    ScPoint2* GetText_0055b980();
 };
 struct ScChild
 {
-    float FUN_00639b20();
+    float GetLowestAllowedSlope();
     void BSShaderProperty_SetDepthBias(float fValue);
 };
 struct ScAVObject
@@ -393,18 +394,18 @@ void ContinuousBeamProjectile::ScaleObject(NiAVObject* pkObject, float fScale)
         ScGeom* pkGeom = reinterpret_cast<ScAVObject*>(pkObject)->NiGeometry_GetModelData();
         if (pkGeom)
         {
-            if (NiObject_IsKindOf(&g_kRTTI_01202558, pkGeom))
+            if (NiObject_IsKindOf(&g_kBeamGeometryRTTI, pkGeom))
             {
-                if (NiObject_IsKindOf(&g_kRTTI_012024e0, pkObject))
+                if (NiObject_IsKindOf(&g_SceneNodeTypeRTTI, pkObject))
                 {
                     ScAVObject* pkNode = reinterpret_cast<ScAVObject*>(pkObject);
                     for (unsigned int i = 0; i < pkNode->NiParticleSystem_GetModifierCount(); i++)
                     {
                         ScAVObject* pkChild = pkNode->GetByIndex(i);
-                        if (NiObject_IsKindOf(&g_kRTTI_01202508, pkChild))
+                        if (NiObject_IsKindOf(&g_kPrecipitationGeometryRTTI, pkChild))
                         {
                             ScChild* pkTarget = (ScChild*)pkChild;
-                            pkTarget->BSShaderProperty_SetDepthBias(pkTarget->FUN_00639b20() * fScale);
+                            pkTarget->BSShaderProperty_SetDepthBias(pkTarget->GetLowestAllowedSlope() * fScale);
                         }
                     }
                 }
@@ -413,25 +414,25 @@ void ContinuousBeamProjectile::ScaleObject(NiAVObject* pkObject, float fScale)
             {
                 ScAccess kAccess;
                 ScGeomData* pkData = pkGeom->NiTimeController_GetNext();
-                if (pkGeom->FUN_00a67360(1))
+                if (pkGeom->LockPackedVertexData(1))
                 {
                     pkGeom->NiGeometryData_GetVerticesIterator(&kAccess);
-                    for (int j = 0; j < ((ScData*)pkData)->FUN_0047d370(); j++)
+                    for (int j = 0; j < ((ScData*)pkData)->GetLevel(); j++)
                     {
-                        ScPoint3 kPt = g_kZero_011f426c;
+                        ScPoint3 kPt = g_kZero_ZERO;
                         kAccess.NiGeometryDataIteratorNiPoint3_Get(j, &kPt);
                         kPt.y *= fScale;
-                        kAccess.FUN_0065b390(j, &kPt);
+                        kAccess.SetVertex(j, &kPt);
                     }
                     pkGeom->NiGeometryData_UnlockPackedVertexData();
                 }
             }
             else if (pkGeom->BGSSaveFormBuffer_GetForm())
             {
-                for (int k = 0; k < pkGeom->FUN_004a8ae0(); k++)
+                for (int k = 0; k < pkGeom->GetFatigue(); k++)
                 {
                     pkGeom->BGSSaveFormBuffer_GetForm()[k].y *= fScale;
-                    pkGeom->FUN_0055b980()[k].y *= fScale;
+                    pkGeom->GetText_0055b980()[k].y *= fScale;
                 }
                 reinterpret_cast<ScAVObject*>(pkObject)->FUN_vd8(NiXenonRenderer_GetRenderer());
             }
@@ -443,8 +444,8 @@ class AlignMatrix
 {
   public:
     float m_afEntry[9];
-    AlignMatrix FUN_004b45b0() const;                           // Transpose
-    AlignMatrix FUN_0043f8d0(const AlignMatrix& kOther) const;  // operator*
+    AlignMatrix Inverse() const;                           // Transpose
+    AlignMatrix Multiply_0043f8d0(const AlignMatrix& kOther) const;  // operator*
 };
 
 class AlignSceneObject
@@ -639,6 +640,7 @@ class AlignTargetSource
 
 // Updates the 3D object's world data and recomputes m_kRotate from the target node's transform when a target node exists.
 // @fnv 0x009ab160
+// src: XBOX_RETAIL_PDB 0x009ab160
 // pdb: ContinuousBeamProjectile::Process3D | ContinuousBeamProjectile.obj | retail, vtable slot, high
 // pdb locals: pav, pfireNode, frange, UpdateData
 void ContinuousBeamProjectile::UpdateAlignment()
@@ -655,12 +657,12 @@ void ContinuousBeamProjectile::UpdateAlignment()
         {
             NiUpdateData kData2(0.0f, false, false);
             pkObject2->UpdateWorldData(kData2);
-            reinterpret_cast<AlignMatrix&>(m_kImpactTransform.m_Rotate) = reinterpret_cast<AlignSceneObject*>(GetNiNode())->NiAVObject_GetWorldRotate().FUN_0043f8d0(pkTarget2->NiAVObject_GetWorldRotate().FUN_004b45b0());
+            reinterpret_cast<AlignMatrix&>(m_kImpactTransform.m_Rotate) = reinterpret_cast<AlignSceneObject*>(GetNiNode())->NiAVObject_GetWorldRotate().Multiply_0043f8d0(pkTarget2->NiAVObject_GetWorldRotate().Inverse());
         }
     }
 }
 
-extern NiRTTI DAT_011f4acc;
+extern NiRTTI NiGeometry_ms_RTTI;
 
 // If obj is non-null, scales its point when f2 > 0, then scales it or recursively processes its child nodes.
 // @fnv 0x009abd00
@@ -672,12 +674,12 @@ void ContinuousBeamProjectile::fn_9ABD00_Recurse(NiAVObject* apObject, float f1,
         if (f2 > 0.0f)
         {
             float scale = f1 / f2;
-            NiPoint3 translate8 = apObject->GetTranslate_0043c490();
+            NiPoint3 translate8 = apObject->NiAVObject_GetTranslate();
             translate8 *= scale;
             apObject->NiAVObject_SetTranslate(translate8);
         }
 
-        if (NiObject_IsKindOf(&DAT_011f4acc, apObject))
+        if (NiObject_IsKindOf(&NiGeometry_ms_RTTI, apObject))
         {
             NiAVObject* target2 = apObject;
             float val3 = (f2 > 0.0f) ? f2 : this->FindBeamGeometryLength(target2);
@@ -692,9 +694,9 @@ void ContinuousBeamProjectile::fn_9ABD00_Recurse(NiAVObject* apObject, float f1,
             NiNode* pNode = apObject->IsSceneNode();
             if (pNode)
             {
-                for (unsigned int iIndex = 0; iIndex < pNode->FUN_0043b480(); ++iIndex)
+                for (unsigned int iIndex = 0; iIndex < pNode->GetArrayCount(); ++iIndex)
                 {
-                    NiAVObject* pChild = pNode->FUN_0043b4a0(iIndex);
+                    NiAVObject* pChild = pNode->NiNode_GetAt(iIndex);
                     this->fn_9ABD00_Recurse(pChild, f1, f2);
                 }
             }

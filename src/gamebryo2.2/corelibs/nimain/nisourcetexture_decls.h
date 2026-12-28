@@ -6,9 +6,9 @@
 #include "NiFixedString.h"
 #include "../../../../include/NiRenderer.h"
 
-extern unsigned int DAT_011c16bc;
-void FUN_00a47350();
-void FUN_00a5b690();
+extern unsigned int g_uiSharedDword;
+void NiTexture_LoadBinary();
+void NiGlobalStringTable_AddString();
 bool __cdecl NiFile_Access(const char*, int);
 extern "C" void __fastcall __security_check_cookie(unsigned int);
 
@@ -16,21 +16,21 @@ extern "C" void __fastcall __security_check_cookie(unsigned int);
 #include "../../../../include/NiMemObject.h"
 
 extern NiFixedString EmptyFS;
-extern bool DAT_011f4448;
-extern bool DAT_011a9594;
-extern bool DAT_011f4780;
+extern bool g_bTextureConvertSuppressFlag;
+extern bool g_bUsePreloading;
+extern bool g_bResetSearchPath;
 
 void NiStandardizeFilePath(NiFixedString*);
 void NiImageConverter_ConvertFilenameToPlatformSpecific(void*, void*);
-void FUN_00a47350();
+void NiTexture_LoadBinary();
 void NiStream_LoadCStringAsFixedString();
-void FUN_00a64700();
-void FUN_00a5b690();
+void SetNumberOfLinkIDs();
+void NiGlobalStringTable_AddString();
 void ReadLinkID();
-void FUN_00a636f0();
+void SetStreamPath();
 void GetNextSearchPath();
-void FUN_00a633d0();
-void FUN_00a2e750();
+void GetTexture();
+void AssignFromCString();
 void NiTexture_SetTexture();
 
 class NiFixedStringCallShim

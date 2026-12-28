@@ -23,7 +23,7 @@ public:
     void BuildMap();
     void AddFormFlagEntry(ChangedFormRecord* data);
     unsigned int GetCount_00849c80();
-    TESForm* GetAt_00849ca0(unsigned int);
+    TESForm* GetReconstructedForm(unsigned int);
 };
 
 

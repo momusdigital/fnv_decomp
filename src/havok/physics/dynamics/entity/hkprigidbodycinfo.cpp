@@ -17,7 +17,7 @@ struct Owner
 };
 // Resets position, rotation, velocity, and axes to defaults, sets physical properties, flags, and returns this.
 // @fnv 0x00cf5ea0
-// src: GUESS 0x00cf5ea0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00cf5ea0
 // pdb: hkpRigidBodyCinfo::hkpRigidBodyCinfo | hkpRigidBodyCinfo.obj | retail, call graph, medium
 Owner* Owner::InitializePhysicsFields()
 {
@@ -57,24 +57,24 @@ Owner* Owner::InitializePhysicsFields()
     return this;
 }
 
-struct S_00cf5f80_Vec
+struct CopyTransformFields_Vec
 {
     __m128 m_vComponents;
 };
 
-struct S_00cf5f80_In
+struct CopyTransformFields_In
 {
     int unk0;
     float m_f4;
     int unk8;
     int unkc;
-    S_00cf5f80_Vec m_vTranslation;
-    S_00cf5f80_Vec m_kColumn0;
-    S_00cf5f80_Vec m_kColumn1;
-    S_00cf5f80_Vec m_kColumn2;
+    CopyTransformFields_Vec m_vTranslation;
+    CopyTransformFields_Vec m_kColumn0;
+    CopyTransformFields_Vec m_kColumn1;
+    CopyTransformFields_Vec m_kColumn2;
 };
 
-struct S_00cf5f80
+struct CopyTransformFields_Class
 {
     int unk0;
     int unk4;
@@ -96,18 +96,18 @@ struct S_00cf5f80
     int unk44;
     int unk48;
     int unk4c;
-    S_00cf5f80_Vec m_kColumn0;
-    S_00cf5f80_Vec m_kColumn1;
-    S_00cf5f80_Vec m_kColumn2;
-    S_00cf5f80_Vec m_vTranslation;
+    CopyTransformFields_Vec m_kColumn0;
+    CopyTransformFields_Vec m_kColumn1;
+    CopyTransformFields_Vec m_kColumn2;
+    CopyTransformFields_Vec m_vTranslation;
     float m_f90;
-    void CopyTransformFields(const S_00cf5f80_In* in);
+    void CopyTransformFields(const CopyTransformFields_In* in);
 };
 
 // Copies m_f4, the three columns and the translation from in into this object.
 // @fnv 0x00cf5f80
 // src: GUESS 0x00cf5f80 (confidence: medium)
-void S_00cf5f80::CopyTransformFields(const S_00cf5f80_In* in)
+void CopyTransformFields_Class::CopyTransformFields(const CopyTransformFields_In* in)
 {
     m_f90 = in->m_f4;
     m_kColumn0.m_vComponents = in->m_kColumn0.m_vComponents;
@@ -116,11 +116,11 @@ void S_00cf5f80::CopyTransformFields(const S_00cf5f80_In* in)
     m_vTranslation.m_vComponents = in->m_vTranslation.m_vComponents;
 }
 
-struct S_00cf5fc0_Vec
+struct CopyVectorAndSubRecord_Vec
 {
     float x, y, z, w;
 };
-struct S_00cf5fc0_Src
+struct CopyVectorAndSubRecord_Src
 {
     int unk00;
     int unk04;
@@ -134,27 +134,27 @@ struct S_00cf5fc0_Src
     int unk24;
     int unk28;
     int unk2C;
-    __declspec(align(16)) S_00cf5fc0_Vec unk30;
+    __declspec(align(16)) CopyVectorAndSubRecord_Vec unk30;
 };
-struct S_00cf5fc0_Sub
+struct CopyVectorAndSubRecord_Sub
 {
-    void FUN_00cb26e0(const S_00cf5fc0_Src* p);
+    void SetFromRotation_00cb26e0(const CopyVectorAndSubRecord_Src* p);
 };
-struct S_00cf5fc0
+struct CopyVectorAndSubRecord_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    __declspec(align(16)) S_00cf5fc0_Vec unk10;
-    S_00cf5fc0_Sub unk20;
-    void UpdateFields_00cf5fc0(const S_00cf5fc0_Src* p);
+    __declspec(align(16)) CopyVectorAndSubRecord_Vec unk10;
+    CopyVectorAndSubRecord_Sub unk20;
+    void CopyVectorAndSubRecord(const CopyVectorAndSubRecord_Src* p);
 };
-// Copies the 16-byte vector from p->unk30 into unk10 and calls unk20.FUN_00cb26e0 with p.
+// Copies the 16-byte vector from p->unk30 into unk10 and calls unk20.SetFromRotation_00cb26e0 with p.
 // @fnv 0x00cf5fc0
 // src: GUESS 0x00cf5fc0 (confidence: low)
-void S_00cf5fc0::UpdateFields_00cf5fc0(const S_00cf5fc0_Src* apSrc)
+void CopyVectorAndSubRecord_Class::CopyVectorAndSubRecord(const CopyVectorAndSubRecord_Src* apSrc)
 {
     reinterpret_cast<__m128&>(unk10) = reinterpret_cast<const __m128&>(apSrc->unk30);
-    unk20.FUN_00cb26e0(apSrc);
+    unk20.SetFromRotation_00cb26e0(apSrc);
 }

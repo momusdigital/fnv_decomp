@@ -10,7 +10,7 @@
 #include "../../../../../../../../../include/hkpShapeContainer.h"
 
 int __stdcall ReadIntField(const void* a, int* b);
-struct FUN_00dd5260_T
+struct hkpMoppShapeMediator_splitPrimitive_Class
 {
     int a;
     int b;
@@ -18,8 +18,8 @@ struct FUN_00dd5260_T
     int d;
     int e;
 };
-void __stdcall hkpMoppShapeMediator_splitPrimitive(FUN_00dd5260_T* pSrc, int a1, int a2, int a3, FUN_00dd5260_T* pDst);
-struct FUN_00dd5210_Record
+void __stdcall hkpMoppShapeMediator_splitPrimitive(hkpMoppShapeMediator_splitPrimitive_Class* pSrc, int a1, int a2, int a3, hkpMoppShapeMediator_splitPrimitive_Class* pDst);
+struct hkpMoppShapeMediator_Record
 {
     int value;
     int reserved;
@@ -27,20 +27,20 @@ struct FUN_00dd5210_Record
     int unk0c;
     int unk10;
 };
-struct FUN_00dd5210_Object
+struct hkpMoppShapeMediator_View
 {
     int unk00;
     int unk04;
     hkpShapeContainer* unk08;
     int unk0c;
-    void FillRecords(FUN_00dd5210_Record* primitives);
+    void FillRecords(hkpMoppShapeMediator_Record* primitives);
 };
 struct SpawnedBase
 {
     virtual ~SpawnedBase()
     {}
 };
-class FUN_00dd52a0_cls : public SpawnedBase
+class hkpMoppShapeMediator : public SpawnedBase
 {
   public:
     short unk04;
@@ -48,7 +48,7 @@ class FUN_00dd52a0_cls : public SpawnedBase
     hkpShapeContainer* m_src08;
     int m_result0c;
 
-    FUN_00dd52a0_cls* hkpMoppShapeMediator_ctor(hkpShapeContainer* shapeArray);
+    hkpMoppShapeMediator* hkpMoppShapeMediator_ctor(hkpShapeContainer* shapeArray);
 };
 struct CpuAllocator
 {
@@ -69,11 +69,11 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void InitializeFields_00dd51d0();
-    CpuObject* FUN_00dd55a0(unsigned int flags);
+    void ResetToBaseObject();
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 void __stdcall nullsub_83(int, int);
-struct FnvCpu_FUN_00dd5290_CpuObject
+struct GetValue_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -86,11 +86,11 @@ extern "C"
     __m128 _mm_xor_ps(__m128, __m128);
 }
 
-extern __m128 DAT_010c44d0;
+extern __m128 negateMask_010c44d0;
 typedef float hkReal;
 typedef unsigned int hkpShapeKey;
 #include "../../../../../../../../../include/hkVector4.h"
-__forceinline void hkVector4::setNeg4(const hkVector4& v) { m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0); }
+__forceinline void hkVector4::setNeg4(const hkVector4& v) { m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0); }
 
 struct __declspec(align(16)) hkpShapeBuffer
 {
@@ -114,7 +114,7 @@ struct ProjectionShape
                                 hkReal* absMinOut, hkReal* absMaxOut);
 };
 
-namespace fnv_00dd5440 {
+namespace fnv_findExtents {
 struct hkpChildKey
 {
     unsigned int m_key;
@@ -135,7 +135,7 @@ struct ExtentCalculator
 };
 
 // @fnv 0x00dd5440
-// src: XBOX_PDB 0x00dd5440
+// src: XBOX_RETAIL_PDB 0x00dd5440
 // pdb: hkpMoppShapeMediator::findExtents | hkpMoppShapeMediator.obj | retail, upstream name already matches, high
 // pdb params: direction, directionIndex, primitives, numPrimitives, absMinOut, absMaxOut
 void ExtentCalculator::hkpMoppShapeMediator_findExtents(const hkVector4& direction, int directionIndex, const hkpChildKey* primitives, int numPrimitives,
@@ -193,4 +193,4 @@ void ExtentCalculator::hkpMoppShapeMediator_findExtents(const hkVector4& directi
     *absMinOut = fTargetUpperBound;
     *absMaxOut = fMinimumInputValue;
 }
-}  // namespace fnv_00dd5440
+}  // namespace fnv_findExtents

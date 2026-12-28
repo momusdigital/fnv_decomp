@@ -9,24 +9,25 @@ NiTPrimitiveArray<NiD3DShaderProgramCreatorObj*>::NiTPrimitiveArray(unsigned int
     : NiTArray<NiD3DShaderProgramCreatorObj*, NiTMallocInterface<NiD3DShaderProgramCreatorObj*> >(size, grow)
 {}
 
-struct VT_00e89b10
+struct SetVertexShaderConstants_VT
 {
     char _pad[0x178];
     int(__stdcall* m_fn)(void*, unsigned int, const float*, unsigned int);
 };
-struct DEV_00e89b10
+struct SetVertexShaderConstants_DEV
 {
-    VT_00e89b10* vtable;
+    SetVertexShaderConstants_VT* vtable;
 };
-struct CLS_00e89b10
+struct SetVertexShaderConstants_Class
 {
     bool CallVtableMethod(unsigned int a1, const float* a2, unsigned int a3, unsigned int a4);
 };
 // @fnv 0x00e89b10
-bool CLS_00e89b10::CallVtableMethod(unsigned int auiArg1, const float* apfArg2, unsigned int auiArg3,
+// src: GUESS 0x00e89b10 (confidence: medium)
+bool SetVertexShaderConstants_Class::CallVtableMethod(unsigned int auiArg1, const float* apfArg2, unsigned int auiArg3,
                                     unsigned int auiArg4)
 {
-    DEV_00e89b10* dev = *(DEV_00e89b10**)((char*)this + 0x10F8);
+    SetVertexShaderConstants_DEV* dev = *(SetVertexShaderConstants_DEV**)((char*)this + 0x10F8);
     return dev->vtable->m_fn(dev, auiArg1, apfArg2, auiArg3) >= 0;
 }
 
@@ -36,7 +37,7 @@ struct MyConstTable
     virtual void __stdcall Dummy1();
     virtual void __stdcall Release();
 };
-// Releases the held const table if present, clears the pointer, then calls FUN_00e89ac0.
+// Releases the held const table if present, clears the pointer, then calls UnloadShader.
 // @fnv 0x00e97210
 void __fastcall ReleaseConstTable(NiD3DHLSLVertexShader* pkShader, void*)
 {
@@ -125,29 +126,29 @@ const char* NiD3DHLSLVertexShader::GetConstantName(unsigned int uiIndex)
     return 0;
 }
 
-void __cdecl FUN_00e89ad0();
+void __cdecl BuildVertexShader_00e89ad0();
 
 // @fnv 0x00e97240
-// src: XBOX_PDB 0x00e97240
+// src: XBOX_DEBUG_PDB 0x00e97240
 // pdb: NiD3DHLSLVertexShader::RecreateRendererData | NiD3DHLSLVertexShader.obj | debug, upstream name already matches, high
 void __cdecl NiD3DHLSLVertexShader_RecreateRendererData()
 {
-    FUN_00e89ad0();
+    BuildVertexShader_00e89ad0();
 }
 
-extern char* DAT_0109b220;
-extern unsigned int DAT_011f5fc4[];
-extern const char str_010f14a0[];
+extern char* ms_pcEmptyString_0109b220_2;
+extern unsigned int g_auiSCAttributeTypes_011f5fc4[];
+extern const char str_NiD3DHLSLVertexShader[];
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __cdecl Object_DoNothing(const char*, ...);
 
-struct VS_00e972e0_Str
+struct NiD3DHLSLVertexShader_VS_Str
 {
     char* m_kHandle;
-    VS_00e972e0_Str& AssignInternedString(const VS_00e972e0_Str& other);
+    NiD3DHLSLVertexShader_VS_Str& AssignInternedString(const NiD3DHLSLVertexShader_VS_Str& other);
 };
-struct VS_00e972e0_Desc
+struct NiD3DHLSLVertexShader_VS_Desc
 {
     const char* Name;
     unsigned int m_uiRegisterSet;
@@ -162,7 +163,7 @@ struct VS_00e972e0_Desc
     unsigned int Bytes;
     const void* DefaultValue;
 };
-struct VS_00e972e0_Table
+struct NiD3DHLSLVertexShader_VS_Table
 {
     virtual long __stdcall QueryInterface(void*, void**);
     virtual unsigned long __stdcall AddRef();
@@ -170,40 +171,40 @@ struct VS_00e972e0_Table
     virtual void* __stdcall GetBufferPointer();
     virtual unsigned long __stdcall GetBufferSize();
     virtual long __stdcall GetDesc(void*);
-    virtual long __stdcall GetConstantDescription(void* hConstant, VS_00e972e0_Desc* pDesc, unsigned int* pCount);
+    virtual long __stdcall GetConstantDescription(void* hConstant, NiD3DHLSLVertexShader_VS_Desc* pDesc, unsigned int* pCount);
     virtual unsigned int __stdcall GetSamplerRegisterIndex(void*);
     virtual void* __stdcall GetPlaneConstant(void*, unsigned int);
     virtual void* __stdcall FindConstantByName(void*, const char*);
 };
-struct __declspec(align(16)) VS_00e972e0_Matrix
+struct __declspec(align(16)) NiD3DHLSLVertexShader_VS_Matrix
 {
     float _11, _12, _13, _14;
     float _21, _22, _23, _24;
     float _31, _32, _33, _34;
     float _41, _42, _43, _44;
 };
-VS_00e972e0_Matrix* __stdcall D3DXMatrixTranspose_00ee6dd4(VS_00e972e0_Matrix* pOut, const VS_00e972e0_Matrix* pM);
+NiD3DHLSLVertexShader_VS_Matrix* __stdcall Transpose_00ee6dd4(NiD3DHLSLVertexShader_VS_Matrix* pOut, const NiD3DHLSLVertexShader_VS_Matrix* pM);
 
-struct VS_00e972e0_Entry
+struct NiD3DHLSLVertexShader_VS_Entry
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    VS_00e972e0_Str m_kName;
+    NiD3DHLSLVertexShader_VS_Str m_kName;
     unsigned int unk10;
     unsigned int m_uiValue1;
     unsigned int unk18;
     unsigned int m_uiValueAt1C;
     unsigned int m_uiValue4;
-    VS_00e972e0_Str m_kSecondaryString;
+    NiD3DHLSLVertexShader_VS_Str m_kSecondaryString;
     unsigned int unk28;
     unsigned int unk2c;
     const void* m_pConstantData;
     bool m_bOwnsData;
     bool m_bFlag1;
-    void NiShaderConstantMapEntry_SetVariableName(VS_00e972e0_Str& kName);
+    void NiShaderConstantMapEntry_SetVariableName(NiD3DHLSLVertexShader_VS_Str& kName);
 };
-struct VS_00e972e0_Renderer
+struct NiD3DHLSLVertexShader_VS_Renderer
 {
     unsigned int unk0000, unk0004, unk0008, unk000c, unk0010, unk0014, unk0018, unk001c;
     unsigned int unk0020, unk0024, unk0028, unk002c, unk0030, unk0034, unk0038, unk003c;
@@ -341,7 +342,7 @@ struct VS_00e972e0_Renderer
     unsigned int unk10a0, unk10a4, unk10a8, unk10ac, unk10b0, unk10b4, unk10b8, unk10bc;
     unsigned int unk10c0, unk10c4, unk10c8, unk10cc, unk10d0, unk10d4, unk10d8, unk10dc;
     unsigned int unk10e0, unk10e4, unk10e8, unk10ec, unk10f0, unk10f4;
-    DEV_00e89b10* m_pDirect3DDevice;
+    SetVertexShaderConstants_DEV* m_pDirect3DDevice;
     __forceinline long SetVSF(unsigned int uiReg, const float* pv, unsigned int ItemUpdateArray)
     {
         return m_pDirect3DDevice->vtable->m_fn(m_pDirect3DDevice, uiReg, pv, ItemUpdateArray);
@@ -352,27 +353,27 @@ struct VS_00e972e0_Renderer
 };
 __forceinline bool SetF(NiD3DHLSLVertexShader* pkShader, unsigned int uiReg, const void* pv, unsigned int ItemUpdateArray)
 {
-    return ((VS_00e972e0_Renderer*)pkShader->m_pkD3DRenderState)->CallVtableMethod(uiReg, pv, ItemUpdateArray, 0);
+    return ((NiD3DHLSLVertexShader_VS_Renderer*)pkShader->m_pkD3DRenderState)->CallVtableMethod(uiReg, pv, ItemUpdateArray, 0);
 }
 __forceinline bool SetI(NiD3DHLSLVertexShader* pkShader, unsigned int uiReg, const void* pv, unsigned int ItemUpdateArray)
 {
-    return ((VS_00e972e0_Renderer*)pkShader->m_pkD3DRenderState)->SetDeviceState(uiReg, pv, ItemUpdateArray, 0);
+    return ((NiD3DHLSLVertexShader_VS_Renderer*)pkShader->m_pkD3DRenderState)->SetDeviceState(uiReg, pv, ItemUpdateArray, 0);
 }
 __forceinline bool SetB(NiD3DHLSLVertexShader* pkShader, unsigned int uiReg, const void* pv, unsigned int ItemUpdateArray)
 {
-    return ((VS_00e972e0_Renderer*)pkShader->m_pkD3DRenderState)->IsVtblCallSucceeded(uiReg, pv, ItemUpdateArray, 0);
+    return ((NiD3DHLSLVertexShader_VS_Renderer*)pkShader->m_pkD3DRenderState)->IsVtblCallSucceeded(uiReg, pv, ItemUpdateArray, 0);
 }
 __forceinline long SetM(NiD3DHLSLVertexShader* pkShader, unsigned int uiReg, const float* pv, unsigned int ItemUpdateArray)
 {
-    return ((VS_00e972e0_Renderer*)pkShader->m_pkD3DRenderState)->SetVSF(uiReg, pv, ItemUpdateArray);
+    return ((NiD3DHLSLVertexShader_VS_Renderer*)pkShader->m_pkD3DRenderState)->SetVSF(uiReg, pv, ItemUpdateArray);
 }
 
 // @fnv 0x00e972e0
-// src: XBOX_PDB 0x00e972e0
+// src: XBOX_RETAIL_PDB 0x00e972e0
 // pdb: NiD3DHLSLVertexShader::SetShaderConstant | NiD3DHLSLVertexShader.obj | retail, string-set bridge, high
 // pdb params: pkEntry, pvDataSource, __formal
 // pdb locals: bReturn, pkVariable, kVariableName, kDesc, hr, uiCount, kMat
-bool __fastcall NiD3DHLSLVertexShader_SetShaderConstant(NiD3DHLSLVertexShader* pkShader, void*, VS_00e972e0_Entry* pkEntry, const void* pvDataSource, unsigned int uiFlags)
+bool __fastcall NiD3DHLSLVertexShader_SetShaderConstant(NiD3DHLSLVertexShader* pkShader, void*, NiD3DHLSLVertexShader_VS_Entry* pkEntry, const void* pvDataSource, unsigned int uiFlags)
 {
     if (!pkShader->m_pkConstantTable || !pkShader->m_pkD3DDevice)
         return false;
@@ -381,47 +382,47 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstant(NiD3DHLSLVertexShader* p
 
     if (!pkEntry->m_bFlag1)
     {
-        if (pkEntry->m_kSecondaryString.m_kHandle != DAT_0109b220)
+        if (pkEntry->m_kSecondaryString.m_kHandle != ms_pcEmptyString_0109b220_2)
             InterlockedIncrement((long volatile*)(pkEntry->m_kSecondaryString.m_kHandle - 8));
         union
         {
-            VS_00e972e0_Str kVariable;
+            NiD3DHLSLVertexShader_VS_Str kVariable;
             unsigned int ItemUpdateArray;
         } temporary;
         temporary.kVariable.m_kHandle = pkEntry->m_kSecondaryString.m_kHandle;
-        if (temporary.kVariable.m_kHandle == DAT_0109b220)
+        if (temporary.kVariable.m_kHandle == ms_pcEmptyString_0109b220_2)
         {
             temporary.kVariable.AssignInternedString(pkEntry->m_kName);
             pkEntry->NiShaderConstantMapEntry_SetVariableName(temporary.kVariable);
         }
         char* pcVariable = temporary.kVariable.m_kHandle;
-        void* hConstant = ((VS_00e972e0_Table*)pkShader->m_pkConstantTable)->FindConstantByName(0, pcVariable);
+        void* hConstant = ((NiD3DHLSLVertexShader_VS_Table*)pkShader->m_pkConstantTable)->FindConstantByName(0, pcVariable);
         if (hConstant)
         {
             temporary.ItemUpdateArray = 1;
-            VS_00e972e0_Desc kDesc;
-            ((VS_00e972e0_Table*)pkShader->m_pkConstantTable)->GetConstantDescription(hConstant, &kDesc, &temporary.ItemUpdateArray);
+            NiD3DHLSLVertexShader_VS_Desc kDesc;
+            ((NiD3DHLSLVertexShader_VS_Table*)pkShader->m_pkConstantTable)->GetConstantDescription(hConstant, &kDesc, &temporary.ItemUpdateArray);
             pkEntry->m_uiValueAt1C = kDesc.m_uiRegisterIndex;
             pkEntry->m_uiValue4 = kDesc.m_uiRegisterSpan;
             pkEntry->m_bFlag1 = true;
-            if (pcVariable != DAT_0109b220)
+            if (pcVariable != ms_pcEmptyString_0109b220_2)
                 InterlockedDecrement((long volatile*)(pcVariable - 8));
         }
         else
         {
-            Object_DoNothing(str_010f14a0, pkShader->m_pszName, pcVariable);
-            if (pcVariable != DAT_0109b220)
+            Object_DoNothing(str_NiD3DHLSLVertexShader, pkShader->m_pszName, pcVariable);
+            if (pcVariable != ms_pcEmptyString_0109b220_2)
                 InterlockedDecrement((long volatile*)(pcVariable - 8));
             return false;
         }
     }
 
     bool bResult = false;
-    int eType = (int)DAT_011f5fc4[pkEntry->m_uiValue1 & 0xff];
+    int eType = (int)g_auiSCAttributeTypes_011f5fc4[pkEntry->m_uiValue1 & 0xff];
     if (eType == 8 || eType == 9)
     {
-        VS_00e972e0_Matrix kTranspose;
-        D3DXMatrixTranspose_00ee6dd4(&kTranspose, (const VS_00e972e0_Matrix*)pvDataSource);
+        NiD3DHLSLVertexShader_VS_Matrix kTranspose;
+        Transpose_00ee6dd4(&kTranspose, (const NiD3DHLSLVertexShader_VS_Matrix*)pvDataSource);
         if (SetM(pkShader, pkEntry->m_uiValueAt1C, &kTranspose._11, pkEntry->m_uiValue4) >= 0)
             bResult = true;
     }
@@ -453,20 +454,20 @@ struct OrderArg
     const unsigned short* p;
 };
 extern "C" void _ReadWriteBarrier();
-extern const char str_010f14e8[];
+extern const char str_NiD3DHLSLVertexShader_010f14e8[];
 // Resolves the constant by name, then uploads matrix, float, integer, or boolean data to shader registers, optionally using the supplied entry order.
 // @fnv 0x00e974f0
-// src: XBOX_PDB 0x00e974f0
+// src: XBOX_RETAIL_PDB 0x00e974f0
 // pdb: NiD3DHLSLVertexShader::SetShaderConstantArray | NiD3DHLSLVertexShader.obj | retail, string-set bridge, high
 // pdb params: pkEntry, pvDataSource, uiNumEntries, uiRegistersPerEntry, pusReorderArray
 // pdb locals: uiInternal, bReturn, bTranspose, pkVariable, kVariableName, kDesc, hr, uiCount, kMat, uiBaseRegister, i, pkEntryHandle, usNewIndex, pfDataSourceIterator
-bool __fastcall NiD3DHLSLVertexShader_SetShaderConstantArray(NiD3DHLSLVertexShader* pkShader, void*, VS_00e972e0_Entry* pkEntry, const void* pvData, unsigned int uiNumEntries,
+bool __fastcall NiD3DHLSLVertexShader_SetShaderConstantArray(NiD3DHLSLVertexShader* pkShader, void*, NiD3DHLSLVertexShader_VS_Entry* pkEntry, const void* pvData, unsigned int uiNumEntries,
                                unsigned int uiRegistersPerEntry, OrderArg orderArg)
 {
     if (pkShader->m_pkConstantTable == 0 || pkShader->m_pkD3DDevice == 0)
         return false;
 
-    int eType = DAT_011f5fc4[pkEntry->m_uiValue1 & 0xff];
+    int eType = g_auiSCAttributeTypes_011f5fc4[pkEntry->m_uiValue1 & 0xff];
     if (eType != 8 && eType != 9)
         return false;
 
@@ -480,46 +481,46 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstantArray(NiD3DHLSLVertexShad
 
     union
     {
-        VS_00e972e0_Desc desc;
-        VS_00e972e0_Matrix matrix;
+        NiD3DHLSLVertexShader_VS_Desc desc;
+        NiD3DHLSLVertexShader_VS_Matrix matrix;
     } scratch;
     union
     {
-        VS_00e972e0_Str kName;
+        NiD3DHLSLVertexShader_VS_Str kName;
         unsigned int ItemUpdateArray;
         unsigned int index;
     } temporary;
     if (!pkEntry->m_bFlag1)
     {
-        if (pkEntry->m_kSecondaryString.m_kHandle != DAT_0109b220)
+        if (pkEntry->m_kSecondaryString.m_kHandle != ms_pcEmptyString_0109b220_2)
             InterlockedIncrement((long volatile*)(pkEntry->m_kSecondaryString.m_kHandle - 8));
         temporary.kName.m_kHandle = pkEntry->m_kSecondaryString.m_kHandle;
-        VS_00e972e0_Str& kVariableName = temporary.kName;
-        if (kVariableName.m_kHandle == DAT_0109b220)
+        NiD3DHLSLVertexShader_VS_Str& kVariableName = temporary.kName;
+        if (kVariableName.m_kHandle == ms_pcEmptyString_0109b220_2)
         {
             kVariableName.AssignInternedString(pkEntry->m_kName);
             pkEntry->NiShaderConstantMapEntry_SetVariableName(kVariableName);
         }
 
         char* pcVariable = kVariableName.m_kHandle;
-        void* hConstant = ((VS_00e972e0_Table*)pkShader->m_pkConstantTable)->FindConstantByName(0, pcVariable);
+        void* hConstant = ((NiD3DHLSLVertexShader_VS_Table*)pkShader->m_pkConstantTable)->FindConstantByName(0, pcVariable);
         if (hConstant)
         {
-            VS_00e972e0_Desc& kDesc = scratch.desc;
+            NiD3DHLSLVertexShader_VS_Desc& kDesc = scratch.desc;
             temporary.ItemUpdateArray = 1;
-            ((VS_00e972e0_Table*)pkShader->m_pkConstantTable)->GetConstantDescription(hConstant, &kDesc, &temporary.ItemUpdateArray);
+            ((NiD3DHLSLVertexShader_VS_Table*)pkShader->m_pkConstantTable)->GetConstantDescription(hConstant, &kDesc, &temporary.ItemUpdateArray);
             pkEntry->m_uiValueAt1C = kDesc.m_uiRegisterIndex;
             pkEntry->m_uiValue4 = kDesc.m_uiRegisterSpan;
             pkEntry->m_bFlag1 = true;
         }
         else
         {
-            Object_DoNothing(str_010f14e8, pkShader->m_pszName, pcVariable);
-            if (pcVariable != DAT_0109b220)
+            Object_DoNothing(str_NiD3DHLSLVertexShader_010f14e8, pkShader->m_pszName, pcVariable);
+            if (pcVariable != ms_pcEmptyString_0109b220_2)
                 InterlockedDecrement((long volatile*)(pcVariable - 8));
             return false;
         }
-        if (pcVariable != DAT_0109b220)
+        if (pcVariable != ms_pcEmptyString_0109b220_2)
             InterlockedDecrement((long volatile*)(pcVariable - 8));
     }
 
@@ -533,7 +534,7 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstantArray(NiD3DHLSLVertexShad
             unsigned short usIndex = orderArg.p[temporary.index];
             bSuccess = false;
             const float* pVector4;
-            VS_00e972e0_Matrix& kMatrix = scratch.matrix;
+            NiD3DHLSLVertexShader_VS_Matrix& kMatrix = scratch.matrix;
             if (bTransposed)
             {
                 pVector4 = (const float*)((const char*)pvData + usIndex * uiRegistersPerEntry * 16);
@@ -544,8 +545,8 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstantArray(NiD3DHLSLVertexShad
             }
             else
             {
-                D3DXMatrixTranspose_00ee6dd4(&kMatrix,
-                             (const VS_00e972e0_Matrix*)((const char*)pvData + usIndex * uiRegistersPerEntry * 16));
+                Transpose_00ee6dd4(&kMatrix,
+                             (const NiD3DHLSLVertexShader_VS_Matrix*)((const char*)pvData + usIndex * uiRegistersPerEntry * 16));
                 pVector4 = &kMatrix._11;
                 if (SetM(pkShader, uiRegister, pVector4, uiRegistersPerEntry) < 0)
                 {
@@ -570,8 +571,8 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstantArray(NiD3DHLSLVertexShad
         for (temporary.index = 0; temporary.index < uiNumEntries; temporary.index++)
         {
             _ReadWriteBarrier();
-            VS_00e972e0_Matrix& kMatrix = scratch.matrix;
-            D3DXMatrixTranspose_00ee6dd4(&kMatrix, (const VS_00e972e0_Matrix*)pVector4);
+            NiD3DHLSLVertexShader_VS_Matrix& kMatrix = scratch.matrix;
+            Transpose_00ee6dd4(&kMatrix, (const NiD3DHLSLVertexShader_VS_Matrix*)pVector4);
             bSuccess = false;
             if (SetM(pkShader, uiRegister, &kMatrix._11, uiRegistersPerEntry) < 0)
             {

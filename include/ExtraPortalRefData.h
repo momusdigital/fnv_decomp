@@ -15,7 +15,7 @@ public:
     virtual bool Compare(BSExtraData* apCompare);
 
     void ExtraOcclusionPlaneRefData_Clear();
-    bool Compare_00420300(BSExtraData* apCompare);
-    void* __thiscall FUN_00420380(unsigned int flags);
-    void __thiscall FUN_004203b0();
+    bool BSExtraData_Compare(BSExtraData* apCompare);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall ExtraPortalRefData_View();
 };

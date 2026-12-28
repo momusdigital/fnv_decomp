@@ -99,8 +99,8 @@ void __cdecl hkStatisticsCollectorUtil__addObject(void* fieldName, unsigned int 
     }
 }
 
-namespace fnv_00cf6080 {
-struct S_00cf6080_Allocator
+namespace fnv_addArrayData {
+struct hkStatisticsCollectorUtil_Allocator
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -115,21 +115,21 @@ struct S_00cf6080_Allocator
     virtual void vfn_28();
     virtual void* vfn_2C(void* p, int numBytes);
 };
-struct S_00cf6080_Router
+struct hkStatisticsCollectorUtil_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00cf6080_Allocator* unk10;
-    S_00cf6080_Allocator* heap()
+    hkStatisticsCollectorUtil_Allocator* unk10;
+    hkStatisticsCollectorUtil_Allocator* heap()
     {
         return unk10;
     }
 };
-S_00cf6080_Router* hkMemoryRouter_getInstance();
+hkStatisticsCollectorUtil_Router* hkMemoryRouter_getInstance();
 
-struct S_00cf6080_Listener
+struct hkStatisticsCollectorUtil_Listener
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -140,15 +140,15 @@ struct S_00cf6080_Listener
 };
 
 // @fnv 0x00cf6080
-// src: HAVOK_LIB 0x00cf6080
+// src: XBOX_RETAIL_PDB 0x00cf6080
 // pdb: hkStatisticsCollectorUtil::_addArrayData | hkStatisticsCollectorUtil.obj | retail, upstream name already matches, high
 // pdb params: fieldName, data, size, capacity, objSize, collector
-void hkStatisticsCollectorUtil__addArrayData(int fieldName, void* data, int size, int capacity, int objSize, S_00cf6080_Listener* collector)
+void hkStatisticsCollectorUtil__addArrayData(int fieldName, void* data, int size, int capacity, int objSize, hkStatisticsCollectorUtil_Listener* collector)
 {
     void* result = hkMemoryRouter_getInstance()->heap()->vfn_2C(data, capacity * objSize);
     collector->vfn_14(3, fieldName, data, size * objSize, result);
 }
-}  // namespace fnv_00cf6080
+}  // namespace fnv_addArrayData
 
 struct TypeInfo
 {
@@ -162,7 +162,7 @@ struct TypeInfo
 
 TypeInfo* __cdecl hkClassMember_getClassMemberTypeProperties(int aiType);
 
-// Reads the type from apThing, looks up its TypeInfo, and returns m_sValue if positive, else the result of FUN_00d470d0 for kind 0x19, otherwise -1.
+// Reads the type from apThing, looks up its TypeInfo, and returns m_sValue if positive, else the result of GetObjectSize for kind 0x19, otherwise -1.
 // @fnv 0x00cf61c0
 // src: XBOX_RETAIL_PDB 0x00cf61c0
 // pdb: hkStatisticsCollectorUtil::_getArrayElementSize | hkStatisticsCollectorUtil.obj | retail, call graph, high
@@ -186,9 +186,9 @@ __declspec(noinline) int __cdecl hkStatisticsCollectorUtil__getArrayElementSize(
 
 __declspec(nothrow) hkBool __cdecl hkStatisticsCollectorUtil_isMemberSimple(const hkClassMember* s);
 
-// Calls FUN_00d46f70 for a count, then GetFlagByState on each shape from FUN_00d46f80, returning false on the first failure and true otherwise.
+// Calls GetNumDeclaredMembers_00d46f70 for a count, then GetFlagByState on each shape from GetDeclaredMember_00d46f80, returning false on the first failure and true otherwise.
 // @fnv 0x00cf6330
-// src: HAVOK_LIB 0x00cf6330
+// src: XBOX_RETAIL_PDB 0x00cf6330
 // pdb: hkStatisticsCollectorUtil::_isClassSimple | hkStatisticsCollectorUtil.obj | retail, upstream name already matches, high
 // pdb params: cls
 hkBool __cdecl hkStatisticsCollectorUtil__isClassSimple(const hkClass* cls)
@@ -202,7 +202,7 @@ hkBool __cdecl hkStatisticsCollectorUtil__isClassSimple(const hkClass* cls)
     return true;
 }
 
-// FUN_00cf60d0 - 69 bytes at 0x00cf60d0
+// addObjectContents - 69 bytes at 0x00cf60d0
 //
 // The function forwards to one of two virtual slots of its last argument,
 // choosing between them on the flag byte that the walker writes through the
@@ -220,7 +220,7 @@ struct FNV_C60d0_Sink
 };
 
 // @fnv 0x00cf60d0
-// src: HAVOK_LIB 0x00cf60d0
+// src: XBOX_RETAIL_PDB 0x00cf60d0
 // pdb: hkStatisticsCollectorUtil::_addObjectContents | hkStatisticsCollectorUtil.obj | retail, upstream name already matches, high
 // pdb params: fieldName, obj, cls, collector
 extern "C" void __cdecl hkStatisticsCollectorUtil__addObjectContents(void* fieldName, void* obj, const hkClass* cls, FNV_C60d0_Sink* collector)
@@ -252,9 +252,9 @@ struct SpawnedObject
     int CalleeA(int aiArg);
 };
 
-void __cdecl CalleeB_00cf60d0(int fieldName, int obj, int cls, int collector);
+void __cdecl addObjectContents(int fieldName, int obj, int cls, int collector);
 
-// Calls CalleeA on the object at aiSecond with aiFirst; if it returns nonzero, passes 0, aiFirst, the result and aiSecond to CalleeB_00cf60d0.
+// Calls CalleeA on the object at aiSecond with aiFirst; if it returns nonzero, passes 0, aiFirst, the result and aiSecond to addObjectContents.
 // @fnv 0x00cf6140
 void __cdecl CallObjectMethodAndDispatch(int aiFirst, int aiSecond)
 {
@@ -262,14 +262,14 @@ void __cdecl CallObjectMethodAndDispatch(int aiFirst, int aiSecond)
     int result = pObj->CalleeA(aiFirst);
     if (result != 0)
     {
-        CalleeB_00cf60d0(0, aiFirst, result, aiSecond);
+        addObjectContents(0, aiFirst, result, aiSecond);
     }
 }
 
-extern hkClass DAT_01268748;
+extern hkClass g_kDefaultStatisticsObject;
 
 // @fnv 0x00cf6170
-// src: HAVOK_LIB 0x00cf6170
+// src: XBOX_RETAIL_PDB 0x00cf6170
 // pdb: hkStatisticsCollectorUtil::hasContents | hkStatisticsCollectorUtil.obj | retail, upstream name already matches, high
 // pdb params: clsIn
 unsigned char* hkStatisticsCollectorUtil_hasContents(unsigned char* result, const hkClass* object)
@@ -278,7 +278,7 @@ unsigned char* hkStatisticsCollectorUtil_hasContents(unsigned char* result, cons
     {
         do
         {
-            if (object == &DAT_01268748)
+            if (object == &g_kDefaultStatisticsObject)
                 break;
 
             if (object->GetNumDeclaredMembers() > 0)
@@ -298,7 +298,7 @@ unsigned char* hkStatisticsCollectorUtil_hasContents(unsigned char* result, cons
 unsigned char* hkStatisticsCollectorUtil__isClassSimple(const hkClass** cls, const hkClass* node);
 
 // @fnv 0x00cf6380
-// src: HAVOK_LIB 0x00cf6380
+// src: XBOX_RETAIL_PDB 0x00cf6380
 // pdb: hkStatisticsCollectorUtil::isClassSimple | hkStatisticsCollectorUtil.obj | retail, upstream name already matches, high
 // pdb params: cls
 unsigned char* hkStatisticsCollectorUtil_isClassSimple(unsigned char* pResult, const hkClass* pStartNode)
@@ -366,7 +366,7 @@ void __cdecl hkStatisticsCollectorUtil_addClassContents(void* obj, const hkClass
 
 // If a1 is non-null, walks the linked list starting at a2, calling WriteReflectedMembers(a1, p, a3) for each node.
 // @fnv 0x00cf6920
-// src: HAVOK_LIB 0x00cf6920
+// src: XBOX_RETAIL_PDB 0x00cf6920
 // pdb: hkStatisticsCollectorUtil::addClassContentsAll | hkStatisticsCollectorUtil.obj | retail, call graph, high
 // pdb params: obj, cls, collector
 void __cdecl hkStatisticsCollectorUtil_addClassContentsAll(void* obj, const hkClass* cls, void* collector)
@@ -395,7 +395,7 @@ void __cdecl hkStatisticsCollectorUtil_addClassContentsAll(void* obj, const hkCl
 // The helper at 0x00d86910 is a __thiscall member that returns the dword at
 // this+4; it must be a real call (not inlined) so that `this` stays in ECX.
 
-extern "C" void __cdecl FUN_cf62b0_next(unsigned char* out, const hkClass* node);
+extern "C" void __cdecl isMemberSimple_next(unsigned char* out, const hkClass* node);
 
 // @fnv 0x00cf62b0
 // src: XBOX_RETAIL_PDB 0x00cf62b0
@@ -452,7 +452,7 @@ unsigned char* hkStatisticsCollectorUtil_isMemberSimple(unsigned char* pucOut, c
         return pucOut;
 
     case 24:
-        FUN_cf62b0_next(pucOut, pObj->GetClass());
+        isMemberSimple_next(pucOut, pObj->GetClass());
         return pucOut;
 
     default:
@@ -654,7 +654,7 @@ int __cdecl hkString_strCmp(const char* a, const char* b);
 
 // Finds the declared member named "name" in pClassInfo and returns its string value, or "unnamed" when the pointer is null.
 // @fnv 0x00cf6210
-// src: HAVOK_LIB 0x00cf6210
+// src: XBOX_RETAIL_PDB 0x00cf6210
 // pdb: _findObjectName | hkStatisticsCollectorUtil.obj | retail, upstream name already matches, high
 // pdb params: object, klass
 // pdb locals: accessor
@@ -688,13 +688,13 @@ static __declspec(noinline) const char* _findObjectName(const void* object, cons
 const void* volatile g_obj;
 const hkClass* volatile g_klass;
 const char* volatile g_out;
-void caller_cf6210()
+void findObjectName()
 {
     g_out = _findObjectName(g_obj, *g_klass);
 }
 
-extern const char DAT_01094398[];
-extern const char DAT_010cc458[];
+extern const char str_Name[];
+extern const char str_Unnamed[];
 int __cdecl hkString_strCmp(const char*, const char*);
 struct TaggedString64
 {
@@ -709,7 +709,7 @@ static __declspec(noinline) const char* _findObjectName(const hkClass* pClassInf
     for (int i = 0; i < count; ++i)
     {
         const hkClassMember* m = &pClassInfo->GetDeclaredMember(i);
-        if (hkString_strCmp(m->m_name, DAT_01094398) == 0)
+        if (hkString_strCmp(m->m_name, str_Name) == 0)
         {
             Access64 access(klass, m);
             switch (m->m_type)
@@ -717,11 +717,11 @@ static __declspec(noinline) const char* _findObjectName(const hkClass* pClassInf
             case 0x21: {
                 TaggedString64* slot = (TaggedString64*)access.hkClassMemberAccessor_asStringPtr(0);
                 const char* name = (const char*)(slot->bits & ~1u);
-                return name ? name : DAT_010cc458;
+                return name ? name : str_Unnamed;
             }
             case 0x1d: {
                 const char* name = *access.hkClassMemberAccessor_asCstring(0);
-                return name ? name : DAT_010cc458;
+                return name ? name : str_Unnamed;
             }
             }
         }
@@ -731,7 +731,7 @@ static __declspec(noinline) const char* _findObjectName(const hkClass* pClassInf
 
 // Processes each element according to member subtype, calling the corresponding writer or helper for recognized subtypes.
 // @fnv 0x00cf6460
-// src: HAVOK_LIB 0x00cf6460
+// src: XBOX_RETAIL_PDB 0x00cf6460
 // pdb: hkStatisticsCollectorUtil::_addArrayContents | hkStatisticsCollectorUtil.obj | retail, upstream name already matches, high
 // pdb params: mem, data, size, collector
 void __cdecl hkStatisticsCollectorUtil__addArrayContents(const hkClassMember* mem, void* data, int size, Writer64* collector)

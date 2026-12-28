@@ -16,23 +16,23 @@
 #include "../../include/hkSimdReal.h"
 #include "../../include/hkVector4.h"
 // Call targets for methods not yet declared by the shared headers.
-extern void FNV2062_ExtraDataList_FUN_00422020();
-extern void FNV2062_ExtraDataList_FUN_00422050();
+extern void GetMultiBound_00422020();
+extern void SetMultiBound_00422050();
 extern void ExtraDataList_GetTalkingActorExtra();
-extern void FNV2062_ExtraDataList_FUN_00412970();
+extern void WriteToSave();
 extern void MobileObject_ChangeProcessLevel();
-extern void FNV2062_Reference_FUN_0056a8d0();
-extern void FNV2062_Reference_FUN_00891170();
-extern void FNV2062_Form_FUN_00485270();
-extern void FNV2062_ExtraDataList_FUN_004127e0();
+extern void TESObjectREFR_RemoveDecals_0056a8d0();
+extern void GetFilename_00891170();
+extern void CompareAllComponents();
+extern void CompareList();
 extern void FNV2062_removeExtraItem();
 extern void FNV2062_createForReferenceBool();
 extern void FNV2062_HasFormChangeFlags();
 extern void FNV2062_GetChangeFlags();
 extern void FNV2062_matrixMul();
-extern void FNV2062_00586170();
+extern void GetWorldTerrainManager_00586170();
 extern void FNV2062_matrixInit();
-extern void FNV2062_004121b0();
+extern void BGSSaveLoadGame_GetReconstructingForms_004121b0();
 extern void FNV2062_NodeSetFlag();
 extern void FNV2062_NodeGetRotation();
 enum DIALOGUE_EMOTION;
@@ -183,36 +183,36 @@ enum FNV2062_WeaponSoundLevel;
 #include "../../include/hkBool.h"
 class GameSettingCollection;
 using ::SettingT;
-extern SettingT<GameSettingCollection> DAT_011f6da8;
-extern SettingT<GameSettingCollection> DAT_011f6db4;
+extern SettingT<GameSettingCollection> fDialogMinDistance;
+extern SettingT<GameSettingCollection> fDialogMaxDistance;
 
-class GlobalObject_00559cc0
+class NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BGSFormChanges_GlobalObject
 {
   public:
     bool RemoveAt(unsigned int);
 };
-extern GlobalObject_00559cc0 g_011ca304;
+extern NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BGSFormChanges_GlobalObject g_kPendingMultiBoundRefMap;
 
-class GlobalObject_00593240
+class ConstructDecalData_GlobalObject
 {
   public:
     char storage[4];
 };
-extern GlobalObject_00593240 g_011ca8b4;
+extern ConstructDecalData_GlobalObject g_kDefaultDecalData;
 
-class GlobalObject_00878030
+class MemoryLevelManager_GlobalObject
 {
   public:
     char storage[4];
 };
-extern GlobalObject_00878030 g_011deffc;
+extern MemoryLevelManager_GlobalObject g_kMemoryLevelManager;
 
 class GarbageCollectorUpdateState;
 
 class BGSEncounterZone;
-extern BGSEncounterZone* DAT_011c9520;
-extern unsigned char DAT_011c7a58;
-extern unsigned char DAT_011dd435;
+extern BGSEncounterZone* ms_pDefaultEncounterZone_011c9520;
+extern unsigned char waterOverride;
+extern unsigned char g_bRadioCellInitialized;
 
 
 class DurationData
@@ -226,7 +226,7 @@ class DurationData
 class BaseForm_tesobjectrefr
 {
 public:
-    int FUN_00401170();
+    int GetFormType_00401170();
     unsigned int FormType();
     unsigned int GetFormType();
 };
@@ -247,7 +247,7 @@ struct RecipeCraftingInfo
 // src: COMMUNITY 0x00446ef0
 GarbageCollectorUpdateState* MemoryLevelManager_GetSingleton()
 {
-    return (GarbageCollectorUpdateState*)&g_011deffc;
+    return (GarbageCollectorUpdateState*)&g_kMemoryLevelManager;
 }
 
 // This global default-zone getter has no reference object; keep its static ABI.
@@ -255,47 +255,48 @@ GarbageCollectorUpdateState* MemoryLevelManager_GetSingleton()
 // src: XBOX_PDB 0x00546a90
 BGSEncounterZone* BGSEncounterZone_GetNoZone()
 {
-    return DAT_011c9520;
+    return ms_pDefaultEncounterZone_011c9520;
 }
 
 // @fnv 0x0056a8c0
 // src: COMMUNITY 0x0056a8c0
 void* DecalData_GetDefaultDecalData()
 {
-    return &g_011ca8b4;
+    return &g_kDefaultDecalData;
 }
 
 // @fnv 0x005743f0
 // src: COMMUNITY 0x005743f0
 void FalloutRadio_NewCellEntered()
 {
-    DAT_011dd435 = 0;
+    g_bRadioCellInitialized = 0;
 }
 
 // @fnv 0x00575c90
 // src: COMMUNITY 0x00575c90
 void TESWaterSystem_SetPlayerForceUnderwater(unsigned char value)
 {
-    DAT_011c7a58 = value;
+    waterOverride = value;
 }
 
 // @fnv 0x005790b0
-// src: COMMUNITY 0x005790b0
+// src: XBOX_DEBUG_PDB 0x005790b0
 // pdb: BSAudio::GetMinDialogDist | TESObjectREFR.obj | debug, upstream name already matches, high
 float BSAudio_GetMinDialogDist()
 {
-    return DAT_011f6da8.Float()[0];
+    return fDialogMinDistance.Float()[0];
 }
 
 // @fnv 0x005790d0
-// src: COMMUNITY 0x005790d0
+// src: XBOX_DEBUG_PDB 0x005790d0
 // pdb: BSAudio::GetMaxDialogDist | TESObjectREFR.obj | debug, upstream name already matches, high
 float BSAudio_GetMaxDialogDist()
 {
-    return DAT_011f6db4.Float()[0];
+    return fDialogMaxDistance.Float()[0];
 }
 
 // @fnv 0x00598040
+// src: XBOX_DEBUG_PDB 0x00598040
 // pdb: TESObjectREFR::GetScale | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: fscale, pbobj
 float TESObjectREFR::GetScale()
@@ -311,12 +312,12 @@ int DurationData::PackageLocation_GetLocType()
 }
 
 // @fnv 0x0057acc0
-// src: COMMUNITY 0x0057acc0
+// src: XBOX_DEBUG_PDB 0x0057acc0
 // pdb: CheckWithinMultiBoundTask::CancelAttachment | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apMoribundRef
 void CheckWithinMultiBoundTask_CancelAttachment(unsigned int apMoribundRef)
 {
-    g_011ca304.RemoveAt(apMoribundRef);
+    g_kPendingMultiBoundRefMap.RemoveAt(apMoribundRef);
 }
 
 using ::Actor;
@@ -425,7 +426,7 @@ using ::BaseExtraList;
 
 // Looks up extra data of type 0x2e and returns the int stored at offset 0xc, or 0 if absent.
 // @fnv 0x004216f0
-// src: XBOX_PDB 0x004216f0
+// src: XBOX_RETAIL_PDB 0x004216f0
 // pdb: ExtraDataList::GetLevCreaOriginalBase | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
 int __fastcall ExtraDataList_GetLevCreaOriginalBase(BaseExtraList* _this)
@@ -436,23 +437,23 @@ int __fastcall ExtraDataList_GetLevCreaOriginalBase(BaseExtraList* _this)
     return 0;
 }
 
-struct FUN_00439f90_shell : public TESObjectREFR
+struct IsMultiBoundRef_Class : public TESObjectREFR
 {
     bool TESObjectREFR_IsMultiBoundRef();
 };
 
 class TESObjectSTAT;
-extern TESObjectSTAT* DAT_011ca230;
-extern TESObjectSTAT* DAT_011ca238;
+extern TESObjectSTAT* g_pMultiBoundMarkerStatic;
+extern TESObjectSTAT* markerB_011ca238;
 TESObjectSTAT* __fastcall _FNV_GetObjectReference(TESObjectREFR*);
 
-// Returns true if _FNV_GetObjectReference(this) equals DAT_011ca230 or DAT_011ca238.
+// Returns true if _FNV_GetObjectReference(this) equals g_pMultiBoundMarkerStatic or markerB_011ca238.
 // @fnv 0x00439f90
-// src: COMMUNITY 0x00439f90
+// src: XBOX_DEBUG_PDB 0x00439f90
 // pdb: TESObjectREFR::IsMultiBoundRef | MultiBoundMarkerData.obj | debug, call graph, medium
-bool FUN_00439f90_shell::TESObjectREFR_IsMultiBoundRef()
+bool IsMultiBoundRef_Class::TESObjectREFR_IsMultiBoundRef()
 {
-    return _FNV_GetObjectReference(this) == DAT_011ca230 || _FNV_GetObjectReference(this) == DAT_011ca238;
+    return _FNV_GetObjectReference(this) == g_pMultiBoundMarkerStatic || _FNV_GetObjectReference(this) == markerB_011ca238;
 }
 
 class ActiveEffect;
@@ -491,7 +492,7 @@ class TrespassPackage;
 class WeaponObject;
 class bhkRagdollController;
 class hkpRigidBody;
-namespace fnv_0043fcd0 {
+namespace fnv_Get3D {
 using ::Actor;
 using ::ActorMover;
 
@@ -532,7 +533,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_0043fcd0_shell : public TESObjectREFR
+struct Get3D_Class : public TESObjectREFR
 {
     NiAVObject* TESObjectREFR_Get3D();
 };
@@ -542,27 +543,27 @@ template <typename T> struct LocalBSStringT
     operator const char*() const;
 };
 
-struct TLS_Pad_0043fcd0
+struct TESObjectREFR_TLS_Pad
 {
     char pad[0x260];
     NiAVObject* val260;
-    FUN_0043fcd0_shell* val264;
+    Get3D_Class* val264;
 };
 
-__declspec(thread) TLS_Pad_0043fcd0 g_tls_0043fcd0;
+__declspec(thread) TESObjectREFR_TLS_Pad Get3D_0043fcd0;
 
 // @fnv 0x0043fcd0
-// src: XBOX_PDB 0x0043fcd0
+// src: XBOX_DEBUG_PDB 0x0043fcd0
 // pdb: TESObjectREFR::Get3D | ModelLoader.obj | debug, upstream name already matches, high
-NiAVObject* FUN_0043fcd0_shell::TESObjectREFR_Get3D()
+NiAVObject* Get3D_Class::TESObjectREFR_Get3D()
 {
-    return (this == g_tls_0043fcd0.val264)
-               ? g_tls_0043fcd0.val260
+    return (this == Get3D_0043fcd0.val264)
+               ? Get3D_0043fcd0.val260
                : (NiAVObject*)(*(char**)((char*)this + 0x64)
                                    ? (const char*)(*(LocalBSStringT<char>*)(*(char**)((char*)this + 0x64) + 0x14))
                                    : 0);
 }
-}  // namespace fnv_0043fcd0
+}  // namespace fnv_Get3D
 
 struct AnimIdle;
 struct Animation;
@@ -709,12 +710,12 @@ struct ModelLoader
 typedef char _sizecheck_ModelLoader[sizeof(ModelLoader) == 48 ? 1 : -1];
 #endif
 #line 708
-struct FUN_004409e0_shell : public ModelLoader
+struct RemoveReferenceFromMap_Class : public ModelLoader
 {
     void ModelLoader_RemoveReferenceFromMap(TESObjectREFR*);
 };
 
-struct _Vtbl004409e0
+struct ModelLoader_Vtbl
 {
     virtual void v0();
     virtual void v4();
@@ -725,12 +726,12 @@ struct _Vtbl004409e0
 };
 
 // @fnv 0x004409e0
-// src: XBOX_PDB 0x004409e0
+// src: XBOX_DEBUG_PDB 0x004409e0
 // pdb: ModelLoader::RemoveReferenceFromMap | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: apRef
-void FUN_004409e0_shell::ModelLoader_RemoveReferenceFromMap(TESObjectREFR* apRef)
+void RemoveReferenceFromMap_Class::ModelLoader_RemoveReferenceFromMap(TESObjectREFR* apRef)
 {
-    reinterpret_cast<_Vtbl004409e0*>(pQueuedReferencesMap)->v14(apRef);
+    reinterpret_cast<ModelLoader_Vtbl*>(pQueuedReferencesMap)->v14(apRef);
 }
 
 using ::BGSLoadGameBuffer;
@@ -771,23 +772,23 @@ struct PlayerTargetLocation
 typedef char _sizecheck_PLAYER_TARGET_LOC[sizeof(PlayerTargetLocation) == 52 ? 1 : -1];
 #endif
 #line 762
-struct FUN_00456540_shell : public PlayerTargetLocation
+struct PLAYER_TARGET_LOC : public PlayerTargetLocation
 {
     void PLAYER_TARGET_LOC_PLAYER_TARGET_LOC();
 };
 
 
-void __fastcall _ref_006815c0(void* pThis);
+void __fastcall GetItem_ref_006815c0(void* pThis);
 extern NiPoint3 _NiPoint3_ZERO;
 
 // Clears the location and angle vectors, world, cell, flag, and reference pointers, then returns pThis.
 // @fnv 0x00456540
-// src: XBOX_PDB 0x00456540
+// src: XBOX_DEBUG_PDB 0x00456540
 // pdb: PLAYER_TARGET_LOC::PLAYER_TARGET_LOC | TES.obj | debug, upstream name already matches, high
 PlayerTargetLocation* __fastcall PLAYER_TARGET_LOC_PLAYER_TARGET_LOC(PlayerTargetLocation* pThis)
 {
-    (_ref_006815c0)(&pThis->Location);
-    _ref_006815c0(pThis->Angle);
+    (GetItem_ref_006815c0)(&pThis->Location);
+    GetItem_ref_006815c0(pThis->Angle);
     pThis->pWorld = 0;
     pThis->m_pCell = 0;
     *reinterpret_cast<NiPoint3*>(pThis->Location) = reinterpret_cast<const NiPoint3&>(_NiPoint3_ZERO);
@@ -801,7 +802,7 @@ PlayerTargetLocation* __fastcall PLAYER_TARGET_LOC_PLAYER_TARGET_LOC(PlayerTarge
 }
 
 struct NiStream;
-namespace fnv_004a3e00 {
+namespace fnv_NI2HK {
 struct FourComponentNumericValue;
 struct blob1
 {
@@ -818,23 +819,23 @@ struct blob16
 using ::NiPoint3;
 typedef char _sizecheck_NiPoint3[sizeof(NiPoint3) == 12 ? 1 : -1];
 
-float __cdecl NI2HK_004a3e90(float);
+float __cdecl xClampHeight_004a3e90(float);
 
 
-// Stores the results of FUN_004a3e90 applied to arNiP.x, .y and .z into arhkV slots 0-2, sets slot 3 to 0.0f, and returns arhkV.
+// Stores the results of xClampHeight applied to arNiP.x, .y and .z into arhkV slots 0-2, sets slot 3 to 0.0f, and returns arhkV.
 // @fnv 0x004a3e00
-// src: XBOX_PDB 0x004a3e00
+// src: XBOX_RETAIL_PDB 0x004a3e00
 // pdb: NI2HK | bhkRagdollController.obj | retail, upstream name already matches, high
 // pdb params: arhkQ, arNiQ
 bhkCharacterController& __cdecl NI2HK(bhkCharacterController& arhkTran, const NiPoint3& arNiTran)
 {
-    arhkTran.GetVectorElement(0) = NI2HK_004a3e90(arNiTran.x);
-    arhkTran.GetVectorElement(1) = NI2HK_004a3e90(arNiTran.y);
-    arhkTran.GetVectorElement(2) = NI2HK_004a3e90(arNiTran.z);
+    arhkTran.GetVectorElement(0) = xClampHeight_004a3e90(arNiTran.x);
+    arhkTran.GetVectorElement(1) = xClampHeight_004a3e90(arNiTran.y);
+    arhkTran.GetVectorElement(2) = xClampHeight_004a3e90(arNiTran.z);
     arhkTran.GetVectorElement(3) = 0.0f;
     return arhkTran;
 }
-}  // namespace fnv_004a3e00
+}  // namespace fnv_NI2HK
 
 using ::Actor;
 struct BGSListForm;
@@ -859,8 +860,9 @@ typedef char _sizecheck_InventoryChanges[sizeof(InventoryChanges) == 20 ? 1 : -1
 
 TESContainer* __fastcall TESObjectREFR_HasContainer(TESObjectREFR*);
 
-// Returns the container of pRef via FUN_0055d310, or null when pRef is null.
+// Returns the container of pRef via HasContainer, or null when pRef is null.
 // @fnv 0x004bffb0
+// src: XBOX_DEBUG_PDB 0x004bffb0
 // pdb: InventoryChanges::GetOriginalContainer | InventoryChanges.obj | debug, upstream name already matches, high
 TESContainer* InventoryChanges::GetOriginalContainer()
 {
@@ -870,7 +872,7 @@ TESContainer* InventoryChanges::GetOriginalContainer()
 using ::RecursiveSpinLock;
 
 // @fnv 0x00541ae0
-// src: XBOX_PDB 0x00541ae0
+// src: XBOX_DEBUG_PDB 0x00541ae0
 // pdb: TESObjectCELL::CellRefLockLeave | TESObjectCELL.obj | debug, upstream name already matches, high
 void __fastcall TESObjectCELL_CellRefLockLeave(char* this_ptr)
 {
@@ -889,21 +891,21 @@ struct ReferenceIntersectionData
 typedef char _sizecheck_REF_DECAL_DATA[sizeof(ReferenceIntersectionData) == 28 ? 1 : -1];
 #endif
 #line 872
-struct FUN_0055a400_shell : public ReferenceIntersectionData
+struct REF_DECAL_DATA : public ReferenceIntersectionData
 {
-    void Object_ProcessAndReturnValue_0055a400();
+    void REF_DECAL_DATA_Construct();
 };
 
-void __fastcall _ref_006815c0(void* pThis);
+void __fastcall GetItem_ref_006815c0(void* pThis);
 
-// Calls _ref_006815c0 on the Intersect and Normal arrays and returns pThis.
+// Calls GetItem_ref_006815c0 on the Intersect and Normal arrays and returns pThis.
 // @fnv 0x0055a400
-// src: GUESS 0x0055a400 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0055a400
 // pdb: REF_DECAL_DATA::REF_DECAL_DATA | ExtraDataList.obj | debug, call graph, medium
-ReferenceIntersectionData* __fastcall Object_ProcessAndReturnValue_0055a400(ReferenceIntersectionData* pThis)
+ReferenceIntersectionData* __fastcall REF_DECAL_DATA_Construct(ReferenceIntersectionData* pThis)
 {
-    _ref_006815c0(pThis->Intersect);
-    _ref_006815c0(pThis->Normal);
+    GetItem_ref_006815c0(pThis->Intersect);
+    GetItem_ref_006815c0(pThis->Normal);
     return pThis;
 }
 
@@ -965,7 +967,7 @@ class TrespassPackage;
 class WeaponObject;
 class bhkRagdollController;
 class hkpRigidBody;
-namespace fnv_0055d420 {
+namespace fnv_SetAltered {
 using ::Actor;
 using ::ActorMover;
 
@@ -1044,13 +1046,13 @@ using ::TESFullName;
 typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
 #endif
 #line 1015
-struct FUN_0055d420_shell : public TESObjectREFR
+struct SetAltered_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetAltered(bool);
 };
 
 using ::TESForm;
-struct FUN_0055d420_Tgt
+struct TESObjectREFR_Tgt
 {
     virtual void v00();
     virtual void v01();
@@ -1104,29 +1106,29 @@ struct FUN_0055d420_Tgt
     virtual void v49();
     virtual void SetFlag(bool);
 };
-struct FUN_0055d420_Holder
+struct TESObjectREFR_Holder
 {
-    virtual FUN_0055d420_Tgt* Get();
+    virtual TESObjectREFR_Tgt* Get();
 };
 // If the form is not temporary and altered is set, gets the target from the holder at offset 0x18 and sets its flag, then calls SetAltered on the form.
 // @fnv 0x0055d420
-// src: XBOX_PDB 0x0055d420
+// src: XBOX_RETAIL_PDB 0x0055d420
 // pdb: TESObjectREFR::SetAltered | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: altered
 // pdb locals: pCell
-void FUN_0055d420_shell::TESObjectREFR_SetAltered(bool altered)
+void SetAltered_Class::TESObjectREFR_SetAltered(bool altered)
 {
     if (!((TESForm*)this)->IsTemporary() && altered)
     {
-        FUN_0055d420_Tgt* p = ((FUN_0055d420_Holder*)((char*)this + 0x18))->Get();
+        TESObjectREFR_Tgt* p = ((TESObjectREFR_Holder*)((char*)this + 0x18))->Get();
         if (p)
             p->SetFlag(true);
     }
     ((TESForm*)this)->TESForm::SetAltered(altered);
 }
-}  // namespace fnv_0055d420
+}  // namespace fnv_SetAltered
 
-struct FUN_0055d520_shell : public TESObjectREFR
+struct GetFullName_Class : public TESObjectREFR
 {
     char* TESObjectREFR_GetFullName();
 };
@@ -1136,9 +1138,9 @@ using ::TESFullName;
 using ::TESFile;
 
 // @fnv 0x0055d520
-// src: XBOX_PDB 0x0055d520
+// src: XBOX_DEBUG_PDB 0x0055d520
 // pdb: TESObjectREFR::GetFullName | TESObjectREFR.obj | debug, upstream name already matches, high
-char* FUN_0055d520_shell::TESObjectREFR_GetFullName()
+char* GetFullName_Class::TESObjectREFR_GetFullName()
 {
     return (char*)TESFullName::GetFullName(*(TESForm**)((TESFile*)this)->GetName());
 }
@@ -1165,7 +1167,7 @@ typedef char _sizecheck_TESActorBaseData[sizeof(TESActorBaseData) == 52 ? 1 : -1
 
 // Returns true when flag bit 0x200 is not set on the actor base data.
 // @fnv 0x0055e200
-// src: XBOX_PDB 0x0055e200
+// src: XBOX_DEBUG_PDB 0x0055e200
 // pdb: TESActorBaseData::GetRunsInLow | TESObjectREFR.obj | debug, upstream name already matches, high
 bool __fastcall TESActorBaseData_GetRunsInLow(TESActorBaseData* pThis)
 {
@@ -1195,7 +1197,7 @@ class hkpMotion;
 class hkpRigidBody;
 class hkpSimulationIsland;
 class hkpWorld;
-namespace fnv_00560d80 {
+namespace fnv_GetLinearVelocity {
 struct PhysicsSimulationContext;
 struct hkTransform;
 using ::hkVector4;
@@ -1218,15 +1220,15 @@ hkpRigidBody* __fastcall Bipedanim_GetReferenceFlagsOrZero(void*);
 const hkVector4& __fastcall hkpRigidBody_getLinearVelocity(hkpRigidBody*);
 
 // @fnv 0x00560d80
-// src: XBOX_PDB 0x00560d80
+// src: XBOX_DEBUG_PDB 0x00560d80
 // pdb: bhkRigidBody::GetLinearVelocity | TESObjectREFR.obj | debug, call graph (shared callers), high
 // pdb locals: pb
-const hkVector4& __fastcall bhkRigidBody_GetLinearVelocity_00560d80(void* arPos)
+const hkVector4& __fastcall GetLinearVelocity(void* arPos)
 {
     hkpRigidBody* pb = Bipedanim_GetReferenceFlagsOrZero(arPos);
     return pb ? hkpRigidBody_getLinearVelocity(pb) : hkVector4_getZero();
 }
-}  // namespace fnv_00560d80
+}  // namespace fnv_GetLinearVelocity
 
 template <class T> class BSSimpleList;
 class BGSRagdoll;
@@ -1236,7 +1238,7 @@ class BGSRagdoll;
 int __fastcall hkpMotion_getTransform(void* pThis);
 
 // @fnv 0x00560dc0
-// src: XBOX_PDB 0x00560dc0
+// src: XBOX_DEBUG_PDB 0x00560dc0
 // pdb: hkpRigidBody::getLinearVelocity | TESObjectREFR.obj | debug, upstream name already matches, high
 int __fastcall hkpRigidBody_getLinearVelocity(TESDataHandler* apDataHandler)
 {
@@ -1250,7 +1252,7 @@ class Modifier
     float GetValue(void);
 };
 using ::BSFaceGenKeyframe;
-class Twin_0084d030
+class BSPerformanceTimer_Twin
 {
   public:
     float GetStoredFloatValue(void);
@@ -1263,19 +1265,19 @@ class RegionPoint
 
 // Copies four float values from src into dst's indexed slots 0-3 and returns dst.
 // @fnv 0x00561500
-// src: XBOX_PDB 0x00561500
+// src: XBOX_DEBUG_PDB 0x00561500
 // pdb: NI2HK | TESObjectREFR.obj | debug, call graph, high
 // pdb params: arhkQ, arNiQ
 bhkCharacterController* __cdecl NI2HK_00561500(bhkCharacterController* arhkQ, void* arNiQ)
 {
     arhkQ->GetVectorElement(0) = ((Modifier*)arNiQ)->GetValue();
     arhkQ->GetVectorElement(1) = ((BSFaceGenKeyframe*)arNiQ)->GetTime();
-    arhkQ->GetVectorElement(2) = ((Twin_0084d030*)arNiQ)->GetStoredFloatValue();
+    arhkQ->GetVectorElement(2) = ((BSPerformanceTimer_Twin*)arNiQ)->GetStoredFloatValue();
     arhkQ->GetVectorElement(3) = ((RegionPoint*)arNiQ)->GetX();
     return arhkQ;
 }
 
-// 0x004ae750 is the nullable Havok-object accessor (also bound as bhkWorldObject::FUN_004ae750), not script locals.
+// 0x004ae750 is the nullable Havok-object accessor (also bound as bhkWorldObject::Bipedanim_GetReferenceFlagsOrZero), not script locals.
 struct NullableHavokObjectAccess
 {
     void* GetHavokObject();
@@ -1291,14 +1293,14 @@ struct ObjX
 };
 struct S
 {
-    void bhkRigidBody_SetLinearVelocity_00561690(int arVel);
+    void SetLinearVelocity(int arVel);
 };
 // @fnv 0x00561690
-// src: COMMUNITY 0x00561690
+// src: XBOX_DEBUG_PDB 0x00561690
 // pdb: bhkRigidBody::SetLinearVelocity | TESObjectREFR.obj | debug, call graph, high
 // pdb params: arVel
 // pdb locals: pb
-void S::bhkRigidBody_SetLinearVelocity_00561690(int arVel)
+void S::SetLinearVelocity(int arVel)
 {
     void* o = ((NullableHavokObjectAccess*)this)->GetHavokObject();
     if (o)
@@ -1338,7 +1340,7 @@ bool BGSSaveLoadGame::GetInitingForms()
 }
 
 class NiQuaternion;
-namespace fnv_00562d00 {
+namespace fnv_GetRevertOnly {
 using ::Actor;
 struct SaveLoadFile;
 using ::NiMatrix3;
@@ -1361,10 +1363,10 @@ typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : 
 #endif
 #line 1311
 
-}  // namespace fnv_00562d00
+}  // namespace fnv_GetRevertOnly
 
 class NiQuaternion;
-namespace fnv_005636e0 {
+namespace fnv_LoadAnimation {
 using ::Actor;
 struct SaveLoadFile;
 using ::NiMatrix3;
@@ -1386,7 +1388,7 @@ using ::BGSLoadFormBuffer;
 typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
 #endif
 #line 1329
-struct FUN_005636e0_shell : public TESObjectREFR
+struct LoadAnimation_Class : public TESObjectREFR
 {
     void TESObjectREFR_LoadAnimationBGS(BGSLoadFormBuffer*);
 };
@@ -1410,8 +1412,8 @@ class TaskQueueInterface
     static void __cdecl CopyStringToBuffer(char*, unsigned int, const char*);
 };
 
-extern NiRTTI DAT_011f36ac;
-extern float DAT_0102f510;
+extern NiRTTI controllerType_011f36ac;
+extern float kFloat_3p40282e38;
 
 void* __cdecl DynamicCastByRTTI(void*, NiNode*);
 template <typename T> unsigned int __cdecl BSStringLength(const T*);
@@ -1433,11 +1435,11 @@ struct FakeREFR
 
 // Loads a string from the buffer, stores it as extra data, swaps Open/Close via the task queue, and updates the sequence animation with a signed time.
 // @fnv 0x005636e0
-// src: COMMUNITY 0x005636e0
+// src: XBOX_DEBUG_PDB 0x005636e0
 // pdb: TESObjectREFR::LoadAnimation | TESObjectREFR.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: plastFinishedSequence, pmanager, pobj3D, po, bstartSequence
-void FUN_005636e0_shell::TESObjectREFR_LoadAnimationBGS(BGSLoadFormBuffer* apLoadGameBuffer)
+void LoadAnimation_Class::TESObjectREFR_LoadAnimationBGS(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Model* pobj3D;
     void* pmanager = 0;
@@ -1445,7 +1447,7 @@ void FUN_005636e0_shell::TESObjectREFR_LoadAnimationBGS(BGSLoadFormBuffer* apLoa
     if (pobj3D != 0 && pobj3D->GetObject3D() != 0)
     {
         NiNode* po = pobj3D->GetObject3D();
-        pmanager = DynamicCastByRTTI(&DAT_011f36ac, po);
+        pmanager = DynamicCastByRTTI(&controllerType_011f36ac, po);
     }
 
     char plastFinishedSequence[260];
@@ -1469,11 +1471,11 @@ void FUN_005636e0_shell::TESObjectREFR_LoadAnimationBGS(BGSLoadFormBuffer* apLoa
             }
         }
         reinterpret_cast<FakeREFR*>(this)->TESObjectREFR_SetSequencePosition(pmanager, plastFinishedSequence,
-                                                        bstartSequence ? -DAT_0102f510 : DAT_0102f510);
+                                                        bstartSequence ? -kFloat_3p40282e38 : kFloat_3p40282e38);
     }
     UpdatePackagesFromBuffer(pmanager, apLoadGameBuffer, -1.0f);
 }
-}  // namespace fnv_005636e0
+}  // namespace fnv_LoadAnimation
 
 // Returns true if type is one of 0x3A-0x40 or 0x69, otherwise false.
 // @fnv 0x00564900
@@ -1496,8 +1498,8 @@ bool __cdecl TESObjectREFR_IsReferenceFormType(int type)
     }
 }
 
-namespace fnv_00564930 {
-struct FUN_00564930_shell : public TESObjectREFR
+namespace fnv_SetDelete {
+struct SetDelete_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetDelete(bool);
 };
@@ -1508,10 +1510,10 @@ using ::BGSSaveLoadGame;
 extern TESDataHandler* g_dataHandler;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 // @fnv 0x00564930
-// src: XBOX_PDB 0x00564930
+// src: XBOX_RETAIL_PDB 0x00564930
 // pdb: TESObjectREFR::SetDelete | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abDeleted
-void FUN_00564930_shell::TESObjectREFR_SetDelete(bool abDeleted)
+void SetDelete_Class::TESObjectREFR_SetDelete(bool abDeleted)
 {
     if (abDeleted)
     {
@@ -1529,7 +1531,7 @@ void FUN_00564930_shell::TESObjectREFR_SetDelete(bool abDeleted)
     }
     ((TESForm*)this)->TESForm::MarkForDeletion(abDeleted);
 }
-}  // namespace fnv_00564930
+}  // namespace fnv_SetDelete
 
 void* __fastcall _FNV_GetObjectReference(void* _this);
 unsigned int __fastcall _FNV_GetFormType(void* _this);
@@ -1541,7 +1543,7 @@ struct TESObjectREFR_GetFlags_Helper
 
 // Returns true if _this has an object reference whose form type is not 0x1c and whose flags include 0x100.
 // @fnv 0x00564c10
-// src: XBOX_PDB 0x00564c10
+// src: XBOX_DEBUG_PDB 0x00564c10
 // pdb: TESObjectREFR::GetDroppedRef | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: iflags
 bool __fastcall TESObjectREFR_GetDroppedRef(TESObjectREFR* apRefr)
@@ -1630,17 +1632,17 @@ struct VTable64
     virtual bool v64();
 };
 
-unsigned int __fastcall FUN_0044ddc0(void*);
+unsigned int __fastcall GetFlags_0044ddc0_2(void*);
 
 // @fnv 0x00564cd0
-// src: COMMUNITY 0x00564cd0
+// src: XBOX_RETAIL_PDB 0x00564cd0
 // pdb: TESObjectREFR::GetCenterOnCreation | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: iflags
 bool __fastcall TESObjectREFR_GetCenterOnCreation(VTable64* apObject)
 {
     if (apObject->v64())
         return false;
-    unsigned int flags = FUN_0044ddc0(apObject);
+    unsigned int flags = GetFlags_0044ddc0_2(apObject);
     if (flags & 0x100000)
         return true;
     else
@@ -1656,7 +1658,7 @@ bool __fastcall TESForm_GetMustBeVisibleDistant(unsigned int* pThis)
 
 using ::BSExtraData;
 using ::TESForm;
-struct FUN_00564f00_shell : public TESObjectREFR
+struct GetIsImposter_Class : public TESObjectREFR
 {
     bool TESObjectREFR_GetIsImposter();
 };
@@ -1670,10 +1672,10 @@ unsigned int __fastcall GetFormID(BSExtraData*);
 
 // Reads extra data 0x92 from this reference and returns true if the flags returned by GetFormID have bit 2 set.
 // @fnv 0x00564f00
-// src: XBOX_PDB 0x00564f00
+// src: XBOX_RETAIL_PDB 0x00564f00
 // pdb: TESObjectREFR::GetIsImposter | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pOEIExtra, workFlags
-bool FUN_00564f00_shell::TESObjectREFR_GetIsImposter()
+bool GetIsImposter_Class::TESObjectREFR_GetIsImposter()
 {
     BSExtraData* pOEIExtra = ((const TESObjectREFR_Helper*)this)->GetExtraData(0x92);
     if (pOEIExtra)
@@ -1690,7 +1692,7 @@ bool FUN_00564f00_shell::TESObjectREFR_GetIsImposter()
 using ::BSExtraData;
 unsigned int __fastcall GetFormID(BSExtraData* pExtra);
 
-struct FUN_00565050_shell : TESObjectREFR
+struct GetIsStingerLOD_Class : TESObjectREFR
 {
     BSExtraData* GetExtraData(unsigned char) const;
     bool TESObjectREFR_GetIsStingerLOD();
@@ -1698,10 +1700,10 @@ struct FUN_00565050_shell : TESObjectREFR
 
 // Retrieves extra data of type 0x92 and returns true if its flags have bit 4 set.
 // @fnv 0x00565050
-// src: COMMUNITY 0x00565050
+// src: XBOX_DEBUG_PDB 0x00565050
 // pdb: TESObjectREFR::GetIsStingerLOD | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: pOEIExtra, workFlags
-bool FUN_00565050_shell::TESObjectREFR_GetIsStingerLOD()
+bool GetIsStingerLOD_Class::TESObjectREFR_GetIsStingerLOD()
 {
     BSExtraData* pExtra = GetExtraData(0x92);
     if (pExtra)
@@ -1718,7 +1720,7 @@ bool FUN_00565050_shell::TESObjectREFR_GetIsStingerLOD()
 using ::BSExtraData;
 unsigned int __fastcall GetFormID(BSExtraData* pExtra);
 
-struct FUN_00565090_shell : public TESObjectREFR
+struct GetIsInvisibleLODMultType_Class : public TESObjectREFR
 {
     BSExtraData* GetExtraData(unsigned char) const;
     bool TESObjectREFR_GetIsInvisibleLODMultType();
@@ -1726,10 +1728,10 @@ struct FUN_00565090_shell : public TESObjectREFR
 
 // Gets extra data 0x92 and returns true if the flags from GetFormID have bit 8 set.
 // @fnv 0x00565090
-// src: COMMUNITY 0x00565090
+// src: XBOX_RETAIL_PDB 0x00565090
 // pdb: TESObjectREFR::GetIsInvisibleLODMultType | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pOEIExtra, workFlags
-bool FUN_00565090_shell::TESObjectREFR_GetIsInvisibleLODMultType()
+bool GetIsInvisibleLODMultType_Class::TESObjectREFR_GetIsInvisibleLODMultType()
 {
     BSExtraData* pExtra = GetExtraData(0x92);
     if (pExtra)
@@ -1743,7 +1745,7 @@ bool FUN_00565090_shell::TESObjectREFR_GetIsInvisibleLODMultType()
     return false;
 }
 
-struct FUN_005651e0_shell : public TESObjectREFR
+struct HasTemp3D_Class : public TESObjectREFR
 {
     bool TESObjectREFR_HasTemp3D();
 };
@@ -1751,10 +1753,10 @@ struct FUN_005651e0_shell : public TESObjectREFR
 unsigned int __fastcall TESObjectREFR_GetFlags(TESObjectREFR*);
 
 // @fnv 0x005651e0
-// src: XBOX_PDB 0x005651e0
+// src: XBOX_DEBUG_PDB 0x005651e0
 // pdb: TESObjectREFR::HasTemp3D | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: iflags
-bool FUN_005651e0_shell::TESObjectREFR_HasTemp3D()
+bool HasTemp3D_Class::TESObjectREFR_HasTemp3D()
 {
     unsigned int iflags = TESObjectREFR_GetFlags(this);
     if (iflags & 0x80000)
@@ -1763,7 +1765,7 @@ bool FUN_005651e0_shell::TESObjectREFR_HasTemp3D()
         return false;
 }
 
-struct FUN_00565210_shell : public TESObjectREFR
+struct SetHasTemp3D_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetHasTemp3D(bool);
 };
@@ -1775,11 +1777,11 @@ struct TESObjectREFR_Flags : public TESObjectREFR
 };
 
 // @fnv 0x00565210
-// src: XBOX_PDB 0x00565210
+// src: XBOX_DEBUG_PDB 0x00565210
 // pdb: TESObjectREFR::SetHasTemp3D | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: abVal
 // pdb locals: iflags
-void FUN_00565210_shell::TESObjectREFR_SetHasTemp3D(bool abVal)
+void SetHasTemp3D_Class::TESObjectREFR_SetHasTemp3D(bool abVal)
 {
     unsigned int iflags = ((TESObjectREFR_Flags*)this)->GetFlags();
     if (abVal)
@@ -1791,7 +1793,7 @@ void FUN_00565210_shell::TESObjectREFR_SetHasTemp3D(bool abVal)
 
 class BSFile;
 class FormRecordHeader;
-namespace fnv_005653d0 {
+namespace fnv_GetRefPersists {
 struct TESFileGroup;
 struct TESBitArrayFile;
 using ::TESForm;
@@ -1804,9 +1806,9 @@ using ::TESFile;
 typedef char _sizecheck_TESFile[sizeof(TESFile) == 1068 ? 1 : -1];
 #endif
 #line 1743
-struct FUN_005653d0_shell : public TESObjectREFR
+struct GetRefPersists_Class_005653d0 : public TESObjectREFR
 {
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool GetRefPersists_005653d0();
 };
 
 
@@ -1825,34 +1827,34 @@ struct _Helper5450
 };
 
 // @fnv 0x005653d0
-// src: XBOX_PDB 0x005653d0
+// src: XBOX_RETAIL_PDB 0x005653d0
 // pdb: TESObjectREFR::GetRefPersists | TESObjectREFR.obj | retail, call graph, high
 // pdb locals: pf
-bool FUN_005653d0_shell::TESObjectREFR_GetRefPersists_005653d0()
+bool GetRefPersists_Class_005653d0::GetRefPersists_005653d0()
 {
     TESFile* pf = reinterpret_cast<_FNVHelper*>(this)->_FNV_GetFile(-1);
-    if (pf && !g_dataHandler->FUN_004516b0() && !g_TESSaveLoadGame->GetLoading() && !g_dataHandler->TESDataHandler_GetClearingData() &&
+    if (pf && !g_dataHandler->GetSaveLoad_004516b0() && !g_TESSaveLoadGame->GetLoading() && !g_dataHandler->TESDataHandler_GetClearingData() &&
         !pf->IsMasterFile())
         return true;
     return reinterpret_cast<_Helper5450*>(this)->TESObjectREFR_GetPersistFlagValue();
 }
-}  // namespace fnv_005653d0
+}  // namespace fnv_GetRefPersists
 
-struct FUN_00565450_shell : public TESObjectREFR
+struct GetPersistFlagValue_Class : public TESObjectREFR
 {
     bool TESObjectREFR_GetPersistFlagValue();
 };
 
-unsigned int __fastcall FUN_0044ddc0(TESObjectREFR* pThis);
+unsigned int __fastcall GetFlags_0044ddc0_2(TESObjectREFR* pThis);
 
-// Calls FUN_0044ddc0 on this object and returns true if bit 0x400 is set in the returned flags.
+// Calls GetFlags_0044ddc0_2 on this object and returns true if bit 0x400 is set in the returned flags.
 // @fnv 0x00565450
-// src: XBOX_PDB 0x00565450
+// src: XBOX_DEBUG_PDB 0x00565450
 // pdb: TESObjectREFR::GetPersistFlagValue | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: iflags
-bool FUN_00565450_shell::TESObjectREFR_GetPersistFlagValue()
+bool GetPersistFlagValue_Class::TESObjectREFR_GetPersistFlagValue()
 {
-    unsigned int iflags = FUN_0044ddc0(this);
+    unsigned int iflags = GetFlags_0044ddc0_2(this);
     if (iflags & 0x400)
         return true;
     else
@@ -1860,7 +1862,7 @@ bool FUN_00565450_shell::TESObjectREFR_GetPersistFlagValue()
 }
 
 struct ScriptLocals;
-struct FUN_005673e0_shell : public TESObjectREFR
+struct GetScriptVariables_Class : public TESObjectREFR
 {
     ScriptLocals* TESObjectREFR_GetScriptVariables();
 };
@@ -1873,9 +1875,9 @@ struct TESObjectREFR_GetExtra : public TESObjectREFR
 };
 
 // @fnv 0x005673e0
-// src: XBOX_PDB 0x005673e0
+// src: XBOX_DEBUG_PDB 0x005673e0
 // pdb: TESObjectREFR::GetScriptVariables | TESObjectREFR.obj | debug, upstream name already matches, high
-ScriptLocals* FUN_005673e0_shell::TESObjectREFR_GetScriptVariables()
+ScriptLocals* GetScriptVariables_Class::TESObjectREFR_GetScriptVariables()
 {
     return const_cast<ExtraDataList*>(((const TESObjectREFR_GetExtra*)this)->GetExtra())->GetScriptLocalData();
 }
@@ -1902,9 +1904,9 @@ float __fastcall bhkCharacterController_GetRollAngle(const char* thisPtr)
     return *(const float*)(thisPtr + 0x554);
 }
 
-namespace fnv_00567770 {
+namespace fnv_GetMyOwner {
 using ::TESForm;
-struct FUN_00567770_shell : public TESObjectREFR
+struct GetMyOwner_Class_00567770 : public TESObjectREFR
 {
     TESForm* TESObjectREFR_GetMyOwner();
 };
@@ -1914,18 +1916,18 @@ using ::ExtraDataList;
 ExtraDataList* __fastcall BSFile_GetDevice(TESObjectREFR*);
 
 // @fnv 0x00567770
-// src: XBOX_PDB 0x00567770
+// src: XBOX_DEBUG_PDB 0x00567770
 // pdb: TESObjectREFR::GetMyOwner | TESObjectREFR.obj | debug, upstream name already matches, high
-TESForm* FUN_00567770_shell::TESObjectREFR_GetMyOwner()
+TESForm* GetMyOwner_Class_00567770::TESObjectREFR_GetMyOwner()
 {
-    return fnv_00567770::BSFile_GetDevice(this)->GetOwner();
+    return fnv_GetMyOwner::BSFile_GetDevice(this)->GetOwner();
 }
-}  // namespace fnv_00567770
+}  // namespace fnv_GetMyOwner
 
 class FormRecordHeader;
 class HWND__;
 class NiColor;
-namespace fnv_00567960 {
+namespace fnv_GetOwnershipGlobal {
 using ::BGSLoadGameBuffer;
 using ::BGSSaveGameBuffer;
 struct CHUNK;
@@ -1949,7 +1951,7 @@ using ::BaseFormComponent;
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 1884
-struct FUN_00567960_shell : public TESObjectREFR
+struct GetOwnershipGlobal_Class : public TESObjectREFR
 {
     TESGlobal* TESObjectREFR_GetOwnershipGlobal();
 };
@@ -1958,36 +1960,36 @@ using ::ExtraDataList;
 
 const ExtraDataList* __fastcall BSFile_GetDevice(const TESObjectREFR* pThis);
 TESGlobal* __fastcall ExtraDataList_GetGlobal(const ExtraDataList* pThis);
-TeleportableReference* __fastcall FUN_00568e50(TESObjectREFR* pThis);
+TeleportableReference* __fastcall TESObjectREFR_GetTeleport(TESObjectREFR* pThis);
 const TESObjectREFR* __fastcall Modelloader_GetReferencedThis(TeleportableReference* pThis);
-TESObjectCELL* __fastcall FUN_008d6f30(TESObjectREFR* pThis);
+TESObjectCELL* __fastcall GetParentCell_008d6f30_2(TESObjectREFR* pThis);
 TESGlobal* __fastcall GetOwnershipGlobal(TESObjectCELL* pThis);
 
 // @fnv 0x00567960
-// src: XBOX_PDB 0x00567960
+// src: XBOX_RETAIL_PDB 0x00567960
 // pdb: TESObjectREFR::GetOwnershipGlobal | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pglobal, pTel
-TESGlobal* FUN_00567960_shell::TESObjectREFR_GetOwnershipGlobal()
+TESGlobal* GetOwnershipGlobal_Class::TESObjectREFR_GetOwnershipGlobal()
 {
-    TESGlobal* pglobal = ExtraDataList_GetGlobal(fnv_00567960::BSFile_GetDevice(this));
+    TESGlobal* pglobal = ExtraDataList_GetGlobal(fnv_GetOwnershipGlobal::BSFile_GetDevice(this));
     if (!pglobal)
     {
-        TeleportableReference* pTel = FUN_00568e50(this);
+        TeleportableReference* pTel = TESObjectREFR_GetTeleport(this);
         if (pTel && Modelloader_GetReferencedThis(pTel))
         {
-            pglobal = ExtraDataList_GetGlobal(fnv_00567960::BSFile_GetDevice(Modelloader_GetReferencedThis(pTel)));
+            pglobal = ExtraDataList_GetGlobal(fnv_GetOwnershipGlobal::BSFile_GetDevice(Modelloader_GetReferencedThis(pTel)));
         }
     }
     if (!pglobal)
     {
-        if (FUN_008d6f30(this))
+        if (GetParentCell_008d6f30_2(this))
         {
-            pglobal = GetOwnershipGlobal(FUN_008d6f30(this));
+            pglobal = GetOwnershipGlobal(GetParentCell_008d6f30_2(this));
         }
     }
     return pglobal;
 }
-}  // namespace fnv_00567960
+}  // namespace fnv_GetOwnershipGlobal
 
 // @fnv 0x00567ab0
 // src: XBOX_PDB 0x00567ab0
@@ -1999,7 +2001,7 @@ int __fastcall BGSEncounterZone_QOwnerFactionRank(char* pThis)
 class FormRecordHeader;
 class HWND__;
 class NiColor;
-namespace fnv_00567dd0 {
+namespace fnv_SetEncounterZone {
 using ::BGSEncounterZone;
 struct CHUNK;
 struct TESFileGroup;
@@ -2015,12 +2017,12 @@ using ::BaseFormComponent;
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 1946
-struct FUN_00567dd0_shell : public TESObjectREFR
+struct SetEncounterZone_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetEncounterZone(BGSEncounterZone*);
 };
 
-struct FUN_00567dd0_X
+struct TESObjectREFR_X
 {
     virtual void v00();
     virtual void v01();
@@ -2043,37 +2045,37 @@ struct FUN_00567dd0_X
     virtual void Fn(unsigned int);
 };
 using ::ExtraDataList;
-extern void FNV2062_ExtraDataList_FUN_00421c60_target();
-#undef FNV2062_ExtraDataList_FUN_00421c60
-#define FNV2062_ExtraDataList_FUN_00421c60 ((void (__thiscall *)(ExtraDataList*))FNV2062_ExtraDataList_FUN_00421c60_target)
-struct FUN_00567dd0_Y
+extern void FNV2062_ExtraDataList_SetEncounterZone_target();
+#undef ExtraDataList_SetEncounterZone
+#define ExtraDataList_SetEncounterZone ((void (__thiscall *)(ExtraDataList*))FNV2062_ExtraDataList_SetEncounterZone_target)
+struct BSFile_Y
 {
     ExtraDataList* GetExtra(BGSEncounterZone* z) const;
 };
 // @fnv 0x00567dd0
-// src: XBOX_PDB 0x00567dd0
+// src: XBOX_RETAIL_PDB 0x00567dd0
 // pdb: TESObjectREFR::SetEncounterZone | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apZone
-void FUN_00567dd0_shell::TESObjectREFR_SetEncounterZone(BGSEncounterZone* apZone)
+void SetEncounterZone_Class::TESObjectREFR_SetEncounterZone(BGSEncounterZone* apZone)
 {
-    (FNV2062_ExtraDataList_FUN_00421c60)(((FUN_00567dd0_Y*)this)->GetExtra(apZone));
-    ((FUN_00567dd0_X*)this)->Fn(0x20000000);
+    (ExtraDataList_SetEncounterZone)(((BSFile_Y*)this)->GetExtra(apZone));
+    ((TESObjectREFR_X*)this)->Fn(0x20000000);
 }
-}  // namespace fnv_00567dd0
+}  // namespace fnv_SetEncounterZone
 
-namespace fnv_00567ec0 {
+namespace fnv_QZoneLevel {
 using ::BGSEncounterZone;
 
 // @fnv 0x00567ec0
-// src: XBOX_PDB 0x00567ec0
+// src: XBOX_DEBUG_PDB 0x00567ec0
 // pdb: BGSEncounterZone::QZoneLevel | TESObjectREFR.obj | debug, upstream name already matches, high
 unsigned short __fastcall BGSEncounterZone_QZoneLevel(BGSEncounterZone* _this)
 {
     return _this->GameData.m_usDetachRecordValue == 0 ? _this->GetCalculatedLevel() : _this->GameData.m_usDetachRecordValue;
 }
-}  // namespace fnv_00567ec0
+}  // namespace fnv_QZoneLevel
 
-struct FUN_00568260_shell : public TESObjectREFR
+struct HasFreeMarker_Class : public TESObjectREFR
 {
     bool TESObjectREFR_HasFreeMarker(bool);
 };
@@ -2081,24 +2083,24 @@ struct FUN_00568260_shell : public TESObjectREFR
 void* __fastcall _FNV_GetObjectReference(const void* self);
 int __fastcall _FNV_GetFormType(const void* self);
 
-struct FUN_005682c0_caller
+struct TESObjectREFR_caller
 {
     int TESObjectREFR_GetFirstFreeMarkerIndex(bool);
 };
 
 // @fnv 0x00568260
-// src: XBOX_PDB 0x00568260
+// src: XBOX_RETAIL_PDB 0x00568260
 // pdb: TESObjectREFR::HasFreeMarker | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abIgnoreReservations
 // pdb locals: bretval
-bool FUN_00568260_shell::TESObjectREFR_HasFreeMarker(bool abIgnoreReservations)
+bool HasFreeMarker_Class::TESObjectREFR_HasFreeMarker(bool abIgnoreReservations)
 {
     bool bretval = false;
     if (_FNV_GetObjectReference(this))
     {
         if ((::_FNV_GetFormType)(_FNV_GetObjectReference(this)) == 0x27 || !abIgnoreReservations)
         {
-            bretval = ((FUN_005682c0_caller*)this)->TESObjectREFR_GetFirstFreeMarkerIndex(abIgnoreReservations) != -1;
+            bretval = ((TESObjectREFR_caller*)this)->TESObjectREFR_GetFirstFreeMarkerIndex(abIgnoreReservations) != -1;
         }
     }
     return bretval;
@@ -2116,13 +2118,13 @@ float FurnitureMark::GetCurrentTargetDistance()
 }
 
 struct NiStream;
-namespace fnv_00568ab0 {
+namespace fnv_Kind {
 using ::FurnitureMark;
 typedef char _sizecheck_FurnitureMark[sizeof(FurnitureMark) == 16 ? 1 : -1];
 
 
 
-}  // namespace fnv_00568ab0
+}  // namespace fnv_Kind
 
 // @fnv 0x00568ab0
 void FurnitureMark::SetNumber(unsigned int aiNumber)
@@ -2170,7 +2172,7 @@ class TESObjectLAND;
 class TESTopic;
 struct TESWaterForm;
 class TrespassPackage;
-namespace fnv_00568bb0 {
+namespace fnv_TESObjectREFR_SetExtra {
 using ::Actor;
 struct ActorCause;
 
@@ -2232,13 +2234,13 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00568bb0_shell : public TESObjectREFR
+struct TESObjectREFR_SetExtra_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetExtra(ExtraDataList*);
 };
 
 void __fastcall ExtraDataList_CopyList(const ExtraDataList*, int, ExtraDataList*);
-const ExtraDataList* __fastcall GetExtra_005d43c0(TESObjectREFR*, int);
+const ExtraDataList* __fastcall GetDevice_005d43c0(TESObjectREFR*, int);
 
 struct ExtraDataList_helper
 {
@@ -2252,14 +2254,14 @@ struct TESObjectREFR_helper
 
 // @fnv 0x00568bb0
 // src: XBOX_PDB 0x00568bb0
-void FUN_00568bb0_shell::TESObjectREFR_SetExtra(ExtraDataList* pextra)
+void TESObjectREFR_SetExtra_Class::TESObjectREFR_SetExtra(ExtraDataList* pextra)
 {
     ((TESObjectREFR_helper*)this)->GetExtra()->ExtraDataList_CopyList(pextra);
 }
-}  // namespace fnv_00568bb0
+}  // namespace fnv_TESObjectREFR_SetExtra
 
 struct MapMarkerData;
-struct FUN_00569060_shell : public TESObjectREFR
+struct GetMapMarkerData_Class : public TESObjectREFR
 {
     MapMarkerData* TESObjectREFR_GetMapMarkerData();
 };
@@ -2269,9 +2271,9 @@ ExtraDataList* __fastcall BSFile_GetDevice(TESObjectREFR*);
 MapMarkerData* __fastcall ExtraDataList_GetMapMarkerData(ExtraDataList*);
 
 // @fnv 0x00569060
-// src: XBOX_PDB 0x00569060
+// src: XBOX_DEBUG_PDB 0x00569060
 // pdb: TESObjectREFR::GetMapMarkerData | TESObjectREFR.obj | debug, upstream name already matches, high
-MapMarkerData* FUN_00569060_shell::TESObjectREFR_GetMapMarkerData()
+MapMarkerData* GetMapMarkerData_Class::TESObjectREFR_GetMapMarkerData()
 {
     return ExtraDataList_GetMapMarkerData(::BSFile_GetDevice(this));
 }
@@ -2351,7 +2353,7 @@ struct TeleportableReference
 typedef char _sizecheck_DoorTeleportData[sizeof(TeleportableReference) == 32 ? 1 : -1];
 #endif
 #line 2274
-struct FUN_00569160_shell : public TESObjectREFR
+struct GetLock_Class : public TESObjectREFR
 {
     LockExtraData* TESObjectREFR_GetLock();
 };
@@ -2369,10 +2371,10 @@ struct TESObjectREFR_ext
 };
 
 // @fnv 0x00569160
-// src: XBOX_PDB 0x00569160
+// src: XBOX_RETAIL_PDB 0x00569160
 // pdb: TESObjectREFR::GetLock | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: plock, pTel
-LockExtraData* FUN_00569160_shell::TESObjectREFR_GetLock()
+LockExtraData* GetLock_Class::TESObjectREFR_GetLock()
 {
     LockExtraData* plock = reinterpret_cast<TESObjectREFR_ext*>(this)->GetMyLock();
     if (!plock)
@@ -2388,7 +2390,7 @@ LockExtraData* FUN_00569160_shell::TESObjectREFR_GetLock()
     return plock;
 }
 
-namespace fnv_005691f0 {
+namespace fnv_GetExtraLock {
 using ::BGSLoadGameBuffer;
 using ::BGSSaveGameBuffer;
 using ::BSExtraData;
@@ -2402,7 +2404,7 @@ struct blob16
 {
     char b[16];
 };
-struct FUN_005691f0_shell : public TESObjectREFR
+struct GetExtraLock_Class : public TESObjectREFR
 {
     ExtraLock* TESObjectREFR_GetExtraLock();
 };
@@ -2422,10 +2424,10 @@ struct TESObjectREFR_Helper
 };
 
 // @fnv 0x005691f0
-// src: XBOX_PDB 0x005691f0
+// src: XBOX_RETAIL_PDB 0x005691f0
 // pdb: TESObjectREFR::GetExtraLock | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: plock, pTel
-ExtraLock* FUN_005691f0_shell::TESObjectREFR_GetExtraLock()
+ExtraLock* GetExtraLock_Class::TESObjectREFR_GetExtraLock()
 {
     ExtraLock* plock = reinterpret_cast<ExtraLock*>(reinterpret_cast<TESObjectREFR_Helper*>(this)->GetExtraData(0x2a));
     if (!plock)
@@ -2434,17 +2436,17 @@ ExtraLock* FUN_005691f0_shell::TESObjectREFR_GetExtraLock()
             reinterpret_cast<LocalBSStringT<char>*>(reinterpret_cast<TESObjectREFR_Helper*>(this)->GetExtraRadioData());
         if (pTel && static_cast<const char*>(*pTel))
         {
-            plock = reinterpret_cast<FUN_005691f0_shell*>(const_cast<char*>(static_cast<const char*>(*pTel)))
+            plock = reinterpret_cast<GetExtraLock_Class*>(const_cast<char*>(static_cast<const char*>(*pTel)))
                         ->TESObjectREFR_GetExtraLock();
         }
     }
     return plock;
 }
-}  // namespace fnv_005691f0
+}  // namespace fnv_GetExtraLock
 
 using ::BSExtraData;
 struct LockExtraData;
-struct FUN_00569250_shell : public TESObjectREFR
+struct Lock_Class : public TESObjectREFR
 {
     void TESObjectREFR_Lock();
 };
@@ -2454,12 +2456,12 @@ using ::ExtraLock;
 ExtraLock* __fastcall TESObjectREFR_GetExtraLock(void*);
 void __fastcall TESObjectREFR_AddLockChange(void*);
 
-// Gets the ExtraLock for this reference; if present, locks it and calls FUN_005789b0 on this reference.
+// Gets the ExtraLock for this reference; if present, locks it and calls AddLockChange on this reference.
 // @fnv 0x00569250
-// src: XBOX_PDB 0x00569250
+// src: XBOX_RETAIL_PDB 0x00569250
 // pdb: TESObjectREFR::Lock | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: plock
-void FUN_00569250_shell::TESObjectREFR_Lock()
+void Lock_Class::TESObjectREFR_Lock()
 {
     ExtraLock* plock = TESObjectREFR_GetExtraLock(this);
     if (plock)
@@ -2469,10 +2471,10 @@ void FUN_00569250_shell::TESObjectREFR_Lock()
     }
 }
 
-namespace fnv_005692a0 {
+namespace fnv_UnLock {
 using ::BSExtraData;
 struct LockExtraData;
-struct FUN_005692a0_shell : public TESObjectREFR
+struct UnLock_Class : public TESObjectREFR
 {
     void TESObjectREFR_UnLock();
 };
@@ -2482,23 +2484,23 @@ using ::ExtraLock;
 ExtraLock* __fastcall TESObjectREFR_GetExtraLock(TESObjectREFR* pThis);
 void __fastcall TESObjectREFR_AddLockChange(TESObjectREFR* pThis);
 
-// Gets the reference's ExtraLock; if present, unlocks it and calls FUN_005789b0 on this reference.
+// Gets the reference's ExtraLock; if present, unlocks it and calls AddLockChange on this reference.
 // @fnv 0x005692a0
-// src: XBOX_PDB 0x005692a0
+// src: XBOX_RETAIL_PDB 0x005692a0
 // pdb: TESObjectREFR::UnLock | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: plock
-void FUN_005692a0_shell::TESObjectREFR_UnLock()
+void UnLock_Class::TESObjectREFR_UnLock()
 {
     ExtraLock* plock = TESObjectREFR_GetExtraLock(this);
     if (plock)
     {
         plock->Unlock();
-        fnv_005692a0::TESObjectREFR_AddLockChange(this);
+        fnv_UnLock::TESObjectREFR_AddLockChange(this);
     }
 }
-}  // namespace fnv_005692a0
+}  // namespace fnv_UnLock
 
-struct FUN_00569b80_shell : public TESObjectREFR
+struct GetLinkedRef_Class : public TESObjectREFR
 {
     TESObjectREFR* TESObjectREFR_GetLinkedRef();
 };
@@ -2508,43 +2510,43 @@ const ExtraDataList* __fastcall BSFile_GetDevice(const TESObjectREFR*);
 TESObjectREFR* __fastcall ExtraDataList_GetEnableStateParent(const ExtraDataList*);
 
 // @fnv 0x00569b80
-// src: XBOX_PDB 0x00569b80
+// src: XBOX_DEBUG_PDB 0x00569b80
 // pdb: TESObjectREFR::GetLinkedRef | TESObjectREFR.obj | debug, upstream name already matches, high
-TESObjectREFR* FUN_00569b80_shell::TESObjectREFR_GetLinkedRef()
+TESObjectREFR* GetLinkedRef_Class::TESObjectREFR_GetLinkedRef()
 {
     return ExtraDataList_GetEnableStateParent(::BSFile_GetDevice(this));
 }
 
-namespace fnv_0056a250 {
-struct FUN_0056a250_shell : public TESObjectREFR
+namespace fnv_IsActivatingChildren {
+struct IsActivatingChildren_Class : public TESObjectREFR
 {
     bool TESObjectREFR_IsActivatingChildren();
 };
 
 using ::ExtraDataList;
-extern void FNV2062_ExtraDataList_FUN_0041f020_target();
-#undef FNV2062_ExtraDataList_FUN_0041f020
-#define FNV2062_ExtraDataList_FUN_0041f020 ((float (__thiscall *)(ExtraDataList*))FNV2062_ExtraDataList_FUN_0041f020_target)
+extern void FNV2062_ExtraDataList_GetActivateChildrenTimer_target();
+#undef GetActivateChildrenTimer
+#define GetActivateChildrenTimer ((float (__thiscall *)(ExtraDataList*))FNV2062_ExtraDataList_GetActivateChildrenTimer_target)
 struct REFRExtraStandIn
 {
     ExtraDataList* GetExtra() const;
 };
 // Reads the reference's extra data timer and returns true when it is greater than zero.
 // @fnv 0x0056a250
-// src: COMMUNITY 0x0056a250
+// src: XBOX_RETAIL_PDB 0x0056a250
 // pdb: TESObjectREFR::IsActivatingChildren | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: fcurrentActivateChildrenTimer
-bool FUN_0056a250_shell::TESObjectREFR_IsActivatingChildren()
+bool IsActivatingChildren_Class::TESObjectREFR_IsActivatingChildren()
 {
-    float fcurrentActivateChildrenTimer = (FNV2062_ExtraDataList_FUN_0041f020)(((REFRExtraStandIn*)this)->GetExtra());
+    float fcurrentActivateChildrenTimer = (GetActivateChildrenTimer)(((REFRExtraStandIn*)this)->GetExtra());
     if (fcurrentActivateChildrenTimer > 0.0)
         return true;
     return false;
 }
-}  // namespace fnv_0056a250
+}  // namespace fnv_IsActivatingChildren
 
 // @fnv 0x0056a880
-// src: COMMUNITY 0x0056a880
+// src: XBOX_DEBUG_PDB 0x0056a880
 // pdb: BGSTextureSet::GetDecalData | TESObjectREFR.obj | debug, upstream name already matches, high
 void* __fastcall BGSTextureSet_GetDecalData(char* pThis)
 {
@@ -2565,7 +2567,7 @@ struct WorldLocation
 typedef char _sizecheck_WORLD_LOCATION[sizeof(WorldLocation) == 20 ? 1 : -1];
 #endif
 #line 2484
-struct FUN_0056ad30_shell : public TESObjectREFR
+struct GetPackageStartLocationWorld_Class : public TESObjectREFR
 {
     TESWorldSpace* TESObjectREFR_GetPackageStartLocationWorld();
 };
@@ -2582,10 +2584,10 @@ int __fastcall _FNV_GetFormType(TESForm* pForm);
 
 // Returns the extra data's form as a TESWorldSpace if it exists and has form type 0x41, otherwise null.
 // @fnv 0x0056ad30
-// src: XBOX_PDB 0x0056ad30
+// src: XBOX_RETAIL_PDB 0x0056ad30
 // pdb: TESObjectREFR::GetPackageStartLocationWorld | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pLoc
-TESWorldSpace* FUN_0056ad30_shell::TESObjectREFR_GetPackageStartLocationWorld()
+TESWorldSpace* GetPackageStartLocationWorld_Class::TESObjectREFR_GetPackageStartLocationWorld()
 {
     WorldLocation* pLoc = ExtraDataList_GetPackageStartLocation(reinterpret_cast<const TESObjectREFR_GetExtra_Helper*>(this)->GetExtra());
     if (pLoc && pLoc->m_pWorldSpace && (::_FNV_GetFormType)(pLoc->m_pWorldSpace) == 0x41)
@@ -2595,8 +2597,8 @@ TESWorldSpace* FUN_0056ad30_shell::TESObjectREFR_GetPackageStartLocationWorld()
     return 0;
 }
 
-namespace fnv_0056b0b0 {
-struct FUN_0056b0b0_shell : public TESObjectREFR
+namespace fnv_RestoreLeveledCreatureOriginalBase {
+struct RestoreLeveledCreatureOriginalBase_Class : public TESObjectREFR
 {
     void TESObjectREFR_RestoreLeveledCreatureOriginalBase();
 };
@@ -2605,18 +2607,18 @@ struct FUN_0056b0b0_shell : public TESObjectREFR
 using ::ExtraDataList;
 extern TESDataHandler* g_dataHandler;
 
-struct DummyForm56b0b0
+struct TESObjectREFR_DummyForm
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual ~DummyForm56b0b0();
+    virtual ~TESObjectREFR_DummyForm();
 };
 
-unsigned int __fastcall GetFormID(DummyForm56b0b0*);
+unsigned int __fastcall GetFormID(TESObjectREFR_DummyForm*);
 bool __fastcall TESObjectREFR_IsLeveledCreature(TESObjectREFR*);
-DummyForm56b0b0* __fastcall ExtraDataList_GetLevCreaOriginalBase(const ExtraDataList*);
+TESObjectREFR_DummyForm* __fastcall ExtraDataList_GetLevCreaOriginalBase(const ExtraDataList*);
 
 struct TESObjectREFR_GetExtra_Caller
 {
@@ -2624,24 +2626,24 @@ struct TESObjectREFR_GetExtra_Caller
 };
 
 // @fnv 0x0056b0b0
-// src: COMMUNITY 0x0056b0b0
+// src: XBOX_RETAIL_PDB 0x0056b0b0
 // pdb: TESObjectREFR::RestoreLeveledCreatureOriginalBase | TESObjectREFR.obj | retail, upstream name already matches, high
-void FUN_0056b0b0_shell::TESObjectREFR_RestoreLeveledCreatureOriginalBase()
+void RestoreLeveledCreatureOriginalBase_Class::TESObjectREFR_RestoreLeveledCreatureOriginalBase()
 {
-    if (*(DummyForm56b0b0**)((char*)this + 0x20) != 0)
+    if (*(TESObjectREFR_DummyForm**)((char*)this + 0x20) != 0)
     {
-        if (g_dataHandler->FormIDExists(fnv_0056b0b0::GetFormID(*(DummyForm56b0b0**)((char*)this + 0x20))))
+        if (g_dataHandler->FormIDExists(fnv_RestoreLeveledCreatureOriginalBase::GetFormID(*(TESObjectREFR_DummyForm**)((char*)this + 0x20))))
         {
             if (TESObjectREFR_IsLeveledCreature(this))
             {
-                delete *(DummyForm56b0b0**)((char*)this + 0x20);
-                *(DummyForm56b0b0**)((char*)this + 0x20) =
+                delete *(TESObjectREFR_DummyForm**)((char*)this + 0x20);
+                *(TESObjectREFR_DummyForm**)((char*)this + 0x20) =
                     ExtraDataList_GetLevCreaOriginalBase(((const TESObjectREFR_GetExtra_Caller*)this)->GetExtra());
             }
         }
     }
 }
-}  // namespace fnv_0056b0b0
+}  // namespace fnv_RestoreLeveledCreatureOriginalBase
 
 struct RadioReferenceData
 {
@@ -2657,7 +2659,7 @@ struct RadioReferenceData
 typedef char _sizecheck_RADIO_DATA[sizeof(RadioReferenceData) == 16 ? 1 : -1];
 #endif
 #line 2572
-struct FUN_0056b140_shell : public TESObjectREFR
+struct GetRadioStationPositionRef_Class : public TESObjectREFR
 {
     TESObjectREFR* TESObjectREFR_GetRadioStationPositionRef();
 };
@@ -2671,7 +2673,7 @@ struct TESObjectREFR_Fake
 };
 
 // @fnv 0x0056b140
-// src: XBOX_PDB 0x0056b140
+// src: XBOX_RETAIL_PDB 0x0056b140
 // pdb: TESObjectREFR::GetRadioStationPositionRef | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pretref, pdata
 TESObjectREFR* __fastcall TESObjectREFR_GetRadioStationPositionRef(TESObjectREFR* pThis)
@@ -2685,7 +2687,7 @@ TESObjectREFR* __fastcall TESObjectREFR_GetRadioStationPositionRef(TESObjectREFR
     return pretref;
 }
 
-namespace fnv_0056b190 {
+namespace fnv_GetRadioStationRadius {
 struct RadioReferenceData
 {
     void Copy(RadioReferenceData*);
@@ -2700,7 +2702,7 @@ struct RadioReferenceData
 typedef char _sizecheck_RADIO_DATA[sizeof(RadioReferenceData) == 16 ? 1 : -1];
 #endif
 #line 2611
-struct FUN_0056b190_shell : public TESObjectREFR
+struct GetRadioStationRadius_Class : public TESObjectREFR
 {
     float TESObjectREFR_GetRadioStationRadius();
 };
@@ -2715,10 +2717,10 @@ struct TESObjectREFR_GetExtra_Caller
 RadioReferenceData* __fastcall ExtraDataList_GetRadioData(const ExtraDataList* pExtra);
 
 // @fnv 0x0056b190
-// src: XBOX_PDB 0x0056b190
+// src: XBOX_RETAIL_PDB 0x0056b190
 // pdb: TESObjectREFR::GetRadioStationRadius | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pdata, fval
-float FUN_0056b190_shell::TESObjectREFR_GetRadioStationRadius()
+float GetRadioStationRadius_Class::TESObjectREFR_GetRadioStationRadius()
 {
     float fval = 0.0f;
     RadioReferenceData* pdata = (ExtraDataList_GetRadioData)(((const TESObjectREFR_GetExtra_Caller*)this)->GetExtra());
@@ -2728,9 +2730,9 @@ float FUN_0056b190_shell::TESObjectREFR_GetRadioStationRadius()
     }
     return fval;
 }
-}  // namespace fnv_0056b190
+}  // namespace fnv_GetRadioStationRadius
 
-namespace fnv_0056b210 {
+namespace fnv_GetRadioStationRangeType {
 struct RadioReferenceData
 {
     void Copy(RadioReferenceData*);
@@ -2745,7 +2747,7 @@ struct RadioReferenceData
 typedef char _sizecheck_RADIO_DATA[sizeof(RadioReferenceData) == 16 ? 1 : -1];
 #endif
 #line 2652
-struct FUN_0056b210_shell : public TESObjectREFR
+struct GetRadioStationRangeType_Class : public TESObjectREFR
 {
     int TESObjectREFR_GetRadioStationRangeType();
 };
@@ -2762,10 +2764,10 @@ struct GetExtra_helper
 };
 
 // @fnv 0x0056b210
-// src: XBOX_PDB 0x0056b210
+// src: XBOX_RETAIL_PDB 0x0056b210
 // pdb: TESObjectREFR::GetRadioStationRangeType | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: eval, pdata
-int FUN_0056b210_shell::TESObjectREFR_GetRadioStationRangeType()
+int GetRadioStationRangeType_Class::TESObjectREFR_GetRadioStationRangeType()
 {
     int eval = 0;
     RadioReferenceData* pdata = (ExtraDataList_GetRadioData)(reinterpret_cast<const GetExtra_helper*>(this)->GetExtra());
@@ -2775,9 +2777,9 @@ int FUN_0056b210_shell::TESObjectREFR_GetRadioStationRangeType()
     }
     return eval;
 }
-}  // namespace fnv_0056b210
+}  // namespace fnv_GetRadioStationRangeType
 
-struct Dummy_0056c7d0
+struct BSFadeNode_SetUserData_Dummy
 {
     char pad[0xcc];
     void* pData;
@@ -2786,86 +2788,87 @@ struct Dummy_0056c7d0
 
 // @fnv 0x0056c7d0
 // src: XBOX_PDB 0x0056c7d0
-void Dummy_0056c7d0::BSFadeNode_SetUserData(void* apData)
+void BSFadeNode_SetUserData_Dummy::BSFadeNode_SetUserData(void* apData)
 {
     pData = apData;
 }
 
-struct FUN_0056c880_L
+struct TESObjectREFR_L
 {
     void LOADED_REF_DATA_SetFlag(unsigned int f, bool v);
 };
-struct FUN_0056c880_S
+struct SetLoadedDataFlag_Class
 {
     char pad[0x64];
-    FUN_0056c880_L* pLoaded;
+    TESObjectREFR_L* pLoaded;
     void TESObjectREFR_SetLoadedDataFlag(unsigned int aiFlag, bool abValue);
 };
-// Forwards the flag and value to the loaded object's FUN_0056c8b0 if pLoaded is set.
+// Forwards the flag and value to the loaded object's LOADED_REF_DATA_SetFlag if pLoaded is set.
 // @fnv 0x0056c880
-// src: XBOX_PDB 0x0056c880
+// src: XBOX_DEBUG_PDB 0x0056c880
 // pdb: TESObjectREFR::SetLoadedDataFlag | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: aiFlag, abValue
-void FUN_0056c880_S::TESObjectREFR_SetLoadedDataFlag(unsigned int aiFlag, bool abValue)
+void SetLoadedDataFlag_Class::TESObjectREFR_SetLoadedDataFlag(unsigned int aiFlag, bool abValue)
 {
     if (pLoaded)
         pLoaded->LOADED_REF_DATA_SetFlag(aiFlag, abValue);
 }
 
-struct FUN_0056d300_S
+struct bhkRigidBodyCinfo
 {
     char pad[0x30];
     hkVector4 in;
     void bhkRigidBodyCinfo_SetPosition(const void* arPos);
 };
 // @fnv 0x0056d300
-// src: XBOX_PDB 0x0056d300
+// src: XBOX_DEBUG_PDB 0x0056d300
 // pdb: bhkRigidBodyCinfo::SetPosition | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: arPos
-void FUN_0056d300_S::bhkRigidBodyCinfo_SetPosition(const void* arPos)
+void bhkRigidBodyCinfo::bhkRigidBodyCinfo_SetPosition(const void* arPos)
 {
     in.SetValue((hkVector4*)arPos);
 }
 
 #include "../../include/NiMemObject.h"
-void FUN_00c8e9c0();
-struct Obj56d550
+void bhkRigidBody_Class();
+struct bhkRigidBody_View
 {
-    void FUN_00c8e9c0();
-    void* FUN_0056d550(unsigned int);
+    void bhkRigidBody_Class();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00c8e9c0, then if flags has bit 1 set frees this via NiMemObject::operator delete with size 0x1c, and returns this.
+// Calls bhkRigidBody_Class, then if flags has bit 1 set frees this via NiMemObject::operator delete with size 0x1c, and returns this.
 // @fnv 0x0056d550
+// src: EXE 0x0056d550
 // pdb: bhkRigidBody::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-void* Obj56d550::FUN_0056d550(unsigned int flags)
+void* bhkRigidBody_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c8e9c0();
+    bhkRigidBody_Class();
     if (flags & 1)
         NiMemObject::operator delete(this, 0x1c);
     return this;
 }
 
-void __fastcall ForwardCall_0056d780(void* pThis);
+void __fastcall DestroyEntityCinfo(void* pThis);
 
 // @fnv 0x0056d730
 // src: GUESS 0x0056d730 (confidence: low)
-void __fastcall TESObjectREFR_ForwardCall_0056d730(void* pThis)
+void __fastcall ForwardToReferenceHelper(void* pThis)
 {
-    ForwardCall_0056d780(pThis);
+    DestroyEntityCinfo(pThis);
 }
 
-struct _Dummy_0056e090
+struct hkCachingShapePhantomCinfo_Dummy
 {
-    void FUN_0056e0b0();
-    _Dummy_0056e090* hkSimpleShapePhantomCinfo_hkSimpleShapePhantomCinfo();
+    void hkCachingShapePhantomCinfo();
+    hkCachingShapePhantomCinfo_Dummy* hkSimpleShapePhantomCinfo_hkSimpleShapePhantomCinfo();
 };
 
 // @fnv 0x0056e090
-// src: XBOX_PDB 0x0056e090
+// src: XBOX_DEBUG_PDB 0x0056e090
 // pdb: hkSimpleShapePhantomCinfo::hkSimpleShapePhantomCinfo | TESObjectREFR.obj | debug, upstream name already matches, high
-_Dummy_0056e090* _Dummy_0056e090::hkSimpleShapePhantomCinfo_hkSimpleShapePhantomCinfo()
+hkCachingShapePhantomCinfo_Dummy* hkCachingShapePhantomCinfo_Dummy::hkSimpleShapePhantomCinfo_hkSimpleShapePhantomCinfo()
 {
-    FUN_0056e0b0();
+    hkCachingShapePhantomCinfo();
     return this;
 }
 
@@ -2879,7 +2882,7 @@ struct HavokTransformData
     char Trans[16];
 };
 typedef char _sizecheck_bhkTransform[sizeof(HavokTransformData) == 64 ? 1 : -1];
-struct FUN_0056e120_shell : public HavokTransformData
+struct bhkTransform_View : public HavokTransformData
 {
     void bhkTransform_setIdentity();
 };
@@ -2888,26 +2891,26 @@ void __fastcall bhkMatrix3_setIdentity(void*);
 void __fastcall bhkVector4_setZero4(void*);
 
 // @fnv 0x0056e120
-// src: XBOX_PDB 0x0056e120
+// src: XBOX_DEBUG_PDB 0x0056e120
 // pdb: bhkTransform::setIdentity | TESObjectREFR.obj | debug, upstream name already matches, high
-void FUN_0056e120_shell::bhkTransform_setIdentity()
+void bhkTransform_View::bhkTransform_setIdentity()
 {
     bhkMatrix3_setIdentity(this);
     bhkVector4_setZero4(Trans);
 }
 
 void __fastcall bhkSphereRepShape_bhkSphereRepShape(void* pThis);
-extern int DAT_01030a24;
-extern int DAT_01268250;
+extern int bhkConvexShape_vtable;
+extern int g_iCDC40LevelCCount_01268250;
 
 // @fnv 0x0056e690
-// src: EXE 0x0056e690
+// src: XBOX_DEBUG_PDB 0x0056e690
 // pdb: bhkConvexShape::bhkConvexShape | TESObjectREFR.obj | debug, upstream name already matches, high
 void* __fastcall bhkConvexShape_bhkConvexShape(int* pObject)
 {
     bhkSphereRepShape_bhkSphereRepShape(pObject);
-    *pObject = (int)&DAT_01030a24;
-    DAT_01268250 = DAT_01268250 + 1;
+    *pObject = (int)&bhkConvexShape_vtable;
+    g_iCDC40LevelCCount_01268250 = g_iCDC40LevelCCount_01268250 + 1;
     return pObject;
 }
 
@@ -2977,7 +2980,7 @@ struct _hkSphereShapeCinfo_no_gs
 
 // Builds a sphere shape info with the given radius and passes it to the virtual method vb0.
 // @fnv 0x0056ea00
-// src: XBOX_PDB 0x0056ea00
+// src: XBOX_RETAIL_PDB 0x0056ea00
 // pdb: bhkSphereShape::Init | bhkSphereShape.obj | retail, upstream name already matches, high
 // pdb params: afRadius
 // pdb locals: si
@@ -2990,53 +2993,53 @@ void __fastcall bhkSphereShape_Init(_bhkSphereShape_vtbl_helper* pThis, float af
 }
 
 // This forwarding shell only needs the shared configuration base.
-struct FUN_0056ea90_shell : public hkSerializableCinfo
+struct hkSimpleShapePhantomCinfo : public hkSerializableCinfo
 {
-    void ForwardCall_0056ea90();
+    void hkSimpleShapePhantomCinfo_Destruct();
 };
 
-void __fastcall TESObjectREFR_ForwardCall_0056d730(void*);
+void __fastcall ForwardToReferenceHelper(void*);
 
 // @fnv 0x0056ea90
-// src: GUESS 0x0056ea90 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0056ea90
 // pdb: hkSimpleShapePhantomCinfo::~hkSimpleShapePhantomCinfo | TESObjectREFR.obj | debug, call graph, medium
-void FUN_0056ea90_shell::ForwardCall_0056ea90()
+void hkSimpleShapePhantomCinfo::hkSimpleShapePhantomCinfo_Destruct()
 {
-    TESObjectREFR_ForwardCall_0056d730(this);
+    ForwardToReferenceHelper(this);
 }
 
-struct FilterArg_0056f0f0
+struct bhkRigidBodyCinfo_SetCollisionFilter_FilterArg
 {
     unsigned int v;
 };
 
 // @fnv 0x0056f0f0
 // src: COMMUNITY 0x0056f0f0
-void __fastcall bhkRigidBodyCinfo_SetCollisionFilter(unsigned int* pThis, FilterArg_0056f0f0 aiFilter)
+void __fastcall bhkRigidBodyCinfo_SetCollisionFilter(unsigned int* pThis, bhkRigidBodyCinfo_SetCollisionFilter_FilterArg aiFilter)
 {
     pThis[0] = aiFilter.v;
     pThis[8] = aiFilter.v;
 }
 
-namespace fnv_0056fac0 {
-struct M36_0056fac0
+namespace fnv_MultipleMatrixByRace {
+struct TESObjectREFR_M36
 {
     float m[9];
 };
 int __fastcall _FNV_GetFormType(void*);
-struct R_0056fac0
+struct TESObjectREFR_R
 {
     char pad[0x20];
     void* pBase;
-    M36_0056fac0 TESObjectREFR_MultipleMatrixByRace(M36_0056fac0* apRotIn);
+    TESObjectREFR_M36 TESObjectREFR_MultipleMatrixByRace(TESObjectREFR_M36* apRotIn);
 };
 // Returns the matrix pointed to by mat; sets race to pBase when (_FNV_GetFormType)(pBase) equals 0x2a.
 // @fnv 0x0056fac0
-// src: COMMUNITY 0x0056fac0
+// src: XBOX_DEBUG_PDB 0x0056fac0
 // pdb: TESObjectREFR::MultipleMatrixByRace | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apRotIn
 // pdb locals: bnotusedead, pnpc
-M36_0056fac0 R_0056fac0::TESObjectREFR_MultipleMatrixByRace(M36_0056fac0* apRotIn)
+TESObjectREFR_M36 TESObjectREFR_R::TESObjectREFR_MultipleMatrixByRace(TESObjectREFR_M36* apRotIn)
 {
     void* race = 0;
     if ((_FNV_GetFormType)(pBase) == 0x2a)
@@ -3044,9 +3047,9 @@ M36_0056fac0 R_0056fac0::TESObjectREFR_MultipleMatrixByRace(M36_0056fac0* apRotI
     bool b = true;
     return *apRotIn;
 }
-}  // namespace fnv_0056fac0
+}  // namespace fnv_MultipleMatrixByRace
 
-namespace fnv_0056fc30 {
+namespace fnv_GetBoundMax_0056fc30 {
 struct V3
 {
     float x, y, z;
@@ -3056,11 +3059,11 @@ struct ExtraVec
     void BSBound_GetBoundMax(V3* arPoint);
 };
 int BSBound_Tag();
-extern V3 g_011ca3d4;
+extern V3 g_kRefMaxBounds;
 extern V3 _NiPoint3_ZERO;
-// Returns the vector stored in obj's extra data (via FUN_0050ea50 into g_011ca3d4), or _NiPoint3_ZERO if obj or its extra data is missing.
+// Returns the vector stored in obj's extra data (via GetBoundMax into g_kRefMaxBounds), or _NiPoint3_ZERO if obj or its extra data is missing.
 // @fnv 0x0056fc30
-// src: COMMUNITY 0x0056fc30
+// src: XBOX_DEBUG_PDB 0x0056fc30
 // pdb: TESObjectREFR::GetBoundMax | TESObjectREFR.obj | debug, object-file gap fill, medium
 // pdb params: apObj
 // pdb locals: pextraData, pbsBound
@@ -3072,18 +3075,18 @@ V3 TESObjectREFR_GetBoundMax(::NiAVObject* obj)
         if (pExtraData)
         {
             ExtraVec* pExtraVec = (ExtraVec*)pExtraData;
-            pExtraVec->BSBound_GetBoundMax(&g_011ca3d4);
-            return g_011ca3d4;
+            pExtraVec->BSBound_GetBoundMax(&g_kRefMaxBounds);
+            return g_kRefMaxBounds;
         }
     }
     return _NiPoint3_ZERO;
 }
-}  // namespace fnv_0056fc30
+}  // namespace fnv_GetBoundMax_0056fc30
 
 class BGSReconstructFormsInAllFilesMap;
 class BGSSaveLoadChangesMap;
 class IDebugText;
-namespace fnv_00570f00 {
+namespace fnv_GetAllowChanges {
 using ::Actor;
 struct SaveLoadFile;
 struct FormIDConverter;
@@ -3106,20 +3109,21 @@ typedef char _sizecheck_BGSSaveLoadGame[sizeof(BGSSaveLoadGame) == 588 ? 1 : -1]
 bool __fastcall BGSSaveLoadGame_GetThreadAllowChanges(BGSSaveLoadGame* pThis);
 bool __fastcall BGSSaveLoadGame_GetGlobalAllowChanges(BGSSaveLoadGame* pThis);
 
-// Returns true when both FUN_00462480 and FUN_00570f40 return true for this save/load game.
+// Returns true when both BGSSaveLoadGame_GetThreadAllowChanges and BGSSaveLoadGame_GetGlobalAllowChanges return true for this save/load game.
 
-}  // namespace fnv_00570f00
+}  // namespace fnv_GetAllowChanges
 
 // @fnv 0x00570f00
+// src: XBOX_DEBUG_PDB 0x00570f00
 // pdb: BGSSaveLoadGame::GetAllowChanges | TESObjectREFR.obj | debug, upstream name already matches, high
 bool BGSSaveLoadGame::GetAllowChanges()
 {
-    return fnv_00570f00::BGSSaveLoadGame_GetThreadAllowChanges(this) && fnv_00570f00::BGSSaveLoadGame_GetGlobalAllowChanges(this);
+    return fnv_GetAllowChanges::BGSSaveLoadGame_GetThreadAllowChanges(this) && fnv_GetAllowChanges::BGSSaveLoadGame_GetGlobalAllowChanges(this);
 }
 
-namespace fnv_00571080 {
+namespace fnv_Set3DVerySimple {
 using ::NiAVObject;
-struct FUN_00571080_shell : public TESObjectREFR
+struct Set3DVerySimple_Class : public TESObjectREFR
 {
     void TESObjectREFR_Set3DVerySimple(NiAVObject*);
 };
@@ -3134,10 +3138,10 @@ void __fastcall TESObjectREFR_CreateLoadedData(TESObjectREFR*);
 void __fastcall TESObjectREFR_FreeLoadedData(TESObjectREFR*);
 
 // @fnv 0x00571080
-// src: XBOX_PDB 0x00571080
+// src: XBOX_RETAIL_PDB 0x00571080
 // pdb: TESObjectREFR::Set3DVerySimple | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: ap3D
-void FUN_00571080_shell::TESObjectREFR_Set3DVerySimple(NiAVObject* ap3D)
+void Set3DVerySimple_Class::TESObjectREFR_Set3DVerySimple(NiAVObject* ap3D)
 {
     if (ap3D)
     {
@@ -3150,9 +3154,9 @@ void FUN_00571080_shell::TESObjectREFR_Set3DVerySimple(NiAVObject* ap3D)
         TESObjectREFR_FreeLoadedData(this);
     }
 }
-}  // namespace fnv_00571080
+}  // namespace fnv_Set3DVerySimple
 
-namespace fnv_00571530 {
+namespace fnv_GetActorBone {
 using ::NiAVObject;
 using ::NiFixedString;
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
@@ -3160,22 +3164,22 @@ using ::NiFixedString;
 typedef char _sizecheck_NiFixedString[sizeof(NiFixedString) == 4 ? 1 : -1];
 #endif
 #line 3059
-struct FUN_00571530_shell : public TESObjectREFR
+struct GetActorBone_Class : public TESObjectREFR
 {
-    NiAVObject* TESObjectREFR_GetActorBone_00571530(NiAVObject*, NiFixedString*);
+    NiAVObject* GetActorBone(NiAVObject*, NiFixedString*);
 };
 
-NiAVObject* __cdecl BSUtilities_GetObjectByName_00c4b470(NiAVObject*, NiFixedString*, bool);
+NiAVObject* __cdecl GetObjectByName_00c4b470(NiAVObject*, NiFixedString*, bool);
 
 // @fnv 0x00571530
-// src: XBOX_PDB 0x00571530
+// src: XBOX_DEBUG_PDB 0x00571530
 // pdb: TESObjectREFR::GetActorBone | TESObjectREFR.obj | debug, call graph (shared callers), high
 // pdb params: apRoot, apSearch
-NiAVObject* FUN_00571530_shell::TESObjectREFR_GetActorBone_00571530(NiAVObject* apRoot, NiFixedString* apSearch)
+NiAVObject* GetActorBone_Class::GetActorBone(NiAVObject* apRoot, NiFixedString* apSearch)
 {
-    return BSUtilities_GetObjectByName_00c4b470(apRoot, apSearch, true);
+    return GetObjectByName_00c4b470(apRoot, apSearch, true);
 }
-}  // namespace fnv_00571530
+}  // namespace fnv_GetActorBone
 
 // Returns true if either of the two bool flags at offsets 0x64f and 0x64d in pThis is set.
 // @fnv 0x005721e0
@@ -3185,12 +3189,12 @@ bool __fastcall PlayerCharacter_GetTempPerson(const bool* pThis)
     return (pThis[0x64f] || pThis[0x64d]) ? true : false;
 }
 
-struct FUN_00572350_shell : public TESObjectREFR
+struct Is3DCritical_Class : public TESObjectREFR
 {
     bool TESObjectREFR_Is3DCritical();
 };
 
-struct FUN_00572350_Vtbl
+struct TESObjectREFR_Vtbl
 {
     virtual void v00();
     virtual void v01();
@@ -3261,17 +3265,17 @@ struct FUN_00572350_Vtbl
 
 // Returns false if virtual slot 64 returns true, otherwise returns true.
 // @fnv 0x00572350
-// src: XBOX_PDB 0x00572350
+// src: XBOX_RETAIL_PDB 0x00572350
 // pdb: TESObjectREFR::Is3DCritical | TESObjectREFR.obj | retail, upstream name already matches, high
-bool FUN_00572350_shell::TESObjectREFR_Is3DCritical()
+bool Is3DCritical_Class::TESObjectREFR_Is3DCritical()
 {
-    if (reinterpret_cast<FUN_00572350_Vtbl*>(this)->v64())
+    if (reinterpret_cast<TESObjectREFR_Vtbl*>(this)->v64())
         return false;
     return true;
 }
 
 struct ReferenceLightData;
-struct FUN_005725f0_shell : public TESObjectREFR
+struct GetLight_Class : public TESObjectREFR
 {
     ReferenceLightData* TESObjectREFR_GetLight();
 };
@@ -3289,14 +3293,14 @@ struct TESObjectREFR_GetExtra_Caller
 }
 
 // @fnv 0x005725f0
-// src: COMMUNITY 0x005725f0
+// src: XBOX_DEBUG_PDB 0x005725f0
 // pdb: TESObjectREFR::GetLight | TESObjectREFR.obj | debug, upstream name already matches, high
-ReferenceLightData* FUN_005725f0_shell::TESObjectREFR_GetLight()
+ReferenceLightData* GetLight_Class::TESObjectREFR_GetLight()
 {
     return (ExtraDataList_GetLight)(((const TESObjectREFR_GetExtra_Caller*)this)->GetExtra());
 }
 
-namespace fnv_005728c0 {
+namespace fnv_AddLight {
 struct ReferenceLightData
 {
     void* FNV64_VectorDeletingDestructor(unsigned int);
@@ -3304,7 +3308,7 @@ struct ReferenceLightData
     float m_fLightRadius;
 };
 typedef char _sizecheck_REFR_LIGHT[sizeof(ReferenceLightData) == 8 ? 1 : -1];
-struct FUN_005728c0_shell : public TESObjectREFR
+struct AddLight_Class : public TESObjectREFR
 {
     void TESObjectREFR_AddLight(bool);
 };
@@ -3322,7 +3326,7 @@ struct NameStr
 };
 struct Sub2
 {
-    bool _ref_008256d0();
+    bool IsEmpty_008256d0();
 };
 struct ExtraStub
 {
@@ -3343,11 +3347,11 @@ struct FormStub
     FormTypeStub* _FNV_GetObjectReference();
 };
 // @fnv 0x005728c0
-// src: COMMUNITY 0x005728c0
+// src: XBOX_RETAIL_PDB 0x005728c0
 // pdb: TESObjectREFR::AddLight | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abMagic
 // pdb locals: lightPtr, psslight, bdynamic
-void FUN_005728c0_shell::TESObjectREFR_AddLight(bool abMagic)
+void AddLight_Class::TESObjectREFR_AddLight(bool abMagic)
 {
     NameStr* lightPtr;
     bool bdynamic;
@@ -3360,7 +3364,7 @@ void FUN_005728c0_shell::TESObjectREFR_AddLight(bool abMagic)
     {
         if (!((ExtraStub*)((FormStub*)this)->GetExtra())->ExtraDataList_GetLitWaterRefs() ||
             (((ExtraStub*)((FormStub*)this)->GetExtra())->ExtraDataList_GetLitWaterRefs() &&
-             ((ExtraStub*)((FormStub*)this)->GetExtra())->ExtraDataList_GetLitWaterRefs()->_ref_008256d0()))
+             ((ExtraStub*)((FormStub*)this)->GetExtra())->ExtraDataList_GetLitWaterRefs()->IsEmpty_008256d0()))
         {
             bdynamic = true;
             if (((FormStub*)this)->_FNV_GetObjectReference())
@@ -3373,18 +3377,18 @@ void FUN_005728c0_shell::TESObjectREFR_AddLight(bool abMagic)
         }
     }
 }
-}  // namespace fnv_005728c0
+}  // namespace fnv_AddLight
 
-namespace fnv_00572d30 {
-struct FUN_00572d30_shell : public TESObjectREFR
+namespace fnv_GetAction {
+struct GetAction_Class_00572d30 : public TESObjectREFR
 {
-    bool TESObjectREFR_GetAction_00572d30(int);
+    bool GetAction_00572d30(int);
 };
 
 using ::ExtraDataList;
-extern void FNV2062_ExtraDataList_FUN_0041b3a0_target();
-#undef FNV2062_ExtraDataList_FUN_0041b3a0
-#define FNV2062_ExtraDataList_FUN_0041b3a0 ((bool (__thiscall *)(ExtraDataList const*, int))FNV2062_ExtraDataList_FUN_0041b3a0_target)
+extern void FNV2062_ExtraDataList_GetAction_target();
+#undef GetAction_0041b3a0
+#define GetAction_0041b3a0 ((bool (__thiscall *)(ExtraDataList const*, int))FNV2062_ExtraDataList_GetAction_target)
 
 struct TESObjectREFR_GetExtra_helper
 {
@@ -3392,16 +3396,16 @@ struct TESObjectREFR_GetExtra_helper
 };
 
 // @fnv 0x00572d30
-// src: XBOX_PDB 0x00572d30
+// src: XBOX_DEBUG_PDB 0x00572d30
 // pdb: TESObjectREFR::GetAction | TESObjectREFR.obj | debug, call graph, high
 // pdb params: type
-bool FUN_00572d30_shell::TESObjectREFR_GetAction_00572d30(int type)
+bool GetAction_Class_00572d30::GetAction_00572d30(int type)
 {
-    return (FNV2062_ExtraDataList_FUN_0041b3a0)(((const TESObjectREFR_GetExtra_helper*)this)->GetExtra(), type);
+    return (GetAction_0041b3a0)(((const TESObjectREFR_GetExtra_helper*)this)->GetExtra(), type);
 }
-}  // namespace fnv_00572d30
+}  // namespace fnv_GetAction
 
-struct FUN_00572d50_shell : public TESObjectREFR
+struct SetAction_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetAction(int);
 };
@@ -3438,10 +3442,10 @@ struct TESObjectREFR_helper
 };
 
 // @fnv 0x00572d50
-// src: XBOX_PDB 0x00572d50
+// src: XBOX_RETAIL_PDB 0x00572d50
 // pdb: TESObjectREFR::SetAction | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: type
-void FUN_00572d50_shell::TESObjectREFR_SetAction(int type)
+void SetAction_Class::TESObjectREFR_SetAction(int type)
 {
     if (type == 4)
     {
@@ -3457,17 +3461,17 @@ void FUN_00572d50_shell::TESObjectREFR_SetAction(int type)
     reinterpret_cast<TESObjectREFR_helper*>(this)->BSFile_GetDevice()->ExtraDataList_SetAction(type);
 }
 
-struct FUN_00572db0_shell : public TESObjectREFR
+struct ClearAction_Class : public TESObjectREFR
 {
     void TESObjectREFR_ClearAction(int);
 };
 
-struct FUN_00572db0_Extra
+struct ClearAction_Extra
 {
     void ExtraDataList_ClearAction(int);
 };
 
-struct FUN_00572db0_Helper
+struct ClearAction_Helper
 {
     virtual void v00();
     virtual void v04();
@@ -3491,30 +3495,30 @@ struct FUN_00572db0_Helper
     virtual void v4c(unsigned int);
 
     bool TESObjectREFR_GetOriginalOpenByDefaultState();
-    FUN_00572db0_Extra* GetExtra();
+    ClearAction_Extra* GetExtra();
 };
 
 // @fnv 0x00572db0
-// src: XBOX_PDB 0x00572db0
+// src: XBOX_RETAIL_PDB 0x00572db0
 // pdb: TESObjectREFR::ClearAction | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: type
-void FUN_00572db0_shell::TESObjectREFR_ClearAction(int type)
+void ClearAction_Class::TESObjectREFR_ClearAction(int type)
 {
     if (type == 4)
     {
-        if (reinterpret_cast<FUN_00572db0_Helper*>(this)->TESObjectREFR_GetOriginalOpenByDefaultState())
+        if (reinterpret_cast<ClearAction_Helper*>(this)->TESObjectREFR_GetOriginalOpenByDefaultState())
         {
-            reinterpret_cast<FUN_00572db0_Helper*>(this)->v48(0x800000);
+            reinterpret_cast<ClearAction_Helper*>(this)->v48(0x800000);
         }
         else
         {
-            reinterpret_cast<FUN_00572db0_Helper*>(this)->v4c(0x800000);
+            reinterpret_cast<ClearAction_Helper*>(this)->v4c(0x800000);
         }
     }
-    reinterpret_cast<FUN_00572db0_Helper*>(this)->GetExtra()->ExtraDataList_ClearAction(type);
+    reinterpret_cast<ClearAction_Helper*>(this)->GetExtra()->ExtraDataList_ClearAction(type);
 }
 
-struct FUN_00572e30_shell : public TESObjectREFR
+struct GetActionRef_Class : public TESObjectREFR
 {
     TESObjectREFR* TESObjectREFR_GetActionRef();
 };
@@ -3525,14 +3529,14 @@ const ExtraDataList* __fastcall BSFile_GetDevice(const TESObjectREFR* pThis);
 TESObjectREFR* __fastcall ExtraDataList_GetActionRef(const ExtraDataList* pExtra);
 
 // @fnv 0x00572e30
-// src: XBOX_PDB 0x00572e30
+// src: XBOX_DEBUG_PDB 0x00572e30
 // pdb: TESObjectREFR::GetActionRef | TESObjectREFR.obj | debug, upstream name already matches, high
-TESObjectREFR* FUN_00572e30_shell::TESObjectREFR_GetActionRef()
+TESObjectREFR* GetActionRef_Class::TESObjectREFR_GetActionRef()
 {
     return ExtraDataList_GetActionRef(::BSFile_GetDevice(this));
 }
 
-struct TempShell_005737e0
+struct PlayerCharacter_GetWant3rdPerson_TempShell
 {
     char pad[0x64c];
     bool val;
@@ -3544,7 +3548,7 @@ struct TempShell_005737e0
 
 // @fnv 0x005737e0
 // src: XBOX_PDB 0x005737e0
-bool __fastcall PlayerCharacter_GetWant3rdPerson(TempShell_005737e0* pThis)
+bool __fastcall PlayerCharacter_GetWant3rdPerson(PlayerCharacter_GetWant3rdPerson_TempShell* pThis)
 {
     return pThis->val;
 }
@@ -3563,24 +3567,24 @@ unsigned char __fastcall MobileObject_IsTalkingActivator(const unsigned char* _t
     return _this[0x81];
 }
 
-struct FUN_00575770_shell : public TESObjectREFR
+struct SetAngleOnReferenceX_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetAngleOnReferenceX(float);
 };
 
 // Stores afx at offset 0x24 of this object, then calls the virtual function at vtable offset 0x48 with argument 2.
 // @fnv 0x00575770
-// src: XBOX_PDB 0x00575770
+// src: XBOX_DEBUG_PDB 0x00575770
 // pdb: TESObjectREFR::SetAngleOnReferenceX | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: afx
-void FUN_00575770_shell::TESObjectREFR_SetAngleOnReferenceX(float afx)
+void SetAngleOnReferenceX_Class::TESObjectREFR_SetAngleOnReferenceX(float afx)
 {
     *(float*)((char*)this + 0x24) = afx;
     typedef void(__thiscall * VFn)(void*, unsigned int);
     (*(VFn*)((*(char**)this) + 0x48))(this, 2);
 }
 
-struct FUN_005757d0_shell : public TESObjectREFR
+struct SetAngleOnReferenceZ_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetAngleOnReferenceZ(float);
 };
@@ -3589,10 +3593,10 @@ float __cdecl WrapAngle(float);
 
 // Stores afz at offset 0x2c, wraps it if the virtual check at vtable+0x100 returns true, then calls the virtual at vtable+0x48 with 2.
 // @fnv 0x005757d0
-// src: XBOX_PDB 0x005757d0
+// src: XBOX_RETAIL_PDB 0x005757d0
 // pdb: TESObjectREFR::SetAngleOnReferenceZ | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: afz
-void FUN_005757d0_shell::TESObjectREFR_SetAngleOnReferenceZ(float afz)
+void SetAngleOnReferenceZ_Class::TESObjectREFR_SetAngleOnReferenceZ(float afz)
 {
     *(float*)((char*)this + 0x2c) = afz;
     if ((*(bool(__thiscall**)(void*))(*(int*)this + 0x100))(this))
@@ -3624,7 +3628,7 @@ class TESObject;
 class TESObjectLAND;
 class TESRegionObjectBase;
 struct TESWaterForm;
-namespace fnv_00575d10 {
+namespace fnv_GetInterior {
 using ::Actor;
 using ::BGSEncounterZone;
 struct CHUNK;
@@ -3667,7 +3671,7 @@ using ::TESFullName;
 typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
 #endif
 #line 3558
-struct FUN_00575d10_shell : public TESObjectREFR
+struct GetInterior_Class : public TESObjectREFR
 {
     bool TESObjectREFR_GetInterior();
 };
@@ -3688,10 +3692,10 @@ struct ChildCellHelper
 
 // Returns whether the reference's cell is interior; if no cell, checks the parent cell's worldspace and returns false when present.
 // @fnv 0x00575d10
-// src: XBOX_PDB 0x00575d10
+// src: XBOX_RETAIL_PDB 0x00575d10
 // pdb: TESObjectREFR::GetInterior | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pcell, bretval
-bool FUN_00575d10_shell::TESObjectREFR_GetInterior()
+bool GetInterior_Class::TESObjectREFR_GetInterior()
 {
     bool bretval = true;
     TESObjectCELL* pcell = reinterpret_cast<TESObjectCELL*>(reinterpret_cast<BSOcclusionPlane*>(this)->GetCullResult());
@@ -3709,7 +3713,7 @@ bool FUN_00575d10_shell::TESObjectREFR_GetInterior()
     }
     return bretval;
 }
-}  // namespace fnv_00575d10
+}  // namespace fnv_GetInterior
 
 class BGSAcousticSpace;
 class BGSLightingTemplate;
@@ -3736,7 +3740,7 @@ class TESObject;
 class TESObjectLAND;
 class TESRegionObjectBase;
 struct TESWaterForm;
-namespace fnv_00575d70 {
+namespace fnv_GetWorldSpace {
 using ::Actor;
 using ::BGSEncounterZone;
 struct CHUNK;
@@ -3788,7 +3792,7 @@ using ::TESTexture;
 typedef char _sizecheck_TESTexture[sizeof(TESTexture) == 12 ? 1 : -1];
 #endif
 #line 3667
-struct FUN_00575d70_shell : public TESObjectREFR
+struct GetWorldSpace_Class : public TESObjectREFR
 {
     TESWorldSpace* TESObjectREFR_GetWorldSpace();
 };
@@ -3816,10 +3820,10 @@ struct DummyREFR : DummyPad24, DummyChildCell
 };
 
 // @fnv 0x00575d70
-// src: XBOX_PDB 0x00575d70
+// src: XBOX_RETAIL_PDB 0x00575d70
 // pdb: TESObjectREFR::GetWorldSpace | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pcell, pretworld
-TESWorldSpace* FUN_00575d70_shell::TESObjectREFR_GetWorldSpace()
+TESWorldSpace* GetWorldSpace_Class::TESObjectREFR_GetWorldSpace()
 {
     TESWorldSpace* pretworld = 0;
     TESObjectCELL* pcell = reinterpret_cast<TESObjectCELL*>(reinterpret_cast<BSOcclusionPlane*>(this)->GetCullResult());
@@ -3829,7 +3833,7 @@ TESWorldSpace* FUN_00575d70_shell::TESObjectREFR_GetWorldSpace()
         pretworld = reinterpret_cast<DoorCell*>(pcell)->GetParentWorldSpace();
     return pretworld;
 }
-}  // namespace fnv_00575d70
+}  // namespace fnv_GetWorldSpace
 
 class ActorValueOwner;
 class BGSListForm;
@@ -3842,7 +3846,7 @@ class TESLevItem;
 class TESObject;
 class TESObjectARMO;
 class TESObjectCLOT;
-namespace fnv_00576260 {
+namespace fnv_GetInventoryItem_00576260 {
 using ::Actor;
 
 struct ContainerChanges;
@@ -3872,15 +3876,15 @@ using ::TESContainer;
 typedef char _sizecheck_TESContainer[sizeof(TESContainer) == 12 ? 1 : -1];
 #endif
 #line 3739
-struct FUN_00576260_shell : public TESObjectREFR
+struct GetInventoryItem_Class_00576260 : public TESObjectREFR
 {
-    InventoryStackRecord* TESObjectREFR_GetInventoryItem_00576260(TESBoundObject*, unsigned int);
+    InventoryStackRecord* TESObjectREFR_GetInventoryItem(TESBoundObject*, unsigned int);
 };
 
 using ::InventoryChanges;
-extern void FNV2062_InventoryChanges_FUN_004d0650_target();
-#undef FNV2062_InventoryChanges_FUN_004d0650
-#define FNV2062_InventoryChanges_FUN_004d0650 ((InventoryStackRecord* (__thiscall *)(InventoryChanges*, TESBoundObject*, unsigned int))FNV2062_InventoryChanges_FUN_004d0650_target)
+extern void FNV2062_InventoryChanges_GetInventoryItem_target();
+#undef GetInventoryItem
+#define GetInventoryItem ((InventoryStackRecord* (__thiscall *)(InventoryChanges*, TESBoundObject*, unsigned int))FNV2062_InventoryChanges_GetInventoryItem_target)
 using ::ExtraDataList;
 struct REFRExtraStandIn
 {
@@ -3888,19 +3892,19 @@ struct REFRExtraStandIn
 };
 // Returns the item change for the given object and count from this reference's extra data inventory changes, or null if there are none.
 // @fnv 0x00576260
-// src: XBOX_PDB 0x00576260
+// src: XBOX_RETAIL_PDB 0x00576260
 // pdb: TESObjectREFR::GetInventoryItem | TESObjectREFR.obj | retail, call graph (shared callers), high
 // pdb params: aiIndex, abBarter
 // pdb locals: pitem, pCont, pinventory
-InventoryStackRecord* FUN_00576260_shell::TESObjectREFR_GetInventoryItem_00576260(TESBoundObject* apObject, unsigned int aId)
+InventoryStackRecord* GetInventoryItem_Class_00576260::TESObjectREFR_GetInventoryItem(TESBoundObject* apObject, unsigned int aId)
 {
     InventoryChanges* pinventory = ((REFRExtraStandIn*)this)->GetExtra()->GetContainerChangeData();
     InventoryStackRecord* pItemChange = 0;
     if (pinventory)
-        pItemChange = (FNV2062_InventoryChanges_FUN_004d0650)(pinventory, apObject, aId);
+        pItemChange = (GetInventoryItem)(pinventory, apObject, aId);
     return pItemChange;
 }
-}  // namespace fnv_00576260
+}  // namespace fnv_GetInventoryItem_00576260
 
 class ActiveEffect;
 class ActorValueOwner;
@@ -3939,7 +3943,7 @@ class TrespassPackage;
 class WeaponObject;
 class bhkRagdollController;
 class hkpRigidBody;
-namespace fnv_00576330 {
+namespace fnv_GetFaceNodeBiped {
 using ::Actor;
 using ::ActorMover;
 
@@ -3980,7 +3984,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00576330_shell : public TESObjectREFR
+struct GetFaceNodeBiped_Class : public TESObjectREFR
 {
     BSFaceGenNiNode* TESObjectREFR_GetFaceGenNodeBiped(NiNode*);
 };
@@ -3990,7 +3994,7 @@ struct SceneObjectLookup
     static NiAVObject* __cdecl GetObjectByName(NiAVObject*, char const*);
 };
 
-struct VTable576330
+struct TESObjectREFR_VTable
 {
     virtual void v000();
     virtual void v001();
@@ -4226,19 +4230,19 @@ struct VTable576330
 };
 
 // @fnv 0x00576330
-// src: COMMUNITY 0x00576330
+// src: XBOX_RETAIL_PDB 0x00576330
 // pdb: TESObjectREFR::GetFaceNodeBiped | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: apHeadNode
-BSFaceGenNiNode* FUN_00576330_shell::TESObjectREFR_GetFaceGenNodeBiped(NiNode* apHeadNode)
+BSFaceGenNiNode* GetFaceNodeBiped_Class::TESObjectREFR_GetFaceGenNodeBiped(NiNode* apHeadNode)
 {
-    if (!((VTable576330*)this)->v064())
+    if (!((TESObjectREFR_VTable*)this)->v064())
         return 0;
-    if (!((VTable576330*)this)->v228())
+    if (!((TESObjectREFR_VTable*)this)->v228())
         return 0;
-    return (BSFaceGenNiNode*)SceneObjectLookup::GetObjectByName(((VTable576330*)this)->TESObjectREFR_Get3D(),
+    return (BSFaceGenNiNode*)SceneObjectLookup::GetObjectByName(((TESObjectREFR_VTable*)this)->TESObjectREFR_Get3D(),
                                                                 "BSFaceGenNiNodeBiped");
 }
-}  // namespace fnv_00576330
+}  // namespace fnv_GetFaceNodeBiped
 
 class ActiveEffect;
 class ActorValueOwner;
@@ -4277,7 +4281,7 @@ class TrespassPackage;
 class WeaponObject;
 class bhkRagdollController;
 class hkpRigidBody;
-namespace fnv_00576390 {
+namespace fnv_GetFaceNodeSkinned {
 using ::Actor;
 using ::ActorMover;
 
@@ -4318,7 +4322,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00576390_shell : public TESObjectREFR
+struct GetFaceNodeSkinned_Class : public TESObjectREFR
 {
     BSFaceGenNiNode* TESObjectREFR_GetFaceGenNodeSkinned(NiNode*);
 };
@@ -4330,7 +4334,7 @@ struct SceneObjectLookup
     static NiAVObject* __cdecl GetObjectByName(NiAVObject*, char const*);
 };
 
-struct VTable_00576390
+struct GetFaceNodeSkinned_VTable
 {
     virtual void v0();
     virtual void v1();
@@ -4565,18 +4569,18 @@ struct VTable_00576390
 
 // Returns the BSFaceGenNiNodeSkinned child of the reference's 3D object if v64 and v228 both succeed, otherwise null.
 // @fnv 0x00576390
-// src: COMMUNITY 0x00576390
+// src: XBOX_RETAIL_PDB 0x00576390
 // pdb: TESObjectREFR::GetFaceNodeSkinned | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: apHeadNode
-BSFaceGenNiNode* FUN_00576390_shell::TESObjectREFR_GetFaceGenNodeSkinned(NiNode*)
+BSFaceGenNiNode* GetFaceNodeSkinned_Class::TESObjectREFR_GetFaceGenNodeSkinned(NiNode*)
 {
-    if (!((VTable_00576390*)this)->v64())
+    if (!((GetFaceNodeSkinned_VTable*)this)->v64())
         return 0;
-    if (!((VTable_00576390*)this)->v228())
+    if (!((GetFaceNodeSkinned_VTable*)this)->v228())
         return 0;
     return (BSFaceGenNiNode*)SceneObjectLookup::GetObjectByName(TESObjectREFR_Get3D(this), "BSFaceGenNiNodeSkinned");
 }
-}  // namespace fnv_00576390
+}  // namespace fnv_GetFaceNodeSkinned
 
 class ActiveEffect;
 class ActorValueOwner;
@@ -4614,7 +4618,7 @@ class TrespassPackage;
 class WeaponObject;
 class bhkRagdollController;
 class hkpRigidBody;
-namespace fnv_005763f0 {
+namespace fnv_GetFaceNode {
 using ::Actor;
 using ::ActorMover;
 
@@ -4655,24 +4659,24 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_005763f0_shell : public TESObjectREFR
+struct GetFaceNode_Class : public TESObjectREFR
 {
     BSFaceGenAnimationData* TESObjectREFR_CallGetFaceGenNodeSkinned(NiNode*);
 };
 
 // Calls the virtual function at vtable offset 0x1b0 with the head node and returns its BSFaceGenAnimationData result.
 // @fnv 0x005763f0
-// src: COMMUNITY 0x005763f0
+// src: XBOX_DEBUG_PDB 0x005763f0
 // pdb: TESObjectREFR::GetFaceNode | TESObjectREFR.obj | debug, object-file gap fill, medium
 // pdb params: apHeadNode
 // pdb locals: pfacenode
-BSFaceGenAnimationData* FUN_005763f0_shell::TESObjectREFR_CallGetFaceGenNodeSkinned(NiNode* apHeadNode)
+BSFaceGenAnimationData* GetFaceNode_Class::TESObjectREFR_CallGetFaceGenNodeSkinned(NiNode* apHeadNode)
 {
     typedef BSFaceGenAnimationData*(__thiscall * VFunc)(void*, NiNode*);
     BSFaceGenAnimationData* result = ((*reinterpret_cast<VFunc**>(this))[0x1b0 / 4])(this, apHeadNode);
     return result;
 }
-}  // namespace fnv_005763f0
+}  // namespace fnv_GetFaceNode
 
 class ActiveEffect;
 class ActorValueOwner;
@@ -4710,7 +4714,7 @@ class TrespassPackage;
 class WeaponObject;
 class bhkRagdollController;
 class hkpRigidBody;
-namespace fnv_00576420 {
+namespace fnv_GetFaceAnimationData {
 using ::Actor;
 using ::ActorMover;
 
@@ -4751,7 +4755,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00576420_shell : public TESObjectREFR
+struct GetFaceAnimationData_Class : public TESObjectREFR
 {
     BSFaceGenAnimationData* TESObjectREFR_CreateFaceAnimationData(NiNode*);
 };
@@ -4941,24 +4945,24 @@ struct TESObjectREFR_vtbl_helper
 
 // Finds the face-gen node for apHeadNode via the reference's virtual lookup and returns its animation data, or null if no node is found.
 // @fnv 0x00576420
-// src: COMMUNITY 0x00576420
+// src: XBOX_RETAIL_PDB 0x00576420
 // pdb: TESObjectREFR::GetFaceAnimationData | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: apHeadNode
 // pdb locals: pfacenode
-BSFaceGenAnimationData* FUN_00576420_shell::TESObjectREFR_CreateFaceAnimationData(NiNode* apHeadNode)
+BSFaceGenAnimationData* GetFaceAnimationData_Class::TESObjectREFR_CreateFaceAnimationData(NiNode* apHeadNode)
 {
     BSFaceGenNiNode_vtbl_helper* pFaceGenNode =
         reinterpret_cast<TESObjectREFR_vtbl_helper*>(this)->GetFacialAnimationNode(apHeadNode);
     return pFaceGenNode ? pFaceGenNode->GetAnimationData() : 0;
 }
-}  // namespace fnv_00576420
+}  // namespace fnv_GetFaceAnimationData
 
 void* __fastcall bhkBvTreeShape_GethkShapeCollection(void* _this);
 void* __cdecl bhkShapeCollection_Getbhk(void* apShape);
 
-// Calls FUN_005771f0 on _this, then FUN_005771d0 on the result if non-null, otherwise returns 0.
+// Calls GethkShapeCollection on _this, then Getbhk on the result if non-null, otherwise returns 0.
 // @fnv 0x00577190
-// src: XBOX_PDB 0x00577190
+// src: XBOX_DEBUG_PDB 0x00577190
 // pdb: bhkBvTreeShape::GetShapeCollection | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: pc
 void* __fastcall bhkBvTreeShape_GetShapeCollection(void* _this)
@@ -4983,17 +4987,17 @@ struct EDL
     PX* ExtraDataList_GetRagDollData() const;
     void ExtraDataList_SetRagDollDataFromCopy(PX* apRagData) const;
 };
-struct FUN_00577330_cls
+struct RestoreRagDollData_Class
 {
     int GetReferenceType();
     const EDL* GetExtra() const;
     void TESObjectREFR_RestoreRagDollData(PX* pragdata);
 };
 // @fnv 0x00577330
-// src: XBOX_PDB 0x00577330
+// src: XBOX_RETAIL_PDB 0x00577330
 // pdb: TESObjectREFR::RestoreRagDollData | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: pragdata
-void FUN_00577330_cls::TESObjectREFR_RestoreRagDollData(PX* pragdata)
+void RestoreRagDollData_Class::TESObjectREFR_RestoreRagDollData(PX* pragdata)
 {
     if (GetReferenceType())
     {
@@ -5038,7 +5042,7 @@ struct Obj577
     float bhkRigidBody_GethkMaxLinearVelocity();
 };
 // @fnv 0x00577b50
-// src: COMMUNITY 0x00577b50
+// src: XBOX_RETAIL_PDB 0x00577b50
 // pdb: bhkRigidBody::GethkMaxLinearVelocity | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: flv, pb, pdm
 float Obj577::bhkRigidBody_GethkMaxLinearVelocity()
@@ -5062,31 +5066,31 @@ float Obj577::bhkRigidBody_GethkMaxLinearVelocity()
     return result;
 }
 
-struct Dummy_00577bd0
+struct hkpRigidBody_Dummy
 {
     void FindFloatTableIndex(float*);
 };
 
 // @fnv 0x00577bd0
-// src: COMMUNITY 0x00577bd0
+// src: XBOX_DEBUG_PDB 0x00577bd0
 // pdb: hkUFloat8::hkUFloat8 | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: f
-Dummy_00577bd0* __fastcall hkUFloat8_hkUFloat8(Dummy_00577bd0* thisPtr, float afValue)
+hkpRigidBody_Dummy* __fastcall hkUFloat8_hkUFloat8(hkpRigidBody_Dummy* thisPtr, float afValue)
 {
     thisPtr->FindFloatTableIndex(&afValue);
     return thisPtr;
 }
 
-extern float DAT_010c7948[];
+extern float g_afByteToFloatTable[];
 
 // @fnv 0x00577bf0
 // src: GUESS 0x00577bf0 (confidence: medium)
 float __fastcall TESObjectREFR_GetByteIndexedTableValue(unsigned char* pByteIndex)
 {
-    return DAT_010c7948[*pByteIndex];
+    return g_afByteToFloatTable[*pByteIndex];
 }
 
-namespace fnv_00577c10 {
+namespace fnv_getMaxLinearVelocity {
 struct Lst;
 using ::TESForm;
 struct Sub
@@ -5094,15 +5098,15 @@ struct Sub
     int TESObjectREFR_GetByteIndexedTableValue();
 };
 
-}  // namespace fnv_00577c10
+}  // namespace fnv_getMaxLinearVelocity
 
-// Returns the result of FUN_00577bf0 on the object at offset 0xac of the BGSRagdollList's source files.
+// Returns the result of TESObjectREFR_GetByteIndexedTableValue on the object at offset 0xac of the BGSRagdollList's source files.
 // @fnv 0x00577c10
-// src: COMMUNITY 0x00577c10
+// src: XBOX_DEBUG_PDB 0x00577c10
 // pdb: hkpRigidBody::getMaxLinearVelocity | TESObjectREFR.obj | debug, upstream name already matches, high
 int TESDataHandler::hkpRigidBody_getMaxLinearVelocity()
 {
-    return ((fnv_00577c10::Sub*)((char*)((TESForm*)GetBGSRagdollList())->GetSourceFiles() + 0xac))->TESObjectREFR_GetByteIndexedTableValue();
+    return ((fnv_getMaxLinearVelocity::Sub*)((char*)((TESForm*)GetBGSRagdollList())->GetSourceFiles() + 0xac))->TESObjectREFR_GetByteIndexedTableValue();
 }
 
 using ::NiFixedString;
@@ -5118,7 +5122,7 @@ NiFixedString const& __cdecl BSXFlags_Tag(void);
 
 // Reads the BSXFlags extra data from apNode and returns true if GetAddon reports the addon flag.
 // @fnv 0x005784b0
-// src: XBOX_PDB 0x005784b0
+// src: XBOX_RETAIL_PDB 0x005784b0
 // pdb: TESObjectREFR::HasAddonFlags | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apNode
 // pdb locals: pextraData, pbsx
@@ -5141,7 +5145,7 @@ bool __fastcall TESFaction_GetAllowSell(int param_1)
     return (*(unsigned int*)(param_1 + 0x34) & 0x200) ? true : false;
 }
 
-namespace fnv_005789b0 {
+namespace fnv_AddLockChange {
 using ::BGSLoadGameBuffer;
 using ::BGSSaveGameBuffer;
 using ::TESFile;
@@ -5192,7 +5196,7 @@ struct TeleportableReference
 typedef char _sizecheck_DoorTeleportData[sizeof(TeleportableReference) == 32 ? 1 : -1];
 #endif
 #line 5055
-struct FUN_005789b0_shell : public TESObjectREFR
+struct AddLockChange_Class : public TESObjectREFR
 {
     void TESObjectREFR_AddLockChange();
 };
@@ -5231,10 +5235,10 @@ struct RefrExt : public VT18
     ExtraRadioData* GetExtraRadioData();
 };
 // @fnv 0x005789b0
-// src: XBOX_PDB 0x005789b0
+// src: XBOX_RETAIL_PDB 0x005789b0
 // pdb: TESObjectREFR::AddLockChange | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pTel
-void FUN_005789b0_shell::TESObjectREFR_AddLockChange()
+void AddLockChange_Class::TESObjectREFR_AddLockChange()
 {
     LocalBSStringT<char>* radio;
     if (reinterpret_cast<RefrExt*>(this)->GetMyLock())
@@ -5254,7 +5258,7 @@ void FUN_005789b0_shell::TESObjectREFR_AddLockChange()
         }
     }
 }
-}  // namespace fnv_005789b0
+}  // namespace fnv_AddLockChange
 
 // @fnv 0x00579200
 // src: XBOX_PDB 0x00579200
@@ -5270,8 +5274,8 @@ bool __fastcall Actor_IsSleeping(char* pThis)
     return *(int*)(pThis + 0x1ac) == 9 ? true : false;
 }
 
-namespace fnv_0057a3c0 {
-struct FUN_0057a3c0_shell : public TESObjectREFR
+namespace fnv_UpdateAddonNodeSounds {
+struct UpdateAddonNodeSounds_Class : public TESObjectREFR
 {
     void TESObjectREFR_UpdateAddonNodeSounds(bool);
 };
@@ -5284,11 +5288,11 @@ struct TESObjectREFR_Helper
 };
 
 // @fnv 0x0057a3c0
-// src: XBOX_PDB 0x0057a3c0
+// src: XBOX_DEBUG_PDB 0x0057a3c0
 // pdb: TESObjectREFR::UpdateAddonNodeSounds | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: abDetachAll
 // pdb locals: proot
-void FUN_0057a3c0_shell::TESObjectREFR_UpdateAddonNodeSounds(bool abDetachAll)
+void UpdateAddonNodeSounds_Class::TESObjectREFR_UpdateAddonNodeSounds(bool abDetachAll)
 {
     void* proot = ((TESObjectREFR_Helper*)this)->GetReferenceType();
     if (proot && ((TESObjectREFR_Helper*)this)->TESObjectREFR_GetLoadedDataFlag(2))
@@ -5296,9 +5300,9 @@ void FUN_0057a3c0_shell::TESObjectREFR_UpdateAddonNodeSounds(bool abDetachAll)
         ((TESObjectREFR_Helper*)this)->TESObjectREFR_UpdateAddonNodeSoundsRecursive(proot, abDetachAll);
     }
 }
-}  // namespace fnv_0057a3c0
+}  // namespace fnv_UpdateAddonNodeSounds
 
-extern int DAT_01030f14;
+extern int ExtraAnimNoteReceiver_vtable;
 
 using ::BSExtraData;
 
@@ -5313,39 +5317,40 @@ ExtraAnimNoteReceiver::ExtraAnimNoteReceiver(void* receiver)
 
 struct MemberAt8
 {
-    void FUN_0057c700(int, int);
+    void ConstructAnimNoteReceiverArray_Class(int, int);
 };
 
-struct FUN_0057a9d0
+struct IBSAnimNoteReceiver_View
 {
-    FUN_0057a9d0();
-    virtual ~FUN_0057a9d0();
+    IBSAnimNoteReceiver_View();
+    virtual ~IBSAnimNoteReceiver_View();
 };
 
-struct FUN_0057a960 : FUN_0057a9d0
+struct BSAnimNoteReceiver_View : IBSAnimNoteReceiver_View
 {
     int unk4;
     MemberAt8 unk8;
 
-    FUN_0057a960();
-    virtual ~FUN_0057a960();
+    BSAnimNoteReceiver_View();
+    virtual ~BSAnimNoteReceiver_View();
 };
 
 // Constructs the object and initializes the member at offset 8 by calling its method with arguments 0 and 1.
 // @fnv 0x0057a960
+// src: GUESS 0x0057a960 (confidence: medium)
 // pdb: BSAnimNoteReceiver::BSAnimNoteReceiver | TESObjectREFR.obj | debug, object-file run extension, low
-FUN_0057a960::FUN_0057a960()
+BSAnimNoteReceiver_View::BSAnimNoteReceiver_View()
 {
-    unk8.FUN_0057c700(0, 1);
+    unk8.ConstructAnimNoteReceiverArray_Class(0, 1);
 }
 
-extern int DAT_0101fc80;
+extern int IBSAnimNoteReceiver_vtable;
 
 // @fnv 0x0057a9d0
-// src: GUESS 0x0057a9d0 (confidence: low)
-void* __fastcall TESObjectREFR_UpdateState_0057a9d0(void** pThis)
+// src: GUESS 0x0057a9d0 (confidence: medium)
+void* __fastcall ConstructAnimNoteReceiver(void** pThis)
 {
-    *pThis = &DAT_0101fc80;
+    *pThis = &IBSAnimNoteReceiver_vtable;
     return pThis;
 }
 
@@ -5361,7 +5366,7 @@ class TESTopicInfoData;
 class TESQuest;
 class TESTopic;
 class TopicInfoData;
-namespace fnv_0057ace0 {
+namespace fnv_SetSayToTopicInfo {
 struct ActorValueInfo;
 struct CHUNK;
 struct TESFileGroup;
@@ -5378,15 +5383,15 @@ using ::BaseFormComponent;
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 5237
-struct FUN_0057ace0_shell : public TESObjectREFR
+struct SetSayToTopicInfo_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetSayToTopicInfo(TESTopicInfo*);
 };
 
 using ::ExtraDataList;
-extern void FNV2062_ExtraDataList_FUN_0042ec70_target();
-#undef FNV2062_ExtraDataList_FUN_0042ec70
-#define FNV2062_ExtraDataList_FUN_0042ec70 ((void (__thiscall *)(ExtraDataList*, TESTopicInfo*))FNV2062_ExtraDataList_FUN_0042ec70_target)
+extern void FNV2062_ExtraDataList_SetExtraSayToInfoExtra_target();
+#undef SetExtraSayToInfoExtra
+#define SetExtraSayToInfoExtra ((void (__thiscall *)(ExtraDataList*, TESTopicInfo*))FNV2062_ExtraDataList_SetExtraSayToInfoExtra_target)
 
 struct TESObjectREFR_GetExtra_helper
 {
@@ -5417,15 +5422,15 @@ struct TESObjectREFR_vtable_helper
 };
 
 // @fnv 0x0057ace0
-// src: XBOX_PDB 0x0057ace0
+// src: XBOX_RETAIL_PDB 0x0057ace0
 // pdb: TESObjectREFR::SetSayToTopicInfo | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apInfo
-void FUN_0057ace0_shell::TESObjectREFR_SetSayToTopicInfo(TESTopicInfo* apInfo)
+void SetSayToTopicInfo_Class::TESObjectREFR_SetSayToTopicInfo(TESTopicInfo* apInfo)
 {
-    (FNV2062_ExtraDataList_FUN_0042ec70)(reinterpret_cast<const TESObjectREFR_GetExtra_helper*>(this)->GetExtra(), apInfo);
+    (SetExtraSayToInfoExtra)(reinterpret_cast<const TESObjectREFR_GetExtra_helper*>(this)->GetExtra(), apInfo);
     reinterpret_cast<TESObjectREFR_vtable_helper*>(this)->vfn_18(0x80000000);
 }
-}  // namespace fnv_0057ace0
+}  // namespace fnv_SetSayToTopicInfo
 
 class DialogueTopicData;
 class DialogueItem;
@@ -5436,7 +5441,7 @@ class QuestDialogueInfo;
 class TESQuest;
 class TESTopic;
 class TopicInfoArray;
-namespace fnv_0057ad20 {
+namespace fnv_SetSayToTopic {
 using ::Actor;
 struct CHUNK;
 struct TESFileGroup;
@@ -5459,45 +5464,45 @@ using ::TESFullName;
 typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
 #endif
 #line 5310
-struct FUN_0057ad20_shell : public TESObjectREFR
+struct SetSayToTopic_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetSayToTopic(TESTopic*);
 };
 
 using ::ExtraDataList;
-extern void FNV2062_ExtraDataList_FUN_0042ee00_target();
-#undef FNV2062_ExtraDataList_FUN_0042ee00
-#define FNV2062_ExtraDataList_FUN_0042ee00 ((void (__thiscall *)(ExtraDataList const*, TESTopic*))FNV2062_ExtraDataList_FUN_0042ee00_target)
+extern void FNV2062_ExtraDataList_SetExtraSayToTopicOnExtra_target();
+#undef SetExtraSayToTopicOnExtra
+#define SetExtraSayToTopicOnExtra ((void (__thiscall *)(ExtraDataList const*, TESTopic*))FNV2062_ExtraDataList_SetExtraSayToTopicOnExtra_target)
 
-struct VTable_0057ad20
+struct SetSayToTopic_VTable
 {
     void* v[0x48 / 4];
     void(__thiscall* vfn_18)(TESObjectREFR*, unsigned int);
 };
 
 // @fnv 0x0057ad20
-// src: XBOX_PDB 0x0057ad20
+// src: XBOX_RETAIL_PDB 0x0057ad20
 // pdb: TESObjectREFR::SetSayToTopic | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apTopic
-void FUN_0057ad20_shell::TESObjectREFR_SetSayToTopic(TESTopic* apTopic)
+void SetSayToTopic_Class::TESObjectREFR_SetSayToTopic(TESTopic* apTopic)
 {
-    (FNV2062_ExtraDataList_FUN_0042ee00)(reinterpret_cast<const ExtraDataList*>(this)->GetExtra(), apTopic);
-    (*reinterpret_cast<VTable_0057ad20**>(this))->vfn_18(this, 0x80000000);
+    (SetExtraSayToTopicOnExtra)(reinterpret_cast<const ExtraDataList*>(this)->GetExtra(), apTopic);
+    (*reinterpret_cast<SetSayToTopic_VTable**>(this))->vfn_18(this, 0x80000000);
 }
-}  // namespace fnv_0057ad20
+}  // namespace fnv_SetSayToTopic
 
-namespace fnv_0057ad60 {
-struct FUN_0057ad60_shell : public TESObjectREFR
+namespace fnv_SetSayToResponseID {
+struct SetSayToResponseID_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetSayToResponseID(unsigned int);
 };
 
 using ::ExtraDataList;
-extern void FNV2062_ExtraDataList_FUN_0042eec0_target();
-#undef FNV2062_ExtraDataList_FUN_0042eec0
-#define FNV2062_ExtraDataList_FUN_0042eec0 ((void (__thiscall *)(ExtraDataList const*, unsigned int))FNV2062_ExtraDataList_FUN_0042eec0_target)
+extern void FNV2062_ExtraDataList_SetExtraSayToResponseIDOnExtra_target();
+#undef SetExtraSayToResponseIDOnExtra
+#define SetExtraSayToResponseIDOnExtra ((void (__thiscall *)(ExtraDataList const*, unsigned int))FNV2062_ExtraDataList_SetExtraSayToResponseIDOnExtra_target)
 
-struct VTable_0057ad60
+struct SetSayToResponseID_VTable
 {
     virtual void vfn_00();
     virtual void vfn_01();
@@ -5526,54 +5531,54 @@ struct Helper_TESObjectREFR
 };
 
 // @fnv 0x0057ad60
-// src: XBOX_PDB 0x0057ad60
+// src: XBOX_RETAIL_PDB 0x0057ad60
 // pdb: TESObjectREFR::SetSayToResponseID | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: anResponseID
-void FUN_0057ad60_shell::TESObjectREFR_SetSayToResponseID(unsigned int anResponseID)
+void SetSayToResponseID_Class::TESObjectREFR_SetSayToResponseID(unsigned int anResponseID)
 {
-    (FNV2062_ExtraDataList_FUN_0042eec0)(reinterpret_cast<Helper_TESObjectREFR*>(this)->GetExtra(), anResponseID);
-    reinterpret_cast<VTable_0057ad60*>(this)->vfn_18(0x80000000);
+    (SetExtraSayToResponseIDOnExtra)(reinterpret_cast<Helper_TESObjectREFR*>(this)->GetExtra(), anResponseID);
+    reinterpret_cast<SetSayToResponseID_VTable*>(this)->vfn_18(0x80000000);
 }
-}  // namespace fnv_0057ad60
+}  // namespace fnv_SetSayToResponseID
 
-struct FUN_0057b0a0_shell : public TESObjectREFR
+struct GetRelevantWaterHeight_Class : public TESObjectREFR
 {
     float TESObjectREFR_GetRelevantWaterHeight();
 };
 
-extern float const DAT_01015f5c;
+extern float const g_fMaxFallDistance80F_01015f5c;
 
-// Returns the float at offset 8 of the object at this+0x64, or DAT_01015f5c when that pointer is null.
+// Returns the float at offset 8 of the object at this+0x64, or g_fMaxFallDistance80F_01015f5c when that pointer is null.
 // @fnv 0x0057b0a0
 // src: XBOX_PDB 0x0057b0a0
-float FUN_0057b0a0_shell::TESObjectREFR_GetRelevantWaterHeight()
+float GetRelevantWaterHeight_Class::TESObjectREFR_GetRelevantWaterHeight()
 {
-    return *(int*)((char*)this + 0x64) ? *(float*)(*(int*)((char*)this + 0x64) + 8) : DAT_01015f5c;
+    return *(int*)((char*)this + 0x64) ? *(float*)(*(int*)((char*)this + 0x64) + 8) : g_fMaxFallDistance80F_01015f5c;
 }
 
-float __cdecl NI2HK_004a3e90(float);
+float __cdecl xClampHeight_004a3e90(float);
 
-// Stores the result of FUN_004a3e90(afHeight) into the float field at offset 0x53c of pThis.
+// Stores the result of xClampHeight(afHeight) into the float field at offset 0x53c of pThis.
 // @fnv 0x0057b1d0
-// src: XBOX_PDB 0x0057b1d0
+// src: XBOX_DEBUG_PDB 0x0057b1d0
 // pdb: bhkCharacterController::SetWaterHeight | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: afHeight
 void __fastcall bhkCharacterController_SetWaterHeight(char* pThis, float afHeight)
 {
-    *(float*)(pThis + 0x53c) = NI2HK_004a3e90(afHeight);
+    *(float*)(pThis + 0x53c) = xClampHeight_004a3e90(afHeight);
 }
 
-struct FUN_0057bd10_S
+struct BSSoundHandle_BSSoundHandle_Class
 {
     int a;
     char b;
     int c;
-    FUN_0057bd10_S* BSSoundHandle_BSSoundHandle(int v);
+    BSSoundHandle_BSSoundHandle_Class* BSSoundHandle_BSSoundHandle(int v);
 };
 // Stores v in a, sets b and c to 0, and returns this.
 // @fnv 0x0057bd10
 // src: XBOX_PDB 0x0057bd10
-FUN_0057bd10_S* FUN_0057bd10_S::BSSoundHandle_BSSoundHandle(int aiValue)
+BSSoundHandle_BSSoundHandle_Class* BSSoundHandle_BSSoundHandle_Class::BSSoundHandle_BSSoundHandle(int aiValue)
 {
     a = aiValue;
     b = 0;
@@ -5582,7 +5587,7 @@ FUN_0057bd10_S* FUN_0057bd10_S::BSSoundHandle_BSSoundHandle(int aiValue)
 }
 
 struct TESTopic;
-struct FUN_0057bd40_shell : public TESObjectREFR
+struct GetSayToTopic_Class : public TESObjectREFR
 {
     TESTopic* GetSayToTopic();
 };
@@ -5600,9 +5605,9 @@ struct TESObjectREFR_Access
 }
 
 // @fnv 0x0057bd40
-// src: GUESS 0x00572750 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x0057bd40
 // pdb: TESObjectREFR::GetSayToTopic | TESObjectREFR.obj | debug, call graph, medium
-TESTopic* FUN_0057bd40_shell::GetSayToTopic()
+TESTopic* GetSayToTopic_Class::GetSayToTopic()
 {
     return ExtraDataList_GetExtraSayToTopic(reinterpret_cast<const TESObjectREFR_Access*>(this)->GetExtra());
 }
@@ -5611,7 +5616,7 @@ class BSSoundHandle;
 class BaseProcess;
 class TESIdleForm;
 class TESTopic;
-namespace fnv_0057bd60 {
+namespace fnv_EffectSetting_SetLight {
 struct DialogueResponse;
 using ::MobileObject;
 using ::NiAVObject;
@@ -5646,12 +5651,12 @@ void Dummy::EffectSetting_SetLight(MobileObject* apMobileObject)
 {
     m_pMobileObject = apMobileObject;
 }
-}  // namespace fnv_0057bd60
+}  // namespace fnv_EffectSetting_SetLight
 
 void* __cdecl operator new(unsigned int);
-extern float const DAT_01015f5c;
+extern float const g_fMaxFallDistance80F_01015f5c;
 float __fastcall TESObjectCELL_GetWaterHeight(void*);
-void* __fastcall FUN_0057c2a0(void*);
+void* __fastcall LOADED_REF_DATA(void*);
 
 
 using ::BSOcclusionPlane;
@@ -5674,12 +5679,12 @@ struct TempLoadedRefData
     LocalNiPointer<NiNode> spNode18;
     TempLoadedRefData()
     {
-        FUN_0057c2a0(this);
+        LOADED_REF_DATA(this);
     }
 };
 
 // @fnv 0x0057c180
-// src: XBOX_PDB 0x0057c180
+// src: XBOX_RETAIL_PDB 0x0057c180
 // pdb: TESObjectREFR::CreateLoadedData | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pcell
 void __fastcall TESObjectREFR_CreateLoadedData(char* this_ptr)
@@ -5691,7 +5696,7 @@ void __fastcall TESObjectREFR_CreateLoadedData(char* this_ptr)
         (*(TempLoadedRefData**)(this_ptr + 0x64))->unk04 = 0;
         TESObjectCELL* pcell = (TESObjectCELL*)((BSOcclusionPlane*)this_ptr)->GetCullResult();
         (*(TempLoadedRefData**)(this_ptr + 0x64))->unk08 =
-            (pcell && pcell->HasWater()) ? TESObjectCELL_GetWaterHeight(pcell) : DAT_01015f5c;
+            (pcell && pcell->HasWater()) ? TESObjectCELL_GetWaterHeight(pcell) : g_fMaxFallDistance80F_01015f5c;
         (*(TempLoadedRefData**)(this_ptr + 0x64))->unk0c = -1.0f;
         (*(TempLoadedRefData**)(this_ptr + 0x64))->unk10 = 0;
         (*(TempLoadedRefData**)(this_ptr + 0x64))->spNode14 = 0;
@@ -5699,26 +5704,27 @@ void __fastcall TESObjectREFR_CreateLoadedData(char* this_ptr)
     }
 }
 
-struct GlobalObject_00633c90
+struct Init_GlobalObject_00633c90
 {
     int m_val;
-    GlobalObject_00633c90(int = 0);
-    ~GlobalObject_00633c90();
+    Init_GlobalObject_00633c90(int = 0);
+    ~Init_GlobalObject_00633c90();
 };
 
-struct FUN_0057c2a0
+struct LOADED_REF_DATA
 {
     char pad00[0x14];
-    GlobalObject_00633c90 field14;
-    GlobalObject_00633c90 field18;
+    Init_GlobalObject_00633c90 field14;
+    Init_GlobalObject_00633c90 field18;
 
-    FUN_0057c2a0();
+    LOADED_REF_DATA();
 };
 
-// Default-constructs the two GlobalObject_00633c90 members at offsets 0x14 and 0x18.
+// Default-constructs the two Init_GlobalObject_00633c90 members at offsets 0x14 and 0x18.
 // @fnv 0x0057c2a0
+// src: XBOX_DEBUG_PDB 0x0057c2a0
 // pdb: LOADED_REF_DATA::LOADED_REF_DATA | TESObjectREFR.obj | debug, object-file gap fill, medium
-FUN_0057c2a0::FUN_0057c2a0()
+LOADED_REF_DATA::LOADED_REF_DATA()
 {}
 
 struct NiNodeX;
@@ -5732,19 +5738,19 @@ struct Obj57
     char pad[0x14];
     NiPtrX a;
     NiPtrX b;
-    void* FUN_0057c370(int f);
+    void* DeleteLoadedRefData(int f);
 };
-struct FUN_0057c300_cls
+struct FreeLoadedData_Class
 {
     char pad[0x64];
     Obj57* obj;
     void TESObjectREFR_FreeLoadedData();
 };
-// If obj is set, clears its two NiPtr fields, calls FUN_0057c370(1) on it, then sets obj to null.
+// If obj is set, clears its two NiPtr fields, calls DeleteLoadedRefData(1) on it, then sets obj to null.
 // @fnv 0x0057c300
-// src: XBOX_PDB 0x0057c300
+// src: XBOX_RETAIL_PDB 0x0057c300
 // pdb: TESObjectREFR::FreeLoadedData | TESObjectREFR.obj | retail, upstream name already matches, high
-void FUN_0057c300_cls::TESObjectREFR_FreeLoadedData()
+void FreeLoadedData_Class::TESObjectREFR_FreeLoadedData()
 {
     Obj57* q;
     if (obj)
@@ -5754,7 +5760,7 @@ void FUN_0057c300_cls::TESObjectREFR_FreeLoadedData()
         Obj57* p;
         p = obj;
         q = p;
-        q ? q->FUN_0057c370(1) : 0;
+        q ? q->DeleteLoadedRefData(1) : 0;
         obj = 0;
     }
 }
@@ -5767,9 +5773,9 @@ int __fastcall Character_GetBiped(char* pThis)
 }
 
 // @fnv 0x006a9540
-// src: XBOX_PDB 0x006a9540
+// src: XBOX_DEBUG_PDB 0x006a9540
 // pdb: NiAVObject::GetLocalTransform | Main.obj | debug, call graph, medium
-void* __fastcall NiAVObject_GetRotate_006a9540(char* pThis)
+void* __fastcall NiAVObject_GetLocalTransform(char* pThis)
 {
     return pThis + 0x34;
 }
@@ -5801,7 +5807,7 @@ class TESObject;
 class TESObjectLAND;
 class TESRegionObjectBase;
 struct TESWaterForm;
-namespace fnv_006dcbb0 {
+namespace fnv_PathingLocation {
 using ::Actor;
 using ::BGSEncounterZone;
 using ::BGSLoadGameBuffer;
@@ -5863,16 +5869,16 @@ typedef char _sizecheck_TESTexture[sizeof(TESTexture) == 12 ? 1 : -1];
 #line 5696
 
 
-extern int DAT_0102583c;
-void __fastcall _ref_006815c0(void* pThis);
+extern int PathingLocation_vtable;
+void __fastcall GetItem_ref_006815c0(void* pThis);
 
 // @fnv 0x006dcbb0
-// src: GUESS 0x006dcbb0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x006dcbb0
 // pdb: PathingLocation::PathingLocation | PathingLocation.obj | debug, call graph, medium
-PathingLocation* __fastcall TESObjectREFR_UpdateState_006dcbb0(PathingLocation* pThis)
+PathingLocation* __fastcall PathingLocation_Construct(PathingLocation* pThis)
 {
-    *(int**)pThis = &DAT_0102583c;
-    (fnv_006dcbb0::_ref_006815c0)(&pThis->Location);
+    *(int**)pThis = &PathingLocation_vtable;
+    (fnv_PathingLocation::GetItem_ref_006815c0)(&pThis->Location);
     *(float*)((char*)&pThis->Location + 0) = 3.4028234663852886e+38f;
     *(float*)((char*)&pThis->Location + 4) = 3.4028234663852886e+38f;
     *(float*)((char*)&pThis->Location + 8) = 3.4028234663852886e+38f;
@@ -5885,23 +5891,23 @@ PathingLocation* __fastcall TESObjectREFR_UpdateState_006dcbb0(PathingLocation* 
     pThis->uiFlags = 0;
     return pThis;
 }
-}  // namespace fnv_006dcbb0
+}  // namespace fnv_PathingLocation
 
-struct Node_00837410
+struct BSSimpleList_float_RemoveAll_Node
 {
     float m_item;
-    Node_00837410* m_pkNext;
-    ~Node_00837410();
+    BSSimpleList_float_RemoveAll_Node* m_pkNext;
+    ~BSSimpleList_float_RemoveAll_Node();
 };
 
 // Deletes each node in the linked list after pThis, then resets m_item to 0.0f.
 // @fnv 0x00837410
 // src: COMMUNITY 0x00837410
-void __fastcall BSSimpleList_float_RemoveAll(Node_00837410* pThis)
+void __fastcall BSSimpleList_float_RemoveAll(BSSimpleList_float_RemoveAll_Node* pThis)
 {
     while (pThis->m_pkNext)
     {
-        Node_00837410* pkSave = pThis->m_pkNext->m_pkNext;
+        BSSimpleList_float_RemoveAll_Node* pkSave = pThis->m_pkNext->m_pkNext;
         pThis->m_pkNext->m_pkNext = 0;
         delete pThis->m_pkNext;
         pThis->m_pkNext = pkSave;
@@ -5909,13 +5915,13 @@ void __fastcall BSSimpleList_float_RemoveAll(Node_00837410* pThis)
     pThis->m_item = 0.0f;
 }
 
-struct FUN_0086a830_S
+struct GetIsChildSize_Class
 {
     char TESObjectREFR_GetIsChildSize(int a);
 };
 // @fnv 0x0086a830
-// src: COMMUNITY 0x0086a830
-char FUN_0086a830_S::TESObjectREFR_GetIsChildSize(int a)
+// src: GUESS 0x0086a830 (confidence: medium)
+char GetIsChildSize_Class::TESObjectREFR_GetIsChildSize(int a)
 {
     char r = 0;
     return r;
@@ -5962,7 +5968,7 @@ class WeaponObject;
 class bhkRagdollController;
 class hkpRigidBody;
 class Sky;
-namespace fnv_0088b4e0 {
+namespace fnv_UpdateRefLight_0088b4e0 {
 using ::Actor;
 using ::ActorMover;
 
@@ -6012,7 +6018,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_0088b4e0_shell : public TESObjectREFR
+struct UpdateRefLight_Class_0088b4e0 : public TESObjectREFR
 {
     TESObjectREFR* Actor_UpdateRefLight(TESBoundObject*, ExtraDataList*, int, bool, bool, TESObjectREFR*, void*, void*, bool,
                                 bool);
@@ -6029,7 +6035,7 @@ struct TESObjectREFR_Helper : public TESObjectREFR
 
 // Reads the extra data list via GetExtra and calls GetLogDate on the reference, discarding both results.
 // @fnv 0x0088b4e0
-// src: COMMUNITY 0x0088b4e0
+// src: XBOX_DEBUG_PDB 0x0088b4e0
 // pdb: Actor::UpdateRefLight | Actor.obj | debug, upstream name already matches, high
 // pdb locals: pproc, plightdata
 void __fastcall Actor_UpdateRefLight(TESObjectREFR_Helper* pThis)
@@ -6037,12 +6043,12 @@ void __fastcall Actor_UpdateRefLight(TESObjectREFR_Helper* pThis)
     int v1 = (ExtraDataList_GetLight)(pThis->GetExtra());
     Sky* v2 = (Sky*)((TES*)pThis)->GetLogDate();
 }
-}  // namespace fnv_0088b4e0
+}  // namespace fnv_UpdateRefLight_0088b4e0
 
 using ::ActorMover;
 
 // @fnv 0x008b3ad0
-// src: XBOX_PDB 0x008b3ad0
+// src: XBOX_DEBUG_PDB 0x008b3ad0
 // pdb: Actor::ForceStopMoving | Actor.obj | debug, upstream name already matches, high
 void __fastcall Actor_ForceStopMoving(void* thisPtr)
 {
@@ -6086,7 +6092,7 @@ class TrespassPackage;
 class WeaponObject;
 class bhkRagdollController;
 class hkpRigidBody;
-namespace fnv_008be4f0 {
+namespace fnv_IsParalyzed {
 using ::Actor;
 using ::ActorMover;
 
@@ -6128,7 +6134,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_008be4f0_shell : public TESObjectREFR
+struct IsParalyzed_Class : public TESObjectREFR
 {
     BSAnimNoteReceiver* Actor_IsParalyzed();
 };
@@ -6160,7 +6166,7 @@ struct DummyActor : public TESObjectREFR
 };
 
 // @fnv 0x008be4f0
-// src: COMMUNITY 0x008be4f0
+// src: XBOX_RETAIL_PDB 0x008be4f0
 // pdb: Actor::IsParalyzed | Actor.obj | retail, upstream name already matches, high
 bool __fastcall Actor_IsParalyzed(DummyActor* pThis)
 {
@@ -6173,7 +6179,7 @@ bool __fastcall Actor_IsParalyzed(DummyActor* pThis)
 
     return pThis->vfptr_avo->vfn_1c(reinterpret_cast<ActorValueOwner*>(&pThis->vfptr_avo)) > _gModifierZero;
 }
-}  // namespace fnv_008be4f0
+}  // namespace fnv_IsParalyzed
 
 struct Arg8E
 {
@@ -6192,16 +6198,16 @@ struct Inner8E
     float f1c;
     bool CachedValues_IsDirty(int a);
 };
-struct FUN_008be5a0_cls
+struct BaseProcess_GetParalysis_Class
 {
     char pad[0x2c];
     Inner8E* inner;
     float BaseProcess_GetParalysis(Arg8E* a);
 };
-// Returns 0.0f if inner is null; otherwise returns inner->f1c unless inner->FUN_00884e90(0x20) is true, in which case it returns a->V1c().
+// Returns 0.0f if inner is null; otherwise returns inner->f1c unless inner->CachedValues_IsDirty(0x20) is true, in which case it returns a->V1c().
 // @fnv 0x008be5a0
 // src: COMMUNITY 0x008be5a0
-float FUN_008be5a0_cls::BaseProcess_GetParalysis(Arg8E* apArg)
+float BaseProcess_GetParalysis_Class::BaseProcess_GetParalysis(Arg8E* apArg)
 {
     return !inner ? 0.0f : (!inner->CachedValues_IsDirty(0x20) ? inner->f1c : apArg->V1c());
 }
@@ -6210,7 +6216,7 @@ struct Sky;
 
 using ::TES;
 
-struct VTable_008c13d0_2
+struct Actor_VTable_2
 {
     virtual void pad000();
     virtual void pad004();
@@ -6524,7 +6530,7 @@ struct VTable_008c13d0_2
     virtual unsigned char* v4d4();
 };
 
-struct VTable_008c13d0_1
+struct Actor_VTable_1
 {
     virtual void pad000();
     virtual void pad004();
@@ -6664,17 +6670,17 @@ struct VTable_008c13d0_1
 
 // Returns true when v214() is not 0, 4 or 9 and the log date's v4d4() buffer exists with byte 0xe at most 0x14.
 // @fnv 0x008c13d0
-// src: XBOX_PDB 0x008c13d0
+// src: XBOX_RETAIL_PDB 0x008c13d0
 // pdb: Actor::IsTryingToEnterFurniture | Actor.obj | retail, upstream name already matches, high
 // pdb locals: bflag
-bool __fastcall Actor_IsTryingToEnterFurniture(VTable_008c13d0_1* pThis)
+bool __fastcall Actor_IsTryingToEnterFurniture(Actor_VTable_1* pThis)
 {
     bool bHasResultObj = false;
     if (pThis->v214() != 0 && pThis->v214() != 4 && pThis->v214() != 9)
     {
-        if (((VTable_008c13d0_2*)((TES*)pThis)->GetLogDate())->v4d4() != 0)
+        if (((Actor_VTable_2*)((TES*)pThis)->GetLogDate())->v4d4() != 0)
         {
-            if (((VTable_008c13d0_2*)((TES*)pThis)->GetLogDate())->v4d4()[0xe] <= 0x14)
+            if (((Actor_VTable_2*)((TES*)pThis)->GetLogDate())->v4d4()[0xe] <= 0x14)
             {
                 bHasResultObj = true;
             }
@@ -7069,7 +7075,7 @@ struct Holder
     virtual void v380();
     virtual void V5f4(void* e);
 };
-struct FUN_009335b0_cls
+struct MobileObject_View
 {
     char pad[0x68];
     Holder* holder;
@@ -7078,11 +7084,11 @@ struct FUN_009335b0_cls
     ::NiAVObject* MobileObject_Load3D(unsigned char abBackgroundLoading);
 };
 // @fnv 0x009335b0
-// src: XBOX_PDB 0x009335b0
+// src: XBOX_RETAIL_PDB 0x009335b0
 // pdb: MobileObject::Load3D | MobileObject.obj | retail, upstream name already matches, high
 // pdb params: abBackgroundLoading
 // pdb locals: p3D, pextraData, pbsBound
-::NiAVObject* FUN_009335b0_cls::MobileObject_Load3D(unsigned char abBackgroundLoading)
+::NiAVObject* MobileObject_View::MobileObject_Load3D(unsigned char abBackgroundLoading)
 {
     ::NiAVObject* obj = TESObjectREFR_Load3D(abBackgroundLoading);
     SetReferenceFlag(false);
@@ -7098,7 +7104,7 @@ struct FUN_009335b0_cls
     return obj;
 }
 
-namespace fnv_00950b60 {
+namespace fnv_PlayerCharacter_Get3D {
 template <typename T> class LocalBSStringT
 {
   public:
@@ -7115,10 +7121,10 @@ const char* __fastcall PlayerCharacter_Get3D(TESObjectREFR* apThis)
         return *(LocalBSStringT<char>*)((char*)apThis + 0x694);
     return TESObjectREFR_Get3D(apThis);
 }
-}  // namespace fnv_00950b60
+}  // namespace fnv_PlayerCharacter_Get3D
 
 struct NiStream;
-namespace fnv_0098ddd0 {
+namespace fnv_ClearClusters {
 struct blob12
 {
     char b[12];
@@ -7131,9 +7137,10 @@ typedef char _sizecheck_NiPoint3[sizeof(NiPoint3) == 12 ? 1 : -1];
 
 // Copies the 12-byte position from arPos into the FurnitureMark's Position field.
 
-}  // namespace fnv_0098ddd0
+}  // namespace fnv_ClearClusters
 
 // @fnv 0x0098ddd0
+// src: XBOX_DEBUG_PDB 0x0098ddd0
 // pdb: CombatGroup::ClearClusters | CombatGroup.obj | debug, object-file gap fill, medium
 // pdb locals: i
 void FurnitureMark::SetPosition(void* arPos)
@@ -7142,7 +7149,7 @@ void FurnitureMark::SetPosition(void* arPos)
 }
 
 unsigned int __fastcall _FNV_GetFormType(void*);
-extern const float g_011c5aa8_arg1;
+extern const float fMsTriangleCount_default;
 bool __cdecl FloatEQ(float, float, float);
 struct HealthForm
 {
@@ -7156,10 +7163,10 @@ struct ExtraL
 {
     void ExtraDataList_SetOwnership(void*);
     void ExtraDataList_SetGlobal(int);
-    void FUN_004198a0(int);
+    void SetRank_Class(int);
     void SetExtraHealth(float);
 };
-struct Fn40ea20
+struct ContainerItemExtra_Fn
 {
     void* form;
     int count;
@@ -7168,11 +7175,11 @@ struct Fn40ea20
 };
 // Applies the stored form, count and health to an ExtraL: sets the form, dispatches count by form type, and sets extra health scaled by the form's health.
 // @fnv 0x0040ea20
-// src: XBOX_PDB 0x0040ea20
+// src: XBOX_RETAIL_PDB 0x0040ea20
 // pdb: ContainerItemExtra::AddToExtraDataList | ContainerItemExtra.obj | retail, upstream name already matches, high
 // pdb params: apExtra, apHealthForm
 // pdb locals: ibasehealth, fhealth
-void Fn40ea20::ContainerItemExtra_AddToExtraDataList(ExtraL* apExtra, HealthForm* apHealthForm)
+void ContainerItemExtra_Fn::ContainerItemExtra_AddToExtraDataList(ExtraL* apExtra, HealthForm* apHealthForm)
 {
     unsigned int uiBaseHealth;
     float fScaledHealth;
@@ -7189,13 +7196,13 @@ void Fn40ea20::ContainerItemExtra_AddToExtraDataList(ExtraL* apExtra, HealthForm
                 break;
             case 8:
                 if (count != -1)
-                    apExtra->FUN_004198a0(count);
+                    apExtra->SetRank_Class(count);
                 break;
             }
         }
         if (apHealthForm)
         {
-            if (!FloatEQ(health, 1.0f, g_011c5aa8_arg1))
+            if (!FloatEQ(health, 1.0f, fMsTriangleCount_default))
             {
                 uiBaseHealth = apHealthForm->GetHealth();
                 if (uiBaseHealth)
@@ -7208,7 +7215,7 @@ void Fn40ea20::ContainerItemExtra_AddToExtraDataList(ExtraL* apExtra, HealthForm
     }
 }
 
-namespace fnv_0047a520 {
+namespace fnv_GetSequenceByName {
 using ::NiFixedString;
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 7045
@@ -7221,7 +7228,7 @@ struct NFSHelper : public NiFixedString
 {
     operator char const*() const;
 };
-struct Fn47a520
+struct NiControllerManager_Fn
 {
     char _p[0x50];
     DummyPointerMap map;
@@ -7229,29 +7236,29 @@ struct Fn47a520
 };
 // Looks up the string key of name in map and returns the stored value, or 0 if not found.
 // @fnv 0x0047a520
-// src: XBOX_PDB 0x0047a520
+// src: XBOX_DEBUG_PDB 0x0047a520
 // pdb: NiControllerManager::GetSequenceByName | BGSOpenCloseForm.obj | debug, upstream name already matches, high
 // pdb params: kName
 // pdb locals: pkSequence
-unsigned int Fn47a520::NiControllerManager_GetSequenceByName(NFSHelper* name)
+unsigned int NiControllerManager_Fn::NiControllerManager_GetSequenceByName(NFSHelper* name)
 {
     unsigned int value;
     if (map.GetAt((unsigned int)(char const*)*name, value))
         return value;
     return 0;
 }
-}  // namespace fnv_0047a520
+}  // namespace fnv_GetSequenceByName
 
 class TESObjectSTAT;
-namespace fnv_0055d6d0 {
-struct FUN_00565090_shell;
-TESObjectSTAT* __fastcall _FNV_GetObjectReference(FUN_00565090_shell*);
-struct FUN_00565090_shell
+namespace fnv_UpdateLODMultInvisibility {
+struct GetIsInvisibleLODMultType_Class;
+TESObjectSTAT* __fastcall _FNV_GetObjectReference(GetIsInvisibleLODMultType_Class*);
+struct GetIsInvisibleLODMultType_Class
 {
     bool TESObjectREFR_GetIsInvisibleLODMultType();
 };
 using ::BSFadeNode;
-struct FUN_00705b10_Dummy
+struct SetGamepadState_Dummy
 {
     void Set(int);
 };
@@ -7271,10 +7278,10 @@ struct NodeObj
 void __fastcall BSFadeNode_TurnFadeNodeOn(BSFadeNode_Dummy*);
 void __fastcall BSFadeNode_TurnFadeNodeOff(void*);
 // @fnv 0x0055d6d0
-// src: COMMUNITY 0x0055d6d0
+// src: XBOX_RETAIL_PDB 0x0055d6d0
 // pdb: UpdateLODMultInvisibility | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: pObjectREFR, p3D
-void __cdecl UpdateLODMultInvisibility(FUN_00565090_shell* pObjectREFR, NodeObj* p3D)
+void __cdecl UpdateLODMultInvisibility(GetIsInvisibleLODMultType_Class* pObjectREFR, NodeObj* p3D)
 {
     if (p3D)
     {
@@ -7288,12 +7295,12 @@ void __cdecl UpdateLODMultInvisibility(FUN_00565090_shell* pObjectREFR, NodeObj*
                 {
                     if (wanted)
                     {
-                        ((FUN_00705b10_Dummy*)fade)->Set(9);
+                        ((SetGamepadState_Dummy*)fade)->Set(9);
                         BSFadeNode_TurnFadeNodeOff(fade);
                     }
                     else
                     {
-                        ((FUN_00705b10_Dummy*)fade)->Set(TESLODH::GetModelResourceType(_FNV_GetObjectReference(pObjectREFR)));
+                        ((SetGamepadState_Dummy*)fade)->Set(TESLODH::GetModelResourceType(_FNV_GetObjectReference(pObjectREFR)));
                         BSFadeNode_TurnFadeNodeOn((BSFadeNode_Dummy*)fade);
                     }
                 }
@@ -7301,7 +7308,7 @@ void __cdecl UpdateLODMultInvisibility(FUN_00565090_shell* pObjectREFR, NodeObj*
         }
     }
 }
-}  // namespace fnv_0055d6d0
+}  // namespace fnv_UpdateLODMultInvisibility
 
 class TESObjectSTAT;
 TESObjectSTAT* __fastcall _FNV_GetObjectReference(TESObjectREFR*);
@@ -7311,15 +7318,15 @@ struct TesobjectrefrOffset08View
 {
     unsigned int GetFlags();
 };
-struct Fn564ab0 : public TESObjectREFR
+struct TESObjectREFR_Fn : public TESObjectREFR
 {
     bool TESObjectREFR_GetMotionBlur();
 };
 // @fnv 0x00564ab0
-// src: COMMUNITY 0x00564ab0
+// src: XBOX_DEBUG_PDB 0x00564ab0
 // pdb: TESObjectREFR::GetMotionBlur | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: iflags
-bool Fn564ab0::TESObjectREFR_GetMotionBlur()
+bool TESObjectREFR_Fn::TESObjectREFR_GetMotionBlur()
 {
     if (_FNV_GetObjectReference(this) && (::_FNV_GetFormType)(_FNV_GetObjectReference(this)) != 0x22)
         return false;
@@ -7330,10 +7337,10 @@ bool Fn564ab0::TESObjectREFR_GetMotionBlur()
         return false;
 }
 
-namespace fnv_005672c0 {
+namespace fnv_EndSequence {
 int __cdecl _stricmp(const char*, const char*);
 unsigned int __fastcall _FNV_GetFormType(void*);
-extern const char* DAT_01197b5c;
+extern const char* g_pEndAnimSequenceName;
 using ::NiFixedString;
 using ::NiAVObject;
 struct RoomH
@@ -7348,7 +7355,7 @@ struct TQI
 
 bool __cdecl IsConditionMet();
 void __cdecl bhkWorld_Activate(NiAVObject*, bool, bool, int);
-struct Fn5672c0
+struct EndSequence_Fn
 {
     virtual void v0();
     virtual void v1();
@@ -7474,16 +7481,16 @@ struct Fn5672c0
     void TESObjectREFR_EndSequence(NiAVObject* apSequence);
 };
 // @fnv 0x005672c0
-// src: XBOX_PDB 0x005672c0
+// src: XBOX_RETAIL_PDB 0x005672c0
 // pdb: TESObjectREFR::EndSequence | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apSequence
-void Fn5672c0::TESObjectREFR_EndSequence(NiAVObject* apSequence)
+void EndSequence_Fn::TESObjectREFR_EndSequence(NiAVObject* apSequence)
 {
     switch ((_FNV_GetFormType)(form))
     {
     case 0x15:
     case 0x1c:
-        if ((_stricmp)(apSequence->GetName(), DAT_01197b5c) == 0 && room && room->GetRoomId())
+        if ((_stricmp)(apSequence->GetName(), g_pEndAnimSequenceName) == 0 && room && room->GetRoomId())
         {
             bhkWorld_Activate(v116(), true, true, 1);
             if (IsConditionMet())
@@ -7500,10 +7507,10 @@ void Fn5672c0::TESObjectREFR_EndSequence(NiAVObject* apSequence)
         break;
     }
 }
-}  // namespace fnv_005672c0
+}  // namespace fnv_EndSequence
 
 class TESObjectSTAT;
-namespace fnv_00567f80 {
+namespace fnv_GetMarkerUsed {
 using ::BSExtraData;
 using ::BaseExtraList;
 TESObjectSTAT* __fastcall _FNV_GetObjectReference(void*);
@@ -7516,17 +7523,17 @@ struct MarkH
 {
     bool IsUsedMarker(unsigned int);
 };
-struct Fn567f80 : public XActor
+struct GetMarkerUsed_Fn : public XActor
 {
     bool TESObjectREFR_GetMarkerUsed(unsigned int aiMarkerIndex, bool abIgnoreReservations);
 };
 // Checks extra data 0x12 for the marker index, falling back to extra data 0x82 unless reservations are ignored; returns whether either matched.
 // @fnv 0x00567f80
-// src: XBOX_PDB 0x00567f80
+// src: XBOX_RETAIL_PDB 0x00567f80
 // pdb: TESObjectREFR::GetMarkerUsed | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aiMarkerIndex, abIgnoreReservations
 // pdb locals: pextra, preserved, bretval
-bool Fn567f80::TESObjectREFR_GetMarkerUsed(unsigned int aiMarkerIndex, bool abIgnoreReservations)
+bool GetMarkerUsed_Fn::TESObjectREFR_GetMarkerUsed(unsigned int aiMarkerIndex, bool abIgnoreReservations)
 {
     bool bretval = false;
     BSExtraData* pextra = GetExtra()->GetExtraData(0x12);
@@ -7537,32 +7544,32 @@ bool Fn567f80::TESObjectREFR_GetMarkerUsed(unsigned int aiMarkerIndex, bool abIg
         bretval = ((MarkH*)preserved)->IsUsedMarker(aiMarkerIndex);
     return bretval;
 }
-}  // namespace fnv_00567f80
+}  // namespace fnv_GetMarkerUsed
 
-namespace fnv_00568fa0 {
+namespace fnv_GetLinkedDoorTeleportPosition {
 using ::NiPoint3;
 extern NiPoint3 _NiPoint3_ZERO;
 struct DTDH
 {
     NiPoint3 const& GetPosition();
 };
-struct Fn568fa0;
+struct GetLinkedDoorTeleportPosition_Fn;
 struct Flt
 {
-    operator Fn568fa0*() const;
+    operator GetLinkedDoorTeleportPosition_Fn*() const;
 };
-struct Fn568fa0
+struct GetLinkedDoorTeleportPosition_Fn
 {
     Flt* GetExtraRadioData();
     NiPoint3 const& TESObjectREFR_GetLinkedDoorTeleportPosition();
 };
 // @fnv 0x00568fa0
-// src: XBOX_PDB 0x00568fa0
+// src: XBOX_RETAIL_PDB 0x00568fa0
 // pdb: TESObjectREFR::GetLinkedDoorTeleportPosition | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pDoorRef, pTel
-NiPoint3 const& Fn568fa0::TESObjectREFR_GetLinkedDoorTeleportPosition()
+NiPoint3 const& GetLinkedDoorTeleportPosition_Fn::TESObjectREFR_GetLinkedDoorTeleportPosition()
 {
-    Fn568fa0* m_pDoorRef;
+    GetLinkedDoorTeleportPosition_Fn* m_pDoorRef;
     Flt* pTel = GetExtraRadioData();
     m_pDoorRef = 0;
     if (pTel)
@@ -7577,14 +7584,14 @@ NiPoint3 const& Fn568fa0::TESObjectREFR_GetLinkedDoorTeleportPosition()
     }
     return _NiPoint3_ZERO;
 }
-}  // namespace fnv_00568fa0
+}  // namespace fnv_GetLinkedDoorTeleportPosition
 
 using ::NiAVObject;
 struct PropHelper
 {
     void* GetProperty(unsigned int);
 };
-struct Fake_FUN_004a2020
+struct BSShaderProperty_Fake_FUN
 {
     bool GetFlag(unsigned int) const;
 };
@@ -7596,7 +7603,7 @@ struct NiNodeHelper
 unsigned int NiShadeProperty_GetType();
 // Checks whether apObj or any child node has a property whose flag 0x1d is set, recursing through children.
 // @fnv 0x00569410
-// src: XBOX_PDB 0x00569410
+// src: XBOX_RETAIL_PDB 0x00569410
 // pdb: FindEmittanceProperty | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apObj
 // pdb locals: bfound, pprop, pnode, icount, i
@@ -7605,7 +7612,7 @@ bool FindEmittanceProperty(NiAVObject* apObj)
     bool bfound = false;
     if (apObj)
     {
-        Fake_FUN_004a2020* pprop = (Fake_FUN_004a2020*)((PropHelper*)apObj)->GetProperty(NiShadeProperty_GetType());
+        BSShaderProperty_Fake_FUN* pprop = (BSShaderProperty_Fake_FUN*)((PropHelper*)apObj)->GetProperty(NiShadeProperty_GetType());
         if (pprop && pprop->GetFlag(0x1d))
         {
             bfound = true;
@@ -7635,15 +7642,15 @@ struct XActor
 {
     const XExtraList* GetExtra() const;
 };
-struct Fn56ac90 : public XActor
+struct GetEnableStateChildList_Fn : public XActor
 {
     void* TESObjectREFR_GetEnableStateChildList();
 };
 void* __fastcall ExtraDataList_GetEnableStateChildren(const XExtraList*);
 // @fnv 0x0056ac90
-// src: COMMUNITY 0x0056ac90
+// src: XBOX_DEBUG_PDB 0x0056ac90
 // pdb: TESObjectREFR::GetEnableStateChildList | TESObjectREFR.obj | debug, upstream name already matches, high
-void* Fn56ac90::TESObjectREFR_GetEnableStateChildList()
+void* GetEnableStateChildList_Fn::TESObjectREFR_GetEnableStateChildList()
 {
     return ExtraDataList_GetEnableStateChildren(GetExtra());
 }
@@ -7652,48 +7659,48 @@ struct M3
 {
     float a, b, c, d, e, f, g, h, i;
 };
-void __fastcall _ref_006815c0(void* pThis);
+void __fastcall GetItem_ref_006815c0(void* pThis);
 struct NiMatrix3Helper
 {
-    void FUN_00a59540(float, float, float);
+    void FromEulerAnglesXYZ(float, float, float);
 };
 // Builds a rotation matrix from the object's angles, using only the z angle when the virtual check at vtable slot 0x40 returns true.
 // @fnv 0x0056fa00
-// src: COMMUNITY 0x0056fa00
+// src: XBOX_RETAIL_PDB 0x0056fa00
 // pdb: TESObjectREFR::GetOrientation | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: rot
 M3 __fastcall TESObjectREFR_GetOrientation(char* pObject)
 {
     M3 rot;
-    _ref_006815c0(&rot);
+    GetItem_ref_006815c0(&rot);
     if (((unsigned char(__thiscall*)(void*))(*(void***)pObject)[0x40])(pObject))
     {
-        ((NiMatrix3Helper*)&rot)->FUN_00a59540(0.0f, 0.0f, *(float*)(pObject + 0x2c));
+        ((NiMatrix3Helper*)&rot)->FromEulerAnglesXYZ(0.0f, 0.0f, *(float*)(pObject + 0x2c));
     }
     else
     {
         ((NiMatrix3Helper*)&rot)
-            ->FUN_00a59540(*(float*)(pObject + 0x24), *(float*)(pObject + 0x28), *(float*)(pObject + 0x2c));
+            ->FromEulerAnglesXYZ(*(float*)(pObject + 0x24), *(float*)(pObject + 0x28), *(float*)(pObject + 0x2c));
     }
     return rot;
 }
 
-namespace fnv_0056fb10 {
+namespace fnv_GetBoundMin {
 using ::NiPoint3;
 struct RandHelper
 {
     ::NiAVObject* GetReferenceType();
     NiPoint3 TESObjectREFR_GetMinBounds();
 };
-struct FUN_0050ea10_class
+struct BSBound_GetBoundMin_Class
 {
     void BSBound_GetBoundMin(NiPoint3&) const;
 };
 int BSBound_Tag();
-extern NiPoint3 g_011ca3b8;
+extern NiPoint3 g_kRefMinBounds;
 extern NiPoint3 _NiPoint3_ZERO;
 // @fnv 0x0056fb10
-// src: COMMUNITY 0x0056fb10
+// src: XBOX_RETAIL_PDB 0x0056fb10
 // pdb: TESObjectREFR::GetBoundMin | TESObjectREFR.obj | retail, vtable slot, high
 // pdb locals: p3D, pextraData, pbsBound
 NiPoint3 RandHelper::TESObjectREFR_GetMinBounds()
@@ -7704,29 +7711,29 @@ NiPoint3 RandHelper::TESObjectREFR_GetMinBounds()
         ::NiExtraData* pextraData = p3D->GetExtraData(*(const NiFixedString*)BSBound_Tag());
         if (pextraData)
         {
-            FUN_0050ea10_class* pbsBound = (FUN_0050ea10_class*)pextraData;
-            pbsBound->BSBound_GetBoundMin(*(NiPoint3*)&g_011ca3b8);
-            return g_011ca3b8;
+            BSBound_GetBoundMin_Class* pbsBound = (BSBound_GetBoundMin_Class*)pextraData;
+            pbsBound->BSBound_GetBoundMin(*(NiPoint3*)&g_kRefMinBounds);
+            return g_kRefMinBounds;
         }
     }
     return _NiPoint3_ZERO;
 }
-}  // namespace fnv_0056fb10
+}  // namespace fnv_GetBoundMin
 
 struct NiStream;
-namespace fnv_00572380 {
+namespace fnv_GetDistanceFromPoint {
 struct blob12
 {
     char b[12];
 };
 using ::NiPoint3;
 typedef char _sizecheck_NiPoint3[sizeof(NiPoint3) == 12 ? 1 : -1];
-struct FUN_00572380_shell : public TESObjectREFR
+struct GetDistanceFromPoint_Class : public TESObjectREFR
 {
     float TESObjectREFR_GetDistanceFromPoint(void*);
 };
 
-struct Fn572380
+struct GetDistanceFromPoint_Fn
 {
     char _p[0x30];
     NiPoint3 pt;
@@ -7734,18 +7741,18 @@ struct Fn572380
 };
 // Computes the vector from pt to other and returns its length.
 // @fnv 0x00572380
-// src: XBOX_PDB 0x00572380
+// src: XBOX_DEBUG_PDB 0x00572380
 // pdb: TESObjectREFR::GetDistanceFromPoint | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: aPt
 // pdb locals: dist
-float Fn572380::TESObjectREFR_GetDistanceFromPoint(NiPoint3* other)
+float GetDistanceFromPoint_Fn::TESObjectREFR_GetDistanceFromPoint(NiPoint3* other)
 {
     NiPoint3 d = *other - pt;
     return d.Length();
 }
-}  // namespace fnv_00572380
+}  // namespace fnv_GetDistanceFromPoint
 
-namespace fnv_00572a50 {
+namespace fnv_KillLight {
 using ::ExtraDataList;
 struct ReferenceLightData;
 ReferenceLightData* __fastcall ExtraDataList_GetLight(const ExtraDataList* pExtra);
@@ -7763,15 +7770,15 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct NP_0081c630
+struct ConstructMagicModelHitEffect_NP
 {
-    NP_0081c630& operator=(void*);
+    ConstructMagicModelHitEffect_NP& operator=(void*);
 };
 struct GetTeleportHelper
 {
     void Set3DObject(NiAVObject*);
 };
-namespace fnv_005728c0 {
+namespace fnv_AddLight {
 struct NameStr;
 struct ExtraStub
 {
@@ -7782,14 +7789,14 @@ using ::NiAdditionalGeometryData;
 void __fastcall ExtraDataList_RemoveLightPtr(const XExtraList*);
 void __fastcall ExtraDataList_RemoveSpellEffectLightPtr(const XExtraList*);
 // @fnv 0x00572a50
-// src: COMMUNITY 0x00572a50
+// src: XBOX_RETAIL_PDB 0x00572a50
 // pdb: TESObjectREFR::KillLight | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abMagic
 // pdb locals: lightPtr
 void __fastcall TESObjectREFR_KillLight(XActor* self, BoolArg abUseAltExtra)
 {
-    NP_0081c630* lightPtr = abUseAltExtra.v ? (NP_0081c630*)((fnv_005728c0::ExtraStub*)self->GetExtra())->ExtraDataList_GetSpellEffectLight()
-                                            : (NP_0081c630*)(ExtraDataList_GetLight)((const ExtraDataList*)self->GetExtra());
+    ConstructMagicModelHitEffect_NP* lightPtr = abUseAltExtra.v ? (ConstructMagicModelHitEffect_NP*)((fnv_AddLight::ExtraStub*)self->GetExtra())->ExtraDataList_GetSpellEffectLight()
+                                            : (ConstructMagicModelHitEffect_NP*)(ExtraDataList_GetLight)((const ExtraDataList*)self->GetExtra());
     if (lightPtr)
     {
         if (((Flt*)lightPtr)->operator unsigned int())
@@ -7804,7 +7811,7 @@ void __fastcall TESObjectREFR_KillLight(XActor* self, BoolArg abUseAltExtra)
             ExtraDataList_RemoveLightPtr(self->GetExtra());
     }
 }
-}  // namespace fnv_00572a50
+}  // namespace fnv_KillLight
 
 bool __cdecl BGSDestructibleObjectForm_IsDestructible(void*);
 struct ABD575
@@ -7815,7 +7822,7 @@ struct DestrH
 {
     void SetDestructible(bool);
 };
-struct Fn575690
+struct SetObjectReference_Fn
 {
     virtual void v0();
     virtual void v1();
@@ -7948,13 +7955,13 @@ struct Fn575690
     void* obj;
     void TESObjectREFR_SetObjectReference(void* apObject);
 };
-// Stores apObject in obj, sets destructible from FUN_004753d0(obj), and if v63() is true calls v126 with FUN_0055e200() on the object at offset 0x30.
+// Stores apObject in obj, sets destructible from IsDestructible(obj), and if v63() is true calls v126 with GetRunsInLow() on the object at offset 0x30.
 // @fnv 0x00575690
-// src: XBOX_PDB 0x00575690
+// src: XBOX_RETAIL_PDB 0x00575690
 // pdb: TESObjectREFR::SetObjectReference | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: pbase
-void Fn575690::TESObjectREFR_SetObjectReference(void* apObject)
+void SetObjectReference_Fn::TESObjectREFR_SetObjectReference(void* apObject)
 {
     ABD575* pbase;
     obj = apObject;
@@ -7993,7 +8000,7 @@ class TESObject;
 class TESObjectLAND;
 class TESRegionObjectBase;
 struct TESWaterForm;
-namespace fnv_006dcd70 {
+namespace fnv_PathingLocation_006dcd70 {
 using ::Actor;
 using ::BGSEncounterZone;
 using ::BGSLoadGameBuffer;
@@ -8069,11 +8076,11 @@ struct RefHelper
     TESWorldSpace* GetParentWorldSpace();
 };
 using ::BSOcclusionPlane;
-struct fnv_006dcbb0
+struct fnv_PathingLocation
 {
-    static int DAT_0102583c;
+    static int PathingLocation_vtable;
 };
-void __fastcall _ref_006815c0(void* pThis);
+void __fastcall GetItem_ref_006815c0(void* pThis);
 extern TES* g_TES;
 extern PC7d* g_thePlayer;
 // @fnv 0x006dcd70
@@ -8081,8 +8088,8 @@ extern PC7d* g_thePlayer;
 // pdb: PathingLocation::PathingLocation | PathingLocation.obj | retail, call graph, high
 PathingLocation* __fastcall PathingLocation_ctor(PathingLocation* pPathingLocation, RefArg aRefArg)
 {
-    *(int**)pPathingLocation = &fnv_006dcbb0::DAT_0102583c;
-    _ref_006815c0((char*)pPathingLocation + 4);
+    *(int**)pPathingLocation = &fnv_PathingLocation::PathingLocation_vtable;
+    GetItem_ref_006815c0((char*)pPathingLocation + 4);
     int pcell = ((BSOcclusionPlane*)aRefArg.p)->GetCullResult();
     TESWorldSpace* pworld = aRefArg.p->GetParentWorldSpace();
     if (pcell == 0 && pworld == 0 && (PC7d*)aRefArg.p == g_thePlayer)
@@ -8095,9 +8102,9 @@ PathingLocation* __fastcall PathingLocation_ctor(PathingLocation* pPathingLocati
                                       (TESObjectCELL*)pcell, pworld);
     return pPathingLocation;
 }
-}  // namespace fnv_006dcd70
+}  // namespace fnv_PathingLocation_006dcd70
 
-namespace fnv_009624d0 {
+namespace fnv_UpdateRefLight_009624d0 {
 struct ReferenceLightData;
 using ::ExtraDataList;
 ReferenceLightData* __fastcall ExtraDataList_GetLight(const ExtraDataList*);
@@ -8116,68 +8123,69 @@ struct Helper62d0
 };
 struct NodeH
 {
-    bool GetAppCulled_00456610();
+    bool NiAVObject_GetAppCulled();
 };
 struct PC605
 {
     NodeH* GetNode(bool);
 };
-struct Fn88b4e0
+struct Actor_Fn
 {
     void Actor_UpdateRefLight();
 };
-struct Fn9624d0
+struct PlayerCharacter_Fn
 {
     void PlayerCharacter_UpdateRefLight();
 };
 // @fnv 0x009624d0
-// src: COMMUNITY 0x009624d0
+// src: XBOX_RETAIL_PDB 0x009624d0
 // pdb: PlayerCharacter::UpdateRefLight | PlayerCharacter.obj | retail, upstream name already matches, high
 // pdb locals: plightData
-void Fn9624d0::PlayerCharacter_UpdateRefLight()
+void PlayerCharacter_Fn::PlayerCharacter_UpdateRefLight()
 {
     ReferenceLightData* apTargetLight = (ExtraDataList_GetLight)((const ExtraDataList*)((XActor*)this)->GetExtra());
     if (apTargetLight)
     {
-        if (((NPH*)apTargetLight)->operator==(*(NPH*)((char*)this + 0x864)) && ((PC605*)this)->GetNode(true)->GetAppCulled_00456610())
+        if (((NPH*)apTargetLight)->operator==(*(NPH*)((char*)this + 0x864)) && ((PC605*)this)->GetNode(true)->NiAVObject_GetAppCulled())
             *(Helper62d0*)apTargetLight = *(void**)((char*)this + 0x868);
         else if (((NPH*)apTargetLight)->operator==(*(NPH*)((char*)this + 0x868)) &&
-                 ((PC605*)this)->GetNode(false)->GetAppCulled_00456610())
+                 ((PC605*)this)->GetNode(false)->NiAVObject_GetAppCulled())
             *(Helper62d0*)apTargetLight = *(void**)((char*)this + 0x864);
-        ((Fn88b4e0*)this)->Actor_UpdateRefLight();
+        ((Actor_Fn*)this)->Actor_UpdateRefLight();
     }
 }
-}  // namespace fnv_009624d0
+}  // namespace fnv_UpdateRefLight_009624d0
 
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_0055a3d0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls the destructor on this object, frees it with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x0055a3d0
+// src: EXE 0x0055a3d0
 // pdb: TESObjectREFR::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-void* DelStandIn::FUN_0055a3d0(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
 
-namespace fnv_00561d90 {
-struct FUN_00561d90_shell : public TESObjectREFR
+namespace fnv_GetOriginalOpenByDefaultState {
+struct GetOriginalOpenByDefaultState_Class : public TESObjectREFR
 {
     bool TESObjectREFR_GetOriginalOpenByDefaultState();
 };
 
-struct FUN_0041b3a0_shell
+struct GetAction_Class
 {
     bool ExtraDataList_GetAction(int);
 };
@@ -8193,122 +8201,126 @@ class XActor
 using ::BGSSaveLoadGame;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 // @fnv 0x00561d90
-// src: XBOX_PDB 0x00561d90
+// src: XBOX_RETAIL_PDB 0x00561d90
 // pdb: TESObjectREFR::GetOriginalOpenByDefaultState | TESObjectREFR.obj | retail, upstream name already matches, high
-bool FUN_00561d90_shell::TESObjectREFR_GetOriginalOpenByDefaultState()
+bool GetOriginalOpenByDefaultState_Class::TESObjectREFR_GetOriginalOpenByDefaultState()
 {
     if (((bool (__thiscall *)(BGSSaveLoadGame*, TESForm*, FormChangeMask))FNV2062_HasFormChangeFlags)(g_BGSSaveLoadGame, (TESForm*)this, 0x400000))
     {
-        return !((FUN_0041b3a0_shell*)((XActor*)this)->GetExtra())->ExtraDataList_GetAction(8);
+        return !((GetAction_Class*)((XActor*)this)->GetExtra())->ExtraDataList_GetAction(8);
     }
     else
     {
-        return ((FUN_0041b3a0_shell*)((XActor*)this)->GetExtra())->ExtraDataList_GetAction(8);
+        return ((GetAction_Class*)((XActor*)this)->GetExtra())->ExtraDataList_GetAction(8);
     }
 }
-}  // namespace fnv_00561d90
+}  // namespace fnv_GetOriginalOpenByDefaultState
 
-extern int DAT_0126822c;
-struct FUN_0056e370
+extern int g_iSimpleShapePhantomInitCount;
+struct bhkShapePhantom
 {
-    FUN_0056e370();
-    virtual ~FUN_0056e370();
+    bhkShapePhantom();
+    virtual ~bhkShapePhantom();
     void bhkSimpleShapePhantom_Init(const void*);
     void bhkPhantom_ResetPhantomFlags();
 };
-class FUN_0056e2d0 : public FUN_0056e370
+class bhkSimpleShapePhantom : public bhkShapePhantom
 {
   public:
-    FUN_0056e2d0(const void* arInfo);
-    virtual ~FUN_0056e2d0();
+    bhkSimpleShapePhantom(const void* arInfo);
+    virtual ~bhkSimpleShapePhantom();
 };
 // @fnv 0x0056e2d0
+// src: XBOX_RETAIL_PDB 0x0056e2d0
 // pdb: bhkSimpleShapePhantom::bhkSimpleShapePhantom | TESObjectREFR.obj | retail, call graph, high
 // pdb params: arInfo
-FUN_0056e2d0::FUN_0056e2d0(const void* arInfo)
+bhkSimpleShapePhantom::bhkSimpleShapePhantom(const void* arInfo)
 {
     bhkSimpleShapePhantom_Init(arInfo);
-    ++DAT_0126822c;
+    ++g_iSimpleShapePhantomInitCount;
     bhkPhantom_ResetPhantomFlags();
 }
 
-struct V4_538f40
+struct hkVector4_setZero4_V4
 {
     void hkVector4_setZero4();
     float v[4];
 };
-struct FUN_00437c10
+struct ExtraFollowerSwimBreadcrumb
 {
-    FUN_00437c10();
-    V4_538f40 m_kMinimumCorner;
-    V4_538f40 m_kMaximumCorner;
+    ExtraFollowerSwimBreadcrumb();
+    hkVector4_setZero4_V4 m_kMinimumCorner;
+    hkVector4_setZero4_V4 m_kMaximumCorner;
 };
-struct FUN_0056e180
+struct hkPhantomCinfo
 {
-    FUN_0056e180();
-    ~FUN_0056e180();
+    hkPhantomCinfo();
+    ~hkPhantomCinfo();
     char pad00[0x18];
 };
-class FUN_0056e4e0 : public FUN_0056e180
+class ConstructAabbPhantomCinfo_Class : public hkPhantomCinfo
 {
   public:
     char pad18[8];
-    FUN_00437c10 aabb;
-    FUN_0056e4e0();
+    ExtraFollowerSwimBreadcrumb aabb;
+    ConstructAabbPhantomCinfo_Class();
 };
-// Constructs the object and initializes both V4_538f40 members of aabb by calling FUN_00538f40 on each.
+// Constructs the object and initializes both hkVector4_setZero4_V4 members of aabb by calling hkVector4_setZero4 on each.
 // @fnv 0x0056e4e0
+// src: GUESS 0x0056e4e0 (confidence: medium)
 // pdb: hkAabbPhantomCinfo::hkAabbPhantomCinfo | TESObjectREFR.obj | debug, object-file run extension, low
-FUN_0056e4e0::FUN_0056e4e0()
+ConstructAabbPhantomCinfo_Class::ConstructAabbPhantomCinfo_Class()
 {
     aabb.m_kMinimumCorner.hkVector4_setZero4();
     aabb.m_kMaximumCorner.hkVector4_setZero4();
 }
 
-namespace fnv_0056e550 {
-extern int DAT_0126822c;
-struct FUN_0056e370
+namespace fnv_ConstructSimpleShapePhantom {
+extern int g_iSimpleShapePhantomInitCount;
+struct bhkShapePhantom
 {
-    FUN_0056e370();
-    virtual ~FUN_0056e370();
+    bhkShapePhantom();
+    virtual ~bhkShapePhantom();
     void bhkSimpleShapePhantom_Init(const void*);
     void bhkPhantom_ResetPhantomFlags();
 };
-class FUN_0056e550 : public FUN_0056e370
+class bhkAabbPhantom_View : public bhkShapePhantom
 {
   public:
-    FUN_0056e550(const void* arInfo);
-    virtual ~FUN_0056e550();
+    bhkAabbPhantom_View(const void* arInfo);
+    virtual ~bhkAabbPhantom_View();
 };
 // @fnv 0x0056e550
-FUN_0056e550::FUN_0056e550(const void* arInfo)
+// src: GUESS 0x0056e550 (confidence: high)
+bhkAabbPhantom_View::bhkAabbPhantom_View(const void* arInfo)
 {
     bhkSimpleShapePhantom_Init(arInfo);
-    ++DAT_0126822c;
+    ++g_iSimpleShapePhantomInitCount;
     bhkPhantom_ResetPhantomFlags();
 }
-}  // namespace fnv_0056e550
+}  // namespace fnv_ConstructSimpleShapePhantom
 
-struct FUN_005726c0
+struct REFR_LIGHT
 {
     GO m_pMenuLight;
     float m_fLightRadius;
-    FUN_005726c0();
+    REFR_LIGHT();
 };
 // @fnv 0x005726c0
+// src: XBOX_DEBUG_PDB 0x005726c0
 // pdb: REFR_LIGHT::REFR_LIGHT | TESObjectREFR.obj | debug, object-file gap fill, medium
-FUN_005726c0::FUN_005726c0() : m_pMenuLight(0)
+REFR_LIGHT::REFR_LIGHT() : m_pMenuLight(0)
 {}
 
 struct NiStream;
-namespace fnv_00575700 {
+namespace fnv_SetAngleOnReference {
 struct blob12
 {
     char b[12];
 };
 using ::NiPoint3;
 typedef char _sizecheck_NiPoint3[sizeof(NiPoint3) == 12 ? 1 : -1];
-struct FUN_00575700_shell : public TESObjectREFR
+struct SetAngleOnReference_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetAngleOnReference(struct blob12);
 };
@@ -8385,7 +8397,7 @@ struct RefrV
 };
 // Stores aPoint at offset 0x24, wraps the angle at 0x2c if v64() is true, then calls v18(2).
 // @fnv 0x00575700
-// src: XBOX_PDB 0x00575700
+// src: XBOX_RETAIL_PDB 0x00575700
 // pdb: TESObjectREFR::SetAngleOnReference | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aPoint
 void RefrV::TESObjectREFR_SetAngleOnReference(NiPoint3 aPoint)
@@ -8395,20 +8407,20 @@ void RefrV::TESObjectREFR_SetAngleOnReference(NiPoint3 aPoint)
         *(float*)((char*)this + 0x2c) = WrapAngle(*(float*)((char*)this + 0x2c));
     v18(2);
 }
-}  // namespace fnv_00575700
+}  // namespace fnv_SetAngleOnReference
 
 struct Stand62a
 {
     int bhkMouseSpringAction_GetCinfoSize();
 };
 // @fnv 0x004b5220
-// src: COMMUNITY 0x004b5220
+// src: EXE 0x004b5220
 int Stand62a::bhkMouseSpringAction_GetCinfoSize()
 {
     return 64;
 }
 
-namespace fnv_0055a2f0 {
+namespace fnv_TESObjectREFR {
 using ::TESForm;
 
 struct DoorTeleportLoadData
@@ -8430,7 +8442,7 @@ struct ExtraDataList_helper
     ~ExtraDataList_helper();
 };
 
-struct FUN_0055a2f0 : public TESForm, public TESChildCell
+struct TESObjectREFR_Class : public TESForm, public TESChildCell
 {
     void* m_pSoundForm;               // at 0x1c
     DoorTeleportLoadData m_teleport;  // at 0x20
@@ -8441,12 +8453,13 @@ struct FUN_0055a2f0 : public TESForm, public TESChildCell
     void* m_pRenderData;  // at 0x64
 
     void TESObjectREFR_InitializeData();
-    FUN_0055a2f0();
+    TESObjectREFR_Class();
 };
 
 // @fnv 0x0055a2f0
+// src: XBOX_RETAIL_PDB 0x0055a2f0
 // pdb: TESObjectREFR::TESObjectREFR | TESObjectREFR.obj | retail, call graph, high
-FUN_0055a2f0::FUN_0055a2f0()
+TESObjectREFR_Class::TESObjectREFR_Class()
 {
     ((SFTX*)this)->SetFormType(0x3a);
     m_pRenderData = 0;
@@ -8455,26 +8468,26 @@ FUN_0055a2f0::FUN_0055a2f0()
     m_pOwningCell = 0;
     m_pSoundForm = 0;
 }
-}  // namespace fnv_0055a2f0
+}  // namespace fnv_TESObjectREFR
 
-int DAT_011dea24;
+int g_pDebugTextRef;
 // @fnv 0x0055ac70
 // src: COMMUNITY 0x0055ac70
 int TESMain_GetDebugTextRef()
 {
-    return DAT_011dea24;
+    return g_pDebugTextRef;
 }
 
-extern int DAT_011dea24;
+extern int g_pDebugTextRef;
 // @fnv 0x0055ac80
 // src: COMMUNITY 0x0055ac80
 void TESMain_ClearDebugTextRef()
 {
-    DAT_011dea24 = 0;
+    g_pDebugTextRef = 0;
 }
 
 class NiProperty;
-namespace fnv_00565580 {
+namespace fnv_HasTimeControllers {
 using ::NiAVObject;
 
 struct Model
@@ -8507,7 +8520,7 @@ struct VTable_0c
 
 // Returns true if ap3D has an object3D, or any of its properties or child nodes does.
 // @fnv 0x00565580
-// src: COMMUNITY 0x00565580
+// src: XBOX_RETAIL_PDB 0x00565580
 // pdb: TESObjectREFR::HasTimeControllers | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: ap3D
 // pdb locals: bretval, it, pprop, pnode, icount, i
@@ -8558,32 +8571,32 @@ bool __cdecl TESObjectREFR_HasTimeControllers(NiAVObject* ap3D)
     }
     return bretval;
 }
-}  // namespace fnv_00565580
+}  // namespace fnv_HasTimeControllers
 
-namespace fnv_00569880 {
+namespace fnv_GetMultiBoundHalfExtent {
 struct XActor
 {
     void* GetExtra() const;
 };
 
-struct FUN_0041fbe0_shell
+struct GetPrimitive_Class
 {
     void* ExtraDataList_GetPrimitive();
 };
 
-struct FUN_00413fc0_Class
+struct GetRadii_Class
 {
     blob12 GetRadii() const;
 };
 
 struct HalfExtentsHelper
 {
-    bool _Call_439090(const blob12&);
+    bool Equal(const blob12&);
 };
 
 struct DataHelper
 {
-    HalfExtentsHelper* _ref_006815c0();
+    HalfExtentsHelper* GetItem_ref_006815c0();
     void SetPosition(const blob12&);
 };
 
@@ -8595,25 +8608,25 @@ struct PrimitiveExtentsAccess
 
 void* MultiBoundMarkerData_GetDefaultHalfExtents();
 
-struct FUN_00569880_cls : public TESObjectREFR
+struct GetMultiBoundHalfExtent_Class : public TESObjectREFR
 {
     DataHelper* TESObjectREFR_GetMultiBoundData();
     void* TESObjectREFR_GetMultiBoundHalfExtent();
 };
 
 // @fnv 0x00569880
-// src: COMMUNITY 0x00569880
+// src: XBOX_RETAIL_PDB 0x00569880
 // pdb: TESObjectREFR::GetMultiBoundHalfExtent | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pprim, pdata
-void* FUN_00569880_cls::TESObjectREFR_GetMultiBoundHalfExtent()
+void* GetMultiBoundHalfExtent_Class::TESObjectREFR_GetMultiBoundHalfExtent()
 {
     DataHelper* pdata = this->TESObjectREFR_GetMultiBoundData();
-    FUN_00413fc0_Class* pprim = (FUN_00413fc0_Class*)((FUN_0041fbe0_shell*)((XActor*)this)->GetExtra())->ExtraDataList_GetPrimitive();
+    GetRadii_Class* pprim = (GetRadii_Class*)((GetPrimitive_Class*)((XActor*)this)->GetExtra())->ExtraDataList_GetPrimitive();
     if (pprim)
     {
         if (pdata)
         {
-            if (pdata->_ref_006815c0()->_Call_439090(pprim->GetRadii()))
+            if (pdata->GetItem_ref_006815c0()->Equal(pprim->GetRadii()))
             {
                 pdata->SetPosition(pprim->GetRadii());
             }
@@ -8622,22 +8635,22 @@ void* FUN_00569880_cls::TESObjectREFR_GetMultiBoundHalfExtent()
     }
     if (pdata)
     {
-        return pdata->_ref_006815c0();
+        return pdata->GetItem_ref_006815c0();
     }
     return MultiBoundMarkerData_GetDefaultHalfExtents();
 }
-}  // namespace fnv_00569880
+}  // namespace fnv_GetMultiBoundHalfExtent
 
-extern int DAT_011c3ae4;
+extern int g_kDefaultMultiBoundValues;
 // @fnv 0x00569910
 // src: COMMUNITY 0x00569910
 int* MultiBoundMarkerData_GetDefaultHalfExtents()
 {
-    return &DAT_011c3ae4;
+    return &g_kDefaultMultiBoundValues;
 }
 
-namespace fnv_0056a8d0 {
-extern int g_011c7d34;
+namespace fnv_TESObjectREFR_RemoveDecals {
+extern int BGSDecalNode_ms_RTTI;
 
 bool NiObject_IsExactKindOf(void*, void*);
 
@@ -8845,17 +8858,17 @@ struct VtblF8
     virtual void SetAt(unsigned int, void*);
 };
 
-struct FUN_0056a8d0_cls : public TESObjectREFR
+struct TESObjectREFR_RemoveDecals_Class : public TESObjectREFR
 {
     void TESObjectREFR_RemoveDecals();
 };
 
-// Iterates the 3D node's children, and for each child matching g_011c7d34 calls FUN_0050f5a0 and clears that slot via SetAt.
+// Iterates the 3D node's children, and for each child matching BGSDecalNode_ms_RTTI calls NiAVObject_DetachParent and clears that slot via SetAt.
 // @fnv 0x0056a8d0
 // src: COMMUNITY 0x0056a8d0
 // pdb: TESObjectREFR::ClearAllDecals | TESObjectREFR.obj | debug, object-file run extension, low
 // pdb locals: pnode, pobj, i, pchild
-void FUN_0056a8d0_cls::TESObjectREFR_RemoveDecals()
+void TESObjectREFR_RemoveDecals_Class::TESObjectREFR_RemoveDecals()
 {
     void* p = ((Vtbl1d0*)this)->Get3DData();
     void* node = p ? ((Vtbl0c*)p)->GetNode() : 0;
@@ -8866,7 +8879,7 @@ void FUN_0056a8d0_cls::TESObjectREFR_RemoveDecals()
             void* child = ((NiNode*)node)->GetAt(i);
             if (child)
             {
-                if (NiObject_IsExactKindOf(&g_011c7d34, child))
+                if (NiObject_IsExactKindOf(&BGSDecalNode_ms_RTTI, child))
                 {
                     ((ChildHelper*)child)->NiAVObject_DetachParent();
                     ((VtblF8*)node)->SetAt(i, 0);
@@ -8875,9 +8888,9 @@ void FUN_0056a8d0_cls::TESObjectREFR_RemoveDecals()
         }
     }
 }
-}  // namespace fnv_0056a8d0
+}  // namespace fnv_TESObjectREFR_RemoveDecals
 
-extern const char* const g_01268200_arg1;
+extern const char* const bhkEntity_ms_RTTI_base;
 struct Stand62b
 {
     const char* const* bhkWorldObject_GetRTTI();
@@ -8886,120 +8899,120 @@ struct Stand62b
 // src: COMMUNITY 0x0056d480
 const char* const* Stand62b::bhkWorldObject_GetRTTI()
 {
-    return &g_01268200_arg1;
+    return &bhkEntity_ms_RTTI_base;
 }
 
-extern char g_012681c0_arg1;
-struct S_0056d4f0
+extern char g_kPSRTTI_RigidBody_arg1;
+struct bhkEntity_GetRTTI_Class
 {
     const void* bhkEntity_GetRTTI();
 };
 // @fnv 0x0056d4f0
 // src: COMMUNITY 0x0056d4f0
-const void* S_0056d4f0::bhkEntity_GetRTTI()
+const void* bhkEntity_GetRTTI_Class::bhkEntity_GetRTTI()
 {
-    return &g_012681c0_arg1;
+    return &g_kPSRTTI_RigidBody_arg1;
 }
 
-extern char g_01268224_arg1;
-struct S_0056e410
+extern char bhkShapePhantom_ms_RTTI_base;
+struct bhkPhantom_GetRTTI_Class
 {
     const void* bhkPhantom_GetRTTI();
 };
 // @fnv 0x0056e410
 // src: COMMUNITY 0x0056e410
-const void* S_0056e410::bhkPhantom_GetRTTI()
+const void* bhkPhantom_GetRTTI_Class::bhkPhantom_GetRTTI()
 {
-    return &g_01268224_arg1;
+    return &bhkShapePhantom_ms_RTTI_base;
 }
 
-extern char g_01268230_arg1;
-struct S_0056e450
+extern char g_pcC9F270ClassName_arg1;
+struct NiObject_View
 {
-    const void* GetField01268230Arg1Address();
+    const void* GetFieldg_pcC9F270ClassNameArg1Address();
 };
 // @fnv 0x0056e450
-// src: GUESS 0x0056e450 (confidence: low)
-const void* S_0056e450::GetField01268230Arg1Address()
+// src: EXE 0x0056e450
+const void* NiObject_View::GetFieldg_pcC9F270ClassNameArg1Address()
 {
-    return &g_01268230_arg1;
+    return &g_pcC9F270ClassName_arg1;
 }
 
-extern char g_01268444_arg1;
-struct S_0056e490
+extern char bhkCollisionBox_ms_RTTI_base;
+struct bhkSimpleShapePhantom_GetRTTI_Class
 {
     const void* bhkSimpleShapePhantom_GetRTTI();
 };
 // @fnv 0x0056e490
 // src: COMMUNITY 0x0056e490
-const void* S_0056e490::bhkSimpleShapePhantom_GetRTTI()
+const void* bhkSimpleShapePhantom_GetRTTI_Class::bhkSimpleShapePhantom_GetRTTI()
 {
-    return &g_01268444_arg1;
+    return &bhkCollisionBox_ms_RTTI_base;
 }
 
-struct S_0056e4a0
+struct bhkSerializable_View
 {
     unsigned int Return0x60();
 };
 // @fnv 0x0056e4a0
-// src: GUESS 0x0056e4a0 (confidence: high)
-unsigned int S_0056e4a0::Return0x60()
+// src: EXE 0x0056e4a0
+unsigned int bhkSerializable_View::Return0x60()
 {
     return 0x60;
 }
 
-extern char g_01268304_arg1;
-struct S_0056e5d0
+extern char bhkAvoidBox_ms_RTTI_base;
+struct bhkAabbPhantom_GetRTTI_Class
 {
     const void* bhkAabbPhantom_GetRTTI();
 };
 // @fnv 0x0056e5d0
 // src: COMMUNITY 0x0056e5d0
-const void* S_0056e5d0::bhkAabbPhantom_GetRTTI()
+const void* bhkAabbPhantom_GetRTTI_Class::bhkAabbPhantom_GetRTTI()
 {
-    return &g_01268304_arg1;
+    return &bhkAvoidBox_ms_RTTI_base;
 }
 
-extern char g_012681b4_arg1;
-struct S_0056e730
+extern char g_kBhkShapeRTTI_arg1;
+struct bhkShape_GetRTTI_Class
 {
     const void* bhkShape_GetRTTI();
 };
 // @fnv 0x0056e730
 // src: COMMUNITY 0x0056e730
-const void* S_0056e730::bhkShape_GetRTTI()
+const void* bhkShape_GetRTTI_Class::bhkShape_GetRTTI()
 {
-    return &g_012681b4_arg1;
+    return &g_kBhkShapeRTTI_arg1;
 }
 
-extern char g_01268254_arg1;
-struct S_0056e770
+extern char bhkConvexShape_ms_RTTI_base;
+struct bhkSphereRepShape_GetRTTI_Class
 {
     const void* bhkSphereRepShape_GetRTTI();
 };
 // @fnv 0x0056e770
 // src: COMMUNITY 0x0056e770
-const void* S_0056e770::bhkSphereRepShape_GetRTTI()
+const void* bhkSphereRepShape_GetRTTI_Class::bhkSphereRepShape_GetRTTI()
 {
-    return &g_01268254_arg1;
+    return &bhkConvexShape_ms_RTTI_base;
 }
 
-extern char g_01268264_arg1;
-struct S_0056e7b0
+extern char bhkBoxShape_ms_RTTI_arg1;
+struct bhkConvexShape_GetRTTI_Class
 {
     const void* bhkConvexShape_GetRTTI();
 };
 // @fnv 0x0056e7b0
 // src: COMMUNITY 0x0056e7b0
-const void* S_0056e7b0::bhkConvexShape_GetRTTI()
+const void* bhkConvexShape_GetRTTI_Class::bhkConvexShape_GetRTTI()
 {
-    return &g_01268264_arg1;
+    return &bhkBoxShape_ms_RTTI_arg1;
 }
 
-namespace fnv_0056fba0 {
+namespace fnv_GetBoundMax {
 using ::NiPoint3;
 
-extern NiPoint3 g_011ca3d4;
+extern NiPoint3 g_kRefMaxBounds;
 extern NiPoint3 _NiPoint3_ZERO;
 
 int BSBound_Tag();
@@ -9010,17 +9023,17 @@ struct ExtraHelper
     void BSBound_GetBoundMax(void*);
 };
 
-struct FUN_0056fba0_cls : public TESObjectREFR
+struct GetBoundMax_Class : public TESObjectREFR
 {
     int GetReferenceType();
     NiPoint3* TESObjectREFR_GetMaxBounds(NiPoint3* apObj);
 };
 
 // @fnv 0x0056fba0
-// src: COMMUNITY 0x0056fba0
+// src: XBOX_RETAIL_PDB 0x0056fba0
 // pdb: TESObjectREFR::GetBoundMax | TESObjectREFR.obj | retail, vtable slot, high
 // pdb locals: p3D, pextraData, pbsBound
-NiPoint3* FUN_0056fba0_cls::TESObjectREFR_GetMaxBounds(NiPoint3* apObj)
+NiPoint3* GetBoundMax_Class::TESObjectREFR_GetMaxBounds(NiPoint3* apObj)
 {
     int anim = this->GetReferenceType();
     if (anim)
@@ -9029,32 +9042,32 @@ NiPoint3* FUN_0056fba0_cls::TESObjectREFR_GetMaxBounds(NiPoint3* apObj)
         if (extra)
         {
             ExtraHelper* helper = (ExtraHelper*)extra;
-            helper->BSBound_GetBoundMax(&g_011ca3d4);
-            *reinterpret_cast<NiPoint3*>(apObj) = reinterpret_cast<const NiPoint3&>(g_011ca3d4);
+            helper->BSBound_GetBoundMax(&g_kRefMaxBounds);
+            *reinterpret_cast<NiPoint3*>(apObj) = reinterpret_cast<const NiPoint3&>(g_kRefMaxBounds);
             return apObj;
         }
     }
     *reinterpret_cast<NiPoint3*>(apObj) = reinterpret_cast<const NiPoint3&>(_NiPoint3_ZERO);
     return apObj;
 }
-}  // namespace fnv_0056fba0
+}  // namespace fnv_GetBoundMax
 
 using ::NiFixedString;
-extern NiFixedString* DAT_011c61a4;
+extern NiFixedString* g_pkNodeNameBip01;
 // @fnv 0x00571550
 // src: COMMUNITY 0x00571550
 NiFixedString* get_g_bip01()
 {
-    return DAT_011c61a4;
+    return g_pkNodeNameBip01;
 }
 
-namespace fnv_00572610 {
+namespace fnv_SetLight {
 using ::NP;
 
-struct FUN_005726c0 : public NP
+struct REFR_LIGHT : public NP
 {
     float fScale;
-    FUN_005726c0();
+    REFR_LIGHT();
 };
 
 struct XActor
@@ -9067,25 +9080,25 @@ struct ExtraDataListHelper
     void ExtraDataList_SetLightPtr(void*);
 };
 
-struct FUN_00572610_cls : public TESObjectREFR
+struct SetLight_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetLight(void* pLight);
 };
 
-// Allocates a FUN_005726c0, stores apObj in its pointer and sets fScale to 1.0, then attaches it via the reference's extra data list.
+// Allocates a REFR_LIGHT, stores apObj in its pointer and sets fScale to 1.0, then attaches it via the reference's extra data list.
 // @fnv 0x00572610
-// src: COMMUNITY 0x00572610
+// src: XBOX_DEBUG_PDB 0x00572610
 // pdb: TESObjectREFR::SetLight | TESObjectREFR.obj | debug, call graph, high
 // pdb params: pLight
 // pdb locals: light
-void FUN_00572610_cls::TESObjectREFR_SetLight(void* pLight)
+void SetLight_Class::TESObjectREFR_SetLight(void* pLight)
 {
-    FUN_005726c0* p = new FUN_005726c0();
+    REFR_LIGHT* p = new REFR_LIGHT();
     *static_cast<NP*>(p) = pLight;
     p->fScale = 1.0f;
     ((ExtraDataListHelper*)((XActor*)this)->GetExtra())->ExtraDataList_SetLightPtr(p);
 }
-}  // namespace fnv_00572610
+}  // namespace fnv_SetLight
 
 class ActiveEffect;
 class ActorValueOwner;
@@ -9124,7 +9137,7 @@ class TrespassPackage;
 class WeaponObject;
 class bhkRagdollController;
 class hkpRigidBody;
-namespace fnv_0057a770 {
+namespace fnv_CreateAnimNoteReceiver {
 using ::Actor;
 using ::ActorMover;
 
@@ -9166,7 +9179,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_0057a770_shell : public TESObjectREFR
+struct CreateAnimNoteReceiver_Class : public TESObjectREFR
 {
     BSAnimNoteReceiver* TESObjectREFR_CreateAnimNoteReceiver();
 };
@@ -9176,10 +9189,10 @@ struct StandIn_RefrExtra
     BSExtraData* GetExtraData(unsigned char) const;
 };
 
-struct FUN_0057a960
+struct BSAnimNoteReceiver_View
 {
     char pad[0x18];
-    FUN_0057a960();
+    BSAnimNoteReceiver_View();
 };
 
 using ::TESRaceForm;
@@ -9200,15 +9213,15 @@ struct StandIn_BaseExtraList
 
 // Returns the BSAnimNoteReceiver from extra data 0x6d, creating and attaching a new one if it is missing.
 // @fnv 0x0057a770
-// src: COMMUNITY 0x0057a770
+// src: XBOX_RETAIL_PDB 0x0057a770
 // pdb: TESObjectREFR::CreateAnimNoteReceiver | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pextra, pextraReceiver, preceiver
-BSAnimNoteReceiver* FUN_0057a770_shell::TESObjectREFR_CreateAnimNoteReceiver()
+BSAnimNoteReceiver* CreateAnimNoteReceiver_Class::TESObjectREFR_CreateAnimNoteReceiver()
 {
     BSExtraData* pextra = ((StandIn_RefrExtra*)this)->GetExtraData(0x6d);
     if (!pextra)
     {
-        FUN_0057a960* m_pReceiver = new FUN_0057a960;
+        BSAnimNoteReceiver_View* m_pReceiver = new BSAnimNoteReceiver_View;
         ((TESRaceForm*)m_pReceiver)->Initialize((unsigned int)this);
         pextra = (BSExtraData*)new ExtraAnimNoteReceiver(m_pReceiver);
         ((StandIn_BaseExtraList*)((XActor*)this)->GetExtra())->AddExtra(pextra);
@@ -9216,20 +9229,20 @@ BSAnimNoteReceiver* FUN_0057a770_shell::TESObjectREFR_CreateAnimNoteReceiver()
     ExtraAnimNoteReceiver* pextraReceiver = (ExtraAnimNoteReceiver*)pextra;
     return reinterpret_cast<BSAnimNoteReceiver*>(pextraReceiver->pReceiver);
 }
-}  // namespace fnv_0057a770
+}  // namespace fnv_CreateAnimNoteReceiver
 
-struct FUN_0067b170
+struct TESDialoguePackageData_View
 {
     char pad[0x11];
     char field_11;
     char pad2[0x20 - 0x12];
-    FUN_0067b170();
+    TESDialoguePackageData_View();
 };
 
 
 // Dialogue packages allocate packageData on demand and store arg in its state byte.
 // @fnv 0x00672aa0
-// src: COMMUNITY 0x00672aa0
+// src: XBOX_RETAIL_PDB 0x00672aa0
 // pdb: TESPackage::SetDialogueDoNotControlTarget | Package.obj | retail, upstream name already matches, high
 // pdb params: abControl
 // pdb locals: pdata
@@ -9237,21 +9250,21 @@ void TESPackage::SetDialogueDoNotControlTarget(char abControl)
 {
     if (GetPackType() == 0xf || GetPackType() == 0x1c)
     {
-        FUN_0067b170* p = 0;
+        TESDialoguePackageData_View* p = 0;
         if (pPackData == 0)
         {
-            p = new FUN_0067b170();
+            p = new TESDialoguePackageData_View();
             pPackData = reinterpret_cast<TESPackageData*>(p);
         }
         else
         {
-            p = reinterpret_cast<FUN_0067b170*>(pPackData);
+            p = reinterpret_cast<TESDialoguePackageData_View*>(pPackData);
         }
         p->field_11 = abControl;
     }
 }
 
-namespace fnv_0084e730 {
+namespace fnv_GetInitialDataType {
 struct SaveLoadFile;
 struct ReferencePlacementData;
 using ::TESForm;
@@ -9272,7 +9285,7 @@ struct DataHandler
 extern DataHandler* g_dataHandler;
 
 // @fnv 0x0084e730
-// src: XBOX_PDB 0x0084e730
+// src: XBOX_RETAIL_PDB 0x0084e730
 // pdb: BGSSaveLoadInitialData::GetInitialDataType | BGSSaveLoadInitialData.obj | retail, upstream name already matches, high
 // pdb params: apForm, aiChangeFlags
 int __cdecl BGSSaveLoadInitialData_GetInitialDataType(unsigned int aiFormID, int aeFormType, FormChangeMask aiChangeFlags)
@@ -9297,16 +9310,16 @@ int __cdecl BGSSaveLoadInitialData_GetInitialDataType(unsigned int aiFormID, int
     }
     return 0;
 }
-}  // namespace fnv_0084e730
+}  // namespace fnv_GetInitialDataType
 
-namespace fnv_00418220 {
+namespace fnv_GetAnimation {
 using ::BSExtraData;
 
 using ::BaseExtraList;
 
 // Looks up the extra data of type 0x10 and returns the int stored at offset 0xc, or 0 if absent.
 // @fnv 0x00418220
-// src: COMMUNITY 0x00418220
+// src: XBOX_RETAIL_PDB 0x00418220
 // pdb: ExtraDataList::GetAnimation | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
 int __fastcall ExtraDataList_GetAnimation(BaseExtraList* self)
@@ -9316,9 +9329,9 @@ int __fastcall ExtraDataList_GetAnimation(BaseExtraList* self)
         return *(int*)((char*)data + 0xc);
     return 0;
 }
-}  // namespace fnv_00418220
+}  // namespace fnv_GetAnimation
 
-struct FUN_0055abe0_class
+struct TESForm_IsRecentPCDrop_Class
 {
     unsigned int mUnused;
     unsigned int mUnused2;
@@ -9328,46 +9341,46 @@ struct FUN_0055abe0_class
 
 // @fnv 0x0055abe0
 // src: COMMUNITY 0x0055abe0
-bool FUN_0055abe0_class::TESForm_IsRecentPCDrop() const
+bool TESForm_IsRecentPCDrop_Class::TESForm_IsRecentPCDrop() const
 {
     return (mFlags & 0x400000) ? true : false;
 }
 
-struct FUN_0055ac00_t
+struct TES_GetBedChairList_Class
 {
     void* TES_GetBedChairList();
 };
 // @fnv 0x0055ac00
 // src: XBOX_PDB 0x0055ac00
-void* FUN_0055ac00_t::TES_GetBedChairList()
+void* TES_GetBedChairList_Class::TES_GetBedChairList()
 {
     return reinterpret_cast<unsigned char*>(this) + 0x94;
 }
 
-struct FUN_0055ac20_Class
+struct PlayerCharacter_ClearGrabObject_Class
 {
     void PlayerCharacter_ClearGrabObject();
 };
 
 // @fnv 0x0055ac20
 // src: COMMUNITY 0x0055ac20
-void FUN_0055ac20_Class::PlayerCharacter_ClearGrabObject()
+void PlayerCharacter_ClearGrabObject_Class::PlayerCharacter_ClearGrabObject()
 {
     *(int*)((char*)this + 0x638) = 0;
 }
 
 // Call target for the method not yet declared by the shared header.
-extern void FNV2062_FourFloatVector_FUN_005611e0();
+extern void hkVector4_normalize4();
 // @fnv 0x005611c0
-// src: XBOX_DEBUG_PDB 0x005611c0 (was COMMUNITY)
+// src: XBOX_DEBUG_PDB 0x005611c0
 // pdb: hkQuaternion::normalize | TESObjectREFR.obj | debug, call graph, high
 void hkVector4::hkQuaternion_normalize()
 {
-    ((void (__thiscall *)(hkVector4*))FNV2062_FourFloatVector_FUN_005611e0)(this);
+    ((void (__thiscall *)(hkVector4*))hkVector4_normalize4)(this);
 }
 
-namespace fnv_00561580 {
-// 0x004ae750 is the nullable Havok-object accessor (also bound as bhkWorldObject::FUN_004ae750), not script locals.
+namespace fnv_SetActive {
+// 0x004ae750 is the nullable Havok-object accessor (also bound as bhkWorldObject::Bipedanim_GetReferenceFlagsOrZero), not script locals.
 struct NullableHavokObjectAccess
 {
     void* GetHavokObject(void);
@@ -9379,17 +9392,17 @@ struct PhysicsAccessNotification
 };
 using ::hkpEntity;
 
-struct FUN_00561580_Class
+struct SetActive_Class
 {
     void bhkRigidBody_SetActive(unsigned char abTF);
 };
 
 // @fnv 0x00561580
-// src: COMMUNITY 0x00561580
+// src: XBOX_RETAIL_PDB 0x00561580
 // pdb: bhkRigidBody::SetActive | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abTF
 // pdb locals: pb
-void FUN_00561580_Class::bhkRigidBody_SetActive(unsigned char abTF)
+void SetActive_Class::bhkRigidBody_SetActive(unsigned char abTF)
 {
     void* result = ((NullableHavokObjectAccess*)this)->GetHavokObject();
     if (result != 0)
@@ -9406,10 +9419,10 @@ void FUN_00561580_Class::bhkRigidBody_SetActive(unsigned char abTF)
         ((PhysicsAccessNotification*)this)->CheckAccess();
     }
 }
-}  // namespace fnv_00561580
+}  // namespace fnv_SetActive
 
-namespace fnv_005617c0 {
-// 0x004ae750 is the nullable Havok-object accessor (also bound as bhkWorldObject::FUN_004ae750), not script locals.
+namespace fnv_SetAngularVelocity {
+// 0x004ae750 is the nullable Havok-object accessor (also bound as bhkWorldObject::Bipedanim_GetReferenceFlagsOrZero), not script locals.
 struct NullableHavokObjectAccess
 {
     void* GetHavokObject();
@@ -9419,39 +9432,39 @@ struct PhysicsAccessNotification
 {
     void CheckAccess();
 };
-struct FUN_00561800_
+struct hkpRigidBody_View
 {
     void __thiscall hkpRigidBody_setAngularVelocity(int newVel);
 };
 
-struct FUN_005617c0_
+struct SetAngularVelocity_Class
 {
-    void __thiscall bhkRigidBody_SetAngularVelocity_005617c0(int arVel);
+    void __thiscall SetAngularVelocity(int arVel);
 };
 
 // @fnv 0x005617c0
-// src: COMMUNITY 0x005617c0
+// src: XBOX_DEBUG_PDB 0x005617c0
 // pdb: bhkRigidBody::SetAngularVelocity | TESObjectREFR.obj | debug, call graph, high
 // pdb params: arVel
 // pdb locals: pb
-void __thiscall FUN_005617c0_::bhkRigidBody_SetAngularVelocity_005617c0(int arVel)
+void __thiscall SetAngularVelocity_Class::SetAngularVelocity(int arVel)
 {
     void* result = ((NullableHavokObjectAccess*)this)->GetHavokObject();
     if (result)
     {
         ((PhysicsAccessNotification*)this)->CheckAccess();
-        ((FUN_00561800_*)result)->hkpRigidBody_setAngularVelocity(arVel);
+        ((hkpRigidBody_View*)result)->hkpRigidBody_setAngularVelocity(arVel);
         ((PhysicsAccessNotification*)this)->CheckAccess();
     }
 }
-}  // namespace fnv_005617c0
+}  // namespace fnv_SetAngularVelocity
 
 class BSSoundHandle;
 class BaseProcess;
 class TESIdleForm;
 class TESTopic;
 class hkStatisticsCollector;
-namespace fnv_00562020 {
+namespace fnv_Update3DPosition {
 struct DialogueResponse;
 using ::MobileObject;
 using ::NiAVObject;
@@ -9480,7 +9493,7 @@ struct blob12
 };
 using ::NiUpdateData;
 typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : -1];
-struct FUN_00562020_shell : public TESObjectREFR
+struct Update3DPosition_Class : public TESObjectREFR
 {
     void TESObjectREFR_Update3DPosition();
 };
@@ -9494,15 +9507,15 @@ struct M3
     float a, b, c, d, e, f, g, h, i;
     M3();
 };
-struct FUN_00440460_S
+struct NiAVObject_View
 {
     void NiAVObject_SetTranslate(const void*);
 };
 struct CharCtl_S
 {
-    void SetPosition_005620e0(void*);
+    void SetPosition(void*);
 };
-struct S_00931f80
+struct SetSize_Class
 {
     CharCtl_S* GetPhysicsCharacterController();
 };
@@ -9527,7 +9540,7 @@ struct F56_H
 void __cdecl bhkWorld_UpdatePosition(void*, int, int);
 
 // @fnv 0x00562020
-// src: XBOX_PDB 0x00562020
+// src: XBOX_RETAIL_PDB 0x00562020
 // pdb: TESObjectREFR::Update3DPosition | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pobj3D, UpdateData, pmob, pcon
 void __fastcall TESObjectREFR_Update3DPosition(TESObjectREFR* self)
@@ -9542,20 +9555,20 @@ void __fastcall TESObjectREFR_Update3DPosition(TESObjectREFR* self)
         if ((*(bool(__thiscall**)(void*))(*(char**)self + 0xfc))(self))
         {
             pmob = (MobileObject*)self;
-            pcon = ((S_00931f80*)pmob)->GetPhysicsCharacterController();
+            pcon = ((SetSize_Class*)pmob)->GetPhysicsCharacterController();
             if (pcon)
-                pcon->SetPosition_005620e0((char*)self + 0x30);
+                pcon->SetPosition((char*)self + 0x30);
         }
-        ((FUN_00440460_S*)pobj3D2)->NiAVObject_SetTranslate((char*)self + 0x30);
+        ((NiAVObject_View*)pobj3D2)->NiAVObject_SetTranslate((char*)self + 0x30);
         ((NiAVObject_H*)pobj3D2)->SetLocalRotation(((F56_H*)self)->TESObjectREFR_GetOrientation());
         bhkWorld_UpdatePosition(pobj3D2, 1, 0);
         UpDataB.NiUpdateData(0.0f, false, false);
         ((NiNode_H*)pobj3D2)->Update(UpDataB);
     }
 }
-}  // namespace fnv_00562020
+}  // namespace fnv_Update3DPosition
 
-namespace fnv_005691b0 {
+namespace fnv_GetLockLevel {
 struct LockExtraData
 {
     int GetLevel(TESObjectREFR* ref);
@@ -9569,7 +9582,7 @@ struct P01RefA
 
 // Returns the lock's level for this reference, or 0 if it has no lock.
 // @fnv 0x005691b0
-// src: XBOX_PDB 0x005691b0
+// src: XBOX_RETAIL_PDB 0x005691b0
 // pdb: TESObjectREFR::GetLockLevel | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: plock, ilevel
 int P01RefA::TESObjectREFR_GetLockLevel()
@@ -9582,10 +9595,10 @@ int P01RefA::TESObjectREFR_GetLockLevel()
     }
     return ilevel;
 }
-}  // namespace fnv_005691b0
+}  // namespace fnv_GetLockLevel
 
-namespace fnv_00569ac0 {
-struct FUN_00421e10_shell
+namespace fnv_GetMultiBoundRef {
+struct GetMultiBoundRef_Class
 {
     TESObjectREFR* ExtraDataList_GetMultiBoundRef(void);
 };
@@ -9600,21 +9613,21 @@ struct XActor
     ShellH* GetExtra(void) const;
 };
 
-struct FUN_00569ac0_shell : XActor
+struct GetMultiBoundRef_Class_00569ac0 : XActor
 {
     TESObjectREFR* TESObjectREFR_GetMultiBoundRef(void);
 };
 
 // @fnv 0x00569ac0
-// src: COMMUNITY 0x00569ac0
+// src: XBOX_DEBUG_PDB 0x00569ac0
 // pdb: TESObjectREFR::GetMultiBoundRef | TESObjectREFR.obj | debug, upstream name already matches, high
-TESObjectREFR* FUN_00569ac0_shell::TESObjectREFR_GetMultiBoundRef()
+TESObjectREFR* GetMultiBoundRef_Class_00569ac0::TESObjectREFR_GetMultiBoundRef()
 {
     return GetExtra()->ExtraDataList_GetMultiBoundRef();
 }
-}  // namespace fnv_00569ac0
+}  // namespace fnv_GetMultiBoundRef
 
-namespace fnv_00569b20 {
+namespace fnv_GetRandomTeleportMarker {
 struct XActor
 {
     void* GetExtra() const;
@@ -9627,15 +9640,15 @@ struct ShellH
 };
 
 // @fnv 0x00569b20
-// src: XBOX_PDB 0x00569b20
+// src: XBOX_DEBUG_PDB 0x00569b20
 // pdb: TESObjectREFR::GetRandomTeleportMarker | TESObjectREFR.obj | debug, upstream name already matches, high
 void XActor::TESObjectREFR_GetRandomTeleportMarker()
 {
     ((ShellH*)GetExtra())->ExtraDataList_GetRandomTeleportMarker();
 }
-}  // namespace fnv_00569b20
+}  // namespace fnv_GetRandomTeleportMarker
 
-namespace fnv_0056b1d0 {
+namespace fnv_GetRadioStaticPct {
 using ::ExtraDataList;
 struct RadioReferenceData
 {
@@ -9652,7 +9665,7 @@ struct XActor
 };
 
 // @fnv 0x0056b1d0
-// src: XBOX_PDB 0x0056b1d0
+// src: XBOX_RETAIL_PDB 0x0056b1d0
 // pdb: TESObjectREFR::GetRadioStaticPct | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pdata, fval
 float XActor::TESObjectREFR_GetRadioStaticPct()
@@ -9663,9 +9676,9 @@ float XActor::TESObjectREFR_GetRadioStaticPct()
         value = radio->m_unk8;
     return value;
 }
-}  // namespace fnv_0056b1d0
+}  // namespace fnv_GetRadioStaticPct
 
-struct FUN_0056c760_Class
+struct TESForm_GetDisableFade_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -9676,12 +9689,12 @@ struct FUN_0056c760_Class
 
 // @fnv 0x0056c760
 // src: XBOX_PDB 0x0056c760
-bool FUN_0056c760_Class::TESForm_GetDisableFade()
+bool TESForm_GetDisableFade_Class::TESForm_GetDisableFade()
 {
     return (m_8 & 0x8000000) ? true : false;
 }
 
-struct FUN_0056c8b0_Class
+struct LOADED_REF_DATA_SetFlag_Class
 {
     unsigned int m_0x00;
     unsigned int m_0x04;
@@ -9694,7 +9707,7 @@ struct FUN_0056c8b0_Class
 // Sets or clears the given flag bits in m_0x10 depending on set.
 // @fnv 0x0056c8b0
 // src: XBOX_PDB 0x0056c8b0
-void FUN_0056c8b0_Class::LOADED_REF_DATA_SetFlag(unsigned int flags, bool set)
+void LOADED_REF_DATA_SetFlag_Class::LOADED_REF_DATA_SetFlag(unsigned int flags, bool set)
 {
     if (set)
         m_0x10 |= flags;
@@ -9704,23 +9717,23 @@ void FUN_0056c8b0_Class::LOADED_REF_DATA_SetFlag(unsigned int flags, bool set)
 
 struct S3e60
 {
-    bool bhkPickData_SetFrom_0056d340(unsigned int index);
+    bool SetFrom(unsigned int index);
     bool bhkRigidBodyCinfo_SetRotation(unsigned int arRot);
 };
 
 // @fnv 0x0056d320
-// src: XBOX_PDB 0x0056d320
+// src: XBOX_DEBUG_PDB 0x0056d320
 // pdb: bhkRigidBodyCinfo::SetRotation | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: arRot
 bool S3e60::bhkRigidBodyCinfo_SetRotation(unsigned int arRot)
 {
-    return ((S3e60*)((char*)this + 0x40))->bhkPickData_SetFrom_0056d340(arRot);
+    return ((S3e60*)((char*)this + 0x40))->SetFrom(arRot);
 }
 
 void __fastcall bhkVector4_setZero4(void* p);
 
 // @fnv 0x0056e140
-// src: XBOX_PDB 0x0056e140
+// src: XBOX_DEBUG_PDB 0x0056e140
 // pdb: bhkMatrix3::setIdentity | TESObjectREFR.obj | debug, upstream name already matches, high
 void __fastcall bhkMatrix3_setIdentity(void* apObject)
 {
@@ -9732,90 +9745,94 @@ void __fastcall bhkMatrix3_setIdentity(void* apObject)
     *(float*)((char*)apObject + 0x28) = 1.0F;
 }
 
-struct FUN_0056e350_t
+struct bhkPhantom_ResetPhantomFlags_Class
 {
     void bhkPhantom_ResetPhantomFlags();
 };
 // @fnv 0x0056e350
 // src: XBOX_PDB 0x0056e350
-void FUN_0056e350_t::bhkPhantom_ResetPhantomFlags()
+void bhkPhantom_ResetPhantomFlags_Class::bhkPhantom_ResetPhantomFlags()
 {
     *(reinterpret_cast<unsigned char*>(this) + 0x14) = 0;
 }
 
-extern "C" void __cdecl __Dummy_00b6fef0(void* ptr, unsigned int size);
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* ptr, unsigned int size);
 
 
 // @fnv 0x0056e420
+// src: EXE 0x0056e420
 // pdb: bhkPhantom::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-void* bhkPhantom::FUN_0056e420(unsigned int flags)
+void* bhkPhantom::ScalarDeletingDestructor_0056e420(unsigned int flags)
 {
-    this->FUN_00c9f3b0();
+    this->bhkPhantom_View();
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0x18);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0x18);
     return this;
 }
 
-struct FUN_0056e4b0_Class
+struct ScalarDeletingDestructor_Class_0056e4b0
 {
-    void* FUN_0056e4b0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-struct FUN_00c9eec0_Class
+struct bhkSimpleShapePhantom_View
 {
-    void FUN_00c9eec0();
+    void bhkSimpleShapePhantom_Class();
 };
 
-void __cdecl __Dummy_00b6fef0(void* obj, unsigned int size);
+void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* obj, unsigned int size);
 
 // @fnv 0x0056e4b0
+// src: EXE 0x0056e4b0
 // pdb: bhkSimpleShapePhantom::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-void* FUN_0056e4b0_Class::FUN_0056e4b0(unsigned int flags)
+void* ScalarDeletingDestructor_Class_0056e4b0::ScalarDeletingDestructor(unsigned int flags)
 {
-    reinterpret_cast<FUN_00c9eec0_Class*>(this)->FUN_00c9eec0();
+    reinterpret_cast<bhkSimpleShapePhantom_View*>(this)->bhkSimpleShapePhantom_Class();
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0x18);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0x18);
     return this;
 }
 
-struct FUN_0056e780_Class
+struct ScalarDeletingDestructor_Class_0056e780
 {
-    void FUN_00ca0540();
-    void* FUN_0056e780(unsigned int flags);
+    void bhkSphereRepShape_View();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-void FUN_00ca0540(void* p);
-extern "C" void __cdecl __Dummy_00b6fef0(void* p, unsigned int flags);
+void bhkSphereRepShape_View(void* p);
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* p, unsigned int flags);
 
 // @fnv 0x0056e780
+// src: EXE 0x0056e780
 // pdb: bhkSphereRepShape::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-void* FUN_0056e780_Class::FUN_0056e780(unsigned int flags)
+void* ScalarDeletingDestructor_Class_0056e780::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00ca0540();
+    bhkSphereRepShape_View();
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0x14);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0x14);
     return this;
 }
 
-extern "C" void __cdecl __Dummy_00b6fef0(void* obj, unsigned int size);
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* obj, unsigned int size);
 
-struct FUN_0056e7c0_Class
+struct ScalarDeletingDestructor_Class_0056e7c0
 {
-    void FUN_00c9fb00();
-    void* FUN_0056e7c0(unsigned int flags);
+    void bhkConvexShape_View();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x0056e7c0
+// src: EXE 0x0056e7c0
 // pdb: bhkConvexShape::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-void* FUN_0056e7c0_Class::FUN_0056e7c0(unsigned int flags)
+void* ScalarDeletingDestructor_Class_0056e7c0::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_00c9fb00();
+    this->bhkConvexShape_View();
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0x14);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0x14);
     return this;
 }
 
-struct FUN_0056e8a0
+struct SetAll_Class
 {
     float m_f0;
     float m_f4;
@@ -9825,91 +9842,91 @@ struct FUN_0056e8a0
 
 // Sets the three float members m_f0, m_f4 and m_f8 to the given value.
 // @fnv 0x0056e8a0
-void __thiscall FUN_0056e8a0::SetAll(float value)
+void __thiscall SetAll_Class::SetAll(float value)
 {
     m_f0 = value;
     m_f4 = value;
     m_f8 = value;
 }
 
-extern "C" void __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
-void FUN_00ca0660();
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* p, unsigned int size);
+void bhkSphereShape_Class();
 
-struct FUN_0056ea60
+struct ScalarDeletingDestructor_Class
 {
-    virtual ~FUN_0056ea60();
+    virtual ~ScalarDeletingDestructor_Class();
     void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x0056ea60
 // pdb: bhkSphereShape::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-void* FUN_0056ea60::ScalarDeletingDestructor(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_0056ea60::~FUN_0056ea60();
+    this->ScalarDeletingDestructor_Class::~ScalarDeletingDestructor_Class();
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0x14);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0x14);
     return this;
 }
 
-namespace fnv_00572d10 {
-struct S0041b470
+namespace fnv_GetActionFlag {
+struct ExtraDataList_View
 {
     unsigned int ExtraDataList_GetActionFlag();
 };
 
 struct XActor
 {
-    S0041b470* GetExtra() const;
+    ExtraDataList_View* GetExtra() const;
     unsigned int TESObjectREFR_GetActionFlag();
 };
 
 // @fnv 0x00572d10
-// src: XBOX_PDB 0x00572d10
+// src: XBOX_DEBUG_PDB 0x00572d10
 // pdb: TESObjectREFR::GetActionFlag | TESObjectREFR.obj | debug, upstream name already matches, high
 unsigned int XActor::TESObjectREFR_GetActionFlag()
 {
     return GetExtra()->ExtraDataList_GetActionFlag();
 }
-}  // namespace fnv_00572d10
+}  // namespace fnv_GetActionFlag
 
-struct FUN_00572fa0_t
+struct TESDataHandler_GetCheckingModels_Class
 {
     unsigned char TESDataHandler_GetCheckingModels();
 };
 // @fnv 0x00572fa0
 // src: COMMUNITY 0x00572fa0
-unsigned char FUN_00572fa0_t::TESDataHandler_GetCheckingModels()
+unsigned char TESDataHandler_GetCheckingModels_Class::TESDataHandler_GetCheckingModels()
 {
     return *(reinterpret_cast<unsigned char*>(this) + 0x61f);
 }
 
-struct FUN_00573eb0_Class
+struct bhkNiCollisionObject_View
 {
     int bhkNiCollisionObject_HasNotify();
     int NiPathInterpolator_GetBit(int);
 };
 
 // @fnv 0x00573eb0
-// src: COMMUNITY 0x00573eb0
+// src: XBOX_DEBUG_PDB 0x00573eb0
 // pdb: bhkNiCollisionObject::QNotify | TESObjectREFR.obj | debug, call graph, high
-int FUN_00573eb0_Class::bhkNiCollisionObject_HasNotify()
+int bhkNiCollisionObject_View::bhkNiCollisionObject_HasNotify()
 {
     return NiPathInterpolator_GetBit(4);
 }
 
-struct _dummy_4d9fa0
+struct bhkNiCollisionObject_dummy
 {
-    void FUN_004d9fc0(bool, unsigned short);
+    void SetFlags(bool, unsigned short);
     void bhkNiCollisionObject_SetSetLocal(bool abTF);
 };
 
 // @fnv 0x00573f00
-// src: XBOX_PDB 0x00573f00
+// src: XBOX_DEBUG_PDB 0x00573f00
 // pdb: bhkNiCollisionObject::SetSetLocal | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: abTF
-void _dummy_4d9fa0::bhkNiCollisionObject_SetSetLocal(bool abTF)
+void bhkNiCollisionObject_dummy::bhkNiCollisionObject_SetSetLocal(bool abTF)
 {
-    FUN_004d9fc0(abTF, 8);
+    SetFlags(abTF, 8);
 }
 
 struct TaskQueueInterface
@@ -9919,7 +9936,7 @@ struct TaskQueueInterface
 };
 
 // @fnv 0x00576640
-// src: COMMUNITY 0x00576640
+// src: XBOX_DEBUG_PDB 0x00576640
 // pdb: NiAVObject::SetSelectiveUpdateTransforms | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: bUpdate
 void TaskQueueInterface::NiAVObject_SetSelectiveUpdateTransforms(bool bUpdate)
@@ -9927,7 +9944,7 @@ void TaskQueueInterface::NiAVObject_SetSelectiveUpdateTransforms(bool bUpdate)
     SetTaskFlagDWord(bUpdate, 4);
 }
 
-namespace fnv_00576660 {
+namespace fnv_SetSelectiveUpdateRigid {
 struct TaskQueueInterface
 {
     void SetTaskFlagDWord(bool, unsigned int);
@@ -9938,35 +9955,36 @@ void TaskQueueInterface::SetTaskFlagDWord(bool, unsigned int)
 {}
 
 // @fnv 0x00576660
-// src: XBOX_PDB 0x00576660
+// src: XBOX_DEBUG_PDB 0x00576660
 // pdb: NiAVObject::SetSelectiveUpdateRigid | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: bRigid
 void TaskQueueInterface::NiAVObject_SetSelectiveUpdateRigid(bool bRigid)
 {
     SetTaskFlagDWord(bRigid, 0x10);
 }
-}  // namespace fnv_00576660
+}  // namespace fnv_SetSelectiveUpdateRigid
 
-namespace fnv_005771d0 {
+namespace fnv_Getbhk {
 
 bhkShape* __cdecl bhkShape_Getbhk(void*);
 // @fnv 0x005771d0
-// src: XBOX_PDB 0x005771d0
+// src: XBOX_DEBUG_PDB 0x005771d0
 // pdb: bhkShapeCollection::Getbhk | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apShape
 bhkShape* bhkShapeCollection_Getbhk(void* apShape)
 {
     return bhkShape_Getbhk(apShape);
 }
-}  // namespace fnv_005771d0
+}  // namespace fnv_Getbhk
 
-struct FUN_008ae620
+struct SetFieldAt148_Class
 {
     void Set(int value);
 };
 
 // @fnv 0x008ae620
-void FUN_008ae620::Set(int value)
+// src: GUESS 0x008ae620 (confidence: low)
+void SetFieldAt148_Class::Set(int value)
 {
     *reinterpret_cast<int*>(this + 0x148) = value;
 }
@@ -9976,7 +9994,7 @@ struct Flt
     operator unsigned int() const;
 };
 
-struct FUN_00978ef0
+struct GetStartingAngle_Class
 {
     char m_auiShapeKeys[0x120];
     Flt m_field;
@@ -9985,24 +10003,24 @@ struct FUN_00978ef0
 
 // @fnv 0x00978ef0
 // pdb: Projectile::GetActorCause | BeamProjectile.obj | debug, object-file run extension, low
-unsigned int FUN_00978ef0::GetStartingAngle()
+unsigned int GetStartingAngle_Class::GetStartingAngle()
 {
     return m_field;
 }
 
-struct FUN_005098c0Class
+struct PlayerCharacter_ClearSitHeadingDelta_Class
 {
     void PlayerCharacter_ClearSitHeadingDelta();
 };
 
 // @fnv 0x005098c0
 // src: COMMUNITY 0x005098c0
-void FUN_005098c0Class::PlayerCharacter_ClearSitHeadingDelta()
+void PlayerCharacter_ClearSitHeadingDelta_Class::PlayerCharacter_ClearSitHeadingDelta()
 {
     *(float*)((char*)this + 0x6e4) = 0.0f;
 }
 
-struct FUN_0055e1d0_Class
+struct TESObjectCELL_LowerVisibleDistantCount_Class
 {
     char m_00a8[0xa8];
     unsigned short m_00a8w;
@@ -10011,13 +10029,13 @@ struct FUN_0055e1d0_Class
 
 // @fnv 0x0055e1d0
 // src: COMMUNITY 0x0055e1d0
-void FUN_0055e1d0_Class::TESObjectCELL_LowerVisibleDistantCount()
+void TESObjectCELL_LowerVisibleDistantCount_Class::TESObjectCELL_LowerVisibleDistantCount()
 {
     m_00a8w--;
 }
 
 class Script;
-namespace fnv_005673c0 {
+namespace fnv_GetScriptPointer {
 using ::ExtraDataList;
 
 class XActor
@@ -10035,140 +10053,144 @@ ExtraDataList* XActor::GetExtra() const
 }
 
 // @fnv 0x005673c0
-// src: XBOX_PDB 0x005673c0
+// src: XBOX_DEBUG_PDB 0x005673c0
 // pdb: TESObjectREFR::GetScriptPointer | TESObjectREFR.obj | debug, upstream name already matches, high
 Script* XActor::TESObjectREFR_GetScriptPointer()
 {
     return ExtraDataList_GetScript(GetExtra());
 }
-}  // namespace fnv_005673c0
+}  // namespace fnv_GetScriptPointer
 
 extern "C" void* __cdecl _delete(void* ptr, unsigned int size);
 
-// Calls FUN_00c85790, deletes this with size 20 when flags has bit 0 set, and returns this.
+// Calls bhkWorldObject_Destruct, deletes this with size 20 when flags has bit 0 set, and returns this.
 // @fnv 0x0056d4c0
+// src: EXE 0x0056d4c0
 // pdb: bhkWorldObject::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-void* bhkWorldObject::FUN_0056d4c0(unsigned int flags)
+void* bhkWorldObject::NiRefObject_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c85790();
+    bhkWorldObject_Destruct();
     if (flags & 1)
         _delete(this, 20);
     return this;
 }
 
-struct FUN_0056e2a0
+struct bhkVector4
 {
     void bhkVector4_bhkVector4();
-    FUN_0056e2a0();
+    bhkVector4();
 };
 
 // @fnv 0x0056e2a0
+// src: XBOX_DEBUG_PDB 0x0056e2a0
 // pdb: bhkMatrix3::bhkMatrix3 | TESObjectREFR.obj | debug, object-file gap fill, medium
-FUN_0056e2a0::FUN_0056e2a0()
+bhkVector4::bhkVector4()
 {
     bhkVector4_bhkVector4();
-    (reinterpret_cast<FUN_0056e2a0*>(reinterpret_cast<char*>(this) + 0x10))->bhkVector4_bhkVector4();
-    (reinterpret_cast<FUN_0056e2a0*>(reinterpret_cast<char*>(this) + 0x20))->bhkVector4_bhkVector4();
+    (reinterpret_cast<bhkVector4*>(reinterpret_cast<char*>(this) + 0x10))->bhkVector4_bhkVector4();
+    (reinterpret_cast<bhkVector4*>(reinterpret_cast<char*>(this) + 0x20))->bhkVector4_bhkVector4();
 }
 
 
-// Calls FUN_00c9f530, then frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls bhkAabbPhantom_Destruct, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x0056e5e0
+// src: EXE 0x0056e5e0
 // pdb: bhkAabbPhantom::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-void* bhkAabbPhantom::FUN_0056e5e0(unsigned int flags)
+void* bhkAabbPhantom::ScalarDeletingDestructor_0056e5e0(unsigned int flags)
 {
-    this->FUN_00c9f530();
+    this->bhkAabbPhantom_Destruct();
     if (flags & 1)
         bhkAabbPhantom::operator delete(this, 24);
     return this;
 }
 
-namespace fnv_0056e740 {
+namespace fnv_ScalarDeletingDestructor {
 extern void __cdecl _delete(void* p, unsigned int size);
 }
 
 
 // @fnv 0x0056e740
+// src: EXE 0x0056e740
 // pdb: bhkShape::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-void* bhkShape::FUN_0056e740(unsigned int flags)
+void* bhkShape::NiRefObject_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c84c50();
+    bhkShape_Class();
     if (flags & 1)
-        fnv_0056e740::_delete(this, 0x14);
+        fnv_ScalarDeletingDestructor::_delete(this, 0x14);
     return this;
 }
 
-namespace fnv_00572750 {
+namespace fnv_GetSpellEffectLight {
 using ::BSExtraData;
 
-struct FUN_00418280_Class
+struct GetSpellEffectLight_Class
 {
     BSExtraData* ExtraDataList_GetSpellEffectLight();
 };
 
 struct XActor
 {
-    FUN_00418280_Class* GetExtra() const;
-    BSExtraData* ProcessAndReturnValue_0057bd40();
+    GetSpellEffectLight_Class* GetExtra() const;
+    BSExtraData* GetSayToTopic();
 };
 
 // @fnv 0x00572750
-// src: GUESS 0x0057bd40 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00572750
 // pdb: TESObjectREFR::GetSpellEffectLight | TESObjectREFR.obj | debug, object-file gap fill, medium
-BSExtraData* XActor::ProcessAndReturnValue_0057bd40()
+BSExtraData* XActor::GetSayToTopic()
 {
     return GetExtra()->ExtraDataList_GetSpellEffectLight();
 }
-}  // namespace fnv_00572750
+}  // namespace fnv_GetSpellEffectLight
 
-namespace fnv_00573ed0 {
-struct _dummy_4d9fa0
+namespace fnv_SetNotify {
+struct bhkNiCollisionObject_dummy
 {
-    void FUN_004d9fc0(bool, unsigned short);
+    void SetFlags(bool, unsigned short);
     void bhkNiCollisionObject_SetSetLocal(bool);
     void bhkNiCollisionObject_SetNotify(bool abTF);
 };
 
-// Calls FUN_004d9fc0 with the given bool and 4, then calls FUN_00573f00(true) when the bool is set.
+// Calls SetFlags with the given bool and 4, then calls SetSetLocal(true) when the bool is set.
 // @fnv 0x00573ed0
-// src: XBOX_PDB 0x00573ed0
+// src: XBOX_DEBUG_PDB 0x00573ed0
 // pdb: bhkNiCollisionObject::SetNotify | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: abTF
-void _dummy_4d9fa0::bhkNiCollisionObject_SetNotify(bool abTF)
+void bhkNiCollisionObject_dummy::bhkNiCollisionObject_SetNotify(bool abTF)
 {
-    FUN_004d9fc0(abTF, 4);
+    SetFlags(abTF, 4);
     if (abTF)
         bhkNiCollisionObject_SetSetLocal(true);
 }
-}  // namespace fnv_00573ed0
+}  // namespace fnv_SetNotify
 
 using ::DummyPointerMap;
-extern GlobalObject_00559cc0 g_011ca0e0;
+extern NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BGSFormChanges_GlobalObject pending;
 
 // @fnv 0x0057ab50
-// src: COMMUNITY 0x0057ab50
+// src: XBOX_DEBUG_PDB 0x0057ab50
 // pdb: TESObjectCELL::IsRefInMultiboundTestMap | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pref
 void TESObjectCELL_IsRefInMultiboundTestMap(unsigned int apRef)
 {
     unsigned int result;
-    ((DummyPointerMap*)&g_011ca0e0)->GetAt(apRef, result);
+    ((DummyPointerMap*)&pending)->GetAt(apRef, result);
 }
 
-struct FUN_005a3790Class
+struct TESForm_GetIgnoreFriendlyHits_Class
 {
     bool TESForm_GetIgnoreFriendlyHits();
 };
 
 // @fnv 0x005a3790
 // src: XBOX_PDB 0x005a3790
-bool FUN_005a3790Class::TESForm_GetIgnoreFriendlyHits()
+bool TESForm_GetIgnoreFriendlyHits_Class::TESForm_GetIgnoreFriendlyHits()
 {
     return (*reinterpret_cast<unsigned int*>(this + 8) & 0x100000) ? true : false;
 }
 
-namespace fnv_0055a3b0 {
+namespace fnv_GetAnimation_0055a3b0 {
 struct ShellH
 {
     void* ExtraDataList_GetAnimation();
@@ -10177,74 +10199,74 @@ struct XActor
 {
     ShellH* GetExtra() const;
 };
-struct FUN_0055a3b0_Class
+struct GetAnimation_Class
 {
     void TESObjectREFR_GetAnimData();
 };
 // @fnv 0x0055a3b0
-// src: COMMUNITY 0x0055a3b0
+// src: XBOX_DEBUG_PDB 0x0055a3b0
 // pdb: TESObjectREFR::GetAnimation | TESObjectREFR.obj | debug, object-file gap fill, medium
-void FUN_0055a3b0_Class::TESObjectREFR_GetAnimData()
+void GetAnimation_Class::TESObjectREFR_GetAnimData()
 {
     ((XActor*)this)->GetExtra()->ExtraDataList_GetAnimation();
 }
-}  // namespace fnv_0055a3b0
+}  // namespace fnv_GetAnimation_0055a3b0
 
 extern double _gModifierZero;
-extern float DAT_01267bc4;
+extern float g_fCharControllerDampSpeed;
 
 // @fnv 0x0055e230
 // src: COMMUNITY 0x0055e230
 void __cdecl bhkCharacterController_SetGravFrictDampSpeed(float value)
 {
     if (value > _gModifierZero)
-        DAT_01267bc4 = value;
+        g_fCharControllerDampSpeed = value;
 }
 
 using ::hkVector4;
 NiPoint3& HK2NINS(NiPoint3& arNiP, const hkVector4& arhkV);
 void* bhkRigidBody_GetAngularVelocity();
-struct FUN_00560de0_class
+struct GetAngularVelocity_Class_00560de0
 {
     void* __thiscall bhkRigidBody_GetAngularVelocity();
     void __thiscall bhkRigidBody_GetAngularVelocityNi(void* arPos);
 };
 // @fnv 0x00560de0
-// src: COMMUNITY 0x00560de0
+// src: XBOX_DEBUG_PDB 0x00560de0
 // pdb: bhkRigidBody::GetAngularVelocity | TESObjectREFR.obj | debug, call graph, high
 // pdb params: arPos
-void __thiscall FUN_00560de0_class::bhkRigidBody_GetAngularVelocityNi(void* arPos)
+void __thiscall GetAngularVelocity_Class_00560de0::bhkRigidBody_GetAngularVelocityNi(void* arPos)
 {
     HK2NINS(*(NiPoint3*)arPos, *(const hkVector4*)bhkRigidBody_GetAngularVelocity());
 }
 
-namespace fnv_00569080 {
-struct FUN_004184c0_shell
+namespace fnv_GetAudioMarkerData {
+struct GetAudioMarkerData_Class
 {
     void* ExtraDataList_GetAudioMarkerData();
 };
 struct ShellH
 {
-    FUN_004184c0_shell* ExtraDataList_GetAudioMarkerData();
+    GetAudioMarkerData_Class* ExtraDataList_GetAudioMarkerData();
 };
 struct XActor
 {
     ShellH* GetExtra() const;
 };
-struct FUN_00569080_shell
+struct GetAudioMarkerData_Class_00569080
 {
     void TESObjectREFR_GetAudioMarkerData();
 };
 // @fnv 0x00569080
-// src: COMMUNITY 0x00569080
+// src: XBOX_DEBUG_PDB 0x00569080
 // pdb: TESObjectREFR::GetAudioMarkerData | TESObjectREFR.obj | debug, upstream name already matches, high
-void FUN_00569080_shell::TESObjectREFR_GetAudioMarkerData()
+void GetAudioMarkerData_Class_00569080::TESObjectREFR_GetAudioMarkerData()
 {
     ((XActor*)this)->GetExtra()->ExtraDataList_GetAudioMarkerData();
 }
-}  // namespace fnv_00569080
+}  // namespace fnv_GetAudioMarkerData
 
-struct FUN_0056a860_Class
+struct BGSTextureSet_HasDecalData_Class
 {
     char pad[0x80];
     int m_0x80;
@@ -10253,43 +10275,43 @@ struct FUN_0056a860_Class
 
 // @fnv 0x0056a860
 // src: COMMUNITY 0x0056a860
-bool __thiscall FUN_0056a860_Class::BGSTextureSet_HasDecalData()
+bool __thiscall BGSTextureSet_HasDecalData_Class::BGSTextureSet_HasDecalData()
 {
     return m_0x80 != 0;
 }
 
-namespace fnv_0056a990 {
+namespace fnv_GetMerchantContainer {
 struct ShellH;
 struct XActor
 {
     ShellH* GetExtra() const;
 };
-struct FUN_00421400_Class
+struct GetMerchantContainer_Class_00421400
 {
-    void* FUN_00421400();
+    void* GetMerchantContainer_Class();
 };
-struct FUN_0056a990_Class
+struct GetMerchantContainer_Class_0056a990
 {
     void* TESObjectREFR_GetMerchantContainer();
 };
 // @fnv 0x0056a990
-// src: COMMUNITY 0x0056a990
+// src: XBOX_DEBUG_PDB 0x0056a990
 // pdb: TESObjectREFR::GetMerchantContainer | TESObjectREFR.obj | debug, upstream name already matches, high
-void* FUN_0056a990_Class::TESObjectREFR_GetMerchantContainer()
+void* GetMerchantContainer_Class_0056a990::TESObjectREFR_GetMerchantContainer()
 {
-    return ((FUN_00421400_Class*)((XActor*)this)->GetExtra())->FUN_00421400();
+    return ((GetMerchantContainer_Class_00421400*)((XActor*)this)->GetExtra())->GetMerchantContainer_Class();
 }
-}  // namespace fnv_0056a990
+}  // namespace fnv_GetMerchantContainer
 
 // @fnv 0x0056c7f0
 // src: XBOX_PDB 0x0056c7f0
-NiNode* Tile::GetModel_0056c7f0()
+NiNode* Tile::GetNode_0056c7f0()
 {
     return spModel;
 }
 
 
-struct FUN_0056d490_class
+struct ForceAdd_Class
 {
     virtual void vfn_0();
     virtual void vfn_4();
@@ -10335,20 +10357,20 @@ struct FUN_0056d490_class
 };
 // Calls the virtual function vfn_9c with arg, forwarding the argument unchanged.
 // @fnv 0x0056d490
-// src: XBOX_PDB 0x0056d490
+// src: XBOX_DEBUG_PDB 0x0056d490
 // pdb: bhkWorldObject::ForceAdd | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apWorld
-void FUN_0056d490_class::bhkWorldObject_ForceAdd(void* apWorld)
+void ForceAdd_Class::bhkWorldObject_ForceAdd(void* apWorld)
 {
     vfn_9c(apWorld);
 }
 
-extern int DAT_0103046c;
-struct FUN_00c6b950
+extern int bhkCollisionObject_vtable;
+struct Init_Class_00c6b950
 {
     void Init(void* arg);
 };
-struct FUN_0056d580
+struct Init_Class
 {
     void* m_ptr;
     void* Init(void* arg);
@@ -10356,35 +10378,35 @@ struct FUN_0056d580
 // @fnv 0x0056d580
 // pdb: bhkNiCollisionObject::bhkNiCollisionObject | bhkNiCollisionObject.obj | retail, call graph, low
 // pdb note: debug build links it to bhkCollisionObject::bhkCollisionObject
-void* FUN_0056d580::Init(void* arg)
+void* Init_Class::Init(void* arg)
 {
-    ((FUN_00c6b950*)this)->Init(arg);
-    m_ptr = &DAT_0103046c;
+    ((Init_Class_00c6b950*)this)->Init(arg);
+    m_ptr = &bhkCollisionObject_vtable;
     return this;
 }
 
-struct FUN_0056ea40_class
+struct hkConvexShapeCinfo_View
 {
     void hkConvexShapeCinfo_hkConvexShapeCinfo();
     void* hkSphereShapeCinfo_hkSphereShapeCinfo();
 };
 // @fnv 0x0056ea40
-// src: XBOX_PDB 0x0056ea40
+// src: XBOX_DEBUG_PDB 0x0056ea40
 // pdb: hkSphereShapeCinfo::hkSphereShapeCinfo | TESObjectREFR.obj | debug, upstream name already matches, high
-void* FUN_0056ea40_class::hkSphereShapeCinfo_hkSphereShapeCinfo()
+void* hkConvexShapeCinfo_View::hkSphereShapeCinfo_hkSphereShapeCinfo()
 {
     hkConvexShapeCinfo_hkConvexShapeCinfo();
     return this;
 }
 
-namespace fnv_0056f110 {
-// 0x004ae750 is the nullable Havok-object accessor (also bound as bhkWorldObject::FUN_004ae750), not script locals.
+namespace fnv_SetShape {
+// 0x004ae750 is the nullable Havok-object accessor (also bound as bhkWorldObject::Bipedanim_GetReferenceFlagsOrZero), not script locals.
 struct NullableHavokObjectAccess
 {
     void* GetHavokObject();
 };
 
-struct FUN_0056f110_class
+struct bhkRigidBodyCinfo_View
 {
     void* m_00;
     void* m_04;
@@ -10400,17 +10422,17 @@ struct FUN_0056f110_class
 };
 
 // @fnv 0x0056f110
-// src: COMMUNITY 0x0056f110
+// src: XBOX_DEBUG_PDB 0x0056f110
 // pdb: bhkRigidBodyCinfo::SetShape | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apShape
-void FUN_0056f110_class::bhkRigidBodyCinfo_SetShape(NullableHavokObjectAccess* apShape)
+void bhkRigidBodyCinfo_View::bhkRigidBodyCinfo_SetShape(NullableHavokObjectAccess* apShape)
 {
     m_04 = apShape->GetHavokObject();
     m_24 = m_04;
 }
-}  // namespace fnv_0056f110
+}  // namespace fnv_SetShape
 
-struct FUN_005760e0_class
+struct TESForm_GetVATSTargetOverride_Class
 {
     int m_auiShapeKeys;
     int m_pAuxiliaryObject;
@@ -10420,12 +10442,12 @@ struct FUN_005760e0_class
 
 // @fnv 0x005760e0
 // src: COMMUNITY 0x005760e0
-bool FUN_005760e0_class::TESForm_GetVATSTargetOverride() const
+bool TESForm_GetVATSTargetOverride_Class::TESForm_GetVATSTargetOverride() const
 {
     return (m_flags & 0x4000000) ? true : false;
 }
 
-struct FUN_00576100_Class
+struct BGSDestructibleObjectForm_GetTargetableInVATS_Class
 {
     int m_00;
     void* m_04;
@@ -10435,14 +10457,14 @@ struct FUN_00576100_Class
 // Returns false if m_04 is null, otherwise returns whether the byte at offset 5 of m_04 has bit 0 set.
 // @fnv 0x00576100
 // src: COMMUNITY 0x00576100
-bool FUN_00576100_Class::BGSDestructibleObjectForm_GetTargetableInVATS()
+bool BGSDestructibleObjectForm_GetTargetableInVATS_Class::BGSDestructibleObjectForm_GetTargetableInVATS()
 {
     if (!m_04)
         return false;
     return ((unsigned char*)((char*)m_04 + 5))[0] & 1 ? true : false;
 }
 
-namespace fnv_0057b500 {
+namespace fnv_GetIgnoredBySandbox {
 struct ShellH
 {
     void ExtraDataList_GetIgnoredBySandbox();
@@ -10453,107 +10475,107 @@ struct XActor
     void TESObjectREFR_GetIgnoredBySandbox();
 };
 // @fnv 0x0057b500
-// src: COMMUNITY 0x0057b500
+// src: XBOX_DEBUG_PDB 0x0057b500
 // pdb: TESObjectREFR::GetIgnoredBySandbox | TESObjectREFR.obj | debug, upstream name already matches, high
 void XActor::TESObjectREFR_GetIgnoredBySandbox()
 {
     GetExtra()->ExtraDataList_GetIgnoredBySandbox();
 }
-}  // namespace fnv_0057b500
+}  // namespace fnv_GetIgnoredBySandbox
 
-struct FUN_0057b700_class
+struct ZoneEntry_View
 {
     int ZoneEntry_GetTargetEntry(int apTarget);
     void ZoneEntry_RemoveTargetEntry(int apTarget);
     void ZoneEntry_RemoveTarget(int apTarget);
 };
-// Calls FUN_0057b730 on a, then passes the result to FUN_0061ff30.
+// Calls GetTargetEntry on a, then passes the result to RemoveTargetEntry.
 // @fnv 0x0057b700
-// src: COMMUNITY 0x0057b700
+// src: XBOX_DEBUG_PDB 0x0057b700
 // pdb: ZoneEntry::RemoveTarget | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apTarget
-void FUN_0057b700_class::ZoneEntry_RemoveTarget(int apTarget)
+void ZoneEntry_View::ZoneEntry_RemoveTarget(int apTarget)
 {
     ZoneEntry_RemoveTargetEntry(ZoneEntry_GetTargetEntry(apTarget));
 }
 
-struct FUN_0057b750_struct
+struct TargetEntry_struct
 {
     void TargetEntry_GetTargetEntry(int apTarget);
 };
-struct FUN_0057b730_struct
+struct ZoneEntry_struct
 {
     int a;
     int b;
     int c;
     int d;
     int e;
-    FUN_0057b750_struct* f;
+    TargetEntry_struct* f;
     void ZoneEntry_GetTargetEntry(int apTarget);
 };
 // @fnv 0x0057b730
-// src: XBOX_PDB 0x0057b730
+// src: XBOX_DEBUG_PDB 0x0057b730
 // pdb: ZoneEntry::GetTargetEntry | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apTarget
-void FUN_0057b730_struct::ZoneEntry_GetTargetEntry(int apTarget)
+void ZoneEntry_struct::ZoneEntry_GetTargetEntry(int apTarget)
 {
     f->TargetEntry_GetTargetEntry(apTarget);
 }
 
-namespace fnv_006546e0 {
+namespace fnv_GetActorCause {
 struct Flt
 {
     operator unsigned int();
 };
 
-struct FUN_006546e0_Class
+struct Explosion
 {
     unsigned int Explosion_GetActorCause();
 };
 
 // @fnv 0x006546e0
-// src: COMMUNITY 0x006546e0
+// src: XBOX_DEBUG_PDB 0x006546e0
 // pdb: Explosion::GetActorCause | Explosion.obj | debug, upstream name already matches, high
-unsigned int FUN_006546e0_Class::Explosion_GetActorCause()
+unsigned int Explosion::Explosion_GetActorCause()
 {
     return ((Flt*)((char*)this + 0xd0))->operator unsigned int();
 }
-}  // namespace fnv_006546e0
+}  // namespace fnv_GetActorCause
 
-struct FUN_00922650_cls
+struct Animation_SetLoopCount_Class
 {
     void Animation_SetLoopCount(int a, int b);
 };
 // @fnv 0x00922650
 // src: XBOX_PDB 0x00922650
-void FUN_00922650_cls::Animation_SetLoopCount(int aiIndex, int aiValue)
+void Animation_SetLoopCount_Class::Animation_SetLoopCount(int aiIndex, int aiValue)
 {
     *(int*)((char*)this + aiIndex * 4 + 0x7c) = aiValue;
 }
 
-struct List_00905330
+struct BSSimpleList_VATS_COMMAND_List
 {
-    void __thiscall _ref_00905330(const unsigned int&);
+    void __thiscall BSSimpleList_VATS_COMMAND_ref(const unsigned int&);
 };
-struct Holder_0055ac40
+struct PlayerCharacter_Holder
 {
     char pad[0x84C];
-    List_00905330 lst;
+    BSSimpleList_VATS_COMMAND_List lst;
     void __thiscall PlayerCharacter_ClearDroppedReference(unsigned int);
 };
-// If a is non-zero, passes it to lst._ref_00905330.
+// If a is non-zero, passes it to lst.BSSimpleList_VATS_COMMAND_ref.
 // @fnv 0x0055ac40
-// src: COMMUNITY 0x0055ac40
+// src: XBOX_DEBUG_PDB 0x0055ac40
 // pdb: PlayerCharacter::ClearDroppedReference | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apRef
-void __thiscall Holder_0055ac40::PlayerCharacter_ClearDroppedReference(unsigned int apRef)
+void __thiscall PlayerCharacter_Holder::PlayerCharacter_ClearDroppedReference(unsigned int apRef)
 {
     if (apRef)
-        lst._ref_00905330(apRef);
+        lst.BSSimpleList_VATS_COMMAND_ref(apRef);
 }
 
 class NiQuaternion;
-namespace fnv_005627c0 {
+namespace fnv_FinishLoadGame {
 using ::Actor;
 struct SaveLoadFile;
 using ::NiMatrix3;
@@ -10575,12 +10597,12 @@ using ::BGSLoadFormBuffer;
 typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
 #endif
 #line 10382
-struct FUN_005627c0_shell : public TESObjectREFR
+struct FinishLoadGame_Class : public TESObjectREFR
 {
     void TESObjectREFR_FinishLoadGame(BGSLoadFormBuffer*);
 };
 
-struct VRefr005627c0
+struct TESObjectREFR_VRefr
 {
     virtual void v00();
     virtual void v01();
@@ -10710,15 +10732,15 @@ struct XActor
 {
     ShellH* GetExtra() const;
 };
-struct FUN_00572db0_Helper
+struct ClearAction_Helper
 {
     bool TESObjectREFR_GetOriginalOpenByDefaultState();
 };
-struct FUN_00572db0_shell
+struct ClearAction_Class
 {
     void TESObjectREFR_ClearAction(int);
 };
-struct FUN_00572d50_shell
+struct SetAction_Class
 {
     void TESObjectREFR_SetAction(int);
 };
@@ -10743,27 +10765,27 @@ struct Loader_S
 extern Loader_S* g_modelLoader;
 
 // @fnv 0x005627c0
-// src: XBOX_PDB 0x005627c0
+// src: XBOX_RETAIL_PDB 0x005627c0
 // pdb: TESObjectREFR::FinishLoadGame | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: iextraFlags
-void FUN_005627c0_shell::TESObjectREFR_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void FinishLoadGame_Class::TESObjectREFR_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ((TESForm*)this)->Revert((unsigned int)apLoadGameBuffer);
-    int iextraFlags = ((VRefr005627c0*)this)->IsActorV() ? 0xA4061840 : 0xA4021C40;
+    int iextraFlags = ((TESObjectREFR_VRefr*)this)->IsActorV() ? 0xA4061840 : 0xA4021C40;
     if (apLoadGameBuffer->GetChangeFlags(static_cast<unsigned int>(iextraFlags)).operator bool())
         ((XActor*)this)->GetExtra()->ExtraDataList_FinishLoadGame(apLoadGameBuffer);
-    if (!((VRefr005627c0*)this)->IsActorV() && apLoadGameBuffer->GetChangeFlags(static_cast<unsigned int>(0x800000)).operator bool())
+    if (!((TESObjectREFR_VRefr*)this)->IsActorV() && apLoadGameBuffer->GetChangeFlags(static_cast<unsigned int>(0x800000)).operator bool())
     {
-        if (((FUN_00572db0_Helper*)this)->TESObjectREFR_GetOriginalOpenByDefaultState())
+        if (((ClearAction_Helper*)this)->TESObjectREFR_GetOriginalOpenByDefaultState())
         {
-            ((FUN_00572db0_shell*)this)->TESObjectREFR_ClearAction(4);
+            ((ClearAction_Class*)this)->TESObjectREFR_ClearAction(4);
             BGSOpenCloseForm_SnapHavokTo3D(this);
             NavMeshObstacleManager::GetSingleton()->AddObstacleReference(this);
         }
         else
         {
-            ((FUN_00572d50_shell*)this)->TESObjectREFR_SetAction(4);
+            ((SetAction_Class*)this)->TESObjectREFR_SetAction(4);
             BGSOpenCloseForm_SnapHavokTo3D(this);
             NavMeshObstacleManager::GetSingleton()->RemoveObstacleReference(this);
         }
@@ -10773,19 +10795,19 @@ void FUN_005627c0_shell::TESObjectREFR_FinishLoadGame(BGSLoadFormBuffer* apLoadG
     if (!g_BGSSaveLoadGame->IsLoading())
     {
         if (((RefX*)this)->TESForm_GetDisabledOrDeleted())
-            ((VRefr005627c0*)this)->Slot73(0, 0);
-        else if (!((VRefr005627c0*)this)->Slot74() && ((BSOcclusionPlane*)this)->GetCullResult() &&
+            ((TESObjectREFR_VRefr*)this)->Slot73(0, 0);
+        else if (!((TESObjectREFR_VRefr*)this)->Slot74() && ((BSOcclusionPlane*)this)->GetCullResult() &&
                  ((TESObjectCELL*)((BSOcclusionPlane*)this)->GetCullResult())->IsOutdoorCell())
             g_modelLoader->ModelLoader_QueueReference(this, g_TES->TES_GetCellPriority(((BSOcclusionPlane*)this)->GetCullResult(), 0), 1);
     }
 }
-}  // namespace fnv_005627c0
+}  // namespace fnv_FinishLoadGame
 
-namespace fnv_00563d80 {
+namespace fnv_SetSequencePosition {
 using ::NiControllerManager;
 using ::NiUpdateData;
 typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : -1];
-struct FUN_00563d80_shell : public TESObjectREFR
+struct SetSequencePosition_Class : public TESObjectREFR
 {
     bool TESObjectREFR_SetSequencePosition(NiControllerManager*, char*, float);
 };
@@ -10801,15 +10823,15 @@ struct SeqObj
     NiFixedStr& GetName();
 };
 using ::NiControllerSequence;
-extern void FNV2062_NiControllerSequence_FUN_00759450_target();
-#undef FNV2062_NiControllerSequence_FUN_00759450
-#define FNV2062_NiControllerSequence_FUN_00759450 ((float (__thiscall *)(NiControllerSequence*))FNV2062_NiControllerSequence_FUN_00759450_target)
-extern void FNV2062_NiControllerSequence_FUN_00508100_target();
-#undef FNV2062_NiControllerSequence_FUN_00508100
-#define FNV2062_NiControllerSequence_FUN_00508100 ((float (__thiscall *)(NiControllerSequence*))FNV2062_NiControllerSequence_FUN_00508100_target)
-extern void FNV2062_NiControllerSequence_FUN_0098adb0_target();
-#undef FNV2062_NiControllerSequence_FUN_0098adb0
-#define FNV2062_NiControllerSequence_FUN_0098adb0 ((void (__thiscall *)(NiControllerSequence*, float))FNV2062_NiControllerSequence_FUN_0098adb0_target)
+extern void FNV2062_NiControllerSequence_NiPSysSpawnModifier_GetLifeSpan_target();
+#undef NiPSysSpawnModifier_GetLifeSpan_00759450
+#define NiPSysSpawnModifier_GetLifeSpan_00759450 ((float (__thiscall *)(NiControllerSequence*))FNV2062_NiControllerSequence_NiPSysSpawnModifier_GetLifeSpan_target)
+extern void FNV2062_NiControllerSequence_GetEndTime_target();
+#undef GetEndTime_00508100
+#define GetEndTime_00508100 ((float (__thiscall *)(NiControllerSequence*))FNV2062_NiControllerSequence_GetEndTime_target)
+extern void FNV2062_NiControllerSequence_PathingLOSGridMap_SetSightRadius_target();
+#undef PathingLOSGridMap_SetSightRadius_0098adb0
+#define PathingLOSGridMap_SetSightRadius_0098adb0 ((void (__thiscall *)(NiControllerSequence*, float))FNV2062_NiControllerSequence_PathingLOSGridMap_SetSightRadius_target)
 using ::BSAnimGroupSequence;
 using ::NiControllerManager;
 struct TaskQueueInterface
@@ -10830,20 +10852,20 @@ struct UpdData
     bool m_bVisible;
     void NiUpdateData(float, bool, bool);
 };
-struct FUN_005672c0_shell
+struct EndSequence_Class
 {
     void TESObjectREFR_EndSequence(BSAnimGroupSequence*);
 };
 void __cdecl bhkNiCollisionObject_ResetSim(NiNode*, bool);
-int __cdecl FUN_00ec6da0(const char*, const char*);
-extern float DAT_0102f510;
+int __cdecl CompareEvent(const char*, const char*);
+extern float kFloat_3p40282e38;
 
 // @fnv 0x00563d80
-// src: COMMUNITY 0x00563d80
+// src: XBOX_RETAIL_PDB 0x00563d80
 // pdb: TESObjectREFR::SetSequencePosition | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apManager, apSequence, afPosition
 // pdb locals: isequenceCount, pobj3D, n, pseq, foffset, UpdateData, fkeyTime
-bool FUN_00563d80_shell::TESObjectREFR_SetSequencePosition(NiControllerManager* apManager, char* apSequence, float afPosition)
+bool SetSequencePosition_Class::TESObjectREFR_SetSequencePosition(NiControllerManager* apManager, char* apSequence, float afPosition)
 {
     unsigned int isequenceCount;
     NiAVObject* pobj3D = ((RefA*)this)->GetReferenceType();
@@ -10853,7 +10875,7 @@ bool FUN_00563d80_shell::TESObjectREFR_SetSequencePosition(NiControllerManager* 
     for (unsigned int n = 0; n < isequenceCount; ++n)
     {
         BSAnimGroupSequence* pSequence = (BSAnimGroupSequence*)apManager->GetSequenceAt(n);
-        if (pSequence && !FUN_00ec6da0(((SeqObj*)pSequence)->GetName(), apSequence))
+        if (pSequence && !CompareEvent(((SeqObj*)pSequence)->GetName(), apSequence))
         {
             float foffset;
             UpdData UpdateData;
@@ -10864,21 +10886,21 @@ bool FUN_00563d80_shell::TESObjectREFR_SetSequencePosition(NiControllerManager* 
                 apManager->ActivateControllerSequence(pSequence, 0, false, 1.0f, 0.0f, 0);
             fkeyTime = afPosition;
             foffset = afPosition;
-            if ((FNV2062_NiControllerSequence_FUN_00759450)(pSequence) > afPosition)
+            if ((NiPSysSpawnModifier_GetLifeSpan_00759450)(pSequence) > afPosition)
             {
-                fkeyTime = (FNV2062_NiControllerSequence_FUN_00759450)(pSequence);
-                foffset = -DAT_0102f510;
+                fkeyTime = (NiPSysSpawnModifier_GetLifeSpan_00759450)(pSequence);
+                foffset = -kFloat_3p40282e38;
             }
-            else if ((FNV2062_NiControllerSequence_FUN_00508100)(pSequence) < afPosition)
+            else if ((GetEndTime_00508100)(pSequence) < afPosition)
             {
-                fkeyTime = (FNV2062_NiControllerSequence_FUN_00508100)(pSequence);
-                foffset = (FNV2062_NiControllerSequence_FUN_00508100)(pSequence);
+                fkeyTime = (GetEndTime_00508100)(pSequence);
+                foffset = (GetEndTime_00508100)(pSequence);
             }
-            (FNV2062_NiControllerSequence_FUN_0098adb0)(pSequence, foffset);
+            (PathingLOSGridMap_SetSightRadius_0098adb0)(pSequence, foffset);
             bhkNiCollisionObject_ResetSim((NiNode*)pobj3D, true);
             UpdateData.NiUpdateData(fkeyTime, true, false);
             ((NiNode*)pobj3D)->Update(*(NiUpdateData*)&UpdateData);
-            ((FUN_005672c0_shell*)this)->TESObjectREFR_EndSequence(pSequence);
+            ((EndSequence_Class*)this)->TESObjectREFR_EndSequence(pSequence);
             apManager->StopSequence(pSequence, 0.0f);
             ((TaskQueueInterface*)apManager)->QueueReferenceStateTask(false);
             return true;
@@ -10886,7 +10908,7 @@ bool FUN_00563d80_shell::TESObjectREFR_SetSequencePosition(NiControllerManager* 
     }
     return false;
 }
-}  // namespace fnv_00563d80
+}  // namespace fnv_SetSequencePosition
 
 class ActiveEffect;
 class ActorValueOwner;
@@ -10936,7 +10958,7 @@ class TrespassPackage;
 class WeaponObject;
 class bhkRagdollController;
 class hkpRigidBody;
-namespace fnv_00565870 {
+namespace fnv_RunScript {
 using ::Actor;
 using ::ActorMover;
 
@@ -10996,12 +11018,12 @@ using ::BaseFormComponent;
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 10799
-struct FUN_00565870_shell : public TESObjectREFR
+struct RunScript_Class : public TESObjectREFR
 {
     bool TESObjectREFR_RunScript();
 };
 
-struct VS00565870
+struct TESObjectREFR_VS
 {
     virtual void v000();
     virtual void v001();
@@ -11158,10 +11180,10 @@ XScript* __fastcall ExtraDataList_GetScript(XEDL*);
 void* __fastcall TESObjectREFR_HasContainer(void*);
 
 // @fnv 0x00565870
-// src: XBOX_PDB 0x00565870
+// src: XBOX_RETAIL_PDB 0x00565870
 // pdb: TESObjectREFR::RunScript | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pScript, bInvalidateCellList, pCont, pact, pinventory, psayextra, pscriptlocals
-bool FUN_00565870_shell::TESObjectREFR_RunScript()
+bool RunScript_Class::TESObjectREFR_RunScript()
 {
     XScript* pScript;
     bool bInvalidateCellList;
@@ -11176,7 +11198,7 @@ bool FUN_00565870_shell::TESObjectREFR_RunScript()
     case 0x2a:
     case 0x2b:
         pact = (XActorP*)this;
-        if (pact->GetLogDate() && !pact->GetCurrentProcessLevel() && !((VS00565870*)pact)->v116())
+        if (pact->GetLogDate() && !pact->GetCurrentProcessLevel() && !((TESObjectREFR_VS*)pact)->v116())
             return false;
     case 0x1b:
         pCont = TESObjectREFR_HasContainer(this);
@@ -11197,18 +11219,18 @@ bool FUN_00565870_shell::TESObjectREFR_RunScript()
         if (pScript->Run(this, pscriptlocals, 0, false))
             bInvalidateCellList = true;
         else if (pscriptlocals)
-            ((VS00565870*)this)->v18(0x80000000);
+            ((TESObjectREFR_VS*)this)->v18(0x80000000);
         pSayToTopicInfo = ((XActor*)this)->GetExtra()->ExtraDataList_GetSayToExtra();
-        if (pSayToTopicInfo && !((VS00565870*)this)->v63())
-            ((VS00565870*)this)->v80();
+        if (pSayToTopicInfo && !((TESObjectREFR_VS*)this)->v63())
+            ((TESObjectREFR_VS*)this)->v80();
     }
     return bInvalidateCellList;
 }
-}  // namespace fnv_00565870
+}  // namespace fnv_RunScript
 
-namespace fnv_00568020 {
+namespace fnv_SetMarkerUsed {
 using ::BSExtraData;
-struct FUN_00568020_shell : public TESObjectREFR
+struct SetMarkerUsed_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetMarkerUsed(unsigned int, bool);
 };
@@ -11253,11 +11275,11 @@ struct FNVVirtStub
 
 // If the reference's object is form type 0x27, flags it changed and sets or creates the ExtraUsedMarkers extra, removing it when its count reaches zero.
 // @fnv 0x00568020
-// src: XBOX_PDB 0x00568020
+// src: XBOX_RETAIL_PDB 0x00568020
 // pdb: TESObjectREFR::SetMarkerUsed | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aiMarkerIndex, abVal
 // pdb locals: pextra
-void FUN_00568020_shell::TESObjectREFR_SetMarkerUsed(unsigned int aiMarkerIndex, bool abVal)
+void SetMarkerUsed_Class::TESObjectREFR_SetMarkerUsed(unsigned int aiMarkerIndex, bool abVal)
 {
     ExtraUsedMarkers* pextra;
     if (((FNVRefStub*)this)->_FNV_GetObjectReference() &&
@@ -11279,16 +11301,16 @@ void FUN_00568020_shell::TESObjectREFR_SetMarkerUsed(unsigned int aiMarkerIndex,
         }
     }
 }
-}  // namespace fnv_00568020
+}  // namespace fnv_SetMarkerUsed
 
-namespace fnv_00568150 {
+namespace fnv_SetMarkerReserved {
 using ::BSExtraData;
-struct FUN_00568150_shell : public TESObjectREFR
+struct SetMarkerReserved_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetMarkerReserved(unsigned int, bool);
 };
 
-struct VS00568150
+struct SetMarkerReserved_VS
 {
     virtual void v00();
     virtual void v01();
@@ -11318,13 +11340,13 @@ struct XActor
 };
 
 // @fnv 0x00568150
-// src: XBOX_PDB 0x00568150
+// src: XBOX_RETAIL_PDB 0x00568150
 // pdb: TESObjectREFR::SetMarkerReserved | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aiMarkerIndex, abVal
 // pdb locals: pextra
-void FUN_00568150_shell::TESObjectREFR_SetMarkerReserved(unsigned int aiMarkerIndex, bool abVal)
+void SetMarkerReserved_Class::TESObjectREFR_SetMarkerReserved(unsigned int aiMarkerIndex, bool abVal)
 {
-    ((VS00568150*)this)->v18(0x80000000);
+    ((SetMarkerReserved_VS*)this)->v18(0x80000000);
     ExtraReservedMarkers* pextra = (ExtraReservedMarkers*)((XActor*)this)->GetExtra()->GetExtraData(0x82);
     if (pextra)
     {
@@ -11339,7 +11361,7 @@ void FUN_00568150_shell::TESObjectREFR_SetMarkerReserved(unsigned int aiMarkerIn
         pextra->SetUsedMarker(aiMarkerIndex, abVal);
     }
 }
-}  // namespace fnv_00568150
+}  // namespace fnv_SetMarkerReserved
 
 class BGSTextureSet;
 class FormRecordHeader;
@@ -11348,7 +11370,7 @@ class NiColor;
 class TESObject;
 class FileEntryList;
 struct TESWaterForm;
-namespace fnv_005682c0 {
+namespace fnv_GetFirstFreeMarkerIndex {
 using ::BSExtraData;
 using ::BaseFormComponent;
 struct BipedAnim;
@@ -11370,7 +11392,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_005682c0_shell : public TESObjectREFR
+struct GetFirstFreeMarkerIndex_Class : public TESObjectREFR
 {
     int TESObjectREFR_GetFirstFreeMarkerIndex(bool);
 };
@@ -11390,11 +11412,11 @@ struct XActor
 };
 
 // @fnv 0x005682c0
-// src: XBOX_PDB 0x005682c0
+// src: XBOX_RETAIL_PDB 0x005682c0
 // pdb: TESObjectREFR::GetFirstFreeMarkerIndex | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abIgnoreReservations
 // pdb locals: pused, preserved, iretval, pfurn, i, numNonFurnitureSlots
-int FUN_005682c0_shell::TESObjectREFR_GetFirstFreeMarkerIndex(bool abIgnoreReservations)
+int GetFirstFreeMarkerIndex_Class::TESObjectREFR_GetFirstFreeMarkerIndex(bool abIgnoreReservations)
 {
     ExtraUsedMarkers* pused;
     ExtraReservedMarkers* preserved;
@@ -11455,7 +11477,7 @@ int FUN_005682c0_shell::TESObjectREFR_GetFirstFreeMarkerIndex(bool abIgnoreReser
     }
     return iretval;
 }
-}  // namespace fnv_005682c0
+}  // namespace fnv_GetFirstFreeMarkerIndex
 
 class BGSTextureSet;
 class FormRecordHeader;
@@ -11464,7 +11486,7 @@ class NiColor;
 class TESObject;
 class FileEntryList;
 struct TESWaterForm;
-namespace fnv_00568cb0 {
+namespace fnv_GetRadius {
 struct BipedAnim;
 struct CHUNK;
 struct TESFileGroup;
@@ -11491,137 +11513,138 @@ using ::BaseFormComponent;
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 11290
-struct FUN_00568cb0_shell : public TESObjectREFR
+struct GetRadius_Class : public TESObjectREFR
 {
     float TESObjectREFR_GetRadius();
 };
 
-struct FNVForm_00568cb0
+struct TESObjectREFR_FNVForm
 {
     int _FNV_GetFormType();
 };
-struct FNVRef_00568cb0
+struct TESObjectREFR_FNVRef
 {
-    FNVForm_00568cb0* _FNV_GetObjectReference();
+    TESObjectREFR_FNVForm* _FNV_GetObjectReference();
 };
 using ::ExtraDataList;
 struct XActor
 {
     ExtraDataList* GetExtra() const;
 };
-// 0x004fd400 is a folded getter (also InterfaceManager::FUN_004fd400); the object read here is a form of type 0x1e (light), not an InterfaceManager
-struct Getter4fd400View
+// 0x004fd400 is a folded getter (also InterfaceManager::GetAVEffect); the object read here is a form of type 0x1e (light), not an InterfaceManager
+struct GetAVEffect_GetterView
 {
     unsigned int GetAVEffect();
 };
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
     int* Int();
 };
-struct LoadedRefData_00568cb0
+struct TESObjectREFR_LoadedRefData
 {
     char pad[0xc];
     float fRadius;
 };
 bool __cdecl FloatEQ(float, float, float);
 extern double _gModifierZero;
-extern const float runtimeFloatSettingDefault247;
-extern FNVForm_00568cb0* DAT_011ca224;
-extern FNVForm_00568cb0* DAT_011ca228;
-extern FNVForm_00568cb0* DAT_011ca264;
-extern GlobalObject_0045cfe0 g_011d0bd8;
+extern const float kFloat_5000_01030020;
+extern TESObjectREFR_FNVForm* g_pMapMarkerStatic;
+extern TESObjectREFR_FNVForm* g_pAudioMarkerStatic;
+extern TESObjectREFR_FNVForm* g_pRadiationMarkerStatic;
+extern ConstructIntSetting_GlobalObject iMapMarkerRevealDistance;
 
 // Returns the cached radius from the loaded ref data if non-negative, otherwise computes it from the object reference's form type and caches it.
 // @fnv 0x00568cb0
-// src: COMMUNITY 0x00568cb0
+// src: XBOX_RETAIL_PDB 0x00568cb0
 // pdb: TESObjectREFR::GetRadius | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: fVal, plight
-float FUN_00568cb0_shell::TESObjectREFR_GetRadius()
+float GetRadius_Class::TESObjectREFR_GetRadius()
 {
     float fVal;
-    if (*(LoadedRefData_00568cb0**)((char*)this + 0x64) &&
-        (*(LoadedRefData_00568cb0**)((char*)this + 0x64))->fRadius >= _gModifierZero)
-        return (*(LoadedRefData_00568cb0**)((char*)this + 0x64))->fRadius;
+    if (*(TESObjectREFR_LoadedRefData**)((char*)this + 0x64) &&
+        (*(TESObjectREFR_LoadedRefData**)((char*)this + 0x64))->fRadius >= _gModifierZero)
+        return (*(TESObjectREFR_LoadedRefData**)((char*)this + 0x64))->fRadius;
     fVal = 0.0f;
-    if (!((FNVRef_00568cb0*)this)->_FNV_GetObjectReference())
+    if (!((TESObjectREFR_FNVRef*)this)->_FNV_GetObjectReference())
         return fVal;
-    switch (((FNVRef_00568cb0*)this)->_FNV_GetObjectReference()->_FNV_GetFormType())
+    switch (((TESObjectREFR_FNVRef*)this)->_FNV_GetObjectReference()->_FNV_GetFormType())
     {
     case 0x1e: {
-        Getter4fd400View* plight = (Getter4fd400View*)((FNVRef_00568cb0*)this)->_FNV_GetObjectReference();
+        GetAVEffect_GetterView* plight = (GetAVEffect_GetterView*)((TESObjectREFR_FNVRef*)this)->_FNV_GetObjectReference();
         fVal = (float)plight->GetAVEffect();
         fVal += ((XActor*)this)->GetExtra()->GetRadius();
     }
     break;
     case 0x20:
-        if (((FNVRef_00568cb0*)this)->_FNV_GetObjectReference() == DAT_011ca264)
+        if (((TESObjectREFR_FNVRef*)this)->_FNV_GetObjectReference() == g_pRadiationMarkerStatic)
         {
             fVal = ((XActor*)this)->GetExtra()->GetRadius();
         }
-        else if (((FNVRef_00568cb0*)this)->_FNV_GetObjectReference() == DAT_011ca224)
+        else if (((TESObjectREFR_FNVRef*)this)->_FNV_GetObjectReference() == g_pMapMarkerStatic)
         {
             fVal = ((XActor*)this)->GetExtra()->GetRadius();
             if (FloatEQ(fVal, 0.0f, 0.001f))
-                fVal = (float)*g_011d0bd8.Int();
+                fVal = (float)*iMapMarkerRevealDistance.Int();
         }
-        else if (((FNVRef_00568cb0*)this)->_FNV_GetObjectReference() == DAT_011ca228)
+        else if (((TESObjectREFR_FNVRef*)this)->_FNV_GetObjectReference() == g_pAudioMarkerStatic)
         {
             fVal = ((XActor*)this)->GetExtra()->GetRadius();
             if (FloatEQ(fVal, 0.0f, 0.001f))
-                fVal = runtimeFloatSettingDefault247;
+                fVal = kFloat_5000_01030020;
         }
         break;
     }
-    if (*(LoadedRefData_00568cb0**)((char*)this + 0x64))
-        (*(LoadedRefData_00568cb0**)((char*)this + 0x64))->fRadius = fVal;
+    if (*(TESObjectREFR_LoadedRefData**)((char*)this + 0x64))
+        (*(TESObjectREFR_LoadedRefData**)((char*)this + 0x64))->fRadius = fVal;
     return fVal;
 }
-}  // namespace fnv_00568cb0
+}  // namespace fnv_GetRadius
 
-namespace fnv_0056e270 {
-struct FUN_0056e2a0
+namespace fnv_bhkTransform {
+struct bhkVector4
 {
     char _pad[0x30];
-    FUN_0056e2a0();
+    bhkVector4();
 };
 struct Mem4fa0
 {
     void bhkVector4_bhkVector4();
 };
-struct FUN_0056e270 : FUN_0056e2a0
+struct bhkTransform : bhkVector4
 {
     Mem4fa0 m30;
-    FUN_0056e270();
+    bhkTransform();
 };
-// Constructs the base FUN_0056e2a0 and then calls FUN_004b4fa0 on the m30 member.
+// Constructs the base bhkVector4 and then calls bhkVector4::bhkVector4 on the m30 member.
 // @fnv 0x0056e270
+// src: XBOX_DEBUG_PDB 0x0056e270
 // pdb: bhkTransform::bhkTransform | TESObjectREFR.obj | debug, object-file gap fill, medium
-FUN_0056e270::FUN_0056e270()
+bhkTransform::bhkTransform()
 {
     m30.bhkVector4_bhkVector4();
 }
-}  // namespace fnv_0056e270
+}  // namespace fnv_bhkTransform
 
-struct FUN_0056e900_shell
+struct hkSphereRepShapeCinfo_View
 {
     int _0;
     float _4;
     void hkSphereRepShapeCinfo_ctor();
-    FUN_0056e900_shell* hkConvexShapeCinfo_hkConvexShapeCinfo();
+    hkSphereRepShapeCinfo_View* hkConvexShapeCinfo_hkConvexShapeCinfo();
 };
-extern float DAT_010c72bc;
-// Calls StepAndReturnThis, stores DAT_010c72bc into _4, and returns this.
+extern float g_fConvexRadiusCCD_010c72bc;
+// Calls StepAndReturnThis, stores g_fConvexRadiusCCD_010c72bc into _4, and returns this.
 // @fnv 0x0056e8d0
-// src: XBOX_PDB 0x0056e8d0
+// src: XBOX_DEBUG_PDB 0x0056e8d0
 // pdb: hkConvexShapeCinfo::hkConvexShapeCinfo | TESObjectREFR.obj | debug, upstream name already matches, high
-FUN_0056e900_shell* FUN_0056e900_shell::hkConvexShapeCinfo_hkConvexShapeCinfo()
+hkSphereRepShapeCinfo_View* hkSphereRepShapeCinfo_View::hkConvexShapeCinfo_hkConvexShapeCinfo()
 {
     hkSphereRepShapeCinfo_ctor();
-    _4 = DAT_010c72bc;
+    _4 = g_fConvexRadiusCCD_010c72bc;
     return this;
 }
 
-namespace fnv_0056fa90 {
+namespace fnv_SetOrientation {
 struct FakeMat
 {
     float m[9];
@@ -11636,16 +11659,16 @@ struct Holder
     void TESObjectREFR_SetOrientation(float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9);
 };
 // @fnv 0x0056fa90
-// src: XBOX_PDB 0x0056fa90
+// src: XBOX_RETAIL_PDB 0x0056fa90
 // pdb: TESObjectREFR::SetOrientation | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: rot
 void Holder::TESObjectREFR_SetOrientation(float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9)
 {
     ((FakeMat*)&p1)->DecomposeToEulerAngles(_a, _b, _c);
 }
-}  // namespace fnv_0056fa90
+}  // namespace fnv_SetOrientation
 
-namespace fnv_00572b00 {
+namespace fnv_GetStartingAngle {
 using ::NiPoint3;
 struct ShellH
 {
@@ -11655,21 +11678,21 @@ struct XActor
 {
     ShellH* GetExtra() const;
 };
-struct MID_00572b00 : XActor
+struct TESObjectREFR_MID : XActor
 {
     NiPoint3 TESObjectREFR_GetStartingAngle();
 };
-// Returns the position obtained from the extra data via FUN_0041b080, passing this as the argument.
+// Returns the position obtained from the extra data via GetStartingAngle, passing this as the argument.
 // @fnv 0x00572b00
-// src: COMMUNITY 0x00572b00
+// src: XBOX_RETAIL_PDB 0x00572b00
 // pdb: TESObjectREFR::GetStartingAngle | TESObjectREFR.obj | retail, upstream name already matches, high
-NiPoint3 MID_00572b00::TESObjectREFR_GetStartingAngle()
+NiPoint3 TESObjectREFR_MID::TESObjectREFR_GetStartingAngle()
 {
     return GetExtra()->ExtraDataList_GetStartingAngle(this);
 }
-}  // namespace fnv_00572b00
+}  // namespace fnv_GetStartingAngle
 
-namespace fnv_00572b30 {
+namespace fnv_GetStartingLocation {
 struct XActor;
 struct ShellH
 {
@@ -11680,18 +11703,18 @@ struct XActor
     ShellH* GetExtra() const;
     int TESObjectREFR_GetStartingLocation(int);
 };
-// Calls FUN_0041b0d0 on the extra data with a and this, then returns a.
+// Calls GetStartingLocation on the extra data with a and this, then returns a.
 // @fnv 0x00572b30
-// src: COMMUNITY 0x00572b30
+// src: XBOX_RETAIL_PDB 0x00572b30
 // pdb: TESObjectREFR::GetStartingLocation | TESObjectREFR.obj | retail, upstream name already matches, high
 int XActor::TESObjectREFR_GetStartingLocation(int a)
 {
     GetExtra()->ExtraDataList_GetStartingLocation(a, this);
     return a;
 }
-}  // namespace fnv_00572b30
+}  // namespace fnv_GetStartingLocation
 
-struct S5757a0
+struct SetAngleOnReferenceY_Class
 {
     virtual void v00();
     virtual void v01();
@@ -11718,29 +11741,29 @@ struct S5757a0
 };
 // Stores a into fld28 and calls v18 with 2.
 // @fnv 0x005757a0
-// src: XBOX_PDB 0x005757a0
+// src: XBOX_DEBUG_PDB 0x005757a0
 // pdb: TESObjectREFR::SetAngleOnReferenceY | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: afy
-void S5757a0::TESObjectREFR_SetAngleOnReferenceY(float afy)
+void SetAngleOnReferenceY_Class::TESObjectREFR_SetAngleOnReferenceY(float afy)
 {
     fld28 = afy;
     v18(2);
 }
 
-namespace fnv_005764f0 {
-struct GlobalObject_0045cf30
+namespace fnv_FilteredAddObject {
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011ca394;
-extern GlobalObject_0045cf30 g_011ca3ec;
+extern ConstructBoolSetting_GlobalObject bPreventHavokAddAll;
+extern ConstructBoolSetting_GlobalObject bPreventHavokAddClutter;
 using ::NiAVObject;
 
 struct TaskQueueInterface
 {
     void NiAVObject_SetSelectiveUpdateTransforms(bool);
 };
-struct FUN_00576660_t
+struct SetSelectiveUpdateRigid_Class
 {
     void NiAVObject_SetSelectiveUpdateRigid(bool);
 };
@@ -11768,17 +11791,17 @@ struct UpdateArg
 void bhkWorld_AddObject(TesobjectrefrOffset08View*, UpdateArg*);
 
 // @fnv 0x005764f0
-// src: COMMUNITY 0x005764f0
+// src: XBOX_RETAIL_PDB 0x005764f0
 // pdb: TESObjectREFR::FilteredAddObject | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apCollision, arData
 // pdb locals: badd, p3D, pref, plight
 void TESObjectREFR_FilteredAddObject(TesobjectrefrOffset08View* apCollision, UpdateArg* arData)
 {
-    if (!*g_011ca394.Bool())
+    if (!*bPreventHavokAddAll.Bool())
     {
         bool bQueue = true;
         RefOps* pRef;
-        if (*g_011ca3ec.Bool() && apCollision)
+        if (*bPreventHavokAddClutter.Bool() && apCollision)
         {
             NiNode* pNiNode = apCollision->GetFlags();
             pRef = (RefOps*)GetReferenceFromNiAVObject((NiAVObject*)pNiNode);
@@ -11796,7 +11819,7 @@ void TESObjectREFR_FilteredAddObject(TesobjectrefrOffset08View* apCollision, Upd
                 {
                     ((void (__thiscall *)(NiNode*, bool))FNV2062_NodeSetFlag)(pNiNode, false);
                     ((TaskQueueInterface*)pNiNode)->NiAVObject_SetSelectiveUpdateTransforms(false);
-                    ((FUN_00576660_t*)pNiNode)->NiAVObject_SetSelectiveUpdateRigid(true);
+                    ((SetSelectiveUpdateRigid_Class*)pNiNode)->NiAVObject_SetSelectiveUpdateRigid(true);
                     arData->bPending = false;
                 }
             }
@@ -11809,11 +11832,11 @@ void TESObjectREFR_FilteredAddObject(TesobjectrefrOffset08View* apCollision, Upd
         NiNode* pNode2 = apCollision->GetFlags();
         ((void (__thiscall *)(NiNode*, bool))FNV2062_NodeSetFlag)(pNode2, false);
         ((TaskQueueInterface*)pNode2)->NiAVObject_SetSelectiveUpdateTransforms(false);
-        ((FUN_00576660_t*)pNode2)->NiAVObject_SetSelectiveUpdateRigid(true);
+        ((SetSelectiveUpdateRigid_Class*)pNode2)->NiAVObject_SetSelectiveUpdateRigid(true);
         arData->bPending = false;
     }
 }
-}  // namespace fnv_005764f0
+}  // namespace fnv_FilteredAddObject
 
 void __cdecl bhkNiCollisionObject_ResetSim(NiNode*, bool);
 struct Unknown
@@ -11937,9 +11960,9 @@ struct Unknown
     virtual NiNode* GetNode() = 0;
     void TESObjectREFR_MoveHavok(bool);
 };
-// Calls FUN_00c6bd00 with the node returned by GetNode() and the given bool value.
+// Calls ResetSim with the node returned by GetNode() and the given bool value.
 // @fnv 0x00578920
-// src: COMMUNITY 0x00578920
+// src: XBOX_RETAIL_PDB 0x00578920
 // pdb: TESObjectREFR::MoveHavok | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abForceRec
 void Unknown::TESObjectREFR_MoveHavok(bool abForceRec)
@@ -11948,7 +11971,7 @@ void Unknown::TESObjectREFR_MoveHavok(bool abForceRec)
 }
 
 class BSMultiBoundNode;
-namespace fnv_0057ab70 {
+namespace fnv_DoAttachments {
 struct RefV;
 struct NodeV
 {
@@ -12213,17 +12236,17 @@ struct MyMap
 };
 
 // @fnv 0x0057ab70
-// src: COMMUNITY 0x0057ab70
+// src: XBOX_RETAIL_PDB 0x0057ab70
 // pdb: CheckWithinMultiBoundTask::DoAttachments | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pboundRef, pref, iter, bdynamicObject, pboundnode
 void CheckWithinMultiBoundTask_DoAttachments()
 {
     RefV* pboundRef;
     RefV* pref;
-    void* iter = ((MapX*)&g_011ca304)->GetFirstPos();
+    void* iter = ((MapX*)&g_kPendingMultiBoundRefMap)->GetFirstPos();
     while (iter)
     {
-        ((NiTMapRefPairIterator*)&g_011ca304)->GetNext(iter, pref, pboundRef);
+        ((NiTMapRefPairIterator*)&g_kPendingMultiBoundRefMap)->GetNext(iter, pref, pboundRef);
         if (pref && pboundRef)
         {
             bool bdynamicObject = pref->Get3D() && ((TESObjectCELL*)((BSOcclusionPlane*)pref)->GetCullResult())->GetDynamicNode() ==
@@ -12240,9 +12263,9 @@ void CheckWithinMultiBoundTask_DoAttachments()
             }
         }
     }
-    ((MyMap*)&g_011ca304)->RemoveAll();
+    ((MyMap*)&g_kPendingMultiBoundRefMap)->RemoveAll();
 }
-}  // namespace fnv_0057ab70
+}  // namespace fnv_DoAttachments
 
 class BSMultiBoundNode;
 class NiCamera;
@@ -12257,7 +12280,7 @@ class bhkEntity;
 class hkpRigidBody;
 class RootContactPoint;
 class ExtraWaterZoneMap;
-namespace fnv_0057b520 {
+namespace fnv_RemoveFromAllWater {
 using ::BSExtraData;
 struct BSRenderedTexture;
 using ::NiAVObject;
@@ -12279,7 +12302,7 @@ struct blob16
 {
     char b[16];
 };
-struct FUN_0057b520_shell : public TESObjectREFR
+struct RemoveFromAllWater_Class : public TESObjectREFR
 {
     void TESObjectREFR_RemoveFromAllWater(bool);
 };
@@ -12302,11 +12325,11 @@ struct MapX
 {
     void* GetFirstPos();
 };
-struct FUN_0042f1d0_shell
+struct QWaterZoneMap_Class
 {
     void* ExtraDataList_GetWaterZoneMap();
 };
-struct FUN_0057b700_class
+struct ZoneEntry_View
 {
     void ZoneEntry_RemoveTarget(int);
 };
@@ -12315,11 +12338,11 @@ using ::BSOcclusionPlane;
 using ::ExtraDataList;
 using ::BSThread;
 using ::bhkWorld;
-struct S_00620130
+struct BGSZoneTargetListener
 {
     void BGSZoneTargetListener_RemoveTarget(TESObjectREFR*);
 };
-struct S_00631370
+struct TESWaterListener_View
 {
     void TESWaterListener_HandleQueuedRemovals(TESObjectREFR*, int, int);
 };
@@ -12328,14 +12351,14 @@ struct ExtraListRemover
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
 using ::MobileObject;
-struct S_004e5fe0
+struct TESWaterSystem_View
 {
     void TESWaterSystem_RemoveTESObjectFromAllAutoWaterGroups(TESObjectREFR*);
 };
-struct CC_00931f80;
-struct S_00931f80
+struct SetSize_CC;
+struct SetSize_Class
 {
-    CC_00931f80* GetPhysicsCharacterController();
+    SetSize_CC* GetPhysicsCharacterController();
 };
 using ::Actor;
 
@@ -12410,11 +12433,11 @@ struct VRefStandin
 };
 
 // @fnv 0x0057b520
-// src: XBOX_PDB 0x0057b520
+// src: XBOX_RETAIL_PDB 0x0057b520
 // pdb: TESObjectREFR::RemoveFromAllWater | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abTraverseAllZones
 // pdb locals: pextra, pwater, pwaterZoneMap, iter, icount, pzone, pw, plistener, pactor, pcon
-void FUN_0057b520_shell::TESObjectREFR_RemoveFromAllWater(bool abTraverseAllZones)
+void RemoveFromAllWater_Class::TESObjectREFR_RemoveFromAllWater(bool abTraverseAllZones)
 {
     ExtraWaterZoneMap* pextra;
     TESWaterSystem* pwater;
@@ -12429,15 +12452,15 @@ void FUN_0057b520_shell::TESObjectREFR_RemoveFromAllWater(bool abTraverseAllZone
             void* iter;
             int icount;
             WaterZone* pzone;
-            pwaterZoneMap = (NiTMapWaterZoneIterator*)((FUN_0042f1d0_shell*)((XActor*)this)->GetExtra())->ExtraDataList_GetWaterZoneMap();
+            pwaterZoneMap = (NiTMapWaterZoneIterator*)((QWaterZoneMap_Class*)((XActor*)this)->GetExtra())->ExtraDataList_GetWaterZoneMap();
             if (pwaterZoneMap)
             {
                 iter = ((MapX*)pwaterZoneMap)->GetFirstPos();
                 while (iter)
                 {
                     pwaterZoneMap->GetNext(iter, (unsigned int&)pzone, (void*&)icount);
-                    ((FUN_0057b700_class*)pzone)->ZoneEntry_RemoveTarget((int)this);
-                    pwater->UpdateWaterZone(fnv_0057b520::GetFormID((char*)pzone + 4), this, *(float*)((char*)pzone + 0x18));
+                    ((ZoneEntry_View*)pzone)->ZoneEntry_RemoveTarget((int)this);
+                    pwater->UpdateWaterZone(fnv_RemoveFromAllWater::GetFormID((char*)pzone + 4), this, *(float*)((char*)pzone + 0x18));
                 }
             }
         }
@@ -12454,8 +12477,8 @@ void FUN_0057b520_shell::TESObjectREFR_RemoveFromAllWater(bool abTraverseAllZone
                 plistener = (TESWaterListener*)((BSThread*)pw)->GetThreadID();
                 if (plistener)
                 {
-                    ((S_00620130*)((char*)plistener + 0x14))->BGSZoneTargetListener_RemoveTarget(this);
-                    ((S_00631370*)plistener)->TESWaterListener_HandleQueuedRemovals(this, 0, 1);
+                    ((BGSZoneTargetListener*)((char*)plistener + 0x14))->BGSZoneTargetListener_RemoveTarget(this);
+                    ((TESWaterListener_View*)plistener)->TESWaterListener_HandleQueuedRemovals(this, 0, 1);
                 }
             }
         }
@@ -12465,13 +12488,13 @@ void FUN_0057b520_shell::TESObjectREFR_RemoveFromAllWater(bool abTraverseAllZone
     if (*(int*)((char*)this + 0x40) && ((TESObjectCELL*)*(void**)((char*)this + 0x40))->HasWater())
         pwater->UpdateWaterZone(0, this, ((MobileObject*)this)->GetRelevantWaterHeight());
     if (((EffectSetting*)g_TES)->GetEffectID())
-        ((S_004e5fe0*)((EffectSetting*)g_TES)->GetEffectID())->TESWaterSystem_RemoveTESObjectFromAllAutoWaterGroups(this);
+        ((TESWaterSystem_View*)((EffectSetting*)g_TES)->GetEffectID())->TESWaterSystem_RemoveTESObjectFromAllAutoWaterGroups(this);
     if (((VRefStandin*)this)->IsActorV())
     {
         Actor* pactor;
         bhkCharacterController* pcon;
         pactor = (Actor*)this;
-        pcon = (bhkCharacterController*)((S_00931f80*)pactor)->GetPhysicsCharacterController();
+        pcon = (bhkCharacterController*)((SetSize_Class*)pactor)->GetPhysicsCharacterController();
         if (pcon)
             bhkCharacterController_SetWaterHeight((char*)pcon, ((MobileObject*)this)->GetRelevantWaterHeight());
     }
@@ -12481,9 +12504,9 @@ void FUN_0057b520_shell::TESObjectREFR_RemoveFromAllWater(bool abTraverseAllZone
         ((int*)*(void**)((char*)this + 0x64))[0] = 0;
     }
 }
-}  // namespace fnv_0057b520
+}  // namespace fnv_RemoveFromAllWater
 
-namespace fnv_00560870 {
+namespace fnv_GetCollisionObjectSize {
 using ::NiRTTI;
 using ::NiAVObject;
 int BSstrcmp(const char*, const char*);
@@ -12504,12 +12527,12 @@ struct TesobjectrefrOffset08View
 };
 void* DynamicCastByRTTI(const void*, void*);
 using ::bhkCollisionObject;
-extern void FNV2062_bhkCollisionObject_FUN_006fa820_target();
-#undef FNV2062_bhkCollisionObject_FUN_006fa820
-#define FNV2062_bhkCollisionObject_FUN_006fa820 ((bhkWorldObject* (__thiscall *)(bhkCollisionObject*))FNV2062_bhkCollisionObject_FUN_006fa820_target)
-extern const void* const DAT_011f9140;
+extern void FNV2062_bhkCollisionObject_GetWorldObject_target();
+#undef GetWorldObject_006fa820
+#define GetWorldObject_006fa820 ((bhkWorldObject* (__thiscall *)(bhkCollisionObject*))FNV2062_bhkCollisionObject_GetWorldObject_target)
+extern const void* const BSFadeNode_ms_RTTI;
 extern NiRTTI WeaponObject_ms_RTTI; // src: XBOX_RETAIL_PDB 0x0126817c (old: DAT_0126817c/g_0126817c/g_C7B140FilterRTTI)
-extern const char* const g_012683c8_arg1;
+extern const char* const g_kPhantomRTTI9C_arg1;
 struct RefIsActorStandIn
 {
     virtual void v00();
@@ -12596,7 +12619,7 @@ struct VisitDataStandIn
 };
 
 // @fnv 0x00560870
-// src: XBOX_PDB 0x00560870
+// src: XBOX_RETAIL_PDB 0x00560870
 // pdb: TESObjectREFR::GetCollisionObjectSize | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apCollision, arData
 // pdb locals: pworldObject, phavokSaveData, psceneGraphObject, prigidBody
@@ -12610,18 +12633,18 @@ void TESObjectREFR_GetCollisionObjectSize(NiAVObject* apCollision, VisitDataStan
     if (apCollision != pCount->pRoot && pkParent && (const char*)((SeqObj*)pkParent)->GetName() &&
         !BSstrcmp(((SeqObj*)pkParent)->GetName(), "Arrow"))
         return;
-    if (pCount->pRef->IsActor() && NiObject_IsKindOf((const NiRTTI*)&DAT_011f9140, pkParent))
+    if (pCount->pRef->IsActor() && NiObject_IsKindOf((const NiRTTI*)&BSFadeNode_ms_RTTI, pkParent))
         return;
     {
-        bhkWorldObject* pCollision = (FNV2062_bhkCollisionObject_FUN_006fa820)(((bhkCollisionObject*)apCollision));
+        bhkWorldObject* pCollision = (GetWorldObject_006fa820)(((bhkCollisionObject*)apCollision));
         if (pCollision)
         {
-            void* pCollisionEntry = DynamicCastByRTTI(&g_012683c8_arg1, pCollision);
+            void* pCollisionEntry = DynamicCastByRTTI(&g_kPhantomRTTI9C_arg1, pCollision);
             if (pCollisionEntry)
             {
                 if (apCollision == pCount->pRoot)
                     pCount->m_ucEntryType |= 2;
-                if (((bhkRigidBody*)pCollisionEntry)->IsActive_005609b0())
+                if (((bhkRigidBody*)pCollisionEntry)->IsActive())
                     pCount->usActive++;
                 else
                     pCount->usInactive++;
@@ -12629,7 +12652,7 @@ void TESObjectREFR_GetCollisionObjectSize(NiAVObject* apCollision, VisitDataStan
         }
     }
 }
-}  // namespace fnv_00560870
+}  // namespace fnv_GetCollisionObjectSize
 
 class BGSListForm;
 class BSSoundHandle;
@@ -12642,7 +12665,7 @@ class TESObject;
 class TESObjectARMO;
 class TESObjectCLOT;
 class TESTopic;
-namespace fnv_00562660 {
+namespace fnv_InitLoadGame {
 using ::Actor;
 using ::BaseFormComponent;
 struct ContainerChanges;
@@ -12672,28 +12695,28 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00562660_shell : public TESObjectREFR
+struct InitLoadGame_Class : public TESObjectREFR
 {
     void TESObjectREFR_InitLoadGameBGS(BGSLoadFormBuffer*);
 };
 
 namespace N {
-struct TerrainManager_r562660
+struct BGSTerrainManager_TerrainManager_r
 {
     void HideTree(TESObjectREFR*, int);
 };
 using ::TESForm;
 using ::InventoryChanges;
-extern void FNV2062_InventoryChanges_FUN_004d42f0_target();
-#undef FNV2062_InventoryChanges_FUN_004d42f0
-#define FNV2062_InventoryChanges_FUN_004d42f0 ((void (__thiscall *)(InventoryChanges*, BGSLoadFormBuffer*))FNV2062_InventoryChanges_FUN_004d42f0_target)
+extern void FNV2062_InventoryChanges_InventoryChanges_InitLoadGame_target();
+#undef InventoryChanges_InitLoadGame_004d42f0
+#define InventoryChanges_InitLoadGame_004d42f0 ((void (__thiscall *)(InventoryChanges*, BGSLoadFormBuffer*))FNV2062_InventoryChanges_InventoryChanges_InitLoadGame_target)
 using ::ExtraDataList;
 using ::TESWorldSpace;
 // The shared destructor adds exception cleanup to 0x00562660.
 
 using ::BGSLoadFormBuffer;
 }
-struct FUN_0056aac0_t
+struct CheckEnableParentLoop_Class
 {
     TESObjectREFR* GetEnableParent();
 };
@@ -12780,16 +12803,16 @@ struct VT
 };
 // Reverts the reference, restores its enabled state from the enable parent, loads extra data and inventory changes, and updates terrain if disabled.
 // @fnv 0x00562660
-// src: COMMUNITY 0x00562660
+// src: XBOX_RETAIL_PDB 0x00562660
 // pdb: TESObjectREFR::InitLoadGame | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiOldFlags
 // pdb locals: pmob, penableparent, pCont, pinventory
-void FUN_00562660_shell::TESObjectREFR_InitLoadGameBGS(BGSLoadFormBuffer* apLoadGameBuffer)
+void InitLoadGame_Class::TESObjectREFR_InitLoadGameBGS(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESObjectREFR* penableparent;
     int iextraFlags;
     ((N::TESForm*)this)->Revert((unsigned int)apLoadGameBuffer);
-    penableparent = ((FUN_0056aac0_t*)this)->GetEnableParent();
+    penableparent = ((CheckEnableParentLoop_Class*)this)->GetEnableParent();
     if (penableparent)
     {
         if (((bool (__thiscall *)(InventoryChanges*))FNV2062_createForReferenceBool)((InventoryChanges*)this))
@@ -12803,17 +12826,17 @@ void FUN_00562660_shell::TESObjectREFR_InitLoadGameBGS(BGSLoadFormBuffer* apLoad
     if (apLoadGameBuffer->GetChangeFlags(static_cast<unsigned int>(0x8000020)).operator bool())
     {
         N::InventoryChanges* pInventoryChanges = N::InventoryChanges::CreateForReference(this);
-        ((void (__thiscall *)(InventoryChanges*, BGSLoadFormBuffer*))N::FNV2062_InventoryChanges_FUN_004d42f0_target)(pInventoryChanges, apLoadGameBuffer);
+        ((void (__thiscall *)(InventoryChanges*, BGSLoadFormBuffer*))N::FNV2062_InventoryChanges_InventoryChanges_InitLoadGame_target)(pInventoryChanges, apLoadGameBuffer);
     }
     if (((S*)this)->_FNV_GetObjectReference() && ((S*)this)->_FNV_GetObjectReference()->IsConstantGlobal() &&
         ((RefH*)this)->GetDisabled())
     {
         N::TESWorldSpace* pworld = (N::TESWorldSpace*)((::TESObjectREFR*)this)->GetParentWorldSpace();
         if (pworld)
-            ((N::TerrainManager_r562660*)pworld->GetWorldTerrainManager())->HideTree(this, 1);
+            ((N::BGSTerrainManager_TerrainManager_r*)pworld->GetWorldTerrainManager())->HideTree(this, 1);
     }
 }
-}  // namespace fnv_00562660
+}  // namespace fnv_InitLoadGame
 
 class BGSTextureSet;
 class FormRecordHeader;
@@ -12824,7 +12847,7 @@ class Script;
 class TESObject;
 class FileEntryList;
 struct TESWaterForm;
-namespace fnv_00568500 {
+namespace fnv_GetMarkerAtIndex {
 struct BipedAnim;
 struct CHUNK;
 struct TESFileGroup;
@@ -12852,7 +12875,7 @@ using ::BaseFormComponent;
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 12647
-struct FUN_00568500_shell : public TESObjectREFR
+struct GetMarkerAtIndex_Class : public TESObjectREFR
 {
     bool TESObjectREFR_GetMarkerAtIndex(int, FurnitureMark*);
 };
@@ -12872,14 +12895,14 @@ struct M3
     float m[9];
     M3();
 };
-struct FUN_0056fa00_shell
+struct GetOrientation_Class
 {
     M3 TESObjectREFR_GetOrientation();
 };
 
 
 void __fastcall FurnitureMark_SetHeading(FurnitureMark*, float);
-void* __fastcall _ref_006815c0(FurnitureMark*);
+void* __fastcall GetItem_ref_006815c0(FurnitureMark*);
 void __cdecl NiMatrix3_TransformVertices(const M3&, const NiPoint3*, unsigned int, NiPoint3*, FurnitureMark*);
 void* __fastcall _FNV_GetObjectReference(void*);
 int __fastcall _FNV_GetFormType(void*);
@@ -13015,14 +13038,14 @@ struct VRef
 };
 
 // @fnv 0x00568500
-// src: XBOX_PDB 0x00568500
+// src: XBOX_RETAIL_PDB 0x00568500
 // pdb: TESObjectREFR::GetMarkerAtIndex | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aiIndex, aOutMarker
 // pdb locals: bretval, pfurn, pmarkdata, icount, loc
-bool FUN_00568500_shell::TESObjectREFR_GetMarkerAtIndex(int aiIndex, FurnitureMark* aOutMarker)
+bool GetMarkerAtIndex_Class::TESObjectREFR_GetMarkerAtIndex(int aiIndex, FurnitureMark* aOutMarker)
 {
     bool bretval = false;
-    if (_FNV_GetObjectReference(this) && (fnv_00568500::_FNV_GetFormType)(_FNV_GetObjectReference(this)) == 0x27 &&
+    if (_FNV_GetObjectReference(this) && (fnv_GetMarkerAtIndex::_FNV_GetFormType)(_FNV_GetObjectReference(this)) == 0x27 &&
         ((VRef*)this)->V116())
     {
         TESFurniture* pfurn = (TESFurniture*)_FNV_GetObjectReference(this);
@@ -13036,8 +13059,8 @@ bool FUN_00568500_shell::TESObjectREFR_GetMarkerAtIndex(int aiIndex, FurnitureMa
                 {
                     bretval = true;
                     *aOutMarker = *BSFurnitureMarker_QMark((DummyThis*)pmarkdata, *(StackArg*)&aiIndex);
-                    NiPoint3 loc = *(NiPoint3*)(_ref_006815c0)(aOutMarker);
-                    NiMatrix3_TransformVertices(((FUN_0056fa00_shell*)this)->TESObjectREFR_GetOrientation(), (NiPoint3*)((VRef*)this)->V125(), 1, &loc,
+                    NiPoint3 loc = *(NiPoint3*)(GetItem_ref_006815c0)(aOutMarker);
+                    NiMatrix3_TransformVertices(((GetOrientation_Class*)this)->TESObjectREFR_GetOrientation(), (NiPoint3*)((VRef*)this)->V125(), 1, &loc,
                                  aOutMarker);
                     FurnitureMark_SetHeading(aOutMarker,
                                  ((FurnitureMark*)aOutMarker)->GetCurrentTargetDistance() + ((TESRecipe*)this)->GetData()->field08);
@@ -13047,15 +13070,15 @@ bool FUN_00568500_shell::TESObjectREFR_GetMarkerAtIndex(int aiIndex, FurnitureMa
     }
     return bretval;
 }
-}  // namespace fnv_00568500
+}  // namespace fnv_GetMarkerAtIndex
 
-namespace fnv_00574920 {
+namespace fnv_ResetInventory {
 using ::ExtraDataList;
 struct DropList_t
 {
-    bool FUN_008256d0();
-    TESObjectREFR** FUN_006815c0();
-    void FUN_0063f7b0();
+    bool IsEmpty_Class_008256d0();
+    TESObjectREFR** GetItem_Class_006815c0();
+    void RemoveHead();
 };
 struct ShellH : ExtraDataList
 {
@@ -13069,26 +13092,26 @@ struct XActor
 using ::BGSSaveLoadGame;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 using ::InventoryChanges;
-extern void FNV2062_InventoryChanges_FUN_004d17a0_target();
-#undef FNV2062_InventoryChanges_FUN_004d17a0
-#define FNV2062_InventoryChanges_FUN_004d17a0 ((void (__thiscall *)(InventoryChanges*))FNV2062_InventoryChanges_FUN_004d17a0_target)
-extern void FNV2062_InventoryChanges_FUN_004d1440_target();
-#undef FNV2062_InventoryChanges_FUN_004d1440
-#define FNV2062_InventoryChanges_FUN_004d1440 ((void (__thiscall *)(InventoryChanges*))FNV2062_InventoryChanges_FUN_004d1440_target)
-extern void FNV2062_InventoryChanges_FUN_004d1610_target();
-#undef FNV2062_InventoryChanges_FUN_004d1610
-#define FNV2062_InventoryChanges_FUN_004d1610 ((void (__thiscall *)(InventoryChanges*))FNV2062_InventoryChanges_FUN_004d1610_target)
-extern void FNV2062_InventoryChanges_FUN_004d1960_target();
-#undef FNV2062_InventoryChanges_FUN_004d1960
-#define FNV2062_InventoryChanges_FUN_004d1960 ((void (__thiscall *)(InventoryChanges*))FNV2062_InventoryChanges_FUN_004d1960_target)
-extern void FNV2062_InventoryChanges_FUN_0042cde0_target();
-#undef FNV2062_InventoryChanges_FUN_0042cde0
-#define FNV2062_InventoryChanges_FUN_0042cde0 ((bool (__thiscall *)(InventoryChanges*))FNV2062_InventoryChanges_FUN_0042cde0_target)
+extern void FNV2062_InventoryChanges_RemoveDefaultLeveledItems_target();
+#undef InventoryChanges_RemoveDefaultLeveledItems
+#define InventoryChanges_RemoveDefaultLeveledItems ((void (__thiscall *)(InventoryChanges*))FNV2062_InventoryChanges_RemoveDefaultLeveledItems_target)
+extern void FNV2062_InventoryChanges_InitLeveledItems_target();
+#undef InitLeveledItems
+#define InitLeveledItems ((void (__thiscall *)(InventoryChanges*))FNV2062_InventoryChanges_InitLeveledItems_target)
+extern void FNV2062_InventoryChanges_InitFromContainerExtra_target();
+#undef InitFromContainerExtra
+#define InitFromContainerExtra ((void (__thiscall *)(InventoryChanges*))FNV2062_InventoryChanges_InitFromContainerExtra_target)
+extern void FNV2062_InventoryChanges_InitScripts_target();
+#undef InitScripts
+#define InitScripts ((void (__thiscall *)(InventoryChanges*))FNV2062_InventoryChanges_InitScripts_target)
+extern void FNV2062_InventoryChanges_IsEmpty_target();
+#undef IsEmpty_0042cde0
+#define IsEmpty_0042cde0 ((bool (__thiscall *)(InventoryChanges*))FNV2062_InventoryChanges_IsEmpty_target)
 struct ResetInvContainerLookup
 {
     static TESContainer* __fastcall TESObjectREFR_HasContainer(TESObjectREFR*);
 };
-struct FUN_008adc50_shell
+struct ClearProcessItems_Class
 {
     void Actor_ClearProcessItems();
 };
@@ -13187,17 +13210,17 @@ struct RefV
     void TESObjectREFR_MarkAsDeleted();
 };
 
-struct FUN_00574920_t : public TESObjectREFR
+struct ResetInventory_Class : public TESObjectREFR
 {
     void TESObjectREFR_ResetInventory(bool);
 };
 
 // @fnv 0x00574920
-// src: XBOX_PDB 0x00574920
+// src: XBOX_RETAIL_PDB 0x00574920
 // pdb: TESObjectREFR::ResetInventory | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abLeveledOnly
 // pdb locals: pcont, pinventory, pdroplist, pact, pdropref
-void FUN_00574920_t::TESObjectREFR_ResetInventory(bool abLeveledOnly)
+void ResetInventory_Class::TESObjectREFR_ResetInventory(bool abLeveledOnly)
 {
     TESContainer* pContainer;
     InventoryChanges* pinventory;
@@ -13212,7 +13235,7 @@ void FUN_00574920_t::TESObjectREFR_ResetInventory(bool abLeveledOnly)
         if (abLeveledOnly)
         {
             pinventory = InventoryChanges::CreateForReference(this);
-            (FNV2062_InventoryChanges_FUN_004d17a0)(pinventory);
+            (InventoryChanges_RemoveDefaultLeveledItems)(pinventory);
         }
         else
         {
@@ -13221,35 +13244,35 @@ void FUN_00574920_t::TESObjectREFR_ResetInventory(bool abLeveledOnly)
         }
         if (((RefV*)this)->v100())
         {
-            FUN_008adc50_shell* pact = (FUN_008adc50_shell*)this;
+            ClearProcessItems_Class* pact = (ClearProcessItems_Class*)this;
             pact->Actor_ClearProcessItems();
         }
-        (FNV2062_InventoryChanges_FUN_004d1440)(pinventory);
+        (InitLeveledItems)(pinventory);
         if (!abLeveledOnly)
-            (FNV2062_InventoryChanges_FUN_004d1610)(pinventory);
-        (FNV2062_InventoryChanges_FUN_004d1960)(pinventory);
-        if ((FNV2062_InventoryChanges_FUN_0042cde0)(pinventory))
+            (InitFromContainerExtra)(pinventory);
+        (InitScripts)(pinventory);
+        if ((IsEmpty_0042cde0)(pinventory))
             ((XActor*)this)->GetExtra()->RemoveExtraDataType0x15();
         pdroplist = ((XActor*)this)->GetExtra()->ExtraDataList_GetDroppedItemList();
-        while (pdroplist && !pdroplist->FUN_008256d0())
+        while (pdroplist && !pdroplist->IsEmpty_Class_008256d0())
         {
-            TESObjectREFR* pDroppedRef = *pdroplist->FUN_006815c0();
+            TESObjectREFR* pDroppedRef = *pdroplist->GetItem_Class_006815c0();
             ((XActor*)pDroppedRef)->GetExtra()->ExtraDataList_SetItemDropper(0);
             if (!((RefV*)pDroppedRef)->v160())
                 ((RefV*)pDroppedRef)->TESObjectREFR_MarkAsDeleted();
-            pdroplist->FUN_0063f7b0();
+            pdroplist->RemoveHead();
         }
     }
 }
-}  // namespace fnv_00574920
+}  // namespace fnv_ResetInventory
 
-namespace fnv_00579160 {
+namespace fnv_UpdateSoundCallBack {
 using ::ExtraDataList;
-struct FUN_0042ede0_shell
+struct GetSayToExtra_Class
 {
     ExtraDataList* ExtraDataList_GetSayToExtra();
 };
-struct FUN_0042edb0_shell
+struct RemoveSayToInfoExtra_Class
 {
     void ExtraDataList_RemoveSayToInfoExtra();
 };
@@ -13258,36 +13281,37 @@ struct XActor
     ExtraDataList* GetExtra() const;
 };
 using ::TESTopicInfo;
-struct SC_008c48d0
+struct Script_SC
 {
     static bool GetLocalData(void*, ExtraDataList*, unsigned int);
 };
-struct FUN_00579160
+struct UpdateSoundCallBack_Class
 {
     void DamageObject();
 };
 bool __fastcall TESTopicInfo_IsRunImmediately(const char*);
 
 // @fnv 0x00579160
+// src: XBOX_RETAIL_PDB 0x00579160
 // pdb: TESObjectREFR::UpdateSoundCallBack | TESObjectREFR.obj | retail, vtable slot, high
 // pdb locals: psayextra
-void FUN_00579160::DamageObject()
+void UpdateSoundCallBack_Class::DamageObject()
 {
-    void* topic = reinterpret_cast<FUN_0042ede0_shell*>(reinterpret_cast<XActor*>(this)->GetExtra())->ExtraDataList_GetSayToExtra();
+    void* topic = reinterpret_cast<GetSayToExtra_Class*>(reinterpret_cast<XActor*>(this)->GetExtra())->ExtraDataList_GetSayToExtra();
     if (topic && *(unsigned char*)((char*)topic + 0x18))
     {
         if (*(void**)((char*)topic + 0xc) && !TESTopicInfo_IsRunImmediately((const char*)*(void**)((char*)topic + 0xc)))
             reinterpret_cast<TESTopicInfo*>(*(void**)((char*)topic + 0xc))
                 ->RunResultScript(1, reinterpret_cast<MobileObject*>(this));
         if (*(void**)((char*)topic + 0x10))
-            SC_008c48d0::GetLocalData(*(void**)((char*)topic + 0x10), reinterpret_cast<XActor*>(this)->GetExtra(),
+            Script_SC::GetLocalData(*(void**)((char*)topic + 0x10), reinterpret_cast<XActor*>(this)->GetExtra(),
                                       0x40000);
-        reinterpret_cast<FUN_0042edb0_shell*>(reinterpret_cast<XActor*>(this)->GetExtra())->ExtraDataList_RemoveSayToInfoExtra();
+        reinterpret_cast<RemoveSayToInfoExtra_Class*>(reinterpret_cast<XActor*>(this)->GetExtra())->ExtraDataList_RemoveSayToInfoExtra();
     }
 }
-}  // namespace fnv_00579160
+}  // namespace fnv_UpdateSoundCallBack
 
-namespace fnv_0055d3b0 {
+namespace fnv_GetIsOfType {
 struct ShellH
 {
     int ExtraDataList_GetLevCreaOriginalBase();
@@ -13298,7 +13322,7 @@ struct XActor
     ShellH* GetExtra() const;
 };
 
-struct FUN_0055d3b0
+struct GetIsOfType_Class
 {
     bool TESObjectREFR_GetIsOfType(void* apObj);
 };
@@ -13307,7 +13331,7 @@ struct FUN_0055d3b0
 // pdb: TESObjectREFR::GetIsOfType | TESObjectREFR.obj | retail, object-file run extension, high
 // pdb params: apObj
 // pdb locals: pbase, ptemplate
-bool FUN_0055d3b0::TESObjectREFR_GetIsOfType(void* apObj)
+bool GetIsOfType_Class::TESObjectREFR_GetIsOfType(void* apObj)
 {
     void* pbase;
     void* ptemplate;
@@ -13315,9 +13339,9 @@ bool FUN_0055d3b0::TESObjectREFR_GetIsOfType(void* apObj)
     ptemplate = ((XActor*)this)->GetExtra()->ExtraDataList_GetLevCreaTemplate();
     return (((TESBoundObject*)this)->BGSSaveFormBuffer_GetForm() == apObj) || (pbase == apObj) || (ptemplate == apObj);
 }
-}  // namespace fnv_0055d3b0
+}  // namespace fnv_GetIsOfType
 
-struct FUN_0055ebf0
+struct ConstructHavokSaveSizeInfo_Class
 {
     unsigned char m0;
     unsigned short m1;
@@ -13325,12 +13349,13 @@ struct FUN_0055ebf0
     unsigned int m3;
     unsigned int m4;
     unsigned int m5;
-    FUN_0055ebf0();
+    ConstructHavokSaveSizeInfo_Class();
 };
 
 // Initializes all six members of the object to zero.
 // @fnv 0x0055ebf0
-FUN_0055ebf0::FUN_0055ebf0()
+// src: GUESS 0x0055ebf0 (confidence: medium)
+ConstructHavokSaveSizeInfo_Class::ConstructHavokSaveSizeInfo_Class()
 {
     m0 = 0;
     m1 = 0;
@@ -13340,7 +13365,7 @@ FUN_0055ebf0::FUN_0055ebf0()
     m5 = 0;
 }
 
-struct FUN_00562e70
+struct ConstructHavokSaveData_Class
 {
     unsigned char b0;
     int a1;
@@ -13350,12 +13375,13 @@ struct FUN_00562e70
     int a5;
     int a6;
     int a7;
-    FUN_00562e70();
+    ConstructHavokSaveData_Class();
 };
 
 // Initializes the object's byte and seven integer fields to zero.
 // @fnv 0x00562e70
-FUN_00562e70::FUN_00562e70()
+// src: GUESS 0x00562e70 (confidence: medium)
+ConstructHavokSaveData_Class::ConstructHavokSaveData_Class()
 {
     b0 = 0;
     a1 = 0;
@@ -13367,7 +13393,7 @@ FUN_00562e70::FUN_00562e70()
     a7 = 0;
 }
 
-namespace fnv_005649b0 {
+namespace fnv_GetCastShadows {
 // Exe 0x005649b0: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct TesobjectrefrOffset08View
 {
@@ -13384,7 +13410,7 @@ struct FNV_GetFormType
 };
 // Returns false if the object reference exists and its form type is not 0x1e; otherwise returns whether flags has bit 0x200 set.
 // @fnv 0x005649b0
-// src: COMMUNITY 0x005649b0
+// src: XBOX_DEBUG_PDB 0x005649b0
 // pdb: TESObjectREFR::GetCastShadows | TESObjectREFR.obj | debug, object-file gap fill, medium
 // pdb locals: iflags
 bool TesobjectrefrOffset08View::TESObjectREFR_GetCastsShadows()
@@ -13398,9 +13424,9 @@ bool TesobjectrefrOffset08View::TESObjectREFR_GetCastsShadows()
     else
         return false;
 }
-}  // namespace fnv_005649b0
+}  // namespace fnv_GetCastShadows
 
-namespace fnv_00564b00 {
+namespace fnv_SetMotionBlur {
 // 0x007AF430/0x0044DDC0/0x00403550 are TESObjectREFR accessors; only the missing method is declared locally.
 struct ReferenceFlagExtension : TESObjectREFR
 {
@@ -13409,7 +13435,7 @@ struct ReferenceFlagExtension : TESObjectREFR
 
 // Clears or sets bit 0x200 in the reference's flags, unless the object reference exists and its form type is not 0x22.
 // @fnv 0x00564b00
-// src: COMMUNITY 0x00564b00
+// src: XBOX_DEBUG_PDB 0x00564b00
 // pdb: TESObjectREFR::SetMotionBlur | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: abVal
 // pdb locals: iflags
@@ -13424,9 +13450,9 @@ void ReferenceFlagExtension::TESObjectREFR_SetMotionBlur(bool abVal)
         flags &= ~0x200;
     SetFlags(flags);
 }
-}  // namespace fnv_00564b00
+}  // namespace fnv_SetMotionBlur
 
-namespace fnv_00564eb0 {
+namespace fnv_SetVisibleDistant {
 // Exe 0x00564eb0: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct TesobjectrefrOffset08View
 {
@@ -13440,7 +13466,7 @@ struct TESObjectREFR_Flags
 
 // Reads the object's flags, sets or clears bit 0x8000 according to set, and writes the result back with SetFlags.
 // @fnv 0x00564eb0
-// src: XBOX_PDB 0x00564eb0
+// src: XBOX_DEBUG_PDB 0x00564eb0
 // pdb: TESObjectREFR::SetVisibleDistant | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: abVal
 // pdb locals: iflags
@@ -13453,9 +13479,9 @@ void TESObjectREFR_Flags::TESObjectREFR_SetVisibleDistant(bool abVal)
         flags &= ~0x8000;
     SetFlags(flags);
 }
-}  // namespace fnv_00564eb0
+}  // namespace fnv_SetVisibleDistant
 
-namespace fnv_00567ad0 {
+namespace fnv_SetOwner {
 struct ExtraL
 {
     void ExtraDataList_SetOwnership(void*);
@@ -13475,7 +13501,7 @@ struct XActor
 struct RadioData : Flt
 {
 };
-struct FUN_00567ad0 : TESObjectREFR
+struct SetOwner_Class : TESObjectREFR
 {
     void SetOwner(void* apOwner);
     ShellH* GetExtra() const;
@@ -13483,10 +13509,11 @@ struct FUN_00567ad0 : TESObjectREFR
 };
 
 // @fnv 0x00567ad0
+// src: XBOX_RETAIL_PDB 0x00567ad0
 // pdb: TESObjectREFR::SetOwner | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apOwner
 // pdb locals: ptel
-void FUN_00567ad0::SetOwner(void* apOwner)
+void SetOwner_Class::SetOwner(void* apOwner)
 {
     GetExtra()->ExtraDataList_SetOwnership(apOwner);
     MarkAsModified(0x40);
@@ -13494,12 +13521,12 @@ void FUN_00567ad0::SetOwner(void* apOwner)
     if (ptel && (unsigned int)*ptel)
     {
         ((XActor*)(unsigned int)*ptel)->GetExtra()->ExtraDataList_SetOwnership(0);
-        ((FUN_00567ad0*)(unsigned int)*ptel)->MarkAsModified(0x40);
+        ((SetOwner_Class*)(unsigned int)*ptel)->MarkAsModified(0x40);
     }
 }
-}  // namespace fnv_00567ad0
+}  // namespace fnv_SetOwner
 
-namespace fnv_00569000 {
+namespace fnv_GetLinkedDoorTeleportRotation {
 struct Flt
 {
     operator unsigned int();
@@ -13516,7 +13543,7 @@ struct TESObjectREFR_ext : TESObjectREFR
     void* TESObjectREFR_GetLinkedDoorTeleportRotation();
 };
 // @fnv 0x00569000
-// src: XBOX_PDB 0x00569000
+// src: XBOX_RETAIL_PDB 0x00569000
 // pdb: TESObjectREFR::GetLinkedDoorTeleportRotation | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pDoorRef, pTel
 void* TESObjectREFR_ext::TESObjectREFR_GetLinkedDoorTeleportRotation()
@@ -13535,14 +13562,14 @@ void* TESObjectREFR_ext::TESObjectREFR_GetLinkedDoorTeleportRotation()
     }
     return &_NiPoint3_ZERO;
 }
-}  // namespace fnv_00569000
+}  // namespace fnv_GetLinkedDoorTeleportRotation
 
-namespace fnv_005690a0 {
+namespace fnv_AddLock {
 struct LockExtraData;
-struct FUN_00411b00
+struct LockExtraData_ClearFields_Class
 {
-    FUN_00411b00();
-    ~FUN_00411b00();
+    LockExtraData_ClearFields_Class();
+    ~LockExtraData_ClearFields_Class();
     int a, b, c, d, e;
 };
 struct ShellH
@@ -13560,7 +13587,7 @@ struct TESObjectREFR_ext
 };
 // Returns the reference's lock, creating a new one and attaching it via GetExtra if none exists.
 // @fnv 0x005690a0
-// src: XBOX_PDB 0x005690a0
+// src: XBOX_RETAIL_PDB 0x005690a0
 // pdb: TESObjectREFR::AddLock | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pLock
 LockExtraData* TESObjectREFR_ext::TESObjectREFR_AddLock()
@@ -13568,15 +13595,15 @@ LockExtraData* TESObjectREFR_ext::TESObjectREFR_AddLock()
     LockExtraData* pLock = GetMyLock();
     if (!pLock)
     {
-        pLock = (LockExtraData*)new FUN_00411b00;
+        pLock = (LockExtraData*)new LockExtraData_ClearFields_Class;
         ((XActor*)this)->GetExtra()->ExtraDataList_SetLockPtr(pLock);
     }
     return pLock;
 }
-}  // namespace fnv_005690a0
+}  // namespace fnv_AddLock
 
-namespace fnv_0056aa10 {
-struct FUN_0056aac0_t
+namespace fnv_SetEnableStateParent {
+struct CheckEnableParentLoop_Class
 {
     TESObjectREFR* GetEnableParent();
 };
@@ -13584,15 +13611,15 @@ struct XActor
 {
     void* GetExtra() const;
 };
-struct FUN_0041dda0_shell
+struct RemoveEnableStateChild_Class
 {
     void ExtraDataList_RemoveEnableStateChild(TESObjectREFR*);
 };
-struct FUN_0041da40_shell
+struct SetEnableStateParent_Class_0041da40
 {
     void ExtraDataList_SetEnableStateParent(TESObjectREFR*);
 };
-struct FUN_0056aa10_t
+struct SetEnableStateParent_Class
 {
     void TESObjectREFR_SetEnableStateParent(TESObjectREFR* apParent);
 };
@@ -13601,21 +13628,21 @@ struct RefPersists
     bool GetReferencePersistence();
 };
 // @fnv 0x0056aa10
-// src: XBOX_PDB 0x0056aa10
+// src: XBOX_RETAIL_PDB 0x0056aa10
 // pdb: TESObjectREFR::SetEnableStateParent | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apParent
 // pdb locals: pcurParent
-void FUN_0056aa10_t::TESObjectREFR_SetEnableStateParent(TESObjectREFR* apParent)
+void SetEnableStateParent_Class::TESObjectREFR_SetEnableStateParent(TESObjectREFR* apParent)
 {
-    TESObjectREFR* pcurParent = ((FUN_0056aac0_t*)this)->GetEnableParent();
+    TESObjectREFR* pcurParent = ((CheckEnableParentLoop_Class*)this)->GetEnableParent();
     if (pcurParent)
-        ((FUN_0041dda0_shell*)((XActor*)pcurParent)->GetExtra())->ExtraDataList_RemoveEnableStateChild((TESObjectREFR*)this);
+        ((RemoveEnableStateChild_Class*)((XActor*)pcurParent)->GetExtra())->ExtraDataList_RemoveEnableStateChild((TESObjectREFR*)this);
     if (!apParent || ((RefPersists*)apParent)->GetReferencePersistence())
-        ((FUN_0041da40_shell*)((XActor*)this)->GetExtra())->ExtraDataList_SetEnableStateParent(apParent);
+        ((SetEnableStateParent_Class_0041da40*)((XActor*)this)->GetExtra())->ExtraDataList_SetEnableStateParent(apParent);
 }
-}  // namespace fnv_0056aa10
+}  // namespace fnv_SetEnableStateParent
 
-struct FUN_0056c780_t
+struct TESForm_SetDisableFade_Class
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -13626,82 +13653,83 @@ struct FUN_0056c780_t
 
 // @fnv 0x0056c780
 // src: XBOX_PDB 0x0056c780
-void FUN_0056c780_t::TESForm_SetDisableFade(bool abSet)
+void TESForm_SetDisableFade_Class::TESForm_SetDisableFade(bool abSet)
 {
     abSet ? m_08 |= 0x8000000 : m_08 &= ~0x8000000;
 }
 
-namespace fnv_0056c810 {
-struct FUN_0057c590_Class
+namespace fnv_BSMultiBoundRoom_AddJoinedMultibound {
+struct DecalManager_AppendList08_Class
 {
     void DecalManager_AppendList08(GO* p);
 };
-struct FUN_0056c810_Class
+struct BSMultiBoundRoom_AddJoinedMultibound_Class
 {
     char m_bPad[0xd0];
-    FUN_0057c590_Class m_oNode;
+    DecalManager_AppendList08_Class m_oNode;
     void BSMultiBoundRoom_AddJoinedMultibound(int v);
 };
-// Constructs a GO from v and passes its address to m_oNode.FUN_0057c590.
+// Constructs a GO from v and passes its address to m_oNode.DecalManager_AppendList08.
 // @fnv 0x0056c810
 // src: COMMUNITY 0x0056c810
-void FUN_0056c810_Class::BSMultiBoundRoom_AddJoinedMultibound(int aiValue)
+void BSMultiBoundRoom_AddJoinedMultibound_Class::BSMultiBoundRoom_AddJoinedMultibound(int aiValue)
 {
     GO obj(aiValue);
     m_oNode.DecalManager_AppendList08(&obj);
 }
-}  // namespace fnv_0056c810
+}  // namespace fnv_BSMultiBoundRoom_AddJoinedMultibound
 
 
 
-struct FUN_0056e610 : bhkConvexShape
+struct bhkBoxShape : bhkConvexShape
 {
-    FUN_0056e610(unsigned int);
+    bhkBoxShape(unsigned int);
 };
 
-extern int DAT_0126825c;
+extern int xg_126825c;
 
-// Sets the vtable pointer, increments DAT_0126825c, and calls FUN_0056e810 with the given value.
+// Sets the vtable pointer, increments xg_126825c, and calls Init with the given value.
 // @fnv 0x0056e610
+// src: XBOX_DEBUG_PDB 0x0056e610
 // pdb: bhkBoxShape::bhkBoxShape | TESObjectREFR.obj | debug, object-file gap fill, medium
 // pdb params: arExt
-FUN_0056e610::FUN_0056e610(unsigned int a)
+bhkBoxShape::bhkBoxShape(unsigned int a)
 {
-    DAT_0126825c++;
+    xg_126825c++;
     bhkBoxShape_Init(a);
 }
 
-namespace fnv_005726e0 {
+namespace fnv_SetLight_005726e0 {
 using ::NiAVObject;
 struct SceneObjectLookup
 {
     static NiAVObject* __cdecl GetObjectByName(NiAVObject*, const char*);
 };
-extern const char str_01030e48[];
-extern const char str_01030e54[];
-struct FUN_005726e0_shell
+extern const char str_LightOn[];
+extern const char str_LightOff[];
+struct SetLight_Class_005726e0
 {
-    void TESObjectREFR_SetLight_005726e0(NiAVObject* apObj, bool abStateOn);
+    void SetLight(NiAVObject* apObj, bool abStateOn);
 };
 // @fnv 0x005726e0
-// src: XBOX_PDB 0x005726e0
+// src: XBOX_RETAIL_PDB 0x005726e0
 // pdb: TESObjectREFR::SetLight | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: pLight
 // pdb locals: light
-void FUN_005726e0_shell::TESObjectREFR_SetLight_005726e0(NiAVObject* apObj, bool abStateOn)
+void SetLight_Class_005726e0::SetLight(NiAVObject* apObj, bool abStateOn)
 {
     if (!apObj)
         return;
-    NiAVObject* obj = SceneObjectLookup::GetObjectByName(apObj, str_01030e54);
+    NiAVObject* obj = SceneObjectLookup::GetObjectByName(apObj, str_LightOff);
     if (obj)
         obj->SetAppCulled(abStateOn);
-    obj = SceneObjectLookup::GetObjectByName(apObj, str_01030e48);
+    obj = SceneObjectLookup::GetObjectByName(apObj, str_LightOn);
     if (obj)
         obj->SetAppCulled(!abStateOn);
 }
-}  // namespace fnv_005726e0
+}  // namespace fnv_SetLight_005726e0
 
-namespace fnv_00572820 {
+namespace fnv_UpdateRefLight {
 struct ReferenceLightData;
 using ::BSExtraData;
 struct ShellH;
@@ -13713,7 +13741,7 @@ struct Holder
 {
     ReferenceLightData* ExtraDataList_GetLight();
 };
-struct FUN_00418280_Class
+struct GetSpellEffectLight_Class
 {
     BSExtraData* ExtraDataList_GetSpellEffectLight();
 };
@@ -13725,21 +13753,21 @@ struct _FNV_GetFormType_Class
 {
     int _FNV_GetFormType();
 };
-struct FUN_0050de20_Class
+struct TESObjectLIGH_View
 {
     void TESObjectLIGH_Update(void* apLight, int apExtra);
 };
 
-struct FUN_00572820_Class
+struct UpdateRefLight_Class
 {
     void TESObjectREFR_RefreshDynamicLight();
 };
 
 // @fnv 0x00572820
-// src: COMMUNITY 0x00572820
+// src: XBOX_RETAIL_PDB 0x00572820
 // pdb: TESObjectREFR::UpdateRefLight | TESObjectREFR.obj | retail, vtable slot, high
 // pdb locals: plight, plightdata
-void FUN_00572820_Class::TESObjectREFR_RefreshDynamicLight()
+void UpdateRefLight_Class::TESObjectREFR_RefreshDynamicLight()
 {
     ReferenceLightData* light = ((Holder*)((XActor*)this)->GetExtra())->ExtraDataList_GetLight();
     void* owner = 0;
@@ -13748,38 +13776,38 @@ void FUN_00572820_Class::TESObjectREFR_RefreshDynamicLight()
                 ->_FNV_GetFormType() == 0x1e)
         owner = ((_FNV_GetObjectReference_Class*)this)->_FNV_GetObjectReference();
     if (light && owner)
-        ((FUN_0050de20_Class*)owner)->TESObjectLIGH_Update(light, 0);
-    light = (ReferenceLightData*)((FUN_00418280_Class*)((XActor*)this)->GetExtra())->ExtraDataList_GetSpellEffectLight();
+        ((TESObjectLIGH_View*)owner)->TESObjectLIGH_Update(light, 0);
+    light = (ReferenceLightData*)((GetSpellEffectLight_Class*)((XActor*)this)->GetExtra())->ExtraDataList_GetSpellEffectLight();
     if (light && owner)
-        ((FUN_0050de20_Class*)owner)->TESObjectLIGH_Update(light, 0);
+        ((TESObjectLIGH_View*)owner)->TESObjectLIGH_Update(light, 0);
 }
-}  // namespace fnv_00572820
+}  // namespace fnv_UpdateRefLight
 
-namespace fnv_005754a0 {
-struct FUN_00740960_Class
+namespace fnv_GetInventoryItem {
+struct TESDataHandler_GetBarterContainer_Class
 {
     unsigned int TESDataHandler_GetBarterContainer();
 };
-extern FUN_00740960_Class* g_dataHandler;
+extern TESDataHandler_GetBarterContainer_Class* g_dataHandler;
 using ::TESContainer;
 using ::InventoryChanges;
-extern void FNV2062_InventoryChanges_FUN_004c94f0_target();
-#undef FNV2062_InventoryChanges_FUN_004c94f0
-#define FNV2062_InventoryChanges_FUN_004c94f0 ((void* (__thiscall *)(InventoryChanges*, int))FNV2062_InventoryChanges_FUN_004c94f0_target)
+extern void FNV2062_InventoryChanges_GetItembyIndex_target();
+#undef GetItembyIndex
+#define GetItembyIndex ((void* (__thiscall *)(InventoryChanges*, int))FNV2062_InventoryChanges_GetItembyIndex_target)
 TESContainer* __fastcall TESObjectREFR_HasContainer(TESObjectREFR*);
-struct FUN_005754a0_Class
+struct GetInventoryItem_Class
 {
     void* TESObjectREFR_GetInventoryItem(int aiIndex, unsigned char abBarter);
 };
 // @fnv 0x005754a0
-// src: XBOX_PDB 0x005754a0
+// src: XBOX_RETAIL_PDB 0x005754a0
 // pdb: TESObjectREFR::GetInventoryItem | TESObjectREFR.obj | retail, call graph, high
 // pdb params: aiIndex, abBarter
 // pdb locals: pitem, pCont, pinventory
-void* FUN_005754a0_Class::TESObjectREFR_GetInventoryItem(int aiIndex, unsigned char abBarter)
+void* GetInventoryItem_Class::TESObjectREFR_GetInventoryItem(int aiIndex, unsigned char abBarter)
 {
     void* result = 0;
-    TESContainer* container = fnv_005754a0::TESObjectREFR_HasContainer((TESObjectREFR*)this);
+    TESContainer* container = fnv_GetInventoryItem::TESObjectREFR_HasContainer((TESObjectREFR*)this);
     if (container)
     {
         InventoryChanges* changes = 0;
@@ -13787,16 +13815,16 @@ void* FUN_005754a0_Class::TESObjectREFR_GetInventoryItem(int aiIndex, unsigned c
             changes = (InventoryChanges*)g_dataHandler->TESDataHandler_GetBarterContainer();
         else
             changes = InventoryChanges::CreateForReference((TESObjectREFR*)this);
-        result = (FNV2062_InventoryChanges_FUN_004c94f0)(changes, aiIndex);
+        result = (GetItembyIndex)(changes, aiIndex);
     }
     return result;
 }
-}  // namespace fnv_005754a0
+}  // namespace fnv_GetInventoryItem
 
 bool __fastcall TESTopicInfo_IsRunImmediately(char const*);
 using ::Character;
 using ::TESTopicInfo;
-struct FUN_0083c850
+struct RunResult_Class
 {
     int m0;
     int m4;
@@ -13809,9 +13837,10 @@ struct FUN_0083c850
 };
 // If mInfo is set and passes the check, adds its topic list and runs its result script for ap with m18 as the character.
 // @fnv 0x0083c850
+// src: XBOX_RETAIL_PDB 0x0083c850
 // pdb: DialogueItem::RunResult | DialogueItem.obj | retail, call graph (shared callers), high
 // pdb params: aeScript
-void FUN_0083c850::AppendTopicInfo(int aeScript)
+void RunResult_Class::AppendTopicInfo(int aeScript)
 {
     if (mInfo && !TESTopicInfo_IsRunImmediately(reinterpret_cast<char const*>(mInfo)))
     {
@@ -13820,30 +13849,30 @@ void FUN_0083c850::AppendTopicInfo(int aeScript)
     }
 }
 
-struct FUN_0087f920_pos
+struct Actor_pos
 {
     float x;
     float y;
     float z;
 };
-struct FUN_0087f920_rot
+struct Actor_rot
 {
     float x;
     float y;
     float z;
 };
-struct FUN_0087f920_t
+struct Actor_View
 {
     unsigned char m_auiShapeKeys[0x160];
-    FUN_0087f920_pos m_pos;
+    Actor_pos m_pos;
     float m_vScale;
     void* m_obj;
-    bool Actor_GetEditorLocation(FUN_0087f920_pos* apPos, FUN_0087f920_rot* apRot, void** apObj, int aiUnused);
+    bool Actor_GetEditorLocation(Actor_pos* apPos, Actor_rot* apRot, void** apObj, int aiUnused);
 };
 // @fnv 0x0087f920
-// src: XBOX_PDB 0x0087f920
+// src: XBOX_DEBUG_PDB 0x0087f920
 // pdb: Actor::GetActorBaseConfidence | Actor.obj | debug, object-file gap fill, medium
-bool FUN_0087f920_t::Actor_GetEditorLocation(FUN_0087f920_pos* apPos, FUN_0087f920_rot* apRot, void** apObj, int aiUnused)
+bool Actor_View::Actor_GetEditorLocation(Actor_pos* apPos, Actor_rot* apRot, void** apObj, int aiUnused)
 {
     if (!m_obj)
         return false;
@@ -13855,48 +13884,48 @@ bool FUN_0087f920_t::Actor_GetEditorLocation(FUN_0087f920_pos* apPos, FUN_0087f9
     return true;
 }
 
-namespace fnv_008cfa40 {
+namespace fnv_Load3D {
 using ::NiFixedString;
 using ::BSFadeNode;
 using ::NiAVObject;
-struct FUN_009335b0_cls
+struct MobileObject_View
 {
     NiAVObject* MobileObject_Load3D(unsigned char);
     NiAVObject* ArrowProjectile_Load3D(unsigned char abBackgroundLoading);
 };
-// Calls FUN_009335b0 with a, sets the returned NiAVObject's name to "Arrow" if non-null, and returns it.
+// Calls Load3D with a, sets the returned NiAVObject's name to "Arrow" if non-null, and returns it.
 // @fnv 0x008cfa40
-// src: COMMUNITY 0x008cfa40
+// src: XBOX_DEBUG_PDB 0x008cfa40
 // pdb: ArrowProjectile::Load3D | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: abBackgroundLoading
 // pdb locals: pobj3D
-NiAVObject* FUN_009335b0_cls::ArrowProjectile_Load3D(unsigned char abBackgroundLoading)
+NiAVObject* MobileObject_View::ArrowProjectile_Load3D(unsigned char abBackgroundLoading)
 {
     NiAVObject* p = MobileObject_Load3D(abBackgroundLoading);
     if (p)
         p->SetName(NiFixedString("Arrow"));
     return p;
 }
-}  // namespace fnv_008cfa40
+}  // namespace fnv_Load3D
 
-namespace fnv_00578250 {
+namespace fnv_RemoveSounds {
 using ::NiAVObject;
 using ::BSAudio;
-extern void FNV2062_BSAudio_FUN_00ad8570_target();
-#undef FNV2062_BSAudio_FUN_00ad8570
-#define FNV2062_BSAudio_FUN_00ad8570 ((void (__thiscall *)(BSAudio*, NiAVObject*, float, int))FNV2062_BSAudio_FUN_00ad8570_target)
-struct FUN_00570ee0_class
+extern void FNV2062_BSAudio_StopMovingSounds_target();
+#undef StopMovingSounds
+#define StopMovingSounds ((void (__thiscall *)(BSAudio*, NiAVObject*, float, int))FNV2062_BSAudio_StopMovingSounds_target)
+struct QHasMovingSound_Class
 {
     bool NiAVObject_GetHasMovingSound();
 };
-struct FUN_00578250_class
+struct RemoveSounds_Class
 {
     unsigned int GetNumChildren();
     NiAVObject* GetAt(unsigned int);
 };
 char TESObjectREFR_RemoveSounds(NiAVObject* apNode);
 // @fnv 0x00578250
-// src: COMMUNITY 0x00578250
+// src: XBOX_RETAIL_PDB 0x00578250
 // pdb: TESObjectREFR::RemoveSounds | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apNode
 // pdb locals: breturnVal, n, pobj, pnode
@@ -13905,14 +13934,14 @@ char TESObjectREFR_RemoveSounds(NiAVObject* apNode)
     char result = 0;
     if (!apNode)
         return 0;
-    if (((FUN_00570ee0_class*)apNode)->NiAVObject_GetHasMovingSound())
+    if (((QHasMovingSound_Class*)apNode)->NiAVObject_GetHasMovingSound())
     {
-        (FNV2062_BSAudio_FUN_00ad8570)(BSAudio::GetSingleton(), apNode, 0.0f, 0);
+        (StopMovingSounds)(BSAudio::GetSingleton(), apNode, 0.0f, 0);
         result = 1;
     }
-    for (unsigned int i = 0; i < ((FUN_00578250_class*)apNode)->GetNumChildren(); ++i)
+    for (unsigned int i = 0; i < ((RemoveSounds_Class*)apNode)->GetNumChildren(); ++i)
     {
-        NiAVObject* child = ((FUN_00578250_class*)apNode)->GetAt(i);
+        NiAVObject* child = ((RemoveSounds_Class*)apNode)->GetAt(i);
         if (child)
         {
             NiAVObject* node = child->IsSceneNode();
@@ -13922,14 +13951,14 @@ char TESObjectREFR_RemoveSounds(NiAVObject* apNode)
     }
     return result;
 }
-}  // namespace fnv_00578250
+}  // namespace fnv_RemoveSounds
 
 class PointerFlagNode;
 
-struct FUN_00416b80
+struct RoomLinkedRefData
 {
     unsigned char bytes[20];
-    FUN_00416b80();
+    RoomLinkedRefData();
 };
 
 struct LH
@@ -13942,61 +13971,61 @@ struct G2
     void AddHead(int* value);
 };
 
-struct FUN_004207e0Class
+struct GetRoomLinkedRefData_Class
 {
     PointerFlagNode* ExtraDataList_GetRoomLinkedRefData();
 };
 
-struct FUN_00420ce0Class : public FUN_004207e0Class
+struct AddRoomLinkedPortalRef_Class : public GetRoomLinkedRefData_Class
 {
-    void ExtraDataList_SetRoomLinkedRefData(FUN_00416b80* apData);
+    void ExtraDataList_SetRoomLinkedRefData(RoomLinkedRefData* apData);
     void ExtraDataList_AddRoomLinkedPortalRef(int apRef);
 };
 
 // @fnv 0x00420ce0
-// src: COMMUNITY 0x00420ce0
+// src: XBOX_RETAIL_PDB 0x00420ce0
 // pdb: ExtraDataList::AddRoomLinkedPortalRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pdata
-void FUN_00420ce0Class::ExtraDataList_AddRoomLinkedPortalRef(int apRef)
+void AddRoomLinkedPortalRef_Class::ExtraDataList_AddRoomLinkedPortalRef(int apRef)
 {
     if (!ExtraDataList_GetRoomLinkedRefData() && apRef)
-        ExtraDataList_SetRoomLinkedRefData(new FUN_00416b80());
+        ExtraDataList_SetRoomLinkedRefData(new RoomLinkedRefData());
 
     PointerFlagNode* list = ExtraDataList_GetRoomLinkedRefData();
     if (!reinterpret_cast<LH*>(list)->IsInList(apRef))
         reinterpret_cast<G2*>(list)->AddHead(&apRef);
 }
 
-namespace fnv_0055ac90 {
+namespace fnv_InitializeData {
 
-struct FUN_004121b0_shell
+struct BGSSaveLoadGame_GetReconstructingForms_Class
 {
     bool BGSSaveLoadGame_GetReconstructingForms();
 };
 
 using ::BGSSaveLoadGame;
 
-struct FUN_0057c300_cls
+struct FreeLoadedData_Class
 {
     void TESObjectREFR_FreeLoadedData();
 };
 
-struct FUN_0055ac90_class : public FUN_0057c300_cls
+struct InitializeData_Class : public FreeLoadedData_Class
 {
     void TESObjectREFR_InitializeData();
 };
 
 void* memset(void* destination, int value, unsigned int count);
 
-extern float _DAT_01015f5c;
+extern float g_fMaxFallDistance80F;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 // @fnv 0x0055ac90
-// src: XBOX_PDB 0x0055ac90
+// src: XBOX_RETAIL_PDB 0x0055ac90
 // pdb: TESObjectREFR::InitializeData | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pbaseobject
-void FUN_0055ac90_class::TESObjectREFR_InitializeData()
+void InitializeData_Class::TESObjectREFR_InitializeData()
 {
     TESBoundObject* pbaseobject = *reinterpret_cast<TESBoundObject**>(reinterpret_cast<unsigned char*>(this) + 0x20);
 
@@ -14012,15 +14041,15 @@ void FUN_0055ac90_class::TESObjectREFR_InitializeData()
 
         *reinterpret_cast<float*>(
             reinterpret_cast<unsigned char*>(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(this) + 0x64)) +
-            8) = _DAT_01015f5c;
+            8) = g_fMaxFallDistance80F;
     }
 
-    if (g_BGSSaveLoadGame == 0 || !((bool (__thiscall *)(BGSSaveLoadGame*))FNV2062_004121b0)(g_BGSSaveLoadGame))
+    if (g_BGSSaveLoadGame == 0 || !((bool (__thiscall *)(BGSSaveLoadGame*))BGSSaveLoadGame_GetReconstructingForms_004121b0)(g_BGSSaveLoadGame))
     {
         TESObjectREFR_FreeLoadedData();
     }
 }
-}  // namespace fnv_0055ac90
+}  // namespace fnv_InitializeData
 
 using ::NiRTTI;
 using ::NiControllerManager;
@@ -14035,20 +14064,20 @@ struct P09H
     Model* GetReferenceType(void);
 };
 
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI controllerType_011f36ac;
 unsigned short __cdecl TESObjectREFR_GetControllerManagerSaveSize(NiControllerManager*);
 void* __cdecl _UseSaveGameBlocks(NiRTTI*, void*);
 
-struct FUN_0055f880_cls
+struct GetAttachedAnimationSaveSize_Class
 {
     unsigned short TESObjectREFR_GetAttachedAnimationSaveSize();
 };
 
 // @fnv 0x0055f880
-// src: COMMUNITY 0x0055f880
+// src: XBOX_RETAIL_PDB 0x0055f880
 // pdb: TESObjectREFR::GetAttachedAnimationSaveSize | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pmanager, isize, pobj3D, po
-unsigned short FUN_0055f880_cls::TESObjectREFR_GetAttachedAnimationSaveSize()
+unsigned short GetAttachedAnimationSaveSize_Class::TESObjectREFR_GetAttachedAnimationSaveSize()
 {
     unsigned short result2 = 0;
     NiControllerManager* pManager = 0;
@@ -14056,7 +14085,7 @@ unsigned short FUN_0055f880_cls::TESObjectREFR_GetAttachedAnimationSaveSize()
     if (model2 != 0 && model2->GetObject3D() != 0)
     {
         NiNode* node = model2->GetObject3D();
-        pManager = (NiControllerManager*)(_UseSaveGameBlocks)(&DAT_011f36ac, node);
+        pManager = (NiControllerManager*)(_UseSaveGameBlocks)(&controllerType_011f36ac, node);
     }
     result2 += TESObjectREFR_GetControllerManagerSaveSize(pManager);
     return result2;
@@ -14074,16 +14103,16 @@ class SeqObj
     NiFixedStr& GetName();
 };
 
-class FUN_004efb10_shell : public SeqObj
+class GetSaveSize_Class_004efb10 : public SeqObj
 {
   public:
-    unsigned short GetSaveSize_004efb10();
+    unsigned short GetSaveSize();
 };
 
-class Idle_008b2010 : public FUN_004efb10_shell
+class Actor_Idle : public GetSaveSize_Class_004efb10
 {
   public:
-    Idle_008b2010* GetState();
+    Actor_Idle* GetState();
 };
 
 class AnimationInterpolatorNode
@@ -14091,13 +14120,13 @@ class AnimationInterpolatorNode
   public:
     bool NiTimeController_GetActive();
     unsigned int GetSequenceCount();
-    Idle_008b2010* GetSequenceAt(unsigned int index);
+    Actor_Idle* GetSequenceAt(unsigned int index);
 };
 
 int _BSStringLength(char const* string);
 
 // @fnv 0x0055fdb0
-// src: XBOX_PDB 0x0055fdb0
+// src: XBOX_RETAIL_PDB 0x0055fdb0
 // pdb: TESObjectREFR::GetControllerManagerSaveSize | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apManager
 // pdb locals: isize, n, pseq
@@ -14111,12 +14140,12 @@ unsigned short TESObjectREFR_GetControllerManagerSaveSize(AnimationInterpolatorN
         unsigned int index = 0;
         for (; index < apManager->GetSequenceCount(); ++index)
         {
-            Idle_008b2010* item = apManager->GetSequenceAt(index);
+            Actor_Idle* item = apManager->GetSequenceAt(index);
             if (item && item->GetState())
             {
                 result += 1;
                 result += _BSStringLength(item->GetName().operator char const*());
-                result += item->GetSaveSize_004efb10();
+                result += item->GetSaveSize();
             }
         }
     }
@@ -14124,8 +14153,8 @@ unsigned short TESObjectREFR_GetControllerManagerSaveSize(AnimationInterpolatorN
     return result;
 }
 
-namespace fnv_005609b0 {
-// 0x004ae750 is the nullable Havok-object accessor (also bound as bhkWorldObject::FUN_004ae750), not script locals.
+namespace fnv_IsActive {
+// 0x004ae750 is the nullable Havok-object accessor (also bound as bhkWorldObject::Bipedanim_GetReferenceFlagsOrZero), not script locals.
 struct NullableHavokObjectAccess
 {
     void* GetHavokObject(void);
@@ -14134,28 +14163,28 @@ struct NullableHavokObjectAccess
 
 
 using ::hkpEntity;
-extern void FNV2062_hkpEntity_FUN_00c9bff0_target();
-#undef FNV2062_hkpEntity_FUN_00c9bff0
-#define FNV2062_hkpEntity_FUN_00c9bff0 ((hkBool* (__thiscall *)(hkpEntity*, unsigned char*))fnv_005609b0::FNV2062_hkpEntity_FUN_00c9bff0_target)
+extern void FNV2062_hkpEntity_IsActive_target();
+#undef IsActive_00c9bff0
+#define IsActive_00c9bff0 ((hkBool* (__thiscall *)(hkpEntity*, unsigned char*))fnv_IsActive::FNV2062_hkpEntity_IsActive_target)
 
-}  // namespace fnv_005609b0
+}  // namespace fnv_IsActive
 
 // @fnv 0x005609b0
-// src: XBOX_PDB 0x005609b0
+// src: XBOX_DEBUG_PDB 0x005609b0
 // pdb: bhkRigidBody::IsActive | TESObjectREFR.obj | debug, call graph, medium
 // pdb locals: pb
-bool bhkRigidBody::IsActive_005609b0()
+bool bhkRigidBody::IsActive()
 {
-    hkpEntity* pb = (hkpEntity*)((fnv_005609b0::NullableHavokObjectAccess*)this)->GetHavokObject();
+    hkpEntity* pb = (hkpEntity*)((fnv_IsActive::NullableHavokObjectAccess*)this)->GetHavokObject();
     if (pb)
     {
         unsigned char flag;
-        return (FNV2062_hkpEntity_FUN_00c9bff0)(pb, &flag)->operator bool();
+        return (IsActive_00c9bff0)(pb, &flag)->operator bool();
     }
     return false;
 }
 
-namespace fnv_00562140 {
+namespace fnv_CheckSaveGame {
 
 
 
@@ -14169,7 +14198,7 @@ struct P09H : TESForm
     int GetReferenceType();
 };
 
-struct FUN_00562140_cls : P09H
+struct CheckSaveGame_Class : P09H
 {
     void TESObjectREFR_CheckSaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
@@ -14183,10 +14212,10 @@ using ::BGSSaveLoadGame;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 // @fnv 0x00562140
-// src: COMMUNITY 0x00562140
+// src: XBOX_RETAIL_PDB 0x00562140
 // pdb: TESObjectREFR::CheckSaveGame | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
-void FUN_00562140_cls::TESObjectREFR_CheckSaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+void CheckSaveGame_Class::TESObjectREFR_CheckSaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     unsigned int flagData;
     this->TESForm::Revert(reinterpret_cast<unsigned int>(apSaveGameBuffer));
@@ -14208,12 +14237,12 @@ void FUN_00562140_cls::TESObjectREFR_CheckSaveGame(BGSSaveFormBuffer* apSaveGame
         }
     }
 }
-}  // namespace fnv_00562140
+}  // namespace fnv_CheckSaveGame
 
-namespace fnv_00563650 {
+namespace fnv_SaveAnimation {
 using ::NiRTTI;
 
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI controllerType_011f36ac;
 
 using ::NiObject;
 
@@ -14240,7 +14269,7 @@ struct XActor
 using ::BGSSaveGameBuffer;
 
 
-struct FUN_004228f0_Class
+struct GetLastFinishedSequence_Class
 {
     char* ExtraDataList_GetLastFinishedSequence();
 };
@@ -14248,17 +14277,17 @@ struct FUN_004228f0_Class
 char* _UseSaveGameBlocks(NiRTTI* rtti, void* object);
 void TESObjectREFR_SaveControllerManagerBGS(char* apManager, BGSSaveFormBuffer* apSaveGameBuffer, float afTime);
 
-struct FUN_00563650_Class : public TESObjectREFR
+struct SaveAnimation_Class : public TESObjectREFR
 {
     void TESObjectREFR_SaveAnimationBGS(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
 // @fnv 0x00563650
-// src: COMMUNITY 0x00563650
+// src: XBOX_RETAIL_PDB 0x00563650
 // pdb: TESObjectREFR::SaveAnimation | TESObjectREFR.obj | retail, call graph (shared callers), high
 // pdb params: apSaveGameBuffer
 // pdb locals: plastFinishedSequence, pmanager, pobj3D, po
-void FUN_00563650_Class::TESObjectREFR_SaveAnimationBGS(BGSSaveFormBuffer* apSaveGameBuffer)
+void SaveAnimation_Class::TESObjectREFR_SaveAnimationBGS(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     NiControllerManager* a;
     char* b;
@@ -14273,21 +14302,21 @@ void FUN_00563650_Class::TESObjectREFR_SaveAnimationBGS(BGSSaveFormBuffer* apSav
         if (((Model*)a)->GetObject3D())
         {
             c = reinterpret_cast<NiAVObject*>(((Model*)a)->GetObject3D());
-            b = (_UseSaveGameBlocks)(&DAT_011f36ac, c);
+            b = (_UseSaveGameBlocks)(&controllerType_011f36ac, c);
         }
     }
 
     d = reinterpret_cast<NiObject*>(
-        reinterpret_cast<FUN_004228f0_Class*>(reinterpret_cast<XActor*>(this)->GetExtra())->ExtraDataList_GetLastFinishedSequence());
+        reinterpret_cast<GetLastFinishedSequence_Class*>(reinterpret_cast<XActor*>(this)->GetExtra())->ExtraDataList_GetLastFinishedSequence());
 
     apSaveGameBuffer->SaveString(reinterpret_cast<char const*>(d), 0);
     TESObjectREFR_SaveControllerManagerBGS(b, apSaveGameBuffer, -1.0f);
 }
-}  // namespace fnv_00563650
+}  // namespace fnv_SaveAnimation
 
-namespace fnv_00563f30 {
+namespace fnv_SaveControllerManager_00563f30 {
 
-struct FUN_004efc90_shell
+struct SaveGame_Class
 {
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, float afTime);
 };
@@ -14297,31 +14326,31 @@ struct NiFixedStr
     operator char const*();
 };
 
-struct SeqObj : public FUN_004efc90_shell
+struct SeqObj : public SaveGame_Class
 {
     NiFixedStr& GetName();
 };
 
-struct Idle_008b2010 : public SeqObj
+struct Actor_Idle : public SeqObj
 {
-    Idle_008b2010* GetState();
+    Actor_Idle* GetState();
 };
 
 struct AnimationInterpolatorNode
 {
     bool NiTimeController_GetActive();
     unsigned int GetSequenceCount();
-    Idle_008b2010* GetSequenceAt(int index);
+    Actor_Idle* GetSequenceAt(int index);
 };
 
 using ::BGSSaveGameBuffer;
 
 
-float DAT_011c3c08;
+float g_fB17A0CurrentTime;
 
 // Writes each valid idle state's name and value to the save buffer, then writes the saved count and the original count.
 // @fnv 0x00563f30
-// src: COMMUNITY 0x00563f30
+// src: XBOX_RETAIL_PDB 0x00563f30
 // pdb: TESObjectREFR::SaveControllerManager | TESObjectREFR.obj | retail, call graph, high
 // pdb params: apManager, afTime
 // pdb locals: icount, pcount, n, pseq, clength, pname
@@ -14331,7 +14360,7 @@ void TESObjectREFR_SaveControllerManagerBGS(AnimationInterpolatorNode* apManager
     unsigned int savedCount;
 
     if (afTime == -1.0)
-        afTime = DAT_011c3c08;
+        afTime = g_fB17A0CurrentTime;
 
     savedCount = 0;
     count = apSaveGameBuffer->StartVariableSizedValue();
@@ -14340,7 +14369,7 @@ void TESObjectREFR_SaveControllerManagerBGS(AnimationInterpolatorNode* apManager
     {
         for (unsigned int index = 0; index < apManager->GetSequenceCount(); ++index)
         {
-            Idle_008b2010* state = apManager->GetSequenceAt(index);
+            Actor_Idle* state = apManager->GetSequenceAt(index);
             if (state && state->GetState())
             {
                 apSaveGameBuffer->SaveString(state->GetName(), 0);
@@ -14350,26 +14379,26 @@ void TESObjectREFR_SaveControllerManagerBGS(AnimationInterpolatorNode* apManager
         }
     }
 
-    apSaveGameBuffer->SaveVariableSizedValue_00865ff0(savedCount, count);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(savedCount, count);
 }
-}  // namespace fnv_00563f30
+}  // namespace fnv_SaveControllerManager_00563f30
 
 #include "../../include/ENUM_FORM_ID.h"
 
 extern void FNV2062_ProjectileType();
 
 
-struct FUN_00564820_Class : public BGSProjectile
+struct GetSavedFormType_Class : public BGSProjectile
 {
     ENUM_FORM_ID TESObjectREFR_GetSavedFormType();
 };
 
-// Returns a form ID based on the object reference's form type, and for type 0x33 on the projectile's FUN_004fd4f0 value.
+// Returns a form ID based on the object reference's form type, and for type 0x33 on the projectile's BGSProjectile_GetMotionType value.
 // @fnv 0x00564820
-// src: XBOX_PDB 0x00564820
+// src: XBOX_DEBUG_PDB 0x00564820
 // pdb: TESObjectREFR::GetSavedFormType | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: etype, pprojectileForm
-ENUM_FORM_ID FUN_00564820_Class::TESObjectREFR_GetSavedFormType()
+ENUM_FORM_ID GetSavedFormType_Class::TESObjectREFR_GetSavedFormType()
 {
     ENUM_FORM_ID eFormId = (ENUM_FORM_ID)0x3a;
     BGSProjectile* pprojectileForm;
@@ -14411,7 +14440,7 @@ ENUM_FORM_ID FUN_00564820_Class::TESObjectREFR_GetSavedFormType()
     return eFormId;
 }
 
-namespace fnv_00564f40 {
+namespace fnv_SetIsImposter {
 using ::BSExtraData;
 
 using ::BaseExtraList;
@@ -14429,16 +14458,16 @@ class XActor : public TESObjectREFR
     void TESObjectREFR_SetIsImposter(unsigned char abIsImposter);
 };
 
-struct FUN_00411e40 : BSExtraData
+struct ExtraSpecialRenderFlags : BSExtraData
 {
     // The original constructor initializes this derived extra-data object.
     // Its eight payload bytes follow the shared 0x0C-byte base.
     unsigned char payload[8];
-    FUN_00411e40();
+    ExtraSpecialRenderFlags();
 };
 
 // @fnv 0x00564f40
-// src: COMMUNITY 0x00564f40
+// src: XBOX_RETAIL_PDB 0x00564f40
 // pdb: TESObjectREFR::SetIsImposter | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abIsImposter
 // pdb locals: pOEIExtra, iflags
@@ -14448,12 +14477,12 @@ void XActor::TESObjectREFR_SetIsImposter(unsigned char abIsImposter)
 
     if (abIsImposter == 1 && extra == 0)
     {
-        extra = (BSExtraData*)((BaseExtraList*)GetExtra())->AddExtra((::BSExtraData*)new FUN_00411e40);
+        extra = (BSExtraData*)((BaseExtraList*)GetExtra())->AddExtra((::BSExtraData*)new ExtraSpecialRenderFlags);
     }
 
     if (extra != 0)
     {
-        int spell = fnv_00564f40::GetFormID((void*)extra);
+        int spell = fnv_SetIsImposter::GetFormID((void*)extra);
 
         if (abIsImposter != 0)
             spell |= 2;
@@ -14468,9 +14497,9 @@ void XActor::TESObjectREFR_SetIsImposter(unsigned char abIsImposter)
         MarkAsModified(0x80000000);
     }
 }
-}  // namespace fnv_00564f40
+}  // namespace fnv_SetIsImposter
 
-namespace fnv_00565480 {
+namespace fnv_SetRefPersists {
 using ::TESObjectCELL;
 
 struct DoorH : public TESObjectCELL
@@ -14490,7 +14519,7 @@ struct TesobjectrefrOffset08View
     void SetFlags(unsigned int flags);
 };
 
-struct FUN_00588030_shell
+struct TESWorldSpace_View
 {
     void RemovePersistentRef(TESObjectREFR* object);
 };
@@ -14505,110 +14534,111 @@ struct CellInterface
 struct RefPersistsStandin
 {
 // @fnv 0x00565480
+// src: XBOX_RETAIL_PDB 0x00565480
 // pdb: TESObjectREFR::SetRefPersists | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abVal
 // pdb locals: pcell, iflags, pworld
-    virtual void FUN_00565480_v00()
+    virtual void SetRefPersists_v00()
     {}
-    virtual void FUN_00565480_v01()
+    virtual void SetRefPersists_v01()
     {}
-    virtual void FUN_00565480_v02()
+    virtual void SetRefPersists_v02()
     {}
-    virtual void FUN_00565480_v03()
+    virtual void SetRefPersists_v03()
     {}
-    virtual void FUN_00565480_v04()
+    virtual void SetRefPersists_v04()
     {}
-    virtual void FUN_00565480_v05()
+    virtual void SetRefPersists_v05()
     {}
-    virtual void FUN_00565480_v06()
+    virtual void SetRefPersists_v06()
     {}
-    virtual void FUN_00565480_v07()
+    virtual void SetRefPersists_v07()
     {}
-    virtual void FUN_00565480_v08()
+    virtual void SetRefPersists_v08()
     {}
-    virtual void FUN_00565480_v09()
+    virtual void SetRefPersists_v09()
     {}
-    virtual void FUN_00565480_v10()
+    virtual void SetRefPersists_v10()
     {}
-    virtual void FUN_00565480_v11()
+    virtual void SetRefPersists_v11()
     {}
-    virtual void FUN_00565480_v12()
+    virtual void SetRefPersists_v12()
     {}
-    virtual void FUN_00565480_v13()
+    virtual void SetRefPersists_v13()
     {}
-    virtual void FUN_00565480_v14()
+    virtual void SetRefPersists_v14()
     {}
-    virtual void FUN_00565480_v15()
+    virtual void SetRefPersists_v15()
     {}
-    virtual void FUN_00565480_v16()
+    virtual void SetRefPersists_v16()
     {}
-    virtual void FUN_00565480_v17()
+    virtual void SetRefPersists_v17()
     {}
-    virtual void FUN_00565480_v18(int)
+    virtual void SetRefPersists_v18(int)
     {}
-    virtual void FUN_00565480_v19()
+    virtual void SetRefPersists_v19()
     {}
-    virtual void FUN_00565480_v20()
+    virtual void SetRefPersists_v20()
     {}
-    virtual void FUN_00565480_v21()
+    virtual void SetRefPersists_v21()
     {}
-    virtual void FUN_00565480_v22()
+    virtual void SetRefPersists_v22()
     {}
-    virtual void FUN_00565480_v23()
+    virtual void SetRefPersists_v23()
     {}
-    virtual void FUN_00565480_v24()
+    virtual void SetRefPersists_v24()
     {}
-    virtual void FUN_00565480_v25()
+    virtual void SetRefPersists_v25()
     {}
-    virtual void FUN_00565480_v26()
+    virtual void SetRefPersists_v26()
     {}
-    virtual void FUN_00565480_v27()
+    virtual void SetRefPersists_v27()
     {}
-    virtual void FUN_00565480_v28()
+    virtual void SetRefPersists_v28()
     {}
-    virtual void FUN_00565480_v29()
+    virtual void SetRefPersists_v29()
     {}
-    virtual void FUN_00565480_v30()
+    virtual void SetRefPersists_v30()
     {}
-    virtual void FUN_00565480_v31()
+    virtual void SetRefPersists_v31()
     {}
-    virtual void FUN_00565480_v32()
+    virtual void SetRefPersists_v32()
     {}
-    virtual void FUN_00565480_v33()
+    virtual void SetRefPersists_v33()
     {}
-    virtual void FUN_00565480_v34()
+    virtual void SetRefPersists_v34()
     {}
-    virtual void FUN_00565480_v35()
+    virtual void SetRefPersists_v35()
     {}
-    virtual void FUN_00565480_v36()
+    virtual void SetRefPersists_v36()
     {}
-    virtual void FUN_00565480_v37()
+    virtual void SetRefPersists_v37()
     {}
-    virtual void FUN_00565480_v38()
+    virtual void SetRefPersists_v38()
     {}
-    virtual void FUN_00565480_v39()
+    virtual void SetRefPersists_v39()
     {}
-    virtual void FUN_00565480_v40()
+    virtual void SetRefPersists_v40()
     {}
-    virtual void FUN_00565480_v41()
+    virtual void SetRefPersists_v41()
     {}
-    virtual void FUN_00565480_v42()
+    virtual void SetRefPersists_v42()
     {}
-    virtual void FUN_00565480_v43()
+    virtual void SetRefPersists_v43()
     {}
-    virtual void FUN_00565480_v44()
+    virtual void SetRefPersists_v44()
     {}
-    virtual void FUN_00565480_v45()
+    virtual void SetRefPersists_v45()
     {}
-    virtual void FUN_00565480_v46()
+    virtual void SetRefPersists_v46()
     {}
-    virtual void FUN_00565480_v47()
+    virtual void SetRefPersists_v47()
     {}
-    virtual void FUN_00565480_v48()
+    virtual void SetRefPersists_v48()
     {}
-    virtual void FUN_00565480_v49()
+    virtual void SetRefPersists_v49()
     {}
-    virtual void FUN_00565480_v50(int)
+    virtual void SetRefPersists_v50(int)
     {}
 
     void TESObjectREFR_SetRefPersists(bool abVal);
@@ -14631,7 +14661,7 @@ void RefPersistsStandin::TESObjectREFR_SetRefPersists(bool abVal)
     reinterpret_cast<TesobjectrefrOffset08View*>(this)->SetFlags(iflags);
 
     if (abVal)
-        FUN_00565480_v18(1);
+        SetRefPersists_v18(1);
 
     if (abVal)
     {
@@ -14639,7 +14669,7 @@ void RefPersistsStandin::TESObjectREFR_SetRefPersists(bool abVal)
         {
             TESWorldSpace* pworld;
             pworld = static_cast<TESWorldSpace*>(pcell->GetParentWorldSpace());
-            ((void (__thiscall *)(void*, void*))FNV2062_00586170)(pworld, this);
+            ((void (__thiscall *)(void*, void*))GetWorldTerrainManager_00586170)(pworld, this);
         }
     }
     else
@@ -14648,20 +14678,20 @@ void RefPersistsStandin::TESObjectREFR_SetRefPersists(bool abVal)
         {
             TESWorldSpace* pworld;
             pworld = static_cast<TESWorldSpace*>(pcell->GetParentWorldSpace());
-            ((FUN_00588030_shell*)pworld)->RemovePersistentRef(reinterpret_cast<TESObjectREFR*>(this));
-            FUN_00565480_v50(1);
+            ((TESWorldSpace_View*)pworld)->RemovePersistentRef(reinterpret_cast<TESObjectREFR*>(this));
+            SetRefPersists_v50(1);
         }
     }
 }
-}  // namespace fnv_00565480
+}  // namespace fnv_SetRefPersists
 
-namespace fnv_005678a0 {
+namespace fnv_IsPartofEvilFaction {
 using ::TESForm;
 
 using ::TESFaction;
-extern void FNV2062_TESFaction_FUN_0047d7c0_target();
-#undef FNV2062_TESFaction_FUN_0047d7c0
-#define FNV2062_TESFaction_FUN_0047d7c0 ((bool (__thiscall *)(TESFaction*))FNV2062_TESFaction_FUN_0047d7c0_target)
+extern void FNV2062_TESFaction_GetEvil_target();
+#undef GetEvil_0047d7c0
+#define GetEvil_0047d7c0 ((bool (__thiscall *)(TESFaction*))FNV2062_TESFaction_GetEvil_target)
 
 
 
@@ -14786,16 +14816,16 @@ struct VirtualObject
     virtual TESBoundObject* GetBaseObject();
 };
 
-struct FUN_005678a0_Class
+struct IsPartofEvilFaction_Class
 {
     bool TESObjectREFR_IsPartofEvilFaction();
 };
 
 // @fnv 0x005678a0
-// src: XBOX_PDB 0x005678a0
+// src: XBOX_RETAIL_PDB 0x005678a0
 // pdb: TESObjectREFR::IsPartofEvilFaction | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: bflag, pownerform, pfaction, pnpc, pbase
-bool FUN_005678a0_Class::TESObjectREFR_IsPartofEvilFaction()
+bool IsPartofEvilFaction_Class::TESObjectREFR_IsPartofEvilFaction()
 {
     bool bHasResultObj;
     TESForm* pownerform = reinterpret_cast<BeamEffect*>(this)->TESObjectREFR_GetOwner();
@@ -14806,7 +14836,7 @@ bool FUN_005678a0_Class::TESObjectREFR_IsPartofEvilFaction()
         if ((_FNV_GetFormType)(pownerform) == 8)
         {
             TESFaction* pfaction = reinterpret_cast<TESFaction*>(pownerform);
-            bHasResultObj = (FNV2062_TESFaction_FUN_0047d7c0)(pfaction);
+            bHasResultObj = (GetEvil_0047d7c0)(pfaction);
         }
         else if ((_FNV_GetFormType)(pownerform) == 0x2A)
         {
@@ -14841,9 +14871,9 @@ bool FUN_005678a0_Class::TESObjectREFR_IsPartofEvilFaction()
 
     return bHasResultObj;
 }
-}  // namespace fnv_005678a0
+}  // namespace fnv_IsPartofEvilFaction
 
-namespace fnv_00567f40 {
+namespace fnv_SetActorCause {
 using ::Actor;
 
 
@@ -14853,16 +14883,16 @@ class XActor
     void* GetExtra(void) const;
 };
 
-struct FUN_0042e930_class
+struct SetActorCauseExtra_Class
 {
     void ExtraDataList_SetActorCauseExtra(Actor* apActorCause);
 };
 
 // src: COMMUNITY 0x0042e930
-void FUN_0042e930_class::ExtraDataList_SetActorCauseExtra(Actor* apActorCause)
+void SetActorCauseExtra_Class::ExtraDataList_SetActorCauseExtra(Actor* apActorCause)
 {}
 
-struct FUN_00567f40_class
+struct SetActorCause_Class
 {
     virtual void f00()
     {}
@@ -14909,32 +14939,32 @@ struct FUN_00567f40_class
 };
 
 // @fnv 0x00567f40
-// src: COMMUNITY 0x00567f40
+// src: XBOX_RETAIL_PDB 0x00567f40
 // pdb: TESObjectREFR::SetActorCause | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apActorCause
-ActorCause* FUN_00567f40_class::TESObjectREFR_SetActorCause(Actor* apActorCause)
+ActorCause* SetActorCause_Class::TESObjectREFR_SetActorCause(Actor* apActorCause)
 {
-    reinterpret_cast<FUN_0042e930_class*>(reinterpret_cast<XActor*>(this)->GetExtra())->ExtraDataList_SetActorCauseExtra(apActorCause);
+    reinterpret_cast<SetActorCauseExtra_Class*>(reinterpret_cast<XActor*>(this)->GetExtra())->ExtraDataList_SetActorCauseExtra(apActorCause);
 
-    return reinterpret_cast<FUN_00567f40_class*>(this)->f18(0x80000000u);
+    return reinterpret_cast<SetActorCause_Class*>(this)->f18(0x80000000u);
 }
-}  // namespace fnv_00567f40
+}  // namespace fnv_SetActorCause
 
-namespace fnv_00568e70 {
+namespace fnv_AddTeleport {
 using ::ExtraRadioData;
 
-struct FUN_0043a160
+struct DoorTeleportData
 {
     unsigned char data[0x20];
 
-    FUN_0043a160()
+    DoorTeleportData()
     {}
 };
 
 using ::ExtraDataList;
-extern void FNV2062_ExtraDataList_FUN_00419120_target();
-#undef FNV2062_ExtraDataList_FUN_00419120
-#define FNV2062_ExtraDataList_FUN_00419120 ((void (__thiscall *)(ExtraDataList*, ExtraRadioData*))FNV2062_ExtraDataList_FUN_00419120_target)
+extern void FNV2062_ExtraDataList_SetTeleportPtr_target();
+#undef SetTeleportPtr
+#define SetTeleportPtr ((void (__thiscall *)(ExtraDataList*, ExtraRadioData*))FNV2062_ExtraDataList_SetTeleportPtr_target)
 
 struct XActor
 {
@@ -14982,7 +15012,7 @@ struct XActor
 };
 
 // @fnv 0x00568e70
-// src: XBOX_PDB 0x00568e70
+// src: XBOX_RETAIL_PDB 0x00568e70
 // pdb: TESObjectREFR::AddTeleport | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pTel
 ExtraRadioData* XActor::TESObjectREFR_AddTeleport()
@@ -14991,16 +15021,16 @@ ExtraRadioData* XActor::TESObjectREFR_AddTeleport()
 
     if (!radioData)
     {
-        radioData = (ExtraRadioData*)new FUN_0043a160;
-        (FNV2062_ExtraDataList_FUN_00419120)(((ExtraDataList*)this->GetExtra()), radioData);
+        radioData = (ExtraRadioData*)new DoorTeleportData;
+        (SetTeleportPtr)(((ExtraDataList*)this->GetExtra()), radioData);
         this->f18(0x20000);
     }
 
     return radioData;
 }
-}  // namespace fnv_00568e70
+}  // namespace fnv_AddTeleport
 
-namespace fnv_00569990 {
+namespace fnv_FreeMultiBound {
 struct XActor
 {
     void* GetExtra(void) const;
@@ -15017,21 +15047,21 @@ struct TargetClass : public XActor
 };
 
 // @fnv 0x00569990
-// src: COMMUNITY 0x00569990
+// src: XBOX_DEBUG_PDB 0x00569990
 // pdb: TESObjectREFR::FreeMultiBound | TESObjectREFR.obj | debug, upstream name already matches, high
 void TargetClass::TESObjectREFR_FreeMultiBound()
 {
     reinterpret_cast<ExtraData*>(GetExtra())->ExtraDataList_SetMultiBound(0);
 }
-}  // namespace fnv_00569990
+}  // namespace fnv_FreeMultiBound
 
-namespace fnv_00569ae0 {
-struct FUN_00439f90_shell : public TESObjectREFR
+namespace fnv_SetMultiBoundRef {
+struct IsMultiBoundRef_Class : public TESObjectREFR
 {
     bool TESObjectREFR_IsMultiBoundRef();
 };
 
-struct FUN_00421e40_shell
+struct SetMultiBoundRef_Class
 {
     void ExtraDataList_SetMultiBoundRef(TESObjectREFR* object);
 };
@@ -15039,29 +15069,29 @@ struct FUN_00421e40_shell
 struct XActor
 {
     void* GetExtra() const;
-    void TESObjectREFR_SetMultiBoundRef(FUN_00439f90_shell* apRef);
+    void TESObjectREFR_SetMultiBoundRef(IsMultiBoundRef_Class* apRef);
 };
 
 // If object is null or passes its check, and differs from this, forwards object to the extra data handler from GetExtra().
 // @fnv 0x00569ae0
-// src: COMMUNITY 0x00569ae0
+// src: XBOX_DEBUG_PDB 0x00569ae0
 // pdb: TESObjectREFR::SetMultiBoundRef | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apRef
-void XActor::TESObjectREFR_SetMultiBoundRef(FUN_00439f90_shell* apRef)
+void XActor::TESObjectREFR_SetMultiBoundRef(IsMultiBoundRef_Class* apRef)
 {
     if (!apRef || apRef->TESObjectREFR_IsMultiBoundRef())
     {
         if (this != reinterpret_cast<XActor*>(apRef))
         {
-            reinterpret_cast<FUN_00421e40_shell*>(GetExtra())->ExtraDataList_SetMultiBoundRef(apRef);
+            reinterpret_cast<SetMultiBoundRef_Class*>(GetExtra())->ExtraDataList_SetMultiBoundRef(apRef);
         }
     }
 }
-}  // namespace fnv_00569ae0
+}  // namespace fnv_SetMultiBoundRef
 
-namespace fnv_0056a470 {
+namespace fnv_TESObjectREFR_AddDecalRefs {
 
-struct FUN_0041f080_cls
+struct AddDecalRef_Class
 {
     void ExtraDataList_AddDecalRef(TESObjectREFR* apRef, NiPoint3 const& aIntersect, NiPoint3 const& aNormal);
 };
@@ -15072,7 +15102,7 @@ struct XActor
     void TESObjectREFR_AddDecalRefs(TESObjectREFR* object, NiPoint3 const& point1, NiPoint3 const& point2);
 };
 
-// If object is non-null, forwards it with point1 and point2 to FUN_0041f080 on the extra data returned by GetExtra.
+// If object is non-null, forwards it with point1 and point2 to AddDecalRef on the extra data returned by GetExtra.
 // @fnv 0x0056a470
 // src: COMMUNITY 0x0056a470
 // pdb: TESObjectREFR::AddDecalRef | TESObjectREFR.obj | debug, object-file run extension, low
@@ -15081,19 +15111,19 @@ void XActor::TESObjectREFR_AddDecalRefs(TESObjectREFR* object, NiPoint3 const& p
 {
     if (object != 0)
     {
-        static_cast<FUN_0041f080_cls*>(GetExtra())->ExtraDataList_AddDecalRef(object, point1, point2);
+        static_cast<AddDecalRef_Class*>(GetExtra())->ExtraDataList_AddDecalRef(object, point1, point2);
     }
 }
-}  // namespace fnv_0056a470
+}  // namespace fnv_TESObjectREFR_AddDecalRefs
 
 using ::NiPoint3;
 
 using ::NiPoint3;
 
 using ::NiMatrix3;
-extern void FNV2062_ThreeByThreeMatrix_FUN_004a0c90_target();
-#undef FNV2062_ThreeByThreeMatrix_FUN_004a0c90
-#define FNV2062_ThreeByThreeMatrix_FUN_004a0c90 ((void (__thiscall *)(NiMatrix3*, float))FNV2062_ThreeByThreeMatrix_FUN_004a0c90_target)
+extern void FNV2062_ThreeByThreeMatrix_MakeZRotation_target();
+#undef MakeZRotation_004a0c90
+#define MakeZRotation_004a0c90 ((void (__thiscall *)(NiMatrix3*, float))FNV2062_ThreeByThreeMatrix_MakeZRotation_target)
 
 
 
@@ -15101,7 +15131,7 @@ extern void FNV2062_ThreeByThreeMatrix_FUN_004a0c90_target();
 float __cdecl WrapAngle(float);
 
 // @fnv 0x00572500
-// src: COMMUNITY 0x00572500
+// src: XBOX_RETAIL_PDB 0x00572500
 // pdb: TESObjectREFR::GetDeltaForAngle | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: afAngle
 // pdb locals: delta, rot, fangle
@@ -15115,7 +15145,7 @@ NiPoint3* TESRecipe::TESObjectREFR_GetDeltaForAngle(NiPoint3* result, float angl
 
     float matrix[9];
     ((void (__thiscall *)(void*))FNV2062_matrixInit)(&matrix);
-    (FNV2062_ThreeByThreeMatrix_FUN_004a0c90)((NiMatrix3*)&matrix, d);
+    (MakeZRotation_004a0c90)((NiMatrix3*)&matrix, d);
 
     *reinterpret_cast<NiPoint3*>(m) = reinterpret_cast<const NiPoint3&>(((const NiMatrix3*)matrix)->operator*(*reinterpret_cast<const NiPoint3*>(m)));
     reinterpret_cast<NiPoint3*>(m)->ComputeMagnitude();
@@ -15124,15 +15154,15 @@ NiPoint3* TESRecipe::TESObjectREFR_GetDeltaForAngle(NiPoint3* result, float angl
     return result;
 }
 
-namespace fnv_00572770 {
-extern unsigned int _data_011c16bc;
+namespace fnv_SetSpellEffectLight {
+extern unsigned int g_uiSharedDword;
 void ExtraDataList_SetSpellEffectLightPtr();
 
-struct FUN_005726c0 : public GO
+struct REFR_LIGHT : public GO
 {
   public:
     float value;
-    FUN_005726c0();
+    REFR_LIGHT();
 };
 
 struct ExtraData
@@ -15144,34 +15174,34 @@ struct ExtraData
 struct XActor
 {
   public:
-    ExtraData* GetExtra(FUN_005726c0* object) const;
+    ExtraData* GetExtra(REFR_LIGHT* object) const;
     void TESObjectREFR_SetSpellEffectLight(void* pLight);
 };
 
-// Allocates a FUN_005726c0, assigns value to it, sets its value to 1.0f, then calls FUN_00418f60 on the extra data returned by GetExtra.
+// Allocates a REFR_LIGHT, assigns value to it, sets its value to 1.0f, then calls SetSpellEffectLightPtr on the extra data returned by GetExtra.
 // @fnv 0x00572770
-// src: COMMUNITY 0x00572770
+// src: XBOX_RETAIL_PDB 0x00572770
 // pdb: TESObjectREFR::SetSpellEffectLight | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: pLight
 // pdb locals: light
 void XActor::TESObjectREFR_SetSpellEffectLight(void* pLight)
 {
-    FUN_005726c0* object = new FUN_005726c0;
+    REFR_LIGHT* object = new REFR_LIGHT;
 
     object->GO::operator=(pLight);
     object->value = 1.0f;
 
     GetExtra(object)->ExtraDataList_SetSpellEffectLightPtr();
 }
-}  // namespace fnv_00572770
+}  // namespace fnv_SetSpellEffectLight
 
-namespace fnv_00573050 {
+namespace fnv_SetLimbRemoved {
 using ::BGSBodyPart;
 
 using ::ExtraDismemberedLimbs;
-extern void FNV2062_ExtraDismemberedLimbs_FUN_004305f0_target();
-#undef FNV2062_ExtraDismemberedLimbs_FUN_004305f0
-#define FNV2062_ExtraDismemberedLimbs_FUN_004305f0 ((void (__thiscall *)(ExtraDismemberedLimbs*, int, bool))FNV2062_ExtraDismemberedLimbs_FUN_004305f0_target)
+extern void FNV2062_ExtraDismemberedLimbs_SetBit_target();
+#undef SetBit_004305f0
+#define SetBit_004305f0 ((void (__thiscall *)(ExtraDismemberedLimbs*, int, bool))FNV2062_ExtraDismemberedLimbs_SetBit_target)
 
 using ::ExtraDataList;
 
@@ -15183,7 +15213,7 @@ struct XActor
 
 // Gets the ExtraDismemberedLimbs from the actor's extra data and, if present, marks the given limb as removed or not.
 // @fnv 0x00573050
-// src: XBOX_PDB 0x00573050
+// src: XBOX_RETAIL_PDB 0x00573050
 // pdb: TESObjectREFR::SetLimbRemoved | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aeLimb, abRemoved
 // pdb locals: pextraLimbs
@@ -15192,11 +15222,11 @@ void XActor::TESObjectREFR_SetLimbRemoved(BGSBodyPart::LIMB_ENUM aeLimb, bool ab
     ExtraDismemberedLimbs* pDismemberedLimbs = static_cast<ExtraDataList*>(GetExtra())->GetDismemberedLimbs();
 
     if (pDismemberedLimbs)
-        (FNV2062_ExtraDismemberedLimbs_FUN_004305f0)(pDismemberedLimbs, aeLimb, abRemoved);
+        (SetBit_004305f0)(pDismemberedLimbs, aeLimb, abRemoved);
 }
-}  // namespace fnv_00573050
+}  // namespace fnv_SetLimbRemoved
 
-namespace fnv_00573110 {
+namespace fnv_GetLastHitLimb {
 using ::BGSBodyPart;
 
 // pdb: class Calendar, size 0x1c (here 0x1), 7 members
@@ -15216,17 +15246,17 @@ class XActor
     void* GetExtra() const;
 };
 
-struct FUN_00573110_shell : public XActor
+struct GetLastHitLimb_Class : public XActor
 {
   public:
     BGSBodyPart::LIMB_ENUM TESObjectREFR_GetLastHitLimb();
 };
 
 // @fnv 0x00573110
-// src: XBOX_PDB 0x00573110
+// src: XBOX_RETAIL_PDB 0x00573110
 // pdb: TESObjectREFR::GetLastHitLimb | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pextra, elimb
-BGSBodyPart::LIMB_ENUM FUN_00573110_shell::TESObjectREFR_GetLastHitLimb()
+BGSBodyPart::LIMB_ENUM GetLastHitLimb_Class::TESObjectREFR_GetLastHitLimb()
 {
     ExtraDismemberedLimbs* pextra;
     BGSBodyPart::LIMB_ENUM elimb = (BGSBodyPart::LIMB_ENUM)-1;
@@ -15237,23 +15267,23 @@ BGSBodyPart::LIMB_ENUM FUN_00573110_shell::TESObjectREFR_GetLastHitLimb()
 
     return elimb;
 }
-}  // namespace fnv_00573110
+}  // namespace fnv_GetLastHitLimb
 
-namespace fnv_00577c40 {
-// 0x004ae750 is the nullable Havok-object accessor (also bound as bhkWorldObject::FUN_004ae750), not script locals.
+namespace fnv_SethkMaxLinearVelocity {
+// 0x004ae750 is the nullable Havok-object accessor (also bound as bhkWorldObject::Bipedanim_GetReferenceFlagsOrZero), not script locals.
 struct NullableHavokObjectAccess
 {
     void* GetHavokObject();
     void bhkRigidBody_SethkMaxLinearVelocity(float afVel);
 };
 
-struct FUN_00577c70_stand_in
+struct hkpRigidBody_stand_in
 {
     void hkpEntity_setMaxLinearVelocity(float value);
 };
 
 // @fnv 0x00577c40
-// src: XBOX_DEBUG_PDB 0x00577c40 (was COMMUNITY)
+// src: XBOX_DEBUG_PDB 0x00577c40
 // pdb: bhkRigidBody::SethkMaxLinearVelocity | TESObjectREFR.obj | debug, call graph, high
 // pdb params: afVel
 // pdb locals: pb
@@ -15262,38 +15292,38 @@ void NullableHavokObjectAccess::bhkRigidBody_SethkMaxLinearVelocity(float afVel)
     void* actionFlag = GetHavokObject();
     if (actionFlag)
     {
-        static_cast<FUN_00577c70_stand_in*>(actionFlag)->hkpEntity_setMaxLinearVelocity(afVel);
+        static_cast<hkpRigidBody_stand_in*>(actionFlag)->hkpEntity_setMaxLinearVelocity(afVel);
     }
 }
-}  // namespace fnv_00577c40
+}  // namespace fnv_SethkMaxLinearVelocity
 
-namespace fnv_00577c70 {
+namespace fnv_setMaxLinearVelocity {
 class TgtOps
 {
   public:
     void* GetSourceFiles();
 };
 
-class Dummy_00577bd0 : public TESDataHandler
+class hkpRigidBody_Dummy : public TESDataHandler
 {
   public:
     void FindFloatTableIndex(float* value);
     void hkpEntity_setMaxLinearVelocity(float value);
 };
 
-// Forwards value to FUN_00ca9360 on the object at offset 0xac of the ragdoll list's source files.
+// Forwards value to FindFloatTableIndex on the object at offset 0xac of the ragdoll list's source files.
 // @fnv 0x00577c70
-// src: COMMUNITY 0x00577c70
+// src: XBOX_DEBUG_PDB 0x00577c70
 // pdb: hkpRigidBody::setMaxLinearVelocity | TESObjectREFR.obj | debug, object-file gap fill, medium
 // pdb params: maxVel
-void Dummy_00577bd0::hkpEntity_setMaxLinearVelocity(float value)
+void hkpRigidBody_Dummy::hkpEntity_setMaxLinearVelocity(float value)
 {
-    reinterpret_cast<Dummy_00577bd0*>(reinterpret_cast<char*>(reinterpret_cast<TgtOps*>(GetBGSRagdollList())->GetSourceFiles()) + 0xac)
+    reinterpret_cast<hkpRigidBody_Dummy*>(reinterpret_cast<char*>(reinterpret_cast<TgtOps*>(GetBGSRagdollList())->GetSourceFiles()) + 0xac)
         ->FindFloatTableIndex(&value);
 }
-}  // namespace fnv_00577c70
+}  // namespace fnv_setMaxLinearVelocity
 
-namespace fnv_00578870 {
+namespace fnv_GetMapNameForLocation {
 
 
 using ::TESObjectCELL;
@@ -15520,7 +15550,7 @@ struct TESObjectREFRVirtualBase
     virtual NiPoint3* vfn_1f4() = 0;
 };
 
-struct FUN_00578870_Class : public TESObjectREFRVirtualBase
+struct GetMapNameForLocation_Class : public TESObjectREFRVirtualBase
 {
     void TESObjectREFR_GetMapNameForLocation(::BSStringT<char>& aOutMapName);
 };
@@ -15529,11 +15559,11 @@ extern char $SG3295[];
 
 // Resolves the reference's cell or worldspace and writes its full name into aOutMapName, falling back to a default string.
 // @fnv 0x00578870
-// src: XBOX_PDB 0x00578870
+// src: XBOX_RETAIL_PDB 0x00578870
 // pdb: TESObjectREFR::GetMapNameForLocation | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aOutMapName
 // pdb locals: pint, pworld
-void FUN_00578870_Class::TESObjectREFR_GetMapNameForLocation(::BSStringT<char>& aOutMapName)
+void GetMapNameForLocation_Class::TESObjectREFR_GetMapNameForLocation(::BSStringT<char>& aOutMapName)
 {
     TESObjectCELL* pint;
 
@@ -15561,36 +15591,37 @@ void FUN_00578870_Class::TESObjectREFR_GetMapNameForLocation(::BSStringT<char>& 
         }
     }
 }
-}  // namespace fnv_00578870
+}  // namespace fnv_GetMapNameForLocation
 
-struct FUN_004ff070_Class
+struct BGSTalkingActivator_View
 {
     void BGSTalkingActivator_AddMobileObjectExtra();
 };
 
-struct FUN_00578950_Class
+struct AddTalkingActivatorMobileObjectREFR_Class
 {
     void* _FNV_GetObjectReference(void* object);
     void TESObjectREFR_AddTalkingActivatorMobileObjectREFR();
 };
 
 // @fnv 0x00578950
-// src: XBOX_PDB 0x00578950
+// src: XBOX_DEBUG_PDB 0x00578950
 // pdb: TESObjectREFR::AddTalkingActivatorMobileObjectREFR | TESObjectREFR.obj | debug, upstream name already matches, high
-void FUN_00578950_Class::TESObjectREFR_AddTalkingActivatorMobileObjectREFR()
+void AddTalkingActivatorMobileObjectREFR_Class::TESObjectREFR_AddTalkingActivatorMobileObjectREFR()
 {
-    static_cast<FUN_004ff070_Class*>(_FNV_GetObjectReference(this))->BGSTalkingActivator_AddMobileObjectExtra();
+    static_cast<BGSTalkingActivator_View*>(_FNV_GetObjectReference(this))->BGSTalkingActivator_AddMobileObjectExtra();
 }
 
 void _Deallocate(void*);
 
 
-// Calls FUN_0057a8d0 on this, frees this when flags has bit 0 set, and returns this.
+// Calls ExtraAnimNoteReceiver_View on this, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x0057a8a0
+// src: EXE 0x0057a8a0
 // pdb: ExtraAnimNoteReceiver::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-void* ExtraAnimNoteReceiver::FUN_0057a8a0(unsigned int flags)
+void* ExtraAnimNoteReceiver::ScalarDeletingDestructor_0057a8a0(unsigned int flags)
 {
-    this->FUN_0057a8d0();
+    this->ExtraAnimNoteReceiver_View();
 
     if (flags & 1)
     {
@@ -15600,13 +15631,13 @@ void* ExtraAnimNoteReceiver::FUN_0057a8a0(unsigned int flags)
     return this;
 }
 
-namespace fnv_0057b790 {
+namespace fnv_IsCellLoaded {
 
 using ::TES;
 
 extern int g_TES;
 
-struct FUN_0057b790_StandIn
+struct IsCellLoaded_Class
 {
     char padding[0x40];
     TESObjectCELL* cell;
@@ -15615,20 +15646,20 @@ struct FUN_0057b790_StandIn
 };
 
 // @fnv 0x0057b790
-// src: COMMUNITY 0x0057b790
+// src: XBOX_DEBUG_PDB 0x0057b790
 // pdb: TESObjectREFR::IsCellLoaded | TESObjectREFR.obj | debug, upstream name already matches, high
-bool FUN_0057b790_StandIn::TESObjectREFR_IsCellLoaded()
+bool IsCellLoaded_Class::TESObjectREFR_IsCellLoaded()
 {
     if (cell == 0)
         return false;
 
     return reinterpret_cast<TES*>(g_TES)->IsCellBuffered((TESObjectCELL*)cell, false);
 }
-}  // namespace fnv_0057b790
+}  // namespace fnv_IsCellLoaded
 
-// FUN_00413f90: thiscall member, one stack argument.
+// BGSPrimitive_GetColor: thiscall member, one stack argument.
 // Copies the 16-byte value struct stored at this+8 into *pOut and returns pOut.
-struct FUN_00413f90_vec
+struct BGSPrimitive_GetColor_vec
 {
     int m_uiX;
     int m_uiY;
@@ -15636,18 +15667,18 @@ struct FUN_00413f90_vec
     int m_w;
 };
 
-struct FUN_00413f90_cls
+struct BGSPrimitive_GetColor_Class_00413f90
 {
     int m_i00;
     int m_i04;
-    FUN_00413f90_vec m_v08;
-    FUN_00413f90_vec* BGSPrimitive_GetColor(FUN_00413f90_vec* pOut);
+    BGSPrimitive_GetColor_vec m_v08;
+    BGSPrimitive_GetColor_vec* BGSPrimitive_GetColor(BGSPrimitive_GetColor_vec* pOut);
 };
 
 // Copies the m_v08 vector into pOut and returns pOut.
 // @fnv 0x00413f90
 // src: COMMUNITY 0x00413f90
-FUN_00413f90_vec* FUN_00413f90_cls::BGSPrimitive_GetColor(FUN_00413f90_vec* pVecOut)
+BGSPrimitive_GetColor_vec* BGSPrimitive_GetColor_Class_00413f90::BGSPrimitive_GetColor(BGSPrimitive_GetColor_vec* pVecOut)
 {
     *pVecOut = m_v08;
     return pVecOut;
@@ -15794,11 +15825,11 @@ struct HealthHandler
     HealthEntry* BGSDestructibleObjectForm_GetStage(unsigned);
     bool BGSDestructibleObjectForm_UpdateCurrentDamageStage(HealthReference*, bool);
 };
-float __cdecl FUN_00476b20(float);
+float __cdecl GetConditionPercent_00476b20(float);
 void __cdecl BGSDestructibleObjectForm_UpdateDamageStageNodes(void*, unsigned);
 // Reads the reference's health value, maps it through the table to a value, and applies it to the target when nonzero or forced.
 // @fnv 0x00476f50
-// src: XBOX_PDB 0x00476f50
+// src: XBOX_RETAIL_PDB 0x00476f50
 // pdb: BGSDestructibleObjectForm::UpdateCurrentDamageStage | BGSDestructibleObjectForm.obj | retail, upstream name already matches, high
 // pdb params: apRef, abForceUpdate
 // pdb locals: imodelDamageStage, fcurrentHealth, ccurrentHealthPercentage, i, pstage
@@ -15815,7 +15846,7 @@ bool HealthHandler::BGSDestructibleObjectForm_UpdateCurrentDamageStage(HealthRef
     }
     else
     {
-        unsigned char c = (unsigned char)FUN_00476b20(a * 100.0 / table->scale);
+        unsigned char c = (unsigned char)GetConditionPercent_00476b20(a * 100.0 / table->scale);
         for (unsigned d = 0; d < table->count; ++d)
         {
             HealthEntry* e = BGSDestructibleObjectForm_GetStage(d);
@@ -15995,15 +16026,15 @@ struct RefX
     void SetLocationOnReference(const NiPoint3&);
     void TESObjectREFR_SetObjectReference(void*);
     void* GetAcousticSpace();
-    void FUN_00567ad0(void*);
+    void SetOwner_Class(void*);
 };
 extern RefX* g_thePlayer;
-extern void* DAT_011c3f40;
+extern void* g_pLootBagContainer;
 using ::TESObjectCELL;
 
 // Creates a new reference positioned at ref's or the player's position if in this cell, otherwise at a computed point, then adds it to the cell and returns it.
 // @fnv 0x00551180
-// src: COMMUNITY 0x00551180
+// src: XBOX_RETAIL_PDB 0x00551180
 // pdb: TESObjectCELL::CreateLootBagAtRef | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pos, pbagref, bset, ignore
@@ -16028,8 +16059,8 @@ RefX* TESObjectCELL::CreateLootBagAtRef(RefX* apRef)
     }
     RefX* newRef = new RefX;
     newRef->SetLocationOnReference(pos);
-    newRef->TESObjectREFR_SetObjectReference(DAT_011c3f40);
-    newRef->FUN_00567ad0(g_thePlayer->GetAcousticSpace());
+    newRef->TESObjectREFR_SetObjectReference(g_pLootBagContainer);
+    newRef->SetOwner_Class(g_thePlayer->GetAcousticSpace());
     TESObjectCELL_FillLootBag(newRef);
     AddReference(newRef, false);
     return newRef;
@@ -16200,22 +16231,22 @@ struct RefStub
     int unk40;
     ExtraList44 extraList;
 
-    void Func56b0b0();
-    void Func572a50(int a);
-    void Func57b520(int a);
+    void RestoreLeveledCreatureOriginalBase();
+    void KillLight(int a);
+    void RemoveFromAllWater(int a);
     ExtraListStub* GetExtraList();
     void TESObjectREFR_ClearData();
 };
 
 // @fnv 0x0055ad20
-// src: XBOX_PDB 0x0055ad20
+// src: XBOX_RETAIL_PDB 0x0055ad20
 // pdb: TESObjectREFR::ClearData | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pmodelswapextra, ppercell, bremoveDefaultOnly
 void RefStub::TESObjectREFR_ClearData()
 {
     if (!g_BGSSaveLoadGame || !g_BGSSaveLoadGame->IsLoading())
-        Func56b0b0();
-    Func572a50(0);
+        RestoreLeveledCreatureOriginalBase();
+    KillLight(0);
     CellStub* cell5 = extraList.GetContainingCell();
     bool kLoading = false;
     if (g_BGSSaveLoadGame->IsLoading())
@@ -16227,7 +16258,7 @@ void RefStub::TESObjectREFR_ClearData()
         if (extra)
             GetExtraList()->Remove(extra, false);
     }
-    Func57b520(0);
+    RemoveFromAllWater(0);
     if (kLoading)
         extraList.SetA(true);
     else
@@ -16252,7 +16283,7 @@ struct GroupForm
     unsigned int unk0C;
 };
 
-class FUN_00485b60
+class GetFormIDAsSaved_Class
 {
   public:
     bool TESForm_FormIDMatchesWithoutIndex(unsigned int);
@@ -16332,7 +16363,7 @@ class FUN_00485b60
 class Holder18
 {
   public:
-    virtual FUN_00485b60* Get();
+    virtual GetFormIDAsSaved_Class* Get();
 };
 
 class Owner55e
@@ -16345,13 +16376,13 @@ class Owner55e
     int unk10;
     int unk14;
     Holder18 sub18;
-    bool Check5653d0();
+    bool GetRefPersists();
     bool TESObjectREFR_BelongsInGroup(GroupForm* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
 };
 
 // Checks a group form against the holder list: for types 6/8/9 tests membership and flags, otherwise delegates to Handle when b1 is set.
 // @fnv 0x0055e4d0
-// src: XBOX_PDB 0x0055e4d0
+// src: XBOX_RETAIL_PDB 0x0055e4d0
 // pdb: TESObjectREFR::BelongsInGroup | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apGroupFORM, abAllowParentGroups, abCurrentOnly
 // pdb locals: bretval, pparentcell, brightcell
@@ -16360,7 +16391,7 @@ bool Owner55e::TESObjectREFR_BelongsInGroup(GroupForm* apGroupFORM, bool abAllow
     bool result = false;
     if (apGroupFORM && apGroupFORM->type == kGroupFormType)
     {
-        FUN_00485b60* list = sub18.Get();
+        GetFormIDAsSaved_Class* list = sub18.Get();
         switch (apGroupFORM->unk0C)
         {
         case 6:
@@ -16380,7 +16411,7 @@ bool Owner55e::TESObjectREFR_BelongsInGroup(GroupForm* apGroupFORM, bool abAllow
                 {
                     result = true;
                 }
-                else if (Check5653d0())
+                else if (GetRefPersists())
                 {
                     if (apGroupFORM->unk0C == 8)
                         result = true;
@@ -16401,7 +16432,7 @@ bool Owner55e::TESObjectREFR_BelongsInGroup(GroupForm* apGroupFORM, bool abAllow
     return result;
 }
 
-struct FUN_0055f5b0_Class
+struct TESSaveLoadGame_GetRevertBefore_Class
 {
     int unk00;
     int unk04;
@@ -16429,7 +16460,7 @@ struct FUN_0055f5b0_Class
 // Returns true when unk48 is zero, otherwise false.
 // @fnv 0x0055f5b0
 // src: XBOX_PDB 0x0055f5b0
-bool __thiscall FUN_0055f5b0_Class::TESSaveLoadGame_GetRevertBefore()
+bool __thiscall TESSaveLoadGame_GetRevertBefore_Class::TESSaveLoadGame_GetRevertBefore()
 {
     return this->unk48 == 0 || this->unk48 == 0;
 }
@@ -16452,7 +16483,7 @@ struct Loc5604
     int unk18;
 };
 
-struct FUN_005604b0_cls
+struct SaveHavokData_Class
 {
     void* TESObjectREFR_Get3D();
     void TESForm_SaveGameDataOLD(const void* a, int b);
@@ -16463,11 +16494,11 @@ int bhkWorld_DoObjectRec(void* apObject, Loc5604* arData, void (*apFunc)());
 void TESObjectREFR_SaveHavokDataForCollisionObjectOld();
 
 // @fnv 0x005604b0
-// src: XBOX_RETAIL_PDB 0x005604b0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x005604b0
 // pdb: TESObjectREFR::SaveHavokData | TESObjectREFR.obj | retail, object-file run extension, high
 // pdb params: apHavokSaveData
 // pdb locals: recData, pobj3D, sboneCount
-void FUN_005604b0_cls::TESObjectREFR_SaveHavokData(const Rec5604* apHavokSaveData)
+void SaveHavokData_Class::TESObjectREFR_SaveHavokData(const Rec5604* apHavokSaveData)
 {
     void* obj = TESObjectREFR_Get3D();
     if (obj != 0)
@@ -16489,7 +16520,7 @@ struct Inner560
     void* Method();
 };
 
-struct FUN_00560e10_cls
+struct GetAngularVelocity_Class
 {
     Inner560* Lookup();
     void* bhkRigidBody_GetAngularVelocity();
@@ -16497,35 +16528,35 @@ struct FUN_00560e10_cls
 
 void* hkVector4_getZero();
 
-// Looks up an Inner560 via Lookup and returns its Method result, or falls back to FUN_00458b20 when the lookup is null.
+// Looks up an Inner560 via Lookup and returns its Method result, or falls back to hkVector4_getZero when the lookup is null.
 // @fnv 0x00560e10
-// src: COMMUNITY 0x00560e10
+// src: XBOX_DEBUG_PDB 0x00560e10
 // pdb: bhkRigidBody::GetAngularVelocity | TESObjectREFR.obj | debug, call graph, medium
 // pdb locals: pb
-void* FUN_00560e10_cls::bhkRigidBody_GetAngularVelocity()
+void* GetAngularVelocity_Class::bhkRigidBody_GetAngularVelocity()
 {
     Inner560* p = Lookup();
     void* r = (p != 0) ? p->Method() : hkVector4_getZero();
     return r;
 }
 
-// FUN_00560e50 : thiscall member; chains a thiscall helper twice.
-class FUN_00560e50_cls
+// getAngularVelocity : thiscall member; chains a thiscall helper twice.
+class getAngularVelocity_Class
 {
   public:
-    FUN_00560e50_cls* Helper();
+    getAngularVelocity_Class* Helper();
     void hkpRigidBody_getAngularVelocity();
 };
 
 // @fnv 0x00560e50
-// src: XBOX_PDB 0x00560e50
+// src: XBOX_DEBUG_PDB 0x00560e50
 // pdb: hkpRigidBody::getAngularVelocity | TESObjectREFR.obj | debug, upstream name already matches, high
-void FUN_00560e50_cls::hkpRigidBody_getAngularVelocity()
+void getAngularVelocity_Class::hkpRigidBody_getAngularVelocity()
 {
     this->Helper()->Helper();
 }
 
-namespace fnv_00561b40 {
+namespace fnv_LoadHavokDataForCollisionObjectPreVersion81 {
 struct RttiX;
 struct FixStr
 {
@@ -16544,7 +16575,7 @@ struct QuatX
 {
     float w, x, y, z;
     QuatX();
-    void FUN_00a6df40(const Mat33& rot);
+    void FromRotation(const Mat33& rot);
 };
 struct WorldObjX;
 struct CtrlX
@@ -16747,19 +16778,19 @@ struct InfoX
 };
 struct SaveLoadX
 {
-    unsigned char FUN_008df040();
+    unsigned char Version();
     void TESSaveLoadGame_LoadGameDataOLD(void* apData, unsigned int aiSize);
 };
 extern SaveLoadX* g_TESSaveLoadGame;
-extern RttiX DAT_011f9140;
-extern RttiX DAT_012681c0;
+extern RttiX BSFadeNode_ms_RTTI;
+extern RttiX g_kPSRTTI_RigidBody_012681c0;
 extern NiPoint3 NiPoint3_ZERO;
 int BSstrcmp(const char* a, const char* b);
 bool NiObject_IsKindOf(const RttiX* rtti, AvObj* obj);
 CtrlX* NiObject_DynamicCast(const RttiX* rtti, WorldObjX* obj);
 
 // @fnv 0x00561b40
-// src: COMMUNITY 0x00561b40
+// src: XBOX_DEBUG_PDB 0x00561b40
 // pdb: TESObjectREFR::LoadHavokDataForCollisionObjectPreVersion81 | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apCollision, arData
 // pdb locals: pworldObject, pref, prigidBody, angularVelocity, bloadPosition, rotation, position, linearVelocity, quat
@@ -16775,13 +16806,13 @@ void TESObjectREFR_LoadHavokDataForCollisionObjectPreVersion81(RefX* apCollision
     holder = arData->unk10;
     if (holder->IsB100())
     {
-        if (NiObject_IsKindOf(&DAT_011f9140, apCollision->Get3D()))
+        if (NiObject_IsKindOf(&BSFadeNode_ms_RTTI, apCollision->Get3D()))
             return;
         apCollision->SetFlagsB0(1, 0, 0);
     }
     if (world)
     {
-        kCtrl = NiObject_DynamicCast(&DAT_012681c0, world);
+        kCtrl = NiObject_DynamicCast(&g_kPSRTTI_RigidBody_012681c0, world);
         if (kCtrl)
         {
             NiPoint3 pos4;
@@ -16789,7 +16820,7 @@ void TESObjectREFR_LoadHavokDataForCollisionObjectPreVersion81(RefX* apCollision
             NiPoint3 angVel6;
             QuatX rot2;
             bool load3 = (arData->unk14 & 2) ? false : true;
-            if (g_TESSaveLoadGame->FUN_008df040() < 0x2b)
+            if (g_TESSaveLoadGame->Version() < 0x2b)
                 load3 = apCollision != arData->unk0c;
             if (load3)
             {
@@ -16803,7 +16834,7 @@ void TESObjectREFR_LoadHavokDataForCollisionObjectPreVersion81(RefX* apCollision
                 arData->unk14 &= ~2;
                 kCtrl->bhkRigidBody_SetNiPosition(holder->Get1F4());
                 QuatX kQuat;
-                kQuat.FUN_00a6df40(holder->TESObjectREFR_GetOrientation());
+                kQuat.FromRotation(holder->TESObjectREFR_GetOrientation());
                 kCtrl->bhkRigidBody_SetNiRotation(&kQuat);
             }
             if (arData->unk14 & 1)
@@ -16822,16 +16853,16 @@ void TESObjectREFR_LoadHavokDataForCollisionObjectPreVersion81(RefX* apCollision
         }
     }
 }
-}  // namespace fnv_00561b40
+}  // namespace fnv_LoadHavokDataForCollisionObjectPreVersion81
 
 struct WorldPoint
 {
     float x, y, z;
-    void FUN_006815c0();
+    void GetItem_Class_006815c0();
 };
 struct ReferenceObject
 {
-    bool FUN_00425fd0();
+    bool GetSeenData();
 };
 struct SecondaryObject
 {
@@ -16839,10 +16870,10 @@ struct SecondaryObject
 };
 struct SearchTable
 {
-    bool FUN_004511e0(ReferenceObject*, int);
+    bool IsCellLoaded(ReferenceObject*, int);
 };
-extern SearchTable* DAT_011dea10;
-void __cdecl FUN_00846190(void*, ReferenceObject**, SecondaryObject**);
+extern SearchTable* g_TES_011dea10;
+void __cdecl GetLocationCellOrWorld(void*, ReferenceObject**, SecondaryObject**);
 void __cdecl TESObjectREFR_MoveRefToNewSpace(void*, ReferenceObject*, SecondaryObject*);
 
 struct WorldReference
@@ -16926,7 +16957,7 @@ struct WorldReference
     virtual void v76();
     virtual void v77();
     virtual bool v78(WorldPoint*, WorldPoint*, void**, int);
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool GetRefPersists_005653d0();
     void TESObjectREFR_SetLocationOnReference(WorldPoint*);
     void TESObjectREFR_SetAngleOnReference(WorldPoint);
     void TESObjectREFR_Update3DPosition();
@@ -16934,7 +16965,7 @@ struct WorldReference
 };
 
 // @fnv 0x00561ef0
-// src: XBOX_PDB 0x00561ef0
+// src: XBOX_RETAIL_PDB 0x00561ef0
 // pdb: TESObjectREFR::MoveToEditorLocation | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apLocationForm
 // pdb locals: peditorLocationForm, editorLoc, editorAngle, pcell, pworld
@@ -16942,21 +16973,21 @@ bool WorldReference::TESObjectREFR_MoveToEditorLocation(int apLocationForm)
 {
     WorldPoint start;
     WorldPoint end;
-    start.FUN_006815c0();
-    end.FUN_006815c0();
+    start.GetItem_Class_006815c0();
+    end.GetItem_Class_006815c0();
     void* result = 0;
     if (v78(&start, &end, &result, apLocationForm))
     {
         ReferenceObject* object = 0;
         SecondaryObject* secondary = 0;
-        FUN_00846190(result, &object, &secondary);
+        GetLocationCellOrWorld(result, &object, &secondary);
         if (secondary)
             object = secondary->GetCellFromWorldCoord(&start);
-        if (TESObjectREFR_GetRefPersists_005653d0() || (object && DAT_011dea10->FUN_004511e0(object, 0)))
+        if (GetRefPersists_005653d0() || (object && g_TES_011dea10->IsCellLoaded(object, 0)))
         {
             TESObjectREFR_SetLocationOnReference(&start);
             TESObjectREFR_SetAngleOnReference(end);
-            if (object && object->FUN_00425fd0())
+            if (object && object->GetSeenData())
                 TESObjectREFR_MoveRefToNewSpace(this, object, 0);
             else
                 TESObjectREFR_MoveRefToNewSpace(this, 0, secondary);
@@ -16990,7 +17021,7 @@ void* __cdecl bhkNiCollisionObject_GetbhkNiCollisionObject(void* p);
 void __cdecl bhkWorld_DoObjectRec(void* apObject, CallbackDesc* arData, void (*apFunc)());
 void TESObjectREFR_GatherHavokSaveDataForCollisionObject();
 
-struct FUN_00562d20_cls
+struct GatherHavokSaveData_Class
 {
     int unk00;
     void* TESObjectREFR_Get3D();
@@ -16999,11 +17030,11 @@ struct FUN_00562d20_cls
 };
 
 // @fnv 0x00562d20
-// src: COMMUNITY 0x00562d20
+// src: XBOX_RETAIL_PDB 0x00562d20
 // pdb: TESObjectREFR::GatherHavokSaveData | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apHavokSaveData
 // pdb locals: recData, pobj3D
-void FUN_00562d20_cls::TESObjectREFR_GatherHavokSaveData(SettingsHolder* apHavokSaveData)
+void GatherHavokSaveData_Class::TESObjectREFR_GatherHavokSaveData(SettingsHolder* apHavokSaveData)
 {
     void* pObj2 = TESObjectREFR_Get3D();
     if (pObj2 != 0)
@@ -17035,7 +17066,7 @@ void FUN_00562d20_cls::TESObjectREFR_GatherHavokSaveData(SettingsHolder* apHavok
 }
 
 class NiCollisionObject;
-namespace fnv_00562ed0 {
+namespace fnv_LoadHavokData_00562ed0 {
 struct NiPt3X
 {
     float x;
@@ -17080,7 +17111,7 @@ void __cdecl SaveGameWarning(const char*, ...);
 struct BooleanIntegerAccessor
 {
     void LoadData(bool* apOut, int aiUnk);
-    int FUN_00864a60();
+    int LoadVariableSizedValue();
 };
 
 struct BoneCountData
@@ -17299,7 +17330,7 @@ struct RefX
 
 // Loads Havok bone data for the reference's 3D, warns if the bone count differs from the saved count, otherwise applies collision and updates the 3D.
 // @fnv 0x00562ed0
-// src: XBOX_PDB 0x00562ed0
+// src: XBOX_RETAIL_PDB 0x00562ed0
 // pdb: TESObjectREFR::LoadHavokData | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aiSaveSize
 // pdb locals: recData, chavokDataFlags, pobj3D, currentHavokSaveData, havokSaveData, scurrentBoneCount, pactor, sboneCount, UpdateData, panim
@@ -17311,7 +17342,7 @@ void RefX::TESObjectREFR_LoadHavokData(BooleanIntegerAccessor* apLoadGameBuffer)
     {
         bool bLoaded3 = false;
         apLoadGameBuffer->LoadData(&bLoaded3, 1);
-        int iOriginal5 = apLoadGameBuffer->FUN_00864a60();
+        int iOriginal5 = apLoadGameBuffer->LoadVariableSizedValue();
         BoneCountData kDataX;
         kDataX.pSaveData = apLoadGameBuffer;
         TESObjectREFR_GatherHavokSaveData(&kDataX);
@@ -17357,9 +17388,9 @@ void RefX::TESObjectREFR_LoadHavokData(BooleanIntegerAccessor* apLoadGameBuffer)
                      GetRefID());
     }
 }
-}  // namespace fnv_00562ed0
+}  // namespace fnv_LoadHavokData_00562ed0
 
-struct FNVActivationNode_00564b70
+struct TESObjectREFR_FNVActivationNode
 {
     virtual void Unknown000() = 0;
     virtual void Unknown004() = 0;
@@ -17405,43 +17436,43 @@ struct FNVActivationNode_00564b70
     virtual void Unknown0a4() = 0;
     virtual bool HasState() = 0;
 };
-struct FUN_00564b70_Class : TESObjectREFR
+struct GetDangerous_Class : TESObjectREFR
 {
-    FNVActivationNode_00564b70* BGSSaveFormBuffer_GetForm();
+    TESObjectREFR_FNVActivationNode* BGSSaveFormBuffer_GetForm();
     bool TESObjectREFR_IsDangerous();
 };
-// Returns true if FUN_007af430() returns a non-null node whose HasState() is true.
+// Returns true if BGSSaveFormBuffer_GetForm() returns a non-null node whose HasState() is true.
 // @fnv 0x00564b70
-// src: COMMUNITY 0x00564b70
+// src: XBOX_RETAIL_PDB 0x00564b70
 // pdb: TESObjectREFR::GetDangerous | TESObjectREFR.obj | retail, vtable slot, high
-bool FUN_00564b70_Class::TESObjectREFR_IsDangerous()
+bool GetDangerous_Class::TESObjectREFR_IsDangerous()
 {
     return BGSSaveFormBuffer_GetForm() != 0 && BGSSaveFormBuffer_GetForm()->HasState();
 }
 
-struct FUN_00564c60_cls
+struct SetDroppedRef_Class
 {
     void TESObjectREFR_SetDroppedRef(unsigned char abVal);
-    void FUN_00403550(int flags);
+    void SetFlags(int flags);
 };
 
-void* __fastcall BGSSaveFormBuffer_GetForm(FUN_00564c60_cls* self);
-int __fastcall FUN_00401170(void* p);
-int __fastcall FUN_0044ddc0(FUN_00564c60_cls* self);
+void* __fastcall BGSSaveFormBuffer_GetForm(SetDroppedRef_Class* self);
+int __fastcall GetFormType_00401170(void* p);
+int __fastcall GetFlags_0044ddc0_2(SetDroppedRef_Class* self);
 
-// If the object's value is not 0x1c, sets or clears bit 0x100 in the flags returned by FUN_0044ddc0 and applies them via FUN_00403550.
+// If the object's value is not 0x1c, sets or clears bit 0x100 in the flags returned by GetFlags_0044ddc0_2 and applies them via SetFlags.
 // @fnv 0x00564c60
-// src: XBOX_PDB 0x00564c60
+// src: XBOX_DEBUG_PDB 0x00564c60
 // pdb: TESObjectREFR::SetDroppedRef | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: abVal
 // pdb locals: iflags
-void FUN_00564c60_cls::TESObjectREFR_SetDroppedRef(unsigned char abVal)
+void SetDroppedRef_Class::TESObjectREFR_SetDroppedRef(unsigned char abVal)
 {
     if (BGSSaveFormBuffer_GetForm(this) != 0)
     {
-        if (FUN_00401170(BGSSaveFormBuffer_GetForm(this)) != 0x1c)
+        if (GetFormType_00401170(BGSSaveFormBuffer_GetForm(this)) != 0x1c)
         {
-            int v = FUN_0044ddc0(this);
+            int v = GetFlags_0044ddc0_2(this);
             if (abVal != 0)
             {
                 v = v | 0x100;
@@ -17450,7 +17481,7 @@ void FUN_00564c60_cls::TESObjectREFR_SetDroppedRef(unsigned char abVal)
             {
                 v = v & 0xfffffeff;
             }
-            this->FUN_00403550(v);
+            this->SetFlags(v);
         }
     }
 }
@@ -17459,13 +17490,13 @@ struct FlagExtra
 {
     int unk00, unk04, unk08, unk0c, unk10;
     FlagExtra();
-    unsigned GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    void FUN_0041fd00(unsigned);
+    unsigned GetFormID_0084e3a0_2();
+    void QFrozenCamera(unsigned);
 };
 struct FlagList
 {
     FlagExtra* BaseExtraList_AddExtra(FlagExtra*);
-    void BaseExtraList_RemoveExtra_00410140(int);
+    void BaseExtraList_RemoveExtra(int);
 };
 struct RefFlags
 {
@@ -17488,32 +17519,32 @@ struct RefFlags
     virtual void v40();
     virtual void v44();
     virtual void Changed(unsigned);
-    FlagExtra* FUN_00527080(int);
+    FlagExtra* GetExtraData(int);
     FlagList* BSFile_GetDevice();
     void TESObjectREFR_SetIsInvisibleLODMultType(unsigned char);
 };
 // @fnv 0x005650d0
-// src: XBOX_RETAIL_PDB 0x005650d0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x005650d0
 // pdb: TESObjectREFR::SetIsInvisibleLODMultType | TESObjectREFR.obj | retail, call graph, high
 // pdb params: abIsInvisibleLODMultType
 // pdb locals: pOEIExtra, iflags
 void RefFlags::TESObjectREFR_SetIsInvisibleLODMultType(unsigned char abIsInvisibleLODMultType)
 {
-    FlagExtra* extra = FUN_00527080(0x92);
+    FlagExtra* extra = GetExtraData(0x92);
     if (abIsInvisibleLODMultType == 1 && !extra)
     {
         extra = BSFile_GetDevice()->BaseExtraList_AddExtra(new FlagExtra);
     }
     if (extra)
     {
-        int flags = extra->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        int flags = extra->GetFormID_0084e3a0_2();
         if (abIsInvisibleLODMultType)
             flags |= 8;
         else
             flags &= ~8;
-        extra->FUN_0041fd00(flags);
+        extra->QFrozenCamera(flags);
         if (!flags)
-            BSFile_GetDevice()->BaseExtraList_RemoveExtra_00410140(0x92);
+            BSFile_GetDevice()->BaseExtraList_RemoveExtra(0x92);
         Changed(0x80000000);
     }
 }
@@ -17543,59 +17574,59 @@ struct VSlotObj
 
 struct CalleeHost
 {
-    void* CallA_005d43c0(int arg);
-    void CallA_004198a0();
-    void* CallA_00568e50();
-    void* CallA_00559450();
+    void* GetDevice(int arg);
+    void SetRank();
+    void* GetTeleport();
+    void* ImageSpaceManager_RenderEffect();
 };
 
-struct FUN_00567bd0_cls : public VSlotObj
+struct SetRank_Class_00567bd0 : public VSlotObj
 {
     void TESObjectREFR_SetRank(unsigned int aiRank);
 };
 
 // @fnv 0x00567bd0
-// src: XBOX_PDB 0x00567bd0
+// src: XBOX_RETAIL_PDB 0x00567bd0
 // pdb: TESObjectREFR::SetRank | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aiRank
 // pdb locals: ptel
-void FUN_00567bd0_cls::TESObjectREFR_SetRank(unsigned int aiRank)
+void SetRank_Class_00567bd0::TESObjectREFR_SetRank(unsigned int aiRank)
 {
-    ((CalleeHost*)((CalleeHost*)this)->CallA_005d43c0(aiRank))->CallA_004198a0();
+    ((CalleeHost*)((CalleeHost*)this)->GetDevice(aiRank))->SetRank();
     this->v48(0x40);
-    void* obj = ((CalleeHost*)this)->CallA_00568e50();
+    void* obj = ((CalleeHost*)this)->GetTeleport();
     if (obj != 0)
     {
-        if (((CalleeHost*)obj)->CallA_00559450())
+        if (((CalleeHost*)obj)->ImageSpaceManager_RenderEffect())
         {
-            ((CalleeHost*)((CalleeHost*)((CalleeHost*)obj)->CallA_00559450())->CallA_005d43c0(-1))->CallA_004198a0();
-            ((VSlotObj*)((CalleeHost*)obj)->CallA_00559450())->v48(0x40);
+            ((CalleeHost*)((CalleeHost*)((CalleeHost*)obj)->ImageSpaceManager_RenderEffect())->GetDevice(-1))->SetRank();
+            ((VSlotObj*)((CalleeHost*)obj)->ImageSpaceManager_RenderEffect())->v48(0x40);
         }
     }
 }
 
-struct FUN_00568480_kind
+struct TESObjectREFR_kind
 {
     int Kind();
 };
 
-struct FUN_00568480_cls
+struct FreeUpAllMarkers_Class
 {
-    FUN_00568480_kind* BGSSaveFormBuffer_GetForm();
+    TESObjectREFR_kind* BGSSaveFormBuffer_GetForm();
     void TESObjectREFR_SetMarkerUsed(unsigned int index, int flag);
     void TESObjectREFR_SetMarkerReserved(unsigned int index, int flag);
     void TESObjectREFR_FreeUpAllMarkers();
 };
 
-// If FUN_007af430() returns an object of Kind 0x27, clears both flags for indices 0 through 0x1d via FUN_00568020 and FUN_00568150.
+// If BGSSaveFormBuffer_GetForm() returns an object of Kind 0x27, clears both flags for indices 0 through 0x1d via SetMarkerUsed and SetMarkerReserved.
 // @fnv 0x00568480
-// src: COMMUNITY 0x00568480
+// src: XBOX_RETAIL_PDB 0x00568480
 // pdb: TESObjectREFR::FreeUpAllMarkers | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pfurn, i
-void FUN_00568480_cls::TESObjectREFR_FreeUpAllMarkers()
+void FreeUpAllMarkers_Class::TESObjectREFR_FreeUpAllMarkers()
 {
     unsigned int i;
-    FUN_00568480_kind* pKindObj;
+    TESObjectREFR_kind* pKindObj;
 
     if (BGSSaveFormBuffer_GetForm() != 0)
     {
@@ -17624,6 +17655,7 @@ extern void FNV2062_ReferenceIsValid();
 
 // Returns the reference's extra data, creating and storing it via CreateData569 when absent; returns null if the reference is invalid or deleted.
 // @fnv 0x00569920
+// src: XBOX_DEBUG_PDB 0x00569920
 // pdb: TESObjectREFR::GetMultiBound | TESObjectREFR.obj | debug, call graph, high
 // pdb locals: pmb
 // The shared class lacks this method; keep its implementation as a helper with the reference in ECX.
@@ -17634,11 +17666,11 @@ Data569* __fastcall EnsureReferenceData(TESObjectREFR* pThis)
     if (((const TESForm*)pThis)->IsDeleted())
         return 0;
 
-    Data569* pkData = ((Data569* (__thiscall *)(::ExtraDataList*))FNV2062_ExtraDataList_FUN_00422020)(pThis->GetExtraData());
+    Data569* pkData = ((Data569* (__thiscall *)(::ExtraDataList*))GetMultiBound_00422020)(pThis->GetExtraData());
     if (!pkData)
     {
         pkData = CreateData569(pThis);
-        ((void (__thiscall *)(::ExtraDataList*, Data569*))FNV2062_ExtraDataList_FUN_00422050)(pThis->GetExtraData(), pkData);
+        ((void (__thiscall *)(::ExtraDataList*, Data569*))SetMultiBound_00422050)(pThis->GetExtraData(), pkData);
     }
     return pkData;
 }
@@ -17679,7 +17711,7 @@ class Ref5699
 };
 
 // @fnv 0x005699b0
-// src: COMMUNITY 0x005699b0
+// src: XBOX_RETAIL_PDB 0x005699b0
 // pdb: TESObjectREFR::GetMultiBoundRoom | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pmbr, pdata, preflist, pref
 Ref5699* Ref5699::TESObjectREFR_GetMultiBoundRoom()
@@ -17713,54 +17745,54 @@ Ref5699* Ref5699::TESObjectREFR_GetMultiBoundRoom()
 
 void __fastcall ExtraDataList_SetRandomTeleportMarker(void* apMarker);
 
-struct FUN_00569b40_ref
+struct SetRandomTeleportMarker_ref
 {
     unsigned char Test();
 };
 
-struct FUN_00569b40_cls
+struct SetRandomTeleportMarker_Class
 {
     void* Find(TESObjectREFR* p);
     void TESObjectREFR_SetRandomTeleportMarker(TESObjectREFR* apMarker);
 };
 
-// If p is null or p's Test() returns non-zero, calls FUN_0041e250 with the result of Find(p).
+// If p is null or p's Test() returns non-zero, calls SetRandomTeleportMarker with the result of Find(p).
 // @fnv 0x00569b40
-// src: COMMUNITY 0x00569b40
+// src: XBOX_RETAIL_PDB 0x00569b40
 // pdb: TESObjectREFR::SetRandomTeleportMarker | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apMarker
-void FUN_00569b40_cls::TESObjectREFR_SetRandomTeleportMarker(TESObjectREFR* apMarker)
+void SetRandomTeleportMarker_Class::TESObjectREFR_SetRandomTeleportMarker(TESObjectREFR* apMarker)
 {
-    if (apMarker == 0 || reinterpret_cast<FUN_00569b40_ref*>(apMarker)->Test() != 0)
+    if (apMarker == 0 || reinterpret_cast<SetRandomTeleportMarker_ref*>(apMarker)->Test() != 0)
     {
         ExtraDataList_SetRandomTeleportMarker(Find(apMarker));
     }
 }
 
-struct FUN_00569ba0_Ref
+struct SetLinkedRef_Ref
 {
-    bool __thiscall TESObjectREFR_GetRefPersists_005653d0();
+    bool __thiscall GetRefPersists_005653d0();
 };
 
-struct FUN_00569ba0_Extra
+struct ExtraDataList_Extra
 {
     void __thiscall ExtraDataList_SetLinkedRef();
 };
 
-struct FUN_00569ba0_Class
+struct SetLinkedRef_Class
 {
-    FUN_00569ba0_Extra* __thiscall BSFile_GetDevice(FUN_00569ba0_Ref* a1);
-    void __thiscall TESObjectREFR_SetLinkedRef(FUN_00569ba0_Ref* apRef);
+    ExtraDataList_Extra* __thiscall BSFile_GetDevice(SetLinkedRef_Ref* a1);
+    void __thiscall TESObjectREFR_SetLinkedRef(SetLinkedRef_Ref* apRef);
 };
 
-// If a1 is null or its check returns true, gets the associated object via FUN_005d43c0 and calls FUN_0041e440 on it.
+// If a1 is null or its check returns true, gets the associated object via GetDevice and calls SetLinkedRef on it.
 // @fnv 0x00569ba0
-// src: COMMUNITY 0x00569ba0
+// src: XBOX_RETAIL_PDB 0x00569ba0
 // pdb: TESObjectREFR::SetLinkedRef | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apRef
-void FUN_00569ba0_Class::TESObjectREFR_SetLinkedRef(FUN_00569ba0_Ref* apRef)
+void SetLinkedRef_Class::TESObjectREFR_SetLinkedRef(SetLinkedRef_Ref* apRef)
 {
-    if (!apRef || apRef->TESObjectREFR_GetRefPersists_005653d0())
+    if (!apRef || apRef->GetRefPersists_005653d0())
     {
         this->BSFile_GetDevice(apRef)->ExtraDataList_SetLinkedRef();
     }
@@ -17771,37 +17803,37 @@ struct TemporaryContext
     unsigned int unk00, unk04, unk08, unk0C;
     TemporaryContext(unsigned int);
     ~TemporaryContext();
-    void FUN_00438af0();
+    void RemoveAll_00438af0();
 };
-struct FUN_00569cb0_Class;
+struct RedrawRefLinks_Class;
 struct NetworkStream
 {
-    bool NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_GetAt(FUN_00569cb0_Class* obj, unsigned char* flag);
-    void BSMapBase_TESObjectREFR_bool_SetAt(FUN_00569cb0_Class* obj, unsigned char val);
+    bool NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_GetAt(RedrawRefLinks_Class* obj, unsigned char* flag);
+    void BSMapBase_TESObjectREFR_bool_SetAt(RedrawRefLinks_Class* obj, unsigned char val);
 };
 struct NodeEntry
 {
-    bool FUN_008256d0();
-    FUN_00569cb0_Class** FUN_006815c0();
-    NodeEntry* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    RedrawRefLinks_Class** GetItem_Class_006815c0();
+    NodeEntry* BSstrcat_00726070();
 };
 struct NodeCollection
 {
     NodeEntry* ExtraDataList_GetLinkedRefChildren();
 };
-struct FUN_00569cb0_Class
+struct RedrawRefLinks_Class
 {
-    FUN_00569cb0_Class* TESObjectREFR_GetLinkedRef();
+    RedrawRefLinks_Class* TESObjectREFR_GetLinkedRef();
     void TESObjectREFR_DrawRefLink(unsigned char abDraw);
     NodeCollection* BSFile_GetDevice();
     void TESObjectREFR_RedrawRefLinks(unsigned char abDraw, NetworkStream* pDrawnMap);
 };
 // @fnv 0x00569cb0
-// src: XBOX_PDB 0x00569cb0
+// src: XBOX_RETAIL_PDB 0x00569cb0
 // pdb: TESObjectREFR::RedrawRefLinks | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abDraw, pDrawnMap
 // pdb locals: plist, DrawnMap, bDrawn
-void FUN_00569cb0_Class::TESObjectREFR_RedrawRefLinks(unsigned char abDraw, NetworkStream* pDrawnMap)
+void RedrawRefLinks_Class::TESObjectREFR_RedrawRefLinks(unsigned char abDraw, NetworkStream* pDrawnMap)
 {
     TemporaryContext context(0x25);
     unsigned char value;
@@ -17816,36 +17848,36 @@ void FUN_00569cb0_Class::TESObjectREFR_RedrawRefLinks(unsigned char abDraw, Netw
         TESObjectREFR_GetLinkedRef()->TESObjectREFR_RedrawRefLinks(abDraw, pDrawnMap);
     }
     NodeEntry* node = BSFile_GetDevice()->ExtraDataList_GetLinkedRefChildren();
-    while (node != 0 && !node->FUN_008256d0())
+    while (node != 0 && !node->IsEmpty_Class_008256d0())
     {
-        (*node->FUN_006815c0())->TESObjectREFR_DrawRefLink(abDraw);
-        (*node->FUN_006815c0())->TESObjectREFR_RedrawRefLinks(abDraw, pDrawnMap);
-        node = node->FUN_00726070();
+        (*node->GetItem_Class_006815c0())->TESObjectREFR_DrawRefLink(abDraw);
+        (*node->GetItem_Class_006815c0())->TESObjectREFR_RedrawRefLinks(abDraw, pDrawnMap);
+        node = node->BSstrcat_00726070();
     }
-    context.FUN_00438af0();
+    context.RemoveAll_00438af0();
 }
 
-struct FUN_005653d0_class
+struct GetRefPersists_Class
 {
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool GetRefPersists_005653d0();
 };
-struct FUN_00421430_class
+struct SetMerchantContainer_Class
 {
     void ExtraDataList_SetMerchantContainer();
 };
-struct FUN_0056a9b0_shell : TESObjectREFR
+struct SetMerchantContainer_Class_0056a9b0 : TESObjectREFR
 {
-    FUN_00421430_class* BSFile_GetDevice(FUN_005653d0_class*);
-    void TESObjectREFR_SetMerchantContainer(FUN_005653d0_class*);
+    SetMerchantContainer_Class* BSFile_GetDevice(GetRefPersists_Class*);
+    void TESObjectREFR_SetMerchantContainer(GetRefPersists_Class*);
 };
-// If target is null or its check returns true, gets the object from FUN_005d43c0 and calls FUN_00421430 on it.
+// If target is null or its check returns true, gets the object from GetDevice and calls SetMerchantContainer on it.
 // @fnv 0x0056a9b0
-// src: COMMUNITY 0x0056a9b0
+// src: XBOX_RETAIL_PDB 0x0056a9b0
 // pdb: TESObjectREFR::SetMerchantContainer | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apRef
-void FUN_0056a9b0_shell::TESObjectREFR_SetMerchantContainer(FUN_005653d0_class* apRef)
+void SetMerchantContainer_Class_0056a9b0::TESObjectREFR_SetMerchantContainer(GetRefPersists_Class* apRef)
 {
-    if (!apRef || apRef->TESObjectREFR_GetRefPersists_005653d0())
+    if (!apRef || apRef->GetRefPersists_005653d0())
     {
         BSFile_GetDevice(apRef)->ExtraDataList_SetMerchantContainer();
     }
@@ -17953,19 +17985,19 @@ class B56ACB0Ref
     virtual void VFunc15C();
     virtual bool IsDeleted();
 
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool GetRefPersists_005653d0();
     B56ACB0ExtraList* GetExtraData();
 };
 
 extern B56ACB0Ref* g_pkB56ACB0Player;
 
 // @fnv 0x0056acb0
-// src: XBOX_PDB 0x0056acb0
+// src: XBOX_RETAIL_PDB 0x0056acb0
 // pdb: TESObjectREFR::SetDroppedItemData | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apDropper, apDroppedItem
 void __cdecl TESObjectREFR_SetDroppedItemData(B56ACB0Ref* apDropper, B56ACB0Ref* apDroppedItem)
 {
-    if (apDroppedItem && apDropper && apDropper != g_pkB56ACB0Player && !apDroppedItem->TESObjectREFR_GetRefPersists_005653d0() && !apDroppedItem->IsDeleted())
+    if (apDroppedItem && apDropper && apDropper != g_pkB56ACB0Player && !apDroppedItem->GetRefPersists_005653d0() && !apDroppedItem->IsDeleted())
     {
         apDropper->GetExtraData()->ExtraDataList_AddDroppedItem(apDroppedItem);
         apDroppedItem->GetExtraData()->ExtraDataList_SetItemDropper(apDropper);
@@ -17973,8 +18005,8 @@ void __cdecl TESObjectREFR_SetDroppedItemData(B56ACB0Ref* apDropper, B56ACB0Ref*
     }
 }
 
-// Argument object whose virtual table slot 0x9c is invoked by FUN_0056d2c0.
-struct Arg56d2c0
+// Argument object whose virtual table slot 0x9c is invoked by Add.
+struct bhkWorld_Arg
 {
     virtual void v00();
     virtual void v01();
@@ -18018,40 +18050,41 @@ struct Arg56d2c0
     virtual unsigned char v39(void* pOwner);
 };
 
-// Owner class of FUN_0056d2c0.
-struct FUN_0056d2c0_cls
+// Owner class of Add.
+struct bhkWorld_View
 {
-    unsigned char bhkWorld_Add(Arg56d2c0* apObj);
+    unsigned char bhkWorld_Add(bhkWorld_Arg* apObj);
 };
 
 // Returns the result of pArg's virtual v39 call with this, or 0 when pArg is null.
 // @fnv 0x0056d2c0
-// src: XBOX_PDB 0x0056d2c0
+// src: XBOX_DEBUG_PDB 0x0056d2c0
 // pdb: bhkWorld::Add | TESObjectREFR.obj | debug, call graph, high
 // pdb params: apObj
-unsigned char FUN_0056d2c0_cls::bhkWorld_Add(Arg56d2c0* apObj)
+unsigned char bhkWorld_View::bhkWorld_Add(bhkWorld_Arg* apObj)
 {
     return apObj ? apObj->v39(this) : 0;
 }
 
-class FUN_0056d500_cls
+class bhkEntity_View
 {
   public:
-    void FUN_00c9d620();
-    FUN_0056d500_cls* FUN_0056d500(int nFlag);
+    void bhkEntity_Destruct();
+    bhkEntity_View* ScalarDeletingDestructor(int nFlag);
 };
 
-void __cdecl FUN_00aa1460(FUN_0056d500_cls* pSelf, int nValue);
+void __cdecl _delete_00aa1460(bhkEntity_View* pSelf, int nValue);
 
-// Calls FUN_00c9d620, then if bit 0 of nFlag is set calls FUN_00aa1460 with 0x14, and returns this.
+// Calls bhkEntity_Destruct, then if bit 0 of nFlag is set calls _delete_00aa1460 with 0x14, and returns this.
 // @fnv 0x0056d500
+// src: EXE 0x0056d500
 // pdb: bhkEntity::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-FUN_0056d500_cls* FUN_0056d500_cls::FUN_0056d500(int nFlag)
+bhkEntity_View* bhkEntity_View::ScalarDeletingDestructor(int nFlag)
 {
-    this->FUN_00c9d620();
+    this->bhkEntity_Destruct();
     if (nFlag & 1)
     {
-        FUN_00aa1460(this, 0x14);
+        _delete_00aa1460(this, 0x14);
     }
     return this;
 }
@@ -18067,7 +18100,7 @@ struct ListTail
 {
     void* item;
     ListTail();
-    void UpdateState_005407b0(int value);
+    void SetFlag(int value);
 };
 
 struct GuardedMember
@@ -18077,123 +18110,126 @@ struct GuardedMember
     ~GuardedMember();
 };
 
-struct FUN_0056e1e0
+struct hkWorldObjectCinfo
 {
     ListHead head;
     ListTail tail;
     GuardedMember guarded;
-    FUN_0056e1e0();
+    hkWorldObjectCinfo();
 };
 
 // @fnv 0x0056e1e0
+// src: XBOX_DEBUG_PDB 0x0056e1e0
 // pdb: hkWorldObjectCinfo::hkWorldObjectCinfo | TESObjectREFR.obj | debug, object-file gap fill, medium
-FUN_0056e1e0::FUN_0056e1e0()
+hkWorldObjectCinfo::hkWorldObjectCinfo()
 {
     head.item = 0;
     head.next = 0;
-    tail.UpdateState_005407b0(1);
+    tail.SetFlag(1);
 }
 
-// FUN_0056e3e0: constructor-like member that calls the base routine with
+// bhkPhantom::bhkPhantom: constructor-like member that calls the base routine with
 // `this`, installs the class vtable pointer into the object and bumps a
 // global counter, then returns itself.
 
-extern int DAT_0103078c;
-extern int DAT_01268238;
+extern int bhkPhantom_vtable;
+extern int g_iPhantomCount;
 
-struct FUN_0056e3e0_cls
+struct bhkPhantom_Class
 {
     void* m_pVTable;
-    void FUN_0056d440();
-    FUN_0056e3e0_cls* bhkPhantom_bhkPhantom();
+    void bhkWorldObject_View();
+    bhkPhantom_Class* bhkPhantom_bhkPhantom();
 };
 
-// Calls FUN_0056d440, sets m_pVTable to &DAT_0103078c, increments DAT_01268238, and returns this.
+// Calls bhkWorldObject_View, sets m_pVTable to &bhkPhantom_vtable, increments g_iPhantomCount, and returns this.
 // @fnv 0x0056e3e0
-// src: EXE 0x0056e3e0
+// src: XBOX_RETAIL_PDB 0x0056e3e0
 // pdb: bhkPhantom::bhkPhantom | TESObjectREFR.obj | retail, upstream name already matches, high
-FUN_0056e3e0_cls* FUN_0056e3e0_cls::bhkPhantom_bhkPhantom()
+bhkPhantom_Class* bhkPhantom_Class::bhkPhantom_bhkPhantom()
 {
-    FUN_0056d440();
-    m_pVTable = (void*)&DAT_0103078c;
-    DAT_01268238++;
+    bhkWorldObject_View();
+    m_pVTable = (void*)&bhkPhantom_vtable;
+    g_iPhantomCount++;
     return this;
 }
 
-// FUN_0056e460 : thiscall member (1 stack param), /Od.
+// ScalarDeletingDestructor : thiscall member (1 stack param), /Od.
 // Calls a member helper on this, then when the flag param has bit 0 set it
 // hands this plus size 0x18 to the cdecl helper, and returns this.
 
-void __cdecl FUN_00aa1460(void* pObject, unsigned int uSize);
+void __cdecl _delete_00aa1460(void* pObject, unsigned int uSize);
 
-struct FUN_0056e460_cls
+struct NiRefObject_View
 {
-    void FUN_00c9eb30();
-    void* FUN_0056e460(int iFlags);
+    void bhkShapePhantom_View();
+    void* ScalarDeletingDestructor(int iFlags);
 };
 
 // @fnv 0x0056e460
+// src: EXE 0x0056e460
 // pdb: bhkShapePhantom::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-void* FUN_0056e460_cls::FUN_0056e460(int iFlags)
+void* NiRefObject_View::ScalarDeletingDestructor(int iFlags)
 {
-    this->FUN_00c9eb30();
+    this->bhkShapePhantom_View();
     if (iFlags & 1)
-        FUN_00aa1460(this, 0x18);
+        _delete_00aa1460(this, 0x18);
     return this;
 }
 
-// FUN_0056e6c0: constructor-like member that calls the base routine with
+// bhkSphereRepShape::bhkSphereRepShape: constructor-like member that calls the base routine with
 // `this`, installs the class vtable pointer into the object, bumps a global
 // counter and returns itself.
 
-extern int DAT_01030b0c;
-extern int DAT_01268274;
+extern int bhkSphereRepShape_vtable;
+extern int ms_uiInstances_01268274;
 
-struct FUN_0056e6c0_cls
+struct bhkSphereRepShape_Class
 {
     void* m_pVTable;
-    void FUN_0056e6f0();
-    FUN_0056e6c0_cls* bhkSphereRepShape_bhkSphereRepShape();
+    void bhkShape_View();
+    bhkSphereRepShape_Class* bhkSphereRepShape_bhkSphereRepShape();
 };
 
 // @fnv 0x0056e6c0
-// src: EXE 0x0056e6c0
+// src: XBOX_RETAIL_PDB 0x0056e6c0
 // pdb: bhkSphereRepShape::bhkSphereRepShape | TESObjectREFR.obj | retail, upstream name already matches, high
-FUN_0056e6c0_cls* FUN_0056e6c0_cls::bhkSphereRepShape_bhkSphereRepShape()
+bhkSphereRepShape_Class* bhkSphereRepShape_Class::bhkSphereRepShape_bhkSphereRepShape()
 {
-    FUN_0056e6f0();
-    m_pVTable = (void*)&DAT_01030b0c;
-    DAT_01268274++;
+    bhkShape_View();
+    m_pVTable = (void*)&bhkSphereRepShape_vtable;
+    ms_uiInstances_01268274++;
     return this;
 }
 
-extern unsigned int DAT_012680f8;
+extern unsigned int ms_iCount_012680f8;
 
-struct FUN_0056e6f0_base
+struct bhkShape_base
 {
-    FUN_0056e6f0_base();
+    bhkShape_base();
     virtual void v00();
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
 };
 
-struct FUN_0056e6f0 : public FUN_0056e6f0_base
+struct bhkShape_View : public bhkShape_base
 {
     unsigned int m_10;
-    FUN_0056e6f0();
+    bhkShape_View();
 };
 
-// Initializes m_10 to 0 and increments the global counter DAT_012680f8.
+// Initializes m_10 to 0 and increments the global counter ms_iCount_012680f8.
 // @fnv 0x0056e6f0
+// src: XBOX_DEBUG_PDB 0x0056e6f0
 // pdb: bhkShape::bhkShape | TESObjectREFR.obj | debug, call graph (shared callers), high
-FUN_0056e6f0::FUN_0056e6f0()
+bhkShape_View::bhkShape_View()
 {
     m_10 = 0;
-    DAT_012680f8 = DAT_012680f8 + 1;
+    ms_iCount_012680f8 = ms_iCount_012680f8 + 1;
 }
 
-struct FUN_0056e860_sub
+struct bhkVector4_sub
 {
     float m_f0;
     float m_f4;
@@ -18202,22 +18238,22 @@ struct FUN_0056e860_sub
     void SetAll(float value);
 };
 
-struct FUN_0056e860_cls
+struct hkConvexShapeCinfo
 {
     void* m_vtbl;
     int m_04;
     int m_08;
     int m_0c;
-    FUN_0056e860_sub m_sub;
+    bhkVector4_sub m_sub;
     void hkConvexShapeCinfo_hkConvexShapeCinfo();
-    FUN_0056e860_cls* hkBoxShapeCinfo_hkBoxShapeCinfo();
+    hkConvexShapeCinfo* hkBoxShapeCinfo_hkBoxShapeCinfo();
 };
 
-// Calls FUN_0056e8d0, then initialises m_sub and sets all its values to 1.0, returning this.
+// Calls hkConvexShapeCinfo::hkConvexShapeCinfo, then initialises m_sub and sets all its values to 1.0, returning this.
 // @fnv 0x0056e860
-// src: XBOX_PDB 0x0056e860
+// src: XBOX_DEBUG_PDB 0x0056e860
 // pdb: hkBoxShapeCinfo::hkBoxShapeCinfo | TESObjectREFR.obj | debug, upstream name already matches, high
-FUN_0056e860_cls* FUN_0056e860_cls::hkBoxShapeCinfo_hkBoxShapeCinfo()
+hkConvexShapeCinfo* hkConvexShapeCinfo::hkBoxShapeCinfo_hkBoxShapeCinfo()
 {
     hkConvexShapeCinfo_hkConvexShapeCinfo();
     m_sub.Init();
@@ -18225,25 +18261,26 @@ FUN_0056e860_cls* FUN_0056e860_cls::hkBoxShapeCinfo_hkBoxShapeCinfo()
     return this;
 }
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl _delete_00aa1460(void* apMemory, unsigned int auiSize);
 
-struct FUN_0056e920_cls
+struct ScalarDeletingDestructor_Class_0056e920
 {
     int unk00;
 
     void BaseCleanup();
 
-    FUN_0056e920_cls* FUN_0056e920(unsigned int acFlags);
+    ScalarDeletingDestructor_Class_0056e920* ScalarDeletingDestructor(unsigned int acFlags);
 };
 
 // @fnv 0x0056e920
+// src: EXE 0x0056e920
 // pdb: bhkBoxShape::`scalar deleting destructor' | TESObjectREFR.obj | retail, vtable slot, high
-FUN_0056e920_cls* FUN_0056e920_cls::FUN_0056e920(unsigned int acFlags)
+ScalarDeletingDestructor_Class_0056e920* ScalarDeletingDestructor_Class_0056e920::ScalarDeletingDestructor(unsigned int acFlags)
 {
     BaseCleanup();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x14);
+        _delete_00aa1460(this, 0x14);
     }
     return this;
 }
@@ -18252,17 +18289,17 @@ struct ActorController
 {
     void Animation_SpecialIdleFree(int abFreeQueued, int abForceDelete);
     void Animation_ClearGroup(int mode, float amount);
-    struct FloatController* GetControllerManager_00496940(float amount);
-    void* FUN_005585e0();
+    struct FloatController* GetControllerManager(float amount);
+    void* GetMapName();
     void Animation_ClearBlendInterps();
 };
 struct FloatController
 {
-    void FUN_0048fef0();
+    void DeactivateAll();
 };
 void __cdecl Animation_ClearControllersInterpolators(void* apObj);
 
-struct FUN_00571560_Class
+struct ClearInterpolators_Class
 {
     virtual void v000();
     virtual void v004();
@@ -18389,18 +18426,18 @@ struct FUN_00571560_Class
     void TESObjectREFR_ClearInterpolators();
 };
 // @fnv 0x00571560
-// src: COMMUNITY 0x00571560
+// src: XBOX_RETAIL_PDB 0x00571560
 // pdb: TESObjectREFR::ClearInterpolators | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: panim
-void FUN_00571560_Class::TESObjectREFR_ClearInterpolators()
+void ClearInterpolators_Class::TESObjectREFR_ClearInterpolators()
 {
     ActorController* controller = QueryActor();
     if (controller != 0)
     {
         controller->Animation_SpecialIdleFree(1, 0);
         controller->Animation_ClearGroup(20, 0.0f);
-        controller->GetControllerManager_00496940(0.0f)->FUN_0048fef0();
-        Animation_ClearControllersInterpolators(controller->FUN_005585e0());
+        controller->GetControllerManager(0.0f)->DeactivateAll();
+        Animation_ClearControllersInterpolators(controller->GetMapName());
         controller->Animation_ClearBlendInterps();
     }
 }
@@ -18413,18 +18450,18 @@ struct SelectedObject
 struct ObjectProvider
 {
 };
-extern "C" ObjectProvider* DAT_011c3f2c;
+extern "C" ObjectProvider* g_dataHandler_011c3f2c_2;
 extern "C" SelectedObject* __fastcall TESDataHandler_GetBarterContainer(ObjectProvider* provider);
 extern "C" void* __fastcall InventoryChanges_StartOEIFastInventoryIteration(SelectedObject* selected);
-extern "C" SelectedObject* __cdecl FUN_004bf220(TESObjectREFR* reference);
-struct FUN_00575510_shell : TESObjectREFR
+extern "C" SelectedObject* __cdecl GetInventoryChanges(TESObjectREFR* reference);
+struct TESObjectREFR_StartInventoryIter_Class : TESObjectREFR
 {
     void TESObjectREFR_StartInventoryIter(bool useProvider, void** relatedObject, SelectedObject** selectedObject);
 };
 // Clears the two output pointers, then if the reference has a container, resolves a selection via the provider or the reference and stores its related object.
 // @fnv 0x00575510
 // src: COMMUNITY 0x00575510
-void FUN_00575510_shell::TESObjectREFR_StartInventoryIter(bool useProvider, void** relatedObject, SelectedObject** selectedObject)
+void TESObjectREFR_StartInventoryIter_Class::TESObjectREFR_StartInventoryIter(bool useProvider, void** relatedObject, SelectedObject** selectedObject)
 {
     TESContainer* container;
     SelectedObject* resolvedSelection = 0;
@@ -18435,21 +18472,21 @@ void FUN_00575510_shell::TESObjectREFR_StartInventoryIter(bool useProvider, void
     {
         if (useProvider)
         {
-            *selectedObject = TESDataHandler_GetBarterContainer(DAT_011c3f2c);
+            *selectedObject = TESDataHandler_GetBarterContainer(g_dataHandler_011c3f2c_2);
         }
         else
         {
-            *selectedObject = FUN_004bf220(this);
+            *selectedObject = GetInventoryChanges(this);
         }
         *relatedObject = InventoryChanges_StartOEIFastInventoryIteration(*selectedObject);
     }
 }
 
-void FUN_00b57e30(void* apObject, int abFaceGenModel, int abSkipPreCache);
+void PrepareObject(void* apObject, int abFaceGenModel, int abSkipPreCache);
 
 // If refr is non-null, creates and configures a no-lighting shader property, attaches it, and updates the object.
 // @fnv 0x00577ca0
-// src: COMMUNITY 0x00577ca0
+// src: XBOX_DEBUG_PDB 0x00577ca0
 // pdb: TESObjectREFR::DebugDisplayCallback | TESObjectREFR.obj | debug, object-file gap fill, medium
 // pdb params: ap3D, color
 // pdb locals: pshprop
@@ -18460,7 +18497,7 @@ void NiNode_SetWireframe(TESObjectREFR* refr)
         BSShaderNoLightingProperty* node = new BSShaderNoLightingProperty();
         node->BSShaderProperty_SetFlag(0x30, 1);
         ((NiAVObject*)refr)->AttachProperty(node);
-        FUN_00b57e30(refr, 0, 0);
+        PrepareObject(refr, 0, 0);
     }
 }
 
@@ -18471,22 +18508,22 @@ struct NodeView
     virtual void v2();
     virtual NodeView* AsNode();
     unsigned int DialoguePackage_GetActorStartedConversation();
-    void FUN_00450f90(bool);
-    bool GetAppCulled_00456610();
-    unsigned int FUN_0043b480();
-    NodeView* FUN_0043b4a0(unsigned int);
+    void NiAVObject_SetAppCulled(bool);
+    bool NiAVObject_GetAppCulled();
+    unsigned int GetArrayCount();
+    NodeView* NiNode_GetAt(unsigned int);
 };
 struct AddonView
 {
-    bool FUN_00448bf0();
-    void* FUN_0059e300(NodeView*);
+    bool Skip();
+    void* GetScriptLocalData(NodeView*);
 };
 struct HandlerView
 {
-    AddonView* FUN_004617e0(unsigned int);
+    AddonView* GetAddonNodeByIndex(unsigned int);
 };
 extern HandlerView* g_dataHandler;
-extern unsigned int DAT_01202de8;
+extern unsigned int BSValueNode_ms_RTTI_01202de8;
 bool NiObject_IsKindOf(const void*, NodeView*);
 struct EffectsView
 {
@@ -18494,7 +18531,7 @@ struct EffectsView
 };
 EffectsView* Main_GetMasterParticleSystemManager();
 // @fnv 0x00578060
-// src: XBOX_PDB 0x00578060
+// src: XBOX_RETAIL_PDB 0x00578060
 // pdb: TESObjectREFR::AddMasterParticleAddonNodes | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apNode
 // pdb locals: baddonAdded, pvalueNode, paddonNode, n, pobj, pnode
@@ -18503,22 +18540,22 @@ bool TESObjectREFR_AddMasterParticleAddonNodes(NodeView* apNode)
     if (!apNode)
         return false;
     bool found = false;
-    if (NiObject_IsKindOf(&DAT_01202de8, apNode))
+    if (NiObject_IsKindOf(&BSValueNode_ms_RTTI_01202de8, apNode))
     {
         NodeView* addon = apNode;
-        AddonView* geometry = g_dataHandler->FUN_004617e0(addon->DialoguePackage_GetActorStartedConversation());
-        if (geometry && geometry->FUN_00448bf0())
+        AddonView* geometry = g_dataHandler->GetAddonNodeByIndex(addon->DialoguePackage_GetActorStartedConversation());
+        if (geometry && geometry->Skip())
         {
-            addon->FUN_00450f90(false);
-            Main_GetMasterParticleSystemManager()->BSParticleSystemManager_AddEmitter(geometry->FUN_0059e300(addon));
+            addon->NiAVObject_SetAppCulled(false);
+            Main_GetMasterParticleSystemManager()->BSParticleSystemManager_AddEmitter(geometry->GetScriptLocalData(addon));
             found = true;
         }
     }
-    if (apNode->GetAppCulled_00456610())
+    if (apNode->NiAVObject_GetAppCulled())
         return found;
-    for (unsigned int index = 0; index < apNode->FUN_0043b480(); index++)
+    for (unsigned int index = 0; index < apNode->GetArrayCount(); index++)
     {
-        NodeView* object = apNode->FUN_0043b4a0(index);
+        NodeView* object = apNode->NiNode_GetAt(index);
         if (object)
         {
             NodeView* child = object->AsNode();
@@ -18529,11 +18566,11 @@ bool TESObjectREFR_AddMasterParticleAddonNodes(NodeView* apNode)
     return found;
 }
 
-namespace fnv_00578400 {
+namespace fnv_HasAddonNodes {
 using ::NiRTTI;
-extern NiRTTI DAT_01202de8;
+extern NiRTTI BSValueNode_ms_RTTI_01202de8;
 
-struct FUN_00453470_shell
+struct NiNode_View
 {
     int NiNode_GetChildCount();
 };
@@ -18545,15 +18582,15 @@ class _FakeNiNode
     virtual void unk08();
     virtual void unk0A();
     virtual _FakeNiNode* unk0C();
-    unsigned int FUN_0043b480();
-    _FakeNiNode* FUN_0043b4a0(unsigned int i);
+    unsigned int GetArrayCount();
+    _FakeNiNode* NiNode_GetAt(unsigned int i);
 };
 
 bool __cdecl NiObject_IsKindOf(NiRTTI const* rtti, _FakeNiNode* obj);
 
-// Recursively checks whether a1 or any descendant is of the RTTI type and passes FUN_00453470, returning true on the first match.
+// Recursively checks whether a1 or any descendant is of the RTTI type and passes GetChildCount, returning true on the first match.
 // @fnv 0x00578400
-// src: XBOX_PDB 0x00578400
+// src: XBOX_RETAIL_PDB 0x00578400
 // pdb: TESObjectREFR::HasAddonNodes | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apNode
 // pdb locals: pvalueNode, n, pobj, pnode
@@ -18563,17 +18600,17 @@ bool __cdecl TESObjectREFR_HasAddonNodes(_FakeNiNode* apNode)
     {
         return false;
     }
-    if (NiObject_IsKindOf(&DAT_01202de8, apNode))
+    if (NiObject_IsKindOf(&BSValueNode_ms_RTTI_01202de8, apNode))
     {
         _FakeNiNode* node = apNode;
-        if (((FUN_00453470_shell*)apNode)->NiNode_GetChildCount())
+        if (((NiNode_View*)apNode)->NiNode_GetChildCount())
         {
             return true;
         }
     }
-    for (unsigned int i = 0; i < apNode->FUN_0043b480(); i++)
+    for (unsigned int i = 0; i < apNode->GetArrayCount(); i++)
     {
-        _FakeNiNode* child = apNode->FUN_0043b4a0(i);
+        _FakeNiNode* child = apNode->NiNode_GetAt(i);
         if (child)
         {
             _FakeNiNode* sub = child->unk0C();
@@ -18585,16 +18622,16 @@ bool __cdecl TESObjectREFR_HasAddonNodes(_FakeNiNode* apNode)
     }
     return false;
 }
-}  // namespace fnv_00578400
+}  // namespace fnv_HasAddonNodes
 
-struct FUN_00578790_obj0
+struct ProcessLists_obj0
 {
     int m_unk00;
-    FUN_00578790_obj0* Lookup(void* apNpc, int abDetection);
+    ProcessLists_obj0* Lookup(void* apNpc, int abDetection);
 };
-extern FUN_00578790_obj0 DAT_011e0e80;
+extern ProcessLists_obj0 g_processLists_011e0e80_2;
 
-struct FUN_00578790_sub
+struct IsOwnerEvil_sub
 {
     virtual void v0();
     virtual void v4();
@@ -18602,30 +18639,30 @@ struct FUN_00578790_sub
     virtual float vc(int code);
 };
 
-struct FUN_00578790_node
+struct Actor_node
 {
     int GetType();
     unsigned char CheckFlag();
     void* Resolve();
 };
 
-struct FUN_00578790_cls
+struct IsOwnerEvil_Class
 {
-    FUN_00578790_node* GetOwned();
-    unsigned char TESObjectREFR_IsOwnerEvil(FUN_00578790_node* apOwner);
+    Actor_node* GetOwned();
+    unsigned char TESObjectREFR_IsOwnerEvil(Actor_node* apOwner);
 };
 
-int FUN_0047e040_fn(float f);
+int GetAlignmentForKarma_fn(float f);
 
 // @fnv 0x00578790
-// src: XBOX_PDB 0x00578790
+// src: XBOX_RETAIL_PDB 0x00578790
 // pdb: TESObjectREFR::IsOwnerEvil | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apOwner
 // pdb locals: pownership, bretval, pfac, pnpc, pactor, ealign
-unsigned char FUN_00578790_cls::TESObjectREFR_IsOwnerEvil(FUN_00578790_node* apOwner)
+unsigned char IsOwnerEvil_Class::TESObjectREFR_IsOwnerEvil(Actor_node* apOwner)
 {
     unsigned char result2 = 0;
-    FUN_00578790_node* p4 = 0;
+    Actor_node* p4 = 0;
     if (apOwner == 0)
     {
         p4 = GetOwned();
@@ -18638,7 +18675,7 @@ unsigned char FUN_00578790_cls::TESObjectREFR_IsOwnerEvil(FUN_00578790_node* apO
     {
         if (p4->GetType() == 8)
         {
-            FUN_00578790_node* _q = p4;
+            Actor_node* _q = p4;
             if (_q->CheckFlag())
             {
                 result2 = 1;
@@ -18646,12 +18683,12 @@ unsigned char FUN_00578790_cls::TESObjectREFR_IsOwnerEvil(FUN_00578790_node* apO
         }
         else if (p4->GetType() == 0x2a)
         {
-            FUN_00578790_node* r2 = p4;
-            FUN_00578790_node* s = (FUN_00578790_node*)DAT_011e0e80.Lookup(r2, 1);
+            Actor_node* r2 = p4;
+            Actor_node* s = (Actor_node*)g_processLists_011e0e80_2.Lookup(r2, 1);
             result2 = 1;
             if (s != 0)
             {
-                int iCode = FUN_0047e040_fn(((FUN_00578790_sub*)((char*)s->Resolve() + 0x100))->vc(0x17));
+                int iCode = GetAlignmentForKarma_fn(((IsOwnerEvil_sub*)((char*)s->Resolve() + 0x100))->vc(0x17));
                 if (iCode != 2 && iCode != 4)
                 {
                     result2 = 0;
@@ -18696,20 +18733,20 @@ AnimationAction* __cdecl BGSDestructibleObjectForm_GetDestructionForm(unsigned i
 struct ActorActions
 {
     bool TESForm_GetDestructible();
-    bool FUN_00477ba0();
+    bool IsDisabled_00477ba0();
     unsigned int BGSSaveFormBuffer_GetForm(ActorActions* actor, float amount, bool repeat);
     void TESObjectREFR_DamageObject(float afDamage, bool abSelfDamage);
 };
 
 // @fnv 0x00579220
-// src: COMMUNITY 0x00579220
+// src: XBOX_RETAIL_PDB 0x00579220
 // pdb: TESObjectREFR::DamageObject | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: afDamage, abSelfDamage
 void ActorActions::TESObjectREFR_DamageObject(float afDamage, bool abSelfDamage)
 {
     if (TESForm_GetDestructible())
     {
-        if (!FUN_00477ba0() || abSelfDamage)
+        if (!IsDisabled_00477ba0() || abSelfDamage)
         {
             BGSDestructibleObjectForm_GetDestructionForm(BGSSaveFormBuffer_GetForm(this, afDamage, abSelfDamage))->BGSDestructibleObjectForm_DamageObject();
         }
@@ -18728,16 +18765,17 @@ struct ExtraDataPayload
     virtual ~ExtraDataPayload();
 };
 
-struct FUN_0057a8d0 : ExtraDataHeader
+struct ExtraAnimNoteReceiver_View : ExtraDataHeader
 {
     ExtraDataPayload* payload;
-    virtual ~FUN_0057a8d0();
+    virtual ~ExtraAnimNoteReceiver_View();
 };
 
 // Destructor that deletes the owned payload if it is non-null.
 // @fnv 0x0057a8d0
+// src: GUESS 0x0057a8d0 (confidence: medium)
 // pdb: ExtraAnimNoteReceiver::~ExtraAnimNoteReceiver | TESObjectREFR.obj | debug, object-file run extension, low
-FUN_0057a8d0::~FUN_0057a8d0()
+ExtraAnimNoteReceiver_View::~ExtraAnimNoteReceiver_View()
 {
     if (payload)
         delete payload;
@@ -18761,14 +18799,14 @@ struct ResourceHandle
 };
 struct ResourceOwner
 {
-    unsigned int FUN_008d6f30();
+    unsigned int GetParentCell_008d6f30_2();
 };
-struct RegistryWithMethod : GlobalObject_00559cc0
+struct RegistryWithMethod : NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BGSFormChanges_GlobalObject
 {
-    void FUN_00844700(unsigned int resource, ResourceOwner* owner);
+    void NiTMapBase_DFALL_NiTMapItem_unsigned_int_CombatThreat_unsigned_int_CombatThreat_SetAt(unsigned int resource, ResourceOwner* owner);
 };
 unsigned char __cdecl TESObjectCELL_IsRefInMultiboundTestMap(void* apRef);
-struct FUN_0057aa90_Class
+struct CheckWithinMultiBoundTask
 {
     void* unk00;
     void* unk04;
@@ -18783,10 +18821,10 @@ struct FUN_0057aa90_Class
     void CheckWithinMultiBoundTask_PostProcess();
 };
 // @fnv 0x0057aa90
-// src: XBOX_PDB 0x0057aa90
+// src: XBOX_RETAIL_PDB 0x0057aa90
 // pdb: CheckWithinMultiBoundTask::PostProcess | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pfade, pref
-void FUN_0057aa90_Class::CheckWithinMultiBoundTask_PostProcess()
+void CheckWithinMultiBoundTask::CheckWithinMultiBoundTask_PostProcess()
 {
     if (enabled24)
     {
@@ -18794,23 +18832,23 @@ void FUN_0057aa90_Class::CheckWithinMultiBoundTask_PostProcess()
         AttachedResource* candidate;
         candidate = resource1C.Modelloader_GetReferencedThis() ? resource1C.Modelloader_GetReferencedThis()->getResource() : 0;
         index = candidate ? candidate->QUserData() : 0;
-        if (index && owner18->FUN_008d6f30())
+        if (index && owner18->GetParentCell_008d6f30_2())
         {
-            owner18->FUN_008d6f30();
+            owner18->GetParentCell_008d6f30_2();
             if (TESObjectCELL_IsRefInMultiboundTestMap(reinterpret_cast<void*>(index)))
             {
-                reinterpret_cast<RegistryWithMethod&>(g_011ca304).FUN_00844700(index, owner18);
+                reinterpret_cast<RegistryWithMethod&>(g_kPendingMultiBoundRefMap).NiTMapBase_DFALL_NiTMapItem_unsigned_int_CombatThreat_unsigned_int_CombatThreat_SetAt(index, owner18);
             }
         }
     }
 }
 
-struct FUN_0057b0d0_R
+struct SetInZone_R
 {
     char unk00[8];
     float f8;
 };
-struct FUN_0057b0d0_X
+struct SetInZone_X
 {
     virtual void v0();
     virtual void v1();
@@ -18937,15 +18975,15 @@ struct FUN_0057b0d0_X
     virtual void v122();
     virtual void v123();
     virtual void v124();
-    virtual FUN_0057b0d0_R* v125();
+    virtual SetInZone_R* v125();
 };
-struct FUN_0057b0d0_S
+struct SetInZone_Class
 {
-    FUN_0057b0d0_X* u0;
+    SetInZone_X* u0;
     char unk04[4];
     float f8;
 };
-struct FUN_0057b0d0_cls
+struct SetInZone_Class_0057b0d0
 {
     virtual void v0();
     virtual void v1();
@@ -19013,25 +19051,25 @@ struct FUN_0057b0d0_cls
     virtual void v63();
     virtual bool v64();
     char unk04[0x60];
-    FUN_0057b0d0_S* m64;
+    SetInZone_Class* m64;
     void* BSFile_GetDevice(int a, unsigned char b);
     float TESObjectREFR_GetRelevantWaterHeight();
     void TESObjectREFR_SetInZone(int apZone, unsigned char abValue);
 };
-FUN_0057b0d0_X* __fastcall ExtraDataList_SetInWaterZone(void* apZone);
-void* __fastcall FUN_008d6f30(void* p);
-bool __fastcall FUN_004518e0x(void* p);
+SetInZone_X* __fastcall ExtraDataList_SetInWaterZone(void* apZone);
+void* __fastcall GetParentCell_008d6f30_2(void* p);
+bool __fastcall HasWaterx(void* p);
 float __fastcall TESObjectCELL_GetWaterHeight(void* p);
-void* __fastcall FUN_009306d0(void* p);
+void* __fastcall GetCharController_009306d0(void* p);
 void __fastcall bhkCharacterController_SetWaterHeight(void* pThis, float afHeight);
-extern float const DAT_01015f5c;
+extern float const g_fMaxFallDistance80F_01015f5c;
 
 // @fnv 0x0057b0d0
-// src: COMMUNITY 0x0057b0d0
+// src: XBOX_RETAIL_PDB 0x0057b0d0
 // pdb: TESObjectREFR::SetInZone | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apZone, abValue
 // pdb locals: pactor, pcon
-void FUN_0057b0d0_cls::TESObjectREFR_SetInZone(int apZone, unsigned char abValue)
+void SetInZone_Class_0057b0d0::TESObjectREFR_SetInZone(int apZone, unsigned char abValue)
 {
     void* r;
     if (m64 != 0)
@@ -19041,19 +19079,19 @@ void FUN_0057b0d0_cls::TESObjectREFR_SetInZone(int apZone, unsigned char abValue
         {
             m64->f8 = m64->u0->v125()->f8;
         }
-        else if (FUN_008d6f30(this) != 0 && FUN_004518e0x(FUN_008d6f30(this)) != 0)
+        else if (GetParentCell_008d6f30_2(this) != 0 && HasWaterx(GetParentCell_008d6f30_2(this)) != 0)
         {
-            m64->f8 = TESObjectCELL_GetWaterHeight(FUN_008d6f30(this));
+            m64->f8 = TESObjectCELL_GetWaterHeight(GetParentCell_008d6f30_2(this));
         }
         else
         {
-            m64->f8 = DAT_01015f5c;
+            m64->f8 = g_fMaxFallDistance80F_01015f5c;
         }
     }
     if (v64())
     {
-        FUN_0057b0d0_cls* p0 = this;
-        r = FUN_009306d0(p0);
+        SetInZone_Class_0057b0d0* p0 = this;
+        r = GetCharController_009306d0(p0);
         if (r != 0)
         {
             bhkCharacterController_SetWaterHeight(r, TESObjectREFR_GetRelevantWaterHeight());
@@ -19106,33 +19144,33 @@ bool B200Owner::TESObjectREFR_QUnderwater()
     return m_pkList ? m_pkList->m_iArrayLength > 0 : false;
 }
 
-struct Prefix_0057b750
+struct TargetEntry_Prefix
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
 };
-struct SearchBase_0057b750
+struct bhkTTNode_TESObjectREFR_SearchBase
 {
     int unk10;
-    SearchBase_0057b750* bhkTTNode_TESObjectREFR_GetEntry(int key);
+    bhkTTNode_TESObjectREFR_SearchBase* bhkTTNode_TESObjectREFR_GetEntry(int key);
 };
-struct FUN_0057b750_owner : Prefix_0057b750, SearchBase_0057b750
+struct TargetEntry_owner : TargetEntry_Prefix, bhkTTNode_TESObjectREFR_SearchBase
 {
-    FUN_0057b750_owner* TargetEntry_GetTargetEntry(int apTarget);
+    TargetEntry_owner* TargetEntry_GetTargetEntry(int apTarget);
 };
 // Looks up the entry for key via the base search and returns it cast to this owner type.
 // @fnv 0x0057b750
-// src: XBOX_PDB 0x0057b750
+// src: XBOX_DEBUG_PDB 0x0057b750
 // pdb: TargetEntry::GetTargetEntry | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apTarget
-FUN_0057b750_owner* FUN_0057b750_owner::TargetEntry_GetTargetEntry(int apTarget)
+TargetEntry_owner* TargetEntry_owner::TargetEntry_GetTargetEntry(int apTarget)
 {
-    return static_cast<FUN_0057b750_owner*>(SearchBase_0057b750::bhkTTNode_TESObjectREFR_GetEntry(apTarget));
+    return static_cast<TargetEntry_owner*>(bhkTTNode_TESObjectREFR_SearchBase::bhkTTNode_TESObjectREFR_GetEntry(apTarget));
 }
 
-namespace fnv_006751a0 {
+namespace fnv_GetSecondLocationCell {
 struct Cell;
 struct Pkg;
 struct Proc;
@@ -19309,7 +19347,7 @@ struct Ref
     Cell* GetParentCell();
     Ref* GetLinkedRef();
     Proc* GetProcess();
-    Cell* GetCell56ad80();
+    Cell* GetPackageStartLocationInteriorCell();
 };
 
 struct Proc
@@ -19704,7 +19742,7 @@ struct PkgSub : Pkg
 
 // Resolves the cell for this package's location: by location type (direct cell, location ref, actor cell, linked ref, target), falling back to the ref's cell.
 // @fnv 0x006751a0
-// src: XBOX_PDB 0x006751a0
+// src: XBOX_RETAIL_PDB 0x006751a0
 // pdb: TESPackage::GetSecondLocationCell | Package.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: pRetCell, pLoc, pref, ppack
@@ -19752,11 +19790,11 @@ Cell* Pkg::TESPackage_GetSecondLocationCell(Ref* apActor)
     }
     else if (apActor)
     {
-        cell = apActor->GetCell56ad80();
+        cell = apActor->GetPackageStartLocationInteriorCell();
     }
     return cell;
 }
-}  // namespace fnv_006751a0
+}  // namespace fnv_GetSecondLocationCell
 
 struct XPos
 {
@@ -19776,14 +19814,14 @@ struct XBSX
 struct XNode
 {
     void NiAVObject_SetTranslate(const XPos*);
-    void SetRotate_0043fa80(const XM3&);
+    void NiPointer_NiGeometryData_Destruct(const XM3&);
     XExtra* GetExtraData(const NiFixedString&);
     void BSFadeNode_SetUserData(void*);
     void NiAVObject_SetScale(float);
 };
 struct XPlayer
 {
-    bool FUN_0050d4a0();
+    bool HasActorMovementAnimation_0050d4a0();
 };
 struct XTile;
 XNode* __cdecl MagicProjectile_Clone3D(XTile*);
@@ -19925,7 +19963,7 @@ struct XRef
     bool GetDisabled();
     XTile* GetAVEffect();
     XPlayer* BGSSaveFormBuffer_GetForm();
-    void FUN_00693ef0(bool);
+    void SetCollisionDisabled_00693ef0(bool);
     void TESObjectREFR_Set3DSimple(XNode*);
     bool TESForm_GetFireOff();
     void TESObjectREFR_InitAnimation();
@@ -19935,7 +19973,7 @@ struct XRef
 };
 
 // @fnv 0x0081e570
-// src: XBOX_PDB 0x0081e570
+// src: XBOX_RETAIL_PDB 0x0081e570
 // pdb: MagicProjectile::Load3D | MagicProjectile.obj | retail, upstream name already matches, high
 // pdb params: abBackgroundLoading
 // pdb locals: pav, pextraData, pbsx
@@ -19949,11 +19987,11 @@ XNode* XRef::MagicProjectile_Load3D(int abBackgroundLoading)
         node = MagicProjectile_Clone3D(GetAVEffect());
         if (node)
         {
-            if (BGSSaveFormBuffer_GetForm()->FUN_0050d4a0())
-                FUN_00693ef0(true);
+            if (BGSSaveFormBuffer_GetForm()->HasActorMovementAnimation_0050d4a0())
+                SetCollisionDisabled_00693ef0(true);
             TESObjectREFR_Set3DSimple(node);
             node->NiAVObject_SetTranslate(GetPos_125());
-            node->SetRotate_0043fa80(TESObjectREFR_GetOrientation());
+            node->NiPointer_NiGeometryData_Destruct(TESObjectREFR_GetOrientation());
             bhkNiCollisionObject_ResetSim(node, true);
             XExtra* extra = node->GetExtraData(BSXFlags_Tag());
             if (extra)
@@ -20514,14 +20552,14 @@ struct Ref9
 };
 struct Glob9
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
 extern Glob9 g_b9490_glob;
 struct Self9
 {
     char pad[0x68];
     Holder9* m_68;
-    Ptr9* FUN_004181e0();
+    Ptr9* Actor_GetActorBase();
     Ref9* MobileObject_Load3D(unsigned char abBackgroundLoading);
     bool Actor_IsCrippled();
     Ref9* Actor_Load3D(unsigned char abBackgroundLoading);
@@ -20529,7 +20567,7 @@ struct Self9
 };
 
 // @fnv 0x0087e060
-// src: XBOX_PDB 0x0087e060
+// src: XBOX_RETAIL_PDB 0x0087e060
 // pdb: Actor::Load3D | Actor.obj | retail, upstream name already matches, high
 // pdb params: abBackgroundLoading
 // pdb locals: p3D
@@ -20540,9 +20578,9 @@ Ref9* Self9::Actor_Load3D(unsigned char abBackgroundLoading)
     {
         if (this->m_68)
         {
-            this->m_68->s434(r, this->FUN_004181e0()->s96());
+            this->m_68->s434(r, this->Actor_GetActorBase()->s96());
         }
-        if (!*g_b9490_glob.FUN_00408d60())
+        if (!*g_b9490_glob.Bool_00408d60())
             r->NiAVObject_SetShadowReceiver(0);
         if (this->Actor_IsCrippled())
             this->Actor_QueueReplacementLocomotion(true, false);
@@ -20554,9 +20592,9 @@ struct Node;
 
 struct Mgr
 {
-    void FUN_004534f0(Node* p);
+    void Revert_004534f0(Node* p);
 };
-extern Mgr* DAT_011c3b3c;
+extern Mgr* g_modelLoader_011c3b3c;
 
 struct Node
 {
@@ -20696,30 +20734,30 @@ void Self::MobileObject_HandleTextureUpgrade(bool arg)
         if (!p->NiAVObject_GetHighDetail() || arg)
         {
             if (Actor_CheckHighDetail())
-                DAT_011c3b3c->FUN_004534f0(p);
+                g_modelLoader_011c3b3c->Revert_004534f0(p);
         }
     }
 }
 
-struct S_0094dbb0_Foo
+struct bhkConvexShape_Foo
 {
     void* unk00;
     void bhkConvexShape_bhkConvexShape();
-    S_0094dbb0_Foo* bhkSphereShape_ctor();
+    bhkConvexShape_Foo* bhkSphereShape_ctor();
 };
 
-extern void* DAT_01030cdc;
-extern int DAT_01268280;
+extern void* bhkSphereShape_vtable;
+extern int g_iSphereShapeCount;
 
-// Calls FUN_0056e690, sets unk00 to &DAT_01030cdc, increments DAT_01268280, and returns this.
+// Calls bhkConvexShape::bhkConvexShape, sets unk00 to &bhkSphereShape_vtable, increments g_iSphereShapeCount, and returns this.
 // @fnv 0x0094dbb0
 // src: XBOX_RETAIL_PDB 0x0094dbb0
 // pdb: bhkSphereShape::bhkSphereShape | PlayerCharacter.obj | retail, call graph, high
-S_0094dbb0_Foo* S_0094dbb0_Foo::bhkSphereShape_ctor()
+bhkConvexShape_Foo* bhkConvexShape_Foo::bhkSphereShape_ctor()
 {
     bhkConvexShape_bhkConvexShape();
-    unk00 = &DAT_01030cdc;
-    ++DAT_01268280;
+    unk00 = &bhkSphereShape_vtable;
+    ++g_iSphereShapeCount;
     return this;
 }
 
@@ -20739,7 +20777,7 @@ struct ReferenceNode : ReferenceHeader, ReferencePayload
 {
 };
 
-struct FUN_009ac190_object
+struct Explosion_GetMagicCaster_Class
 {
     ReferencePayload* Explosion_GetMagicCaster();
 };
@@ -20747,12 +20785,12 @@ struct FUN_009ac190_object
 // Returns the ReferencePayload pointer stored at offset 0xdc of this object.
 // @fnv 0x009ac190
 // src: COMMUNITY 0x009ac190
-ReferencePayload* FUN_009ac190_object::Explosion_GetMagicCaster()
+ReferencePayload* Explosion_GetMagicCaster_Class::Explosion_GetMagicCaster()
 {
     return *reinterpret_cast<ReferenceNode**>(reinterpret_cast<char*>(this) + 0xdc);
 }
 
-namespace fnv_009c6160 {
+namespace fnv_MoveHavok {
 using ::NiAVObject;
 using ::bhkCollisionObject;
 using ::bhkWorld;
@@ -20942,7 +20980,7 @@ struct RefX
 };
 
 // @fnv 0x009c6160
-// src: COMMUNITY 0x009c6160
+// src: XBOX_RETAIL_PDB 0x009c6160
 // pdb: Projectile::MoveHavok | Projectile.obj | retail, upstream name already matches, high
 // pdb params: abForceRec
 // pdb locals: pcon, pcell, pw, poldW, pav, badd, poldAV, fwaterHeight, pcoll, pworldObject
@@ -20999,9 +21037,9 @@ void RefX::Projectile_MoveHavok(int abForceRec)
         }
     }
 }
-}  // namespace fnv_009c6160
+}  // namespace fnv_MoveHavok
 
-struct FUN_009d9f60_result
+struct CombatGroup_GetSearchCenter_result
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -21009,7 +21047,7 @@ struct FUN_009d9f60_result
     unsigned int unk0c;
 };
 
-struct FUN_009d9f60_shell
+struct CombatGroup_GetSearchCenter_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -21072,23 +21110,23 @@ struct FUN_009d9f60_shell
     unsigned int unkE8;
     unsigned int unkEc;
 
-    FUN_009d9f60_result unkF0;
+    CombatGroup_GetSearchCenter_result unkF0;
 
-    FUN_009d9f60_result* CombatGroup_GetSearchCenter(FUN_009d9f60_result* result);
+    CombatGroup_GetSearchCenter_result* CombatGroup_GetSearchCenter(CombatGroup_GetSearchCenter_result* result);
 };
 
 // Copies the unkF0 member into the caller-provided result struct and returns that pointer.
 // @fnv 0x009d9f60
 // src: COMMUNITY 0x009d9f60
-FUN_009d9f60_result* FUN_009d9f60_shell::CombatGroup_GetSearchCenter(FUN_009d9f60_result* result)
+CombatGroup_GetSearchCenter_result* CombatGroup_GetSearchCenter_Class::CombatGroup_GetSearchCenter(CombatGroup_GetSearchCenter_result* result)
 {
     *result = unkF0;
     return result;
 }
 
-namespace fnv_0055a430 {
-struct FUN_0055a430;
-typedef FUN_0055a430 Cls;
+namespace fnv_TESObjectREFR_0055a430 {
+struct TESObjectREFR_Class_0055a430;
+typedef TESObjectREFR_Class_0055a430 Cls;
 struct Obj40
 {
     void TESObjectCELL_RemoveReference(Cls*);
@@ -21411,12 +21449,12 @@ struct InnerObj
     virtual void v305();
     virtual void v306();
     virtual void Call4cc(Cls*);
-    InnerObj* FUN_008d8520();
+    InnerObj* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct N20
 {
-    N20* FUN_00726070();
-    InnerObj** FUN_006815c0();
+    N20* BSstrcat_00726070();
+    InnerObj** GetItem_Class_006815c0();
 };
 struct D38
 {
@@ -21424,18 +21462,18 @@ struct D38
 };
 struct N38
 {
-    N38* FUN_00726070();
-    D38** FUN_006815c0();
-    bool FUN_008256d0();
+    N38* BSstrcat_00726070();
+    D38** GetItem_Class_006815c0();
+    bool IsEmpty_Class_008256d0();
 };
 struct D30
 {
 };
 struct N30
 {
-    N30* FUN_00726070();
-    Cls** FUN_006815c0();
-    bool FUN_008256d0();
+    N30* BSstrcat_00726070();
+    Cls** GetItem_Class_006815c0();
+    bool IsEmpty_Class_008256d0();
 };
 struct D18
 {
@@ -21443,9 +21481,9 @@ struct D18
 };
 struct N18
 {
-    N18* FUN_00726070();
-    D18** FUN_006815c0();
-    bool FUN_008256d0();
+    N18* BSstrcat_00726070();
+    D18** GetItem_Class_006815c0();
+    bool IsEmpty_Class_008256d0();
 };
 struct Holder1c
 {
@@ -21453,14 +21491,14 @@ struct Holder1c
 };
 struct N1c
 {
-    N1c* FUN_00726070();
-    Holder1c** FUN_006815c0();
-    bool FUN_008256d0();
+    N1c* BSstrcat_00726070();
+    Holder1c** GetItem_Class_006815c0();
+    bool IsEmpty_Class_008256d0();
 };
 struct N40
 {
-    N40* FUN_00726070();
-    Holder1c** FUN_006815c0();
+    N40* BSstrcat_00726070();
+    Holder1c** GetItem_Class_006815c0();
 };
 struct EL
 {
@@ -21484,7 +21522,7 @@ struct EL
 EL* __fastcall BSFile_GetDevice(Cls*);
 struct Obj28
 {
-    Obj28* FUN_00586170();
+    Obj28* GetWorldTerrainManager();
     void ReleaseTree(Cls*);
 };
 struct Obj2c
@@ -21498,7 +21536,7 @@ struct ObjCell
 struct Sub18
 {
     void* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(int);
+    void Reset_Class_0066b0d0(int);
 };
 struct Sub64
 {
@@ -21516,7 +21554,7 @@ struct Obj6c
     void NavMeshObstacleManager_OnDoorRemove();
 };
 void __cdecl CheckWithinMultiBoundTask_CancelAttachment(unsigned int);
-void __cdecl FUN_00868270(Cls*);
+void __cdecl GarbageCollector_Remove(Cls*);
 void __cdecl BSDoorHavokController_ReleaseDoor(Cls*);
 void __cdecl Interface_ClearReferencePointers(Cls*);
 void __cdecl BGSDestructibleObjectForm_RemoveDestructibleObject(Cls*);
@@ -21525,29 +21563,29 @@ int __cdecl TESMain_GetDebugTextRef();
 void __cdecl Script_RemoveDelayedScriptActionReference(Cls*);
 void __cdecl TESMain_ClearDebugTextRef();
 Cls* __cdecl Interface_GetEnemyActor();
-void __cdecl FUN_007038b0(int);
+void __cdecl SetEnemyActor(int);
 struct G43c
 {
     void BSCriticalSection_Lock(int);
     void BSCriticalSection_Unlock();
 };
-extern G43c DAT_011e043c;
-extern int DAT_011ca28c;
+extern G43c g_kRefListChairBedLock;
+extern int g_uiFurnitureListExpiryTime;
 struct TimeG
 {
-    int FUN_00825c00();
+    int GetSection_00825c00();
 };
-extern TimeG DAT_011f6394;
+extern TimeG g_timeGlobal_011f6394_2;
 struct ProcL
 {
-    N20* FUN_0096e290();
+    N20* GetAliveActorList();
     void ProcessLists_ReferDestructorNullOut(Cls*);
     void ProcessLists_NullOutTargetRef(Cls*, int);
     void ProcessLists_NullOutActorInCrimeList(Cls*);
     void ProcessLists_RemoveReferenceMuzzleFlash(Cls*);
     void ProcessLists_FinishMagicHitEffect(Cls*);
 };
-extern ProcL DAT_011e0e80;
+extern ProcL g_processLists_011e0e80_2;
 struct Player
 {
     void PlayerCharacter_RemoveAllActionsForObject(Cls*);
@@ -21556,27 +21594,27 @@ struct Player
     void PlayerCharacter_ClearGrabObject();
     Cls* PlayerCharacter_GetGrabObject();
 };
-extern Player* DAT_011dea3c;
+extern Player* g_thePlayer_011dea3c_2;
 struct ObjA10
 {
     Obj905* TES_GetBedChairList(Cls**);
 };
-extern ObjA10* DAT_011dea10;
+extern ObjA10* g_TES_011dea10;
 struct Obj45c
 {
-    bool FUN_008a81c0();
+    bool GetVersion();
     void ExtraDismemberedLimbs_SetEaten(int);
     void TESSaveLoadGame_RemoveFormFromInitFormArray(Cls*);
 };
-extern Obj45c* DAT_011de45c;
+extern Obj45c* g_TESSaveLoadGame_011de45c_2;
 struct DHand
 {
     bool TESDataHandler_GetClearingData();
 };
-extern DHand* DAT_011c3f2c;
-struct FUN_00483630
+extern DHand* g_dataHandler_011c3f2c_2;
+struct TESForm_View
 {
-    virtual ~FUN_00483630();
+    virtual ~TESForm_View();
     int b00;
     int b04;
     int b08;
@@ -21588,9 +21626,9 @@ struct Base2
     virtual void vbase2();
     Obj40* TESChildCell_GetSaveParentCell();
 };
-struct FUN_004103b0
+struct ExtraDataList_Class_004103b0
 {
-    ~FUN_004103b0();
+    ~ExtraDataList_Class_004103b0();
     int m00;
     int m04;
     int m08;
@@ -21600,7 +21638,7 @@ struct FUN_004103b0
     int m18;
     int m1c;
 };
-struct FUN_0055a430 : FUN_00483630, Base2
+struct TESObjectREFR_Class_0055a430 : TESForm_View, Base2
 {
     int m1c;
     int m20;
@@ -21612,16 +21650,16 @@ struct FUN_0055a430 : FUN_00483630, Base2
     int m38;
     int m3c;
     Obj40* m40;
-    FUN_004103b0 m44;
+    ExtraDataList_Class_004103b0 m44;
     Sub64* m64;
     bool TESObjectREFR_IsFurniture();
-    int FUN_00401170();
+    int GetFormType_00401170();
     Cls* TESObjectREFR_GetOwner();
     void TESObjectREFR_RemoveOwner();
     Cls* BGSSaveFormBuffer_GetForm();
     bool TESForm_GetHasSpokenFlag();
     Obj28* TESObjectREFR_GetWorldSpace();
-    ObjCell* FUN_008d6f30();
+    ObjCell* GetParentCell_008d6f30_2();
     bool TESForm_GetTemporary();
     void TESObjectREFR_CleanUpTraps();
     Cls* TESObjectREFR_GetEnableStateParent();
@@ -21633,19 +21671,20 @@ struct FUN_0055a430 : FUN_00483630, Base2
     Cls* TESObjectREFR_GetLinkedRef();
     void TESObjectREFR_SetDelete(int);
     void TESObjectREFR_ClearData();
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool GetRefPersists_005653d0();
     bool TESObjectREFR_IsObstacle();
 
-    ~FUN_0055a430();
+    ~TESObjectREFR_Class_0055a430();
 };
 
 Obj905* __stdcall TESObjectCELL_GetAutoWaterReflectList(Cls**);
 Obj905* __stdcall TESObjectCELL_GetAutoWaterRefractList(Cls**);
 
 // @fnv 0x0055a430
+// src: XBOX_RETAIL_PDB 0x0055a430
 // pdb: TESObjectREFR::~TESObjectREFR | TESObjectREFR.obj | retail, call graph (shared callers), medium
 // pdb locals: pactlist, preflist, tempAutoEvent, ballow, plinkedref, pworld, pw, pdropper, pdroplist, pparent, plist, pashpile, pdata, ppersistparent
-Cls::~FUN_0055a430()
+Cls::~TESObjectREFR_Class_0055a430()
 {
     Cls* item;
     Cls* list2;
@@ -21669,26 +21708,26 @@ Cls::~FUN_0055a430()
     CheckWithinMultiBoundTask_CancelAttachment((unsigned int)this);
     if (TESObjectREFR_IsFurniture())
     {
-        DAT_011e043c.BSCriticalSection_Lock(0);
-        DAT_011ca28c = DAT_011f6394.FUN_00825c00();
-        for (val = DAT_011e0e80.FUN_0096e290(); val != 0; val = val->FUN_00726070())
+        g_kRefListChairBedLock.BSCriticalSection_Lock(0);
+        g_uiFurnitureListExpiryTime = g_timeGlobal_011f6394_2.GetSection_00825c00();
+        for (val = g_processLists_011e0e80_2.GetAliveActorList(); val != 0; val = val->BSstrcat_00726070())
         {
-            p10 = *val->FUN_006815c0();
+            p10 = *val->GetItem_Class_006815c0();
             if (p10 != 0)
             {
-                if (p10->FUN_008d8520() != 0)
+                if (p10->BSShaderNoLightingProperty_GetBaseTexture() != 0)
                 {
-                    p10->FUN_008d8520()->Call4cc(this);
+                    p10->BSShaderNoLightingProperty_GetBaseTexture()->Call4cc(this);
                 }
             }
         }
-        DAT_011e043c.BSCriticalSection_Unlock();
+        g_kRefListChairBedLock.BSCriticalSection_Unlock();
     }
-    if (FUN_00401170() == 0x27)
+    if (GetFormType_00401170() == 0x27)
     {
-        DAT_011ca28c = DAT_011f6394.FUN_00825c00();
+        g_uiFurnitureListExpiryTime = g_timeGlobal_011f6394_2.GetSection_00825c00();
     }
-    FUN_00868270(this);
+    GarbageCollector_Remove(this);
     if (BGSSaveFormBuffer_GetForm() != 0)
     {
         if (BGSSaveFormBuffer_GetForm()->TESForm_GetHasSpokenFlag())
@@ -21696,30 +21735,30 @@ Cls::~FUN_0055a430()
             p28 = TESObjectREFR_GetWorldSpace();
             if (p28 != 0)
             {
-                if (p28->FUN_00586170() != 0)
+                if (p28->GetWorldTerrainManager() != 0)
                 {
-                    p28->FUN_00586170()->ReleaseTree(this);
+                    p28->GetWorldTerrainManager()->ReleaseTree(this);
                 }
             }
         }
     }
     if (m64 != 0)
     {
-        it18 = FUN_008d6f30() != 0 ? FUN_008d6f30()->TESObjectCELL_GetbhkWorld() : 0;
+        it18 = GetParentCell_008d6f30_2() != 0 ? GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld() : 0;
         if (it18 != 0)
         {
             it18->bhkWorld_RemoveBody(m64->m18.Modelloader_GetReferencedThis());
         }
-        m64->m18.FUN_0066b0d0(0);
+        m64->m18.Reset_Class_0066b0d0(0);
     }
-    saved3 = DAT_011de45c->FUN_008a81c0();
-    DAT_011de45c->ExtraDismemberedLimbs_SetEaten(0);
+    saved3 = g_TESSaveLoadGame_011de45c_2->GetVersion();
+    g_TESSaveLoadGame_011de45c_2->ExtraDismemberedLimbs_SetEaten(0);
     if (!TESForm_GetTemporary())
     {
         TESObjectREFR_CleanUpTraps();
         BSDoorHavokController_ReleaseDoor(this);
-        DAT_011de45c->TESSaveLoadGame_RemoveFormFromInitFormArray(this);
-        if (!DAT_011c3f2c->TESDataHandler_GetClearingData())
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_RemoveFormFromInitFormArray(this);
+        if (!g_dataHandler_011c3f2c_2->TESDataHandler_GetClearingData())
         {
             data = TESObjectREFR_GetEnableStateParent();
             if (data != 0)
@@ -21727,9 +21766,9 @@ Cls::~FUN_0055a430()
                 BSFile_GetDevice(data)->ExtraDataList_RemoveEnableStateChild(this);
             }
             head = TESObjectREFR_GetEnableStateChildList();
-            while (head != 0 && !head->FUN_008256d0())
+            while (head != 0 && !head->IsEmpty_Class_008256d0())
             {
-                (*head->FUN_006815c0())->TESObjectREFR_SetEnableStateParent(0);
+                (*head->GetItem_Class_006815c0())->TESObjectREFR_SetEnableStateParent(0);
                 head = TESObjectREFR_GetEnableStateChildList();
             }
         }
@@ -21739,26 +21778,26 @@ Cls::~FUN_0055a430()
             BSFile_GetDevice(walk)->ExtraDataList_RemoveDroppedItem(this);
         }
         link3 = BSFile_GetDevice(this)->ExtraDataList_GetDroppedItemList();
-        while (link3 != 0 && !link3->FUN_008256d0())
+        while (link3 != 0 && !link3->IsEmpty_Class_008256d0())
         {
-            BSFile_GetDevice(*link3->FUN_006815c0())->ExtraDataList_SetItemDropper(0);
-            if ((*link3->FUN_006815c0())->TESObjectREFR_GetOwner() == this)
+            BSFile_GetDevice(*link3->GetItem_Class_006815c0())->ExtraDataList_SetItemDropper(0);
+            if ((*link3->GetItem_Class_006815c0())->TESObjectREFR_GetOwner() == this)
             {
-                (*link3->FUN_006815c0())->TESObjectREFR_RemoveOwner();
+                (*link3->GetItem_Class_006815c0())->TESObjectREFR_RemoveOwner();
             }
-            link3 = link3->FUN_00726070();
+            link3 = link3->BSstrcat_00726070();
         }
-        if (!DAT_011c3f2c->TESDataHandler_GetClearingData())
+        if (!g_dataHandler_011c3f2c_2->TESDataHandler_GetClearingData())
         {
             obj = BSFile_GetDevice(this)->ExtraDataList_GetAshPileRef();
             if (obj != 0)
             {
                 BSFile_GetDevice(obj)->ExtraDataList_SetAshPileRef(0);
             }
-            for (entry = BSFile_GetDevice(this)->ExtraDataList_GetReflectorRefs(); entry != 0 && *entry->FUN_006815c0() != 0;)
+            for (entry = BSFile_GetDevice(this)->ExtraDataList_GetReflectorRefs(); entry != 0 && *entry->GetItem_Class_006815c0() != 0;)
             {
-                elem_2 = *entry->FUN_006815c0();
-                entry = entry->FUN_00726070();
+                elem_2 = *entry->GetItem_Class_006815c0();
+                entry = entry->BSstrcat_00726070();
                 BSFile_GetDevice(elem_2->f0)->ExtraDataList_SetReflectsRef(this, 0);
                 BSFile_GetDevice(elem_2->f0)->ExtraDataList_SetRefractsRef(this, 0);
             }
@@ -21769,36 +21808,36 @@ Cls::~FUN_0055a430()
             TESObjectCELL_GetAutoWaterRefractList(&list2)->RemoveMatchingItem();
             if (GetTargeted())
             {
-                switch (FUN_00401170())
+                switch (GetFormType_00401170())
                 {
                 case 0x3b:
                 case 0x3c:
-                    DAT_011dea3c->PlayerCharacter_RemoveAllActionsForObject(this);
+                    g_thePlayer_011dea3c_2->PlayerCharacter_RemoveAllActionsForObject(this);
                     break;
                 default:
-                    DAT_011e0e80.ProcessLists_ReferDestructorNullOut(this);
-                    DAT_011dea3c->PlayerCharacter_RemoveAllActionsForObject(this);
-                    DAT_011e0e80.ProcessLists_NullOutTargetRef(this, 1);
-                    DAT_011e0e80.ProcessLists_NullOutActorInCrimeList(this);
-                    DAT_011e0e80.ProcessLists_RemoveReferenceMuzzleFlash(this);
+                    g_processLists_011e0e80_2.ProcessLists_ReferDestructorNullOut(this);
+                    g_thePlayer_011dea3c_2->PlayerCharacter_RemoveAllActionsForObject(this);
+                    g_processLists_011e0e80_2.ProcessLists_NullOutTargetRef(this, 1);
+                    g_processLists_011e0e80_2.ProcessLists_NullOutActorInCrimeList(this);
+                    g_processLists_011e0e80_2.ProcessLists_RemoveReferenceMuzzleFlash(this);
                     break;
                 }
             }
             if (!TESObjectREFR_IsProjectile())
             {
-                DAT_011e0e80.ProcessLists_FinishMagicHitEffect(this);
+                g_processLists_011e0e80_2.ProcessLists_FinishMagicHitEffect(this);
             }
         }
         if (TESForm_IsRecentPCDrop())
         {
-            DAT_011dea3c->PlayerCharacter_ClearDroppedReference(this);
+            g_thePlayer_011dea3c_2->PlayerCharacter_ClearDroppedReference(this);
         }
-        if (!DAT_011c3f2c->TESDataHandler_GetClearingData())
+        if (!g_dataHandler_011c3f2c_2->TESDataHandler_GetClearingData())
         {
             if (TESObjectREFR_IsFurniture())
             {
                 item = this;
-                DAT_011dea10->TES_GetBedChairList(&item)->RemoveMatchingItem();
+                g_TES_011dea10->TES_GetBedChairList(&item)->RemoveMatchingItem();
             }
         }
         if (TESForm_GetDestructible())
@@ -21812,22 +21851,22 @@ Cls::~FUN_0055a430()
         BSFile_GetDevice(aTmp68)->ExtraDataList_RemoveLinkedRefChild(this);
     }
     iterX = BSFile_GetDevice(this)->ExtraDataList_GetLinkedRefChildren();
-    while (iterX != 0 && !iterX->FUN_008256d0())
+    while (iterX != 0 && !iterX->IsEmpty_Class_008256d0())
     {
-        (*iterX->FUN_006815c0())->TESObjectREFR_SetLinkedRef(0);
-        iterX = iterX->FUN_00726070();
+        (*iterX->GetItem_Class_006815c0())->TESObjectREFR_SetLinkedRef(0);
+        iterX = iterX->BSstrcat_00726070();
     }
     temp2 = BSFile_GetDevice(this)->ExtraDataList_GetActivateParentList();
-    while (temp2 != 0 && !temp2->FUN_008256d0())
+    while (temp2 != 0 && !temp2->IsEmpty_Class_008256d0())
     {
-        BSFile_GetDevice((*temp2->FUN_006815c0())->f0)->ExtraDataList_RemoveActivateRefChild(this);
-        temp2 = temp2->FUN_00726070();
+        BSFile_GetDevice((*temp2->GetItem_Class_006815c0())->f0)->ExtraDataList_RemoveActivateRefChild(this);
+        temp2 = temp2->BSstrcat_00726070();
     }
     temp2 = BSFile_GetDevice(this)->ExtraDataList_GetActivateRefChildren();
-    while (temp2 != 0 && !temp2->FUN_008256d0())
+    while (temp2 != 0 && !temp2->IsEmpty_Class_008256d0())
     {
-        BSFile_GetDevice((*temp2->FUN_006815c0())->f0)->ExtraDataList_RemoveActivateParent(this);
-        temp2 = temp2->FUN_00726070();
+        BSFile_GetDevice((*temp2->GetItem_Class_006815c0())->f0)->ExtraDataList_RemoveActivateParent(this);
+        temp2 = temp2->BSstrcat_00726070();
     }
     TESObjectREFR_SetDelete(1);
     TESObjectREFR_ClearData();
@@ -21835,11 +21874,11 @@ Cls::~FUN_0055a430()
     {
         m40->TESObjectCELL_RemoveReference(this);
     }
-    if (TESObjectREFR_GetRefPersists_005653d0())
+    if (GetRefPersists_005653d0())
     {
-        if (DAT_011c3f2c != 0)
+        if (g_dataHandler_011c3f2c_2 != 0)
         {
-            if (!DAT_011c3f2c->TESDataHandler_GetClearingData())
+            if (!g_dataHandler_011c3f2c_2->TESDataHandler_GetClearingData())
             {
                 p4c = Base2::TESChildCell_GetSaveParentCell();
                 if (p4c != 0)
@@ -21858,7 +21897,7 @@ Cls::~FUN_0055a430()
     }
     if (BGSSaveFormBuffer_GetForm() != 0)
     {
-        if (BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x1c)
+        if (BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x1c)
         {
             GetNavMeshObstacleManager(this)->NavMeshObstacleManager_OnDoorRemove();
         }
@@ -21868,38 +21907,38 @@ Cls::~FUN_0055a430()
     {
         TESMain_ClearDebugTextRef();
     }
-    if (!DAT_011c3f2c->TESDataHandler_GetClearingData())
+    if (!g_dataHandler_011c3f2c_2->TESDataHandler_GetClearingData())
     {
         if (Interface_GetEnemyActor() == this)
         {
-            FUN_007038b0(0);
+            SetEnemyActor(0);
         }
-        if (DAT_011dea3c != 0)
+        if (g_thePlayer_011dea3c_2 != 0)
         {
-            DAT_011dea3c->PlayerCharacter_RemoveConflictingObject(this);
+            g_thePlayer_011dea3c_2->PlayerCharacter_RemoveConflictingObject(this);
         }
     }
-    if (DAT_011dea3c->PlayerCharacter_GetGrabObject() == this)
+    if (g_thePlayer_011dea3c_2->PlayerCharacter_GetGrabObject() == this)
     {
-        DAT_011dea3c->PlayerCharacter_ClearGrabObject();
+        g_thePlayer_011dea3c_2->PlayerCharacter_ClearGrabObject();
     }
-    DAT_011de45c->ExtraDismemberedLimbs_SetEaten(saved3);
+    g_TESSaveLoadGame_011de45c_2->ExtraDismemberedLimbs_SetEaten(saved3);
 }
-}  // namespace fnv_0055a430
+}  // namespace fnv_TESObjectREFR_0055a430
 
 
-struct BoundObject_55ae70
+struct TESObjectREFR_BoundObject
 {
     unsigned int GetSaveFormID();
 };
 
 
 // Save DATA stores the reference position and rotation as two trivially copied NiPoint3 values.
-struct RefrPosData_55ae70
+struct TESObjectREFR_RefrPosData
 {
     NiPoint3 pos;
     NiPoint3 rot;
-    RefrPosData_55ae70();
+    TESObjectREFR_RefrPosData();
     void SwapEndian();
 };
 
@@ -21909,7 +21948,7 @@ void SaveChunkEmpty(unsigned int type);
 void SaveChunkData(unsigned int type, void* data, unsigned int size);
 bool IsSaveBigEndian();
 
-struct RefrSave_55ae70
+struct TESForm_RefrSave
 {
     int unk00;
     int unk04;
@@ -21919,7 +21958,7 @@ struct RefrSave_55ae70
     int unk14;
     int unk18;
     int unk1C;
-    BoundObject_55ae70* baseForm;
+    TESObjectREFR_BoundObject* baseForm;
     NiPoint3 rot;
     NiPoint3 pos;
     float m_fObjectScale;
@@ -21933,10 +21972,10 @@ struct RefrSave_55ae70
 };
 
 // @fnv 0x0055ae70
-// src: COMMUNITY 0x0055ae70
+// src: XBOX_RETAIL_PDB 0x0055ae70
 // pdb: TESObjectREFR::Save | TESObjectREFR.obj | retail, vtable slot, high
 // pdb locals: iRefID, refPosRot
-void RefrSave_55ae70::TESObjectREFR_SaveAlt()
+void TESForm_RefrSave::TESObjectREFR_SaveAlt()
 {
     BeginSave();
     if (IsDeleted())
@@ -21946,7 +21985,7 @@ void RefrSave_55ae70::TESObjectREFR_SaveAlt()
     }
     unsigned int id3 = baseForm->GetSaveFormID();
     SaveChunkU(0x454d414e, id3);
-    ((void (__thiscall *)(::ExtraDataList*))FNV2062_ExtraDataList_FUN_00412970)(GetExtraList());
+    ((void (__thiscall *)(::ExtraDataList*))WriteToSave)(GetExtraList());
     if (m_fObjectScale != 1.0)
     {
         SaveChunkF(0x4c435358, m_fObjectScale);
@@ -21955,7 +21994,7 @@ void RefrSave_55ae70::TESObjectREFR_SaveAlt()
     {
         SaveChunkEmpty(0x4d414e4f);
     }
-    RefrPosData_55ae70 data;
+    TESObjectREFR_RefrPosData data;
     data.pos = pos;
     data.rot = rot;
     if (IsSaveBigEndian())
@@ -22050,44 +22089,44 @@ struct DebugForm
     virtual void v74();
     virtual void v75();
     virtual const char* name();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     const char* TESForm_GetFormTypeString();
 };
-struct FUN_00406f90_this;
-int BSStringT_char_SPrintF(FUN_00406f90_this*, const char*, ...);
+struct BSStringT_char;
+int BSStringT_char_SPrintF(BSStringT_char*, const char*, ...);
 int sprintf(char*, const char*, ...);
 struct DebugReference
 {
     DebugForm* GetObjectReference();
     DebugForm* TESObjectREFR_GetWorldSpace();
     DebugForm* GetParentCell();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     const char* retn_empty_string();
     const char* TESForm_GetFormTypeString();
-    void TESObjectREFR_GetFormDetailedString(FUN_00406f90_this* aString);
+    void TESObjectREFR_GetFormDetailedString(BSStringT_char* aString);
 };
 // @fnv 0x0055d540
-// src: XBOX_PDB 0x0055d540
+// src: XBOX_RETAIL_PDB 0x0055d540
 // pdb: TESObjectREFR::GetFormDetailedString | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: aString
 // pdb locals: pbasestring, pcell, pbase, pworldstring, cellString, pworld
-void DebugReference::TESObjectREFR_GetFormDetailedString(FUN_00406f90_this* aString)
+void DebugReference::TESObjectREFR_GetFormDetailedString(BSStringT_char* aString)
 {
     char worldText[260];
     worldText[0] = 0;
     DebugForm* object = GetObjectReference();
     if (object)
-        sprintf(worldText, " to %s form '%s' (%08X)", object->TESForm_GetFormTypeString(), object->name(), object->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        sprintf(worldText, " to %s form '%s' (%08X)", object->TESForm_GetFormTypeString(), object->name(), object->GetFormID_0084e3a0_2());
     char objectText[260];
     objectText[0] = 0;
     DebugForm* world = TESObjectREFR_GetWorldSpace();
     if (world)
-        sprintf(objectText, " in WorldSpace '%s' (%08X)", world->name(), world->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        sprintf(objectText, " in WorldSpace '%s' (%08X)", world->name(), world->GetFormID_0084e3a0_2());
     StrMem cellText;
     DebugForm* cell = GetParentCell();
     if (cell)
         cell->describe(&cellText);
-    BSStringT_char_SPrintF(aString, "%s Form '%s' (%08X)%s in Cell %s", TESForm_GetFormTypeString(), retn_empty_string(), GetHavokWorldObjectCountInSceneGraph_0084e3a0(), worldText,
+    BSStringT_char_SPrintF(aString, "%s Form '%s' (%08X)%s in Cell %s", TESForm_GetFormTypeString(), retn_empty_string(), GetFormID_0084e3a0_2(), worldText,
                  (const char*)cellText);
 }
 
@@ -22097,13 +22136,13 @@ struct InitVector
     float x, y, z;
     void ScaleComponents(float);
 };
-extern InitVector DAT_011f426c;
+extern InitVector ZERO_011f426c;
 struct InitComponent
 {
-    bool FUN_0047cdb0();
+    bool GetUsesLeveledTemplate();
     void CalcTemplateForRef(InitReference*);
     bool TESActorBaseData_GetRunsInLow();
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct InitBase
 {
@@ -22216,36 +22255,36 @@ struct InitBase
     unsigned unk78;
     unsigned unk7c;
     InitComponent component80;
-    int FUN_00401170();
-    bool FUN_00440d80();
-    bool FUN_00440da0();
+    int GetFormType_00401170();
+    bool IsDeleted_00440d80_2();
+    bool GetDisabled_00440da0_2();
     bool TESForm_GetHasSpokenFlag();
-    const char* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    const char* GetFormID_0084e3a0_2();
 };
 struct InitScaleExtra
 {
     float x, y, z;
     InitScaleExtra();
-    InitVector* FUN_006815c0();
+    InitVector* GetItem_Class_006815c0();
     void SetPosition(const InitVector&);
 };
 struct InitExtraList
 {
     void ExtraDataList_InitItem(InitReference*);
     float ExtraDataList_GetHealthPerc();
-    void FUN_00419970(float);
+    void SetHealth(float);
     short ExtraDataList_GetCount();
     void ExtraDataList_SetCount(int);
     void ExtraDataList_SetMultiBoundData(InitScaleExtra*);
     void* BaseExtraList_GetExtraData(int);
-    void BaseExtraList_RemoveExtra_00410140(int);
-    void FUN_0041aeb0();
+    void BaseExtraList_RemoveExtra(int);
+    void RemoveContainerChanges();
 };
 struct InitCell
 {
     void TESWorldSpace_AddMultiBoundRef(InitReference*);
-    struct InitPending* FUN_00586170(InitReference*, bool);
-    const char* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    struct InitPending* GetWorldTerrainManager(InitReference*, bool);
+    const char* GetFormID_0084e3a0_2();
     virtual void CellSlot0();
     virtual void CellSlot1();
     virtual void CellSlot2();
@@ -22343,10 +22382,10 @@ struct InitActorBase
 struct InitProcess
 {
     void TESObjectCELL_LowerVisibleDistantCount();
-    bool FUN_00425fd0();
-    const char* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    int FUN_00544c30();
-    int FUN_00544c60();
+    bool GetSeenData();
+    const char* GetFormID_0084e3a0_2();
+    int GetDataX();
+    int GetDataY();
     virtual void ProcessSlot0();
     virtual void ProcessSlot1();
     virtual void ProcessSlot2();
@@ -22722,62 +22761,62 @@ struct InitReference
     InitVector rotation;
     InitVector position;
 
-    bool FUN_004013e0();
+    bool IsFormInitialized();
     InitBase* BGSSaveFormBuffer_GetForm();
     InitExtraList* BSFile_GetDevice();
     bool TESObjectREFR_IsMultiBoundRef();
-    float TESObjectREFR_GetScale_00567400();
+    float GetScale_00567400();
     InitScaleExtra* TESObjectREFR_GetMultiBoundData();
     void TESObjectREFR_SetScale(float);
     InitCell* TESObjectREFR_GetWorldSpace();
     bool TESObjectREFR_IsDead(int);
-    void FUN_008a1800(int);
+    void Actor_SetLifeState(int);
     InitBase* Actor_GetClass();
-    InitActorBase* FUN_004181e0();
+    InitActorBase* Actor_GetActorBase();
     bool TESObjectREFR_HasLeveledCreatureCalced();
     bool TESObjectREFR_CanBeMoved();
     InitReference* TESObjectREFR_GetEnableStateParent();
-    bool FUN_0056aa70();
-    bool FUN_00440da0();
+    bool GetEnableStateInverse();
+    bool GetDisabled_00440da0_2();
     void TESForm_SetDisabled(bool);
     bool TESObjectREFR_GetVisibleDistant();
-    InitProcess* FUN_008d6f30();
+    InitProcess* GetParentCell_008d6f30_2();
     void TESObjectREFR_UpdateEnableStateChildrenFlagsRecursive();
-    void FUN_004846a0(bool);
-    void FUN_00484ab0(bool);
-    const char* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void SetDestructible_004846a0(bool);
+    void SetInitializationState_00484ab0(bool);
+    const char* GetFormID_0084e3a0_2();
     unsigned retn_empty_string();
     void TESObjectREFR_InitScript();
-    void FUN_0046a010(int);
+    void SetLoaded_0046a010(int);
     void TESObjectREFR_InitItem();
 };
-bool FUN_004fede0(InitBase*, int);
-void FUN_004ff150(InitReference*);
+bool BGSTalkingActivator_IsRadioStation(InitBase*, int);
+void AddRadioStation(InitReference*);
 int MessageHandler_QWarningCount();
 void MessageHandler_IncDisableWarningCount(bool);
 void MessageHandler_SetWarningCount(int);
 void Warning_005b5e40(const char*, ...);
-int FUN_00ec7595(double);
-int FUN_00ec75b1(double);
-unsigned FUN_004873d0(InitBase*);
+int _FNV_Finite(double);
+int _FNV_IsNaN(double);
+unsigned GetFormHealth(InitBase*);
 struct InitEventManager
 {
     void ProcessLists_RemoveReference(InitReference*, int);
 };
 struct InitModeManager
 {
-    bool FUN_004623f0(bool);
+    bool SetThreadAllowChanges(bool);
 };
-extern InitModeManager* DAT_011ddf38;
+extern InitModeManager* g_BGSSaveLoadGame_011ddf38;
 struct InitToggle
 {
-    bool FUN_0047c850();
-    void FUN_004534f0(bool);
+    bool GetCanBeAllRaces();
+    void Revert_004534f0(bool);
 };
-extern InitToggle* DAT_011de45c;
-extern InitReference* DAT_011dea3c;
+extern InitToggle* g_TESSaveLoadGame_011de45c_2;
+extern InitReference* g_thePlayer_011dea3c_2;
 float GamePlayFormulas_GetActorRunSpeed(void*, int, int, int, int, int, int);
-float FUN_004b1480(float);
+float ClampAngle(float);
 struct InitSelection
 {
     void InventoryChanges_InitLeveledItems();
@@ -22785,7 +22824,7 @@ struct InitSelection
     void InventoryChanges_InitScripts();
     bool InventoryChanges_IsEmpty();
 };
-InitSelection* FUN_004bf220(InitReference*);
+InitSelection* GetInventoryChanges(InitReference*);
 void* __fastcall TESObjectREFR_HasContainer(InitReference*);
 struct InitPending
 {
@@ -22793,21 +22832,21 @@ struct InitPending
 };
 // Initializes a reference: validates base/position/rotation, applies health, scale and actor state, then reports any errors gathered during InitItem.
 // @fnv 0x0055d760
-// src: XBOX_PDB 0x0055d760
+// src: XBOX_RETAIL_PDB 0x0055d760
 // pdb: TESObjectREFR::InitItem | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb locals: fperc, pActor, ballowChanges, pCont, iprevwarnings, irefwarnings, pactlist, pdata, fbasehealth, pworld, ext, pactorbase, bisguard, pc, fplayerRunSpeed, penableparent, brestore, pinventory
 void InitReference::TESObjectREFR_InitItem()
 {
-    if (FUN_004013e0())
+    if (IsFormInitialized())
         return;
-    if (FUN_004fede0(BGSSaveFormBuffer_GetForm(), 0))
-        FUN_004ff150(this);
+    if (BGSTalkingActivator_IsRadioStation(BGSSaveFormBuffer_GetForm(), 0))
+        AddRadioStation(this);
     int previousDebug = MessageHandler_QWarningCount();
     MessageHandler_IncDisableWarningCount(true);
     MessageHandler_SetWarningCount(0);
     if (base)
     {
-        switch (base->FUN_00401170())
+        switch (base->GetFormType_00401170())
         {
         case 44:
         case 45:
@@ -22816,32 +22855,32 @@ void InitReference::TESObjectREFR_InitItem()
             break;
         }
     }
-    if (base && base->FUN_00440d80())
+    if (base && base->IsDeleted_00440d80_2())
         SetSpecial(true);
-    if (!FUN_00ec7595(position.x) || !FUN_00ec7595(position.y) || !FUN_00ec7595(position.z) ||
-        FUN_00ec75b1(position.x) || FUN_00ec75b1(position.y) || FUN_00ec75b1(position.z))
+    if (!_FNV_Finite(position.x) || !_FNV_Finite(position.y) || !_FNV_Finite(position.z) ||
+        _FNV_IsNaN(position.x) || _FNV_IsNaN(position.y) || _FNV_IsNaN(position.z))
     {
         Warning_005b5e40("MASTERFILE: Corrupt location found on reference, setting to (0, 0, 0).");
-        position = DAT_011f426c;
+        position = ZERO_011f426c;
     }
-    if (!FUN_00ec7595(rotation.x) || !FUN_00ec7595(rotation.y) || !FUN_00ec7595(rotation.z) ||
-        FUN_00ec75b1(rotation.x) || FUN_00ec75b1(rotation.y) || FUN_00ec75b1(rotation.z))
+    if (!_FNV_Finite(rotation.x) || !_FNV_Finite(rotation.y) || !_FNV_Finite(rotation.z) ||
+        _FNV_IsNaN(rotation.x) || _FNV_IsNaN(rotation.y) || _FNV_IsNaN(rotation.z))
     {
         Warning_005b5e40("MASTERFILE: Corrupt angle found on reference, setting to (0, 0, 0).");
-        rotation = DAT_011f426c;
+        rotation = ZERO_011f426c;
     }
     BSFile_GetDevice()->ExtraDataList_InitItem(this);
     float health = BSFile_GetDevice()->ExtraDataList_GetHealthPerc();
     if (health != 1.0)
     {
-        float maximum = (float)FUN_004873d0(BGSSaveFormBuffer_GetForm());
-        BSFile_GetDevice()->FUN_00419970(health * maximum);
+        float maximum = (float)GetFormHealth(BGSSaveFormBuffer_GetForm());
+        BSFile_GetDevice()->SetHealth(health * maximum);
     }
-    if (BGSSaveFormBuffer_GetForm()->FUN_00401170() == 41 && BSFile_GetDevice()->ExtraDataList_GetCount() == 1)
-        BSFile_GetDevice()->ExtraDataList_SetCount(BGSSaveFormBuffer_GetForm()->component80.FUN_00401170());
+    if (BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 41 && BSFile_GetDevice()->ExtraDataList_GetCount() == 1)
+        BSFile_GetDevice()->ExtraDataList_SetCount(BGSSaveFormBuffer_GetForm()->component80.GetFormType_00401170());
     if (TESObjectREFR_IsMultiBoundRef())
     {
-        if (TESObjectREFR_GetScale_00567400() != 1.0)
+        if (GetScale_00567400() != 1.0)
         {
             InitScaleExtra* scale = TESObjectREFR_GetMultiBoundData();
             if (!scale)
@@ -22849,8 +22888,8 @@ void InitReference::TESObjectREFR_InitItem()
                 scale = new InitScaleExtra;
                 BSFile_GetDevice()->ExtraDataList_SetMultiBoundData(scale);
             }
-            InitVector offset = *scale->FUN_006815c0();
-            offset.ScaleComponents(TESObjectREFR_GetScale_00567400());
+            InitVector offset = *scale->GetItem_Class_006815c0();
+            offset.ScaleComponents(GetScale_00567400());
             scale->SetPosition(offset);
             TESObjectREFR_SetScale(1.0f);
         }
@@ -22867,92 +22906,92 @@ void InitReference::TESObjectREFR_InitItem()
             actor103->InitializeActor();
         if (!actor103->HasActorState() && TESObjectREFR_IsDead(0))
         {
-            actor103->FUN_008a1800(2);
-            ((InitEventManager*)&DAT_011e0e80)->ProcessLists_RemoveReference(actor103, 3);
+            actor103->Actor_SetLifeState(2);
+            ((InitEventManager*)&g_processLists_011e0e80_2)->ProcessLists_RemoveReference(actor103, 3);
         }
         if (actor103->IsNPC())
         {
             InitBase* npc = actor103->Actor_GetClass();
             bool flag = false;
             if (npc)
-                flag = npc->FUN_00440da0();
+                flag = npc->GetDisabled_00440da0_2();
             actor103->SetTemplateFlag(flag);
         }
-        InitActorBase* actorBase = actor103->FUN_004181e0();
-        if (actorBase->data.FUN_0047cdb0() && !TESObjectREFR_HasLeveledCreatureCalced())
+        InitActorBase* actorBase = actor103->Actor_GetActorBase();
+        if (actorBase->data.GetUsesLeveledTemplate() && !TESObjectREFR_HasLeveledCreatureCalced())
             actorBase->data.CalcTemplateForRef(this);
         actor103->SetEssential(actorBase->data.TESActorBaseData_GetRunsInLow());
-        if (actor103 == DAT_011dea3c)
+        if (actor103 == g_thePlayer_011dea3c_2)
         {
-            float value = GamePlayFormulas_GetActorRunSpeed(DAT_011dea3c ? (char*)DAT_011dea3c + 0xa4 : 0, 0, 0, 0, 1, 0, 0);
+            float value = GamePlayFormulas_GetActorRunSpeed(g_thePlayer_011dea3c_2 ? (char*)g_thePlayer_011dea3c_2 + 0xa4 : 0, 0, 0, 0, 1, 0, 0);
             bhkCharacterController_SetGravFrictDampSpeed(value);
         }
     }
     else if (TESObjectREFR_CanBeMoved())
-        SetReferenceVector(DAT_011f426c);
-    bool previousMode = DAT_011ddf38->FUN_004623f0(true);
-    if (!DAT_011de45c->FUN_0047c850() || DAT_011de45c->FUN_0047c850())
+        SetReferenceVector(ZERO_011f426c);
+    bool previousMode = g_BGSSaveLoadGame_011ddf38->SetThreadAllowChanges(true);
+    if (!g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces() || g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces())
     {
         InitReference* linked = TESObjectREFR_GetEnableStateParent();
         if (linked)
         {
-            bool previousToggle = DAT_011de45c->FUN_0047c850();
-            if (!DAT_011de45c->FUN_0047c850())
-                DAT_011de45c->FUN_004534f0(false);
-            if (FUN_0056aa70())
-                TESForm_SetDisabled(!linked->FUN_00440da0());
+            bool previousToggle = g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces();
+            if (!g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces())
+                g_TESSaveLoadGame_011de45c_2->Revert_004534f0(false);
+            if (GetEnableStateInverse())
+                TESForm_SetDisabled(!linked->GetDisabled_00440da0_2());
             else
-                TESForm_SetDisabled(linked->FUN_00440da0());
-            if (FUN_00440da0() && TESObjectREFR_GetVisibleDistant() && FUN_008d6f30())
-                FUN_008d6f30()->TESObjectCELL_LowerVisibleDistantCount();
-            DAT_011de45c->FUN_004534f0(previousToggle);
+                TESForm_SetDisabled(linked->GetDisabled_00440da0_2());
+            if (GetDisabled_00440da0_2() && TESObjectREFR_GetVisibleDistant() && GetParentCell_008d6f30_2())
+                GetParentCell_008d6f30_2()->TESObjectCELL_LowerVisibleDistantCount();
+            g_TESSaveLoadGame_011de45c_2->Revert_004534f0(previousToggle);
         }
     }
     TESObjectREFR_UpdateEnableStateChildrenFlagsRecursive();
-    DAT_011ddf38->FUN_004623f0(previousMode);
-    FUN_004846a0(BGSDestructibleObjectForm_IsDestructible(base));
-    rotation.z = FUN_004b1480(rotation.z);
-    FUN_00484ab0(true);
-    if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->FUN_00401170() != 40 && BSFile_GetDevice()->BaseExtraList_GetExtraData(110))
-        BSFile_GetDevice()->BaseExtraList_RemoveExtra_00410140(110);
+    g_BGSSaveLoadGame_011ddf38->SetThreadAllowChanges(previousMode);
+    SetDestructible_004846a0(BGSDestructibleObjectForm_IsDestructible(base));
+    rotation.z = ClampAngle(rotation.z);
+    SetInitializationState_00484ab0(true);
+    if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() != 40 && BSFile_GetDevice()->BaseExtraList_GetExtraData(110))
+        BSFile_GetDevice()->BaseExtraList_RemoveExtra(110);
     MessageHandler_IncDisableWarningCount(false);
     int errors = MessageHandler_QWarningCount();
     MessageHandler_SetWarningCount(previousDebug);
     if (errors)
     {
-        if (FUN_008d6f30() && FUN_008d6f30()->FUN_00425fd0())
+        if (GetParentCell_008d6f30_2() && GetParentCell_008d6f30_2()->GetSeenData())
             Warning_005b5e40(
                 "MASTERFILE: Errors were encountered during InitItem for reference:\n\nBase: '%s' (%08X)\nRef: '%s' (%08X)\nCell: '%s' (%08X)\n\nSee Warnings file for more information.",
-                BGSSaveFormBuffer_GetForm()->DebugName(), BGSSaveFormBuffer_GetForm()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), retn_empty_string(), GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
-                FUN_008d6f30()->DebugName(), FUN_008d6f30()->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-        else if (FUN_008d6f30())
+                BGSSaveFormBuffer_GetForm()->DebugName(), BGSSaveFormBuffer_GetForm()->GetFormID_0084e3a0_2(), retn_empty_string(), GetFormID_0084e3a0_2(),
+                GetParentCell_008d6f30_2()->DebugName(), GetParentCell_008d6f30_2()->GetFormID_0084e3a0_2());
+        else if (GetParentCell_008d6f30_2())
             Warning_005b5e40(
                 "MASTERFILE: Errors were encountered during InitItem for reference:\n\nBase: '%s' (%08X)\nRef: '%s' (%08X)\nCell: '%s' (%08X) (%i, %i) in world '%s' (%08X) \n\nSee Warnings file for more information.",
-                BGSSaveFormBuffer_GetForm()->DebugName(), BGSSaveFormBuffer_GetForm()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), retn_empty_string(), GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
-                FUN_008d6f30()->DebugName(), FUN_008d6f30()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), FUN_008d6f30()->FUN_00544c30(),
-                FUN_008d6f30()->FUN_00544c60(), TESObjectREFR_GetWorldSpace()->DebugName(), TESObjectREFR_GetWorldSpace()->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                BGSSaveFormBuffer_GetForm()->DebugName(), BGSSaveFormBuffer_GetForm()->GetFormID_0084e3a0_2(), retn_empty_string(), GetFormID_0084e3a0_2(),
+                GetParentCell_008d6f30_2()->DebugName(), GetParentCell_008d6f30_2()->GetFormID_0084e3a0_2(), GetParentCell_008d6f30_2()->GetDataX(),
+                GetParentCell_008d6f30_2()->GetDataY(), TESObjectREFR_GetWorldSpace()->DebugName(), TESObjectREFR_GetWorldSpace()->GetFormID_0084e3a0_2());
         else
             Warning_005b5e40(
                 "MASTERFILE: Errors were encountered during InitItem for reference:\n\nBase: '%s' (%08X)\nRef: '%s' (%08X)\nCell: NONE\n\nSee Warnings file for more information.",
-                BGSSaveFormBuffer_GetForm()->DebugName(), BGSSaveFormBuffer_GetForm()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), retn_empty_string(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                BGSSaveFormBuffer_GetForm()->DebugName(), BGSSaveFormBuffer_GetForm()->GetFormID_0084e3a0_2(), retn_empty_string(), GetFormID_0084e3a0_2());
     }
     void* container2 = TESObjectREFR_HasContainer(this);
     if (container2)
     {
-        InitSelection* selection = FUN_004bf220(this);
+        InitSelection* selection = GetInventoryChanges(this);
         selection->InventoryChanges_InitLeveledItems();
         selection->InventoryChanges_InitFromContainerExtra();
         selection->InventoryChanges_InitScripts();
         if (selection->InventoryChanges_IsEmpty())
-            BSFile_GetDevice()->FUN_0041aeb0();
+            BSFile_GetDevice()->RemoveContainerChanges();
     }
     TESObjectREFR_InitScript();
-    FUN_0046a010(0);
-    if (BGSSaveFormBuffer_GetForm()->TESForm_GetHasSpokenFlag() && FUN_00440da0())
+    SetLoaded_0046a010(0);
+    if (BGSSaveFormBuffer_GetForm()->TESForm_GetHasSpokenFlag() && GetDisabled_00440da0_2())
     {
         InitCell* lastCell = TESObjectREFR_GetWorldSpace();
         if (lastCell)
-            lastCell->FUN_00586170(this, true)->HideTree();
+            lastCell->GetWorldTerrainManager(this, true)->HideTree();
     }
 }
 
@@ -23045,18 +23084,18 @@ struct SaveDebugForm
 SaveDebugForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void __cdecl ProgramFlow(const char*, ...);
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
+extern ConstructBoolSetting_GlobalObject bDebugSaveBuffer;
 struct SaveInventory
 {
     unsigned short InventoryChanges_GetSaveSize();
 };
 struct SaveExtraList
 {
-    SaveInventory* FUN_00418520();
+    SaveInventory* ExtraDataList_GetContainerChanges();
     unsigned short ExtraDataList_GetSaveSize(unsigned int, void*);
 };
 struct SaveReference
@@ -23134,7 +23173,7 @@ struct SaveReference
 };
 // Accumulates the save size of this reference from its base size and optional inventory, extra-list, actor, and version-gated components, then logs the delta.
 // @fnv 0x0055e730
-// src: XBOX_PDB 0x0055e730
+// src: XBOX_RETAIL_PDB 0x0055e730
 // pdb: TESObjectREFR::GetSaveSize | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aiFlags
 // pdb locals: isize, itempStartSize, pinventory, pheader, pform
@@ -23150,7 +23189,7 @@ unsigned short SaveReference::TESObjectREFR_GetSaveSize(unsigned int aiFlags)
     }
     if (aiFlags & 0x20)
     {
-        SaveInventory* inventory = BSFile_GetDevice()->FUN_00418520();
+        SaveInventory* inventory = BSFile_GetDevice()->ExtraDataList_GetContainerChanges();
         uiTotalSize += inventory->InventoryChanges_GetSaveSize();
     }
     if ((aiFlags & 0) || IsActor())
@@ -23167,13 +23206,13 @@ unsigned short SaveReference::TESObjectREFR_GetSaveSize(unsigned int aiFlags)
         uiTotalSize += 2;
         uiTotalSize += TESObjectREFR_GetHavokDataSaveSize(false);
     }
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x43 && (aiFlags & 0x10))
+    if (g_TESSaveLoadGame->Version() >= 0x43 && (aiFlags & 0x10))
     {
         uiTotalSize += 4;
     }
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
-        SaveChangeRecord* record = static_cast<SaveChangeRecord*>(g_TESSaveLoadGame->FUN_004fd3e0());
+        SaveChangeRecord* record = static_cast<SaveChangeRecord*>(g_TESSaveLoadGame->GetHitSound_004fd3e0());
         if (record)
         {
             SaveDebugForm* form = TESForm_GetFormByNumericID(record->formID);
@@ -23191,7 +23230,7 @@ unsigned short SaveReference::TESObjectREFR_GetSaveSize(unsigned int aiFlags)
     return uiTotalSize;
 }
 
-namespace fnv_0055e940 {
+namespace fnv_SaveGame {
 struct SavedChangeRecord
 {
     unsigned int formId;
@@ -23199,11 +23238,11 @@ struct SavedChangeRecord
     unsigned char changeFlags[4];
 };
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
+extern ConstructBoolSetting_GlobalObject bDebugSaveBuffer;
 struct SaveExtras;
 struct ScriptSaveData
 {
@@ -23211,7 +23250,7 @@ struct ScriptSaveData
 };
 struct SaveExtras
 {
-    ScriptSaveData* FUN_00418520();
+    ScriptSaveData* ExtraDataList_GetContainerChanges();
     void ExtraDataList_SaveGameTES(unsigned int, void*);
 };
 struct DiagnosticForm
@@ -23384,13 +23423,13 @@ struct SaveReference
     SaveExtras* BSFile_GetDevice();
     unsigned short TESObjectREFR_GetAttachedAnimationSaveSize();
     void TESObjectREFR_SaveAttachedAnimation();
-    unsigned short TESObjectREFR_GetHavokDataSaveSize(FUN_0055ebf0*);
-    void TESObjectREFR_SaveHavokData(FUN_0055ebf0*);
+    unsigned short TESObjectREFR_GetHavokDataSaveSize(ConstructHavokSaveSizeInfo_Class*);
+    void TESObjectREFR_SaveHavokData(ConstructHavokSaveSizeInfo_Class*);
     void TESObjectREFR_SaveGame(unsigned int aiFlags);
 };
 // Serializes this reference's save data to the save stream, writing optional script, actor, animation and scale blocks and logging block positions.
 // @fnv 0x0055e940
-// src: XBOX_PDB 0x0055e940
+// src: XBOX_RETAIL_PDB 0x0055e940
 // pdb: TESObjectREFR::SaveGame | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: aiFlags
 // pdb locals: itempStartPosition, iblockSize, pblockSize, iblockHeader, pinventory, isize, havokSaveData, icurrentBufferPosition, pheader, pform, istartBufferPosition
@@ -23402,19 +23441,19 @@ void SaveReference::TESObjectREFR_SaveGame(unsigned int aiFlags)
         unsigned short blockSize = 0;
         pusBlockSize = 0;
         {
-            unsigned int start = g_TESSaveLoadGame->FUN_00825c00();
-            if (*g_011de4e8.Bool())
-                start = g_TESSaveLoadGame->FUN_00825c00();
+            unsigned int start = g_TESSaveLoadGame->GetSection_00825c00();
+            if (*bDebugSaveBuffer.Bool())
+                start = g_TESSaveLoadGame->GetSection_00825c00();
             if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
             {
                 unsigned int uiBlockTag = 0x424c4f4b;
                 g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&uiBlockTag, 4);
-                pusBlockSize = (unsigned short*)g_TESSaveLoadGame->FUN_00825c00();
+                pusBlockSize = (unsigned short*)g_TESSaveLoadGame->GetSection_00825c00();
                 g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&blockSize, 2);
             }
             if (aiFlags & 0x20)
             {
-                ScriptSaveData* script = BSFile_GetDevice()->FUN_00418520();
+                ScriptSaveData* script = BSFile_GetDevice()->ExtraDataList_GetContainerChanges();
                 script->InventoryChanges_SaveGameTES();
             }
             if ((aiFlags & 0) || IsActor())
@@ -23428,7 +23467,7 @@ void SaveReference::TESObjectREFR_SaveGame(unsigned int aiFlags)
             }
             if (aiFlags & 4)
             {
-                FUN_0055ebf0 animationData;
+                ConstructHavokSaveSizeInfo_Class animationData;
                 {
                     unsigned short count = TESObjectREFR_GetHavokDataSaveSize(&animationData);
                     TESForm_SaveGameDataOLD(&count, 2);
@@ -23436,14 +23475,14 @@ void SaveReference::TESObjectREFR_SaveGame(unsigned int aiFlags)
                         TESObjectREFR_SaveHavokData(&animationData);
                 }
             }
-            if (g_TESSaveLoadGame->FUN_008df040() >= 0x43 && (aiFlags & 0x10))
+            if (g_TESSaveLoadGame->Version() >= 0x43 && (aiFlags & 0x10))
                 TESForm_SaveGameDataOLD(&referenceScale, 4);
-            if (*g_011de4e8.Bool())
+            if (*bDebugSaveBuffer.Bool())
             {
                 SavedChangeRecord* record;
                 {
-                    unsigned int position = g_TESSaveLoadGame->FUN_00825c00();
-                    record = static_cast<SavedChangeRecord*>(g_TESSaveLoadGame->FUN_004fd3e0());
+                    unsigned int position = g_TESSaveLoadGame->GetSection_00825c00();
+                    record = static_cast<SavedChangeRecord*>(g_TESSaveLoadGame->GetHitSound_004fd3e0());
                     if (record)
                     {
                         DiagnosticForm* form = TESForm_GetFormByNumericID(record->formId);
@@ -23461,7 +23500,7 @@ void SaveReference::TESObjectREFR_SaveGame(unsigned int aiFlags)
             }
             if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
             {
-                unsigned int end = g_TESSaveLoadGame->FUN_00825c00();
+                unsigned int end = g_TESSaveLoadGame->GetSection_00825c00();
                 unsigned int blockStart = reinterpret_cast<unsigned int>(pusBlockSize);
                 if (end > blockStart + 0xffff)
                     FNV_Warning("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
@@ -23471,9 +23510,9 @@ void SaveReference::TESObjectREFR_SaveGame(unsigned int aiFlags)
         }
     }
 }
-}  // namespace fnv_0055e940
+}  // namespace fnv_SaveGame
 
-namespace fnv_0055ec40 {
+namespace fnv_LoadGame {
 struct LoadRecord
 {
     unsigned int id;
@@ -23564,7 +23603,7 @@ struct LoadForm
 LoadForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 struct LoadExtra
 {
-    void FUN_0041aeb0();
+    void RemoveContainerChanges();
     void ExtraDataList_RemoveAllSaveableData(unsigned int, void*);
     void ExtraDataList_LoadGame(unsigned int, unsigned int, void*);
     bool ExtraDataList_GetAction(int);
@@ -23583,12 +23622,12 @@ struct LoadManager
     bool TESSaveLoadGame_UseSaveGameBlocks();
     void TESSaveLoadGame_LoadGameDataOLD(void*, unsigned int);
     LoadRecord* BGSProjectile_GetExplosion();
-    unsigned char FUN_008df040();
-    unsigned int FUN_00825c00();
-    bool FUN_0047c850();
-    void FUN_0085f2b0(LoadObject*, unsigned short);
-    void FUN_0085f5a0(LoadObject*, unsigned short);
-    void FUN_00857bd0(unsigned short);
+    unsigned char Version();
+    unsigned int GetSection_00825c00();
+    bool GetCanBeAllRaces();
+    void QueueAttachedAnimationLoad(LoadObject*, unsigned short);
+    void QueueHavokDataLoad(LoadObject*, unsigned short);
+    void Init_Class_00857bd0(unsigned short);
 };
 extern LoadManager* g_TESSaveLoadGame;
 void __cdecl FNV_Warning(const char*, ...);
@@ -23596,8 +23635,8 @@ struct LoadAux
 {
     void InventoryChanges_LoadGame();
 };
-LoadAux* __cdecl FUN_004bf220(LoadObject*);
-extern const float DAT_01015f5c;
+LoadAux* __cdecl GetInventoryChanges(LoadObject*);
+extern const float g_fMaxFallDistance80F_01015f5c;
 struct LoadObject
 {
     virtual void slot0();
@@ -23764,14 +23803,14 @@ struct LoadObject
     void TESForm_LoadGame(unsigned int, unsigned int);
     void TESForm_SetEmpty(bool);
     LoadObject* TESObjectREFR_GetEnableStateParent();
-    bool FUN_0056aa70();
-    bool FUN_00440da0();
-    bool FUN_00440d80();
+    bool GetEnableStateInverse();
+    bool GetDisabled_00440da0_2();
+    bool IsDeleted_00440d80_2();
     void TESForm_SetDisabled(bool);
     void* TESObjectREFR_HasContainer();
-    void FUN_00571b50();
-    void FUN_004534f0(bool);
-    void FUN_00483710();
+    void TESObjectREFR_RemoveWeapon();
+    void Revert_004534f0(bool);
+    void DoIdle_Class();
     LoadExtra* BSFile_GetDevice();
     void Actor_ClearProcessItems();
     void TESForm_LoadGameDataOLD(void*, unsigned int);
@@ -23779,7 +23818,7 @@ struct LoadObject
     void TESObjectREFR_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags);
 };
 // @fnv 0x0055ec40
-// src: XBOX_PDB 0x0055ec40
+// src: XBOX_RETAIL_PDB 0x0055ec40
 // pdb: TESObjectREFR::LoadGame | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: iallExtraFlags, istartBufferPosition, iblockSize, iblockHeader, pheader, pform, penableparent, pcont, pinventory, pactor, isize, icurrentBufferPosition
@@ -23809,23 +23848,23 @@ void LoadObject::TESObjectREFR_LoadGame(unsigned int aiFlags, unsigned int aiCur
                 FNV_Warning(
                     "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Current version is %i",
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESObjectREFR.cpp", 0xb10,
-                    g_TESSaveLoadGame->FUN_008df040());
+                    g_TESSaveLoadGame->Version());
         }
-        start = g_TESSaveLoadGame->FUN_00825c00();
+        start = g_TESSaveLoadGame->GetSection_00825c00();
         g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&length, 2);
     }
-    if (g_TESSaveLoadGame->FUN_0047c850())
+    if (g_TESSaveLoadGame->GetCanBeAllRaces())
     {
         LoadObject* parent = TESObjectREFR_GetEnableStateParent();
         if (parent)
         {
-            if (FUN_0056aa70())
-                TESForm_SetDisabled(!parent->FUN_00440da0());
+            if (GetEnableStateInverse())
+                TESForm_SetDisabled(!parent->GetDisabled_00440da0_2());
             else
-                TESForm_SetDisabled(parent->FUN_00440da0());
+                TESForm_SetDisabled(parent->GetDisabled_00440da0_2());
         }
     }
-    if ((aiFlags & 1) && (FUN_00440da0() || FUN_00440d80()))
+    if ((aiFlags & 1) && (GetDisabled_00440da0_2() || IsDeleted_00440d80_2()))
         reset(0, true);
     if (aiFlags & 0x20)
     {
@@ -23837,25 +23876,25 @@ void LoadObject::TESObjectREFR_LoadGame(unsigned int aiFlags, unsigned int aiCur
                 LoadObject* actor = this;
                 if (actor->actorState())
                 {
-                    FUN_00571b50();
-                    FUN_004534f0(true);
-                    FUN_00483710();
-                    FUN_00483710();
+                    TESObjectREFR_RemoveWeapon();
+                    Revert_004534f0(true);
+                    DoIdle_Class();
+                    DoIdle_Class();
                 }
             }
-            BSFile_GetDevice()->FUN_0041aeb0();
+            BSFile_GetDevice()->RemoveContainerChanges();
             LoadObject* actor2 = 0;
             if (isActor())
                 actor2 = this;
             if (actor2)
                 actor2->Actor_ClearProcessItems();
-            LoadAux* aux = FUN_004bf220(this);
+            LoadAux* aux = GetInventoryChanges(this);
             aux->InventoryChanges_LoadGame();
         }
     }
     BSFile_GetDevice()->ExtraDataList_RemoveAllSaveableData(aiFlags | aiCurrentFlags, this);
     unsigned int extraFlags = 0;
-    if (g_TESSaveLoadGame->FUN_008df040() < 0x43)
+    if (g_TESSaveLoadGame->Version() < 0x43)
         extraFlags |= 0x10;
     if ((aiFlags & extraFlags) || isActor())
         BSFile_GetDevice()->ExtraDataList_LoadGame(aiFlags, aiCurrentFlags, this);
@@ -23864,7 +23903,7 @@ void LoadObject::TESObjectREFR_LoadGame(unsigned int aiFlags, unsigned int aiCur
         unsigned short count;
         TESForm_LoadGameDataOLD(&count, 2);
         if (count)
-            g_TESSaveLoadGame->FUN_0085f2b0(this, count);
+            g_TESSaveLoadGame->QueueAttachedAnimationLoad(this, count);
     }
     if (aiFlags & 4)
     {
@@ -23873,12 +23912,12 @@ void LoadObject::TESObjectREFR_LoadGame(unsigned int aiFlags, unsigned int aiCur
         if (count2)
         {
             if (!(aiFlags & 0))
-                g_TESSaveLoadGame->FUN_0085f5a0(this, count2);
+                g_TESSaveLoadGame->QueueHavokDataLoad(this, count2);
             else
-                g_TESSaveLoadGame->FUN_00857bd0(count2);
+                g_TESSaveLoadGame->Init_Class_00857bd0(count2);
         }
     }
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x43 && (aiFlags & 0x10))
+    if (g_TESSaveLoadGame->Version() >= 0x43 && (aiFlags & 0x10))
     {
         TESForm_LoadGameDataOLD(&scale, 4);
         TESObjectREFR_SetScale(scale);
@@ -23894,13 +23933,13 @@ void LoadObject::TESObjectREFR_LoadGame(unsigned int aiFlags, unsigned int aiCur
         BSFile_GetDevice()->ExtraDataList_RemoveLastFinishedSequence();
     if (light)
     {
-        light->c = DAT_01015f5c;
+        light->c = g_fMaxFallDistance80F_01015f5c;
         light->b = 0;
         light->a = 0;
     }
     if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned int end = g_TESSaveLoadGame->FUN_00825c00();
+        unsigned int end = g_TESSaveLoadGame->GetSection_00825c00();
         LoadRecord* record2 = g_TESSaveLoadGame->BGSProjectile_GetExplosion();
         if (record2)
         {
@@ -23922,18 +23961,18 @@ void LoadObject::TESObjectREFR_LoadGame(unsigned int aiFlags, unsigned int aiCur
                 FNV_Warning(
                     "SAVELOAD: LoadGame Buffer overrun of %i bytes in file %s on line %i.  Current version is %i",
                     end - (start + length), "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESObjectREFR.cpp",
-                    0xb8f, g_TESSaveLoadGame->FUN_008df040());
+                    0xb8f, g_TESSaveLoadGame->Version());
             else if (end < start + length)
                 FNV_Warning(
                     "SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Current version is %i",
                     (start + length) - end, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESObjectREFR.cpp",
-                    0xb8f, g_TESSaveLoadGame->FUN_008df040());
+                    0xb8f, g_TESSaveLoadGame->Version());
         }
     }
 }
-}  // namespace fnv_0055ec40
+}  // namespace fnv_LoadGame
 
-namespace fnv_0055f240 {
+namespace fnv_Revert {
 
 struct MyExtraDataList : public ExtraDataList
 {
@@ -23960,11 +23999,11 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 
 bool __fastcall TESObjectCELL_GetAttached(void* cell);
 bool __fastcall TESObjectCELL_GetLoaded(void* cell);
-bool __cdecl FUN_0047a490(void* form);
+bool __cdecl IsOpenCloseForm(void* form);
 
 using ::BGSOpenCloseForm;
 
-struct FUN_0055f240_Class
+struct Revert_Class
 {
     virtual void pad000();
     virtual void pad004();
@@ -24108,37 +24147,37 @@ struct FUN_0055f240_Class
     virtual bool VFunc22c(int);  // 0x22c
 
     void Revert(unsigned int changedFlags);
-    void Func484580(int);
+    void SetEmpty(int);
     bool GetDisabled();
     bool IsDeleted();
     void* Get3DSimple();
     void* GetParentCell();
     void TESObjectREFR_ResetAttachedAnimation();
     MyExtraDataList* GetExtraData();
-    void FUN_00571b50();
-    void FUN_00483710();
+    void TESObjectREFR_RemoveWeapon();
+    void DoIdle_Class();
     void TESObjectREFR_ResetInventory(int);
     BaseForm_tesobjectrefr* GetObjectReference();
     bool GetAction(int);
     void TESObjectREFR_RestoreRagDollData(int);
-    bool FUN_00477ba0();
+    bool IsDisabled_00477ba0();
     void TESObjectREFR_AttachSound(bool);
 
     void TESObjectREFR_Revert(unsigned int aiFlags);
 };
 
 // @fnv 0x0055f240
-// src: XBOX_PDB 0x0055f240
+// src: XBOX_RETAIL_PDB 0x0055f240
 // pdb: TESObjectREFR::Revert | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: pactor, eformType
-void FUN_0055f240_Class::TESObjectREFR_Revert(unsigned int aiFlags)
+void Revert_Class::TESObjectREFR_Revert(unsigned int aiFlags)
 {
     Revert(aiFlags);
 
     if (!VFunc100() && (aiFlags & 0x200000))
     {
-        Func484580(0);
+        SetEmpty(0);
     }
 
     if (g_TESSaveLoadGame->GetLoading() && (aiFlags & 0))
@@ -24173,13 +24212,13 @@ void FUN_0055f240_Class::TESObjectREFR_Revert(unsigned int aiFlags)
     {
         if (VFunc100())
         {
-            FUN_0055f240_Class* pObj = this;
+            Revert_Class* pObj = this;
             if (pObj->VFunc21c())
             {
-                FUN_00571b50();
+                TESObjectREFR_RemoveWeapon();
                 Revert(1);
-                FUN_00483710();
-                FUN_00483710();
+                DoIdle_Class();
+                DoIdle_Class();
             }
         }
         if (!g_TESSaveLoadGame->GetLoading())
@@ -24192,7 +24231,7 @@ void FUN_0055f240_Class::TESObjectREFR_Revert(unsigned int aiFlags)
         }
     }
 
-    if (FUN_0047a490(GetObjectReference()))
+    if (IsOpenCloseForm(GetObjectReference()))
     {
         if ((aiFlags & 0x400000) && !g_TESSaveLoadGame->bhkPickData_GetPickFailed())
         {
@@ -24226,7 +24265,7 @@ void FUN_0055f240_Class::TESObjectREFR_Revert(unsigned int aiFlags)
             unsigned int formType = GetObjectReference()->GetFormType();
             if (formType == 0x15 || formType == 0xd || formType == 0x1c)
             {
-                if (GetDisabled() || IsDeleted() || (formType == 0x1c && FUN_00477ba0()))
+                if (GetDisabled() || IsDeleted() || (formType == 0x1c && IsDisabled_00477ba0()))
                 {
                     TESObjectREFR_AttachSound(0);
                 }
@@ -24234,7 +24273,7 @@ void FUN_0055f240_Class::TESObjectREFR_Revert(unsigned int aiFlags)
         }
     }
 }
-}  // namespace fnv_0055f240
+}  // namespace fnv_Revert
 
 class B55F900RTTI;
 class B55F900Controller;
@@ -24257,9 +24296,9 @@ class B55F900Ref
     void TESObjectREFR_SaveAttachedAnimation();
 };
 
-// Gets the 3D object's controller via a dynamic cast and passes it with -1.0f to FUN_0055fe70.
+// Gets the 3D object's controller via a dynamic cast and passes it with -1.0f to SaveControllerManager.
 // @fnv 0x0055f900
-// src: COMMUNITY 0x0055f900
+// src: XBOX_RETAIL_PDB 0x0055f900
 // pdb: TESObjectREFR::SaveAttachedAnimation | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pmanager, pobj3D, po
 void B55F900Ref::TESObjectREFR_SaveAttachedAnimation()
@@ -24289,9 +24328,9 @@ struct ResourceName;
 struct EffectController
 {
     Effect* NiControllerManager_GetSequenceByName(const ResourceName& name);
-    void FUN_0048fef0(float fEaseOutTime);
-    void FUN_0047aa40(bool enabled);
-    void FUN_0047aab0(Effect* effect, int a, int b, float c, float d, int e);
+    void DeactivateAll(float fEaseOutTime);
+    void SetActive(bool enabled);
+    void ActivateSequence(Effect* effect, int a, int b, float c, float d, int e);
     Effect* GetSequenceAt(bool first);
 };
 struct ResourceName
@@ -24303,7 +24342,7 @@ struct ResourceName
 struct Position
 {
     float m_uiX, m_uiY, m_uiZ;
-    void FUN_0043d410(float value);
+    void UpdateObjectLighting_Class(float value);
 };
 struct DataHandle
 {
@@ -24406,7 +24445,7 @@ struct PanelControl
     virtual void unusedSlot093();
     virtual void* GetActivationHandle(void* ref);
 };
-struct FNV_0055f970
+struct TESObjectREFR_FNV
 {
     virtual void unusedSlot000();
     virtual void unusedSlot001();
@@ -24534,24 +24573,24 @@ struct Registry
     int m_uiContentCount;
 };
 
-extern "C" void* DAT_01197b5c;
-extern "C" void* DAT_011977d8;
-extern "C" void* DAT_01197820;
-extern "C" float DAT_0102f510;
+extern "C" void* g_pEndAnimSequenceName;
+extern "C" void* g_animGroupInfo_011977d8;
+extern "C" void* g_pResetAnimSequenceName;
+extern "C" float kFloat_3p40282e38;
 bool __cdecl HasMorpherController(Reference*);
 int __cdecl BSstricmp(void*, void*);
 EffectController* __cdecl NiObject_DynamicCast(Registry*, void*);
 
-Reference* __fastcall TESObjectREFR_Get3D(FNV_0055f970*);
+Reference* __fastcall TESObjectREFR_Get3D(TESObjectREFR_FNV*);
 void* __fastcall NiObjectNET_GetControllers(Reference*);
 void* __fastcall ExtraDataList_GetLastFinishedSequence(DataHandle*);
-int __fastcall FUN_008041a0(Effect*);
+int __fastcall GetState_008041a0(Effect*);
 // Checks the reference's marker and effects to dispatch or close the interaction, then resets and applies the controller's effects and positions.
 // @fnv 0x0055f970
-// src: XBOX_PDB 0x0055f970
+// src: XBOX_RETAIL_PDB 0x0055f970
 // pdb: TESObjectREFR::ResetAttachedAnimation | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pmanager, po, pobj3D, plastFinishedSequence, breload3D, punequipSeq, pnew3D, pdefaultSeq2, pdefaultSeq1, UpdateData
-void FNV_0055f970::TESObjectREFR_ResetAttachedAnimation()
+void TESObjectREFR_FNV::TESObjectREFR_ResetAttachedAnimation()
 {
     Reference* reference = TESObjectREFR_Get3D(this);
     EffectController* controller = 0;
@@ -24560,17 +24599,17 @@ void FNV_0055f970::TESObjectREFR_ResetAttachedAnimation()
         bool shouldNotify = false;
         {
             void* marker = ExtraDataList_GetLastFinishedSequence((DataHandle*)BSFile_GetDevice((TESObjectREFR*)this));
-            if (marker != 0 && BSstricmp(marker, DAT_01197b5c) == 0)
+            if (marker != 0 && BSstricmp(marker, g_pEndAnimSequenceName) == 0)
                 shouldNotify = true;
         }
         if (!shouldNotify && reference != 0 && NiObjectNET_GetControllers(reference) != 0)
         {
             void* root = NiObjectNET_GetControllers(reference);
-            controller = NiObject_DynamicCast((Registry*)&DAT_011f36ac, root);
+            controller = NiObject_DynamicCast((Registry*)&controllerType_011f36ac, root);
             if (controller)
             {
-                Effect* effect = controller->NiControllerManager_GetSequenceByName(ResourceName(DAT_01197b5c));
-                if (effect && FUN_008041a0(effect))
+                Effect* effect = controller->NiControllerManager_GetSequenceByName(ResourceName(g_pEndAnimSequenceName));
+                if (effect && GetState_008041a0(effect))
                     shouldNotify = true;
             }
         }
@@ -24587,76 +24626,76 @@ void FNV_0055f970::TESObjectREFR_ResetAttachedAnimation()
     if (reference && NiObjectNET_GetControllers(reference))
     {
         void* root = NiObjectNET_GetControllers(reference);
-        controller = NiObject_DynamicCast((Registry*)&DAT_011f36ac, root);
+        controller = NiObject_DynamicCast((Registry*)&controllerType_011f36ac, root);
         if (controller)
         {
-            Effect* first = controller->NiControllerManager_GetSequenceByName(ResourceName(DAT_011977d8));
-            Effect* second = controller->NiControllerManager_GetSequenceByName(ResourceName(DAT_01197820));
-            controller->FUN_0048fef0(0.0f);
+            Effect* first = controller->NiControllerManager_GetSequenceByName(ResourceName(g_animGroupInfo_011977d8));
+            Effect* second = controller->NiControllerManager_GetSequenceByName(ResourceName(g_pResetAnimSequenceName));
+            controller->DeactivateAll(0.0f);
             if (first || second)
             {
-                controller->FUN_0047aa40(true);
+                controller->SetActive(true);
                 if (first)
                 {
-                    if (!FUN_008041a0(first))
-                        controller->FUN_0047aab0(first, 0, 0, 1.0f, 0.0f, 0);
-                    first->PathingLOSGridMap_SetSightRadius(-DAT_0102f510);
+                    if (!GetState_008041a0(first))
+                        controller->ActivateSequence(first, 0, 0, 1.0f, 0.0f, 0);
+                    first->PathingLOSGridMap_SetSightRadius(-kFloat_3p40282e38);
                     Position position;
-                    position.FUN_0043d410(first->NiPSysSpawnModifier_GetLifeSpan(1, 0));
+                    position.UpdateObjectLighting_Class(first->NiPSysSpawnModifier_GetLifeSpan(1, 0));
                     reference->NiAVObject_Update(&position);
                 }
                 if (second)
                 {
-                    if (!FUN_008041a0(second))
-                        controller->FUN_0047aab0(second, 0, 0, 1.0f, 0.0f, 0);
-                    second->PathingLOSGridMap_SetSightRadius(-DAT_0102f510);
+                    if (!GetState_008041a0(second))
+                        controller->ActivateSequence(second, 0, 0, 1.0f, 0.0f, 0);
+                    second->PathingLOSGridMap_SetSightRadius(-kFloat_3p40282e38);
                     Position position;
-                    position.FUN_0043d410(second->NiPSysSpawnModifier_GetLifeSpan(1, 0));
+                    position.UpdateObjectLighting_Class(second->NiPSysSpawnModifier_GetLifeSpan(1, 0));
                     reference->NiAVObject_Update(&position);
                 }
             }
             else
             {
-                controller->FUN_0047aa40(true);
+                controller->SetActive(true);
                 first = controller->GetSequenceAt(false);
                 if (first)
                 {
-                    controller->FUN_0047aab0(first, 0, 0, 1.0f, 0.0f, 0);
-                    first->PathingLOSGridMap_SetSightRadius(-DAT_0102f510);
+                    controller->ActivateSequence(first, 0, 0, 1.0f, 0.0f, 0);
+                    first->PathingLOSGridMap_SetSightRadius(-kFloat_3p40282e38);
                     Position position;
-                    position.FUN_0043d410(first->NiPSysSpawnModifier_GetLifeSpan(1, 0));
+                    position.UpdateObjectLighting_Class(first->NiPSysSpawnModifier_GetLifeSpan(1, 0));
                     reference->NiAVObject_Update(&position);
                 }
-                controller->FUN_0048fef0(0.0f);
-                controller->FUN_0047aa40(false);
+                controller->DeactivateAll(0.0f);
+                controller->SetActive(false);
             }
         }
     }
     void* root = reference ? NiObjectNET_GetControllers(reference) : 0;
-    controller = NiObject_DynamicCast((Registry*)&DAT_011f36ac, root);
+    controller = NiObject_DynamicCast((Registry*)&controllerType_011f36ac, root);
     if (controller)
-        controller->FUN_0048fef0(0.0f);
+        controller->DeactivateAll(0.0f);
 }
 
-namespace fnv_0055fe70 {
+namespace fnv_SaveControllerManager {
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-extern float DAT_011c3c08;
+extern float g_fB17A0CurrentTime;
 
-struct ControllerSequence : public Idle_008b2010
+struct ControllerSequence : public Actor_Idle
 {
     void SetOffset(float offset);
 };
 
 // Writes the count and names of active controller sequences to the save stream, applying the given offset to each.
 // @fnv 0x0055fe70
-// src: XBOX_PDB 0x0055fe70
+// src: XBOX_RETAIL_PDB 0x0055fe70
 // pdb: TESObjectREFR::SaveControllerManager | TESObjectREFR.obj | retail, call graph (shared callers), high
 // pdb params: apManager, afTime
 // pdb locals: icount, pcount, n, pseq, clength, pname
 void __cdecl TESObjectREFR_SaveControllerManager(AnimationInterpolatorNode* apManager, float afTime)
 {
     if (afTime == -1.0)
-        afTime = DAT_011c3c08;
+        afTime = g_fB17A0CurrentTime;
     unsigned short count = 0;
     unsigned short* aPCount = g_TESSaveLoadGame->ReserveCount();
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&count, 2);
@@ -24664,7 +24703,7 @@ void __cdecl TESObjectREFR_SaveControllerManager(AnimationInterpolatorNode* apMa
     {
         for (unsigned int i = 0; i < apManager->GetSequenceCount(); i++)
         {
-            Idle_008b2010* seq4 = apManager->GetSequenceAt(i);
+            Actor_Idle* seq4 = apManager->GetSequenceAt(i);
             if (seq4 && seq4->GetState())
             {
                 unsigned char ucNameLen = _BSStringLength(seq4->GetName());
@@ -24678,34 +24717,34 @@ void __cdecl TESObjectREFR_SaveControllerManager(AnimationInterpolatorNode* apMa
     }
     *aPCount = count;
 }
-}  // namespace fnv_0055fe70
+}  // namespace fnv_SaveControllerManager
 
-namespace fnv_00560350 {
+namespace fnv_GetHavokDataSaveSize {
 struct PacketCallback
 {
     unsigned int user;
     unsigned char active;
     unsigned int value;
-    FUN_0055ebf0* packet;
+    ConstructHavokSaveSizeInfo_Class* packet;
     unsigned int position;
     unsigned int limit;
     unsigned int state;
 };
-extern unsigned char UNK_00560870;
+extern unsigned char GetCollisionObjectSize;
 unsigned int __cdecl bhkNiCollisionObject_GetbhkNiCollisionObject(void*);
 void __cdecl bhkWorld_DoObjectRec(void*, PacketCallback*, unsigned char*);
-struct FUN_00560350_Class
+struct GetHavokDataSaveSize_Class
 {
     void* TESObjectREFR_Get3D();
-    unsigned short TESObjectREFR_GetHavokDataSaveSize(FUN_0055ebf0* apHavokSaveData);
+    unsigned short TESObjectREFR_GetHavokDataSaveSize(ConstructHavokSaveSizeInfo_Class* apHavokSaveData);
 };
 
 // @fnv 0x00560350
-// src: COMMUNITY 0x00560350
+// src: XBOX_RETAIL_PDB 0x00560350
 // pdb: TESObjectREFR::GetHavokDataSaveSize | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apHavokSaveData
 // pdb locals: recData, isize, pobj3D, stotalBoneCountThatSavedPosition, havokSaveData, stotalBoneCount
-unsigned short FUN_00560350_Class::TESObjectREFR_GetHavokDataSaveSize(FUN_0055ebf0* apHavokSaveData)
+unsigned short GetHavokDataSaveSize_Class::TESObjectREFR_GetHavokDataSaveSize(ConstructHavokSaveSizeInfo_Class* apHavokSaveData)
 {
     unsigned short result = 0;
     void* object = TESObjectREFR_Get3D();
@@ -24713,7 +24752,7 @@ unsigned short FUN_00560350_Class::TESObjectREFR_GetHavokDataSaveSize(FUN_0055eb
     {
         result += 1;
         result += 2;
-        FUN_0055ebf0 fallbackPacket;
+        ConstructHavokSaveSizeInfo_Class fallbackPacket;
         if (apHavokSaveData == 0)
             apHavokSaveData = &fallbackPacket;
 
@@ -24726,7 +24765,7 @@ unsigned short FUN_00560350_Class::TESObjectREFR_GetHavokDataSaveSize(FUN_0055eb
         ctx.value = 0x12;
         ctx.active = 1;
         ctx.packet = apHavokSaveData;
-        bhkWorld_DoObjectRec(object, &ctx, &UNK_00560870);
+        bhkWorld_DoObjectRec(object, &ctx, &GetCollisionObjectSize);
 
         total = apHavokSaveData->m1 + apHavokSaveData->m2;
         if (apHavokSaveData->m1 && apHavokSaveData->m2)
@@ -24750,9 +24789,9 @@ unsigned short FUN_00560350_Class::TESObjectREFR_GetHavokDataSaveSize(FUN_0055eb
     }
     return result;
 }
-}  // namespace fnv_00560350
+}  // namespace fnv_GetHavokDataSaveSize
 
-namespace fnv_00560530 {
+namespace fnv_LoadHavokData {
 struct RestoreRef;
 struct Scene;
 struct SavedState
@@ -25011,7 +25050,7 @@ void RestoreCollision(void*, RestoreContext*);
 void ActorScene(Scene*, bool, bool);
 // Loads Havok data for the reference: reads saved state, validates bone counts, restores collision and animation, or skips the data on mismatch or missing 3D.
 // @fnv 0x00560530
-// src: XBOX_DEBUG_PDB 0x00560530 (was COMMUNITY)
+// src: XBOX_DEBUG_PDB 0x00560530
 // pdb: TESObjectREFR::LoadHavokData | TESObjectREFR.obj | debug, unique string literal, high
 // pdb params: aiSaveSize
 // pdb locals: recData, chavokDataFlags, pobj3D, currentHavokSaveData, havokSaveData, scurrentBoneCount, pactor, sboneCount, UpdateData, panim
@@ -25098,9 +25137,9 @@ void RestoreRef::TESObjectREFR_LoadHavokData(unsigned short aiSaveSize)
         g_TESSaveLoadGame->Skip(aiSaveSize);
     }
 }
-}  // namespace fnv_00560530
+}  // namespace fnv_LoadHavokData
 
-namespace fnv_00560e70 {
+namespace fnv_LoadHavokDataForCollisionObject {
 struct VecLoad
 {
     float x, y, z;
@@ -25305,7 +25344,7 @@ struct CollisionLoad
 {
     BodyLoad* bhkNiCollisionObject_GetWorldObject();
     void bhkNiCollisionObject_SetReset(bool);
-    NodeLoad* FUN_0044ddc0();
+    NodeLoad* GetFlags_0044ddc0_2();
 };
 struct StateLoad
 {
@@ -25325,14 +25364,14 @@ struct StreamLoad
     void TESSaveLoadGame_LoadGameDataOLD(void*, unsigned int);
 };
 extern StreamLoad* g_TESSaveLoadGame;
-extern int DAT_011f9140, DAT_012681c0;
+extern int BSFadeNode_ms_RTTI, g_kPSRTTI_RigidBody_012681c0;
 extern VecLoad NiPoint3_ZERO;
 bool NiObject_IsKindOf(const void*, NodeLoad*);
 BodyLoad* NiObject_DynamicCast(const void*, BodyLoad*);
 int BSstrcmp(const char*, const char*);
 // Restores a collision body's position, rotation and motion from the save stream or the reference, skipping arrows and certain nodes.
 // @fnv 0x00560e70
-// src: COMMUNITY 0x00560e70
+// src: XBOX_RETAIL_PDB 0x00560e70
 // pdb: TESObjectREFR::LoadHavokDataForCollisionObject | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apCollision, arData
 // pdb locals: apLoadGameBuffer, pworldObject, phavokSaveData, prigidBody, rotation, bactive, position, cboneFlags, angularVelocity, linearVelocity
@@ -25341,14 +25380,14 @@ void __cdecl TESObjectREFR_LoadHavokDataForCollisionObject(CollisionLoad* apColl
     StateLoad* state3 = arData->state;
     BodyLoad* world = apCollision->bhkNiCollisionObject_GetWorldObject();
     apCollision->bhkNiCollisionObject_SetReset(false);
-    NodeLoad* node7 = apCollision->FUN_0044ddc0();
+    NodeLoad* node7 = apCollision->GetFlags_0044ddc0_2();
     if (apCollision != state3->collision && node7 && node7->GetName() && !BSstrcmp(node7->GetName(), "Arrow"))
         return;
-    if (state3->ref->test() && NiObject_IsKindOf(&DAT_011f9140, node7))
+    if (state3->ref->test() && NiObject_IsKindOf(&BSFadeNode_ms_RTTI, node7))
         return;
     if (world)
     {
-        BodyLoad* body6 = NiObject_DynamicCast(&DAT_012681c0, world);
+        BodyLoad* body6 = NiObject_DynamicCast(&g_kPSRTTI_RigidBody_012681c0, world);
         if (body6)
         {
             bool active4 = body6->active();
@@ -25396,7 +25435,7 @@ void __cdecl TESObjectREFR_LoadHavokDataForCollisionObject(CollisionLoad* apColl
         }
     }
 }
-}  // namespace fnv_00560e70
+}  // namespace fnv_LoadHavokDataForCollisionObject
 
 
 
@@ -25502,7 +25541,7 @@ struct Refr_s
     int unk34;
     int unk38;
     float m_fObjectScale;
-    void TESObjectREFR_SaveGame_00562230(BGSSaveFormBuffer* apSaveGameBuffer);
+    void TESObjectREFR_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
     void SaveGameBase(BGSSaveFormBuffer* buf);
     void SaveSub(BGSSaveFormBuffer* buf);
     void* Get3DSimple();
@@ -25512,11 +25551,11 @@ ExtraDataList_s* __fastcall GetExtraList(Refr_s* ref);
 InvChanges_s* GetOrAddInventoryChanges(Refr_s* ref);
 
 // @fnv 0x00562230
-// src: XBOX_PDB 0x00562230
+// src: XBOX_RETAIL_PDB 0x00562230
 // pdb: TESObjectREFR::SaveGame | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: itempStartPosition, iblockSize, pblockSize, iblockHeader, pinventory, isize, havokSaveData, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void Refr_s::TESObjectREFR_SaveGame_00562230(BGSSaveFormBuffer* apSaveGameBuffer)
+void Refr_s::TESObjectREFR_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     SaveGameBase(apSaveGameBuffer);
     if (apSaveGameBuffer->GetChangeFlags().Test(0x10))
@@ -25547,10 +25586,10 @@ void Refr_s::TESObjectREFR_SaveGame_00562230(BGSSaveFormBuffer* apSaveGameBuffer
     }
 }
 
-namespace fnv_00562de0 {
+namespace fnv_SaveHavokData {
 struct TargetRef
 {
-    void FUN_00865e50(FUN_00562e70* pData, int aU, int aV);
+    void SaveData_00865e50(ConstructHavokSaveData_Class* pData, int aU, int aV);
     void SaveVariableSizedValue(unsigned int z9);
 };
 
@@ -25568,30 +25607,30 @@ struct CallbackDesc
 void __cdecl bhkWorld_DoObjectRec(void* apObject, CallbackDesc* arData, void (*apFunc)());
 void TESObjectREFR_SaveHavokDataForCollisionObject();
 
-struct FUN_00562de0_cls
+struct SaveHavokData_Class_00562de0
 {
     int unk00;
     void* TESObjectREFR_Get3D();
-    void TESObjectREFR_GatherHavokSaveData(FUN_00562e70* apHavokSaveData);
+    void TESObjectREFR_GatherHavokSaveData(ConstructHavokSaveData_Class* apHavokSaveData);
     void TESObjectREFR_SaveHavokData(TargetRef* apSaveGameBuffer);
 };
 
 // @fnv 0x00562de0
-// src: XBOX_PDB 0x00562de0
+// src: XBOX_RETAIL_PDB 0x00562de0
 // pdb: TESObjectREFR::SaveHavokData | TESObjectREFR.obj | retail, object-file run extension, high
 // pdb params: apHavokSaveData
 // pdb locals: recData, pobj3D, sboneCount
-void FUN_00562de0_cls::TESObjectREFR_SaveHavokData(TargetRef* apSaveGameBuffer)
+void SaveHavokData_Class_00562de0::TESObjectREFR_SaveHavokData(TargetRef* apSaveGameBuffer)
 {
     void* pCell = TESObjectREFR_Get3D();
     if (pCell != 0)
     {
-        FUN_00562e70 data;
+        ConstructHavokSaveData_Class data;
         CallbackDesc desc;
         unsigned int z9;
         data.a7 = (int)apSaveGameBuffer;
         TESObjectREFR_GatherHavokSaveData(&data);
-        apSaveGameBuffer->FUN_00865e50(&data, 1, 0);
+        apSaveGameBuffer->SaveData_00865e50(&data, 1, 0);
         z9 = data.a1 + data.a2;
         apSaveGameBuffer->SaveVariableSizedValue(z9);
         desc.nValue = 0x12;
@@ -25600,21 +25639,21 @@ void FUN_00562de0_cls::TESObjectREFR_SaveHavokData(TargetRef* apSaveGameBuffer)
         bhkWorld_DoObjectRec(pCell, &desc, TESObjectREFR_SaveHavokDataForCollisionObject);
     }
 }
-}  // namespace fnv_00562de0
+}  // namespace fnv_SaveHavokData
 
 using ::TESForm;
 
 int __fastcall FNV_GetFormType(TESForm* pForm);
 
-struct RefStub_00564360
+struct TESObjectREFR_RefStub
 {
     TESForm* GetBaseObject();
 };
 
-RefStub_00564360* __cdecl LookupRef_00564360(void* pObj);
+TESObjectREFR_RefStub* __cdecl GetLightingObjectType(void* pObj);
 
 // @fnv 0x00564360
-// src: COMMUNITY 0x00564360
+// src: XBOX_RETAIL_PDB 0x00564360
 // pdb: TESObjectREFR::GetLightingObjectType | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: ap3D
 // pdb locals: ival, pref
@@ -25623,7 +25662,7 @@ int __cdecl TESObjectREFR_GetLightingObjectType(void* ap3D)
     int iResult = 0;
     if (ap3D)
     {
-        RefStub_00564360* pRef = LookupRef_00564360(ap3D);
+        TESObjectREFR_RefStub* pRef = GetLightingObjectType(ap3D);
         if (pRef && pRef->GetBaseObject())
         {
             switch (FNV_GetFormType(pRef->GetBaseObject()))
@@ -25713,7 +25752,7 @@ struct StubRef565
 };
 
 // @fnv 0x00565260
-// src: XBOX_PDB 0x00565260
+// src: XBOX_RETAIL_PDB 0x00565260
 // pdb: TESObjectREFR::MustRefPersist | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pbaseobj, pactorbase, pdoor
 bool StubRef565::TESObjectREFR_MustRefPersist()
@@ -25767,7 +25806,7 @@ bool StubRef565::TESObjectREFR_MustRefPersist()
     return false;
 }
 
-namespace fnv_005659f0 {
+namespace fnv_InitAnimation {
 struct Actor79;
 struct Node79;
 struct Controller79;
@@ -25795,7 +25834,7 @@ struct Flag79
 };
 struct Sequence79
 {
-    int FUN_0059bb30();
+    int GetThreadID_0059bb30();
     void PathingLOSGridMap_SetSightRadius(float);
     float NiPSysSpawnModifier_GetLifeSpan();
 };
@@ -25803,9 +25842,9 @@ struct Controller79
 {
     bool NiControllerManager_IsCumulative();
     Sequence79* NiControllerManager_GetSequenceByName(const Name79&);
-    void FUN_0047aab0(Sequence79*, int, int, float, float, int);
-    void FUN_0047aa40(int);
-    void FUN_0048fef0(float);
+    void ActivateSequence(Sequence79*, int, int, float, float, int);
+    void SetActive(int);
+    void DeactivateAll(float);
     Sequence79* GetSequenceAt(int);
 };
 struct Node79
@@ -25860,7 +25899,7 @@ struct Node79
 struct ModelList79
 {
     bool HasKFFiles();
-    const char* FUN_00717e50(const char*);
+    const char* GetPosition_00717e50(const char*);
 };
 struct Base79
 {
@@ -25990,9 +26029,9 @@ struct Base79
     int unkbc;
     int unkc0;
     ModelList79 models;
-    int FUN_00401170();
+    int GetFormType_00401170();
     bool TESObjectWEAP_IsThrownWeapon();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     void TESCreature_CheckEmbeddedWeaponNodes(Node79*);
 };
 struct Biped79
@@ -26081,11 +26120,11 @@ struct Anim79
     int unk134;
     int unk138;
     Anim79();
-    bool FUN_0048ffd0(void*, Node79*, Actor79*, int);
+    bool Animation_Init(void*, Node79*, Actor79*, int);
     void Animation_AddSpecialAnimations(const char*);
     void Animation_Update(Actor79*, float, float);
-    Node79* FUN_005585e0();
-    Controller79* GetControllerManager_00496940();
+    Node79* GetMapName();
+    Controller79* GetControllerManager();
 };
 struct Process79
 {
@@ -26375,7 +26414,7 @@ struct Process79
     virtual void v283();
     virtual void v284();
     virtual bool IsBusy(int);
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 };
 struct SavedAnim79
 {
@@ -26389,7 +26428,7 @@ struct Extra79
 };
 struct Item79
 {
-    Base79* FUN_0044ddc0();
+    Base79* GetFlags_0044ddc0_2();
 };
 struct Inventory79
 {
@@ -26402,9 +26441,9 @@ struct Equip79
 struct Game79
 {
     bool IsLoading();
-    unsigned char FUN_0084a6d0(Actor79*, Flag79);
+    unsigned char GetChange(Actor79*, Flag79);
 };
-extern Game79* DAT_011ddf38;
+extern Game79* g_BGSSaveLoadGame_011ddf38;
 struct Actor79
 {
     virtual void v0();
@@ -26553,57 +26592,57 @@ struct Actor79
     Base79* base;
     Node79* TESObjectREFR_Get3D();
     Anim79* TESObjectREFR_SetAnimation(Anim79*);
-    bool FUN_00440d80();
-    const char* FUN_005715d0();
+    bool IsDeleted_00440d80_2();
+    const char* TESObjectREFR_GetModel();
     void* Actor_GetCurrentWeaponAnimType();
-    void TESObjectREFR_SetLight_005726e0(Node79*, int);
-    void FUN_00484b90(unsigned int);
+    void SetLight(Node79*, int);
+    void ForceChange(unsigned int);
     Base79* BGSSaveFormBuffer_GetForm();
-    bool TESObjectREFR_GetAction_00572d30(int);
+    bool GetAction_00572d30(int);
     bool TESObjectREFR_GetOriginalOpenByDefaultState();
     void TESObjectREFR_ReplaceModel();
     void* TESObjectREFR_BuildKFFileList(void*);
     float TESObjectREFR_GetHealth();
-    Process79* FUN_008d8520();
-    bool FUN_00566950();
+    Process79* BSShaderNoLightingProperty_GetBaseTexture();
+    bool IsPlayerTeammate();
     const char* TESObjectREFR_GetFullName();
     void TESObjectREFR_AttachWeapon(Base79*);
     bool Actor_GetWantWeaponDrawn();
     Biped79* GetBiped(int);
-    void* FUN_00950a60(int);
+    void* PlayerCharacter_GetAnimation(int);
     bool IsWeaponDrawn();
     void* Actor_GetAnimation();
     Extra79* BSFile_GetDevice();
     void TESObjectREFR_InitAnimation();
 };
-extern Actor79* DAT_011dea3c;
-extern int DAT_011f36bc;
-extern const char* DAT_011977d8;
-extern const char* DAT_01197820;
+extern Actor79* g_thePlayer_011dea3c_2;
+extern int resetControllerRTTI_011f36bc;
+extern const char* g_animGroupInfo_011977d8;
+extern const char* g_pResetAnimSequenceName;
 struct Type79
 {
     const char* name;
     int unk04, unk08;
 };
-extern Type79 DAT_01187004[];
-extern float DAT_0102f510;
+extern Type79 g_aFormTypeDescriptionTable[];
+extern float kFloat_3p40282e38;
 Controller79* NiObject_DynamicCast(void*, Controller79*);
-bool FUN_0047a490(Base79*);
-bool FUN_0047aec0(Actor79*, bool, int);
-Inventory79* FUN_004bf220(Actor79*);
+bool IsOpenCloseForm(Base79*);
+bool BGSOpenCloseForm_SetOpenState(Actor79*, bool, int);
+Inventory79* GetInventoryChanges(Actor79*);
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 Actor79* TESObjectREFR_GetBackgroundLoadingRef();
-Equip79* __stdcall FUN_004537b0(Actor79*);
-const char* FUN_00ec6e30(const char*, int);
-int FUN_00ec7ec0(const char*, const char*, int);
-int FUN_00ec7750(const char*, const char*);
-void FUN_00406d30(char*, unsigned int, const char*);
+Equip79* __stdcall GetInstance_004537b0(Actor79*);
+const char* strrchr_00ec6e30(const char*, int);
+int __strnicmp(const char*, const char*, int);
+int strstr_00ec7750(const char*, const char*);
+void BSstrcpy(char*, unsigned int, const char*);
 char* strrchr_0040ab30(char*, int);
 void __cdecl Warning_005b5e40(const char*, ...);
 void* operator new(unsigned int);
 void operator delete(void*);
 // @fnv 0x005659f0
-// src: COMMUNITY 0x005659f0
+// src: XBOX_RETAIL_PDB 0x005659f0
 // pdb: TESObjectREFR::InitAnimation | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: eweaponType, pbipedAnim, pfileList, obj3D, pAnimSave, npc, creature, tempAutoEvent, pobj, pactor, panim, btriStripSkinWarn, bwarn, pnode, ichildcount, ichild, spchild, pchchild, pbones, ibones, pskin, i, plastBackSlash, pfilename ...
 void Actor79::TESObjectREFR_InitAnimation()
@@ -26616,74 +26655,74 @@ void Actor79::TESObjectREFR_InitAnimation()
     TESObjectREFR_SetAnimation(animation16);
     if (!root1)
         return;
-    if (FUN_00440d80())
+    if (IsDeleted_00440d80_2())
         return;
     Base79* npc33 = base;
     Base79* creature2 = base;
     Actor79* actor19 = IsActor() ? this : 0;
     void* race16 = 0;
-    if (base->FUN_00401170() == 42 || base->FUN_00401170() == 43)
+    if (base->GetFormType_00401170() == 42 || base->GetFormType_00401170() == 43)
     {
-        const char* model3 = FUN_005715d0();
-        const char* slash4 = FUN_00ec6e30(model3, 92);
-        if (slash4 && FUN_00ec7ec0(slash4 + 1, "Skeleton", 8))
+        const char* model3 = TESObjectREFR_GetModel();
+        const char* slash4 = strrchr_00ec6e30(model3, 92);
+        if (slash4 && __strnicmp(slash4 + 1, "Skeleton", 8))
             Warning_005b5e40("MODELS: Actor '%s' needs to have a 'skeleton*.nif' model instead of '%s'.", base->Name(),
                          model3);
         race16 = actor19->Actor_GetCurrentWeaponAnimType();
     }
-    switch (base->FUN_00401170())
+    switch (base->GetFormType_00401170())
     {
     case 40:
         if (base->TESObjectWEAP_IsThrownWeapon())
-            TESObjectREFR_SetLight_005726e0(root1, 0);
+            SetLight(root1, 0);
     default:
         if (root1->NiObjectNET_GetControllers())
         {
             Controller79* controller1 = root1->NiObjectNET_GetControllers();
-            Controller79* manager35 = NiObject_DynamicCast(&DAT_011f36ac, controller1);
+            Controller79* manager35 = NiObject_DynamicCast(&controllerType_011f36ac, controller1);
             bool unused2 = false;
             if (manager35)
             {
-                FUN_00484b90(0x10000000);
+                ForceChange(0x10000000);
                 if (manager35->NiControllerManager_IsCumulative())
                     Warning_005b5e40(
                         "ANIMATION: %s '%s' is cumulative. This is not allowed. Re-export to correct this problem.",
-                        DAT_01187004[base->FUN_00401170()].name, FUN_005715d0());
+                        g_aFormTypeDescriptionTable[base->GetFormType_00401170()].name, TESObjectREFR_GetModel());
                 bool activated9 = false;
                 bool skip3 = false;
-                if (FUN_0047a490(BGSSaveFormBuffer_GetForm()))
+                if (IsOpenCloseForm(BGSSaveFormBuffer_GetForm()))
                 {
-                    bool open = TESObjectREFR_GetAction_00572d30(8);
-                    if (!DAT_011ddf38->IsLoading())
+                    bool open = GetAction_00572d30(8);
+                    if (!g_BGSSaveLoadGame_011ddf38->IsLoading())
                     {
                         bool oldOpen30 = TESObjectREFR_GetOriginalOpenByDefaultState();
-                        bool changed1 = DAT_011ddf38->FUN_0084a6d0(this, Flag79(0x800000)) ? true : false;
+                        bool changed1 = g_BGSSaveLoadGame_011ddf38->GetChange(this, Flag79(0x800000)) ? true : false;
                         open = oldOpen30 != changed1;
                     }
-                    activated9 = FUN_0047aec0(this, open, 1);
+                    activated9 = BGSOpenCloseForm_SetOpenState(this, open, 1);
                 }
                 if (!skip3)
                 {
-                    Sequence79* sequence8 = manager35->NiControllerManager_GetSequenceByName(Name79(DAT_011977d8));
-                    Sequence79* secondary8 = manager35->NiControllerManager_GetSequenceByName(Name79(DAT_01197820));
+                    Sequence79* sequence8 = manager35->NiControllerManager_GetSequenceByName(Name79(g_animGroupInfo_011977d8));
+                    Sequence79* secondary8 = manager35->NiControllerManager_GetSequenceByName(Name79(g_pResetAnimSequenceName));
                     if (sequence8 || secondary8)
                     {
                         float end = 0.0f;
                         if (sequence8)
                         {
-                            if (!sequence8->FUN_0059bb30())
+                            if (!sequence8->GetThreadID_0059bb30())
                             {
-                                manager35->FUN_0047aab0(sequence8, 0, 0, 1.0f, 0.0f, 0);
-                                sequence8->PathingLOSGridMap_SetSightRadius(-DAT_0102f510);
+                                manager35->ActivateSequence(sequence8, 0, 0, 1.0f, 0.0f, 0);
+                                sequence8->PathingLOSGridMap_SetSightRadius(-kFloat_3p40282e38);
                                 end = sequence8->NiPSysSpawnModifier_GetLifeSpan();
                             }
                             else
-                                Warning_005b5e40("ANIMATION: Idle animation must be looping '%s'.", FUN_005715d0());
+                                Warning_005b5e40("ANIMATION: Idle animation must be looping '%s'.", TESObjectREFR_GetModel());
                         }
                         if (secondary8)
                         {
-                            manager35->FUN_0047aab0(secondary8, 0, 0, 1.0f, 0.0f, 0);
-                            secondary8->PathingLOSGridMap_SetSightRadius(-DAT_0102f510);
+                            manager35->ActivateSequence(secondary8, 0, 0, 1.0f, 0.0f, 0);
+                            secondary8->PathingLOSGridMap_SetSightRadius(-kFloat_3p40282e38);
                             end = secondary8->NiPSysSpawnModifier_GetLifeSpan();
                         }
                         Update79 update(end, 1, 0);
@@ -26693,16 +26732,16 @@ void Actor79::TESObjectREFR_InitAnimation()
                     {
                         if (!activated9)
                         {
-                            manager35->FUN_0047aa40(1);
-                            manager35->FUN_0048fef0(0.0f);
+                            manager35->SetActive(1);
+                            manager35->DeactivateAll(0.0f);
                             sequence8 = manager35->GetSequenceAt(0);
-                            manager35->FUN_0047aab0(sequence8, 0, 0, 1.0f, 0.0f, 0);
-                            sequence8->PathingLOSGridMap_SetSightRadius(-DAT_0102f510);
+                            manager35->ActivateSequence(sequence8, 0, 0, 1.0f, 0.0f, 0);
+                            sequence8->PathingLOSGridMap_SetSightRadius(-kFloat_3p40282e38);
                             Update79 update(sequence8->NiPSysSpawnModifier_GetLifeSpan(), 1, 0);
                             root1->NiAVObject_Update(update);
                         }
-                        manager35->FUN_0048fef0(0.0f);
-                        manager35->FUN_0047aa40(0);
+                        manager35->DeactivateAll(0.0f);
+                        manager35->SetActive(0);
                     }
                 }
             }
@@ -26728,23 +26767,23 @@ void Actor79::TESObjectREFR_InitAnimation()
         if (!root1)
         {
             Warning_005b5e40("ANIMATION: SetAnimation cleared 3D because %s (%08X) was moved", npc33->Name(),
-                         npc33->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                         npc33->GetFormID_0084e3a0_2());
             return;
         }
         TESObjectREFR_ReplaceModel();
         animationPath3 = TESObjectREFR_BuildKFFileList(race16);
-        if (!animation16->FUN_0048ffd0(animationPath3, root1, this, 1))
+        if (!animation16->Animation_Init(animationPath3, root1, this, 1))
             Warning_005b5e40("ANIMATION: Bad InitAnimation for Creature '%s' (%08X). Missing 'Idle' animation.",
-                         creature2->Name(), creature2->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                         creature2->Name(), creature2->GetFormID_0084e3a0_2());
         if (TESObjectREFR_GetHealth() > 0.0 && creature2->models.HasKFFiles())
         {
             char path[260];
-            FUN_00406d30(path, 260, FUN_005715d0());
+            BSstrcpy(path, 260, TESObjectREFR_GetModel());
             char* last = strrchr_0040ab30(path, 92);
             if (last)
             {
                 *last = 0;
-                animation16->Animation_AddSpecialAnimations(creature2->models.FUN_00717e50(path));
+                animation16->Animation_AddSpecialAnimations(creature2->models.GetPosition_00717e50(path));
             }
         }
         creature2->TESCreature_CheckEmbeddedWeaponNodes(object4);
@@ -26762,23 +26801,23 @@ void Actor79::TESObjectREFR_InitAnimation()
         if (!root1)
         {
             Warning_005b5e40("ANIMATION: SetAnimation cleared 3D because %s (%08X) was moved", npc33->Name(),
-                         npc33->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                         npc33->GetFormID_0084e3a0_2());
             return;
         }
         TESObjectREFR_ReplaceModel();
         animationPath3 = TESObjectREFR_BuildKFFileList(race16);
-        if (!animation16->FUN_0048ffd0(animationPath3, root1, this, 1))
+        if (!animation16->Animation_Init(animationPath3, root1, this, 1))
             Warning_005b5e40("ANIMATION: Bad InitAnimation for NPC '%s' (%08X). Missing 'Idle' animation.", npc33->Name(),
-                         npc33->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                         npc33->GetFormID_0084e3a0_2());
         if (TESObjectREFR_GetHealth() > 0.0 && npc33->models.HasKFFiles())
         {
             char path[260];
-            FUN_00406d30(path, 260, FUN_005715d0());
+            BSstrcpy(path, 260, TESObjectREFR_GetModel());
             char* last = strrchr_0040ab30(path, 92);
             if (last)
             {
                 *last = 0;
-                animation16->Animation_AddSpecialAnimations(npc33->models.FUN_00717e50(path));
+                animation16->Animation_AddSpecialAnimations(npc33->models.GetPosition_00717e50(path));
             }
         }
         break;
@@ -26788,24 +26827,24 @@ void Actor79::TESObjectREFR_InitAnimation()
     if (actor19)
     {
         Process79* process39 = 0;
-        if (actor19->FUN_008d8520())
+        if (actor19->BSShaderNoLightingProperty_GetBaseTexture())
         {
-            switch (actor19->FUN_008d8520()->FUN_0045cd60())
+            switch (actor19->BSShaderNoLightingProperty_GetBaseTexture()->GetNext_0045cd60())
             {
             case 0:
             case 1:
-                process39 = actor19->FUN_008d8520();
+                process39 = actor19->BSShaderNoLightingProperty_GetBaseTexture();
                 break;
             }
         }
-        if (process39 && this != DAT_011dea3c && !DAT_011ddf38->IsLoading())
+        if (process39 && this != g_thePlayer_011dea3c_2 && !g_BGSSaveLoadGame_011ddf38->IsLoading())
         {
-            Inventory79* inventory4 = FUN_004bf220(this);
+            Inventory79* inventory4 = GetInventoryChanges(this);
             Item79* item2 = inventory4 ? inventory4->InventoryChanges_GetWornItem(5, 0) : 0;
-            Base79* weapon51 = item2 ? item2->FUN_0044ddc0() : 0;
+            Base79* weapon51 = item2 ? item2->GetFlags_0044ddc0_2() : 0;
             process39->SetItem(inventory4 ? inventory4->InventoryChanges_GetWornItem(5, 0) : 0, Parent(), 0);
             Actor79* actorRef3 = IsActor() ? this : 0;
-            bool special40 = IsActor() && actorRef3->FUN_00566950() && FUN_00ec7750(actorRef3->TESObjectREFR_GetFullName(), "Lily");
+            bool special40 = IsActor() && actorRef3->IsPlayerTeammate() && strstr_00ec7750(actorRef3->TESObjectREFR_GetFullName(), "Lily");
             if (IsActor() && (WeaponDrawn() || special40) && weapon51)
             {
                 Actor79* unusedActor15 = this;
@@ -26813,28 +26852,28 @@ void Actor79::TESObjectREFR_InitAnimation()
                 if (!process39->IsBusy(1) && item2)
                 {
                     if (AILinearTaskThreadManager_ShouldQueue3DTask() && currentActor3 != TESObjectREFR_GetBackgroundLoadingRef())
-                        FUN_004537b0(currentActor3)->TaskQueueInterface_QueueAttachWeapon(item2->FUN_0044ddc0());
+                        GetInstance_004537b0(currentActor3)->TaskQueueInterface_QueueAttachWeapon(item2->GetFlags_0044ddc0_2());
                     else if (!special40)
-                        currentActor3->TESObjectREFR_AttachWeapon(item2->FUN_0044ddc0());
+                        currentActor3->TESObjectREFR_AttachWeapon(item2->GetFlags_0044ddc0_2());
                 }
             }
-            if (animation16 && animation16->FUN_005585e0())
-                actor19->FUN_008d8520()->SetAnimation(animation16->GetControllerManager_00496940(), animation16->FUN_005585e0());
-            if (!DAT_011ddf38->IsLoading())
+            if (animation16 && animation16->GetMapName())
+                actor19->BSShaderNoLightingProperty_GetBaseTexture()->SetAnimation(animation16->GetControllerManager(), animation16->GetMapName());
+            if (!g_BGSSaveLoadGame_011ddf38->IsLoading())
             {
                 void* state = process39->State();
                 if (actor19->Actor_GetWantWeaponDrawn())
                     process39->SetDrawn(actor19, 1);
-                if (this == DAT_011dea3c && biped5 == DAT_011dea3c->GetBiped(1))
-                    actor19->FUN_008d8520()->Equip(actor19->IsWeaponDrawn(), biped5, DAT_011dea3c->FUN_00950a60(1),
+                if (this == g_thePlayer_011dea3c_2 && biped5 == g_thePlayer_011dea3c_2->GetBiped(1))
+                    actor19->BSShaderNoLightingProperty_GetBaseTexture()->Equip(actor19->IsWeaponDrawn(), biped5, g_thePlayer_011dea3c_2->PlayerCharacter_GetAnimation(1),
                                                    actor19);
                 else
-                    actor19->FUN_008d8520()->Equip(actor19->IsWeaponDrawn(), biped5, actor19->Actor_GetAnimation(), actor19);
+                    actor19->BSShaderNoLightingProperty_GetBaseTexture()->Equip(actor19->IsWeaponDrawn(), biped5, actor19->Actor_GetAnimation(), actor19);
             }
         }
-        if (IsDead() && actor19 && actor19->FUN_00566950() && DAT_011ddf38->IsLoading())
-            actor19->FUN_008d8520()->Equip(actor19->IsWeaponDrawn(), biped5, actor19->Actor_GetAnimation(), actor19);
-        Node79* extra36 = root1->NiObjectNET_GetController(&DAT_011f36bc);
+        if (IsDead() && actor19 && actor19->IsPlayerTeammate() && g_BGSSaveLoadGame_011ddf38->IsLoading())
+            actor19->BSShaderNoLightingProperty_GetBaseTexture()->Equip(actor19->IsWeaponDrawn(), biped5, actor19->Actor_GetAnimation(), actor19);
+        Node79* extra36 = root1->NiObjectNET_GetController(&resetControllerRTTI_011f36bc);
         if (extra36)
         {
             Node79* collision = extra36;
@@ -26849,16 +26888,16 @@ void Actor79::TESObjectREFR_InitAnimation()
         BSFile_GetDevice()->ExtraDataList_RemoveAnimSave();
     }
 }
-}  // namespace fnv_005659f0
+}  // namespace fnv_InitAnimation
 
-namespace fnv_00566970 {
+namespace fnv_BuildKFFileList {
 struct Weapon62
 {
-    int FUN_00446390();
+    int GetWeaponType_00446390();
 };
 struct Item62
 {
-    Weapon62* FUN_0044ddc0();
+    Weapon62* GetFlags_0044ddc0_2();
 };
 struct Process62
 {
@@ -26945,7 +26984,7 @@ struct Process62
     virtual void v80();
     virtual void v81();
     virtual Item62* Equipped();
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 };
 struct Model62
 {
@@ -27014,9 +27053,9 @@ struct Form62
     int unk0d4;
     int unk0d8;
     Model62 model;
-    int FUN_00401170();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    int FUN_005f0cc0();
+    int GetFormType_00401170();
+    unsigned int GetFormID_0084e3a0_2();
+    int TESActorBase_GetSex();
 };
 struct AnimationSet62
 {
@@ -27024,34 +27063,34 @@ struct AnimationSet62
 struct Manager62
 {
     AnimationSet62* ModelLoader_BuildKFFileList(const char*, int, int, int);
-    AnimationSet62* FUN_00447300(const char*, const char*, AnimationSet62*);
+    AnimationSet62* MakeList(const char*, const char*, AnimationSet62*);
     void ModelLoader_CopyFilenameList(void*, AnimationSet62*);
 };
 struct Resource62
 {
-    void* FUN_00600700(const char*, int);
+    void* GetRootFilenameList(const char*, int);
 };
-extern Manager62* DAT_011c3b3c;
-extern Resource62* DAT_011cb6a0;
-extern int DAT_0118a838[];
-extern const char* DAT_011977a4[];
-extern char DAT_01016fb4[];
-extern char DAT_0101dccc[];
-extern char DAT_01013444[];
-extern char DAT_01016fa0[];
-extern char DAT_01016f90[];
-extern char DAT_01016f80[];
-extern char DAT_01016f74[];
-extern char DAT_01016f58[];
-extern char DAT_01016f38[];
-extern char DAT_01016f1c[];
-extern char DAT_0102ffe4[];
-extern char DAT_0102ffbc[];
-extern char DAT_0102ff94[];
-int FUN_00406d30(char*, unsigned int, const char*);
-int FUN_00406d50(char*, unsigned int, const char*);
+extern Manager62* g_modelLoader_011c3b3c;
+extern Resource62* g_pSvc_011cb6a0;
+extern int weaponAnimTypes[];
+extern const char* xg_IdleNames[];
+extern char str_Data[];
+extern char xg_Meshes[];
+extern char kDebugStringDelimiter[];
+extern char str_MTIdleKF[];
+extern char str_HolsterKF[];
+extern char str_PAHolsterKF[];
+extern char str_DeathKF[];
+extern char str_LocomotionChildIdleAnims[];
+extern char str_LocomotionFemaleIdleAnims[];
+extern char str_LocomotionMaleIdleAnims[];
+extern char str_DataMeshesCharactersMaleLocomotion[];
+extern char str_CharactersMaleLocomotionMTIdleKf[];
+extern char str_DataMeshesCharactersMaleMTIdleKf[];
+int BSstrcpy(char*, unsigned int, const char*);
+int strcat_s_00406d50(char*, unsigned int, const char*);
 char* strrchr_0040ab30(char*, int);
-int __cdecl FUN_00ec623a(char*, const char*, ...);
+int __cdecl sprintf_00ec623a(char*, const char*, ...);
 struct Ref62
 {
     virtual void v0();
@@ -27195,14 +27234,14 @@ struct Ref62
     virtual void v138();
     virtual bool IsFirstPerson(int);
     Form62* BGSSaveFormBuffer_GetForm();
-    Process62* FUN_008d8520();
+    Process62* BSShaderNoLightingProperty_GetBaseTexture();
     bool Actor_GetWantWeaponDrawn();
-    const char* FUN_005715d0();
+    const char* TESObjectREFR_GetModel();
     Weapon62* Actor_GetCurrentWeapon();
     AnimationSet62* TESObjectREFR_BuildKFFileList(int);
 };
 // @fnv 0x00566970
-// src: COMMUNITY 0x00566970
+// src: XBOX_RETAIL_PDB 0x00566970
 // pdb: TESObjectREFR::BuildKFFileList | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: aeWeapType
 // pdb locals: pfileList, pactor, pprocess, eweaponType, pweapon, defaultAnim, pweaponPrefix, pslash, pnpc, plocomotionSexDirectory, rootAnim
@@ -27211,19 +27250,19 @@ AnimationSet62* Ref62::TESObjectREFR_BuildKFFileList(int aeWeapType)
     AnimationSet62* result = 0;
     if (!BGSSaveFormBuffer_GetForm())
         return result;
-    switch (BGSSaveFormBuffer_GetForm()->FUN_00401170())
+    switch (BGSSaveFormBuffer_GetForm()->GetFormType_00401170())
     {
     case 43: {
         Ref62* actor = this;
-        if (actor->FUN_008d8520() && !actor->IsFirstPerson(0))
+        if (actor->BSShaderNoLightingProperty_GetBaseTexture() && !actor->IsFirstPerson(0))
         {
-            switch (actor->FUN_008d8520()->FUN_0045cd60())
+            switch (actor->BSShaderNoLightingProperty_GetBaseTexture()->GetNext_0045cd60())
             {
             case 0:
             case 1: {
-                Process62* process = actor->FUN_008d8520();
+                Process62* process = actor->BSShaderNoLightingProperty_GetBaseTexture();
                 if (process->Equipped())
-                    aeWeapType = DAT_0118a838[process->Equipped()->FUN_0044ddc0()->FUN_00446390()];
+                    aeWeapType = weaponAnimTypes[process->Equipped()->GetFlags_0044ddc0_2()->GetWeaponType_00446390()];
                 else if (actor->Actor_GetWantWeaponDrawn())
                     aeWeapType = 1;
                 break;
@@ -27231,86 +27270,86 @@ AnimationSet62* Ref62::TESObjectREFR_BuildKFFileList(int aeWeapType)
             }
         }
         if (!IsFirstPerson(1))
-            result = DAT_011c3b3c->ModelLoader_BuildKFFileList(FUN_005715d0(), 1, 1, aeWeapType);
+            result = g_modelLoader_011c3b3c->ModelLoader_BuildKFFileList(TESObjectREFR_GetModel(), 1, 1, aeWeapType);
         else
         {
             char path10[260];
-            FUN_00406d30(path10, 260, DAT_01016fb4);
-            FUN_00406d50(path10, 260, DAT_0101dccc);
-            FUN_00406d50(path10, 260, DAT_01013444);
-            FUN_00406d50(path10, 260, FUN_005715d0());
+            BSstrcpy(path10, 260, str_Data);
+            strcat_s_00406d50(path10, 260, xg_Meshes);
+            strcat_s_00406d50(path10, 260, kDebugStringDelimiter);
+            strcat_s_00406d50(path10, 260, TESObjectREFR_GetModel());
             char* slash24 = strrchr_0040ab30(path10, 92);
-            FUN_00406d30(slash24, 260 - (slash24 - path10), DAT_01016fa0);
-            result = DAT_011c3b3c->FUN_00447300(path10, FUN_005715d0(), 0);
+            BSstrcpy(slash24, 260 - (slash24 - path10), str_MTIdleKF);
+            result = g_modelLoader_011c3b3c->MakeList(path10, TESObjectREFR_GetModel(), 0);
             const char* suffix52;
             {
                 Weapon62* weapon109 = actor->Actor_GetCurrentWeapon();
-                int weaponType31 = weapon109 ? weapon109->FUN_00446390() : 0;
-                suffix52 = DAT_011977a4[DAT_0118a838[weaponType31]];
+                int weaponType31 = weapon109 ? weapon109->GetWeaponType_00446390() : 0;
+                suffix52 = xg_IdleNames[weaponAnimTypes[weaponType31]];
             }
             if (suffix52 && *suffix52)
             {
-                FUN_00ec623a(slash24, DAT_01016f90, suffix52);
-                DAT_011c3b3c->FUN_00447300(path10, FUN_005715d0(), result);
-                FUN_00ec623a(slash24, DAT_01016f80, suffix52);
-                DAT_011c3b3c->FUN_00447300(path10, FUN_005715d0(), result);
+                sprintf_00ec623a(slash24, str_HolsterKF, suffix52);
+                g_modelLoader_011c3b3c->MakeList(path10, TESObjectREFR_GetModel(), result);
+                sprintf_00ec623a(slash24, str_PAHolsterKF, suffix52);
+                g_modelLoader_011c3b3c->MakeList(path10, TESObjectREFR_GetModel(), result);
             }
-            FUN_00406d30(slash24, 260 - (slash24 - path10), DAT_01016f74);
-            DAT_011c3b3c->FUN_00447300(path10, FUN_005715d0(), result);
+            BSstrcpy(slash24, 260 - (slash24 - path10), str_DeathKF);
+            g_modelLoader_011c3b3c->MakeList(path10, TESObjectREFR_GetModel(), result);
         }
         break;
     }
     case 42: {
         Form62* base = BGSSaveFormBuffer_GetForm();
-        if (base->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == 7 || !IsFirstPerson(1))
+        if (base->GetFormID_0084e3a0_2() == 7 || !IsFirstPerson(1))
         {
-            result = DAT_011c3b3c->ModelLoader_BuildKFFileList(base->model.Path(), 1, 1, aeWeapType);
+            result = g_modelLoader_011c3b3c->ModelLoader_BuildKFFileList(base->model.Path(), 1, 1, aeWeapType);
             char normalPath12[260];
-            FUN_00406d30(normalPath12, 260, base->model.Path());
+            BSstrcpy(normalPath12, 260, base->model.Path());
             char* normalSlash12 = strrchr_0040ab30(normalPath12, 92);
             if (IsFemale(1))
-                FUN_00406d30(normalSlash12, 260 - (normalSlash12 - normalPath12) - 1, DAT_01016f58);
-            else if (base->FUN_005f0cc0() == 1)
-                FUN_00406d30(normalSlash12, 260 - (normalSlash12 - normalPath12) - 1, DAT_01016f38);
+                BSstrcpy(normalSlash12, 260 - (normalSlash12 - normalPath12) - 1, str_LocomotionChildIdleAnims);
+            else if (base->TESActorBase_GetSex() == 1)
+                BSstrcpy(normalSlash12, 260 - (normalSlash12 - normalPath12) - 1, str_LocomotionFemaleIdleAnims);
             else
-                FUN_00406d30(normalSlash12, 260 - (normalSlash12 - normalPath12) - 1, DAT_01016f1c);
-            DAT_011c3b3c->ModelLoader_CopyFilenameList(DAT_011cb6a0->FUN_00600700(normalPath12, 0), result);
+                BSstrcpy(normalSlash12, 260 - (normalSlash12 - normalPath12) - 1, str_LocomotionMaleIdleAnims);
+            g_modelLoader_011c3b3c->ModelLoader_CopyFilenameList(g_pSvc_011cb6a0->GetRootFilenameList(normalPath12, 0), result);
         }
         else
         {
             char firstPath5[260], thirdPath5[260];
-            FUN_00406d30(firstPath5, 260, DAT_0102ffe4);
-            FUN_00406d30(thirdPath5, 260, DAT_0102ffbc);
-            result = DAT_011c3b3c->FUN_00447300(firstPath5, thirdPath5, 0);
-            FUN_00406d30(firstPath5, 260, DAT_0102ff94);
+            BSstrcpy(firstPath5, 260, str_DataMeshesCharactersMaleLocomotion);
+            BSstrcpy(thirdPath5, 260, str_CharactersMaleLocomotionMTIdleKf);
+            result = g_modelLoader_011c3b3c->MakeList(firstPath5, thirdPath5, 0);
+            BSstrcpy(firstPath5, 260, str_DataMeshesCharactersMaleMTIdleKf);
             char* firstSlash30 = strrchr_0040ab30(firstPath5, 92);
             Ref62* player50 = this;
             const char* playerSuffix62;
             {
                 Weapon62* playerWeapon22 = player50->Actor_GetCurrentWeapon();
-                int playerType1 = playerWeapon22 ? playerWeapon22->FUN_00446390() : 0;
-                playerSuffix62 = DAT_011977a4[DAT_0118a838[playerType1]];
+                int playerType1 = playerWeapon22 ? playerWeapon22->GetWeaponType_00446390() : 0;
+                playerSuffix62 = xg_IdleNames[weaponAnimTypes[playerType1]];
             }
             if (playerSuffix62 && *playerSuffix62)
             {
-                FUN_00ec623a(firstSlash30, DAT_01016f90, playerSuffix62);
-                DAT_011c3b3c->FUN_00447300(firstPath5, FUN_005715d0(), result);
-                FUN_00ec623a(firstSlash30, DAT_01016f80, playerSuffix62);
-                DAT_011c3b3c->FUN_00447300(firstPath5, FUN_005715d0(), result);
+                sprintf_00ec623a(firstSlash30, str_HolsterKF, playerSuffix62);
+                g_modelLoader_011c3b3c->MakeList(firstPath5, TESObjectREFR_GetModel(), result);
+                sprintf_00ec623a(firstSlash30, str_PAHolsterKF, playerSuffix62);
+                g_modelLoader_011c3b3c->MakeList(firstPath5, TESObjectREFR_GetModel(), result);
             }
-            FUN_00406d30(firstSlash30, 260 - (firstSlash30 - firstPath5), DAT_01016f74);
-            DAT_011c3b3c->FUN_00447300(firstPath5, FUN_005715d0(), result);
+            BSstrcpy(firstSlash30, 260 - (firstSlash30 - firstPath5), str_DeathKF);
+            g_modelLoader_011c3b3c->MakeList(firstPath5, TESObjectREFR_GetModel(), result);
         }
         break;
     }
     }
     return result;
 }
-}  // namespace fnv_00566970
+}  // namespace fnv_BuildKFFileList
 
 struct ExtraL;
 
-struct Ref567b50
+struct BSFile_Ref
 {
     virtual void v00();
     virtual void v04();
@@ -27350,39 +27389,39 @@ struct Ref567b50
     ExtraL* GetExtra();
 };
 
-struct Holder567b50
+struct ImageSpaceManager_Holder
 {
-    Ref567b50* GetRef();
+    BSFile_Ref* GetRef();
 };
 
-struct Self567b50 : public TESObjectREFR
+struct SetGlobal_Class : public TESObjectREFR
 {
     ExtraL* GetExtra();
-    Holder567b50* FUN_00568e50();
+    ImageSpaceManager_Holder* TESObjectREFR_GetTeleport();
     void TESObjectREFR_SetGlobal(TESObjectREFR* apGlobal);
 };
 
 // @fnv 0x00567b50
-// src: XBOX_PDB 0x00567b50
+// src: XBOX_RETAIL_PDB 0x00567b50
 // pdb: TESObjectREFR::SetGlobal | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apGlobal
 // pdb locals: ptel
-void Self567b50::TESObjectREFR_SetGlobal(TESObjectREFR* apGlobal)
+void SetGlobal_Class::TESObjectREFR_SetGlobal(TESObjectREFR* apGlobal)
 {
     GetExtra()->ExtraDataList_SetGlobal((int)apGlobal);
-    ((Ref567b50*)this)->v48(0x40);
-    Holder567b50* p = FUN_00568e50();
+    ((BSFile_Ref*)this)->v48(0x40);
+    ImageSpaceManager_Holder* p = TESObjectREFR_GetTeleport();
     if (p)
     {
         if (p->GetRef())
         {
             p->GetRef()->GetExtra()->ExtraDataList_SetGlobal(0);
-            ((Ref567b50*)p->GetRef())->v48(0x40);
+            ((BSFile_Ref*)p->GetRef())->v48(0x40);
         }
     }
 }
 
-struct FUN_00567c50_cls
+struct RemoveOwner_Class
 {
     virtual void v00();
     virtual void v04();
@@ -27407,27 +27446,27 @@ struct FUN_00567c50_cls
     void TESObjectREFR_RemoveOwner();
 };
 
-void* __fastcall FUN_00568e50(FUN_00567c50_cls* pThis);
+void* __fastcall TESObjectREFR_GetTeleport(RemoveOwner_Class* pThis);
 void* __fastcall Modelloader_GetReferencedThis(void* pThis);
 
 // @fnv 0x00567c50
-// src: XBOX_PDB 0x00567c50
+// src: XBOX_RETAIL_PDB 0x00567c50
 // pdb: TESObjectREFR::RemoveOwner | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: ptel
-void FUN_00567c50_cls::TESObjectREFR_RemoveOwner()
+void RemoveOwner_Class::TESObjectREFR_RemoveOwner()
 {
     ((ExtraL*)BSFile_GetDevice((TESObjectREFR*)this))->ExtraDataList_SetOwnership(0);
     ((ExtraL*)BSFile_GetDevice((TESObjectREFR*)this))->ExtraDataList_SetGlobal(0);
-    ((ExtraL*)BSFile_GetDevice((TESObjectREFR*)this))->FUN_004198a0(-1);
+    ((ExtraL*)BSFile_GetDevice((TESObjectREFR*)this))->SetRank_Class(-1);
     this->v48(0x40);
 
-    FUN_00567c50_cls* obj = (FUN_00567c50_cls*)FUN_00568e50(this);
+    RemoveOwner_Class* obj = (RemoveOwner_Class*)TESObjectREFR_GetTeleport(this);
     if (obj != 0 && Modelloader_GetReferencedThis(obj) != 0)
     {
         ((ExtraL*)BSFile_GetDevice((TESObjectREFR*)Modelloader_GetReferencedThis(obj)))->ExtraDataList_SetOwnership(0);
         ((ExtraL*)BSFile_GetDevice((TESObjectREFR*)Modelloader_GetReferencedThis(obj)))->ExtraDataList_SetGlobal(0);
-        ((ExtraL*)BSFile_GetDevice((TESObjectREFR*)Modelloader_GetReferencedThis(obj)))->FUN_004198a0(-1);
-        ((FUN_00567c50_cls*)Modelloader_GetReferencedThis(obj))->v48(0x40);
+        ((ExtraL*)BSFile_GetDevice((TESObjectREFR*)Modelloader_GetReferencedThis(obj)))->SetRank_Class(-1);
+        ((RemoveOwner_Class*)Modelloader_GetReferencedThis(obj))->v48(0x40);
     }
 }
 
@@ -27612,7 +27651,7 @@ struct MarkerRef
     bool TESObjectREFR_GetClosestFreeMarker(const MarkerPoint&, bool, bool, MarkerOutput*, unsigned int*, bool);
 };
 // @fnv 0x005686b0
-// src: XBOX_PDB 0x005686b0
+// src: XBOX_RETAIL_PDB 0x005686b0
 // pdb: TESObjectREFR::GetClosestFreeMarker | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aLocation, abSitOK, abSleepOK, aOutMarker, aiOutMarkerIndex, abIgnoreReservations
 // pdb locals: bretval, pfurn, pmarkdata, icount, iindex, pindexes, pbaselocs, i, inumber, preflocs, icloseindex, fclosedistance, fdist, preserved
@@ -27712,7 +27751,7 @@ struct ExtraAccess39
 {
     ExtraHealth39* BaseExtraList_GetExtraData(unsigned char type);
     void BaseExtraList_RemoveExtra(ExtraHealth39* extra, bool remove);
-    void FUN_00419970(float afHealth);
+    void SetHealth(float afHealth);
 };
 struct Ref39
 {
@@ -27722,7 +27761,7 @@ struct Ref39
 };
 // Sets the object's health: removes the extra health entry if the value matches the form's health, otherwise updates or adds it.
 // @fnv 0x00568bd0
-// src: XBOX_PDB 0x00568bd0
+// src: XBOX_RETAIL_PDB 0x00568bd0
 // pdb: TESObjectREFR::SetHealth | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: afVal
 // pdb locals: pHealth, pExtra
@@ -27742,37 +27781,37 @@ void Ref39::TESObjectREFR_SetHealth(float afVal)
         else
         {
             if (afVal != health->GetHealth())
-                BSFile_GetDevice()->FUN_00419970(afVal);
+                BSFile_GetDevice()->SetHealth(afVal);
         }
     }
 }
 
-typedef int(__thiscall* FUN_005692d0_VSlot)(void* self, unsigned char value);
+typedef int(__thiscall* GetSeed_VSlot)(void* self, unsigned char value);
 
-class FUN_005692d0_item
+class TESObjectREFR_item
 {
   public:
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 
-class FUN_005692d0_extra
+class ExtraDataList_extra
 {
   public:
     unsigned char ExtraDataList_GetSeedIndex();
 };
 
-class FUN_005692d0_cls
+class GetSeed_Class
 {
   public:
-    FUN_005692d0_item* BGSSaveFormBuffer_GetForm();
+    TESObjectREFR_item* BGSSaveFormBuffer_GetForm();
     int TESObjectREFR_GetSeed();
 };
 
 // @fnv 0x005692d0
-// src: XBOX_DEBUG_PDB 0x005692d0 (was COMMUNITY)
+// src: XBOX_DEBUG_PDB 0x005692d0
 // pdb: TESObjectREFR::GetSeed | TESObjectREFR.obj | debug, call graph, high
 // pdb locals: iseed, ptree, iseedindex
-int FUN_005692d0_cls::TESObjectREFR_GetSeed()
+int GetSeed_Class::TESObjectREFR_GetSeed()
 {
     int result2 = 0;
     unsigned char flag;
@@ -27780,13 +27819,13 @@ int FUN_005692d0_cls::TESObjectREFR_GetSeed()
 
     if (BGSSaveFormBuffer_GetForm() != 0)
     {
-        if (BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x25)
+        if (BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x25)
         {
             obj = BGSSaveFormBuffer_GetForm();
             if (obj != 0)
             {
-                flag = ((FUN_005692d0_extra*)BSFile_GetDevice((TESObjectREFR*)this))->ExtraDataList_GetSeedIndex();
-                result2 = ((FUN_005692d0_VSlot)((*(void***)obj)[0x188 / 4]))(obj, flag);
+                flag = ((ExtraDataList_extra*)BSFile_GetDevice((TESObjectREFR*)this))->ExtraDataList_GetSeedIndex();
+                result2 = ((GetSeed_VSlot)((*(void***)obj)[0x188 / 4]))(obj, flag);
             }
         }
     }
@@ -27795,24 +27834,24 @@ int FUN_005692d0_cls::TESObjectREFR_GetSeed()
 
 using ::TESForm;
 
-struct RefrShell_569350 : public TESObjectREFR
+struct TESObjectREFR_RefrShell : public TESObjectREFR
 {
     void TESObjectREFR_SetExtraSeed(TESForm* form);
 };
 
 
 
-struct ExtraList_569350
+struct SetSeed_ExtraList
 {
     void SetByte(unsigned char aiSeed);
 };
 
 // @fnv 0x00569350
-// src: COMMUNITY 0x00569350
+// src: XBOX_DEBUG_PDB 0x00569350
 // pdb: TESObjectREFR::SetSeed | TESObjectREFR.obj | debug, object-file gap fill, medium
 // pdb params: aiSeed
 // pdb locals: ptree, iindex
-void RefrShell_569350::TESObjectREFR_SetExtraSeed(TESForm* form)
+void TESObjectREFR_RefrShell::TESObjectREFR_SetExtraSeed(TESForm* form)
 {
     if (::BSFile_GetDevice(this) == 0 ||
         (_FNV_GetObjectReference(this) != 0 && (::_FNV_GetFormType)(_FNV_GetObjectReference(this)) != 0x25))
@@ -27823,11 +27862,11 @@ void RefrShell_569350::TESObjectREFR_SetExtraSeed(TESForm* form)
     {
         // Slot 0x184 is not declared by the shared base class.
         bool b = ((bool (__thiscall *)(TESBoundObject*, TESForm*))(*reinterpret_cast<void***>(o))[0x184 / 4])(o, form);
-        ((ExtraList_569350*)::BSFile_GetDevice(this))->SetByte(b);
+        ((SetSeed_ExtraList*)::BSFile_GetDevice(this))->SetByte(b);
     }
 }
 
-namespace fnv_00569670 {
+namespace fnv_QVerticesInsideMultiboundRecurse {
 using ::NiRTTI;
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -27918,29 +27957,29 @@ struct PointTester
     virtual bool TestPoint(const NiPoint3& pt);
 };
 
-struct GlobalObject_00a7b610
+struct NiObject_GlobalObject
 {
     int unk00;
 };
-extern GlobalObject_00a7b610 g_011c7d34;
-bool IsSkippedObject(GlobalObject_00a7b610* list, XAVObject* obj);
+extern NiObject_GlobalObject BGSDecalNode_ms_RTTI;
+bool IsSkippedObject(NiObject_GlobalObject* list, XAVObject* obj);
 
-extern NiRTTI DAT_011f4acc;
-extern NiRTTI DAT_011f4428;
+extern NiRTTI NiGeometry_ms_RTTI;
+extern NiRTTI xNodeRTTI;
 XObject* NiDynamicCast(const NiRTTI* rtti, XObject* obj);
 
 // Recursively tests a geometry's transformed vertices against a PointTester, setting found and returning whether all points pass when all is set.
 // @fnv 0x00569670
-// src: XBOX_PDB 0x00569670
+// src: XBOX_RETAIL_PDB 0x00569670
 // pdb: TESObjectREFR::QVerticesInsideMultiboundRecurse | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apObject, apMulti, abFoundGeom, abAllVertices
 // pdb locals: pnode, pgeom, pdata, vertexIterator, pdest, istride, plockedChip, iverticesIn, psrc, pgbd, desc, icurrent, vertexPosition, vvertexData, i
 bool TESObjectREFR_QVerticesInsideMultiboundRecurse(XAVObject* apObject, PointTester* apMulti, bool* abFoundGeom, bool abAllVertices)
 {
-    if (IsSkippedObject(&g_011c7d34, apObject))
+    if (IsSkippedObject(&BGSDecalNode_ms_RTTI, apObject))
         return *abFoundGeom;
 
-    XTriBasedGeom* geom = (XTriBasedGeom*)NiDynamicCast(&DAT_011f4acc, apObject);
+    XTriBasedGeom* geom = (XTriBasedGeom*)NiDynamicCast(&NiGeometry_ms_RTTI, apObject);
     if (geom)
     {
         *abFoundGeom = true;
@@ -27976,7 +28015,7 @@ bool TESObjectREFR_QVerticesInsideMultiboundRecurse(XAVObject* apObject, PointTe
         }
     }
 
-    XNode* node = (XNode*)NiDynamicCast(&DAT_011f4428, apObject);
+    XNode* node = (XNode*)NiDynamicCast(&xNodeRTTI, apObject);
     if (node)
     {
         for (unsigned int j = 0; j < node->GetArrayCount(); j++)
@@ -27987,15 +28026,15 @@ bool TESObjectREFR_QVerticesInsideMultiboundRecurse(XAVObject* apObject, PointTe
     }
     return *abFoundGeom;
 }
-}  // namespace fnv_00569670
+}  // namespace fnv_QVerticesInsideMultiboundRecurse
 
-extern const char DAT_01030088;
+extern const char str_LinkLine;
 
-struct FUN_00438170
+struct NiFixedString_View
 {
     void* value;
-    FUN_00438170(const char* value);
-    ~FUN_00438170();
+    NiFixedString_View(const char* value);
+    ~NiFixedString_View();
 };
 
 struct FNV_569BE0_Inner
@@ -28039,7 +28078,7 @@ struct FNV_569BE0_Inner
     virtual void vfn36();
     virtual void vfn37();
     virtual void vfn38();
-    virtual int ProcessTemporary(const struct FUN_00438170& value);
+    virtual int ProcessTemporary(const struct NiFixedString_View& value);
     virtual void vfn40();
     virtual void vfn41();
     virtual void vfn42();
@@ -28076,7 +28115,7 @@ struct FNV_569BE0_This : Unknown
 
 // Gets the node, asks its inner object to process a temporary value, and if a nonzero result comes back, passes it to ConsumeResult.
 // @fnv 0x00569be0
-// src: XBOX_PDB 0x00569be0
+// src: XBOX_RETAIL_PDB 0x00569be0
 // pdb: TESObjectREFR::DrawRefLink | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: abDraw
 // pdb locals: p3D, pnode, pold
@@ -28088,7 +28127,7 @@ void FNV_569BE0_This::TESObjectREFR_DrawRefLink(int abDraw)
         FNV_569BE0_Inner* inner = node->GetInner();
         if (inner)
         {
-            int value = inner->ProcessTemporary(FUN_00438170(&DAT_01030088));
+            int value = inner->ProcessTemporary(NiFixedString_View(&str_LinkLine));
             if (value)
             {
                 inner->ConsumeResult(value);
@@ -28110,8 +28149,8 @@ struct TargetPoint : public XPos
 struct TargetMatrix
 {
     float m0, m1, m2, m3, m4, m5, m6, m7, m8;
-    TargetMatrix FUN_004b45b0() const;
-    TargetPoint FUN_004b4500(const TargetPoint*) const;
+    TargetMatrix Inverse() const;
+    TargetPoint Transform_004b4500(const TargetPoint*) const;
 };
 
 struct TargetNode;
@@ -28245,14 +28284,14 @@ extern "C" TargetObj* __cdecl MakeLine(const NiPoint3*, const NiColorA*, const T
                                            const NiColorA*, int);
 
 struct TargetRef;
-struct FUN_0041e780_shell
+struct GetActivateParentList_Class
 {
     NodeEntry* ExtraDataList_GetActivateParentList();
 };
 
-struct FUN_005d43c0_
+struct BSFile_View
 {
-    FUN_0041e780_shell* BSFile_GetDevice();
+    GetActivateParentList_Class* BSFile_GetDevice();
 };
 
 struct TargetRef : public XRef
@@ -28264,7 +28303,7 @@ struct TargetRef : public XRef
 
 // Rebuilds the "ActivateLine" child node of the reference's 3D root, adding a line to each linked reference when enabled, then updates the root.
 // @fnv 0x00569df0
-// src: XBOX_PDB 0x00569df0
+// src: XBOX_RETAIL_PDB 0x00569df0
 // pdb: TESObjectREFR::DrawActivateRefLink | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: abDraw
 // pdb locals: p3D, pnode, bupdate, pold, plineroot, plist, pactivateref, pline, startcoord, inv, rot, endcoord, UpdateData
@@ -28291,18 +28330,18 @@ void TargetRef::TESObjectREFR_DrawActivateRefLink(bool abDraw)
 
             if (abDraw)
             {
-                NodeEntry* pList3 = ((FUN_005d43c0_*)this)->BSFile_GetDevice()->ExtraDataList_GetActivateParentList();
-                while (pList3 && !pList3->FUN_008256d0())
+                NodeEntry* pList3 = ((BSFile_View*)this)->BSFile_GetDevice()->ExtraDataList_GetActivateParentList();
+                while (pList3 && !pList3->IsEmpty_Class_008256d0())
                 {
-                    TargetRef* targetRef3 = *(TargetRef**)*pList3->FUN_006815c0();
-                    pList3 = pList3->FUN_00726070();
+                    TargetRef* targetRef3 = *(TargetRef**)*pList3->GetItem_Class_006815c0();
+                    pList3 = pList3->BSstrcat_00726070();
 
                     NiPoint3 kZeroPos = reinterpret_cast<const NiPoint3&>(_NiPoint3_ZERO);
                     TargetPoint kDiffPos = *targetRef3->GetPos_125() - *this->GetPos_125();
 
                     TargetMatrix rot = this->TESObjectREFR_GetOrientation();
-                    TargetMatrix invRot6 = rot.FUN_004b45b0();
-                    kDiffPos = invRot6.FUN_004b4500(&kDiffPos);
+                    TargetMatrix invRot6 = rot.Inverse();
+                    kDiffPos = invRot6.Transform_004b4500(&kDiffPos);
 
                     kDiffPos = kDiffPos * (1.0f / this->GetScale());
 
@@ -28331,42 +28370,42 @@ void TargetRef::TESObjectREFR_DrawActivateRefLink(bool abDraw)
     }
 }
 
-struct FUN_00569df0_Obj
+struct DrawActivateRefLink_Class
 {
     void TESObjectREFR_DrawActivateRefLink(int abDraw);
 };
-struct FUN_0041eda0_shell
+struct GetActivateRefChildren_Class
 {
     void* ExtraDataList_GetActivateRefChildren();
 };
 struct NodeLink_a1e0
 {
-    void* FUN_006815c0();
+    void* GetItem_Class_006815c0();
 };
-bool __fastcall FUN_008256d0(void* node);
-void* __fastcall FUN_00726070(void* node);
+bool __fastcall IsEmpty_Class_008256d0(void* node);
+void* __fastcall BSstrcat_00726070(void* node);
 
 struct Holder_a1e0
 {
     void TESObjectREFR_RedrawActivateRefLinks(unsigned char abDraw);
 };
 
-// Applies the flag to this object and to each linked node until a node satisfies FUN_008256d0.
+// Applies the flag to this object and to each linked node until a node satisfies IsEmpty_Class_008256d0.
 // @fnv 0x0056a1e0
-// src: COMMUNITY 0x0056a1e0
+// src: XBOX_RETAIL_PDB 0x0056a1e0
 // pdb: TESObjectREFR::RedrawActivateRefLinks | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abDraw
 // pdb locals: plist
 void Holder_a1e0::TESObjectREFR_RedrawActivateRefLinks(unsigned char abDraw)
 {
-    reinterpret_cast<FUN_00569df0_Obj*>(this)->TESObjectREFR_DrawActivateRefLink(abDraw);
+    reinterpret_cast<DrawActivateRefLink_Class*>(this)->TESObjectREFR_DrawActivateRefLink(abDraw);
     void* node =
-        reinterpret_cast<FUN_0041eda0_shell*>(BSFile_GetDevice(reinterpret_cast<TESObjectREFR*>(this)))->ExtraDataList_GetActivateRefChildren();
-    while (node != 0 && !FUN_008256d0(node))
+        reinterpret_cast<GetActivateRefChildren_Class*>(BSFile_GetDevice(reinterpret_cast<TESObjectREFR*>(this)))->ExtraDataList_GetActivateRefChildren();
+    while (node != 0 && !IsEmpty_Class_008256d0(node))
     {
-        reinterpret_cast<FUN_00569df0_Obj*>(*(void**)(*(void**)reinterpret_cast<NodeLink_a1e0*>(node)->FUN_006815c0()))
+        reinterpret_cast<DrawActivateRefLink_Class*>(*(void**)(*(void**)reinterpret_cast<NodeLink_a1e0*>(node)->GetItem_Class_006815c0()))
             ->TESObjectREFR_DrawActivateRefLink(abDraw);
-        node = FUN_00726070(node);
+        node = BSstrcat_00726070(node);
     }
 }
 
@@ -28381,18 +28420,18 @@ struct TimedRecord
 };
 struct TimedListEntry
 {
-    bool FUN_008256d0();
-    TimedRecord** FUN_006815c0();
-    TimedListEntry* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    TimedRecord** GetItem_Class_006815c0();
+    TimedListEntry* BSstrcat_00726070();
 };
 struct ExtraDataTiming
 {
     TimedListEntry* ExtraDataList_GetActivateRefChildren();
     float ExtraDataList_GetActivateChildrenTimer();
-    void FUN_0041eff0(float);
+    void SetActivateChildrenTimer_Class(float);
 };
-extern Twin_0084d030 DAT_011f6394;
-class FUN_0056a380_shell
+extern BSPerformanceTimer_Twin g_timeGlobal_011f6394_2;
+class UpdateChildActivates_Class
 {
   public:
     virtual void v00();
@@ -28418,10 +28457,10 @@ class FUN_0056a380_shell
     unsigned char TESObjectREFR_UpdateChildActivates();
 };
 // @fnv 0x0056a380
-// src: COMMUNITY 0x0056a380
+// src: XBOX_RETAIL_PDB 0x0056a380
 // pdb: TESObjectREFR::UpdateChildActivates | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: plist, fcurrentActivateChildrenTimer, bactive, fnewActivateChildrenTimer, ftime, pdata
-unsigned char FUN_0056a380_shell::TESObjectREFR_UpdateChildActivates()
+unsigned char UpdateChildActivates_Class::TESObjectREFR_UpdateChildActivates()
 {
     float extraTime;
     {
@@ -28433,13 +28472,13 @@ unsigned char FUN_0056a380_shell::TESObjectREFR_UpdateChildActivates()
                 {
                     TimedListEntry* entry;
                     found = 0;
-                    extraTime = DAT_011f6394.GetStoredFloatValue();
+                    extraTime = g_timeGlobal_011f6394_2.GetStoredFloatValue();
                     entry = ((ExtraDataTiming*)BSFile_GetDevice((TESObjectREFR*)this))->ExtraDataList_GetActivateRefChildren();
                     current = ((ExtraDataTiming*)BSFile_GetDevice((TESObjectREFR*)this))->ExtraDataList_GetActivateChildrenTimer();
                     fNewTime = current + extraTime;
-                    while (entry && !entry->FUN_008256d0())
+                    while (entry && !entry->IsEmpty_Class_008256d0())
                     {
-                        TimedRecord* record = *entry->FUN_006815c0();
+                        TimedRecord* record = *entry->GetItem_Class_006815c0();
                         if (record->deadline > current)
                         {
                             if (record->deadline <= fNewTime)
@@ -28447,7 +28486,7 @@ unsigned char FUN_0056a380_shell::TESObjectREFR_UpdateChildActivates()
                             else
                                 found = 1;
                         }
-                        entry = entry->FUN_00726070();
+                        entry = entry->BSstrcat_00726070();
                     }
                 }
                 if (!found)
@@ -28455,7 +28494,7 @@ unsigned char FUN_0056a380_shell::TESObjectREFR_UpdateChildActivates()
                     v4c(0x4000000);
                     fNewTime = 0.0f;
                 }
-                ((ExtraDataTiming*)BSFile_GetDevice((TESObjectREFR*)this))->FUN_0041eff0(fNewTime);
+                ((ExtraDataTiming*)BSFile_GetDevice((TESObjectREFR*)this))->SetActivateChildrenTimer_Class(fNewTime);
                 return found;
             }
         }
@@ -28543,9 +28582,9 @@ class B56B250Ref
     bool TESObjectREFR_Is3DHighPriority();
 };
 
-// Returns true if FUN_00564e60 succeeds, or if the object is enabled, passes FUN_00444ed0, and its bound size exceeds 700.0.
+// Returns true if GetVisibleDistant succeeds, or if the object is enabled, passes IsMarker, and its bound size exceeds 700.0.
 // @fnv 0x0056b250
-// src: XBOX_PDB 0x0056b250
+// src: XBOX_RETAIL_PDB 0x0056b250
 // pdb: TESObjectREFR::Is3DHighPriority | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: bretval
 bool B56B250Ref::TESObjectREFR_Is3DHighPriority()
@@ -28564,9 +28603,9 @@ struct Node;
 }
 using ::TESModel;
 using ::TESModelTextureSwap;
-extern void FNV2062_TESModelTextureSwap_FUN_0048afe0_target();
-#undef FNV2062_TESModelTextureSwap_FUN_0048afe0
-#define FNV2062_TESModelTextureSwap_FUN_0048afe0 ((void (__thiscall *)(TESModelTextureSwap*, BuildReferenceScene::Node*))FNV2062_TESModelTextureSwap_FUN_0048afe0_target)
+extern void FNV2062_TESModelTextureSwap_SwapTextures_target();
+#undef TESModelTextureSwap_SwapTextures
+#define TESModelTextureSwap_SwapTextures ((void (__thiscall *)(TESModelTextureSwap*, BuildReferenceScene::Node*))FNV2062_TESModelTextureSwap_SwapTextures_target)
 namespace BuildReferenceScene {
 struct Reference;
 struct Scene;
@@ -28582,8 +28621,8 @@ struct Matrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     Matrix();
-    void FUN_004a0c90(float);
-    NiPoint3 FUN_004b4500(const NiPoint3&);
+    void NiMatrix3_MakeZRotation(float);
+    NiPoint3 Transform_004b4500(const NiPoint3&);
 };
 struct Update
 {
@@ -28594,7 +28633,7 @@ struct Update
 };
 struct WorldPosition
 {
-    NiPoint3* FUN_006815c0();
+    NiPoint3* GetItem_Class_006815c0();
 };
 struct Node
 {
@@ -28654,11 +28693,11 @@ struct Scene
     virtual void sb4();
     virtual void sb8();
     virtual void UpdateBounds();
-    void FUN_00450f90(int);
+    void NiAVObject_SetAppCulled(int);
     void NiRefObject_IncRefCount();
     void BSFadeNode_TurnFadeNodeOn();
     void NiAVObject_SetTranslate(const NiPoint3&);
-    void SetRotate_0043fa80(const Matrix&);
+    void NiPointer_NiGeometryData_Destruct(const Matrix&);
     void NiAVObject_Update(const Update&);
     WorldPosition* NiAVObject_GetWorldBound();
     void BSFadeNode_SetUserData(Reference*);
@@ -28670,21 +28709,21 @@ struct ScenePointer
     Scene* value;
     ScenePointer(Scene*);
     ~ScenePointer();
-    bool FUN_00822510(int);
+    bool Check(int);
     Scene* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(Scene*);
+    void Reset_Class_0066b0d0(Scene*);
 };
 struct TransformSource
 {
     virtual void s00();
     virtual void Prepare();
     virtual void SetTransform(const float*);
-    Scene* GetModel_0056c7f0();
+    Scene* GetNode_0056c7f0();
     void BGSPrimitive_GetColor(float*);
 };
 struct Loaded
 {
-    int FUN_0059bb30();
+    int GetThreadID_0059bb30();
 };
 struct Toggle
 {
@@ -28692,7 +28731,7 @@ struct Toggle
 };
 struct LoadedState
 {
-    Toggle* FUN_0059bb30();
+    Toggle* GetThreadID_0059bb30();
 };
 struct Cell
 {
@@ -28705,25 +28744,25 @@ struct Globals
     bool TES_CellTestRunning();
     AttachedSceneProvider* DetailedActorPathHandler_GetCurrentNodeIndex(Reference*);
 };
-extern Globals* DAT_011ddf38;
-extern Globals* DAT_011dea10;
+extern Globals* g_BGSSaveLoadGame_011ddf38;
+extern Globals* g_TES_011dea10;
 struct Settings
 {
-    bool FUN_004b9930();
+    bool GetCharControllerFlag();
 };
-extern Settings DAT_011ca2dc;
+extern Settings bPrimitivesOn;
 struct CastType
 {
 };
-extern CastType DAT_011831c4, DAT_011831e8;
+extern CastType RTTI_TESModelTextureSwap, RTTI_TESModel;
 struct GeometryController
 {
-    void FUN_0048afe0(Node*);
+    void SwapTextures(Node*);
 };
-void* FUN_00ec43fb(void*, int, CastType*, CastType*, int);
+void* FNV_DynamicCast_00ec43fb(void*, int, CastType*, CastType*, int);
 struct Destructible
 {
-    void FUN_00477780(Base*);
+    void PreloadReplacementModels(Base*);
     bool BGSDestructibleObjectForm_UpdateCurrentDamageStage(Reference*, int);
 };
 struct EnableObject
@@ -28794,13 +28833,13 @@ struct Body
 };
 struct SequenceTime
 {
-    float FUN_005f3780();
+    float GetTime();
 };
 struct Sequence
 {
-    float GetEndKeyTime_00508100();
+    float GetEndTime();
     void PathingLOSGridMap_SetSightRadius(float);
-    SequenceTime* FUN_0048f7f0(int);
+    SequenceTime* BSAnimGroupSequence_GetAnimGroup(int);
 };
 struct Anim
 {
@@ -28839,7 +28878,7 @@ struct Process
     virtual void s50();
     virtual void s54();
     virtual void Update();
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
     void HighProcess_InitBoneLOD(Reference*);
 };
 struct LightData
@@ -28847,24 +28886,24 @@ struct LightData
     int unk00, unk04, unk08;
     LightData();
     ~LightData();
-    bool FUN_00ad8ce0();
-    void FUN_00ad8f20(Scene*);
+    bool IsValid();
+    void SetObjectToFollow(Scene*);
 };
 struct ReferenceListNode
 {
     Reference* data;
     ReferenceListNode* next;
-    Reference** FUN_006815c0();
-    ReferenceListNode* FUN_00726070();
+    Reference** GetItem_Class_006815c0();
+    ReferenceListNode* BSstrcat_00726070();
 };
 struct GeometryType
 {
-    int FUN_008d8520();
+    int BSShaderNoLightingProperty_GetBaseTexture();
 };
 // Exe 0x0056b2d0: unit-local SceneArray view; declarations and layout are preserved.
 struct TesobjectrefrSceneArrayView
 {
-    int FUN_0049c680(Scene* const&, int);
+    int FindPos(Scene* const&, int);
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(Scene* const&);
 };
 struct Geometry
@@ -28948,7 +28987,7 @@ struct Geometry
 struct AttachedScene
 {
     GeometryType* CombatController_GetTarget();
-    Geometry* FUN_00a59d30(int);
+    Geometry* NiAVObject_GetProperty(int);
 };
 struct AttachedSceneProvider
 {
@@ -28958,7 +28997,7 @@ struct Manager
 {
     void ShadowSceneNode_RemoveLight(Scene*);
 };
-Manager* FUN_00450b80(int);
+Manager* GetShadowSceneNodeForIndex_00450b80(int);
 struct ExtraLink
 {
     int NiTPointerListBase_NiPropertyPtr_FindPos(const ScenePointer&, int);
@@ -29086,15 +29125,15 @@ struct Base
     virtual void s170();
     virtual void s174();
     virtual Scene* Create(Reference*);
-    int FUN_00401170();
+    int GetFormType_00401170();
     void TESNPC_FixNPCNormals(Reference*);
     bool BGSPlaceableWater_IsAutomaticWater();
 };
-extern Base* DAT_011ca240;
-extern Base* DAT_011ca220;
-extern Base* DAT_011ca250;
-extern const double DAT_01012060, DAT_01017a40;
-extern const char DAT_010300b0[], DAT_01019f08[];
+extern Base* g_pkArrowFormQ;
+extern Base* g_pSkipModelFormA_011ca220;
+extern Base* g_pSkipModelFormB_011ca250;
+extern const double _gModifierZero_01012060, g_d100_01017a40;
+extern const char str_WATERTryingToLoadWaterObjectWithout[], ammoStringFormat[];
 struct Finalizer
 {
     void NavMeshObstacleManager_AddObstacleForReference();
@@ -29371,10 +29410,10 @@ struct Reference
     unsigned int unka4;
     unsigned int unka8;
     Physics* physics;
-    bool FUN_00440da0();
-    bool FUN_00440d80();
+    bool GetDisabled_00440da0_2();
+    bool IsDeleted_00440d80_2();
     Base* BGSSaveFormBuffer_GetForm();
-    Cell* FUN_008d6f30();
+    Cell* GetParentCell_008d6f30_2();
     void TESObjectREFR_CreateLoadedData();
     Scene* TESObjectREFR_Get3D();
     Extra* BSFile_GetDevice();
@@ -29383,21 +29422,21 @@ struct Reference
     bool TESForm_GetDisableFade();
     void TESForm_SetDisableFade(int);
     bool TESForm_GetDestructible();
-    bool FUN_00508d70();
+    bool HasResultScript();
     void TESObjectREFR_UpdateAddonNodeSounds(int);
-    TESModel* FUN_00571630();
+    TESModel* GetTESModel();
     bool Creature_FindRagDoll(Scene*);
     bool TESForm_GetFireOff();
     Matrix TESObjectREFR_GetOrientation();
     bool TESObjectREFR_GetCenterOnCreation();
-    EnableData* FUN_00568e50();
-    float TESObjectREFR_GetScale_00567400();
+    EnableData* TESObjectREFR_GetTeleport();
+    float GetScale_00567400();
     void TESObjectREFR_InitAnimation();
     void Actor_InitLightingPropertyPtr(Scene*);
-    Process* FUN_008d8520();
+    Process* BSShaderNoLightingProperty_GetBaseTexture();
     void Creature_CheckMissingLimbs();
     bool TESObjectREFR_IsDead(int);
-    NiPoint3* FUN_00430830();
+    NiPoint3* GetAngleOnReference_00430830();
     void TESObjectREFR_RestoreRagDollData(int);
     void UpdateLightDescriptors(int);
     void TESObjectREFR_PreCalcTriStripsShapeAabb(Scene*);
@@ -29405,20 +29444,20 @@ struct Reference
     bool TESObjectREFR_GetIsImposter();
     ScenePointer* TESObjectREFR_GetLight();
     bool TESForm_GetTemporary();
-    Scene* FUN_00569920();
+    Scene* GetMultiBound();
     bool TESObjectREFR_UpdateMultiboundShapeTransformsRecursive(Scene*);
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    ExtraAttachment* FUN_00527080(int);
+    int GetFormID_0084e3a0_2();
+    ExtraAttachment* GetExtraData(int);
     Scene* TESObjectREFR_Load3D(unsigned char);
 };
 void TESObjectREFR_SetBackgroundLoadingRef(Reference*, Scene*);
 bool TESObjectREFR_HasAddonFlags(Node*);
 Destructible* BGSDestructibleObjectForm_GetDestructionForm(Base*);
 bool BGSDestructibleObjectForm_HideSmallDebris(Scene*);
-void FUN_004b7660(Scene*);
+void SwapPlatformLanguageTextures(Scene*);
 void TESObjectREFR_AddAddonNodes(Scene*);
 void TESObjectREFR_RemoveAddonNodes(Scene*);
-unsigned int FUN_00487f50();
+unsigned int Random_00487f50();
 void TESObjectREFR_RandomizeAddons(Node*, float);
 void RemoveScabard(Scene*);
 void BSShaderProperty_SetMotionBlurRecurse(Scene*, bool);
@@ -29436,7 +29475,7 @@ void Warning_005b5e40(const char*, ...);
 void UpdateLODMultInvisibility(Reference*, Scene*);
 // Creates and initialises the reference's 3D scene from its base form, applies transforms, flags, animation and lighting, and returns the scene.
 // @fnv 0x0056b2d0
-// src: XBOX_PDB 0x0056b2d0
+// src: XBOX_RETAIL_PDB 0x0056b2d0
 // pdb: TESObjectREFR::Load3D | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abBackgroundLoading
 // pdb locals: pFaceExtra, pObject, sp3D, bdisabled, b3dIsNew, bsaveGameLoading, pprimitive, bhasAddonFlag, pmodelswap, clr, pobj, pfadeNode, p3dnode, pcreature, pNPC, ptestnode, fphase, shift, UpdateData1, UpdateData2, panimdata, pact, pprocess, panim ...
@@ -29446,19 +29485,19 @@ Scene* Reference::TESObjectREFR_Load3D(unsigned char abBackgroundLoading)
     bool disabledSlot27 = false;
     bool menuSlot0 = false;
     bool hadSceneSlot14 = false;
-    disabledSlot27 = FUN_00440da0();
-    menuSlot0 = DAT_011ddf38->IsLoading();
-    if (FUN_00440d80() || disabledSlot27)
+    disabledSlot27 = GetDisabled_00440da0_2();
+    menuSlot0 = g_BGSSaveLoadGame_011ddf38->IsLoading();
+    if (IsDeleted_00440d80_2() || disabledSlot27)
         return 0;
-    if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 35)
+    if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 35)
     {
-        DAT_011dea10->TES_IncrementPlaceableWaterCount();
-        if (FUN_008d6f30() && FUN_008d6f30()->TESObjectCELL_GetbhkWorld()->FUN_0059bb30())
-            FUN_008d6f30()->TESObjectCELL_GetbhkWorld()->FUN_0059bb30()->ModifierList_SetZeroValuesAllowed(1);
+        g_TES_011dea10->TES_IncrementPlaceableWaterCount();
+        if (GetParentCell_008d6f30_2() && GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld()->GetThreadID_0059bb30())
+            GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld()->GetThreadID_0059bb30()->ModifierList_SetZeroValuesAllowed(1);
     }
     TESObjectREFR_CreateLoadedData();
     ScenePointer scene(TESObjectREFR_Get3D());
-    hadSceneSlot14 = scene.FUN_00822510(0);
+    hadSceneSlot14 = scene.Check(0);
     if (!scene.Modelloader_GetReferencedThis() || BSFile_GetDevice()->ExtraDataList_GetPrimitive())
     {
         baseFormSlot20 = base;
@@ -29468,20 +29507,20 @@ Scene* Reference::TESObjectREFR_Load3D(unsigned char abBackgroundLoading)
             if (source)
             {
                 source->Prepare();
-                scene.FUN_0066b0d0(source->GetModel_0056c7f0());
-                if (DAT_011ca2dc.FUN_004b9930())
+                scene.Reset_Class_0066b0d0(source->GetNode_0056c7f0());
+                if (bPrimitivesOn.GetCharControllerFlag())
                 {
                     float transform[4];
                     source->BGSPrimitive_GetColor(transform);
                     transform[3] = 0.0f;
                     source->SetTransform(transform);
                 }
-                if (BGSSaveFormBuffer_GetForm() != DAT_011ca240 && scene.Modelloader_GetReferencedThis())
-                    scene.Modelloader_GetReferencedThis()->FUN_00450f90(1);
+                if (BGSSaveFormBuffer_GetForm() != g_pkArrowFormQ && scene.Modelloader_GetReferencedThis())
+                    scene.Modelloader_GetReferencedThis()->NiAVObject_SetAppCulled(1);
                 TESObjectREFR_SetLoadedDataFlag(4, true);
             }
             else
-                scene.FUN_0066b0d0(base->Create(this));
+                scene.Reset_Class_0066b0d0(base->Create(this));
             if (!abBackgroundLoading)
                 TESObjectREFR_Set3DSimple(scene.Modelloader_GetReferencedThis());
             else
@@ -29505,25 +29544,25 @@ Scene* Reference::TESObjectREFR_Load3D(unsigned char abBackgroundLoading)
             }
             if (TESForm_GetDestructible() && scene.Modelloader_GetReferencedThis())
             {
-                if (BSFile_GetDevice()->ExtraDataList_GetObjectHealth() != DAT_01012060)
-                    BGSDestructibleObjectForm_GetDestructionForm(BGSSaveFormBuffer_GetForm())->FUN_00477780(BGSSaveFormBuffer_GetForm());
-                if (FUN_00508d70() && BGSDestructibleObjectForm_HideSmallDebris(scene.Modelloader_GetReferencedThis()))
+                if (BSFile_GetDevice()->ExtraDataList_GetObjectHealth() != _gModifierZero_01012060)
+                    BGSDestructibleObjectForm_GetDestructionForm(BGSSaveFormBuffer_GetForm())->PreloadReplacementModels(BGSSaveFormBuffer_GetForm());
+                if (HasResultScript() && BGSDestructibleObjectForm_HideSmallDebris(scene.Modelloader_GetReferencedThis()))
                     BSFile_GetDevice()->ExtraDataList_RemoveSavedHavokData();
                 if (BGSDestructibleObjectForm_GetDestructionForm(BGSSaveFormBuffer_GetForm())->BGSDestructibleObjectForm_UpdateCurrentDamageStage(this, 0))
                     TESObjectREFR_UpdateAddonNodeSounds(0);
             }
-            TESModelTextureSwap* controllerSlot1 = dynamic_cast<TESModelTextureSwap*>(FUN_00571630());
+            TESModelTextureSwap* controllerSlot1 = dynamic_cast<TESModelTextureSwap*>(GetTESModel());
             if (controllerSlot1 && scene.Modelloader_GetReferencedThis())
             {
                 Node* controllerNode = scene.Modelloader_GetReferencedThis()->AsNode();
-                (FNV2062_TESModelTextureSwap_FUN_0048afe0)(controllerSlot1, controllerNode);
+                (TESModelTextureSwap_SwapTextures)(controllerSlot1, controllerNode);
             }
             if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->Special())
-                FUN_004b7660(scene.Modelloader_GetReferencedThis());
+                SwapPlatformLanguageTextures(scene.Modelloader_GetReferencedThis());
             if (scene.Modelloader_GetReferencedThis())
             {
                 Reference* actor43 = 0;
-                if (IsActor() && base->FUN_00401170() == 43)
+                if (IsActor() && base->GetFormType_00401170() == 43)
                 {
                     actor43 = this;
                     if (actor43)
@@ -29538,14 +29577,14 @@ Scene* Reference::TESObjectREFR_Load3D(unsigned char abBackgroundLoading)
                 }
                 if (RandomPhase())
                 {
-                    float phase = (FUN_00487f50() % 1000) / DAT_01017a40;
+                    float phase = (Random_00487f50() % 1000) / g_d100_01017a40;
                     TESObjectREFR_RandomizeAddons(scene.Modelloader_GetReferencedThis()->AsNode(), phase);
                 }
-                if (baseFormSlot20->FUN_00401170() == 40)
+                if (baseFormSlot20->GetFormType_00401170() == 40)
                     RemoveScabard(scene.Modelloader_GetReferencedThis());
                 BSShaderProperty_SetMotionBlurRecurse(scene.Modelloader_GetReferencedThis(), Flag150());
                 scene.Modelloader_GetReferencedThis()->NiAVObject_SetTranslate(position);
-                scene.Modelloader_GetReferencedThis()->SetRotate_0043fa80(TESObjectREFR_GetOrientation());
+                scene.Modelloader_GetReferencedThis()->NiPointer_NiGeometryData_Destruct(TESObjectREFR_GetOrientation());
                 if (TESObjectREFR_GetCenterOnCreation())
                 {
                     bhkWorld_Enable(scene.Modelloader_GetReferencedThis(), 0, 1, 1);
@@ -29555,8 +29594,8 @@ Scene* Reference::TESObjectREFR_Load3D(unsigned char abBackgroundLoading)
                     scene.Modelloader_GetReferencedThis()->NiAVObject_Update(secondUpdateSlot12);
                     bhkWorld_Enable(scene.Modelloader_GetReferencedThis(), 1, 1, 1);
                     NiPoint3 differenceSlot0 =
-                        position.SubtractIntoVector(*scene.Modelloader_GetReferencedThis()->NiAVObject_GetWorldBound()->FUN_006815c0());
-                    position.ComputeValue_0063c8a0(&differenceSlot0);
+                        position.SubtractIntoVector(*scene.Modelloader_GetReferencedThis()->NiAVObject_GetWorldBound()->GetItem_Class_006815c0());
+                    position.AddTo_0063c8a0(&differenceSlot0);
                     scene.Modelloader_GetReferencedThis()->NiAVObject_SetTranslate(position);
                 }
                 bhkNiCollisionObject_ResetSim(scene.Modelloader_GetReferencedThis(), 1);
@@ -29564,16 +29603,16 @@ Scene* Reference::TESObjectREFR_Load3D(unsigned char abBackgroundLoading)
                 if (rootNodeSlot1 && rootNodeSlot1->Child())
                     scene.Modelloader_GetReferencedThis()->BSFadeNode_SetUserData(this);
                 BSShaderManager_SetObjectType(scene.Modelloader_GetReferencedThis());
-                if (base == DAT_011ca220 || base == DAT_011ca250)
-                    scene.Modelloader_GetReferencedThis()->FUN_00450f90(1);
+                if (base == g_pSkipModelFormA_011ca220 || base == g_pSkipModelFormB_011ca250)
+                    scene.Modelloader_GetReferencedThis()->NiAVObject_SetAppCulled(1);
                 Base* actorBaseSlot14 = 0;
-                if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 42)
+                if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 42)
                     actorBaseSlot14 = BGSSaveFormBuffer_GetForm();
-                if (FUN_00568e50() && FUN_00568e50()->DoorTeleportData_GetTeleportCell())
-                    FUN_00568e50()->DoorTeleportData_GetTeleportCell()->TESObjectCELL_SetLowestProcessToMiddleLow(1);
-                scene.Modelloader_GetReferencedThis()->NiAVObject_SetScale(TESObjectREFR_GetScale_00567400());
+                if (TESObjectREFR_GetTeleport() && TESObjectREFR_GetTeleport()->DoorTeleportData_GetTeleportCell())
+                    TESObjectREFR_GetTeleport()->DoorTeleportData_GetTeleportCell()->TESObjectCELL_SetLowestProcessToMiddleLow(1);
+                scene.Modelloader_GetReferencedThis()->NiAVObject_SetScale(GetScale_00567400());
                 TESObjectREFR_InitAnimation();
-                if (IsActor() && base->FUN_00401170() == 42)
+                if (IsActor() && base->GetFormType_00401170() == 42)
                 {
                     Body* body = GetBody(0);
                     if (body)
@@ -29588,8 +29627,8 @@ Scene* Reference::TESObjectREFR_Load3D(unsigned char abBackgroundLoading)
                     if (actor)
                     {
                         actor->Actor_InitLightingPropertyPtr(scene.Modelloader_GetReferencedThis());
-                        if (actor->FUN_008d8520() && !actor->FUN_008d8520()->FUN_0045cd60())
-                            processSlot1 = actor->FUN_008d8520();
+                        if (actor->BSShaderNoLightingProperty_GetBaseTexture() && !actor->BSShaderNoLightingProperty_GetBaseTexture()->GetNext_0045cd60())
+                            processSlot1 = actor->BSShaderNoLightingProperty_GetBaseTexture();
                     }
                     if (processSlot1)
                     {
@@ -29598,7 +29637,7 @@ Scene* Reference::TESObjectREFR_Load3D(unsigned char abBackgroundLoading)
                     }
                     if (actor43)
                         actor43->Creature_CheckMissingLimbs();
-                    if (!DAT_011dea10->TES_CellTestRunning() && IsDead(1) && ComputePositionAtTime() &&
+                    if (!g_TES_011dea10->TES_CellTestRunning() && IsDead(1) && ComputePositionAtTime() &&
                         ComputePositionAtTime()->Animation_GroupLoaded(224) && !menuSlot0)
                     {
                         Anim* animSlot0 = ComputePositionAtTime();
@@ -29608,18 +29647,18 @@ Scene* Reference::TESObjectREFR_Load3D(unsigned char abBackgroundLoading)
                         {
                             if (!actor->IsKnocked())
                             {
-                                sequenceSlot16->PathingLOSGridMap_SetSightRadius(sequenceSlot16->GetEndKeyTime_00508100());
-                                animSlot0->Animation_Update(this, 0.0f, sequenceSlot16->GetEndKeyTime_00508100());
+                                sequenceSlot16->PathingLOSGridMap_SetSightRadius(sequenceSlot16->GetEndTime());
+                                animSlot0->Animation_Update(this, 0.0f, sequenceSlot16->GetEndTime());
                                 animSlot0->Animation_UpdateMovement(this);
                             }
                             else if (!TESObjectREFR_IsDead(0))
                             {
-                                animSlot0->Animation_Update(this, 0.0f, sequenceSlot16->FUN_0048f7f0(1)->FUN_005f3780());
+                                animSlot0->Animation_Update(this, 0.0f, sequenceSlot16->BSAnimGroupSequence_GetAnimGroup(1)->GetTime());
                                 animSlot0->Animation_UpdateMovement(this);
                                 Matrix rotationSlot12;
-                                rotationSlot12.FUN_004a0c90(FUN_00430830()->z);
+                                rotationSlot12.NiMatrix3_MakeZRotation(GetAngleOnReference_00430830()->z);
                                 NiPoint3 direction(0.0f, 1.0f, 0.0f);
-                                reinterpret_cast<NiPoint3&>(direction) = reinterpret_cast<const NiPoint3&>(rotationSlot12.FUN_004b4500(direction));
+                                reinterpret_cast<NiPoint3&>(direction) = reinterpret_cast<const NiPoint3&>(rotationSlot12.Transform_004b4500(direction));
                                 if (actor->physics)
                                     actor->physics->bhkRagdollController_DisableRagdollAnim(1);
                                 bhkBlendController_DoKnockDown(scene.Modelloader_GetReferencedThis(), &direction, 1, 0.0f, 1);
@@ -29650,69 +29689,69 @@ Scene* Reference::TESObjectREFR_Load3D(unsigned char abBackgroundLoading)
         else
             TESRegionDataImposter_SetImposterVisible(this, 1, 0);
     }
-    if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 30)
+    if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 30)
     {
         LightData lightSlot0;
         BSFile_GetDevice()->ExtraDataList_GetSound(&lightSlot0);
-        if (lightSlot0.FUN_00ad8ce0())
-            lightSlot0.FUN_00ad8f20(scene.Modelloader_GetReferencedThis());
+        if (lightSlot0.IsValid())
+            lightSlot0.SetObjectToFollow(scene.Modelloader_GetReferencedThis());
         ReferenceListNode* lightsSlot12 = BSFile_GetDevice()->ExtraDataList_GetLitWaterRefs();
         ScenePointer* ownSceneSlot1 = TESObjectREFR_GetLight();
         if (ownSceneSlot1 && ownSceneSlot1->Modelloader_GetReferencedThis() && !TESForm_GetTemporary())
         {
-            while (lightsSlot12 && *lightsSlot12->FUN_006815c0())
+            while (lightsSlot12 && *lightsSlot12->GetItem_Class_006815c0())
             {
-                Reference* linked = *lightsSlot12->FUN_006815c0();
+                Reference* linked = *lightsSlot12->GetItem_Class_006815c0();
                 if (linked->GetAttachment())
                 {
                     void* attachment = linked->GetAttachment();
-                    AttachedScene* object = DAT_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex(linked)->TESWaterSystem_GetWaterGeometry();
+                    AttachedScene* object = g_TES_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex(linked)->TESWaterSystem_GetWaterGeometry();
                     AttachedScene* aliasSlot10 = object;
                     GeometryType* typeSlot0 = aliasSlot10->CombatController_GetTarget();
-                    if (typeSlot0 && typeSlot0->FUN_008d8520() == 13)
+                    if (typeSlot0 && typeSlot0->BSShaderNoLightingProperty_GetBaseTexture() == 13)
                     {
-                        Geometry* propertySlot0 = object->FUN_00a59d30(3);
+                        Geometry* propertySlot0 = object->NiAVObject_GetProperty(3);
                         Geometry* geometrySlot0 = propertySlot0;
-                        if (!geometrySlot0->scenes.FUN_0049c680(ownSceneSlot1->Modelloader_GetReferencedThis(), 0))
+                        if (!geometrySlot0->scenes.FindPos(ownSceneSlot1->Modelloader_GetReferencedThis(), 0))
                         {
                             geometrySlot0->scenes.NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(ownSceneSlot1->Modelloader_GetReferencedThis());
                             geometrySlot0->dirty = 1;
                         }
-                        FUN_00450b80(0)->ShadowSceneNode_RemoveLight(ownSceneSlot1->Modelloader_GetReferencedThis());
+                        GetShadowSceneNodeForIndex_00450b80(0)->ShadowSceneNode_RemoveLight(ownSceneSlot1->Modelloader_GetReferencedThis());
                     }
                 }
-                lightsSlot12 = lightsSlot12->FUN_00726070();
+                lightsSlot12 = lightsSlot12->BSstrcat_00726070();
             }
         }
     }
-    if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 35)
+    if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 35)
     {
         ReferenceListNode* lightsSlot12 = BSFile_GetDevice()->ExtraDataList_GetWaterLightRefs();
-        while (lightsSlot12 && *lightsSlot12->FUN_006815c0())
+        while (lightsSlot12 && *lightsSlot12->GetItem_Class_006815c0())
         {
-            ScenePointer* linkedScene = (*lightsSlot12->FUN_006815c0())->TESObjectREFR_GetLight();
+            ScenePointer* linkedScene = (*lightsSlot12->GetItem_Class_006815c0())->TESObjectREFR_GetLight();
             if (linkedScene && linkedScene->Modelloader_GetReferencedThis() && !TESForm_GetTemporary())
             {
                 void* attachment = GetAttachment();
                 if (attachment)
                 {
-                    AttachedScene* object = DAT_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex(this)->TESWaterSystem_GetWaterGeometry();
+                    AttachedScene* object = g_TES_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex(this)->TESWaterSystem_GetWaterGeometry();
                     AttachedScene* aliasSlot10 = object;
                     GeometryType* typeSlot0 = aliasSlot10->CombatController_GetTarget();
-                    if (typeSlot0 && typeSlot0->FUN_008d8520() == 13)
+                    if (typeSlot0 && typeSlot0->BSShaderNoLightingProperty_GetBaseTexture() == 13)
                     {
-                        Geometry* propertySlot0 = object->FUN_00a59d30(3);
+                        Geometry* propertySlot0 = object->NiAVObject_GetProperty(3);
                         Geometry* geometrySlot0 = propertySlot0;
-                        if (!geometrySlot0->scenes.FUN_0049c680(linkedScene->Modelloader_GetReferencedThis(), 0))
+                        if (!geometrySlot0->scenes.FindPos(linkedScene->Modelloader_GetReferencedThis(), 0))
                         {
                             geometrySlot0->scenes.NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(linkedScene->Modelloader_GetReferencedThis());
                             geometrySlot0->dirty = 1;
                         }
-                        FUN_00450b80(0)->ShadowSceneNode_RemoveLight(linkedScene->Modelloader_GetReferencedThis());
+                        GetShadowSceneNodeForIndex_00450b80(0)->ShadowSceneNode_RemoveLight(linkedScene->Modelloader_GetReferencedThis());
                     }
                 }
             }
-            lightsSlot12 = lightsSlot12->FUN_00726070();
+            lightsSlot12 = lightsSlot12->BSstrcat_00726070();
         }
     }
     if (hadSceneSlot14 && !BSFile_GetDevice()->ExtraDataList_GetRoomIsMaster())
@@ -29720,24 +29759,24 @@ Scene* Reference::TESObjectREFR_Load3D(unsigned char abBackgroundLoading)
         LinkedReference* linked = BSFile_GetDevice()->ExtraDataList_GetMasterRoom();
         if (linked)
         {
-            if (!linked->TESObjectREFR_GetMultiBoundRoom()->hkpMotion_getLinearVelocity()->NiTPointerListBase_NiPropertyPtr_FindPos(FUN_00569920(), 0))
-                linked->TESObjectREFR_GetMultiBoundRoom()->BSMultiBoundRoom_AddJoinedMultibound(FUN_00569920());
+            if (!linked->TESObjectREFR_GetMultiBoundRoom()->hkpMotion_getLinearVelocity()->NiTPointerListBase_NiPropertyPtr_FindPos(GetMultiBound(), 0))
+                linked->TESObjectREFR_GetMultiBoundRoom()->BSMultiBoundRoom_AddJoinedMultibound(GetMultiBound());
         }
     }
     if (abBackgroundLoading)
         TESObjectREFR_ClearBackgroundLoadingRef();
-    if (hadSceneSlot14 && BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 35 && !BGSSaveFormBuffer_GetForm()->BGSPlaceableWater_IsAutomaticWater())
+    if (hadSceneSlot14 && BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 35 && !BGSSaveFormBuffer_GetForm()->BGSPlaceableWater_IsAutomaticWater())
     {
         bool success = TESObjectREFR_UpdateMultiboundShapeTransformsRecursive(scene.Modelloader_GetReferencedThis());
         scene.Modelloader_GetReferencedThis()->UpdateBounds();
         if (!success)
         {
             char message[256];
-            BSsprintf(message, 256, DAT_010300b0, Name(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-            Warning_005b5e40(DAT_01019f08, message);
+            BSsprintf(message, 256, str_WATERTryingToLoadWaterObjectWithout, Name(), GetFormID_0084e3a0_2());
+            Warning_005b5e40(ammoStringFormat, message);
         }
     }
-    ExtraAttachment* extraSlot12 = FUN_00527080(143);
+    ExtraAttachment* extraSlot12 = GetExtraData(143);
     if (extraSlot12)
         extraSlot12->ApplyFace(scene.Modelloader_GetReferencedThis());
     UpdateLODMultInvisibility(this, scene.Modelloader_GetReferencedThis());
@@ -29748,25 +29787,26 @@ Scene* Reference::TESObjectREFR_Load3D(unsigned char abBackgroundLoading)
 
 struct TransformMember
 {
-    void FUN_0056e270();
+    void bhkTransform();
     void bhkTransform_setIdentity();
 };
-struct FUN_0056e0b0 : public FUN_0056e180
+struct hkCachingShapePhantomCinfo : public hkPhantomCinfo
 {
     unsigned int unk18;
     unsigned int unk1c;
     TransformMember transform;
-    FUN_0056e0b0();
+    hkCachingShapePhantomCinfo();
 };
 // @fnv 0x0056e0b0
+// src: XBOX_DEBUG_PDB 0x0056e0b0
 // pdb: hkCachingShapePhantomCinfo::hkCachingShapePhantomCinfo | bhkCharacterController.obj | debug, call graph, medium
-FUN_0056e0b0::FUN_0056e0b0() : FUN_0056e180()
+hkCachingShapePhantomCinfo::hkCachingShapePhantomCinfo() : hkPhantomCinfo()
 {
-    transform.FUN_0056e270();
+    transform.bhkTransform();
     transform.bhkTransform_setIdentity();
 }
 
-extern int DAT_01268208;
+extern int g_iShapePhantomCount;
 
 struct PhantomBase
 {
@@ -29776,25 +29816,26 @@ struct PhantomBase
 
 struct PhantomOwner
 {
-    struct FUN_0056e370 : public PhantomBase
+    struct bhkShapePhantom : public PhantomBase
     {
-        FUN_0056e370();
-        virtual ~FUN_0056e370();
+        bhkShapePhantom();
+        virtual ~bhkShapePhantom();
         void bhkPhantom_ResetPhantomFlags();
     };
 };
 
-// Increments DAT_01268208 and calls FUN_0056e350 during construction of the PhantomOwner nested object.
+// Increments g_iShapePhantomCount and calls bhkPhantom_ResetPhantomFlags during construction of the PhantomOwner nested object.
 // @fnv 0x0056e370
+// src: XBOX_DEBUG_PDB 0x0056e370
 // pdb: bhkShapePhantom::bhkShapePhantom | TESObjectREFR.obj | debug, call graph, high
-PhantomOwner::FUN_0056e370::FUN_0056e370()
+PhantomOwner::bhkShapePhantom::bhkShapePhantom()
 {
-    DAT_01268208 = DAT_01268208 + 1;
+    g_iShapePhantomCount = g_iShapePhantomCount + 1;
     bhkPhantom_ResetPhantomFlags();
 }
 
-namespace fnv_0056fcb0 {
-// FUN_0056fcb0 v7 - hoisted body-scope decls + nested-guard tail
+namespace fnv_Release3DRelatedData {
+// Release3DRelatedData v7 - hoisted body-scope decls + nested-guard tail
 struct XObj;
 struct XExtra;
 struct TesobjectrefrListNodeView;
@@ -29803,7 +29844,7 @@ struct Xtra;
 struct L64
 {
     int v;
-    void FUN_0045cec0();
+    void ImageSpaceManager_View();
 };
 
 struct ArrObj
@@ -29813,16 +29854,16 @@ struct ArrObj
 
 struct Xtra
 {
-    int FUN_006629f0();
-    XObj* hkpMotion_getLinearVelocity(void* a1, GlobalObject_00633c90* a2);
+    int GetAnimationData();
+    XObj* hkpMotion_getLinearVelocity(void* a1, Init_GlobalObject_00633c90* a2);
     XObj* TESCombatStyle_GetAdvancedData();
 };
 
 // Exe 0x0056fcb0: unit-local ListNode view; declarations and layout are preserved.
 struct TesobjectrefrListNodeView
 {
-    XObj** FUN_006815c0();
-    TesobjectrefrListNodeView* FUN_00726070();
+    XObj** GetItem_Class_006815c0();
+    TesobjectrefrListNodeView* BSstrcat_00726070();
 };
 
 struct XExtra
@@ -29845,13 +29886,13 @@ struct GObj
     XObj* DetailedActorPathHandler_GetCurrentNodeIndex();
 };
 
-extern GObj* DAT_011dea10;
-extern XObj* DAT_011ca234;
-extern XObj* DAT_011ca23c;
+extern GObj* g_TES_011dea10;
+extern XObj* g_pPlaneMarkerStatic;
+extern XObj* markerA_011ca23c;
 
 struct YObj
 {
-    void FUN_0057c730(void* a1);
+    void Remove(void* a1);
 };
 
 struct Node38
@@ -29982,24 +30023,24 @@ struct XObj
     char pad40[0x3C];
     XObj* m_40;
     XObj* BGSSaveFormBuffer_GetForm();
-    int FUN_00401170();
+    int GetFormType_00401170();
     void TESObjectREFR_RemoveFromAllWater(int a1);
     Xtra* TESObjectREFR_GetMultiBoundRoom();
     XExtra* BSFile_GetDevice();
     XObj* TESObjectREFR_GetLight();
     int Modelloader_GetReferencedThis();
-    XObj* FUN_008d6f30();
+    XObj* GetParentCell_008d6f30_2();
     XObj* TESObjectCELL_GetbhkWorld();
-    XObj* FUN_0045cd60();
+    XObj* GetNext_0045cd60();
     void BGSAcousticSpaceListener_DequeueRemoval(XObj* apRef, int abDoRemoval);
     XObj* TESWaterSystem_GetWaterGeometry(XObj* apWaterRef);
     void TESWaterSystem_RemoveWaterRefFromWaterSystem(XObj* a1);
     XObj* CombatController_GetTarget();
-    int FUN_008d8520();
-    Node38* FUN_00a59d30(int a1);
+    int BSShaderNoLightingProperty_GetBaseTexture();
+    Node38* NiAVObject_GetProperty(int a1);
     void TESObjectCELL_RemoveAnimatedRef(XObj* apRef);
     void TESObjectCELL_RemoveEmittanceRef(XObj* apRef);
-    XObj* FUN_0059bb30();
+    XObj* GetThreadID_0059bb30();
     void TESWaterListener_HandleQueuedRemovals(XObj* apSpecificReference, int abCheckBound, int abCancel);
     void TESObjectCELL_RemoveWaterRef(XObj* apRef);
     void TESWaterListener_RemoveWaterZoneForReference(XObj* a1);
@@ -30008,7 +30049,7 @@ struct XObj
     void BSMultiBoundRoom_RemoveOccluder(XObj* apOccluder);
     void BSPortalGraph_RemoveOccluder(XObj* apOccluder);
     void BSPortalGraph_RemovePortal(XObj* apPortal);
-    void FUN_0057c730(void* a1);
+    void Remove(void* a1);
     void Projectile_SetSourceRef(int a1);
     void Projectile_SetDesiredTarget(int a1);
     void NiTPointerListBase_NiPropertyPtr_Remove();
@@ -30018,7 +30059,7 @@ struct XObj
 void TESObjectREFR_RemoveRefFromMultiboundTestMap(XObj* a1);
 
 // @fnv 0x0056fcb0
-// src: COMMUNITY 0x0056fcb0
+// src: XBOX_RETAIL_PDB 0x0056fcb0
 // pdb: TESObjectREFR::Release3DRelatedData | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: plrlist, plrref, pportal, prefrlight, preflist, pnode, pobj, pshader, pgeom, pprop, pkWaterProp, pgraph, plistener, proom, pplane, i, pdata
 void XObj::TESObjectREFR_Release3DRelatedData()
@@ -30047,33 +30088,33 @@ void XObj::TESObjectREFR_Release3DRelatedData()
         return;
     if (BGSSaveFormBuffer_GetForm())
     {
-        if (BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x23)
+        if (BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x23)
         {
-            DAT_011dea10->TES_DecrementPlaceableWaterCount();
+            g_TES_011dea10->TES_DecrementPlaceableWaterCount();
         }
     }
     TESObjectREFR_RemoveRefFromMultiboundTestMap(this);
     TESObjectREFR_RemoveFromAllWater(0);
     first = BSFile_GetDevice()->ExtraDataList_GetLinkedRooms();
-    while (first != 0 && *first->FUN_006815c0() != 0)
+    while (first != 0 && *first->GetItem_Class_006815c0() != 0)
     {
-        self2 = *first->FUN_006815c0();
+        self2 = *first->GetItem_Class_006815c0();
         if (TESObjectREFR_GetMultiBoundRoom())
         {
             if (self2->TESObjectREFR_GetMultiBoundRoom())
             {
-                GlobalObject_00633c90 guard(TESObjectREFR_GetMultiBoundRoom()->FUN_006629f0());
+                Init_GlobalObject_00633c90 guard(TESObjectREFR_GetMultiBoundRoom()->GetAnimationData());
                 L64 local64;
                 self2->TESObjectREFR_GetMultiBoundRoom()->hkpMotion_getLinearVelocity(&local64, &guard)->NiTPointerListBase_NiPropertyPtr_Remove();
-                local64.FUN_0045cec0();
+                local64.ImageSpaceManager_View();
             }
         }
-        first = first->FUN_00726070();
+        first = first->BSstrcat_00726070();
     }
-    if (BGSSaveFormBuffer_GetForm() == DAT_011ca23c)
+    if (BGSSaveFormBuffer_GetForm() == markerA_011ca23c)
     {
         p18 = BSFile_GetDevice()->ExtraDataList_GetPortal();
-        if (BGSSaveFormBuffer_GetForm() == DAT_011ca23c)
+        if (BGSSaveFormBuffer_GetForm() == markerA_011ca23c)
         {
             list1c = BSFile_GetDevice()->ExtraDataList_GetPortalLinkedRoomRef(0);
             if (list1c != 0)
@@ -30087,63 +30128,63 @@ void XObj::TESObjectREFR_Release3DRelatedData()
             }
         }
     }
-    if (BGSSaveFormBuffer_GetForm() != 0 && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x1e)
+    if (BGSSaveFormBuffer_GetForm() != 0 && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x1e)
     {
         elem2 = BSFile_GetDevice()->ExtraDataList_GetLitWaterRefs();
         lite = TESObjectREFR_GetLight();
-        while (elem2 != 0 && *elem2->FUN_006815c0() != 0)
+        while (elem2 != 0 && *elem2->GetItem_Class_006815c0() != 0)
         {
-            (*elem2->FUN_006815c0())->BSFile_GetDevice()->ExtraDataList_SetWaterLightRef(this, 0);
+            (*elem2->GetItem_Class_006815c0())->BSFile_GetDevice()->ExtraDataList_SetWaterLightRef(this, 0);
             if (lite != 0)
             {
                 if (lite->Modelloader_GetReferencedThis() != 0)
                 {
-                    q28 = (*elem2->FUN_006815c0())->Virt1d0();
+                    q28 = (*elem2->GetItem_Class_006815c0())->Virt1d0();
                     if (q28 != 0)
                     {
-                        if (DAT_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex())
+                        if (g_TES_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex())
                         {
-                            res34 = DAT_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex()->TESWaterSystem_GetWaterGeometry(*elem2->FUN_006815c0());
+                            res34 = g_TES_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex()->TESWaterSystem_GetWaterGeometry(*elem2->GetItem_Class_006815c0());
                             var2c = res34;
                             var30 = var2c->CombatController_GetTarget();
                             if (var30 != 0)
                             {
-                                if (var30->FUN_008d8520() == 0xd)
+                                if (var30->BSShaderNoLightingProperty_GetBaseTexture() == 0xd)
                                 {
-                                    o3c = res34->FUN_00a59d30(3);
+                                    o3c = res34->NiAVObject_GetProperty(3);
                                     x38 = o3c;
                                     int var68 = lite->Modelloader_GetReferencedThis();
-                                    x38->sub.FUN_0057c730(&var68);
+                                    x38->sub.Remove(&var68);
                                 }
                             }
                         }
                     }
                 }
             }
-            elem2 = elem2->FUN_00726070();
+            elem2 = elem2->BSstrcat_00726070();
         }
     }
-    if (BGSSaveFormBuffer_GetForm() != 0 && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0xe)
+    if (BGSSaveFormBuffer_GetForm() != 0 && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0xe)
     {
-        if (FUN_008d6f30())
+        if (GetParentCell_008d6f30_2())
         {
-            FUN_008d6f30()->TESObjectCELL_GetbhkWorld()->FUN_0045cd60()->BGSAcousticSpaceListener_DequeueRemoval(this, 1);
+            GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld()->GetNext_0045cd60()->BGSAcousticSpaceListener_DequeueRemoval(this, 1);
         }
     }
     if (m_40 != 0)
     {
-        if (BGSSaveFormBuffer_GetForm() != 0 && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x23)
+        if (BGSSaveFormBuffer_GetForm() != 0 && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x23)
         {
-            DAT_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex()->TESWaterSystem_RemoveWaterRefFromWaterSystem(this);
+            g_TES_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex()->TESWaterSystem_RemoveWaterRefFromWaterSystem(this);
         }
         m_40->TESObjectCELL_RemoveAnimatedRef(this);
         m_40->TESObjectCELL_RemoveEmittanceRef(this);
-        u40 = (m_40 != 0 && m_40->TESObjectCELL_GetbhkWorld() != 0) ? m_40->TESObjectCELL_GetbhkWorld()->FUN_0059bb30() : 0;
+        u40 = (m_40 != 0 && m_40->TESObjectCELL_GetbhkWorld() != 0) ? m_40->TESObjectCELL_GetbhkWorld()->GetThreadID_0059bb30() : 0;
         if (u40 != 0)
         {
             u40->TESWaterListener_HandleQueuedRemovals(this, 0, 1);
         }
-        if (BGSSaveFormBuffer_GetForm() != 0 && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x23)
+        if (BGSSaveFormBuffer_GetForm() != 0 && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x23)
         {
             m_40->TESObjectCELL_RemoveWaterRef(this);
             u40->TESWaterListener_RemoveWaterZoneForReference(this);
@@ -30153,7 +30194,7 @@ void XObj::TESObjectREFR_Release3DRelatedData()
         {
             if (BGSSaveFormBuffer_GetForm() != 0)
             {
-                if (BGSSaveFormBuffer_GetForm() == (XObj*)DAT_011ca238)
+                if (BGSSaveFormBuffer_GetForm() == (XObj*)markerB_011ca238)
                 {
                     p48 = BSFile_GetDevice()->ExtraDataList_GetRoom();
                     if (p48 != 0)
@@ -30161,7 +30202,7 @@ void XObj::TESObjectREFR_Release3DRelatedData()
                         var44->BSPortalGraph_RemoveRoom(p48);
                     }
                 }
-                else if (BGSSaveFormBuffer_GetForm() == DAT_011ca234)
+                else if (BGSSaveFormBuffer_GetForm() == g_pPlaneMarkerStatic)
                 {
                     var4c = BSFile_GetDevice()->ExtraDataList_GetOcclusionPlane();
                     if (var4c != 0)
@@ -30184,7 +30225,7 @@ void XObj::TESObjectREFR_Release3DRelatedData()
                         }
                     }
                 }
-                else if (BGSSaveFormBuffer_GetForm() == DAT_011ca23c)
+                else if (BGSSaveFormBuffer_GetForm() == markerA_011ca23c)
                 {
                     item54 = BSFile_GetDevice()->ExtraDataList_GetPortal();
                     if (item54 != 0)
@@ -30196,7 +30237,7 @@ void XObj::TESObjectREFR_Release3DRelatedData()
                             {
                                 if (vec5c->arr[num2]->TESObjectREFR_GetMultiBoundRoom())
                                 {
-                                    vec5c->arr[num2]->TESObjectREFR_GetMultiBoundRoom()->TESCombatStyle_GetAdvancedData()->FUN_0057c730(&item54);
+                                    vec5c->arr[num2]->TESObjectREFR_GetMultiBoundRoom()->TESCombatStyle_GetAdvancedData()->Remove(&item54);
                                     if (num2 == 0)
                                     {
                                         item54->Projectile_SetSourceRef(0);
@@ -30218,7 +30259,7 @@ void XObj::TESObjectREFR_Release3DRelatedData()
         }
     }
 }
-}  // namespace fnv_0056fcb0
+}  // namespace fnv_Release3DRelatedData
 
 struct WorldSpaceS;
 struct CellS
@@ -30364,7 +30405,7 @@ struct RefS
 };
 
 // @fnv 0x005723b0
-// src: XBOX_PDB 0x005723b0
+// src: XBOX_RETAIL_PDB 0x005723b0
 // pdb: TESObjectREFR::GetDistanceFromReference | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apRef, abDisabled, bSameSpace
 // pdb locals: binInteriors, fretval, bsamespace, pc1, pc2, pws1, pws2
@@ -30425,7 +30466,7 @@ class B5729E0ShadowSceneNode
     void ShadowSceneNode_RemoveLight(B5729E0Light* pkLight);
 };
 
-B5729E0ShadowSceneNode* __cdecl FUN_00450b80(unsigned int uiIndex);
+B5729E0ShadowSceneNode* __cdecl GetShadowSceneNodeForIndex_00450b80(unsigned int uiIndex);
 
 class B5729E0Ref
 {
@@ -30436,7 +30477,7 @@ class B5729E0Ref
 
 // Gets the portal or regular light extra from the extra data and, if it has a light, passes that light to the shadow scene node at index 0.
 // @fnv 0x005729e0
-// src: COMMUNITY 0x005729e0
+// src: XBOX_RETAIL_PDB 0x005729e0
 // pdb: TESObjectREFR::RemoveLight | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abMagic
 // pdb locals: lightPtr
@@ -30444,10 +30485,10 @@ void B5729E0Ref::TESObjectREFR_RemoveLight(bool abMagic)
 {
     B5729E0LightExtra* pkExtra = abMagic ? GetExtraData()->GetPortalLight() : GetExtraData()->GetLightExtra();
     if (pkExtra && pkExtra->GetLight())
-        FUN_00450b80(0)->ShadowSceneNode_RemoveLight(pkExtra->GetLight());
+        GetShadowSceneNodeForIndex_00450b80(0)->ShadowSceneNode_RemoveLight(pkExtra->GetLight());
 }
 
-namespace fnv_00572b60 {
+namespace fnv_ApplyStartingPositionAndAngle {
 using ::NiPoint3;
 
 extern NiPoint3 NiPoint3_ZERO;
@@ -30475,7 +30516,7 @@ class ReferenceTransformExtension : public TESObjectREFR
 
 // Applies a position updater using pos when it is non-zero (else the current position), then applies an angle updater from GetAngleOnReference.
 // @fnv 0x00572b60
-// src: COMMUNITY 0x00572b60
+// src: GUESS 0x00572b60 (confidence: medium)
 void ReferenceTransformExtension::TESObjectREFR_SetStartingPosition(NiPoint3 pos)
 {
     AutoMemContext ctx(MEM_CONTEXT_MEM_CONTEXT_TES_REFERENCES, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESObjectREFR.cpp",
@@ -30490,41 +30531,41 @@ void ReferenceTransformExtension::TESObjectREFR_SetStartingPosition(NiPoint3 pos
     }
     MakeUpdater(this, reinterpret_cast<const NiPoint3&>(GetAngleOnReference())).ApplyAngle();
 }
-}  // namespace fnv_00572b60
+}  // namespace fnv_ApplyStartingPositionAndAngle
 
-struct FUN_00572fc0_shell : public TESObjectREFR
+struct SetDismembered_Class : public TESObjectREFR
 {
     void TESObjectREFR_SetDismembered(int aeLimb, int apDeathObject, int aeDeath, int aeLastHitLimb, unsigned char abExplodedLimb);
 };
 
-struct FUN_0042e820_Obj
+struct FORenderedTerminal
 {
-    FUN_0042e820_Obj* FUN_0042e820();
-    void FUN_00430410(TESObjectREFR* pRef, int a, unsigned char b);
-    void FUN_00437730(int a);
-    void FUN_00600ab0(int a);
-    void FUN_00984f60(unsigned int a);
+    FORenderedTerminal* AddExtraData_Class();
+    void RecordLimb(TESObjectREFR* pRef, int a, unsigned char b);
+    void SetOwnerQuest(int a);
+    void SetObjectType(int a);
+    void FORenderedTerminal_Construct_00984f60(unsigned int a);
 };
 
 // @fnv 0x00572fc0
-// src: COMMUNITY 0x00572fc0
+// src: XBOX_RETAIL_PDB 0x00572fc0
 // pdb: TESObjectREFR::SetDismembered | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aeLimb, apDeathObject, aeDeath, aeLastHitLimb, abExplodedLimb
 // pdb locals: pextraLimbs
-void FUN_00572fc0_shell::TESObjectREFR_SetDismembered(int aeLimb, int apDeathObject, int aeDeath, int aeLastHitLimb, unsigned char abExplodedLimb)
+void SetDismembered_Class::TESObjectREFR_SetDismembered(int aeLimb, int apDeathObject, int aeDeath, int aeLastHitLimb, unsigned char abExplodedLimb)
 {
-    FUN_0042e820_Obj* pObj = reinterpret_cast<FUN_0042e820_Obj*>(::BSFile_GetDevice(this))->FUN_0042e820();
+    FORenderedTerminal* pObj = reinterpret_cast<FORenderedTerminal*>(::BSFile_GetDevice(this))->AddExtraData_Class();
     if (aeLimb != -1)
     {
-        pObj->FUN_00430410(this, aeLimb, abExplodedLimb);
+        pObj->RecordLimb(this, aeLimb, abExplodedLimb);
     }
-    pObj->FUN_00437730(aeDeath);
-    pObj->FUN_00600ab0(apDeathObject);
-    pObj->FUN_00984f60(aeLimb == -1 ? aeLastHitLimb : aeLimb);
+    pObj->SetOwnerQuest(aeDeath);
+    pObj->SetObjectType(apDeathObject);
+    pObj->FORenderedTerminal_Construct_00984f60(aeLimb == -1 ? aeLastHitLimb : aeLimb);
     reinterpret_cast<TESObjectREFR_helper*>(this)->v48(0x20000);
 }
 
-namespace fnv_00573170 {
+namespace fnv_Activate {
 struct ActRef;
 
 struct ActForm
@@ -31190,7 +31231,7 @@ extern "C" int __cdecl sprintf(char* apBuffer, const char* apFormat, ...);
 void __cdecl ActDebugLog(const char* apFormat, ...);
 
 // @fnv 0x00573170
-// src: XBOX_PDB 0x00573170
+// src: XBOX_RETAIL_PDB 0x00573170
 // pdb: TESObjectREFR::Activate | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: apActionRef, abIdFlag, apObjecttoGet, aiCount
 // pdb locals: bskipFadeOutActionCheck, pashpileref, tempString, pactor, pTel, pcell
@@ -31316,9 +31357,9 @@ bool ActRef::TESObjectREFR_Activate(ActRef* apActionRef, bool abIdFlag, ActForm*
     }
     return false;
 }
-}  // namespace fnv_00573170
+}  // namespace fnv_Activate
 
-namespace fnv_00573800 {
+namespace fnv_MoveRefToNewSpace {
 struct MoveRef;
 struct MoveCell;
 struct MoveWorld;
@@ -31714,7 +31755,7 @@ bool __fastcall cellReady(MoveCell*);
 int TruncateFloatToInt(float);
 // Moves ref to dest cell or world cell, updating cell membership, controller position, animation, queues and save state.
 // @fnv 0x00573800
-// src: XBOX_PDB 0x00573800
+// src: XBOX_RETAIL_PDB 0x00573800
 // pdb: TESObjectREFR::MoveRefToNewSpace | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apRef, apInterior, apWorld
 // pdb locals: pcollision, bdisabledNotify, pmob, p3D, pnewcell, pcon, bdetachhavok, prefcell, bloaded, prefworld, icellx, icelly, pact, bInitHavok, pprocess, pmidprocess
@@ -31834,7 +31875,7 @@ void __cdecl TESObjectREFR_MoveRefToNewSpace(MoveRef* ref, MoveCell* apInterior,
         }
         if (actor_ && !attached)
         {
-            ((MoveLists*)&DAT_011e0e80)->remove(actor_);
+            ((MoveLists*)&g_processLists_011e0e80_2)->remove(actor_);
             if (kOldCell && !target4 && actor_->state() == 3 && !actor_->persistent())
             {
                 actor_->setCell(kOldCell);
@@ -31885,9 +31926,9 @@ void __cdecl TESObjectREFR_MoveRefToNewSpace(MoveRef* ref, MoveCell* apInterior,
     if (kRestore && ref->body())
         anim6->enable(true);
 }
-}  // namespace fnv_00573800
+}  // namespace fnv_MoveRefToNewSpace
 
-namespace fnv_00574b30 {
+namespace fnv_AddReferenceItem {
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 struct RefOps;
@@ -31897,34 +31938,34 @@ struct ListOps;
 struct ScriptOps;
 struct NodeOps
 {
-    ExtraOps** FUN_006815c0();
+    ExtraOps** GetItem_Class_006815c0();
 };
 struct DataOps
 {
     NodeOps* Modelloader_GetReferencedThis();
 };
-struct FUN_004bc650 : DataOps
+struct ItemChange : DataOps
 {
     int unk00, unk04, unk08;
-    FUN_004bc650(void*);
+    ItemChange(void*);
 };
-struct FUN_00410360
+struct ExtraDataList_Class
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
-    FUN_00410360();
+    ExtraDataList_Class();
     void ExtraDataList_SetCount(unsigned short);
     ScriptOps* ExtraDataList_GetScript();
     void ExtraDataList_SetScript(ScriptOps*);
     void ExtraDataList_SetScriptLocals(void*);
     void* ExtraDataList_GetScriptLocals();
 };
-struct FUN_0055a2f0
+struct TESObjectREFR_Class
 {
     virtual void v00();
     virtual void v01();
     virtual void v02();
     virtual void v03();
-    virtual ~FUN_0055a2f0();
+    virtual ~TESObjectREFR_Class();
     int unk04;
     int unk08;
     int unk0c;
@@ -31950,13 +31991,13 @@ struct FUN_0055a2f0
     int unk5c;
     int unk60;
     int unk64;
-    FUN_0055a2f0();
-    void FUN_00484490();
+    TESObjectREFR_Class();
+    void TESForm_SetTemporary();
 };
 struct ScriptOps
 {
-    void* FUN_005abf60();
-    bool FUN_005ac1e0(FUN_0055a2f0*, void*, int, bool);
+    void* Script_CloneLocals();
+    bool Script_Run(TESObjectREFR_Class*, void*, int, bool);
 };
 struct ExtraOps
 {
@@ -31971,8 +32012,8 @@ struct EntryOps
 };
 struct ListOps
 {
-    void FUN_004c3380(FUN_004bc650*, bool);
-    void InventoryChanges_AddItem(EntryOps*, FUN_00410360*, bool);
+    void AddChangeItem(ItemChange*, bool);
+    void InventoryChanges_AddItem(EntryOps*, ExtraDataList_Class*, bool);
     void InventoryChanges_AddItem_0(RefOps*, int, bool, bool);
 };
 struct RefOps
@@ -32116,24 +32157,24 @@ struct RefOps
     virtual void v220();
     virtual bool v224();
     void* TESObjectREFR_HasContainer();
-    bool FUN_00440da0();
-    RefOps* FUN_008d6f30();
+    bool GetDisabled_00440da0_2();
+    RefOps* GetParentCell_008d6f30_2();
     bool TESObjectREFR_HasScript();
     void TESObjectCELL_AddScriptedRef(RefOps*);
     void* BGSSaveFormBuffer_GetForm();
     ExtraOps* BSFile_GetDevice();
     void* Projectile_GetSecondaryItemChange();
     EntryOps* Sky_GetMode();
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool GetRefPersists_005653d0();
     void TESObjectREFR_AddReferenceItem(RefOps*, int, bool, bool);
 };
-extern RefOps* DAT_011dea3c;
-void __cdecl FUN_005f5950(int, int, void*, int, int, int, int);
+extern RefOps* g_thePlayer_011dea3c_2;
+void __cdecl UpdateChallenge(int, int, void*, int, int, int, int);
 void __cdecl Script_SetActionFlag(RefOps*, void*, int);
-ListOps* __cdecl FUN_004bf220(RefOps*);
+ListOps* __cdecl GetInventoryChanges(RefOps*);
 ScriptOps* __cdecl TESScriptableForm_GetFormScript(EntryOps*);
 // @fnv 0x00574b30
-// src: COMMUNITY 0x00574b30
+// src: XBOX_RETAIL_PDB 0x00574b30
 // pdb: TESObjectREFR::AddReferenceItem | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apObject, aiNumber, abFlag, abWearit
 // pdb locals: pCont, pinventory, badd, pprojectile, pnewChange, pweapSource, paddObject, pActor, pscript, pextra, pref
@@ -32142,15 +32183,15 @@ void RefOps::TESObjectREFR_AddReferenceItem(RefOps* apObject, int aiNumber, bool
     void* container = TESObjectREFR_HasContainer();
     if (container)
     {
-        if ((!v100() || FUN_00440da0()) && FUN_008d6f30() && apObject->TESObjectREFR_HasScript() && !TESObjectREFR_HasScript())
-            FUN_008d6f30()->TESObjectCELL_AddScriptedRef(this);
-        if (this == DAT_011dea3c)
+        if ((!v100() || GetDisabled_00440da0_2()) && GetParentCell_008d6f30_2() && apObject->TESObjectREFR_HasScript() && !TESObjectREFR_HasScript())
+            GetParentCell_008d6f30_2()->TESObjectCELL_AddScriptedRef(this);
+        if (this == g_thePlayer_011dea3c_2)
         {
-            FUN_005f5950(10, aiNumber, apObject->BGSSaveFormBuffer_GetForm(), 0, 0, 0, 0);
-            FUN_005f5950(6, aiNumber, apObject->BGSSaveFormBuffer_GetForm(), 0, 0, 0, 0);
+            UpdateChallenge(10, aiNumber, apObject->BGSSaveFormBuffer_GetForm(), 0, 0, 0, 0);
+            UpdateChallenge(6, aiNumber, apObject->BGSSaveFormBuffer_GetForm(), 0, 0, 0, 0);
         }
         Script_SetActionFlag(this, apObject->BSFile_GetDevice(), 1);
-        ListOps* inventory = FUN_004bf220(this);
+        ListOps* inventory = GetInventoryChanges(this);
         bool normal = true;
         if (apObject->v224())
         {
@@ -32158,10 +32199,10 @@ void RefOps::TESObjectREFR_AddReferenceItem(RefOps* apObject, int aiNumber, bool
             RefOps* actor = apObject;
             if (actor->Projectile_GetSecondaryItemChange())
             {
-                FUN_004bc650* data = new FUN_004bc650(actor->Projectile_GetSecondaryItemChange());
-                if (data && data->Modelloader_GetReferencedThis() && *data->Modelloader_GetReferencedThis()->FUN_006815c0())
-                    Script_SetActionFlag(this, *data->Modelloader_GetReferencedThis()->FUN_006815c0(), 1);
-                inventory->FUN_004c3380(data, true);
+                ItemChange* data = new ItemChange(actor->Projectile_GetSecondaryItemChange());
+                if (data && data->Modelloader_GetReferencedThis() && *data->Modelloader_GetReferencedThis()->GetItem_Class_006815c0())
+                    Script_SetActionFlag(this, *data->Modelloader_GetReferencedThis()->GetItem_Class_006815c0(), 1);
+                inventory->AddChangeItem(data, true);
                 data = 0;
             }
             else if (actor->Sky_GetMode())
@@ -32182,16 +32223,16 @@ void RefOps::TESObjectREFR_AddReferenceItem(RefOps* apObject, int aiNumber, bool
                     ScriptOps* script = TESScriptableForm_GetFormScript(base);
                     if (script)
                     {
-                        FUN_00410360* extras = 0;
-                        extras = new FUN_00410360;
+                        ExtraDataList_Class* extras = 0;
+                        extras = new ExtraDataList_Class;
                         extras->ExtraDataList_SetCount(1);
                         if (extras && !extras->ExtraDataList_GetScript())
                         {
                             extras->ExtraDataList_SetScript(script);
-                            extras->ExtraDataList_SetScriptLocals(script->FUN_005abf60());
-                            FUN_0055a2f0* reference = new FUN_0055a2f0;
-                            reference->FUN_00484490();
-                            script->FUN_005ac1e0(reference, extras->ExtraDataList_GetScriptLocals(), 0, false);
+                            extras->ExtraDataList_SetScriptLocals(script->Script_CloneLocals());
+                            TESObjectREFR_Class* reference = new TESObjectREFR_Class;
+                            reference->TESForm_SetTemporary();
+                            script->Script_Run(reference, extras->ExtraDataList_GetScriptLocals(), 0, false);
                             delete reference;
                         }
                         Script_SetActionFlag(this, extras, 1);
@@ -32204,21 +32245,21 @@ void RefOps::TESObjectREFR_AddReferenceItem(RefOps* apObject, int aiNumber, bool
         }
         if (normal)
             inventory->InventoryChanges_AddItem_0(apObject, aiNumber, abFlag, abWearit);
-        if (apObject->TESObjectREFR_GetRefPersists_005653d0())
+        if (apObject->GetRefPersists_005653d0())
         {
             apObject->BSFile_GetDevice()->ExtraDataList_SetReferencePointer(this);
             apObject->v048(0x400);
         }
     }
 }
-}  // namespace fnv_00574b30
+}  // namespace fnv_AddReferenceItem
 
 struct Unknown;
-struct FUN_00575650_Result
+struct TESObjectREFR_Result
 {
-    void FUN_0043a3c0(int first, int second);
+    void ConstructPathingLocation_Class(int first, int second);
 };
-struct FUN_00575650_Class : Unknown
+struct GetWorldLocation_Class : Unknown
 {
     virtual int v117();
     virtual int v118();
@@ -32230,15 +32271,15 @@ struct FUN_00575650_Class : Unknown
     virtual int v124();
     virtual int v125();
     int TESObjectREFR_GetSpace();
-    FUN_00575650_Result* TESObjectREFR_GetWorldLocation(FUN_00575650_Result* target);
+    TESObjectREFR_Result* TESObjectREFR_GetWorldLocation(TESObjectREFR_Result* target);
 };
-// Calls FUN_0043a3c0 on target with this->v125() and this->FUN_00575ca0(), then returns target.
+// Calls ConstructPathingLocation_Class on target with this->v125() and this->GetSpace(), then returns target.
 // @fnv 0x00575650
-// src: COMMUNITY 0x00575650
+// src: XBOX_RETAIL_PDB 0x00575650
 // pdb: TESObjectREFR::GetWorldLocation | TESObjectREFR.obj | retail, upstream name already matches, high
-FUN_00575650_Result* FUN_00575650_Class::TESObjectREFR_GetWorldLocation(FUN_00575650_Result* pResult)
+TESObjectREFR_Result* GetWorldLocation_Class::TESObjectREFR_GetWorldLocation(TESObjectREFR_Result* pResult)
 {
-    pResult->FUN_0043a3c0(this->v125(), this->TESObjectREFR_GetSpace());
+    pResult->ConstructPathingLocation_Class(this->v125(), this->TESObjectREFR_GetSpace());
     return pResult;
 }
 
@@ -32885,7 +32926,7 @@ extern F5BB0Actor* g_pkF5BB0Player;
 
 // Sets m_pkParentCell to pkCell, updates water data and player cell, then notifies the process and updates cell state if not mounted.
 // @fnv 0x00575bb0
-// src: XBOX_PDB 0x00575bb0
+// src: XBOX_RETAIL_PDB 0x00575bb0
 // pdb: TESObjectREFR::SetParentCell | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apCell
 void F5BB0Actor::TESObjectREFR_SetParentCell(TESObjectCELL* apCell)
@@ -32907,29 +32948,29 @@ void F5BB0Actor::TESObjectREFR_SetParentCell(TESObjectCELL* apCell)
     }
 }
 
-struct FUN_00576070_shell
+struct TESObjectREFR_IsVATSTargettable_Class
 {
     bool TESForm_GetDestructible();
     void* BGSSaveFormBuffer_GetForm();
     bool TESObjectREFR_IsVATSTargettable();
 };
 void* __cdecl BGSDestructibleObjectForm_GetDestructionForm(void* apForm);
-// If FUN_00452370 succeeds, looks up an item via FUN_00475400(FUN_007af430()) and returns its FUN_00576100 result, inverted when FUN_005760e0 is true.
+// If TESForm_GetDestructible succeeds, looks up an item via GetDestructionForm(BGSSaveFormBuffer_GetForm()) and returns its BGSDestructibleObjectForm_GetTargetableInVATS result, inverted when TESForm_GetVATSTargetOverride is true.
 // @fnv 0x00576070
 // src: COMMUNITY 0x00576070
 // pdb: TESObjectREFR::GetVATStarget | TESObjectREFR.obj | debug, object-file run extension, low
 // pdb locals: bretval, pdestruct
-bool FUN_00576070_shell::TESObjectREFR_IsVATSTargettable()
+bool TESObjectREFR_IsVATSTargettable_Class::TESObjectREFR_IsVATSTargettable()
 {
     bool result = false;
     if (TESForm_GetDestructible())
     {
-        FUN_00576100_Class* item = (FUN_00576100_Class*)BGSDestructibleObjectForm_GetDestructionForm(BGSSaveFormBuffer_GetForm());
+        BGSDestructibleObjectForm_GetTargetableInVATS_Class* item = (BGSDestructibleObjectForm_GetTargetableInVATS_Class*)BGSDestructibleObjectForm_GetDestructionForm(BGSSaveFormBuffer_GetForm());
         if (item != 0)
         {
             result = item->BGSDestructibleObjectForm_GetTargetableInVATS();
         }
-        if (((FUN_005760e0_class*)this)->TESForm_GetVATSTargetOverride())
+        if (((TESForm_GetVATSTargetOverride_Class*)this)->TESForm_GetVATSTargetOverride())
         {
             result = !result;
         }
@@ -32938,27 +32979,27 @@ bool FUN_00576070_shell::TESObjectREFR_IsVATSTargettable()
 }
 
 class BGSHeadPart;
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
     BGSHeadPart* m_item;
-    List_009e03e0* m_pkNext;
-    ~List_009e03e0();
-    BGSHeadPart*& FUN_006815c0();
-    List_009e03e0* FUN_00726070();
+    DetailedActorPathHandler_List* m_pkNext;
+    ~DetailedActorPathHandler_List();
+    BGSHeadPart*& GetItem_Class_006815c0();
+    DetailedActorPathHandler_List* BSstrcat_00726070();
     void RemoveAll();
 };
-struct Host00881620
+struct SetCurrentTarget_Class
 {
     TESObjectREFR* Actor_GetCurrentPackageTarget();
     void Actor_SetCurrentTarget(int apRef);
 };
 struct LinkedRefMgr
 {
-    List_009e03e0* ProcessLists_GetActorTargetinganObject(unsigned int aId, void* apActorPickup);
+    DetailedActorPathHandler_List* ProcessLists_GetActorTargetinganObject(unsigned int aId, void* apActorPickup);
 };
 struct LinkedRefTarget
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct LinkedRefExtra
 {
@@ -32966,7 +33007,7 @@ struct LinkedRefExtra
     void ExtraDataList_RemoveOwnership();
     LinkedRefTarget* ExtraDataList_GetReferencePointer();
 };
-struct FUN_00576130_shell : TESObjectREFR
+struct AddObjecttoContainer_Class : TESObjectREFR
 {
     TESForm* TESObjectREFR_GetOwner();
     void TESObjectREFR_AddBoundObjectItem(int a, LinkedRefExtra* pkExtra, int c);
@@ -32974,11 +33015,11 @@ struct FUN_00576130_shell : TESObjectREFR
 };
 
 // @fnv 0x00576130
-// src: COMMUNITY 0x00576130
+// src: XBOX_RETAIL_PDB 0x00576130
 // pdb: TESObjectREFR::AddObjecttoContainer | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: apObj, apExtra, aicount
 // pdb locals: pref, pTemplist, id, apactorlist, apactor
-void FUN_00576130_shell::TESObjectREFR_AddItem(int apObj, LinkedRefExtra* apExtra, int aicount)
+void AddObjecttoContainer_Class::TESObjectREFR_AddItem(int apObj, LinkedRefExtra* apExtra, int aicount)
 {
     if (apExtra)
     {
@@ -32987,17 +33028,17 @@ void FUN_00576130_shell::TESObjectREFR_AddItem(int apObj, LinkedRefExtra* apExtr
         LinkedRefTarget* pkTarget = apExtra->ExtraDataList_GetReferencePointer();
         if (pkTarget)
         {
-            unsigned int uiFormIDValue = pkTarget->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            List_009e03e0* pkIter = ((LinkedRefMgr*)&DAT_011e0e80)->ProcessLists_GetActorTargetinganObject(uiFormIDValue, this);
-            List_009e03e0* pkList = pkIter;
-            while (pkIter && pkIter->FUN_006815c0())
+            unsigned int uiFormIDValue = pkTarget->GetFormID_0084e3a0_2();
+            DetailedActorPathHandler_List* pkIter = ((LinkedRefMgr*)&g_processLists_011e0e80_2)->ProcessLists_GetActorTargetinganObject(uiFormIDValue, this);
+            DetailedActorPathHandler_List* pkList = pkIter;
+            while (pkIter && pkIter->GetItem_Class_006815c0())
             {
-                Host00881620* pkLinked = (Host00881620*)pkIter->FUN_006815c0();
+                SetCurrentTarget_Class* pkLinked = (SetCurrentTarget_Class*)pkIter->GetItem_Class_006815c0();
                 if (pkLinked && pkLinked->Actor_GetCurrentPackageTarget())
                     pkLinked->Actor_SetCurrentTarget((int)this);
                 else
                     pkLinked->Actor_SetCurrentTarget(0);
-                pkIter = pkIter->FUN_00726070();
+                pkIter = pkIter->BSstrcat_00726070();
             }
             if (pkList)
             {
@@ -33047,7 +33088,7 @@ class Holder577
 
 // Returns the world's shape cast to Phantom577, or null when GetWorld returns null.
 // @fnv 0x005771f0
-// src: XBOX_PDB 0x005771f0
+// src: XBOX_DEBUG_PDB 0x005771f0
 // pdb: bhkBvTreeShape::GethkShapeCollection | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: ps
 Phantom577* Holder577::bhkBvTreeShape_GethkShapeCollection()
@@ -33063,19 +33104,19 @@ struct Vec577
     float z;
 };
 
-struct FUN_0041fbe0_shell
+struct GetPrimitive_Class
 {
     BGSPrimitive* ExtraDataList_GetPrimitive();
 };
 
 using ::Tile;
 
-struct FUN_00413f90_Obj
+struct BGSPrimitive_GetColor_Class
 {
     void BGSPrimitive_GetColor(Vec577* p);
 };
 
-struct N_008c48d0
+struct AddTarget_Class
 {
     TESObjectSTAT* GetNext();
 };
@@ -33324,47 +33365,47 @@ struct Ref577b
 
 struct Sub577
 {
-    void FUN_00450f90();
+    void NiAVObject_SetAppCulled();
 };
 
-extern const float g_011c56fc_arg1;
-extern TESObjectSTAT* DAT_011ca240;
+extern const float fAnimationDefaultBlend_default;
+extern TESObjectSTAT* g_pkArrowFormQ;
 const ExtraDataList* __fastcall BSFile_GetDevice(const TESObjectREFR* pThis);
 
-struct FUN_005549d0_obj : public TESObjectREFR
+struct ShowPrimitives_Class : public TESObjectREFR
 {
     void TESObjectREFR_TogglePrimitive(bool param_2);
 };
 
 // @fnv 0x00577390
-// src: COMMUNITY 0x00577390
+// src: XBOX_DEBUG_PDB 0x00577390
 // pdb: TESObjectREFR::ShowPrimitive | TESObjectREFR.obj | debug, object-file gap fill, medium
 // pdb params: abShow
 // pdb locals: pprim, clr
-void FUN_005549d0_obj::TESObjectREFR_TogglePrimitive(bool param_2)
+void ShowPrimitives_Class::TESObjectREFR_TogglePrimitive(bool param_2)
 {
     Vec577 vPos;
     float fScaleVal;
-    Tile* pCell = (Tile*)((FUN_0041fbe0_shell*)::BSFile_GetDevice(this))->ExtraDataList_GetPrimitive();
-    if (pCell != 0 && pCell->GetModel_0056c7f0() != 0)
+    Tile* pCell = (Tile*)((GetPrimitive_Class*)::BSFile_GetDevice(this))->ExtraDataList_GetPrimitive();
+    if (pCell != 0 && pCell->GetNode_0056c7f0() != 0)
     {
-        ((FUN_00413f90_Obj*)pCell)->BGSPrimitive_GetColor(&vPos);
-        fScaleVal = param_2 ? g_011c56fc_arg1 : 0.0f;
+        ((BGSPrimitive_GetColor_Class*)pCell)->BGSPrimitive_GetColor(&vPos);
+        fScaleVal = param_2 ? fAnimationDefaultBlend_default : 0.0f;
         ((void (__thiscall *)(Tile*, Vec577*))(*(void***)pCell)[2])(pCell, &vPos);
-        if (((N_008c48d0*)this)->GetNext() != DAT_011ca240 && ((Ref577*)this)->vf117() != 0)
+        if (((AddTarget_Class*)this)->GetNext() != g_pkArrowFormQ && ((Ref577*)this)->vf117() != 0)
         {
-            ((Sub577*)((Ref577b*)this)->vf117(!param_2))->FUN_00450f90();
+            ((Sub577*)((Ref577b*)this)->vf117(!param_2))->NiAVObject_SetAppCulled();
         }
     }
 }
 
-namespace fnv_00577450 {
+namespace fnv_TransChangeCallback {
 struct Plane577
 {
     ::NiPoint3 normal;
     float radius;
-    ::NiPoint3& FUN_006815c0();
-    float FUN_0084d030();
+    ::NiPoint3& GetItem_Class_006815c0();
+    float BSPerformanceTimer_Start();
 };
 struct Update577
 {
@@ -33377,16 +33418,16 @@ struct Node577
 {
     const ::NiPoint3& NiAVObject_GetWorldTranslate();
     void NiAVObject_SetTranslate(const ::NiPoint3&);
-    void SetRotate_0043fa80(const void*);
+    void NiPointer_NiGeometryData_Destruct(const void*);
     void NiAVObject_Update(Update577&);
     Plane577& NiAVObject_GetWorldBound();
 };
 struct World577;
 // Keep the undeclared cell entry points callable without a private cell class.
-extern void FNV2062_Cell_FUN_00456fc0();
-extern void FNV2062_Cell_FUN_00546fb0();
-extern void FNV2062_Cell_FUN_0054cfd0();
-extern void FNV2062_Cell_FUN_005496b0();
+extern void GetChildNode();
+extern void GetLand();
+extern void GetCOCPlacementInfo();
+extern void TESObjectCELL_PerformCellNodeAttach();
 struct Point2_577
 {
     float x, y;
@@ -33397,7 +33438,7 @@ struct World577
 };
 struct Form577
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct Body577
 {
@@ -33532,14 +33573,14 @@ struct Ref577
     virtual void unk1ec();
     virtual void unk1f0();
     virtual const ::NiPoint3& GetCoordinates();
-    TESObjectCELL* FUN_008d6f30();
+    TESObjectCELL* GetParentCell_008d6f30_2();
     Form577* BGSSaveFormBuffer_GetForm();
     bool TESForm_GetFireOff();
     float TESObjectREFR_GetRelevantWaterHeight();
     void TESForm_SetFireOff(bool);
     void TESObjectREFR_RemoveLight(int);
     void TESObjectREFR_SetLocationOnReference(const ::NiPoint3&);
-    unsigned GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned GetFormID_0084e3a0_2();
     void Actor_SetForceUpdateQuest(bool);
     void TESObjectREFR_SetAngleOnReference(::NiPoint3);
 };
@@ -33590,22 +33631,22 @@ struct Param577
     virtual void unk0a8();
     virtual void unk0ac();
     virtual void Signal(int, int, int);
-    Node577* FUN_0044ddc0();
+    Node577* GetFlags_0044ddc0_2();
     Body577* bhkNiCollisionObject_GetWorldObject();
     void bhkNiCollisionObject_SetNotify(int);
 };
 struct Toggle577
 {
-    bool FUN_004623f0(bool);
+    bool SetThreadAllowChanges(bool);
 };
 struct TES577
 {
-    int FUN_005f36f0();
-    World577* FUN_004fd3e0();
+    int GetPrevPath_005f36f0();
+    World577* GetHitSound_004fd3e0();
 };
 struct CellLookup577
 {
-    TESObjectCELL* FUN_00461bc0(float, float, World577*, bool);
+    TESObjectCELL* GetCellFromWorldCoord(float, float, World577*, bool);
 };
 struct Rotation577
 {
@@ -33617,14 +33658,14 @@ struct RotSource577 : Node577
 };
 struct Scene577
 {
-    void FUN_00b5d9f0(Node577*, bool);
+    void QueueObjectUpdate(Node577*, bool);
 };
-extern Toggle577* DAT_011ddf38;
-extern TES577* DAT_011dea10;
-extern CellLookup577* DAT_011c3f2c;
-extern ::NiPoint3 DAT_011f426c;
-extern char DAT_011a9448;
-extern char DAT_01030ed8;
+extern Toggle577* g_BGSSaveLoadGame_011ddf38;
+extern TES577* g_TES_011dea10;
+extern CellLookup577* g_dataHandler_011c3f2c_2;
+extern ::NiPoint3 ZERO_011f426c;
+extern char IDENTITY_011a9448_2;
+extern char str_HAVOKDisablingCollisionOnRef;
 Ref577* __cdecl TESObjectREFR_FindReferenceFor3D(Node577*);
 bool __cdecl TESHavokUtilities_Should3DRagDoll(Ref577*, Node577*);
 void __cdecl TESObjectREFR_RemoveAddonNodes(Node577*);
@@ -33632,53 +33673,53 @@ void __cdecl bhkNiCollisionObject_ResetSim(Node577*, bool);
 void __cdecl TESObjectCELL_QueueAttachChild(Ref577*, Node577*);
 void __cdecl TESObjectREFR_MoveRefToNewSpace(Ref577*, int, World577*);
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
-int __cdecl FUN_00ec7595(double);
-int __cdecl FUN_00ec75b1(double);
+int __cdecl _FNV_Finite(double);
+int __cdecl _FNV_IsNaN(double);
 void __cdecl Warning_005b5e40(const char*, ...);
-Scene577* __cdecl FUN_00450b80(int);
+Scene577* __cdecl GetShadowSceneNodeForIndex_00450b80(int);
 // @fnv 0x00577450
-// src: COMMUNITY 0x00577450
+// src: XBOX_RETAIL_PDB 0x00577450
 // pdb: TESObjectREFR::TransChangeCallback | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apCollision, aiChanged
 // pdb locals: pav, pref, bragdoll, prefcell, oldloc, bresetAllow, bbadpos, newloc, bbadStartPos, pstatic3D, bound, fminHeight, UpdateData, pbody, ignore, safepos, fmaxVel, pworld, pac, pnewcell, pdynamic, rot
 void __cdecl TESObjectREFR_TransChangeCallback(Param577* apCollision, unsigned aiChanged)
 {
-    Node577* source = apCollision->FUN_0044ddc0();
+    Node577* source = apCollision->GetFlags_0044ddc0_2();
     Ref577* ref = TESObjectREFR_FindReferenceFor3D(source);
     if (ref)
     {
         bool valid = TESHavokUtilities_Should3DRagDoll(ref, ref->GetNode());
         if (aiChanged & 1)
         {
-            TESObjectCELL* cell = ref->FUN_008d6f30();
+            TESObjectCELL* cell = ref->GetParentCell_008d6f30_2();
             if (cell)
             {
                 bool j = false;
                 bool p = false;
                 ::NiPoint3 h = source->NiAVObject_GetWorldTranslate();
-                if (!FUN_00ec7595(h.x) || !FUN_00ec7595(h.y) || !FUN_00ec7595(h.z) || FUN_00ec75b1(h.x) ||
-                    FUN_00ec75b1(h.y) || FUN_00ec75b1(h.z))
+                if (!_FNV_Finite(h.x) || !_FNV_Finite(h.y) || !_FNV_Finite(h.z) || _FNV_IsNaN(h.x) ||
+                    _FNV_IsNaN(h.y) || _FNV_IsNaN(h.z))
                     j = true;
                 else if (cell->IsInterior())
                 {
-                    Node577* node = ((Node577* (__thiscall *)(TESObjectCELL*, int))FNV2062_Cell_FUN_00456fc0)(cell, 3);
+                    Node577* node = ((Node577* (__thiscall *)(TESObjectCELL*, int))GetChildNode)(cell, 3);
                     if (node)
                     {
                         Plane577 bound = node->NiAVObject_GetWorldBound();
-                        if ((bound.FUN_006815c0() != DAT_011f426c))
+                        if ((bound.GetItem_Class_006815c0() != ZERO_011f426c))
                         {
-                            if (bound.FUN_006815c0().z - source->NiAVObject_GetWorldTranslate().z > bound.FUN_0084d030())
+                            if (bound.GetItem_Class_006815c0().z - source->NiAVObject_GetWorldTranslate().z > bound.BSPerformanceTimer_Start())
                             {
                                 j = true;
-                                if (bound.FUN_006815c0().z - ref->GetPosition().z > bound.FUN_0084d030())
+                                if (bound.GetItem_Class_006815c0().z - ref->GetPosition().z > bound.BSPerformanceTimer_Start())
                                     p = true;
                             }
                         }
                     }
                 }
-                else if (((World577* (__thiscall *)(TESObjectCELL*))FNV2062_Cell_FUN_00546fb0)(cell))
+                else if (((World577* (__thiscall *)(TESObjectCELL*))GetLand)(cell))
                 {
-                    float height = ((World577* (__thiscall *)(TESObjectCELL*))FNV2062_Cell_FUN_00546fb0)(cell)->TESObjectLAND_GetMinMaxLandHeight().x - 128.0;
+                    float height = ((World577* (__thiscall *)(TESObjectCELL*))GetLand)(cell)->TESObjectLAND_GetMinMaxLandHeight().x - 128.0;
                     if (height > source->NiAVObject_GetWorldTranslate().z)
                     {
                         j = true;
@@ -33690,16 +33731,16 @@ void __cdecl TESObjectREFR_TransChangeCallback(Param577* apCollision, unsigned a
                 {
                     if (p)
                     {
-                        ::NiPoint3 center = DAT_011f426c;
+                        ::NiPoint3 center = ZERO_011f426c;
                         ::NiPoint3 direction;
-                        ((void (__thiscall *)(TESObjectCELL*, ::NiPoint3&, ::NiPoint3&))FNV2062_Cell_FUN_0054cfd0)(cell, center, direction);
+                        ((void (__thiscall *)(TESObjectCELL*, ::NiPoint3&, ::NiPoint3&))GetCOCPlacementInfo)(cell, center, direction);
                         ref->SetPosition(center);
                     }
                     Node577* p = ref->GetNode();
                     if (p)
                     {
                         p->NiAVObject_SetTranslate(ref->GetPosition());
-                        p->SetRotate_0043fa80(&DAT_011a9448);
+                        p->NiPointer_NiGeometryData_Destruct(&IDENTITY_011a9448_2);
                     }
                     bhkNiCollisionObject_ResetSim(p, true);
                     Update577 a(0, true, false);
@@ -33714,40 +33755,40 @@ void __cdecl TESObjectREFR_TransChangeCallback(Param577* apCollision, unsigned a
                         {
                             apCollision->Signal(4, 0, 0);
                             apCollision->bhkNiCollisionObject_SetNotify(0);
-                            Warning_005b5e40(&DAT_01030ed8, ref->GetName(), ref->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                            Warning_005b5e40(&str_HAVOKDisablingCollisionOnRef, ref->GetName(), ref->GetFormID_0084e3a0_2());
                         }
                     }
                 }
             }
             ::NiPoint3 oldPosition = ref->GetCoordinates();
-            bool old = DAT_011ddf38->FUN_004623f0(false);
+            bool old = g_BGSSaveLoadGame_011ddf38->SetThreadAllowChanges(false);
             ref->TESObjectREFR_SetLocationOnReference(source->NiAVObject_GetWorldTranslate());
-            DAT_011ddf38->FUN_004623f0(old);
+            g_BGSSaveLoadGame_011ddf38->SetThreadAllowChanges(old);
             ref->Notify(4);
-            if (ref->BGSSaveFormBuffer_GetForm() && ref->BGSSaveFormBuffer_GetForm()->FUN_00401170() == 30 && !ref->TESForm_GetFireOff() &&
+            if (ref->BGSSaveFormBuffer_GetForm() && ref->BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 30 && !ref->TESForm_GetFireOff() &&
                 ref->GetCoordinates().z < ref->TESObjectREFR_GetRelevantWaterHeight())
             {
                 ref->TESForm_SetFireOff(true);
                 TESObjectREFR_RemoveAddonNodes(ref->GetNode());
                 ref->TESObjectREFR_RemoveLight(0);
             }
-            if (!DAT_011dea10->FUN_005f36f0())
+            if (!g_TES_011dea10->GetPrevPath_005f36f0())
             {
-                World577* world = DAT_011dea10->FUN_004fd3e0();
+                World577* world = g_TES_011dea10->GetHitSound_004fd3e0();
                 Ref577* actor = 0;
                 if (ref && ref->IsActor())
                     actor = ref;
                 if (actor)
                     actor->Actor_SetForceUpdateQuest(false);
                 TESObjectCELL* current =
-                    DAT_011c3f2c->FUN_00461bc0(ref->GetCoordinates().x, ref->GetCoordinates().y, world, false);
+                    g_dataHandler_011c3f2c_2->GetCellFromWorldCoord(ref->GetCoordinates().x, ref->GetCoordinates().y, world, false);
                 if (current != cell)
                 {
                     if (!current)
                     {
-                        bool old = DAT_011ddf38->FUN_004623f0(false);
+                        bool old = g_BGSSaveLoadGame_011ddf38->SetThreadAllowChanges(false);
                         ref->TESObjectREFR_SetLocationOnReference(oldPosition);
-                        DAT_011ddf38->FUN_004623f0(old);
+                        g_BGSSaveLoadGame_011ddf38->SetThreadAllowChanges(old);
                         source->NiAVObject_SetTranslate(oldPosition);
                         apCollision->Signal(4, 0, 0);
                     }
@@ -33760,7 +33801,7 @@ void __cdecl TESObjectREFR_TransChangeCallback(Param577* apCollision, unsigned a
                             if (dynamic)
                             {
                                 if (!AILinearTaskThreadManager_ShouldQueue3DTask())
-                                    ((void (__thiscall *)(TESObjectCELL*, void*, Node577*))FNV2062_Cell_FUN_005496b0)(current, ref, dynamic);
+                                    ((void (__thiscall *)(TESObjectCELL*, void*, Node577*))TESObjectCELL_PerformCellNodeAttach)(current, ref, dynamic);
                                 else
                                     TESObjectCELL_QueueAttachChild(ref, dynamic);
                             }
@@ -33773,19 +33814,19 @@ void __cdecl TESObjectREFR_TransChangeCallback(Param577* apCollision, unsigned a
         {
             ::NiPoint3 rotation;
             ((RotSource577*)source)->NiAVObject_GetWorldRotate()->DecomposeToEulerAngles(&rotation.x, &rotation.y, &rotation.z);
-            bool old = DAT_011ddf38->FUN_004623f0(false);
+            bool old = g_BGSSaveLoadGame_011ddf38->SetThreadAllowChanges(false);
             ref->TESObjectREFR_SetAngleOnReference(rotation);
-            DAT_011ddf38->FUN_004623f0(old);
+            g_BGSSaveLoadGame_011ddf38->SetThreadAllowChanges(old);
         }
-        FUN_00450b80(0)->FUN_00b5d9f0(ref->GetNode(), true);
+        GetShadowSceneNodeForIndex_00450b80(0)->QueueObjectUpdate(ref->GetNode(), true);
     }
 }
-}  // namespace fnv_00577450
+}  // namespace fnv_TransChangeCallback
 
-namespace fnv_00578170 {
+namespace fnv_RemoveMasterParticleAddonNodes {
 struct StkRTTI;
-class GlobalObject_00a7b610;
-extern GlobalObject_00a7b610 g_01202de8;
+class NiObject_GlobalObject;
+extern NiObject_GlobalObject BSValueNode_ms_RTTI;
 
 struct StkNodeObj
 {
@@ -33793,19 +33834,19 @@ struct StkNodeObj
     virtual void vfunc01();
     virtual void vfunc02();
     virtual NiNode* vfunc03();
-    void FUN_00450f90(bool);
-    unsigned int FUN_0043b480();
-    StkNodeObj* FUN_0043b4a0(unsigned int i);
+    void NiAVObject_SetAppCulled(bool);
+    unsigned int GetArrayCount();
+    StkNodeObj* NiNode_GetAt(unsigned int i);
 };
 
 struct StkAddonNode
 {
-    bool FUN_00448bf0();
+    bool Skip();
 };
 
 struct StkDataHandler
 {
-    StkAddonNode* FUN_004617e0(unsigned int index);
+    StkAddonNode* GetAddonNodeByIndex(unsigned int index);
 };
 extern StkDataHandler* g_dataHandler;
 
@@ -33813,7 +33854,7 @@ bool __cdecl NiObject_IsKindOf(const StkRTTI* rtti, NiNode* obj);
 int __fastcall DialoguePackage_GetActorStartedConversation(char* pThis);
 
 // @fnv 0x00578170
-// src: XBOX_PDB 0x00578170
+// src: XBOX_RETAIL_PDB 0x00578170
 // pdb: TESObjectREFR::RemoveMasterParticleAddonNodes | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apNode
 // pdb locals: baddonAdded, pvalueNode, paddonNode, n, pobj, pnode
@@ -33824,19 +33865,19 @@ bool __cdecl TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* apNode)
         return false;
     }
     bool flag = false;
-    if (NiObject_IsKindOf((const StkRTTI*)&g_01202de8, apNode))
+    if (NiObject_IsKindOf((const StkRTTI*)&BSValueNode_ms_RTTI, apNode))
     {
         NiNode* self = apNode;
-        StkAddonNode* addon = g_dataHandler->FUN_004617e0(DialoguePackage_GetActorStartedConversation((char*)self));
-        if (addon && addon->FUN_00448bf0())
+        StkAddonNode* addon = g_dataHandler->GetAddonNodeByIndex(DialoguePackage_GetActorStartedConversation((char*)self));
+        if (addon && addon->Skip())
         {
-            ((StkNodeObj*)self)->FUN_00450f90(true);
+            ((StkNodeObj*)self)->NiAVObject_SetAppCulled(true);
             flag = true;
         }
     }
-    for (unsigned int i = 0; i < ((StkNodeObj*)apNode)->FUN_0043b480(); i++)
+    for (unsigned int i = 0; i < ((StkNodeObj*)apNode)->GetArrayCount(); i++)
     {
-        StkNodeObj* child = ((StkNodeObj*)apNode)->FUN_0043b4a0(i);
+        StkNodeObj* child = ((StkNodeObj*)apNode)->NiNode_GetAt(i);
         if (child)
         {
             NiNode* grand = child->vfunc03();
@@ -33848,44 +33889,44 @@ bool __cdecl TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* apNode)
     }
     return flag;
 }
-}  // namespace fnv_00578170
+}  // namespace fnv_RemoveMasterParticleAddonNodes
 
-namespace fnv_00578300 {
+namespace fnv_RemoveAddonNodes {
 // v1 � skeleton-clean rebuild of v0 (which died of C2011: NiRTTI/NiAVObject/NiNode
 // re-declared over the auto-injected unit prelude). Now uses prelude's own types and
 // db-exact shell spellings for member calls (per shared/fnvdecomp_symbols.json audit).
-struct FUN_0048cee0_shell
+struct GetModelLength_Class
 {
-    int FUN_0048cee0();
+    int GetModelLength();
 };
 
-struct FUN_00453470_shell
+struct NiNode_View
 {
     int NiNode_GetChildCount();
 };
 
 struct _FakeNiNode
 {
-    unsigned int FUN_0043b480();
-    NiAVObject* FUN_0043b4a0(unsigned int);
+    unsigned int GetArrayCount();
+    NiAVObject* NiNode_GetAt(unsigned int);
 };
 
-struct FUN_00572160_shell
+struct DetachAllChildren_Class
 {
-    void DetachAllChildren_00572160();
+    void NiNode_DetachAllChildren();
 };
 
-class GlobalObject_00a7b610
+class NiObject_GlobalObject
 {
 };
 
 class DataHandler
 {
   public:
-    int FUN_004617e0(int);
+    int GetAddonNodeByIndex(int);
 };
 
-extern GlobalObject_00a7b610 g_01202de8;
+extern NiObject_GlobalObject BSValueNode_ms_RTTI;
 extern DataHandler* g_dataHandler;
 
 bool __cdecl NiObject_IsKindOf(const NiRTTI*, NiAVObject*);
@@ -33893,7 +33934,7 @@ int __cdecl bhkWorld_RemoveObjects(void*, int, int);
 int __fastcall DialoguePackage_GetActorStartedConversation(char*);
 
 // @fnv 0x00578300
-// src: XBOX_PDB 0x00578300
+// src: XBOX_RETAIL_PDB 0x00578300
 // pdb: TESObjectREFR::RemoveAddonNodes | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apNode
 // pdb locals: baddonRemoved, pvalueNode, paddonNode, n, pobj, pnode
@@ -33911,22 +33952,22 @@ bool __cdecl TESObjectREFR_RemoveAddonNodes(NiNode* apNode)
         return false;
     }
     v6 = false;
-    if (NiObject_IsKindOf((const NiRTTI*)&g_01202de8, apNode) != 0)
+    if (NiObject_IsKindOf((const NiRTTI*)&BSValueNode_ms_RTTI, apNode) != 0)
     {
         v3 = (char*)apNode;
         bhkWorld_RemoveObjects((void*)apNode, 1, 1);
-        v4 = g_dataHandler->FUN_004617e0(DialoguePackage_GetActorStartedConversation(v3));
-        if (0 != v4 && ((FUN_0048cee0_shell*)(v4 + 48))->FUN_0048cee0() != 0 &&
-            ((FUN_00453470_shell*)apNode)->NiNode_GetChildCount() != 0)
+        v4 = g_dataHandler->GetAddonNodeByIndex(DialoguePackage_GetActorStartedConversation(v3));
+        if (0 != v4 && ((GetModelLength_Class*)(v4 + 48))->GetModelLength() != 0 &&
+            ((NiNode_View*)apNode)->NiNode_GetChildCount() != 0)
         {
             (*(void(__thiscall**)(int, unsigned int))(*(int*)v4 + 0x150))(v4, 0);
-            ((FUN_00572160_shell*)apNode)->DetachAllChildren_00572160();
+            ((DetachAllChildren_Class*)apNode)->NiNode_DetachAllChildren();
             v6 = true;
         }
     }
-    for (b = 0; b < ((_FakeNiNode*)apNode)->FUN_0043b480(); ++b)
+    for (b = 0; b < ((_FakeNiNode*)apNode)->GetArrayCount(); ++b)
     {
-        v5 = (int)((_FakeNiNode*)apNode)->FUN_0043b4a0(b);
+        v5 = (int)((_FakeNiNode*)apNode)->NiNode_GetAt(b);
         if (0 != v5)
         {
             v7 = (*(int(__thiscall**)(int))(*(int*)v5 + 12))((int)v5);
@@ -33938,7 +33979,7 @@ bool __cdecl TESObjectREFR_RemoveAddonNodes(NiNode* apNode)
     }
     return v6;
 }
-}  // namespace fnv_00578300
+}  // namespace fnv_RemoveAddonNodes
 
 // Recursively applies a value to every time controller on an object, its property 5 and all its children.
 
@@ -33975,7 +34016,7 @@ class C5784F0Node
 };
 
 // @fnv 0x005784f0
-// src: XBOX_PDB 0x005784f0
+// src: XBOX_RETAIL_PDB 0x005784f0
 // pdb: TESObjectREFR::RandomizeAddons | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apObj, afPhase
 // pdb locals: pnode, pcont, pprop, n, pobj
@@ -34025,11 +34066,11 @@ struct LoopSoundData
 struct LoopSound
 {
     LoopSoundData CopyBig();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct LoopEffect
 {
-    LoopSound* FUN_00407840();
+    LoopSound* GetRefCount();
 };
 struct LoopForm
 {
@@ -34135,15 +34176,15 @@ struct LoopForm
     unsigned int field4c;
     unsigned int field50;
     LoopSound* loopSound;
-    unsigned int FUN_00401170();
+    unsigned int GetFormType_00401170();
     bool BGSPlaceableWater_IsAutomaticWater();
-    bool FUN_004e32c0();
+    bool IsLODWater();
     LoopSound* BGSProjectile_GetExplosion();
     LoopSound* TESChallenge_GetFormOne();
-    LoopSound* FUN_004fb070();
+    LoopSound* bhkWorld_UnMarkForRead();
     LoopSound* TES_QPlaceableWaterCount();
     LoopSound* DialoguePackage_GetCurrentDialogItem();
-    LoopSound* FUN_009185e0();
+    LoopSound* GetActorStateFlags_009185e0();
     LoopSound* PickCreatureSound(int);
 };
 struct SoundContainerPrefix
@@ -34153,34 +34194,34 @@ struct SoundContainerPrefix
 };
 struct SoundContainer : SoundContainerPrefix, LoopForm
 {
-    LoopSound* FUN_005e3fa0();
+    LoopSound* GetProgressValue_005e3fa0();
 };
-struct GlobalObject_0041a250
+struct BSSoundHandle_GlobalObject
 {
     unsigned int id, state, flags;
-    GlobalObject_0041a250();
-    ~GlobalObject_0041a250();
-    bool FUN_00ad8ce0();
-    void FUN_00ad88f0();
-    void FUN_00ad8d10();
-    void FUN_00ad8da0(int);
-    void FUN_00418900(const void*);
-    void FUN_00ad8ba0(float, float, float);
+    BSSoundHandle_GlobalObject();
+    ~BSSoundHandle_GlobalObject();
+    bool IsValid();
+    void Stop();
+    void Release();
+    void FadeOutAndRelease(int);
+    void FUN_copy(const void*);
+    void SetBeamEnd(float, float, float);
 };
 struct LoopPrimitive
 {
-    NiPoint3 FUN_00413fc0();
+    NiPoint3 GetRadii();
 };
 struct LoopExtras
 {
     LoopPrimitive* ExtraDataList_GetPrimitive();
-    void ExtraDataList_GetSound(GlobalObject_0041a250*);
-    void BaseExtraList_RemoveExtra_00410140(int);
-    void ExtraDataList_SetSound(GlobalObject_0041a250*);
+    void ExtraDataList_GetSound(BSSoundHandle_GlobalObject*);
+    void BaseExtraList_RemoveExtra(int);
+    void ExtraDataList_SetSound(BSSoundHandle_GlobalObject*);
 };
 struct LoopAudio
 {
-    GlobalObject_0041a250 BSAudio_SpawnSoundReference(unsigned int, unsigned int, NiPoint3, int);
+    BSSoundHandle_GlobalObject BSAudio_SpawnSoundReference(unsigned int, unsigned int, NiPoint3, int);
 };
 LoopAudio* BSAudio_QInstance();
 struct LoopSaveState
@@ -34193,9 +34234,9 @@ struct LoopDataState
 };
 struct LoopPointOps
 {
-    void ComputeValue_0063c8a0(const NiPoint3&);
+    void AddTo_0063c8a0(const NiPoint3&);
 };
-NiPoint3 FUN_004a3760(float, const NiPoint3&);
+NiPoint3 ComputePositionAtTime_004a3760(float, const NiPoint3&);
 NiPoint3 NiPoint3_TransformByMatrix3(const NiPoint3&, const float*);
 struct RefObj
 {
@@ -34343,19 +34384,19 @@ struct RefObj
     unsigned int field18;
     LoopSound* baseSound;
     LoopForm* _FNV_GetObjectReference();
-    bool FUN_00440da0();
-    bool FUN_00477ba0();
+    bool GetDisabled_00440da0_2();
+    bool IsDisabled_00477ba0();
     LoopExtras* BSFile_GetDevice();
     M3 TESObjectREFR_GetOrientation();
     void* TESObjectREFR_Get3D();
     void TESObjectREFR_UpdateAddonNodeSounds(bool);
     void TESObjectREFR_AttachSound(bool abAttach);
 };
-int FUN_0047b250(RefObj*);
+int BGSOpenCloseForm_GetOpenState(RefObj*);
 void FalloutRadio_ActivateRadio(RefObj*, bool);
 
 // @fnv 0x00579ac0
-// src: XBOX_PDB 0x00579ac0
+// src: XBOX_RETAIL_PDB 0x00579ac0
 // pdb: TESObjectREFR::AttachSound | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abAttach
 // pdb locals: pbeam, handle, offset2, psound, offset1, pwater, pwatForm, rot, oldLoc, ibeamFlag, iLoopFlag
@@ -34365,7 +34406,7 @@ void RefObj::TESObjectREFR_AttachSound(bool abAttach)
         return;
     if (abAttach)
     {
-        if (!FUN_00440da0() && !FUN_00477ba0())
+        if (!GetDisabled_00440da0_2() && !IsDisabled_00477ba0())
         {
             LoopSound* h = 0;
             LoopPrimitive* s = 0;
@@ -34373,20 +34414,20 @@ void RefObj::TESObjectREFR_AttachSound(bool abAttach)
             *reinterpret_cast<NiPoint3*>(p) = reinterpret_cast<const NiPoint3&>(reinterpret_cast<const NiPoint3&>(_NiPoint3_ZERO));
             float a[3];
             *reinterpret_cast<NiPoint3*>(a) = reinterpret_cast<const NiPoint3&>(reinterpret_cast<const NiPoint3&>(_NiPoint3_ZERO));
-            switch (_FNV_GetObjectReference()->FUN_00401170())
+            switch (_FNV_GetObjectReference()->GetFormType_00401170())
             {
             case 35: {
                 LoopForm* object = _FNV_GetObjectReference();
-                if (object && !object->BGSPlaceableWater_IsAutomaticWater() && !object->FUN_004e32c0())
+                if (object && !object->BGSPlaceableWater_IsAutomaticWater() && !object->IsLODWater())
                 {
                     LoopEffect* effect = object->GetLoopEffect();
                     if (effect)
-                        h = effect->FUN_00407840();
+                        h = effect->GetRefCount();
                 }
                 break;
             }
             case 21:
-                if (_FNV_GetObjectReference()->BGSProjectile_GetExplosion() && FUN_0047b250(this) == 1 &&
+                if (_FNV_GetObjectReference()->BGSProjectile_GetExplosion() && BGSOpenCloseForm_GetOpenState(this) == 1 &&
                     !reinterpret_cast<LoopSaveState*>(g_BGSSaveLoadGame)->IsLoading())
                     FalloutRadio_ActivateRadio(this, true);
                 h = _FNV_GetObjectReference()->TESChallenge_GetFormOne();
@@ -34395,10 +34436,10 @@ void RefObj::TESObjectREFR_AttachSound(bool abAttach)
                 h = _FNV_GetObjectReference()->TESChallenge_GetFormOne();
                 break;
             case 34:
-                h = static_cast<SoundContainer*>(_FNV_GetObjectReference())->FUN_005e3fa0();
+                h = static_cast<SoundContainer*>(_FNV_GetObjectReference())->GetProgressValue_005e3fa0();
                 break;
             case 28:
-                h = _FNV_GetObjectReference()->FUN_004fb070();
+                h = _FNV_GetObjectReference()->bhkWorld_UnMarkForRead();
                 break;
             case 30:
                 h = _FNV_GetObjectReference()->TES_QPlaceableWaterCount();
@@ -34411,12 +34452,12 @@ void RefObj::TESObjectREFR_AttachSound(bool abAttach)
                     M3 rotation = TESObjectREFR_GetOrientation();
                     float oldPosition[3];
             *reinterpret_cast<NiPoint3*>(oldPosition) = reinterpret_cast<const NiPoint3&>(*GetPosition());
-                    reinterpret_cast<NiPoint3&>((*reinterpret_cast<NiPoint3*>(p))) = reinterpret_cast<const NiPoint3&>(FUN_004a3760(-1.0f, BSFile_GetDevice()->ExtraDataList_GetPrimitive()->FUN_00413fc0()));
+                    reinterpret_cast<NiPoint3&>((*reinterpret_cast<NiPoint3*>(p))) = reinterpret_cast<const NiPoint3&>(ComputePositionAtTime_004a3760(-1.0f, BSFile_GetDevice()->ExtraDataList_GetPrimitive()->GetRadii()));
                     reinterpret_cast<NiPoint3&>((*reinterpret_cast<NiPoint3*>(p))) = reinterpret_cast<const NiPoint3&>(NiPoint3_TransformByMatrix3((*reinterpret_cast<NiPoint3*>(p)), &rotation.a));
-                    reinterpret_cast<LoopPointOps*>(&(*reinterpret_cast<NiPoint3*>(p)))->ComputeValue_0063c8a0(*GetPosition());
-                    reinterpret_cast<NiPoint3&>((*reinterpret_cast<NiPoint3*>(a))) = reinterpret_cast<const NiPoint3&>(BSFile_GetDevice()->ExtraDataList_GetPrimitive()->FUN_00413fc0());
+                    reinterpret_cast<LoopPointOps*>(&(*reinterpret_cast<NiPoint3*>(p)))->AddTo_0063c8a0(*GetPosition());
+                    reinterpret_cast<NiPoint3&>((*reinterpret_cast<NiPoint3*>(a))) = reinterpret_cast<const NiPoint3&>(BSFile_GetDevice()->ExtraDataList_GetPrimitive()->GetRadii());
                     reinterpret_cast<NiPoint3&>((*reinterpret_cast<NiPoint3*>(a))) = reinterpret_cast<const NiPoint3&>(NiPoint3_TransformByMatrix3((*reinterpret_cast<NiPoint3*>(a)), &rotation.a));
-                    reinterpret_cast<LoopPointOps*>(&(*reinterpret_cast<NiPoint3*>(a)))->ComputeValue_0063c8a0((*reinterpret_cast<NiPoint3*>(oldPosition)));
+                    reinterpret_cast<LoopPointOps*>(&(*reinterpret_cast<NiPoint3*>(a)))->AddTo_0063c8a0((*reinterpret_cast<NiPoint3*>(oldPosition)));
                     (*reinterpret_cast<NiPoint3*>(oldPosition)).y = (*reinterpret_cast<NiPoint3*>(a)).y;
                     (*reinterpret_cast<NiPoint3*>(a)).y = (*reinterpret_cast<NiPoint3*>(p)).y;
                     (*reinterpret_cast<NiPoint3*>(p)).y = (*reinterpret_cast<NiPoint3*>(oldPosition)).y;
@@ -34429,20 +34470,20 @@ void RefObj::TESObjectREFR_AttachSound(bool abAttach)
                 h = _FNV_GetObjectReference()->DialoguePackage_GetCurrentDialogItem();
                 break;
             case 27:
-                h = _FNV_GetObjectReference()->FUN_009185e0();
+                h = _FNV_GetObjectReference()->GetActorStateFlags_009185e0();
                 break;
             case 43:
                 if (IsActor() && HasCreatureLoop())
                     h = _FNV_GetObjectReference()->PickCreatureSound(21);
                 break;
             }
-            GlobalObject_0041a250 i;
+            BSSoundHandle_GlobalObject i;
             BSFile_GetDevice()->ExtraDataList_GetSound(&i);
-            if (i.FUN_00ad8ce0())
+            if (i.IsValid())
             {
-                i.FUN_00ad88f0();
-                i.FUN_00ad8d10();
-                BSFile_GetDevice()->BaseExtraList_RemoveExtra_00410140(79);
+                i.Stop();
+                i.Release();
+                BSFile_GetDevice()->BaseExtraList_RemoveExtra(79);
             }
             if (h)
             {
@@ -34450,12 +34491,12 @@ void RefObj::TESObjectREFR_AttachSound(bool abAttach)
                 unsigned int e = (h->CopyBig().flags & 16) ? 16 : 0;
                 if (s)
                 {
-                    i.FUN_00418900(&BSAudio_QInstance()->BSAudio_SpawnSoundReference(h->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), j | 0x2012, *reinterpret_cast<const NiPoint3*>(a), 0));
-                    i.FUN_00ad8ba0((*reinterpret_cast<NiPoint3*>(p)).x, (*reinterpret_cast<NiPoint3*>(p)).y, (*reinterpret_cast<NiPoint3*>(p)).z);
+                    i.FUN_copy(&BSAudio_QInstance()->BSAudio_SpawnSoundReference(h->GetFormID_0084e3a0_2(), j | 0x2012, *reinterpret_cast<const NiPoint3*>(a), 0));
+                    i.SetBeamEnd((*reinterpret_cast<NiPoint3*>(p)).x, (*reinterpret_cast<NiPoint3*>(p)).y, (*reinterpret_cast<NiPoint3*>(p)).z);
                 }
                 else if (e)
                 {
-                    i.FUN_00418900(&BSAudio_QInstance()->BSAudio_SpawnSoundReference(h->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), e | 0x2002, reinterpret_cast<const NiPoint3&>(*GetPosition()), 0));
+                    i.FUN_copy(&BSAudio_QInstance()->BSAudio_SpawnSoundReference(h->GetFormID_0084e3a0_2(), e | 0x2002, reinterpret_cast<const NiPoint3&>(*GetPosition()), 0));
                 }
                 else
                 {
@@ -34467,7 +34508,7 @@ void RefObj::TESObjectREFR_AttachSound(bool abAttach)
     }
     else
     {
-        switch (_FNV_GetObjectReference()->FUN_00401170())
+        switch (_FNV_GetObjectReference()->GetFormType_00401170())
         {
         case 13:
         case 21:
@@ -34480,17 +34521,17 @@ void RefObj::TESObjectREFR_AttachSound(bool abAttach)
         case 34:
         case 35:
         case 43: {
-            GlobalObject_0041a250 i;
+            BSSoundHandle_GlobalObject i;
             BSFile_GetDevice()->ExtraDataList_GetSound(&i);
-            if (i.FUN_00ad8ce0())
+            if (i.IsValid())
             {
-                i.FUN_00ad8da0(1000);
-                BSFile_GetDevice()->BaseExtraList_RemoveExtra_00410140(79);
+                i.FadeOutAndRelease(1000);
+                BSFile_GetDevice()->BaseExtraList_RemoveExtra(79);
             }
             break;
         }
         }
-        if (_FNV_GetObjectReference() && _FNV_GetObjectReference()->FUN_00401170() == 21 &&
+        if (_FNV_GetObjectReference() && _FNV_GetObjectReference()->GetFormType_00401170() == 21 &&
             _FNV_GetObjectReference()->BGSProjectile_GetExplosion() &&
             !reinterpret_cast<LoopSaveState*>(g_BGSSaveLoadGame)->IsLoading() &&
             !reinterpret_cast<LoopDataState*>(g_dataHandler)->TESDataHandler_GetClearingData())
@@ -34546,7 +34587,7 @@ class Package57A
 
 // If the source handle resolves to an active process and the actor can act, evaluates source against target and stores the result in m_cResult.
 // @fnv 0x0057a9f0
-// src: XBOX_PDB 0x0057a9f0
+// src: XBOX_RETAIL_PDB 0x0057a9f0
 // pdb: CheckWithinMultiBoundTask::Run | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pfade, bignore
 void Package57A::CheckWithinMultiBoundTask_Run()
@@ -34641,7 +34682,7 @@ struct Obj57x
     float scale();
     Multi57* multi();
 };
-extern int g_01202e74;
+extern int BSMultiBoundNode_ms_RTTI;
 extern Vec57 NiPoint3_ZERO;
 bool test57(const void*, Obj57x*);
 namespace std {
@@ -34662,7 +34703,7 @@ struct Worker57
     bool TESObjectREFR_UpdateMultiboundShapeTransformsRecursive(Obj57x*);
 };
 // @fnv 0x0057bd80
-// src: COMMUNITY 0x0057bd80
+// src: XBOX_RETAIL_PDB 0x0057bd80
 // pdb: TESObjectREFR::UpdateMultiboundShapeTransformsRecursive | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: pnode, bfoundmbnode, pbound, extents, z, pmbnode, brotated, pchild, pshape, pobb, x, y, paabb, ang, center, f, i, bret
@@ -34671,7 +34712,7 @@ bool Worker57::TESObjectREFR_UpdateMultiboundShapeTransformsRecursive(Obj57x* ap
     bool result = false;
     if (!apObject)
         return result;
-    if (test57(&g_01202e74, apObject))
+    if (test57(&BSMultiBoundNode_ms_RTTI, apObject))
     {
         Obj57x* l = apObject;
         float s, cf, eb, c;
@@ -34732,7 +34773,7 @@ bool Worker57::TESObjectREFR_UpdateMultiboundShapeTransformsRecursive(Obj57x* ap
     return result;
 }
 
-namespace fnv_00571760 {
+namespace fnv_AttachWeapon {
 
 struct BipedAnim;
 struct Obj14;
@@ -35035,7 +35076,7 @@ struct BipedAnim
 struct Obj14
 {
     bool ItemChange_GetModSlots();
-    bool FUN_004bd8d0(int a, float* f);
+    bool HasModEffectActive(int a, float* f);
 };
 
 
@@ -35051,47 +35092,47 @@ struct LoaderShell
 
 struct AnimObj
 {
-    void* GetControllerManager_00496940();
+    void* GetControllerManager();
     bool Animation_GroupLoaded(unsigned short asTestGroup);
     void Animation_AddAnimationsFromList(int a);
 };
 
 struct QObj
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
 };
 
 using ::TESAnimGroup;
 
-extern SaveShell* DAT_011ddf38;
-extern Actor* DAT_011dea3c;
-extern LoaderShell* DAT_011c3b3c;
-extern int DAT_0118a838[];
+extern SaveShell* g_BGSSaveLoadGame_011ddf38;
+extern Actor* g_thePlayer_011dea3c_2;
+extern LoaderShell* g_modelLoader_011c3b3c;
+extern int weaponAnimTypes[];
 
-int __cdecl FUN_00ec7750(const char* a, const char* b);
+int __cdecl strstr_00ec7750(const char* a, const char* b);
 void __cdecl Warning_005b5e40(const char* s);
 void __cdecl Interface_InitGunScope(int apModelFilename);
 int __cdecl BipedAnim_LoadAndAttachAddOn(void* apObject, float* ps, int aeAttachmentType, void* apRequester, int apObj3D);
 void* __cdecl GetFormAsBipedModelList(void* apForm);
 
-}  // namespace fnv_00571760
+}  // namespace fnv_AttachWeapon
 
 // @fnv 0x00571760
-// src: XBOX_PDB 0x00571760
+// src: XBOX_RETAIL_PDB 0x00571760
 // pdb: TESObjectREFR::AttachWeapon | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apWeapon
 // pdb locals: fScopeMod, bModScopeOn, iModSlot, pbiped, pactor, ichange, pfileList, pmodel, pweapon, ebipedObject, bdrawn, plist
 void Actor::TESObjectREFR_AttachWeapon(TESObjectWEAP* apWeapon)
 {
-    using namespace fnv_00571760;
-    using fnv_00571760::Warning_005b5e40;
-    using fnv_00571760::DAT_011ddf38;
-    using fnv_00571760::DAT_011dea3c;
-    using fnv_00571760::DAT_011c3b3c;
-    using fnv_00571760::BipedAnim;
+    using namespace fnv_AttachWeapon;
+    using fnv_AttachWeapon::Warning_005b5e40;
+    using fnv_AttachWeapon::g_BGSSaveLoadGame_011ddf38;
+    using fnv_AttachWeapon::g_thePlayer_011dea3c_2;
+    using fnv_AttachWeapon::g_modelLoader_011c3b3c;
+    using fnv_AttachWeapon::BipedAnim;
     if (!Get3DSimple())
         return;
-    if (FUN_00ec7750(GetFullName(), "Lily"))
+    if (strstr_00ec7750(GetFullName(), "Lily"))
         Warning_005b5e40("HEYAOOO\n");
     bool flagA9 = false;
     bool flagB7 = false;
@@ -35099,46 +35140,46 @@ void Actor::TESObjectREFR_AttachWeapon(TESObjectWEAP* apWeapon)
     Actor* pRefG = 0;
     if (IsActor())
         pRefG = this;
-    if (!DAT_011ddf38->IsLoading())
+    if (!g_BGSSaveLoadGame_011ddf38->IsLoading())
     {
         if (reinterpret_cast<Proc*>(pRefG->GetProcess())->V277())
             reinterpret_cast<Proc*>(pRefG->GetProcess())->V278(pRefG, 0);
     }
     BipedAnim* biped2;
-    if (this == DAT_011dea3c)
-        biped2 = reinterpret_cast<BipedAnim*>(DAT_011dea3c->GetBipedAnim(true));
+    if (this == g_thePlayer_011dea3c_2)
+        biped2 = reinterpret_cast<BipedAnim*>(g_thePlayer_011dea3c_2->GetBipedAnim(true));
     else
         biped2 = (BipedAnim*)GetValidBip01Names();
-    if (this == DAT_011dea3c)
+    if (this == g_thePlayer_011dea3c_2)
     {
-        Obj14* obj5 = (Obj14*)reinterpret_cast<Proc*>(DAT_011dea3c->GetProcess())->V82();
+        Obj14* obj5 = (Obj14*)reinterpret_cast<Proc*>(g_thePlayer_011dea3c_2->GetProcess())->V82();
         if (obj5)
         {
             flagB7 = obj5->ItemChange_GetModSlots();
-            flagA9 = obj5->FUN_004bd8d0(14, &f);
+            flagA9 = obj5->HasModEffectActive(14, &f);
         }
         if (biped2)
             biped2->BipedAnim_AttachBipedWeapon(apWeapon, flagB7);
-        biped2 = reinterpret_cast<BipedAnim*>(DAT_011dea3c->GetBipedAnim(false));
+        biped2 = reinterpret_cast<BipedAnim*>(g_thePlayer_011dea3c_2->GetBipedAnim(false));
         if (apWeapon->GetHasScope())
         {
-            if (this == DAT_011dea3c)
+            if (this == g_thePlayer_011dea3c_2)
             {
-                if (!apWeapon->FUN_004ad030() || flagA9)
+                if (!apWeapon->GetFlag_004ad030() || flagA9)
                     Interface_InitGunScope((int)apWeapon->TESCasino_GetData());
             }
         }
     }
     else
     {
-        if (GetAnimData() && ((AnimObj*)GetAnimData())->GetControllerManager_00496940())
+        if (GetAnimData() && ((AnimObj*)GetAnimData())->GetControllerManager())
         {
             if (!((AnimObj*)GetAnimData())
-                     ->Animation_GroupLoaded(TESAnimGroup::AnimGroup(0, DAT_0118a838[apWeapon->GetWeaponType()], 24, 0)))
+                     ->Animation_GroupLoaded(TESAnimGroup::AnimGroup(0, weaponAnimTypes[apWeapon->GetWeaponType()], 24, 0)))
             {
                 if (!HasHealth(true))
                 {
-                    int n3 = DAT_011c3b3c->ModelLoader_BuildKFFileList(FUN_005715d0(1, 0, DAT_0118a838[apWeapon->GetWeaponType()]));
+                    int n3 = g_modelLoader_011c3b3c->ModelLoader_BuildKFFileList(TESObjectREFR_GetModel(1, 0, weaponAnimTypes[apWeapon->GetWeaponType()]));
                     ((AnimObj*)GetAnimData())->Animation_AddAnimationsFromList(n3);
                 }
             }
@@ -35155,7 +35196,7 @@ void Actor::TESObjectREFR_AttachWeapon(TESObjectWEAP* apWeapon)
         {
             int fiveVal = 5;
             int rAeed3 = BipedAnim_LoadAndAttachAddOn(apWeapon, pScale, fiveVal, this, 0);
-            if (!DAT_011ddf38->IsLoading())
+            if (!g_BGSSaveLoadGame_011ddf38->IsLoading())
             {
                 bool flagC3 = pRefG->IsWeaponDrawn();
                 if (!flagC3 && apWeapon->TESObjectWEAP_IsEmbeddedWeapon())
@@ -35169,10 +35210,10 @@ void Actor::TESObjectREFR_AttachWeapon(TESObjectWEAP* apWeapon)
         if (!biped2)
             pRefG->Actor_ReloadTargets(1);
         pRefG->Actor_InitLightingPropertyPtr(Get3DSimple());
-        pRefG->FUN_008c4640();
+        pRefG->UpdateActorPresentation_008c4640();
         pRefG->Actor_UpdateWeaponConditionEffects(1);
         QObj* InvokeFifthVirtualFunction = (QObj*)GetFormAsBipedModelList(apWeapon);
-        if (InvokeFifthVirtualFunction && InvokeFifthVirtualFunction->FUN_00726070())
+        if (InvokeFifthVirtualFunction && InvokeFifthVirtualFunction->BSstrcat_00726070())
             reinterpret_cast<Proc*>(pRefG->GetProcess())->V282(1);
     }
 }
@@ -35184,7 +35225,7 @@ using ::TESValueForm;
 
 // The shared effect list leaves its cost slot unnamed; call that existing slot with its float-returning signature.
 // @fnv 0x0048e8a0
-// src: XBOX_PDB 0x0048e8a0
+// src: XBOX_RETAIL_PDB 0x0048e8a0
 // pdb: TESValueForm::GetFormValue | TESValueForm.obj | retail, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: pComponent, pmagicItem, palchemyItem
@@ -35220,13 +35261,13 @@ struct RemapPoint
 {
     float x, y, z;
     RemapPoint SubtractIntoVector(const RemapPoint&) const;
-    RemapPoint FUN_00439e90(const RemapPoint&) const;
+    RemapPoint ProjectileLaunched_00439e90(const RemapPoint&) const;
 };
 struct RemapMatrix
 {
     RemapPoint row0, row1, row2;
     RemapMatrix* SubtractIntoVector(RemapMatrix*, RemapMatrix*);
-    RemapMatrix* FUN_00439e90(RemapMatrix*, RemapMatrix*);
+    RemapMatrix* ProjectileLaunched_00439e90(RemapMatrix*, RemapMatrix*);
 };
 struct RemapData
 {
@@ -35242,9 +35283,9 @@ struct RemapTransform
 };
 struct RemapList
 {
-    bool FUN_008256d0();
-    void** FUN_006815c0();
-    RemapList* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    void** GetItem_Class_006815c0();
+    RemapList* BSstrcat_00726070();
 };
 struct RemapExtra
 {
@@ -35264,16 +35305,16 @@ struct RemapExtra
 };
 struct RemapNode
 {
-    void FUN_00537e90(RemapRef*);
-    void FUN_006f4ed0(RemapPoint*);
+    void SetQuantity_Class(RemapRef*);
+    void SetLocation(RemapPoint*);
     void SetVec(RemapPoint*);
     RemapPoint* TESDataHandler_GetWorldSpaceList();
     RemapRef* Modelloader_GetReferencedThis();
-    RemapPoint* FUN_00717e50();
+    RemapPoint* GetPosition_00717e50();
 };
 struct RemapMap
 {
-    bool FUN_00853130(void*, TESForm**);
+    bool GetAt_00853130(void*, TESForm**);
 };
 struct RemapRef
 {
@@ -35406,8 +35447,8 @@ struct RemapRef
     RemapExtra* BSFile_GetDevice();
     RemapRef* TESObjectREFR_GetEnableStateParent();
     void TESObjectREFR_SetEnableStateParent(RemapRef*);
-    bool FUN_0056aa70();
-    void FUN_0056aa90(bool);
+    bool GetEnableStateInverse();
+    void SetEnableStateInverse(bool);
     RemapRef* TESObjectREFR_GetRandomTeleportMarker();
     void TESObjectREFR_SetRandomTeleportMarker(RemapRef*);
     RemapRef* TESObjectREFR_GetLinkedRef();
@@ -35415,13 +35456,13 @@ struct RemapRef
     void TESObjectREFR_AddDecalRefs(RemapRef*, RemapPoint*, RemapPoint*);
     RemapRef* TESObjectREFR_GetMerchantContainer();
     void TESObjectREFR_SetMerchantContainer(RemapRef*);
-    RemapNode* FUN_00568e50();
+    RemapNode* TESObjectREFR_GetTeleport();
     RemapNode* TESObjectREFR_AddTeleport();
     void TESObjectREFR_PostDuplicateProcess(RemapMap* apCopyMap);
 };
 // Maps this reference and its related refs, lists, and node data through the given remap map, updating the mapped copy's links and transforms.
 // @fnv 0x0055b9c0
-// src: XBOX_PDB 0x0055b9c0
+// src: XBOX_RETAIL_PDB 0x0055b9c0
 // pdb: TESObjectREFR::PostDuplicateProcess | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apCopyMap
 // pdb locals: pcopy, pcopyref, pmerchcont, pactlist, ptel, pdecallist, ptelmark, i, ptemp, pesparent, plinkedref, baddedact, pcopyesparent, pcopytelmark, pcopylinkedref, proomref, pcopyroomref, pplaneref, pcopyPlaneref, pdata, pcopyactivateref, pcopydecal, pcopymerchcont, pcopylinkeddoor ...
@@ -35430,7 +35471,7 @@ void RemapRef::TESObjectREFR_PostDuplicateProcess(RemapMap* apCopyMap)
     if (apCopyMap)
     {
         TESForm* mapped = 0;
-        if (apCopyMap->FUN_00853130(this, &mapped) && mapped)
+        if (apCopyMap->GetAt_00853130(this, &mapped) && mapped)
         {
             RemapRef* copy = reinterpret_cast<RemapRef*>(dynamic_cast<TESObjectREFR*>(mapped));
             if (copy)
@@ -35440,13 +35481,13 @@ void RemapRef::TESObjectREFR_PostDuplicateProcess(RemapMap* apCopyMap)
                 if (parentNum)
                 {
                     mappedOtherNew = 0;
-                    if (apCopyMap->FUN_00853130(parentNum, &mappedOtherNew) && mappedOtherNew)
+                    if (apCopyMap->GetAt_00853130(parentNum, &mappedOtherNew) && mappedOtherNew)
                     {
                         RemapRef* other = reinterpret_cast<RemapRef*>(dynamic_cast<TESObjectREFR*>(mappedOtherNew));
                         if (other)
                         {
                             copy->TESObjectREFR_SetEnableStateParent(other);
-                            copy->FUN_0056aa90(FUN_0056aa70());
+                            copy->SetEnableStateInverse(GetEnableStateInverse());
                             other->BSFile_GetDevice()->ExtraDataList_AddEnableStateChild(copy);
                         }
                     }
@@ -35455,7 +35496,7 @@ void RemapRef::TESObjectREFR_PostDuplicateProcess(RemapMap* apCopyMap)
                 if (ownerPos)
                 {
                     mappedOtherNew = 0;
-                    if (apCopyMap->FUN_00853130(ownerPos, &mappedOtherNew) && mappedOtherNew)
+                    if (apCopyMap->GetAt_00853130(ownerPos, &mappedOtherNew) && mappedOtherNew)
                     {
                         RemapRef* other = reinterpret_cast<RemapRef*>(dynamic_cast<TESObjectREFR*>(mappedOtherNew));
                         if (other)
@@ -35466,7 +35507,7 @@ void RemapRef::TESObjectREFR_PostDuplicateProcess(RemapMap* apCopyMap)
                 if (linked)
                 {
                     mappedOtherNew = 0;
-                    if (apCopyMap->FUN_00853130(linked, &mappedOtherNew) && mappedOtherNew)
+                    if (apCopyMap->GetAt_00853130(linked, &mappedOtherNew) && mappedOtherNew)
                     {
                         RemapRef* other = reinterpret_cast<RemapRef*>(dynamic_cast<TESObjectREFR*>(mappedOtherNew));
                         if (other)
@@ -35483,7 +35524,7 @@ void RemapRef::TESObjectREFR_PostDuplicateProcess(RemapMap* apCopyMap)
                     if (reference)
                     {
                         mappedOtherNew = 0;
-                        if (apCopyMap->FUN_00853130(reference, &mappedOtherNew) && mappedOtherNew)
+                        if (apCopyMap->GetAt_00853130(reference, &mappedOtherNew) && mappedOtherNew)
                         {
                             RemapRef* other = reinterpret_cast<RemapRef*>(dynamic_cast<TESObjectREFR*>(mappedOtherNew));
                             if (other)
@@ -35499,7 +35540,7 @@ void RemapRef::TESObjectREFR_PostDuplicateProcess(RemapMap* apCopyMap)
                     if (reference)
                     {
                         mappedOtherNew = 0;
-                        if (apCopyMap->FUN_00853130(reference, &mappedOtherNew) && mappedOtherNew)
+                        if (apCopyMap->GetAt_00853130(reference, &mappedOtherNew) && mappedOtherNew)
                         {
                             RemapRef* other = reinterpret_cast<RemapRef*>(dynamic_cast<TESObjectREFR*>(mappedOtherNew));
                             if (other)
@@ -35509,12 +35550,12 @@ void RemapRef::TESObjectREFR_PostDuplicateProcess(RemapMap* apCopyMap)
                 }
                 RemapList* linksOut = BSFile_GetDevice()->ExtraDataList_GetActivateParentList();
                 bool addedBase = false;
-                while (linksOut && !linksOut->FUN_008256d0())
+                while (linksOut && !linksOut->IsEmpty_Class_008256d0())
                 {
-                    RemapData* entry = static_cast<RemapData*>(*linksOut->FUN_006815c0());
-                    linksOut = linksOut->FUN_00726070();
+                    RemapData* entry = static_cast<RemapData*>(*linksOut->GetItem_Class_006815c0());
+                    linksOut = linksOut->BSstrcat_00726070();
                     mappedOtherNew = 0;
-                    if (apCopyMap->FUN_00853130(entry->reference, &mappedOtherNew) && mappedOtherNew)
+                    if (apCopyMap->GetAt_00853130(entry->reference, &mappedOtherNew) && mappedOtherNew)
                     {
                         RemapRef* other = reinterpret_cast<RemapRef*>(dynamic_cast<TESObjectREFR*>(mappedOtherNew));
                         if (other)
@@ -35529,45 +35570,45 @@ void RemapRef::TESObjectREFR_PostDuplicateProcess(RemapMap* apCopyMap)
                 if (addedBase)
                     copy->BSFile_GetDevice()->ExtraDataList_SetActivateParentOnly(BSFile_GetDevice()->ExtraDataList_IsActivateParentOnly());
                 RemapList* transformsOld = BSFile_GetDevice()->ExtraDataList_GetDecalRefs();
-                while (transformsOld && !transformsOld->FUN_008256d0())
+                while (transformsOld && !transformsOld->IsEmpty_Class_008256d0())
                 {
-                    RemapTransform* entry = static_cast<RemapTransform*>(*transformsOld->FUN_006815c0());
+                    RemapTransform* entry = static_cast<RemapTransform*>(*transformsOld->GetItem_Class_006815c0());
                     mappedOtherNew = 0;
-                    if (apCopyMap->FUN_00853130(entry->reference, &mappedOtherNew) && mappedOtherNew)
+                    if (apCopyMap->GetAt_00853130(entry->reference, &mappedOtherNew) && mappedOtherNew)
                     {
                         RemapRef* other = reinterpret_cast<RemapRef*>(dynamic_cast<TESObjectREFR*>(mappedOtherNew));
                         if (other)
                             copy->TESObjectREFR_AddDecalRefs(other, &entry->position, &entry->rotation);
                     }
-                    transformsOld = transformsOld->FUN_00726070();
+                    transformsOld = transformsOld->BSstrcat_00726070();
                 }
                 RemapRef* target = TESObjectREFR_GetMerchantContainer();
                 if (target)
                 {
                     mappedOtherNew = 0;
-                    if (apCopyMap->FUN_00853130(target, &mappedOtherNew) && mappedOtherNew)
+                    if (apCopyMap->GetAt_00853130(target, &mappedOtherNew) && mappedOtherNew)
                     {
                         RemapRef* other = reinterpret_cast<RemapRef*>(dynamic_cast<TESObjectREFR*>(mappedOtherNew));
                         if (other)
                             copy->TESObjectREFR_SetMerchantContainer(other);
                     }
                 }
-                RemapNode* nodeVal = FUN_00568e50();
+                RemapNode* nodeVal = TESObjectREFR_GetTeleport();
                 if (nodeVal && nodeVal->Modelloader_GetReferencedThis())
                 {
                     mappedOtherNew = 0;
-                    if (apCopyMap->FUN_00853130(nodeVal->Modelloader_GetReferencedThis(), &mappedOtherNew) && mappedOtherNew)
+                    if (apCopyMap->GetAt_00853130(nodeVal->Modelloader_GetReferencedThis(), &mappedOtherNew) && mappedOtherNew)
                     {
                         RemapRef* other = reinterpret_cast<RemapRef*>(dynamic_cast<TESObjectREFR*>(mappedOtherNew));
                         if (other)
                         {
                             RemapNode* newNodeRes = copy->TESObjectREFR_AddTeleport();
-                            newNodeRes->FUN_00537e90(other);
+                            newNodeRes->SetQuantity_Class(other);
                             RemapPoint position = *nodeVal->TESDataHandler_GetWorldSpaceList();
                             RemapPoint deltaItem =
-                                nodeVal->FUN_00717e50()->SubtractIntoVector(*nodeVal->Modelloader_GetReferencedThis()->GetPos());
-                            RemapPoint world = other->GetPos()->FUN_00439e90(deltaItem);
-                            newNodeRes->FUN_006f4ed0(&world);
+                                nodeVal->GetPosition_00717e50()->SubtractIntoVector(*nodeVal->Modelloader_GetReferencedThis()->GetPos());
+                            RemapPoint world = other->GetPos()->ProjectileLaunched_00439e90(deltaItem);
+                            newNodeRes->SetLocation(&world);
                             newNodeRes->SetVec(&position);
                         }
                     }
@@ -35858,12 +35899,12 @@ class OwnQ
     virtual void o137();
     virtual void Lock(int a);
     ListQ* BSFile_GetDevice(int type);
-    int FUN_008d6f30();
+    int GetParentCell_008d6f30_2();
     TESForm* TESForm_CreateDuplicateForm(int abCreateEditorID, int apCopyMap);
     ResQ* TESObjectREFR_CreateDuplicateForm(int abCreateEditorID, int apCopyMap);
 };
 // @fnv 0x0055c050
-// src: XBOX_PDB 0x0055c050
+// src: XBOX_RETAIL_PDB 0x0055c050
 // pdb: TESObjectREFR::CreateDuplicateForm | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abCreateEditorID, apCopyMap
 // pdb locals: pparentcell, ptelextra, ptelmarkerextra, pmerchextra, pactivaterefextra, pmultiboundrefrextra, plinkedrefextra, penableextra, pdecalrefextra, pdupref
@@ -35893,7 +35934,7 @@ ResQ* OwnQ::TESObjectREFR_CreateDuplicateForm(int abCreateEditorID, int apCopyMa
     ExtraMultiBoundRef* pLeveled_xczy = dynamic_cast<ExtraMultiBoundRef*>(BSFile_GetDevice(0x63)->BaseExtraList_GetExtraData());
     if (pLeveled_xczy)
         BSFile_GetDevice((int)pLeveled_xczy)->BaseExtraList_RemoveExtra(0);
-    int iSaved_yywkx = FUN_008d6f30();
+    int iSaved_yywkx = GetParentCell_008d6f30_2();
     Lock(0);
     ResQ* pResult_f = (ResQ*)dynamic_cast<TESObjectREFR*>(TESForm_CreateDuplicateForm(0, apCopyMap));
     if (pTeleport_mcxj)
@@ -35937,14 +35978,14 @@ struct AttachedSceneProvider
 };
 struct Link
 {
-    AttachedSceneProvider** FUN_006815c0();
-    Link* FUN_00726070();
-    bool FUN_008256d0();
+    AttachedSceneProvider** GetItem_Class_006815c0();
+    Link* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 struct CopyHolder
 {
     Ref* Modelloader_GetReferencedThis();
-    void FUN_00537e90(Ref*);
+    void SetQuantity_Class(Ref*);
 };
 struct Extra
 {
@@ -35967,8 +36008,8 @@ struct Extra
 };
 struct PropertyList
 {
-    void FUN_0057c730(Ref* const&);
-    void* FUN_0049c680(Ref* const&, void*);
+    void Remove(Ref* const&);
+    void* FindPos(Ref* const&, void*);
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(Ref* const&);
 };
 struct Property
@@ -36055,14 +36096,14 @@ struct Property
 struct CopyNode
 {
     void NiAVObject_SetTranslate(const NiPoint3*);
-    void SetRotate_0043fa80(const Matrix*);
+    void NiPointer_NiGeometryData_Destruct(const Matrix*);
     void NiAVObject_Update(NiUpdateData&);
     void NiAVObject_SetScale(float);
     CopyNode* NiAVObject_GetParent();
     void UpdateProperties();
     CopyNode* CombatController_GetTarget();
-    int FUN_008d8520();
-    Property* FUN_00a59d30(int);
+    int BSShaderNoLightingProperty_GetBaseTexture();
+    Property* NiAVObject_GetProperty(int);
     virtual void v000();
     virtual void v004();
     virtual void v008();
@@ -36260,18 +36301,18 @@ struct Ref
     bool TESForm_GetTemporary();
     Ref* TESObjectREFR_GetEnableStateParent();
     Extra* BSFile_GetDevice();
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool GetRefPersists_005653d0();
     void TESObjectREFR_SetRefPersists(bool);
     void TESForm_CopyAllComponents(TESForm*);
     Ref* BGSSaveFormBuffer_GetForm();
-    void* FUN_00891170();
-    float FUN_00598040();
-    int FUN_00401170();
+    void* GetFilename();
+    float GetScale_00598040();
+    int GetFormType_00401170();
     float TESObjectREFR_GetRadius();
-    int FUN_00569580();
+    int GetEmittanceSource();
     Matrix TESObjectREFR_GetOrientation();
-    struct Cell* FUN_008d6f30();
-    CopyHolder* FUN_00568e50();
+    struct Cell* GetParentCell_008d6f30_2();
+    CopyHolder* TESObjectREFR_GetTeleport();
     void TESObjectREFR_RemoveTeleport();
     Ref* TESObjectREFR_GetLinkedRef();
     void TESObjectREFR_DrawRefLink(Ref*);
@@ -36279,29 +36320,29 @@ struct Ref
     void TESObjectREFR_RedrawRefLinks(bool, int);
     void TESObjectREFR_RedrawActivateRefLinks(bool);
     void TESObjectREFR_SetScale(float);
-    float TESObjectREFR_GetScale_00567400();
-    bool TESObjectREFR_GetAction_00572d30(int);
+    float GetScale_00567400();
+    bool GetAction_00572d30(int);
     void TESObjectREFR_FixAttachedBSObjectSizeAndTransform();
     CopyHolder* TESObjectREFR_AddTeleport();
-    void* FUN_00569140();
+    void* GetMyLock();
     void* TESObjectREFR_GetMyOwner();
     void TESObjectREFR_RemoveOwner();
     void TESObjectREFR_Copy(TESForm*);
 };
 struct Cell
 {
-    void FUN_00548230(Ref*, bool);
+    void TESObjectCELL_AddReference(Ref*, bool);
     void TESObjectCELL_RemoveReference(Ref*);
 };
 struct IO
 {
     void IOManager_LoadAllQueuedPriorities();
 };
-extern IO* DAT_01202d98;
+extern IO* reloadAudio_01202d98;
 struct WorldManager
 {
     struct Scene* DetailedActorPathHandler_GetCurrentNodeIndex();
-    bool FUN_004511e0(Cell*, bool);
+    bool IsCellLoaded(Cell*, bool);
     void TES_AttachModel(Ref*, Cell*, int, int);
 };
 extern WorldManager* g_TES;
@@ -36313,12 +36354,12 @@ struct Shadow
 {
     void ShadowSceneNode_RemoveLight(Ref*);
 };
-Shadow* FUN_00450b80(int);
+Shadow* GetShadowSceneNodeForIndex_00450b80(int);
 void bhkNiCollisionObject_ResetSim(CopyNode*, bool);
 bool FloatEQ(float, float, float);
-extern float DAT_01017d00;
+extern float kFloat_0p001_01017d00;
 void* __cdecl __memcpy(void*, const void*, unsigned);
-void FUN_0047aec0(Ref*, bool, bool);
+void BGSOpenCloseForm_SetOpenState(Ref*, bool, bool);
 void FNV_Warning(const char*);
 struct BaseView
 {
@@ -36326,7 +36367,7 @@ struct BaseView
 };
 // Copies state from a source TESObjectREFR into this Ref, updating its node, cell, and linked references.
 // @fnv 0x0055c3e0
-// src: XBOX_PDB 0x0055c3e0
+// src: XBOX_RETAIL_PDB 0x0055c3e0
 // pdb: TESObjectREFR::Copy | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: apCopy
 // pdb locals: preflist, pTel, pCopy, bnew3D, UpdateData, pCopyTel, pactlist, pdata, plist, prefrlight, pnode, pobj, pshader, pgeom, pprop, pkWaterProp, p3D, pLinkedDoor, bRemoved, pLinkedTel
@@ -36338,44 +36379,44 @@ void Ref::TESObjectREFR_Copy(TESForm* apCopy)
     bool changed = false;
     if (!TESForm_GetTemporary() && TESObjectREFR_GetEnableStateParent())
         TESObjectREFR_GetEnableStateParent()->BSFile_GetDevice()->ExtraDataList_RemoveEnableStateChild(this);
-    TESObjectREFR_SetRefPersists(pSource->TESObjectREFR_GetRefPersists_005653d0());
+    TESObjectREFR_SetRefPersists(pSource->GetRefPersists_005653d0());
     TESForm_CopyAllComponents(apCopy);
     if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm() != pSource->BGSSaveFormBuffer_GetForm())
         changed = true;
-    __memcpy(&base, pSource->FUN_00891170(), 0x1c);
-    if (FUN_00598040() != pSource->FUN_00598040() && !special())
+    __memcpy(&base, pSource->GetFilename(), 0x1c);
+    if (GetScale_00598040() != pSource->GetScale_00598040() && !special())
         changed = true;
-    else if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x29 &&
+    else if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x29 &&
              BSFile_GetDevice()->ExtraDataList_GetCount() != pSource->BSFile_GetDevice()->ExtraDataList_GetCount())
         changed = true;
-    else if (!FloatEQ(TESObjectREFR_GetRadius(), pSource->TESObjectREFR_GetRadius(), DAT_01017d00))
+    else if (!FloatEQ(TESObjectREFR_GetRadius(), pSource->TESObjectREFR_GetRadius(), kFloat_0p001_01017d00))
         changed = true;
-    else if (FUN_00569580() != pSource->FUN_00569580())
+    else if (GetEmittanceSource() != pSource->GetEmittanceSource())
         changed = true;
     if (node())
     {
         node()->NiAVObject_SetTranslate(position());
-        node()->SetRotate_0043fa80(&TESObjectREFR_GetOrientation());
+        node()->NiPointer_NiGeometryData_Destruct(&TESObjectREFR_GetOrientation());
         bhkNiCollisionObject_ResetSim(node(), true);
         NiUpdateData update(0.0f, false, false);
         node()->NiAVObject_Update(update);
     }
-    if (pSource->FUN_008d6f30())
+    if (pSource->GetParentCell_008d6f30_2())
     {
-        pSource->FUN_008d6f30()->FUN_00548230(this, false);
+        pSource->GetParentCell_008d6f30_2()->TESObjectCELL_AddReference(this, false);
         if (!node())
-            DAT_01202d98->IOManager_LoadAllQueuedPriorities();
+            reloadAudio_01202d98->IOManager_LoadAllQueuedPriorities();
     }
-    else if (FUN_008d6f30())
-        FUN_008d6f30()->TESObjectCELL_RemoveReference(this);
-    CopyHolder* pPartner = FUN_00568e50();
+    else if (GetParentCell_008d6f30_2())
+        GetParentCell_008d6f30_2()->TESObjectCELL_RemoveReference(this);
+    CopyHolder* pPartner = TESObjectREFR_GetTeleport();
     if (pPartner)
     {
-        CopyHolder* other = pSource->FUN_00568e50();
+        CopyHolder* other = pSource->TESObjectREFR_GetTeleport();
         if (!other || other->Modelloader_GetReferencedThis() != pPartner->Modelloader_GetReferencedThis())
         {
             pPartner->Modelloader_GetReferencedThis()->TESObjectREFR_RemoveTeleport();
-            pPartner->FUN_00537e90(0);
+            pPartner->SetQuantity_Class(0);
         }
     }
     if (TESObjectREFR_GetLinkedRef())
@@ -36386,10 +36427,10 @@ void Ref::TESObjectREFR_Copy(TESForm* apCopy)
     if (BSFile_GetDevice()->ExtraDataList_GetActivateParentList())
     {
         Link* links3 = BSFile_GetDevice()->ExtraDataList_GetActivateParentList();
-        while (links3 && !links3->FUN_008256d0())
+        while (links3 && !links3->IsEmpty_Class_008256d0())
         {
-            AttachedSceneProvider* data = *links3->FUN_006815c0();
-            links3 = links3->FUN_00726070();
+            AttachedSceneProvider* data = *links3->GetItem_Class_006815c0();
+            links3 = links3->BSstrcat_00726070();
             data->ref->BSFile_GetDevice()->ExtraDataList_RemoveActivateRefChild(this);
         }
         TESObjectREFR_DrawActivateRefLink(0);
@@ -36398,75 +36439,75 @@ void Ref::TESObjectREFR_Copy(TESForm* apCopy)
     if (pSource->TESForm_GetTemporary())
     {
         links3 = BSFile_GetDevice()->ExtraDataList_GetReflectorRefs();
-        while (links3 && *links3->FUN_006815c0())
+        while (links3 && *links3->GetItem_Class_006815c0())
         {
-            (*links3->FUN_006815c0())->ref->BSFile_GetDevice()->ExtraDataList_SetReflectsRef(this, false);
-            (*links3->FUN_006815c0())->ref->BSFile_GetDevice()->ExtraDataList_SetRefractsRef(this, false);
-            links3 = links3->FUN_00726070();
+            (*links3->GetItem_Class_006815c0())->ref->BSFile_GetDevice()->ExtraDataList_SetReflectsRef(this, false);
+            (*links3->GetItem_Class_006815c0())->ref->BSFile_GetDevice()->ExtraDataList_SetRefractsRef(this, false);
+            links3 = links3->BSstrcat_00726070();
         }
         Link* lights = BSFile_GetDevice()->ExtraDataList_GetLitWaterRefs();
-        while (lights && *lights->FUN_006815c0())
+        while (lights && *lights->GetItem_Class_006815c0())
         {
             CopyHolder* light = BSFile_GetDevice()->ExtraDataList_GetLight();
             if (light && light->Modelloader_GetReferencedThis())
             {
-                CopyNode* object = ((Ref*)*lights->FUN_006815c0())->node();
+                CopyNode* object = ((Ref*)*lights->GetItem_Class_006815c0())->node();
                 if (object && g_TES->DetailedActorPathHandler_GetCurrentNodeIndex())
                 {
-                    CopyNode* geom = g_TES->DetailedActorPathHandler_GetCurrentNodeIndex()->TESWaterSystem_GetWaterGeometry(*lights->FUN_006815c0());
+                    CopyNode* geom = g_TES->DetailedActorPathHandler_GetCurrentNodeIndex()->TESWaterSystem_GetWaterGeometry(*lights->GetItem_Class_006815c0());
                     CopyNode* geomAlias = geom;
                     CopyNode* kind3 = geomAlias->CombatController_GetTarget();
-                    if (kind3 && kind3->FUN_008d8520() == 0xd)
+                    if (kind3 && kind3->BSShaderNoLightingProperty_GetBaseTexture() == 0xd)
                     {
-                        Property* prop = geom->FUN_00a59d30(3);
+                        Property* prop = geom->NiAVObject_GetProperty(3);
                         Property* propAlias = prop;
-                        propAlias->refs.FUN_0057c730(light->Modelloader_GetReferencedThis());
+                        propAlias->refs.Remove(light->Modelloader_GetReferencedThis());
                     }
                 }
             }
-            ((Ref*)*lights->FUN_006815c0())->BSFile_GetDevice()->ExtraDataList_SetWaterLightRef(this, false);
-            lights = lights->FUN_00726070();
+            ((Ref*)*lights->GetItem_Class_006815c0())->BSFile_GetDevice()->ExtraDataList_SetWaterLightRef(this, false);
+            lights = lights->BSstrcat_00726070();
         }
     }
     BSFile_GetDevice()->ExtraDataList_CopyList(pSource->BSFile_GetDevice());
     if (pSource->TESForm_GetTemporary())
     {
         links3 = pSource->BSFile_GetDevice()->ExtraDataList_GetReflectorRefs();
-        while (links3 && *links3->FUN_006815c0())
+        while (links3 && *links3->GetItem_Class_006815c0())
         {
-            if ((*links3->FUN_006815c0())->flags & 1)
-                (*links3->FUN_006815c0())->ref->BSFile_GetDevice()->ExtraDataList_SetReflectsRef(this, true);
-            if ((*links3->FUN_006815c0())->flags & 2)
-                (*links3->FUN_006815c0())->ref->BSFile_GetDevice()->ExtraDataList_SetRefractsRef(this, true);
-            links3 = links3->FUN_00726070();
+            if ((*links3->GetItem_Class_006815c0())->flags & 1)
+                (*links3->GetItem_Class_006815c0())->ref->BSFile_GetDevice()->ExtraDataList_SetReflectsRef(this, true);
+            if ((*links3->GetItem_Class_006815c0())->flags & 2)
+                (*links3->GetItem_Class_006815c0())->ref->BSFile_GetDevice()->ExtraDataList_SetRefractsRef(this, true);
+            links3 = links3->BSstrcat_00726070();
         }
         Link* lights = pSource->BSFile_GetDevice()->ExtraDataList_GetLitWaterRefs();
-        while (lights && *lights->FUN_006815c0())
+        while (lights && *lights->GetItem_Class_006815c0())
         {
             CopyHolder* light = BSFile_GetDevice()->ExtraDataList_GetLight();
             if (light && light->Modelloader_GetReferencedThis())
             {
-                CopyNode* object = ((Ref*)*lights->FUN_006815c0())->node();
+                CopyNode* object = ((Ref*)*lights->GetItem_Class_006815c0())->node();
                 if (object && g_TES->DetailedActorPathHandler_GetCurrentNodeIndex())
                 {
-                    CopyNode* geom = g_TES->DetailedActorPathHandler_GetCurrentNodeIndex()->TESWaterSystem_GetWaterGeometry(*lights->FUN_006815c0());
+                    CopyNode* geom = g_TES->DetailedActorPathHandler_GetCurrentNodeIndex()->TESWaterSystem_GetWaterGeometry(*lights->GetItem_Class_006815c0());
                     CopyNode* geomAlias = geom;
                     CopyNode* kind3 = geomAlias->CombatController_GetTarget();
-                    if (kind3 && kind3->FUN_008d8520() == 0xd)
+                    if (kind3 && kind3->BSShaderNoLightingProperty_GetBaseTexture() == 0xd)
                     {
-                        Property* prop = geom->FUN_00a59d30(3);
+                        Property* prop = geom->NiAVObject_GetProperty(3);
                         Property* propAlias = prop;
-                        if (!propAlias->refs.FUN_0049c680(light->Modelloader_GetReferencedThis(), 0))
+                        if (!propAlias->refs.FindPos(light->Modelloader_GetReferencedThis(), 0))
                         {
                             propAlias->refs.NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(light->Modelloader_GetReferencedThis());
                             propAlias->dirty = true;
                         }
-                        FUN_00450b80(0)->ShadowSceneNode_RemoveLight(light->Modelloader_GetReferencedThis());
+                        GetShadowSceneNodeForIndex_00450b80(0)->ShadowSceneNode_RemoveLight(light->Modelloader_GetReferencedThis());
                     }
                 }
             }
-            ((Ref*)*lights->FUN_006815c0())->BSFile_GetDevice()->ExtraDataList_SetWaterLightRef(this, true);
-            lights = lights->FUN_00726070();
+            ((Ref*)*lights->GetItem_Class_006815c0())->BSFile_GetDevice()->ExtraDataList_SetWaterLightRef(this, true);
+            lights = lights->BSstrcat_00726070();
         }
     }
     if (TESObjectREFR_GetLinkedRef())
@@ -36477,38 +36518,38 @@ void Ref::TESObjectREFR_Copy(TESForm* apCopy)
     if (!TESForm_GetTemporary() && BSFile_GetDevice()->ExtraDataList_GetActivateParentList())
     {
         Link* links3 = BSFile_GetDevice()->ExtraDataList_GetActivateParentList();
-        while (links3 && !links3->FUN_008256d0())
+        while (links3 && !links3->IsEmpty_Class_008256d0())
         {
-            AttachedSceneProvider* data = *links3->FUN_006815c0();
-            links3 = links3->FUN_00726070();
+            AttachedSceneProvider* data = *links3->GetItem_Class_006815c0();
+            links3 = links3->BSstrcat_00726070();
             data->ref->BSFile_GetDevice()->ExtraDataList_AddActivateRefChild(this);
         }
         TESObjectREFR_RedrawActivateRefLinks(true);
     }
-    TESObjectREFR_SetScale(pSource->FUN_00598040());
+    TESObjectREFR_SetScale(pSource->GetScale_00598040());
     if (changed)
         SetCopyNodeReference(0, true);
     if (pSource->node())
     {
-        if (TESForm_GetTemporary() && base && base->FUN_00401170() == 0x25)
+        if (TESForm_GetTemporary() && base && base->GetFormType_00401170() == 0x25)
             SetCopyNodeReference(base->baseNode(this, 0), true);
-        if (!node() && FUN_008d6f30() && g_TES->FUN_004511e0(FUN_008d6f30(), false))
-            g_TES->TES_AttachModel(this, FUN_008d6f30(), 0, 0);
-        else if (!base || base->FUN_00401170() != 0x25)
+        if (!node() && GetParentCell_008d6f30_2() && g_TES->IsCellLoaded(GetParentCell_008d6f30_2(), false))
+            g_TES->TES_AttachModel(this, GetParentCell_008d6f30_2(), 0, 0);
+        else if (!base || base->GetFormType_00401170() != 0x25)
         {
             CopyNode* object = loadNode(false);
             object->NiAVObject_SetTranslate(position());
-            object->SetRotate_0043fa80(&TESObjectREFR_GetOrientation());
-            object->NiAVObject_SetScale(TESObjectREFR_GetScale_00567400());
+            object->NiPointer_NiGeometryData_Destruct(&TESObjectREFR_GetOrientation());
+            object->NiAVObject_SetScale(GetScale_00567400());
             if (pSource->node()->NiAVObject_GetParent())
                 pSource->node()->NiAVObject_GetParent()->attach(object, true);
         }
-        if (node() && BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x1e)
+        if (node() && BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x1e)
             ((BaseView*)BGSSaveFormBuffer_GetForm())->GenDynamic(this, node(), false);
-        if (TESObjectREFR_GetAction_00572d30(8))
-            FUN_0047aec0(this, true, true);
+        if (GetAction_00572d30(8))
+            BGSOpenCloseForm_SetOpenState(this, true, true);
         else
-            FUN_0047aec0(this, false, true);
+            BGSOpenCloseForm_SetOpenState(this, false, true);
         bhkNiCollisionObject_ResetSim(node(), true);
         NiUpdateData update(0.0f, false, false);
         node()->NiAVObject_Update(update);
@@ -36518,7 +36559,7 @@ void Ref::TESObjectREFR_Copy(TESForm* apCopy)
         SetCopyNodeReference(0, true);
     if (pSource->TESForm_GetTemporary())
         TESObjectREFR_FixAttachedBSObjectSizeAndTransform();
-    pPartner = FUN_00568e50();
+    pPartner = TESObjectREFR_GetTeleport();
     if (pPartner && !TESForm_GetTemporary())
     {
         Ref* other = pPartner->Modelloader_GetReferencedThis();
@@ -36529,14 +36570,14 @@ void Ref::TESObjectREFR_Copy(TESForm* apCopy)
         }
         else
         {
-            if (!other->TESObjectREFR_GetRefPersists_005653d0())
+            if (!other->GetRefPersists_005653d0())
                 other->TESObjectREFR_SetRefPersists(true);
-            CopyHolder* reverse = other->FUN_00568e50();
+            CopyHolder* reverse = other->TESObjectREFR_GetTeleport();
             if (!reverse)
                 reverse = other->TESObjectREFR_AddTeleport();
-            reverse->FUN_00537e90(this);
+            reverse->SetQuantity_Class(this);
             bool warning = false;
-            if (FUN_00569140() && other->FUN_00569140())
+            if (GetMyLock() && other->GetMyLock())
             {
                 other->BSFile_GetDevice()->ExtraDataList_RemoveLockPtr();
                 warning = true;
@@ -36554,7 +36595,7 @@ void Ref::TESObjectREFR_Copy(TESForm* apCopy)
         TESObjectREFR_GetEnableStateParent()->BSFile_GetDevice()->ExtraDataList_AddEnableStateChild(this);
 }
 
-namespace s55d310 {
+namespace HasContainer_Class {
 
 struct Component
 {
@@ -36616,7 +36657,7 @@ struct Ammo : AmmoBase, Component
 
 struct Form
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 
 struct Owner
@@ -36627,7 +36668,7 @@ struct Owner
 
 // Returns the owner form as a Weapon or Ammo component if its form type is weapon (0x2a/0x2b) or ammo (0x1b), otherwise returns null.
 // @fnv 0x0055d310
-// src: XBOX_PDB 0x0055d310
+// src: XBOX_DEBUG_PDB 0x0055d310
 // pdb: TESObjectREFR::HasContainer | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: pcont, pform
 Component* Owner::TESObjectREFR_HasContainer()
@@ -36635,7 +36676,7 @@ Component* Owner::TESObjectREFR_HasContainer()
     Component* pkResult = 0;
     if (BGSSaveFormBuffer_GetForm())
     {
-        switch (BGSSaveFormBuffer_GetForm()->FUN_00401170())
+        switch (BGSSaveFormBuffer_GetForm()->GetFormType_00401170())
         {
         case 0x2a:
         case 0x2b: {
@@ -36655,9 +36696,9 @@ Component* Owner::TESObjectREFR_HasContainer()
 
 }
 
-extern unsigned int DAT_01187020;
+extern unsigned int kGroupFormType_01187020;
 
-struct S_0055e3f0_ref
+struct TESObjectREFR_ref
 {
     unsigned int vptr;
     unsigned int unk04;
@@ -36665,7 +36706,7 @@ struct S_0055e3f0_ref
     unsigned int m_0C;
 };
 
-class S_0055e3f0_obj
+class SavesBefore_Class_0055e3f0
 {
   public:
     virtual void v00();
@@ -36682,16 +36723,16 @@ class S_0055e3f0_obj
     virtual void v0b();
     virtual void v0c();
     virtual void v0d();
-    virtual bool v0e(S_0055e3f0_ref* a1);
+    virtual bool v0e(TESObjectREFR_ref* a1);
 };
 
-class S_0055e3f0_sub
+class TESObjectREFR_sub
 {
   public:
-    virtual S_0055e3f0_obj* v00();
+    virtual SavesBefore_Class_0055e3f0* v00();
 };
 
-class S_0055e3f0_cls
+class SavesBefore_Class
 {
   public:
     unsigned int unk00;
@@ -36700,21 +36741,21 @@ class S_0055e3f0_cls
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    S_0055e3f0_sub sub;
-    bool TESObjectREFR_GetRefPersists_005653d0();
-    bool TESObjectREFR_SavesBefore_0055e3f0(S_0055e3f0_ref* apGroupFORM);
+    TESObjectREFR_sub sub;
+    bool GetRefPersists_005653d0();
+    bool SavesBefore(TESObjectREFR_ref* apGroupFORM);
 };
 
-// For cases 8 and 9, compares the resolved cell with sub.v00(); case 9 returns true when FUN_005653d0 is true. Other cases delegate to v0e.
+// For cases 8 and 9, compares the resolved cell with sub.v00(); case 9 returns true when GetRefPersists is true. Other cases delegate to v0e.
 // @fnv 0x0055e3f0
-// src: XBOX_PDB 0x0055e3f0
+// src: XBOX_RETAIL_PDB 0x0055e3f0
 // pdb: TESObjectREFR::SavesBefore | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: apForm
 // pdb locals: bretval, pformcell, pcellchild, pref
-bool S_0055e3f0_cls::TESObjectREFR_SavesBefore_0055e3f0(S_0055e3f0_ref* apGroupFORM)
+bool SavesBefore_Class::SavesBefore(TESObjectREFR_ref* apGroupFORM)
 {
     bool result = false;
-    if (apGroupFORM != 0 && apGroupFORM->vptr == DAT_01187020)
+    if (apGroupFORM != 0 && apGroupFORM->vptr == kGroupFormType_01187020)
     {
         switch (apGroupFORM->m_0C)
         {
@@ -36723,7 +36764,7 @@ bool S_0055e3f0_cls::TESObjectREFR_SavesBefore_0055e3f0(S_0055e3f0_ref* apGroupF
             TESObjectCELL* cell = dynamic_cast<TESObjectCELL*>((TESForm*)TESForm_GetFormByNumericID(apGroupFORM->unk08));
             if ((void*)cell != 0 && (void*)sub.v00() == (void*)cell)
             {
-                if (TESObjectREFR_GetRefPersists_005653d0())
+                if (GetRefPersists_005653d0())
                 {
                     switch (apGroupFORM->m_0C)
                     {
@@ -36740,7 +36781,7 @@ bool S_0055e3f0_cls::TESObjectREFR_SavesBefore_0055e3f0(S_0055e3f0_ref* apGroupF
             break;
         }
         default: {
-            S_0055e3f0_obj* obj = sub.v00();
+            SavesBefore_Class_0055e3f0* obj = sub.v00();
             result = obj->v0e(apGroupFORM);
             break;
         }
@@ -36749,7 +36790,7 @@ bool S_0055e3f0_cls::TESObjectREFR_SavesBefore_0055e3f0(S_0055e3f0_ref* apGroupF
     return result;
 }
 
-namespace fnv_0055e5e0 {
+namespace fnv_CreateGroupData {
 extern unsigned int kGroupFormType;
 
 struct ChangeGroupInfo
@@ -36796,6 +36837,7 @@ struct RefStub
 
 // Sets info fields for request cases 1, 3, 5, or 6 when the corresponding cell checks pass.
 // @fnv 0x0055e5e0
+// src: XBOX_RETAIL_PDB 0x0055e5e0
 // pdb: TESObjectREFR::CreateGroupData | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: apOutGroupFORM, apParentGroup
 // pdb locals: pparentcell, bcellchild, iparentID
@@ -36844,9 +36886,9 @@ void RefStub::FillGroupChangeInfo(ChangeGroupInfo* apOutGroupFORM, ChangeRequest
         }
     }
 }
-}  // namespace fnv_0055e5e0
+}  // namespace fnv_CreateGroupData
 
-extern float DAT_01017d00;
+extern float kFloat_0p001_01017d00;
 struct TriggerContext
 {
     int __thiscall hkVector4_equals4(void* result);
@@ -36871,30 +36913,30 @@ struct VirtualDispatcher
     virtual void slot3C();
     virtual void Dispatch(TriggerContext* context);
 };
-struct FUN_005616d0_Owner
+struct hkpRigidBody_Owner
 {
     void* __thiscall hkpRigidBody_getLinearVelocity(float amount);
-    void __thiscall activate_00c9c1d0();
+    void __thiscall Update_00c9c1d0();
     VirtualDispatcher* __thiscall CombatGroup_GetLastSearchAreaUpdateTimer();
     void __thiscall OnTrigger(TriggerContext* context);
 };
-// Checks a trigger condition via context, and if it fails, calls FUN_00c9c1d0 and dispatches the context to the virtual dispatcher.
+// Checks a trigger condition via context, and if it fails, calls Update and dispatches the context to the virtual dispatcher.
 // @fnv 0x005616d0
-void FUN_005616d0_Owner::OnTrigger(TriggerContext* context)
+void hkpRigidBody_Owner::OnTrigger(TriggerContext* context)
 {
-    if (!context->hkVector4_equals4(hkpRigidBody_getLinearVelocity(DAT_01017d00)))
+    if (!context->hkVector4_equals4(hkpRigidBody_getLinearVelocity(kFloat_0p001_01017d00)))
     {
-        activate_00c9c1d0();
+        Update_00c9c1d0();
         CombatGroup_GetLastSearchAreaUpdateTimer()->Dispatch(context);
     }
 }
 
-struct FUN_00561730_Obj
+struct hkVector4_View
 {
     int __thiscall hkVector4_equals4(int value);
 };
 
-struct FUN_009d9f40_Virtual
+struct GetBGSRagdollList_Virtual
 {
     virtual void vf00();
     virtual void vf04();
@@ -36913,35 +36955,35 @@ struct FUN_009d9f40_Virtual
     virtual void vf38();
     virtual void vf3C();
     virtual void vf40();
-    virtual void vf44(FUN_00561730_Obj* value);
+    virtual void vf44(hkVector4_View* value);
 };
 
-struct FUN_00561800_Class
+struct setAngularVelocity_Class
 {
     int __thiscall hkpRigidBody_getAngularVelocity(float value);
-    void __thiscall activate_00c9c1d0();
-    FUN_009d9f40_Virtual* __thiscall CombatGroup_GetLastSearchAreaUpdateTimer();
-    void __thiscall hkpRigidBody_setAngularVelocity(FUN_00561730_Obj* newVel);
+    void __thiscall Update_00c9c1d0();
+    GetBGSRagdollList_Virtual* __thiscall CombatGroup_GetLastSearchAreaUpdateTimer();
+    void __thiscall hkpRigidBody_setAngularVelocity(hkVector4_View* newVel);
 };
 
-extern float DAT_01017d00;
+extern float kFloat_0p001_01017d00;
 
 // @fnv 0x00561800
-// src: XBOX_PDB 0x00561800
+// src: XBOX_RETAIL_PDB 0x00561800
 // pdb: hkpRigidBody::setAngularVelocity | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: newVel
 // pdb locals: assertBuf, ostr
-void __thiscall FUN_00561800_Class::hkpRigidBody_setAngularVelocity(FUN_00561730_Obj* newVel)
+void __thiscall setAngularVelocity_Class::hkpRigidBody_setAngularVelocity(hkVector4_View* newVel)
 {
-    if (newVel->hkVector4_equals4(this->hkpRigidBody_getAngularVelocity(DAT_01017d00)) == 0)
+    if (newVel->hkVector4_equals4(this->hkpRigidBody_getAngularVelocity(kFloat_0p001_01017d00)) == 0)
     {
-        this->activate_00c9c1d0();
-        ((FUN_009d9f40_Virtual*)this->CombatGroup_GetLastSearchAreaUpdateTimer())->vf44(newVel);
+        this->Update_00c9c1d0();
+        ((GetBGSRagdollList_Virtual*)this->CombatGroup_GetLastSearchAreaUpdateTimer())->vf44(newVel);
     }
 }
 
 class NiCollisionObject;
-namespace fnv_00561860 {
+namespace fnv_LoadHavokDataPreVersion81 {
 using ::NiPoint3;
 
 using ::NiUpdateData;
@@ -37137,7 +37179,7 @@ struct RefVt
     int pad[0x2a];
 };
 
-struct Ref00561860 : RefVt
+struct TESObjectREFR_Ref : RefVt
 {
     QHolder* fAC;
     void Read(void*, unsigned int);
@@ -37160,11 +37202,11 @@ void ZMove(NiAVObject*, NiPoint3*, int, float, int);
 
 // Reads flags and a count from the save stream, compares the count with Havok data, and may update the 3D object.
 // @fnv 0x00561860
-// src: COMMUNITY 0x00561860
+// src: XBOX_DEBUG_PDB 0x00561860
 // pdb: TESObjectREFR::LoadHavokDataPreVersion81 | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: aiSaveSize
 // pdb locals: recData, chavokDataFlags, pobj3D, bsaveVelocities, UpdateData, pactor, havokSaveData, ccurrentBoneCount, cboneCount, panim
-void Ref00561860::TESObjectREFR_LoadHavokDataPreVersion81(unsigned short aiSaveSize)
+void TESObjectREFR_Ref::TESObjectREFR_LoadHavokDataPreVersion81(unsigned short aiSaveSize)
 {
     unsigned char flags = 0;
     if (g_save->GetVer() < 0x16)
@@ -37178,7 +37220,7 @@ void Ref00561860::TESObjectREFR_LoadHavokDataPreVersion81(unsigned short aiSaveS
     NiAVObject* kObj = Get3DSimple();
     if (kObj)
     {
-        Ref00561860* p = 0;
+        TESObjectREFR_Ref* p = 0;
         if (v64())
             p = this;
         if (g_save->GetVer() >= 0x2b)
@@ -37243,7 +37285,7 @@ void Ref00561860::TESObjectREFR_LoadHavokDataPreVersion81(unsigned short aiSaveS
         g_save->Init(aiSaveSize);
     }
 }
-}  // namespace fnv_00561860
+}  // namespace fnv_LoadHavokDataPreVersion81
 
 using ::NiPoint3;
 struct Inner
@@ -37253,11 +37295,11 @@ struct Inner
 };
 struct TypeObj
 {
-    int __thiscall FUN_00401170();
-    unsigned char __thiscall FUN_00425fd0();
-    void* __thiscall FUN_0054ddd0();
+    int __thiscall GetFormType_00401170();
+    unsigned char __thiscall GetSeenData();
+    void* __thiscall GetParentWorldSpace_0054ddd0();
 };
-struct S00561df0
+struct GetEditorLocation_Class
 {
     char _pad[0x40];
     void* field_40;
@@ -37267,11 +37309,11 @@ struct S00561df0
 };
 // Returns 0 if the base pointer or output object cannot be resolved; otherwise copies NiPoint3 values from offsets 0x0C and 0x18 and returns 1.
 // @fnv 0x00561df0
-// src: XBOX_PDB 0x00561df0
+// src: XBOX_RETAIL_PDB 0x00561df0
 // pdb: TESObjectREFR::GetEditorLocation | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: arOriginalLocation, arOriginalAngle, arpLocationForm, apLocationForm
 // pdb locals: pstartingPosition, pcell
-unsigned char S00561df0::TESObjectREFR_GetEditorLocation(NiPoint3* arOriginalLocation, NiPoint3* arOriginalAngle, void** arpLocationForm, TypeObj* apLocationForm)
+unsigned char GetEditorLocation_Class::TESObjectREFR_GetEditorLocation(NiPoint3* arOriginalLocation, NiPoint3* arOriginalAngle, void** arpLocationForm, TypeObj* apLocationForm)
 {
     void* pBase = BSFile_GetDevice()->BaseExtraList_GetExtraData(15);
     if (pBase == 0)
@@ -37292,16 +37334,16 @@ unsigned char S00561df0::TESObjectREFR_GetEditorLocation(NiPoint3* arOriginalLoc
             {
                 if (apLocationForm != 0)
                 {
-                    if (apLocationForm->FUN_00401170() == 0x39)
+                    if (apLocationForm->GetFormType_00401170() == 0x39)
                     {
                         TypeObj* pT = apLocationForm;
-                        if (pT->FUN_00425fd0())
+                        if (pT->GetSeenData())
                         {
                             *arpLocationForm = pT;
                         }
                         else
                         {
-                            *arpLocationForm = pT->FUN_0054ddd0();
+                            *arpLocationForm = pT->GetParentWorldSpace_0054ddd0();
                         }
                     }
                     else
@@ -37321,18 +37363,18 @@ unsigned char S00561df0::TESObjectREFR_GetEditorLocation(NiPoint3* arOriginalLoc
     return 1;
 }
 
-namespace fnv_005623d0 {
+namespace fnv_LoadGame_005623d0 {
 struct FlagsX
 {
     unsigned u;
     FlagsX()
     {}
-    bool FUN_004280f0();
+    bool Test_004280f0();
 };
 struct SubX
 {
-    void ExtraDataList_LoadGame_00428150(void* apLoadGameBuffer);
-    void FUN_0041aeb0();
+    void LoadGame(void* apLoadGameBuffer);
+    void RemoveContainerChanges();
     bool ExtraDataList_GetAction(int i);
     void ExtraDataList_ClearAction(int aeType);
     void ExtraDataList_SetAction(int i);
@@ -37340,7 +37382,7 @@ struct SubX
 };
 struct ChangeX
 {
-    FlagsX FUN_00428110(unsigned uiMask);
+    FlagsX GetChangeFlags_00428110(unsigned uiMask);
     void LoadData(void* pData, int iSize);
 };
 struct HandlerX
@@ -37351,7 +37393,7 @@ struct MgrX
 {
     void QueueSubBuffer(int a, ChangeX* p, int b);
 };
-extern MgrX* DAT_011ddf38;
+extern MgrX* g_BGSSaveLoadGame_011ddf38;
 struct NameX
 {
     void* Modelloader_GetReferencedThis();
@@ -37366,7 +37408,7 @@ struct FormX
     bool BGSDestructibleObjectForm_UpdateCurrentDamageStage(void* apRef, int abForceUpdate);
 };
 struct RefX;
-HandlerX* __cdecl FUN_004bf220(RefX* p);
+HandlerX* __cdecl GetInventoryChanges(RefX* p);
 FormX* __cdecl BGSDestructibleObjectForm_GetDestructionForm(void* apForm);
 void __cdecl UpdateLODMultInvisibility(RefX* pObjectREFR, int p3D);
 struct RefX
@@ -37386,7 +37428,7 @@ struct RefX
     float m3c;
     char pad40[0x24];
     BaseX* m64;
-    void FUN_00484da0(ChangeX* apLoadGameBuffer);
+    void LoadGame_00484da0(ChangeX* apLoadGameBuffer);
     void TESForm_SetEmpty(int abEmpty);
     void TESObjectREFR_SetScale(float newscale);
     SubX* BSFile_GetDevice();
@@ -37397,32 +37439,33 @@ struct RefX
 };
 // Applies change-mask-selected updates, including an update using m3c, sub-object operations, and calls to a handler and manager.
 // @fnv 0x005623d0
+// src: XBOX_RETAIL_PDB 0x005623d0
 // pdb: TESObjectREFR::LoadGame | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: iallExtraFlags, istartBufferPosition, iblockSize, iblockHeader, pheader, pform, penableparent, pcont, pinventory, pactor, isize, icurrentBufferPosition
 void RefX::ApplyChanges(ChangeX* apLoadGameBuffer)
 {
-    FUN_00484da0(apLoadGameBuffer);
+    LoadGame_00484da0(apLoadGameBuffer);
     bool bIsPlayer = v100();
-    if (!bIsPlayer && apLoadGameBuffer->FUN_00428110(0x200000).FUN_004280f0())
+    if (!bIsPlayer && apLoadGameBuffer->GetChangeFlags_00428110(0x200000).Test_004280f0())
         TESForm_SetEmpty(1);
-    if (apLoadGameBuffer->FUN_00428110(0x10).FUN_004280f0())
+    if (apLoadGameBuffer->GetChangeFlags_00428110(0x10).Test_004280f0())
     {
         apLoadGameBuffer->LoadData(&m3c, 4);
         TESObjectREFR_SetScale(m3c);
     }
     unsigned uiMask = bIsPlayer ? 0xa4061840 : 0xa4021c40;
-    if (apLoadGameBuffer->FUN_00428110(uiMask).FUN_004280f0())
-        BSFile_GetDevice()->ExtraDataList_LoadGame_00428150(apLoadGameBuffer);
-    if (apLoadGameBuffer->FUN_00428110(0x8000020).FUN_004280f0())
+    if (apLoadGameBuffer->GetChangeFlags_00428110(uiMask).Test_004280f0())
+        BSFile_GetDevice()->LoadGame(apLoadGameBuffer);
+    if (apLoadGameBuffer->GetChangeFlags_00428110(0x8000020).Test_004280f0())
     {
-        BSFile_GetDevice()->FUN_0041aeb0();
-        HandlerX* pkHandler = FUN_004bf220(this);
+        BSFile_GetDevice()->RemoveContainerChanges();
+        HandlerX* pkHandler = GetInventoryChanges(this);
         pkHandler->InventoryChanges_LoadGame_ObjectsList(apLoadGameBuffer);
     }
-    if (apLoadGameBuffer->FUN_00428110(0x10000000).FUN_004280f0() && !v100())
-        DAT_011ddf38->QueueSubBuffer(0, apLoadGameBuffer, 0);
-    if (!v100() && apLoadGameBuffer->FUN_00428110(0x400000).FUN_004280f0())
+    if (apLoadGameBuffer->GetChangeFlags_00428110(0x10000000).Test_004280f0() && !v100())
+        g_BGSSaveLoadGame_011ddf38->QueueSubBuffer(0, apLoadGameBuffer, 0);
+    if (!v100() && apLoadGameBuffer->GetChangeFlags_00428110(0x400000).Test_004280f0())
     {
         if (BSFile_GetDevice()->ExtraDataList_GetAction(8))
             BSFile_GetDevice()->ExtraDataList_ClearAction(8);
@@ -37434,24 +37477,24 @@ void RefX::ApplyChanges(ChangeX* apLoadGameBuffer)
         TESObjectREFR_UpdateAddonNodeSounds(0);
     UpdateLODMultInvisibility(this, v1d0());
 }
-}  // namespace fnv_005623d0
+}  // namespace fnv_LoadGame_005623d0
 
-namespace fnv_005629a0 {
+namespace fnv_Revert_005629a0 {
 struct ChangeFlags
 {
     unsigned int value;
-    bool FUN_004280f0(unsigned int mask);
+    bool Test_004280f0(unsigned int mask);
 };
 struct LoadBuffer
 {
     ChangeFlags BGSLoadFormBuffer_GetOldChangeFlags();
-    bool FUN_00562d00();
+    bool GetRevertOnly();
 };
 struct Ref;
 struct ExtraList
 {
     float ExtraDataList_GetObjectHealth();
-    void ExtraDataList_Revert_0042dae0(LoadBuffer*);
+    void ExtraDataList_Revert(LoadBuffer*);
     void ExtraDataList_RevertUnsavedExtra(LoadBuffer*);
     bool ExtraDataList_GetAction(int);
     void ExtraDataList_ClearAction(int);
@@ -37477,7 +37520,7 @@ struct OpenClose
     bool BGSDestructibleObjectForm_UpdateCurrentDamageStage(Ref*, bool);
 };
 OpenClose* BGSDestructibleObjectForm_GetDestructionForm(void*);
-void FUN_0047aec0(Ref*, bool, bool);
+void BGSOpenCloseForm_SetOpenState(Ref*, bool, bool);
 bool TESHavokUtilities_Should3DRagDoll(Ref*, void*);
 void UpdateLODMultInvisibility(Ref*, void*);
 struct Ref
@@ -37638,8 +37681,8 @@ struct Ref
     unsigned int unk5c;
     unsigned int unk60;
     LoadedData* loadedData;
-    void TESObjectREFR_Revert_005629a0(LoadBuffer* apLoadGameBuffer);
-    void FUN_004534f0(LoadBuffer*);
+    void Revert(LoadBuffer* apLoadGameBuffer);
+    void Revert_004534f0(LoadBuffer*);
     void TESForm_SetEmpty(bool);
     ExtraList* BSFile_GetDevice();
     bool TESForm_GetDestructible();
@@ -37647,38 +37690,38 @@ struct Ref
     void TESObjectREFR_UpdateAddonNodeSounds(bool);
     void ResetAnimation();
     void TESObjectREFR_ResetInventory(bool);
-    bool TESObjectREFR_GetAction_00572d30(int);
+    bool GetAction_00572d30(int);
     void TESObjectREFR_RestoreRagDollData(void*);
 };
 // Processes the buffer and performs change-mask-dependent updates, including extra-list operations and a call on parentCell.
 // @fnv 0x005629a0
-// src: XBOX_PDB 0x005629a0
+// src: XBOX_RETAIL_PDB 0x005629a0
 // pdb: TESObjectREFR::Revert | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: pactor, eformType
-void Ref::TESObjectREFR_Revert_005629a0(LoadBuffer* apLoadGameBuffer)
+void Ref::Revert(LoadBuffer* apLoadGameBuffer)
 {
-    FUN_004534f0(apLoadGameBuffer);
+    Revert_004534f0(apLoadGameBuffer);
     if (loadedData)
         loadedData->unk0c = -1.0f;
     bool actor = IsActor();
-    if (!actor && apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().FUN_004280f0(0x200000))
+    if (!actor && apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().Test_004280f0(0x200000))
         TESForm_SetEmpty(false);
     bool changed = BSFile_GetDevice()->ExtraDataList_GetObjectHealth() != -1.0;
     unsigned int updated = actor ? 0xa4061840 : 0xa4021c40;
-    if (apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().FUN_004280f0(updated))
-        BSFile_GetDevice()->ExtraDataList_Revert_0042dae0(apLoadGameBuffer);
+    if (apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().Test_004280f0(updated))
+        BSFile_GetDevice()->ExtraDataList_Revert(apLoadGameBuffer);
     if (changed && TESForm_GetDestructible() && loadedData && loadedData->node.Modelloader_GetReferencedThis() &&
         BGSDestructibleObjectForm_GetDestructionForm(BGSSaveFormBuffer_GetForm())->BGSDestructibleObjectForm_UpdateCurrentDamageStage(this, true))
         TESObjectREFR_UpdateAddonNodeSounds(false);
-    if (apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().FUN_004280f0(0x10000000) && !IsActor())
+    if (apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().Test_004280f0(0x10000000) && !IsActor())
         ResetAnimation();
     BSFile_GetDevice()->ExtraDataList_RevertUnsavedExtra(apLoadGameBuffer);
-    if (apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().FUN_004280f0(0x8000020))
+    if (apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().Test_004280f0(0x8000020))
     {
-        if (!apLoadGameBuffer->FUN_00562d00())
+        if (!apLoadGameBuffer->GetRevertOnly())
         {
-            if (apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().FUN_004280f0(0x20))
+            if (apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().Test_004280f0(0x20))
                 TESObjectREFR_ResetInventory(false);
             else
                 TESObjectREFR_ResetInventory(true);
@@ -37688,24 +37731,24 @@ void Ref::TESObjectREFR_Revert_005629a0(LoadBuffer* apLoadGameBuffer)
     }
     if (!IsActor())
     {
-        if (apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().FUN_004280f0(0x400000))
+        if (apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().Test_004280f0(0x400000))
         {
             if (BSFile_GetDevice()->ExtraDataList_GetAction(8))
                 BSFile_GetDevice()->ExtraDataList_ClearAction(8);
             else
                 BSFile_GetDevice()->ExtraDataList_SetAction(8);
         }
-        FUN_0047aec0(this, TESObjectREFR_GetAction_00572d30(8), true);
+        BGSOpenCloseForm_SetOpenState(this, GetAction_00572d30(8), true);
     }
     if (GetNode() && TESHavokUtilities_Should3DRagDoll(this, GetNode()) && !IsActor())
         TESObjectREFR_RestoreRagDollData(0);
-    if (parentCell && apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().FUN_004280f0(0x4000000))
+    if (parentCell && apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags().Test_004280f0(0x4000000))
         parentCell->TESObjectCELL_RemoveActivatingRef(this);
     UpdateLODMultInvisibility(this, GetNode());
 }
-}  // namespace fnv_005629a0
+}  // namespace fnv_Revert_005629a0
 
-namespace fnv_00563890 {
+namespace fnv_ResetAnimation {
 using ::NiAVObject;
 struct Seq;
 struct Mgr;
@@ -37726,7 +37769,7 @@ using ::ShadowSceneNode;
 
 struct G11DEA10
 {
-    bool FUN_004511e0(void* p, int n);
+    bool IsCellLoaded(void* p, int n);
 };
 
 struct M40
@@ -37862,16 +37905,16 @@ struct Ref
 };
 
 using ::NiAVObject;
-extern void FNV2062_NiAVObject_FUN_0043b230_target();
-#undef FNV2062_NiAVObject_FUN_0043b230
-#define FNV2062_NiAVObject_FUN_0043b230 ((NiAVObject* (__thiscall *)(NiAVObject*))FNV2062_NiAVObject_FUN_0043b230_target)
-extern void FNV2062_NiAVObject_FUN_00a59c60_target();
-#undef FNV2062_NiAVObject_FUN_00a59c60
-#define FNV2062_NiAVObject_FUN_00a59c60 ((void (__thiscall *)(NiAVObject*, NiUpdateData const&))FNV2062_NiAVObject_FUN_00a59c60_target)
+extern void FNV2062_NiAVObject_GetControllers_target();
+#undef GetControllers_0043b230
+#define GetControllers_0043b230 ((NiAVObject* (__thiscall *)(NiAVObject*))FNV2062_NiAVObject_GetControllers_target)
+extern void FNV2062_NiAVObject_Update_target();
+#undef Update_00a59c60
+#define Update_00a59c60 ((void (__thiscall *)(NiAVObject*, NiUpdateData const&))FNV2062_NiAVObject_Update_target)
 
 struct Seq
 {
-    int FUN_008041a0();
+    int GetState_008041a0();
     void PathingLOSGridMap_SetSightRadius(float f);
     float TESCombatStyle_GetWeaponMinRangeMult();
 };
@@ -37879,9 +37922,9 @@ struct Seq
 struct Mgr
 {
     Seq* NiControllerManager_GetSequenceByName(NiFixedString const& s);
-    void FUN_0048fef0(float fEaseOutTime);
-    void FUN_0047aa40(bool b);
-    void FUN_0047aab0(Seq* s, int a, int b, float f1, float f2, int c);
+    void DeactivateAll(float fEaseOutTime);
+    void SetActive(bool b);
+    void ActivateSequence(Seq* s, int a, int b, float f1, float f2, int c);
     unsigned int GetSequenceCount();
     Seq* GetSequenceAt(unsigned int i2);
 };
@@ -37890,17 +37933,18 @@ int _stricmp(const char* a, const char* b);
 NiAVObject* NiDynamicCast(NiRTTI const* t, NiAVObject* o);
 bool HasMorpherController(NiAVObject* apObj);
 void BGSOpenCloseForm_HandleAnimEndHavok(Ref* apAnimRef, Seq* apEndSeq);
-ShadowSceneNode* FUN_00450b80(unsigned int i2);
+ShadowSceneNode* GetShadowSceneNodeForIndex_00450b80(unsigned int i2);
 
-extern char* DAT_01197b5c;
-extern char* DAT_011977d8;
-extern char* DAT_01197820;
-extern NiRTTI DAT_011f36ac;
-extern float DAT_0102f510;
-extern G11DEA10* DAT_011dea10;
+extern char* g_pEndAnimSequenceName;
+extern char* g_animGroupInfo_011977d8;
+extern char* g_pResetAnimSequenceName;
+extern NiRTTI controllerType_011f36ac;
+extern float kFloat_3p40282e38;
+extern G11DEA10* g_TES_011dea10;
 
 // Processes sequences on the reference's NiAVObject, applies updates, and adds the object to the shadow scene node when flagged.
 // @fnv 0x00563890
+// src: XBOX_RETAIL_PDB 0x00563890
 // pdb: TESObjectREFR::ResetAnimation | TESObjectREFR.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb locals: pmanager, po, breload3D, pobj3D, plastFinishedSequence, punequipSeq, pnew3D, pfirstSeq, pdefaultSeq2, pdefaultSeq1, i, pseq, UpdateData
 void Ref::ResetAnimation()
@@ -37911,16 +37955,16 @@ void Ref::ResetAnimation()
     if (pObjA)
     {
         char* nm = BSFile_GetDevice()->ExtraDataList_GetLastFinishedSequence();
-        if (nm && (_stricmp)(nm, DAT_01197b5c) == 0)
+        if (nm && (_stricmp)(nm, g_pEndAnimSequenceName) == 0)
             flag_ = true;
-        if (!flag_ && pObjA && (FNV2062_NiAVObject_FUN_0043b230)(pObjA))
+        if (!flag_ && pObjA && (GetControllers_0043b230)(pObjA))
         {
-            NiAVObject* t1 = (FNV2062_NiAVObject_FUN_0043b230)(pObjA);
-            _mgr = (Mgr*)NiDynamicCast(&DAT_011f36ac, t1);
+            NiAVObject* t1 = (GetControllers_0043b230)(pObjA);
+            _mgr = (Mgr*)NiDynamicCast(&controllerType_011f36ac, t1);
             if (_mgr)
             {
-                Seq* sq = _mgr->NiControllerManager_GetSequenceByName(NiFixedString((const char*)DAT_01197b5c));
-                if (sq && sq->FUN_008041a0())
+                Seq* sq = _mgr->NiControllerManager_GetSequenceByName(NiFixedString((const char*)g_pEndAnimSequenceName));
+                if (sq && sq->GetState_008041a0())
                     flag_ = true;
             }
         }
@@ -37931,99 +37975,99 @@ void Ref::ResetAnimation()
             void* tmp = m20->vfn_178(this);
             vfn_1cc(tmp, 1);
             vfn_1c4();
-            if (m40 && DAT_011dea10->FUN_004511e0(m40, 0))
+            if (m40 && g_TES_011dea10->IsCellLoaded(m40, 0))
                 m40->TESObjectCELL_AttachReference3D(this, 0);
         }
     }
     pObjA = TESObjectREFR_Get3D();
-    if (pObjA && (FNV2062_NiAVObject_FUN_0043b230)(pObjA))
+    if (pObjA && (GetControllers_0043b230)(pObjA))
     {
-        NiAVObject* t2 = (FNV2062_NiAVObject_FUN_0043b230)(pObjA);
-        _mgr = (Mgr*)NiDynamicCast(&DAT_011f36ac, t2);
+        NiAVObject* t2 = (GetControllers_0043b230)(pObjA);
+        _mgr = (Mgr*)NiDynamicCast(&controllerType_011f36ac, t2);
         if (_mgr)
         {
             unsigned int i2;
             for (i2 = 0; i2 < _mgr->GetSequenceCount(); i2++)
             {
                 Seq* el = _mgr->GetSequenceAt(i2);
-                if (el && el->FUN_008041a0())
+                if (el && el->GetState_008041a0())
                     BGSOpenCloseForm_HandleAnimEndHavok(this, el);
             }
-            _mgr->FUN_0048fef0(0.0f);
-            _mgr->FUN_0047aa40(true);
+            _mgr->DeactivateAll(0.0f);
+            _mgr->SetActive(true);
             Seq* sc1 = _mgr->GetSequenceAt(0);
             if (sc1)
             {
-                _mgr->FUN_0047aab0(sc1, 0, 0, 1.0f, 0.0f, 0);
-                sc1->PathingLOSGridMap_SetSightRadius(-DAT_0102f510);
+                _mgr->ActivateSequence(sc1, 0, 0, 1.0f, 0.0f, 0);
+                sc1->PathingLOSGridMap_SetSightRadius(-kFloat_3p40282e38);
                 NiUpdateData ud(sc1->TESCombatStyle_GetWeaponMinRangeMult(), true, false);
-                (FNV2062_NiAVObject_FUN_00a59c60)(pObjA, ud);
+                (Update_00a59c60)(pObjA, ud);
             }
-            _mgr->FUN_0048fef0(0.0f);
-            _mgr->FUN_0047aa40(false);
-            Seq* sa_ = _mgr->NiControllerManager_GetSequenceByName(NiFixedString((const char*)DAT_011977d8));
-            Seq* sb2 = _mgr->NiControllerManager_GetSequenceByName(NiFixedString((const char*)DAT_01197820));
+            _mgr->DeactivateAll(0.0f);
+            _mgr->SetActive(false);
+            Seq* sa_ = _mgr->NiControllerManager_GetSequenceByName(NiFixedString((const char*)g_animGroupInfo_011977d8));
+            Seq* sb2 = _mgr->NiControllerManager_GetSequenceByName(NiFixedString((const char*)g_pResetAnimSequenceName));
             if (sa_ || sb2)
             {
-                _mgr->FUN_0047aa40(true);
+                _mgr->SetActive(true);
                 if (sa_)
                 {
-                    if (sa_->FUN_008041a0() == 0)
-                        _mgr->FUN_0047aab0(sa_, 0, 0, 1.0f, 0.0f, 0);
-                    sa_->PathingLOSGridMap_SetSightRadius(-DAT_0102f510);
+                    if (sa_->GetState_008041a0() == 0)
+                        _mgr->ActivateSequence(sa_, 0, 0, 1.0f, 0.0f, 0);
+                    sa_->PathingLOSGridMap_SetSightRadius(-kFloat_3p40282e38);
                     NiUpdateData ud2(sa_->TESCombatStyle_GetWeaponMinRangeMult(), true, false);
-                    (FNV2062_NiAVObject_FUN_00a59c60)(pObjA, ud2);
+                    (Update_00a59c60)(pObjA, ud2);
                 }
                 if (sb2)
                 {
-                    if (sb2->FUN_008041a0() == 0)
-                        _mgr->FUN_0047aab0(sb2, 0, 0, 1.0f, 0.0f, 0);
-                    sb2->PathingLOSGridMap_SetSightRadius(-DAT_0102f510);
+                    if (sb2->GetState_008041a0() == 0)
+                        _mgr->ActivateSequence(sb2, 0, 0, 1.0f, 0.0f, 0);
+                    sb2->PathingLOSGridMap_SetSightRadius(-kFloat_3p40282e38);
                     NiUpdateData ud3(sb2->TESCombatStyle_GetWeaponMinRangeMult(), true, false);
-                    (FNV2062_NiAVObject_FUN_00a59c60)(pObjA, ud3);
+                    (Update_00a59c60)(pObjA, ud3);
                 }
             }
         }
     }
-    NiAVObject* nx_ = pObjA ? (FNV2062_NiAVObject_FUN_0043b230)(pObjA) : 0;
-    _mgr = (Mgr*)NiDynamicCast(&DAT_011f36ac, nx_);
+    NiAVObject* nx_ = pObjA ? (GetControllers_0043b230)(pObjA) : 0;
+    _mgr = (Mgr*)NiDynamicCast(&controllerType_011f36ac, nx_);
     if (_mgr)
-        _mgr->FUN_0048fef0(0.0f);
+        _mgr->DeactivateAll(0.0f);
     if (flag_ && pObjA)
-        FUN_00450b80(0)->AddObject(pObjA);
+        GetShadowSceneNodeForIndex_00450b80(0)->AddObject(pObjA);
 }
-}  // namespace fnv_00563890
+}  // namespace fnv_ResetAnimation
 
-namespace fnv_00564010 {
+namespace fnv_LoadControllerManager {
 struct Buf;
 using ::NiAVObject;
 
 using ::NiUpdateData;
 
 using ::NiAVObject;
-extern void FNV2062_NiAVObject_FUN_00a59c90_target();
-#undef FNV2062_NiAVObject_FUN_00a59c90
-#define FNV2062_NiAVObject_FUN_00a59c90 ((void (__thiscall *)(NiAVObject*, NiUpdateData&))FNV2062_NiAVObject_FUN_00a59c90_target)
-extern void FNV2062_NiAVObject_FUN_00a59c60_target();
-#undef FNV2062_NiAVObject_FUN_00a59c60
-#define FNV2062_NiAVObject_FUN_00a59c60 ((void (__thiscall *)(NiAVObject*, NiUpdateData&))FNV2062_NiAVObject_FUN_00a59c60_target)
+extern void FNV2062_NiAVObject_Update_target_00a59c90();
+#undef Update_00a59c90
+#define Update_00a59c90 ((void (__thiscall *)(NiAVObject*, NiUpdateData&))FNV2062_NiAVObject_Update_target_00a59c90)
+extern void FNV2062_NiAVObject_Update_target();
+#undef Update_00a59c60
+#define Update_00a59c60 ((void (__thiscall *)(NiAVObject*, NiUpdateData&))FNV2062_NiAVObject_Update_target)
 
 struct Buf
 {
     virtual void v0();
     virtual void v1();
     virtual void* v2();
-    unsigned int FUN_00864a60();
-    char* FUN_008649a0(char*);
+    unsigned int LoadVariableSizedValue();
+    char* BGSLoadGameBuffer_LoadString(char*);
 };
 
 struct Mgr
 {
-    void FUN_0048fef0(float);
-    void FUN_0047aa40(bool);
+    void DeactivateAll(float);
+    void SetActive(bool);
     unsigned int GetSequenceCount();
     void* GetSequenceAt(unsigned int);
-    void FUN_0047aab0(void*, int, int, float, float, int);
+    void ActivateSequence(void*, int, int, float, float, int);
 };
 
 struct Ref
@@ -38033,14 +38077,14 @@ struct Ref
 
 struct NameList
 {
-    char* FUN_0043b1b0();
+    char* BSstrnicmp();
 };
 
 struct Pkg
 {
-    NameList* FUN_00413f40();
-    int FUN_008041a0();
-    void LoadGameBGS_004efd10(Buf*, float);
+    NameList* GetName_Class();
+    int GetState_008041a0();
+    void BSAnimGroupSequence_LoadGame(Buf*, float);
     float TESCombatStyle_GetTargetingFOV();
 };
 
@@ -38078,30 +38122,31 @@ struct PkgTmp
     int u29;
     PkgTmp();
     ~PkgTmp();
-    void LoadGameBGS_004efd10(Buf*, float);
+    void BSAnimGroupSequence_LoadGame(Buf*, float);
 };
 
 int BSstrcmp(const char*, const char*);
 bool HasParticleSystem(NiAVObject*);
 void bhkNiCollisionObject_ResetSim(NiAVObject*, bool);
 
-extern float DAT_011c3c08;
+extern float g_fB17A0CurrentTime;
 
 // Reads package names from buf, matches them against mgr's packages, updates each with time, and force-updates the referenced NiAVObject.
 // @fnv 0x00564010
+// src: XBOX_RETAIL_PDB 0x00564010
 // pdb: TESObjectREFR::LoadControllerManager | TESObjectREFR.obj | retail, object-file gap fill, high
 // pdb params: apManager, apObj3D, afTime
 // pdb locals: icount, banyFound, isequenceCount, i, bfound, pname, pseq, egroup, clength, n, fsequenceTime, fstartTime, fframeTime, fStepTime, UpdateData
 void UpdatePackagesFromBuffer(Mgr* apManager, Buf* apLoadGameBuffer, float afTime)
 {
     if (afTime == -1.0)
-        afTime = DAT_011c3c08;
-    unsigned int i = apLoadGameBuffer->FUN_00864a60();
+        afTime = g_fB17A0CurrentTime;
+    unsigned int i = apLoadGameBuffer->LoadVariableSizedValue();
     if (apManager)
     {
-        apManager->FUN_0048fef0(0.0f);
+        apManager->DeactivateAll(0.0f);
         if (i)
-            apManager->FUN_0047aa40(true);
+            apManager->SetActive(true);
     }
     bool a = false;
     Ref* h = (Ref*)apLoadGameBuffer->v2();
@@ -38111,7 +38156,7 @@ void UpdatePackagesFromBuffer(Mgr* apManager, Buf* apLoadGameBuffer, float afTim
     unsigned int s;
     for (s = 0; s < i; s++)
     {
-        apLoadGameBuffer->FUN_008649a0(cf);
+        apLoadGameBuffer->BGSLoadGameBuffer_LoadString(cf);
         f = 0;
         bool found = false;
         if (apManager)
@@ -38123,11 +38168,11 @@ void UpdatePackagesFromBuffer(Mgr* apManager, Buf* apLoadGameBuffer, float afTim
                 f = (Pkg*)apManager->GetSequenceAt(j);
                 if (f)
                 {
-                    if (BSstrcmp(f->FUN_00413f40()->FUN_0043b1b0(), cf) == 0)
+                    if (BSstrcmp(f->GetName_Class()->BSstrnicmp(), cf) == 0)
                     {
-                        if (f->FUN_008041a0() == 0)
-                            apManager->FUN_0047aab0(f, 0, 0, 1.0f, 0.0f, 0);
-                        f->LoadGameBGS_004efd10(apLoadGameBuffer, afTime);
+                        if (f->GetState_008041a0() == 0)
+                            apManager->ActivateSequence(f, 0, 0, 1.0f, 0.0f, 0);
+                        f->BSAnimGroupSequence_LoadGame(apLoadGameBuffer, afTime);
                         if (p && HasParticleSystem(p))
                         {
                             float list = f->TESCombatStyle_GetTargetingFOV() + afTime;
@@ -38140,7 +38185,7 @@ void UpdatePackagesFromBuffer(Mgr* apManager, Buf* apLoadGameBuffer, float afTim
                             for (float dt = num2; dt < afTime; dt = dt + idx)
                             {
                                 NiUpdateData ud(dt, false, false);
-                                (FNV2062_NiAVObject_FUN_00a59c90)(p, ud);
+                                (Update_00a59c90)(p, ud);
                             }
                         }
                         found = true;
@@ -38153,17 +38198,17 @@ void UpdatePackagesFromBuffer(Mgr* apManager, Buf* apLoadGameBuffer, float afTim
         if (!found)
         {
             PkgTmp tmp;
-            tmp.LoadGameBGS_004efd10(apLoadGameBuffer, afTime);
+            tmp.BSAnimGroupSequence_LoadGame(apLoadGameBuffer, afTime);
         }
     }
     if (a && p)
     {
         bhkNiCollisionObject_ResetSim(p, true);
         NiUpdateData ud2(afTime, true, false);
-        (FNV2062_NiAVObject_FUN_00a59c60)(p, ud2);
+        (Update_00a59c60)(p, ud2);
     }
 }
-}  // namespace fnv_00564010
+}  // namespace fnv_LoadControllerManager
 
 struct Other
 {
@@ -38220,16 +38265,16 @@ struct Thing
     bool TESObjectREFR_IsObstacle();
 };
 
-// Returns true when the Other object returned by FUN_007af430 is non-null and its vf() method returns true.
+// Returns true when the Other object returned by BGSSaveFormBuffer_GetForm is non-null and its vf() method returns true.
 // @fnv 0x00564bc0
-// src: COMMUNITY 0x00564bc0
+// src: XBOX_RETAIL_PDB 0x00564bc0
 // pdb: TESObjectREFR::GetObstacle | TESObjectREFR.obj | retail, vtable slot, high
 bool Thing::TESObjectREFR_IsObstacle()
 {
     return BGSSaveFormBuffer_GetForm() != 0 && BGSSaveFormBuffer_GetForm()->vf();
 }
 
-struct FUN_00564e60_shell : public TESObjectREFR
+struct GetVisibleDistant_Class : public TESObjectREFR
 {
     bool TESObjectREFR_GetVisibleDistant();
 };
@@ -38237,12 +38282,12 @@ struct FUN_00564e60_shell : public TESObjectREFR
 unsigned int __fastcall GetFlags_wrapper(TESObjectREFR*);
 bool __fastcall TESForm_GetMustBeVisibleDistant(void*);
 
-// Returns true if the reference has flag 0x8000 set, or if its object reference exists and passes the FUN_00564e40 check.
+// Returns true if the reference has flag 0x8000 set, or if its object reference exists and passes the TESForm_GetMustBeVisibleDistant check.
 // @fnv 0x00564e60
-// src: XBOX_PDB 0x00564e60
+// src: XBOX_DEBUG_PDB 0x00564e60
 // pdb: TESObjectREFR::GetVisibleDistant | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: iflags
-bool FUN_00564e60_shell::TESObjectREFR_GetVisibleDistant()
+bool GetVisibleDistant_Class::TESObjectREFR_GetVisibleDistant()
 {
     unsigned int iflags = GetFlags_wrapper(this);
     if (iflags & 0x8000)
@@ -38256,10 +38301,10 @@ bool FUN_00564e60_shell::TESObjectREFR_GetVisibleDistant()
     return false;
 }
 
-namespace fnv_005656d0 {
+namespace fnv_HasScript {
 struct Obj
 {
-    bool FUN_004d0490();
+    bool HasScript();
 };
 struct Thing
 {
@@ -38268,9 +38313,9 @@ struct Thing
     bool TESObjectREFR_HasScript();
 };
 extern "C" int TESScriptableForm_GetFormScript(void* obj);
-extern "C" void* FUN_004bf220(void* self);
+extern "C" void* GetInventoryChanges(void* self);
 // @fnv 0x005656d0
-// src: XBOX_PDB 0x005656d0
+// src: XBOX_RETAIL_PDB 0x005656d0
 // pdb: TESObjectREFR::HasScript | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: bretval, pcont, pinventory
 bool Thing::TESObjectREFR_HasScript()
@@ -38285,19 +38330,19 @@ bool Thing::TESObjectREFR_HasScript()
         int value = TESObjectREFR_HasContainer();
         if (value != 0)
         {
-            int inv = (int)FUN_004bf220(this);
-            result = ((Obj*)inv)->FUN_004d0490();
+            int inv = (int)GetInventoryChanges(this);
+            result = ((Obj*)inv)->HasScript();
         }
     }
     return result;
 }
-}  // namespace fnv_005656d0
+}  // namespace fnv_HasScript
 
-namespace fnv_00567400 {
+namespace fnv_GetScale {
 class FormObj
 {
   public:
-    int FUN_00401170();
+    int GetFormType_00401170();
     float TESNPC_GetHeight();
     float TESEffectShader_GetAddOnScaleStart();
 };
@@ -38308,25 +38353,25 @@ class RefObj
     FormObj* BGSSaveFormBuffer_GetForm();
 };
 
-struct FUN_00567400_shell
+struct GetScale_Class
 {
     char pad[0x3c];
     float m_vScale;
 
-    float TESObjectREFR_GetScale_00567400();
+    float GetScale_00567400();
 };
 
 // Starts with m_vScale and multiplies it by a value from the referenced form for type 0x2A or 0x2B.
 // @fnv 0x00567400
 // src: XBOX_PDB 0x00567400
-float FUN_00567400_shell::TESObjectREFR_GetScale_00567400()
+float GetScale_Class::GetScale_00567400()
 {
     float scale = m_vScale;
     FormObj* object8 = ((RefObj*)this)->BGSSaveFormBuffer_GetForm();
 
     if (object8)
     {
-        switch (object8->FUN_00401170())
+        switch (object8->GetFormType_00401170())
         {
         case 0x2b:
             scale = object8->TESEffectShader_GetAddOnScaleStart() * scale;
@@ -38338,19 +38383,19 @@ float FUN_00567400_shell::TESObjectREFR_GetScale_00567400()
     }
     return scale;
 }
-}  // namespace fnv_00567400
+}  // namespace fnv_GetScale
 
 #include <stdlib.h>
 class AnimIdle;
-namespace fnv_00567490 {
+namespace fnv_SetScale {
 using ::NiUpdateData;
 using ::NiAVObject;
-extern void FNV2062_NiAVObject_FUN_00440490_target();
-#undef FNV2062_NiAVObject_FUN_00440490
-#define FNV2062_NiAVObject_FUN_00440490 ((void (__thiscall *)(NiAVObject*, float))FNV2062_NiAVObject_FUN_00440490_target)
+extern void FNV2062_NiAVObject_SetScale_target();
+#undef SetScale_00440490
+#define SetScale_00440490 ((void (__thiscall *)(NiAVObject*, float))FNV2062_NiAVObject_SetScale_target)
 struct FormType
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct Controller
 {
@@ -38698,12 +38743,12 @@ struct Controller
     float bhkCharacterController_GetPitchAngle();
     float bhkCharacterController_GetRollAngle();
 };
-struct FUN_00633c90
+struct Init_Class_00633c90
 {
     AnimIdle* value;
-    FUN_00633c90(int);
-    FUN_00633c90(const FUN_00633c90&);
-    ~FUN_00633c90();
+    Init_Class_00633c90(int);
+    Init_Class_00633c90(const Init_Class_00633c90&);
+    ~Init_Class_00633c90();
 };
 struct Process
 {
@@ -38871,7 +38916,7 @@ struct Process
     virtual void slot0a1();
     virtual void slot0a2();
     virtual void slot0a3();
-    virtual void ResetIdle(FUN_00633c90);
+    virtual void ResetIdle(Init_Class_00633c90);
 };
 struct ScaleReference
 {
@@ -39061,15 +39106,15 @@ struct ScaleReference
     float m_fObjectScale;
     bool TESObjectREFR_IsMarker();
     FormType* BGSSaveFormBuffer_GetForm();
-    float TESObjectREFR_GetScale_00567400();
-    NiAVObject* PlayerCharacter_Get3D_00950bb0(bool);
-    Controller* FUN_009306d0();
-    Process* FUN_008d8520();
+    float GetScale_00567400();
+    NiAVObject* PlayerCharacter_Get3D(bool);
+    Controller* GetCharController_009306d0();
+    Process* BSShaderNoLightingProperty_GetBaseTexture();
     void PlayerCharacter_ResetShapeCasterInfo();
     void TESObjectREFR_SetScale(float newscale);
 };
 extern ScaleReference* g_thePlayer;
-extern unsigned int DAT_010a2720;
+extern unsigned int g_navTag_010a2720;
 struct ScrapHeapBuffer
 {
     void* ScrapHeap_Allocate(unsigned int, unsigned int);
@@ -39080,7 +39125,7 @@ MemoryManager* MemoryManager_Instance();
 int BSsprintf(char*, unsigned int, const char*, ...);
 
 // @fnv 0x00567490
-// src: XBOX_PDB 0x00567490
+// src: XBOX_RETAIL_PDB 0x00567490
 // pdb: TESObjectREFR::SetScale | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: newscale
 // pdb locals: message, pAV, UpdateData1, froll, fpitch, pactor, pcon
@@ -39088,7 +39133,7 @@ void ScaleReference::TESObjectREFR_SetScale(float newscale)
 {
     if (TESObjectREFR_IsMarker() && BGSSaveFormBuffer_GetForm())
     {
-        switch (BGSSaveFormBuffer_GetForm()->FUN_00401170())
+        switch (BGSSaveFormBuffer_GetForm()->GetFormType_00401170())
         {
         case 4:
             break;
@@ -39096,7 +39141,7 @@ void ScaleReference::TESObjectREFR_SetScale(float newscale)
             return;
         }
     }
-    char* s = (char*)((ScrapHeapBuffer*)MemoryManager_Instance()->GetGeneralAllocator())->ScrapHeap_Allocate(32, DAT_010a2720);
+    char* s = (char*)((ScrapHeapBuffer*)MemoryManager_Instance()->GetGeneralAllocator())->ScrapHeap_Allocate(32, g_navTag_010a2720);
     BSsprintf(s, 512, "%.2f", newscale);
     newscale = (float)atof(s);
     if (newscale < (double)0.01f)
@@ -39105,18 +39150,18 @@ void ScaleReference::TESObjectREFR_SetScale(float newscale)
         newscale = 10.0f;
     m_fObjectScale = newscale;
     MarkChanged(16);
-    newscale = TESObjectREFR_GetScale_00567400();
+    newscale = GetScale_00567400();
     NiAVObject* node1;
     if (this == g_thePlayer)
     {
-        node1 = g_thePlayer->PlayerCharacter_Get3D_00950bb0(true);
+        node1 = g_thePlayer->PlayerCharacter_Get3D(true);
         if (node1)
         {
-            (FNV2062_NiAVObject_FUN_00440490)(node1, newscale);
+            (SetScale_00440490)(node1, newscale);
             NiUpdateData update(0.0f, false, false);
             node1->Update(update);
         }
-        node1 = g_thePlayer->PlayerCharacter_Get3D_00950bb0(false);
+        node1 = g_thePlayer->PlayerCharacter_Get3D(false);
     }
     else
     {
@@ -39124,13 +39169,13 @@ void ScaleReference::TESObjectREFR_SetScale(float newscale)
     }
     if (node1)
     {
-        (FNV2062_NiAVObject_FUN_00440490)(node1, newscale);
+        (SetScale_00440490)(node1, newscale);
         NiUpdateData update(0.0f, false, false);
         node1->Update(update);
         if (IsActor())
         {
             ScaleReference* actor_ = this;
-            Controller* controller8 = actor_->FUN_009306d0();
+            Controller* controller8 = actor_->GetCharController_009306d0();
             float first4 = 0.0f;
             float secondVal = 0.0f;
             if (controller8)
@@ -39139,10 +39184,10 @@ void ScaleReference::TESObjectREFR_SetScale(float newscale)
                 secondVal = controller8->bhkCharacterController_GetRollAngle();
             }
             actor_->RefreshPhysics();
-            if (actor_->FUN_008d8520())
-                actor_->FUN_008d8520()->ResetIdle(FUN_00633c90(0));
+            if (actor_->BSShaderNoLightingProperty_GetBaseTexture())
+                actor_->BSShaderNoLightingProperty_GetBaseTexture()->ResetIdle(Init_Class_00633c90(0));
             actor_->UpdateController();
-            controller8 = actor_->FUN_009306d0();
+            controller8 = actor_->GetCharController_009306d0();
             if (controller8)
             {
                 controller8->saved550 = first4;
@@ -39154,9 +39199,9 @@ void ScaleReference::TESObjectREFR_SetScale(float newscale)
     }
     ((ScrapHeapBuffer*)MemoryManager_Instance()->GetGeneralAllocator())->ScrapHeap_Deallocate(s);
 }
-}  // namespace fnv_00567490
+}  // namespace fnv_SetScale
 
-namespace s5679f0 {
+namespace GetOwnershipRank_Class {
 
 struct Process
 {
@@ -39188,14 +39233,14 @@ Faction* BGSEncounterZone_GetNoZone();
 struct Owner
 {
     Process* BSFile_GetDevice();
-    LocalNiPointer<Actor>* FUN_00568e50();
-    Faction* FUN_00567d20();
-    Class* FUN_008d6f30();
+    LocalNiPointer<Actor>* TESObjectREFR_GetTeleport();
+    Faction* TESObjectREFR_GetEncounterZone();
+    Class* GetParentCell_008d6f30_2();
     int TESObjectREFR_GetOwnershipRank();
 };
 
 // @fnv 0x005679f0
-// src: XBOX_PDB 0x005679f0
+// src: XBOX_RETAIL_PDB 0x005679f0
 // pdb: TESObjectREFR::GetOwnershipRank | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: irank, pTel, pzone
 int Owner::TESObjectREFR_GetOwnershipRank()
@@ -39203,17 +39248,17 @@ int Owner::TESObjectREFR_GetOwnershipRank()
     int iResult = BSFile_GetDevice()->ExtraDataList_GetRank();
     if (iResult == -1)
     {
-        LocalNiPointer<Actor>* pspLeader = FUN_00568e50();
+        LocalNiPointer<Actor>* pspLeader = TESObjectREFR_GetTeleport();
         if (pspLeader && *pspLeader)
             iResult = reinterpret_cast<Process*>(static_cast<Actor*>(*pspLeader)->BSFile_GetDevice())->ExtraDataList_GetRank();
     }
     if (iResult == -1)
     {
-        Faction* pkFaction = FUN_00567d20();
+        Faction* pkFaction = TESObjectREFR_GetEncounterZone();
         if (pkFaction && pkFaction != BGSEncounterZone_GetNoZone())
             iResult = pkFaction->BGSEncounterZone_QOwnerFactionRank();
-        if (iResult == -1 && FUN_008d6f30())
-            iResult = FUN_008d6f30()->TESObjectCELL_GetOwnershipRank();
+        if (iResult == -1 && GetParentCell_008d6f30_2())
+            iResult = GetParentCell_008d6f30_2()->TESObjectCELL_GetOwnershipRank();
     }
     if (iResult == -1)
         iResult = 0;
@@ -39222,20 +39267,20 @@ int Owner::TESObjectREFR_GetOwnershipRank()
 
 }
 
-namespace fnv_00567e10 {
+namespace fnv_GetCalcLevel {
 using ::PlayerCharacter;
 
 extern PlayerCharacter* g_thePlayer;
 
-class GlobalObject2_0040c150
+class SettingT_GameSettingCollection_GlobalObject2
 {
   public:
     int* Int();
 };
 
-extern GlobalObject2_0040c150 g_011ca2b0;
-extern GlobalObject2_0040c150 g_011ca31c;
-extern int DAT_011ca420;
+extern SettingT_GameSettingCollection_GlobalObject2 iCalcLevelAdjustUp;
+extern SettingT_GameSettingCollection_GlobalObject2 iCalcLevelAdjustDown;
+extern int g_iCalcLevelShiftCounter;
 
 void* BGSEncounterZone_GetNoZone();
 
@@ -39245,22 +39290,22 @@ class LevelObj
     unsigned short BGSEncounterZone_QZoneLevel();
 };
 
-struct FUN_00567e10_shell
+struct GetCalcLevel_Class
 {
-    LevelObj* FUN_00567d20();
+    LevelObj* TESObjectREFR_GetEncounterZone();
     unsigned int TESObjectREFR_GetCalcLevel(bool abAllowShift);
 };
 
 // Returns the object's or player's level, optionally adjusts it using three globals, then clamps the result to at least 1.
 // @fnv 0x00567e10
-// src: XBOX_PDB 0x00567e10
+// src: XBOX_RETAIL_PDB 0x00567e10
 // pdb: TESObjectREFR::GetCalcLevel | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abAllowShift
 // pdb locals: iretval, pzone
-unsigned int FUN_00567e10_shell::TESObjectREFR_GetCalcLevel(bool abAllowShift)
+unsigned int GetCalcLevel_Class::TESObjectREFR_GetCalcLevel(bool abAllowShift)
 {
     unsigned int result = 0;
-    LevelObj* object = FUN_00567d20();
+    LevelObj* object = TESObjectREFR_GetEncounterZone();
 
     if (object != 0 && object != (LevelObj*)BGSEncounterZone_GetNoZone())
         result = object->BGSEncounterZone_QZoneLevel();
@@ -39269,17 +39314,17 @@ unsigned int FUN_00567e10_shell::TESObjectREFR_GetCalcLevel(bool abAllowShift)
 
     if (abAllowShift)
     {
-        if (++DAT_011ca420 > *g_011ca2b0.Int())
-            DAT_011ca420 = *g_011ca31c.Int() * -1;
-        result += DAT_011ca420;
+        if (++g_iCalcLevelShiftCounter > *iCalcLevelAdjustUp.Int())
+            g_iCalcLevelShiftCounter = *iCalcLevelAdjustDown.Int() * -1;
+        result += g_iCalcLevelShiftCounter;
     }
     if (result < 1)
         result = 1;
     return result;
 }
-}  // namespace fnv_00567e10
+}  // namespace fnv_GetCalcLevel
 
-struct FUN_00568680_shell : public TESObjectREFR
+struct IsFurniture_Class : public TESObjectREFR
 {
     bool TESObjectREFR_IsFurniture();
 };
@@ -39287,19 +39332,19 @@ struct FUN_00568680_shell : public TESObjectREFR
 void* __fastcall _FNV_GetObjectReference(void*);
 
 // @fnv 0x00568680
-// src: XBOX_PDB 0x00568680
+// src: XBOX_DEBUG_PDB 0x00568680
 // pdb: TESObjectREFR::IsFurniture | TESObjectREFR.obj | debug, upstream name already matches, high
-bool FUN_00568680_shell::TESObjectREFR_IsFurniture()
+bool IsFurniture_Class::TESObjectREFR_IsFurniture()
 {
     if (*(int*)((char*)this + 0x20) && (::_FNV_GetFormType)(_FNV_GetObjectReference(this)) == 0x27)
         return true;
     return false;
 }
 
-namespace s5693d0 {
+namespace GetXTarget_Class {
 
-extern int DAT_011ca244;
-extern int DAT_011ca248;
+extern int g_pAlternateCombatMarker;
+extern int g_pCombatMarker_011ca248;
 
 struct Entry
 {
@@ -39315,18 +39360,18 @@ struct Owner
 
 // Returns the value from the entry if the owner's state matches one of two global constants, otherwise returns 0.
 // @fnv 0x005693d0
-// src: COMMUNITY 0x005693d0
+// src: XBOX_DEBUG_PDB 0x005693d0
 // pdb: TESObjectREFR::GetXTarget | TESObjectREFR.obj | debug, upstream name already matches, high
 int Owner::TESObjectREFR_GetXTarget()
 {
-    if (BGSSaveFormBuffer_GetForm() != DAT_011ca244 && BGSSaveFormBuffer_GetForm() != DAT_011ca248)
+    if (BGSSaveFormBuffer_GetForm() != g_pAlternateCombatMarker && BGSSaveFormBuffer_GetForm() != g_pCombatMarker_011ca248)
         return 0;
     return BSFile_GetDevice()->ExtraDataList_GetXTarget();
 }
 
 }
 
-struct FUN_005694c0_shell : public TESObjectREFR
+struct CheckUsesExternalEmittance_Class : public TESObjectREFR
 {
     bool TESObjectREFR_CheckUsesExternalEmittance();
 };
@@ -39344,10 +39389,10 @@ struct TESObjectREFR_Emittance : public TESObjectREFR
 
 // Returns true when form type is 0x1e with an owner form, or the virtual check succeeds.
 // @fnv 0x005694c0
-// src: XBOX_PDB 0x005694c0
+// src: XBOX_RETAIL_PDB 0x005694c0
 // pdb: TESObjectREFR::CheckUsesExternalEmittance | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb locals: bemits
-bool FUN_005694c0_shell::TESObjectREFR_CheckUsesExternalEmittance()
+bool CheckUsesExternalEmittance_Class::TESObjectREFR_CheckUsesExternalEmittance()
 {
     bool bemits = false;
     if (_FNV_GetObjectReference(this))
@@ -39370,7 +39415,7 @@ bool FUN_005694c0_shell::TESObjectREFR_CheckUsesExternalEmittance()
     return bemits;
 }
 
-namespace s569840 {
+namespace GetMultiBoundData_Class {
 
 struct Entry
 {
@@ -39386,7 +39431,7 @@ struct Owner
 
 // Returns the value from the entry if the owner flag is set, otherwise returns 0.
 // @fnv 0x00569840
-// src: COMMUNITY 0x00569840
+// src: XBOX_DEBUG_PDB 0x00569840
 // pdb: TESObjectREFR::GetMultiBoundData | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: pdata
 int Owner::TESObjectREFR_GetMultiBoundData()
@@ -39399,7 +39444,7 @@ int Owner::TESObjectREFR_GetMultiBoundData()
 
 }
 
-namespace fnv_0056a4a0 {
+namespace fnv_UpdateLightDescriptors {
 struct PosX
 {
     float x, y, z;
@@ -39434,16 +39479,16 @@ struct SubX
 struct LightDataX
 {
     float CombatTimer_GetTargetTime();
-    float AStarSearch_EvaluateValue_006a7f50();
-    float FUN_0084d030();
-    float FUN_00488d50();
+    float GetX_006a7f50();
+    float BSPerformanceTimer_Start();
+    float GetTime();
     unsigned BGSSaveFormBuffer_GetForm();
     float ActorPackage_GetPackageStartTime();
-    float FUN_0047c860();
+    float GetHealthRegeneration();
     bool GetMaskedValue4();
     bool ImpactDecalData_GetIsAlphaBlend();
     bool ImpactDecalData_GetIsParallax();
-    float FUN_004a7bd0();
+    float GetRadius();
     bool DecalData_GetParallaxPasses();
 };
 struct LightX
@@ -39456,7 +39501,7 @@ struct LightX
 struct RefX
 {
     LightX* BGSSaveFormBuffer_GetForm();
-    float TESObjectREFR_GetScale_00567400();
+    float GetScale_00567400();
 };
 struct EntryX
 {
@@ -39466,9 +39511,9 @@ struct EntryX
 };
 struct IterX
 {
-    bool FUN_008256d0();
-    EntryX** FUN_006815c0();
-    IterX* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    EntryX** GetItem_Class_006815c0();
+    IterX* BSstrcat_00726070();
 };
 struct ListX
 {
@@ -39509,7 +39554,7 @@ struct MgrX
 {
     void TESObjectCELL_AddDecal(DescX* arDecalData, int aeDecalType, int abForceAdd);
 };
-float __cdecl FUN_00476b70(float afMin, float afMax);
+float __cdecl RandomFloat_00476b70(float afMin, float afMax);
 // 0x0056a4a0 submits TESObjectREFR lights; the shared header lacks this method.
 struct ReferenceLightSubmission : ::TESObjectREFR
 {
@@ -39519,12 +39564,12 @@ struct ReferenceLightSubmission : ::TESObjectREFR
 // @fnv 0x0056a4a0
 void ReferenceLightSubmission::UpdateLightDescriptors(int iArg)
 {
-    ((void (__thiscall *)(::TESObjectREFR*))FNV2062_Reference_FUN_0056a8d0)(this);
+    ((void (__thiscall *)(::TESObjectREFR*))TESObjectREFR_RemoveDecals_0056a8d0)(this);
     IterX* pkIter = ((ListX*)GetExtraData())->ExtraDataList_GetDecalRefs();
-    while (pkIter && !pkIter->FUN_008256d0())
+    while (pkIter && !pkIter->IsEmpty_Class_008256d0())
     {
-        EntryX* pkEntry = *pkIter->FUN_006815c0();
-        pkIter = pkIter->FUN_00726070();
+        EntryX* pkEntry = *pkIter->GetItem_Class_006815c0();
+        pkIter = pkIter->BSstrcat_00726070();
         DescX kDesc;
         kDesc.kPos = pkEntry->m4;
         kDesc.kWorldPosition = pkEntry->m10;
@@ -39537,26 +39582,26 @@ void ReferenceLightSubmission::UpdateLightDescriptors(int iArg)
         if (kDesc.pkLight->BGSTextureSet_HasDecalData())
         {
             LightDataX* pkDataVal = kDesc.pkLight->BGSTextureSet_GetDecalData();
-            kDesc.m38 = FUN_00476b70(pkDataVal->AStarSearch_EvaluateValue_006a7f50(), pkDataVal->CombatTimer_GetTargetTime());
-            kDesc.m3c = FUN_00476b70(pkDataVal->FUN_00488d50(), pkDataVal->FUN_0084d030());
+            kDesc.m38 = RandomFloat_00476b70(pkDataVal->GetX_006a7f50(), pkDataVal->CombatTimer_GetTargetTime());
+            kDesc.m3c = RandomFloat_00476b70(pkDataVal->GetTime(), pkDataVal->BSPerformanceTimer_Start());
             kDesc.kColor = ColorX((unsigned char)(pkDataVal->BGSSaveFormBuffer_GetForm() & 0xff) / 255.0,
                                   (unsigned char)(((unsigned short)pkDataVal->BGSSaveFormBuffer_GetForm() >> 8) & 0xff) / 255.0,
                                   (unsigned char)((pkDataVal->BGSSaveFormBuffer_GetForm() >> 16) & 0xff) / 255.0);
             kDesc.m40 = pkDataVal->ActorPackage_GetPackageStartTime();
-            kDesc.m54 = pkDataVal->FUN_0047c860();
+            kDesc.m54 = pkDataVal->GetHealthRegeneration();
             kDesc.b74 = pkDataVal->GetMaskedValue4();
             kDesc.b75 = pkDataVal->ImpactDecalData_GetIsAlphaBlend();
             if (pkDataVal->ImpactDecalData_GetIsParallax())
             {
                 kDesc.b73 = true;
-                kDesc.m4c = pkDataVal->FUN_004a7bd0();
+                kDesc.m4c = pkDataVal->GetRadius();
                 kDesc.b76 = pkDataVal->DecalData_GetParallaxPasses();
             }
         }
         else
         {
             float fRatio5 = (float)(pkGeom9->v98() / pkGeom9->v94());
-            float fScaleTmp = pkEntry->m0->TESObjectREFR_GetScale_00567400();
+            float fScaleTmp = pkEntry->m0->GetScale_00567400();
             kDesc.m38 = fRatio5 * 128.0 * fScaleTmp;
             kDesc.m3c = fRatio5 * 128.0 * fScaleTmp;
             kDesc.m40 = 48.0f;
@@ -39567,12 +39612,12 @@ void ReferenceLightSubmission::UpdateLightDescriptors(int iArg)
         ((MgrX*)GetParentCell())->TESObjectCELL_AddDecal(&kDesc, 4, 0);
     }
 }
-}  // namespace fnv_0056a4a0
+}  // namespace fnv_UpdateLightDescriptors
 
-namespace fnv_0056ad80 {
+namespace fnv_GetPackageStartLocationInteriorCell {
 struct Other
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct Result
 {
@@ -39588,19 +39633,19 @@ struct Thing
     int TESObjectREFR_GetPackageStartLocationInteriorCell();
 };
 // @fnv 0x0056ad80
-// src: XBOX_PDB 0x0056ad80
+// src: XBOX_RETAIL_PDB 0x0056ad80
 // pdb: TESObjectREFR::GetPackageStartLocationInteriorCell | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pLoc
 int Thing::TESObjectREFR_GetPackageStartLocationInteriorCell()
 {
     Result* result = BSFile_GetDevice()->ExtraDataList_GetPackageStartLocation();
-    if (result != 0 && result->m_ptr != 0 && result->m_ptr->FUN_00401170() == 0x39)
+    if (result != 0 && result->m_ptr != 0 && result->m_ptr->GetFormType_00401170() == 0x39)
         return (int)result->m_ptr;
     return 0;
 }
-}  // namespace fnv_0056ad80
+}  // namespace fnv_GetPackageStartLocationInteriorCell
 
-namespace fnv_0056add0 {
+namespace fnv_GetPackageStartLocationCoord {
 struct Extra
 {
     int* ExtraDataList_GetPackageStartLocation();
@@ -39738,9 +39783,9 @@ struct Obj
     int* Actor_GetStartLocationOrPosition();
 };
 
-// Returns one int past the pointer from FUN_00418b70, or the value from vGet when that pointer is null.
+// Returns one int past the pointer from GetPackageStartLocation, or the value from vGet when that pointer is null.
 // @fnv 0x0056add0
-// src: COMMUNITY 0x0056add0
+// src: XBOX_RETAIL_PDB 0x0056add0
 // pdb: TESObjectREFR::GetPackageStartLocationCoord | TESObjectREFR.obj | retail, call graph, high
 // pdb locals: pLoc
 int* Obj::Actor_GetStartLocationOrPosition()
@@ -39752,9 +39797,9 @@ int* Obj::Actor_GetStartLocationOrPosition()
     }
     return vGet();
 }
-}  // namespace fnv_0056add0
+}  // namespace fnv_GetPackageStartLocationCoord
 
-namespace s56ae10 {
+namespace SetPackageStartLocation_Class {
 
 struct Entry
 {
@@ -39788,9 +39833,9 @@ class Owner
     void TESObjectREFR_SetPackageStartLocation(int apWorld, int apIntCell, int aPt, float afzrotation);
 };
 
-// Calls FUN_0041ad00 on the entry returned by FUN_005d43c0 with the given arguments, then sets flag 0x800 on the owner.
+// Calls SetPackageStartLocation on the entry returned by GetDevice with the given arguments, then sets flag 0x800 on the owner.
 // @fnv 0x0056ae10
-// src: XBOX_PDB 0x0056ae10
+// src: XBOX_RETAIL_PDB 0x0056ae10
 // pdb: TESObjectREFR::SetPackageStartLocation | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apWorld, apIntCell, aPt, afzrotation
 void Owner::TESObjectREFR_SetPackageStartLocation(int apWorld, int apIntCell, int aPt, float afzrotation)
@@ -40065,9 +40110,9 @@ struct WaterBaseObject
     bool IsCellWater();
 };
 void WaterWarning(const char*, ...);
-extern float DAT_01013d84;
-extern float DAT_01018bfc;
-extern float DAT_011b153c;
+extern float kFloat_500_01013d84;
+extern float kFloat_2048_01018bfc;
+extern float g_fRadiusF14;
 struct WaterRef
 {
     virtual void Slot000();
@@ -40203,7 +40248,7 @@ struct WaterRef
 };
 // Creates and adds a rigid body for cell water or a placeable object's collision shape.
 // @fnv 0x0056c8f0
-// src: XBOX_PDB 0x0056c8f0
+// src: XBOX_RETAIL_PDB 0x0056c8f0
 // pdb: TESObjectREFR::InitHavokForPlaceableWater | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pw, pflags, info, bvShape, phantomShape, loc, pcollobj, niMin, halfExtents, pbox, niExtents, niMax, hkquat, position, ifilterset, rigidBody, pcoll, quat, pcol, pwo, pshape
 void WaterRef::TESObjectREFR_InitHavokForPlaceableWater()
@@ -40217,10 +40262,10 @@ void WaterRef::TESObjectREFR_InitHavokForPlaceableWater()
         WaterBoundsPoint3 boundsMax;
         GetBoundsMin(boundsMin);
         GetBoundsMax(boundsMax);
-        WaterPoint3 halfExtents(DAT_01018bfc, DAT_01018bfc, DAT_01013d84);
+        WaterPoint3 halfExtents(kFloat_2048_01018bfc, kFloat_2048_01018bfc, kFloat_500_01013d84);
         WaterVector4 boxExtents;
         ConvertWaterPoint(boxExtents, halfExtents);
-        WaterBoxShape* box = new WaterBoxShape(boxExtents, DAT_011b153c);
+        WaterBoxShape* box = new WaterBoxShape(boxExtents, g_fRadiusF14);
         WaterTransform* transform = new WaterTransform;
         WaterTransformedShape* shape = new WaterTransformedShape((WaterShape*)box, transform);
         WaterRigidBodyInfo info;
@@ -40302,11 +40347,11 @@ void WaterRef::TESObjectREFR_InitHavokForPlaceableWater()
     }
 }
 
-struct FUN_00a6df40_Obj
+struct NiQuaternion_View
 {
-    void FUN_00a6df40(void* rot);
+    void FromRotation(void* rot);
 };
-struct FUN_0056d230_Class
+struct GetRotate_Class
 {
     int unk00;
     int unk04;
@@ -40322,54 +40367,55 @@ struct FUN_0056d230_Class
     int unk2C;
     int unk30;
     int unk34;
-    void NiAVObject_GetRotate(FUN_00a6df40_Obj* kQuat);
+    void NiAVObject_GetRotate(NiQuaternion_View* kQuat);
 };
 // @fnv 0x0056d230
-// src: COMMUNITY 0x0056d230
+// src: XBOX_DEBUG_PDB 0x0056d230
 // pdb: NiAVObject::GetRotate | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: kQuat
-void FUN_0056d230_Class::NiAVObject_GetRotate(FUN_00a6df40_Obj* kQuat)
+void GetRotate_Class::NiAVObject_GetRotate(NiQuaternion_View* kQuat)
 {
-    kQuat->FUN_00a6df40(&unk34);
+    kQuat->FromRotation(&unk34);
 }
 
-namespace fnv_0056e180 {
-struct FUN_0056e1e0
+namespace fnv_hkPhantomCinfo {
+struct hkWorldObjectCinfo
 {
     int unk00;
     int unk04;
-    FUN_0056e1e0();
-    ~FUN_0056e1e0();
+    hkWorldObjectCinfo();
+    ~hkWorldObjectCinfo();
 };
 
-struct FUN_005407b0
+struct SetFlag_Class
 {
     int unk00;
-    FUN_005407b0(int iMode);
+    SetFlag_Class(int iMode);
 };
 
-struct FUN_0056e180 : FUN_0056e1e0
+struct hkPhantomCinfo : hkWorldObjectCinfo
 {
-    FUN_005407b0 m_kList;
-    FUN_0056e180();
+    SetFlag_Class m_kList;
+    hkPhantomCinfo();
 };
 
 // @fnv 0x0056e180
+// src: XBOX_DEBUG_PDB 0x0056e180
 // pdb: hkPhantomCinfo::hkPhantomCinfo | TESObjectREFR.obj | debug, object-file gap fill, medium
-FUN_0056e180::FUN_0056e180() : m_kList(2)
+hkPhantomCinfo::hkPhantomCinfo() : m_kList(2)
 {}
-}  // namespace fnv_0056e180
+}  // namespace fnv_hkPhantomCinfo
 
-struct FUN_0056e900_cls
+struct hkSphereRepShapeCinfo
 {
     void Step();
-    FUN_0056e900_cls* hkSphereRepShapeCinfo_ctor();
+    hkSphereRepShapeCinfo* hkSphereRepShapeCinfo_ctor();
 };
 
 // @fnv 0x0056e900
 // src: XBOX_DEBUG_PDB 0x0056e900
 // pdb: hkSphereRepShapeCinfo::hkSphereRepShapeCinfo | TESObjectREFR.obj | debug, call graph (shared callers), high
-FUN_0056e900_cls* FUN_0056e900_cls::hkSphereRepShapeCinfo_ctor()
+hkSphereRepShapeCinfo* hkSphereRepShapeCinfo::hkSphereRepShapeCinfo_ctor()
 {
     Step();
     return this;
@@ -40388,7 +40434,7 @@ struct Box
     int unk20;
 };
 
-namespace s56eab0 {
+namespace NiTransform_View {
 
 using ::NiPoint3;
 
@@ -40651,8 +40697,8 @@ struct Controller : HeapObject
 
 struct Package
 {
-    int FUN_00726070();
-    NiPoint3 FUN_00413fc0();
+    int BSstrcat_00726070();
+    NiPoint3 GetRadii();
 };
 
 struct LayerHolder
@@ -40672,29 +40718,29 @@ struct Cell
 };
 
 void NI2HK(hkVector4& arhkTran, const NiPoint3& arNiTran);
-float NI2HK_004a3e90(float fValue);
+float xClampHeight_004a3e90(float fValue);
 void NI2HK_00561500(Quaternion& arhkQ, hkVector4& arNiQ);
 
-}  // namespace s56eab0
+}  // namespace NiTransform_View
 
 // Creates a physics rigid body for the actor's 3D node using a shape derived from its package type and attaches it to the physics world.
 // @fnv 0x0056eab0
-// src: XBOX_PDB 0x0056eab0
+// src: XBOX_RETAIL_PDB 0x0056eab0
 // pdb: TESObjectREFR::InitHavokForCollisionObject | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pprim, pw, trn, transform, pflags, pcoll, info, elayer, UpdateData, hkrot, prb, hkvec, pdata, pshape, hkpos, ifilterset, nirot, halfextents
 void Actor::TESObjectREFR_InitHavokForCollisionObject()
 {
-    using namespace s56eab0;
-    using s56eab0::Package;
-    using s56eab0::Process;
-    using s56eab0::Cell;
-    using s56eab0::hkVector4;
-    using s56eab0::Motion;
-    using s56eab0::NI2HK;
-    using s56eab0::NI2HK_004a3e90;
-    using s56eab0::NI2HK_00561500;
+    using namespace NiTransform_View;
+    using NiTransform_View::Package;
+    using NiTransform_View::Process;
+    using NiTransform_View::Cell;
+    using NiTransform_View::hkVector4;
+    using NiTransform_View::Motion;
+    using NiTransform_View::NI2HK;
+    using NiTransform_View::xClampHeight_004a3e90;
+    using NiTransform_View::NI2HK_00561500;
     Package* pkPackage = reinterpret_cast<Process*>(BSFile_GetDevice())->ExtraDataList_GetPrimitive();
-    void* pvWorld = FUN_008d6f30() ? reinterpret_cast<Cell*>(FUN_008d6f30())->TESObjectCELL_GetbhkWorld() : 0;
+    void* pvWorld = GetParentCell_008d6f30_2() ? reinterpret_cast<Cell*>(GetParentCell_008d6f30_2())->TESObjectCELL_GetbhkWorld() : 0;
     if (pvWorld && pkPackage)
     {
         Shape* pkShape = 0;
@@ -40708,21 +40754,21 @@ void Actor::TESObjectREFR_InitHavokForCollisionObject()
         kBound.m_kBoundsBox = TESObjectREFR_GetOrientation();
         reinterpret_cast<NiPoint3&>(kBound.m_kCenter) = reinterpret_cast<const NiPoint3&>(*static_cast<const Actor*>(this)->GetPos());
         kBound.m_fBoundRadius = 1.0f;
-        switch (pkPackage->FUN_00726070())
+        switch (pkPackage->BSstrcat_00726070())
         {
         case 3: {
-            NiPoint3 kSize = pkPackage->FUN_00413fc0();
+            NiPoint3 kSize = pkPackage->GetRadii();
             kSize.y = 0.01f;
             NI2HK(m_kPoint2, kSize);
             pkShape = new CenteredPointBounds(m_kPoint2);
             break;
         }
         case 1:
-            NI2HK(m_kPoint2, pkPackage->FUN_00413fc0());
+            NI2HK(m_kPoint2, pkPackage->GetRadii());
             pkShape = new CenteredPointBounds(m_kPoint2);
             break;
         case 2:
-            pkShape = new SphereShape(NI2HK_004a3e90(pkPackage->FUN_00413fc0().x), 0);
+            pkShape = new SphereShape(xClampHeight_004a3e90(pkPackage->GetRadii().x), 0);
             break;
         }
         RigidBodyInfo kInfo;
@@ -40753,7 +40799,7 @@ void Actor::TESObjectREFR_InitHavokForCollisionObject()
 }
 
 
-namespace fnv_0056f700 {
+namespace fnv_UpdateReference3D {
 class ObjRef
 {
   public:
@@ -40765,12 +40811,12 @@ class UpdData;
 class Ref;
 
 using ::ExtraDataList;
-extern void FNV2062_ExtraDataList_FUN_0041fbe0_target();
-#undef FNV2062_ExtraDataList_FUN_0041fbe0
-#define FNV2062_ExtraDataList_FUN_0041fbe0 ((void* (__thiscall *)(ExtraDataList*))FNV2062_ExtraDataList_FUN_0041fbe0_target)
-extern void FNV2062_ExtraDataList_FUN_00422bc0_target();
-#undef FNV2062_ExtraDataList_FUN_00422bc0
-#define FNV2062_ExtraDataList_FUN_00422bc0 ((void (__thiscall *)(ExtraDataList*, Ref*))FNV2062_ExtraDataList_FUN_00422bc0_target)
+extern void FNV2062_ExtraDataList_GetPrimitive_target();
+#undef GetPrimitive
+#define GetPrimitive ((void* (__thiscall *)(ExtraDataList*))FNV2062_ExtraDataList_GetPrimitive_target)
+extern void FNV2062_ExtraDataList_RestoreSavedHavokData_target();
+#undef RestoreSavedHavokData
+#define RestoreSavedHavokData ((void (__thiscall *)(ExtraDataList*, Ref*))FNV2062_ExtraDataList_RestoreSavedHavokData_target)
 
 class UpdData
 {
@@ -40779,35 +40825,35 @@ class UpdData
     void NiUpdateData(float, bool, bool);
 };
 
-class Obj011c3b3c
+class ModelLoader_View
 {
   public:
     bool ModelLoader_IsReferenceQueued(Ref*);
     void ModelLoader_QueueReference(Ref*, void*);
 };
 
-class Obj011dea10
+class TES_View
 {
   public:
     void* TES_GetCellPriority(void*);
 };
 
-class Obj011e0e80
+class ProcessLists
 {
   public:
     void RemoveActorFromTempChangeList(void*);
 };
 
-class Obj011ddf38
+class g_BGSSaveLoadGame_Class
 {
   public:
     bool IsLoading();
 };
 
-extern "C" char DAT_011c3b3c;
-extern "C" char DAT_011dea10;
-extern "C" char DAT_011e0e80;
-extern "C" char DAT_011ddf38;
+extern "C" char g_modelLoader_011c3b3c;
+extern "C" char g_TES_011dea10;
+extern "C" char g_processLists_011e0e80_2;
+extern "C" char g_BGSSaveLoadGame_011ddf38;
 
 void __cdecl Script_InitActionList(Ref*, ExtraDataList*);
 bool __cdecl Script_SetActionFlag(Ref*, ExtraDataList*, unsigned int);
@@ -40977,7 +41023,7 @@ class Ref
 
 // Updates the reference's 3D data and extra data, handling disabled or deleted states and calling global update functions.
 // @fnv 0x0056f700
-// src: XBOX_PDB 0x0056f700
+// src: XBOX_RETAIL_PDB 0x0056f700
 // pdb: TESObjectREFR::UpdateReference3D | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: tempAutoEvent, bskipmarker, pactor, UpdateData, bactor
 void Ref::TESObjectREFR_UpdateReference3D()
@@ -40989,7 +41035,7 @@ void Ref::TESObjectREFR_UpdateReference3D()
     }
     if (!Get3DSimple() || TESObjectREFR_HasTemp3D())
     {
-        if (!((Obj011c3b3c*)*(void**)&DAT_011c3b3c)->ModelLoader_IsReferenceQueued(this) && !IsDeleted() && !flag)
+        if (!((ModelLoader_View*)*(void**)&g_modelLoader_011c3b3c)->ModelLoader_IsReferenceQueued(this) && !IsDeleted() && !flag)
         {
             if (!GetDisabled())
             {
@@ -40999,15 +41045,15 @@ void Ref::TESObjectREFR_UpdateReference3D()
                     if (p)
                     {
                         p->v144();
-                        ((Obj011e0e80*)&DAT_011e0e80)->RemoveActorFromTempChangeList(p);
+                        ((ProcessLists*)&g_processLists_011e0e80_2)->RemoveActorFromTempChangeList(p);
                     }
                 }
-                ((Obj011c3b3c*)*(void**)&DAT_011c3b3c)
-                    ->ModelLoader_QueueReference(this, ((Obj011dea10*)*(void**)&DAT_011dea10)->TES_GetCellPriority(GetTarget(0, 1)));
+                ((ModelLoader_View*)*(void**)&g_modelLoader_011c3b3c)
+                    ->ModelLoader_QueueReference(this, ((TES_View*)*(void**)&g_TES_011dea10)->TES_GetCellPriority(GetTarget(0, 1)));
             }
             else
             {
-                if (!((Obj011ddf38*)*(void**)&DAT_011ddf38)->IsLoading())
+                if (!((g_BGSSaveLoadGame_Class*)*(void**)&g_BGSSaveLoadGame_011ddf38)->IsLoading())
                 {
                     Script_InitActionList(this, GetExtraData());
                     Script_SetActionFlag(this, GetExtraData(), 0x1000);
@@ -41025,7 +41071,7 @@ void Ref::TESObjectREFR_UpdateReference3D()
         {
             Ref* p2 = this;
             p2->Actor_CreateDismemberedLimbs();
-            (FNV2062_ExtraDataList_FUN_00422bc0)(GetExtraData(), this);
+            (RestoreSavedHavokData)(GetExtraData(), this);
         }
         v113();
         if (b)
@@ -41035,18 +41081,18 @@ void Ref::TESObjectREFR_UpdateReference3D()
         }
         else
         {
-            (FNV2062_ExtraDataList_FUN_00422bc0)(GetExtraData(), this);
+            (RestoreSavedHavokData)(GetExtraData(), this);
         }
     }
     else
     {
-        if ((FNV2062_ExtraDataList_FUN_0041fbe0)(GetExtraData()))
+        if ((GetPrimitive)(GetExtraData()))
         {
             v113();
         }
     }
 }
-}  // namespace fnv_0056f700
+}  // namespace fnv_UpdateReference3D
 
 using ::NiAVObject;
 using ::TESForm;
@@ -41073,7 +41119,7 @@ struct NiAVObject_VTable
 
 // Checks fade-node results while following successive pointers; for a resolved reference with object form type 0x29, recurses using the next pointer.
 // @fnv 0x0056f930
-// src: XBOX_PDB 0x0056f930
+// src: XBOX_RETAIL_PDB 0x0056f930
 // pdb: TESObjectREFR::FindReferenceFor3D | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apAVObjectIn
 // pdb locals: p1stPerson, pretref, p3D, pfadenode, pparentref
@@ -41115,10 +41161,10 @@ TESObjectREFR* __cdecl TESObjectREFR_FindReferenceFor3D(NiAVObject* apAVObjectIn
     return pretref;
 }
 
-namespace fnv_00570f70 {
+namespace fnv_Set3DSimple {
 struct FormX
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct ExtraListX
 {
@@ -41137,9 +41183,9 @@ struct AuxX
 {
     void TaskQueueInterface_QueueHavokDetach();
 };
-AuxX* __stdcall FUN_004537b0(void* p);
-extern FormX* DAT_011ca238;
-extern FormX* DAT_011ca23c;
+AuxX* __stdcall GetInstance_004537b0(void* p);
+extern FormX* markerB_011ca238;
+extern FormX* markerA_011ca23c;
 
 struct Obj570
 {
@@ -41264,7 +41310,7 @@ struct Obj570
 
 // Selects manager calls for special objects, conditionally calls extra-list methods for two form pointers, dispatches a handler, then passes the flag onward.
 // @fnv 0x00570f70
-// src: XBOX_PDB 0x00570f70
+// src: XBOX_RETAIL_PDB 0x00570f70
 // pdb: TESObjectREFR::Set3DSimple | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: ap3D
 void Obj570::TESObjectREFR_Set3DSimple(int ap3D)
@@ -41284,23 +41330,23 @@ void Obj570::TESObjectREFR_Set3DSimple(int ap3D)
     {
         if (BGSSaveFormBuffer_GetForm())
         {
-            if (BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x1c)
+            if (BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x1c)
             {
                 GetNavMeshObstacleManager(this)->NavMeshObstacleManager_OnDoorRemove();
             }
         }
     }
-    if (!ap3D && BGSSaveFormBuffer_GetForm() == DAT_011ca238)
+    if (!ap3D && BGSSaveFormBuffer_GetForm() == markerB_011ca238)
     {
         BSFile_GetDevice(0)->ExtraDataList_SetRoom();
     }
-    else if (!ap3D && BGSSaveFormBuffer_GetForm() == DAT_011ca23c)
+    else if (!ap3D && BGSSaveFormBuffer_GetForm() == markerA_011ca23c)
     {
         BSFile_GetDevice(0)->ExtraDataList_SetPortal();
     }
     if (AILinearTaskThreadManager_ShouldQueue3DTask())
     {
-        FUN_004537b0(this)->TaskQueueInterface_QueueHavokDetach();
+        GetInstance_004537b0(this)->TaskQueueInterface_QueueHavokDetach();
     }
     else
     {
@@ -41308,9 +41354,9 @@ void Obj570::TESObjectREFR_Set3DSimple(int ap3D)
     }
     TESObjectREFR_Set3DVerySimple(ap3D);
 }
-}  // namespace fnv_00570f70
+}  // namespace fnv_Set3DSimple
 
-namespace fnv_00572c80 {
+namespace fnv_CanBeMoved {
 
 
 extern TESDataHandler* g_dataHandler;
@@ -41318,27 +41364,27 @@ extern TESDataHandler* g_dataHandler;
 class Refr
 {
   public:
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* GetFormID_0084e3a0_2();
     Refr* BGSSaveFormBuffer_GetForm();
-    int FUN_00401170();
+    int GetFormType_00401170();
     bool TESObjectREFR_IsMarker();
 };
 
-struct FUN_00572c80_shell
+struct CanBeMoved_Class
 {
     bool TESObjectREFR_CanBeMoved();
 };
 
-// Returns true when FUN_00469860 returns true; otherwise 0x21, 0x25�0x27 return false, and 0x20 requires FUN_00444ed0 to return true.
+// Returns true when FormIDExists_00469860 returns true; otherwise 0x21, 0x25�0x27 return false, and 0x20 requires IsMarker to return true.
 // @fnv 0x00572c80
-// src: COMMUNITY 0x00572c80
+// src: XBOX_RETAIL_PDB 0x00572c80
 // pdb: TESObjectREFR::CanBeMoved | TESObjectREFR.obj | retail, upstream name already matches, high
-bool FUN_00572c80_shell::TESObjectREFR_CanBeMoved()
+bool CanBeMoved_Class::TESObjectREFR_CanBeMoved()
 {
-    if (g_dataHandler->FUN_00469860(((Refr*)this)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+    if (g_dataHandler->FormIDExists_00469860(((Refr*)this)->GetFormID_0084e3a0_2()))
         return true;
 
-    switch (((Refr*)this)->BGSSaveFormBuffer_GetForm()->FUN_00401170())
+    switch (((Refr*)this)->BGSSaveFormBuffer_GetForm()->GetFormType_00401170())
     {
     case 0x21:
     case 0x25:
@@ -41352,9 +41398,9 @@ bool FUN_00572c80_shell::TESObjectREFR_CanBeMoved()
     }
     return true;
 }
-}  // namespace fnv_00572c80
+}  // namespace fnv_CanBeMoved
 
-namespace s572e10 {
+namespace SetActionRef_Class {
 
 struct Entry
 {
@@ -41367,9 +41413,9 @@ struct Owner
     int TESObjectREFR_SetActionRef(int apRefIn);
 };
 
-// Looks up an Entry by iKey via FUN_005d43c0 and returns the result of calling FUN_0041b4b0 on that entry.
+// Looks up an Entry by iKey via GetDevice and returns the result of calling SetActionRef on that entry.
 // @fnv 0x00572e10
-// src: XBOX_PDB 0x00572e10
+// src: XBOX_DEBUG_PDB 0x00572e10
 // pdb: TESObjectREFR::SetActionRef | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apRefIn
 int Owner::TESObjectREFR_SetActionRef(int apRefIn)
@@ -41904,19 +41950,19 @@ struct ProcStub
     virtual void p518();
     virtual void p519();
     virtual void SetTarget(FormStub* a);
-    int GetLevel45cd60();
+    int GetNext();
 };
 
 struct DH572
 {
-    unsigned char Check572fa0();
+    unsigned char TESDataHandler_GetCheckingModels();
 };
 
 struct MyExtraList
 {
-    FormStub* GetOwner418220();
-    void SetOwner418c40(FormStub* apAnim);
-    void ClearOwner41adf0();
+    FormStub* GetAnimation();
+    void SetAnimPtr(FormStub* apAnim);
+    void RemoveAnimPtr();
 };
 
 struct ::Actor;
@@ -41987,21 +42033,21 @@ struct RefrStub
     virtual void b041();
     virtual void b042();
     virtual bool IsActor();
-    void Flag484b90(int aiChangeFlags);
+    void ForceChange(int aiChangeFlags);
     FormStub* TESObjectREFR_SetAnimation(FormStub* apAnim);
 };
 
-MyExtraList* __fastcall GetExtraList5d43c0(RefrStub* r);
+MyExtraList* __fastcall GetDevice_005d43c0_2(RefrStub* r);
 
 struct LevelStub
 {
-    int GetLevel45cd60();
+    int GetNext();
 };
 
 
 // Sets or clears the owner of a reference, routing through the actor's process when the process level is 0 or 1.
 // @fnv 0x00572e50
-// src: COMMUNITY 0x00572e50
+// src: XBOX_RETAIL_PDB 0x00572e50
 // pdb: TESObjectREFR::SetAnimation | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apAnim
 // pdb locals: pmobile, panim, pprocess, elevel
@@ -42013,7 +42059,7 @@ FormStub* RefrStub::TESObjectREFR_SetAnimation(FormStub* apAnim)
     if (actor)
     {
         if (apAnim)
-            Flag484b90(0x10000000);
+            ForceChange(0x10000000);
         else
             v4c(0x10000000);
     }
@@ -42022,10 +42068,10 @@ FormStub* RefrStub::TESObjectREFR_SetAnimation(FormStub* apAnim)
         ProcStub* proc = 0;
         if (((ProcStub*)actor->GetProcess()))
         {
-            int lvl = ((ProcStub*)actor->GetProcess())->GetLevel45cd60();
+            int lvl = ((ProcStub*)actor->GetProcess())->GetNext();
             if (lvl != 1 && lvl != 0 && apAnim)
                 ((void (__thiscall *)(::Actor*, int))MobileObject_ChangeProcessLevel)(actor, 0);
-            switch (((ProcStub*)actor->GetProcess())->GetLevel45cd60())
+            switch (((ProcStub*)actor->GetProcess())->GetNext())
             {
             case 0:
             case 1:
@@ -42039,20 +42085,20 @@ FormStub* RefrStub::TESObjectREFR_SetAnimation(FormStub* apAnim)
             return apAnim;
         }
     }
-    if (((DH572*)g_dataHandler)->Check572fa0())
+    if (((DH572*)g_dataHandler)->TESDataHandler_GetCheckingModels())
     {
     }
-    FormStub* cur = GetExtraList5d43c0(this)->GetOwner418220();
+    FormStub* cur = GetDevice_005d43c0_2(this)->GetAnimation();
     if (cur == apAnim)
         return apAnim;
     if (apAnim)
-        GetExtraList5d43c0(this)->SetOwner418c40(apAnim);
+        GetDevice_005d43c0_2(this)->SetAnimPtr(apAnim);
     else
-        GetExtraList5d43c0(this)->ClearOwner41adf0();
+        GetDevice_005d43c0_2(this)->RemoveAnimPtr();
     return apAnim;
 }
 
-namespace s5730d0 {
+namespace GetCauseofDeath_Class {
 
 struct Package
 {
@@ -42061,31 +42107,31 @@ struct Package
 
 struct Process
 {
-    Package* FUN_0042e8c0();
+    Package* GetDismemberedLimbs_0042e8c0();
 };
 
-}  // namespace s5730d0
+}  // namespace GetCauseofDeath_Class
 
-// Returns -1 when the package pointer is null; otherwise returns the result of FUN_0044edb0.
+// Returns -1 when the package pointer is null; otherwise returns the result of TESMain_GetThread.
 // @fnv 0x005730d0
-// src: XBOX_PDB 0x005730d0
+// src: XBOX_RETAIL_PDB 0x005730d0
 // pdb: TESObjectREFR::GetCauseofDeath | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: edeath, pextra
 int Actor::TESObjectREFR_GetCauseofDeath()
 {
-    using namespace s5730d0;
-    using s5730d0::Package;
-    using s5730d0::Process;
+    using namespace GetCauseofDeath_Class;
+    using GetCauseofDeath_Class::Package;
+    using GetCauseofDeath_Class::Process;
     int iType = -1;
-    Package* pkPackage = reinterpret_cast<Process*>(BSFile_GetDevice())->FUN_0042e8c0();
+    Package* pkPackage = reinterpret_cast<Process*>(BSFile_GetDevice())->GetDismemberedLimbs_0042e8c0();
     if (pkPackage)
         iType = pkPackage->TESMain_GetThread();
     return iType;
 }
 
 
-namespace fnv_00573f40 {
-extern "C" char DAT_011ca27c, DAT_011ca280, DAT_011e0e80, DAT_011dea10, DAT_011c3b3c, DAT_011dea3c;
+namespace fnv_Enable {
+extern "C" char xpActiA, xpActiB, g_processLists_011e0e80_2, g_TES_011dea10, g_modelLoader_011c3b3c, g_thePlayer_011dea3c_2;
 struct R;
 struct P
 {
@@ -42095,7 +42141,7 @@ struct P
     virtual void p3();
     virtual void p4();
     virtual void p5(R*, bool);
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 };
 struct N
 {
@@ -42103,9 +42149,9 @@ struct N
 };
 struct L
 {
-    bool FUN_008256d0();
-    R** FUN_006815c0();
-    L* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    R** GetItem_Class_006815c0();
+    L* BSstrcat_00726070();
 };
 struct E
 {
@@ -42116,7 +42162,7 @@ struct E
 bool __fastcall ExtraDataList_ShouldPopInWhenEnabledByParent(E*);
 struct F
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct C
 {
@@ -42125,7 +42171,7 @@ struct C
 };
 struct G
 {
-    bool FUN_004511e0(C*, int);
+    bool IsCellLoaded(C*, int);
     void* TES_GetCellPriority(C*, int);
 };
 struct H
@@ -42136,7 +42182,7 @@ struct H
 struct M
 {
     void ProcessLists_AddReference(R*, int, bool, bool, R*);
-    void FUN_0096e870(R*);
+    void AddActorToTempChangeList(R*);
 };
 struct Q
 {
@@ -42146,11 +42192,11 @@ struct S
 {
     void ShadowSceneNode_UpdateLight_0(void*);
 };
-S* __cdecl FUN_00450b80(unsigned);
-struct FUN_00906dc0
+S* __cdecl GetShadowSceneNodeForIndex_00450b80(unsigned);
+struct LowProcess_View
 {
     int pad[45];
-    FUN_00906dc0();
+    LowProcess_View();
 };
 struct R
 {
@@ -42307,67 +42353,67 @@ struct R
     virtual void v150();
     virtual void v151(float);
     virtual void v152();
-    bool FUN_00440da0();
+    bool GetDisabled_00440da0_2();
     void TESForm_SetDisabled(int);
-    C* FUN_008d6f30();
+    C* GetParentCell_008d6f30_2();
     E* BSFile_GetDevice();
     F* BGSSaveFormBuffer_GetForm();
-    P* FUN_008d8520();
-    void FUN_00407800(FUN_00906dc0*);
+    P* BSShaderNoLightingProperty_GetBaseTexture();
+    void SetLogDate(LowProcess_View*);
     void TESObjectREFR_AttachSound(bool);
-    bool FUN_00440d80();
+    bool IsDeleted_00440d80_2();
     bool TESObjectREFR_IsMarker();
     N* TESObjectREFR_GetLight();
     void Actor_EvaluatePackage(int, int);
     float TESObjectREFR_GetRadioStationRadius();
     L* TESObjectREFR_GetEnableStateChildList();
-    bool FUN_0056aa70();
+    bool GetEnableStateInverse();
     void TESObjectREFR_Disable();
     void TESForm_SetDisableFade(bool);
     void TESObjectREFR_Enable();
 };
 // @fnv 0x00573f40
-// src: XBOX_PDB 0x00573f40
+// src: XBOX_RETAIL_PDB 0x00573f40
 // pdb: TESObjectREFR::Enable | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pashpileref, plist, bload, pmob, plight, pactor, pchild
 void R::TESObjectREFR_Enable()
 {
-    if (FUN_00440da0())
+    if (GetDisabled_00440da0_2())
     {
         v50(true);
         TESForm_SetDisabled(0);
-        if (FUN_008d6f30() && v64())
-            FUN_008d6f30()->TESObjectCELL_RemoveScriptedRef(this);
+        if (GetParentCell_008d6f30_2() && v64())
+            GetParentCell_008d6f30_2()->TESObjectCELL_RemoveScriptedRef(this);
         R* i = BSFile_GetDevice()->ExtraDataList_GetAshPileRef();
-        if (i && BGSSaveFormBuffer_GetForm() != *(F**)&DAT_011ca27c && BGSSaveFormBuffer_GetForm() != *(F**)&DAT_011ca280)
+        if (i && BGSSaveFormBuffer_GetForm() != *(F**)&xpActiA && BGSSaveFormBuffer_GetForm() != *(F**)&xpActiB)
             i->TESObjectREFR_Enable();
         if (v64())
             v130(true);
         R* p = 0;
         if (v63())
             p = this;
-        if (p && !p->FUN_008d8520())
+        if (p && !p->BSShaderNoLightingProperty_GetBaseTexture())
         {
-            p->FUN_00407800(new FUN_00906dc0);
-            ((M*)&DAT_011e0e80)->ProcessLists_AddReference(p, 3, false, false, 0);
+            p->SetLogDate(new LowProcess_View);
+            ((M*)&g_processLists_011e0e80_2)->ProcessLists_AddReference(p, 3, false, false, 0);
         }
         bool h = false;
-        if (FUN_008d6f30() && (*(G**)&DAT_011dea10)->FUN_004511e0(FUN_008d6f30(), 0) && !v116() &&
-            !(*(H**)&DAT_011c3b3c)->ModelLoader_IsReferenceQueued(this))
+        if (GetParentCell_008d6f30_2() && (*(G**)&g_TES_011dea10)->IsCellLoaded(GetParentCell_008d6f30_2(), 0) && !v116() &&
+            !(*(H**)&g_modelLoader_011c3b3c)->ModelLoader_IsReferenceQueued(this))
         {
             h = true;
             if (p && p->v64())
-                ((M*)&DAT_011e0e80)->FUN_0096e870(p);
-            if (FUN_008d6f30()->TESObjectCELL_GetAttached())
+                ((M*)&g_processLists_011e0e80_2)->AddActorToTempChangeList(p);
+            if (GetParentCell_008d6f30_2()->TESObjectCELL_GetAttached())
                 TESObjectREFR_AttachSound(true);
-            if (!FUN_00440d80() && BGSSaveFormBuffer_GetForm() &&
-                (BGSSaveFormBuffer_GetForm()->FUN_00401170() == 30 || BGSSaveFormBuffer_GetForm()->FUN_00401170() == 21 || !TESObjectREFR_IsMarker()))
-                (*(H**)&DAT_011c3b3c)->ModelLoader_QueueReference(this, (*(G**)&DAT_011dea10)->TES_GetCellPriority(FUN_008d6f30(), 0), 0);
-            if (FUN_008d6f30()->TESObjectCELL_GetAttached() && v116() && BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 30)
+            if (!IsDeleted_00440d80_2() && BGSSaveFormBuffer_GetForm() &&
+                (BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 30 || BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 21 || !TESObjectREFR_IsMarker()))
+                (*(H**)&g_modelLoader_011c3b3c)->ModelLoader_QueueReference(this, (*(G**)&g_TES_011dea10)->TES_GetCellPriority(GetParentCell_008d6f30_2(), 0), 0);
+            if (GetParentCell_008d6f30_2()->TESObjectCELL_GetAttached() && v116() && BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 30)
             {
                 N* node = TESObjectREFR_GetLight();
                 if (node && node->Modelloader_GetReferencedThis())
-                    FUN_00450b80(0)->ShadowSceneNode_UpdateLight_0(node->Modelloader_GetReferencedThis());
+                    GetShadowSceneNodeForIndex_00450b80(0)->ShadowSceneNode_UpdateLight_0(node->Modelloader_GetReferencedThis());
             }
         }
         if (p)
@@ -42377,22 +42423,22 @@ void R::TESObjectREFR_Enable()
             R* actor2 = 0;
             if (p && p->v64())
                 actor2 = p;
-            if (actor2 && actor2->FUN_008d8520())
+            if (actor2 && actor2->BSShaderNoLightingProperty_GetBaseTexture())
             {
-                actor2->FUN_008d8520()->p5(actor2, true);
+                actor2->BSShaderNoLightingProperty_GetBaseTexture()->p5(actor2, true);
                 actor2->Actor_EvaluatePackage(0, 1);
-                if (actor2->FUN_008d8520()->FUN_0045cd60())
+                if (actor2->BSShaderNoLightingProperty_GetBaseTexture()->GetNext_0045cd60())
                     actor2->v151(0.0f);
             }
         }
-        (*(Q**)&DAT_011dea3c)->PlayerCharacter_CheckForQuestTargetUpdate(this);
+        (*(Q**)&g_thePlayer_011dea3c_2)->PlayerCharacter_CheckForQuestTargetUpdate(this);
         if (TESObjectREFR_GetRadioStationRadius() > 0.0)
             FalloutRadio_NewCellEntered();
         L* a = TESObjectREFR_GetEnableStateChildList();
-        while (a && !a->FUN_008256d0())
+        while (a && !a->IsEmpty_Class_008256d0())
         {
-            R* item = *a->FUN_006815c0();
-            if (item->FUN_0056aa70())
+            R* item = *a->GetItem_Class_006815c0();
+            if (item->GetEnableStateInverse())
             {
                 if (item->BSFile_GetDevice()->ExtraDataList_ShouldPopOutWhenDisabledByParent())
                     ;
@@ -42404,17 +42450,17 @@ void R::TESObjectREFR_Enable()
                     item->TESForm_SetDisableFade(true);
                 item->TESObjectREFR_Enable();
             }
-            a = a->FUN_00726070();
+            a = a->BSstrcat_00726070();
         }
     }
 }
-}  // namespace fnv_00573f40
+}  // namespace fnv_Enable
 
-namespace fnv_005750a0 {
+namespace fnv_RemoveItem {
 struct S;
 struct Item
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct Cell
 {
@@ -42431,7 +42477,7 @@ struct Weapon
 };
 struct Entry
 {
-    Item* FUN_0044ddc0();
+    Item* GetFlags_0044ddc0_2();
 };
 struct Process
 {
@@ -42451,9 +42497,9 @@ struct Inv
 {
     int kCreateReferenceCallAddr(S*, Item*, bool, int, void*, bool, int, int, int, bool, bool, int);
 };
-extern "C" char DAT_011dea3c;
+extern "C" char g_thePlayer_011dea3c_2;
 extern bool Script_SetActionFlag(S*, void*, int);
-extern Inv* FUN_004bf220(S*);
+extern Inv* GetInventoryChanges(S*);
 extern bool Interface_ContainerIsBarter();
 extern bool Interface_ContainerIsRecipe();
 extern bool Interface_IsInMenuMode();
@@ -42490,19 +42536,19 @@ struct S
     virtual void a230(), a231(), a232(), a233(), a234(), a235(), a236(), a237(), a238();
     virtual Entry* entry(int);
     void* TESObjectREFR_HasContainer();
-    Cell* FUN_008d6f30();
+    Cell* GetParentCell_008d6f30_2();
     bool TESObjectREFR_HasScript();
-    int FUN_00575610(Weapon*);
+    int GetInventoryItemCount_00575610(Weapon*);
     void PlayerCharacter_ReturnRockItAmmo();
-    Process* FUN_008d8520();
+    Process* BSShaderNoLightingProperty_GetBaseTexture();
     bool Actor_IsInCombat();
-    bool FUN_00566950();
+    bool IsPlayerTeammate();
     void Actor_EquipObject(Item*, int, void*, bool, bool, bool);
     void Actor_QueueEquipObject(Item*, int, void*, bool, bool, bool);
     int TESObjectREFR_RemoveItem(Item*, void*, int, bool, bool, int, int, int, bool, bool);
 };
 // @fnv 0x005750a0
-// src: XBOX_PDB 0x005750a0
+// src: XBOX_RETAIL_PDB 0x005750a0
 // pdb: TESObjectREFR::RemoveItem | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apObject, apExtra, aiNumber, abStealing, abDropWorld, apContainerObj, apPoint, apRotate, abDelete, abPreferStolen
 // pdb locals: pCont, pdroppedref, bcheck, pinventory, pact, pweapon, pitem
@@ -42515,57 +42561,57 @@ int S::TESObjectREFR_RemoveItem(Item* apObject, void* apExtra, int aiNumber, boo
     if (container7)
     {
         bool changedVal = false;
-        if (!isactor() && FUN_008d6f30())
+        if (!isactor() && GetParentCell_008d6f30_2())
             changedVal = TESObjectREFR_HasScript();
         Script_SetActionFlag(this, apExtra, 4);
-        Inv* inventory9 = FUN_004bf220(this);
+        Inv* inventory9 = GetInventoryChanges(this);
         result2 = inventory9->kCreateReferenceCallAddr(this, apObject, abStealing, aiNumber, apExtra, abDropWorld, apContainerObj, apPoint, apRotate, abDelete, abPreferStolen, 0);
         if (isactor())
         {
             S* actor = this;
-            if (actor && actor->check() && apObject->FUN_00401170() == 40)
+            if (actor && actor->check() && apObject->GetFormType_00401170() == 40)
             {
                 Weapon* weapon = (Weapon*)apObject;
-                if (weapon->part.BGSAmmoForm_IsRockItLauncher() && !FUN_00575610(weapon))
-                    (*(S**)&DAT_011dea3c)->PlayerCharacter_ReturnRockItAmmo();
+                if (weapon->part.BGSAmmoForm_IsRockItLauncher() && !GetInventoryItemCount_00575610(weapon))
+                    (*(S**)&g_thePlayer_011dea3c_2)->PlayerCharacter_ReturnRockItAmmo();
             }
-            if (actor && actor->FUN_008d8520() && !actor->dead(0) && this != *(S**)&DAT_011dea3c && !Interface_ContainerIsBarter() &&
+            if (actor && actor->BSShaderNoLightingProperty_GetBaseTexture() && !actor->dead(0) && this != *(S**)&g_thePlayer_011dea3c_2 && !Interface_ContainerIsBarter() &&
                 !Interface_ContainerIsRecipe())
             {
-                actor->FUN_008d8520()->update(apObject, apExtra);
-                if (apObject->FUN_00401170() == 40 && !actor->Actor_IsInCombat())
+                actor->BSShaderNoLightingProperty_GetBaseTexture()->update(apObject, apExtra);
+                if (apObject->GetFormType_00401170() == 40 && !actor->Actor_IsInCombat())
                 {
                     Entry* item = actor->entry(6);
                     if (item)
                     {
-                        if (Interface_IsInMenuMode() && actor->FUN_00566950())
-                            actor->Actor_EquipObject(item->FUN_0044ddc0(), 1, 0, true, false, true);
+                        if (Interface_IsInMenuMode() && actor->IsPlayerTeammate())
+                            actor->Actor_EquipObject(item->GetFlags_0044ddc0_2(), 1, 0, true, false, true);
                         else
-                            actor->Actor_QueueEquipObject(item->FUN_0044ddc0(), 1, 0, true, false, true);
+                            actor->Actor_QueueEquipObject(item->GetFlags_0044ddc0_2(), 1, 0, true, false, true);
                     }
                 }
             }
         }
         if (changedVal && !TESObjectREFR_HasScript())
-            FUN_008d6f30()->TESObjectCELL_RemoveScriptedRef(this);
+            GetParentCell_008d6f30_2()->TESObjectCELL_RemoveScriptedRef(this);
     }
     return result2;
 }
-}  // namespace fnv_005750a0
+}  // namespace fnv_RemoveItem
 
 struct Obj4bf
 {
-    int FUN_004bfda0(int a, int b);
+    int WearingObject(int a, int b);
 };
 struct Thing575
 {
     void* TESObjectREFR_HasContainer();
     bool TESObjectREFR_WearingObject(int a);
 };
-Obj4bf* FUN_004bf220(Thing575* t);
-// Returns true when FUN_0055d310 returns non-null and FUN_004bfda0(a, 0) returns nonzero.
+Obj4bf* GetInventoryChanges(Thing575* t);
+// Returns true when HasContainer returns non-null and WearingObject(a, 0) returns nonzero.
 // @fnv 0x00575400
-// src: COMMUNITY 0x00575400
+// src: XBOX_RETAIL_PDB 0x00575400
 // pdb: TESObjectREFR::WearingObject | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bflag, pCont, pinventory
@@ -42575,23 +42621,23 @@ bool Thing575::TESObjectREFR_WearingObject(int a)
     bool result = false;
     if (p)
     {
-        Obj4bf* o = FUN_004bf220(this);
-        if (o->FUN_004bfda0(a, 0))
+        Obj4bf* o = GetInventoryChanges(this);
+        if (o->WearingObject(a, 0))
             result = true;
     }
     return result;
 }
 
-namespace fnv_00575590 {
+namespace fnv_GetInventoryCount {
 struct Global
 {
     int TESDataHandler_GetBarterContainer();
 };
-extern Global* DAT_011c3f2c;
+extern Global* g_dataHandler_011c3f2c_2;
 
 struct Obj
 {
-    int GetCount_004c8fd0(unsigned char value);
+    int InventoryChanges_GetCount(unsigned char value);
 };
 
 struct Thing
@@ -42600,11 +42646,11 @@ struct Thing
     int TESObjectREFR_GetInventoryCount(unsigned char abBarter, unsigned char abPlayableCount);
 };
 
-extern "C" void* FUN_004bf220(void* self);
+extern "C" void* GetInventoryChanges(void* self);
 
-// If FUN_0055d310 is nonzero, calls FUN_004c8fd0 on the selected object and returns its result minus one; otherwise returns -2.
+// If HasContainer is nonzero, calls GetCount on the selected object and returns its result minus one; otherwise returns -2.
 // @fnv 0x00575590
-// src: XBOX_PDB 0x00575590
+// src: XBOX_RETAIL_PDB 0x00575590
 // pdb: TESObjectREFR::GetInventoryCount | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abBarter, abPlayableCount
 // pdb locals: icount, pCont, pinventory
@@ -42617,24 +42663,24 @@ int Thing::TESObjectREFR_GetInventoryCount(unsigned char abBarter, unsigned char
         int inv = 0;
         if (abBarter != 0)
         {
-            inv = DAT_011c3f2c->TESDataHandler_GetBarterContainer();
+            inv = g_dataHandler_011c3f2c_2->TESDataHandler_GetBarterContainer();
         }
         else
         {
-            inv = (int)FUN_004bf220(this);
+            inv = (int)GetInventoryChanges(this);
         }
         out = 0;
-        out = ((Obj*)inv)->GetCount_004c8fd0(abPlayableCount);
+        out = ((Obj*)inv)->InventoryChanges_GetCount(abPlayableCount);
     }
     return out - 1;
 }
-}  // namespace fnv_00575590
+}  // namespace fnv_GetInventoryCount
 
-namespace s575ca0 {
+namespace GetSpace_Class {
 
 struct Package
 {
-    Package* FUN_0054ddd0();
+    Package* GetParentWorldSpace_0054ddd0();
 };
 
 struct Process
@@ -42666,43 +42712,43 @@ struct Owner
     Package* TESObjectREFR_GetSpace();
 };
 
-// Returns FUN_0054ddd0's result when non-null, otherwise m_pkPackage; without m_pkPackage, returns that result for the process package or null.
+// Returns GetParentWorldSpace_0054ddd0's result when non-null, otherwise m_pkPackage; without m_pkPackage, returns that result for the process package or null.
 // @fnv 0x00575ca0
-// src: XBOX_PDB 0x00575ca0
+// src: XBOX_RETAIL_PDB 0x00575ca0
 // pdb: TESObjectREFR::GetSpace | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: ppersistentCell, pworld
 Package* Owner::TESObjectREFR_GetSpace()
 {
     if (m_pkPackage)
     {
-        Package* pkCurrent = m_pkPackage->FUN_0054ddd0();
+        Package* pkCurrent = m_pkPackage->GetParentWorldSpace_0054ddd0();
         if (pkCurrent)
             return pkCurrent;
         else
             return m_pkPackage;
     }
     Package* pkProcessPackage = BSFile_GetDevice()->ExtraDataList_GetPersistentCell();
-    return pkProcessPackage ? pkProcessPackage->FUN_0054ddd0() : 0;
+    return pkProcessPackage ? pkProcessPackage->GetParentWorldSpace_0054ddd0() : 0;
 }
 
 }
 
-class FUN_00575e30_cls;
+class GetMagicCaster_Class;
 
 using ::NonActorMagicCaster;
-class FUN_00575e30_thing
+class TESObjectREFR_thing
 {
   public:
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
-    FUN_00575e30_thing(FUN_00575e30_cls* owner);
+    TESObjectREFR_thing(GetMagicCaster_Class* owner);
 };
-class FUN_00575e30_mid
+class BaseExtraList_mid
 {
   public:
     BSExtraData* BaseExtraList_GetExtraData();
     void BaseExtraList_AddExtra();
 };
-class FUN_00575e30_cls
+class GetMagicCaster_Class
 {
   public:
     virtual void v00();
@@ -42724,32 +42770,32 @@ class FUN_00575e30_cls
     virtual void v40();
     virtual void v44();
     virtual void v48(unsigned int);
-    FUN_00575e30_mid* BSFile_GetDevice(unsigned int a);
-    FUN_00575e30_mid* BSFile_GetDevice(void* a);
+    BaseExtraList_mid* BSFile_GetDevice(unsigned int a);
+    BaseExtraList_mid* BSFile_GetDevice(void* a);
     void* TESObjectREFR_GetMagicCaster();
 };
 // @fnv 0x00575e30
-// src: COMMUNITY 0x00575e30
+// src: XBOX_RETAIL_PDB 0x00575e30
 // pdb: TESObjectREFR::GetMagicCaster | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pcaster
-void* FUN_00575e30_cls::TESObjectREFR_GetMagicCaster()
+void* GetMagicCaster_Class::TESObjectREFR_GetMagicCaster()
 {
     void* z = 0;
     z = dynamic_cast<NonActorMagicCaster*>(BSFile_GetDevice(0x32u)->BaseExtraList_GetExtraData());
     if (z == 0)
     {
-        z = new FUN_00575e30_thing(this);
+        z = new TESObjectREFR_thing(this);
         BSFile_GetDevice(z)->BaseExtraList_AddExtra();
         v48(0x80000000);
     }
     return z != 0 ? (char*)z + 0xc : 0;
 }
 
-namespace fnv_00577250 {
+namespace fnv_GetWeightInContainer {
 using ::PlayerCharacter;
-extern void FNV2062_PlayerCharacter_FUN_00577310_target();
-#undef FNV2062_PlayerCharacter_FUN_00577310
-#define FNV2062_PlayerCharacter_FUN_00577310 ((float (__thiscall *)(PlayerCharacter*))FNV2062_PlayerCharacter_FUN_00577310_target)
+extern void FNV2062_PlayerCharacter_PlayerCharacter_GetRockItAmmoWeight_target();
+#undef PlayerCharacter_GetRockItAmmoWeight_00577310
+#define PlayerCharacter_GetRockItAmmoWeight_00577310 ((float (__thiscall *)(PlayerCharacter*))FNV2062_PlayerCharacter_PlayerCharacter_GetRockItAmmoWeight_target)
 
 extern PlayerCharacter* g_thePlayer;
 
@@ -42762,16 +42808,16 @@ class ItemData
 class Container
 {
   public:
-    float FUN_00481e10(bool abIsHardcore);
+    float GetContainerWeight(bool abIsHardcore);
 };
 
 class ExtraList
 {
   public:
-    ItemData* FUN_00418520();
+    ItemData* ExtraDataList_GetContainerChanges();
 };
 
-struct FUN_00577250_shell
+struct GetWeightInContainer_Class
 {
     virtual void v00();
     virtual void v04();
@@ -42847,49 +42893,49 @@ struct FUN_00577250_shell
 };
 
 // @fnv 0x00577250
-// src: XBOX_PDB 0x00577250
+// src: XBOX_RETAIL_PDB 0x00577250
 // pdb: TESObjectREFR::GetWeightInContainer | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abIsHardcore
 // pdb locals: famount, pinventory, pact
-float FUN_00577250_shell::TESObjectREFR_GetWeightInContainer(bool abIsHardcore)
+float GetWeightInContainer_Class::TESObjectREFR_GetWeightInContainer(bool abIsHardcore)
 {
     float value = 0.0f;
 
     if (TESObjectREFR_HasContainer())
     {
-        ItemData* item = BSFile_GetDevice()->FUN_00418520();
+        ItemData* item = BSFile_GetDevice()->ExtraDataList_GetContainerChanges();
         if (item)
             value = item->InventoryChanges_GetInventoryWeight(abIsHardcore);
         else
-            value = TESObjectREFR_HasContainer()->FUN_00481e10(abIsHardcore);
+            value = TESObjectREFR_HasContainer()->GetContainerWeight(abIsHardcore);
     }
 
     if (FUN_00vfn100())
     {
-        if (this != (FUN_00577250_shell*)g_thePlayer)
+        if (this != (GetWeightInContainer_Class*)g_thePlayer)
         {
-            FUN_00577250_shell* self = this;
+            GetWeightInContainer_Class* self = this;
             if (value > self->Actor_GetMaxCarryWeight())
                 value = self->Actor_GetMaxCarryWeight();
         }
         else
         {
-            value = (FNV2062_PlayerCharacter_FUN_00577310)(g_thePlayer) + value;
+            value = (PlayerCharacter_GetRockItAmmoWeight_00577310)(g_thePlayer) + value;
         }
     }
     return value;
 }
-}  // namespace fnv_00577250
+}  // namespace fnv_GetWeightInContainer
 
-namespace s577de0 {
+namespace InventoryChanges_View {
 
 struct Info
 {
-    bool FUN_004d0360();
+    bool HasQuestObject();
 };
 
 struct Owner;
-Info* FUN_004bf220(Owner* pkOwner);
+Info* GetInventoryChanges(Owner* pkOwner);
 
 struct Owner
 {
@@ -42897,9 +42943,9 @@ struct Owner
     bool TESObjectREFR_HasQuestObject();
 };
 
-// Returns true if the owner has data and its Info object reports a positive result from FUN_004d0360.
+// Returns true if the owner has data and its Info object reports a positive result from HasQuestObject.
 // @fnv 0x00577de0
-// src: XBOX_PDB 0x00577de0
+// src: XBOX_RETAIL_PDB 0x00577de0
 // pdb: TESObjectREFR::HasQuestObject | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: bfound, pcont, pchanges
 bool Owner::TESObjectREFR_HasQuestObject()
@@ -42908,15 +42954,15 @@ bool Owner::TESObjectREFR_HasQuestObject()
     void* pvData = TESObjectREFR_HasContainer();
     if (pvData)
     {
-        Info* pkInfo = FUN_004bf220(this);
-        bResult = pkInfo->FUN_004d0360();
+        Info* pkInfo = GetInventoryChanges(this);
+        bResult = pkInfo->HasQuestObject();
     }
     return bResult;
 }
 
 }
 
-namespace fnv_00577e20 {
+namespace fnv_AddAddonNodes {
 // This call uses the original boolean return ABI.
 extern void FNV2062_IsNotEmptyBool();
 #define FNV2062_IsNotEmptyBoolCall ((bool (__thiscall *)(const NiFixedString*))FNV2062_IsNotEmptyBool)
@@ -42986,8 +43032,8 @@ struct TraversalNode
     virtual void v58();
     virtual void v59();
     virtual void Remove(unsigned int);
-    unsigned int FUN_0043b480();
-    TraversalNode* FUN_0043b4a0(unsigned int);
+    unsigned int GetArrayCount();
+    TraversalNode* NiNode_GetAt(unsigned int);
     NiFixedString& GetName();
     unsigned int DialoguePackage_GetActorStartedConversation();
     void NiAVObject_SetSelectiveUpdate(bool);
@@ -42995,7 +43041,7 @@ struct TraversalNode
 };
 struct AddonModel
 {
-    unsigned int FUN_0048cee0();
+    unsigned int GetModelLength();
 };
 struct TraversalAddon
 {
@@ -43106,20 +43152,20 @@ struct TraversalAddon
     unsigned int unk28;
     unsigned int unk2c;
     AddonModel model;
-    bool FUN_00448bf0();
+    bool Skip();
 };
 struct TraversalHandler
 {
-    TraversalAddon* FUN_004617e0(unsigned int);
+    TraversalAddon* GetAddonNodeByIndex(unsigned int);
 };
 bool NiObject_IsKindOf(const void*, TraversalNode*);
-extern const char DAT_01030f08[];
-extern "C" int FUN_00ec8a19(const char*, const char*, unsigned int);
+extern const char str_BASE[];
+extern "C" int CompareStringPrefix(const char*, const char*, unsigned int);
 unsigned int DialogueRandom();
 void TESObjectREFR_RandomizeAddons(TraversalNode*, float);
 // Recursively checks child nodes, may remove or attach nodes, and calls two node methods when a change is recorded.
 // @fnv 0x00577e20
-// src: XBOX_PDB 0x00577e20
+// src: XBOX_RETAIL_PDB 0x00577e20
 // pdb: TESObjectREFR::AddAddonNodes | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: apNode
 // pdb locals: baddonAdded, pvalueNode, paddonNode, n, pobj, pnode, paddonClone, pfadeNode, fphase
@@ -43128,21 +43174,21 @@ bool __cdecl TESObjectREFR_AddAddonNodes(TraversalNode* apNode)
     if (!apNode)
         return false;
     bool changed = false;
-    if (NiObject_IsKindOf(&DAT_01202de8, apNode))
+    if (NiObject_IsKindOf(&BSValueNode_ms_RTTI_01202de8, apNode))
     {
         TraversalNode* root = apNode;
-        for (unsigned int i = 0; i < apNode->FUN_0043b480(); i++)
+        for (unsigned int i = 0; i < apNode->GetArrayCount(); i++)
         {
-            TraversalNode* child = apNode->FUN_0043b4a0(i);
+            TraversalNode* child = apNode->NiNode_GetAt(i);
             if (child)
             {
                 TraversalNode* sub = child->AsNode();
-                if (sub && FNV2062_IsNotEmptyBoolCall(&sub->GetName()) && !FUN_00ec8a19(sub->GetName(), DAT_01030f08, 4))
+                if (sub && FNV2062_IsNotEmptyBoolCall(&sub->GetName()) && !CompareStringPrefix(sub->GetName(), str_BASE, 4))
                     sub->Remove(i);
             }
         }
-        TraversalAddon* addon = ((TraversalHandler*)DAT_011c3f2c)->FUN_004617e0(root->DialoguePackage_GetActorStartedConversation());
-        if (addon && addon->model.FUN_0048cee0() && !addon->FUN_00448bf0())
+        TraversalAddon* addon = ((TraversalHandler*)g_dataHandler_011c3f2c_2)->GetAddonNodeByIndex(root->DialoguePackage_GetActorStartedConversation());
+        if (addon && addon->model.GetModelLength() && !addon->Skip())
         {
             TraversalNode* pAddedNode = addon->CalculateNode(0);
             if (pAddedNode)
@@ -43157,9 +43203,9 @@ bool __cdecl TESObjectREFR_AddAddonNodes(TraversalNode* apNode)
             }
         }
     }
-    for (unsigned int j = 0; j < apNode->FUN_0043b480(); j++)
+    for (unsigned int j = 0; j < apNode->GetArrayCount(); j++)
     {
-        TraversalNode* child2 = apNode->FUN_0043b4a0(j);
+        TraversalNode* child2 = apNode->NiNode_GetAt(j);
         if (child2)
         {
             TraversalNode* pSubNode2 = child2->AsNode();
@@ -43174,10 +43220,10 @@ bool __cdecl TESObjectREFR_AddAddonNodes(TraversalNode* apNode)
     }
     return changed;
 }
-}  // namespace fnv_00577e20
+}  // namespace fnv_AddAddonNodes
 
-namespace fnv_00578a30 {
-extern TESSaveLoadGame* DAT_011de45c;
+namespace fnv_SetLastFinishedSequence {
+extern TESSaveLoadGame* g_TESSaveLoadGame_011de45c_2;
 struct Sub
 {
     int ExtraDataList_GetLastFinishedSequence();
@@ -43189,25 +43235,25 @@ struct Thing
     void TESObjectREFR_SetLastFinishedSequence(int apSequenceName);
 };
 // @fnv 0x00578a30
-// src: XBOX_PDB 0x00578a30
+// src: XBOX_RETAIL_PDB 0x00578a30
 // pdb: TESObjectREFR::SetLastFinishedSequence | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apSequenceName
 void Thing::TESObjectREFR_SetLastFinishedSequence(int apSequenceName)
 {
-    if (!(DAT_011de45c->FUN_0047c850() && BSFile_GetDevice()->ExtraDataList_GetLastFinishedSequence() != 0))
+    if (!(g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces() && BSFile_GetDevice()->ExtraDataList_GetLastFinishedSequence() != 0))
     {
         BSFile_GetDevice()->ExtraDataList_SetLastFinishedSequence(apSequenceName);
     }
 }
-}  // namespace fnv_00578a30
+}  // namespace fnv_SetLastFinishedSequence
 
-namespace fnv_00579280 {
+namespace fnv_GetTargetType {
 class BoundForm
 {
   public:
-    unsigned int FUN_00401170();
-    bool FUN_005093f0();
-    bool FUN_00509420();
+    unsigned int GetFormType_00401170();
+    bool GetCanSitOn();
+    bool GetCanSleepOn();
     bool GetCanCarry();
 };
 class ActorData
@@ -43389,16 +43435,16 @@ class ReferenceView
     unsigned int unk18;
     unsigned int unk1c;
     BoundForm* baseForm;
-    bool FUN_00477ba0();
+    bool IsDisabled_00477ba0();
     BoundForm* BGSSaveFormBuffer_GetForm();
     const char* TESObjectREFR_GetFullName();
     int GameSettingCollection_File();
     bool Actor_IsSleeping();
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
     bool GetEssential();
-    bool FUN_004997b0();
-    bool FUN_00566950();
-    ActorBaseData* FUN_004181e0();
+    bool Actor_IsSneaking();
+    bool IsPlayerTeammate();
+    ActorBaseData* Actor_GetActorBase();
     int TESObjectREFR_GetTargetType();
 };
 extern ReferenceView* g_thePlayer;
@@ -43406,14 +43452,14 @@ unsigned int BSstrlen(const char* text);
 int TESFullName_GetFullNameLength(BoundForm* apObj);
 
 // @fnv 0x00579280
-// src: XBOX_PDB 0x00579280
+// src: XBOX_RETAIL_PDB 0x00579280
 // pdb: TESObjectREFR::GetTargetType | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pthisActor
 int ReferenceView::TESObjectREFR_GetTargetType()
 {
-    if (!IsActor() && FUN_00477ba0())
+    if (!IsActor() && IsDisabled_00477ba0())
         return 0;
-    switch (BGSSaveFormBuffer_GetForm()->FUN_00401170())
+    switch (BGSSaveFormBuffer_GetForm()->GetFormType_00401170())
     {
     case 35:
         return 14;
@@ -43445,9 +43491,9 @@ int ReferenceView::TESObjectREFR_GetTargetType()
     case 21:
         return TESFullName_GetFullNameLength(baseForm) ? 4 : 0;
     case 39:
-        if (baseForm->FUN_005093f0())
+        if (baseForm->GetCanSitOn())
             return 3;
-        if (baseForm->FUN_00509420())
+        if (baseForm->GetCanSleepOn())
             return 5;
         return 0;
     case 22:
@@ -43461,7 +43507,7 @@ int ReferenceView::TESObjectREFR_GetTargetType()
         {
             return 2;
         }
-        else if (actor && actor->Actor_IsSleeping() && g_thePlayer->FUN_0047c850())
+        else if (actor && actor->Actor_IsSleeping() && g_thePlayer->GetCanBeAllRaces())
         {
             return 11;
         }
@@ -43469,7 +43515,7 @@ int ReferenceView::TESObjectREFR_GetTargetType()
         {
             return 10;
         }
-        else if (g_thePlayer->FUN_004997b0() && BGSSaveFormBuffer_GetForm()->FUN_00401170() != 22)
+        else if (g_thePlayer->Actor_IsSneaking() && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() != 22)
         {
             return 1;
         }
@@ -43484,17 +43530,17 @@ int ReferenceView::TESObjectREFR_GetTargetType()
             actor2 = this;
         if (actor2)
         {
-            if (IsDead(0) && (!actor2->FUN_00566950() || actor2->GameSettingCollection_File() != 6))
+            if (IsDead(0) && (!actor2->IsPlayerTeammate() || actor2->GameSettingCollection_File() != 6))
             {
                 return 2;
             }
-            else if (actor2->FUN_004181e0()->actorData.IsEssential())
+            else if (actor2->Actor_GetActorBase()->actorData.IsEssential())
             {
                 if (actor2->GetEssential())
                 {
                     return 10;
                 }
-                else if (g_thePlayer->FUN_004997b0())
+                else if (g_thePlayer->Actor_IsSneaking())
                 {
                     return 1;
                 }
@@ -43512,9 +43558,9 @@ int ReferenceView::TESObjectREFR_GetTargetType()
         return 0;
     }
 }
-}  // namespace fnv_00579280
+}  // namespace fnv_GetTargetType
 
-struct FUN_0057a2f0_shell : public TESObjectREFR
+struct CanHaveSound_Class : public TESObjectREFR
 {
     bool TESObjectREFR_CanHaveSound();
 };
@@ -43522,9 +43568,9 @@ struct FUN_0057a2f0_shell : public TESObjectREFR
 void* __fastcall _FNV_GetObjectReference(void*);
 
 // @fnv 0x0057a2f0
-// src: COMMUNITY 0x0057a2f0
+// src: XBOX_DEBUG_PDB 0x0057a2f0
 // pdb: TESObjectREFR::CanHaveSound | TESObjectREFR.obj | debug, upstream name already matches, high
-bool FUN_0057a2f0_shell::TESObjectREFR_CanHaveSound()
+bool CanHaveSound_Class::TESObjectREFR_CanHaveSound()
 {
     if (!_FNV_GetObjectReference(this))
         return false;
@@ -43548,7 +43594,7 @@ bool FUN_0057a2f0_shell::TESObjectREFR_CanHaveSound()
     }
 }
 
-struct FUN_0057a370_shell : public TESObjectREFR
+struct ShouldPlaySound_Class : public TESObjectREFR
 {
     bool TESObjectREFR_ShouldPlaySound();
 };
@@ -43556,44 +43602,44 @@ struct FUN_0057a370_shell : public TESObjectREFR
 using ::Actor;
 
 void* __fastcall _FNV_GetObjectReference(void*);
-bool __fastcall FUN_00477ba0(void*);
+bool __fastcall IsDisabled_00477ba0(void*);
 
-// Returns false if FUN_00437b90 returns true, or if the form type is 0x1c and FUN_00477ba0 returns true; otherwise returns true.
+// Returns false if TESForm_GetDisabledOrDeleted returns true, or if the form type is 0x1c and IsDisabled_00477ba0 returns true; otherwise returns true.
 // @fnv 0x0057a370
-// src: COMMUNITY 0x0057a370
+// src: XBOX_DEBUG_PDB 0x0057a370
 // pdb: TESObjectREFR::ShouldPlaySound | TESObjectREFR.obj | debug, upstream name already matches, high
-bool FUN_0057a370_shell::TESObjectREFR_ShouldPlaySound()
+bool ShouldPlaySound_Class::TESObjectREFR_ShouldPlaySound()
 {
     if (reinterpret_cast<Actor*>(this)->TESForm_GetDisabledOrDeleted())
         return false;
-    if ((::_FNV_GetFormType)(_FNV_GetObjectReference(this)) == 0x1c && ::FUN_00477ba0(this))
+    if ((::_FNV_GetFormType)(_FNV_GetObjectReference(this)) == 0x1c && ::IsDisabled_00477ba0(this))
         return false;
     return true;
 }
 
-namespace fnv_0057ada0 {
+namespace fnv_FixAttachedBSObjectSizeAndTransform {
 using ::NiPoint3;
-extern void FNV2062_Vec3_FUN_004390c0_target();
-#undef FNV2062_Vec3_FUN_004390c0
-#define FNV2062_Vec3_FUN_004390c0 ((bool (__thiscall *)(NiPoint3*, const char*))FNV2062_Vec3_FUN_004390c0_target)
+extern void FNV2062_Vec3_HasEqualComponents_target();
+#undef HasEqualComponents_004390c0
+#define HasEqualComponents_004390c0 ((bool (__thiscall *)(NiPoint3*, const char*))FNV2062_Vec3_HasEqualComponents_target)
 struct Vec2
 {
     float x;
     float y;
-    Vec2* FUN_00452dc0(float a, float b);
+    Vec2* ConstructPoint2_Class(float a, float b);
 };
 struct TObject;
 struct RetObj
 {
     void NiAVObject_Update(TObject* p);
 };
-RetObj* FUN_00450b80(int a);
+RetObj* GetShadowSceneNodeForIndex_00450b80(int a);
 struct TObject
 {
     float a;
     float b;
     float c;
-    void FUN_0043d410(float f, int i1, int i2);
+    void UpdateObjectLighting_Class(float f, int i1, int i2);
 };
 struct BObj
 {
@@ -43604,7 +43650,7 @@ struct BObj
 struct DObj;
 struct CObj
 {
-    DObj* FUN_006629f0();
+    DObj* GetAnimationData();
 };
 struct EObj
 {
@@ -43666,7 +43712,7 @@ struct DObj
 struct MidObj
 {
     NiPoint3* NiAVObject_GetWorldTranslate();
-    void* NiAVObject_GetRotate_006a9540();
+    void* NiAVObject_GetLocalTransform();
 };
 struct AObj
 {
@@ -43676,8 +43722,8 @@ struct AObj
     virtual void av3();
     virtual void av4();
     virtual void* GetVec5(NiPoint3* v);
-    NiPoint3* FUN_00413fc0(NiPoint3* out);
-    MidObj* GetModel_0056c7f0();
+    NiPoint3* GetRadii(NiPoint3* out);
+    MidObj* GetNode_0056c7f0();
 };
 struct XObj
 {
@@ -43691,17 +43737,17 @@ struct This57
 {
     XObj* BSFile_GetDevice();
     int BGSSaveFormBuffer_GetForm();
-    NiPoint3* FUN_00430830();
+    NiPoint3* GetAngleOnReference_00430830();
     void TESObjectREFR_FixAttachedBSObjectSizeAndTransform();
 };
-extern int DAT_011ca234;
-extern int DAT_011ca23c;
-extern int DAT_011ca238;
-extern int DAT_011ca230;
-extern const char DAT_011f426c[];
+extern int g_pPlaneMarkerStatic;
+extern int markerA_011ca23c;
+extern int markerB_011ca238;
+extern int g_pMultiBoundMarkerStatic;
+extern const char ZERO_011f426c[];
 
 // @fnv 0x0057ada0
-// src: COMMUNITY 0x0057ada0
+// src: XBOX_RETAIL_PDB 0x0057ada0
 // pdb: TESObjectREFR::FixAttachedBSObjectSizeAndTransform | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pprim, data, pplane, pbound, proom, pshape, ptc, rot, pthe
 void This57::TESObjectREFR_FixAttachedBSObjectSizeAndTransform()
@@ -43723,10 +43769,10 @@ void This57::TESObjectREFR_FixAttachedBSObjectSizeAndTransform()
     objTmp = BSFile_GetDevice()->ExtraDataList_GetPrimitive();
     if (objTmp == 0)
         return;
-    if (BGSSaveFormBuffer_GetForm() == DAT_011ca234 || BGSSaveFormBuffer_GetForm() == DAT_011ca23c)
+    if (BGSSaveFormBuffer_GetForm() == g_pPlaneMarkerStatic || BGSSaveFormBuffer_GetForm() == markerA_011ca23c)
     {
         b9 = 0;
-        if (BGSSaveFormBuffer_GetForm() == DAT_011ca234)
+        if (BGSSaveFormBuffer_GetForm() == g_pPlaneMarkerStatic)
         {
             b9 = BSFile_GetDevice()->ExtraDataList_GetOcclusionPlane();
         }
@@ -43736,22 +43782,22 @@ void This57::TESObjectREFR_FixAttachedBSObjectSizeAndTransform()
         }
         if (b9 != 0)
         {
-            b9->BSOcclusionPlane_SetHalfExtents(result.FUN_00452dc0(objTmp->FUN_00413fc0(&(*reinterpret_cast<NiPoint3*>(tmpBA)))->x, objTmp->FUN_00413fc0(&(*reinterpret_cast<NiPoint3*>(tmpA5)))->z));
-            b9->BSOcclusionPlane_SetCenter(objTmp->GetModel_0056c7f0()->NiAVObject_GetWorldTranslate());
-            b9->BSOcclusionPlane_SetRotation(objTmp->GetModel_0056c7f0()->NiAVObject_GetRotate_006a9540());
+            b9->BSOcclusionPlane_SetHalfExtents(result.ConstructPoint2_Class(objTmp->GetRadii(&(*reinterpret_cast<NiPoint3*>(tmpBA)))->x, objTmp->GetRadii(&(*reinterpret_cast<NiPoint3*>(tmpA5)))->z));
+            b9->BSOcclusionPlane_SetCenter(objTmp->GetNode_0056c7f0()->NiAVObject_GetWorldTranslate());
+            b9->BSOcclusionPlane_SetRotation(objTmp->GetNode_0056c7f0()->NiAVObject_GetLocalTransform());
         }
     }
-    else if (BGSSaveFormBuffer_GetForm() == DAT_011ca238 || BGSSaveFormBuffer_GetForm() == DAT_011ca230)
+    else if (BGSSaveFormBuffer_GetForm() == markerB_011ca238 || BGSSaveFormBuffer_GetForm() == g_pMultiBoundMarkerStatic)
     {
         d_ = 0;
         aC = 0;
         unkVal = 0;
-        if (BGSSaveFormBuffer_GetForm() == DAT_011ca238)
+        if (BGSSaveFormBuffer_GetForm() == markerB_011ca238)
         {
             aC = BSFile_GetDevice()->ExtraDataList_GetRoom();
             if (aC == 0)
                 return;
-            d_ = aC->FUN_006629f0();
+            d_ = aC->GetAnimationData();
         }
         else
         {
@@ -43762,10 +43808,10 @@ void This57::TESObjectREFR_FixAttachedBSObjectSizeAndTransform()
             e3 = d_->NiObjectNET_GetControllers();
             if (e3 != 0)
             {
-                objTmp->FUN_00413fc0(&(*reinterpret_cast<NiPoint3*>(aOut30)));
-                (*reinterpret_cast<NiPoint3*>(vec1_2)) = *reinterpret_cast<const NiPoint3*>(objTmp->GetModel_0056c7f0()->NiAVObject_GetWorldTranslate());
-                (*reinterpret_cast<NiPoint3*>(kVec2)) = *reinterpret_cast<const NiPoint3*>(FUN_00430830());
-                if ((FNV2062_Vec3_FUN_004390c0)(&(*reinterpret_cast<NiPoint3*>(kVec2)), DAT_011f426c))
+                objTmp->GetRadii(&(*reinterpret_cast<NiPoint3*>(aOut30)));
+                (*reinterpret_cast<NiPoint3*>(vec1_2)) = *reinterpret_cast<const NiPoint3*>(objTmp->GetNode_0056c7f0()->NiAVObject_GetWorldTranslate());
+                (*reinterpret_cast<NiPoint3*>(kVec2)) = *reinterpret_cast<const NiPoint3*>(GetAngleOnReference_00430830());
+                if ((HasEqualComponents_004390c0)(&(*reinterpret_cast<NiPoint3*>(kVec2)), ZERO_011f426c))
                 {
                     if (e3->GetMode35() == 1)
                     {
@@ -43774,7 +43820,7 @@ void This57::TESObjectREFR_FixAttachedBSObjectSizeAndTransform()
                     }
                     else
                     {
-                        (*reinterpret_cast<NiPoint3*>(vec4)) = *reinterpret_cast<const NiPoint3*>(FUN_00430830());
+                        (*reinterpret_cast<NiPoint3*>(vec4)) = *reinterpret_cast<const NiPoint3*>(GetAngleOnReference_00430830());
                         d_->BSMultiBound_SetShape(objTmp->GetVec5(&(*reinterpret_cast<NiPoint3*>(vec4))));
                     }
                 }
@@ -43788,18 +43834,18 @@ void This57::TESObjectREFR_FixAttachedBSObjectSizeAndTransform()
                     {
                         e3->BSMultiBound_SetHalfExtents(&(*reinterpret_cast<NiPoint3*>(aOut30)));
                         e3->SetVec46(&(*reinterpret_cast<NiPoint3*>(vec1_2)));
-                        e3->BSMultiBoundAABB_SetAxis(objTmp->GetModel_0056c7f0()->NiAVObject_GetRotate_006a9540());
+                        e3->BSMultiBoundAABB_SetAxis(objTmp->GetNode_0056c7f0()->NiAVObject_GetLocalTransform());
                     }
                 }
             }
         }
     }
-    t_.FUN_0043d410(0.0f, 0, 0);
-    FUN_00450b80(0)->NiAVObject_Update(&t_);
+    t_.UpdateObjectLighting_Class(0.0f, 0, 0);
+    GetShadowSceneNodeForIndex_00450b80(0)->NiAVObject_Update(&t_);
 }
-}  // namespace fnv_0057ada0
+}  // namespace fnv_FixAttachedBSObjectSizeAndTransform
 
-namespace fnv_0057b410 {
+namespace fnv_GetOnLocalMap {
 struct Other
 {
     virtual void v0();
@@ -43859,15 +43905,15 @@ struct Thing
 
 // Returns true when the associated Other object exists and its vf() check passes.
 // @fnv 0x0057b410
-// src: XBOX_PDB 0x0057b410
+// src: XBOX_RETAIL_PDB 0x0057b410
 // pdb: TESObjectREFR::GetOnLocalMap | TESObjectREFR.obj | retail, upstream name already matches, high
 bool Thing::TESObjectREFR_GetOnLocalMap()
 {
     return BGSSaveFormBuffer_GetForm() != 0 && BGSSaveFormBuffer_GetForm()->vf();
 }
-}  // namespace fnv_0057b410
+}  // namespace fnv_GetOnLocalMap
 
-struct FUN_0057b460_shell : public TESObjectREFR
+struct GetInaccessible_Class : public TESObjectREFR
 {
     bool TESObjectREFR_GetInaccessible();
 };
@@ -43876,10 +43922,10 @@ void* __fastcall _FNV_GetObjectReference(void*);
 
 // Returns true when the referenced form has type 0x1c and this reference has flag 0x100 set.
 // @fnv 0x0057b460
-// src: XBOX_PDB 0x0057b460
+// src: XBOX_DEBUG_PDB 0x0057b460
 // pdb: TESObjectREFR::GetInaccessible | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: bretval, iflags
-bool FUN_0057b460_shell::TESObjectREFR_GetInaccessible()
+bool GetInaccessible_Class::TESObjectREFR_GetInaccessible()
 {
     bool bretval = false;
     if (_FNV_GetObjectReference(this) && (::_FNV_GetFormType)(_FNV_GetObjectReference(this)) == 0x1c)
@@ -43893,24 +43939,24 @@ bool FUN_0057b460_shell::TESObjectREFR_GetInaccessible()
     return bretval;
 }
 
-struct FUN_0057b4b0_shell : public TESObjectREFR
+struct GetIsHiddenDoor_Class : public TESObjectREFR
 {
     bool TESObjectREFR_GetIsHiddenDoor();
 };
 
 void* __fastcall _FNV_GetObjectReference(void*);
-unsigned int __fastcall FUN_0044ddc0(void*);
+unsigned int __fastcall GetFlags_0044ddc0_2(void*);
 
 // @fnv 0x0057b4b0
-// src: XBOX_PDB 0x0057b4b0
+// src: XBOX_DEBUG_PDB 0x0057b4b0
 // pdb: TESObjectREFR::GetIsHiddenDoor | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb locals: bretval, iflags
-bool FUN_0057b4b0_shell::TESObjectREFR_GetIsHiddenDoor()
+bool GetIsHiddenDoor_Class::TESObjectREFR_GetIsHiddenDoor()
 {
     bool bretval = false;
     if (_FNV_GetObjectReference(this) && (::_FNV_GetFormType)(_FNV_GetObjectReference(this)) == 0x1c)
     {
-        int iflags = FUN_0044ddc0(this);
+        int iflags = GetFlags_0044ddc0_2(this);
         if (iflags & 0x40)
         {
             bretval = true;
@@ -43919,23 +43965,23 @@ bool FUN_0057b4b0_shell::TESObjectREFR_GetIsHiddenDoor()
     return bretval;
 }
 
-namespace fnv_0057b7c0 {
+namespace fnv_StartDialog {
 // 0x0057b7c0  Actor dialogue helper  /MT /Od /Oy- /GS /EHsc /Gy
 extern "C" int sprintf(char*, const char*, ...);
-extern "C" void* DAT_011dea3c;
+extern "C" void* g_thePlayer_011dea3c_2;
 
 struct Set57
 {
     int* Int();
-    void ProcessAndReturnValue_0045ce80(int);
+    void SetValue_0045ce80(int);
 };
-extern Set57 DAT_011cd378;
+extern Set57 iSpeakSoundLipDistance;
 
 struct PL57
 {
     void ProcessLists_SortActorsCloseToPlayer();
 };
-extern PL57 DAT_011e0e80;
+extern PL57 g_processLists_011e0e80_2;
 
 struct P12
 {
@@ -43958,7 +44004,7 @@ struct L150
     unsigned char b;
     int c;
     ~L150();
-    void FUN_00ad8e60(void*, unsigned int);
+    void SetCompletionCallback(void*, unsigned int);
 };
 
 struct Proc57;
@@ -44118,7 +44164,7 @@ struct Actor57
     void Actor_EndInterruptPackage(unsigned char);
     void TESObjectREFR_SetSayToTopic(void*);
     void TESObjectREFR_SetSayToTopicInfo(void*);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     void* GetExtraData();
     void StartDialog(Topic57*, unsigned char, int);
 };
@@ -44442,20 +44488,20 @@ struct Chal57
     virtual void d114();
     virtual void d115();
     virtual int v1d0();
-    Chal57* FUN_005e3fa0();
+    Chal57* GetProgressValue_005e3fa0();
 };
 
 struct DialogItem57
 {
-    void FUN_0083c7b0();
+    void FirstResponse();
     Resp57* GetCurrentItem();
-    void FUN_0083c850(int);
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void RunResult_Class(int);
+    void* GetFormID_0084e3a0_2();
 };
 
 struct Resp57
 {
-    Txt57* FUN_006815c0();
+    Txt57* GetItem_Class_006815c0();
 };
 struct Txt57
 {
@@ -44475,8 +44521,8 @@ void Interface_ShowSubtitle(const char*, S12, P12, void*, bool);
 // @fnv 0x0057b7c0
 void Actor57::StartDialog(Topic57* apTopic, unsigned char arg2, int iUnused)
 {
-    int v6 = *DAT_011cd378.Int();
-    DAT_011cd378.ProcessAndReturnValue_0045ce80(0x7fffffff);
+    int v6 = *iSpeakSoundLipDistance.Int();
+    iSpeakSoundLipDistance.SetValue_0045ce80(0x7fffffff);
     Actor57* actor2 = 0;
     if (v100())
         actor2 = this;
@@ -44484,9 +44530,9 @@ void Actor57::StartDialog(Topic57* apTopic, unsigned char arg2, int iUnused)
     {
         if (actor2->GetProcess() && !actor2->v22c(0))
         {
-            DialogItem57* dlgTmp = apTopic->TESTopic_CreateDialogueItem(actor2, DAT_011dea3c, 0, 0, 1);
+            DialogItem57* dlgTmp = apTopic->TESTopic_CreateDialogueItem(actor2, g_thePlayer_011dea3c_2, 0, 0, 1);
             actor2->b7f = 1;
-            actor2->EffectSetting_SetLight(DAT_011dea3c);
+            actor2->EffectSetting_SetLight(g_thePlayer_011dea3c_2);
             if (!actor2->v214())
             {
                 if (actor2->GetProcess()->v30c())
@@ -44498,10 +44544,10 @@ void Actor57::StartDialog(Topic57* apTopic, unsigned char arg2, int iUnused)
             actor2->GetProcess()->v2a4(actor2, apTopic, arg2, 1, 1, 0);
             if (dlgTmp)
             {
-                dlgTmp->FUN_0083c7b0();
+                dlgTmp->FirstResponse();
                 Resp57* r6 = dlgTmp->GetCurrentItem();
-                dlgTmp->FUN_0083c850(0);
-                dlgTmp->FUN_0083c850(1);
+                dlgTmp->RunResult_Class(0);
+                dlgTmp->RunResult_Class(1);
                 Script_SetActionFlag(apTopic, actor2->GetExtraData(), 0x40000);
             }
             if (actor2->GetProcess()->v30c())
@@ -44515,12 +44561,12 @@ void Actor57::StartDialog(Topic57* apTopic, unsigned char arg2, int iUnused)
                     char buf[0x108];
                     if (Interface_GetFullHelp())
                     {
-                        sprintf(buf, "'%s' :%s", this->GetFullName(), resp4->FUN_006815c0()->Modelloader_GetReferencedThis());
-                        Interface_ShowSubtitle(buf, S12(0), *this->v1f4(), DAT_011dea3c, 0);
+                        sprintf(buf, "'%s' :%s", this->GetFullName(), resp4->GetItem_Class_006815c0()->Modelloader_GetReferencedThis());
+                        Interface_ShowSubtitle(buf, S12(0), *this->v1f4(), g_thePlayer_011dea3c_2, 0);
                     }
                     else
                     {
-                        Interface_ShowSubtitle(resp4->FUN_006815c0()->Modelloader_GetReferencedThis(), S12(0), *this->v1f4(), DAT_011dea3c, 0);
+                        Interface_ShowSubtitle(resp4->GetItem_Class_006815c0()->Modelloader_GetReferencedThis(), S12(0), *this->v1f4(), g_thePlayer_011dea3c_2, 0);
                     }
                     actor2->GetProcess()->v24c(0);
                 }
@@ -44535,25 +44581,25 @@ void Actor57::StartDialog(Topic57* apTopic, unsigned char arg2, int iUnused)
             if (v140 == 0)
             {
                 Chal57* p5 = (Chal57*)this;
-                v140 = p5 ? p5->FUN_005e3fa0()->v1d0() : 0;
+                v140 = p5 ? p5->GetProgressValue_005e3fa0()->v1d0() : 0;
             }
             else if (v140 != 0)
             {
                 this->TESObjectREFR_SetSayToTopic(apTopic);
                 if (DialogItem57* d4 = apTopic->TESTopic_CreateDialogueItem(this, 0, 0, 0, 0))
                 {
-                    this->TESObjectREFR_SetSayToTopicInfo(d4->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                    this->TESObjectREFR_SetSayToTopicInfo(d4->GetFormID_0084e3a0_2());
                 }
-                L150 _obj = this->v13c(apTopic, DAT_011dea3c, 0, 0, 0, 0, 0);
-                _obj.FUN_00ad8e60((void*)&TESObjectREFR_SayToCallBack, this->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                L150 _obj = this->v13c(apTopic, g_thePlayer_011dea3c_2, 0, 0, 0, 0, 0);
+                _obj.SetCompletionCallback((void*)&TESObjectREFR_SayToCallBack, this->GetFormID_0084e3a0_2());
             }
         }
     }
     this->vd0(1);
-    DAT_011cd378.ProcessAndReturnValue_0045ce80(v6);
-    DAT_011e0e80.ProcessLists_SortActorsCloseToPlayer();
+    iSpeakSoundLipDistance.SetValue_0045ce80(v6);
+    g_processLists_011e0e80_2.ProcessLists_SortActorsCloseToPlayer();
 }
-}  // namespace fnv_0057b7c0
+}  // namespace fnv_StartDialog
 
 namespace DialogueUpdate {
 
@@ -44571,10 +44617,10 @@ struct DlgTarget
 
 struct DlgNode
 {
-    DlgNode* FUN_0083c820();
-    DlgNode* FUN_006815c0();
+    DlgNode* GetCurrentResponse();
+    DlgNode* GetItem_Class_006815c0();
     const char* Modelloader_GetReferencedThis();
-    void FUN_0083c850(int aeScript);
+    void RunResult_Class(int aeScript);
 };
 
 struct DlgFlag
@@ -44585,11 +44631,11 @@ struct DlgFlag
 
 struct DlgPackage
 {
-    int FUN_0041ca90();
+    int GetPackType_Class();
     DlgNode* DialoguePackage_GetCurrentDialogItem();
     void* DialoguePackage_GetActorStartedConversation();
-    void* FUN_008d80e0();
-    DlgNode* FUN_005e3fc0();
+    void* GetProcessInteger();
+    DlgNode* GetInterfaceAuxiliaryNode();
     char pad00[0x90];
     float m_fPackageValue;
     DlgFlag* pFlag;
@@ -44979,7 +45025,7 @@ struct DlgQuery
 
 struct DlgConversation
 {
-    void FUN_0061e760(DlgQuery* apQuery);
+    void CloneResponseList(DlgQuery* apQuery);
     bool TESTopicInfo_IsRunImmediately();
     void TESTopicInfo_RunResult(int aeScript, struct DlgActor* apRef);
 };
@@ -45196,13 +45242,13 @@ struct DlgActor
 
     DlgConversation* TESObjectREFR_GetSayToTopicInfo();
     void* GetSayToTopic();
-    DlgCheck* FUN_008dd860();
+    DlgCheck* GetReferencePackageState_008dd860();
     void TESObjectREFR_SetSayToTopic(int aiValue);
     DlgExtraList* BSFile_GetDevice();
-    DlgProcess* FUN_008d8520();
-    DlgPackage* FUN_009344a0();
+    DlgProcess* BSShaderNoLightingProperty_GetBaseTexture();
+    DlgPackage* MobileObject_GetCurrentPackage();
     float TESObjectREFR_GetDistanceFromReference(DlgActor* apTarget, int abDisabled, int bSameSpace);
-    bool BSSoundHandle_BSSoundHandle_008c1bc0();
+    bool Check_008c1bc0();
     const char* TESObjectREFR_GetFullName();
     void PlayerCharacter_ResetPlayerGreetFlag();
     bool PlayerCharacter_Is3rdPerson();
@@ -45216,25 +45262,25 @@ struct DlgIntSetting
 };
 struct DlgBoolSetting
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
-extern DlgActor* DAT_011dea3c;
-extern DlgIntSetting DAT_011cd378;
-extern DlgBoolSetting DAT_011d8928;
-extern unsigned char DAT_011f122d;
+extern DlgActor* g_thePlayer_011dea3c_2;
+extern DlgIntSetting iSpeakSoundLipDistance;
+extern DlgBoolSetting bGeneralSubtitles;
+extern unsigned char g_bForceDialogueSoundUpdate;
 
 void __cdecl Script_SetActionFlag(void* apOwner, DlgExtraList* apExtra, int aiFlags);
 int __cdecl BSFaceGenManager_GetExpressionFromEmotion(int aiType);
 bool BSFaceGenManager_GetUseEmotions();
 bool Interface_GetFullHelp();
-int __cdecl FUN_00ec623a(char* apBuffer, const char* apFormat, ...);
+int __cdecl sprintf_00ec623a(char* apBuffer, const char* apFormat, ...);
 void __cdecl Interface_ShowSubtitle(const char* apString, DlgTarget ahandle, DlgPoint aSpeakerLoc, DlgActor* apTarget, int abForceShow);
 
 static const char s_szSubtitleFormat[] = "'%s' :%s";
 
 // Updates dialogue fields and flags, calls conversation and package helpers, and conditionally passes response text to another function.
 // @fnv 0x00935f60
-// src: XBOX_PDB 0x00935f60
+// src: XBOX_RETAIL_PDB 0x00935f60
 // pdb: MobileObject::UpdateSoundCallBack | MobileObject.obj | retail, upstream name already matches, high
 // pdb locals: pinfo, ptopic, bCleanup, ResponseID, pResponseList, pdial, ppack, eexp, panimdata, aeEmotiontype, aiEmotionValue, bisPlayer, pItem, pGreetTopic, pact, pResponse, bForceSub, message, pcurrentpack, pconversation
 void DlgActor::MobileObject_UpdateSoundCallBack()
@@ -45243,12 +45289,12 @@ void DlgActor::MobileObject_UpdateSoundCallBack()
     {
         DlgConversation* m_pkConversation = TESObjectREFR_GetSayToTopicInfo();
         void* pOwner = GetSayToTopic();
-        DlgCheck* pCheckTmp = FUN_008dd860();
+        DlgCheck* pCheckTmp = GetReferencePackageState_008dd860();
         bool bFinishNew = true;
         if (pCheckTmp && m_pkConversation)
         {
             DlgQuery kQuery;
-            m_pkConversation->FUN_0061e760(&kQuery);
+            m_pkConversation->CloneResponseList(&kQuery);
             if (pCheckTmp != kQuery.ResponseListWrapper_GetListCount())
                 bFinishNew = false;
         }
@@ -45264,17 +45310,17 @@ void DlgActor::MobileObject_UpdateSoundCallBack()
         if (!bSaid)
             m_fFirstReferenceTimer = 1.0f;
         if (bFinishNew)
-            FUN_008d8520()->FUN_vt88(0);
+            BSShaderNoLightingProperty_GetBaseTexture()->FUN_vt88(0);
         bWasPlaying = 1;
         bSpoken = 1;
         if (bFinishNew)
-            DAT_011dea3c->PlayerCharacter_ResetPlayerGreetFlag();
+            g_thePlayer_011dea3c_2->PlayerCharacter_ResetPlayerGreetFlag();
     }
     else if (pProcessData == 1)
     {
-        DlgPackage* pPackageCur = FUN_009344a0();
+        DlgPackage* pPackageCur = MobileObject_GetCurrentPackage();
         DlgPackage* pDialogue = 0;
-        if (pPackageCur && pPackageCur->FUN_0041ca90() == 0x1c)
+        if (pPackageCur && pPackageCur->GetPackType_Class() == 0x1c)
             pDialogue = pPackageCur;
         if (pDialogue)
         {
@@ -45295,7 +45341,7 @@ void DlgActor::MobileObject_UpdateSoundCallBack()
                     pDialogue->m_fPackageValue = 2.0f;
             }
             if (pDialogue->DialoguePackage_GetCurrentDialogItem())
-                pDialogue->DialoguePackage_GetCurrentDialogItem()->FUN_0083c850(1);
+                pDialogue->DialoguePackage_GetCurrentDialogItem()->RunResult_Class(1);
         }
         bWasPlaying = 1;
     }
@@ -45306,15 +45352,15 @@ void DlgActor::MobileObject_UpdateSoundCallBack()
         int iVolumeOld = FUN_vt2d8();
         bool bIsPlayerTmp = false;
         int iSound;
-        if (this == DAT_011dea3c)
+        if (this == g_thePlayer_011dea3c_2)
             bIsPlayerTmp = true;
-        if (TESObjectREFR_GetDistanceFromReference(DAT_011dea3c, 0, 0) < *DAT_011cd378.Setting_Int() &&
-            (!bIsPlayerTmp || (bIsPlayerTmp && DAT_011dea3c->PlayerCharacter_Is3rdPerson())))
+        if (TESObjectREFR_GetDistanceFromReference(g_thePlayer_011dea3c_2, 0, 0) < *iSpeakSoundLipDistance.Setting_Int() &&
+            (!bIsPlayerTmp || (bIsPlayerTmp && g_thePlayer_011dea3c_2->PlayerCharacter_Is3rdPerson())))
             pTopic = FUN_vt1b8(0);
-        if (FUN_008d8520()->FUN_vt30c())
+        if (BSShaderNoLightingProperty_GetBaseTexture()->FUN_vt30c())
         {
             void* pSpeakerBaseVal = GetSayToTopic();
-            DlgNode* pResponse = FUN_008d8520()->FUN_vt248();
+            DlgNode* pResponse = BSShaderNoLightingProperty_GetBaseTexture()->FUN_vt248();
             if (pTopic && IsActor())
             {
                 DlgActor* m_pDialogueSpeaker = this;
@@ -45337,35 +45383,35 @@ void DlgActor::MobileObject_UpdateSoundCallBack()
             }
             if (pResponse)
             {
-                DlgNode* pLine = pResponse->FUN_0083c820();
+                DlgNode* pLine = pResponse->GetCurrentResponse();
                 bool bShownVal = false;
-                if ((*DAT_011d8928.FUN_00408d60() && pLine->FUN_006815c0()->Modelloader_GetReferencedThis()) ||
-                    (IsActor() && BSSoundHandle_BSSoundHandle_008c1bc0()))
+                if ((*bGeneralSubtitles.Bool_00408d60() && pLine->GetItem_Class_006815c0()->Modelloader_GetReferencedThis()) ||
+                    (IsActor() && Check_008c1bc0()))
                 {
                     if (Interface_GetFullHelp())
                     {
                         char acSubtitle[260];
-                        FUN_00ec623a(acSubtitle, s_szSubtitleFormat, TESObjectREFR_GetFullName(),
-                                     pLine->FUN_006815c0()->Modelloader_GetReferencedThis());
-                        Interface_ShowSubtitle(acSubtitle, FUN_008d8520()->FUN_vt48c(0), *GetPos(), DAT_011dea3c, 0);
+                        sprintf_00ec623a(acSubtitle, s_szSubtitleFormat, TESObjectREFR_GetFullName(),
+                                     pLine->GetItem_Class_006815c0()->Modelloader_GetReferencedThis());
+                        Interface_ShowSubtitle(acSubtitle, BSShaderNoLightingProperty_GetBaseTexture()->FUN_vt48c(0), *GetPos(), g_thePlayer_011dea3c_2, 0);
                     }
                     else
                     {
-                        Interface_ShowSubtitle(pLine->FUN_006815c0()->Modelloader_GetReferencedThis(), FUN_008d8520()->FUN_vt48c(0), *GetPos(),
-                                     DAT_011dea3c, 0);
+                        Interface_ShowSubtitle(pLine->GetItem_Class_006815c0()->Modelloader_GetReferencedThis(), BSShaderNoLightingProperty_GetBaseTexture()->FUN_vt48c(0), *GetPos(),
+                                     g_thePlayer_011dea3c_2, 0);
                     }
                 }
-                FUN_008d8520()->FUN_vt24c(0);
+                BSShaderNoLightingProperty_GetBaseTexture()->FUN_vt24c(0);
             }
         }
         else
         {
-            DlgPackage* pPackageCur = FUN_009344a0();
-            DlgPackage* pCurrent = FUN_008d8520()->GetCurrentPackage();
+            DlgPackage* pPackageCur = MobileObject_GetCurrentPackage();
+            DlgPackage* pCurrent = BSShaderNoLightingProperty_GetBaseTexture()->GetCurrentPackage();
             DlgPackage* pDialogue = 0;
-            if (pPackageCur && pPackageCur->FUN_0041ca90() == 0x1c)
+            if (pPackageCur && pPackageCur->GetPackType_Class() == 0x1c)
                 pDialogue = pPackageCur;
-            else if (pCurrent && pCurrent->FUN_0041ca90() == 0x1c)
+            else if (pCurrent && pCurrent->GetPackType_Class() == 0x1c)
                 pDialogue = pCurrent;
             if (pTopic && IsActor())
             {
@@ -45389,16 +45435,16 @@ void DlgActor::MobileObject_UpdateSoundCallBack()
             }
             if (pDialogue)
             {
-                DAT_011dea3c->PlayerCharacter_CheckForClosestConversation(pDialogue->DialoguePackage_GetActorStartedConversation(), pDialogue->FUN_008d80e0(), pDialogue);
-                if (pDialogue == DAT_011dea3c->pDialoguePackage || DAT_011f122d)
+                g_thePlayer_011dea3c_2->PlayerCharacter_CheckForClosestConversation(pDialogue->DialoguePackage_GetActorStartedConversation(), pDialogue->GetProcessInteger(), pDialogue);
+                if (pDialogue == g_thePlayer_011dea3c_2->pDialoguePackage || g_bForceDialogueSoundUpdate)
                 {
-                    DlgNode* pTopicInfo = pDialogue->FUN_005e3fc0();
-                    if (pTopicInfo && pTopicInfo->FUN_0083c820() && pTopicInfo->FUN_0083c820()->FUN_0083c820() &&
-                        pTopicInfo->FUN_0083c820()->FUN_0083c820()->FUN_006815c0()->Modelloader_GetReferencedThis())
+                    DlgNode* pTopicInfo = pDialogue->GetInterfaceAuxiliaryNode();
+                    if (pTopicInfo && pTopicInfo->GetCurrentResponse() && pTopicInfo->GetCurrentResponse()->GetCurrentResponse() &&
+                        pTopicInfo->GetCurrentResponse()->GetCurrentResponse()->GetItem_Class_006815c0()->Modelloader_GetReferencedThis())
                     {
-                        if (*DAT_011d8928.FUN_00408d60() || (IsActor() && BSSoundHandle_BSSoundHandle_008c1bc0()))
-                            Interface_ShowSubtitle(pTopicInfo->FUN_0083c820()->FUN_0083c820()->FUN_006815c0()->Modelloader_GetReferencedThis(),
-                                         FUN_008d8520()->FUN_vt48c(0), *GetPos(), DAT_011dea3c, 0);
+                        if (*bGeneralSubtitles.Bool_00408d60() || (IsActor() && Check_008c1bc0()))
+                            Interface_ShowSubtitle(pTopicInfo->GetCurrentResponse()->GetCurrentResponse()->GetItem_Class_006815c0()->Modelloader_GetReferencedThis(),
+                                         BSShaderNoLightingProperty_GetBaseTexture()->FUN_vt48c(0), *GetPos(), g_thePlayer_011dea3c_2, 0);
                     }
                 }
             }
@@ -45414,34 +45460,34 @@ struct TESObjectREFRHelper
     void SetTargetingState(bool);
 };
 TESForm* __cdecl TESForm_GetFormByNumericID(void*);
-struct Fn9a4f40
+struct SandBoxChoiceListItem_Fn
 {
     void* ref;
     void SandBoxChoiceListItem_InitLoadGame(int);
 };
 // Resolves the ref pointer to a TESObjectREFR and sets its targeting state to true.
 // @fnv 0x009a4f40
-// src: XBOX_PDB 0x009a4f40
+// src: XBOX_DEBUG_PDB 0x009a4f40
 // pdb: SandBoxChoiceListItem::InitLoadGame | SandBoxPackage.obj | debug, upstream name already matches, high
 // pdb params: apLoadGameBuffer
-void Fn9a4f40::SandBoxChoiceListItem_InitLoadGame(int apLoadGameBuffer)
+void SandBoxChoiceListItem_Fn::SandBoxChoiceListItem_InitLoadGame(int apLoadGameBuffer)
 {
     ref = ref ? (TESObjectREFRHelper*)dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(ref)) : 0;
     if (ref)
         ((TESObjectREFRHelper*)ref)->SetTargetingState(true);
 }
 
-namespace fnv_005710c0 {
+namespace fnv_ReplaceModel {
 struct ModelRef;
 struct ModelForm;
 struct ModelNode;
 struct ModelLink;
-struct FUN_004ad050;
-struct FUN_00438170
+struct BSCloningProcess;
+struct NiFixedString_View
 {
     const char* text;
-    FUN_00438170(const char*);
-    ~FUN_00438170();
+    NiFixedString_View(const char*);
+    ~NiFixedString_View();
 };
 struct ModelNode
 {
@@ -45484,7 +45530,7 @@ struct ModelNode
     virtual void v36();
     virtual void v37();
     virtual void v38();
-    virtual ModelNode* Find(const FUN_00438170&);
+    virtual ModelNode* Find(const NiFixedString_View&);
     virtual void v40();
     virtual void v41();
     virtual void v42();
@@ -45502,17 +45548,17 @@ struct ModelNode
     virtual void v54();
     virtual void Attach(ModelNode*, bool);
     ModelNode* NiAVObject_GetParent();
-    ModelNode* FUN_00a5d2c0(FUN_004ad050*);
+    ModelNode* NiObject_Clone(BSCloningProcess*);
 };
 struct ModelNames
 {
-    ModelLink* FUN_00717e50();
+    ModelLink* GetPosition_00717e50();
 };
 struct ModelLink
 {
-    bool FUN_008256d0();
-    const char** FUN_006815c0();
-    ModelLink* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    const char** GetItem_Class_006815c0();
+    ModelLink* BSstrcat_00726070();
 };
 struct ModelForm
 {
@@ -45674,13 +45720,13 @@ struct ModelForm
     int unk10c;
     int unk110;
     ModelNames names;
-    unsigned int FUN_00401170();
+    unsigned int GetFormType_00401170();
     void TESNPC_ReplaceRefModel(ModelRef*);
     void TESCreature_InitWorn(ModelRef*);
 };
 struct ModelEquipment
 {
-    bool FUN_00441b00();
+    bool GetForceUnequipWeapon_00441b00();
 };
 struct ModelState
 {
@@ -45820,25 +45866,25 @@ struct ModelRef
     int unk1c;
     ModelForm* base;
     ModelNode* TESObjectREFR_Get3D();
-    ModelEquipment* FUN_009344a0();
-    const char* FUN_005715d0();
-    float TESObjectREFR_GetScale_00567400();
-    ModelNode* TESObjectREFR_GetActorBone_00571530(ModelNode*, void*);
+    ModelEquipment* MobileObject_GetCurrentPackage();
+    const char* TESObjectREFR_GetModel();
+    float GetScale_00567400();
+    ModelNode* GetActorBone(ModelNode*, void*);
     bool TESObjectREFR_ReplaceModel();
 };
-struct FUN_004ad050
+struct BSCloningProcess
 {
     void* unk00;
     int unk04, unk08, unk0c, unk10, unk14, unk18;
-    FUN_004ad050(float);
-    ~FUN_004ad050();
+    BSCloningProcess(float);
+    ~BSCloningProcess();
 };
-struct FUN_00633c90
+struct Init_Class_00633c90
 {
     ModelNode* ptr;
-    FUN_00633c90(int);
-    ~FUN_00633c90();
-    FUN_00633c90* FUN_0066b0d0(ModelNode*);
+    Init_Class_00633c90(int);
+    ~Init_Class_00633c90();
+    Init_Class_00633c90* Reset_Class_0066b0d0(ModelNode*);
     ModelNode* Modelloader_GetReferencedThis();
 };
 struct AttachModelLoader
@@ -45847,20 +45893,20 @@ struct AttachModelLoader
 };
 struct ModelEnvironment
 {
-    ModelNode* TES_CreateDeepCopySameTextures(ModelNode*, FUN_004ad050*);
+    ModelNode* TES_CreateDeepCopySameTextures(ModelNode*, BSCloningProcess*);
 };
-extern AttachModelLoader* DAT_011c3b3c;
-extern ModelEnvironment* DAT_011dea10;
-void FUN_00406d30(char*, unsigned int, const char*);
+extern AttachModelLoader* g_modelLoader_011c3b3c;
+extern ModelEnvironment* g_TES_011dea10;
+void BSstrcpy(char*, unsigned int, const char*);
 char* strrchr_0040ab30(char*, int);
 bool HasMorpherController(ModelNode*);
 bool Animation_FindSkinnedNode(ModelNode*);
 NiFixedString* get_g_bip01();
 void BipedAnim_AttachToSkeleton(ModelNode*, ModelNode*, int, int);
-void FUN_004ae250(ModelNode*, ModelNode*, int, int, int, int);
+void AttachToParent(ModelNode*, ModelNode*, int, int, int, int);
 // Handles form types 42 and 43, loading and attaching nodes in case 43, then calls base->Fallback() if neither case sets success.
 // @fnv 0x005710c0
-// src: COMMUNITY 0x005710c0
+// src: XBOX_RETAIL_PDB 0x005710c0
 // pdb: TESObjectREFR::ReplaceModel | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pcreature, pnpc, breturn, tempAutoEvent, p3D, bipedPtr, panim, pcreatureFileList, abwearweapon, abweararmor, pactor, pnode3D, pPack, pfullPathFilename, pcreatureSkin, pslash, cloneData, pclone, pcloneThis, spdeepCopy, bskinned, pcloneNode, pskeletonObj, pparent
 bool ModelRef::TESObjectREFR_ReplaceModel()
@@ -45873,7 +45919,7 @@ bool ModelRef::TESObjectREFR_ReplaceModel()
     if (state15)
         state15->Animation_ZeroGlobalTransform();
     ModelNode* root1 = TESObjectREFR_Get3D();
-    switch (base->FUN_00401170())
+    switch (base->GetFormType_00401170())
     {
     case 42:
         if (animation3)
@@ -45890,39 +45936,39 @@ bool ModelRef::TESObjectREFR_ReplaceModel()
                 actor89 = this;
             if (actor89)
             {
-                ModelEquipment* equipment = actor89->FUN_009344a0();
-                if (equipment && equipment->FUN_00441b00())
+                ModelEquipment* equipment = actor89->MobileObject_GetCurrentPackage();
+                if (equipment && equipment->GetForceUnequipWeapon_00441b00())
                     enabled2 = false;
             }
             npc11->TESCreature_InitWorn(this);
-            ModelLink* link14 = npc11->names.FUN_00717e50();
+            ModelLink* link14 = npc11->names.GetPosition_00717e50();
             ModelNode* destination27 = root1;
-            while (link14 && !link14->FUN_008256d0())
+            while (link14 && !link14->IsEmpty_Class_008256d0())
             {
                 char filename5[260];
-                FUN_00406d30(filename5, 260, FUN_005715d0());
+                BSstrcpy(filename5, 260, TESObjectREFR_GetModel());
                 char* separator270 = strrchr_0040ab30(filename5, '\\');
-                FUN_00406d30(separator270 + 1, 260 - (separator270 - filename5) - 1, *link14->FUN_006815c0());
-                ModelNode* loaded338 = DAT_011c3b3c->ModelLoader_LoadFile(filename5, 3, 1, 0, 0, 0);
+                BSstrcpy(separator270 + 1, 260 - (separator270 - filename5) - 1, *link14->GetItem_Class_006815c0());
+                ModelNode* loaded338 = g_modelLoader_011c3b3c->ModelLoader_LoadFile(filename5, 3, 1, 0, 0, 0);
                 if (loaded338)
                 {
-                    FUN_004ad050 process392(TESObjectREFR_GetScale_00567400());
+                    BSCloningProcess process392(GetScale_00567400());
                     ModelNode* original3823 = loaded338;
-                    FUN_00633c90 reference2833(0);
+                    Init_Class_00633c90 reference2833(0);
                     ModelNode* cloneResult2;
                     if (HasMorpherController(loaded338))
                     {
-                        reference2833.FUN_0066b0d0(DAT_011dea10->TES_CreateDeepCopySameTextures(loaded338, &process392));
+                        reference2833.Reset_Class_0066b0d0(g_TES_011dea10->TES_CreateDeepCopySameTextures(loaded338, &process392));
                         cloneResult2 = reference2833.Modelloader_GetReferencedThis();
                     }
                     else
-                        cloneResult2 = original3823->FUN_00a5d2c0(&process392);
+                        cloneResult2 = original3823->NiObject_Clone(&process392);
                     ModelNode* cloned222 = cloneResult2;
                     bool skinned2825 = Animation_FindSkinnedNode(cloned222);
-                    ModelNode* parent632 = TESObjectREFR_GetActorBone_00571530(root1, get_g_bip01());
+                    ModelNode* parent632 = GetActorBone(root1, get_g_bip01());
                     if (skinned2825 && parent632)
                     {
-                        ModelNode* attachment = parent632->Find(FUN_00438170("SkinAttachment"));
+                        ModelNode* attachment = parent632->Find(NiFixedString_View("SkinAttachment"));
                         if (attachment)
                             attachment->Attach(cloned222, true);
                         else
@@ -45930,9 +45976,9 @@ bool ModelRef::TESObjectREFR_ReplaceModel()
                         BipedAnim_AttachToSkeleton(destination27, cloned222, 0, 1);
                     }
                     else
-                        FUN_004ae250(destination27, cloned222, 0, 0, -1, 0);
+                        AttachToParent(destination27, cloned222, 0, 0, -1, 0);
                 }
-                link14 = link14->FUN_00726070();
+                link14 = link14->BSstrcat_00726070();
             }
         }
         success11 = true;
@@ -45943,19 +45989,19 @@ bool ModelRef::TESObjectREFR_ReplaceModel()
     return success11;
 }
 
-}  // namespace fnv_005710c0
+}  // namespace fnv_ReplaceModel
 
 #include "../../include/MEM_CONTEXT.h"
 using ::AutoMemContext;
-class FUN_0055a2f0 : public TESObjectREFR
+class TESObjectREFR_Class : public TESObjectREFR
 {
   public:
-    FUN_0055a2f0();
+    TESObjectREFR_Class();
     void* operator new(unsigned int);
 };
 using ::MobileObject;
 using ::Character;
-class FUN_008d4500 : public TESObjectREFR
+class Creature_Class : public TESObjectREFR
 {
   public:
     unsigned int unk68, unk6C, unk70, unk74,
@@ -45965,10 +46011,10 @@ class FUN_008d4500 : public TESObjectREFR
         unk130, unk134, unk138, unk13C, unk140, unk144, unk148, unk14C, unk150, unk154, unk158, unk15C, unk160, unk164,
         unk168, unk16C, unk170, unk174, unk178, unk17C, unk180, unk184, unk188, unk18C, unk190, unk194, unk198, unk19C,
         unk1A0, unk1A4, unk1A8, unk1AC, unk1B0, unk1B4, unk1B8, unk1BC;
-    FUN_008d4500(bool);
+    Creature_Class(bool);
     void* operator new(unsigned int);
 };
-class FUN_009b7a50 : public TESObjectREFR
+class MissileProjectile : public TESObjectREFR
 {
   public:
     unsigned int unk68, unk6C, unk70, unk74,
@@ -45976,10 +46022,10 @@ class FUN_009b7a50 : public TESObjectREFR
         unkB8, unkBC, unkC0, unkC4, unkC8, unkCC, unkD0, unkD4, unkD8, unkDC, unkE0, unkE4, unkE8, unkEC, unkF0, unkF4,
         unkF8, unkFC, unk100, unk104, unk108, unk10C, unk110, unk114, unk118, unk11C, unk120, unk124, unk128, unk12C,
         unk130, unk134, unk138, unk13C, unk140, unk144, unk148, unk14C, unk150, unk154, unk158, unk15C;
-    FUN_009b7a50(bool);
+    MissileProjectile(bool);
     void* operator new(unsigned int);
 };
-class FUN_009b3fa0 : public TESObjectREFR
+class GrenadeProjectile_View : public TESObjectREFR
 {
   public:
     unsigned int unk68, unk6C, unk70, unk74,
@@ -45987,10 +46033,10 @@ class FUN_009b3fa0 : public TESObjectREFR
         unkB8, unkBC, unkC0, unkC4, unkC8, unkCC, unkD0, unkD4, unkD8, unkDC, unkE0, unkE4, unkE8, unkEC, unkF0, unkF4,
         unkF8, unkFC, unk100, unk104, unk108, unk10C, unk110, unk114, unk118, unk11C, unk120, unk124, unk128, unk12C,
         unk130, unk134, unk138, unk13C, unk140, unk144, unk148, unk14C, unk150;
-    FUN_009b3fa0(bool);
+    GrenadeProjectile_View(bool);
     void* operator new(unsigned int);
 };
-class FUN_00978fd0 : public TESObjectREFR
+class BeamProjectile : public TESObjectREFR
 {
   public:
     unsigned int unk68, unk6C, unk70, unk74,
@@ -45998,10 +46044,10 @@ class FUN_00978fd0 : public TESObjectREFR
         unkB8, unkBC, unkC0, unkC4, unkC8, unkCC, unkD0, unkD4, unkD8, unkDC, unkE0, unkE4, unkE8, unkEC, unkF0, unkF4,
         unkF8, unkFC, unk100, unk104, unk108, unk10C, unk110, unk114, unk118, unk11C, unk120, unk124, unk128, unk12C,
         unk130, unk134, unk138, unk13C, unk140, unk144, unk148, unk14C, unk150;
-    FUN_00978fd0(bool);
+    BeamProjectile(bool);
     void* operator new(unsigned int);
 };
-class FUN_009b3160 : public TESObjectREFR
+class FlameProjectile : public TESObjectREFR
 {
   public:
     unsigned int unk68, unk6C, unk70, unk74,
@@ -46009,10 +46055,10 @@ class FUN_009b3160 : public TESObjectREFR
         unkB8, unkBC, unkC0, unkC4, unkC8, unkCC, unkD0, unkD4, unkD8, unkDC, unkE0, unkE4, unkE8, unkEC, unkF0, unkF4,
         unkF8, unkFC, unk100, unk104, unk108, unk10C, unk110, unk114, unk118, unk11C, unk120, unk124, unk128, unk12C,
         unk130, unk134, unk138, unk13C, unk140, unk144, unk148, unk14C, unk150, unk154;
-    FUN_009b3160(bool);
+    FlameProjectile(bool);
     void* operator new(unsigned int);
 };
-class FUN_009aaff0 : public TESObjectREFR
+class ContinuousBeamProjectile_View : public TESObjectREFR
 {
   public:
     unsigned int unk68, unk6C, unk70, unk74,
@@ -46020,12 +46066,12 @@ class FUN_009aaff0 : public TESObjectREFR
         unkB8, unkBC, unkC0, unkC4, unkC8, unkCC, unkD0, unkD4, unkD8, unkDC, unkE0, unkE4, unkE8, unkEC, unkF0, unkF4,
         unkF8, unkFC, unk100, unk104, unk108, unk10C, unk110, unk114, unk118, unk11C, unk120, unk124, unk128, unk12C,
         unk130, unk134, unk138, unk13C, unk140, unk144, unk148, unk14C, unk150, unk154;
-    FUN_009aaff0(bool);
+    ContinuousBeamProjectile_View(bool);
     void* operator new(unsigned int);
 };
 // Allocates a new TESObjectREFR subclass based on ucType and returns the pointer, or null if the type is unknown.
 // @fnv 0x00564480
-// src: XBOX_PDB 0x00564480
+// src: XBOX_RETAIL_PDB 0x00564480
 // pdb: TESObjectREFR::CreateReference | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aeType, abadd
 // pdb locals: pretref, tempMemContext
@@ -46037,7 +46083,7 @@ TESObjectREFR* TESObjectREFR_CreateReference(unsigned char aeType, bool abadd)
     switch (aeType)
     {
     case 0x3a:
-        pkRef = new FUN_0055a2f0;
+        pkRef = new TESObjectREFR_Class;
         break;
     case 0x16:
         pkRef = (TESObjectREFR*)new MobileObject;
@@ -46046,22 +46092,22 @@ TESObjectREFR* TESObjectREFR_CreateReference(unsigned char aeType, bool abadd)
         pkRef = (TESObjectREFR*)new Character(abadd);
         break;
     case 0x3c:
-        pkRef = new FUN_008d4500(abadd);
+        pkRef = new Creature_Class(abadd);
         break;
     case 0x3d:
-        pkRef = new FUN_009b7a50(abadd);
+        pkRef = new MissileProjectile(abadd);
         break;
     case 0x3e:
-        pkRef = new FUN_009b3fa0(abadd);
+        pkRef = new GrenadeProjectile_View(abadd);
         break;
     case 0x3f:
-        pkRef = new FUN_00978fd0(abadd);
+        pkRef = new BeamProjectile(abadd);
         break;
     case 0x40:
-        pkRef = new FUN_009b3160(abadd);
+        pkRef = new FlameProjectile(abadd);
         break;
     case 0x69:
-        pkRef = new FUN_009aaff0(abadd);
+        pkRef = new ContinuousBeamProjectile_View(abadd);
         break;
     }
     return pkRef;
@@ -46079,77 +46125,77 @@ struct EnableParentRef
 };
 
 // @fnv 0x0056a9f0
-// src: XBOX_PDB 0x0056a9f0
+// src: XBOX_DEBUG_PDB 0x0056a9f0
 // pdb: TESObjectREFR::GetEnableStateParent | TESObjectREFR.obj | debug, upstream name already matches, high
 TESObjectREFR* EnableParentRef::TESObjectREFR_GetEnableStateParent()
 {
     return BSFile_GetDevice()->ExtraDataList_GetEnableStateParent();
 }
 
-extern float DAT_011c3c08;
+extern float g_fB17A0CurrentTime;
 
-struct AnimGroupInfo_011977d8
+struct g_animGroupInfo_AnimGroupInfo
 {
     void* f0;
     unsigned int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
 };
-extern AnimGroupInfo_011977d8 g_011977d8[];
+extern g_animGroupInfo_AnimGroupInfo g_animGroupInfo[];
 
-struct FUN_008579e0_shell : public TESSaveLoadGame
+struct LoadGameDataOLD_Class : public TESSaveLoadGame
 {
     void TESSaveLoadGame_LoadGameDataOLD(void* apData, unsigned int aiSize);
 };
-struct FUN_00857bd0 : public TESSaveLoadGame
+struct Init_Class_00857bd0 : public TESSaveLoadGame
 {
     void Init(unsigned int value);
 };
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
 using ::NiControllerManager;
-extern void FNV2062_NiControllerManager_FUN_0047aa40_target();
-#undef FNV2062_NiControllerManager_FUN_0047aa40
-#define FNV2062_NiControllerManager_FUN_0047aa40 ((void (__thiscall *)(NiControllerManager*, bool))FNV2062_NiControllerManager_FUN_0047aa40_target)
+extern void FNV2062_NiControllerManager_SetActive_target();
+#undef NiTimeController_SetActive
+#define NiTimeController_SetActive ((void (__thiscall *)(NiControllerManager*, bool))FNV2062_NiControllerManager_SetActive_target)
 
 struct AnimationInterpolatorNode;
-struct Idle_008b2010;
+struct Actor_Idle;
 struct ControllerSequenceView
 {
     unsigned int GetSequenceCount();
-    Idle_008b2010* GetSequenceAt(unsigned int index);
+    Actor_Idle* GetSequenceAt(unsigned int index);
 };
-struct Idle_008b2010;
+struct Actor_Idle;
 
 
-struct FUN_0047aab0_shell
+struct NiControllerManager_View
 {
-    void FUN_0047aab0(Idle_008b2010* item, int a, int b, float c, float d, int e);
+    void ActivateSequence(Actor_Idle* item, int a, int b, float c, float d, int e);
 };
-struct FUN_00413f40_shell
+struct GetName_Class_00413f40
 {
-    struct BSFadeNode* FUN_00413f40();
+    struct BSFadeNode* GetName_Class();
 };
 using ::BSFadeNode;
-extern void FNV2062_BSFadeNode_FUN_0043b1b0_target();
-#undef FNV2062_BSFadeNode_FUN_0043b1b0
-#define FNV2062_BSFadeNode_FUN_0043b1b0 ((void* (__thiscall *)(BSFadeNode*))FNV2062_BSFadeNode_FUN_0043b1b0_target)
-struct FUN_008041a0_shell
+extern void FNV2062_BSFadeNode_BSstrnicmp_target();
+#undef BSstrnicmp_0043b1b0
+#define BSstrnicmp_0043b1b0 ((void* (__thiscall *)(BSFadeNode*))FNV2062_BSFadeNode_BSstrnicmp_target)
+struct GetState_Class
 {
-    int FUN_008041a0();
+    int GetState_008041a0();
 };
-struct FUN_004efbc0_shell
+struct BSAnimGroupSequence_View
 {
-    void LoadGame_004efbc0(float afTime);
+    void LoadGame(float afTime);
 };
-struct FUN_00639aa0_shell
+struct TESCombatStyle_GetTargetingFOV_Class
 {
     float TESCombatStyle_GetTargetingFOV();
 };
 
-struct FUN_00a59c90_shell
+struct Update_Class_00a59c90
 {
-    void FUN_00a59c90(NiUpdateData& UpdateData);
+    void NiAVObject_Update(NiUpdateData& UpdateData);
 };
-struct FUN_00a59c60_shell
+struct Update_Class
 {
     void NiAVObject_Update(const NiUpdateData& data);
 };
@@ -46157,12 +46203,12 @@ struct FUN_00a59c60_shell
 int __cdecl BSstrcmp(const char* a, const char* b);
 unsigned char __cdecl HasParticleSystem(NiNode* apObj);
 unsigned short __cdecl BSAnimGroupSequence_GetSequenceSaveSize();
-int __cdecl FUN_00406d30(char* dst, unsigned int size, const char* src);
+int __cdecl BSstrcpy(char* dst, unsigned int size, const char* src);
 void* __cdecl memset(void* dst, int val, unsigned int n);
 
 // Reads sequence identifiers from the save stream, matches them against p1's sequences, calls sequence helpers, and updates p2 when a match is found.
 // @fnv 0x0055ffa0
-// src: XBOX_PDB 0x0055ffa0
+// src: XBOX_DEBUG_PDB 0x0055ffa0
 // pdb: TESObjectREFR::LoadControllerManager | TESObjectREFR.obj | debug, object-file gap fill, medium
 // pdb params: apManager, apObj3D, afTime
 // pdb locals: icount, banyFound, isequenceCount, i, bfound, pname, pseq, egroup, clength, n, fsequenceTime, fstartTime, fframeTime, fStepTime, UpdateData
@@ -46172,13 +46218,13 @@ void __cdecl TESObjectREFR_LoadControllerManager(AnimationInterpolatorNode* apCo
     unsigned int n;
     int i;
     unsigned short num;
-    Idle_008b2010* item;
+    Actor_Idle* item;
     {
         char buf[0x104];
 
         if (f == -1.0)
-            f = DAT_011c3c08;
-        ((FUN_008579e0_shell*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(&num, 2);
+            f = g_fB17A0CurrentTime;
+        ((LoadGameDataOLD_Class*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(&num, 2);
         if (num > 0xfde8)
             num = 0;
         n = 0;
@@ -46186,27 +46232,27 @@ void __cdecl TESObjectREFR_LoadControllerManager(AnimationInterpolatorNode* apCo
         {
             n = ((ControllerSequenceView*)apController)->GetSequenceCount();
             if (num != 0)
-                (FNV2062_NiControllerManager_FUN_0047aa40)((NiControllerManager*)apController, true);
+                (NiTimeController_SetActive)((NiControllerManager*)apController, true);
         }
         ok = false;
         for (i = 0; i < num; ++i)
         {
             bool innerFound;
-            if (g_TESSaveLoadGame->FUN_008df040() >= 0x15 && g_TESSaveLoadGame->FUN_008df040() < 0x17)
+            if (g_TESSaveLoadGame->Version() >= 0x15 && g_TESSaveLoadGame->Version() < 0x17)
             {
                 int idx;
-                ((FUN_008579e0_shell*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(&idx, 4);
+                ((LoadGameDataOLD_Class*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(&idx, 4);
                 if (idx < 0xf5)
-                    FUN_00406d30(buf, 0x104, (const char*)g_011977d8[idx].f0);
+                    BSstrcpy(buf, 0x104, (const char*)g_animGroupInfo[idx].f0);
                 else
                     memset(buf, 0, 0x104);
             }
-            if (g_TESSaveLoadGame->FUN_008df040() < 0x15 || g_TESSaveLoadGame->FUN_008df040() >= 0x17)
+            if (g_TESSaveLoadGame->Version() < 0x15 || g_TESSaveLoadGame->Version() >= 0x17)
             {
                 unsigned char byteLocal;
-                ((FUN_008579e0_shell*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(&byteLocal, 1);
+                ((LoadGameDataOLD_Class*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(&byteLocal, 1);
                 memset(buf, 0, 0x104);
-                ((FUN_008579e0_shell*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(buf, byteLocal);
+                ((LoadGameDataOLD_Class*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(buf, byteLocal);
             }
             item = 0;
             innerFound = false;
@@ -46218,19 +46264,19 @@ void __cdecl TESObjectREFR_LoadControllerManager(AnimationInterpolatorNode* apCo
                     item = ((ControllerSequenceView*)apController)->GetSequenceAt(j);
                     if (item)
                     {
-                        if (BSstrcmp((const char*)(FNV2062_BSFadeNode_FUN_0043b1b0)(((FUN_00413f40_shell*)item)->FUN_00413f40()),
+                        if (BSstrcmp((const char*)(BSstrnicmp_0043b1b0)(((GetName_Class_00413f40*)item)->GetName_Class()),
                                          buf) == 0)
                         {
-                            if (((FUN_008041a0_shell*)item)->FUN_008041a0() == 0)
-                                ((FUN_0047aab0_shell*)apController)->FUN_0047aab0(item, 0, 0, 1.0f, 0.0f, 0);
-                            ((FUN_004efbc0_shell*)item)->LoadGame_004efbc0(f);
+                            if (((GetState_Class*)item)->GetState_008041a0() == 0)
+                                ((NiControllerManager_View*)apController)->ActivateSequence(item, 0, 0, 1.0f, 0.0f, 0);
+                            ((BSAnimGroupSequence_View*)item)->LoadGame(f);
                             if (apNode && HasParticleSystem(apNode))
                             {
                                 float quantum;
                                 float rem;
                                 float total;
                                 float gone;
-                                total = ((FUN_00639aa0_shell*)item)->TESCombatStyle_GetTargetingFOV() + f;
+                                total = ((TESCombatStyle_GetTargetingFOV_Class*)item)->TESCombatStyle_GetTargetingFOV() + f;
                                 rem = f - total;
                                 if (rem < 0.0f)
                                     rem = 0.0f;
@@ -46241,7 +46287,7 @@ void __cdecl TESObjectREFR_LoadControllerManager(AnimationInterpolatorNode* apCo
                                 for (; gone < f; gone += quantum)
                                 {
                                     NiUpdateData data(gone, false, false);
-                                    ((FUN_00a59c90_shell*)apNode)->FUN_00a59c90(data);
+                                    ((Update_Class_00a59c90*)apNode)->NiAVObject_Update(data);
                                 }
                             }
                             innerFound = true;
@@ -46252,13 +46298,13 @@ void __cdecl TESObjectREFR_LoadControllerManager(AnimationInterpolatorNode* apCo
                 }
             }
             if (!innerFound)
-                ((FUN_00857bd0*)g_TESSaveLoadGame)->Init(BSAnimGroupSequence_GetSequenceSaveSize());
+                ((Init_Class_00857bd0*)g_TESSaveLoadGame)->Init(BSAnimGroupSequence_GetSequenceSaveSize());
         }
     }
     if (ok && apNode)
     {
         NiUpdateData data2(f, true, false);
-        ((FUN_00a59c60_shell*)apNode)->NiAVObject_Update(data2);
+        ((Update_Class*)apNode)->NiAVObject_Update(data2);
     }
 }
 
@@ -46492,7 +46538,7 @@ bool xIsPlayerOwner(xRefr* pkRef, xPlayerX* pkPlayer, int a, int b);
 
 // Determines if using this reference constitutes a crime based on form type, ownership, lock state, cell interior/public status, and player sneak/combat state.
 // @fnv 0x00579690
-// src: XBOX_PDB 0x00579690
+// src: XBOX_RETAIL_PDB 0x00579690
 // pdb: TESObjectREFR::IsCrimeToActivate | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: bflag, plock, pdoor, pcell, pownership, pTel, bevilflag, pfac, pnpc, pfur, pCritter
 bool xRefr::TESObjectREFR_IsCrimeToActivate()
@@ -46605,7 +46651,7 @@ bool xRefr::TESObjectREFR_IsCrimeToActivate()
     return bResult;
 }
 
-namespace fnv_0055f780 {
+namespace fnv_FinishInitLoadGame {
 using ::NiPoint3;
 
 struct M3
@@ -46624,50 +46670,50 @@ struct UpdData
 using ::TESContainer;
 
 using ::InventoryChanges;
-extern void FNV2062_InventoryChanges_FUN_004d1960_target();
-#undef FNV2062_InventoryChanges_FUN_004d1960
-#define FNV2062_InventoryChanges_FUN_004d1960 ((void (__thiscall *)(InventoryChanges*))FNV2062_InventoryChanges_FUN_004d1960_target)
+extern void FNV2062_InventoryChanges_InitScripts_target();
+#undef InitScripts
+#define InitScripts ((void (__thiscall *)(InventoryChanges*))FNV2062_InventoryChanges_InitScripts_target)
 
 using ::ExtraDataList;
-extern void FNV2062_ExtraDataList_FUN_00426720_target();
-#undef FNV2062_ExtraDataList_FUN_00426720
-#define FNV2062_ExtraDataList_FUN_00426720 ((void (__thiscall *)(ExtraDataList*, unsigned int, unsigned int, TESObjectREFR*))FNV2062_ExtraDataList_FUN_00426720_target)
+extern void FNV2062_ExtraDataList_FinishInitLoadGame_target();
+#undef FinishInitLoadGame
+#define FinishInitLoadGame ((void (__thiscall *)(ExtraDataList*, unsigned int, unsigned int, TESObjectREFR*))FNV2062_ExtraDataList_FinishInitLoadGame_target)
 
 TESContainer* __fastcall TESObjectREFR_HasContainer(TESObjectREFR*);
 void bhkWorld_UpdatePosition(NiNode*, int, int);
 
-struct C0055f780 : public TESObjectREFR
+struct TESObjectREFR_View : public TESObjectREFR
 {
     void TESObjectREFR_FinishInitLoadGame(unsigned int aiFlags, unsigned int aiOldFlags);
-    void FUN_008d0600(unsigned int, unsigned int);
+    void TESForm_ScalarDeletingDestructor(unsigned int, unsigned int);
     NiNode* Get3DSimple();
     ExtraDataList* GetExtraData();
-    void FUN_0046a010(int);
+    void SetLoaded_0046a010(int);
     M3 TESObjectREFR_GetOrientation();
 };
 
 // @fnv 0x0055f780
-// src: XBOX_PDB 0x0055f780
+// src: XBOX_RETAIL_PDB 0x0055f780
 // pdb: TESObjectREFR::FinishInitLoadGame | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aiFlags, aiOldFlags
 // pdb locals: obj3D, pCont, pinventory, UpdateData
-void C0055f780::TESObjectREFR_FinishInitLoadGame(unsigned int aiFlags, unsigned int aiOldFlags)
+void TESObjectREFR_View::TESObjectREFR_FinishInitLoadGame(unsigned int aiFlags, unsigned int aiOldFlags)
 {
-    this->FUN_008d0600(aiFlags, aiOldFlags);
+    this->TESForm_ScalarDeletingDestructor(aiFlags, aiOldFlags);
     if (aiFlags & 0x20)
     {
         TESContainer* cont = (TESObjectREFR_HasContainer)(this);
         if (cont)
         {
             InventoryChanges* inv = InventoryChanges::GetOrAddInventoryChanges((void*)this);
-            (FNV2062_InventoryChanges_FUN_004d1960)(inv);
+            (InitScripts)(inv);
         }
     }
     NiNode* node = this->Get3DSimple();
     if (node)
     {
         node->NiAVObject_SetTranslate(*static_cast<const TESObjectREFR*>(this)->GetPos());
-        node->SetRotate_0043fa80(&this->TESObjectREFR_GetOrientation());
+        node->NiPointer_NiGeometryData_Destruct(&this->TESObjectREFR_GetOrientation());
         bhkWorld_UpdatePosition(node, 1, 0);
         UpdData upd;
         upd.NiUpdateData(0.0f, false, false);
@@ -46678,19 +46724,19 @@ void C0055f780::TESObjectREFR_FinishInitLoadGame(unsigned int aiFlags, unsigned 
     }
     if ((aiFlags & 0) || this->IsActor())
     {
-        (FNV2062_ExtraDataList_FUN_00426720)(this->GetExtraData(), aiFlags, aiOldFlags, this);
+        (FinishInitLoadGame)(this->GetExtraData(), aiFlags, aiOldFlags, this);
     }
-    this->FUN_0046a010(0);
+    this->SetLoaded_0046a010(0);
 }
-}  // namespace fnv_0055f780
+}  // namespace fnv_FinishInitLoadGame
 
 
 
-extern void FNV2062_ShadowSceneNode_FUN_00b5c450();
+extern void SetCastShadowForNiLight();
 
-namespace RefrShadow_564a00 {
-extern "C" ShadowSceneNode* FUN_00450b80(int iIndex);
-extern "C" void FUN_00b4f9a0();
+namespace TESObjectREFR_RefrShadow {
+extern "C" ShadowSceneNode* GetShadowSceneNodeForIndex_00450b80(int iIndex);
+extern "C" void ClearAllShaderPassStages();
 }
 
 // 0x007AF430/0x0044DDC0/0x00403550 are TESObjectREFR accessors; retain only methods absent from its header.
@@ -46703,7 +46749,7 @@ class ReferenceShadowExtension : public TESObjectREFR
 
 // Toggles the 0x200 flag on the reference and enables or disables its shadow scene node via the shadow manager.
 // @fnv 0x00564a00
-// src: COMMUNITY 0x00564a00
+// src: XBOX_RETAIL_PDB 0x00564a00
 // pdb: TESObjectREFR::SetCastShadows | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: abVal
 // pdb locals: iflags, plight
@@ -46722,33 +46768,33 @@ void ReferenceShadowExtension::TESObjectREFR_SetCastsShadows(bool abVal)
     if (pkNode)
     {
         if (!abVal)
-            RefrShadow_564a00::FUN_00b4f9a0();
-        ((void (__thiscall *)(ShadowSceneNode*, NiAVObject*, bool))FNV2062_ShadowSceneNode_FUN_00b5c450)(
-            RefrShadow_564a00::FUN_00450b80(0), pkNode->operator->(), abVal);
+            TESObjectREFR_RefrShadow::ClearAllShaderPassStages();
+        ((void (__thiscall *)(ShadowSceneNode*, NiAVObject*, bool))SetCastShadowForNiLight)(
+            TESObjectREFR_RefrShadow::GetShadowSceneNodeForIndex_00450b80(0), pkNode->operator->(), abVal);
     }
     SetFlags(uiFlags);
 }
 
-namespace fnv_0088db20 {
+namespace fnv_AddWornItem {
 using ::TESForm;
 struct EqTypeDescriptor;
-extern EqTypeDescriptor DAT_01183028;
-extern EqTypeDescriptor DAT_01183978;
-extern "C" void* __cdecl FUN_00ec43fb(void* object, long displacement, const EqTypeDescriptor* sourceType,
+extern EqTypeDescriptor FNV_RTTI_TESForm;
+extern EqTypeDescriptor RTTI_TESBipedModelForm;
+extern "C" void* __cdecl FNV_DynamicCast_00ec43fb(void* object, long displacement, const EqTypeDescriptor* sourceType,
                                       const EqTypeDescriptor* targetType, int isReference);
 
 class EqFormView
 {
   public:
-    int FUN_00401170();
-    void* FUN_004bd880(int iFlag);
+    int GetFormType_00401170();
+    void* GetSlotPointer(int iFlag);
 };
 
 using ::TESBipedModelForm;
-extern void FNV2062_TESBipedModelForm_FUN_00480af0_target();
-#undef FNV2062_TESBipedModelForm_FUN_00480af0
-#define FNV2062_TESBipedModelForm_FUN_00480af0 ((bool (__thiscall *)(TESBipedModelForm*, int, int, int))FNV2062_TESBipedModelForm_FUN_00480af0_target)
-TESBipedModelForm* FUN_00480db0(TESForm* apForm);
+extern void FNV2062_TESBipedModelForm_FillsBipedSlot_target();
+#undef TESBipedModelForm_FillsBipedSlot
+#define TESBipedModelForm_FillsBipedSlot ((bool (__thiscall *)(TESBipedModelForm*, int, int, int))FNV2062_TESBipedModelForm_FillsBipedSlot_target)
+TESBipedModelForm* TESBipedModelForm_GetFormAsBipedModel(TESForm* apForm);
 
 class EqExtraList
 {
@@ -46758,13 +46804,13 @@ class EqExtraList
 };
 struct EqExtraNode
 {
-    EqExtraList** FUN_006815c0();
+    EqExtraList** GetItem_Class_006815c0();
 };
 class EqEntry
 {
   public:
     EqExtraNode* Modelloader_GetReferencedThis();
-    TESForm* FUN_0044ddc0();
+    TESForm* GetFlags_0044ddc0_2();
     ~EqEntry();
 };
 struct EqEntryList
@@ -46774,7 +46820,7 @@ struct EqEntryList
 struct EqRefraction;
 struct EqExtraData
 {
-    EqEntryList* FUN_00418520();
+    EqEntryList* ExtraDataList_GetContainerChanges();
     EqRefraction* ExtraDataList_GetRefractionPropertyExtra();
 };
 
@@ -47073,17 +47119,17 @@ class EqProcess
 class EqChanges
 {
   public:
-    void FUN_004bffe0(TESForm* apObject, int aiNumber, EqActorView* apActor, EqExtraList* apExtra, bool ableft, bool abForceEquip);
+    void AddWorn(TESForm* apObject, int aiNumber, EqActorView* apActor, EqExtraList* apExtra, bool ableft, bool abForceEquip);
 };
-EqChanges* FUN_004bf220(EqActorView* pkActor);
+EqChanges* GetInventoryChanges(EqActorView* pkActor);
 struct EqSaveLoad
 {
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
 };
-extern EqSaveLoad* DAT_011de45c;
+extern EqSaveLoad* g_TESSaveLoadGame_011de45c_2;
 struct EqMagicSub
 {
-    void FUN_0040a420(bool abNow);
+    void Preload(bool abNow);
 };
 struct EqMagicItem
 {
@@ -47095,7 +47141,7 @@ struct EqMagicItem
     int unk14;
     EqMagicSub m_kSub;
 };
-EqMagicItem* FUN_004be330(TESForm* apForm);
+EqMagicItem* GetFormEnchanting(TESForm* apForm);
 bool BSShaderManager_IsRefractionEnabled();
 struct EqRefraction
 {
@@ -47107,7 +47153,7 @@ struct EqRefraction
 class EqNPCHelper
 {
   public:
-    bool FUN_006061b0(EqActorView* pkActor, EqBiped* pkBiped, TESForm* pkItem);
+    bool TESNPC_InitWornObject(EqActorView* pkActor, EqBiped* pkBiped, TESForm* pkItem);
 };
 
 class EqActorView
@@ -47400,20 +47446,20 @@ class EqActorView
     bool IsRefractive();
     bool Actor_AddWornItem(TESForm* apObject, int aiNumber, EqExtraList* apExtra, bool abForceEquip);
 };
-extern EqActorView* DAT_011dea3c;
+extern EqActorView* g_thePlayer_011dea3c_2;
 
 // Processes pkItem by checking biped slots, handling selected form types, updating changes, and invoking related helpers.
 // @fnv 0x0088db20
-// src: XBOX_PDB 0x0088db20
+// src: XBOX_RETAIL_PDB 0x0088db20
 // pdb: Actor::AddWornItem | Actor.obj | retail, upstream name already matches, high
 // pdb params: apObject, aiNumber, apExtra, abForceEquip
 // pdb locals: pinventory, pBipedAnim, pmodel, baddflag, bleft, penchant, bReturn, pchangeItem, i, n, psearchForm, psearchModel, pextra, pchange, ioldslot, apWeap, bUseModValue, pbiped, pextraDataList
 bool EqActorView::Actor_AddWornItem(TESForm* apObject, int aiNumber, EqExtraList* apExtra, bool abForceEquip)
 {
-    EqBiped* pkBiped = (this == DAT_011dea3c) ? DAT_011dea3c->GetBiped(0) : GetBipedAnim();
+    EqBiped* pkBiped = (this == g_thePlayer_011dea3c_2) ? g_thePlayer_011dea3c_2->GetBiped(0) : GetBipedAnim();
     bool bResultNew = true;
-    TESBipedModelForm* pkBipedItem = FUN_00480db0(apObject);
-    EqChanges* pkChangesSample = FUN_004bf220(this);
+    TESBipedModelForm* pkBipedItem = TESBipedModelForm_GetFormAsBipedModel(apObject);
+    EqChanges* pkChangesSample = GetInventoryChanges(this);
     bool bFadeQueuedCur = false;
     bool bBlocked = false;
     EqEntry* pkEquippedData;
@@ -47422,30 +47468,30 @@ bool EqActorView::Actor_AddWornItem(TESForm* apObject, int aiNumber, EqExtraList
     {
         for (int i = 0; i < 20; i++)
         {
-            if ((FNV2062_TESBipedModelForm_FUN_00480af0)(pkBipedItem, i, 0, 0))
+            if ((TESBipedModelForm_FillsBipedSlot)(pkBipedItem, i, 0, 0))
             {
                 for (int j = 0; j < 20; j++)
                 {
                     TESForm* pkWorn = pkBiped->BipedAnim_GetParent(j);
                     TESBipedModelForm* pkWornBiped =
-                        (TESBipedModelForm*)FUN_00ec43fb(pkWorn, 0, &DAT_01183028, &DAT_01183978, 0);
-                    if (pkWornBiped && (FNV2062_TESBipedModelForm_FUN_00480af0)(pkWornBiped, i, 0, 0) &&
-                        ((EqFormView*)pkWorn)->FUN_00401170() != 0xc)
+                        (TESBipedModelForm*)FNV_DynamicCast_00ec43fb(pkWorn, 0, &FNV_RTTI_TESForm, &RTTI_TESBipedModelForm, 0);
+                    if (pkWornBiped && (TESBipedModelForm_FillsBipedSlot)(pkWornBiped, i, 0, 0) &&
+                        ((EqFormView*)pkWorn)->GetFormType_00401170() != 0xc)
                     {
-                        EqEntry* pkEntryTmp = BSFile_GetDevice()->FUN_00418520()->InventoryChanges_GetWornItem(i, 0);
+                        EqEntry* pkEntryTmp = BSFile_GetDevice()->ExtraDataList_GetContainerChanges()->InventoryChanges_GetWornItem(i, 0);
                         EqExtraList* pkEntryExtra = 0;
-                        if (pkEntryTmp && pkEntryTmp->Modelloader_GetReferencedThis() && *pkEntryTmp->Modelloader_GetReferencedThis()->FUN_006815c0())
+                        if (pkEntryTmp && pkEntryTmp->Modelloader_GetReferencedThis() && *pkEntryTmp->Modelloader_GetReferencedThis()->GetItem_Class_006815c0())
                         {
-                            if ((*pkEntryTmp->Modelloader_GetReferencedThis()->FUN_006815c0())->ExtraDataList_GetCanNotWear())
+                            if ((*pkEntryTmp->Modelloader_GetReferencedThis()->GetItem_Class_006815c0())->ExtraDataList_GetCanNotWear())
                                 bBlocked = true;
-                            pkEntryExtra = *pkEntryTmp->Modelloader_GetReferencedThis()->FUN_006815c0();
+                            pkEntryExtra = *pkEntryTmp->Modelloader_GetReferencedThis()->GetItem_Class_006815c0();
                         }
                         if (!bBlocked)
                         {
                             bResultNew = Actor_UnEquipObject(pkWorn, 1, pkEntryExtra, false, false, true);
                             for (int k = 0; k < 20; k++)
                             {
-                                if ((FNV2062_TESBipedModelForm_FUN_00480af0)(pkWornBiped, k, 0, 0))
+                                if ((TESBipedModelForm_FillsBipedSlot)(pkWornBiped, k, 0, 0))
                                     pkBiped->BipedAnim_RemovePart(k, true, 0);
                             }
                         }
@@ -47456,11 +47502,11 @@ bool EqActorView::Actor_AddWornItem(TESForm* apObject, int aiNumber, EqExtraList
             }
         }
     }
-    if (bBlocked && !DAT_011de45c->FUN_0047c850())
+    if (bBlocked && !g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces())
         return false;
     if (m_pkProcess)
     {
-        switch (((EqFormView*)apObject)->FUN_00401170())
+        switch (((EqFormView*)apObject)->GetFormType_00401170())
         {
         case 0x28:
         case 0x33: {
@@ -47468,28 +47514,28 @@ bool EqActorView::Actor_AddWornItem(TESForm* apObject, int aiNumber, EqExtraList
             if (pkEquippedData)
             {
                 bool bEquippedBlocked = false;
-                if (pkEquippedData && pkEquippedData->FUN_0044ddc0() != apObject && pkEquippedData->Modelloader_GetReferencedThis() &&
-                    *pkEquippedData->Modelloader_GetReferencedThis()->FUN_006815c0() &&
-                    (*pkEquippedData->Modelloader_GetReferencedThis()->FUN_006815c0())->ExtraDataList_GetCanNotWear())
+                if (pkEquippedData && pkEquippedData->GetFlags_0044ddc0_2() != apObject && pkEquippedData->Modelloader_GetReferencedThis() &&
+                    *pkEquippedData->Modelloader_GetReferencedThis()->GetItem_Class_006815c0() &&
+                    (*pkEquippedData->Modelloader_GetReferencedThis()->GetItem_Class_006815c0())->ExtraDataList_GetCanNotWear())
                     bEquippedBlocked = true;
-                bResultNew = Actor_UnEquipObject(pkEquippedData->FUN_0044ddc0(), 1,
-                                          *pkEquippedData->Modelloader_GetReferencedThis()->FUN_006815c0(), false, false, false);
-                if (bEquippedBlocked && !DAT_011de45c->FUN_0047c850())
+                bResultNew = Actor_UnEquipObject(pkEquippedData->GetFlags_0044ddc0_2(), 1,
+                                          *pkEquippedData->Modelloader_GetReferencedThis()->GetItem_Class_006815c0(), false, false, false);
+                if (bEquippedBlocked && !g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces())
                     return false;
                 if (!Unk_390())
                     Actor_ReloadTargets(0);
             }
-            else if (this == DAT_011dea3c)
+            else if (this == g_thePlayer_011dea3c_2)
                 m_pkProcess->Unk_458(this, 0);
             bool bAlt = false;
             TESForm* pkWeapon = apObject;
             if (apExtra)
             {
-                if ((int)((EqFormView*)pkWeapon)->FUN_004bd880(1) == 2 && apExtra->ExtraDataList_GetWeaponModSlotActive(1))
+                if ((int)((EqFormView*)pkWeapon)->GetSlotPointer(1) == 2 && apExtra->ExtraDataList_GetWeaponModSlotActive(1))
                     bAlt = true;
-                else if ((int)((EqFormView*)pkWeapon)->FUN_004bd880(2) == 2 && apExtra->ExtraDataList_GetWeaponModSlotActive(2))
+                else if ((int)((EqFormView*)pkWeapon)->GetSlotPointer(2) == 2 && apExtra->ExtraDataList_GetWeaponModSlotActive(2))
                     bAlt = true;
-                else if ((int)((EqFormView*)pkWeapon)->FUN_004bd880(4) == 2 && apExtra->ExtraDataList_GetWeaponModSlotActive(4))
+                else if ((int)((EqFormView*)pkWeapon)->GetSlotPointer(4) == 2 && apExtra->ExtraDataList_GetWeaponModSlotActive(4))
                     bAlt = true;
             }
             Unk_3ec(pkWeapon, 0, bAlt, 1);
@@ -47499,28 +47545,28 @@ bool EqActorView::Actor_AddWornItem(TESForm* apObject, int aiNumber, EqExtraList
             break;
         case 0x29:
             pkEquippedData = m_pkProcess->GetAmmo();
-            if (pkEquippedData && pkEquippedData->FUN_0044ddc0() != apObject)
-                bResultNew = Actor_UnEquipObject(pkEquippedData->FUN_0044ddc0(), 1,
-                                          *pkEquippedData->Modelloader_GetReferencedThis()->FUN_006815c0(), false, false, true);
+            if (pkEquippedData && pkEquippedData->GetFlags_0044ddc0_2() != apObject)
+                bResultNew = Actor_UnEquipObject(pkEquippedData->GetFlags_0044ddc0_2(), 1,
+                                          *pkEquippedData->Modelloader_GetReferencedThis()->GetItem_Class_006815c0(), false, false, true);
             break;
         }
     }
-    pkChangesSample = FUN_004bf220(this);
-    pkChangesSample->FUN_004bffe0(apObject, aiNumber, this, apExtra, bFadeQueuedCur, abForceEquip);
-    if (Unk_218() && this != DAT_011dea3c && ((EqFormView*)apObject)->FUN_00401170() != 0x28)
+    pkChangesSample = GetInventoryChanges(this);
+    pkChangesSample->AddWorn(apObject, aiNumber, this, apExtra, bFadeQueuedCur, abForceEquip);
+    if (Unk_218() && this != g_thePlayer_011dea3c_2 && ((EqFormView*)apObject)->GetFormType_00401170() != 0x28)
     {
         EqBiped* pkWornBiped = GetBipedAnim();
         if (pkWornBiped)
-            BGSSaveFormBuffer_GetForm()->FUN_006061b0(this, pkWornBiped, apObject);
+            BGSSaveFormBuffer_GetForm()->TESNPC_InitWornObject(this, pkWornBiped, apObject);
     }
-    switch (((EqFormView*)apObject)->FUN_00401170())
+    switch (((EqFormView*)apObject)->GetFormType_00401170())
     {
     default:
         break;
     }
-    pkMagicOut = FUN_004be330(apObject);
+    pkMagicOut = GetFormEnchanting(apObject);
     if (pkMagicOut)
-        pkMagicOut->m_kSub.FUN_0040a420(false);
+        pkMagicOut->m_kSub.Preload(false);
     if (BSShaderManager_IsRefractionEnabled() && IsRefractive())
     {
         EqExtraData* pkExtraData = BSFile_GetDevice();
@@ -47528,9 +47574,9 @@ bool EqActorView::Actor_AddWornItem(TESForm* apObject, int aiNumber, EqExtraList
     }
     return true;
 }
-}  // namespace fnv_0088db20
+}  // namespace fnv_AddWornItem
 
-namespace fnv_005790f0 {
+namespace fnv_SayToCallBack {
 class TESFormSlots
 {
   public:
@@ -47601,7 +47647,7 @@ using ::ExtraDataList;
 
 using ::ExtraSayToTopicInfo;
 
-struct FUN_0042ede0_shell
+struct GetSayToExtra_Class
 {
     ExtraSayToTopicInfo* __thiscall ExtraDataList_GetSayToExtra();
 };
@@ -47610,7 +47656,7 @@ TESFormSlots* __cdecl TESForm_GetFormByNumericID(unsigned int index);
 ExtraDataList* __fastcall BSFile_GetDevice(TESObjectREFR* refr);
 
 // @fnv 0x005790f0
-// src: COMMUNITY 0x005790f0
+// src: XBOX_RETAIL_PDB 0x005790f0
 // pdb: TESObjectREFR::SayToCallBack | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apRef, abSucceeded
 // pdb locals: iactorid, pform, pref, psayextra
@@ -47623,7 +47669,7 @@ void __cdecl TESObjectREFR_SayToCallBack(unsigned int aiIndex)
         TESObjectREFR* refr = reinterpret_cast<TESObjectREFR*>(form3);
         if (refr != 0)
         {
-            ExtraSayToTopicInfo* info = ((FUN_0042ede0_shell*)::BSFile_GetDevice(refr))->ExtraDataList_GetSayToExtra();
+            ExtraSayToTopicInfo* info = ((GetSayToExtra_Class*)::BSFile_GetDevice(refr))->ExtraDataList_GetSayToExtra();
             if (info != 0)
             {
                 info->m_bTopicInfoFlag = 1;
@@ -47631,7 +47677,7 @@ void __cdecl TESObjectREFR_SayToCallBack(unsigned int aiIndex)
         }
     }
 }
-}  // namespace fnv_005790f0
+}  // namespace fnv_SayToCallBack
 
 struct RefState64
 {
@@ -47647,7 +47693,7 @@ struct SoundHolder
     int unk00;
     SoundSub sub;
 };
-struct Extra57b240
+struct TESObjectREFR_Extra
 {
     int unk00;
     int unk04;
@@ -47660,9 +47706,9 @@ struct Extra57b240
 };
 struct ExtraList_SI
 {
-    Extra57b240* GetExtraData(unsigned char type);
+    TESObjectREFR_Extra* GetExtraData(unsigned char type);
 };
-struct Form57b240
+struct TESObjectREFR_Form
 {
     int FNV_GetFormType();
 };
@@ -47680,7 +47726,7 @@ struct WaterList
 {
     WaterNode_SI* GetHead();
 };
-struct Ref57b240
+struct SetUnderwater_Ref
 {
     virtual void v00();
     virtual void v04();
@@ -47773,19 +47819,19 @@ struct Ref57b240
     int unk60;
     RefState64* unk64;
     ExtraList_SI* GetExtraList();
-    Form57b240* GetBaseForm();
+    TESObjectREFR_Form* GetBaseForm();
     WaterList* GetContainingCell();
-    void Update484a10(bool b);
+    void SetFlag40(bool b);
     void TESObjectREFR_SetUnderwater(bool abVal);
 };
 
-// Adjusts the water reference count in unk64, and when it reaches 0 or 1, updates the stored water reference and calls Update484a10.
+// Adjusts the water reference count in unk64, and when it reaches 0 or 1, updates the stored water reference and calls SetFlag40.
 // @fnv 0x0057b240
-// src: XBOX_PDB 0x0057b240
+// src: XBOX_RETAIL_PDB 0x0057b240
 // pdb: TESObjectREFR::SetUnderwater | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: abVal
 // pdb locals: pmap, preflist, pwater, pref
-void Ref57b240::TESObjectREFR_SetUnderwater(bool abVal)
+void SetUnderwater_Ref::TESObjectREFR_SetUnderwater(bool abVal)
 {
     if (unk64)
     {
@@ -47796,10 +47842,10 @@ void Ref57b240::TESObjectREFR_SetUnderwater(bool abVal)
         switch (unk64->unk04)
         {
         case 0: {
-            Extra57b240* pExtra3 = GetExtraList()->GetExtraData(0x7e);
+            TESObjectREFR_Extra* pExtra3 = GetExtraList()->GetExtraData(0x7e);
             unk64->unk00 = pExtra3 ? pExtra3->unk1c->sub.Deallocate() : 0;
             if (!IsX() && GetBaseForm()->FNV_GetFormType() != 0x1c)
-                Update484a10(false);
+                SetFlag40(false);
             break;
         }
         case 1: {
@@ -47816,7 +47862,7 @@ void Ref57b240::TESObjectREFR_SetUnderwater(bool abVal)
                 pNode = pNode->GetNext();
             }
             if (!IsX() && GetBaseForm()->FNV_GetFormType() != 0x1c)
-                Update484a10(true);
+                SetFlag40(true);
             break;
         }
         }
@@ -47824,9 +47870,9 @@ void Ref57b240::TESObjectREFR_SetUnderwater(bool abVal)
 }
 
 struct SaveOrderTypeDescriptor;
-extern SaveOrderTypeDescriptor DAT_01183028;
-extern SaveOrderTypeDescriptor DAT_0118ac2c;
-extern SaveOrderTypeDescriptor DAT_011841cc;
+extern SaveOrderTypeDescriptor FNV_RTTI_TESForm;
+extern SaveOrderTypeDescriptor RTTI_TESChildCell;
+extern SaveOrderTypeDescriptor _FNV_RTTI_TESObjectREFR;
 extern "C" void* __cdecl FNV_DynamicCast(void* object, long displacement, const void* sourceType,
                                          const void* targetType, int isReference);
 class SaveOrderCell;
@@ -47838,7 +47884,7 @@ class SaveOrderForm
 class FormTypeAccess
 {
   public:
-    unsigned int FUN_00401170();
+    unsigned int GetFormType_00401170();
 };
 class SaveOrderChildCell
 {
@@ -47878,29 +47924,29 @@ class SaveOrderBase
 class SaveOrderReference : public SaveOrderBase, public SaveOrderChildCell
 {
   public:
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool GetRefPersists_005653d0();
     bool TESObjectREFR_SavesBefore(SaveOrderForm* apForm);
 };
 // @fnv 0x0055e250
-// src: XBOX_PDB 0x0055e250
+// src: XBOX_RETAIL_PDB 0x0055e250
 // pdb: TESObjectREFR::SavesBefore | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: apForm
 // pdb locals: bretval, pformcell, pcellchild, pref
 bool SaveOrderReference::TESObjectREFR_SavesBefore(SaveOrderForm* apForm)
 {
     bool bResult2 = false;
-    if (TESObjectCELL_IsFormTypeCellChild(((FormTypeAccess*)apForm)->FUN_00401170()))
+    if (TESObjectCELL_IsFormTypeCellChild(((FormTypeAccess*)apForm)->GetFormType_00401170()))
     {
         SaveOrderChildCell* pChildCell =
-            (SaveOrderChildCell*)FNV_DynamicCast(apForm, 0, &DAT_01183028, &DAT_0118ac2c, 0);
+            (SaveOrderChildCell*)FNV_DynamicCast(apForm, 0, &FNV_RTTI_TESForm, &RTTI_TESChildCell, 0);
         SaveOrderCell* pOtherCell = pChildCell->GetParentCell();
         if (pOtherCell == GetParentCell())
         {
-            switch (((FormTypeAccess*)apForm)->FUN_00401170())
+            switch (((FormTypeAccess*)apForm)->GetFormType_00401170())
             {
             case 0x42:
             case 0x43:
-                if (!TESObjectREFR_GetRefPersists_005653d0())
+                if (!GetRefPersists_005653d0())
                     bResult2 = false;
                 else
                     bResult2 = true;
@@ -47914,10 +47960,10 @@ bool SaveOrderReference::TESObjectREFR_SavesBefore(SaveOrderForm* apForm)
             case 0x40:
             case 0x69: {
                 SaveOrderReference* pRef =
-                    (SaveOrderReference*)FNV_DynamicCast(apForm, 0, &DAT_01183028, &DAT_011841cc, 0);
-                if (TESObjectREFR_GetRefPersists_005653d0())
+                    (SaveOrderReference*)FNV_DynamicCast(apForm, 0, &FNV_RTTI_TESForm, &_FNV_RTTI_TESObjectREFR, 0);
+                if (GetRefPersists_005653d0())
                 {
-                    if (pRef && !((SaveOrderReference*)pRef)->TESObjectREFR_GetRefPersists_005653d0())
+                    if (pRef && !((SaveOrderReference*)pRef)->GetRefPersists_005653d0())
                         bResult2 = true;
                 }
                 else
@@ -47934,12 +47980,12 @@ bool SaveOrderReference::TESObjectREFR_SavesBefore(SaveOrderForm* apForm)
     return bResult2;
 }
 
-namespace fnv_0055d230 {
+namespace fnv_Compare {
 using ::TESForm;
 struct EqTypeDescriptor;
-extern EqTypeDescriptor DAT_01183028;
-extern EqTypeDescriptor DAT_011841cc;
-extern "C" void* __cdecl FUN_00ec43fb(void*, long, const EqTypeDescriptor*, const EqTypeDescriptor*, int);
+extern EqTypeDescriptor FNV_RTTI_TESForm;
+extern EqTypeDescriptor _FNV_RTTI_TESObjectREFR;
+extern "C" void* __cdecl FNV_DynamicCast_00ec43fb(void*, long, const EqTypeDescriptor*, const EqTypeDescriptor*, int);
 extern "C" int __cdecl memcmp(const void*, const void*, size_t);
 
 
@@ -47950,21 +47996,22 @@ struct ReferenceComparison : TESObjectREFR
     virtual bool Compare(TESForm* other);
 };
 // @fnv 0x0055d230
+// src: XBOX_RETAIL_PDB 0x0055d230
 // pdb: TESObjectREFR::Compare | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
 bool ReferenceComparison::Compare(TESForm* other)
 {
-    TESObjectREFR* pOther = (TESObjectREFR*)FUN_00ec43fb(other, 0, &DAT_01183028, &DAT_011841cc, 0);
+    TESObjectREFR* pOther = (TESObjectREFR*)FNV_DynamicCast_00ec43fb(other, 0, &FNV_RTTI_TESForm, &_FNV_RTTI_TESObjectREFR, 0);
     if (!pOther)
         return true;
-    if (((bool (__thiscall *)(TESForm*, TESForm*))FNV2062_Form_FUN_00485270)(this, (TESForm*)pOther))
+    if (((bool (__thiscall *)(TESForm*, TESForm*))CompareAllComponents)(this, (TESForm*)pOther))
         return true;
-    if (fnv_0055d230::memcmp(&data, ((const PlacedObjectInfo* (__thiscall *)(TESObjectREFR*))FNV2062_Reference_FUN_00891170)(pOther), 0x1c))
+    if (fnv_Compare::memcmp(&data, ((const PlacedObjectInfo* (__thiscall *)(TESObjectREFR*))GetFilename_00891170)(pOther), 0x1c))
         return true;
     if (GetParentCell() != pOther->GetParentCell())
         return true;
-    if (((bool (__thiscall *)(ExtraDataList*, ExtraDataList*))FNV2062_ExtraDataList_FUN_004127e0)(&m_Extra, pOther->BSFile_GetDevice()))
+    if (((bool (__thiscall *)(ExtraDataList*, ExtraDataList*))CompareList)(&m_Extra, pOther->BSFile_GetDevice()))
         return true;
     if (((TESObjectREFR*)this)->GetScale() != ((TESObjectREFR*)pOther)->GetScale())
         return true;
@@ -47972,7 +48019,7 @@ bool ReferenceComparison::Compare(TESForm* other)
 }
 
 
-}  // namespace fnv_0055d230
+}  // namespace fnv_Compare
 
 struct Sky;
 using ::TESWorldSpace;
@@ -48151,7 +48198,7 @@ struct Ref55F5 : VTable55F5
 
 // Calls Update, checks enable-parent state, conditionally updates inventory data, and calls a function on the extra object.
 // @fnv 0x0055f5f0
-// src: XBOX_PDB 0x0055f5f0
+// src: XBOX_RETAIL_PDB 0x0055f5f0
 // pdb: TESObjectREFR::InitLoadGame | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiOldFlags
 // pdb locals: pmob, penableparent, pCont, pinventory
@@ -48220,7 +48267,7 @@ struct OwnerLookupView : public TESObjectREFR
     TESForm* TESObjectREFR_GetOwner();
 };
 
-struct VRefr00567790
+struct GetOwner_VRefr
 {
     virtual void v00();
     virtual void v01();
@@ -48288,14 +48335,14 @@ struct VRefr00567790
     virtual void v3f();
     virtual bool IsSlot40();
 };
-struct FUN_00567770_s
+struct GetMyOwner_Class
 {
     TESForm* TESObjectREFR_GetMyOwner();
 };
 using ::ExtraRadioData;
 struct OwnerTeleportReceiver
 {
-    ExtraRadioData* FUN_00568e50();
+    ExtraRadioData* TESObjectREFR_GetTeleport();
 };
 
 struct RefH
@@ -48305,7 +48352,7 @@ struct RefH
 TESForm* __fastcall FNV_GetObjectReference(TESObjectREFR*);
 int __fastcall FNV_GetFormType(TESForm*);
 struct Zone81;
-struct FUN_00881c90_cls
+struct ShouldReset_Class
 {
     Zone81* FindEncounterZone();
 };
@@ -48317,24 +48364,24 @@ struct DoorCell
 
 // Returns the initial form lookup, or falls back to radio data, encounter-zone data, or a cull-result owner.
 // @fnv 0x00567790
-// src: XBOX_PDB 0x00567790
+// src: XBOX_RETAIL_PDB 0x00567790
 // pdb: TESObjectREFR::GetOwner | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: powner, pTel, pzone
 TESForm* OwnerLookupView::TESObjectREFR_GetOwner()
 {
-    TESForm* powner = ((FUN_00567770_s*)this)->TESObjectREFR_GetMyOwner();
-    if (((VRefr00567790*)this)->IsSlot40())
+    TESForm* powner = ((GetMyOwner_Class*)this)->TESObjectREFR_GetMyOwner();
+    if (((GetOwner_VRefr*)this)->IsSlot40())
         return powner;
     if (!powner)
     {
-        ExtraRadioData* pTel = ((OwnerTeleportReceiver*)this)->FUN_00568e50();
+        ExtraRadioData* pTel = ((OwnerTeleportReceiver*)this)->TESObjectREFR_GetTeleport();
         if (pTel && (unsigned int)*(Flt*)pTel)
-            powner = ((FUN_00567770_s*)(unsigned int)*(Flt*)pTel)->TESObjectREFR_GetMyOwner();
+            powner = ((GetMyOwner_Class*)(unsigned int)*(Flt*)pTel)->TESObjectREFR_GetMyOwner();
     }
     if (!powner && !((RefH*)this)->TESObjectREFR_IsFurniture() && FNV_GetObjectReference(this) &&
         ::FNV_GetFormType(FNV_GetObjectReference(this)) != 0x1c && ::FNV_GetFormType(FNV_GetObjectReference(this)) != 0x15)
     {
-        BGSEncounterZone* pzone = (BGSEncounterZone*)((FUN_00881c90_cls*)this)->FindEncounterZone();
+        BGSEncounterZone* pzone = (BGSEncounterZone*)((ShouldReset_Class*)this)->FindEncounterZone();
         if (pzone && pzone != BGSEncounterZone_GetNoZone())
             powner = (TESForm*)((Calendar*)pzone)->GetDaysPassed();
         if (!powner && ((BSOcclusionPlane*)this)->GetCullResult())
@@ -48490,7 +48537,7 @@ struct HealthReferenceVTable
 
 // Returns an actor value for actors, or extra health or base health for a TESHealthForm; otherwise returns -1.
 // @fnv 0x00568ad0
-// src: XBOX_PDB 0x00568ad0
+// src: XBOX_RETAIL_PDB 0x00568ad0
 // pdb: TESObjectREFR::GetHealth | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: fVal, pact, pHealth, pExtra
 float HealthReferenceEntry::TESObjectREFR_GetHealth()
@@ -48542,7 +48589,7 @@ struct RefInventoryQuery
 };
 
 // @fnv 0x00575450
-// src: COMMUNITY 0x00575450
+// src: XBOX_RETAIL_PDB 0x00575450
 // pdb: TESObjectREFR::HasObjectId | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: aId
 // pdb locals: bflag, pCont, pinventory
@@ -48559,7 +48606,7 @@ bool __thiscall RefInventoryQuery::TESObjectREFR_HasObjectId(unsigned int aId)
     return bHasResultObj;
 }
 
-namespace fnv_00574fa0 {
+namespace fnv_AddBoundObjectItem {
 struct AddBoundItemRef
 {
     void TESObjectREFR_AddBoundObjectItem(TESBoundObject*, ExtraDataList*, int);
@@ -48568,7 +48615,7 @@ struct AddBoundItemRef
 void* __cdecl TESScriptableForm_GetFormScript(TESBoundObject*);
 
 namespace AddBoundItemData {
-extern TESObjectREFR* DAT_011dea3c;
+extern TESObjectREFR* g_thePlayer_011dea3c_2;
 }
 
 struct RefH
@@ -48593,7 +48640,7 @@ struct ChallengeManager
                                         unsigned short);
 };
 
-struct SC_008c48d0
+struct Script_SC
 {
     static bool GetLocalData(void*, ExtraDataList*, unsigned int);
 };
@@ -48667,9 +48714,9 @@ struct StandIn_Vtbl100
     virtual bool Unk_100();
 };
 
-// Adds apObject through InventoryChanges and updates challenge progress when this matches DAT_011dea3c.
+// Adds apObject through InventoryChanges and updates challenge progress when this matches g_thePlayer_011dea3c_2.
 // @fnv 0x00574fa0
-// src: XBOX_PDB 0x00574fa0
+// src: XBOX_RETAIL_PDB 0x00574fa0
 // pdb: TESObjectREFR::AddBoundObjectItem | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apObject, apExtra, aiNumber
 // pdb locals: pCont, pinventory
@@ -48687,17 +48734,17 @@ void AddBoundItemRef::TESObjectREFR_AddBoundObjectItem(TESBoundObject* apObject,
                     ->TESObjectCELL_AddScriptedRef((TESObjectREFR*)(void*)this);
             }
         }
-        if ((void*)this == (void*)AddBoundItemData::DAT_011dea3c)
+        if ((void*)this == (void*)AddBoundItemData::g_thePlayer_011dea3c_2)
         {
             ChallengeManager::UpdateChallengeProgress((CHALLENGE_TYPE)10, aiNumber, apObject, 0, 0, 0, 0);
             ChallengeManager::UpdateChallengeProgress((CHALLENGE_TYPE)6, aiNumber, apObject, 0, 0, 0, 0);
         }
-        SC_008c48d0::GetLocalData(this, apExtra, 1);
+        Script_SC::GetLocalData(this, apExtra, 1);
         ::InventoryChanges* pinventory = ::InventoryChanges::CreateForReference((TESObjectREFR*)(void*)this);
         pinventory->AddItem(apObject, apExtra, aiNumber);
     }
 }
-}  // namespace fnv_00574fa0
+}  // namespace fnv_AddBoundObjectItem
 
 #include "../../include/CHALLENGE_TYPE.h"
 
@@ -48707,7 +48754,7 @@ struct ChallengeManager
                                                 unsigned short value1, unsigned short value2, unsigned short value3);
 };
 
-struct SC_008c48d0
+struct Script_SC
 {
     static bool __cdecl GetLocalData(void* object, ExtraDataList* extra, unsigned int flag);
 };
@@ -48721,7 +48768,7 @@ TESObjectREFR* _g_thePlayer;
 
 // Removes aiNumber copies of apObject from the container's inventory, updating challenges if the container is the player.
 // @fnv 0x00574a80
-// src: COMMUNITY 0x00574a80
+// src: XBOX_RETAIL_PDB 0x00574a80
 // pdb: TESObjectREFR::AddWornItem | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: apObject, aiNumber, apExtra, abForceEquip
 // pdb locals: pCont, bresult, pinventory
@@ -48743,7 +48790,7 @@ bool InventoryRefView::TESObjectREFR_LoadEquipedItem3D(TESBoundObject* apObject,
                 ChallengeManager::UpdateChallengeProgress((CHALLENGE_TYPE)6, aiNumber, (TESForm*)apObject, 0, 0, 0, 0);
             }
 
-            SC_008c48d0::GetLocalData((void*)this, apExtra, 1);
+            Script_SC::GetLocalData((void*)this, apExtra, 1);
             pinventory->RemoveBoundItem(apObject, aiNumber, (Actor*)this, apExtra, false, false);
             abflag = true;
         }
@@ -48805,12 +48852,12 @@ struct _D3DLOCKED_RECT;
 struct BhkPickData;
 using ::bhkWorld;
 struct bhkWorldM;
-struct FUN_00576680_shell : public TESObjectREFR
+struct DetachHavok_Class_00576680 : public TESObjectREFR
 {
     void TESObjectREFR_Unload3D();
 };
 
-extern int g_TES_576680;
+extern int TESObjectREFR_DetachHavok;
 
 struct TES_helper
 {
@@ -48819,14 +48866,14 @@ struct TES_helper
 
 using ::NP;
 
-struct Helper_0061f890
+struct BGSAcousticSpaceListener_Helper
 {
     void BGSAcousticSpaceListener_DequeueRemoval(void* apRef, int abDoRemoval);
 };
 
 struct Proc_S
 {
-    Helper_0061f890* GetNext();
+    BGSAcousticSpaceListener_Helper* GetNext();
 };
 
 struct ExtraDataList_SV
@@ -48834,7 +48881,7 @@ struct ExtraDataList_SV
     Proc_S* GetRoomId();
 };
 
-struct Helper_00576760
+struct CleanUpTraps_Helper
 {
     void TESObjectREFR_CleanUpTraps();
 };
@@ -48964,25 +49011,25 @@ struct VTable_1d0
     virtual void* vfn_1d0();
 };
 
-struct Standin_00576680
+struct DetachHavok_Class
 {
     bool TESObjectREFR_Unload3D();
 };
 
 // Obtains a NiAVObject pointer, conditionally calls helpers, and returns whether the pointer was non-null.
 // @fnv 0x00576680
-// src: COMMUNITY 0x00576680
+// src: XBOX_RETAIL_PDB 0x00576680
 // pdb: TESObjectREFR::DetachHavok | TESObjectREFR.obj | retail, vtable slot, high
 // pdb locals: bres, proot
-bool Standin_00576680::TESObjectREFR_Unload3D()
+bool DetachHavok_Class::TESObjectREFR_Unload3D()
 {
     NiAVObject* pAvObject;
     bool bCreated = false;
-    ((TES_helper*)g_TES_576680)->TES_LockHavokUpdateMT(1);
+    ((TES_helper*)TESObjectREFR_DetachHavok)->TES_LockHavokUpdateMT(1);
     pAvObject = (NiAVObject*)((VTable_1d0*)this)->vfn_1d0();
     if (pAvObject)
     {
-        ((Helper_00576760*)this)->TESObjectREFR_CleanUpTraps();
+        ((CleanUpTraps_Helper*)this)->TESObjectREFR_CleanUpTraps();
         GetObjectFromNode(pAvObject, true, 0);
         bCreated = true;
     }
@@ -48996,8 +49043,8 @@ bool Standin_00576680::TESObjectREFR_Unload3D()
     {
         ((ExtraDataList_SV*)((BSOcclusionPlane*)this)->GetCullResult())->GetRoomId()->GetNext()->BGSAcousticSpaceListener_DequeueRemoval(this, 1);
     }
-    ((FUN_0056c880_S*)this)->TESObjectREFR_SetLoadedDataFlag(1, false);
-    ((TES_helper*)g_TES_576680)->TES_LockHavokUpdateMT(0);
+    ((SetLoadedDataFlag_Class*)this)->TESObjectREFR_SetLoadedDataFlag(1, false);
+    ((TES_helper*)TESObjectREFR_DetachHavok)->TES_LockHavokUpdateMT(0);
     return bCreated;
 }
 
@@ -49017,21 +49064,21 @@ template <typename T> struct BSSimpleList;
 struct TESObjectACTI;
 
 extern double _gModifierZero;
-extern TESObjectACTI* DAT_011ca27c;
-extern TESObjectACTI* DAT_011ca280;
+extern TESObjectACTI* xpActiA;
+extern TESObjectACTI* xpActiB;
 
 struct ChildActivateExtraView
 {
     void* BSFile_GetDevice() const;
 };
 
-bool __fastcall _ref_008256d0(void*);
-void* __fastcall _ref_00726070(void*);
-ReferenceFloatEntry** __fastcall _ref_006815c0_data(void*);
+bool __fastcall IsEmpty_008256d0(void*);
+void* __fastcall BSstrcat_00726070_2(void*);
+ReferenceFloatEntry** __fastcall GetItem_data(void*);
 
-struct Standin_41e9e0
+struct GetActivateDelay_Class
 {
-    float FUN_0041e9e0(void*);
+    float GetActivateDelay(void*);
 };
 
 
@@ -49042,7 +49089,7 @@ struct Standin_Cell
 
 // Iterates reference entries, activates those whose delay is at most _gModifierZero, and calls a helper when any delay is greater.
 // @fnv 0x0056a290
-// src: XBOX_PDB 0x0056a290
+// src: XBOX_RETAIL_PDB 0x0056a290
 // pdb: TESObjectREFR::InitChildActivates | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apActionRef
 // pdb locals: plist, bactive, pdata
@@ -49053,20 +49100,20 @@ void ChildActivateView::TESObjectREFR_InitChildActivates(TESObjectREFR* apAction
     ReferenceFloatEntry* pData2;
 
     bActive = false;
-    pList = (BSSimpleList<ReferenceFloatEntry*>*)((FUN_0041eda0_shell*)((ChildActivateExtraView*)this)->BSFile_GetDevice())
+    pList = (BSSimpleList<ReferenceFloatEntry*>*)((GetActivateRefChildren_Class*)((ChildActivateExtraView*)this)->BSFile_GetDevice())
                 ->ExtraDataList_GetActivateRefChildren();
-    while (pList && !_ref_008256d0(pList))
+    while (pList && !IsEmpty_008256d0(pList))
     {
-        pData2 = *_ref_006815c0_data(pList);
-        pData2->m_fDelay = ((Standin_41e9e0*)((ChildActivateExtraView*)pData2->m_pFourthReference)->BSFile_GetDevice())
-                               ->FUN_0041e9e0(this);
+        pData2 = *GetItem_data(pList);
+        pData2->m_fDelay = ((GetActivateDelay_Class*)((ChildActivateExtraView*)pData2->m_pFourthReference)->BSFile_GetDevice())
+                               ->GetActivateDelay(this);
         if (pData2->m_fDelay <= _gModifierZero)
         {
             ((TESObjectREFR*)pData2->m_pFourthReference)
                 ->Activate(((TESObjectSTAT*)::_FNV_GetObjectReference(reinterpret_cast<TESObjectREFR*>(this)) ==
-                                (TESObjectSTAT*)DAT_011ca27c ||
+                                (TESObjectSTAT*)xpActiA ||
                             (TESObjectSTAT*)::_FNV_GetObjectReference(reinterpret_cast<TESObjectREFR*>(this)) ==
-                                (TESObjectSTAT*)DAT_011ca280)
+                                (TESObjectSTAT*)xpActiB)
                                ? apActionRef
                                : reinterpret_cast<TESObjectREFR*>(this),
                            0, (TESBoundObject*)0, 1);
@@ -49075,7 +49122,7 @@ void ChildActivateView::TESObjectREFR_InitChildActivates(TESObjectREFR* apAction
         {
             bActive = true;
         }
-        pList = (BSSimpleList<ReferenceFloatEntry*>*)_ref_00726070(pList);
+        pList = (BSSimpleList<ReferenceFloatEntry*>*)BSstrcat_00726070_2(pList);
     }
     if (bActive)
     {
@@ -49083,57 +49130,57 @@ void ChildActivateView::TESObjectREFR_InitChildActivates(TESObjectREFR* apAction
     }
 }
 
-struct Form_00577d50;
-struct Container_00577d50;
+struct GetGoldCount_Form;
+struct TESObjectREFR_Container;
 
-struct InvChangesBase_00577d50
+struct InventoryChanges_InvChangesBase
 {
     bool InventoryChanges_IsEmpty();
 };
 
-struct InvChanges_00577d50 : public InvChangesBase_00577d50
+struct InventoryChanges_InvChanges : public InventoryChanges_InvChangesBase
 {
-    static InvChanges_00577d50* __cdecl CreateForReference(TESObjectREFR* object);
-    int GetObjectCount(Form_00577d50* form);
+    static InventoryChanges_InvChanges* __cdecl CreateForReference(TESObjectREFR* object);
+    int GetObjectCount(GetGoldCount_Form* form);
 };
 
-struct ExtraList_00577d50
+struct ExtraDataList_ExtraList
 {
     void RemoveExtraDataType0x15();
 };
 
-struct RefExtra_00577d50
+struct BSFile_RefExtra
 {
     void* GetExtra() const;
 };
 
-struct FUN_00577d50_shell : public TESObjectREFR
+struct GetGoldCount_Class : public TESObjectREFR
 {
     int TESObjectREFR_GetGoldCount();
 };
 
-Form_00577d50* _ref_004839c0(unsigned int id);
+GetGoldCount_Form* GetFormByNumericID_004839c0(unsigned int id);
 
-// Looks up form ID 0xF, gets its object count when found, and removes extra-data type 0x15 when FUN_0042cde0 returns true.
+// Looks up form ID 0xF, gets its object count when found, and removes extra-data type 0x15 when IsEmpty returns true.
 // @fnv 0x00577d50
-// src: XBOX_PDB 0x00577d50
+// src: XBOX_RETAIL_PDB 0x00577d50
 // pdb: TESObjectREFR::GetGoldCount | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pCont, igold, pinventory, pobject, pform
-int FUN_00577d50_shell::TESObjectREFR_GetGoldCount()
+int GetGoldCount_Class::TESObjectREFR_GetGoldCount()
 {
-    Container_00577d50* pCont;
+    TESObjectREFR_Container* pCont;
     int igold = 0;
 
-    pCont = (Container_00577d50*)::TESObjectREFR_HasContainer(this);
+    pCont = (TESObjectREFR_Container*)::TESObjectREFR_HasContainer(this);
     if (pCont)
     {
-        InvChanges_00577d50* pinventory;
-        Form_00577d50* pobject;
-        Form_00577d50* pform;
+        InventoryChanges_InvChanges* pinventory;
+        GetGoldCount_Form* pobject;
+        GetGoldCount_Form* pform;
 
-        pinventory = InvChanges_00577d50::CreateForReference(this);
+        pinventory = InventoryChanges_InvChanges::CreateForReference(this);
         pobject = 0;
-        pform = _ref_004839c0(0xF);
+        pform = GetFormByNumericID_004839c0(0xF);
         if (pform)
         {
             pobject = pform;
@@ -49142,7 +49189,7 @@ int FUN_00577d50_shell::TESObjectREFR_GetGoldCount()
 
         if (pinventory->InventoryChanges_IsEmpty())
         {
-            reinterpret_cast<ExtraList_00577d50*>(reinterpret_cast<RefExtra_00577d50*>(this)->GetExtra())
+            reinterpret_cast<ExtraDataList_ExtraList*>(reinterpret_cast<BSFile_RefExtra*>(this)->GetExtra())
                 ->RemoveExtraDataType0x15();
         }
     }
@@ -49156,9 +49203,9 @@ struct OwnershipReferenceView : public TESObjectREFR
 };
 
 struct OwnershipTypeDescriptor;
-extern OwnershipTypeDescriptor DAT_011846e8;
-extern OwnershipTypeDescriptor DAT_01183108;
-extern "C" void* __cdecl FUN_00ec43fb(void*, long, const OwnershipTypeDescriptor*, const OwnershipTypeDescriptor*, int);
+extern OwnershipTypeDescriptor RTTI_TESActorBase;
+extern OwnershipTypeDescriptor RTTI_TESBoundObject;
+extern "C" void* __cdecl FNV_DynamicCast_00ec43fb(void*, long, const OwnershipTypeDescriptor*, const OwnershipTypeDescriptor*, int);
 using ::TESGlobal;
 struct FormTypeHelper
 {
@@ -49174,7 +49221,7 @@ bool __fastcall TESFaction_GetAllowSell(TESFaction*);
 extern double gModifierZero;
 
 // @fnv 0x005785e0
-// src: XBOX_PDB 0x005785e0
+// src: XBOX_RETAIL_PDB 0x005785e0
 // pdb: TESObjectREFR::IsAnOwner | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: pOwner, busefaction
 // pdb locals: iownerrank, pownership, pact, pglobal, bretval, pbase, pactorbase, pfac, irank
@@ -49208,7 +49255,7 @@ bool OwnershipReferenceView::TESObjectREFR_IsAnOwner(Actor* pOwner, bool busefac
         {
         case 42:
         case 43:
-            pactorbase = (::TESActorBase*)(FUN_00ec43fb)(pbase, 0, &DAT_01183108, &DAT_011846e8, 0);
+            pactorbase = (::TESActorBase*)(FNV_DynamicCast_00ec43fb)(pbase, 0, &RTTI_TESBoundObject, &RTTI_TESActorBase, 0);
         }
         if (pownership != (TESForm*)pbase)
         {
@@ -49246,7 +49293,7 @@ using ::TESMagicTargetForm;
 
 // Returns true if the given TESForm is a TESMagicTargetForm.
 // @fnv 0x00576040
-// src: COMMUNITY 0x00576040
+// src: XBOX_DEBUG_PDB 0x00576040
 // pdb: TESMagicTargetForm::CanBeMagicTarget | TESObjectREFR.obj | debug, upstream name already matches, high
 // pdb params: apForm
 bool TESMagicTargetForm_CanBeMagicTarget(TESForm* apForm)
@@ -49261,7 +49308,7 @@ struct FullNameLengthView
 
 // Returns the model length of a TESForm's full name, or 0 if the form is not a TESFullName.
 // @fnv 0x00579620
-// src: XBOX_PDB 0x00579620
+// src: XBOX_RETAIL_PDB 0x00579620
 // pdb: TESFullName::GetFullNameLength | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: apObj
 // pdb locals: pFullName

@@ -15,7 +15,7 @@
 // Preserve the intrinsic representation used by the original compiler; the SDK
 // union's byte arrays would add /GS instrumentation to these stack records.
 #define _INCLUDED_MM2
-// Exe 0x00d37010 FUN_00d37010: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d37010 getClosestPoints: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct { float x, y, z, w; };
@@ -46,14 +46,14 @@ inline hkTransform::hkTransform() {}
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
-extern unsigned int DAT_0126835c;
-extern char DAT_010ceda8[];
-extern char DAT_010c41f8[];
-extern LocalM128 DAT_010ec7f0;
+extern unsigned int g_pMonitorStream_0126835c;
+extern char str_TtmultiRayCvx[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
+extern LocalM128 ones_010ec7f0;
 
 static void timer(const char* name, volatile unsigned& ticks)
 {
-    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     hkMonitorStream::TimerCommand* event = (hkMonitorStream::TimerCommand*)stream->m_end.m_storage;
     if ((char*)event < stream->m_capacityMinus16.m_storage)
     {
@@ -128,7 +128,7 @@ struct RayLocals
 };
 
 // @fnv 0x00d37010
-// src: HAVOK_SRC 0x00d37010
+// src: XBOX_RETAIL_PDB 0x00d37010
 // pdb: hkpMultiRayConvexAgent::getClosestPoints | hkpMultiRayConvexAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: event, rayInput, bTa, rayHit, rayResults, dist
@@ -141,7 +141,7 @@ void __stdcall hkpMultiRayConvexAgent_getClosestPoints(const hkpCdBody* a, const
         int remaining;
     } counter;
 
-    timer(DAT_010ceda8, counter.ticks);
+    timer(str_TtmultiRayCvx, counter.ticks);
 
     const hkpMultiRayShape* shape = static_cast<const hkpMultiRayShape*>(a->m_shape);
 
@@ -188,7 +188,7 @@ void __stdcall hkpMultiRayConvexAgent_getClosestPoints(const hkpCdBody* a, const
                 LocalM128 t = _mm_load_ss(&fraction);
                 t = _mm_shuffle_ps(t, t, 0);
 
-                LocalM128 p = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, t), input.from.m_vComponents), _mm_mul_ps(input.to.m_vComponents, t));
+                LocalM128 p = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, t), input.from.m_vComponents), _mm_mul_ps(input.to.m_vComponents, t));
 
                 const hkTransform* world = static_cast<const hkTransform*>(b->m_motion);
 
@@ -204,5 +204,5 @@ void __stdcall hkpMultiRayConvexAgent_getClosestPoints(const hkpCdBody* a, const
             ++ray;
         }
 
-    timer(DAT_010c41f8, counter.ticks);
+    timer(g_CFFCF0TimerEnd_010c41f8, counter.ticks);
 }

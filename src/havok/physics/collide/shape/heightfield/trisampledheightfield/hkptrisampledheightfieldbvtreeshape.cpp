@@ -14,7 +14,7 @@
 // Keep this unit's minimal intrinsic declaration: the SDK's extra byte-array union members
 // change MSVC 9's /GS classification without changing the SIMD representation.
 #define _INCLUDED_MM2
-// Exe 0x00d26940 FUN_00d26940: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d26940 getExtentsForQueryAabb: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -103,16 +103,16 @@ void TriSampledHeightFieldBvTreeShape::hkpTriSampledHeightFieldBvTreeShape_getCo
     m_childContainer.m_childShape->GetShapeContainer();
 }
 
-struct FUN_00d268b0_Obj : public hkpTriSampledHeightFieldBvTreeShape
+struct calcSizeForSpu_Class : public hkpTriSampledHeightFieldBvTreeShape
 {
     int __thiscall hkpTriSampledHeightFieldBvTreeShape_calcSizeForSpu(int input, int spuBufferSizeLeft);
 };
 
 // @fnv 0x00d268b0
-// src: HAVOK_LIB 0x00d268b0
+// src: XBOX_RETAIL_PDB 0x00d268b0
 // pdb: hkpTriSampledHeightFieldBvTreeShape::calcSizeForSpu | hkpTriSampledHeightFieldBvTreeShape.obj | retail, upstream name already matches, high
 // pdb params: input, spuBufferSizeLeft
-int __thiscall FUN_00d268b0_Obj::hkpTriSampledHeightFieldBvTreeShape_calcSizeForSpu(int input, int spuBufferSizeLeft)
+int __thiscall calcSizeForSpu_Class::hkpTriSampledHeightFieldBvTreeShape_calcSizeForSpu(int input, int spuBufferSizeLeft)
 {
     const hkpShape* childShape = m_childContainer.m_childShape;
     unsigned int result = (unsigned int)childShape->CalcSizeForSpu(
@@ -158,6 +158,7 @@ class hkObjD26B
 
 // Forwards the two arguments to the query method of the target obtained from m_holder and returns its result.
 // @fnv 0x00d26b00
+// src: XBOX_RETAIL_PDB 0x00d26b00
 // pdb: hkpTriSampledHeightFieldBvTreeShape::castRayImpl | hkpTriSampledHeightFieldBvTreeShape.obj | retail, vtable slot, high
 // pdb params: input, output
 hkBool hkObjD26B::Query(void* input, void* output) throw()
@@ -168,7 +169,7 @@ hkBool hkObjD26B::Query(void* input, void* output) throw()
 
 extern void __cdecl ComputeAabbFromTransform(int, int, float, char*);
 
-class FUN_00d268f0_Shape
+class hkpTriSampledHeightFieldBvTreeShape_Shape
 {
   public:
     virtual void vf00();
@@ -188,10 +189,11 @@ class FUN_00d268f0_Shape
 
 // Calls ComputeAabbFromTransform(a, b, c, &buffer), then calls CollectHits with that buffer and d.
 // @fnv 0x00d268f0
+// src: XBOX_RETAIL_PDB 0x00d268f0
 // pdb: hkpTriSampledHeightFieldBvTreeShape::queryObb | hkpTriSampledHeightFieldBvTreeShape.obj | retail, vtable slot, high
 // pdb params: obbTransform, obbExtent, tolerance, hits
 // pdb locals: aabb
-void __thiscall FUN_00d268f0_Shape::ProcessBuffer(int obbTransform, int obbExtent, float tolerance, int hits)
+void __thiscall hkpTriSampledHeightFieldBvTreeShape_Shape::ProcessBuffer(int obbTransform, int obbExtent, float tolerance, int hits)
 {
     hkAabb buffer;
 
@@ -199,10 +201,10 @@ void __thiscall FUN_00d268f0_Shape::ProcessBuffer(int obbTransform, int obbExten
     CollectHits(reinterpret_cast<char*>(&buffer), hits);
 }
 
-extern int DAT_010c6fd0;
-extern int DAT_010ce404;
+extern int hkpSingleShapeContainerD543_vtable;
+extern int hkpTriSampledHeightFieldBvTreeShape_vtable;
 
-struct FUN_00d26b50
+struct hkpTriSampledHeightFieldBvTreeShape_View
 {
     const int* m_pVT;
     char pad4[2];
@@ -215,21 +217,22 @@ struct FUN_00d26b50
     hkpShape* m_pShape;
     char pad1d[4];
     unsigned char m_bE;
-    FUN_00d26b50(hkpShape* pShape, unsigned char doAabbRejection);
+    hkpTriSampledHeightFieldBvTreeShape_View(hkpShape* pShape, unsigned char doAabbRejection);
 };
 
-// Initializes a FUN_00d26b50 object with default values, assigns pShape and bE, and calls pShape->FUN_00c90510().
+// Initializes a hkpTriSampledHeightFieldBvTreeShape_View object with default values, assigns pShape and bE, and calls pShape->hkReferencedObject_addReference().
 // @fnv 0x00d26b50
+// src: XBOX_RETAIL_PDB 0x00d26b50
 // pdb: hkpTriSampledHeightFieldBvTreeShape::hkpTriSampledHeightFieldBvTreeShape | hkpTriSampledHeightFieldBvTreeShape.obj | retail, object-file gap fill, high
 // pdb params: c, doAabbRejection
-FUN_00d26b50::FUN_00d26b50(hkpShape* pShape, unsigned char doAabbRejection)
+hkpTriSampledHeightFieldBvTreeShape_View::hkpTriSampledHeightFieldBvTreeShape_View(hkpShape* pShape, unsigned char doAabbRejection)
 {
     m_uiValue1 = 1;
     m_iA = 0;
     m_iB = 8;
     m_bC = 1;
-    m_pVT = &DAT_010ce404;
-    m_pD = &DAT_010c6fd0;
+    m_pVT = &hkpTriSampledHeightFieldBvTreeShape_vtable;
+    m_pD = &hkpSingleShapeContainerD543_vtable;
     m_pShape = pShape;
     m_pShape->addReference();
     m_bE = doAabbRejection;
@@ -287,6 +290,7 @@ struct TriSampledHeightFieldBvTreeShapeq : public hkpTriSampledHeightFieldBvTree
 
 // Appends shape keys for grid cells overlapping aabbIn to hits; with bounds checking, drops them if all sampled heights are above or below the AABB.
 // @fnv 0x00d26e50
+// src: XBOX_RETAIL_PDB 0x00d26e50
 // pdb: hkpTriSampledHeightFieldBvTreeShape::queryAabb | hkpTriSampledHeightFieldBvTreeShape.obj | retail, vtable slot, high
 // pdb params: aabbIn, hits
 // pdb locals: minZ, aabb, overlaps, maxX, minX, initialSize, maxZ, belowHeightField
@@ -387,7 +391,7 @@ void TriSampledHeightFieldBvTreeShapeq::CollectHits(const hkAabb& aabbIn, hkArra
     }
 }
 
-struct FUN_00d26b30_cls
+struct castRayWithCollectorImpl_Class
 {
     int unk00;
     int unk04;
@@ -401,10 +405,10 @@ struct FUN_00d26b30_cls
 };
 
 // @fnv 0x00d26b30
-// src: HAVOK_LIB 0x00d26b30
+// src: XBOX_RETAIL_PDB 0x00d26b30
 // pdb: hkpTriSampledHeightFieldBvTreeShape::castRayWithCollectorImpl | hkpTriSampledHeightFieldBvTreeShape.obj | retail, upstream name already matches, high
 // pdb params: input, cdBody, collector
-void FUN_00d26b30_cls::hkpTriSampledHeightFieldBvTreeShape_castRayWithCollectorImpl(int a, int b, int c, int d)
+void castRayWithCollectorImpl_Class::hkpTriSampledHeightFieldBvTreeShape_castRayWithCollectorImpl(int a, int b, int c, int d)
 {
     const hkpSampledHeightFieldShape* shape = m_holder->getHeightFieldShape();
     // Preserve this forwarding entry point's four-word argument ABI.
@@ -554,7 +558,7 @@ __forceinline void convertToUint16WithClipAgain(const hkSimdVector& in, const hk
 
 // Expands aabb by the collection radius, clamps it to the height field's AABB, returns false if empty, else outputs uint16 grid min/max X and Z.
 // @fnv 0x00d26940
-// src: XBOX_PDB 0x00d26940
+// src: XBOX_RETAIL_PDB 0x00d26940
 // pdb: hkpTriSampledHeightFieldBvTreeShape::getExtentsForQueryAabb | hkpTriSampledHeightFieldBvTreeShape.obj | retail, upstream name already matches, high
 // pdb params: aabb, collection, minX, maxX, minZ, maxZ
 // pdb locals: radiusVec, thisAabb
@@ -642,7 +646,7 @@ __declspec(noinline) hkBool
 
 typedef hkBool(__cdecl* ExtentsQueryFn)(const hkAabb&, const hkpTriSampledHeightFieldCollection*, hkUint32&,
                                               hkUint32&, hkUint32&, hkUint32&);
-ExtentsQueryFn S00d26ba0_extentsFp = &hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb;
+ExtentsQueryFn queryAabbImpl_extentsFp = &hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb;
 
 struct BvTreeShape : public hkpTriSampledHeightFieldBvTreeShape
 {
@@ -651,7 +655,7 @@ struct BvTreeShape : public hkpTriSampledHeightFieldBvTreeShape
 
 // Fills hits with shape keys for grid cells overlapping aabbIn and returns the count, or 0 if bounds checking finds every sampled height above or below it.
 // @fnv 0x00d26ba0
-// src: HAVOK_SRC 0x00d26ba0
+// src: XBOX_RETAIL_PDB 0x00d26ba0
 // pdb: hkpTriSampledHeightFieldBvTreeShape::queryAabbImpl | hkpTriSampledHeightFieldBvTreeShape.obj | retail, upstream name already matches, high
 // pdb params: aabbIn, hits, maxNumKeys
 // pdb locals: minZ, aabb, overlaps, maxX, minX, maxZ

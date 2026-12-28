@@ -10,4 +10,8 @@
 results*.json
 /out/
 /obj/
+/x64-port/build/
+/linux/out/
+/logs/
 __pycache__/
+linux/out/

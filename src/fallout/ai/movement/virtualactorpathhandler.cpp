@@ -39,7 +39,7 @@ inline NiPoint3 operator*(float scalar, const NiPoint3& point)
 // Actor.h lacks the player-comparison call at 0x008bc7f0; this adds no actor layout or virtual slots.
 struct PlayerComparisonCall : Actor
 {
-    bool Actor_IsFollowing_008bc7f0(PlayerCharacter*);
+    bool IsFollowing(PlayerCharacter*);
 };
 
 class UseDoorCalls
@@ -53,14 +53,15 @@ class FullNameCall
   public:
     const char* GetFullName();
 };
-void* __stdcall FUN_004537b0(Actor*);
-void* __stdcall FUN_004537b0(Actor*, NiPoint3&);
-extern const double DAT_0102f078;
+void* __stdcall GetInstance_004537b0(Actor*);
+void* __stdcall GetInstance_004537b0(Actor*, NiPoint3&);
+extern const double kDouble_10000;
 extern PlayerCharacter* g_thePlayer;
 int Warning(const char*, ...);
 
 // Resets two members to 0 and clears a third member by setting it to 0.
 // @fnv 0x009eb040
+// src: XBOX_RETAIL_PDB 0x009eb040
 // pdb: VirtualActorPathHandler::ClearMovement | VirtualActorPathHandler.obj | retail, vtable slot, high
 void VirtualActorPathHandler::SetInitialPathState()
 {
@@ -70,6 +71,7 @@ void VirtualActorPathHandler::SetInitialPathState()
 }
 
 // @fnv 0x009eb3e0
+// src: XBOX_RETAIL_PDB 0x009eb3e0
 // pdb: VirtualActorPathHandler::LoadGame | VirtualActorPathHandler.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void VirtualActorPathHandler::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -80,6 +82,7 @@ void VirtualActorPathHandler::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x009ea770
+// src: XBOX_RETAIL_PDB 0x009ea770
 // pdb: VirtualActorPathHandler::VirtualActorPathHandler | VirtualActorPathHandler.obj | retail, upstream name already matches, high
 // pdb params: apActor, apActorMover
 VirtualActorPathHandler::VirtualActorPathHandler(Actor* apActor, ActorMover* apActorMover, NiPointer<PathingSolution>& apPath,
@@ -91,6 +94,7 @@ VirtualActorPathHandler::VirtualActorPathHandler(Actor* apActor, ActorMover* apA
 }
 
 // @fnv 0x009ea820
+// src: XBOX_RETAIL_PDB 0x009ea820
 // pdb: VirtualActorPathHandler::Init | VirtualActorPathHandler.obj | retail, upstream name already matches, high
 // pdb params: afPercentTraveled, afDeltaT
 int VirtualActorPathHandler::Init(float afPercentTraveled, float afDeltaT)
@@ -117,14 +121,15 @@ class Calendar
 };
 extern Calendar g_calendar;
 extern double _gModifierZero;
-extern const double _DAT_01012640;
-extern const double DAT_010848d0;
+extern const double kDouble_3600;
+extern const double kDouble_900;
 extern float g_f5920GameTime;
 extern const NiPoint3 NiPoint3_ZERO;
 float __cdecl GetDirectionAngle(const NiPoint3&);
 
 // Advances the actor along its path solution by the distance it can travel this frame, updating position, angle and path index, and returns a status code.
 // @fnv 0x009ea8a0
+// src: XBOX_RETAIL_PDB 0x009ea8a0
 // pdb: VirtualActorPathHandler::Update | VirtualActorPathHandler.obj | retail, vtable slot, high
 // pdb params: afDeltaT
 // pdb locals: currentLoc, deltaToNode, fdistCanTravel, fdelta, fscale, fdistToNode, nextLoc, pprocess, fangle, pactorProcess
@@ -134,16 +139,16 @@ int VirtualActorPathHandler::UpdatePathMovement(float afDeltaT)
     BaseProcess* pprocess = pActor->GetCurrentProcess();
     if (pprocess && pprocess->GetSitSleepState())
         return 0;
-    if (((PlayerS*)g_thePlayer)->IsSleepingOrResting() || ((PlayerComparisonCall*)pActor)->Actor_IsFollowing_008bc7f0(g_thePlayer))
+    if (((PlayerS*)g_thePlayer)->IsSleepingOrResting() || ((PlayerComparisonCall*)pActor)->IsFollowing(g_thePlayer))
     {
-        fdelta = _DAT_01012640 / g_calendar.GetGameTimeScale();
+        fdelta = kDouble_3600 / g_calendar.GetGameTimeScale();
     }
     else if (!pActor->HasCombatState())
     {
-        fdelta = DAT_010848d0 / g_calendar.GetGameTimeScale();
+        fdelta = kDouble_900 / g_calendar.GetGameTimeScale();
         BaseProcess* pactorProcess = pActor->GetCurrentProcess();
         if (pactorProcess)
-            fdelta = (g_f5920GameTime - pactorProcess->FUN_007df1f0()) * _DAT_01012640 /
+            fdelta = (g_f5920GameTime - pactorProcess->GetDuration_007df1f0()) * kDouble_3600 /
                      g_calendar.GetGameTimeScale();
     }
     if (m_uiPathPointIndex >= ((PathingSolution*)pCurrentPathingSolution)->PathingSolution_GetVirtualNodeCount())
@@ -209,7 +214,7 @@ int VirtualActorPathHandler::UpdatePathMovement(float afDeltaT)
         return 0;
     if (pCurrentPathingSolution &&
         m_uiPathPointIndex + 1 == ((PathingSolution*)pCurrentPathingSolution)->PathingSolution_GetVirtualNodeCount() &&
-        ((PathingRequest*)spRequest)->FUN_009b0bd0() + fdistCanTravel >= fdistToNode)
+        ((PathingRequest*)spRequest)->GetCenterRadius_009b0bd0() + fdistCanTravel >= fdistToNode)
     {
         m_uiPathPointIndex++;
         return 5;
@@ -217,23 +222,24 @@ int VirtualActorPathHandler::UpdatePathMovement(float afDeltaT)
     return 0;
 }
 
-extern "C" float __cdecl BSMAX_00404010(float, float);
+extern "C" float __cdecl PrjMax_00404010(float, float);
 
 
 // @fnv 0x009eb070
-// src: XBOX_PDB 0x009eb070
+// src: XBOX_DEBUG_PDB 0x009eb070
 // pdb: VirtualActorPathHandler::GetDistanceRemaining | VirtualActorPathHandler.obj | debug, vtable slot, medium
 // pdb locals: flength
-float VirtualActorPathHandler::GetDistanceRemaining_009eb070()
+float VirtualActorPathHandler::GetDistanceRemaining()
 {
     float flength = ((float*)this)[7] - ((float*)this)[6];
-    flength = BSMAX_00404010(flength, 0.0f);
+    flength = PrjMax_00404010(flength, 0.0f);
     return flength;
 }
 
 
 // Saves three 4-byte values at offsets 0x14, 0x18 and 0x1c of this object into the save buffer.
 // @fnv 0x009eb390
+// src: XBOX_RETAIL_PDB 0x009eb390
 // pdb: VirtualActorPathHandler::SaveGame | VirtualActorPathHandler.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
 void VirtualActorPathHandler::SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
@@ -244,7 +250,7 @@ void VirtualActorPathHandler::SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 
 void __cdecl _Deallocate(void*);
-// Calls FUN_009ea7c0 on this, frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls VirtualActorPathHandler::~VirtualActorPathHandler on this, frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x009ea740
 // pdb: VirtualActorPathHandler::`scalar deleting destructor' | VirtualActorPathHandler.obj | retail, vtable slot, high
 void* VirtualActorPathHandler::DestroyIfFlagged(unsigned int flags)
@@ -256,6 +262,7 @@ void* VirtualActorPathHandler::DestroyIfFlagged(unsigned int flags)
 }
 
 // @fnv 0x009ea7c0
+// src: XBOX_DEBUG_PDB 0x009ea7c0
 // pdb: VirtualActorPathHandler::~VirtualActorPathHandler | VirtualActorPathHandler.obj | debug, upstream name already matches, high
 VirtualActorPathHandler::~VirtualActorPathHandler()
 {
@@ -264,7 +271,7 @@ VirtualActorPathHandler::~VirtualActorPathHandler()
 
 // Forwards the delta time to the virtual method V003 and returns its result.
 // @fnv 0x009ead60
-// src: XBOX_PDB 0x009ead60
+// src: XBOX_DEBUG_PDB 0x009ead60
 // pdb: VirtualActorPathHandler::UpdateWhilePlayerWaits | VirtualActorPathHandler.obj | debug, upstream name already matches, high
 // pdb params: afDeltaT
 int VirtualActorPathHandler::UpdateWhilePlayerWaits(float afDeltaT)
@@ -279,7 +286,7 @@ struct Flt
 extern unsigned int __fastcall PathingSolution_GetVirtualNodeCount(char*);
 extern double gModifierZero;
 // @fnv 0x009eb0b0
-// src: XBOX_PDB 0x009eb0b0
+// src: XBOX_DEBUG_PDB 0x009eb0b0
 // pdb: VirtualActorPathHandler::GetPercentTraveled | VirtualActorPathHandler.obj | debug, upstream name already matches, high
 float VirtualActorPathHandler::GetPercentTraveled()
 {
@@ -295,6 +302,7 @@ float VirtualActorPathHandler::GetPercentTraveled()
 
 // Returns the actor's position.
 // @fnv 0x009eb120
+// src: XBOX_RETAIL_PDB 0x009eb120
 // pdb: VirtualActorPathHandler::ComputeApproximateLocation | VirtualActorPathHandler.obj | retail, vtable slot, high
 // pdb params: afDeltaT
 NiPoint3 VirtualActorPathHandler::GetPoint(float afDeltaT)
@@ -309,6 +317,7 @@ PathingGraphNode* __fastcall GetLastVirtualPathNode(PathingSolution* solution);
 
 // Returns the position of the next path node, the virtual node, or the starting position when the solution has no nodes.
 // @fnv 0x009eb160
+// src: XBOX_RETAIL_PDB 0x009eb160
 // pdb: VirtualActorPathHandler::GetNextNodeLocation | VirtualActorPathHandler.obj | retail, vtable slot, high
 NiPoint3 VirtualActorPathHandler::GetNextPathPoint() const
 {
@@ -339,6 +348,7 @@ NiPoint3 VirtualActorPathHandler::GetNextPathPoint() const
 
 // Prints the actor's starting position and, if a pathing solution exists, the current path node index and count; otherwise prints "No path".
 // @fnv 0x009eb2b0
+// src: XBOX_RETAIL_PDB 0x009eb2b0
 // pdb: VirtualActorPathHandler::PrintCurrentStatus | VirtualActorPathHandler.obj | retail, string-set bridge, high
 // pdb params: apDebugText, aLoc, aJust
 // pdb locals: loc
@@ -365,6 +375,7 @@ void* __fastcall Modelloader_GetReferencedThis(void* p);
 
 // If the container at unk0c is valid and index is in range, copies the NiPoint3 at that index into out and returns true; otherwise returns false.
 // @fnv 0x009eb230
+// src: XBOX_DEBUG_PDB 0x009eb230
 // pdb: VirtualActorPathHandler::GetNodeLocation | VirtualActorPathHandler.obj | debug, vtable slot, medium
 // pdb params: aiIndex, arLocation
 bool VirtualActorPathHandler::GetPointAtIndex(unsigned int index, NiPoint3* out)
@@ -398,7 +409,7 @@ struct CellNameView : TESForm
 };
 struct PointComparison : NiPoint3
 {
-    bool FUN_00439090(const NiPoint3&);
+    bool Equal_00439090(const NiPoint3&);
 };
 struct PointMagnitude : NiPoint3
 {
@@ -414,15 +425,15 @@ int VirtualActorPathHandler::UseDoorAtNode(NiPoint3& aNewLoc)
 {
     if (AILinearTaskThreadManager_ShouldQueue3DTask())
     {
-        ((UseDoorCalls*)FUN_004537b0(pActor, aNewLoc))->QueueActorLocationTask();
-        ((UseDoorCalls*)FUN_004537b0(pActor))->TaskQueueInterface_QueueActorMoveCharController();
+        ((UseDoorCalls*)GetInstance_004537b0(pActor, aNewLoc))->QueueActorLocationTask();
+        ((UseDoorCalls*)GetInstance_004537b0(pActor))->TaskQueueInterface_QueueActorMoveCharController();
     }
     else
     {
         ((DoorReference*)pActor)->TESObjectREFR_SetLocationOnReference(aNewLoc);
     }
     DoorReference* pPathNodeDoor =
-        (DoorReference*)((PathingGraphNode*)((PathingSolution*)pCurrentPathingSolution)->GetVirtualNode_006e78b0(m_uiPathPointIndex))->GetTeleportDoor();
+        (DoorReference*)((PathingGraphNode*)((PathingSolution*)pCurrentPathingSolution)->PathingSolution_GetVirtualNode(m_uiPathPointIndex))->GetTeleportDoor();
     ++m_uiPathPointIndex;
     if (pPathNodeDoor && !pPathNodeDoor->TESObjectREFR_Activate(pActor, false, 0, 1))
         return -1;
@@ -435,9 +446,9 @@ int VirtualActorPathHandler::UseDoorAtNode(NiPoint3& aNewLoc)
                                                    ->GetLocation()
                                                    .GetLocation<NiPoint3>())))
                 .GetSquaredXYLength();
-        if (distance > DAT_0102f078)
+        if (distance > kDouble_10000)
         {
-            if (((PointComparison&)aNewLoc).FUN_00439090(actorPosition))
+            if (((PointComparison&)aNewLoc).Equal_00439090(actorPosition))
             {
                 Warning(
                     "PATHFINDING: Actor %s used teleport door %s in cell %s and was not moved to the expected pathing location, check teleport marker",

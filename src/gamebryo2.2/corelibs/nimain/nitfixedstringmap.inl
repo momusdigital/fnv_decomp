@@ -3,6 +3,7 @@
 
 template<>
 // @fnv 0x00a8f770
+// src: XBOX_RETAIL_PDB 0x00a8f770
 // pdb: NiTFixedStringMapBase<DFALL<NiTMapItem<NiFixedString,NiAVObject *> >,NiAVObject *>::GetNext | NiDefaultAVObjectPalette.obj | retail, call graph, medium
 // pdb params: pos, kKey, val
 // pdb locals: pkItem, i
@@ -65,6 +66,7 @@ void NiCharFixedStringMap::SetAt(const NiFixedString& key, const char* value)
 
 template<>
 // @fnv 0x00aa01f0
+// src: XBOX_RETAIL_PDB 0x00aa01f0
 // pdb: NiTFixedStringMapBase<DFALL<NiTMapItem<NiFixedString,NiAVObject *> >,NiAVObject *>::RemoveAll | NiControllerManager.obj | retail, call graph (shared callers), medium
 // pdb locals: i, pkSave
 void NiAVObjectFixedStringMap::RemoveAll()

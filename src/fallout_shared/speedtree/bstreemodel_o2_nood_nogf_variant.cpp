@@ -16,26 +16,26 @@
 
 // src/fallout_shared/speedtree/bstreemodel.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreemodel.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00666f00_shell
+struct CombatProcedure_GetFinished_Class
 {
     int m_04;
     int m_08;
     bool CombatProcedure_GetFinished();
 };
-struct GlobalObject_0044f440
+struct ConstructRegisteredFloatSetting_GlobalObject
 {
     struct
     {
         float f;
     }* Float();
 };
-extern GlobalObject_0044f440 g_011d5d14;
+extern ConstructRegisteredFloatSetting_GlobalObject fTreeForceCS;
 float SpeedTree_fTreeForceCS_Get();
-struct FUN_006684d0_shell
+struct SetFields08And0C_Class
 {
     void SetFields08And0C(int param1, unsigned short param2);
 };
-struct FUN_006694c0_shell
+struct SetPad5_Class
 {
     float fPad0;
     float fPad1;
@@ -50,7 +50,7 @@ struct CSpeedTreeRT
 {
     unsigned short GetUnsignedShortValue();
 };
-struct FUN_006699d0_shell
+struct GetNumLeafLODLevels_Class
 {
     void* m_NiRefObject;
     void* m_auiShapeKeys;
@@ -65,17 +65,17 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct FUN_0066a630_shell
+struct GetRigidBody_Class
 {
     char m_auiShapeKeys[0x38];
     Flt m_flt;
     void ConvertFloatToUInt();
 };
-GlobalObject_0044f440 g_011d5c80;
+ConstructRegisteredFloatSetting_GlobalObject fTreeForceMaxBudAngle;
 float SpeedTree_fTreeForceMaxBudAngle_Get();
-struct S_00666910
+struct CSpeedTreeRT_ScalarDtor_Class
 {
-    void ReleaseStorage_00b03b30();
+    void ReleaseTreeResources();
     void* CSpeedTreeRT_ScalarDtor(unsigned int);
 };
 void _Deallocate(void*);
@@ -90,7 +90,7 @@ struct TreeData
 {
     ~TreeData();
 };
-struct FUN_00666800 : RefBase
+struct BSTreeModel_Class : RefBase
 {
     int unk08;
     TreeData* pData;
@@ -105,7 +105,7 @@ struct FUN_00666800 : RefBase
     ::NiPointer< ::NiObject> spNode30;
     ::NiPointer< ::NiObject> spNode34;
     ::NiPointer< ::NiObject> spNode38;
-    virtual ~FUN_00666800();
+    virtual ~BSTreeModel_Class();
     void ReleaseData();
 };
 struct Point2X
@@ -136,7 +136,7 @@ struct StripsDataX : public MemObjX
     char _pad[0x50];
     StripsDataX(unsigned int a1, NiPoint3* a2, NiPoint3* a3, unsigned int a4, Point2X* a5, unsigned int a6,
                 unsigned int a7, unsigned int a8, unsigned int a9, unsigned short* a10, unsigned short* a11);
-    void FUN_00a67050(unsigned int auiFlags);
+    void NiGeometryData_SetConsistency(unsigned int auiFlags);
     void SetByteAtOffset38(unsigned char aucFlags);
     void SetCompressFlags(unsigned char aucFlags);
 };
@@ -177,8 +177,8 @@ struct GeometryX
 struct SpeedTreeX
 {
     void CSpeedTreeRT_GetGeometry(GeometryX& sGeometry, int ulBitVector, int sOverrideBranchLodValue, int sOverrideFrondLodValue, int sOverrideLeafLodValue);
-    void UpdateState_00b08750();
-    void ProcessState_00b08780();
+    void FreeBranchColors();
+    void FreeBranchWindData();
 };
 struct UIntArrayX
 {
@@ -194,7 +194,7 @@ struct UIntArrayX
     unsigned int GetSize();
     unsigned int* GetAt(unsigned int auiIndex);
 };
-extern const NiPoint3 xDAT_011a9484;
+extern const NiPoint3 xxkUp;
 extern "C" int xIsNaN(double adValue);
 extern "C" void* xNiMalloc(unsigned int auiSize);
 extern "C" void* xmemcpy(void* apDst, const void* apSrc, unsigned int auiSize);
@@ -214,15 +214,15 @@ struct TreeModelX
 };
 struct ModelHolder_b5531
 {
-    void FUN_00633c90(unsigned int flags);
+    void Init_Class_00633c90(unsigned int flags);
     void NiPointer_Empty();
 };
-struct GlobalObject_0044fae0
+struct BSCriticalSection_GlobalObject
 {
     void BSCriticalSection_Enter(int);
     void WaitForTasksDuringRendering();
 };
-extern GlobalObject_0044fae0 g_011d5df8;
+extern BSCriticalSection_GlobalObject g_kTreeCloneCriticalSection;
 extern unsigned char treeCloneActive;
 struct TreeCloneProcess
 {
@@ -253,7 +253,7 @@ struct TreeCloneView
     float unk48, unk4c;
     bool CombatProcedure_GetFinished();
     unsigned short GetNumBranchLODLevels();
-    unsigned short FUN_006699d0();
+    unsigned short GetNumLeafLODLevels();
     bool CloneFromModel(TreeCloneView*);
 };
 struct PathingSolutionBase
@@ -262,27 +262,27 @@ struct PathingSolutionBase
     unsigned int refs;
     PathingSolutionBase();
 };
-struct GlobalObject_00633c90
+struct Init_GlobalObject_00633c90
 {
     void* p;
-    GlobalObject_00633c90(int);
-    ~GlobalObject_00633c90();
-    GlobalObject_00633c90& operator=(void*);
+    Init_GlobalObject_00633c90(int);
+    ~Init_GlobalObject_00633c90();
+    Init_GlobalObject_00633c90& operator=(void*);
 };
-struct FUN_00666650 : PathingSolutionBase
+struct BSTreeModel_View : PathingSolutionBase
 {
     unsigned int unk08, unk0c;
-    GlobalObject_00633c90 a;
+    Init_GlobalObject_00633c90 a;
     unsigned int unk14, unk18;
-    GlobalObject_00633c90 b, c;
+    Init_GlobalObject_00633c90 b, c;
     unsigned int unk24, unk28;
-    GlobalObject_00633c90 d, e, f, g;
+    Init_GlobalObject_00633c90 d, e, f, g;
     float unk3c;
     unsigned int unk40;
     bool unk44;
     float unk48, unk4c;
-    FUN_00666650();
-    virtual ~FUN_00666650();
+    BSTreeModel_View();
+    virtual ~BSTreeModel_View();
 };
 int strcpy_s(char* apDst, unsigned int auiSize, const char* apSrc);
 int strcat_s(char* apDst, unsigned int auiSize, const char* apSrc);
@@ -297,16 +297,16 @@ class FileFinder
     };
     static FILE_LOCATION Exist(const char* apName, char* apFilePath, unsigned int aiFlags, unsigned int aiArchiveType);
 };
-extern const NiRTTI DAT_011f4280;
+extern const NiRTTI NiAVObject_ms_RTTI;
 NiAVObject* NiDynamicCast(const NiRTTI* apRTTI, NiAVObject* apObject);
 struct bhkWorldObject;
 bhkCollisionObject* bhkNiCollisionObject_GetbhkNiCollisionObject(NiNode* apNode);
-NiNode* __cdecl NiNode_ProcessAndReturnValue_00c81380(float afArg, float afArgCur);
+NiNode* __cdecl CreateTreeCapsuleBody(float afArg, float afArgCur);
 struct ModelName
 {
     char acName[0x104];
 };
-struct FUN_00667190_shell : public TreeCloneView
+struct CreateGeometry_Class : public TreeCloneView
 {
     void BSTreeModel_CreateBranchGeometry();
     void BSTreeModel_CreateLeafGeometry(TESObjectTREE* apTreeObj);
@@ -326,7 +326,7 @@ template <class T> struct Handle
     Handle(T*);
     ~Handle();
     T* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(T*);
+    void Reset_Class_0066b0d0(T*);
 };
 struct Scope
 {
@@ -334,8 +334,8 @@ struct Scope
     Scope(int, int, const char*, int);
     ~Scope();
 };
-extern const char DAT_010667b8[], DAT_01066830[];
-extern const double DAT_010240c0, DAT_01012070, DAT_01011590;
+extern const char str_DFallout3PlatformsCommonCodeFallout[], str_STBranch[];
+extern const double lengthThreshold, g_maxLen_01012070, kDouble_2_01011590;
 struct UpdateData
 {
     float time;
@@ -345,7 +345,7 @@ struct UpdateData
 struct ShaderState
 {
     int NiTimeController_GetNext();
-    int FUN_005f36f0();
+    int GetPrevPath_005f36f0();
 };
 struct Property
 {
@@ -403,7 +403,7 @@ struct Property
     virtual void v51();
     virtual void v52();
     virtual Shader* CreateShader(Geometry*);
-    void FUN_004393c0(int);
+    void SetAlphaTesting(int);
     void BSShaderProperty_FreeRenderPasses();
     void BSShaderPPLightingProperty_LoadTextureSet(const char*, Object*);
 };
@@ -466,7 +466,7 @@ struct Geometry
     void NiAVObject_AttachProperty(Property*);
     ShaderState* NiGeometry_GetModelData();
     void NiGeometry_SetAdditionalGeometryData(Shader*);
-    void FUN_00874460(void*);
+    void SetCompoundFrustum_00874460(void*);
 };
 struct Leaves : Geometry
 {
@@ -536,7 +536,7 @@ struct Renderer
     virtual void Prepare(Geometry*, int, int, int);
 };
 Renderer* NiXenonRenderer_GetRenderer();
-void FUN_00b57e30(Geometry*, int, int);
+void PrepareObject(Geometry*, int, int);
 struct Tree
 {
     virtual void v0();
@@ -678,10 +678,10 @@ struct Tree
     static void operator delete(void*);
     Tree(Model*, Object*);
     void UpdateProperties();
-    void FUN_00a59c90(UpdateData*);
+    void NiAVObject_Update(UpdateData*);
     void BSTreeNode_MakeHavokLeaves(void*, float);
 };
-Object* NiNode_ProcessAndReturnValue_00c81380(float, float);
+Object* CreateTreeCapsuleBody(float, float);
 struct Model
 {
     int unk00, unk04, unk08;
@@ -698,31 +698,32 @@ struct Model
     float radius, height;
     Object* ConvertFloatToUInt();
     unsigned short GetNumBranchLODLevels();
-    unsigned short FUN_006699d0();
+    unsigned short GetNumLeafLODLevels();
     bool CombatProcedure_GetFinished();
     Tree* CreateTree(float);
 };
 // @fnv 0x00669fd0
+// src: XBOX_RETAIL_PDB 0x00669fd0
 // pdb: BSTreeModel::CreateArt | BSTreeModel.obj | retail, unique string literal, high
 // pdb params: afScale
 // pdb locals: sprigid, slevels, UpdateData, pretval, tempMemContext, pnode, slevel, pshader, pgeom, ppropAlpha, pdata
 Tree* Model::CreateTree(float afScale)
 {
-    Scope scope(30, 1, DAT_010667b8, 901);
+    Scope scope(30, 1, str_DFallout3PlatformsCommonCodeFallout, 901);
     Tree* tree5 = 0;
     void* unusedB = 0;
     Handle<Object> shape(0);
     if (!model)
         return 0;
-    if (radius > DAT_010240c0)
+    if (radius > lengthThreshold)
     {
-        if (afScale == DAT_01012070)
-            shape.FUN_0066b0d0(ConvertFloatToUInt());
+        if (afScale == g_maxLen_01012070)
+            shape.Reset_Class_0066b0d0(ConvertFloatToUInt());
         else
-            shape.FUN_0066b0d0(NiNode_ProcessAndReturnValue_00c81380(afScale * radius, afScale * height / DAT_01011590));
+            shape.Reset_Class_0066b0d0(CreateTreeCapsuleBody(afScale * radius, afScale * height / kDouble_2_01011590));
     }
     else
-        shape.FUN_0066b0d0(0);
+        shape.Reset_Class_0066b0d0(0);
     tree5 = new Tree(this, shape.Modelloader_GetReferencedThis());
     unsigned short count3;
     unsigned short i;
@@ -742,7 +743,7 @@ Tree* Model::CreateTree(float afScale)
             alpha = BSTreeModel_CreateAlphaProperty();
             if (alpha)
             {
-                alpha->FUN_004393c0(0);
+                alpha->SetAlphaTesting(0);
                 geometryX->NiAVObject_AttachProperty(alpha);
             }
             if (branchProperties[i].Modelloader_GetReferencedThis())
@@ -756,7 +757,7 @@ Tree* Model::CreateTree(float afScale)
                 }
             }
             if (CombatProcedure_GetFinished())
-                geometryX->FUN_00874460(shader);
+                geometryX->SetCompoundFrustum_00874460(shader);
             tree5->SetBranch(i, geometryX);
         }
         if (!CombatProcedure_GetFinished())
@@ -766,17 +767,17 @@ Tree* Model::CreateTree(float afScale)
                 geometryX = tree5->GetBranch(i);
                 if (!geometryX)
                     continue;
-                branchProperties[i].Modelloader_GetReferencedThis()->BSShaderPPLightingProperty_LoadTextureSet(DAT_01066830, extra.Modelloader_GetReferencedThis());
-                FUN_00b57e30(geometryX, 0, 0);
+                branchProperties[i].Modelloader_GetReferencedThis()->BSShaderPPLightingProperty_LoadTextureSet(str_STBranch, extra.Modelloader_GetReferencedThis());
+                PrepareObject(geometryX, 0, 0);
                 geometryX->NiGeometry_SetAdditionalGeometryData(branchProperties[i].Modelloader_GetReferencedThis()->CreateShader(geometryX));
-                if (!geometryX->NiGeometry_GetModelData()->FUN_005f36f0())
+                if (!geometryX->NiGeometry_GetModelData()->GetPrevPath_005f36f0())
                     NiXenonRenderer_GetRenderer()->Prepare(geometryX, 0, 0, 0);
             }
         }
     }
     if (leaves && leafProperties)
     {
-        count3 = FUN_006699d0();
+        count3 = GetNumLeafLODLevels();
         shader = BSShaderManager_GetShader(6);
         for (i = 0; i < count3; i++)
         {
@@ -792,7 +793,7 @@ Tree* Model::CreateTree(float afScale)
                 geometryX->NiAVObject_AttachProperty(leafProperties[i].Modelloader_GetReferencedThis());
             }
             tree5->SetLeaf(i, geometryX);
-            geometryX->FUN_00874460(shader);
+            geometryX->SetCompoundFrustum_00874460(shader);
             NiXenonRenderer_GetRenderer()->Prepare(geometryX, 0, 0, 0);
         }
     }
@@ -801,7 +802,7 @@ Tree* Model::CreateTree(float afScale)
         tree5->SetBillboardObject(billboard.Modelloader_GetReferencedThis());
     tree5->UpdateProperties();
     UpdateData update(0.0f, 0, 0);
-    tree5->FUN_00a59c90(&update);
+    tree5->NiAVObject_Update(&update);
     tree5->BSTreeNode_MakeHavokLeaves(model, afScale);
     return tree5;
 }
@@ -814,12 +815,14 @@ struct __declspec(align(16)) CapsuleParams
     int unk08, unk0c;
     hkVector4 endpoints[2];
 };
-struct FUN_0066d6a0 : MemObjX
+struct bhkCapsuleShape : MemObjX
 {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
     int unk00, unk04;
     void* shape;
     int unk0c, material;
-    FUN_0066d6a0(CapsuleParams*);
+    bhkCapsuleShape(CapsuleParams*);
 };
 struct AllocatorC813
 {
@@ -839,7 +842,7 @@ struct MemoryC813
     }
 };
 MemoryC813* hkMemoryRouter_getInstance();
-struct __declspec(align(16)) FUN_00c8f510
+struct __declspec(align(16)) bhkRigidBodyCinfo_View
 {
     int filter00;
     void* shape04;
@@ -871,33 +874,35 @@ struct __declspec(align(16)) FUN_00c8f510
     unsigned char motion, unkD5, unkD6, unkD7;
     int unkd8;
     int unkdc;
-    FUN_00c8f510();
+    bhkRigidBodyCinfo_View();
     void ClearAndRelease(AllocatorC813& alloc)
     {
         size = 0;
         if ((capacity & 0x80000000) == 0)
             alloc.Free(data, (capacity & 0x3fffffff) * 8);
     }
-    ~FUN_00c8f510()
+    ~bhkRigidBodyCinfo_View()
     {
         ClearAndRelease(hkMemoryRouter_getInstance()->heap());
     }
 };
-struct FUN_0056d380 : MemObjX
+struct bhkRigidBody_View : MemObjX
 {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
-    FUN_0056d380(FUN_00c8f510*);
+    bhkRigidBody_View(bhkRigidBodyCinfo_View*);
 };
-extern float DAT_01267e44;
-extern float DAT_01018180;
+extern float GAME_TO_HAVOK_SCALE_01267e44;
+extern float kFloat_0p6_01018180;
 // hkVector4 has a constructor, so retain /GS coverage for the capsule buffer.
 #pragma strict_gs_check(push, on)
 // @fnv 0x00c81380
-// src: GUESS 0x00c81380 (confidence: low)
+// src: GUESS 0x00c81380 (confidence: medium)
 // pdb: bhkUtilFunctions::CreateTree | bhkUtilFunctions.obj | retail, object-file run extension, low
 // pdb params: afHeight, afRadius
 // pdb locals: prb, csi, pcs, rbi, icf
-NiNode* __cdecl NiNode_ProcessAndReturnValue_00c81380(float a, float b)
+NiNode* __cdecl CreateTreeCapsuleBody(float a, float b)
 {
     CapsuleParams params;
     params.endpoints[0].m_vComponents.m128_f32[3] = 0.0f;
@@ -905,29 +910,29 @@ NiNode* __cdecl NiNode_ProcessAndReturnValue_00c81380(float a, float b)
     params.flags = 0;
     if (a <= b * 2.0f)
         a = (float)(b * 2.0f + 1.0);
-    params.radius = DAT_01267e44 * b;
+    params.radius = GAME_TO_HAVOK_SCALE_01267e44 * b;
     params.endpoints[0].m_vComponents.m128_f32[0] = 0.0f;
     params.endpoints[0].m_vComponents.m128_f32[1] = 0.0f;
     float delta = a - b;
-    params.endpoints[0].m_vComponents.m128_f32[2] = delta * DAT_01267e44;
+    params.endpoints[0].m_vComponents.m128_f32[2] = delta * GAME_TO_HAVOK_SCALE_01267e44;
     params.endpoints[1].m_vComponents.m128_f32[0] = 0.0f;
     params.endpoints[1].m_vComponents.m128_f32[1] = 0.0f;
     params.endpoints[1].m_vComponents.m128_f32[2] = params.radius;
     NiNode* result = 0;
-    FUN_0066d6a0* desc = new FUN_0066d6a0(&params);
+    bhkCapsuleShape* desc = new bhkCapsuleShape(&params);
     if (desc)
     {
         desc->material = 9;
-        FUN_00c8f510 block;
+        bhkRigidBodyCinfo_View block;
         void* shape = desc->shape;
         block.valueb0 = 0.0f;
-        block.valuec0 = DAT_01018180;
+        block.valuec0 = kFloat_0p6_01018180;
         block.motion = 5;
         block.filter00 = 0x40009;
         block.filter20 = 0x40009;
         block.shape04 = shape;
         block.shape24 = shape;
-        FUN_0056d380* obj = new FUN_0056d380(&block);
+        bhkRigidBody_View* obj = new bhkRigidBody_View(&block);
         result = (NiNode*)obj;
     }
     return result;

@@ -4,9 +4,10 @@
 // @fnv 0x004ea970
 TaskThreadManager* TaskThreadManager::GetSingleton()
 {
-    return &DAT_01200088;
+    return &g_renderHelper_01200088;
 }
 // @fnv 0x008c7190
+// src: XBOX_DEBUG_PDB 0x008c7190
 // pdb: AILinearTaskThread::RunLinearTasks | AILinearTaskThread.obj | debug, vtable slot, medium
 void AILinearTaskThread::ExecuteTask()
 {
@@ -20,8 +21,8 @@ void AILinearTaskThread::ExecuteTask()
 // pdb: MTRenderingSystem::CreateThreads | MTRenderingSystem.obj | debug, unique string literal, high
 void TaskThreadManager::MTRenderingSystem_CreateThreads()
 {
-    if (DAT_011f94b4)
-        LaunchWorkerThread(1, DAT_01200080, MTRenderingSystem_TaskThreadCallback, "Rendering Task Thread 2", 0x20000);
+    if (g_bMTRenderingEnabled)
+        LaunchWorkerThread(1, g_uiRenderThreadAffinity, MTRenderingSystem_TaskThreadCallback, "Rendering Task Thread 2", 0x20000);
 }
 #pragma optimize("", off)
 

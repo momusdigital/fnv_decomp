@@ -10,8 +10,8 @@
 // src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/hkgeometryprocessing.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 // Keep this unit's float-only SIMD declaration: VC9 treats the byte arrays in
-// xmmintrin.h's union as /GS buffers, changing FUN_00dedf10's stack frame.
-// Exe 0x00dedf10 FUN_00dedf10: retain this LocalM128 view; the CRT type does not preserve this unit.
+// xmmintrin.h's union as /GS buffers, changing S_generateRandomDistribution's stack frame.
+// Exe 0x00dedf10 S_generateRandomDistribution: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -43,28 +43,28 @@ extern "C"
 }
 
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010d9fc4;
-struct FUN_00dee620
+extern int IFunction_VhkVector4_vtable;
+struct hkGeometryProcessing_IFunction_hkVector4_float
 {
     void* m_pVTable;
-    __thiscall FUN_00dee620(int testFlag);
+    __thiscall hkGeometryProcessing_IFunction_hkVector4_float(int testFlag);
 };
-extern "C" void __cdecl hkVector4_ProcessEntries_00dedf10(void*, void*, void*, void*, int, int);
+extern "C" void __cdecl S_generateRandomDistribution(void*, void*, void*, void*, int, int);
 void __cdecl hkGeometryProcessing_generateRandomDistribution(void* first, void* second, void* third, void* fourth);
-struct FUN_00dee6b0_Class
+struct GetUnk04_Class
 {
     int unk00;
     float unk04;
     float GetUnk04(int testFlag);
 };
-extern int DAT_010cd664;
+extern int Collector_vtable;
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-struct FUN_00dee6c0_cls
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector
 {
     int m_vptr;
 
-    FUN_00dee6c0_cls* FUN_00dee6c0(unsigned char acFlags);
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector* ScalarDeletingDestructor(unsigned char acFlags);
 };
 inline hkSimdReal::hkSimdReal()
 {}
@@ -99,10 +99,10 @@ __forceinline hkSimdReal hkVector4::lengthSquared3() const
 {
     return dot3(*this);
 }
-extern const hkVector4 DAT_010c7160;
+extern const hkVector4 kFloat_0;
 float __cdecl hkVector4_GetPointSegmentSquaredDistance(const hkVector4& a, const hkVector4& b, const hkVector4& c, float* out);
-extern LocalM128 DAT_010c71d0;
-struct FUN_00dee640_cls
+extern LocalM128 kVectorHalf;
+struct UpdateNearestDistance_Class
 {
     int unk00;
     int unk04;
@@ -116,7 +116,7 @@ struct FUN_00dee640_cls
     void* m_pTag30;
     float UpdateNearestDistance(void* pair);
 };
-extern LocalM128 DAT_01267e30;
+extern LocalM128 g_vZero_01267e30;
 struct Vertex
 {
     unsigned int unk00;
@@ -205,9 +205,9 @@ struct Sub08_cls
 };
 struct Sub20_cls
 {
-    Triangle* UpdateFields_00e241a0(Triangle* node);
+    Triangle* allocate(Triangle* node);
 };
-struct FUN_00e19200_cls
+struct hkgpMesh
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -215,8 +215,8 @@ struct FUN_00e19200_cls
     Sub20_cls m_20;
     void hkgpMesh_splitTriangle(Triangle* triangle, const LocalM128* position, int updatePlanes);
 };
-extern LocalM128 DAT_01017d10;
-extern float DAT_01011d78;
+extern LocalM128 absMask_01017d10;
+extern float g_fZeroE36120_01011d78;
 struct CubeVector
 {
     LocalM128 lanes;
@@ -235,7 +235,7 @@ struct CubeVector
     __forceinline int longestAxis() const
     {
         CubeVector magnitude;
-        magnitude.lanes = _mm_and_ps(lanes, DAT_01017d10);
+        magnitude.lanes = _mm_and_ps(lanes, absMask_01017d10);
         const float* p = (const float*)&magnitude.lanes;
         if (p[0] < p[1])
             return p[1] < p[2] ? 2 : 1;
@@ -253,31 +253,31 @@ struct CubeBox
     __forceinline void center(CubeVector& dst) const
     {
         dst.sum(lower, upper);
-        dst.scale(DAT_010c71d0);
+        dst.scale(kVectorHalf);
     }
     __forceinline void extent(CubeVector& dst) const
     {
         dst.difference(upper, lower);
-        dst.scale(DAT_010c71d0);
+        dst.scale(kVectorHalf);
     }
 };
 void __cdecl Hkgeometryprocessing_GetCubeBoundsFromLargestExtent(CubeBox* box);
 #include <math.h>
-__declspec(selectany) extern const float DAT_0104da4c = 1.1920928955078125e-7f;
-extern float DAT_0104da48;
+__declspec(selectany) extern const float LC_EPS = 1.1920928955078125e-7f;
+extern float g_D2E9B0MaxDistance_0104da48;
 float __cdecl hkVector4_GetClosestSegmentParameters(const hkVector4& firstStart, const hkVector4& firstEnd, const hkVector4& secondStart,
                            const hkVector4& secondEnd, float* firstParameter, float* secondParameter);
 
-struct Sdedf10_PlacementArg;
+struct S_generateRandomDistribution_PlacementArg;
 
-struct Sdedf10_TypeIsPod
+struct S_generateRandomDistribution_TypeIsPod
 {
 };
-struct Sdedf10_TypeIsClass
+struct S_generateRandomDistribution_TypeIsClass
 {
 };
 
-struct Sdedf10_Allocator
+struct S_generateRandomDistribution_Allocator
 {
     virtual void v00();
     virtual void v04();
@@ -285,11 +285,11 @@ struct Sdedf10_Allocator
     virtual void v0c();
     virtual void ReturnMemory(void* p, int numBytes);
 };
-class Sdedf10_MemoryRouter
+class S_generateRandomDistribution_MemoryRouter
 {
   public:
-    static Sdedf10_MemoryRouter& __cdecl GetMonitorStream();
-    __forceinline Sdedf10_Allocator& heap()
+    static S_generateRandomDistribution_MemoryRouter& __cdecl GetMonitorStream();
+    __forceinline S_generateRandomDistribution_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
@@ -299,36 +299,36 @@ class Sdedf10_MemoryRouter
     int unk04;
     int unk08;
     int unk0C;
-    Sdedf10_Allocator* m_pStreamAllocator;
+    S_generateRandomDistribution_Allocator* m_pStreamAllocator;
 };
-__forceinline Sdedf10_Allocator& Sdedf10_heap()
+__forceinline S_generateRandomDistribution_Allocator& S_generateRandomDistribution_heap()
 {
-    return Sdedf10_MemoryRouter::GetMonitorStream().heap();
+    return S_generateRandomDistribution_MemoryRouter::GetMonitorStream().heap();
 }
 
-void __cdecl Sdedf10_reserve(Sdedf10_Allocator& mem, void* array, int numElem, int sizeElem);
-void __cdecl Sdedf10_reserveMore(Sdedf10_Allocator& mem, void* array, int sizeElem);
+void __cdecl S_generateRandomDistribution_reserve(S_generateRandomDistribution_Allocator& mem, void* array, int numElem, int sizeElem);
+void __cdecl S_generateRandomDistribution_reserveMore(S_generateRandomDistribution_Allocator& mem, void* array, int sizeElem);
 
-template <typename T> __forceinline void Sdedf10_construct(T* t, int n, Sdedf10_TypeIsPod)
+template <typename T> __forceinline void S_generateRandomDistribution_construct(T* t, int n, S_generateRandomDistribution_TypeIsPod)
 {}
-template <typename T> __forceinline void Sdedf10_destruct(T* t, int n, Sdedf10_TypeIsPod)
+template <typename T> __forceinline void S_generateRandomDistribution_destruct(T* t, int n, S_generateRandomDistribution_TypeIsPod)
 {}
-template <typename T> __forceinline void Sdedf10_constructWithCopy(T* t, int n, const T& tcopy, Sdedf10_TypeIsPod)
+template <typename T> __forceinline void S_generateRandomDistribution_constructWithCopy(T* t, int n, const T& tcopy, S_generateRandomDistribution_TypeIsPod)
 {
     for (int i = 0; i < n; ++i)
     {
         t[i] = tcopy;
     }
 }
-template <typename T> __forceinline void Sdedf10_constructWithCopy(T* t, int n, const T& tcopy, Sdedf10_TypeIsClass)
+template <typename T> __forceinline void S_generateRandomDistribution_constructWithCopy(T* t, int n, const T& tcopy, S_generateRandomDistribution_TypeIsClass)
 {
     for (int i = 0; i < n; ++i)
     {
-        new (reinterpret_cast<Sdedf10_PlacementArg*>(t + i)) T(tcopy);
+        new (reinterpret_cast<S_generateRandomDistribution_PlacementArg*>(t + i)) T(tcopy);
     }
 }
 
-template <typename T, typename Tag> struct Sdedf10_ArrayBaseLocalForm
+template <typename T, typename Tag> struct S_generateRandomDistribution_ArrayBaseLocalForm
 { // local form of hkArrayBase: 0x00dedf10 needs the original constructor stores; shared base construction changes bytes.
     enum
     {
@@ -339,9 +339,9 @@ template <typename T, typename Tag> struct Sdedf10_ArrayBaseLocalForm
     int m_iElementCount;
     int m_iCapacityState;
 
-    __forceinline Sdedf10_ArrayBaseLocalForm() : m_data(0), m_iElementCount(0), m_iCapacityState(DONT_DEALLOCATE_FLAG)
+    __forceinline S_generateRandomDistribution_ArrayBaseLocalForm() : m_data(0), m_iElementCount(0), m_iCapacityState(DONT_DEALLOCATE_FLAG)
     {}
-    __forceinline ~Sdedf10_ArrayBaseLocalForm()
+    __forceinline ~S_generateRandomDistribution_ArrayBaseLocalForm()
     {}
     __forceinline int GetLogicalSize() const
     {
@@ -365,10 +365,10 @@ template <typename T, typename Tag> struct Sdedf10_ArrayBaseLocalForm
     }
     __forceinline void clear()
     {
-        Sdedf10_destruct(m_data, m_iElementCount, Sdedf10_TypeIsPod());
+        S_generateRandomDistribution_destruct(m_data, m_iElementCount, S_generateRandomDistribution_TypeIsPod());
         m_iElementCount = 0;
     }
-    __forceinline void _clearAndDeallocate(Sdedf10_Allocator& alloc)
+    __forceinline void _clearAndDeallocate(S_generateRandomDistribution_Allocator& alloc)
     {
         clear();
         if ((m_iCapacityState & DONT_DEALLOCATE_FLAG) == 0)
@@ -378,60 +378,60 @@ template <typename T, typename Tag> struct Sdedf10_ArrayBaseLocalForm
         m_data = 0;
         m_iCapacityState = DONT_DEALLOCATE_FLAG;
     }
-    __forceinline void _reserveExactly(Sdedf10_Allocator& alloc, int n)
+    __forceinline void _reserveExactly(S_generateRandomDistribution_Allocator& alloc, int n)
     {
         if (getCapacity() < n)
         {
-            Sdedf10_reserve(alloc, this, n, sizeof(T));
+            S_generateRandomDistribution_reserve(alloc, this, n, sizeof(T));
         }
     }
-    __forceinline void GrowArrayCapacity(Sdedf10_Allocator& alloc, int n)
+    __forceinline void GrowArrayCapacity(S_generateRandomDistribution_Allocator& alloc, int n)
     {
         const int capacity = getCapacity();
         if (capacity < n)
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            Sdedf10_reserve(alloc, this, newSize, sizeof(T));
+            S_generateRandomDistribution_reserve(alloc, this, newSize, sizeof(T));
         }
     }
-    __forceinline void _pushBack(Sdedf10_Allocator& alloc, const T& t)
+    __forceinline void _pushBack(S_generateRandomDistribution_Allocator& alloc, const T& t)
     {
         if (m_iElementCount == getCapacity())
         {
-            Sdedf10_reserveMore(alloc, this, sizeof(T));
+            S_generateRandomDistribution_reserveMore(alloc, this, sizeof(T));
         }
-        Sdedf10_constructWithCopy(m_data + m_iElementCount, 1, t, Tag());
+        S_generateRandomDistribution_constructWithCopy(m_data + m_iElementCount, 1, t, Tag());
         m_iElementCount++;
     }
-    __forceinline void _setSize(Sdedf10_Allocator& alloc, int n)
+    __forceinline void _setSize(S_generateRandomDistribution_Allocator& alloc, int n)
     {
         GrowArrayCapacity(alloc, n);
-        Sdedf10_destruct(m_data + n, m_iElementCount - n, Sdedf10_TypeIsPod());
-        Sdedf10_construct(m_data + m_iElementCount, n - m_iElementCount, Sdedf10_TypeIsPod());
+        S_generateRandomDistribution_destruct(m_data + n, m_iElementCount - n, S_generateRandomDistribution_TypeIsPod());
+        S_generateRandomDistribution_construct(m_data + m_iElementCount, n - m_iElementCount, S_generateRandomDistribution_TypeIsPod());
         m_iElementCount = n;
     }
 };
 
-template <typename T, typename Tag = Sdedf10_TypeIsPod> struct Sdedf10_Array : Sdedf10_ArrayBaseLocalForm<T, Tag>
+template <typename T, typename Tag = S_generateRandomDistribution_TypeIsPod> struct S_generateRandomDistribution_Array : S_generateRandomDistribution_ArrayBaseLocalForm<T, Tag>
 {
-    __forceinline Sdedf10_Array()
+    __forceinline S_generateRandomDistribution_Array()
     {}
-    __forceinline ~Sdedf10_Array()
+    __forceinline ~S_generateRandomDistribution_Array()
     {
-        this->_clearAndDeallocate(Sdedf10_heap());
+        this->_clearAndDeallocate(S_generateRandomDistribution_heap());
     }
     __forceinline void SetSizeAndGrow(int n)
     {
-        this->_setSize(Sdedf10_heap(), n);
+        this->_setSize(S_generateRandomDistribution_heap(), n);
     }
     __forceinline void reserveExactly(int n)
     {
-        this->_reserveExactly(Sdedf10_heap(), n);
+        this->_reserveExactly(S_generateRandomDistribution_heap(), n);
     }
     __forceinline void AddBack(const T& t)
     {
-        this->_pushBack(Sdedf10_heap(), t);
+        this->_pushBack(S_generateRandomDistribution_heap(), t);
     }
 };
 
@@ -465,11 +465,11 @@ __forceinline float& hkVector4::operator()(int a)
 class Sdedf10_Aabb
 {
   public:
-    __forceinline static void* __cdecl operator new(unsigned int, Sdedf10_PlacementArg* p) throw()
+    __forceinline static void* __cdecl operator new(unsigned int, S_generateRandomDistribution_PlacementArg* p) throw()
     {
         return p;
     }
-    __forceinline static void __cdecl operator delete(void*, Sdedf10_PlacementArg*) throw()
+    __forceinline static void __cdecl operator delete(void*, S_generateRandomDistribution_PlacementArg*) throw()
     {}
     __forceinline Sdedf10_Aabb()
     {}
@@ -491,18 +491,18 @@ __forceinline void Sdedf10_calcAabb(const hkVector4& center, float innerRadius, 
     aabbOut.m_kMaximumCorner(3) = 0;
 }
 
-struct Sdedf10_IFunction
+struct S_generateRandomDistribution_IFunction
 {
-    __forceinline Sdedf10_IFunction()
+    __forceinline S_generateRandomDistribution_IFunction()
     {}
-    virtual ~Sdedf10_IFunction()
+    virtual ~S_generateRandomDistribution_IFunction()
     {}
     virtual float evaluate(const hkVector4&) const = 0;
 };
 
-struct Sdedf10_ConstFunction : Sdedf10_IFunction
+struct S_generateRandomDistribution_ConstFunction : S_generateRandomDistribution_IFunction
 {
-    Sdedf10_ConstFunction(const float& value) : m_uiFilterValue(value)
+    S_generateRandomDistribution_ConstFunction(const float& value) : m_uiFilterValue(value)
     {}
     float evaluate(const hkVector4&) const
     {
@@ -511,9 +511,9 @@ struct Sdedf10_ConstFunction : Sdedf10_IFunction
     float m_uiFilterValue;
 };
 
-struct Sdedf10_PseudoRandom
+struct S_generateRandomDistribution_PseudoRandom
 {
-    __forceinline Sdedf10_PseudoRandom(int s)
+    __forceinline S_generateRandomDistribution_PseudoRandom(int s)
     {
         m_uiState = (unsigned int)s;
         m_pTileTemplate = m_uiState;
@@ -522,11 +522,11 @@ struct Sdedf10_PseudoRandom
     unsigned int m_pTileTemplate;
 };
 
-struct Sdedf10_Geometry;
-struct Sdedf10_Transform;
-extern const Sdedf10_Transform DAT_01268370;
+struct S_generateRandomDistribution_Geometry;
+struct S_generateRandomDistribution_Transform;
+extern const S_generateRandomDistribution_Transform g_kIdentityTransformC8C;
 
-struct __declspec(align(16)) Sdedf10_Mesh
+struct __declspec(align(16)) hkgpMesh_Mesh
 {
     int unk00;
     int unk04;
@@ -597,14 +597,14 @@ struct __declspec(align(16)) Sdedf10_Mesh
     int unk108;
     int unk10C;
 
-    Sdedf10_Mesh();
-    ~Sdedf10_Mesh();
-    void AppendGeometry(const Sdedf10_Geometry& geometry, const Sdedf10_Transform& xform, int partId);
+    hkgpMesh_Mesh();
+    ~hkgpMesh_Mesh();
+    void AppendGeometry(const S_generateRandomDistribution_Geometry& geometry, const S_generateRandomDistribution_Transform& xform, int partId);
     void assignVertexNormals();
     void hkgpMesh_rebuildTrianglesTree();
 };
 
-struct Sdedf10_NodeManager
+struct S_generateRandomDistribution_NodeManager
 {
     int unk00;
     int unk04;
@@ -612,10 +612,10 @@ struct Sdedf10_NodeManager
     int unk0C;
     int unk10;
     int unk14;
-    ~Sdedf10_NodeManager();
+    ~S_generateRandomDistribution_NodeManager();
 };
 
-struct Sdedf10_TreeNode
+struct S_generateRandomDistribution_TreeNode
 {
     Sdedf10_Aabb m_iBufferSize;
     void* m_ulUserData;
@@ -625,45 +625,45 @@ struct Sdedf10_TreeNode
     }
 };
 
-class Sdedf10_Tree
+class S_generateRandomDistribution_Tree
 {
   public:
-    Sdedf10_Tree();
-    virtual ~Sdedf10_Tree()
+    S_generateRandomDistribution_Tree();
+    virtual ~S_generateRandomDistribution_Tree()
     {
         clear();
     }
-    void build(Sdedf10_Aabb* volumes, void** userDatas, int numLeaves, Sdedf10_Array<unsigned int>& leavesOut);
+    void build(Sdedf10_Aabb* volumes, void** userDatas, int numLeaves, S_generateRandomDistribution_Array<unsigned int>& leavesOut);
     void clear();
     void update(unsigned int leafIdx, const Sdedf10_Aabb& aabb);
 
-    Sdedf10_TreeNode* m_pAabbRootNode;
+    S_generateRandomDistribution_TreeNode* m_pAabbRootNode;
     unsigned int m_usManagerValue;
     int m_iNodeCount;
-    Sdedf10_NodeManager m_kNodeManager;
+    S_generateRandomDistribution_NodeManager m_kNodeManager;
     hkVector4 m_kAabbMin;
     hkVector4 m_kAabbMaximum;
     hkVector4 m_kAabbScale;
     hkVector4 m_kAabbInverseScale;
 };
 
-struct Sdedf10_Collector
+struct S_generateRandomDistribution_Collector
 {
-    __forceinline Sdedf10_Collector()
+    __forceinline S_generateRandomDistribution_Collector()
     {}
-    virtual ~Sdedf10_Collector()
+    virtual ~S_generateRandomDistribution_Collector()
     {}
-    virtual float GetHitDistance(const Sdedf10_TreeNode* leaf) = 0;
+    virtual float GetHitDistance(const S_generateRandomDistribution_TreeNode* leaf) = 0;
 };
 
-struct hkAabbTreeQueryUtils_ClosestPointCollector : Sdedf10_Collector // src: EXE 0x010cd684 (vtable; old: Sdedf10_ClosestPointCollector)
+struct hkAabbTreeQueryUtils_ClosestPointCollector : S_generateRandomDistribution_Collector // src: EXE 0x010cd684 (vtable; old: Sdedf10_ClosestPointCollector)
 {
     __forceinline hkAabbTreeQueryUtils_ClosestPointCollector(const hkVector4& point, float initDistanceSquared)
         : m_kPoint(point), m_fValue(initDistanceSquared)
     {}
     virtual ~hkAabbTreeQueryUtils_ClosestPointCollector()
     {}
-    virtual float GetHitDistance(const Sdedf10_TreeNode* leaf) = 0;
+    virtual float GetHitDistance(const S_generateRandomDistribution_TreeNode* leaf) = 0;
 
     hkVector4 m_kPoint;
     float m_fValue;
@@ -676,19 +676,19 @@ struct hkGeometryProcessingInternals_NearestFeaturePolicy : hkAabbTreeQueryUtils
     {}
     virtual ~hkGeometryProcessingInternals_NearestFeaturePolicy()
     {}
-    virtual float GetHitDistance(const Sdedf10_TreeNode* leaf);
+    virtual float GetHitDistance(const S_generateRandomDistribution_TreeNode* leaf);
 
-    const Sdedf10_TreeNode* m_nearest;
+    const S_generateRandomDistribution_TreeNode* m_nearest;
 };
 
-void __cdecl Sdedf10_queryClosestPoint(const Sdedf10_Tree* tree, const hkVector4& point,
-                                       Sdedf10_Collector* collector);
-bool __cdecl Sdedf10_generateRandomDistribution(const Sdedf10_Mesh& mesh, int numPoints,
-                                                Sdedf10_Array<hkVector4>& points, Sdedf10_PseudoRandom& rndGenerator);
+void __cdecl S_generateRandomDistribution_queryClosestPoint(const S_generateRandomDistribution_Tree* tree, const hkVector4& point,
+                                       S_generateRandomDistribution_Collector* collector);
+bool __cdecl S_generateRandomDistribution_generateRandomDistribution(const hkgpMesh_Mesh& mesh, int numPoints,
+                                                S_generateRandomDistribution_Array<hkVector4>& points, S_generateRandomDistribution_PseudoRandom& rndGenerator);
 
-__forceinline const Sdedf10_IFunction* Sdedf10_getUnityFunction()
+__forceinline const S_generateRandomDistribution_IFunction* S_generateRandomDistribution_getUnityFunction()
 {
-    static Sdedf10_ConstFunction unityFunction(1);
+    static S_generateRandomDistribution_ConstFunction unityFunction(1);
     return &unityFunction;
 }
 
@@ -697,23 +697,23 @@ __forceinline const Sdedf10_IFunction* Sdedf10_getUnityFunction()
 // pdb: hkGeometryProcessing::generateUniformDistribution | hkGeometryProcessing.obj | retail, object-file run extension, low
 // pdb params: geometry, numPoints, points, maxIterations, seed, densityFunction
 // pdb locals: mesh, rndGen, leaves, tree, userData, samples, probes, volumes, aabb, d, policy
-bool __cdecl hkVector4_ProcessEntries_00dedf10(const Sdedf10_Geometry& geometry, int numPoints, Sdedf10_Array<hkVector4>& points,
-                          int maxIterations, int seed, const Sdedf10_IFunction* densityFunction)
+bool __cdecl S_generateRandomDistribution(const S_generateRandomDistribution_Geometry& geometry, int numPoints, S_generateRandomDistribution_Array<hkVector4>& points,
+                          int maxIterations, int seed, const S_generateRandomDistribution_IFunction* densityFunction)
 {
-    const Sdedf10_IFunction* unityFunction = Sdedf10_getUnityFunction();
-    Sdedf10_PseudoRandom rng(seed);
+    const S_generateRandomDistribution_IFunction* unityFunction = S_generateRandomDistribution_getUnityFunction();
+    S_generateRandomDistribution_PseudoRandom rng(seed);
     if (!densityFunction)
     {
         densityFunction = unityFunction;
     }
 
-    Sdedf10_Mesh mesh;
-    mesh.AppendGeometry(geometry, DAT_01268370, -1);
+    hkgpMesh_Mesh mesh;
+    mesh.AppendGeometry(geometry, g_kIdentityTransformC8C, -1);
     mesh.assignVertexNormals();
     mesh.hkgpMesh_rebuildTrianglesTree();
 
     const int base = points.GetLogicalSize();
-    if (!Sdedf10_generateRandomDistribution(mesh, numPoints, points, rng))
+    if (!S_generateRandomDistribution_generateRandomDistribution(mesh, numPoints, points, rng))
     {
         return false;
     }
@@ -721,11 +721,11 @@ bool __cdecl hkVector4_ProcessEntries_00dedf10(const Sdedf10_Geometry& geometry,
     if (maxIterations > 0)
     {
         hkVector4* pts = &points[base];
-        Sdedf10_Array<unsigned int> leaves;
-        Sdedf10_Tree tree;
+        S_generateRandomDistribution_Array<unsigned int> leaves;
+        S_generateRandomDistribution_Tree tree;
         leaves.SetSizeAndGrow(numPoints);
-        Sdedf10_Array<Sdedf10_Aabb, Sdedf10_TypeIsClass> aabbs;
-        Sdedf10_Array<void*> datas;
+        S_generateRandomDistribution_Array<Sdedf10_Aabb, S_generateRandomDistribution_TypeIsClass> aabbs;
+        S_generateRandomDistribution_Array<void*> datas;
         for (int i = 0; i < numPoints; ++i)
         {
             Sdedf10_Aabb box;
@@ -738,7 +738,7 @@ bool __cdecl hkVector4_ProcessEntries_00dedf10(const Sdedf10_Geometry& geometry,
         }
         tree.build(aabbs.begin(), datas.begin(), aabbs.GetLogicalSize(), leaves);
 
-        Sdedf10_Array<hkVector4> samples;
+        S_generateRandomDistribution_Array<hkVector4> samples;
         const int doubled = numPoints * 2;
         const int numSamples = doubled < 0x100 ? 0x100 : (doubled > 0x2000 ? 0x2000 : doubled);
         samples.reserveExactly(numSamples);
@@ -746,14 +746,14 @@ bool __cdecl hkVector4_ProcessEntries_00dedf10(const Sdedf10_Geometry& geometry,
         for (int iter = 0; iter < maxIterations; ++iter)
         {
             samples.clear();
-            if (!Sdedf10_generateRandomDistribution(mesh, numSamples, samples, rng))
+            if (!S_generateRandomDistribution_generateRandomDistribution(mesh, numSamples, samples, rng))
             {
                 return false;
             }
             for (int j = 0; j < samples.GetLogicalSize(); ++j)
             {
                 hkGeometryProcessingInternals_NearestFeaturePolicy policy(samples[j], 3.40282e38f);
-                Sdedf10_queryClosestPoint(&tree, samples[j], &policy);
+                S_generateRandomDistribution_queryClosestPoint(&tree, samples[j], &policy);
                 if (policy.m_nearest)
                 {
                     hkVector4* target = policy.m_nearest->getLeafData<hkVector4*>();

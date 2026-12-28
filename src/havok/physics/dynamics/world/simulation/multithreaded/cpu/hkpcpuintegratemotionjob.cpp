@@ -7,9 +7,9 @@ extern "C" unsigned __int64 __rdtsc(void);
 #include <windows.h>
 // Havok job: timer-wrapped step
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
-struct S_00d943d0_TimerCommand
+struct hkCpuIntegrateMotionJob_TimerCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
@@ -21,20 +21,20 @@ struct S_00d943d0_TimerCommand
     }
 };
 
-struct S_00d943d0_TimerBeginListCommand : S_00d943d0_TimerCommand
+struct hkCpuIntegrateMotionJob_TimerBeginListCommand : hkCpuIntegrateMotionJob_TimerCommand
 {
     const char* m_pFirst;
 };
 
-struct S_00d943d0_MonitorStream
+struct hkCpuIntegrateMotionJob_MonitorStream
 {
     char* m_kRayStart;
     char* m_kRayEnd;
     char* m_pRayCursor;
     char* m_pCurrentCommand;
-    static S_00d943d0_MonitorStream& GetMonitorStream()
+    static hkCpuIntegrateMotionJob_MonitorStream& GetMonitorStream()
     {
-        return *(S_00d943d0_MonitorStream*)TlsGetValue(DAT_0126835c);
+        return *(hkCpuIntegrateMotionJob_MonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     }
     bool memoryAvailable() const
     {
@@ -42,12 +42,12 @@ struct S_00d943d0_MonitorStream
     }
 };
 
-static inline void S_00d943d0_TimerBeginList(const char* name, const char* split)
+static inline void hkCpuIntegrateMotionJob_TimerBeginList(const char* name, const char* split)
 {
-    S_00d943d0_MonitorStream& mStream = S_00d943d0_MonitorStream::GetMonitorStream();
+    hkCpuIntegrateMotionJob_MonitorStream& mStream = hkCpuIntegrateMotionJob_MonitorStream::GetMonitorStream();
     if (mStream.memoryAvailable())
     {
-        S_00d943d0_TimerBeginListCommand* h = (S_00d943d0_TimerBeginListCommand*)mStream.m_kRayEnd;
+        hkCpuIntegrateMotionJob_TimerBeginListCommand* h = (hkCpuIntegrateMotionJob_TimerBeginListCommand*)mStream.m_kRayEnd;
         h->m_pCommandName = name;
         h->m_pFirst = split;
         _ReadWriteBarrier();
@@ -56,12 +56,12 @@ static inline void S_00d943d0_TimerBeginList(const char* name, const char* split
     }
 }
 
-static inline void S_00d943d0_Timer(const char* name)
+static inline void hkCpuIntegrateMotionJob_Timer(const char* name)
 {
-    S_00d943d0_MonitorStream& mStream = S_00d943d0_MonitorStream::GetMonitorStream();
+    hkCpuIntegrateMotionJob_MonitorStream& mStream = hkCpuIntegrateMotionJob_MonitorStream::GetMonitorStream();
     if (mStream.memoryAvailable())
     {
-        S_00d943d0_TimerCommand* h = (S_00d943d0_TimerCommand*)mStream.m_kRayEnd;
+        hkCpuIntegrateMotionJob_TimerCommand* h = (hkCpuIntegrateMotionJob_TimerCommand*)mStream.m_kRayEnd;
         h->m_pCommandName = name;
         _ReadWriteBarrier();
         h->setTime();
@@ -69,7 +69,7 @@ static inline void S_00d943d0_Timer(const char* name)
     }
 }
 
-struct S_00d943d0_Elem
+struct hkCpuIntegrateMotionJob_Elem
 {
     int unk00;
     int unk04;
@@ -105,7 +105,7 @@ struct S_00d943d0_Elem
     int unk7C;
 };
 
-struct S_00d943d0_Block
+struct hkCpuIntegrateMotionJob_Block
 {
     int unk00;
     int unk04;
@@ -119,7 +119,7 @@ struct S_00d943d0_Block
     int unk24;
     int unk28;
     int unk2C;
-    S_00d943d0_Elem* m_pElements;
+    hkCpuIntegrateMotionJob_Elem* m_pElements;
     int unk34;
     int unk38;
     int unk3C;
@@ -130,7 +130,7 @@ struct S_00d943d0_Block
     int* m_auiHeaderValues;
 };
 
-struct S_00d943d0_Item
+struct hkCpuIntegrateMotionJob_Item
 {
     int unk00;
     int unk04;
@@ -138,7 +138,7 @@ struct S_00d943d0_Item
     int unk0C;
     int unk10;
     int unk14;
-    S_00d943d0_Block* m_block;
+    hkCpuIntegrateMotionJob_Block* m_block;
     int unk1C;
     int unk20;
     int unk24;
@@ -151,7 +151,7 @@ struct S_00d943d0_Item
     char m_flag;
 };
 
-struct S_00d943d0_Inner
+struct hkCpuIntegrateMotionJob_Inner
 {
     int unk000;
     int unk004;
@@ -284,33 +284,33 @@ struct S_00d943d0_Inner
     int unk200;
 };
 
-struct S_00d943d0_Ctx
+struct hkCpuIntegrateMotionJob_Ctx
 {
-    S_00d943d0_Inner* m_inner;
+    hkCpuIntegrateMotionJob_Inner* m_inner;
 };
 
-struct S_00d943d0_Obj
+struct hkJobQueue
 {
-    void ProcessCallback(S_00d943d0_Item* oldJob, S_00d943d0_Item* jobOut, int waitStatus);
+    void ProcessCallback(hkCpuIntegrateMotionJob_Item* oldJob, hkCpuIntegrateMotionJob_Item* jobOut, int waitStatus);
 };
 
 int __cdecl hkRigidMotionUtilApplyForcesAndStep(int* solverInfo, int* p1d0, int* deltaVel, int* ints, int numMotions, int motionOffset);
-int __cdecl hkRigidMotionUtilApplyAccumulators(int* p1e0, int* p1d0, S_00d943d0_Elem* e, int* ints, int n, int sz);
+int __cdecl hkRigidMotionUtilApplyAccumulators(int* p1e0, int* p1d0, hkCpuIntegrateMotionJob_Elem* e, int* ints, int n, int sz);
 void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(int collisionInput, int* entityBatch, int numEntities);
 
-// Picks FUN_00d28a30 or FUN_00d29bf0 by item->m_flag to set item->m_result, calls FUN_00d1a330, then obj->ProcessCallback.
+// Picks hkRigidMotionUtilApplyForcesAndStep or hkRigidMotionUtilApplyAccumulators by item->m_flag to set item->m_result, calls entityBatchRecalcAabb, then obj->ProcessCallback.
 // @fnv 0x00d943d0
-// src: HAVOK_LIB 0x00d943d0
+// src: XBOX_RETAIL_PDB 0x00d943d0
 // pdb: hkCpuIntegrateMotionJob | hkpCpuIntegrateMotionJob.obj | retail, string-set bridge, high
 // pdb params: tl, jobQueue, jobInOut
-void __cdecl hkCpuIntegrateMotionJob(S_00d943d0_Ctx* tl, S_00d943d0_Obj* jobQueue, S_00d943d0_Item* jobInOut)
+void __cdecl hkCpuIntegrateMotionJob(hkCpuIntegrateMotionJob_Ctx* tl, hkJobQueue* jobQueue, hkCpuIntegrateMotionJob_Item* jobInOut)
 {
-    S_00d943d0_TimerBeginList("LtIntegrate", "StIntegrateMotions");
+    hkCpuIntegrateMotionJob_TimerBeginList("LtIntegrate", "StIntegrateMotions");
 
     unsigned int idx = jobInOut->m_idx;
-    S_00d943d0_Block* pBlock = jobInOut->m_block;
+    hkCpuIntegrateMotionJob_Block* pBlock = jobInOut->m_block;
     unsigned int n = jobInOut->m_uiValueCount;
-    S_00d943d0_Elem* e = pBlock->m_pElements + (idx + 1);
+    hkCpuIntegrateMotionJob_Elem* e = pBlock->m_pElements + (idx + 1);
     int* ints = pBlock->m_auiHeaderValues + idx;
     if (jobInOut->m_flag)
     {
@@ -323,7 +323,7 @@ void __cdecl hkCpuIntegrateMotionJob(S_00d943d0_Ctx* tl, S_00d943d0_Obj* jobQueu
     }
     hkpEntityAabbUtil_entityBatchRecalcAabb(tl->m_inner->unk078, ints, n);
 
-    S_00d943d0_Timer("lt");
+    hkCpuIntegrateMotionJob_Timer("lt");
 
     jobQueue->ProcessCallback(jobInOut, jobInOut, 0);
 }

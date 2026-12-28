@@ -4,6 +4,6 @@
 
 #include "../../../../include/NiColorData.h"
 typedef void(__cdecl* NiColorDeleteFunction)(ColorAnimationKey*);
-extern NiColorDeleteFunction DAT_011f38e8[];
-extern unsigned char DAT_011f376a[];
+extern NiColorDeleteFunction g_apfnColorDeleteTable[];
+extern unsigned char g_aucColorKeySizeTable[];
 #endif

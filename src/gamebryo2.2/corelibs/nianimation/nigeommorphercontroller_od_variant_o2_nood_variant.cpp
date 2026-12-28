@@ -22,7 +22,7 @@ char* NiViewerStrings_NiGetViewerString_Title(char*);
 char* NiGetViewerString_00a7d510(const char*, unsigned int);
 void* NiMalloc(unsigned int);
 extern char* NiGeomMorpherController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3728 (old: DAT_011f3728/g_011f3728)
-extern NiRTTI DAT_011f3e58, DAT_011f3738;
+extern NiRTTI g_kBlendFloatInterpolatorRTTI_011f3e58, g_pcC940ClassName;
 __forceinline void StrArr::append(char*& value)
 {
     unsigned int index = m_usSize;
@@ -76,7 +76,7 @@ struct MorphViewer : NiGeomMorpherController
     void NiGeomMorpherController_GetViewerStrings(StrArr*);
 };
 // @fnv 0x00a3b700
-// src: XBOX_PDB 0x00a3b700
+// src: XBOX_RETAIL_PDB 0x00a3b700
 // pdb: NiGeomMorpherController::GetViewerStrings | NiGeomMorpherController.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: icount, n, pstring, pinterp, pblendFloatInterp, string, ptarget, uiLen, pfloatInterp
@@ -116,9 +116,9 @@ void MorphViewer::NiGeomMorpherController_GetViewerStrings(StrArr* pkStrings)
             if (interpolator)
             {
                 BlendValueView* blend =
-                    interpolator->IsKindOfType(&DAT_011f3e58) ? static_cast<BlendValueView*>(interpolator) : 0;
+                    interpolator->IsKindOfType(&g_kBlendFloatInterpolatorRTTI_011f3e58) ? static_cast<BlendValueView*>(interpolator) : 0;
                 FloatValueView* scalar =
-                    interpolator->IsKindOfType(&DAT_011f3738) ? static_cast<FloatValueView*>(interpolator) : 0;
+                    interpolator->IsKindOfType(&g_pcC940ClassName) ? static_cast<FloatValueView*>(interpolator) : 0;
                 if (blend)
                 {
                     value = blend->value;

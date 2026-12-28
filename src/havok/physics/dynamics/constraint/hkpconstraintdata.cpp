@@ -9,14 +9,14 @@
 
 extern "C" void __cdecl hkString_memSet(void* dst, int n, int len);
 
-struct FUN_00d21a30_class
+struct ClearConstraintRuntime_Class
 {
     void __thiscall hkpConstraintData_addInstance(int a, int b, int c);
 };
 
 // @fnv 0x00d21a30
-// src: HAVOK_LIB 0x00d21a30
-void __thiscall FUN_00d21a30_class::hkpConstraintData_addInstance(int a, int pBuffer, int uiLength)
+// src: GUESS 0x00d21a30 (confidence: medium)
+void __thiscall ClearConstraintRuntime_Class::hkpConstraintData_addInstance(int a, int pBuffer, int uiLength)
 {
     if (pBuffer)
         hkString_memSet((void*)pBuffer, 0, uiLength);
@@ -53,7 +53,7 @@ inline void addAngularFriction(GenericConstraintAtomScheme* out, int schema, int
 }
 // Fills a GenericConstraintAtomScheme with solver schema sizes, result counts, and temps by walking the hkpConstraintAtom array.
 // @fnv 0x00d21a60
-// src: HAVOK_LIB 0x00d21a60
+// src: XBOX_DEBUG_PDB 0x00d21a60
 // pdb: hkpConstraintData::getConstraintInfoUtil | hkpConstraintData.obj | debug, upstream name already matches, high
 // pdb params: atoms, sizeOfAllAtoms, infoOut
 // pdb locals: assertBuf, ostr

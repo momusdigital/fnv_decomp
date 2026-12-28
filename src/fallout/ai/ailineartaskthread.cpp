@@ -16,10 +16,10 @@ struct Flag
     Flag(const Flag&);
 };
 // 0x008c6ff0 passes ThreadMemory; folded helper 0x00984f60 stores its allocator at +0x18.
-class RouterAllocatorView_008c6ff0
+class FORenderedTerminal_RouterAllocatorView
 {
   public:
-    void FUN_00984f60(unsigned int);
+    void FORenderedTerminal_Construct_00984f60(unsigned int);
 };
 class BGSPerkEntry;
 #include "../../../include/BSSimpleList.h"
@@ -30,6 +30,7 @@ class PointerCallback
 };
 extern TESDataHandler* g_dataHandler;
 // @fnv 0x008c6ff0
+// src: XBOX_RETAIL_PDB 0x008c6ff0
 // pdb: AILinearTaskThread::OnStartup | AILinearTaskThread.obj | retail, string-set bridge, high
 void AILinearTaskThread::StartTaskThread()
 {
@@ -37,24 +38,25 @@ void AILinearTaskThread::StartTaskThread()
     PointerCallback::HandlePointer(&ThreadMemory);
     ((TESEnchantableForm*)&ThreadMemory)
         ->SetCastingType((MagicSystem__CastingType)((OSGlobals*)&ThreadMemory)->GetUptimeMilliseconds());
-    ((RouterAllocatorView_008c6ff0*)&ThreadMemory)->FUN_00984f60(((OSGlobals*)&ThreadMemory)->GetUptimeMilliseconds());
+    ((FORenderedTerminal_RouterAllocatorView*)&ThreadMemory)->FORenderedTerminal_Construct_00984f60(((OSGlobals*)&ThreadMemory)->GetUptimeMilliseconds());
     m_pTaskMemory = ((hkMemoryAllocator*)((OSGlobals*)&ThreadMemory)->GetUptimeMilliseconds())->blockAlloc(0x32000);
     ((hkMemorySystem*)&((BSSimpleList<BGSPerkEntry*>*)&ThreadMemory)->GetItem())->GetMonitorStream(m_pTaskMemory, 0x32000);
     g_dataHandler->CreateThreadSafeFiles();
 }
 
 void __cdecl operator delete(void*);
-struct FUN_008c7830
+struct BSThread_View
 {
-    void FUN_008c7860();
-    FUN_008c7830* FUN_008c7830_(unsigned int aiFlags);
+    void DestroyAILinearTaskThread();
+    BSThread_View* ScalarDeletingDestructor_(unsigned int aiFlags);
 };
-// Calls FUN_008c7860, frees this with operator delete when aiFlags has bit 0 set, and returns this.
+// Calls DestroyAILinearTaskThread, frees this with operator delete when aiFlags has bit 0 set, and returns this.
 // @fnv 0x008c7830
+// src: EXE 0x008c7830
 // pdb: AILinearTaskThread::`scalar deleting destructor' | AILinearTaskThreadManager.obj | debug, vtable slot, medium
-FUN_008c7830* FUN_008c7830::FUN_008c7830_(unsigned int aiFlags)
+BSThread_View* BSThread_View::ScalarDeletingDestructor_(unsigned int aiFlags)
 {
-    FUN_008c7860();
+    DestroyAILinearTaskThread();
     if (aiFlags & 1)
         operator delete(this);
     return this;
@@ -72,7 +74,7 @@ struct Fin
 };
 // 0x006815c0 returns this (folded identity, ReturnThis); here it is called on the thread's router with two
 // zero arguments.
-struct ReturnThis_6815c0
+struct GetItem_ReturnThis
 {
     Fin* Next(int a, int b);
 };
@@ -94,11 +96,12 @@ struct Thr
     void InitMemory();
 };
 // @fnv 0x008c7110
+// src: XBOX_RETAIL_PDB 0x008c7110
 // pdb: AILinearTaskThread::OnShutdown | AILinearTaskThread.obj | retail, vtable slot, high
 void Thr::InitMemory()
 {
     memoryRouter.heap().blockFree(memory, 0x32000);
     hkInit();
     hkGet()->v10(&memoryRouter, Flag(1));
-    reinterpret_cast<ReturnThis_6815c0*>(&memoryRouter)->Next(0, 0)->Done();
+    reinterpret_cast<GetItem_ReturnThis*>(&memoryRouter)->Next(0, 0)->Done();
 }

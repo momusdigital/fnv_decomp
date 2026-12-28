@@ -8,16 +8,17 @@
 #include "../../../../include/NiPoint3.h"
 #include "../../../../include/NiGeometry.h"
 #include "../../../../include/NiTriStrips.h"
-extern unsigned int DAT_0109ed94;
+extern unsigned int NiTriBasedGeom_vtable;
 
 // The shared base has no default constructor declaration.
 // @fnv 0x00a89740
+// src: XBOX_RETAIL_PDB 0x00a89740
 // pdb: NiTriBasedGeom::NiTriBasedGeom | NiTriBasedGeom.obj | retail, call graph, medium
 // pdb params: pkModelData
 __declspec(noinline) NiTriBasedGeom* __fastcall InitTriBasedGeom(NiTriBasedGeom* self, void*)
 {
     self->NiGeometry::NiGeometry();
-    *reinterpret_cast<unsigned int**>(self) = &DAT_0109ed94;
+    *reinterpret_cast<unsigned int**>(self) = &NiTriBasedGeom_vtable;
     return self;
 }
 
@@ -84,18 +85,18 @@ void __fastcall GetTriangleVertices(NiTriStrips* self, void*, unsigned short m_u
     *pkP2 = &pkVertex[usIndex2];
 }
 
-extern char const* const g_012024b8_arg1;
+extern char const* const TallGrassTriStrips_ms_RTTI_base;
 
 // @fnv 0x00a71d20
 // src: COMMUNITY 0x00a71d20
 char const* const* __cdecl NiTriStrips_GetRTTI()
 {
-    return &g_012024b8_arg1;
+    return &TallGrassTriStrips_ms_RTTI_base;
 }
 
 // Allocates 0xc4 bytes, constructs a NiGeometry in place, sets its vtable to NiParticleMeshes::vftable, and returns the pointer or 0 on failure.
 // @fnv 0x00a9b150
-// src: EXE 0x00a9b150
+// src: XBOX_RETAIL_PDB 0x00a9b150
 // pdb: NiParticles::CreateObject | NiParticles.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiParticles_CreateObject()
@@ -111,7 +112,7 @@ void* __cdecl NiParticles_CreateObject()
     return 0;
 }
 
-// Calls FUN_00a80610, then if the renderer's field at 0x200 is 1 or 2 and the byte at 0x208 is 1, invokes virtual slot 110 with this.
+// Calls RenderImmediate, then if the renderer's field at 0x200 is 1 or 2 and the byte at 0x208 is 1, invokes virtual slot 110 with this.
 // @fnv 0x00a71d70
 void __fastcall RenderTriStrips(NiTriStrips* self, void*, NiRenderer* apkRenderer)
 {
@@ -124,13 +125,13 @@ void __fastcall RenderTriStrips(NiTriStrips* self, void*, NiRenderer* apkRendere
     }
 }
 
-char* _FUN_00a7d330(char const*);
-// Calls the base handler, then appends the string returned by _FUN_00a7d330 to pkStrings, growing it by m_usGrowBy when m_usSize has reached m_usMaxSize.
+char* NiGetViewerString_00a7d330(char const*);
+// Calls the base handler, then appends the string returned by NiGetViewerString_00a7d330 to pkStrings, growing it by m_usGrowBy when m_usSize has reached m_usMaxSize.
 // @fnv 0x00a71e70
 void __fastcall AppendString(NiTriStrips* self, void*, StrArr* pkStrings)
 {
     self->NiTriBasedGeom::GetViewerStrings(reinterpret_cast<NiViewerStringsArray*>(pkStrings));
-    char* tmp = _FUN_00a7d330(g_012024b8_arg1);
+    char* tmp = NiGetViewerString_00a7d330(TallGrassTriStrips_ms_RTTI_base);
     unsigned int sz = pkStrings->m_usSize;
     if (sz >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(sz + pkStrings->m_usGrowBy);
@@ -147,7 +148,7 @@ void __fastcall RenderTriStripsAlt(NiTriStrips* self, void*, NiRenderer* apkRend
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern "C" void* DAT_0109cd44;
+extern "C" void* NiTriStrips_vtable;
 void __fastcall CopyTriStrips(NiTriStrips* self, void*, NiTriStrips* strips, int value);
 // @fnv 0x00a71db0
 NiTriStrips* __fastcall CreateTriStripsObject(NiTriStrips* self, void*, int value)
@@ -156,7 +157,7 @@ NiTriStrips* __fastcall CreateTriStripsObject(NiTriStrips* self, void*, int valu
     if (strips)
     {
         reinterpret_cast<NiTriBasedGeom*(__thiscall*)(NiTriBasedGeom*)>(InitTriBasedGeom)(strips);
-        *reinterpret_cast<void**>(strips) = &DAT_0109cd44;
+        *reinterpret_cast<void**>(strips) = &NiTriStrips_vtable;
     }
     else
     {
@@ -166,20 +167,20 @@ NiTriStrips* __fastcall CreateTriStripsObject(NiTriStrips* self, void*, int valu
     return strips;
 }
 
-void __cdecl FUN_00a80400();
+void __cdecl CopyMembers();
 
 // @fnv 0x00a9b140
-// src: XBOX_PDB 0x00a9b140
+// src: XBOX_DEBUG_PDB 0x00a9b140
 // pdb: NiParticleMeshes::CopyMembers | NiParticleMeshes.obj | debug, upstream name already matches, high
 // pdb params: pkDest, kCloning
 void __cdecl NiParticleMeshes_CopyMembers()
 {
-    FUN_00a80400();
+    CopyMembers();
 }
 
 void __cdecl NiLines_LoadBinary();
 // @fnv 0x00a98ea0
-// src: XBOX_PDB 0x00a98ea0
+// src: XBOX_DEBUG_PDB 0x00a98ea0
 // pdb: NiParticleMeshes::LoadBinary | NiParticleMeshes.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl NiParticleMeshes_LoadBinary()

@@ -13,7 +13,7 @@ public:
     virtual void vf03();
 
     void vf01(TESPackageData* apCopy);
-    void FUN_0067c9d0();
+    void TESUseItemPackageData_Save();
 
     LocationDescriptor* pSearchLocation; // src: XBOX_RETAIL_PDB +0x4 (old: m_pPackageTarget)
 };

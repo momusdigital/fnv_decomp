@@ -44,7 +44,7 @@ unsigned int __cdecl BSStringLength(const char*);
 extern "C" int __cdecl _mbsnicmp(const char*, const char*, size_t);
 
 // @fnv 0x007984d0
-// src: XBOX_PDB 0x007984d0
+// src: XBOX_RETAIL_PDB 0x007984d0
 // pdb: MapMenu::CalculatePlayerMarkerSpace | MapMenu.obj | retail, string-set bridge, high
 // pdb params: aWorldPos
 // pdb locals: fshortestDist, presult, apworldObj, adjustedCoord, strName, destination, pcurrWorld
@@ -66,7 +66,7 @@ TESWorldSpace* MapMenu::CalculatePlayerMarkerSpace(NiPoint3 aWorldPos)
         }
         ws4->AdjustMapMarkerCoord(ptCopy3, true);
         loc4 = PathingLocation(&ptCopy3, ws4);
-        if (loc4.FUN_006de250() && this->pRootMapSpace && ws4)
+        if (loc4.ResolveNavMeshInfoOnly() && this->pRootMapSpace && ws4)
         {
             if (BSStringLength(this->pRootMapSpace->GetWorldMapTextureName()) < 31 ||
                 BSStringLength(ws4->GetWorldMapTextureName()) < 31)

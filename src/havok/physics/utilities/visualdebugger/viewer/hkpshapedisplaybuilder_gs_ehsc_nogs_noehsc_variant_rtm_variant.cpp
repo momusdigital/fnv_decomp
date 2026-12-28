@@ -20,7 +20,7 @@ class Comparison;
 class Transform;
 class hkRotation;
 
-class DisplayVectorCallLocal_00ddfd10
+class hkpShapeDisplayBuilder_DisplayVectorCallLocal
 {
 public:
     union
@@ -35,11 +35,11 @@ public:
         };
     };
 
-    __forceinline DisplayVectorCallLocal_00ddfd10() {}
-    __forceinline DisplayVectorCallLocal_00ddfd10(const DisplayVectorCallLocal_00ddfd10& vector) : q(vector.q) {}
-    __forceinline DisplayVectorCallLocal_00ddfd10(const __m128& vector) : q(vector) {}
-    DisplayVectorCallLocal_00ddfd10(float x, float y, float z);
-    __forceinline DisplayVectorCallLocal_00ddfd10& operator=(const DisplayVectorCallLocal_00ddfd10& vector)
+    __forceinline hkpShapeDisplayBuilder_DisplayVectorCallLocal() {}
+    __forceinline hkpShapeDisplayBuilder_DisplayVectorCallLocal(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector) : q(vector.q) {}
+    __forceinline hkpShapeDisplayBuilder_DisplayVectorCallLocal(const __m128& vector) : q(vector) {}
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal(float x, float y, float z);
+    __forceinline hkpShapeDisplayBuilder_DisplayVectorCallLocal& operator=(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector)
     {
         q = vector.q;
         return *this;
@@ -49,9 +49,9 @@ public:
         q = vector;
     }
     operator __m128() const;
-    DisplayVectorCallLocal_00ddfd10 operator*(float value) const;
-    DisplayVectorCallLocal_00ddfd10 operator+(const DisplayVectorCallLocal_00ddfd10& vector) const;
-    DisplayVectorCallLocal_00ddfd10 operator-() const;
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal operator*(float value) const;
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal operator+(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector) const;
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal operator-() const;
     float& operator()(int index);
     const float& operator()(int index) const;
     __m128& packet();
@@ -60,35 +60,35 @@ public:
     void set(float x, float y, float z, float w = 0.0f);
     void zero();
     void setZero4();
-    void subtract(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b);
-    void sub(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b);
-    void setSub(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b);
-    void setSub4(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b);
-    void add(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b);
-    void setAdd(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b);
-    void setAdd4(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b);
-    void add4(const DisplayVectorCallLocal_00ddfd10& vector);
-    void mul(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b);
-    void mul4(const DisplayVectorCallLocal_00ddfd10& vector);
+    void subtract(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b);
+    void sub(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b);
+    void setSub(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b);
+    void setSub4(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b);
+    void add(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b);
+    void setAdd(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b);
+    void setAdd4(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b);
+    void add4(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector);
+    void mul(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b);
+    void mul4(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector);
     void mul4(const Scalar& scalar);
     void multiply(const Scalar& scalar);
     void scale(const Scalar& scalar);
-    void product(const Scalar& scalar, const DisplayVectorCallLocal_00ddfd10& vector);
-    void cross(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b);
-    void setCross(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b);
-    void negate(const DisplayVectorCallLocal_00ddfd10& vector);
-    void setNeg4(const DisplayVectorCallLocal_00ddfd10& vector);
-    void addMul(const DisplayVectorCallLocal_00ddfd10& a, __m128 scale, const DisplayVectorCallLocal_00ddfd10& b);
-    void setAddMul4(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b, const Scalar& scalar);
-    void interpolate(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b, const Scalar& t);
-    void setInterpolate4(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b, const Scalar& t);
-    void Interpolate(const DisplayVectorCallLocal_00ddfd10& oldValue, const DisplayVectorCallLocal_00ddfd10& newValue, float factor);
-    void SetTransformedPoint(const Transform& transform, const DisplayVectorCallLocal_00ddfd10& point);
+    void product(const Scalar& scalar, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector);
+    void cross(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b);
+    void setCross(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b);
+    void negate(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector);
+    void setNeg4(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector);
+    void addMul(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, __m128 scale, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b);
+    void setAddMul4(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b, const Scalar& scalar);
+    void interpolate(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b, const Scalar& t);
+    void setInterpolate4(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b, const Scalar& t);
+    void Interpolate(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& oldValue, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& newValue, float factor);
+    void SetTransformedPoint(const Transform& transform, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& point);
 
     Scalar getSimdAt(int index) const;
-    Scalar dot(const DisplayVectorCallLocal_00ddfd10& vector) const;
-    Scalar dot3(const DisplayVectorCallLocal_00ddfd10& vector) const;
-    float DotProduct(const DisplayVectorCallLocal_00ddfd10& vector);
+    Scalar dot(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector) const;
+    Scalar dot3(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector) const;
+    float DotProduct(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector);
     Scalar sum() const;
     Scalar norm() const;
     Scalar lengthSquared3() const;
@@ -104,21 +104,21 @@ public:
     float GetAngle();
 
     void SetComponents(float x, float y, float z);
-    DisplayVectorCallLocal_00ddfd10 SubtractIntoVector(const DisplayVectorCallLocal_00ddfd10& vector);
-    DisplayVectorCallLocal_00ddfd10 FUN_00439e90(const DisplayVectorCallLocal_00ddfd10& vector);
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal SubtractIntoVector(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector);
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal ProjectileLaunched_00439e90(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector);
     void ScaleComponents(float value);
     void Unitize_004a0c10();
-    void normalize_005611c0();
-    void setMul(const DisplayVectorCallLocal_00ddfd10* a, const DisplayVectorCallLocal_00ddfd10* b);
-    void setMulInverse(const DisplayVectorCallLocal_00ddfd10* a, const DisplayVectorCallLocal_00ddfd10* b);
-    void hkQuaternion_getAxis(DisplayVectorCallLocal_00ddfd10* vector);
-    void setTransformedPos_00c7f640(const Transform& transform, const DisplayVectorCallLocal_00ddfd10& point);
-    void hkQuaternion_setAxisAngle(const DisplayVectorCallLocal_00ddfd10* vector, float value);
-    void FUN_00cb26e0(const hkRotation* rotation);
+    void hkQuaternion_normalize();
+    void setMul(const hkpShapeDisplayBuilder_DisplayVectorCallLocal* a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal* b);
+    void setMulInverse(const hkpShapeDisplayBuilder_DisplayVectorCallLocal* a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal* b);
+    void hkQuaternion_getAxis(hkpShapeDisplayBuilder_DisplayVectorCallLocal* vector);
+    void SetTransformedPoint_00c7f640(const Transform& transform, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& point);
+    void hkQuaternion_setAxisAngle(const hkpShapeDisplayBuilder_DisplayVectorCallLocal* vector, float value);
+    void SetFromRotation_00cb26e0(const hkRotation* rotation);
 
-    template <int I> void splat(const DisplayVectorCallLocal_00ddfd10& vector);
+    template <int I> void splat(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& vector);
 
-    static const DisplayVectorCallLocal_00ddfd10& getZero();
+    static const hkpShapeDisplayBuilder_DisplayVectorCallLocal& getZero();
 };
 
 #include "../../../../../../include/Transform.h"
@@ -127,59 +127,59 @@ public:
 __forceinline hkAabb::hkAabb()
 {}
 
-struct S_00ddfcd0_Allocator
+struct hkpUserShapeDisplayBuildercreate_Allocator
 {
     virtual void v0();
     virtual void* AllocateMemoryBlock(int nbytes);
 };
-struct S_00ddfcd0_Router
+struct hkpUserShapeDisplayBuildercreate_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00ddfcd0_Allocator* m_pStreamAllocator;
-    S_00ddfcd0_Allocator& heap()
+    hkpUserShapeDisplayBuildercreate_Allocator* m_pStreamAllocator;
+    hkpUserShapeDisplayBuildercreate_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
-S_00ddfcd0_Router* hkMemoryRouter_getInstance();
-struct S_00ddfcd0_RefObj
+hkpUserShapeDisplayBuildercreate_Router* hkMemoryRouter_getInstance();
+struct hkpUserShapeDisplayBuildercreate_RefObj
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    S_00ddfcd0_RefObj() throw()
+    hkpUserShapeDisplayBuildercreate_RefObj() throw()
     {
         m_sReferenceCount = 1;
     }
-    virtual ~S_00ddfcd0_RefObj() throw()
+    virtual ~hkpUserShapeDisplayBuildercreate_RefObj() throw()
     {}
     void* operator new(unsigned int nbytes)
     {
-        S_00ddfcd0_RefObj* b = static_cast<S_00ddfcd0_RefObj*>(hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(nbytes));
+        hkpUserShapeDisplayBuildercreate_RefObj* b = static_cast<hkpUserShapeDisplayBuildercreate_RefObj*>(hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(nbytes));
         b->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return b;
     }
     void operator delete(void*)
     {}
 };
-struct S_00ddfcd0_Array
+struct hkpUserShapeDisplayBuildercreate_Array
 {
     void* m_data;
     int m_iElementCount;
     int m_iCapacityState;
-    S_00ddfcd0_Array() throw() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
+    hkpUserShapeDisplayBuildercreate_Array() throw() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
     {}
 };
-struct S_00ddfcd0_Obj : S_00ddfcd0_RefObj
+struct hkpUserShapeDisplayBuilder : hkpUserShapeDisplayBuildercreate_RefObj
 {
-    S_00ddfcd0_Array m_ppData;
-    S_00ddfcd0_Obj() throw()
+    hkpUserShapeDisplayBuildercreate_Array m_ppData;
+    hkpUserShapeDisplayBuilder() throw()
     {}
-    virtual ~S_00ddfcd0_Obj() throw();
+    virtual ~hkpUserShapeDisplayBuilder() throw();
 };
-S_00ddfcd0_RefObj* hkpUserShapeDisplayBuildercreate();
+hkpUserShapeDisplayBuildercreate_RefObj* hkpUserShapeDisplayBuildercreate();
 
 #include <xmmintrin.h>
 class Scalar
@@ -208,75 +208,75 @@ class Scalar
         return _mm_shuffle_ps(value, value, 0);
     }
 };
-__forceinline DisplayVectorCallLocal_00ddfd10::operator __m128() const
+__forceinline hkpShapeDisplayBuilder_DisplayVectorCallLocal::operator __m128() const
 {
     return q;
 }
-__forceinline float& DisplayVectorCallLocal_00ddfd10::operator()(int n)
+__forceinline float& hkpShapeDisplayBuilder_DisplayVectorCallLocal::operator()(int n)
 {
     return reinterpret_cast<float*>(&q)[n];
 }
-__forceinline const float& DisplayVectorCallLocal_00ddfd10::operator()(int n) const
+__forceinline const float& hkpShapeDisplayBuilder_DisplayVectorCallLocal::operator()(int n) const
 {
     return reinterpret_cast<const float*>(&q)[n];
 }
-__forceinline void DisplayVectorCallLocal_00ddfd10::setZero4()
+__forceinline void hkpShapeDisplayBuilder_DisplayVectorCallLocal::setZero4()
 {
     q = _mm_setzero_ps();
 }
-__forceinline void DisplayVectorCallLocal_00ddfd10::set(float a, float b, float c, float d)
+__forceinline void hkpShapeDisplayBuilder_DisplayVectorCallLocal::set(float a, float b, float c, float d)
 {
     q = _mm_setr_ps(a, b, c, d);
 }
-__forceinline void DisplayVectorCallLocal_00ddfd10::setSub4(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b)
+__forceinline void hkpShapeDisplayBuilder_DisplayVectorCallLocal::setSub4(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b)
 {
     q = _mm_sub_ps(a.q, b.q);
 }
-__forceinline void DisplayVectorCallLocal_00ddfd10::setAdd4(const DisplayVectorCallLocal_00ddfd10& a, const DisplayVectorCallLocal_00ddfd10& b)
+__forceinline void hkpShapeDisplayBuilder_DisplayVectorCallLocal::setAdd4(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& a, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b)
 {
     q = _mm_add_ps(a.q, b.q);
 }
-__forceinline void DisplayVectorCallLocal_00ddfd10::add4(const DisplayVectorCallLocal_00ddfd10& b)
+__forceinline void hkpShapeDisplayBuilder_DisplayVectorCallLocal::add4(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b)
 {
     q = _mm_add_ps(q, b.q);
 }
-__forceinline void DisplayVectorCallLocal_00ddfd10::mul4(const DisplayVectorCallLocal_00ddfd10& b)
+__forceinline void hkpShapeDisplayBuilder_DisplayVectorCallLocal::mul4(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b)
 {
     q = _mm_mul_ps(q, b.q);
 }
-__forceinline void DisplayVectorCallLocal_00ddfd10::mul4(const Scalar& x)
+__forceinline void hkpShapeDisplayBuilder_DisplayVectorCallLocal::mul4(const Scalar& x)
 {
     q = _mm_mul_ps(x.broadcast(), q);
 }
-__forceinline Scalar DisplayVectorCallLocal_00ddfd10::dot3(const DisplayVectorCallLocal_00ddfd10& b) const
+__forceinline Scalar hkpShapeDisplayBuilder_DisplayVectorCallLocal::dot3(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& b) const
 {
     __m128 s = _mm_mul_ps(q, b.q);
     __m128 y = _mm_shuffle_ps(s, s, 0x55), z = _mm_shuffle_ps(s, s, 0xaa);
     return _mm_add_ss(z, _mm_add_ss(y, s));
 }
-__forceinline Scalar DisplayVectorCallLocal_00ddfd10::length3() const
+__forceinline Scalar hkpShapeDisplayBuilder_DisplayVectorCallLocal::length3() const
 {
     return _mm_sqrt_ss(dot3(*this).quad());
 }
-__forceinline void DisplayVectorCallLocal_00ddfd10::SetTransformedPoint(const Transform& m, const DisplayVectorCallLocal_00ddfd10& p)
+__forceinline void hkpShapeDisplayBuilder_DisplayVectorCallLocal::SetTransformedPoint(const Transform& m, const hkpShapeDisplayBuilder_DisplayVectorCallLocal& p)
 {
-    setTransformedPos_00c7f640(m, p);
+    SetTransformedPoint_00c7f640(m, p);
 }
-extern DisplayVectorCallLocal_00ddfd10 DAT_01267e30, DAT_01017d10;
-__forceinline int DisplayVectorCallLocal_00ddfd10::getMajorAxis() const
+extern hkpShapeDisplayBuilder_DisplayVectorCallLocal g_vZero_01267e30, absMask_01017d10;
+__forceinline int hkpShapeDisplayBuilder_DisplayVectorCallLocal::getMajorAxis() const
 {
-    DisplayVectorCallLocal_00ddfd10 v;
-    v = _mm_and_ps(q, (__m128)DAT_01017d10);
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal v;
+    v = _mm_and_ps(q, (__m128)absMask_01017d10);
     return v(0) < v(1) ? (v(1) < v(2) ? 2 : 1) : (v(0) < v(2) ? 2 : 0);
 }
-__forceinline const DisplayVectorCallLocal_00ddfd10& DisplayVectorCallLocal_00ddfd10::getZero()
+__forceinline const hkpShapeDisplayBuilder_DisplayVectorCallLocal& hkpShapeDisplayBuilder_DisplayVectorCallLocal::getZero()
 {
-    return DAT_01267e30;
+    return g_vZero_01267e30;
 }
 struct Basis
 {
-    DisplayVectorCallLocal_00ddfd10 a, b, c;
-    __forceinline DisplayVectorCallLocal_00ddfd10& column(int i)
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal a, b, c;
+    __forceinline hkpShapeDisplayBuilder_DisplayVectorCallLocal& column(int i)
     {
         return (&a)[i];
     }
@@ -304,7 +304,7 @@ struct Rotation : Basis
 };
 __forceinline Transform& Transform::operator=(const Transform& m)
 {
-    FUN_00c6cd60(m);
+    AssignMatrix(m);
     return *this;
 }
 __forceinline void Transform::SetProduct(const Transform& a, const Transform& b)
@@ -314,30 +314,30 @@ __forceinline void Transform::SetProduct(const Transform& a, const Transform& b)
 __forceinline void Transform::setIdentity()
 {
     reinterpret_cast<Rotation*>(r)->setIdentity();
-    reinterpret_cast<DisplayVectorCallLocal_00ddfd10*>(&r[3])->setZero4();
+    reinterpret_cast<hkpShapeDisplayBuilder_DisplayVectorCallLocal*>(&r[3])->setZero4();
 }
-__forceinline void Transform::setTranslation(const DisplayVectorCallLocal_00ddfd10& p)
+__forceinline void Transform::setTranslation(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& p)
 {
-    *reinterpret_cast<DisplayVectorCallLocal_00ddfd10*>(&r[3]) = p;
+    *reinterpret_cast<hkpShapeDisplayBuilder_DisplayVectorCallLocal*>(&r[3]) = p;
 }
-extern Transform DAT_01268370;
+extern Transform g_kIdentityTransformC8C;
 __forceinline const Transform& Transform::GetIdentityTransform()
 {
-    return DAT_01268370;
+    return g_kIdentityTransformC8C;
 }
 class SphereRec
 {
-    DisplayVectorCallLocal_00ddfd10 pos;
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal pos;
 
   public:
     __forceinline SphereRec()
     {}
-    __forceinline SphereRec(const DisplayVectorCallLocal_00ddfd10& p, float r)
+    __forceinline SphereRec(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& p, float r)
     {
         pos = p;
         pos(3) = r;
     }
-    __forceinline const DisplayVectorCallLocal_00ddfd10& getPosition() const
+    __forceinline const hkpShapeDisplayBuilder_DisplayVectorCallLocal& getPosition() const
     {
         return pos;
     }
@@ -354,8 +354,8 @@ struct HeapView
     virtual void fc();
     virtual void ReleaseBlock(void*, int);
 };
-void hkArrayUtil__reserve(S_00ddfcd0_Allocator*, void*, int, int);
-void FUN_00c90940(S_00ddfcd0_Allocator*, void*, int);
+void hkArrayUtil__reserve(hkpUserShapeDisplayBuildercreate_Allocator*, void*, int, int);
+void reserveMore(hkpUserShapeDisplayBuildercreate_Allocator*, void*, int);
 template <class T> __forceinline void copyRange(T* p, int n, const T& v)
 {
     for (int i = 0; i < n; ++i)
@@ -396,7 +396,7 @@ template <class T> class ArrayBase
     {
         return capacity & 0x3fffffff;
     }
-    __forceinline void reserve(S_00ddfcd0_Allocator& heap, int n)
+    __forceinline void reserve(hkpUserShapeDisplayBuildercreate_Allocator& heap, int n)
     {
         int cap = getCapacity();
         if (cap < n)
@@ -406,22 +406,22 @@ template <class T> class ArrayBase
             hkArrayUtil__reserve(&heap, this, next, sizeof(T));
         }
     }
-    __forceinline T* expandBy(S_00ddfcd0_Allocator& heap, int n)
+    __forceinline T* expandBy(hkpUserShapeDisplayBuildercreate_Allocator& heap, int n)
     {
         int old = size;
         reserve(heap, size + n);
         size += n;
         return data + old;
     }
-    __forceinline void SetSizeAndGrow(S_00ddfcd0_Allocator& heap, int n)
+    __forceinline void SetSizeAndGrow(hkpUserShapeDisplayBuildercreate_Allocator& heap, int n)
     {
         reserve(heap, n);
         size = n;
     }
-    __forceinline void AddBack(S_00ddfcd0_Allocator& heap, const T& v)
+    __forceinline void AddBack(hkpUserShapeDisplayBuildercreate_Allocator& heap, const T& v)
     {
         if (size == (capacity & 0x3fffffff))
-            FUN_00c90940(&heap, this, sizeof(T));
+            reserveMore(&heap, this, sizeof(T));
         copyRange(data + size, 1, v);
         ++size;
     }
@@ -429,7 +429,7 @@ template <class T> class ArrayBase
     {
         size = 0;
     }
-    __forceinline void release(S_00ddfcd0_Allocator& heap)
+    __forceinline void release(hkpUserShapeDisplayBuildercreate_Allocator& heap)
     {
         size = 0;
         if ((capacity & 0x80000000) == 0)
@@ -468,7 +468,7 @@ template <class T> struct LocalArray : Array<T>
     T* saved;
     __forceinline LocalArray(int n)
     {
-        S_00ddfcd0_Router* r = hkMemoryRouter_getInstance();
+        hkpUserShapeDisplayBuildercreate_Router* r = hkMemoryRouter_getInstance();
         T* p = (T*)r->unk0;
         r->unk0 = (int)p + ((n * sizeof(T) + 127) & ~127);
         data = p;
@@ -496,33 +496,33 @@ struct Mesh
             material = m;
         }
     };
-    Array<DisplayVectorCallLocal_00ddfd10> m_kVertices;
+    Array<hkpShapeDisplayBuilder_DisplayVectorCallLocal> m_kVertices;
     Array<Triangle> m_uiTriangleCount;
     __forceinline void* operator new(unsigned int n)
     {
         return hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(n);
     }
 };
-struct FUN_00cce5e0 : Mesh
+struct Construct_Class : Mesh
 {
-    FUN_00cce5e0();
+    Construct_Class();
 };
 struct Strided
 {
     const float* data;
     int count, stride;
-    __forceinline Strided(const ArrayBase<DisplayVectorCallLocal_00ddfd10>& a)
-        : data((const float*)a.begin()), count(a.GetLogicalSize()), stride(sizeof(DisplayVectorCallLocal_00ddfd10))
+    __forceinline Strided(const ArrayBase<hkpShapeDisplayBuilder_DisplayVectorCallLocal>& a)
+        : data((const float*)a.begin()), count(a.GetLogicalSize()), stride(sizeof(hkpShapeDisplayBuilder_DisplayVectorCallLocal))
     {}
 };
 struct MeshUtility
 {
     static __forceinline void ConvertStridedToMesh(const Strided& s, Mesh& m);
 };
-void FUN_00d5a5e0(const Strided&, Mesh&);
+void InitAndSetB(const Strided&, Mesh&);
 __forceinline void MeshUtility::ConvertStridedToMesh(const Strided& s, Mesh& m)
 {
-    FUN_00d5a5e0(s, m);
+    InitAndSetB(s, m);
 }
 struct RefObject
 {
@@ -550,39 +550,39 @@ struct Display : RefObject
         return transform;
     }
 };
-struct FUN_00e0af50 : Display
+struct hkDisplaySphere : Display
 {
     SphereRec sphere;
     int sides, rings;
-    FUN_00e0af50(const SphereRec&, int, int);
+    hkDisplaySphere(const SphereRec&, int, int);
 };
-struct FUN_00d22dc0 : Display
+struct hkDisplayCapsule : Display
 {
-    DisplayVectorCallLocal_00ddfd10 top, bottom;
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal top, bottom;
     float radius;
     int sides, segments;
-    FUN_00d22dc0(const DisplayVectorCallLocal_00ddfd10&, const DisplayVectorCallLocal_00ddfd10&, float, int, int);
+    hkDisplayCapsule(const hkpShapeDisplayBuilder_DisplayVectorCallLocal&, const hkpShapeDisplayBuilder_DisplayVectorCallLocal&, float, int, int);
 };
-struct FUN_00d58510 : Display
+struct hkDisplayCylinder : Display
 {
-    DisplayVectorCallLocal_00ddfd10 top, bottom;
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal top, bottom;
     float radius;
     int sides, segments;
-    FUN_00d58510(const DisplayVectorCallLocal_00ddfd10&, const DisplayVectorCallLocal_00ddfd10&, float, int, int);
+    hkDisplayCylinder(const hkpShapeDisplayBuilder_DisplayVectorCallLocal&, const hkpShapeDisplayBuilder_DisplayVectorCallLocal&, float, int, int);
 };
-struct FUN_00de1f50 : Display
+struct hkDisplayBox : Display
 {
-    DisplayVectorCallLocal_00ddfd10 half;
-    FUN_00de1f50(const DisplayVectorCallLocal_00ddfd10&);
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal half;
+    hkDisplayBox(const hkpShapeDisplayBuilder_DisplayVectorCallLocal&);
 };
-struct FUN_00de4f20 : Display
+struct ConstructDisplayPlane_Class : Display
 {
-    DisplayVectorCallLocal_00ddfd10 normal, center, perp, extent;
-    FUN_00de4f20(const DisplayVectorCallLocal_00ddfd10&, const DisplayVectorCallLocal_00ddfd10&, const DisplayVectorCallLocal_00ddfd10&, const DisplayVectorCallLocal_00ddfd10&);
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal normal, center, perp, extent;
+    ConstructDisplayPlane_Class(const hkpShapeDisplayBuilder_DisplayVectorCallLocal&, const hkpShapeDisplayBuilder_DisplayVectorCallLocal&, const hkpShapeDisplayBuilder_DisplayVectorCallLocal&, const hkpShapeDisplayBuilder_DisplayVectorCallLocal&);
 };
-struct FUN_00de1d20 : Display
+struct hkDisplayConvex : Display
 {
-    FUN_00de1d20(Mesh*);
+    hkDisplayConvex(Mesh*);
 };
 struct BaseShape;
 struct Container
@@ -640,8 +640,8 @@ struct BallShape : Convex
 struct MultiBallShape : BaseShape
 {
     int count;
-    DisplayVectorCallLocal_00ddfd10 points[8];
-    __forceinline const DisplayVectorCallLocal_00ddfd10* getSpheres() const
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal points[8];
+    __forceinline const hkpShapeDisplayBuilder_DisplayVectorCallLocal* getSpheres() const
     {
         return points;
     }
@@ -652,38 +652,38 @@ struct MultiBallShape : BaseShape
 };
 struct PlaneShape : BaseShape
 {
-    DisplayVectorCallLocal_00ddfd10 plane;
-    __forceinline const DisplayVectorCallLocal_00ddfd10& getPlane() const
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal plane;
+    __forceinline const hkpShapeDisplayBuilder_DisplayVectorCallLocal& getPlane() const
     {
         return plane;
     }
 };
 struct CapsuleShape : Convex
 {
-    DisplayVectorCallLocal_00ddfd10 endpoints[2];
-    __forceinline const DisplayVectorCallLocal_00ddfd10& getVertex(int i) const
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal endpoints[2];
+    __forceinline const hkpShapeDisplayBuilder_DisplayVectorCallLocal& getVertex(int i) const
     {
         return endpoints[i];
     }
 };
 struct CylinderShape : Convex
 {
-    DisplayVectorCallLocal_00ddfd10 endpoints[2];
-    __forceinline const DisplayVectorCallLocal_00ddfd10& getVertex(int i) const
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal endpoints[2];
+    __forceinline const hkpShapeDisplayBuilder_DisplayVectorCallLocal& getVertex(int i) const
     {
         return endpoints[i];
     }
-    float FUN_00d571a0() const;
+    float GetVal() const;
     __forceinline float GetCylinderRadius() const
     {
-        return FUN_00d571a0();
+        return GetVal();
     }
 };
 struct RayShape : BaseShape
 {
     struct Ray
     {
-        DisplayVectorCallLocal_00ddfd10 m_kRayStart, m_kRayEnd;
+        hkpShapeDisplayBuilder_DisplayVectorCallLocal m_kRayStart, m_kRayEnd;
     };
     Array<Ray> rays;
     float penetration;
@@ -694,8 +694,8 @@ struct RayShape : BaseShape
 };
 struct CenteredPointBounds : Convex
 {
-    DisplayVectorCallLocal_00ddfd10 half;
-    __forceinline const DisplayVectorCallLocal_00ddfd10& getHalfExtents() const
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal half;
+    __forceinline const hkpShapeDisplayBuilder_DisplayVectorCallLocal& getHalfExtents() const
     {
         return half;
     }
@@ -705,8 +705,8 @@ struct TranslateShape : Convex
     int unk14;
     const BaseShape* child;
     int unk1c;
-    DisplayVectorCallLocal_00ddfd10 translation;
-    __forceinline const DisplayVectorCallLocal_00ddfd10& getTranslation() const
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal translation;
+    __forceinline const hkpShapeDisplayBuilder_DisplayVectorCallLocal& getTranslation() const
     {
         return translation;
     }
@@ -768,12 +768,12 @@ struct ListShape : BaseShape, Container
 };
 struct TriangleShape : Convex
 {
-    DisplayVectorCallLocal_00ddfd10 vertices[3], extrusion;
-    __forceinline const DisplayVectorCallLocal_00ddfd10& getVertex(int i) const
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal vertices[3], extrusion;
+    __forceinline const hkpShapeDisplayBuilder_DisplayVectorCallLocal& getVertex(int i) const
     {
         return vertices[i];
     }
-    __forceinline const DisplayVectorCallLocal_00ddfd10& getExtrusion() const
+    __forceinline const hkpShapeDisplayBuilder_DisplayVectorCallLocal& getExtrusion() const
     {
         return extrusion;
     }
@@ -786,7 +786,7 @@ struct CollectionShape : BaseShape, Container
 };
 struct PieceShape : Convex
 {
-    DisplayVectorCallLocal_00ddfd10* vertices;
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal* vertices;
     int vertexCount;
     int unk1c;
     const CollectionShape* m_pDisplayMesh;
@@ -796,7 +796,7 @@ struct PieceShape : Convex
 struct HeightShape : BaseShape
 {
     int m_iXResolution, m_iZResolution, unk18, unk1c;
-    DisplayVectorCallLocal_00ddfd10 m_kHeightScaleVector;
+    hkpShapeDisplayBuilder_DisplayVectorCallLocal m_kHeightScaleVector;
     __forceinline float getHeightAt(int a, int b) const
     {
         return GetHeightAtGridPoint(a, b);
@@ -832,14 +832,14 @@ struct UserBuilders
     Array<Entry> m_kBuilderEntries;
     static __forceinline UserBuilders& GetMonitorStream();
 };
-extern UserBuilders* DAT_01269ce0;
+extern UserBuilders* g_pUserShapeBuilders;
 __forceinline UserBuilders& UserBuilders::GetMonitorStream()
 {
-    return *DAT_01269ce0;
+    return *g_pUserShapeBuilders;
 }
 
 // @fnv 0x00ddfd10
-// src: XBOX_PDB 0x00ddfd10
+// src: XBOX_RETAIL_PDB 0x00ddfd10
 // pdb: hkpShapeDisplayBuilder::buildShapeDisplay | hkpShapeDisplayBuilder.obj | retail, upstream name already matches, high
 // pdb params: shape, transform, displayGeometries
 // pdb locals: sphere, perpToNorm, c, localAabb, ext, top, bottom, tst, T, buffer, ext0, ext1, ext2, transformedVertices, vertices, buffer2, p00, p10, p01, p11
@@ -849,21 +849,21 @@ void Node::hkpShapeDisplayBuilder_buildShapeDisplay(const BaseShape* shape, cons
     {
     case 1: {
         const BallShape* s = static_cast<const BallShape*>(shape);
-        DisplayVectorCallLocal_00ddfd10 zero;
+        hkpShapeDisplayBuilder_DisplayVectorCallLocal zero;
         zero.setZero4();
         SphereRec sphere(zero, s->getRadius());
-        FUN_00e0af50* g = new FUN_00e0af50(sphere, m_kEnvironment.m_iSecondValue, m_kEnvironment.m_iFirstValue);
+        hkDisplaySphere* g = new hkDisplaySphere(sphere, m_kEnvironment.m_iSecondValue, m_kEnvironment.m_iFirstValue);
         g->getTransform() = transform;
         displayGeometries.AddBack(g);
         break;
     }
     case 21: {
         const MultiBallShape* s = static_cast<const MultiBallShape*>(shape);
-        const DisplayVectorCallLocal_00ddfd10* points = s->getSpheres();
+        const hkpShapeDisplayBuilder_DisplayVectorCallLocal* points = s->getSpheres();
         for (int i = 0; i < s->getNumSpheres(); ++i)
         {
-            SphereRec sphere(DisplayVectorCallLocal_00ddfd10::getZero(), points[i](3));
-            FUN_00e0af50* g = new FUN_00e0af50(sphere, m_kEnvironment.m_iSecondValue, m_kEnvironment.m_iFirstValue);
+            SphereRec sphere(hkpShapeDisplayBuilder_DisplayVectorCallLocal::getZero(), points[i](3));
+            hkDisplaySphere* g = new hkDisplaySphere(sphere, m_kEnvironment.m_iSecondValue, m_kEnvironment.m_iFirstValue);
             g->getTransform().setIdentity();
             g->getTransform().setTranslation(points[i]);
             displayGeometries.AddBack(g);
@@ -872,36 +872,36 @@ void Node::hkpShapeDisplayBuilder_buildShapeDisplay(const BaseShape* shape, cons
     }
     case 28: {
         const PlaneShape* s = static_cast<const PlaneShape*>(shape);
-        const DisplayVectorCallLocal_00ddfd10& plane = s->getPlane();
+        const hkpShapeDisplayBuilder_DisplayVectorCallLocal& plane = s->getPlane();
         hkAabb bounds;
         s->getAabb(Transform::GetIdentityTransform(), 0.001f, bounds);
-        DisplayVectorCallLocal_00ddfd10 ext;
-        ext.setSub4(*reinterpret_cast<const DisplayVectorCallLocal_00ddfd10*>(&bounds.m_kMaximumCorner.x), *reinterpret_cast<const DisplayVectorCallLocal_00ddfd10*>(&bounds.m_kMinimumCorner.x));
-        DisplayVectorCallLocal_00ddfd10 axis;
+        hkpShapeDisplayBuilder_DisplayVectorCallLocal ext;
+        ext.setSub4(*reinterpret_cast<const hkpShapeDisplayBuilder_DisplayVectorCallLocal*>(&bounds.m_kMaximumCorner.x), *reinterpret_cast<const hkpShapeDisplayBuilder_DisplayVectorCallLocal*>(&bounds.m_kMinimumCorner.x));
+        hkpShapeDisplayBuilder_DisplayVectorCallLocal axis;
         axis.setZero4();
         axis(ext.getMajorAxis()) = 1;
         ext.mul4(0.5f);
-        DisplayVectorCallLocal_00ddfd10 center(ext);
-        center.add4(*reinterpret_cast<const DisplayVectorCallLocal_00ddfd10*>(&bounds.m_kMinimumCorner.x));
-        FUN_00de4f20* g = new FUN_00de4f20(plane, axis, center, ext);
+        hkpShapeDisplayBuilder_DisplayVectorCallLocal center(ext);
+        center.add4(*reinterpret_cast<const hkpShapeDisplayBuilder_DisplayVectorCallLocal*>(&bounds.m_kMinimumCorner.x));
+        ConstructDisplayPlane_Class* g = new ConstructDisplayPlane_Class(plane, axis, center, ext);
         g->getTransform() = transform;
         displayGeometries.AddBack(g);
         break;
     }
     case 5: {
         const CapsuleShape* s = static_cast<const CapsuleShape*>(shape);
-        FUN_00d22dc0* g = new FUN_00d22dc0(s->getVertex(1), s->getVertex(0), s->getRadius(), 6, 1);
+        hkDisplayCapsule* g = new hkDisplayCapsule(s->getVertex(1), s->getVertex(0), s->getRadius(), 6, 1);
         g->getTransform() = transform;
         displayGeometries.AddBack(g);
         break;
     }
     case 2: {
         const CylinderShape* s = static_cast<const CylinderShape*>(shape);
-        DisplayVectorCallLocal_00ddfd10 a;
+        hkpShapeDisplayBuilder_DisplayVectorCallLocal a;
         a.SetTransformedPoint(transform, s->getVertex(1));
-        DisplayVectorCallLocal_00ddfd10 b;
+        hkpShapeDisplayBuilder_DisplayVectorCallLocal b;
         b.SetTransformedPoint(transform, s->getVertex(0));
-        FUN_00d58510* g = new FUN_00d58510(a, b, s->FUN_00d571a0(), 9, 1);
+        hkDisplayCylinder* g = new hkDisplayCylinder(a, b, s->GetVal(), 9, 1);
         g->getTransform() = transform;
         displayGeometries.AddBack(g);
         break;
@@ -914,15 +914,15 @@ void Node::hkpShapeDisplayBuilder_buildShapeDisplay(const BaseShape* shape, cons
         for (int i = 0; i < s->getRays().GetLogicalSize(); ++i)
         {
             RayShape::Ray ray = s->getRays()[i];
-            DisplayVectorCallLocal_00ddfd10* a = mesh->m_kVertices.expandBy(1);
+            hkpShapeDisplayBuilder_DisplayVectorCallLocal* a = mesh->m_kVertices.expandBy(1);
             *a = ray.m_kRayStart;
             a->SetTransformedPoint(transform, *a);
-            DisplayVectorCallLocal_00ddfd10* b = mesh->m_kVertices.expandBy(1);
+            hkpShapeDisplayBuilder_DisplayVectorCallLocal* b = mesh->m_kVertices.expandBy(1);
             *b = ray.m_kRayStart;
-            DisplayVectorCallLocal_00ddfd10 offset;
+            hkpShapeDisplayBuilder_DisplayVectorCallLocal offset;
             offset.set(0.01f, 0, 0, 0);
             b->add4(offset);
-            DisplayVectorCallLocal_00ddfd10* c = mesh->m_kVertices.expandBy(1);
+            hkpShapeDisplayBuilder_DisplayVectorCallLocal* c = mesh->m_kVertices.expandBy(1);
             *c = ray.m_kRayEnd;
             c->SetTransformedPoint(transform, *c);
             Mesh::Triangle* t = mesh->m_uiTriangleCount.expandBy(1);
@@ -933,7 +933,7 @@ void Node::hkpShapeDisplayBuilder_buildShapeDisplay(const BaseShape* shape, cons
     }
     case 4: {
         const CenteredPointBounds* s = static_cast<const CenteredPointBounds*>(shape);
-        FUN_00de1f50* g = new FUN_00de1f50(s->getHalfExtents());
+        hkDisplayBox* g = new hkDisplayBox(s->getHalfExtents());
         g->getTransform() = transform;
         displayGeometries.AddBack(g);
         break;
@@ -1003,7 +1003,7 @@ void Node::hkpShapeDisplayBuilder_buildShapeDisplay(const BaseShape* shape, cons
         const TriangleShape* s = static_cast<const TriangleShape*>(shape);
         Mesh* mesh = GetCurrentDisplay(displayGeometries)->getGeometry();
         int base = mesh->m_kVertices.GetLogicalSize();
-        DisplayVectorCallLocal_00ddfd10* v = mesh->m_kVertices.expandBy(3);
+        hkpShapeDisplayBuilder_DisplayVectorCallLocal* v = mesh->m_kVertices.expandBy(3);
         v[0].SetTransformedPoint(transform, s->getVertex(0));
         v[1].SetTransformedPoint(transform, s->getVertex(1));
         v[2].SetTransformedPoint(transform, s->getVertex(2));
@@ -1011,13 +1011,13 @@ void Node::hkpShapeDisplayBuilder_buildShapeDisplay(const BaseShape* shape, cons
         t->set(base, base + 1, base + 2);
         if (s->getExtrusion().length3() > 0)
         {
-            DisplayVectorCallLocal_00ddfd10 a;
+            hkpShapeDisplayBuilder_DisplayVectorCallLocal a;
             a.setAdd4(s->getVertex(0), s->getExtrusion());
-            DisplayVectorCallLocal_00ddfd10 b;
+            hkpShapeDisplayBuilder_DisplayVectorCallLocal b;
             b.setAdd4(s->getVertex(1), s->getExtrusion());
-            DisplayVectorCallLocal_00ddfd10 c;
+            hkpShapeDisplayBuilder_DisplayVectorCallLocal c;
             c.setAdd4(s->getVertex(2), s->getExtrusion());
-            DisplayVectorCallLocal_00ddfd10* e = mesh->m_kVertices.expandBy(3);
+            hkpShapeDisplayBuilder_DisplayVectorCallLocal* e = mesh->m_kVertices.expandBy(3);
             e[0].SetTransformedPoint(transform, a);
             e[1].SetTransformedPoint(transform, b);
             e[2].SetTransformedPoint(transform, c);
@@ -1038,19 +1038,19 @@ void Node::hkpShapeDisplayBuilder_buildShapeDisplay(const BaseShape* shape, cons
         LocalArray<SphereRec> points(count);
         points.SetSizeAndGrow(count);
         const SphereRec* p = s->getCollisionSpheres(points.begin());
-        Array<DisplayVectorCallLocal_00ddfd10> transformed;
+        Array<hkpShapeDisplayBuilder_DisplayVectorCallLocal> transformed;
         transformed.SetSizeAndGrow(count);
         for (int i = 0; i < count; ++i)
             transformed.data[i].SetTransformedPoint(transform, p[i].getPosition());
         Mesh* mesh = new Mesh;
         MeshUtility::ConvertStridedToMesh(transformed, *mesh);
-        FUN_00de1d20* g = new FUN_00de1d20(mesh);
+        hkDisplayConvex* g = new hkDisplayConvex(mesh);
         displayGeometries.AddBack(g);
         break;
     }
     case 20: {
         const PieceShape* s = static_cast<const PieceShape*>(shape);
-        Mesh* mesh = new FUN_00cce5e0;
+        Mesh* mesh = new Construct_Class;
         ShapeBuffer buffer;
         for (int i = 0; i < s->m_iIndexCount; ++i)
         {
@@ -1061,35 +1061,35 @@ void Node::hkpShapeDisplayBuilder_buildShapeDisplay(const BaseShape* shape, cons
             t->set(base, base + 1, base + 2);
             for (int j = 0; j < 3; ++j)
             {
-                DisplayVectorCallLocal_00ddfd10* v = mesh->m_kVertices.expandBy(1);
+                hkpShapeDisplayBuilder_DisplayVectorCallLocal* v = mesh->m_kVertices.expandBy(1);
                 v->SetTransformedPoint(transform, child->getVertex(j));
             }
         }
-        FUN_00de1d20* g = new FUN_00de1d20(mesh);
+        hkDisplayConvex* g = new hkDisplayConvex(mesh);
         displayGeometries.AddBack(g);
         break;
     }
     case 13: {
         const HeightShape* s = static_cast<const HeightShape*>(shape);
         Mesh* mesh = GetCurrentDisplay(displayGeometries)->getGeometry();
-        DisplayVectorCallLocal_00ddfd10 scale = s->m_kHeightScaleVector;
+        hkpShapeDisplayBuilder_DisplayVectorCallLocal scale = s->m_kHeightScaleVector;
         for (int i = 0; i < s->m_iXResolution - 1; ++i)
             for (int j = 0; j < s->m_iZResolution - 1; ++j)
             {
-                DisplayVectorCallLocal_00ddfd10 a;
+                hkpShapeDisplayBuilder_DisplayVectorCallLocal a;
                 a.set((float)(float)i + 0.0, s->getHeightAt(i, j), (float)(float)j + 0.0);
                 a.mul4(scale);
-                DisplayVectorCallLocal_00ddfd10 b;
+                hkpShapeDisplayBuilder_DisplayVectorCallLocal b;
                 b.set((float)(float)i + 0.0, s->getHeightAt(i, j + 1), (float)(float)j + 1.0);
                 b.mul4(scale);
-                DisplayVectorCallLocal_00ddfd10 c;
+                hkpShapeDisplayBuilder_DisplayVectorCallLocal c;
                 c.set((float)(float)i + 1.0, s->getHeightAt(i + 1, j), (float)(float)j + 0.0);
                 c.mul4(scale);
-                DisplayVectorCallLocal_00ddfd10 d;
+                hkpShapeDisplayBuilder_DisplayVectorCallLocal d;
                 d.set((float)(float)i + 1.0, s->getHeightAt(i + 1, j + 1), (float)(float)j + 1.0);
                 d.mul4(scale);
                 int base = mesh->m_kVertices.GetLogicalSize();
-                DisplayVectorCallLocal_00ddfd10* v = mesh->m_kVertices.expandBy(4);
+                hkpShapeDisplayBuilder_DisplayVectorCallLocal* v = mesh->m_kVertices.expandBy(4);
                 v[0].SetTransformedPoint(transform, a);
                 v[1].SetTransformedPoint(transform, b);
                 v[2].SetTransformedPoint(transform, c);

@@ -53,7 +53,7 @@ public:
     TESWorldSpace* GetParentWorld(PARENT_USE_FLAG aeFlags);
     TESWorldSpace* GetParentWorld(int);
     PointerPairData* GetWorldSpaceData();
-    WorldSpaceTarget* FUN_00825c00();
+    WorldSpaceTarget* GetSection_00825c00();
     static int __cdecl BuildCellKey(short, short);
     static int GetKeyForWorldCoord(const NiPoint3& point);
     TESObjectCELL* GetCellFromKey(unsigned int);
@@ -134,8 +134,8 @@ public:
         unsigned int unk0C;
     };
 
-    void InitializeData_00583070();
-    void ClearData_00583180();
+    void InitializeData();
+    void TESWorldSpace_ClearData();
     void ClearCellMap();
     void FreeOffsetData();
     void ClearPersistentRefData();

@@ -11,7 +11,7 @@ struct VTableObject
     virtual void __fastcall Release(int value);
 };
 // @fnv 0x00eae6e0
-// src: GAMEBRYO_SRC 0x00eae6e0
+// src: XBOX_DEBUG_PDB 0x00eae6e0
 // pdb: NiIntersector::Test | NiIntersector.obj | debug, upstream name already matches, high
 // pdb params: kV0, kV1
 void __fastcall NiIntersector_Test(VTableObject* kV0, int kV1)
@@ -31,7 +31,7 @@ struct SpawnedBase
     {}
 };
 
-class FUN_00eae720 : public SpawnedBase
+class NiIntersector : public SpawnedBase
 {
   public:
     float m_fCoefficientA;
@@ -48,12 +48,13 @@ class FUN_00eae720 : public SpawnedBase
     float m_f30;
     float m_f34;
 
-    FUN_00eae720(float a, float b, float c, int d);
+    NiIntersector(float a, float b, float c, int d);
 };
 
 // Initializes the object's fields: stores d and a, b, c, computes 1/b, and sets several float fields to g_fltDefault.
 // @fnv 0x00eae720
-FUN_00eae720::FUN_00eae720(float a, float b, float c, int d)
+// src: GUESS 0x00eae720 (confidence: low)
+NiIntersector::NiIntersector(float a, float b, float c, int d)
 {
     float fDefault = g_fltDefault;
     *(volatile float*)&m_f20 = fDefault;
@@ -71,7 +72,7 @@ FUN_00eae720::FUN_00eae720(float a, float b, float c, int d)
     m_f1C = fDefault;
 }
 
-struct FnvCpu_FUN_00eae6f0_CpuObject
+struct NiIntersector_GetContactTime_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -85,57 +86,58 @@ struct FnvCpu_FUN_00eae6f0_CpuObject
 };
 // @fnv 0x00eae6f0
 // src: COMMUNITY 0x00eae6f0
-float FnvCpu_FUN_00eae6f0_CpuObject::NiIntersector_GetContactTime()
+float NiIntersector_GetContactTime_FnvCpu_FUN_CpuObject::NiIntersector_GetContactTime()
 {
     return value;
 }
 
-struct FnvCpu_FUN_00eae700_CpuObject
+struct NiIntersector_GetContactPoint_FnvCpu_FUN_CpuObject
 {
     char* NiIntersector_GetContactPoint();
 };
 // @fnv 0x00eae700
 // src: COMMUNITY 0x00eae700
-char* FnvCpu_FUN_00eae700_CpuObject::NiIntersector_GetContactPoint()
+char* NiIntersector_GetContactPoint_FnvCpu_FUN_CpuObject::NiIntersector_GetContactPoint()
 {
     return reinterpret_cast<char*>(this) + 32;
 }
 
-struct FnvCpu_FUN_00eae710_CpuObject
+struct NiIntersector_GetContactNormal_FnvCpu_FUN_CpuObject
 {
     char* NiIntersector_GetContactNormal();
 };
 // @fnv 0x00eae710
 // src: COMMUNITY 0x00eae710
-char* FnvCpu_FUN_00eae710_CpuObject::NiIntersector_GetContactNormal()
+char* NiIntersector_GetContactNormal_FnvCpu_FUN_CpuObject::NiIntersector_GetContactNormal()
 {
     return reinterpret_cast<char*>(this) + 44;
 }
 
 extern MemoryManager g_memoryManager;
-struct FUN_00eae770
+struct NiIntersector_View
 {
-    virtual ~FUN_00eae770();
+    virtual ~NiIntersector_View();
     void operator delete(void* p)
     {
         g_memoryManager.Deallocate(p);
     }
 };
 // @fnv 0x00eae770
-FUN_00eae770::~FUN_00eae770()
+// src: EXE 0x00eae770
+NiIntersector_View::~NiIntersector_View()
 {}
 
 #include <float.h>
-struct S_00eae7a0_Point
+struct Solve_Point
 {
     float x, y, z;
-    bool operator==(const S_00eae7a0_Point& o) const;
+    bool operator==(const Solve_Point& o) const;
 };
 
-static const float DAT_01011d78 = 0.0f;
-static const float DAT_010f1a7c = FLT_MAX;
+static const float g_fZeroE36120_01011d78 = 0.0f;
+static const float kMaxFloatValue = FLT_MAX;
 
-struct S_00eae7a0_Solver
+struct Solve_Solver
 {
     float m_fMaxX;     // 04
     float m_fStep;     // 08
@@ -148,10 +150,10 @@ struct S_00eae7a0_Solver
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual float Evaluate(const S_00eae7a0_Point& a, const S_00eae7a0_Point& b, float x);
-    virtual void Finish(const S_00eae7a0_Point& a, const S_00eae7a0_Point& b);
+    virtual float Evaluate(const Solve_Point& a, const Solve_Point& b, float x);
+    virtual void Finish(const Solve_Point& a, const Solve_Point& b);
 
-    void Solve(const S_00eae7a0_Point& a, const S_00eae7a0_Point& b);
+    void Solve(const Solve_Point& a, const Solve_Point& b);
 };
 
 // Uses finite-difference slope estimates to update x, then stores a result and status in m_fResult and m_iResult.
@@ -159,7 +161,7 @@ struct S_00eae7a0_Solver
 // pdb: NiIntersector::Find | NiIntersector.obj | debug, call graph (shared callers), low
 // pdb params: kV0, kV1
 // pdb locals: fF1, fT0, fF0, fFDer0, fF2, fT1, fFDer1, i
-void S_00eae7a0_Solver::Solve(const S_00eae7a0_Point& apPointA, const S_00eae7a0_Point& apPointB)
+void Solve_Solver::Solve(const Solve_Point& apPointA, const Solve_Point& apPointB)
 {
     float x = 0.0f;
     float fValue = Evaluate(apPointA, apPointB, x);
@@ -179,7 +181,7 @@ void S_00eae7a0_Solver::Solve(const S_00eae7a0_Point& apPointA, const S_00eae7a0
     }
     if (apPointA == apPointB)
     {
-        m_fResult = DAT_010f1a7c;
+        m_fResult = kMaxFloatValue;
         m_iResult = 1;
         return;
     }
@@ -187,7 +189,7 @@ void S_00eae7a0_Solver::Solve(const S_00eae7a0_Point& apPointA, const S_00eae7a0
     float slope = (fValue - fPrevValue) * m_fInvStep;
     if (slope >= 0.0f)
     {
-        m_fResult = DAT_010f1a7c;
+        m_fResult = kMaxFloatValue;
         m_iResult = 1;
         return;
     }
@@ -196,9 +198,9 @@ void S_00eae7a0_Solver::Solve(const S_00eae7a0_Point& apPointA, const S_00eae7a0
     {
         fPrevValue = Evaluate(apPointA, apPointB, m_fMaxX - m_fStep);
         float maxSlope = (fMaxValue - fPrevValue) * m_fInvStep;
-        if (maxSlope < DAT_01011d78)
+        if (maxSlope < g_fZeroE36120_01011d78)
         {
-            m_fResult = DAT_010f1a7c;
+            m_fResult = kMaxFloatValue;
             m_iResult = 1;
             return;
         }
@@ -208,7 +210,7 @@ void S_00eae7a0_Solver::Solve(const S_00eae7a0_Point& apPointA, const S_00eae7a0
         x = x - fValue / slope;
         if (x > m_fMaxX)
         {
-            m_fResult = DAT_010f1a7c;
+            m_fResult = kMaxFloatValue;
             m_iResult = 1;
             return;
         }
@@ -224,7 +226,7 @@ void S_00eae7a0_Solver::Solve(const S_00eae7a0_Point& apPointA, const S_00eae7a0
         slope = (fValue - fPrevValue) * m_fInvStep;
         if (slope >= 0.0f)
         {
-            m_fResult = DAT_010f1a7c;
+            m_fResult = kMaxFloatValue;
             m_iResult = 1;
             return;
         }

@@ -8,9 +8,9 @@
 #include "../../include/layout_support.h"
 #include "../../include/Vec4.h"
 
-namespace sd6ae50 {
+namespace getVtablehkpConstraintInstance_Class {
 
-extern "C" const char DAT_010cc040[];
+extern "C" const char hkpConstraintInstance_vtable[];
 
 struct FinishLoadedObjectFlag
 {
@@ -45,12 +45,12 @@ struct __declspec(align(16)) LoadedObject
     LoadedMember m_kMember;
 
     LoadedObject(FinishLoadedObjectFlag kFlag)
-        : m_pVtbl(DAT_010cc040), m_uiLogicalSize(0), m_usCapacity(0), m_usFlags(0x8000), m_kMember(kFlag)
+        : m_pVtbl(hkpConstraintInstance_vtable), m_uiLogicalSize(0), m_usCapacity(0), m_usFlags(0x8000), m_kMember(kFlag)
     {}
 };
 
 // @fnv 0x00d6ae50
-// src: HAVOK_LIB 0x00d6ae50
+// src: HAVOK_SRC 0x00d6ae50
 const char* getVtablehkpConstraintInstance()
 {
     FinishLoadedObjectFlag kFlag;
@@ -61,15 +61,15 @@ const char* getVtablehkpConstraintInstance()
 
 }
 
-struct FUN_00d6aec0_seed
+struct getVtablehkpWorldCinfo_seed
 {
     int v;
 };
 
-__declspec(align(16)) class FUN_00d6aec0_obj
+__declspec(align(16)) class getVtablehkpWorldCinfo_Class
 {
   public:
-    FUN_00d6aec0_obj(FUN_00d6aec0_seed s) throw();
+    getVtablehkpWorldCinfo_Class(getVtablehkpWorldCinfo_seed s) throw();
     int unk00;
     int unk04;
     int unk08;
@@ -133,17 +133,17 @@ __declspec(align(16)) class FUN_00d6aec0_obj
 };
 
 // @fnv 0x00d6aec0
-// src: GUESS 0x00d6aec0 (confidence: low)
-int Object_ProcessAndReturnValue_00d6aec0() throw()
+// src: HAVOK_SRC 0x00d6aec0
+int getVtablehkpWorldCinfo() throw()
 {
-    FUN_00d6aec0_obj obj((FUN_00d6aec0_seed()));
+    getVtablehkpWorldCinfo_Class obj((getVtablehkpWorldCinfo_seed()));
     return obj.unk00;
 }
 
 #include <xmmintrin.h>
 #include <math.h>
-extern float DAT_0104da4c;
-extern const float DAT_01011d78;
+extern float LC_EPS;
+extern const float g_fZeroE36120_01011d78;
 
 union Basis
 {
@@ -191,7 +191,7 @@ static __forceinline __m128 normalized3(__m128 a)
     __m128 correction =
         _mm_sub_ss(_mm_set_ss(3.0f), _mm_mul_ss(_mm_mul_ss(lengthSquared, inverseLength), inverseLength));
     __m128 refined = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(0.5f), inverseLength), correction);
-    refined = _mm_andnot_ps(_mm_cmpeq_ss(lengthSquared, _mm_set_ss(DAT_01011d78)), refined);
+    refined = _mm_andnot_ps(_mm_cmpeq_ss(lengthSquared, _mm_set_ss(g_fZeroE36120_01011d78)), refined);
     return _mm_mul_ps(_mm_shuffle_ps(refined, refined, 0), a);
 }
 
@@ -205,7 +205,7 @@ static __forceinline void buildBasis(const MotionInput* input, __m128 normal, Ba
 }
 
 // @fnv 0x00d6aef0
-// src: COMMUNITY 0x00d6aef0
+// src: XBOX_RETAIL_PDB 0x00d6aef0
 // pdb: hkpCharacterMovementUtil::calculateMovement | hkpCharacterMovementUtil.obj | retail, upstream name already matches, high
 // pdb params: input, velocityOut
 // pdb locals: relative, surfaceFrame
@@ -285,7 +285,7 @@ struct BodyOut
 };
 
 // @fnv 0x00d6b4b0
-// src: COMMUNITY 0x00d6b4b0
+// src: XBOX_RETAIL_PDB 0x00d6b4b0
 // pdb: hkaKeyFrameHierarchyUtility::initialize | hkaKeyFrameHierarchyUtility.obj | retail, upstream name already matches, high
 // pdb params: bodies, internalReferencePose
 void hkaKeyFrameHierarchyUtility_initialize(BodyList* bodies, BodyOut* internalReferencePose)
@@ -335,8 +335,8 @@ extern "C" void __cdecl hk1dLinearBilateralConstraintBuildJacobian(D6Vec3* info,
 extern "C" Vec4* __cdecl D6GetArray(void);
 
 // @fnv 0x00d6c030
-// src: GUESS 0x00d6c030 (confidence: low)
-static __declspec(noinline) void Runtime_UpdateState_00d6c030(D6Owner* a, Vec4* b, D6Idx* c, void* d, void* e)
+// src: GUESS 0x00d6c030 (confidence: medium)
+static __declspec(noinline) void BuildLinearBilateralRow(D6Owner* a, Vec4* b, D6Idx* c, void* d, void* e)
 {
     D6Vec3 s;
     *(__m128*)&s.ax = *(__m128*)&a->f30;
@@ -352,5 +352,5 @@ volatile void* g_d6E;
 
 extern "C" __declspec(noinline) void d6c030_dummy_caller(void)
 {
-    Runtime_UpdateState_00d6c030((D6Owner*)g_d6Owner, D6GetArray(), (D6Idx*)g_d6Idx, (void*)g_d6D, (void*)g_d6E);
+    BuildLinearBilateralRow((D6Owner*)g_d6Owner, D6GetArray(), (D6Idx*)g_d6Idx, (void*)g_d6D, (void*)g_d6E);
 }

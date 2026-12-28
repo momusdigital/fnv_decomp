@@ -6,7 +6,7 @@
 #include "../../../include/BSFile.h"
 
 // 0x00afc0c0 reads +0x168, past the end of BSFile (0x158 bytes): the owner is another class.
-class FUN_00afc0c0_Owner
+class CompressedArchiveFile_Owner
 {
   public:
     char* GetName168() const;
@@ -22,13 +22,15 @@ unsigned int bhkHingeConstraint::GetInstanceSize()
     return 20;
 }
 // @fnv 0x00afc0c0
+// src: XBOX_DEBUG_PDB 0x00afc0c0
 // pdb: CompressedArchiveFile::GetFileSize | Archive.obj | debug, object-file gap fill, medium
-char* FUN_00afc0c0_Owner::GetName168() const
+char* CompressedArchiveFile_Owner::GetName168() const
 {
     return m_pName168;
 }
 // BSFile vftable slot 7 (0x010a4764 + 0x1c): computes the size through slot 10 (GetSize) on first use.
 // @fnv 0x00aff610
+// src: XBOX_RETAIL_PDB 0x00aff610
 // pdb: BSFile::GetFileSize | BSFile.obj | retail, upstream name already matches, high
 unsigned int BSFile::GetFileSize()
 {

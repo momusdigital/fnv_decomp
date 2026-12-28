@@ -5,6 +5,7 @@
 #include "../../include/TESEnchantableForm.h"
 
 // @fnv 0x0041fd00
+// src: XBOX_DEBUG_PDB 0x0041fd00
 // pdb: ShadowSceneNode::QFrozenCamera | TES.obj | debug, call graph, medium
 void TESEnchantableForm::SetCastingType(int aeCastingType)
 {

@@ -6,7 +6,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "../../../../include/BSFadeNode.h"
 
-extern "C" const void* g_011f3fd4;
+extern "C" const void* g_kNiFlipControllerRTTI;
 const void* __cdecl NiFlipController_GetRTTI();
 void* __cdecl CreateNiFlipController();
 
@@ -22,10 +22,10 @@ struct SlotTarget
     unsigned int m_00;
     bool IsNotEqual(StaticKey* k);
     bool LightRefData_IsEqual(StaticKey* k);
-    void FUN_006e5cc0(SlotTarget* a);
+    void Assign(SlotTarget* a);
 };
 
-class FUN_0060c120_cls
+class NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture
 {
   public:
     unsigned int unk00;
@@ -37,10 +37,10 @@ class FUN_0060c120_cls
 };
 
 // @fnv 0x0060c120
-// src: COMMUNITY 0x0060c120
+// src: XBOX_RETAIL_PDB 0x0060c120
 // pdb: NiTArray<NiPointer<NiTexture>,NiTNewInterface<NiPointer<NiTexture> > >::SetAt | TESNPC.obj | retail, call graph, medium
 // pdb params: uiIndex, element
-void FUN_0060c120_cls::NiTObjectArray_NiPointer_NiTexture_SetAt(unsigned int idx, SlotTarget* a2)
+void NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture::NiTObjectArray_NiPointer_NiTexture_SetAt(unsigned int idx, SlotTarget* a2)
 {
     static StaticKey key(0);
     if (idx >= m_0a)
@@ -68,5 +68,5 @@ void FUN_0060c120_cls::NiTObjectArray_NiPointer_NiTexture_SetAt(unsigned int idx
             }
         }
     }
-    (m_04 + idx)->FUN_006e5cc0(a2);
+    (m_04 + idx)->Assign(a2);
 }

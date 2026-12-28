@@ -107,10 +107,10 @@ public:
 
     void HandleClick(int aiID, int aiArg);
     bool HandleKey(int aiKey);
-    void DoEnter_007ef7b0(int aiID, int aiArg);
-    void DoLeave_007ef830(int aiID, int aiOther);
-    void DoWheelMove_007ef760(int aiID, Tile* apTarget);
-    void DoStillDown_007ef8b0(int aiID, Tile* apTarget);
+    void DoEnter(int aiID, int aiArg);
+    void DoLeave(int aiID, int aiOther);
+    void DoWheelMove(int aiID, Tile* apTarget);
+    void DoStillDown(int aiID, Tile* apTarget);
 
     BSSimpleList<TargetX*>* FindListEntryForTarget(ActorX* apTarget);
     TargetListM* FindListEntryForTarget(ActorM* apTarget);

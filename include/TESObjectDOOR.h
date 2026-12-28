@@ -48,8 +48,8 @@ public:
     bool IsFlag4Set();
     bool IsSlidingDoor();
     void SetMinimalUse(bool);
-    void FUN_00517500();
-    void* FUN_005174d0(unsigned int);
+    void TESObjectDOOR_Destruct();
+    void* ScalarDeletingDestructor_005174d0(unsigned int);
     bool Activate(TESObjectREFR*, TESObjectREFR*, bool, TESBoundObject*, int);
     TESObjectREFR* FindRandomTeleportTarget(TESObjectREFR*, TESObjectREFR*);
     void QueueDoorTeleport(TESObjectREFR*);

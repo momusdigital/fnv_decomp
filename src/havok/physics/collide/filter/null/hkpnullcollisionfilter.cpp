@@ -4,35 +4,36 @@
 
 #include "havok/hkpNullCollisionFilter.h"
 
-extern int DAT_0102e388;
-extern int DAT_010c3b80;
-extern int DAT_010c3b8c;
-extern int DAT_010c3b98;
-extern int DAT_010c3bac;
+extern int hkBaseObject_vtable;
+extern int hkListenerACBFB_vtable;
+extern int hkpRayCollidableFilter_vtable;
+extern int hkpShapeCollectionFilter_vtable;
+extern int hkpRayShapeCollectionFilter_vtable;
 
-struct FUN_00cfa860
+struct DestroyNullCollisionFilter_Class
 {
     int a;
     int b;
     int c;
     int d;
     int e;
-    ~FUN_00cfa860();
+    ~DestroyNullCollisionFilter_Class();
 };
 
 // @fnv 0x00cfa860
-FUN_00cfa860::~FUN_00cfa860()
+// src: GUESS 0x00cfa860 (confidence: high)
+DestroyNullCollisionFilter_Class::~DestroyNullCollisionFilter_Class()
 {
-    *(void**)((char*)this + 0x14) = &DAT_010c3b8c;
-    *(void**)((char*)this + 0x10) = &DAT_010c3bac;
-    *(void**)((char*)this + 0x0c) = &DAT_010c3b98;
-    *(void**)((char*)this + 0x08) = &DAT_010c3b80;
-    *(void**)((char*)this + 0x00) = &DAT_0102e388;
+    *(void**)((char*)this + 0x14) = &hkpRayCollidableFilter_vtable;
+    *(void**)((char*)this + 0x10) = &hkpRayShapeCollectionFilter_vtable;
+    *(void**)((char*)this + 0x0c) = &hkpShapeCollectionFilter_vtable;
+    *(void**)((char*)this + 0x08) = &hkListenerACBFB_vtable;
+    *(void**)((char*)this + 0x00) = &hkBaseObject_vtable;
 }
 
 extern "C" unsigned __int64 __rdtsc(void);
 #include <xmmintrin.h>
-struct __declspec(align(16)) S_00cfab30_vec
+struct __declspec(align(16)) hkpSimpleWorldRayCaster_vec
 {
     union
     {
@@ -41,9 +42,9 @@ struct __declspec(align(16)) S_00cfab30_vec
     };
 };
 
-struct S_00cfab30_arg
+struct hkpSimpleWorldRayCaster_arg
 {
-    S_00cfab30_vec vec;
+    hkpSimpleWorldRayCaster_vec vec;
     int unk10;
     int unk14;
     int unk18;
@@ -51,33 +52,33 @@ struct S_00cfab30_arg
     char unk20;
 };
 
-struct __declspec(align(16)) S_00cfab30_local
+struct __declspec(align(16)) hkpSimpleWorldRayCaster_local
 {
-    S_00cfab30_vec vec;
+    hkpSimpleWorldRayCaster_vec vec;
     int unk10;
     void* unk14;
     int unk18;
     void* unk1c;
 };
 
-struct S_00cfab30_record
+struct hkpSimpleWorldRayCaster_record
 {
     const char* name;
     unsigned int timestamp;
     unsigned int reserved;
 };
 
-struct S_00cfab30_allocator
+struct hkpSimpleWorldRayCaster_allocator
 {
     int unk00;
-    S_00cfab30_record* next;
+    hkpSimpleWorldRayCaster_record* next;
     int unk08;
-    S_00cfab30_record* end;
+    hkpSimpleWorldRayCaster_record* end;
 };
 
-struct S_00cfab30_this;
+struct hkpSimpleWorldRayCaster;
 
-struct S_00cfab30_object
+struct hkpSimpleWorldRayCaster_View
 {
     virtual void v00() = 0;
     virtual void v01() = 0;
@@ -102,10 +103,10 @@ struct S_00cfab30_object
     virtual void v14() = 0;
     virtual void v15() = 0;
     virtual void v16() = 0;
-    virtual void target_call(S_00cfab30_local*, S_00cfab30_this*, int) = 0;
+    virtual void target_call(hkpSimpleWorldRayCaster_local*, hkpSimpleWorldRayCaster*, int) = 0;
 };
 
-struct S_00cfab30_this
+struct hkpSimpleWorldRayCaster
 {
     void** vtable;
     void* unk04;
@@ -122,14 +123,14 @@ struct S_00cfab30_this
     int unk30;
     void* unk34;
 
-    void __thiscall hkpSimpleWorldRayCaster_castRay(S_00cfab30_object*, S_00cfab30_arg*, void*, void*, void*);
+    void __thiscall hkpSimpleWorldRayCaster_castRay(hkpSimpleWorldRayCaster_View*, hkpSimpleWorldRayCaster_arg*, void*, void*, void*);
 };
 
-extern int DAT_0126835c;
+extern int g_pMonitorStream_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void _ReadWriteBarrier(void);
-extern const char str_010cc668[];
-extern const char str_010c41f8[];
+extern const char str_TtRayCstCchSim[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 
 // Records a start timestamp, stores arguments into fields, invokes target_call on arg08 with a local struct, then records an end timestamp.
 // @fnv 0x00cfab30
@@ -137,20 +138,20 @@ extern const char str_010c41f8[];
 // pdb: hkpSimpleWorldRayCaster::castRay | hkpSimpleWorldRayCaster.obj | retail, string-set bridge, high
 // pdb params: broadphase, input, filter, output
 // pdb locals: rayInput, assertBuf, ostr
-void __thiscall S_00cfab30_this::hkpSimpleWorldRayCaster_castRay(S_00cfab30_object* broadphase, S_00cfab30_arg* input, void* filter,
+void __thiscall hkpSimpleWorldRayCaster::hkpSimpleWorldRayCaster_castRay(hkpSimpleWorldRayCaster_View* broadphase, hkpSimpleWorldRayCaster_arg* input, void* filter,
                                                    void* cache, void* output)
 {
-    S_00cfab30_allocator* allocator;
-    S_00cfab30_record* record;
+    hkpSimpleWorldRayCaster_allocator* allocator;
+    hkpSimpleWorldRayCaster_record* record;
     volatile unsigned int timestamp;
-    S_00cfab30_local local;
+    hkpSimpleWorldRayCaster_local local;
 
-    allocator = (S_00cfab30_allocator*)TlsGetValue(DAT_0126835c);
+    allocator = (hkpSimpleWorldRayCaster_allocator*)TlsGetValue(g_pMonitorStream_0126835c);
     record = allocator->next;
 
     if (record < allocator->end)
     {
-        record->name = str_010cc668;
+        record->name = str_TtRayCstCchSim;
         _ReadWriteBarrier();
         timestamp = __rdtsc();
         record->timestamp = timestamp;
@@ -179,12 +180,12 @@ void __thiscall S_00cfab30_this::hkpSimpleWorldRayCaster_castRay(S_00cfab30_obje
 
     broadphase->target_call(&local, this, 0);
 
-    allocator = (S_00cfab30_allocator*)TlsGetValue(DAT_0126835c);
+    allocator = (hkpSimpleWorldRayCaster_allocator*)TlsGetValue(g_pMonitorStream_0126835c);
     record = allocator->next;
 
     if (record < allocator->end)
     {
-        record->name = str_010c41f8;
+        record->name = g_CFFCF0TimerEnd_010c41f8_2;
         _ReadWriteBarrier();
         timestamp = __rdtsc();
         record->timestamp = timestamp;

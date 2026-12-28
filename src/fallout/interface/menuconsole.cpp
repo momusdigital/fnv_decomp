@@ -62,6 +62,7 @@ ConsoleManager* ConsoleManager::Instance(bool bCreate)
 }
 
 // @fnv 0x0071b210
+// src: XBOX_RETAIL_PDB 0x0071b210
 // pdb: MenuConsole::Idle | MenuConsole.obj | retail, unique string literal, high
 // pdb params: aiKey
 // pdb locals: ikey, pubuf, ipos, pbuf, ilen, a, b, pim, xstr, pparent_tile, iindex, ptile_name, ptile, pparent, piter, frange, xfrust, isizey, isizex, ppickRef, pnode, xMessage, pstring, pmenu_name ...
@@ -128,7 +129,7 @@ bool ConsoleManager::Idle(int aiKey)
             }
             if (text[0])
             {
-                DAT_011d8ce4 = true;
+                g_bConsoleKeyReceived = true;
                 InterfaceManager* manager = InterfaceManager_GetSingleton();
                 reinterpret_cast<InterfaceManager*>(this)->MenuConsole_ScrollBy(
                     reinterpret_cast<BSSimpleArray<NavMeshInfo*, 1024>*>(&m_kOutputLines)->GetSize());
@@ -137,7 +138,7 @@ bool ConsoleManager::Idle(int aiKey)
                 m_kCommandHistory.AssignString(line);
                 m_iCommandHistoryPosition = 0;
                 DebugText::Instance(true)->Print("|", (float)m_iConsoleX, (float)m_iConsoleY, 1, -1, -1.0f,
-                                                 DAT_011d8d38.Int()->i);
+                                                 iConsoleFont.Int()->i);
                 if (!_mbsnbicmp_(text, "dof", 3))
                 {
                     float distance = 0.0f;
@@ -179,9 +180,9 @@ bool ConsoleManager::Idle(int aiKey)
                     {
                         BSStringT<char> label;
                         label.PrintfString("\"%s\" (%08x)", reference->GetFullName(), reference->GetFormID());
-                        void* node = DynamicCastByRTTI(&DAT_011f4428, reference->GetNiNode());
+                        void* node = DynamicCastByRTTI(&xNodeRTTI, reference->GetNiNode());
                         if (!node)
-                            node = DynamicCastByRTTI(&DAT_011f4428, reference->GetNiNode()->GetParent());
+                            node = DynamicCastByRTTI(&xNodeRTTI, reference->GetNiNode()->GetParent());
                         DebugText::DebugText_AddFloatingText(node, label.String(), 0, -1.0f);
                     }
                 }
@@ -238,7 +239,7 @@ bool ConsoleManager::Idle(int aiKey)
                                  reinterpret_cast<Tile*>(reinterpret_cast<BSSimpleList<TESObjectREFR*>*>(
                                                              MenuSystem::Instance(true)->GetFrontmostMenu())
                                                              ->GetNext())
-                                     ->GetName_00700300());
+                                     ->Tile_GetName());
                 else if (!_tcsncmp(text, "stack", 5))
                 {
                     int i = 0;
@@ -505,17 +506,17 @@ bool ConsoleManager::Idle(int aiKey)
                     }
                     else if (state.key == (int)0x80000009)
                     {
-                        reinterpret_cast<InterfaceManager*>(this)->MenuConsole_ScrollBy(-DAT_011d8cfc.Int()->i + 1);
+                        reinterpret_cast<InterfaceManager*>(this)->MenuConsole_ScrollBy(-iConsoleVisibleLines.Int()->i + 1);
                         ResetOutputState();
                     }
                     else if (state.key == (int)0x8000000a)
                     {
-                        reinterpret_cast<InterfaceManager*>(this)->MenuConsole_ScrollBy(DAT_011d8cfc.Int()->i - 1);
+                        reinterpret_cast<InterfaceManager*>(this)->MenuConsole_ScrollBy(iConsoleVisibleLines.Int()->i - 1);
                         ResetOutputState();
                     }
                     else if (state.key == (int)0x8000000a)
                     {
-                        reinterpret_cast<InterfaceManager*>(this)->MenuConsole_ScrollBy(DAT_011d8cfc.Int()->i - 1);
+                        reinterpret_cast<InterfaceManager*>(this)->MenuConsole_ScrollBy(iConsoleVisibleLines.Int()->i - 1);
                         ResetOutputState();
                     }
                     else if (state.key == (int)0x80000003)
@@ -542,7 +543,7 @@ bool ConsoleManager::Idle(int aiKey)
                         if (reinterpret_cast<BSSimpleArray<NavMeshInfo*, 1024>*>(&m_kCommandHistory)->GetSize())
                         {
                             m_iCommandHistoryPosition--;
-                            m_iCommandHistoryPosition = BSMAX_00647b70(m_iCommandHistoryPosition, 0);
+                            m_iCommandHistoryPosition = MaxI_00647b70(m_iCommandHistoryPosition, 0);
                             BSStringT<char> line;
                             {
                                 void* position = 0;
@@ -637,33 +638,33 @@ bool ConsoleManager::Idle(int aiKey)
                 m_kCommandHistory.AssignString(line);
             }
             DebugText::Instance(true)->Print(text, (float)m_iConsoleX, (float)m_iConsoleY, 1, -1, -1.0f,
-                                             DAT_011d8d38.Int()->i);
+                                             iConsoleFont.Int()->i);
         }
     }
     return true;
 }
 
 void* __cdecl memset(void*, int, unsigned int);
-extern SettingT_GameSettingCollection_ g_011d8d44;
-extern SettingT_GameSettingCollection_ g_011d8d08;
+extern SettingT_GameSettingCollection_ iConsoleTextXPos;
+extern SettingT_GameSettingCollection_ iConsoleTextYPos;
 
-class GlobalObject_0048f200
+class ConstructStringPointerList_GlobalObject
 {
   public:
     char pad[12];
-    GlobalObject_0048f200();
-    ~GlobalObject_0048f200();
+    ConstructStringPointerList_GlobalObject();
+    ~ConstructStringPointerList_GlobalObject();
 };
 
-struct GlobalObject_0048f200_d0071b020 : GlobalObject_0048f200
+struct ConstructStringPointerList_GlobalObject_d0071b020 : ConstructStringPointerList_GlobalObject
 {
-    ~GlobalObject_0048f200_d0071b020();
+    ~ConstructStringPointerList_GlobalObject_d0071b020();
 };
-struct FUN_0071af10
+struct MenuConsole
 {
     int f00;
-    GlobalObject_0048f200_d0071b020 f04;
-    GlobalObject_0048f200_d0071b020 f10;
+    ConstructStringPointerList_GlobalObject_d0071b020 f04;
+    ConstructStringPointerList_GlobalObject_d0071b020 f10;
     int f1c;
     int f20;
     int f24;
@@ -679,33 +680,34 @@ struct FUN_0071af10
     char pad40[0x7d0];
     char f810[0x104];
 
-    FUN_0071af10();
+    MenuConsole();
 };
 
 // @fnv 0x0071af10
+// src: XBOX_DEBUG_PDB 0x0071af10
 // pdb: MenuConsole::MenuConsole | MenuConsole.obj | debug, call graph, medium
-FUN_0071af10::FUN_0071af10()
+MenuConsole::MenuConsole()
 {
     f39 = 0;
     f00 = 0;
     f24 = 0;
     f38 = 0;
     f1c = 0;
-    f2c = (int)FontManager::Instance()->GetFont(DAT_011d8d38.Int()->i - 1)->GetHeight() + 3;
-    f30 = g_011d8d44.Int()->i;
-    f34 = g_011d8d08.Int()->i;
+    f2c = (int)FontManager::Instance()->GetFont(iConsoleFont.Int()->i - 1)->GetHeight() + 3;
+    f30 = iConsoleTextXPos.Int()->i;
+    f34 = iConsoleTextYPos.Int()->i;
     f3a = 0;
     f3c = 0;
     memset(f810, 0, 0x104);
 }
 
-struct FUN_0071d750_shell
+struct ClearField_Class
 {
     void ClearField();
 };
 
 // @fnv 0x0071d750
-void FUN_0071d750_shell::ClearField()
+void ClearField_Class::ClearField()
 {
     ((int*)this)[0x3c] = 0;
 }
@@ -720,9 +722,10 @@ struct ListHead
     ConsoleListNode* tail;
     int count;
     void Clear();
-    void UpdateState_0071e0f0(ConsoleListNode*);
+    void DeleteItem(ConsoleListNode*);
 };
 // @fnv 0x0071e070
+// src: XBOX_DEBUG_PDB 0x0071e070
 // pdb: NiTPointerListBase<DFALL<NiTListItem<BSStringT<char> > >,BSStringT<char> >::RemoveAll | MenuConsole.obj | debug, object-file gap fill, medium
 // pdb locals: pkCurr, pkDel
 void ListHead::Clear()
@@ -732,24 +735,24 @@ void ListHead::Clear()
     {
         ConsoleListNode* pkTemp = pkNode;
         pkNode = pkNode->next;
-        UpdateState_0071e0f0(pkTemp);
+        DeleteItem(pkTemp);
     }
     count = 0;
     head = 0;
     tail = 0;
 }
 
-struct FUN_0071b020_shell
+struct ClearConsoleOutput__Class
 {
-    void __thiscall FUN_0071dec0();
+    void __thiscall DestroyStringList_Class();
     void __thiscall ClearConsoleOutput_();
 };
 
 // @fnv 0x0071b020
 // src: COMMUNITY 0x0071b020
-void __thiscall FUN_0071b020_shell::ClearConsoleOutput_()
+void __thiscall ClearConsoleOutput__Class::ClearConsoleOutput_()
 {
-    FUN_0071dec0();
+    DestroyStringList_Class();
 }
 
 void Interface_SetPickREFR(int);
@@ -758,19 +761,19 @@ struct MenuconsoleOffset08View
 {
     unsigned int GetFlags();
 };
-struct FUN_0071d770_shell : public ConsoleManager
+struct OnEnterMenuMode_Class : public ConsoleManager
 {
     void MenuConsole_OnEnterMenuMode();
 };
 // @fnv 0x0071d770
-// src: COMMUNITY 0x0071d770
+// src: XBOX_DEBUG_PDB 0x0071d770
 // pdb: MenuConsole::OnEnterMenuMode | MenuConsole.obj | debug, upstream name already matches, high
-void FUN_0071d770_shell::MenuConsole_OnEnterMenuMode()
+void OnEnterMenuMode_Class::MenuConsole_OnEnterMenuMode()
 {
     if (cVisible > 0)
     {
         DebugText::Instance(true)->Print("|", (float)m_iConsoleX, (float)m_iConsoleY, 1, -1, -1.0f,
-                                         DAT_011d8d38.Int()->i, 0);
+                                         iConsoleFont.Int()->i, 0);
         ((InterfaceManager*)this)->MenuConsole_ScrollBy(((MenuconsoleOffset08View*)((char*)this + 4))->GetFlags());
         ResetOutputState();
         Interface_SetPickREFR(0);
@@ -784,7 +787,7 @@ class ConsoleDebugText : public DebugText
     void ClearConsoleLines();
 };
 
-namespace fnv_0071d620 {
+namespace fnv_SetVisible {
 // Exe 0x0071d620: unit-local MenuconsoleInterfaceView view used by this matched implementation.
 struct MenuconsoleInterfaceView
 {
@@ -797,14 +800,14 @@ struct MenuconsoleOffset08View
     unsigned int GetFlags();
 };
 
-struct FUN_0071d750_shell
+struct ClearField_Class
 {
     void ClearField();
 };
 
-InterfaceManager* __cdecl _FUN_004b7210();
+InterfaceManager* __cdecl GetMaximumDepth();
 
-struct FUN_0071d620_shell
+struct SetVisible_Class
 {
     unsigned char layoutPadding[0x30];
     int m_iConsoleX;
@@ -815,11 +818,11 @@ struct FUN_0071d620_shell
 };
 
 // @fnv 0x0071d620
-// src: COMMUNITY 0x0071d620
+// src: XBOX_RETAIL_PDB 0x0071d620
 // pdb: MenuConsole::SetVisible | MenuConsole.obj | retail, upstream name already matches, high
 // pdb params: acState
 // pdb locals: cold_state
-void FUN_0071d620_shell::MenuConsole_SetVisible(char acState)
+void SetVisible_Class::MenuConsole_SetVisible(char acState)
 {
     char cold_state;
     cold_state = cVisible;
@@ -831,10 +834,10 @@ void FUN_0071d620_shell::MenuConsole_SetVisible(char acState)
         {
             MenuconsoleInterfaceView::PrintDebugMessage();
 
-            if (_FUN_004b7210()->IsInMenuMode())
+            if (GetMaximumDepth()->IsInMenuMode())
             {
                 DebugText::Instance(true)->Print("|", (float)m_iConsoleX, (float)m_iConsoleY, 1, -1, -1.0f,
-                                                 DAT_011d8d38.Int()->i, 0);
+                                                 iConsoleFont.Int()->i, 0);
 
                 reinterpret_cast<InterfaceManager*>(this)->MenuConsole_ScrollBy(reinterpret_cast<MenuconsoleOffset08View*>(reinterpret_cast<char*>(this) + 4)->GetFlags());
             }
@@ -849,11 +852,11 @@ void FUN_0071d620_shell::MenuConsole_SetVisible(char acState)
         {
             MenuconsoleInterfaceView::PrintDebugMessage();
             static_cast<ConsoleDebugText*>(DebugText::Instance(true))->ClearConsoleLines();
-            reinterpret_cast<FUN_0071d750_shell*>(_FUN_004b7210())->ClearField();
+            reinterpret_cast<ClearField_Class*>(GetMaximumDepth())->ClearField();
         }
     }
 }
-}  // namespace fnv_0071d620
+}  // namespace fnv_SetVisible
 
 // Destructor: free the owned decal data; the two lists are destroyed afterwards.
 
@@ -873,10 +876,10 @@ class B040List
     int unk08;
 };
 
-class FUN_0071b040
+class DestroyMenuConsole_Class
 {
   public:
-    ~FUN_0071b040();
+    ~DestroyMenuConsole_Class();
 
     B040DecalData* m_pkDecalData;
     B040List m_kFirst;
@@ -885,8 +888,9 @@ class FUN_0071b040
 
 // Destructor that deletes m_pkDecalData if it is non-null.
 // @fnv 0x0071b040
+// src: GUESS 0x0071b040 (confidence: high)
 // pdb: MenuConsole::~MenuConsole | MenuConsole.obj | retail, object-file run extension, low
-FUN_0071b040::~FUN_0071b040()
+DestroyMenuConsole_Class::~DestroyMenuConsole_Class()
 {
     if (m_pkDecalData)
         delete m_pkDecalData;
@@ -911,7 +915,7 @@ struct ConsoleTextRenderer
                       int apColor);
 };
 ConsoleTextRenderer* __cdecl DebugText_Instance(int abCreate);
-extern float _DAT_01012054;
+extern float kFloat_m1_01012054;
 struct ConsoleDisplay
 {
     void* compiler;
@@ -922,17 +926,18 @@ struct ConsoleDisplay
 };
 // Draws the visible console string lines, padding with blank lines when the first visible index is negative, then advancing through the list.
 // @fnv 0x0071d410
+// src: XBOX_DEBUG_PDB 0x0071d410
 // pdb: MenuConsole::RefreshLines | MenuConsole.obj | debug, call graph (shared callers), high
 // pdb locals: xelem, ilast_line, iy, ifirst_line, a
 void ConsoleDisplay::DrawConsoleLines()
 {
     void* node = strings.Modelloader_GetReferencedThis();
-    int lineY = m_iConsoleY - DAT_011d8cfc.Int()->i * iConsoleLineSpacing;
+    int lineY = m_iConsoleY - iConsoleVisibleLines.Int()->i * iConsoleLineSpacing;
     int lastLine = m_iOutputLineCount;
-    int lineIndex = lastLine - DAT_011d8cfc.Int()->i;
+    int lineIndex = lastLine - iConsoleVisibleLines.Int()->i;
     while (lineIndex < 0)
     {
-        DebugText_Instance(1)->DebugText_Print(0, (float)m_iConsoleX, (float)lineY, 1, -1, _DAT_01012054, 0, 0);
+        DebugText_Instance(1)->DebugText_Print(0, (float)m_iConsoleX, (float)lineY, 1, -1, kFloat_m1_01012054, 0, 0);
         ++lineIndex;
         lineY += iConsoleLineSpacing;
     }
@@ -941,7 +946,7 @@ void ConsoleDisplay::DrawConsoleLines()
     while (lineIndex < lastLine)
     {
         DebugText_Instance(1)->DebugText_Print(strings.AddEight(node)->Modelloader_GetReferencedThis(), (float)m_iConsoleX, (float)lineY, 1, -1,
-                                      _DAT_01012054, DAT_011d8d38.Int()->i, 0);
+                                      kFloat_m1_01012054, iConsoleFont.Int()->i, 0);
         node = strings.DereferenceIfNotNull(node);
         ++lineIndex;
         lineY += iConsoleLineSpacing;
@@ -950,14 +955,14 @@ void ConsoleDisplay::DrawConsoleLines()
 
 void ToggleGlobalFlag();
 
-class FUN_0071d580_probe
+class MenuConsole_probe
 {
   public:
-    bool Probe_0070ecf0();
-    int Probe_00714f70(int);
+    bool IsFlag4Set();
+    int GetMenuStackEntry(int);
 };
 
-class FUN_0071d580_cls
+class MenuConsole_View
 {
   public:
     int unk00;
@@ -976,38 +981,38 @@ class FUN_0071d580_cls
     int unk34;
     signed char m_38;
 
-    void Call_0071d620(int);
+    void SetVisible(int);
     bool MenuConsole_ToggleVisible();
 };
 
 // @fnv 0x0071d580
-// src: XBOX_PDB 0x0071d580
+// src: XBOX_RETAIL_PDB 0x0071d580
 // pdb: MenuConsole::ToggleVisible | MenuConsole.obj | retail, upstream name already matches, high
-bool FUN_0071d580_cls::MenuConsole_ToggleVisible()
+bool MenuConsole_View::MenuConsole_ToggleVisible()
 {
     ToggleGlobalFlag();
     if (m_38 == 0)
     {
-        Call_0071d620(1);
+        SetVisible(1);
         return true;
     }
     else
     {
-        if (m_38 == 1 && ((FUN_0071d580_probe*)InterfaceManager_GetSingleton())->Probe_0070ecf0())
+        if (m_38 == 1 && ((MenuConsole_probe*)InterfaceManager_GetSingleton())->IsFlag4Set())
         {
-            if (((FUN_0071d580_probe*)InterfaceManager_GetSingleton())->Probe_00714f70(0) == 3 &&
-                ((FUN_0071d580_probe*)InterfaceManager_GetSingleton())->Probe_00714f70(1) == 0)
+            if (((MenuConsole_probe*)InterfaceManager_GetSingleton())->GetMenuStackEntry(0) == 3 &&
+                ((MenuConsole_probe*)InterfaceManager_GetSingleton())->GetMenuStackEntry(1) == 0)
             {
-                Call_0071d620(2);
+                SetVisible(2);
             }
             else
             {
-                Call_0071d620(0);
+                SetVisible(0);
             }
         }
         else
         {
-            Call_0071d620(0);
+            SetVisible(0);
         }
     }
     return false;
@@ -1015,7 +1020,7 @@ bool FUN_0071d580_cls::MenuConsole_ToggleVisible()
 
 struct DumpName
 {
-    const char* FUN_0043b1b0();
+    const char* BSstrnicmp();
 };
 struct DumpTexture
 {
@@ -1059,20 +1064,20 @@ struct DumpTexture
     virtual void v94();
     virtual void v98();
     virtual DumpName* v9c();
-    unsigned int FUN_0059bb30();
-    DumpTexture* FUN_0055b980();
+    unsigned int GetThreadID_0059bb30();
+    DumpTexture* GetText_0055b980();
 };
 DumpTexture* NiTexture_GetListHead();
 struct DumpRTTI
 {
 };
-extern DumpRTTI DAT_011f444c;
+extern DumpRTTI g_rttiA;
 bool NiObject_IsKindOf(const DumpRTTI*, DumpTexture*);
 struct DumpSetting
 {
-    bool* FUN_00408d60();
+    bool* Bool_00408d60();
 };
-extern DumpSetting g_011dec98;
+extern DumpSetting bShowMenuTextureUse;
 struct DumpFullName
 {
     const char* TESModel_GetModel();
@@ -1084,9 +1089,9 @@ struct DumpWorld
 };
 struct DumpTES
 {
-    TESObjectCELL* FUN_00457070();
-    int FUN_0059bb30();
-    int FUN_0045cd60();
+    TESObjectCELL* GetCurrentCell();
+    int GetThreadID_0059bb30();
+    int GetNext_0045cd60();
 };
 extern DumpTES* g_TES;
 struct DumpConsole
@@ -1095,6 +1100,7 @@ struct DumpConsole
     void DumpLoadedTextures();
 };
 // @fnv 0x0071d800
+// src: XBOX_RETAIL_PDB 0x0071d800
 // pdb: MenuConsole::DumpTextures | MenuConsole.obj | retail, unique string literal, high
 // pdb locals: pfile, pTex, pLargestTex, pSTex, pRendData, idx, i, pRendData2, buffer, ultotalMemory, name
 void DumpConsole::DumpLoadedTextures()
@@ -1112,11 +1118,11 @@ void DumpConsole::DumpLoadedTextures()
         a1 = NiTexture_GetListHead();
         while (a1)
         {
-            if (NiObject_IsKindOf(&DAT_011f444c, a1))
+            if (NiObject_IsKindOf(&g_rttiA, a1))
             {
                 a9 = a1;
-                a7 = a9->FUN_0059bb30();
-                if (a7 && (*g_011dec98.FUN_00408d60() || !MenuConsole_IsMenuTexture(a9)))
+                a7 = a9->GetThreadID_0059bb30();
+                if (a7 && (*bShowMenuTextureUse.Bool_00408d60() || !MenuConsole_IsMenuTexture(a9)))
                 {
                     a5 = -1;
                     for (a4 = 0; a4 < 200 && a5 == -1; a4++)
@@ -1125,7 +1131,7 @@ void DumpConsole::DumpLoadedTextures()
                             a5 = a4;
                         else
                         {
-                            a3 = a0[a4]->FUN_0059bb30();
+                            a3 = a0[a4]->GetThreadID_0059bb30();
                         }
                     }
                     if (a5 != -1)
@@ -1136,7 +1142,7 @@ void DumpConsole::DumpLoadedTextures()
                     }
                 }
             }
-            a1 = a1->FUN_0055b980();
+            a1 = a1->GetText_0055b980();
         }
         a8 = new BSFile("textures.txt", NiFile::WRITE_ONLY, 0x1000, true);
         if (!a8 || !a8->Open(false, false))
@@ -1150,10 +1156,10 @@ void DumpConsole::DumpLoadedTextures()
             sprintf_s(
                 buffer, 1024,
                 "Texture dump for cell: %s grid: (%d, %d) worldspace: %s \n---------------------------------------\n",
-                g_TES->FUN_00457070() ? g_TES->FUN_00457070()->TESFullName::GetFullName() : "{unknown}", g_TES->FUN_0059bb30(),
-                g_TES->FUN_0045cd60(),
-                g_TES->FUN_00457070() ? (g_TES->FUN_00457070()->GetParentWorldSpace()
-                                             ? reinterpret_cast<DumpWorld*>(g_TES->FUN_00457070()->GetParentWorldSpace())->name.TESModel_GetModel()
+                g_TES->GetCurrentCell() ? g_TES->GetCurrentCell()->TESFullName::GetFullName() : "{unknown}", g_TES->GetThreadID_0059bb30(),
+                g_TES->GetNext_0045cd60(),
+                g_TES->GetCurrentCell() ? (g_TES->GetCurrentCell()->GetParentWorldSpace()
+                                             ? reinterpret_cast<DumpWorld*>(g_TES->GetCurrentCell()->GetParentWorldSpace())->name.TESModel_GetModel()
                                              : "{unknown}")
                                       : "{unknown}");
             a8->NiBinaryStream_Write(static_cast<const void*>(buffer), BSStringLength(buffer));
@@ -1162,8 +1168,8 @@ void DumpConsole::DumpLoadedTextures()
                 {
                     const char* a7;
                     unsigned int name;
-                    name = a0[k]->FUN_0059bb30();
-                    a7 = a0[k]->v9c()->FUN_0043b1b0();
+                    name = a0[k]->GetThreadID_0059bb30();
+                    a7 = a0[k]->v9c()->BSstrnicmp();
                     a8->NiBinaryStream_Write(static_cast<const void*>(buffer), BSStringLength(buffer));
                 }
             }

@@ -44,7 +44,7 @@ class NiFixedString
     void Release();
     __declspec(noalias) void AssignInternedString(const NiFixedString& text);
     void* NiFixedString_ScalarDtor(unsigned int flags);
-    void FUN_00761760(int* data, unsigned int count);
+    void ReleaseElements_00761760(int* data, unsigned int count);
 #if !defined(_MSC_VER)
     void* __vecDelDtor(unsigned int flags);
 #endif

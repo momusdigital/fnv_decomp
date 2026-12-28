@@ -6,32 +6,34 @@
 #include "bsfile_console_decls.h"
 // Constructs a NiTPointerMap of unsigned int to TESFile* pairs, delegating to the base constructor with the given count.
 // @fnv 0x004744a0
+// src: XBOX_DEBUG_PDB 0x004744a0
 // pdb: NiTPointerMap<unsigned int,TESFile *>::NiTPointerMap<unsigned int,TESFile *> | TESFile.obj | debug, object-file gap fill, medium
 // pdb params: uiHashSize
 template <> NiTPointerMap<unsigned int, TESFile*>::NiTPointerMap(unsigned int count) : NiTMapBase<NiTPointerAllocator<unsigned int>, unsigned int, TESFile*>(count)
 {}
 // Seeks the file to a position computed from the offset and mode (set/current/end), updating position when it changes.
 // @fnv 0x00b00590
+// src: XBOX_RETAIL_PDB 0x00b00590
 // pdb: BSFile::Seek | BSFile_Xenon.obj | retail, upstream name already matches, high
 // pdb params: aiOffset, aiWhence
 // pdb locals: ioldFilePos, ipos
 void BSFile::Seek(int aiOffset, int aiWhence)
 {
     int target;
-    if (aiWhence == DAT_010a2480)
+    if (aiWhence == kSeekFromStart)
     {
         target = aiOffset;
         if (m_eMode == 0)
         {
-            aiWhence = DAT_010a2484;
+            aiWhence = g_iSeekFromCurrent;
             aiOffset -= m_uiBufferSize;
         }
     }
-    else if (aiWhence == DAT_010a2484)
+    else if (aiWhence == g_iSeekFromCurrent)
     {
         target = m_uiBufferSize + aiOffset;
     }
-    else if (aiWhence == DAT_010a2488)
+    else if (aiWhence == xg_FileMode)
     {
         target = GetSize() - aiOffset;
     }
@@ -47,24 +49,24 @@ void BSFile::Seek(int aiOffset, int aiWhence)
 }
 
 // Retained until NiFile declares the write helper at 0x00aa1810.
-struct FUN_00aff950_shell
+struct BSFile_View
 {
-    unsigned int FUN_00aa1810(void*, unsigned int);
+    unsigned int WriteFileData(void*, unsigned int);
     unsigned int BSFile_WriteF(void*, unsigned int);
 };
 // @fnv 0x00aff950
-// src: XBOX_PDB 0x00aff950
+// src: XBOX_RETAIL_PDB 0x00aff950
 // pdb: BSFile::WriteF | BSFile.obj | retail, upstream name already matches, high
 // pdb params: apBuffer, aiBytes
 // pdb locals: ibytesWritten
-unsigned int FUN_00aff950_shell::BSFile_WriteF(void* apBuffer, unsigned int aiBytes)
+unsigned int BSFile_View::BSFile_WriteF(void* apBuffer, unsigned int aiBytes)
 {
-    unsigned int term = this->FUN_00aa1810(apBuffer, aiBytes);
+    unsigned int term = this->WriteFileData(apBuffer, aiBytes);
     *(unsigned int*)((char*)this + 0x150) += term;
     return term;
 }
 
-struct S_00aff7c0_Pad
+struct BSFile_Pad
 {
     int unk00;
     int unk04;
@@ -90,6 +92,7 @@ struct S_00aff7c0_Pad
 };
 
 // @fnv 0x00aff7c0
+// src: XBOX_DEBUG_PDB 0x00aff7c0
 // pdb: BSFile::Read | BSFile.obj | debug, vtable slot, medium
 // pdb params: arString, aiMaxLength
 // pdb locals: ptempBuf, itotal, ibytesRead, ibuffer, iread, ch
@@ -130,16 +133,17 @@ unsigned int BSFile::Read(BSStringT<char>& out, unsigned int maxLen)
         }
     }
     {
-        S_00aff7c0_Pad pad;
+        BSFile_Pad pad;
     }
     return kTotal;
 }
 
 #include <string.h>
-void __cdecl FUN_00ec65a6(char* dest, unsigned int size, const char* src);
+void __cdecl _strcpy_s_00ec65a6(char* dest, unsigned int size, const char* src);
 
 // Initializes fields, copies pPath when its length is below 260, and calls helper functions depending on mode.
 // @fnv 0x00b00260
+// src: XBOX_RETAIL_PDB 0x00b00260
 // pdb: BSFile::BSFile | BSFile_Xenon.obj | retail, call graph, high
 BSFile::BSFile(const char* pPath, int mode, unsigned int bufferSize, bool abFlag)
 {

@@ -47,15 +47,15 @@ __if_not_exists(_ReadWriteBarrier)
 }
 
 namespace ArcPointsPrivate {
-struct Holder_de4af0
+struct hkDisplaySemiCircle_Holder
 {
     int unk00, unk04, unk08, unk0C;
     void* m_pAllocator;  // +0x10
 };
-struct Frame_de4af0;
+struct hkRotation_Frame;
 // 16 byte vector stored as four floats. Used as a `this` object and as
 // the in-place input/output of the frame transform.
-struct Vec_de4af0
+struct hkVector4_Vec
 {
     union
     {
@@ -65,37 +65,37 @@ struct Vec_de4af0
             float m_f00, m_f04, m_f08, m_f0C;
         };
     };
-    void add(const Vec_de4af0& a, const Vec_de4af0& b)
+    void add(const hkVector4_Vec& a, const hkVector4_Vec& b)
     {
         v = _mm_add_ps(a.v, b.v);
     }
-    void sub(const Vec_de4af0& a, const Vec_de4af0& b)
+    void sub(const hkVector4_Vec& a, const hkVector4_Vec& b)
     {
         v = _mm_sub_ps(a.v, b.v);
     }
-    Vec_de4af0& operator=(const Vec_de4af0& b)
+    hkVector4_Vec& operator=(const hkVector4_Vec& b)
     {
         v = b.v;
         return *this;
     }
-    void hkVector4_setRotatedDir(Frame_de4af0* quat, Vec_de4af0* direction);
+    void hkVector4_setRotatedDir(hkRotation_Frame* quat, hkVector4_Vec* direction);
 };
 // Three-column rotation used by the transform helpers.
-struct Frame_de4af0
+struct hkRotation_Frame
 {
     LocalM128 column0, column1, column2;
     void hkRotation_setAxisAngle(void* axis, float angle);
 };
 // Output array: data pointer, element count, capacity.
-struct VecArr_de4af0
+struct hkDisplaySemiCircle_VecArr
 {
-    Vec_de4af0* m_pData;  // +0x00
+    hkVector4_Vec* m_pData;  // +0x00
     int m_iArrayLength;         // +0x04
     unsigned int m_uCap;  // +0x08
 };
-Holder_de4af0* hkMemoryRouter_getInstance();
-extern "C" void hkArrayUtil__reserve(void* mem, VecArr_de4af0* array, unsigned int numElem, unsigned int sizeElem);
-struct ArcSamples_de4af0
+hkDisplaySemiCircle_Holder* hkMemoryRouter_getInstance();
+extern "C" void hkArrayUtil__reserve(void* mem, hkDisplaySemiCircle_VecArr* array, unsigned int numElem, unsigned int sizeElem);
+struct hkDisplaySemiCircle_ArcSamples
 {
     int unk00;         // +0x00
     int unk04;         // +0x04
@@ -121,34 +121,34 @@ struct ArcSamples_de4af0
     int unk54;         // +0x54
     int unk58;         // +0x58
     int unk5C;         // +0x5c
-    Vec_de4af0 m_v60;  // +0x60
-    Vec_de4af0 m_v70;  // +0x70
-    Vec_de4af0 m_v80;  // +0x80
+    hkVector4_Vec m_v60;  // +0x60
+    hkVector4_Vec m_v70;  // +0x70
+    hkVector4_Vec m_v80;  // +0x80
     float m_f90;       // +0x90
     float m_f94;       // +0x94
     float m_f98;       // +0x98
     int m_i9c;         // +0x9c
-    void hkDisplaySemiCircle_generatePoints(VecArr_de4af0* points);
+    void hkDisplaySemiCircle_generatePoints(hkDisplaySemiCircle_VecArr* points);
 };
 // @fnv 0x00de4af0
-// src: XBOX_PDB 0x00de4af0
+// src: XBOX_RETAIL_PDB 0x00de4af0
 // pdb: hkDisplaySemiCircle::generatePoints | hkDisplaySemiCircle.obj | retail, upstream name already matches, high
 // pdb params: points
 // pdb locals: rot, startPos, next
-void ArcSamples_de4af0::hkDisplaySemiCircle_generatePoints(VecArr_de4af0* points)
+void hkDisplaySemiCircle_ArcSamples::hkDisplaySemiCircle_generatePoints(hkDisplaySemiCircle_VecArr* points)
 {
-    const Vec_de4af0& origin = m_v80;
+    const hkVector4_Vec& origin = m_v80;
     __declspec(align(16)) float step = (m_f94 - m_f90) / (float)m_i9c;
-    Frame_de4af0 local;
+    hkRotation_Frame local;
     local.hkRotation_setAxisAngle(&m_v60, m_f90);
-    Vec_de4af0 x;
+    hkVector4_Vec x;
     _mm_store_ps(&x.m_f00,
                  _mm_mul_ps(_mm_shuffle_ps(_mm_load_ss(&m_f98), _mm_load_ss(&m_f98), 0), _mm_load_ps(&m_v70.m_f00)));
     x.hkVector4_setRotatedDir(&local, &x);
     x.add(origin, x);
     local.hkRotation_setAxisAngle(&m_v60, step);
     int n = m_i9c + 2;
-    Holder_de4af0* h = hkMemoryRouter_getInstance();
+    hkDisplaySemiCircle_Holder* h = hkMemoryRouter_getInstance();
     _ReadWriteBarrier();
     void* alloc = h->m_pAllocator;
     unsigned int cap = points->m_uCap & 0x3fffffffu;
@@ -170,7 +170,7 @@ void ArcSamples_de4af0::hkDisplaySemiCircle_generatePoints(VecArr_de4af0* points
         unsigned int off = 0;
         do
         {
-            Vec_de4af0 y;
+            hkVector4_Vec y;
             _mm_store_ps(&y.m_f00, _mm_sub_ps(_mm_load_ps(&x.m_f00), _mm_load_ps(&m_v80.m_f00)));
             y.hkVector4_setRotatedDir(&local, &y);
             y.add(origin, y);

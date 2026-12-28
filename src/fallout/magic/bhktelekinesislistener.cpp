@@ -9,7 +9,7 @@
 
 extern "C" void __cdecl _Deallocate(void*);
 
-// Calls FUN_00807910, then frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls bhkTelekinesisListener::~bhkTelekinesisListener, then frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x008078e0
 // pdb: bhkTelekinesisListener::`scalar deleting destructor' | bhkTelekinesisListener.obj | retail, vtable slot, high
 void* bhkTelekinesisListener::Destroy(unsigned int flags)
@@ -20,7 +20,7 @@ void* bhkTelekinesisListener::Destroy(unsigned int flags)
     return this;
 }
 
-struct FUN_00807da0_shell
+struct GetMaskedValue0x3fff_Class
 {
     unsigned short m_0006;
     int GetMaskedValue0x3fff();
@@ -28,7 +28,7 @@ struct FUN_00807da0_shell
 
 // @fnv 0x00807da0
 // src: GUESS 0x00807da0 (confidence: medium)
-int FUN_00807da0_shell::GetMaskedValue0x3fff()
+int GetMaskedValue0x3fff_Class::GetMaskedValue0x3fff()
 {
     return *(unsigned short*)((char*)this + 6) & 0x3fff;
 }
@@ -41,35 +41,35 @@ struct DelVirt
     virtual void v2();
     virtual ~DelVirt();
 };
-struct FUN_00807980_shell
+struct bhkTelekinesisListener_View
 {
     void bhkTelekinesisListener_entityDeletedCallback(void*);
 };
-// Calls FUN_00807cb0 on the object at this-4 with apEntity, then deletes that object as a DelVirt.
+// Calls bhkTelekinesisListener_Remove on the object at this-4 with apEntity, then deletes that object as a DelVirt.
 // @fnv 0x00807980
-// src: COMMUNITY 0x00807980
+// src: XBOX_RETAIL_PDB 0x00807980
 // pdb: bhkTelekinesisListener::entityDeletedCallback | bhkTelekinesisListener.obj | retail, upstream name already matches, high
 // pdb params: apEntity
-void FUN_00807980_shell::bhkTelekinesisListener_entityDeletedCallback(void* apEntity)
+void bhkTelekinesisListener_View::bhkTelekinesisListener_entityDeletedCallback(void* apEntity)
 {
     bhkTelekinesisListener_Remove((void*)((char*)this - 4), apEntity);
     delete (DelVirt*)((char*)this - 4);
 }
 
-struct FUN_008079e0_shell
+struct entityDeactivatedCallback_Class
 {
     void bhkTelekinesisListener_Finish(hkpEntity*);
     void bhkTelekinesisListener_entityDeactivatedCallback(hkpEntity* apEntity);
 };
-// If the byte at offset 0x10 of this is set, calls FUN_00807a10 on the object at this-8 with entity.
+// If the byte at offset 0x10 of this is set, calls Finish on the object at this-8 with entity.
 // @fnv 0x008079e0
-// src: COMMUNITY 0x008079e0
+// src: XBOX_DEBUG_PDB 0x008079e0
 // pdb: bhkTelekinesisListener::entityDeactivatedCallback | bhkTelekinesisListener.obj | debug, upstream name already matches, high
 // pdb params: apEntity
-void FUN_008079e0_shell::bhkTelekinesisListener_entityDeactivatedCallback(hkpEntity* apEntity)
+void entityDeactivatedCallback_Class::bhkTelekinesisListener_entityDeactivatedCallback(hkpEntity* apEntity)
 {
     if (*(unsigned char*)((char*)this + 0x10))
-        ((FUN_008079e0_shell*)((char*)this - 8))->bhkTelekinesisListener_Finish(apEntity);
+        ((entityDeactivatedCallback_Class*)((char*)this - 8))->bhkTelekinesisListener_Finish(apEntity);
 }
 
 struct ITopic
@@ -77,55 +77,55 @@ struct ITopic
     virtual void u0();
     virtual int u1(int);
 };
-BSAudio* __cdecl _FUN_00c85750();
+BSAudio* __cdecl hkMemoryRouter_getInstance_00c85750();
 // @fnv 0x00807bf0
 int GetTopicResult(int aiValue)
 {
     int result;
     {
-        ITopic* topic = (ITopic*)_FUN_00c85750()->GetAudioBackendData();
+        ITopic* topic = (ITopic*)hkMemoryRouter_getInstance_00c85750()->GetAudioBackendData();
         result = topic->u1(aiValue);
     }
     return result;
 }
 
-namespace fnv_00807c20 {
-BSAudio* __cdecl _FUN_00c85750();
+namespace fnv_FreeSixteenByteBlock {
+BSAudio* __cdecl hkMemoryRouter_getInstance_00c85750();
 struct UnkTopic
 {
     virtual void F0();
     virtual void F1();
     virtual void F2(void*, int);
 };
-// If a1 is non-null, gets an object from _FUN_00c85750 and calls its F2 with a1 and 16.
+// If a1 is non-null, gets an object from hkMemoryRouter_getInstance_00c85750 and calls its F2 with a1 and 16.
 // @fnv 0x00807c20
-// src: GUESS 0x00807c20 (confidence: low)
-void Object_UpdateFields_00807c20(void* a1)
+// src: GUESS 0x00807c20 (confidence: medium)
+void FreeSixteenByteBlock(void* a1)
 {
     if (a1 != 0)
     {
-        void* v = _FUN_00c85750()->GetAudioBackendData();
+        void* v = hkMemoryRouter_getInstance_00c85750()->GetAudioBackendData();
         ((UnkTopic*)v)->F2(a1, 16);
     }
 }
-}  // namespace fnv_00807c20
+}  // namespace fnv_FreeSixteenByteBlock
 
-struct FUN_00807d10
+struct ConstructHavokArray_Class
 {
     char _00[8];
-    FUN_00807d10();
-    ~FUN_00807d10();
+    ConstructHavokArray_Class();
+    ~ConstructHavokArray_Class();
 };
-struct FUN_00807c50
+struct GetOrCreate_Class
 {
-    FUN_00807d10 m00;
-    FUN_00807d10 m08;
-    FUN_00807c50();
+    ConstructHavokArray_Class m00;
+    ConstructHavokArray_Class m08;
+    GetOrCreate_Class();
 };
-// Default constructor that default-constructs the two FUN_00807d10 members m00 and m08.
+// Default constructor that default-constructs the two ConstructHavokArray_Class members m00 and m08.
 // @fnv 0x00807c50
 // pdb: hkpEntity::ExtendedListeners::ExtendedListeners | bhkTelekinesisListener.obj | debug, object-file run extension, low
-FUN_00807c50::FUN_00807c50()
+GetOrCreate_Class::GetOrCreate_Class()
 {}
 
 // @fnv 0x00807cb0
@@ -141,14 +141,14 @@ void __cdecl bhkTelekinesisListener_Remove(char* listener, hkpEntity* entity)
     entity->RemoveEntityListener(listener ? listener + 8 : 0);
 }
 
-struct Unk_807d10
+struct ConstructHavokArray_Unk
 {
-    Unk_807d10* InitializeFields();
+    ConstructHavokArray_Unk* InitializeFields();
 };
 // Initialises the object: writes 0 at offset 0, 0 at offset 4 and 0x8000 at offset 6, then returns this.
 // @fnv 0x00807d10
 // src: GUESS 0x00807d10 (confidence: medium)
-Unk_807d10* Unk_807d10::InitializeFields()
+ConstructHavokArray_Unk* ConstructHavokArray_Unk::InitializeFields()
 {
     *(int*)this = 0;
     *(short*)((char*)this + 4) = 0;
@@ -156,49 +156,49 @@ Unk_807d10* Unk_807d10::InitializeFields()
     return this;
 }
 
-struct FUN_00807d40_shell
+struct DestroyHavokArray_Class
 {
-    void ForwardCall_00807d40();
-    void ProcessState_00807d60();
+    void DestroyHavokArray();
+    void DeallocateHavokArrayStorage();
 };
 // @fnv 0x00807d40
-// src: GUESS 0x00807d40 (confidence: low)
-void FUN_00807d40_shell::ForwardCall_00807d40()
+// src: GUESS 0x00807d40 (confidence: medium)
+void DestroyHavokArray_Class::DestroyHavokArray()
 {
-    ProcessState_00807d60();
+    DeallocateHavokArrayStorage();
 }
 
-int __cdecl Object_DispatchSizedBlock_00807dc0(int, int, int);
-struct FUN_00807d60_shell
+int __cdecl FreeHavokDwordBlock(int, int, int);
+struct DeallocateHavokArrayStorage_Class
 {
-    void ProcessState_00807d60();
+    void DeallocateHavokArrayStorage();
 };
-// If the high bit of the field at offset 6 is clear, calls FUN_00807dc0 with the int at offset 0, the result of FUN_00807da0, and 0x18.
+// If the high bit of the field at offset 6 is clear, calls FreeHavokDwordBlock with the int at offset 0, the result of GetMaskedValue0x3fff, and 0x18.
 // @fnv 0x00807d60
-// src: GUESS 0x00807d60 (confidence: low)
-void FUN_00807d60_shell::ProcessState_00807d60()
+// src: GUESS 0x00807d60 (confidence: high)
+void DeallocateHavokArrayStorage_Class::DeallocateHavokArrayStorage()
 {
     if ((*(unsigned short*)((char*)this + 6) & 0x8000) == 0)
-        Object_DispatchSizedBlock_00807dc0(*(int*)this, ((FUN_00807da0_shell*)this)->GetMaskedValue0x3fff(), 0x18);
+        FreeHavokDwordBlock(*(int*)this, ((GetMaskedValue0x3fff_Class*)this)->GetMaskedValue0x3fff(), 0x18);
 }
 
-namespace fnv_00807dc0 {
-BSAudio* _FUN_00c85750();
+namespace fnv_FreeHavokDwordBlock {
+BSAudio* hkMemoryRouter_getInstance_00c85750();
 struct Topic
 {
     virtual void m0();
     virtual void m1();
     virtual void m2(int, int);
 };
-// Gets an object from _FUN_00c85750 and calls its virtual m2 with a and b*4.
+// Gets an object from hkMemoryRouter_getInstance_00c85750 and calls its virtual m2 with a and b*4.
 // @fnv 0x00807dc0
-// src: GUESS 0x00807dc0 (confidence: low)
-void Object_DispatchSizedBlock_00807dc0(int aiArg1, int aiArg2)
+// src: GUESS 0x00807dc0 (confidence: medium)
+void FreeHavokDwordBlock(int aiArg1, int aiArg2)
 {
-    void* t = _FUN_00c85750()->GetAudioBackendData();
+    void* t = hkMemoryRouter_getInstance_00c85750()->GetAudioBackendData();
     ((Topic*)t)->m2(aiArg1, aiArg2 * 4);
 }
-}  // namespace fnv_00807dc0
+}  // namespace fnv_FreeHavokDwordBlock
 
 // bhkTelekinesisListener's destructor is implicit: it destroys hkpEntityActivationListener (+0x08),
 // hkpEntityListener (+0x04) and bhkContactListener (+0x00) without storing this class's vftables.
@@ -207,7 +207,7 @@ void Object_DispatchSizedBlock_00807dc0(int aiArg1, int aiArg2)
 // pdb: bhkTelekinesisListener::~bhkTelekinesisListener | bhkTelekinesisListener.obj | debug, upstream name already matches, high
 
 // ---------------------------------------------------------------------------
-// GetOrCreate807c50 - the lazy "get or create" accessor of hkpEntity's
+// GetOrCreate - the lazy "get or create" accessor of hkpEntity's
 // extended listeners at +0x214.
 //
 // The original is an /Od /EHsc /GS member function:
@@ -219,32 +219,32 @@ void Object_DispatchSizedBlock_00807dc0(int aiArg1, int aiArg2)
 //   ... return this->m_214;
 //
 // The allocation and the construction are ONE new-expression: MSVC calls the
-// class-scope allocation function with sizeof(FUN_00807c50) == 0x10, and then
+// class-scope allocation function with sizeof(GetOrCreate_Class) == 0x10, and then
 // - only when the allocation did not return null - calls the constructor on the
 // fresh memory and keeps ITS return value (the pointer) as the value of the
-// new-expression.  Because FUN_00807c50 owns a sub-object with a non-trivial
+// new-expression.  Because GetOrCreate_Class owns a sub-object with a non-trivial
 // destructor, the new-expression needs an exception frame, which is where the
 // `mov dword ptr [ebp-4],0` / `mov dword ptr [ebp-4],-1` state variable and
 // the /GS cookie come from.
 // ---------------------------------------------------------------------------
 
-// The 8-byte sub-object of FUN_00807c50 (a non-trivial destructor is what
+// The 8-byte sub-object of GetOrCreate_Class (a non-trivial destructor is what
 // forces the exception frame of the constructor and of the new-expression).
-struct FNV_807d10
+struct ConstructHavokArray_FNV
 {
     int m_000;
     short m_004;
     short m_006;
-    FNV_807d10();
-    ~FNV_807d10();
+    ConstructHavokArray_FNV();
+    ~ConstructHavokArray_FNV();
 };
 
 // The 16-byte object that is allocated and constructed by the accessor.
-struct FNV_807c50
+struct GetOrCreate_FNV
 {
-    FNV_807d10 m_00;
-    FNV_807d10 m_08;
-    FNV_807c50();
+    ConstructHavokArray_FNV m_00;
+    ConstructHavokArray_FNV m_08;
+    GetOrCreate_FNV();
 
     // The game's own heap helper; the class-scope allocation function is
     // what the original's "push 0x10 / call 0x807bf0" pair is.
@@ -257,35 +257,35 @@ struct FNV_807c50
 // Returns the extended listeners, allocating them first if needed.
 // Kept here because hkpEntity does not yet declare the accessor.
 // @fnv 0x00807b50
-FNV_807c50* __fastcall GetOrCreate807c50(hkpEntity* entity)
+GetOrCreate_FNV* __fastcall GetOrCreate(hkpEntity* entity)
 {
     if (entity->m_extendedListeners == 0)
     {
-        entity->m_extendedListeners = reinterpret_cast<hkpEntityExtendedListeners*>(new FNV_807c50());
+        entity->m_extendedListeners = reinterpret_cast<hkpEntityExtendedListeners*>(new GetOrCreate_FNV());
     }
-    return reinterpret_cast<FNV_807c50*>(entity->m_extendedListeners);
+    return reinterpret_cast<GetOrCreate_FNV*>(entity->m_extendedListeners);
 }
 
 namespace TelekinesisRemovalDetail {
 struct ActivationArray
 {
     unsigned int __thiscall GetShortAtOffset4();
-    FUN_008079e0_shell*& __thiscall NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(unsigned int index);
+    entityDeactivatedCallback_Class*& __thiscall NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(unsigned int index);
 };
 
 extern "C" hkpEntity* __fastcall Bipedanim_GetReferenceFlagsOrZero(void* body);
 
-extern "C" int DAT_0119d900;
-extern "C" int DAT_011a0eac;
+extern "C" int RTTI_hkpEntityActivationListener;
+extern "C" int RTTI_bhkTelekinesisListener;
 
 extern "C" void* __cdecl FNV_DynamicCast(void* object, unsigned long displacement, unsigned int sourceType,
                                          unsigned int targetType, unsigned int flags);
 
 }
 
-// Iterates activation listeners on the hkpEntity and calls FUN_00807a10 on any that are telekinesis shells.
+// Iterates activation listeners on the hkpEntity and calls Finish on any that are telekinesis shells.
 // @fnv 0x00807ac0
-// src: XBOX_PDB 0x00807ac0
+// src: XBOX_RETAIL_PDB 0x00807ac0
 // pdb: bhkTelekinesisListener::RemoveTelekinesisListeners | bhkTelekinesisListener.obj | retail, upstream name already matches, high
 // pdb params: apBody
 // pdb locals: pbody, i, ptl, pl
@@ -296,17 +296,17 @@ void __cdecl bhkTelekinesisListener_RemoveTelekinesisListeners(void* apBody)
     {
         int index;
         for (index = 0; index < (int)reinterpret_cast<ActivationArray*>(
-                                    GetOrCreate807c50(entity))
+                                    GetOrCreate(entity))
                                     ->GetShortAtOffset4();
              ++index)
         {
-            FUN_008079e0_shell* listener =
-                reinterpret_cast<ActivationArray*>(GetOrCreate807c50(entity))
+            entityDeactivatedCallback_Class* listener =
+                reinterpret_cast<ActivationArray*>(GetOrCreate(entity))
                     ->NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt((unsigned int)index);
             {
-                FUN_008079e0_shell* telekinesis = reinterpret_cast<FUN_008079e0_shell*>(
-                    FNV_DynamicCast(listener, 0, reinterpret_cast<unsigned int>(&DAT_0119d900),
-                                    reinterpret_cast<unsigned int>(&DAT_011a0eac), 0));
+                entityDeactivatedCallback_Class* telekinesis = reinterpret_cast<entityDeactivatedCallback_Class*>(
+                    FNV_DynamicCast(listener, 0, reinterpret_cast<unsigned int>(&RTTI_hkpEntityActivationListener),
+                                    reinterpret_cast<unsigned int>(&RTTI_bhkTelekinesisListener), 0));
                 if (telekinesis != 0)
                 {
                     telekinesis->bhkTelekinesisListener_Finish(entity);
@@ -461,12 +461,12 @@ struct TelekinesisFinishReceiver : ::bhkTelekinesisListener
     void bhkTelekinesisListener_Finish(::hkpEntity* apEntity);
 };
 
-extern "C" int DAT_01186044;
-extern "C" int DAT_0119ba28;
+extern "C" int RTTI_NiAVObject;
+extern "C" int RTTI_BSFadeNode;
 
-// If pRef is set, casts its v116() result and calls FUN_00b4dec0(2) on success; then calls FUN_00626cb0, FUN_00807cb0, and deletes this receiver.
+// If pRef is set, casts its v116() result and calls BSFadeNode_SetLODMultType(2) on success; then calls SetCollisionFilter, bhkTelekinesisListener_Remove, and deletes this receiver.
 // @fnv 0x00807a10
-// src: XBOX_PDB 0x00807a10
+// src: XBOX_RETAIL_PDB 0x00807a10
 // pdb: bhkTelekinesisListener::Finish | bhkTelekinesisListener.obj | retail, upstream name already matches, high
 // pdb params: apEntity
 // pdb locals: pavlod, pav
@@ -480,7 +480,7 @@ void TelekinesisFinishReceiver::bhkTelekinesisListener_Finish(::hkpEntity* apEnt
         pav = pRef->v116();
 
         pavlod = static_cast<TelekinesisFadeNodeView*>(::TelekinesisRemovalDetail::FNV_DynamicCast(
-            pav, 0, reinterpret_cast<unsigned int>(&DAT_01186044), reinterpret_cast<unsigned int>(&DAT_0119ba28), 0));
+            pav, 0, reinterpret_cast<unsigned int>(&RTTI_NiAVObject), reinterpret_cast<unsigned int>(&RTTI_BSFadeNode), 0));
 
         if (pavlod)
             pavlod->BSFadeNode_SetLODMultType(2);

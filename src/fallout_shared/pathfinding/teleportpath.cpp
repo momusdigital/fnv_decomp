@@ -8,12 +8,12 @@
 typedef char _sizecheck_TeleportPath[sizeof(PathingPath) == 56 ? 1 : -1];
 #endif
 #line 7
-struct FUN_006f4990_shell : public PathingPath
+struct Clear_Class : public PathingPath
 {
     void TeleportPath_Clear();
 };
 
-struct GlobalObject_00869f00
+struct ConstructNavMeshArray_GlobalObject
 {
     void Clear(bool);
 };
@@ -21,10 +21,10 @@ struct GlobalObject_00869f00
 // @fnv 0x006f4990
 // src: XBOX_RETAIL_PDB 0x006f4990
 // pdb: TeleportPath::Clear | TeleportPath.obj | retail, call graph (shared callers), high
-void FUN_006f4990_shell::TeleportPath_Clear()
+void Clear_Class::TeleportPath_Clear()
 {
-    ((GlobalObject_00869f00*)this)->Clear(true);
-    ((GlobalObject_00869f00*)((char*)this + 0x10))->Clear(true);
+    ((ConstructNavMeshArray_GlobalObject*)this)->Clear(true);
+    ((ConstructNavMeshArray_GlobalObject*)((char*)this + 0x10))->Clear(true);
 }
 
 struct Elem16
@@ -56,59 +56,61 @@ unsigned int Arr16::AppendElement(const Elem16* aPath)
     return idx;
 }
 
-struct FUN_006f4b40
+struct BSSimpleArray_ParentSpaceNode_1024_View
 {
     char pad[16];
-    ~FUN_006f4b40();
+    ~BSSimpleArray_ParentSpaceNode_1024_View();
 };
-struct FUN_006f4b90
+struct BSSimpleArray_TeleportLink_1024_View
 {
     char pad[16];
-    ~FUN_006f4b90();
+    ~BSSimpleArray_TeleportLink_1024_View();
 };
-struct FUN_006f4930
+struct TeleportPath_View
 {
-    FUN_006f4b40 m1;
-    FUN_006f4b90 m2;
-    ~FUN_006f4930();
+    BSSimpleArray_ParentSpaceNode_1024_View m1;
+    BSSimpleArray_TeleportLink_1024_View m2;
+    ~TeleportPath_View();
 };
 // @fnv 0x006f4930
+// src: XBOX_DEBUG_PDB 0x006f4930
 // pdb: TeleportPath::~TeleportPath | TeleportPath.obj | debug, call graph, medium
-FUN_006f4930::~FUN_006f4930()
+TeleportPath_View::~TeleportPath_View()
 {}
 
-struct FUN_006f4b10 : FUN_006f4b40
+struct BSSimpleArray_ParentSpaceNode_1024 : BSSimpleArray_ParentSpaceNode_1024_View
 {
-    FUN_006f4b10();
+    BSSimpleArray_ParentSpaceNode_1024();
 };
-struct FUN_006f4b60 : FUN_006f4b90
+struct ConstructTeleportLinkArray_Class : BSSimpleArray_TeleportLink_1024_View
 {
-    FUN_006f4b60();
+    ConstructTeleportLinkArray_Class();
 };
-struct FUN_006815c0
+struct GetItem_Class_006815c0
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_006815c0();
+    GetItem_Class_006815c0();
 };
-struct FUN_006f48b0
+struct TeleportPath
 {
-    FUN_006f4b10 first;
-    FUN_006f4b60 second;
-    FUN_006815c0 third;
-    FUN_006815c0 fourth;
-    FUN_006f48b0();
+    BSSimpleArray_ParentSpaceNode_1024 first;
+    ConstructTeleportLinkArray_Class second;
+    GetItem_Class_006815c0 third;
+    GetItem_Class_006815c0 fourth;
+    TeleportPath();
 };
 // Default constructor: initialises the first, second, third and fourth members in order.
 // @fnv 0x006f48b0
+// src: XBOX_DEBUG_PDB 0x006f48b0
 // pdb: TeleportPath::TeleportPath | TeleportPath.obj | debug, call graph, medium
-FUN_006f48b0::FUN_006f48b0() : first(), second(), third(), fourth()
+TeleportPath::TeleportPath() : first(), second(), third(), fourth()
 {}
 
 #include <windows.h>
 // @fnv 0x0040b460
-// src: COMMUNITY 0x0040b460
+// src: XBOX_DEBUG_PDB 0x0040b460
 // pdb: NiAtomicIncrement | MagicItem.obj | debug, call graph, medium
 // pdb params: i32Value
 void NiAtomicIncrement_0040b460(unsigned int* aui32Value)

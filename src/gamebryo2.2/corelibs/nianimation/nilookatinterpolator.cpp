@@ -12,25 +12,26 @@
 // src/gamebryo2.2/corelibs/nianimation/nilookatinterpolator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilookatinterpolator.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern "C" void* g_011f3f90;
+extern "C" void* g_kRollTrackRTTI;
 
 // @fnv 0x00a4be10
 const NiRTTI* NiLookAtInterpolator::GetRTTI() const
 {
-    return (const NiRTTI*)&g_011f3f90;
+    return (const NiRTTI*)&g_kRollTrackRTTI;
 }
 
-extern "C" void __cdecl FUN_00a4be20();
-extern "C" void __cdecl __Dummy_00b6fef0(void* p, unsigned int flags);
+extern "C" void __cdecl NiLookAtInterpolator_Destruct();
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* p, unsigned int flags);
 
 // @fnv 0x00a4c5c0
+// src: EXE 0x00a4c5c0
 // pdb: NiLookAtInterpolator::`scalar deleting destructor' | NiLookAtInterpolator.obj | retail, object-file gap fill, high
-void* __thiscall NiLookAtInterpolator::FUN_00a4c5c0(unsigned int flags)
+void* __thiscall NiLookAtInterpolator::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a4be20();
+    NiLookAtInterpolator_Destruct();
     if (flags & 1)
     {
-        __Dummy_00b6fef0(this, 0x44);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0x44);
     }
     return this;
 }
@@ -57,6 +58,7 @@ struct CloningProcess
 };
 
 // @fnv 0x00a4bb80
+// src: XBOX_RETAIL_PDB 0x00a4bb80
 // pdb: NiLookAtInterpolator::ProcessClone | NiLookAtInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: bCloned, pkClone, pkDest
@@ -107,6 +109,7 @@ struct BaseInterp
 };
 
 // @fnv 0x00a4bbe0
+// src: XBOX_RETAIL_PDB 0x00a4bbe0
 // pdb: NiLookAtInterpolator::RegisterStreamables | NiLookAtInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: ui
@@ -133,7 +136,7 @@ bool __thiscall NiLookAtInterpolator::RegisterStreamables(NiStream& arStream)
 inline void* operator new(unsigned int, NiLookAtInterpolator* p) throw() { return p; }
 
 // @fnv 0x00a4c5a0
-// src: EXE 0x00a4c5a0
+// src: XBOX_RETAIL_PDB 0x00a4c5a0
 // pdb: NiLookAtInterpolator::CreateObject | NiLookAtInterpolator.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiLookAtInterpolator_CreateObject()
@@ -146,6 +149,7 @@ void* __cdecl NiLookAtInterpolator_CreateObject()
 
 // Iterates three pointers starting at offset 0x38 and calls v47 on each non-null one.
 // @fnv 0x00a4b900
+// src: XBOX_RETAIL_PDB 0x00a4b900
 // pdb: NiLookAtInterpolator::Collapse | NiLookAtInterpolator.obj | retail, upstream name already matches, high
 // pdb locals: ui
 void NiLookAtInterpolator::Collapse()
@@ -163,6 +167,7 @@ void NiLookAtInterpolator::Collapse()
 
 // Calls the two-float virtual method on each of the three NiInterpolator pointers stored at offset 0x38, skipping null entries.
 // @fnv 0x00a4b9f0
+// src: XBOX_RETAIL_PDB 0x00a4b9f0
 // pdb: NiLookAtInterpolator::GuaranteeTimeRange | NiLookAtInterpolator.obj | retail, object-file gap fill, high
 // pdb params: fStartTime, fEndTime
 // pdb locals: ui
@@ -177,12 +182,13 @@ void __thiscall NiLookAtInterpolator::SetActiveTimeRange(float fStartTime, float
     }
 }
 
-extern "C" const float g_01098b04;
-extern "C" const float g_01015f5c;
-extern "C" const double g_010231b0;
-extern "C" const double g_010241b0;
+extern "C" const float kFloat_3p40282e38;
+extern "C" const float g_fMaxFallDistance80F;
+extern "C" const double kDouble_3p40282e38;
+extern "C" const double kDouble_m3p40282e38;
 
 // @fnv 0x00a4b930
+// src: XBOX_RETAIL_PDB 0x00a4b930
 // pdb: NiLookAtInterpolator::GetActiveTimeRange | NiLookAtInterpolator.obj | retail, object-file gap fill, high
 // pdb params: fBeginKeyTime, fEndKeyTime
 // pdb locals: ui, fBegin, fEnd
@@ -190,8 +196,8 @@ void __thiscall NiLookAtInterpolator::GetItemsRange(float* fBeginKeyTime, float*
 {
     float a;
     float b;
-    *fBeginKeyTime = g_01098b04;
-    *fEndKeyTime = g_01015f5c;
+    *fBeginKeyTime = kFloat_3p40282e38;
+    *fEndKeyTime = g_fMaxFallDistance80F;
     NiInterpolator** pp = m_aspInterpolators;
     unsigned int n = 3;
     do
@@ -210,16 +216,16 @@ void __thiscall NiLookAtInterpolator::GetItemsRange(float* fBeginKeyTime, float*
         }
         ++pp;
     } while (--n != 0);
-    if (*fBeginKeyTime == g_010231b0 && *fEndKeyTime == g_010241b0)
+    if (*fBeginKeyTime == kDouble_3p40282e38 && *fEndKeyTime == kDouble_m3p40282e38)
     {
         *fBeginKeyTime = 0.0f;
         *fEndKeyTime = 0.0f;
     }
 }
 
-extern "C" void* g_0109b220;
-extern "C" void* g_011f49e0;
-void* __cdecl FUN_00a5b690(void* p);
+extern "C" void* ms_pcEmptyString_0109b220;
+extern "C" void* g_kEmptyFixedString;
+void* __cdecl NiGlobalStringTable_AddString(void* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* pTarget);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* pTarget);
 
@@ -231,6 +237,7 @@ struct RegObj
 };
 
 // @fnv 0x00a4bae0
+// src: XBOX_RETAIL_PDB 0x00a4bae0
 // pdb: NiLookAtInterpolator::SetUpDependencies | NiLookAtInterpolator.obj | retail, object-file gap fill, high
 // pdb locals: pcName
 bool __fastcall ResolveLookAtName(NiLookAtInterpolator* self)
@@ -239,27 +246,27 @@ bool __fastcall ResolveLookAtName(NiLookAtInterpolator* self)
     void* p = pRegObj->m_08;
     if (p != 0)
     {
-        char* pNewHandle = (char*)FUN_00a5b690(p);
+        char* pNewHandle = (char*)NiGlobalStringTable_AddString(p);
         long(__stdcall * pfnDecrement)(volatile long*) = InterlockedDecrement;
         if (self->m_kLookAtName.m_kHandle != pNewHandle)
         {
-            if (pNewHandle != g_0109b220)
+            if (pNewHandle != ms_pcEmptyString_0109b220)
                 (void)InterlockedIncrement((volatile long*)((char*)pNewHandle - 8));
-            if (self->m_kLookAtName.m_kHandle != g_0109b220)
+            if (self->m_kLookAtName.m_kHandle != ms_pcEmptyString_0109b220)
                 (void)pfnDecrement((volatile long*)((char*)self->m_kLookAtName.m_kHandle - 8));
             self->m_kLookAtName.m_kHandle = pNewHandle;
         }
-        if (pNewHandle != g_0109b220)
+        if (pNewHandle != ms_pcEmptyString_0109b220)
             (void)pfnDecrement((volatile long*)((char*)pNewHandle - 8));
         self->m_pkLookAt = 0;
         return true;
     }
-    char* pFallbackHandle = (char*)g_011f49e0;
+    char* pFallbackHandle = (char*)g_kEmptyFixedString;
     if (self->m_kLookAtName.m_kHandle != pFallbackHandle)
     {
-        if (pFallbackHandle != g_0109b220)
+        if (pFallbackHandle != ms_pcEmptyString_0109b220)
             (void)InterlockedIncrement((volatile long*)((char*)pFallbackHandle - 8));
-        if (self->m_kLookAtName.m_kHandle != g_0109b220)
+        if (self->m_kLookAtName.m_kHandle != ms_pcEmptyString_0109b220)
             (void)InterlockedDecrement((volatile long*)((char*)self->m_kLookAtName.m_kHandle - 8));
         self->m_kLookAtName.m_kHandle = pFallbackHandle;
     }
@@ -288,6 +295,7 @@ class A4BC40Base
 };
 
 // @fnv 0x00a4bc40
+// src: XBOX_RETAIL_PDB 0x00a4bc40
 // pdb: NiLookAtInterpolator::IsEqual | NiLookAtInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest, ui, pkDestInterp, pkInterp
@@ -322,6 +330,7 @@ bool NiLookAtInterpolator::IsEqual(NiObject* apObject) const
 }
 
 // @fnv 0x00a4c5e0
+// src: XBOX_RETAIL_PDB 0x00a4c5e0
 // pdb: NiLookAtInterpolator::CreateClone | NiLookAtInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -329,7 +338,7 @@ NiObject* NiLookAtInterpolator::MakeClone(CloningProcess& kCloning)
 {
     NiLookAtInterpolator* allocated = static_cast<NiLookAtInterpolator*>(NiLookAtInterpolator::operator new(0x44));
     NiLookAtInterpolator* node = allocated ? ::new (allocated) NiLookAtInterpolator(0, 0, 0) : 0;
-    CopyMembers_00a4c4b0(node, kCloning);
+    CopyMembers(node, kCloning);
     return node;
 }
 
@@ -341,8 +350,8 @@ struct Arg_b9286
     unsigned short m0a;
     unsigned short m0c;
     unsigned short m0e;
-    void __thiscall FUN_0096ad30(unsigned int n);
-    void __thiscall FUN_0096ae90(unsigned int n, void** out);
+    void __thiscall NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int n);
+    void __thiscall SetAt_0096ae90(unsigned int n, void** out);
 };
 
 struct Holder_b9286
@@ -380,11 +389,12 @@ struct Obj_b9286
     virtual void Visit(Arg_b9286* a);
 };
 
-extern "C" void* g_011f3f90;
+extern "C" void* g_kRollTrackRTTI;
 extern "C" void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* p);
 extern "C" void* __cdecl NiGetViewerString_00a7d5a0(const char* pcPrefix, void* pvValue);
 
 // @fnv 0x00a4c780
+// src: XBOX_RETAIL_PDB 0x00a4c780
 // pdb: NiLookAtInterpolator::GetViewerStrings | NiLookAtInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: ui
@@ -392,22 +402,22 @@ void NiLookAtInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     Arg_b9286* a = (Arg_b9286*)pkStrings;
     ((Holder_b9286*)this)->NiInterpolator_GetViewerStrings(a);
-    void* p = NiViewerStrings_NiGetViewerString_Title(g_011f3f90);
+    void* p = NiViewerStrings_NiGetViewerString_Title(g_kRollTrackRTTI);
     unsigned int b = a->m0a;
     unsigned int c = a->m08;
     if (b >= c)
     {
-        a->FUN_0096ad30((unsigned int)a->m0e + b);
+        a->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize((unsigned int)a->m0e + b);
     }
-    a->FUN_0096ae90(b, &p);
+    a->SetAt_0096ae90(b, &p);
     p = NiGetViewerString_00a7d5a0("m_pkLookAt", m_pkLookAt);
     b = a->m0a;
     c = a->m08;
     if (b >= c)
     {
-        a->FUN_0096ad30((unsigned int)a->m0e + b);
+        a->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize((unsigned int)a->m0e + b);
     }
-    a->FUN_0096ae90(b, &p);
+    a->SetAt_0096ae90(b, &p);
     reinterpret_cast<Holder_b9286*>(&m_kTransformValue)->NiQuatTransform_GetViewerStrings(a);
     Obj_b9286** pp = (Obj_b9286**)m_aspInterpolators;
     for (unsigned int i = 3; i != 0; --i)
@@ -421,12 +431,12 @@ void NiLookAtInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
     }
 }
 
-namespace fnv_00eea6d0 { extern char* EmptyFS; }
-using fnv_00eea6d0::EmptyFS;
+namespace fnv_SetLookAtName { extern char* EmptyFS; }
+using fnv_SetLookAtName::EmptyFS;
 
 // Assigns kName's handle to the interpolator's name field, incrementing the new string's refcount and decrementing the old one's.
 // @fnv 0x00eea6d0
-// src: COMMUNITY 0x00eea6d0
+// src: XBOX_DEBUG_PDB 0x00eea6d0
 // pdb: NiLookAtInterpolator::SetLookAtName | NiLookAtInterpolator.obj | debug, upstream name already matches, high
 // pdb params: kName
 void NiLookAtInterpolator::SetLookAtName(const NiFixedString& kName)
@@ -527,6 +537,7 @@ inline WriteStream* NiStream::GetWriter()
 
 // Loads the blend from the stream: base interpolator data, flags, target, name (version-dependent), transform, and three ref objects.
 // @fnv 0x00a4c630
+// src: XBOX_RETAIL_PDB 0x00a4c630
 // pdb: NiLookAtInterpolator::LoadBinary | NiLookAtInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: ui
@@ -573,6 +584,7 @@ struct Interpolator341
 
 // Serializes the LookAt's flags, target link, target name, transform and three interpolator links to the stream.
 // @fnv 0x00a4c700
+// src: XBOX_RETAIL_PDB 0x00a4c700
 // pdb: NiLookAtInterpolator::SaveBinary | NiLookAtInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: ui
@@ -589,23 +601,23 @@ void NiLookAtInterpolator::SaveBinary(NiStream& kStream)
 }
 
 #include <windows.h>
-struct S_00a4ba30_Ref
+struct NiLookAtInterpolator_Ref
 {
     virtual void v00();
     virtual void v01();
     LONG unk04;
 };
 
-struct S_00a4ba30_Ptr
+struct NiLookAtInterpolator_Ptr
 {
-    S_00a4ba30_Ref* m_p;
+    NiLookAtInterpolator_Ref* m_p;
     operator NiInterpolator*() const
     {
         return (NiInterpolator*)m_p;
     }
-    S_00a4ba30_Ptr& operator=(S_00a4ba30_Ref* p)
+    NiLookAtInterpolator_Ptr& operator=(NiLookAtInterpolator_Ref* p)
     {
-        S_00a4ba30_Ref* old = m_p;
+        NiLookAtInterpolator_Ref* old = m_p;
         if (old != p)
         {
             if (old)
@@ -621,8 +633,9 @@ struct S_00a4ba30_Ptr
     }
 };
 
-// Calls FUN_00a57050 with the two floats, then assigns each non-null unk38[i] entry's v50 result to the corresponding entry in r.
+// Calls GetSequenceInterpolator with the two floats, then assigns each non-null unk38[i] entry's v50 result to the corresponding entry in r.
 // @fnv 0x00a4ba30
+// src: XBOX_RETAIL_PDB 0x00a4ba30
 // pdb: NiLookAtInterpolator::GetSequenceInterpolator | NiLookAtInterpolator.obj | retail, object-file gap fill, high
 // pdb params: fStartTime, fEndTime
 // pdb locals: pkSeqInterp, ui
@@ -631,23 +644,23 @@ NiInterpolator* __thiscall NiLookAtInterpolator::CloneForTimeRange(float fStartT
     NiLookAtInterpolator* pResult = (NiLookAtInterpolator*)NiInterpolator::CloneForTimeRange(fStartTime, fEndTime);
     for (int i = 0; i < 3; i++)
     {
-        if (((S_00a4ba30_Ptr*)m_aspInterpolators)[i])
-            ((S_00a4ba30_Ptr*)pResult->m_aspInterpolators)[i] = (S_00a4ba30_Ref*)((NiInterpolator*)((S_00a4ba30_Ptr*)m_aspInterpolators)[i])->CloneForTimeRange(fStartTime, fEndTime);
+        if (((NiLookAtInterpolator_Ptr*)m_aspInterpolators)[i])
+            ((NiLookAtInterpolator_Ptr*)pResult->m_aspInterpolators)[i] = (NiLookAtInterpolator_Ref*)((NiInterpolator*)((NiLookAtInterpolator_Ptr*)m_aspInterpolators)[i])->CloneForTimeRange(fStartTime, fEndTime);
     }
     return pResult;
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
-extern int DAT_0109b220;
-extern int DAT_011a8400;
-extern int DAT_011a8404;
-extern int DAT_011a8408;
-extern int DAT_011f3704;
-extern int DAT_011f3708;
-extern int DAT_011f370c;
-extern int DAT_011f3710;
-extern float DAT_01096b8c;
+extern int ms_pcEmptyString_0109b220_2;
+extern int g_kDefaultTranslate;
+extern int g_fInvalidTranslateY;
+extern int g_fInvalidTranslateZ;
+extern int g_kDefaultRotate;
+extern int g_fInvalidRotateX;
+extern int g_fInvalidRotateY;
+extern int g_fInvalidRotateZ;
+extern float kInvalidTransformValue_01096b8c;
 
 struct RefObj
 {
@@ -685,17 +698,18 @@ struct SmartPtr
 // Preserve the bitwise default values used by the look-at constructor.
 __declspec(nothrow) inline NiQuatTransform::NiQuatTransform()
 {
-    *(int*)&m_kTranslate = DAT_011a8400;
-    *(int*)&y = DAT_011a8404;
-    *(int*)&z = DAT_011a8408;
-    *(int*)&m_kRotate = DAT_011f3704;
-    *(int*)&qy = DAT_011f3708;
-    *(int*)&qz = DAT_011f370c;
-    *(int*)&qw = DAT_011f3710;
-    m_fScale = DAT_01096b8c;
+    *(int*)&m_kTranslate = g_kDefaultTranslate;
+    *(int*)&y = g_fInvalidTranslateY;
+    *(int*)&z = g_fInvalidTranslateZ;
+    *(int*)&m_kRotate = g_kDefaultRotate;
+    *(int*)&qy = g_fInvalidRotateX;
+    *(int*)&qz = g_fInvalidRotateY;
+    *(int*)&qw = g_fInvalidRotateZ;
+    m_fScale = kInvalidTransformValue_01096b8c;
 }
 
 // @fnv 0x00a4bcf0
+// src: XBOX_RETAIL_PDB 0x00a4bcf0
 // pdb: NiLookAtInterpolator::NiLookAtInterpolator | NiLookAtInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkLookAt, eAxis, bFlip
 NiLookAtInterpolator::NiLookAtInterpolator(unsigned int pkLookAt, unsigned int eAxis, bool bFlip)
@@ -713,13 +727,13 @@ NiLookAtInterpolator::NiLookAtInterpolator(unsigned int pkLookAt, unsigned int e
 }
 
 extern "C" void _ReadWriteBarrier(void);
-const float DAT_01015f5c = -3.4028234663852886e38f;
-const float DAT_01017d00 = 0.0010000000474974513f;
-const float DAT_01098c00 = 1.0010000467300415f;
-const double DAT_01098bf8 = 0.9990000128746033;
-const float DAT_01098bf0 = -1.0010000467300415f;
-const double DAT_01098be8 = -0.9990000128746033;
-const double DAT_010241b0 = -3.4028234663852886e38;
+const float g_fMaxFallDistance80F_01015f5c = -3.4028234663852886e38f;
+const float kFloat_0p001_01017d00 = 0.0010000000474974513f;
+const float kLookAtOneUpperBound = 1.0010000467300415f;
+const double kLookAtOneLowerBound = 0.9990000128746033;
+const float kLookAtNegativeOneLowerBound = -1.0010000467300415f;
+const double kLookAtNegativeOneUpperBound = -0.9990000128746033;
+const double kDouble_m3p40282e38_010241b0 = -3.4028234663852886e38;
 struct LookNode;
 struct LookVector
 {
@@ -793,10 +807,10 @@ struct LookVector
 struct LookMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    LookVector FUN_004b4500(const LookVector&) const;
-    LookMatrix FUN_00a588a0(const LookMatrix&) const;
-    LookMatrix FUN_0043f8d0(const LookMatrix&) const;
-    void FUN_004a0c90(float);
+    LookVector Transform_004b4500(const LookVector&) const;
+    LookMatrix TransposeTimes(const LookMatrix&) const;
+    LookMatrix Multiply_0043f8d0(const LookMatrix&) const;
+    void NiMatrix3_MakeZRotation(float);
     void Identity()
     {
         m00 = 1.0f;
@@ -831,7 +845,7 @@ struct LookMatrix
 struct LookQuaternion
 {
     float w, x, y, z;
-    void FUN_00a6df40(const LookMatrix&);
+    void FromRotation(const LookMatrix&);
 };
 struct LookTransform
 {
@@ -840,13 +854,13 @@ struct LookTransform
     float scale;
     void Invalid()
     {
-        translation.x = DAT_01015f5c;
-        rotation.x = DAT_01015f5c;
-        scale = DAT_01015f5c;
+        translation.x = g_fMaxFallDistance80F_01015f5c;
+        rotation.x = g_fMaxFallDistance80F_01015f5c;
+        scale = g_fMaxFallDistance80F_01015f5c;
     }
     bool IsInvalid() const
     {
-        return scale == DAT_010241b0 && rotation.x == DAT_010241b0 && translation.x == DAT_010241b0;
+        return scale == kDouble_m3p40282e38_010241b0 && rotation.x == kDouble_m3p40282e38_010241b0 && translation.x == kDouble_m3p40282e38_010241b0;
     }
 };
 struct LookNode
@@ -874,22 +888,23 @@ struct LookNode
     LookVector worldPosition;
     float worldScale;
 };
-extern const LookMatrix DAT_011a9448;
-extern const LookVector DAT_011a9478, DAT_011a9484;
+extern const LookMatrix IDENTITY_011a9448_2;
+extern const LookVector xg_11a9478_011a9478, xkUp_011a9484;
 
 inline void NiQuatTransform::MakeInvalid()
 {
-    m_kTranslate = DAT_01015f5c;
-    qy = DAT_01015f5c;
-    m_fScale = DAT_01015f5c;
+    m_kTranslate = g_fMaxFallDistance80F_01015f5c;
+    qy = g_fMaxFallDistance80F_01015f5c;
+    m_fScale = g_fMaxFallDistance80F_01015f5c;
 }
 inline bool NiQuatTransform::IsInvalid() const
 {
-    return m_fScale == DAT_010241b0 && qy == DAT_010241b0 && m_kTranslate == DAT_010241b0;
+    return m_fScale == kDouble_m3p40282e38_010241b0 && qy == kDouble_m3p40282e38_010241b0 && m_kTranslate == kDouble_m3p40282e38_010241b0;
 }
 
 // Computes the look-at transform for a node by calculating world position, orientation toward target, and optional roll/scale, storing the result in output.
 // @fnv 0x00a4bec0
+// src: XBOX_RETAIL_PDB 0x00a4bec0
 // pdb: NiLookAtInterpolator::Update | NiLookAtInterpolator.obj | retail, object-file gap fill, high
 // pdb params: fTime, pkInterpTarget, kValue
 // pdb locals: kParentWorldRot, kTargetWorldPos, pkParent, kLocalTranslate, pkScaleInterp, pkTranslateInterp, kQuatValue, kMyWorldPos, pkTarget, kRot, kAt, pkRollInterp, kRight, kUp, fDot, fRoll, roll, fScale
@@ -924,31 +939,31 @@ bool NiLookAtInterpolator::UpdateTransform(float fTime, NiObjectNET* pkInterpTar
     {
         mParentRotation = parent->worldRotation;
         float parentScale = parent->worldScale;
-        worldPosition = parent->worldPosition + mParentRotation.FUN_004b4500(localPosition) * parentScale;
+        worldPosition = parent->worldPosition + mParentRotation.Transform_004b4500(localPosition) * parentScale;
     }
     else
     {
-        mParentRotation = DAT_011a9448;
+        mParentRotation = IDENTITY_011a9448_2;
         worldPosition = localPosition;
     }
     LookVector vDirection = vTargetPosition - worldPosition;
     LookMatrix rotation;
-    if (vDirection.SquaredLength() < DAT_01017d00)
+    if (vDirection.SquaredLength() < kFloat_0p001_01017d00)
         rotation.Identity();
     else
     {
         vDirection.Unitize_004a0c10();
         LookVector vUp;
         float projection;
-        if ((vDirection.z < DAT_01098c00 && vDirection.z > DAT_01098bf8) ||
-            (vDirection.z > DAT_01098bf0 && vDirection.z < DAT_01098be8))
+        if ((vDirection.z < kLookAtOneUpperBound && vDirection.z > kLookAtOneLowerBound) ||
+            (vDirection.z > kLookAtNegativeOneLowerBound && vDirection.z < kLookAtNegativeOneUpperBound))
         {
-            vUp = DAT_011a9478;
+            vUp = xg_11a9478_011a9478;
             projection = vDirection.y;
         }
         else
         {
-            vUp = DAT_011a9484;
+            vUp = xkUp_011a9484;
             projection = vDirection.z;
         }
         vUp -= vDirection * projection;
@@ -976,7 +991,7 @@ bool NiLookAtInterpolator::UpdateTransform(float fTime, NiObjectNET* pkInterpTar
             rotation.Column2(vDirection);
             break;
         }
-        rotation = mParentRotation.FUN_00a588a0(rotation);
+        rotation = mParentRotation.TransposeTimes(rotation);
         if (m_aspInterpolators[1])
         {
             float angle;
@@ -986,12 +1001,12 @@ bool NiLookAtInterpolator::UpdateTransform(float fTime, NiObjectNET* pkInterpTar
                 return false;
             }
             LookMatrix mRollRotation;
-            mRollRotation.FUN_004a0c90(-angle);
-            rotation = rotation.FUN_0043f8d0(mRollRotation);
+            mRollRotation.NiMatrix3_MakeZRotation(-angle);
+            rotation = rotation.Multiply_0043f8d0(mRollRotation);
         }
     }
     LookQuaternion qRotation;
-    qRotation.FUN_00a6df40(rotation);
+    qRotation.FromRotation(rotation);
     (LookQuaternion&)m_kTransformValue.m_kRotate = qRotation;
     _ReadWriteBarrier();
     if (m_aspInterpolators[2])
@@ -1014,23 +1029,23 @@ bool NiLookAtInterpolator::UpdateTransform(float fTime, NiObjectNET* pkInterpTar
     return true;
 }
 
-namespace fnv_00a4c4b0 {
-extern char* DAT_011f49e0;
-extern char* DAT_0109b220;
+namespace fnv_CopyMembers {
+extern char* g_kEmptyFixedString_011f49e0;
+extern char* ms_pcEmptyString_0109b220_2;
 
-struct S_00a4c4b0_Ref
+struct NiObject_Ref
 {
     virtual void vf0();
     virtual void vf1();
     long m_refs;
-    S_00a4c4b0_Ref* FUN_00a5d680();
+    NiObject_Ref* Clone();
 };
-struct S_00a4c4b0_Ptr
+struct CopyMembers_Ptr
 {
-    S_00a4c4b0_Ref* m_p;
-    S_00a4c4b0_Ptr& operator=(S_00a4c4b0_Ref* p)
+    NiObject_Ref* m_p;
+    CopyMembers_Ptr& operator=(NiObject_Ref* p)
     {
-        S_00a4c4b0_Ref* old = m_p;
+        NiObject_Ref* old = m_p;
         if (old != p)
         {
             if (old)
@@ -1045,7 +1060,7 @@ struct S_00a4c4b0_Ptr
         return *this;
     }
 };
-union S_00a4c4b0_Flags
+union NiLookAtInterpolator_Flags
 {
     unsigned short w;
     struct
@@ -1055,7 +1070,7 @@ union S_00a4c4b0_Flags
         unsigned short rest : 13;
     } f;
 };
-struct S_00a4c4b0_Xform
+struct NiLookAtInterpolator_Xform
 {
     int unk00;
     int unk04;
@@ -1068,40 +1083,40 @@ struct S_00a4c4b0_Xform
 };
 
 // Copies the flags, target, name, transform and cloned interpolators after the base data.
-} // namespace fnv_00a4c4b0
-using namespace fnv_00a4c4b0;
+} // namespace fnv_CopyMembers
+using namespace fnv_CopyMembers;
 
 // @fnv 0x00a4c4b0
-// src: XBOX_PDB 0x00a4c4b0
+// src: XBOX_RETAIL_PDB 0x00a4c4b0
 // pdb: NiLookAtInterpolator::CopyMembers | NiLookAtInterpolator.obj | retail, object-file gap fill, high
 // pdb params: pkDest, kCloning
 // pdb locals: ui
-void __thiscall NiLookAtInterpolator::CopyMembers_00a4c4b0(NiLookAtInterpolator* pkDest, CloningProcess& kCloning)
+void __thiscall NiLookAtInterpolator::CopyMembers(NiLookAtInterpolator* pkDest, CloningProcess& kCloning)
 {
     ((NiObject*)this)->CopyMemberData(pkDest, kCloning);
     unsigned int f = m_uFlags;
     pkDest->m_uFlags = f;
     pkDest->m_uFlags = (m_uFlags & 1) ? (f | 1) : (f & 0xfffe);
     {
-        S_00a4c4b0_Flags* pDestFlags = (S_00a4c4b0_Flags*)&pkDest->m_uFlags;
-        pDestFlags->f.mid = ((S_00a4c4b0_Flags*)&m_uFlags)->f.mid;
+        NiLookAtInterpolator_Flags* pDestFlags = (NiLookAtInterpolator_Flags*)&pkDest->m_uFlags;
+        pDestFlags->f.mid = ((NiLookAtInterpolator_Flags*)&m_uFlags)->f.mid;
     }
     pkDest->m_pkLookAt = m_pkLookAt;
-    char* s = fnv_00a4c4b0::DAT_011f49e0;
+    char* s = fnv_CopyMembers::g_kEmptyFixedString_011f49e0;
     if (pkDest->m_kLookAtName.m_kHandle != s)
     {
-        if (s != fnv_00a4c4b0::DAT_0109b220)
+        if (s != fnv_CopyMembers::ms_pcEmptyString_0109b220_2)
             InterlockedIncrement((volatile LONG*)(s - 8));
         char* o = pkDest->m_kLookAtName.m_kHandle;
-        if (o != fnv_00a4c4b0::DAT_0109b220)
+        if (o != fnv_CopyMembers::ms_pcEmptyString_0109b220_2)
             InterlockedDecrement((volatile LONG*)(o - 8));
         pkDest->m_kLookAtName.m_kHandle = s;
     }
-    (S_00a4c4b0_Xform&)pkDest->m_kTransformValue = (const S_00a4c4b0_Xform&)m_kTransformValue;
+    (NiLookAtInterpolator_Xform&)pkDest->m_kTransformValue = (const NiLookAtInterpolator_Xform&)m_kTransformValue;
     for (int i = 0; i < 3; i++)
     {
         if (m_aspInterpolators[i])
-            ((S_00a4c4b0_Ptr*)pkDest->m_aspInterpolators)[i] = ((S_00a4c4b0_Ref*)m_aspInterpolators[i])->FUN_00a5d680();
+            ((CopyMembers_Ptr*)pkDest->m_aspInterpolators)[i] = ((NiObject_Ref*)m_aspInterpolators[i])->Clone();
     }
 }
 

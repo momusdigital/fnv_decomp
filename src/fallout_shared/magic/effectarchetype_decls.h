@@ -6,4 +6,4 @@ struct EffectArchetypeEntry
     EffectFactory factory;
     unsigned int reserved[3];
 };
-extern EffectArchetypeEntry DAT_01183324[];
+extern EffectArchetypeEntry g_aEffectArchetypeFactoryTable[];

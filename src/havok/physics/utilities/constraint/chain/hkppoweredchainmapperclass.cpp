@@ -20,14 +20,15 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00e3ad80();
-    CpuObject* FUN_00dfc540(unsigned int flags);
+    void hkpPoweredChainMapper_Destruct();
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dfc540
+// src: EXE 0x00dfc540
 // pdb: hkpPoweredChainMapper::`scalar deleting destructor' | hkpPoweredChainMapperClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dfc540(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e3ad80();
+    hkpPoweredChainMapper_Destruct();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

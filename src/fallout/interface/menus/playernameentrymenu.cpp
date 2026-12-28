@@ -7,8 +7,9 @@
 #include "../../../../include/FontData.h"
 #include "../../../../include/Tile.h"
 
-// If FUN_007ab810 reports completion, passes its result to Finish and then calls FUN_007ab7c0.
+// If XVirtualKeyboard_IsActive reports completion, passes its result to Finish and then calls ClearTaskQueuePointer.
 // @fnv 0x007ab7e0
+// src: XBOX_RETAIL_PDB 0x007ab7e0
 // pdb: PlayerNameEntryMenu::DoIdle | PlayerNameEntryMenu.obj | retail, vtable slot, high
 // pdb locals: bcanceled, presult
 void PlayerNameEntryMenu::UpdateDialog()
@@ -16,7 +17,7 @@ void PlayerNameEntryMenu::UpdateDialog()
     if (XVirtualKeyboard_IsActive())
     {
         Finish(XVirtualKeyboard_IsActive());
-        Object_GetGlobalValue_007ab7c0();
+        ClearTaskQueuePointer();
     }
 }
 
@@ -25,16 +26,16 @@ struct Str6a70
     Str6a70& operator=(char const*);
 };
 
-extern Str6a70 g_011daed8;
+extern Str6a70 g_taskQueue;
 
 // @fnv 0x007ab7c0
-// src: GUESS 0x007ab7c0 (confidence: low)
-void __cdecl Object_GetGlobalValue_007ab7c0(void)
+// src: GUESS 0x007ab7c0 (confidence: high)
+void __cdecl ClearTaskQueuePointer(void)
 {
-    g_011daed8 = 0;
+    g_taskQueue = 0;
 }
 
-namespace fnv_007ab810 {
+namespace fnv_XVirtualKeyboard_IsActive {
 extern const char* __cdecl XVirtualKeyboard_IsActive();
 
 struct Flt
@@ -42,22 +43,22 @@ struct Flt
     operator const char*() const;
 };
 
-extern Flt g_011daed8;
+extern Flt g_taskQueue;
 
 // @fnv 0x007ab810
 // src: XBOX_PDB 0x007ab810
 const char* __cdecl XVirtualKeyboard_IsActive()
 {
-    return g_011daed8;
+    return g_taskQueue;
 }
-}  // namespace fnv_007ab810
+}  // namespace fnv_XVirtualKeyboard_IsActive
 
 struct FullNameEx
 {
     void SetFullName(char const*);
 };
 void StatsMenu_UpdatePlayerName();
-struct NPC007ab9a0
+struct PlayerNameEntryMenu_NPC
 {
     virtual void f00();
     virtual void f01();
@@ -81,14 +82,15 @@ struct NPC007ab9a0
 };
 // If apName is set, updates the NPC at offset 0x28 and refreshes its name; then updates the menu tile and fade state.
 // @fnv 0x007ab9a0
+// src: XBOX_RETAIL_PDB 0x007ab9a0
 // pdb: PlayerNameEntryMenu::Finish | PlayerNameEntryMenu.obj | retail, upstream name already matches, high
 // pdb params: apName
 void PlayerNameEntryMenu::Finish(char const* apName)
 {
     if (apName)
     {
-        ((FullNameEx*)((char*)*(NPC007ab9a0**)((char*)this + 0x28) + 0xd0))->SetFullName(apName);
-        (*(NPC007ab9a0**)((char*)this + 0x28))->func48(0x20);
+        ((FullNameEx*)((char*)*(PlayerNameEntryMenu_NPC**)((char*)this + 0x28) + 0xd0))->SetFullName(apName);
+        (*(PlayerNameEntryMenu_NPC**)((char*)this + 0x28))->func48(0x20);
         StatsMenu_UpdatePlayerName();
     }
     ((Tile*)pMenu)->Set(0x1772, 1);
@@ -96,6 +98,7 @@ void PlayerNameEntryMenu::Finish(char const* apName)
 }
 
 // @fnv 0x007ab7a0
+// src: XBOX_DEBUG_PDB 0x007ab7a0
 // pdb: PlayerNameEntryMenu::~PlayerNameEntryMenu | PlayerNameEntryMenu.obj | debug, upstream name already matches, high
 PlayerNameEntryMenu::~PlayerNameEntryMenu()
 {}

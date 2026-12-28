@@ -4,21 +4,21 @@
 
 #include "../../include/layout_support.h"
 
-extern int DAT_010f20a8;
+extern int bad_exception_std_vtable;
 
-struct FUN_00ece2f0_cls
+struct DestroyBadException_Class
 {
     int m_vptr;
-    void FUN_00ec79a1();
-    void SetVtableAndProcessState_00ece2f0();
+    void DestroyExceptionBase();
+    void DestroyBadException();
 };
 
 // @fnv 0x00ece2f0
-// src: GUESS 0x00ece2f0 (confidence: low)
-void FUN_00ece2f0_cls::SetVtableAndProcessState_00ece2f0()
+// src: GUESS 0x00ece2f0 (confidence: high)
+void DestroyBadException_Class::DestroyBadException()
 {
-    m_vptr = (int)&DAT_010f20a8;
-    FUN_00ec79a1();
+    m_vptr = (int)&bad_exception_std_vtable;
+    DestroyExceptionBase();
 }
 
 extern "C" void __cdecl doexit(int code, int quick, int retcaller);

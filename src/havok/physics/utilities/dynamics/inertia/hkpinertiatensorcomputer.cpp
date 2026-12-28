@@ -100,7 +100,7 @@ struct Object
 {
 };
 void __cdecl Hkpinertiatensorcomputer_CopyAndScalePropertyBlock(float* source, float value, Object* destination);
-// Multiplies the float at source by scale and passes the result to FUN_00cebdf0 along with source and destination.
+// Multiplies the float at source by scale and passes the result to Hkpinertiatensorcomputer_CopyAndScalePropertyBlock along with source and destination.
 // @fnv 0x00cebe50
 // src: HAVOK_LIB 0x00cebe50
 void __cdecl hkpInertiaTensorComputer_setAndScaleToDensity(float* source, float scale, Object* destination)
@@ -187,7 +187,7 @@ void __cdecl AddInertiaTensor(float* param_1, float fScale, float* pMatrix)
     pMatrix[2] = fOffDiag;
 }
 
-struct FUN_00cec6b0_cls
+struct InternalInertiaTensorComputer_computeInertialTensorInternal_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -230,7 +230,7 @@ struct FUN_00cec6b0_cls
 
 // @fnv 0x00cec6b0
 // src: HAVOK_LIB 0x00cec6b0
-void FUN_00cec6b0_cls::InternalInertiaTensorComputer_computeInertialTensorInternal(float a1, float afScale, float* p, float* pMatrix)
+void InternalInertiaTensorComputer_computeInertialTensorInternal_Class::InternalInertiaTensorComputer_computeInertialTensorInternal(float a1, float afScale, float* p, float* pMatrix)
 {
     p[0] = m_68 / m_64;
     p[1] = m_6C / m_64;
@@ -286,7 +286,7 @@ void CECCD0Value::ScaleValue(float scale)
     set(m_uiFilterValue * scale);
 }
 
-struct S_00ced230_T
+struct hkpInertiaTensorComputer_clipInertia_Class
 {
     float unk00;
     float unk04;
@@ -330,7 +330,7 @@ static inline float S_MaxLT(float x, float y)
 }
 // @fnv 0x00ced230
 // src: HAVOK_LIB 0x00ced230
-void __cdecl hkpInertiaTensorComputer_clipInertia(float afDivisor, S_00ced230_T* pData)
+void __cdecl hkpInertiaTensorComputer_clipInertia(float afDivisor, hkpInertiaTensorComputer_clipInertia_Class* pData)
 {
     float a = pData->unk50;
     a = S_MaxGT(a, pData->unk64);
@@ -341,7 +341,7 @@ void __cdecl hkpInertiaTensorComputer_clipInertia(float afDivisor, S_00ced230_T*
     pData->unk78 = S_MaxLT(a, pData->unk78);
 }
 
-struct S_00cee1c0_Heap
+struct hkpInertiaTensorComputer_Heap
 {
     virtual void v00();
     virtual void v04();
@@ -350,16 +350,16 @@ struct S_00cee1c0_Heap
     virtual void Free(void* p, unsigned int size);
 };
 
-struct S_00cee1c0_Router
+struct hkpInertiaTensorComputer_Router
 {
     unsigned int cursor;
     int unk04;
     int unk08;
     int unk0C;
-    S_00cee1c0_Heap* heap;
+    hkpInertiaTensorComputer_Heap* heap;
 };
 
-struct S_00cee1c0_Arr
+struct hkpInertiaTensorComputer_Arr
 {
     unsigned int* m_data;
     int m_iElementCount;
@@ -367,8 +367,8 @@ struct S_00cee1c0_Arr
     unsigned int* m_pTrailingData;
 };
 
-S_00cee1c0_Router* hkMemoryRouter_getInstance();
-float __cdecl hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt(S_00cee1c0_Arr* constraints, int unk, float inertiaFactorHint);
+hkpInertiaTensorComputer_Router* hkMemoryRouter_getInstance();
+float __cdecl hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt(hkpInertiaTensorComputer_Arr* constraints, int unk, float inertiaFactorHint);
 
 // @fnv 0x00cee1c0
 // src: XBOX_RETAIL_PDB 0x00cee1c0
@@ -377,12 +377,12 @@ float __cdecl hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt(S_00ce
 // pdb locals: constr
 void __cdecl hkpInertiaTensorComputer_optimizeInertiasOfConstraintTree(unsigned int* constraints, int numConstraints, int rootBody, float inertiaFactorHint)
 {
-    S_00cee1c0_Arr arr;
+    hkpInertiaTensorComputer_Arr arr;
     arr.m_data = 0;
     arr.m_iElementCount = 0;
     arr.m_cap = 0x80000000;
 
-    S_00cee1c0_Router* r = hkMemoryRouter_getInstance();
+    hkpInertiaTensorComputer_Router* r = hkMemoryRouter_getInstance();
     unsigned int* mem = (unsigned int*)r->cursor;
     r->cursor = (unsigned int)mem + ((numConstraints * 4 + 0x7f) & 0xffffff80);
     arr.m_cap = numConstraints | 0x80000000;
@@ -406,7 +406,7 @@ void __cdecl hkpInertiaTensorComputer_optimizeInertiasOfConstraintTree(unsigned 
         arr.m_iElementCount = 0;
     }
     hkMemoryRouter_getInstance()->cursor = (unsigned int)local;
-    S_00cee1c0_Heap* h = hkMemoryRouter_getInstance()->heap;
+    hkpInertiaTensorComputer_Heap* h = hkMemoryRouter_getInstance()->heap;
     arr.m_iElementCount = 0;
     if ((arr.m_cap & 0x80000000) == 0)
     {
@@ -414,10 +414,10 @@ void __cdecl hkpInertiaTensorComputer_optimizeInertiasOfConstraintTree(unsigned 
     }
 }
 
-namespace fnv_anon_00cec3d0 {}
-using namespace fnv_anon_00cec3d0;
-namespace fnv_anon_00cec3d0 {
-struct S00cec3d0_Base
+namespace InternalInertiaTensorComputer_fnv_anon {}
+using namespace InternalInertiaTensorComputer_fnv_anon;
+namespace InternalInertiaTensorComputer_fnv_anon {
+struct InternalInertiaTensorComputer_Base
 {
     int A;
     int B;
@@ -437,7 +437,7 @@ struct S00cec3d0_Base
 };
 }
 
-struct S00cec3d0_Face : S00cec3d0_Base
+struct InternalInertiaTensorComputer_Face : InternalInertiaTensorComputer_Base
 {
     float Fa;
     float Fb;
@@ -455,28 +455,28 @@ struct S00cec3d0_Face : S00cec3d0_Base
     void InternalInertiaTensorComputer_compFaceIntegrals(const float* v, const float* n);
 };
 
-static inline float S00cec3d0_Sqr(float x)
+static inline float compFaceIntegrals_Sqr(float x)
 {
     return x * x;
 }
-static inline float S00cec3d0_Cube(float x)
+static inline float compFaceIntegrals_Cube(float x)
 {
     return x * x * x;
 }
 
 // src: HAVOK_LIB 0x00cec000
-void S00cec3d0_Base::InternalInertiaTensorComputer_compProjectionIntegrals(const float* v)
+void InternalInertiaTensorComputer_Base::InternalInertiaTensorComputer_compProjectionIntegrals(const float* v)
 {
     P1 = v[A] * v[B];
     Pa = v[A];
 }
 
-// Calls FUN_00cec000, then fills Fa, Fb, Fc and the m_fVertex fields from verts, normal n and the base fields using polynomials in 1/n[C].
+// Calls compProjectionIntegrals, then fills Fa, Fb, Fc and the m_fVertex fields from verts, normal n and the base fields using polynomials in 1/n[C].
 // @fnv 0x00cec3d0
-// src: HAVOK_LIB 0x00cec3d0
+// src: XBOX_RETAIL_PDB 0x00cec3d0
 // pdb: InternalInertiaTensorComputer::compFaceIntegrals | hkpInertiaTensorComputer.obj | retail, upstream name already matches, high
 // pdb params: v, n
-void S00cec3d0_Face::InternalInertiaTensorComputer_compFaceIntegrals(const float* v, const float* n)
+void InternalInertiaTensorComputer_Face::InternalInertiaTensorComputer_compFaceIntegrals(const float* v, const float* n)
 {
     InternalInertiaTensorComputer_compProjectionIntegrals(v);
     float w = -n[0] * v[0] - v[1] * n[1] - v[2] * n[2];
@@ -492,24 +492,24 @@ void S00cec3d0_Face::InternalInertiaTensorComputer_compFaceIntegrals(const float
     m_fVertex0X = k1 * m_fComponent0;
     m_fVertex0Y = k1 * m_fComponent2;
     m_fVertex0Z =
-        k3 * (S00cec3d0_Sqr(n[A]) * m_fComponent0 + 2.0 * n[A] * n[B] * m_fComponent1 +
-              S00cec3d0_Sqr(n[B]) * m_fComponent2 + w * (2.0 * (n[A] * Pa + n[B] * Pb) + w * P1));
+        k3 * (compFaceIntegrals_Sqr(n[A]) * m_fComponent0 + 2.0 * n[A] * n[B] * m_fComponent1 +
+              compFaceIntegrals_Sqr(n[B]) * m_fComponent2 + w * (2.0 * (n[A] * Pa + n[B] * Pb) + w * P1));
 
     m_fVertex1X = k1 * m_fComponent3;
     m_fVertex1Y = k1 * m_fComponent6;
     m_fVertex1Z =
         -k4 *
-        (S00cec3d0_Cube(n[A]) * m_fComponent3 + 3.0 * S00cec3d0_Sqr(n[A]) * n[B] * m_fComponent4 +
-         3.0 * n[A] * S00cec3d0_Sqr(n[B]) * m_fComponent5 + S00cec3d0_Cube(n[B]) * m_fComponent6 +
+        (compFaceIntegrals_Cube(n[A]) * m_fComponent3 + 3.0 * compFaceIntegrals_Sqr(n[A]) * n[B] * m_fComponent4 +
+         3.0 * n[A] * compFaceIntegrals_Sqr(n[B]) * m_fComponent5 + compFaceIntegrals_Cube(n[B]) * m_fComponent6 +
          3.0 * w *
-             (S00cec3d0_Sqr(n[A]) * m_fComponent0 + 2.0 * n[A] * n[B] * m_fComponent1 +
-              S00cec3d0_Sqr(n[B]) * m_fComponent2) +
+             (compFaceIntegrals_Sqr(n[A]) * m_fComponent0 + 2.0 * n[A] * n[B] * m_fComponent1 +
+              compFaceIntegrals_Sqr(n[B]) * m_fComponent2) +
          w * w * (3.0 * (n[A] * Pa + n[B] * Pb) + w * P1));
 
     m_fVertex2X = k1 * m_fComponent4;
     m_fVertex2Y = -k2 * (n[A] * m_fComponent5 + n[B] * m_fComponent6 + w * m_fComponent2);
-    m_fVertex2Z = k3 * (S00cec3d0_Sqr(n[A]) * m_fComponent3 + 2.0 * n[A] * n[B] * m_fComponent4 +
-                        S00cec3d0_Sqr(n[B]) * m_fComponent5 +
+    m_fVertex2Z = k3 * (compFaceIntegrals_Sqr(n[A]) * m_fComponent3 + 2.0 * n[A] * n[B] * m_fComponent4 +
+                        compFaceIntegrals_Sqr(n[B]) * m_fComponent5 +
                         w * (2.0 * (n[A] * m_fComponent0 + n[B] * m_fComponent1) + w * Pa));
 }
 
@@ -517,8 +517,8 @@ struct Matrix
 {
     hkVector4 c0, c1, c2;
 };
-extern const hkVector4 DAT_01017d10;
-void HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(char*, Matrix*, hkVector4*, hkVector4*, hkVector4*);
+extern const hkVector4 absMask_01017d10;
+void ComputePrincipalAxes(char*, Matrix*, hkVector4*, hkVector4*, hkVector4*);
 struct Shape
 {
     virtual void v0();
@@ -538,7 +538,7 @@ void Object_GetAABBExtentAxes(Shape* shape, const Matrix* input, hkVector4* outA
     Matrix matrix = *input;
     char ok;
     hkVector4 e0, e1, e2;
-    HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(&ok, &matrix, &e0, &e1, &e2);
+    ComputePrincipalAxes(&ok, &matrix, &e0, &e1, &e2);
     __declspec(align(16)) Transform transform;
     transform.r[0] = _mm_setr_ps(e0.x, e1.x, e2.x, 0.0f);
     transform.r[1] = _mm_setr_ps(e0.y, e1.y, e2.y, 0.0f);
@@ -548,10 +548,10 @@ void Object_GetAABBExtentAxes(Shape* shape, const Matrix* input, hkVector4* outA
     shape->getAabb(&transform, 0.0f, &bounds);
     hkVector4 extent, absolute;
     extent.m_vComponents = _mm_sub_ps(*reinterpret_cast<const LocalM128*>(&bounds.m_kMaximumCorner.x), *reinterpret_cast<const LocalM128*>(&bounds.m_kMinimumCorner.x));
-    absolute.m_vComponents = _mm_and_ps(extent.m_vComponents, DAT_01017d10.m_vComponents);
+    absolute.m_vComponents = _mm_and_ps(extent.m_vComponents, absMask_01017d10.m_vComponents);
     int first = absolute.maxAxis();
     extent(first) = 0.0f;
-    absolute.m_vComponents = _mm_and_ps(extent.m_vComponents, DAT_01017d10.m_vComponents);
+    absolute.m_vComponents = _mm_and_ps(extent.m_vComponents, absMask_01017d10.m_vComponents);
     int second = absolute.maxAxisSecond();
     outA->m_vComponents = transform.r[first];
     outB->m_vComponents = transform.r[second];
@@ -602,7 +602,7 @@ struct Owner
 };
 // Multiplies m04 by value, then calls Multiply on m20 with a hkVector4 broadcast from value.
 // @fnv 0x00cebfd0
-// src: XBOX_PDB 0x00cebfd0
+// src: XBOX_RETAIL_PDB 0x00cebfd0
 // pdb: hkMatrix3::mul | hkMatrix3.obj | retail, upstream name already matches, high
 // pdb params: a
 // pdb locals: temp
@@ -623,13 +623,13 @@ void caller()
 }
 
 
-struct __declspec(align(16)) S00ceccf0_Mat
+struct __declspec(align(16)) ComputeSphereShellMassProperties_Mat
 {
     hkVector4 c0;
     hkVector4 c1;
     hkVector4 c2;
-    void Subtract(const S00ceccf0_Mat& o);
-    S00ceccf0_Mat& operator=(const S00ceccf0_Mat& o)
+    void Subtract(const ComputeSphereShellMassProperties_Mat& o);
+    ComputeSphereShellMassProperties_Mat& operator=(const ComputeSphereShellMassProperties_Mat& o)
     {
         c0.m_vComponents = o.c0.m_vComponents;
         c1.m_vComponents = o.c1.m_vComponents;
@@ -638,42 +638,42 @@ struct __declspec(align(16)) S00ceccf0_Mat
     }
 };
 
-struct S00ceccf0_Out
+struct ComputeSphereShellMassProperties_Out
 {
     float m_00;
     float m_04;
     int unk08;
     int unk0c;
     hkVector4 m_10;
-    S00ceccf0_Mat m_20;
+    ComputeSphereShellMassProperties_Mat m_20;
 };
 
-extern const double DAT_010cbf40;
+extern const double kDouble_4p18879;
 
 // src: XBOX_PDB 0x00ceba60
-static __declspec(noinline) void __cdecl hkpInertiaTensorComputer_computeSphereVolumeMassProperties(float radius, float mass, S00ceccf0_Out* result)
+static __declspec(noinline) void __cdecl hkpInertiaTensorComputer_computeSphereVolumeMassProperties(float radius, float mass, ComputeSphereShellMassProperties_Out* result)
 {
     result->m_10.m_vComponents = _mm_setzero_ps();
     result->m_00 = radius * mass;
     result->m_04 = radius + mass;
 }
 
-void(__cdecl* g_S00ceccf0_fp)(float, float, S00ceccf0_Out*) = &hkpInertiaTensorComputer_computeSphereVolumeMassProperties;
+void(__cdecl* g_SComputeSphereShellMassProperties_fp)(float, float, ComputeSphereShellMassProperties_Out*) = &hkpInertiaTensorComputer_computeSphereVolumeMassProperties;
 
 // src: XBOX_PDB 0x00cebfd0
-static __declspec(noinline) void hkMatrix3_mul(S00ceccf0_Out* out, float value)
+static __declspec(noinline) void hkMatrix3_mul(ComputeSphereShellMassProperties_Out* out, float value)
 {
     out->m_00 *= value;
     out->m_04 *= value;
 }
 
-// Returns 1 for invalid span, start or t; otherwise combines two FUN_00ceba60 results (for start and start-t) into out, scales by span/(a-b), and returns 0.
+// Returns 1 for invalid span, start or t; otherwise combines two computeSphereVolumeMassProperties results (for start and start-t) into out, scales by span/(a-b), and returns 0.
 // @fnv 0x00ceccf0
-// src: GUESS 0x00ceccf0 (confidence: low)
+// src: GUESS 0x00ceccf0 (confidence: high)
 // pdb: hkpInertiaTensorComputer::computeSphereSurfaceMassProperties | hkpInertiaTensorComputer.obj | retail, object-file run extension, low
 // pdb params: radius, mass, surfaceThickness, result
 // pdb locals: resultSmall, resultBig, assertBuf, ostr
-int __cdecl hkpInertiaTensorComputer_computeSphereVolumeMassProperties_UpdateState_00ceccf0(float start, float span, float t, S00ceccf0_Out* out)
+int __cdecl ComputeSphereShellMassProperties(float start, float span, float t, ComputeSphereShellMassProperties_Out* out)
 {
     if (span <= 0.0f)
     {
@@ -689,11 +689,11 @@ int __cdecl hkpInertiaTensorComputer_computeSphereVolumeMassProperties_UpdateSta
     }
 
     float d = start - t;
-    float a = (float)(DAT_010cbf40 * start * start * start);
-    float b = (float)(DAT_010cbf40 * d * d * d);
+    float a = (float)(kDouble_4p18879 * start * start * start);
+    float b = (float)(kDouble_4p18879 * d * d * d);
 
-    S00ceccf0_Out x;
-    S00ceccf0_Out y;
+    ComputeSphereShellMassProperties_Out x;
+    ComputeSphereShellMassProperties_Out y;
     LocalM128 zero = _mm_setzero_ps();
     x.m_20.c0.m_vComponents = zero;
     x.m_20.c1.m_vComponents = zero;
@@ -710,7 +710,7 @@ int __cdecl hkpInertiaTensorComputer_computeSphereVolumeMassProperties_UpdateSta
     hkpInertiaTensorComputer_computeSphereVolumeMassProperties(start, a, &x);
     hkpInertiaTensorComputer_computeSphereVolumeMassProperties(d, b, &y);
 
-    S00ceccf0_Mat& r = out->m_20;
+    ComputeSphereShellMassProperties_Mat& r = out->m_20;
     out->m_10.m_vComponents = zero;
     r = x.m_20;
     r.Subtract(y.m_20);
@@ -783,8 +783,8 @@ void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
 __forceinline void releaseArr(LocalArr* a)
 {
-    S_00cee1c0_Router* router = hkMemoryRouter_getInstance();
-    S_00cee1c0_Heap* heap = router->heap;
+    hkpInertiaTensorComputer_Router* router = hkMemoryRouter_getInstance();
+    hkpInertiaTensorComputer_Heap* heap = router->heap;
     int cap = a->m_cap;
     a->m_iElementCount = 0;
     if ((cap & 0x80000000) == 0)
@@ -802,11 +802,11 @@ __forceinline float fTargetUpperBound(float a, float b)
 
 // Recurses over arr's edges linked to the node, then for a non-static node limits its inertia diagonal entries and returns a clamped value; static nodes return 0.
 // @fnv 0x00cedec0
-// src: HAVOK_LIB 0x00cedec0
+// src: XBOX_RETAIL_PDB 0x00cedec0
 // pdb: hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt | hkpInertiaTensorComputer.obj | retail, upstream name already matches, high
 // pdb params: constraints, body, inertiaFactorHint
 // pdb locals: children, inertia, ci
-float __cdecl hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt(S_00cee1c0_Arr* constraints, int aiNode, float inertiaFactorHint)
+float __cdecl hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt(hkpInertiaTensorComputer_Arr* constraints, int aiNode, float inertiaFactorHint)
 {
     LocalArr local;
     local.m_data = &local.storage[0];
@@ -831,7 +831,7 @@ float __cdecl hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt(S_00ce
         if (n != i)
             data[i] = data[n];
 
-        S_00cee1c0_Router* router = hkMemoryRouter_getInstance();
+        hkpInertiaTensorComputer_Router* router = hkMemoryRouter_getInstance();
         if (local.m_iElementCount == (local.m_cap & 0x3fffffff))
             ResizeAudioStream(router->heap, &local, 4);
         local.m_data[local.m_iElementCount++] = e;
@@ -912,16 +912,16 @@ struct Track
     int sequence;
     int timer;
     int interpolation;
-    void FUN_00d76ca0();
-    void hkgpConvexHull_build_00d77200(void* state, Probe* probe);
+    void hkgpConvexHull_View();
+    void FindB(void* state, Probe* probe);
     int GetInnerField1A8();
-    void ForwardCall_00d762f0();
+    void UpdateHeldTarget();
     float hkgpConvexHull_getSurfaceArea();
     double hkgpConvexHull_getVolume();
     LocalM128* hkgpConvexHull_getCenterOfMass();
     LocalM128* hkgpConvexHull_getWorldInertia();
     void hkgpConvexHull_expandByPlanarMargin(float margin);
-    void ReleaseStorage_00d76940();
+    void FinishA();
 };
 struct RowMatrix
 {
@@ -941,10 +941,10 @@ struct Status
 {
     void hkgpConvexHull_BuildConfig_BuildConfig();
 };
-extern float DAT_011b153c;
-extern double DAT_01020998;
-extern double DAT_010cbf50;
-extern double DAT_010cbf48;
+extern float g_fRadiusF14;
+extern double kDouble_5;
+extern double kDouble_12p5664;
+extern double kDouble_1p19209em05;
 inline LocalM128 scalarVector(float x)
 {
     LocalM128 result = {x};
@@ -953,7 +953,7 @@ inline LocalM128 scalarVector(float x)
 extern "C" void _ReadWriteBarrier();
 // Steps a Track until it reaches stage 3 past a threshold, stores its translation, matrix and time in receiver, and returns 0, or 1 if the stage is -1.
 // @fnv 0x00cebbb0
-// src: XBOX_PDB 0x00cebbb0
+// src: XBOX_RETAIL_PDB 0x00cebbb0
 // pdb: hkpInertiaTensorComputer::computeConvexHullMassProperties | hkpInertiaTensorComputer.obj | retail, upstream name already matches, high
 // pdb params: vertices, radius, result
 // pdb locals: config, hull
@@ -961,31 +961,31 @@ int __cdecl hkpInertiaTensorComputer_computeConvexHullMassProperties(void* verti
 {
     Track track;
     Probe probe;
-    track.FUN_00d76ca0();
+    track.hkgpConvexHull_View();
     ((Status*)&probe)->hkgpConvexHull_BuildConfig_BuildConfig();
     probe.flag = 1;
-    track.hkgpConvexHull_build_00d77200(vertices, &probe);
+    track.FindB(vertices, &probe);
     if (track.GetInnerField1A8() != -1)
     {
-        float step = (float)(DAT_011b153c / DAT_01020998);
+        float step = (float)(g_fRadiusF14 / kDouble_5);
         float current = 0.0f;
         if (track.GetInnerField1A8() == 3)
         {
-            track.ForwardCall_00d762f0();
+            track.UpdateHeldTarget();
             if (radius > 0.0f)
             {
                 float pulse = track.hkgpConvexHull_getSurfaceArea() * radius;
                 double p = pulse;
                 _ReadWriteBarrier();
-                current = p + radius * DAT_010cbf50 * radius * radius / 3.0;
+                current = p + radius * kDouble_12p5664 * radius * radius / 3.0;
             }
         }
-        while (track.GetInnerField1A8() != 3 || track.hkgpConvexHull_getVolume() < DAT_010cbf48)
+        while (track.GetInnerField1A8() != 3 || track.hkgpConvexHull_getVolume() < kDouble_1p19209em05)
         {
-            track.hkgpConvexHull_build_00d77200(vertices, &probe);
+            track.FindB(vertices, &probe);
             track.hkgpConvexHull_expandByPlanarMargin(step);
             if (track.GetInnerField1A8() == 3)
-                track.ForwardCall_00d762f0();
+                track.UpdateHeldTarget();
             step += step;
         }
         result->translation = *track.hkgpConvexHull_getCenterOfMass();
@@ -1005,14 +1005,14 @@ int __cdecl hkpInertiaTensorComputer_computeConvexHullMassProperties(void* verti
             *(LocalM128*)&ratio = scalar;
             m->Multiply(&ratio);
         }
-        track.ReleaseStorage_00d76940();
+        track.FinishA();
         return 0;
     }
-    track.ReleaseStorage_00d76940();
+    track.FinishA();
     return 1;
 }
 
-struct S_00ced310_M
+struct SetDiagonal_M
 {
     hkVector4 c0, c1, c2;
 };
@@ -1022,7 +1022,7 @@ static __forceinline float S_Max(float a, float b)
     return a > b ? a : b;
 }
 
-static __forceinline void S_SetZero(S_00ced310_M* m)
+static __forceinline void S_SetZero(SetDiagonal_M* m)
 {
     LocalM128 z = _mm_setzero_ps();
     _ReadWriteBarrier();
@@ -1033,7 +1033,7 @@ static __forceinline void S_SetZero(S_00ced310_M* m)
 
 // Stores the maximum of the three diagonal components of m into all three diagonal slots, zeroing the rest.
 // @fnv 0x00ced310
-void __cdecl SetDiagonal(S_00ced310_M* m)
+void __cdecl SetDiagonal(SetDiagonal_M* m)
 {
     float d = S_Max(S_Max(m->c0.x, m->c1.y), m->c2.z);
     S_SetZero(m);
@@ -1042,13 +1042,13 @@ void __cdecl SetDiagonal(S_00ced310_M* m)
     m->c2.z = d;
 }
 
-namespace fnv_00cefb90 {
+namespace fnv_computeGeometrySurfaceMassProperties {
 
 // Mass properties and inertia helpers for surface geometry.
 struct CE50Matrix
 {
     hkVector4 row0, row1, row2;
-    void FUN_00cd5140(const CE50Matrix* source);
+    void AddMatrix(const CE50Matrix* source);
 };
 struct CE50Body
 {
@@ -1079,7 +1079,7 @@ struct CEFBAreas
     unsigned m_iCapacity;
 };
 
-void __cdecl hkArrayUtil__reserve(S_00cee1c0_Heap* mem, CEFBAreas* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil__reserve(hkpInertiaTensorComputer_Heap* mem, CEFBAreas* array, int numElem, int sizeElem);
 int __cdecl hkpInertiaTensorComputer_computeTriangleSurfaceMassProperties(const hkVector4* v0, const hkVector4* v1, const hkVector4* v2, float triMass,
                          float surfaceThickness, CE50Body* result);
 extern "C" void _ReadWriteBarrier(void);
@@ -1203,8 +1203,8 @@ int __cdecl hkpInertiaTensorComputer_computeGeometrySurfaceMassProperties(const 
     triAreas.size = 0;
     triAreas.m_iCapacity = 0x80000000u;
 
-    S_00cee1c0_Router* router = hkMemoryRouter_getInstance();
-    S_00cee1c0_Heap* heap = router->heap;
+    hkpInertiaTensorComputer_Router* router = hkMemoryRouter_getInstance();
+    hkpInertiaTensorComputer_Heap* heap = router->heap;
     int cap = (int)(triAreas.m_iCapacity & 0x3fffffffu);
     if (cap < count)
     {
@@ -1285,7 +1285,7 @@ int __cdecl hkpInertiaTensorComputer_computeGeometrySurfaceMassProperties(const 
         hkVector4 comCopy;
         comCopy.m_vComponents = com;
         AddInertiaTensor(&comCopy.x, triMass, &shiftedInertia.row0.x);
-        inertia->FUN_00cd5140(&shiftedInertia);
+        inertia->AddMatrix(&shiftedInertia);
     }
 
     result->mass = mass;
@@ -1295,8 +1295,8 @@ int __cdecl hkpInertiaTensorComputer_computeGeometrySurfaceMassProperties(const 
     center->m_vComponents = _mm_mul_ps(inv, center->m_vComponents);
     hkpInertiaTensorComputer_shiftInertiaToCom(center, mass, &inertia->row0.x);
 
-    S_00cee1c0_Router* freeRouter = hkMemoryRouter_getInstance();
-    S_00cee1c0_Heap* freeHeap = freeRouter->heap;
+    hkpInertiaTensorComputer_Router* freeRouter = hkMemoryRouter_getInstance();
+    hkpInertiaTensorComputer_Heap* freeHeap = freeRouter->heap;
     int flags = (int)triAreas.m_iCapacity;
     triAreas.size = 0;
     if ((flags & 0x80000000) == 0)
@@ -1308,10 +1308,10 @@ int __cdecl hkpInertiaTensorComputer_computeGeometrySurfaceMassProperties(const 
     }
     return 0;
 }
-}  // namespace fnv_00cefb90
+}  // namespace fnv_computeGeometrySurfaceMassProperties
 
 
-struct S_00ced090_Elem
+struct hkpInertiaTensorComputer_Elem
 {
     float unk00;
     float unk04;
@@ -1350,7 +1350,7 @@ struct S_00ced090_Elem
     int unk88;
     int unk8c;
 };
-struct S_00ced090_Out
+struct hkpInertiaTensorComputer_Out
 {
     float unk00;
     float unk04;
@@ -1373,30 +1373,30 @@ struct S_00ced090_Out
     int unk48;
     int unk4c;
 };
-struct S_00ced090_State
+struct hkpInertiaTensorComputer_State
 {
-    S_00ced090_Elem* first;
+    hkpInertiaTensorComputer_Elem* first;
     int count;
 };
-struct S_00ced090_Mat
+struct hkpInertiaTensorComputer_Mat
 {
     hkVector4 r0, r1, r2;
-    void FUN_00cd5880(void* xf);
+    void SetFromRotation(void* xf);
 };
-struct S_00ced090_Inertia
+struct hkpInertiaTensorComputer_Inertia
 {
     hkVector4 r0, r1, r2;
-    void FUN_00cd5140(S_00ced090_Mat* m);
+    void AddMatrix(hkpInertiaTensorComputer_Mat* m);
 };
-void __cdecl AddInertiaTensor(hkVector4* d, float m, S_00ced090_Mat* mat);
+void __cdecl AddInertiaTensor(hkVector4* d, float m, hkpInertiaTensorComputer_Mat* mat);
 
 // Sums mass and mass-weighted center and accumulates an inertia tensor over the elements into out; returns 1 if the total mass is not positive.
 // @fnv 0x00ced090
-// src: XBOX_PDB 0x00ced090
+// src: XBOX_RETAIL_PDB 0x00ced090
 // pdb: hkpInertiaTensorComputer::combineMassProperties | hkpInertiaTensorComputer.obj | retail, upstream name already matches, high
 // pdb params: elements, result
 // pdb locals: groupCenterOfMass, centerOfMassInCommon, assertBuf, ostr, shift, inertiaTensorInCommonSpace
-int __cdecl hkpInertiaTensorComputer_combineMassProperties(S_00ced090_State* elements, S_00ced090_Out* result)
+int __cdecl hkpInertiaTensorComputer_combineMassProperties(hkpInertiaTensorComputer_State* elements, hkpInertiaTensorComputer_Out* result)
 {
     float mass = 0.0f;
     float sum0 = 0.0f;
@@ -1404,7 +1404,7 @@ int __cdecl hkpInertiaTensorComputer_combineMassProperties(S_00ced090_State* ele
     for (int i = 0; i < elements->count; i++)
     {
         hkVector4 v;
-        v.setTransformedPos_00c7f640(*reinterpret_cast<const Transform*>(&elements->first[i].unk50), *reinterpret_cast<const hkVector4*>(&elements->first[i].unk10));
+        v.SetTransformedPoint_00c7f640(*reinterpret_cast<const Transform*>(&elements->first[i].unk50), *reinterpret_cast<const hkVector4*>(&elements->first[i].unk10));
         LocalM128 t = _mm_load_ss(&elements->first[i].unk04);
         mass = mass + elements->first[i].unk04;
         sum0 += elements->first[i].unk00;
@@ -1413,53 +1413,53 @@ int __cdecl hkpInertiaTensorComputer_combineMassProperties(S_00ced090_State* ele
     if (mass <= 0.0f)
         return 1;
     float inv = 1.0f / mass;
-    S_00ced090_Inertia* pInertia = (S_00ced090_Inertia*)&result->unk20;
+    hkpInertiaTensorComputer_Inertia* pInertia = (hkpInertiaTensorComputer_Inertia*)&result->unk20;
     result->unk04 = mass;
     vAccum = _mm_mul_ps(_mm_set_ps1(inv), vAccum);
     *(LocalM128*)&result->unk10 = vAccum;
     result->unk00 = sum0;
-    S_00ced090_Inertia* I = pInertia;
+    hkpInertiaTensorComputer_Inertia* I = pInertia;
     *(LocalM128*)&I->r0 = _mm_setzero_ps();
     *(LocalM128*)&I->r1 = _mm_setzero_ps();
     *(LocalM128*)&I->r2 = _mm_setzero_ps();
     for (int i = 0; i < elements->count; i++)
     {
-        S_00ced090_Mat m;
+        hkpInertiaTensorComputer_Mat m;
         *(LocalM128*)&m.r0 = *(LocalM128*)&elements->first[i].unk20;
         *(LocalM128*)&m.r1 = *(LocalM128*)&elements->first[i].unk30;
         *(LocalM128*)&m.r2 = *(LocalM128*)&elements->first[i].unk40;
-        m.FUN_00cd5880(&elements->first[i].unk50);
+        m.SetFromRotation(&elements->first[i].unk50);
         hkVector4 v;
-        v.setTransformedPos_00c7f640(*reinterpret_cast<const Transform*>(&elements->first[i].unk50), *reinterpret_cast<const hkVector4*>(&elements->first[i].unk10));
+        v.SetTransformedPoint_00c7f640(*reinterpret_cast<const Transform*>(&elements->first[i].unk50), *reinterpret_cast<const hkVector4*>(&elements->first[i].unk10));
         v.m_vComponents = _mm_sub_ps(v.m_vComponents, vAccum);
         AddInertiaTensor(&v, elements->first[i].unk04, &m);
-        I->FUN_00cd5140(&m);
+        I->AddMatrix(&m);
     }
     return 0;
 }
 
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
-extern __declspec(thread) int DAT_012722b4;
+extern __declspec(thread) int g_tlsMemContext_012722b4;
 
-struct S00cf0f40_Guard
+struct bhkStream_Guard
 {
     int m_saved;
-    S00cf0f40_Guard()
+    bhkStream_Guard()
     {
-        m_saved = DAT_012722b4;
-        DAT_012722b4 = 0x10;
+        m_saved = g_tlsMemContext_012722b4;
+        g_tlsMemContext_012722b4 = 0x10;
     }
-    ~S00cf0f40_Guard()
+    ~bhkStream_Guard()
     {
-        DAT_012722b4 = m_saved;
+        g_tlsMemContext_012722b4 = m_saved;
     }
 };
 
-struct S00cf0f40_Stream
+struct bhkStream_Stream
 {
     int unk00;
     unsigned int m_pos;
-    unsigned int(__cdecl* m_read)(S00cf0f40_Stream* self, void* dst, unsigned int size, unsigned int* comp,
+    unsigned int(__cdecl* m_read)(bhkStream_Stream* self, void* dst, unsigned int size, unsigned int* comp,
                                   unsigned int n);
     unsigned int BinaryRead(void* p, unsigned int size, unsigned int* comp, unsigned int n)
     {
@@ -1469,13 +1469,13 @@ struct S00cf0f40_Stream
     }
 };
 
-inline unsigned int S00cf0f40_Load(S00cf0f40_Stream& s, unsigned int* p, unsigned int n)
+inline unsigned int LoadBinary_Load(bhkStream_Stream& s, unsigned int* p, unsigned int n)
 {
     unsigned int uiSize = sizeof(unsigned int);
     return s.BinaryRead(p, n * sizeof(unsigned int), &uiSize, 1);
 }
 
-struct S00cf0f40_Owner
+struct bhkStream_Owner
 {
     int unk000;
     int unk004;
@@ -1627,18 +1627,18 @@ struct S00cf0f40_Owner
     int unk240;
     int unk244;
     int unk248;
-    S00cf0f40_Stream* m_stream;
+    bhkStream_Stream* m_stream;
 };
 
 
-struct S00cf0f40_Arr;
-inline S_00cee1c0_Heap& S00cf0f40_heap(S_00cee1c0_Router* r)
+struct bhkStream_Arr;
+inline hkpInertiaTensorComputer_Heap& LoadBinary_heap(hkpInertiaTensorComputer_Router* r)
 {
     return *r->heap;
 }
-void __cdecl hkArrayUtil__reserve(S_00cee1c0_Heap* mem, void* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil__reserve(hkpInertiaTensorComputer_Heap* mem, void* array, int numElem, int sizeElem);
 
-struct S00cf0f40_Arr
+struct bhkStream_Arr
 {
     hkVector4* m_data;
     int m_iElementCount;
@@ -1650,7 +1650,7 @@ struct S00cf0f40_Arr
     }
     void ClearAndRelease()
     {
-        S_00cee1c0_Heap& heap = S00cf0f40_heap(hkMemoryRouter_getInstance());
+        hkpInertiaTensorComputer_Heap& heap = LoadBinary_heap(hkMemoryRouter_getInstance());
         m_iElementCount = 0;
         if ((m_capFlags & 0x80000000) == 0)
             heap.Free(m_data, getCapacity() * sizeof(hkVector4));
@@ -1659,7 +1659,7 @@ struct S00cf0f40_Arr
     }
     void reserve(int n)
     {
-        S_00cee1c0_Heap& heap = S00cf0f40_heap(hkMemoryRouter_getInstance());
+        hkpInertiaTensorComputer_Heap& heap = LoadBinary_heap(hkMemoryRouter_getInstance());
         int cap = getCapacity();
         if (cap < n)
         {
@@ -1675,7 +1675,7 @@ struct S00cf0f40_Arr
 };
 
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
-inline void S00cf0f40_Swap4(void* p)
+inline void LoadBinary_Swap4(void* p)
 {
     unsigned int t;
     memcpy(&t, p, 4);
@@ -1684,15 +1684,15 @@ inline void S00cf0f40_Swap4(void* p)
 }
 
 // @fnv 0x00cf0f40
-// src: XBOX_PDB 0x00cf0f40
+// src: XBOX_RETAIL_PDB 0x00cf0f40
 // pdb: bhkStream::LoadBinary | bhkStream.obj | retail, call graph, high
 // pdb params: arStream, arArray
 // pdb locals: isize, ielements, tempMemContext, I
-unsigned int __cdecl bhkStream_LoadBinary(S00cf0f40_Owner* arStream, S00cf0f40_Arr* arArray)
+unsigned int __cdecl bhkStream_LoadBinary(bhkStream_Owner* arStream, bhkStream_Arr* arArray)
 {
-    S00cf0f40_Guard guard;
+    bhkStream_Guard guard;
     unsigned int n = 0;
-    S00cf0f40_Load(*arStream->m_stream, &n, 1);
+    LoadBinary_Load(*arStream->m_stream, &n, 1);
     arArray->ClearAndRelease();
     arArray->SetSizeAndGrow(n);
     unsigned int bytes = n * sizeof(hkVector4);
@@ -1702,10 +1702,10 @@ unsigned int __cdecl bhkStream_LoadBinary(S00cf0f40_Owner* arStream, S00cf0f40_A
         if (arStream->m_1e5 != 1)
         {
             hkVector4* v = &arArray->m_data[i];
-            S00cf0f40_Swap4(&v->x);
-            S00cf0f40_Swap4(&v->y);
-            S00cf0f40_Swap4(&v->z);
-            S00cf0f40_Swap4(&v->w);
+            LoadBinary_Swap4(&v->x);
+            LoadBinary_Swap4(&v->y);
+            LoadBinary_Swap4(&v->z);
+            LoadBinary_Swap4(&v->w);
         }
     }
     return bytes;
@@ -1713,8 +1713,8 @@ unsigned int __cdecl bhkStream_LoadBinary(S00cf0f40_Owner* arStream, S00cf0f40_A
 
 extern "C" void _ReadWriteBarrier();
 
-extern const double DAT_010290c0;
-extern const double DAT_010cbf40;
+extern const double kDouble_0p4;
+extern const double kDouble_4p18879;
 
 struct Target
 {
@@ -1758,9 +1758,9 @@ struct Target
     };
 };
 
-// Returns 1 if a or b is not positive; otherwise sets three diagonal entries to a*b*a*DAT_010290c0, m_f00 to a^3*DAT_010cbf40 and m_f04 to b, and returns 0.
+// Returns 1 if a or b is not positive; otherwise sets three diagonal entries to a*b*a*kDouble_0p4, m_f00 to a^3*kDouble_4p18879 and m_f04 to b, and returns 0.
 // @fnv 0x00ceba60
-// src: XBOX_PDB 0x00ceba60
+// src: XBOX_DEBUG_PDB 0x00ceba60
 // pdb: hkpInertiaTensorComputer::computeSphereVolumeMassProperties | hkpInertiaTensorComputer.obj | debug, upstream name already matches, high
 // pdb params: radius, mass, result
 // pdb locals: assertBuf, ostr
@@ -1774,7 +1774,7 @@ int __cdecl hkpInertiaTensorComputer_computeSphereVolumeMassProperties(float rad
     o->m_v20 = _mm_setzero_ps();
     o->m_v30 = _mm_setzero_ps();
     o->m_v40 = _mm_setzero_ps();
-    float x = (float)(radius * mass * radius * DAT_010290c0);
+    float x = (float)(radius * mass * radius * kDouble_0p4);
     *(volatile float*)&o->m_f20 = 1.0f;
     *(volatile float*)&o->m_f34 = 1.0f;
     *(volatile float*)&o->m_f48 = 1.0f;
@@ -1783,13 +1783,13 @@ int __cdecl hkpInertiaTensorComputer_computeSphereVolumeMassProperties(float rad
     *(volatile float*)&o->m_f20 = x;
     o->m_f34 = x;
     o->m_f48 = x;
-    float y = (float)(radius * ((radius * DAT_010cbf40) * radius));
+    float y = (float)(radius * ((radius * kDouble_4p18879) * radius));
     o->m_f00 = y;
     o->m_f04 = mass;
     return 0;
 }
 
-extern double DAT_01012638;
+extern double kDouble_60;
 
 struct VertexComponentData
 {
@@ -1812,7 +1812,7 @@ struct VertexComponentData
 
 // Accumulates polynomial integrals over three segments of verts and stores the scaled results in P1, Pa, Pb and m_fComponent0 through m_fComponent6.
 // @fnv 0x00cec000
-// src: HAVOK_LIB 0x00cec000
+// src: XBOX_RETAIL_PDB 0x00cec000
 // pdb: InternalInertiaTensorComputer::compProjectionIntegrals | hkpInertiaTensorComputer.obj | retail, upstream name already matches, high
 // pdb params: v
 void VertexComponentData::InternalInertiaTensorComputer_compProjectionIntegrals(const float* verts)
@@ -1881,13 +1881,13 @@ void VertexComponentData::InternalInertiaTensorComputer_compProjectionIntegrals(
     m_fComponent2 /= -12.0f;
     m_fComponent6 /= -20.0f;
     m_fComponent1 /= 24.0f;
-    m_fComponent4 /= DAT_01012638;
+    m_fComponent4 /= kDouble_60;
     m_fComponent5 /= -60.0f;
 }
 
-extern const float DAT_01011d78;
-extern const float DAT_01017718;
-extern const float DAT_01016248;
+extern const float g_fZeroE36120_01011d78;
+extern const float kFloat_3_01017718;
+extern const float kFloat_0p5_01016248;
 struct Inertia
 {
     hkVector4 row0, row1, row2;
@@ -1906,8 +1906,8 @@ struct MassBody
         _mm_store_ps(&inertia.row2.x, _mm_setzero_ps());
     }
 };
-typedef S_00cee1c0_Heap Heap;
-typedef S_00cee1c0_Router Router;
+typedef hkpInertiaTensorComputer_Heap Heap;
+typedef hkpInertiaTensorComputer_Router Router;
 struct Handle
 {
     hkVector4* data;
@@ -1964,8 +1964,8 @@ struct HkShape
     {
         return tag;
     }
-    float FUN_00d571a0();
-    void FUN_00d59200(Handle*);
+    float GetVal();
+    void GetOriginalVertices_00d59200(Handle*);
 };
 struct TreeShape : HkShape
 {
@@ -1975,7 +1975,7 @@ struct ScaledShape
 {
     int m00, m04, m08, m0c, m10, m14, m18, m1c;
     hkVector4 m20, m30;
-    void FUN_00cd8160(float);
+    void ConstructSphereShape_Class(float);
 };
 void __cdecl ResizeAudioStream(void*, void*, int);
 void __cdecl hkpInertiaTensorComputer_computeBoxVolumeMassProperties(hkVector4*, float, MassBody*);
@@ -2010,7 +2010,7 @@ struct Element
         transform.m_f28 = 1.0f;
         _mm_store_ps(&transform.m_f30, _mm_setzero_ps());
     }
-    void FUN_00cf0820(const MassBody*);
+    void CopyMassProperties_Class(const MassBody*);
 };
 union PrimitiveTemporary
 {
@@ -2052,7 +2052,7 @@ union ResultStorage
 
 // Recursively computes the mass, volume, center of mass, and inertia of an HkShape into output, handling primitives, composites, and containers.
 // @fnv 0x00ceff00
-// src: XBOX_PDB 0x00ceff00
+// src: XBOX_RETAIL_PDB 0x00ceff00
 // pdb: computeRecursiveShapeVolumeMassProperties | hkpInertiaTensorComputer.obj | retail, upstream name already matches, high
 // pdb params: shape, transform, minTriangleThickness, massPropertiesOut
 // pdb locals: newMassProperties, assertBuf, ostr, halfExtents, convexRadius, vertices, s, reportBuf, v0, v2, v1, t, tst, sp, buffer, vertex0, vertex1, allElements
@@ -2071,7 +2071,7 @@ void __cdecl computeRecursiveShapeVolumeMassProperties(HkShape* shape, const Tra
     switch (shapeType)
     {
     case 1:
-        hkpInertiaTensorComputer_computeSphereVolumeMassProperties(shape->radius, 1.0f, (S00ceccf0_Out*)&body);
+        hkpInertiaTensorComputer_computeSphereVolumeMassProperties(shape->radius, 1.0f, (ComputeSphereShellMassProperties_Out*)&body);
         break;
     case 4: {
         float r = shape->radius;
@@ -2088,7 +2088,7 @@ void __cdecl computeRecursiveShapeVolumeMassProperties(HkShape* shape, const Tra
         h.data = 0;
         h.count = 0;
         h.capacity = 0x80000000;
-        shape->FUN_00d59200(&h);
+        shape->GetOriginalVertices_00d59200(&h);
         View view;
         view.data = h.data;
         view.count = h.count;
@@ -2138,9 +2138,9 @@ void __cdecl computeRecursiveShapeVolumeMassProperties(HkShape* shape, const Tra
                 _mm_store_ps(&combined.m_f10, _mm_load_ps(&transform.m_f10));
                 _mm_store_ps(&combined.m_f20, _mm_load_ps(&transform.m_f20));
                 _mm_store_ps(&combined.m_f30, _mm_load_ps(&transform.m_f30));
-                reinterpret_cast<hkVector4&>(combined.r[3]).setTransformedPos_00c7f640(combined, *walk);
+                reinterpret_cast<hkVector4&>(combined.r[3]).SetTransformedPoint_00c7f640(combined, *walk);
                 ScaledShape& scaled = reinterpret_cast<ScaledShape&>(workspace.temp.scaled);
-                scaled.FUN_00cd8160(walk->w);
+                scaled.ConstructSphereShape_Class(walk->w);
                 computeRecursiveShapeVolumeMassProperties((HkShape*)&scaled, combined, minTriangleThickness, massPropertiesOut);
                 ++i;
                 ++walk;
@@ -2193,10 +2193,10 @@ void __cdecl computeRecursiveShapeVolumeMassProperties(HkShape* shape, const Tra
         v0 = _mm_shuffle_ps(v0, v0, 0xaa);
         v0 = _mm_add_ss(v0, v2);
         LocalM128 r = _mm_rsqrt_ss(v0);
-        LocalM128 mask = _mm_cmpeq_ss(v0, _mm_set_ss(DAT_01011d78));
+        LocalM128 mask = _mm_cmpeq_ss(v0, _mm_set_ss(g_fZeroE36120_01011d78));
         LocalM128 rr = _mm_mul_ss(_mm_mul_ss(v0, r), r);
-        LocalM128 fac = _mm_mul_ss(_mm_set_ss(DAT_01016248), r);
-        fac = _mm_mul_ss(fac, _mm_sub_ss(_mm_set_ss(DAT_01017718), rr));
+        LocalM128 fac = _mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248), r);
+        fac = _mm_mul_ss(fac, _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), rr));
         fac = _mm_andnot_ps(mask, fac);
         LocalM128 n = _mm_mul_ps(_mm_shuffle_ps(fac, fac, 0), v1);
         hkVector4& start = vectorB;
@@ -2205,7 +2205,7 @@ void __cdecl computeRecursiveShapeVolumeMassProperties(HkShape* shape, const Tra
         LocalM128 ts2 = _mm_load_ss(&t);
         _mm_store_ps(&start.x, _mm_sub_ps(v3, _mm_mul_ps(_mm_shuffle_ps(ts, ts2, 0), n)));
         _mm_store_ps(&end.x, _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(ts2, ts, 0), n), v5));
-        float radius = shape->FUN_00d571a0() + t;
+        float radius = shape->GetVal() + t;
         hkpInertiaTensorComputer_computeCylinderVolumeMassProperties(&start, &end, radius, 1.0f, &body);
         break;
     }
@@ -2228,7 +2228,7 @@ void __cdecl computeRecursiveShapeVolumeMassProperties(HkShape* shape, const Tra
         if (slot)
             slot->Initialize();
         Element* e0 = arr.data + arr.count++;
-        e0->FUN_00cf0820(&massPropertiesOut);
+        e0->CopyMassProperties_Class(&massPropertiesOut);
         _mm_store_ps(&e0->transform.m_f00, zero);
         _mm_store_ps(&e0->transform.m_f10, zero);
         _mm_store_ps(&e0->transform.m_f20, zero);
@@ -2243,7 +2243,7 @@ void __cdecl computeRecursiveShapeVolumeMassProperties(HkShape* shape, const Tra
         if (slot)
             slot->Initialize();
         Element* e1 = arr.data + arr.count++;
-        e1->FUN_00cf0820(&body);
+        e1->CopyMassProperties_Class(&body);
         e1->transform.r[0] = transform.r[0];
         e1->transform.r[1] = transform.r[1];
         e1->transform.r[2] = transform.r[2];
@@ -2256,7 +2256,7 @@ function_end:
     return;
 }
 
-struct S_00cecc90_Sub
+struct SetScalarAndRescaleVector_Sub
 {
     void Multiply(hkVector4* v);
 };
@@ -2271,14 +2271,14 @@ __declspec(noinline) void Receiver::SetScalarAndRescaleVector(float value)
     *p = value;
     hkVector4 v;
     v.m_vComponents = _mm_load_ss(&quotient);
-    ((S_00cecc90_Sub*)((char*)this + 0x20))->Multiply(&v);
+    ((SetScalarAndRescaleVector_Sub*)((char*)this + 0x20))->Multiply(&v);
 }
 
 
-extern const float DAT_0104da48;
-extern const float DAT_01016248;
-extern const LocalM128 DAT_010c44d0;
-extern const LocalM128 DAT_010ec7f0;
+extern const float g_D2E9B0MaxDistance_0104da48;
+extern const float kFloat_0p5_01016248;
+extern const LocalM128 negateMask_010c44d0;
+extern const LocalM128 ones_010ec7f0;
 
 // Computes the center and extent of the axis-aligned bounding box enclosing apPoints[0..aiCount-1] using SIMD min/max and a 0.5 blend.
 // @fnv 0x00cec7f0
@@ -2286,12 +2286,12 @@ extern const LocalM128 DAT_010ec7f0;
 void __cdecl Hkpinertiatensorcomputer_ComputePointsAabbCenterAndExtent(const LocalM128* apPoints, int volatile aiCount, LocalM128* apCenter, LocalM128* apExtent)
 {
     int iCount = aiCount;
-    LocalM128 kMinPoint = _mm_set_ps1(DAT_0104da48);
+    LocalM128 kMinPoint = _mm_set_ps1(g_D2E9B0MaxDistance_0104da48);
 
     *apCenter = _mm_setzero_ps();
     *apExtent = _mm_setzero_ps();
 
-    LocalM128 kMaxPoint = _mm_xor_ps(DAT_010c44d0, kMinPoint);
+    LocalM128 kMaxPoint = _mm_xor_ps(negateMask_010c44d0, kMinPoint);
 
     for (int i = 0; i < iCount; i++)
     {
@@ -2302,15 +2302,15 @@ void __cdecl Hkpinertiatensorcomputer_ComputePointsAabbCenterAndExtent(const Loc
 
     if (iCount != 0)
     {
-        LocalM128 kT = _mm_set_ps1(DAT_01016248);
-        LocalM128 kOneMinusT = _mm_sub_ps(DAT_010ec7f0, kT);
+        LocalM128 kT = _mm_set_ps1(kFloat_0p5_01016248);
+        LocalM128 kOneMinusT = _mm_sub_ps(ones_010ec7f0, kT);
         *apCenter = _mm_add_ps(_mm_mul_ps(kOneMinusT, kMinPoint), _mm_mul_ps(kT, kMaxPoint));
         *apExtent = _mm_sub_ps(kMaxPoint, kMinPoint);
     }
 }
 
-extern "C" const double DAT_01099ee0;
-extern "C" const double DAT_010240b0;
+extern "C" const double kSharedDoubleConstant;
+extern "C" const double kDouble_8;
 
 struct BoxInertia : hkMatrix3
 {
@@ -2346,7 +2346,7 @@ struct MassProperties
 
 // Fills result with the inertia tensor, zero center of mass, volume and mass for a box of given halfExtents and mass, returning 1 if mass is not positive.
 // @fnv 0x00cebaf0
-// src: XBOX_PDB 0x00cebaf0
+// src: XBOX_DEBUG_PDB 0x00cebaf0
 // pdb: hkpInertiaTensorComputer::computeBoxVolumeMassProperties | hkpInertiaTensorComputer.obj | debug, upstream name already matches, high
 // pdb params: halfExtents, mass, result
 // pdb locals: assertBuf, ostr
@@ -2367,7 +2367,7 @@ int __cdecl hkpInertiaTensorComputer_computeBoxVolumeMassProperties(const V4& ha
     result.m_kInertiaTensor(1, 1) = (x * x + z * z) * k;
     result.m_kInertiaTensor(2, 2) = (x * x + y * y) * k;
 
-    result.m_iBufferSize = (float)(x * y * z * DAT_010240b0);
+    result.m_iBufferSize = (float)(x * y * z * kDouble_8);
     result.m_fViscosityFriction = mass;
     return 0;
 }
@@ -2604,7 +2604,7 @@ void __cdecl Object_ApplyJacobiRotations(EigenMatrix* src, EigenMatrix* dst)
     B->Orthonormalize();
 }
 
-void hkArrayUtil__reserve(S_00cee1c0_Heap* mem, void* array, int numElem, int sizeElem);
+void hkArrayUtil__reserve(hkpInertiaTensorComputer_Heap* mem, void* array, int numElem, int sizeElem);
 struct OutObj
 {
     float unk00;
@@ -2662,8 +2662,8 @@ int __cdecl hkArrayBase_ComputePointMassProperties(char* apVertices, int stride,
     a.m_data = 0;
     a.m_iElementCount = 0;
     a.m_iCapacityState = 0x80000000u;
-    S_00cee1c0_Router* router = hkMemoryRouter_getInstance();
-    S_00cee1c0_Heap* heap = router->heap;
+    hkpInertiaTensorComputer_Router* router = hkMemoryRouter_getInstance();
+    hkpInertiaTensorComputer_Heap* heap = router->heap;
     if ((int)(a.m_iCapacityState & 0x3fffffff) < count)
     {
         int n = (a.m_iCapacityState & 0x3fffffff) * 2;
@@ -2760,11 +2760,11 @@ struct Integrator
 {
     Vec4 basisX, basisY, basisZ, translation, boundsMin, boundsMax;
     float m_60, m_64, m_68, m_6C, m_70, m_74, m_78, m_7C, m_80, m_84, m_88;
-    void ProcessEntries_00ced390(Geometry*, Vec4*);
+    void ComputeVolumeIntegrals(Geometry*, Vec4*);
     void InternalInertiaTensorComputer_computeInertialTensorInternal(float, float, float*, float*);
 };
 // src: GUESS 0x00ced390 (confidence: low)
-__declspec(noinline) void Integrator::ProcessEntries_00ced390(Geometry* g, Vec4* off)
+__declspec(noinline) void Integrator::ComputeVolumeIntegrals(Geometry* g, Vec4* off)
 {
     LocalM128 o = _mm_load_ps(&off->x);
     LocalM128 acc = _mm_load_ps(&basisY.x);
@@ -2823,8 +2823,8 @@ void __cdecl hkpInertiaTensorComputer_computeBoxVolumeMassProperties_ComputeGeom
     Integrator integrator;
     {
         Vec4 shift;
-        *(LocalM128*)&shift = _mm_xor_ps(DAT_010c44d0, centerValue);
-        integrator.ProcessEntries_00ced390(geometry, &shift);
+        *(LocalM128*)&shift = _mm_xor_ps(negateMask_010c44d0, centerValue);
+        integrator.ComputeVolumeIntegrals(geometry, &shift);
     }
     if (integrator.m_64 <= 0.0f)
     {

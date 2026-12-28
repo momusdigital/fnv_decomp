@@ -2,6 +2,7 @@
 #include "../../include/TESForm.h"
 
 // @fnv 0x004be330
+// src: XBOX_DEBUG_PDB 0x004be330
 // pdb: TESEnchantableForm::GetFormEnchanting | InventoryChanges.obj | debug, call graph, high
 // pdb params: apForm
 // pdb locals: pEF

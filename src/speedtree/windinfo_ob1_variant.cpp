@@ -6,28 +6,28 @@
 // src/speedtree/windinfo.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/speedtree/windinfo.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S00b408b0_Vec
+struct SIdvWindInfo_Vec
 {
     float x;
     float y;
     float z;
 };
 
-struct S00b408b0_Reader
+struct CTreeFileAccess_Reader
 {
     int GetNextElement();
-    S00b408b0_Vec* GetVector3(S00b408b0_Vec* out);
+    SIdvWindInfo_Vec* GetVector3(SIdvWindInfo_Vec* out);
     float CTreeFileAccess_ParseFloat();
-    void ProcessAndTransformResult_00b06180();
+    void ParseBool();
 };
 
-struct S00b408b0_Str
+struct SIdvWindInfo_Str
 {
-    S00b408b0_Str(const char* s);
-    void fopen_0044a730(int a, int b);
-    ~S00b408b0_Str()
+    SIdvWindInfo_Str(const char* s);
+    void _Tidy_0044a730(int a, int b);
+    ~SIdvWindInfo_Str()
     {
-        fopen_0044a730(1, 0);
+        _Tidy_0044a730(1, 0);
     }
     int m00;
     int m04;
@@ -38,9 +38,9 @@ struct S00b408b0_Str
     int m18;
 };
 
-struct S00b408b0_Exc
+struct SIdvWindInfo_Exc
 {
-    S00b408b0_Exc(S00b408b0_Str& s, int n);
+    SIdvWindInfo_Exc(SIdvWindInfo_Str& s, int n);
     int m00;
     int m04;
     int m08;
@@ -50,10 +50,10 @@ struct S00b408b0_Exc
     int m18;
 };
 
-extern int DAT_01170384;
-void __stdcall FUN_00ec7894(void* obj, void* info);
+extern int g_kParseErrorThrowInfo;
+void __stdcall __CxxThrowException_00ec7894(void* obj, void* info);
 
-struct S00b408b0_Big
+struct SIdvWindInfo_Big
 {
     int f00;
     int f04;
@@ -122,34 +122,34 @@ struct S00b408b0_Big
     int f100;
 };
 
-inline void S00b408b0_Prep()
+inline void Parse_Prep()
 {
-    S00b408b0_Big big;
+    SIdvWindInfo_Big big;
     big.f38 = 0;
 }
 
-struct S00b408b0_Obj
+struct SIdvWindInfo
 {
-    S00b408b0_Vec pos;
-    S00b408b0_Vec rot;
+    SIdvWindInfo_Vec pos;
+    SIdvWindInfo_Vec rot;
     float scale;
-    void SIdvWindInfo_Parse(S00b408b0_Reader* cFile);
+    void SIdvWindInfo_Parse(CTreeFileAccess_Reader* cFile);
 };
 
 // @fnv 0x00b408b0
-// src: COMMUNITY 0x00b408b0
+// src: XBOX_RETAIL_PDB 0x00b408b0
 // pdb: SIdvWindInfo::Parse | WindInfo.obj | retail, string-set bridge, high
 // pdb params: cFile
 // pdb locals: nToken
-void S00b408b0_Obj::SIdvWindInfo_Parse(S00b408b0_Reader* cFile)
+void SIdvWindInfo::SIdvWindInfo_Parse(CTreeFileAccess_Reader* cFile)
 {
-    S00b408b0_Vec spare;
-    S00b408b0_Vec a;
-    S00b408b0_Vec b;
-    S00b408b0_Vec d;
-    S00b408b0_Vec c;
-    S00b408b0_Vec e;
-    S00b408b0_Prep();
+    SIdvWindInfo_Vec spare;
+    SIdvWindInfo_Vec a;
+    SIdvWindInfo_Vec b;
+    SIdvWindInfo_Vec d;
+    SIdvWindInfo_Vec c;
+    SIdvWindInfo_Vec e;
+    Parse_Prep();
     int tok = cFile->GetNextElement();
     do
     {
@@ -174,12 +174,12 @@ void S00b408b0_Obj::SIdvWindInfo_Parse(S00b408b0_Reader* cFile)
             scale = cFile->CTreeFileAccess_ParseFloat();
             break;
         case 5006:
-            cFile->ProcessAndTransformResult_00b06180();
+            cFile->ParseBool();
             break;
         default: {
-            S00b408b0_Str msg("malformed general wind information");
-            S00b408b0_Exc ex(msg, 0);
-            FUN_00ec7894(&ex, &DAT_01170384);
+            SIdvWindInfo_Str msg("malformed general wind information");
+            SIdvWindInfo_Exc ex(msg, 0);
+            __CxxThrowException_00ec7894(&ex, &g_kParseErrorThrowInfo);
             break;
         }
         }

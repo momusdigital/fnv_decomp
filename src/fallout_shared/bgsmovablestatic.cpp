@@ -49,14 +49,14 @@ struct blob36
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 48
-struct FUN_004fbf00_shell : public BGSMovableStatic
+struct MobileObject_SetTalkingActivatorRef_Class : public BGSMovableStatic
 {
     void MobileObject_SetTalkingActivatorRef(TESSound*);
 };
 
 // @fnv 0x004fbf00
 // src: XBOX_PDB 0x004fbf00
-void FUN_004fbf00_shell::MobileObject_SetTalkingActivatorRef(TESSound* apSound)
+void MobileObject_SetTalkingActivatorRef_Class::MobileObject_SetTalkingActivatorRef(TESSound* apSound)
 {
     *reinterpret_cast<TESSound**>(reinterpret_cast<char*>(this) + 0x6c) = apSound;
 }
@@ -74,6 +74,7 @@ struct MovableStaticObject : TESFullName, BGSDestructibleObjectForm, TESObjectST
 };
 
 // @fnv 0x004fba00
+// src: XBOX_RETAIL_PDB 0x004fba00
 // pdb: BGSMovableStatic::BGSMovableStatic | BGSMovableStatic.obj | retail, call graph, high
 MovableStaticObject::MovableStaticObject()
 {
@@ -82,18 +83,18 @@ MovableStaticObject::MovableStaticObject()
     ((BGSMovableStatic*)this)->BGSMovableStatic::InitializeComponent();
 }
 
-struct FUN_004fc060_shell
+struct SetByteFromPtr_Class
 {
     void __thiscall SetByteFromPtr(const unsigned char* src);
 };
 
 // @fnv 0x004fc060
-void __thiscall FUN_004fc060_shell::SetByteFromPtr(const unsigned char* src)
+void __thiscall SetByteFromPtr_Class::SetByteFromPtr(const unsigned char* src)
 {
     ((unsigned char*)this)[0] = *src;
 }
 
-struct Unk004fc130
+struct IsByteDifferent_Unk
 {
     unsigned char m0;
     bool IsByteDifferent(unsigned char* p);
@@ -101,7 +102,7 @@ struct Unk004fc130
 // Compares m0 with the byte pointed to by p and returns true if they differ.
 // @fnv 0x004fc130
 // pdb: BGSMovableStatic::`scalar deleting destructor' | BGSMovableStatic.obj | debug, object-file run extension, low
-bool Unk004fc130::IsByteDifferent(unsigned char* pucByte)
+bool IsByteDifferent_Unk::IsByteDifferent(unsigned char* pucByte)
 {
     if (m0 != *pucByte)
         return true;
@@ -109,16 +110,16 @@ bool Unk004fc130::IsByteDifferent(unsigned char* pucByte)
 }
 
 void _Deallocate(void*);
-struct Unk004fc170
+struct DestroyIfFlagged_Unk
 {
-    void FUN_004fbac0();
+    void DestroyMovableStatic();
     void* DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_004fbac0, deallocates this when flags has bit 0 set, and returns this.
+// Calls DestroyMovableStatic, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x004fc170
-void* Unk004fc170::DestroyIfFlagged(unsigned int flags)
+void* DestroyIfFlagged_Unk::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_004fbac0();
+    DestroyMovableStatic();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -131,21 +132,21 @@ struct Date
 };
 struct DoorPart68
 {
-    void FUN_00477f20();
+    void BGSDestructibleObjectForm_Save();
 };
 struct DoorPart3c
 {
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct FUN_004855a0
+struct StartForm_Class
 {
     void M();
 };
-struct FUN_00485680
+struct CloseForm_Class
 {
     void M();
 };
-struct FUN_00485e00_shell
+struct SaveData_Class
 {
     void TESForm___SaveData(Date*, int);
 };
@@ -154,36 +155,38 @@ struct SoundH
     unsigned int Deallocate();
 };
 bool TESForm_QEndianSwapOnSave();
-void TESForm_AddChunk_00485910(unsigned int, unsigned int);
-struct FUN_004fbf20_shell
+void AddChunk_00485910(unsigned int, unsigned int);
+struct BGSMovableStatic_View
 {
     void Destroy();
 };
 // @fnv 0x004fbf20
+// src: XBOX_RETAIL_PDB 0x004fbf20
 // pdb: BGSMovableStatic::Save | BGSMovableStatic.obj | retail, vtable slot, high
 // pdb locals: itempint
-void FUN_004fbf20_shell::Destroy()
+void BGSMovableStatic_View::Destroy()
 {
     unsigned int itempint;
-    ((FUN_004855a0*)this)->M();
-    ((TESFullName*)((char*)this - 0x14))->Save_00487010();
+    ((StartForm_Class*)this)->M();
+    ((TESFullName*)((char*)this - 0x14))->SaveName_00487010();
     ((DoorPart3c*)((char*)this + 0x30))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    ((DoorPart68*)((char*)this - 8))->FUN_00477f20();
+    ((DoorPart68*)((char*)this - 8))->BGSDestructibleObjectForm_Save();
     if (TESForm_QEndianSwapOnSave())
         ((Date*)((char*)this + 0x5c))->Date::~Date();
-    ((FUN_00485e00_shell*)this)->TESForm___SaveData((Date*)((char*)this + 0x5c), 1);
+    ((SaveData_Class*)this)->TESForm___SaveData((Date*)((char*)this + 0x5c), 1);
     if (TESForm_QEndianSwapOnSave())
         ((Date*)((char*)this + 0x5c))->Date::~Date();
     if (*(void**)((char*)this + 0x58))
     {
         itempint = (*(SoundH**)((char*)this + 0x58))->Deallocate();
-        TESForm_AddChunk_00485910(0x4d414e53, itempint);
+        AddChunk_00485910(0x4d414e53, itempint);
     }
-    ((FUN_00485680*)this)->M();
+    ((CloseForm_Class*)this)->M();
 }
 
 // Empty destructor for the class; performs no work.
 // @fnv 0x004fbac0
+// src: GUESS 0x004fbac0 (confidence: medium)
 // pdb: BGSMovableStatic::`scalar deleting destructor' | BGSMovableStatic.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BGSMovableStatic::~BGSMovableStatic
 MovableStaticObject::~MovableStaticObject()
@@ -205,7 +208,7 @@ struct AlchTexSwap
     unsigned int modelState;
     bool UnpackTextureSwapChunkData(void*, unsigned int, unsigned int);
 };
-void FUN_004892d0(AlchTexSwap*, TESFile*);
+void LoadModelData_004892d0(AlchTexSwap*, TESFile*);
 struct MovableRecord;
 struct StaticRecord
 {
@@ -308,6 +311,7 @@ struct MovableRecord : TESFullName, BGSDestructibleObjectForm, StaticRecord, Alc
 };
 // Reads the record header, then loops over chunks dispatching editor ID, bounds, full name, models, destruction, data and sound chunks, returning true.
 // @fnv 0x004fbc70
+// src: XBOX_RETAIL_PDB 0x004fbc70
 // pdb: BGSMovableStatic::Load | BGSMovableStatic.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, isize, pdata, itempint
@@ -339,7 +343,7 @@ bool MovableRecord::LoadRecordChunks(TESFile* apFile)
         case 0x54444f4d:
         case 0x44444f4d:
         case 0x44534f4d:
-            FUN_004892d0(this, apFile);
+            LoadModelData_004892d0(this, apFile);
             break;
         case 0x53444f4d:
             s = apFile->GetChunkSize();
@@ -357,7 +361,7 @@ bool MovableRecord::LoadRecordChunks(TESFile* apFile)
         case 0x4d414e53:
             f = 0;
             apFile->GetChunkData(&f);
-            reinterpret_cast<FUN_004fbf00_shell*>(this)->MobileObject_SetTalkingActivatorRef(reinterpret_cast<TESSound*>(f));
+            reinterpret_cast<MobileObject_SetTalkingActivatorRef_Class*>(this)->MobileObject_SetTalkingActivatorRef(reinterpret_cast<TESSound*>(f));
             break;
         }
         if (!apFile->GetNextChunk())
@@ -367,54 +371,54 @@ bool MovableRecord::LoadRecordChunks(TESFile* apFile)
 }
 
 class TESForm;
-namespace fnv_004fbfe0 {
-struct FUN_004fbf00_shell
+namespace fnv_Copy {
+struct MobileObject_SetTalkingActivatorRef_Class
 {
     void MobileObject_SetTalkingActivatorRef(TESSound*);
 };
-struct FUN_004fc060_shell
+struct SetByteFromPtr_Class
 {
     void SetByteFromPtr(const unsigned char*);
 };
-extern void* DAT_01183028;
-extern void* DAT_01189d4c;
+extern void* FNV_RTTI_TESForm;
+extern void* RTTI_BGSMovableStatic;
 
-void* __cdecl FUN_00ec43fb(int, int, void*, void*, int);
+void* __cdecl FNV_DynamicCast_00ec43fb(int, int, void*, void*, int);
 
 
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
 
-struct FUN_004fbfe0_shell : public TESObjectSTAT  // TESForm vftable slot 66 of BGSMovableStatic: this = TESObjectSTAT subobject (+0x14)
+struct Copy_Class : public TESObjectSTAT  // TESForm vftable slot 66 of BGSMovableStatic: this = TESObjectSTAT subobject (+0x14)
 {
     void BGSMovableStatic_Copy(int);
 };
 
 // @fnv 0x004fbfe0
-// src: COMMUNITY 0x004fbfe0
+// src: XBOX_RETAIL_PDB 0x004fbfe0
 // pdb: BGSMovableStatic::Copy | BGSMovableStatic.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void FUN_004fbfe0_shell::BGSMovableStatic_Copy(int apCopy)
+void Copy_Class::BGSMovableStatic_Copy(int apCopy)
 {
-    int result = (int)FUN_00ec43fb(apCopy, 0, &DAT_01183028, &DAT_01189d4c, 0);
+    int result = (int)FNV_DynamicCast_00ec43fb(apCopy, 0, &FNV_RTTI_TESForm, &RTTI_BGSMovableStatic, 0);
 
     if (result == 0)
         return;
     {
-        reinterpret_cast<FUN_004fbf00_shell*>(reinterpret_cast<char*>(this) - 0x14)
+        reinterpret_cast<MobileObject_SetTalkingActivatorRef_Class*>(reinterpret_cast<char*>(this) - 0x14)
             ->MobileObject_SetTalkingActivatorRef(reinterpret_cast<TESSound*>(reinterpret_cast<TESChallenge*>(result)->GetProgressValue()));
 
-        reinterpret_cast<FUN_004fc060_shell*>(&reinterpret_cast<BGSMovableStatic*>(reinterpret_cast<char*>(this) - 0x14)->data)
+        reinterpret_cast<SetByteFromPtr_Class*>(&reinterpret_cast<BGSMovableStatic*>(reinterpret_cast<char*>(this) - 0x14)->data)
             ->SetByteFromPtr(&reinterpret_cast<BGSMovableStatic*>(result)->data);
 
-        reinterpret_cast<FUN_005e78f0_t*>(this)->TESForm_CopyAllComponents(
+        reinterpret_cast<Copy_Class_005e78f0*>(this)->TESForm_CopyAllComponents(
             result ? reinterpret_cast<::TESForm*>(reinterpret_cast<char*>(result) + 0x14) : 0);
     }
 }
-}  // namespace fnv_004fbfe0
+}  // namespace fnv_Copy
 
 
 struct MovableStaticComponentComparison
@@ -427,7 +431,7 @@ struct MovableStaticDataComparison
 };
 struct MovableStaticSoundComparison
 {
-    ::TESSound* FUN_005e3fa0();
+    ::TESSound* GetProgressValue_005e3fa0();
 };
 struct MovableStaticFormComparison : ::TESObjectSTAT  // TESForm vftable slot 67 of BGSMovableStatic: this = TESObjectSTAT subobject (+0x14)
 {
@@ -435,7 +439,7 @@ struct MovableStaticFormComparison : ::TESObjectSTAT  // TESForm vftable slot 67
 };
 // Returns true if apCompare is not a BGSMovableStatic, either comparison helper returns true, or the sound results differ.
 // @fnv 0x004fc080
-// src: COMMUNITY 0x004fc080
+// src: XBOX_RETAIL_PDB 0x004fc080
 // pdb: BGSMovableStatic::Compare | BGSMovableStatic.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -449,8 +453,8 @@ bool MovableStaticFormComparison::BGSMovableStatic_TESObjectSTAT_Compare(::TESFo
         return true;
     if (((MovableStaticDataComparison*)&((::BGSMovableStatic*)((char*)this - 0x14))->data)->IsByteDifferent(&pMovableStatic->data))
         return true;
-    if (((MovableStaticSoundComparison*)((char*)this - 0x14))->FUN_005e3fa0() !=
-        ((MovableStaticSoundComparison*)pMovableStatic)->FUN_005e3fa0())
+    if (((MovableStaticSoundComparison*)((char*)this - 0x14))->GetProgressValue_005e3fa0() !=
+        ((MovableStaticSoundComparison*)pMovableStatic)->GetProgressValue_005e3fa0())
         return true;
     return false;
 }

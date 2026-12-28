@@ -2,6 +2,6 @@
 #ifndef NIFLOATDATA_DECLS_H
 #define NIFLOATDATA_DECLS_H
 
-extern unsigned char DAT_011f3758[];
-extern void(__cdecl* DAT_011f38a0[])(TimedAnimationKey*);
+extern unsigned char g_aucAnimationKeySizeTable[];
+extern void(__cdecl* g_apfnA26E20Copy[])(TimedAnimationKey*);
 #endif

@@ -81,7 +81,7 @@ long __stdcall D3DXCompileShaderFromFileA_00ee6e46(const char* pSrcFile, const D
                                       ppErrorMsgs, ppConstantTable);
 }
 
-// FUN_00ee6e1c: probe of the stdcall tail-jump form (args forwarded in place).
+// D3DXCreateTextureFromFileInMemory: probe of the stdcall tail-jump form (args forwarded in place).
 extern "C" __declspec(dllimport) int __stdcall D3DXCreateTextureFromFileInMemory(void* pDevice, const void* pSrcData,
                                                                                  unsigned int SrcDataSize,
                                                                                  void** ppTexture);
@@ -93,7 +93,7 @@ int __stdcall D3DXCreateTextureFromFileInMemory_00ee6e1c(void* pDevice, const vo
     return D3DXCreateTextureFromFileInMemory(pDevice, pSrcData, SrcDataSize, ppTexture);
 }
 
-// FUN_00ee6e28: 6-byte 'jmp [IAT]' forwarder to d3dx9_38 D3DXGetPixelShaderProfile
+// D3DXGetPixelShaderProfile: 6-byte 'jmp [IAT]' forwarder to d3dx9_38 D3DXGetPixelShaderProfile
 // (stdcall, 2 args: LPDIRECT3DDEVICE9, D3DX_SHADER_TYPE) returning HRESULT.
 extern "C" __declspec(dllimport) long __stdcall D3DXGetPixelShaderProfile(void* pDevice, int ShaderType);
 
@@ -104,7 +104,7 @@ long __stdcall D3DXGetPixelShaderProfile_00ee6e28(void* pDevice, int ShaderType)
     return D3DXGetPixelShaderProfile(pDevice, ShaderType);
 }
 
-// FUN_00ee6e4c: 6-byte 'jmp [IAT]' forwarder to d3dx9_38 D3DXAssembleShaderFromFileA (stdcall, 6 args).
+// D3DXAssembleShaderFromFileA_0: 6-byte 'jmp [IAT]' forwarder to d3dx9_38 D3DXAssembleShaderFromFileA (stdcall, 6 args).
 extern "C" __declspec(dllimport) long __stdcall D3DXAssembleShaderFromFileA(const char* pSrcFile, const void* pDefines,
                                                                             void* pInclude, unsigned int Flags,
                                                                             void** ppShader, void** ppErrorMsgs);

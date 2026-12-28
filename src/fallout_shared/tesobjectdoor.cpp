@@ -28,7 +28,7 @@
 // Remaining private declarations for this unit.
 
 class NiFixedString;
-extern NiFixedString* DAT_011c61dc;
+extern NiFixedString* g_pkNodeNameOpen;
 class Script;
 class TESGlobal;
 #include "../../include/ENUM_FORM_ID.h"
@@ -72,9 +72,9 @@ class TesobjectdoorInterfaceView
 extern PlayerCharacter* g_thePlayer;
 extern TES* g_TES;
 extern TESBoundObject* g_pLockpickItem;
-extern TESObjectREFR* DAT_011c9350;
-extern Setting DAT_011c9384, DAT_011d276c, DAT_011d5110;
-extern const float DAT_010162c0;
+extern TESObjectREFR* g_pPendingActivateDoor;
+extern Setting sRandomDoorTeleportFailureMessage, sImpossibleLock, sOpenWithKey;
+extern const float kFloat_2_010162c0;
 void TESObjectDOOR_LinkRandomTeleportDoors(TESObjectREFR*, TESObjectREFR*);
 void TESIdleManager_SetUsedItem(TESBoundObject*);
 void TESIdleManager_SetUsedItemLevel(int);
@@ -88,6 +88,7 @@ extern "C" int sprintf_s(char*, size_t, const char*, ...);
 
 // Loads a TESObjectDOOR record from a TESFile, dispatching each chunk to the matching sub-record loader and returning false if the form type is not 28.
 // @fnv 0x005177f0
+// src: XBOX_RETAIL_PDB 0x005177f0
 // pdb: TESObjectDOOR::Load | TESObjectDOOR.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, isize, pdata, tempint, itempint
@@ -182,6 +183,7 @@ bool TESObjectDOOR::Load(TESFile* apFile)
 
 // Initializes the door's scriptable, destructible and model forms, resolves random teleport form IDs and removes unresolved entries with a warning.
 // @fnv 0x005176b0
+// src: XBOX_RETAIL_PDB 0x005176b0
 // pdb: TESObjectDOOR::InitItem | TESObjectDOOR.obj | retail, string-set bridge, high
 // pdb locals: plist, plastlist, tempint, pform
 void TESObjectDOOR::InitItem()
@@ -229,6 +231,7 @@ void TESObjectDOOR::InitItem()
 }
 
 // @fnv 0x005173e0
+// src: XBOX_RETAIL_PDB 0x005173e0
 // pdb: TESObjectDOOR::TESObjectDOOR | TESObjectDOOR.obj | retail, upstream name already matches, high
 TESObjectDOOR::TESObjectDOOR()
 {
@@ -267,6 +270,7 @@ bool TESObjectDOOR::IsTeleportDoor()
 }
 
 // @fnv 0x00517610
+// src: XBOX_DEBUG_PDB 0x00517610
 // pdb: TESObjectDOOR::ClearData | TESObjectDOOR.obj | debug, upstream name already matches, high
 void TESObjectDOOR::ClearData()
 {
@@ -276,7 +280,7 @@ void TESObjectDOOR::ClearData()
 // @fnv 0x0047a500
 NiFixedString* TESObjectDOOR::GetOpenSequenceName()
 {
-    return DAT_011c61dc;
+    return g_pkNodeNameOpen;
 }
 
 struct PhysicsSimulationContext;
@@ -324,7 +328,7 @@ struct bhkRigidBody_shell
 };
 
 // @fnv 0x00517630
-// src: XBOX_PDB 0x00517630
+// src: XBOX_DEBUG_PDB 0x00517630
 // pdb: bhkRigidBody::GetMotionType | TESObjectDOOR.obj | debug, upstream name already matches, high
 // pdb locals: pb
 int bhkRigidBody_shell::bhkRigidBody_GetMotionType()
@@ -339,7 +343,7 @@ template <class T> class BSSimpleList;
 int __fastcall hkpMotion_getType(void* pThis);
 
 // @fnv 0x00517670
-// src: XBOX_PDB 0x00517670
+// src: XBOX_DEBUG_PDB 0x00517670
 // pdb: hkpRigidBody::getMotionType | TESObjectDOOR.obj | debug, upstream name already matches, high
 int __fastcall hkpRigidBody_getMotionType(TESDataHandler* apDataHandler)
 {
@@ -349,7 +353,7 @@ int __fastcall hkpRigidBody_getMotionType(TESDataHandler* apDataHandler)
 
 
 // @fnv 0x00517690
-// src: XBOX_PDB 0x00517690
+// src: XBOX_DEBUG_PDB 0x00517690
 // pdb: hkpMotion::getType | TESObjectDOOR.obj | debug, upstream name already matches, high
 int __fastcall hkpMotion_getType(char* pThis)
 {
@@ -385,11 +389,11 @@ extern "C"
 }
 
 
-struct Call_00501fd0
+struct CanAccessLock_Call
 {
     bool call(Actor* a, bool b, bool c)
     {
-        return ((bool(__thiscall*)(Call_00501fd0*, Actor*, bool, bool)) & CanAccessLock)(this, a, b, c);
+        return ((bool(__thiscall*)(CanAccessLock_Call*, Actor*, bool, bool)) & CanAccessLock)(this, a, b, c);
     }
 };
 
@@ -491,7 +495,7 @@ bool __cdecl CanActivateDoor(LockExtraData* apDoorLock, Actor* apActor, TESObjec
         }
         else
         {
-            bretval = ((Call_00501fd0*)apDoorLock)->call(apActor, abactivate, abmovement);
+            bretval = ((CanAccessLock_Call*)apDoorLock)->call(apActor, abactivate, abmovement);
         }
     }
     return bretval;
@@ -506,7 +510,7 @@ struct BSXFlags_shell
 };
 
 // @fnv 0x00519230
-// src: XBOX_PDB 0x00519230
+// src: XBOX_DEBUG_PDB 0x00519230
 // pdb: BSXFlags::SetFlags | TESObjectDOOR.obj | debug, upstream name already matches, high
 // pdb params: aiFlags, abTF
 void BSXFlags_shell::BSXFlags_SetFlags(unsigned int aiFlags, bool abTF)
@@ -524,14 +528,14 @@ bool BSAudio::TESRegionData_GetPriority()
     return bMultiThread;
 }
 
-struct FUN_00693d50_shell : public BaseProcess
+struct BaseProcess_SetLastTimeProcessed_Class : public BaseProcess
 {
     void BaseProcess_SetLastTimeProcessed(float);
 };
 
 // @fnv 0x00693d50
 // src: XBOX_PDB 0x00693d50
-void FUN_00693d50_shell::BaseProcess_SetLastTimeProcessed(float afTime)
+void BaseProcess_SetLastTimeProcessed_Class::BaseProcess_SetLastTimeProcessed(float afTime)
 {
     *(float*)((char*)this + 0x20) = afTime;
 }
@@ -547,44 +551,45 @@ bool TESObjectDOOR::IsFlag4Set()
         return false;
 }
 
-struct FUN_00519270_shell
+struct ClearFlags_Class
 {
     void ClearFlags(unsigned int mask);
 };
 
 // @fnv 0x00519270
-void FUN_00519270_shell::ClearFlags(unsigned int mask)
+void ClearFlags_Class::ClearFlags(unsigned int mask)
 {
     *(unsigned int*)((char*)this + 0xc) &= ~mask;
 }
 
-struct Base_004d9210
+struct ConstructGrowableArray_Base
 {
-    void FUN_004d9210(int a, int b);
+    void ConstructGrowableArray_Class(int a, int b);
 };
-extern int DAT_01021024;
-struct Holder_004d9100
+extern int g_iA5B530Default_01021024;
+struct NiTPrimitiveArray_char_Holder
 {
-    Holder_004d9100* InitializeFields_004d9100(int a, int b);
+    NiTPrimitiveArray_char_Holder* NiTPrimitiveArray_char_Construct(int a, int b);
 };
 // @fnv 0x004d9100
-// src: GUESS 0x004d9100 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x004d9100
 // pdb: NiTPrimitiveArray<char *>::NiTPrimitiveArray<char *> | TESScriptFunctions.obj | debug, call graph, medium
 // pdb params: uiMaxSize, uiGrowBy
-Holder_004d9100* Holder_004d9100::InitializeFields_004d9100(int aiArg1, int aiArg2)
+NiTPrimitiveArray_char_Holder* NiTPrimitiveArray_char_Holder::NiTPrimitiveArray_char_Construct(int aiArg1, int aiArg2)
 {
-    ((Base_004d9210*)this)->FUN_004d9210(aiArg1, aiArg2);
-    *(void**)this = (void*)&DAT_01021024;
+    ((ConstructGrowableArray_Base*)this)->ConstructGrowableArray_Class(aiArg1, aiArg2);
+    *(void**)this = (void*)&g_iA5B530Default_01021024;
     return this;
 }
 
 void __cdecl _Deallocate(void*);
-// Calls FUN_00517500 on this, frees this with _Deallocate when flags has bit 1 set, and returns this.
+// Calls TESObjectDOOR_Destruct on this, frees this with _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x005174d0
+// src: EXE 0x005174d0
 // pdb: TESObjectDOOR::`scalar deleting destructor' | TESObjectDOOR.obj | retail, vtable slot, high
-void* __thiscall TESObjectDOOR::FUN_005174d0(unsigned int flags)
+void* __thiscall TESObjectDOOR::ScalarDeletingDestructor_005174d0(unsigned int flags)
 {
-    this->FUN_00517500();
+    this->TESObjectDOOR_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -602,13 +607,13 @@ void TESObjectDOOR::SetMinimalUse(bool abSet)
         cFlags &= ~8;
 }
 
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl AddChunk_00485910(unsigned int, unsigned int);
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
 struct DoorFormNode
 {
-    bool FUN_008256d0();
-    TESForm** FUN_006815c0();
-    DoorFormNode* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    TESForm** GetItem_Class_006815c0();
+    DoorFormNode* BSstrcat_00726070();
 };
 // TESModel.h has no declaration for this three-chunk writer.
 extern "C" void WriteDoorModelChunks();
@@ -632,6 +637,7 @@ struct DoorSave_shell
 };
 // Writes the door save record: calls each part's writer, emits form IDs for form78/form7c/form80 and flags, then walks the node list emitting each form ID.
 // @fnv 0x00517c30
+// src: XBOX_RETAIL_PDB 0x00517c30
 // pdb: TESObjectDOOR::Save | TESObjectDOOR.obj | retail, vtable slot, high
 // pdb locals: plist, itempint
 void DoorSave_shell::WriteSaveData()
@@ -639,33 +645,33 @@ void DoorSave_shell::WriteSaveData()
     DoorFormNode* pCurrentElementNext;
     unsigned int itempint;
     BeginFormRecord();
-    part30.Save_00487010();
+    part30.SaveName_00487010();
     ((void(__thiscall*)(TESModel*, unsigned int, unsigned int, unsigned int)) & WriteDoorModelChunks)(
         &part3c, 0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    part5c.Save_0048cca0();
+    part5c.TESScriptableForm_Save();
     part68.Save();
     if (form78)
     {
         itempint = form78->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e53, itempint);
+        AddChunk_00485910(0x4d414e53, itempint);
     }
     if (form7c)
     {
         itempint = form7c->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e41, itempint);
+        AddChunk_00485910(0x4d414e41, itempint);
     }
     if (form80)
     {
         itempint = form80->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e42, itempint);
+        AddChunk_00485910(0x4d414e42, itempint);
     }
     TESForm_AddChunk_3(0x4d414e46, flags);
     pCurrentElementNext = TESDataHandler_GetFactions();
-    while (pCurrentElementNext && !pCurrentElementNext->FUN_008256d0())
+    while (pCurrentElementNext && !pCurrentElementNext->IsEmpty_Class_008256d0())
     {
-        itempint = (*pCurrentElementNext->FUN_006815c0())->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e54, itempint);
-        pCurrentElementNext = pCurrentElementNext->FUN_00726070();
+        itempint = (*pCurrentElementNext->GetItem_Class_006815c0())->GetFormID();
+        AddChunk_00485910(0x4d414e54, itempint);
+        pCurrentElementNext = pCurrentElementNext->BSstrcat_00726070();
     }
     FinishFormRecord();
 }
@@ -691,6 +697,7 @@ struct DoorCompare_shell : public TESObjectDOOR
 
 // Compares this door against another TESObjectDOOR's sounds, flags and teleport list, returning true when they differ.
 // @fnv 0x00517e70
+// src: XBOX_RETAIL_PDB 0x00517e70
 // pdb: TESObjectDOOR::Compare | TESObjectDOOR.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, pcomplist
@@ -721,37 +728,37 @@ bool DoorCompare_shell::CompareDoor(TESForm* apCompare)
     return false;
 }
 
-struct S_00518f80_Obj
+struct TESObjectDOOR_View
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
-struct S_00518f80_Ref : TESObjectREFR
+struct TESObjectDOOR_Ref : TESObjectREFR
 {
-    S_00518f80_Obj* BGSSaveFormBuffer_GetForm();
+    TESObjectDOOR_View* BGSSaveFormBuffer_GetForm();
 };
 // These operations are not yet declared by the shared classes.
 extern "C" void SetDoorActivationReference();
-extern PlayerCharacter* DAT_011dea3c;
-S_00518f80_Ref* __cdecl TESObjectREFR_FindReferenceFor3D(unsigned int id);
+extern PlayerCharacter* g_thePlayer_011dea3c_2;
+TESObjectDOOR_Ref* __cdecl TESObjectREFR_FindReferenceFor3D(unsigned int id);
 // @fnv 0x00518f80
-// src: XBOX_PDB 0x00518f80
+// src: XBOX_RETAIL_PDB 0x00518f80
 // pdb: TESObjectDOOR::AutoDoorCallback | TESObjectDOOR.obj | retail, upstream name already matches, high
 // pdb params: apDoor3D
 // pdb locals: pdoorref, pprocess
 void __cdecl TESObjectDOOR_AutoDoorCallback(unsigned int apDoor3D)
 {
-    S_00518f80_Ref* ref = TESObjectREFR_FindReferenceFor3D(apDoor3D);
+    TESObjectDOOR_Ref* ref = TESObjectREFR_FindReferenceFor3D(apDoor3D);
     if (ref)
     {
-        if (ref->BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x1c)
+        if (ref->BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x1c)
         {
-            if (!ref->FUN_00477ba0())
+            if (!ref->IsDisabled_00477ba0())
             {
-                HighProcess* pHighProcess = dynamic_cast<HighProcess*>(DAT_011dea3c->GetProcess());
+                HighProcess* pHighProcess = dynamic_cast<HighProcess*>(g_thePlayer_011dea3c_2->GetProcess());
                 if (pHighProcess)
                 {
                     if (static_cast<BaseProcess*>(pHighProcess)->GetCurrentFadeState() != 4)
-                        ((void(__thiscall*)(PlayerCharacter*, TESObjectREFR*)) &SetDoorActivationReference)(DAT_011dea3c, ref);
+                        ((void(__thiscall*)(PlayerCharacter*, TESObjectREFR*)) &SetDoorActivationReference)(g_thePlayer_011dea3c_2, ref);
                 }
             }
         }
@@ -760,10 +767,10 @@ void __cdecl TESObjectDOOR_AutoDoorCallback(unsigned int apDoor3D)
 
 struct DoorCopyNode
 {
-    bool FUN_008256d0();
-    TESForm** FUN_006815c0();
-    DoorCopyNode* FUN_00726070();
-    void FUN_00905820(TESForm**);
+    bool IsEmpty_Class_008256d0();
+    TESForm** GetItem_Class_006815c0();
+    DoorCopyNode* BSstrcat_00726070();
+    void AddTail_00905820(TESForm**);
 };
 struct DoorCopy
 {
@@ -799,16 +806,17 @@ struct DoorCopy
     unsigned int unk74;
     TESSound *openSound, *closeSound, *loopSound;
     unsigned char flags;
-    void FUN_00519550();
+    void ClearRandomTeleportList();
     DoorCopyNode* TESDataHandler_GetFactions();
-    TESSound* GetEffectShader_00407820();
-    TESSound* FUN_00407840();
-    TESSound* FUN_004fb070();
+    TESSound* GetFormTwo_00407820();
+    TESSound* GetRefCount();
+    TESSound* bhkWorld_UnMarkForRead();
     void TESForm_CopyAllComponents(TESForm*);
     void CopyFromDoor(TESForm*);
 };
-// Copies the door node list, flags and open/close/loop sounds from the TESObjectDOOR cast of form into this door, then calls FUN_004851b0(form).
+// Copies the door node list, flags and open/close/loop sounds from the TESObjectDOOR cast of form into this door, then calls CopyAllComponents(form).
 // @fnv 0x00517d70
+// src: XBOX_RETAIL_PDB 0x00517d70
 // pdb: TESObjectDOOR::Copy | TESObjectDOOR.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: plist, pcopylist, pdoor
@@ -818,20 +826,20 @@ void DoorCopy::CopyFromDoor(TESForm* apCopy)
     if (!source3)
         return;
     DoorCopyNode* destination = 0;
-    FUN_00519550();
+    ClearRandomTeleportList();
     DoorCopyNode* node2 = source3->TESDataHandler_GetFactions();
     destination = TESDataHandler_GetFactions();
-    while (node2 && !node2->FUN_008256d0())
+    while (node2 && !node2->IsEmpty_Class_008256d0())
     {
-        destination->FUN_00905820(node2->FUN_006815c0());
-        if (destination->FUN_00726070())
-            destination = destination->FUN_00726070();
-        node2 = node2->FUN_00726070();
+        destination->AddTail_00905820(node2->GetItem_Class_006815c0());
+        if (destination->BSstrcat_00726070())
+            destination = destination->BSstrcat_00726070();
+        node2 = node2->BSstrcat_00726070();
     }
     flags = source3->flags;
-    openSound = source3->GetEffectShader_00407820();
-    closeSound = source3->FUN_00407840();
-    loopSound = source3->FUN_004fb070();
+    openSound = source3->GetFormTwo_00407820();
+    closeSound = source3->GetRefCount();
+    loopSound = source3->bhkWorld_UnMarkForRead();
     TESForm_CopyAllComponents(apCopy);
 }
 
@@ -865,13 +873,13 @@ struct ActivateLock
 {
     unsigned unk00;
     ActivateKey* key;
-    bool FUN_005021a0();
+    bool IsLocked();
 };
 struct ActivateTeleport
 {
     void* DoorTeleportData_GetTeleportCell();
-    void* FUN_0043a320();
-    int FUN_00717e50();
+    void* GetTeleportWorldSpace();
+    int GetPosition_00717e50();
     ActivateVector* TESDataHandler_GetWorldSpaceList();
 };
 struct ActivateProcess
@@ -1265,7 +1273,7 @@ struct ActivateProcess
     virtual void Slot608();
     virtual void Slot60c();
     virtual int State();
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
     void HighProcess_FadeOut(TESObjectREFR*, TESObjectREFR*, bool);
 };
 extern "C" ActivateTeleport* GetDoorTeleportData();
@@ -1276,16 +1284,16 @@ extern "C" bool GetDoorPlayerState();
 extern "C" void SetDoorReferencePosition();
 extern "C" void SetDoorReferenceRotation();
 
-extern ActivateKey* DAT_011ca268;
+extern ActivateKey* g_pLockpickItem_011ca268;
 struct ActivateDetection
 {
-    bool FUN_004511e0(void*, int);
+    bool IsCellLoaded(void*, int);
 };
-extern ActivateDetection* DAT_011dea10;
+extern ActivateDetection* g_TES_011dea10;
 void DispatchMessageToSink(const char*, int, const char*, int, float, int);
 void TESObjectDOOR_LinkRandomTeleportDoors(TESObjectREFR*, TESObjectREFR*);
-bool FUN_00518f00(TESObjectREFR*, TESObjectREFR*, int, int);
-void FUN_005e58f0(int, TESObjectREFR*, float*);
+bool ProcessDoorActivation_00518f00(TESObjectREFR*, TESObjectREFR*, int, int);
+void HandleEntryPoint(int, TESObjectREFR*, float*);
 void Interface_PlayMenuSound(int);
 void Interface_CreateLockPickMenu(TESObjectREFR*, int, int);
 void TESIdleManager_SetUsedItem(ActivateKey*);
@@ -1328,17 +1336,18 @@ struct DoorActivation
     bool ActivateDoor(TESObjectREFR*, TESObjectREFR*, int, int, int);
     bool IsRandomDoor();
     TESObjectREFR* FindRandomSelection(TESObjectREFR*, TESObjectREFR*);
-    TESObjectREFR* GetEffectShader_00407820();
+    TESObjectREFR* GetFormTwo_00407820();
     void QueueDoorTeleport(TESObjectREFR*);
 };
 // Handles activation of a door reference by an activator: checks teleport/lock state, opens or unlocks the door, plays sounds, and performs teleportation.
 // @fnv 0x005180b0
+// src: XBOX_RETAIL_PDB 0x005180b0
 // pdb: TESObjectDOOR::Activate | TESObjectDOOR.obj | retail, string-set bridge, high
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aicount
 // pdb locals: pLock, eUseItem, pActionActor, pTel, pprocess, pteldoor, bignorelock, blockpick, fdoPunishment, pextralock, panim, pkeymessage, ptelcell, ptelworld, SoundHandle, loc, i, pac
 bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef, int abIdFlag, int apObjecttoGet, int aicount)
 {
-    if (!apItemActivated || apItemActivated->FUN_00477ba0())
+    if (!apItemActivated || apItemActivated->IsDisabled_00477ba0())
         return false;
     ActivateTeleport* teleport = ((ActivateTeleport*(__thiscall*)(TESObjectREFR*)) &GetDoorTeleportData)(apItemActivated);
     ActivateLock* lockA = ((ActivateLock*(__thiscall*)(TESObjectREFR*)) &GetDoorLockData)(apItemActivated);
@@ -1347,7 +1356,7 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
         TESObjectREFR* destination = FindRandomSelection(apItemActivated, apActionRef);
         if (!destination)
         {
-            DispatchMessageToSink(DAT_011c9384.FUN_00403df0(), 0,
+            DispatchMessageToSink(sRandomDoorTeleportFailureMessage.String_00403df0(), 0,
                                   "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0, 2.0f, 0);
             return false;
         }
@@ -1357,33 +1366,33 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
             return false;
     }
     Actor* actor = dynamic_cast<Actor*>(apActionRef);
-    ActivateProcess* process1 = actor ? reinterpret_cast<ActivateProcess*>(actor->FUN_008d8520()) : 0;
+    ActivateProcess* process1 = actor ? reinterpret_cast<ActivateProcess*>(actor->BSShaderNoLightingProperty_GetBaseTexture()) : 0;
     unsigned usedKey2;
     if (actor)
     {
-        if (reinterpret_cast<ActivateProcess*>(actor->FUN_008d8520())->Active() && actor->GetSitSleepState())
+        if (reinterpret_cast<ActivateProcess*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->Active() && actor->GetSitSleepState())
             return false;
-        if (actor == (TESObjectREFR*)DAT_011dea3c)
-            DAT_011dea3c->activationState = 0;
-        bool alreadyOpen = FUN_00518f00(apItemActivated, actor, 1, 1);
-        if (lockA && lockA->FUN_005021a0() && !alreadyOpen)
+        if (actor == (TESObjectREFR*)g_thePlayer_011dea3c_2)
+            g_thePlayer_011dea3c_2->activationState = 0;
+        bool alreadyOpen = ProcessDoorActivation_00518f00(apItemActivated, actor, 1, 1);
+        if (lockA && lockA->IsLocked() && !alreadyOpen)
         {
             bool hasSkeleton = false;
             if (actor->IsCharacter())
-                hasSkeleton = actor->Actor_HasObjects(reinterpret_cast<TESBoundObject*>(DAT_011ca268), 0, 1, 0, reinterpret_cast<int&>(usedKey2));
+                hasSkeleton = actor->Actor_HasObjects(reinterpret_cast<TESBoundObject*>(g_pLockpickItem_011ca268), 0, 1, 0, reinterpret_cast<int&>(usedKey2));
             if (lockA->key)
             {
-                if (!DAT_011c9350 && !actor->Actor_HasObjects(reinterpret_cast<TESBoundObject*>(lockA->key), 0, 1, 0, reinterpret_cast<int&>(usedKey2)))
+                if (!g_pPendingActivateDoor && !actor->Actor_HasObjects(reinterpret_cast<TESBoundObject*>(lockA->key), 0, 1, 0, reinterpret_cast<int&>(usedKey2)))
                 {
-                    if (actor == (TESObjectREFR*)DAT_011dea3c)
+                    if (actor == (TESObjectREFR*)g_thePlayer_011dea3c_2)
                     {
                         ExtraLock* statePart1 = ((ExtraLock*(__thiscall*)(TESObjectREFR*)) &GetDoorExtraLock)(apItemActivated);
                         float skillPart1 = 0.0f;
-                        FUN_005e58f0(32, (TESObjectREFR*)DAT_011dea3c, &skillPart1);
+                        HandleEntryPoint(32, (TESObjectREFR*)g_thePlayer_011dea3c_2, &skillPart1);
                         if (statePart1 &&
                             (statePart1->pLock->GetLockLevel(reinterpret_cast<TESObjectREFR*>(apItemActivated)) == 5 || statePart1->pLock->MeetsMinimumLockLevel()))
                         {
-                            DispatchMessageToSink(DAT_011d276c.FUN_00403df0(), 0,
+                            DispatchMessageToSink(sImpossibleLock.String_00403df0(), 0,
                                                   "Interface\\Icons\\Message Icons\\glow_message_padlock.dds", 0, 2.0f,
                                                   0);
                             Interface_PlayMenuSound(18);
@@ -1399,7 +1408,7 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
                         ActivateAnimation* animationPart1 = reinterpret_cast<ActivateAnimation*>(actor->GetAnimData());
                         if (animationPart1)
                             animationPart1->Animation_SpecialIdleFree(1, 0);
-                        TESIdleManager_SetUsedItem(DAT_011ca268);
+                        TESIdleManager_SetUsedItem(g_pLockpickItem_011ca268);
                         TESIdleManager_SetUsedItemActivate(1);
                         TESIdleManager_SetUsedItemLevel(1);
                         process1->Open(actor, 0, 2, 1, 0, 1);
@@ -1409,42 +1418,42 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
                         ExtraLock* statePart2 = ((ExtraLock*(__thiscall*)(TESObjectREFR*)) &GetDoorExtraLock)(apItemActivated);
                         if (statePart2)
                         {
-                            statePart2->FUN_00517360();
+                            statePart2->UnLockDoor();
                             apItemActivated->TESObjectREFR_AddLockChange();
                         }
                     }
                 }
-                else if (actor == (TESObjectREFR*)DAT_011dea3c && !DAT_011c9350)
+                else if (actor == (TESObjectREFR*)g_thePlayer_011dea3c_2 && !g_pPendingActivateDoor)
                 {
-                    DAT_011c9350 = (TESObjectREFR*)apItemActivated;
+                    g_pPendingActivateDoor = (TESObjectREFR*)apItemActivated;
                     ExtraLock* statePart3 = ((ExtraLock*(__thiscall*)(TESObjectREFR*)) &GetDoorExtraLock)(apItemActivated);
                     if (statePart3)
                     {
-                        statePart3->FUN_00517360();
+                        statePart3->UnLockDoor();
                         apItemActivated->TESObjectREFR_AddLockChange();
                     }
                     BSAudio::GetSingleton()->GetSoundHandleByEditorID("UILockpickingUnlock", 0x121).Play(false);
                     char message[256];
-                    BSsprintf(message, 255, DAT_011d5110.FUN_00403df0(),
+                    BSsprintf(message, 255, sOpenWithKey.String_00403df0(),
                                  lockA->key->name.GetFullName());
                     DispatchMessageToSink(message, 0, "Interface\\Icons\\Message Icons\\glow_message_key.dds", 0, 2.0f,
                                           0);
-                    ((bool(__thiscall*)(TESObjectREFR*, TESObjectREFR*, int, int, int)) &ActivateDoorReference)(DAT_011c9350, DAT_011dea3c, 0, 0, 1);
-                    DAT_011c9350 = 0;
+                    ((bool(__thiscall*)(TESObjectREFR*, TESObjectREFR*, int, int, int)) &ActivateDoorReference)(g_pPendingActivateDoor, g_thePlayer_011dea3c_2, 0, 0, 1);
+                    g_pPendingActivateDoor = 0;
                     return true;
                 }
             }
             else
             {
-                if (actor == (TESObjectREFR*)DAT_011dea3c)
+                if (actor == (TESObjectREFR*)g_thePlayer_011dea3c_2)
                 {
                     ExtraLock* statePart4 = ((ExtraLock*(__thiscall*)(TESObjectREFR*)) &GetDoorExtraLock)(apItemActivated);
                     float skillPart2_2 = 0.0f;
-                    FUN_005e58f0(32, (TESObjectREFR*)DAT_011dea3c, &skillPart2_2);
+                    HandleEntryPoint(32, (TESObjectREFR*)g_thePlayer_011dea3c_2, &skillPart2_2);
                     if (statePart4 &&
                         (statePart4->pLock->GetLockLevel(reinterpret_cast<TESObjectREFR*>(apItemActivated)) == 5 || statePart4->pLock->MeetsMinimumLockLevel()))
                     {
-                        DispatchMessageToSink(DAT_011d276c.FUN_00403df0(), 0,
+                        DispatchMessageToSink(sImpossibleLock.String_00403df0(), 0,
                                               "Interface\\Icons\\Message Icons\\glow_message_padlock.dds", 0, 2.0f, 0);
                         Interface_PlayMenuSound(18);
                     }
@@ -1459,7 +1468,7 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
                     ActivateAnimation* animationPart2 = reinterpret_cast<ActivateAnimation*>(actor->GetAnimData());
                     if (animationPart2)
                         animationPart2->Animation_SpecialIdleFree(1, 0);
-                    TESIdleManager_SetUsedItem(DAT_011ca268);
+                    TESIdleManager_SetUsedItem(g_pLockpickItem_011ca268);
                     TESIdleManager_SetUsedItemActivate(1);
                     TESIdleManager_SetUsedItemLevel(1);
                     process1->Open(actor, 0, 2, 1, 0, 1);
@@ -1469,7 +1478,7 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
                     ExtraLock* statePart5 = ((ExtraLock*(__thiscall*)(TESObjectREFR*)) &GetDoorExtraLock)(apItemActivated);
                     if (statePart5)
                     {
-                        statePart5->FUN_00517360();
+                        statePart5->UnLockDoor();
                         apItemActivated->TESObjectREFR_AddLockChange();
                     }
                 }
@@ -1478,47 +1487,47 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
     }
     if (teleport && actor)
     {
-        if (!DAT_011dea3c->FUN_0094df60() && !process1->FUN_0045cd60() && process1->State() != 4)
+        if (!g_thePlayer_011dea3c_2->IsSleepingOrResting_0094df60() && !process1->GetNext_0045cd60() && process1->State() != 4)
         {
-            if (GetEffectShader_00407820() && apItemActivated && apItemActivated->GetNiNode())
+            if (GetFormTwo_00407820() && apItemActivated && apItemActivated->GetNiNode())
             {
                 BSSoundHandle sound;
-                if (actor == (TESObjectREFR*)DAT_011dea3c)
-                    sound = BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(GetEffectShader_00407820()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x80000121);
+                if (actor == (TESObjectREFR*)g_thePlayer_011dea3c_2)
+                    sound = BSAudio::GetSingleton()->BSAudio_GetSoundHandleByNumericID(GetFormTwo_00407820()->GetFormID_0084e3a0_2(), 0x80000121);
                 else
-                    sound = BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(GetEffectShader_00407820()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x102u);
-                if (actor != (TESObjectREFR*)DAT_011dea3c)
+                    sound = BSAudio::GetSingleton()->BSAudio_GetSoundHandleByNumericID(GetFormTwo_00407820()->GetFormID_0084e3a0_2(), 0x102u);
+                if (actor != (TESObjectREFR*)g_thePlayer_011dea3c_2)
                 {
                     NiPoint3 position = *static_cast<const TESObjectREFR*>(apItemActivated)->GetPos();
                     sound.SetPosition(position.x, position.y, position.z);
                 }
                 sound.Play(0);
-                if (actor == (TESObjectREFR*)DAT_011dea3c && !BSAudio::GetSingleton()->TESRegionData_GetPriority())
+                if (actor == (TESObjectREFR*)g_thePlayer_011dea3c_2 && !BSAudio::GetSingleton()->TESRegionData_GetPriority())
                     for (int i = 0; i < 4; ++i)
                         BSAudio::GetSingleton()->Update(false);
             }
             process1->HighProcess_FadeOut(actor, apItemActivated, true);
-            if (actor == (TESObjectREFR*)DAT_011dea3c)
+            if (actor == (TESObjectREFR*)g_thePlayer_011dea3c_2)
                 return true;
             else
                 return false;
         }
         void* cell = teleport->DoorTeleportData_GetTeleportCell();
-        void* world = teleport->FUN_0043a320();
-        reinterpret_cast<ActivateProcess*>(actor->FUN_008d8520())->SetTarget(apItemActivated);
-        if (actor == (TESObjectREFR*)DAT_011dea3c)
+        void* world = teleport->GetTeleportWorldSpace();
+        reinterpret_cast<ActivateProcess*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->SetTarget(apItemActivated);
+        if (actor == (TESObjectREFR*)g_thePlayer_011dea3c_2)
         {
-            if (!((bool(__thiscall*)(PlayerCharacter*)) &GetDoorPlayerState)(DAT_011dea3c))
-                DAT_011dea3c->lastExteriorDoor = apItemActivated;
-            DAT_011dea3c->movingThroughDoor = 1;
-            DAT_011dea3c->ProcessAllActions();
+            if (!((bool(__thiscall*)(PlayerCharacter*)) &GetDoorPlayerState)(g_thePlayer_011dea3c_2))
+                g_thePlayer_011dea3c_2->lastExteriorDoor = apItemActivated;
+            g_thePlayer_011dea3c_2->movingThroughDoor = 1;
+            g_thePlayer_011dea3c_2->ProcessAllActions();
             QueueDoorTeleport(apItemActivated);
-            DAT_011dea3c->movingThroughDoor = 0;
+            g_thePlayer_011dea3c_2->movingThroughDoor = 0;
         }
         else
         {
-            ((void(__thiscall*)(TESObjectREFR*, int)) &SetDoorReferencePosition)(apActionRef, teleport->FUN_00717e50());
-            if (cell && ((ActivateDetection*)DAT_011dea10)->FUN_004511e0(cell, 0))
+            ((void(__thiscall*)(TESObjectREFR*, int)) &SetDoorReferencePosition)(apActionRef, teleport->GetPosition_00717e50());
+            if (cell && ((ActivateDetection*)g_TES_011dea10)->IsCellLoaded(cell, 0))
             {
                 ((void(__thiscall*)(TESObjectREFR*, float)) &SetDoorReferenceRotation)(apActionRef, teleport->TESDataHandler_GetWorldSpaceList()->z);
                 apActionRef->TESObjectREFR_SetAngleOnReferenceX(0.0f);
@@ -1536,7 +1545,7 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
         ExtraLock* statePart6 = ((ExtraLock*(__thiscall*)(TESObjectREFR*)) &GetDoorExtraLock)(apItemActivated);
         if (statePart6)
         {
-            statePart6->FUN_00517360();
+            statePart6->UnLockDoor();
             apItemActivated->TESObjectREFR_AddLockChange();
         }
         BGSOpenCloseForm_HandleActivate(apItemActivated, apActionRef, this ? &unk070 : 0);
@@ -1573,7 +1582,7 @@ struct RefShell
 
 
 extern "C" void QueueDoorTeleportRequest();
-extern bool DAT_011c9354;
+extern bool g_bDoorTeleportFromInterior;
 
 // @fnv 0x00518b70
 // pdb: TESObjectDOOR::HandlePlayerTeleport | TESObjectDOOR.obj | debug, object-file run extension, low
@@ -1599,37 +1608,37 @@ void TESObjectDOOR::QueueDoorTeleport(TESObjectREFR* apRef)
             else
                 pRequest->m_pContainingWorldspace = pWorld8;
             ((void(__thiscall*)(PlayerCharacter*, FastTravelRequest*)) &QueueDoorTeleportRequest)(g_thePlayer, pRequest);
-            TESObjectCELL* pPlayerCell = reinterpret_cast<TESObjectCELL*>(g_thePlayer->FUN_008d6f30());
-            DAT_011c9354 = pPlayerCell ? ((CellShell*)pPlayerCell)->IsInterior() : false;
+            TESObjectCELL* pPlayerCell = reinterpret_cast<TESObjectCELL*>(g_thePlayer->GetParentCell_008d6f30_2());
+            g_bDoorTeleportFromInterior = pPlayerCell ? ((CellShell*)pPlayerCell)->IsInterior() : false;
         }
     }
 }
 
-namespace fnv_00518cf0 {
+namespace fnv_PlaySoundForRef {
 struct Proc;
 struct Obj;
 struct Mid;
 struct VObj;
 struct Ref;
-struct FUN_0084e3a0_Class;
+struct GetFormID_Class_0084e3a0;
 struct GlobalObj;
 struct Other;
 
 struct Proc
 {
-    bool FUN_00425fd0();
+    bool GetSeenData();
     void LockAndProcessPerks();
     void TESObjectCELL_ForceLODFadeInLoadedCells();
 };
 
-struct FUN_0084e3a0_Class
+struct GetFormID_Class_0084e3a0
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
 };
 
 struct Obj
 {
-    FUN_0084e3a0_Class* FUN_00407840();
+    GetFormID_Class_0084e3a0* GetRefCount();
 };
 
 struct Mid
@@ -1762,13 +1771,13 @@ struct VObj
 struct Ref
 {
     Obj* BGSSaveFormBuffer_GetForm();
-    Mid* FUN_00568e50();
+    Mid* TESObjectREFR_GetTeleport();
 };
 
 
 struct GlobalObj
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
 
 struct Other
@@ -1776,12 +1785,12 @@ struct Other
     void QueueAutosave();
 };
 
-extern GlobalObj DAT_011d8980;
-extern Other* DAT_011de134;
+extern GlobalObj bSaveOnTravel;
+extern Other* travelSave_011de134;
 
 void __cdecl TESObjectDOOR_PlayerPullFollower();
 
-// Plays sound 0x121 for the given ref when its object and mid object pass checks, then updates the player proc state and notifies DAT_011de134.
+// Plays sound 0x121 for the given ref when its object and mid object pass checks, then updates the player proc state and notifies travelSave_011de134.
 // @fnv 0x00518cf0
 // pdb: TESObjectDOOR::DoorTeleportPlayerArrivalCallback | TESObjectDOOR.obj | debug, object-file run extension, low
 // pdb params: aiArrivalData
@@ -1792,35 +1801,35 @@ void __cdecl PlaySoundForRef(unsigned int id)
     if (ref)
     {
         TESObjectDOOR_PlayerPullFollower();
-        if (reinterpret_cast<Proc*>(DAT_011dea3c->FUN_008d6f30()) && reinterpret_cast<Proc*>(DAT_011dea3c->FUN_008d6f30())->FUN_00425fd0())
+        if (reinterpret_cast<Proc*>(g_thePlayer_011dea3c_2->GetParentCell_008d6f30_2()) && reinterpret_cast<Proc*>(g_thePlayer_011dea3c_2->GetParentCell_008d6f30_2())->GetSeenData())
         {
-            reinterpret_cast<Proc*>(DAT_011dea3c->FUN_008d6f30())->LockAndProcessPerks();
+            reinterpret_cast<Proc*>(g_thePlayer_011dea3c_2->GetParentCell_008d6f30_2())->LockAndProcessPerks();
         }
         Obj* obj = ref->BGSSaveFormBuffer_GetForm();
-        if (obj->FUN_00407840())
+        if (obj->GetRefCount())
         {
-            if (ref->FUN_00568e50()->Modelloader_GetReferencedThis())
+            if (ref->TESObjectREFR_GetTeleport()->Modelloader_GetReferencedThis())
             {
-                if (ref->FUN_00568e50()->Modelloader_GetReferencedThis()->Gate1d0())
+                if (ref->TESObjectREFR_GetTeleport()->Modelloader_GetReferencedThis()->Gate1d0())
                 {
                     BSSoundHandle soundHandle =
-                        BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(obj->FUN_00407840()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x121);
+                        BSAudio::GetSingleton()->BSAudio_GetSoundHandleByNumericID(obj->GetRefCount()->GetFormID_0084e3a0_2(), 0x121);
                     soundHandle.Play(0);
                 }
             }
         }
     }
-    Proc* tailProc = reinterpret_cast<Proc*>(DAT_011dea3c->FUN_008d6f30());
-    if (tailProc && !tailProc->FUN_00425fd0())
+    Proc* tailProc = reinterpret_cast<Proc*>(g_thePlayer_011dea3c_2->GetParentCell_008d6f30_2());
+    if (tailProc && !tailProc->GetSeenData())
     {
         tailProc->TESObjectCELL_ForceLODFadeInLoadedCells();
     }
-    if (*DAT_011d8980.FUN_00408d60() && tailProc)
+    if (*bSaveOnTravel.Bool_00408d60() && tailProc)
     {
-        DAT_011de134->QueueAutosave();
+        travelSave_011de134->QueueAutosave();
     }
 }
-}  // namespace fnv_00518cf0
+}  // namespace fnv_PlaySoundForRef
 
 void* __cdecl operator new(unsigned int);
 
@@ -1834,18 +1843,18 @@ extern "C" bool CanFollowerUseDoor();
 extern "C" void PrepareFollowerForDoor();
 struct FollowerListOps
 {
-    void FUN_00905820(Actor*& actor);
-    void FUN_00470470();
+    void AddTail_00905820(Actor*& actor);
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 // pdb: class Calendar, size 0x1c (here 0x1), 7 members
 struct Calendar
 {
-    float FUN_00867da0();
+    float GetHour();
 };
 extern Calendar g_calendar;
 
 // @fnv 0x00519290
-// src: XBOX_PDB 0x00519290
+// src: XBOX_RETAIL_PDB 0x00519290
 // pdb: TESObjectDOOR::PlayerPullFollower | TESObjectDOOR.obj | retail, upstream name already matches, high
 // pdb locals: pfollow, plist, pTempList, ptemp, ptarget
 void __cdecl TESObjectDOOR_PlayerPullFollower()
@@ -1858,7 +1867,7 @@ void __cdecl TESObjectDOOR_PlayerPullFollower()
         BSSimpleList<Actor*>* current = followers->list;
         while (current && current->GetItem())
         {
-            reinterpret_cast<FollowerListOps*>(source)->FUN_00905820(current->GetItem());
+            reinterpret_cast<FollowerListOps*>(source)->AddTail_00905820(current->GetItem());
             current = current->GetNext();
         }
         while (source && source->GetItem())
@@ -1873,8 +1882,8 @@ void __cdecl TESObjectDOOR_PlayerPullFollower()
                 else
                 {
                     ((void(__thiscall*)(Actor*)) &PrepareFollowerForDoor)(actor);
-                    static_cast<FUN_00693d50_shell*>(actor->GetProcess())
-                        ->BaseProcess_SetLastTimeProcessed(g_calendar.FUN_00867da0() - 1.0);
+                    static_cast<BaseProcess_SetLastTimeProcessed_Class*>(actor->GetProcess())
+                        ->BaseProcess_SetLastTimeProcessed(g_calendar.GetHour() - 1.0);
                 }
             }
             source = source->GetNext();
@@ -1886,7 +1895,7 @@ void __cdecl TESObjectDOOR_PlayerPullFollower()
             reinterpret_cast<FollowerExtraData*>(g_thePlayer->TESObjectREFR::BSFile_GetDevice())->ExtraDataList_RemoveFollower(actorToRemove);
             source = source->GetNext();
         }
-        reinterpret_cast<FollowerListOps*>(removed)->FUN_00470470();
+        reinterpret_cast<FollowerListOps*>(removed)->BSSimpleList_VATS_COMMAND_RemoveAll();
         delete removed;
         if (followers->list->IsEmpty())
         {

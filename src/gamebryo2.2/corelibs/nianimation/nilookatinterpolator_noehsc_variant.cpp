@@ -3,7 +3,7 @@
 #include "../../../../include/NiLookAtInterpolator.h"
 
 // This destructor matches under /MT /O2 /GS /Gy, without /EHsc.
-extern "C" char* g_StaticFixedString_011f49e0;
+extern "C" char* g_kEmptyFixedString;
 
 
 inline NiFixedString& NiFixedString::operator=(const NiFixedString& kString)
@@ -25,10 +25,11 @@ inline void NiInterpolator::DecRefCount()
 }
 
 // @fnv 0x00a4be20
+// src: XBOX_RETAIL_PDB 0x00a4be20
 // pdb: NiLookAtInterpolator::~NiLookAtInterpolator | NiLookAtInterpolator.obj | retail, upstream name already matches, high
 NiLookAtInterpolator::~NiLookAtInterpolator()
 {
-    m_kLookAtName = *(NiFixedString*)&g_StaticFixedString_011f49e0;
+    m_kLookAtName = *(NiFixedString*)&g_kEmptyFixedString;
     NiInterpolator** pItem = m_aspInterpolators + 3;
     for (int i = 2; i >= 0; --i)
     {

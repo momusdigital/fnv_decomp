@@ -64,10 +64,10 @@ struct ShapeD22DC0 : public ReferencedD22DC0
     hkTransform m_kMotionTransform;
     int m_type;
 };
-struct FUN_00d58510 : public ShapeD22DC0
+struct hkDisplayCylinder : public ShapeD22DC0
 {
-    FUN_00d58510(const Vector4D22DC0& kA, const Vector4D22DC0& kB, float fRadius, int iA, int iB) throw();
-    virtual ~FUN_00d58510() throw();
+    hkDisplayCylinder(const Vector4D22DC0& kA, const Vector4D22DC0& kB, float fRadius, int iA, int iB) throw();
+    virtual ~hkDisplayCylinder() throw();
     Vector4D22DC0 m_kA;
     Vector4D22DC0 m_kB;
     float m_fBoundRadius;
@@ -77,8 +77,8 @@ struct FUN_00d58510 : public ShapeD22DC0
 
 extern "C" __m128 _mm_setr_ps(float x, float y, float z, float w);
 extern "C" void _ReadWriteBarrier();
-extern const float DAT_010c4990 = -0.0f;
-__declspec(selectany) extern const float DAT_01011d78 = 0.0f;
+extern const float kNegativeZero = -0.0f;
+__declspec(selectany) extern const float g_fZeroE36120_01011d78 = 0.0f;
 
 struct BoxBuild2190AllocCtx
 {
@@ -157,7 +157,7 @@ struct BoxBuild2190BoxShell
 };
 
 // @fnv 0x00de2190
-// src: HAVOK_SRC 0x00de2190
+// src: XBOX_RETAIL_PDB 0x00de2190
 // pdb: hkDisplayBox::buildGeometry | hkDisplayBox.obj | retail, upstream name already matches, high
 void BoxBuild2190BoxShell::hkDisplayBox_buildGeometry()
 {
@@ -186,7 +186,7 @@ void BoxBuild2190BoxShell::hkDisplayBox_buildGeometry()
         _ReadWriteBarrier();
         hkVector4* dst = arr->append(*allocp);
         *reinterpret_cast<__m128*>(dst) =
-            (_mm_setr_ps)(-m_vHalfExtents.x, m_vHalfExtents.y, m_vHalfExtents.z, DAT_01011d78);
+            (_mm_setr_ps)(-m_vHalfExtents.x, m_vHalfExtents.y, m_vHalfExtents.z, g_fZeroE36120_01011d78);
     }
     {
         BoxBuild2190MatchArrayLocalForm<hkVector4>* arr = &m_08->m_verts;
@@ -194,7 +194,7 @@ void BoxBuild2190BoxShell::hkDisplayBox_buildGeometry()
         _ReadWriteBarrier();
         hkVector4* dst = arr->append(*allocp);
         *reinterpret_cast<__m128*>(dst) =
-            (_mm_setr_ps)(m_vHalfExtents.x, m_vHalfExtents.y, m_vHalfExtents.z, DAT_01011d78);
+            (_mm_setr_ps)(m_vHalfExtents.x, m_vHalfExtents.y, m_vHalfExtents.z, g_fZeroE36120_01011d78);
     }
     {
         BoxBuild2190MatchArrayLocalForm<hkVector4>* arr = &m_08->m_verts;
@@ -202,7 +202,7 @@ void BoxBuild2190BoxShell::hkDisplayBox_buildGeometry()
         _ReadWriteBarrier();
         hkVector4* dst = arr->append(*allocp);
         *reinterpret_cast<__m128*>(dst) =
-            (_mm_setr_ps)(m_vHalfExtents.x, -m_vHalfExtents.y, m_vHalfExtents.z, DAT_01011d78);
+            (_mm_setr_ps)(m_vHalfExtents.x, -m_vHalfExtents.y, m_vHalfExtents.z, g_fZeroE36120_01011d78);
     }
     {
         BoxBuild2190MatchArrayLocalForm<hkVector4>* arr = &m_08->m_verts;
@@ -210,7 +210,7 @@ void BoxBuild2190BoxShell::hkDisplayBox_buildGeometry()
         _ReadWriteBarrier();
         hkVector4* dst = arr->append(*allocp);
         *reinterpret_cast<__m128*>(dst) =
-            (_mm_setr_ps)(-m_vHalfExtents.x, -m_vHalfExtents.y, m_vHalfExtents.z, DAT_01011d78);
+            (_mm_setr_ps)(-m_vHalfExtents.x, -m_vHalfExtents.y, m_vHalfExtents.z, g_fZeroE36120_01011d78);
     }
     {
         BoxBuild2190MatchArrayLocalForm<hkVector4>* arr = &m_08->m_verts;
@@ -218,7 +218,7 @@ void BoxBuild2190BoxShell::hkDisplayBox_buildGeometry()
         _ReadWriteBarrier();
         hkVector4* dst = arr->append(*allocp);
         *reinterpret_cast<__m128*>(dst) =
-            (_mm_setr_ps)(-m_vHalfExtents.x, m_vHalfExtents.y, -m_vHalfExtents.z, DAT_01011d78);
+            (_mm_setr_ps)(-m_vHalfExtents.x, m_vHalfExtents.y, -m_vHalfExtents.z, g_fZeroE36120_01011d78);
     }
     {
         BoxBuild2190MatchArrayLocalForm<hkVector4>* arr = &m_08->m_verts;
@@ -226,7 +226,7 @@ void BoxBuild2190BoxShell::hkDisplayBox_buildGeometry()
         _ReadWriteBarrier();
         hkVector4* dst = arr->append(*allocp);
         *reinterpret_cast<__m128*>(dst) =
-            (_mm_setr_ps)(m_vHalfExtents.x, m_vHalfExtents.y, -m_vHalfExtents.z, DAT_01011d78);
+            (_mm_setr_ps)(m_vHalfExtents.x, m_vHalfExtents.y, -m_vHalfExtents.z, g_fZeroE36120_01011d78);
     }
     {
         BoxBuild2190MatchArrayLocalForm<hkVector4>* arr = &m_08->m_verts;
@@ -234,7 +234,7 @@ void BoxBuild2190BoxShell::hkDisplayBox_buildGeometry()
         _ReadWriteBarrier();
         hkVector4* dst = arr->append(*allocp);
         *reinterpret_cast<__m128*>(dst) =
-            (_mm_setr_ps)(m_vHalfExtents.x, -m_vHalfExtents.y, -m_vHalfExtents.z, DAT_01011d78);
+            (_mm_setr_ps)(m_vHalfExtents.x, -m_vHalfExtents.y, -m_vHalfExtents.z, g_fZeroE36120_01011d78);
     }
     {
         BoxBuild2190MatchArrayLocalForm<hkVector4>* arr = &m_08->m_verts;
@@ -242,11 +242,11 @@ void BoxBuild2190BoxShell::hkDisplayBox_buildGeometry()
         _ReadWriteBarrier();
         hkVector4* dst = arr->append(*allocp);
         *reinterpret_cast<__m128*>(dst) =
-            (_mm_setr_ps)(-m_vHalfExtents.x, -m_vHalfExtents.y, -m_vHalfExtents.z, DAT_01011d78);
+            (_mm_setr_ps)(-m_vHalfExtents.x, -m_vHalfExtents.y, -m_vHalfExtents.z, g_fZeroE36120_01011d78);
     }
 
     for (int i = 0; i < m_08->m_verts.m_iElementCount; i++)
-        m_08->m_verts.m_data[i].setTransformedPos_00c7f640(m_kMotionTransform, m_08->m_verts.m_data[i]);
+        m_08->m_verts.m_data[i].SetTransformedPoint_00c7f640(m_kMotionTransform, m_08->m_verts.m_data[i]);
 
     {
         BoxBuild2190MatchArrayLocalForm<BoxBuild2190Tri>* arr = &m_08->m_tris;

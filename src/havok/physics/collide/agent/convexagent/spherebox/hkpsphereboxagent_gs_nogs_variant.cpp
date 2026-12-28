@@ -26,16 +26,16 @@ struct Registry
 void hkpSphereBoxAgent_createBoxSphereAgent();
 void hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetPenetrations();
 void hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetClosestPoints();
-void Object_UpdateFields_00d3ac80();
+void CapsuleTriangleLinearCast();
 void CreateD3C380Obj();
 void hkpSphereBoxAgent_staticGetPenetrations();
 void hkpSphereBoxAgent_staticGetClosestPoints();
-void Object_ProcessEntries_00daf8e0();
+void D41FD0StaticLinearCast_00daf8e0();
 void __cdecl hkpSphereBoxAgent_registerAgent(Registry* dispatcher);
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 extern void __cdecl hkpSphereBoxAgent_staticGetClosestPoints(void*, void*, int, void*);
 void __cdecl hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetClosestPoints(void* bodyA, void* bodyB, int input, int collector);
-struct S_00d3c3c0_Holder
+struct hkpSphereBoxAgent_Holder
 {
     virtual void v00();
     virtual void v04();
@@ -44,11 +44,11 @@ struct S_00d3c3c0_Holder
     virtual void v10();
     virtual void v14(unsigned int idx, int arg);
 };
-struct S_00d3c3c0_Obj
+struct hkpSphereBoxAgent_View
 {
     virtual void v00(int flag);
     int unk04;
-    S_00d3c3c0_Holder* unk08;
+    hkpSphereBoxAgent_Holder* unk08;
     unsigned short unk0c;
     void hkpSphereBoxAgent_cleanup(int constraintOwner);
 };
@@ -65,7 +65,7 @@ struct SmallRecord
     int m_i08;
     unsigned short m_w0C;
 };
-extern char DAT_010cf018[];
+extern char hkpSymmetricAgentLinearCast_VhkpSphereBoxAgent_vtable[];
 hkMemoryRouter* hkMemoryRouter_getInstance();
 void __cdecl hkpSphereBoxAgent_createBoxSphereAgent(int bodyA, int bodyB, int input, int mgr);
 class D3CF80CollectorBase
@@ -93,7 +93,7 @@ class D3CF80Agent
     void CollectFilteredEvents(void* bodyA, void* bodyB, void* input, int collector);
 };
 extern void __cdecl hkpSphereBoxAgent_staticGetPenetrations(int a, int b, int input, int d);
-extern char DAT_010ce81c[];
+extern char hkpSymmetricAgentFlipBodyCollector_vtable[];
 struct FlipCollectorLocal
 {
     void* unk00;
@@ -107,8 +107,8 @@ struct CpuCallData
     float bound;
     unsigned int value;
 };
-extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern unsigned char hkpSymmetricAgentFlipCollector_vtable;
 struct CpuObject
 {
     void hkpSphereBoxAgent_getClosestPoints(void*, void*, unsigned int, CpuCallData*);
@@ -121,14 +121,14 @@ extern "C" unsigned __int64 __rdtsc(void);
 #include <windows.h>
 extern DWORD hkMonitorStreamTls;
 
-struct S_00d3c440_TimerCommand
+struct hkpSphereBoxAgent_TimerCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
     unsigned int m_uiEndTicks;
 };
 
-struct S_00d3c440_MonitorStream
+struct hkpSphereBoxAgent_MonitorStream
 {
     char* m_kRayStart;
     char* m_kRayEnd;
@@ -136,12 +136,12 @@ struct S_00d3c440_MonitorStream
     char* m_pCurrentCommand;
 };
 
-static inline void S_00d3c440_Timer(const char* name)
+static inline void staticGetPenetrations_Timer(const char* name)
 {
-    S_00d3c440_MonitorStream* s = (S_00d3c440_MonitorStream*)TlsGetValue(hkMonitorStreamTls);
+    hkpSphereBoxAgent_MonitorStream* s = (hkpSphereBoxAgent_MonitorStream*)TlsGetValue(hkMonitorStreamTls);
     if (s->m_kRayEnd < s->m_pCurrentCommand)
     {
-        S_00d3c440_TimerCommand* h = (S_00d3c440_TimerCommand*)s->m_kRayEnd;
+        hkpSphereBoxAgent_TimerCommand* h = (hkpSphereBoxAgent_TimerCommand*)s->m_kRayEnd;
         h->m_pCommandName = name;
         _ReadWriteBarrier();
         unsigned int t = (unsigned int)__rdtsc();
@@ -150,18 +150,18 @@ static inline void S_00d3c440_Timer(const char* name)
     }
 }
 
-struct S_00d3c440_Transform;
-struct __declspec(align(16)) S_00d3c440_Vector4
+struct hkpSphereBoxAgent_Transform;
+struct __declspec(align(16)) hkpSphereBoxAgent_Vector4
 {
     __m128 m_vComponents;
-    void setAbs(const S_00d3c440_Vector4& a);
-    void setMin4(const S_00d3c440_Vector4& a, const S_00d3c440_Vector4& b)
+    void setAbs(const hkpSphereBoxAgent_Vector4& a);
+    void setMin4(const hkpSphereBoxAgent_Vector4& a, const hkpSphereBoxAgent_Vector4& b)
     {
         m_vComponents = _mm_min_ps(a.m_vComponents, b.m_vComponents);
     }
-    void setFlipSign(const S_00d3c440_Vector4& a, const S_00d3c440_Vector4& b);
-    void SetTransformedPoint(const S_00d3c440_Transform& t, const S_00d3c440_Vector4& v);
-    void setSub4(const S_00d3c440_Vector4& a, const S_00d3c440_Vector4& b)
+    void setFlipSign(const hkpSphereBoxAgent_Vector4& a, const hkpSphereBoxAgent_Vector4& b);
+    void SetTransformedPoint(const hkpSphereBoxAgent_Transform& t, const hkpSphereBoxAgent_Vector4& v);
+    void setSub4(const hkpSphereBoxAgent_Vector4& a, const hkpSphereBoxAgent_Vector4& b)
     {
         m_vComponents = _mm_sub_ps(a.m_vComponents, b.m_vComponents);
     }
@@ -184,30 +184,30 @@ struct __declspec(align(16)) S_00d3c440_Vector4
     }
 };
 
-struct __declspec(align(16)) S_00d3c440_Transform
+struct __declspec(align(16)) hkpSphereBoxAgent_Transform
 {
-    S_00d3c440_Vector4 m_kColumn0;
-    S_00d3c440_Vector4 m_kColumn1;
-    S_00d3c440_Vector4 m_kColumn2;
-    S_00d3c440_Vector4 m_vTranslation;
+    hkpSphereBoxAgent_Vector4 m_kColumn0;
+    hkpSphereBoxAgent_Vector4 m_kColumn1;
+    hkpSphereBoxAgent_Vector4 m_kColumn2;
+    hkpSphereBoxAgent_Vector4 m_vTranslation;
 };
 
-struct __declspec(align(16)) S_00d3c440_Local : S_00d3c440_Vector4
+struct __declspec(align(16)) hkpSphereBoxAgent_Local : hkpSphereBoxAgent_Vector4
 {
-    void hkVector4_setTransformedInversePos(const S_00d3c440_Transform* t, const S_00d3c440_Vector4* v);
+    void hkVector4_setTransformedInversePos(const hkpSphereBoxAgent_Transform* t, const hkpSphereBoxAgent_Vector4* v);
 };
 
-extern const S_00d3c440_Vector4 DAT_01017d10;
-extern const S_00d3c440_Vector4 DAT_010c44d0;
-inline void S_00d3c440_Vector4::setAbs(const S_00d3c440_Vector4& a)
+extern const hkpSphereBoxAgent_Vector4 absMask_01017d10;
+extern const hkpSphereBoxAgent_Vector4 negateMask_010c44d0;
+inline void hkpSphereBoxAgent_Vector4::setAbs(const hkpSphereBoxAgent_Vector4& a)
 {
-    m_vComponents = _mm_and_ps(DAT_01017d10.m_vComponents, a.m_vComponents);
+    m_vComponents = _mm_and_ps(absMask_01017d10.m_vComponents, a.m_vComponents);
 }
-inline void S_00d3c440_Vector4::setFlipSign(const S_00d3c440_Vector4& a, const S_00d3c440_Vector4& b)
+inline void hkpSphereBoxAgent_Vector4::setFlipSign(const hkpSphereBoxAgent_Vector4& a, const hkpSphereBoxAgent_Vector4& b)
 {
-    m_vComponents = _mm_xor_ps(a.m_vComponents, _mm_and_ps(DAT_010c44d0.m_vComponents, b.m_vComponents));
+    m_vComponents = _mm_xor_ps(a.m_vComponents, _mm_and_ps(negateMask_010c44d0.m_vComponents, b.m_vComponents));
 }
-inline void S_00d3c440_Vector4::SetTransformedPoint(const S_00d3c440_Transform& t, const S_00d3c440_Vector4& v)
+inline void hkpSphereBoxAgent_Vector4::SetTransformedPoint(const hkpSphereBoxAgent_Transform& t, const hkpSphereBoxAgent_Vector4& v)
 {
     const __m128 xx = _mm_shuffle_ps(v.m_vComponents, v.m_vComponents, 0);
     const __m128 yy = _mm_shuffle_ps(v.m_vComponents, v.m_vComponents, 0x55);
@@ -217,7 +217,7 @@ inline void S_00d3c440_Vector4::SetTransformedPoint(const S_00d3c440_Transform& 
                    _mm_add_ps(_mm_mul_ps(zz, t.m_kColumn2.m_vComponents), t.m_vTranslation.m_vComponents));
 }
 
-struct S_00d3c440_SphereShape
+struct hkpSphereBoxAgent_SphereShape
 {
     int unk00;
     int unk04;
@@ -230,7 +230,7 @@ struct S_00d3c440_SphereShape
     }
 };
 
-struct S_00d3c440_BoxShape
+struct hkpSphereBoxAgent_BoxShape
 {
     int unk00;
     int unk04;
@@ -244,23 +244,23 @@ struct S_00d3c440_BoxShape
     int unk14;
     int unk18;
     int unk1C;
-    S_00d3c440_Vector4 m_vHalfExtents;
+    hkpSphereBoxAgent_Vector4 m_vHalfExtents;
 };
 
-struct S_00d3c440_Body
+struct hkpSphereBoxAgent_Body
 {
     const void* m_pCollisionShape;
     int unk04;
-    const S_00d3c440_Transform* m_pMotionState;
+    const hkpSphereBoxAgent_Transform* m_pMotionState;
 };
 
-struct S_00d3c440_Collector
+struct hkpSphereBoxAgent_Collector
 {
-    virtual ~S_00d3c440_Collector();
-    virtual void AddCdBodyPair(const S_00d3c440_Body& a, const S_00d3c440_Body& b);
+    virtual ~hkpSphereBoxAgent_Collector();
+    virtual void AddCdBodyPair(const hkpSphereBoxAgent_Body& a, const hkpSphereBoxAgent_Body& b);
 };
 
-template <class T> struct S_00d3c440_Pad
+template <class T> struct hkpSphereBoxAgent_Pad
 {
     T p;
     __forceinline T val() const
@@ -270,36 +270,36 @@ template <class T> struct S_00d3c440_Pad
 };
 
 // @fnv 0x00d3c440
-// src: XBOX_PDB 0x00d3c440
+// src: XBOX_RETAIL_PDB 0x00d3c440
 // pdb: hkpSphereBoxAgent::staticGetPenetrations | hkpSphereBoxAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: posLocalB
-void __cdecl hkpSphereBoxAgent_staticGetPenetrations(const S_00d3c440_Body* bodyA, const S_00d3c440_Body* bodyB, int input,
-                          S_00d3c440_Collector* collector)
+void __cdecl hkpSphereBoxAgent_staticGetPenetrations(const hkpSphereBoxAgent_Body* bodyA, const hkpSphereBoxAgent_Body* bodyB, int input,
+                          hkpSphereBoxAgent_Collector* collector)
 {
-    S_00d3c440_Timer("TtSphereBox");
-    const S_00d3c440_SphereShape* sphere = (const S_00d3c440_SphereShape*)bodyA->m_pCollisionShape;
-    const S_00d3c440_Vector4* posA = &bodyA->m_pMotionState->m_vTranslation;
-    const S_00d3c440_Body* b = bodyB;
-    const S_00d3c440_BoxShape* box = (const S_00d3c440_BoxShape*)b->m_pCollisionShape;
+    staticGetPenetrations_Timer("TtSphereBox");
+    const hkpSphereBoxAgent_SphereShape* sphere = (const hkpSphereBoxAgent_SphereShape*)bodyA->m_pCollisionShape;
+    const hkpSphereBoxAgent_Vector4* posA = &bodyA->m_pMotionState->m_vTranslation;
+    const hkpSphereBoxAgent_Body* b = bodyB;
+    const hkpSphereBoxAgent_BoxShape* box = (const hkpSphereBoxAgent_BoxShape*)b->m_pCollisionShape;
 
-    S_00d3c440_Local centerInB;
+    hkpSphereBoxAgent_Local centerInB;
     centerInB.hkVector4_setTransformedInversePos(b->m_pMotionState, posA);
 
-    const S_00d3c440_Transform* tB = b->m_pMotionState;
+    const hkpSphereBoxAgent_Transform* tB = b->m_pMotionState;
     const float boxRadius = box->m_fSphereRadius;
-    S_00d3c440_Vector4 closest;
+    hkpSphereBoxAgent_Vector4 closest;
     closest.setAbs(centerInB);
     closest.setMin4(closest, box->m_vHalfExtents);
     closest.setFlipSign(closest, centerInB);
-    S_00d3c440_Vector4 world;
+    hkpSphereBoxAgent_Vector4 world;
     world.SetTransformedPoint(*tB, closest);
-    S_00d3c440_Vector4 diff;
+    hkpSphereBoxAgent_Vector4 diff;
     diff.setSub4(world, *posA);
     const float radiusSum = boxRadius + sphere->m_fSphereRadius;
     float distSq = diff.lengthSquared3();
 
     if ((double)distSq < (double)radiusSum * radiusSum)
         collector->AddCdBodyPair(*bodyA, *b);
-    S_00d3c440_Timer("Et");
+    staticGetPenetrations_Timer("Et");
 }

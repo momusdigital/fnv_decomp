@@ -20,9 +20,9 @@
 extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
-extern unsigned long DAT_0126835c;
-extern const char str_010cc448[];
-extern const char str_010c41f8[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern const char str_TtrcTransform[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 struct CF5Mon
 {
     int unk00;
@@ -104,6 +104,7 @@ static void stamp1(CF5Mon* mon, const char* tag)
 }
 
 // @fnv 0x00cf5b20
+// src: XBOX_RETAIL_PDB 0x00cf5b20
 // pdb: hkpTransformShape::castRayImpl | hkpTransformShape.obj | retail, vtable slot, high
 // pdb params: input, results
 // pdb locals: subInput, oldnormal
@@ -112,8 +113,8 @@ hkBool hkpTransformShape::IntersectRayWithShape(const ShapeRayCastQuery& input, 
     const CF5Input& in = reinterpret_cast<const CF5Input&>(input);
     CF5Output& out = reinterpret_cast<CF5Output&>(results);
     {
-        CF5Mon* mon = (CF5Mon*)TlsGetValue(DAT_0126835c);
-        stamp1(mon, str_010cc448);
+        CF5Mon* mon = (CF5Mon*)TlsGetValue(g_pMonitorStream_0126835c);
+        stamp1(mon, str_TtrcTransform);
     }
     CF5Input sub = in;
     xfInvPos(sub.m_vFrom, reinterpret_cast<const CF5Transform&>(m_transform), in.m_vFrom);
@@ -129,8 +130,8 @@ hkBool hkpTransformShape::IntersectRayWithShape(const ShapeRayCastQuery& input, 
         out.m_keys[out.m_iValueAtOffset04] = 0;
     }
     {
-        CF5Mon* mon = (CF5Mon*)TlsGetValue(DAT_0126835c);
-        stamp1(mon, str_010c41f8);
+        CF5Mon* mon = (CF5Mon*)TlsGetValue(g_pMonitorStream_0126835c);
+        stamp1(mon, g_CFFCF0TimerEnd_010c41f8_2);
     }
     return hit;
 }
@@ -214,6 +215,7 @@ static __forceinline __m128 transformInversePos(const SolTransform& t, __m128 v)
 }
 
 // @fnv 0x00cf5cc0
+// src: XBOX_RETAIL_PDB 0x00cf5cc0
 // pdb: hkpTransformShape::castRayWithCollectorImpl | hkpTransformShape.obj | retail, vtable slot, high
 // pdb params: input, cdBody, collector
 // pdb locals: t, body, subInput

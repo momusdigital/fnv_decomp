@@ -13,7 +13,7 @@ struct NiMapBase
     void __thiscall TallGrassShaderProperty_SaveBinary(NiStream* kStream);
 };
 // @fnv 0x00b60210
-// src: COMMUNITY 0x00b60210
+// src: XBOX_RETAIL_PDB 0x00b60210
 // pdb: TallGrassShaderProperty::SaveBinary | TallGrassShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void __thiscall NiMapBase::TallGrassShaderProperty_SaveBinary(NiStream* kStream)
@@ -24,9 +24,9 @@ void __thiscall NiMapBase::TallGrassShaderProperty_SaveBinary(NiStream* kStream)
 
 
 
-struct S_00b601a0_Map
+struct RemoveAll_Map
 {
-    virtual ~S_00b601a0_Map();
+    virtual ~RemoveAll_Map();
     virtual unsigned int KeyToHashIndex(int key) const;
     virtual bool IsKeysEqual(int a, int b) const;
     virtual void SetValue(NiTMapItem<int, int>* item, int key, int val);
@@ -38,12 +38,12 @@ struct S_00b601a0_Map
     NiTMapItem<int, int>** m_ppkHashTable;
     unsigned int m_uiCount;
 
-    void NiTPointerMap_RemoveAll_00b601a0();
+    void RemoveAll();
 };
 
 // @fnv 0x00b601a0
 // src: COMMUNITY 0x00b601a0
-void S_00b601a0_Map::NiTPointerMap_RemoveAll_00b601a0()
+void RemoveAll_Map::RemoveAll()
 {
     for (unsigned int i = 0; i < m_uiHashSize; i++)
     {
@@ -73,7 +73,7 @@ struct TexMap : TexBase
 };
 
 // @fnv 0x00b60240
-// src: XBOX_PDB 0x00b60240
+// src: XBOX_RETAIL_PDB 0x00b60240
 // pdb: TallGrassShaderProperty::PostLinkObject | TallGrassShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void TexMap::TallGrassShaderProperty_PostLinkObject(NiStream* kStream)

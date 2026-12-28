@@ -12,16 +12,16 @@
 void* BSTreeManager_GetInstance(bool abCreateIfNotFound);
 void SetGlobalFloatFromUInt(unsigned int value);
 void ClampAndStoreValue(float value);
-extern NP DAT_011f95e4;
+extern NP g_pGrassPassTexture_0;
 void SetGlobalValue(unsigned int value);
-struct FUN_006652c0_shell
+struct SetByteAtOffset44_Class
 {
     void SetByteAtOffset44(unsigned char value);
 };
-extern Setting originalRuntimeFloatSetting1295;
+extern Setting fTreeNearDistanceBase;
 float GameSetting_fTreeNearDistanceBase_Get();
 extern unsigned char __cdecl GetFirstProcessListByte(void);
-extern unsigned char* __cdecl _FUN_00664840(bool);
+extern unsigned char* __cdecl GetInstance_00664840(bool);
 unsigned char BSTreeManager_GetTreesEnabled(bool abCreateIfNotFound);
 
 struct GraphicsRenderer : public NiRenderer
@@ -32,7 +32,7 @@ struct GraphicsRenderer : public NiRenderer
 void __cdecl PushRefCountedSlot(NiRenderTargetGroup* pkTarget);
 
 // @fnv 0x00b6b7d0
-// src: COMMUNITY 0x00b6b7d0
+// src: XBOX_RETAIL_PDB 0x00b6b7d0
 // pdb: BSRenderedTexture::Begin | BSRenderedTexture.obj | retail, upstream name already matches, high
 // pdb params: apTargetGroup, aiClearMode
 // pdb locals: pr

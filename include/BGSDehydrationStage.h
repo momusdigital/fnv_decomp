@@ -38,9 +38,9 @@ public:
     void* GetDataBuffer(unsigned int size);
     void ReadData(TESFile* apFile, void* apData);
     void InitDehydrationStage();
-    unsigned int FUN_00441110();
-    void FUN_0050f9a0(SpellItem* spell);
-    void* FUN_00500940(unsigned int size);
+    unsigned int GetMinLevel_00441110();
+    void SetSpell_0050f9a0(SpellItem* spell);
+    void* GetHeader_00500940(unsigned int size);
     void TESForm_LoadData(TESFile* apFile, void* apData);
 
     static BGSDehydrationStage* GetStage(unsigned int index);

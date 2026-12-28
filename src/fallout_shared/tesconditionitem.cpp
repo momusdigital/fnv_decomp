@@ -24,6 +24,7 @@ enum
 
 // Zero-initialises the condition item and sets its function code to 0x1048.
 // @fnv 0x006811e0
+// src: XBOX_RETAIL_PDB 0x006811e0
 // pdb: TESConditionItem::TESConditionItem | TESConditionItem.obj | retail, upstream name already matches, high
 TESConditionItem::TESConditionItem()
 {
@@ -53,6 +54,7 @@ float TESConditionItem::GetComparisonValue()
 
 // Loads a TESConditionItem from a TESFile chunk, applies endian fixup, and derives the object type from m_flags bits 2 and 8.
 // @fnv 0x00681950
+// src: XBOX_RETAIL_PDB 0x00681950
 // pdb: TESConditionItem::Load | TESConditionItem.obj | retail, upstream name already matches, high
 // pdb params: apFile
 void TESConditionItem::Load(TESFile* apFile)
@@ -156,6 +158,7 @@ bool TESConditionItem::IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTarge
 // info form, quest holds its topic, and text holds its quest. These spellings
 // preserve the original compiler allocation order.
 // @fnv 0x006819e0
+// src: XBOX_RETAIL_PDB 0x006819e0
 // pdb: TESConditionItem::InitItem | TESConditionItem.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: itempint, formstring, infotext, pinfo, ptopic, pquest, formID
@@ -170,9 +173,9 @@ void TESConditionItem::InitItem(TESForm* apOwner)
         if (!m_objectRef)
         {
             if (apOwner)
-                Warning(DAT_010694b0, referenceID, apOwner->TESForm_GetFormTypeString(), apOwner->GetName(), apOwner->GetFormID());
+                Warning(str_MASTERFILECouldNotFindReferenceFor_010694b0, referenceID, apOwner->TESForm_GetFormTypeString(), apOwner->GetName(), apOwner->GetFormID());
             else
-                Warning(DAT_01069458, referenceID);
+                Warning(str_MASTERFILECouldNotFindReferenceFor, referenceID);
         }
     }
     if (!g_scriptCommands[GetConditionFunction()].eval)
@@ -187,15 +190,15 @@ void TESConditionItem::InitItem(TESForm* apOwner)
                 text = quest->GetParentQuest(topic);
             BSStringT<char> info;
             topic->GetInfoDisplayText(info, false);
-            sprintf(buffer, DAT_0104cae0, topic->GetFormID(), ((NiPointer<NiNode>*)&info)->operator->(),
-                    text ? text->GetEditorName() : g_011c72c0_arg1, text ? text->GetFormID() : 0,
-                    quest ? quest->GetName() : g_011c72c0_arg1, quest ? quest->GetFormID() : 0);
+            sprintf(buffer, str_TopicInfoInQuestTopic, topic->GetFormID(), ((NiPointer<NiNode>*)&info)->operator->(),
+                    text ? text->GetEditorName() : sD3DDevice_default, text ? text->GetFormID() : 0,
+                    quest ? quest->GetName() : sD3DDevice_default, quest ? quest->GetFormID() : 0);
         }
         else
         {
-            sprintf(buffer, DAT_01069440, apOwner->TESForm_GetFormTypeString(), apOwner->GetName(), apOwner->GetFormID());
+            sprintf(buffer, str_Form, apOwner->TESForm_GetFormTypeString(), apOwner->GetName(), apOwner->GetFormID());
         }
-        Warning(DAT_010693d8, buffer, ((TESDataHandler*)apOwner->GetFile(-1))->GetTESImageSpaceList(),
+        Warning(str_MASTERFILEInFileContainsBadCondition, buffer, ((TESDataHandler*)apOwner->GetFile(-1))->GetTESImageSpaceList(),
                 g_scriptCommands[GetConditionFunction()].name);
     }
     if (GetParamCount() && m_comparisonGlobal)
@@ -215,16 +218,16 @@ void TESConditionItem::InitItem(TESForm* apOwner)
                     text = quest->GetParentQuest(topic);
                 BSStringT<char> info;
                 topic->GetInfoDisplayText(info, false);
-                FUN_00eca38d(buffer, 0x410, DAT_0104cae0, topic->GetFormID(), ((NiPointer<NiNode>*)&info)->operator->(),
-                             text ? text->GetEditorName() : g_011c72c0_arg1, text ? text->GetFormID() : 0,
-                             quest ? quest->GetName() : g_011c72c0_arg1, quest ? quest->GetFormID() : 0);
+                FormatStringBounded(buffer, 0x410, str_TopicInfoInQuestTopic, topic->GetFormID(), ((NiPointer<NiNode>*)&info)->operator->(),
+                             text ? text->GetEditorName() : sD3DDevice_default, text ? text->GetFormID() : 0,
+                             quest ? quest->GetName() : sD3DDevice_default, quest ? quest->GetFormID() : 0);
             }
             else
             {
-                FUN_00eca38d(buffer, 0x410, DAT_01069440, apOwner->TESForm_GetFormTypeString(), apOwner->GetName(),
+                FormatStringBounded(buffer, 0x410, str_Form, apOwner->TESForm_GetFormTypeString(), apOwner->GetName(),
                              apOwner->GetFormID());
             }
-            Warning(DAT_01069378, globalID, buffer);
+            Warning(str_MASTERFILEUnableToFindValueTESGlobal, globalID, buffer);
         }
     }
 }
@@ -236,15 +239,16 @@ void TESConditionItem::SetObjectType(int aeCheck)
 }
 
 // The approved TESConditionItem header does not yet declare ClearAndSetFunctionCode.
-struct FUN_00681460_helper : public TESConditionItem
+struct TESConditionItem_helper : public TESConditionItem
 {
     void ClearAndSetFunctionCode(int functionCode);
 };
 
 // @fnv 0x00681460
+// src: XBOX_DEBUG_PDB 0x00681460
 // pdb: TESConditionItem::SetConditionFunction | TESConditionItem.obj | debug, object-file gap fill, medium
 // pdb params: aiFunc
-void FUN_00681460_helper::ClearAndSetFunctionCode(int functionCode)
+void TESConditionItem_helper::ClearAndSetFunctionCode(int functionCode)
 {
     memset(&m_usFunctionCode, 0, 0x0C);
     m_usFunctionCode = functionCode;
@@ -257,24 +261,25 @@ void __cdecl BSEndian(int*, EndianSizeTag<2>);
 void __cdecl BSEndian(int*, EndianSizeTag<3>);
 void __cdecl BSEndian(unsigned int*, EndianSizeTag<2>);
 // FUNCTION_DATA has no shared header yet; this is its endian-fixup entry point.
-struct FUN_00681110_shell
+struct ClearFields_Class
 {
     void ClearFields();
 };
 // @fnv 0x00681170
+// src: XBOX_DEBUG_PDB 0x00681170
 // pdb: CONDITION_ITEM_DATA::Endian | TESConditionItem.obj | debug, call graph (shared callers), high
 void TESConditionItem::FixupAfterLoad()
 {
     BSEndian(reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 4), EndianSizeTag<2>());
     BSEndian(reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x18), EndianSizeTag<2>());
     BSEndian(reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x14), EndianSizeTag<2>());
-    reinterpret_cast<FUN_00681110_shell*>(reinterpret_cast<char*>(this) + 8)->ClearFields();
+    reinterpret_cast<ClearFields_Class*>(reinterpret_cast<char*>(this) + 8)->ClearFields();
 }
 
 // The approved TESConditionItem header does not yet declare its 0x006815c0 data accessor.
-struct S_006815c0
+struct GetItem_Class
 {
-    void* _ref_006815c0();
+    void* GetItem_ref_006815c0();
 };
 int __cdecl _memcmp(const void*, const void*, int);
 // Compares 0x1C bytes of apCompare's referenced data against this object and returns true if they differ.
@@ -284,7 +289,7 @@ int __cdecl _memcmp(const void*, const void*, int);
 // pdb locals: bIgnoreMe
 bool TESConditionItem::IsDifferentFrom(TESConditionItem* apCompare)
 {
-    if (_memcmp(((S_006815c0*)apCompare)->_ref_006815c0(), this, 0x1C))
+    if (_memcmp(((GetItem_Class*)apCompare)->GetItem_ref_006815c0(), this, 0x1C))
         return true;
     return false;
 }
@@ -308,13 +313,13 @@ struct ConditionSerializer
     unsigned int params[2];
     int objectType;
     TESForm* reference;
-    int FUN_00413f40();
-    bool FUN_006814e0();
+    int GetName_Class();
+    bool GetParamCount();
     void TESConditionItem_Save();
 };
-void FUN_00401460(void*, const void*, unsigned int);
-int FUN_00682270(int);
-bool FUN_006822a0(int, int);
+void __memcpy_00401460(void*, const void*, unsigned int);
+int GetParamCount_00682270(int);
+bool GetParamIsTESForm(int, int);
 bool TESForm_QEndianSwapOnSave();
 void AppendChunk(unsigned int, const void*, unsigned int);
 // @fnv 0x00681840
@@ -324,22 +329,22 @@ void AppendChunk(unsigned int, const void*, unsigned int);
 void ConditionSerializer::TESConditionItem_Save()
 {
     SavedCondition savedCondition;
-    FUN_00401460(&savedCondition, this, 0x1c);
-    int functionCode = FUN_00413f40();
-    int count = FUN_00682270(functionCode);
+    __memcpy_00401460(&savedCondition, this, 0x1c);
+    int functionCode = GetName_Class();
+    int count = GetParamCount_00682270(functionCode);
     for (int index = 0; index < count; index++)
     {
-        if (FUN_006822a0(functionCode, index))
+        if (GetParamIsTESForm(functionCode, index))
         {
             TESForm* form = reinterpret_cast<TESForm*>(savedCondition.params[index]);
             if (form)
-                savedCondition.params[index] = form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                savedCondition.params[index] = form->GetFormID_0084e3a0_2();
         }
     }
-    if (FUN_006814e0() && comparison)
-        savedCondition.comparison = comparison->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    if (GetParamCount() && comparison)
+        savedCondition.comparison = comparison->GetFormID_0084e3a0_2();
     if (reference)
-        savedCondition.reference = reference->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        savedCondition.reference = reference->GetFormID_0084e3a0_2();
     if (TESForm_QEndianSwapOnSave())
         savedCondition.SwapEndianAndProcess();
     AppendChunk(0x41445443, &savedCondition, 0x1c);
@@ -347,22 +352,23 @@ void ConditionSerializer::TESConditionItem_Save()
         savedCondition.SwapEndianAndProcess();
 }
 
-namespace fnv_00681220 {
+namespace fnv_SetDefaultDataForFunction {
 // These setters are absent from the approved TESConditionItem header.
-struct FUN_00681500_class
+struct SetValueIfNoParams_Class
 {
     void SetValueIfNoParams(float value);
 };
 
-struct FUN_00681530_class
+struct TESConditionItem_SetComparisonCondition_Class
 {
     void TESConditionItem_SetComparisonCondition(int count);
 };
 
-}  // namespace fnv_00681220
+}  // namespace fnv_SetDefaultDataForFunction
 
 // Normalizes functionCode into the 0x280 range, applies it via ClearAndSetFunctionCode, then sets count and value based on the function code.
 // @fnv 0x00681220
+// src: XBOX_DEBUG_PDB 0x00681220
 // pdb: TESConditionItem::SetDefaultDataForFunction | TESConditionItem.obj | debug, call graph, medium
 // pdb params: aiFunc
 // pdb locals: ifunc
@@ -379,7 +385,7 @@ void TESConditionItem::SetFunction(int functionCode)
     }
     if (iNormalizedFunction >= 0 && iNormalizedFunction < 0x280)
     {
-        ((FUN_00681460_helper*)this)->ClearAndSetFunctionCode(iNormalizedFunction);
+        ((TESConditionItem_helper*)this)->ClearAndSetFunctionCode(iNormalizedFunction);
 
         switch (functionCode)
         {
@@ -399,21 +405,21 @@ void TESConditionItem::SetFunction(int functionCode)
         case 0x106F:
         case 0x1070:
         case 0x1136:
-            ((fnv_00681220::FUN_00681530_class*)this)->TESConditionItem_SetComparisonCondition(0);
-            ((fnv_00681220::FUN_00681500_class*)this)->SetValueIfNoParams(1.0f);
+            ((fnv_SetDefaultDataForFunction::TESConditionItem_SetComparisonCondition_Class*)this)->TESConditionItem_SetComparisonCondition(0);
+            ((fnv_SetDefaultDataForFunction::SetValueIfNoParams_Class*)this)->SetValueIfNoParams(1.0f);
             break;
         case 0x1001:
-            ((fnv_00681220::FUN_00681530_class*)this)->TESConditionItem_SetComparisonCondition(4);
-            ((fnv_00681220::FUN_00681500_class*)this)->SetValueIfNoParams(100.0f);
+            ((fnv_SetDefaultDataForFunction::TESConditionItem_SetComparisonCondition_Class*)this)->TESConditionItem_SetComparisonCondition(4);
+            ((fnv_SetDefaultDataForFunction::SetValueIfNoParams_Class*)this)->SetValueIfNoParams(100.0f);
             break;
         case 0x106B:
-            ((fnv_00681220::FUN_00681530_class*)this)->TESConditionItem_SetComparisonCondition(1);
-            ((fnv_00681220::FUN_00681500_class*)this)->SetValueIfNoParams(0.0f);
+            ((fnv_SetDefaultDataForFunction::TESConditionItem_SetComparisonCondition_Class*)this)->TESConditionItem_SetComparisonCondition(1);
+            ((fnv_SetDefaultDataForFunction::SetValueIfNoParams_Class*)this)->SetValueIfNoParams(0.0f);
             break;
         case 0x10F7:
             m_data0C = 0x28;
-            ((fnv_00681220::FUN_00681530_class*)this)->TESConditionItem_SetComparisonCondition(0);
-            ((fnv_00681220::FUN_00681500_class*)this)->SetValueIfNoParams(1.0f);
+            ((fnv_SetDefaultDataForFunction::TESConditionItem_SetComparisonCondition_Class*)this)->TESConditionItem_SetComparisonCondition(0);
+            ((fnv_SetDefaultDataForFunction::SetValueIfNoParams_Class*)this)->SetValueIfNoParams(1.0f);
             break;
         }
     }

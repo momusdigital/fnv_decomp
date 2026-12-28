@@ -8,7 +8,7 @@
 // PrimaryBase = vptr + 30 named int fields = 0x7c bytes; Derived redeclares the claimed virtual and defines only its ctor.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_005fbf80();
+    virtual void ForwardCreatureSpellListSlot6();
     int unk04;
     int unk08;
     int unk0C;
@@ -43,7 +43,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_005fbf80();
+    virtual void ForwardCreatureSpellListSlot6();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -51,18 +51,18 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x005fbf80
 // src: GUESS 0x005fbf80 (confidence: low)
-    virtual void AdjustThisAndForward_005fbf80();
+    virtual void ForwardCreatureSpellListSlot6();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_005fbfb0 {
+namespace fnv_ForwardCreatureSpellListSlot5 {
 // MSVC adjustor thunk: the primary base occupies 0x7c bytes; both bases declare the virtual,
 // the derived class defines only its constructor, so the compiler emits the this-adjusting thunk.
 struct PrimaryBase
 {
-    virtual void FUN_005fbfb0();
+    virtual void ForwardCreatureSpellListSlot5();
     int unk04;
     int unk08;
     int unk0C;
@@ -97,26 +97,27 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_005fbfb0();
+    virtual void ForwardCreatureSpellListSlot5();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x005fbfb0
-    virtual void FUN_005fbfb0();
+// src: GUESS 0x005fbfb0 (confidence: low)
+    virtual void ForwardCreatureSpellListSlot5();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_005fbfb0
+}  // namespace fnv_ForwardCreatureSpellListSlot5
 
-namespace fnv_005fbfd0 {
+namespace fnv_ForwardCreatureAIFormSlot4 {
 // MSVC adjustor thunk: the primary base occupies 0x90 bytes; both bases declare the virtual,
 // the derived class defines only its constructor, so the compiler emits the this-adjusting thunk.
 struct PrimaryBase
 {
-    virtual void FUN_005fbfd0();
+    virtual void ForwardCreatureAIFormSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -156,23 +157,24 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_005fbfd0();
+    virtual void ForwardCreatureAIFormSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x005fbfd0
-    virtual void FUN_005fbfd0();
+// src: GUESS 0x005fbfd0 (confidence: low)
+    virtual void ForwardCreatureAIFormSlot4();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_005fbfd0
+}  // namespace fnv_ForwardCreatureAIFormSlot4
 
-namespace fnv_005fbff0 {
-// Adjustor (this-adjusting) thunk for FUN_005fbff0:
-//     sub ecx, 0xdc ; jmp FUN_005f75b0
+namespace fnv_ForwardCreatureModelSlot4 {
+// Adjustor (this-adjusting) thunk for ForwardCreatureModelSlot4:
+//     sub ecx, 0xdc ; jmp ScalarDeletingDestructor
 // MSVC emits such a thunk in the vftable of a class that inherits the same
 // virtual from two bases: the thunk converts the secondary base sub-object
 // pointer back to the primary base pointer by subtracting the size of the
@@ -182,7 +184,7 @@ namespace fnv_005fbff0 {
 // emit the vtables and the adjusting thunk.
 struct PrimaryBase
 {
-    virtual void FUN_005fbff0();
+    virtual void ForwardCreatureModelSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -241,26 +243,27 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_005fbff0();
+    virtual void ForwardCreatureModelSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x005fbff0
-    virtual void FUN_005fbff0();
+// src: GUESS 0x005fbff0 (confidence: low)
+    virtual void ForwardCreatureModelSlot4();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_005fbff0
+}  // namespace fnv_ForwardCreatureModelSlot4
 
 // Adjustor thunk: the secondary-base (+0x90) vtable entry for an override defined on the derived class.
 
 class FC010Primary
 {
   public:
-    virtual void FUN_005fc010(unsigned int uiA, unsigned int uiB);
+    virtual void ForwardCreatureAIFormSlot6(unsigned int uiA, unsigned int uiB);
     int unk04;
     int unk08;
     int unk0C;
@@ -301,7 +304,7 @@ class FC010Primary
 class FC010Secondary
 {
   public:
-    virtual void FUN_005fc010(unsigned int uiA, unsigned int uiB);
+    virtual void ForwardCreatureAIFormSlot6(unsigned int uiA, unsigned int uiB);
 };
 
 class FC010Derived : public FC010Primary, public FC010Secondary
@@ -309,16 +312,17 @@ class FC010Derived : public FC010Primary, public FC010Secondary
   public:
     FC010Derived();
 // @fnv 0x005fc010
-    virtual void FUN_005fc010(unsigned int uiA, unsigned int uiB);
+// src: GUESS 0x005fc010 (confidence: low)
+    virtual void ForwardCreatureAIFormSlot6(unsigned int uiA, unsigned int uiB);
 };
 
 FC010Derived::FC010Derived()
 {}
 
-namespace fnv_005fc030 {
+namespace fnv_ForwardCreatureSpellListSlot4 {
 struct PrimaryBase
 {
-    virtual void FUN_005fc030();
+    virtual void ForwardCreatureSpellListSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -353,26 +357,27 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_005fc030();
+    virtual void ForwardCreatureSpellListSlot4();
 };
 
 struct TESCreatureAdjust : PrimaryBase, SecondaryBase
 {
     TESCreatureAdjust();
 // @fnv 0x005fc030
-    virtual void FUN_005fc030();
+// src: GUESS 0x005fc030 (confidence: low)
+    virtual void ForwardCreatureSpellListSlot4();
 };
 
 TESCreatureAdjust::TESCreatureAdjust()
 {}
-}  // namespace fnv_005fc030
+}  // namespace fnv_ForwardCreatureSpellListSlot4
 
-namespace fnv_005fc040 {
-// Adjustor thunk for FUN_005fc040: sub ecx,0x90; jmp FUN_005fb1e0
+namespace fnv_ForwardCreatureAIFormSlot5 {
+// Adjustor thunk for ForwardCreatureAIFormSlot5: sub ecx,0x90; jmp SaveGame
 // Primary base = vptr + 35 int fields (0x90 bytes).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_005fc040();
+    virtual void ForwardCreatureAIFormSlot5();
     int unk04;
     int unk08;
     int unk0C;
@@ -412,7 +417,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_005fc040();
+    virtual void ForwardCreatureAIFormSlot5();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -420,9 +425,9 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x005fc040
 // src: GUESS 0x005fc040 (confidence: low)
-    virtual void AdjustThisAndForward_005fc040();
+    virtual void ForwardCreatureAIFormSlot5();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_005fc040
+}  // namespace fnv_ForwardCreatureAIFormSlot5

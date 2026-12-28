@@ -1,0 +1,5415 @@
+// Initialised variables of the executable from 0x01190000: text and numbers the code refers to, in address order.
+
+extern "C" void Cmd_GetVATSValue_Execute();
+extern "C" void GetVATSValueConditionFunction();
+extern "C" void GetDistanceConditionFunction();
+extern "C" void GetInZoneConditionFunction();
+extern "C" void GetPosConditionFunction();
+extern "C" void GetAngleConditionFunction();
+extern "C" void GetStartingPosConditionFunction();
+extern "C" void GetStartingAngleConditionFunction();
+extern "C" void GetMenuModeConditionFunction();
+extern "C" void GetSecondsPassedConditionFunction();
+extern "C" void HasLoaded3DConditionFunction();
+extern "C" void GetActorValueConditionFunction();
+extern "C" void GetBaseActorValueConditionFunction();
+extern "C" void GetPermanentActorValueConditionFunction();
+extern "C" void GetFatiguePercentageConditionFunction();
+extern "C" void GetHealthPercentageConditionFunction();
+extern "C" void GetWalkSpeedConditionFunction();
+extern "C" void GetCurrentTimeConditionFunction();
+extern "C" void GetScaleConditionFunction();
+extern "C" void GetLOSConditionFunction();
+extern "C" void GetDisabledConditionFunction();
+extern "C" void GetLockedConditionFunction();
+extern "C" void GetLockLevelConditionFunction();
+extern "C" void GetIsLockBrokenConditionFunction();
+extern "C" void GetDiseaseConditionFunction();
+extern "C" void GetVampireConditionFunction();
+extern "C" void GetClothingValueConditionFunction();
+extern "C" void SameFactionAsPCConditionFunction();
+extern "C" void SameRaceAsPCConditionFunction();
+extern "C" void SameSexAsPCConditionFunction();
+extern "C" void SameFactionConditionFunction();
+extern "C" void SameRaceConditionFunction();
+extern "C" void SameSexConditionFunction();
+extern "C" void GetDetectedConditionFunction();
+extern "C" void GetDeadConditionFunction();
+extern "C" void GetItemCountConditionFunction();
+extern "C" void GetEquippedConditionFunction();
+extern "C" void GetGoldConditionFunction();
+extern "C" void GetSleepingConditionFunction();
+extern "C" void GetSittingConditionFunction();
+extern "C" void GetFurnitureMarkerIDConditionFunction();
+extern "C" void IsCurrentFurnitureRefConditionFunction();
+extern "C" void IsCurrentFurnitureObjConditionFunction();
+extern "C" void GetTalkedToPCConditionFunction();
+extern "C" void Cmd_Shared_Eval();
+extern "C" void GetQuestRunningConditionFunction();
+extern "C" void GetQuestCompletedConditionFunction();
+extern "C" void GetStageConditionFunction();
+extern "C" void GetStageDoneConditionFunction();
+extern "C" void GetFactionRankDifferenceConditionFunction();
+extern "C" void GetAlarmedConditionFunction();
+extern "C" void GetIsPleasantConditionFunction();
+extern "C" void GetIsCloudyConditionFunction();
+extern "C" void GetIsRainingConditionFunction();
+extern "C" void GetIsSnowingConditionFunction();
+extern "C" void GetWeatherPercentConditionFunction();
+extern "C" void GetIsCurrentWeatherConditionFunction();
+extern "C" void Script_GetAttackedConditionFunction();
+extern "C" void GetIsCreatureConditionFunction();
+extern "C" void GetShouldAttackConditionFunction();
+extern "C" void GetInSameCellConditionFunction();
+extern "C" void GetInCellConditionFunction();
+extern "C" void GetInWorldspaceConditionFunction();
+extern "C" void GetIsClassConditionFunction();
+extern "C" void GetIsRaceConditionFunction();
+extern "C" void GetIsCreatureTypeConditionFunction();
+extern "C" void GetIsSexConditionFunction();
+extern "C" void GetIsVoiceTypeConditionFunction();
+extern "C" void GetIsPlayableRaceConditionFunction();
+extern "C" void GetInFactionConditionFunction();
+extern "C" void GetPCIsClassConditionFunction();
+extern "C" void GetPCIsRaceConditionFunction();
+extern "C" void GetPCIsSexConditionFunction();
+extern "C" void GetPCInFactionConditionFunction();
+extern "C" void GetIsIDConditionFunction();
+extern "C" void IsInListConditionFunction();
+extern "C" void GetIsChildConditionFunction();
+extern "C" void GetIsUsedItemConditionFunction();
+extern "C" void GetIsUsedItemTypeConditionFunction();
+extern "C" void GetUsedItemLevelConditionFunction();
+extern "C" void GetUsedItemActivateConditionFunction();
+extern "C" void GetIsRefConditionFunction();
+extern "C" void GetFactionRankConditionFunction();
+extern "C" void GetGlobalValueConditionFunction();
+extern "C" void GetDispositionConditionFunction();
+extern "C" void GetUnconsciousConditionFunction();
+extern "C" void GetRestrainedConditionFunction();
+extern "C" void GetRandomPercentConditionFunction();
+extern "C" void GetLevelConditionFunction();
+extern "C" void GetArmorRatingConditionFunction();
+extern "C" void GetDeadCountConditionFunction();
+extern "C" void GetAlertConditionFunction();
+extern "C" void GetPlayerControlsDisabledConditionFunction();
+extern "C" void GetHeadingAngleConditionFunction();
+extern "C" void IsWeaponOutConditionFunction();
+extern "C" void IsWeaponInListConditionFunction();
+extern "C" void IsFacingUpConditionFunction();
+extern "C" void IsLeftUpConditionFunction();
+extern "C" void GetKnockedStateConditionFunction();
+extern "C" void GetWeaponAnimTypeConditionFunction();
+extern "C" void IsWeaponSkillTypeConditionFunction();
+extern "C" void GetCurrentAIPackageConditionFunction();
+extern "C" void IsWaitingConditionFunction();
+extern "C" void IsIdlePlayingConditionFunction();
+extern "C" void GetCrimeConditionFunction();
+extern "C" void IsGuardConditionFunction();
+extern "C" void IsTalkingConditionFunction();
+extern "C" void GetCurrentAIProcedureConditionFunction();
+extern "C" void GetTrespassWarningLevelConditionFunction();
+extern "C" void GetWindSpeedConditionFunction();
+extern "C" void IsTrespassingConditionFunction();
+extern "C" void IsInMyOwnedCellConditionFunction();
+extern "C" void IsContinuingPackagePCNearConditionFunction();
+extern "C" void CanHaveFlamesConditionFunction();
+extern "C" void HasFlamesConditionFunction();
+extern "C" void GetOpenStateConditionFunction();
+extern "C" void GetIsCurrentPackageConditionFunction();
+extern "C" void GetDayOfWeekConditionFunction();
+extern "C" void IsPCSleepingConditionFunction();
+extern "C" void IsPCAMurdererConditionFunction();
+extern "C" void GetDetectionLevelConditionFunction();
+extern "C" void IsSwimmingConditionFunction();
+extern "C" void GetAmountStolenSoldConditionFunction();
+extern "C" void GetPCExpelledConditionFunction();
+extern "C" void GetPCFactionMurderConditionFunction();
+extern "C" void GetPlayerEnemyofFactionConditionFunction();
+extern "C" void GetPCFactionAttackConditionFunction();
+extern "C" void GetDestroyedConditionFunction();
+extern "C" void HasMagicEffectConditionFunction();
+extern "C" void IsSpellTargetConditionFunction();
+extern "C" void GetSpellUsageNumberConditionFunction();
+extern "C" void GetVATSModeConditionFunction();
+extern "C" void GetVATSTargetHeightConditionFunction();
+extern "C" void GetDefaultOpenConditionFunction();
+extern "C" void GetSandmanConditionFunction();
+extern "C" void GetCannibalConditionFunction();
+extern "C" void IsInCritStageConditionFunction();
+extern "C" void HasBeenEatenConditionFunction();
+extern "C" void Cmd_Shared_Eval_005a2a50();
+extern "C" void GetGhostConditionFunction();
+extern "C" void GetOffersServiceConditionFunction();
+extern "C" void GetBarterGoldConditionFunction();
+extern "C" void IsActorUsingATorchConditionFunction();
+extern "C" void IsTimePassingConditionFunction();
+extern "C" void GetArmorRatingUpperConditionFunction();
+extern "C" void GetOwnershipConditionFunction_Class();
+extern "C" void GetCellOwnershipConditionFunction();
+extern "C" void IsSneakingConditionFunction();
+extern "C" void IsRunningConditionFunction();
+extern "C" void GetFriendHitConditionFunction();
+extern "C" void IsInCombatConditionFunction();
+extern "C" void IsInInteriorConditionFunction();
+extern "C" void GetPCMiscStatConditionFunction();
+extern "C" void IsActorEvilConditionFunction();
+extern "C" void IsActorVictimConditionFunction();
+extern "C" void GetIdleDoneOnceConditionFunction();
+extern "C" void GetNoRumorsConditionFunction();
+extern "C" void Cmd_WhichServiceMenu_Eval();
+extern "C" void IsActorRidingHorseConditionFunction();
+extern "C" void IsInDangerousWaterConditionFunction();
+extern "C" void GetIgnoreFriendlyHitsConditionFunction();
+extern "C" void IsXboxConditionFunction();
+extern "C" void IsPS3ConditionFunction();
+extern "C" void IsPCConditionFunction();
+extern "C" void IsEssentialConditionFunction();
+extern "C" void IsActorConditionFunction();
+extern "C" void IsPlayerEnteringSpaceConditionFunction();
+extern "C" void GetTimeDeadConditionFunction();
+extern "C" void GetLastPlayerActionConditionFunction();
+extern "C" void IsPlayerActionActiveConditionFunction();
+extern "C" void GetTalkingActivatorActorConditionFunction();
+extern "C" void GetHasNoteConditionFunction();
+extern "C" void GetHitLocationConditionFunction();
+extern "C" void GetLastHitCriticalConditionFunction();
+extern "C" void IsPC1stPersonConditionFunction();
+extern "C" void GetCauseofDeathConditionFunction();
+extern "C" void IsLimbGoneConditionFunction();
+extern "C" void GetKillingBlowLimbConditionFunction();
+extern "C" void HasFriendDispositionConditionFunction();
+extern "C" void GetKillerConditionFunction();
+extern "C" void GetKillerObjectConditionFunction();
+extern "C" void GetFactionCombatReactionConditionFunction();
+extern "C" void GetIsMovingConditionFunction();
+extern "C" void GetIsTurningConditionFunction_Class();
+extern "C" void GetAnimActionConditionFunction();
+extern "C" void Cmd_Exists_Eval();
+extern "C" void Cmd_GetGroupMemberCount_Eval();
+extern "C" void Cmd_GetGroupTargetCount_Eval();
+extern "C" void Cmd_GetPlantedExplosive_Eval();
+extern "C" void Cmd_IsActorTalkingThroughActivator_Eval();
+extern "C" void GetIsObjectTypeConditionFunction();
+extern "C" void GetDialogueEmotionConditionFunction();
+extern "C" void GetDialogueEmotionValueConditionFunction();
+extern "C" void IsWaterObjectConditionFunction();
+extern "C" void HasPerkConditionFunction();
+extern "C" void GetFactionRelationConditionFunction();
+extern "C" void IsLastPlayedIdleConditionFunction();
+extern "C" void GetPlayerTeammateConditionFunction();
+extern "C" void GetPlayerTeammateCountConditionFunction();
+extern "C" void GetActorCrimePlayerEnemyConditionFunction();
+extern "C" void GetActorFactionPlayerEnemyConditionFunction();
+extern "C" void GetMinorCrimeCountConditionFunction();
+extern "C" void GetMajorCrimeCountConditionFunction();
+extern "C" void IsPlayerGrabbedRefConditionFunction();
+extern "C" void GetDestructionStageConditionFunction();
+extern "C" void GetThreatRatioConditionFunction();
+extern "C" void GetIsAlignmentConditionFunction();
+extern "C" void GetIsUsedItemEquipTypeConditionFunction();
+extern "C" void GetAggroRadiusViolatedConditionFunction();
+extern "C" void GetConcussedConditionFunction();
+extern "C" void GetRadiationLevelConditionFunction();
+extern "C" void GetMapMarkerVisibleConditionFunction();
+extern "C" void GetWeaponHealthPercConditionFunction();
+extern "C" void IsGreetingPlayerConditionFunction();
+extern "C" void IsCombatTargetConditionFunction();
+extern "C" void GetVATSRightAreaFreeConditionFunction();
+extern "C" void GetVATSLeftAreaFreeConditionFunction();
+extern "C" void GetVATSBackAreaFreeConditionFunction();
+extern "C" void GetVATSFrontAreaFreeConditionFunction();
+extern "C" void GetVATSRightTargetVisibleConditionFunction();
+extern "C" void GetVATSLeftTargetVisibleConditionFunction();
+extern "C" void GetVATSBackTargetVisibleConditionFunction();
+extern "C" void GetVATSFrontTargetVisibleConditionFunction();
+extern "C" void GetXPForNextLevelConditionFunction();
+extern "C" void GetIgnoreCrimeConditionFunction();
+extern "C" void IsGoreDisabledConditionFunction();
+extern "C" void GetActorsInHighConditionFunction();
+extern "C" void GetForceHitReactionConditionFunction();
+extern "C" void Cmd_GetReputation_Eval();
+extern "C" void Cmd_GetReputationPct_Eval();
+extern "C" void Cmd_GetReputationThreshold_Eval();
+extern "C" void Cmd_GetObjectiveCompleted_Eval();
+extern "C" void GetQuestObjectiveDisplayed();
+extern "C" void IsPlayerTagSkillConditionFunction();
+extern "C" void IsHardcoreConditionalFunction();
+extern "C" void IsAlwaysHardcoreConditionalFunction();
+extern "C" void ChallengeLockedConditionFunction();
+extern "C" void GetChallengeCompletedConditionFunction();
+extern "C" void Cmd_GetCasinoWinningStage_Eval();
+extern "C" void Cmd_PlayerInRegion_Eval();
+extern "C" void StandardCompile();
+extern "C" void MessageBoxCompile();
+extern "C" void MessageCompile();
+extern "C" void OldMessageCompile();
+extern "C" void Cmd_EssentialDeathReload_Execute();
+extern "C" void Cmd_ShowMessage_Execute();
+extern "C" void Cmd_GetButtonPressed_Execute();
+extern "C" void Cmd_GetDistance_Execute();
+extern "C" void Cmd_GetInZone_Execute();
+extern "C" void Cmd_AddItem_Execute();
+extern "C" void Cmd_RemoveItem_Execute();
+extern "C" void Cmd_RemoveMe_Execute();
+extern "C" void Cmd_DuplicateAllItems_Execute();
+extern "C" void Cmd_RemoveAllTypedItems_Execute();
+extern "C" void Cmd_RemoveAllItems_Execute();
+extern "C" void Cmd_IsOwner_Execute();
+extern "C" void Cmd_SetOwnership_Execute();
+extern "C" void Cmd_DropMe_Execute();
+extern "C" void Cmd_Drop_Execute();
+extern "C" void IsActionRefFunction();
+extern "C" void ActivateFunction();
+extern "C" void ExecuteSetParsedBooleanFlag();
+extern "C" void Cmd_PurgeCellBuffers_Execute();
+extern "C" void ToggleMapMarkersFunction();
+extern "C" void ToggleDemigodModeFunction();
+extern "C" void Cmd_SetWeather_Execute();
+extern "C" void Cmd_ForceWeather_Execute();
+extern "C" void Cmd_ReleaseWeatherOverride_Execute();
+extern "C" void Cmd_ApplyImageSpaceModifier_Execute();
+extern "C" void Cmd_RemoveImageSpaceModifier_Execute();
+extern "C" void Cmd_SetCellImageSpace_Execute();
+extern "C" void Cmd_SetImageSpace_Execute();
+extern "C" void Cmd_ToggleMotionBlur_Execute();
+extern "C" void ShowViewerStringsFunction();
+extern "C" void Cmd_TriggerHUDShudder_Execute();
+extern "C" void ToggleActorAI();
+extern "C" void IsActorsAIOff();
+extern "C" void ExecuteParseParametersOnly();
+extern "C" void Cmd_SetAllVisible_Execute();
+extern "C" void Cmd_SetNoAvoidance_Execute();
+extern "C" void Cmd_DisableNavMesh_Execute();
+extern "C" void Cmd_EnableNavMesh_Execute();
+extern "C" void Cmd_HasLoaded3D_Execute();
+extern "C" void Cmd_GetActorValue_Execute();
+extern "C" void Cmd_GetPermanentActorValue_Execute();
+extern "C" void Cmd_SetActorValue_Execute();
+extern "C" void Cmd_SetSize_Execute();
+extern "C" void Cmd_ModActorValue_Execute();
+extern "C" void Cmd_DamageActorValue_Execute();
+extern "C" void Cmd_RestoreActorValue_Execute();
+extern "C" void Cmd_ForceActorValue_Execute();
+extern "C" void Cmd_KillActor_Execute();
+extern "C" void Cmd_KillAllActors_Execute();
+extern "C" void Cmd_ResurrectActor_Execute();
+extern "C" void Cmd_GetFatiguePercentage_Execute();
+extern "C" void Cmd_GetHealthPercentage_Execute();
+extern "C" void Cmd_GetBaseActorValue_Execute();
+extern "C" void Cmd_GetCauseofDeath_Execute();
+extern "C" void Cmd_IsLimbGone_Execute();
+extern "C" void Cmd_GetKillingBlowLimb_Execute();
+extern "C" void Cmd_HasFriendDisposition_Execute();
+extern "C" void Cmd_FriendDispositionBoost_Execute();
+extern "C" void Cmd_GetGameSetting_Execute();
+extern "C" void Cmd_Rotate_Execute();
+extern "C" void InvokeScriptFunction();
+extern "C" void Cmd_SetPos_Execute();
+extern "C" void GetStartingPosFunction();
+extern "C" void GetAngleFunction();
+extern "C" void GetStartingAngleFunction();
+extern "C" void SetAngleFunction();
+extern "C" void SetAtStartFunction();
+extern "C" void GetCurrentTimeFunction();
+extern "C" void GetSecondsPassedFunction();
+extern "C" void PlayGroupFunction();
+extern "C" void LoopGroupFunction();
+extern "C" void IsAnimPlayingFunction();
+extern "C" void SkipAnimFunction();
+extern "C" void StartCombatFunction();
+extern "C" void Cmd_StopCombat_Execute();
+extern "C" void Cmd_StopCombatAlarmOnActor_Execute();
+extern "C" void ExecuteGetScaleCommand();
+extern "C" void Cmd_SetScale_Execute();
+extern "C" void ModScaleFunction();
+extern "C" void GetLOSFunction();
+extern "C" void AddSpellFunction();
+extern "C" void RemoveSpellFunction();
+extern "C" void Cmd_CastImmediateOnSelf_Execute();
+extern "C" void Cmd_Dispel_Execute();
+extern "C" void Cmd_DispelAllSpells_Execute();
+extern "C" void Cmd_PlaySound_Execute();
+extern "C" void Cmd_PlaySound3D_Execute();
+extern "C" void Cmd_StreamMusic_Execute();
+extern "C" void EvaluateScriptCallback();
+extern "C" void Cmd_FadeSFX_Execute();
+extern "C" void Cmd_SetLocationSpecificLoadScreensOnly_Execute();
+extern "C" void EvaluateParsedScriptFunction();
+extern "C" void Cmd_ScriptEffectElapsedSeconds_Execute();
+extern "C" void EnableFunction();
+extern "C" void DisableFunction();
+extern "C" void DisableAllActors();
+extern "C" void GetDisabledFunction();
+extern "C" void GetLockedFunction();
+extern "C" void GetLockLevelFunction();
+extern "C" void GetIsLockBrokenFunction();
+extern "C" void GetIsFormTypeFunction();
+extern "C" void Cmd_GetIsVoiceType_Execute();
+extern "C" void Cmd_PlaceAtMe_Execute();
+extern "C" void Cmd_Autosave_Execute();
+extern "C" void Cmd_ForceSave_Execute();
+extern "C" void Cmd_SetCameraFOV_Execute();
+extern "C" void SexChange();
+extern "C" void GetDisease();
+extern "C" void GetVampire();
+extern "C" void GetClothingValue();
+extern "C" void SameFaction();
+extern "C" void SameRace();
+extern "C" void SameSex();
+extern "C" void SameFactionAsPC();
+extern "C" void SameRaceAsPC();
+extern "C" void SameSexAsPC();
+extern "C" void GetDetected();
+extern "C" void GetDead();
+extern "C" void GetItemCount();
+extern "C" void Cmd_SetShowQuestItems_Execute();
+extern "C" void Cmd_ResetHealth_Execute();
+extern "C" void Cmd_DuplicateNPCStats_Execute();
+extern "C" void GetQuestCompletedStatus();
+extern "C" void Cmd_GetGold_Execute();
+extern "C" void Cmd_GetSleeping_Execute();
+extern "C" void GetSitting();
+extern "C" void GetFurnitureMarkerID();
+extern "C" void IsCurrentFurnitureRef();
+extern "C" void IsCurrentFurnitureObj();
+extern "C" void GetTalkedToPC();
+extern "C" void GetTalkedToPCParam();
+extern "C" void GetQuestRunning();
+extern "C" void GetQuestCompleted();
+extern "C" void GetStage();
+extern "C" void GetStageDone();
+extern "C" void SetStageFunction();
+extern "C" void StartQuestFunction();
+extern "C" void StopQuestFunction();
+extern "C" void CompleteQuestFunction();
+extern "C" void GetFactionRankDifference();
+extern "C" void GetAlarmed();
+extern "C" void GetIsPleasant();
+extern "C" void GetIsCloudy();
+extern "C" void GetIsRaining();
+extern "C" void GetIsSnowing();
+extern "C" void GetWindSpeedFunction();
+extern "C" void GetWeatherPercentFunction();
+extern "C" void GetIsCurrentWeatherFunction();
+extern "C" void GetAttacked();
+extern "C" void GetIsCreature();
+extern "C" void GetShouldAttack();
+extern "C" void GetInCell();
+extern "C" void GetInCellParam();
+extern "C" void GetInWorldspace();
+extern "C" void SetCellPublicFunction();
+extern "C" void GetInSameCell();
+extern "C" void Cmd_GetIsClass_Execute();
+extern "C" void Cmd_SetInChargen_Execute();
+extern "C" void Cmd_GetInCharGen_Execute();
+extern "C" void Cmd_GetIsRace_Execute();
+extern "C" void Cmd_GetIsCreatureType_Execute();
+extern "C" void Cmd_GetIsSex_Execute();
+extern "C" void Cmd_GetIsPlayableRace_Execute();
+extern "C" void GetInFaction();
+extern "C" void GetPCIsClass();
+extern "C" void GetPCIsRace();
+extern "C" void GetPCIsSex();
+extern "C" void GetPCInFaction();
+extern "C" void GetIsID();
+extern "C" void IsInListFunction();
+extern "C" void GetIsChild();
+extern "C" void GetIsUsedItem();
+extern "C" void GetIsUsedItemType();
+extern "C" void GetUsedItemLevelFunction();
+extern "C" void GetUsedItemActivateFunction();
+extern "C" void GetIsRef();
+extern "C" void GetFactionRank();
+extern "C" void SetFactionRank();
+extern "C" void ModFactionRank();
+extern "C" void GetFactionReaction();
+extern "C" void SetFactionReaction();
+extern "C" void SetAllyFunction();
+extern "C" void SetEnemyFunction();
+extern "C" void ModFactionReaction();
+extern "C" void RemoveFromAllFactionsFunction();
+extern "C" void GetXPForNextLevelFunction();
+extern "C" void GetGlobalValue();
+extern "C" void GetDisposition();
+extern "C" void GetRandomPercent();
+extern "C" void GetLevel();
+extern "C" void GetArmorRating();
+extern "C" void ModDisposition();
+extern "C" void GetDeadCount();
+extern "C" void ShowMap();
+extern "C" void Cmd_StartConversation_Execute();
+extern "C" void Cmd_Say_Execute();
+extern "C" void SayToFunction();
+extern "C" void ResetAIFunction();
+extern "C" void EvaluatePackageFunction();
+extern "C" void AddTopicFunction();
+extern "C" void SetAlertFunction();
+extern "C" void GetAlertFunction();
+extern "C" void GetPlantedExplosiveFunction();
+extern "C" void CompleteAllObjectivesFunction();
+extern "C" void LookFunction();
+extern "C" void StopLookFunction();
+extern "C" void EnablePlayerControlsFunction();
+extern "C" void DisablePlayerControlsFunction();
+extern "C" void GetPlayerControlsDisabledFunction();
+extern "C" void GetHeadingAngleFunction();
+extern "C" void PickIdleFunction();
+extern "C" void PlayIdleFunction();
+extern "C" void Cmd_IsWeaponOut_Execute();
+extern "C" void Cmd_IsWeaponInList_Execute();
+extern "C" void ExecuteEvalIfReferencePresent();
+extern "C" void Cmd_IsFacingUp_Execute();
+extern "C" void Cmd_IsLeftUp_Execute();
+extern "C" void Cmd_GetKnockedState_Execute();
+extern "C" void Cmd_GetWeaponAnimType_Execute();
+extern "C" void Cmd_IsWeaponSkillType_Execute();
+extern "C" void Cmd_GetCurrentAIPackage_Execute();
+extern "C" void Cmd_IsWaiting_Execute();
+extern "C" void IsIdlePlayingFunction();
+extern "C" void LockFunction();
+extern "C" void UnlockFunction();
+extern "C" void GetCrimeKnownFunction();
+extern "C" void GetCrimeFunction();
+extern "C" void IsGuard();
+extern "C" void IsTalkingFunction();
+extern "C" void Cmd_GetWalkSpeed_Execute();
+extern "C" void Cmd_GetCurrentAIProcedure_Execute();
+extern "C" void Cmd_GetTrespassWarningLevel_Execute();
+extern "C" void Cmd_IsTrespassing_Execute();
+extern "C" void Cmd_IsInMyOwnedCell_Execute();
+extern "C" void Cmd_IsContinuingPackagePCNear_Execute();
+extern "C" void Cmd_AddScriptPackage_Execute();
+extern "C" void ExecuteRemoveScriptPackage();
+extern "C" void Cmd_CanHaveFlames_Execute();
+extern "C" void Cmd_HasFlames_Execute();
+extern "C" void AddFlamesFunction();
+extern "C" void RemoveFlamesFunction();
+extern "C" void GetOpenStateFunction();
+extern "C" void MoveToFunction();
+extern "C" void MoveToFadeFunction();
+extern "C" void GetIsCurrentPackageFunction();
+extern "C" void GetDayOfWeekFunction();
+extern "C" void IsPCSleepingFunction();
+extern "C" void WakeUpPCFunction();
+extern "C" void IsPCAMurdererFunction();
+extern "C" void SetCombatStyleFunction();
+extern "C" void SelectPlayerSpellFunction();
+extern "C" void Cmd_SetEssential_Execute();
+extern "C" void SetQuestObjectFunction();
+extern "C" void GetDetectionLevelFunction();
+extern "C" void IsSwimming();
+extern "C" void IsActorDetected();
+extern "C" void ExecuteWaitCommand();
+extern "C" void Cmd_StopWaiting_Execute();
+extern "C" void Cmd_GetPCSleepHours_Execute();
+extern "C" void Cmd_SetPCSleepHours_Execute();
+extern "C" void Cmd_GetAmountSoldStolen_Execute();
+extern "C" void Cmd_ModAmountSoldStolen_Execute();
+extern "C" void Cmd_GetPCExpelled_Execute();
+extern "C" void Cmd_SetPCExpelled_Execute();
+extern "C" void Cmd_GetPCFactionMurder_Execute();
+extern "C" void Cmd_SetPCFactionMurder_Execute();
+extern "C" void EvaluateScriptExpression();
+extern "C" void Cmd_SetPCEnemyofFaction_Execute();
+extern "C" void Cmd_GetPCFactionAttack_Execute();
+extern "C" void Cmd_SetPCFactionAttack_Execute();
+extern "C" void GetDestroyedFunction();
+extern "C" void SetDestroyedFunction();
+extern "C" void GetActionRefFunction();
+extern "C" void GetSelfFunction();
+extern "C" void GetCombatTargetFunction();
+extern "C" void GetPackageTargetFunction();
+extern "C" void GetContainerFunction();
+extern "C" void GetParentRefFunction();
+extern "C" void GetLinkedRefFunction();
+extern "C" void GetForceRun();
+extern "C" void SetForceRun();
+extern "C" void GetForceSneak();
+extern "C" void SetForceSneak();
+extern "C" void Cmd_AdvancePCLevel_Execute();
+extern "C" void ConvertScriptValue();
+extern "C" void Cmd_IsSpellTarget_Execute();
+extern "C" void Cmd_GetSpellUsageNum_Execute();
+extern "C" void Cmd_GetVATSMode_Execute();
+extern "C" void Cmd_GetVatsTargetHeight_Execute();
+extern "C" void GetDefaultOpenFunction();
+extern "C" void SetDefaultOpenFunction();
+extern "C" void Cmd_SetOpenState_Execute();
+extern "C" void Cmd_ShowRaceMenu_Execute();
+extern "C" void Cmd_ShowBarberMenu_Execute();
+extern "C" void Cmd_ShowPlasticSurgeonMenu_Execute();
+extern "C" void Cmd_ShowNameMenu_Execute();
+extern "C" void Cmd_ShowBarterMenu_Execute();
+extern "C" void ExecuteShowSpecialBookMenu();
+extern "C" void ShowSlotMachineMenu();
+extern "C" void ShowBlackJackMenu();
+extern "C" void ShowRouletteMenu();
+extern "C" void ShowCaravanMenu();
+extern "C" void AddCardToPlayer();
+extern "C" void IsPlayerInRegion();
+extern "C" void ExecuteShowLoveTesterMenu();
+extern "C" void Cmd_ShowTraitSelectMenu_Execute();
+extern "C" void Cmd_ShowTraitMenu_Execute();
+extern "C" void Cmd_SetSecuritronExpression_Execute();
+extern "C" void SwapTextureOnRef();
+extern "C" void Cmd_AutoDisplayObjectives_Execute();
+extern "C" void Cmd_ShowHackingMiniGame_Execute();
+extern "C" void Cmd_ShowComputersInterface_Execute();
+extern "C" void ExecuteReturnEvalResult();
+extern "C" void Cmd_GetSandman_Execute();
+extern "C" void Cmd_GetCannibal_Execute();
+extern "C" void HasBeenEatenFunction();
+extern "C" void StartSandmanFunction();
+extern "C" void StartCannibalFunction();
+extern "C" void GetGhostFunction();
+extern "C" void SetGhostFunction();
+extern "C" void EquipItemFunction();
+extern "C" void UnEquipItemFunction();
+extern "C" void Cmd_SetClass_Execute();
+extern "C" void SetUnconsciousFunction();
+extern "C" void GetUnconsciousFunction();
+extern "C" void Cmd_SetRestrained_Execute();
+extern "C" void Cmd_GetRestrained_Execute();
+extern "C" void Cmd_ForceFlee_Execute();
+extern "C" void Cmd_ForceTakeCover_Execute();
+extern "C" void Cmd_GetOffersServicesNow_Execute();
+extern "C" void ModBarterGoldFunction();
+extern "C" void SetBarterGoldFunction();
+extern "C" void GetBarterGoldFunction();
+extern "C" void SetLevelFunction();
+extern "C" void Cmd_ResetFallDamageTimer_Execute();
+extern "C" void Cmd_IsXBox_Execute();
+extern "C" void Cmd_IsPS3_Execute();
+extern "C" void Cmd_IsWin32_Execute();
+extern "C" void Cmd_IsActorUsingATorch_Execute();
+extern "C" void Cmd_IsTimePassing_Execute();
+extern "C" void Cmd_ModPCAttribute_Execute();
+extern "C" void Cmd_EnableFastTravel_Execute();
+extern "C" void Cmd_GetArmorRatingUpperBody_Execute();
+extern "C" void Cmd_PlayBink_Execute();
+extern "C" void Cmd_IsCellOwner_Execute();
+extern "C" void Cmd_SetCellOwnership_Execute();
+extern "C" void ExecuteEvalAndSucceed();
+extern "C" void Cmd_SetCellFullName_Execute();
+extern "C" void Cmd_SetActorFullName_Execute();
+extern "C" void Cmd_IsSneaking_Execute();
+extern "C" void Cmd_IsRunning_Execute();
+extern "C" void Cmd_GetFriendHit_Execute();
+extern "C" void IsInCombatFunction();
+extern "C" void SetPackageDurationFunction();
+extern "C" void PlayMagicShader();
+extern "C" void PlayMagicEffect();
+extern "C" void StopMagicShader();
+extern "C" void StopMagicEffect();
+extern "C" void PreloadMagicEffect();
+extern "C" void SetActorAlpha();
+extern "C" void ResetCellFunction();
+extern "C" void IsInInteriorFunction();
+extern "C" void ModPCMiscStat();
+extern "C" void GetPCMiscStat();
+extern "C" void IsActorEvilFunction();
+extern "C" void IsActorVictimFunction();
+extern "C" void GetIdleDoneOnceFunction();
+extern "C" void GetNoRumorsFunction();
+extern "C" void SetNoRumorsFunction();
+extern "C" void GetWhichServiceFunction();
+extern "C" void TriggerHitShaderFunction();
+extern "C" void IsActorRidingHorseFunction();
+extern "C" void IsPlayersLastRiddenHorseFunction();
+extern "C" void IsInDangerousWaterFunction();
+extern "C" void Reset3DStateFunction();
+extern "C" void AddAchievement();
+extern "C" void SetRigidBodyMass();
+extern "C" void SetIgnoreFriendlyHitsFunction();
+extern "C" void GetIgnoreFriendlyHitsFunction();
+extern "C" void SetItemValueFunction();
+extern "C" void SetActorRefractionFunction();
+extern "C" void Cmd_SendTrespassAlarm_Execute();
+extern "C" void Cmd_SetSceneIsComplex_Execute();
+extern "C" void Cmd_Default_Execute();
+extern "C" void IsEssentialFunction();
+extern "C" void IsActorFunction();
+extern "C" void IsPlayerMovingIntoNewSpaceFunction();
+extern "C" void GetTimeDeadFunction();
+extern "C" void Cmd_DamageObject_Execute();
+extern "C" void GetLastPlayerActionFunction();
+extern "C" void IsPlayerActionActiveFunction();
+extern "C" void SetTalkingActivatorActorFunction();
+extern "C" void GetTalkingActivatorActorFunction();
+extern "C" void AddPerkFunction();
+extern "C" void Cmd_RemovePerk_Execute();
+extern "C" void Cmd_HasPerk_Execute();
+extern "C" void Cmd_RewardXP_Execute();
+extern "C" void Cmd_RewardKarma_Execute();
+extern "C" void Cmd_ShowRepairMenu_Execute();
+extern "C" void Cmd_AddNote_Execute();
+extern "C" void RemoveNoteFunction();
+extern "C" void GetHasNoteFunction();
+extern "C" void AddFactionFunction();
+extern "C" void RemoveFactionFunction();
+extern "C" void SetDispositionFunction();
+extern "C" void SetGlobalTimeMultiplierFunction();
+extern "C" void GetHitLocationFunction();
+extern "C" void GetLastHitCriticalFunction();
+extern "C" void IsPC1stPersonFunction();
+extern "C" void SetActorsAIFunction();
+extern "C" void PushActorAwayFunction();
+extern "C" void ClearOwnershipFunction();
+extern "C" void ExecuteShowRewardCommand();
+extern "C" void Cmd_ShowChargenMenuModValues_Execute();
+extern "C" void Cmd_SetSPECIALPoints_Execute();
+extern "C" void Cmd_AddSPECIALPoints_Execute();
+extern "C" void Cmd_SetTagSkills_Execute();
+extern "C" void Cmd_AddTagSkills_Execute();
+extern "C" void Cmd_ShowLockpickMenu_Execute();
+extern "C" void Cmd_ShowLockpickMenuDebug_Execute();
+extern "C" void Cmd_IsKiller_Execute();
+extern "C" void Cmd_IsKillerObject_Execute();
+extern "C" void Cmd_GetFactionCombatReaction_Execute();
+extern "C" void GetIsMovingFunction();
+extern "C" void GetIsTurningFunction();
+extern "C" void GetAnimActionFunction();
+extern "C" void UseWeaponFunction();
+extern "C" void EvaluateSpellConditionsFunction();
+extern "C" void ExistsFunction();
+extern "C" void GetGroupMemberCountFunction();
+extern "C" void GetGroupTargetCountFunction();
+extern "C" void SetObjectiveCompletedFunction();
+extern "C" void SetObjectiveDisplayedFunction();
+extern "C" void GetObjectiveCompletedFunction();
+extern "C" void GetObjectiveDisplayedFunction();
+extern "C" void PipboyRadio();
+extern "C" void SetNPCRadio();
+extern "C" void GetBroadcastState();
+extern "C" void Cmd_SetBroadcastState_Execute();
+extern "C" void Cmd_ForceRadioStationUpdate_Execute();
+extern "C" void Cmd_StartRadioConversation_Execute();
+extern "C" void Cmd_IsActorTalkingThroughActivator_Execute();
+extern "C" void Cmd_SetAudioMultithreading_Execute();
+extern "C" void Cmd_RemoveMerchantContainer_Execute();
+extern "C" void Cmd_SetMerchantContainer_Execute();
+extern "C" void Cmd_GetIsObjectType_Execute();
+extern "C" void Cmd_GetDialogueEmotion_Execute();
+extern "C" void Cmd_GetDialogueEmotionValue_Execute();
+extern "C" void Cmd_IsWaterObject_Execute();
+extern "C" void Cmd_TriggerScreenBlood_Execute();
+extern "C" void Cmd_TriggerScreenSplatter_Execute();
+extern "C" void Cmd_SetScreenSplatterFade_Execute();
+extern "C" void Cmd_SetScreenSplatterTexture_Execute();
+extern "C" void Cmd_ClearScreenSplatter_Execute();
+extern "C" void Cmd_ExitGame_Execute();
+extern "C" void Cmd_ShowWarning_Execute();
+extern "C" void Cmd_EnterTrigger_Execute();
+extern "C" void Cmd_MarkForDelete_Execute();
+extern "C" void Cmd_AddItemHealthPercent_Execute();
+extern "C" void Cmd_PlaceAtMeHealthPercent_Execute();
+extern "C" void ReadScriptReference();
+extern "C" void Cmd_IsLastIdlePlayed_Execute();
+extern "C" void Cmd_SetPlayerTeammate_Execute();
+extern "C" void Cmd_GetPlayerTeammate_Execute();
+extern "C" void Cmd_GetPlayerTeammateCount_Execute();
+extern "C" void Cmd_OpenTeammateContainer_Execute();
+extern "C" void Cmd_GetMinorCrimeCount_Execute();
+extern "C" void Cmd_GetMajorCrimeCount_Execute();
+extern "C" void Cmd_ClearFactionPlayerEnemyFlag_Execute();
+extern "C" void Cmd_ClearActorsFactionsPlayerEnemyFlag_Execute();
+extern "C" void Cmd_GetActorCrimePlayerEnemy_Execute();
+extern "C" void Cmd_GetActorFactionPlayerEnemy_Execute();
+extern "C" void Cmd_SetPlayerTagSkill_Execute();
+extern "C" void Cmd_IsPlayerTagSkill_Execute();
+extern "C" void GetPlayerGrabbedRefFunction();
+extern "C" void IsPlayerGrabbedRefFunction();
+extern "C" void PlaceLeveledActorAtMeFunction();
+extern "C" void GetDestructionStageFunction();
+extern "C" void ForceActiveQuestFunction();
+extern "C" void MatchFaceGeometryFunction();
+extern "C" void Cmd_GetIsUsedItemEquipType_Execute();
+extern "C" void Cmd_GetThreatRatio_Execute();
+extern "C" void Cmd_GetIsAlignment_Execute();
+extern "C" void Cmd_ResetQuest_Execute();
+extern "C" void Cmd_SetQuestDelay_Execute();
+extern "C" void Cmd_ClearDestruction_Execute();
+extern "C" void Cmd_GetActorAggroRadiusViolated_Execute();
+extern "C" void Cmd_SendAssaultAlarm_Execute();
+extern "C" void Cmd_GetPlayerName_Execute();
+extern "C" void FireWeaponFunction();
+extern "C" void Cmd_ShowTutorialMenu_Execute();
+extern "C" void Cmd_AgeRace_Execute();
+extern "C" void Cmd_MatchRace_Execute();
+extern "C" void Cmd_SetPCYoung_Execute();
+extern "C" void Cmd_SetPCToddler_Execute();
+extern "C" void Cmd_GetConcussed_Execute();
+extern "C" void Cmd_GetRadiationLevel_Execute();
+extern "C" void Cmd_GetMapMarkerVisible_Execute();
+extern "C" void Cmd_SetVATSTarget_Execute();
+extern "C" void Cmd_SetZoneRespawns_Execute();
+extern "C" void Cmd_ResetInventory_Execute();
+extern "C" void Cmd_CreateDetectionEvent_Execute();
+extern "C" void Cmd_TriggerLODApocalypse_Execute();
+extern "C" void Cmd_GetWeaponHealthPerc_Execute();
+extern "C" void Cmd_SetWeaponHealthPerc_Execute();
+extern "C" void Cmd_ModWeaponHealthPerc_Execute();
+extern "C" void Cmd_SetRumble_Execute();
+extern "C" void Cmd_SetNoActivationSound_Execute();
+extern "C" void Cmd_ClearNoActivationSound_Execute();
+extern "C" void Cmd_IsGreetingPlayer_Execute();
+extern "C" void Cmd_GetIgnoreCrime_Execute();
+extern "C" void Cmd_IgnoreCrime_Execute();
+extern "C" void Cmd_ResetPipboyManager_Execute();
+extern "C" void Cmd_IsCombatTarget_Execute();
+extern "C" void Cmd_GetVATSRightAreaFree_Execute();
+extern "C" void Cmd_GetVATSLeftAreaFree_Execute();
+extern "C" void Cmd_GetVATSBackAreaFree_Execute();
+extern "C" void Cmd_GetVATSFrontAreaFree_Execute();
+extern "C" void Cmd_GetVATSRightTargetVisible_Execute();
+extern "C" void Cmd_GetVATSLeftTargetVisible_Execute();
+extern "C" void Cmd_GetVATSBackTargetVisible_Execute();
+extern "C" void Cmd_GetVATSFrontTargetVisible_Execute();
+extern "C" void Cmd_AttachAshPile_Execute();
+extern "C" void Cmd_SetCriticalStage_Execute();
+extern "C" void Cmd_IsInCriticalStage_Execute();
+extern "C" void RunScriptCommandA();
+extern "C" void RunScriptCommandB();
+extern "C" void RunScriptCommandC();
+extern "C" void SqrtFunction();
+extern "C" void LogFunction();
+extern "C" void AbsFunction();
+extern "C" void ForceTerminalBackFunction();
+extern "C" void Cmd_PipBoyRadioOff_Execute();
+extern "C" void Cmd_IsGoreDisabled_Execute();
+extern "C" void Cmd_GetActorsInHigh_Execute();
+extern "C" void SetMinimalUseFunction();
+extern "C" void Cmd_SetPCCanUsePowerArmor_Execute();
+extern "C" void ShowQuestStagesFunction();
+extern "C" void IsCodeRedeemedFunction();
+extern "C" void Cmd_RedeemCode_Execute();
+extern "C" void Cmd_RevokeCode_Execute();
+extern "C" void Cmd_GetForceHitReaction_Execute();
+extern "C" void Cmd_GetReputation_Execute();
+extern "C" void Cmd_GetReputationPct_Execute();
+extern "C" void Cmd_GetReputationThreshold_Execute();
+extern "C" void Cmd_AddReputation_Execute();
+extern "C" void Cmd_AddReputationExact_Execute();
+extern "C" void Cmd_RemoveReputation_Execute();
+extern "C" void Cmd_RemoveReputationExact_Execute();
+extern "C" void Cmd_SetReputation_Execute();
+extern "C" void Cmd_DetonatePlacedExplosives_Execute();
+extern "C" void Cmd_DisableAllMines_Execute();
+extern "C" void Cmd_SetLastExtDoorActivated_Execute();
+extern "C" void Cmd_KillQuestUpdates_Execute();
+extern "C" void IsImageSpaceActiveFunction();
+extern "C" void Cmd_AddFormToFormList_Execute();
+extern "C" void ExecuteAddToLeveledList();
+extern "C" void Cmd_AddItemToLeveledList_Execute();
+extern "C" void RemapWaterTypeFunction();
+extern "C" void IsHardcoreFunction();
+extern "C" void SetHardcoreFunction();
+extern "C" void Cmd_DisableHardcoreTracking_Execute();
+extern "C" void ResetXPFunction();
+extern "C" void Cmd_IsAlwaysHardcore_Execute();
+extern "C" void Cmd_GetOwnerLastTarget_Execute();
+extern "C" void Cmd_ShowRecipeMenu_Execute();
+extern "C" void Cmd_GetCasinoWinningsLevel_Execute();
+extern "C" void Cmd_SetCasinoWinningsLevel_Execute();
+extern "C" void Cmd_UnlockChallenge_Execute();
+extern "C" void Cmd_ChallengeLocked_Execute();
+extern "C" void Cmd_GetChallengeCompleted_Execute();
+extern "C" void Cmd_RemoveRecurringFromChallenge_Execute();
+extern "C" void Cmd_PlaceAtReticle_Execute();
+extern "C" void Cmd_ObjectUnderReticle_Execute();
+extern "C" void GetDLCCountFunction();
+extern "C" void IsDLCInstalledFunction();
+extern "C" void Cmd_EnableLoadingMenu_Execute();
+extern "C" void Cmd_IsLoadingMenuEnabled_Execute();
+extern "C" void Cmd_IsActorRefEssential_Execute();
+extern "C" void Cmd_SetActorRefEssential_Execute();
+extern "C" void Cmd_IsNoHumanGoreExe_Execute();
+extern "C" void Cmd_IncrementScriptedChallenge_Execute();
+extern "C" void Cmd_PersistentRefCount_Execute();
+extern "C" void Cmd_AlwaysShowActorSubtitles_Execute();
+extern "C" void Cmd_SetRadioToDialogueOnlyMode_Execute();
+extern "C" void Cmd_ShowSleepWaitMenu_Execute();
+extern "C" void Cmd_GetContainerInventoryCount_Execute();
+extern "C" void Cmd_SystemSave_Execute();
+extern "C" void SetValueFunction();
+extern "C" void AddValueFunction();
+extern "C" void MultiplyValueFunction();
+extern "C" void AddRangeToValueFunction();
+extern "C" void AddActorValueMultFunction();
+extern "C" void AbsoluteValueFunction();
+extern "C" void NegativeAbsoluteValueFunction();
+extern "C" void AddLeveledListToTargetFunction();
+extern "C" void AddActivateChoiceFunction();
+extern "C" void SortByName();
+extern "C" void SortByQty();
+extern "C" void SortByHealth();
+extern "C" void IsWeapon();
+extern "C" void IsApparel();
+extern "C" void IsMisc();
+extern const char str_BadAllocation[];
+extern "C" char g_emptyTopicInfoPrompt_01011584;
+extern const char sMagicEffectItemLock_default[];
+extern const char str_Dispel[];
+extern "C" char str_Weapon;
+extern const char sMagicRangeTarget_default[];
+extern "C" char g_szRestrictionFlagSetText;
+extern const char str_Food[];
+extern const char str_Mine[];
+extern "C" char str_Neutral;
+extern "C" char kDataBlock_0101dcc0;
+extern "C" char str_Bip01;
+extern const char str_Lights[];
+extern const int kDataBlock_0101f5b0;
+extern const char str_PipBoy[];
+extern const char str_LeftHand[];
+extern "C" char str_Head;
+extern const char str_Bip01Neck1[];
+extern "C" char str_Bip01Head;
+extern const char str_Reference[];
+extern "C" char str_Talking;
+extern "C" char str_Bip01LForearm;
+extern "C" char str_Unequip;
+extern "C" char str_FaceGenEars;
+extern const char sMonthJanuary_default[];
+extern const char sMonthFebruary_default[];
+extern const char sMonthMarch_default[];
+extern const char sMonthApril_default[];
+extern const char sMonthMay_default[];
+extern const char sMonthJune_default[];
+extern const char sMonthJuly_default[];
+extern const char sMonthAugust_default[];
+extern const char sMonthSeptember_default[];
+extern const char sMonthOctober_default[];
+extern const char sMonthNovember_default[];
+extern const char sMonthDecember_default[];
+extern const char sDaySunday_default[];
+extern const char sDayMonday_default[];
+extern const char sDayTuesday_default[];
+extern const char sDayWednesday_default[];
+extern const char sDayThursday_default[];
+extern const char sDayFriday_default[];
+extern const char sDaySaturday_default[];
+extern "C" char str_None;
+extern "C" char str_Furniture;
+extern const char str_Flora[];
+extern const char sInventoryAmmoTab_default[];
+extern const char str_Armor[];
+extern const char str_Miscellaneous[];
+extern const int g_szWeatherModifierTag;
+extern "C" char table_Functions_0103275c;
+extern const int kDataBlock_01032760;
+extern const char str_Attacker[];
+extern const char str_Movement[];
+extern "C" char str_Alarm;
+extern const char str_ADDNEWFUNCTIONSBEFORETHISONE[];
+extern const char str_GetInCharGen[];
+extern const char str_EnablesOrDisablesCellTracking[];
+extern const char str_EnableCellTracking[];
+extern const char str_ClearsAllCellTrackingData[];
+extern const char str_ClearTrackedCells[];
+extern const char str_PrintsCellLoadAndUnloadCounts[];
+extern const char str_PrintTrackedCells[];
+extern const char str_InitASystemSave[];
+extern const char str_SystemSave[];
+extern const char str_GetNumberOfItemsInAContainer[];
+extern const char str_GetContainerInventoryCount[];
+extern const char str_ShowSleepWaitMenu[];
+extern const char str_ShowSleepWaitMenu_0103da68[];
+extern const char str_SetRadioToDialogueOnlyMode[];
+extern const char str_SetRadioToDialogueOnlyMode_0103da9c[];
+extern const char str_SetActorToAlwaysShowSubtitles[];
+extern const char str_AlwaysShowActorSubtitles[];
+extern const char str_CountPersistentReferences[];
+extern const int kDataBlock_0103db14;
+extern const char str_PersistentRefCount[];
+extern const char str_IncrementAScriptedChallenge[];
+extern const char str_IncrementScriptedChallenge[];
+extern const char str_IsThisExeBuildWithNoGore[];
+extern const char str_IsNoHumanGoreExe[];
+extern const char str_SetActorReferenceToEssential[];
+extern const char str_SetActorRefEssential[];
+extern const char str_IsAnActorReferenceEssential[];
+extern const char str_IsActorRefEssential[];
+extern const char str_ChecksIfTheLoadingMenuIsOpen[];
+extern const char str_LoadMenuCheck[];
+extern const char str_IsLoadingMenuEnabled[];
+extern const char str_EnableOrDisablesTheLoadingMenu[];
+extern const char str_EnableLoadingMenu[];
+extern const char str_QueryIfAParticularDLCPackageIs[];
+extern const char str_Hasdlc[];
+extern const char str_IsDLCInstalled[];
+extern const char str_ReturnsHowManyDLCPackagesAre[];
+extern const char str_Dlccount[];
+extern const char str_GetDLCCount[];
+extern const char str_Resetxp[];
+extern const char str_ResetXP[];
+extern const char str_Rrfc[];
+extern const char str_RemoveRecurringFromChallenge[];
+extern const char str_Behemoth[];
+extern const char str_IsAlwaysHardcore[];
+extern const char str_Babby[];
+extern const char str_DisableHardcoreTracking[];
+extern const char str_SwapTexture[];
+extern const char str_SwapTextureOnRef[];
+extern const char str_Traitmenu[];
+extern const char str_ShowTraitMenu[];
+extern const char str_RevokeCode[];
+extern const char str_GetChallengeCompleted[];
+extern const char str_ReturnTheObjectUnderTheReticle[];
+extern const char str_ObjectUnderReticle[];
+extern const char str_PlayerInRegion[];
+extern const char str_PutAnObjectAtTheReticleLocation[];
+extern const char str_PlaceAtReticle[];
+extern const char str_GetCasinoWinningStage[];
+extern const char str_Casinocheat[];
+extern const char str_SetCasinoCheatLevel[];
+extern const char str_IsPlayerInRegion[];
+extern const char str_ChallengeLocked[];
+extern const char str_UnlockChallenge[];
+extern const char str_SetCasinoWinningsLevel[];
+extern const char str_GetCasinoWinningsLevel[];
+extern const char str_Addcard[];
+extern const char str_AddCardToPlayer[];
+extern const char str_Crvn[];
+extern const char str_ShowCaravanMenu[];
+extern const char str_GetForceHitReaction[];
+extern const char str_RedeemCode[];
+extern const char str_IsCodeRedeemed[];
+extern const char str_Srmp[];
+extern const char str_ShowRouletteMenuParams[];
+extern const char str_ShowRouletteMenu[];
+extern const char str_Sbjmp[];
+extern const char str_ShowBlackJackMenuParams[];
+extern const char str_Sbjm[];
+extern const char str_ShowBlackJackMenu[];
+extern const char str_Sslmp[];
+extern const char str_ShowSlotMachineMenuParams[];
+extern const char str_Sslm[];
+extern const char str_ShowSlotMachineMenu[];
+extern const char str_Craft[];
+extern const char str_ShowRecipeMenu[];
+extern const char str_MoveToFade[];
+extern const char str_MoveToMarkerWithFade[];
+extern const char str_Golt[];
+extern const char str_GetOwnerLastTarget[];
+extern const int kDataBlock_0103e0c4;
+extern const char str_DetonatePlacedExplosives[];
+extern const int kDataBlock_0103e0e4;
+extern const char str_ToggleDemigodMode[];
+extern const char str_SetHardcore[];
+extern const char str_IsHardcore[];
+extern const char str_RemoveAllTypedItems[];
+extern const char str_Setsecexp[];
+extern const char str_SetSecuritronExpression[];
+extern const char str_Stsm[];
+extern const char str_ShowTraitSelectMenu[];
+extern const char str_ChangeTheCameraSFieldOfViewInDeg[];
+extern const int kDataBlock_0103e1a0;
+extern const char str_SetCameraFOV[];
+extern const char str_Sltmp[];
+extern const char str_ShowLoveTesterMenuParams[];
+extern const char str_Sltm[];
+extern const char str_ShowLoveTesterMenu[];
+extern const char str_SetScreenSplatterFadeTime[];
+extern const char str_Sspf[];
+extern const char str_SetScreenSplatterFade[];
+extern const char str_SetScreenSplatterTexture[];
+extern const char str_Sspt[];
+extern const char str_SetScreenSplatterTexture_0103e258[];
+extern const char str_ClearScreenSplatter[];
+extern const char str_Cssp[];
+extern const char str_ClearScreenSplatter_0103e294[];
+extern const char str_TriggerScreenSplatter[];
+extern const char str_Tssp[];
+extern const char str_TriggerScreenSplatter_0103e2c8[];
+extern const char str_GetReputationThreshold[];
+extern const char str_GetReputationPct[];
+extern const char str_GetReputation[];
+extern const char str_RemoveReputationExact[];
+extern const char str_AddReputationExact[];
+extern const char str_RemoveReputation[];
+extern const char str_AddReputation[];
+extern const char str_SetReputation[];
+extern const char str_RemapWaterType[];
+extern const char str_AddItemToLeveledList[];
+extern const char str_AddCreatureToLeveledList[];
+extern const char str_AddNPCToLeveledList[];
+extern const char str_AddFormToFormList[];
+extern const char str_IsImageSpaceActive[];
+extern const int kDataBlock_0103e3fc;
+extern const char str_KillQuestUpdates[];
+extern const char str_SetLastExtDoorActivated[];
+extern const char str_DisableAllMines[];
+extern const char str_HasLoaded3D[];
+extern const char str_GetActorsInHigh[];
+extern const char str_FRSU[];
+extern const char str_ForceRadioStationUpdate[];
+extern const char str_GetSpellUsageNum[];
+extern const int kDataBlock_0103e48c;
+extern const char str_ShowQuestStages[];
+extern const char str_SetPCCanUsePowerArmor[];
+extern const char str_SetMinimalUse[];
+extern const char str_FSFX[];
+extern const char str_FadeSFX[];
+extern const char str_IsGoreDisabled[];
+extern const char str_AutoDisplayObjectives[];
+extern const char str_PipBoyRadioOff[];
+extern const char str_ForceTerminalBack[];
+extern const char str_GetQC[];
+extern const char str_GetQuestCompleted[];
+extern const int table_Functions_0103e540[];
+extern "C" char kDataBlock_0103e544;
+extern "C" char str_Sqrt;
+extern "C" char table_Functions_0103e550;
+extern "C" char table_Functions_0103e554;
+extern "C" char kDataBlock_0103e558;
+extern const char str_AddTagSkills[];
+extern const char str_SetTagSkills[];
+extern const char str_AddSPECIALPoints[];
+extern const char str_SetSPECIALPoints[];
+extern const char str_ForceSave[];
+extern const char str_Slpmd[];
+extern const char str_ShowLockpickMenuDebug[];
+extern const char str_GetXPForNextLevel[];
+extern const char str_RemoveFromAllFactions[];
+extern const char str_IsInCriticalStage[];
+extern const char str_SetCriticalStage[];
+extern const char str_AttachAshPile[];
+extern const char str_GetVATSFrontTargetVisible[];
+extern const char str_GetVATSBackTargetVisible[];
+extern const char str_GetVATSLeftTargetVisible[];
+extern const char str_GetVATSRightTargetVisible[];
+extern const char str_IsWin32[];
+extern const char str_IsPS3[];
+extern const char str_GetIsLockBroken[];
+extern const char str_GetVATSFrontAreaFree[];
+extern const char str_GetVATSBackAreaFree[];
+extern const char str_GetVATSLeftAreaFree[];
+extern const char str_GetVATSRightAreaFree[];
+extern const char str_TriggerScreenBlood[];
+extern const int kDataBlock_0103e734;
+extern const char str_TriggerScreenBlood_0103e738[];
+extern const char str_RewardKarma[];
+extern const char str_IsCombatTarget[];
+extern const char str_SetPCToddler[];
+extern const char str_ResetPipboyManager[];
+extern const char str_SetLocationSpecificLoadScreensOnly[];
+extern const char str_PlayMusic[];
+extern const char str_GetLastHitCritical[];
+extern const char str_ClearTheActivationFailureSound[];
+extern const char str_ClearNoActivationSound[];
+extern const char str_SetTheSoundToPlayWhenActivationFails[];
+extern const char str_SetNoActivationSound[];
+extern const char str_CreatesRumbleInTheControllerLeft[];
+extern const char str_SetRumble[];
+extern const char str_ResetAI[];
+extern const char str_Scgmod[];
+extern const char str_ShowChargenMenuModValues[];
+extern const char str_ShowsHidesMapMarkers1Shows0Hides1[];
+extern const int kDataBlock_0103e948;
+extern const char str_ShowAllMapMarkers[];
+extern const char str_GetRadiationLevel[];
+extern const char str_ModWeaponHealthPerc[];
+extern const char str_SetWeaponHealthPerc[];
+extern const char str_GetWeaponHealthPerc[];
+extern const char str_TriggerLODApocalypse[];
+extern const char str_ShowPlasticSurgeonMenu[];
+extern const char str_ShowBarberMenu[];
+extern const char str_WhichBGSBodyPartLIMBENUMReceivedThe[];
+extern const char str_GetKillingBlowLimb[];
+extern const char str_GetAnActorValueIgnoringTemporary[];
+extern const char str_GetPermAV[];
+extern const char str_GetPermanentActorValue[];
+extern const char str_Ssbmp[];
+extern const char str_ShowSPECIALBookMenuParams[];
+extern const char str_ResetInventory[];
+extern const char str_GetMapMarkerVisible[];
+extern const char str_SetVATSTarget[];
+extern const char str_SetZoneRespawns[];
+extern const char str_GetConcussed[];
+extern const char str_Ssbm[];
+extern const char str_ShowSPECIALBookMenu[];
+extern const char str_SexChange[];
+extern const char str_SetPCYoung[];
+extern const char str_MatchRace[];
+extern const char str_AgeRace[];
+extern const char str_ShowTutorialMenu[];
+extern const char str_FireWeapon[];
+extern const char str_GetPlayerName[];
+extern const char str_GetIsUsedItemEquipType[];
+extern const char str_MatchFaceGeometry[];
+extern const char str_GetThreatRatio[];
+extern const char str_ForceActiveQuest[];
+extern const char str_SetQuestDelay[];
+extern const char str_ResetQuest[];
+extern const char str_GetIsAlignment[];
+extern const char str_Cios[];
+extern const char str_CastImmediateOnSelf[];
+extern const char str_ClearDestruction[];
+extern const char str_GetDestructionStage[];
+extern const char str_StartRadioConversation[];
+extern const char str_SetBroadcastState[];
+extern const char str_GetBroadcastState[];
+extern const char str_Slpm[];
+extern const char str_ShowLockpickMenu[];
+extern const char str_UnusedFunction[];
+extern const char str_PlaceLeveledActorAtMe[];
+extern const char str_IsPlayerGrabbedRef[];
+extern const char str_GetPlayerGrabbedRef[];
+extern const char str_IsPlayerTagSkill[];
+extern const char str_SetPlayerTagSkill[];
+extern const char str_GetActorFactionPlayerEnemy[];
+extern const char str_GetActorCrimePlayerEnemy[];
+extern const char str_ClearActorsFactionsPlayerEnemyFlag[];
+extern const char str_ClearFactionPlayerEnemyFlag[];
+extern const char str_OpenTeammateContainer[];
+extern const char str_GetPlayerTeammateCount[];
+extern const char str_GetPlayerTeammate[];
+extern const char str_SetPlayerTeammate[];
+extern const char str_EnableDisableNPCRadioPlayback0Off1On[];
+extern const int kDataBlock_0103ee30;
+extern const char str_SetNPCRadio[];
+extern const char str_IsLastIdlePlayed[];
+extern const char str_GetFactionRelation[];
+extern const char str_HasPerk[];
+extern const char str_EnableNavmeshByFormID[];
+extern const char str_EnableNavMesh[];
+extern const char str_DisableNavmeshByFormID[];
+extern const char str_DisableNavMesh[];
+extern const char str_GetInZone[];
+extern const char str_PlaceAtMeHealthPercent[];
+extern const char str_AddItemHealthPercent[];
+extern const char str_MarkForDelete[];
+extern const char str_EnterTrigger[];
+extern const char str_ShowWarning[];
+extern const char str_RemoveMerchantContainer[];
+extern const char str_SetMerchantContainer[];
+extern const char str_GetIsCreatureType[];
+extern const char str_Exit[];
+extern const char str_ExitGame[];
+extern const char str_GetDialogueEmotionValue[];
+extern const char str_GetDialogueEmotion[];
+extern const char str_Scgmp[];
+extern const char str_ShowChargenMenuParams[];
+extern const char str_GetIsObjectType[];
+extern const int kDataBlock_0103efe4;
+extern const char str_SetAudioMultithreading[];
+extern const char str_GetHealthPercentage[];
+extern const char str_IsActorTalkingThroughActivator[];
+extern const char str_CompleteAllOfAQuestSObjectives[];
+extern const char str_CompleteAllObjectives[];
+extern const char str_GetPlantedExplosive[];
+extern const char str_GetIsVoiceType[];
+extern const char str_GetIsFormType[];
+extern const char str_DisAA[];
+extern const char str_DisableAllActors[];
+extern const char str_RemovePerk[];
+extern const char str_ControlThePipboyRadioEnableDisable[];
+extern const char str_Prad[];
+extern const char str_PipboyRadio[];
+extern const char str_SetImageSpace[];
+extern const char str_GetObjectiveDisplayedStatus0Off1On[];
+extern const char str_GetObjectiveDisplayed[];
+extern const char str_GetObjectiveCompletionStatus0Off1On[];
+extern const char str_GetObjectiveCompleted[];
+extern const char str_SetObjectiveDisplayedStatus0Off1On[];
+extern const char str_SetObjectiveDisplayed[];
+extern const char str_SetObjectiveCompletionStatus0Off1On[];
+extern const char str_SetObjectiveCompleted[];
+extern const char str_GetGroupTargetCount[];
+extern const char str_GetGroupMemberCount[];
+extern const char str_Exists[];
+extern const char str_ToggleMotionBlurForTheSelected[];
+extern const int kDataBlock_0103f29c;
+extern const char str_ToggleMotionBlur[];
+extern const int kDataBlock_0103f2b4;
+extern const char str_EvaluateSpellConditions[];
+extern const char str_UseWeapon[];
+extern const char str_GetFactionCombatReaction[];
+extern const char str_IsKillerObject[];
+extern const char str_IsKiller[];
+extern const char str_GetVATSValue_0103f314[];
+extern const char str_Scgm[];
+extern const char str_ShowChargenMenu[];
+extern const char str_SetCellImageSpace[];
+extern const char str_FriendDispositionBoost[];
+extern const char str_FunctionUnused20[];
+extern const char str_HasFriendDisposition[];
+extern const char str_RemovesAnImagespaceModifierFromThe[];
+extern const char str_Rimod[];
+extern const char str_RemoveImageSpaceModifier[];
+extern const char str_AddsAnImagespaceModifierToTheActive[];
+extern const char str_Imod[];
+extern const char str_ApplyImageSpaceModifier[];
+extern const char str_PlayThisIdleOnTheCurrentActor[];
+extern const char str_PlayIdle[];
+extern const char str_IsTheCurrentWeaponInTheFormList[];
+extern const char str_IsWeaponInList[];
+extern const char str_IsBGSBodyPartLIMBENUMBeenDismembered[];
+extern const char str_IsLimbGone[];
+extern const char str_WhatKilledTheActor[];
+extern const char str_GetCauseofDeath[];
+extern const char str_ClearOwnership[];
+extern const char str_SetActorsAI[];
+extern const char str_PushActorAway[];
+extern const char str_ForciblyUnloadsAllUnattachedCellsIn[];
+extern const int kDataBlock_0103f56c;
+extern const char str_PurgeCellBuffers[];
+extern const char str_IsThePlayerPlayingIn1stPersonMode[];
+extern const char str_Pc1st[];
+extern const char str_IsPC1stPerson[];
+extern const char str_WhatBGSBodyPartLIMBENUMWasHit1None0[];
+extern const char str_GetHitLocation[];
+extern const char str_Sgtm[];
+extern const char str_SetGlobalTimeMultiplier[];
+extern const int kDataBlock_0103f638;
+extern const char str_ShowComputersInterface[];
+extern const char str_SetsTheDispostionWithModifiers[];
+extern const char str_SetDisp[];
+extern const char str_SetDisposition[];
+extern const char str_TriggerShudderEffectOnHUDParams[];
+extern const char str_Hudsh[];
+extern const char str_TriggerHUDShudder[];
+extern const char str_RestoreAnActorValue[];
+extern const char str_RestoreAV[];
+extern const char str_RestoreActorValue[];
+extern const char str_DamageAnActorValue[];
+extern const char str_DamageAV[];
+extern const char str_DamageActorValue[];
+extern const char str_Removefac[];
+extern const char str_RemoveFromFaction[];
+extern const char str_Addfac[];
+extern const char str_AddToFaction[];
+extern const char str_GetN[];
+extern const char str_GetHasNote[];
+extern const int kDataBlock_0103f7a4;
+extern const char str_RemoveNote[];
+extern const int kDataBlock_0103f7b4;
+extern const char str_AddNote[];
+extern const char str_Unused[];
+extern const char str_FunctionUnused19[];
+extern const int kDataBlock_0103f7dc;
+extern const char str_ShowRepairMenu[];
+extern const char str_Ssmg[];
+extern const char str_ShowSurgeryMenu[];
+extern const char str_Shmg[];
+extern const char str_ShowHackingMiniGame[];
+extern const char str_RewardXP[];
+extern const char str_AddPerk[];
+extern const char str_UnusedFunction18[];
+extern const char str_IsInList[];
+extern const int kDataBlock_0103f858;
+extern const char str_ShowBarterMenu[];
+extern const char str_IsTalkingActivatorActor[];
+extern const char str_SetTalkingActivatorActor[];
+extern const char str_IsPlayerActionActive[];
+extern const char str_GetLastPlayerAction[];
+extern const char str_UnusedFunction1[];
+extern const char str_IsChild[];
+extern const int kDataBlock_0103f8e4;
+extern const char str_DamageObject[];
+extern const char str_GetLinkedRef[];
+extern const char str_GetPlayerHasLastRiddenHorse[];
+extern const char str_GetTimeDead[];
+extern const char str_UnusedFunction29[];
+extern const char str_UnusedFunction28[];
+extern const char str_IsPlayerMovingIntoNewSpace[];
+extern const char str_UnusedFunction27[];
+extern const char str_ShowDialogSubtitles[];
+extern const char str_PreloadMagicEffect[];
+extern const char str_IsEssential[];
+extern const char str_IsActor[];
+extern const char str_DumpMasterFileSeekData[];
+extern const char str_StartMasterFileSeekData[];
+extern const char sMenuDisplayAutosaveName_default[];
+extern const char str_SetSceneIsComplex[];
+extern const char str_SendTrespassAlarm[];
+extern const char str_SetNoAvoidance[];
+extern const char str_SetAllVisible[];
+extern const char str_SetAllReachable[];
+extern const int kDataBlock_0103fa58;
+extern const char str_ReleaseWeatherOverride[];
+extern const int kDataBlock_0103fa74;
+extern const char str_ShowViewerStrings[];
+extern const char str_SetRigidBodyMass[];
+extern const char str_SetItemValue[];
+extern const int kDataBlock_0103fab0;
+extern const char str_SetActorRefraction[];
+extern const char str_IsPlayersLastRiddenHorse[];
+extern const char str_SeeIfAnActorIsIgnoringFriendlyHits[];
+extern const char str_Gifh[];
+extern const char str_GetIgnoreFriendlyHits[];
+extern const char str_SetWhetherAnActorShouldIgnore[];
+extern const char str_Sifh[];
+extern const char str_SetIgnoreFriendlyHits[];
+extern const char str_ResetHealth[];
+extern const char str_DuplicateNPCStats[];
+extern const char str_SetShowQuestItems[];
+extern const char str_EssentialDeathReload[];
+extern const char str_IsInDangerousWater[];
+extern const char str_DuplicateAllItems[];
+extern const char str_AddAchievement[];
+extern const char str_UnusedFunction17[];
+extern const char str_DispelAllSpells[];
+extern const char str_IsRidingHorse[];
+extern const char str_Reset3DState[];
+extern const char str_FunctionUnused16[];
+extern const int kDataBlock_0103fc6c;
+extern const char str_TriggerHitShader[];
+extern const char str_WhichServiceMenu[];
+extern const char str_SetNoRumors[];
+extern const char str_GetNoRumors[];
+extern const char str_Killall[];
+extern const char str_KillAllActors[];
+extern const char str_GetIdleDoneOnce[];
+extern const char str_ModifyTheScaleOfAnObject[];
+extern const char str_ModScale[];
+extern const char str_SetTheScaleOfAnObject[];
+extern const char str_SetScale[];
+extern const char str_GetTotalPersuasionNumber[];
+extern const char str_IsActorAVictim[];
+extern const char str_IsActorEvil[];
+extern const char str_GetPCMS[];
+extern const char str_GetPCMiscStat[];
+extern const char str_ModPCMS[];
+extern const char str_ModPCMiscStat[];
+extern const char str_GetInWorldspace[];
+extern const char str_IsXBox[];
+extern const char str_ResetFallDamageTimer[];
+extern const char str_SetLevel[];
+extern const char str_IsActorUsingATorch[];
+extern const char str_UnusedFunction15[];
+extern const char str_WaterConditionUsedForDrinking[];
+extern const char str_IsWaterObject[];
+extern const char str_IsActorsAIOff[];
+extern const char str_ToggleActorsAI[];
+extern const char str_ForcesTheActiveWeatherToTheSpecified[];
+extern const int kDataBlock_0103fea0;
+extern const char str_ForceWeather[];
+extern const char str_IsInInterior[];
+extern const char str_DisableLinkedPathPoints[];
+extern const char str_EnableLinkedPathPoints[];
+extern const int kDataBlock_0103fef4;
+extern const char str_SetActorAlpha[];
+extern const char str_IsAnimPlaying[];
+extern const char str_ResetInterior[];
+extern const int kDataBlock_0103ff28;
+extern const char str_StopMagicEffectVisuals[];
+extern const int kDataBlock_0103ff44;
+extern const char str_StopMagicShaderVisuals[];
+extern const int kDataBlock_0103ff60;
+extern const char str_PlayMagicEffectVisuals[];
+extern const int kDataBlock_0103ff7c;
+extern const char str_PlayMagicShaderVisuals[];
+extern const char str_SPDur[];
+extern const char str_SetPackDuration[];
+extern const char str_IsInCombat[];
+extern const char str_GetFriendHit[];
+extern const char str_IsRunning[];
+extern const char str_IsSneaking[];
+extern const char str_IsLeftUp[];
+extern const char str_SetActorFullName[];
+extern const char str_SetCellFullName[];
+extern const char str_IsHorseStolen[];
+extern const char str_SetCellOwnership[];
+extern const char str_IsCellOwner[];
+extern const char str_SetOwnership[];
+extern const char str_GetTheOwnershipOfTheRef[];
+extern const char str_IsOwner[];
+extern const char str_GetABaseActorValuePlayerGetbaseav[];
+extern const char str_GetBaseAV[];
+extern const char str_GetBaseActorValue[];
+extern const char str_PlayBink[];
+extern const char str_GetParentRef[];
+extern const char str_GetArmorRatingUpperBody[];
+extern const char str_EnableFast[];
+extern const char str_EnableFastTravel[];
+extern const char str_ModifyAnActorValueModpcaLuck10[];
+extern const char str_ModPCA[];
+extern const char str_ModPCAttribute[];
+extern const char str_ModifyThePlayersSkillModpcsBlunt10[];
+extern const char str_ModPCS[];
+extern const char str_ModPCSkill[];
+extern const char str_DoesModavXXXValueGetavXXXPlayer[];
+extern const char str_ForceAV[];
+extern const char str_ForceActorValue[];
+extern const char str_SetQuestObject[];
+extern const char str_TrapUpdate[];
+extern const char str_IsCloudy[];
+extern const char str_IsPleasant[];
+extern const char str_IsTimePassing[];
+extern const char str_GetBarterGold[];
+extern const char str_SetBarterGold[];
+extern const char str_ModBarterGold[];
+extern const char str_ForcesAActorToMoveAwayFromTheTarget[];
+extern const char str_TakeCover[];
+extern const char str_ForceTakeCover[];
+extern const char str_SetsTheActiveWeatherToTheSpecified[];
+extern const int kDataBlock_0104030c;
+extern const char str_SetWeather[];
+extern const char str_GetUsedItemActivate[];
+extern const char str_GetUsedItemLevel[];
+extern const char str_SCAOnActor[];
+extern const char str_StopCombatAlarmOnActor[];
+extern const char str_GetGS[];
+extern const char str_GetGameSetting[];
+extern const char str_GetOffersServicesNow[];
+extern const char str_GetIsPlayableRace[];
+extern const char str_UnusedFunction14[];
+extern const char str_UnusedFunction13[];
+extern const char str_UnusedFunction12[];
+extern const char str_UnusedFunction11[];
+extern const char str_UnusedFunction10[];
+extern const char str_UnusedFunction9[];
+extern const char str_GetIsUsedItemType[];
+extern const char str_GetIsUsedItem[];
+extern const char str_ForcesAActorToFleeIfDestinationOr[];
+extern const char str_Flee[];
+extern const char str_ForceFlee[];
+extern const char str_Returns1IfIsRestrained[];
+extern const char str_GetRestrained[];
+extern const char str_AValueOf1WillBeRestrained[];
+extern const char str_SetRestrained[];
+extern const char str_Returns1IfIsUnconscious[];
+extern const char str_GetUnconscious[];
+extern const char str_AValueOf1WillBeUnconscious[];
+extern const char str_SetUnconscious[];
+extern const char str_SetClass[];
+extern const char str_UnEquipObject[];
+extern const char str_UnequipItem[];
+extern const char str_EquipObject[];
+extern const char str_EquipItem[];
+extern const char str_Returns1IfTheActorIsActingAsAGhost[];
+extern const char str_GetIsGhost[];
+extern const char str_AValueOf1WillMakeTheNPCActAsAGhost[];
+extern const char str_SetGhost[];
+extern const char str_GetVatsTargetHeight[];
+extern const char str_ShowSpellMaking[];
+extern const char str_GetPackageTarget[];
+extern const char str_GetCombatTarget[];
+extern const char str_AValueOf1WillBeInChargen[];
+extern const char str_SetInChargen[];
+extern const char str_GetInCellParam[];
+extern const char str_GetClassDefaultMatch[];
+extern const char str_GetIsClassDefault[];
+extern const char str_GetCannibal[];
+extern const char str_GetSandman[];
+extern const char str_GetPersuasionNumber[];
+extern const char str_GetVATSMode[];
+extern const char str_IsSpellTarget[];
+extern const char str_UnusedFunction26[];
+extern const char str_AValueOf1WillMakeTheObjectOpen[];
+extern const char str_SetOpenState[];
+extern const char str_ShowNameMenu[];
+extern const char str_ReturnTheActorsCurrentAnimAction[];
+extern const char str_GetAnimAction[];
+extern const char str_ShowRaceMenu[];
+extern const char str_ShowClassMenu[];
+extern const char str_AValueOf1WillMakeTheObjectOpenBy[];
+extern const char str_SetDefaultOpen[];
+extern const char str_Returns1IfThisObjectIsOpenByDefault[];
+extern const char str_GetDefaultOpen[];
+extern const char str_HasMagicEffect[];
+extern const char str_AdvLevel[];
+extern const char str_AdvancePCLevel[];
+extern const char str_AdvSkill[];
+extern const char str_AdvancePCSkill[];
+extern const char str_SetForceSneak[];
+extern const char str_GetForceSneak[];
+extern const char str_SetForceRun[];
+extern const char str_GetForceRun[];
+extern const char str_GetContainer[];
+extern "C" char str_This;
+extern const char str_GetSelf[];
+extern const char str_GetAR[];
+extern const char str_GetActionRef[];
+extern const char str_SetDestroyed[];
+extern const char str_GetDestroyed[];
+extern const char str_UnusedFunction22[];
+extern const char str_UnusedFunction21[];
+extern const char str_SetPCFactionAttack[];
+extern const char str_GetPCFactionAttack[];
+extern const char str_SetPCEnemyofFaction[];
+extern const char str_GetPCEnemyofFaction[];
+extern const char str_SetPCFactionMurder[];
+extern const char str_GetPCFactionMurder[];
+extern const char str_SetPCExpelled[];
+extern const char str_GetPCExpelled[];
+extern const char str_GetIgnoreCrime[];
+extern const char str_ModAmountSoldStolen[];
+extern const char str_GetAmountSoldStolen[];
+extern const char str_SetPCSleepHours[];
+extern const char str_GetPCSleepHours[];
+extern const char str_SetPublicFlagOnCellSetpublicMyCell1[];
+extern const char str_Setpublic[];
+extern const char str_SetCellPublicFlag[];
+extern const char str_ScriptEffectElapsedSeconds[];
+extern const char str_IsSwimming[];
+extern const char str_StopWaiting[];
+extern const char str_Wait[];
+extern const char str_GetEquipped[];
+extern const char str_IsActorDetected[];
+extern const char str_GetDetectionLevel[];
+extern const char str_Spspell[];
+extern const char str_SelectPlayerSpell[];
+extern const char str_PlaySound3D[];
+extern const char str_Setcs[];
+extern const char str_SetCombatStyle[];
+extern const char str_IsPCAMurderer[];
+extern const char str_IsPCSleeping[];
+extern const char str_WakeUpPC[];
+extern const char str_RemoveAllItems[];
+extern const char str_GetTalkedToPCParam[];
+extern const char str_IgnoreCrime[];
+extern const char str_GetDayOfWeek[];
+extern const char str_ModFactionReaction[];
+extern const char str_SetFactionReaction[];
+extern const char str_GetFactionReaction[];
+extern const char str_DropMe[];
+extern const char str_RemoveMe[];
+extern const char str_ShrinkGrowAnActorPlayerShrink00Or[];
+extern const char str_CSize[];
+extern const char str_SetSize[];
+extern const char str_IsCurrentFurnitureObj[];
+extern const char str_IsCurrentFurnitureRef[];
+extern const char str_GetIsCurrentPackage[];
+extern const char str_GetFurnitureMarkerID[];
+extern const char str_GetSitting[];
+extern const char str_MoveTo[];
+extern const char str_MoveToMarker[];
+extern const char str_GetOpenState[];
+extern const char str_RemoveFlames[];
+extern const char str_AddFlames[];
+extern const char str_HasFlames[];
+extern const char str_CanHaveFlames[];
+extern const char str_RemoveScriptPackage[];
+extern const char str_AddScriptPackage[];
+extern const char str_IsContinuingPackagePCNear[];
+extern const char str_Getweather[];
+extern const char str_GetIsCurrentWeather[];
+extern const char str_Getweatherpct[];
+extern const char str_GetCurrentWeatherPercent[];
+extern const char str_GetWindSpeed[];
+extern const char str_IsInMyOwnedCell[];
+extern const char str_IsTrespassing[];
+extern const char str_GetTrespassWarningLevel[];
+extern const char str_GetCurrentAIProcedure[];
+extern const char str_GetWalk[];
+extern const char str_GetWalkSpeed[];
+extern const char str_IsTalking[];
+extern const char str_Resurrect[];
+extern const char str_ResurrectActor[];
+extern const char str_Kill[];
+extern const char str_KillActor[];
+extern const char str_ModFactionRank[];
+extern const char str_SetFactionRank[];
+extern const char str_GetIsReference[];
+extern const char str_SameSexAsPC[];
+extern const char str_SameRaceAsPC[];
+extern const char str_SameFactionAsPC[];
+extern const char str_GetPCInFaction[];
+extern const char str_GetPCIsSex[];
+extern const char str_GetPCIsRace[];
+extern const char str_GetPCIsClass[];
+extern const char str_GetFatigue[];
+extern const char str_GetFatiguePercentage[];
+extern const char str_HasBeenEaten[];
+extern const char str_StartCannibal[];
+extern const char str_IsGuard[];
+extern const char str_StartMisterSandMan[];
+extern const char str_IsGreetingPlayer[];
+extern const char str_GetCrime[];
+extern const char str_SetAlly[];
+extern const char str_SetEnemy[];
+extern const char str_GetCrimeKnown[];
+extern const char str_GetActorAggroRadiusViolated[];
+extern const char str_GetMajorCrimeCount[];
+extern const char str_GetMinorCrimeCount[];
+extern const char str_UnLock[];
+extern const char str_CompleteQuest[];
+extern const char str_IsIdlePlaying[];
+extern const char str_IsWaiting[];
+extern const char str_GetCurrentAIPackage[];
+extern const char str_IsWeaponSkillType[];
+extern const char str_GetWeaponAnimType[];
+extern const char str_GetKnockedState[];
+extern const char str_IsFacingUp[];
+extern const char str_IsActionRef[];
+extern const char str_CreateDetectionEvent[];
+extern const char str_IsShieldOut[];
+extern const char str_IsTorchOut[];
+extern const char str_IsWeaponOut[];
+extern const char str_PickIdle[];
+extern const char str_GetHeadingAngle[];
+extern const char str_GetPlayerControlsDisabled[];
+extern const char str_DisablePlayerControls[];
+extern const char str_7Optional01ValuesMovementPipboy[];
+extern const char str_EnablePlayerControls[];
+extern const char str_SendAssaultAlarm[];
+extern const int kDataBlock_01041188;
+extern const char str_EvaluatePackage[];
+extern const char str_StopLook[];
+extern const char str_Look[];
+extern const char str_GetIsAlerted[];
+extern const char str_SetAlert[];
+extern const char str_ShowMessage[];
+extern const char str_AddTopic[];
+extern const char sInventoryDrop_default[];
+extern const char str_StartAConversationBob[];
+extern const char str_StartConversation[];
+extern const char str_ShowMap[];
+extern const char str_GetDeadCount[];
+extern const char str_ModDisposition[];
+extern const char str_RemoveItem[];
+extern const char str_GetArmorRating[];
+extern const char str_GetLevel[];
+extern const char str_GetQuestVariable[];
+extern const char str_StreamMusic[];
+extern const char str_GetRandomPercent[];
+extern const char str_GetDisposition[];
+extern const char str_IsSnowing[];
+extern const char str_GetGlobalValue[];
+extern const char str_GetFactionRank[];
+extern const char str_GetIsID[];
+extern const char str_GetInFaction[];
+extern const char str_GetIsSex[];
+extern const char str_GetIsRace[];
+extern const char str_GetIsClass[];
+extern const char str_GetInCell[];
+extern const char str_GetShouldAttack[];
+extern const char str_GetLockLevel[];
+extern const char str_GetIsCreature[];
+extern const char str_GetAttacked[];
+extern const char str_IsRaining[];
+extern const char str_GetAlarmed[];
+extern const char str_GetFactionRankDifference[];
+extern const char str_GetStageDone[];
+extern const char str_GetStage[];
+extern const char str_SetStage[];
+extern const char str_GetQR[];
+extern const char str_GetQuestRunning[];
+extern const char str_StopQuest[];
+extern const char str_StartQuest[];
+extern const char str_GetScriptVariable[];
+extern const char str_SayTo[];
+extern const int kDataBlock_0104142c;
+extern const char str_GetTalkedToPC[];
+extern const char str_GetSleeping[];
+extern const char str_GetGold[];
+extern const char str_GetItemCount[];
+extern const char str_GetDead[];
+extern const char str_GetDetected[];
+extern const char str_SameSex[];
+extern const char str_SameRace[];
+extern const char str_SameFaction[];
+extern const char str_GetClothingValue[];
+extern const char str_GetVampire[];
+extern const char str_GetDisease[];
+extern const char str_PlayA2DSoundOptional1ToIndicateA[];
+extern const char str_PlaySound[];
+extern const char str_PlaceAtMe[];
+extern const char str_GetDisabled[];
+extern const char str_Disable[];
+extern "C" char str_Enable;
+extern const char str_GetInSameCell[];
+extern const char str_GetButtonPressed[];
+extern const char str_Cast[];
+extern const char str_RemoveSpell[];
+extern const char str_AddSpell[];
+extern const char str_GetLOS[];
+extern const char str_GetLineOfSight[];
+extern const char str_IsTheActorTurning[];
+extern const char str_IsTurning[];
+extern const char str_IsTheActorMoving[];
+extern const char str_IsMoving[];
+extern const char str_GetScale[];
+extern const char str_StopCombat[];
+extern const char str_StartCombat[];
+extern const char str_SkipAnim[];
+extern const char str_LoopGroup[];
+extern const char str_IEPlayGroupSEQNAME1[];
+extern const char str_PlayGroup[];
+extern const char str_GetCurrentTime[];
+extern const char str_SetAtStart[];
+extern const char str_ModifyAnActorValuePlayerModavLuck10[];
+extern const char str_ModAV[];
+extern const char str_ModActorValue[];
+extern const char str_SetAnActorValuePlayerSetavLuck75[];
+extern const char str_SetAV[];
+extern const char str_SetActorValue[];
+extern const char str_GetAnActorValuePlayerGetavLuck[];
+extern const char str_GetAV[];
+extern const char str_GetActorValue[];
+extern const char str_Activate[];
+extern const char str_GetSecondsPassed[];
+extern const char str_GetStartingAngle[];
+extern const char str_GetStartingPos[];
+extern const char str_SetAngle[];
+extern const char str_GetAngle[];
+extern const char str_SetPos[];
+extern const char str_GetPos[];
+extern const char str_GetLocked[];
+extern const char str_Rotate[];
+extern const char str_SetEssential[];
+extern const char str_AddItem[];
+extern const char str_GetDistance[];
+extern const char str_UnusedFunction0[];
+extern const char str_MenuMode[];
+extern const char str_Topic[];
+extern const char kEndTimeViewerLabel[];
+extern const char str_BushJ[];
+extern const char str_BushI[];
+extern const char str_BushH[];
+extern const char str_BushG[];
+extern const char str_BushF[];
+extern const char str_BushE[];
+extern const char str_BushD[];
+extern const char str_BushC[];
+extern const char str_BushB[];
+extern const char str_BushA[];
+extern "C" char str_Sneak;
+extern const char str_Legs[];
+extern const char str_RightArm[];
+extern const char str_LeftArm[];
+extern const char str_Chest[];
+extern const char str_DismemberedLimb14Weapon[];
+extern const char str_DismemberedLimb13Brain[];
+extern const char str_DismemberedLimb12RightLeg3[];
+extern const char str_DismemberedLimb11RightLeg2[];
+extern const char str_DismemberedLimb10RightLeg1[];
+extern const char str_DismemberedLimb9LeftLeg3[];
+extern const char str_DismemberedLimb8LeftLeg2[];
+extern const char str_DismemberedLimb7LeftLeg1[];
+extern const char str_DismemberedLimb6RightArm2[];
+extern const char str_DismemberedLimb5RightArm1[];
+extern const char str_DismemberedLimb4LeftArm2[];
+extern const char str_DismemberedLimb3LeftArm1[];
+extern const char str_DismemberedLimb2Head2[];
+extern const char str_DismemberedLimb1Head1[];
+extern const char str_DismemberedLimb0Torso[];
+extern const char str_CalculateWeaponDamage[];
+extern const char str_Item[];
+extern const char str_Attackee[];
+extern const char str_AttackerWeapon[];
+extern const char str_PerkOwner[];
+extern const char str_AddActivateChoice[];
+extern const char str_AddLeveledList[];
+extern const char str_NegativeAbsoluteValue[];
+extern const char str_AbsoluteValue[];
+extern const char str_AddActorValueMult[];
+extern const char str_AddRangeToValue[];
+extern const char str_MultiplyValue[];
+extern const char str_AddValue[];
+extern const char str_SetValue[];
+extern const char str_NullFunction[];
+extern const char str_PlayRandomLoop[];
+extern const char str_Jump[];
+extern const char str_Auxiliary8[];
+extern const char str_Auxiliary7[];
+extern const char str_Auxiliary6[];
+extern const char str_Auxiliary5[];
+extern const char str_Auxiliary4[];
+extern const char str_Auxiliary3[];
+extern const char str_Auxiliary2[];
+extern const char str_Auxiliary1[];
+extern const char str_ConsciousLoop[];
+extern const char str_MovementLoop[];
+extern const char str_Death[];
+extern const char sActionPointsAttack_default[];
+extern const char str_Aware[];
+extern const char str_Idle[];
+extern const char str_RightBackFoot[];
+extern const char str_LeftBackFoot[];
+extern const char str_RightFoot[];
+extern const char str_LeftFoot[];
+extern const char str_Bip01Pelvis[];
+extern const char str_Auxiliary8_01047684[];
+extern const char str_Auxiliary7_01047690[];
+extern const char str_Auxiliary6_0104769c[];
+extern const char str_Auxiliary5_010476a8[];
+extern const char str_Auxiliary4_010476b4[];
+extern const char str_Auxiliary3_010476c0[];
+extern const char str_Auxiliary2_010476cc[];
+extern const char str_Auxiliary1_010476d8[];
+extern const char str_ArmorRun[];
+extern const char str_ArmorWalk[];
+extern const char str_ArmorSneak[];
+extern const char str_FoleyRun[];
+extern const char str_FoleyWalk[];
+extern const char str_FoleySneak[];
+extern const char str_Weapon1[];
+extern const char str_RiderLoud[];
+extern const char str_RiderSoft[];
+extern const char str_HitShader[];
+extern const char str_StopSounds[];
+extern const char str_CameraShake[];
+extern const char str_BackRight[];
+extern const char str_BackLeft[];
+extern const char str_WeaponDown[];
+extern const char str_WeaponUp[];
+extern const char str_LeftArm_010477a0[];
+extern const char str_Loop[];
+extern const char str_Eject[];
+extern const char str_EndLoop[];
+extern const char str_Fire[];
+extern const char str_Release[];
+extern const char str_Hold[];
+extern const char str_Detach[];
+extern const char str_Attach[];
+extern const char str_StartLoop[];
+extern "C" char str_Start;
+extern const char str_JumpLandRight[];
+extern const char str_JumpLandLeft[];
+extern const char str_JumpLandBackward[];
+extern const char str_JumpLandForward[];
+extern const char str_PipBoyChild[];
+extern const char str_JumpLoopRight[];
+extern const char str_JumpLoopLeft[];
+extern const char str_JumpLoopBackward[];
+extern const char str_JumpLoopForward[];
+extern const char str_HandGrip6[];
+extern const char str_HandGrip5[];
+extern const char str_HandGrip4[];
+extern const char str_HandGrip3[];
+extern const char str_HandGrip2[];
+extern const char str_HandGrip1[];
+extern const char str_JumpLand[];
+extern const char str_JumpLoop[];
+extern const char str_JumpStart[];
+extern const char str_Stagger[];
+extern const char str_JamZ[];
+extern const char str_JamY[];
+extern const char str_JamX[];
+extern const char str_JamW[];
+extern const char str_JamS[];
+extern const char str_JamR[];
+extern const char str_JamQ[];
+extern const char str_JamP[];
+extern const char str_JamO[];
+extern const char str_JamN[];
+extern const char str_JamM[];
+extern const char str_JamL[];
+extern const char str_JamK[];
+extern const char str_JamJ[];
+extern const char str_JamI[];
+extern const char str_JamH[];
+extern const char str_JamG[];
+extern const char str_JamF[];
+extern const char str_JamE[];
+extern const char str_JamD[];
+extern const char str_JamC[];
+extern const char str_JamB[];
+extern const char str_JamA[];
+extern const char str_ReloadZ[];
+extern const char str_ReloadY[];
+extern const char str_ReloadX[];
+extern const char str_ReloadW[];
+extern const char str_ReloadS[];
+extern const char str_ReloadR[];
+extern const char str_ReloadQ[];
+extern const char str_ReloadP[];
+extern const char str_ReloadO[];
+extern const char str_ReloadN[];
+extern const char str_ReloadM[];
+extern const char str_ReloadL[];
+extern const char str_ReloadK[];
+extern const char str_ReloadJ[];
+extern const char str_ReloadI[];
+extern const char str_ReloadH[];
+extern const char str_ReloadG[];
+extern const char str_ReloadF[];
+extern const char str_ReloadE[];
+extern const char str_ReloadD[];
+extern const char str_ReloadC[];
+extern const char str_ReloadB[];
+extern const char str_ReloadA[];
+extern const char str_ReloadZStart[];
+extern const char str_ReloadYStart[];
+extern const char str_ReloadXStart[];
+extern const char str_ReloadWStart[];
+extern const char str_Recoil[];
+extern const char str_BlockHit[];
+extern const char str_BlockIdle[];
+extern const char str_Stomp[];
+extern const char str_Counter[];
+extern const char str_AttackThrow8ISDown[];
+extern const char str_AttackThrow8ISUp[];
+extern const char str_AttackThrow8IS[];
+extern const char str_AttackThrow8Down[];
+extern const char str_AttackThrow8Up[];
+extern const char str_AttackThrow8[];
+extern const char str_AttackThrow7ISDown[];
+extern const char str_AttackThrow7ISUp[];
+extern const char str_AttackThrow7IS[];
+extern const char str_AttackThrow7Down[];
+extern const char str_AttackThrow7Up[];
+extern const char str_AttackThrow7[];
+extern const char str_AttackThrow6ISDown[];
+extern const char str_AttackThrow6ISUp[];
+extern const char str_AttackThrow6IS[];
+extern const char str_AttackThrow6Down[];
+extern const char str_AttackThrow6Up[];
+extern const char str_AttackThrow6[];
+extern const char str_Attack9ISDown[];
+extern const char str_Attack9ISUp[];
+extern const char str_Attack9IS[];
+extern const char str_Attack9Down[];
+extern const char str_Attack9Up[];
+extern const char str_Attack9[];
+extern const char str_AttackThrow5ISDown[];
+extern const char str_AttackThrow5ISUp[];
+extern const char str_AttackThrow5IS[];
+extern const char str_AttackThrow5Down[];
+extern const char str_AttackThrow5Up[];
+extern const char str_AttackThrow5[];
+extern const char str_AttackThrow4ISDown[];
+extern const char str_AttackThrow4ISUp[];
+extern const char str_AttackThrow4IS[];
+extern const char str_AttackThrow4Down[];
+extern const char str_AttackThrow4Up[];
+extern const char str_AttackThrow4[];
+extern const char str_AttackThrow3ISDown[];
+extern const char str_AttackThrow3ISUp[];
+extern const char str_AttackThrow3IS[];
+extern const char str_AttackThrow3Down[];
+extern const char str_AttackThrow3Up[];
+extern const char str_AttackThrow3[];
+extern const char str_AttackThrow2ISDown[];
+extern const char str_AttackThrow2ISUp[];
+extern const char str_AttackThrow2IS[];
+extern const char str_AttackThrow2Down[];
+extern const char str_AttackThrow2Up[];
+extern const char str_AttackThrow2[];
+extern const char str_AttackThrowISDown[];
+extern const char str_AttackThrowISUp[];
+extern const char str_AttackThrowIS[];
+extern const char str_AttackThrowDown[];
+extern const char str_AttackThrowUp[];
+extern const char str_AttackThrow[];
+extern const char str_PlaceMine2ISDown[];
+extern const char str_PlaceMine2ISUp[];
+extern const char str_PlaceMine2IS[];
+extern const char str_PlaceMine2Down[];
+extern const char str_PlaceMine2Up[];
+extern const char str_PlaceMine2[];
+extern const char str_PlaceMineISDown[];
+extern const char str_PlaceMineISUp[];
+extern const char str_PlaceMineIS[];
+extern const char str_PlaceMineDown[];
+extern const char str_PlaceMineUp[];
+extern const char str_PlaceMine[];
+extern const char str_AttackCustom5Power[];
+extern const char str_AttackCustom4Power[];
+extern const char str_AttackCustom3Power[];
+extern const char str_AttackCustom2Power[];
+extern const char str_AttackCustom1Power[];
+extern const char str_AttackRightPower[];
+extern const char str_AttackLeftPower[];
+extern const char str_AttackBackPower[];
+extern const char str_AttackForwardPower[];
+extern const char str_AttackPower[];
+extern const char str_AttackSpin2ISDown[];
+extern const char str_AttackSpin2ISUp[];
+extern const char str_AttackSpin2IS[];
+extern const char str_AttackSpin2Down[];
+extern const char str_AttackSpin2Up[];
+extern const char str_AttackSpin2[];
+extern const char str_AttackSpinISDown[];
+extern const char str_AttackSpinISUp[];
+extern const char str_AttackSpinIS[];
+extern const char str_AttackSpinDown[];
+extern const char str_AttackSpinUp[];
+extern const char str_AttackSpin[];
+extern const char str_AttackLoopISDown[];
+extern const char str_AttackLoopISUp[];
+extern const char str_AttackLoopIS[];
+extern const char str_AttackLoopDown[];
+extern const char str_AttackLoopUp[];
+extern const char str_AttackLoop[];
+extern const char str_Attack8ISDown[];
+extern const char str_Attack8ISUp[];
+extern const char str_Attack8IS[];
+extern const char str_Attack8Down[];
+extern const char str_Attack8Up[];
+extern const char str_Attack8[];
+extern const char str_Attack7ISDown[];
+extern const char str_Attack7ISUp[];
+extern const char str_Attack7IS[];
+extern const char str_Attack7Down[];
+extern const char str_Attack7Up[];
+extern const char str_Attack7[];
+extern const char str_Attack6ISDown[];
+extern const char str_Attack6ISUp[];
+extern const char str_Attack6IS[];
+extern const char str_Attack6Down[];
+extern const char str_Attack6Up[];
+extern const char str_Attack6[];
+extern const char str_Attack5ISDown[];
+extern const char str_Attack5ISUp[];
+extern const char str_Attack5IS[];
+extern const char str_Attack5Down[];
+extern const char str_Attack5Up[];
+extern const char str_Attack5[];
+extern const char str_Attack4ISDown[];
+extern const char str_Attack4ISUp[];
+extern const char str_Attack4IS[];
+extern const char str_Attack4Down[];
+extern const char str_Attack4Up[];
+extern const char str_Attack4[];
+extern const char str_Attack3ISDown[];
+extern const char str_Attack3ISUp[];
+extern const char str_Attack3IS[];
+extern const char str_Attack3Down[];
+extern const char str_Attack3Up[];
+extern const char str_Attack3[];
+extern const char str_AttackRightISDown[];
+extern const char str_AttackRightISUp[];
+extern const char str_AttackRightIS[];
+extern const char str_AttackRightDown[];
+extern const char str_AttackRightUp[];
+extern const char str_AttackRight[];
+extern const char str_AttackLeftISDown[];
+extern const char str_AttackLeftISUp[];
+extern const char str_AttackLeftIS[];
+extern const char str_AttackLeftDown[];
+extern const char str_AttackLeftUp[];
+extern const char str_AttackLeft[];
+extern const char sInventoryEquip_default[];
+extern "C" char str_Holster;
+extern const char str_AimISDown[];
+extern const char str_AimISUp[];
+extern const char str_AimIS[];
+extern const char str_AimDown[];
+extern const char str_AimUp[];
+extern const int kDataBlock_010483b8;
+extern const char str_TurnRight[];
+extern const char str_TurnLeft[];
+extern const char str_DodgeRight[];
+extern const char str_DodgeLeft[];
+extern const char str_DodgeBack[];
+extern const char str_DodgeForward[];
+extern const char str_FastRight[];
+extern const char str_FastLeft[];
+extern const char str_FastBackward[];
+extern const char str_FastForward[];
+extern "C" char str_Right;
+extern "C" char str_Left;
+extern "C" char str_Backward;
+extern "C" char str_Forward;
+extern const char str_SpecialIdle[];
+extern const char str_DynamicIdle[];
+extern const int table_Functions_01048478[];
+extern "C" char table_Functions_0104847c;
+extern "C" char table_Functions_01048480;
+extern "C" char table_Functions_01048484;
+extern "C" char table_Functions_01048488;
+extern "C" char table_Functions_0104848c;
+extern "C" char table_Functions_01048490;
+extern "C" char table_Functions_01048494;
+extern "C" char table_Functions_01048498;
+extern "C" char table_Functions_0104849c;
+extern "C" char kDataBlock_010484a0;
+extern "C" char str_Swim;
+extern "C" char str_Female;
+extern "C" char str_Male;
+extern "C" char str_FaceGenEyeRight;
+extern "C" char str_FaceGenEyeLeft;
+extern const char sRadioVolume_default[];
+extern const char str_Service[];
+extern const char RunDetectionTimer_arg0[];
+extern const char str_Persuasion[];
+extern const char sSpecNameCombat_default[];
+extern const char str_Conversation[];
+extern const char str_CharactersFemaleRightHandNif[];
+extern const char str_CharactersFemaleLeftHandNif[];
+extern const char str_CharactersFemaleUpperBodyNif[];
+extern const char str_CharactersMaleRightHandNif[];
+extern const char str_CharactersMaleLeftHandNif[];
+extern const char str_CharactersMaleUpperBodyNif[];
+extern const char str_CharactersFemaleHandFemaleDds[];
+extern const char str_CharactersFemaleUpperBodyFemaleDds[];
+extern const char str_CharactersMaleHandMaleDds[];
+extern const char str_CharactersMaleUpperBodyMaleDds[];
+extern const char str_CharactersHeadTongueHumanDds[];
+extern const char str_CharactersHeadTeethUpperHumanDds[];
+extern const char str_CharactersHeadTeethLowerHumanDds[];
+extern const char str_CharactersHeadMouthHumanDds[];
+extern const char str_CharactersHeadEarsHumanDds[];
+extern const char str_CharactersHeadHeadHumanDds[];
+extern const char str_CharactersHeadHeadFemaleNif[];
+extern const char str_CharactersHeadEyeRightHumanNif[];
+extern const char str_CharactersHeadEyeLeftHumanNif[];
+extern const char str_CharactersHeadTongueHumanNif[];
+extern const char str_CharactersHeadTeethUpperHumanNif[];
+extern const char str_CharactersHeadTeethLowerHumanNif[];
+extern const char str_CharactersHeadMouthHumanNif[];
+extern const char str_CharactersHeadHeadHumanNif[];
+extern const char str_FaceGenTongue[];
+extern const char str_FaceGenTeethUpper[];
+extern const char str_FaceGenTeethLower[];
+extern const char str_FaceGenMouth[];
+extern "C" char str_FaceGenFace;
+extern const char str_CharactersMaleUpperBodyHumanFemale[];
+extern const char str_CharactersMaleUpperBodyHumanMaleEgt[];
+extern const char str_Pained[];
+extern const char str_Surprise[];
+extern const char str_Happy[];
+extern "C" char kDataBlock_0104c920;
+extern const char str_Fear[];
+extern const char str_Disgust[];
+extern const char str_Anger[];
+extern const char str_TimeToGo[];
+extern const char str_Corpse[];
+extern const char str_ObserveCombat[];
+extern const char str_RadioHello[];
+extern const char str_TrainingExit[];
+extern const char str_RechargeExit[];
+extern const char str_Recharge[];
+extern const char str_RepairExit[];
+extern const char str_BarterExit[];
+extern const char str_Training[];
+extern const char sTravel_default[];
+extern "C" char str_Repair;
+extern const char str_ServiceRefusal[];
+extern const char str_LostToCombat[];
+extern const char str_LostToNormal[];
+extern const char str_CombatToLost[];
+extern const char str_CombatToNormal[];
+extern const char str_AlertToNormal[];
+extern const char str_NormalToCombat[];
+extern const char str_AlertToCombat[];
+extern const char str_NormalToAlert[];
+extern const char str_LostIdle[];
+extern const char str_AlertIdle[];
+extern const char str_GuardTrespass[];
+extern const char str_TrespassNoCrime[];
+extern const char str_StealNoCrime[];
+extern const char str_PickpocketNoCrime[];
+extern const char str_MurderNoCrime[];
+extern const char str_AssaultNoCrime[];
+extern const char sCrimeTypeMurder_default[];
+extern const char str_Assault[];
+extern const char sPickpocket_default[];
+extern const char str_AcceptYield[];
+extern const char str_Yield[];
+extern const char sSteal_default[];
+extern const char str_GroupStrategy[];
+extern const char str_CombatIdleChatter[];
+extern const char str_AvoidThreat[];
+extern const char str_FireExplosive[];
+extern const char str_PowerAttack[];
+extern const char str_INFOGENERAL[];
+extern const char str_SPELLHELP[];
+extern const char str_IdleChatter[];
+extern const char str_GOODBYE[];
+extern const int kDataBlock_0104d01c;
+extern const char str_HELLO[];
+extern const char str_PLAYERPICKPOCKET[];
+extern const char str_PLAYERLOCKEDOBJECT[];
+extern const char str_InfoRefusal[];
+extern const char str_SpeechChallengeFailure[];
+extern const char str_PLAYERSTANDONFURNITURE[];
+extern const char str_PLAYERDESTROYOBJECT[];
+extern const char str_PLAYERINIRONSITES[];
+extern const char str_PLAYERKNOCKOVEROBJECTS[];
+extern const char str_PLAYERJUMP[];
+extern const char str_PLAYERZKEYOBJECT[];
+extern const char str_PLAYERLAYMINE[];
+extern const char str_PLAYERFIREWEAPON[];
+extern const char str_PLAYERTHROWGRENADE[];
+extern const char str_PLAYERSWINGMELEEWEAPON[];
+extern const char str_GREETING[];
+extern const char str_BlendSettingsIni[];
+extern const char sIngredients_default[];
+extern const char sRSMCustom_default[];
+extern "C" char kStr10;
+extern const int kRaceMenuTrait1005Text;
+extern const int kDataBlock_01063d90[];
+extern "C" char kDataBlock_01063e4c;
+extern "C" char kDataBlock_01063e78;
+extern const int kDataBlock_010649c0;
+extern const char str_VampireMorph[];
+extern const int kDataBlock_010654b0[];
+extern "C" char str_OohQ;
+extern "C" char kDataBlock_010654bc;
+extern "C" char kDataBlock_010654c0;
+extern "C" char kDataBlock_010654c4;
+extern "C" char table_Functions_010654c8;
+extern "C" char kDataBlock_010654cc;
+extern const char str_ChJSh[];
+extern const int kDataBlock_010654d8;
+extern const char str_BigAah[];
+extern const int kDataBlock_010654e4;
+extern const char str_HeadYaw[];
+extern const char str_HeadRoll[];
+extern const char str_HeadPitch[];
+extern const char str_SquintRight[];
+extern const char str_SquintLeft[];
+extern const char str_LookUp[];
+extern const char str_LookRight[];
+extern const char str_LookLeft[];
+extern const char str_LookDown[];
+extern const char str_BrowUpRight[];
+extern const char str_BrowUpLeft[];
+extern const char str_BrowInRight[];
+extern const char str_BrowInLeft[];
+extern const char str_BrowDownRight[];
+extern const char str_BrowDownLeft[];
+extern const char str_BlinkRight[];
+extern const char str_BlinkLeft[];
+extern const char str_CombatAnger[];
+extern const char str_MoodSad[];
+extern const char str_MoodAngry[];
+extern const char str_MoodPleasant[];
+extern const char str_MoodDrugged[];
+extern const char str_MoodCocky[];
+extern const char str_MoodAnnoyed[];
+extern const char str_MoodAfraid[];
+extern const char str_MoodNeutral[];
+extern const char str_Modifier[];
+extern const char str_Expression[];
+extern const char str_Phoneme[];
+extern const char str_NoHat[];
+extern const char str_DisintegrateEnd[];
+extern const char str_DisintegrateStart[];
+extern const char str_GooEnd[];
+extern const char str_GooStart[];
+extern const char str_ActorsAny[];
+extern const char str_ActorEffectsRangeSelf[];
+extern const char str_ActorEffectsRangeTouch[];
+extern const char str_ActorEffectsRangeTarget[];
+extern const char str_ActorEffectsAny[];
+extern const char str_WeaponsRanged[];
+extern const char str_WeaponsMelee[];
+extern const char str_WeaponsNONE[];
+extern const char str_AllWearable[];
+extern const char str_AllCombatWearable[];
+extern const char str_Alchemy[];
+extern const char str_Keys[];
+extern const char str_Creatures[];
+extern const char str_NPCs[];
+extern const char str_WeaponsAny[];
+extern const char str_Doors[];
+extern const char str_Containers[];
+extern const char str_Clothing[];
+extern const char str_Books[];
+extern const char str_Activators[];
+extern const char str_NONE[];
+extern const char str_Backup[];
+extern const char str_Cannibal[];
+extern const char str_SandMan[];
+extern const char str_MovementBlocked[];
+extern const char str_PickPocketWarning[];
+extern const char str_StealWarning[];
+extern const char str_ReactToGrenadeOrMine[];
+extern const char str_ReactToDestroyedObject[];
+extern const char str_AvoidRadiation[];
+extern const char str_SearchForAttacker[];
+extern const char str_Surface[];
+extern const char str_InGameDialogue[];
+extern const char str_DoNothing[];
+extern const char str_GetUpFromChairBed[];
+extern const char str_ReactToDead[];
+extern const char str_Spectator[];
+extern const char sCrimeTypeTrespass_default[];
+extern const char str_CombatLow[];
+extern const char str_UseWeapon_010683ac[];
+extern const char str_Dialogue[];
+extern const char str_Guard[];
+extern const char str_Patrol[];
+extern const char str_SandBox[];
+extern const char str_CastMagic[];
+extern const char str_FleeNotCombat[];
+extern const char str_Ambush[];
+extern const char str_UseItemAt[];
+extern const char str_Accompany[];
+extern const char str_Wander[];
+extern const char str_Escort[];
+extern const char str_Follow[];
+extern const char str_Find[];
+extern const char str_WinterDJF[];
+extern const char str_AutumnSON[];
+extern const char str_SummerJJA[];
+extern const char str_SpringMAM[];
+extern const char str_TuesdayThursday[];
+extern const char str_MondayWednesdayFriday[];
+extern const char str_WeekendsSS[];
+extern const char str_WeekdaysMTWTF[];
+extern const int kDataBlock_010692c8[];
+extern "C" char kDataBlock_010692cc;
+extern "C" char kAnimatingTextCursor;
+extern const int kDataBlock_010692d4[];
+extern "C" char kDataBlock_010692d8;
+extern const char str_LinkedReference[];
+extern const char str_CombatTarget[];
+extern const char str_Subject[];
+extern "C" char table_String_0118d000;
+extern "C" char table_String_0118d060;
+extern "C" char table_Integer_0118d0d8;
+extern "C" char table_String_0118d0f0;
+extern "C" char table_Integer_0118d108;
+extern "C" char table_IntegerOptional_0118d120;
+extern "C" char table_IntegerOptional_0118d168;
+extern "C" char table_Integer_0118d1d4;
+extern "C" char table_Integer_0118d1f8;
+extern "C" char table_Integer_0118d210;
+extern "C" char table_Integer_0118d24c;
+extern "C" char table_Float_0118d27c;
+extern "C" char table_Float_0118d288;
+extern "C" char table_FloatOptional_0118d2a0;
+extern "C" char table_FloatOptional_0118d2ac;
+extern "C" char table_FloatOptional_0118d2c4;
+extern "C" char table_ObjectID_0118d300;
+extern "C" char table_ObjectID_0118d318;
+extern "C" char table_ObjectID_0118d324;
+extern "C" char table_ObjectReferenceID_0118d33c;
+extern "C" char table_ObjectReferenceID_0118d354;
+extern "C" char table_ObjectReferenceID_0118d36c;
+extern "C" char table_ObjectReferenceID_0118d39c;
+extern "C" char table_Furniture_0118d3c0;
+extern "C" char table_ObjectID_0118d3cc;
+extern "C" char table_ObjectID_0118d3e4;
+extern "C" char table_ObjectID_0118d408;
+extern "C" char table_ObjectID_0118d450;
+extern "C" char table_ObjectID_0118d474;
+extern "C" char table_ObjectID_0118d4a4;
+extern "C" char table_ObjectID_0118d4c8;
+extern "C" char table_Axis_0118d504;
+extern "C" char table_Axis_0118d510;
+extern "C" char table_Axis_0118d528;
+extern "C" char table_ActorValue_0118d540;
+extern "C" char table_ActorValue_0118d54c;
+extern "C" char table_ActorValue_0118d564;
+extern "C" char table_AnimationGroup_0118d57c;
+extern "C" char table_AnimationGroup_0118d588;
+extern "C" char table_AnimationGroup_0118d5a0;
+extern "C" char table_Actor_0118d5c4;
+extern "C" char table_Actor_0118d600;
+extern "C" char table_SpellItem_0118d618;
+extern "C" char table_MagicItem_0118d624;
+extern "C" char table_MagicItem_0118d63c;
+extern "C" char table_Topic_0118d648;
+extern "C" char table_Sound_0118d654;
+extern "C" char table_Sound_0118d660;
+extern "C" char table_Music_0118d690;
+extern "C" char table_ObjectReferenceID_0118d69c;
+extern "C" char table_Alignment_0118d6b4;
+extern "C" char table_EquipType_0118d6c0;
+extern "C" char table_Quest_0118d6cc;
+extern "C" char table_Quest_0118d6d8;
+extern "C" char table_Quest_0118d6f0;
+extern "C" char table_Quest_0118d708;
+extern "C" char table_Quest_0118d72c;
+extern "C" char table_Cell_0118d744;
+extern "C" char table_Cell_0118d750;
+extern "C" char table_Cell_0118d768;
+extern "C" char table_Cell_0118d780;
+extern "C" char table_Class_0118d798;
+extern "C" char table_Faction_0118d7a4;
+extern "C" char table_Faction_0118d7b0;
+extern "C" char table_Faction_0118d7c8;
+extern "C" char table_Faction_0118d7e0;
+extern "C" char table_Faction_0118d7f8;
+extern "C" char table_Global_0118d81c;
+extern "C" char table_Race_0118d828;
+extern "C" char table_Sex_0118d834;
+extern "C" char table_Sex_0118d840;
+extern "C" char table_Quest_0118d858;
+extern "C" char table_MapMarker_0118d870;
+extern "C" char table_ActorBase_0118d888;
+extern "C" char table_ActorBase_0118d894;
+extern "C" char table_Object_0118d8ac;
+extern "C" char table_ContainerOptional_0118d8c4;
+extern "C" char table_ActorOptional_0118d8d0;
+extern "C" char table_CrimeType_0118d900;
+extern "C" char table_Actor_0118d99c;
+extern "C" char table_Package_0118d9d8;
+extern "C" char table_CombatStyleOptional_0118d9e4;
+extern "C" char table_MagicEffect_0118d9fc;
+extern "C" char table_ContainerOptional_0118da08;
+extern "C" char table_ContainerOptional_0118da20;
+extern "C" char table_CellOptional_0118da44;
+extern "C" char table_FormType_0118da5c;
+extern "C" char table_WeatherID_0118da68;
+extern "C" char table_WeatherID_0118da74;
+extern "C" char table_Topic_0118da8c;
+extern "C" char table_Actor_0118dac8;
+extern "C" char table_OwnerOptional_0118daf8;
+extern "C" char table_Cell_0118db04;
+extern "C" char table_Cell_0118db1c;
+extern "C" char table_MagicEffect_0118db34;
+extern "C" char table_EffectShaderID_0118db4c;
+extern "C" char table_Float_0118db64;
+extern "C" char table_Float_0118dc90;
+extern "C" char table_Float_0118dca8;
+extern "C" char table_Float_0118dcc0;
+extern "C" char table_IntegerOptional_0118dcd8;
+extern "C" char table_Integer_0118dcf0;
+extern "C" char table_WorldSpace_0118dd20;
+extern "C" char table_TESObjectREFR_0118dd38;
+extern "C" char table_TESObjectREFR_0118dd80;
+extern "C" char table_TESObjectREFR_0118dd8c;
+extern "C" char table_FormList_0118dd98;
+extern "C" char table_Perk_0118ddbc;
+extern "C" char table_Note_0118ddf8;
+extern "C" char table_ActorOptional_0118de04;
+extern "C" char table_ObjectReferenceID_0118de28;
+extern "C" char table_MiscellaneousStat_0118de40;
+extern "C" char table_MiscellaneousStat_0118de4c;
+extern "C" char table_ImagespaceModifierID_0118de64;
+extern "C" char table_ImageSpace_0118de94;
+extern "C" char table_Weapon_0118dea0;
+extern "C" char table_VoiceType_0118df0c;
+extern "C" char table_Topic_0118df18;
+extern "C" char table_Faction_0118df24;
+extern "C" char table_EncounterZone_0118df54;
+extern "C" char table_EncounterZone_0118df60;
+extern "C" char table_IdleForm_0118df78;
+extern "C" char table_Message_0118df84;
+extern "C" char table_Message_0118dfa8;
+extern "C" char table_ActorOptional_0118dfb4;
+extern "C" char table_Weapon_0118dfcc;
+extern "C" char table_TESObjectREFR_0118dfd8;
+extern "C" char table_CriticalStage_0118dffc;
+extern "C" char table_ObjectReferenceID_0118e008;
+extern "C" char table_ImagespaceModifierID_0118e020;
+extern "C" char table_FormList_0118e02c;
+extern "C" char table_LeveledCharacter_0118e044;
+extern "C" char table_LeveledCreature_0118e068;
+extern "C" char table_LeveledItem_0118e08c;
+extern "C" char table_Form_0118e0c8;
+extern "C" char table_Reputation_0118e0f8;
+extern "C" char table_Reputation_0118e11c;
+extern "C" char table_Reputation_0118e140;
+extern "C" char table_String_0118e158;
+extern "C" char table_ContainerOptional_0118e170;
+extern "C" char table_Form_0118e1e8;
+extern "C" char table_Challenge_0118e1f4;
+extern "C" char table_Casino_0118e200;
+extern "C" char table_ObjectID_0118e20c;
+extern "C" char table_Region_0118e23c;
+extern "C" char table_MinDistance_0118e248;
+extern "C" char table_Casino_0118e284;
+extern "C" char table_Casino_0118e2b4;
+extern "C" char table_CaravanDeck_0118e2cc;
+extern "C" char table_PerkOwner_01196e44;
+extern "C" char table_PerkOwner_01196e48;
+extern "C" char table_PerkOwner_01196e50;
+extern "C" char table_PerkOwner_01196e5c;
+extern "C" char table_PerkOwner_01196e64;
+extern "C" char table_PerkOwner_01196e6c;
+extern "C" char table_PerkOwner_01196e78;
+extern "C" char table_PerkOwner_01196e84;
+extern "C" char table_RadioHello_0119a10c;
+extern "C" char table_GREETING_0119a118;
+extern "C" char table_ObserveCombat_0119a1cc;
+extern "C" char table_HELLO_0119a1f0;
+extern "C" char table_Attack_0119a238;
+extern "C" char table_AlertIdle_0119a338;
+extern "C" char table_ServiceRefusal_0119a3b0;
+extern "C" char sSpecNameCombat;
+extern "C" char sSpecNameMagic;
+extern "C" char sSpecNameStealth;
+extern "C" char fAVDSkillSpeechBase;
+extern "C" char fSandboxEnergyMultIdleMarker;
+extern "C" char fAVDSkillLockpickBase;
+extern "C" char fAVDSkillSmallGunsBase;
+extern "C" char fSandboxDurationMultEating;
+extern "C" char fAVDSkillEnergyWeaponsBase;
+extern "C" char fAVDSkillMeleeWeaponsBase;
+extern "C" char fSandboxDurationMultIdleMarker;
+extern "C" char fAVDSkillRepairBase;
+extern "C" char fAVDSkillUnarmedBase;
+extern "C" char fSandboxEnergyMultWandering;
+extern "C" char fAVDSkillSneakBase;
+extern "C" char fSandboxDurationMultWandering;
+extern "C" char fAVDSkillMedicineBase;
+extern "C" char fAVDSkillSurvivalBase;
+extern "C" char fAVDSkillBarterBase;
+extern "C" char fSandboxEnergyMultFurniture;
+extern "C" char fSandboxEnergyMultEating;
+extern "C" char fAVDSkillBigGunsBase;
+extern "C" char fAVDSkillExplosivesBase;
+extern "C" char fAVDSkillScienceBase;
+extern "C" char fSandboxDurationMultFurniture;
+extern "C" char fWeaponConditionRateOfFire4;
+extern "C" char fWeaponConditionJam5;
+extern "C" char fWeaponConditionSpread6;
+extern "C" char fWeaponConditionRateOfFire2;
+extern "C" char fWeaponConditionRateOfFire9;
+extern "C" char fWeaponConditionReloadJam6;
+extern "C" char fWeaponConditionReloadJam1;
+extern "C" char fWeaponConditionSpread1;
+extern "C" char fWeaponConditionSpread5;
+extern "C" char fWeaponConditionJam6;
+extern "C" char fWeaponConditionReloadJam10;
+extern "C" char fWeaponConditionReloadJam9;
+extern "C" char fWeaponConditionReloadJam8;
+extern "C" char fWeaponConditionSpread10;
+extern "C" char fWeaponConditionRateOfFire8;
+extern "C" char fWeaponConditionReloadJam7;
+extern "C" char fWeaponConditionJam2;
+extern "C" char fWeaponConditionRateOfFire3;
+extern "C" char fWeaponConditionReloadJam2;
+extern "C" char fWeaponConditionRateOfFire7;
+extern "C" char fWeaponConditionReloadJam5;
+extern "C" char fWeaponConditionReloadJam4;
+extern "C" char fWeaponConditionSpread3;
+extern "C" char fWeaponConditionJam9;
+extern "C" char fWeaponConditionRateOfFire1;
+extern "C" char fWeaponConditionRateOfFire5;
+extern "C" char fWeaponConditionJam10;
+extern "C" char fWeaponConditionRateOfFire10;
+extern "C" char fWeaponConditionSpread8;
+extern "C" char fWeaponConditionJam8;
+extern "C" char fWeaponConditionSpread7;
+extern "C" char fWeaponConditionJam3;
+extern "C" char fWeaponConditionJam4;
+extern "C" char fWeaponConditionSpread2;
+extern "C" char fWeaponConditionJam7;
+extern "C" char fWeaponConditionRateOfFire6;
+extern "C" char fWeaponConditionSpread9;
+extern "C" char fWeaponConditionSpread4;
+extern "C" char fWeaponConditionReloadJam3;
+extern "C" char fWeaponConditionJam1;
+extern "C" char fDiffMultHPToPCVH;
+extern "C" char fDiffMultXPE;
+extern "C" char fDiffMultHPByPCVH;
+extern "C" char fDiffMultHPToPCVE;
+extern "C" char fDiffMultHPToPCH;
+extern "C" char fDiffMultXPH;
+extern "C" char fDiffMultHPByPCN;
+extern "C" char fDiffMultHPToPCE;
+extern "C" char fDiffMultXPVH;
+extern "C" char fDiffMultHPByPCVE;
+extern "C" char fDiffMultHPByPCE;
+extern "C" char fDiffMultHPByPCH;
+extern "C" char fDiffMultXPN;
+extern "C" char fDiffMultXPVE;
+extern "C" char fDiffMultHPToPCN;
+extern "C" char sSexMale;
+extern "C" char sSexFemalePossessive;
+extern "C" char sSexFemale;
+extern "C" char sSexMalePronoun;
+extern "C" char sSexFemalePronoun;
+extern "C" char sSexMalePossessive;
+extern "C" char sActionPointsReload;
+extern "C" char fActionPointsAttackThrown;
+extern "C" char fActionPointsAttackUnarmed;
+extern "C" char sActionPointsCrouch;
+extern "C" char fActionPointsAttackPistol;
+extern "C" char fActionPointsCrouch;
+extern "C" char fActionPointsSwitchWeapon;
+extern "C" char fActionPointsAttackLauncher;
+extern "C" char fActionPointsStand;
+extern "C" char fActionPointsReload;
+extern "C" char sActionPointsThrow;
+extern "C" char fActionPointsAttackHandle;
+extern "C" char fActionPointsToggleWeaponDrawn;
+extern "C" char sActionPointsToggleWeaponDrawn;
+extern "C" char sActionPointsHeal;
+extern "C" char sActionPointsDrop;
+extern "C" char fActionPointsAttackTwoHandMelee;
+extern "C" char sActionPointsPunch;
+extern "C" char sActionPointsStand;
+extern "C" char fActionPointsAttackGrenade;
+extern "C" char fActionPointsAttackMine;
+extern "C" char fActionPointsHeal;
+extern "C" char sActionPointsShoot;
+extern "C" char fActionPointsAttackOneHandMelee;
+extern "C" char sActionPointsSwitchWeapon;
+extern "C" char fActionPointsAttackRifle;
+extern "C" char sActionPointsAttack;
+extern "C" char iXPRewardSpeechChallengeAverage;
+extern "C" char iXPRewardSpeechChallengeHard;
+extern "C" char iXPRewardPickLockEasy;
+extern "C" char iXPRewardKillOpponentAverage;
+extern "C" char iXPRewardKillNPCVeryEasy;
+extern "C" char iXPLevelPickLockHard;
+extern "C" char iXPLevelSpeechChallengeHard;
+extern "C" char iXPLevelPickLockEasy;
+extern "C" char iXPRewardKillNPCEasy;
+extern "C" char iXPLevelKillCreatureEasy;
+extern "C" char iXPRewardPickLockVeryHard;
+extern "C" char iXPLevelHackComputerAverage;
+extern "C" char iXPRewardSpeechChallengeVeryHard;
+extern "C" char iXPLevelPickLockAverage;
+extern "C" char iXPRewardPickLockHard;
+extern "C" char iXPRewardSpeechChallengeVeryEasy;
+extern "C" char iXPLevelKillCreatureVeryHard;
+extern "C" char iXPLevelKillCreatureAverage;
+extern "C" char iXPRewardSpeechChallengeEasy;
+extern "C" char iXPRewardKillNPCAverage;
+extern "C" char iXPRewardHackComputerHard;
+extern "C" char iXPRewardKillOpponentVeryEasy;
+extern "C" char iXPRewardHackComputerEasy;
+extern "C" char iXPRewardKillNPCVeryHard;
+extern "C" char iXPRewardKillNPCHard;
+extern "C" char iXPRewardKillOpponentHard;
+extern "C" char iXPLevelPickLockVeryEasy;
+extern "C" char iXPLevelKillCreatureVeryEasy;
+extern "C" char iXPRewardHackComputerVeryHard;
+extern "C" char iXPRewardPickLockVeryEasy;
+extern "C" char iXPRewardHackComputerAverage;
+extern "C" char iXPRewardHackComputerVeryEasy;
+extern "C" char iXPLevelPickLockVeryHard;
+extern "C" char iXPRewardKillOpponentEasy;
+extern "C" char iXPLevelHackComputerHard;
+extern "C" char iXPRewardPickLockAverage;
+extern "C" char iXPLevelSpeechChallengeAverage;
+extern "C" char iXPLevelHackComputerEasy;
+extern "C" char iXPLevelKillCreatureHard;
+extern "C" char iXPRewardKillOpponentVeryHard;
+extern "C" char iXPLevelKillNPCHard;
+extern "C" char iXPLevelSpeechChallengeVeryHard;
+extern "C" char iXPLevelKillNPCVeryHard;
+extern "C" char iXPLevelKillNPCVeryEasy;
+extern "C" char iXPLevelKillNPCEasy;
+extern "C" char iXPLevelHackComputerVeryEasy;
+extern "C" char iXPLevelKillNPCAverage;
+extern "C" char iXPLevelHackComputerVeryHard;
+extern "C" char iXPLevelSpeechChallengeVeryEasy;
+extern "C" char iXPLevelSpeechChallengeEasy;
+extern "C" char sCrimeTypeAttack;
+extern "C" char sCrimeTypePickpocket;
+extern "C" char sCrimeTypeSteal;
+extern "C" char sCrimeTypeMurder;
+extern "C" char sCrimeTypeTrespass;
+extern "C" char sSkillLevelApprentice;
+extern "C" char sSkillLevelJourneyman;
+extern "C" char sSkillLevelMaster;
+extern "C" char sSkillLevelNovice;
+extern "C" char sSkillLevelExpert;
+
+int g_iLastConsoleCommandOpcode[4] = {461, 0, 0, 0}; // 0x011908f0
+const void* g_scriptCommands[6402] = {
+    (void*)str_UnusedFunction0, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4096, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, 0, (void*)StandardCompile,
+    0, 0, (void*)str_GetDistance, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4097, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_ObjectReferenceID_0118d33c,
+    (void*)Cmd_GetDistance_Execute, (void*)StandardCompile, (void*)GetDistanceConditionFunction, 0,
+    (void*)str_AddItem, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4098, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30001, (void*)&table_ObjectID_0118d3e4, (void*)Cmd_AddItem_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetEssential, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4099, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_ActorBase_0118d894,
+    (void*)Cmd_SetEssential_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_Rotate, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4100, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20001, (void*)&table_Axis_0118d510, (void*)Cmd_Rotate_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetLocked, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4101, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetLockedFunction, (void*)StandardCompile, (void*)GetLockedConditionFunction, 0,
+    (void*)str_GetPos, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4102, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Axis_0118d504, (void*)InvokeScriptFunction, (void*)StandardCompile,
+    (void*)GetPosConditionFunction, 0, (void*)str_SetPos, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4103, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20001, (void*)&table_Axis_0118d528,
+    (void*)Cmd_SetPos_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetAngle, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4104, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Axis_0118d504, (void*)GetAngleFunction, (void*)StandardCompile,
+    (void*)GetAngleConditionFunction, 0, (void*)str_SetAngle, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4105, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20001, (void*)&table_Axis_0118d528,
+    (void*)SetAngleFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetStartingPos, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4106, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Axis_0118d504, (void*)GetStartingPosFunction, (void*)StandardCompile,
+    (void*)GetStartingPosConditionFunction, 0, (void*)str_GetStartingAngle, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4107, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Axis_0118d504,
+    (void*)GetStartingAngleFunction, (void*)StandardCompile, (void*)GetStartingAngleConditionFunction, 0,
+    (void*)str_GetSecondsPassed, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4108, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)GetSecondsPassedFunction, (void*)StandardCompile,
+    (void*)GetSecondsPassedConditionFunction, 0, (void*)str_Activate, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4109, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20001, (void*)&table_ObjectReferenceID_0118d354,
+    (void*)ActivateFunction, (void*)StandardCompile, 0, (void*)256,
+    (void*)str_GetActorValue, (void*)str_GetAV, (void*)4110, (void*)str_GetAnActorValuePlayerGetavLuck,
+    (void*)0x10001, (void*)&table_ActorValue_0118d540, (void*)Cmd_GetActorValue_Execute, (void*)StandardCompile,
+    (void*)GetActorValueConditionFunction, 0, (void*)str_SetActorValue, (void*)str_SetAV,
+    (void*)4111, (void*)str_SetAnActorValuePlayerSetavLuck75, (void*)0x20001, (void*)&table_ActorValue_0118d54c,
+    (void*)Cmd_SetActorValue_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ModActorValue, (void*)str_ModAV, (void*)4112, (void*)str_ModifyAnActorValuePlayerModavLuck10,
+    (void*)0x20001, (void*)&table_ActorValue_0118d54c, (void*)Cmd_ModActorValue_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetAtStart, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4113, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)SetAtStartFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetCurrentTime, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4114, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)GetCurrentTimeFunction, (void*)StandardCompile,
+    (void*)GetCurrentTimeConditionFunction, 0, (void*)str_PlayGroup, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4115, (void*)str_IEPlayGroupSEQNAME1, (void*)0x20001, (void*)&table_AnimationGroup_0118d588,
+    (void*)PlayGroupFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_LoopGroup, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4116, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30001, (void*)&table_AnimationGroup_0118d5a0, (void*)LoopGroupFunction, (void*)StandardCompile,
+    0, 0, (void*)str_SkipAnim, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4117, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)SkipAnimFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_StartCombat, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4118, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Actor_0118d5c4, (void*)StartCombatFunction, (void*)StandardCompile,
+    0, 0, (void*)str_StopCombat, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4119, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_StopCombat_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetScale, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4120, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)ExecuteGetScaleCommand, (void*)StandardCompile,
+    (void*)GetScaleConditionFunction, 0, (void*)str_IsMoving, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4121, (void*)str_IsTheActorMoving, (void*)1, 0,
+    (void*)GetIsMovingFunction, (void*)StandardCompile, (void*)GetIsMovingConditionFunction, 0,
+    (void*)str_IsTurning, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4122, (void*)str_IsTheActorTurning,
+    (void*)1, 0, (void*)GetIsTurningFunction, (void*)StandardCompile,
+    (void*)GetIsTurningConditionFunction_Class, 0, (void*)str_GetLineOfSight, (void*)str_GetLOS,
+    (void*)4123, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_ObjectReferenceID_0118d33c,
+    (void*)GetLOSFunction, (void*)StandardCompile, (void*)GetLOSConditionFunction, 0,
+    (void*)str_AddSpell, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4124, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_SpellItem_0118d618, (void*)AddSpellFunction, (void*)StandardCompile,
+    0, 0, (void*)str_RemoveSpell, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4125, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_SpellItem_0118d618,
+    (void*)RemoveSpellFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_Cast, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4126, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20001, (void*)&table_MagicItem_0118d624, (void*)Cmd_Default_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetButtonPressed, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4127, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_GetButtonPressed_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetInSameCell, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4128, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_ObjectReferenceID_0118d33c, (void*)GetInSameCell, (void*)StandardCompile,
+    (void*)GetInSameCellConditionFunction, 0, (void*)&str_Enable, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4129, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_IntegerOptional_0118d120,
+    (void*)EnableFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_Disable, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4130, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_IntegerOptional_0118d120, (void*)DisableFunction, (void*)StandardCompile,
+    0, 0, (void*)str_GetDisabled, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4131, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetDisabledFunction, (void*)StandardCompile, (void*)GetDisabledConditionFunction, 0,
+    (void*)str_MenuMode, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4132, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_IntegerOptional_0118d120, (void*)EvaluateParsedScriptFunction, (void*)StandardCompile,
+    (void*)GetMenuModeConditionFunction, 0, (void*)str_PlaceAtMe, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4133, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x40001, (void*)&table_ObjectID_0118d474,
+    (void*)Cmd_PlaceAtMe_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_PlaySound, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4134, (void*)str_PlayA2DSoundOptional1ToIndicateA,
+    (void*)0x20000, (void*)&table_Sound_0118d660, (void*)Cmd_PlaySound_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetDisease, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4135, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetDisease, (void*)StandardCompile, (void*)GetDiseaseConditionFunction, 0,
+    (void*)str_GetVampire, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4136, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetVampire, (void*)StandardCompile,
+    (void*)GetVampireConditionFunction, 0, (void*)str_GetClothingValue, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4137, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetClothingValue, (void*)StandardCompile, (void*)GetClothingValueConditionFunction, 0,
+    (void*)str_SameFaction, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4138, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Actor_0118d5c4, (void*)SameFaction, (void*)StandardCompile,
+    (void*)SameFactionConditionFunction, 0, (void*)str_SameRace, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4139, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Actor_0118d5c4,
+    (void*)SameRace, (void*)StandardCompile, (void*)SameRaceConditionFunction, 0,
+    (void*)str_SameSex, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4140, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Actor_0118d5c4, (void*)SameSex, (void*)StandardCompile,
+    (void*)SameSexConditionFunction, 0, (void*)str_GetDetected, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4141, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Actor_0118d5c4,
+    (void*)GetDetected, (void*)StandardCompile, (void*)GetDetectedConditionFunction, 0,
+    (void*)str_GetDead, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4142, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetDead, (void*)StandardCompile,
+    (void*)GetDeadConditionFunction, 0, (void*)str_GetItemCount, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4143, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_ObjectID_0118d300,
+    (void*)GetItemCount, (void*)StandardCompile, (void*)GetItemCountConditionFunction, 0,
+    (void*)str_GetGold, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4144, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetGold_Execute, (void*)StandardCompile,
+    (void*)GetGoldConditionFunction, 0, (void*)str_GetSleeping, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4145, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_GetSleeping_Execute, (void*)StandardCompile, (void*)GetSleepingConditionFunction, 0,
+    (void*)str_GetTalkedToPC, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4146, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetTalkedToPC, (void*)StandardCompile,
+    (void*)GetTalkedToPCConditionFunction, 0, (void*)&kDataBlock_0104142c, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4147, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x50001, (void*)&table_Topic_0118da8c,
+    (void*)Cmd_Say_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SayTo, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4148, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x40001, (void*)&table_Actor_0118dac8, (void*)SayToFunction, (void*)StandardCompile,
+    0, 0, (void*)str_GetScriptVariable, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4149, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_ObjectReferenceID_0118d69c,
+    0, (void*)StandardCompile, (void*)Cmd_Shared_Eval, 0,
+    (void*)str_StartQuest, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4150, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Quest_0118d6cc, (void*)StartQuestFunction, (void*)StandardCompile,
+    0, 0, (void*)str_StopQuest, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4151, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Quest_0118d6cc,
+    (void*)StopQuestFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetQuestRunning, (void*)str_GetQR, (void*)4152, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Quest_0118d6cc, (void*)GetQuestRunning, (void*)StandardCompile,
+    (void*)GetQuestRunningConditionFunction, 0, (void*)str_SetStage, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4153, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Quest_0118d72c,
+    (void*)SetStageFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetStage, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4154, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Quest_0118d6cc, (void*)GetStage, (void*)StandardCompile,
+    (void*)GetStageConditionFunction, 0, (void*)str_GetStageDone, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4155, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Quest_0118d72c,
+    (void*)GetStageDone, (void*)StandardCompile, (void*)GetStageDoneConditionFunction, 0,
+    (void*)str_GetFactionRankDifference, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4156, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20001, (void*)&table_Faction_0118d7c8, (void*)GetFactionRankDifference, (void*)StandardCompile,
+    (void*)GetFactionRankDifferenceConditionFunction, 0, (void*)str_GetAlarmed, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4157, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetAlarmed, (void*)StandardCompile, (void*)GetAlarmedConditionFunction, 0,
+    (void*)str_IsRaining, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4158, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)GetIsRaining, (void*)StandardCompile,
+    (void*)GetIsRainingConditionFunction, 0, (void*)str_GetAttacked, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4159, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetAttacked, (void*)StandardCompile, (void*)Script_GetAttackedConditionFunction, 0,
+    (void*)str_GetIsCreature, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4160, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetIsCreature, (void*)StandardCompile,
+    (void*)GetIsCreatureConditionFunction, (void*)1, (void*)str_GetLockLevel, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4161, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetLockLevelFunction, (void*)StandardCompile, (void*)GetLockLevelConditionFunction, 0,
+    (void*)str_GetShouldAttack, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4162, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Actor_0118d5c4, (void*)GetShouldAttack, (void*)StandardCompile,
+    (void*)GetShouldAttackConditionFunction, 0, (void*)str_GetInCell, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4163, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Cell_0118d744,
+    (void*)GetInCell, (void*)StandardCompile, (void*)GetInCellConditionFunction, 0,
+    (void*)str_GetIsClass, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4164, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Class_0118d798, (void*)Cmd_GetIsClass_Execute, (void*)StandardCompile,
+    (void*)GetIsClassConditionFunction, (void*)1, (void*)str_GetIsRace, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4165, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Race_0118d828,
+    (void*)Cmd_GetIsRace_Execute, (void*)StandardCompile, (void*)GetIsRaceConditionFunction, (void*)1,
+    (void*)str_GetIsSex, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4166, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Sex_0118d834, (void*)Cmd_GetIsSex_Execute, (void*)StandardCompile,
+    (void*)GetIsSexConditionFunction, (void*)1, (void*)str_GetInFaction, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4167, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Faction_0118d7a4,
+    (void*)GetInFaction, (void*)StandardCompile, (void*)GetInFactionConditionFunction, (void*)1,
+    (void*)str_GetIsID, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4168, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_ObjectID_0118d324, (void*)GetIsID, (void*)StandardCompile,
+    (void*)GetIsIDConditionFunction, (void*)1, (void*)str_GetFactionRank, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4169, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Faction_0118d7a4,
+    (void*)GetFactionRank, (void*)StandardCompile, (void*)GetFactionRankConditionFunction, (void*)1,
+    (void*)str_GetGlobalValue, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4170, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Global_0118d81c, (void*)GetGlobalValue, (void*)StandardCompile,
+    (void*)GetGlobalValueConditionFunction, 0, (void*)str_IsSnowing, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4171, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)GetIsSnowing, (void*)StandardCompile, (void*)GetIsSnowingConditionFunction, 0,
+    (void*)str_GetDisposition, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4172, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Actor_0118d5c4, (void*)GetDisposition, (void*)StandardCompile,
+    (void*)GetDispositionConditionFunction, 0, (void*)str_GetRandomPercent, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4173, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)GetRandomPercent, (void*)StandardCompile, (void*)GetRandomPercentConditionFunction, 0,
+    (void*)str_StreamMusic, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4174, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_String_0118d000, (void*)Cmd_StreamMusic_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetQuestVariable, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4175, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Quest_0118d858,
+    0, (void*)StandardCompile, (void*)Cmd_Shared_Eval, 0,
+    (void*)str_GetLevel, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4176, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetLevel, (void*)StandardCompile,
+    (void*)GetLevelConditionFunction, 0, (void*)str_GetArmorRating, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4177, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetArmorRating, (void*)StandardCompile, (void*)GetArmorRatingConditionFunction, 0,
+    (void*)str_RemoveItem, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4178, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30001, (void*)&table_ObjectID_0118d3e4, (void*)Cmd_RemoveItem_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ModDisposition, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4179, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20001, (void*)&table_Actor_0118d600,
+    (void*)ModDisposition, (void*)StandardCompile, 0, 0,
+    (void*)str_GetDeadCount, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4180, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_ActorBase_0118d888, (void*)GetDeadCount, (void*)StandardCompile,
+    (void*)GetDeadCountConditionFunction, 0, (void*)str_ShowMap, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4181, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_MapMarker_0118d870,
+    (void*)ShowMap, (void*)StandardCompile, 0, 0,
+    (void*)str_StartConversation, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4182, (void*)str_StartAConversationBob,
+    (void*)0x60001, (void*)&table_TESObjectREFR_0118dd38, (void*)Cmd_StartConversation_Execute, (void*)StandardCompile,
+    0, 0, (void*)sInventoryDrop_default, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4183, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20001, (void*)&table_ObjectID_0118d3cc,
+    (void*)Cmd_Drop_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_AddTopic, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4184, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Topic_0118d648, (void*)AddTopicFunction, (void*)StandardCompile,
+    0, 0, (void*)str_ShowMessage, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4185, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Message_0118df84,
+    (void*)Cmd_ShowMessage_Execute, (void*)MessageCompile, 0, 0,
+    (void*)str_SetAlert, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4186, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Integer_0118d108, (void*)SetAlertFunction, (void*)StandardCompile,
+    0, 0, (void*)str_GetIsAlerted, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4187, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetAlertFunction, (void*)StandardCompile, (void*)GetAlertConditionFunction, 0,
+    (void*)str_Look, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4188, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20001, (void*)&table_ObjectReferenceID_0118e008, (void*)LookFunction, (void*)StandardCompile,
+    0, 0, (void*)str_StopLook, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4189, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)StopLookFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_EvaluatePackage, (void*)&kDataBlock_01041188, (void*)4190, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)EvaluatePackageFunction, (void*)StandardCompile,
+    0, 0, (void*)str_SendAssaultAlarm, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4191, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_ActorOptional_0118dfb4,
+    (void*)Cmd_SendAssaultAlarm_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_EnablePlayerControls, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4192, (void*)str_7Optional01ValuesMovementPipboy,
+    (void*)0x70000, (void*)&table_IntegerOptional_0118d168, (void*)EnablePlayerControlsFunction, (void*)StandardCompile,
+    0, 0, (void*)str_DisablePlayerControls, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4193, (void*)str_7Optional01ValuesMovementPipboy, (void*)0x70000, (void*)&table_IntegerOptional_0118d168,
+    (void*)DisablePlayerControlsFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetPlayerControlsDisabled, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4194, (void*)str_7Optional01ValuesMovementPipboy,
+    (void*)0x70000, (void*)&table_IntegerOptional_0118d168, (void*)GetPlayerControlsDisabledFunction, (void*)StandardCompile,
+    (void*)GetPlayerControlsDisabledConditionFunction, 0, (void*)str_GetHeadingAngle, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4195, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_ObjectReferenceID_0118d33c,
+    (void*)GetHeadingAngleFunction, (void*)StandardCompile, (void*)GetHeadingAngleConditionFunction, 0,
+    (void*)str_PickIdle, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4196, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)PickIdleFunction, (void*)StandardCompile,
+    0, 0, (void*)str_IsWeaponOut, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4197, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_IsWeaponOut_Execute, (void*)StandardCompile, (void*)IsWeaponOutConditionFunction, 0,
+    (void*)str_IsTorchOut, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4198, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)ExecuteEvalIfReferencePresent, (void*)StandardCompile,
+    (void*)Cmd_Shared_Eval_005a2a50, 0, (void*)str_IsShieldOut, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4199, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)ExecuteEvalIfReferencePresent, (void*)StandardCompile, (void*)Cmd_Shared_Eval_005a2a50, 0,
+    (void*)str_CreateDetectionEvent, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4200, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30001, (void*)&table_TESObjectREFR_0118dfd8, (void*)Cmd_CreateDetectionEvent_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_IsActionRef, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4201, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_ObjectReferenceID_0118d33c,
+    (void*)IsActionRefFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_IsFacingUp, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4202, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_IsFacingUp_Execute, (void*)StandardCompile,
+    (void*)IsFacingUpConditionFunction, 0, (void*)str_GetKnockedState, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4203, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_GetKnockedState_Execute, (void*)StandardCompile, (void*)GetKnockedStateConditionFunction, 0,
+    (void*)str_GetWeaponAnimType, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4204, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetWeaponAnimType_Execute, (void*)StandardCompile,
+    (void*)GetWeaponAnimTypeConditionFunction, 0, (void*)str_IsWeaponSkillType, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4205, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_ActorValue_0118d540,
+    (void*)Cmd_IsWeaponSkillType_Execute, (void*)StandardCompile, (void*)IsWeaponSkillTypeConditionFunction, 0,
+    (void*)str_GetCurrentAIPackage, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4206, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetCurrentAIPackage_Execute, (void*)StandardCompile,
+    (void*)GetCurrentAIPackageConditionFunction, 0, (void*)str_IsWaiting, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4207, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_IsWaiting_Execute, (void*)StandardCompile, (void*)IsWaitingConditionFunction, 0,
+    (void*)str_IsIdlePlaying, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4208, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)IsIdlePlayingFunction, (void*)StandardCompile,
+    (void*)IsIdlePlayingConditionFunction, 0, (void*)str_CompleteQuest, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4209, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Quest_0118d6cc,
+    (void*)CompleteQuestFunction, (void*)StandardCompile, 0, 0,
+    (void*)sMagicEffectItemLock_default, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4210, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20001, (void*)&table_IntegerOptional_0118dcd8, (void*)LockFunction, (void*)StandardCompile,
+    0, 0, (void*)str_UnLock, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4211, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_IntegerOptional_0118d120,
+    (void*)UnlockFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetMinorCrimeCount, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4212, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetMinorCrimeCount_Execute, (void*)StandardCompile,
+    (void*)GetMinorCrimeCountConditionFunction, 0, (void*)str_GetMajorCrimeCount, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4213, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_GetMajorCrimeCount_Execute, (void*)StandardCompile, (void*)GetMajorCrimeCountConditionFunction, 0,
+    (void*)str_GetActorAggroRadiusViolated, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4214, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetActorAggroRadiusViolated_Execute, (void*)StandardCompile,
+    (void*)GetAggroRadiusViolatedConditionFunction, 0, (void*)str_GetCrimeKnown, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4215, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x30001, (void*)&table_CrimeType_0118d900,
+    (void*)GetCrimeKnownFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_SetEnemy, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4216, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x40000, (void*)&table_Faction_0118df24, (void*)SetEnemyFunction, (void*)StandardCompile,
+    0, 0, (void*)str_SetAlly, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4217, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x40000, (void*)&table_Faction_0118df24,
+    (void*)SetAllyFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetCrime, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4218, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20001, (void*)&table_Actor_0118d99c, (void*)GetCrimeFunction, (void*)StandardCompile,
+    (void*)GetCrimeConditionFunction, 0, (void*)str_IsGreetingPlayer, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4219, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_IsGreetingPlayer_Execute, (void*)StandardCompile, (void*)IsGreetingPlayerConditionFunction, 0,
+    (void*)str_StartMisterSandMan, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4220, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Actor_0118d5c4, (void*)StartSandmanFunction, (void*)StandardCompile,
+    0, 0, (void*)str_IsGuard, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4221, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)IsGuard, (void*)StandardCompile, (void*)IsGuardConditionFunction, (void*)1,
+    (void*)str_StartCannibal, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4222, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Actor_0118d5c4, (void*)StartCannibalFunction, (void*)StandardCompile,
+    0, 0, (void*)str_HasBeenEaten, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4223, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)HasBeenEatenFunction, (void*)StandardCompile, (void*)HasBeenEatenConditionFunction, 0,
+    (void*)str_GetFatiguePercentage, (void*)str_GetFatigue, (void*)4224, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetFatiguePercentage_Execute, (void*)StandardCompile,
+    (void*)GetFatiguePercentageConditionFunction, 0, (void*)str_GetPCIsClass, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4225, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Class_0118d798,
+    (void*)GetPCIsClass, (void*)StandardCompile, (void*)GetPCIsClassConditionFunction, 0,
+    (void*)str_GetPCIsRace, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4226, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Race_0118d828, (void*)GetPCIsRace, (void*)StandardCompile,
+    (void*)GetPCIsRaceConditionFunction, 0, (void*)str_GetPCIsSex, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4227, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Sex_0118d834,
+    (void*)GetPCIsSex, (void*)StandardCompile, (void*)GetPCIsSexConditionFunction, 0,
+    (void*)str_GetPCInFaction, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4228, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Faction_0118d7a4, (void*)GetPCInFaction, (void*)StandardCompile,
+    (void*)GetPCInFactionConditionFunction, 0, (void*)str_SameFactionAsPC, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4229, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)SameFactionAsPC, (void*)StandardCompile, (void*)SameFactionAsPCConditionFunction, 0,
+    (void*)str_SameRaceAsPC, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4230, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)SameRaceAsPC, (void*)StandardCompile,
+    (void*)SameRaceAsPCConditionFunction, 0, (void*)str_SameSexAsPC, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4231, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)SameSexAsPC, (void*)StandardCompile, (void*)SameSexAsPCConditionFunction, 0,
+    (void*)str_GetIsReference, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4232, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_ObjectReferenceID_0118d33c, (void*)GetIsRef, (void*)StandardCompile,
+    (void*)GetIsRefConditionFunction, 0, (void*)str_SetFactionRank, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4233, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20001, (void*)&table_Faction_0118d7b0,
+    (void*)SetFactionRank, (void*)StandardCompile, 0, 0,
+    (void*)str_ModFactionRank, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4234, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20001, (void*)&table_Faction_0118d7b0, (void*)ModFactionRank, (void*)StandardCompile,
+    0, 0, (void*)str_KillActor, (void*)str_Kill,
+    (void*)4235, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x30001, (void*)&table_ActorOptional_0118de04,
+    (void*)Cmd_KillActor_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ResurrectActor, (void*)str_Resurrect, (void*)4236, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_IntegerOptional_0118d120, (void*)Cmd_ResurrectActor_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_IsTalking, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4237, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)IsTalkingFunction, (void*)StandardCompile, (void*)IsTalkingConditionFunction, 0,
+    (void*)str_GetWalkSpeed, (void*)str_GetWalk, (void*)4238, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetWalkSpeed_Execute, (void*)StandardCompile,
+    (void*)GetWalkSpeedConditionFunction, 0, (void*)str_GetCurrentAIProcedure, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4239, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_GetCurrentAIProcedure_Execute, (void*)StandardCompile, (void*)GetCurrentAIProcedureConditionFunction, 0,
+    (void*)str_GetTrespassWarningLevel, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4240, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetTrespassWarningLevel_Execute, (void*)StandardCompile,
+    (void*)GetTrespassWarningLevelConditionFunction, 0, (void*)str_IsTrespassing, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4241, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_IsTrespassing_Execute, (void*)StandardCompile, (void*)IsTrespassingConditionFunction, 0,
+    (void*)str_IsInMyOwnedCell, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4242, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_IsInMyOwnedCell_Execute, (void*)StandardCompile,
+    (void*)IsInMyOwnedCellConditionFunction, 0, (void*)str_GetWindSpeed, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4243, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)GetWindSpeedFunction, (void*)StandardCompile, (void*)GetWindSpeedConditionFunction, 0,
+    (void*)str_GetCurrentWeatherPercent, (void*)str_Getweatherpct, (void*)4244, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)GetWeatherPercentFunction, (void*)StandardCompile,
+    (void*)GetWeatherPercentConditionFunction, 0, (void*)str_GetIsCurrentWeather, (void*)str_Getweather,
+    (void*)4245, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_WeatherID_0118da68,
+    (void*)GetIsCurrentWeatherFunction, (void*)StandardCompile, (void*)GetIsCurrentWeatherConditionFunction, 0,
+    (void*)str_IsContinuingPackagePCNear, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4246, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_IsContinuingPackagePCNear_Execute, (void*)StandardCompile,
+    (void*)IsContinuingPackagePCNearConditionFunction, 0, (void*)str_AddScriptPackage, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4247, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Package_0118d9d8,
+    (void*)Cmd_AddScriptPackage_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_RemoveScriptPackage, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4248, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)ExecuteRemoveScriptPackage, (void*)StandardCompile,
+    0, 0, (void*)str_CanHaveFlames, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4249, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_CanHaveFlames_Execute, (void*)StandardCompile, (void*)CanHaveFlamesConditionFunction, 0,
+    (void*)str_HasFlames, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4250, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_HasFlames_Execute, (void*)StandardCompile,
+    (void*)HasFlamesConditionFunction, 0, (void*)str_AddFlames, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4251, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)AddFlamesFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_RemoveFlames, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4252, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)RemoveFlamesFunction, (void*)StandardCompile,
+    0, 0, (void*)str_GetOpenState, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4253, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetOpenStateFunction, (void*)StandardCompile, (void*)GetOpenStateConditionFunction, 0,
+    (void*)str_MoveToMarker, (void*)str_MoveTo, (void*)4254, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x40001, (void*)&table_ObjectReferenceID_0118d36c, (void*)MoveToFunction, (void*)StandardCompile,
+    0, (void*)256, (void*)str_GetSitting, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4255, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetSitting, (void*)StandardCompile, (void*)GetSittingConditionFunction, 0,
+    (void*)str_GetFurnitureMarkerID, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4256, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetFurnitureMarkerID, (void*)StandardCompile,
+    (void*)GetFurnitureMarkerIDConditionFunction, 0, (void*)str_GetIsCurrentPackage, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4257, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Package_0118d9d8,
+    (void*)GetIsCurrentPackageFunction, (void*)StandardCompile, (void*)GetIsCurrentPackageConditionFunction, 0,
+    (void*)str_IsCurrentFurnitureRef, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4258, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_ObjectReferenceID_0118d33c, (void*)IsCurrentFurnitureRef, (void*)StandardCompile,
+    (void*)IsCurrentFurnitureRefConditionFunction, 0, (void*)str_IsCurrentFurnitureObj, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4259, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Furniture_0118d3c0,
+    (void*)IsCurrentFurnitureObj, (void*)StandardCompile, (void*)IsCurrentFurnitureObjConditionFunction, 0,
+    (void*)str_SetSize, (void*)str_CSize, (void*)4260, (void*)str_ShrinkGrowAnActorPlayerShrink00Or,
+    (void*)0x10001, (void*)&table_Float_0118d27c, (void*)Cmd_SetSize_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_RemoveMe, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4261, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_ContainerOptional_0118d8c4,
+    (void*)Cmd_RemoveMe_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_DropMe, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4262, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_DropMe_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetFactionReaction, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4263, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Faction_0118d7e0,
+    (void*)GetFactionReaction, (void*)StandardCompile, 0, 0,
+    (void*)str_SetFactionReaction, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4264, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30000, (void*)&table_Faction_0118d7f8, (void*)SetFactionReaction, (void*)StandardCompile,
+    0, 0, (void*)str_ModFactionReaction, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4265, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x30000, (void*)&table_Faction_0118d7f8,
+    (void*)ModFactionReaction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetDayOfWeek, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4266, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)GetDayOfWeekFunction, (void*)StandardCompile,
+    (void*)GetDayOfWeekConditionFunction, 0, (void*)str_IgnoreCrime, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4267, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)Cmd_IgnoreCrime_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetTalkedToPCParam, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4268, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Actor_0118d5c4, (void*)GetTalkedToPCParam, (void*)StandardCompile,
+    (void*)GetTalkedToPCConditionFunction, 0, (void*)str_RemoveAllItems, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4269, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x30001, (void*)&table_ContainerOptional_0118da20,
+    (void*)Cmd_RemoveAllItems_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_WakeUpPC, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4270, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_IntegerOptional_0118d120, (void*)WakeUpPCFunction, (void*)StandardCompile,
+    0, 0, (void*)str_IsPCSleeping, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4271, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)IsPCSleepingFunction, (void*)StandardCompile, (void*)IsPCSleepingConditionFunction, 0,
+    (void*)str_IsPCAMurderer, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4272, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)IsPCAMurdererFunction, (void*)StandardCompile,
+    (void*)IsPCAMurdererConditionFunction, 0, (void*)str_SetCombatStyle, (void*)str_Setcs,
+    (void*)4273, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_CombatStyleOptional_0118d9e4,
+    (void*)SetCombatStyleFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_PlaySound3D, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4274, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Sound_0118d654, (void*)Cmd_PlaySound3D_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SelectPlayerSpell, (void*)str_Spspell,
+    (void*)4275, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_SpellItem_0118d618,
+    (void*)SelectPlayerSpellFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetDetectionLevel, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4276, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Actor_0118d5c4, (void*)GetDetectionLevelFunction, (void*)StandardCompile,
+    (void*)GetDetectionLevelConditionFunction, 0, (void*)str_IsActorDetected, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4277, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)IsActorDetected, (void*)StandardCompile, 0, 0,
+    (void*)str_GetEquipped, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4278, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_ObjectID_0118d300, (void*)GetQuestCompletedStatus, (void*)StandardCompile,
+    (void*)GetEquippedConditionFunction, 0, (void*)str_Wait, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4279, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Package_0118d9d8,
+    (void*)ExecuteWaitCommand, (void*)StandardCompile, 0, 0,
+    (void*)str_StopWaiting, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4280, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Package_0118d9d8, (void*)Cmd_StopWaiting_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_IsSwimming, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4281, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)IsSwimming, (void*)StandardCompile, (void*)IsSwimmingConditionFunction, 0,
+    (void*)str_ScriptEffectElapsedSeconds, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4282, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_ScriptEffectElapsedSeconds_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetCellPublicFlag, (void*)str_Setpublic,
+    (void*)4283, (void*)str_SetPublicFlagOnCellSetpublicMyCell1, (void*)0x20000, (void*)&table_Cell_0118d768,
+    (void*)SetCellPublicFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetPCSleepHours, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4284, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_GetPCSleepHours_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetPCSleepHours, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4285, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_SetPCSleepHours_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetAmountSoldStolen, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4286, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_GetAmountSoldStolen_Execute, (void*)StandardCompile,
+    (void*)GetAmountStolenSoldConditionFunction, 0, (void*)str_ModAmountSoldStolen, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4287, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_ModAmountSoldStolen_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetIgnoreCrime, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4288, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_GetIgnoreCrime_Execute, (void*)StandardCompile,
+    (void*)GetIgnoreCrimeConditionFunction, 0, (void*)str_GetPCExpelled, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4289, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Faction_0118d7a4,
+    (void*)Cmd_GetPCExpelled_Execute, (void*)StandardCompile, (void*)GetPCExpelledConditionFunction, 0,
+    (void*)str_SetPCExpelled, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4290, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Faction_0118d7b0, (void*)Cmd_SetPCExpelled_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetPCFactionMurder, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4291, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Faction_0118d7a4,
+    (void*)Cmd_GetPCFactionMurder_Execute, (void*)StandardCompile, (void*)GetPCFactionMurderConditionFunction, 0,
+    (void*)str_SetPCFactionMurder, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4292, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Faction_0118d7b0, (void*)Cmd_SetPCFactionMurder_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetPCEnemyofFaction, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4293, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Faction_0118d7a4,
+    (void*)EvaluateScriptExpression, (void*)StandardCompile, (void*)GetPlayerEnemyofFactionConditionFunction, 0,
+    (void*)str_SetPCEnemyofFaction, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4294, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Faction_0118d7b0, (void*)Cmd_SetPCEnemyofFaction_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetPCFactionAttack, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4295, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Faction_0118d7a4,
+    (void*)Cmd_GetPCFactionAttack_Execute, (void*)StandardCompile, (void*)GetPCFactionAttackConditionFunction, 0,
+    (void*)str_SetPCFactionAttack, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4296, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Faction_0118d7b0, (void*)Cmd_SetPCFactionAttack_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_UnusedFunction21, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4297, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    0, (void*)StandardCompile, 0, 0,
+    (void*)str_UnusedFunction22, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4298, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, 0, (void*)StandardCompile,
+    0, 0, (void*)str_GetDestroyed, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4299, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetDestroyedFunction, (void*)StandardCompile, (void*)GetDestroyedConditionFunction, 0,
+    (void*)str_SetDestroyed, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4300, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Integer_0118d108, (void*)SetDestroyedFunction, (void*)StandardCompile,
+    0, 0, (void*)str_GetActionRef, (void*)str_GetAR,
+    (void*)4301, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetActionRefFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetSelf, (void*)&str_This, (void*)4302, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetSelfFunction, (void*)StandardCompile,
+    0, 0, (void*)str_GetContainer, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4303, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetContainerFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetForceRun, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4304, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetForceRun, (void*)StandardCompile,
+    0, 0, (void*)str_SetForceRun, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4305, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)SetForceRun, (void*)StandardCompile, 0, 0,
+    (void*)str_GetForceSneak, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4306, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetForceSneak, (void*)StandardCompile,
+    0, 0, (void*)str_SetForceSneak, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4307, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)SetForceSneak, (void*)StandardCompile, 0, 0,
+    (void*)str_AdvancePCSkill, (void*)str_AdvSkill, (void*)4308, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_ActorValue_0118d54c, (void*)Cmd_Default_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_AdvancePCLevel, (void*)str_AdvLevel,
+    (void*)4309, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_AdvancePCLevel_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_HasMagicEffect, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4310, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_MagicEffect_0118d9fc, (void*)ConvertScriptValue, (void*)StandardCompile,
+    (void*)HasMagicEffectConditionFunction, 0, (void*)str_GetDefaultOpen, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4311, (void*)str_Returns1IfThisObjectIsOpenByDefault, (void*)1, 0,
+    (void*)GetDefaultOpenFunction, (void*)StandardCompile, (void*)GetDefaultOpenConditionFunction, 0,
+    (void*)str_SetDefaultOpen, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4312, (void*)str_AValueOf1WillMakeTheObjectOpenBy,
+    (void*)0x10001, (void*)&table_Integer_0118d108, (void*)SetDefaultOpenFunction, (void*)StandardCompile,
+    0, 0, (void*)str_ShowClassMenu, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4313, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_Default_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowRaceMenu, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4314, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_ShowRaceMenu_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetAnimAction, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4315, (void*)str_ReturnTheActorsCurrentAnimAction, (void*)1, 0,
+    (void*)GetAnimActionFunction, (void*)StandardCompile, (void*)GetAnimActionConditionFunction, 0,
+    (void*)str_ShowNameMenu, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4316, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_ShowNameMenu_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetOpenState, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4317, (void*)str_AValueOf1WillMakeTheObjectOpen, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)Cmd_SetOpenState_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_UnusedFunction26, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4318, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, 0, (void*)StandardCompile,
+    0, 0, (void*)str_IsSpellTarget, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4319, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_MagicItem_0118d63c,
+    (void*)Cmd_IsSpellTarget_Execute, (void*)StandardCompile, (void*)IsSpellTargetConditionFunction, 0,
+    (void*)str_GetVATSMode, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4320, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_GetVATSMode_Execute, (void*)StandardCompile,
+    (void*)GetVATSModeConditionFunction, 0, (void*)str_GetPersuasionNumber, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4321, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)ExecuteReturnEvalResult, (void*)StandardCompile, (void*)Cmd_Shared_Eval_005a2a50, 0,
+    (void*)str_GetSandman, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4322, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetSandman_Execute, (void*)StandardCompile,
+    (void*)GetSandmanConditionFunction, 0, (void*)str_GetCannibal, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4323, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_GetCannibal_Execute, (void*)StandardCompile, (void*)GetCannibalConditionFunction, 0,
+    (void*)str_GetIsClassDefault, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4324, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Class_0118d798, (void*)Cmd_Default_Execute, (void*)StandardCompile,
+    (void*)Cmd_Shared_Eval_005a2a50, 0, (void*)str_GetClassDefaultMatch, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4325, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_Default_Execute, (void*)StandardCompile, (void*)Cmd_Shared_Eval_005a2a50, 0,
+    (void*)str_GetInCellParam, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4326, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Cell_0118d750, (void*)GetInCellParam, (void*)StandardCompile,
+    (void*)GetInCellConditionFunction, 0, (void*)str_SetInChargen, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4327, (void*)str_AValueOf1WillBeInChargen, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_SetInChargen_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetCombatTarget, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4328, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetCombatTargetFunction, (void*)StandardCompile,
+    0, 0, (void*)str_GetPackageTarget, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4329, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetPackageTargetFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowSpellMaking, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4330, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_Default_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetVatsTargetHeight, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4331, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_GetVatsTargetHeight_Execute, (void*)StandardCompile, (void*)GetVATSTargetHeightConditionFunction, 0,
+    (void*)str_SetGhost, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4332, (void*)str_AValueOf1WillMakeTheNPCActAsAGhost,
+    (void*)0x10001, (void*)&table_Integer_0118d108, (void*)SetGhostFunction, (void*)StandardCompile,
+    0, 0, (void*)str_GetIsGhost, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4333, (void*)str_Returns1IfTheActorIsActingAsAGhost, (void*)1, 0,
+    (void*)GetGhostFunction, (void*)StandardCompile, (void*)GetGhostConditionFunction, 0,
+    (void*)str_EquipItem, (void*)str_EquipObject, (void*)4334, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30001, (void*)&table_ObjectID_0118d450, (void*)EquipItemFunction, (void*)StandardCompile,
+    0, 0, (void*)str_UnequipItem, (void*)str_UnEquipObject,
+    (void*)4335, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x30001, (void*)&table_ObjectID_0118d450,
+    (void*)UnEquipItemFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_SetClass, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4336, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Class_0118d798, (void*)Cmd_SetClass_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetUnconscious, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4337, (void*)str_AValueOf1WillBeUnconscious, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)SetUnconsciousFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetUnconscious, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4338, (void*)str_Returns1IfIsUnconscious,
+    (void*)1, 0, (void*)GetUnconsciousFunction, (void*)StandardCompile,
+    (void*)GetUnconsciousConditionFunction, 0, (void*)str_SetRestrained, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4339, (void*)str_AValueOf1WillBeRestrained, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_SetRestrained_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetRestrained, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4340, (void*)str_Returns1IfIsRestrained,
+    (void*)1, 0, (void*)Cmd_GetRestrained_Execute, (void*)StandardCompile,
+    (void*)GetRestrainedConditionFunction, 0, (void*)str_ForceFlee, (void*)str_Flee,
+    (void*)4341, (void*)str_ForcesAActorToFleeIfDestinationOr, (void*)0x20001, (void*)&table_CellOptional_0118da44,
+    (void*)Cmd_ForceFlee_Execute, (void*)StandardCompile, 0, (void*)256,
+    (void*)str_GetIsUsedItem, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4342, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_ObjectID_0118d318, (void*)GetIsUsedItem, (void*)StandardCompile,
+    (void*)GetIsUsedItemConditionFunction, 0, (void*)str_GetIsUsedItemType, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4343, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_FormType_0118da5c,
+    (void*)GetIsUsedItemType, (void*)StandardCompile, (void*)GetIsUsedItemTypeConditionFunction, 0,
+    (void*)str_UnusedFunction9, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4344, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, 0, (void*)StandardCompile,
+    0, 0, (void*)str_UnusedFunction10, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4345, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    0, (void*)StandardCompile, 0, 0,
+    (void*)str_UnusedFunction11, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4346, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, 0, (void*)StandardCompile,
+    0, 0, (void*)str_UnusedFunction12, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4347, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    0, (void*)StandardCompile, 0, 0,
+    (void*)str_UnusedFunction13, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4348, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, 0, (void*)StandardCompile,
+    0, 0, (void*)str_UnusedFunction14, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4349, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    0, (void*)StandardCompile, 0, 0,
+    (void*)str_GetIsPlayableRace, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4350, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetIsPlayableRace_Execute, (void*)StandardCompile,
+    (void*)GetIsPlayableRaceConditionFunction, (void*)1, (void*)str_GetOffersServicesNow, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4351, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_GetOffersServicesNow_Execute, (void*)StandardCompile, (void*)GetOffersServiceConditionFunction, 0,
+    (void*)str_GetGameSetting, (void*)str_GetGS, (void*)4352, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_String_0118d000, (void*)Cmd_GetGameSetting_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_StopCombatAlarmOnActor, (void*)str_SCAOnActor,
+    (void*)4353, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_StopCombatAlarmOnActor_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetUsedItemLevel, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4354, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)GetUsedItemLevelFunction, (void*)StandardCompile,
+    (void*)GetUsedItemLevelConditionFunction, 0, (void*)str_GetUsedItemActivate, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4355, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)GetUsedItemActivateFunction, (void*)StandardCompile, (void*)GetUsedItemActivateConditionFunction, 0,
+    (void*)str_SetWeather, (void*)&kDataBlock_0104030c, (void*)4356, (void*)str_SetsTheActiveWeatherToTheSpecified,
+    (void*)0x20000, (void*)&table_WeatherID_0118da74, (void*)Cmd_SetWeather_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ForceTakeCover, (void*)str_TakeCover,
+    (void*)4357, (void*)str_ForcesAActorToMoveAwayFromTheTarget, (void*)0x20001, (void*)&table_Actor_0118d600,
+    (void*)Cmd_ForceTakeCover_Execute, (void*)StandardCompile, 0, (void*)256,
+    (void*)str_ModBarterGold, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4358, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Integer_0118d108, (void*)ModBarterGoldFunction, (void*)StandardCompile,
+    0, 0, (void*)str_SetBarterGold, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4359, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)SetBarterGoldFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetBarterGold, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4360, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetBarterGoldFunction, (void*)StandardCompile,
+    (void*)GetBarterGoldConditionFunction, 0, (void*)str_IsTimePassing, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4361, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_IsTimePassing_Execute, (void*)StandardCompile, (void*)IsTimePassingConditionFunction, 0,
+    (void*)str_IsPleasant, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4362, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)GetIsPleasant, (void*)StandardCompile,
+    (void*)GetIsPleasantConditionFunction, 0, (void*)str_IsCloudy, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4363, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)GetIsCloudy, (void*)StandardCompile, (void*)GetIsCloudyConditionFunction, 0,
+    (void*)str_TrapUpdate, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4364, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_Default_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetQuestObject, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4365, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Object_0118d8ac,
+    (void*)SetQuestObjectFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_ForceActorValue, (void*)str_ForceAV, (void*)4366, (void*)str_DoesModavXXXValueGetavXXXPlayer,
+    (void*)0x20001, (void*)&table_ActorValue_0118d54c, (void*)Cmd_ForceActorValue_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ModPCSkill, (void*)str_ModPCS,
+    (void*)4367, (void*)str_ModifyThePlayersSkillModpcsBlunt10, (void*)0x20000, (void*)&table_ActorValue_0118d54c,
+    (void*)Cmd_Default_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ModPCAttribute, (void*)str_ModPCA, (void*)4368, (void*)str_ModifyAnActorValueModpcaLuck10,
+    (void*)0x20000, (void*)&table_ActorValue_0118d54c, (void*)Cmd_ModPCAttribute_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_EnableFastTravel, (void*)str_EnableFast,
+    (void*)4369, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x30000, (void*)&table_Integer_0118d210,
+    (void*)Cmd_EnableFastTravel_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetArmorRatingUpperBody, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4370, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetArmorRatingUpperBody_Execute, (void*)StandardCompile,
+    (void*)GetArmorRatingUpperConditionFunction, 0, (void*)str_GetParentRef, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4371, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetParentRefFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_PlayBink, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4372, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x50000, (void*)&table_String_0118d060, (void*)Cmd_PlayBink_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetBaseActorValue, (void*)str_GetBaseAV,
+    (void*)4373, (void*)str_GetABaseActorValuePlayerGetbaseav, (void*)0x10001, (void*)&table_ActorValue_0118d540,
+    (void*)Cmd_GetBaseActorValue_Execute, (void*)StandardCompile, (void*)GetBaseActorValueConditionFunction, 0,
+    (void*)str_IsOwner, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4374, (void*)str_GetTheOwnershipOfTheRef,
+    (void*)0x10001, (void*)&table_OwnerOptional_0118daf8, (void*)Cmd_IsOwner_Execute, (void*)StandardCompile,
+    (void*)GetOwnershipConditionFunction_Class, 0, (void*)str_SetOwnership, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4375, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_OwnerOptional_0118daf8,
+    (void*)Cmd_SetOwnership_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_IsCellOwner, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4376, (void*)str_GetTheOwnershipOfTheRef,
+    (void*)0x20001, (void*)&table_Cell_0118db04, (void*)Cmd_IsCellOwner_Execute, (void*)StandardCompile,
+    (void*)GetCellOwnershipConditionFunction, 0, (void*)str_SetCellOwnership, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4377, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Cell_0118db04,
+    (void*)Cmd_SetCellOwnership_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_IsHorseStolen, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4378, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)ExecuteEvalAndSucceed, (void*)StandardCompile,
+    (void*)Cmd_Shared_Eval_005a2a50, 0, (void*)str_SetCellFullName, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4379, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Cell_0118db1c,
+    (void*)Cmd_SetCellFullName_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetActorFullName, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4380, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Message_0118df84, (void*)Cmd_SetActorFullName_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_IsLeftUp, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4381, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_IsLeftUp_Execute, (void*)StandardCompile, (void*)IsLeftUpConditionFunction, 0,
+    (void*)str_IsSneaking, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4382, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_IsSneaking_Execute, (void*)StandardCompile,
+    (void*)IsSneakingConditionFunction, 0, (void*)str_IsRunning, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4383, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_IsRunning_Execute, (void*)StandardCompile, (void*)IsRunningConditionFunction, 0,
+    (void*)str_GetFriendHit, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4384, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetFriendHit_Execute, (void*)StandardCompile,
+    (void*)GetFriendHitConditionFunction, 0, (void*)str_IsInCombat, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4385, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)IsInCombatFunction, (void*)StandardCompile, (void*)IsInCombatConditionFunction, 0,
+    (void*)str_SetPackDuration, (void*)str_SPDur, (void*)4386, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Float_0118d27c, (void*)SetPackageDurationFunction, (void*)StandardCompile,
+    0, 0, (void*)str_PlayMagicShaderVisuals, (void*)&kDataBlock_0103ff7c,
+    (void*)4387, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20001, (void*)&table_EffectShaderID_0118db4c,
+    (void*)PlayMagicShader, (void*)StandardCompile, 0, 0,
+    (void*)str_PlayMagicEffectVisuals, (void*)&kDataBlock_0103ff60, (void*)4388, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20001, (void*)&table_MagicEffect_0118db34, (void*)PlayMagicEffect, (void*)StandardCompile,
+    0, 0, (void*)str_StopMagicShaderVisuals, (void*)&kDataBlock_0103ff44,
+    (void*)4389, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_EffectShaderID_0118db4c,
+    (void*)StopMagicShader, (void*)StandardCompile, 0, 0,
+    (void*)str_StopMagicEffectVisuals, (void*)&kDataBlock_0103ff28, (void*)4390, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_MagicEffect_0118db34, (void*)StopMagicEffect, (void*)StandardCompile,
+    0, 0, (void*)str_ResetInterior, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4391, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Cell_0118d744,
+    (void*)ResetCellFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_IsAnimPlaying, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4392, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_AnimationGroup_0118d57c, (void*)IsAnimPlayingFunction, (void*)StandardCompile,
+    0, 0, (void*)str_SetActorAlpha, (void*)&kDataBlock_0103fef4,
+    (void*)4393, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Float_0118d27c,
+    (void*)SetActorAlpha, (void*)StandardCompile, 0, 0,
+    (void*)str_EnableLinkedPathPoints, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4394, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_Default_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_DisableLinkedPathPoints, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4395, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_Default_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_IsInInterior, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4396, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)IsInInteriorFunction, (void*)StandardCompile,
+    (void*)IsInInteriorConditionFunction, 0, (void*)str_ForceWeather, (void*)&kDataBlock_0103fea0,
+    (void*)4397, (void*)str_ForcesTheActiveWeatherToTheSpecified, (void*)0x20000, (void*)&table_WeatherID_0118da74,
+    (void*)Cmd_ForceWeather_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ToggleActorsAI, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4398, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)ToggleActorAI, (void*)StandardCompile,
+    0, 0, (void*)str_IsActorsAIOff, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4399, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)IsActorsAIOff, (void*)StandardCompile, 0, 0,
+    (void*)str_IsWaterObject, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4400, (void*)str_WaterConditionUsedForDrinking,
+    (void*)1, 0, (void*)Cmd_IsWaterObject_Execute, (void*)StandardCompile,
+    (void*)IsWaterObjectConditionFunction, 0, (void*)str_UnusedFunction15, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4401, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    0, (void*)StandardCompile, 0, 0,
+    (void*)str_IsActorUsingATorch, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4402, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_IsActorUsingATorch_Execute, (void*)StandardCompile,
+    (void*)IsActorUsingATorchConditionFunction, 0, (void*)str_SetLevel, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4403, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x40001, (void*)&table_Integer_0118dcf0,
+    (void*)SetLevelFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_ResetFallDamageTimer, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4404, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_ResetFallDamageTimer_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_IsXBox, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4405, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_IsXBox_Execute, (void*)StandardCompile, (void*)IsXboxConditionFunction, 0,
+    (void*)str_GetInWorldspace, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4406, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_WorldSpace_0118dd20, (void*)GetInWorldspace, (void*)StandardCompile,
+    (void*)GetInWorldspaceConditionFunction, 0, (void*)str_ModPCMiscStat, (void*)str_ModPCMS,
+    (void*)4407, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_MiscellaneousStat_0118de4c,
+    (void*)ModPCMiscStat, (void*)StandardCompile, 0, 0,
+    (void*)str_GetPCMiscStat, (void*)str_GetPCMS, (void*)4408, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_MiscellaneousStat_0118de40, (void*)GetPCMiscStat, (void*)StandardCompile,
+    (void*)GetPCMiscStatConditionFunction, 0, (void*)str_IsActorEvil, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4409, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)IsActorEvilFunction, (void*)StandardCompile, (void*)IsActorEvilConditionFunction, (void*)1,
+    (void*)str_IsActorAVictim, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4410, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)IsActorVictimFunction, (void*)StandardCompile,
+    (void*)IsActorVictimConditionFunction, 0, (void*)str_GetTotalPersuasionNumber, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4411, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)ExecuteReturnEvalResult, (void*)StandardCompile, (void*)Cmd_Shared_Eval_005a2a50, 0,
+    (void*)str_SetScale, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4412, (void*)str_SetTheScaleOfAnObject,
+    (void*)0x10001, (void*)&table_Float_0118d27c, (void*)Cmd_SetScale_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ModScale, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4413, (void*)str_ModifyTheScaleOfAnObject, (void*)0x10001, (void*)&table_Float_0118d27c,
+    (void*)ModScaleFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetIdleDoneOnce, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4414, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)GetIdleDoneOnceFunction, (void*)StandardCompile,
+    (void*)GetIdleDoneOnceConditionFunction, 0, (void*)str_KillAllActors, (void*)str_Killall,
+    (void*)4415, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_ActorOptional_0118d8d0,
+    (void*)Cmd_KillAllActors_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetNoRumors, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4416, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetNoRumorsFunction, (void*)StandardCompile,
+    (void*)GetNoRumorsConditionFunction, 0, (void*)str_SetNoRumors, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4417, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)SetNoRumorsFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_Dispel, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4418, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_MagicItem_0118d63c, (void*)Cmd_Dispel_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_WhichServiceMenu, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4419, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)GetWhichServiceFunction, (void*)StandardCompile, (void*)Cmd_WhichServiceMenu_Eval, 0,
+    (void*)str_TriggerHitShader, (void*)&kDataBlock_0103fc6c, (void*)4420, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_FloatOptional_0118d2a0, (void*)TriggerHitShaderFunction, (void*)StandardCompile,
+    0, 0, (void*)str_FunctionUnused16, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4421, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    0, (void*)StandardCompile, 0, 0,
+    (void*)str_Reset3DState, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4422, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Reset3DStateFunction, (void*)StandardCompile,
+    0, 0, (void*)str_IsRidingHorse, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4423, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)IsActorRidingHorseFunction, (void*)StandardCompile, (void*)IsActorRidingHorseConditionFunction, 0,
+    (void*)str_DispelAllSpells, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4424, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_DispelAllSpells_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_UnusedFunction17, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4425, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    0, (void*)StandardCompile, 0, 0,
+    (void*)str_AddAchievement, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4426, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)AddAchievement, (void*)StandardCompile,
+    0, 0, (void*)str_DuplicateAllItems, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4427, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20001, (void*)&table_ContainerOptional_0118da08,
+    (void*)Cmd_DuplicateAllItems_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_IsInDangerousWater, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4428, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)IsInDangerousWaterFunction, (void*)StandardCompile,
+    (void*)IsInDangerousWaterConditionFunction, 0, (void*)str_EssentialDeathReload, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4429, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_String_0118d000,
+    (void*)Cmd_EssentialDeathReload_Execute, (void*)MessageBoxCompile, 0, 0,
+    (void*)str_SetShowQuestItems, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4430, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)Cmd_SetShowQuestItems_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_DuplicateNPCStats, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4431, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_ActorOptional_0118d8d0,
+    (void*)Cmd_DuplicateNPCStats_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ResetHealth, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4432, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_ResetHealth_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetIgnoreFriendlyHits, (void*)str_Sifh,
+    (void*)4433, (void*)str_SetWhetherAnActorShouldIgnore, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)SetIgnoreFriendlyHitsFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetIgnoreFriendlyHits, (void*)str_Gifh, (void*)4434, (void*)str_SeeIfAnActorIsIgnoringFriendlyHits,
+    (void*)1, 0, (void*)GetIgnoreFriendlyHitsFunction, (void*)StandardCompile,
+    (void*)GetIgnoreFriendlyHitsConditionFunction, 0, (void*)str_IsPlayersLastRiddenHorse, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4435, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)IsPlayersLastRiddenHorseFunction, (void*)StandardCompile, (void*)Cmd_Shared_Eval_005a2a50, 0,
+    (void*)str_SetActorRefraction, (void*)&kDataBlock_0103fab0, (void*)4436, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Float_0118d27c, (void*)SetActorRefractionFunction, (void*)StandardCompile,
+    0, 0, (void*)str_SetItemValue, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4437, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)SetItemValueFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_SetRigidBodyMass, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4438, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Float_0118d27c, (void*)SetRigidBodyMass, (void*)StandardCompile,
+    0, 0, (void*)str_ShowViewerStrings, (void*)&kDataBlock_0103fa74,
+    (void*)4439, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)ShowViewerStringsFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_ReleaseWeatherOverride, (void*)&kDataBlock_0103fa58, (void*)4440, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_ReleaseWeatherOverride_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetAllReachable, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4441, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)ExecuteParseParametersOnly, (void*)StandardCompile, 0, 0,
+    (void*)str_SetAllVisible, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4442, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)Cmd_SetAllVisible_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetNoAvoidance, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4443, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_SetNoAvoidance_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SendTrespassAlarm, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4444, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Actor_0118d5c4, (void*)Cmd_SendTrespassAlarm_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetSceneIsComplex, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4445, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_SetSceneIsComplex_Execute, (void*)StandardCompile, 0, 0,
+    (void*)sMenuDisplayAutosaveName_default, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4446, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_Autosave_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_StartMasterFileSeekData, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4447, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_Default_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_DumpMasterFileSeekData, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4448, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_Default_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_IsActor, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4449, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)IsActorFunction, (void*)StandardCompile, (void*)IsActorConditionFunction, 0,
+    (void*)str_IsEssential, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4450, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)IsEssentialFunction, (void*)StandardCompile,
+    (void*)IsEssentialConditionFunction, 0, (void*)str_PreloadMagicEffect, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4451, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_MagicEffect_0118d9fc,
+    (void*)PreloadMagicEffect, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowDialogSubtitles, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4452, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_IntegerOptional_0118d120, (void*)ExecuteSetParsedBooleanFlag, (void*)StandardCompile,
+    0, 0, (void*)str_UnusedFunction27, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4453, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    0, (void*)StandardCompile, 0, 0,
+    (void*)str_IsPlayerMovingIntoNewSpace, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4454, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)IsPlayerMovingIntoNewSpaceFunction, (void*)StandardCompile,
+    (void*)IsPlayerEnteringSpaceConditionFunction, 0, (void*)str_UnusedFunction28, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4455, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    0, (void*)StandardCompile, 0, (void*)256,
+    (void*)str_UnusedFunction29, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4456, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, 0, (void*)StandardCompile,
+    0, (void*)256, (void*)str_GetTimeDead, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4457, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetTimeDeadFunction, (void*)StandardCompile, (void*)GetTimeDeadConditionFunction, 0,
+    (void*)str_GetPlayerHasLastRiddenHorse, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4458, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)ExecuteEvalAndSucceed, (void*)StandardCompile,
+    (void*)Cmd_Shared_Eval_005a2a50, 0, (void*)str_GetLinkedRef, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4459, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetLinkedRefFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_DamageObject, (void*)&kDataBlock_0103f8e4, (void*)4460, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Float_0118d27c, (void*)Cmd_DamageObject_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_IsChild, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4461, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetIsChild, (void*)StandardCompile, (void*)GetIsChildConditionFunction, (void*)1,
+    (void*)str_UnusedFunction1, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4462, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, 0, (void*)StandardCompile,
+    0, 0, (void*)str_GetLastPlayerAction, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4463, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)GetLastPlayerActionFunction, (void*)StandardCompile, (void*)GetLastPlayerActionConditionFunction, 0,
+    (void*)str_IsPlayerActionActive, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4464, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)IsPlayerActionActiveFunction, (void*)StandardCompile,
+    (void*)IsPlayerActionActiveConditionFunction, 0, (void*)str_SetTalkingActivatorActor, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4465, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_ActorOptional_0118d8d0,
+    (void*)SetTalkingActivatorActorFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_IsTalkingActivatorActor, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4466, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Actor_0118d5c4, (void*)GetTalkingActivatorActorFunction, (void*)StandardCompile,
+    (void*)GetTalkingActivatorActorConditionFunction, 0, (void*)str_ShowBarterMenu, (void*)&kDataBlock_0103f858,
+    (void*)4467, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_IntegerOptional_0118d120,
+    (void*)Cmd_ShowBarterMenu_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_IsInList, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4468, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_FormList_0118dd98, (void*)IsInListFunction, (void*)StandardCompile,
+    (void*)IsInListConditionFunction, (void*)1, (void*)str_UnusedFunction18, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4469, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    0, (void*)StandardCompile, 0, 0,
+    (void*)str_AddPerk, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4470, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20001, (void*)&table_Perk_0118ddbc, (void*)AddPerkFunction, (void*)StandardCompile,
+    0, 0, (void*)str_RewardXP, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4471, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_RewardXP_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowHackingMiniGame, (void*)str_Shmg, (void*)4472, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_ShowHackingMiniGame_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ShowSurgeryMenu, (void*)str_Ssmg,
+    (void*)4473, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_Default_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowRepairMenu, (void*)&kDataBlock_0103f7dc, (void*)4474, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_ShowRepairMenu_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_FunctionUnused19, (void*)str_Unused,
+    (void*)4475, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    0, (void*)StandardCompile, 0, 0,
+    (void*)str_AddNote, (void*)&kDataBlock_0103f7b4, (void*)4476, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Note_0118ddf8, (void*)Cmd_AddNote_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_RemoveNote, (void*)&kDataBlock_0103f7a4,
+    (void*)4477, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Note_0118ddf8,
+    (void*)RemoveNoteFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetHasNote, (void*)str_GetN, (void*)4478, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Note_0118ddf8, (void*)GetHasNoteFunction, (void*)StandardCompile,
+    (void*)GetHasNoteConditionFunction, 0, (void*)str_AddToFaction, (void*)str_Addfac,
+    (void*)4479, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20001, (void*)&table_Faction_0118d7b0,
+    (void*)AddFactionFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_RemoveFromFaction, (void*)str_Removefac, (void*)4480, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Faction_0118d7a4, (void*)RemoveFactionFunction, (void*)StandardCompile,
+    0, 0, (void*)str_DamageActorValue, (void*)str_DamageAV,
+    (void*)4481, (void*)str_DamageAnActorValue, (void*)0x20001, (void*)&table_ActorValue_0118d564,
+    (void*)Cmd_DamageActorValue_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_RestoreActorValue, (void*)str_RestoreAV, (void*)4482, (void*)str_RestoreAnActorValue,
+    (void*)0x20001, (void*)&table_ActorValue_0118d564, (void*)Cmd_RestoreActorValue_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_TriggerHUDShudder, (void*)str_Hudsh,
+    (void*)4483, (void*)str_TriggerShudderEffectOnHUDParams, (void*)0x40000, (void*)&table_FloatOptional_0118d2c4,
+    (void*)Cmd_TriggerHUDShudder_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetDisposition, (void*)str_SetDisp, (void*)4484, (void*)str_SetsTheDispostionWithModifiers,
+    (void*)0x20001, (void*)&table_Actor_0118d600, (void*)SetDispositionFunction, (void*)StandardCompile,
+    0, 0, (void*)str_ShowComputersInterface, (void*)&kDataBlock_0103f638,
+    (void*)4485, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_ShowComputersInterface_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetGlobalTimeMultiplier, (void*)str_Sgtm, (void*)4486, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Float_0118d288, (void*)SetGlobalTimeMultiplierFunction, (void*)StandardCompile,
+    0, 0, (void*)str_GetHitLocation, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4487, (void*)str_WhatBGSBodyPartLIMBENUMWasHit1None0, (void*)1, 0,
+    (void*)GetHitLocationFunction, (void*)StandardCompile, (void*)GetHitLocationConditionFunction, 0,
+    (void*)str_IsPC1stPerson, (void*)str_Pc1st, (void*)4488, (void*)str_IsThePlayerPlayingIn1stPersonMode,
+    0, 0, (void*)IsPC1stPersonFunction, (void*)StandardCompile,
+    (void*)IsPC1stPersonConditionFunction, 0, (void*)str_PurgeCellBuffers, (void*)&kDataBlock_0103f56c,
+    (void*)4489, (void*)str_ForciblyUnloadsAllUnattachedCellsIn, 0, 0,
+    (void*)Cmd_PurgeCellBuffers_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_PushActorAway, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4490, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20001, (void*)&table_ObjectReferenceID_0118de28, (void*)PushActorAwayFunction, (void*)StandardCompile,
+    0, 0, (void*)str_SetActorsAI, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4491, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)SetActorsAIFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_ClearOwnership, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4492, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)ClearOwnershipFunction, (void*)StandardCompile,
+    0, 0, (void*)str_GetCauseofDeath, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4493, (void*)str_WhatKilledTheActor, (void*)1, 0,
+    (void*)Cmd_GetCauseofDeath_Execute, (void*)StandardCompile, (void*)GetCauseofDeathConditionFunction, 0,
+    (void*)str_IsLimbGone, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4494, (void*)str_IsBGSBodyPartLIMBENUMBeenDismembered,
+    (void*)0x20001, (void*)&table_Integer_0118d1f8, (void*)Cmd_IsLimbGone_Execute, (void*)StandardCompile,
+    (void*)IsLimbGoneConditionFunction, 0, (void*)str_IsWeaponInList, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4495, (void*)str_IsTheCurrentWeaponInTheFormList, (void*)0x10001, (void*)&table_FormList_0118dd98,
+    (void*)Cmd_IsWeaponInList_Execute, (void*)StandardCompile, (void*)IsWeaponInListConditionFunction, 0,
+    (void*)str_PlayIdle, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4496, (void*)str_PlayThisIdleOnTheCurrentActor,
+    (void*)0x10001, (void*)&table_String_0118d000, (void*)PlayIdleFunction, (void*)StandardCompile,
+    0, 0, (void*)str_ApplyImageSpaceModifier, (void*)str_Imod,
+    (void*)4497, (void*)str_AddsAnImagespaceModifierToTheActive, (void*)0x20000, (void*)&table_ImagespaceModifierID_0118de64,
+    (void*)Cmd_ApplyImageSpaceModifier_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_RemoveImageSpaceModifier, (void*)str_Rimod, (void*)4498, (void*)str_RemovesAnImagespaceModifierFromThe,
+    (void*)0x20000, (void*)&table_ImagespaceModifierID_0118de64, (void*)Cmd_RemoveImageSpaceModifier_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_HasFriendDisposition, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4499, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_HasFriendDisposition_Execute, (void*)StandardCompile, (void*)HasFriendDispositionConditionFunction, 0,
+    (void*)str_FunctionUnused20, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4500, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, 0, (void*)StandardCompile,
+    0, 0, (void*)str_FriendDispositionBoost, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4501, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_FriendDispositionBoost_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetCellImageSpace, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4502, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Cell_0118d780, (void*)Cmd_SetCellImageSpace_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ShowChargenMenu, (void*)str_Scgm,
+    (void*)4503, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)ExecuteShowRewardCommand, (void*)StandardCompile, 0, 0,
+    (void*)str_GetVATSValue_0103f314, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4504, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Integer_0118d1f8, (void*)Cmd_GetVATSValue_Execute, (void*)StandardCompile,
+    (void*)GetVATSValueConditionFunction, 0, (void*)str_IsKiller, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4505, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Actor_0118d5c4,
+    (void*)Cmd_IsKiller_Execute, (void*)StandardCompile, (void*)GetKillerConditionFunction, 0,
+    (void*)str_IsKillerObject, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4506, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_FormList_0118dd98, (void*)Cmd_IsKillerObject_Execute, (void*)StandardCompile,
+    (void*)GetKillerObjectConditionFunction, 0, (void*)str_GetFactionCombatReaction, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4507, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Faction_0118d7e0,
+    (void*)Cmd_GetFactionCombatReaction_Execute, (void*)StandardCompile, (void*)GetFactionCombatReactionConditionFunction, 0,
+    (void*)str_UseWeapon, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4508, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x90001, (void*)&table_Weapon_0118dea0, (void*)UseWeaponFunction, (void*)StandardCompile,
+    0, 0, (void*)str_EvaluateSpellConditions, (void*)&kDataBlock_0103f2b4,
+    (void*)4509, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)EvaluateSpellConditionsFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_ToggleMotionBlur, (void*)&kDataBlock_0103f29c, (void*)4510, (void*)str_ToggleMotionBlurForTheSelected,
+    0, 0, (void*)Cmd_ToggleMotionBlur_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_Exists, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4511, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_ObjectReferenceID_0118d33c,
+    (void*)ExistsFunction, (void*)StandardCompile, (void*)Cmd_Exists_Eval, 0,
+    (void*)str_GetGroupMemberCount, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4512, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetGroupMemberCountFunction, (void*)StandardCompile,
+    (void*)Cmd_GetGroupMemberCount_Eval, 0, (void*)str_GetGroupTargetCount, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4513, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetGroupTargetCountFunction, (void*)StandardCompile, (void*)Cmd_GetGroupTargetCount_Eval, 0,
+    (void*)str_SetObjectiveCompleted, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4514, (void*)str_SetObjectiveCompletionStatus0Off1On,
+    (void*)0x30000, (void*)&table_Quest_0118d708, (void*)SetObjectiveCompletedFunction, (void*)StandardCompile,
+    0, 0, (void*)str_SetObjectiveDisplayed, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4515, (void*)str_SetObjectiveDisplayedStatus0Off1On, (void*)0x30000, (void*)&table_Quest_0118d708,
+    (void*)SetObjectiveDisplayedFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetObjectiveCompleted, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4516, (void*)str_GetObjectiveCompletionStatus0Off1On,
+    (void*)0x20000, (void*)&table_Quest_0118d6f0, (void*)GetObjectiveCompletedFunction, (void*)StandardCompile,
+    (void*)Cmd_GetObjectiveCompleted_Eval, 0, (void*)str_GetObjectiveDisplayed, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4517, (void*)str_GetObjectiveDisplayedStatus0Off1On, (void*)0x20000, (void*)&table_Quest_0118d6f0,
+    (void*)GetObjectiveDisplayedFunction, (void*)StandardCompile, (void*)GetQuestObjectiveDisplayed, 0,
+    (void*)str_SetImageSpace, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4518, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_ImageSpace_0118de94, (void*)Cmd_SetImageSpace_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_PipboyRadio, (void*)str_Prad,
+    (void*)4519, (void*)str_ControlThePipboyRadioEnableDisable, (void*)0x20000, (void*)&table_String_0118d0f0,
+    (void*)PipboyRadio, (void*)StandardCompile, 0, 0,
+    (void*)str_RemovePerk, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4520, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20001, (void*)&table_Perk_0118ddbc, (void*)Cmd_RemovePerk_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_DisableAllActors, (void*)str_DisAA,
+    (void*)4521, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)DisableAllActors, (void*)StandardCompile, 0, 0,
+    (void*)str_GetIsFormType, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4522, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_String_0118d000, (void*)GetIsFormTypeFunction, (void*)StandardCompile,
+    0, (void*)1, (void*)str_GetIsVoiceType, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4523, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_VoiceType_0118df0c,
+    (void*)Cmd_GetIsVoiceType_Execute, (void*)StandardCompile, (void*)GetIsVoiceTypeConditionFunction, (void*)1,
+    (void*)str_GetPlantedExplosive, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4524, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetPlantedExplosiveFunction, (void*)StandardCompile,
+    (void*)Cmd_GetPlantedExplosive_Eval, 0, (void*)str_CompleteAllObjectives, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4525, (void*)str_CompleteAllOfAQuestSObjectives, (void*)0x10000, (void*)&table_Quest_0118d6cc,
+    (void*)CompleteAllObjectivesFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_IsActorTalkingThroughActivator, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4526, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_IsActorTalkingThroughActivator_Execute, (void*)StandardCompile,
+    (void*)Cmd_IsActorTalkingThroughActivator_Eval, 0, (void*)str_GetHealthPercentage, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4527, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_GetHealthPercentage_Execute, (void*)StandardCompile, (void*)GetHealthPercentageConditionFunction, 0,
+    (void*)str_SetAudioMultithreading, (void*)&kDataBlock_0103efe4, (void*)4528, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)Cmd_SetAudioMultithreading_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetIsObjectType, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4529, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_FormType_0118da5c,
+    (void*)Cmd_GetIsObjectType_Execute, (void*)StandardCompile, (void*)GetIsObjectTypeConditionFunction, 0,
+    (void*)str_ShowChargenMenuParams, (void*)str_Scgmp, (void*)4530, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30000, (void*)&table_Integer_0118d1d4, (void*)ExecuteShowRewardCommand, (void*)StandardCompile,
+    0, 0, (void*)str_GetDialogueEmotion, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4531, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_GetDialogueEmotion_Execute, (void*)StandardCompile, (void*)GetDialogueEmotionConditionFunction, 0,
+    (void*)str_GetDialogueEmotionValue, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4532, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetDialogueEmotionValue_Execute, (void*)StandardCompile,
+    (void*)GetDialogueEmotionValueConditionFunction, 0, (void*)str_ExitGame, (void*)str_Exit,
+    (void*)4533, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_ExitGame_Execute, (void*)StandardCompile, 0, (void*)256,
+    (void*)str_GetIsCreatureType, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4534, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Integer_0118d108, (void*)Cmd_GetIsCreatureType_Execute, (void*)StandardCompile,
+    (void*)GetIsCreatureTypeConditionFunction, (void*)1, (void*)str_SetMerchantContainer, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4535, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_ObjectReferenceID_0118d33c,
+    (void*)Cmd_SetMerchantContainer_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_RemoveMerchantContainer, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4536, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_RemoveMerchantContainer_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ShowWarning, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4537, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_String_0118d000,
+    (void*)Cmd_ShowWarning_Execute, (void*)OldMessageCompile, 0, 0,
+    (void*)str_EnterTrigger, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4538, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_ObjectReferenceID_0118d33c, (void*)Cmd_EnterTrigger_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_MarkForDelete, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4539, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_MarkForDelete_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_AddItemHealthPercent, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4540, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x40001, (void*)&table_ObjectID_0118d408, (void*)Cmd_AddItemHealthPercent_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_PlaceAtMeHealthPercent, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4541, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x50001, (void*)&table_ObjectID_0118d4c8,
+    (void*)Cmd_PlaceAtMeHealthPercent_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetInZone, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4542, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_EncounterZone_0118df54, (void*)Cmd_GetInZone_Execute, (void*)StandardCompile,
+    (void*)GetInZoneConditionFunction, 0, (void*)str_DisableNavMesh, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4543, (void*)str_DisableNavmeshByFormID, (void*)0x10000, (void*)&table_String_0118d000,
+    (void*)Cmd_DisableNavMesh_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_EnableNavMesh, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4544, (void*)str_EnableNavmeshByFormID,
+    (void*)0x10000, (void*)&table_String_0118d000, (void*)Cmd_EnableNavMesh_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_HasPerk, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4545, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20001, (void*)&table_Perk_0118ddbc,
+    (void*)Cmd_HasPerk_Execute, (void*)StandardCompile, (void*)HasPerkConditionFunction, 0,
+    (void*)str_GetFactionRelation, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4546, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Actor_0118d5c4, (void*)ReadScriptReference, (void*)StandardCompile,
+    (void*)GetFactionRelationConditionFunction, (void*)1, (void*)str_IsLastIdlePlayed, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4547, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_IdleForm_0118df78,
+    (void*)Cmd_IsLastIdlePlayed_Execute, (void*)StandardCompile, (void*)IsLastPlayedIdleConditionFunction, (void*)1,
+    (void*)str_SetNPCRadio, (void*)&kDataBlock_0103ee30, (void*)4548, (void*)str_EnableDisableNPCRadioPlayback0Off1On,
+    (void*)0x20000, (void*)&table_Integer_0118d0d8, (void*)SetNPCRadio, (void*)StandardCompile,
+    0, 0, (void*)str_SetPlayerTeammate, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4549, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)Cmd_SetPlayerTeammate_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetPlayerTeammate, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4550, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetPlayerTeammate_Execute, (void*)StandardCompile,
+    (void*)GetPlayerTeammateConditionFunction, 0, (void*)str_GetPlayerTeammateCount, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4551, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_GetPlayerTeammateCount_Execute, (void*)StandardCompile, (void*)GetPlayerTeammateCountConditionFunction, 0,
+    (void*)str_OpenTeammateContainer, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4552, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_IntegerOptional_0118d120, (void*)Cmd_OpenTeammateContainer_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ClearFactionPlayerEnemyFlag, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4553, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Faction_0118d7a4,
+    (void*)Cmd_ClearFactionPlayerEnemyFlag_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ClearActorsFactionsPlayerEnemyFlag, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4554, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_ClearActorsFactionsPlayerEnemyFlag_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetActorCrimePlayerEnemy, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4555, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_GetActorCrimePlayerEnemy_Execute, (void*)StandardCompile, (void*)GetActorCrimePlayerEnemyConditionFunction, 0,
+    (void*)str_GetActorFactionPlayerEnemy, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4556, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetActorFactionPlayerEnemy_Execute, (void*)StandardCompile,
+    (void*)GetActorFactionPlayerEnemyConditionFunction, 0, (void*)str_SetPlayerTagSkill, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4557, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_ActorValue_0118d54c,
+    (void*)Cmd_SetPlayerTagSkill_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_IsPlayerTagSkill, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4558, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_ActorValue_0118d540, (void*)Cmd_IsPlayerTagSkill_Execute, (void*)StandardCompile,
+    (void*)IsPlayerTagSkillConditionFunction, 0, (void*)str_GetPlayerGrabbedRef, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4559, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)GetPlayerGrabbedRefFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_IsPlayerGrabbedRef, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4560, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_TESObjectREFR_0118dd80, (void*)IsPlayerGrabbedRefFunction, (void*)StandardCompile,
+    (void*)IsPlayerGrabbedRefConditionFunction, 0, (void*)str_PlaceLeveledActorAtMe, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4561, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x30000, (void*)&table_ObjectID_0118d4a4,
+    (void*)PlaceLeveledActorAtMeFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_UnusedFunction, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4562, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, 0, (void*)StandardCompile,
+    0, 0, (void*)str_ShowLockpickMenu, (void*)str_Slpm,
+    (void*)4563, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_IntegerOptional_0118d120,
+    (void*)Cmd_ShowLockpickMenu_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetBroadcastState, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4564, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetBroadcastState, (void*)StandardCompile,
+    0, 0, (void*)str_SetBroadcastState, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4565, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)Cmd_SetBroadcastState_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_StartRadioConversation, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4566, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Topic_0118df18, (void*)Cmd_StartRadioConversation_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetDestructionStage, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4567, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)GetDestructionStageFunction, (void*)StandardCompile, (void*)GetDestructionStageConditionFunction, 0,
+    (void*)str_ClearDestruction, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4568, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_ClearDestruction_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_CastImmediateOnSelf, (void*)str_Cios,
+    (void*)4569, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_MagicItem_0118d63c,
+    (void*)Cmd_CastImmediateOnSelf_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetIsAlignment, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4570, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Alignment_0118d6b4, (void*)Cmd_GetIsAlignment_Execute, (void*)StandardCompile,
+    (void*)GetIsAlignmentConditionFunction, 0, (void*)str_ResetQuest, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4571, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Quest_0118d6cc,
+    (void*)Cmd_ResetQuest_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetQuestDelay, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4572, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Quest_0118d6d8, (void*)Cmd_SetQuestDelay_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ForceActiveQuest, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4573, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Quest_0118d6cc,
+    (void*)ForceActiveQuestFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetThreatRatio, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4574, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Actor_0118d5c4, (void*)Cmd_GetThreatRatio_Execute, (void*)StandardCompile,
+    (void*)GetThreatRatioConditionFunction, 0, (void*)str_MatchFaceGeometry, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4575, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20001, (void*)&table_Actor_0118d600,
+    (void*)MatchFaceGeometryFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetIsUsedItemEquipType, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4576, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_EquipType_0118d6c0, (void*)Cmd_GetIsUsedItemEquipType_Execute, (void*)StandardCompile,
+    (void*)GetIsUsedItemEquipTypeConditionFunction, 0, (void*)str_GetPlayerName, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4577, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_GetPlayerName_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_FireWeapon, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4578, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Weapon_0118dfcc, (void*)FireWeaponFunction, (void*)StandardCompile,
+    0, 0, (void*)str_ShowTutorialMenu, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4579, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Message_0118dfa8,
+    (void*)Cmd_ShowTutorialMenu_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_AgeRace, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4580, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Integer_0118d108, (void*)Cmd_AgeRace_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_MatchRace, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4581, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Actor_0118d5c4,
+    (void*)Cmd_MatchRace_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetPCYoung, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4582, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)Cmd_SetPCYoung_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SexChange, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4583, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Sex_0118d840,
+    (void*)SexChange, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowSPECIALBookMenu, (void*)str_Ssbm, (void*)4584, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)ExecuteShowSpecialBookMenu, (void*)StandardCompile,
+    0, 0, (void*)str_GetConcussed, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4585, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_GetConcussed_Execute, (void*)StandardCompile, (void*)GetConcussedConditionFunction, 0,
+    (void*)str_SetZoneRespawns, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4586, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_EncounterZone_0118df60, (void*)Cmd_SetZoneRespawns_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetVATSTarget, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4587, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)Cmd_SetVATSTarget_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetMapMarkerVisible, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4588, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetMapMarkerVisible_Execute, (void*)StandardCompile,
+    (void*)GetMapMarkerVisibleConditionFunction, 0, (void*)str_ResetInventory, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4589, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_ResetInventory_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowSPECIALBookMenuParams, (void*)str_Ssbmp, (void*)4590, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)ExecuteShowSpecialBookMenu, (void*)StandardCompile,
+    0, 0, (void*)str_GetPermanentActorValue, (void*)str_GetPermAV,
+    (void*)4591, (void*)str_GetAnActorValueIgnoringTemporary, (void*)0x10001, (void*)&table_ActorValue_0118d540,
+    (void*)Cmd_GetPermanentActorValue_Execute, (void*)StandardCompile, (void*)GetPermanentActorValueConditionFunction, 0,
+    (void*)str_GetKillingBlowLimb, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4592, (void*)str_WhichBGSBodyPartLIMBENUMReceivedThe,
+    (void*)1, 0, (void*)Cmd_GetKillingBlowLimb_Execute, (void*)StandardCompile,
+    (void*)GetKillingBlowLimbConditionFunction, 0, (void*)str_ShowBarberMenu, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4593, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_ShowBarberMenu_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowPlasticSurgeonMenu, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4594, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_ShowPlasticSurgeonMenu_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_TriggerLODApocalypse, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4595, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_TriggerLODApocalypse_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetWeaponHealthPerc, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4596, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetWeaponHealthPerc_Execute, (void*)StandardCompile,
+    (void*)GetWeaponHealthPercConditionFunction, 0, (void*)str_SetWeaponHealthPerc, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4597, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Float_0118d27c,
+    (void*)Cmd_SetWeaponHealthPerc_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ModWeaponHealthPerc, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4598, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Float_0118d27c, (void*)Cmd_ModWeaponHealthPerc_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetRadiationLevel, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4599, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_GetRadiationLevel_Execute, (void*)StandardCompile, (void*)GetRadiationLevelConditionFunction, 0,
+    (void*)str_ShowAllMapMarkers, (void*)&kDataBlock_0103e948, (void*)4600, (void*)str_ShowsHidesMapMarkers1Shows0Hides1,
+    (void*)0x30000, (void*)&table_Integer_0118d210, (void*)ToggleMapMarkersFunction, (void*)StandardCompile,
+    0, 0, (void*)str_ShowChargenMenuModValues, (void*)str_Scgmod,
+    (void*)4601, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x30000, (void*)&table_Integer_0118d1d4,
+    (void*)Cmd_ShowChargenMenuModValues_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ResetAI, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4602, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)ResetAIFunction, (void*)StandardCompile,
+    0, 0, (void*)str_SetRumble, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4603, (void*)str_CreatesRumbleInTheControllerLeft, (void*)0x30000, (void*)&table_Float_0118db64,
+    (void*)Cmd_SetRumble_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetNoActivationSound, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4604, (void*)str_SetTheSoundToPlayWhenActivationFails,
+    (void*)0x10000, (void*)&table_Sound_0118d654, (void*)Cmd_SetNoActivationSound_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ClearNoActivationSound, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4605, (void*)str_ClearTheActivationFailureSound, 0, 0,
+    (void*)Cmd_ClearNoActivationSound_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetLastHitCritical, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4606, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetLastHitCriticalFunction, (void*)StandardCompile,
+    (void*)GetLastHitCriticalConditionFunction, 0, (void*)str_PlayMusic, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4607, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Music_0118d690,
+    (void*)EvaluateScriptCallback, (void*)StandardCompile, 0, 0,
+    (void*)str_SetLocationSpecificLoadScreensOnly, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4608, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)Cmd_SetLocationSpecificLoadScreensOnly_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ResetPipboyManager, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4609, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_ResetPipboyManager_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetPCToddler, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4610, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)Cmd_SetPCToddler_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_IsCombatTarget, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4611, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Actor_0118d5c4,
+    (void*)Cmd_IsCombatTarget_Execute, (void*)StandardCompile, (void*)IsCombatTargetConditionFunction, 0,
+    (void*)str_RewardKarma, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4612, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)Cmd_RewardKarma_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_TriggerScreenBlood_0103e738, (void*)&kDataBlock_0103e734,
+    (void*)4613, (void*)str_TriggerScreenBlood, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_TriggerScreenBlood_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetVATSRightAreaFree, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4614, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_TESObjectREFR_0118dd8c, (void*)Cmd_GetVATSRightAreaFree_Execute, (void*)StandardCompile,
+    (void*)GetVATSRightAreaFreeConditionFunction, 0, (void*)str_GetVATSLeftAreaFree, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4615, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_TESObjectREFR_0118dd8c,
+    (void*)Cmd_GetVATSLeftAreaFree_Execute, (void*)StandardCompile, (void*)GetVATSLeftAreaFreeConditionFunction, 0,
+    (void*)str_GetVATSBackAreaFree, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4616, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_TESObjectREFR_0118dd8c, (void*)Cmd_GetVATSBackAreaFree_Execute, (void*)StandardCompile,
+    (void*)GetVATSBackAreaFreeConditionFunction, 0, (void*)str_GetVATSFrontAreaFree, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4617, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_TESObjectREFR_0118dd8c,
+    (void*)Cmd_GetVATSFrontAreaFree_Execute, (void*)StandardCompile, (void*)GetVATSFrontAreaFreeConditionFunction, 0,
+    (void*)str_GetIsLockBroken, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4618, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)GetIsLockBrokenFunction, (void*)StandardCompile,
+    (void*)GetIsLockBrokenConditionFunction, 0, (void*)str_IsPS3, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4619, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_IsPS3_Execute, (void*)StandardCompile, (void*)IsPS3ConditionFunction, 0,
+    (void*)str_IsWin32, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4620, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_IsWin32_Execute, (void*)StandardCompile,
+    (void*)IsPCConditionFunction, 0, (void*)str_GetVATSRightTargetVisible, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4621, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_TESObjectREFR_0118dd80,
+    (void*)Cmd_GetVATSRightTargetVisible_Execute, (void*)StandardCompile, (void*)GetVATSRightTargetVisibleConditionFunction, 0,
+    (void*)str_GetVATSLeftTargetVisible, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4622, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_TESObjectREFR_0118dd80, (void*)Cmd_GetVATSLeftTargetVisible_Execute, (void*)StandardCompile,
+    (void*)GetVATSLeftTargetVisibleConditionFunction, 0, (void*)str_GetVATSBackTargetVisible, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4623, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_TESObjectREFR_0118dd80,
+    (void*)Cmd_GetVATSBackTargetVisible_Execute, (void*)StandardCompile, (void*)GetVATSBackTargetVisibleConditionFunction, 0,
+    (void*)str_GetVATSFrontTargetVisible, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4624, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_TESObjectREFR_0118dd80, (void*)Cmd_GetVATSFrontTargetVisible_Execute, (void*)StandardCompile,
+    (void*)GetVATSFrontTargetVisibleConditionFunction, 0, (void*)str_AttachAshPile, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4625, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_IntegerOptional_0118d120,
+    (void*)Cmd_AttachAshPile_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetCriticalStage, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4626, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_CriticalStage_0118dffc, (void*)Cmd_SetCriticalStage_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_IsInCriticalStage, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4627, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_CriticalStage_0118dffc,
+    (void*)Cmd_IsInCriticalStage_Execute, (void*)StandardCompile, (void*)IsInCritStageConditionFunction, 0,
+    (void*)str_RemoveFromAllFactions, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4628, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)RemoveFromAllFactionsFunction, (void*)StandardCompile,
+    0, 0, (void*)str_GetXPForNextLevel, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4629, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)GetXPForNextLevelFunction, (void*)StandardCompile, (void*)GetXPForNextLevelConditionFunction, 0,
+    (void*)str_ShowLockpickMenuDebug, (void*)str_Slpmd, (void*)4630, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_IntegerOptional_0118d120, (void*)Cmd_ShowLockpickMenuDebug_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ForceSave, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4631, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_ForceSave_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetSPECIALPoints, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4632, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)Cmd_SetSPECIALPoints_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_AddSPECIALPoints, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4633, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_AddSPECIALPoints_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetTagSkills, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4634, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Integer_0118d1f8, (void*)Cmd_SetTagSkills_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_AddTagSkills, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4635, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_AddTagSkills_Execute, (void*)StandardCompile, 0, 0,
+    (void*)&kDataBlock_0103e558, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4636, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Float_0118dcc0, (void*)RunScriptCommandA, (void*)StandardCompile,
+    0, 0, (void*)&table_Functions_0103e554, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4637, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Float_0118dcc0,
+    (void*)RunScriptCommandB, (void*)StandardCompile, 0, 0,
+    (void*)&table_Functions_0103e550, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4638, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Float_0118dcc0, (void*)RunScriptCommandC, (void*)StandardCompile,
+    0, 0, (void*)&str_Sqrt, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4639, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Float_0118d27c,
+    (void*)SqrtFunction, (void*)StandardCompile, 0, 0,
+    (void*)&kDataBlock_0103e544, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4640, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Float_0118dc90, (void*)LogFunction, (void*)StandardCompile,
+    0, 0, (void*)table_Functions_0103e540, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4641, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Float_0118d27c,
+    (void*)AbsFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetQuestCompleted, (void*)str_GetQC, (void*)4642, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Quest_0118d6cc, (void*)GetQuestCompleted, (void*)StandardCompile,
+    (void*)GetQuestCompletedConditionFunction, 0, (void*)str_ForceTerminalBack, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4643, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)ForceTerminalBackFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_PipBoyRadioOff, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4644, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_PipBoyRadioOff_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_AutoDisplayObjectives, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4645, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_AutoDisplayObjectives_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_IsGoreDisabled, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4646, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_IsGoreDisabled_Execute, (void*)StandardCompile,
+    (void*)IsGoreDisabledConditionFunction, 0, (void*)str_FadeSFX, (void*)str_FSFX,
+    (void*)4647, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Float_0118d27c,
+    (void*)Cmd_FadeSFX_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetMinimalUse, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4648, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Integer_0118d108, (void*)SetMinimalUseFunction, (void*)StandardCompile,
+    0, 0, (void*)str_SetPCCanUsePowerArmor, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4649, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_SetPCCanUsePowerArmor_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowQuestStages, (void*)&kDataBlock_0103e48c, (void*)4650, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Quest_0118d6cc, (void*)ShowQuestStagesFunction, (void*)StandardCompile,
+    0, 0, (void*)str_GetSpellUsageNum, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4651, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_MagicItem_0118d63c,
+    (void*)Cmd_GetSpellUsageNum_Execute, (void*)StandardCompile, (void*)GetSpellUsageNumberConditionFunction, 0,
+    (void*)str_ForceRadioStationUpdate, (void*)str_FRSU, (void*)4652, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_ForceRadioStationUpdate_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetActorsInHigh, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4653, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_GetActorsInHigh_Execute, (void*)StandardCompile, (void*)GetActorsInHighConditionFunction, 0,
+    (void*)str_HasLoaded3D, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4654, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_HasLoaded3D_Execute, (void*)StandardCompile,
+    (void*)HasLoaded3DConditionFunction, 0, (void*)str_DisableAllMines, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4655, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_DisableAllMines_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetLastExtDoorActivated, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4656, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_ObjectReferenceID_0118d33c, (void*)Cmd_SetLastExtDoorActivated_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_KillQuestUpdates, (void*)&kDataBlock_0103e3fc,
+    (void*)4657, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_KillQuestUpdates_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_IsImageSpaceActive, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4658, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_ImagespaceModifierID_0118e020, (void*)IsImageSpaceActiveFunction, (void*)StandardCompile,
+    0, 0, (void*)str_AddFormToFormList, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4659, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_FormList_0118e02c,
+    (void*)Cmd_AddFormToFormList_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_AddNPCToLeveledList, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4660, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30000, (void*)&table_LeveledCharacter_0118e044, (void*)ExecuteAddToLeveledList, (void*)StandardCompile,
+    0, 0, (void*)str_AddCreatureToLeveledList, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4661, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x30000, (void*)&table_LeveledCreature_0118e068,
+    (void*)ExecuteAddToLeveledList, (void*)StandardCompile, 0, 0,
+    (void*)str_AddItemToLeveledList, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4662, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x50000, (void*)&table_LeveledItem_0118e08c, (void*)Cmd_AddItemToLeveledList_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_RemapWaterType, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4663, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Form_0118e0c8,
+    (void*)RemapWaterTypeFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_SetReputation, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4664, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30000, (void*)&table_Reputation_0118e0f8, (void*)Cmd_SetReputation_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_AddReputation, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4665, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x30000, (void*)&table_Reputation_0118e11c,
+    (void*)Cmd_AddReputation_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_RemoveReputation, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4666, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30000, (void*)&table_Reputation_0118e11c, (void*)Cmd_RemoveReputation_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_AddReputationExact, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4667, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x30000, (void*)&table_Reputation_0118e0f8,
+    (void*)Cmd_AddReputationExact_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_RemoveReputationExact, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4668, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30000, (void*)&table_Reputation_0118e0f8, (void*)Cmd_RemoveReputationExact_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetReputation, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4669, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Reputation_0118e140,
+    (void*)Cmd_GetReputation_Execute, (void*)StandardCompile, (void*)Cmd_GetReputation_Eval, 0,
+    (void*)str_GetReputationPct, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4670, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x20000, (void*)&table_Reputation_0118e140, (void*)Cmd_GetReputationPct_Execute, (void*)StandardCompile,
+    (void*)Cmd_GetReputationPct_Eval, 0, (void*)str_GetReputationThreshold, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4671, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Reputation_0118e140,
+    (void*)Cmd_GetReputationThreshold_Execute, (void*)StandardCompile, (void*)Cmd_GetReputationThreshold_Eval, 0,
+    (void*)str_TriggerScreenSplatter_0103e2c8, (void*)str_Tssp, (void*)4672, (void*)str_TriggerScreenSplatter,
+    (void*)0x40000, (void*)&table_Integer_0118d24c, (void*)Cmd_TriggerScreenSplatter_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ClearScreenSplatter_0103e294, (void*)str_Cssp,
+    (void*)4673, (void*)str_ClearScreenSplatter, 0, 0,
+    (void*)Cmd_ClearScreenSplatter_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetScreenSplatterTexture_0103e258, (void*)str_Sspt, (void*)4674, (void*)str_SetScreenSplatterTexture,
+    (void*)0x20000, (void*)&table_String_0118e158, (void*)Cmd_SetScreenSplatterTexture_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetScreenSplatterFade, (void*)str_Sspf,
+    (void*)4675, (void*)str_SetScreenSplatterFadeTime, (void*)0x20000, (void*)&table_Float_0118dca8,
+    (void*)Cmd_SetScreenSplatterFade_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowLoveTesterMenu, (void*)str_Sltm, (void*)4676, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)ExecuteShowLoveTesterMenu, (void*)StandardCompile,
+    0, 0, (void*)str_ShowLoveTesterMenuParams, (void*)str_Sltmp,
+    (void*)4677, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)ExecuteShowLoveTesterMenu, (void*)StandardCompile, 0, 0,
+    (void*)str_SetCameraFOV, (void*)&kDataBlock_0103e1a0, (void*)4678, (void*)str_ChangeTheCameraSFieldOfViewInDeg,
+    (void*)0x20000, (void*)&table_FloatOptional_0118d2ac, (void*)Cmd_SetCameraFOV_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ShowTraitSelectMenu, (void*)str_Stsm,
+    (void*)4679, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_ShowTraitSelectMenu_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetSecuritronExpression, (void*)str_Setsecexp, (void*)4680, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30000, (void*)&table_ObjectReferenceID_0118d39c, (void*)Cmd_SetSecuritronExpression_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_RemoveAllTypedItems, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4681, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x50001, (void*)&table_ContainerOptional_0118e170,
+    (void*)Cmd_RemoveAllTypedItems_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_IsHardcore, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4682, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)IsHardcoreFunction, (void*)StandardCompile,
+    (void*)IsHardcoreConditionalFunction, 0, (void*)str_SetHardcore, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4683, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10001, (void*)&table_Integer_0118d108,
+    (void*)SetHardcoreFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_ToggleDemigodMode, (void*)&kDataBlock_0103e0e4, (void*)4684, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)ToggleDemigodModeFunction, (void*)StandardCompile,
+    0, 0, (void*)str_DetonatePlacedExplosives, (void*)&kDataBlock_0103e0c4,
+    (void*)4685, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_DetonatePlacedExplosives_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetOwnerLastTarget, (void*)str_Golt, (void*)4686, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)1, 0, (void*)Cmd_GetOwnerLastTarget_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_MoveToMarkerWithFade, (void*)str_MoveToFade,
+    (void*)4687, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x40001, (void*)&table_ObjectReferenceID_0118d36c,
+    (void*)MoveToFadeFunction, (void*)StandardCompile, 0, (void*)256,
+    (void*)str_ShowRecipeMenu, (void*)str_Craft, (void*)4688, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10001, (void*)&table_Form_0118e1e8, (void*)Cmd_ShowRecipeMenu_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ShowSlotMachineMenu, (void*)str_Sslm,
+    (void*)4689, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)ShowSlotMachineMenu, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowSlotMachineMenuParams, (void*)str_Sslmp, (void*)4690, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x40000, (void*)&table_Casino_0118e284, (void*)ShowSlotMachineMenu, (void*)StandardCompile,
+    0, 0, (void*)str_ShowBlackJackMenu, (void*)str_Sbjm,
+    (void*)4691, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)ShowBlackJackMenu, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowBlackJackMenuParams, (void*)str_Sbjmp, (void*)4692, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x40000, (void*)&table_Casino_0118e284, (void*)ShowBlackJackMenu, (void*)StandardCompile,
+    0, 0, (void*)str_ShowRouletteMenu, (void*)&kDataBlock_0103f7dc,
+    (void*)4693, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)ShowRouletteMenu, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowRouletteMenuParams, (void*)str_Srmp, (void*)4694, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x40000, (void*)&table_Casino_0118e284, (void*)ShowRouletteMenu, (void*)StandardCompile,
+    0, 0, (void*)str_IsCodeRedeemed, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4695, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_String_0118d000,
+    (void*)IsCodeRedeemedFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_RedeemCode, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4696, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_String_0118d000, (void*)Cmd_RedeemCode_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetForceHitReaction, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4697, (void*)&g_emptyTopicInfoPrompt_01011584, 0, 0,
+    (void*)Cmd_GetForceHitReaction_Execute, (void*)StandardCompile, (void*)GetForceHitReactionConditionFunction, 0,
+    (void*)str_ShowCaravanMenu, (void*)str_Crvn, (void*)4698, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x30001, (void*)&table_CaravanDeck_0118e2cc, (void*)ShowCaravanMenu, (void*)StandardCompile,
+    0, 0, (void*)str_AddCardToPlayer, (void*)str_Addcard,
+    (void*)4699, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)AddCardToPlayer, (void*)StandardCompile, 0, 0,
+    (void*)str_GetCasinoWinningsLevel, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4700, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Casino_0118e200, (void*)Cmd_GetCasinoWinningsLevel_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetCasinoWinningsLevel, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4701, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x20000, (void*)&table_Casino_0118e2b4,
+    (void*)Cmd_SetCasinoWinningsLevel_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_UnlockChallenge, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4702, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Challenge_0118e1f4, (void*)Cmd_UnlockChallenge_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ChallengeLocked, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4703, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Challenge_0118e1f4,
+    (void*)Cmd_ChallengeLocked_Execute, (void*)StandardCompile, (void*)ChallengeLockedConditionFunction, 0,
+    (void*)str_IsPlayerInRegion, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4704, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Region_0118e23c, (void*)IsPlayerInRegion, (void*)StandardCompile,
+    0, 0, (void*)str_SetCasinoCheatLevel, (void*)str_Casinocheat,
+    (void*)4705, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_Default_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetCasinoWinningStage, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4706, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Casino_0118e200, 0, (void*)StandardCompile,
+    (void*)Cmd_GetCasinoWinningStage_Eval, 0, (void*)str_PlaceAtReticle, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4707, (void*)str_PutAnObjectAtTheReticleLocation, (void*)0x40000, (void*)&table_ObjectID_0118e20c,
+    (void*)Cmd_PlaceAtReticle_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_PlayerInRegion, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4708, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Region_0118e23c, 0, (void*)StandardCompile,
+    (void*)Cmd_PlayerInRegion_Eval, 0, (void*)str_ObjectUnderReticle, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4709, (void*)str_ReturnTheObjectUnderTheReticle, (void*)0x20000, (void*)&table_MinDistance_0118e248,
+    (void*)Cmd_ObjectUnderReticle_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetChallengeCompleted, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4710, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Challenge_0118e1f4, (void*)Cmd_GetChallengeCompleted_Execute, (void*)StandardCompile,
+    (void*)GetChallengeCompletedConditionFunction, 0, (void*)str_RevokeCode, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4711, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x10000, (void*)&table_String_0118d000,
+    (void*)Cmd_RevokeCode_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ShowTraitMenu, (void*)str_Traitmenu, (void*)4712, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_ShowTraitMenu_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SwapTextureOnRef, (void*)str_SwapTexture,
+    (void*)4713, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)0x30000, (void*)&table_ObjectReferenceID_0118d39c,
+    (void*)SwapTextureOnRef, (void*)StandardCompile, 0, 0,
+    (void*)str_DisableHardcoreTracking, (void*)str_Babby, (void*)4714, (void*)&g_emptyTopicInfoPrompt_01011584,
+    0, 0, (void*)Cmd_DisableHardcoreTracking_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_IsAlwaysHardcore, (void*)str_Behemoth,
+    (void*)4715, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)Cmd_IsAlwaysHardcore_Execute, (void*)StandardCompile, (void*)IsAlwaysHardcoreConditionalFunction, 0,
+    (void*)str_RemoveRecurringFromChallenge, (void*)str_Rrfc, (void*)4716, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)0x10000, (void*)&table_Challenge_0118e1f4, (void*)Cmd_RemoveRecurringFromChallenge_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ResetXP, (void*)str_Resetxp,
+    (void*)4717, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)1, 0,
+    (void*)ResetXPFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_GetDLCCount, (void*)str_Dlccount, (void*)4718, (void*)str_ReturnsHowManyDLCPackagesAre,
+    0, 0, (void*)GetDLCCountFunction, (void*)StandardCompile,
+    0, 0, (void*)str_IsDLCInstalled, (void*)str_Hasdlc,
+    (void*)4719, (void*)str_QueryIfAParticularDLCPackageIs, (void*)0x10000, (void*)&table_String_0118d000,
+    (void*)IsDLCInstalledFunction, (void*)StandardCompile, 0, 0,
+    (void*)str_EnableLoadingMenu, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4720, (void*)str_EnableOrDisablesTheLoadingMenu,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)Cmd_EnableLoadingMenu_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_IsLoadingMenuEnabled, (void*)str_LoadMenuCheck,
+    (void*)4721, (void*)str_ChecksIfTheLoadingMenuIsOpen, 0, 0,
+    (void*)Cmd_IsLoadingMenuEnabled_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_IsActorRefEssential, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4722, (void*)str_IsAnActorReferenceEssential,
+    0, 0, (void*)Cmd_IsActorRefEssential_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SetActorRefEssential, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4723, (void*)str_SetActorReferenceToEssential, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_SetActorRefEssential_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_IsNoHumanGoreExe, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4724, (void*)str_IsThisExeBuildWithNoGore,
+    0, 0, (void*)Cmd_IsNoHumanGoreExe_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_IncrementScriptedChallenge, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4725, (void*)str_IncrementAScriptedChallenge, (void*)0x10000, (void*)&table_Challenge_0118e1f4,
+    (void*)Cmd_IncrementScriptedChallenge_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_PersistentRefCount, (void*)&kDataBlock_0103db14, (void*)4726, (void*)str_CountPersistentReferences,
+    0, 0, (void*)Cmd_PersistentRefCount_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_AlwaysShowActorSubtitles, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4727, (void*)str_SetActorToAlwaysShowSubtitles, (void*)0x10000, (void*)&table_Integer_0118d108,
+    (void*)Cmd_AlwaysShowActorSubtitles_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_SetRadioToDialogueOnlyMode_0103da9c, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4728, (void*)str_SetRadioToDialogueOnlyMode,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)Cmd_SetRadioToDialogueOnlyMode_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ShowSleepWaitMenu_0103da68, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4729, (void*)str_ShowSleepWaitMenu, (void*)0x20000, (void*)&table_Integer_0118d1f8,
+    (void*)Cmd_ShowSleepWaitMenu_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_GetContainerInventoryCount, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4730, (void*)str_GetNumberOfItemsInAContainer,
+    0, 0, (void*)Cmd_GetContainerInventoryCount_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_SystemSave, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4731, (void*)str_InitASystemSave, 0, 0,
+    (void*)Cmd_SystemSave_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_PrintTrackedCells, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4732, (void*)str_PrintsCellLoadAndUnloadCounts,
+    (void*)0x10000, (void*)&table_IntegerOptional_0118d120, (void*)Cmd_Default_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_ClearTrackedCells, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4733, (void*)str_ClearsAllCellTrackingData, 0, 0,
+    (void*)Cmd_Default_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_EnableCellTracking, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)4734, (void*)str_EnablesOrDisablesCellTracking,
+    (void*)0x10000, (void*)&table_Integer_0118d108, (void*)Cmd_Default_Execute, (void*)StandardCompile,
+    0, 0, (void*)str_GetInCharGen, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)4735, (void*)str_AValueOf1WillBeInChargen, 0, 0,
+    (void*)Cmd_GetInCharGen_Execute, (void*)StandardCompile, 0, 0,
+    (void*)str_ADDNEWFUNCTIONSBEFORETHISONE, (void*)&g_emptyTopicInfoPrompt_01011584}; // 0x01190910
+const void* g_iLastScriptCommandOpcode[10] = {
+    (void*)4736, 0, 0, 0,
+    0, 0, 0, 0,
+    (void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x01196d18
+const void* g_apIndexedStringTable[11] = {
+    (void*)str_BushA, (void*)str_BushB, (void*)str_BushC, (void*)str_BushD,
+    (void*)str_BushE, (void*)str_BushF, (void*)str_BushG, (void*)str_BushH,
+    (void*)str_BushI, (void*)str_BushJ, (void*)str_BadAllocation}; // 0x01196d40
+const void* g_apcNamesC7[16] = {
+    (void*)str_DismemberedLimb0Torso, (void*)str_DismemberedLimb1Head1, (void*)str_DismemberedLimb2Head2, (void*)str_DismemberedLimb3LeftArm1,
+    (void*)str_DismemberedLimb4LeftArm2, (void*)str_DismemberedLimb5RightArm1, (void*)str_DismemberedLimb6RightArm2, (void*)str_DismemberedLimb7LeftLeg1,
+    (void*)str_DismemberedLimb8LeftLeg2, (void*)str_DismemberedLimb9LeftLeg3, (void*)str_DismemberedLimb10RightLeg1, (void*)str_DismemberedLimb11RightLeg2,
+    (void*)str_DismemberedLimb12RightLeg3, (void*)str_DismemberedLimb13Brain, (void*)str_DismemberedLimb14Weapon, 0}; // 0x01196d6c
+const void* kHitBodyPartNameTable[22] = {
+    (void*)2, (void*)1, (void*)1, (void*)3,
+    (void*)3, (void*)4, (void*)4, (void*)5,
+    (void*)5, (void*)5, (void*)5, (void*)5,
+    (void*)5, (void*)1, (void*)6, (void*)&str_None,
+    (void*)&str_Head, (void*)str_Chest, (void*)str_LeftArm, (void*)str_RightArm,
+    (void*)str_Legs, (void*)&str_Weapon}; // 0x01196dac
+const void* table_BadAllocation_01196e3c[41] = {
+    (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_PerkOwner, (void*)str_PerkOwner,
+    (void*)&str_Weapon, (void*)str_PerkOwner, (void*)&str_Weapon, (void*)sMagicRangeTarget_default,
+    (void*)str_PerkOwner, (void*)sMagicRangeTarget_default, (void*)str_PerkOwner, (void*)str_Attacker,
+    (void*)str_PerkOwner, (void*)str_Attacker, (void*)str_AttackerWeapon, (void*)str_PerkOwner,
+    (void*)str_Attacker, (void*)str_Attackee, (void*)str_PerkOwner, (void*)str_Item,
+    (void*)str_PerkOwner, (void*)str_Mine, (void*)1, (void*)&table_PerkOwner_01196e44,
+    (void*)2, (void*)&table_PerkOwner_01196e48, (void*)3, (void*)&table_PerkOwner_01196e50,
+    (void*)2, (void*)&table_PerkOwner_01196e5c, (void*)2, (void*)&table_PerkOwner_01196e64,
+    (void*)3, (void*)&table_PerkOwner_01196e6c, (void*)3, (void*)&table_PerkOwner_01196e78,
+    (void*)2, (void*)&table_PerkOwner_01196e84, (void*)2, (void*)&table_PerkOwner_01196e84,
+    0}; // 0x01196e3c
+const void* ms_kEntryPointTable[298] = {
+    (void*)str_CalculateWeaponDamage, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    (void*)str_BadAllocation, 0}; // 0x01196ee0
+const void* ms_kEntryPointFunctionTable[30] = {
+    (void*)str_NullFunction, (void*)3, 0, (void*)str_SetValue,
+    0, (void*)SetValueFunction, (void*)str_AddValue, 0,
+    (void*)AddValueFunction, (void*)str_MultiplyValue, 0, (void*)MultiplyValueFunction,
+    (void*)str_AddRangeToValue, 0, (void*)AddRangeToValueFunction, (void*)str_AddActorValueMult,
+    0, (void*)AddActorValueMultFunction, (void*)str_AbsoluteValue, 0,
+    (void*)AbsoluteValueFunction, (void*)str_NegativeAbsoluteValue, 0, (void*)NegativeAbsoluteValueFunction,
+    (void*)str_AddLeveledList, (void*)1, (void*)AddLeveledListToTargetFunction, (void*)str_AddActivateChoice,
+    (void*)2, (void*)AddActivateChoiceFunction}; // 0x01197388
+int ms_auiArgumentCountsByType[4] = {1, 1, 2, 0}; // 0x01197400
+const void* table_BadAllocation_01197504[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x01197504
+const void* table_BadAllocation_01197528[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x01197528
+const void* table_BadAllocation_011975b8[1] = {(void*)str_BadAllocation}; // 0x011975b8
+const void* table_BadAllocation_011975dc[1] = {(void*)str_BadAllocation}; // 0x011975dc
+const void* table_BadAllocation_01197704[26] = {
+    (void*)str_BadAllocation, (void*)str_BadAllocation, 0, (void*)str_LeftFoot,
+    (void*)str_RightFoot, (void*)str_LeftBackFoot, (void*)str_RightBackFoot, (void*)str_Idle,
+    (void*)str_Aware, (void*)sActionPointsAttack_default, (void*)&table_Functions_0103275c, (void*)str_Death,
+    (void*)&str_Weapon, (void*)str_MovementLoop, (void*)str_ConsciousLoop, (void*)str_Auxiliary1,
+    (void*)str_Auxiliary2, (void*)str_Auxiliary3, (void*)str_Auxiliary4, (void*)str_Auxiliary5,
+    (void*)str_Auxiliary6, (void*)str_Auxiliary7, (void*)str_Auxiliary8, (void*)str_Jump,
+    (void*)str_PlayRandomLoop, (void*)str_BadAllocation}; // 0x01197704
+const void* table_BadAllocation_01197790[1] = {(void*)str_BadAllocation}; // 0x01197790
+const void* g_groupNamesA[4] = {
+    (void*)&g_emptyTopicInfoPrompt_01011584, (void*)&str_Sneak, (void*)&str_Swim, (void*)&kDataBlock_01032760}; // 0x01197794
+const void* xg_IdleNames[11] = {
+    (void*)&g_emptyTopicInfoPrompt_01011584, (void*)&kDataBlock_010484a0, (void*)&table_Functions_0104849c, (void*)&table_Functions_01048498,
+    (void*)&table_Functions_01048494, (void*)&table_Functions_01048490, (void*)&table_Functions_0104848c, (void*)&table_Functions_01048488,
+    (void*)&table_Functions_01048484, (void*)&table_Functions_01048480, (void*)&table_Functions_0104847c}; // 0x011977a4
+const void* table_1LM_011977d0[2] = {(void*)table_Functions_01048478, 0}; // 0x011977d0
+const void* g_animGroupInfo[1] = {(void*)str_Idle}; // 0x011977d8
+const void* eventActions[15] = {
+    (void*)1, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_DynamicIdle, 0,
+    0, (void*)1, 0, (void*)1,
+    (void*)0xffffffff, 0, 0}; // 0x011977e4
+const void* g_pResetAnimSequenceName[207] = {
+    (void*)str_SpecialIdle, 0, (void*)7, (void*)2,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)0xffffffff, (void*)&str_Forward, 0, (void*)1,
+    (void*)1, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)&str_Backward, 0,
+    (void*)1, (void*)1, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)&str_Left,
+    0, (void*)1, (void*)1, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)&str_Right, 0, (void*)1, (void*)1,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_FastForward, 0, (void*)1,
+    (void*)1, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_FastBackward, 0,
+    (void*)1, (void*)1, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_FastLeft,
+    0, (void*)1, (void*)1, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_FastRight, 0, (void*)1, (void*)1,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_DodgeForward, 0, (void*)1,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_DodgeBack, 0,
+    (void*)1, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_DodgeLeft,
+    0, (void*)1, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_DodgeRight, 0, (void*)1, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_TurnLeft, 0, (void*)1,
+    (void*)1, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_TurnRight, 0,
+    (void*)1, (void*)1, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)&kDataBlock_010483b8,
+    0, (void*)4, (void*)1, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_AimUp, 0, (void*)5, (void*)1,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_AimDown, 0, (void*)6,
+    (void*)1, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_AimIS, 0,
+    (void*)4, (void*)1, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_AimISUp,
+    0, (void*)5, (void*)1, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_AimISDown, 0, (void*)6, (void*)1,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)&str_Holster, 0, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)sInventoryEquip_default, 0,
+    (void*)4, (void*)3, 0, (void*)1,
+    (void*)2, (void*)0xffffffff, 0}; // 0x01197820
+const void* g_pEndAnimSequenceName[1793] = {
+    (void*)&str_Unequip, 0, (void*)4, (void*)4,
+    0, (void*)1, (void*)2, (void*)0xffffffff,
+    0, (void*)str_AttackLeft, (void*)1, (void*)4,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackLeftUp, (void*)1,
+    (void*)5, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackLeftDown,
+    (void*)1, (void*)6, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackLeftIS, (void*)1, (void*)4, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackLeftISUp, (void*)1, (void*)5,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackLeftISDown, (void*)1,
+    (void*)6, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackRight,
+    (void*)1, (void*)4, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackRightUp, (void*)1, (void*)5, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackRightDown, (void*)1, (void*)6,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackRightIS, (void*)1,
+    (void*)4, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackRightISUp,
+    (void*)1, (void*)5, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackRightISDown, (void*)1, (void*)6, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_Attack3, (void*)1, (void*)4,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_Attack3Up, (void*)1,
+    (void*)5, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_Attack3Down,
+    (void*)1, (void*)6, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_Attack3IS, (void*)1, (void*)4, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_Attack3ISUp, (void*)1, (void*)5,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_Attack3ISDown, (void*)1,
+    (void*)6, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_Attack4,
+    (void*)1, (void*)4, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_Attack4Up, (void*)1, (void*)5, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_Attack4Down, (void*)1, (void*)6,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_Attack4IS, (void*)1,
+    (void*)4, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_Attack4ISUp,
+    (void*)1, (void*)5, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_Attack4ISDown, (void*)1, (void*)6, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_Attack5, (void*)1, (void*)4,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_Attack5Up, (void*)1,
+    (void*)5, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_Attack5Down,
+    (void*)1, (void*)6, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_Attack5IS, (void*)1, (void*)4, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_Attack5ISUp, (void*)1, (void*)5,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_Attack5ISDown, (void*)1,
+    (void*)6, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_Attack6,
+    (void*)1, (void*)4, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_Attack6Up, (void*)1, (void*)5, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_Attack6Down, (void*)1, (void*)6,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_Attack6IS, (void*)1,
+    (void*)4, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_Attack6ISUp,
+    (void*)1, (void*)5, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_Attack6ISDown, (void*)1, (void*)6, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_Attack7, (void*)1, (void*)4,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_Attack7Up, (void*)1,
+    (void*)5, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_Attack7Down,
+    (void*)1, (void*)6, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_Attack7IS, (void*)1, (void*)4, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_Attack7ISUp, (void*)1, (void*)5,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_Attack7ISDown, (void*)1,
+    (void*)6, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_Attack8,
+    (void*)1, (void*)4, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_Attack8Up, (void*)1, (void*)5, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_Attack8Down, (void*)1, (void*)6,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_Attack8IS, (void*)1,
+    (void*)4, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_Attack8ISUp,
+    (void*)1, (void*)5, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_Attack8ISDown, (void*)1, (void*)6, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackLoop, 0, (void*)4,
+    (void*)1, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_AttackLoopUp, 0,
+    (void*)5, (void*)1, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_AttackLoopDown,
+    0, (void*)6, (void*)1, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_AttackLoopIS, 0, (void*)4, (void*)1,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_AttackLoopISUp, 0, (void*)5,
+    (void*)1, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_AttackLoopISDown, 0,
+    (void*)6, (void*)1, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_AttackSpin,
+    (void*)1, (void*)4, (void*)9, 0,
+    (void*)1, (void*)2, (void*)3, (void*)0xffffffff,
+    (void*)str_AttackSpinUp, (void*)1, (void*)5, (void*)9,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)0xffffffff, (void*)str_AttackSpinDown, (void*)1, (void*)6,
+    (void*)9, 0, (void*)1, (void*)2,
+    (void*)3, (void*)0xffffffff, (void*)str_AttackSpinIS, (void*)1,
+    (void*)4, (void*)9, 0, (void*)1,
+    (void*)2, (void*)3, (void*)0xffffffff, (void*)str_AttackSpinISUp,
+    (void*)1, (void*)5, (void*)9, 0,
+    (void*)1, (void*)2, (void*)3, (void*)0xffffffff,
+    (void*)str_AttackSpinISDown, (void*)1, (void*)6, (void*)9,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)0xffffffff, (void*)str_AttackSpin2, (void*)1, (void*)4,
+    (void*)9, 0, (void*)1, (void*)2,
+    (void*)3, (void*)0xffffffff, (void*)str_AttackSpin2Up, (void*)1,
+    (void*)5, (void*)9, 0, (void*)1,
+    (void*)2, (void*)3, (void*)0xffffffff, (void*)str_AttackSpin2Down,
+    (void*)1, (void*)6, (void*)9, 0,
+    (void*)1, (void*)2, (void*)3, (void*)0xffffffff,
+    (void*)str_AttackSpin2IS, (void*)1, (void*)4, (void*)9,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)0xffffffff, (void*)str_AttackSpin2ISUp, (void*)1, (void*)5,
+    (void*)9, 0, (void*)1, (void*)2,
+    (void*)3, (void*)0xffffffff, (void*)str_AttackSpin2ISDown, (void*)1,
+    (void*)6, (void*)9, 0, (void*)1,
+    (void*)2, (void*)3, (void*)0xffffffff, (void*)str_AttackPower,
+    0, (void*)4, (void*)6, 0,
+    (void*)1, (void*)2, (void*)0xffffffff, 0,
+    (void*)str_AttackForwardPower, 0, (void*)4, (void*)6,
+    0, (void*)1, (void*)2, (void*)0xffffffff,
+    0, (void*)str_AttackBackPower, 0, (void*)4,
+    (void*)6, 0, (void*)1, (void*)2,
+    (void*)0xffffffff, 0, (void*)str_AttackLeftPower, 0,
+    (void*)4, (void*)6, 0, (void*)1,
+    (void*)2, (void*)0xffffffff, 0, (void*)str_AttackRightPower,
+    0, (void*)4, (void*)6, 0,
+    (void*)1, (void*)2, (void*)0xffffffff, 0,
+    (void*)str_AttackCustom1Power, 0, (void*)4, (void*)6,
+    0, (void*)1, (void*)2, (void*)0xffffffff,
+    0, (void*)str_AttackCustom2Power, 0, (void*)4,
+    (void*)6, 0, (void*)1, (void*)2,
+    (void*)0xffffffff, 0, (void*)str_AttackCustom3Power, 0,
+    (void*)4, (void*)6, 0, (void*)1,
+    (void*)2, (void*)0xffffffff, 0, (void*)str_AttackCustom4Power,
+    0, (void*)4, (void*)6, 0,
+    (void*)1, (void*)2, (void*)0xffffffff, 0,
+    (void*)str_AttackCustom5Power, 0, (void*)4, (void*)6,
+    0, (void*)1, (void*)2, (void*)0xffffffff,
+    0, (void*)str_PlaceMine, 0, (void*)4,
+    (void*)8, 0, (void*)1, (void*)2,
+    (void*)3, (void*)0xffffffff, (void*)str_PlaceMineUp, 0,
+    (void*)5, (void*)8, 0, (void*)1,
+    (void*)2, (void*)3, (void*)0xffffffff, (void*)str_PlaceMineDown,
+    0, (void*)6, (void*)8, 0,
+    (void*)1, (void*)2, (void*)3, (void*)0xffffffff,
+    (void*)str_PlaceMineIS, 0, (void*)4, (void*)8,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)0xffffffff, (void*)str_PlaceMineISUp, 0, (void*)5,
+    (void*)8, 0, (void*)1, (void*)2,
+    (void*)3, (void*)0xffffffff, (void*)str_PlaceMineISDown, 0,
+    (void*)6, (void*)8, 0, (void*)1,
+    (void*)2, (void*)3, (void*)0xffffffff, (void*)str_PlaceMine2,
+    0, (void*)4, (void*)8, 0,
+    (void*)1, (void*)2, (void*)3, (void*)0xffffffff,
+    (void*)str_PlaceMine2Up, 0, (void*)5, (void*)8,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)0xffffffff, (void*)str_PlaceMine2Down, 0, (void*)6,
+    (void*)8, 0, (void*)1, (void*)2,
+    (void*)3, (void*)0xffffffff, (void*)str_PlaceMine2IS, 0,
+    (void*)4, (void*)8, 0, (void*)1,
+    (void*)2, (void*)3, (void*)0xffffffff, (void*)str_PlaceMine2ISUp,
+    0, (void*)5, (void*)8, 0,
+    (void*)1, (void*)2, (void*)3, (void*)0xffffffff,
+    (void*)str_PlaceMine2ISDown, 0, (void*)6, (void*)8,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)0xffffffff, (void*)str_AttackThrow, 0, (void*)4,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrowUp, 0,
+    (void*)5, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackThrowDown,
+    0, (void*)6, (void*)7, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackThrowIS, 0, (void*)4, (void*)7,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackThrowISUp, 0, (void*)5,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrowISDown, 0,
+    (void*)6, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackThrow2,
+    0, (void*)4, (void*)7, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackThrow2Up, 0, (void*)5, (void*)7,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackThrow2Down, 0, (void*)6,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrow2IS, 0,
+    (void*)4, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackThrow2ISUp,
+    0, (void*)5, (void*)7, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackThrow2ISDown, 0, (void*)6, (void*)7,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackThrow3, 0, (void*)4,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrow3Up, 0,
+    (void*)5, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackThrow3Down,
+    0, (void*)6, (void*)7, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackThrow3IS, 0, (void*)4, (void*)7,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackThrow3ISUp, 0, (void*)5,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrow3ISDown, 0,
+    (void*)6, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackThrow4,
+    0, (void*)4, (void*)7, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackThrow4Up, 0, (void*)5, (void*)7,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackThrow4Down, 0, (void*)6,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrow4IS, 0,
+    (void*)4, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackThrow4ISUp,
+    0, (void*)5, (void*)7, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackThrow4ISDown, 0, (void*)6, (void*)7,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackThrow5, 0, (void*)4,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrow5Up, 0,
+    (void*)5, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackThrow5Down,
+    0, (void*)6, (void*)7, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackThrow5IS, 0, (void*)4, (void*)7,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackThrow5ISUp, 0, (void*)5,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrow5ISDown, 0,
+    (void*)6, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_Attack9,
+    (void*)1, (void*)4, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_Attack9Up, (void*)1, (void*)5, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_Attack9Down, (void*)1, (void*)6,
+    (void*)5, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_Attack9IS, (void*)1,
+    (void*)4, (void*)5, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_Attack9ISUp,
+    (void*)1, (void*)5, (void*)5, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_Attack9ISDown, (void*)1, (void*)6, (void*)5,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackThrow6, 0, (void*)4,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrow6Up, 0,
+    (void*)5, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackThrow6Down,
+    0, (void*)6, (void*)7, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackThrow6IS, 0, (void*)4, (void*)7,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackThrow6ISUp, 0, (void*)5,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrow6ISDown, 0,
+    (void*)6, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackThrow7,
+    0, (void*)4, (void*)7, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackThrow7Up, 0, (void*)5, (void*)7,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackThrow7Down, 0, (void*)6,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrow7IS, 0,
+    (void*)4, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackThrow7ISUp,
+    0, (void*)5, (void*)7, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackThrow7ISDown, 0, (void*)6, (void*)7,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackThrow8, 0, (void*)4,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrow8Up, 0,
+    (void*)5, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_AttackThrow8Down,
+    0, (void*)6, (void*)7, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_AttackThrow8IS, 0, (void*)4, (void*)7,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_AttackThrow8ISUp, 0, (void*)5,
+    (void*)7, 0, (void*)1, (void*)2,
+    (void*)3, (void*)4, (void*)str_AttackThrow8ISDown, 0,
+    (void*)6, (void*)7, 0, (void*)1,
+    (void*)2, (void*)3, (void*)4, (void*)str_Counter,
+    (void*)1, (void*)4, (void*)6, 0,
+    (void*)1, (void*)2, (void*)3, (void*)4,
+    (void*)str_Stomp, (void*)1, (void*)4, (void*)6,
+    0, (void*)1, (void*)2, (void*)3,
+    (void*)4, (void*)str_BlockIdle, 0, (void*)2,
+    (void*)1, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_BlockHit, (void*)1,
+    (void*)4, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_Recoil,
+    (void*)1, (void*)4, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_ReloadWStart, 0, (void*)4, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_ReloadXStart, 0, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_ReloadYStart, 0,
+    (void*)4, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_ReloadZStart,
+    0, (void*)4, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_ReloadA, 0, (void*)4, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_ReloadB, 0, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_ReloadC, 0,
+    (void*)4, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_ReloadD,
+    0, (void*)4, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_ReloadE, 0, (void*)4, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_ReloadF, 0, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_ReloadG, 0,
+    (void*)4, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_ReloadH,
+    0, (void*)4, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_ReloadI, 0, (void*)4, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_ReloadJ, 0, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_ReloadK, 0,
+    (void*)4, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_ReloadL,
+    0, (void*)4, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_ReloadM, 0, (void*)4, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_ReloadN, 0, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_ReloadO, 0,
+    (void*)4, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_ReloadP,
+    0, (void*)4, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_ReloadQ, 0, (void*)4, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_ReloadR, 0, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_ReloadS, 0,
+    (void*)4, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_ReloadW,
+    0, (void*)4, (void*)10, 0,
+    (void*)1, (void*)2, (void*)0xffffffff, 0,
+    (void*)str_ReloadX, 0, (void*)4, (void*)10,
+    0, (void*)1, (void*)2, (void*)0xffffffff,
+    0, (void*)str_ReloadY, 0, (void*)4,
+    (void*)10, 0, (void*)1, (void*)2,
+    (void*)0xffffffff, 0, (void*)str_ReloadZ, 0,
+    (void*)4, (void*)10, 0, (void*)1,
+    (void*)2, (void*)0xffffffff, 0, (void*)str_JamA,
+    (void*)1, (void*)4, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_JamB, (void*)1, (void*)4, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_JamC, (void*)1, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_JamD, (void*)1,
+    (void*)4, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_JamE,
+    (void*)1, (void*)4, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_JamF, (void*)1, (void*)4, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_JamG, (void*)1, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_JamH, (void*)1,
+    (void*)4, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_JamI,
+    (void*)1, (void*)4, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_JamJ, (void*)1, (void*)4, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_JamK, (void*)1, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_JamL, (void*)1,
+    (void*)4, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_JamM,
+    (void*)1, (void*)4, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_JamN, (void*)1, (void*)4, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_JamO, (void*)1, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_JamP, (void*)1,
+    (void*)4, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_JamQ,
+    (void*)1, (void*)4, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_JamR, (void*)1, (void*)4, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_JamS, (void*)1, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_JamW, (void*)1,
+    (void*)4, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_JamX,
+    (void*)1, (void*)4, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_JamY, (void*)1, (void*)4, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_JamZ, (void*)1, (void*)4,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_Stagger, (void*)1,
+    (void*)1, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_Death,
+    (void*)1}; // 0x01197b5c
+const void* xiIdleSlot[188] = {
+    (void*)20, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)&str_Talking,
+    0, (void*)3, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_PipBoy, 0, (void*)2, (void*)6,
+    0, (void*)1, (void*)2, (void*)0xffffffff,
+    0, (void*)str_JumpStart, 0, (void*)1,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_JumpLoop, 0,
+    (void*)1, (void*)1, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_JumpLand,
+    0, (void*)1, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_HandGrip1, 0, (void*)2, (void*)1,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_HandGrip2, 0, (void*)2,
+    (void*)1, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_HandGrip3, 0,
+    (void*)2, (void*)1, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_HandGrip4,
+    0, (void*)2, (void*)1, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_HandGrip5, 0, (void*)2, (void*)1,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_HandGrip6, 0, (void*)2,
+    (void*)1, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_JumpLoopForward, 0,
+    (void*)1, (void*)1, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, (void*)str_JumpLoopBackward,
+    0, (void*)1, (void*)1, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_JumpLoopLeft, 0, (void*)1, (void*)1,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_JumpLoopRight, 0, (void*)1,
+    (void*)1, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_PipBoyChild, 0,
+    (void*)2, (void*)6, 0, (void*)1,
+    (void*)2, (void*)0xffffffff, 0, (void*)str_JumpLandForward,
+    0, (void*)1, 0, 0,
+    (void*)1, (void*)0xffffffff, 0, 0,
+    (void*)str_JumpLandBackward, 0, (void*)1, 0,
+    0, (void*)1, (void*)0xffffffff, 0,
+    0, (void*)str_JumpLandLeft, 0, (void*)1,
+    0, 0, (void*)1, (void*)0xffffffff,
+    0, 0, (void*)str_JumpLandRight, 0,
+    (void*)1, 0, 0, (void*)1,
+    (void*)0xffffffff, 0, 0, 0}; // 0x01199760
+const void* g_apAnimGroupActionNameTable[55] = {
+    (void*)&str_Start, (void*)&str_Start, (void*)&str_Start, (void*)&str_Start,
+    (void*)&str_Start, (void*)&str_Start, (void*)&str_Start, (void*)&str_Start,
+    (void*)&str_Start, (void*)&str_Start, (void*)&str_Start, (void*)kEndTimeViewerLabel,
+    (void*)kEndTimeViewerLabel, (void*)str_StartLoop, (void*)str_Attach, (void*)str_Detach,
+    (void*)&table_Functions_0103275c, (void*)&table_Functions_0103275c, (void*)str_Hold, (void*)str_Release,
+    (void*)str_Fire, (void*)&table_Functions_0103275c, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)str_EndLoop, (void*)kEndTimeViewerLabel, (void*)kEndTimeViewerLabel, (void*)str_Eject,
+    (void*)kEndTimeViewerLabel, (void*)str_Release, (void*)str_Attach, (void*)str_Loop,
+    (void*)kEndTimeViewerLabel, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)kEndTimeViewerLabel,
+    (void*)&g_emptyTopicInfoPrompt_01011584, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)&kDataBlock_0101dcc0, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)str_Attach, (void*)kEndTimeViewerLabel, (void*)kEndTimeViewerLabel, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)&g_emptyTopicInfoPrompt_01011584, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)&g_emptyTopicInfoPrompt_01011584,
+    (void*)&g_emptyTopicInfoPrompt_01011584, (void*)kEndTimeViewerLabel, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)kEndTimeViewerLabel,
+    (void*)&g_emptyTopicInfoPrompt_01011584, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)&g_emptyTopicInfoPrompt_01011584}; // 0x01199a50
+const void* g_sectionNames[9] = {
+    (void*)str_Idle, (void*)str_Movement, (void*)str_LeftArm_010477a0, (void*)str_LeftHand,
+    (void*)&str_Weapon, (void*)str_WeaponUp, (void*)str_WeaponDown, (void*)str_SpecialIdle,
+    0}; // 0x01199b2c
+const void* g_apAnimTextKeyNames[31] = {
+    (void*)&str_Left, (void*)&str_Right, (void*)str_BackLeft, (void*)str_BackRight,
+    (void*)str_Idle, (void*)str_Aware, (void*)sActionPointsAttack_default, (void*)&table_Functions_0103275c,
+    (void*)str_Death, (void*)sInventoryEquip_default, (void*)&str_Unequip, (void*)str_CameraShake,
+    (void*)str_StopSounds, (void*)str_HitShader, (void*)str_RiderSoft, (void*)str_RiderLoud,
+    (void*)str_Weapon1, (void*)str_FoleySneak, (void*)str_FoleyWalk, (void*)str_FoleyRun,
+    (void*)str_ArmorSneak, (void*)str_ArmorWalk, (void*)str_ArmorRun, (void*)str_Auxiliary1_010476d8,
+    (void*)str_Auxiliary2_010476cc, (void*)str_Auxiliary3_010476c0, (void*)str_Auxiliary4_010476b4, (void*)str_Auxiliary5_010476a8,
+    (void*)str_Auxiliary6_0104769c, (void*)str_Auxiliary7_01047690, (void*)str_Auxiliary8_01047684}; // 0x01199b50
+const void* g_apAnimSectionBoneNameTable[8] = {
+    (void*)str_Bip01Pelvis, (void*)&str_Bip01, (void*)&str_Bip01LForearm, (void*)&str_Bip01Head,
+    (void*)&str_Weapon, 0, 0, (void*)str_Bip01Neck1}; // 0x01199bcc
+const void* table_BadAllocation_01199c08[5] = {
+    (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)255, (void*)str_BadAllocation,
+    (void*)str_BadAllocation}; // 0x01199c08
+const void* table_BadAllocation_01199c5c[4] = {
+    (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x01199c5c
+const void* table_BadAllocation_01199c88[1] = {(void*)str_BadAllocation}; // 0x01199c88
+int g_iUsedItemLevel = -1; // 0x01199c8c
+const void* table_BadAllocation_01199e88[1] = {(void*)str_BadAllocation}; // 0x01199e88
+const void* xg_SexNames[1] = {(void*)&str_Male}; // 0x01199e8c
+const void* g_pCompilerCompareKeyword[2] = {(void*)&str_Female, 0}; // 0x01199e90
+const void* table_BadAllocation_01199f8c[12] = {
+    (void*)str_BadAllocation, (void*)str_Topic, (void*)str_Conversation, (void*)sSpecNameCombat_default,
+    (void*)str_Persuasion, (void*)RunDetectionTimer_arg0, (void*)str_Service, (void*)str_Miscellaneous,
+    (void*)sRadioVolume_default, (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x01199f8c
+const void* g_apRaceFaceGenModelPathTable[2] = {(void*)str_CharactersMaleUpperBodyHumanMaleEgt, (void*)str_CharactersMaleUpperBodyHumanFemale}; // 0x01199fbc
+const void* g_apHeadPartNodeNames[9] = {
+    (void*)&str_FaceGenFace, (void*)&str_FaceGenEars, (void*)str_FaceGenMouth, (void*)str_FaceGenTeethLower,
+    (void*)str_FaceGenTeethUpper, (void*)str_FaceGenTongue, (void*)&str_FaceGenEyeLeft, (void*)&str_FaceGenEyeRight,
+    0}; // 0x01199fc4
+const void* g_apRaceBodyPartModelPathTable[16] = {
+    (void*)str_CharactersHeadHeadHumanNif, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)str_CharactersHeadMouthHumanNif, (void*)str_CharactersHeadTeethLowerHumanNif,
+    (void*)str_CharactersHeadTeethUpperHumanNif, (void*)str_CharactersHeadTongueHumanNif, (void*)str_CharactersHeadEyeLeftHumanNif, (void*)str_CharactersHeadEyeRightHumanNif,
+    (void*)str_CharactersHeadHeadFemaleNif, (void*)&g_emptyTopicInfoPrompt_01011584, (void*)str_CharactersHeadMouthHumanNif, (void*)str_CharactersHeadTeethLowerHumanNif,
+    (void*)str_CharactersHeadTeethUpperHumanNif, (void*)str_CharactersHeadTongueHumanNif, (void*)str_CharactersHeadEyeLeftHumanNif, (void*)str_CharactersHeadEyeRightHumanNif}; // 0x01199fe8
+const void* g_apRaceBodyPartTextureTable[16] = {
+    (void*)str_CharactersHeadHeadHumanDds, (void*)str_CharactersHeadEarsHumanDds, (void*)str_CharactersHeadMouthHumanDds, (void*)str_CharactersHeadTeethLowerHumanDds,
+    (void*)str_CharactersHeadTeethUpperHumanDds, (void*)str_CharactersHeadTongueHumanDds, 0, 0,
+    (void*)str_CharactersHeadHeadHumanDds, (void*)str_CharactersHeadEarsHumanDds, (void*)str_CharactersHeadMouthHumanDds, (void*)str_CharactersHeadTeethLowerHumanDds,
+    (void*)str_CharactersHeadTeethUpperHumanDds, (void*)str_CharactersHeadTongueHumanDds, 0, 0}; // 0x0119a028
+const void* g_apRaceHeadPartTextureTable[6] = {
+    (void*)str_CharactersMaleUpperBodyMaleDds, (void*)str_CharactersMaleHandMaleDds, 0, (void*)str_CharactersFemaleUpperBodyFemaleDds,
+    (void*)str_CharactersFemaleHandFemaleDds, 0}; // 0x0119a068
+const void* g_apRaceHeadPartModelPathTable[6] = {
+    (void*)str_CharactersMaleUpperBodyNif, (void*)str_CharactersMaleLeftHandNif, (void*)str_CharactersMaleRightHandNif, (void*)str_CharactersFemaleUpperBodyNif,
+    (void*)str_CharactersFemaleLeftHandNif, (void*)str_CharactersFemaleRightHandNif}; // 0x0119a080
+const void* table_BadAllocation_0119a0b8[1] = {(void*)str_BadAllocation}; // 0x0119a0b8
+const void* g_ucModalMessageButton[216] = {
+    (void*)255, (void*)str_BadAllocation, (void*)&str_Neutral, (void*)str_Anger,
+    (void*)str_Disgust, (void*)str_Fear, (void*)&kDataBlock_0104c920, (void*)str_Happy,
+    (void*)str_Surprise, (void*)str_Pained, (void*)str_BadAllocation, (void*)0x4d414e41,
+    (void*)0x4d414e4a, (void*)0x4d414e45, (void*)0x4d414e4d, (void*)&sSpecNameCombat,
+    (void*)&sSpecNameMagic, (void*)&sSpecNameStealth, 0, (void*)str_BadAllocation,
+    0, (void*)294, (void*)str_RadioHello, 0,
+    (void*)200, (void*)str_GREETING, 0, (void*)201,
+    (void*)str_PLAYERSWINGMELEEWEAPON, 0, (void*)202, (void*)str_PLAYERTHROWGRENADE,
+    0, (void*)203, (void*)str_PLAYERFIREWEAPON, 0,
+    (void*)204, (void*)str_PLAYERLAYMINE, 0, (void*)205,
+    (void*)str_PLAYERZKEYOBJECT, 0, (void*)206, (void*)str_PLAYERJUMP,
+    0, (void*)207, (void*)str_PLAYERKNOCKOVEROBJECTS, 0,
+    (void*)208, (void*)str_PLAYERINIRONSITES, 0, (void*)209,
+    (void*)str_PLAYERDESTROYOBJECT, 0, (void*)199, (void*)str_PLAYERSTANDONFURNITURE,
+    0, (void*)253, (void*)str_SpeechChallengeFailure, 0,
+    (void*)280, (void*)str_InfoRefusal, 0, (void*)197,
+    (void*)str_PLAYERLOCKEDOBJECT, 0, (void*)198, (void*)str_PLAYERPICKPOCKET,
+    0, (void*)282, (void*)str_ObserveCombat, 0,
+    (void*)283, (void*)str_Corpse, 0, (void*)284,
+    (void*)str_TimeToGo, 0, (void*)210, (void*)str_HELLO,
+    0, (void*)211, (void*)&kDataBlock_0104d01c, 0,
+    (void*)212, (void*)str_GOODBYE, 0, (void*)213,
+    (void*)str_IdleChatter, 0, (void*)214, (void*)str_SPELLHELP,
+    0, (void*)215, (void*)str_INFOGENERAL, 0,
+    (void*)220, (void*)sActionPointsAttack_default, 0, (void*)230,
+    (void*)str_PowerAttack, 0, (void*)221, (void*)&table_Functions_0103275c,
+    0, (void*)222, (void*)str_Flee, 0,
+    (void*)236, (void*)str_FireExplosive, 0, (void*)237,
+    (void*)str_AvoidThreat, 0, (void*)239, (void*)str_Death,
+    0, (void*)240, (void*)str_CombatIdleChatter, 0,
+    (void*)241, (void*)str_GroupStrategy, 0, (void*)223,
+    (void*)sSteal_default, 0, (void*)225, (void*)str_Yield,
+    0, (void*)226, (void*)str_AcceptYield, 0,
+    (void*)227, (void*)sPickpocket_default, 0, (void*)228,
+    (void*)str_Assault, 0, (void*)229, (void*)sCrimeTypeMurder_default,
+    0, (void*)231, (void*)str_AssaultNoCrime, 0,
+    (void*)232, (void*)str_MurderNoCrime, 0, (void*)233,
+    (void*)str_PickpocketNoCrime, 0, (void*)234, (void*)str_StealNoCrime,
+    0, (void*)235, (void*)str_TrespassNoCrime, 0,
+    (void*)242, (void*)str_GuardTrespass, 0, 0,
+    (void*)260, (void*)str_AlertIdle, 0, (void*)263,
+    (void*)str_LostIdle, 0, (void*)244, (void*)str_NormalToAlert,
+    0, (void*)243, (void*)str_AlertToCombat, 0,
+    (void*)238, (void*)str_NormalToCombat, 0, (void*)245,
+    (void*)str_AlertToNormal, 0, (void*)246, (void*)str_CombatToNormal,
+    0, (void*)247, (void*)str_CombatToLost, 0,
+    (void*)248, (void*)str_LostToNormal, 0, (void*)249,
+    (void*)str_LostToCombat, 0, (void*)270, (void*)str_ServiceRefusal,
+    0, (void*)273, (void*)&str_Repair, 0,
+    (void*)274, (void*)sTravel_default, 0, (void*)275,
+    (void*)str_Training, 0, (void*)278, (void*)str_BarterExit,
+    0, (void*)285, (void*)str_RepairExit, 0,
+    (void*)288, (void*)str_Recharge, 0, (void*)289,
+    (void*)str_RechargeExit, 0, (void*)292, (void*)str_TrainingExit}; // 0x0119a0bc
+int g_aiDefaultTopicCounts[8] = {15, 6, 21, 0, 10, 9, 3, 1}; // 0x0119a41c
+const void* g_apDefaultTopicTables[8] = {
+    (void*)&table_GREETING_0119a118, (void*)&table_HELLO_0119a1f0, (void*)&table_Attack_0119a238, 0,
+    (void*)&table_AlertIdle_0119a338, (void*)&table_ServiceRefusal_0119a3b0, (void*)&table_ObserveCombat_0119a1cc, (void*)&table_RadioHello_0119a10c}; // 0x0119a43c
+const void* table_BadAllocation_0119a550[1] = {(void*)str_BadAllocation}; // 0x0119a550
+const void* table_BadAllocation_0119a574[1] = {(void*)str_BadAllocation}; // 0x0119a574
+const void* table_BadAllocation_0119a630[1] = {(void*)str_BadAllocation}; // 0x0119a630
+const void* table_BadAllocation_0119a6d8[1] = {(void*)str_BadAllocation}; // 0x0119a6d8
+const void* table_BadAllocation_0119a730[8] = {
+    (void*)str_BadAllocation, 0, 0, 0,
+    (void*)0x47800000, (void*)0x47800000, (void*)0x47800000, (void*)0x47800000}; // 0x0119a730
+const void* table_BadAllocation_0119a86c[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119a86c
+const void* table_BadAllocation_0119a8e0[1] = {(void*)str_BadAllocation}; // 0x0119a8e0
+const void* table_BadAllocation_0119a940[8] = {
+    (void*)str_BadAllocation, 0, 0, 0,
+    (void*)0x47800000, (void*)0x47800000, (void*)0x47800000, (void*)0x47800000}; // 0x0119a940
+const void* table_BadAllocation_0119aab8[10] = {
+    (void*)str_BadAllocation, 0, (void*)str_BadAllocation, 0,
+    0, 0, (void*)0x47800000, (void*)0x47800000,
+    (void*)0x47800000, (void*)0x47800000}; // 0x0119aab8
+const void* table_BadAllocation_0119abc4[1] = {(void*)str_BadAllocation}; // 0x0119abc4
+const void* table_BadAllocation_0119abec[1] = {(void*)str_BadAllocation}; // 0x0119abec
+const void* table_BadAllocation_0119ac40[34] = {
+    (void*)str_BadAllocation, 0, (void*)0x3f800000, (void*)0x3f800000,
+    (void*)0x3f000000, (void*)0x3f400000, (void*)0x3f400000, (void*)0x3f400000,
+    (void*)0x3f800000, (void*)0x40400000, (void*)0x3f400000, (void*)0x3f800000,
+    (void*)0x40400000, (void*)0x3f400000, (void*)0x3f800000, (void*)0x40400000,
+    (void*)0x3f400000, (void*)0x3f800000, (void*)0x40400000, (void*)0x3fc00000,
+    (void*)0x3fc00000, (void*)0x3f800000, (void*)0x3fc00000, (void*)0x3f800000,
+    (void*)0x3f800000, (void*)0x3fc00000, (void*)0x3fc00000, (void*)0x3fc00000,
+    (void*)0x3fc00000, (void*)0x3fc00000, (void*)0x3fc00000, (void*)0x3fc00000,
+    0, 0}; // 0x0119ac40
+const void* g_afCollisionScaleCoefficients[33] = {
+    (void*)0x3f800000, (void*)0x3f800000, (void*)0x3f800000, (void*)0x3f800000,
+    (void*)0x3f800000, (void*)0x3f800000, (void*)0x3f400000, (void*)0x3f000000,
+    (void*)0x3f400000, (void*)0x3f000000, (void*)0x3e800000, (void*)0x3f800000,
+    (void*)0x3f400000, (void*)0x3f000000, (void*)0x3f400000, (void*)0x3f000000,
+    (void*)0x3e800000, (void*)0x3f400000, (void*)0x3f400000, (void*)0x3f400000,
+    (void*)0x3f400000, (void*)0x3f400000, (void*)0x3f400000, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    (void*)str_BadAllocation}; // 0x0119acc8
+const void* table_BadAllocation_0119aed4[1] = {(void*)str_BadAllocation}; // 0x0119aed4
+unsigned char kDataBlock_0119af3b[] = {64}; // 0x0119af3b
+float g_fWaterImpactStrength_0 = -0.3f; // 0x0119af3c
+float g_fWaterImpactThreshold_0 = 0.5f; // 0x0119af40
+float g_fWaterImpactStrength_1 = 0.3f; // 0x0119af44
+float g_fWaterImpactThreshold_1 = 0.75f; // 0x0119af48
+float g_fWaterImpactMinThreshold = 1.2f; // 0x0119af4c
+const void* table_BadAllocation_0119b030[4] = {
+    (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BlendSettingsIni}; // 0x0119b030
+const void* table_BadAllocation_0119b09c[1] = {(void*)str_BadAllocation}; // 0x0119b09c
+const void* table_BadAllocation_0119b0d4[1] = {(void*)str_BadAllocation}; // 0x0119b0d4
+const void* table_BadAllocation_0119b0f0[1] = {(void*)str_BadAllocation}; // 0x0119b0f0
+const void* table_BadAllocation_0119b108[1] = {(void*)str_BadAllocation}; // 0x0119b108
+const void* table_BadAllocation_0119b128[1] = {(void*)str_BadAllocation}; // 0x0119b128
+const void* table_BadAllocation_0119b140[1] = {(void*)str_BadAllocation}; // 0x0119b140
+const void* g_aiSkillPrimaryAttributeTable[1] = {(void*)str_BadAllocation}; // 0x0119b144
+const void* table_BadAllocation_0119b160[1] = {(void*)str_BadAllocation}; // 0x0119b160
+const void* table_BadAllocation_0119b178[1] = {(void*)str_BadAllocation}; // 0x0119b178
+const void* table_BadAllocation_0119b190[1] = {(void*)str_BadAllocation}; // 0x0119b190
+const void* g_apSandboxDurationSettingTable[6] = {
+    (void*)&fSandboxDurationMultFurniture, (void*)&fSandboxDurationMultFurniture, (void*)&fSandboxDurationMultEating, (void*)&fSandboxDurationMultWandering,
+    (void*)&fSandboxDurationMultIdleMarker, (void*)&fSandboxDurationMultWandering}; // 0x0119b194
+const void* g_apSandboxEnergyMultSettingTable[34] = {
+    (void*)&fSandboxEnergyMultFurniture, (void*)&fSandboxEnergyMultFurniture, (void*)&fSandboxEnergyMultEating, (void*)&fSandboxEnergyMultWandering,
+    (void*)&fSandboxEnergyMultIdleMarker, (void*)&fSandboxEnergyMultWandering, (void*)8, (void*)7,
+    (void*)6, (void*)6, (void*)6, (void*)9,
+    (void*)5, (void*)9, (void*)9, (void*)10,
+    (void*)10, (void*)8, (void*)7, (void*)7,
+    (void*)&fAVDSkillBarterBase, (void*)&fAVDSkillBigGunsBase, (void*)&fAVDSkillEnergyWeaponsBase, (void*)&fAVDSkillExplosivesBase,
+    (void*)&fAVDSkillLockpickBase, (void*)&fAVDSkillMedicineBase, (void*)&fAVDSkillMeleeWeaponsBase, (void*)&fAVDSkillRepairBase,
+    (void*)&fAVDSkillScienceBase, (void*)&fAVDSkillSmallGunsBase, (void*)&fAVDSkillSneakBase, (void*)&fAVDSkillSpeechBase,
+    (void*)&fAVDSkillSurvivalBase, (void*)&fAVDSkillUnarmedBase}; // 0x0119b1ac
+const void* table_BadAllocation_0119b268[1] = {(void*)str_BadAllocation}; // 0x0119b268
+const void* g_apWeaponJamMultSettingTable[20] = {
+    (void*)&fWeaponConditionJam1, (void*)&fWeaponConditionJam2, (void*)&fWeaponConditionJam3, (void*)&fWeaponConditionJam4,
+    (void*)&fWeaponConditionJam5, (void*)&fWeaponConditionJam6, (void*)&fWeaponConditionJam7, (void*)&fWeaponConditionJam8,
+    (void*)&fWeaponConditionJam9, (void*)&fWeaponConditionJam10, (void*)&fWeaponConditionRateOfFire1, (void*)&fWeaponConditionRateOfFire2,
+    (void*)&fWeaponConditionRateOfFire3, (void*)&fWeaponConditionRateOfFire4, (void*)&fWeaponConditionRateOfFire5, (void*)&fWeaponConditionRateOfFire6,
+    (void*)&fWeaponConditionRateOfFire7, (void*)&fWeaponConditionRateOfFire8, (void*)&fWeaponConditionRateOfFire9, (void*)&fWeaponConditionRateOfFire10}; // 0x0119b26c
+const void* g_apWeaponReloadJamMultSettingTable[21] = {
+    (void*)&fWeaponConditionReloadJam1, (void*)&fWeaponConditionReloadJam2, (void*)&fWeaponConditionReloadJam3, (void*)&fWeaponConditionReloadJam4,
+    (void*)&fWeaponConditionReloadJam5, (void*)&fWeaponConditionReloadJam6, (void*)&fWeaponConditionReloadJam7, (void*)&fWeaponConditionReloadJam8,
+    (void*)&fWeaponConditionReloadJam9, (void*)&fWeaponConditionReloadJam10, (void*)&fWeaponConditionSpread1, (void*)&fWeaponConditionSpread2,
+    (void*)&fWeaponConditionSpread3, (void*)&fWeaponConditionSpread4, (void*)&fWeaponConditionSpread5, (void*)&fWeaponConditionSpread6,
+    (void*)&fWeaponConditionSpread7, (void*)&fWeaponConditionSpread8, (void*)&fWeaponConditionSpread9, (void*)&fWeaponConditionSpread10,
+    (void*)str_BadAllocation}; // 0x0119b2bc
+const void* g_apDifficultyMultiplierToPCTable[5] = {
+    (void*)&fDiffMultHPToPCVE, (void*)&fDiffMultHPToPCE, (void*)&fDiffMultHPToPCN, (void*)&fDiffMultHPToPCH,
+    (void*)&fDiffMultHPToPCVH}; // 0x0119b310
+const void* g_apDifficultyMultiplierByPCTable[5] = {
+    (void*)&fDiffMultHPByPCVE, (void*)&fDiffMultHPByPCE, (void*)&fDiffMultHPByPCN, (void*)&fDiffMultHPByPCH,
+    (void*)&fDiffMultHPByPCVH}; // 0x0119b324
+const void* g_apDifficultyMultiplierExtraTable[7] = {
+    (void*)&fDiffMultXPVE, (void*)&fDiffMultXPE, (void*)&fDiffMultXPN, (void*)&fDiffMultXPH,
+    (void*)&fDiffMultXPVH, (void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119b338
+const void* g_apSexedReplacementText_0[2] = {(void*)&sSexMale, (void*)&sSexFemale}; // 0x0119b354
+const void* g_apSexedReplacementText_1[2] = {(void*)&sSexMalePossessive, (void*)&sSexFemalePossessive}; // 0x0119b35c
+const void* g_apSexedReplacementText_2[3] = {(void*)&sSexMalePronoun, (void*)&sSexFemalePronoun, (void*)str_BadAllocation}; // 0x0119b364
+const void* table_BadAllocation_0119b398[1] = {(void*)str_BadAllocation}; // 0x0119b398
+const void* table_BadAllocation_0119b3bc[1] = {(void*)str_BadAllocation}; // 0x0119b3bc
+const void* table_BadAllocation_0119b408[5] = {
+    (void*)str_BadAllocation, (void*)str_Phoneme, (void*)str_Expression, (void*)str_Modifier,
+    (void*)sRSMCustom_default}; // 0x0119b408
+const void* g_apFaceGenExpressionNames[15] = {
+    (void*)str_Anger, (void*)str_Fear, (void*)str_Happy, (void*)&kDataBlock_0104c920,
+    (void*)str_Surprise, (void*)str_MoodNeutral, (void*)str_MoodAfraid, (void*)str_MoodAnnoyed,
+    (void*)str_MoodCocky, (void*)str_MoodDrugged, (void*)str_MoodPleasant, (void*)str_MoodAngry,
+    (void*)str_MoodSad, (void*)str_Pained, (void*)str_CombatAnger}; // 0x0119b41c
+const void* g_apFaceGenModifierNames[17] = {
+    (void*)str_BlinkLeft, (void*)str_BlinkRight, (void*)str_BrowDownLeft, (void*)str_BrowDownRight,
+    (void*)str_BrowInLeft, (void*)str_BrowInRight, (void*)str_BrowUpLeft, (void*)str_BrowUpRight,
+    (void*)str_LookDown, (void*)str_LookLeft, (void*)str_LookRight, (void*)str_LookUp,
+    (void*)str_SquintLeft, (void*)str_SquintRight, (void*)str_HeadPitch, (void*)str_HeadRoll,
+    (void*)str_HeadYaw}; // 0x0119b458
+const void* g_apsCustomMorphText[1] = {(void*)str_VampireMorph}; // 0x0119b49c
+const void* g_apFaceGenPhonemeNames[16] = {
+    (void*)&kDataBlock_010654e4, (void*)str_BigAah, (void*)&kDataBlock_010654d8, (void*)str_ChJSh,
+    (void*)&kDataBlock_010654cc, (void*)&table_Functions_010654c8, (void*)&kDataBlock_010654c4, (void*)&kDataBlock_010654c0,
+    (void*)&kDataBlock_01063e4c, (void*)kDataBlock_01063d90, (void*)&g_szRestrictionFlagSetText, (void*)&kDataBlock_010654bc,
+    (void*)&str_OohQ, (void*)&kDataBlock_01063e78, (void*)kDataBlock_010654b0, (void*)&g_szWeatherModifierTag}; // 0x0119b4a0
+int g_bFaceGenUseEmotions = 1; // 0x0119b4e0
+int g_iFaceGenForcedLod = -1; // 0x0119b4e4
+const void* table_BadAllocation_0119b730[1] = {(void*)str_BadAllocation}; // 0x0119b730
+const void* g_apHairPartSuffixes[2] = {(void*)str_NoHat, (void*)&kDataBlock_0101f5b0}; // 0x0119b734
+const void* table_BadAllocation_0119b784[1] = {(void*)str_BadAllocation}; // 0x0119b784
+const void* table_BadAllocation_0119b7fc[1] = {(void*)str_BadAllocation}; // 0x0119b7fc
+const void* table_BadAllocation_0119b8a0[1] = {(void*)str_BadAllocation}; // 0x0119b8a0
+const void* table_BadAllocation_0119b8c4[1] = {(void*)str_BadAllocation}; // 0x0119b8c4
+int g_bUseCanopyShadows = 1; // 0x0119b8c8
+float g_aWindFrequencies[9] = {
+    0.15f, 0.17f, 0.25f, 0.15f, 0.19f, 0.05f, 0.15f, 0.22f,
+    0.0f}; // 0x0119b8cc
+const void* table_BadAllocation_0119b9e8[1] = {(void*)str_BadAllocation}; // 0x0119b9e8
+const void* table_BadAllocation_0119ba08[1] = {(void*)str_BadAllocation}; // 0x0119ba08
+const void* table_BadAllocation_0119baf0[2] = {(void*)str_BadAllocation, 0}; // 0x0119baf0
+const void* g_apActionPointCostSettingTable[22] = {
+    (void*)&fActionPointsAttackUnarmed, (void*)&fActionPointsAttackOneHandMelee, (void*)&fActionPointsAttackTwoHandMelee, (void*)&fActionPointsAttackPistol,
+    (void*)&fActionPointsAttackRifle, (void*)&fActionPointsAttackHandle, (void*)&fActionPointsAttackLauncher, (void*)&fActionPointsAttackGrenade,
+    (void*)&fActionPointsAttackMine, (void*)&fActionPointsReload, (void*)&fActionPointsCrouch, (void*)&fActionPointsStand,
+    (void*)&fActionPointsSwitchWeapon, (void*)&fActionPointsToggleWeaponDrawn, (void*)&fActionPointsHeal, 0,
+    0, 0, 0, (void*)&fActionPointsAttackThrown,
+    0, 0}; // 0x0119baf8
+const void* g_apActionPointsStringTable[24] = {
+    (void*)&sActionPointsPunch, (void*)&sActionPointsAttack, (void*)&sActionPointsAttack, (void*)&sActionPointsShoot,
+    (void*)&sActionPointsShoot, (void*)&sActionPointsShoot, (void*)&sActionPointsShoot, (void*)&sActionPointsThrow,
+    (void*)&sActionPointsDrop, (void*)&sActionPointsReload, (void*)&sActionPointsCrouch, (void*)&sActionPointsStand,
+    (void*)&sActionPointsSwitchWeapon, (void*)&sActionPointsToggleWeaponDrawn, (void*)&sActionPointsHeal, 0,
+    0, 0, 0, (void*)&sActionPointsThrow,
+    0, 0, (void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119bb50
+const void* g_apCritStageNames[7] = {
+    (void*)&str_None, (void*)str_GooStart, (void*)str_GooEnd, (void*)str_DisintegrateStart,
+    (void*)str_DisintegrateEnd, (void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119bbb0
+const void* g_aiExperienceRewardTable_0[10] = {
+    (void*)&iXPLevelKillCreatureVeryEasy, (void*)&iXPRewardKillOpponentVeryEasy, (void*)&iXPLevelKillCreatureEasy, (void*)&iXPRewardKillOpponentEasy,
+    (void*)&iXPLevelKillCreatureAverage, (void*)&iXPRewardKillOpponentAverage, (void*)&iXPLevelKillCreatureHard, (void*)&iXPRewardKillOpponentHard,
+    (void*)&iXPLevelKillCreatureVeryHard, (void*)&iXPRewardKillOpponentVeryHard}; // 0x0119bbcc
+const void* g_aiExperienceRewardTable_1[10] = {
+    (void*)&iXPLevelKillNPCVeryEasy, (void*)&iXPRewardKillNPCVeryEasy, (void*)&iXPLevelKillNPCEasy, (void*)&iXPRewardKillNPCEasy,
+    (void*)&iXPLevelKillNPCAverage, (void*)&iXPRewardKillNPCAverage, (void*)&iXPLevelKillNPCHard, (void*)&iXPRewardKillNPCHard,
+    (void*)&iXPLevelKillNPCVeryHard, (void*)&iXPRewardKillNPCVeryHard}; // 0x0119bbf4
+const void* g_aiExperienceRewardTable_2[10] = {
+    (void*)&iXPLevelHackComputerVeryEasy, (void*)&iXPRewardHackComputerVeryEasy, (void*)&iXPLevelHackComputerEasy, (void*)&iXPRewardHackComputerEasy,
+    (void*)&iXPLevelHackComputerAverage, (void*)&iXPRewardHackComputerAverage, (void*)&iXPLevelHackComputerHard, (void*)&iXPRewardHackComputerHard,
+    (void*)&iXPLevelHackComputerVeryHard, (void*)&iXPRewardHackComputerVeryHard}; // 0x0119bc1c
+const void* g_aiExperienceRewardTable_3[10] = {
+    (void*)&iXPLevelPickLockVeryEasy, (void*)&iXPRewardPickLockVeryEasy, (void*)&iXPLevelPickLockEasy, (void*)&iXPRewardPickLockEasy,
+    (void*)&iXPLevelPickLockAverage, (void*)&iXPRewardPickLockAverage, (void*)&iXPLevelPickLockHard, (void*)&iXPRewardPickLockHard,
+    (void*)&iXPLevelPickLockVeryHard, (void*)&iXPRewardPickLockVeryHard}; // 0x0119bc44
+const void* g_aiExperienceRewardTable_4[17] = {
+    (void*)&iXPLevelSpeechChallengeVeryEasy, (void*)&iXPRewardSpeechChallengeVeryEasy, (void*)&iXPLevelSpeechChallengeEasy, (void*)&iXPRewardSpeechChallengeEasy,
+    (void*)&iXPLevelSpeechChallengeAverage, (void*)&iXPRewardSpeechChallengeAverage, (void*)&iXPLevelSpeechChallengeHard, (void*)&iXPRewardSpeechChallengeHard,
+    (void*)&iXPLevelSpeechChallengeVeryHard, (void*)&iXPRewardSpeechChallengeVeryHard, 0, (void*)str_BadAllocation,
+    (void*)&sCrimeTypeSteal, (void*)&sCrimeTypePickpocket, (void*)&sCrimeTypeTrespass, (void*)&sCrimeTypeAttack,
+    (void*)&sCrimeTypeMurder}; // 0x0119bc6c
+const void* g_packageTypeNames[70] = {
+    (void*)str_Find, (void*)str_Follow, (void*)str_Escort, (void*)&kDataBlock_010649c0,
+    (void*)&kStr10, (void*)str_Wander, (void*)sTravel_default, (void*)str_Accompany,
+    (void*)str_UseItemAt, (void*)str_Ambush, (void*)str_FleeNotCombat, (void*)str_CastMagic,
+    (void*)str_SandBox, (void*)str_Patrol, (void*)str_Guard, (void*)str_Dialogue,
+    (void*)str_UseWeapon_010683ac, (void*)str_Find, (void*)sSpecNameCombat_default, (void*)str_CombatLow,
+    (void*)str_Activate, (void*)&str_Alarm, (void*)str_Flee, (void*)sCrimeTypeTrespass_default,
+    (void*)str_Spectator, (void*)str_ReactToDead, (void*)str_GetUpFromChairBed, (void*)str_DoNothing,
+    (void*)str_InGameDialogue, (void*)str_Surface, (void*)str_SearchForAttacker, (void*)str_AvoidRadiation,
+    (void*)str_ReactToDestroyedObject, (void*)str_ReactToGrenadeOrMine, (void*)str_StealWarning, (void*)str_PickPocketWarning,
+    (void*)str_MovementBlocked, (void*)str_SandMan, (void*)str_Cannibal, (void*)str_Backup,
+    (void*)str_NONE, (void*)str_Activators, (void*)str_Armor, (void*)str_Books,
+    (void*)str_Clothing, (void*)str_Containers, (void*)str_Doors, (void*)sIngredients_default,
+    (void*)str_Lights, (void*)str_Miscellaneous, (void*)str_Flora, (void*)&str_Furniture,
+    (void*)str_WeaponsAny, (void*)sInventoryAmmoTab_default, (void*)str_NPCs, (void*)str_Creatures,
+    (void*)str_Keys, (void*)str_Alchemy, (void*)str_Food, (void*)str_AllCombatWearable,
+    (void*)str_AllWearable, (void*)str_WeaponsNONE, (void*)str_WeaponsMelee, (void*)str_WeaponsRanged,
+    (void*)str_ActorEffectsAny, (void*)str_ActorEffectsRangeTarget, (void*)str_ActorEffectsRangeTouch, (void*)str_ActorEffectsRangeSelf,
+    (void*)str_ActorsAny, (void*)str_BadAllocation}; // 0x0119bcb0
+const void* table_BadAllocation_0119be0c[1] = {(void*)str_BadAllocation}; // 0x0119be0c
+const void* table_BadAllocation_0119be38[1] = {(void*)str_BadAllocation}; // 0x0119be38
+const void* table_BadAllocation_0119be5c[1] = {(void*)str_BadAllocation}; // 0x0119be5c
+const void* table_BadAllocation_0119be84[1] = {(void*)str_BadAllocation}; // 0x0119be84
+const void* table_BadAllocation_0119beac[1] = {(void*)str_BadAllocation}; // 0x0119beac
+const void* table_BadAllocation_0119bed4[1] = {(void*)str_BadAllocation}; // 0x0119bed4
+const void* table_BadAllocation_0119befc[1] = {(void*)str_BadAllocation}; // 0x0119befc
+const void* table_BadAllocation_0119bf70[63] = {
+    (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation, 0,
+    (void*)str_BadAllocation, (void*)sDaySunday_default, (void*)sDayMonday_default, (void*)sDayTuesday_default,
+    (void*)sDayWednesday_default, (void*)sDayThursday_default, (void*)sDayFriday_default, (void*)sDaySaturday_default,
+    (void*)str_WeekdaysMTWTF, (void*)str_WeekendsSS, (void*)str_MondayWednesdayFriday, (void*)str_TuesdayThursday,
+    (void*)sMonthJanuary_default, (void*)sMonthFebruary_default, (void*)sMonthMarch_default, (void*)sMonthApril_default,
+    (void*)sMonthMay_default, (void*)sMonthJune_default, (void*)sMonthJuly_default, (void*)sMonthAugust_default,
+    (void*)sMonthSeptember_default, (void*)sMonthOctober_default, (void*)sMonthNovember_default, (void*)sMonthDecember_default,
+    (void*)str_SpringMAM, (void*)str_SummerJJA, (void*)str_AutumnSON, (void*)str_WinterDJF,
+    (void*)0x1e1f1c1f, (void*)0x1f1f1e1f, (void*)0x1f1e1f1e, (void*)0x1f1f1f1f,
+    (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)&sSkillLevelNovice, (void*)&sSkillLevelApprentice,
+    (void*)&sSkillLevelJourneyman, (void*)&sSkillLevelExpert, (void*)&sSkillLevelMaster, (void*)str_BadAllocation,
+    (void*)&kDataBlock_010692d8, (void*)kDataBlock_010692d4, (void*)&kAnimatingTextCursor, (void*)&kDataBlock_010692cc,
+    (void*)&kRaceMenuTrait1005Text, (void*)kDataBlock_010692c8, (void*)str_BadAllocation, (void*)str_Subject,
+    (void*)83, (void*)sMagicRangeTarget_default, (void*)84, (void*)str_Reference,
+    (void*)82, (void*)str_CombatTarget, (void*)67, (void*)str_LinkedReference,
+    (void*)76, (void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119bf70
+const void* table_BadAllocation_0119c084[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119c084
+const void* table_BadAllocation_0119c0a8[1] = {(void*)str_BadAllocation}; // 0x0119c0a8
+const void* table_BadAllocation_0119c170[1] = {(void*)str_BadAllocation}; // 0x0119c170
+const void* table_BadAllocation_0119c1e4[1] = {(void*)str_BadAllocation}; // 0x0119c1e4
+const void* table_BadAllocation_0119c294[1] = {(void*)str_BadAllocation}; // 0x0119c294
+int g_iMaxDecals = -1; // 0x0119c298
+float g_fDecalAngleCosThreshold = 0.25f; // 0x0119c29c
+const void* table_BadAllocation_0119c300[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119c300
+const void* table_BadAllocation_0119c628[1] = {(void*)str_BadAllocation}; // 0x0119c628
+const void* table_BadAllocation_0119c654[1] = {(void*)str_BadAllocation}; // 0x0119c654
+const void* table_BadAllocation_0119c808[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119c808
+const void* table_BadAllocation_0119c85c[6] = {
+    (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation,
+    (void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119c85c
+const void* table_BadAllocation_0119cb7c[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119cb7c
+float g_fDebugOctahedronSize[3] = {5.0f, 1e+01f, 1e+01f}; // 0x0119cb84
+float xfCoverWidth2 = 7.0f; // 0x0119cb90
+float xfCoverOffset = 2.0f; // 0x0119cb94
+float xfCoverScale = 1e+01f; // 0x0119cb98
+float xfCoverWidth = 5.0f; // 0x0119cb9c
+const void* table_BadAllocation_0119cd8c[1] = {(void*)str_BadAllocation}; // 0x0119cd8c
+unsigned char kDataBlock_0119cdfa[] = {128, 63}; // 0x0119cdfa
+const void* table_BadAllocation_0119cf00[1] = {(void*)str_BadAllocation}; // 0x0119cf00
+const void* table_BadAllocation_0119cf2c[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119cf2c
+const void* table_BadAllocation_0119cf54[1] = {(void*)str_BadAllocation}; // 0x0119cf54
+const void* table_BadAllocation_0119cf78[1] = {(void*)str_BadAllocation}; // 0x0119cf78
+const void* table_BadAllocation_0119cf9c[1] = {(void*)str_BadAllocation}; // 0x0119cf9c
+const void* table_BadAllocation_0119d0ac[1] = {(void*)str_BadAllocation}; // 0x0119d0ac
+const void* table_BadAllocation_0119d0e8[1] = {(void*)str_BadAllocation}; // 0x0119d0e8
+const void* table_BadAllocation_0119d110[3] = {(void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119d110
+const void* table_BadAllocation_0119d38c[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119d38c
+const void* table_BadAllocation_0119d610[1] = {(void*)str_BadAllocation}; // 0x0119d610
+const void* table_BadAllocation_0119d728[5] = {
+    (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation,
+    (void*)str_BadAllocation}; // 0x0119d728
+const void* table_BadAllocation_0119d8cc[1] = {(void*)str_BadAllocation}; // 0x0119d8cc
+const void* table_BadAllocation_0119dd5c[1] = {(void*)str_BadAllocation}; // 0x0119dd5c
+const void* table_BadAllocation_0119de04[1] = {(void*)str_BadAllocation}; // 0x0119de04
+const void* table_BadAllocation_0119e0d0[1] = {(void*)str_BadAllocation}; // 0x0119e0d0
+const void* table_BadAllocation_0119e314[5] = {
+    (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation,
+    (void*)str_BadAllocation}; // 0x0119e314
+const void* table_BadAllocation_0119e43c[1] = {(void*)str_BadAllocation}; // 0x0119e43c
+const void* table_BadAllocation_0119e4b4[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119e4b4
+float gPackageLocationRadius = 25.0f; // 0x0119e4bc
+const void* table_BadAllocation_0119e584[1] = {(void*)str_BadAllocation}; // 0x0119e584
+const void* table_BadAllocation_0119e5b0[1] = {(void*)str_BadAllocation}; // 0x0119e5b0
+const void* table_BadAllocation_0119e5d8[1] = {(void*)str_BadAllocation}; // 0x0119e5d8
+const void* table_BadAllocation_0119e604[1] = {(void*)str_BadAllocation}; // 0x0119e604
+const void* table_BadAllocation_0119e62c[1] = {(void*)str_BadAllocation}; // 0x0119e62c
+const void* table_BadAllocation_0119e654[1] = {(void*)str_BadAllocation}; // 0x0119e654
+const void* table_BadAllocation_0119e678[1] = {(void*)str_BadAllocation}; // 0x0119e678
+const void* table_BadAllocation_0119e6a8[1] = {(void*)str_BadAllocation}; // 0x0119e6a8
+const void* table_BadAllocation_0119e6dc[1] = {(void*)str_BadAllocation}; // 0x0119e6dc
+const void* table_BadAllocation_0119e704[1] = {(void*)str_BadAllocation}; // 0x0119e704
+const void* table_BadAllocation_0119e798[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119e798
+const void* table_BadAllocation_0119eb38[1] = {(void*)str_BadAllocation}; // 0x0119eb38
+const void* table_BadAllocation_0119ed84[1] = {(void*)str_BadAllocation}; // 0x0119ed84
+const void* table_BadAllocation_0119eea0[1] = {(void*)str_BadAllocation}; // 0x0119eea0
+const void* table_BadAllocation_0119ef10[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119ef10
+const void* table_BadAllocation_0119ef44[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119ef44
+const void* table_BadAllocation_0119f14c[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119f14c
+int g_bFlag = 1; // 0x0119f154
+const void* table_BadAllocation_0119f180[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119f180
+const void* g_bTerrainManagerUpdateEnabled[3] = {(void*)1, (void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119f188
+const void* table_BadAllocation_0119f274[1] = {(void*)str_BadAllocation}; // 0x0119f274
+int g_uiChallengeUpdateMS = 25; // 0x0119f278
+int g_uiHackingFlashOnDuration = 750; // 0x0119f27c
+const void* g_uiHackingFlashOffDuration[2] = {(void*)500, (void*)str_BadAllocation}; // 0x0119f280
+const void* table_BadAllocation_0119f334[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119f334
+const void* g_iHotKeyWheelHighlight[2] = {(void*)0xffffffff, (void*)str_BadAllocation}; // 0x0119f33c
+int g_iOpenServiceMenuType = -1; // 0x0119f344
+unsigned char g_bLastMessageWasType17[] = {1}; // 0x0119f348
+unsigned char g_cMessageMenuButtonResult[] = {255, 0, 0}; // 0x0119f349
+const void* table_BadAllocation_0119f514[1] = {(void*)str_BadAllocation}; // 0x0119f514
+int g_iLastInterfaceMode = 99; // 0x0119f530
+const void* table_BadAllocation_0119f5fc[10] = {
+    (void*)str_BadAllocation, (void*)SortByName, (void*)SortByQty, (void*)SortByHealth,
+    (void*)IsWeapon, (void*)IsApparel, (void*)IsMisc, (void*)str_BadAllocation,
+    (void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119f5fc
+const void* table_BadAllocation_0119fbe4[3] = {(void*)str_BadAllocation, (void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119fbe4
+int g_bRecipeMenuIdleEnabled = 1; // 0x0119fbf0
+int g_iRecipeFilterIndex = -1; // 0x0119fbf4
+const void* table_BadAllocation_0119fdac[1] = {(void*)str_BadAllocation}; // 0x0119fdac
+int g_bBarterClickAllowed_0119fdb0 = 1; // 0x0119fdb0
+const void* table_BadAllocation_0119fe38[1] = {(void*)str_BadAllocation}; // 0x0119fe38
+int g_iBlackJackMaxBet = 1; // 0x0119fe3c
+int g_iBlackJackMinBet = 1; // 0x0119fe40
+const void* table_BadAllocation_0119fe60[2] = {(void*)str_BadAllocation, (void*)str_BadAllocation}; // 0x0119fe60
+const void* table_BadAllocation_0119ff2c[1] = {(void*)str_BadAllocation}; // 0x0119ff2c
+const void* table_BadAllocation_0119ff4c[1] = {(void*)str_BadAllocation}; // 0x0119ff4c
+const void* table_BadAllocation_0119ff90[1] = {(void*)str_BadAllocation}; // 0x0119ff90

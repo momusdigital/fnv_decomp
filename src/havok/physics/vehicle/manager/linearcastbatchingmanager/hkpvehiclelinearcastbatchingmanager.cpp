@@ -6,12 +6,12 @@
 #include "../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../include/hkMonitorStream.h"
 
-struct FUN_00e42fe0
+struct GetCount_Class
 {
     int __thiscall GetCount();
 };
 
-struct FUN_00e43060
+struct DoWork_Class
 {
     void __thiscall DoWork(int a, int b, int* out);
 };
@@ -21,9 +21,9 @@ struct FUN_00e43060
 // pdb: hkpVehicleLinearCastBatchingManager::getTotalNumCommands | hkpVehicleLinearCastBatchingManager.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to hkpVehicleLinearCastBatchingManager::getLinearCastBatchFromBuffer
 // pdb locals: assertBuf, ostr
-void __thiscall FUN_00e43060::DoWork(int iBaseOffset, int iUnused, int* paiOffsets)
+void __thiscall DoWork_Class::DoWork(int iBaseOffset, int iUnused, int* paiOffsets)
 {
-    int iCount = ((FUN_00e42fe0*)this)->GetCount();
+    int iCount = ((GetCount_Class*)this)->GetCount();
     unsigned int n = *(unsigned short*)((char*)this + 0x14);
     unsigned int pad = ((unsigned int)(n * 5) << 4) + 0xf;
     pad &= 0xfffffff0u;
@@ -40,17 +40,18 @@ void __thiscall FUN_00e43060::DoWork(int iBaseOffset, int iUnused, int* paiOffse
     paiOffsets[3] = iBaseOffset;
 }
 
-struct FUN_00e43010
+struct hkpVehicleLinearCastBatchingManager_View
 {
     int __thiscall ConvertReferences(int numJobs);
 };
 // Computes a 16-byte-aligned total from the object's count, a 16-bit field at offset 0x14, the count again, and numVehicles.
 // @fnv 0x00e43010
+// src: XBOX_RETAIL_PDB 0x00e43010
 // pdb: hkpVehicleLinearCastBatchingManager::getBufferSize | hkpVehicleLinearCastBatchingManager.obj | retail, vtable slot, high
 // pdb params: numJobs
-int __thiscall FUN_00e43010::ConvertReferences(int numJobs)
+int __thiscall hkpVehicleLinearCastBatchingManager_View::ConvertReferences(int numJobs)
 {
-    int count = ((FUN_00e42fe0*)this)->GetCount();
+    int count = ((GetCount_Class*)this)->GetCount();
     unsigned int a = (unsigned int)(unsigned short)*(unsigned short*)((char*)this + 0x14);
     int iTotal = ((a * 5) << 4) + 0xf;
     iTotal &= 0xfffffff0;
@@ -66,7 +67,7 @@ int __thiscall FUN_00e43010::ConvertReferences(int numJobs)
     return iTotal;
 }
 
-struct FUN_00e42fe0_counted
+struct GetCount_counted
 {
     virtual void f00() = 0;
     virtual void f01() = 0;
@@ -83,17 +84,17 @@ struct FUN_00e42fe0_counted
     virtual int GetCount() = 0;
 };
 
-struct FUN_00e42fe0_vehicle
+struct GetCount_vehicle
 {
     unsigned char pad[0x3c];
-    FUN_00e42fe0_counted* counted;
+    GetCount_counted* counted;
 };
 
-struct FUN_00e42fe0_impl
+struct GetCount_impl
 {
     virtual void f00() = 0;
     void* field04;
-    FUN_00e42fe0_vehicle** vehicles;
+    GetCount_vehicle** vehicles;
     int count;
 
     int __thiscall GetTotalVehicleCount();
@@ -102,7 +103,7 @@ struct FUN_00e42fe0_impl
 // Sums GetCount() over all vehicles in the array and returns the total.
 // @fnv 0x00e42fe0
 // src: GUESS 0x00e42fe0 (confidence: medium)
-int FUN_00e42fe0_impl::GetTotalVehicleCount()
+int GetCount_impl::GetTotalVehicleCount()
 {
     int total = 0;
     for (int i = 0; i < count; ++i)
@@ -115,7 +116,7 @@ extern "C" unsigned __int64 __rdtsc(void);
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
 struct AllocV;
 struct CharacterBufferState
@@ -219,9 +220,9 @@ struct Vehicle433
     void hkpVehicleInstance_stepVehicleUsingWheelCollideOutput(void*, void*);
 };
 
-static __forceinline void S00e43320_timerB(const char* name, volatile DWORD& tick)
+static __forceinline void stepVehiclesUsingCastResults_timerB(const char* name, volatile DWORD& tick)
 {
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
     if (reinterpret_cast<char*>(pRec) < pBuf->m_capacityMinus16.m_storage)
     {
@@ -233,9 +234,9 @@ static __forceinline void S00e43320_timerB(const char* name, volatile DWORD& tic
     }
 }
 
-static __forceinline void S00e43320_timer(const char* name)
+static __forceinline void stepVehiclesUsingCastResults_timer(const char* name)
 {
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
     if (reinterpret_cast<char*>(pRec) < pBuf->m_capacityMinus16.m_storage)
     {
@@ -261,27 +262,27 @@ struct Out433
     int m_0c;
 };
 
-struct S00e43320_Mgr
+struct hkpVehicleLinearCastBatchingManager_Mgr
 {
     void* vtbl;
     int unk04;
     Vehicle433** m_ppVehicles;
     int m_uiItemCount;
-    void FUN_00e43060(void* a, void* b, Out433* out);
+    void DoWork_Class(void* a, void* b, Out433* out);
     void hkpVehicleLinearCastBatchingManager_stepVehiclesUsingCastResults(void* stepInfo, void* numJobs, void* buffer);
 };
 
-// Iterates over m_ppVehicles, gathers per-wheel data via Counted433, and calls FUN_00e39030 on each vehicle with the collected array.
+// Iterates over m_ppVehicles, gathers per-wheel data via Counted433, and calls stepVehicleUsingWheelCollideOutput on each vehicle with the collected array.
 // @fnv 0x00e43320
-// src: HAVOK_LIB 0x00e43320
+// src: XBOX_RETAIL_PDB 0x00e43320
 // pdb: hkpVehicleLinearCastBatchingManager::stepVehiclesUsingCastResults | hkpVehicleLinearCastBatchingManager.obj | retail, upstream name already matches, high
 // pdb params: stepInfo, numJobs, buffer
 // pdb locals: cdInfo
-void S00e43320_Mgr::hkpVehicleLinearCastBatchingManager_stepVehiclesUsingCastResults(void* stepInfo, void* numJobs, void* buffer)
+void hkpVehicleLinearCastBatchingManager_Mgr::hkpVehicleLinearCastBatchingManager_stepVehiclesUsingCastResults(void* stepInfo, void* numJobs, void* buffer)
 {
     int i;
     {
-        hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
         if (reinterpret_cast<char*>(pRec) < pBuf->m_capacityMinus16.m_storage)
         {
@@ -293,9 +294,9 @@ void S00e43320_Mgr::hkpVehicleLinearCastBatchingManager_stepVehiclesUsingCastRes
         }
     }
     Out433 out;
-    S00e43320_Mgr* self = this;
+    hkpVehicleLinearCastBatchingManager_Mgr* self = this;
     int count = self->m_uiItemCount;
-    FUN_00e43060(buffer, numJobs, &out);
+    DoWork_Class(buffer, numJobs, &out);
     char* savedVal = out.m_04;
     Slot433 slot;
     HkArr& arr = slot.m_aiIndexedValues;
@@ -332,7 +333,7 @@ void S00e43320_Mgr::hkpVehicleLinearCastBatchingManager_stepVehiclesUsingCastRes
             self->m_ppVehicles[i]->hkpVehicleInstance_stepVehicleUsingWheelCollideOutput(stepInfo, arr.m_data);
         }
     }
-    S00e43320_timer("Et");
+    stepVehiclesUsingCastResults_timer("Et");
     char* saved = slot.m_saved;
     if (saved == arr.m_data)
         arr.m_iElementCount = 0;

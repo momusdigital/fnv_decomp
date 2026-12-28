@@ -50,13 +50,13 @@ inline hkpShapeType hkpShape::getType() const
     return reinterpret_cast<const hkpShapeType&>(m_type);
 }
 
-extern int DAT_0102e388;
-extern int DAT_010c3b80;
-extern int DAT_010c3b8c;
-extern int DAT_010c3b98;
-extern int DAT_010c3bac;
+extern int hkBaseObject_vtable;
+extern int hkListenerACBFB_vtable;
+extern int hkpRayCollidableFilter_vtable;
+extern int hkpShapeCollectionFilter_vtable;
+extern int hkpRayShapeCollectionFilter_vtable;
 
-struct FUN_00e48a80_struct
+struct InitGroupFilterPointers_struct
 {
     int* p0;
     int* p1;
@@ -68,13 +68,13 @@ struct FUN_00e48a80_struct
 };
 
 // @fnv 0x00e48a80
-void FUN_00e48a80_struct::InitGroupFilterPointers()
+void InitGroupFilterPointers_struct::InitGroupFilterPointers()
 {
-    p5 = &DAT_010c3b8c;
-    p4 = &DAT_010c3bac;
-    p3 = &DAT_010c3b98;
-    p2 = &DAT_010c3b80;
-    p0 = &DAT_0102e388;
+    p5 = &hkpRayCollidableFilter_vtable;
+    p4 = &hkpRayShapeCollectionFilter_vtable;
+    p3 = &hkpShapeCollectionFilter_vtable;
+    p2 = &hkListenerACBFB_vtable;
+    p0 = &hkBaseObject_vtable;
 }
 
 // Local extension: the shared group header lacks ClearMaskedBits.
@@ -104,30 +104,30 @@ void CollisionGroupMaskDisabler::ClearMaskedBits(unsigned int auiMaskA, unsigned
     } while (--count);
 }
 
-struct FUN_00e48830_class
+struct ShouldCollide_Class
 {
     void ShouldCollide(int* value, int value0, int value1);
 };
 
-struct FUN_00e48b60_arg1
+struct hkpGroupFilter_arg1
 {
     int unknown_00[9];
     int value_24;
 };
 
-struct FUN_00e48b60_class
+struct isCollisionEnabled_Class_00e48b60
 {
-    int* ApplyWorldAndCollidableFilters(int* value, FUN_00e48b60_arg1* arg1, hkpCollidable* arg2);
+    int* ApplyWorldAndCollidableFilters(int* value, hkpGroupFilter_arg1* arg1, hkpCollidable* arg2);
 };
 
 // Applies the world-ray filter info and collidable filter info using the owner at this-0x14.
 // @fnv 0x00e48b60
-// src: GUESS 0x00e48b60 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00e48b60
 // pdb: hkpGroupFilter::isCollisionEnabled | hkpGroupFilter.obj | retail, vtable slot, high
 // pdb params: aInput, bShape, bContainer, bKey
-int* FUN_00e48b60_class::ApplyWorldAndCollidableFilters(int* value, FUN_00e48b60_arg1* arg1, hkpCollidable* arg2)
+int* isCollisionEnabled_Class_00e48b60::ApplyWorldAndCollidableFilters(int* value, hkpGroupFilter_arg1* arg1, hkpCollidable* arg2)
 {
-    reinterpret_cast<FUN_00e48830_class*>(reinterpret_cast<char*>(this) - 0x14)
+    reinterpret_cast<ShouldCollide_Class*>(reinterpret_cast<char*>(this) - 0x14)
         ->ShouldCollide(value, arg1->value_24, arg2->GetFilterInfoForKey());
     return value;
 }
@@ -159,7 +159,7 @@ hkBool GroupFilter::ShouldCollide(unsigned int infoA, unsigned int infoB)
     return (m_collisionLookupTable[infoA & 0x1f] & (1 << (infoB & 0x1f))) != 0;
 }
 
-struct FUN_00e488a0_data
+struct hkpGroupFilter_data
 {
     int unknown00;
     int unknown04;
@@ -172,21 +172,22 @@ struct FUN_00e488a0_data
     int value20;
 };
 
-struct FUN_00e488a0_class
+struct isCollisionEnabled_Class
 {
-    int* CallGetValueAndDispatch(int* value, FUN_00e488a0_data* a, int b, hkpShapeContainer* bContainer,
+    int* CallGetValueAndDispatch(int* value, hkpGroupFilter_data* a, int b, hkpShapeContainer* bContainer,
                                  int bKey);
 };
 
 // Applies the shape-key filter info and ray filter info using the owner at this-16.
 // @fnv 0x00e488a0
+// src: XBOX_RETAIL_PDB 0x00e488a0
 // pdb: hkpGroupFilter::isCollisionEnabled | hkpGroupFilter.obj | retail, vtable slot, high
 // pdb params: aInput, bShape, bContainer, bKey
-int* FUN_00e488a0_class::CallGetValueAndDispatch(int* value, FUN_00e488a0_data* a, int b,
+int* isCollisionEnabled_Class::CallGetValueAndDispatch(int* value, hkpGroupFilter_data* a, int b,
                                                  hkpShapeContainer* bContainer, int bKey)
 {
     int result = bContainer->GetFilterInfoForKey(bKey);
-    FUN_00e48830_class* owner = reinterpret_cast<FUN_00e48830_class*>(reinterpret_cast<char*>(this) - 16);
+    ShouldCollide_Class* owner = reinterpret_cast<ShouldCollide_Class*>(reinterpret_cast<char*>(this) - 16);
     owner->ShouldCollide(value, a->value20, result);
     return value;
 }
@@ -206,19 +207,19 @@ void CollisionLayerMaskEditor::DisableCollisionPair(int iLayerA, int iLayerB)
     m_collisionLookupTable[iLayerB] &= ~(1 << iLayerA);
 }
 
-struct FUN_00e48ab0_class
+struct isCollisionEnabled_Class_00e48ab0
 {
-    int* __thiscall EvaluateValue_00e48ab0(int* value, hkpCollidable* arg2, hkpCollidable* arg3);
+    int* __thiscall isCollisionEnabled(int* value, hkpCollidable* arg2, hkpCollidable* arg3);
 };
 
 // Applies the two collidable filter infos using the owner at this-8.
 // @fnv 0x00e48ab0
-// src: GUESS 0x00e48ab0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00e48ab0
 // pdb: hkpGroupFilter::isCollisionEnabled | hkpGroupFilter.obj | retail, vtable slot, high
 // pdb params: aInput, bShape, bContainer, bKey
-int* FUN_00e48ab0_class::EvaluateValue_00e48ab0(int* value, hkpCollidable* pFirstValue, hkpCollidable* pSecondValue)
+int* isCollisionEnabled_Class_00e48ab0::isCollisionEnabled(int* value, hkpCollidable* pFirstValue, hkpCollidable* pSecondValue)
 {
-    reinterpret_cast<FUN_00e48830_class*>(reinterpret_cast<char*>(this) - 8)
+    reinterpret_cast<ShouldCollide_Class*>(reinterpret_cast<char*>(this) - 8)
         ->ShouldCollide(value, pFirstValue->GetFilterInfoForKey(), pSecondValue->GetFilterInfoForKey());
     return value;
 }
@@ -233,7 +234,7 @@ public:
     hkpCollisionDispatcher* m_pCollisionDispatcher;
 };
 
-const hkpShapeContainer* __cdecl Hkpbvtreeagent3_ForwardCall_00d2d4b0(const hkpCdBody* pkBody, ShapeCollectionScratchBuffer& kBuffer) throw();
+const hkpShapeContainer* __cdecl GetContainerFromBody_00d2d4b0(const hkpCdBody* pkBody, ShapeCollectionScratchBuffer& kBuffer) throw();
 
 // Local extension: the shared group class lacks ShouldCollide and collection-filter overrides.
 class CollectionBodyCollisionFilter : public hkpGroupFilter
@@ -247,6 +248,7 @@ class CollectionBodyCollisionFilter : public hkpGroupFilter
 
 // Computes the collision filter info for both bodies, walking up the parent chain for alternate shape types, then tests the pair with ShouldCollide.
 // @fnv 0x00e48b90
+// src: XBOX_RETAIL_PDB 0x00e48b90
 // pdb: hkpGroupFilter::isCollisionEnabled | hkpGroupFilter.obj | retail, vtable slot, high
 // pdb params: aInput, bShape, bContainer, bKey
 hkBool CollectionBodyCollisionFilter::IsCollisionEnabled(const CollisionAgentContext& input, const hkpCdBody& a,
@@ -279,7 +281,7 @@ hkBool CollectionBodyCollisionFilter::IsCollisionEnabled(const CollisionAgentCon
             else if (input.m_pCollisionDispatcher->hasAlternateType(iType, static_cast<hkpShapeType>(8)))
             {
                 ShapeCollectionScratchBuffer kBuffer;
-                const hkpShapeContainer* pkContainer = Hkpbvtreeagent3_ForwardCall_00d2d4b0(pkParent, kBuffer);
+                const hkpShapeContainer* pkContainer = GetContainerFromBody_00d2d4b0(pkParent, kBuffer);
                 uiInfoA = pkContainer->GetFilterInfoForKey(pkChild->getShapeKey());
                 goto done;
             }
@@ -317,6 +319,7 @@ class CollectionPairCollisionFilter : public hkpGroupFilter
 };
 // Resolves per-shape or root-collidable filter info for two shapes and returns whether they should collide via ShouldCollide.
 // @fnv 0x00e48ae0
+// src: XBOX_RETAIL_PDB 0x00e48ae0
 // pdb: hkpGroupFilter::isCollisionEnabled | hkpGroupFilter.obj | retail, vtable slot, high
 // pdb params: aInput, bShape, bContainer, bKey
 hkBool CollectionPairCollisionFilter::IsCollisionEnabled(const CollisionAgentContext& input, const hkpCdBody& collectionBodyA,
@@ -342,7 +345,7 @@ class CollisionGroupMaskEnabler : public hkpGroupFilter
 
 // For each of 32 collision groups, if infoA has the bit set, OR infoB into the group mask, and if infoB has the bit set, OR infoA into it.
 // @fnv 0x00e488e0
-// src: HAVOK_LIB 0x00e488e0
+// src: XBOX_DEBUG_PDB 0x00e488e0
 // pdb: hkpGroupFilter::enableCollisionsUsingBitfield | hkpGroupFilter.obj | debug, upstream name already matches, high
 // pdb params: layerBitsA, layerBitsB
 // pdb locals: assertBuf, ostr
@@ -365,30 +368,30 @@ void CollisionGroupMaskEnabler::hkpGroupFilter_enableCollisionsUsingBitfield(hkU
     } while (count);
 }
 
-class S00e489b0_A
+class ConstructGroupFilter_A
 {
   public:
-    S00e489b0_A();  // FUN_00cbfba0
+    ConstructGroupFilter_A();  // hkpCollisionFilter_View
     virtual void vfA();
     int unk04;
 };
 
-class __declspec(novtable) S00e489b0_B
+class __declspec(novtable) ConstructGroupFilter_B
 {
   public:
     virtual void vfB();
 };
-class __declspec(novtable) S00e489b0_C
+class __declspec(novtable) ConstructGroupFilter_Class
 {
   public:
     virtual void vfC();
 };
-class __declspec(novtable) S00e489b0_D
+class __declspec(novtable) ConstructGroupFilter_D
 {
   public:
     virtual void vfD();
 };
-class __declspec(novtable) S00e489b0_E
+class __declspec(novtable) ConstructGroupFilter_E
 {
   public:
     virtual void vfE();
@@ -397,10 +400,10 @@ class __declspec(novtable) S00e489b0_E
 };
 
 // Retained constructor layout: the shared group header lacks its default constructor and virtual overrides.
-class FUN_00e489b0 : public S00e489b0_A, public S00e489b0_B, public S00e489b0_C, public S00e489b0_D, public S00e489b0_E
+class hkpGroupFilter_View : public ConstructGroupFilter_A, public ConstructGroupFilter_B, public ConstructGroupFilter_Class, public ConstructGroupFilter_D, public ConstructGroupFilter_E
 {
   public:
-    FUN_00e489b0();
+    hkpGroupFilter_View();
     virtual void vfA();
     virtual void vfB();
     virtual void vfC();
@@ -416,7 +419,8 @@ class FUN_00e489b0 : public S00e489b0_A, public S00e489b0_B, public S00e489b0_C,
 };
 
 // @fnv 0x00e489b0
-FUN_00e489b0::FUN_00e489b0()
+// src: GUESS 0x00e489b0 (confidence: medium)
+hkpGroupFilter_View::hkpGroupFilter_View()
 {
     m_iMode = 2;
     for (int i = 0; i < 32; i++)
@@ -427,7 +431,7 @@ FUN_00e489b0::FUN_00e489b0()
 // sub ecx,0x10; jmp target  ==  MSVC adjustor thunk for a virtual declared by both bases.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00e00c00();
+    virtual void ScalarDeletingDestructor_00e00c00();
     int unk04;
     int unk08;
     int unk0C;
@@ -435,21 +439,21 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00e00c00();
+    virtual void ScalarDeletingDestructor_00e00c00();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00e00c00
-// src: GUESS 0x00e00c00 (confidence: low)
-    virtual void AdjustThisAndForward_00e00c00();
+// src: EXE 0x00e00c00
+    virtual void ScalarDeletingDestructor_00e00c00();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_00e00c10 {
+namespace fnv_ScalarDeletingDestructor {
 // sub ecx,0x14; jmp target  ==  MSVC adjustor thunk (multiple inheritance, primary base size 0x14).
 // Derived overrides a virtual that both of its bases declare, so the second base's vtable slot
 // gets a thunk that moves `this` back by the size of the first base (0x14) and tail-jumps to
@@ -457,7 +461,7 @@ namespace fnv_00e00c10 {
 // get emitted.
 struct PrimaryBase
 {
-    virtual void FUN_00e00c10();
+    virtual void hkpRayCollidableFilter_ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0C;
@@ -466,71 +470,73 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00e00c10();
+    virtual void hkpRayCollidableFilter_ScalarDeletingDestructor();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00e00c10
-    virtual void FUN_00e00c10();
+// src: EXE 0x00e00c10
+    virtual void hkpRayCollidableFilter_ScalarDeletingDestructor();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00e00c10
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00e00c20 {
+namespace fnv_ScalarDeletingDestructor_00e00c20 {
 // sub ecx,8; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (8).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00e00c20();
+    virtual void ScalarDeletingDestructor_00e00c20();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00e00c20();
+    virtual void ScalarDeletingDestructor_00e00c20();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00e00c20
-// src: GUESS 0x00e00c20 (confidence: low)
-    virtual void AdjustThisAndForward_00e00c20();
+// src: EXE 0x00e00c20
+    virtual void ScalarDeletingDestructor_00e00c20();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00e00c20
+}  // namespace fnv_ScalarDeletingDestructor_00e00c20
 
-// FUN_00e00c30 : MSVC this-adjusting thunk  (sub ecx, 0x0c ; jmp <impl>)
-struct A1_00e00c30
+// ScalarDeletingDestructor : MSVC this-adjusting thunk  (sub ecx, 0x0c ; jmp <impl>)
+struct hkpShapeCollectionFilter_A1
 {
-    A1_00e00c30();
-    virtual void FUN_00e00c30();
+    hkpShapeCollectionFilter_A1();
+    virtual void ScalarDeletingDestructor();
     char pad[0x08];
 };
-struct A2_00e00c30
+struct hkpShapeCollectionFilter_A2
 {
-    A2_00e00c30();
-    virtual void FUN_00e00c30();
+    hkpShapeCollectionFilter_A2();
+    virtual void ScalarDeletingDestructor();
 };
-struct Own_00e00c30 : A1_00e00c30, A2_00e00c30
+struct hkpShapeCollectionFilter_Own : hkpShapeCollectionFilter_A1, hkpShapeCollectionFilter_A2
 {
-    Own_00e00c30();
+    hkpShapeCollectionFilter_Own();
     virtual void key_fn();
 // @fnv 0x00e00c30
-    void FUN_00e00c30();
+// src: EXE 0x00e00c30
+    void ScalarDeletingDestructor();
 };
-Own_00e00c30::Own_00e00c30()
+hkpShapeCollectionFilter_Own::hkpShapeCollectionFilter_Own()
 {}
-void Own_00e00c30::key_fn()
+void hkpShapeCollectionFilter_Own::key_fn()
 {}
-Own_00e00c30* make_00e00c30()
+hkpShapeCollectionFilter_Own* hkpShapeCollectionFilter_ScalarDeletingDestructor()
 {
-    static Own_00e00c30 o;
+    static hkpShapeCollectionFilter_Own o;
     return &o;
 }

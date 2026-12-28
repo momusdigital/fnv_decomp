@@ -75,15 +75,15 @@ public:
     void SleepWaitMenu_SetTimeText();
     void AccumulateTileHeight(Target*);
 
-    Tile* FUN_00726070();
+    Tile* BSstrcat_00726070();
     bool ItemModMenu_IsWellFormedMenu();
     void UpdateButtons();
     void MapMenu_AddQuestMarkers();
     void MapMenu_DeletePlayerMarker();
-    void FUN_0079dbb0();
+    void MapMenu_AddMapIcons();
     void DoEffect(Arg*, void*, int);
     Screen* Tile_GetMenu();
-    void FUN_00700320(int, int);
+    void Set_00700320(int, int);
     bool FORenderedMenuRaceSex_OnIdle();
     void Menu_SetRenderedMenu();
     void RefreshPage();
@@ -91,10 +91,10 @@ public:
     bool RaceSexMenu_IsFlagged(int);
     bool RaceSexMenu_RotatePlayer(float, int);
     void ListBox_TESObjectREFR_SetTotalListHeight();
-    void UpdateHighlightTraits_007a73e0();
-    void ProcessEntries_007a7260();
-    void FUN_00a1dc70(TileMenu*, bool);
-    void FUN_00a1dc20(bool);
+    void ListBox_TESObjectREFR_UpdateHighlightBoxPos();
+    void ListBox_TESObjectREFR_Synchronize();
+    void Menu_SetMenuTile(TileMenu*, bool);
+    void Menu_PrepForVisibility(bool);
     void InstantFadeOut();
 
     static const char* StripFileName(const char*);

@@ -24,10 +24,10 @@ class InputManager
 };
 int __cdecl GetTileValueID(const char*, int);
 int __cdecl Warning(const char*, ...);
-extern const char DAT_0106eaa0[], DAT_0106ea94[], DAT_0106ea84[], DAT_0106ea74[], g_emptyTopicInfoPrompt[];
+extern const char str_HotKeyWheelHotKeyWheelBeing[], str_HKItem[], str_SelectedHotkey[], str_SelectedText[], g_emptyTopicInfoPrompt[];
 __forceinline unsigned short HotkeySuppressedMask()
 {
     return 8;
 }
-extern bool DAT_011f35c8;
+extern bool g_bPadInputActive;
 #endif

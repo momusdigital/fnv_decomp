@@ -60,7 +60,7 @@ int __cdecl hkpWheelConstraintData_ReturnConstant_9()
 
 #include <xmmintrin.h>
 #include <math.h>
-namespace fnv_00d4e5c0 {
+namespace fnv_UpdateWheelAtoms {
 // Exe 0x00d4e5c0 UpdateWheelAtoms: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
@@ -233,9 +233,9 @@ void __fastcall UpdateWheelAtoms(hkpWheelConstraintData* self, void*, const hkTr
         hkSetCrossDirect(rotB.m_kColumn2, rotB.m_kColumn0, rotB.m_kColumn1);
     }
 }
-}  // namespace fnv_00d4e5c0
+}  // namespace fnv_UpdateWheelAtoms
 
-namespace fnv_00d4e960 {
+namespace fnv_SetWheelInBodySpace {
 // Exe 0x00d4e5c0 UpdateWheelAtoms: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
@@ -506,9 +506,9 @@ void __fastcall SetWheelInBodySpace(hkpWheelConstraintData* self, void*, const h
     hkSetCrossF(atoms.m_kRotationA.m_kColumn2, atoms.m_kRotationA.m_kColumn0, atoms.m_kRotationA.m_kColumn1);
     hkSetCross(atoms.m_kRotationB.m_kColumn2, atoms.m_kRotationB.m_kColumn0, atoms.m_kRotationB.m_kColumn1);
 }
-}  // namespace fnv_00d4e960
+}  // namespace fnv_SetWheelInBodySpace
 
-extern int DAT_010d0a64;
+extern int getVtablehkpWheelConstraintData;
 extern "C" void ConstructWheelAtoms();
 
 static __forceinline void InitializeWheelRotation(hkRotation& r)
@@ -524,12 +524,13 @@ static __forceinline void InitializeWheelRotation(hkRotation& r)
 
 // The shared wheel and atoms headers lack constructor declarations, so initialize the shared storage here.
 // @fnv 0x00d4edc0
+// src: XBOX_RETAIL_PDB 0x00d4edc0
 // pdb: hkpWheelConstraintData::hkpWheelConstraintData | hkpWheelConstraintData.obj | retail, call graph (shared callers), medium
 hkpWheelConstraintData* __fastcall ConstructWheel(hkpWheelConstraintData* self, void*)
 {
     self->m_referenceCount = 1;
     self->m_userData = 0;
-    *reinterpret_cast<int**>(self) = &DAT_010d0a64;
+    *reinterpret_cast<int**>(self) = &getVtablehkpWheelConstraintData;
     typedef void (__thiscall *AtomsConstructor)(hkpWheelConstraintDataAtoms*);
     reinterpret_cast<AtomsConstructor>(ConstructWheelAtoms)(&self->m_atoms);
 
@@ -553,13 +554,14 @@ hkpWheelConstraintData* __fastcall ConstructWheel(hkpWheelConstraintData* self, 
 }
 
 extern "C" void IsOrthonormal();
-extern float DAT_01267e30;
+extern float g_vZero_01267e30;
 
 // Transform IsOrthonormal is not declared by the shared header yet; retain its original thiscall target.
 typedef hkBool (hkTransform::*MemFn)(float tol);
 
 // Returns true if IsOrthonormal passes with 0.001f on both body frames and the two rotation-based transforms and m_suspensionMin <= m_suspensionMax.
 // @fnv 0x00d4eec0
+// src: XBOX_RETAIL_PDB 0x00d4eec0
 // pdb: hkpWheelConstraintData::isValid | hkpWheelConstraintData.obj | retail, vtable slot, high
 // pdb locals: steeringTransformA, steeringTransformB
 hkBool* __fastcall IsWheelValid(hkpWheelConstraintData* self, void*, hkBool* result)
@@ -584,10 +586,10 @@ hkBool* __fastcall IsWheelValid(hkpWheelConstraintData* self, void*, hkBool* res
         rotationA.m_kColumn1.m_vComponents;
     t1.m_rotation.m_kColumn2.m_vComponents =
         rotationA.m_kColumn2.m_vComponents;
-    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[0] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[0];
-    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[1] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[1];
-    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[2] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[2];
-    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[3] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[3];
+    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[0] = reinterpret_cast<const unsigned int*>(&g_vZero_01267e30)[0];
+    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[1] = reinterpret_cast<const unsigned int*>(&g_vZero_01267e30)[1];
+    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[2] = reinterpret_cast<const unsigned int*>(&g_vZero_01267e30)[2];
+    reinterpret_cast<unsigned int*>(&t1.m_vTranslation)[3] = reinterpret_cast<const unsigned int*>(&g_vZero_01267e30)[3];
 
     t2.m_rotation.m_kColumn0.m_vComponents =
         rotationB.m_kColumn0.m_vComponents;
@@ -595,10 +597,10 @@ hkBool* __fastcall IsWheelValid(hkpWheelConstraintData* self, void*, hkBool* res
         rotationB.m_kColumn1.m_vComponents;
     t2.m_rotation.m_kColumn2.m_vComponents =
         rotationB.m_kColumn2.m_vComponents;
-    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[0] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[0];
-    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[1] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[1];
-    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[2] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[2];
-    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[3] = reinterpret_cast<const unsigned int*>(&DAT_01267e30)[3];
+    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[0] = reinterpret_cast<const unsigned int*>(&g_vZero_01267e30)[0];
+    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[1] = reinterpret_cast<const unsigned int*>(&g_vZero_01267e30)[1];
+    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[2] = reinterpret_cast<const unsigned int*>(&g_vZero_01267e30)[2];
+    reinterpret_cast<unsigned int*>(&t2.m_vTranslation)[3] = reinterpret_cast<const unsigned int*>(&g_vZero_01267e30)[3];
 
     result->m_cBooleanValue = static_cast<char>((((hkTransform*)&bodyAFrame)->*fn)(0.001f) &&
             (((hkTransform*)&bodyBFrame)->*fn)(0.001f) &&

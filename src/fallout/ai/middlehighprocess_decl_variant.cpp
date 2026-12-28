@@ -1,6 +1,6 @@
 
 // src/fallout/ai/middlehighprocess_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x0091db40: the skeleton of src/fallout/ai/middlehighprocess.cpp
-// with declarations corrected to what the original code does (middlehighprocess_decls.h: MiddleHighProcess += void FUN_0091db40(Actor* actor);; Actor.h: virtual void Unk_10D(void); -> virtual void Unk_10D(Actor* target);; TESObjectREFR.h: TESObjectREFR += float FUN_005723b0(TESObjectREFR* ref, int a, int b);). Move the function to its real unit once
+// with declarations corrected to what the original code does (middlehighprocess_decls.h: MiddleHighProcess += void ProcessCombat(Actor* actor);; Actor.h: virtual void Unk_10D(void); -> virtual void Unk_10D(Actor* target);; TESObjectREFR.h: TESObjectREFR += float GetDistanceFromReference(TESObjectREFR* ref, int a, int b);). Move the function to its real unit once
 // that unit declares it this way.
 
 #include "../../../include/FurnitureMark.h"
@@ -12,15 +12,15 @@ struct SettingFloat
 {
     float* Float();
 };
-extern SettingFloat originalRuntimeFloatSetting236;
+extern SettingFloat fCombatRoundAmount;
 // @fnv 0x0091db40
-// src: XBOX_PDB 0x0091db40
+// src: XBOX_RETAIL_PDB 0x0091db40
 // pdb: MiddleHighProcess::ProcessCombat | MiddleHighProcess.obj | retail, object-file run extension, high
 // pdb params: apActor
 // pdb locals: inumber, bflag, ptarget
-void MiddleHighProcess::ProcessCombat_0091db40(Actor* apActor)
+void MiddleHighProcess::MiddleHighProcess_ProcessCombat(Actor* apActor)
 {
-    int remaining = (int)*originalRuntimeFloatSetting236.Float();
+    int remaining = (int)*fCombatRoundAmount.Float();
     Actor* found = 0;
     found = dynamic_cast<Actor*>(pTarget);
     bool worked = false;

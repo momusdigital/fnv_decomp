@@ -20,13 +20,13 @@ int* __cdecl NiVectorExtraData_GetRTTI()
 struct NiVectorExtraData : NiExtraData
 {
     float m_afVector[4]; // src: XBOX_RETAIL_PDB +0xc (old: m_afVectorComponents)
-    bool IsEqual_00a92020(NiObject* pObject);
+    bool NiObject_IsEqual(NiObject* pObject);
 };
 
 // @fnv 0x00a92020
-// src: XBOX_PDB 0x00a92020
+// src: XBOX_RETAIL_PDB 0x00a92020
 // pdb: NiVectorExtraData::`scalar deleting destructor' | NiVectorExtraData.obj | retail, object-file run extension, low
-bool NiVectorExtraData::IsEqual_00a92020(NiObject* pObject)
+bool NiVectorExtraData::NiObject_IsEqual(NiObject* pObject)
 {
     if (pObject)
     {
@@ -44,18 +44,19 @@ bool NiVectorExtraData::IsEqual_00a92020(NiObject* pObject)
     return false;
 }
 
-struct Holder00a92080
+struct NiRefObject_Holder
 {
-    void* FUN_00a92080(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-void __cdecl DestroyFields_00a7b300();
+void __cdecl NiExtraData_Destruct_00a7b300();
 void __cdecl _delete(void*, unsigned int);
-extern int DAT_0109fb94;
+extern int NiVectorExtraData_vtable;
 // @fnv 0x00a92080
-void* Holder00a92080::FUN_00a92080(unsigned int flags)
+// src: EXE 0x00a92080
+void* NiRefObject_Holder::ScalarDeletingDestructor(unsigned int flags)
 {
-    *(void**)this = (void*)&DAT_0109fb94;
-    DestroyFields_00a7b300();
+    *(void**)this = (void*)&NiVectorExtraData_vtable;
+    NiExtraData_Destruct_00a7b300();
     if (flags & 1)
         _delete(this, 0x1c);
     return this;
@@ -64,24 +65,24 @@ void* Holder00a92080::FUN_00a92080(unsigned int flags)
 struct CloningProcess
 {
 };
-extern int DAT_0109fb94;
-struct FUN_00a920b0_shell : NiVectorExtraData
+extern int NiVectorExtraData_vtable;
+struct CreateClone_Class : NiVectorExtraData
 {
     NiObject* NiVectorExtraData_CreateClone(CloningProcess&);
 };
 // Allocates a NiVectorExtraData, initialises its four floats to zero, copies this object's four floats into it and returns it.
 // @fnv 0x00a920b0
-// src: XBOX_PDB 0x00a920b0
+// src: XBOX_RETAIL_PDB 0x00a920b0
 // pdb: NiVectorExtraData::CreateClone | NiVectorExtraData.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-NiObject* FUN_00a920b0_shell::NiVectorExtraData_CreateClone(CloningProcess& kCloning)
+NiObject* CreateClone_Class::NiVectorExtraData_CreateClone(CloningProcess& kCloning)
 {
     NiVectorExtraData* pkObject = (NiVectorExtraData*)BSFadeNode::operator new(sizeof(NiVectorExtraData));
     if (pkObject)
     {
-        ((NiExtraData*)pkObject)->FUN_00a7b2e0();
-        *(void**)pkObject = (void*)&DAT_0109fb94;
+        ((NiExtraData*)pkObject)->NiExtraData_Class();
+        *(void**)pkObject = (void*)&NiVectorExtraData_vtable;
         pkObject->m_afVector[0] = pkObject->m_afVector[1] = pkObject->m_afVector[2] =
             pkObject->m_afVector[3] = 0.0f;
     }
@@ -100,12 +101,13 @@ NiObject* FUN_00a920b0_shell::NiVectorExtraData_CreateClone(CloningProcess& kClo
 // The shared NiExtraData header does not declare its StrArr viewer overload.
 extern void __fastcall GetExtraDataViewerStrings(NiExtraData* self, void*, StrArr* strings);
 
-char* __cdecl _FUN_00a7d330(char* pString);
+char* __cdecl NiGetViewerString_00a7d330(char* pString);
 void* __cdecl _NiMalloc(unsigned int uiSize);
 int __cdecl _NiSprintf(char* pBuffer, unsigned int uiSize, const char* pFormat, double EntryPointTwoValueFunctionData,
                        double fSecondFunctionValue, double fValue3, double fValue4);
 
 // @fnv 0x00a92290
+// src: XBOX_RETAIL_PDB 0x00a92290
 // pdb: NiVectorExtraData::GetViewerStrings | NiVectorExtraData.obj | retail, string-set bridge, high
 // pdb params: pStrings
 // pdb locals: pcVectorString
@@ -113,7 +115,7 @@ void __fastcall AppendVectorViewerStrings(NiVectorExtraData* self, void* unused,
 {
     GetExtraDataViewerStrings(self, unused, pStringArray);
 
-    char* pcVectorString = _FUN_00a7d330(reinterpret_cast<char*>(NiVectorExtraData_ms_RTTI));
+    char* pcVectorString = NiGetViewerString_00a7d330(reinterpret_cast<char*>(NiVectorExtraData_ms_RTTI));
 
     unsigned int uiIndex = pStringArray->m_usSize;
     unsigned int ItemUpdateArray = pStringArray->m_usMaxSize;
@@ -137,12 +139,12 @@ void __fastcall AppendVectorViewerStrings(NiVectorExtraData* self, void* unused,
     pStringArray->SetAt(uiIndex, pcVectorString);
 }
 
-struct S_00a921f0_File
+struct SaveBinary_File
 {
     int unk00;
     unsigned int m_uiPos;
     int unk08;
-    unsigned int(__cdecl* m_pfnWrite)(S_00a921f0_File*, const void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnWrite)(SaveBinary_File*, const void*, unsigned int, unsigned int*, unsigned int);
 
     unsigned int Write(const void* p, unsigned int n, unsigned int size, unsigned int cnt)
     {
@@ -153,7 +155,7 @@ struct S_00a921f0_File
     }
 };
 
-struct S_00a921f0_Stream
+struct NiVectorExtraData_Stream
 {
     int unk000;
     int unk004;
@@ -303,37 +305,38 @@ struct S_00a921f0_Stream
     int unk244;
     int unk248;
     int unk24c;
-    S_00a921f0_File* m_pFile;
+    SaveBinary_File* m_pFile;
 };
 
-static __forceinline void S_00a921f0_SaveFloat(S_00a921f0_Stream& s, const float* pf)
+static __forceinline void SaveBinary_SaveFloat(NiVectorExtraData_Stream& s, const float* pf)
 {
     s.m_pFile->Write(pf, sizeof(float), sizeof(float), 1);
 }
 
-class FUN_00a921f0_cls : public NiVectorExtraData
+class SaveBinary_Class : public NiVectorExtraData
 {
   public:
-    void SaveToStream(S_00a921f0_Stream& kStream);
+    void SaveToStream(NiVectorExtraData_Stream& kStream);
 };
 
 // @fnv 0x00a921f0
+// src: XBOX_RETAIL_PDB 0x00a921f0
 // pdb: NiVectorExtraData::SaveBinary | NiVectorExtraData.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void FUN_00a921f0_cls::SaveToStream(S_00a921f0_Stream& kStream)
+void SaveBinary_Class::SaveToStream(NiVectorExtraData_Stream& kStream)
 {
     NiExtraData::SaveBinary(reinterpret_cast<NiStream&>(kStream));
-    S_00a921f0_SaveFloat(kStream, &m_afVector[0]);
-    S_00a921f0_SaveFloat(kStream, &m_afVector[1]);
-    S_00a921f0_SaveFloat(kStream, &m_afVector[2]);
-    S_00a921f0_SaveFloat(kStream, &m_afVector[3]);
+    SaveBinary_SaveFloat(kStream, &m_afVector[0]);
+    SaveBinary_SaveFloat(kStream, &m_afVector[1]);
+    SaveBinary_SaveFloat(kStream, &m_afVector[2]);
+    SaveBinary_SaveFloat(kStream, &m_afVector[3]);
 }
 
-struct S_00a92110_File
+struct NiVectorExtraData_File
 {
     int unk00;
     unsigned int m_uiPos;
-    unsigned int(__cdecl* m_pfnWrite)(S_00a92110_File*, const void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnWrite)(NiVectorExtraData_File*, const void*, unsigned int, unsigned int*, unsigned int);
 
     unsigned int Write(const void* p, unsigned int n, unsigned int size, unsigned int cnt)
     {
@@ -344,38 +347,38 @@ struct S_00a92110_File
     }
 };
 
-struct FUN_00a59be0_tmp
+struct NiColor_tmp
 {
     float v[3];
-    void FUN_00a59be0(S_00a921f0_Stream* s);
+    void LoadBinary(NiVectorExtraData_Stream* s);
 };
 
-class FUN_00a92110_cls : public NiVectorExtraData
+class NiVectorExtraData_View : public NiVectorExtraData
 {
   public:
-    void NiVectorExtraData_LoadBinary(S_00a921f0_Stream* kStream);
+    void NiVectorExtraData_LoadBinary(NiVectorExtraData_Stream* kStream);
 };
 
 // @fnv 0x00a92110
-// src: XBOX_PDB 0x00a92110
+// src: XBOX_RETAIL_PDB 0x00a92110
 // pdb: NiVectorExtraData::LoadBinary | NiVectorExtraData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: kTmpVector3
-void FUN_00a92110_cls::NiVectorExtraData_LoadBinary(S_00a921f0_Stream* kStream)
+void NiVectorExtraData_View::NiVectorExtraData_LoadBinary(NiVectorExtraData_Stream* kStream)
 {
     NiExtraData::LoadBinary(reinterpret_cast<NiStream&>(*kStream));
     if ((unsigned int)kStream->unk0d8 < 0x500000e)
     {
-        FUN_00a59be0_tmp tmp;
-        tmp.FUN_00a59be0(kStream);
+        NiColor_tmp tmp;
+        tmp.LoadBinary(kStream);
         m_afVector[0] = tmp.v[0];
         m_afVector[1] = tmp.v[1];
         m_afVector[2] = tmp.v[2];
         m_afVector[3] = 0.0f;
         return;
     }
-    reinterpret_cast<S_00a92110_File*>(kStream->unk24c)->Write(&m_afVector[0], 4, 4, 1);
-    reinterpret_cast<S_00a92110_File*>(kStream->unk24c)->Write(&m_afVector[1], 4, 4, 1);
-    reinterpret_cast<S_00a92110_File*>(kStream->unk24c)->Write(&m_afVector[2], 4, 4, 1);
-    reinterpret_cast<S_00a92110_File*>(kStream->unk24c)->Write(&m_afVector[3], 4, 4, 1);
+    reinterpret_cast<NiVectorExtraData_File*>(kStream->unk24c)->Write(&m_afVector[0], 4, 4, 1);
+    reinterpret_cast<NiVectorExtraData_File*>(kStream->unk24c)->Write(&m_afVector[1], 4, 4, 1);
+    reinterpret_cast<NiVectorExtraData_File*>(kStream->unk24c)->Write(&m_afVector[2], 4, 4, 1);
+    reinterpret_cast<NiVectorExtraData_File*>(kStream->unk24c)->Write(&m_afVector[3], 4, 4, 1);
 }

@@ -28,38 +28,38 @@ inline NiPoint3 operator*(float scalar, const NiPoint3& point)
 
 // src/fallout/audio/impactmixer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/audio/impactmixer.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern int DAT_011dd878;
+extern int g_uiImpactMixerInitFlags;
 bool ImpactMixer_GetGunshotsInitialized();
-extern int DAT_011dd878;
+extern int g_uiImpactMixerInitFlags;
 void ImpactMixer_SetGunshotsInitialized(bool b);
-extern int DAT_011a17f8[0x24];
+extern int g_aiTypeValueTable[0x24];
 int GetTypeValue(int aiType);
 void ImpactMixer_PlayHitSound();
-extern int DAT_01000000;
+extern int HasCreatureFlagBit24;
 struct DummyFlags
 {
-    int FUN_00621270(int);
+    int GetFlags(int);
 };
-struct FUN_00838750_shell
+struct bhkCharacterController_View
 {
     bool bhkCharacterController_QOnStairs();
 };
-struct FUN_00541570_shell
+struct GetField1C_Class
 {
     char _pad[0x1c];
     unsigned char m_0x1c;
     unsigned int GetField1C();
 };
 void __cdecl ImpactMixer_SetGunshotsInitialized(bool b);
-extern float DAT_01016970;
+extern float g_fPrjMaxDistance_01016970;
 void __cdecl InitializeSlots();
-struct FUN_0063a3c0_cls
+struct BGSStaticCollection
 {
     int unk00;
     int unk04;
 
     void BaseRelease();
-    FUN_0063a3c0_cls* SkySound_ScalarDtor(unsigned int auiFlags);
+    BGSStaticCollection* SkySound_ScalarDtor(unsigned int auiFlags);
     static void operator delete(void* apMemory) throw();
 };
 struct BGSSoundDescriptor;
@@ -68,9 +68,9 @@ struct BGSImpactDataEntry
     BGSImpactData* pkImpact;
     int unk04[9];
 };
-extern BGSImpactDataEntry g_akImpactData_011dd670[];
+extern BGSImpactDataEntry g_akJumpLandImpactData[];
 struct TESWorldSpace;
-extern Actor* g_player_011dea3c;
+extern Actor* g_player_g_thePlayer;
 struct MaterialRecord
 {
     int GetField1C();
@@ -90,58 +90,58 @@ struct NavQueryResult
 struct CellNavInfo
 {
     void TESObjectLAND_GetCoordData(NavQueryResult* cdata, NiPoint3* coord, int forcetovertex);
-    MaterialRecord* TESObjectLAND_GetMainTexture_0053a630(unsigned char acBlock, unsigned short asVertIndex);
+    MaterialRecord* GetMainTexture(unsigned char acBlock, unsigned short asVertIndex);
 };
 struct FootstepCell
 {
-    bool FUN_00425fd0();
-    bool FUN_004518e0();
+    bool GetSeenData();
+    bool HasWater_004518e0();
     CellNavInfo* TESObjectCELL_GetLand();
     bool TESObjectCELL_GetLandHeight(NiPoint3* arPos, float* arHeight);
 };
 struct TESStandIn
 {
-    FootstepCell* FUN_005f36f0();
-    TESWorldSpace* FUN_004fd3e0(int iUnk);
+    FootstepCell* GetPrevPath_005f36f0();
+    TESWorldSpace* GetHitSound_004fd3e0(int iUnk);
 };
-extern TESStandIn* g_TES_011dea10;
+extern TESStandIn* g_TES_g_TES;
 struct DataHandlerStandIn
 {
-    FootstepCell* FUN_00461bc0(float fX, float fY, TESWorldSpace* pkWorld);
+    FootstepCell* GetCellFromWorldCoord(float fX, float fY, TESWorldSpace* pkWorld);
     BGSImpactData* GetSound(const char* soundID);
 };
-extern DataHandlerStandIn* g_dataHandler_011c3f2c;
+extern DataHandlerStandIn* g_dataHandler_g_dataHandler;
 int __cdecl GetTypeValue(int iMaterial);
-float __cdecl FUN_00476b70(float afMin, float afMax);
+float __cdecl RandomFloat_00476b70(float afMin, float afMax);
 bool __cdecl SoundDistanceTest(BGSImpactData* apSound, NiPoint3 aLoc, float aMod);
-extern float g_fFootstepRand_0101e2bc;
+extern float g_fFootstepRand_kFloat_0p1_0101e2bc;
 static const char s_szBabyLand[] = "FSTBabyLand";
 __declspec(selectany) extern const char g_szFootstepEnd[] = "";
 void __cdecl PlayFootstepImpact(Actor* pActor, int iMaterial);
 struct SetObj
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 struct StrObj
 {
     int GetSound(const char* soundID);
 };
-extern SetObj DAT_011dd9c8;
-extern SetObj DAT_011dd9b0;
-extern SetObj DAT_011dd918;
-extern SetObj DAT_011dd9bc;
-extern SetObj DAT_011dd8e8;
-extern SetObj DAT_011dd8f4;
-extern SetObj DAT_011dd8cc;
-extern SetObj DAT_011dd930;
-extern SetObj DAT_011dd9d8;
-extern SetObj DAT_011dd9a0;
-extern SetObj DAT_011dd924;
-extern StrObj* DAT_011c3f2c;
-extern double DAT_01032980;
-extern double DAT_01034208;
-extern double DAT_01015a38;
-extern double DAT_01073568;
+extern SetObj fStoneMediumMassMin;
+extern SetObj fStoneLargeMassMin;
+extern SetObj fEarthMediumMassMin;
+extern SetObj fEarthLargeMassMin;
+extern SetObj fCollisionSoundHeavyThreshold;
+extern SetObj fMetalMediumMassMin;
+extern SetObj fMetalLargeMassMin;
+extern SetObj fWoodMediumMassMin;
+extern SetObj fWoodLargeMassMin;
+extern SetObj fSkinMediumMassMin;
+extern SetObj fSkinLargeMassMin;
+extern StrObj* g_dataHandler_011c3f2c_2;
+extern double kDouble_0p0001;
+extern double kDouble_6;
+extern double kDouble_15_01015a38;
+extern double kDouble_70;
 static const char kStr_CStoneStatic[] = "CStoneStatic";
 static const char kStr_CStoneSmall[] = "CStoneSmall";
 static const char kStr_CStoneMedium[] = "CStoneMedium";
@@ -218,11 +218,11 @@ static const char kStr_PHYTumbleweed[] = "PHYTumbleweed";
 int __cdecl ImpactMixer_GetSoundForType(int aiType, float afMass, float afVelocity);
 struct Point3;
 class TESSound;
-struct S_0083a930_EntryData
+struct ImpactMixer_EntryData
 {
-    TESBoundObject* FUN_0044ddc0();
+    TESBoundObject* GetFlags_0044ddc0_2();
 };
-struct S_0083a930_Process
+struct ImpactMixer_Process
 {
     virtual void v000();
     virtual void v004();
@@ -306,16 +306,16 @@ struct S_0083a930_Process
     virtual void v13c();
     virtual void v140();
     virtual void v144();
-    virtual S_0083a930_EntryData* GetWeaponInfo();  // +0x148
+    virtual ImpactMixer_EntryData* GetWeaponInfo();  // +0x148
 };
-struct S_0083a930_Setting
+struct ImpactMixer_Setting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern S_0083a930_Setting DAT_011dd900;
-extern Actor* DAT_011dea3c;
-extern const float DAT_010231a8;
-bool FUN_0082eca0(TESSound* sound, Point3 pos, float volume);
+extern ImpactMixer_Setting fMaxFootstepDistance;
+extern Actor* g_thePlayer_011dea3c_2;
+extern const float kFloat_0p4_010231a8;
+bool FalloutAudio_SoundDistanceTest(TESSound* sound, Point3 pos, float volume);
 void ImpactMixer_PlayEquipSound(TESObjectREFR* apRef, int aiType);
 struct FootstepQuery
 {
@@ -357,7 +357,7 @@ bool Main_GetSceneIsComplex();
 struct PointOps : NiPoint3
 {
     NiPoint3& Subtract(const NiPoint3&);
-    float FUN_00457990();
+    float Length_00457990();
 };
 struct ListenerOps
 {
@@ -369,12 +369,12 @@ struct ListenerOps
 struct SoundOps
 {
     unsigned char GetField45();
-    BGSSoundDescriptor* GetHavokWorldObjectCountInSceneGraph_0084e3a0(int);
+    BGSSoundDescriptor* GetFormID_0084e3a0_2(int);
     const char* TESSound_GetFilename();
 };
 struct MaterialOps
 {
-    int FUN_0059bb30();
+    int GetThreadID_0059bb30();
 };
 struct SkinOps
 {
@@ -641,19 +641,19 @@ struct SkinOps
     MaterialOps material;
     bool bhkCharacterController_QOnStairs();
 };
-extern S_0083a930_Setting DAT_011dd988;
-extern SoundOps* DAT_011dd860;
-extern SoundOps* DAT_011dd864;
-extern SoundOps* DAT_011dd868;
-extern SoundOps* DAT_011dd86c;
+extern ImpactMixer_Setting fPlayerFootVolume;
+extern SoundOps* g_pFootstepSoundNonZeroType;
+extern SoundOps* g_pFootstepSoundZeroType;
+extern SoundOps* g_pArmorFootstepSoundLeft;
+extern SoundOps* g_pFootstepRightArmorSound;
 struct FootstepEntry
 {
     SoundOps* sounds[10];
 };
-extern FootstepEntry DAT_011dd650[];
+extern FootstepEntry g_aapkFootstepImpactSounds[];
 void PlayFootstepSound(Actor* ref, int foot);
 float BSMIN(float a, float b);
-float BSMAX_00404010(float a, float b);
+float PrjMax_00404010(float a, float b);
 void ImpactMixer_PlayWeaponBlock(int aUnused, TESObjectWEAP* a1, float x0, float y0, float z0, float x1, float y1, float z1);
 
 inline void* operator new(unsigned int, void* location)
@@ -668,10 +668,10 @@ inline void* operator new[](unsigned int, void* location)
 }
 inline void operator delete[](void*, void*)
 {}
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 inline void* operator new[](unsigned int size)
 {
-    return DAT_011f6238.Game_DoHeapAlloc(size);
+    return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
 }
 void operator delete[](void* memory);
 // The original's point type here is NiPoint3: operator- 0x439ef0, Cross 0x4b3800, Unitize 0x4a0c10 and operator+
@@ -708,27 +708,27 @@ struct FilterData
 
     static __forceinline void* operator new[](unsigned int size)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(size);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
     }
     static void operator delete[](void*);
 };
-extern void __stdcall FUN_00401050(void* storage, unsigned int elementSize, unsigned int count,
+extern void __stdcall compiler_vector_constructor_iterator(void* storage, unsigned int elementSize, unsigned int count,
                                    void(__cdecl* constructor)(void*));
-extern void __cdecl FUN_004a7800(void* value);
-extern void* __cdecl FUN_00ec44d0(void* target, const void* source, unsigned int bytes);
-extern unsigned char DAT_010c2c38;
+extern void __cdecl ConstructScreenColor_Class(void* value);
+extern void* __cdecl _memmove_00ec44d0(void* target, const void* source, unsigned int bytes);
+extern unsigned char kBoxTriangleIndexTable;
 extern void* __cdecl Object_DispatchCommandFour(unsigned int bytes);
 struct FilterArray
 {
     FilterData values[8];
     static __forceinline void* operator new(unsigned int size)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(size);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
     }
     static void operator delete(void*);
     __forceinline FilterArray()
     {
-        FUN_00401050(values, 16, 8, FUN_004a7800);
+        compiler_vector_constructor_iterator(values, 16, 8, ConstructScreenColor_Class);
     }
 };
 struct CollisionShape
@@ -847,12 +847,12 @@ struct CollisionGenerator : CollisionShape
     {
         return Object_DispatchCommandFour(size);
     }
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     CollisionGenerator(unsigned int usVertices, NiPoint3* pkVertex, int pkNormal, FilterData* pkColor, int pkTexture, int usNumTextureSets, int eNBTMethod,
                        int usTriangles, void* pusTriList);
 };
 // @fnv 0x00c55d50
-// src: COMMUNITY 0x00c55d50
+// src: XBOX_RETAIL_PDB 0x00c55d50
 // pdb: BSTestObjects::CreateBox | BSTestObjects.obj | retail, object-file run extension, high
 // pdb params: arExtents, apColor
 // pdb locals: shape, vertices, indices, colors, i
@@ -877,7 +877,7 @@ CollisionShape* __cdecl BSTestObjects_CreateBox(NiPoint3* arLeftCorner, NiPoint3
     verticesX[4] = offset + (reverseVector2 + *arLeftCorner);
     verticesX[5] = offset + (forwardVectorB + *arLeftCorner);
     verticesX[6] = below2 + (reverseVector2 + *arLeftCorner);
-    verticesX[7] = (forwardVectorB + *arLeftCorner).FUN_00439e90(below2);
+    verticesX[7] = (forwardVectorB + *arLeftCorner).ProjectileLaunched_00439e90(below2);
     FilterData* _filters = 0;
     if (apLeftColor || apRightColor)
     {
@@ -892,7 +892,7 @@ CollisionShape* __cdecl BSTestObjects_CreateBox(NiPoint3* arLeftCorner, NiPoint3
             _filters[index7] = *apLeftColor;
     }
     unsigned short* pData6 = new unsigned short[36];
-    FUN_00ec44d0(pData6, &DAT_010c2c38, 0x48);
+    _memmove_00ec44d0(pData6, &kBoxTriangleIndexTable, 0x48);
     CollisionGenerator* shape2 = new CollisionGenerator(8, verticesX, 0, _filters, 0, 0, 0, 12, pData6);
     shape2->slot0e8();
     return shape2;

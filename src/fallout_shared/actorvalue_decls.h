@@ -84,7 +84,7 @@ namespace ActorValue {
 void RegisterActorValue(Index, char*, Section, unsigned int, ActorValueDeriveCallback, ActorValueMappingCallback,
                         ActorValueModifiedCallback, int, ...);
 }
-extern bool DAT_011d6154;
+extern bool g_bActorValuesRegistered;
 
 void AV_Aggression_HandleChange(ActorValueOwner*, ActorValue::Index, float, float, ActorValueOwner*);
 void SetProcessFlagIfActive(ActorValueOwner*, ActorValue::Index, float, float, ActorValueOwner*);
@@ -118,7 +118,7 @@ float ActorValueOwner_GetTotalArmorDT(ActorValueOwner*, ActorValue::Index);
 FNV_STATIC_ASSERT(offsetof(ActorValueInfo, m_pName) == 0x38);
 FNV_STATIC_ASSERT(offsetof(ActorValueInfo, m_pDerivedValueFunction) == 0x4c);
 
-float BSMAX_00404010(float, float);
+float PrjMax_00404010(float, float);
 float BSMIN(float, float);
 namespace ActorValue {
 bool GetFlag(Index, unsigned int);
@@ -150,13 +150,13 @@ unsigned char ToArrayIndex(int, Index);
 bool ActorValue_IsAttribute(ActorValue::Index);
 int MinInt(int, int);
 extern "C" int __cdecl sprintf_s(char*, size_t, const char*, ...);
-class GlobalObject_0066ef90
+class ConstructActorValueArray_GlobalObject
 {
   public:
     ActorValueInfo* values[77];
-    GlobalObject_0066ef90();
+    ConstructActorValueArray_GlobalObject();
 };
-extern GlobalObject_0066ef90 g_011d61c8;
+extern ConstructActorValueArray_GlobalObject g_apActorValueInfoTable;
 void* __cdecl operator new(size_t) throw();
 void __cdecl operator delete(void*);
 bool ActorValue_IsResistance(ActorValue::Index);

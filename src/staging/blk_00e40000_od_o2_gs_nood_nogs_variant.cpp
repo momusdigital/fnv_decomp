@@ -20,10 +20,10 @@ struct RotationVector
         return m_vComponents.m128_f32[i];
     }
 };
-extern const LocalM128 DAT_01017d10;
-extern const float DAT_01011d78;
-extern const float DAT_01017718;
-extern const float DAT_01016248;
+extern const LocalM128 absMask_01017d10;
+extern const float g_fZeroE36120_01011d78;
+extern const float kFloat_3_01017718;
+extern const float kFloat_0p5_01016248;
 float __cdecl Atan2(float y, float x);
 
 static __forceinline float AbsValue(float r)
@@ -41,8 +41,8 @@ static __forceinline float SafeAcos(float r)
 }
 
 // @fnv 0x00e52320
-// src: GUESS 0x00e52320 (confidence: low)
-void __cdecl Object_UpdateFields_00e52320(const RotationVector* rotation, unsigned int* packed)
+// src: GUESS 0x00e52320 (confidence: high)
+void __cdecl PackQuaternionPolar32(const RotationVector* rotation, unsigned int* packed)
 {
     RotationVector value = *rotation;
     *packed = 0;
@@ -51,7 +51,7 @@ void __cdecl Object_UpdateFields_00e52320(const RotationVector* rotation, unsign
     int sz = value(2) < 0.0f ? 1 : 0;
     int sw = value(3) < 0.0f ? 1 : 0;
     *packed = (sx | sy << 1 | sz << 2 | sw << 3) << 28;
-    value.m_vComponents = _mm_and_ps(DAT_01017d10, value.m_vComponents);
+    value.m_vComponents = _mm_and_ps(absMask_01017d10, value.m_vComponents);
     float magnitude = value(3);
     if (value(0) != 0.0f || value(1) != 0.0f || value(2) != 0.0f)
     {
@@ -60,9 +60,9 @@ void __cdecl Object_UpdateFields_00e52320(const RotationVector* rotation, unsign
         LocalM128 sum = _mm_add_ss(_mm_shuffle_ps(squared, squared, 0x55), squared);
         sum = _mm_add_ss(_mm_shuffle_ps(squared, squared, 0xaa), sum);
         LocalM128 estimate = _mm_rsqrt_ss(sum);
-        LocalM128 mask = _mm_cmpeq_ss(sum, _mm_set_ss(DAT_01011d78));
-        squared = _mm_sub_ss(_mm_set_ss(DAT_01017718), _mm_mul_ss(_mm_mul_ss(sum, estimate), estimate));
-        sum = _mm_andnot_ps(mask, _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248), estimate), squared));
+        LocalM128 mask = _mm_cmpeq_ss(sum, _mm_set_ss(g_fZeroE36120_01011d78));
+        squared = _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), _mm_mul_ss(_mm_mul_ss(sum, estimate), estimate));
+        sum = _mm_andnot_ps(mask, _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248), estimate), squared));
         value.m_vComponents = _mm_mul_ps(_mm_shuffle_ps(sum, sum, 0), lanes);
         float angle = SafeAcos(value(2));
         int latitude = (int)(angle * 2.0 / 3.1415927410125732421875 * 511.0 + 0.5);
@@ -74,7 +74,7 @@ void __cdecl Object_UpdateFields_00e52320(const RotationVector* rotation, unsign
     }
 }
 
-namespace fnv_00e526f0 {
+namespace fnv_PackQuaternionTo48Bits {
 typedef ::__m128 LocalM128;
 
 extern "C"
@@ -83,11 +83,11 @@ using ::_mm_and_ps;
     double __cdecl sqrt(double);
 }
 
-extern const LocalM128 DAT_01017d10;
+extern const LocalM128 absMask_01017d10;
 
 // @fnv 0x00e526f0
-// src: GUESS 0x00e526f0 (confidence: low)
-void __cdecl hkQuaternion_ComputeValues_00e526f0(const hkQuaternion* q, short* out)
+// src: GUESS 0x00e526f0 (confidence: high)
+void __cdecl PackQuaternionTo48Bits(const hkQuaternion* q, short* out)
 {
     extern float packingScale;
     extern unsigned int scaleInitialized;
@@ -96,7 +96,7 @@ void __cdecl hkQuaternion_ComputeValues_00e526f0(const hkQuaternion* q, short* o
         scaleInitialized |= 1;
         packingScale = float(sqrt(2.0)) * 16383.0;
     }
-    LocalM128 a = _mm_and_ps(*reinterpret_cast<const LocalM128*>(&q->m_vec), DAT_01017d10);
+    LocalM128 a = _mm_and_ps(*reinterpret_cast<const LocalM128*>(&q->m_vec), absMask_01017d10);
     short largest = 0;
     if (a.m128_f32[1] > a.m128_f32[0])
         largest = 1;
@@ -121,7 +121,7 @@ void __cdecl hkQuaternion_ComputeValues_00e526f0(const hkQuaternion* q, short* o
     int sign = (reinterpret_cast<const float*>(&q->m_vec)[L] < 0.0f) ? 1 : 0;
     out[2] = (short)((sign << 15) | v[2]);
 }
-}  // namespace fnv_00e526f0
+}  // namespace fnv_PackQuaternionTo48Bits
 
 union __declspec(align(16)) PackedQuaternionOutput
 {
@@ -129,8 +129,8 @@ union __declspec(align(16)) PackedQuaternionOutput
     float components[4];
 };
 // @fnv 0x00e52920
-// src: GUESS 0x00e52920 (confidence: low)
-void Object_UpdateFields_00e52920(const unsigned char* p, PackedQuaternionOutput* output)
+// src: GUESS 0x00e52920 (confidence: high)
+void UnpackQuaternion24(const unsigned char* p, PackedQuaternionOutput* output)
 {
     static float scale;
     extern unsigned int scaleInitialized;
@@ -164,15 +164,15 @@ void Object_UpdateFields_00e52920(const unsigned char* p, PackedQuaternionOutput
         output->components[missing] = -output->components[missing];
 }
 
-namespace fnv_00e52c30 {
+namespace fnv_UnpackQuaternion40 {
 union __declspec(align(16)) PackedQuaternionOutput
 {
     LocalM128 simd;
     float components[4];
 };
 // @fnv 0x00e52c30
-// src: GUESS 0x00e52c30 (confidence: low)
-void Runtime_ComputeValues_00e52c30(const unsigned char* p, PackedQuaternionOutput* output)
+// src: GUESS 0x00e52c30 (confidence: high)
+void UnpackQuaternion40(const unsigned char* p, PackedQuaternionOutput* output)
 {
     static float scale;
     extern unsigned int scaleInitialized;
@@ -205,7 +205,7 @@ void Runtime_ComputeValues_00e52c30(const unsigned char* p, PackedQuaternionOutp
     if (p[4] & 64)
         output->components[missing] = -output->components[missing];
 }
-}  // namespace fnv_00e52c30
+}  // namespace fnv_UnpackQuaternion40
 
 struct FNV_ALIGN(16) hkpMoppObbVirtualMachine_queryObb
 {

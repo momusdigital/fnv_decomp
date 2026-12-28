@@ -15,9 +15,9 @@ public:
     virtual void AddToNode(NiNode* pNode, NiPoint3& kPos, bool bFlag);
     virtual unsigned short GetSaveSize(bool abRecursing);
     virtual void Save(BGSSaveFormBuffer* buffer);
-    virtual void SaveGame_0087a060(bool abRecursing);
+    virtual void SeenData_SaveGame(bool abRecursing);
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
-    virtual void LoadGame_0087a090(unsigned short count);
+    virtual void SeenData_LoadGame(unsigned short count);
 
     bool IsBitSet(unsigned int index);
     bool SetSeenBit(unsigned int index, bool set);
@@ -25,7 +25,7 @@ public:
     void AttachMarkersForSeenData(NiNode* apDrawNode, const NiPoint3& aSeenStart, int abDrawSeen);
     void SaveFormData(void* buffer);
     void SetVtable();
-    void* FUN_00879970(unsigned int flags);
+    void* SeenData_ScalarDeletingDestructor(unsigned int flags);
 
     static void GetPositionForIndex(unsigned int index, NiPoint3& position);
 

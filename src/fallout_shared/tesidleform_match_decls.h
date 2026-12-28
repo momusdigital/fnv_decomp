@@ -37,7 +37,7 @@ class TESFileFormInt_tesidleform
 public:
     int GetTESForm();
 };
-class FUN_005a71d0
+class TwoValues
 {
   public:
     unsigned int parent;
@@ -56,5 +56,5 @@ class IdleAnimationManager
     NiFormArray* TESIdleManager_AddRootIdleArray(TESIdleForm*);
 };
 extern TESDataHandler* g_dataHandler;
-extern IdleAnimationManager* DAT_011cb6a0;
+extern IdleAnimationManager* g_pSvc_011cb6a0;
 #endif

@@ -2,18 +2,18 @@
 // src/speedtree/frondengine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/speedtree/frondengine.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00b1ada0_class
+struct SetThreeComponents_Class
 {
     float a;
     float b;
     float c;
-    FUN_00b1ada0_class* SetThreeComponents(float x, float y, float z);
+    SetThreeComponents_Class* SetThreeComponents(float x, float y, float z);
 };
 
 // Stores x, y and z into the object's a, b and c fields and returns this.
 // @fnv 0x00b1ada0
 // src: GUESS 0x00b1ada0 (confidence: medium)
-FUN_00b1ada0_class* FUN_00b1ada0_class::SetThreeComponents(float x, float y, float z)
+SetThreeComponents_Class* SetThreeComponents_Class::SetThreeComponents(float x, float y, float z)
 {
     a = x;
     b = y;
@@ -21,7 +21,7 @@ FUN_00b1ada0_class* FUN_00b1ada0_class::SetThreeComponents(float x, float y, flo
     return this;
 }
 
-struct FUN_00b1add0
+struct SetThreeFloats_Class
 {
     float f0;
     float f4;
@@ -31,28 +31,29 @@ struct FUN_00b1add0
 
 // Stores the three float arguments into the object's f0, f4 and f8 fields.
 // @fnv 0x00b1add0
-void FUN_00b1add0::Set(float a, float b, float c)
+// src: GUESS 0x00b1add0 (confidence: high)
+void SetThreeFloats_Class::Set(float a, float b, float c)
 {
     f0 = a;
     f4 = b;
     f8 = c;
 }
 
-struct FUN_00b39460_class
+struct FreeStoredPointer_Class_00b39460
 {
-    void __thiscall FreeStoredPointer_00b39460();
+    void __thiscall FreeStoredPointer();
 };
 
 // Frees the pointer stored at the start of this object via operator delete.
 // @fnv 0x00b39460
 // src: GUESS 0x00b39460 (confidence: medium)
-void __thiscall FUN_00b39460_class::FreeStoredPointer_00b39460()
+void __thiscall FreeStoredPointer_Class_00b39460::FreeStoredPointer()
 {
     void* v = *(void**)this;
     operator delete(v);
 }
 
-struct FUN_0064df10_helper
+struct deallocate_helper
 {
     void* p;
     void __thiscall deallocate(void* a, unsigned int b);
@@ -63,101 +64,101 @@ struct Date
     void* sDate; // src: XBOX_RETAIL_PDB +0x0 (old: p)
     ~Date();
 };
-struct FUN_0065d6e0_class : Date
+struct VBQ_Clear_Class_0065d6e0 : Date
 {
-    ~FUN_0065d6e0_class();
+    ~VBQ_Clear_Class_0065d6e0();
 };
 // Destructor that calls deallocate on the helper at offset 4 with the stored pointer and size 1.
 // @fnv 0x0065d6e0
-FUN_0065d6e0_class::~FUN_0065d6e0_class()
+VBQ_Clear_Class_0065d6e0::~VBQ_Clear_Class_0065d6e0()
 {
-    ((FUN_0064df10_helper*)((char*)this + 4))->deallocate(sDate, 1);
+    ((deallocate_helper*)((char*)this + 4))->deallocate(sDate, 1);
 }
 
-unsigned int __cdecl FUN_00ec7c56(void);
-struct FUN_00b1db00_class
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
+struct GetElementAddress38_Class
 {
     int i0;
     int i4;
     int i8;
     int ic;
     int i10;
-    unsigned int __thiscall GetElementAddress38_00b1db00(unsigned int a);
+    unsigned int __thiscall GetElementAddress38(unsigned int a);
 };
-// Bounds-checks index a against (i10 - ic) / 56, calls FUN_00ec7c56 if out of range, and returns ic + a * 56.
+// Bounds-checks index a against (i10 - ic) / 56, calls InvalidParameterNoInfoS_00ec7c56 if out of range, and returns ic + a * 56.
 // @fnv 0x00b1db00
 // src: GUESS 0x00b1db00 (confidence: low)
 // pdb: std::vector<SFrondGuide,std::allocator<SFrondGuide> >::end | FrondEngine.obj | debug, object-file run extension, low
-unsigned int __thiscall FUN_00b1db00_class::GetElementAddress38_00b1db00(unsigned int uiIndex)
+unsigned int __thiscall GetElementAddress38_Class::GetElementAddress38(unsigned int uiIndex)
 {
     if (uiIndex >= (unsigned int)((i10 - ic) / 56))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     return uiIndex * 56 + (unsigned int)ic;
 }
 
-namespace fnv_00b1ff00 {
-extern "C" unsigned int __cdecl FUN_00ec7c56(void);
+namespace fnv_GetIteratorDistance38 {
+extern "C" unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
 
-struct FUN_00b1ff00_class
+struct GetIteratorDistance38_Class
 {
     int x;
     int y;
-    int GetIteratorDistance38(FUN_00b1ff00_class* other);
+    int GetIteratorDistance38(GetIteratorDistance38_Class* other);
 };
 
-// Calls FUN_00ec7c56 unless this->x is nonzero and equal to other->x, then returns (this->y - other->y) / 0x38.
+// Calls InvalidParameterNoInfoS_00ec7c56 unless this->x is nonzero and equal to other->x, then returns (this->y - other->y) / 0x38.
 // @fnv 0x00b1ff00
 // src: GUESS 0x00b1ff00 (confidence: medium)
-int FUN_00b1ff00_class::GetIteratorDistance38(FUN_00b1ff00_class* other)
+int GetIteratorDistance38_Class::GetIteratorDistance38(GetIteratorDistance38_Class* other)
 {
     if (!static_cast<bool>(static_cast<int>(this->x != 0)) || !static_cast<bool>(static_cast<int>(this->x == other->x)))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     return (this->y - other->y) / 0x38;
 }
-}  // namespace fnv_00b1ff00
+}  // namespace fnv_GetIteratorDistance38
 
-unsigned int __cdecl FUN_00ec7c56(void);
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
 
-struct FUN_00b30fd0_class
+struct CIndexedGeometry_View
 {
     unsigned int GetDoubledIndexElementChecked(unsigned int n);
 };
 
 // Doubles n, bounds-checks it against the element count in the array at this+0x100, and returns the address of the element at that index.
 // @fnv 0x00b30fd0
-// src: GUESS 0x00b30fd0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00b30fd0
 // pdb: CIndexedGeometry::GetVertexTexCoord0 | IndexedGeometry.obj | debug, object-file gap fill, medium
 // pdb params: nVertexIndex
-unsigned int FUN_00b30fd0_class::GetDoubledIndexElementChecked(unsigned int uiIndex)
+unsigned int CIndexedGeometry_View::GetDoubledIndexElementChecked(unsigned int uiIndex)
 {
     unsigned int count = uiIndex << 1;
     char* p = (char*)this + 0x100;
     if (count >= (*(int*)(p + 0x10) - *(int*)(p + 0xc)) >> 2)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     return *(unsigned int*)(p + 0xc) + count * 4;
 }
 
-struct FUN_00b319a0_class
+struct GetElementAtStride24_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
     int m_8;
     int m_iThirdValue;
     int m_10;
-    int __thiscall ProcessAndReturnValue_00b319a0(int n);
+    int __thiscall GetElementAtStride24(int n);
 };
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 // @fnv 0x00b319a0
-// src: GUESS 0x00b319a0 (confidence: low)
-int __thiscall FUN_00b319a0_class::ProcessAndReturnValue_00b319a0(int uiIndex)
+// src: GUESS 0x00b319a0 (confidence: high)
+int __thiscall GetElementAtStride24_Class::GetElementAtStride24(int uiIndex)
 {
     if (uiIndex >= (unsigned int)((m_10 - m_iThirdValue) / 24))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     return uiIndex * 24 + m_iThirdValue;
 }
 
 void __cdecl operator delete(void*);
-struct FUN_00b1ec70_class
+struct _Tidy_Class_00b1ec70_2
 {
     int i0;
     int i4;
@@ -165,18 +166,18 @@ struct FUN_00b1ec70_class
     int* p;
     int* q;
     int* r;
-    void __thiscall FUN_00b1ebc0(int* a, int* b);
-    void __thiscall ReleaseStorage_00b1ec70();
+    void __thiscall DestroyFrondVertexRange_Class(int* a, int* b);
+    void __thiscall _Tidy();
 };
-// Frees the buffer at p after calling FUN_00b1ebc0 on p and q, then resets p, q and r to null.
+// Frees the buffer at p after calling DestroyFrondVertexRange_Class on p and q, then resets p, q and r to null.
 // @fnv 0x00b1ec70
 // src: GUESS 0x00b1ec70 (confidence: low)
-void __thiscall FUN_00b1ec70_class::ReleaseStorage_00b1ec70()
+void __thiscall _Tidy_Class_00b1ec70_2::_Tidy()
 {
     int a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12;
     if (p)
     {
-        FUN_00b1ebc0(p, q);
+        DestroyFrondVertexRange_Class(p, q);
         int n = (int)((char*)r - (char*)p) / 0x38;
         int* pBuffer = p;
         operator delete(pBuffer);
@@ -186,7 +187,7 @@ void __thiscall FUN_00b1ec70_class::ReleaseStorage_00b1ec70()
     r = 0;
 }
 
-struct FUN_00b1ff50
+struct CopyConstructFrondGuide_Class
 {
     char b0[0x18];
     float f18;
@@ -197,15 +198,16 @@ struct FUN_00b1ff50
     float f2c;
     int i30;
     int i34;
-    FUN_00b1ff50();
-    void FUN_00b200f0(FUN_00b1ff50*);
-    FUN_00b1ff50(const FUN_00b1ff50&);
+    CopyConstructFrondGuide_Class();
+    void CopyConstructElementVector_Class(CopyConstructFrondGuide_Class*);
+    CopyConstructFrondGuide_Class(const CopyConstructFrondGuide_Class&);
 };
 
 // @fnv 0x00b1ff50
-FUN_00b1ff50::FUN_00b1ff50(const FUN_00b1ff50& src)
+// src: GUESS 0x00b1ff50 (confidence: medium)
+CopyConstructFrondGuide_Class::CopyConstructFrondGuide_Class(const CopyConstructFrondGuide_Class& src)
 {
-    FUN_00b200f0(const_cast<FUN_00b1ff50*>(&src));
+    CopyConstructElementVector_Class(const_cast<CopyConstructFrondGuide_Class*>(&src));
     f18 = src.f18;
     f1c = src.f1c;
     c20 = src.c20;
@@ -216,22 +218,23 @@ FUN_00b1ff50::FUN_00b1ff50(const FUN_00b1ff50& src)
     i34 = src.i34;
 }
 
-struct FUN_00b12af0_shell
+struct CRotTransform_CRotTransform_Class
 {
     void CRotTransform_CRotTransform();
 };
-struct FUN_00b18b20
+struct ConstructBranchPoint_Class
 {
     float f0;
     float f4;
     float f8;
-    FUN_00b12af0_shell sub;
+    CRotTransform_CRotTransform_Class sub;
     float f30;
     int i34;
-    FUN_00b18b20();
+    ConstructBranchPoint_Class();
 };
 // @fnv 0x00b18b20
-FUN_00b18b20::FUN_00b18b20()
+// src: GUESS 0x00b18b20 (confidence: medium)
+ConstructBranchPoint_Class::ConstructBranchPoint_Class()
 {
     f8 = 0.0f;
     f4 = 0.0f;
@@ -241,7 +244,7 @@ FUN_00b18b20::FUN_00b18b20()
     *(int*)((char*)this + 0x34) = 0;
 }
 
-struct FUN_00b1fe80_helper
+struct FreeElementArray_helper
 {
     int m0;
     int m4;
@@ -249,13 +252,13 @@ struct FUN_00b1fe80_helper
     int* mC;
     int* m10;
     int* m14;
-    void __thiscall FUN_00b22650(int* a, int* b);
-    void __thiscall UpdateFields_00b1fe80();
+    void __thiscall DestroyElementRangeV_Class(int* a, int* b);
+    void __thiscall FreeElementArray();
 };
-// Frees the array at mC after calling FUN_00b22650 on it, then nulls mC, m10 and m14.
+// Frees the array at mC after calling DestroyElementRangeV_Class on it, then nulls mC, m10 and m14.
 // @fnv 0x00b1fe80
-// src: GUESS 0x00b1fe80 (confidence: low)
-void FUN_00b1fe80_helper::UpdateFields_00b1fe80()
+// src: GUESS 0x00b1fe80 (confidence: medium)
+void FreeElementArray_helper::FreeElementArray()
 {
     int a0;
     int a1;
@@ -271,7 +274,7 @@ void FUN_00b1fe80_helper::UpdateFields_00b1fe80()
     int a11;
     if (mC)
     {
-        FUN_00b22650(mC, m10);
+        DestroyElementRangeV_Class(mC, m10);
         int count = ((char*)m14 - (char*)mC) / 0x18;
         int* p = mC;
         operator delete(p);
@@ -283,12 +286,12 @@ void FUN_00b1fe80_helper::UpdateFields_00b1fe80()
 
 void __cdecl operator delete(void*);
 
-struct FUN_00b20c30_class
+struct DestroyElementRangeW_Class_00b20c30
 {
-    void __thiscall FUN_00b20c30(void* a, void* b);
+    void __thiscall DestroyElementRangeW_Class(void* a, void* b);
 };
 
-struct FUN_00b1f650_class
+struct _Tidy_Class_00b1f650
 {
     int i0;
     int i4;
@@ -296,13 +299,13 @@ struct FUN_00b1f650_class
     void* pc;
     void* pe;
     void* pp;
-    void __thiscall ReleaseStorage_00b1f650();
+    void __thiscall _Tidy();
 };
 
-// Frees the pc buffer via FUN_00b20c30 and operator delete, then resets pc, pe and pp to null.
+// Frees the pc buffer via DestroyElementRangeW_Class and operator delete, then resets pc, pe and pp to null.
 // @fnv 0x00b1f650
 // src: GUESS 0x00b1f650 (confidence: low)
-void FUN_00b1f650_class::ReleaseStorage_00b1f650()
+void _Tidy_Class_00b1f650::_Tidy()
 {
     char buf[0x50];
     {
@@ -310,7 +313,7 @@ void FUN_00b1f650_class::ReleaseStorage_00b1f650()
         void* oldp;
         if (pc)
         {
-            ((FUN_00b20c30_class*)this)->FUN_00b20c30(pc, pe);
+            ((DestroyElementRangeW_Class_00b20c30*)this)->DestroyElementRangeW_Class(pc, pe);
             count = (int)((char*)pp - (char*)pc) / 0x18;
             oldp = pc;
             operator delete(oldp);
@@ -321,7 +324,7 @@ void FUN_00b1f650_class::ReleaseStorage_00b1f650()
     pp = 0;
 }
 
-struct FUN_00b249d0_local
+struct CopyFrom_local
 {
     double f0;
     double f1;
@@ -380,16 +383,16 @@ struct CopyableStateBlock
     int i30;
     int i34;
 
-    void __thiscall AssignVectorElements_00b24ae0(const CopyableStateBlock* that);
+    void __thiscall AssignVectorElements(const CopyableStateBlock* that);
     CopyableStateBlock* __thiscall CopyFrom(const CopyableStateBlock& that);
 };
 
 // @fnv 0x00b249d0
 CopyableStateBlock* __thiscall CopyableStateBlock::CopyFrom(const CopyableStateBlock& aOther)
 {
-    FUN_00b249d0_local local;
+    CopyFrom_local local;
 
-    AssignVectorElements_00b24ae0(&aOther);
+    AssignVectorElements(&aOther);
 
     f18 = aOther.f18;
     f1c = aOther.f1c;
@@ -406,8 +409,8 @@ CopyableStateBlock* __thiscall CopyableStateBlock::CopyFrom(const CopyableStateB
 void __cdecl Frondengine_SortThreeByField2C(char* a, char* b, char* c, bool d);
 
 // @fnv 0x00b26160
-// src: GUESS 0x00b26160 (confidence: low)
-void __cdecl Object_UpdateFields_00b26160(char* pBegin, char* pMiddle, char* pEnd, bool bFlag)
+// src: GUESS 0x00b26160 (confidence: high)
+void __cdecl SelectPivotByField2C(char* pBegin, char* pMiddle, char* pEnd, bool bFlag)
 {
     int i;
     int j;
@@ -430,16 +433,16 @@ void __cdecl Object_UpdateFields_00b26160(char* pBegin, char* pMiddle, char* pEn
 
 extern int* __cdecl std_Move_float_float(int*, int*, int*);
 extern int* __cdecl UninitCopyChecked(int*, int*, int*, void*);
-extern void __cdecl FormHeapFreeAndLog_00401030(void*);
-struct C00b1d5d0
+extern void __cdecl TESFile_FreeDecompressedBuffer(void*);
+struct std_vector_float_std_allocator_float
 {
     int a, b, alloc;
     int *first, *last, *limit;
     void std_vector_float_std_allocator_float_clear();
     bool InitializeElementStorage(unsigned);
-    C00b1d5d0& AssignVectorContents(const C00b1d5d0& rhs);
+    std_vector_float_std_allocator_float& AssignVectorContents(const std_vector_float_std_allocator_float& rhs);
 };
-struct Frame00b1d5d0
+struct AssignVectorContents_Frame
 {
     int* p170;
     int* p16c;
@@ -477,9 +480,9 @@ struct Frame00b1d5d0
 // pdb: std::vector<float,std::allocator<float> >::operator= | FrondEngine.obj | debug, call graph, medium
 // pdb params: _Right
 // pdb locals: _Ptr
-C00b1d5d0& C00b1d5d0::AssignVectorContents(const C00b1d5d0& rhs)
+std_vector_float_std_allocator_float& std_vector_float_std_allocator_float::AssignVectorContents(const std_vector_float_std_allocator_float& rhs)
 {
-    Frame00b1d5d0 f;
+    AssignVectorContents_Frame f;
     if (this != &rhs)
     {
         if (rhs.last - rhs.first == 0)
@@ -520,7 +523,7 @@ C00b1d5d0& C00b1d5d0::AssignVectorContents(const C00b1d5d0& rhs)
                         f.bbd = f.bbe;
                         f.pd8 = (int*)(limit - first);
                         f.pd4 = first;
-                        FormHeapFreeAndLog_00401030(f.pd4);
+                        TESFile_FreeDecompressedBuffer(f.pd4);
                     }
                     f.ndc = rhs.last - rhs.first;
                     if (InitializeElementStorage(f.ndc))
@@ -537,7 +540,7 @@ C00b1d5d0& C00b1d5d0::AssignVectorContents(const C00b1d5d0& rhs)
     return *this;
 }
 
-unsigned int g_010173f0;
+unsigned int npos_010173f0;
 struct StringLike
 {
     void __thiscall Clear(bool, unsigned int);
@@ -556,16 +559,16 @@ struct SpawnEntry : StringLike
     float f24;
     float f28;
     int __thiscall Init(SpawnEntry*, int, int);
-    SpawnEntry* __thiscall AssignFields_00b22f80(SpawnEntry* that);
+    SpawnEntry* __thiscall AssignFields(SpawnEntry* that);
 };
-// Clears the entry, initialises it with g_010173f0, copies the f1c/f20/f24/f28 fields from the passed entry, and returns this.
+// Clears the entry, initialises it with npos_010173f0, copies the f1c/f20/f24/f28 fields from the passed entry, and returns this.
 // @fnv 0x00b22f80
 // src: GUESS 0x00b22f80 (confidence: low)
-SpawnEntry* SpawnEntry::AssignFields_00b22f80(SpawnEntry* apSource)
+SpawnEntry* SpawnEntry::AssignFields(SpawnEntry* apSource)
 {
     char buf[0x60];
     Clear(false, 0);
-    Init(apSource, 0, g_010173f0);
+    Init(apSource, 0, npos_010173f0);
     f1c = apSource->f1c;
     f20 = apSource->f20;
     f24 = apSource->f24;
@@ -573,21 +576,21 @@ SpawnEntry* SpawnEntry::AssignFields_00b22f80(SpawnEntry* apSource)
     return this;
 }
 
-struct FUN_00ec78f1_t
+struct Init_Class
 {
     int m0;
     int m4;
-    void* __thiscall FUN_00ec78f1(int* out);
+    void* __thiscall Init_00ec78f1(int* out);
 };
-void __stdcall FUN_00ec7894(FUN_00ec78f1_t* info, const char* fmt);
+void __stdcall __CxxThrowException_00ec7894(Init_Class* info, const char* fmt);
 void* __cdecl operator new(unsigned int);
-extern int DAT_010176f8;
-extern int DAT_01140ef8;
+extern int bad_alloc_std_vtable;
+extern int g_kBadAllocThrowInfo;
 
 // Clamps n to 0 when not positive, reports an error if n exceeds the max element count, then allocates n*0x38 bytes.
 // @fnv 0x00b23980
-// src: GUESS 0x00b23980 (confidence: medium)
-void* __cdecl Object_AllocateElementStorage_00b23980(unsigned int n)
+// src: GUESS 0x00b23980 (confidence: high)
+void* __cdecl AllocateArrayOf56ByteItems(unsigned int n)
 {
     int pad;
     if (!(n > 0))
@@ -596,13 +599,13 @@ void* __cdecl Object_AllocateElementStorage_00b23980(unsigned int n)
     {
         if (-1u / n < 0x38)
         {
-            FUN_00ec78f1_t o;
+            Init_Class o;
             {
                 int zero = 0;
-                o.FUN_00ec78f1(&zero);
+                o.Init_00ec78f1(&zero);
             }
-            o.m0 = (unsigned int)&DAT_010176f8;
-            FUN_00ec7894(&o, (const char*)&DAT_01140ef8);
+            o.m0 = (unsigned int)&bad_alloc_std_vtable;
+            __CxxThrowException_00ec7894(&o, (const char*)&g_kBadAllocThrowInfo);
         }
     }
     return ::operator new(n * 0x38);
@@ -641,7 +644,7 @@ void __cdecl CopyObjects(CopyableStateBlock* apDest, unsigned int auiCount, cons
 }
 
 void* FormHeap_Allocate(unsigned int);
-__declspec(noreturn) void __stdcall FUN_00ec7894(void*, void*);
+__declspec(noreturn) void __stdcall __CxxThrowException_00ec7894(void*, void*);
 struct BadAlloc
 {
     int vt;
@@ -660,7 +663,7 @@ int* std_allocator_SIdvLeafTexture_allocator_SIdvLeafTexture(unsigned int n)
     {
         BadAlloc e;
         e.std_bad_alloc_bad_alloc(0);
-        FUN_00ec7894(&e, &DAT_01140ef8);
+        __CxxThrowException_00ec7894(&e, &g_kBadAllocThrowInfo);
     }
     return (int*)FormHeap_Allocate(n * 4);
 }
@@ -668,7 +671,7 @@ int* std_allocator_SIdvLeafTexture_allocator_SIdvLeafTexture(unsigned int n)
 // Sets the nine floats at instance to the 3x3 identity matrix and returns instance.
 // @fnv 0x00b12af0
 // src: COMMUNITY 0x00b12af0
-FUN_00b12af0_shell* __fastcall CRotTransform_CRotTransform(FUN_00b12af0_shell* apMatrix)
+CRotTransform_CRotTransform_Class* __fastcall CRotTransform_CRotTransform(CRotTransform_CRotTransform_Class* apMatrix)
 {
     *(float*)apMatrix = 1.0f;
     *(float*)((char*)apMatrix + 4) = 0.0f;
@@ -682,7 +685,7 @@ FUN_00b12af0_shell* __fastcall CRotTransform_CRotTransform(FUN_00b12af0_shell* a
     return apMatrix;
 }
 
-int __cdecl FUN_00ec6cc4(char* dst, char const* fmt, char* args);
+int __cdecl FormatStringVarArgs(char* dst, char const* fmt, char* args);
 
 struct FmtCtx
 {
@@ -712,33 +715,33 @@ struct FmtCtx
     unsigned flags;
 };
 
-struct FUN_0044a4c0_Str
+struct ConstructStringFromCString_Str
 {
-    void FUN_0044a4c0(char const* s);
+    void CIdvFilename(char const* s);
 };
 
 // Formats variadic arguments into a local buffer using fmt, then assigns the result to out and returns out.
 // @fnv 0x00b18860
-// src: XBOX_PDB 0x00b18860
+// src: XBOX_RETAIL_PDB 0x00b18860
 // pdb: IdvFormatString | FrondEngine.obj | retail, upstream name already matches, high
 // pdb params: pField, szBuffer
 // pdb locals: vlArgs
-FUN_0044a4c0_Str* __cdecl IdvFormatString(FUN_0044a4c0_Str* pField, char const* szBuffer, ...)
+ConstructStringFromCString_Str* __cdecl IdvFormatString(ConstructStringFromCString_Str* pField, char const* szBuffer, ...)
 {
     FmtCtx ctx;
     char buf2[0x400];
     char* ap4;
     ctx.flags = 0;
     ap4 = reinterpret_cast<char*>(&szBuffer) + sizeof(szBuffer);
-    FUN_00ec6cc4(buf2, szBuffer, ap4);
-    pField->FUN_0044a4c0(buf2);
+    FormatStringVarArgs(buf2, szBuffer, ap4);
+    pField->CIdvFilename(buf2);
     ctx.flags |= 1;
     return pField;
 }
 
 void __cdecl _memmove(void*, const void*, unsigned int);
 
-struct Vec_00b1c6d0
+struct CFrondEngine_Vec
 {
     void* _pad[3];
     int* _Myfirst;
@@ -750,28 +753,28 @@ struct Vec_00b1c6d0
     }
 };
 
-struct Geo_00b1c6d0
+struct CIndexedGeometry_Geo
 {
     char pad00[0x22];
     unsigned short m_usTriCount;
     char pad24[0x64];
-    Vec_00b1c6d0 m_ppIndices;
+    CFrondEngine_Vec m_ppIndices;
 
     void CIndexedGeometry_ChangeTexCoord(char chChangedMapIndex, const float* pNewTexCoords);
 };
 
-struct Class_00b1c6d0
+struct CFrondEngine
 {
-    void CFrondEngine_SetTextureCoords(Geo_00b1c6d0* pGeometry, char nFrondMapIndex, const float* pTexCoords, bool bFlip);
+    void CFrondEngine_SetTextureCoords(CIndexedGeometry_Geo* pGeometry, char nFrondMapIndex, const float* pTexCoords, bool bFlip);
 };
 
-// Copies pTexCoords into afCoords, negates odd-indexed values when bFlip is set, then calls FUN_00b31070 once per triangle in m_ppIndices.
+// Copies pTexCoords into afCoords, negates odd-indexed values when bFlip is set, then calls ChangeTexCoord once per triangle in m_ppIndices.
 // @fnv 0x00b1c6d0
-// src: COMMUNITY 0x00b1c6d0
+// src: XBOX_RETAIL_PDB 0x00b1c6d0
 // pdb: CFrondEngine::SetTextureCoords | FrondEngine.obj | retail, upstream name already matches, high
 // pdb params: pGeometry, nFrondMapIndex, pTexCoords, bFlip
 // pdb locals: chIndex, afCoords, i
-void Class_00b1c6d0::CFrondEngine_SetTextureCoords(Geo_00b1c6d0* pGeometry, char nFrondMapIndex, const float* pTexCoords, bool bFlip)
+void CFrondEngine::CFrondEngine_SetTextureCoords(CIndexedGeometry_Geo* pGeometry, char nFrondMapIndex, const float* pTexCoords, bool bFlip)
 {
     float afCoords[8];
     _memmove(afCoords, pTexCoords, 32);
@@ -786,7 +789,7 @@ void Class_00b1c6d0::CFrondEngine_SetTextureCoords(Geo_00b1c6d0* pGeometry, char
     pGeometry->m_usTriCount = 0;
     {
         int j_;
-        const Vec_00b1c6d0* p2;
+        const CFrondEngine_Vec* p2;
         for (j_ = 0; j_ < (unsigned short)(((unsigned int)((p2 = &pGeometry->m_ppIndices)->_Mylast - p2->_Myfirst)) / 3);
              ++j_)
         {
@@ -834,9 +837,9 @@ StringHolder* __thiscall StringHolder::ReleaseStringBuffer()
     return this;
 }
 
-void __cdecl Object_ProcessAndReturnValue_00b23760(unsigned int a, unsigned int b, unsigned int c);
+void __cdecl CopyElementRange_00b23760(unsigned int a, unsigned int b, unsigned int c);
 
-struct S00b1dd80_Obj
+struct EraseElement38_Class
 {
     unsigned int i0;
     unsigned int i4;
@@ -844,16 +847,16 @@ struct S00b1dd80_Obj
     unsigned int ic;
     unsigned int p10;
 
-    void __thiscall FUN_00b1ebc0(int* a, int* b);
+    void __thiscall DestroyFrondVertexRange_Class(int* a, int* b);
     int* __thiscall EraseElement38(int* out, int* p, unsigned int q);
 };
 
-// Shifts the 0x38-byte elements after q down, drops the last one (p10 -= 0x38), and returns out holding i0 and q; calls FUN_00ec7c56 if q is out of range.
+// Shifts the 0x38-byte elements after q down, drops the last one (p10 -= 0x38), and returns out holding i0 and q; calls InvalidParameterNoInfoS_00ec7c56 if q is out of range.
 // @fnv 0x00b1dd80
 // src: GUESS 0x00b1dd80 (confidence: medium)
 // pdb: std::vector<SFrondGuide,std::allocator<SFrondGuide> >::erase | FrondEngine.obj | debug, object-file run extension, low
 // pdb params: _Where
-int* __thiscall S00b1dd80_Obj::EraseElement38(int* out, int* p, unsigned int q)
+int* __thiscall EraseElement38_Class::EraseElement38(int* out, int* p, unsigned int q)
 {
     int u0;
     int u1;
@@ -881,15 +884,15 @@ int* __thiscall S00b1dd80_Obj::EraseElement38(int* out, int* p, unsigned int q)
     int u23;
     int u24;
 
-    Object_ProcessAndReturnValue_00b23760(q + 0x38, p10, q);
-    FUN_00b1ebc0((int*)(p10 - 0x38), (int*)p10);
+    CopyElementRange_00b23760(q + 0x38, p10, q);
+    DestroyFrondVertexRange_Class((int*)(p10 - 0x38), (int*)p10);
     p10 -= 0x38;
 
     *out = 0;
 
     if (this == 0 || ic > q || q > p10)
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
 
     *out = i0;
@@ -900,34 +903,34 @@ int* __thiscall S00b1dd80_Obj::EraseElement38(int* out, int* p, unsigned int q)
 
 // 0x00b1f920 candidate
 
-struct E44_00b1f920
+struct _Buy_E44
 {
     char b[0x2c];
 };
-struct Big_00b1f920
+struct _Buy_Big
 {
     char b[0x84];
 };
 
-struct Pool_00b1f920
+struct _Buy_Pool
 {
     int a0;
     int a4;
     int a8;
-    E44_00b1f920* m_pHeadNode;  // 0x0c
-    E44_00b1f920* m_last;       // 0x10
-    E44_00b1f920* m_pFreeList;  // 0x14
+    _Buy_E44* m_pHeadNode;  // 0x0c
+    _Buy_E44* m_last;       // 0x10
+    _Buy_E44* m_pFreeList;  // 0x14
 
-    bool AllocateElementStorage_00b1f920(unsigned int n);
+    bool _Buy(unsigned int n);
 };
 
 void __cdecl BxLengthError_Thunk();
-void* __cdecl Frondengine_UpdateState_00b23b50(unsigned int n, int b);
+void* __cdecl AllocateArrayOf44ByteItems(unsigned int n, int b);
 
-// Clears the three pointers; returns false if n is 0, else allocates n E44_00b1f920 nodes into them (or calls FUN_00b0fb80 if n is too large) and returns true.
+// Clears the three pointers; returns false if n is 0, else allocates n _Buy_E44 nodes into them (or calls BxLengthError_Thunk if n is too large) and returns true.
 // @fnv 0x00b1f920
 // src: GUESS 0x00b1f920 (confidence: medium)
-bool Pool_00b1f920::AllocateElementStorage_00b1f920(unsigned int aiNodeCount)
+bool _Buy_Pool::_Buy(unsigned int aiNodeCount)
 {
     m_pHeadNode = 0;
     m_last = 0;
@@ -937,12 +940,12 @@ bool Pool_00b1f920::AllocateElementStorage_00b1f920(unsigned int aiNodeCount)
     else
     {
         unsigned int cap = 0x5D1745D;
-        Big_00b1f920 big;
+        _Buy_Big big;
         if ((cap > 0 ? cap : 1) < aiNodeCount)
             BxLengthError_Thunk();
         else
         {
-            m_pHeadNode = (E44_00b1f920*)Frondengine_UpdateState_00b23b50(aiNodeCount, 0);
+            m_pHeadNode = (_Buy_E44*)AllocateArrayOf44ByteItems(aiNodeCount, 0);
             m_last = m_pHeadNode;
             m_pFreeList = m_pHeadNode + aiNodeCount;
         }
@@ -953,17 +956,17 @@ bool Pool_00b1f920::AllocateElementStorage_00b1f920(unsigned int aiNodeCount)
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 __declspec(noreturn) void __cdecl __CxxThrowException(void* a, unsigned int b);
-struct FUN_0044d6c0_class
+struct std_bad_alloc_bad_alloc_Class
 {
     void* m_iWordAt00;
     int m_iWordAt04;
     int m_8;
-    void* FUN_00ec78f1(void*** a);
+    void* Init_00ec78f1(void*** a);
 };
 // Returns operator new(n * 0x18), throwing if n * 0x18 would overflow; n of 0 allocates 0 bytes.
 // @fnv 0x00b23aa0
-// src: GUESS 0x00b23aa0 (confidence: medium)
-void* __cdecl Object_AllocateElementStorage_00b23aa0(unsigned int n)
+// src: GUESS 0x00b23aa0 (confidence: high)
+void* __cdecl AllocateArrayOf24ByteItems(unsigned int n)
 {
     if (n <= 0)
         n = 0;
@@ -972,11 +975,11 @@ void* __cdecl Object_AllocateElementStorage_00b23aa0(unsigned int n)
         if (-1 / n < 24)
         {
             void** z0;
-            FUN_0044d6c0_class e2;
+            std_bad_alloc_bad_alloc_Class e2;
             z0 = 0;
-            e2.FUN_00ec78f1(&z0);
-            e2.m_iWordAt00 = &DAT_010176f8;
-            __CxxThrowException(&e2, (unsigned int)&DAT_01140ef8);
+            e2.Init_00ec78f1(&z0);
+            e2.m_iWordAt00 = &bad_alloc_std_vtable;
+            __CxxThrowException(&e2, (unsigned int)&g_kBadAllocThrowInfo);
         }
     }
     return operator new(n * 0x18);
@@ -1014,16 +1017,16 @@ CopyableStateBlock* Frondengine_CopyRangeBackward(CopyableStateBlock* first, Cop
     return begin2;
 }
 
-extern unsigned long DAT_010173f0;
+extern unsigned long npos_010173f0_2;
 
-struct S00b24a80_Obj;
+struct CopyFields_Class;
 
-struct S00b24a80_Spawn
+struct CopyFields_Spawn
 {
-    void __thiscall AssignSubstring(S00b24a80_Obj* a, int b, unsigned int c);
+    void __thiscall AssignSubstring(CopyFields_Class* a, int b, unsigned int c);
 };
 
-struct S00b24a80_Obj
+struct CopyFields_Class
 {
     int unk00;
     int unk04;
@@ -1036,16 +1039,16 @@ struct S00b24a80_Obj
     float f20;
     float f24;
     float f28;
-    S00b24a80_Obj* __thiscall CopyFields_00b24a80(S00b24a80_Obj* src);
+    CopyFields_Class* __thiscall CopyFields(CopyFields_Class* src);
 };
 
-void S00b24a80_Spawn::AssignSubstring(S00b24a80_Obj* a, int b, unsigned int c)
+void CopyFields_Spawn::AssignSubstring(CopyFields_Class* a, int b, unsigned int c)
 {}
 
 // Copies the substring reference and the four float fields from src into this object, then returns this.
 // @fnv 0x00b24a80
 // src: GUESS 0x00b24a80 (confidence: medium)
-S00b24a80_Obj* S00b24a80_Obj::CopyFields_00b24a80(S00b24a80_Obj* src)
+CopyFields_Class* CopyFields_Class::CopyFields(CopyFields_Class* src)
 {
     int u1;
     int u2;
@@ -1068,7 +1071,7 @@ S00b24a80_Obj* S00b24a80_Obj::CopyFields_00b24a80(S00b24a80_Obj* src)
     int u19;
     int u20;
     int u21;
-    ((S00b24a80_Spawn*)this)->AssignSubstring(src, 0, DAT_010173f0);
+    ((CopyFields_Spawn*)this)->AssignSubstring(src, 0, npos_010173f0_2);
     f1c = src->f1c;
     f20 = src->f20;
     f24 = src->f24;
@@ -1076,7 +1079,7 @@ S00b24a80_Obj* S00b24a80_Obj::CopyFields_00b24a80(S00b24a80_Obj* src)
     return this;
 }
 
-void __cdecl Frondengine_UpdateState_00b26ab0(CopyableStateBlock* a, CopyableStateBlock* b);
+void __cdecl SwapElements(CopyableStateBlock* a, CopyableStateBlock* b);
 struct PairQ
 {
     CopyableStateBlock* first;
@@ -1110,7 +1113,7 @@ PairQ* __cdecl Object_PartitionByPivotField(PairQ* pRet, CopyableStateBlock* _Fi
     int p_kqlvt[14];
     int pMid_yn;
     CopyableStateBlock* iD_roiodc = _First + (_Last - _First) / 2;
-    Object_UpdateFields_00b26160((char*)_First, (char*)iD_roiodc, (char*)(_Last - 1), _Pred);
+    SelectPivotByField2C((char*)_First, (char*)iD_roiodc, (char*)(_Last - 1), _Pred);
     CopyableStateBlock* pPf_zm = iD_roiodc;
     CopyableStateBlock* pPl_mxtma = pPf_zm + 1;
     while (_First < pPf_zm && !((unsigned char)((pPf_zm[-1]).f2c > (*pPf_zm).f2c ? 1 : 0)) &&
@@ -1131,7 +1134,7 @@ PairQ* __cdecl Object_PartitionByPivotField(PairQ* pRet, CopyableStateBlock* _Fi
             else
             {
                 t_kvalxz.s1 = pPl_mxtma++;
-                Frondengine_UpdateState_00b26ab0(t_kvalxz.s1, pGf_rbjuzd);
+                SwapElements(t_kvalxz.s1, pGf_rbjuzd);
             }
         for (; _First < pGl_sm; --pGl_sm)
             if (((unsigned char)((pGl_sm[-1]).f2c > (*pPf_zm).f2c ? 1 : 0)))
@@ -1141,7 +1144,7 @@ PairQ* __cdecl Object_PartitionByPivotField(PairQ* pRet, CopyableStateBlock* _Fi
             else
             {
                 t_kvalxz.s2 = --pPf_zm;
-                Frondengine_UpdateState_00b26ab0(t_kvalxz.s2, pGl_sm - 1);
+                SwapElements(t_kvalxz.s2, pGl_sm - 1);
             }
         if (pGl_sm == _First && pGf_rbjuzd == _Last)
         {
@@ -1155,31 +1158,31 @@ PairQ* __cdecl Object_PartitionByPivotField(PairQ* pRet, CopyableStateBlock* _Fi
             {
                 t_kvalxz.s3r = pPl_mxtma;
                 t_kvalxz.s3l = pPf_zm;
-                Frondengine_UpdateState_00b26ab0(t_kvalxz.s3l, t_kvalxz.s3r);
+                SwapElements(t_kvalxz.s3l, t_kvalxz.s3r);
             }
             ++pPl_mxtma;
             t_kvalxz.s4r = pGf_rbjuzd;
             t_kvalxz.s4l = pPf_zm++;
             pGf_rbjuzd++;
-            Frondengine_UpdateState_00b26ab0(t_kvalxz.s4l, t_kvalxz.s4r);
+            SwapElements(t_kvalxz.s4l, t_kvalxz.s4r);
         }
         else if (pGf_rbjuzd == _Last)
         {
             if (--pGl_sm != --pPf_zm)
             {
                 t_kvalxz.s5 = pPf_zm;
-                Frondengine_UpdateState_00b26ab0(pGl_sm, t_kvalxz.s5);
+                SwapElements(pGl_sm, t_kvalxz.s5);
             }
             --pPl_mxtma;
             t_kvalxz.s6r = pPl_mxtma;
             t_kvalxz.s6l = pPf_zm;
-            Frondengine_UpdateState_00b26ab0(t_kvalxz.s6l, t_kvalxz.s6r);
+            SwapElements(t_kvalxz.s6l, t_kvalxz.s6r);
         }
         else
         {
             --pGl_sm;
             s_v = pGf_rbjuzd;
-            Frondengine_UpdateState_00b26ab0(s_v, pGl_sm);
+            SwapElements(s_v, pGl_sm);
             ++pGf_rbjuzd;
         }
     }
@@ -1194,12 +1197,12 @@ struct RangePtr
     int entry;
     int scratch;
 };
-extern "C" void __cdecl Object_ProcessEntries_00b25fa0(int first, int last, int dest, int count, TagByte mode, TagByte zero);
+extern "C" void __cdecl UninitializedCopyElements(int first, int last, int dest, int count, TagByte mode, TagByte zero);
 
-// Calls FUN_00b25fa0(a, b, c, d) with two one-byte tag arguments.
+// Calls UninitializedCopyElements(a, b, c, d) with two one-byte tag arguments.
 // @fnv 0x00b26450
 // src: GUESS 0x00b26450 (confidence: low)
-void __cdecl Range_ForwardWithTagBytes_00b26450(int a, int b, int aiDest, int d)
+void __cdecl ForwardRangeWithTags(int a, int b, int aiDest, int d)
 {
     TagByte tag = {};
     TagByte end;
@@ -1207,10 +1210,10 @@ void __cdecl Range_ForwardWithTagBytes_00b26450(int a, int b, int aiDest, int d)
     int t = b;
     RangePtr pos;
     pos.entry = a;
-    Object_ProcessEntries_00b25fa0(pos.entry, t, aiDest, d, flags, tag);
+    UninitializedCopyElements(pos.entry, t, aiDest, d, flags, tag);
 }
 
-namespace fnv_00b264f0 {
+namespace fnv_Frondengine_CopyStateBlockRange {
 struct B1c
 {
     char v;
@@ -1232,11 +1235,11 @@ CopyableStateBlock* Frondengine_CopyStateBlockRange(CopyableStateBlock* first, C
         *p3 = *q;
     return pDstEnd;
 }
-}  // namespace fnv_00b264f0
+}  // namespace fnv_Frondengine_CopyStateBlockRange
 
-extern "C" void __cdecl Frondengine_UpdateState_00b26ab0(char* a, char* b);
+extern "C" void __cdecl SwapElements(char* a, char* b);
 
-// Calls FUN_00b26ab0 on (b, a), (c, b), then (b, a) whenever the float at offset 0x2C of the first exceeds that of the second.
+// Calls SwapElements on (b, a), (c, b), then (b, a) whenever the float at offset 0x2C of the first exceeds that of the second.
 // @fnv 0x00b269d0
 // src: GUESS 0x00b269d0 (confidence: medium)
 void __cdecl Frondengine_SortThreeByField2C(char* a, char* b, char* c)
@@ -1294,15 +1297,15 @@ void __cdecl Frondengine_SortThreeByField2C(char* a, char* b, char* c)
     int pad51;
     if ((bool)((*(float*)(b + 0x2C) > *(float*)(a + 0x2C)) ? 1 : 0))
     {
-        Frondengine_UpdateState_00b26ab0(b, a);
+        SwapElements(b, a);
     }
     if ((bool)((*(float*)(c + 0x2C) > *(float*)(b + 0x2C)) ? 1 : 0))
     {
-        Frondengine_UpdateState_00b26ab0(c, b);
+        SwapElements(c, b);
     }
     if ((bool)((*(float*)(b + 0x2C) > *(float*)(a + 0x2C)) ? 1 : 0))
     {
-        Frondengine_UpdateState_00b26ab0(b, a);
+        SwapElements(b, a);
     }
 }
 
@@ -1313,9 +1316,9 @@ struct V3b244a0
     float z;
 };
 
-void __stdcall FUN_00ec7894(int a, int b);
+void __stdcall __CxxThrowException_00ec7894(int a, int b);
 
-// Stores *src into each of count V3b244a0 elements starting at dest; the catch handler calls FUN_00ec7894(0, 0).
+// Stores *src into each of count V3b244a0 elements starting at dest; the catch handler calls __CxxThrowException_00ec7894(0, 0).
 // @fnv 0x00b244a0
 // src: GUESS 0x00b244a0 (confidence: medium)
 void __cdecl Object_FillElementRange(V3b244a0* dest, unsigned int count, const V3b244a0* src)
@@ -1349,11 +1352,11 @@ void __cdecl Object_FillElementRange(V3b244a0* dest, unsigned int count, const V
         {
         }
 
-        FUN_00ec7894(0, 0);
+        __CxxThrowException_00ec7894(0, 0);
     }
 }
 
-namespace fnv_00b18970 {
+namespace fnv_SFrondVertex {
 struct Base
 {
     int unk00;
@@ -1365,7 +1368,7 @@ struct Base
     Base();
 };
 
-struct FUN_00b18970_local
+struct SFrondVertex_local
 {
     double f0;
     double f1;
@@ -1388,7 +1391,7 @@ struct FUN_00b18970_local
     double f18;
 };
 
-struct FUN_00b18970 : Base
+struct SFrondVertex : Base
 {
     float f18;
     float f1c;
@@ -1399,15 +1402,16 @@ struct FUN_00b18970 : Base
     int i30;
     int i34;
 
-    FUN_00b18970();
+    SFrondVertex();
 };
 
 // Default constructor: zeroes f18, f1c, c20, f24, f28, f2c, i30 and i34 after the Base constructor.
 // @fnv 0x00b18970
+// src: XBOX_DEBUG_PDB 0x00b18970
 // pdb: SFrondVertex::SFrondVertex | FrondEngine.obj | debug, call graph, high
-FUN_00b18970::FUN_00b18970()
+SFrondVertex::SFrondVertex()
 {
-    FUN_00b18970_local local;
+    SFrondVertex_local local;
     f18 = 0.0f;
     f1c = 0.0f;
     c20 = 0;
@@ -1417,19 +1421,19 @@ FUN_00b18970::FUN_00b18970()
     i30 = 0;
     i34 = 0;
 }
-}  // namespace fnv_00b18970
+}  // namespace fnv_SFrondVertex
 
-namespace fnv_00b23bb0 {
+namespace fnv_Frondengine_AllocateElementArray12Checked {
 struct AllocationException
 {
     unsigned int vtable;
     unsigned int reserved1;
     unsigned int reserved2;
-    void __thiscall FUN_00ec78f1(unsigned int* value);
+    void __thiscall Init_00ec78f1(unsigned int* value);
 };
-extern unsigned int DAT_010176f8;
-extern unsigned int DAT_01140ef8;
-void __stdcall FUN_00ec7894(void* exception, void* info);
+extern unsigned int bad_alloc_std_vtable;
+extern unsigned int g_kBadAllocThrowInfo;
+void __stdcall __CxxThrowException_00ec7894(void* exception, void* info);
 void* __cdecl FormHeap_Allocate(unsigned int bytes);
 
 // Allocates a 12-byte-per-element array of count items, throwing AllocationException on overflow.
@@ -1443,10 +1447,10 @@ void* __cdecl Frondengine_AllocateElementArray12Checked(unsigned int count)
     {
         unsigned int empty = 0;
         AllocationException exception;
-        exception.FUN_00ec78f1(&empty);
-        exception.vtable = (unsigned int)&DAT_010176f8;
-        FUN_00ec7894(&exception, &DAT_01140ef8);
+        exception.Init_00ec78f1(&empty);
+        exception.vtable = (unsigned int)&bad_alloc_std_vtable;
+        __CxxThrowException_00ec7894(&exception, &g_kBadAllocThrowInfo);
     }
     return FormHeap_Allocate(count * 12);
 }
-}  // namespace fnv_00b23bb0
+}  // namespace fnv_Frondengine_AllocateElementArray12Checked

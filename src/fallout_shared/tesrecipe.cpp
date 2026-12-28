@@ -12,6 +12,7 @@ static const char s_kRecipeSubCategoryWarning[] =
     "MASTERFILE: Recipe (sub)Category (%08X) not found in InitItem for Recipe (%08X) '%s'.";
 
 // @fnv 0x005a80a0
+// src: XBOX_RETAIL_PDB 0x005a80a0
 // pdb: TESRecipe::ClearData | TESRecipe.obj | retail, upstream name already matches, high
 void TESRecipe::ClearData()
 {
@@ -27,6 +28,7 @@ void TESRecipe::ClearData()
 
 // Initializes recipe category, subcategory, and ingredient/output lists by resolving form IDs, then marks the form as initialized.
 // @fnv 0x005a7e00
+// src: XBOX_RETAIL_PDB 0x005a7e00
 // pdb: TESRecipe::InitItem | TESRecipe.obj | retail, string-set bridge, high
 // pdb locals: pComponent, pCat, pCompList, ReqSkill, tempint, pLocalItem
 void TESRecipe::InitItem()
@@ -87,6 +89,7 @@ void TESRecipe::InitItem()
 
 // Parses recipe chunks (ID, OBND, FNAM, DATA, CND, CRIN, CRO, CRQ) from a TESFile, building ingredient and output lists from QuantityData entries.
 // @fnv 0x005a8110
+// src: XBOX_RETAIL_PDB 0x005a8110
 // pdb: TESRecipe::Load | TESRecipe.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: pComponent, chunkid, tempID, bOutput, formid, pMessage, itempint
@@ -174,6 +177,7 @@ bool TESRecipe::Load(TESFile* apFile)
 
 // Loads a TESRecipeCategory record from a file, validating form type 0x6B and parsing EDIT, OBND, FNAM, and DATA chunks.
 // @fnv 0x005a7910
+// src: XBOX_RETAIL_PDB 0x005a7910
 // pdb: TESRecipeCategory::Load | TESRecipe.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage

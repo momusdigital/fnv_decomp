@@ -12,13 +12,13 @@ int __stdcall hkMemorySystem_debugTagAddress(int a, int b)
     return 1;
 }
 
-extern int DAT_01268418;
+extern int g_CBBFD0Value_01268418;
 
 // @fnv 0x00cbbfc0
 // src: XBOX_PDB 0x00cbbfc0
 int hkMemorySystem_getInstance()
 {
-    return DAT_01268418;
+    return g_CBBFD0Value_01268418;
 }
 
 extern int g_CBBFD0Value;
@@ -30,27 +30,27 @@ int __cdecl hkMemorySystem_GetCBBFD0Value()
     return g_CBBFD0Value;
 }
 
-extern int DAT_010c8efc;
+extern int hkMemorySystem_vtable;
 
-struct FUN_00cbbfe0_This
+struct ConstructMemorySystem_Class
 {
     int unk00;
-    void __thiscall SetVirtualTable_00cbbfe0();
+    void __thiscall ConstructMemorySystem();
 };
 
 // @fnv 0x00cbbfe0
-// src: GUESS 0x00cbbfe0 (confidence: low)
-void FUN_00cbbfe0_This::SetVirtualTable_00cbbfe0()
+// src: GUESS 0x00cbbfe0 (confidence: medium)
+void ConstructMemorySystem_Class::ConstructMemorySystem()
 {
-    this->unk00 = reinterpret_cast<int>(&DAT_010c8efc);
+    this->unk00 = reinterpret_cast<int>(&hkMemorySystem_vtable);
 }
 
-// FUN_00cbc450 - 10 bytes
+// DeleteMemorySystem - 10 bytes
 //   call 0xcbbfe0
 //   mov eax, ecx
 //   ret 4
 //
-// The callee FUN_00cbbfe0 is DEFINED here (stand-in) because MSVC must be able
+// The callee ConstructMemorySystem is DEFINED here (stand-in) because MSVC must be able
 // to see that it leaves ECX untouched: the original returns `this` in EAX right
 // after the call, so `this` has to stay live in ECX across it.  Declaring the
 // helper only would make MSVC spill `this` to a callee-saved register.
@@ -64,29 +64,29 @@ struct VTable
     void* entries[4];
 };
 
-extern void FUN_00cbbfe0_dummy();
+extern void ConstructMemorySystem_dummy();
 
 static const VTable g_vtbl = {
-    {(void*)&FUN_00cbbfe0_dummy, (void*)&FUN_00cbbfe0_dummy, (void*)&FUN_00cbbfe0_dummy, (void*)&FUN_00cbbfe0_dummy}};
+    {(void*)&ConstructMemorySystem_dummy, (void*)&ConstructMemorySystem_dummy, (void*)&ConstructMemorySystem_dummy, (void*)&ConstructMemorySystem_dummy}};
 
 struct MyCls
 {
     const VTable* m_vtbl;
-    __declspec(noinline) void SetVirtualTable_00cbbfe0();
-    MyCls* EvaluateValue_00cbc450(int arg);
+    __declspec(noinline) void ConstructMemorySystem();
+    MyCls* DeleteMemorySystem(int arg);
 };
 
 // src: GUESS 0x00cbbfe0 (confidence: low)
-void MyCls::SetVirtualTable_00cbbfe0()
+void MyCls::ConstructMemorySystem()
 {
     m_vtbl = &g_vtbl;
 }
 
 // @fnv 0x00cbc450
-// src: GUESS 0x00cbc450 (confidence: low)
-MyCls* MyCls::EvaluateValue_00cbc450(int arg)
+// src: GUESS 0x00cbc450 (confidence: high)
+MyCls* MyCls::DeleteMemorySystem(int arg)
 {
-    SetVirtualTable_00cbbfe0();
+    ConstructMemorySystem();
     return this;
 }
 
@@ -96,21 +96,21 @@ void __cdecl nullsub_54()
 {}
 
 void __cdecl hkOstream_printf(int handle, const char* fmt, ...);
-extern const char str_010c9078[];
-extern const char str_010c9058[];
-extern const char str_010c902c[];
-extern const char str_010c900c[];
-extern const char str_010c8fe0[];
-extern const char str_010c8fc0[];
-extern const char str_010c8f94[];
-extern const char str_010c8f68[];
-extern const char str_010c8f3c[];
+extern const char kSoftLimitFormat[];
+extern const char str_TotalSize[];
+extern const char str_Reserved[];
+extern const char str_Softlimit[];
+extern const char str_Overhead[];
+extern const char str_Available[];
+extern const char str_Used[];
+extern const char str_Free[];
+extern const char str_Peak[];
 
-template <class T> inline T S00cbc000_max(T a, T b)
+template <class T> inline T printDetailedStatistics_max(T a, T b)
 {
     return a > b ? a : b;
 }
-struct S00cbc000_Stats
+struct printDetailedStatistics_Stats
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -118,15 +118,15 @@ struct S00cbc000_Stats
     unsigned int unk0c;
 };
 
-// Formats values derived from S00cbc000_Stats and limit through FUN_00cc0410.
+// Formats values derived from printDetailedStatistics_Stats and limit through printf.
 // @fnv 0x00cbc000
-// src: HAVOK_LIB 0x00cbc000
+// src: XBOX_RETAIL_PDB 0x00cbc000
 // pdb: printDetailedStatistics | hkMemorySystem.obj | retail, upstream name already matches, high
 // pdb params: what, ostr, u, softLimit
-static __declspec(noinline) void printDetailedStatistics(S00cbc000_Stats* what, unsigned int ostr, int u,
+static __declspec(noinline) void printDetailedStatistics(printDetailedStatistics_Stats* what, unsigned int ostr, int u,
                                               const char* softLimit)
 {
-    unsigned int total = S00cbc000_max(what->unk00, what->unk04);
+    unsigned int total = printDetailedStatistics_max(what->unk00, what->unk04);
     int diff = total - what->unk04 - what->unk0c;
     float fDiff = (float)diff;
     unsigned int sum = what->unk04 + what->unk0c;
@@ -138,21 +138,21 @@ static __declspec(noinline) void printDetailedStatistics(S00cbc000_Stats* what, 
     unsigned int reserved = total - ostr;
     unsigned int soft = ostr < comp ? ostr : comp;
     float invPct = (float)(100.0 / (float)soft);
-    hkOstream_printf(u, str_010c9078, softLimit);
-    hkOstream_printf(u, str_010c9058, total);
+    hkOstream_printf(u, kSoftLimitFormat, softLimit);
+    hkOstream_printf(u, str_TotalSize, total);
     if (ostr < total)
     {
-        hkOstream_printf(u, str_010c902c, reserved, (double)(((float)reserved * 100.0) / (float)comp));
-        hkOstream_printf(u, str_010c900c, ostr);
+        hkOstream_printf(u, str_Reserved, reserved, (double)(((float)reserved * 100.0) / (float)comp));
+        hkOstream_printf(u, str_Softlimit, ostr);
     }
-    hkOstream_printf(u, str_010c8fe0, diff, (double)((fDiff * 100.0) / fLimit));
-    hkOstream_printf(u, str_010c8fc0, comp);
-    hkOstream_printf(u, str_010c8f94, what->unk04, (double)((float)what->unk04 * invPct));
-    hkOstream_printf(u, str_010c8f68, what->unk0c, (double)((float)what->unk0c * invPct));
-    hkOstream_printf(u, str_010c8f3c, what->unk08, (double)((float)what->unk08 * invPct));
+    hkOstream_printf(u, str_Overhead, diff, (double)((fDiff * 100.0) / fLimit));
+    hkOstream_printf(u, str_Available, comp);
+    hkOstream_printf(u, str_Used, what->unk04, (double)((float)what->unk04 * invPct));
+    hkOstream_printf(u, str_Free, what->unk0c, (double)((float)what->unk0c * invPct));
+    hkOstream_printf(u, str_Peak, what->unk08, (double)((float)what->unk08 * invPct));
 }
 
-void S00cbc000_Caller(S00cbc000_Stats* s, int handle, unsigned int limit, const char* name)
+void printDetailedStatistics_Caller(printDetailedStatistics_Stats* s, int handle, unsigned int limit, const char* name)
 {
     printDetailedStatistics(s, limit, handle, name);
 }
@@ -248,9 +248,9 @@ static __declspec(noinline) void printDetailedStatistics(hkOstream* what, const 
     hkOstream_printf(what, "              peak:      %10i (%4.1f%%)\n\n", u.m_uiThirdValue, u.m_uiThirdValue * scale);
 }
 
-// Writes heap, thread, stack, solver, and debug memory statistics to ostr using info and FUN_00cbc000.
+// Writes heap, thread, stack, solver, and debug memory statistics to ostr using info and printDetailedStatistics.
 // @fnv 0x00cbc220
-// src: HAVOK_LIB 0x00cbc220
+// src: XBOX_RETAIL_PDB 0x00cbc220
 // pdb: hkMemorySystem::_printStatistics | hkMemorySystem.obj | retail, string-set bridge, high
 // pdb params: ostr, input
 // pdb locals: u

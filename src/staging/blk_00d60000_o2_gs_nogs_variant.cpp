@@ -21,21 +21,21 @@
 
 
 void __cdecl hkpInactiveContactPointViewer_create(void);
-struct Registry_00dd9380
+struct hkProcessFactory_Registry
 {
     void* Register(char const*, void(__cdecl*)(void));
 };
-extern int DAT_01269cd0;
+extern int hkProcessFactory_registerProcess_01269cd0;
 extern void* hkpInactiveContactPointViewer_s_tag; // src: XBOX_RETAIL_PDB 0x01269008 (old: DAT_01269008)
 void hkpInactiveContactPointViewer_registerViewer();
 // Constructor of the class whose vftables live at 0x010d1fb0 / 0x010d1f90 /
 // 0x010d1f80 / 0x010d1f70: it calls the immediate base constructor and then
 // installs the derived vftable pointers for the four base sub-objects.
-extern int DAT_010d1fb0;
-extern int DAT_010d1f90;
-extern int DAT_010d1f80;
-extern int DAT_010d1f70;
-struct FUN_00d68770_cls
+extern int hkpInactiveContactPointViewer_vtable_010d1fb0;
+extern int hkpInactiveContactPointViewer_vtable_010d1f90;
+extern int hkpInactiveContactPointViewer_vtable_010d1f80;
+extern int hkpInactiveContactPointViewer_vtable;
+struct hkpContactPointViewer
 {
     int* m_pVtbl00;
     int m_unk04;
@@ -50,24 +50,24 @@ struct FUN_00d68770_cls
     int* m_pVtbl28;
 
     void BaseConstruct(int contexts, int color);
-    FUN_00d68770_cls* Construct(int aParam);
+    hkpContactPointViewer* Construct(int aParam);
 };
 void* __stdcall hkpInactiveContactPointViewer_getIslands(char* a1);
-struct FnvCpu_FUN_00d687c0_CpuBlock;
+struct hkpInactiveContactPointViewer_FnvCpu_FUN_CpuBlock;
 void* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00d687c0_CpuBlock
+struct hkpInactiveContactPointViewer_FnvCpu_FUN_CpuBlock
 {
     unsigned int unk00;
     unsigned short size;
-    FnvCpu_FUN_00d687c0_CpuBlock* Construct(unsigned int value);
+    hkpInactiveContactPointViewer_FnvCpu_FUN_CpuBlock* Construct(unsigned int value);
 };
 void* __cdecl hkpInactiveContactPointViewer_create(unsigned int contexts);
-extern "C" int DAT_010d203c;
-extern "C" int DAT_010d201c;
-extern "C" int DAT_010d200c;
-extern "C" int DAT_010d1ffc;
-void __stdcall FUN_00de29b0(int contexts, int color);
-struct FUN_00d68840_cls
+extern "C" int hkpActiveContactPointViewer_vtable_010d203c;
+extern "C" int hkpActiveContactPointViewer_vtable_010d201c;
+extern "C" int hkpActiveContactPointViewer_vtable_010d200c;
+extern "C" int hkpActiveContactPointViewer_vtable;
+void __stdcall hkpContactPointViewer_Construct(int contexts, int color);
+struct Init_Class
 {
     void* m_p00;
     int m_i04;
@@ -84,33 +84,33 @@ struct FUN_00d68840_cls
     void* Init(int a);
 };
 void* __stdcall hkpActiveContactPointViewer_getIslands(void* pObject);
-// FUN_00d688f0 : tiny global getter.
-// Reads the 4-byte global at DAT_0126900c and returns it in eax.
+// ScalarDeletingDestructor : tiny global getter.
+// Reads the 4-byte global at hkpActiveContactPointViewer_s_tag and returns it in eax.
 extern int hkpActiveContactPointViewer_s_tag; // src: XBOX_RETAIL_PDB 0x0126900c (old: DAT_0126900c)
-int __cdecl Runtime_GetDAT0126900c();
+int __cdecl Runtime_GethkpActiveContactPointViewer_s_tag();
 extern char hkpConstraintInstanceSmallArraySerializeOverrideTypeClass; // src: XBOX_RETAIL_PDB 0x0126905c (old: DAT_0126905c/g_0126905c)
-void* __cdecl Object_GetGlobalObjectAddress_00d6ade0();
-struct S_00d6adf0_Obj
+void* __cdecl GetSmallArraySerializeOverrideClass();
+struct cleanupLoadedObjecthkpConstraintInstance_Class
 {
     virtual void vfn00(int arg);
 };
-void __cdecl Runtime_ForwardCall_00d6adf0(S_00d6adf0_Obj* obj);
-extern int DAT_0126908c;
-int* __cdecl Object_GetGlobalObjectAddress_00d6ae00();
-struct FUN_00c90e00_Obj
+void __cdecl cleanupLoadedObjecthkpConstraintInstance(cleanupLoadedObjecthkpConstraintInstance_Class* obj);
+extern int g_CD1FB0Parent;
+int* __cdecl GetParentRecordAddress();
+struct ResetZeroScaleToOne_Class
 {
-    void __thiscall FUN_00c90e00(int value);
+    void __thiscall hkpWorldCinfo(int value);
 };
-void __cdecl Runtime_ProcessState_00d6ae90(FUN_00c90e00_Obj* param_1, int param_2);
+void __cdecl finishLoadedObjecthkpWorldCinfo(ResetZeroScaleToOne_Class* param_1, int param_2);
 // 13-byte cdecl forwarder: loads the object pointer, fetches its vtable and
 // calls the first virtual slot with a literal 0 argument.
 struct VtblForwarder
 {
     virtual int v0(int);
 };
-int __cdecl Runtime_ForwardCall_00d6aeb0(VtblForwarder* p);
+int __cdecl cleanupLoadedObjecthkpWorldCinfo(VtblForwarder* p);
 extern int hkpWorldCinfoClass; // src: XBOX_RETAIL_PDB 0x01269104 (old: DAT_01269104/g_01269104)
-void* __cdecl Object_GetGlobalObjectAddress_00d6aee0();
+void* __cdecl GetWorldCinfoClass();
 struct ResultFlag
 {
     bool value;
@@ -162,12 +162,12 @@ struct Inner
 {
     void Tail();
 };
-struct FUN_00d76f90_cls
+struct CallTailOnMember_Class
 {
     int unk00;
     int unk04;
     Inner* m_08;
-    void ForwardCall_00d76f90();
+    void CallTailOnMember();
 };
 inline void* operator new(unsigned int, void* pvMem)
 {
@@ -205,17 +205,17 @@ class hkDerivedD6A : public hkBaseD6A
     int m_iType;
 };
 void __cdecl ConstructHkDerived(void* pvObject, int iFinishing);
-class FUN_00d60540 : public hkReferencedObject
+class DestroyMemoryBlockServer_Class : public hkReferencedObject
 {
   public:
-    FUN_00d60540(FinishingFlag flag);
-    virtual ~FUN_00d60540();
+    DestroyMemoryBlockServer_Class(FinishingFlag flag);
+    virtual ~DestroyMemoryBlockServer_Class();
 };
-extern int DAT_010d14f8;
-extern int DAT_0102e388;
+extern int ArrayStreamOwner_vtable;
+extern int hkBaseObject_vtable;
 struct D60590Callback
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct D60590Object
 {
@@ -223,16 +223,16 @@ struct D60590Object
     int unk04;
     D60590Callback* callback;
 
-    void ReleaseReference_00d60590();
+    void hkOArchive_Destruct();
 };
 void __stdcall WriteSwapped(char**, int, int);
-void __stdcall FUN_00d60900(char* p);
-struct FUN_00d60600_class
+void __stdcall write16(char* p);
+struct hkOArchive_View
 {
     void __thiscall WriteSwapped(int a, int b, int c);
     void __thiscall WriteSwapped_Thunk(int a, int b);
 };
-struct FUN_00d61470_Class
+struct ReturnSelf_Class
 {
     void* ReturnSelf();
 };
@@ -242,7 +242,7 @@ inline char toLowerD614(char c)
     return (c >= 'A' && c <= 'Z') ? c - 'A' + 'a' : c;
 }
 int __cdecl hkString_strStr(int a1, int a2);
-struct FUN_00d61520_cls
+struct StringBufFindLastSubstring_Class
 {
     int unk00;
     int FindOffset(int a, int b, int c);
@@ -250,42 +250,42 @@ struct FUN_00d61520_cls
 struct FnvString
 {
     const char* text;
-    int FUN_00d61560(const char* other);
+    int StringBufStartsWith(const char* other);
 };
 inline char toLowerD615(char c)
 {
     return (c >= 'A' && c <= 'Z') ? c - 'A' + 'a' : c;
 }
-struct FNV_00d61600_Buffer
+struct indexOf_FNV_Buffer
 {
     unsigned char* data;
     int length;
     int FindCharacter(unsigned char character, int start, int limit);
 };
-struct FUN_00d61640_cls
+struct lastIndexOf_Class
 {
     char* m_data;
     int m_fRestLength;
 
     int FindLastCharInRange(char c, int startIndex, int endIndex);
 };
-struct FUN_00d61680_Obj
+struct StringBufCompare_Class
 {
     int unk00;
-    void __thiscall FUN_00d61680(unsigned int param);
+    void __thiscall StringBufCompare_00d61680(unsigned int param);
 };
 int __cdecl hkString_strCmp(int, int);
 void __cdecl CompareStringsCaseInsensitive(void* pvOwner, int iValue);
-struct FUN_00d616a0_cls
+struct StringBufCompareCaseInsensitive_Class
 {
     void* m_pOwnerObject;
 
-    void FUN_00d616a0(int iValue);
+    void StringBufCompareCaseInsensitive(int iValue);
 };
-int __stdcall FUN_00d61680(unsigned int value);
-int __stdcall Object_ForwardCall_00d616e0(unsigned int other);
+int __stdcall StringBufCompare_00d61680(unsigned int value);
+int __stdcall IsEqualToString(unsigned int other);
 int __cdecl hkString_strLen(int s);
-struct FUN_00d61700_cls
+struct EndsWith_Class
 {
     char* m_00;
     int m_04;
@@ -298,14 +298,14 @@ static inline int tolower_custom(char c)
         return c + 0x20;
     return c;
 }
-struct FUN_00d61750_cls
+struct endsWithCase_Class
 {
     char* m_data;
     int m_fRestLength;
 
     int EndsWithIgnoreCase(const char* suffix);
 };
-struct FUN_00d617d0_cls
+struct chompStart_Class
 {
     char* m_p00;
     int m_i04;
@@ -359,24 +359,24 @@ template <class T, int N> class hkInplaceArrayD61B
         m_iElementCount = n;
     }
 };
-class FUN_00d61b10
+class hkStringBuf_View
 {
   public:
     hkInplaceArrayD61B<char, 128> m_kStringBuffer;
 
-    FUN_00d61b10(const char* pcString, int iLength) throw();
+    hkStringBuf_View(const char* pcString, int iLength) throw();
 };
 int __cdecl hkString_strLen(int);
 void* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00d62630_Obj
+struct StringBufInsert_Class
 {
-    void FUN_00d62630(int a1, int a2, int a3, int a4);
+    void StringBufInsert(int a1, int a2, int a3, int a4);
 };
-struct FUN_00d61df0_cls
+struct AppendString_Class
 {
     int unk00;
     int unk04;
-    FUN_00d61df0_cls* FUN_00d61df0(int arg);
+    AppendString_Class* AppendString(int arg);
 };
 int __cdecl hkString_strLen(const char* pcString) throw();
 void __cdecl hkString_memCpy(void* pvDst, const void* pvSrc, int iNumBytes) throw();
@@ -385,11 +385,11 @@ namespace hkRouterD620 {
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance() throw();
 }
 void __cdecl hkArrayUtil__reserve(hkMemoryAllocator& mem, void* array, int numElem, int sizeElem) throw();
-void __cdecl hkMemUtil_memCpy_00d2caa0(void* pvDst, void* pvSrc, unsigned int uiNumBytes);
+void __cdecl hkMemUtil_memCpy(void* pvDst, void* pvSrc, unsigned int uiNumBytes);
 int __cdecl hkString_strLen(int value);
 void* __cdecl hkMemoryRouter_getInstance();
 void __cdecl hkArrayUtil__reserve(int mem, int array, int numElem, int sizeElem);
-void __cdecl hkMemUtil_memCpy_00d2caa0(void* value1, unsigned int value2, unsigned int value3);
+void __cdecl hkMemUtil_memCpy(void* value1, unsigned int value2, unsigned int value3);
 struct D62080_Audio
 {
     int unk00;
@@ -403,36 +403,36 @@ struct D62080_Object
     int m_uiItemCount;
     unsigned int m_pRayCursor;
 
-    void __thiscall FUN_00d62080(int param2, int param3);
+    void __thiscall append_00d62080(int param2, int param3);
 };
 extern int __cdecl hkString_strLen(int value);
-struct FUN_00d62100_Class
+struct insert_Class_00d62100
 {
-    int __thiscall FUN_00d62630(int context, int first, int second, int third);
-    int __thiscall FUN_00d62100(int first, int second, int third);
+    int __thiscall StringBufInsert(int context, int first, int second, int third);
+    int __thiscall hkStringBuf_insert(int first, int second, int third);
 };
 struct SearchBase
 {
-    int FUN_00d61cc0();
+    int clear_00d61cc0();
 };
 struct SearchController : SearchBase
 {
     int FindLastCharInRange(int token, int start, int limit);
-    int FUN_00d61fc0(int start, int position);
-    int FUN_00d62140();
+    int slice(int start, int position);
+    int pathDirname();
 };
-struct FUN_00d623a0
+struct StringBufInitStringPtr_Class
 {
     char* m_data;
     int m_iElementCount;
     unsigned int m_iCapacityState;
     char m_kStorage;
 
-    void FUN_00d61c10(const char* str);
+    void AssignString(const char* str);
 
-    FUN_00d623a0(const hkStringPtr& str);
+    StringBufInitStringPtr_Class(const hkStringPtr& str);
 };
-struct FUN_00d623d0
+struct StringBufInitJoin_Class
 {
     void* m_p00;
     int m_i04;
@@ -446,27 +446,27 @@ struct FUN_00d623d0
     void* m_p24;
 
     void AppendStrings(int a, int b, int c, int d, int e, int f);
-    FUN_00d623d0(int a, int b, int c, int d, int e, int f);
+    StringBufInitJoin_Class(int a, int b, int c, int d, int e, int f);
 };
-struct FUN_00d62100_Obj
+struct insert_Class
 {
-    int FUN_00d62100(int a, int b, int c);
+    int hkStringBuf_insert(int a, int b, int c);
 };
-struct FUN_00d62580_Cls
+struct StringBufPrepend_Class
 {
-    int FUN_00d62580(int a, int b);
+    int StringBufPrepend(int a, int b);
 };
 class hkObjectD626
 {
   public:
     int ReplaceRange(int a, int b, int c, int d, int e);
-    int FUN_00d62630(int a, int b, int d, int e);
+    int StringBufInsert(int a, int b, int d, int e);
 };
-struct FUN_00ddccb0_Obj
+struct hkpWorldViewerBase_Class_00ddccb0
 {
-    void FUN_00ddccb0(int contexts);
+    void hkpWorldViewerBase_Class(int contexts);
 };
-struct FUN_00d62ef0_cls
+struct ConstructWorldSnapshotViewer_Class_00d62ef0
 {
     int* unk00;
     int unk04;
@@ -480,34 +480,34 @@ struct FUN_00d62ef0_cls
     int unk24;
     unsigned char unk28;
 
-    FUN_00d62ef0_cls* UpdateState_00d62ef0(int aParam, unsigned char aValue);
+    ConstructWorldSnapshotViewer_Class_00d62ef0* ConstructWorldSnapshotViewer(int aParam, unsigned char aValue);
 };
-extern int DAT_010d1720;
-extern int DAT_010d1700;
-extern int DAT_010d16f0;
+extern int hkpWorldSnapshotViewer_vtable_010d1720;
+extern int hkpWorldSnapshotViewer_vtable_010d1700;
+extern int hkpWorldSnapshotViewer_vtable;
 struct HeapBlockMetadata
 {
     unsigned int flags;
     unsigned short size;
     unsigned short reserved;
-    HeapBlockMetadata* UpdateState_00d62ef0(void* data, unsigned int enabled);
+    HeapBlockMetadata* ConstructWorldSnapshotViewer(void* data, unsigned int enabled);
 };
 void* __cdecl hkpWorldSnapshotViewer_createPC(void* contexts);
-struct Base1_d632c0
+struct hkpWorldMemoryViewer_Base1
 {
     virtual void vfn1();
     unsigned short size;
     unsigned short ref;
 };
-struct Base2_d632c0
+struct hkpWorldMemoryViewer_Base2
 {
     virtual void vfn2();
 };
-struct Obj_d632c0 : Base1_d632c0, Base2_d632c0
+struct create_Class : hkpWorldMemoryViewer_Base1, hkpWorldMemoryViewer_Base2
 {
-    Obj_d632c0* hkpWorldMemoryViewer_hkpWorldMemoryViewer(int vtlbReg, int contexts);
+    create_Class* hkpWorldMemoryViewer_hkpWorldMemoryViewer(int vtlbReg, int contexts);
 };
-Base2_d632c0* hkpWorldMemoryViewer_create(int contexts);
+hkpWorldMemoryViewer_Base2* hkpWorldMemoryViewer_create(int contexts);
 struct hkContainerD633
 {
     int unk00;
@@ -558,10 +558,10 @@ struct hkObjD633
 
     void NotifyContainerItems();
 };
-class FUN_00ddf050_cls
+class ClearContainer_Class
 {
   public:
-    virtual ~FUN_00ddf050_cls() throw();
+    virtual ~ClearContainer_Class() throw();
     virtual void V1() throw();
     virtual void V2() throw();
     virtual void addObject(const char* pcName, const void* pvObject, int iFlags) throw();
@@ -611,7 +611,7 @@ class hkDisplayHandlerD633
     virtual void V3C() throw();
     virtual void WriteOutput(const char* pcData, int iLength) throw();
 };
-class FUN_00d63370_class
+class step_Class
 {
   public:
     int unk00;
@@ -622,17 +622,17 @@ class FUN_00d63370_class
     int unk14;
     int unk18;
     hkpPhysicsContext* m_iValueAtOffset0C;
-    FUN_00ddf050_cls m_pStreamWriter;
+    ClearContainer_Class m_pStreamWriter;
 
     void UpdatePhysicsDebugDisplay(float frameTimeInMs) throw();
 };
 extern int hkpWorldMemoryViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01268fc8 (old: DAT_01268fc8)
-int __cdecl Object_GetDAT_01268fc8_00d63420();
+int __cdecl Object_GethkpWorldMemoryViewer_m_tag_00d63420();
 void* __cdecl hkMemoryRouter_getInstance();
-class FUN_00d63340
+class hkpWorldMemoryViewer_View
 {
   public:
-    virtual ~FUN_00d63340() throw();
+    virtual ~hkpWorldMemoryViewer_View() throw();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
@@ -640,10 +640,10 @@ class FUN_00d63340
     {
         ((hkMemoryRouter*)hkMemoryRouter_getInstance())
             ->heap()
-            .blockFree(p, static_cast<FUN_00d63340*>(p)->m_usMemSizeAndFlags);
+            .blockFree(p, static_cast<hkpWorldMemoryViewer_View*>(p)->m_usMemSizeAndFlags);
     }
 
-    FUN_00d63340* Destroy(unsigned int uiFlags) throw();
+    hkpWorldMemoryViewer_View* Destroy(unsigned int uiFlags) throw();
 };
 class hkPart0D642
 {
@@ -670,10 +670,10 @@ class hkPart20D642
 class hkBaseD642 : public hkPart0D642, public hkPart8D642, public hkPart20D642
 {
 };
-class FUN_00ddccb0 : public hkBaseD642
+class hkpWorldViewerBase_Class : public hkBaseD642
 {
   public:
-    FUN_00ddccb0(void* contexts) throw();
+    hkpWorldViewerBase_Class(void* contexts) throw();
 };
 class hkIfaceAD642
 {
@@ -685,28 +685,28 @@ class hkIfaceBD642
   public:
     virtual void b0() = 0;
 };
-class FUN_00d64260 : public FUN_00ddccb0, public hkIfaceAD642, public hkIfaceBD642
+class hkpSweptTransformDisplayViewer : public hkpWorldViewerBase_Class, public hkIfaceAD642, public hkIfaceBD642
 {
   public:
     hkArray<void*> m_ppData;
 
-    FUN_00d64260(void* contexts) throw();
-    virtual ~FUN_00d64260() throw();
+    hkpSweptTransformDisplayViewer(void* contexts) throw();
+    virtual ~hkpSweptTransformDisplayViewer() throw();
     virtual void p8();
     virtual void p20();
     virtual void a0();
     virtual void b0();
 };
-struct FnvCpu_FUN_00d645f0_CpuBlock;
+struct hkpSweptTransformDisplayViewer_FnvCpu_FUN_CpuBlock;
 void* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00d645f0_CpuBlock
+struct hkpSweptTransformDisplayViewer_FnvCpu_FUN_CpuBlock
 {
     unsigned int unk00;
     unsigned short size;
-    FnvCpu_FUN_00d645f0_CpuBlock* FUN_00d64260(unsigned int contexts);
+    hkpSweptTransformDisplayViewer_FnvCpu_FUN_CpuBlock* hkpSweptTransformDisplayViewer(unsigned int contexts);
 };
 void* __cdecl hkpSweptTransformDisplayViewer_create(unsigned int contexts);
-struct FUN_00d65250_cls
+struct SetUnk61_Class
 {
     int unk00;
     int unk04;
@@ -737,7 +737,7 @@ struct FUN_00d65250_cls
 
     void __thiscall SetUnk61(unsigned char value);
 };
-struct FnvCpu_FUN_00d65260_CpuObject
+struct SetValue_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -766,9 +766,9 @@ struct FnvCpu_FUN_00d65260_CpuObject
     unsigned int unk60;
     unsigned char unk64;
     unsigned char value;
-    void SetValue_00d65260(unsigned char arg0);
+    void SetValue(unsigned char arg0);
 };
-struct FnvCpu_FUN_00d65270_CpuObject
+struct SetValue_FnvCpu_FUN_CpuObject_00d65270
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -799,7 +799,7 @@ struct FnvCpu_FUN_00d65270_CpuObject
     unsigned char value;
     void SetValue(unsigned char arg0);
 };
-struct FUN_00d65280_cls
+struct SetField63_Class
 {
     int unk00;
     int unk04;
@@ -830,9 +830,9 @@ struct FUN_00d65280_cls
     char unk62;
     bool m_63;
 
-    void SetField63_00d65280(bool bValue);
+    void SetField63(bool bValue);
 };
-struct FnvCpu_FUN_00d65290_CpuObject
+struct SetValue_FnvCpu_FUN_CpuObject_00d65290
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -865,25 +865,25 @@ struct FnvCpu_FUN_00d65290_CpuObject
 void __cdecl nullsub_103();
 extern "C" void __cdecl hkMathUtil_decompose4x4ColTransform();
 void __cdecl Object_HkMathUtil_decompose4x4ColTransform_Thunk();
-class FUN_00d733e0
+class ConstructZeroedEnabledState_Class
 {
   public:
-    FUN_00d733e0();
+    ConstructZeroedEnabledState_Class();
 
     int m_iFirst;
     int m_iSecond;
     bool m_bEnableState;
 };
-struct FUN_00d73400_cls
+struct ClearFourFields_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
 
-    void UpdateFields_00d73400();
+    void ClearFourFields();
 };
-extern hkError* DAT_01268360;
+extern hkError* s_instance_01268360;
 struct hkpTransformCollapseUtilResultsD734
 {
     int m_iFirstResult;
@@ -893,32 +893,32 @@ struct hkpTransformCollapseUtilResultsD734
 
     void hkpTransformCollapseUtil_Results_report() throw();
 };
-struct FnvCpu_FUN_00d76d80_CpuTarget
+struct hkgpConvexHullImpl_FnvCpu_FUN_CpuTarget
 {
     void hkgpConvexHullImpl_getOrientedBoundingBox();
 };
-struct FnvCpu_FUN_00d76d80_CpuOwner
+struct ForwardGetOrientedBoundingBox_FnvCpu_FUN_CpuOwner
 {
     unsigned int unk00;
     unsigned int unk04;
-    FnvCpu_FUN_00d76d80_CpuTarget* target;
-    void ForwardCall_00d76d80();
+    hkgpConvexHullImpl_FnvCpu_FUN_CpuTarget* target;
+    void ForwardGetOrientedBoundingBox();
 };
-extern int DAT_010d14f8;
-struct FUN_00d274c0
+extern int ArrayStreamOwner_vtable;
+struct hkBufferedStreamWriter
 {
     void* unk00;
     unsigned short allocatedSize;
-    FUN_00d274c0(int first, int second, hkBool enabled);
+    hkBufferedStreamWriter(int first, int second, hkBool enabled);
 };
-struct FUN_00d608a0
+struct ConstructOArchiveFromBuffer_Class
 {
     void* vptr;
     unsigned short unk04;
     unsigned short count;
-    FUN_00d274c0* child;
+    hkBufferedStreamWriter* child;
     unsigned char mode;
-    FUN_00d608a0(int first, int second, unsigned char mode);
+    ConstructOArchiveFromBuffer_Class(int first, int second, unsigned char mode);
 };
 int __cdecl hkString_strCmp(int, int);
 struct R
@@ -947,27 +947,27 @@ template <class T> inline void hkArrayCopyD61(T* dst, const T* src, int n)
     for (int i = 0; i < n; i++)
         dst[i] = src[i];
 }
-class FUN_00d619d0
+class StringBufAssign_Class
 {
   public:
     char* m_data;
     int m_iElementCount;
     int m_iCapacityState;
 
-    FUN_00d619d0& operator=(const FUN_00d619d0& a);
+    StringBufAssign_Class& operator=(const StringBufAssign_Class& a);
 };
-struct FUN_00d61a50_cls
+struct hkStringBuf_Class_00d61a50
 {
     int* m_data;
     int m_iElementCount;
     int m_iCapacityState;
 
-    int* FUN_00d61a50(int value);
+    int* hkStringBuf(int value);
 };
 namespace fnvc_adapt {
 char* __cdecl hkString_strLen(int value);
 }
-void __cdecl hkArrayUtil__reserve(int allocator, FUN_00d61a50_cls* array, int capacity, int value);
+void __cdecl hkArrayUtil__reserve(int allocator, hkStringBuf_Class_00d61a50* array, int capacity, int value);
 void __cdecl hkString_memCpy(int* data, int value, char* source);
 template <class T> __forceinline void hkArrayCopyD61B8(T* pDst, const T* pSrc, int n)
 {
@@ -1003,15 +1003,15 @@ template <class T, int N> class hkInplaceArrayD61B8
         hkArrayCopyD61B8(m_data, kOther.m_data, m_iElementCount);
     }
 };
-class FUN_00d61b80
+class hkStringBuf_Class
 {
   public:
     hkInplaceArrayD61B8<char, 128> m_kStringBuffer;
 
-    FUN_00d61b80(const FUN_00d61b80& kOther) throw();
+    hkStringBuf_Class(const hkStringBuf_Class& kOther) throw();
 };
 struct C6DF60Router;
-C6DF60Router* __cdecl _FNV_e03300_arena();
+C6DF60Router* __cdecl _FNV_WriteUIntArray_arena();
 struct C6DF60Router
 {
     int unk00;
@@ -1032,12 +1032,12 @@ struct C540BC0Allocator
     int unk14;
     int unk18;
 };
-struct FUN_00d61cc0_t
+struct clear_Class
 {
     char* m_pBuffer;
     int m_iFadeIndex;
     int m_iState2;
-    void FUN_00d61cc0();
+    void clear_00d61cc0();
 };
 void __cdecl ArrayReserveImpl(void*, void*, int, int);
 namespace hkRouterD61F {
@@ -1054,44 +1054,44 @@ class SecondaryCleanupInterface
   public:
     virtual void cleanup();
 };
-class FUN_00d62ef0 : public hkReferencedObject, public SecondaryCleanupInterface
+class ConstructWorldSnapshotViewer_Class : public hkReferencedObject, public SecondaryCleanupInterface
 {
   public:
-    FUN_00d62ef0(void* contactMgr, int flags) throw();
+    ConstructWorldSnapshotViewer_Class(void* contactMgr, int flags) throw();
 
     int unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28;
 };
 SecondaryCleanupInterface* __cdecl hkpWorldSnapshotViewer_createNative(void* contactMgr);
-static void Object_UpdateFields_00d6c1a0(int* piValue);
+static void SubtractSixteen(int* piValue);
 void E6C1A0Adjust(int* piValue);
-// FUN_00d73400's body must be in-TU so VC9 knows it clobbers only eax:
+// ClearFourFields's body must be in-TU so VC9 knows it clobbers only eax:
 // that is what lets the ctor keep `this` live in ECX across the call
 // (matches orig: xor eax,eax; mov [ecx..0xc],eax; call; mov eax,ecx; ret).
-class FUN_00d73410;
+class ConstructClearedFieldPair_Class;
 struct Z0
 {
     int m_iUnk00;
     int m_iUnk04;
     int m_iUnk08;
     int m_iUnk0C;
-    void UpdateFields_00d73400();
+    void ClearFourFields();
 };
 // src: GUESS 0x00d73400 (confidence: low)
-__declspec(noinline) void Z0::UpdateFields_00d73400()
+__declspec(noinline) void Z0::ClearFourFields()
 {
     m_iUnk00 = 0;
     m_iUnk04 = 0;
     m_iUnk08 = 0;
     m_iUnk0C = 0;
 }
-class FUN_00d73410
+class ConstructClearedFieldPair_Class
 {
   public:
     int m_iUnk00;
     int m_iUnk04;
     int m_iUnk08;
     int m_iUnk0C;
-    FUN_00d73410();
+    ConstructClearedFieldPair_Class();
 };
 struct Node
 {
@@ -1102,15 +1102,15 @@ struct Node
     unsigned unk1c, unk20, unk24, unk28, flags;
 };
 void __cdecl AssignNodeFlags(Node** nodes, int count, unsigned seed);
-struct FUN_00d7e740_cls
+struct hkgpConvexHullImpl
 {
     int hkgpConvexHullImpl_generateIndexedFaces_unsigned_char_unsigned_short(int vpf, int vi, bool useSourceIndex, int maximizeArea);
 };
-struct FUN_00d76c20_cls
+struct ForwardToTarget_Class
 {
     int m_00;
     int m_04;
-    FUN_00d7e740_cls* m_target;
+    hkgpConvexHullImpl* m_target;
 
     int ForwardToTarget(int iSelector, int iArg0, int iArg1, int iArg2);
 };
@@ -1130,7 +1130,7 @@ class InlineStorageString
 
     InlineStorageString(const InlineStorageString& other)
     {
-        FUN_00d61b80(&other);
+        hkStringBuf_Class(&other);
     }
     ~InlineStorageString()
     {
@@ -1170,7 +1170,7 @@ class InlineStorageString
         m_data[length] = 0;
     }
 
-    void FUN_00d61b80(const InlineStorageString* other) throw();
+    void hkStringBuf_Class(const InlineStorageString* other) throw();
     void hkStringBuf_clear() throw();
     int FindSubstring(const char* s, int startIndex, int endIndex) const throw();
     void hkStringBuf_append(const char* s, int len) throw();
@@ -1178,7 +1178,7 @@ class InlineStorageString
 };
 
 // @fnv 0x00d62190
-// src: HAVOK_LIB 0x00d62190
+// src: XBOX_DEBUG_PDB 0x00d62190
 // pdb: hkStringBuf::replace | hkStringBuf.obj | debug, call graph, medium
 // pdb params: from, to, rtype
 // pdb locals: tmpStr

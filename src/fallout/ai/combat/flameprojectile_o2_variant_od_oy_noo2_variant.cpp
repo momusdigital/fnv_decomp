@@ -25,10 +25,10 @@ struct FilterKey
 struct NiMatrix33
 {
     float rows[9];
-    void FUN_006815c0();
-    void FUN_004a0c90(float fAngle);
-    void FUN_00524ac0(float fAngle);
-    NiMatrix33* FUN_0043f8d0(NiMatrix33* result, NiMatrix33* rhs);
+    void GetItem_Class_006815c0();
+    void NiMatrix3_MakeZRotation(float fAngle);
+    void NiMatrix3_MakeXRotation(float fAngle);
+    NiMatrix33* Multiply_0043f8d0(NiMatrix33* result, NiMatrix33* rhs);
     void NiMatrix3_GetCol(int uiCol, NiPoint3* col);
 };
 struct __declspec(align(16)) VisualState
@@ -39,7 +39,7 @@ struct __declspec(align(16)) VisualState
     unsigned unk050, unk054, unk058, unk05c, unk060, unk064, unk068, unk06c;
     unsigned unk070, unk074, unk078, unk07c, unk080, unk084, unk088, unk08c;
     unsigned unk090, unk094, unk098, unk09c, unk0a0, unk0a4, unk0a8, unk0ac;
-    void FUN_004a3c20();
+    void bhkPickData();
     void BGSTerminal_SetPassword(void* state);
     void bhkPickData_SetFilter(unsigned int state);
     void bhkPickData_SetFrom(NiPoint3* point);
@@ -50,17 +50,17 @@ struct __declspec(align(16)) VisualState
 struct Handle
 {
     unsigned int id;
-    void FUN_008c71b0(int initial);
+    void ConstructChangeFlags_Class(int initial);
     void CFilter_SetLayer(int kind);
     void CFilter_SetGroup(const FilterKey& kKey);
 };
 struct Controller
 {
-    void* FUN_0044ddc0();
+    void* GetFlags_0044ddc0_2();
 };
 struct Source
 {
-    Controller* FUN_009b3cb0();
+    Controller* GetPickCache();
 };
 struct AttachedObject
 {
@@ -134,7 +134,7 @@ struct FireObject
     virtual void fo0f8();
     virtual void fo0fc();
     virtual bool IsEnabled();
-    BoundForm* FUN_00931ed0();
+    BoundForm* MobileObject_DeleteCurrentProcess();
 };
 struct BoundForm
 {
@@ -200,19 +200,19 @@ struct Tester
 };
 struct GameObject
 {
-    ActorRef* FUN_008d6f30();
+    ActorRef* GetParentCell_008d6f30_2();
 };
 struct FlagSetting
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
 struct FloatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 struct ImpactManager
 {
-    void FUN_00458e20(void* impact, float value);
+    void AddTempDebugObject(void* impact, float value);
 };
 struct ImpactData
 {
@@ -241,30 +241,30 @@ struct ImpactData
     unsigned unk2c0, unk2c4, unk2c8, unk2cc, unk2d0, unk2d4, unk2d8, unk2dc;
     unsigned unk2e0, unk2e4, unk2e8, unk2ec, unk2f0, unk2f4, unk2f8, unk2fc;
     unsigned unk300, unk304, unk308, unk30c, unk310, unk314, unk318, unk31c;
-    void FUN_004a3a70();
-    void FUN_004a3bc0();
+    void hkpAllRayHitCollector_View();
+    void hkpAllRayHitCollector_Class();
     ImpactData()
     {
-        FUN_004a3a70();
+        hkpAllRayHitCollector_View();
     }
     ~ImpactData()
     {
-        FUN_004a3bc0();
+        hkpAllRayHitCollector_Class();
     }
 };
 struct Color4
 {
     float r, g, b, a;
-    Color4* FUN_00414430(float r, float g, float b, float a);
+    Color4* Floats__4_Class(float r, float g, float b, float a);
 };
-extern GameObject* DAT_011dea3c;
-extern FlagSetting DAT_011f20ec;
-extern FloatSetting DAT_011f210c;
-extern ImpactManager* DAT_011dea10;
+extern GameObject* g_thePlayer_011dea3c_2;
+extern FlagSetting bProjectileDebug;
+extern FloatSetting fProjectileDebugDuration_011f210c;
+extern ImpactManager* g_TES_011dea10;
 extern float RandomFloatTwoPi();
 extern const FilterKey& bhkCollisionFilter_GetNewSystemGroup();
 extern int Projectile_ProcessTargetPick(VisualState*, void*, int, int, int, float);
-extern float DAT_01016970;
+extern float g_fPrjMaxDistance_01016970;
 extern void GenerateSpherePoints(NiPoint3*, int, NiPoint3, float, float, float, float, float);
 extern void* MakeLine(NiPoint3*, Color4*, NiPoint3*, Color4*, int);
 struct ProjectileEffect
@@ -445,71 +445,71 @@ struct ProjectileEffect
     virtual void pe2b4();
     virtual void pe2b8();
     virtual float GetProjectileSpread(int iMode);
-    ActorRef* FUN_008d6f30();
-    AttachedObject* FUN_009306d0();
+    ActorRef* GetParentCell_008d6f30_2();
+    AttachedObject* GetCharController_009306d0();
     FireObject* Projectile_GetShooter();
-    Controller* FUN_009b3cb0();
-    float FUN_00931d70();
+    Controller* GetPickCache();
+    float MobileObject_GetLooking();
     float GetField154();
-    GameObject* FUN_004181e0();
+    GameObject* Actor_GetActorBase();
     double GetFirstLightParameter();
     double Projectile_GetDistanceMoved();
     bool FlameProjectile_RunTargetPick();
 };
 struct EmitterProperties
 {
-    float FUN_009a7c40();
+    float GetActorRadius();
 };
 // @fnv 0x009b36f0
-// src: XBOX_PDB 0x009b36f0
+// src: XBOX_RETAIL_PDB 0x009b36f0
 // pdb: FlameProjectile::RunTargetPick | FlameProjectile.obj | retail, upstream name already matches, high
 // pdb locals: pw, pickPoints, origin, rot2, rot, bresult, direction, ipickPoints, filter, pd, i, collector, bhit, pdebug, color
 bool ProjectileEffect::FlameProjectile_RunTargetPick()
 {
-    if (!FUN_008d6f30() || !FUN_008d6f30()->TESObjectCELL_GetbhkWorld())
+    if (!GetParentCell_008d6f30_2() || !GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld())
         return false;
     bool emitted = false;
-    void* pWorld = FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
+    void* pWorld = GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld();
     VisualState visual;
-    visual.FUN_004a3c20();
+    visual.bhkPickData();
     NiPoint3 position;
     NiPoint3 direction;
     position = *GetFiringPosition();
     NiMatrix33 rotation;
-    rotation.FUN_006815c0();
-    rotation.FUN_004a0c90(GetProjectileSpread(0));
+    rotation.GetItem_Class_006815c0();
+    rotation.NiMatrix3_MakeZRotation(GetProjectileSpread(0));
     NiMatrix33 spin;
-    spin.FUN_006815c0();
-    spin.FUN_00524ac0(FUN_00931d70());
+    spin.GetItem_Class_006815c0();
+    spin.NiMatrix3_MakeXRotation(MobileObject_GetLooking());
     NiMatrix33 result;
-    rotation = *rotation.FUN_0043f8d0(&result, &spin);
+    rotation = *rotation.Multiply_0043f8d0(&result, &spin);
     rotation.NiMatrix3_GetCol(1, &direction);
     direction.Unitize_004a0c10();
     Handle objectHandle;
-    objectHandle.FUN_008c71b0(0);
-    if (FUN_009306d0())
+    objectHandle.ConstructChangeFlags_Class(0);
+    if (GetCharController_009306d0())
     {
         unsigned int handleId;
-        objectHandle.id = *FUN_009306d0()->bhkCharacterController_GetCollisionFilter(&handleId);
+        objectHandle.id = *GetCharController_009306d0()->bhkCharacterController_GetCollisionFilter(&handleId);
     }
     else
     {
         objectHandle.CFilter_SetLayer(6);
         if (Projectile_GetShooter() && Projectile_GetShooter()->IsEnabled())
         {
-            objectHandle.CFilter_SetGroup(Projectile_GetShooter()->FUN_00931ed0()->CFilter_GetGroup());
+            objectHandle.CFilter_SetGroup(Projectile_GetShooter()->MobileObject_DeleteCurrentProcess()->CFilter_GetGroup());
         }
         else
         {
             objectHandle.CFilter_SetGroup(bhkCollisionFilter_GetNewSystemGroup());
         }
     }
-    if (FUN_009b3cb0() && FUN_009b3cb0()->FUN_0044ddc0())
-        visual.BGSTerminal_SetPassword(FUN_009b3cb0()->FUN_0044ddc0());
+    if (GetPickCache() && GetPickCache()->GetFlags_0044ddc0_2())
+        visual.BGSTerminal_SetPassword(GetPickCache()->GetFlags_0044ddc0_2());
     int iNumPoints = 4;
     NiPoint3 points[4];
-    GenerateSpherePoints(points, 3, position, GetProjectileSpread(0), FUN_00931d70(), GetField154(),
-                         ((EmitterProperties*)FUN_004181e0())->FUN_009a7c40(), RandomFloatTwoPi());
+    GenerateSpherePoints(points, 3, position, GetProjectileSpread(0), MobileObject_GetLooking(), GetField154(),
+                         ((EmitterProperties*)Actor_GetActorBase())->GetActorRadius(), RandomFloatTwoPi());
     points[3] = position + direction * (float)(GetFirstLightParameter() - Projectile_GetDistanceMoved());
     visual.bhkPickData_SetFilter(objectHandle.id);
     visual.bhkPickData_SetFrom(&position);
@@ -518,21 +518,21 @@ bool ProjectileEffect::FlameProjectile_RunTargetPick()
         visual.bhkPickData_SetLength(points[i] - position);
         ImpactData impact;
         visual.bhkPickData_SetAllCollector(&impact);
-        Tester* tester = (Tester*)DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
+        Tester* tester = (Tester*)g_thePlayer_011dea3c_2->GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld();
         bool accepted = tester->Query(&visual);
         if (accepted)
-            accepted = Projectile_ProcessTargetPick(&visual, this, 0, 0, 0, DAT_01016970) != 0;
+            accepted = Projectile_ProcessTargetPick(&visual, this, 0, 0, 0, g_fPrjMaxDistance_01016970) != 0;
         if (accepted)
             emitted = true;
-        if (*DAT_011f20ec.FUN_00408d60())
+        if (*bProjectileDebug.Bool_00408d60())
         {
             Color4 greenColor;
             Color4 yellowColor;
-            Color4* pColor = visual.bhkPickData_GetPickFailed() ? greenColor.FUN_00414430(1.0f, 0.0f, 0.0f, 1.0f)
-                                                   : yellowColor.FUN_00414430(1.0f, 1.0f, 0.0f, 1.0f);
+            Color4* pColor = visual.bhkPickData_GetPickFailed() ? greenColor.Floats__4_Class(1.0f, 0.0f, 0.0f, 1.0f)
+                                                   : yellowColor.Floats__4_Class(1.0f, 1.0f, 0.0f, 1.0f);
             __declspec(align(16)) Color4 color = *pColor;
             void* marker = MakeLine(&position, &color, &points[i], &color, 1);
-            DAT_011dea10->FUN_00458e20(marker, *DAT_011f210c.Setting_Float_00403e20());
+            g_TES_011dea10->AddTempDebugObject(marker, *fProjectileDebugDuration_011f210c.Float_00403e20());
         }
     }
     return emitted;

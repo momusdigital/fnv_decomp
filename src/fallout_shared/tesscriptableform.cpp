@@ -15,6 +15,7 @@ int Warning(const char*, ...);
 
 // Resolves the stored script ID to a Script and warns if it cannot be found, then marks the item as initialized.
 // @fnv 0x0048cd90
+// src: XBOX_RETAIL_PDB 0x0048cd90
 // pdb: TESScriptableForm::InitItem | TESScriptableForm.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: tempint
@@ -45,17 +46,17 @@ void TESScriptableForm::InitItem(TESForm* apOwner)
     m_bHasScript = true;
 }
 
-extern int DAT_0101d518;
+extern int TESScriptableForm_vtable;
 void __fastcall TESScriptableForm_InitializeDataComponent(void* pThis);
 
-// Initialises a BaseFormComponent: runs its base constructor, installs the vtable at DAT_0101d518, calls FUN_0048cc80, and returns pThis.
+// Initialises a BaseFormComponent: runs its base constructor, installs the vtable at TESScriptableForm_vtable, calls BaseFormComponent_v0, and returns pThis.
 // @fnv 0x0048cc50
-// src: GUESS 0x0048cc50 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x0048cc50
 // pdb: TESScriptableForm::TESScriptableForm | TESScriptableForm.obj | debug, call graph, medium
 void* __fastcall TESScriptableForm_InitializeDataComponent_InitializeScriptableFormComponent(BaseFormComponent* apComponent)
 {
     apComponent->BaseFormComponent::BaseFormComponent();
-    *(int**)apComponent = &DAT_0101d518;
+    *(int**)apComponent = &TESScriptableForm_vtable;
     TESScriptableForm_InitializeDataComponent(apComponent);
     return apComponent;
 }
@@ -68,22 +69,23 @@ void __fastcall TESScriptableForm_InitializeDataComponent(void* pThis)
     static_cast<TESScriptableForm*>(pThis)->m_bHasScript = false;
 }
 
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl AddChunk_00485910(unsigned int, unsigned int);
 // @fnv 0x0048cca0
-// src: COMMUNITY 0x0048cca0
+// src: XBOX_DEBUG_PDB 0x0048cca0
 // pdb: TESScriptableForm::Save | TESScriptableForm.obj | debug, call graph, medium
 // pdb locals: tempint
-void TESScriptableForm::Save_0048cca0()
+void TESScriptableForm::TESScriptableForm_Save()
 {
     if (m_pFormScript)
     {
         unsigned int formID = m_pFormScript->GetFormID();
-        TESForm_AddChunk_00485910(0x49524353, formID);
+        AddChunk_00485910(0x49524353, formID);
     }
 }
 
 // Copies the referenced script from another scriptable form.
 // @fnv 0x0048cce0
+// src: XBOX_RETAIL_PDB 0x0048cce0
 // pdb: TESScriptableForm::CopyComponent | TESScriptableForm.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pCopy
@@ -92,11 +94,12 @@ void TESScriptableForm::CopyFromBase(BaseFormComponent* apCopyFC)
     TESScriptableForm* pCopy = dynamic_cast<TESScriptableForm*>(apCopyFC);
     if (!pCopy)
         return;
-    Initialize((unsigned int)pCopy->FUN_00726070());
+    Initialize((unsigned int)pCopy->BSstrcat_00726070());
 }
 
 // Returns true if the component is not scriptable or references a different script.
 // @fnv 0x0048cd30
+// src: XBOX_RETAIL_PDB 0x0048cd30
 // pdb: TESScriptableForm::CompareComponent | TESScriptableForm.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pCompare
@@ -105,7 +108,7 @@ bool TESScriptableForm::CompareWithBase(BaseFormComponent* apCompareFC)
     TESScriptableForm* b = dynamic_cast<TESScriptableForm*>(apCompareFC);
     if (!b)
         return true;
-    if (FUN_00726070() != b->FUN_00726070())
+    if (BSstrcat_00726070() != b->BSstrcat_00726070())
         return true;
     return false;
 }

@@ -13,34 +13,34 @@
 
 // src/gamebryo2.2/corelibs/nimain/nigpuprogramcache.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nigpuprogramcache.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern void* DAT_11ac230;
+extern void* g_pfnNiDirectoryExists;
 void __cdecl NiFile_DirectoryExists();
-struct S_00a8d8b0
+struct AdvancePosition_Class
 {
     int _0;
     int pos;
-    unsigned int(__cdecl* fn)(S_00a8d8b0*, void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* fn)(AdvancePosition_Class*, void*, unsigned int, unsigned int*, unsigned int);
 };
-void __cdecl AdvancePosition(S_00a8d8b0* apState, void* b, unsigned int c);
+void __cdecl AdvancePosition(AdvancePosition_Class* apState, void* b, unsigned int c);
 void _NiFreeAlias(void*);
 extern MemoryManager g_memoryManager;
-extern int DAT_01101378;
-extern int DAT_01101388;
+extern int _NiTFixedStringMapBase_V_DFALL_V_NiTMapItem_VNiFixedString_vtable;
+extern int _NiTFixedStringMap_V_NiPointer_VNiGPUProgramDesc_NiGPUProgramCache_vtable;
 struct SomeClass
 {
-    void* FUN_00ee90b0(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-void __cdecl FUN_00ee9a60();
+void __cdecl NiGPUProgramCache_Destruct();
 void __cdecl operator delete(void*, unsigned int);
 void* __cdecl NiStandardAllocator::operator new(unsigned int n)
 {
     return g_memoryManager.Game_DoHeapAlloc(n);
 }
-struct FUN_00aa2200
+struct ConstructStandardAllocatorHolder_Class
 {
     NiStandardAllocator* object;
     unsigned char initialized;
-    FUN_00aa2200();
+    ConstructStandardAllocatorHolder_Class();
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -77,8 +77,8 @@ bool __cdecl NiPath_GetCurrentWorkingDirectory(char*, unsigned int) throw();
 int __cdecl BuildAbsolutePath(char*, unsigned int, const char*, const char*) throw();
 // helpers of the game (declared only)
 void __cdecl BuildAbsolutePath(char* buffer, unsigned int size, char* a, char* b);
-char* __cdecl FUN_00a5b690(char* str);
-class FUN_00ee8fe0_cls
+char* __cdecl NiGlobalStringTable_AddString(char* str);
+class RemoveAt_Class
 {
   public:
     NiRefObject** m_ppkTable;
@@ -87,18 +87,18 @@ class FUN_00ee8fe0_cls
 
     void RemoveAt(unsigned int idx);
 };
-extern void* DAT_11ac230;
+extern void* g_pfnNiDirectoryExists;
 void __cdecl NiFile_DirectoryExists();
-void __cdecl AdvancePosition(S_00a8d8b0* a, void* b, unsigned int c);
-bool __stdcall NiGPUProgramCache_LoadStringA(S_00a8d8b0* self, unsigned int pBuffer, unsigned int a3);
-struct S_00ee97e0_Stream
+void __cdecl AdvancePosition(AdvancePosition_Class* a, void* b, unsigned int c);
+bool __stdcall NiGPUProgramCache_LoadStringA(AdvancePosition_Class* self, unsigned int pBuffer, unsigned int a3);
+struct SaveEntry_Stream
 {
     int unk00;
     unsigned int pos;
     int unk08;
-    unsigned int(__cdecl* fn)(S_00ee97e0_Stream*, void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* fn)(SaveEntry_Stream*, void*, unsigned int, unsigned int*, unsigned int);
 };
-struct S_00ee97e0_Elem
+struct StructArrayImplementation_Elem
 {
     int* GetFilename_00a62660();
     int* NiMaterialResource_GetSemantic();
@@ -110,22 +110,22 @@ struct S_00ee97e0_Elem
     int NiRenderTargetGroup_GetRendererData();
     int NiD3DShader_GetShaderDecl();
 };
-struct S_00ee97e0_Obj
+struct SaveEntry_Class
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00ee97e0_Elem** unk0c;
+    StructArrayImplementation_Elem** unk0c;
     int unk10;
     unsigned int unk14;
 };
-__forceinline void S_00ee97e0_Write(S_00ee97e0_Stream* s, void* data)
+__forceinline void SaveEntry_Write(SaveEntry_Stream* s, void* data)
 {
     unsigned int sz = 4;
     s->pos += s->fn(s, data, 4, &sz, 1);
 }
 // CreateRecordPair - allocate a 12 byte record from the global allocator
-// (DAT_011f6238) and clear its two counter fields.  When the allocation
+// (g_memoryManager_011f6238_2) and clear its two counter fields.  When the allocation
 // fails the pointer is replaced by a null pointer which is then written
 // through, exactly like the original code does.
 struct RecordPair
@@ -134,9 +134,9 @@ struct RecordPair
     unsigned int m_i04;
     unsigned int m_i08;
 };
-extern "C" MemoryManager DAT_011f6238;
+extern "C" MemoryManager g_memoryManager_011f6238_2;
 RecordPair* __cdecl CreateRecordPair();
-char* __cdecl FUN_00a5b690(const char*);
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 struct ItemWithDtor
 {
     void* m_pkNext;
@@ -152,8 +152,8 @@ struct ItemWithDtor
     }
 };
 void __stdcall ClearAndDeleteItem(ItemWithDtor* pkItem);
-extern long DAT_011f4400;
-extern char* DAT_0109b220;
+extern long ms_lObjectCount_011f4400;
+extern char* ms_pcEmptyString_0109b220_2;
 void __cdecl FreeTable(void* p);
 void __cdecl FreeBlock(void* p);
 struct ReleaseHelper
@@ -169,7 +169,7 @@ class SpawnedRoot
   public:
     virtual ~SpawnedRoot() throw()
     {
-        InterlockedDecrement(&DAT_011f4400);
+        InterlockedDecrement(&ms_lObjectCount_011f4400);
     }
 };
 class SpawnedBase
@@ -192,7 +192,7 @@ class SpawnedObject : public SpawnedBase
     }
 };
 extern "C" int __cdecl strcmp(const char*, const char*);
-void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
+void* __cdecl _fnv_zlib_memset_00ec61c0(void*, int, unsigned int);
 struct KeyObj
 {
     virtual void v00();
@@ -229,14 +229,14 @@ struct KeyEntry
         return strcmp(hk, key) == 0;
     }
 };
-struct FUN_00ee90f0_cls
+struct RemoveMissingKeys_Class
 {
     KeyEntry** m_ppEntries;
     unsigned int unk04;
     unsigned int m_uiItemCount;
     void RemoveAt(int index);
 };
-bool __stdcall RemoveMissingKeys(KeyObj* apKeyObj, FUN_00ee90f0_cls* apEntryList);
+bool __stdcall RemoveMissingKeys(KeyObj* apKeyObj, RemoveMissingKeys_Class* apEntryList);
 bool NiFile_Access(const char* pcName, int eMode);
 #include <windows.h>
 #include "../../../../include/NiTFixedStringMap_NiAVObject___.h"
@@ -254,32 +254,32 @@ struct NigpuprogramcacheMapView
     Node** buckets;
     bool Lookup(unsigned int*, NiRefObject**);
 };
-struct S_00ee9230_Stream
+struct NiGPUProgramCache_Stream
 {
     int unk0;
     unsigned int m_uiPos;
     int unk8;
-    unsigned int(__cdecl* m_pfnWrite)(S_00ee9230_Stream* pkStream, const void* pvBuffer, unsigned int uiBytes,
+    unsigned int(__cdecl* m_pfnWrite)(NiGPUProgramCache_Stream* pkStream, const void* pvBuffer, unsigned int uiBytes,
                                       unsigned int* puiComponentSizes, unsigned int uiNumComponents);
 };
-inline void S_00ee9230_WriteBinary(S_00ee9230_Stream* pkStream, const void* pvBuffer, unsigned int uiBytes,
+inline void SaveString_WriteBinary(NiGPUProgramCache_Stream* pkStream, const void* pvBuffer, unsigned int uiBytes,
                                    unsigned int uiComponentSize)
 {
     pkStream->m_uiPos += pkStream->m_pfnWrite(pkStream, pvBuffer, uiBytes, &uiComponentSize, 1);
 }
-bool __stdcall NiGPUProgramCache_SaveString(S_00ee9230_Stream* pkStream, const char* pcString);
-extern bool DAT_011c2fdd;
+bool __stdcall NiGPUProgramCache_SaveString(NiGPUProgramCache_Stream* pkStream, const char* pcString);
+extern bool g_bGPUCacheFileEnabled;
 bool __cdecl NiFile_DirectoryExists(const char* pcName);
 bool __cdecl NiFile_CreateDirectoryRecursive(const char* pcFullPath);
-NiFile* __cdecl FUN_00aa1a20(const char* pcName, int eMode, unsigned int uiSize);
+NiFile* __cdecl NiFile_GetFile(const char* pcName, int eMode, unsigned int uiSize);
 void __cdecl AdvancePosition(NiFile* pkFile, char* pcBuffer, unsigned int uiLen);
-int __cdecl FUN_00aa1360(const char* s1, const char* s2);
+int __cdecl NiStricmp_00aa1360(const char* s1, const char* s2);
 void __cdecl InvokeAndAccumulate(NiFile* pkFile, bool* pbValue);
-void __cdecl NiStreamLoadBinary_00a575b0(NiFile* pkFile, unsigned int* puiValue);
+void __cdecl NiStreamLoadBinary(NiFile* pkFile, unsigned int* puiValue);
 extern "C" size_t strlen(const char*);
 extern char* _EmptyFS;
 bool __cdecl NiFile_CreateDirectoryRecursive(const char* pcFullPath);
-void __cdecl Runtime_UpdateState_00e984d0(void* s, const char* name, unsigned int len);
+void __cdecl NiStreamSaveBinary_unsigned_int(void* s, const char* name, unsigned int len);
 struct StreamObj : public NiFile
 {
     unsigned int m_pos;
@@ -292,14 +292,14 @@ struct StreamObj : public NiFile
         return r;
     }
 };
-template <class T> inline void S00ee9620_Save(StreamObj& s, const T* p, unsigned int n)
+template <class T> inline void Save_Save(StreamObj& s, const T* p, unsigned int n)
 {
     unsigned int uiSize = sizeof(T);
     s.BinaryWrite(p, n * sizeof(T), &uiSize, 1);
 }
-template <class T> inline void S00ee9620_SaveBinary(StreamObj* s, const T& v)
+template <class T> inline void Save_SaveBinary(StreamObj* s, const T& v)
 {
-    S00ee9620_Save(*s, &v, 1);
+    Save_Save(*s, &v, 1);
 }
 struct OwnerMap : public FixedStringMap
 {
@@ -357,11 +357,11 @@ struct ShaderEntry : NiRefObject
     int unk28;
     ShaderEntry() throw();
     void SetName(const NiFixedString& s);
-    void AssignReferencedString_00eea650(const NiFixedString& s);
+    void AssignReferencedString(const NiFixedString& s);
     void AssignReferencedString_00eea690(const NiFixedString& s);
     void SetLookAtName(const NiFixedString& s);
     void AssignRefCounted(const NiFixedString& s);
-    void SetCreator_00eea540(unsigned int v);
+    void SetShaderProgramCreator(unsigned int v);
     void NiMaterialResource_SetSource(unsigned int v);
     void NiMaterialResource_SetExtraData(unsigned int v);
     void NiMaterialResource_SetObjectType(unsigned int v);
@@ -410,7 +410,7 @@ struct GroupMap
     void NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_SetAt(const NiFixedString& kKey, GroupPtrArg val);
 };
 
-static inline unsigned int ReadRaw(S_00a8d8b0* s, void* dst, unsigned int total, unsigned int elem)
+static inline unsigned int ReadRaw(AdvancePosition_Class* s, void* dst, unsigned int total, unsigned int elem)
 {
     unsigned int sz = elem;
     unsigned int result = s->fn(s, dst, total, &sz, 1);
@@ -419,7 +419,7 @@ static inline unsigned int ReadRaw(S_00a8d8b0* s, void* dst, unsigned int total,
 }
 
 
-static __forceinline void ReadStr0(S_00a8d8b0* s, char* buf)
+static __forceinline void ReadStr0(AdvancePosition_Class* s, char* buf)
 {
     unsigned int len = 0;
     ReadRaw(s, &len, 4, 4);
@@ -433,7 +433,7 @@ static __forceinline void ReadStr0(S_00a8d8b0* s, char* buf)
         buf[len + 1] = 0;
     }
 }
-static __forceinline void ReadStr(S_00a8d8b0* s, char* buf)
+static __forceinline void ReadStr(AdvancePosition_Class* s, char* buf)
 {
     unsigned int len = 0;
     ReadRaw(s, &len, 4, 4);
@@ -488,7 +488,7 @@ class ShaderLib
     virtual void v88();
     virtual void v8c();
     virtual void v90();
-    virtual bool LoadShader(S_00a8d8b0* s, NiFixedString& name, void*& out, bool skip);
+    virtual bool LoadShader(AdvancePosition_Class* s, NiFixedString& name, void*& out, bool skip);
 
     int unk04;
     GroupMap m_kObjectGroups;
@@ -504,7 +504,7 @@ class ShaderLib
     int unk30;
     int m_iSlotCount;
 
-    bool NiGPUProgramCache_LoadEntry(S_00a8d8b0* kStream, bool& bDeprecated);
+    bool NiGPUProgramCache_LoadEntry(AdvancePosition_Class* kStream, bool& bDeprecated);
 };
 
 // The cache reader constructs strings in raw storage and releases them explicitly.
@@ -514,11 +514,11 @@ __declspec(nothrow) static __forceinline NiFixedString* ConstructCacheString(voi
 }
 
 // @fnv 0x00ee9cc0
-// src: XBOX_PDB 0x00ee9cc0
+// src: XBOX_RETAIL_PDB 0x00ee9cc0
 // pdb: NiGPUProgramCache::LoadEntry | NiGPUProgramCache.obj | retail, upstream name already matches, high
 // pdb params: kStream, bDeprecated
 // pdb locals: pkProgram, uiVersion, bSkip, pkDesc, kName, uiResCount, acBuffer, spOtherDesc, ui, uiValue, pkRes
-bool ShaderLib::NiGPUProgramCache_LoadEntry(S_00a8d8b0* kStream, bool& bDeprecated)
+bool ShaderLib::NiGPUProgramCache_LoadEntry(AdvancePosition_Class* kStream, bool& bDeprecated)
 {
     char buf[0x200];
     int version;
@@ -573,7 +573,7 @@ bool ShaderLib::NiGPUProgramCache_LoadEntry(S_00a8d8b0* kStream, bool& bDeprecat
             ReadStr(kStream, buf);
             void* t2Storage[sizeof(NiFixedString) / sizeof(void*)];
             NiFixedString& t2 = *ConstructCacheString(t2Storage, buf);
-            e->AssignReferencedString_00eea650(t2);
+            e->AssignReferencedString(t2);
             t2.~NiFixedString();
             ReadStr(kStream, buf);
             void* t3Storage[sizeof(NiFixedString) / sizeof(void*)];
@@ -592,7 +592,7 @@ bool ShaderLib::NiGPUProgramCache_LoadEntry(S_00a8d8b0* kStream, bool& bDeprecat
             t5.~NiFixedString();
             unsigned int v;
             ReadRaw(kStream, &v, 4, 4);
-            e->SetCreator_00eea540(v);
+            e->SetShaderProgramCreator(v);
             ReadRaw(kStream, &v, 4, 4);
             e->NiMaterialResource_SetSource(v);
             ReadRaw(kStream, &v, 4, 4);

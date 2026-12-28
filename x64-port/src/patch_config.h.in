@@ -1,0 +1,19 @@
+// Generated from patch_config.h.in by CMake. Do not include this file from a public header; it is a private build fact.
+#pragma once
+
+// Expands X(name, tier) once per enabled patch, in the order the options were declared.
+#define FNV64_PATCH_TABLE(X) @FNV64_PATCH_X@
+
+// True only when the build enabled a patch, for use in #if.
+#cmakedefine FNV64_PATCH_MEMORY
+#cmakedefine FNV64_PATCH_CLOCK
+#cmakedefine FNV64_PATCH_JOBS
+#cmakedefine FNV64_PATCH_AUDIO
+#cmakedefine FNV64_PATCH_RENDERER
+#cmakedefine FNV64_PATCH_VFS
+#cmakedefine FNV64_PATCH_CRASH_GUARD
+#cmakedefine FNV64_PATCH_SAVE_V2
+#cmakedefine FNV64_PATCH_FORMID_WIDE
+#cmakedefine FNV64_PATCH_LOAD_MANIFEST
+#cmakedefine FNV64_PATCH_PHYSICS_JOLT
+#cmakedefine FNV64_PATCH_PHYSICS_NATIVE

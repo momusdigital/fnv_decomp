@@ -12,27 +12,28 @@ void* __cdecl NiPSysInitialRotSpeedVarCtlr_GetRTTI()
 }
 
 void __cdecl NiPSysModifierCtlr_NiPSysModifierCtlr(void);
-extern int DAT_010c0e44;
+extern int NiPSysModifierFloatCtlr_vtable;
 
-struct FUN_00c32d80
+struct NiPSysModifierFloatCtlr_View
 {
-    FUN_00c32d80();
+    NiPSysModifierFloatCtlr_View();
 };
 
 // @fnv 0x00c32d80
+// src: XBOX_RETAIL_PDB 0x00c32d80
 // pdb: NiPSysModifierFloatCtlr::NiPSysModifierFloatCtlr | NiPSysModifierFloatCtlr.obj | retail, call graph, medium
 // pdb params: pcModifierName
-FUN_00c32d80::FUN_00c32d80()
+NiPSysModifierFloatCtlr_View::NiPSysModifierFloatCtlr_View()
 {
     NiPSysModifierCtlr_NiPSysModifierCtlr();
-    *(int*)this = (int)&DAT_010c0e44;
+    *(int*)this = (int)&NiPSysModifierFloatCtlr_vtable;
 }
 
 extern "C" void* NiPSysInitialRotSpeedVarCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012026d8 (old: g_012026d8)
 void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(void* p);
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* p);
 
-struct FUN_00c29f00_Array
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Array
 {
     void* unk00;
     void* unk04;
@@ -40,41 +41,41 @@ struct FUN_00c29f00_Array
     unsigned short unk0A;
     unsigned short unk0C;
     unsigned short unk0E;
-    void FUN_0096ad30(unsigned int size);
-    void FUN_0096ae90(unsigned int index, void** item);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int size);
+    void SetAt_0096ae90(unsigned int index, void** item);
 };
 
 // Grows the array if its count has reached capacity, then stores the item obtained from g_012026d8 at the current count.
 // @fnv 0x00c29f00
-// src: XBOX_PDB 0x00c29f00
+// src: XBOX_RETAIL_PDB 0x00c29f00
 // pdb: NiPSysInitialRotSpeedVarCtlr::GetViewerStrings | NiPSysInitialRotSpeedVarCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
-void __stdcall NiPSysInitialRotSpeedVarCtlr_GetViewerStrings(FUN_00c29f00_Array* pkStrings)
+void __stdcall NiPSysInitialRotSpeedVarCtlr_GetViewerStrings(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Array* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
     void* item = NiViewerStrings_NiGetViewerString_Title(NiPSysInitialRotSpeedVarCtlr_ms_RTTI);
     unsigned int count = pkStrings->unk0A;
     if (count >= pkStrings->unk08)
-        pkStrings->FUN_0096ad30(count + pkStrings->unk0E);
-    pkStrings->FUN_0096ae90(count, &item);
+        pkStrings->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(count + pkStrings->unk0E);
+    pkStrings->SetAt_0096ae90(count, &item);
 }
 
-extern "C" char DAT_010becbc;
+extern "C" char NiPSysInitialRotSpeedVarCtlr_vtable;
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
 struct SpawnedCtlr
 {
-    void FUN_00c32d80();
+    void NiPSysModifierFloatCtlr_View();
     virtual void v00();
 };
 
 struct SpawnedHost
 {
-    void FUN_00c32de0(SpawnedCtlr* obj, void* a1);
+    void CopyMemberData_00c32de0(SpawnedCtlr* obj, void* a1);
     SpawnedCtlr* CreateSpawnedCtlr(void* a1);
 };
 
-// Allocates a 0x40-byte SpawnedCtlr, initialises it and its vtable, passes it to FUN_00c32de0 with a1, and returns it.
+// Allocates a 0x40-byte SpawnedCtlr, initialises it and its vtable, passes it to CopyMemberData_00c32de0 with a1, and returns it.
 // @fnv 0x00c29eb0
 // pdb: NiPSysInitialRotSpeedVarCtlr::CreateClone | NiPSysInitialRotSpeedVarCtlr.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPSysInitialRotSpeedVarCtlr::IsEqual
@@ -85,14 +86,14 @@ SpawnedCtlr* SpawnedHost::CreateSpawnedCtlr(void* a1)
     SpawnedCtlr* obj = (SpawnedCtlr*)Object_DispatchCommandFour(0x40);
     if (obj != 0)
     {
-        obj->FUN_00c32d80();
-        *(void* volatile*)obj = &DAT_010becbc;
+        obj->NiPSysModifierFloatCtlr_View();
+        *(void* volatile*)obj = &NiPSysInitialRotSpeedVarCtlr_vtable;
     }
     else
     {
         obj = 0;
     }
-    this->FUN_00c32de0(obj, a1);
+    this->CopyMemberData_00c32de0(obj, a1);
     return obj;
 }
 
@@ -109,7 +110,7 @@ struct SpawnedFloat
     SpawnedFloat(float value) throw();
 };
 
-struct FUN_00c32da0_cls
+struct CreateSpawnedFloat_Class
 {
     virtual void vfn00();
     virtual void vfn01();
@@ -181,7 +182,7 @@ struct FUN_00c32da0_cls
 // pdb: NiPSysModifierFloatCtlr::CreatePoseInterpolator | NiPSysModifierFloatCtlr.obj | retail, object-file run extension, low
 // pdb params: usIndex
 // pdb locals: fValue
-void* FUN_00c32da0_cls::CreateSpawnedFloat(float unused)
+void* CreateSpawnedFloat_Class::CreateSpawnedFloat(float unused)
 {
     float value;
     this->FetchValue(&value);

@@ -25,8 +25,8 @@ class CombatWorldStateListNode : public BSSimpleList<UnsignedIdHandle*>
 class CombatGoal
 {
   public:
-    bool FUN_009843b0(class CombatStateValues* values);
-    BSSimpleList<UnsignedIdHandle*>* FUN_00717e50();  // declared for the original code (decl_variants.py)
+    bool IsActive(class CombatStateValues* values);
+    BSSimpleList<UnsignedIdHandle*>* GetPosition_00717e50();  // declared for the original code (decl_variants.py)
 
   public:
     enum COMBAT_GOAL

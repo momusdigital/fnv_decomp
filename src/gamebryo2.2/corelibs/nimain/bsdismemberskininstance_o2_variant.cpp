@@ -22,13 +22,13 @@ struct DismemberOperations : BSDismemberSkinInstance
     void AppendViewerStrings(NiTPrimitiveArray<char*>* strings);
 };
 
-extern int DAT_01069a84;
+extern int BSDismemberSkinInstance_vtable;
 inline void* __cdecl operator new(unsigned int, void* p)
 {
     return p;
 }
 // @fnv 0x00a6c8a0
-// src: EXE 0x00a6c8a0
+// src: XBOX_RETAIL_PDB 0x00a6c8a0
 // pdb: BSDismemberSkinInstance::CreateObject | BSDismemberSkinInstance.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 BSDismemberSkinInstance* BSDismemberSkinInstance_CreateObject()
@@ -49,7 +49,7 @@ BSDismemberSkinInstance* BSDismemberSkinInstance_CreateObject()
         p->uiPartitionDataArraySize = 0;
         p->pPartitionDataArray = 0;
         p->unk18 = -1;
-        *(void**)p = (void*)&DAT_01069a84;
+        *(void**)p = (void*)&BSDismemberSkinInstance_vtable;
         return p;
     }
     return 0;
@@ -122,13 +122,14 @@ static inline BSDismemberSkinInstance* InitializeDismember(BSDismemberSkinInstan
     p->unk24 = 0;
     p->unk28 = 0;
     p->unk30 = 0;
-    *(void**)p = &DAT_01069a84;
+    *(void**)p = &BSDismemberSkinInstance_vtable;
     p->uiPartitionDataArraySize = 0;
     p->pPartitionDataArray = 0;
     return p;
 }
 
 // @fnv 0x00a6c7c0
+// src: XBOX_RETAIL_PDB 0x00a6c7c0
 // pdb: BSDismemberSkinInstance::CreateClone | BSDismemberSkinInstance.obj | retail, vtable slot, high
 // pdb params: kCloning
 // pdb locals: uiBoneCount, bCloned, pkClone, pkSkinInstance, i
@@ -339,6 +340,7 @@ inline void A6C900BinaryStreamLoad(A6C900BinaryStream& kIstr, T* pValue, unsigne
 }
 
 // @fnv 0x00a6c900
+// src: XBOX_RETAIL_PDB 0x00a6c900
 // pdb: BSDismemberSkinInstance::LoadBinary | BSDismemberSkinInstance.obj | retail, vtable slot, high
 // pdb params: kStream
 // pdb locals: uicomponentSizes, ui
@@ -398,6 +400,7 @@ template <class T, class TAlloc> inline void NiTArray<T, TAlloc>::SetAt(unsigned
 extern NiRTTI g_kDismemberSkinRTTI;
 
 // @fnv 0x00a6cac0
+// src: XBOX_RETAIL_PDB 0x00a6cac0
 // pdb: BSDismemberSkinInstance::GetViewerStrings | BSDismemberSkinInstance.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: ui, strpartInfo
@@ -604,6 +607,7 @@ static inline void Swap32(BSDismemberSkinInstance::Partition& value)
     *p = _byteswap_ulong(in);
 }
 // @fnv 0x00a6c9c0
+// src: XBOX_RETAIL_PDB 0x00a6c9c0
 // pdb: BSDismemberSkinInstance::SaveBinary | BSDismemberSkinInstance.obj | retail, vtable slot, high
 // pdb params: kStream
 // pdb locals: i, pto, pfrom

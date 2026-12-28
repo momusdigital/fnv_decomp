@@ -25,7 +25,7 @@ class NiParticleMeshes : public NiParticles
     void Init();
     void* Delete(unsigned int flags);
     void UpdatePropertyState(NiPropertyState* parentState);
-    void FUN_00a59f90(NiUpdateData* UpdateData, int uFlags);
+    void NiAVObject_UpdateDownwardPass(NiUpdateData* UpdateData, int uFlags);
     void UpdateDownwardPassIfSelective(NiUpdateData& data);
     void RenderTarget(NiRenderer* renderer);
     void NiParticleMeshes_CopyMembers(NiParticleMeshes* object, void* arg);

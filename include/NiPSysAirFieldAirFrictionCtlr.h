@@ -7,5 +7,5 @@ class NiPSysAirFieldAirFrictionCtlr : public NiPSysModifierFloatCtlr
 {
 public:
     void CopyMemberData(NiPSysAirFieldAirFrictionCtlr*, CloningProcess&);
-    void GetTargetFloatValue_00c307d0(float& rfValue);
+    void GetAirFieldAirFriction(float& rfValue);
 };

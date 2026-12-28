@@ -86,7 +86,7 @@ static inline void extractPoints(const hkFourTransposedPoints& p, __m128* out)
 }
 
 // @fnv 0x00c9e400
-// src: HAVOK_SRC 0x00c9e400
+// src: XBOX_RETAIL_PDB 0x00c9e400
 // pdb: hkpShape::castRayBundleImpl | hkpShape.obj | retail, vtable slot, high
 // pdb params: input, output, mask
 // pdb locals: start, end, shapeInput, hit

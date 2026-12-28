@@ -21,7 +21,7 @@ struct CloningProcess
     NiTPointerMap<void*, void*>* m_pCloneMap;
 };
 // @fnv 0x00c2e610
-// src: XBOX_PDB 0x00c2e610
+// src: XBOX_RETAIL_PDB 0x00c2e610
 // pdb: NiPSysBombModifier::ProcessClone | NiPSysBombModifier.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: bCloned, pkClone, pkDest
@@ -42,13 +42,13 @@ void NiPSysBombModifier::ProcessClone_00c2e610(CloningProcess& kCloning)
 }
 
 // @fnv 0x00c2eaf0
-// src: XBOX_PDB 0x00c2eaf0
+// src: XBOX_RETAIL_PDB 0x00c2eaf0
 // pdb: NiPSysBombModifier::IsEqual | NiPSysBombModifier.obj | retail, object-file run extension, low
 // pdb params: pkObject
 // pdb locals: pkDest
-bool NiPSysBombModifier::IsEqual_00c2eaf0(NiObject* pkObject)
+bool NiPSysBombModifier::NiObject_IsEqual(NiObject* pkObject)
 {
-    if (!FUN_00c31830(pkObject))
+    if (!NiPSysModifier_IsEqual(pkObject))
         return false;
 
     NiPSysBombModifier* pkDest = (NiPSysBombModifier*)pkObject;
@@ -78,14 +78,14 @@ static inline void AddBombString(StrArr* strings, char* str)
     strings->SetAt(index, str);
 }
 
-namespace fnv_00c2ed00 {
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610* g_01202790;
-char* __cdecl NiViewerStrings_NiGetViewerString_Title(GlobalObjectO2_00a7b610*);
+namespace fnv_GetViewerStrings {
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2* g_kNiPSysBombModifierRTTI;
+char* __cdecl NiViewerStrings_NiGetViewerString_Title(ConstructRtti_GlobalObjectO2*);
 char* __cdecl NiGetViewerString_00a7d5e0(const char*, const char*);
 char* __cdecl NiGetViewerString_00a7d550(const char*, float);
 
-}  // namespace fnv_00c2ed00
+}  // namespace fnv_GetViewerStrings
 
 inline const char* NiPSysBombModifier::GetDecayTypeName(int e)
 {
@@ -119,17 +119,18 @@ inline const char* NiPSysBombModifier::GetSymmTypeName(int e)
 
 // Appends the base strings plus the bomb object name, axis, decay, deltaV, decay type and symmetry type to pkStrings.
 // @fnv 0x00c2ed00
+// src: XBOX_RETAIL_PDB 0x00c2ed00
 // pdb: NiPSysBombModifier::GetViewerStrings | NiPSysBombModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: pcDecayType, pcSymmType, pcBombObj
 void NiPSysBombModifier::AppendToStrings(StrArr* pkStrings)
 {
-    using namespace fnv_00c2ed00;
-    FUN_00c319e0(pkStrings);
+    using namespace fnv_GetViewerStrings;
+    NiPSysModifier_GetViewerStrings(pkStrings);
 
-    AddBombString(pkStrings, NiViewerStrings_NiGetViewerString_Title(g_01202790));
+    AddBombString(pkStrings, NiViewerStrings_NiGetViewerString_Title(g_kNiPSysBombModifierRTTI));
     AddBombString(pkStrings, NiGetViewerString_00a7d5e0("Bomb Object", m_pkBombObj ? ((NiAVObject*)m_pkBombObj)->m_kName.m_kHandle : "None"));
-    AddBombString(pkStrings, m_kBombAxis.GetViewerString_00a59af0("Bomb Axis"));
+    AddBombString(pkStrings, m_kBombAxis.NiPoint3_GetViewerString("Bomb Axis"));
     AddBombString(pkStrings, NiGetViewerString_00a7d550("Decay", m_fDecay));
     AddBombString(pkStrings, NiGetViewerString_00a7d550("DeltaV", m_fDeltaV));
     AddBombString(pkStrings, NiGetViewerString_00a7d5e0("Decay Type", GetDecayTypeName(m_eDecayType)));
@@ -202,14 +203,14 @@ void __fastcall SaveBombBinary(NiPSysBombModifier* modifier, void*, NiStream& kS
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_010c01ec;
-extern int DAT_011a946c;
-extern int DAT_011a9470;
-extern int DAT_011a9474;
+extern int NiPSysBombModifier_vtable;
+extern int g_kOBUnitX_011a946c;
+extern int g_fUnitXAxisY;
+extern int g_fUnitXAxisZ;
 // Calls the modifier base constructor for the manually allocated clone.
 struct ParticleModifierConstructor
 {
-    void FUN_00c31720() throw();
+    void Initialize() throw();
 };
 // Creates a bomb modifier and copies the base and derived state.
 // @fnv 0x00c2e570
@@ -223,12 +224,12 @@ NiObject* NiPSysBombModifier::MakeClone(CloningProcess& process)
     if (memory)
     {
         clone = (NiPSysBombModifier*)memory;
-        ((ParticleModifierConstructor*)clone)->FUN_00c31720();
-        *(void**)clone = &DAT_010c01ec;
+        ((ParticleModifierConstructor*)clone)->Initialize();
+        *(void**)clone = &NiPSysBombModifier_vtable;
         clone->m_pkBombObj = 0;
-        *(int*)&clone->m_kBombAxis.x = DAT_011a946c;
-        *(int*)&clone->m_kBombAxis.y = DAT_011a9470;
-        *(int*)&clone->m_kBombAxis.z = DAT_011a9474;
+        *(int*)&clone->m_kBombAxis.x = g_kOBUnitX_011a946c;
+        *(int*)&clone->m_kBombAxis.y = g_fUnitXAxisY;
+        *(int*)&clone->m_kBombAxis.z = g_fUnitXAxisZ;
         clone->m_fDecay = 0.0f;
         clone->m_fDeltaV = 0.0f;
         clone->m_eDecayType = 0;
@@ -323,11 +324,11 @@ struct Point3ParameterData
 
 // Applies velocity impulses to particles based on bomb direction, symmetry type, and distance decay over the elapsed time step.
 // @fnv 0x00c2e670
-// src: XBOX_PDB 0x00c2e670
+// src: XBOX_RETAIL_PDB 0x00c2e670
 // pdb: NiPSysBombModifier::Update | NiPSysBombModifier.obj | retail, object-file run extension, low
 // pdb params: fTime, pkData
 // pdb locals: kPosition, kDirection, kBombToPSys, kBomb, kInvPSys, kPSys, us, pkCurrentParticle, fStart, fEnd, kDir, fActiveTime, kForce, fDist, fDecay
-void NiPSysBombModifier::Update_00c2e670(float fTime, NiPSysData* pkData)
+void NiPSysBombModifier::NiPSysModifier_Update(float fTime, NiPSysData* pkData)
 {
     Point3ParameterData* pkInfo;
     (void)pkInfo;
@@ -351,8 +352,8 @@ void NiPSysBombModifier::Update_00c2e670(float fTime, NiPSysData* pkData)
         memcpy(&kBombToTarget, &((NiAVObject*)m_pkTarget)->m_kWorld, sizeof(kBombToTarget));
         float kTargetInvStorage[sizeof(NiTransform) / sizeof(float)];
         NiTransform& kTargetInv = *(NiTransform*)kTargetInvStorage;
-        ((const NiTransform&)kBombToTarget).FUN_004b4880(kTargetInv);
-        ((const NiTransform&)kTargetInv).FUN_0062c250(&kBombToTarget, kBombWorld);
+        ((const NiTransform&)kBombToTarget).Invert_004b4880(kTargetInv);
+        ((const NiTransform&)kTargetInv).Multiply_0062c250(&kBombToTarget, kBombWorld);
 
         kTargetCenter = kBombToTarget.m_Translate;
         kBombAxis = ((const NiMatrix3&)kBombToTarget.m_Rotate).operator*(m_kBombAxis);

@@ -3,7 +3,7 @@
 // src/havok/physics/vehicle/manager/hkpvehiclemanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/manager/hkpvehiclemanager.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-class FUN_00d1df70
+class hkReferencedObject_View
 {
   public:
     void removeReference();
@@ -13,25 +13,26 @@ class RefPtrArray
 {
     int m_iWordAt00;
     int m_iWordAt04;
-    FUN_00d1df70** m_items;
+    hkReferencedObject_View** m_items;
     int m_uiItemCount;
 
   public:
-    void Remove(FUN_00d1df70* pObj);
+    void Remove(hkReferencedObject_View* pObj);
 };
 
 // Finds pObj in m_items, removes it by moving the last element into its slot, decrements the count and releases a reference to pObj.
 // @fnv 0x00e426b0
+// src: XBOX_DEBUG_PDB 0x00e426b0
 // pdb: hkpVehicleManager::removeVehicle | hkpVehicleManager.obj | debug, vtable slot, medium
 // pdb params: vehicle
 // pdb locals: assertBuf, ostr
-void RefPtrArray::Remove(FUN_00d1df70* pObj)
+void RefPtrArray::Remove(hkReferencedObject_View* pObj)
 {
     int count = m_uiItemCount;
     int idx = 0;
     if (count > 0)
     {
-        FUN_00d1df70** ppItem = m_items;
+        hkReferencedObject_View** ppItem = m_items;
         for (; idx < count; idx++, ppItem++)
         {
             if (*ppItem == pObj)
@@ -99,6 +100,7 @@ struct E426F0Container
 };
 
 // @fnv 0x00e426f0
+// src: XBOX_RETAIL_PDB 0x00e426f0
 // pdb: hkpVehicleManager::addVehicle | hkpVehicleManager.obj | retail, vtable slot, high
 // pdb params: vehicle
 // pdb locals: assertBuf, ostr
@@ -108,7 +110,7 @@ void E426F0Container::AddObject(E426F0Object* vehicle)
     E426F0ObjectArray_AddBack(m_kTrackedObjects, vehicle);
 }
 
-namespace fnv_00e42740 {
+namespace fnv_hkpVehicleManager {
 struct E42740Allocator
 {
     virtual void unk00();
@@ -161,24 +163,25 @@ struct E42740ObjectArrayPolicy
     static __forceinline void destroy(hkArrayBase<E42740ReferencedObject*>& self) { E42740ObjectArray_destroy(self); }
 };
 
-class FUN_00e42740 : public E42740ReferencedObject
+class hkpVehicleManager : public E42740ReferencedObject
 {
   public:
-    virtual ~FUN_00e42740() throw();
+    virtual ~hkpVehicleManager() throw();
 
     hkArray<E42740ReferencedObject*, E42740ObjectArrayPolicy> m_kTrackedObjects;
 };
 
 // Destructor releases the reference held on each object in the array before the array is destroyed.
 // @fnv 0x00e42740
+// src: XBOX_RETAIL_PDB 0x00e42740
 // pdb: hkpVehicleManager::~hkpVehicleManager | hkpVehicleManager.obj | retail, object-file gap fill, high
-FUN_00e42740::~FUN_00e42740() throw()
+hkpVehicleManager::~hkpVehicleManager() throw()
 {
     int numObjects = m_kTrackedObjects.m_iElementCount;
     for (int i = 0; i < numObjects; i++)
         m_kTrackedObjects.m_data[i]->removeReference();
 }
-}  // namespace fnv_00e42740
+}  // namespace fnv_hkpVehicleManager
 
 struct E426F0Allocator
 {
@@ -251,7 +254,7 @@ struct LocalArray
     void* m_initialBuffer;
 };
 
-struct FUN_00e427b0_cls
+struct hkpVehicleManager_View
 {
     int unk00;
     int unk04;
@@ -261,12 +264,13 @@ struct FUN_00e427b0_cls
     void ProcessItems(ParamObj* stepInfo);
 };
 
-// Iterates m_items, resizing a temporary buffer to each item's m_1c->m_20, calls sub_e37940, v10 and sub_e39030, then frees the buffer.
+// Iterates m_items, resizing a temporary buffer to each item's m_1c->m_20, calls updateBeforeCollisionDetection, v10 and stepVehicleUsingWheelCollideOutput, then frees the buffer.
 // @fnv 0x00e427b0
+// src: XBOX_RETAIL_PDB 0x00e427b0
 // pdb: hkpVehicleManager::stepVehicles | hkpVehicleManager.obj | retail, vtable slot, high
 // pdb params: stepInfo
 // pdb locals: cdInfo
-void FUN_00e427b0_cls::ProcessItems(ParamObj* stepInfo)
+void hkpVehicleManager_View::ProcessItems(ParamObj* stepInfo)
 {
     LocalArray buffer;
     buffer.m_data = 0;

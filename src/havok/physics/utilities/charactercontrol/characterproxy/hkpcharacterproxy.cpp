@@ -1,7 +1,7 @@
 // Keep the original intrinsic storage: additional union aliases change MSVC's alias analysis.
 #ifndef _INCLUDED_MM2
 #define _INCLUDED_MM2
-// Exe 0x00cacaa0 FUN_00cacaa0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cacaa0 linearCast: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -70,10 +70,10 @@ __forceinline void hkVector4::setCross(const hkVector4& a,const hkVector4& b) {
     LocalM128 q = _mm_mul_ps(_mm_shuffle_ps(a.m_vComponents,a.m_vComponents,0xd2),_mm_shuffle_ps(b.m_vComponents,b.m_vComponents,0xc9));
     m_vComponents = _mm_sub_ps(p,q);
 }
-extern const LocalM128 DAT_01017d10;
+extern const LocalM128 absMask_01017d10;
 static __forceinline int VectorEquals3(const hkVector4& a,const hkVector4& b,float epsilon) {
     LocalM128 delta = _mm_sub_ps(a.m_vComponents,b.m_vComponents);
-    LocalM128 magnitude = _mm_and_ps(delta,DAT_01017d10);
+    LocalM128 magnitude = _mm_and_ps(delta,absMask_01017d10);
     return (_mm_movemask_ps(_mm_cmple_ps(magnitude,_mm_set_ps1(epsilon))) & 7) == 7;
 }
 
@@ -90,16 +90,16 @@ static __forceinline int VectorEquals3(const hkVector4& a,const hkVector4& b,flo
 // src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00cad480_Class {
+struct fireContactAdded_Class {
     void __thiscall hkpCharacterProxy_fireContactAdded(void* point);
 };
 
 // Iterates the proxy list at this+0x80 in reverse and calls each proxy's third virtual method with this and arg.
 // @fnv 0x00cad480
-// src: HAVOK_LIB 0x00cad480
+// src: XBOX_RETAIL_PDB 0x00cad480
 // pdb: hkpCharacterProxy::fireContactAdded | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: point
-void __thiscall FUN_00cad480_Class::hkpCharacterProxy_fireContactAdded(void* point)
+void __thiscall fireContactAdded_Class::hkpCharacterProxy_fireContactAdded(void* point)
 {
     int count = *(int*)((char*)this + 0x84);
     for (--count; count >= 0; --count) {
@@ -108,14 +108,14 @@ void __thiscall FUN_00cad480_Class::hkpCharacterProxy_fireContactAdded(void* poi
     }
 }
 
-struct S_00cad440;
+struct fireConstraintsProcessed_Class;
 
-struct S_00cad440_Listener {
+struct hkpCharacterProxy_Listener {
     virtual void unk0();
-    virtual void Notify(S_00cad440* src, void* a, void* b);
+    virtual void Notify(fireConstraintsProcessed_Class* src, void* a, void* b);
 };
 
-struct S_00cad440 {
+struct fireConstraintsProcessed_Class {
     int unk0;
     int unk4;
     int unk8;
@@ -148,17 +148,17 @@ struct S_00cad440 {
     int unk74;
     int unk78;
     int unk7C;
-    S_00cad440_Listener** unk80;
+    hkpCharacterProxy_Listener** unk80;
     int unk84;
     void hkpCharacterProxy_fireConstraintsProcessed(void* manifold, void* input);
 };
 
 // Iterates the listener array backwards from unk84 and calls Notify(this, a, b) on each listener.
 // @fnv 0x00cad440
-// src: HAVOK_LIB 0x00cad440
+// src: XBOX_RETAIL_PDB 0x00cad440
 // pdb: hkpCharacterProxy::fireConstraintsProcessed | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: manifold, input
-void S_00cad440::hkpCharacterProxy_fireConstraintsProcessed(void* manifold, void* input)
+void fireConstraintsProcessed_Class::hkpCharacterProxy_fireConstraintsProcessed(void* manifold, void* input)
 {
     for (int i = unk84 - 1; i >= 0; i--)
         unk80[i]->Notify(this, manifold, input);
@@ -214,7 +214,7 @@ struct CAD4C0Owner {
 
 // Calls notify(this, data) on each listener in reverse order, from the last index down to zero.
 // @fnv 0x00cad4c0
-// src: HAVOK_LIB 0x00cad4c0
+// src: XBOX_RETAIL_PDB 0x00cad4c0
 // pdb: hkpCharacterProxy::fireContactRemoved | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: point
 void CAD4C0Owner::hkpCharacterProxy_fireContactRemoved(void* point)
@@ -223,7 +223,7 @@ void CAD4C0Owner::hkpCharacterProxy_fireContactRemoved(void* point)
         m_kListeners[i]->notify(this, point);
 }
 
-struct FUN_00cad6f0_class
+struct RemoveItem_Class
 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
@@ -235,7 +235,7 @@ struct FUN_00cad6f0_class
 };
 // Finds item in items, decrements itemCount, and moves the last entry into the removed slot.
 // @fnv 0x00cad6f0
-void FUN_00cad6f0_class::RemoveItem(void* item)
+void RemoveItem_Class::RemoveItem(void* item)
 {
     int index = 0;
     int count = itemCount;
@@ -261,22 +261,22 @@ found:
     }
 }
 
-struct FUN_00cade20_Class
+struct integrateImplementation_Class
 {
     void __thiscall hkpCharacterProxy_integrateImplementation(int, int, int, int, int, int);
 };
 
-struct FUN_00cafbd0_Class
+struct hkpCharacterProxy_integrateWithCollectors_Class
 {
     void __thiscall hkpCharacterProxy_integrateWithCollectors(int first, int second, int third, int fourth);
 };
 
-// Forwards the four arguments to FUN_00cade20 with two trailing zero arguments.
+// Forwards the four arguments to integrateImplementation with two trailing zero arguments.
 // @fnv 0x00cafbd0
 // src: HAVOK_LIB 0x00cafbd0
-void __thiscall FUN_00cafbd0_Class::hkpCharacterProxy_integrateWithCollectors(int first, int second, int third, int fourth)
+void __thiscall hkpCharacterProxy_integrateWithCollectors_Class::hkpCharacterProxy_integrateWithCollectors(int first, int second, int third, int fourth)
 {
-    ((FUN_00cade20_Class*)this)->hkpCharacterProxy_integrateImplementation(first, second, third, fourth, 0, 0);
+    ((integrateImplementation_Class*)this)->hkpCharacterProxy_integrateImplementation(first, second, third, fourth, 0, 0);
 }
 
 struct FNVAllocator {
@@ -312,7 +312,7 @@ struct FNVOwner {
 };
 // Ensures the buffers exist, stores value into the first empty element slot or appends it, growing the array when full.
 // @fnv 0x00c9c5b0
-// src: HAVOK_LIB 0x00c9c5b0
+// src: XBOX_RETAIL_PDB 0x00c9c5b0
 // pdb: hkpEntity::addEntityListener | hkpEntity.obj | retail, upstream name already matches, high
 // pdb params: el
 // pdb locals: assertBuf, ostr
@@ -337,27 +337,28 @@ void FNVOwner::hkpEntity_addEntityListener(int el) {
     ++array.size;
 }
 
-namespace fnv_00cac120 {
+namespace fnv_ScalarDeletingDestructor {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00cac120_cls {
+struct ScalarDeletingDestructor_Class {
     int unk00;
     unsigned short m_uSize;
     unsigned short m_u06;
 
-    void FUN_00cadb00();
+    void hkpCharacterProxy_Class();
 
-    FUN_00cac120_cls* FUN_00cac120(unsigned char acFlags);
+    ScalarDeletingDestructor_Class* ScalarDeletingDestructor(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
-// Calls FUN_00cadb00, then if bit 0 of acFlags is set frees this through the allocator from FUN_00c85750 using m_uSize, and returns this.
+// Calls hkpCharacterProxy_Class, then if bit 0 of acFlags is set frees this through the allocator from hkMemoryRouter_getInstance using m_uSize, and returns this.
 // @fnv 0x00cac120
+// src: EXE 0x00cac120
 // pdb: ahkpCharacterProxy::`scalar deleting destructor' | bhkCharacterProxy.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00cac120_cls* FUN_00cac120_cls::FUN_00cac120(unsigned char acFlags)
+ScalarDeletingDestructor_Class* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned char acFlags)
 {
-    FUN_00cadb00();
+    hkpCharacterProxy_Class();
     if (acFlags & 1) {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -365,30 +366,30 @@ FUN_00cac120_cls* FUN_00cac120_cls::FUN_00cac120(unsigned char acFlags)
     }
     return this;
 }
-}  // namespace fnv_00cac120
+}  // namespace fnv_ScalarDeletingDestructor
 
 extern __declspec(thread) int g_tlsMemContext;
 
-struct S_00cac150_Scope {
+struct ClearItems_Scope {
     int m_oldContext;
-    S_00cac150_Scope(int ctx) {
+    ClearItems_Scope(int ctx) {
         m_oldContext = g_tlsMemContext;
         g_tlsMemContext = ctx;
     }
-    ~S_00cac150_Scope() {
+    ~ClearItems_Scope() {
         g_tlsMemContext = m_oldContext;
     }
 };
 
-struct S_00cac150_Item1 {
-    void removeEntityListener_00c9c670(void* arg);
+struct hkpEntity_Item1 {
+    void hkpEntity_removeEntityListener(void* arg);
 };
 
-struct S_00cac150_Item2 {
+struct hkpPhantom_Item2 {
     void RemoveListener(void* arg);
 };
 
-struct S_00cac150 {
+struct ClearItems_Class {
     int unk00;
     int unk04;
     int m_arg1;
@@ -424,10 +425,10 @@ struct S_00cac150 {
     int unk80;
     int unk84;
     int unk88;
-    S_00cac150_Item1** m_items1;
+    hkpEntity_Item1** m_items1;
     int m_count1;
     int unk94;
-    S_00cac150_Item2** m_items2;
+    hkpPhantom_Item2** m_items2;
     int m_count2;
 
     void ClearItems();
@@ -437,10 +438,10 @@ struct S_00cac150 {
 // @fnv 0x00cac150
 // pdb: ahkpCharacterProxy::RemoveEntityListeners | bhkCharacterProxy.obj | retail, object-file run extension, low
 // pdb locals: tempMemContext, i, j
-void S_00cac150::ClearItems() {
-    S_00cac150_Scope scope(16);
+void ClearItems_Class::ClearItems() {
+    ClearItems_Scope scope(16);
     for (int i = 0; i < m_count1; ++i) {
-        m_items1[i]->removeEntityListener_00c9c670(&m_arg1);
+        m_items1[i]->hkpEntity_removeEntityListener(&m_arg1);
     }
     m_count1 = 0;
 
@@ -476,16 +477,16 @@ struct CpuObject {
     unsigned int hkpCharacterProxy_getPosition();
 };
 // @fnv 0x00cac910
-// src: XBOX_PDB 0x00cac910
+// src: XBOX_DEBUG_PDB 0x00cac910
 // pdb: hkpCharacterProxy::getPosition | hkpCharacterProxy.obj | debug, upstream name already matches, high
 unsigned int CpuObject::hkpCharacterProxy_getPosition()
 {
     return value->value + 48u;
 }
 
-extern float DAT_0101e2bc;
+extern float kFloat_0p1_0101e2bc;
 
-struct FUN_00cacf10_cls {
+struct findSurface_Class {
     int unk00; int unk04; int unk08; int unk0C;
     int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C;
@@ -507,12 +508,12 @@ struct ArgminState {
 };
 
 // @fnv 0x00cacf10
-// src: COMMUNITY 0x00cacf10
+// src: XBOX_RETAIL_PDB 0x00cacf10
 // pdb: hkpCharacterProxy::findSurface | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: info
-int FUN_00cacf10_cls::hkpCharacterProxy_findSurface(void* info) {
+int findSurface_Class::hkpCharacterProxy_findSurface(void* info) {
     ArgminState s;
-    s.best = DAT_0101e2bc;
+    s.best = kFloat_0p1_0101e2bc;
     s.idx = -1;
     int i = 0;
     if (m_78 <= 0) {
@@ -566,7 +567,7 @@ struct BhkElem {
 };
 
 struct BhkTarget {
-    void removeEntityListener_00c9c670(void* v);
+    void hkpEntity_removeEntityListener(void* v);
 };
 
 struct BhkProxy {
@@ -611,6 +612,7 @@ struct BhkProxy {
 
 // Notifies arg1, then removes matching elements and the id entry from the proxy's arrays, compacting both.
 // @fnv 0x00cad740
+// src: XBOX_RETAIL_PDB 0x00cad740
 // pdb: hkpCharacterProxy::entityRemovedCallback | hkpCharacterProxy.obj | retail, vtable slot, high
 // pdb params: entity
 // pdb locals: assertBuf, ostr
@@ -621,7 +623,7 @@ void BhkProxy::RemoveTarget(BhkTarget* entity)
         pProxy = (void*)this;
     else
         pProxy = (void*)0;
-    entity->removeEntityListener_00c9c670(pProxy);
+    entity->hkpEntity_removeEntityListener(pProxy);
 
     for (int i = m_uiItemCount - 1; i >= 0; i--) {
         BhkShape* p = m_elements[i].p;
@@ -658,7 +660,7 @@ void BhkProxy::RemoveTarget(BhkTarget* entity)
         m_ids[idx] = m_ids[c];
 }
 
-struct FUN_00cad900_arg {
+struct hkpCharacterProxy_arg {
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -672,11 +674,11 @@ struct FUN_00cad900_arg {
 };
 
 extern "C" int __cdecl hkStatisticsCollector_getAllocatedSize(int p, int size);
-extern "C" char str_010c8444[];
-extern "C" char str_010c8450[];
-extern "C" char str_010c8460[];
+extern "C" char str_ListnrPntr[];
+extern "C" char str_OverlapsPntr[];
+extern "C" char str_Manifold[];
 
-struct FUN_00cad900_cls {
+struct calcContentStatistics_Class {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -719,37 +721,37 @@ struct FUN_00cad900_cls {
     int m9c;
     int ma0;
 
-    void hkpCharacterProxy_calcContentStatistics(FUN_00cad900_arg* collector, int cls);
+    void hkpCharacterProxy_calcContentStatistics(hkpCharacterProxy_arg* collector, int cls);
 };
 
 // @fnv 0x00cad900
-// src: XBOX_PDB 0x00cad900
+// src: XBOX_RETAIL_PDB 0x00cad900
 // pdb: hkpCharacterProxy::calcContentStatistics | hkpCharacterProxy.obj | retail, string-set bridge, high
 // pdb params: collector, cls
-void FUN_00cad900_cls::hkpCharacterProxy_calcContentStatistics(FUN_00cad900_arg* collector, int cls) {
+void calcContentStatistics_Class::hkpCharacterProxy_calcContentStatistics(hkpCharacterProxy_arg* collector, int cls) {
     if ((m7c & 0x80000000u) == 0 || collector->flag10 != 0) {
         int p = m74;
         int r = hkStatisticsCollector_getAllocatedSize(p, (m7c & 0x3fffffff) * 0x70);
-        collector->v05(3, (const char*)str_010c8460, m74, m78 * 0x70, r);
+        collector->v05(3, (const char*)str_Manifold, m74, m78 * 0x70, r);
     }
     if ((m94 & 0x80000000u) == 0 || collector->flag10 != 0) {
         int p = m8c;
         int r = hkStatisticsCollector_getAllocatedSize(p, (m94 & 0x3fffffff) * 4);
-        collector->v05(3, (const char*)str_010c8450, m8c, m90 * 4, r);
+        collector->v05(3, (const char*)str_OverlapsPntr, m8c, m90 * 4, r);
     }
     if ((ma0 & 0x80000000u) == 0 || collector->flag10 != 0) {
         int p = m98;
         int r = hkStatisticsCollector_getAllocatedSize(p, (ma0 & 0x3fffffff) * 4);
-        collector->v05(3, (const char*)str_010c8460, m98, m9c * 4, r);
+        collector->v05(3, (const char*)str_Manifold, m98, m9c * 4, r);
     }
     if ((m88 & 0x80000000u) == 0 || collector->flag10 != 0) {
         int p = m80;
         int r = hkStatisticsCollector_getAllocatedSize(p, (m88 & 0x3fffffff) * 4);
-        collector->v05(3, (const char*)str_010c8444, m80, m84 * 4, r);
+        collector->v05(3, (const char*)str_ListnrPntr, m80, m84 * 4, r);
     }
 }
 
-namespace fnv_00cada30 {
+namespace fnv_addCharacterProxyListener {
 
 struct PtrList {
     void** m_data;
@@ -760,7 +762,7 @@ struct PtrList {
 hkMemoryRouter* hkMemoryRouter_getInstance();
 void ResizeAudioStream(void* mem, PtrList* array, unsigned int sizeElem);
 
-struct FUN_00cada30_cls {
+struct addCharacterProxyListener_Class {
     int unk00;
 
     void hkpCharacterProxy_addCharacterProxyListener(void* cpl);
@@ -772,7 +774,7 @@ struct FUN_00cada30_cls {
 // pdb: hkpCharacterProxy::addCharacterProxyListener | hkpCharacterProxy.obj | retail, object-file gap fill, high
 // pdb params: cpl
 // pdb locals: assertBuf, ostr
-void FUN_00cada30_cls::hkpCharacterProxy_addCharacterProxyListener(void* cpl)
+void addCharacterProxyListener_Class::hkpCharacterProxy_addCharacterProxyListener(void* cpl)
 {
     PtrList* list = (PtrList*)((char*)this + 0x80);
     hkMemoryRouter* pAllocHolder = hkMemoryRouter_getInstance();
@@ -786,20 +788,20 @@ void FUN_00cada30_cls::hkpCharacterProxy_addCharacterProxyListener(void* cpl)
     }
     list->m_uiItemCount++;
 }
-}  // namespace fnv_00cada30
+}  // namespace fnv_addCharacterProxyListener
 
-extern char str_0102f13c[];
-extern char DAT_0104e3d0[];
-extern char DAT_010c84a4[];
-extern char DAT_010c8488[];
-extern char DAT_010c8470[];
+extern char hkpEntityListener_vtable[];
+extern char hkpPhantomListener_vtable[];
+extern char hkpCharacterProxy_vtable_010c84a4[];
+extern char hkpCharacterProxy_vtable_010c8488[];
+extern char hkpCharacterProxy_vtable[];
 
-struct FUN_00cad500_Class
+struct updateFromCinfo_Class_00cad500
 {
     void __thiscall hkpCharacterProxy_updateFromCinfo(void* info);
 };
 
-struct FUN_00cada70_cls
+struct hkpCharacterProxy_Class_00cada70
 {
     void* m_vtbl;
     unsigned char unk04[2];
@@ -844,22 +846,22 @@ struct FUN_00cada70_cls
     unsigned int m_9c;
     unsigned int m_a0;
 
-    FUN_00cada70_cls* hkpCharacterProxy_ctor(void* info);
+    hkpCharacterProxy_Class_00cada70* hkpCharacterProxy_ctor(void* info);
 };
 
-// Initialises the object's vtable, pointers and numeric fields, then calls FUN_00cad500 with a1 and returns this.
+// Initialises the object's vtable, pointers and numeric fields, then calls updateFromCinfo with a1 and returns this.
 // @fnv 0x00cada70
 // src: XBOX_RETAIL_PDB 0x00cada70
 // pdb: hkpCharacterProxy::hkpCharacterProxy | hkpCharacterProxy.obj | retail, object-file gap fill, high
 // pdb params: info
-FUN_00cada70_cls* FUN_00cada70_cls::hkpCharacterProxy_ctor(void* info)
+hkpCharacterProxy_Class_00cada70* hkpCharacterProxy_Class_00cada70::hkpCharacterProxy_ctor(void* info)
 {
     *(unsigned short volatile*)&m_06 = 1;
-    *(void* volatile*)&m_08 = str_0102f13c;
-    *(void* volatile*)&m_0c = DAT_0104e3d0;
-    *(void* volatile*)&m_vtbl = DAT_010c84a4;
-    *(void* volatile*)&m_08 = DAT_010c8488;
-    *(void* volatile*)&m_0c = DAT_010c8470;
+    *(void* volatile*)&m_08 = hkpEntityListener_vtable;
+    *(void* volatile*)&m_0c = hkpPhantomListener_vtable;
+    *(void* volatile*)&m_vtbl = hkpCharacterProxy_vtable_010c84a4;
+    *(void* volatile*)&m_08 = hkpCharacterProxy_vtable_010c8488;
+    *(void* volatile*)&m_0c = hkpCharacterProxy_vtable;
     *(unsigned int volatile*)&m_30 = 0;
     *(unsigned int volatile*)&m_74 = 0;
     *(unsigned int volatile*)&m_78 = 0;
@@ -871,14 +873,14 @@ FUN_00cada70_cls* FUN_00cada70_cls::hkpCharacterProxy_ctor(void* info)
     *(unsigned int volatile*)&m_8c = 0;
     *(unsigned int volatile*)&m_90 = 0;
     *(unsigned int volatile*)&m_a0 = 0x80000000u;
-    FUN_00cad500_Class* self = (FUN_00cad500_Class*)this;
+    updateFromCinfo_Class_00cad500* self = (updateFromCinfo_Class_00cad500*)this;
     m_98 = 0;
     m_9c = 0;
     self->hkpCharacterProxy_updateFromCinfo(info);
     return this;
 }
 
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 
 
 namespace Memory289 {extern "C" hkMemoryRouter* hkMemoryRouter_getInstance() throw();}
@@ -886,9 +888,9 @@ namespace Memory289 {extern "C" hkMemoryRouter* hkMemoryRouter_getInstance() thr
 
 // Keep these implementations inline while using the shared class layouts.
 __declspec(nothrow) __forceinline hkpCdPointCollector::hkpCdPointCollector()
-    : m_earlyOutDistance(DAT_0104da48) {}
+    : m_earlyOutDistance(g_D2E9B0MaxDistance_0104da48) {}
 __declspec(nothrow) __forceinline hkpCdPointCollector::~hkpCdPointCollector() {}
-__forceinline void hkpCdPointCollector::reset() { m_earlyOutDistance=DAT_0104da48; }
+__forceinline void hkpCdPointCollector::reset() { m_earlyOutDistance=g_D2E9B0MaxDistance_0104da48; }
 __declspec(nothrow) __forceinline ContactArray289::ContactArray289()
     : data(local), count(0), capacity(0x80000008) {}
 __declspec(nothrow) __forceinline ContactArray289::~ContactArray289() {
@@ -900,7 +902,7 @@ __declspec(nothrow) __forceinline ContactArray289::~ContactArray289() {
 
 __declspec(nothrow) inline hkpAllCdPointCollector::hkpAllCdPointCollector() {}
 __declspec(nothrow) __forceinline hkpAllCdPointCollector::~hkpAllCdPointCollector() {}
-inline void hkpAllCdPointCollector::reset() {m_hits.count=0;m_earlyOutDistance=DAT_0104da48;}
+inline void hkpAllCdPointCollector::reset() {m_hits.count=0;m_earlyOutDistance=g_D2E9B0MaxDistance_0104da48;}
 struct Query289 {
  __declspec(nothrow) void hkpCharacterProxy_integrateImplementation(void*,void*,hkpCdPointCollector*,hkpCdPointCollector*,unsigned,unsigned) throw();
  void CollectAllContactPoints(void*,void*);
@@ -918,79 +920,79 @@ extern "C" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
 extern "C" LocalM128 _mm_sqrt_ss(LocalM128 a);
 extern "C" void _mm_store_ss(float* p, LocalM128 a);
 
-extern float DAT_0104da4c;
+extern float LC_EPS;
 
 
 
-struct S00cacaa0_Base {
+struct hkpCharacterProxy_Base {
     unsigned int f00, f04, f08, f0c, f10, f14;
     hkVector4 v20;
     hkVector4 v30;
     hkVector4 v40;
 };
 
-struct S00cacaa0_Src : S00cacaa0_Base {
+struct hkpCharacterProxy_Src : hkpCharacterProxy_Base {
     unsigned int unk50; unsigned int unk54; unsigned int unk58; unsigned int unk5c; unsigned int unk60; unsigned int unk64; unsigned int unk68; unsigned int unk6c;
     unsigned int f70;
 };
 
-struct S00cacaa0_Input : S00cacaa0_Base {
+struct hkpCharacterProxy_Input : hkpCharacterProxy_Base {
     hkVector4 v50;
     float f60;
     float f64;
     unsigned int f68;
-    S00cacaa0_Input() { f04 = 0; f60 = DAT_0104da4c; }
+    hkpCharacterProxy_Input() { f04 = 0; f60 = LC_EPS; }
 };
 
-struct S00cacaa0_Shape {
+struct hkpCharacterProxy_Shape {
     unsigned int unk00, unk04, unk08;
     unsigned int m_type;
 };
 
-struct S00cacaa0_Coll {
-    S00cacaa0_Shape* m_pCollisionShape;
+struct hkpCharacterProxy_Coll {
+    hkpCharacterProxy_Shape* m_pCollisionShape;
 };
 
-typedef void (__cdecl *S00cacaa0_Fn)(S00cacaa0_Coll* a, S00cacaa0_Coll* b, S00cacaa0_Input* in, void* c, void* d);
+typedef void (__cdecl *linearCast_Fn)(hkpCharacterProxy_Coll* a, hkpCharacterProxy_Coll* b, hkpCharacterProxy_Input* in, void* c, void* d);
 
-struct S00cacaa0_Entry {
-    S00cacaa0_Fn m_fn;
+struct hkpCharacterProxy_Entry {
+    linearCast_Fn m_fn;
     unsigned int unk04, unk08, unk0c, unk10;
 };
 
-struct S00cacaa0_Disp {
+struct hkpCharacterProxy_Disp {
     unsigned int unk000; unsigned int unk004; unsigned int unk008; unsigned int unk00c; unsigned int unk010; unsigned int unk014; unsigned int unk018; unsigned int unk01c; unsigned int unk020; unsigned int unk024; unsigned int unk028; unsigned int unk02c; unsigned int unk030; unsigned int unk034; unsigned int unk038; unsigned int unk03c; unsigned int unk040; unsigned int unk044; unsigned int unk048; unsigned int unk04c; unsigned int unk050; unsigned int unk054; unsigned int unk058; unsigned int unk05c; unsigned int unk060; unsigned int unk064; unsigned int unk068; unsigned int unk06c; unsigned int unk070; unsigned int unk074; unsigned int unk078; unsigned int unk07c; unsigned int unk080; unsigned int unk084; unsigned int unk088; unsigned int unk08c; unsigned int unk090; unsigned int unk094; unsigned int unk098; unsigned int unk09c; unsigned int unk0a0; unsigned int unk0a4; unsigned int unk0a8; unsigned int unk0ac; unsigned int unk0b0; unsigned int unk0b4; unsigned int unk0b8; unsigned int unk0bc; unsigned int unk0c0; unsigned int unk0c4; unsigned int unk0c8; unsigned int unk0cc; unsigned int unk0d0; unsigned int unk0d4; unsigned int unk0d8; unsigned int unk0dc; unsigned int unk0e0; unsigned int unk0e4; unsigned int unk0e8; unsigned int unk0ec; unsigned int unk0f0; unsigned int unk0f4; unsigned int unk0f8; unsigned int unk0fc; unsigned int unk100; unsigned int unk104; unsigned int unk108; unsigned int unk10c; unsigned int unk110; unsigned int unk114; unsigned int unk118; unsigned int unk11c; unsigned int unk120; unsigned int unk124; unsigned int unk128; unsigned int unk12c; unsigned int unk130; unsigned int unk134; unsigned int unk138; unsigned int unk13c; unsigned int unk140; unsigned int unk144; unsigned int unk148; unsigned int unk14c; unsigned int unk150; unsigned int unk154; unsigned int unk158; unsigned int unk15c; unsigned int unk160; unsigned int unk164; unsigned int unk168; unsigned int unk16c; unsigned int unk170; unsigned int unk174; unsigned int unk178; unsigned int unk17c; unsigned int unk180; unsigned int unk184; unsigned int unk188; unsigned int unk18c; unsigned int unk190; unsigned int unk194; unsigned int unk198; unsigned int unk19c;
     unsigned char m_table[64][32];
 };
 
-struct S00cacaa0_World {
+struct hkpWorld_World {
     unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1c; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2c; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3c; unsigned int unk40; unsigned int unk44; unsigned int unk48; unsigned int unk4c; unsigned int unk50; unsigned int unk54; unsigned int unk58; unsigned int unk5c; unsigned int unk60; unsigned int unk64; unsigned int unk68; unsigned int unk6c; unsigned int unk70; unsigned int unk74;
-    S00cacaa0_Src* m_src;
+    hkpCharacterProxy_Src* m_src;
     unsigned int unk7c;
-    S00cacaa0_Disp* m_disp;
-    void hkpWorld_linearCast(S00cacaa0_Coll* collA, float* b, void* castCollector, void* startPointCollector);
+    hkpCharacterProxy_Disp* m_disp;
+    void hkpWorld_linearCast(hkpCharacterProxy_Coll* collA, float* b, void* castCollector, void* startPointCollector);
 };
 
-struct S00cacaa0_Agent {
+struct hkpCharacterProxy_Agent {
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0c();
     virtual void v10();
-    virtual void v14(S00cacaa0_Coll* a, S00cacaa0_Coll* b, S00cacaa0_Input* in, void* c, void* d);
+    virtual void v14(hkpCharacterProxy_Coll* a, hkpCharacterProxy_Coll* b, hkpCharacterProxy_Input* in, void* c, void* d);
 };
 
-struct S00cacaa0_Pair {
-    S00cacaa0_Agent* m_pCollisionAgent;
-    S00cacaa0_Coll* m_coll;
+struct hkpCharacterProxy_Pair {
+    hkpCharacterProxy_Agent* m_pCollisionAgent;
+    hkpCharacterProxy_Coll* m_coll;
 };
 
-struct S00cacaa0_Arr {
+struct hkpCharacterProxy_Arr {
     void* m_data;
     int m_iElementCount;
 };
 
-struct S00cacaa0_Phantom {
+struct hkpCharacterProxy_Phantom {
     virtual void v00();
     virtual void v04();
     virtual void v08();
@@ -998,38 +1000,38 @@ struct S00cacaa0_Phantom {
     virtual void v10();
     virtual int v14();
     unsigned int unk04;
-    S00cacaa0_World* m_pOwningWorld;
+    hkpWorld_World* m_pOwningWorld;
     unsigned int unk0c;
-    S00cacaa0_Coll m_coll;
+    hkpCharacterProxy_Coll m_coll;
     unsigned int unk014; unsigned int unk018; unsigned int unk01c; unsigned int unk020; unsigned int unk024; unsigned int unk028; unsigned int unk02c; unsigned int unk030; unsigned int unk034; unsigned int unk038; unsigned int unk03c; unsigned int unk040; unsigned int unk044; unsigned int unk048; unsigned int unk04c; unsigned int unk050; unsigned int unk054; unsigned int unk058; unsigned int unk05c; unsigned int unk060; unsigned int unk064; unsigned int unk068; unsigned int unk06c; unsigned int unk070; unsigned int unk074; unsigned int unk078; unsigned int unk07c; unsigned int unk080; unsigned int unk084; unsigned int unk088; unsigned int unk08c; unsigned int unk090; unsigned int unk094; unsigned int unk098; unsigned int unk09c; unsigned int unk0a0; unsigned int unk0a4; unsigned int unk0a8; unsigned int unk0ac; unsigned int unk0b0; unsigned int unk0b4; unsigned int unk0b8; unsigned int unk0bc; unsigned int unk0c0; unsigned int unk0c4; unsigned int unk0c8; unsigned int unk0cc; unsigned int unk0d0; unsigned int unk0d4; unsigned int unk0d8; unsigned int unk0dc; unsigned int unk0e0; unsigned int unk0e4; unsigned int unk0e8; unsigned int unk0ec; unsigned int unk0f0; unsigned int unk0f4; unsigned int unk0f8; unsigned int unk0fc; unsigned int unk100; unsigned int unk104; unsigned int unk108; unsigned int unk10c; unsigned int unk110; unsigned int unk114; unsigned int unk118; unsigned int unk11c; unsigned int unk120; unsigned int unk124; unsigned int unk128; unsigned int unk12c; unsigned int unk130; unsigned int unk134; unsigned int unk138; unsigned int unk13c; unsigned int unk140; unsigned int unk144; unsigned int unk148; unsigned int unk14c; unsigned int unk150; unsigned int unk154; unsigned int unk158; unsigned int unk15c;
-    S00cacaa0_Arr m_aiIndexedValues;
+    hkpCharacterProxy_Arr m_aiIndexedValues;
 };
 
-struct S00cacaa0_cls {
+struct linearCast_Class {
     unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1c;
     hkVector4 m_v20;
-    S00cacaa0_Phantom* m_pPhantom;
+    hkpCharacterProxy_Phantom* m_pPhantom;
     void hkpCharacterProxy_linearCast(bool doWorldCast, float* input, void* castCollector, void* startCollector);
 };
 
-// With flag set calls the world's FUN_00c92430; otherwise builds an input and dispatches it to each indexed entry via the dispatch table or collision agents.
+// With flag set calls the world's linearCast; otherwise builds an input and dispatches it to each indexed entry via the dispatch table or collision agents.
 // @fnv 0x00cacaa0
-// src: COMMUNITY 0x00cacaa0
+// src: XBOX_RETAIL_PDB 0x00cacaa0
 // pdb: hkpCharacterProxy::linearCast | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: doWorldCast, input, castCollector, startCollector
 // pdb locals: lcInput, assertBuf, ostr
-void S00cacaa0_cls::hkpCharacterProxy_linearCast(bool doWorldCast, float* input, void* castCollector, void* startCollector)
+void linearCast_Class::hkpCharacterProxy_linearCast(bool doWorldCast, float* input, void* castCollector, void* startCollector)
 {
-    S00cacaa0_Phantom* pPhantom = m_pPhantom;
-    S00cacaa0_World* world = pPhantom->m_pOwningWorld;
-    S00cacaa0_Coll* coll = &pPhantom->m_coll;
+    hkpCharacterProxy_Phantom* pPhantom = m_pPhantom;
+    hkpWorld_World* world = pPhantom->m_pOwningWorld;
+    hkpCharacterProxy_Coll* coll = &pPhantom->m_coll;
     if (doWorldCast) {
         world->hkpWorld_linearCast(coll, input, castCollector, startCollector);
         return;
     }
 
-    S00cacaa0_Input in;
-    S00cacaa0_Src* src = world->m_src;
+    hkpCharacterProxy_Input in;
+    hkpCharacterProxy_Src* src = world->m_src;
     in.f00 = src->f00;
     in.f04 = src->f04;
     in.f08 = src->f08;
@@ -1053,24 +1055,24 @@ void S00cacaa0_cls::hkpCharacterProxy_linearCast(bool doWorldCast, float* input,
     in.f60 = input[4];
 
     if (pPhantom->v14() == 1) {
-        S00cacaa0_Arr& arr = m_pPhantom->m_aiIndexedValues;
-        S00cacaa0_Disp* disp = world->m_disp;
+        hkpCharacterProxy_Arr& arr = m_pPhantom->m_aiIndexedValues;
+        hkpCharacterProxy_Disp* disp = world->m_disp;
         for (int i = arr.m_iElementCount - 1; i >= 0; --i) {
-            S00cacaa0_Coll* const& other = ((S00cacaa0_Coll**)arr.m_data)[i];
+            hkpCharacterProxy_Coll* const& other = ((hkpCharacterProxy_Coll**)arr.m_data)[i];
             unsigned char k = disp->m_table[coll->m_pCollisionShape->m_type][other->m_pCollisionShape->m_type];
-            ((S00cacaa0_Entry*)((char*)disp + 0x9ac))[k].m_fn(coll, other, &in, castCollector, startCollector);
+            ((hkpCharacterProxy_Entry*)((char*)disp + 0x9ac))[k].m_fn(coll, other, &in, castCollector, startCollector);
         }
     } else {
-        S00cacaa0_Arr& arr = m_pPhantom->m_aiIndexedValues;
+        hkpCharacterProxy_Arr& arr = m_pPhantom->m_aiIndexedValues;
         for (int i = arr.m_iElementCount - 1; i >= 0; --i) {
-            S00cacaa0_Pair& p = ((S00cacaa0_Pair*)arr.m_data)[i];
+            hkpCharacterProxy_Pair& p = ((hkpCharacterProxy_Pair*)arr.m_data)[i];
             p.m_pCollisionAgent->v14(coll, p.m_coll, &in, castCollector, startCollector);
         }
     }
 }
 
-namespace fnv_00cacf80 {
-// Exe 0x00cacaa0 FUN_00cacaa0: retain this LocalM128 view; the CRT type does not preserve this unit.
+namespace fnv_applySurfaceInteractions {
+// Exe 0x00cacaa0 linearCast: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { struct {float x,y,z,w;}; } __m128, LocalM128;
 #ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
@@ -1230,7 +1232,7 @@ struct ShapeData {
         for (int i=0;i<attrCount;++i) if(attrs[i].kind==k) return attrs[i].value;
         PropertyValue z={0};return z;
     }
-    void activate_00c9c1d0();
+    void Update_00c9c1d0();
 };
 struct ContactBlock {
     hkVector4 position,normalAndDepth;
@@ -1298,7 +1300,7 @@ struct ContactSolver {
     ContactListener*& listenerAt(int i) {return listeners[i];}
     void hkpCharacterProxy_applySurfaceInteractions(const float*,const hkVector4*,Output**,int);
 };
-extern float DAT_010c8440;
+extern float kFloat_m1p19209em07;
 static LocalM128 cross(LocalM128 a,LocalM128 b) {
     LocalM128 ayzx=_mm_shuffle_ps(a,a,0xc9);
     LocalM128 bzxy=_mm_shuffle_ps(b,b,0xd2);
@@ -1318,7 +1320,7 @@ static LocalM128 scaleAccel(LocalM128 a,float s) {LocalM128 v=_mm_load_ss(&s);re
 static LocalM128 scaleExtra(LocalM128 a,float s) {LocalM128 v=_mm_load_ss(&s);return _mm_mul_ps(_mm_shuffle_ps(v,v,0),a);}
 // Iterates active contacts, computes impulse responses using body inertia and correction, notifies listeners, and applies or collects results.
 // @fnv 0x00cacf80
-// src: XBOX_RETAIL_PDB 0x00cacf80 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00cacf80
 // pdb: hkpCharacterProxy::applySurfaceInteractions | hkpCharacterProxy.obj | retail, object-file gap fill, high
 // pdb params: stepInfo, worldGravity, command, maxInteractions
 // pdb locals: numInteractions, input, val, output, pointVel, inertiaInv, jacAng, rc, deltaTime
@@ -1382,7 +1384,7 @@ void ContactSolver::hkpCharacterProxy_applySurfaceInteractions(const float* step
         }
         float incoming=dot(scaleAccel(contactQuad(*worldGravity),readStep(stepInfo,2)),normal);
         if(work.velocity<0.0f)incoming-=work.velocity;
-        if(DAT_010c8440>incoming)response.impulse.set(sharedQuad(_mm_add_ps(scaleExtra(normal,incoming*correctionScale),contactQuad(response.impulse))));
+        if(kFloat_m1p19209em07>incoming)response.impulse.set(sharedQuad(_mm_add_ps(scaleExtra(normal,incoming*correctionScale),contactQuad(response.impulse))));
         for(int c=listenerCount-1;c>=0;--c)
             if(listenerAt(c))listenerAt(c)->Post(this,&work.point,&response.impulse);
         if(collect) {
@@ -1391,16 +1393,16 @@ void ContactSolver::hkpCharacterProxy_applySurfaceInteractions(const float* step
             destination->impulse.set(sharedQuad(contactQuad(response.impulse)));
             ++destination;
         }else {
-            body->activate_00c9c1d0();
+            body->Update_00c9c1d0();
             ((void (__thiscall*)(Motion*,const hkVector4*,const hkVector4*))motion->vtable[20])(motion,&response.impulse,&response.location);
         }
     }
     if(collect && destination-*command<maxInteractions)destination->body=0;
 }
-}  // namespace fnv_00cacf80
+}  // namespace fnv_applySurfaceInteractions
 
 struct HkEntity289 {
-    void removeEntityListener_00c9c670(void* listener) throw();
+    void hkpEntity_removeEntityListener(void* listener) throw();
 };
 struct HkPhantom289 {
     void RemoveListener(void* listener) throw();
@@ -1411,7 +1413,7 @@ struct HkWorldLock289 {
 };
 struct HkWorld289 {
     void hkpWorldObject_removeProperty(HkWorldLock289* key, unsigned int auiFlags) throw();
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 
 template <class T> struct HkArray289 {
@@ -1444,7 +1446,7 @@ struct HkPhantomListener289 {
     virtual ~HkPhantomListener289() {}
 };
 
-struct FUN_00cadb00 : HkReferencedObject289, HkEntityListener289, HkPhantomListener289 {
+struct hkpCharacterProxy_Class : HkReferencedObject289, HkEntityListener289, HkPhantomListener289 {
     int unk10;
     int unk14;
     int unk18;
@@ -1475,16 +1477,17 @@ struct FUN_00cadb00 : HkReferencedObject289, HkEntityListener289, HkPhantomListe
     HkArray289<HkEntity289*> m_kActorEntries;
     HkArray289<HkPhantom289*> m_kPhantoms;
 
-    virtual ~FUN_00cadb00();
+    virtual ~hkpCharacterProxy_Class();
 };
 
-// Removes this listener from every entity and phantom, clears both arrays, then calls FUN_00cd2a50 and FUN_00c905b0 on m_pOwningWorld.
+// Removes this listener from every entity and phantom, clears both arrays, then calls removeProperty and hkReferencedObject_removeReference on m_pOwningWorld.
 // @fnv 0x00cadb00
+// src: XBOX_RETAIL_PDB 0x00cadb00
 // pdb: hkpCharacterProxy::~hkpCharacterProxy | hkpCharacterProxy.obj | retail, object-file gap fill, high
-FUN_00cadb00::~FUN_00cadb00()
+hkpCharacterProxy_Class::~hkpCharacterProxy_Class()
 {
     for (int i = 0; i < m_kActorEntries.m_iElementCount; i++) {
-        m_kActorEntries.m_data[i]->removeEntityListener_00c9c670(static_cast<HkEntityListener289*>(this));
+        m_kActorEntries.m_data[i]->hkpEntity_removeEntityListener(static_cast<HkEntityListener289*>(this));
     }
     m_kActorEntries.clear();
 
@@ -1495,10 +1498,10 @@ FUN_00cadb00::~FUN_00cadb00()
 
     HkWorldLock289 lock;
     m_pOwningWorld->hkpWorldObject_removeProperty(&lock, 0x1300);
-    m_pOwningWorld->FUN_00c905b0();
+    m_pOwningWorld->hkReferencedObject_removeReference();
 }
 
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 
 struct S_Heap {
     virtual void v0();
@@ -1519,7 +1522,7 @@ struct __declspec(align(16)) S_Contact {
 
 struct S_CdBase {
     float m_eps;
-    S_CdBase() throw() { m_eps = DAT_0104da48; }
+    S_CdBase() throw() { m_eps = g_D2E9B0MaxDistance_0104da48; }
     virtual ~S_CdBase() throw() {}
     virtual void v1();
 };
@@ -1558,18 +1561,18 @@ struct S_Collector : S_CdBase {
     virtual ~S_Collector() throw() {}
 };
 
-struct S00cafbf0_Obj {
+struct integrateMultithreaded_Class {
     void hkpCharacterProxy_integrateImplementation(int, int, S_Collector*, S_Collector*, int, int) throw();
     void hkpCharacterProxy_integrateMultithreaded(int stepInfo, int gravity, int command, int maxInteractions) throw();
 };
 
-// Creates two S_Collector objects and passes them with a, b, c and d to FUN_00cade20.
+// Creates two S_Collector objects and passes them with a, b, c and d to integrateImplementation.
 // @fnv 0x00cafbf0
-// src: COMMUNITY 0x00cafbf0
+// src: XBOX_RETAIL_PDB 0x00cafbf0
 // pdb: hkpCharacterProxy::integrateMultithreaded | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: stepInfo, gravity, command, maxInteractions
 // pdb locals: startPointCollector, castCollector
-void S00cafbf0_Obj::hkpCharacterProxy_integrateMultithreaded(int stepInfo, int gravity, int command, int maxInteractions) throw() {
+void integrateMultithreaded_Class::hkpCharacterProxy_integrateMultithreaded(int stepInfo, int gravity, int command, int maxInteractions) throw() {
     S_Collector first;
     S_Collector second;
     hkpCharacterProxy_integrateImplementation(stepInfo, gravity, &first, &second, command, maxInteractions);
@@ -1577,14 +1580,14 @@ void S00cafbf0_Obj::hkpCharacterProxy_integrateMultithreaded(int stepInfo, int g
 
 // fires added/removed notifications and keeps entity/phantom listeners attached to the touched objects.
 
-struct S_00caf4d0_Heap {
+struct hkpCharacterProxy_Heap {
     virtual void unk00();
     virtual void unk04();
     virtual void unk08();
     virtual void unk0C();
     virtual void ReturnMemory(void* p, int nbytes) throw();
 };
-struct S_00caf4d0_Stack {
+struct updateManifold_Stack {
     char* m_next;
     void* allocateStack(int nbytes) throw()
     {
@@ -1595,13 +1598,13 @@ struct S_00caf4d0_Stack {
     void deallocateStack(void* p) throw() { m_next = (char*)p; }
 };
 static __forceinline hkMemoryRouter* GetRouter37() throw() { return reinterpret_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance()); }
-void ResizeAudioStream(S_00caf4d0_Heap& mem, void* array, int sizeElem) throw();
+void ResizeAudioStream(hkpCharacterProxy_Heap& mem, void* array, int sizeElem) throw();
 
 inline void* __cdecl operator new(unsigned int, void* where) throw() { return where; }
 
 
 
-struct S_00caf4d0_Collidable {
+struct updateManifold_Collidable {
     int unk00;
     int unk04;
     int unk08;
@@ -1615,17 +1618,17 @@ struct S_00caf4d0_Collidable {
     void* getOwner() const throw() { return (void*)((char*)this + m_iOwnerOffset); }
 };
 
-struct S_00caf4d0_Point {
+struct hkpCharacterProxy_Point {
     hkVector4 m_vContactPosition;            // 0x00
     hkVector4 m_vSeparatingNormal;    // 0x10 (w = distance)
     int m_pCollidableA;                        // 0x20
     int m_uiShapeKeyA;                          // 0x24
     int m_kContactPointB[8];                      // 0x28
-    S_00caf4d0_Collidable* m_pCollidableB;     // 0x48
+    updateManifold_Collidable* m_pCollidableB;     // 0x48
     int m_uiShapeKeyB;                          // 0x4c
     int m_kContactPointC[8];                      // 0x50
 
-    S_00caf4d0_Point& operator=(const S_00caf4d0_Point& other) throw();
+    hkpCharacterProxy_Point& operator=(const hkpCharacterProxy_Point& other) throw();
     float getDistance() const throw() { return m_vSeparatingNormal.w; }
 };
 
@@ -1648,7 +1651,7 @@ template <class T> __forceinline void constructWithCopy(T** p, T* const& t) thro
 }
 
 template <class T>
-struct S_00caf4d0_Array { // local form of hkArrayBase: 0x00caf4d0 needs the local helper split; the shared form changes extent from 1535 to 1539 bytes.
+struct updateManifold_Array { // local form of hkArrayBase: 0x00caf4d0 needs the local helper split; the shared form changes extent from 1535 to 1539 bytes.
     T* m_data;
     int m_iElementCount;
     int m_iCapacityState;
@@ -1670,7 +1673,7 @@ struct S_00caf4d0_Array { // local form of hkArrayBase: 0x00caf4d0 needs the loc
     {
         hkMemoryRouter* router = GetRouter37();
         if (m_iElementCount == (m_iCapacityState & 0x3fffffff))
-            ResizeAudioStream(reinterpret_cast<S_00caf4d0_Heap&>(router->heap()), this, sizeof(T));
+            ResizeAudioStream(reinterpret_cast<hkpCharacterProxy_Heap&>(router->heap()), this, sizeof(T));
         constructWithCopy(m_data + m_iElementCount, t);
         m_iElementCount++;
     }
@@ -1682,62 +1685,62 @@ struct S_00caf4d0_Array { // local form of hkArrayBase: 0x00caf4d0 needs the loc
     }
 };
 
-template <class T> struct S_00caf4d0_LocalArray : S_00caf4d0_Array<T> {
+template <class T> struct updateManifold_LocalArray : updateManifold_Array<T> {
     T* m_pStackAllocation;
-    __forceinline S_00caf4d0_LocalArray(int capacity) throw()
+    __forceinline updateManifold_LocalArray(int capacity) throw()
     {
-        this->m_data = (T*)reinterpret_cast<S_00caf4d0_Stack*>(&GetRouter37()->m_stack.m_next.m_storage)->allocateStack(capacity * sizeof(T));
+        this->m_data = (T*)reinterpret_cast<updateManifold_Stack*>(&GetRouter37()->m_stack.m_next.m_storage)->allocateStack(capacity * sizeof(T));
         this->m_iElementCount = 0;
         this->m_iCapacityState = capacity | 0x80000000;
         m_pStackAllocation = this->m_data;
     }
-    __forceinline ~S_00caf4d0_LocalArray() throw()
+    __forceinline ~updateManifold_LocalArray() throw()
     {
-        reinterpret_cast<S_00caf4d0_Stack*>(&GetRouter37()->m_stack.m_next.m_storage)->deallocateStack(m_pStackAllocation);
-        S_00caf4d0_Heap& heap = reinterpret_cast<S_00caf4d0_Heap&>(GetRouter37()->heap());
+        reinterpret_cast<updateManifold_Stack*>(&GetRouter37()->m_stack.m_next.m_storage)->deallocateStack(m_pStackAllocation);
+        hkpCharacterProxy_Heap& heap = reinterpret_cast<hkpCharacterProxy_Heap&>(GetRouter37()->heap());
         if ((this->m_iCapacityState & 0x80000000) == 0)
             heap.ReturnMemory(this->m_data, (this->m_iCapacityState & 0x3fffffff) * sizeof(T));
     }
 };
 
-struct S_00caf4d0_Collector {
+struct updateManifold_Collector {
     void* m_vt;
     float m_fEarlyOutDistance;
     int unk08;
     int unk0C;
-    S_00caf4d0_Array<S_00caf4d0_Point> m_kHits; // 0x10
+    updateManifold_Array<hkpCharacterProxy_Point> m_kHits; // 0x10
 };
 
-struct S_00caf4d0_EntityListener { virtual void elUnk00(); };
-struct S_00caf4d0_PhantomListener { virtual void plUnk00(); };
-struct S_00caf4d0_TrackerBase { virtual void tbUnk00(); int unk04; };
+struct hkpCharacterProxy_EntityListener { virtual void elUnk00(); };
+struct hkpCharacterProxy_PhantomListener { virtual void plUnk00(); };
+struct hkpCharacterProxy_TrackerBase { virtual void tbUnk00(); int unk04; };
 
-struct S_00caf4d0_Entity {
-    void hkpEntity_addEntityListener(S_00caf4d0_EntityListener* el) throw();
-    void removeEntityListener_00c9c670(S_00caf4d0_EntityListener* l) throw();
+struct hkpEntity_Entity {
+    void hkpEntity_addEntityListener(hkpCharacterProxy_EntityListener* el) throw();
+    void hkpEntity_removeEntityListener(hkpCharacterProxy_EntityListener* l) throw();
 };
-struct S_00caf4d0_Phantom {
-    void hkpPhantom_addPhantomListener(S_00caf4d0_PhantomListener* el) throw();
-    void RemoveListener(S_00caf4d0_PhantomListener* l) throw();
+struct hkpPhantom_Phantom {
+    void hkpPhantom_addPhantomListener(hkpCharacterProxy_PhantomListener* el) throw();
+    void RemoveListener(hkpCharacterProxy_PhantomListener* l) throw();
 };
 
-extern float DAT_0104da48;
-extern const float g_011dd8bc_arg1;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern const float fMediumWeaponSpeedMax_default;
 
-static inline S_00caf4d0_Entity* getRigidBody_caf(const S_00caf4d0_Collidable* c) throw()
+static inline hkpEntity_Entity* getRigidBody_caf(const updateManifold_Collidable* c) throw()
 {
     if (c->m_type == 1)
-        return (S_00caf4d0_Entity*)c->getOwner();
+        return (hkpEntity_Entity*)c->getOwner();
     return 0;
 }
-static inline S_00caf4d0_Phantom* getPhantom_caf(const S_00caf4d0_Collidable* c) throw()
+static inline hkpPhantom_Phantom* getPhantom_caf(const updateManifold_Collidable* c) throw()
 {
     if (c->m_type == 2)
-        return (S_00caf4d0_Phantom*)c->getOwner();
+        return (hkpPhantom_Phantom*)c->getOwner();
     return 0;
 }
 
-struct S_00caf4d0_Tracker : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, S_00caf4d0_PhantomListener {
+struct hkpCharacterProxy_Tracker : hkpCharacterProxy_TrackerBase, hkpCharacterProxy_EntityListener, hkpCharacterProxy_PhantomListener {
     int unk10;
     int unk14;
     int unk18;
@@ -1763,44 +1766,44 @@ struct S_00caf4d0_Tracker : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, S
     int unk68;
     int unk6C;
     int unk70;
-    S_00caf4d0_Array<S_00caf4d0_Point> m_kPoints;      // 0x74
-    S_00caf4d0_Array<void*> m_kListeners;              // 0x80
-    S_00caf4d0_Array<S_00caf4d0_Entity*> m_kActorEntries;  // 0x8c
-    S_00caf4d0_Array<S_00caf4d0_Phantom*> m_kPhantoms; // 0x98
+    updateManifold_Array<hkpCharacterProxy_Point> m_kPoints;      // 0x74
+    updateManifold_Array<void*> m_kListeners;              // 0x80
+    updateManifold_Array<hkpEntity_Entity*> m_kActorEntries;  // 0x8c
+    updateManifold_Array<hkpPhantom_Phantom*> m_kPhantoms; // 0x98
 
-    float hkpCharacterProxy_surfaceDistance(const S_00caf4d0_Point* p1, const S_00caf4d0_Point* p2) throw();
-    void hkpCharacterProxy_fireContactRemoved(const S_00caf4d0_Point* point) throw();
-    void hkpCharacterProxy_fireContactAdded(const S_00caf4d0_Point* point) throw();
-    int hkpCharacterProxy_findSurface(const S_00caf4d0_Point* info) throw();
+    float hkpCharacterProxy_surfaceDistance(const hkpCharacterProxy_Point* p1, const hkpCharacterProxy_Point* p2) throw();
+    void hkpCharacterProxy_fireContactRemoved(const hkpCharacterProxy_Point* point) throw();
+    void hkpCharacterProxy_fireContactAdded(const hkpCharacterProxy_Point* point) throw();
+    int hkpCharacterProxy_findSurface(const hkpCharacterProxy_Point* info) throw();
 
-    void hkpCharacterProxy_updateManifold(const S_00caf4d0_Collector* startPointCollector, const S_00caf4d0_Collector* castCollector, bool isMultithreaded) throw();
+    void hkpCharacterProxy_updateManifold(const updateManifold_Collector* startPointCollector, const updateManifold_Collector* castCollector, bool isMultithreaded) throw();
 };
 
 // Merges input and extra hit points into m_kPoints, deduplicates close points, and updates entity/phantom listener lists.
 // @fnv 0x00caf4d0
-// src: XBOX_PDB 0x00caf4d0
+// src: XBOX_RETAIL_PDB 0x00caf4d0
 // pdb: hkpCharacterProxy::updateManifold | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: startPointCollector, castCollector, isMultithreaded
 // pdb locals: startPointHits, body, phantom
-void S_00caf4d0_Tracker::hkpCharacterProxy_updateManifold(const S_00caf4d0_Collector* startPointCollector, const S_00caf4d0_Collector* castCollector, bool isMultithreaded) throw()
+void hkpCharacterProxy_Tracker::hkpCharacterProxy_updateManifold(const updateManifold_Collector* startPointCollector, const updateManifold_Collector* castCollector, bool isMultithreaded) throw()
 {
     if (!isMultithreaded)
     {
         for (int i = 0; i < m_kActorEntries.GetLogicalSize(); i++)
-            m_kActorEntries[i]->removeEntityListener_00c9c670(this);
+            m_kActorEntries[i]->hkpEntity_removeEntityListener(this);
         for (int i = 0; i < m_kPhantoms.GetLogicalSize(); i++)
             m_kPhantoms[i]->RemoveListener(this);
     }
 
-    float minDistance = DAT_0104da48;
+    float minDistance = g_D2E9B0MaxDistance_0104da48;
     m_kActorEntries.clear();
     m_kPhantoms.clear();
 
-    S_00caf4d0_LocalArray<S_00caf4d0_Point> hits(startPointCollector->m_kHits.GetLogicalSize());
+    updateManifold_LocalArray<hkpCharacterProxy_Point> hits(startPointCollector->m_kHits.GetLogicalSize());
     hits.m_iElementCount = startPointCollector->m_kHits.GetLogicalSize();
     for (int i = 0; i < hits.GetLogicalSize(); i++)
     {
-        S_00caf4d0_Point& p = hits[i];
+        hkpCharacterProxy_Point& p = hits[i];
         p = startPointCollector->m_kHits[i];
         if (p.getDistance() < minDistance)
             minDistance = p.getDistance();
@@ -1808,7 +1811,7 @@ void S_00caf4d0_Tracker::hkpCharacterProxy_updateManifold(const S_00caf4d0_Colle
 
     for (int j = m_kPoints.GetLogicalSize() - 1; j >= 0; j--)
     {
-        S_00caf4d0_Point& old = m_kPoints[j];
+        hkpCharacterProxy_Point& old = m_kPoints[j];
         float best = 1.1f;
         int bestIndex = -1;
         for (int k = 0; k < hits.GetLogicalSize(); k++)
@@ -1822,7 +1825,7 @@ void S_00caf4d0_Tracker::hkpCharacterProxy_updateManifold(const S_00caf4d0_Colle
         }
         if (bestIndex >= 0)
         {
-            S_00caf4d0_Point& hit = hits[bestIndex];
+            hkpCharacterProxy_Point& hit = hits[bestIndex];
             if (hit.m_pCollidableB != old.m_pCollidableB)
             {
                 hkpCharacterProxy_fireContactRemoved(&old);
@@ -1840,13 +1843,13 @@ void S_00caf4d0_Tracker::hkpCharacterProxy_updateManifold(const S_00caf4d0_Colle
 
     for (int k = 0; k < hits.GetLogicalSize(); k++)
     {
-        S_00caf4d0_Point& hit = hits[k];
+        hkpCharacterProxy_Point& hit = hits[k];
         if (hit.getDistance() == minDistance)
         {
             int index = hkpCharacterProxy_findSurface(&hit);
             if (index >= 0)
             {
-                S_00caf4d0_Point& old = m_kPoints[index];
+                hkpCharacterProxy_Point& old = m_kPoints[index];
                 if (hit.m_pCollidableB != old.m_pCollidableB)
                 {
                     hkpCharacterProxy_fireContactRemoved(&old);
@@ -1864,7 +1867,7 @@ void S_00caf4d0_Tracker::hkpCharacterProxy_updateManifold(const S_00caf4d0_Colle
 
     if (castCollector->m_kHits.GetLogicalSize() > 0)
     {
-        const S_00caf4d0_Point& hit = castCollector->m_kHits[0];
+        const hkpCharacterProxy_Point& hit = castCollector->m_kHits[0];
         if (hkpCharacterProxy_findSurface(&hit) == -1)
         {
             hkpCharacterProxy_fireContactAdded(&hit);
@@ -1876,13 +1879,13 @@ void S_00caf4d0_Tracker::hkpCharacterProxy_updateManifold(const S_00caf4d0_Colle
     {
         for (int j = i - 1; j >= 0; j--)
         {
-            S_00caf4d0_Array<S_00caf4d0_Point>& pts = m_kPoints;
+            updateManifold_Array<hkpCharacterProxy_Point>& pts = m_kPoints;
             if (hkpCharacterProxy_surfaceDistance(&pts[i], &pts[j]) < 0.1f)
             {
                 hkpCharacterProxy_fireContactRemoved(&m_kPoints[i]);
                 m_kPoints.m_iElementCount--;
                 if (m_kPoints.m_iElementCount != i)
-                    memCpy8(&m_kPoints[i], &m_kPoints[m_kPoints.m_iElementCount], sizeof(S_00caf4d0_Point) / 8);
+                    memCpy8(&m_kPoints[i], &m_kPoints[m_kPoints.m_iElementCount], sizeof(hkpCharacterProxy_Point) / 8);
                 break;
             }
         }
@@ -1892,7 +1895,7 @@ void S_00caf4d0_Tracker::hkpCharacterProxy_updateManifold(const S_00caf4d0_Colle
     {
         if (m_kPoints[i].m_pCollidableB->m_type == 1)
         {
-            S_00caf4d0_Entity* entity = getRigidBody_caf(m_kPoints[i].m_pCollidableB);
+            hkpEntity_Entity* entity = getRigidBody_caf(m_kPoints[i].m_pCollidableB);
             if (entity && m_kActorEntries.indexOf(entity) == -1)
             {
                 if (!isMultithreaded)
@@ -1902,7 +1905,7 @@ void S_00caf4d0_Tracker::hkpCharacterProxy_updateManifold(const S_00caf4d0_Colle
         }
         if (m_kPoints[i].m_pCollidableB->m_type == 2)
         {
-            S_00caf4d0_Phantom* phantom = getPhantom_caf(m_kPoints[i].m_pCollidableB);
+            hkpPhantom_Phantom* phantom = getPhantom_caf(m_kPoints[i].m_pCollidableB);
             if (phantom && m_kPhantoms.indexOf(phantom) == -1)
             {
                 if (!isMultithreaded)
@@ -1917,9 +1920,9 @@ struct ContactQuery {
     void ahkpCharacterProxy_checkSupportWithCollector(void*, unsigned, S_Collector*) throw();
     void ahkpCharacterProxy_checkSupport(void*, unsigned);
 };
-// Creates a local S_Collector and calls FUN_00cae900 with a, b and the collector.
+// Creates a local S_Collector and calls checkSupportWithCollector with a, b and the collector.
 // @fnv 0x00cafd00
-// src: COMMUNITY 0x00cafd00
+// src: XBOX_RETAIL_PDB 0x00cafd00
 // pdb: hkpCharacterProxy::checkSupport | hkpCharacterProxy.obj | retail, object-file gap fill, high
 // pdb params: direction, ground
 // pdb locals: startPointCollector
@@ -1941,10 +1944,10 @@ struct CadColl {
     unsigned char m_type;
     void* getOwner() const throw() { return (void*)((char*)this + m_iOwnerOffset); }
 };
-static inline S_00caf4d0_Phantom* getPhantom_cad(const CadColl* c) throw()
+static inline hkpPhantom_Phantom* getPhantom_cad(const CadColl* c) throw()
 {
     if (c->m_type == 2)
-        return (S_00caf4d0_Phantom*)c->getOwner();
+        return (hkpPhantom_Phantom*)c->getOwner();
     return 0;
 }
 struct CadPoint {
@@ -1988,7 +1991,7 @@ struct CadPtrArray {
             m_data[index] = m_data[m_iElementCount];
     }
 };
-struct Cad820Cls : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, CadPhantomListener {
+struct Cad820Cls : hkpCharacterProxy_TrackerBase, hkpCharacterProxy_EntityListener, CadPhantomListener {
     int unk10;
     int unk14;
     int unk18;
@@ -2014,16 +2017,16 @@ struct Cad820Cls : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, CadPhantom
     int unk68;
     int unk6C;
     int unk70;
-    S_00caf4d0_Array<CadPoint> m_kPoints;
-    S_00caf4d0_Array<void*> m_kListeners;
-    S_00caf4d0_Array<S_00caf4d0_Entity*> m_kActorEntries;
+    updateManifold_Array<CadPoint> m_kPoints;
+    updateManifold_Array<void*> m_kListeners;
+    updateManifold_Array<hkpEntity_Entity*> m_kActorEntries;
     CadPtrArray m_kPhantoms;
 
     void hkpPhantomListener_phantomRemovedCallback(CadPhantom* phantom) throw();
 };
 // Calls phantom->RemoveListener(this), removes m_kPoints entries whose collidable B belongs to the phantom, and removes phantom from m_kPhantoms.
 // @fnv 0x00cad820
-// src: COMMUNITY 0x00cad820
+// src: XBOX_RETAIL_PDB 0x00cad820
 // pdb: hkpCharacterProxy::phantomRemovedCallback | hkpCharacterProxy.obj | retail, vtable slot, high
 // pdb params: phantom
 // pdb locals: assertBuf, ostr
@@ -2032,7 +2035,7 @@ void Cad820Cls::hkpPhantomListener_phantomRemovedCallback(CadPhantom* phantom) t
     phantom->RemoveListener(this);
     for (int i = m_kPoints.GetLogicalSize() - 1; i >= 0; --i)
     {
-        if (getPhantom_cad(m_kPoints[i].m_pCollidableB) == (S_00caf4d0_Phantom*)phantom)
+        if (getPhantom_cad(m_kPoints[i].m_pCollidableB) == (hkpPhantom_Phantom*)phantom)
             m_kPoints.removeAt(i);
     }
     m_kPhantoms.removeAt(m_kPhantoms.indexOf(phantom));
@@ -2043,7 +2046,7 @@ extern "C" LocalM128 _mm_setzero_ps(void);
 
 
 
-struct S00cafd90_Info {
+struct hkpCharacterProxy_Info {
     int unk00;
     int unk04;
     int unk08;
@@ -2056,13 +2059,13 @@ struct S00cafd90_Info {
     char unk18;
 };
 
-struct S00cafd90_Body;
+struct hkpCharacterProxy_Body;
 
-struct S00cafd90_Conv {
-    __declspec(noalias) void hkpRigidBody_getPointVelocity(S00cafd90_Body* p, LocalM128* vecOut);
+struct hkpRigidBody_Conv {
+    __declspec(noalias) void hkpRigidBody_getPointVelocity(hkpCharacterProxy_Body* p, LocalM128* vecOut);
 };
 
-struct S00cafd90_Body {
+struct hkpCharacterProxy_Body {
     int unk00;
     int unk04;
     int unk08;
@@ -2078,30 +2081,30 @@ struct S00cafd90_Body {
     int unk3c;
     int unk40;
     int unk44;
-    S00cafd90_Info* unk48;
+    hkpCharacterProxy_Info* unk48;
 };
 
-extern double DAT_0101ffa0;
-extern double DAT_01020758;
+extern double g_thresholdA;
+extern double kDouble_10;
 
-static __forceinline S00cafd90_Conv* S00cafd90_ConvOf(S00cafd90_Body* b)
+static __forceinline hkpRigidBody_Conv* surfaceDistance_ConvOf(hkpCharacterProxy_Body* b)
 {
-    S00cafd90_Info* info = b->unk48;
+    hkpCharacterProxy_Info* info = b->unk48;
     if (info->unk18 != 1)
         return 0;
-    return (S00cafd90_Conv*)((char*)info + info->unk10);
+    return (hkpRigidBody_Conv*)((char*)info + info->unk10);
 }
 
-static __forceinline hkVector4 S00cafd90_Pos(S00cafd90_Body* b)
+static __forceinline hkVector4 surfaceDistance_Pos(hkpCharacterProxy_Body* b)
 {
     hkVector4 r;
     r.m_vComponents = _mm_setzero_ps();
-    if (S00cafd90_Conv* c = S00cafd90_ConvOf(b))
+    if (hkpRigidBody_Conv* c = surfaceDistance_ConvOf(b))
         c->hkpRigidBody_getPointVelocity(b, &r.m_vComponents);
     return r;
 }
 
-static __forceinline float S00cafd90_Dot3(LocalM128 a, LocalM128 b)
+static __forceinline float surfaceDistance_Dot3(LocalM128 a, LocalM128 b)
 {
     LocalM128 prod = _mm_mul_ps(a, b);
     LocalM128 s1 = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0x55), prod);
@@ -2111,76 +2114,76 @@ static __forceinline float S00cafd90_Dot3(LocalM128 a, LocalM128 b)
     return r;
 }
 
-// Returns |pa-pb|^2 * DAT_0101ffa0 + unk60^2 * (1 - dot of the unk10 vectors) * DAT_01020758 + the squared difference of their w components.
+// Returns |pa-pb|^2 * g_thresholdA + unk60^2 * (1 - dot of the unk10 vectors) * kDouble_10 + the squared difference of their w components.
 // @fnv 0x00cafd90
-// src: COMMUNITY 0x00cafd90
+// src: XBOX_RETAIL_PDB 0x00cafd90
 // pdb: hkpCharacterProxy::surfaceDistance | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: p1, p2
 // pdb locals: p2Vel, p1Vel
-float FUN_00cacf10_cls::hkpCharacterProxy_surfaceDistance(void* p1, void* p2)
+float findSurface_Class::hkpCharacterProxy_surfaceDistance(void* p1, void* p2)
 {
-    S00cafd90_Body* a = (S00cafd90_Body*)p1;
-    S00cafd90_Body* b = (S00cafd90_Body*)p2;
-    float t = 1.0f - S00cafd90_Dot3(a->unk10.m_vComponents, b->unk10.m_vComponents);
+    hkpCharacterProxy_Body* a = (hkpCharacterProxy_Body*)p1;
+    hkpCharacterProxy_Body* b = (hkpCharacterProxy_Body*)p2;
+    float t = 1.0f - surfaceDistance_Dot3(a->unk10.m_vComponents, b->unk10.m_vComponents);
     float c = *(float*)&unk60 * *(float*)&unk60 * t;
     float dw = a->unk10.m_vComponents.m128_f32[3] - b->unk10.m_vComponents.m128_f32[3];
     dw = dw * dw;
-    hkVector4 vPosA = S00cafd90_Pos(a);
-    hkVector4 vPosB = S00cafd90_Pos(b);
-    float e = S00cafd90_Dot3(_mm_sub_ps(vPosA.m_vComponents, vPosB.m_vComponents), _mm_sub_ps(vPosA.m_vComponents, vPosB.m_vComponents));
-    return e * DAT_0101ffa0 + c * DAT_01020758 + dw;
+    hkVector4 vPosA = surfaceDistance_Pos(a);
+    hkVector4 vPosB = surfaceDistance_Pos(b);
+    float e = surfaceDistance_Dot3(_mm_sub_ps(vPosA.m_vComponents, vPosB.m_vComponents), _mm_sub_ps(vPosA.m_vComponents, vPosB.m_vComponents));
+    return e * g_thresholdA + c * kDouble_10 + dw;
 }
 
 extern "C" LocalM128 _mm_add_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_load_ss(const float* p);
-typedef float S00cacd60_Real;
+typedef float hkpCharacterProxy_Real;
 
-class S00cacd60_SimdReal {
+class hkpCharacterProxy_SimdReal {
 public:
-    S00cacd60_SimdReal(const LocalM128& x) : m_vValue(x) {}
-    S00cacd60_SimdReal(float x) { m_vValue = _mm_load_ss(&x); }
+    hkpCharacterProxy_SimdReal(const LocalM128& x) : m_vValue(x) {}
+    hkpCharacterProxy_SimdReal(float x) { m_vValue = _mm_load_ss(&x); }
     operator float() const { float s; _mm_store_ss(&s,m_vValue); return s; }
     __forceinline LocalM128 broadcast() const { return _mm_shuffle_ps(m_vValue,m_vValue,0); }
     __forceinline const LocalM128& getQuad() const { return m_vValue; }
 private:
     LocalM128 m_vValue;
 };
-static __forceinline S00cacd60_SimdReal S00cacd60_dot3(const hkVector4& v,const hkVector4& a) {
+static __forceinline hkpCharacterProxy_SimdReal extractSurfaceConstraintInfo_dot3(const hkVector4& v,const hkVector4& a) {
     LocalM128 x2 = _mm_mul_ps(v.m_vComponents,a.m_vComponents);
     LocalM128 xy = _mm_add_ss(_mm_shuffle_ps(x2,x2,0x55),x2);
     return _mm_add_ss(_mm_shuffle_ps(x2,x2,0xaa),xy);
 }
-typedef const S00cacd60_SimdReal& S00cacd60_SimdParam;
+typedef const hkpCharacterProxy_SimdReal& hkpCharacterProxy_SimdParam;
 
-class S00cacd60_Bool {
+class hkpCharacterProxy_Bool {
 public:
-    __forceinline S00cacd60_Bool(bool b) { m_cBooleanValue = static_cast<char>(b); }
+    __forceinline hkpCharacterProxy_Bool(bool b) { m_cBooleanValue = static_cast<char>(b); }
     __forceinline operator bool() const { return m_cBooleanValue != 0; }
     char m_cBooleanValue;
 };
-struct S00cacd60_Swept {
+struct hkpCharacterProxy_Swept {
     hkVector4 m_vCenterOfMass0;
     hkVector4 m_vCenterOfMass1;
-    __forceinline S00cacd60_Real getInvDeltaTime() const { return m_vCenterOfMass1(3); }
+    __forceinline hkpCharacterProxy_Real getInvDeltaTime() const { return m_vCenterOfMass1(3); }
 };
-enum S00cacd60_MotionType { S00cacd60_KEYFRAMED = 4, S00cacd60_FIXED = 5 };
-struct S00cacd60_MotionState {
+enum hkpCharacterProxy_MotionType { extractSurfaceConstraintInfo_KEYFRAMED = 4, extractSurfaceConstraintInfo_FIXED = 5 };
+struct hkpCharacterProxy_MotionState {
     hkVector4 m_t0; hkVector4 m_t1; hkVector4 m_t2; hkVector4 m_t3;
-    S00cacd60_Swept m_kSweptTransform;
+    hkpCharacterProxy_Swept m_kSweptTransform;
     hkVector4 m_qRotation0; hkVector4 m_qRotation1; hkVector4 m_vCenterOfMassLocal;
     hkVector4 m_kDeltaAngle;
-    __forceinline const S00cacd60_Swept& getSweptTransform() const { return m_kSweptTransform; }
+    __forceinline const hkpCharacterProxy_Swept& getSweptTransform() const { return m_kSweptTransform; }
 };
-struct S00cacd60_Motion {
+struct hkpCharacterProxy_Motion {
     void* vtbl;
     int m_refs;
     signed char m_type;
     int unk0c;
-    S00cacd60_MotionState m_kMotionState;
-    __forceinline S00cacd60_MotionType getType() const { return static_cast<S00cacd60_MotionType>(m_type); }
-    __forceinline S00cacd60_MotionState* GetMotionState() { return &m_kMotionState; }
+    hkpCharacterProxy_MotionState m_kMotionState;
+    __forceinline hkpCharacterProxy_MotionType getType() const { return static_cast<hkpCharacterProxy_MotionType>(m_type); }
+    __forceinline hkpCharacterProxy_MotionState* GetMotionState() { return &m_kMotionState; }
 };
-struct S00cacd60_Collidable {
+struct hkpCharacterProxy_Collidable {
     int m_pCollisionShape; int m_uiCollisionShapeKey; int m_pMotionState; int m_parent;
     signed char m_iOwnerOffset;
     int m_iOwnerObjectOffset;
@@ -2188,9 +2191,9 @@ struct S00cacd60_Collidable {
     __forceinline int getType() const { return m_type; }
     __forceinline void* getOwner() const { return const_cast<char*>(reinterpret_cast<const char*>(this) + m_iOwnerOffset); }
 };
-class S00cacd60_Body {
+class hkpRigidBody_Body {
 public:
-    S00cacd60_Collidable m_coll;
+    hkpCharacterProxy_Collidable m_coll;
     int unk1c;
     int unk20;
     int unk24;
@@ -2240,33 +2243,33 @@ public:
     int unkd4;
     int unkd8;
     int unkdc;
-    S00cacd60_Motion m_pMotionState;
-    __forceinline S00cacd60_Motion* getRigidMotion() const { return const_cast<S00cacd60_Motion*>(&m_pMotionState); }
-    __forceinline S00cacd60_MotionType getMotionType() const { return getRigidMotion()->getType(); }
-    __forceinline S00cacd60_Bool isFixedOrKeyframed() const { return (m_pMotionState.m_type == S00cacd60_FIXED) || (m_pMotionState.m_type == S00cacd60_KEYFRAMED); }
+    hkpCharacterProxy_Motion m_pMotionState;
+    __forceinline hkpCharacterProxy_Motion* getRigidMotion() const { return const_cast<hkpCharacterProxy_Motion*>(&m_pMotionState); }
+    __forceinline hkpCharacterProxy_MotionType getMotionType() const { return getRigidMotion()->getType(); }
+    __forceinline hkpCharacterProxy_Bool isFixedOrKeyframed() const { return (m_pMotionState.m_type == extractSurfaceConstraintInfo_FIXED) || (m_pMotionState.m_type == extractSurfaceConstraintInfo_KEYFRAMED); }
     __forceinline const hkVector4& getCenterOfMassInWorld() const { return getRigidMotion()->GetMotionState()->getSweptTransform().m_vCenterOfMass1; }
     void hkpRigidBody_getPointVelocity(const hkVector4& p, hkVector4& vecOut) const;
 };
-__forceinline S00cacd60_Body* S00cacd60_GetRigidBody(const S00cacd60_Collidable* c) {
+__forceinline hkpRigidBody_Body* extractSurfaceConstraintInfo_GetRigidBody(const hkpCharacterProxy_Collidable* c) {
     if (c->getType() == 1) {
-        return static_cast<S00cacd60_Body*>(c->getOwner());
+        return static_cast<hkpRigidBody_Body*>(c->getOwner());
     }
     return 0;
 }
-__forceinline void S00cacd60_getVelocity(const S00cacd60_MotionState& ms, hkVector4& linearVelOut, hkVector4& angularVelOut) {
+__forceinline void extractSurfaceConstraintInfo_getVelocity(const hkpCharacterProxy_MotionState& ms, hkVector4& linearVelOut, hkVector4& angularVelOut) {
     linearVelOut.setSub4(ms.getSweptTransform().m_vCenterOfMass1, ms.getSweptTransform().m_vCenterOfMass0);
     linearVelOut.mul4(ms.getSweptTransform().getInvDeltaTime());
     angularVelOut.setMul4(ms.getSweptTransform().getInvDeltaTime(), ms.m_kDeltaAngle);
 }
-struct S00cacd60_Contact {
+struct hkpCharacterProxy_Contact {
     hkVector4 m_vContactPosition;
     hkVector4 m_vSeparatingNormal;
     __forceinline const hkVector4& getPosition() const { return m_vContactPosition; }
     __forceinline const hkVector4& getNormal() const { return m_vSeparatingNormal; }
     __forceinline const hkVector4& getSeparatingNormal() const { return m_vSeparatingNormal; }
 };
-struct S00cacd60_Hit {
-    S00cacd60_Contact m_kPoint;
+struct hkpCharacterProxy_Hit {
+    hkpCharacterProxy_Contact m_kPoint;
     int unk20;
     int unk24;
     int unk28;
@@ -2277,9 +2280,9 @@ struct S00cacd60_Hit {
     int unk3c;
     int unk40;
     int unk44;
-    const S00cacd60_Collidable* m_pRootCollidableB;
+    const hkpCharacterProxy_Collidable* m_pRootCollidableB;
 };
-struct S00cacd60_Surface {
+struct hkpCharacterProxy_Surface {
     hkVector4 m_kTriangleNormal;
     hkVector4 m_fVelocity;
     float m_fStaticFriction;
@@ -2288,7 +2291,7 @@ struct S00cacd60_Surface {
     float m_fDynamicFriction;
     int m_priority;
 };
-class S00cacd60_Proxy {
+class hkpCharacterProxy_Proxy {
 public:
     int unk00;
     int unk04;
@@ -2333,40 +2336,40 @@ public:
     int unka0;
     int unka4;
     float m_fPenetrationRecoverySpeed;
-    void hkpCharacterProxy_extractSurfaceConstraintInfo(const S00cacd60_Hit& hit, S00cacd60_Surface& surface, float timeTravelled) const;
+    void hkpCharacterProxy_extractSurfaceConstraintInfo(const hkpCharacterProxy_Hit& hit, hkpCharacterProxy_Surface& surface, float timeTravelled) const;
 };
 // Populates a Surface with friction, velocity and priority from a Hit and the proxy's friction and penetration recovery fields.
 // @fnv 0x00cacd60
-// src: COMMUNITY 0x00cacd60
+// src: XBOX_RETAIL_PDB 0x00cacd60
 // pdb: hkpCharacterProxy::extractSurfaceConstraintInfo | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: hit, surface, timeTravelled
-void S00cacd60_Proxy::hkpCharacterProxy_extractSurfaceConstraintInfo(const S00cacd60_Hit& hit, S00cacd60_Surface& surface, float timeTravelled) const {
+void hkpCharacterProxy_Proxy::hkpCharacterProxy_extractSurfaceConstraintInfo(const hkpCharacterProxy_Hit& hit, hkpCharacterProxy_Surface& surface, float timeTravelled) const {
     surface.m_kTriangleNormal = hit.m_kPoint.getSeparatingNormal();
-    surface.m_kTriangleNormal(3) -= static_cast<S00cacd60_Real>(m_fKeepDistance);
+    surface.m_kTriangleNormal(3) -= static_cast<hkpCharacterProxy_Real>(m_fKeepDistance);
     surface.m_fStaticFriction = m_staticFriction38;
     surface.m_fDynamicFriction = m_dynamicFriction34;
     surface.m_fExtraUpStaticFriction = m_extraUp50;
     surface.m_fExtraDownStaticFriction = m_extraDown54;
     surface.m_fVelocity.setZero4();
     surface.m_priority = 0;
-    S00cacd60_Body* body = S00cacd60_GetRigidBody(hit.m_pRootCollidableB);
+    hkpRigidBody_Body* body = extractSurfaceConstraintInfo_GetRigidBody(hit.m_pRootCollidableB);
     if (body) {
         if (body->isFixedOrKeyframed()) {
             body->hkpRigidBody_getPointVelocity(hit.m_kPoint.getPosition(), surface.m_fVelocity);
         } else {
             hkVector4 linear;
             hkVector4 angular;
-            S00cacd60_getVelocity(*body->getRigidMotion()->GetMotionState(), linear, angular);
+            extractSurfaceConstraintInfo_getVelocity(*body->getRigidMotion()->GetMotionState(), linear, angular);
             hkVector4 r;
             r.setSub4(hit.m_kPoint.getPosition(), body->getCenterOfMassInWorld());
             surface.m_fVelocity.setCross(angular, r);
             surface.m_fVelocity.add4(linear);
         }
-        surface.m_kTriangleNormal(3) -= S00cacd60_dot3(surface.m_fVelocity, surface.m_kTriangleNormal) * timeTravelled;
-        if (body->getMotionType() == S00cacd60_FIXED) {
+        surface.m_kTriangleNormal(3) -= extractSurfaceConstraintInfo_dot3(surface.m_fVelocity, surface.m_kTriangleNormal) * timeTravelled;
+        if (body->getMotionType() == extractSurfaceConstraintInfo_FIXED) {
             surface.m_priority = 2;
         }
-        if (body->getMotionType() == S00cacd60_KEYFRAMED) {
+        if (body->getMotionType() == extractSurfaceConstraintInfo_KEYFRAMED) {
             surface.m_priority = 1;
         }
     }
@@ -2407,7 +2410,7 @@ struct ContactBuffer {
     unsigned int capacityFlags;
 };
 
-extern float DAT_01013ea4;
+extern float kFloat_0p01_01013ea4;
 
 static __forceinline LocalM128 Set1(float w) { LocalM128 r = _mm_load_ss(&w); return _mm_shuffle_ps(r, r, 0); }
 
@@ -2423,9 +2426,9 @@ static __forceinline LocalM128 NormalizeSafe(LocalM128 projected)
     return _mm_mul_ps(_mm_shuffle_ps(refined, refined, 0), projected);
 }
 
-// If dot(normal at index, planev) is between DAT_01013ea4 and maximumDistance, appends a copy with a re-projected, normalized normal and returns 1, else 0.
+// If dot(normal at index, planev) is between kFloat_0p01_01013ea4 and maximumDistance, appends a copy with a re-projected, normalized normal and returns 1, else 0.
 // @fnv 0x00cadca0
-// src: XBOX_PDB 0x00cadca0
+// src: XBOX_RETAIL_PDB 0x00cadca0
 // pdb: addMaxSlopePlane | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: maxSlopeCos, up, index, surfaceConstraintsInOut
 __declspec(noinline) static unsigned char addMaxSlopePlane(ContactBuffer* maxSlopeCos, unsigned int up, float maximumDistance, const LocalM128& surfaceConstraintsInOut)
@@ -2433,11 +2436,11 @@ __declspec(noinline) static unsigned char addMaxSlopePlane(ContactBuffer* maxSlo
     LocalM128 scaled = _mm_mul_ps(maxSlopeCos->entries[up].normal, surfaceConstraintsInOut);
     float depth;
     _mm_store_ss(&depth, _mm_add_ss(_mm_shuffle_ps(scaled, scaled, 0xaa), _mm_add_ss(_mm_shuffle_ps(scaled, scaled, 0x55), scaled)));
-    if (DAT_01013ea4 < depth && maximumDistance > depth)
+    if (kFloat_0p01_01013ea4 < depth && maximumDistance > depth)
     {
         hkMemoryRouter* router = GetRouter37();
         if (maxSlopeCos->count == (maxSlopeCos->capacityFlags & 0x3fffffffu))
-            ResizeAudioStream(reinterpret_cast<S_00caf4d0_Heap&>(router->heap()), maxSlopeCos, 64);
+            ResizeAudioStream(reinterpret_cast<hkpCharacterProxy_Heap&>(router->heap()), maxSlopeCos, 64);
         Contact& destination = maxSlopeCos->entries[maxSlopeCos->count++];
         const Contact& original = maxSlopeCos->entries[up];
         destination.normal = original.normal;
@@ -2456,7 +2459,7 @@ __declspec(noinline) static unsigned char addMaxSlopePlane(ContactBuffer* maxSlo
 }
 
 volatile unsigned g_i; ContactBuffer* volatile g_b; volatile float g_d; const LocalM128* volatile g_p; volatile int g_o;
-void CallTarget_cadca0() { ContactBuffer* b=g_b; unsigned i=g_i; float d=g_d; const LocalM128* p=g_p; g_o=addMaxSlopePlane(b,i,d,*p); g_o=addMaxSlopePlane(b,i,d,*p); }
+void addMaxSlopePlane_00cadca0() { ContactBuffer* b=g_b; unsigned i=g_i; float d=g_d; const LocalM128* p=g_p; g_o=addMaxSlopePlane(b,i,d,*p); g_o=addMaxSlopePlane(b,i,d,*p); }
 
 static __forceinline LocalM128 CaccSplat(float value) { LocalM128 scalar = _mm_load_ss(&value); return _mm_shuffle_ps(scalar, scalar, 0); }
 extern "C" void _mm_store_ps(float*, LocalM128);
@@ -2468,7 +2471,7 @@ struct S_Inner { int unk0; int unk4; int unk8; float m0c; hkVector4 m10; };
 struct S_B { int unk0; int unk4; int unk8; int unkc; S_Inner* m10; };
 struct S_A { hkVector4 v; float m10; float m14; float m18; float m1c; float m20; };
 
-extern const hkVector4 DAT_010ec7f0;
+extern const hkVector4 ones_010ec7f0;
 
 static inline float Mn(float a, float b) { return a < b ? a : b; }
 static inline float Mx(float a, float b) { return a > b ? a : b; }
@@ -2476,7 +2479,7 @@ static __forceinline LocalM128 Dot3(LocalM128 x, LocalM128 y) {
     LocalM128 p = _mm_mul_ps(x, y);
     return _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p));
 }
-struct S_00cacc50 {
+struct hkpCharacterProxy_View {
     int unk00;
     int unk04;
     int unk08;
@@ -2505,11 +2508,11 @@ struct S_00cacc50 {
 
 // Computes a clamped scalar parameter from a dot product and length, then blends two vectors and returns the scaled result.
 // @fnv 0x00cacc50
-// src: COMMUNITY 0x00cacc50
+// src: XBOX_RETAIL_PDB 0x00cacc50
 // pdb: hkpCharacterProxy::moveToLinearCastHitPosition | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: output, castCollector, castInput, position
 // pdb locals: fraction, assertBuf, ostr
-float S_00cacc50::hkpCharacterProxy_moveToLinearCastHitPosition(const S_A& output, S_B* castCollector, S_Pad<hkVector4> castInput, S_Pad<hkVector4> position) {
+float hkpCharacterProxy_View::hkpCharacterProxy_moveToLinearCastHitPosition(const S_A& output, S_B* castCollector, S_Pad<hkVector4> castInput, S_Pad<hkVector4> position) {
     const S_A* ap = &output;
     LocalM128 v = ap->v.m_vComponents;
     S_Inner* q = castCollector->m10;
@@ -2524,7 +2527,7 @@ float S_00cacc50::hkpCharacterProxy_moveToLinearCastHitPosition(const S_A& outpu
     float r = qc - u / len;
     r = Mx(0.0f, Mn(r, 1.0f));
     LocalM128 t = CaccSplat(r);
-    _mm_store_ps(&position.val()->x, _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0.m_vComponents, t), position.val()->m_vComponents), _mm_mul_ps(castInput.val()->m_vComponents, t)));
+    _mm_store_ps(&position.val()->x, _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0.m_vComponents, t), position.val()->m_vComponents), _mm_mul_ps(castInput.val()->m_vComponents, t)));
     return ap->m20 * r;
 }
 
@@ -2539,29 +2542,29 @@ extern "C" LocalM128 _mm_sub_ss(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_setzero_ps(void);
 
-extern float DAT_01011d78;
-extern float DAT_01017718;
-extern float DAT_01016248;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
 
 
 
-struct S_00cad500_Elem16 {
+struct hkpCharacterProxy_Elem16 {
     int m_iOwnerObjectOffset;
     int unk04;
     int unk08;
     int unk0C;
 };
 
-struct S_00cad500_This;
+struct updateFromCinfo_Class;
 
-struct S_00cad500_Pair {
-    S_00cad500_This* a;
+struct updateFromCinfo_Pair {
+    updateFromCinfo_Class* a;
     int b;
-    S_00cad500_Pair(S_00cad500_This* a_, int b_) { a = a_; b = b_; }
-    S_00cad500_Pair(const S_00cad500_Pair& o) { a = o.a; b = o.b; }
+    updateFromCinfo_Pair(updateFromCinfo_Class* a_, int b_) { a = a_; b = b_; }
+    updateFromCinfo_Pair(const updateFromCinfo_Pair& o) { a = o.a; b = o.b; }
 };
 
-struct S_00cad500_Ref {
+struct hkReferencedObject_Ref {
     int unk00;
     int unk04;
     int m_08;
@@ -2592,22 +2595,22 @@ struct S_00cad500_Ref {
     int unk6C;
     int unk70;
     int unk74;
-    S_00cad500_Elem16* m_78;
+    hkpCharacterProxy_Elem16* m_78;
     int m_7c;
-    void FUN_00c90510();
-    void FUN_00c905b0();
-    void AddEntry(int id, S_00cad500_Pair p);
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
+    void AddEntry(int id, updateFromCinfo_Pair p);
 };
 
-struct S_00cad500_E1 {
-    void removeEntityListener_00c9c670(void* p);
+struct hkpEntity_E1 {
+    void hkpEntity_removeEntityListener(void* p);
 };
-struct S_00cad500_E2 {
+struct hkpPhantom_E2 {
     void RemoveListener(void* p);
 };
 
 
-struct S_00cad500_Src {
+struct updateFromCinfo_Src {
     int unk00;
     int unk04;
     int unk08;
@@ -2620,7 +2623,7 @@ struct S_00cad500_Src {
     hkVector4 m_30;
     float m_40;
     float m_44;
-    S_00cad500_Ref* m_48;
+    hkReferencedObject_Ref* m_48;
     float m_4c;
     float m_50;
     int m_54;
@@ -2634,14 +2637,14 @@ struct S_00cad500_Src {
     int unk71;
 };
 
-struct S_00cad500_This {
+struct updateFromCinfo_Class {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
     hkVector4 m_10;
     hkVector4 m_20;
-    S_00cad500_Ref* m_30;
+    hkReferencedObject_Ref* m_30;
     float m_34;
     float m_38;
     int unk3C;
@@ -2661,10 +2664,10 @@ struct S_00cad500_This {
     int unk80;
     int unk84;
     int unk88;
-    S_00cad500_E1** m_8c;
+    hkpEntity_E1** m_8c;
     int m_90;
     int unk94;
-    S_00cad500_E2** m_98;
+    hkpPhantom_E2** m_98;
     int m_9c;
     int unkA0;
     float m_a4;
@@ -2672,11 +2675,11 @@ struct S_00cad500_This {
     int m_ac;
     char m_b0;
     int unkB1;
-    void hkpCharacterProxy_updateFromCinfo(S_00cad500_Src* info);
-    void hkpCharacterProxy_setPosition(S_00cad500_Src* a);
+    void hkpCharacterProxy_updateFromCinfo(updateFromCinfo_Src* info);
+    void hkpCharacterProxy_setPosition(updateFromCinfo_Src* a);
 };
 
-__forceinline void S_00cad500_Normalize3(hkVector4& v, float zero, float three, float half)
+__forceinline void updateFromCinfo_Normalize3(hkVector4& v, float zero, float three, float half)
 {
     LocalM128 q = reinterpret_cast<LocalM128&>(v);
     LocalM128 t = _mm_mul_ps(q, q);
@@ -2691,17 +2694,17 @@ __forceinline void S_00cad500_Normalize3(hkVector4& v, float zero, float three, 
     reinterpret_cast<LocalM128&>(v) = _mm_mul_ps(inv, q);
 }
 
-// Copies fields from a, normalizes m_40, zeroes m_20, runs FUN_00c9c670/FUN_00d07c10 over the m_8c and m_98 entries, then registers 0x1300 on m_30 unless present.
+// Copies fields from a, normalizes m_40, zeroes m_20, runs removeEntityListener/removePhantomListener over the m_8c and m_98 entries, then registers 0x1300 on m_30 unless present.
 // @fnv 0x00cad500
-// src: XBOX_PDB 0x00cad500
+// src: XBOX_RETAIL_PDB 0x00cad500
 // pdb: hkpCharacterProxy::updateFromCinfo | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: info
 // pdb locals: assertBuf, ostr
-void S_00cad500_This::hkpCharacterProxy_updateFromCinfo(S_00cad500_Src* info)
+void updateFromCinfo_Class::hkpCharacterProxy_updateFromCinfo(updateFromCinfo_Src* info)
 {
-    info->m_48->FUN_00c90510();
+    info->m_48->hkReferencedObject_addReference();
     if (m_30) {
-        m_30->FUN_00c905b0();
+        m_30->hkReferencedObject_removeReference();
     }
     reinterpret_cast<LocalM128&>(m_10) = reinterpret_cast<LocalM128&>(info->m_10);
     m_34 = info->m_20;
@@ -2722,13 +2725,13 @@ void S_00cad500_This::hkpCharacterProxy_updateFromCinfo(S_00cad500_Src* info)
     m_ac = info->m_6c;
     m_b0 = info->m_70;
     reinterpret_cast<LocalM128&>(m_40) = reinterpret_cast<LocalM128&>(info->m_30);
-    S_00cad500_Normalize3(m_40, 0.0f, 3.0f, DAT_01016248);
+    updateFromCinfo_Normalize3(m_40, 0.0f, 3.0f, kFloat_0p5_01016248);
     if (m_30->m_08 != 0) {
         hkpCharacterProxy_setPosition(info);
     }
     reinterpret_cast<LocalM128&>(m_20) = _mm_setzero_ps();
     for (int i = 0; i < m_90; i++) {
-        m_8c[i]->removeEntityListener_00c9c670(&unk08);
+        m_8c[i]->hkpEntity_removeEntityListener(&unk08);
     }
     m_90 = 0;
     for (int j = 0; j < m_9c; j++) {
@@ -2742,7 +2745,7 @@ void S_00cad500_This::hkpCharacterProxy_updateFromCinfo(S_00cad500_Src* info)
             return;
         }
     }
-    m_30->AddEntry(0x1300, S_00cad500_Pair(this, 0));
+    m_30->AddEntry(0x1300, updateFromCinfo_Pair(this, 0));
 }
 
 typedef float hkReal;
@@ -2816,7 +2819,7 @@ struct hkpCharacterProxy {
 };
 
 // @fnv 0x00cac9a0
-// src: XBOX_PDB 0x00cac9a0
+// src: XBOX_RETAIL_PDB 0x00cac9a0
 // pdb: hkpCharacterProxy::getCinfo | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: info
 void hkpCharacterProxy::getCinfo(hkpCharacterProxyCinfo& info) const
@@ -2842,8 +2845,8 @@ void hkpCharacterProxy::getCinfo(hkpCharacterProxyCinfo& info) const
     info.m_refreshManifoldInCheckSupport = m_refreshManifoldInCheckSupport;
 }
 
-namespace sse_ca0c40 {
-// Exe 0x00cacaa0 FUN_00cacaa0: retain this LocalM128 view; the CRT type does not preserve this unit.
+namespace hkpRigidBody_sse {
+// Exe 0x00cacaa0 linearCast: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -2871,61 +2874,61 @@ extern "C" void _mm_store_ps(float* p, LocalM128 a);
 #endif
 }
 
-struct CharProxy_ca0c40 {
-    sse_ca0c40::LocalM128 unk000;
-    sse_ca0c40::LocalM128 unk010;
-    sse_ca0c40::LocalM128 unk020;
-    sse_ca0c40::LocalM128 unk030;
-    sse_ca0c40::LocalM128 unk040;
-    sse_ca0c40::LocalM128 unk050;
-    sse_ca0c40::LocalM128 unk060;
-    sse_ca0c40::LocalM128 unk070;
-    sse_ca0c40::LocalM128 unk080;
-    sse_ca0c40::LocalM128 unk090;
-    sse_ca0c40::LocalM128 unk0a0;
-    sse_ca0c40::LocalM128 unk0b0;
-    sse_ca0c40::LocalM128 unk0c0;
-    sse_ca0c40::LocalM128 unk0d0;
-    sse_ca0c40::LocalM128 unk0e0;
-    sse_ca0c40::LocalM128 unk0f0;
-    sse_ca0c40::LocalM128 unk100;
-    sse_ca0c40::LocalM128 unk110;
-    sse_ca0c40::LocalM128 unk120;
-    sse_ca0c40::LocalM128 unk130;
-    sse_ca0c40::LocalM128 m_140;
-    sse_ca0c40::LocalM128 unk150;
-    sse_ca0c40::LocalM128 unk160;
-    sse_ca0c40::LocalM128 unk170;
-    sse_ca0c40::LocalM128 unk180;
-    sse_ca0c40::LocalM128 unk190;
-    sse_ca0c40::LocalM128 unk1a0;
-    sse_ca0c40::LocalM128 m_1b0;
-    sse_ca0c40::LocalM128 m_1c0;
+struct hkpRigidBody_CharProxy {
+    hkpRigidBody_sse::LocalM128 unk000;
+    hkpRigidBody_sse::LocalM128 unk010;
+    hkpRigidBody_sse::LocalM128 unk020;
+    hkpRigidBody_sse::LocalM128 unk030;
+    hkpRigidBody_sse::LocalM128 unk040;
+    hkpRigidBody_sse::LocalM128 unk050;
+    hkpRigidBody_sse::LocalM128 unk060;
+    hkpRigidBody_sse::LocalM128 unk070;
+    hkpRigidBody_sse::LocalM128 unk080;
+    hkpRigidBody_sse::LocalM128 unk090;
+    hkpRigidBody_sse::LocalM128 unk0a0;
+    hkpRigidBody_sse::LocalM128 unk0b0;
+    hkpRigidBody_sse::LocalM128 unk0c0;
+    hkpRigidBody_sse::LocalM128 unk0d0;
+    hkpRigidBody_sse::LocalM128 unk0e0;
+    hkpRigidBody_sse::LocalM128 unk0f0;
+    hkpRigidBody_sse::LocalM128 unk100;
+    hkpRigidBody_sse::LocalM128 unk110;
+    hkpRigidBody_sse::LocalM128 unk120;
+    hkpRigidBody_sse::LocalM128 unk130;
+    hkpRigidBody_sse::LocalM128 m_140;
+    hkpRigidBody_sse::LocalM128 unk150;
+    hkpRigidBody_sse::LocalM128 unk160;
+    hkpRigidBody_sse::LocalM128 unk170;
+    hkpRigidBody_sse::LocalM128 unk180;
+    hkpRigidBody_sse::LocalM128 unk190;
+    hkpRigidBody_sse::LocalM128 unk1a0;
+    hkpRigidBody_sse::LocalM128 m_1b0;
+    hkpRigidBody_sse::LocalM128 m_1c0;
 
-    sse_ca0c40::LocalM128* hkpRigidBody_getPointVelocity(const sse_ca0c40::LocalM128* p, sse_ca0c40::LocalM128* vecOut);
+    hkpRigidBody_sse::LocalM128* hkpRigidBody_getPointVelocity(const hkpRigidBody_sse::LocalM128* p, hkpRigidBody_sse::LocalM128* vecOut);
 };
 
 // Stores m_1b0 plus the cross product of m_1c0 with (*a - m_140) in out and returns out.
 // @fnv 0x00ca0c40
-// src: XBOX_PDB 0x00ca0c40
+// src: XBOX_DEBUG_PDB 0x00ca0c40
 // pdb: hkpRigidBody::getPointVelocity | bhkRagdollPenetrationUtil.obj | debug, upstream name already matches, high
 // pdb params: p, vecOut
 // pdb locals: assertBuf, ostr
-sse_ca0c40::LocalM128* CharProxy_ca0c40::hkpRigidBody_getPointVelocity(const sse_ca0c40::LocalM128* p, sse_ca0c40::LocalM128* vecOut) {
-    sse_ca0c40::LocalM128 d = sse_ca0c40::_mm_sub_ps(*p, m_140);
-    sse_ca0c40::LocalM128 b = m_1c0;
-    sse_ca0c40::LocalM128 t1 = sse_ca0c40::_mm_mul_ps(sse_ca0c40::_mm_shuffle_ps(b, b, 0xc9), sse_ca0c40::_mm_shuffle_ps(d, d, 0xd2));
-    sse_ca0c40::LocalM128 vTerm2 = sse_ca0c40::_mm_mul_ps(sse_ca0c40::_mm_shuffle_ps(b, b, 0xd2), sse_ca0c40::_mm_shuffle_ps(d, d, 0xc9));
-    sse_ca0c40::LocalM128 c;
-    c = sse_ca0c40::_mm_sub_ps(t1, vTerm2);
-    sse_ca0c40::_mm_store_ps((float*)vecOut, c);
-    sse_ca0c40::_mm_store_ps((float*)vecOut, sse_ca0c40::_mm_add_ps(m_1b0, c));
+hkpRigidBody_sse::LocalM128* hkpRigidBody_CharProxy::hkpRigidBody_getPointVelocity(const hkpRigidBody_sse::LocalM128* p, hkpRigidBody_sse::LocalM128* vecOut) {
+    hkpRigidBody_sse::LocalM128 d = hkpRigidBody_sse::_mm_sub_ps(*p, m_140);
+    hkpRigidBody_sse::LocalM128 b = m_1c0;
+    hkpRigidBody_sse::LocalM128 t1 = hkpRigidBody_sse::_mm_mul_ps(hkpRigidBody_sse::_mm_shuffle_ps(b, b, 0xc9), hkpRigidBody_sse::_mm_shuffle_ps(d, d, 0xd2));
+    hkpRigidBody_sse::LocalM128 vTerm2 = hkpRigidBody_sse::_mm_mul_ps(hkpRigidBody_sse::_mm_shuffle_ps(b, b, 0xd2), hkpRigidBody_sse::_mm_shuffle_ps(d, d, 0xc9));
+    hkpRigidBody_sse::LocalM128 c;
+    c = hkpRigidBody_sse::_mm_sub_ps(t1, vTerm2);
+    hkpRigidBody_sse::_mm_store_ps((float*)vecOut, c);
+    hkpRigidBody_sse::_mm_store_ps((float*)vecOut, hkpRigidBody_sse::_mm_add_ps(m_1b0, c));
     return vecOut;
 }
 
-struct S00cae900_Listeners { void hkpCharacterProxy_fireConstraintsProcessed(void*, void*); };
-static const float DAT_010c851c = -0.08f;
-extern const LocalM128 DAT_01017d10;
+struct hkpCharacterProxy_Listeners { void hkpCharacterProxy_fireConstraintsProcessed(void*, void*); };
+static const float kSupportNormalDotThreshold = -0.08f;
+extern const LocalM128 absMask_01017d10;
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD);
 extern "C" {
@@ -2935,49 +2938,49 @@ int _mm_movemask_ps(LocalM128);
 LocalM128 _mm_set_ps1(float);
 LocalM128 _mm_setr_ps(float, float, float, float);
 }
-extern DWORD DAT_0126835c;
-typedef LocalM128 S00cae900_Quad;
-typedef float S00cae900_Real;
+extern DWORD g_pMonitorStream_0126835c;
+typedef LocalM128 hkpCharacterProxy_Quad;
+typedef float checkSupportWithCollector_Real;
 
 
-class S00cae900_SimdReal {
+class checkSupportWithCollector_SimdReal {
 public:
-    S00cae900_SimdReal(const LocalM128& x) : m_vValue(x) {}
-    S00cae900_SimdReal(float x) { m_vValue = _mm_load_ss(&x); }
+    checkSupportWithCollector_SimdReal(const LocalM128& x) : m_vValue(x) {}
+    checkSupportWithCollector_SimdReal(float x) { m_vValue = _mm_load_ss(&x); }
     operator float() const { float s; _mm_store_ss(&s,m_vValue); return s; }
     __forceinline LocalM128 broadcast() const { return _mm_shuffle_ps(m_vValue,m_vValue,0); }
     __forceinline const LocalM128& getQuad() const { return m_vValue; }
 private:
     LocalM128 m_vValue;
 };
-static __forceinline S00cae900_SimdReal S00cae900_dot3(const hkVector4& v,const hkVector4& a) {
+static __forceinline checkSupportWithCollector_SimdReal checkSupportWithCollector_dot3(const hkVector4& v,const hkVector4& a) {
     LocalM128 x2 = _mm_mul_ps(v.m_vComponents,a.m_vComponents);
     LocalM128 xy = _mm_add_ss(_mm_shuffle_ps(x2,x2,0x55),x2);
     return _mm_add_ss(_mm_shuffle_ps(x2,x2,0xaa),xy);
 }
-typedef const S00cae900_SimdReal& S00cae900_SimdParam;
+typedef const checkSupportWithCollector_SimdReal& checkSupportWithCollector_SimdParam;
 
-class S00cae900_Comparison {
+class hkpCharacterProxy_Comparison {
 public:
     enum Mask { MASK_XYZ = 7 };
     __forceinline int allAreSet(Mask m) const { return (_mm_movemask_ps(m_uiMask) & m) == m; }
-    S00cae900_Quad m_uiMask;
+    hkpCharacterProxy_Quad m_uiMask;
 };
 
 // hkVector4
 
 
 // hkBool
-class S00cae900_Bool {
+class checkSupportWithCollector_Bool {
 public:
-    __forceinline S00cae900_Bool() {}
-    __forceinline S00cae900_Bool(bool b) { m_cBooleanValue = static_cast<char>(b); }
+    __forceinline checkSupportWithCollector_Bool() {}
+    __forceinline checkSupportWithCollector_Bool(bool b) { m_cBooleanValue = static_cast<char>(b); }
     __forceinline operator bool() const { return m_cBooleanValue != 0; }
     __forceinline void operator=(bool b) { m_cBooleanValue = static_cast<char>(b); }
     char m_cBooleanValue;
 };
 
-struct S00cae900_Alloc {
+struct hkpCharacterProxy_Alloc {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -2989,12 +2992,12 @@ struct S00cae900_Alloc {
         ReturnMemory(p, numElem * SIZE_ELEM);
     }
 };
-__forceinline void* S00cae900_addByteOffset(void* base, int offset) { return reinterpret_cast<char*>(base) + offset; }
-class S00cae900_Stack {
+__forceinline void* checkSupportWithCollector_addByteOffset(void* base, int offset) { return reinterpret_cast<char*>(base) + offset; }
+class hkpCharacterProxy_Stack {
 public:
     __forceinline void* allocateStack(int numBytes, const char* what) {
         void* current = m_next;
-        m_next = S00cae900_addByteOffset(current, numBytes);
+        m_next = checkSupportWithCollector_addByteOffset(current, numBytes);
         return current;
     }
     __forceinline void* allocateStackRoundSizeTo128(int numBytes, const char* what) {
@@ -3007,60 +3010,60 @@ public:
     int unk08;
     int unk0c;
 };
-__forceinline hkMemoryRouter& S00cae900_getRouter() { return *reinterpret_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance()); }
+__forceinline hkMemoryRouter& checkSupportWithCollector_getRouter() { return *reinterpret_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance()); }
 
 template <typename T>
-__forceinline T* S00cae900_allocateStack(int n, const char* what = 0) {
-    hkMemoryRouter& mem = S00cae900_getRouter();
-    return static_cast<T*>(reinterpret_cast<S00cae900_Stack*>(&mem.m_stack.m_next.m_storage)->allocateStack((n * sizeof(T) + 127) & ~127, what));
+__forceinline T* checkSupportWithCollector_allocateStack(int n, const char* what = 0) {
+    hkMemoryRouter& mem = checkSupportWithCollector_getRouter();
+    return static_cast<T*>(reinterpret_cast<hkpCharacterProxy_Stack*>(&mem.m_stack.m_next.m_storage)->allocateStack((n * sizeof(T) + 127) & ~127, what));
 }
 template <typename T>
-__forceinline void S00cae900_deallocateStack(T* ptr) { reinterpret_cast<S00cae900_Stack*>(&S00cae900_getRouter().m_stack.m_next.m_storage)->deallocateStack(static_cast<void*>(ptr)); }
+__forceinline void checkSupportWithCollector_deallocateStack(T* ptr) { reinterpret_cast<hkpCharacterProxy_Stack*>(&checkSupportWithCollector_getRouter().m_stack.m_next.m_storage)->deallocateStack(static_cast<void*>(ptr)); }
 
 // The router getter here goes through a forceinline heap accessor over a one-pointer holder (the original's
 // inlining shape for this unit).
-struct S00cae900_HeapHolder { hkMemoryAllocator* value; };
-__forceinline hkMemoryAllocator& S00cae900_getHeap(hkMemoryRouter& r) { return *reinterpret_cast<S00cae900_HeapHolder*>(&r.m_heap)->value; }
-struct S00cae900_HeapAllocator {
-    __forceinline S00cae900_Alloc& get(const void*) { return reinterpret_cast<S00cae900_Alloc&>(S00cae900_getHeap(S00cae900_getRouter())); }
+struct hkpCharacterProxy_HeapHolder { hkMemoryAllocator* value; };
+__forceinline hkMemoryAllocator& checkSupportWithCollector_getHeap(hkMemoryRouter& r) { return *reinterpret_cast<hkpCharacterProxy_HeapHolder*>(&r.m_heap)->value; }
+struct hkpCharacterProxy_HeapAllocator {
+    __forceinline hkpCharacterProxy_Alloc& get(const void*) { return reinterpret_cast<hkpCharacterProxy_Alloc&>(checkSupportWithCollector_getHeap(checkSupportWithCollector_getRouter())); }
 };
-template <bool N> struct S00cae900_TraitBool { typedef S00cae900_TraitBool<N> type; };
-typedef S00cae900_TraitBool<true> S00cae900_TypeIsPod;
-typedef S00cae900_TraitBool<false> S00cae900_TypeIsClass;
-template <typename T> struct S00cae900_IsPodType : public S00cae900_TraitBool<false> {};
-template <> struct S00cae900_IsPodType<hkVector4> : public S00cae900_TraitBool<true> {};
-struct S00cae900_PlacementNewArg;
-inline void* operator new(unsigned int, S00cae900_PlacementNewArg* p) { return p; }
-template <typename T> __forceinline void S00cae900_construct(T* t, int n, S00cae900_TypeIsPod) {}
-template <typename T> __forceinline void S00cae900_construct(T* t, int n, S00cae900_TypeIsClass) {
+template <bool N> struct hkpCharacterProxy_TraitBool { typedef hkpCharacterProxy_TraitBool<N> type; };
+typedef hkpCharacterProxy_TraitBool<true> hkpCharacterProxy_TypeIsPod;
+typedef hkpCharacterProxy_TraitBool<false> hkpCharacterProxy_TypeIsClass;
+template <typename T> struct hkpCharacterProxy_IsPodType : public hkpCharacterProxy_TraitBool<false> {};
+template <> struct hkpCharacterProxy_IsPodType<hkVector4> : public hkpCharacterProxy_TraitBool<true> {};
+struct hkpCharacterProxy_PlacementNewArg;
+inline void* operator new(unsigned int, hkpCharacterProxy_PlacementNewArg* p) { return p; }
+template <typename T> __forceinline void checkSupportWithCollector_construct(T* t, int n, hkpCharacterProxy_TypeIsPod) {}
+template <typename T> __forceinline void checkSupportWithCollector_construct(T* t, int n, hkpCharacterProxy_TypeIsClass) {
     for (int i = 0; i < n; ++i) {
-        ::new (reinterpret_cast<S00cae900_PlacementNewArg*>(t + i)) T;
+        ::new (reinterpret_cast<hkpCharacterProxy_PlacementNewArg*>(t + i)) T;
     }
 }
-template <typename T> __forceinline void S00cae900_destruct(T* t, int n, S00cae900_TypeIsPod) {}
-template <typename T> __forceinline void S00cae900_destruct(T* t, int n, S00cae900_TypeIsClass) {
+template <typename T> __forceinline void checkSupportWithCollector_destruct(T* t, int n, hkpCharacterProxy_TypeIsPod) {}
+template <typename T> __forceinline void checkSupportWithCollector_destruct(T* t, int n, hkpCharacterProxy_TypeIsClass) {
     for (int i = 0; i < n; ++i) {
         static_cast<T*>(t)[i].~T();
     }
 }
 
-struct S00cae900_ArrRaw;
-extern "C" void __cdecl ResizeAudioStream(S00cae900_Alloc& mem, S00cae900_ArrRaw* array, int sizeElem);
-extern "C" void __cdecl hkArrayUtil__reserve(S00cae900_Alloc& mem, S00cae900_ArrRaw* array, int numElem, int sizeElem);
+struct hkpCharacterProxy_ArrRaw;
+extern "C" void __cdecl ResizeAudioStream(hkpCharacterProxy_Alloc& mem, hkpCharacterProxy_ArrRaw* array, int sizeElem);
+extern "C" void __cdecl hkArrayUtil__reserve(hkpCharacterProxy_Alloc& mem, hkpCharacterProxy_ArrRaw* array, int numElem, int sizeElem);
 
 template <typename T>
 // local form of hkArrayBase: 0x00cae900 needs local construction and helper inlining; the shared form changes extent from 1738 to 1768 bytes.
-class S00cae900_ArrayBase {
+class hkpCharacterProxy_ArrayBase {
 public:
     enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    __forceinline S00cae900_ArrayBase() : m_data(0), m_iElementCount(0), m_iCapacityState(DONT_DEALLOCATE_FLAG) {}
+    __forceinline hkpCharacterProxy_ArrayBase() : m_data(0), m_iElementCount(0), m_iCapacityState(DONT_DEALLOCATE_FLAG) {}
     __forceinline void destroyBase() {}
     __forceinline int GetLogicalSize() const { return m_iElementCount; }
     __forceinline int getCapacity() const { return m_iCapacityState & CAPACITY_MASK; }
     __forceinline T& operator[](int i) { return m_data[i]; }
     __forceinline const T& operator[](int i) const { return m_data[i]; }
     __forceinline T* begin() { return m_data; }
-    __forceinline void _clearAndDeallocate(S00cae900_Alloc& alloc) {
+    __forceinline void _clearAndDeallocate(hkpCharacterProxy_Alloc& alloc) {
         clear();
         if ((m_iCapacityState & DONT_DEALLOCATE_FLAG) == 0) {
             alloc._bufFree<T>(m_data, getCapacity());
@@ -3069,33 +3072,33 @@ public:
         m_iCapacityState = DONT_DEALLOCATE_FLAG;
     }
     __forceinline void clear() {
-        S00cae900_destruct(m_data, m_iElementCount, typename S00cae900_IsPodType<T>::type());
+        checkSupportWithCollector_destruct(m_data, m_iElementCount, typename hkpCharacterProxy_IsPodType<T>::type());
         m_iElementCount = 0;
     }
     __forceinline void setSizeUnchecked(int n) {
-        S00cae900_destruct(m_data + n, m_iElementCount - n, typename S00cae900_IsPodType<T>::type());
-        S00cae900_construct(m_data + m_iElementCount, n - m_iElementCount, typename S00cae900_IsPodType<T>::type());
+        checkSupportWithCollector_destruct(m_data + n, m_iElementCount - n, typename hkpCharacterProxy_IsPodType<T>::type());
+        checkSupportWithCollector_construct(m_data + m_iElementCount, n - m_iElementCount, typename hkpCharacterProxy_IsPodType<T>::type());
         m_iElementCount = n;
     }
-    __forceinline void GrowArrayCapacity(S00cae900_Alloc& alloc, int n) {
+    __forceinline void GrowArrayCapacity(hkpCharacterProxy_Alloc& alloc, int n) {
         const int capacity = getCapacity();
         if (capacity < n) {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil__reserve(alloc, reinterpret_cast<S00cae900_ArrRaw*>(this), newSize, sizeof(T));
+            hkArrayUtil__reserve(alloc, reinterpret_cast<hkpCharacterProxy_ArrRaw*>(this), newSize, sizeof(T));
         }
     }
-    __forceinline void _setSize(S00cae900_Alloc& alloc, int n) {
+    __forceinline void _setSize(hkpCharacterProxy_Alloc& alloc, int n) {
         GrowArrayCapacity(alloc, n);
-        S00cae900_destruct(m_data + n, m_iElementCount - n, typename S00cae900_IsPodType<T>::type());
-        S00cae900_construct(m_data + m_iElementCount, n - m_iElementCount, typename S00cae900_IsPodType<T>::type());
+        checkSupportWithCollector_destruct(m_data + n, m_iElementCount - n, typename hkpCharacterProxy_IsPodType<T>::type());
+        checkSupportWithCollector_construct(m_data + m_iElementCount, n - m_iElementCount, typename hkpCharacterProxy_IsPodType<T>::type());
         m_iElementCount = n;
     }
-    __forceinline T& _expandOne(S00cae900_Alloc& alloc) {
+    __forceinline T& _expandOne(hkpCharacterProxy_Alloc& alloc) {
         if (m_iElementCount == getCapacity()) {
-            ResizeAudioStream(alloc, reinterpret_cast<S00cae900_ArrRaw*>(this), sizeof(T));
+            ResizeAudioStream(alloc, reinterpret_cast<hkpCharacterProxy_ArrRaw*>(this), sizeof(T));
         }
-        S00cae900_construct(m_data + m_iElementCount, 1, typename S00cae900_IsPodType<T>::type());
+        checkSupportWithCollector_construct(m_data + m_iElementCount, 1, typename hkpCharacterProxy_IsPodType<T>::type());
         return m_data[m_iElementCount++];
     }
     T* m_data;
@@ -3104,13 +3107,13 @@ public:
 };
 
 template <typename T>
-class S00cae900_Array : public S00cae900_ArrayBase<T> {
+class hkpCharacterProxy_Array : public hkpCharacterProxy_ArrayBase<T> {
 public:
-    __forceinline S00cae900_Array() {}
-    __forceinline void reserve(int n) { this->GrowArrayCapacity(S00cae900_HeapAllocator().get(this), n); }
-    __forceinline void SetSizeAndGrow(int n) { this->_setSize(S00cae900_HeapAllocator().get(this), n); }
-    __forceinline T& AllocatePair() { return this->_expandOne(S00cae900_HeapAllocator().get(this)); }
-    __forceinline void ClearAndRelease() { this->_clearAndDeallocate(S00cae900_HeapAllocator().get(this)); }
+    __forceinline hkpCharacterProxy_Array() {}
+    __forceinline void reserve(int n) { this->GrowArrayCapacity(hkpCharacterProxy_HeapAllocator().get(this), n); }
+    __forceinline void SetSizeAndGrow(int n) { this->_setSize(hkpCharacterProxy_HeapAllocator().get(this), n); }
+    __forceinline T& AllocatePair() { return this->_expandOne(hkpCharacterProxy_HeapAllocator().get(this)); }
+    __forceinline void ClearAndRelease() { this->_clearAndDeallocate(hkpCharacterProxy_HeapAllocator().get(this)); }
     __forceinline void destroyArray() {
         ClearAndRelease();
         this->destroyBase();
@@ -3118,25 +3121,25 @@ public:
 };
 
 template <typename T>
-class S00cae900_LocalArray : public S00cae900_Array<T> {
+class hkpCharacterProxy_LocalArray : public hkpCharacterProxy_Array<T> {
 public:
-    __forceinline S00cae900_LocalArray(int capacity) {
-        this->m_data = S00cae900_allocateStack<T>(capacity);
-        this->m_iCapacityState = capacity | S00cae900_ArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    __forceinline hkpCharacterProxy_LocalArray(int capacity) {
+        this->m_data = checkSupportWithCollector_allocateStack<T>(capacity);
+        this->m_iCapacityState = capacity | hkpCharacterProxy_ArrayBase<T>::DONT_DEALLOCATE_FLAG;
         m_pStackAllocation = this->m_data;
     }
-    __forceinline S00cae900_Bool wasReallocated() const { return m_pStackAllocation != this->m_data; }
+    __forceinline checkSupportWithCollector_Bool wasReallocated() const { return m_pStackAllocation != this->m_data; }
     __forceinline void destruct() {
         if (!wasReallocated()) {
             this->clear();
         }
-        S00cae900_deallocateStack<T>(m_pStackAllocation);
+        checkSupportWithCollector_deallocateStack<T>(m_pStackAllocation);
         this->destroyArray();
     }
     T* m_pStackAllocation;
 };
 
-struct S00cae900_ConstraintInfo {
+struct hkpCharacterProxy_ConstraintInfo {
     hkVector4 m_kTriangleNormal;
     hkVector4 m_fVelocity;
     float m_fStaticFriction;
@@ -3145,15 +3148,15 @@ struct S00cae900_ConstraintInfo {
     float m_fDynamicFriction;
     int m_priority;
 };
-struct S00cae900_Interaction {
+struct hkpCharacterProxy_Interaction {
     unsigned char m_ucByte0;
     unsigned char m_ucByte1;
     float m_fValue0;
     float m_fValue1;
     int m_iResultCode;
 };
-struct S00cae900_SolverInput {
-    __forceinline S00cae900_SolverInput() {
+struct hkpCharacterProxy_SolverInput {
+    __forceinline hkpCharacterProxy_SolverInput() {
         m_vFourthInputVector.set(0, 1, 0);
         m_vThirdInputVector.setAll3(1.192092896e-07f);
         m_vContactPosition.setZero4();
@@ -3164,25 +3167,25 @@ struct S00cae900_SolverInput {
     hkVector4 m_vFourthInputVector;
     float m_fTimeStep;
     float m_fConstraintParameter;
-    S00cae900_ConstraintInfo* m_ppConstraints;
+    hkpCharacterProxy_ConstraintInfo* m_ppConstraints;
     int m_iConstraintCount;
 };
-struct S00cae900_SolverOutput {
+struct hkpCharacterProxy_SolverOutput {
     hkVector4 m_vContactPosition;
     hkVector4 m_fVelocity;
     float m_fTimeStep;
-    S00cae900_Interaction* m_pPlaneStatuses;
+    hkpCharacterProxy_Interaction* m_pPlaneStatuses;
 };
 // hkpSurfaceInfo
-struct S00cae900_SurfaceInfo {
+struct hkpCharacterProxy_SurfaceInfo {
     enum SupportedState { UNSUPPORTED = 0, SLIDING = 1, SUPPORTED = 2 };
     SupportedState m_eSupportedState;
     hkVector4 m_vNormal;
     hkVector4 m_vSurfaceVelocity;
     float m_fSurfaceDistance;
 };
-class S00cae900_Collector;
-struct S00cae900_RootPoint {
+class hkpCharacterProxy_Collector;
+struct hkpCharacterProxy_RootPoint {
     hkVector4 m_vContactPosition;
     hkVector4 m_vHitNormal;
     hkVector4 r20;
@@ -3192,17 +3195,17 @@ struct S00cae900_RootPoint {
     hkVector4 r60;
 };
 
-extern "C" void __cdecl hkSimplexSolverSolve(const S00cae900_SolverInput& input, S00cae900_SolverOutput& output);
+extern "C" void __cdecl hkSimplexSolverSolve(const hkpCharacterProxy_SolverInput& input, hkpCharacterProxy_SolverOutput& output);
 
 
 
 // src: XBOX_PDB 0x00cadca0
-static bool addMaxSlopePlane(float maxSlopeCos, const hkVector4& up, int index, S00cae900_Array<S00cae900_ConstraintInfo>& surfaceConstraintsInOut)
+static bool addMaxSlopePlane(float maxSlopeCos, const hkVector4& up, int index, hkpCharacterProxy_Array<hkpCharacterProxy_ConstraintInfo>& surfaceConstraintsInOut)
 {
-    const float surfaceVerticalComponent = S00cae900_dot3(surfaceConstraintsInOut[index].m_kTriangleNormal, up);
+    const float surfaceVerticalComponent = checkSupportWithCollector_dot3(surfaceConstraintsInOut[index].m_kTriangleNormal, up);
     if (surfaceVerticalComponent > 0.01f && surfaceVerticalComponent < maxSlopeCos)
     {
-        S00cae900_ConstraintInfo& newConstraint = surfaceConstraintsInOut.AllocatePair();
+        hkpCharacterProxy_ConstraintInfo& newConstraint = surfaceConstraintsInOut.AllocatePair();
         newConstraint = surfaceConstraintsInOut[index];
         newConstraint.m_kTriangleNormal.addMul4(-surfaceVerticalComponent, up);
         newConstraint.m_kTriangleNormal.normalize3();
@@ -3211,7 +3214,7 @@ static bool addMaxSlopePlane(float maxSlopeCos, const hkVector4& up, int index, 
     return false;
 }
 
-class S00cae900_PadPtr {
+class hkpCharacterProxy_PadPtr {
 public:
     __forceinline void operator=(char* e) { m_kStorage = e; }
     __forceinline char* val() const { return m_kStorage; }
@@ -3226,20 +3229,20 @@ __forceinline void hkMonitorStream::TimerCommand::setTime() {
     m_time0 = ticks;
 }
 
-class S00cae900_Monitor {
+class hkpCharacterProxy_Monitor {
 public:
-    static __forceinline S00cae900_Monitor& GetMonitorStream() { return *static_cast<S00cae900_Monitor*>(TlsGetValue(DAT_0126835c)); }
+    static __forceinline hkpCharacterProxy_Monitor& GetMonitorStream() { return *static_cast<hkpCharacterProxy_Monitor*>(TlsGetValue(g_pMonitorStream_0126835c)); }
     __forceinline char* GetStreamEnd() { return m_kRayEnd.val(); }
     __forceinline char* getCapacityMinus16() { return m_pCurrentCommand.val(); }
-    __forceinline S00cae900_Bool memoryAvailable() { return GetStreamEnd() < getCapacityMinus16(); }
+    __forceinline checkSupportWithCollector_Bool memoryAvailable() { return GetStreamEnd() < getCapacityMinus16(); }
     __forceinline void setEnd(char* ptr) { m_kRayEnd = ptr; }
-    S00cae900_PadPtr m_kRayStart;
-    S00cae900_PadPtr m_kRayEnd;
-    S00cae900_PadPtr m_pRayCursor;
-    S00cae900_PadPtr m_pCurrentCommand;
+    hkpCharacterProxy_PadPtr m_kRayStart;
+    hkpCharacterProxy_PadPtr m_kRayEnd;
+    hkpCharacterProxy_PadPtr m_pRayCursor;
+    hkpCharacterProxy_PadPtr m_pCurrentCommand;
 };
-__forceinline void S00cae900_timer(const char* name) {
-    S00cae900_Monitor& mStream = S00cae900_Monitor::GetMonitorStream();
+__forceinline void checkSupportWithCollector_timer(const char* name) {
+    hkpCharacterProxy_Monitor& mStream = hkpCharacterProxy_Monitor::GetMonitorStream();
     if (mStream.memoryAvailable()) {
         hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.GetStreamEnd());
         h->m_commandAndMonitor = name;
@@ -3249,13 +3252,13 @@ __forceinline void S00cae900_timer(const char* name) {
 }
 
 // hkpCharacterProxy
-class S00cae900_Proxy {
+class checkSupportWithCollector_Proxy {
 public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void GetSurfaceConstraintInfo(const S00cae900_RootPoint& hit, S00cae900_ConstraintInfo& surface, float timeTravelled) const;
+    virtual void GetSurfaceConstraintInfo(const hkpCharacterProxy_RootPoint& hit, hkpCharacterProxy_ConstraintInfo& surface, float timeTravelled) const;
     hkVector4 m_fVelocity;
     hkVector4 m_vCurrentPosition;
     int unk30;
@@ -3272,7 +3275,7 @@ public:
     float m_fMaxCharacterSpeedForSolver;
     int unk6c;
     int unk70;
-    S00cae900_Array<S00cae900_RootPoint> m_kContactManifold;
+    hkpCharacterProxy_Array<hkpCharacterProxy_RootPoint> m_kContactManifold;
     int unk80;
     int unk84;
     int unk88;
@@ -3286,28 +3289,28 @@ public:
     int unka8;
     int unkac;
     bool m_bRefreshManifoldInCheckSupport;
-    void hkpCharacterProxy_refreshManifold(S00cae900_Collector& startPointCollector);
-    void ahkpCharacterProxy_checkSupportWithCollector(const hkVector4& direction, S00cae900_SurfaceInfo& ground, S00cae900_Collector& startPointCollector);
+    void hkpCharacterProxy_refreshManifold(hkpCharacterProxy_Collector& startPointCollector);
+    void ahkpCharacterProxy_checkSupportWithCollector(const hkVector4& direction, hkpCharacterProxy_SurfaceInfo& ground, hkpCharacterProxy_Collector& startPointCollector);
 };
 
 // @fnv 0x00cae900
-// src: COMMUNITY 0x00cae900
+// src: XBOX_RETAIL_PDB 0x00cae900
 // pdb: hkpCharacterProxy::checkSupportWithCollector | hkpCharacterProxy.obj | retail, object-file gap fill, high
 // pdb params: direction, ground, startPointCollector
 // pdb locals: input, output, constraints, storedVelocities, interactions, assertBuf, ostr
-void S00cae900_Proxy::ahkpCharacterProxy_checkSupportWithCollector(const hkVector4& direction, S00cae900_SurfaceInfo& ground, S00cae900_Collector& startPointCollector)
+void checkSupportWithCollector_Proxy::ahkpCharacterProxy_checkSupportWithCollector(const hkVector4& direction, hkpCharacterProxy_SurfaceInfo& ground, hkpCharacterProxy_Collector& startPointCollector)
 {
-    S00cae900_timer("TtcheckSupport");
+    checkSupportWithCollector_timer("TtcheckSupport");
     if (m_bRefreshManifoldInCheckSupport)
     {
         hkpCharacterProxy_refreshManifold(startPointCollector);
     }
-    S00cae900_LocalArray<S00cae900_ConstraintInfo> surfaceConstraints(m_kContactManifold.GetLogicalSize() + m_uiUserPlanes + 10);
+    hkpCharacterProxy_LocalArray<hkpCharacterProxy_ConstraintInfo> surfaceConstraints(m_kContactManifold.GetLogicalSize() + m_uiUserPlanes + 10);
     surfaceConstraints.setSizeUnchecked(m_kContactManifold.GetLogicalSize());
     for (int i = 0; i < m_kContactManifold.GetLogicalSize(); i++)
     {
-        S00cae900_RootPoint& hit = m_kContactManifold[i];
-        S00cae900_ConstraintInfo& constraint = *reinterpret_cast<S00cae900_ConstraintInfo*>(i * sizeof(S00cae900_ConstraintInfo) + reinterpret_cast<size_t>(surfaceConstraints.begin()));
+        hkpCharacterProxy_RootPoint& hit = m_kContactManifold[i];
+        hkpCharacterProxy_ConstraintInfo& constraint = *reinterpret_cast<hkpCharacterProxy_ConstraintInfo*>(i * sizeof(hkpCharacterProxy_ConstraintInfo) + reinterpret_cast<size_t>(surfaceConstraints.begin()));
         GetSurfaceConstraintInfo(hit, constraint, 0.0f);
         addMaxSlopePlane(m_fMaximumSlopeAngle, m_vStart, i, surfaceConstraints);
     }
@@ -3315,11 +3318,11 @@ void S00cae900_Proxy::ahkpCharacterProxy_checkSupportWithCollector(const hkVecto
     {
         surfaceConstraints.reserve(surfaceConstraints.GetLogicalSize() + m_uiUserPlanes);
     }
-    S00cae900_LocalArray<S00cae900_Interaction> surfaceConstraintInteractions(surfaceConstraints.GetLogicalSize() + m_uiUserPlanes);
-    S00cae900_LocalArray<hkVector4> actualSurfaceVelocities(surfaceConstraints.GetLogicalSize() + m_uiUserPlanes);
+    hkpCharacterProxy_LocalArray<hkpCharacterProxy_Interaction> surfaceConstraintInteractions(surfaceConstraints.GetLogicalSize() + m_uiUserPlanes);
+    hkpCharacterProxy_LocalArray<hkVector4> actualSurfaceVelocities(surfaceConstraints.GetLogicalSize() + m_uiUserPlanes);
 
-    S00cae900_SolverInput input;
-    S00cae900_SolverOutput output;
+    hkpCharacterProxy_SolverInput input;
+    hkpCharacterProxy_SolverOutput output;
     input.m_vContactPosition.setZero4();
     input.m_ppConstraints = surfaceConstraints.begin();
     input.m_iConstraintCount = surfaceConstraints.GetLogicalSize();
@@ -3329,7 +3332,7 @@ void S00cae900_Proxy::ahkpCharacterProxy_checkSupportWithCollector(const hkVecto
     input.m_vFourthInputVector = m_vStart;
     input.m_vThirdInputVector.SetAllComponents(m_fMaxCharacterSpeedForSolver);
     output.m_pPlaneStatuses = surfaceConstraintInteractions.begin();
-    reinterpret_cast<S00cae900_Listeners*>(this)->hkpCharacterProxy_fireConstraintsProcessed(&m_kContactManifold, &input);
+    reinterpret_cast<hkpCharacterProxy_Listeners*>(this)->hkpCharacterProxy_fireConstraintsProcessed(&m_kContactManifold, &input);
 
     actualSurfaceVelocities.SetSizeAndGrow(input.m_iConstraintCount);
     surfaceConstraintInteractions.SetSizeAndGrow(input.m_iConstraintCount);
@@ -3345,32 +3348,32 @@ void S00cae900_Proxy::ahkpCharacterProxy_checkSupportWithCollector(const hkVecto
     ground.m_vNormal.setZero4();
     if (VectorEquals3(output.m_fVelocity, direction, 1e-3f))
     {
-        ground.m_eSupportedState = S00cae900_SurfaceInfo::UNSUPPORTED;
+        ground.m_eSupportedState = hkpCharacterProxy_SurfaceInfo::UNSUPPORTED;
     }
-    else if (S00cae900_dot3(output.m_fVelocity, output.m_fVelocity) < 0.001f)
+    else if (checkSupportWithCollector_dot3(output.m_fVelocity, output.m_fVelocity) < 0.001f)
     {
-        ground.m_eSupportedState = S00cae900_SurfaceInfo::SUPPORTED;
+        ground.m_eSupportedState = hkpCharacterProxy_SurfaceInfo::SUPPORTED;
     }
     else
     {
         output.m_fVelocity.normalize3();
-        const float angleSin = S00cae900_dot3(output.m_fVelocity, direction);
+        const float angleSin = checkSupportWithCollector_dot3(output.m_fVelocity, direction);
         float cosSqr = 1.0f - angleSin * angleSin;
         if (cosSqr < m_fMaximumSlopeAngle * m_fMaximumSlopeAngle)
         {
-            ground.m_eSupportedState = S00cae900_SurfaceInfo::SLIDING;
+            ground.m_eSupportedState = hkpCharacterProxy_SurfaceInfo::SLIDING;
         }
         else
         {
-            ground.m_eSupportedState = S00cae900_SurfaceInfo::SUPPORTED;
+            ground.m_eSupportedState = hkpCharacterProxy_SurfaceInfo::SUPPORTED;
         }
     }
-    if (ground.m_eSupportedState != S00cae900_SurfaceInfo::UNSUPPORTED)
+    if (ground.m_eSupportedState != hkpCharacterProxy_SurfaceInfo::UNSUPPORTED)
     {
         int numTouching = 0;
         for (int k = 0; k < input.m_iConstraintCount; k++)
         {
-            if (surfaceConstraintInteractions[k].m_ucByte0 && S00cae900_dot3(surfaceConstraints[k].m_kTriangleNormal, direction) < DAT_010c851c)
+            if (surfaceConstraintInteractions[k].m_ucByte0 && checkSupportWithCollector_dot3(surfaceConstraints[k].m_kTriangleNormal, direction) < kSupportNormalDotThreshold)
             {
                 ground.m_vNormal.add4(surfaceConstraints[k].m_kTriangleNormal);
                 ground.m_vSurfaceVelocity.m_vComponents = _mm_add_ps(ground.m_vSurfaceVelocity.m_vComponents, actualSurfaceVelocities[k].m_vComponents);
@@ -3384,11 +3387,11 @@ void S00cae900_Proxy::ahkpCharacterProxy_checkSupportWithCollector(const hkVecto
         }
         else
         {
-            ground.m_eSupportedState = S00cae900_SurfaceInfo::UNSUPPORTED;
+            ground.m_eSupportedState = hkpCharacterProxy_SurfaceInfo::UNSUPPORTED;
         }
     }
     ground.m_fSurfaceDistance = 0.0f;
-    S00cae900_timer("Et");
+    checkSupportWithCollector_timer("Et");
     actualSurfaceVelocities.destruct();
     surfaceConstraintInteractions.destruct();
     surfaceConstraints.destruct();
@@ -3400,44 +3403,44 @@ extern "C" {
 LocalM128 _mm_set_ps1(float);
 LocalM128 _mm_setr_ps(float, float, float, float);
 }
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 static const float kInvSixtySV = 1.0f / 60.0f;
 static const float kMinSurfaceDotSV = -0.08f;
-typedef LocalM128 S00caefd0_Quad;
-typedef float S00caefd0_Real;
+typedef LocalM128 checkSupportDeprecated_Quad;
+typedef float checkSupportDeprecated_Real;
 
 
-class S00caefd0_SimdReal {
+class checkSupportDeprecated_SimdReal {
 public:
-    S00caefd0_SimdReal(const LocalM128& x) : m_vValue(x) {}
-    S00caefd0_SimdReal(float x) { m_vValue = _mm_load_ss(&x); }
+    checkSupportDeprecated_SimdReal(const LocalM128& x) : m_vValue(x) {}
+    checkSupportDeprecated_SimdReal(float x) { m_vValue = _mm_load_ss(&x); }
     operator float() const { float s; _mm_store_ss(&s,m_vValue); return s; }
     __forceinline LocalM128 broadcast() const { return _mm_shuffle_ps(m_vValue,m_vValue,0); }
     __forceinline const LocalM128& getQuad() const { return m_vValue; }
 private:
     LocalM128 m_vValue;
 };
-static __forceinline S00caefd0_SimdReal S00caefd0_dot3(const hkVector4& v,const hkVector4& a) {
+static __forceinline checkSupportDeprecated_SimdReal checkSupportDeprecated_dot3(const hkVector4& v,const hkVector4& a) {
     LocalM128 x2 = _mm_mul_ps(v.m_vComponents,a.m_vComponents);
     LocalM128 xy = _mm_add_ss(_mm_shuffle_ps(x2,x2,0x55),x2);
     return _mm_add_ss(_mm_shuffle_ps(x2,x2,0xaa),xy);
 }
-typedef const S00caefd0_SimdReal& S00caefd0_SimdParam;
+typedef const checkSupportDeprecated_SimdReal& checkSupportDeprecated_SimdParam;
 
 // hkVector4
 
 
 // hkBool
-class S00caefd0_Bool {
+class checkSupportDeprecated_Bool {
 public:
-    __forceinline S00caefd0_Bool() {}
-    __forceinline S00caefd0_Bool(bool b) { m_cBooleanValue = static_cast<char>(b); }
+    __forceinline checkSupportDeprecated_Bool() {}
+    __forceinline checkSupportDeprecated_Bool(bool b) { m_cBooleanValue = static_cast<char>(b); }
     __forceinline operator bool() const { return m_cBooleanValue != 0; }
     __forceinline void operator=(bool b) { m_cBooleanValue = static_cast<char>(b); }
     char m_cBooleanValue;
 };
 
-struct S00caefd0_Alloc {
+struct checkSupportDeprecated_Alloc {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -3449,12 +3452,12 @@ struct S00caefd0_Alloc {
         ReturnMemory(p, numElem * SIZE_ELEM);
     }
 };
-__forceinline void* S00caefd0_addByteOffset(void* base, int offset) { return reinterpret_cast<char*>(base) + offset; }
-class S00caefd0_Stack {
+__forceinline void* checkSupportDeprecated_addByteOffset(void* base, int offset) { return reinterpret_cast<char*>(base) + offset; }
+class checkSupportDeprecated_Stack {
 public:
     __forceinline void* allocateStack(int numBytes, const char* what) {
         void* current = m_next;
-        m_next = S00caefd0_addByteOffset(current, numBytes);
+        m_next = checkSupportDeprecated_addByteOffset(current, numBytes);
         return current;
     }
     __forceinline void* allocateStackRoundSizeTo128(int numBytes, const char* what) {
@@ -3467,40 +3470,40 @@ public:
     int unk08;
     int unk0c;
 };
-__forceinline hkMemoryRouter& S00caefd0_getRouter() { return *reinterpret_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance()); }
+__forceinline hkMemoryRouter& checkSupportDeprecated_getRouter() { return *reinterpret_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance()); }
 
 template <typename T>
-__forceinline T* S00caefd0_allocateStack(int n, const char* what = 0) {
-    hkMemoryRouter& mem = S00caefd0_getRouter();
-    return static_cast<T*>(reinterpret_cast<S00caefd0_Stack*>(&mem.m_stack.m_next.m_storage)->allocateStack((n * sizeof(T) + 127) & ~127, what));
+__forceinline T* checkSupportDeprecated_allocateStack(int n, const char* what = 0) {
+    hkMemoryRouter& mem = checkSupportDeprecated_getRouter();
+    return static_cast<T*>(reinterpret_cast<checkSupportDeprecated_Stack*>(&mem.m_stack.m_next.m_storage)->allocateStack((n * sizeof(T) + 127) & ~127, what));
 }
 template <typename T>
-__forceinline void S00caefd0_deallocateStack(T* ptr) { reinterpret_cast<S00caefd0_Stack*>(&S00caefd0_getRouter().m_stack.m_next.m_storage)->deallocateStack(static_cast<void*>(ptr)); }
+__forceinline void checkSupportDeprecated_deallocateStack(T* ptr) { reinterpret_cast<checkSupportDeprecated_Stack*>(&checkSupportDeprecated_getRouter().m_stack.m_next.m_storage)->deallocateStack(static_cast<void*>(ptr)); }
 
-struct S00caefd0_HeapAllocator {
-    __forceinline S00caefd0_Alloc& get(const void*) { return reinterpret_cast<S00caefd0_Alloc&>(S00caefd0_getRouter().heap()); }
+struct checkSupportDeprecated_HeapAllocator {
+    __forceinline checkSupportDeprecated_Alloc& get(const void*) { return reinterpret_cast<checkSupportDeprecated_Alloc&>(checkSupportDeprecated_getRouter().heap()); }
 };
-struct S00caefd0_PodTag {};
-__forceinline void S00caefd0_construct(void*, int, S00caefd0_PodTag) {}
-__forceinline void S00caefd0_destruct(void*, int, S00caefd0_PodTag) {}
+struct hkpCharacterProxy_PodTag {};
+__forceinline void checkSupportDeprecated_construct(void*, int, hkpCharacterProxy_PodTag) {}
+__forceinline void checkSupportDeprecated_destruct(void*, int, hkpCharacterProxy_PodTag) {}
 
-struct S00caefd0_ArrRaw;
-void __cdecl ResizeAudioStream(S00caefd0_Alloc& alloc, S00caefd0_ArrRaw* arr, int elemSize);
-void __cdecl hkArrayUtil__reserve(S00caefd0_Alloc& mem, S00caefd0_ArrRaw* array, int numElem, int sizeElem);
+struct checkSupportDeprecated_ArrRaw;
+void __cdecl ResizeAudioStream(checkSupportDeprecated_Alloc& alloc, checkSupportDeprecated_ArrRaw* arr, int elemSize);
+void __cdecl hkArrayUtil__reserve(checkSupportDeprecated_Alloc& mem, checkSupportDeprecated_ArrRaw* array, int numElem, int sizeElem);
 
 template <typename T>
 // local form of hkArrayBase: 0x00caefd0 needs local construction and helper inlining; the shared form changes extent from 1266 to 1286 bytes.
-class S00caefd0_ArrayBase {
+class checkSupportDeprecated_ArrayBase {
 public:
     enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    __forceinline S00caefd0_ArrayBase() : m_data(0), m_iElementCount(0), m_iCapacityState(DONT_DEALLOCATE_FLAG) {}
+    __forceinline checkSupportDeprecated_ArrayBase() : m_data(0), m_iElementCount(0), m_iCapacityState(DONT_DEALLOCATE_FLAG) {}
     __forceinline void destroyBase() {}
     __forceinline int GetLogicalSize() const { return m_iElementCount; }
     __forceinline int getCapacity() const { return m_iCapacityState & CAPACITY_MASK; }
     __forceinline T& operator[](int i) { return m_data[i]; }
     __forceinline const T& operator[](int i) const { return m_data[i]; }
     __forceinline T* begin() { return m_data; }
-    __forceinline void _clearAndDeallocate(S00caefd0_Alloc& alloc) {
+    __forceinline void _clearAndDeallocate(checkSupportDeprecated_Alloc& alloc) {
         clear();
         if ((m_iCapacityState & DONT_DEALLOCATE_FLAG) == 0) {
             alloc._bufFree<T>(m_data, getCapacity());
@@ -3509,33 +3512,33 @@ public:
         m_iCapacityState = DONT_DEALLOCATE_FLAG;
     }
     __forceinline void clear() {
-        S00caefd0_destruct(m_data, m_iElementCount, S00caefd0_PodTag());
+        checkSupportDeprecated_destruct(m_data, m_iElementCount, hkpCharacterProxy_PodTag());
         m_iElementCount = 0;
     }
     __forceinline void setSizeUnchecked(int n) {
-        S00caefd0_destruct(m_data + n, m_iElementCount - n, S00caefd0_PodTag());
-        S00caefd0_construct(m_data + m_iElementCount, n - m_iElementCount, S00caefd0_PodTag());
+        checkSupportDeprecated_destruct(m_data + n, m_iElementCount - n, hkpCharacterProxy_PodTag());
+        checkSupportDeprecated_construct(m_data + m_iElementCount, n - m_iElementCount, hkpCharacterProxy_PodTag());
         m_iElementCount = n;
     }
-    __forceinline void GrowArrayCapacity(S00caefd0_Alloc& alloc, int n) {
+    __forceinline void GrowArrayCapacity(checkSupportDeprecated_Alloc& alloc, int n) {
         const int capacity = getCapacity();
         if (capacity < n) {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil__reserve(alloc, reinterpret_cast<S00caefd0_ArrRaw*>(this), newSize, sizeof(T));
+            hkArrayUtil__reserve(alloc, reinterpret_cast<checkSupportDeprecated_ArrRaw*>(this), newSize, sizeof(T));
         }
     }
-    __forceinline void _setSize(S00caefd0_Alloc& alloc, int n) {
+    __forceinline void _setSize(checkSupportDeprecated_Alloc& alloc, int n) {
         GrowArrayCapacity(alloc, n);
-        S00caefd0_destruct(m_data + n, m_iElementCount - n, S00caefd0_PodTag());
-        S00caefd0_construct(m_data + m_iElementCount, n - m_iElementCount, S00caefd0_PodTag());
+        checkSupportDeprecated_destruct(m_data + n, m_iElementCount - n, hkpCharacterProxy_PodTag());
+        checkSupportDeprecated_construct(m_data + m_iElementCount, n - m_iElementCount, hkpCharacterProxy_PodTag());
         m_iElementCount = n;
     }
-    __forceinline T& _expandOne(S00caefd0_Alloc& alloc) {
+    __forceinline T& _expandOne(checkSupportDeprecated_Alloc& alloc) {
         if (m_iElementCount == getCapacity()) {
-            ResizeAudioStream(alloc, reinterpret_cast<S00caefd0_ArrRaw*>(this), sizeof(T));
+            ResizeAudioStream(alloc, reinterpret_cast<checkSupportDeprecated_ArrRaw*>(this), sizeof(T));
         }
-        S00caefd0_construct(m_data + m_iElementCount, 1, S00caefd0_PodTag());
+        checkSupportDeprecated_construct(m_data + m_iElementCount, 1, hkpCharacterProxy_PodTag());
         return m_data[m_iElementCount++];
     }
     T* m_data;
@@ -3544,13 +3547,13 @@ public:
 };
 
 template <typename T>
-class S00caefd0_Array : public S00caefd0_ArrayBase<T> {
+class checkSupportDeprecated_Array : public checkSupportDeprecated_ArrayBase<T> {
 public:
-    __forceinline S00caefd0_Array() {}
-    __forceinline void reserve(int n) { this->GrowArrayCapacity(S00caefd0_HeapAllocator().get(this), n); }
-    __forceinline void SetSizeAndGrow(int n) { this->_setSize(S00caefd0_HeapAllocator().get(this), n); }
-    __forceinline T& AllocatePair() { return this->_expandOne(S00caefd0_HeapAllocator().get(this)); }
-    __forceinline void ClearAndRelease() { this->_clearAndDeallocate(S00caefd0_HeapAllocator().get(this)); }
+    __forceinline checkSupportDeprecated_Array() {}
+    __forceinline void reserve(int n) { this->GrowArrayCapacity(checkSupportDeprecated_HeapAllocator().get(this), n); }
+    __forceinline void SetSizeAndGrow(int n) { this->_setSize(checkSupportDeprecated_HeapAllocator().get(this), n); }
+    __forceinline T& AllocatePair() { return this->_expandOne(checkSupportDeprecated_HeapAllocator().get(this)); }
+    __forceinline void ClearAndRelease() { this->_clearAndDeallocate(checkSupportDeprecated_HeapAllocator().get(this)); }
     __forceinline void destroyArray() {
         ClearAndRelease();
         this->destroyBase();
@@ -3558,25 +3561,25 @@ public:
 };
 
 template <typename T>
-class S00caefd0_LocalArray : public S00caefd0_Array<T> {
+class checkSupportDeprecated_LocalArray : public checkSupportDeprecated_Array<T> {
 public:
-    __forceinline S00caefd0_LocalArray(int capacity) {
-        this->m_data = S00caefd0_allocateStack<T>(capacity);
-        this->m_iCapacityState = capacity | S00caefd0_ArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    __forceinline checkSupportDeprecated_LocalArray(int capacity) {
+        this->m_data = checkSupportDeprecated_allocateStack<T>(capacity);
+        this->m_iCapacityState = capacity | checkSupportDeprecated_ArrayBase<T>::DONT_DEALLOCATE_FLAG;
         m_pStackAllocation = this->m_data;
     }
-    __forceinline S00caefd0_Bool wasReallocated() const { return m_pStackAllocation != this->m_data; }
+    __forceinline checkSupportDeprecated_Bool wasReallocated() const { return m_pStackAllocation != this->m_data; }
     __forceinline void destruct() {
         if (!wasReallocated()) {
             this->clear();
         }
-        S00caefd0_deallocateStack<T>(m_pStackAllocation);
+        checkSupportDeprecated_deallocateStack<T>(m_pStackAllocation);
         this->destroyArray();
     }
     T* m_pStackAllocation;
 };
 
-struct S00caefd0_ConstraintInfo {
+struct checkSupportDeprecated_ConstraintInfo {
     hkVector4 m_kTriangleNormal;
     hkVector4 m_fVelocity;
     float m_fStaticFriction;
@@ -3585,15 +3588,15 @@ struct S00caefd0_ConstraintInfo {
     float m_fDynamicFriction;
     int m_priority;
 };
-struct S00caefd0_Interaction {
+struct checkSupportDeprecated_Interaction {
     unsigned char m_ucByte0;
     unsigned char m_ucByte1;
     float m_fValue0;
     float m_fValue1;
     int m_iResultCode;
 };
-struct S00caefd0_SolverInput {
-    __forceinline S00caefd0_SolverInput() {
+struct checkSupportDeprecated_SolverInput {
+    __forceinline checkSupportDeprecated_SolverInput() {
         m_vFourthInputVector.set(0, 1, 0);
         m_vThirdInputVector.setAll3(1.192092896e-07f);
         m_vContactPosition.setZero4();
@@ -3604,22 +3607,22 @@ struct S00caefd0_SolverInput {
     hkVector4 m_vFourthInputVector;
     float m_fTimeStep;
     float m_fConstraintParameter;
-    S00caefd0_ConstraintInfo* m_ppConstraints;
+    checkSupportDeprecated_ConstraintInfo* m_ppConstraints;
     int m_iConstraintCount;
 };
-struct S00caefd0_SolverOutput {
+struct checkSupportDeprecated_SolverOutput {
     hkVector4 m_vContactPosition;
     hkVector4 m_fVelocity;
     float m_fTimeStep;
-    S00caefd0_Interaction* m_pPlaneStatuses;
+    checkSupportDeprecated_Interaction* m_pPlaneStatuses;
 };
-struct S00caefd0_SurfaceInfo {
-    S00caefd0_Bool m_bSliding;
-    S00caefd0_Bool m_bSupported;
+struct checkSupportDeprecated_SurfaceInfo {
+    checkSupportDeprecated_Bool m_bSliding;
+    checkSupportDeprecated_Bool m_bSupported;
     hkVector4 m_vNormal;
     hkVector4 m_vSurfaceVelocity;
 };
-struct S00caefd0_RootPoint {
+struct checkSupportDeprecated_RootPoint {
     hkVector4 m_vContactPosition;
     hkVector4 m_vHitNormal;
     hkVector4 r20;
@@ -3629,17 +3632,17 @@ struct S00caefd0_RootPoint {
     hkVector4 r60;
 };
 
-void __cdecl hkSimplexSolverSolve(const S00caefd0_SolverInput& input, S00caefd0_SolverOutput& output);
+void __cdecl hkSimplexSolverSolve(const checkSupportDeprecated_SolverInput& input, checkSupportDeprecated_SolverOutput& output);
 
 
 
 // src: XBOX_PDB 0x00cadca0
-static bool addMaxSlopePlane(float maxSlopeCos, const hkVector4& up, int index, S00caefd0_Array<S00caefd0_ConstraintInfo>& surfaceConstraintsInOut)
+static bool addMaxSlopePlane(float maxSlopeCos, const hkVector4& up, int index, checkSupportDeprecated_Array<checkSupportDeprecated_ConstraintInfo>& surfaceConstraintsInOut)
 {
-    const float surfaceVerticalComponent = S00caefd0_dot3(surfaceConstraintsInOut[index].m_kTriangleNormal, up);
+    const float surfaceVerticalComponent = checkSupportDeprecated_dot3(surfaceConstraintsInOut[index].m_kTriangleNormal, up);
     if (surfaceVerticalComponent > 0.01f && surfaceVerticalComponent < maxSlopeCos)
     {
-        S00caefd0_ConstraintInfo& newConstraint = surfaceConstraintsInOut.AllocatePair();
+        checkSupportDeprecated_ConstraintInfo& newConstraint = surfaceConstraintsInOut.AllocatePair();
         newConstraint = surfaceConstraintsInOut[index];
         newConstraint.m_kTriangleNormal.addMul4(-surfaceVerticalComponent, up);
         newConstraint.m_kTriangleNormal.normalize3();
@@ -3648,26 +3651,26 @@ static bool addMaxSlopePlane(float maxSlopeCos, const hkVector4& up, int index, 
     return false;
 }
 
-class S00caefd0_PadPtr {
+class checkSupportDeprecated_PadPtr {
 public:
     __forceinline void operator=(char* e) { m_kStorage = e; }
     __forceinline char* val() const { return m_kStorage; }
     char* m_kStorage;
 };
-class S00caefd0_Monitor {
+class checkSupportDeprecated_Monitor {
 public:
-    static __forceinline S00caefd0_Monitor& GetMonitorStream() { return *static_cast<S00caefd0_Monitor*>(TlsGetValue(DAT_0126835c)); }
+    static __forceinline checkSupportDeprecated_Monitor& GetMonitorStream() { return *static_cast<checkSupportDeprecated_Monitor*>(TlsGetValue(g_pMonitorStream_0126835c)); }
     __forceinline char* GetStreamEnd() { return m_kRayEnd.val(); }
     __forceinline char* getCapacityMinus16() { return m_pCurrentCommand.val(); }
-    __forceinline S00caefd0_Bool memoryAvailable() { return GetStreamEnd() < getCapacityMinus16(); }
+    __forceinline checkSupportDeprecated_Bool memoryAvailable() { return GetStreamEnd() < getCapacityMinus16(); }
     __forceinline void setEnd(char* ptr) { m_kRayEnd = ptr; }
-    S00caefd0_PadPtr m_kRayStart;
-    S00caefd0_PadPtr m_kRayEnd;
-    S00caefd0_PadPtr m_pRayCursor;
-    S00caefd0_PadPtr m_pCurrentCommand;
+    checkSupportDeprecated_PadPtr m_kRayStart;
+    checkSupportDeprecated_PadPtr m_kRayEnd;
+    checkSupportDeprecated_PadPtr m_pRayCursor;
+    checkSupportDeprecated_PadPtr m_pCurrentCommand;
 };
-__forceinline void S00caefd0_timer(const char* name) {
-    S00caefd0_Monitor& mStream = S00caefd0_Monitor::GetMonitorStream();
+__forceinline void checkSupportDeprecated_timer(const char* name) {
+    checkSupportDeprecated_Monitor& mStream = checkSupportDeprecated_Monitor::GetMonitorStream();
     if (mStream.memoryAvailable()) {
         hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.GetStreamEnd());
         h->m_commandAndMonitor = name;
@@ -3677,13 +3680,13 @@ __forceinline void S00caefd0_timer(const char* name) {
 }
 
 // hkpCharacterProxy
-class S00caefd0_Proxy {
+class checkSupportDeprecated_Proxy {
 public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void GetSurfaceConstraintInfo(const S00caefd0_RootPoint& hit, S00caefd0_ConstraintInfo& surface, float timeTravelled) const;
+    virtual void GetSurfaceConstraintInfo(const checkSupportDeprecated_RootPoint& hit, checkSupportDeprecated_ConstraintInfo& surface, float timeTravelled) const;
     hkVector4 m_fVelocity;
     hkVector4 m_vCurrentPosition;
     int unk30;
@@ -3700,7 +3703,7 @@ public:
     float m_fMaxCharacterSpeedForSolver;
     int unk6c;
     int unk70;
-    S00caefd0_Array<S00caefd0_RootPoint> m_kContactManifold;
+    checkSupportDeprecated_Array<checkSupportDeprecated_RootPoint> m_kContactManifold;
     int unk80;
     int unk84;
     int unk88;
@@ -3712,7 +3715,7 @@ public:
     int unka0;
     float m_fMaximumSlopeAngle;
     void hkpCharacterProxy_fireConstraintsProcessed(void* manifold, void* input);
-    void hkpCharacterProxy_checkSupportDeprecated(const hkVector4& direction, S00caefd0_SurfaceInfo& ground) const;
+    void hkpCharacterProxy_checkSupportDeprecated(const hkVector4& direction, checkSupportDeprecated_SurfaceInfo& ground) const;
 };
 
 // @fnv 0x00caefd0
@@ -3720,10 +3723,10 @@ public:
 // pdb: hkpCharacterProxy::checkSupportDeprecated | hkpCharacterProxy.obj | retail, object-file gap fill, high
 // pdb params: direction, ground
 // pdb locals: input, output, constraints, interactions, assertBuf, ostr
-void S00caefd0_Proxy::hkpCharacterProxy_checkSupportDeprecated(const hkVector4& direction, S00caefd0_SurfaceInfo& ground) const
+void checkSupportDeprecated_Proxy::hkpCharacterProxy_checkSupportDeprecated(const hkVector4& direction, checkSupportDeprecated_SurfaceInfo& ground) const
 {
-    S00caefd0_timer("TtcheckSupport");
-    S00caefd0_LocalArray<S00caefd0_ConstraintInfo> surfaceConstraints(m_kContactManifold.GetLogicalSize() + m_uiUserPlanes + 10);
+    checkSupportDeprecated_timer("TtcheckSupport");
+    checkSupportDeprecated_LocalArray<checkSupportDeprecated_ConstraintInfo> surfaceConstraints(m_kContactManifold.GetLogicalSize() + m_uiUserPlanes + 10);
     surfaceConstraints.setSizeUnchecked(m_kContactManifold.GetLogicalSize());
     for (int i = 0; i < m_kContactManifold.GetLogicalSize(); i++)
     {
@@ -3734,11 +3737,11 @@ void S00caefd0_Proxy::hkpCharacterProxy_checkSupportDeprecated(const hkVector4& 
     {
         surfaceConstraints.reserve(surfaceConstraints.GetLogicalSize() + m_uiUserPlanes);
     }
-    S00caefd0_LocalArray<S00caefd0_Interaction> surfaceConstraintInteractions(surfaceConstraints.GetLogicalSize() + m_uiUserPlanes);
+    checkSupportDeprecated_LocalArray<checkSupportDeprecated_Interaction> surfaceConstraintInteractions(surfaceConstraints.GetLogicalSize() + m_uiUserPlanes);
     surfaceConstraintInteractions.SetSizeAndGrow(surfaceConstraints.GetLogicalSize() + m_uiUserPlanes);
 
-    S00caefd0_SolverInput input;
-    S00caefd0_SolverOutput output;
+    checkSupportDeprecated_SolverInput input;
+    checkSupportDeprecated_SolverOutput output;
     input.m_vContactPosition.setZero4();
     input.m_ppConstraints = surfaceConstraints.begin();
     input.m_iConstraintCount = m_kContactManifold.GetLogicalSize();
@@ -3748,21 +3751,21 @@ void S00caefd0_Proxy::hkpCharacterProxy_checkSupportDeprecated(const hkVector4& 
     input.m_vFourthInputVector = m_vStart;
     input.m_vThirdInputVector.SetAllComponents(m_fMaxCharacterSpeedForSolver);
     output.m_pPlaneStatuses = surfaceConstraintInteractions.begin();
-    const_cast<S00caefd0_Proxy*>(this)->hkpCharacterProxy_fireConstraintsProcessed(const_cast<S00caefd0_Array<S00caefd0_RootPoint>*>(&m_kContactManifold), &input);
+    const_cast<checkSupportDeprecated_Proxy*>(this)->hkpCharacterProxy_fireConstraintsProcessed(const_cast<checkSupportDeprecated_Array<checkSupportDeprecated_RootPoint>*>(&m_kContactManifold), &input);
     hkSimplexSolverSolve(input, output);
 
     output.m_fVelocity.sub4(m_fVelocity);
-    const float projectedVelocity = S00caefd0_dot3(output.m_fVelocity, direction);
+    const float projectedVelocity = checkSupportDeprecated_dot3(output.m_fVelocity, direction);
     ground.m_bSliding = projectedVelocity < 0.99f;
     hkVector4 outputSlidingVelocity;
     outputSlidingVelocity.setAddMul4(output.m_fVelocity, direction, -projectedVelocity);
-    ground.m_bSupported = S00caefd0_dot3(outputSlidingVelocity, outputSlidingVelocity) > 0.01f;
+    ground.m_bSupported = checkSupportDeprecated_dot3(outputSlidingVelocity, outputSlidingVelocity) > 0.01f;
     ground.m_vSurfaceVelocity.setZero4();
     ground.m_vNormal.setZero4();
     int numTouching = 0;
     for (int j = 0; j < input.m_iConstraintCount; j++)
     {
-        if (surfaceConstraintInteractions[j].m_ucByte0 && S00caefd0_dot3(surfaceConstraints[j].m_kTriangleNormal, direction) < kMinSurfaceDotSV)
+        if (surfaceConstraintInteractions[j].m_ucByte0 && checkSupportDeprecated_dot3(surfaceConstraints[j].m_kTriangleNormal, direction) < kMinSurfaceDotSV)
         {
             ground.m_vNormal.add4(surfaceConstraints[j].m_kTriangleNormal);
             ground.m_vSurfaceVelocity.add4(surfaceConstraints[j].m_fVelocity);
@@ -3778,7 +3781,7 @@ void S00caefd0_Proxy::hkpCharacterProxy_checkSupportDeprecated(const hkVector4& 
     {
         ground.m_bSliding = false;
     }
-    S00caefd0_timer("Et");
+    checkSupportDeprecated_timer("Et");
     surfaceConstraintInteractions.destruct();
     surfaceConstraints.destruct();
 }

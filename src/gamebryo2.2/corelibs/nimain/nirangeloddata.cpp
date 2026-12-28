@@ -18,16 +18,16 @@ class RangeLODDataOperations : public NiRangeLODData
 // src/gamebryo2.2/corelibs/nimain/nirangeloddata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nirangeloddata.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
 };
-extern GlobalObjectO2_00a7b610 g_011f5ef8;
+extern ConstructRtti_GlobalObjectO2 g_pcStreamClassName_5;
 
 // @fnv 0x00a976f0
 // src: COMMUNITY 0x00a976f0
-GlobalObjectO2_00a7b610* __cdecl NiRangeLODData_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl NiRangeLODData_GetRTTI()
 {
-    return &g_011f5ef8;
+    return &g_pcStreamClassName_5;
 }
 
 extern "C" void* __cdecl _memmove(void* dst, const void* src, unsigned int size);
@@ -87,49 +87,49 @@ bool __fastcall RangeLODDataEquals(NiRangeLODData* self, int, NiObject* pkObject
     return true;
 }
 
-extern int DAT_010a073c;
+extern int NiRangeLODData_vtable;
 extern NiPoint3 _NiPoint3_ZERO;
 struct BaseCall
 {
-    void FUN_00aa09a0();
+    void NiLODData_Construct();
 };
 // Calls the base initializer, installs the vtable, resets m_kCenter to zero and clears two fields, then returns this.
 // @fnv 0x00a97700
 NiRangeLODData* NiRangeLODData::InitializeRangeLODData()
 {
-    ((BaseCall*)this)->FUN_00aa09a0();
-    *(int*)this = (int)&DAT_010a073c;
+    ((BaseCall*)this)->NiLODData_Construct();
+    *(int*)this = (int)&NiRangeLODData_vtable;
     m_kCenter = *(const NiPoint3*)&_NiPoint3_ZERO;
     m_uiRangeCount = 0;
     m_pRanges = 0;
     return this;
 }
 
-extern int DAT_010a073c;
+extern int NiRangeLODData_vtable;
 void __cdecl _NiFreeAlias(void*);
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00aa09c0_shell
+struct DestroyEmptyRefObject_Class
 {
-    void __thiscall FUN_00aa09c0();
+    void __thiscall DestroyEmptyRefObject();
 };
 // Restores the base vtable, frees the stored pointer, runs base cleanup, and optionally deletes the object when flag bit 0 is set.
 // @fnv 0x00a97740
 void* __fastcall DestroyRangeLODData(NiRangeLODData* self, int, unsigned int auiFlags)
 {
     void* pk = self->m_pRanges;
-    *(void**)self = (void*)&DAT_010a073c;
+    *(void**)self = (void*)&NiRangeLODData_vtable;
     _NiFreeAlias(pk);
-    ((FUN_00aa09c0_shell*)self)->FUN_00aa09c0();
+    ((DestroyEmptyRefObject_Class*)self)->DestroyEmptyRefObject();
     if (auiFlags & 1)
         _delete(self, 0x28);
     return self;
 }
 
-struct Base00aa09a0
+struct NiLODData_Base
 {
-    void FUN_00aa09a0();
+    void NiLODData_Construct();
 };
-extern int DAT_010a073c;
+extern int NiRangeLODData_vtable;
 extern NiPoint3 _NiPoint3_ZERO;
 // @fnv 0x00a97c00
 // pdb: NiRangeLODData::CreateObject | NiRangeLODData.obj | retail, object-file run extension, low
@@ -139,8 +139,8 @@ NiRangeLODData* CreateRangeLODData()
     NiRangeLODData* p = (NiRangeLODData*)BSFadeNode::operator new(0x28);
     if (p)
     {
-        ((Base00aa09a0*)p)->FUN_00aa09a0();
-        *(int*)p = (int)&DAT_010a073c;
+        ((NiLODData_Base*)p)->NiLODData_Construct();
+        *(int*)p = (int)&NiRangeLODData_vtable;
         p->m_kCenter = *(const NiPoint3*)&_NiPoint3_ZERO;
         p->m_uiRangeCount = 0;
         p->m_pRanges = 0;
@@ -157,8 +157,8 @@ NiRangeLODData* __fastcall CopyRangeLODData(NiRangeLODData* self, int)
     NiRangeLODData* pkData = (NiRangeLODData*)BSFadeNode::operator new(0x28);
     if (pkData)
     {
-        ((BaseCall*)pkData)->FUN_00aa09a0();
-        *(int*)((char*)pkData + 0) = (int)&DAT_010a073c;
+        ((BaseCall*)pkData)->NiLODData_Construct();
+        *(int*)((char*)pkData + 0) = (int)&NiRangeLODData_vtable;
         pkData->m_kCenter = *(const NiPoint3*)&_NiPoint3_ZERO;
         pkData->m_uiRangeCount = 0;
         pkData->m_pRanges = 0;
@@ -171,8 +171,8 @@ NiRangeLODData* __fastcall CopyRangeLODData(NiRangeLODData* self, int)
     return pkData;
 }
 
-const float DAT_01015f5c = -3.402823466e+38F;
-const float DAT_010a0730 = 3.402823466e+38F;
+const float g_fMaxFallDistance80F_01015f5c = -3.402823466e+38F;
+const float kMaxRangeDistance = 3.402823466e+38F;
 // @fnv 0x00a979e0
 // pdb: NiRangeLODData::GetLODIndex | NiRangeLODData.obj | retail, object-file run extension, low
 // pdb params: iLODLevel
@@ -182,11 +182,11 @@ int __fastcall SelectLODRange(NiRangeLODData* self, int, int rank)
     if (rank <= 0)
         rank = 0;
     rank = rank < static_cast<int>(self->m_uiRangeCount) - 1 ? rank : static_cast<int>(self->m_uiRangeCount) - 1;
-    float threshold = DAT_01015f5c;
+    float threshold = g_fMaxFallDistance80F_01015f5c;
     int selected = -1;
     for (int step = 0; step <= rank; ++step)
     {
-        float nearest = DAT_010a0730;
+        float nearest = kMaxRangeDistance;
         for (int index = 0; index < static_cast<int>(self->m_uiRangeCount); ++index)
         {
             if (self->m_pRanges[index].m_fNearPlane > threshold &&
@@ -207,11 +207,11 @@ inline NiRangeLODData::NiRangeLODData() throw() : m_kCenter(g_kA97CE0Zero), m_ui
 {}
 
 // @fnv 0x00a97ce0
-// src: XBOX_PDB 0x00a97ce0
+// src: XBOX_RETAIL_PDB 0x00a97ce0
 // pdb: NiRangeLODData::CreateClone | NiRangeLODData.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-NiObject* NiRangeLODData::CreateClone_00a97ce0(CloningProcess& kCloning)
+NiObject* NiRangeLODData::CreateClone(CloningProcess& kCloning)
 {
     NiRangeLODData* pkClone = new NiRangeLODData;
     CopyMemberData(pkClone, kCloning);
@@ -443,6 +443,7 @@ void __fastcall LoadRangeLODData(NiRangeLODData* self, int, A97E20Stream& kStrea
 }
 
 // @fnv 0x00aa09a0
+// src: XBOX_RETAIL_PDB 0x00aa09a0
 // pdb: NiLODData::NiLODData | NiLODData.obj | retail, upstream name already matches, high
 __declspec(noinline) NiLODData::NiLODData()
 {}
@@ -661,7 +662,7 @@ void RangeLODDataOperations::SaveRanges(D60Stream& kStream)
     }
 }
 
-extern const char* DAT_011f5ef8;
+extern const char* g_pcStreamClassName_5_011f5ef8;
 struct A97EF0Strings
 {
     void* m_vtbl;
@@ -717,12 +718,13 @@ int A97EF0Sprintf(char* buf, unsigned int size, const char* fmt, ...);
 
 // Appends formatted strings for m_kCenter, m_kWorldCenter, and each range entry to pkStrings.
 // @fnv 0x00a97ef0
+// src: XBOX_RETAIL_PDB 0x00a97ef0
 // pdb: NiRangeLODData::GetViewerStrings | NiRangeLODData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: i, pcString
 void __fastcall GetRangeLODDataViewerStrings(NiRangeLODData* self, int, A97EF0Strings* pkStrings)
 {
-    pkStrings->Add(A97EF0GetViewerString(DAT_011f5ef8));
+    pkStrings->Add(A97EF0GetViewerString(g_pcStreamClassName_5_011f5ef8));
     pkStrings->Add(((const NiPoint3*)&self->m_kCenter)->FormatToBuffer("m_kCenter"));
     pkStrings->Add(static_cast<const NiRangeLODData*>(self)->GetWorldCenter().FormatToBuffer("m_kWorldCenter"));
     for (unsigned int i = 0; i < self->m_uiRangeCount; i++)
@@ -832,7 +834,7 @@ void RangeLODDataOperations::UpdateWorldRanges(const LODObject* pkLOD)
 
 #include <math.h>
 
-struct S_00a97910_Object
+struct FindRangeIndex_Class
 {
     int unk00;
     int unk04;
@@ -914,7 +916,7 @@ struct S_P3
 // pdb: NiRangeLODData::SetNumRanges | NiRangeLODData.obj | retail, object-file run extension, low
 // pdb params: uiNumRanges
 // pdb locals: pkNewRanges, uiDestSize
-int __fastcall FindRangeIndex(NiRangeLODData* self, int, S_00a97910_Object* object, float unused)
+int __fastcall FindRangeIndex(NiRangeLODData* self, int, FindRangeIndex_Class* object, float unused)
 {
     S_P3 vOffset;
     vOffset.x = self->GetWorldCenter().x - object->unk8c;

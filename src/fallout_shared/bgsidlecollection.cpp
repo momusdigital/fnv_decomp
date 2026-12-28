@@ -17,6 +17,7 @@ void BGSIdleCollection::InitializeComponent()
 
 // Resolves each stored form ID to a TESObjectANIO idle, keeps valid idles, and warns and removes entries that are missing or lack an animation.
 // @fnv 0x00479b00
+// src: XBOX_RETAIL_PDB 0x00479b00
 // pdb: BGSIdleCollection::InitItem | BGSIdleCollection.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: pidle, i, iid
@@ -55,13 +56,14 @@ void BGSIdleCollection::InitItem(TESForm* apOwner)
 }
 
 // @fnv 0x00479c40
+// src: XBOX_RETAIL_PDB 0x00479c40
 // pdb: BGSIdleCollection::Load | BGSIdleCollection.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, icount, isize, ii
 void BGSIdleCollection::Load(TESFile* apFile)
 {
     int chunk = apFile->GetChunkID();
-    if (FUN_00479e20(chunk))
+    if (IsIdleCollectionChunk_00479e20(chunk))
     {
         switch (chunk)
         {
@@ -165,6 +167,7 @@ int BGSIdleCollection::GetPickType()
 }
 
 // @fnv 0x00479790
+// src: XBOX_DEBUG_PDB 0x00479790
 // pdb: BGSIdleCollection::BGSIdleCollection | BGSIdleCollection.obj | debug, upstream name already matches, high
 BGSIdleCollection::BGSIdleCollection()
 {
@@ -189,6 +192,7 @@ void __fastcall BSSimpleArray_TESAmmo_1024_SetAt(Arr* self, SArgs aArgs)
 }
 
 // @fnv 0x004797c0
+// src: XBOX_RETAIL_PDB 0x004797c0
 // pdb: BGSIdleCollection::~BGSIdleCollection | BGSIdleCollection.obj | retail, upstream name already matches, high
 BGSIdleCollection::~BGSIdleCollection()
 {
@@ -198,6 +202,7 @@ BGSIdleCollection::~BGSIdleCollection()
 extern "C" int __cdecl memcmp(const void*, const void*, size_t);
 
 // @fnv 0x00479930
+// src: XBOX_RETAIL_PDB 0x00479930
 // pdb: BGSIdleCollection::CompareComponent | BGSIdleCollection.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pcompare
@@ -221,6 +226,7 @@ bool __thiscall BGSIdleCollection::CompareWithBase(BaseFormComponent* apCompareF
 
 void __cdecl _Deallocate(void*);
 // @fnv 0x00479810
+// src: XBOX_RETAIL_PDB 0x00479810
 // pdb: BGSIdleCollection::ClearDataComponent | BGSIdleCollection.obj | retail, vtable slot, high
 void BGSIdleCollection::Free()
 {
@@ -240,6 +246,7 @@ struct __memcpyHelper
 };
 // Copies the idle count, reallocates and copies the idle form array from apCopyFC, and copies the extra field.
 // @fnv 0x00479850
+// src: XBOX_RETAIL_PDB 0x00479850
 // pdb: BGSIdleCollection::CopyComponent | BGSIdleCollection.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pcopy
@@ -265,8 +272,8 @@ void BGSIdleCollection::CopyFromBase(BaseFormComponent* apCopyFC)
 }
 
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
-void __cdecl _FUN_00485910(unsigned int, float);
-void __cdecl _FUN_00485710(unsigned int, unsigned int*, unsigned int);
+void __cdecl AddChunk(unsigned int, float);
+void __cdecl AddChunkArray(unsigned int, unsigned int*, unsigned int);
 extern "C" void* __cdecl _alloca(size_t);
 
 // @fnv 0x004799f0
@@ -283,7 +290,7 @@ void __fastcall BGSIdleCollection_Save(BGSIdleCollection* self)
     {
         TESForm_AddChunk_3(0x464c4449, self->cIdleFlags);
         TESForm_AddChunk_3(0x434c4449, self->cIdleCount);
-        _FUN_00485910(0x544c4449, self->fTimerCheckForIdle);
+        AddChunk(0x544c4449, self->fTimerCheckForIdle);
 
         isize3 = self->cIdleCount << 2;
         parray = (unsigned int*)_alloca(isize3);
@@ -296,7 +303,7 @@ void __fastcall BGSIdleCollection_Save(BGSIdleCollection* self)
                 parray[i] = 0;
         }
 
-        _FUN_00485710(0x414c4449, parray, self->cIdleCount);
+        AddChunkArray(0x414c4449, parray, self->cIdleCount);
     }
 }
 

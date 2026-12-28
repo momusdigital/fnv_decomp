@@ -20,7 +20,7 @@
 
 class BGSTerrainManager;
 extern TESDataHandler* g_dataHandler;
-extern NiTPointerMap<unsigned int, TESObjectREFR*>* DAT_011c40b0;
+extern NiTPointerMap<unsigned int, TESObjectREFR*>* g_pTempFileIDMap;
 
 class Tile;
 
@@ -28,8 +28,8 @@ class TESSound;
 class TESQuest;
 class TESEffectShader;
 extern "C" void* memset(void*, int, size_t);
-extern float DAT_01031920;
-extern const char DAT_010187a0[];
+extern float kFloat_m2048;
+extern const char str_CELLSTryingToGetExteriorCellFor[];
 int Warning(const char*, ...);
 #include "../../include/AutoMemHelper.h"
 #include "../../include/DummyPointerMap.h"
@@ -45,12 +45,13 @@ struct CellRuntimeMethods : TESObjectCELL
     void CreateCellData();
     void SetWorldSpace(TESWorldSpace*);
     void TESObjectCELL_AssignPersistentRefsToCellsInWorld(TESWorldSpace*);
-    bool FUN_00550200(TESObjectREFR*);
+    bool TESObjectCELL_00550200(TESObjectREFR*);
     bool TESObjectCELL_EnumReferencesCloseToPoint(const NiPoint3*, float, const NiPoint3*, float, int, unsigned int);
     float TESObjectCELL_GetDistanceFromPoint(const NiPoint3*);
 };
 
 // @fnv 0x00425fd0
+// src: XBOX_DEBUG_PDB 0x00425fd0
 // pdb: TESObjectCELL::GetSeenData | TESObjectCELL.obj | debug, call graph, medium
 bool TESObjectCELL::IsCellInterior() const
 {
@@ -58,6 +59,7 @@ bool TESObjectCELL::IsCellInterior() const
 }
 // Sets the world space's map name from the given string and returns true.
 // @fnv 0x00583330
+// src: XBOX_RETAIL_PDB 0x00583330
 // pdb: TESWorldSpace::SetFormEditorID | TESWorldSpace.obj | retail, vtable slot, high
 // pdb params: apEditorID
 bool TESWorldSpace::SetDateTimeText(const char* apEditorID)
@@ -75,6 +77,7 @@ BGSTerrainManager* TESWorldSpace::GetWorldTerrainManager()
 }
 // Returns parent if it exists and GetParentUseFlag(flag) is set, otherwise returns null.
 // @fnv 0x00586390
+// src: XBOX_DEBUG_PDB 0x00586390
 // pdb: TESWorldSpace::GetParentWorld | TESWorldSpace.obj | debug, upstream name already matches, high
 // pdb params: aeFlags
 TESWorldSpace* TESWorldSpace::GetParentWorld(PARENT_USE_FLAG aeFlags)
@@ -127,10 +130,10 @@ void TESRegion::SetWorldSpace(TESWorldSpace* apWorldSpace)
 bool TESWorldSpace::TESFile_GetTempIDCanLoadFromFile(unsigned int aiID, TESFile* apFile)
 {
     bool result = true;
-    if (DAT_011c40b0 && aiID)
+    if (g_pTempFileIDMap && aiID)
     {
         TESObjectREFR* value = 0;
-        if (DAT_011c40b0->GetAt(aiID, value) && value)
+        if (g_pTempFileIDMap->GetAt(aiID, value) && value)
         {
             TESFile* parent = apFile->GetThreadSafeRootFile();
             if (!parent)
@@ -143,6 +146,7 @@ bool TESWorldSpace::TESFile_GetTempIDCanLoadFromFile(unsigned int aiID, TESFile*
 }
 // Clears night and looping sounds, effect shader, calls three helpers, resets the full name and zeroes 16 bytes at offset 0x80.
 // @fnv 0x00586480
+// src: XBOX_DEBUG_PDB 0x00586480
 // pdb: TESWorldSpace::ClearSharableData | TESWorldSpace.obj | debug, object-file gap fill, medium
 void TESWorldSpace::ClearWorldSpaceReferences()
 {
@@ -150,13 +154,14 @@ void TESWorldSpace::ClearWorldSpaceReferences()
     ((TESObjectACTI*)this)->SetLoopingSound(0);
     ((EffectSetting*)this)->SetEffectShader(0);
     SetWaterLODHeight(0.0f);
-    SetDefaultLandHeight(DAT_01031920);
+    SetDefaultLandHeight(kFloat_m2048);
     Projectile_SetPower(0.0f);
     ((TESFullName*)((char*)this + 0x24))->SetFullName((const char*)0);
     memset((char*)this + 0x80, 0, 16);
 }
 // Validates x and y are within -32768..32767, builds a key from them, and looks up the cell in cellMap, returning it or null.
 // @fnv 0x005875a0
+// src: XBOX_RETAIL_PDB 0x005875a0
 // pdb: TESWorldSpace::GetCellFromCellCoord | TESWorldSpace.obj | retail, call graph (shared callers), high
 // pdb params: aiX, aiY
 // pdb locals: key, pCell
@@ -164,7 +169,7 @@ TESObjectCELL* TESWorldSpace::GetCellAtGridPosition(int x, int y)
 {
     if (x > 32767 || y > 32767 || x < -32768 || y < -32768)
     {
-        Warning(DAT_010187a0, -32768, 32767);
+        Warning(str_CELLSTryingToGetExteriorCellFor, -32768, 32767);
         return 0;
     }
     TESObjectREFR* pCell;
@@ -261,7 +266,7 @@ int __cdecl _FNV_Finite(double);
 int __cdecl _FNV_IsNaN(double);
 
 // @fnv 0x00587440
-// src: XBOX_PDB 0x00587440
+// src: XBOX_RETAIL_PDB 0x00587440
 // pdb: TESWorldSpace::GetKeyForWorldCoord | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: aCoord
 // pdb locals: icellx, icelly
@@ -286,7 +291,7 @@ int __fastcall _FNV_GetFormType(void*);
 
 // Returns true if apRef is non-null and its object reference's form type is one of the listed types.
 // @fnv 0x00587c80
-// src: COMMUNITY 0x00587c80
+// src: XBOX_DEBUG_PDB 0x00587c80
 // pdb: TESWorldSpace::IsFixedRef | TESWorldSpace.obj | debug, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: bretval
@@ -317,7 +322,7 @@ bool __cdecl TESWorldSpace_IsFixedRef(void* apRef)
 
 // If apRef is non-null, gets the interior cell and calls RemoveReference on it with apRef.
 // @fnv 0x00588030
-// src: XBOX_PDB 0x00588030
+// src: XBOX_DEBUG_PDB 0x00588030
 // pdb: TESWorldSpace::RemovePersistentRef | TESWorldSpace.obj | debug, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: poldcell
@@ -334,7 +339,7 @@ void TESWorldSpace::RemovePersistentRef(TESObjectREFR* apRef)
 }
 
 void* __cdecl operator new(unsigned int);
-extern float const DAT_01015f5c;
+extern float const g_fMaxFallDistance80F_01015f5c;
 
 struct OFFSET_DATA_24
 {
@@ -365,54 +370,54 @@ void* TESWorldSpace::CreateOffsetData(TESFile* apFile)
         pdata->pCellOffsets = 0;
         pdata->uiFileOffset = 0;
         pdata->m_kFirstPoint = NiPoint2(3.4028234663852886e+38f, 3.4028234663852886e+38f);
-        pdata->m_kEndPoint = NiPoint2(DAT_01015f5c, DAT_01015f5c);
+        pdata->m_kEndPoint = NiPoint2(g_fMaxFallDistance80F_01015f5c, g_fMaxFallDistance80F_01015f5c);
         ((DummyPointerMap*)((char*)this + 0xb0))->SetAt((unsigned int)pmainfile, (unsigned int)pdata);
     }
     return pdata;
 }
 
-void __fastcall _ref_006815c0(void* pThis);
+void __fastcall GetItem_ref_006815c0(void* pThis);
 
-// Calls _ref_006815c0 on the two sub-objects at offsets 4 and 0xC of pThis and returns pThis.
+// Calls GetItem_ref_006815c0 on the two sub-objects at offsets 4 and 0xC of pThis and returns pThis.
 // @fnv 0x00588c50
-// src: COMMUNITY 0x00588c50
+// src: XBOX_DEBUG_PDB 0x00588c50
 // pdb: TESWorldSpace::OFFSET_DATA::OFFSET_DATA | TESWorldSpace.obj | debug, upstream name already matches, high
 char* __fastcall TESWorldSpace_OFFSET_DATA_OFFSET_DATA(char* pThis)
 {
-    _ref_006815c0(pThis + 4);
-    _ref_006815c0(pThis + 0xC);
+    GetItem_ref_006815c0(pThis + 4);
+    GetItem_ref_006815c0(pThis + 0xC);
     return pThis;
 }
 
-extern int DAT_01031fac;
+extern int _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
 
-struct FUN_00588fa0_arg
+struct NiTPointerMap_unsigned_int_BSSimpleList_TESObjectREFR_arg
 {
     unsigned int val;
 };
 
-void __fastcall FUN_005890c0(int* self, FUN_00588fa0_arg a);
+void __fastcall ConstructReferenceListMap_Class(int* self, NiTPointerMap_unsigned_int_BSSimpleList_TESObjectREFR_arg a);
 
-// Calls FUN_005890c0 on self, then stores the address of DAT_01031fac into *self and returns self.
+// Calls ConstructReferenceListMap_Class on self, then stores the address of _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable into *self and returns self.
 // @fnv 0x00588fa0
-// src: EXE 0x00588fa0
+// src: XBOX_DEBUG_PDB 0x00588fa0
 // pdb: NiTPointerMap<unsigned int,BSSimpleList<TESObjectREFR *> *>::NiTPointerMap<unsigned int,BSSimpleList<TESObjectREFR *> *> | TESWorldSpace.obj | debug, object-file gap fill, medium
 // pdb params: uiHashSize
-int* __fastcall NiTPointerMap_unsigned_int_BSSimpleList_TESObjectREFR_NiTPointerMap(int* self, FUN_00588fa0_arg a)
+int* __fastcall NiTPointerMap_unsigned_int_BSSimpleList_TESObjectREFR_NiTPointerMap(int* self, NiTPointerMap_unsigned_int_BSSimpleList_TESObjectREFR_arg a)
 {
-    FUN_005890c0(self, a);
-    *self = (int)&DAT_01031fac;
+    ConstructReferenceListMap_Class(self, a);
+    *self = (int)&_NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
     return self;
 }
 
-void __fastcall _ref_00726070(void*);
+void __fastcall BSstrcat_00726070_2(void*);
 
 // @fnv 0x006698d0
-// src: COMMUNITY 0x006698d0
+// src: XBOX_DEBUG_PDB 0x006698d0
 // pdb: TESPackage::GetOnChangeIdle | HighProcess.obj | debug, upstream name already matches, high
 void __fastcall TESPackage_GetOnChangeIdle(char* pThis)
 {
-    _ref_00726070(pThis + 0x6c);
+    BSstrcat_00726070_2(pThis + 0x6c);
 }
 
 struct Flt
@@ -428,9 +433,9 @@ char* TESWorldSpace::GetName() const
                : "";
 }
 
-unsigned int __fastcall _ref_0084e3a0(void*);
+unsigned int __fastcall GetFormID_0084e3a0(void*);
 // @fnv 0x00587670
-// src: XBOX_PDB 0x00587670
+// src: XBOX_RETAIL_PDB 0x00587670
 // pdb: TESWorldSpace::AddCell | TESWorldSpace.obj | retail, string-set bridge, high
 // pdb params: apCell
 // pdb locals: ignore, key
@@ -451,7 +456,7 @@ bool TESWorldSpace::AddCell(TESObjectCELL* apCell)
         key = TESWorldSpace::BuildCellKey(apCell->GetCellGridX(), apCell->GetCellGridY());
         if ((*(DummyPointerMap**)((char*)this + 0x30))->GetAt(key, (unsigned int&)ignore))
         {
-            Warning("CELLS: Cell (%08X) %s already exists at coord (%i, %i ).", _ref_0084e3a0(ignore),
+            Warning("CELLS: Cell (%08X) %s already exists at coord (%i, %i ).", GetFormID_0084e3a0(ignore),
                     ((const char*(__thiscall*)(TESObjectCELL*))(*(void***)ignore)[0x130 / 4])(ignore),
                     apCell->GetCellGridX(), apCell->GetCellGridY());
             return false;
@@ -474,15 +479,15 @@ struct ATM
     void QueryPerformanceCounter(int);
     void WaitForTasksDuringRendering();
 };
-extern ATM g_011ca60c;
+extern ATM g_kPersistentRefLock;
 struct WsH
 {
     static int __cdecl GetKeyForWorldCoord(const NiPoint3&);
 };
 struct ListH
 {
-    void _ref_00905330(TESObjectREFR**);
-    bool _ref_008256d0();
+    void BSSimpleList_VATS_COMMAND_ref(TESObjectREFR**);
+    bool IsEmpty_008256d0();
 };
 struct MapH
 {
@@ -490,7 +495,7 @@ struct MapH
 };
 bool __cdecl TESWorldSpace_IsFixedRef(void*);
 // @fnv 0x00587e40
-// src: COMMUNITY 0x00587e40
+// src: XBOX_RETAIL_PDB 0x00587e40
 // pdb: TESWorldSpace::RemoveFromPersistentRefData | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: ikey, preflist
@@ -500,10 +505,10 @@ void TESWorldSpace::RemoveFromPersistentRefData(TESObjectREFR* apRef)
     WorldReferenceList<const char*>* preflist;
     if (apRef && !apRef->IsTemporary())
     {
-        g_011ca60c.QueryPerformanceCounter(0);
+        g_kPersistentRefLock.QueryPerformanceCounter(0);
         if (!TESWorldSpace_IsFixedRef(apRef))
         {
-            ((ListH*)((char*)this + 0x60))->_ref_00905330(&apRef);
+            ((ListH*)((char*)this + 0x60))->BSSimpleList_VATS_COMMAND_ref(&apRef);
         }
         else
         {
@@ -513,20 +518,21 @@ void TESWorldSpace::RemoveFromPersistentRefData(TESObjectREFR* apRef)
             ((DummyPointerMap*)((char*)this + 0x50))->GetAt(ikey, (unsigned int&)preflist);
             if (preflist)
             {
-                ((ListH*)preflist)->_ref_00905330(&apRef);
-                if (((ListH*)preflist)->_ref_008256d0())
+                ((ListH*)preflist)->BSSimpleList_VATS_COMMAND_ref(&apRef);
+                if (((ListH*)preflist)->IsEmpty_008256d0())
                 {
                     delete preflist;
                     ((MapH*)((char*)this + 0x50))->RemoveAt(ikey);
                 }
             }
         }
-        g_011ca60c.WaitForTasksDuringRendering();
+        g_kPersistentRefLock.WaitForTasksDuringRendering();
     }
 }
 
 // Returns the TESObjectCELL stored at offset 0x34, creating and initializing it first if it is null.
 // @fnv 0x00588070
+// src: XBOX_DEBUG_PDB 0x00588070
 // pdb: TESWorldSpace::CreatePersistentCell | TESWorldSpace.obj | debug, object-file gap fill, medium
 TESObjectCELL* TESWorldSpace::GetOrCreateCell()
 {
@@ -545,9 +551,9 @@ struct FormIDData
     unsigned int formID;
 };
 
-extern unsigned int __fastcall _ref_00472660(void*);
-extern unsigned int __fastcall _ref_0084e3a0(void*);
-extern unsigned char DAT_0118730c;
+extern unsigned int __fastcall GetTESForm_00472660(void*);
+extern unsigned int __fastcall GetFormID_0084e3a0(void*);
+extern unsigned char kWorldSpaceFileFormType;
 
 struct WorldSpaceFileMethods : TESWorldSpace
 {
@@ -556,6 +562,7 @@ struct WorldSpaceFileMethods : TESWorldSpace
 };
 
 // @fnv 0x005858b0
+// src: XBOX_RETAIL_PDB 0x005858b0
 // pdb: TESWorldSpace::FindInFileFast | TESWorldSpace.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: pdata
@@ -566,9 +573,9 @@ bool WorldSpaceFileMethods::IsFileFormIDMatching(TESFile* apFile)
     {
         if (apFile->SetOffset(pdata->formID))
         {
-            if (_ref_00472660(apFile) == DAT_0118730c)
+            if (GetTESForm_00472660(apFile) == kWorldSpaceFileFormType)
             {
-                if (apFile->GetFormID() == _ref_0084e3a0(this))
+                if (apFile->GetFormID() == GetFormID_0084e3a0(this))
                     return true;
             }
         }
@@ -578,7 +585,7 @@ bool WorldSpaceFileMethods::IsFileFormIDMatching(TESFile* apFile)
 
 // Returns the climate of the parent world if one exists, otherwise the climate stored at offset 0x40 of this world space.
 // @fnv 0x00585fe0
-// src: COMMUNITY 0x00585fe0
+// src: XBOX_DEBUG_PDB 0x00585fe0
 // pdb: TESWorldSpace::GetClimate | TESWorldSpace.obj | debug, upstream name already matches, high
 TESClimate* TESWorldSpace::GetClimate()
 {
@@ -595,6 +602,7 @@ struct WorldSpaceImageMethods : TESWorldSpace
 
 // Returns field44 if set, otherwise recurses into the parent world space obtained via GetParentWorld with flag 5, or returns null.
 // @fnv 0x00586020
+// src: XBOX_DEBUG_PDB 0x00586020
 // pdb: TESWorldSpace::GetUsableImageSpace | TESWorldSpace.obj | debug, object-file gap fill, medium
 // pdb locals: pimagespace
 TESWorldSpace* WorldSpaceImageMethods::GetWorldSpaceOrParentWorld()
@@ -693,7 +701,7 @@ bool WorldSpaceFlagMethods::TESWorldSpace_IsAllowNPCFallDamage()
 
 // Returns the full name of the parent worldspace if one exists, otherwise the full name of this worldspace.
 // @fnv 0x00586440
-// src: XBOX_PDB 0x00586440
+// src: XBOX_DEBUG_PDB 0x00586440
 // pdb: TESWorldSpace::GetWorldMapTextureName | TESWorldSpace.obj | debug, upstream name already matches, high
 const char* TESWorldSpace::GetWorldMapTextureName()
 {
@@ -710,7 +718,7 @@ const char* TESWorldSpace::GetWorldMapTextureName()
 extern StartMenu TESObjectCELL_sDefaultCellName; // src: XBOX_RETAIL_PDB 0x011ca130 (old: g_011ca130)
 
 // @fnv 0x00586980
-// src: COMMUNITY 0x00586980
+// src: XBOX_DEBUG_PDB 0x00586980
 // pdb: TESObjectCELL::GetDefaultCellName | TESWorldSpace.obj | debug, upstream name already matches, high
 char const* TESObjectCELL_GetDefaultCellName()
 {
@@ -725,24 +733,24 @@ void SplitUInt32(unsigned int auiValue, unsigned short* b, unsigned short* c)
     *c = (unsigned short)(auiValue & 0xffff);
 }
 
-namespace fnv_00587550 {
+namespace fnv_GetCellFromWorldCoord {
 extern "C"
 {
     int __cdecl TruncateFloatToInt(float);
 }
 
-}  // namespace fnv_00587550
+}  // namespace fnv_GetCellFromWorldCoord
 
 // @fnv 0x00587550
-// src: XBOX_PDB 0x00587550
+// src: XBOX_RETAIL_PDB 0x00587550
 // pdb: TESWorldSpace::GetCellFromWorldCoord | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: aCoord
 // pdb locals: icellx, icelly
 TESObjectCELL* TESWorldSpace::GetCellFromWorldCoord(const NiPoint3& aCoord)
 {
 
-    int icellx = fnv_00587550::TruncateFloatToInt(aCoord.x) >> 12;
-    int icelly = fnv_00587550::TruncateFloatToInt(aCoord.y) >> 12;
+    int icellx = fnv_GetCellFromWorldCoord::TruncateFloatToInt(aCoord.x) >> 12;
+    int icelly = fnv_GetCellFromWorldCoord::TruncateFloatToInt(aCoord.y) >> 12;
     return GetCellAtGridPosition(icellx, icelly);
 }
 
@@ -751,10 +759,10 @@ extern "C"
     struct TESWaterForm;
 }
 
-extern TESWaterForm* DAT_011ca53c;
+extern TESWaterForm* g_pDefaultWaterForm;
 
 // @fnv 0x00586070
-// src: COMMUNITY 0x00586070
+// src: XBOX_DEBUG_PDB 0x00586070
 // pdb: TESWorldSpace::GetWaterType | TESWorldSpace.obj | debug, upstream name already matches, high
 TESWaterForm* __fastcall TESWorldSpace_GetWaterType(TESWorldSpace* apWorldSpace)
 {
@@ -762,12 +770,12 @@ TESWaterForm* __fastcall TESWorldSpace_GetWaterType(TESWorldSpace* apWorldSpace)
         return TESWorldSpace_GetWaterType(apWorldSpace->GetParentWorld((TESWorldSpace::PARENT_USE_FLAG)3));
     if (*(TESWorldSpace**)((char*)apWorldSpace + 0x74))
         return (TESWaterForm*)*(TESWorldSpace**)((char*)apWorldSpace + 0x74);
-    return DAT_011ca53c;
+    return g_pDefaultWaterForm;
 }
 
 template <class T> class WorldReferenceList;
 
-struct FUN_0054b8c0_shell
+struct TESObjectCELL_View
 {
     void AddAudioMarkersToList(WorldReferenceList<const char*>*);
 };
@@ -779,7 +787,7 @@ struct WorldSpaceStaticReferenceMethods : TESWorldSpace
 
 // If list is non-null, gets the interior cell from this world space and forwards the list to the cell's method.
 // @fnv 0x00588520
-// src: COMMUNITY 0x00588520
+// src: XBOX_DEBUG_PDB 0x00588520
 // pdb: TESWorldSpace::AddAudioMarkersToList | TESWorldSpace.obj | debug, upstream name already matches, high
 // pdb params: apMarkList
 // pdb locals: pcell
@@ -790,7 +798,7 @@ void __thiscall WorldSpaceStaticReferenceMethods::TESWorldSpace_AddAudioMarkersT
         TESObjectCELL* cell = ((TESWorldSpace*)this)->GetInteriorCell();
         if (cell)
         {
-            ((FUN_0054b8c0_shell*)cell)->AddAudioMarkersToList(apMarkList);
+            ((TESObjectCELL_View*)cell)->AddAudioMarkersToList(apMarkList);
         }
     }
 }
@@ -802,7 +810,7 @@ template <int N> struct EndianSizeTag
 void __cdecl BSEndian(int*, EndianSizeTag<2>);
 void __cdecl BSEndian(unsigned short*, EndianSizeTag<2>);
 
-struct FUN_005840b0_shell
+struct SwapIntegerAndShortByteOrder_Class
 {
     void __thiscall SwapIntegerAndShortByteOrder();
 };
@@ -811,7 +819,7 @@ struct FUN_005840b0_shell
 // @fnv 0x005840b0
 // src: GUESS 0x005840b0 (confidence: medium)
 // pdb: WORLD_MAP_DATA::Endian | TESWorldSpace.obj | debug, object-file run extension, low
-void __thiscall FUN_005840b0_shell::SwapIntegerAndShortByteOrder()
+void __thiscall SwapIntegerAndShortByteOrder_Class::SwapIntegerAndShortByteOrder()
 {
     BSEndian((int*)this, EndianSizeTag<2>());
     BSEndian((int*)(this + 4), EndianSizeTag<2>());
@@ -830,35 +838,35 @@ struct AlphaColor
 {
     void TESRegionPoint_SetX(float);
 };
-struct FUN_004f6fc0_shell
+struct TESRegionPoint_Class
 {
     int _a;
     int _b;
     void TESRegionPoint_TESRegionPoint();
 };
-struct FUN_004f6850_shell
+struct TESRegionList_GetDerivedData_Class
 {
-    void TESRegionList_GetDerivedData(void*, FUN_004f6fc0_shell*, void*);
+    void TESRegionList_GetDerivedData(void*, TESRegionPoint_Class*, void*);
 };
-struct FUN_004f6800_shell
+struct TESRegionList_View
 {
     void TESRegionList_GetDerivedData(void*, float*, void*);
 };
 // @fnv 0x004f6800
-// src: XBOX_RETAIL_PDB 0x004f6800 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x004f6800
 // pdb: TESRegionList::GetDerivedData | TESRegionList.obj | retail, call graph (shared callers), high
 // pdb params: aeFind, arPoint, apWorldSpace
 // pdb locals: testpt
-void FUN_004f6800_shell::TESRegionList_GetDerivedData(void* aeFind, float* arPoint, void* apWorldSpace)
+void TESRegionList_View::TESRegionList_GetDerivedData(void* aeFind, float* arPoint, void* apWorldSpace)
 {
-    FUN_004f6fc0_shell tmp;
+    TESRegionPoint_Class tmp;
     tmp.TESRegionPoint_TESRegionPoint();
     ((AlphaColor*)&tmp)->TESRegionPoint_SetX(arPoint[0]);
     ((Modifier*)&tmp)->SetValue(arPoint[1]);
-    ((FUN_004f6850_shell*)this)->TESRegionList_GetDerivedData(aeFind, &tmp, apWorldSpace);
+    ((TESRegionList_GetDerivedData_Class*)this)->TESRegionList_GetDerivedData(aeFind, &tmp, apWorldSpace);
 }
 
-struct FUN_00528560_Host
+struct ExteriorCellLoader
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -870,10 +878,11 @@ struct FUN_00528560_Host
 };
 // Computes a grid key from the X and Y coordinates and returns the cell obtained from v5 for that key.
 // @fnv 0x00528560
+// src: XBOX_DEBUG_PDB 0x00528560
 // pdb: ExteriorCellLoader::RemoveCell | ExteriorCellLoader.obj | debug, call graph, medium
 // pdb params: aiCellX, aiCellY
 // pdb locals: ikey
-TESObjectCELL* FUN_00528560_Host::GetCellAtGridCoord(unsigned short ausGridX, unsigned short ausGridY)
+TESObjectCELL* ExteriorCellLoader::GetCellAtGridCoord(unsigned short ausGridX, unsigned short ausGridY)
 {
     int key;
     key = TESWorldSpace::BuildCellKey(ausGridX, ausGridY);
@@ -882,25 +891,25 @@ TESObjectCELL* FUN_00528560_Host::GetCellAtGridCoord(unsigned short ausGridX, un
 
 void __cdecl _Deallocate(void*);
 
-struct S_00583040
+struct BGSTerrainManager_View
 {
-    void FUN_006fc980();
+    void BGSTerrainManager_Destruct();
     void* BGSTerrainManager_ScalarDtor(unsigned int);
 };
 void _Deallocate(void*);
-// Calls FUN_006fc980, deallocates this when flags has bit 0 set, and returns this.
+// Calls BGSTerrainManager_Destruct, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00583040
 // src: XBOX_DEBUG_PDB 0x00583040
 // pdb: BGSTerrainManager::`scalar deleting destructor' | TESWorldSpace.obj | debug, call graph, high
-void* S_00583040::BGSTerrainManager_ScalarDtor(unsigned int flags)
+void* BGSTerrainManager_View::BGSTerrainManager_ScalarDtor(unsigned int flags)
 {
-    FUN_006fc980();
+    BGSTerrainManager_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-namespace fnv_00584530 {
+namespace fnv_GetIndexForCellCoord {
 
 struct FormIDData
 {
@@ -918,7 +927,7 @@ struct WorldSpaceFileMethods : TESWorldSpace
 };
 
 // @fnv 0x00584530
-// src: COMMUNITY 0x00584530
+// src: XBOX_RETAIL_PDB 0x00584530
 // pdb: TESWorldSpace::GetIndexForCellCoord | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: apFile, aiX, aiY
 // pdb locals: iminX, iminY, imaxY, pdata, imaxX
@@ -935,13 +944,13 @@ int WorldSpaceFileMethods::TESWorldSpace_GetIndexForCellCoord(TESFile* apFile, i
         return -1;
     return (imaxX - iminX + 1) * (aiY - iminY) + aiX - iminX;
 }
-}  // namespace fnv_00584530
+}  // namespace fnv_GetIndexForCellCoord
 
 class TESWaterForm;
-extern TESWaterForm* DAT_011ca53c;
+extern TESWaterForm* g_pDefaultWaterForm;
 
 // @fnv 0x005860c0
-// src: COMMUNITY 0x005860c0
+// src: XBOX_DEBUG_PDB 0x005860c0
 // pdb: TESWorldSpace::GetLODWaterType | TESWorldSpace.obj | debug, upstream name already matches, high
 TESWaterForm* TESWorldSpace::GetLODWaterType()
 {
@@ -949,7 +958,7 @@ TESWaterForm* TESWorldSpace::GetLODWaterType()
         return GetParentWorld(TESWorldSpace::PU_LOD)->GetLODWaterType();
     if (pLODWater)
         return pLODWater;
-    return DAT_011ca53c;
+    return g_pDefaultWaterForm;
 }
 
 // Returns true if a is outside 0..5 or if the bit for a is set in the 16-bit mask at offset 0x4E of this.
@@ -973,7 +982,7 @@ struct PointerPairData;
 
 // Returns the parent world's result if GetParentWorld(2) is set, otherwise returns this object offset by 0x80.
 // @fnv 0x00586400
-// src: XBOX_PDB 0x00586400
+// src: XBOX_DEBUG_PDB 0x00586400
 // pdb: TESWorldSpace::GetWorldMapData | TESWorldSpace.obj | debug, upstream name already matches, high
 PointerPairData* TESWorldSpace::GetWorldMapData()
 {
@@ -983,6 +992,7 @@ PointerPairData* TESWorldSpace::GetWorldMapData()
 }
 
 // @fnv 0x00587760
+// src: XBOX_RETAIL_PDB 0x00587760
 // pdb: TESWorldSpace::ReleaseCell | TESWorldSpace.obj | retail, object-file gap fill, high
 // pdb params: apCell
 // pdb locals: key, pmappedcell
@@ -1004,7 +1014,7 @@ void TESWorldSpace::RemoveCellFromMap(TESObjectCELL* apCell)
     }
 }
 
-namespace fnv_00587870 {
+namespace fnv_GetOverlappedMultiBoundRefs {
 template <class T> struct WorldReferenceList
 {
 };
@@ -1014,7 +1024,7 @@ struct OverlapHolder : TESWorldSpace
 };
 // Looks up the cell's key in map68 and returns the stored TESObjectREFR list, or null if map68 is unset.
 // @fnv 0x00587870
-// src: COMMUNITY 0x00587870
+// src: XBOX_RETAIL_PDB 0x00587870
 // pdb: TESWorldSpace::GetOverlappedMultiBoundRefs | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: apCell
 // pdb locals: preflist, ikey
@@ -1029,7 +1039,7 @@ WorldReferenceList<TESObjectREFR*>* OverlapHolder::TESWorldSpace_GetOverlappedMu
     }
     return preflist;
 }
-}  // namespace fnv_00587870
+}  // namespace fnv_GetOverlappedMultiBoundRefs
 
 struct WorldSpaceCellMoveMethods : TESWorldSpace
 {
@@ -1053,9 +1063,9 @@ struct CellProxy
 {
     void TESObjectCELL_GetMarkerDataRefs(TESObjectREFR*);
 };
-// If a1 is non-null and the world space has an interior cell, forwards a1 to that cell's FUN_0054b830.
+// If a1 is non-null and the world space has an interior cell, forwards a1 to that cell's AddMapMarkersToList.
 // @fnv 0x005884e0
-// src: COMMUNITY 0x005884e0
+// src: XBOX_DEBUG_PDB 0x005884e0
 // pdb: TESWorldSpace::AddMapMarkersToList | TESWorldSpace.obj | debug, object-file gap fill, medium
 // pdb params: apMarkList
 // pdb locals: pcell
@@ -1072,7 +1082,7 @@ void TESWorldSpace::GetCurrentCellMarkerDataRefs(TESObjectREFR* apRef)
     }
 }
 
-namespace fnv_00588a90 {
+namespace fnv_GetOffsetData {
 struct FormIDData
 {
     int dummy;
@@ -1082,7 +1092,7 @@ struct WorldSpaceFileLookupMethods : TESWorldSpace
     FormIDData* TESWorldSpace_GetOffsetData(TESFile* apFile);
 };
 // @fnv 0x00588a90
-// src: COMMUNITY 0x00588a90
+// src: XBOX_RETAIL_PDB 0x00588a90
 // pdb: TESWorldSpace::GetOffsetData | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: pdata, pmainfile
@@ -1096,7 +1106,7 @@ FormIDData* WorldSpaceFileLookupMethods::TESWorldSpace_GetOffsetData(TESFile* ap
         result = 0;
     return result;
 }
-}  // namespace fnv_00588a90
+}  // namespace fnv_GetOffsetData
 
 struct BGSCameraPath;
 struct BGSCameraShot;
@@ -1116,21 +1126,21 @@ struct CameraPathManager
     char m_kCameraPathList[16];
 };
 typedef char _sizecheck_BGSCameraPathManager[sizeof(CameraPathManager) == 40 ? 1 : -1];
-struct FUN_0095f530_shell : public CameraPathManager
+struct PlayerCharacter : public CameraPathManager
 {
     BGSCameraPath* PlayerCharacter_SetControlsDisabled(TESObjectREFR*, TESObjectREFR*);
 };
 
-struct Caller_0095f590
+struct PlayerCharacter_Caller
 {
-    BGSCameraPath* __thiscall PlayerCharacter_SetControlsDisabled_0095f590(unsigned int);
+    BGSCameraPath* __thiscall SetControlsDisabled(unsigned int);
 };
 // @fnv 0x0095f530
-// src: XBOX_PDB 0x0095f530
+// src: XBOX_RETAIL_PDB 0x0095f530
 // pdb: PlayerCharacter::SetControlsDisabled | PlayerCharacter.obj | retail, upstream name already matches, high
 // pdb params: abDisable, aeDPC
 // pdb locals: ucdisabled
-BGSCameraPath* FUN_0095f530_shell::PlayerCharacter_SetControlsDisabled(TESObjectREFR* apActionRef, TESObjectREFR* aeDPC)
+BGSCameraPath* PlayerCharacter::PlayerCharacter_SetControlsDisabled(TESObjectREFR* apActionRef, TESObjectREFR* aeDPC)
 {
     unsigned char nv;
     if ((unsigned char)apActionRef)
@@ -1142,14 +1152,15 @@ BGSCameraPath* FUN_0095f530_shell::PlayerCharacter_SetControlsDisabled(TESObject
         nv = (unsigned char)~(unsigned char)aeDPC;
         nv = *(unsigned char*)((char*)this + 0x680) & nv;
     }
-    return ((Caller_0095f590*)this)->PlayerCharacter_SetControlsDisabled_0095f590(nv);
+    return ((PlayerCharacter_Caller*)this)->SetControlsDisabled(nv);
 }
 
 namespace worldspace_cell_map {
-extern float _DAT_01015f5c;
+extern float g_fMaxFallDistance80F;
 }
 
 // @fnv 0x00582c20
+// src: XBOX_RETAIL_PDB 0x00582c20
 // pdb: TESWorldSpace::TESWorldSpace | TESWorldSpace.obj | retail, upstream name already matches, high
 TESWorldSpace::TESWorldSpace() : FixedPersistentRefMap(0x25), spPortalGraph(0), OffsetDataMap(0x25)
 {
@@ -1160,12 +1171,12 @@ TESWorldSpace::TESWorldSpace() : FixedPersistentRefMap(0x25), spPortalGraph(0), 
     pPersistentCell = 0;
     MinimumCoords.y = 3.4028234663852886e+38f;
     MinimumCoords.x = 3.4028234663852886e+38f;
-    MaximumCoords.y = worldspace_cell_map::_DAT_01015f5c;
-    MaximumCoords.x = worldspace_cell_map::_DAT_01015f5c;
-    InitializeData_00583070();
+    MaximumCoords.y = worldspace_cell_map::g_fMaxFallDistance80F;
+    MaximumCoords.x = worldspace_cell_map::g_fMaxFallDistance80F;
+    InitializeData();
 }
 
-namespace fnv_005857b0 {
+namespace fnv_AdjustCellOffsets {
 struct FileH
 {
     int m_uiData;
@@ -1184,7 +1195,7 @@ struct WorldSpaceOffsetMethods : WorldSpaceFileMethods
     void TESWorldSpace_AdjustCellOffsets(int apFile, int b);
 };
 // @fnv 0x005857b0
-// src: COMMUNITY 0x005857b0
+// src: XBOX_RETAIL_PDB 0x005857b0
 // pdb: TESWorldSpace::AdjustCellOffsets | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: apFile, aiDelta
 // pdb locals: pdata, iminX, iminY, imaxY, imaxX, ix, iy, iindex
@@ -1208,15 +1219,15 @@ void WorldSpaceOffsetMethods::TESWorldSpace_AdjustCellOffsets(int apFile, int ai
         }
     }
 }
-}  // namespace fnv_005857b0
+}  // namespace fnv_AdjustCellOffsets
 
 struct MapX
 {
     void* GetFirstPos();
 };
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
-    ~List_009e03e0();
+    ~DetailedActorPathHandler_List();
     void RemoveAll();
 };
 struct MyMap
@@ -1246,8 +1257,8 @@ void TESWorldSpace::ClearMultiBoundRefs()
             ((WorldEntryMap*)*(MapX**)((char*)this + 0x68))->GetNext(pos, (unsigned int&)key, val);
             if (val)
             {
-                ((List_009e03e0*)val)->RemoveAll();
-                delete (List_009e03e0*)val;
+                ((DetailedActorPathHandler_List*)val)->RemoveAll();
+                delete (DetailedActorPathHandler_List*)val;
             }
         }
         ((MyMap*)*(MapX**)((char*)this + 0x68))->RemoveAll();
@@ -1256,7 +1267,7 @@ void TESWorldSpace::ClearMultiBoundRefs()
     }
 }
 
-namespace fnv_00588c80 {
+namespace fnv_FreeOffsetData {
 struct MapX
 {
     void* GetFirstPos();
@@ -1265,38 +1276,38 @@ struct MyMap
 {
     void RemoveAll();
 };
-// Unit-local view of NiTMap for 0x00588c80 (namespace fnv_00588c80): built on the shared NiTMap, that code does not compile or does not match.
-struct NiTMap_00588c80
+// Unit-local view of NiTMap for 0x00588c80 (namespace fnv_FreeOffsetData): built on the shared NiTMap, that code does not compile or does not match.
+struct FreeOffsetData_NiTMap
 {
     void GetNext(void*&, unsigned int&, void*&);
 };
 void __cdecl _Deallocate(void*);
 
 // Iterates the map at offset 0xb0, deallocating each entry's referenced object and the entry itself, then clears the map.
-}  // namespace fnv_00588c80
+}  // namespace fnv_FreeOffsetData
 
 // @fnv 0x00588c80
-// src: XBOX_DEBUG_PDB 0x00588c80 (was COMMUNITY)
+// src: XBOX_DEBUG_PDB 0x00588c80
 // pdb: TESWorldSpace::FreeOffsetData | TESWorldSpace.obj | debug, call graph, high
 // pdb locals: iter, pfile, pdata
 void TESWorldSpace::FreeOffsetData()
 {
 
-    void* iterA = ((fnv_00588c80::MapX*)((char*)this + 0xb0))->GetFirstPos();
+    void* iterA = ((fnv_FreeOffsetData::MapX*)((char*)this + 0xb0))->GetFirstPos();
     while (iterA)
     {
         void* preflist9 = 0;
         unsigned int iignore5 = 0;
-        ((fnv_00588c80::NiTMap_00588c80*)((char*)this + 0xb0))->GetNext(iterA, iignore5, preflist9);
+        ((fnv_FreeOffsetData::FreeOffsetData_NiTMap*)((char*)this + 0xb0))->GetNext(iterA, iignore5, preflist9);
         void* ref = *(void**)preflist9;
-        fnv_00588c80::_Deallocate(ref);
+        fnv_FreeOffsetData::_Deallocate(ref);
         void* p2 = preflist9;
-        fnv_00588c80::_Deallocate(p2);
+        fnv_FreeOffsetData::_Deallocate(p2);
     }
-    ((fnv_00588c80::MyMap*)((char*)this + 0xb0))->RemoveAll();
+    ((fnv_FreeOffsetData::MyMap*)((char*)this + 0xb0))->RemoveAll();
 }
 
-namespace fnv_00583070 {
+namespace fnv_InitializeData {
 
 struct FormProxy : TESForm
 {
@@ -1308,12 +1319,12 @@ struct WorldSpaceVirtual
     virtual void Call();
 };
 
-}  // namespace fnv_00583070
+}  // namespace fnv_InitializeData
 
 // @fnv 0x00583070
-// src: XBOX_PDB 0x00583070
+// src: XBOX_RETAIL_PDB 0x00583070
 // pdb: TESWorldSpace::InitializeData | TESWorldSpace.obj | retail, vtable slot, high
-void TESWorldSpace::InitializeData_00583070()
+void TESWorldSpace::InitializeData()
 {
 
     pParentWorld = 0;
@@ -1321,7 +1332,7 @@ void TESWorldSpace::InitializeData_00583070()
     cFlags = 0;
     sParentUseFlags = 0;
 
-    if (!reinterpret_cast<fnv_00583070::FormProxy*>(this)->IsReservedFormID())
+    if (!reinterpret_cast<fnv_InitializeData::FormProxy*>(this)->IsReservedFormID())
         SetFlagBit0(true);
 
     pClimate = 0;
@@ -1337,13 +1348,13 @@ void TESWorldSpace::InitializeData_00583070()
 
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x9c) = 0;
     pImpactSwap = 0;
-    fDefaultLandHeight = DAT_01031920;
+    fDefaultLandHeight = kFloat_m2048;
     fDefaultWaterHeight = 0.0f;
 
     reinterpret_cast<GO*>(reinterpret_cast<char*>(this) + 0x6c)->operator=(0);
 
-    reinterpret_cast<fnv_00583070::WorldSpaceVirtual*>(reinterpret_cast<char*>(this) + 0xd4)->Call();
-    reinterpret_cast<fnv_00583070::WorldSpaceVirtual*>(reinterpret_cast<char*>(this) + 0xe0)->Call();
+    reinterpret_cast<fnv_InitializeData::WorldSpaceVirtual*>(reinterpret_cast<char*>(this) + 0xd4)->Call();
+    reinterpret_cast<fnv_InitializeData::WorldSpaceVirtual*>(reinterpret_cast<char*>(this) + 0xe0)->Call();
 }
 
 struct A51BF0Base
@@ -1352,20 +1363,20 @@ struct A51BF0Base
     static void operator delete(void*, unsigned int);
 };
 
-struct FUN_00c5a9d0 : A51BF0Base
+struct BSPortalGraph_View : A51BF0Base
 {
     unsigned char padding[0x78];
-    FUN_00c5a9d0();
+    BSPortalGraph_View();
 };
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
 struct WorldSpaceObjectMethods : TESWorldSpace
 {
     unsigned int TESWorldSpace_CreatePortalGraph();
 };
 
-// Returns the stored object pointer, allocating and storing a new FUN_00c5a9d0 first if it is null.
+// Returns the stored object pointer, allocating and storing a new BSPortalGraph_View first if it is null.
 // @fnv 0x005831d0
 // src: XBOX_RETAIL_PDB 0x005831d0
 // pdb: TESWorldSpace::CreatePortalGraph | TESWorldSpace.obj | retail, object-file gap fill, high
@@ -1373,13 +1384,13 @@ unsigned int WorldSpaceObjectMethods::TESWorldSpace_CreatePortalGraph()
 {
     if (!static_cast<unsigned int>((*reinterpret_cast<GO*>(&spPortalGraph))))
     {
-        (*reinterpret_cast<GO*>(&spPortalGraph)).operator=(new FUN_00c5a9d0());
+        (*reinterpret_cast<GO*>(&spPortalGraph)).operator=(new BSPortalGraph_View());
     }
 
     return static_cast<unsigned int>((*reinterpret_cast<GO*>(&spPortalGraph)));
 }
 
-namespace fnv_00588150 {
+namespace fnv_AssignPersistentRefsToCell {
 
 struct ATM
 {
@@ -1387,31 +1398,32 @@ struct ATM
     void WaitForTasksDuringRendering(void);
 };
 
-extern ATM g_011ca60c;
+extern ATM g_kPersistentRefLock;
 
 struct WorldReferenceList
 {
-    bool _ref_008256d0();
-    TESObjectREFR** _ref_006815c0();
-    WorldReferenceList* _ref_00726070();
+    bool IsEmpty_008256d0();
+    TESObjectREFR** GetItem_ref_006815c0();
+    WorldReferenceList* BSstrcat_00726070_2();
 };
 
 // Looks up the cell's reference list by key and adds each reference to the cell, filtering the second list by cull result and a cell check.
-}  // namespace fnv_00588150
+}  // namespace fnv_AssignPersistentRefsToCell
 
 // @fnv 0x00588150
+// src: XBOX_RETAIL_PDB 0x00588150
 // pdb: TESWorldSpace::AssignPersistentRefsToCell | TESWorldSpace.obj | retail, call graph (shared callers), high
 // pdb params: apCell
 // pdb locals: plist, ikey, pref
 void TESWorldSpace::AddCellReferences(TESObjectCELL* apCell)
 {
 
-    fnv_00588150::WorldReferenceList* pCurrentElementNext;
+    fnv_AssignPersistentRefsToCell::WorldReferenceList* pCurrentElementNext;
     unsigned int ikey;
 
     if (apCell != 0)
     {
-        fnv_00588150::g_011ca60c.QueryPerformanceCounter(0);
+        fnv_AssignPersistentRefsToCell::g_kPersistentRefLock.QueryPerformanceCounter(0);
         ikey = TESWorldSpace::BuildCellKey(apCell->GetCellGridX(),
                                            apCell->GetCellGridY());
 
@@ -1421,48 +1433,48 @@ void TESWorldSpace::AddCellReferences(TESObjectCELL* apCell)
             reinterpret_cast<DummyPointerMap*>(reinterpret_cast<char*>(this) + 0x50)
                 ->GetAt(ikey, reinterpret_cast<unsigned int&>(pCurrentElementNext));
 
-            while (pCurrentElementNext != 0 && !pCurrentElementNext->_ref_008256d0())
+            while (pCurrentElementNext != 0 && !pCurrentElementNext->IsEmpty_008256d0())
             {
-                pref = *pCurrentElementNext->_ref_006815c0();
+                pref = *pCurrentElementNext->GetItem_ref_006815c0();
                 apCell->AddReference(pref, false);
-                pCurrentElementNext = pCurrentElementNext->_ref_00726070();
+                pCurrentElementNext = pCurrentElementNext->BSstrcat_00726070_2();
             }
         }
 
         {
             TESObjectREFR* pref;
-            pCurrentElementNext = reinterpret_cast<fnv_00588150::WorldReferenceList*>(reinterpret_cast<char*>(this) + 0x60);
+            pCurrentElementNext = reinterpret_cast<fnv_AssignPersistentRefsToCell::WorldReferenceList*>(reinterpret_cast<char*>(this) + 0x60);
 
-            while (pCurrentElementNext != 0 && !pCurrentElementNext->_ref_008256d0())
+            while (pCurrentElementNext != 0 && !pCurrentElementNext->IsEmpty_008256d0())
             {
-                pref = *pCurrentElementNext->_ref_006815c0();
+                pref = *pCurrentElementNext->GetItem_ref_006815c0();
 
                 if (reinterpret_cast<const BSOcclusionPlane*>(pref)->GetCullResult() != reinterpret_cast<int>(apCell))
                 {
-                    if (reinterpret_cast<CellRuntimeMethods*>(apCell)->FUN_00550200(
+                    if (reinterpret_cast<CellRuntimeMethods*>(apCell)->TESObjectCELL_00550200(
                             ((TESObjectREFR*(__thiscall*)(TESObjectREFR*))(*(void***)pref)[125])(pref)))
                     {
                         apCell->AddReference(pref, false);
                     }
                 }
 
-                pCurrentElementNext = pCurrentElementNext->_ref_00726070();
+                pCurrentElementNext = pCurrentElementNext->BSstrcat_00726070_2();
             }
         }
 
-        fnv_00588150::g_011ca60c.WaitForTasksDuringRendering();
+        fnv_AssignPersistentRefsToCell::g_kPersistentRefLock.WaitForTasksDuringRendering();
     }
 }
 
-namespace fnv_00588560 {
-// Unit-local view of NiTMap for 0x00588560 (namespace fnv_00588560): built on the shared NiTMap, that code does not compile or does not match.
-class NiTMap_00588560
+namespace fnv_FindEntryByName {
+// Unit-local view of NiTMap for 0x00588560 (namespace fnv_FindEntryByName): built on the shared NiTMap, that code does not compile or does not match.
+class ImpactSwap_NiTMap
 {
   public:
     void GetNext(void*& position, unsigned int& key, void*& value);
 };
 
-class MapX : public NiTMap_00588560
+class MapX : public ImpactSwap_NiTMap
 {
   public:
     void* GetFirstPos();
@@ -1470,7 +1482,7 @@ class MapX : public NiTMap_00588560
 
 int _stricmp(const char* string1, const char* string2);
 
-class FUN_00588560_entry
+class FindEntryByName_entry
 {
   public:
     virtual void f00() = 0;
@@ -1579,7 +1591,7 @@ void* WorldSpaceEntryMethods::FindEntryByName(const char* name)
 
             if (value3)
             {
-                if (_stricmp(static_cast<FUN_00588560_entry*>(value3)->f76(), name) == 0)
+                if (_stricmp(static_cast<FindEntryByName_entry*>(value3)->f76(), name) == 0)
                 {
                     result2 = value3;
                 }
@@ -1589,43 +1601,43 @@ void* WorldSpaceEntryMethods::FindEntryByName(const char* name)
 
     return result2;
 }
-}  // namespace fnv_00588560
+}  // namespace fnv_FindEntryByName
 
 struct HelperAt6c
 {
-    void FUN_0066b0d0(int mode);
+    void Reset_Class_0066b0d0(int mode);
 };
 struct RefAt48
 {
-    void* FUN_0040f2a0(int deletionFlags);
+    void* ImpactSwap_View(int deletionFlags);
 };
 // @fnv 0x00583180
-// src: COMMUNITY 0x00583180
+// src: XBOX_RETAIL_PDB 0x00583180
 // pdb: TESWorldSpace::ClearData | TESWorldSpace.obj | retail, vtable slot, high
-void TESWorldSpace::ClearData_00583180()
+void TESWorldSpace::TESWorldSpace_ClearData()
 {
-    reinterpret_cast<HelperAt6c*>(&spPortalGraph)->FUN_0066b0d0(0);
+    reinterpret_cast<HelperAt6c*>(&spPortalGraph)->Reset_Class_0066b0d0(0);
     RefAt48* node = reinterpret_cast<RefAt48*>(pImpactSwap);
     RefAt48* doomed = node;
-    doomed ? doomed->FUN_0040f2a0(1) : 0;
+    doomed ? doomed->ImpactSwap_View(1) : 0;
     pImpactSwap = 0;
 }
 
-struct FUN_00583270_sub_cls
+struct ImageSpaceManager_sub_cls
 {
     void* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(int);
+    void Reset_Class_0066b0d0(int);
 };
-struct FUN_00583270_mid_cls
+struct TESWorldSpace_mid_cls
 {
     int ShadowSceneNode_QPortalGraph();
 };
-struct FUN_00583270_tgt_cls
+struct ShadowSceneNode_tgt_cls
 {
-    void FUN_00b5ddf0(int);
+    void SetPortalGraph(int);
 };
-int __fastcall FUN_00726070_cb(void* p);
-void* __cdecl FUN_00450b80_cb(int v);
+int __fastcall BSstrcat_cb(void* p);
+void* __cdecl GetShadowSceneNodeForIndex_cb(int v);
 
 struct WorldSpaceNodeMethods : TESWorldSpace
 {
@@ -1633,19 +1645,19 @@ struct WorldSpaceNodeMethods : TESWorldSpace
 };
 
 // @fnv 0x00583270
-// src: XBOX_PDB 0x00583270
+// src: XBOX_RETAIL_PDB 0x00583270
 // pdb: TESWorldSpace::ClearPortalGraph | TESWorldSpace.obj | retail, upstream name already matches, high
 void WorldSpaceNodeMethods::TESWorldSpace_ClearPortalGraph()
 {
-    if ((*reinterpret_cast<FUN_00583270_sub_cls*>(&spPortalGraph)).Modelloader_GetReferencedThis())
+    if ((*reinterpret_cast<ImageSpaceManager_sub_cls*>(&spPortalGraph)).Modelloader_GetReferencedThis())
     {
-        if (FUN_00726070_cb((*reinterpret_cast<FUN_00583270_sub_cls*>(&spPortalGraph)).Modelloader_GetReferencedThis()) == 1)
+        if (BSstrcat_cb((*reinterpret_cast<ImageSpaceManager_sub_cls*>(&spPortalGraph)).Modelloader_GetReferencedThis()) == 1)
         {
-            if (reinterpret_cast<FUN_00583270_mid_cls*>(FUN_00450b80_cb(0))->ShadowSceneNode_QPortalGraph() == (int)(*reinterpret_cast<FUN_00583270_sub_cls*>(&spPortalGraph)).Modelloader_GetReferencedThis())
+            if (reinterpret_cast<TESWorldSpace_mid_cls*>(GetShadowSceneNodeForIndex_cb(0))->ShadowSceneNode_QPortalGraph() == (int)(*reinterpret_cast<ImageSpaceManager_sub_cls*>(&spPortalGraph)).Modelloader_GetReferencedThis())
             {
-                reinterpret_cast<FUN_00583270_tgt_cls*>(FUN_00450b80_cb(0))->FUN_00b5ddf0(0);
+                reinterpret_cast<ShadowSceneNode_tgt_cls*>(GetShadowSceneNodeForIndex_cb(0))->SetPortalGraph(0);
             }
-            (*reinterpret_cast<FUN_00583270_sub_cls*>(&spPortalGraph)).FUN_0066b0d0(0);
+            (*reinterpret_cast<ImageSpaceManager_sub_cls*>(&spPortalGraph)).Reset_Class_0066b0d0(0);
         }
     }
 }
@@ -1676,8 +1688,8 @@ struct CellCoordinates
 int GetCellCoordKey(int, int);
 int TESObjectCELL_CalcExtGroupSubBlockKey(int, int);
 extern unsigned int kGroupFormType;
-extern unsigned int DAT_011872b4;
-extern unsigned int DAT_01187338;
+extern unsigned int kGroupRecordSignature;
+extern unsigned int kCellRecordType;
 struct WorldSpaceCellReadMethods : TESWorldSpace
 {
     Offsets* TESWorldSpace_GetOffsetData(TESFile*);
@@ -1686,6 +1698,7 @@ struct WorldSpaceCellReadMethods : TESWorldSpace
 };
 // Seeks the file to the world block/sub-block for cell (x,y), scanning group headers and cell chunks until the matching cell is found.
 // @fnv 0x005854f0
+// src: XBOX_RETAIL_PDB 0x005854f0
 // pdb: TESWorldSpace::FindCellInFile | TESWorldSpace.obj | retail, call graph (shared callers), high
 // pdb params: apFile, aiX, aiY
 // pdb locals: iblockkey, tempAutoEvent, isubblockkey, bretval, pdata, iindex, ioffset, pFORM, bquit, bskipgroup, coorddata, chunk, bmoveon
@@ -1715,7 +1728,7 @@ bool WorldSpaceCellReadMethods::SeekToCellInWorld(TESFile* apFile, int aiX, int 
     subBlock = TESObjectCELL_CalcExtGroupSubBlockKey(aiX, aiY);
     if (apFile && apFile->FindForm(reinterpret_cast<TESForm*>(this)))
     {
-        apFile->NextForm_00472150(true);
+        apFile->TESFile_NextForm(true);
         bool done = false;
         TypeGroupInfo* header = reinterpret_cast<TypeGroupInfo*>(apFile->GetRecordHeader());
         while (header && !done)
@@ -1744,10 +1757,10 @@ bool WorldSpaceCellReadMethods::SeekToCellInWorld(TESFile* apFile, int aiX, int 
                     if (skip)
                         apFile->IsGroupOpen();
                     else
-                        apFile->NextForm_00472150(true);
+                        apFile->TESFile_NextForm(true);
                 }
             }
-            else if (header->type == DAT_011872b4)
+            else if (header->type == kGroupRecordSignature)
             {
                 CellCoordinates cellCoords;
                 cellCoords.EXTERIOR_DATA_EXTERIOR_DATA();
@@ -1762,7 +1775,7 @@ bool WorldSpaceCellReadMethods::SeekToCellInWorld(TESFile* apFile, int aiX, int 
                     {
                         if (chunk == 0x434c4358)
                         {
-                            apFile->FUN_00472890(&cellCoords, 12);
+                            apFile->TESFile_GetChunkData(&cellCoords, 12);
                             if (apFile->IsEndianConversionRequired())
                                 cellCoords.TwoValues_Endian();
                             read = true;
@@ -1780,11 +1793,11 @@ bool WorldSpaceCellReadMethods::SeekToCellInWorld(TESFile* apFile, int aiX, int 
                     SkipCurrentForm(apFile);
                 }
                 else
-                    apFile->NextForm_00472150(true);
+                    apFile->TESFile_NextForm(true);
             }
-            else if (header->type == DAT_01187338)
+            else if (header->type == kCellRecordType)
             {
-                apFile->NextForm_00472150(true);
+                apFile->TESFile_NextForm(true);
             }
             else
                 done = true;
@@ -1796,7 +1809,7 @@ bool WorldSpaceCellReadMethods::SeekToCellInWorld(TESFile* apFile, int aiX, int 
 // The shared worldspace header does not declare the cell-map ownership query.
 bool __fastcall IsWorldCellMapShared(TESWorldSpace*);
 
-struct FUN_005877e0_Val5
+struct TESWorldSpace_Val5
 {
     virtual void v0();
     virtual void v1();
@@ -1807,7 +1820,7 @@ struct FUN_005877e0_Val5
 
 // If Probe fails, iterates cellMap calling v4(1) on each entry, then always calls Done on cellMap.
 // @fnv 0x005877e0
-// src: COMMUNITY 0x005877e0
+// src: XBOX_RETAIL_PDB 0x005877e0
 // pdb: TESWorldSpace::ClearCellMap | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb locals: it, ignore, pCell
 void TESWorldSpace::ClearCellMap()
@@ -1817,11 +1830,11 @@ void TESWorldSpace::ClearCellMap()
         void* it = cellMap->GetFirstPos();
         while (it != 0)
         {
-            FUN_005877e0_Val5* item;
+            TESWorldSpace_Val5* item;
             unsigned int key;
-            FUN_005877e0_Val5* out4 = 0;
+            TESWorldSpace_Val5* out4 = 0;
             cellMap->GetNext(it, key, reinterpret_cast<TESObjectREFR*&>(out4));
-            FUN_005877e0_Val5* tmp4 = out4;
+            TESWorldSpace_Val5* tmp4 = out4;
             item = tmp4;
             (item != 0) ? item->v4(1) : 0;
         }
@@ -1829,7 +1842,7 @@ void TESWorldSpace::ClearCellMap()
     cellMap->RemoveAll();
 }
 
-extern float const DAT_01016248;
+extern float const kFloat_0p5_01016248;
 
 float __fastcall GetWorldScale(void* apWorld);
 
@@ -1859,7 +1872,7 @@ void WorldPointTransformMethods::TESWorldSpace_AdjustMapMarkerCoord(NiPoint3* aM
         kCenter4.x = MinimumCoords.x + MaximumCoords.x;
         kCenter4.y = MinimumCoords.y + MaximumCoords.y;
         kCenter4.z = 0.0f;
-        kCenter4 *= DAT_01016248;
+        kCenter4 *= kFloat_0p5_01016248;
         NiPoint3 kDelta = *aMapCoord - kCenter4;
         kDelta *= abInverse ? 1.0 / GetWorldScale(this) : GetWorldScale(this);
         *aMapCoord = kCenter4 + kDelta;
@@ -1884,14 +1897,15 @@ struct WorldLandMap
     virtual void v3();
     virtual ~WorldLandMap();
 };
-extern TESWorldSpace* DAT_011c3f44;
+extern TESWorldSpace* g_pCachedWorldSpace;
 // Clears the global worldspace pointer if it is this object, then releases terrain, cell and land maps and other owned resources.
 // @fnv 0x00582e30
+// src: XBOX_RETAIL_PDB 0x00582e30
 // pdb: TESWorldSpace::~TESWorldSpace | TESWorldSpace.obj | retail, upstream name already matches, high
 TESWorldSpace::~TESWorldSpace()
 {
-    if (DAT_011c3f44 == this)
-        DAT_011c3f44 = 0;
+    if (g_pCachedWorldSpace == this)
+        g_pCachedWorldSpace = 0;
     ClearPersistentRefData();
     ClearMultiBoundRefs();
     if (terrain)
@@ -1900,7 +1914,7 @@ TESWorldSpace::~TESWorldSpace()
         delete reinterpret_cast<WorldTerrain*>(terrain);
         terrain = 0;
     }
-    ClearData_00583180();
+    TESWorldSpace_ClearData();
     ClearCellMap();
     delete cellMap;
     cellMap = 0;
@@ -1922,14 +1936,14 @@ struct BoundsOffsetData
 };
 void BSEndian(float*, EndianSizeTag<4>);
 float BSMIN(float, float);
-float BSMAX_00404010(float, float);
-// Local method adapter: the shared header does not yet declare FUN_00583360.
+float PrjMax_00404010(float, float);
+// Local method adapter: the shared header does not yet declare LoadPartial.
 struct WorldSpaceBoundsMethods : TESWorldSpace
 {
     bool TESWorldSpace_LoadPartial(TESFile*);
 };
 // @fnv 0x00583360
-// src: XBOX_PDB 0x00583360
+// src: XBOX_RETAIL_PDB 0x00583360
 // pdb: TESWorldSpace::LoadPartial | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, tmpCoords, pdata
@@ -1942,7 +1956,7 @@ bool WorldSpaceBoundsMethods::TESWorldSpace_LoadPartial(TESFile* apFile)
         {
         case 0x304d414e: {
             ::BoundsPoint minimum;
-            apFile->FUN_00472890(&minimum, 8);
+            apFile->TESFile_GetChunkData(&minimum, 8);
             if (apFile->IsEndianConversionRequired())
             {
                 BSEndian(&minimum.x, EndianSizeTag<4>());
@@ -1959,14 +1973,14 @@ bool WorldSpaceBoundsMethods::TESWorldSpace_LoadPartial(TESFile* apFile)
         }
         case 0x394d414e: {
             ::BoundsPoint maximum;
-            apFile->FUN_00472890(&maximum, 8);
+            apFile->TESFile_GetChunkData(&maximum, 8);
             if (apFile->IsEndianConversionRequired())
             {
                 BSEndian(&maximum.x, EndianSizeTag<4>());
                 BSEndian(&maximum.y, EndianSizeTag<4>());
             }
-            MaximumCoords.x = BSMAX_00404010(MaximumCoords.x, maximum.x);
-            MaximumCoords.y = BSMAX_00404010(MaximumCoords.y, maximum.y);
+            MaximumCoords.x = PrjMax_00404010(MaximumCoords.x, maximum.x);
+            MaximumCoords.y = PrjMax_00404010(MaximumCoords.y, maximum.y);
             if (apFile->IsMasterFile())
             {
                 BoundsOffsetData* data = reinterpret_cast<BoundsOffsetData*>(CreateOffsetData(apFile));
@@ -1989,7 +2003,7 @@ struct SaveForm
 struct SaveFullName
 {
     unsigned int unk00, unk04, unk08;
-    void Save_00487010();
+    void SaveName_00487010();
 };
 struct SaveTexture
 {
@@ -2009,7 +2023,7 @@ struct SaveOffset
 struct SaveGameString
 {
     unsigned int unk00, unk04, unk08;
-    int FUN_0048cee0();
+    int GetModelLength();
     int* TESModel_GetModel();
 };
 struct SavePair
@@ -2018,58 +2032,58 @@ struct SavePair
     void TwoValues_Endian();
 };
 bool TESForm_QEndianSwapOnSave();
-void TESForm_AddChunk_00485910(unsigned int, unsigned int);
-void _FUN_00485910(unsigned int, float);
-void TESForm_AddChunk_00485950(unsigned int, unsigned int);
+void AddChunk_00485910(unsigned int, unsigned int);
+void AddChunk(unsigned int, float);
+void AddChunk_00485950(unsigned int, unsigned int);
 void AppendChunk(unsigned int, void*, unsigned int);
 void TESForm_AddChunk_3(unsigned int, unsigned char);
-void TESForm_AddChunkArray_00485710(unsigned int, unsigned int*, unsigned int);
+void AddChunkArray(unsigned int, unsigned int*, unsigned int);
 void TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 // Saving helpers missing from the shared header; all fields come from TESWorldSpace.
 struct WorldSpaceSaveMethods : TESWorldSpace
 {
     ::SaveForm* TESWorldSpace_GetWaterType();
-    float FUN_0045cd80();
-    ::SaveForm* FUN_008041a0();
+    float GetExplosionProximity_0045cd80();
+    ::SaveForm* GetState_008041a0();
     ::SaveForm* CombatController_GetCombatState();
     void TESWorldSpace_Save();
 };
 // Writes the world record's encounter zone, parent, canopy, water noise, heights, map, offset, bounds and flags to the save stream.
 // @fnv 0x00584170
-// src: XBOX_PDB 0x00584170
+// src: XBOX_RETAIL_PDB 0x00584170
 // pdb: TESWorldSpace::Save | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb locals: tempint, defdata
 void WorldSpaceSaveMethods::TESWorldSpace_Save()
 {
     BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::SaveName_00487010();
     unsigned int formID = 0;
     if (reinterpret_cast<::SaveForm*>(pEncounterZone))
     {
         formID = reinterpret_cast<::SaveForm*>(pEncounterZone)->GetFormID();
-        TESForm_AddChunk_00485910(0x4e5a4558, formID);
+        AddChunk_00485910(0x4e5a4558, formID);
     }
     if (pParentWorld)
     {
         formID = pParentWorld->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e57, formID);
-        TESForm_AddChunk_00485950(0x4d414e50, sParentUseFlags);
+        AddChunk_00485910(0x4d414e57, formID);
+        AddChunk_00485950(0x4d414e50, sParentUseFlags);
     }
     if (!GetParentUseFlag(static_cast<PARENT_USE_FLAG>(4)) && GetClimate())
     {
         formID = reinterpret_cast<::SaveForm*>(GetClimate())->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e43, formID);
+        AddChunk_00485910(0x4d414e43, formID);
     }
     if (!GetParentUseFlag(static_cast<PARENT_USE_FLAG>(3)) && TESWorldSpace_GetWaterType())
     {
         formID = TESWorldSpace_GetWaterType()->GetFormID();
-        TESForm_AddChunk_00485910(0x324d414e, formID);
+        AddChunk_00485910(0x324d414e, formID);
     }
     if (!GetParentUseFlag(static_cast<PARENT_USE_FLAG>(1)) && GetLODWaterType())
     {
         formID = reinterpret_cast<::SaveForm*>(GetLODWaterType())->GetFormID();
-        TESForm_AddChunk_00485910(0x334d414e, formID);
-        _FUN_00485910(0x344d414e, FUN_0045cd80());
+        AddChunk_00485910(0x334d414e, formID);
+        AddChunk(0x344d414e, GetExplosionProximity_0045cd80());
     }
     if (!GetParentUseFlag(static_cast<PARENT_USE_FLAG>(0)))
     {
@@ -2096,21 +2110,21 @@ void WorldSpaceSaveMethods::TESWorldSpace_Save()
     AppendChunk(0x4d414e4f, &(*reinterpret_cast<SaveOffset*>(WorldMapData + 16)), 12);
     if (TESForm_QEndianSwapOnSave())
         (*reinterpret_cast<SaveOffset*>(WorldMapData + 16)).TESRegionSound_Endian();
-    if (!GetParentUseFlag(static_cast<PARENT_USE_FLAG>(5)) && FUN_008041a0())
+    if (!GetParentUseFlag(static_cast<PARENT_USE_FLAG>(5)) && GetState_008041a0())
     {
-        formID = FUN_008041a0()->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e49, formID);
+        formID = GetState_008041a0()->GetFormID();
+        AddChunk_00485910(0x4d414e49, formID);
     }
     TESForm_AddChunk_3(0x41544144, cFlags);
-    TESForm_AddChunkArray_00485710(0x304d414e, &(*reinterpret_cast<unsigned int*>(&MinimumCoords.x)), 2);
-    TESForm_AddChunkArray_00485710(0x394d414e, &(*reinterpret_cast<unsigned int*>(&MaximumCoords.x)), 2);
+    AddChunkArray(0x304d414e, &(*reinterpret_cast<unsigned int*>(&MinimumCoords.x)), 2);
+    AddChunkArray(0x394d414e, &(*reinterpret_cast<unsigned int*>(&MaximumCoords.x)), 2);
     if (CombatController_GetCombatState())
     {
         formID = CombatController_GetCombatState()->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e5a, formID);
+        AddChunk_00485910(0x4d414e5a, formID);
     }
-    TESForm_AddChunkArray(0x4d414e4e, (*reinterpret_cast<SaveGameString*>(&CanopyShadowTexture)).TESModel_GetModel(), (*reinterpret_cast<SaveGameString*>(&CanopyShadowTexture)).FUN_0048cee0() + 1);
-    TESForm_AddChunkArray(0x4d414e58, (*reinterpret_cast<SaveGameString*>(&WaterNoiseTexture)).TESModel_GetModel(), (*reinterpret_cast<SaveGameString*>(&WaterNoiseTexture)).FUN_0048cee0() + 1);
+    TESForm_AddChunkArray(0x4d414e4e, (*reinterpret_cast<SaveGameString*>(&CanopyShadowTexture)).TESModel_GetModel(), (*reinterpret_cast<SaveGameString*>(&CanopyShadowTexture)).GetModelLength() + 1);
+    TESForm_AddChunkArray(0x4d414e58, (*reinterpret_cast<SaveGameString*>(&WaterNoiseTexture)).TESModel_GetModel(), (*reinterpret_cast<SaveGameString*>(&WaterNoiseTexture)).GetModelLength() + 1);
     if (reinterpret_cast<::SaveForm*>(pImpactSwap))
         reinterpret_cast<::SaveForm*>(pImpactSwap)->ImpactSwap_Save();
     FinishFormRecord();
@@ -2120,7 +2134,7 @@ extern "C" void* _FNV_DynamicCast(void*, int, const void*, const void*, int);
 extern char _FNV_RTTI_TESForm;
 extern char _FNV_RTTI_TESWorldSpace;
 void* __cdecl memcpy(void*, const void*, unsigned int);
-struct FUN_0058efd0
+struct ImpactSwap_Class
 {
     unsigned int unk000;
     unsigned int unk004;
@@ -2209,9 +2223,9 @@ struct FUN_0058efd0
     unsigned int unk150;
     unsigned int unk154;
     unsigned int unk158;
-    FUN_0058efd0();
-    ~FUN_0058efd0();
-    void CopyFrom(FUN_0058efd0*);
+    ImpactSwap_Class();
+    ~ImpactSwap_Class();
+    void CopyFrom(ImpactSwap_Class*);
 };
 struct CopyArray
 {
@@ -2237,7 +2251,7 @@ struct WorldSpaceCopyMethods : TESWorldSpace
     void SetMusic(int);
 };
 // @fnv 0x00584fa0
-// src: XBOX_PDB 0x00584fa0
+// src: XBOX_RETAIL_PDB 0x00584fa0
 // pdb: TESWorldSpace::Copy | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pCopy, it, key, pCell
@@ -2253,16 +2267,16 @@ void WorldSpaceCopyMethods::TESWorldSpace_Copy(TESForm* apCopy)
     pEncounterZone = source->pEncounterZone;
     pClimate = source->GetWorldClimate();
     pImageSpace = source->GetImageSpace();
-    if (reinterpret_cast<FUN_0058efd0*&>(source->pImpactSwap))
+    if (reinterpret_cast<ImpactSwap_Class*&>(source->pImpactSwap))
     {
-        if (!reinterpret_cast<FUN_0058efd0*&>(pImpactSwap))
-            reinterpret_cast<FUN_0058efd0*&>(pImpactSwap) = new FUN_0058efd0;
-        reinterpret_cast<FUN_0058efd0*&>(pImpactSwap)->CopyFrom(reinterpret_cast<FUN_0058efd0*&>(source->pImpactSwap));
+        if (!reinterpret_cast<ImpactSwap_Class*&>(pImpactSwap))
+            reinterpret_cast<ImpactSwap_Class*&>(pImpactSwap) = new ImpactSwap_Class;
+        reinterpret_cast<ImpactSwap_Class*&>(pImpactSwap)->CopyFrom(reinterpret_cast<ImpactSwap_Class*&>(source->pImpactSwap));
     }
-    else if (reinterpret_cast<FUN_0058efd0*&>(pImpactSwap))
+    else if (reinterpret_cast<ImpactSwap_Class*&>(pImpactSwap))
     {
-        delete reinterpret_cast<FUN_0058efd0*&>(pImpactSwap);
-        reinterpret_cast<FUN_0058efd0*&>(pImpactSwap) = 0;
+        delete reinterpret_cast<ImpactSwap_Class*&>(pImpactSwap);
+        reinterpret_cast<ImpactSwap_Class*&>(pImpactSwap) = 0;
     }
     SetWater(source->GetWater());
     SetLODWater(source->GetLODWater());
@@ -2292,13 +2306,13 @@ struct CellOffsetData
     unsigned int baseOffset;
 };
 void* FormHeap_Allocate(unsigned int);
-void FormHeapFreeAndLog_00401030(void*);
+void TESFile_FreeDecompressedBuffer(void*);
 void ourMemset(void*, int, unsigned int);
 int BSstricmp(const char*, const char*);
 struct WorldSpaceEditorLookupMethods : TESWorldSpace
 {
     unsigned int GetSourceFileCount();
-    TESFile* FUN_00484e60(unsigned int);
+    TESFile* TESForm_GetFile(unsigned int);
     CellOffsetData* TESWorldSpace_GetOffsetData(TESFile*);
     int TESWorldSpace_GetIndexForCellCoord(TESFile*, int, int);
     bool TESWorldSpace_GetExtCellDataFromFileByEditorID(const char*, int*, int*);
@@ -2314,7 +2328,7 @@ bool WorldSpaceEditorLookupMethods::TESWorldSpace_GetExtCellDataFromFileByEditor
     unsigned int count = GetSourceFileCount();
     for (unsigned int i = 0; i < count; i++)
     {
-        TESFile* data = FUN_00484e60(i)->GetParentTESFile();
+        TESFile* data = TESForm_GetFile(i)->GetParentTESFile();
         CellOffsetData* file = TESWorldSpace_GetOffsetData(data);
         if (file)
         {
@@ -2341,15 +2355,15 @@ bool WorldSpaceEditorLookupMethods::TESWorldSpace_GetExtCellDataFromFileByEditor
                                     unsigned int uiBufferSize = data->GetField25C() + 1;
                                     char* size = (char*)FormHeap_Allocate(uiBufferSize);
                                     ourMemset(size, 0, uiBufferSize);
-                                    data->FUN_00472890(size, 0);
+                                    data->TESFile_GetChunkData(size, 0);
                                     if (!BSstricmp(size, apCellID))
                                     {
                                         *aiOutX = x;
                                         *aiOutY = y;
-                                        FormHeapFreeAndLog_00401030(size);
+                                        TESFile_FreeDecompressedBuffer(size);
                                         return true;
                                     }
-                                    FormHeapFreeAndLog_00401030(size);
+                                    TESFile_FreeDecompressedBuffer(size);
                                 }
                             }
                         }
@@ -2361,8 +2375,8 @@ bool WorldSpaceEditorLookupMethods::TESWorldSpace_GetExtCellDataFromFileByEditor
     return false;
 }
 
-extern const char DAT_01031f18[];
-extern const char DAT_01031ec0[];
+extern const char str_DFallout3PlatformsCommonCodeFallout[];
+extern const char str_CELLSFailedToLoadTemporaryDataFor[];
 struct CellOperations : CellRuntimeMethods
 {
     bool GetHasTempData();
@@ -2374,37 +2388,37 @@ struct CellOperations : CellRuntimeMethods
 struct SaveLoadOperations
 {
     void* RemoveCommand(unsigned int, int, int);
-    bool FUN_0047c850();
-    void FUN_004534f0(bool);
+    bool GetCanBeAllRaces();
+    void Revert_004534f0(bool);
 };
-extern SaveLoadOperations* DAT_011de45c;
-extern TESWorldSpace* DAT_011c3f34;
-bool __cdecl FUN_004601d0(CellOperations*, TESFile*);
+extern SaveLoadOperations* g_TESSaveLoadGame_011de45c_2;
+extern TESWorldSpace* g_pLoadingWorldSpace;
+bool __cdecl TESDataHandler_LoadForm(CellOperations*, TESFile*);
 struct WorldSpaceCellLoadMethods : TESWorldSpace
 {
     unsigned int GetSourceFileCount();
-    TESFile* FUN_00484e60(unsigned int);
+    TESFile* TESForm_GetFile(unsigned int);
     bool SeekToCellInWorld(TESFile*, int, int);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     CellOperations* TESWorldSpace_LoadCell(int aiX, int aiY);
 };
 // @fnv 0x00585b30
-// src: XBOX_PDB 0x00585b30
+// src: XBOX_RETAIL_PDB 0x00585b30
 // pdb: TESWorldSpace::LoadCell | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: aiX, aiY
 // pdb locals: tempMemContext, tempAutoEvent, bsuccess, pretcell, ifilecount, i, bfile, pfile, icellID, brestoreLoading
 CellOperations* WorldSpaceCellLoadMethods::TESWorldSpace_LoadCell(int aiX, int aiY)
 {
-    AutoMemHelper j(26, true, DAT_01031f18, 1942);
+    AutoMemHelper j(26, true, str_DFallout3PlatformsCommonCodeFallout, 1942);
     bool i = true;
     CellOperations* p = reinterpret_cast<CellOperations*>(GetCellAtGridPosition(aiX, aiY));
-    DAT_011c3f34 = reinterpret_cast<TESWorldSpace*>(this);
+    g_pLoadingWorldSpace = reinterpret_cast<TESWorldSpace*>(this);
     if (!p || !p->GetHasTempData())
     {
         unsigned int fileCount = GetSourceFileCount();
         for (unsigned int fileIndex = 0; fileIndex < fileCount; ++fileIndex)
         {
-            TESFile* file = FUN_00484e60(fileIndex)->GetParentTESFile();
+            TESFile* file = TESForm_GetFile(fileIndex)->GetParentTESFile();
             bool loaded = file && SeekToCellInWorld(file, aiX, aiY);
             if (loaded)
             {
@@ -2416,14 +2430,14 @@ CellOperations* WorldSpaceCellLoadMethods::TESWorldSpace_LoadCell(int aiX, int a
                     p->SetDataCoord(aiX, aiY);
                     AddCell(reinterpret_cast<TESObjectCELL*>(p));
                     void* worldData = 0;
-                    worldData = DAT_011de45c->RemoveCommand(GetHavokWorldObjectCountInSceneGraph_0084e3a0(), aiX, aiY);
+                    worldData = g_TESSaveLoadGame_011de45c_2->RemoveCommand(GetFormID_0084e3a0_2(), aiX, aiY);
                     if (worldData)
                         ((void(__thiscall*)(TESObjectCELL*, void*, bool))(*(void***)p)[74])(p, worldData, true);
-                    i = FUN_004601d0(p, file);
+                    i = TESDataHandler_LoadForm(p, file);
                 }
                 else if (!(reinterpret_cast<TypeGroupInfo*>(file->GetRecordHeader())->label & 0x4000))
                 {
-                    FUN_004601d0(p, file);
+                    TESDataHandler_LoadForm(p, file);
                 }
                 if (!p->TESObjectCELL_LoadTempDataFromFile(file))
                     i = false;
@@ -2432,15 +2446,15 @@ CellOperations* WorldSpaceCellLoadMethods::TESWorldSpace_LoadCell(int aiX, int a
         if (p)
         {
             p->TESObjectCELL_SetHasTempData(true);
-            bool loading = DAT_011de45c->FUN_0047c850();
-            DAT_011de45c->FUN_004534f0(!loading);
+            bool loading = g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces();
+            g_TESSaveLoadGame_011de45c_2->Revert_004534f0(!loading);
             ((void(__thiscall*)(TESObjectCELL*))(*(void***)p)[34])(p);
-            DAT_011de45c->FUN_004534f0(loading);
+            g_TESSaveLoadGame_011de45c_2->Revert_004534f0(loading);
             AddCellReferences(reinterpret_cast<TESObjectCELL*>(p));
         }
     }
     if (!i)
-        Warning(DAT_01031ec0, aiX, aiY, GetName(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        Warning(str_CELLSFailedToLoadTemporaryDataFor, aiX, aiY, GetName(), GetFormID_0084e3a0_2());
     return p;
 }
 
@@ -2494,12 +2508,12 @@ bool WorldSpaceParentFileMethods::TESWorldSpace_FindLandDataInFile(int aiX, int 
     return bFound;
 }
 
-struct GlobalObject_006815c0
+struct GetItem_GlobalObject
 {
-    GlobalObject_006815c0();
+    GetItem_GlobalObject();
     float x, y, z;
 };
-typedef GlobalObject_006815c0 RegionSamplePoint;
+typedef GetItem_GlobalObject RegionSamplePoint;
 struct RegionForm
 {
     virtual void v0();
@@ -2624,7 +2638,7 @@ struct RegionForm
     virtual void v119();
     virtual unsigned char Value120();
     const char* TESGrass_GetModelPath();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct Region
 {
@@ -2645,8 +2659,8 @@ struct RegionNode
 {
     Region* item;
     RegionNode* next;
-    Region** FUN_006815c0();
-    RegionNode* FUN_00726070();
+    Region** GetItem_Class_006815c0();
+    RegionNode* BSstrcat_00726070();
 };
 struct Head
 {
@@ -2677,16 +2691,16 @@ struct CellProxyNew
 {
     CellRegions* GetRegionList(bool);
 };
-struct GlobalObject_0096a2d0
+struct BSSpinLock_GlobalObject
 {
-    GlobalObject_0096a2d0();
+    BSSpinLock_GlobalObject();
     Entry* item;
-    GlobalObject_0096a2d0* next;
-    Entry** FUN_006815c0();
-    GlobalObject_0096a2d0* FUN_00726070();
-    bool FUN_008256d0();
-    void FUN_005ae3d0(Entry*&);
-    void FUN_00470470();
+    BSSpinLock_GlobalObject* next;
+    Entry** GetItem_Class_006815c0();
+    BSSpinLock_GlobalObject* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
+    void AddHead_005ae3d0(Entry*&);
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 struct RegionResult
 {
@@ -2704,6 +2718,7 @@ struct WorldSpaceRegionMethods : TESWorldSpace
 };
 // Selects regions around the center of the given bounds, fills each result with region data and samples region weights at a 3x3 grid of points.
 // @fnv 0x00586990
+// src: XBOX_RETAIL_PDB 0x00586990
 // pdb: TESWorldSpace::GetGrassForLocation | TESWorldSpace.obj | retail, vtable slot, high
 // pdb params: aMinWorldLoc, aMaxWorldLoc, apGrassParams, aiNumGrassParams
 // pdb locals: pcell, fydelta, pgengrass, pgrassArray, pcurrentGen, pgrassObj, fxdelta, pgenlist, pdata, pcurrentObj, plocs, itest, pgrass, center, iparam, pFilename, pdelete, pcurrent
@@ -2736,43 +2751,43 @@ void WorldSpaceRegionMethods::BuildRegionResults(float minX, float minY, float m
         reinterpret_cast<Selection*>(g_dataHandler->GetRegionDataManager())->Select(e->GetRegionList(true)->TESRegionList_GetDerivedData(6, h, this));
     if (!eb)
         return;
-    GlobalObject_0096a2d0* cf = new GlobalObject_0096a2d0;
+    BSSpinLock_GlobalObject* cf = new BSSpinLock_GlobalObject;
     RegionNode* f = eb->GetList();
     while (f)
     {
-        b = *f->FUN_006815c0();
+        b = *f->GetItem_Class_006815c0();
         a = b ? b->Form() : 0;
         if (b && b->Priority() && a && a->Weight() && b->Weight(h, this, false) != 0.0)
         {
             l = new Entry;
             l->region = b;
             l->weight = a->Weight() / 100.0;
-            cf->FUN_005ae3d0(l);
+            cf->AddHead_005ae3d0(l);
         }
-        f = f->FUN_00726070();
+        f = f->BSstrcat_00726070();
     }
     f = eb->GetList();
     while (f)
     {
-        b = *f->FUN_006815c0();
+        b = *f->GetItem_Class_006815c0();
         a = b ? b->Form() : 0;
         if (b && !b->Priority() && a && a->Weight() && b->Weight(h, this, false) != 0.0)
         {
             l = new Entry;
             l->region = b;
             l->weight = a->Weight() / 100.0;
-            cf->FUN_005ae3d0(l);
+            cf->AddHead_005ae3d0(l);
         }
-        f = f->FUN_00726070();
+        f = f->BSstrcat_00726070();
     }
-    if (!cf || cf->FUN_008256d0())
+    if (!cf || cf->IsEmpty_Class_008256d0())
     {
-        delete (List_009e03e0*)cf;
+        delete (DetailedActorPathHandler_List*)cf;
         return;
     }
     k = new Region*[count];
     memset(k, 0, count * sizeof(Region*));
-    GlobalObject_0096a2d0* ba = cf;
+    BSSpinLock_GlobalObject* ba = cf;
     unsigned p;
     for (p = 0; p < count; p++)
     {
@@ -2782,13 +2797,13 @@ void WorldSpaceRegionMethods::BuildRegionResults(float minX, float minY, float m
         results[p].name = 0;
         if (!ba)
             continue;
-        l = *ba->FUN_006815c0();
+        l = *ba->GetItem_Class_006815c0();
         while (!l)
         {
-            ba = ba->FUN_00726070();
+            ba = ba->BSstrcat_00726070();
             if (!ba)
                 break;
-            l = *ba->FUN_006815c0();
+            l = *ba->GetItem_Class_006815c0();
         }
         if (!l)
             continue;
@@ -2800,7 +2815,7 @@ void WorldSpaceRegionMethods::BuildRegionResults(float minX, float minY, float m
         char* name = new char[260];
         BSsprintf(name, 260, "data/meshes/%s", a->TESGrass_GetModelPath());
         results[p].name = name;
-        results[p].formID = a->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        results[p].formID = a->GetFormID_0084e3a0_2();
         results[p].a = a->Value108();
         results[p].b = a->Value110();
         results[p].c = a->Value112();
@@ -2809,7 +2824,7 @@ void WorldSpaceRegionMethods::BuildRegionResults(float minX, float minY, float m
         results[p].f = a->Value118();
         results[p].g = a->Value120();
         results[p].time = TESGrass_GetWaveOffsetRange();
-        ba = ba->FUN_00726070();
+        ba = ba->BSstrcat_00726070();
     }
     for (i = 0; i < 9; i++)
     {
@@ -2822,16 +2837,16 @@ void WorldSpaceRegionMethods::BuildRegionResults(float minX, float minY, float m
     }
     delete[] k;
     {
-        GlobalObject_0096a2d0* cleanup = cf;
+        BSSpinLock_GlobalObject* cleanup = cf;
         Entry* dead = 0;
-        while (cleanup && *cleanup->FUN_006815c0())
+        while (cleanup && *cleanup->GetItem_Class_006815c0())
         {
-            dead = *cleanup->FUN_006815c0();
-            cleanup = cleanup->FUN_00726070();
+            dead = *cleanup->GetItem_Class_006815c0();
+            cleanup = cleanup->BSstrcat_00726070();
             delete dead;
         }
-        cf->FUN_00470470();
-        delete (List_009e03e0*)cf;
+        cf->BSSimpleList_VATS_COMMAND_RemoveAll();
+        delete (DetailedActorPathHandler_List*)cf;
     }
 }
 
@@ -2888,7 +2903,7 @@ WsNameList* WorldSpaceMapNameMethods::TESWorldSpace_BuildAudioMarkerList(bool ab
     return pNameList;
 }
 
-extern const double DAT_010231b0;
+extern const double kDouble_3p40282e38;
 struct WorldSpaceRadiusMethods : public TESWorldSpace
 {
     void TESWorldSpace_EnumReferencesCloseToPoint(const NiPoint3* aPoint1, float afRadius1, const NiPoint3* aPoint2, float afRadius2,
@@ -2930,8 +2945,8 @@ void WorldSpaceRadiusMethods::TESWorldSpace_EnumReferencesCloseToPoint(const NiP
                         for (i = 0; i < j; i++)
                         {
                             cell = reinterpret_cast<CellRuntimeMethods*>(GetCellAtGridPosition(width, y));
-                            if (cell != 0 && (afRadius1 == DAT_010231b0 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint1) < afRadius1) &&
-                                (afRadius2 == DAT_010231b0 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint2) < afRadius2))
+                            if (cell != 0 && (afRadius1 == kDouble_3p40282e38 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint1) < afRadius1) &&
+                                (afRadius2 == kDouble_3p40282e38 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint2) < afRadius2))
                             {
                                 found += 1;
                                 if (!cell->TESObjectCELL_EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
@@ -2942,8 +2957,8 @@ void WorldSpaceRadiusMethods::TESWorldSpace_EnumReferencesCloseToPoint(const NiP
                         for (x = 0; x < j; x++)
                         {
                             cell = reinterpret_cast<CellRuntimeMethods*>(GetCellAtGridPosition(width, y));
-                            if (cell != 0 && (afRadius1 == DAT_010231b0 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint1) < afRadius1) &&
-                                (afRadius2 == DAT_010231b0 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint2) < afRadius2))
+                            if (cell != 0 && (afRadius1 == kDouble_3p40282e38 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint1) < afRadius1) &&
+                                (afRadius2 == kDouble_3p40282e38 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint2) < afRadius2))
                             {
                                 found += 1;
                                 if (!cell->TESObjectCELL_EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
@@ -2954,8 +2969,8 @@ void WorldSpaceRadiusMethods::TESWorldSpace_EnumReferencesCloseToPoint(const NiP
                         for (i = 0; i < j; i++)
                         {
                             cell = reinterpret_cast<CellRuntimeMethods*>(GetCellAtGridPosition(width, y));
-                            if (cell != 0 && (afRadius1 == DAT_010231b0 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint1) < afRadius1) &&
-                                (afRadius2 == DAT_010231b0 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint2) < afRadius2))
+                            if (cell != 0 && (afRadius1 == kDouble_3p40282e38 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint1) < afRadius1) &&
+                                (afRadius2 == kDouble_3p40282e38 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint2) < afRadius2))
                             {
                                 found += 1;
                                 if (!cell->TESObjectCELL_EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
@@ -2966,8 +2981,8 @@ void WorldSpaceRadiusMethods::TESWorldSpace_EnumReferencesCloseToPoint(const NiP
                         for (x = 0; x < j; x++)
                         {
                             cell = reinterpret_cast<CellRuntimeMethods*>(GetCellAtGridPosition(width, y));
-                            if (cell != 0 && (afRadius1 == DAT_010231b0 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint1) < afRadius1) &&
-                                (afRadius2 == DAT_010231b0 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint2) < afRadius2))
+                            if (cell != 0 && (afRadius1 == kDouble_3p40282e38 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint1) < afRadius1) &&
+                                (afRadius2 == kDouble_3p40282e38 || cell->TESObjectCELL_GetDistanceFromPoint(aPoint2) < afRadius2))
                             {
                                 found += 1;
                                 if (!cell->TESObjectCELL_EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData))
@@ -3000,8 +3015,8 @@ template <class T> struct QueryLink
 {
     T* item;
     QueryLink* next;
-    T** FUN_006815c0();
-    QueryLink* FUN_00726070();
+    T** GetItem_Class_006815c0();
+    QueryLink* BSstrcat_00726070();
 };
 struct QueryNodeHeader
 {
@@ -3014,13 +3029,13 @@ struct QueryData
 {
     CellQueryNode* TESDataHandler_GetRegionList();
 };
-extern QueryData* g_011c3f2c;
+extern QueryData* g_dataHandler_011c3f2c;
 struct CellQuery
 {
     bool TESForm_GetHasSpokenFlag();
-    bool FUN_00440d80();
+    bool IsDeleted_00440d80_2();
     WorldSpacePointQueryMethods* BGSSaveFormBuffer_GetForm();
-    QueryLink<AreaQuery>* FUN_00441110();
+    QueryLink<AreaQuery>* GetMinLevel_00441110();
 };
 struct WorldSpacePointQueryMethods : TESWorldSpace
 {
@@ -3029,6 +3044,7 @@ struct WorldSpacePointQueryMethods : TESWorldSpace
 };
 
 // @fnv 0x00588d10
+// src: XBOX_DEBUG_PDB 0x00588d10
 // pdb: TESWorldSpace::IsPointInBorderRegion | TESWorldSpace.obj | debug, object-file gap fill, medium
 // pdb params: arPoint
 // pdb locals: regionPoint, pregionList, bfoundInRegion, pregion, pregionPointListList, pregionPointList
@@ -3038,40 +3054,40 @@ bool WorldSpacePointQueryMethods::ContainsPoint(const NiPoint3* position)
         return true;
     QueryPoint2 point3(position->x, position->y);
     bool found = false;
-    CellQueryNode* node2 = g_011c3f2c->TESDataHandler_GetRegionList();
-    while (node2 && *node2->FUN_006815c0())
+    CellQueryNode* node2 = g_dataHandler_011c3f2c->TESDataHandler_GetRegionList();
+    while (node2 && *node2->GetItem_Class_006815c0())
     {
-        CellQuery* cell2 = *node2->FUN_006815c0();
-        if (cell2->TESForm_GetHasSpokenFlag() && !cell2->FUN_00440d80() && cell2->BGSSaveFormBuffer_GetForm() == this)
+        CellQuery* cell2 = *node2->GetItem_Class_006815c0();
+        if (cell2->TESForm_GetHasSpokenFlag() && !cell2->IsDeleted_00440d80_2() && cell2->BGSSaveFormBuffer_GetForm() == this)
         {
-            QueryLink<AreaQuery>* link = cell2->FUN_00441110();
-            while (link && *link->FUN_006815c0())
+            QueryLink<AreaQuery>* link = cell2->GetMinLevel_00441110();
+            while (link && *link->GetItem_Class_006815c0())
             {
-                AreaQuery* area = *link->FUN_006815c0();
+                AreaQuery* area = *link->GetItem_Class_006815c0();
                 if (area->TESRegionPointList_IsInsideRegion(&point3))
                     found = true;
-                link = link->FUN_00726070();
+                link = link->BSstrcat_00726070();
             }
         }
-        node2 = static_cast<CellQueryNode*>(node2->FUN_00726070());
+        node2 = static_cast<CellQueryNode*>(node2->BSstrcat_00726070());
     }
     return found;
 }
 
-namespace fnv_00583560 {
+namespace fnv_Load {
 extern "C" void* _alloca(unsigned int);
 void* operator new(unsigned int);
 void operator delete(void*);
-struct B006815c0
+struct NiMatrix3_View
 {
     float x, y;
-    B006815c0();
+    NiMatrix3_View();
 };
 // OFST/NAM0/NAM9 use a 24-byte cell-offset/bounds record; the unrelated OffsetData is 8 bytes.
 struct WorldCellOffsetRecord
 {
     unsigned int* offsets;
-    B006815c0 minimum, maximum;
+    NiMatrix3_View minimum, maximum;
     unsigned int offset;
 };
 // DNAM holds two float heights and uses the 0x00462230 endian swap helper.
@@ -3090,12 +3106,12 @@ struct Extra583
     unsigned int x, y, z;
     void TESRegionSound_Endian();
 };
-void FUN_0048e3d0(TESTexture*, TESFile*);
+void LoadTextureChunk(TESTexture*, TESFile*);
 void ReadFullName(TESFullName*, TESFile*);
 void BSEndian_00401080(void*, bool);
 float BSMIN(float, float);
-float BSMAX_00404010(float, float);
-class FUN_0058efd0
+float PrjMax_00404010(float, float);
+class ImpactSwap_Class
 {
   public:
     unsigned int unk000;
@@ -3185,21 +3201,21 @@ class FUN_0058efd0
     unsigned int unk150;
     unsigned int unk154;
     unsigned int unk158;
-    FUN_0058efd0();
-    void FUN_0058f180(TESFile*);
+    ImpactSwap_Class();
+    void Load_Class(TESFile*);
 };
 
 // These loading entry points are not yet declared by the shared worldspace header.
 class WorldSpaceLoadMethods : public TESWorldSpace
 {
   public:
-    void FUN_00484ab0(int);
+    void SetInitializationState_00484ab0(int);
     void TESWorldSpace_SetClimate(unsigned int);
-    void FUN_008d8040(unsigned int);
-    void FUN_004febb0(unsigned int);
-    void FUN_00442a80(unsigned int);
+    void SetCurrentCombatTarget(unsigned int);
+    void SetLoopingSound(unsigned int);
+    void SetEffectShader(unsigned int);
     void SetAssociatedActorValue(unsigned int);
-    bool FUN_00484e40();
+    bool IsDefaultForm();
     bool TESWorldSpace_Load(TESFile*);
 };
 
@@ -3208,7 +3224,7 @@ struct EndianFlag583
     bool value;
 };
 // @fnv 0x00583560
-// src: COMMUNITY 0x00583560
+// src: XBOX_RETAIL_PDB 0x00583560
 // pdb: TESWorldSpace::Load | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pdata, pMessage, ival, ifilesize, ioffsetcount, poffsetData, i, itempint, tempint, tempfloat, defdata, isize, ptemp, tmpCoords
@@ -3224,7 +3240,7 @@ bool WorldSpaceLoadMethods::TESWorldSpace_Load(TESFile* apFile)
         data->offset = apFile->GetOffset();
     }
     LoadRecordHeader(apFile);
-    FUN_00484ab0(0);
+    SetInitializationState_00484ab0(0);
     while ((chunk = apFile->GetChunkID()) != 0)
     {
         switch (chunk)
@@ -3239,7 +3255,7 @@ bool WorldSpaceLoadMethods::TESWorldSpace_Load(TESFile* apFile)
             readOBNDSubRecord(apFile);
             break;
         case 0x4e4f4349:
-            FUN_0048e3d0(this, apFile);
+            LoadTextureChunk(this, apFile);
             break;
         case 0x4c4c5546:
             ReadFullName(this, apFile);
@@ -3291,19 +3307,19 @@ bool WorldSpaceLoadMethods::TESWorldSpace_Load(TESFile* apFile)
         case 0x4d414e49: {
             unsigned int value = 0;
             apFile->GetChunkData(&value);
-            FUN_008d8040(value);
+            SetCurrentCombatTarget(value);
             break;
         }
         case 0x324d414e: {
             unsigned int value = 0;
             apFile->GetChunkData(&value);
-            FUN_004febb0(value);
+            SetLoopingSound(value);
             break;
         }
         case 0x334d414e: {
             unsigned int value = 0;
             apFile->GetChunkData(&value);
-            FUN_00442a80(value);
+            SetEffectShader(value);
             break;
         }
         case 0x344d414e: {
@@ -3354,9 +3370,9 @@ bool WorldSpaceLoadMethods::TESWorldSpace_Load(TESFile* apFile)
         }
         case 0x46504d49:
         case 0x53504d49:
-            if (!reinterpret_cast<FUN_0058efd0*&>(pImpactSwap))
-                reinterpret_cast<FUN_0058efd0*&>(pImpactSwap) = new FUN_0058efd0;
-            reinterpret_cast<FUN_0058efd0*&>(pImpactSwap)->FUN_0058f180(apFile);
+            if (!reinterpret_cast<ImpactSwap_Class*&>(pImpactSwap))
+                reinterpret_cast<ImpactSwap_Class*&>(pImpactSwap) = new ImpactSwap_Class;
+            reinterpret_cast<ImpactSwap_Class*&>(pImpactSwap)->Load_Class(apFile);
             break;
         case 0x4d414e4e: {
             unsigned int size = apFile->GetChunkSize();
@@ -3379,7 +3395,7 @@ bool WorldSpaceLoadMethods::TESWorldSpace_Load(TESFile* apFile)
             break;
         }
         case 0x304d414e: {
-            B006815c0 value;
+            NiMatrix3_View value;
             apFile->GetChunkData(&value, 8);
             if (apFile->IsEndianConversionRequired())
             {
@@ -3396,15 +3412,15 @@ bool WorldSpaceLoadMethods::TESWorldSpace_Load(TESFile* apFile)
             break;
         }
         case 0x394d414e: {
-            B006815c0 value;
+            NiMatrix3_View value;
             apFile->GetChunkData(&value, 8);
             if (apFile->IsEndianConversionRequired())
             {
                 BSEndian_00401080(&value.x, EndianFlag583().value);
                 BSEndian_00401080(&value.y, EndianFlag583().value);
             }
-            MaximumCoords.x = BSMAX_00404010(MaximumCoords.x, value.x);
-            MaximumCoords.y = BSMAX_00404010(MaximumCoords.y, value.y);
+            MaximumCoords.x = PrjMax_00404010(MaximumCoords.x, value.x);
+            MaximumCoords.y = PrjMax_00404010(MaximumCoords.y, value.y);
             if (apFile->IsMasterFile())
             {
                 WorldCellOffsetRecord* data = reinterpret_cast<WorldCellOffsetRecord*>(CreateOffsetData(apFile));
@@ -3419,16 +3435,16 @@ bool WorldSpaceLoadMethods::TESWorldSpace_Load(TESFile* apFile)
     if (!cellMap->GetCount() && !GetSmallWorld())
     {
         delete cellMap;
-        if (FUN_00484e40())
+        if (IsDefaultForm())
             cellMap = new NiTPointerMap<unsigned int, TESObjectREFR*>(7001);
         else
             cellMap = new NiTPointerMap<unsigned int, TESObjectREFR*>(701);
     }
     return true;
 }
-}  // namespace fnv_00583560
+}  // namespace fnv_Load
 
-namespace fnv_005878d0 {
+namespace fnv_AddMultiBoundRef {
 class Pt
 {
   public:
@@ -3447,7 +3463,7 @@ class StrList
 class SetAtHelper
 {
   public:
-    void FUN_005ae3d0(void**);
+    void AddHead_005ae3d0(void**);
 };
 class RefObj
 {
@@ -3591,7 +3607,7 @@ class WorldSpaceOverlapMethods : public TESWorldSpace
 };
 
 // @fnv 0x005878d0
-// src: XBOX_PDB 0x005878d0
+// src: XBOX_RETAIL_PDB 0x005878d0
 // pdb: TESWorldSpace::AddMultiBoundRef | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: iminy, iparentx, ext, imaxy, iminx, imaxx, frad, iparenty, ix, iy, ikey, preflist
@@ -3627,7 +3643,7 @@ void WorldSpaceOverlapMethods::TESWorldSpace_AddMultiBoundRef(RefObj* apRef)
                                 val = (int)new StrList();
                                 reinterpret_cast<DummyPointerMap*&>(pOverlappedMultiboundMap)->SetAt(key3, val);
                             }
-                            ((SetAtHelper*)val)->FUN_005ae3d0((void**)&apRef);
+                            ((SetAtHelper*)val)->AddHead_005ae3d0((void**)&apRef);
                         }
                     }
                 }
@@ -3635,7 +3651,7 @@ void WorldSpaceOverlapMethods::TESWorldSpace_AddMultiBoundRef(RefObj* apRef)
         }
     }
 }
-}  // namespace fnv_005878d0
+}  // namespace fnv_AddMultiBoundRef
 
 
 struct Pos65
@@ -3655,9 +3671,9 @@ struct Area65
 };
 struct AreaList65
 {
-    Area65** FUN_006815c0();
-    AreaList65* FUN_00726070();
-    bool FUN_008256d0();
+    Area65** GetItem_Class_006815c0();
+    AreaList65* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
     void* TESRegionList_GetDerivedData(int, const Pos65&, void*);
 };
 struct Data65
@@ -3686,8 +3702,8 @@ struct Manager65
 };
 struct RegionNode65
 {
-    TESRegion** FUN_006815c0();
-    RegionNode65* FUN_00726070();
+    TESRegion** GetItem_Class_006815c0();
+    RegionNode65* BSstrcat_00726070();
 };
 struct RegionPrefix65
 {
@@ -3704,16 +3720,16 @@ struct Cell65
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14;
     TESFullName fullName;
-    AreaList65* FUN_00547110(bool);
+    AreaList65* GetRegionList(bool);
 };
 // Local method adapter: the shared header has no position-name lookup yet.
 struct WorldSpacePositionNameMethods : TESWorldSpace
 {
     bool TESWorldSpace_GetMapNameForLocation(BSStringT<char>*, Pos65);
 };
-// Selects a name for pos from its cell or matching regions, falls back to this world's full name or FUN_00586980, and reports whether output changed.
+// Selects a name for pos from its cell or matching regions, falls back to this world's full name or GetDefaultCellName, and reports whether output changed.
 // @fnv 0x00586500
-// src: XBOX_PDB 0x00586500
+// src: XBOX_RETAIL_PDB 0x00586500
 // pdb: TESWorldSpace::GetMapNameForLocation | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: aMapName, aWorldLoc
 // pdb locals: pcell, pdata, bfound, ppoints, regpt, pcurrent, pregion, ipriority, boverridden, pcurrentRPL
@@ -3738,8 +3754,8 @@ bool WorldSpacePositionNameMethods::TESWorldSpace_GetMapNameForLocation(BSString
     Cell65* cellVal = reinterpret_cast<Cell65*>(g_dataHandler->GetCellByWorldPosition(aWorldLoc.x, aWorldLoc.y, reinterpret_cast<TESWorldSpace*>(this), false));
     if (cellVal)
     {
-        data7 = cellVal->FUN_00547110(true) ? reinterpret_cast<Manager65*>(g_dataHandler->GetRegionDataManager())
-                                                  ->v10(cellVal->FUN_00547110(true)->TESRegionList_GetDerivedData(4, aWorldLoc, this))
+        data7 = cellVal->GetRegionList(true) ? reinterpret_cast<Manager65*>(g_dataHandler->GetRegionDataManager())
+                                                  ->v10(cellVal->GetRegionList(true)->TESRegionList_GetDerivedData(4, aWorldLoc, this))
                                             : 0;
         if (data7)
             data7->v28(aMapName);
@@ -3756,56 +3772,56 @@ bool WorldSpacePositionNameMethods::TESWorldSpace_GetMapNameForLocation(BSString
         int priority6 = -1;
         bool contains3 = false;
         bool aOverrideFlag = false;
-        while (node5 && *node5->FUN_006815c0())
+        while (node5 && *node5->GetItem_Class_006815c0())
         {
             contains3 = false;
-            region4 = *node5->FUN_006815c0();
+            region4 = *node5->GetItem_Class_006815c0();
             if (region4->IsDeleted() || region4->GetParentWorldSpace() != reinterpret_cast<TESWorldSpace*>(this) || !reinterpret_cast<AreaList65*>(region4->GetRegionPointLists()) ||
-                reinterpret_cast<AreaList65*>(region4->GetRegionPointLists())->FUN_008256d0())
+                reinterpret_cast<AreaList65*>(region4->GetRegionPointLists())->IsEmpty_Class_008256d0())
             {
-                node5 = node5->FUN_00726070();
+                node5 = node5->BSstrcat_00726070();
                 continue;
             }
             data7 = reinterpret_cast<Manager65*>(g_dataHandler->GetRegionDataManager())
                         ->v10(((Type65*)region4->GetDataList())->TESRegionDataList_Find(4));
             if (!data7)
             {
-                node5 = node5->FUN_00726070();
+                node5 = node5->BSstrcat_00726070();
                 continue;
             }
             areas = reinterpret_cast<AreaList65*>(region4->GetRegionPointLists());
-            while (areas && *areas->FUN_006815c0())
+            while (areas && *areas->GetItem_Class_006815c0())
             {
-                area = *areas->FUN_006815c0();
+                area = *areas->GetItem_Class_006815c0();
                 if (area->TESRegionPointList_IsInsideRegion(point2))
                 {
                     contains3 = true;
                     break;
                 }
-                areas = areas->FUN_00726070();
+                areas = areas->BSstrcat_00726070();
             }
             if (!contains3)
             {
-                node5 = node5->FUN_00726070();
+                node5 = node5->BSstrcat_00726070();
                 continue;
             }
             if (data7->TESRegionData_GetOverride())
             {
                 if (aOverrideFlag && data7->TESRegionData_GetPriority() <= priority6)
                 {
-                    node5 = node5->FUN_00726070();
+                    node5 = node5->BSstrcat_00726070();
                     continue;
                 }
             }
             else if (aOverrideFlag || data7->TESRegionData_GetPriority() <= priority6)
             {
-                node5 = node5->FUN_00726070();
+                node5 = node5->BSstrcat_00726070();
                 continue;
             }
             aOverrideFlag = data7->TESRegionData_GetOverride();
             priority6 = data7->TESRegionData_GetPriority();
             data7->v28(aMapName);
-            node5 = node5->FUN_00726070();
+            node5 = node5->BSstrcat_00726070();
         }
     }
     if (!aMapName->Length())
@@ -3975,7 +3991,7 @@ struct RefListNode_587D10 : RefList_587D10
 
 // Adds apRef to a list directly or to a coordinate-keyed list, skipping null and temporary references.
 // @fnv 0x00587d10
-// src: COMMUNITY 0x00587d10
+// src: XBOX_RETAIL_PDB 0x00587d10
 // pdb: TESWorldSpace::AddToPersistentRefData | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: ikey, preflist
@@ -3983,7 +3999,7 @@ void TESWorldSpace::AddToPersistentRefData(TESObjectREFR* apRef)
 {
     if (apRef && !apRef->IsTemporary())
     {
-        g_011ca60c.QueryPerformanceCounter(0);
+        g_kPersistentRefLock.QueryPerformanceCounter(0);
         if (!TESWorldSpace_IsFixedRef(apRef))
         {
             ((RefList_587D10*)((char*)this + 0x60))->AddHead((int*)&apRef);
@@ -4000,6 +4016,6 @@ void TESWorldSpace::AddToPersistentRefData(TESObjectREFR* apRef)
             }
             preflist->AddHead((int*)&apRef);
         }
-        g_011ca60c.WaitForTasksDuringRendering();
+        g_kPersistentRefLock.WaitForTasksDuringRendering();
     }
 }

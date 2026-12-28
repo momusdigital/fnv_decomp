@@ -23,13 +23,13 @@ inline void* hkReferencedObject::operator new(std::size_t uiSize)
     return pkObj;
 }
 
-extern const __m128 DAT_010c71b0;
+extern const __m128 g_hkQuadZero_010c71b0;
 
-class FUN_00cf4d80
+class hkpBinaryAction_View
 {
   public:
-    FUN_00cf4d80(void* entityA, void* entityB, unsigned long userData) throw();
-    virtual ~FUN_00cf4d80() throw();
+    hkpBinaryAction_View(void* entityA, void* entityB, unsigned long userData) throw();
+    virtual ~hkpBinaryAction_View() throw();
 
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
@@ -41,11 +41,11 @@ class FUN_00cf4d80
     void* m_pEntityB;
 };
 
-class FUN_00d4dbe0 : public FUN_00cf4d80
+class hkpAngularDashpotAction : public hkpBinaryAction_View
 {
   public:
-    FUN_00d4dbe0(void* entityA, void* entityB, unsigned long userData) throw();
-    virtual ~FUN_00d4dbe0() throw();
+    hkpAngularDashpotAction(void* entityA, void* entityB, unsigned long userData) throw();
+    virtual ~hkpAngularDashpotAction() throw();
 
     hkQuaternion m_rotation;
     float m_fSpringStrength;
@@ -54,15 +54,16 @@ class FUN_00d4dbe0 : public FUN_00cf4d80
 };
 
 // @fnv 0x00d4dbe0
+// src: XBOX_RETAIL_PDB 0x00d4dbe0
 // pdb: hkpAngularDashpotAction::hkpAngularDashpotAction | hkpAngularDashpotAction.obj | retail, call graph (shared callers), high
 // pdb params: flag
-FUN_00d4dbe0::FUN_00d4dbe0(void* entityA, void* entityB, unsigned long userData) throw()
-    : FUN_00cf4d80(entityA, entityB, userData), m_fSpringStrength(0.1f), m_fMotorDamping(0.01f)
+hkpAngularDashpotAction::hkpAngularDashpotAction(void* entityA, void* entityB, unsigned long userData) throw()
+    : hkpBinaryAction_View(entityA, entityB, userData), m_fSpringStrength(0.1f), m_fMotorDamping(0.01f)
 {
-    *reinterpret_cast<__m128*>(&m_rotation) = DAT_010c71b0;
+    *reinterpret_cast<__m128*>(&m_rotation) = g_hkQuadZero_010c71b0;
 }
 
-namespace fnv_00d4dc30 {
+namespace fnv_clone {
 struct hkpEntityPairD4DC
 {
     void* m_pEntityA;
@@ -75,7 +76,7 @@ struct hkpConstraintInputD4DC
     int m_type;
 };
 
-class FUN_00d4dbe0 : public hkReferencedObject
+class hkpAngularDashpotAction : public hkReferencedObject
 {
   public:
     int unk08;
@@ -90,8 +91,8 @@ class FUN_00d4dbe0 : public hkReferencedObject
     int unk38;
     int unk3C;
 
-    FUN_00d4dbe0(void* entityA, void* entityB, int userData) throw();
-    virtual ~FUN_00d4dbe0() throw();
+    hkpAngularDashpotAction(void* entityA, void* entityB, int userData) throw();
+    virtual ~hkpAngularDashpotAction() throw();
 };
 
 class hkpConstraintTemplateD4DC
@@ -109,26 +110,26 @@ class hkpConstraintTemplateD4DC
     float m_kMinimumCorner;
     float m_kMaximumCorner;
 
-    FUN_00d4dbe0* hkpAngularDashpotAction_clone(const hkpConstraintInputD4DC& newEntities, const hkpConstraintInputD4DC& newPhantoms);
+    hkpAngularDashpotAction* hkpAngularDashpotAction_clone(const hkpConstraintInputD4DC& newEntities, const hkpConstraintInputD4DC& newPhantoms);
 };
 
-// Returns null unless kA.m_type is 2 and kB.m_type is 0; otherwise creates a FUN_00d4dbe0 from kA's entity pair and copies axis end points and min/max corners.
+// Returns null unless kA.m_type is 2 and kB.m_type is 0; otherwise creates a hkpAngularDashpotAction from kA's entity pair and copies axis end points and min/max corners.
 // @fnv 0x00d4dc30
-// src: HAVOK_SRC 0x00d4dc30
+// src: XBOX_RETAIL_PDB 0x00d4dc30
 // pdb: hkpAngularDashpotAction::clone | hkpAngularDashpotAction.obj | retail, upstream name already matches, high
 // pdb params: newEntities, newPhantoms
 // pdb locals: assertBuf, ostr
-FUN_00d4dbe0* hkpConstraintTemplateD4DC::hkpAngularDashpotAction_clone(const hkpConstraintInputD4DC& newEntities,
+hkpAngularDashpotAction* hkpConstraintTemplateD4DC::hkpAngularDashpotAction_clone(const hkpConstraintInputD4DC& newEntities,
                                                       const hkpConstraintInputD4DC& newPhantoms)
 {
     if (newEntities.m_type != 2)
         return 0;
     if (newPhantoms.m_type != 0)
         return 0;
-    FUN_00d4dbe0* pkResult = new FUN_00d4dbe0(newEntities.m_pair->m_pEntityA, newEntities.m_pair->m_pEntityB, m_ulUserData);
+    hkpAngularDashpotAction* pkResult = new hkpAngularDashpotAction(newEntities.m_pair->m_pEntityA, newEntities.m_pair->m_pEntityB, m_ulUserData);
     pkResult->m_kAxisEndPoints = m_kAxisEndPoints;
     pkResult->m_kMinimumCorner = m_kMinimumCorner;
     pkResult->m_kMaximumCorner = m_kMaximumCorner;
     return pkResult;
 }
-}  // namespace fnv_00d4dc30
+}  // namespace fnv_clone

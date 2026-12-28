@@ -12,7 +12,7 @@ class MobileObject;
 class PathfindQueueStorage_actor_magic
 {
 public:
-    void ProcessArray_RemoveActor_0096aaf0(MobileObject* apObject, int aeLevel);
+    void RemoveActor(MobileObject* apObject, int aeLevel);
 };
 
 class MobileObject;
@@ -93,8 +93,8 @@ class BSFileEntry;
 #include "../../../include/BIPED_OBJECT.h"
 bool BSShaderManager_IsRefractionEnabled();
 
-extern SettingT_GameSettingCollection_ DAT_011d1b38;
-extern float DAT_011a3b38;
+extern SettingT_GameSettingCollection_ fMagicPlayerMinimumInvisibility;
+extern float g_fPerspectiveBlendFactor;
 extern PlayerCharacter* g_thePlayer;
 class ActorMagicProcess
 {
@@ -553,7 +553,7 @@ class ActorMagicProcess
 };
 
 
-extern Setting DAT_011e0888;
+extern Setting bEssentialTakeNoDamage;
 #ifndef FNV_MAGICCASTER_H
 #define FNV_MAGICCASTER_H
 
@@ -567,7 +567,7 @@ struct ActorMagicSpellListMethods : public TESSpellList
     bool AddSpell(SpellItem* apSpellIn);
 };
 
-extern BIPED_OBJECT DAT_011a337c[5];
+extern BIPED_OBJECT g_aePermanentMagicBipedSlots[5];
 #ifndef FNV_MAGICTARGET_H
 #define FNV_MAGICTARGET_H
 
@@ -580,14 +580,15 @@ class Calendar
     float GetGameTimeScale();
 };
 extern Calendar g_calendar;
-extern ActorDeletionQueue_actor_magic DAT_011e0e80;
-extern double DAT_01012640;
-extern double DAT_01012060;
-extern double DAT_010290d0;
-extern float DAT_01017d00;
+extern ActorDeletionQueue_actor_magic g_processLists_011e0e80_2;
+extern double kDouble_3600;
+extern double _gModifierZero_01012060;
+extern double g_dC75910SpeedScale;
+extern float kFloat_0p001_01017d00;
 
 // If the actor's high process exists and is at process level 0, forwards fAlpha to its SetMaxAlpha.
 // @fnv 0x008c4790
+// src: XBOX_DEBUG_PDB 0x008c4790
 // pdb: Actor::SetAlpha | Actor_Magic.obj | debug, upstream name already matches, high
 // pdb params: afNewAlpha
 void Actor::SetAlpha(float afNewAlpha)
@@ -597,6 +598,7 @@ void Actor::SetAlpha(float afNewAlpha)
 }
 
 // @fnv 0x00961de0
+// src: XBOX_DEBUG_PDB 0x00961de0
 // pdb: PlayerCharacter::SetAlpha | PlayerCharacter.obj | debug, object-file gap fill, medium
 // pdb params: afNewAlpha
 // pdb locals: pnode
@@ -633,21 +635,22 @@ void Actor::UpdateActorPresentation()
         float base = processAlpha * invisible * fade * alpha;
         if (this == (Actor*)g_thePlayer)
         {
-            if (invisAlpha && base < DAT_011d1b38.Float()->f)
-                base = DAT_011d1b38.Float()->f;
-            base *= DAT_011a3b38;
+            if (invisAlpha && base < fMagicPlayerMinimumInvisibility.Float()->f)
+                base = fMagicPlayerMinimumInvisibility.Float()->f;
+            base *= g_fPerspectiveBlendFactor;
         }
         SetAlpha(base);
     }
 }
 
 // @fnv 0x008a1800
+// src: XBOX_RETAIL_PDB 0x008a1800
 // pdb: Actor::SetLifeState | Actor.obj | retail, call graph, high
 // pdb params: aeLifeState
 // pdb locals: eoldstate, panimdata, awakeHandle, pchanges, phighProcess
 void Actor::SetActorLifeState(ACTOR_LIFE_STATE aeLifeState)
 {
-    if (*(bool*)DAT_011e0888.FUN_00408d60() && IsEssentialActor() && (aeLifeState == 2 || aeLifeState == 1))
+    if (*(bool*)bEssentialTakeNoDamage.Bool_00408d60() && IsEssentialActor() && (aeLifeState == 2 || aeLifeState == 1))
         aeLifeState = (ACTOR_LIFE_STATE)6;
     if (aeLifeState == 6 && !CanEnterLifeState())
         aeLifeState = (ACTOR_LIFE_STATE)0;
@@ -709,9 +712,9 @@ void Actor::PreloadPermanentMagic()
     InventoryChanges* inventory = InventoryChanges::GetOrAddInventoryChanges(this);
     for (unsigned int index = 0; index < 5; ++index)
     {
-        InventoryStackRecord* item = inventory->GetInventoryEntryData(DAT_011a337c[index], false);
+        InventoryStackRecord* item = inventory->GetInventoryEntryData(g_aePermanentMagicBipedSlots[index], false);
         TESEnchantableForm* enchantment = item ? dynamic_cast<TESEnchantableForm*>(item->GetObject()) : 0;
-        SpellItem* enchantable = enchantment ? (SpellItem*)enchantment->FUN_00726070() : 0;
+        SpellItem* enchantable = enchantment ? (SpellItem*)enchantment->BSstrcat_00726070() : 0;
         if (enchantable)
             enchantable->Preload(false);
         delete item;
@@ -726,6 +729,7 @@ void Actor::PreloadPermanentMagic()
 }
 
 // @fnv 0x008c3c40
+// src: XBOX_DEBUG_PDB 0x008c3c40
 // pdb: Actor::UpdateMagic | Actor_Magic.obj | debug, call graph, high
 // pdb params: abSleeping
 // pdb locals: fdelta, tempMemContext, fClockTime, bdone, pseq
@@ -736,19 +740,19 @@ void Actor::ConfigureActorState(bool first, bool second)
     AutoMemContext delta((MEM_CONTEXT)50, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\AI\\Actor_Magic.cpp",
                          1253);
     float context = 0.0f;
-    float time = DAT_011e0e80.ProcessLists_GetSystemTimeClock();
+    float time = g_processLists_011e0e80_2.ProcessLists_GetSystemTimeClock();
     if (first)
-        context = DAT_01012640 / g_calendar.GetGameTimeScale();
+        context = kDouble_3600 / g_calendar.GetGameTimeScale();
     else if (second)
-        context = DAT_01017d00;
+        context = kFloat_0p001_01017d00;
     else
     {
         context = time - fLastUpdate;
-        if (fLastUpdate > time || fLastUpdate < DAT_01012060)
+        if (fLastUpdate > time || fLastUpdate < _gModifierZero_01012060)
         {
             fLastUpdate = time;
             context = 0.0f;
-            if (time > DAT_01012060 && time < DAT_010290d0)
+            if (time > _gModifierZero_01012060 && time < g_dC75910SpeedScale)
             {
                 fLastUpdate = 0.0f;
                 context = time;
@@ -803,7 +807,7 @@ void Actor::ConfigureActorState(bool first, bool second)
         if (pCurrentProcess && ((ActorMagicProcess*)pCurrentProcess)->GetCachedFlag(0x20000000))
             RestoreHealth(context);
         if ((pCurrentProcess && ((ActorMagicProcess*)pCurrentProcess)->GetCachedFlag(0x40000000)) ||
-            GetFatigue() < DAT_01012060)
+            GetFatigue() < _gModifierZero_01012060)
             RestoreFatigue(context);
         Unk_F7(context);
     }
@@ -1062,7 +1066,7 @@ struct BaseProcessVtbl
 };
 
 // @fnv 0x008c4560
-// src: XBOX_PDB 0x008c4560
+// src: XBOX_DEBUG_PDB 0x008c4560
 // pdb: Actor::GetShouldCheckMagicNode | Actor_Magic.obj | debug, upstream name already matches, high
 bool Actor::GetShouldCheckMagicNode()
 {
@@ -1076,7 +1080,7 @@ void HighProcess::SetMaxAlpha(float afAlpha)
 }
 
 // @fnv 0x008c51c0
-// src: XBOX_PDB 0x008c51c0
+// src: XBOX_RETAIL_PDB 0x008c51c0
 // pdb: Actor::IsRefractive | Actor_Magic.obj | retail, upstream name already matches, high
 // pdb locals: pextraDataList
 bool Actor::IsRefractive()
@@ -1087,17 +1091,17 @@ bool Actor::IsRefractive()
     return false;
 }
 
-class GlobalObject_0040e0b0 : public SettingT_GameSettingCollection_
+class ConstructGameFloatSetting_GlobalObject : public SettingT_GameSettingCollection_
 {
 };
-extern GlobalObject_0040e0b0 g_011c36d8;
+extern ConstructGameFloatSetting_GlobalObject fChameleonMaxRefraction;
 
 // @fnv 0x0040df50
-// src: XBOX_PDB 0x0040df50
+// src: XBOX_DEBUG_PDB 0x0040df50
 // pdb: MagicSystem::GetChameleonMaxRefraction | MagicSystem.obj | debug, upstream name already matches, high
 float MagicSystem_GetChameleonMaxRefraction()
 {
-    return g_011c36d8.Float()->f;
+    return fChameleonMaxRefraction.Float()->f;
 }
 
 // Returns true when aeType is 1, 4 or 10.
@@ -1109,49 +1113,50 @@ bool MagicSystem_IsSpellTypePermanent(int aeType)
 }
 
 extern "C" void __cdecl CombatFormulas_CalcWeaponReach(float afReachMultiplier);
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting588;
+extern SettingT_GameSettingCollection_ fHandReachMult;
 
-struct FUN_0088b850_shell
+struct GetHandReach_Class
 {
     void SetRefractionProperty();
 };
 
-// Calls FUN_006463e0 with the float value of originalRuntimeFloatSetting588.
+// Calls CalcWeaponReach with the float value of fHandReachMult.
 // @fnv 0x0088b850
+// src: GUESS 0x0088b850 (confidence: medium)
 // pdb: Actor::GetReach | Actor.obj | debug, object-file run extension, low
-void FUN_0088b850_shell::SetRefractionProperty()
+void GetHandReach_Class::SetRefractionProperty()
 {
-    CombatFormulas_CalcWeaponReach(originalRuntimeFloatSetting588.Float()->f);
+    CombatFormulas_CalcWeaponReach(fHandReachMult.Float()->f);
 }
 
-struct FUN_008c5330_shell
+struct ClearField4C_Class
 {
     void ClearField4C();
 };
 // @fnv 0x008c5330
-void FUN_008c5330_shell::ClearField4C()
+void ClearField4C_Class::ClearField4C()
 {
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x4c) = 0;
 }
 
-struct FUN_008d4a80_shell
+struct MapActorValue_Class
 {
     int Creature_MapActorValue(int);
 };
-struct FUN_00880580_shell
+struct GetActorValue_Class
 {
-    void FUN_00880580(int);
+    void GetActorValue(int);
     void Creature_GetActorValueI(int a);
 };
-// Calls FUN_008d4a80 on the object at this-0xa4 with a, then passes the result to FUN_00880580.
+// Calls MapActorValue on the object at this-0xa4 with a, then passes the result to GetActorValue.
 // @fnv 0x008d4840
 // src: COMMUNITY 0x008d4840
-void FUN_00880580_shell::Creature_GetActorValueI(int a)
+void GetActorValue_Class::Creature_GetActorValueI(int a)
 {
-    FUN_00880580(reinterpret_cast<FUN_008d4a80_shell*>(reinterpret_cast<char*>(this) - 0xa4)->Creature_MapActorValue(a));
+    GetActorValue(reinterpret_cast<MapActorValue_Class*>(reinterpret_cast<char*>(this) - 0xa4)->Creature_MapActorValue(a));
 }
 
-struct FUN_0094c490_t
+struct PlayerCharacter_GetGameActorValueF_Class
 {
     float PlayerCharacter_GetGameActorValueF(int param_1);
 };
@@ -1160,14 +1165,14 @@ struct FUN_0094c490_t
 // src: COMMUNITY 0x0094c490
 // pdb: PlayerCharacter::GetDamageModifier | PlayerCharacter.obj | debug, object-file run extension, low
 // pdb params: aiWhich
-float FUN_0094c490_t::PlayerCharacter_GetGameActorValueF(int param_1)
+float PlayerCharacter_GetGameActorValueF_Class::PlayerCharacter_GetGameActorValueF(int param_1)
 {
     return ((PlayerCharacter*)((char*)this - 0xA4))->GetActorValueModifierAmount(PlayerCharacter::DAMAGE, (ActorValue::Index)param_1);
 }
 
-namespace fnv_0094c4c0 {
+namespace fnv_PlayerCharacter_GetScriptActorValue {
 
-struct FUN_0094c4c0_t
+struct PlayerCharacter_GetScriptActorValue_Class
 {
     float PlayerCharacter_GetScriptActorValue(ActorValue::Index);
 };
@@ -1176,28 +1181,28 @@ struct FUN_0094c4c0_t
 // src: COMMUNITY 0x0094c4c0
 // pdb: PlayerCharacter::GetPermanentModifier | PlayerCharacter.obj | debug, object-file run extension, low
 // pdb params: aiWhich
-float FUN_0094c4c0_t::PlayerCharacter_GetScriptActorValue(ActorValue::Index aeActorValue)
+float PlayerCharacter_GetScriptActorValue_Class::PlayerCharacter_GetScriptActorValue(ActorValue::Index aeActorValue)
 {
     return ((PlayerCharacter*)((char*)this - 0xA4))->GetActorValueModifierAmount(PlayerCharacter::SCRIPTS, aeActorValue);
 }
-}  // namespace fnv_0094c4c0
+}  // namespace fnv_PlayerCharacter_GetScriptActorValue
 
-struct FUN_009b28a0_efx
+struct Explosion_efx
 {
     void* m_pEffectInstance;
     char pad[2];
     char f6;
 };
-struct FUN_009b28a0_node
+struct Explosion_node
 {
-    bool FUN_008256d0();
-    FUN_009b28a0_node* FUN_00726070();
-    FUN_009b28a0_efx** FUN_006815c0();
+    bool IsEmpty_Class_008256d0();
+    Explosion_node* BSstrcat_00726070();
+    Explosion_efx** GetItem_Class_006815c0();
 };
-struct FUN_009b28a0_t
+struct Explosion_View
 {
     char pad[0xa4];
-    FUN_009b28a0_node list;
+    Explosion_node list;
     unsigned int GetFieldC8();
     void SetSound(void*);
     unsigned int QUserData();
@@ -1205,22 +1210,22 @@ struct FUN_009b28a0_t
     void Explosion_CheckRefDeleted(unsigned int apDeletedRef);
 };
 // @fnv 0x009b28a0
-// src: XBOX_PDB 0x009b28a0
+// src: XBOX_DEBUG_PDB 0x009b28a0
 // pdb: Explosion::CheckRefDeleted | Explosion.obj | debug, upstream name already matches, high
 // pdb params: apDeletedRef
 // pdb locals: plist, pnext, ptarget
-void FUN_009b28a0_t::Explosion_CheckRefDeleted(unsigned int apDeletedRef)
+void Explosion_View::Explosion_CheckRefDeleted(unsigned int apDeletedRef)
 {
     if (GetFieldC8() == apDeletedRef)
         SetSound(0);
     if (QUserData() == apDeletedRef)
         BSFadeNode_SetUserData(0);
-    FUN_009b28a0_node* pNode = &list;
-    while (pNode && !pNode->FUN_008256d0())
+    Explosion_node* pNode = &list;
+    while (pNode && !pNode->IsEmpty_Class_008256d0())
     {
-        FUN_009b28a0_efx* peffect;
-        FUN_009b28a0_node* m_pActionSuccessor = pNode->FUN_00726070();
-        peffect = *pNode->FUN_006815c0();
+        Explosion_efx* peffect;
+        Explosion_node* m_pActionSuccessor = pNode->BSstrcat_00726070();
+        peffect = *pNode->GetItem_Class_006815c0();
         if (peffect && (unsigned int)peffect->m_pEffectInstance == apDeletedRef)
         {
             peffect->f6 = 1;
@@ -1428,45 +1433,45 @@ class MagicProcVt
     virtual void vfn_2f8();
 };
 
-struct FUN_006777b0_class
+struct TESPackage_View
 {
     void ComputePackageFlags(int arg);
-    void FUN_00826b90(int arg);
+    void SetMustComplete_00826b90(int arg);
 };
 
-class FUN_008985d0_shell : public MagicProcVt
+class Actor_View : public MagicProcVt
 {
   public:
     void Actor_EndMovement();
-    int FUN_00931850();
+    int GetCurrentProcessLevel_00931850();
     void Actor_InitiateMovementBlockedPackage();
 };
 
 // @fnv 0x008985d0
-// src: XBOX_PDB 0x008985d0
+// src: XBOX_RETAIL_PDB 0x008985d0
 // pdb: Actor::InitiateMovementBlockedPackage | Actor.obj | retail, upstream name already matches, high
 // pdb locals: ppack
-void FUN_008985d0_shell::Actor_InitiateMovementBlockedPackage()
+void Actor_View::Actor_InitiateMovementBlockedPackage()
 {
     Actor_EndMovement();
-    FUN_006777b0_class* p = (FUN_006777b0_class*)CreatePackageByType(0x24);
+    TESPackage_View* p = (TESPackage_View*)CreatePackageByType(0x24);
     p->ComputePackageFlags(0);
-    if (FUN_00931850() <= 1)
+    if (GetCurrentProcessLevel_00931850() <= 1)
     {
         vfn_2f4(p, 1, 1);
     }
     else
     {
-        p->FUN_00826b90(1);
+        p->SetMustComplete_00826b90(1);
         vfn_2f4(p, 0, 0);
     }
 }
 
-struct FUN_008c1de0_comp
+struct Actor_comp
 {
     int unk00;
 };
-struct FUN_008c1de0_mid : public TESForm
+struct Actor_mid : public TESForm
 {
     int unk18;
     int unk1C;
@@ -1475,46 +1480,46 @@ struct FUN_008c1de0_mid : public TESForm
     int unk28;
     int unk2C;
 };
-struct FUN_008c1de0_item : public FUN_008c1de0_mid, public FUN_008c1de0_comp
+struct Actor_item : public Actor_mid, public Actor_comp
 {
 };
 
-struct FUN_00815380_shell : public MagicCaster
+struct StartCast_Class : public MagicCaster
 {
     void TryCast(int);
 };
-struct ActorConsumeShell : public MobileObject, public FUN_00815380_shell
+struct ActorConsumeShell : public MobileObject, public StartCast_Class
 {
     void UseItemDirect(TESBoundObject* apfood, int pextra, int abNow);
     void UseAlchemyItem(AlchemyItem* apPotion, int pextra, int abNow);
     void Actor_CastAlchemy(MagicItem* apPotionIngredient, bool abLast);
 };
 
-struct FUN_008c1de0_player
+struct PlayerCharacter_player
 {
-    bool AddEatDrinkItem(FUN_008c1de0_comp* pComp);
+    bool AddEatDrinkItem(Actor_comp* pComp);
 };
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-class GlobalObject_0040c150
+class Setting_GlobalObject
 {
   public:
     const char* String();
 };
-extern GlobalObject_0040c150 g_011d39fc;
+extern Setting_GlobalObject sNoEatQuestItem;
 extern bool Script_SetActionFlag(TESForm* pForm, ExtraDataList* pExtra, unsigned int uiFlags);
 extern bool QueueUIMessage(const char* apText, int aiType, const char* apIcon, const char* apSound, float afTime,
                            bool abPriority);
-struct FUN_008c1de0_shell : public Actor
+struct Eat_Class : public Actor
 {
     void Actor_Eat(TESForm* apfood, ExtraDataList* pextra, bool abNow);
 };
 
 // @fnv 0x008c1de0
-// src: XBOX_PDB 0x008c1de0
+// src: XBOX_RETAIL_PDB 0x008c1de0
 // pdb: Actor::Eat | Actor_Magic.obj | retail, upstream name already matches, high
 // pdb params: apfood, pextra, abNow
 // pdb locals: peatspell, pmagobj
-void FUN_008c1de0_shell::Actor_Eat(TESForm* apfood, ExtraDataList* pextra, bool abNow)
+void Eat_Class::Actor_Eat(TESForm* apfood, ExtraDataList* pextra, bool abNow)
 {
     if (!apfood)
     {
@@ -1524,7 +1529,7 @@ void FUN_008c1de0_shell::Actor_Eat(TESForm* apfood, ExtraDataList* pextra, bool 
     {
         if (this == (Actor*)g_thePlayer)
         {
-            QueueUIMessage(g_011d39fc.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0,
+            QueueUIMessage(sNoEatQuestItem.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0,
                            2.0, false);
         }
         return;
@@ -1534,16 +1539,16 @@ void FUN_008c1de0_shell::Actor_Eat(TESForm* apfood, ExtraDataList* pextra, bool 
         Script_SetActionFlag(this, pextra, 2);
         Script_SetActionFlag(apfood, GetExtraData(), 2);
     }
-    FUN_008c1de0_comp* pComp = 0;
+    Actor_comp* pComp = 0;
     if (apfood->Unk_3B())
     {
-        FUN_008c1de0_item* pItemForm = (FUN_008c1de0_item*)apfood;
+        Actor_item* pItemForm = (Actor_item*)apfood;
         pComp = pItemForm;
     }
     if (this != (Actor*)g_thePlayer || abNow)
     {
         SetSelectedMagicItem((MagicItem*)pComp);
-        reinterpret_cast<FUN_00815380_shell*>(reinterpret_cast<char*>(this) + 0x88)->TryCast(0);
+        reinterpret_cast<StartCast_Class*>(reinterpret_cast<char*>(this) + 0x88)->TryCast(0);
         if (this != (Actor*)g_thePlayer)
         {
             RemoveItem(apfood, pextra, 1, 0, 0, 0, 0, 0, 1, 0);
@@ -1551,7 +1556,7 @@ void FUN_008c1de0_shell::Actor_Eat(TESForm* apfood, ExtraDataList* pextra, bool 
     }
     else
     {
-        if (((FUN_008c1de0_player*)g_thePlayer)->AddEatDrinkItem(pComp))
+        if (((PlayerCharacter_player*)g_thePlayer)->AddEatDrinkItem(pComp))
         {
             RemoveItem(apfood, pextra, 1, 0, 0, 0, 0, 0, 1, 0);
         }
@@ -1930,6 +1935,7 @@ class B8C4890Process
 
 // If m_pkProcess is set, forwards fValue to m_pkProcess->SetValue.
 // @fnv 0x008c4890
+// src: XBOX_DEBUG_PDB 0x008c4890
 // pdb: Actor::SetAlphaMult | Actor_Magic.obj | debug, call graph, high
 // pdb params: afAlpha
 void Actor::SetProcessValue(float afAlpha)
@@ -2353,32 +2359,32 @@ bool SummonOwner::Actor_CheckSummonedActor()
     return bDispelled5;
 }
 
-struct Item { int GetHavokWorldObjectCountInSceneGraph_0084e3a0(); };
+struct Item { int GetFormID_0084e3a0_2(); };
 struct Ref
 {
-    int FUN_004459e0(int);
+    int ItemChange_View(int);
 };
 struct Controller
 {
     void EquipPlayableObject(Item*, int);
-    Ref* TESObjectREFR_GetInventoryItem_00576260(Item*, int);
+    Ref* TESObjectREFR_GetInventoryItem(Item*, int);
     void PlayerCharacter_SetSelectedScroll(Item*);
     void PlayerCharacter_CastScroll(Item*, int);
 };
 // @fnv 0x0095e670
-// src: COMMUNITY 0x0095e670
+// src: XBOX_RETAIL_PDB 0x0095e670
 // pdb: PlayerCharacter::CastScroll | PlayerCharacter.obj | retail, upstream name already matches, high
 // pdb params: apScroll, apTarget
 // pdb locals: pscrollItem
 void Controller::PlayerCharacter_CastScroll(Item* apScroll, int apTarget)
 {
     EquipPlayableObject(apScroll, apTarget);
-    Ref* ref = TESObjectREFR_GetInventoryItem_00576260(apScroll, apScroll->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+    Ref* ref = TESObjectREFR_GetInventoryItem(apScroll, apScroll->GetFormID_0084e3a0_2());
     if (ref)
     {
         Ref* selectedRef = ref;
         Ref* activeRef = selectedRef;
-        activeRef ? activeRef->FUN_004459e0(1) : 0;
+        activeRef ? activeRef->ItemChange_View(1) : 0;
         PlayerCharacter_SetSelectedScroll(apScroll);
     }
     else
@@ -3463,26 +3469,26 @@ struct XProcVtbl17
     virtual void vfn_1cc(int, int, int, void*);
 };
 
-int __fastcall FUN_00401170(void*);
+int __fastcall GetFormType_00401170(void*);
 
-void* __fastcall FUN_0044ddc0(void*);
+void* __fastcall GetFlags_0044ddc0_2(void*);
 
 XForm17* __fastcall ExtraDataList_GetLevCreaOriginalBase(XExtraList17*);
 
-void* __fastcall FUN_00726070(void*);
+void* __fastcall BSstrcat_00726070(void*);
 
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
 
-XSingleton17* __cdecl FUN_004537b0();
+XSingleton17* __cdecl GetInstance_004537b0();
 
 void __cdecl Actor_RemovePickedUpObjectFromWorld(XRefr17*, bool);
 
 struct XForm17
 {
 
-    int FUN_00446390();
+    int GetWeaponType_00446390();
 
-    int FUN_004459e0(int);
+    int ItemChange_View(int);
 };
 
 struct XItem17
@@ -3496,13 +3502,13 @@ struct XItem17
 struct XNode17
 {
 
-    XItem17** FUN_006815c0();
+    XItem17** GetItem_Class_006815c0();
 
-    XNode17* FUN_00726070();
+    XNode17* BSstrcat_00726070();
 
-    void FUN_00470470();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 
-    int FUN_004702f0(int);
+    int scalar_deleting_dtor_Class(int);
 };
 
 struct XExtraList17
@@ -3520,7 +3526,7 @@ struct XRefr17 : public XRefrVtbl17
 
     XForm17* BGSSaveFormBuffer_GetForm();
 
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0(void*);
+    void* GetFormID_0084e3a0_2(void*);
 
     XForm17* TESObjectREFR_GetOwner();
 
@@ -3530,11 +3536,11 @@ struct XRefr17 : public XRefrVtbl17
 
     bool GetMaster();
 
-    int FUN_00484e60(int);
+    int TESForm_GetFile(int);
 
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool GetRefPersists_005653d0();
 
-    bool TESObjectREFR_GetAction_00572d30(int);
+    bool GetAction_00572d30(int);
 };
 
 struct XProc17 : public XProcVtbl17
@@ -3574,7 +3580,7 @@ struct XSingleton17
 struct XHigh17
 {
 
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 };
 
 struct XHost17 : public XHostVtbl17
@@ -3610,9 +3616,9 @@ struct XHost17 : public XHostVtbl17
 
     void PlayActorSound(void*, int, int);
 
-    XHigh17* FUN_008d8520();
+    XHigh17* BSShaderNoLightingProperty_GetBaseTexture();
 
-    void FUN_008bfa40(XRefr17*, int, int, int, XForm17*);
+    void Actor_StealAlarm(XRefr17*, int, int, int, XForm17*);
 
     bool Actor_IsInCombat();
 
@@ -3628,7 +3634,7 @@ struct XHost17 : public XHostVtbl17
 };
 
 // @fnv 0x00891e00
-// src: COMMUNITY 0x00891e00
+// src: XBOX_DEBUG_PDB 0x00891e00
 // pdb: Actor::PickUpObject | Actor.obj | debug, object-file gap fill, medium
 // pdb params: apobjREFR, aicount, abflag
 // pdb locals: eformType, pweapon, bdrawWeapon, bdeleteReference, pref, apactorlist, pTemp, apactor, pcompobj, pitem
@@ -3643,18 +3649,18 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
 
     XForm17* bound = pRefr != 0 ? pRefr->BGSSaveFormBuffer_GetForm() : 0;
 
-    int node = bound != 0 ? FUN_00401170(bound) : 0;
+    int node = bound != 0 ? GetFormType_00401170(bound) : 0;
 
-    XNode17* s = ((XGlob17*)&DAT_011e0e80)->ProcessLists_GetActorTargetinganObject(pRefr->GetHavokWorldObjectCountInSceneGraph_0084e3a0(this));
+    XNode17* s = ((XGlob17*)&g_processLists_011e0e80_2)->ProcessLists_GetActorTargetinganObject(pRefr->GetFormID_0084e3a0_2(this));
 
     XNode17* node2 = s;
 
     PlayActorSound(bound, 1, 0);
 
-    while (s != 0 && *s->FUN_006815c0() != 0)
+    while (s != 0 && *s->GetItem_Class_006815c0() != 0)
     {
 
-        XItem17* efx = *s->FUN_006815c0();
+        XItem17* efx = *s->GetItem_Class_006815c0();
 
         if (efx != 0 && efx->Actor_GetCurrentPackageTarget() == pRefr)
         {
@@ -3667,7 +3673,7 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
             efx->Actor_SetCurrentTarget(0);
         }
 
-        s = s->FUN_00726070();
+        s = s->BSstrcat_00726070();
     }
 
     {
@@ -3677,7 +3683,7 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
         if (node2 != 0)
         {
 
-            node2->FUN_00470470();
+            node2->BSSimpleList_VATS_COMMAND_RemoveAll();
 
             XNode17* val;
 
@@ -3685,16 +3691,16 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
 
             XNode17* t2 = val;
 
-            t2 != 0 ? t2->FUN_004702f0(1) : 0;
+            t2 != 0 ? t2->scalar_deleting_dtor_Class(1) : 0;
         }
 
         if (vfn_218())
         {
 
-            if (pRefr->TESObjectREFR_GetOwner() != 0 && !pRefr->TESObjectREFR_IsAnOwner(this, true) && FUN_008d8520()->FUN_0045cd60() == 0)
+            if (pRefr->TESObjectREFR_GetOwner() != 0 && !pRefr->TESObjectREFR_IsAnOwner(this, true) && BSShaderNoLightingProperty_GetBaseTexture()->GetNext_0045cd60() == 0)
             {
 
-                FUN_008bfa40(pRefr, (int)bound, iCount, 0, pRefr->TESObjectREFR_GetOwner());
+                Actor_StealAlarm(pRefr, (int)bound, iCount, 0, pRefr->TESObjectREFR_GetOwner());
 
                 if (Actor_IsInCombat() && this != (XHost17*)g_thePlayer)
                 {
@@ -3725,7 +3731,7 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
 
         t4 = 0;
 
-        switch (FUN_00401170(pRefr->BGSSaveFormBuffer_GetForm()))
+        switch (GetFormType_00401170(pRefr->BGSSaveFormBuffer_GetForm()))
         {
 
         case 41:
@@ -3735,7 +3741,7 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
             if ((int)pRefr->BSFile_GetDevice()->ExtraDataList_GetCount() < 1)
             {
 
-                iCount = FUN_00401170(&((XAmmoFields17*)pRefr->BGSSaveFormBuffer_GetForm())->count);
+                iCount = GetFormType_00401170(&((XAmmoFields17*)pRefr->BGSSaveFormBuffer_GetForm())->count);
             }
 
             break;
@@ -3744,13 +3750,13 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
 
             t4 = pRefr->BGSSaveFormBuffer_GetForm();
 
-            if (((XForm17*)t4)->FUN_00446390() == 10 || ((XForm17*)t4)->FUN_00446390() == 11)
+            if (((XForm17*)t4)->GetWeaponType_00446390() == 10 || ((XForm17*)t4)->GetWeaponType_00446390() == 11)
             {
 
                 if (m_pBaseProcess->vfn_14c() != 0)
                 {
 
-                    if (t4 == FUN_0044ddc0(m_pBaseProcess->vfn_14c()))
+                    if (t4 == GetFlags_0044ddc0_2(m_pBaseProcess->vfn_14c()))
                     {
 
                         if (IsWeaponDrawn())
@@ -3769,7 +3775,7 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
 
         flag1 = false;
 
-        if (pRefr->GetMaster() || pRefr->FUN_00484e60(-1) != 0 || pRefr->TESObjectREFR_GetRefPersists_005653d0())
+        if (pRefr->GetMaster() || pRefr->TESForm_GetFile(-1) != 0 || pRefr->GetRefPersists_005653d0())
         {
 
             TESObjectREFR_AddReferenceItem(pRefr, iCount, a2, false);
@@ -3777,7 +3783,7 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
         else
         {
 
-            if (pRefr->TESObjectREFR_GetAction_00572d30(2) || pRefr->vfn_224())
+            if (pRefr->GetAction_00572d30(2) || pRefr->vfn_224())
             {
 
                 TESObjectREFR_AddReferenceItem(pRefr, iCount, false, false);
@@ -3799,20 +3805,20 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
             m_pBaseProcess->vfn_1cc(1, vfn_1e8(), vfn_1e4(), this);
         }
 
-        if (m_pBaseProcess->vfn_14c() == 0 || FUN_00726070(m_pBaseProcess->vfn_14c()) == 0)
+        if (m_pBaseProcess->vfn_14c() == 0 || BSstrcat_00726070(m_pBaseProcess->vfn_14c()) == 0)
         {
 
             if (m_pBaseProcess->vfn_148() != 0)
             {
 
-                if (bound == ((XWeap17*)FUN_0044ddc0(m_pBaseProcess->vfn_148()))->TESObjectWEAP_GetCurrentAmmo(this))
+                if (bound == ((XWeap17*)GetFlags_0044ddc0_2(m_pBaseProcess->vfn_148()))->TESObjectWEAP_GetCurrentAmmo(this))
                 {
 
-                    if (((XDbl17*)FUN_0044ddc0(m_pBaseProcess->vfn_148()))
+                    if (((XDbl17*)GetFlags_0044ddc0_2(m_pBaseProcess->vfn_148()))
                             ->GetAmmoRegenRate(((XW17*)m_pBaseProcess->vfn_148())->HasEffect(6)) <= 0.0)
                     {
 
-                        vfn_3ec(FUN_0044ddc0(m_pBaseProcess->vfn_148()), IsWeaponDrawn(),
+                        vfn_3ec(GetFlags_0044ddc0_2(m_pBaseProcess->vfn_148()), IsWeaponDrawn(),
                                 ((XW17*)m_pBaseProcess->vfn_148())->HasEffect(2), 0);
                     }
                 }
@@ -3837,19 +3843,19 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
             if (bo != 0)
             {
 
-                bo2 = FUN_0044ddc0(bo);
+                bo2 = GetFlags_0044ddc0_2(bo);
 
                 if (Actor_CanUseWeapon(bo2, 1))
                 {
 
-                    Actor_QueueEquipObject(FUN_0044ddc0(bo), 1, 0, 1, 0, 1);
+                    Actor_QueueEquipObject(GetFlags_0044ddc0_2(bo), 1, 0, 1, 0, 1);
                 }
 
                 XForm17* t3 = bo;
 
                 XForm17* pRef2 = t3;
 
-                pRef2 != 0 ? pRef2->FUN_004459e0(1) : 0;
+                pRef2 != 0 ? pRef2->ItemChange_View(1) : 0;
             }
         }
 
@@ -3858,7 +3864,7 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
         if (AILinearTaskThreadManager_ShouldQueue3DTask())
         {
 
-            FUN_004537b0()->TaskQueueInterface_QueuePickedUpObjectRemoval(pRefr, flag1);
+            GetInstance_004537b0()->TaskQueueInterface_QueuePickedUpObjectRemoval(pRefr, flag1);
         }
         else
         {
@@ -3870,13 +3876,13 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
 
 #include "../../../include/PACKAGE_PROCEDURE_TYPE.h"
 
-struct FUN_00670b30
+struct Release_Class
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00670b30();
-    ~FUN_00670b30();
+    Release_Class();
+    ~Release_Class();
     void PackageLocation_SetLocReference(void*);
 };
 
@@ -4390,7 +4396,7 @@ struct ActorVtbl2f4
     virtual void v2f4(TESPackage*, bool, bool);
 };
 
-struct FUN_008a75a0_shell : public Actor
+struct InitiateGetUpPackage_Class : public Actor
 {
     BaseProcessExt* GetCurrentAIProcess() const;
     bool Actor_IsRestrained();
@@ -4399,9 +4405,10 @@ struct FUN_008a75a0_shell : public Actor
 };
 
 // @fnv 0x008a75a0
+// src: XBOX_DEBUG_PDB 0x008a75a0
 // pdb: Actor::InitiateGetUpPackage | Actor.obj | debug, call graph, medium
 // pdb locals: pPack, ploc, ppack
-void FUN_008a75a0_shell::EnsurePackage26()
+void InitiateGetUpPackage_Class::EnsurePackage26()
 {
     TESPackage* pPkg = GetCurrentAIProcess()->v27c();
     if (Actor_IsRestrained() || Actor_IsUnConscious() || (pPkg && pPkg->GetPackType() == (PTYPE)26))
@@ -4417,7 +4424,7 @@ void FUN_008a75a0_shell::EnsurePackage26()
     pNewPkg3->SetPackageType(26);
     pNewPkg3->SetMustReachLocation(false);
     pNewPkg3->SetMustComplete(true);
-    FUN_00670b30* pLoc = new FUN_00670b30();
+    Release_Class* pLoc = new Release_Class();
     pLoc->PackageLocation_SetLocReference(this);
     pNewPkg3->SetPackageLocation((LocationDescriptor*)pLoc);
     delete pLoc;
@@ -4518,7 +4525,7 @@ void ScrollCastingMethods::CastScroll(Object8C1* pkObject, int iCount)
     }
 }
 
-struct FUN_008c1f80_caster
+struct Actor_caster
 {
     virtual void c00();
     virtual void c04();
@@ -4536,11 +4543,11 @@ struct FUN_008c1f80_caster
     virtual void c34();
     virtual void c38();
     virtual void c3c();
-    virtual void SetActiveItem(FUN_008c1de0_comp* pItem);
+    virtual void SetActiveItem(Actor_comp* pItem);
     int unk04;
     int unk08;
 };
-struct FUN_008c1f80_shell
+struct DrinkPotion_Class
 {
     virtual void v000();
     virtual void v004();
@@ -4672,14 +4679,15 @@ struct FUN_008c1f80_shell
     int unk7C;
     int unk80;
     int unk84;
-    FUN_008c1f80_caster caster;
-    bool EquipItemWithCaster(FUN_008c1de0_item* apPotion, int pextra, bool abNow);
+    Actor_caster caster;
+    bool EquipItemWithCaster(Actor_item* apPotion, int pextra, bool abNow);
 };
 // @fnv 0x008c1f80
+// src: XBOX_RETAIL_PDB 0x008c1f80
 // pdb: Actor::DrinkPotion | Actor_Magic.obj | retail, call graph (shared callers), high
 // pdb params: apPotion, pextra, abNow
 // pdb locals: bconsumed
-bool FUN_008c1f80_shell::EquipItemWithCaster(FUN_008c1de0_item* apPotion, int pextra, bool abNow)
+bool DrinkPotion_Class::EquipItemWithCaster(Actor_item* apPotion, int pextra, bool abNow)
 {
     if (!apPotion)
         return false;
@@ -4687,33 +4695,33 @@ bool FUN_008c1f80_shell::EquipItemWithCaster(FUN_008c1de0_item* apPotion, int pe
     if ((void*)this != (void*)g_thePlayer || abNow)
     {
         caster.SetActiveItem(apPotion);
-        ((FUN_00815380_shell*)&caster)->TryCast(0);
+        ((StartCast_Class*)&caster)->TryCast(0);
         if ((void*)this != (void*)g_thePlayer)
             EquipItem(apPotion, pextra, true, false, false, false, false, false, true, false);
     }
     else
     {
-        bResult = ((FUN_008c1de0_player*)g_thePlayer)->AddEatDrinkItem(apPotion);
+        bResult = ((PlayerCharacter_player*)g_thePlayer)->AddEatDrinkItem(apPotion);
         if (bResult)
             EquipItem(apPotion, pextra, true, false, false, false, false, false, true, false);
     }
     return bResult;
 }
 
-struct FUN_008c2b60_node
+struct Actor_node
 {
-    FUN_008c2b60_node* FUN_00726070();
-    SpellItem** FUN_006815c0();
+    Actor_node* BSstrcat_00726070();
+    SpellItem** GetItem_Class_006815c0();
 };
-FUN_008c2b60_node* __fastcall FUN_00717e50(void* apList);
+Actor_node* __fastcall GetPosition_00717e50(void* apList);
 
-struct FUN_008c2e30_spell
+struct SpellItem_spell
 {
     bool ContainsAnyFlag_Thunk();
 };
 
 
-struct FUN_008c2b60_vtbl
+struct Actor_vtbl
 {
     virtual void v000();
     virtual void v001();
@@ -4941,9 +4949,9 @@ struct FUN_008c2b60_vtbl
     virtual TESRace* v223();
 };
 
-struct FUN_008c2b60_shell : public Actor
+struct DispelPermanentMagic_Class : public Actor
 {
-    TESRace* FUN_008c2b60_race();
+    TESRace* DispelPermanentMagic_race();
     void Actor_DispelPermanentMagic();
 };
 
@@ -4951,32 +4959,32 @@ struct FUN_008c2b60_shell : public Actor
 // src: XBOX_RETAIL_PDB 0x008c2b60
 // pdb: Actor::DispelPermanentMagic | Actor_Magic.obj | retail, call graph (shared callers), high
 // pdb locals: pinventory, peveryActorAbility, pspells, pspell, i, pitem, penchantment, penchantable
-void FUN_008c2b60_shell::Actor_DispelPermanentMagic()
+void DispelPermanentMagic_Class::Actor_DispelPermanentMagic()
 {
-    FUN_008c2b60_node* pNode2 = FUN_00717e50((char*)GetActorBase() + offsetof(TESActorBase, spellList) - offsetof(TESSpellList, spellList));
+    Actor_node* pNode2 = GetPosition_00717e50((char*)GetActorBase() + offsetof(TESActorBase, spellList) - offsetof(TESSpellList, spellList));
     while (pNode2)
     {
-        SpellItem* pSpell_2 = *pNode2->FUN_006815c0();
-        if (pSpell_2 && MagicSystem_IsSpellTypePermanent((int)pSpell_2->GetSpellType()) && !((FUN_008c2e30_spell*)pSpell_2)->ContainsAnyFlag_Thunk())
-            ((MagicTarget*)((char*)this + 0x94))->FUN_00824400(pSpell_2, 0, 0);
-        pNode2 = pNode2->FUN_00726070();
+        SpellItem* pSpell_2 = *pNode2->GetItem_Class_006815c0();
+        if (pSpell_2 && MagicSystem_IsSpellTypePermanent((int)pSpell_2->GetSpellType()) && !((SpellItem_spell*)pSpell_2)->ContainsAnyFlag_Thunk())
+            ((MagicTarget*)((char*)this + 0x94))->Dispel_00824400(pSpell_2, 0, 0);
+        pNode2 = pNode2->BSstrcat_00726070();
     }
 
-    pNode2 = ((FUN_008c2b60_vtbl*)this)->v223() ? FUN_00717e50((char*)((FUN_008c2b60_vtbl*)this)->v223() + offsetof(TESRace, spellList) - offsetof(TESSpellList, spellList)) : 0;
+    pNode2 = ((Actor_vtbl*)this)->v223() ? GetPosition_00717e50((char*)((Actor_vtbl*)this)->v223() + offsetof(TESRace, spellList) - offsetof(TESSpellList, spellList)) : 0;
     while (pNode2)
     {
-        SpellItem* _pRaceSpell = *pNode2->FUN_006815c0();
+        SpellItem* _pRaceSpell = *pNode2->GetItem_Class_006815c0();
         if (_pRaceSpell && MagicSystem_IsSpellTypePermanent((int)_pRaceSpell->GetSpellType()))
-            ((MagicTarget*)((char*)this + 0x94))->FUN_00824400(_pRaceSpell, 0, 0);
-        pNode2 = pNode2->FUN_00726070();
+            ((MagicTarget*)((char*)this + 0x94))->Dispel_00824400(_pRaceSpell, 0, 0);
+        pNode2 = pNode2->BSstrcat_00726070();
     }
 
     InventoryChanges* pChanges = InventoryChanges::GetOrAddInventoryChanges(this);
     for (unsigned int i_ = 0; i_ < 5; i_++)
     {
-        InventoryStackRecord* pItemCur = pChanges->GetInventoryEntryData(DAT_011a337c[i_], false);
+        InventoryStackRecord* pItemCur = pChanges->GetInventoryEntryData(g_aePermanentMagicBipedSlots[i_], false);
         TESEnchantableForm* pEnchantable = pItemCur ? dynamic_cast<TESEnchantableForm*>(pItemCur->GetObject()) : 0;
-        FUN_008c2b60_node* pEnchantmentItem = pEnchantable ? (FUN_008c2b60_node*)pEnchantable->FUN_00726070() : 0;
+        Actor_node* pEnchantmentItem = pEnchantable ? (Actor_node*)pEnchantable->BSstrcat_00726070() : 0;
         if (pEnchantmentItem)
             ((MagicTarget*)((char*)this + 0x94))->RemoveSpellStub((TESBoundObject*)(MagicItem*)pItemCur->GetObject(), false);
         delete pItemCur;
@@ -4987,7 +4995,7 @@ void FUN_008c2b60_shell::Actor_DispelPermanentMagic()
     {
         SpellItem* pAddiction = dynamic_cast<SpellItem*>(pFormCur);
         if (pAddiction && MagicSystem_IsSpellTypePermanent((int)pAddiction->GetSpellType()))
-            ((MagicTarget*)((char*)this + 0x94))->FUN_00824400(pAddiction, 0, 0);
+            ((MagicTarget*)((char*)this + 0x94))->Dispel_00824400(pAddiction, 0, 0);
     }
 }
 
@@ -4999,6 +5007,7 @@ struct ActorAddSpell : public MobileObject, public MagicCaster, public MagicTarg
 };
 
 // @fnv 0x008c32f0
+// src: XBOX_RETAIL_PDB 0x008c32f0
 // pdb: Actor::AddSpell | Actor_Magic.obj | retail, call graph, high
 // pdb params: apSpellIn
 // pdb locals: bresult
@@ -5041,7 +5050,7 @@ void PermanentMagicMethods::Actor_UnloadPermanentMagic()
     {
         SpellItem* pkSpell = (SpellItem*)pkIter->GetItem();
         if (pkSpell && TESSpellList::RemoveSpell((BSFileEntry*)pkSpell->GetSpellType()))
-            pkSpell->FUN_0040b800(true);
+            pkSpell->Unload_0040b800(true);
         pkIter = pkIter->GetNext();
     }
     pkIter = reinterpret_cast<Actor*>(this)->GetRace() ? reinterpret_cast<ActorMagicSpellListMethods*>(
@@ -5050,17 +5059,17 @@ void PermanentMagicMethods::Actor_UnloadPermanentMagic()
     {
         SpellItem* pkRaceSpell = (SpellItem*)pkIter->GetItem();
         if (pkRaceSpell && TESSpellList::RemoveSpell((BSFileEntry*)pkRaceSpell->GetSpellType()))
-            pkRaceSpell->FUN_0040b800(true);
+            pkRaceSpell->Unload_0040b800(true);
         pkIter = pkIter->GetNext();
     }
     InventoryChanges* pkInvChanges = InventoryChanges::GetOrAddInventoryChanges(reinterpret_cast<Actor*>(this));
     for (unsigned int i = 0; i < 5; i++)
     {
-        InventoryStackRecord* pkWorn = pkInvChanges->GetInventoryEntryData(DAT_011a337c[i], false);
+        InventoryStackRecord* pkWorn = pkInvChanges->GetInventoryEntryData(g_aePermanentMagicBipedSlots[i], false);
         TESEnchantableForm* pkEnchantable = pkWorn ? dynamic_cast<TESEnchantableForm*>(pkWorn->GetObject()) : 0;
-        SpellItem* pkEnchForm = pkEnchantable ? (SpellItem*)pkEnchantable->FUN_00726070() : 0;
+        SpellItem* pkEnchForm = pkEnchantable ? (SpellItem*)pkEnchantable->BSstrcat_00726070() : 0;
         if (pkEnchForm)
-            pkEnchForm->FUN_0040b800(true);
+            pkEnchForm->Unload_0040b800(true);
         delete pkWorn;
     }
     TESForm* pkForm = BGSDefaultObjectManager::GetDefaultObjectByIndex(0x13);
@@ -5068,7 +5077,7 @@ void PermanentMagicMethods::Actor_UnloadPermanentMagic()
     {
         SpellItem* pkDefaultSpell = (SpellItem*)dynamic_cast<SpellItem*>(pkForm);
         if (pkDefaultSpell && TESSpellList::RemoveSpell((BSFileEntry*)pkDefaultSpell->GetSpellType()))
-            pkDefaultSpell->FUN_0040b800(false);
+            pkDefaultSpell->Unload_0040b800(false);
     }
 }
 
@@ -5080,7 +5089,7 @@ struct Manager8c37
 class NiRTTI;
 NiFixedString* __cdecl get_g_SpecialIdle_Cast();
 void* __cdecl NiObject_DynamicCast(const NiRTTI* pkRTTI, void* pkTimeCtrl);
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI controllerType_011f36ac;
 
 struct Node8c37
 {
@@ -5147,13 +5156,13 @@ struct Node8c37
     virtual void RemoveChildAt(unsigned int uiIndex);
     unsigned int NiNode_GetChildCount();
     void NiNode_RemoveAllChildren();
-    unsigned int FUN_0043b480();
-    NiAVObject* FUN_0043b4a0(unsigned int i);
+    unsigned int GetArrayCount();
+    NiAVObject* NiNode_GetAt(unsigned int i);
 };
 
 struct AnimSeq8c37
 {
-    int FUN_008041a0();
+    int GetState_008041a0();
 };
 
 struct AnimData8c37
@@ -5192,13 +5201,13 @@ void Actor::UpdateActorEffectState()
         {
             bool bAlt = false;
             AnimSeq8c37* pkSeq = pkAnimData->Animation_GetCurrentSequence(bAlt ? 4 : 2);
-            if (pkSeq && pkSeq->FUN_008041a0() == 1)
+            if (pkSeq && pkSeq->GetState_008041a0() == 1)
                 bFound = true;
         }
         else
         {
             AnimSeq8c37* pkSeq2 = pkAnimData->Animation_GetCurrentSequence(2);
-            if (pkSeq2 && pkSeq2->FUN_008041a0() == 1)
+            if (pkSeq2 && pkSeq2->GetState_008041a0() == 1)
                 bFound = true;
         }
     }
@@ -5212,13 +5221,13 @@ void Actor::UpdateActorEffectState()
     {
         if (!bFound)
             pkGroupNode->NiNode_RemoveAllChildren();
-        for (unsigned int i = 0; i < pkGroupNode->FUN_0043b480(); i++)
+        for (unsigned int i = 0; i < pkGroupNode->GetArrayCount(); i++)
         {
-            NiAVObject* pkElem = pkGroupNode->FUN_0043b4a0(i);
+            NiAVObject* pkElem = pkGroupNode->NiNode_GetAt(i);
             void* pkTimeCtrl = pkElem ? pkElem->GetControllers() : 0;
-            Manager8c37* pkManager = pkTimeCtrl ? (Manager8c37*)NiObject_DynamicCast(&DAT_011f36ac, pkTimeCtrl) : 0;
+            Manager8c37* pkManager = pkTimeCtrl ? (Manager8c37*)NiObject_DynamicCast(&controllerType_011f36ac, pkTimeCtrl) : 0;
             NiControllerSequence* pkSequence = pkManager ? pkManager->NiControllerManager_GetSequenceByName(get_g_SpecialIdle_Cast()) : 0;
-            if (pkSequence && pkSequence->NiControllerSequence_GetLastTime() > pkSequence->GetEndKeyTime_00508100())
+            if (pkSequence && pkSequence->NiControllerSequence_GetLastTime() > pkSequence->GetEndTime())
                 pkGroupNode->RemoveChildAt(i);
         }
     }
@@ -5231,17 +5240,17 @@ class NiRTTI;
 struct Manager8c39
 {
     NiControllerSequence* NiControllerManager_GetSequenceByName(NiFixedString* pkName);
-    void FUN_0048fef0(float fEaseOutTime);
-    void FUN_0047aab0(NiControllerSequence* pkSequence, int iPriority, int iStartOver, float fWeight, float fEaseIn,
+    void DeactivateAll(float fEaseOutTime);
+    void ActivateSequence(NiControllerSequence* pkSequence, int iPriority, int iStartOver, float fWeight, float fEaseIn,
                       int iTimeSync);
-    void FUN_0047aa40(bool bCumulative);
+    void SetActive(bool bCumulative);
 };
 
 static const float s_fMaxTime = 3.402823466e+38F;
 
 NiFixedString* __cdecl get_g_SpecialIdle_Cast();
 void* __cdecl NiObject_DynamicCast(const NiRTTI* pkRTTI, void* pkObject);
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI controllerType_011f36ac;
 
 struct Node8c39
 {
@@ -5306,12 +5315,12 @@ struct Node8c39
 
 struct LightData8c39
 {
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* GetFormID_0084e3a0_2();
 };
 
 struct SoundFile8c39
 {
-    unsigned int FUN_0048cee0();
+    unsigned int GetModelLength();
 };
 
 struct Effect8c39
@@ -5324,10 +5333,10 @@ struct Effect8c39
 NiAVObject* __cdecl MagicProjectile_Clone3D(Effect8c39* apAVEffect);
 bool __cdecl Main_GetSceneIsComplex();
 
-struct FUN_0081bf80
+struct MagicLight
 {
-    FUN_0081bf80(void* pkLightData, Node8c39* pkMagicNode);
-    ~FUN_0081bf80();
+    MagicLight(void* pkLightData, Node8c39* pkMagicNode);
+    ~MagicLight();
     void MagicLight_Fade(bool bFade, float fDuration);
     void MagicLight_Update(float afDelta);
     int m_kNextStreamField[7];
@@ -5347,8 +5356,8 @@ void CastingArtMethods::Actor_AttachCastingArt(void* apSpell)
     Effect8c39* pkEffect = 0;
     if (apSpell)
     {
-        pkEffect = (Effect8c39*)reinterpret_cast<MagicItem*>(apSpell)->FUN_0040a300(0);
-        if (pkEffect && pkEffect->m_kSound.FUN_0048cee0() > 0)
+        pkEffect = (Effect8c39*)reinterpret_cast<MagicItem*>(apSpell)->MagicItem_GetAVEffect(0);
+        if (pkEffect && pkEffect->m_kSound.GetModelLength() > 0)
             pkModel = MagicProjectile_Clone3D(pkEffect);
     }
     Node8c39* pkMagicNode = reinterpret_cast<Node8c39*>(reinterpret_cast<Actor*>(this)->GetMagicNode());
@@ -5359,48 +5368,48 @@ void CastingArtMethods::Actor_AttachCastingArt(void* apSpell)
         if (pkEffect->EffectSetting_GetLight() && !Main_GetSceneIsComplex())
         {
             if (reinterpret_cast<Actor*>(this)->apTargetLight)
-                delete reinterpret_cast<FUN_0081bf80*>(reinterpret_cast<Actor*>(this)->apTargetLight);
+                delete reinterpret_cast<MagicLight*>(reinterpret_cast<Actor*>(this)->apTargetLight);
             reinterpret_cast<Actor*>(this)->apTargetLight = 0;
-            FUN_0081bf80* pkLight = new FUN_0081bf80(pkEffect->EffectSetting_GetLight()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), pkMagicNode);
+            MagicLight* pkLight = new MagicLight(pkEffect->EffectSetting_GetLight()->GetFormID_0084e3a0_2(), pkMagicNode);
             reinterpret_cast<Actor*>(this)->SetMagicLight(reinterpret_cast<MagicEffectCollection*>(pkLight));
         }
         void* pkControl = pkModel->GetControllers();
-        Manager8c39* pkManager = (Manager8c39*)NiObject_DynamicCast(&DAT_011f36ac, pkControl);
+        Manager8c39* pkManager = (Manager8c39*)NiObject_DynamicCast(&controllerType_011f36ac, pkControl);
         NiControllerSequence* pkSequence = pkManager ? pkManager->NiControllerManager_GetSequenceByName(get_g_SpecialIdle_Cast()) : 0;
         if (pkSequence)
         {
-            pkManager->FUN_0048fef0(0.0f);
-            pkManager->FUN_0047aab0(pkSequence, 0, 0, 1.0f, 0.0f, 0);
-            pkManager->FUN_0047aa40(true);
+            pkManager->DeactivateAll(0.0f);
+            pkManager->ActivateSequence(pkSequence, 0, 0, 1.0f, 0.0f, 0);
+            pkManager->SetActive(true);
             pkSequence->PathingLOSGridMap_SetSightRadius(-s_fMaxTime);
             if (reinterpret_cast<Actor*>(this)->apTargetLight)
-                reinterpret_cast<FUN_0081bf80*>(reinterpret_cast<Actor*>(this)->apTargetLight)->MagicLight_Fade(true, pkSequence->GetEndKeyTime_00508100() * 0.75);
+                reinterpret_cast<MagicLight*>(reinterpret_cast<Actor*>(this)->apTargetLight)->MagicLight_Fade(true, pkSequence->GetEndTime() * 0.75);
         }
         if (reinterpret_cast<Actor*>(this)->apTargetLight)
-            reinterpret_cast<FUN_0081bf80*>(reinterpret_cast<Actor*>(this)->apTargetLight)->MagicLight_Update(0.0f);
+            reinterpret_cast<MagicLight*>(reinterpret_cast<Actor*>(this)->apTargetLight)->MagicLight_Update(0.0f);
     }
 }
 
-extern "C" char DAT_011dea3c;
-extern "C" char DAT_011d2f40;
-extern "C" char DAT_011d4b7c;
-extern "C" char DAT_011d3ebc;
-extern "C" char DAT_011d4fd8;
-extern "C" char DAT_0104bfe8;
-extern "C" char DAT_0103a830;
-extern "C" char DAT_01012058;
+extern "C" char g_thePlayer_011dea3c_2;
+extern "C" char sDehydrationIncrease;
+extern "C" char sDehydrationDecrease;
+extern "C" char sRadiationSick;
+extern "C" char sDehydrationNotSick;
+extern "C" char str_InterfaceIconsMessageIconsGlow;
+extern "C" char str_InterfaceIconsMessageIconsGlow_0103a830;
+extern "C" char kItemNameFormat;
 
 struct Stage5610
 {
-    static Stage5610* FUN_004018b0(float);
-    SpellItem* FUN_00441110();
+    static Stage5610* FindStage(float);
+    SpellItem* GetMinLevel_00441110();
 };
 
 struct UI5610
 {
     static bool DispatchMessageToSink(const char*, int, const char*, const char*, float, bool);
 };
-extern "C" int FUN_00ec623a(char*, const char*, ...);
+extern "C" int sprintf_00ec623a(char*, const char*, ...);
 struct Owner5610
 {
     static void UpdateStageChange(void*, int, float, float);
@@ -5413,57 +5422,57 @@ void Owner5610::UpdateStageChange(void* apActor, int aiValueIndex, float oldValu
     if (!actor || !actor->IsPlayerRef())
         return;
     float current = ((ActorValueOwner*)((char*)actor + 0xa4))->GetCurrentActorValue((ActorValue::Index)aiValueIndex);
-    Stage5610* oldStage = Stage5610::FUN_004018b0(oldValue);
-    Stage5610* newStage = Stage5610::FUN_004018b0(current);
+    Stage5610* oldStage = Stage5610::FindStage(oldValue);
+    Stage5610* newStage = Stage5610::FindStage(current);
     if (oldStage != newStage)
     {
         if (oldStage)
-            ((MagicTarget*)((char*)actor + 0x94))->FUN_00824400(oldStage->FUN_00441110(), 0, 0);
+            ((MagicTarget*)((char*)actor + 0x94))->Dispel_00824400(oldStage->GetMinLevel_00441110(), 0, 0);
         if (newStage)
-            ((MagicCaster*)((char*)actor + 0x88))->CastSpellAtLocation(newStage->FUN_00441110(), false);
-        if (actor == *(Actor**)&DAT_011dea3c)
+            ((MagicCaster*)((char*)actor + 0x88))->CastSpellAtLocation(newStage->GetMinLevel_00441110(), false);
+        if (actor == *(Actor**)&g_thePlayer_011dea3c_2)
         {
             char buffer[256];
             if (delta > 0.0)
             {
-                FUN_00ec623a(buffer, ((Setting*)&DAT_011d2f40)->FUN_00403df0());
-                UI5610::DispatchMessageToSink(buffer, 0, &DAT_0104bfe8, 0, 2.0f, false);
+                sprintf_00ec623a(buffer, ((Setting*)&sDehydrationIncrease)->String_00403df0());
+                UI5610::DispatchMessageToSink(buffer, 0, &str_InterfaceIconsMessageIconsGlow, 0, 2.0f, false);
             }
             else
             {
-                FUN_00ec623a(buffer, ((Setting*)&DAT_011d4b7c)->FUN_00403df0());
-                UI5610::DispatchMessageToSink(buffer, 0, &DAT_0103a830, 0, 2.0f, false);
+                sprintf_00ec623a(buffer, ((Setting*)&sDehydrationDecrease)->String_00403df0());
+                UI5610::DispatchMessageToSink(buffer, 0, &str_InterfaceIconsMessageIconsGlow_0103a830, 0, 2.0f, false);
             }
             if (newStage)
             {
-                FUN_00ec623a(buffer, &DAT_01012058, ((Setting*)&DAT_011d3ebc)->FUN_00403df0(),
-                             ((MagicItem*)((char*)newStage->FUN_00441110() + 0x18))->TESModel_GetModel());
-                UI5610::DispatchMessageToSink(buffer, 0, &DAT_0104bfe8, 0, 2.0f, false);
+                sprintf_00ec623a(buffer, &kItemNameFormat, ((Setting*)&sRadiationSick)->String_00403df0(),
+                             ((MagicItem*)((char*)newStage->GetMinLevel_00441110() + 0x18))->TESModel_GetModel());
+                UI5610::DispatchMessageToSink(buffer, 0, &str_InterfaceIconsMessageIconsGlow, 0, 2.0f, false);
             }
             else
             {
-                FUN_00ec623a(buffer, ((Setting*)&DAT_011d4fd8)->FUN_00403df0());
-                UI5610::DispatchMessageToSink(buffer, 0, &DAT_0103a830, 0, 2.0f, false);
+                sprintf_00ec623a(buffer, ((Setting*)&sDehydrationNotSick)->String_00403df0());
+                UI5610::DispatchMessageToSink(buffer, 0, &str_InterfaceIconsMessageIconsGlow_0103a830, 0, 2.0f, false);
             }
-            ((MagicTarget*)((char*)actor + 0x94))->FUN_00823c40(0.0f);
+            ((MagicTarget*)((char*)actor + 0x94))->MagicTarget_UpdateTarget(0.0f);
         }
     }
 }
 
 struct Stage5890
 {
-    SpellItem* FUN_00441110();
+    SpellItem* GetMinLevel_00441110();
 };
 Stage5890* __cdecl FindHungerStage(float);
 
-extern "C" char DAT_011dea3c;
-extern "C" char DAT_011d1fd4;
-extern "C" char DAT_011d4c6c;
-extern "C" char DAT_011d3ebc;
-extern "C" char DAT_011d3a14;
-extern "C" char DAT_0104bfe8;
-extern "C" char DAT_0103a830;
-extern "C" char DAT_01012058;
+extern "C" char g_thePlayer_011dea3c_2;
+extern "C" char sHungerIncrease;
+extern "C" char sHungerDecrease;
+extern "C" char sRadiationSick;
+extern "C" char sHungerNotSick;
+extern "C" char str_InterfaceIconsMessageIconsGlow;
+extern "C" char str_InterfaceIconsMessageIconsGlow_0103a830;
+extern "C" char kItemNameFormat;
 extern "C" int __cdecl sprintf(char*, const char*, ...);
 bool __cdecl DispatchMessageToSink(const char*, int, const char*, const char*, float, bool);
 struct Entry5890
@@ -5483,33 +5492,33 @@ void __cdecl Entry5890::UpdateStageTransition(ActorValueOwner* pValues, int inde
     if (oldStage != newStage)
     {
         if (oldStage)
-            actor->FUN_00824400(oldStage->FUN_00441110(), 0, 0);
+            actor->Dispel_00824400(oldStage->GetMinLevel_00441110(), 0, 0);
         if (newStage)
-            actor->CastSpellAtLocation(newStage->FUN_00441110(), 0);
-        if (actor == *reinterpret_cast<Actor**>(&DAT_011dea3c))
+            actor->CastSpellAtLocation(newStage->GetMinLevel_00441110(), 0);
+        if (actor == *reinterpret_cast<Actor**>(&g_thePlayer_011dea3c_2))
         {
             if (delta > 0.0)
             {
-                sprintf(buffer, reinterpret_cast<Setting*>(&DAT_011d1fd4)->FUN_00403df0());
-                DispatchMessageToSink(buffer, 0, &DAT_0104bfe8, 0, 2.0f, false);
+                sprintf(buffer, reinterpret_cast<Setting*>(&sHungerIncrease)->String_00403df0());
+                DispatchMessageToSink(buffer, 0, &str_InterfaceIconsMessageIconsGlow, 0, 2.0f, false);
             }
             else
             {
-                sprintf(buffer, reinterpret_cast<Setting*>(&DAT_011d4c6c)->FUN_00403df0());
-                DispatchMessageToSink(buffer, 0, &DAT_0103a830, 0, 2.0f, false);
+                sprintf(buffer, reinterpret_cast<Setting*>(&sHungerDecrease)->String_00403df0());
+                DispatchMessageToSink(buffer, 0, &str_InterfaceIconsMessageIconsGlow_0103a830, 0, 2.0f, false);
             }
             if (newStage)
             {
-                sprintf(buffer, &DAT_01012058, reinterpret_cast<Setting*>(&DAT_011d3ebc)->FUN_00403df0(),
-                        newStage->FUN_00441110()->TESModel_GetModel());
-                DispatchMessageToSink(buffer, 0, &DAT_0104bfe8, 0, 2.0f, false);
+                sprintf(buffer, &kItemNameFormat, reinterpret_cast<Setting*>(&sRadiationSick)->String_00403df0(),
+                        newStage->GetMinLevel_00441110()->TESModel_GetModel());
+                DispatchMessageToSink(buffer, 0, &str_InterfaceIconsMessageIconsGlow, 0, 2.0f, false);
             }
             else
             {
-                sprintf(buffer, reinterpret_cast<Setting*>(&DAT_011d3a14)->FUN_00403df0());
-                DispatchMessageToSink(buffer, 0, &DAT_0103a830, 0, 2.0f, false);
+                sprintf(buffer, reinterpret_cast<Setting*>(&sHungerNotSick)->String_00403df0());
+                DispatchMessageToSink(buffer, 0, &str_InterfaceIconsMessageIconsGlow_0103a830, 0, 2.0f, false);
             }
-            actor->FUN_00823c40(0.0f);
+            actor->MagicTarget_UpdateTarget(0.0f);
         }
     }
 }
@@ -5525,6 +5534,7 @@ struct PlayerActorValueMethods : PlayerCharacter
 };
 
 // @fnv 0x0093ad30
+// src: XBOX_RETAIL_PDB 0x0093ad30
 // pdb: PlayerCharacter::GetPermanentActorValue | PlayerCharacter.obj | retail, object-file run extension, high
 // pdb params: aiWhich
 int PlayerActorValueMethods::GetPermanentActorValue(ActorValue::Index aiWhich)
@@ -5532,17 +5542,18 @@ int PlayerActorValueMethods::GetPermanentActorValue(ActorValue::Index aiWhich)
     return (int)floorf(GetPermanentActorValueAdjustment((ActorValue::Index)aiWhich));
 }
 
-namespace fnv_0093ad60 {
+namespace fnv_GetPermanentActorFloatValue {
 bool __cdecl ActorValue_IsSkill(int);
 float __cdecl AiFormulas_AVDeriveSkill(void*, int, bool);
-float __cdecl FUN_0066f190(int, float);
+float __cdecl ClampActorValue(int, float);
 
-}  // namespace fnv_0093ad60
+}  // namespace fnv_GetPermanentActorFloatValue
 
 // Actor.h declares slot 0x48c without the skill-bonus signature; describe just that call here.
 typedef float (__thiscall* SkillBonusFunction)(PlayerCharacter*, int, bool*);
 
 // @fnv 0x0093ad60
+// src: XBOX_RETAIL_PDB 0x0093ad60
 // pdb: PlayerCharacter::GetPermanentActorFloatValue | PlayerCharacter.obj | retail, vtable slot, high
 // pdb params: aiWhich
 // pdb locals: fresult, bdummy
@@ -5550,29 +5561,29 @@ float PlayerActorValueMethods::GetCurrentActorValue(ActorValue::Index aiWhich)
 {
     bool bFlag;
     float fResult = 0.0f;
-    if (fnv_0093ad60::ActorValue_IsSkill(aiWhich))
+    if (fnv_GetPermanentActorFloatValue::ActorValue_IsSkill(aiWhich))
     {
-        fResult = fnv_0093ad60::AiFormulas_AVDeriveSkill(static_cast<ActorValueOwner*>(g_thePlayer), aiWhich, true) +
+        fResult = fnv_GetPermanentActorFloatValue::AiFormulas_AVDeriveSkill(static_cast<ActorValueOwner*>(g_thePlayer), aiWhich, true) +
                   reinterpret_cast<SkillBonusFunction>((*reinterpret_cast<void***>(this))[0x123])(this, aiWhich, &bFlag) + GetDamageActorValue((ActorValue::Index)aiWhich);
     }
     else
     {
         fResult = GetBaseActorValueFloat((ActorValue::Index)aiWhich) + GetDamageActorValue((ActorValue::Index)aiWhich);
     }
-    return fnv_0093ad60::FUN_0066f190(aiWhich, fResult);
+    return fnv_GetPermanentActorFloatValue::ClampActorValue(aiWhich, fResult);
 }
 
-namespace fnv_008c5350 {
+namespace fnv_OnActorValueStageChange {
 
 struct Stage
 {
-    SpellItem* FUN_00441110();
+    SpellItem* GetMinLevel_00441110();
 };
-Stage* __cdecl FUN_00592220(float);
+Stage* __cdecl GetStageForLevel(float);
 
-extern Actor* DAT_011dea3c;
+extern Actor* g_thePlayer_011dea3c_2;
 
-extern Setting DAT_011d3384, DAT_011d40a8, DAT_011d3ebc, DAT_011d29ac;
+extern Setting sRadiationIncrease, sRadiationDecrease, sRadiationSick, sRadiationNotSick;
 bool __cdecl QueueUIMessage(const char*, int, const char*, const char*, float, bool);
 // When the player's actor value crosses a spell stage boundary, remove the old stage spell, cast the new one, and queue Vault Boy UI messages.
 // @fnv 0x008c5350
@@ -5583,56 +5594,56 @@ void OnActorValueStageChange(ActorValueOwner* owner, int aiActorValue, float old
         return;
     float value = actor->GetCurrentActorValue((ActorValue::Index)aiActorValue);
     if (actor->IsPlayerRef() && delta != 0.0)
-        ((PlayerCharacter*)DAT_011dea3c)->UpdateRadiationEffects();
-    Stage* oldStage = FUN_00592220(oldValue);
-    Stage* newStage = FUN_00592220(value);
+        ((PlayerCharacter*)g_thePlayer_011dea3c_2)->UpdateRadiationEffects();
+    Stage* oldStage = GetStageForLevel(oldValue);
+    Stage* newStage = GetStageForLevel(value);
     if (oldStage != newStage)
     {
         if (oldStage)
-            actor->FUN_00824400(static_cast<MagicItem*>(oldStage->FUN_00441110()), 0, 0);
+            actor->Dispel_00824400(static_cast<MagicItem*>(oldStage->GetMinLevel_00441110()), 0, 0);
         if (newStage)
-            actor->CastSpellAtLocation(newStage->FUN_00441110(), false);
-        if (actor == DAT_011dea3c)
+            actor->CastSpellAtLocation(newStage->GetMinLevel_00441110(), false);
+        if (actor == g_thePlayer_011dea3c_2)
         {
             char buffer[256];
             if (delta > 0.0)
             {
-                sprintf(buffer, DAT_011d3384.FUN_00403df0());
+                sprintf(buffer, sRadiationIncrease.String_00403df0());
                 QueueUIMessage(buffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_in_pain.dds", 0, 2.0f,
                                false);
             }
             else
             {
-                sprintf(buffer, DAT_011d40a8.FUN_00403df0());
+                sprintf(buffer, sRadiationDecrease.String_00403df0());
                 QueueUIMessage(buffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds", 0,
                                2.0f, false);
             }
             if (newStage)
             {
-                sprintf(buffer, "%s %s", DAT_011d3ebc.FUN_00403df0(), newStage->FUN_00441110()->TESModel_GetModel());
+                sprintf(buffer, "%s %s", sRadiationSick.String_00403df0(), newStage->GetMinLevel_00441110()->TESModel_GetModel());
                 QueueUIMessage(buffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_in_pain.dds", 0, 2.0f,
                                false);
             }
             else
             {
-                sprintf(buffer, DAT_011d29ac.FUN_00403df0());
+                sprintf(buffer, sRadiationNotSick.String_00403df0());
                 QueueUIMessage(buffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds", 0,
                                2.0f, false);
             }
-            actor->FUN_00823c40(0.0f);
+            actor->MagicTarget_UpdateTarget(0.0f);
         }
     }
 }
-}  // namespace fnv_008c5350
+}  // namespace fnv_OnActorValueStageChange
 
 #include <xmmintrin.h>
 struct SightActor;
 struct SightVec
 {
     float x, y, z;
-    void FUN_006815c0();
+    void GetItem_Class_006815c0();
     SightVec* SubtractIntoVector(SightVec*, const SightVec&);
-    float FUN_00457990();
+    float Length_00457990();
 };
 struct SightBase;
 struct SightProcess;
@@ -5681,7 +5692,7 @@ struct SightCollector
     int word80;
     SightCollector(int, SightActor*);
     ~SightCollector();
-    void FUN_006d3b00(float);
+    void SetCenterRadius_006d3b00(float);
 };
 struct SightRay
 {
@@ -5729,7 +5740,7 @@ struct SightRay
     int worda4;
     int worda8;
     int wordac;
-    void FUN_004a3c20();
+    void bhkPickData();
     void bhkPickData_SetClosestCollector(SightCollector*);
     void bhkPickData_SetFrom(SightVec*);
     void bhkPickData_SetFilter(unsigned int);
@@ -5741,33 +5752,33 @@ struct SightRay
 struct __declspec(align(16)) SightHkVec
 {
     __m128 q;
-    void FUN_006815c0();
-    float& FUN_00560d30(int);
-    void FUN_00628640(SightHkVec*, SightHkVec*);
-    void FUN_005dbf20(float);
+    void GetItem_Class_006815c0();
+    float& GetVectorElement(int);
+    void setMax4(SightHkVec*, SightHkVec*);
+    void ConstructSimdReal_Class(float);
     void hkVector4_mul4(SightHkVec*);
 };
 struct SightBounds
 {
     SightHkVec low, high;
     SightBounds* hkAabb_hkAabb(SightHkVec*, SightHkVec*);
-    void FUN_006285e0(SightBounds*, SightHkVec*);
+    void setMin4(SightBounds*, SightHkVec*);
     void hkVector4_mul4(SightHkVec*);
 };
-SightHkVec* __cdecl FUN_00553fc0(SightHkVec*, const SightVec&);
+SightHkVec* __cdecl NI2HKNS(SightHkVec*, const SightVec&);
 void* __cdecl hkAllocateStack_char(int, int);
 void __cdecl hkDeallocateStack_char(void*);
 SightActor* __cdecl TESObjectREFR_FindReferenceFor3D(void*);
 
-extern Setting originalRuntimeFloatSetting103;
-extern unsigned char DAT_011df678;
+extern Setting fDetectionViewCone;
+extern unsigned char g_bSetAllVisibleActive;
 extern SightActor* _g_thePlayer;
-extern float runtimeInitializationFloat3647;
-extern float DAT_011a32dc;
-extern int DAT_011dea34;
+extern float GAME_TO_HAVOK_SCALE_011df6bc;
+extern float g_fSightDistanceNumerator;
+extern int g_iLineOfSightCheckCount;
 struct SightTES
 {
-    bool FUN_004511e0(void*, int);
+    bool IsCellLoaded(void*, int);
     void* TES_Pick(SightRay*);
 };
 extern SightTES* g_TES;
@@ -6349,7 +6360,7 @@ struct SightFilterWorld
 };
 struct SightWorldInner
 {
-    SightFilterWorld* FUN_006286d0();
+    SightFilterWorld* GetThreshold();
 };
 struct SightWorld
 {
@@ -6782,7 +6793,7 @@ struct SightActor
     float Actor_GetSneakHeight(bool);
     float Actor_GetEyeLevel();
     float GetActorHeight();
-    void FUN_00931ed0(SightFilterBits*);
+    void MobileObject_DeleteCurrentProcess(SightFilterBits*);
     float GetScale();
     SightProcess* GetCurrentAIProcess();
     bool Actor_LineOfSight(bool, SightActor*, bool, int*, bool);
@@ -6794,7 +6805,7 @@ struct SightCell
 
 // Checks visibility through the sight process or ray checks; ray checks can write a code to result.
 // @fnv 0x0088b880
-// src: XBOX_PDB 0x0088b880
+// src: XBOX_RETAIL_PDB 0x0088b880
 // pdb: Actor::LineOfSight | Actor.obj | retail, call graph, high
 // pdb params: abRunFormula, pTarget, abUseEyeLevel, aeInView, abfull360
 // pdb locals: bInSight, binCombat, pActorTarget, pcell, factorHeight, origPoint, phead, pbodyPartData, collector, pcombatController, pcache, fltr, icolFilter, pdestNode, esegments, pickRes, fzs, pmob, dz, ipickcount, destPoint, fTargetHeight, pw, aabbCacheSize ...
@@ -6827,9 +6838,9 @@ bool SightActor::Actor_LineOfSight(bool abRunFormula, SightActor* pTarget, bool 
         {
             if (abfull360 ||
                 Actor_IsPointInViewCone(pTarget->GetAddTopicList(),
-                                 (float)(*originalRuntimeFloatSetting103.Setting_Float_00403e20() * 0.01745329238474369)))
+                                 (float)(*fDetectionViewCone.Float_00403e20() * 0.01745329238474369)))
             {
-                if (DAT_011df678)
+                if (g_bSetAllVisibleActive)
                 {
                     if (aeInView)
                         *aeInView = 2;
@@ -6839,7 +6850,7 @@ bool SightActor::Actor_LineOfSight(bool abRunFormula, SightActor* pTarget, bool 
                 if (!cell)
                     return false;
                 SightVec start;
-                start.FUN_006815c0();
+                start.GetItem_Class_006815c0();
                 SightScene* source = 0;
                 SightBase* base = GetActorBase();
                 void* race = base->Race();
@@ -6856,10 +6867,10 @@ bool SightActor::Actor_LineOfSight(bool abRunFormula, SightActor* pTarget, bool 
                     height = abUseEyeLevel ? Actor_GetEyeLevel() : GetActorHeight() * 0.75;
                 if (!source)
                     start.z += height;
-                if (g_TES->FUN_004511e0(cell, 1))
+                if (g_TES->IsCellLoaded(cell, 1))
                 {
                     SightRay ray;
-                    ray.FUN_004a3c20();
+                    ray.bhkPickData();
                     SightActor* ref = 0;
                     if (pTarget && pTarget->IsActorLike())
                         ref = pTarget;
@@ -6868,7 +6879,7 @@ bool SightActor::Actor_LineOfSight(bool abRunFormula, SightActor* pTarget, bool 
                     SightVec end = *pTarget->GetAddTopicList();
                     ray.bhkPickData_SetFrom(&start);
                     SightFilterBits filter;
-                    FUN_00931ed0(&filter);
+                    MobileObject_DeleteCurrentProcess(&filter);
                     SightFilter rayFilter(0);
                     rayFilter.CFilter_SetLayer(0x25);
                     rayFilter.CFilter_SetGroup(filter.CFilter_GetGroup());
@@ -6897,37 +6908,37 @@ bool SightActor::Actor_LineOfSight(bool abRunFormula, SightActor* pTarget, bool 
                     void* buffer = 0;
                     SightWorld* world = cell->TESObjectCELL_GetbhkWorld();
                     SightHkVec pos;
-                    pos.FUN_006815c0();
-                    FUN_00553fc0(&pos, start);
+                    pos.GetItem_Class_006815c0();
+                    NI2HKNS(&pos, start);
                     SightBounds bounds;
                     bounds.hkAabb_hkAabb(&pos, &pos);
                     for (int i = 0; i < count; ++i)
                     {
                         if (nodes[i])
-                            FUN_00553fc0(&pos, nodes[i]->NiAVObject_GetWorldTranslate());
+                            NI2HKNS(&pos, nodes[i]->NiAVObject_GetWorldTranslate());
                         else
                         {
-                            FUN_00553fc0(&pos, end);
-                            pos.FUN_00560d30(2) = extent * fractions[i] + baseZ;
+                            NI2HKNS(&pos, end);
+                            pos.GetVectorElement(2) = extent * fractions[i] + baseZ;
                         }
-                        bounds.FUN_006285e0(&bounds, &pos);
-                        bounds.high.FUN_00628640(&bounds.high, &pos);
+                        bounds.setMin4(&bounds, &pos);
+                        bounds.high.setMax4(&bounds.high, &pos);
                     }
                     SightHkVec expansion;
-                    expansion.FUN_005dbf20(runtimeInitializationFloat3647);
+                    expansion.ConstructSimdReal_Class(GAME_TO_HAVOK_SCALE_011df6bc);
                     bounds.hkVector4_mul4(&expansion);
                     SightHkVec expansion2;
-                    expansion2.FUN_005dbf20(runtimeInitializationFloat3647);
+                    expansion2.ConstructSimdReal_Class(GAME_TO_HAVOK_SCALE_011df6bc);
                     bounds.high.hkVector4_mul4(&expansion2);
                     world->bhkWorld_MarkForRead();
-                    SightFilterWorld* filterWorld = world->GetInner()->FUN_006286d0();
+                    SightFilterWorld* filterWorld = world->GetInner()->GetThreshold();
                     int capacity = filterWorld->Count();
                     if (capacity > 0)
                     {
                         buffer = hkAllocateStack_char(capacity, 0);
                         if (buffer)
                         {
-                            SightFilterWorld* pFilterWorld2 = world->GetInner()->FUN_006286d0();
+                            SightFilterWorld* pFilterWorld2 = world->GetInner()->GetThreshold();
                             pFilterWorld2->Query(&bounds, buffer);
                             ray.BGSTerminal_SetPassword(buffer);
                         }
@@ -6942,16 +6953,16 @@ bool SightActor::Actor_LineOfSight(bool abRunFormula, SightActor* pTarget, bool 
                             end.z = extent * fractions[j] + baseZ;
                             ray.bhkPickData_SetTo(&end);
                         }
-                        ++DAT_011dea34;
+                        ++g_iLineOfSightCheckCount;
                         if (ShortRay())
                         {
                             SightVec difference;
-                            float distance = end.SubtractIntoVector(&difference, start)->FUN_00457990();
-                            float fraction = DAT_011a32dc / distance;
-                            collector.FUN_006d3b00(fraction);
+                            float distance = end.SubtractIntoVector(&difference, start)->Length_00457990();
+                            float fraction = g_fSightDistanceNumerator / distance;
+                            collector.SetCenterRadius_006d3b00(fraction);
                         }
                         else
-                            collector.FUN_006d3b00(0.0f);
+                            collector.SetCenterRadius_006d3b00(0.0f);
                         void* hit = g_TES->TES_Pick(&ray);
                         SightActor* hitRef = hit ? TESObjectREFR_FindReferenceFor3D(hit) : 0;
                         if (!ray.bhkPickData_GetPickFailed() && (!hit || hitRef == pTarget))
@@ -6971,24 +6982,24 @@ bool SightActor::Actor_LineOfSight(bool abRunFormula, SightActor* pTarget, bool 
     return visible;
 }
 
-namespace ns8c5b10 {
+namespace Interface_ns {
 
 class SleepStage
 {
   public:
-    SpellItem* FUN_00441110();
+    SpellItem* GetMinLevel_00441110();
 };
 
 SleepStage* GetSleepDeprivationStage(float fValue);
 bool DispatchMessageToSink(const char* pszMessage, int iType, const char* pszIcon, const char* pszSound, float fTime,
                            bool bAbove);
-int FUN_00ec623a(char* pszBuffer, const char* pszFormat, ...);
+int sprintf_00ec623a(char* pszBuffer, const char* pszFormat, ...);
 
-extern Setting DAT_011d2fac;
-extern Setting DAT_011d33b4;
-extern Setting DAT_011d3ebc;
-extern Setting DAT_011d40d8;
-extern Actor* DAT_011dea3c;
+extern Setting sSleepDeprevationIncrease;
+extern Setting sSleepDeprevationDecrease;
+extern Setting sRadiationSick;
+extern Setting sSleepDeprevationNotSick;
+extern Actor* g_thePlayer_011dea3c_2;
 
 // When the player's sleep deprivation stage changes, remove the old stage spell, cast the new one, and show a message sink notification.
 // @fnv 0x008c5b10
@@ -7009,53 +7020,53 @@ void OnSleepDeprivationStageChanged(ActorValueOwner* pOwner, int eAV, float fOld
     if (pOldStage != pNewStageB)
     {
         if (pOldStage)
-            pActor4->FUN_00824400(pOldStage->FUN_00441110(), 0, 0);
+            pActor4->Dispel_00824400(pOldStage->GetMinLevel_00441110(), 0, 0);
         if (pNewStageB)
-            pActor4->CastSpellAtLocation(pNewStageB->FUN_00441110(), false);
-        if (pActor4 == DAT_011dea3c)
+            pActor4->CastSpellAtLocation(pNewStageB->GetMinLevel_00441110(), false);
+        if (pActor4 == g_thePlayer_011dea3c_2)
         {
             char aAcBuffer[256];
 
             if (fTimeSinceScaleStart > 0.0)
             {
-                FUN_00ec623a(aAcBuffer, DAT_011d2fac.FUN_00403df0());
+                sprintf_00ec623a(aAcBuffer, sSleepDeprevationIncrease.String_00403df0());
                 DispatchMessageToSink(
                     aAcBuffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_in_pain.dds", 0, 2.0f, false);
             }
             else
             {
-                FUN_00ec623a(aAcBuffer, DAT_011d33b4.FUN_00403df0());
+                sprintf_00ec623a(aAcBuffer, sSleepDeprevationDecrease.String_00403df0());
                 DispatchMessageToSink(aAcBuffer, 0,
                                       "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds", 0, 2.0f,
                                       false);
             }
             if (pNewStageB)
             {
-                FUN_00ec623a(aAcBuffer, "%s %s", DAT_011d3ebc.FUN_00403df0(),
-                             pNewStageB->FUN_00441110()->TESModel_GetModel());
+                sprintf_00ec623a(aAcBuffer, "%s %s", sRadiationSick.String_00403df0(),
+                             pNewStageB->GetMinLevel_00441110()->TESModel_GetModel());
                 DispatchMessageToSink(
                     aAcBuffer, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_in_pain.dds", 0, 2.0f, false);
             }
             else
             {
-                FUN_00ec623a(aAcBuffer, DAT_011d40d8.FUN_00403df0());
+                sprintf_00ec623a(aAcBuffer, sSleepDeprevationNotSick.String_00403df0());
                 DispatchMessageToSink(aAcBuffer, 0,
                                       "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds", 0, 2.0f,
                                       false);
             }
-            pActor4->FUN_00823c40(0.0f);
+            pActor4->MagicTarget_UpdateTarget(0.0f);
         }
     }
 }
 
 }
 
-namespace fnv_009b2940 {
+namespace fnv_TestExplosionUnderWater {
 struct PhysicsAccess;
 struct QueryWorld;
 struct WorldAccess
 {
-    PhysicsAccess* FUN_00541c80();
+    PhysicsAccess* GetLocalData();
 };
 struct CellAccess
 {
@@ -7064,23 +7075,23 @@ struct CellAccess
 };
 struct PhysicsAccess
 {
-    QueryWorld* FUN_006286d0();
+    QueryWorld* GetThreshold();
 };
 struct QueryPoint : NiPoint3
 {
     QueryPoint();
     QueryPoint SubtractIntoVector(const QueryPoint&) const;
-    QueryPoint FUN_00439e90(const QueryPoint&) const;
+    QueryPoint ProjectileLaunched_00439e90(const QueryPoint&) const;
 };
 
 struct QueryVector
 {
     __m128 value;
 };
-struct FUN_00437c10
+struct ExtraFollowerSwimBreadcrumb
 {
     QueryVector from, to;
-    FUN_00437c10();
+    ExtraFollowerSwimBreadcrumb();
 };
 struct HitBody
 {
@@ -7097,16 +7108,16 @@ struct HitStorage
     int size;
     int capacity;
     HitPair entries[128];
-    int FUN_00726070();
-    HitPair* ComputeValue_00626660(int);
+    int BSstrcat_00726070();
+    HitPair* GetElementAtStride8(int);
 };
-struct FUN_009b2db0 : HitStorage
+struct hkInplaceArray_hkpBroadPhaseHandlePair_128_hkContainerHeapAllocator : HitStorage
 {
-    ~FUN_009b2db0();
+    ~hkInplaceArray_hkpBroadPhaseHandlePair_128_hkContainerHeapAllocator();
 };
-struct FUN_009b2e30 : FUN_009b2db0
+struct ConstructInplaceRayCastArray_Class : hkInplaceArray_hkpBroadPhaseHandlePair_128_hkContainerHeapAllocator
 {
-    FUN_009b2e30(int);
+    ConstructInplaceRayCastArray_Class(int);
 };
 struct QueryWorld
 {
@@ -7127,7 +7138,7 @@ struct QueryWorld
     virtual void v38();
     virtual void v3c();
     virtual void v40();
-    virtual void Query(const FUN_00437c10&, HitStorage&);
+    virtual void Query(const ExtraFollowerSwimBreadcrumb&, HitStorage&);
 };
 struct WaterActor : TESObjectREFR
 {
@@ -7161,38 +7172,38 @@ struct WaterActor : TESObjectREFR
     int unkd4;
     unsigned char unkd8;
     unsigned char waterFlags;
-    CellAccess* FUN_008d6f30();
+    CellAccess* GetParentCell_008d6f30_2();
     bool Explosion_IsDistant();
     float Explosion_GetRadius();
     bool Explosion_TestExplosionUnderWater();
 };
-extern SettingT_GameSettingCollection_ DAT_011d0e34;
-extern QueryPoint DAT_011a9490;
-QueryPoint __cdecl FUN_004a3760(float, const QueryPoint&);
+extern SettingT_GameSettingCollection_ fExplosionWaterRadiusRatio;
+extern QueryPoint g_fBlurDefaultX;
+QueryPoint __cdecl ComputePositionAtTime_004a3760(float, const QueryPoint&);
 void __cdecl NI2HK(QueryVector&, const NiPoint3&);
 void* __cdecl GetAVObjectForCollidable(void*);
 WaterActor* __cdecl TESObjectREFR_FindReferenceFor3D(void*);
 struct XForm17
 {
-    int FUN_00446390();
-    int FUN_004459e0(int);
+    int GetWeaponType_00446390();
+    int ItemChange_View(int);
 };
 struct XRefr17
 {
     XForm17* BGSSaveFormBuffer_GetForm();
 };
-int __fastcall FUN_00401170(void*);
+int __fastcall GetFormType_00401170(void*);
 
 // Checks if the water actor is below the cell water level or below another water actor via a physics ray query, then sets waterFlags.
 // @fnv 0x009b2940
-// src: COMMUNITY 0x009b2940
+// src: XBOX_RETAIL_PDB 0x009b2940
 // pdb: Explosion::TestExplosionUnderWater | Explosion.obj | retail, upstream name already matches, high
 // pdb locals: pcell, binWater, fExplosionRadiusRatio, phkworld, pworld, pbroadphase, max, aabb, min, hits, i, tp, collB, pwaterRef, pav, ppair
 bool WaterActor::Explosion_TestExplosionUnderWater()
 {
     bool bBelow = false;
-    float scale = DAT_011d0e34.Float()->f;
-    CellAccess* cell = FUN_008d6f30();
+    float scale = fExplosionWaterRadiusRatio.Float()->f;
+    CellAccess* cell = GetParentCell_008d6f30_2();
     if (!Explosion_IsDistant() && cell)
     {
         if (((const TESObjectREFR*)this)->GetPos()->z + Explosion_GetRadius() * scale < cell->TESObjectCELL_GetWaterHeight())
@@ -7202,25 +7213,25 @@ bool WaterActor::Explosion_TestExplosionUnderWater()
         else
         {
             WorldAccess* world = cell ? cell->TESObjectCELL_GetbhkWorld() : 0;
-            PhysicsAccess* physics = world ? world->FUN_00541c80() : 0;
-            QueryWorld* query = physics ? physics->FUN_006286d0() : 0;
+            PhysicsAccess* physics = world ? world->GetLocalData() : 0;
+            QueryWorld* query = physics ? physics->GetThreshold() : 0;
             if (query)
             {
-                QueryPoint from = ((QueryPoint*)((const TESObjectREFR*)this)->GetPos())->SubtractIntoVector(FUN_004a3760(1.0f, DAT_011a9490));
-                QueryPoint to = ((QueryPoint*)((const TESObjectREFR*)this)->GetPos())->FUN_00439e90(FUN_004a3760(1.0f, DAT_011a9490));
-                FUN_00437c10 ray;
+                QueryPoint from = ((QueryPoint*)((const TESObjectREFR*)this)->GetPos())->SubtractIntoVector(ComputePositionAtTime_004a3760(1.0f, g_fBlurDefaultX));
+                QueryPoint to = ((QueryPoint*)((const TESObjectREFR*)this)->GetPos())->ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(1.0f, g_fBlurDefaultX));
+                ExtraFollowerSwimBreadcrumb ray;
                 NI2HK(ray.from, from);
                 NI2HK(ray.to, to);
-                FUN_009b2e30 hits(0);
+                ConstructInplaceRayCastArray_Class hits(0);
                 query->Query(ray, hits);
-                for (int i = 0; !bBelow && i < hits.FUN_00726070(); ++i)
+                for (int i = 0; !bBelow && i < hits.BSstrcat_00726070(); ++i)
                 {
-                    HitPair* hit = hits.ComputeValue_00626660(i);
+                    HitPair* hit = hits.GetElementAtStride8(i);
                     HitBody* body = hit->body;
                     void* root = body->hkpTypedBroadPhaseHandle_getOwner();
                     void* object = GetAVObjectForCollidable(root);
                     WaterActor* reference = TESObjectREFR_FindReferenceFor3D(object);
-                    if (reference && ::fnv_009b2940::FUN_00401170(((XRefr17*)reference)->BGSSaveFormBuffer_GetForm()) == 0x23)
+                    if (reference && ::fnv_TestExplosionUnderWater::GetFormType_00401170(((XRefr17*)reference)->BGSSaveFormBuffer_GetForm()) == 0x23)
                     {
                         if (((const TESObjectREFR*)this)->GetPos()->z + Explosion_GetRadius() * scale < ((const TESObjectREFR*)reference)->GetPos()->z)
                             bBelow = true;
@@ -7232,11 +7243,11 @@ bool WaterActor::Explosion_TestExplosionUnderWater()
     waterFlags = waterFlags | bBelow;
     return bBelow;
 }
-}  // namespace fnv_009b2940
+}  // namespace fnv_TestExplosionUnderWater
 
 // For virtual type codes 7 or 8, uses the matching item path when bApply is true; otherwise sets spell state, casts, and removes the object.
 // @fnv 0x008c2090
-// src: COMMUNITY 0x008c2090
+// src: XBOX_RETAIL_PDB 0x008c2090
 // pdb: Actor::CastAlchemy | Actor_Magic.obj | retail, upstream name already matches, high
 // pdb params: apPotionIngredient, abLast
 // pdb locals: pobject, ppotion

@@ -19,7 +19,7 @@ public:
     void* QPosition();
     void SetPosition(void*);
     float GetCurrentTargetDistance();
-    NiPoint3* FUN_006815c0();   // 0x006815c0 (returns the position)
+    NiPoint3* GetItem_Class_006815c0();   // 0x006815c0 (returns the position)
     void SetFurnitureHeading(float);
     void LoadBinary(NiStream*);
     void SaveBinary(NiStream*);

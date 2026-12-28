@@ -15,5 +15,5 @@ extern float gPackageLocationRadius;
 class TimeGlobal
 {
   public:
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };

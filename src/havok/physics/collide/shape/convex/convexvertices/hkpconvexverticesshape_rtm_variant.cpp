@@ -8,7 +8,7 @@
 // Keep the original intrinsic representation: the CRT's byte-array lanes
 // make VC9 add a stack cookie to this function.
 #define _INCLUDED_MM2
-// Exe 0x00d59f40 FUN_00d59f40: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d59f40 SortPlanesByConnectivity: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -79,9 +79,9 @@ struct ThreadMemory {
 
 
 
-struct FUN_00d5a4c0_Helper {
+struct InsertVectorsIntoArray_Helper {
 
-    void ProcessAndReturnValue_00d5a4c0(void* mem, int index, const void* src, int num) throw();
+    void InsertVectorsIntoArray(void* mem, int index, const void* src, int num) throw();
 
 };
 
@@ -374,14 +374,14 @@ struct PlaneScanMath {
 // The original extraction call cannot throw; retain that contract around the shared declaration.
 __forceinline void GetShapeVertices(const hkpConvexVerticesShape* shape, hkArray<hkVector4>& vertices) throw()
 {
-    shape->FUN_00d59200(vertices);
+    shape->GetOriginalVertices_00d59200(vertices);
 }
 
 // @fnv 0x00d59f40
-// src: GUESS 0x00d59f40 (confidence: low)
+// src: GUESS 0x00d59f40 (confidence: medium)
 // pdb: hkpConvexVerticesShape::sortPlanes | hkpConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb locals: vertices, planes, assertBuf, ostr
-void hkpConvexVerticesShape::ProcessEntries_00d59f40()
+void hkpConvexVerticesShape::SortPlanesByConnectivity()
 
 {
 
@@ -508,7 +508,7 @@ if (reinterpret_cast<PlaneVector&>(normal).normalize()==PlaneSuccess) {
 
         ThreadMemory* mem = (ThreadMemory*)&hkMemoryRouter_getInstance();
 
-        reinterpret_cast<FUN_00d5a4c0_Helper*>(&planeEquations)->ProcessAndReturnValue_00d5a4c0(
+        reinterpret_cast<InsertVectorsIntoArray_Helper*>(&planeEquations)->InsertVectorsIntoArray(
 
             mem->m_pMemoryAllocator, index, planes.begin(), planes.GetLogicalSize());
 

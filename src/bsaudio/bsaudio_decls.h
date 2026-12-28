@@ -6,7 +6,7 @@
 
 extern "C"
 {
-    extern unsigned char DAT_011dcfa4;
+    extern unsigned char g_bAudioActive;
 }
 
 #endif

@@ -6,7 +6,7 @@ extern "C" int __cdecl _splitpath_s(const char*, char*, unsigned int, char*, uns
                                     unsigned int);
 extern "C" int __cdecl strcpy_s(char*, unsigned int, const char*);
 extern "C" int __cdecl strcat_s(char*, unsigned int, const char*);
-extern const char DAT_010a47b0[];  // "\\*" search suffix
+extern const char kWildcardSearchSuffix[];  // "\\*" search suffix
 class FileNameComponents
 {
   public:

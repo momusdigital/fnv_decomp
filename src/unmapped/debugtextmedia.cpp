@@ -1,19 +1,19 @@
 // src/unmapped/debugtextmedia.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/debug/debugtextpages/debugtextmedia.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-namespace fnv_00852080 {
-// FUN_00852080 v3 - full Handle-scope transcription (worker4)
-class GlobalObject_0045cf30
+namespace fnv_CopySaveGames {
+// CopySaveGames v3 - full Handle-scope transcription (worker4)
+class ConstructBoolSetting_GlobalObject
 {
   public:
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
     void Setting_SetValueB(int v);
 };
-extern GlobalObject_0045cf30 g_011de308;
-int __cdecl FUN_00406d50(char* dst, unsigned int sz, const char* src);
+extern ConstructBoolSetting_GlobalObject bCopySaveGameToHostOrMemStick;
+int __cdecl strcat_s_00406d50(char* dst, unsigned int sz, const char* src);
 int __cdecl BSstrlen(char* s);
 extern const char saveExtension[];
-int __cdecl FUN_004564f0(char* a, const char* b, int n);
+int __cdecl _mbsnicmp_004564f0(char* a, const char* b, int n);
 int __cdecl BSsprintf(char* buf, unsigned int sz, const char* fmt, ...);
 void* __cdecl operator new(unsigned int n);
 
@@ -23,8 +23,8 @@ class Finder
     Finder(char* apcPath);
     ~Finder();
     void BSSystemDir_NextEntry(unsigned char* abIsComplete);
-    bool FUN_00852700();
-    char* FUN_00436aa0();
+    bool IsFlagged();
+    char* GetAddTopicList_00436aa0();
     void* searchHandle;
     unsigned int attributes;
     unsigned int creationLow, creationHigh;
@@ -130,15 +130,15 @@ class SaveData
 class InfoLike
 {
   public:
-    int FUN_008d85e0(int a, int b, int* pair);
-    int FUN_008d85e0();
+    int GetUnk15C(int a, int b, int* pair);
+    int GetUnk15C();
     void* GetNavMeshInfo_0068efb0();
     void BSSaveDataSystemUtilityFile_SetDirectoryName(const char* apcName);
     void BSSaveDataSystemUtilityFile_SetSubTitle(char* apcSubTitle);
     void BSSaveDataSystemUtilityFile_SetDetail(char* apcDetail);
     void BSSaveDataSystemUtilityFile_SetIconImage(int a, int b, int c);
     void BSSaveDataSystemUtilityFile_SetBackgroundImagePath(const char* apcPath);
-    void FUN_00852060(int v);
+    void SetValue(int v);
 };
 class EntryLike
 {
@@ -194,7 +194,7 @@ class SingObj
     void* BSSystemUtility_QSaveDataUtility();
     bool TESRegionData_GetOverride();
 };
-SingObj* __cdecl FUN_00af2640();
+SingObj* __cdecl QInstance();
 class VCall8
 {
   public:
@@ -215,15 +215,15 @@ class VCall20
     virtual void t7();
     virtual int v20(int v);
 };
-class GlobalObject_0040c150
+class Setting_GlobalObject
 {
   public:
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
-extern GlobalObject_0040c150 g_011d3954;
-extern GlobalObject_0040c150 g_011d4f78;
-extern GlobalObject_0040c150 g_011d3b2c;
-void __cdecl FUN_0084dab0(int a, int b);
+extern Setting_GlobalObject sPlayTime;
+extern Setting_GlobalObject sDefaultPlayerName;
+extern Setting_GlobalObject sLevelAbbrev;
+void __cdecl BGSSaveLoadFileEntry_Construct(int a, int b);
 int __cdecl BSprintf(const char* fmt, char* buf);
 void __cdecl BSSleep(int auiMSec);
 void BGSSaveLoadManager_SysUtilSaveCompleteCallback();
@@ -242,13 +242,13 @@ class ThisCls
 {
   public:
     void* m_thispad;
-    void FUN_0050f9c0(int v);
+    void SetSpeakerIdle(int v);
     void BGSSaveLoadManager_CopySaveGames(int bFromMemoryStick);
 };
 
 // Loops over files in the Saves directory and, for each save-extension file, reads it into a SaveData and fills an info entry for copying it to the target.
 // @fnv 0x00852080
-// src: COMMUNITY 0x00852080
+// src: XBOX_RETAIL_PDB 0x00852080
 // pdb: BGSSaveLoadManager::CopySaveGames | BGSSaveLoadManager.obj | retail, upstream name already matches, high
 // pdb params: bFromMemoryStick
 // pdb locals: bisComplete, bcopySaveGamesToHostOrMemStick, systemDir, cpath, uilength, cfileName, systemFile, psaveDataFile, uifileSize, psaveFile, uibytesRead, cstring, pentry, cmessage
@@ -258,20 +258,20 @@ void ThisCls::BGSSaveLoadManager_CopySaveGames(int bFromMemoryStick)
     unsigned char settingByte16;
     char buf127[0x104];
 
-    settingByte16 = *g_011de308.FUN_00408d60();
-    g_011de308.Setting_SetValueB(0);
-    FUN_00406d50(buf127, 0x104, "Saves");
-    FUN_00406d50(buf127, 0x104, "/");
+    settingByte16 = *bCopySaveGameToHostOrMemStick.Bool_00408d60();
+    bCopySaveGameToHostOrMemStick.Setting_SetValueB(0);
+    strcat_s_00406d50(buf127, 0x104, "Saves");
+    strcat_s_00406d50(buf127, 0x104, "/");
     Finder finder(buf127);
     unsigned char flag29;
     flag29 = 0;
     finder.BSSystemDir_NextEntry(&flag29);
     while (flag29 == 0)
     {
-        if (finder.FUN_00852700() == 1)
+        if (finder.IsFlagged() == 1)
         {
-            lenTmp7 = BSstrlen(finder.FUN_00436aa0());
-            if (FUN_004564f0(finder.FUN_00436aa0() + lenTmp7 - 4, saveExtension, 4) == 0)
+            lenTmp7 = BSstrlen(finder.GetAddTopicList_00436aa0());
+            if (_mbsnicmp_004564f0(finder.GetAddTopicList_00436aa0() + lenTmp7 - 4, saveExtension, 4) == 0)
             {
                 {
                     char buf410[0x100];
@@ -282,7 +282,7 @@ void ThisCls::BGSSaveLoadManager_CopySaveGames(int bFromMemoryStick)
                     int val4a8;
                     SizePair pair2a;
                     char buf2[0x108];
-                    BSsprintf(buf2, 0x104, "%s%s", buf127, finder.FUN_00436aa0());
+                    BSsprintf(buf2, 0x104, "%s%s", buf127, finder.GetAddTopicList_00436aa0());
                     Handle handle20(buf2, 0, 0, 0);
                     if (handle20.Modelloader_GetReferencedThis() == 0)
                     {
@@ -294,14 +294,14 @@ void ThisCls::BGSSaveLoadManager_CopySaveGames(int bFromMemoryStick)
                         pair2a.low = 0;
                         pair2a.high = 0;
                         handle20.BSSystemFile_Read(
-                            ((InfoLike*)info8)->FUN_008d85e0(kPair1a12.low, kPair1a12.high, &pair2a.low));
+                            ((InfoLike*)info8)->GetUnk15C(kPair1a12.low, kPair1a12.high, &pair2a.low));
                         if (handle20.Modelloader_GetReferencedThis() == 0)
                         {
                             BSsprintf(buf313, 0x104, "Copying the save game file to the target...\n\n");
-                            FUN_00406d50(buf313, 0x104, buf2);
-                            ((VCall8*)FUN_00af2640()->BSSystemUtility_GetMsgDialogUtility())->v8(buf313, 1000);
+                            strcat_s_00406d50(buf313, 0x104, buf2);
+                            ((VCall8*)QInstance()->BSSystemUtility_GetMsgDialogUtility())->v8(buf313, 1000);
                             entry3 = new EntryLike(buf2, 0);
-                            FUN_0084dab0(val4a8, (int)entry3);
+                            BGSSaveLoadFileEntry_Construct(val4a8, (int)entry3);
                             entry3->BSTaskletData_TaskYield();
                             ((InfoLike*)info8)->BSSaveDataSystemUtilityFile_SetDirectoryName("-SAVE-");
                             if (entry3->BGSSaveLoadFileEntry_GetLocation() != 0 && BSstrlen(entry3->BGSSaveLoadFileEntry_GetLocation()) != 0)
@@ -310,20 +310,20 @@ void ThisCls::BGSSaveLoadManager_CopySaveGames(int bFromMemoryStick)
                                 ((InfoLike*)info8)->BSSaveDataSystemUtilityFile_SetSubTitle("Location");
                             BSsprintf(
                                 buf410, 0x100, "%s\n%s %d: %s\n%s: %s",
-                                entry3->BGSSaveLoadFileEntry_GetPlayerName() ? entry3->BGSSaveLoadFileEntry_GetPlayerName() : (char*)g_011d4f78.FUN_00403df0(),
-                                g_011d3b2c.FUN_00403df0(), entry3->BGSSaveLoadFileEntry_GetPlayerLevel(),
-                                entry3->GetPlayerTitle() ? entry3->GetPlayerTitle() : "-", g_011d3954.FUN_00403df0(),
-                                entry3->BGSSaveLoadFileEntry_GetPlayTime() ? entry3->BGSSaveLoadFileEntry_GetPlayTime() : (char*)g_011d3954.FUN_00403df0());
+                                entry3->BGSSaveLoadFileEntry_GetPlayerName() ? entry3->BGSSaveLoadFileEntry_GetPlayerName() : (char*)sDefaultPlayerName.String_00403df0(),
+                                sLevelAbbrev.String_00403df0(), entry3->BGSSaveLoadFileEntry_GetPlayerLevel(),
+                                entry3->GetPlayerTitle() ? entry3->GetPlayerTitle() : "-", sPlayTime.String_00403df0(),
+                                entry3->BGSSaveLoadFileEntry_GetPlayTime() ? entry3->BGSSaveLoadFileEntry_GetPlayTime() : (char*)sPlayTime.String_00403df0());
                             ((InfoLike*)info8)->BSSaveDataSystemUtilityFile_SetDetail(buf410);
                             ((InfoLike*)info8)
                                 ->BSSaveDataSystemUtilityFile_SetIconImage(entry3->GetScreenshotWidth(), entry3->GetScreenshotHeight(),
-                                               ((InfoLike*)info8)->FUN_008d85e0() + entry3->GetScreenshotOffset());
+                                               ((InfoLike*)info8)->GetUnk15C() + entry3->GetScreenshotOffset());
                             ((InfoLike*)info8)->BSSaveDataSystemUtilityFile_SetBackgroundImagePath("DATA/SYSUTIL/SAVEBACK.PNG");
-                            ((InfoLike*)info8)->FUN_00852060((int)&BGSSaveLoadManager_SysUtilSaveCompleteCallback);
+                            ((InfoLike*)info8)->SetValue((int)&BGSSaveLoadManager_SysUtilSaveCompleteCallback);
                             delete entry3;
-                            FUN_0050f9c0(val4a8);
-                            ((VCall20*)FUN_00af2640()->BSSystemUtility_QSaveDataUtility())->v20((int)info8);
-                            while (((SingObj*)FUN_00af2640()->BSSystemUtility_QSaveDataUtility())->TESRegionData_GetOverride() == 1)
+                            SetSpeakerIdle(val4a8);
+                            ((VCall20*)QInstance()->BSSystemUtility_QSaveDataUtility())->v20((int)info8);
+                            while (((SingObj*)QInstance()->BSSystemUtility_QSaveDataUtility())->TESRegionData_GetOverride() == 1)
                                 BSSleep(10);
                         }
                         else
@@ -344,6 +344,6 @@ void ThisCls::BGSSaveLoadManager_CopySaveGames(int bFromMemoryStick)
     next_iter:
         finder.BSSystemDir_NextEntry(&flag29);
     }
-    g_011de308.Setting_SetValueB(settingByte16);
+    bCopySaveGameToHostOrMemStick.Setting_SetValueB(settingByte16);
 }
-}  // namespace fnv_00852080
+}  // namespace fnv_CopySaveGames

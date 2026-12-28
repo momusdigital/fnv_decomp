@@ -77,7 +77,7 @@ template <class T> __forceinline NiPointer<T>::~NiPointer()
         m_pObject->DecRefCount();
 }
 
-extern Setting g_011d33f0;
+extern Setting sMissingImage;
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 81
 typedef char tileimage_size_check[sizeof(TileImage) == 0x48 ? 1 : -1];
@@ -90,12 +90,12 @@ class TextureReceiver
   public:
     void BSRenderedTexture_GetTexture();
 };
-class GlobalObject_00633c90
+class Init_GlobalObject_00633c90
 {
   public:
     char data[4];
 };
-extern GlobalObject_00633c90 g_011ded3c;
+extern Init_GlobalObject_00633c90 g_spImageSpaceRenderedTexture;
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
 class TaskQueueInterface
 {
@@ -106,6 +106,7 @@ class TaskQueueInterface
 
 
 // @fnv 0x00a20580
+// src: XBOX_RETAIL_PDB 0x00a20580
 // pdb: TileImage::PostParse | TileImage.obj | retail, vtable slot, high
 // pdb params: aiTrait, afValue, axString
 Tile* TileImage::SetTraitValue(int aiTrait, float afValue, const char* axString)
@@ -120,13 +121,15 @@ Tile* TileImage::SetTraitValue(int aiTrait, float afValue, const char* axString)
 }
 
 // @fnv 0x0078cdf0
+// src: XBOX_DEBUG_PDB 0x0078cdf0
 // pdb: Main::GetMenuBGTexture | LoadingMenu.obj | debug, object-file gap fill, medium
 void TileImage::UpdateTileImage()
 {
-    ((ExtraDataList*)&g_011ded3c)->GetStartingAngle(0)->BSRenderedTexture_GetTexture();
+    ((ExtraDataList*)&g_spImageSpaceRenderedTexture)->GetStartingAngle(0)->BSRenderedTexture_GetTexture();
 }
 
 // @fnv 0x00a1f6e0
+// src: XBOX_RETAIL_PDB 0x00a1f6e0
 // pdb: TileImage::Init | TileImage.obj | retail, upstream name already matches, high
 // pdb params: apParent, apName, apReplacedTile
 void TileImage::Init(Tile* apParent, const char* apName, Tile* apReplacedTile)
@@ -270,17 +273,17 @@ void TileImage_ConvertToActualFilename(const char* apFilename, float* afScale, f
                 if (FileFinder::GetSingleton()->GetFileLocation(axOut, 0, 6, 0xffffffff))
                     *afScale = 1.0f;
                 else
-                    _strcpy_s(axOut, 260, g_011d33f0.GetString());
+                    _strcpy_s(axOut, 260, sMissingImage.GetString());
             }
             else
             {
-                _strcpy_s(axOut, 260, g_011d33f0.GetString());
+                _strcpy_s(axOut, 260, sMissingImage.GetString());
             }
         }
     }
 }
 
-namespace fnv_00a1fa20 {
+namespace fnv_AddToTesTextures {
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 280
 typedef char _sizecheck_NiFixedString[sizeof(NiFixedString) == 4 ? 1 : -1];
@@ -314,10 +317,10 @@ class FileFinder
         return g_fileFinder;
     }
 };
-extern NiTexture::TextureFormatPreferences DAT_011a9598;
+extern NiTexture::TextureFormatPreferences g_kTexturePrefs;
 void* __cdecl _fnv_zlib_memset(void*, int, unsigned int);
 void __cdecl TileImage_ConvertToActualFilename(const char*, float&, float, char*);
-char* __cdecl FUN_00ec7750(const char*, const char*);
+char* __cdecl strstr_00ec7750(const char*, const char*);
 void __cdecl fnv_NiStreamGetTexture(const char*, NiPointer<NiTexture>&);
 static inline int GetCurrentMemoryContext()
 {
@@ -327,17 +330,17 @@ static inline void SetCurrentMemoryContext(int context)
 {
     OM06_tlsMemContext = context;
 }
-}  // namespace fnv_00a1fa20
+}  // namespace fnv_AddToTesTextures
 inline AutoMemContext::AutoMemContext(int context)
 {
-    iOldMemContext = (MEM_CONTEXT)fnv_00a1fa20::GetCurrentMemoryContext();
-    fnv_00a1fa20::SetCurrentMemoryContext(context);
+    iOldMemContext = (MEM_CONTEXT)fnv_AddToTesTextures::GetCurrentMemoryContext();
+    fnv_AddToTesTextures::SetCurrentMemoryContext(context);
 }
 inline AutoMemContext::~AutoMemContext()
 {
-    fnv_00a1fa20::SetCurrentMemoryContext(iOldMemContext);
+    fnv_AddToTesTextures::SetCurrentMemoryContext(iOldMemContext);
 }
-namespace fnv_00a1fa20 {
+namespace fnv_AddToTesTextures {
 // @fnv 0x00a1fa20
 // src: XBOX_RETAIL_PDB 0x00a1fa20
 // pdb: TileImage::AddToTesTextures | TileImage.obj | retail, unique string literal, high
@@ -360,10 +363,10 @@ void __cdecl TileImage_AddToTesTextures(const char* apFilename, float& afScale, 
             {
                 path = (const char*)acTexturePath;
                 AutoMemContext tempMemContext(0xd);
-                ((GO*)&aspTexture)->operator=(NiSourceTexture::Create(path, DAT_011a9598, true, false));
+                ((GO*)&aspTexture)->operator=(NiSourceTexture::Create(path, g_kTexturePrefs, true, false));
                 if (aspTexture)
                 {
-                    if (!FUN_00ec7750(acTexturePath, "oading\\load_"))
+                    if (!strstr_00ec7750(acTexturePath, "oading\\load_"))
                         TextureFileEntrySetter::SetTexture((NiTexture*)aspTexture, 0);
                 }
                 else
@@ -379,7 +382,7 @@ void __cdecl TileImage_AddToTesTextures(const char* apFilename, float& afScale, 
     }
     return;
 }
-}  // namespace fnv_00a1fa20
+}  // namespace fnv_AddToTesTextures
 
 inline void NiNode::SetExtraBuffer(void* buffer)
 {
@@ -409,7 +412,7 @@ struct PropertyList
     void* head;
     void* tail;
     unsigned int count;
-    void NiAVObject_AttachProperty_00439fd0(const NiPointer<NiNode>&);
+    void AttachProperty(const NiPointer<NiNode>&);
 };
 }  // namespace ImageNodeBuild
 // src: XBOX_PDB 0x00439410
@@ -419,7 +422,7 @@ inline void NiNode::NiAVObject_AttachProperty(NiNode* pkProperty)
     if (typedProperty->GetType() < 7)
     {
         NiPointer<NiNode> heldProperty(pkProperty);
-        ((ImageNodeBuild::PropertyList*)&m_kPropertyList)->NiAVObject_AttachProperty_00439fd0(heldProperty);
+        ((ImageNodeBuild::PropertyList*)&m_kPropertyList)->AttachProperty(heldProperty);
     }
 }
 namespace ImageNodeBuild {
@@ -443,32 +446,34 @@ __forceinline void* NiPoint2::operator new[](size_t n)
 }
 
 namespace ImageNodeBuild {
-extern void* __cdecl _NiMalloc_00aa1070(unsigned int);
+extern void* __cdecl NiMalloc_00aa1070(unsigned int);
 extern void* __cdecl Object_DispatchCommandFour(unsigned int);
 extern void* __cdecl BSShaderManager_GetShader(unsigned int);
 extern void* __cdecl Interface_GetInterfaceRoot();
-extern void* __cdecl FUN_00706df0();
+extern void* __cdecl GetScreenHeight();
 extern void* __cdecl Interface_AttachDefaultAlphaProperty(void*);
-extern void __stdcall FUN_00706e00(unsigned int);
+extern void __stdcall GetScreenWidth(unsigned int);
 extern void __cdecl Interface_SetNeedToUpdate(int);
-extern unsigned int __cdecl FUN_00ec62c0();
-extern void __cdecl FUN_00a5b690_(const char*);
-struct FUN_00c5cf30
+extern unsigned int __cdecl Stamp_00ec62c0();
+extern void __cdecl AddString_(const char*);
+struct BSScissorTriShape_Class
 {
-    static __forceinline void* operator new(size_t)
+    char data[0xd4];
+    static __forceinline void* operator new(size_t size)
     {
-        return Object_DispatchCommandFour(0xd4);
+        return Object_DispatchCommandFour(size);
     }
-    FUN_00c5cf30(int, NiPoint3*, NiPoint3*, int, NiPoint2*, int, int, int, unsigned short*, int, int, unsigned int);
+    static void operator delete(void* memory, size_t size);
+    BSScissorTriShape_Class(int, NiPoint3*, NiPoint3*, int, NiPoint2*, int, int, int, unsigned short*, int, int, unsigned int);
 };
 static __forceinline unsigned int GeometryTime()
 {
-    FUN_00706df0();
-    FUN_00706e00(FUN_00ec62c0());
-    return FUN_00ec62c0();
+    GetScreenHeight();
+    GetScreenWidth(Stamp_00ec62c0());
+    return Stamp_00ec62c0();
 }
-extern char DAT_010954cc[];
-struct FUN_00a1f610 : NiExtraData
+extern char str_Tileptr[];
+struct Tile_Extra_View : NiExtraData
 {
     void* tile;
     NiNode* node;
@@ -476,16 +481,16 @@ struct FUN_00a1f610 : NiExtraData
     {
         return Object_DispatchCommandFour(0x14);
     }
-    FUN_00a1f610(void* owner, NiNode* model) : tile(owner), node(model)
+    Tile_Extra_View(void* owner, NiNode* model) : tile(owner), node(model)
     {
-        SetName(NiFixedString((const char*)DAT_010954cc));
+        SetName(NiFixedString((const char*)str_Tileptr));
     }
 };
-extern void* __cdecl FUN_00a5b690(const char*);
+extern void* __cdecl NiGlobalStringTable_AddString(const char*);
 extern char kGeometryName[];
 static __forceinline void GD(NiNode* n)
 {
-    ((NiGeometry*)n)->m_spModelData->FUN_00a67050(0);
+    ((NiGeometry*)n)->m_spModelData->NiGeometryData_SetConsistency(0);
 }
 static __forceinline NiNode* AsN(NiNode* p)
 {
@@ -494,8 +499,9 @@ static __forceinline NiNode* AsN(NiNode* p)
 
 }  // namespace ImageNodeBuild
 
-// Builds a quad geometry object, attaches it beneath a node returned by FUN_00a089c0() or a fallback, and returns the containing node.
+// Builds a quad geometry object, attaches it beneath a node returned by GetParentModel() or a fallback, and returns the containing node.
 // @fnv 0x00a1fd50
+// src: XBOX_RETAIL_PDB 0x00a1fd50
 // pdb: TileImage::MakeNode | TileImage.obj | retail, string-set bridge, high
 // pdb locals: apParent, pvert_order, pvertices, pbar, pcolors, pshader, ptileShader, ptextures, pnormals
 NiNode* TileImage::CalculateNode()
@@ -512,7 +518,7 @@ NiNode* TileImage::CalculateNode()
     NiPoint2* extraBuffer_tjnslw;
     extraBuffer_tjnslw = new NiPoint2[4];
     unsigned short* indices_tyg;
-    indices_tyg = static_cast<unsigned short*>(_NiMalloc_00aa1070(6 * sizeof(unsigned short)));
+    indices_tyg = static_cast<unsigned short*>(NiMalloc_00aa1070(6 * sizeof(unsigned short)));
     NiPoint3* previous_zphzqj;
     previous_zphzqj = 0;
 
@@ -535,8 +541,8 @@ NiNode* TileImage::CalculateNode()
     if (IsTraitNonZero(0xfae))
     {
         ((GO*)&ptr_k)->operator=(
-            (NiNode*)new FUN_00c5cf30(4, vertices_nriq, previous_zphzqj, 0, extraBuffer_tjnslw, 1, 0, 2, indices_tyg, 0,
-                                      0, (FUN_00706df0(), FUN_00706e00(FUN_00ec62c0()), FUN_00ec62c0())));
+            (NiNode*)new BSScissorTriShape_Class(4, vertices_nriq, previous_zphzqj, 0, extraBuffer_tjnslw, 1, 0, 2, indices_tyg, 0,
+                                      0, (GetScreenHeight(), GetScreenWidth(Stamp_00ec62c0()), Stamp_00ec62c0())));
         bIsScissor = true;
     }
     else
@@ -570,9 +576,9 @@ NiNode* TileImage::CalculateNode()
     spModel->UpdateProperties();
     Interface_SetNeedToUpdate(1);
 
-    spModel->SetExtraDataName(new FUN_00a1f610(this, (NiNode*)spModel));
+    spModel->SetExtraDataName(new Tile_Extra_View(this, (NiNode*)spModel));
 
-    Tile_FinalPostParse(0xfad, FUN_00a011b0(0xfad, 0));
+    Tile_FinalPostParse(0xfad, GetFloat_00a011b0(0xfad, 0));
     if (IsTraitNonZero(0xfae))
         Tile_SetChangeFlag(0x100);
     Tile_SetChangeFlag(0x3d);

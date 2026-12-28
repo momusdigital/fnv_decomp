@@ -132,6 +132,7 @@ void hkpMotion::SetCenterOfMassInLocal(const hkVector4& centerOfMass)
 
 // Adds impulse scaled by inverse mass to the translational velocity.
 // @fnv 0x00c864f0
+// src: XBOX_DEBUG_PDB 0x00c864f0
 // pdb: hkpMotion::setDeactivationClass | hkpMotion.obj | debug, object-file gap fill, medium
 // pdb params: deactivationClass
 // pdb locals: assertBuf, ostr
@@ -146,6 +147,7 @@ void hkpMotion::SetCollisionShape(const hkVector4& impulse)
 // Constructor: zeroes velocities, damping and deactivation data, initializes the motion state,
 // and sets the packed gravity factor to 1.0.
 // @fnv 0x00c86530
+// src: XBOX_RETAIL_PDB 0x00c86530
 // pdb: hkpMotion::hkpMotion | hkpMotion.obj | retail, upstream name already matches, high
 // pdb params: position, rotation, wantDeactivation
 hkpMotion::hkpMotion(const hkVector4& position, const hkQuaternion& rotation, bool wantDeactivation) throw()
@@ -177,7 +179,7 @@ hkpMotion::hkpMotion(const hkVector4& position, const hkQuaternion& rotation, bo
 
 // Copies the motion state, velocities and deactivation integrate counter to the destination.
 // @fnv 0x00c86610
-// src: HAVOK_SRC 0x00c86610
+// src: XBOX_RETAIL_PDB 0x00c86610
 // pdb: hkpMotion::getMotionStateAndVelocitiesAndDeactivationType | hkpMotion.obj | retail, upstream name already matches, high
 // pdb params: motionOut
 void hkpMotion::getMotionStateAndVelocitiesAndDeactivationType(hkpMotion* motionOut)
@@ -189,6 +191,7 @@ void hkpMotion::getMotionStateAndVelocitiesAndDeactivationType(hkpMotion* motion
 }
 
 // @fnv 0x00c864b0
+// src: XBOX_DEBUG_PDB 0x00c864b0
 // pdb: hkpMotion::setLinearVelocity | hkpMotion.obj | debug, vtable slot, medium
 // pdb params: newVel
 // pdb locals: assertBuf, ostr
@@ -198,6 +201,7 @@ void hkpMotion::SetTranslationalVelocity(const hkVector4& velocity)
 }
 
 // @fnv 0x00c864d0
+// src: XBOX_DEBUG_PDB 0x00c864d0
 // pdb: hkpMotion::setAngularVelocity | hkpMotion.obj | debug, vtable slot, medium
 // pdb params: newVel
 // pdb locals: assertBuf, ostr

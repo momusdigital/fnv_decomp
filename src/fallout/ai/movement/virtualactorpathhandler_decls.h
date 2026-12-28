@@ -36,13 +36,13 @@ class UseDoorCalls
     void QueueActorLocationTask();
     void QueueActorTask();
     void SetLocationOnReference(NiPoint3&);
-    void* FUN_005c3420();
+    void* GetLocation_005c3420();
     void* SubtractIntoVector(void*, void*);
     float GetSquaredXYLength();
 };
 
-void* __stdcall FUN_004537b0(Actor*);
-void* __stdcall FUN_004537b0(Actor*, NiPoint3&);
+void* __stdcall GetInstance_004537b0(Actor*);
+void* __stdcall GetInstance_004537b0(Actor*, NiPoint3&);
 
 class EditorIDDispatch
 {
@@ -160,7 +160,7 @@ class PlayerCall
 
 #include "../../../../include/BGSLoadFormBuffer.h"
 
-extern const double DAT_0102f078;
+extern const double kDouble_10000;
 extern PlayerCharacter* g_thePlayer;
 int Warning(const char*, ...);
 extern unsigned int VirtualActorPathHandler_vtbl;

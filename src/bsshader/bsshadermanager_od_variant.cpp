@@ -88,25 +88,25 @@ class TextureFileEntrySetter
 extern "C" FileFinder* g_fileFinder;
 extern "C" bool fnv_NiStreamGetTexture(const char*, NiPointer<NiTexture>&);
 NiTexture* CreateSpawnedCubeShell(const NiFixedString&, NiRenderer*, NiTexture::TextureFormatPreferences&);
-extern NiRenderer* DAT_011f9508;
-extern NiTexture::TextureFormatPreferences DAT_011a9598;
-extern NiRTTI DAT_011f444c;
-extern const double DAT_01023128, DAT_010ad6d8;
-extern float DAT_011adcc8;
-extern unsigned int DAT_011f91b8;
-extern void (*DAT_011f9f38)(), (*DAT_011f9f3c)();
-extern void (*DAT_011f9f40[16])(), (*DAT_011f9f80[16])();
+extern NiRenderer* g_pkRenderer_011f9508;
+extern NiTexture::TextureFormatPreferences g_kTexturePrefs;
+extern NiRTTI g_rttiA;
+extern const double kDouble_0p0174533, kDouble_0p654498;
+extern float g_fFovTangentScale;
+extern unsigned int g_uiShaderRenderMode;
+extern void (*g_pfnFinishAccumulating)(), (*g_pfnRenderModeCommands)();
+extern void (*g_apfnFinishAccumulatingTable[16])(), (*g_apfnRenderModeCommandTable[16])();
 extern unsigned int (*BSShaderManager_pObjectTypeCallback)(NiAVObject*); // src: XBOX_RETAIL_PDB 0x011f91ec (old: DAT_011f91ec)
-extern ShadowSceneNode* DAT_011f91c8[4];
+extern ShadowSceneNode* g_apShadowSceneNodes[4];
 #pragma intrinsic(sin, cos)
 // The shipped setter was built without optimization.
 #pragma optimize("", off)
 #pragma optimize("", on)
 void __cdecl BSShaderManager_SetShadowSceneNode(int idx, ShadowSceneNode* apSSN);
 
-extern ImageSpaceManager* DAT_011f91ac;
+extern ImageSpaceManager* g_pSh651Holder_011f91ac;
 NiTexture* GetImageSpaceTexture();
-extern "C" NiTexture* DAT_011f95ec;
+extern "C" NiTexture* g_spCurrentAccumulator;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 void __cdecl BSShaderManager_SetAccumulator(NiTexture* apAccum);
 struct PropHelper
@@ -137,10 +137,10 @@ struct tagRECT
     long right;
     long bottom;
 };
-extern float DAT_011f95f4;
-extern float DAT_011f95f8;
-extern float DAT_011f95fc;
-extern float DAT_011f9600;
+extern float g_fRectCenterX;
+extern float g_fRectCenterY;
+extern float g_fRectHalfWidth;
+extern float g_fRectHalfHeight;
 void __cdecl SetRectCenterAndHalfExtents(tagRECT* apLoadedRect);
 
 struct TGProperty;
@@ -196,7 +196,7 @@ struct TGGatherer
 };
 
 // @fnv 0x0046e910
-// src: COMMUNITY 0x0046e910
+// src: XBOX_RETAIL_PDB 0x0046e910
 // pdb: TESDataHandler::CheckTexturesRecurse | TESDataHandler.obj | retail, upstream name already matches, high
 // pdb params: apObject, apModel
 // pdb locals: pgeometry, pshaderProp, ptexProp, index, pnode, ucount, uindex, pchild

@@ -12,6 +12,7 @@ class RotationMatrix3x3
 __forceinline CVec3::CVec3(float a, float b, float c) : x(a), y(b), z(c)
 {}
 // @fnv 0x00b12890
+// src: GUESS 0x00b12890 (confidence: high)
 // pdb: CVec3::operator* | FrondEngine.obj | debug, call graph, high
 // pdb params: cTransform
 CVec3 CVec3::operator*(const RotationMatrix3x3& cTransform) const

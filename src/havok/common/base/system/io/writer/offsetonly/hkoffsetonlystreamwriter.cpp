@@ -7,7 +7,7 @@
 
 
 // pdb: class hkOffsetOnlyStreamWriter, size 0x10, bases: hkStreamWriter, 2 members
-struct hkOffsetOnlyStreamWriter : hkReferencedObject // src: EXE 0x010ea388 (vtable; old: FUN_00e02ef0)
+struct hkOffsetOnlyStreamWriter : hkReferencedObject // src: EXE 0x010ea388 (vtable; old: ConstructOffsetOnlyStreamWriter)
 {
     int m_offset; // src: XBOX_RETAIL_PDB +0x8 (old: m_kPointA)
     int m_eofOffset; // src: XBOX_RETAIL_PDB +0xc (old: m_kPointB)
@@ -17,6 +17,7 @@ struct hkOffsetOnlyStreamWriter : hkReferencedObject // src: EXE 0x010ea388 (vta
 };
 
 // @fnv 0x00e02ef0
+// src: GUESS 0x00e02ef0 (confidence: high)
 hkOffsetOnlyStreamWriter::hkOffsetOnlyStreamWriter()
 {
     m_offset = 0;
@@ -43,7 +44,7 @@ int E02E70Stats::hkOffsetOnlyStreamWriter_write(void* p, int numBytes)
     return numBytes;
 }
 
-class FUN_00e02e90_cls
+class hkOffsetOnlyStreamWriter_View
 {
   public:
     int unk00;
@@ -55,10 +56,11 @@ class FUN_00e02e90_cls
 
 // Applies value to m_08 according to mode (set, add, or subtract from m_0c), then stores the larger of m_08 and m_0c into m_0c and returns 0.
 // @fnv 0x00e02e90
+// src: XBOX_DEBUG_PDB 0x00e02e90
 // pdb: hkOffsetOnlyStreamWriter::seek | hkOffsetOnlyStreamWriter.obj | debug, vtable slot, medium
 // pdb params: offset, whence
 // pdb locals: assertBuf, ostr
-int FUN_00e02e90_cls::ApplyValue(int value, int mode)
+int hkOffsetOnlyStreamWriter_View::ApplyValue(int value, int mode)
 {
     switch (mode)
     {
@@ -99,18 +101,18 @@ void __stdcall hkOffsetOnlyStreamWriter_seekTellSupported(unsigned char* output)
     *output = 1;
 }
 
-struct FUN_00e02ee0_cls
+struct hkStreamWriter
 {
     virtual void vf00();
     int unk04;
     int unk08;
 
-    int GetUnk08_00e02ee0();
+    int hkStreamWriter_tell();
 };
 
 // @fnv 0x00e02ee0
-// src: GUESS 0x00e02ee0 (confidence: low)
-int FUN_00e02ee0_cls::GetUnk08_00e02ee0()
+// src: XBOX_RETAIL_PDB 0x00e02ee0
+int hkStreamWriter::hkStreamWriter_tell()
 {
     return unk08;
 }

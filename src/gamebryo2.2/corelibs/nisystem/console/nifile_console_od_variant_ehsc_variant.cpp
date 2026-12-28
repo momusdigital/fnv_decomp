@@ -16,10 +16,10 @@ struct MersenneTwister
 // pdb: class ArchiveManager, size 0x1, 0 members
 struct ArchiveManager
 {
-    void* FUN_00afe0d0(const char* name, unsigned int a, unsigned int b, unsigned int c);
+    void* Locate(const char* name, unsigned int a, unsigned int b, unsigned int c);
 };
 
-extern ArchiveManager* DAT_011f81dc;
+extern ArchiveManager* g_fileFinder;
 
 class FileStream
 {
@@ -41,7 +41,7 @@ class FileStream
 };
 
 // @fnv 0x00afde50
-// src: COMMUNITY 0x00afde50
+// src: XBOX_RETAIL_PDB 0x00afde50
 // pdb: FileFinder::AccessFile | FileFinder.obj | retail, upstream name already matches, high
 // pdb params: apName, aeMode
 // pdb locals: tempFile
@@ -49,7 +49,7 @@ bool FileFinder_AccessFile(const char* apName, int aeMode)
 {
     if (aeMode == 0)
     {
-        return DAT_011f81dc ? DAT_011f81dc->FUN_00afe0d0(apName, 0, 0, 0xffffffff) : 0;
+        return g_fileFinder ? g_fileFinder->Locate(apName, 0, 0, 0xffffffff) : 0;
     }
     FileStream kFile(apName, aeMode, 0);
     return kFile;

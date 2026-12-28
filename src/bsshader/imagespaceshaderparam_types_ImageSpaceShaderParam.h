@@ -9,7 +9,7 @@
 #include "layout_support.h"
 #include "../../include/NiColorA.h"
 class DFALL_NiTMapItem_unsigned_int_unsigned_int___;
-class ShaderEffectParamLocal_00b8a9e0;
+class ImageSpaceShaderParam_ShaderEffectParamLocal;
 class ImageSpaceShaderParam;
 class NiColorA;
 class NiD3DShaderConstantMap;
@@ -40,25 +40,25 @@ FNV_STATIC_ASSERT(sizeof(NiTPrimitiveArray_enum_NiTexturingProperty__FilterMode_
 #line 33
 #pragma pack(push, 4)
 // local form of ImageSpaceEffectParam: 0x00b8a9e0 needs the 0x24-byte base with arrays at +4/+0x14, as the unit offset checks require.
-class ShaderEffectParamLocal_00b8a9e0
+class ImageSpaceShaderParam_ShaderEffectParamLocal
 {
   public:
     void** m_ppVirtualMethodTable;                                                         // +0x0, 4 bytes
     NiTPrimitiveArray_enum_BSTextureManager__eTextureType_ m_kTextureTypes;  // +0x4, 16 bytes
     NiTPrimitiveArray_enum_NiTexturingProperty__FilterMode_ m_kFilterModes;  // +0x14, 16 bytes
-    // ShaderEffectParamLocal_00b8a9e0
-    // ShaderEffectParamLocal_00b8a9e0& __cdecl ShaderEffectParamLocal_00b8a9e0::*(const ShaderEffectParamLocal_00b8a9e0&)
-    // void __cdecl ShaderEffectParamLocal_00b8a9e0::*()
+    // ImageSpaceShaderParam_ShaderEffectParamLocal
+    // ImageSpaceShaderParam_ShaderEffectParamLocal& __cdecl ImageSpaceShaderParam_ShaderEffectParamLocal::*(const ImageSpaceShaderParam_ShaderEffectParamLocal&)
+    // void __cdecl ImageSpaceShaderParam_ShaderEffectParamLocal::*()
 };
 #pragma pack(pop)
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 46
-FNV_STATIC_ASSERT(sizeof(ShaderEffectParamLocal_00b8a9e0) == 36);
+FNV_STATIC_ASSERT(sizeof(ImageSpaceShaderParam_ShaderEffectParamLocal) == 36);
 #endif
 #line 47
-FNV_STATIC_ASSERT(offsetof(ShaderEffectParamLocal_00b8a9e0, m_ppVirtualMethodTable) == 0);
-FNV_STATIC_ASSERT(offsetof(ShaderEffectParamLocal_00b8a9e0, m_kTextureTypes) == 4);
-FNV_STATIC_ASSERT(offsetof(ShaderEffectParamLocal_00b8a9e0, m_kFilterModes) == 20);
+FNV_STATIC_ASSERT(offsetof(ImageSpaceShaderParam_ShaderEffectParamLocal, m_ppVirtualMethodTable) == 0);
+FNV_STATIC_ASSERT(offsetof(ImageSpaceShaderParam_ShaderEffectParamLocal, m_kTextureTypes) == 4);
+FNV_STATIC_ASSERT(offsetof(ImageSpaceShaderParam_ShaderEffectParamLocal, m_kFilterModes) == 20);
 #pragma pack(push, 4)
 class DFALL_NiTMapItem_unsigned_int_unsigned_int___
 {
@@ -130,10 +130,10 @@ FNV_STATIC_ASSERT(sizeof(NiTMap<unsigned int, unsigned int>) == 16);
 #line 111
 #pragma pack(push, 4)
 // pdb: class ImageSpaceShaderParam, size 0x88, bases: ImageSpaceEffectParam, 13 members
-class ImageSpaceShaderParam : public ShaderEffectParamLocal_00b8a9e0
+class ImageSpaceShaderParam : public ImageSpaceShaderParam_ShaderEffectParamLocal
 {
   public:
-    // base ShaderEffectParamLocal_00b8a9e0 at +0x0, size 36
+    // base ImageSpaceShaderParam_ShaderEffectParamLocal at +0x0, size 36
     NiTexturingProperty::FilterMode m_eShaderFilterMode;           // +0x24, 4 bytes
     NiRenderer::ClearFlags m_eClearFlags;                          // +0x28, 4 bytes
     NiColorA m_eTextureClampMode;                                 // +0x2C, 16 bytes

@@ -28,9 +28,9 @@ public:
         int m_iArrayLength;
         int m_iGrow;
 
-        unsigned int FUN_0044ddc0();
+        unsigned int GetFlags_0044ddc0_2();
         BkButton*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int index);
-        void FUN_007cb2e0(BkButton* const& item);
+        void AddUninitialized(BkButton* const& item);
     };
 
     struct BkDisplayList
@@ -40,9 +40,9 @@ public:
         int m_iArrayLength;
         int m_iGrow;
 
-        unsigned int FUN_0044ddc0();
+        unsigned int GetFlags_0044ddc0_2();
         BkDisplay*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int index);
-        void FUN_007cb2e0(BkDisplay* const& item);
+        void AddUninitialized(BkDisplay* const& item);
     };
 
     struct BkGroup
@@ -58,7 +58,7 @@ public:
         int count;
         int grow;
 
-        unsigned int FUN_0044ddc0();
+        unsigned int GetFlags_0044ddc0_2();
         BookButton*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
     };
 
@@ -135,7 +135,7 @@ public:
     int GetCurrentStatesActorValue();
     int LoveTesterMenu_GetCurrentStatesActorValue();
     int SPECIALBookMenu_GetTotalPointsUsed();
-    void DoIdle_007c6200();
+    void DoIdle();
     bool HandleSpecialBookKey(unsigned int aiButton, int afValue);
     bool TurnPage(bool bForward);
     void InitBook();

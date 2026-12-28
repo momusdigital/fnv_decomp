@@ -5,7 +5,7 @@
 // Retain the original float/word SIMD intrinsic type: the CRT's byte-array
 // lanes would add /GS stack cookies to this unit's solver scratch frame.
 #define _INCLUDED_MM2
-// Exe 0x00e3b0f0 FUN_00e3b0f0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e3b0f0 buildJacobian: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -66,9 +66,9 @@ public:
     hkReal m_damping; // src: XBOX_RETAIL_PDB +0x28 (old: m_fMotorDamping)
     hkReal m_cfm; // src: XBOX_RETAIL_PDB +0x2c (old: m_fMaxErrorDistance)
 
-    void getRuntimeInfo_00e3af80(bool bFlag, unsigned int* pOut);
-    void getConstraintInfo_00e3af40(::ConstraintInfo& info);
-    void buildJacobian_00e3b0f0(const SixteenWordFloatRecord& inNotValid, QueryResultSchema& out) volatile;
+    void GetStiffSpringChainRuntimeInfo(bool bFlag, unsigned int* pOut);
+    void getConstraintInfo(::ConstraintInfo& info);
+    void buildJacobian(const SixteenWordFloatRecord& inNotValid, QueryResultSchema& out) volatile;
     hkpStiffSpringChainData* DestroyAndFree(unsigned int uiFlags) throw();
 
     static void operator delete(void* p) throw()
@@ -79,8 +79,8 @@ public:
 };
 
 // @fnv 0x00e3af80
-// src: HAVOK_LIB 0x00e3af80
-void hkpStiffSpringChainData::getRuntimeInfo_00e3af80(bool bFlag, unsigned int* pOut)
+// src: GUESS 0x00e3af80 (confidence: high)
+void hkpStiffSpringChainData::GetStiffSpringChainRuntimeInfo(bool bFlag, unsigned int* pOut)
 {
     if (bFlag)
     {
@@ -103,8 +103,8 @@ int __cdecl hkpStiffSpringChainData_ReturnConstant_0x64()
 }
 
 // @fnv 0x00e3af40
-// src: HAVOK_LIB 0x00e3af40
-void hkpStiffSpringChainData::getConstraintInfo_00e3af40(::ConstraintInfo& info)
+// src: XBOX_RETAIL_PDB 0x00e3af40
+void hkpStiffSpringChainData::getConstraintInfo(::ConstraintInfo& info)
 {
     info.m_kBridgeAtoms = &m_atoms;
     info.m_iSolverResultCount = 0;
@@ -130,7 +130,7 @@ hkpStiffSpringChainData* hkpStiffSpringChainData::DestroyAndFree(unsigned int ui
     return this;
 }
 
-extern "C" const LocalM128 DAT_01268370;
+extern "C" const LocalM128 g_kIdentityTransformC8C;
 struct QuantizedBoundsData;
 struct SolverSchemaHeader;
 struct SixteenWordFloatRecord
@@ -295,11 +295,11 @@ static __forceinline hkReal hkNormalizeWithLength3(SolverVectorStorage& v)
     return length;
 }
 // @fnv 0x00e3b0f0
-// src: XBOX_PDB 0x00e3b0f0
+// src: XBOX_RETAIL_PDB 0x00e3b0f0
 // pdb: hkpStiffSpringChainData::buildJacobian | hkpStiffSpringChainData.obj | retail, vtable slot, high
 // pdb params: inNotValid, out
 // pdb locals: newIn, accumulators, numConstraints, entities, baseAccum, assertBuf, ostr, bp
-void hkpStiffSpringChainData::buildJacobian_00e3b0f0(const SixteenWordFloatRecord& inNotValid, QueryResultSchema& out) volatile
+void hkpStiffSpringChainData::buildJacobian(const SixteenWordFloatRecord& inNotValid, QueryResultSchema& out) volatile
 {
     AppendEventRecord(inNotValid, out, inNotValid.m_pByteBuffer, 8);
     SixteenWordFloatRecord in = inNotValid;
@@ -337,7 +337,7 @@ void hkpStiffSpringChainData::buildJacobian_00e3b0f0(const SixteenWordFloatRecor
         }
         else
         {
-            bp.m_kConstraintAxis.m_vComponents = DAT_01268370;
+            bp.m_kConstraintAxis.m_vComponents = g_kIdentityTransformC8C;
             length = 0.0f;
         }
         hkLoadVelocityAccumulators(&in);

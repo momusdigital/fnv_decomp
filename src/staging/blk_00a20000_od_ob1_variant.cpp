@@ -8,11 +8,11 @@
 // (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
 #include "../../include/layout_support.h"
 #include "../../include/NiAllocator.h"
-struct FUN_00a23a30_Class
+struct GetField1B08_Class
 {
     unsigned int GetField1B08();
 };
-struct FUN_00a25bf0_class
+struct GetByteAtIndex68_Class
 {
     int m_00;
     int m_04;
@@ -41,20 +41,20 @@ struct FUN_00a25bf0_class
     int m_60;
     int m_64;
     int m_68;
-    char UpdateState_00a25bf0(int a);
+    char GetByteAtIndex68(int a);
 };
-struct FUN_00a25d50_Class
+struct GetFieldAt14278_Class
 {
     unsigned int GetField14278();
 };
 extern "C" __declspec(dllimport) char* __stdcall lstrcpyA(char* dst, const char* src);
 char* __cdecl Object_LstrcpyA_Thunk(char* dst, char* src);
-struct FUN_00a24f10_Class
+struct Controls_GetKeybind_Class
 {
     unsigned int Controls_GetKeybind(unsigned int i);
 };
-extern int DAT_00ff0000;
-struct FUN_00a24f60_Class
+extern int kRedChannelMask;
+struct Controls_SetKeybind_Class
 {
     void Controls_SetKeybind(int a, unsigned int b);
 };
@@ -63,57 +63,57 @@ struct InputManager
     void Controls_ClearUserAction(int);
     void Controls_ClearUserActions();
 };
-struct FUN_00a24080_Class
+struct GetFlagForType_Class
 {
     unsigned int GetFlagForType(int a);
 };
-extern unsigned short DAT_011f35bc;
-extern unsigned short DAT_011f35ac;
-struct FUN_00a25560_Class
+extern unsigned short g_uiPrevPadButtons;
+extern unsigned short g_uiPadButtons;
+struct UpdateGlobalMaskedBits_Class
 {
     void UpdateGlobalMaskedBits(int a);
 };
-extern bool DAT_011f35c8;
-struct FUN_00a269f0_Class
+extern bool g_bPadInputActive;
+struct ReadTwoShorts_Class
 {
     void ReadTwoShorts(int);
 };
-struct FUN_00a257c0_Class
+struct Controls_View
 {
     void Controls_Poll(float v);
 };
-struct FUN_00a26010_Class
+struct return_1_3_Class
 {
     unsigned char return_1_3();
     int m_50;
     int m_68;
     void AddEntry(int a);
 };
-struct FUN_00a25d80_Class
+struct ReturnZeroByte_Class
 {
     char nullsub_306();
 };
-struct FUN_00a25dc0_Class
+struct IgnoreOneArgument_Class
 {
     void nullsub_303(int a);
 };
-struct FUN_00a25dd0_Class
+struct IgnoreOneArgumentSecond_Class
 {
     void nullsub_302(int a);
 };
-struct FUN_00a25fb0_Class
+struct IgnoreTwoArguments_Class
 {
     void nullsub_299(int a, int b);
 };
-struct FUN_00a232d0_Class
+struct GetFlag_Class
 {
     unsigned int GetFlag(int a, int b);
 };
-struct FUN_00a24eb0_Class
+struct Controls_RemoveDuplicateControls_Class
 {
     void Controls_RemoveDuplicateControls(int a, int b);
 };
-struct FUN_00a26480_class
+struct ComputeScaledElementCount_Class
 {
     int m_00;
     int m_04;
@@ -124,13 +124,13 @@ struct FUN_00a26480_class
     unsigned short m_16;
     unsigned short m_18;
     unsigned short m_1a;
-    unsigned int ComputeValue_00a26480(FUN_00a26480_class* p, unsigned short n);
+    unsigned int ComputeScaledElementCount(ComputeScaledElementCount_Class* p, unsigned short n);
 };
-struct FUN_00a264d0_Class
+struct ComputeScaledRatio_Class
 {
     unsigned int ComputeScaledRatio(unsigned short* p, unsigned short v);
 };
-struct FUN_00a26310_Class
+struct XRumbleControl_InitRumble_Class
 {
     int m_00;
     int m_04;
@@ -145,10 +145,10 @@ struct FUN_00a26310_Class
     int m_28;
     int m_2c;
     int m_30;
-    void XRumbleControl_InitRumble(int a, FUN_00a26480_class* b);
+    void XRumbleControl_InitRumble(int a, ComputeScaledElementCount_Class* b);
 };
 
-struct FUN_00a22640_Class
+struct ResetPairAt38_Class
 {
     int m_00;
     int m_04;
@@ -165,9 +165,9 @@ struct FUN_00a22640_Class
     int m_30;
     int m_34;
     ::BSStringT<char> m_38;
-    void ProcessState_00a22640();
+    void ResetPairAt38();
 };
-struct FUN_00a24b70_Class
+struct Controls_InitDefaultKeybinds_Class
 {
     unsigned char m_00[4];
     unsigned int m_04;
@@ -176,41 +176,41 @@ struct FUN_00a24b70_Class
 
     void Controls_InitDefaultKeybinds(int param);
 };
-struct FUN_00a25d70_Class
+struct ReturnZeroInt_Class
 {
     unsigned int nullsub_307();
 };
-struct FUN_00a25da0_Class
+struct ReturnZeroByteSecond_Class
 {
     char nullsub_304();
 };
 void* _memmove(void* dst, const void* src, unsigned int count);
-struct FUN_00a25e20_Class
+struct WriteDwordToBuffer_Class
 {
-    void UpdateFields_00a25e20(int* a, int* b, void* src);
+    void WriteDwordToBuffer(int* a, int* b, void* src);
 };
 void* __cdecl _memmove(void* dst, const void* src, unsigned int count);
-struct FUN_00a25e70_Class
+struct WriteByteToBuffer_Class
 {
-    void UpdateState_00a25e70(int* a, int* b, int src);
+    void WriteByteToBuffer(int* a, int* b, int src);
 };
 void* _memmove(void* dst, const void* src, unsigned int count);
-struct FUN_00a25ec0_Class
+struct WriteFourBytesToBuffer_Class
 {
-    void UpdateFields_00a25ec0(int* a, int* b, void* src);
+    void WriteFourBytesToBuffer(int* a, int* b, void* src);
 };
 void* _memmove(void* dst, const void* src, unsigned int n);
-struct FUN_00a25f10_Class
+struct CopyBytesToBuffer_Class
 {
     void CopyBytesToBuffer(int* a, int* b, void* src);
 };
-struct FUN_00a26220_Class
+struct ForwardToNodeList_Class
 {
-    unsigned int ProcessAndReturnValue_00a26220();
-    unsigned int FUN_00a26240();
+    unsigned int ForwardToNodeList();
+    unsigned int ClearLinkedNodes_Class();
 };
 extern "C" __declspec(dllimport) unsigned int __stdcall GetTickCount();
-struct FUN_00a262d0_Class
+struct ConstructTickStampedEntry_Class
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -227,15 +227,15 @@ struct FUN_00a262d0_Class
     unsigned int m_30;
     unsigned int m_34;
     unsigned int m_38;
-    FUN_00a262d0_Class(unsigned int a);
+    ConstructTickStampedEntry_Class(unsigned int a);
 };
-extern unsigned char DAT_011f35ae;
-extern unsigned char DAT_011f35af;
-extern unsigned char DAT_011f35be;
-extern unsigned char DAT_011f35bf;
-extern short DAT_011f35b0;
-extern short DAT_011f35b2;
-struct FUN_00a23e10_Class : public FUN_00a24080_Class
+extern unsigned char g_ucPadLeftTrigger;
+extern unsigned char g_ucPadRightTrigger;
+extern unsigned char g_ucPrevPadLeftTrigger;
+extern unsigned char g_ucPrevPadRightTrigger;
+extern short g_iPadThumbLX;
+extern short g_iPadThumbLY;
+struct Controls_GetControllerButton_Class : public GetFlagForType_Class
 {
     int Controls_GetControllerButton(int param1, int param2);
 };
@@ -257,7 +257,7 @@ struct InputInterface
     virtual unsigned long __stdcall AddRef() = 0;
     virtual unsigned long __stdcall Release() = 0;
 };
-extern NiAllocator DAT_011f6238;
+extern NiAllocator g_memoryManager_011f6238_2;
 struct InputManagerClose
 {
     unsigned int unk00;
@@ -282,15 +282,15 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetPrivateProfileString
 extern "C" long __cdecl strtol(const char* str, char** endptr, int base);
 extern "C" int __cdecl strcpy_s(char* dst, unsigned int size, const char* src);
 extern "C" int __cdecl strcat_s(char* dst, unsigned int size, const char* src);
-extern char DAT_01202fa0[];
-extern const char* DAT_011a2ff8;
-extern const char* DAT_011a7e60[];
-struct ControlsIniLoader : public FUN_00a24f60_Class
+extern char g_acMessageFileBasePath[];
+extern const char* g_pIniFileName;
+extern const char* g_apControlNames[];
+struct ControlsIniLoader : public Controls_SetKeybind_Class
 {
     void LoadControlsFromIni();
 };
-// FUN_00a232c0 : an empty __thiscall member function (an /Od build).
-struct FnvEmpty_00a232c0
+// DoNothing : an empty __thiscall member function (an /Od build).
+struct DoNothing_FnvEmpty
 {
     void nullsub_1();
 };
@@ -2043,11 +2043,11 @@ struct ButtonDevice
     unsigned char clicks[8];
     int Controls_GetMouseButton(int button, unsigned int query);
 };
-extern unsigned char DAT_011f35ae;
-extern unsigned char DAT_011f35af;
-extern short DAT_011f35b0;
-extern short DAT_011f35b2;
-class A23D40Input : public FUN_00a24080_Class
+extern unsigned char g_ucPadLeftTrigger;
+extern unsigned char g_ucPadRightTrigger;
+extern short g_iPadThumbLX;
+extern short g_iPadThumbLY;
+class A23D40Input : public GetFlagForType_Class
 {
   public:
     void HandleInputKey(int iKey);
@@ -2059,7 +2059,7 @@ class A24080Property
 
     unsigned int GetFlagForType(int iType);
 };
-struct FUN_00a25180_cls
+struct Controls_SetActionMapping_Class
 {
     void Controls_RemoveDuplicateControls(int a, int b);
     void Controls_SetActionMapping(int a1, int a2, unsigned char a3);
@@ -3851,7 +3851,7 @@ class SpawnedObject
     virtual void __stdcall v1C();
     virtual void __stdcall v20();
 };
-struct FUN_00a252d0_cls
+struct SetEnabled_Class
 {
     int unk00;
     unsigned int m_flags;
@@ -3861,9 +3861,9 @@ struct FUN_00a252d0_cls
 
     void SetEnabled(unsigned char enable);
 };
-void __cdecl FUN_00ec61c0(void* dst, int value, unsigned int size);
+void __cdecl _fnv_zlib_memset_00ec61c0(void* dst, int value, unsigned int size);
 void DIEnumDevicesCallback();
-struct FUN_00a25810_Target
+struct ResetTargetState_Target
 {
     int m_00;
     int m_04;
@@ -3875,23 +3875,23 @@ struct FUN_00a25810_Target
     int m_1c;
     int m_20;
 };
-struct FUN_00a25810_Class
+struct ResetTargetState_Class
 {
     void ResetTargetState();
 };
 extern "C" void __stdcall XInputManager_KillRumbles(int, unsigned short*);
-// FUN_00a25870 - returns the flag byte stored in the global at 0x011f3630.
+// GetProfileStateByte - returns the flag byte stored in the global at 0x011f3630.
 // The module is an unoptimised (/Od) build, so even this one-liner keeps the
 // full frame: push ebp / mov ebp,esp / mov al,[g] / pop ebp / ret.
-extern unsigned char DAT_011f3630;
-unsigned char Runtime_GetDAT011f3630();
+extern unsigned char g_ucProfileStateByte;
+unsigned char g_ucProfileStateByte_011f3630();
 void* __cdecl _fnv_zlib_memset(void* dst, int val, unsigned int size);
 struct InputPair
 {
     int unk00;
     int unk04;
 };
-struct FUN_00a259b0
+struct ConstructGamerProfile_Class
 {
     unsigned char keys[4];
     unsigned char unk04;
@@ -3939,13 +3939,13 @@ struct FUN_00a259b0
     int unk3b4;
     unsigned char buf3b8[0x13ec0];
     int unk14278;
-    FUN_00a259b0();
+    ConstructGamerProfile_Class();
 };
-struct FUN_00a25bc0_Class
+struct DoNothing1_Class
 {
     void nullsub_313();
 };
-struct FUN_00a25bd0_cls
+struct DoNothing2_Class
 {
     int unk00;
     void nullsub_312();
@@ -3954,11 +3954,11 @@ struct S
 {
     void nullsub_311();
 };
-extern int* DAT_011f63a8;
-extern int DAT_011f3638;
-extern int DAT_011f363c;
-extern int DAT_01202800;
-struct S_00a25c80_Class
+extern int* g_pPresenceContext;
+extern int uXenonPresenceUpdateInterval;
+extern int g_iPresenceUpdateValue;
+extern int g_bAD6F40DefaultEnabled;
+struct CheckPresenceUpdate_Class
 {
     int m_00;
     unsigned char m_04;
@@ -4018,60 +4018,60 @@ struct S_00a25c80_Class
     unsigned char m_85;
     unsigned char m_86;
     unsigned char m_87;
-    void ProcessAndReturnValue_00a25c80();
+    void CheckPresenceUpdate();
 };
-struct FUN_00a25d30_Class
+struct DoNothing3_Class
 {
     void nullsub_310();
 };
-struct FUN_00a25d40_cls
+struct DoNothing4_Class
 {
     int unk00;
     void nullsub_309();
 };
-struct FUN_00a25d90_cls
+struct DoNothing5_Class
 {
     int m_00;
     void nullsub_305();
 };
-struct FUN_00a25db0_cls
+struct DoNothing6_Class
 {
     int unk00;
     void nullsub_297();
 };
-struct FUN_00a25de0_Class
+struct DoNothingForGamerProfile_Class
 {
     void nullsub_301();
 };
-struct FUN_00a25df0_cls
+struct DoNothing7_Class
 {
     int unk00;
     void nullsub_300();
 };
-void __cdecl FUN_00ec44d0(int a, int b, int c);
-class FUN_00a25f60_cls
+void __cdecl _memmove_00ec44d0(int a, int b, int c);
+class WriteBytesToBuffer_Class
 {
   public:
-    void UpdateFields_00a25f60(int* p1, int* p2, int p3, int p4);
+    void WriteBytesToBuffer(int* p1, int* p2, int p3, int p4);
 };
-struct FUN_00a26300_Class
+struct DoNothing8_Class
 {
     void nullsub_298();
 };
-struct FUN_00a26410_arg
+struct ClampOrDispatchValue_arg
 {
     unsigned int m_00;
     unsigned int m_04;
 };
-struct FUN_00a26a50_Class
+struct ApplyHalfCycleGate_Class_00a26a50
 {
-    unsigned short UpdateState_00a26a50(FUN_00a26410_arg* a, unsigned int b);
+    unsigned short ApplyHalfCycleGate(ClampOrDispatchValue_arg* a, unsigned int b);
 };
-struct FUN_00a26410_cls : FUN_00a26a50_Class
+struct ClampOrDispatchValue_Class : ApplyHalfCycleGate_Class_00a26a50
 {
-    unsigned short ClampOrDispatchValue(FUN_00a26410_arg* a, unsigned int b);
+    unsigned short ClampOrDispatchValue(ClampOrDispatchValue_arg* a, unsigned int b);
 };
-struct FUN_00a26520_Class
+struct UpdateWaveChannel_Class
 {
     void UpdateWaveChannel(int a, short* b, int c);
 };
@@ -4081,13 +4081,13 @@ struct TwoShorts
     short x;
     short y;
 };
-extern const double DAT_01023128;
-extern const double DAT_01012070;
-extern const double DAT_01011590;
-double __cdecl FUN_00eca060(double v);
-struct FUN_00a26a50_cls
+extern const double kDouble_0p0174533;
+extern const double g_maxLen_01012070;
+extern const double kDouble_2_01011590;
+double __cdecl Sine(double v);
+struct ApplyHalfCycleGate_Class
 {
-    unsigned short UpdateState_00a26a50(unsigned int* p, unsigned int angle);
+    unsigned short ApplyHalfCycleGate(unsigned int* p, unsigned int angle);
 };
 struct Scratch
 {
@@ -4096,8 +4096,8 @@ struct Scratch
     unsigned char leftTrigger, rightTrigger;
     short leftX, leftY, rightX, rightY;
 };
-extern Scratch DAT_011f35a8;
-extern Scratch DAT_011f35b8;
+extern Scratch g_kXInputState;
+extern Scratch g_kPrevXInputState;
 int __stdcall XInputGetState_009f996e(int user, Scratch* state);
 struct PollingDevice
 {
@@ -5936,8 +5936,8 @@ struct Controller
     unsigned char enabled;
     void Controls_Rumble(float leftMotor, float rightMotor, int timeInMillis, int iWavelength, int aRumblePattern, unsigned char abAlternate, bool bOverride);
 };
-int __cdecl FUN_00ec68e4(const char* name, unsigned int a1);
-class FUN_00a261a0_cls
+int __cdecl __stricmp_00ec68e4(const char* name, unsigned int a1);
+class GetContentBit_Class
 {
   public:
     int XGamerProfile_GetContentBit(unsigned int cCode);
@@ -5968,44 +5968,46 @@ struct WaveController
     void UpdateWaveChannel(int channel, short* output, unsigned int delta);
 };
 
-struct FUN_00a26240
+struct ClearLinkedNodes_Class
 {
     int a, b;
-    ~FUN_00a26240();
+    ~ClearLinkedNodes_Class() { ClearLinkedNodes_Clear(); }
+    void ClearLinkedNodes_Clear();
 };
 struct PoolDelQ
 {
     __forceinline void operator delete(void* p)
     {
         int aiD[3];
-        DAT_011f6238.Deallocate(p);
+        g_memoryManager_011f6238_2.Deallocate(p);
     }
 };
-struct FUN_00a25b00 : PoolDelQ
+struct DestroyGamerProfile_Class : PoolDelQ
 {
     char pad[0x3ac];
-    FUN_00a26240 kList;
-    ~FUN_00a25b00();
+    ClearLinkedNodes_Class kList;
+    ~DestroyGamerProfile_Class();
     void nullsub_302(int a);
 };
-extern FUN_00a25b00* DAT_011f3634Q;
+extern DestroyGamerProfile_Class* g_pGamerProfileQ;
 // @fnv 0x00a25b00
+// src: GUESS 0x00a25b00 (confidence: medium)
 // pdb: XGamerProfile::~XGamerProfile | XGamerProfile.obj | debug, object-file run extension, low
-FUN_00a25b00::~FUN_00a25b00()
+DestroyGamerProfile_Class::~DestroyGamerProfile_Class()
 {
-    if (DAT_011f3634Q)
+    if (g_pGamerProfileQ)
     {
-        delete DAT_011f3634Q;
+        delete g_pGamerProfileQ;
         nullsub_302(0);
     }
 }
 
-// Reconstruction of FUN_00a22660 (input-device-manager init), 1417 B, __thiscall, ret 4.
+// Reconstruction of Controls::Controls (input-device-manager init), 1417 B, __thiscall, ret 4.
 //
 // The target's allocation site 0x00a22a98..0x00a22aa4 is
 //     6a 40            push 0x40
-//     b9 38 62 1f 01   mov  ecx, OFFSET DAT_011f6238   (memory-manager singleton)
-//     e8 9c 13 08 00   call FUN_00aa3e40              (__thiscall pool alloc)
+//     b9 38 62 1f 01   mov  ecx, OFFSET g_memoryManager_011f6238_2   (memory-manager singleton)
+//     e8 9c 13 08 00   call Allocate              (__thiscall pool alloc)
 //     89 45 b4         mov  [ebp-0x4c], eax
 // followed by the new-expression EH state 0 (mov dword [ebp-4],0) and an unwind
 // action at 0x00f1e7a0 = `mov eax,[ebp-0x4c]; push eax; call ??3@YAXPAX@Z`.
@@ -6014,18 +6016,18 @@ FUN_00a25b00::~FUN_00a25b00()
 // __forceinline (p7.cpp) and the checker's `#pragma optimize("",on)` (p9.cpp) do not
 // inline it.  Under /Ob1 the site is byte-identical to the target (p6.cpp with /Ob1).
 
-extern "C" char DAT_01100ed4;  // IID_IDirectInput8A
-extern "C" char DAT_01100f84;  // GUID_SysMouse
-extern "C" char DAT_01100f74;  // GUID_SysKeyboard
-extern "C" char DAT_01100cb4;  // c_dfDIMouse
-extern "C" char DAT_01100aac;  // c_dfDIKeyboard
+extern "C" char kIidDirectInput8A;  // IID_IDirectInput8A
+extern "C" char kGuidSysMouse;  // GUID_SysMouse
+extern "C" char kGuidSysKeyboard;  // GUID_SysKeyboard
+extern "C" char kMouseDataFormat;  // c_dfDIMouse
+extern "C" char kKeyboardDataFormat;  // c_dfDIKeyboard
 
-extern "C" unsigned char DAT_011f35d0[];  // Setting objects, 12 B each
-extern "C" unsigned char DAT_011f35d4;
-extern "C" unsigned char DAT_011f35dc[];
-extern "C" unsigned char DAT_011f35e0;
-extern "C" unsigned char DAT_011f35e8[];
-extern "C" unsigned char DAT_011f35ec;
+extern "C" unsigned char g_kControlsSetting_0[];  // Setting objects, 12 B each
+extern "C" unsigned char g_ucControlsSettingValue_0;
+extern "C" unsigned char g_kControlsSetting_1[];
+extern "C" unsigned char g_ucControlsSettingValue_1;
+extern "C" unsigned char g_kControlsSetting_2[];
+extern "C" unsigned char g_ucControlsSettingValue_2;
 inline bool SettingIs(const unsigned char* apSetting, bool abValue)
 {
     return apSetting ? apSetting[4] == abValue : false;
@@ -6033,7 +6035,7 @@ inline bool SettingIs(const unsigned char* apSetting, bool abValue)
 
 inline void* operator new(unsigned int size)
 {
-    return DAT_011f6238.Allocate(size);
+    return g_memoryManager_011f6238_2.Allocate(size);
 }
 
 extern "C" long __stdcall DirectInput8Create_0(void* hinst, unsigned int version, void* iid, void** out, void* outer);
@@ -6046,7 +6048,7 @@ extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* key);
 extern "C" __declspec(dllimport) int __stdcall SwapMouseButton(int sw);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetDoubleClickTime(void);
 extern "C" __declspec(dllimport) void* __stdcall GetActiveWindow(void);
-extern "C" long __cdecl FUN_00eca6d3(const char* s);
+extern "C" long __cdecl SLStrToLong(const char* s);
 
 struct IDI8
 {
@@ -6079,11 +6081,11 @@ struct Elem2
     int m00, m04, m08, m0c, m10, m14, m18, m1c, m20;
 };
 
-struct FUN_00a262d0_C40  // 0x40 bytes, ctor at 0x00a262d0
+struct ConstructTickStampedEntry_C40  // 0x40 bytes, ctor at 0x00a262d0
 {
     int m00, m04, m08, m0c, m10, m14, m18, m1c;
     int m20, m24, m28, m2c, m30, m34, m38, m3c;
-    FUN_00a262d0_C40(unsigned int a);
+    ConstructTickStampedEntry_C40(unsigned int a);
     void XRumbleControl_InitRumble(int a, Elem2* b);
 };
 
@@ -6112,7 +6114,7 @@ struct Mgr
     int m1b54;
     unsigned char pad1b58[8];
     unsigned char m1b60[0x20];
-    FUN_00a262d0_C40* m1b80;
+    ConstructTickStampedEntry_C40* m1b80;
     Elem2* m1b84;
     unsigned char m1b88;
     unsigned char pad1b89[7];
@@ -6127,12 +6129,12 @@ struct Mgr
 __forceinline Elem2* NewZeroedElem2()
 {
     unsigned int uiSizeVal = 0x24;
-    void* pMemory = DAT_011f6238.Allocate(uiSizeVal);
-    return (Elem2*)(pMemory ? (FUN_00ec61c0(pMemory, 0, uiSizeVal), pMemory) : 0);
+    void* pMemory = g_memoryManager_011f6238_2.Allocate(uiSizeVal);
+    return (Elem2*)(pMemory ? (_fnv_zlib_memset_00ec61c0(pMemory, 0, uiSizeVal), pMemory) : 0);
 }
 
 // @fnv 0x00a22660
-// src: COMMUNITY 0x00a22660
+// src: XBOX_RETAIL_PDB 0x00a22660
 // pdb: Controls::Controls | XControls.obj | retail, upstream name already matches, high
 // pdb locals: I, ikeyIdx
 Mgr* Mgr::Controls_Controls(int arg)
@@ -6141,22 +6143,22 @@ Mgr* Mgr::Controls_Controls(int arg)
     this->m04 = 0;
     this->m1b92 = 0;
 
-    DirectInput8Create_0((void*)arg, 0x800, &DAT_01100ed4, (void**)&this->m08, 0);
+    DirectInput8Create_0((void*)arg, 0x800, &kIidDirectInput8A, (void**)&this->m08, 0);
 
-    if (SettingIs(DAT_011f35d0, true))
+    if (SettingIs(g_kControlsSetting_0, true))
     {
         this->SetEnabled(1);
     }
 
     this->m2c = 0;
     void* pDev;
-    long hr = this->m08->CreateDevice(&DAT_01100f84, &pDev, 0);
+    long hr = this->m08->CreateDevice(&kGuidSysMouse, &pDev, 0);
     DIPROPDWORD propVal;
     if (hr == 0)
     {
         this->m04 |= 4;
         this->m2c = (IDIDev*)pDev;
-        if (SettingIs(DAT_011f35dc, true))
+        if (SettingIs(g_kControlsSetting_1, true))
         {
             this->m2c->SetCooperativeLevel(GetActiveWindow(), 0x16);
         }
@@ -6164,7 +6166,7 @@ Mgr* Mgr::Controls_Controls(int arg)
         {
             this->m2c->SetCooperativeLevel(GetActiveWindow(), 0x15);
         }
-        this->m2c->SetDataFormat(&DAT_01100cb4);
+        this->m2c->SetDataFormat(&kMouseDataFormat);
         propVal.dwSize = 0x14;
         propVal.dwHeaderSize = 0x10;
         propVal.dwHow = 0;
@@ -6185,7 +6187,7 @@ Mgr* Mgr::Controls_Controls(int arg)
         cb = 0xa;
         if (RegQueryValueExA(hKeyStep, "MouseSensitivity", 0, &typeIn, (unsigned char*)acValueResult, &cb) == 0)
         {
-            this->m1b50 = (unsigned char)FUN_00eca6d3(acValueResult);
+            this->m1b50 = (unsigned char)SLStrToLong(acValueResult);
         }
         RegCloseKey(hKeyStep);
     }
@@ -6194,16 +6196,16 @@ Mgr* Mgr::Controls_Controls(int arg)
     SwapMouseButton(this->m1b4c);
     this->m1b54 = GetDoubleClickTime();
 
-    FUN_00ec61c0(&this->m1b60[0], 0, 0x20);
-    FUN_00ec61c0(&this->m1af8[0], 0, 0x2c);
+    _fnv_zlib_memset_00ec61c0(&this->m1b60[0], 0, 0x20);
+    _fnv_zlib_memset_00ec61c0(&this->m1af8[0], 0, 0x2c);
     this->m1af8[0] = 0x2c;
 
-    if (SettingIs(DAT_011f35e8, true))
+    if (SettingIs(g_kControlsSetting_2, true))
     {
         this->m04 |= 8;
     }
 
-    hr = this->m08->CreateDevice(&DAT_01100f74, &pDev, 0);
+    hr = this->m08->CreateDevice(&kGuidSysKeyboard, &pDev, 0);
     if (hr == 0)
     {
         this->m04 |= 2;
@@ -6229,16 +6231,16 @@ Mgr* Mgr::Controls_Controls(int arg)
             hr = 1;
             break;
         }
-        this->m30->SetDataFormat(&DAT_01100aac);
+        this->m30->SetDataFormat(&kKeyboardDataFormat);
     }
 
-    FUN_00ec61c0(&this->m34[0], 0, 0x500);
-    FUN_00ec61c0(&this->m18f8[0], 0, 0x200);
-    FUN_00ec61c0(&this->m1b24[0], 0, 0x28);
+    _fnv_zlib_memset_00ec61c0(&this->m34[0], 0, 0x500);
+    _fnv_zlib_memset_00ec61c0(&this->m18f8[0], 0, 0x200);
+    _fnv_zlib_memset_00ec61c0(&this->m1b24[0], 0, 0x28);
     this->m1b90 = 0;
     this->m1b91 = 0;
 
-    this->m1b80 = new FUN_00a262d0_C40(0);
+    this->m1b80 = new ConstructTickStampedEntry_C40(0);
 
     {
         this->m1b84 = NewZeroedElem2();
@@ -6258,51 +6260,52 @@ Mgr* Mgr::Controls_Controls(int arg)
     return this;
 }
 
-struct S_00a25920_Obj
+struct XGamerProfile
 {
     int unk00;
     static __forceinline void* operator new(unsigned int)
     {
-        return DAT_011f6238.Allocate(0x14280);
+        return g_memoryManager_011f6238_2.Allocate(0x14280);
     }
-    S_00a25920_Obj();
+    XGamerProfile();
 };
-extern S_00a25920_Obj* DAT_011f3634;
+extern XGamerProfile* g_pGamerProfile;
 // @fnv 0x00a25920
-// src: XBOX_PDB 0x00a25920
+// src: XBOX_RETAIL_PDB 0x00a25920
 // pdb: XGamerProfile::Instance | XGamerProfile.obj | retail, upstream name already matches, high
-S_00a25920_Obj* __cdecl XGamerProfile_Instance()
+XGamerProfile* __cdecl XGamerProfile_Instance()
 {
-    if (DAT_011f3634 == 0)
+    if (g_pGamerProfile == 0)
     {
-        DAT_011f3634 = new S_00a25920_Obj;
+        g_pGamerProfile = new XGamerProfile;
     }
-    return DAT_011f3634;
+    return g_pGamerProfile;
 }
 
 // @fnv 0x00a25880
-// src: GUESS 0x00a25880 (confidence: low)
+// src: GUESS 0x00a25880 (confidence: medium)
 // pdb: XGamerProfile::Init | XGamerProfile.obj | retail, object-file run extension, low
-void Object_UpdateFields_00a25880()
+void InitializeGamerProfile()
 {
-    if (!DAT_011f3634)
-        DAT_011f3634 = new S_00a25920_Obj();
-    ((FUN_00a25de0_Class*)DAT_011f3634)->nullsub_301();
+    if (!g_pGamerProfile)
+        g_pGamerProfile = new XGamerProfile();
+    ((DoNothingForGamerProfile_Class*)g_pGamerProfile)->nullsub_301();
 }
 
 __forceinline void __cdecl operator delete(void* memory)
 {
-    DAT_011f6238.Deallocate(memory);
+    g_memoryManager_011f6238_2.Deallocate(memory);
 }
 
 // @fnv 0x00a26240
-FUN_00a26240::~FUN_00a26240()
+// src: GUESS 0x00a26240 (confidence: high)
+void ClearLinkedNodes_Class::ClearLinkedNodes_Clear()
 {
     while (b)
     {
-        int next = ((FUN_00a26240*)b)->b;
-        ((FUN_00a26240*)b)->b = 0;
-        delete (FUN_00a26240*)b;
+        int next = ((ClearLinkedNodes_Class*)b)->b;
+        ((ClearLinkedNodes_Class*)b)->b = 0;
+        delete (ClearLinkedNodes_Class*)b;
         b = next;
     }
     a = 0;

@@ -133,7 +133,7 @@ struct XPMenu : HUDMainMenu
 };
 
 // @fnv 0x0077c4e0
-// src: XBOX_PDB 0x0077c4e0
+// src: XBOX_RETAIL_PDB 0x0077c4e0
 // pdb: HUDMainMenu::UpdateXPMeter | HUDMainMenu.obj | retail, upstream name already matches, high
 // pdb locals: bplayerReadyToLevel, bplayerInCombat, bxpMeterFadeFinished, falpha, bxpMeterShowing, piter, ixpDelta, pitem, icurrXP, iprevThreshold, psoundHand, inextThreshold, tmp, fxp, fxFadeEnd, fxMin, bfadeFinishedPointer, fxMax, strLevel, bfadeFinished, balphadOut, balreadyShown
 void XPMenu::HUDMainMenu_UpdateXPMeter()

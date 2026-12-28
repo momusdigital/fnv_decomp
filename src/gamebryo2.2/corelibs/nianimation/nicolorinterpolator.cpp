@@ -46,7 +46,7 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(const NiPointer&
 template <class T> inline NiPointer<T>::operator T*() const { return m_pObject; }
 template <class T> inline T* NiPointer<T>::operator->() const { return m_pObject; }
 
-extern const NiColorA DAT_011a9430;
+extern const NiColorA g_kInvalidColor;
 
 class ColorAnimationKey : public NiAnimationKey
 {
@@ -66,6 +66,7 @@ inline void NiRefObject::DecRefCount()
 }
 
 // @fnv 0x00a3bfb0
+// src: XBOX_RETAIL_PDB 0x00a3bfb0
 // pdb: NiColorInterpolator::Update | NiColorInterpolator.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkInterpTarget, kValue
 // pdb locals: uiNumKeys, pkKeys, ucSize, eType
@@ -74,7 +75,7 @@ bool NiColorInterpolator::Update(float fTime, NiObjectNET*, NiColorA& kValue)
     if (m_fLastTime == fTime)
     {
         kValue = m_kColorValue;
-        if (m_kColorValue.operator==(DAT_011a9430))
+        if (m_kColorValue.operator==(g_kInvalidColor))
             return false;
         return true;
     }
@@ -90,19 +91,19 @@ bool NiColorInterpolator::Update(float fTime, NiObjectNET*, NiColorA& kValue)
                 ColorAnimationKey::NiColorKey_GenInterp(fTime, pkKeys, eType, uiNumKeys, m_uiLastIdx, ucKeySize);
     }
 
-    if (m_kColorValue.operator==(DAT_011a9430))
+    if (m_kColorValue.operator==(g_kInvalidColor))
         return false;
     kValue = m_kColorValue;
     m_fLastTime = fTime;
     return true;
 }
 
-namespace fnv_00a3bd10 {
-extern int DAT_01096e14;
-extern NiColorA const DAT_011a9430;
-extern int DAT_011a9434;
-extern int DAT_011a9438;
-extern int DAT_011a943c;
+namespace fnv_NiColorInterpolatorConstructor {
+extern int NiColorInterpolator_vtable;
+extern NiColorA const g_kInvalidColor;
+extern int g_fInvalidColorGreen;
+extern int g_fInvalidColorBlue;
+extern int g_fInvalidColorAlpha;
 
 
 // @fnv 0x00a3bd10
@@ -111,8 +112,8 @@ extern int DAT_011a943c;
 NiColorInterpolator* __fastcall NiColorInterpolatorConstructor(NiColorInterpolator* pThis, int, void* pkColorData)
 {
     reinterpret_cast<NiKeyBasedInterpolator*>(pThis)->NiKeyBasedInterpolator::NiKeyBasedInterpolator();
-    *reinterpret_cast<int**>(pThis) = &DAT_01096e14;
-    *reinterpret_cast<NiColorA*>(reinterpret_cast<char*>(pThis) + 0x0c) = DAT_011a9430;
+    *reinterpret_cast<int**>(pThis) = &NiColorInterpolator_vtable;
+    *reinterpret_cast<NiColorA*>(reinterpret_cast<char*>(pThis) + 0x0c) = g_kInvalidColor;
     *reinterpret_cast<void**>(reinterpret_cast<char*>(pThis) + 0x1c) = pkColorData;
     if (pkColorData)
     {
@@ -121,7 +122,7 @@ NiColorInterpolator* __fastcall NiColorInterpolatorConstructor(NiColorInterpolat
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pThis) + 0x20) = 0;
     return pThis;
 }
-}  // namespace fnv_00a3bd10
+}  // namespace fnv_NiColorInterpolatorConstructor
 
 extern "C" void* NiColorInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3730 (old: _g_011f3730/g_011f3730)
 
@@ -132,6 +133,7 @@ const NiRTTI* NiColorInterpolator::GetRTTI() const
 }
 
 // @fnv 0x00a487f0
+// src: XBOX_RETAIL_PDB 0x00a487f0
 NiAnimationKey* NiColorInterpolator::GetChannelKeys(unsigned short) const
 {
     void* ptr = *(void**)((char*)this + 0x1c);
@@ -152,7 +154,7 @@ struct ColorDataTimeRange
 {
     void SetActiveTimeRange(float, float);
 };
-// If m_spColorData is set, forwards the two float arguments to its FUN_00a3d0e0 method.
+// If m_spColorData is set, forwards the two float arguments to its GuaranteeKeysAtStartAndEnd method.
 // @fnv 0x00a3bcb0
 void NiColorInterpolator::SetActiveTimeRange(float afArg1, float afArg2)
 {
@@ -165,6 +167,7 @@ struct InterpolatorSaveBase
     void SaveBinary(NiStream*);
 };
 // @fnv 0x00a3bce0
+// src: XBOX_RETAIL_PDB 0x00a3bce0
 // pdb: NiColorInterpolator::SaveBinary | NiColorInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiColorInterpolator::SaveBinary(NiStream& kStream)
@@ -174,12 +177,12 @@ void NiColorInterpolator::SaveBinary(NiStream& kStream)
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_spColorData.m_pObject));
 }
 
-extern int DAT_01096e14;
-extern int DAT_011a9434;
-extern int DAT_011a9438;
-extern int DAT_011a943c;
+extern int NiColorInterpolator_vtable;
+extern int g_fInvalidColorGreen;
+extern int g_fInvalidColorBlue;
+extern int g_fInvalidColorAlpha;
 // @fnv 0x00a3c130
-// src: EXE 0x00a3c130
+// src: XBOX_RETAIL_PDB 0x00a3c130
 // pdb: NiColorInterpolator::CreateObject | NiColorInterpolator.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiColorInterpolator* NiColorInterpolator_CreateObject()
@@ -188,11 +191,11 @@ NiColorInterpolator* NiColorInterpolator_CreateObject()
     if (p)
     {
         p->NiKeyBasedInterpolator::NiKeyBasedInterpolator();
-        *(unsigned int*)p = (unsigned int)&DAT_01096e14;
-        *(unsigned int*)((char*)p + 0xc) = *(unsigned int*)&DAT_011a9430;
-        *(unsigned int*)((char*)p + 0x10) = DAT_011a9434;
-        *(unsigned int*)((char*)p + 0x14) = DAT_011a9438;
-        *(unsigned int*)((char*)p + 0x18) = DAT_011a943c;
+        *(unsigned int*)p = (unsigned int)&NiColorInterpolator_vtable;
+        *(unsigned int*)((char*)p + 0xc) = *(unsigned int*)&g_kInvalidColor;
+        *(unsigned int*)((char*)p + 0x10) = g_fInvalidColorGreen;
+        *(unsigned int*)((char*)p + 0x14) = g_fInvalidColorBlue;
+        *(unsigned int*)((char*)p + 0x18) = g_fInvalidColorAlpha;
         *(unsigned int*)((char*)p + 0x1c) = 0;
         *(unsigned int*)((char*)p + 0x20) = 0;
     }
@@ -205,6 +208,7 @@ NiColorInterpolator* NiColorInterpolator_CreateObject()
 
 // Loads the base interpolator and color value from the stream, then stores the stream's next object as the color data pointer.
 // @fnv 0x00a48990
+// src: XBOX_RETAIL_PDB 0x00a48990
 // pdb: NiColorInterpolator::LoadBinary | NiColorInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiColorInterpolator::LoadBinary(NiStream& kStream)
@@ -219,6 +223,7 @@ struct InterpolatorRegisterBase
     bool RegisterStreamables(NiStream*);
 };
 // @fnv 0x00a489f0
+// src: XBOX_RETAIL_PDB 0x00a489f0
 // pdb: NiColorInterpolator::RegisterStreamables | NiColorInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 bool NiColorInterpolator::RegisterStreamables(NiStream& kStream)
@@ -234,6 +239,7 @@ bool NiColorInterpolator::RegisterStreamables(NiStream& kStream)
 
 // Initializes a color interpolator from the four RGBA bit patterns.
 // @fnv 0x00a3bd80
+// src: XBOX_RETAIL_PDB 0x00a3bd80
 // pdb: NiColorInterpolator::NiColorInterpolator | NiColorInterpolator.obj | retail, call graph, medium
 // pdb note: debug build links it to NiColorInterpolator::GetChannelPosed
 // pdb params: pkColorData
@@ -245,7 +251,7 @@ NiColorInterpolator* __fastcall ConstructColorValue(NiColorInterpolator* pThis, 
     *(volatile unsigned int*)&pThis->m_kColorValue.g = g;
     *(volatile unsigned int*)&pThis->m_kColorValue.b = b;
     *(volatile unsigned int*)&pThis->m_kColorValue.a = a;
-    *(volatile unsigned int*)pThis = (unsigned int)&DAT_01096e14;
+    *(volatile unsigned int*)pThis = (unsigned int)&NiColorInterpolator_vtable;
     *(NiColorData* volatile*)&pThis->m_spColorData.m_pObject = 0;
     *(volatile unsigned int*)&pThis->m_uiLastIdx = 0;
     return pThis;
@@ -262,6 +268,7 @@ inline ColorAnimationKey* ComputePositionAtTime(NiColorData* d, unsigned int& n,
 
 // If the color data has zero or one key, or all keys are equal for linear/step interpolation, clears m_spColorData and stores the single color value.
 // @fnv 0x00a3bdc0
+// src: XBOX_RETAIL_PDB 0x00a3bdc0
 // pdb: NiColorInterpolator::Collapse | NiColorInterpolator.obj | retail, upstream name already matches, high
 // pdb locals: uiNumKeys, pkKeys, ucSize, eType, kValue, bCollapse, ui
 void NiColorInterpolator::Collapse()
@@ -275,7 +282,7 @@ void NiColorInterpolator::Collapse()
         if (uiNumKeys == 0)
         {
             m_spColorData = 0;
-            m_kColorValue = DAT_011a9430;
+            m_kColorValue = g_kInvalidColor;
         }
         else
         {
@@ -312,6 +319,7 @@ struct ColorDataTimeRangeClone
 };
 // Creates a color interpolator for the given time range and, if color data exists, clips it and assigns the clipped data to the new interpolator.
 // @fnv 0x00a3bef0
+// src: XBOX_RETAIL_PDB 0x00a3bef0
 // pdb: NiColorInterpolator::GetSequenceInterpolator | NiColorInterpolator.obj | retail, object-file gap fill, high
 // pdb params: fStartTime, fEndTime
 // pdb locals: pkSeqInterp, spNewColorData
@@ -359,8 +367,8 @@ struct ViewerArray
     unsigned short m_usNext;
     unsigned short m_unk0c;
     unsigned short m_usGrow;
-    void FUN_0096ad30(unsigned int newSize);
-    void FUN_0096ae90(unsigned int index, void* elem);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int newSize);
+    void SetAt_0096ae90(unsigned int index, void* elem);
 };
 
 void* NiViewerStrings_NiGetViewerString_Title(void* arg);
@@ -372,6 +380,7 @@ struct InterpolatorViewerBase
 };
 
 // @fnv 0x00a3c270
+// src: XBOX_RETAIL_PDB 0x00a3c270
 // pdb: NiColorInterpolator::GetViewerStrings | NiColorInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiColorInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
@@ -382,9 +391,9 @@ void NiColorInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
     unsigned int uiIndex = out->m_usNext;
     if (uiIndex >= out->m_usMax)
     {
-        out->FUN_0096ad30(uiIndex + out->m_usGrow);
+        out->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + out->m_usGrow);
     }
-    out->FUN_0096ae90(uiIndex, &pValue);
+    out->SetAt_0096ae90(uiIndex, &pValue);
 
     void* r = m_kColorValue.GetViewerString("m_kColorValue");
     uiIndex = out->m_usNext;
@@ -392,9 +401,9 @@ void NiColorInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
     pValue = r;
     if (uiIndex >= uiMax)
     {
-        out->FUN_0096ad30(uiIndex + out->m_usGrow);
+        out->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + out->m_usGrow);
     }
-    out->FUN_0096ae90(uiIndex, &pValue);
+    out->SetAt_0096ae90(uiIndex, &pValue);
 
     unsigned int v = reinterpret_cast<unsigned int>(m_spColorData.m_pObject);
     void* s = NiGetViewerString_00a7d5a0("m_spColorData", v);
@@ -403,9 +412,9 @@ void NiColorInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
     pValue = s;
     if (uiIndex >= uiMax)
     {
-        out->FUN_0096ad30(uiIndex + out->m_usGrow);
+        out->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + out->m_usGrow);
     }
-    out->FUN_0096ae90(uiIndex, &pValue);
+    out->SetAt_0096ae90(uiIndex, &pValue);
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
@@ -414,15 +423,16 @@ inline void* __cdecl operator new(unsigned int, void* p) throw()
     return p;
 }
 inline NiColorInterpolator::NiColorInterpolator(NiColorData* data) throw()
-    : m_kColorValue(DAT_011a9430), m_spColorData(data), m_uiLastIdx(0)
+    : m_kColorValue(g_kInvalidColor), m_spColorData(data), m_uiLastIdx(0)
 {}
 struct ColorInterpolatorCloneSource
 {
     void CopyMembers(NiColorInterpolator*, int);
     NiColorInterpolator* CreateColorInterpolator(int);
 };
-// Allocates a NiColorInterpolator with null color data, initializes it via FUN_00a3c0a0 with arg, and returns it.
+// Allocates a NiColorInterpolator with null color data, initializes it via CopyMembers with arg, and returns it.
 // @fnv 0x00a3c1f0
+// src: XBOX_RETAIL_PDB 0x00a3c1f0
 // pdb: NiColorInterpolator::CreateClone | NiColorInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -442,6 +452,7 @@ struct InterpolatorComparisonBase
 
 // Returns false when the base check, color check, or color-data check fails.
 // @fnv 0x00a3c190
+// src: XBOX_RETAIL_PDB 0x00a3c190
 // pdb: NiColorInterpolator::IsEqual | NiColorInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest

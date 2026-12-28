@@ -106,7 +106,7 @@ struct RTTI_Stub
         return m_pcName;
     }
 };
-extern RTTI_Stub g_0120436c;
+extern RTTI_Stub BSMasterParticleSystem_ms_RTTI;
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* name);
 char* __cdecl NiGetViewerString_00a7d510(const char* label, unsigned int value);
@@ -214,14 +214,14 @@ struct MeshEmitter : EmitterBase
 };
 
 // @fnv 0x00c5e9f0
-// src: XBOX_PDB 0x00c5e9f0
+// src: XBOX_RETAIL_PDB 0x00c5e9f0
 // pdb: BSMasterParticleSystem::GetViewerStrings | BSMasterParticleSystem.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: EmitterObjIter, pemitterObj
 void MeshEmitter::BSMasterParticleSystem_GetViewerStrings(ViewerStrings* pkStrings)
 {
     EmitterBase::GetViewerStrings(pkStrings);
-    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(g_0120436c.GetName()));
+    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(BSMasterParticleSystem_ms_RTTI.GetName()));
     pkStrings->Add(NiGetViewerString_00a7d510("Index", m_uiMax));
     pkStrings->Add(NiGetViewerString_00a7d490("Max Emitter Objs", m_usIndex));
     pkStrings->Add(NiViewerStrings_NiGetViewerString_Title("Emitter Objs"));

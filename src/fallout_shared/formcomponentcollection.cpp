@@ -42,6 +42,7 @@
 #include "../../include/TESWeightForm.h"
 
 // @fnv 0x0047c050
+// src: XBOX_RETAIL_PDB 0x0047c050
 // pdb: FormComponentCollection::FormComponentCollection | FormComponentCollection.obj | retail, call graph, high
 FormComponentArray::FormComponentArray()
 {
@@ -50,6 +51,7 @@ FormComponentArray::FormComponentArray()
 
 // Clears all component pointers, then stores form and dynamic_cast results for each supported component type into the component array.
 // @fnv 0x0047c070
+// src: XBOX_RETAIL_PDB 0x0047c070
 // pdb: FormComponentCollection::InitFormComponentArray | FormComponentCollection.obj | retail, call graph, high
 // pdb params: apForm
 void FormComponentArray::InitializeFromForm(TESForm* apForm)
@@ -95,7 +97,7 @@ void FormComponentArray::InitializeFromForm(TESForm* apForm)
     m_pComponents[37] = dynamic_cast<BGSPickupPutdownSounds*>(apForm);
 }
 
-struct FUN_0047c540_shell : public FormComponentArray
+struct FormComponentCollection_View : public FormComponentArray
 {
     void FormComponentCollection_ClearFormComponentArray();
 };
@@ -103,9 +105,9 @@ struct FUN_0047c540_shell : public FormComponentArray
 void* __cdecl memset(void*, int, unsigned int);
 
 // @fnv 0x0047c540
-// src: COMMUNITY 0x0047c540
+// src: XBOX_DEBUG_PDB 0x0047c540
 // pdb: FormComponentCollection::ClearFormComponentArray | FormComponentCollection.obj | debug, upstream name already matches, high
-void FUN_0047c540_shell::FormComponentCollection_ClearFormComponentArray()
+void FormComponentCollection_View::FormComponentCollection_ClearFormComponentArray()
 {
     memset(this, 0, 0x98);
 }
@@ -134,22 +136,22 @@ void Holder::FormComponentCollection_InitializeDataAllComponents()
     }
 }
 
-struct Base_47c5b0
+struct FormComponentCollection_Base
 {
     virtual void f0();
     virtual void f1();
 };
-struct Holder_47c5b0
+struct FormComponentCollection_Holder
 {
-    Base_47c5b0* arr[38];
+    FormComponentCollection_Base* arr[38];
     void FormComponentCollection_ClearDataAllComponents();
 };
 // Iterates over the 38 pointers in arr and calls f1() on each non-null entry.
 // @fnv 0x0047c5b0
-// src: COMMUNITY 0x0047c5b0
+// src: XBOX_RETAIL_PDB 0x0047c5b0
 // pdb: FormComponentCollection::ClearDataAllComponents | FormComponentCollection.obj | retail, upstream name already matches, high
 // pdb locals: i
-void Holder_47c5b0::FormComponentCollection_ClearDataAllComponents()
+void FormComponentCollection_Holder::FormComponentCollection_ClearDataAllComponents()
 {
     int i;
     for (i = 0; i < 38; i++)
@@ -167,7 +169,7 @@ struct BaseFormComponentInterface
     virtual bool Compare(BaseFormComponent*);
 };
 
-struct FUN_0047c670_shell : public FormComponentArray
+struct CompareComponents_Class : public FormComponentArray
 {
     bool CompareComponents(FormComponentArray* other);
 };
@@ -176,7 +178,7 @@ struct FUN_0047c670_shell : public FormComponentArray
 // pdb: FormComponentCollection::CompareAllComponents | FormComponentCollection.obj | retail, object-file run extension, low
 // pdb params: apFCC
 // pdb locals: i
-bool FUN_0047c670_shell::CompareComponents(FormComponentArray* other)
+bool CompareComponents_Class::CompareComponents(FormComponentArray* other)
 {
     if (!other)
         return true;
@@ -193,18 +195,18 @@ bool FUN_0047c670_shell::CompareComponents(FormComponentArray* other)
     return false;
 }
 
-struct FUN_0047c600_cls : public FormComponentArray
+struct FormComponentCollection : public FormComponentArray
 {
     void FormComponentCollection_CopyAllComponents(FormComponentArray* apFCC);
 };
 
 // Copies each non-null entry of the other object's array into this object's matching non-null entry, for 38 slots.
 // @fnv 0x0047c600
-// src: COMMUNITY 0x0047c600
+// src: XBOX_RETAIL_PDB 0x0047c600
 // pdb: FormComponentCollection::CopyAllComponents | FormComponentCollection.obj | retail, upstream name already matches, high
 // pdb params: apFCC
 // pdb locals: i
-void FUN_0047c600_cls::FormComponentCollection_CopyAllComponents(FormComponentArray* apFCC)
+void FormComponentCollection::FormComponentCollection_CopyAllComponents(FormComponentArray* apFCC)
 {
     if (apFCC == 0)
     {

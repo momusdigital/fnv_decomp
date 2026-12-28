@@ -33,17 +33,18 @@ struct AudioView
 
 void __cdecl Deallocate(void*);
 
-struct FUN_00791a80_shell
+struct DeleteLoveTesterButton_Class
 {
-    void __thiscall FUN_00795dc0();
-    void* __thiscall FUN_00791a80(unsigned int flags);
+    void __thiscall DestroyLoveTesterButton_Class();
+    void* __thiscall DeleteLoveTesterButton(unsigned int flags);
 };
 
 // @fnv 0x00791a80
+// src: GUESS 0x00791a80 (confidence: high)
 // pdb: LoveTesterMenu::LoveTesterButton::`scalar deleting destructor' | LoveTesterMenu.obj | debug, object-file gap fill, medium
-void* __thiscall FUN_00791a80_shell::FUN_00791a80(unsigned int flags)
+void* __thiscall DeleteLoveTesterButton_Class::DeleteLoveTesterButton(unsigned int flags)
 {
-    FUN_00795dc0();
+    DestroyLoveTesterButton_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -53,7 +54,7 @@ struct Flt
 {
     operator unsigned int();
 };
-extern LoveTesterMenu* DAT_011da2c8;
+extern LoveTesterMenu* scene170_011da2c8;
 struct Inner
 {
     virtual void f0();
@@ -125,25 +126,26 @@ struct Outer
 };
 // @fnv 0x00795780
 // src: GUESS 0x00795780 (confidence: low)
-void Object_InvokeVirtualMethod_00795780(Outer* pOuter)
+void NotifyButtonTarget(Outer* pOuter)
 {
-    pOuter->q->Target(0, 0, (unsigned int)(NiSourceTexture*)DAT_011da2c8->tex[17]);
+    pOuter->q->Target(0, 0, (unsigned int)(NiSourceTexture*)scene170_011da2c8->tex[17]);
 }
 
-struct FUN_00795dc0
+struct DestroyLoveTesterButton_Class
 {
     char _pad[8];
     GO m;
-    ~FUN_00795dc0();
+    ~DestroyLoveTesterButton_Class();
 };
 // @fnv 0x00795dc0
+// src: GUESS 0x00795dc0 (confidence: high)
 // pdb: LoveTesterMenu::LoveTesterButton::~LoveTesterButton | LoveTesterMenu.obj | retail, object-file run extension, low
-FUN_00795dc0::~FUN_00795dc0()
+DestroyLoveTesterButton_Class::~DestroyLoveTesterButton_Class()
 {
     m = 0;
 }
 
-namespace fnv_00795390 {
+namespace fnv_RefreshLoveTesterItemTexture {
 struct InnerV
 {
     virtual void m0();
@@ -161,8 +163,8 @@ struct PC7d
     InnerV inner;
 };
 extern PC7d* g_thePlayer;
-extern LoveTesterMenu* DAT_011da2c8;
-struct Target00795390
+extern LoveTesterMenu* scene170_011da2c8;
+struct RefreshLoveTesterItemTexture_Target
 {
     virtual void f0();
     virtual void f1();
@@ -226,61 +228,61 @@ struct Target00795390
     virtual void f59();
     virtual void f60(int, int, unsigned int);
 };
-struct Param00795390
+struct RefreshLoveTesterItemTexture_Param
 {
     int unk0;
-    Target00795390* unk4;
+    RefreshLoveTesterItemTexture_Target* unk4;
     char pad8[12];
     int unk14;
 };
-// Calls m7 on the player's inner object with p->unk14, then invokes f60 on p->unk4 using the indexed arr entry from DAT_011da2c8.
+// Calls m7 on the player's inner object with p->unk14, then invokes f60 on p->unk4 using the indexed arr entry from scene170_011da2c8.
 // @fnv 0x00795390
-// src: GUESS 0x00795390 (confidence: low)
+// src: GUESS 0x00795390 (confidence: medium)
 // pdb: LoveTesterMenu::RefreshActorValue | LoveTesterMenu.obj | debug, object-file run extension, low
 // pdb params: apTextItem
 // pdb locals: iav
-void NiSourceTexture_UpdateState_00795390(Param00795390* pParam)
+void RefreshLoveTesterItemTexture(RefreshLoveTesterItemTexture_Param* pParam)
 {
     int t = g_thePlayer->inner.m7(pParam->unk14);
-    pParam->unk4->f60(0, 0, (unsigned int)(NiSourceTexture*)DAT_011da2c8->tex[t]);
+    pParam->unk4->f60(0, 0, (unsigned int)(NiSourceTexture*)scene170_011da2c8->tex[t]);
 }
-}  // namespace fnv_00795390
+}  // namespace fnv_RefreshLoveTesterItemTexture
 
-namespace fnv_00795c60 {
-extern LoveTesterMenu* DAT_011da2c8;
+namespace fnv_NextPage {
+extern LoveTesterMenu* scene170_011da2c8;
 
-// If the LoveTesterMenu singleton exists and its flag is set, calls StepPosition with 1 and then FUN_00795e20 on it.
+// If the LoveTesterMenu singleton exists and its flag is set, calls StepPosition with 1 and then RefreshPage on it.
 // @fnv 0x00795c60
 // src: XBOX_RETAIL_PDB 0x00795c60
 // pdb: LoveTesterMenu::NextPage | LoveTesterMenu.obj | retail, call graph, high
 void LoveTesterMenu_NextPage()
 {
-    if (DAT_011da2c8 && DAT_011da2c8->m_bState54)
+    if (scene170_011da2c8 && scene170_011da2c8->m_bState54)
     {
-        DAT_011da2c8->TurnPage(1);
-        DAT_011da2c8->RefreshPage();
+        scene170_011da2c8->TurnPage(1);
+        scene170_011da2c8->RefreshPage();
     }
 }
-}  // namespace fnv_00795c60
+}  // namespace fnv_NextPage
 
-namespace fnv_00795ca0 {
-extern LoveTesterMenu* DAT_011da2c8;
+namespace fnv_PreviousPage {
+extern LoveTesterMenu* scene170_011da2c8;
 
 // @fnv 0x00795ca0
 // src: XBOX_RETAIL_PDB 0x00795ca0
 // pdb: LoveTesterMenu::PreviousPage | LoveTesterMenu.obj | retail, object-file gap fill, high
 void __cdecl LoveTesterMenu_PreviousPage()
 {
-    if (DAT_011da2c8 && DAT_011da2c8->m_bState54)
+    if (scene170_011da2c8 && scene170_011da2c8->m_bState54)
     {
-        DAT_011da2c8->TurnPage(0);
-        DAT_011da2c8->RefreshPage();
+        scene170_011da2c8->TurnPage(0);
+        scene170_011da2c8->RefreshPage();
     }
 }
-}  // namespace fnv_00795ca0
+}  // namespace fnv_PreviousPage
 
 
-struct AVOwner_007927a0
+struct LoveTesterMenu_AVOwner
 {
     virtual void f0();
     virtual void f1();
@@ -291,14 +293,15 @@ struct AVOwner_007927a0
     virtual void f6();
     virtual int GetValue(int aiIndex);
 };
-struct Player_007927a0
+struct LoveTesterMenu_Player
 {
     char _pad[0xa4];
-    AVOwner_007927a0 avOwner;
+    LoveTesterMenu_AVOwner avOwner;
 };
-extern Player_007927a0* g_thePlayer;
+extern LoveTesterMenu_Player* g_thePlayer;
 
 // @fnv 0x007927a0
+// src: XBOX_DEBUG_PDB 0x007927a0
 // pdb: LoveTesterMenu::DoKey | LoveTesterMenu.obj | debug, vtable slot, medium
 // pdb params: aiKey
 // pdb locals: bhandled
@@ -338,7 +341,7 @@ bool LoveTesterMenu::HandleKeyInput(int aiKey)
 
 // Sums the player's avOwner values for indices 5 through 11 and returns the total.
 // @fnv 0x00794d80
-// src: XBOX_PDB 0x00794d80
+// src: XBOX_RETAIL_PDB 0x00794d80
 // pdb: SPECIALBookMenu::GetTotalPointsUsed | SPECIALBookMenu.obj | retail, upstream name already matches, high
 int LoveTesterMenu::SPECIALBookMenu_GetTotalPointsUsed()
 {
@@ -350,11 +353,11 @@ int LoveTesterMenu::SPECIALBookMenu_GetTotalPointsUsed()
 // @fnv 0x00795700
 void SetTargetFromGlobalState(Outer* apOuter)
 {
-    if (DAT_011da2c8->mode == 8 &&
-        DAT_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() < DAT_011da2c8->m_iEntryCount)
-        apOuter->q->Target(0, 0, (unsigned int)(NiSourceTexture*)DAT_011da2c8->tex[15]);
+    if (scene170_011da2c8->mode == 8 &&
+        scene170_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() < scene170_011da2c8->m_iEntryCount)
+        apOuter->q->Target(0, 0, (unsigned int)(NiSourceTexture*)scene170_011da2c8->tex[15]);
     else
-        apOuter->q->Target(0, 0, (unsigned int)(NiSourceTexture*)DAT_011da2c8->tex[16]);
+        apOuter->q->Target(0, 0, (unsigned int)(NiSourceTexture*)scene170_011da2c8->tex[16]);
 }
 
 // pdb: class Date, size 0x4 (here 0xc), 2 members
@@ -369,14 +372,14 @@ struct Date
 
 
 void __cdecl LoveTesterMenu_Close(void);
-extern int _data_011c16bc;
+extern int g_uiSharedDword;
 
 // @fnv 0x00795ce0
 // src: XBOX_RETAIL_PDB 0x00795ce0
 // pdb: LoveTesterMenu::CloseCallback | LoveTesterMenu.obj | retail, string-set bridge, high
 void __cdecl LoveTesterMenu_CloseCallback(void* apButton)
 {
-    if (DAT_011da2c8 && DAT_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() == DAT_011da2c8->m_iEntryCount)
+    if (scene170_011da2c8 && scene170_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() == scene170_011da2c8->m_iEntryCount)
     {
         ((AudioView*)BSAudio::GetSingleton())->GetSoundHandleByEditorID("OBJBookSpecialNumberFinished", 0x121).Play(false);
         LoveTesterMenu_Close();
@@ -400,7 +403,7 @@ struct CameraHelper
 };
 struct ManagerHelper
 {
-    CameraHelper* FUN_008d80e0();
+    CameraHelper* GetProcessInteger();
 };
 ManagerHelper* Main_GetWorldSceneGraph();
 struct InterfaceHelper
@@ -408,61 +411,62 @@ struct InterfaceHelper
     int RaceSexMenu_GetProjectorFile();
 };
 InterfaceHelper* InterfaceManager_GetSingleton();
-extern Flt DAT_011da2f4;
+extern Flt g_spLoveTesterCamera;
 void UpdateCameraFrustum(unsigned int, float);
-void* FUN_00450b80(int);
+void* GetShadowSceneNodeForIndex_00450b80(int);
 void BSShaderUtil_AccumulateScene(unsigned int, void*, CameraHelper*);
-void FUN_00b6c0d0(unsigned int, int, int);
+void RenderScene(unsigned int, int, int);
 // @fnv 0x007948d0
-// src: COMMUNITY 0x007948d0
+// src: XBOX_RETAIL_PDB 0x007948d0
 // pdb: LoveTesterMenu::Draw3DElements | LoveTesterMenu.obj | retail, upstream name already matches, high
 // pdb locals: spaccum, apCuller, pcam, apSceneGraph
 void LoveTesterMenu_Draw3DElements()
 {
-    if (!DAT_011da2c8 || !(unsigned int)DAT_011da2f4)
+    if (!scene170_011da2c8 || !(unsigned int)g_spLoveTesterCamera)
         return;
     NiXenonRenderer_GetRenderer()->RendererClearBufferHook(0, 4);
     ManagerHelper* manager = Main_GetWorldSceneGraph();
-    CameraHelper* camera = manager->FUN_008d80e0();
+    CameraHelper* camera = manager->GetProcessInteger();
     camera->BSCullingProcess_PushCullMode(true);
-    unsigned int localNode = (unsigned int)DAT_011da2f4;
+    unsigned int localNode = (unsigned int)g_spLoveTesterCamera;
     UpdateCameraFrustum(localNode, 0.65f);
     NP node(InterfaceManager_GetSingleton()->RaceSexMenu_GetProjectorFile());
     camera->BSCullingProcess_SetAccumulator((int)node);
-    BSShaderUtil_AccumulateScene(localNode, FUN_00450b80(1), camera);
-    FUN_00b6c0d0(localNode, (int)node, 0);
+    BSShaderUtil_AccumulateScene(localNode, GetShadowSceneNodeForIndex_00450b80(1), camera);
+    RenderScene(localNode, (int)node, 0);
     camera->BSCullingProcess_SetAccumulator(0);
     camera->BSCullingProcess_PopCullMode();
 }
 
 
-struct FUN_00794e70
+struct LoveTesterMenu_LoveTesterButton
 {
     int unk00;
     int unk04;
     NiPointer<NiAVObject> spRetainedObject;
     NiProperty* pProperty;
-    FUN_00794e70(int apButtonClick, int apRefresh, const char* apButtonName);
+    LoveTesterMenu_LoveTesterButton(int apButtonClick, int apRefresh, const char* apButtonName);
 };
 
 // Stores two ints, looks up a scene object by name, and stores its property 3 if its type is between 8 and 12, else null.
 // @fnv 0x00794e70
+// src: XBOX_RETAIL_PDB 0x00794e70
 // pdb: LoveTesterMenu::LoveTesterButton::LoveTesterButton | LoveTesterMenu.obj | retail, call graph, high
 // pdb params: apButtonClick, apRefresh, apButtonName
 // pdb locals: pobj
-FUN_00794e70::FUN_00794e70(int apButtonClick, int apRefresh, const char* apButtonName) : spRetainedObject(0)
+LoveTesterMenu_LoveTesterButton::LoveTesterMenu_LoveTesterButton(int apButtonClick, int apRefresh, const char* apButtonName) : spRetainedObject(0)
 {
     unk00 = apButtonClick;
     unk04 = apRefresh;
-    spRetainedObject = DAT_011da2c8->root->GetObjectByName(NiFixedString(apButtonName));
-    NiAVObject* obj = DAT_011da2c8->root->GetObjectByName(NiFixedString(apButtonName));
+    spRetainedObject = scene170_011da2c8->root->GetObjectByName(NiFixedString(apButtonName));
+    NiAVObject* obj = scene170_011da2c8->root->GetObjectByName(NiFixedString(apButtonName));
     pProperty = (!obj->GetProperty(3) ? false : (obj->GetProperty(3)->Type() >= 8 && obj->GetProperty(3)->Type() <= 12))
                     ? obj->GetProperty(3)
                     : 0;
 }
 
-namespace fnv_007950b0 {
-struct FUN_007950b0
+namespace fnv_LoveTesterTextItem {
+struct LoveTesterMenu_LoveTesterTextItem
 {
     int unk00;
     NiProperty* unk04;
@@ -472,37 +476,38 @@ struct FUN_007950b0
     int unk14;
     int unk18;
 
-    FUN_007950b0(int apRefreshFieldCallback, const char* apTextObjectName1, const char* apTextObjectName2, int aeActorValue, bool bElementOnDynamicGeometry, int anThresholdToLightAt);
+    LoveTesterMenu_LoveTesterTextItem(int apRefreshFieldCallback, const char* apTextObjectName1, const char* apTextObjectName2, int aeActorValue, bool bElementOnDynamicGeometry, int anThresholdToLightAt);
 };
 
 // Looks up two named NiAVObjects on one of two scene nodes and stores their property of type 3 when its value is between 8 and 12.
 // @fnv 0x007950b0
+// src: XBOX_RETAIL_PDB 0x007950b0
 // pdb: LoveTesterMenu::LoveTesterTextItem::LoveTesterTextItem | LoveTesterMenu.obj | retail, call graph, high
 // pdb params: apRefreshFieldCallback, apTextObjectName1, apTextObjectName2, aeActorValue, bElementOnDynamicGeometry, anThresholdToLightAt
-FUN_007950b0::FUN_007950b0(int apRefreshFieldCallback, const char* apTextObjectName1, const char* apTextObjectName2, int aeActorValue,
+LoveTesterMenu_LoveTesterTextItem::LoveTesterMenu_LoveTesterTextItem(int apRefreshFieldCallback, const char* apTextObjectName1, const char* apTextObjectName2, int aeActorValue,
                            bool bElementOnDynamicGeometry, int anThresholdToLightAt)
 {
     unk00 = apRefreshFieldCallback;
     unk14 = aeActorValue;
     unk18 = anThresholdToLightAt;
     if (bElementOnDynamicGeometry)
-        unk0C = DAT_011da2c8->root->GetObjectByName(NiFixedString(apTextObjectName1));
+        unk0C = scene170_011da2c8->root->GetObjectByName(NiFixedString(apTextObjectName1));
     else
-        unk0C = ((const NiAVObject*)DAT_011da2c8->cabinet)->GetObjectByName(NiFixedString(apTextObjectName1));
+        unk0C = ((const NiAVObject*)scene170_011da2c8->cabinet)->GetObjectByName(NiFixedString(apTextObjectName1));
     unk04 = (unk0C->GetProperty(3) == 0
                  ? 0
-                 : (unk0C->GetProperty(3)->FUN_00441110() >= 8 && unk0C->GetProperty(3)->FUN_00441110() <= 12))
+                 : (unk0C->GetProperty(3)->GetMinLevel_00441110() >= 8 && unk0C->GetProperty(3)->GetMinLevel_00441110() <= 12))
                 ? unk0C->GetProperty(3)
                 : 0;
     if (apTextObjectName2)
     {
         if (bElementOnDynamicGeometry)
-            unk10 = DAT_011da2c8->root->GetObjectByName(NiFixedString(apTextObjectName2));
+            unk10 = scene170_011da2c8->root->GetObjectByName(NiFixedString(apTextObjectName2));
         else
-            unk10 = ((const NiAVObject*)DAT_011da2c8->cabinet)->GetObjectByName(NiFixedString(apTextObjectName2));
+            unk10 = ((const NiAVObject*)scene170_011da2c8->cabinet)->GetObjectByName(NiFixedString(apTextObjectName2));
         unk08 = (unk10->GetProperty(3) == 0
                      ? 0
-                     : (unk10->GetProperty(3)->FUN_00441110() >= 8 && unk10->GetProperty(3)->FUN_00441110() <= 12))
+                     : (unk10->GetProperty(3)->GetMinLevel_00441110() >= 8 && unk10->GetProperty(3)->GetMinLevel_00441110() <= 12))
                     ? unk10->GetProperty(3)
                     : 0;
     }
@@ -512,7 +517,7 @@ FUN_007950b0::FUN_007950b0(int apRefreshFieldCallback, const char* apTextObjectN
         unk08 = 0;
     }
 }
-}  // namespace fnv_007950b0
+}  // namespace fnv_LoveTesterTextItem
 
 struct DigitView
 {
@@ -530,36 +535,36 @@ void __cdecl UpdateDigitDisplay(DigitView* view)
 {
     if (!view->tens || !view->ones)
         return;
-    int ones = DAT_011da2c8->m_iEntryCount - DAT_011da2c8->SPECIALBookMenu_GetTotalPointsUsed();
+    int ones = scene170_011da2c8->m_iEntryCount - scene170_011da2c8->SPECIALBookMenu_GetTotalPointsUsed();
     int value = (ones / 10 < 9 ? ones / 10 : 9) > 0 ? (ones / 10 < 9 ? ones / 10 : 9) : 0;
     int tens = ones % 10 < 0 ? 0 : ones % 10;
     if (value > 0)
     {
-        view->tensVisibility->FUN_00450f90(false);
-        view->tens->Target(0, 0, (unsigned int)(NiSourceTexture*)DAT_011da2c8->tex[value]);
+        view->tensVisibility->NiAVObject_SetAppCulled(false);
+        view->tens->Target(0, 0, (unsigned int)(NiSourceTexture*)scene170_011da2c8->tex[value]);
     }
     else
     {
-        view->tensVisibility->FUN_00450f90(false);
-        view->tens->Target(0, 0, (unsigned int)(NiSourceTexture*)DAT_011da2c8->tex[0]);
+        view->tensVisibility->NiAVObject_SetAppCulled(false);
+        view->tens->Target(0, 0, (unsigned int)(NiSourceTexture*)scene170_011da2c8->tex[0]);
     }
-    view->onesVisibility->FUN_00450f90(false);
-    view->ones->Target(0, 0, (unsigned int)(NiSourceTexture*)DAT_011da2c8->tex[tens]);
+    view->onesVisibility->NiAVObject_SetAppCulled(false);
+    view->ones->Target(0, 0, (unsigned int)(NiSourceTexture*)scene170_011da2c8->tex[tens]);
 }
 
-struct Entry_00795580
+struct NiAVObject_Entry
 {
-    void FUN_00450f90();
+    void NiAVObject_SetAppCulled();
 };
-struct List_00795580
+struct ImageSpaceManager_List
 {
-    Entry_00795580* Modelloader_GetReferencedThis(int flag);
+    NiAVObject_Entry* Modelloader_GetReferencedThis(int flag);
 };
 // Adjustment-button callback state: +0x08 retains its scene object and +0x24 is an actor-value index; Menu has a vtable and a fade state at +0x24.
 struct AdjustmentButtonState
 {
     char _0[8];
-    List_00795580 m8;
+    ImageSpaceManager_List m8;
     char _1[0x1b];
     int m24;
 };
@@ -573,17 +578,17 @@ void __cdecl UpdateMenuEntryState(AdjustmentButtonState* pMenu)
     if (iVar1 != -1)
     {
         if (g_thePlayer->avOwner.GetValue(iVar1) > 1)
-            pMenu->m8.Modelloader_GetReferencedThis(0)->FUN_00450f90();
+            pMenu->m8.Modelloader_GetReferencedThis(0)->NiAVObject_SetAppCulled();
         else
-            pMenu->m8.Modelloader_GetReferencedThis(1)->FUN_00450f90();
-        if (InterfaceManager_Has360Controller() && DAT_011da2c8->mode == 8 &&
-            iVar1 != DAT_011da2c8->special + 4)
-            pMenu->m8.Modelloader_GetReferencedThis(1)->FUN_00450f90();
+            pMenu->m8.Modelloader_GetReferencedThis(1)->NiAVObject_SetAppCulled();
+        if (InterfaceManager_Has360Controller() && scene170_011da2c8->mode == 8 &&
+            iVar1 != scene170_011da2c8->special + 4)
+            pMenu->m8.Modelloader_GetReferencedThis(1)->NiAVObject_SetAppCulled();
     }
 }
 
-extern const char DAT_010747c4[];
-int __cdecl BSMAX_00647b70(int, int);
+extern const char str_OBJBookSpecialNumberDown[];
+int __cdecl MaxI_00647b70(int, int);
 struct PlayerSetter
 {
     void PlayerCharacter_SetActorBaseValue(int, int);
@@ -600,7 +605,7 @@ struct CallbackInput
 // pdb locals: ioldValue, psoundHand
 void __cdecl Object_DecreaseLoveTesterActorValue(CallbackInput* input)
 {
-    if (!DAT_011da2c8)
+    if (!scene170_011da2c8)
         return;
     int value = input->actorValue;
     if (value != -1)
@@ -609,20 +614,20 @@ void __cdecl Object_DecreaseLoveTesterActorValue(CallbackInput* input)
         if (count > 1)
         {
             BSSoundHandle sound;
-            sound = ((AudioView*)BSAudio::GetSingleton())->GetSoundHandleByEditorID(DAT_010747c4, 0x121);
+            sound = ((AudioView*)BSAudio::GetSingleton())->GetSoundHandleByEditorID(str_OBJBookSpecialNumberDown, 0x121);
             sound.Play(false);
         }
-        ((PlayerSetter*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(value, BSMAX_00647b70(count - 1, 1));
+        ((PlayerSetter*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(value, MaxI_00647b70(count - 1, 1));
     }
-    DAT_011da2c8->RefreshPage();
+    scene170_011da2c8->RefreshPage();
 }
 
-namespace fnv_007958e0 {
+namespace fnv_Object_DecreaseCurrentLoveTesterActorValue {
 struct PlayerOps
 {
     void PlayerCharacter_SetActorBaseValue(int, int);
 };
-int BSMAX_00647b70(int, int);
+int MaxI_00647b70(int, int);
 // @fnv 0x007958e0
 // src: GUESS 0x007958e0 (confidence: medium)
 // pdb: LoveTesterMenu::DecreaseCurrentActorValue | LoveTesterMenu.obj | retail, object-file run extension, low
@@ -630,9 +635,9 @@ int BSMAX_00647b70(int, int);
 // pdb locals: ioldValue, psoundHand
 void Object_DecreaseCurrentLoveTesterActorValue()
 {
-    if (!DAT_011da2c8)
+    if (!scene170_011da2c8)
         return;
-    int index = DAT_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue();
+    int index = scene170_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue();
     if (index != -1)
     {
         int value = g_thePlayer->avOwner.GetValue(index);
@@ -642,110 +647,111 @@ void Object_DecreaseCurrentLoveTesterActorValue()
             sound = ((AudioView*)BSAudio::GetSingleton())->GetSoundHandleByEditorID("OBJBookSpecialNumberDown", 0x121);
             sound.Play(false);
         }
-        ((PlayerOps*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(index, BSMAX_00647b70(value - 1, 1));
+        ((PlayerOps*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(index, MaxI_00647b70(value - 1, 1));
     }
-    ((Menu*)DAT_011da2c8)->RefreshPage();
+    ((Menu*)scene170_011da2c8)->RefreshPage();
 }
-}  // namespace fnv_007958e0
+}  // namespace fnv_Object_DecreaseCurrentLoveTesterActorValue
 
-namespace fnv_00796100 {
+namespace fnv_LoadButtonAndTextImages {
 extern TES* g_TES;
 int __cdecl _sprintf_s(char* aBuf, int aSize, const char* aFmt, ...);
 int __cdecl strcpy_s(char* aDst, unsigned int aSize, const char* aSrc);
-void __cdecl FUN_004b7240(char* aDst, char* aSrc, unsigned int aSize);
+void __cdecl SwapPlatformLanguageTexturePath(char* aDst, char* aSrc, unsigned int aSize);
 bool __cdecl Interface_Has360Controller();
-extern const char str_0101996c[];
-extern const char str_01074cc0[];
-extern const char str_01074c9c[];
-extern const char str_01074c78[];
-extern const char str_01074c6c[];
-extern const char str_01074c58[];
-extern const char str_01074c4c[];
-extern const char str_01074c40[];
-extern const char str_0101fd1c[];
-extern const char str_0101fd24[];
-extern const char str_01074c38[];
-extern const char str_01074c2c[];
-extern const char str_01074c24[];
-extern const char str_01074c1c[];
-extern const char str_01074c14[];
-extern const char str_01074c08[];
-extern const char str_01074c00[];
-extern const char str_01074bf8[];
-extern const char str_01074be8[];
-extern const char str_01074bd8[];
-extern const char str_01074bc8[];
-extern const char str_01074bb8[];
-// Builds texture paths with _sprintf_s and FUN_004b7240, then creates each texture via g_TES->CreateTextureImage into tex[0..26].
+extern const char kTwoStringFormat[];
+extern const char str_NVVigorTesterFilamentGlowOFFDds[];
+extern const char str_TexturesArchitectureGoodsprings[];
+extern const char str_NVVigorTesterFilamentGlowONDds[];
+extern const char str_BBNumber[];
+extern const char str_TexturesTerminals[];
+extern const char str_Dds_01074c4c[];
+extern const char str_BBMessage0[];
+extern const char str_XBOX[];
+extern const char str_PC[];
+extern const char str_BBRTOff[];
+extern const char str_Dds_01074c2c[];
+extern const char str_BBRTOn[];
+extern const char str_BBLTOff[];
+extern const char str_BBLTOn[];
+extern const char str_Dds_01074c08[];
+extern const char str_BBXOff[];
+extern const char str_BBXOn[];
+extern const char str_BBDecreaseOff[];
+extern const char str_BBDecreaseOn[];
+extern const char str_BBIncreaseOff[];
+extern const char str_BBIncreaseOn[];
+// Builds texture paths with _sprintf_s and SwapPlatformLanguageTexturePath, then creates each texture via g_TES->CreateTextureImage into tex[0..26].
 // @fnv 0x00796100
+// src: XBOX_RETAIL_PDB 0x00796100
 // pdb: LoveTesterMenu::LoadButtonAndTextImages | LoveTesterMenu.obj | retail, string-set bridge, high
 // pdb locals: strPlatform, strtmp, pfilepath, i
-}  // namespace fnv_00796100
+}  // namespace fnv_LoadButtonAndTextImages
 
 // src: XBOX_RETAIL_PDB 0x00796100 (was COMMUNITY)
 void LoveTesterMenu::LoadButtonAndTextImages()
 {
-    using namespace fnv_00796100;
+    using namespace fnv_LoadButtonAndTextImages;
     char bufB[0x104];
     char bufA5[0x108];
     char plat[8];
     int i3;
     int j;
-    _sprintf_s(bufA5, 0x104, str_0101996c, str_01074c9c, str_01074cc0);
-    FUN_004b7240(bufA5, bufB, 0x104);
+    _sprintf_s(bufA5, 0x104, kTwoStringFormat, str_TexturesArchitectureGoodsprings, str_NVVigorTesterFilamentGlowOFFDds);
+    SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
     g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[25], false, false);
-    _sprintf_s(bufA5, 0x104, str_0101996c, str_01074c9c, str_01074c78);
-    FUN_004b7240(bufA5, bufB, 0x104);
+    _sprintf_s(bufA5, 0x104, kTwoStringFormat, str_TexturesArchitectureGoodsprings, str_NVVigorTesterFilamentGlowONDds);
+    SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
     g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[26], false, false);
     for (i3 = 0; i3 < 11; i3++)
     {
-        _sprintf_s(bufA5, 0x104, str_01074c4c, str_01074c58, str_01074c6c, i3);
-        FUN_004b7240(bufA5, bufB, 0x104);
+        _sprintf_s(bufA5, 0x104, str_Dds_01074c4c, str_TexturesTerminals, str_BBNumber, i3);
+        SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
         g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[i3], false, false);
     }
     for (j = 1; j < 5; j++)
     {
-        _sprintf_s(bufA5, 0x104, str_01074c4c, str_01074c9c, str_01074c40, j);
-        FUN_004b7240(bufA5, bufB, 0x104);
+        _sprintf_s(bufA5, 0x104, str_Dds_01074c4c, str_TexturesArchitectureGoodsprings, str_BBMessage0, j);
+        SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
         g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[j + 10], false, false);
     }
     if (Interface_Has360Controller())
     {
-        strcpy_s(plat, 5, str_0101fd1c);
+        strcpy_s(plat, 5, str_XBOX);
     }
     else
     {
-        strcpy_s(plat, 5, str_0101fd24);
+        strcpy_s(plat, 5, str_PC);
     }
-    _sprintf_s(bufA5, 0x104, str_01074c2c, str_01074c58, plat, str_01074c38);
-    FUN_004b7240(bufA5, bufB, 0x104);
+    _sprintf_s(bufA5, 0x104, str_Dds_01074c2c, str_TexturesTerminals, plat, str_BBRTOff);
+    SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
     g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[16], false, false);
-    _sprintf_s(bufA5, 0x104, str_01074c2c, str_01074c58, plat, str_01074c24);
-    FUN_004b7240(bufA5, bufB, 0x104);
+    _sprintf_s(bufA5, 0x104, str_Dds_01074c2c, str_TexturesTerminals, plat, str_BBRTOn);
+    SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
     g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[15], false, false);
-    _sprintf_s(bufA5, 0x104, str_01074c2c, str_01074c58, plat, str_01074c1c);
-    FUN_004b7240(bufA5, bufB, 0x104);
+    _sprintf_s(bufA5, 0x104, str_Dds_01074c2c, str_TexturesTerminals, plat, str_BBLTOff);
+    SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
     g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[17], false, false);
-    _sprintf_s(bufA5, 0x104, str_01074c08, str_01074c9c, str_01074c14);
-    FUN_004b7240(bufA5, bufB, 0x104);
+    _sprintf_s(bufA5, 0x104, str_Dds_01074c08, str_TexturesArchitectureGoodsprings, str_BBLTOn);
+    SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
     g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[18], false, false);
-    _sprintf_s(bufA5, 0x104, str_01074c2c, str_01074c58, plat, str_01074c00);
-    FUN_004b7240(bufA5, bufB, 0x104);
+    _sprintf_s(bufA5, 0x104, str_Dds_01074c2c, str_TexturesTerminals, plat, str_BBXOff);
+    SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
     g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[19], false, false);
-    _sprintf_s(bufA5, 0x104, str_01074c2c, str_01074c58, plat, str_01074bf8);
-    FUN_004b7240(bufA5, bufB, 0x104);
+    _sprintf_s(bufA5, 0x104, str_Dds_01074c2c, str_TexturesTerminals, plat, str_BBXOn);
+    SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
     g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[20], false, false);
-    _sprintf_s(bufA5, 0x104, str_01074c08, str_01074c58, str_01074be8);
-    FUN_004b7240(bufA5, bufB, 0x104);
+    _sprintf_s(bufA5, 0x104, str_Dds_01074c08, str_TexturesTerminals, str_BBDecreaseOff);
+    SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
     g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[21], false, false);
-    _sprintf_s(bufA5, 0x104, str_01074c08, str_01074c58, str_01074bd8);
-    FUN_004b7240(bufA5, bufB, 0x104);
+    _sprintf_s(bufA5, 0x104, str_Dds_01074c08, str_TexturesTerminals, str_BBDecreaseOn);
+    SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
     g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[22], false, false);
-    _sprintf_s(bufA5, 0x104, str_01074c08, str_01074c58, str_01074bc8);
-    FUN_004b7240(bufA5, bufB, 0x104);
+    _sprintf_s(bufA5, 0x104, str_Dds_01074c08, str_TexturesTerminals, str_BBIncreaseOff);
+    SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
     g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[23], false, false);
-    _sprintf_s(bufA5, 0x104, str_01074c08, str_01074c58, str_01074bb8);
-    FUN_004b7240(bufA5, bufB, 0x104);
+    _sprintf_s(bufA5, 0x104, str_Dds_01074c08, str_TexturesTerminals, str_BBIncreaseOn);
+    SwapPlatformLanguageTexturePath(bufA5, bufB, 0x104);
     g_TES->CreateTextureImage(static_cast<const char*>(bufB), tex[24], false, false);
 }
 
@@ -753,7 +759,7 @@ struct ResetResourceManager
 {
     void ModelLoader_ReleaseFile(const char*);
 };
-extern ResetResourceManager* DAT_011c3b3c;
+extern ResetResourceManager* g_modelLoader_011c3b3c;
 struct ResetPlayer
 {
     void NiNode_RemoveAllChildren();
@@ -761,16 +767,16 @@ struct ResetPlayer
 };
 struct ResetString
 {
-    void FUN_0066b0d0(int);
+    void Reset_Class_0066b0d0(int);
 };
 struct IntegerBooleanHandler
 {
-    void FUN_00700320(int, bool);
+    void Set_00700320(int, bool);
 };
 void* LoveTesterMenu_GetClassStatic();
 IntegerBooleanHandler* Tile_GetMenuByClass(void*);
 // @fnv 0x007917a0
-// src: XBOX_PDB 0x007917a0
+// src: XBOX_RETAIL_PDB 0x007917a0
 // pdb: LoveTesterMenu::Close | LoveTesterMenu.obj | retail, upstream name already matches, high
 // pdb locals: ptile, epage, iindex
 void __cdecl LoveTesterMenu_Close()
@@ -780,48 +786,48 @@ void __cdecl LoveTesterMenu_Close()
     IntegerBooleanHandler* i = Tile_GetMenuByClass(LoveTesterMenu_GetClassStatic());
     if (!i)
         return;
-    DAT_011c3b3c->ModelLoader_ReleaseFile("Meshes\\architecture\\Goodsprings\\NV_VitoMaticVigorTester_Activate.NIF");
-    DAT_011c3b3c->ModelLoader_ReleaseFile("Meshes\\architecture\\Goodsprings\\NV_VitoMaticVigorTester_Cabinet.NIF");
-    ((ResetPlayer*)FUN_00450b80(1))->NiNode_RemoveAllChildren();
-    ((ResetPlayer*)FUN_00450b80(1))->RemoveAllLights();
-    DAT_011da2c8->counter5c = 0;
-    DAT_011da2c8->counter60 = 0;
-    ((ResetString*)&DAT_011da2f4)->FUN_0066b0d0(0);
+    g_modelLoader_011c3b3c->ModelLoader_ReleaseFile("Meshes\\architecture\\Goodsprings\\NV_VitoMaticVigorTester_Activate.NIF");
+    g_modelLoader_011c3b3c->ModelLoader_ReleaseFile("Meshes\\architecture\\Goodsprings\\NV_VitoMaticVigorTester_Cabinet.NIF");
+    ((ResetPlayer*)GetShadowSceneNodeForIndex_00450b80(1))->NiNode_RemoveAllChildren();
+    ((ResetPlayer*)GetShadowSceneNodeForIndex_00450b80(1))->RemoveAllLights();
+    scene170_011da2c8->counter5c = 0;
+    scene170_011da2c8->counter60 = 0;
+    ((ResetString*)&g_spLoveTesterCamera)->Reset_Class_0066b0d0(0);
     for (menu = 0; menu < 9; menu++)
     {
-        for (k = 0; k < DAT_011da2c8->groups[menu].objects.FUN_0044ddc0(); k++)
+        for (k = 0; k < scene170_011da2c8->groups[menu].objects.GetFlags_0044ddc0_2(); k++)
         {
-            FUN_00791a80_shell* object = (FUN_00791a80_shell*)*DAT_011da2c8->groups[menu].objects.BSSimpleArray_NiAVObject_1024_GetAt(k);
-            FUN_00791a80_shell* doomed = object;
-            doomed ? doomed->FUN_00791a80(1) : 0;
+            DeleteLoveTesterButton_Class* object = (DeleteLoveTesterButton_Class*)*scene170_011da2c8->groups[menu].objects.BSSimpleArray_NiAVObject_1024_GetAt(k);
+            DeleteLoveTesterButton_Class* doomed = object;
+            doomed ? doomed->DeleteLoveTesterButton(1) : 0;
         }
-        for (l = 0; l < DAT_011da2c8->groups[menu].allocations.FUN_0044ddc0(); l++)
+        for (l = 0; l < scene170_011da2c8->groups[menu].allocations.GetFlags_0044ddc0_2(); l++)
         {
-            FUN_00791a80_shell* allocation = (FUN_00791a80_shell*)*DAT_011da2c8->groups[menu].allocations.BSSimpleArray_NiAVObject_1024_GetAt(l);
+            DeleteLoveTesterButton_Class* allocation = (DeleteLoveTesterButton_Class*)*scene170_011da2c8->groups[menu].allocations.BSSimpleArray_NiAVObject_1024_GetAt(l);
             Deallocate(allocation);
         }
-        DAT_011da2c8->groups[menu].objects.FUN_008454f0(1);
-        DAT_011da2c8->groups[menu].allocations.FUN_008454f0(1);
+        scene170_011da2c8->groups[menu].objects.Clear_Class_008454f0(1);
+        scene170_011da2c8->groups[menu].allocations.Clear_Class_008454f0(1);
     }
-    for (j = 0; j < DAT_011da2c8->list1a4.FUN_0044ddc0(); j++)
+    for (j = 0; j < scene170_011da2c8->list1a4.GetFlags_0044ddc0_2(); j++)
     {
-        FUN_00791a80_shell* object = (FUN_00791a80_shell*)*DAT_011da2c8->list1a4.BSSimpleArray_NiAVObject_1024_GetAt(j);
-        FUN_00791a80_shell* doomed = object;
-        doomed ? doomed->FUN_00791a80(1) : 0;
+        DeleteLoveTesterButton_Class* object = (DeleteLoveTesterButton_Class*)*scene170_011da2c8->list1a4.BSSimpleArray_NiAVObject_1024_GetAt(j);
+        DeleteLoveTesterButton_Class* doomed = object;
+        doomed ? doomed->DeleteLoveTesterButton(1) : 0;
     }
-    for (m = 0; m < DAT_011da2c8->list1b4.FUN_0044ddc0(); m++)
+    for (m = 0; m < scene170_011da2c8->list1b4.GetFlags_0044ddc0_2(); m++)
     {
-        FUN_00791a80_shell* allocation = (FUN_00791a80_shell*)*DAT_011da2c8->list1b4.BSSimpleArray_NiAVObject_1024_GetAt(m);
+        DeleteLoveTesterButton_Class* allocation = (DeleteLoveTesterButton_Class*)*scene170_011da2c8->list1b4.BSSimpleArray_NiAVObject_1024_GetAt(m);
         Deallocate(allocation);
     }
-    DAT_011da2c8->list1a4.FUN_008454f0(1);
-    DAT_011da2c8->list1b4.FUN_008454f0(1);
-    DAT_011da2c8->list64.FUN_008454f0(1);
-    DAT_011da2c8->list74.FUN_008454f0(1);
-    if (DAT_011da2c8)
+    scene170_011da2c8->list1a4.Clear_Class_008454f0(1);
+    scene170_011da2c8->list1b4.Clear_Class_008454f0(1);
+    scene170_011da2c8->list64.Clear_Class_008454f0(1);
+    scene170_011da2c8->list74.Clear_Class_008454f0(1);
+    if (scene170_011da2c8)
     {
-        i->FUN_00700320(6002, 1);
-        DAT_011da2c8->FUN_00a1d910();
+        i->Set_00700320(6002, 1);
+        scene170_011da2c8->StartFadeOut();
     }
 }
 
@@ -833,32 +839,33 @@ public:
 extern OSGlobals* g_osGlobals;
 struct InventoryMenuSetting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
-extern InventoryMenuSetting DAT_011c3cb4;
+extern InventoryMenuSetting sLanguage;
 bool Interface_IsTopMenuID(int);
 int BSstrcmp(const char*, const char*);
-extern const char DAT_0101fd00[];
+extern const char str_FRENCH[];
 struct ModelOps
 {
     NiTimeController* GetObject3D();
     void NiAVObject_Update(const NiUpdateData&);
 };
-extern const NiRTTI DAT_011f36bc;
+extern const NiRTTI resetControllerRTTI_011f36bc;
 NiTimeController* NiObject_DynamicCast(const NiRTTI*, NiTimeController*);
 union AnimationNames
 {
     bool enabled;
     const char* names[9];
 };
-extern AnimationNames DAT_011a039c;
-extern const char* DAT_011a03c0[9];
+extern AnimationNames upNames170_011a039c;
+extern const char* downNames170_011a03c0[9];
 struct TimeGlobal
 {
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };
 extern TimeGlobal g_timeGlobal;
 // @fnv 0x00791ab0
+// src: XBOX_RETAIL_PDB 0x00791ab0
 // pdb: LoveTesterMenu::DoIdle | LoveTesterMenu.obj | retail, vtable slot, high
 // pdb locals: update, pspecialBookGeomController, pspecialBookGeomControllerManager, pseq, pmt, UpdateData
 void LoveTesterMenu::UpdateAnimation()
@@ -867,7 +874,7 @@ void LoveTesterMenu::UpdateAnimation()
         return;
     InputManager* current = g_osGlobals->Main_GetControls();
     int input = 30;
-    if (!BSstrcmp(DAT_011c3cb4.FUN_00403df0(), DAT_0101fd00))
+    if (!BSstrcmp(sLanguage.String_00403df0(), str_FRENCH))
         input = 16;
     if (current->Controls_GetKeyboardButton(input, 1))
     {
@@ -879,14 +886,14 @@ void LoveTesterMenu::UpdateAnimation()
     {
         NiTimeController* manager = iter;
         NiControllerSequence* sequence = 0;
-        if (!DAT_011a039c.enabled || animationIndex > 0)
-            sequence = manager->NiControllerManager_GetSequenceByName(NiFixedString(DAT_011a039c.enabled ? DAT_011a039c.names[animationIndex]
-                                                                                : DAT_011a03c0[animationIndex]));
-        elapsed += g_timeGlobal.FUN_0084d030();
+        if (!upNames170_011a039c.enabled || animationIndex > 0)
+            sequence = manager->NiControllerManager_GetSequenceByName(NiFixedString(upNames170_011a039c.enabled ? upNames170_011a039c.names[animationIndex]
+                                                                                : downNames170_011a03c0[animationIndex]));
+        elapsed += g_timeGlobal.BSPerformanceTimer_Start();
         if (sequence)
         {
             sequence->Update(elapsed, true);
-            if (sequence->NiControllerSequence_GetLastTime() < sequence->GetEndKeyTime_00508100() && animationIndex > 0)
+            if (sequence->NiControllerSequence_GetLastTime() < sequence->GetEndTime() && animationIndex > 0)
                 finished = false;
             else
                 finished = true;
@@ -895,7 +902,7 @@ void LoveTesterMenu::UpdateAnimation()
             finished = true;
         for (; iter; iter = iter->GetNext())
         {
-            NiTimeController* transform = NiObject_DynamicCast(&DAT_011f36bc, iter);
+            NiTimeController* transform = NiObject_DynamicCast(&resetControllerRTTI_011f36bc, iter);
             if (transform)
             {
                 NiUpdateData updateData(elapsed, false, false);
@@ -972,6 +979,7 @@ extern SKPlayer* g_pSKPlayer;
 
 // In menu mode 0x432, maps a key to a click action (3 or 2) on the selected entry when mode and actor-value limits allow, returning whether it handled the key.
 // @fnv 0x00791cf0
+// src: XBOX_RETAIL_PDB 0x00791cf0
 // pdb: LoveTesterMenu::DoGamepad | LoveTesterMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 // pdb locals: eav
@@ -1007,15 +1015,15 @@ bool LoveTesterMenu::HandleMenuKey(int aiButton, int afValue)
     return false;
 }
 
-namespace fnv_007945f0 {
-extern bool DAT_011f9426;
-extern NiColorA DAT_011ad840;
-extern int DAT_011f9434;
+namespace fnv_InitCamera {
+extern bool xg_b_11f9426;
+extern NiColorA g_kTileShaderViewportRect;
+extern int xg_i_11f9434;
 struct SettingFloatHelper
 {
     float* Float();
 };
-extern SettingFloatHelper DAT_01203144, DAT_01203150;
+extern SettingFloatHelper fNearDistance, fDefaultFOV;
 struct CameraRenderer
 {
     virtual void f0();
@@ -1084,7 +1092,7 @@ struct CameraRenderer
     virtual void f63();
     virtual float GetAspectRatio();
 };
-struct FUN_00a712f0
+struct NiCamera_View
 {
     unsigned int unk000;
     unsigned int unk004;
@@ -1157,11 +1165,11 @@ struct FUN_00a712f0
     unsigned int unk110;
     static void* operator new(unsigned int);
     static void operator delete(void*, unsigned int);
-    FUN_00a712f0();
-    void FUN_00712e60(const NiColorA&);
+    NiCamera_View();
+    void SetPortA(const NiColorA&);
     void NiCamera_SetMaxFarNearRatio(float);
-    void FUN_00a6faf0(const NiFrustum&);
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    void UpdateViewFrustum_00a6faf0(const NiFrustum&);
+    void SetTranslate_004bc1f0(float, float, float);
     void NiAVObject_Update(NiUpdateData&);
     void SetLookAt(const NiPoint3&, const NiPoint3&);
     void NiCamera_SetMinNearPlaneDist(float);
@@ -1172,35 +1180,35 @@ int Renderer_GetScreenWidth();
 float tan_0057dd70(float);
 struct SurgeryCameraMenu
 {
-    FUN_00a712f0* LoveTesterMenu_InitCamera();
+    NiCamera_View* LoveTesterMenu_InitCamera();
 };
 // Allocates and configures a new camera object from the aspect ratio, FOV and screen ratio settings, then returns it.
 // @fnv 0x007945f0
 // src: XBOX_RETAIL_PDB 0x007945f0
 // pdb: LoveTesterMenu::InitCamera | LoveTesterMenu.obj | retail, object-file run extension, high
 // pdb locals: theta, faspectDelta, fr, fHeightByWidth, pcam, port, UpdateData2
-FUN_00a712f0* SurgeryCameraMenu::LoveTesterMenu_InitCamera()
+NiCamera_View* SurgeryCameraMenu::LoveTesterMenu_InitCamera()
 {
-    FUN_00a712f0* k = new FUN_00a712f0;
+    NiCamera_View* k = new NiCamera_View;
     NiColorA ba(0.0f, 1.0f, 1.0f, 0.0f);
-    if (DAT_011f9426)
-        ba = DAT_011ad840;
-    k->FUN_00712e60(ba);
+    if (xg_b_11f9426)
+        ba = g_kTileShaderViewportRect;
+    k->SetPortA(ba);
     NiFrustum c;
     c.Init(false);
     c.farPlane = ((CameraRenderer*)Main_GetWorldSceneGraph())->GetAspectRatio();
-    c.nearPlane = *DAT_01203144.Float();
+    c.nearPlane = *fNearDistance.Float();
     k->NiCamera_SetMaxFarNearRatio(c.farPlane / c.nearPlane);
-    float l = double(DAT_011f9426 ? DAT_011f9434 : Renderer_GetScreenHeight()) / Renderer_GetScreenWidth();
+    float l = double(xg_b_11f9426 ? xg_i_11f9434 : Renderer_GetScreenHeight()) / Renderer_GetScreenWidth();
     float e = 0.75f;
-    float j = *DAT_01203150.Float() * 0.01745329238474369 * 0.6499999761581421;
+    float j = *fDefaultFOV.Float() * 0.01745329238474369 * 0.6499999761581421;
     c.left = -tan_0057dd70(j) * e;
     c.right = tan_0057dd70(j) * e;
     c.bottom = -tan_0057dd70(j) * l * e;
     c.top = tan_0057dd70(j) * l * e;
     c.ortho = false;
-    k->FUN_00a6faf0(c);
-    k->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, 1.0f);
+    k->UpdateViewFrustum_00a6faf0(c);
+    k->SetTranslate_004bc1f0(0.0f, 0.0f, 1.0f);
     NiUpdateData b(0.0f, false, false);
     k->NiAVObject_Update(b);
     k->SetLookAt(NiPoint3(0.0f, 0.0f, 0.0f), NiPoint3(0.0f, 1.0f, 0.0f));
@@ -1208,7 +1216,7 @@ FUN_00a712f0* SurgeryCameraMenu::LoveTesterMenu_InitCamera()
     k->AssignFixedString(NiFixedString("Surgery3DCamera"));
     return k;
 }
-}  // namespace fnv_007945f0
+}  // namespace fnv_InitCamera
 
 // This sequence operation is absent from the shared declaration.
 void __fastcall SetSequenceNegatedGlobal(NiControllerSequence* sequence);
@@ -1216,9 +1224,9 @@ void __fastcall SetSequenceNegatedGlobal(NiControllerSequence* sequence);
 struct Controller170
 {
     NiControllerSequence* NiControllerManager_GetSequenceByName(const NiFixedString&);
-    void FUN_0048fef0(float);
-    void FUN_0047aab0(NiControllerSequence*, int, int, float, float, int);
-    void FUN_0047aa40(bool);
+    void DeactivateAll(float);
+    void ActivateSequence(NiControllerSequence*, int, int, float, float, int);
+    void SetActive(bool);
 };
 extern LoveTesterMenu* scene170;
 extern bool increasing170;
@@ -1289,9 +1297,9 @@ bool LoveTesterMenu::TurnPage(bool bForward)
             }
             if (sequence)
             {
-                manager->FUN_0048fef0(0.0f);
-                manager->FUN_0047aab0(sequence, 0, 1, 1.0f, 0.0f, 0);
-                manager->FUN_0047aa40(true);
+                manager->DeactivateAll(0.0f);
+                manager->ActivateSequence(sequence, 0, 1, 1.0f, 0.0f, 0);
+                manager->SetActive(true);
                 SetSequenceNegatedGlobal(sequence);
             }
         }
@@ -1299,13 +1307,13 @@ bool LoveTesterMenu::TurnPage(bool bForward)
     return true;
 }
 
-extern Player_007927a0* DAT_011dea3c;
+extern LoveTesterMenu_Player* g_thePlayer_011dea3c_2;
 
-struct MenuParam_00795630
+struct UpdateLoveTesterButtonVisibility_MenuParam
 {
     int unk00;
     int unk04;
-    List_00795580 unk08;
+    ImageSpaceManager_List unk08;
     int unk0C;
     int unk10;
     int unk14;
@@ -1316,26 +1324,26 @@ struct MenuParam_00795630
 };
 
 // @fnv 0x00795630
-// src: GUESS 0x00795630 (confidence: low)
-void __cdecl LoveTesterMenu_UpdateState_00795630(MenuParam_00795630* pMenuParam)
+// src: GUESS 0x00795630 (confidence: high)
+void __cdecl UpdateLoveTesterButtonVisibility(UpdateLoveTesterButtonVisibility_MenuParam* pMenuParam)
 {
     int value = pMenuParam->unk24;
     if (value != -1)
     {
-        if (DAT_011dea3c->avOwner.GetValue(value) < 10 &&
-            (DAT_011da2c8 == 0 || DAT_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() < DAT_011da2c8->m_iEntryCount))
+        if (g_thePlayer_011dea3c_2->avOwner.GetValue(value) < 10 &&
+            (scene170_011da2c8 == 0 || scene170_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() < scene170_011da2c8->m_iEntryCount))
         {
-            pMenuParam->unk08.Modelloader_GetReferencedThis(0)->FUN_00450f90();
+            pMenuParam->unk08.Modelloader_GetReferencedThis(0)->NiAVObject_SetAppCulled();
         }
         else
         {
-            pMenuParam->unk08.Modelloader_GetReferencedThis(1)->FUN_00450f90();
+            pMenuParam->unk08.Modelloader_GetReferencedThis(1)->NiAVObject_SetAppCulled();
         }
 
-        if (InterfaceManager_Has360Controller() && DAT_011da2c8->mode == 8 &&
-            value != DAT_011da2c8->special + 4)
+        if (InterfaceManager_Has360Controller() && scene170_011da2c8->mode == 8 &&
+            value != scene170_011da2c8->special + 4)
         {
-            pMenuParam->unk08.Modelloader_GetReferencedThis(1)->FUN_00450f90();
+            pMenuParam->unk08.Modelloader_GetReferencedThis(1)->NiAVObject_SetAppCulled();
         }
     }
 }
@@ -1353,7 +1361,7 @@ struct WorkerButton
     int unk20;
     int value;
 };
-extern const char DAT_010747ac[];
+extern const char str_OBJBookSpecialNumber[];
 AudioView* __cdecl BSAudio_QInstance();
 int __cdecl MinInt(int, int);
 struct WorkerActor
@@ -1367,7 +1375,7 @@ struct WorkerActor
 // pdb locals: ioldValue, psoundHand
 void Object_IncreaseLoveTesterActorValue(WorkerButton* button)
 {
-    if (!DAT_011da2c8)
+    if (!scene170_011da2c8)
         return;
     int index = button->value;
     if (index != -1)
@@ -1376,13 +1384,13 @@ void Object_IncreaseLoveTesterActorValue(WorkerButton* button)
         if (value < 10)
         {
             BSSoundHandle sound;
-            sound = BSAudio_QInstance()->GetSoundHandleByEditorID(DAT_010747ac, 0x121);
+            sound = BSAudio_QInstance()->GetSoundHandleByEditorID(str_OBJBookSpecialNumber, 0x121);
             sound.Play(false);
         }
-        if (DAT_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() < DAT_011da2c8->available)
+        if (scene170_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() < scene170_011da2c8->available)
             ((WorkerActor*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(index, MinInt(value + 1, 10));
     }
-    DAT_011da2c8->RefreshPage();
+    scene170_011da2c8->RefreshPage();
 }
 
 RendererHelper* NiXenonRenderer_GetRenderer();
@@ -1391,47 +1399,47 @@ ManagerHelper* Main_GetWorldSceneGraph();
 
 InterfaceHelper* InterfaceManager_GetSingleton();
 
-extern int* DAT_011daa38;
-extern Flt DAT_011daa9c;
+extern int* g_pkCA4D0RankData_011daa38;
+extern Flt g_spBookMenuCamera;
 void UpdateCameraFrustum(unsigned int, float);
-void* FUN_00450b80(int);
+void* GetShadowSceneNodeForIndex_00450b80(int);
 void BSShaderUtil_AccumulateScene(unsigned int, void*, CameraHelper*);
-void FUN_00b6c0d0(unsigned int, int, int);
+void RenderScene(unsigned int, int, int);
 
-// If DAT_011daa38 and DAT_011daa9c are set, configures the camera for scene DAT_011daa9c with a node from FUN_007fd640 and calls FUN_00b6bee0/FUN_00b6c0d0.
+// If g_pkCA4D0RankData_011daa38 and g_spBookMenuCamera are set, configures the camera for scene g_spBookMenuCamera with a node from GetProjectorFile and calls AccumulateScene/RenderScene.
 // @fnv 0x007c9ca0
-// src: COMMUNITY 0x007c9ca0
+// src: XBOX_RETAIL_PDB 0x007c9ca0
 // pdb: SPECIALBookMenu::Draw3DElements | SPECIALBookMenu.obj | retail, upstream name already matches, high
 // pdb locals: spaccum, apCuller, pcam, apSceneGraph
 void __cdecl SPECIALBookMenu_Draw3DElements()
 {
-    if (!DAT_011daa38 || !DAT_011daa9c)
+    if (!g_pkCA4D0RankData_011daa38 || !g_spBookMenuCamera)
         return;
     {
         NiXenonRenderer_GetRenderer()->RendererClearBufferHook(0, 4);
         ManagerHelper* mgr = Main_GetWorldSceneGraph();
-        CameraHelper* cam = mgr->FUN_008d80e0();
+        CameraHelper* cam = mgr->GetProcessInteger();
         cam->BSCullingProcess_PushCullMode(true);
-        unsigned int scene = DAT_011daa9c;
+        unsigned int scene = g_spBookMenuCamera;
         UpdateCameraFrustum(scene, 0.15f);
         NP node(InterfaceManager_GetSingleton()->RaceSexMenu_GetProjectorFile());
         cam->BSCullingProcess_SetAccumulator(node);
-        BSShaderUtil_AccumulateScene(scene, FUN_00450b80(1), cam);
-        FUN_00b6c0d0(scene, node, 0);
+        BSShaderUtil_AccumulateScene(scene, GetShadowSceneNodeForIndex_00450b80(1), cam);
+        RenderScene(scene, node, 0);
         cam->BSCullingProcess_SetAccumulator(0);
         cam->BSCullingProcess_PopCullMode();
     }
 }
 
-namespace fnv_007caa80 {
+namespace fnv_PlaySpecialBookSoundAndSetStat {
 AudioView* __cdecl BSAudio_QInstance();
-extern SPECIALBookMenu* DAT_011daa38;
-struct Player_7caa80
+extern SPECIALBookMenu* g_pkCA4D0RankData_011daa38;
+struct PlayerCharacter_Player
 {
     void PlayerCharacter_SetActorBaseValue(int, int);
 };
 int __cdecl MinInt(int, int);
-struct Button_7caa80
+struct PlaySpecialBookSoundAndSetStat_Button
 {
     int unk00;
     int unk04;
@@ -1448,9 +1456,9 @@ struct Button_7caa80
 // pdb: SPECIALBookMenu::IncreaseActorValue | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apAVButton, eav
 // pdb locals: ioldValue, psoundHand
-void __cdecl PlaySpecialBookSoundAndSetStat(Button_7caa80* button)
+void __cdecl PlaySpecialBookSoundAndSetStat(PlaySpecialBookSoundAndSetStat_Button* button)
 {
-    if (!DAT_011daa38)
+    if (!g_pkCA4D0RankData_011daa38)
         return;
     int key = button->stat;
     if (key != -1)
@@ -1462,14 +1470,14 @@ void __cdecl PlaySpecialBookSoundAndSetStat(Button_7caa80* button)
             sound = BSAudio_QInstance()->GetSoundHandleByEditorID("OBJBookSpecialNumber", 0x121);
             sound.Play(false);
         }
-        if (DAT_011daa38->SPECIALBookMenu_GetTotalPointsUsed() < DAT_011daa38->limit)
+        if (g_pkCA4D0RankData_011daa38->SPECIALBookMenu_GetTotalPointsUsed() < g_pkCA4D0RankData_011daa38->limit)
         {
-            ((Player_7caa80*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(key, MinInt(value + 1, 10));
+            ((PlayerCharacter_Player*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(key, MinInt(value + 1, 10));
         }
     }
-    DAT_011daa38->RefreshPage();
+    g_pkCA4D0RankData_011daa38->RefreshPage();
 }
-}  // namespace fnv_007caa80
+}  // namespace fnv_PlaySpecialBookSoundAndSetStat
 
 int __cdecl MinInt(int, int);
 
@@ -1479,9 +1487,9 @@ int __cdecl MinInt(int, int);
 // pdb locals: ioldValue, psoundHand
 void __cdecl UpdateLoveTester()
 {
-    if (!DAT_011da2c8)
+    if (!scene170_011da2c8)
         return;
-    int key = DAT_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue();
+    int key = scene170_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue();
     if (key != -1)
     {
         int value = g_thePlayer->avOwner.GetValue(key);
@@ -1491,20 +1499,20 @@ void __cdecl UpdateLoveTester()
             sound = ((AudioView*)BSAudio::GetSingleton())->GetSoundHandleByEditorID("OBJBookSpecialNumber", 0x121);
             sound.Play(false);
         }
-        if (DAT_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() < DAT_011da2c8->m_iEntryCount)
+        if (scene170_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() < scene170_011da2c8->m_iEntryCount)
             ((PlayerSetter*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(key, MinInt(value + 1, 10));
     }
-    DAT_011da2c8->RefreshPage();
+    scene170_011da2c8->RefreshPage();
 }
 
-namespace fnv_007928e0 {
+namespace fnv_InitMachine {
 struct Matrix109
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     Matrix109();
-    void FUN_00524ac0(float);
-    void FUN_004a0c90(float);
-    Matrix109 FUN_0043f8d0(const Matrix109&);
+    void NiMatrix3_MakeXRotation(float);
+    void NiMatrix3_MakeZRotation(float);
+    Matrix109 Multiply_0043f8d0(const Matrix109&);
 };
 struct Update109
 {
@@ -1519,16 +1527,16 @@ struct Color109
     float r, g, b;
     Color109(float, float, float);
 };
-extern TimeGlobal DAT_011f6394;
+extern TimeGlobal g_timeGlobal_011f6394_2;
 struct Controller109
 {
     NiControllerSequence* NiControllerManager_GetSequenceByName(const NiFixedString&);
-    void FUN_0048fef0(float);
-    void FUN_0047aab0(NiControllerSequence*, int, int, float, float, int);
-    void FUN_0047aa40(bool);
+    void DeactivateAll(float);
+    void ActivateSequence(NiControllerSequence*, int, int, float, float, int);
+    void SetActive(bool);
     Controller109* NiTimeController_GetNext();
 };
-}  // namespace fnv_007928e0
+}  // namespace fnv_InitMachine
 
 struct Scene109
 {
@@ -1569,7 +1577,7 @@ struct Scene109
     virtual void v088();
     virtual void v08c();
     virtual void v090();
-    virtual void v094(const fnv_007928e0::Update109&);
+    virtual void v094(const fnv_InitMachine::Update109&);
     virtual void v098();
     virtual Scene109* v09c(const NiFixedString&);
     virtual void v0a0();
@@ -1589,20 +1597,20 @@ struct Scene109
     virtual void v0d8();
     virtual void v0dc(Scene109*, bool);
     void NiAVObject_SetScale(float);
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
-    void SetRotate_0043fa80(const fnv_007928e0::Matrix109&);
-    void NiAVObject_Update(const fnv_007928e0::Update109&);
-    fnv_007928e0::Controller109* NiObjectNET_GetController(const void*);
+    void SetTranslate_004bc1f0(float, float, float);
+    void NiPointer_NiGeometryData_Destruct(const fnv_InitMachine::Matrix109&);
+    void NiAVObject_Update(const fnv_InitMachine::Update109&);
+    fnv_InitMachine::Controller109* NiObjectNET_GetController(const void*);
     Bound* NiAVObject_GetWorldBound();
-    Scene109* FUN_00b5ca70(Scene109*, float);
-    void FUN_00b5c940(Scene109*, int);
-    void NiAVObject_SetTranslate(const fnv_007928e0::Color109&);
-    void SetEffectColor(const fnv_007928e0::Color109&);
-    void FUN_0050dd50(const fnv_007928e0::Color109&);
+    Scene109* AddAllLightsFromNode_Recurse(Scene109*, float);
+    void AddLight(Scene109*, int);
+    void NiAVObject_SetTranslate(const fnv_InitMachine::Color109&);
+    void SetEffectColor(const fnv_InitMachine::Color109&);
+    void NiLight_SetSpecularColor(const fnv_InitMachine::Color109&);
     void NiLight_SetDimmer(float);
 };
 
-namespace fnv_007928e0 {
+namespace fnv_InitMachine {
 struct Light109 : Scene109
 {
     int unk004;
@@ -1675,13 +1683,13 @@ struct Loader109
 {
     Scene109* ModelLoader_LoadFile(const char*, int, int, int, int, int);
 };
-extern Loader109* DAT_011c3b3c;
-void __cdecl FUN_004b7660(Scene109*);
+extern Loader109* g_modelLoader_011c3b3c;
+void __cdecl SwapPlatformLanguageTextures(Scene109*);
 void __cdecl NiTimeController_StartAnimations(Scene109*);
 double __cdecl InterfaceManager_GetRealScreenWidth();
 void* __cdecl NiObject_DynamicCast(const void*, Controller109*);
-extern int DAT_011f36ac, DAT_011f36bc;
-}  // namespace fnv_007928e0
+extern int controllerType_011f36ac, resetControllerRTTI_011f36bc;
+}  // namespace fnv_InitMachine
 
 struct Button109
 {
@@ -1689,13 +1697,13 @@ struct Button109
     Button109(void*, void*, const char*);
 };
 
-namespace fnv_007928e0 {
+namespace fnv_InitMachine {
 struct Adjust109 : Button109
 {
     int unk14, unk18, unk1c, unk20, unk24;
     __cdecl Adjust109(void*, void*, const char*, int, int, ...);
 };
-}  // namespace fnv_007928e0
+}  // namespace fnv_InitMachine
 
 struct Label109 : Button109
 {
@@ -1703,8 +1711,8 @@ struct Label109 : Button109
     Label109(void*, const char*, const char*, int, int, int);
 };
 
-namespace fnv_007928e0 {
-}  // namespace fnv_007928e0
+namespace fnv_InitMachine {
+}  // namespace fnv_InitMachine
 
 struct Digit109
 {
@@ -1713,76 +1721,77 @@ struct Digit109
     Digit109(Scene109*, int);
 };
 
-namespace fnv_007928e0 {
+namespace fnv_InitMachine {
 void __cdecl Object_DecreaseCurrentLoveTesterActorValue(void*);
 void __cdecl UpdateLoveTester(void*);
-void __cdecl LoveTesterMenu_UpdateState_00795630(void*);
+void __cdecl UpdateLoveTesterButtonVisibility(void*);
 void __cdecl LoveTesterMenu_NextPage(void*);
 void __cdecl LoveTesterMenu_PreviousPage(void*);
-void __cdecl NiSourceTexture_UpdateState_00795390(void*);
+void __cdecl RefreshLoveTesterItemTexture(void*);
 void __cdecl Object_IncreaseLoveTesterActorValue(void*);
 int __cdecl BSsprintf(char*, unsigned int, const char*, ...);
 // Loads the front and cabinet NIF scenes, positions them, adds lights and creates the digit, value, adjustment and button widgets for the menu.
 // @fnv 0x007928e0
+// src: XBOX_RETAIL_PDB 0x007928e0
 // pdb: LoveTesterMenu::InitMachine | LoveTesterMenu.obj | retail, string-set bridge, high
 // pdb locals: rotMod, pPointsToAwardNum, update, fradius, pDownButton, pUpButton, pNextPage, inumlights, bLowDef, pSPECIALBookGeomController, cameraRot, UpdateData1, UpdateData2, pActorValueNumber, pSPECIALBookGeomControllerManager, pseq, pmt, UpdateData, ud, plight, iter, name, subsectiter, pGlow
-}  // namespace fnv_007928e0
+}  // namespace fnv_InitMachine
 
 void LoveTesterMenu::Init()
 {
-    using namespace fnv_007928e0;
-    DAT_011da2c8->front = fnv_007928e0::DAT_011c3b3c->ModelLoader_LoadFile(
+    using namespace fnv_InitMachine;
+    scene170_011da2c8->front = fnv_InitMachine::g_modelLoader_011c3b3c->ModelLoader_LoadFile(
         "Meshes\\architecture\\Goodsprings\\NV_VitoMaticVigorTester_Activate.NIF", 0, 1, 0, 0, 0);
-    FUN_004b7660(DAT_011da2c8->front);
-    DAT_011da2c8->cabinet = fnv_007928e0::DAT_011c3b3c->ModelLoader_LoadFile(
+    SwapPlatformLanguageTextures(scene170_011da2c8->front);
+    scene170_011da2c8->cabinet = fnv_InitMachine::g_modelLoader_011c3b3c->ModelLoader_LoadFile(
         "Meshes\\architecture\\Goodsprings\\NV_VitoMaticVigorTester_Cabinet.NIF", 0, 1, 0, 0, 0);
-    FUN_004b7660(DAT_011da2c8->cabinet);
+    SwapPlatformLanguageTextures(scene170_011da2c8->cabinet);
     Matrix109 rotation5, turn1;
-    rotation5.FUN_00524ac0(1.57079637f);
-    turn1.FUN_004a0c90(3.14159274f);
-    rotation5 = rotation5.FUN_0043f8d0(turn1);
-    turn1.FUN_00524ac0(0.125663713f);
-    rotation5 = rotation5.FUN_0043f8d0(turn1);
+    rotation5.NiMatrix3_MakeXRotation(1.57079637f);
+    turn1.NiMatrix3_MakeZRotation(3.14159274f);
+    rotation5 = rotation5.Multiply_0043f8d0(turn1);
+    turn1.NiMatrix3_MakeXRotation(0.125663713f);
+    rotation5 = rotation5.Multiply_0043f8d0(turn1);
     bool narrow3 = InterfaceManager_GetRealScreenWidth() <= 640.0;
     if (narrow3)
     {
-        DAT_011da2c8->front->NiAVObject_SetScale(1.0f);
-        DAT_011da2c8->front->NiAVObject_SetTranslate_004bc1f0(0.0f, -85.0f, -75.0f);
-        DAT_011da2c8->front->SetRotate_0043fa80(rotation5);
-        DAT_011da2c8->cabinet->NiAVObject_SetScale(1.0f);
-        DAT_011da2c8->cabinet->NiAVObject_SetTranslate_004bc1f0(0.0f, -85.0f, -75.0f);
-        DAT_011da2c8->cabinet->SetRotate_0043fa80(rotation5);
+        scene170_011da2c8->front->NiAVObject_SetScale(1.0f);
+        scene170_011da2c8->front->SetTranslate_004bc1f0(0.0f, -85.0f, -75.0f);
+        scene170_011da2c8->front->NiPointer_NiGeometryData_Destruct(rotation5);
+        scene170_011da2c8->cabinet->NiAVObject_SetScale(1.0f);
+        scene170_011da2c8->cabinet->SetTranslate_004bc1f0(0.0f, -85.0f, -75.0f);
+        scene170_011da2c8->cabinet->NiPointer_NiGeometryData_Destruct(rotation5);
     }
     else
     {
-        DAT_011da2c8->front->NiAVObject_SetScale(1.0f);
-        DAT_011da2c8->front->NiAVObject_SetTranslate_004bc1f0(0.0f, -85.0f, -85.0f);
-        DAT_011da2c8->front->SetRotate_0043fa80(rotation5);
-        DAT_011da2c8->cabinet->NiAVObject_SetScale(1.0f);
-        DAT_011da2c8->cabinet->NiAVObject_SetTranslate_004bc1f0(0.0f, -85.0f, -85.0f);
-        DAT_011da2c8->cabinet->SetRotate_0043fa80(rotation5);
+        scene170_011da2c8->front->NiAVObject_SetScale(1.0f);
+        scene170_011da2c8->front->SetTranslate_004bc1f0(0.0f, -85.0f, -85.0f);
+        scene170_011da2c8->front->NiPointer_NiGeometryData_Destruct(rotation5);
+        scene170_011da2c8->cabinet->NiAVObject_SetScale(1.0f);
+        scene170_011da2c8->cabinet->SetTranslate_004bc1f0(0.0f, -85.0f, -85.0f);
+        scene170_011da2c8->cabinet->NiPointer_NiGeometryData_Destruct(rotation5);
     }
     Update109 update13(0.0f, false, false), update259(0.0f, false, false);
-    DAT_011da2c8->front->NiAVObject_Update(update13);
-    DAT_011da2c8->cabinet->NiAVObject_Update(update259);
-    DAT_011da2c8->time += DAT_011f6394.FUN_0084d030();
-    Controller109* controller7 = DAT_011da2c8->front->NiObjectNET_GetController(&DAT_011f36ac);
+    scene170_011da2c8->front->NiAVObject_Update(update13);
+    scene170_011da2c8->cabinet->NiAVObject_Update(update259);
+    scene170_011da2c8->time += g_timeGlobal_011f6394_2.BSPerformanceTimer_Start();
+    Controller109* controller7 = scene170_011da2c8->front->NiObjectNET_GetController(&controllerType_011f36ac);
     if (controller7)
     {
         Controller109* animationController20 = controller7;
         NiControllerSequence* animation7 = animationController20->NiControllerManager_GetSequenceByName(NiFixedString("Forward"));
         if (animation7)
         {
-            animationController20->FUN_0048fef0(0.0f);
-            animationController20->FUN_0047aab0(animation7, 0, 1, 1.0f, 0.0f, 0);
-            animationController20->FUN_0047aa40(true);
+            animationController20->DeactivateAll(0.0f);
+            animationController20->ActivateSequence(animation7, 0, 1, 1.0f, 0.0f, 0);
+            animationController20->SetActive(true);
             SetSequenceNegatedGlobal(animation7);
         }
     }
     NiTimeController_StartAnimations(front);
     for (; controller7; controller7 = controller7->NiTimeController_GetNext())
     {
-        void* special = fnv_007928e0::NiObject_DynamicCast(&fnv_007928e0::DAT_011f36bc, controller7);
+        void* special = fnv_InitMachine::NiObject_DynamicCast(&fnv_InitMachine::resetControllerRTTI_011f36bc, controller7);
         if (special)
         {
             Update109 controllerUpdate(0.0f, false, false);
@@ -1792,52 +1801,52 @@ void LoveTesterMenu::Init()
     }
     Update109 update31(0.0f, false, false);
     front->NiAVObject_Update(update31);
-    float radius41 = DAT_011da2c8->front->NiAVObject_GetWorldBound()->FUN_0084d030() * 20.0;
-    Scene109* ambient16 = ((Scene109*)FUN_00450b80(1))->FUN_00b5ca70(DAT_011da2c8->front->v00c(), radius41);
+    float radius41 = scene170_011da2c8->front->NiAVObject_GetWorldBound()->BSPerformanceTimer_Start() * 20.0;
+    Scene109* ambient16 = ((Scene109*)GetShadowSceneNodeForIndex_00450b80(1))->AddAllLightsFromNode_Recurse(scene170_011da2c8->front->v00c(), radius41);
     if (!ambient16)
     {
         Light109* light52 = new Light109;
         light52->NiAVObject_SetTranslate(Color109(0.0f, 0.0f, 0.0f));
         light52->SetEffectColor(Color109(0.85f, 0.85f, 0.85f));
-        light52->FUN_0050dd50(Color109(radius41, 0.0f, 0.0f));
+        light52->NiLight_SetSpecularColor(Color109(radius41, 0.0f, 0.0f));
         light52->NiLight_SetDimmer(1.0f);
         Update109 lightUpdate10(0.0f, false, false);
         light52->NiAVObject_Update(lightUpdate10);
-        ((Scene109*)FUN_00450b80(1))->v0dc(light52, true);
-        ((Scene109*)FUN_00450b80(1))->FUN_00b5c940(light52, 0);
+        ((Scene109*)GetShadowSceneNodeForIndex_00450b80(1))->v0dc(light52, true);
+        ((Scene109*)GetShadowSceneNodeForIndex_00450b80(1))->AddLight(light52, 0);
     }
-    ((Scene109*)FUN_00450b80(1))->v0dc(DAT_011da2c8->front, true);
-    ((Scene109*)FUN_00450b80(1))->v0dc(DAT_011da2c8->cabinet, true);
+    ((Scene109*)GetShadowSceneNodeForIndex_00450b80(1))->v0dc(scene170_011da2c8->front, true);
+    ((Scene109*)GetShadowSceneNodeForIndex_00450b80(1))->v0dc(scene170_011da2c8->cabinet, true);
     Label109* total28 = 0;
     Adjust109* decrease27;
     Adjust109* increase7;
     Button109* button12;
     Label109* value4;
-    decrease27 = new Adjust109((void*)fnv_007928e0::Object_DecreaseCurrentLoveTesterActorValue, (void*)UpdateMenuEntryState, "P1_Decrease_Btn:0", -1, 0);
-    DAT_011da2c8->controls.FUN_007cb2e0(decrease27);
-    decrease27 = new Adjust109((void*)fnv_007928e0::UpdateLoveTester, (void*)fnv_007928e0::LoveTesterMenu_UpdateState_00795630, "P1_Increase_Btn:0", -1, 0);
-    DAT_011da2c8->controls.FUN_007cb2e0(decrease27);
-    button12 = new Button109((void*)fnv_007928e0::LoveTesterMenu_NextPage, (void*)SetTargetFromGlobalState, "P1_RT_Btn:0");
-    DAT_011da2c8->controls.FUN_007cb2e0(button12);
-    button12 = new Button109((void*)fnv_007928e0::LoveTesterMenu_PreviousPage, (void*)Object_InvokeVirtualMethod_00795780, "P1_LT_Btn:0");
-    DAT_011da2c8->controls.FUN_007cb2e0(button12);
+    decrease27 = new Adjust109((void*)fnv_InitMachine::Object_DecreaseCurrentLoveTesterActorValue, (void*)UpdateMenuEntryState, "P1_Decrease_Btn:0", -1, 0);
+    scene170_011da2c8->controls.AddUninitialized(decrease27);
+    decrease27 = new Adjust109((void*)fnv_InitMachine::UpdateLoveTester, (void*)fnv_InitMachine::UpdateLoveTesterButtonVisibility, "P1_Increase_Btn:0", -1, 0);
+    scene170_011da2c8->controls.AddUninitialized(decrease27);
+    button12 = new Button109((void*)fnv_InitMachine::LoveTesterMenu_NextPage, (void*)SetTargetFromGlobalState, "P1_RT_Btn:0");
+    scene170_011da2c8->controls.AddUninitialized(button12);
+    button12 = new Button109((void*)fnv_InitMachine::LoveTesterMenu_PreviousPage, (void*)NotifyButtonTarget, "P1_LT_Btn:0");
+    scene170_011da2c8->controls.AddUninitialized(button12);
     for (int row = 1; row < 10; ++row)
     {
         char name[30];
         for (int digit = 0; digit < 10; ++digit)
         {
             BSsprintf(name, 30, "P1_PointVal_0%i_GLOW:%i", row, digit);
-            if (DAT_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name))))
+            if (scene170_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name))))
             {
-                Digit109* entry = new Digit109(DAT_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name))), row);
-                DAT_011da2c8->digits.FUN_007cb2e0(entry);
+                Digit109* entry = new Digit109(scene170_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name))), row);
+                scene170_011da2c8->digits.AddUninitialized(entry);
             }
         }
         BSsprintf(name, 30, "P1_PointVal_0%i_GLOW", row);
-        if (DAT_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name))))
+        if (scene170_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name))))
         {
-            Digit109* entry2 = new Digit109(DAT_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name))), row);
-            DAT_011da2c8->digits.FUN_007cb2e0(entry2);
+            Digit109* entry2 = new Digit109(scene170_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name))), row);
+            scene170_011da2c8->digits.AddUninitialized(entry2);
         }
     }
     {
@@ -1845,84 +1854,84 @@ void LoveTesterMenu::Init()
         for (int digit10 = 0; digit10 < 10; ++digit10)
         {
             BSsprintf(name10, 30, "P1_PointVal_10_GLOW:%i", digit10);
-            if (DAT_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name10))))
+            if (scene170_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name10))))
             {
-                Digit109* entry10 = new Digit109(DAT_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name10))), 10);
-                DAT_011da2c8->digits.FUN_007cb2e0(entry10);
+                Digit109* entry10 = new Digit109(scene170_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name10))), 10);
+                scene170_011da2c8->digits.AddUninitialized(entry10);
             }
         }
         BSsprintf(name10, 30, "P1_PointVal_10_GLOW");
-        if (DAT_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name10))))
+        if (scene170_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name10))))
         {
-            Digit109* entryLast = new Digit109(DAT_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name10))), 10);
-            DAT_011da2c8->digits.FUN_007cb2e0(entryLast);
+            Digit109* entryLast = new Digit109(scene170_011da2c8->cabinet->v09c(NiFixedString(static_cast<const char*>(name10))), 10);
+            scene170_011da2c8->digits.AddUninitialized(entryLast);
         }
     }
     total28 = new Label109((void*)UpdateDigitDisplay, "P1_PointsRemainDigit1:0", "P1_PointsRemainDigit2:0", -1, 1, 0);
-    totals.FUN_007cb2e0(total28);
-    button12 = new Button109((void*)fnv_007928e0::LoveTesterMenu_NextPage, (void*)SetTargetFromGlobalState, "LookInside_Btn:0");
-    misc.FUN_007cb2e0(button12);
-    value4 = new Label109((void*)fnv_007928e0::NiSourceTexture_UpdateState_00795390, "Index_StrengthPointVal:0", 0, 5, 1, 0);
-    values.FUN_007cb2e0(value4);
+    totals.AddUninitialized(total28);
+    button12 = new Button109((void*)fnv_InitMachine::LoveTesterMenu_NextPage, (void*)SetTargetFromGlobalState, "LookInside_Btn:0");
+    misc.AddUninitialized(button12);
+    value4 = new Label109((void*)fnv_InitMachine::RefreshLoveTesterItemTexture, "Index_StrengthPointVal:0", 0, 5, 1, 0);
+    values.AddUninitialized(value4);
     decrease27 = new Adjust109((void*)Object_DecreaseLoveTesterActorValue, (void*)UpdateMenuEntryState, "Index_StrengthDecrease_Btn:0", 5, 2,
                                value4, total28);
-    adjustments.FUN_007cb2e0(decrease27);
+    adjustments.AddUninitialized(decrease27);
     increase7 =
-        new Adjust109((void*)fnv_007928e0::Object_IncreaseLoveTesterActorValue, (void*)fnv_007928e0::LoveTesterMenu_UpdateState_00795630, "Index_StrengthIncrease_Btn:0", 5, 2, value4, total28);
-    adjustments.FUN_007cb2e0(increase7);
-    value4 = new Label109((void*)fnv_007928e0::NiSourceTexture_UpdateState_00795390, "Index_PerceptionPointVal:0", 0, 6, 1, 0);
-    values.FUN_007cb2e0(value4);
+        new Adjust109((void*)fnv_InitMachine::Object_IncreaseLoveTesterActorValue, (void*)fnv_InitMachine::UpdateLoveTesterButtonVisibility, "Index_StrengthIncrease_Btn:0", 5, 2, value4, total28);
+    adjustments.AddUninitialized(increase7);
+    value4 = new Label109((void*)fnv_InitMachine::RefreshLoveTesterItemTexture, "Index_PerceptionPointVal:0", 0, 6, 1, 0);
+    values.AddUninitialized(value4);
     decrease27 = new Adjust109((void*)Object_DecreaseLoveTesterActorValue, (void*)UpdateMenuEntryState, "Index_PerceptionDecrease_Btn:0", 6, 2,
                                value4, total28);
-    adjustments.FUN_007cb2e0(decrease27);
-    increase7 = new Adjust109((void*)fnv_007928e0::Object_IncreaseLoveTesterActorValue, (void*)fnv_007928e0::LoveTesterMenu_UpdateState_00795630, "Index_PerceptionIncrease_Btn:0", 6, 2, value4,
+    adjustments.AddUninitialized(decrease27);
+    increase7 = new Adjust109((void*)fnv_InitMachine::Object_IncreaseLoveTesterActorValue, (void*)fnv_InitMachine::UpdateLoveTesterButtonVisibility, "Index_PerceptionIncrease_Btn:0", 6, 2, value4,
                               total28);
-    adjustments.FUN_007cb2e0(increase7);
-    value4 = new Label109((void*)fnv_007928e0::NiSourceTexture_UpdateState_00795390, "Index_EndurancePointVal:0", 0, 7, 1, 0);
-    values.FUN_007cb2e0(value4);
+    adjustments.AddUninitialized(increase7);
+    value4 = new Label109((void*)fnv_InitMachine::RefreshLoveTesterItemTexture, "Index_EndurancePointVal:0", 0, 7, 1, 0);
+    values.AddUninitialized(value4);
     decrease27 = new Adjust109((void*)Object_DecreaseLoveTesterActorValue, (void*)UpdateMenuEntryState, "Index_EnduranceDecrease_Btn:0", 7, 2,
                                value4, total28);
-    adjustments.FUN_007cb2e0(decrease27);
+    adjustments.AddUninitialized(decrease27);
     increase7 =
-        new Adjust109((void*)fnv_007928e0::Object_IncreaseLoveTesterActorValue, (void*)fnv_007928e0::LoveTesterMenu_UpdateState_00795630, "Index_EnduranceIncrease_Btn:0", 7, 2, value4, total28);
-    adjustments.FUN_007cb2e0(increase7);
-    value4 = new Label109((void*)fnv_007928e0::NiSourceTexture_UpdateState_00795390, "Index_CharismaPointVal:0", 0, 8, 1, 0);
-    values.FUN_007cb2e0(value4);
+        new Adjust109((void*)fnv_InitMachine::Object_IncreaseLoveTesterActorValue, (void*)fnv_InitMachine::UpdateLoveTesterButtonVisibility, "Index_EnduranceIncrease_Btn:0", 7, 2, value4, total28);
+    adjustments.AddUninitialized(increase7);
+    value4 = new Label109((void*)fnv_InitMachine::RefreshLoveTesterItemTexture, "Index_CharismaPointVal:0", 0, 8, 1, 0);
+    values.AddUninitialized(value4);
     decrease27 = new Adjust109((void*)Object_DecreaseLoveTesterActorValue, (void*)UpdateMenuEntryState, "Index_CharismaDecrease_Btn:0", 8, 2,
                                value4, total28);
-    adjustments.FUN_007cb2e0(decrease27);
+    adjustments.AddUninitialized(decrease27);
     increase7 =
-        new Adjust109((void*)fnv_007928e0::Object_IncreaseLoveTesterActorValue, (void*)fnv_007928e0::LoveTesterMenu_UpdateState_00795630, "Index_CharismaIncrease_Btn:0", 8, 2, value4, total28);
-    adjustments.FUN_007cb2e0(increase7);
-    value4 = new Label109((void*)fnv_007928e0::NiSourceTexture_UpdateState_00795390, "Index_IntelligencePointVal:0", 0, 9, 1, 0);
-    values.FUN_007cb2e0(value4);
+        new Adjust109((void*)fnv_InitMachine::Object_IncreaseLoveTesterActorValue, (void*)fnv_InitMachine::UpdateLoveTesterButtonVisibility, "Index_CharismaIncrease_Btn:0", 8, 2, value4, total28);
+    adjustments.AddUninitialized(increase7);
+    value4 = new Label109((void*)fnv_InitMachine::RefreshLoveTesterItemTexture, "Index_IntelligencePointVal:0", 0, 9, 1, 0);
+    values.AddUninitialized(value4);
     decrease27 = new Adjust109((void*)Object_DecreaseLoveTesterActorValue, (void*)UpdateMenuEntryState, "Index_IntelligenceDecrease_Btn:0", 9,
                                2, value4, total28);
-    adjustments.FUN_007cb2e0(decrease27);
-    increase7 = new Adjust109((void*)fnv_007928e0::Object_IncreaseLoveTesterActorValue, (void*)fnv_007928e0::LoveTesterMenu_UpdateState_00795630, "Index_IntelligenceIncrease_Btn:0", 9, 2,
+    adjustments.AddUninitialized(decrease27);
+    increase7 = new Adjust109((void*)fnv_InitMachine::Object_IncreaseLoveTesterActorValue, (void*)fnv_InitMachine::UpdateLoveTesterButtonVisibility, "Index_IntelligenceIncrease_Btn:0", 9, 2,
                               value4, total28);
-    adjustments.FUN_007cb2e0(increase7);
-    value4 = new Label109((void*)fnv_007928e0::NiSourceTexture_UpdateState_00795390, "Index_AgilityPointVal:0", 0, 10, 1, 0);
-    values.FUN_007cb2e0(value4);
+    adjustments.AddUninitialized(increase7);
+    value4 = new Label109((void*)fnv_InitMachine::RefreshLoveTesterItemTexture, "Index_AgilityPointVal:0", 0, 10, 1, 0);
+    values.AddUninitialized(value4);
     decrease27 = new Adjust109((void*)Object_DecreaseLoveTesterActorValue, (void*)UpdateMenuEntryState, "Index_AgilityDecrease_Btn:0", 10, 2,
                                value4, total28);
-    adjustments.FUN_007cb2e0(decrease27);
+    adjustments.AddUninitialized(decrease27);
     increase7 =
-        new Adjust109((void*)fnv_007928e0::Object_IncreaseLoveTesterActorValue, (void*)fnv_007928e0::LoveTesterMenu_UpdateState_00795630, "Index_AgilityIncrease_Btn:0", 10, 2, value4, total28);
-    adjustments.FUN_007cb2e0(increase7);
-    value4 = new Label109((void*)fnv_007928e0::NiSourceTexture_UpdateState_00795390, "Index_LuckPointVal:0", 0, 11, 1, 0);
-    values.FUN_007cb2e0(value4);
+        new Adjust109((void*)fnv_InitMachine::Object_IncreaseLoveTesterActorValue, (void*)fnv_InitMachine::UpdateLoveTesterButtonVisibility, "Index_AgilityIncrease_Btn:0", 10, 2, value4, total28);
+    adjustments.AddUninitialized(increase7);
+    value4 = new Label109((void*)fnv_InitMachine::RefreshLoveTesterItemTexture, "Index_LuckPointVal:0", 0, 11, 1, 0);
+    values.AddUninitialized(value4);
     decrease27 = new Adjust109((void*)Object_DecreaseLoveTesterActorValue, (void*)UpdateMenuEntryState, "Index_LuckDecrease_Btn:0", 11, 2,
                                value4, total28);
-    adjustments.FUN_007cb2e0(decrease27);
+    adjustments.AddUninitialized(decrease27);
     increase7 =
-        new Adjust109((void*)fnv_007928e0::Object_IncreaseLoveTesterActorValue, (void*)fnv_007928e0::LoveTesterMenu_UpdateState_00795630, "Index_LuckIncrease_Btn:0", 11, 2, value4, total28);
-    adjustments.FUN_007cb2e0(increase7);
+        new Adjust109((void*)fnv_InitMachine::Object_IncreaseLoveTesterActorValue, (void*)fnv_InitMachine::UpdateLoveTesterButtonVisibility, "Index_LuckIncrease_Btn:0", 11, 2, value4, total28);
+    adjustments.AddUninitialized(increase7);
     button12 = new Button109((void*)LoveTesterMenu_CloseCallback, (void*)SetTargetFromGlobalState, "AllDone_Btn:0");
-    adjustments.FUN_007cb2e0(button12);
+    adjustments.AddUninitialized(button12);
     LoadButtonAndTextImages();
-    DAT_011da2c8->RefreshPage();
-    fnv_007928e0::LoveTesterMenu_NextPage(0);
+    scene170_011da2c8->RefreshPage();
+    fnv_InitMachine::LoveTesterMenu_NextPage(0);
 }
 
 struct Cb_WM
@@ -1938,7 +1947,7 @@ struct Lvl_WM
 };
 // When idx is at most 8, processes level entries and invokes pfn0 or pfn4 across the selected callback arrays.
 // @fnv 0x00795e20
-// src: XBOX_PDB 0x00795e20
+// src: XBOX_RETAIL_PDB 0x00795e20
 // pdb: LoveTesterMenu::RefreshPage | LoveTesterMenu.obj | retail, upstream name already matches, high
 // pdb locals: eRelatedStat, iav, iter, thresh, i
 void LoveTesterMenu::RefreshPage()
@@ -1946,34 +1955,34 @@ void LoveTesterMenu::RefreshPage()
     int iLevel;
     if (idx <= 8)
     {
-        if (DAT_011da2c8)
+        if (scene170_011da2c8)
         {
-            int a = DAT_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue();
+            int a = scene170_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue();
             iLevel = 0;
             if (a != -1)
-                iLevel = DAT_011dea3c->avOwner.GetValue(DAT_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue());
-            for (unsigned int i = 0; i < DAT_011da2c8->arr64.FUN_0044ddc0(); i++)
+                iLevel = g_thePlayer_011dea3c_2->avOwner.GetValue(scene170_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue());
+            for (unsigned int i = 0; i < scene170_011da2c8->arr64.GetFlags_0044ddc0_2(); i++)
             {
-                int x = DAT_011da2c8->arr64.BSSimpleArray_NiAVObject_1024_GetAt(i)->u18;
-                DAT_011da2c8->arr64.BSSimpleArray_NiAVObject_1024_GetAt(i);
+                int x = scene170_011da2c8->arr64.BSSimpleArray_NiAVObject_1024_GetAt(i)->u18;
+                scene170_011da2c8->arr64.BSSimpleArray_NiAVObject_1024_GetAt(i);
             }
             if (0)
             {
             }
-            for (unsigned int j = 0; j < DAT_011da2c8->arr74.FUN_0044ddc0(); j++)
+            for (unsigned int j = 0; j < scene170_011da2c8->arr74.GetFlags_0044ddc0_2(); j++)
             {
-                int iRequiredLevel = DAT_011da2c8->arr74.BSSimpleArray_NiAVObject_1024_GetAt(j)->level;
-                if (DAT_011da2c8->arr74.BSSimpleArray_NiAVObject_1024_GetAt(j)->obj)
-                    DAT_011da2c8->arr74.BSSimpleArray_NiAVObject_1024_GetAt(j)->obj->FUN_00450f90(iLevel < iRequiredLevel);
+                int iRequiredLevel = scene170_011da2c8->arr74.BSSimpleArray_NiAVObject_1024_GetAt(j)->level;
+                if (scene170_011da2c8->arr74.BSSimpleArray_NiAVObject_1024_GetAt(j)->obj)
+                    scene170_011da2c8->arr74.BSSimpleArray_NiAVObject_1024_GetAt(j)->obj->NiAVObject_SetAppCulled(iLevel < iRequiredLevel);
             }
         }
-        for (unsigned int iIndex = 0; iIndex < pairs[idx].b.FUN_0044ddc0(); iIndex++)
+        for (unsigned int iIndex = 0; iIndex < pairs[idx].b.GetFlags_0044ddc0_2(); iIndex++)
             pairs[idx].b.BSSimpleArray_NiAVObject_1024_GetAt(iIndex)->pfn0(pairs[idx].b.BSSimpleArray_NiAVObject_1024_GetAt(iIndex));
-        for (unsigned int k1 = 0; k1 < pairs[idx].a.FUN_0044ddc0(); k1++)
+        for (unsigned int k1 = 0; k1 < pairs[idx].a.GetFlags_0044ddc0_2(); k1++)
             pairs[idx].a.BSSimpleArray_NiAVObject_1024_GetAt(k1)->pfn4(pairs[idx].a.BSSimpleArray_NiAVObject_1024_GetAt(k1));
-        for (unsigned int k2 = 0; k2 < arr1b4.FUN_0044ddc0(); k2++)
+        for (unsigned int k2 = 0; k2 < arr1b4.GetFlags_0044ddc0_2(); k2++)
             arr1b4.BSSimpleArray_NiAVObject_1024_GetAt(k2)->pfn0(arr1b4.BSSimpleArray_NiAVObject_1024_GetAt(k2));
-        for (unsigned int k3 = 0; k3 < arr1a4.FUN_0044ddc0(); k3++)
+        for (unsigned int k3 = 0; k3 < arr1a4.GetFlags_0044ddc0_2(); k3++)
             arr1a4.BSSimpleArray_NiAVObject_1024_GetAt(k3)->pfn4(arr1a4.BSSimpleArray_NiAVObject_1024_GetAt(k3));
     }
 }
@@ -2052,7 +2061,7 @@ struct Cursor
 };
 struct Buffer
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct Render
 {
@@ -2115,11 +2124,12 @@ struct CameraRay
 {
     void MapScreenToRay(int, int, NiPoint3&, NiPoint3&, bool);
 };
-extern bool DAT_011f9426;
-extern float DAT_011ad84c;
-extern float DAT_011ad848;
+extern bool xg_b_11f9426;
+extern float g_fViewportBottom;
+extern float g_fViewportTop;
 // Handles menu button cases for navigation, value changes, and ray-tested clicks on menu tiles.
 // @fnv 0x00791e40
+// src: XBOX_RETAIL_PDB 0x00791e40
 // pdb: LoveTesterMenu::DoClick | LoveTesterMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 // pdb locals: bPageTurned, inewValue, ioldValue, eav, cy, pim, cx, iindex, dir, origin, activatePick, ipickIndex, ppickRecord
@@ -2166,7 +2176,7 @@ void LoveTesterMenu::HandleButton(int aiID, int apTarget)
             else
             {
                 ((PlayerSetter*)g_thePlayer)
-                    ->PlayerCharacter_SetActorBaseValue(this->LoveTesterMenu_GetCurrentStatesActorValue(), BSMAX_00647b70(local972322 - 1, 1));
+                    ->PlayerCharacter_SetActorBaseValue(this->LoveTesterMenu_GetCurrentStatesActorValue(), MaxI_00647b70(local972322 - 1, 1));
             }
             local421248 = ((InputPlayer*)g_thePlayer)->owner.GetCurrent(this->LoveTesterMenu_GetCurrentStatesActorValue());
         }
@@ -2181,7 +2191,7 @@ void LoveTesterMenu::HandleButton(int aiID, int apTarget)
             }
             else
             {
-                ((PlayerSetter*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(local294918, BSMAX_00647b70(local972322 - 1, 1));
+                ((PlayerSetter*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(local294918, MaxI_00647b70(local972322 - 1, 1));
             }
             local421248 = ((InputPlayer*)g_thePlayer)->owner.GetCurrent(local294918);
         }
@@ -2199,25 +2209,25 @@ void LoveTesterMenu::HandleButton(int aiID, int apTarget)
             Cursor* local97635 = (Cursor*)InterfaceManager_GetSingleton();
             local879956 = (int)local97635->TESCombatStyle_GetWeaponMinRangeMult();
             int local866269 = (int)local97635->QueuedModel_GetOverriddenVisualDistance();
-            if (DAT_011f9426)
-                local866269 = (int)(local866269 * (DAT_011ad848 - DAT_011ad84c) +
-                                    ((Render*)NiXenonRenderer_GetRenderer())->GetBuffer()->GetHavokWorldObjectCountInSceneGraph_0084e3a0() * (double)DAT_011ad84c);
-            for (unsigned int local610845 = 0; local610845 < groups[mode].objects.FUN_0044ddc0(); local610845++)
+            if (xg_b_11f9426)
+                local866269 = (int)(local866269 * (g_fViewportTop - g_fViewportBottom) +
+                                    ((Render*)NiXenonRenderer_GetRenderer())->GetBuffer()->GetFormID_0084e3a0_2() * (double)g_fViewportBottom);
+            for (unsigned int local610845 = 0; local610845 < groups[mode].objects.GetFlags_0044ddc0_2(); local610845++)
             {
                 NiPoint3 local960365;
                 NiPoint3 local282417;
                 NiPick local38019(0, 8);
                 local38019.SetByteAtOffset17(true);
-                local38019.SetTarget_00705fc0(
+                local38019.NiPick_SetTarget(
                     (void*)(*groups[mode].objects.BSSimpleArray_NiAVObject_1024_GetAt(local610845))->object.operator unsigned int());
-                local38019.FUN_006ecd40(0);
+                local38019.Initialize_006ecd40(0);
                 local38019.SetByteAtOffset30(true);
-                ((CameraRay*)DAT_011da2f4.operator unsigned int())
+                ((CameraRay*)g_spLoveTesterCamera.operator unsigned int())
                     ->MapScreenToRay(local879956, local866269, local960365, local282417, false);
-                if (local38019.FUN_00e98e20(local960365, local282417, false))
+                if (local38019.PerformPick_00e98e20(local960365, local282417, false))
                 {
                     unsigned int local919856 = 0;
-                    void* local799449 = ((Hit*)local38019.FUN_00500940(local919856))->ProcessArray_GetItem();
+                    void* local799449 = ((Hit*)local38019.GetHeader_00500940(local919856))->ProcessArray_GetItem();
                     if (local799449)
                     {
                         (*groups[mode].objects.BSSimpleArray_NiAVObject_1024_GetAt(local610845))
@@ -2226,21 +2236,21 @@ void LoveTesterMenu::HandleButton(int aiID, int apTarget)
                     }
                 }
             }
-            for (unsigned int local966572 = 0; local966572 < list1a4.FUN_0044ddc0(); local966572++)
+            for (unsigned int local966572 = 0; local966572 < list1a4.GetFlags_0044ddc0_2(); local966572++)
             {
                 NiPoint3 local960365;
                 NiPoint3 local282417;
                 NiPick local38019(0, 8);
                 local38019.SetByteAtOffset17(true);
-                local38019.SetTarget_00705fc0((void*)(*list1a4.BSSimpleArray_NiAVObject_1024_GetAt(local966572))->object.operator unsigned int());
-                local38019.FUN_006ecd40(0);
+                local38019.NiPick_SetTarget((void*)(*list1a4.BSSimpleArray_NiAVObject_1024_GetAt(local966572))->object.operator unsigned int());
+                local38019.Initialize_006ecd40(0);
                 local38019.SetByteAtOffset30(true);
-                ((CameraRay*)DAT_011da2f4.operator unsigned int())
+                ((CameraRay*)g_spLoveTesterCamera.operator unsigned int())
                     ->MapScreenToRay(local879956, local866269, local960365, local282417, false);
-                if (local38019.FUN_00e98e20(local960365, local282417, false))
+                if (local38019.PerformPick_00e98e20(local960365, local282417, false))
                 {
                     unsigned int local919856 = 0;
-                    void* local799449 = ((Hit*)local38019.FUN_00500940(local919856))->ProcessArray_GetItem();
+                    void* local799449 = ((Hit*)local38019.GetHeader_00500940(local919856))->ProcessArray_GetItem();
                     if (local799449)
                     {
                         (*list1a4.BSSimpleArray_NiAVObject_1024_GetAt(local966572))->click(*list1a4.BSSimpleArray_NiAVObject_1024_GetAt(local966572));
@@ -2272,31 +2282,32 @@ void LoveTesterMenu::HandleButton(int aiID, int apTarget)
 #include <stdarg.h>
 struct Animation;
 
-struct FUN_00723fa0
+struct BSSimpleArray_LoveTesterMenu_LoveTesterTextItem_1024
 {
     void* m_pData;
     unsigned int m_uiCapacity;
     unsigned int m_uiSize;
     unsigned int m_uiGrow;
-    FUN_00723fa0();
-    ~FUN_00723fa0();
+    BSSimpleArray_LoveTesterMenu_LoveTesterTextItem_1024();
+    ~BSSimpleArray_LoveTesterMenu_LoveTesterTextItem_1024();
 };
 
-struct FUN_00794ff0 : FUN_00794e70
+struct LoveTesterMenu_ActorValueButton : LoveTesterMenu_LoveTesterButton
 {
     int m_10;
-    FUN_00723fa0 m_kAnims;
+    BSSimpleArray_LoveTesterMenu_LoveTesterTextItem_1024 m_kAnims;
     int m_24;
-    FUN_00794ff0(int a, int b, const char* pName, int iParam, int iCount, ...);
+    LoveTesterMenu_ActorValueButton(int a, int b, const char* pName, int iParam, int iCount, ...);
 };
 
 // Initialises m_24 with iParam and appends iCount Animation* arguments from the variadic list to m_kAnims.
 // @fnv 0x00794ff0
+// src: XBOX_RETAIL_PDB 0x00794ff0
 // pdb: LoveTesterMenu::ActorValueButton::ActorValueButton | LoveTesterMenu.obj | retail, call graph, high
 // pdb params: apButtonClick, apRefresh, apButtonName, aeActorValue, aiNumAffectedFields, pargs
 // pdb locals: i
-FUN_00794ff0::FUN_00794ff0(int aiParam1, int aiParam2, const char* pName, int iParam, int aiAnimCount, ...)
-    : FUN_00794e70(aiParam1, aiParam2, pName)
+LoveTesterMenu_ActorValueButton::LoveTesterMenu_ActorValueButton(int aiParam1, int aiParam2, const char* pName, int iParam, int aiAnimCount, ...)
+    : LoveTesterMenu_LoveTesterButton(aiParam1, aiParam2, pName)
 {
     m_24 = iParam;
     va_list kArgs;

@@ -25,7 +25,7 @@ public:
     PkgObj* ExtraDataList_GetPackageExtra();
     FormObj* ExtraDataList_GetScript();
     short ExtraDataList_GetCount();
-    void* FUN_004459e0(unsigned int flags);
+    void* ItemChange_View(unsigned int flags);
 };
 // InterfaceH_interfacemanager: local type (was include/InterfaceH.h, which had no evidence of one real class); its methods are 0x00702360 Interface::IsInMenuMode, 0x00702450 Interface::IsTopMenuID, 0x00703860 HUDMainMenu::HandleHealthbarForCrosshairActor_, 0x00705e00 Interface::CreateLoadingMenu
 class TESForm;
@@ -51,7 +51,7 @@ public:
     void ShowStartMenuMessageOnce();
     void PlayerCharacter_SetIsAMurderer();
     void PlayerCharacter_RewardKarma(int);
-    float TESObjectREFR_GetScale_00567400();
+    float GetScale_00567400();
     void PlayActorSound(TESBoundObject* o, int a1, int a2);
     void SyncHolderValue();
 };
@@ -187,27 +187,27 @@ struct InterfaceNavigationAccess : Tile { Tile* GetTileForTrait(int, int*); };
 
 struct InterfaceTripleCopy { unsigned int words[3]; };
 struct InterfaceHudAccess : HUDMainMenu { bool GetVisible(); };
-struct InterfaceNodeAccess : NiNode { InterfaceNodeAccess(unsigned short); static void operator delete(void*,unsigned int); NiPoint3& GetTranslate_0043c490(); void NiAVObject_SetTranslate(const NiPoint3&); };
+struct InterfaceNodeAccess : NiNode { InterfaceNodeAccess(unsigned short); static void operator delete(void*,unsigned int); NiPoint3& NiAVObject_GetTranslate(); void NiAVObject_SetTranslate(const NiPoint3&); };
 struct InterfaceFaceNodeAccess : BSFaceGenNiNode { void* GetAnimationDataForInterface(); };
 struct InterfaceImageSpaceAccess : ImageSpaceManager { static InterfaceImageSpaceAccess* BSShaderManager_GetImageSpaceManager(); void ImageSpaceManager_SetMenuBGBlendEnabled(bool); };
 struct InterfaceRenderedMenuAccess : FORenderedMenu { void SetScreenTexture(int); };
-struct InterfaceShaderAccess : BSShaderAccumulator { InterfaceShaderAccess(int,unsigned int,unsigned int); static void operator delete(void*,unsigned int); void FUN_004a1040(int); void FUN_0070a900(bool); };
+struct InterfaceShaderAccess : BSShaderAccumulator { InterfaceShaderAccess(int,unsigned int,unsigned int); static void operator delete(void*,unsigned int); void SetFieldAt19c(int); void SetInterfaceSort_0070a900(bool); };
 struct InterfacePlayerAccess : PlayerCharacter { NiPoint3& CopyPosition(NiPoint3&);
     float PlayerCharacter_GetEyeHeight(); bool PlayerCharacter_IsActually3rdPerson(); bool PlayerCharacter_CanUseTelekinesis();
     void PlayerCharacter_ForceTemp1stPerson(int); void PlayerCharacter_EnteringMenuMode();
 };
-struct InterfaceMatrixAccess : NiMatrix3 { void FUN_004a0c90(float); void FUN_00524ac0(float); void NiMatrix3_GetCol(unsigned int, NiPoint3&); };
+struct InterfaceMatrixAccess : NiMatrix3 { void NiMatrix3_MakeZRotation(float); void NiMatrix3_MakeXRotation(float); void NiMatrix3_GetCol(unsigned int, NiPoint3&); };
 struct InterfaceReferenceAccess : TESObjectREFR { static TESObjectREFR* GetReferenceFromNiAVObject(NiAVObject*); };
 struct InterfaceCellAccess : TESObjectCELL { void* TESObjectCELL_GetbhkWorld(); };
 struct InterfaceWorldAccess : TES { bool TES_PickWaterOnly(::NiPick&, NiPoint3&, NiPoint3&, float); };
 struct InterfaceSequenceAccess : BSAnimGroupSequence { float TESCombatStyle_GetTargetingFOV(); };
-struct InterfaceAnimGroupAccess : TESAnimGroup { float FUN_005f3780(int); };
+struct InterfaceAnimGroupAccess : TESAnimGroup { float GetTime(int); };
 struct InterfacePipboyAccess : FOPipboyManager { void FOPipboyManager_TriggerRandomEffect(); };
 struct InterfaceAudioAccess : BSAudio { void BSAudio_PauseAnimationSounds(); };
 struct InterfaceCameraAccess : NiCamera { void SetPort(const NiRect<float>&); void NiAVObject_SetTranslate(const NiPoint3&); };
 struct InterfaceSceneAccess : SceneGraph { InterfaceSceneAccess(const char*,bool,NiCamera*); static void operator delete(void*,unsigned int); NiCamera* GetInterfaceCamera(); void SceneGraph_SetCameraFOV(float,int,int,int); };
 struct InterfacePointAccess : NiPoint3 { InterfacePointAccess(); InterfacePointAccess(float,float,float); };
-struct InterfaceSettingAccess : Setting { const char* FUN_00403df0(int); };
+struct InterfaceSettingAccess : Setting { const char* String_00403df0(int); };
 struct InterfaceSoundAudioAccess : BSAudio { using BSAudio::GetSoundHandleByEditorID; BSSoundHandle GetSoundHandleByEditorID(const char*, unsigned int); };
 struct InterfaceTextEditAccess : TextEditMenu { void TextEditMenu_Update(); };
 
@@ -233,7 +233,7 @@ enum GAMEPAD_BUTTON
 class TESIdleForm;
 
 
-extern BSSimpleArray<TESIdleForm*, 1024> g_011d8b44;
+extern BSSimpleArray<TESIdleForm*, 1024> g_kTileUpdateList;
 class BGSPerkEntry;
 class EffectSetting;
 template <class T> class InterfaceLocalBSSimpleList
@@ -254,8 +254,8 @@ class InputManager
 extern OSGlobals* g_osGlobals;
 extern int Renderer_GetScreenWidth();
 extern int Renderer_GetScreenHeight();
-extern const double DAT_0106e7f8;
-extern const float DAT_0106ec38;
+extern const double kDouble_960;
+extern const float kFloat_1280;
 
 template <class T> class InterfaceLocalBSStringT
 {
@@ -302,11 +302,12 @@ void MiddleHighProcess::SetRunOncePackageIndex(int aiCastingType)
 // pdb params: apTile
 void InterfaceManager::AddTileToUpdateList(Tile* apTile)
 {
-    if (apTile && !g_011d8b44.BSSimpleArray_BGSBodyPart_1024_IsInArray((TESIdleForm*&)apTile))
-        g_011d8b44.Add((TESIdleForm*&)apTile);
+    if (apTile && !g_kTileUpdateList.BSSimpleArray_BGSBodyPart_1024_IsInArray((TESIdleForm*&)apTile))
+        g_kTileUpdateList.Add((TESIdleForm*&)apTile);
 }
 // Multiplies both x and y of this NiPoint2 by scale and returns the resulting NiPoint2.
 // @fnv 0x004a4f40
+// src: GUESS 0x004a4f40 (confidence: high)
 // pdb: BGSPrimitive::`scalar deleting destructor' | BGSPrimitive.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BGSPrimitive::CreatePlane
 // pdb params: this
@@ -320,6 +321,7 @@ NiPoint2 NiPoint2::operator*(float scale) const
 // Counts the non-null items in the list by walking each node and incrementing a counter when GetItem returns a value.
 // Counts the number of non-null items in the InterfaceLocalBSSimpleList by traversing from the head node to the end.
 // @fnv 0x005ae380
+// src: XBOX_RETAIL_PDB 0x005ae380
 // pdb: srand | rand.obj | retail, call graph, medium
 // pdb params: seed
 template <> unsigned int InterfaceLocalBSSimpleList<EffectSetting*>::ItemsInList()
@@ -352,6 +354,7 @@ void InterfaceManager::SendGamepadButton(int button)
     }
 }
 // @fnv 0x00715d40
+// src: XBOX_DEBUG_PDB 0x00715d40
 // pdb: InterfaceManager::GetScreenWidth | InterfaceManager.obj | debug, call graph, high
 // pdb locals: h, w
 float InterfaceManager::UpdateInterfaceState()
@@ -360,11 +363,12 @@ float InterfaceManager::UpdateInterfaceState()
     float width = (float)Renderer_GetScreenWidth();
     height = (float)Renderer_GetScreenHeight();
     if (width > height)
-        return (float)((width / height) * DAT_0106e7f8);
+        return (float)((width / height) * kDouble_960);
     else
-        return DAT_0106ec38;
+        return kFloat_1280;
 }
 // @fnv 0x00718fb0
+// src: XBOX_RETAIL_PDB 0x00718fb0
 // pdb: SystemColorManager::Find | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: aiID
 // pdb locals: piter, pcolor
@@ -418,10 +422,10 @@ bool InterfaceManager::IsInterfaceMenuActive()
 
 // Initialises the object's fields: clears offsets 0x0, 0xc and 0x10, sets offset 0x4 to 0.0f and offset 0x8 to 0.001f, then returns pThis.
 // @fnv 0x0070a8a0
-// src: GUESS 0x0070a8a0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0070a8a0
 // pdb: XUserInterface::CreateInstance | InterfaceManager.obj | debug, object-file gap fill, medium
 // pdb locals: tempMemContext
-void* __fastcall Object_InitializeFields_0070a8a0(void* pThis)
+void* __fastcall CreateInstance(void* pThis)
 {
     *(int*)((char*)pThis + 0xc) = 0;
     *(int*)((char*)pThis + 0x10) = 0;
@@ -434,7 +438,7 @@ void* __fastcall Object_InitializeFields_0070a8a0(void* pThis)
 void __fastcall ResetEntries(void*);
 
 // @fnv 0x0070a8e0
-// src: COMMUNITY 0x0070a8e0
+// src: XBOX_DEBUG_PDB 0x0070a8e0
 // pdb: InterfaceManager::TutorialManager::TutorialManager | InterfaceManager.obj | debug, upstream name already matches, high
 void* __fastcall InterfaceManager_TutorialManager_TutorialManager(void* p)
 {
@@ -454,9 +458,9 @@ struct SSN
     void ShadowSceneNode_SetSceneGraphIndex(unsigned char);
 };
 void BSShaderManager_SetShadowSceneNode(unsigned char, SSN*);
-// Stores a byte at offset 0x120 of this object, then passes it and this to FUN_00b4f2f0.
+// Stores a byte at offset 0x120 of this object, then passes it and this to SetShadowSceneNode.
 // @fnv 0x0070b760
-// src: COMMUNITY 0x0070b760
+// src: XBOX_DEBUG_PDB 0x0070b760
 // pdb: ShadowSceneNode::SetSceneGraphIndex | InterfaceManager.obj | debug, upstream name already matches, high
 // pdb params: acSceneGraphIndex
 void SSN::ShadowSceneNode_SetSceneGraphIndex(unsigned char acSceneGraphIndex)
@@ -470,7 +474,7 @@ struct PerkForm;
 struct TESReputation;
 struct TileMenu;
 struct MenuValueDescriptor;
-struct FUN_0070b790_shell : public InterfaceManager
+struct SetStatsPageNumber_Class : public InterfaceManager
 {
     void InterfaceManager_SetStatsPageNumbe(char);
 };
@@ -479,11 +483,11 @@ struct FUN_0070b790_shell : public InterfaceManager
 Tile* FindMenuById(int);
 // Stores a at offset 0x12, then looks up tile 0x3eb and, if it has a menu, forwards a to that menu's SetCurrentPageFromChar.
 // @fnv 0x0070b790
-// src: COMMUNITY 0x0070b790
+// src: XBOX_DEBUG_PDB 0x0070b790
 // pdb: InterfaceManager::SetStatsPageNumber | InterfaceManager.obj | debug, object-file gap fill, medium
 // pdb params: acTab
 // pdb locals: pmenu, ptile
-void FUN_0070b790_shell::InterfaceManager_SetStatsPageNumbe(char a)
+void SetStatsPageNumber_Class::InterfaceManager_SetStatsPageNumbe(char a)
 {
     *(char*)((char*)this + 0x12) = a;
     Tile* tile = FindMenuById(0x3eb);
@@ -495,9 +499,9 @@ void FUN_0070b790_shell::InterfaceManager_SetStatsPageNumbe(char a)
 }
 
 class TileMenu;
-namespace fnv_0070b810 {
+namespace fnv_SetInventoryPageNumber {
 struct MenuValueDescriptor;
-struct FUN_0070b810_shell : public InterfaceManager
+struct SetInventoryPageNumber_Class : public InterfaceManager
 {
     void InterfaceManager_SetInventoryPageNumber(char);
 };
@@ -512,11 +516,11 @@ __declspec(noalias) inline Menu* CallTileGetMenu(Tile* pTile)
 }
 
 // @fnv 0x0070b810
-// src: COMMUNITY 0x0070b810
+// src: XBOX_RETAIL_PDB 0x0070b810
 // pdb: InterfaceManager::SetInventoryPageNumber | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: acTab
 // pdb locals: pmenu, ptile
-void FUN_0070b810_shell::InterfaceManager_SetInventoryPageNumber(char acTab)
+void SetInventoryPageNumber_Class::InterfaceManager_SetInventoryPageNumber(char acTab)
 {
     *((char*)this + 0x13) = acTab;
     Tile* ptile = (Tile*)FindMenuById(0x3ea);
@@ -530,14 +534,14 @@ void FUN_0070b810_shell::InterfaceManager_SetInventoryPageNumber(char acTab)
         InventoryMenu_SetCurrentTab(acTab);
     }
 }
-}  // namespace fnv_0070b810
+}  // namespace fnv_SetInventoryPageNumber
 
-namespace fnv_0070b870 {
+namespace fnv_SetMapPageNumber {
 struct InterfaceMenuPageAccess;
 
 struct InterfaceMenuPageAccess : Menu
 {
-    void FUN_007069f0(int);
+    void SetPageNumber(int);
 };
 Tile* __cdecl FindMenuById(int);
 struct S0b870
@@ -546,9 +550,9 @@ struct S0b870
     char tab;
     void InterfaceManager_SetMapPageNumber(char acTab);
 };
-// Stores c in tab, then looks up tile 0x3ff and, if it has a menu, forwards c to FUN_007069f0.
+// Stores c in tab, then looks up tile 0x3ff and, if it has a menu, forwards c to SetPageNumber.
 // @fnv 0x0070b870
-// src: COMMUNITY 0x0070b870
+// src: XBOX_RETAIL_PDB 0x0070b870
 // pdb: InterfaceManager::SetMapPageNumber | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: acTab
 // pdb locals: pmenu, ptile
@@ -561,19 +565,19 @@ void S0b870::InterfaceManager_SetMapPageNumber(char acTab)
         if (pmenu)
             ptile = static_cast<InterfaceMenuPageAccess*>(pmenu->GetMenu());
         if (ptile)
-            ptile->FUN_007069f0(acTab);
+            ptile->SetPageNumber(acTab);
     }
 }
-}  // namespace fnv_0070b870
+}  // namespace fnv_SetMapPageNumber
 
-struct FUN_0070b8d0_shell : public InterfaceManager
+struct InterfaceManager_SetCurrentMainMenu_Class : public InterfaceManager
 {
     void InterfaceManager_SetCurrentMainMenu(int);
 };
 
 // @fnv 0x0070b8d0
 // src: COMMUNITY 0x0070b8d0
-void FUN_0070b8d0_shell::InterfaceManager_SetCurrentMainMenu(int aiMenu)
+void InterfaceManager_SetCurrentMainMenu_Class::InterfaceManager_SetCurrentMainMenu(int aiMenu)
 {
     if (aiMenu == 0)
         aiMenu = 0x3EB;
@@ -585,7 +589,7 @@ struct InterfaceAudioForwardAccess : BSAudio
     void BSAudio_PauseAnimationSounds();
 };
 // @fnv 0x0070bba0
-// src: COMMUNITY 0x0070bba0
+// src: XBOX_DEBUG_PDB 0x0070bba0
 // pdb: BSAudio::PauseAnimationSounds | InterfaceManager.obj | debug, upstream name already matches, high
 void InterfaceAudioForwardAccess::BSAudio_PauseAnimationSounds()
 {
@@ -594,24 +598,24 @@ void InterfaceAudioForwardAccess::BSAudio_PauseAnimationSounds()
 
 
 // @fnv 0x0070bbc0
-// src: COMMUNITY 0x0070bbc0
+// src: XBOX_DEBUG_PDB 0x0070bbc0
 // pdb: BSAudio::UnPauseAnimationSounds | InterfaceManager.obj | debug, upstream name already matches, high
 void __fastcall BSAudio_UnPauseAnimationSounds(BSAudioManager* pAudioManager)
 {
     pAudioManager->UnPauseAllOfType(0x40000000, true);
 }
 
-namespace fnv_0070bc00 {
+namespace fnv_UnPauseWorldVoices {
 
 
 // @fnv 0x0070bc00
-// src: XBOX_PDB 0x0070bc00
+// src: XBOX_DEBUG_PDB 0x0070bc00
 // pdb: BSAudio::UnPauseWorldVoices | InterfaceManager.obj | debug, upstream name already matches, high
 void __fastcall BSAudio_UnPauseWorldVoices(BSAudioManager* pAudioManager)
 {
     pAudioManager->UnPauseAllOfType(6, true);
 }
-}  // namespace fnv_0070bc00
+}  // namespace fnv_UnPauseWorldVoices
 
 
 // @fnv 0x0070c3b0
@@ -634,13 +638,13 @@ void* __fastcall GetFieldAtOffsetDD4(void* pThis)
     return reinterpret_cast<char*>(pThis) + 0xdd4;
 }
 
-int g_011d8950;
+int g_iQueuedMenuType;
 
 // @fnv 0x0070ec00
 // src: COMMUNITY 0x0070ec00
 bool Interface_IsMenuQueuedToOpen()
 {
-    return g_011d8950 != 0;
+    return g_iQueuedMenuType != 0;
 }
 
 // @fnv 0x0070ec50
@@ -664,13 +668,13 @@ bool __fastcall InterfaceManager_IsAltDown(unsigned int* pThis)
     return (pThis[0x53] & 1) != 0;
 }
 
-struct FUN_0070ecf0_shell : public InterfaceManager
+struct IsFlag4Set_Class : public InterfaceManager
 {
     bool IsFlag4Set();
 };
 
 // @fnv 0x0070ecf0
-bool FUN_0070ecf0_shell::IsFlag4Set()
+bool IsFlag4Set_Class::IsFlag4Set()
 {
     return (*(unsigned int*)((char*)this + 0x14c) & 4) != 0;
 }
@@ -683,15 +687,15 @@ char __fastcall PlayerCharacter_GetShouldOpenPipboy(char* pThis)
 }
 
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* g_pStartMenu_011daac0;
 
-// Returns true when DAT_011daac0 exists and its flag 1 is not set.
+// Returns true when g_pStartMenu_011daac0 exists and its flag 1 is not set.
 // @fnv 0x0070edf0
-// src: XBOX_PDB 0x0070edf0
+// src: XBOX_DEBUG_PDB 0x0070edf0
 // pdb: StartMenu::MainMenuIsActive | InterfaceManager.obj | debug, upstream name already matches, high
 bool __cdecl StartMenu_MainMenuIsActive()
 {
-    return DAT_011daac0 && !DAT_011daac0->IsFlagSet((StartMenu::Flag)1);
+    return g_pStartMenu_011daac0 && !g_pStartMenu_011daac0->IsFlagSet((StartMenu::Flag)1);
 }
 
 
@@ -703,7 +707,7 @@ float __fastcall PlayerCharacter_GetWorldFOV(PlayerCharacter* _this)
 }
 
 // @fnv 0x00711e20
-// src: COMMUNITY 0x00711e20
+// src: XBOX_DEBUG_PDB 0x00711e20
 // pdb: InterfaceManager::GetScreenLeft | InterfaceManager.obj | debug, upstream name already matches, high
 float InterfaceManager_GetScreenLeft()
 {
@@ -711,7 +715,7 @@ float InterfaceManager_GetScreenLeft()
 }
 
 // @fnv 0x00711e40
-// src: COMMUNITY 0x00711e40
+// src: XBOX_DEBUG_PDB 0x00711e40
 // pdb: InterfaceManager::GetScreenRight | InterfaceManager.obj | debug, upstream name already matches, high
 float InterfaceManager_GetScreenRight()
 {
@@ -742,17 +746,17 @@ struct S5
 };
 struct S4
 {
-    S5* GetEffect_004ebbc0(int, unsigned char);
+    S5* Next(int, unsigned char);
     void ImageSpaceManager_SetMenuBGBlendEnabled(unsigned char);
 };
-// Calls FUN_004ebbc0 with 0xf and a, then calls SetByteAtOffset60 on the returned object.
+// Calls Next with 0xf and a, then calls SetByteAtOffset60 on the returned object.
 // @fnv 0x007123a0
-// src: XBOX_PDB 0x007123a0
+// src: XBOX_DEBUG_PDB 0x007123a0
 // pdb: ImageSpaceManager::SetMenuBGBlendEnabled | InterfaceManager.obj | debug, upstream name already matches, high
 // pdb params: abEnabled
 void S4::ImageSpaceManager_SetMenuBGBlendEnabled(unsigned char abEnabled)
 {
-    GetEffect_004ebbc0(0xf, abEnabled)->SetByteAtOffset60();
+    Next(0xf, abEnabled)->SetByteAtOffset60();
 }
 
 struct BSRenderedTexture;
@@ -772,28 +776,28 @@ struct blob16
 typedef char _sizecheck_ImageSpaceManager[sizeof(ImageSpaceManager) == 796 ? 1 : -1];
 #endif
 #line 771
-struct FUN_007123f0_shell : public ImageSpaceManager
+struct ImageSpaceManager_View : public ImageSpaceManager
 {
     void ImageSpaceManager_SetMenuBGBlendValue(float);
 };
 
-struct Dummy_004ebbc0
+struct Next_Dummy
 {
-    void* __thiscall GetEffect_004ebbc0(int);
+    void* __thiscall Next(int);
 };
-struct Dummy_00712420
+struct ImageSpaceEffectMenuBG_SetBlendValue_Dummy
 {
     void __thiscall ImageSpaceEffectMenuBG_SetBlendValue(float);
 };
 
-// Forwards afValue to the object returned by FUN_004ebbc0(0xf) via FUN_00712420.
+// Forwards afValue to the object returned by Next(0xf) via ImageSpaceEffectMenuBG_SetBlendValue.
 // @fnv 0x007123f0
-// src: COMMUNITY 0x007123f0
+// src: XBOX_DEBUG_PDB 0x007123f0
 // pdb: ImageSpaceManager::SetMenuBGBlendValue | InterfaceManager.obj | debug, upstream name already matches, high
 // pdb params: afValue
-void FUN_007123f0_shell::ImageSpaceManager_SetMenuBGBlendValue(float afValue)
+void ImageSpaceManager_View::ImageSpaceManager_SetMenuBGBlendValue(float afValue)
 {
-    ((Dummy_00712420*)((Dummy_004ebbc0*)this)->GetEffect_004ebbc0(0xf))->ImageSpaceEffectMenuBG_SetBlendValue(afValue);
+    ((ImageSpaceEffectMenuBG_SetBlendValue_Dummy*)((Next_Dummy*)this)->Next(0xf))->ImageSpaceEffectMenuBG_SetBlendValue(afValue);
 }
 
 
@@ -807,6 +811,7 @@ void InterfaceCameraAccess::SetPort(const NiRect<float>& kPort)
 
 // Stores the three floats a, b and c into the 12-byte element at index i of this object.
 // @fnv 0x007133b0
+// src: XBOX_DEBUG_PDB 0x007133b0
 // pdb: NiMatrix3::SetRow | TESScriptFunctions.obj | debug, call graph, medium
 // pdb params: uiRow, f0, f1, f2
 void NiMatrix3::SetRow(unsigned int uiIndex, float a, float b, float c)
@@ -826,21 +831,21 @@ template <> class InterfaceLocalNiTPointerListBase<InterfaceLocalNiTPointerAlloc
     Script* RemoveHead(void);
 };
 
-extern ActorTaskManager g_011d8c18;
-extern InterfaceLocalNiTPointerListBase<InterfaceLocalNiTPointerAllocator<unsigned int>, Script*> g_011d8b2c;
+extern ActorTaskManager g_kInterfaceTaskManager;
+extern InterfaceLocalNiTPointerListBase<InterfaceLocalNiTPointerAllocator<unsigned int>, Script*> g_kRenderedMenuDeleteList;
 
-// Queries the performance counter, deletes scripts from g_011d8b2c until the array check passes, then waits for tasks during rendering.
+// Queries the performance counter, deletes scripts from g_kRenderedMenuDeleteList until the array check passes, then waits for tasks during rendering.
 // @fnv 0x00713c00
 // src: XBOX_DEBUG_PDB 0x00713c00
 // pdb: ClearRenderedMenuDeleteList | InterfaceManager.obj | debug, call graph, high
 void ClearRenderedMenuDeleteList()
 {
-    g_011d8c18.QueryPerformanceCounter(0);
-    while (!((BSSimpleArray<NavMeshEdgeSegment, 1024>*)&g_011d8b2c)->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
+    g_kInterfaceTaskManager.QueryPerformanceCounter(0);
+    while (!((BSSimpleArray<NavMeshEdgeSegment, 1024>*)&g_kRenderedMenuDeleteList)->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
     {
-        delete reinterpret_cast<NiRefObject*>(g_011d8b2c.RemoveHead());
+        delete reinterpret_cast<NiRefObject*>(g_kRenderedMenuDeleteList.RemoveHead());
     }
-    g_011d8c18.WaitForTasksDuringRendering();
+    g_kInterfaceTaskManager.WaitForTasksDuringRendering();
 }
 
 class NavMesh;
@@ -852,15 +857,15 @@ struct S3de0
     void InterfaceManager_RemoveTileFromUpdateList(NavMesh* apTile);
 };
 // @fnv 0x00713de0
-// src: COMMUNITY 0x00713de0
+// src: XBOX_RETAIL_PDB 0x00713de0
 // pdb: InterfaceManager::RemoveTileFromUpdateList | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: apTile
 // pdb locals: uiremoveIndex
 void S3de0::InterfaceManager_RemoveTileFromUpdateList(NavMesh* apTile)
 {
-    unsigned int idx = ((BSSimpleArray<NavMesh*, 1024>*)&g_011d8b44)->Find(apTile, 0, Actor_AreReferencedValuesEqual);
+    unsigned int idx = ((BSSimpleArray<NavMesh*, 1024>*)&g_kTileUpdateList)->Find(apTile, 0, Actor_AreReferencedValuesEqual);
     if (idx != 0xFFFFFFFF)
-        ((BSSimpleArray<NavMesh*, 1024>*)&g_011d8b44)->UpdateEntryValue(idx, 1);
+        ((BSSimpleArray<NavMesh*, 1024>*)&g_kTileUpdateList)->UpdateEntryValue(idx, 1);
 }
 
 struct InterfaceTileRenderFlagAccess : public Tile
@@ -893,200 +898,200 @@ void S148c0::RendererClearBufferHook(int aiArg1, int aiArg2)
     ((Fn148c0)vt[98])(this, aiArg1, aiArg2);
 }
 
-extern unsigned char* DAT_011f5b04;
+extern unsigned char* g_pParallelUpdateTaskManager;
 
-// Returns true if DAT_011f5b04 is non-null and the byte at offset 0x1b0 is set.
+// Returns true if g_pParallelUpdateTaskManager is non-null and the byte at offset 0x1b0 is set.
 // @fnv 0x00714a00
 // src: COMMUNITY 0x00714a00
 bool __cdecl NiParallelUpdateTaskManager_IsActive()
 {
-    return DAT_011f5b04 && DAT_011f5b04[0x1b0];
+    return g_pParallelUpdateTaskManager && g_pParallelUpdateTaskManager[0x1b0];
 }
 
-extern int DAT_011ff9d8;
+extern int g_aiB7DE0PushCounts_011ff9d8;
 void __cdecl BSRenderState_SetZEnable(unsigned int, unsigned int);
 
 // @fnv 0x00714a40
-// src: COMMUNITY 0x00714a40
+// src: XBOX_DEBUG_PDB 0x00714a40
 // pdb: BSRenderState::RestoreZEnable | Main.obj | debug, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreZEnable(int aeLock)
 {
-    DAT_011ff9d8 -= aeLock;
+    g_aiB7DE0PushCounts_011ff9d8 -= aeLock;
     BSRenderState_SetZEnable(1, 0);
 }
 
-extern int DAT_011ff9dc;
+extern int g_iDecalRenderLockCount_0;
 void __cdecl BSRenderState_SetZWriteEnable(unsigned int, unsigned int);
 
 // @fnv 0x00714a60
-// src: COMMUNITY 0x00714a60
+// src: XBOX_DEBUG_PDB 0x00714a60
 // pdb: BSRenderState::RestoreZWriteEnable | Main.obj | debug, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreZWriteEnable(int aeLock)
 {
-    DAT_011ff9dc -= aeLock;
+    g_iDecalRenderLockCount_0 -= aeLock;
     BSRenderState_SetZWriteEnable(1, 0);
 }
 
-extern int DAT_011ff9e0;
+extern int g_iZFuncLockCount;
 void __cdecl BSRenderState_SetZFunc(int, int);
 
 // @fnv 0x00714a80
-// src: COMMUNITY 0x00714a80
+// src: XBOX_DEBUG_PDB 0x00714a80
 // pdb: BSRenderState::RestoreZFunc | BSRenderedTexture.obj | debug, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreZFunc(int aeLock)
 {
-    DAT_011ff9e0 -= aeLock;
+    g_iZFuncLockCount -= aeLock;
     BSRenderState_SetZFunc(3, 0);
 }
 
-extern int DAT_011ff9e8;
+extern int g_iRenderStateLockCount_0;
 void __cdecl BSRenderState_SetAlphaTestEnable(int, int);
 
 // @fnv 0x00714aa0
-// src: COMMUNITY 0x00714aa0
+// src: XBOX_DEBUG_PDB 0x00714aa0
 // pdb: BSRenderState::RestoreAlphaTestEnable | BSShaderAccumulator.obj | debug, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreAlphaTestEnable(int aeLock)
 {
-    DAT_011ff9e8 -= aeLock;
+    g_iRenderStateLockCount_0 -= aeLock;
     BSRenderState_SetAlphaTestEnable(0, 0);
 }
 
-extern int DAT_011ff9ec;
+extern int g_iAlphaTestRefLockCount;
 void __cdecl BSRenderState_SetAlphaTestFuncRef(int, int, int);
 
 // @fnv 0x00714ac0
-// src: COMMUNITY 0x00714ac0
+// src: XBOX_DEBUG_PDB 0x00714ac0
 // pdb: BSRenderState::RestoreAlphaTestFuncRef | BSRenderState_Xenon.obj | debug, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreAlphaTestFuncRef(int aeLock)
 {
-    DAT_011ff9ec -= aeLock;
+    g_iAlphaTestRefLockCount -= aeLock;
     BSRenderState_SetAlphaTestFuncRef(0, 0, 0);
 }
 
 
-extern int DAT_011ff9f0;
+extern int g_iRenderStateLockCount_2;
 
 // @fnv 0x00714ae0
-// src: COMMUNITY 0x00714ae0
+// src: XBOX_DEBUG_PDB 0x00714ae0
 // pdb: BSRenderState::RestoreAlphaBlendEnable | Main.obj | debug, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreAlphaBlendEnable(int aeLock)
 {
-    DAT_011ff9f0 -= aeLock;
+    g_iRenderStateLockCount_2 -= aeLock;
     BSRenderStateManager_interfacemanager::SetDepthBufferEnabled(false, BSRENDERSTATE_LOCK_BSRS_NOLOCK);
 }
 
-extern int DAT_011ff9f4;
+extern int g_iAlphaBlendFuncLockCount;
 void __cdecl BSRenderState_SetAlphaBlendFunc(int, int, int);
 
-// Subtracts param_1 from DAT_011ff9f4, then calls AddToTwoCounters with (0, 1, 0).
+// Subtracts param_1 from g_iAlphaBlendFuncLockCount, then calls AddToTwoCounters with (0, 1, 0).
 // @fnv 0x00714b00
-// src: COMMUNITY 0x00714b00
+// src: XBOX_RETAIL_PDB 0x00714b00
 // pdb: BSRenderState::RestoreAlphaBlendFunc | BSRenderState_Xenon.obj | retail, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreAlphaBlendFunc(int aeLock)
 {
-    DAT_011ff9f4 -= aeLock;
+    g_iAlphaBlendFuncLockCount -= aeLock;
     BSRenderState_SetAlphaBlendFunc(0, 1, 0);
 }
 
-extern int DAT_011ffa00;
+extern int g_iStencilActionLockCount;
 void __cdecl BSRenderState_SetStencilAction(int, int, int, int);
 
-// Subtracts param_1 from DAT_011ffa00, then calls FUN_00b980c0 with four zero arguments.
+// Subtracts param_1 from g_iStencilActionLockCount, then calls SetStencilAction with four zero arguments.
 // @fnv 0x00714b20
-// src: COMMUNITY 0x00714b20
+// src: XBOX_DEBUG_PDB 0x00714b20
 // pdb: BSRenderState::RestoreStencilAction | BSRenderState_Xenon.obj | debug, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreStencilAction(int aeLock)
 {
-    DAT_011ffa00 -= aeLock;
+    g_iStencilActionLockCount -= aeLock;
     BSRenderState_SetStencilAction(0, 0, 0, 0);
 }
 
-extern int DAT_011ffa04;
+extern int g_iStencilFuncLockCount;
 void __cdecl BSRenderState_SetStencilFunc(int, int, int, int);
 
-// Subtracts param_1 from DAT_011ffa04, then calls FUN_00b98180 with (0, 0, 0xff, 0).
+// Subtracts param_1 from g_iStencilFuncLockCount, then calls SetStencilFunc with (0, 0, 0xff, 0).
 // @fnv 0x00714b50
-// src: COMMUNITY 0x00714b50
+// src: XBOX_DEBUG_PDB 0x00714b50
 // pdb: BSRenderState::RestoreStencilFunc | BSRenderState_Xenon.obj | debug, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreStencilFunc(int aeLock)
 {
-    DAT_011ffa04 -= aeLock;
+    g_iStencilFuncLockCount -= aeLock;
     BSRenderState_SetStencilFunc(0, 0, 0xff, 0);
 }
 
-extern int DAT_011ffa08;
+extern int g_iStencilWriteMaskLockCount;
 void __cdecl BSRenderState_SetStencilWriteMask(int, int);
 
-// Subtracts param_1 from DAT_011ffa08, then calls AddToSlot with 0xff and 0.
+// Subtracts param_1 from g_iStencilWriteMaskLockCount, then calls AddToSlot with 0xff and 0.
 // @fnv 0x00714b80
-// src: COMMUNITY 0x00714b80
+// src: XBOX_DEBUG_PDB 0x00714b80
 // pdb: BSRenderState::RestoreStencilWriteMask | BSRenderState_Xenon.obj | debug, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreStencilWriteMask(int aeLock)
 {
-    DAT_011ffa08 -= aeLock;
+    g_iStencilWriteMaskLockCount -= aeLock;
     BSRenderState_SetStencilWriteMask(0xff, 0);
 }
 
-extern int DAT_011ffa0c;
+extern int g_iScissorTestDepth;
 void __cdecl AddToCounterIfIdle(unsigned int, unsigned int);
 
 // @fnv 0x00714bb0
 // src: COMMUNITY 0x00714bb0
 void __cdecl BSRenderState_ResetScissorTest(int param_1)
 {
-    DAT_011ffa0c -= param_1;
+    g_iScissorTestDepth -= param_1;
     AddToCounterIfIdle(0, 0);
 }
 
-extern int DAT_011ffa10;
+extern int g_iFullScreenScissorCount;
 
 // @fnv 0x00714bd0
-// src: COMMUNITY 0x00714bd0
+// src: XBOX_DEBUG_PDB 0x00714bd0
 // pdb: BSRenderState::RestoreScissorRect | BSShaderManager.obj | debug, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreScissorRect(int aeLock)
 {
-    DAT_011ffa10 -= aeLock;
+    g_iFullScreenScissorCount -= aeLock;
 }
 
-extern int DAT_011ff9e4;
+extern int g_iDecalRenderLockCount_1;
 void __cdecl SendFloatAdd(float, int);
 
-// Subtracts param_1 from DAT_011ff9e4, then calls SendFloatAdd with 0.0f and 0.
+// Subtracts param_1 from g_iDecalRenderLockCount_1, then calls SendFloatAdd with 0.0f and 0.
 // @fnv 0x00714bf0
-// src: COMMUNITY 0x00714bf0
+// src: XBOX_DEBUG_PDB 0x00714bf0
 // pdb: BSRenderState::RestoreDepthBias | BSShaderAccumulator.obj | debug, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreDepthBias(int aeLock)
 {
-    DAT_011ff9e4 -= aeLock;
+    g_iDecalRenderLockCount_1 -= aeLock;
     SendFloatAdd(0.0f, 0);
 }
 
-extern int DAT_011ffa20;
+extern int g_iWireframeLockCount;
 void __cdecl BSRenderState_SetWireframeEnable(int, int);
 
 // @fnv 0x00714c20
-// src: COMMUNITY 0x00714c20
+// src: XBOX_DEBUG_PDB 0x00714c20
 // pdb: BSRenderState::RestoreWireframeEnable | Main.obj | debug, upstream name already matches, high
 // pdb params: aeLock
 void __cdecl BSRenderState_RestoreWireframeEnable(int aeLock)
 {
-    DAT_011ffa20 -= aeLock;
+    g_iWireframeLockCount -= aeLock;
     BSRenderState_SetWireframeEnable(0, 0);
 }
 
-extern int DAT_011ffa28;
+extern int g_iAlphaToCoverageLockCount;
 int __cdecl BSRenderState_SetAlphaToCoverageEnable(int, int);
 
 // @fnv 0x00714c40
@@ -1094,21 +1099,21 @@ int __cdecl BSRenderState_SetAlphaToCoverageEnable(int, int);
 // pdb: FOVATSEffectManager::GetTarget | Main.obj | debug, object-file run extension, low
 int __cdecl BSRenderState_RestoreAlphaToCoverageEnable(int param_1)
 {
-    DAT_011ffa28 -= param_1;
+    g_iAlphaToCoverageLockCount -= param_1;
     return BSRenderState_SetAlphaToCoverageEnable(0, 0);
 }
 
-struct FUN_00714f90_shell : public InterfaceManager
+struct IsMenuInStack_Class : public InterfaceManager
 {
     bool InterfaceManager_IsMenuInStack(unsigned int);
 };
 
 // @fnv 0x00714f90
-// src: COMMUNITY 0x00714f90
+// src: XBOX_DEBUG_PDB 0x00714f90
 // pdb: InterfaceManager::IsMenuInStack | InterfaceManager.obj | debug, upstream name already matches, high
 // pdb params: aiMenuID
 // pdb locals: i
-bool FUN_00714f90_shell::InterfaceManager_IsMenuInStack(unsigned int aiMenuID)
+bool IsMenuInStack_Class::InterfaceManager_IsMenuInStack(unsigned int aiMenuID)
 {
     for (unsigned int i = 0; i < 10; ++i)
     {
@@ -1118,8 +1123,8 @@ bool FUN_00714f90_shell::InterfaceManager_IsMenuInStack(unsigned int aiMenuID)
     return false;
 }
 
-namespace fnv_00714fd0 {
-struct FUN_00714fd0_shell : public InterfaceManager
+namespace fnv_PopFromEnterStack {
+struct PopFromEnterStack_Class : public InterfaceManager
 {
     int RemoveFromStack(int, bool);
 };
@@ -1129,10 +1134,11 @@ void __cdecl Interface_HideMenus();
 void __fastcall MenuConsole_ToggleVisible(ConsoleManager*);
 
 // @fnv 0x00714fd0
+// src: XBOX_DEBUG_PDB 0x00714fd0
 // pdb: InterfaceManager::PopFromEnterStack | InterfaceManager.obj | debug, call graph, high
 // pdb params: aiID, abForceRemoval
 // pdb locals: b, a, bfound, c
-int FUN_00714fd0_shell::RemoveFromStack(int aiID, bool abForceRemoval)
+int PopFromEnterStack_Class::RemoveFromStack(int aiID, bool abForceRemoval)
 {
     int a;
     int b;
@@ -1188,12 +1194,12 @@ int FUN_00714fd0_shell::RemoveFromStack(int aiID, bool abForceRemoval)
     InterfaceImageSpaceAccess::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_SetMenuBGBlendEnabled(aiID != 1001);
     return 0;
 }
-}  // namespace fnv_00714fd0
+}  // namespace fnv_PopFromEnterStack
 
-extern float DAT_0106f2dc;
+extern float kFloat_960;
 
 // @fnv 0x00715da0
-// src: XBOX_PDB 0x00715da0
+// src: XBOX_DEBUG_PDB 0x00715da0
 // pdb: InterfaceManager::GetScreenHeight | InterfaceManager.obj | debug, upstream name already matches, high
 // pdb locals: h, w
 float __cdecl InterfaceManager_GetScreenHeight()
@@ -1203,7 +1209,7 @@ float __cdecl InterfaceManager_GetScreenHeight()
     if (h > w)
         return (h / w) * 1280.0;
     else
-        return DAT_0106f2dc;
+        return kFloat_960;
 }
 
 
@@ -1211,7 +1217,7 @@ extern TES* g_TES;
 void __cdecl FORenderedTerminal_ReleaseStaticGeometry();
 
 // @fnv 0x007160b0
-// src: COMMUNITY 0x007160b0
+// src: XBOX_RETAIL_PDB 0x007160b0
 // pdb: InterfaceManager::ForceTextureRelease | InterfaceManager.obj | retail, upstream name already matches, high
 void __fastcall InterfaceManager_ForceTextureRelease(InterfaceManager* pThis)
 {
@@ -1223,16 +1229,16 @@ void __fastcall InterfaceManager_ForceTextureRelease(InterfaceManager* pThis)
 
 void __cdecl operator delete(void*);
 
-struct Node_007165d0
+struct ClearTimer_Node
 {
     int id;
     int unk4;
     int unk8;
-    Node_007165d0* prev;
-    Node_007165d0* next;
+    ClearTimer_Node* prev;
+    ClearTimer_Node* next;
 };
 
-// Walks the list at offset 0x164 of the object returned by FUN_004b7210, unlinks and deletes the first node whose id equals param_1.
+// Walks the list at offset 0x164 of the object returned by GetMaximumDepth, unlinks and deletes the first node whose id equals param_1.
 // @fnv 0x007165d0
 // src: XBOX_DEBUG_PDB 0x007165d0
 // pdb: InterfaceManager::ClearTimer | InterfaceManager.obj | debug, call graph (shared callers), high
@@ -1240,12 +1246,12 @@ struct Node_007165d0
 // pdb locals: ptimer, pnext
 void __cdecl InterfaceManager_ClearTimer(int apIndex)
 {
-    Node_007165d0* node = (*(Node_007165d0**)((char*)InterfaceManager_GetSingleton() + 0x164))->next;
+    ClearTimer_Node* node = (*(ClearTimer_Node**)((char*)InterfaceManager_GetSingleton() + 0x164))->next;
     while (node != 0)
     {
         if (node->id == apIndex)
         {
-            Node_007165d0* next = node->next;
+            ClearTimer_Node* next = node->next;
             node->prev->next = next;
             if (next != 0)
             {
@@ -1253,7 +1259,7 @@ void __cdecl InterfaceManager_ClearTimer(int apIndex)
             }
             if (node->next == 0)
             {
-                (*(Node_007165d0**)((char*)InterfaceManager_GetSingleton() + 0x164))->prev = node->prev;
+                (*(ClearTimer_Node**)((char*)InterfaceManager_GetSingleton() + 0x164))->prev = node->prev;
             }
             delete node;
             break;
@@ -1265,33 +1271,33 @@ void __cdecl InterfaceManager_ClearTimer(int apIndex)
     }
 }
 
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl PrjMax_00404010(float, float);
 float __cdecl BSMIN(float, float);
 
-struct Node_00716660
+struct GetTimerPercent_Node
 {
     int id;
     float f4;
     float f8;
     int iC;
-    Node_00716660* next;
+    GetTimerPercent_Node* next;
 };
 
 // @fnv 0x00716660
-// src: COMMUNITY 0x00716660
+// src: XBOX_DEBUG_PDB 0x00716660
 // pdb: InterfaceManager::GetTimerPercent | InterfaceManager.obj | debug, object-file gap fill, medium
 // pdb params: apIndex
 // pdb locals: ptimer
 float __cdecl InterfaceManager_GetMenuFade(int aiId)
 {
-    Node_00716660* node = *(Node_00716660**)(*(int*)((char*)InterfaceManager_GetSingleton() + 0x164) + 0x10);
+    GetTimerPercent_Node* node = *(GetTimerPercent_Node**)(*(int*)((char*)InterfaceManager_GetSingleton() + 0x164) + 0x10);
     while (node != 0)
     {
         if (aiId == node->id)
         {
             if (node->f8 > 0.0)
             {
-                return BSMAX_00404010(0.0f, BSMIN(1.0f, node->f4 / node->f8));
+                return PrjMax_00404010(0.0f, BSMIN(1.0f, node->f4 / node->f8));
             }
             else
             {
@@ -1314,7 +1320,7 @@ struct AI_
 };
 // Stores the current time section at offset 0x154, clears offset 0x158, and stores the argument at offset 0x150.
 // @fnv 0x007166f0
-// src: COMMUNITY 0x007166f0
+// src: XBOX_DEBUG_PDB 0x007166f0
 // pdb: InterfaceManager::SetRepeatingKey | InterfaceManager.obj | debug, object-file gap fill, medium
 // pdb params: aiKey
 void AI_::InterfaceManager_SetRepeatKey(int a)
@@ -1324,22 +1330,22 @@ void AI_::InterfaceManager_SetRepeatKey(int a)
     *(int*)((char*)this + 0x150) = a;
 }
 
-namespace fnv_00716910 {
+namespace fnv_TileIsAcceptingEvents {
 Menu* __cdecl FindMenuById(int);
 
 
-struct FUN_00716910_shell : InterfaceManager
+struct TileIsAcceptingEvents_Class : InterfaceManager
 {
     bool InterfaceManager_TileIsAcceptingEvents(Tile* pTile);
 };
 
 // Compares the tile's menu with the top tile's menu and returns false when the top tile's float at 0xfa7 is 0x66 or 0x1776 and the menus differ.
 // @fnv 0x00716910
-// src: COMMUNITY 0x00716910
+// src: XBOX_RETAIL_PDB 0x00716910
 // pdb: InterfaceManager::TileIsAcceptingEvents | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: pTile
 // pdb locals: iType, pTopTile
-bool FUN_00716910_shell::InterfaceManager_TileIsAcceptingEvents(Tile* pTile)
+bool TileIsAcceptingEvents_Class::InterfaceManager_TileIsAcceptingEvents(Tile* pTile)
 {
     int val;
     Tile* topTile = (Tile*)FindMenuById(GetTopEnterStackEntry());
@@ -1353,7 +1359,7 @@ bool FUN_00716910_shell::InterfaceManager_TileIsAcceptingEvents(Tile* pTile)
     }
     return true;
 }
-}  // namespace fnv_00716910
+}  // namespace fnv_TileIsAcceptingEvents
 
 struct Str6a70
 {
@@ -1368,6 +1374,7 @@ struct S6a70
 };
 // Assigns the same C string to both string members a and b.
 // @fnv 0x00716a70
+// src: XBOX_DEBUG_PDB 0x00716a70
 // pdb: EditableTextField::SetText | InterfaceManager.obj | debug, object-file gap fill, medium
 // pdb params: sDefaultText
 void S6a70::SetBothStrings(const char* pcString)
@@ -1382,7 +1389,7 @@ struct StackInt
 };
 
 // @fnv 0x00716aa0
-// src: COMMUNITY 0x00716aa0
+// src: XBOX_DEBUG_PDB 0x00716aa0
 // pdb: EditableTextField::SetMaxSize | InterfaceManager.obj | debug, upstream name already matches, high
 // pdb params: iSize
 void __fastcall EditableTextField_SetMaxSize(int* pThis, StackInt arg)
@@ -1419,12 +1426,12 @@ void S7010::TextEditMenu_Data_SetIsActive(bool b)
     flag = b;
 }
 
-namespace fnv_00717050 {
+namespace fnv_ToggleFlagOnInterval {
 
 
 extern AnimIdle g_timeGlobal;
 
-struct FUN_00717050_this
+struct ToggleFlagOnInterval_Class
 {
     char pad[0x1C];
     unsigned int unk1C;
@@ -1433,7 +1440,7 @@ struct FUN_00717050_this
 
 // Reads the current section from g_timeGlobal and, if more than 500 units have passed since unk1C, toggles unk20 and stores the new time in unk1C.
 // @fnv 0x00717050
-void __fastcall ToggleFlagOnInterval(FUN_00717050_this* pThis)
+void __fastcall ToggleFlagOnInterval(ToggleFlagOnInterval_Class* pThis)
 {
     unsigned int t = g_timeGlobal.GetSection();
     if (t - pThis->unk1C > 500)
@@ -1442,19 +1449,19 @@ void __fastcall ToggleFlagOnInterval(FUN_00717050_this* pThis)
         pThis->unk1C = t;
     }
 }
-}  // namespace fnv_00717050
+}  // namespace fnv_ToggleFlagOnInterval
 
 bool __cdecl IsEyefinity(void);
 float __cdecl Get_1280_(void);
 
-class GlobalObject2_0040c150
+class SettingT_GameSettingCollection_GlobalObject2
 {
   public:
     int* Int(void);
 };
 
-extern GlobalObject2_0040c150 g_011d8bd8;
-extern GlobalObject2_0040c150 g_011d8bfc;
+extern SettingT_GameSettingCollection_GlobalObject2 iSafeZoneX;
+extern SettingT_GameSettingCollection_GlobalObject2 iSafeZoneXWide;
 
 struct Interface_shell : public InterfaceLocalInterface
 {
@@ -1462,24 +1469,24 @@ struct Interface_shell : public InterfaceLocalInterface
 };
 
 // @fnv 0x007177c0
-// src: XBOX_PDB 0x007177c0
+// src: XBOX_RETAIL_PDB 0x007177c0
 // pdb: InterfaceManager::GetScreenSafeX | InterfaceManager.obj | retail, upstream name already matches, high
 float __cdecl InterfaceManager_GetScreenSafeX(void)
 {
     if (IsEyefinity())
         return Get_1280_() * 0.4f;
-    return (float)(Interface_shell::IsInterfaceOpen() ? *g_011d8bfc.Int() : *g_011d8bd8.Int());
+    return (float)(Interface_shell::IsInterfaceOpen() ? *iSafeZoneXWide.Int() : *iSafeZoneX.Int());
 }
 
-namespace fnv_00717820 {
-class GlobalObject2_0040c150
+namespace fnv_GetScreenSafeY {
+class SettingT_GameSettingCollection_GlobalObject2
 {
   public:
     int* Int(void);
 };
 
-extern GlobalObject2_0040c150 g_011d8bc0;
-extern GlobalObject2_0040c150 g_011d8bf0;
+extern SettingT_GameSettingCollection_GlobalObject2 iSafeZoneYWide;
+extern SettingT_GameSettingCollection_GlobalObject2 iSafeZoneY;
 
 struct Interface_Wrap : public InterfaceLocalInterface
 {
@@ -1487,18 +1494,18 @@ struct Interface_Wrap : public InterfaceLocalInterface
 };
 
 // @fnv 0x00717820
-// src: XBOX_PDB 0x00717820
+// src: XBOX_RETAIL_PDB 0x00717820
 // pdb: InterfaceManager::GetScreenSafeY | InterfaceManager.obj | retail, upstream name already matches, high
 float __cdecl InterfaceManager_GetScreenSafeY()
 {
-    return ((bool(__cdecl*)()) & Interface_Wrap::IsInterfaceOpen)() ? *g_011d8bc0.Int() : *g_011d8bf0.Int();
+    return ((bool(__cdecl*)()) & Interface_Wrap::IsInterfaceOpen)() ? *iSafeZoneYWide.Int() : *iSafeZoneY.Int();
 }
-}  // namespace fnv_00717820
+}  // namespace fnv_GetScreenSafeY
 
 bool __cdecl Interface_IsMenuIDVisible(int, unsigned int);
 
 // @fnv 0x007178a0
-// src: XBOX_PDB 0x007178a0
+// src: XBOX_RETAIL_PDB 0x007178a0
 // pdb: InterfaceManager::IsInPipboyMenu | InterfaceManager.obj | retail, upstream name already matches, high
 bool __cdecl InterfaceManager_IsInPipboyMenu()
 {
@@ -1510,10 +1517,10 @@ bool __cdecl InterfaceManager_IsInPipboyMenu()
     return false;
 }
 
-namespace fnv_00717990 {
+namespace fnv_IsCurrentRenderedMenuTopmost {
 
 
-extern char* DAT_011d8a80;
+extern char* g_pInterfaceManager;
 class Menu* __cdecl FindMenuById(int);
 namespace fnv_anon_interfacemanager {}
 
@@ -1526,16 +1533,16 @@ struct InterfaceManager_Access : InterfaceManager
 static bool (*const pIsInPipboyMenu)() = &InterfaceManager_Access::IsPipboyMenuActive;
 
 
-static InterfaceLocalNiNode* (Tile::*const pTileFunc)() = &Tile::GetModel_0056c7f0;
+static InterfaceLocalNiNode* (Tile::*const pTileFunc)() = &Tile::GetNode_0056c7f0;
 }
 
 // @fnv 0x00717990
-// src: COMMUNITY 0x00717990
+// src: XBOX_RETAIL_PDB 0x00717990
 // pdb: InterfaceManager::IsCurrentRenderedMenuTopmost | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb locals: pmodel, topmenu, pmenu
 bool __cdecl InterfaceManager_IsCurrentRenderedMenuTopmost()
 {
-    if (*(BSAudio**)(DAT_011d8a80 + 0x16c) == 0)
+    if (*(BSAudio**)(g_pInterfaceManager + 0x16c) == 0)
         return false;
 
     if (((bool(__cdecl*)())InterfaceManager_Access::IsPipboyMenuActive)())
@@ -1546,18 +1553,18 @@ bool __cdecl InterfaceManager_IsCurrentRenderedMenuTopmost()
 
     int top = InterfaceManager_GetSingleton()->GetTopEnterStackEntry();
     Menu* menu = FindMenuById(top);
-    InterfaceLocalNiNode* node = menu ? ((Tile*)menu)->GetModel_0056c7f0() : 0;
+    InterfaceLocalNiNode* node = menu ? ((Tile*)menu)->GetNode_0056c7f0() : 0;
 
-    if (node != 0 && (unsigned int)node == (*(BSAudio**)(DAT_011d8a80 + 0x16c))->GetSynchTime())
+    if (node != 0 && (unsigned int)node == (*(BSAudio**)(g_pInterfaceManager + 0x16c))->GetSynchTime())
         return true;
 
     return false;
 }
-}  // namespace fnv_00717990
+}  // namespace fnv_IsCurrentRenderedMenuTopmost
 
 struct TileMenu;
 struct MenuValueDescriptor;
-struct FUN_00717e70_shell : public InterfaceManager
+struct DoEnter_Class : public InterfaceManager
 {
     void InterfaceManager_DoEnter(Menu*, int, Tile*);
 };
@@ -1578,53 +1585,53 @@ struct DummyMenu
     virtual void v4(int, Tile*);
 };
 
-DummyItem** __fastcall _ref_006815c0(DummyNode*);
-DummyNode* __fastcall _ref_00726070(DummyNode*);
-extern DummyNode g_011d8b54;
+DummyItem** __fastcall GetItem_ref_006815c0(DummyNode*);
+DummyNode* __fastcall BSstrcat_00726070_2(DummyNode*);
+extern DummyNode g_kInterfaceGlobalList;
 
 // @fnv 0x00717e70
-// src: XBOX_PDB 0x00717e70
+// src: XBOX_RETAIL_PDB 0x00717e70
 // pdb: InterfaceManager::DoEnter | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: apMenu, aiID, apTarget
 // pdb locals: pnode
-void FUN_00717e70_shell::InterfaceManager_DoEnter(Menu* apMenu, int aiID, Tile* apTarget)
+void DoEnter_Class::InterfaceManager_DoEnter(Menu* apMenu, int aiID, Tile* apTarget)
 {
-    for (DummyNode* pnode = &g_011d8b54; pnode != 0 && *_ref_006815c0(pnode) != 0; pnode = _ref_00726070(pnode))
+    for (DummyNode* pnode = &g_kInterfaceGlobalList; pnode != 0 && *GetItem_ref_006815c0(pnode) != 0; pnode = BSstrcat_00726070_2(pnode))
     {
-        if ((*_ref_006815c0(pnode))->v0(apTarget))
+        if ((*GetItem_ref_006815c0(pnode))->v0(apTarget))
             break;
     }
     reinterpret_cast<DummyMenu*>(apMenu)->v4(aiID, apTarget);
 }
 
-namespace fnv_00717ef0 {
-struct FUN_00717ef0_shell : public InterfaceManager
+namespace fnv_DoLeave {
+struct DoLeave_Class : public InterfaceManager
 {
     void InterfaceManager_DoLeave(Menu*, int, Tile*);
 };
 
 
-struct GlobalObject2_0096a2d0;
-extern GlobalObject2_0096a2d0 g_011d8b54;
+struct BSSimpleList_VATS_COMMAND_GlobalObject2;
+extern BSSimpleList_VATS_COMMAND_GlobalObject2 g_kInterfaceGlobalList;
 
-ListBoxBase** __fastcall _ref_006815c0(GlobalObject2_0096a2d0*);
-GlobalObject2_0096a2d0* __fastcall _ref_00726070(GlobalObject2_0096a2d0*);
+ListBoxBase** __fastcall GetItem_ref_006815c0(BSSimpleList_VATS_COMMAND_GlobalObject2*);
+BSSimpleList_VATS_COMMAND_GlobalObject2* __fastcall BSstrcat_00726070_2(BSSimpleList_VATS_COMMAND_GlobalObject2*);
 
 // @fnv 0x00717ef0
-// src: XBOX_PDB 0x00717ef0
+// src: XBOX_RETAIL_PDB 0x00717ef0
 // pdb: InterfaceManager::DoLeave | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: apMenu, aiID, apTarget
 // pdb locals: pnode
-void FUN_00717ef0_shell::InterfaceManager_DoLeave(Menu* apMenu, int aiID, Tile* apTarget)
+void DoLeave_Class::InterfaceManager_DoLeave(Menu* apMenu, int aiID, Tile* apTarget)
 {
-    for (GlobalObject2_0096a2d0* pnode = &g_011d8b54; pnode && *_ref_006815c0(pnode); pnode = _ref_00726070(pnode))
+    for (BSSimpleList_VATS_COMMAND_GlobalObject2* pnode = &g_kInterfaceGlobalList; pnode && *GetItem_ref_006815c0(pnode); pnode = BSstrcat_00726070_2(pnode))
     {
-        if ((*_ref_006815c0(pnode))->GetHighlightedItem() == (Tile*)apTarget && (*_ref_006815c0(pnode))->Highlight(0))
+        if ((*GetItem_ref_006815c0(pnode))->GetHighlightedItem() == (Tile*)apTarget && (*GetItem_ref_006815c0(pnode))->Highlight(0))
             break;
     }
     apMenu->HandleMouseoverTileAlt(aiID, (Tile*)apTarget);
 }
-}  // namespace fnv_00717ef0
+}  // namespace fnv_DoLeave
 
 struct E8840
 {
@@ -1669,7 +1676,7 @@ struct blob8
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 1664
-struct FUN_00718ab0_shell : public InterfaceManager
+struct GetCurrentImagespaceMod_Class : public InterfaceManager
 {
     TESImageSpaceModifier* InterfaceManager_GetCurrentImagespaceMod();
 };
@@ -1677,7 +1684,7 @@ struct FUN_00718ab0_shell : public InterfaceManager
 
 extern PlayerCharacter* pPlayer;
 int __cdecl Interface_GetTopMenuID();
-TESImageSpaceModifier* __cdecl _ref_004839c0(unsigned int);
+TESImageSpaceModifier* __cdecl GetFormByNumericID_004839c0(unsigned int);
 bool __fastcall PlayerCharacter_IsPipboyActive(PlayerCharacter*);
 
 struct InterfaceManager_helper
@@ -1688,29 +1695,29 @@ struct InterfaceManager_helper
 
 // Returns a TESImageSpaceModifier chosen by player state, top menu ID, or whether the Player Name Entry Menu tile exists.
 // @fnv 0x00718ab0
-// src: XBOX_PDB 0x00718ab0
+// src: XBOX_RETAIL_PDB 0x00718ab0
 // pdb: InterfaceManager::GetCurrentImagespaceMod | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb locals: presultMod, etopID
-TESImageSpaceModifier* FUN_00718ab0_shell::InterfaceManager_GetCurrentImagespaceMod()
+TESImageSpaceModifier* GetCurrentImagespaceMod_Class::InterfaceManager_GetCurrentImagespaceMod()
 {
     TESImageSpaceModifier* presultMod = 0;
     int etopID = Interface_GetTopMenuID();
     if (PlayerCharacter::UpdatePlayerStatus())
     {
-        presultMod = _ref_004839c0(0x4eee8);
+        presultMod = GetFormByNumericID_004839c0(0x4eee8);
     }
     else if (PlayerCharacter_IsPipboyActive(pPlayer))
     {
-        presultMod = _ref_004839c0(0x96389);
+        presultMod = GetFormByNumericID_004839c0(0x96389);
     }
     else if (etopID == 0x3f6)
     {
-        presultMod = _ref_004839c0(0x44f34);
+        presultMod = GetFormByNumericID_004839c0(0x44f34);
     }
     else if (!reinterpret_cast<Tile*>(reinterpret_cast<InterfaceManager_helper*>(InterfaceManager_GetSingleton())->CombatController_GetCombatState())
                   ->GetNamedChild("Player Name Entry Menu"))
     {
-        presultMod = _ref_004839c0(0x32b38);
+        presultMod = GetFormByNumericID_004839c0(0x32b38);
     }
     return presultMod;
 }
@@ -1740,9 +1747,9 @@ class NavMesh;
 bool __cdecl Actor_AreReferencedValuesEqual(NavMesh* const&, NavMesh* const&);
 
 
-// Returns whether Find locates aValue in the array using FUN_009a3830, i.e. the index is not -1.
+// Returns whether Find locates aValue in the array using Actor_AreReferencedValuesEqual, i.e. the index is not -1.
 // @fnv 0x009962f0
-// src: XBOX_PDB 0x009962f0
+// src: XBOX_DEBUG_PDB 0x009962f0
 // pdb: BSSimpleArray<TESAmmo *,1024>::IsInArray | CombatState.obj | debug, call graph, high
 // pdb params: aValue
 template <> bool BSSimpleArray<NavMesh*, 1024>::BSSimpleArray_BGSBodyPart_1024_IsInArray(NavMesh*& aValue)
@@ -1755,42 +1762,43 @@ struct Flt
 {
     operator bhkWorldObject*() const;
 };
-struct FUN_0070c440_stub
+struct bhkCharacterController_View
 {
     char pad[0x594];
     Flt m_kNinthAdditionalHighProcessField;
     bhkFilter bhkCharacterController_GetCollisionFilter();
 };
 // @fnv 0x0070c440
-// src: COMMUNITY 0x0070c440
+// src: XBOX_DEBUG_PDB 0x0070c440
 // pdb: bhkCharacterController::GetCollisionFilter | InterfaceManager.obj | debug, upstream name already matches, high
-bhkFilter FUN_0070c440_stub::bhkCharacterController_GetCollisionFilter()
+bhkFilter bhkCharacterController_View::bhkCharacterController_GetCollisionFilter()
 {
     return m_kNinthAdditionalHighProcessField ? ((bhkWorldObject*)m_kNinthAdditionalHighProcessField)->GetFilter()
                                               : bhkFilter(0);
 }
 
 class TileMenu;
-namespace fnv_007157b0 {
+namespace fnv_ClearOverTileTarget {
 struct MenuValueDescriptor;
-struct FUN_007157b0_shell : public InterfaceManager
+struct ClearOverTileTarget_Class : public InterfaceManager
 {
     void ClearMenuTargets(bool);
 };
 
-namespace fnv_00717ef0 {
-struct FUN_00717ef0_shell
+namespace fnv_DoLeave {
+struct DoLeave_Class
 {
     void InterfaceManager_DoLeave(Menu*, int, Tile*);
 };
 }
 
-// If leaving and both pointers are set, clears two tile values and calls FUN_00717ef0, then nulls the pointers at offsets 0xcc and 0xd0.
+// If leaving and both pointers are set, clears two tile values and calls DoLeave, then nulls the pointers at offsets 0xcc and 0xd0.
 // @fnv 0x007157b0
+// src: XBOX_RETAIL_PDB 0x007157b0
 // pdb: InterfaceManager::ClearOverTileTarget | InterfaceManager.obj | retail, call graph (shared callers), high
 // pdb params: abDoLeave
 // pdb locals: ptarget, pmenu
-void FUN_007157b0_shell::ClearMenuTargets(bool abDoLeave)
+void ClearOverTileTarget_Class::ClearMenuTargets(bool abDoLeave)
 {
     if (abDoLeave && *(void**)((char*)this + 0xd0) && *(void**)((char*)this + 0xcc))
     {
@@ -1801,17 +1809,17 @@ void FUN_007157b0_shell::ClearMenuTargets(bool abDoLeave)
             ptarget->Set(0xfc3, 0);
             ptarget->Set(0xfc7, 0);
             if (pmenu)
-                ((fnv_00717ef0::FUN_00717ef0_shell*)this)
+                ((fnv_DoLeave::DoLeave_Class*)this)
                     ->InterfaceManager_DoLeave(pmenu, (int)ptarget->GetFloat(0xfaa), (Tile*)ptarget);
         }
     }
     *(void**)((char*)this + 0xcc) = 0;
     *(void**)((char*)this + 0xd0) = 0;
 }
-}  // namespace fnv_007157b0
+}  // namespace fnv_ClearOverTileTarget
 
 void __cdecl ClearPmeIfMatches(void*);
-struct FUN_00716010_stub
+struct InterfaceManager_ClearReferencePointers_Class
 {
     char pad[0xf0];
     void* a[5];
@@ -1824,7 +1832,7 @@ struct FUN_00716010_stub
 // pdb note: debug build links it to InterfaceManager::ClearReferencePointers
 // pdb params: acFilename, abTextureOnly
 // pdb locals: flags
-void FUN_00716010_stub::InterfaceManager_ClearReferencePointers(void* p)
+void InterfaceManager_ClearReferencePointers_Class::InterfaceManager_ClearReferencePointers(void* p)
 {
     if (a[0] == p)
         a[0] = 0;
@@ -1845,13 +1853,13 @@ class NiGeometry;
 class NiPointLight;
 class NiTexture;
 class ShadowSceneNode;
-namespace fnv_007181d0 {
+namespace fnv_EnterRenderedMenu {
 struct BSRenderedTexture;
 struct blob16
 {
     char b[16];
 };
-struct FUN_007181d0_shell : public InterfaceManager
+struct EnterRenderedMenu_Class : public InterfaceManager
 {
     void SetRenderedMenu(FORenderedMenu*);
 };
@@ -1868,9 +1876,10 @@ struct InterfaceHelper
 };
 void __cdecl QueueRenderedMenuDelete(FORenderedMenu*);
 // @fnv 0x007181d0
+// src: XBOX_RETAIL_PDB 0x007181d0
 // pdb: InterfaceManager::EnterRenderedMenu | InterfaceManager.obj | retail, call graph (shared callers), high
 // pdb params: apRenderedMenu
-void FUN_007181d0_shell::SetRenderedMenu(FORenderedMenu* apRenderedMenu)
+void EnterRenderedMenu_Class::SetRenderedMenu(FORenderedMenu* apRenderedMenu)
 {
     if (apRenderedMenu)
     {
@@ -1894,13 +1903,13 @@ void FUN_007181d0_shell::SetRenderedMenu(FORenderedMenu* apRenderedMenu)
     }
     *(FORenderedMenu**)((char*)this + 0x16c) = apRenderedMenu;
 }
-}  // namespace fnv_007181d0
+}  // namespace fnv_EnterRenderedMenu
 
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
@@ -1911,7 +1920,7 @@ struct DelStandIn
 // pdb: TileImage::`scalar deleting destructor' | InterfaceManager.obj | debug, vtable slot, medium
 void* DelStandIn::DeleteIfFlagged(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -1922,7 +1931,7 @@ struct NiStream;
 
 typedef char _sizecheck_NiColorA[sizeof(NiColorA) == 16 ? 1 : -1];
 
-extern float DAT_0102f0e4;
+extern float kFloat_0p00392157;
 void __cdecl UnpackBytes(int, unsigned int*, unsigned int*, unsigned int*, unsigned int*);
 struct SystemColor
 {
@@ -1932,7 +1941,7 @@ struct SystemColor
 };
 
 // @fnv 0x007193b0
-// src: XBOX_PDB 0x007193b0
+// src: XBOX_RETAIL_PDB 0x007193b0
 // pdb: SystemColorManager::SystemColor::GetColor | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: aOutColor
 // pdb locals: igreen, ired, iblue, ialpha
@@ -1943,13 +1952,13 @@ void SystemColor::SystemColorManager_SystemColor_GetColor(NiColorA* aOutColor) c
     unsigned int iblue;
     unsigned int ialpha;
     UnpackBytes(GetValue(), &ired, &igreen, &iblue, &ialpha);
-    aOutColor->r = ired * DAT_0102f0e4;
-    aOutColor->g = igreen * DAT_0102f0e4;
-    aOutColor->b = iblue * DAT_0102f0e4;
+    aOutColor->r = ired * kFloat_0p00392157;
+    aOutColor->g = igreen * kFloat_0p00392157;
+    aOutColor->b = iblue * kFloat_0p00392157;
 }
 
 class TileMenu;
-namespace fnv_0070c4a0 {
+namespace fnv_Idle {
 struct MenuTileComponent;
 struct MenuValueDescriptor;
 
@@ -2076,7 +2085,7 @@ struct Controls : public GamepadManager
     char m_acInputDataAtOffset3A0[208];
 };
 typedef char _sizecheck_Controls[sizeof(Controls) == 1136 ? 1 : -1];
-struct FUN_0070c4a0_shell : public InterfaceManager
+struct Idle_Class : public InterfaceManager
 {
     void UpdateInterface();
 };
@@ -2386,7 +2395,7 @@ struct PCH
     virtual void pv224();
     virtual void pv228();
     virtual bool vf22c(bool);
-    bool FUN_005a03f0(unsigned int);
+    bool TestConditionFlags_005a03f0(unsigned int);
     bool PlayerCharacter_IsVanityMode();
     bool IsAlert();
     void PlayerCharacter_CastEatDrinkItems();
@@ -2505,24 +2514,24 @@ bool __fastcall InterfaceManager_IsAltDown(unsigned int*);
 bool __fastcall InterfaceManager_GetLockpickControlsDisable(void*);
 void __fastcall BSAudio_UnPauseAnimationSounds(AudH*);
 int _sprintf_s(char*, unsigned int, const char*, ...);
-extern XS DAT_011d8a54;
-extern XS DAT_011d8a6c;
-extern bool DAT_011d8a84;
-extern unsigned char DAT_011d8a85;
-extern bool DAT_011d8904;
-extern bool DAT_011d8905;
-extern int DAT_0119f530;
-extern bool DAT_0119f348;
-extern GSet g_011d38b8;
-extern GSet g_011d49b4;
-extern GSet g_011d2760;
-extern GSet g_011d475c;
-extern GSet g_011d4cb4;
-extern GSet g_011d3fd0;
-extern GInt g_011c3ea4;
+extern XS g_kPreviousPadState;
+extern XS g_kCurrentPadState;
+extern bool g_bGamepadConnected;
+extern unsigned char g_bInterfaceResetRequested;
+extern bool g_bPendingInterfaceRequestA;
+extern bool g_bPendingInterfaceRequestB;
+extern int g_iLastInterfaceMode;
+extern bool g_bLastMessageWasType17;
+extern GSet sOk;
+extern GSet sLostController;
+extern GSet sControllerOption;
+extern GSet sCursorFilename;
+extern GSet sCantQuickSave;
+extern GSet sCantQuickLoad;
+extern GInt iNumHWThreads;
 extern PCH* g_thePlayer;
-extern ArrSIH DAT_011f2250;
-extern const char g_011cba18_arg1[];
+extern ArrSIH actorVats_011f2250;
+extern const char sRepTitlePosOneNegTwoIcon_default[];
 void* FindMenuById(int);
 extern TG g_timeGlobal;
 struct PCS
@@ -2530,28 +2539,29 @@ struct PCS
     static bool UpdatePlayerStatus();
 };
 
-Tile* __fastcall _ref_00726070(MenuH*);
+Tile* __fastcall BSstrcat_00726070_2(MenuH*);
 // @fnv 0x0070c4a0
+// src: XBOX_RETAIL_PDB 0x0070c4a0
 // pdb: InterfaceManager::Idle | InterfaceManager.obj | retail, unique string literal, high
 // pdb locals: itmpY, bmenuModeButtonDisabled, bskipIdle, bMenuModeButtonClicked, itmpX, bforceOpenConsole, tempMemContext, pmc, pcontrols, irthumbXAxis, irthumbYAxis, phud, imouse_held, imouse_down, imouse_up, pover_target, pover_menu, CursorMenuPos, ptarget, pmenu, psoundHand, ftileX, ftileY, ikey ...
-void FUN_0070c4a0_shell::UpdateInterface()
+void Idle_Class::UpdateInterface()
 {
     AMC imenuType(0xd, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Interface\\InterfaceManager.cpp", 0x47a);
-    DAT_011d8a54 = DAT_011d8a6c;
-    DAT_011d8a84 = !XInputGetState_009f996e(0, &DAT_011d8a6c);
-    static bool sbPadConnected = DAT_011d8a84;
-    if (sbPadConnected != DAT_011d8a84)
+    g_kPreviousPadState = g_kCurrentPadState;
+    g_bGamepadConnected = !XInputGetState_009f996e(0, &g_kCurrentPadState);
+    static bool sbPadConnected = g_bGamepadConnected;
+    if (sbPadConnected != g_bGamepadConnected)
     {
         if (sbPadConnected == true)
         {
-            IFH::ShowButtonDialog(g_011d49b4.Get(), 0, 0, 0, 0, 0x17, 0.0f, 0.0f, g_011d38b8.Get(), 0);
+            IFH::ShowButtonDialog(sLostController.Get(), 0, 0, 0, 0, 0x17, 0.0f, 0.0f, sOk.Get(), 0);
         }
         else
         {
-            IFH::ShowButtonDialog(g_011d2760.Get(), 0, 0, 0, 0, 0x17, 0.0f, 0.0f, g_011d38b8.Get(), 0);
+            IFH::ShowButtonDialog(sControllerOption.Get(), 0, 0, 0, 0, 0x17, 0.0f, 0.0f, sOk.Get(), 0);
         }
-        ((IMX*)this)->UpdateControllerState(DAT_011d8a84);
-        sbPadConnected = DAT_011d8a84;
+        ((IMX*)this)->UpdateControllerState(g_bGamepadConnected);
+        sbPadConnected = g_bGamepadConnected;
     }
     if (((IMX*)this)->bc8)
     {
@@ -2568,26 +2578,26 @@ void FUN_0070c4a0_shell::UpdateInterface()
         if (!IFH::IsConsoleActive())
         {
             ((IMX*)this)->b7d = false;
-            ((IMX*)this)->t28->GetModel_0056c7f0()->SetAppCulled(true);
+            ((IMX*)this)->t28->GetNode_0056c7f0()->SetAppCulled(true);
             ((IMX*)this)->t28->Set(0xfa3, 0);
         }
         else
         {
             ((IMX*)this)->b7d = true;
-            ((IMX*)this)->t28->GetModel_0056c7f0()->SetAppCulled(false);
+            ((IMX*)this)->t28->GetNode_0056c7f0()->SetAppCulled(false);
             ((IMX*)this)->t28->Set(0xfa3, 1);
         }
     }
     else if (((IMX*)this)->mode != 1)
     {
         ((IMX*)this)->b7d = true;
-        ((IMX*)this)->t28->GetModel_0056c7f0()->SetAppCulled(false);
+        ((IMX*)this)->t28->GetNode_0056c7f0()->SetAppCulled(false);
         ((IMX*)this)->t28->Set(0xfa3, 1);
     }
     bool bmenuModeButtonDisabled =
         !InterfaceManager::IsInterfaceMenuActive() ||
         (InterfaceManager_Has360Controller() && (IFH::GetSelectedTargetIndex(0x40b) || IFH::GetSelectedTargetIndex(0x425))) ||
-        (IFH::GetSelectedTargetIndex(0x3ea) && InventoryMenu_IsKeyringOpen()) || (IsStatsMenuActive() && DAT_011d8a84) ||
+        (IFH::GetSelectedTargetIndex(0x3ea) && InventoryMenu_IsKeyringOpen()) || (IsStatsMenuActive() && g_bGamepadConnected) ||
         FindMenuById(StartMenu_GetClassStatic());
     if (((IMX*)this)->p16c)
     {
@@ -2599,7 +2609,7 @@ void FUN_0070c4a0_shell::UpdateInterface()
     }
     ((IMX*)this)->o178.UpdateIfActive();
     ((IMX*)this)->o1dc.FOVATSEffectManager_OnIdle();
-    if (DAT_0119f530 != ((IMX*)this)->mode)
+    if (g_iLastInterfaceMode != ((IMX*)this)->mode)
     {
         if (((IMX*)this)->mode == 1)
         {
@@ -2623,7 +2633,7 @@ void FUN_0070c4a0_shell::UpdateInterface()
             }
             else if (HUDMainMenu_GetMenuMode() != 0x18)
             {
-                if (g_thePlayer->FUN_005a03f0(1))
+                if (g_thePlayer->TestConditionFlags_005a03f0(1))
                 {
                     HUDMainMenu::UpdateVisibilityState(0xc);
                 }
@@ -2631,11 +2641,11 @@ void FUN_0070c4a0_shell::UpdateInterface()
                 {
                     HUDMainMenu::UpdateVisibilityState(0x14);
                 }
-                else if (g_thePlayer->IsAlert() && !DAT_011f2250.GetFlags())
+                else if (g_thePlayer->IsAlert() && !actorVats_011f2250.GetFlags())
                 {
                     HUDMainMenu::UpdateVisibilityState(0x16);
                 }
-                else if (DAT_011f2250.GetFlags() != 4)
+                else if (actorVats_011f2250.GetFlags() != 4)
                 {
                     HUDMainMenu::UpdateVisibilityState(2);
                 }
@@ -2700,9 +2710,9 @@ void FUN_0070c4a0_shell::UpdateInterface()
                 HUDMainMenu::UpdateVisibilityState(4);
             }
         }
-        DAT_0119f530 = ((IMX*)this)->mode;
+        g_iLastInterfaceMode = ((IMX*)this)->mode;
     }
-    if (fnv_0070c4a0::InterfaceManager_GetLockpickControlsDisable(this) && !((Ctl*)g_osGlobals->Main_GetControls())->SetHotkeyItem(2, 0) &&
+    if (fnv_Idle::InterfaceManager_GetLockpickControlsDisable(this) && !((Ctl*)g_osGlobals->Main_GetControls())->SetHotkeyItem(2, 0) &&
         !((Ctl*)g_osGlobals->Main_GetControls())->SetHotkeyItem(3, 0) &&
         !((Ctl*)g_osGlobals->Main_GetControls())->SetHotkeyItem(0, 0) &&
         !((Ctl*)g_osGlobals->Main_GetControls())->SetHotkeyItem(1, 0))
@@ -2716,16 +2726,16 @@ void FUN_0070c4a0_shell::UpdateInterface()
         {
             phud = (Tile*)HUDMainMenu_Create();
         }
-        if (DAT_011d8904)
+        if (g_bPendingInterfaceRequestA)
         {
-            ((IMX*)this)->t28->Set(0xfcc, g_011d475c.Get(), true);
+            ((IMX*)this)->t28->Set(0xfcc, sCursorFilename.Get(), true);
             ((IMX*)this)->t28->Tile_UpdateTile(1);
-            DAT_011d8904 = false;
+            g_bPendingInterfaceRequestA = false;
         }
-        if (DAT_011d8905)
+        if (g_bPendingInterfaceRequestB)
         {
             LevelUpMenu_Create();
-            DAT_011d8905 = false;
+            g_bPendingInterfaceRequestB = false;
         }
         g_thePlayer->PlayerCharacter_CastEatDrinkItems();
         g_thePlayer->ClearActorList();
@@ -2741,12 +2751,12 @@ void FUN_0070c4a0_shell::UpdateInterface()
         }
         else if (IFH::IsInterfaceActive() && !StartMenu_MainMenuIsActive())
         {
-            ((IMX*)this)->t28->GetModel_0056c7f0()->SetAppCulled(true);
+            ((IMX*)this)->t28->GetNode_0056c7f0()->SetAppCulled(true);
             ((IMX*)this)->t28->Set(0xfa3, 0);
         }
         else
         {
-            ((IMX*)this)->t28->GetModel_0056c7f0()->SetAppCulled(false);
+            ((IMX*)this)->t28->GetNode_0056c7f0()->SetAppCulled(false);
             ((IMX*)this)->t28->Set(0xfa3, 1);
         }
         ((IMX*)this)->InterfaceManager_UpdateCursor();
@@ -3116,8 +3126,8 @@ void FUN_0070c4a0_shell::UpdateInterface()
                     char strName[16];
                     _sprintf_s(strName, 0x10, "%s%c", "_PCButton_",
                                ((Ctl*)g_osGlobals->Main_GetControls())->Controls_TranslateKeystroke(iraw_key, 0xff));
-                    prefTile = _ref_00726070(pmenu)->GetNamedChild(
-                        _ref_00726070(pmenu)->Tile_GetString(Tile::GetTraitID(strName)));
+                    prefTile = BSstrcat_00726070_2(pmenu)->GetNamedChild(
+                        BSstrcat_00726070_2(pmenu)->Tile_GetString(Tile::GetTraitID(strName)));
                     if (prefTile && prefTile->ContainsTrait(0xfa3))
                     {
                         if (prefTile->ContainsTrait(0xfaf))
@@ -3191,11 +3201,11 @@ void FUN_0070c4a0_shell::UpdateInterface()
         }
         if (pcontrols->SetHotkeyItem(0x19, 1) && !StartMenu_MainMenuIsActive())
         {
-            IFH::ShowMessage(g_011d4cb4.Get(), 0, g_011cba18_arg1, 0, 2.0f, false);
+            IFH::ShowMessage(sCantQuickSave.Get(), 0, sRepTitlePosOneNegTwoIcon_default, 0, 2.0f, false);
         }
         if (pcontrols->SetHotkeyItem(0x1a, 1) && !StartMenu_MainMenuIsActive())
         {
-            IFH::ShowMessage(g_011d3fd0.Get(), 0, g_011cba18_arg1, 0, 2.0f, false);
+            IFH::ShowMessage(sCantQuickLoad.Get(), 0, sRepTitlePosOneNegTwoIcon_default, 0, 2.0f, false);
         }
     }
     bool tempMemContext = false;
@@ -3230,9 +3240,9 @@ void FUN_0070c4a0_shell::UpdateInterface()
                 CloseStartMenu(1);
             }
         }
-        else if (DAT_0119f348)
+        else if (g_bLastMessageWasType17)
         {
-            if (*g_011c3ea4.Int() == 1)
+            if (*iNumHWThreads.Int() == 1)
             {
                 SMH::Create(true, false);
             }
@@ -3244,11 +3254,11 @@ void FUN_0070c4a0_shell::UpdateInterface()
     }
     DebugText_Idle();
     bool bDidFindMatch = false;
-    DAT_011d8a85 = 0;
+    g_bInterfaceResetRequested = 0;
     if (!bDidFindMatch)
     {
         void* xelem = (void*)((ListH*)&((IMX*)this)->t9c->xChildren)->Head();
-        while (xelem && !DAT_011d8a85)
+        while (xelem && !g_bInterfaceResetRequested)
         {
             Tile* ptile = ((ListH*)&((IMX*)this)->t9c->xChildren)->GetNext(xelem);
             if (ptile)
@@ -3265,9 +3275,9 @@ void FUN_0070c4a0_shell::UpdateInterface()
     {
         SetDialogMenuActive(1);
     }
-    if (DAT_011d8a85)
+    if (g_bInterfaceResetRequested)
     {
-        DAT_011d8a85 = 0;
+        g_bInterfaceResetRequested = 0;
         return;
     }
     bool ikeyMenu = false;
@@ -3290,7 +3300,7 @@ void FUN_0070c4a0_shell::UpdateInterface()
     {
         ((IMX*)this)->QueueHudCallback(0, 0);
     }
-    else if (DAT_011f2250.GetFlags() || g_thePlayer->vf22c(false) || ikeyMenu)
+    else if (actorVats_011f2250.GetFlags() || g_thePlayer->vf22c(false) || ikeyMenu)
     {
         if (!InterfaceManager_Has360Controller() || !((IMX*)this)->b7d)
         {
@@ -3354,7 +3364,7 @@ void FUN_0070c4a0_shell::UpdateInterface()
     }
     ((IMX*)this)->o4d4.InterfaceManager_TutorialManager_Update();
 }
-}  // namespace fnv_0070c4a0
+}  // namespace fnv_Idle
 
 void* __cdecl operator new(unsigned int);
 struct Scratch
@@ -3375,27 +3385,27 @@ struct UIRoot
     void InterfaceManager_Init(bool);
     void InterfaceManager_InitSecond();
 };
-extern UIRoot* DAT_011d8a80;
-extern bool DAT_011d8a84;
-// Checks FUN_009f996e into DAT_011d8a84, lazily creates DAT_011d8a80, runs stage 1 or 2 on it, then clears flagA and flagB.
+extern UIRoot* g_pInterfaceManager;
+extern bool g_bGamepadConnected;
+// Checks XInputGetState into g_bGamepadConnected, lazily creates g_pInterfaceManager, runs stage 1 or 2 on it, then clears flagA and flagB.
 // @fnv 0x00709fd0
 // pdb: InterfaceManager::Initialize | InterfaceManager.obj | debug, object-file run extension, low
 // pdb params: istage, abInitialLoad
 void __cdecl InitUIRoot(unsigned int uiStage, bool abInitialLoad)
 {
     Scratch buf;
-    DAT_011d8a84 = XInputGetState_009f996e(0, &buf) == 0;
-    if (!DAT_011d8a80)
-        DAT_011d8a80 = new UIRoot;
+    g_bGamepadConnected = XInputGetState_009f996e(0, &buf) == 0;
+    if (!g_pInterfaceManager)
+        g_pInterfaceManager = new UIRoot;
     if (uiStage == 1)
-        DAT_011d8a80->InterfaceManager_Init(abInitialLoad);
+        g_pInterfaceManager->InterfaceManager_Init(abInitialLoad);
     else if (uiStage == 2)
-        DAT_011d8a80->InterfaceManager_InitSecond();
-    DAT_011d8a80->flagA = false;
-    DAT_011d8a80->flagB = false;
+        g_pInterfaceManager->InterfaceManager_InitSecond();
+    g_pInterfaceManager->flagA = false;
+    g_pInterfaceManager->flagB = false;
 }
 
-namespace fnv_0070a130 {
+namespace fnv_InterfaceManager {
 
 
 
@@ -3408,27 +3418,27 @@ struct MenuSystem
 
 
 
-class Obj0070a8e0
+class InterfaceManager_TutorialManager
 {
   public:
-    Obj0070a8e0();
-    ~Obj0070a8e0();
+    InterfaceManager_TutorialManager();
+    ~InterfaceManager_TutorialManager();
     int m_data;
 };
 
-class Obj006319e0
+class ConstructViewCaster_Class
 {
   public:
-    Obj006319e0();
+    ConstructViewCaster_Class();
     char m_data[0xc];
 };
 
-class Obj0070a8a0
+class XUserInterface
 {
   public:
-    Obj0070a8a0();
+    XUserInterface();
     int m_00[3];
-    Obj0070a8a0* m_pSelf;
+    XUserInterface* m_pSelf;
     int m_10;
 };
 
@@ -3441,17 +3451,17 @@ extern TimeGlobal g_timeGlobal;
 
 void* __stdcall TESMain_GetMenuRoot(const char* apName, int aiFlag);
 void* __stdcall TESMain_Get3DMenuRoot(const char* apName, int aiFlag);
-float __cdecl sin_004e44b0(float afAngle);
+float __cdecl PFSin(float afAngle);
 float __cdecl cos(float afAngle);
 
-extern const float DAT_0106ef4c;
-extern char DAT_011d8a50;
-extern int DAT_011d8a64;
-extern float DAT_011d8a68;
+extern const float kFloat_0p654498;
+extern char g_bInterfaceManagerStateFlag;
+extern int g_uiLastControllerUpdateTime;
+extern float g_fControllerRepeatAccumulator;
 
 // Local view of InterfaceManager for its constructor 0x0070a130 retained: the shared TutorialManager lacks its nontrivial destructor;
 // 0x0070a130 otherwise loses four bytes of exception-state updates.
-class InterfaceManagerCtorView_0070a130
+class InterfaceManager_InterfaceManagerCtorView
 {
   public:
     bool m_00;
@@ -3524,7 +3534,7 @@ class InterfaceManagerCtorView_0070a130
     InterfacePointAccess m_104;
     bool m_110;
     int m_114[10];
-    Obj006319e0* m_13c;
+    ConstructViewCaster_Class* m_13c;
     int m_140[2];
     bool m_148;
     bool m_149;
@@ -3534,7 +3544,7 @@ class InterfaceManagerCtorView_0070a130
     int m_158;
     int m_15c;
     int m_160;
-    Obj0070a8a0* m_164;
+    XUserInterface* m_164;
     bool m_168;
     int m_16c;
     bool m_170;
@@ -3551,16 +3561,17 @@ class InterfaceManagerCtorView_0070a130
     bool m_4cc;
     bool m_4cd;
     float m_4d0;
-    Obj0070a8e0 m_4d4;
+    InterfaceManager_TutorialManager m_4d4;
 
-    InterfaceManagerCtorView_0070a130();
+    InterfaceManager_InterfaceManagerCtorView();
     InterfaceLocalNiNode* InterfaceManager_CreateSceneGraph(void* apNode);
 };
 
 // @fnv 0x0070a130
+// src: XBOX_RETAIL_PDB 0x0070a130
 // pdb: InterfaceManager::InterfaceManager | InterfaceManager.obj | retail, unique string literal, high
 // pdb locals: tempMemContext, fHeight, a
-InterfaceManagerCtorView_0070a130::InterfaceManagerCtorView_0070a130()
+InterfaceManager_InterfaceManagerCtorView::InterfaceManager_InterfaceManagerCtorView()
     : m_pRenderedMenuObject(0), spMenu3DRoot(0), spAccum8c(0), spAccum90(0), spAlpha(0)
 {
     AutoMemContext tempMemContext(
@@ -3621,15 +3632,15 @@ InterfaceManagerCtorView_0070a130::InterfaceManagerCtorView_0070a130()
     m_c0 = 100;
     m_c9 = false;
     m_c8 = true;
-    DAT_011d8a68 = 0.0f;
-    DAT_011d8a50 = 0;
-    DAT_011d8a64 = g_timeGlobal.GetSection();
+    g_fControllerRepeatAccumulator = 0.0f;
+    g_bInterfaceManagerStateFlag = 0;
+    g_uiLastControllerUpdateTime = g_timeGlobal.GetSection();
 
     for (int a = 0; a < 10; a++)
         m_114[a] = 0;
 
-    float m_fGlyphExtent = ::InterfaceManager::UpdateInterfaceState() / 2.0 / sin_004e44b0(DAT_0106ef4c);
-    m_a8 = cos(DAT_0106ef4c) * m_fGlyphExtent;
+    float m_fGlyphExtent = ::InterfaceManager::UpdateInterfaceState() / 2.0 / PFSin(kFloat_0p654498);
+    m_a8 = cos(kFloat_0p654498) * m_fGlyphExtent;
 
     if (!spAlpha)
     {
@@ -3644,8 +3655,8 @@ InterfaceManagerCtorView_0070a130::InterfaceManagerCtorView_0070a130()
     m_pRenderedMenuObject = InterfaceManager_CreateSceneGraph(TESMain_GetMenuRoot("MenuRoot", 0));
 
     MenuSystem::Instance(true);
-    m_13c = new Obj006319e0;
-    m_164 = new Obj0070a8a0;
+    m_13c = new ConstructViewCaster_Class;
+    m_164 = new XUserInterface;
     m_164->m_pSelf = m_164;
     m_4ac = 0.0f;
     m_4b0 = 0.0f;
@@ -3658,7 +3669,7 @@ InterfaceManagerCtorView_0070a130::InterfaceManagerCtorView_0070a130()
     m_94 = 0;
 
     spAccum8c = new InterfaceShaderAccess(0x64, 1, 0x2f7);
-    ((InterfaceShaderAccess*)(BSShaderAccumulator*)spAccum8c)->FUN_004a1040(10);
+    ((InterfaceShaderAccess*)(BSShaderAccumulator*)spAccum8c)->SetFieldAt19c(10);
     spAccum8c->SetInterfaceSort(true);
     spAccum90 = new InterfaceShaderAccess(0x63, 1, 0x2f7);
     m_148 = false;
@@ -3667,13 +3678,13 @@ InterfaceManagerCtorView_0070a130::InterfaceManagerCtorView_0070a130()
     m_4cd = false;
     m_78 = 0;
 }
-}  // namespace fnv_0070a130
+}  // namespace fnv_InterfaceManager
 
 
 typedef char _sizecheck_AutoMemContext[sizeof(AutoMemContext) == 4 ? 1 : -1];
 
 typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : -1];
-struct FUN_0070adb0_shell : public InterfaceManager
+struct Init_Class : public InterfaceManager
 {
     void InterfaceManager_Init(bool);
 };
@@ -3696,19 +3707,19 @@ struct NiUpdateDataH
 typedef ::NiNode InterfaceLocalNiNode;
 
 
-class FUN_00709840
+class TileRect_View
 {
   public:
-    FUN_00709840();
-    virtual ~FUN_00709840();
+    TileRect_View();
+    virtual ~TileRect_View();
     virtual void Init(Tile*, const char*, Tile*);
     char pad[0x38];
 };
 
-class FUN_007f7a70
+class FOPipboyManager_View
 {
   public:
-    FUN_007f7a70();
+    FOPipboyManager_View();
     char pad[0x170];
 };
 
@@ -3723,22 +3734,22 @@ struct KFModel
 {
     void* GetControllerSequence();
 };
-struct FUN_00703060_shell
+struct InterfaceManager_SetDebugTextVisible_Class
 {
     void InterfaceManager_SetDebugTextVisible(bool);
 };
 
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
-    void ProcessAndReturnValue_0045ce80(int);
+    void SetValue_0045ce80(int);
 };
-struct Dummy_00718c90;
+struct SystemColorManager_Dummy;
 
-extern Setting g_011d3174;
-extern GlobalObject_0045cfe0 g_011deec0;
-extern GlobalObject_0045cfe0 g_011d8d44;
-extern const double DAT_0106efa0;
-extern const double DAT_010290b8;
+extern Setting fMenuBackgroundOpacity;
+extern ConstructIntSetting_GlobalObject iDebugTextLeftRightOffset;
+extern ConstructIntSetting_GlobalObject iConsoleTextXPos;
+extern const double kDouble_1p6;
+extern const double kDouble_0p6;
 
 void __cdecl Tile_LoadTextTable();
 double __cdecl InterfaceManager_GetRealScreenHeight();
@@ -3748,7 +3759,7 @@ float __cdecl InterfaceManager_GetScreenHeight();
 float __cdecl InterfaceManager_GetScreenSafeX();
 float __cdecl InterfaceManager_GetScreenSafeY();
 void __cdecl Tile_AddDirtyTile(Tile*);
-Dummy_00718c90* __cdecl SystemColorManager_GetInstance();
+SystemColorManager_Dummy* __cdecl SystemColorManager_GetInstance();
 void __fastcall BSFogProperty_SetDistance(BSFogProperty*, float, float);
 
 // @fnv 0x0070adb0
@@ -3756,7 +3767,7 @@ void __fastcall BSFogProperty_SetDistance(BSFogProperty*, float, float);
 // pdb: InterfaceManager::Init | InterfaceManager.obj | retail, unique string literal, high
 // pdb params: abInitialLoad
 // pdb locals: faspect, tempMemContext, pscene_graph, spFog, UpdateData1
-void FUN_0070adb0_shell::InterfaceManager_Init(bool abInitialLoad)
+void Init_Class::InterfaceManager_Init(bool abInitialLoad)
 {
     float faspect;
     AutoMemContext tempMemContext(
@@ -3767,8 +3778,8 @@ void FUN_0070adb0_shell::InterfaceManager_Init(bool abInitialLoad)
     if (abInitialLoad)
         Tile_LoadTextTable();
 
-    *(FUN_00709840**)((char*)this + 0x9c) = new FUN_00709840;
-    (*(FUN_00709840**)((char*)this + 0x9c))->Init(0, "MenuRoot", 0);
+    *(TileRect_View**)((char*)this + 0x9c) = new TileRect_View;
+    (*(TileRect_View**)((char*)this + 0x9c))->Init(0, "MenuRoot", 0);
     (*(Tile**)((char*)this + 0x9c))->Set(0xfa8, 1);
     (*(Tile**)((char*)this + 0x9c))->Set(0x1771, 0x3eb);
     (*(Tile**)((char*)this + 0x9c))->Set(0xfa9, 0.0f, true);
@@ -3784,7 +3795,7 @@ void FUN_0070adb0_shell::InterfaceManager_Init(bool abInitialLoad)
     MenuH::Menu_RemoveFromXMLArchive("Data\\Menus\\globals.xml", 0);
     (*(Tile**)((char*)this + 0xa0))->SetParent(0, 0);
     (*(Tile**)((char*)this + 0xa0))
-        ->Set(Tile::GetTraitID("_background_fill_alpha"), *g_011d3174.Float() * 255.0, true);
+        ->Set(Tile::GetTraitID("_background_fill_alpha"), *fMenuBackgroundOpacity.Float() * 255.0, true);
     (*(Tile**)((char*)this + 0xa0))->Set(Tile::GetTraitID("_Has360Controller"), InterfaceManager_Has360Controller());
 
     *(InterfaceLocalNiNode**)((char*)this + 0xa4) = new InterfaceNodeAccess(0);
@@ -3798,27 +3809,27 @@ void FUN_0070adb0_shell::InterfaceManager_Init(bool abInitialLoad)
     pscene_graph->Update(UpdateData1);
 
     faspect = InterfaceManager_GetRealScreenWidth() / InterfaceManager_GetRealScreenHeight();
-    if (faspect == DAT_0106efa0 || 1.0f / faspect == DAT_010290b8)
+    if (faspect == kDouble_1p6 || 1.0f / faspect == kDouble_0p6)
     {
-        g_011deec0.ProcessAndReturnValue_0045ce80(0x50);
-        g_011d8d44.ProcessAndReturnValue_0045ce80(0x50);
+        iDebugTextLeftRightOffset.SetValue_0045ce80(0x50);
+        iConsoleTextXPos.SetValue_0045ce80(0x50);
     }
 
     NiPointer<BSFogProperty> m_spFogProperty(new BSFogProperty);
     BSFogProperty_SetDistance(m_spFogProperty, 0.0f, 0.0f);
 
     pscene_graph = (InterfaceLocalNiNode*)((KFModel*)this)->GetControllerSequence();
-    ((FUN_00703060_shell*)this)->InterfaceManager_SetDebugTextVisible(false);
-    *(FUN_007f7a70**)((char*)this + 0x174) = new FUN_007f7a70;
+    ((InterfaceManager_SetDebugTextVisible_Class*)this)->InterfaceManager_SetDebugTextVisible(false);
+    *(FOPipboyManager_View**)((char*)this + 0x174) = new FOPipboyManager_View;
     *(bool*)this = true;
     if (abInitialLoad)
         InterfaceH_interfacemanager::Interface_CreateLoadingMenu(0, false);
 }
 
 
-struct FUN_007099b0
+struct DestroyTileRect_Class
 {
-    bool FUN_00709a20();
+    bool IsSpecial_00709a20();
 };
 struct ReleasableObject
 {
@@ -3826,18 +3837,19 @@ struct ReleasableObject
     virtual ~ReleasableObject();
     void Release();
 };
-struct FUN_0070b6c0 : ReleasableObject
+struct TileImage_View : ReleasableObject
 {
     NP a;
     NP b;
-    ~FUN_0070b6c0();
+    ~TileImage_View();
 };
 // @fnv 0x0070b6c0
+// src: XBOX_DEBUG_PDB 0x0070b6c0
 // pdb: TileImage::~TileImage | InterfaceManager.obj | debug, object-file gap fill, medium
-FUN_0070b6c0::~FUN_0070b6c0()
+TileImage_View::~TileImage_View()
 {
     b = (void*)0;
-    if (!reinterpret_cast<FUN_007099b0*>(this)->FUN_00709a20())
+    if (!reinterpret_cast<DestroyTileRect_Class*>(this)->IsSpecial_00709a20())
         Release();
 }
 
@@ -3887,7 +3899,7 @@ class TESWorldSpace;
 class TargetEntry;
 class bhkNiCollisionObject;
 class bhkWorld;
-namespace fnv_0070bc20 {
+namespace fnv_UpdateActivatePick {
 struct ActorCause;
 struct Animation;
 struct TwoIntegerValues;
@@ -3968,7 +3980,7 @@ struct CFilter
     unsigned int iFilter;
 };
 typedef char _sizecheck_CFilter[sizeof(CFilter) == 4 ? 1 : -1];
-struct FUN_0070bc20_shell : public InterfaceManager
+struct UpdateActivatePick_Class : public InterfaceManager
 {
     void UpdateActivatePick();
 };
@@ -4006,17 +4018,17 @@ Tile* HUDMainMenu_Create();
 float __cdecl BSMIN(float, float);
 extern PlayerCharacter* g_thePlayer;
 extern TES* g_TES;
-extern NiCamera* DAT_011e07d0;
-extern int DAT_011d8a90;
-extern Setting g_011d8afc;
-extern Setting g_011ca3ec;
-extern Setting g_011ca394;
-extern Setting g_011d8b78;
+extern NiCamera* xpCameraB_011e07d0;
+extern int g_iLine631;
+extern Setting bActivatePickUseGamebryoPick;
+extern Setting bPreventHavokAddClutter;
+extern Setting bPreventHavokAddAll;
+extern Setting fActivatePickSphereRadius;
 
 // @fnv 0x0070bc20
 // pdb: InterfaceManager::RefreshActivateREFR | InterfaceManager.obj | debug, object-file run extension, low
 // pdb locals: dir, origin, pnextActiRef, fpickLength, dir2, rot, phud, pnextTeleRef, ppick_ref, fdistanceToRef, fltr, icolFilter, activatePick, ppickRecord, a, pcon, igroup, bcheckwater, etype, waterpick, pwaterref, phit3D
-void FUN_0070bc20_shell::UpdateActivatePick()
+void UpdateActivatePick_Class::UpdateActivatePick()
 {
     if (InterfaceManager_IsDebugTextVisible(this))
         return;
@@ -4032,7 +4044,7 @@ void FUN_0070bc20_shell::UpdateActivatePick()
     NiMatrix3 dir2;
     NiMatrix3 rot;
 
-    if (DAT_011e07d0)
+    if (xpCameraB_011e07d0)
         (InterfaceTripleCopy&)origin = (const InterfaceTripleCopy&)*g_thePlayer->GetFieldAtOffsetDD4();
     else
     {
@@ -4042,18 +4054,18 @@ void FUN_0070bc20_shell::UpdateActivatePick()
     if (((InterfacePlayerAccess*)g_thePlayer)->PlayerCharacter_IsActually3rdPerson())
         origin += g_thePlayer->GetPosition();
 
-    ((InterfaceMatrixAccess&)dir2).FUN_004a0c90(((::MobileObject*)g_thePlayer)->GetCurrentTargetDistance(false));
-    ((InterfaceMatrixAccess&)rot).FUN_00524ac0(g_thePlayer->GetLooking());
+    ((InterfaceMatrixAccess&)dir2).NiMatrix3_MakeZRotation(((::MobileObject*)g_thePlayer)->GetCurrentTargetDistance(false));
+    ((InterfaceMatrixAccess&)rot).NiMatrix3_MakeXRotation(g_thePlayer->GetLooking());
     dir2 = dir2 * rot;
     ((InterfaceMatrixAccess&)dir2).NiMatrix3_GetCol(1, dir);
 
     float fpickLength = *(int*)((char*)this + 0x18);
     if (phud)
     {
-        DAT_011d8a90 = 1;
+        g_iLine631 = 1;
         TESObjectREFR* ppick_ref = 0;
         float fdistanceToRef = 0.0f;
-        if (*g_011d8afc.Bool() || *g_011ca3ec.Bool() || *g_011ca394.Bool())
+        if (*bActivatePickUseGamebryoPick.Bool() || *bPreventHavokAddClutter.Bool() || *bPreventHavokAddAll.Bool())
         {
             NiPick activatePick(0, 8);
             CollisionFilter icolFilter = g_thePlayer->GetVectorElement();
@@ -4078,7 +4090,7 @@ void FUN_0070bc20_shell::UpdateActivatePick()
         }
         else
         {
-            DAT_011d8a90 = 2;
+            g_iLine631 = 2;
             if (!(*(ActivatePickHelper**)((char*)this + 0x13c))->IsPatrolling() && g_thePlayer)
             {
                 bhkCharacterController* pcon = (bhkCharacterController*)g_thePlayer->GetPhysicsCharacterController();
@@ -4086,24 +4098,24 @@ void FUN_0070bc20_shell::UpdateActivatePick()
                 {
                     CollisionFilter icolFilter = pcon->bhkCharacterController_GetCollisionFilter();
                     unsigned int igroup = icolFilter.CFilter_GetGroup();
-                    (*(ActivatePickHelper**)((char*)this + 0x13c))->ViewCaster_Init(*g_011d8b78.Float(), igroup);
+                    (*(ActivatePickHelper**)((char*)this + 0x13c))->ViewCaster_Init(*fActivatePickSphereRadius.Float(), igroup);
                 }
             }
-            DAT_011d8a90 = 3;
+            g_iLine631 = 3;
             if ((*(ActivatePickHelper**)((char*)this + 0x13c))->IsPatrolling())
             {
-                DAT_011d8a90 = 0x21;
+                g_iLine631 = 0x21;
                 if (g_thePlayer->GetParentCell() && (*(ActivatePickHelper**)((char*)this + 0x13c))->CameraCaster_GetWorld() !=
                                                         ((InterfaceCellAccess*)g_thePlayer->GetParentCell())->TESObjectCELL_GetbhkWorld())
                     (*(ActivatePickHelper**)((char*)this + 0x13c))
                         ->ViewCaster_Add((bhkWorld*)((InterfaceCellAccess*)g_thePlayer->GetParentCell())->TESObjectCELL_GetbhkWorld());
 
-                DAT_011d8a90 = 0x22;
+                g_iLine631 = 0x22;
                 unsigned int igroup = g_thePlayer->GetVectorElement().CFilter_GetGroup();
                 if ((*(ActivatePickHelper**)((char*)this + 0x13c))->GetFlags() != igroup)
                     (*(ActivatePickHelper**)((char*)this + 0x13c))->ViewCaster_SetShapeGroup(igroup);
 
-                DAT_011d8a90 = 0x23;
+                g_iLine631 = 0x23;
                 ppick_ref = (*(ActivatePickHelper**)((char*)this + 0x13c))
                                 ->FindActivateREFR(origin, dir, fpickLength, &fdistanceToRef, (int*)((char*)this + 0x110));
                 bool bcheckwater = true;
@@ -4138,7 +4150,7 @@ void FUN_0070bc20_shell::UpdateActivatePick()
             }
         }
 
-        DAT_011d8a90 = 4;
+        g_iLine631 = 4;
         if (ppick_ref)
         {
             if (((InterfacePlayerAccess*)g_thePlayer)->PlayerCharacter_CanUseTelekinesis())
@@ -4158,11 +4170,11 @@ void FUN_0070bc20_shell::UpdateActivatePick()
         *(TESObjectREFR**)((char*)this + 0x100) = pnextTeleRef;
         *(TESObjectREFR**)((char*)this + 0xfc) = pnextActiRef;
         *(InterfaceTripleCopy*)((char*)this + 0x104) = (const InterfaceTripleCopy&)(origin + dir * fdistanceToRef);
-        DAT_011d8a90 = 5;
+        g_iLine631 = 5;
         HUDMainMenu::UpdateTargetReference(ppick_ref, *(TESObjectREFR**)((char*)this + 0xfc) == 0, false);
     }
 }
-}  // namespace fnv_0070bc20
+}  // namespace fnv_UpdateActivatePick
 
 class Actor;
 class BGSLoadFormBuffer;
@@ -4183,7 +4195,7 @@ class TESObject;
 class TESTexture;
 class FileEntryList;
 struct TESWaterForm;
-namespace fnv_0070ee80 {
+namespace fnv_UpdatePipboy {
 struct BipedAnim;
 struct CHUNK;
 struct TESFileGroup;
@@ -4373,7 +4385,7 @@ typedef char _sizecheck_Animation[sizeof(Animation) == 316 ? 1 : -1];
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 4352
-struct FUN_0070ee80_shell : public InterfaceManager
+struct UpdatePipboy_Class : public InterfaceManager
 {
     void UpdatePipboyWaiver();
 };
@@ -4403,7 +4415,7 @@ struct Im7181
 {
     void SetRenderedMenu(FOPipboyManager*);
 };
-struct FUN_00714d90_struct
+struct InterfaceManager_struct
 {
     void PushMenuStackEntry(int);
 };
@@ -4430,14 +4442,15 @@ void __cdecl ClearGunWobble(int, void*);
 bool __fastcall IsWeaponDrawn(PlayerCharacter*);
 bool __fastcall PlayerCharacter_IsPipboyActive(PlayerCharacter*);
 void _FNV_Warning(const char*);
-extern int DAT_0118a838[];
-extern bool DAT_011cab24;
+extern int weaponAnimTypes[];
+extern bool g_bForceMenuModeCondition;
 
 // Steps the pipboy waiver state machine (0x4bc): closes menus, plays the access animation, updates the pipboy and restores anim groups.
 // @fnv 0x0070ee80
+// src: XBOX_RETAIL_PDB 0x0070ee80
 // pdb: InterfaceManager::UpdatePipboy | InterfaceManager.obj | retail, unique string literal, high
 // pdb locals: panim, ftime, pweapon
-void FUN_0070ee80_shell::UpdatePipboyWaiver()
+void UpdatePipboy_Class::UpdatePipboyWaiver()
 {
     static const char sMissingWaiverIdle[] =
         "ANIMATION: Missing dynamic idle for the pipboy waiver in the idle manager.";
@@ -4489,7 +4502,7 @@ void FUN_0070ee80_shell::UpdatePipboyWaiver()
                     ++((unsigned char*)InterfaceManager_GetSingleton())[0x20];
                     ((InterfaceAudioAccess*)BSAudio::GetSingleton())->BSAudio_PauseAnimationSounds();
                     ((InterfacePlayerAccess*)g_thePlayer)->PlayerCharacter_EnteringMenuMode();
-                    ((FUN_00714d90_struct*)this)->PushMenuStackEntry(1);
+                    ((InterfaceManager_struct*)this)->PushMenuStackEntry(1);
                     HandleMenuKeyInput();
                     *(int*)((char*)this + 0x4bc) = 2;
                 }
@@ -4513,20 +4526,20 @@ void FUN_0070ee80_shell::UpdatePipboyWaiver()
                                                  : 0;
                     if (pweapon && g_thePlayer->GetAnimation(true) &&
                         ((AnimationHelper*)g_thePlayer->GetAnimation(true))->GetKFSequence())
-                        ClearGunWobble(DAT_0118a838[static_cast<const TESObjectWEAP*>(pweapon)->GetWeaponType()],
+                        ClearGunWobble(weaponAnimTypes[static_cast<const TESObjectWEAP*>(pweapon)->GetWeaponType()],
                                      ((AnimationHelper*)g_thePlayer->GetAnimation(true))->GetKFSequence());
                 }
                 ftime = -((InterfaceSequenceAccess*)((AnimationHelper*)panim)->GetControllerSequence(2))->TESCombatStyle_GetTargetingFOV();
-                ftime += ((InterfaceAnimGroupAccess*)((AnimationHelper*)panim)->GetControllerSequence(2)->GetAnimGroup())->FUN_005f3780(1);
+                ftime += ((InterfaceAnimGroupAccess*)((AnimationHelper*)panim)->GetControllerSequence(2)->GetAnimGroup())->GetTime(1);
                 panim->Update((TESObjectREFR*)g_thePlayer, 0.0f, ftime);
                 ((AnimationHelper*)panim)->Animation_UpdateBipOnly(ftime, 0, 1);
                 ((AnimationHelper*)panim)->Animation_UpdateSceneGraphNoController();
-                DAT_011cab24 = true;
+                g_bForceMenuModeCondition = true;
                 if (g_thePlayer->GetLogDate()->IsFurnitureMarkerValid(g_thePlayer))
                     ((AnimationHelper*)g_thePlayer->GetAnimation(false))->Animation_ClearGroup(0, 0.0f);
                 else
                     _FNV_Warning(sMissingWaiverIdle);
-                DAT_011cab24 = false;
+                g_bForceMenuModeCondition = false;
                 if (*(void (**)())((char*)this + 0x4c0))
                 {
                     (*(void (**)())((char*)this + 0x4c0))();
@@ -4567,7 +4580,7 @@ void FUN_0070ee80_shell::UpdatePipboyWaiver()
         }
         break;
     case 5:
-        if (!fnv_0070ee80::PlayerCharacter_IsPipboyActive(g_thePlayer))
+        if (!fnv_UpdatePipboy::PlayerCharacter_IsPipboyActive(g_thePlayer))
         {
             (*(InterfaceAnimGroupSetter**)g_thePlayer)[0x12c](g_thePlayer, ((AnimationHelper*)g_thePlayer->GetAnimation(false))->Animation_GetGroup(2), 1);
             *(int*)((char*)this + 0x4bc) = 0;
@@ -4580,10 +4593,10 @@ void FUN_0070ee80_shell::UpdatePipboyWaiver()
         break;
     }
 }
-}  // namespace fnv_0070ee80
+}  // namespace fnv_UpdatePipboy
 
 struct NiStream;
-namespace fnv_00712e90 {
+namespace fnv_CreateSceneGraph {
 struct blob48
 {
     char b[48];
@@ -4599,7 +4612,7 @@ typedef char _sizecheck_NiMatrix3[sizeof(NiMatrix3) == 36 ? 1 : -1];
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 
 typedef char _sizecheck_NiFrustum[sizeof(::NiFrustum) == 28 ? 1 : -1];
-struct FUN_00712e90_shell : public InterfaceManager
+struct CreateSceneGraph_Class : public InterfaceManager
 {
     SceneGraph* InterfaceManager_CreateSceneGraph(SceneGraph*, char*, bool);
 };
@@ -4629,20 +4642,20 @@ struct FaderManager
     void AddRoot(InterfaceLocalNiNode*, float, bool);
 };
 
-extern double DAT_01011588;
-extern double DAT_01021790;
-extern float DAT_01022958;
-extern float DAT_0106f2dc;
-extern const float runtimeFloatSettingDefault65;
-extern FaderManager* DAT_011d8804;
+extern double kDouble_0p5_01011588;
+extern double kDouble_1p33333;
+extern float kFloat_10000_01022958;
+extern float kFloat_960;
+extern const float kFloat_35_0104ef40;
+extern FaderManager* reloadFade_011d8804;
 
 // Creates or reuses a SceneGraph, sets its camera rotation, aspect-based frustum and position, and adds main/cursor root nodes when not a buffer.
 // @fnv 0x00712e90
-// src: XBOX_RETAIL_PDB 0x00712e90 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00712e90
 // pdb: InterfaceManager::CreateSceneGraph | InterfaceManager.obj | retail, unique string literal, high
 // pdb params: apGraph, apName, abIsBuffer
 // pdb locals: faspectRatio, tempMemContext, rot, pscene_graph, pr, frust, xyz
-SceneGraph* FUN_00712e90_shell::InterfaceManager_CreateSceneGraph(SceneGraph* apGraph, char* apName, bool abIsBuffer)
+SceneGraph* CreateSceneGraph_Class::InterfaceManager_CreateSceneGraph(SceneGraph* apGraph, char* apName, bool abIsBuffer)
 {
     float faspectRatio;
     AutoMemContext tempMemContext(
@@ -4659,46 +4672,46 @@ SceneGraph* FUN_00712e90_shell::InterfaceManager_CreateSceneGraph(SceneGraph* ap
     ((InterfaceSceneAccess*)pscene_graph)->GetInterfaceCamera()->SetLocalRotation(rot);
 
     faspectRatio = (double)pr->GetRenderTargetWidth() / (double)pr->GetRenderTargetHeight();
-    *(float*)((char*)this + 0x4d0) = faspectRatio / DAT_01021790;
+    *(float*)((char*)this + 0x4d0) = faspectRatio / kDouble_1p33333;
 
     ::NiFrustum kFrustum;
     kFrustum.Init(false);
     kFrustum.m_bOrthographic = true;
     kFrustum.m_fLeftBound = 0.0f;
     kFrustum.m_fRightBound = *(float*)((char*)this + 0x4d0) * 1280.0;
-    kFrustum.m_fTopBound = DAT_0106f2dc;
+    kFrustum.m_fTopBound = kFloat_960;
     kFrustum.m_fBottomBound = 0.0f;
     kFrustum.m_fNearPlane = 0.0f;
-    kFrustum.m_fFarPlane = DAT_01022958;
+    kFrustum.m_fFarPlane = kFloat_10000_01022958;
     ((InterfaceSceneAccess*)pscene_graph)->GetInterfaceCamera()->UpdateViewFrustum((const ::NiFrustum&)kFrustum);
     ((InterfaceCameraAccess*)((InterfaceSceneAccess*)pscene_graph)->GetInterfaceCamera())->NiAVObject_SetTranslate(
-        NiPoint3(-kFrustum.m_fRightBound * DAT_01011588, 0.0f, -kFrustum.m_fTopBound * DAT_01011588));
+        NiPoint3(-kFrustum.m_fRightBound * kDouble_0p5_01011588, 0.0f, -kFrustum.m_fTopBound * kDouble_0p5_01011588));
 
     if (!abIsBuffer)
     {
-        DAT_011d8804->AddRoot((InterfaceLocalNiNode*)pscene_graph, *(float*)((char*)this + 0xa8), true);
+        reloadFade_011d8804->AddRoot((InterfaceLocalNiNode*)pscene_graph, *(float*)((char*)this + 0xa8), true);
 
         *(InterfaceLocalNiNode**)((char*)this + 0x80) = new InterfaceNodeAccess(0);
         (*(InterfaceLocalNiNode**)((char*)this + 0x80))->SetName(NiFixedString("InterfaceManager: Main Root"));
         pscene_graph->AttachChildInAvailableSlot(*(NiAVObject**)((char*)this + 0x80), true);
-        InterfaceTripleCopy kPosition = (const InterfaceTripleCopy&)(*(InterfaceNodeAccess**)((char*)this + 0x80))->GetTranslate_0043c490();
+        InterfaceTripleCopy kPosition = (const InterfaceTripleCopy&)(*(InterfaceNodeAccess**)((char*)this + 0x80))->NiAVObject_GetTranslate();
         (*(InterfaceNodeAccess**)((char*)this + 0x80))->NiAVObject_SetTranslate(NiPoint3(0.0f, *(float*)((char*)this + 0xa8), 0.0f));
 
         *(InterfaceLocalNiNode**)((char*)this + 0x84) = new InterfaceNodeAccess(0);
         (*(InterfaceLocalNiNode**)((char*)this + 0x84))->SetName(NiFixedString("InterfaceManager: Cursor Root"));
         pscene_graph->AttachChildInAvailableSlot(*(NiAVObject**)((char*)this + 0x84), true);
-        kPosition = (const InterfaceTripleCopy&)(*(InterfaceNodeAccess**)((char*)this + 0x84))->GetTranslate_0043c490();
+        kPosition = (const InterfaceTripleCopy&)(*(InterfaceNodeAccess**)((char*)this + 0x84))->NiAVObject_GetTranslate();
         (*(InterfaceNodeAccess**)((char*)this + 0x84))->NiAVObject_SetTranslate(NiPoint3(0.0f, *(float*)((char*)this + 0xa8), 0.0f));
 
-        DAT_011d8804->AddRoot((InterfaceLocalNiNode*)pscene_graph, *(float*)((char*)this + 0xa8), false);
+        reloadFade_011d8804->AddRoot((InterfaceLocalNiNode*)pscene_graph, *(float*)((char*)this + 0xa8), false);
     }
     else
     {
-        ((InterfaceSceneAccess*)pscene_graph)->SceneGraph_SetCameraFOV(runtimeFloatSettingDefault65, 0, 0, 0);
+        ((InterfaceSceneAccess*)pscene_graph)->SceneGraph_SetCameraFOV(kFloat_35_0104ef40, 0, 0, 0);
     }
     return pscene_graph;
 }
-}  // namespace fnv_00712e90
+}  // namespace fnv_CreateSceneGraph
 
 void* __cdecl operator new(unsigned int);
 struct Widget
@@ -4731,8 +4744,8 @@ void __fastcall ResetWidget(Owner* self)
     self->pWidget->Run();
 }
 
-namespace fnv_00713c70 {
-struct FUN_00713c70_shell : public InterfaceManager
+namespace fnv_LastMinuteUpdate {
+struct LastMinuteUpdate_Class : public InterfaceManager
 {
     void InterfaceManager_LastMinuteUpdate();
 };
@@ -4741,7 +4754,7 @@ struct IntHolder0
 {
     char c;
 };
-extern IntHolder0 g_011c3ea4;
+extern IntHolder0 iNumHWThreads;
 struct IntHolder
 {
     int* Int();
@@ -4778,22 +4791,22 @@ void __stdcall AILinearTaskThreadManager_GetSingleton();
 bool __cdecl AILinearTaskThreadManager_QRunningThreads();
 void __cdecl Tile_PromoteHibernators();
 void __cdecl Tile_UpdateFadeControls();
-extern bool DAT_011d8908;
+extern bool g_bInLastMinuteUpdate;
 // @fnv 0x00713c70
-// src: COMMUNITY 0x00713c70
+// src: XBOX_RETAIL_PDB 0x00713c70
 // pdb: InterfaceManager::LastMinuteUpdate | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb locals: pscene_graph
-void FUN_00713c70_shell::InterfaceManager_LastMinuteUpdate()
+void LastMinuteUpdate_Class::InterfaceManager_LastMinuteUpdate()
 {
     InterfaceLocalNiNode* pscene_graph;
-    if (*((IntHolder*)&g_011c3ea4)->Int() > 1)
+    if (*((IntHolder*)&iNumHWThreads)->Int() > 1)
     {
         AILinearTaskThreadManager_GetSingleton();
         if (AILinearTaskThreadManager_QRunningThreads())
             AILinearTaskThreadManager_GetSingleton(0)->WaitForEvent(1);
     }
     ClearRenderedMenuDeleteList();
-    DAT_011d8908 = true;
+    g_bInLastMinuteUpdate = true;
     pscene_graph = ((InterfaceLocalInterface*)this)->GetRoot();
     Tile_PromoteHibernators();
     *((bool*)this + 0xdc) = false;
@@ -4803,15 +4816,15 @@ void FUN_00713c70_shell::InterfaceManager_LastMinuteUpdate()
         Tile::UpdateAll(false);
     Tile_UpdateFadeControls();
     Tile_ResetUpdateCount();
-    if (!((ArrHelper*)&g_011d8b44)->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
+    if (!((ArrHelper*)&g_kTileUpdateList)->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
     {
         Tile_GetTileUpdateAllCriticalSectionLock()->QueryPerformanceCounter(0);
         ((Updater*)this)->InterfaceManager_UpdateTileModels();
         Tile_GetTileUpdateAllCriticalSectionLock()->WaitForTasksDuringRendering();
     }
-    DAT_011d8908 = false;
+    g_bInLastMinuteUpdate = false;
 }
-}  // namespace fnv_00713c70
+}  // namespace fnv_LastMinuteUpdate
 
 bool __cdecl IsInterfaceActive();
 struct FltHelper
@@ -4828,7 +4841,7 @@ struct TaskThreadManager
     static TaskThreadManager* GetSingleton();
     void MTRenderingSystem_AddAccumTask(void*, int, InterfaceLocalNiNode*, int, int, unsigned int, int, int, int);
 };
-struct FUN_007079f0_shell
+struct IsInRenderedMenu_Class
 {
     bool InterfaceManager_IsInRenderedMenu();
 };
@@ -4844,7 +4857,7 @@ struct IMStandIn
 };
 
 // @fnv 0x00713f00
-// src: COMMUNITY 0x00713f00
+// src: XBOX_RETAIL_PDB 0x00713f00
 // pdb: InterfaceManager::Accumulate | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb locals: pscene_graph
 void IMStandIn::InterfaceManager_Accumulate()
@@ -4853,14 +4866,14 @@ void IMStandIn::InterfaceManager_Accumulate()
     InterfaceLocalNiNode* root = reinterpret_cast<InterfaceLocalInterface*>(this)->GetRoot();
     if (!InterfaceManager_IsDebugTextVisible(this) && !IsInterfaceActive())
         InterfaceManager_LastMinuteUpdate();
-    if (reinterpret_cast<FUN_007079f0_shell*>(this)->InterfaceManager_IsInRenderedMenu() && !IsInterfaceActive())
+    if (reinterpret_cast<IsInRenderedMenu_Class*>(this)->InterfaceManager_IsInRenderedMenu() && !IsInterfaceActive())
         Interface_IsolateMenuElements(false, false);
     TaskThreadManager::GetSingleton()->MTRenderingSystem_AddAccumTask(reinterpret_cast<InterfaceFaceNodeAccess*>(root)->GetAnimationDataForInterface(), 0,
                                                     root, 0, 0, *reinterpret_cast<FltHelper*>(m_flt8c), 1, 0x17, 0);
     reinterpret_cast<MTRenderingSystem_Helper*>(TaskThreadManager::GetSingleton())->MTRenderingSystem_SetThreadStage(0, 0x17);
 }
 
-namespace fnv_00715ca0 {
+namespace fnv_GetDefaultFocus {
 struct InterfaceLocalNiNode
 {
     void SetAppCulled(bool);
@@ -4881,6 +4894,7 @@ struct IMStandIn
 bool InterfaceManager_Has360Controller();
 
 // @fnv 0x00715ca0
+// src: XBOX_DEBUG_PDB 0x00715ca0
 // pdb: InterfaceManager::GetDefaultFocus | InterfaceManager.obj | debug, object-file gap fill, medium
 // pdb locals: ptarget, imax_focus
 void IMStandIn::UpdateFocusTarget()
@@ -4892,7 +4906,7 @@ void IMStandIn::UpdateFocusTarget()
         InterfaceManager_SetCurrentFocusTarget(ptarget, 0xfc3, 1);
         if (!InterfaceManager_Has360Controller() || m_flag7d)
         {
-            m_tile28->GetModel_0056c7f0()->SetAppCulled(true);
+            m_tile28->GetNode_0056c7f0()->SetAppCulled(true);
             m_tile28->Set(0xfa3, 0);
         }
         m_flagED = 0;
@@ -4902,10 +4916,10 @@ void IMStandIn::UpdateFocusTarget()
         InterfaceManager_SetCurrentFocusTarget(0, 0xfc3, 1);
     }
 }
-}  // namespace fnv_00715ca0
+}  // namespace fnv_GetDefaultFocus
 
-namespace fnv_00717660 {
-struct FUN_00717660_shell : public InterfaceManager
+namespace fnv_PreLoadMainMenus {
+struct PreLoadMainMenus_Class : public InterfaceManager
 {
     void InterfaceManager_PreLoadMainMenus();
 };
@@ -4919,10 +4933,10 @@ Tile* __cdecl Interface_CreateMapMenu();
 void __cdecl Interface_SetMainMenuDefaults(int, int, int, int);
 void __cdecl Interface_HideMenus();
 // @fnv 0x00717660
-// src: COMMUNITY 0x00717660
+// src: XBOX_RETAIL_PDB 0x00717660
 // pdb: InterfaceManager::PreLoadMainMenus | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb locals: cmode, pmenutile
-void FUN_00717660_shell::InterfaceManager_PreLoadMainMenus()
+void PreLoadMainMenus_Class::InterfaceManager_PreLoadMainMenus()
 {
     if (*((bool*)this + 0xc8))
     {
@@ -4947,10 +4961,10 @@ void FUN_00717660_shell::InterfaceManager_PreLoadMainMenus()
         *((char*)this + 0xc8) = 0;
     }
 }
-}  // namespace fnv_00717660
+}  // namespace fnv_PreLoadMainMenus
 
 class TileMenu;
-namespace fnv_00717f80 {
+namespace fnv_HandleMenuInput {
 struct MenuValueDescriptor;
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
@@ -4958,7 +4972,7 @@ struct MenuValueDescriptor;
 typedef char _sizecheck_ListBoxBase[sizeof(ListBoxBase) == 4 ? 1 : -1];
 #endif
 #line 4933
-struct FUN_00717f80_shell : public InterfaceManager
+struct HandleMenuInput_Class : public InterfaceManager
 {
     bool HandleMenuGamepadInput(Menu*, int, float);
 };
@@ -4984,7 +4998,7 @@ struct MenuV
 struct InterfaceListNode
 {
     ListBoxBase** NiPoint3();
-    InterfaceListNode* FUN_00726070();
+    InterfaceListNode* BSstrcat_00726070();
 };
 struct IMStandIn
 {
@@ -4995,14 +5009,14 @@ struct MenuIDHelper
     static bool GetSelectedTargetIndex(int);
 };
 struct DummyNode;
-extern DummyNode g_011d8b54;
+extern DummyNode g_kInterfaceGlobalList;
 // Handles gamepad input for the menu, then searches list boxes belonging to it for a tile at the given button and focuses it.
 // @fnv 0x00717f80
 // pdb: InterfaceManager::DoWheelMove | InterfaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to InterfaceManager::DoGamepad
 // pdb params: apMenu, aiID, apTarget
 // pdb locals: fcursorY, pnode, pcurrChild, icurrIndex
-bool FUN_00717f80_shell::HandleMenuGamepadInput(Menu* apMenu, int aiButton, float afValue)
+bool HandleMenuInput_Class::HandleMenuGamepadInput(Menu* apMenu, int aiButton, float afValue)
 {
     InterfaceListNode* node2;
     Tile* pnewFocus;
@@ -5010,7 +5024,7 @@ bool FUN_00717f80_shell::HandleMenuGamepadInput(Menu* apMenu, int aiButton, floa
     if (((MenuV*)apMenu)->HandleGamepad(aiButton, afValue))
         return true;
     plbVal = 0;
-    for (node2 = (InterfaceListNode*)&g_011d8b54; node2 && (plbVal = *node2->NiPoint3()) != 0; node2 = node2->FUN_00726070())
+    for (node2 = (InterfaceListNode*)&g_kInterfaceGlobalList; node2 && (plbVal = *node2->NiPoint3()) != 0; node2 = node2->BSstrcat_00726070())
     {
         if (plbVal->BelongsTo(apMenu) && MenuIDHelper::GetSelectedTargetIndex(((MenuV*)apMenu)->GetMenuID()) &&
             plbVal->GetHighlightedItem())
@@ -5026,7 +5040,7 @@ bool FUN_00717f80_shell::HandleMenuGamepadInput(Menu* apMenu, int aiButton, floa
     }
     return false;
 }
-}  // namespace fnv_00717f80
+}  // namespace fnv_HandleMenuInput
 
 struct TutorialEntry
 {
@@ -5062,39 +5076,40 @@ void TutorialState::LoadTutorialSeenFlags(char* apLoadString)
     }
 }
 
-struct GlobalObject_0048f200
+struct ConstructStringPointerList_GlobalObject
 {
-    GlobalObject_0048f200();
-    ~GlobalObject_0048f200();
+    ConstructStringPointerList_GlobalObject();
+    ~ConstructStringPointerList_GlobalObject();
 };
-struct GlobalObject_00719c00;
-extern GlobalObject_00719c00 g_011d8ad4;
-extern GlobalObject_00719c00 g_011d8ae4;
-struct FUN_00718c90 : public GlobalObject_0048f200
+struct INIPrefSetting_GlobalObject_00719c00;
+extern INIPrefSetting_GlobalObject_00719c00 uHUDColor;
+extern INIPrefSetting_GlobalObject_00719c00 uPipboyColor;
+struct SystemColorManager_View : public ConstructStringPointerList_GlobalObject
 {
     int pad[3];
     int m_uiFormCount;
-    FUN_00718c90();
-    void SystemColorManager_Add(const char*, int, int, int, GlobalObject_00719c00*, int);
+    SystemColorManager_View();
+    void SystemColorManager_Add(const char*, int, int, int, INIPrefSetting_GlobalObject_00719c00*, int);
     void AddColor(const char*, int, int, int, int);
 };
 // @fnv 0x00718c90
+// src: XBOX_RETAIL_PDB 0x00718c90
 // pdb: SystemColorManager::SystemColorManager | InterfaceManager.obj | retail, string-set bridge, high
-FUN_00718c90::FUN_00718c90()
+SystemColorManager_View::SystemColorManager_View()
 {
     m_uiFormCount = 1;
-    SystemColorManager_Add("HUDMain", 0xff, 0xb6, 0x42, &g_011d8ad4, 1);
+    SystemColorManager_Add("HUDMain", 0xff, 0xb6, 0x42, &uHUDColor, 1);
     AddColor("HUDAlt", 0xff, 0x43, 0x2a, 2);
     AddColor("Terminal", 0x21, 0xe7, 0x79, 3);
-    SystemColorManager_Add("Pipboy", 0xff, 0xb6, 0x42, &g_011d8ae4, 4);
+    SystemColorManager_Add("Pipboy", 0xff, 0xb6, 0x42, &uPipboyColor, 4);
     AddColor("MainMenu", 0xff, 0xb6, 0x42, -1);
     AddColor("System", 0xff, 0xb6, 0x42, -1);
 }
 
 class TileMenu;
-namespace fnv_0070f6e0 {
+namespace fnv_HandleGamepadButton {
 struct MenuValueDescriptor;
-struct FUN_0070f6e0_shell : public InterfaceManager
+struct HandleGamepadButton_Class : public InterfaceManager
 {
     void HandleGamepadButton(int);
 };
@@ -5142,7 +5157,7 @@ void __cdecl ClearGamepadButton(int button);
 
 // Routes a gamepad button through the frontmost menu and active tile, updating focus, firing clicks, and adjusting the pick list index.
 // @fnv 0x0070f6e0
-void FUN_0070f6e0_shell::HandleGamepadButton(int aiButton)
+void HandleGamepadButton_Class::HandleGamepadButton(int aiButton)
 {
     Tile* pmenutile;
     Menu* pmenu;
@@ -5380,22 +5395,23 @@ void FUN_0070f6e0_shell::HandleGamepadButton(int aiButton)
         ((IMGamepad*)this)->ClearMenuInput();
     }
 }
-}  // namespace fnv_0070f6e0
+}  // namespace fnv_HandleGamepadButton
 
 struct M788
 {
-    void __thiscall FUN_004ed900(void);
+    void __thiscall RemoveAll_004ed900(void);
 };
-extern M788 DAT_011f3324;
+extern M788 g_kRemovedTiles_011f3324;
 
 // @fnv 0x0070aca0
 // src: COMMUNITY 0x0070aca0
 void __cdecl Tile_FreeMaybePostUpdateList()
 {
-    DAT_011f3324.FUN_004ed900();
+    g_kRemovedTiles_011f3324.RemoveAll_004ed900();
 }
 
 // @fnv 0x0070b5d0
+// src: XBOX_RETAIL_PDB 0x0070b5d0
 // pdb: TileImage::TileImage | InterfaceManager.obj | retail, upstream name already matches, high
 TileImage::TileImage() : spTexture(0), spTSP(0)
 {
@@ -5413,6 +5429,7 @@ const char* __thiscall TileImage::GetImageTag()
 
 
 // @fnv 0x0070b7f0
+// src: XBOX_DEBUG_PDB 0x0070b7f0
 // pdb: StatsMenu::SetCurrentTab | InterfaceManager.obj | debug, object-file gap fill, medium
 // pdb params: acTab
 void __thiscall StatsMenu::SetCurrentPageFromChar(char acPage)
@@ -5420,22 +5437,22 @@ void __thiscall StatsMenu::SetCurrentPageFromChar(char acPage)
     SetCurrentPage((StatsMenu::Page)acPage);
 }
 
-extern unsigned char DAT_011dea2f;
+extern unsigned char g_bOpenConsole;
 
 // @fnv 0x0070ed10
 // src: COMMUNITY 0x0070ed10
 unsigned char __cdecl TESMain_GetOpenConsole()
 {
-    return DAT_011dea2f;
+    return g_bOpenConsole;
 }
 
-extern unsigned char DAT_011dea2f;
+extern unsigned char g_bOpenConsole;
 
 // @fnv 0x0070ed20
 // src: COMMUNITY 0x0070ed20
 void TESMain_SetOpenConsole(unsigned char value)
 {
-    DAT_011dea2f = value;
+    g_bOpenConsole = value;
 }
 
 // @fnv 0x0070ede0
@@ -5445,18 +5462,18 @@ int __cdecl StartMenu_GetClassStatic()
     return 0x3f5;
 }
 
-struct FUN_00711d60Class
+struct GetByteAtOffset1B50_Class
 {
     char GetByteAtOffset1B50();
 };
 
 // @fnv 0x00711d60
-char FUN_00711d60Class::GetByteAtOffset1B50()
+char GetByteAtOffset1B50_Class::GetByteAtOffset1B50()
 {
     return *(char*)((char*)this + 0x1b50);
 }
 
-struct FUN_00711e00_StandIn
+struct Controls_IsMouseInBackground_Class
 {
     int mPad;
     int mFlags;
@@ -5465,12 +5482,12 @@ struct FUN_00711e00_StandIn
 
 // @fnv 0x00711e00
 // src: COMMUNITY 0x00711e00
-bool FUN_00711e00_StandIn::Controls_IsMouseInBackground()
+bool Controls_IsMouseInBackground_Class::Controls_IsMouseInBackground()
 {
     return (mFlags & 8) != 0;
 }
 
-struct FUN_00712420_Class
+struct ImageSpaceEffectMenuBG_SetBlendValue_Class
 {
     void ImageSpaceEffectMenuBG_SetBlendValue(float value);
 };
@@ -5478,7 +5495,7 @@ struct FUN_00712420_Class
 // If the byte flag at offset 0x60 is set, stores value into the float at offset 0x5c.
 // @fnv 0x00712420
 // src: COMMUNITY 0x00712420
-void FUN_00712420_Class::ImageSpaceEffectMenuBG_SetBlendValue(float value)
+void ImageSpaceEffectMenuBG_SetBlendValue_Class::ImageSpaceEffectMenuBG_SetBlendValue(float value)
 {
     if (*(unsigned char*)((char*)this + 0x60))
     {
@@ -5495,75 +5512,75 @@ void Tile_ResetUpdateCount()
     renderUpdateCount = 0;
 }
 
-extern int DAT_011f3330;
+extern int g_kTileLock;
 
 // @fnv 0x00713d70
 // src: XBOX_PDB 0x00713d70
 int* Tile_GetTileUpdateAllCriticalSectionLock()
 {
-    return &DAT_011f3330;
+    return &g_kTileLock;
 }
 
-struct GlobalObject_008c71d0;
-extern GlobalObject_008c71d0 g_011dfa50;
+struct AILinearTaskThreadManager_GlobalObject;
+extern AILinearTaskThreadManager_GlobalObject g_kLinearTaskThreadManager;
 
 // @fnv 0x00713d80
-// src: COMMUNITY 0x00713d80
+// src: XBOX_RETAIL_PDB 0x00713d80
 // pdb: Main::OnIdle_DoInterfaceIdle | Main.obj | retail, call graph, medium
-GlobalObject_008c71d0* AILinearTaskThreadManager_GetSingleton()
+AILinearTaskThreadManager_GlobalObject* AILinearTaskThreadManager_GetSingleton()
 {
-    return &g_011dfa50;
+    return &g_kLinearTaskThreadManager;
 }
 
-extern unsigned char DAT_011dfa19;
+extern unsigned char g_bAILinearTaskThreadsStarted;
 
 // @fnv 0x00713d90
 // src: XBOX_PDB 0x00713d90
 unsigned char AILinearTaskThreadManager_QRunningThreads()
 {
-    return DAT_011dfa19;
+    return g_bAILinearTaskThreadsStarted;
 }
 
-extern "C" unsigned char* DAT_011f5b04;
+extern "C" unsigned char* g_pParallelUpdateTaskManager;
 
-struct FUN_00714930
+struct NiSemaphore
 {
     int __thiscall Get();
 };
 
-// Returns the result of Get() on the object at offset 0x190 of DAT_011f5b04, or 0 if DAT_011f5b04 is null.
+// Returns the result of Get() on the object at offset 0x190 of g_pParallelUpdateTaskManager, or 0 if g_pParallelUpdateTaskManager is null.
 // @fnv 0x00714900
-// src: COMMUNITY 0x00714900
+// src: XBOX_RETAIL_PDB 0x00714900
 // pdb: NiParallelUpdateTaskManager::SignalRenderSema | InterfaceManager.obj | retail, upstream name already matches, high
 int __cdecl NiParallelUpdateTaskManager_SignalRenderSema()
 {
-    if (DAT_011f5b04)
-        return ((FUN_00714930*)(DAT_011f5b04 + 0x190))->Get();
+    if (g_pParallelUpdateTaskManager)
+        return ((NiSemaphore*)(g_pParallelUpdateTaskManager + 0x190))->Get();
     return 0;
 }
 
-extern unsigned char DAT_011f5b08;
+extern unsigned char g_bDeferUpdateTaskRelease;
 
 // @fnv 0x007149f0
 // src: COMMUNITY 0x007149f0
 void NiParallelUpdateTaskManager_End()
 {
-    DAT_011f5b08 = 1;
+    g_bDeferUpdateTaskRelease = 1;
 }
 
-struct FUN_00714d70
+struct SetField_Class
 {
     int m_field_0xf0;
     void SetField(int value);
 };
 // @fnv 0x00714d70
-void FUN_00714d70::SetField(int value)
+void SetField_Class::SetField(int value)
 {
     *(int*)((char*)this + 0xf0) = value;
 }
 
-namespace fnv_00714d90 {
-struct FUN_00714d90_shell : public InterfaceManager
+namespace fnv_AddToEnterStack {
+struct AddToEnterStack_Class : public InterfaceManager
 {
     int PushMenuStackEntry(int);
 };
@@ -5576,10 +5593,11 @@ struct S4
 void _FNV_Warning(const char*);
 
 // @fnv 0x00714d90
+// src: XBOX_DEBUG_PDB 0x00714d90
 // pdb: InterfaceManager::AddToEnterStack | InterfaceManager.obj | debug, unique string literal, high
 // pdb params: aiID
 // pdb locals: a, itemp1, itemp2
-int FUN_00714d90_shell::PushMenuStackEntry(int aiID)
+int AddToEnterStack_Class::PushMenuStackEntry(int aiID)
 {
     int a;
     if (aiID == 3)
@@ -5627,56 +5645,56 @@ int FUN_00714d90_shell::PushMenuStackEntry(int aiID)
     }
     return a;
 }
-}  // namespace fnv_00714d90
+}  // namespace fnv_AddToEnterStack
 
-namespace fnv_00715e00 {
-struct S0042fa20
+namespace fnv_SetTileValues {
+struct NavMeshPtr_View
 {
-    S0042fa20* ProcessAndReturnValue_0045ce80(int);
+    NavMeshPtr_View* SetValue_0045ce80(int);
 };
 
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
 };
-extern GlobalObject_0045cfe0 g_011d8bd8;
-extern GlobalObject_0045cfe0 g_011d8bf0;
+extern ConstructIntSetting_GlobalObject iSafeZoneX;
+extern ConstructIntSetting_GlobalObject iSafeZoneY;
 float __cdecl InterfaceManager_GetScreenHeight(void);
 float __cdecl InterfaceManager_GetScreenSafeX();
 float __cdecl InterfaceManager_GetScreenSafeY();
 
-struct FUN_00715e00_t
+struct SetTileValues_Class
 {
     void SetTileValues(int aiWidth, int aiHeight);
 };
 
-// If aiWidth is positive, calls FUN_0045ce80 on g_011d8bd8 and on g_011d8bf0 (with aiHeight or aiWidth), then sets four tile values on the tile at this+0x9c.
+// If aiWidth is positive, calls SetValue on iSafeZoneX and on iSafeZoneY (with aiHeight or aiWidth), then sets four tile values on the tile at this+0x9c.
 // @fnv 0x00715e00
 // pdb: InterfaceManager::ResetPipboy | InterfaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to InterfaceManager::UpdateScreenShape
-void FUN_00715e00_t::SetTileValues(int aiWidth, int aiHeight)
+void SetTileValues_Class::SetTileValues(int aiWidth, int aiHeight)
 {
     if (aiWidth > 0)
     {
-        ((S0042fa20*)&g_011d8bd8)->ProcessAndReturnValue_0045ce80(aiWidth);
+        ((NavMeshPtr_View*)&iSafeZoneX)->SetValue_0045ce80(aiWidth);
         if (aiHeight > 0)
-            ((S0042fa20*)&g_011d8bf0)->ProcessAndReturnValue_0045ce80(aiHeight);
+            ((NavMeshPtr_View*)&iSafeZoneY)->SetValue_0045ce80(aiHeight);
         else
-            ((S0042fa20*)&g_011d8bf0)->ProcessAndReturnValue_0045ce80(aiWidth);
+            ((NavMeshPtr_View*)&iSafeZoneY)->SetValue_0045ce80(aiWidth);
     }
     ((Tile*)*(Tile**)((char*)this + 0x9c))->Set(0xfc0, InterfaceManager_GetScreenSafeX(), true);
     ((Tile*)*(Tile**)((char*)this + 0x9c))->Set(0xfbf, InterfaceManager_GetScreenSafeY(), true);
     ((Tile*)*(Tile**)((char*)this + 0x9c))->Set(0xfb1, InterfaceManager::UpdateInterfaceState(), true);
     ((Tile*)*(Tile**)((char*)this + 0x9c))->Set(0xfb0, InterfaceManager_GetScreenHeight(), true);
 }
-}  // namespace fnv_00715e00
+}  // namespace fnv_SetTileValues
 
-namespace fnv_00716320 {
+namespace fnv_UpdateNodeTimers {
 // Exe 0x00716320: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct InterfacemanagerOffset08View
 {
     unsigned int GetFlags();
 };
-struct Twin_0084d030
+struct BSPerformanceTimer_Twin
 {
     float GetStoredFloatValue();
 };
@@ -5687,28 +5705,28 @@ struct ArrSIH
 struct TimeGlobal
 {
 };
-extern ArrSIH DAT_011f2250;
+extern ArrSIH actorVats_011f2250;
 extern TimeGlobal g_timeGlobal;
 float __cdecl BSMIN(float, float);
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl PrjMax_00404010(float, float);
 
-struct FUN_00716320_Node
+struct UpdateNodeTimers_Node
 {
     int iKey;
     float fTimeOffset;
     float fDuration;
-    FUN_00716320_Node* pNext;
-    FUN_00716320_Node* pPrev;
+    UpdateNodeTimers_Node* pNext;
+    UpdateNodeTimers_Node* pPrev;
 };
-struct FUN_00716320_List
+struct UpdateNodeTimers_List
 {
     int iUnk00;
     int iUnk04;
     int iUnk08;
-    FUN_00716320_Node* pHead;
-    FUN_00716320_Node* pTail;
+    UpdateNodeTimers_Node* pHead;
+    UpdateNodeTimers_Node* pTail;
 };
-struct FUN_00716320_shell
+struct UpdateNodeTimers_Class
 {
     void UpdateNodeTimers();
 };
@@ -5716,24 +5734,24 @@ struct FUN_00716320_shell
 // @fnv 0x00716320
 // pdb: InterfaceManager::UpdateAllTimers | InterfaceManager.obj | debug, object-file run extension, low
 // pdb locals: ptimer, pnext
-void FUN_00716320_shell::UpdateNodeTimers()
+void UpdateNodeTimers_Class::UpdateNodeTimers()
 {
-    FUN_00716320_Node* pNode = (*(FUN_00716320_List**)((char*)this + 0x164))->pTail;
+    UpdateNodeTimers_Node* pNode = (*(UpdateNodeTimers_List**)((char*)this + 0x164))->pTail;
     while (pNode)
     {
-        if (((InterfacemanagerOffset08View*)&DAT_011f2250)->GetFlags() == 4)
+        if (((InterfacemanagerOffset08View*)&actorVats_011f2250)->GetFlags() == 4)
             pNode->fTimeOffset +=
-                ((Twin_0084d030*)&g_timeGlobal)->GetStoredFloatValue() / hkpCharacterContext::GetReferenceTimeStep();
+                ((BSPerformanceTimer_Twin*)&g_timeGlobal)->GetStoredFloatValue() / hkpCharacterContext::GetReferenceTimeStep();
         else
-            pNode->fTimeOffset += ((Twin_0084d030*)&g_timeGlobal)->GetStoredFloatValue();
-        if (BSMAX_00404010(0.0f, BSMIN(1.0f, pNode->fTimeOffset / pNode->fDuration)) == 1.0)
+            pNode->fTimeOffset += ((BSPerformanceTimer_Twin*)&g_timeGlobal)->GetStoredFloatValue();
+        if (PrjMax_00404010(0.0f, BSMIN(1.0f, pNode->fTimeOffset / pNode->fDuration)) == 1.0)
         {
-            FUN_00716320_Node* pPrev = pNode->pPrev;
+            UpdateNodeTimers_Node* pPrev = pNode->pPrev;
             pNode->pNext->pPrev = pPrev;
             if (pPrev)
                 pPrev->pNext = pNode->pNext;
             if (!pPrev)
-                (*(FUN_00716320_List**)((char*)InterfaceManager_GetSingleton() + 0x164))->pHead = pNode->pNext;
+                (*(UpdateNodeTimers_List**)((char*)InterfaceManager_GetSingleton() + 0x164))->pHead = pNode->pNext;
             delete pNode;
             pNode = pPrev;
         }
@@ -5741,31 +5759,31 @@ void FUN_00716320_shell::UpdateNodeTimers()
             pNode = pNode->pPrev;
     }
 }
-}  // namespace fnv_00716320
+}  // namespace fnv_UpdateNodeTimers
 
-namespace fnv_007164c0 {
+namespace fnv_NewTimer {
 
-struct FUN_0070a8a0
+struct XUserInterface_View
 {
     int iKey;
     int iUnk04;
     float fValue;
-    FUN_0070a8a0* pNext;
-    FUN_0070a8a0* pPrev;
-    FUN_0070a8a0();
+    XUserInterface_View* pNext;
+    XUserInterface_View* pPrev;
+    XUserInterface_View();
 };
-struct FUN_007164c0_List
+struct InterfaceManager_List
 {
     int iUnk00;
     int iUnk04;
     int iUnk08;
-    FUN_0070a8a0* pHead;
+    XUserInterface_View* pHead;
 };
 void __cdecl InterfaceManager_ClearTimer(int);
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl PrjMax_00404010(float, float);
 
 // @fnv 0x007164c0
-// src: XBOX_PDB 0x007164c0
+// src: XBOX_RETAIL_PDB 0x007164c0
 // pdb: InterfaceManager::NewTimer | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: apIndex, afSecs
 // pdb locals: pnew, tempMemContext
@@ -5774,43 +5792,43 @@ void InterfaceManager_NewTimer(int apIndex, float afSecs)
     AutoMemHelper MemContext(13, true,
                              "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Interface\\InterfaceManager.cpp", 5210);
     InterfaceManager_ClearTimer(apIndex);
-    FUN_0070a8a0* pEntry7 = new FUN_0070a8a0;
+    XUserInterface_View* pEntry7 = new XUserInterface_View;
     pEntry7->iKey = apIndex;
-    pEntry7->fValue = BSMAX_00404010(afSecs, 0.0f);
-    pEntry7->pNext = (*(FUN_007164c0_List**)((char*)InterfaceManager_GetSingleton() + 0x164))->pHead;
-    (*(FUN_007164c0_List**)((char*)InterfaceManager_GetSingleton() + 0x164))->pHead->pPrev = pEntry7;
-    (*(FUN_007164c0_List**)((char*)InterfaceManager_GetSingleton() + 0x164))->pHead = pEntry7;
+    pEntry7->fValue = PrjMax_00404010(afSecs, 0.0f);
+    pEntry7->pNext = (*(InterfaceManager_List**)((char*)InterfaceManager_GetSingleton() + 0x164))->pHead;
+    (*(InterfaceManager_List**)((char*)InterfaceManager_GetSingleton() + 0x164))->pHead->pPrev = pEntry7;
+    (*(InterfaceManager_List**)((char*)InterfaceManager_GetSingleton() + 0x164))->pHead = pEntry7;
 }
-}  // namespace fnv_007164c0
+}  // namespace fnv_NewTimer
 
-namespace fnv_00716730 {
+namespace fnv_GetRepeatingKey {
 
 
 struct TimeGlobal
 {
 };
-struct GlobalObject_0044f440
+struct ConstructRegisteredFloatSetting_GlobalObject
 {
 };
 extern TimeGlobal g_timeGlobal;
-extern GlobalObject_0044f440 g_011d8b38;
-extern GlobalObject_0044f440 g_011d8b88;
+extern ConstructRegisteredFloatSetting_GlobalObject fKeyRepeatTime;
+extern ConstructRegisteredFloatSetting_GlobalObject fKeyRepeatInterval;
 
-struct FUN_00716730_t : public InterfaceManager
+struct GetRepeatingKey_Class : public InterfaceManager
 {
     int GetShouldKeyBeRepeated(float afScale);
 };
 
 // @fnv 0x00716730
-// src: COMMUNITY 0x00716730
+// src: XBOX_DEBUG_PDB 0x00716730
 // pdb: InterfaceManager::GetRepeatingKey | InterfaceManager.obj | debug, object-file gap fill, medium
 // pdb params: afSpeedMod
 // pdb locals: uCurTime, breleased
-int FUN_00716730_t::GetShouldKeyBeRepeated(float afScale)
+int GetRepeatingKey_Class::GetShouldKeyBeRepeated(float afScale)
 {
     bool bReset;
     unsigned int uiSection = ((AnimIdle*)&g_timeGlobal)->GetSection();
-    if (*((Setting*)&g_011d8b38)->Float() < 0.0)
+    if (*((Setting*)&fKeyRepeatTime)->Float() < 0.0)
         return 0;
     bReset = false;
     if (*(int*)((char*)this + 0x150) == 0x80000001 &&
@@ -5832,7 +5850,7 @@ int FUN_00716730_t::GetShouldKeyBeRepeated(float afScale)
     }
     if (*(unsigned int*)((char*)this + 0x158) == 0)
     {
-        if ((double)(uiSection - *(unsigned int*)((char*)this + 0x154)) < *((Setting*)&g_011d8b38)->Float())
+        if ((double)(uiSection - *(unsigned int*)((char*)this + 0x154)) < *((Setting*)&fKeyRepeatTime)->Float())
             return 0;
         else
         {
@@ -5842,7 +5860,7 @@ int FUN_00716730_t::GetShouldKeyBeRepeated(float afScale)
     }
     else
     {
-        if ((double)(uiSection - *(unsigned int*)((char*)this + 0x158)) < *((Setting*)&g_011d8b88)->Float() / afScale)
+        if ((double)(uiSection - *(unsigned int*)((char*)this + 0x158)) < *((Setting*)&fKeyRepeatInterval)->Float() / afScale)
             return 0;
         else
         {
@@ -5851,9 +5869,9 @@ int FUN_00716730_t::GetShouldKeyBeRepeated(float afScale)
         }
     }
 }
-}  // namespace fnv_00716730
+}  // namespace fnv_GetRepeatingKey
 
-namespace fnv_007170a0 {
+namespace fnv_GetDisplayText {
 
 
 struct Flt
@@ -5861,7 +5879,7 @@ struct Flt
     operator unsigned int() const;
 };
 void ourStrcpy(char*, const char*);
-extern const char g_011d31e0_arg1[];
+extern const char sSpace_default[];
 
 struct TextEditString
 {
@@ -5904,22 +5922,22 @@ const char* TextEditString::GetDisplayText()
         }
         kDisplayText = acBuffer;
         if (((::BSStringT<char>*)&kDisplayText)->Length() == 0)
-            kDisplayText = g_011d31e0_arg1;
+            kDisplayText = sSpace_default;
         return (const char*)(unsigned int)*(Flt*)&kDisplayText;
     }
 }
-}  // namespace fnv_007170a0
+}  // namespace fnv_GetDisplayText
 
-extern int DAT_011a0190;
+extern int g_iInventoryMenuHeight;
 
 // @fnv 0x00717890
 // src: COMMUNITY 0x00717890
 int InventoryMenu_GetHeight()
 {
-    return DAT_011a0190;
+    return g_iInventoryMenuHeight;
 }
 
-namespace fnv_007187a0 {
+namespace fnv_PackFlags {
 struct TutorialState
 {
     unsigned int InterfaceManager_TutorialManager_GetSaveLoadSize();
@@ -5927,7 +5945,7 @@ struct TutorialState
     void PackFlags(unsigned char* apFlags);
 };
 
-// Packs the results of FUN_00718840 for indices i*8+j (skipping 41) into one bitmask byte per element of apFlags.
+// Packs the results of InterfaceManager_TutorialManager_HasBeenShown for indices i*8+j (skipping 41) into one bitmask byte per element of apFlags.
 // @fnv 0x007187a0
 // pdb: InterfaceManager::TutorialManager::Load | InterfaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to InterfaceManager::TutorialManager::Save
@@ -5952,7 +5970,7 @@ void TutorialState::PackFlags(unsigned char* apFlags)
         apFlags[i] = cFlags;
     }
 }
-}  // namespace fnv_007187a0
+}  // namespace fnv_PackFlags
 
 // @fnv 0x007189c0
 // src: XBOX_PDB 0x007189c0
@@ -6008,22 +6026,22 @@ void UnpackBytes(unsigned int auiPacked, unsigned int* puiByte3, unsigned int* p
     *puiByte0 = auiPacked & 0xff;
 }
 
-namespace fnv_0071d380 {
+namespace fnv_ScrollBy {
 // Exe 0x0071d380: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct InterfacemanagerOffset08View
 {
     unsigned int GetFlags();
 };
-struct GlobalObject2_0040c150
+struct SettingT_GameSettingCollection_GlobalObject2
 {
     int* Int();
 };
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
 };
-extern GlobalObject_0045cfe0 g_011d8cfc;
+extern ConstructIntSetting_GlobalObject iConsoleVisibleLines;
 
-struct FUN_0071d380_t
+struct MenuConsole
 {
     void MenuConsole_ScrollBy(int aiNumLines);
 };
@@ -6034,36 +6052,36 @@ struct FUN_0071d380_t
 // pdb: MenuConsole::ScrollBy | MenuConsole.obj | debug, call graph (shared callers), high
 // pdb params: aiNumLines
 // pdb locals: ilast_line, ifirst_line
-void FUN_0071d380_t::MenuConsole_ScrollBy(int aiNumLines)
+void MenuConsole::MenuConsole_ScrollBy(int aiNumLines)
 {
     int iIndex = *(int*)((char*)this + 0x24) + aiNumLines;
     if (iIndex > (int)((InterfacemanagerOffset08View*)((char*)this + 4))->GetFlags())
         iIndex = ((InterfacemanagerOffset08View*)((char*)this + 4))->GetFlags();
-    int iTop = iIndex - *((GlobalObject2_0040c150*)&g_011d8cfc)->Int();
+    int iTop = iIndex - *((SettingT_GameSettingCollection_GlobalObject2*)&iConsoleVisibleLines)->Int();
     if (iTop <= 0)
-        iIndex = *((GlobalObject2_0040c150*)&g_011d8cfc)->Int();
+        iIndex = *((SettingT_GameSettingCollection_GlobalObject2*)&iConsoleVisibleLines)->Int();
     if (iIndex > (int)((InterfacemanagerOffset08View*)((char*)this + 4))->GetFlags())
         iIndex = ((InterfacemanagerOffset08View*)((char*)this + 4))->GetFlags();
     *(int*)((char*)this + 0x24) = iIndex;
 }
-}  // namespace fnv_0071d380
+}  // namespace fnv_ScrollBy
 
-namespace fnv_007e6620 {
+namespace fnv_HandleTileClick {
 
 
-struct FUN_007e6620_Button
+struct HandleTileClick_Button
 {
     bool GetByteAtOffset33();
     void TextEditMenu_Data_HandleKey(int);
 };
-struct FUN_007e6620_t : public Menu
+struct HandleTileClick_Class : public Menu
 {
-    void ProcessState_007e6700();
+    void RefreshEnteredText();
     bool HandleTileClick(int aiTileID);
 };
 
 // @fnv 0x007e6620
-bool FUN_007e6620_t::HandleTileClick(int aiTileID)
+bool HandleTileClick_Class::HandleTileClick(int aiTileID)
 {
     if (aiTileID == 0x80000008)
     {
@@ -6077,19 +6095,19 @@ bool FUN_007e6620_t::HandleTileClick(int aiTileID)
     }
     else
     {
-        if (((FUN_007e6620_Button*)((char*)this + 0x34))->GetByteAtOffset33())
+        if (((HandleTileClick_Button*)((char*)this + 0x34))->GetByteAtOffset33())
         {
-            ((FUN_007e6620_Button*)((char*)this + 0x34))->TextEditMenu_Data_HandleKey(aiTileID);
-            ProcessState_007e6700();
+            ((HandleTileClick_Button*)((char*)this + 0x34))->TextEditMenu_Data_HandleKey(aiTileID);
+            RefreshEnteredText();
             return true;
         }
         else
             return false;
     }
 }
-}  // namespace fnv_007e6620
+}  // namespace fnv_HandleTileClick
 
-namespace fnv_00ad8510 {
+namespace fnv_PauseAllOfType {
 struct InterfaceAudioManagerAccess : ::BSAudioManager {
     static InterfaceAudioManagerAccess& GetRandomGenerator();
     void BSAudioManager_PauseAllOfType(unsigned int, unsigned char);
@@ -6111,14 +6129,14 @@ void InterfaceAudioManagerAccess::BSAudioManager_PauseAllOfType(unsigned int aiT
 }
 
 // @fnv 0x00ad8510
-// src: COMMUNITY 0x00ad8510
+// src: XBOX_RETAIL_PDB 0x00ad8510
 // pdb: BSAudio::PauseAllOfType | BSAudio.obj | retail, upstream name already matches, high
 // pdb params: aiType, abExactMatch
 void InterfaceAudioManagerAccess::BSAudio_PauseAllOfType(unsigned int aiType, unsigned char abExactMatch)
 {
     InterfaceAudioManagerAccess::GetRandomGenerator().BSAudioManager_PauseAllOfType(aiType, abExactMatch);
 }
-}  // namespace fnv_00ad8510
+}  // namespace fnv_PauseAllOfType
 
 
 // Calls ResetSystemUtility(1) on the BSSystemUtility singleton if set, then clears the singleton pointer.
@@ -6140,7 +6158,7 @@ void __cdecl ResetSystemUtility()
     BSSystemUtility::ms_pSystemUtility = 0;
 }
 
-namespace fnv_0070bbe0 {
+namespace fnv_PauseWorldVoices {
 struct InterfaceAudioForwardAccess : BSAudio
 {
     void BSAudio_PauseAllOfType(int, int);
@@ -6148,46 +6166,47 @@ struct InterfaceAudioForwardAccess : BSAudio
 };
 
 // @fnv 0x0070bbe0
-// src: COMMUNITY 0x0070bbe0
+// src: XBOX_DEBUG_PDB 0x0070bbe0
 // pdb: BSAudio::PauseWorldVoices | InterfaceManager.obj | debug, upstream name already matches, high
 void InterfaceAudioForwardAccess::BSAudio_PauseWorldVoices()
 {
     BSAudio_PauseAllOfType(6, 1);
 }
-}  // namespace fnv_0070bbe0
+}  // namespace fnv_PauseWorldVoices
 
-namespace fnv_00711dc0 {
+namespace fnv_GetFloat {
 
 
-extern Setting g_011f360c;
+extern Setting fForegroundMouseAccelTop;
 
-struct FUN_00711dc0
+struct Tile_View
 {
     float __thiscall GetFloat();
 };
 
 // @fnv 0x00711dc0
+// src: XBOX_RETAIL_PDB 0x00711dc0
 // pdb: Tile::GetFloat | Tile.obj | retail, upstream name already matches, high
 // pdb params: aiTrait
 // pdb locals: pvalue
-float __thiscall FUN_00711dc0::GetFloat()
+float __thiscall Tile_View::GetFloat()
 {
-    return *g_011f360c.Float();
+    return *fForegroundMouseAccelTop.Float();
 }
-}  // namespace fnv_00711dc0
+}  // namespace fnv_GetFloat
 
-struct FUN_007123d0_class
+struct SetByteAtOffset60_Class
 {
     void SetByteAtOffset60(unsigned char param_1);
 };
 
 // @fnv 0x007123d0
-void FUN_007123d0_class::SetByteAtOffset60(unsigned char aucValue)
+void SetByteAtOffset60_Class::SetByteAtOffset60(unsigned char aucValue)
 {
     *reinterpret_cast<unsigned char*>((char*)this + 0x60) = aucValue;
 }
 
-struct FUN_007185e0_class
+struct SetFlag2_Class
 {
     int m_data[0x29];
     int& operator[](int index)
@@ -6199,7 +6218,7 @@ struct FUN_007185e0_class
 
 // If index is within 0x29, clears bit 0 and sets bit 1 of m_data[index] and returns true; otherwise returns false.
 // @fnv 0x007185e0
-bool FUN_007185e0_class::SetFlag2(int index)
+bool SetFlag2_Class::SetFlag2(int index)
 {
     if (index >= 0 && index < 0x29)
     {
@@ -6213,7 +6232,7 @@ bool FUN_007185e0_class::SetFlag2(int index)
 
 char __fastcall GetByteAtOffset33(char*);
 void __fastcall ToggleFlagOnInterval(char*);
-void __fastcall ProcessState_007e6700(void*);
+void __fastcall RefreshEnteredText(void*);
 
 
 // @fnv 0x007e65f0
@@ -6223,7 +6242,7 @@ void InterfaceTextEditAccess::TextEditMenu_Update()
     if ((unsigned char)GetByteAtOffset33((char*)this + 0x34))
     {
         ToggleFlagOnInterval((char*)this + 0x34);
-        ::ProcessState_007e6700(this);
+        ::RefreshEnteredText(this);
     }
 }
 
@@ -6236,7 +6255,7 @@ NiPoint3& InterfacePlayerAccess::CopyPosition(NiPoint3& akDest)
     return akDest;
 }
 
-struct FUN_0070ec20_class
+struct Controls_RemoveKeybind_Class
 {
     void __thiscall Controls_RemoveKeybind(int a, int b);
 };
@@ -6244,31 +6263,32 @@ struct FUN_0070ec20_class
 // Sets the byte at this + a + b*0x1c + 0x1b94 to 0xff.
 // @fnv 0x0070ec20
 // src: COMMUNITY 0x0070ec20
-void __thiscall FUN_0070ec20_class::Controls_RemoveKeybind(int a, int b)
+void __thiscall Controls_RemoveKeybind_Class::Controls_RemoveKeybind(int a, int b)
 {
     ((unsigned char*)this)[a + b * 0x1c + 0x1b94] = 0xff;
 }
 
 extern "C" long __ftol2_sse(float);
 
-struct FUN_0070ec70_class
+struct InterfaceManager_GetMouseWheel_Class
 {
     long InterfaceManager_GetMouseWheel();
 };
 
 // @fnv 0x0070ec70
 // src: XBOX_PDB 0x0070ec70
-long FUN_0070ec70_class::InterfaceManager_GetMouseWheel()
+long InterfaceManager_GetMouseWheel_Class::InterfaceManager_GetMouseWheel()
 {
     return (long)*((float*)((char*)this + 0x44));
 }
 
-namespace fnv_0070ecb0 {
+namespace fnv_GetScreenAspect {
 float __cdecl InterfaceManager_GetRealScreenHeight(void);
 float __cdecl InterfaceManager_GetScreenHeight(void);
 
-// Calls FUN_00706e20 and divides its result by the value returned by FUN_00715da0, returning the quotient as a float.
+// Calls GetRealScreenHeight and divides its result by the value returned by GetScreenHeight, returning the quotient as a float.
 // @fnv 0x0070ecb0
+// src: XBOX_DEBUG_PDB 0x0070ecb0
 // pdb: InterfaceManager::GetScreenAspect | InterfaceManager.obj | debug, call graph, medium
 float __cdecl GetRatio(void)
 {
@@ -6276,7 +6296,7 @@ float __cdecl GetRatio(void)
     float fResult = dTemp8 / InterfaceManager_GetScreenHeight();
     return fResult;
 }
-}  // namespace fnv_0070ecb0
+}  // namespace fnv_GetScreenAspect
 
 
 // @fnv 0x0070f670
@@ -6285,7 +6305,7 @@ bool InterfaceHudAccess::GetVisible()
     return HKWheel.GetVisible();
 }
 
-struct FUN_0070f690_Class
+struct HandleCallbackOrStore_Class
 {
     unsigned char pad_4bc[0x4bc];
     int m_4bc;
@@ -6295,7 +6315,7 @@ struct FUN_0070f690_Class
 
 // If m_4bc is 0 and arg is set, calls arg as a function; if m_4bc is 3, sets m_4bc to 4 and stores arg in m_4c0.
 // @fnv 0x0070f690
-void FUN_0070f690_Class::HandleCallbackOrStore(void* apCallback)
+void HandleCallbackOrStore_Class::HandleCallbackOrStore(void* apCallback)
 {
     if (m_4bc == 0 && apCallback)
         ((void (*)())apCallback)();
@@ -6306,7 +6326,7 @@ void FUN_0070f690_Class::HandleCallbackOrStore(void* apCallback)
     }
 }
 
-namespace fnv_007182b0 {
+namespace fnv_QueueRenderedMenuDelete {
 struct M788
 {
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(void*);
@@ -6316,98 +6336,100 @@ struct ATM
     void QueryPerformanceCounter(int);
     void WaitForTasksDuringRendering();
 };
-struct GlobalObject_0048f200 : M788
+struct ConstructStringPointerList_GlobalObject : M788
 {
 };
-extern GlobalObject_0048f200 g_011d8b2c;
-extern ATM g_011d8c18;
+extern ConstructStringPointerList_GlobalObject g_kRenderedMenuDeleteList;
+extern ATM g_kInterfaceTaskManager;
 
 // @fnv 0x007182b0
-// src: XBOX_PDB 0x007182b0
+// src: XBOX_DEBUG_PDB 0x007182b0
 // pdb: QueueRenderedMenuDelete | InterfaceManager.obj | debug, upstream name already matches, high
 // pdb params: pRenderedMenu
 void QueueRenderedMenuDelete(void* pRenderedMenu)
 {
-    g_011d8c18.QueryPerformanceCounter(0);
-    g_011d8b2c.NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(&pRenderedMenu);
-    g_011d8c18.WaitForTasksDuringRendering();
+    g_kInterfaceTaskManager.QueryPerformanceCounter(0);
+    g_kRenderedMenuDeleteList.NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(&pRenderedMenu);
+    g_kInterfaceTaskManager.WaitForTasksDuringRendering();
 }
-}  // namespace fnv_007182b0
+}  // namespace fnv_QueueRenderedMenuDelete
 
 void __cdecl _Deallocate(void*);
 
-struct FUN_0070a100_Class
+struct DeleteInterfaceManager_Class
 {
-    void FUN_0070a920();
-    void* FUN_0070a100(unsigned int flags);
+    void DestroyInterfaceManager_Class();
+    void* DeleteInterfaceManager(unsigned int flags);
 };
 
-// Calls FUN_0070a920, then deallocates this when flags has bit 0 set, and returns this.
+// Calls DestroyInterfaceManager_Class, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0070a100
+// src: GUESS 0x0070a100 (confidence: high)
 // pdb: InterfaceManager::`scalar deleting destructor' | InterfaceManager.obj | debug, object-file run extension, low
-void* FUN_0070a100_Class::FUN_0070a100(unsigned int flags)
+void* DeleteInterfaceManager_Class::DeleteInterfaceManager(unsigned int flags)
 {
-    FUN_0070a920();
+    DestroyInterfaceManager_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-namespace fnv_0070ad00 {
+namespace fnv_DeleteMenuConsole {
 extern "C" void __cdecl _Deallocate(void*);
 
-struct FUN_0070ad00_Class
+struct DeleteMenuConsole_Class
 {
-    void __thiscall FUN_0071b040();
-    void* __thiscall FUN_0070ad00(unsigned int flags);
+    void __thiscall DestroyMenuConsole_Class();
+    void* __thiscall DeleteMenuConsole(unsigned int flags);
 };
 
-// Calls FUN_0071b040, then frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls DestroyMenuConsole_Class, then frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x0070ad00
+// src: GUESS 0x0070ad00 (confidence: high)
 // pdb: MenuConsole::`scalar deleting destructor' | InterfaceManager.obj | debug, object-file run extension, low
-void* __thiscall FUN_0070ad00_Class::FUN_0070ad00(unsigned int flags)
+void* __thiscall DeleteMenuConsole_Class::DeleteMenuConsole(unsigned int flags)
 {
-    FUN_0071b040();
+    DestroyMenuConsole_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_0070ad00
+}  // namespace fnv_DeleteMenuConsole
 
-namespace fnv_0070ad80 {
+namespace fnv_DestroyIfFlagged {
 extern "C" void __cdecl _Deallocate(void*);
 
-struct FUN_0070ad80_Class
+struct DestroyIfFlagged_Class
 {
-    void __thiscall FUN_00631a50();
+    void __thiscall DestroyViewCaster_Class();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
 };
 
-// Calls FUN_00631a50, frees this via _Deallocate when flags has bit 0 set, and returns this.
+// Calls DestroyViewCaster_Class, frees this via _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x0070ad80
 // pdb: ViewCaster::`scalar deleting destructor' | InterfaceManager.obj | debug, object-file run extension, low
-void* __thiscall FUN_0070ad80_Class::DestroyIfFlagged(unsigned int flags)
+void* __thiscall DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00631a50();
+    DestroyViewCaster_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_0070ad80
+}  // namespace fnv_DestroyIfFlagged
 
-namespace fnv_0070b8f0 {
+namespace fnv_UpdateStartMenuState {
 
 
-struct FUN_00a237b0_cls
+struct Controls_ClearKeystrokes_Class
 {
     void Controls_ClearKeystrokes();
 };
 
-class GlobalObject_0040c150 : public StartMenu
+class Setting_GlobalObject : public StartMenu
 {
 };
-extern GlobalObject_0040c150 g_011d475c;
-struct FUN_0071d770_shell
+extern Setting_GlobalObject sCursorFilename;
+struct OnEnterMenuMode_Class
 {
     void MenuConsole_OnEnterMenuMode();
 };
@@ -6421,7 +6443,7 @@ struct InterfaceAudioForwardAccess : BSAudio
 void __fastcall BSAudio_UnPauseAnimationSounds(BSAudioManager*);
 bool __fastcall InterfaceManager_IsDebugTextVisible(void*);
 void __fastcall UpdateNodeTimers(InterfaceManager*);
-struct FUN_0070b8f0_shell
+struct UpdateStartMenuState_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -6492,11 +6514,11 @@ struct FUN_0070b8f0_shell
     bool m_ed;
     void UpdateStartMenuState();
 };
-// Advances the start menu state (3 to 5, 5 to 2), configures the tile and HUD, and toggles audio counters based on FUN_00644640.
+// Advances the start menu state (3 to 5, 5 to 2), configures the tile and HUD, and toggles audio counters based on InterfaceManager_IsDebugTextVisible.
 // @fnv 0x0070b8f0
 // pdb: InterfaceManager::PreIdleStuff | InterfaceManager.obj | debug, object-file run extension, low
 // pdb locals: tempMemContext, pcontrols, pmc
-void FUN_0070b8f0_shell::UpdateStartMenuState()
+void UpdateStartMenuState_Class::UpdateStartMenuState()
 {
     AutoMemHelper autoMem(0xd, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Interface\\InterfaceManager.cpp",
                           0x33a);
@@ -6504,14 +6526,14 @@ void FUN_0070b8f0_shell::UpdateStartMenuState()
     UpdateNodeTimers((InterfaceManager*)this);
     if (m_uiContentCount == 3 && !m_11)
     {
-        ((FUN_00a237b0_cls*)pInputManager)->Controls_ClearKeystrokes();
+        ((Controls_ClearKeystrokes_Class*)pInputManager)->Controls_ClearKeystrokes();
         m_uiContentCount = 5;
         if (!InterfaceManager_Has360Controller() || m_7d)
         {
             ((NiAVObject*)((Tile*)m_tile)->GetUnderlyingNode())->SetAppCulled(false);
             ((Tile*)m_tile)->Set(0xfa3, 1);
         }
-        ((Tile*)m_tile)->Set(0xfcc, ((const StartMenu&)g_011d475c).GetMenuTitle(), true);
+        ((Tile*)m_tile)->Set(0xfcc, ((const StartMenu&)sCursorFilename).GetMenuTitle(), true);
         ((Tile*)m_tile)->Tile_UpdateTile(true);
         HUDMainMenu::UpdateTargetReference(0, false, false);
         m_bc = 0;
@@ -6519,10 +6541,10 @@ void FUN_0070b8f0_shell::UpdateStartMenuState()
             m_ed = false;
         ConsoleManager* pConsole = ConsoleManager::Instance(false);
         if (pConsole)
-            ((FUN_0071d770_shell*)pConsole)->MenuConsole_OnEnterMenuMode();
-        ((FUN_0070b8f0_shell*)InterfaceManager_GetSingleton())->m_20++;
+            ((OnEnterMenuMode_Class*)pConsole)->MenuConsole_OnEnterMenuMode();
+        ((UpdateStartMenuState_Class*)InterfaceManager_GetSingleton())->m_20++;
         ((InterfaceAudioForwardAccess*)BSAudio::GetSingleton())->BSAudio_PauseAnimationSounds();
-        ((FUN_0070b8f0_shell*)InterfaceManager_GetSingleton())->m_21++;
+        ((UpdateStartMenuState_Class*)InterfaceManager_GetSingleton())->m_21++;
         ((InterfaceAudioForwardAccess*)BSAudio::GetSingleton())->BSAudio_PauseWorldVoices();
     }
     else if (m_uiContentCount == 5)
@@ -6536,29 +6558,29 @@ void FUN_0070b8f0_shell::UpdateStartMenuState()
             if (!m_10)
             {
                 m_10 = true;
-                ((FUN_0070b8f0_shell*)InterfaceManager_GetSingleton())->m_20++;
+                ((UpdateStartMenuState_Class*)InterfaceManager_GetSingleton())->m_20++;
                 ((InterfaceAudioForwardAccess*)BSAudio::GetSingleton())->BSAudio_PauseAnimationSounds();
-                ((FUN_0070b8f0_shell*)InterfaceManager_GetSingleton())->m_21++;
+                ((UpdateStartMenuState_Class*)InterfaceManager_GetSingleton())->m_21++;
                 ((InterfaceAudioForwardAccess*)BSAudio::GetSingleton())->BSAudio_PauseWorldVoices();
             }
         }
         else if (m_10)
         {
             m_10 = false;
-            if (((FUN_0070b8f0_shell*)InterfaceManager_GetSingleton())->m_21)
+            if (((UpdateStartMenuState_Class*)InterfaceManager_GetSingleton())->m_21)
             {
-                ((FUN_0070b8f0_shell*)InterfaceManager_GetSingleton())->m_21--;
+                ((UpdateStartMenuState_Class*)InterfaceManager_GetSingleton())->m_21--;
                 ((InterfaceAudioForwardAccess*)BSAudio::GetSingleton())->BSAudio_UnPauseWorldVoices();
             }
-            if (((FUN_0070b8f0_shell*)InterfaceManager_GetSingleton())->m_20)
+            if (((UpdateStartMenuState_Class*)InterfaceManager_GetSingleton())->m_20)
             {
-                ((FUN_0070b8f0_shell*)InterfaceManager_GetSingleton())->m_20--;
-                fnv_0070b8f0::BSAudio_UnPauseAnimationSounds((BSAudioManager*)BSAudio::GetSingleton());
+                ((UpdateStartMenuState_Class*)InterfaceManager_GetSingleton())->m_20--;
+                fnv_UpdateStartMenuState::BSAudio_UnPauseAnimationSounds((BSAudioManager*)BSAudio::GetSingleton());
             }
         }
     }
 }
-}  // namespace fnv_0070b8f0
+}  // namespace fnv_UpdateStartMenuState
 
 class BSCullingProcess;
 class BSFadeNode;
@@ -6576,39 +6598,39 @@ class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-namespace fnv_007134d0 {
+namespace fnv_DrawInterface_Screen {
 struct BSCompoundFrustum;
 struct BSSegmentedTriShape;
 
 struct NiVisibleArray;
-struct FUN_007134d0_shell : public InterfaceManager
+struct DrawInterface_Screen_Class : public InterfaceManager
 {
     void InterfaceManager_DrawInterface_Screen(BSCullingProcess*, bool);
 };
 
-struct CrimeFlag_007134d0
+struct InterfaceManager_CrimeFlag
 {
     unsigned char* GetLifeStateControlFlag();
 };
-extern CrimeFlag_007134d0 g_011d8ab0;
-extern CrimeFlag_007134d0 g_011d8ba0;
-extern CrimeFlag_007134d0 g_011db2cc;
-struct Camera_007134d0;
-struct Accum_007134d0;
+extern InterfaceManager_CrimeFlag bEnableMenuRenderDebugMode;
+extern InterfaceManager_CrimeFlag bUseImageSpaceMenuFX;
+extern InterfaceManager_CrimeFlag bUsePipboyMode;
+struct InterfaceManager_Camera;
+struct InterfaceManager_Accum;
 
 NiRenderer* __cdecl NiXenonRenderer_GetRenderer();
-struct AVObject_007134d0
+struct NiAVObject_AVObject
 {
     void SetAppCulled(bool);
-    bool GetAppCulled_00456610();
+    bool NiAVObject_GetAppCulled();
 };
-struct FUN_004a0fd0_shell
+struct SetAccumulator_Class
 {
     void BSCullingProcess_SetAccumulator(::InterfaceLocalNiNode*);
 };
-struct MTRender_007134d0
+struct InterfaceManager_MTRender
 {
-    static MTRender_007134d0* __cdecl GetSingleton();
+    static InterfaceManager_MTRender* __cdecl GetSingleton();
 };
 struct MTRenderingSystem_Helper
 {
@@ -6620,11 +6642,11 @@ struct Flt_Helper
     operator unsigned int() const;
 };
 
-struct SceneRoot_007134d0
+struct BSFaceGenNiNode_SceneRoot
 {
-    Camera_007134d0* GetAnimationData();
+    InterfaceManager_Camera* GetAnimationData();
 };
-struct IfaceHelper_007134d0
+struct InterfaceManager_IfaceHelper
 {
     bool InterfaceManager_IsDebugTextVisible();
 };
@@ -6634,213 +6656,213 @@ struct Interface_Helper
 {
     static bool __cdecl IsInterfaceActive();
 };
-struct FUN_007079f0_shell
+struct IsInRenderedMenu_Class
 {
     bool InterfaceManager_IsInRenderedMenu();
 };
 void __fastcall InterfaceManager_LastMinuteUpdate(void*);
-void __cdecl BSShaderUtil_AccumulateScene(Camera_007134d0*, ::InterfaceLocalNiNode*, BSCullingProcess*);
-struct ShaderUtil_007134d0
+void __cdecl BSShaderUtil_AccumulateScene(InterfaceManager_Camera*, ::InterfaceLocalNiNode*, BSCullingProcess*);
+struct BSShaderUtil_ShaderUtil
 {
-    static void __cdecl SetRenderCamera(Camera_007134d0*, Accum_007134d0*, bool);
+    static void __cdecl SetRenderCamera(InterfaceManager_Camera*, InterfaceManager_Accum*, bool);
 };
-struct FUN_00c4f270_shell
+struct BSCullingProcess_View
 {
     void BSCullingProcess_PushCullMode(int);
     void BSCullingProcess_PopCullMode();
 };
 
 
-struct MenuBase_007134d0;
-MenuBase_007134d0* __cdecl FindMenuById(int);
-extern NiRect<float> DAT_011ad840;
+struct InterfaceManager_MenuBase;
+InterfaceManager_MenuBase* __cdecl FindMenuById(int);
+extern NiRect<float> g_kTileShaderViewportRect;
 
 // @fnv 0x007134d0
-// src: COMMUNITY 0x007134d0
+// src: XBOX_RETAIL_PDB 0x007134d0
 // pdb: InterfaceManager::DrawInterface_Screen | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: apCuller, abPipboyVisible
 // pdb locals: pr, praceSexMenu, pscene_graph, pcomputerMenu, phackingMenu
-void FUN_007134d0_shell::InterfaceManager_DrawInterface_Screen(BSCullingProcess* apCuller, bool abPipboyVisible)
+void DrawInterface_Screen_Class::InterfaceManager_DrawInterface_Screen(BSCullingProcess* apCuller, bool abPipboyVisible)
 {
-    reinterpret_cast<FUN_00c4f270_shell*>(apCuller)->BSCullingProcess_PushCullMode(1);
+    reinterpret_cast<BSCullingProcess_View*>(apCuller)->BSCullingProcess_PushCullMode(1);
     NiRenderer* pr = NiXenonRenderer_GetRenderer();
-    if (*g_011d8ba0.GetLifeStateControlFlag() && *g_011db2cc.GetLifeStateControlFlag())
+    if (*bUseImageSpaceMenuFX.GetLifeStateControlFlag() && *bUsePipboyMode.GetLifeStateControlFlag())
     {
         ::InterfaceLocalNiNode* pscene_graph = reinterpret_cast<InterfaceLocalInterface*>(this)->GetRoot();
         if (*((unsigned char*)this + 0x148))
         {
-            reinterpret_cast<MTRenderingSystem_Helper*>(MTRender_007134d0::GetSingleton())->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
+            reinterpret_cast<MTRenderingSystem_Helper*>(InterfaceManager_MTRender::GetSingleton())->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
         }
         else
         {
-            if (!reinterpret_cast<IfaceHelper_007134d0*>(this)->InterfaceManager_IsDebugTextVisible() &&
+            if (!reinterpret_cast<InterfaceManager_IfaceHelper*>(this)->InterfaceManager_IsDebugTextVisible() &&
                 !Interface_Helper::IsInterfaceActive())
                 InterfaceManager_LastMinuteUpdate(this);
-            if (reinterpret_cast<FUN_007079f0_shell*>(this)->InterfaceManager_IsInRenderedMenu() && !Interface_Helper::IsInterfaceActive())
+            if (reinterpret_cast<IsInRenderedMenu_Class*>(this)->InterfaceManager_IsInRenderedMenu() && !Interface_Helper::IsInterfaceActive())
                 Interface_IsolateMenuElements(false, false);
         }
         Tile* pcomputerMenu = reinterpret_cast<Tile*>(FindMenuById(0x421));
         Tile* praceSexMenu = reinterpret_cast<Tile*>(FindMenuById(0x40c));
         Tile* phackingMenu = reinterpret_cast<Tile*>(FindMenuById(0x41f));
-        if (pcomputerMenu && pcomputerMenu->GetModel_0056c7f0() && !((AVObject_007134d0*)pcomputerMenu->GetModel_0056c7f0())->GetAppCulled_00456610())
-            pcomputerMenu->GetModel_0056c7f0()->SetAppCulled(true);
+        if (pcomputerMenu && pcomputerMenu->GetNode_0056c7f0() && !((NiAVObject_AVObject*)pcomputerMenu->GetNode_0056c7f0())->NiAVObject_GetAppCulled())
+            pcomputerMenu->GetNode_0056c7f0()->SetAppCulled(true);
         else
             pcomputerMenu = 0;
-        if (praceSexMenu && praceSexMenu->GetModel_0056c7f0() && !((AVObject_007134d0*)praceSexMenu->GetModel_0056c7f0())->GetAppCulled_00456610())
-            praceSexMenu->GetModel_0056c7f0()->SetAppCulled(true);
+        if (praceSexMenu && praceSexMenu->GetNode_0056c7f0() && !((NiAVObject_AVObject*)praceSexMenu->GetNode_0056c7f0())->NiAVObject_GetAppCulled())
+            praceSexMenu->GetNode_0056c7f0()->SetAppCulled(true);
         else
             praceSexMenu = 0;
-        if (phackingMenu && phackingMenu->GetModel_0056c7f0() && !((AVObject_007134d0*)phackingMenu->GetModel_0056c7f0())->GetAppCulled_00456610())
-            phackingMenu->GetModel_0056c7f0()->SetAppCulled(true);
+        if (phackingMenu && phackingMenu->GetNode_0056c7f0() && !((NiAVObject_AVObject*)phackingMenu->GetNode_0056c7f0())->NiAVObject_GetAppCulled())
+            phackingMenu->GetNode_0056c7f0()->SetAppCulled(true);
         else
             phackingMenu = 0;
         if (!*((unsigned char*)this + 0x148))
         {
-            reinterpret_cast<FUN_004a0fd0_shell*>(apCuller)->BSCullingProcess_SetAccumulator(
+            reinterpret_cast<SetAccumulator_Class*>(apCuller)->BSCullingProcess_SetAccumulator(
                 (::InterfaceLocalNiNode*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c));
-            BSShaderUtil_AccumulateScene(reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData(), pscene_graph,
+            BSShaderUtil_AccumulateScene(reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData(), pscene_graph,
                          apCuller);
-            reinterpret_cast<MTRenderingSystem_Helper*>(MTRender_007134d0::GetSingleton())->MTRenderingSystem_SetThreadStage(0, 0x17);
-            reinterpret_cast<MTRenderingSystem_Helper*>(MTRender_007134d0::GetSingleton())->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
+            reinterpret_cast<MTRenderingSystem_Helper*>(InterfaceManager_MTRender::GetSingleton())->MTRenderingSystem_SetThreadStage(0, 0x17);
+            reinterpret_cast<MTRenderingSystem_Helper*>(InterfaceManager_MTRender::GetSingleton())->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
         }
         if (NiXenonRenderer_GetRenderer()->GetCurrentRT() == NiXenonRenderer_GetRenderer()->GetDefaultRT())
-            reinterpret_cast<InterfaceCameraAccess*>(reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData())
-                ->SetPort(DAT_011ad840);
-        ShaderUtil_007134d0::SetRenderCamera(
-            reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData(),
-            (Accum_007134d0*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c), false);
-        reinterpret_cast<FUN_004a0fd0_shell*>(apCuller)->BSCullingProcess_SetAccumulator(0);
-        if (pcomputerMenu && pcomputerMenu->GetModel_0056c7f0() && ((AVObject_007134d0*)pcomputerMenu->GetModel_0056c7f0())->GetAppCulled_00456610())
-            pcomputerMenu->GetModel_0056c7f0()->SetAppCulled(false);
-        if (praceSexMenu && praceSexMenu->GetModel_0056c7f0() && ((AVObject_007134d0*)praceSexMenu->GetModel_0056c7f0())->GetAppCulled_00456610())
-            praceSexMenu->GetModel_0056c7f0()->SetAppCulled(false);
-        if (phackingMenu && phackingMenu->GetModel_0056c7f0() && ((AVObject_007134d0*)phackingMenu->GetModel_0056c7f0())->GetAppCulled_00456610())
-            phackingMenu->GetModel_0056c7f0()->SetAppCulled(false);
-        if (reinterpret_cast<FUN_007079f0_shell*>(this)->InterfaceManager_IsInRenderedMenu() && !Interface_Helper::IsInterfaceActive())
+            reinterpret_cast<InterfaceCameraAccess*>(reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData())
+                ->SetPort(g_kTileShaderViewportRect);
+        BSShaderUtil_ShaderUtil::SetRenderCamera(
+            reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData(),
+            (InterfaceManager_Accum*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c), false);
+        reinterpret_cast<SetAccumulator_Class*>(apCuller)->BSCullingProcess_SetAccumulator(0);
+        if (pcomputerMenu && pcomputerMenu->GetNode_0056c7f0() && ((NiAVObject_AVObject*)pcomputerMenu->GetNode_0056c7f0())->NiAVObject_GetAppCulled())
+            pcomputerMenu->GetNode_0056c7f0()->SetAppCulled(false);
+        if (praceSexMenu && praceSexMenu->GetNode_0056c7f0() && ((NiAVObject_AVObject*)praceSexMenu->GetNode_0056c7f0())->NiAVObject_GetAppCulled())
+            praceSexMenu->GetNode_0056c7f0()->SetAppCulled(false);
+        if (phackingMenu && phackingMenu->GetNode_0056c7f0() && ((NiAVObject_AVObject*)phackingMenu->GetNode_0056c7f0())->NiAVObject_GetAppCulled())
+            phackingMenu->GetNode_0056c7f0()->SetAppCulled(false);
+        if (reinterpret_cast<IsInRenderedMenu_Class*>(this)->InterfaceManager_IsInRenderedMenu() && !Interface_Helper::IsInterfaceActive())
             Interface_RestoreMenuElements();
-        if (*g_011d8ab0.GetLifeStateControlFlag())
+        if (*bEnableMenuRenderDebugMode.GetLifeStateControlFlag())
         {
             Interface_IsolateMenuElements(true, false);
             ::InterfaceLocalNiNode* pscene_graph = reinterpret_cast<InterfaceLocalInterface*>(this)->GetRoot();
-            reinterpret_cast<FUN_004a0fd0_shell*>(apCuller)->BSCullingProcess_SetAccumulator(
+            reinterpret_cast<SetAccumulator_Class*>(apCuller)->BSCullingProcess_SetAccumulator(
                 (::InterfaceLocalNiNode*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c));
-            BSShaderUtil_AccumulateScene(reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData(), pscene_graph,
+            BSShaderUtil_AccumulateScene(reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData(), pscene_graph,
                          apCuller);
-            ShaderUtil_007134d0::SetRenderCamera(
-                reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData(),
-                (Accum_007134d0*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c), false);
-            reinterpret_cast<FUN_004a0fd0_shell*>(apCuller)->BSCullingProcess_SetAccumulator(0);
+            BSShaderUtil_ShaderUtil::SetRenderCamera(
+                reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData(),
+                (InterfaceManager_Accum*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c), false);
+            reinterpret_cast<SetAccumulator_Class*>(apCuller)->BSCullingProcess_SetAccumulator(0);
             Interface_RestoreMenuElements();
         }
     }
-    else if (!*g_011d8ba0.GetLifeStateControlFlag() && !*g_011db2cc.GetLifeStateControlFlag())
+    else if (!*bUseImageSpaceMenuFX.GetLifeStateControlFlag() && !*bUsePipboyMode.GetLifeStateControlFlag())
     {
         if (*((unsigned char*)this + 0x148))
-            reinterpret_cast<MTRenderingSystem_Helper*>(MTRender_007134d0::GetSingleton())->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
+            reinterpret_cast<MTRenderingSystem_Helper*>(InterfaceManager_MTRender::GetSingleton())->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
         Interface_RestoreMenuElements();
         ::InterfaceLocalNiNode* pscene_graph = reinterpret_cast<InterfaceLocalInterface*>(this)->GetRoot();
         if (!*((unsigned char*)this + 0x148))
         {
-            reinterpret_cast<FUN_004a0fd0_shell*>(apCuller)->BSCullingProcess_SetAccumulator(
+            reinterpret_cast<SetAccumulator_Class*>(apCuller)->BSCullingProcess_SetAccumulator(
                 (::InterfaceLocalNiNode*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c));
-            BSShaderUtil_AccumulateScene(reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData(), pscene_graph,
+            BSShaderUtil_AccumulateScene(reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData(), pscene_graph,
                          apCuller);
         }
-        ShaderUtil_007134d0::SetRenderCamera(
-            reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData(),
-            (Accum_007134d0*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c), false);
-        reinterpret_cast<FUN_004a0fd0_shell*>(apCuller)->BSCullingProcess_SetAccumulator(0);
+        BSShaderUtil_ShaderUtil::SetRenderCamera(
+            reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData(),
+            (InterfaceManager_Accum*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c), false);
+        reinterpret_cast<SetAccumulator_Class*>(apCuller)->BSCullingProcess_SetAccumulator(0);
     }
-    else if (!*g_011d8ba0.GetLifeStateControlFlag())
+    else if (!*bUseImageSpaceMenuFX.GetLifeStateControlFlag())
     {
         if (*((unsigned char*)this + 0x148))
-            reinterpret_cast<MTRenderingSystem_Helper*>(MTRender_007134d0::GetSingleton())->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
+            reinterpret_cast<MTRenderingSystem_Helper*>(InterfaceManager_MTRender::GetSingleton())->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
         Interface_IsolateMenuElements(true, false);
         ::InterfaceLocalNiNode* pscene_graph = reinterpret_cast<InterfaceLocalInterface*>(this)->GetRoot();
-        pr->SetCurrentCamera(reinterpret_cast<NiCamera*>(reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData()));
+        pr->SetCurrentCamera(reinterpret_cast<NiCamera*>(reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData()));
         if (!*((unsigned char*)this + 0x148))
         {
-            reinterpret_cast<FUN_004a0fd0_shell*>(apCuller)->BSCullingProcess_SetAccumulator(
+            reinterpret_cast<SetAccumulator_Class*>(apCuller)->BSCullingProcess_SetAccumulator(
                 (::InterfaceLocalNiNode*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c));
-            BSShaderUtil_AccumulateScene(reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData(), pscene_graph,
+            BSShaderUtil_AccumulateScene(reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData(), pscene_graph,
                          apCuller);
         }
-        ShaderUtil_007134d0::SetRenderCamera(
-            reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData(),
-            (Accum_007134d0*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c), false);
-        reinterpret_cast<FUN_004a0fd0_shell*>(apCuller)->BSCullingProcess_SetAccumulator(0);
+        BSShaderUtil_ShaderUtil::SetRenderCamera(
+            reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData(),
+            (InterfaceManager_Accum*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c), false);
+        reinterpret_cast<SetAccumulator_Class*>(apCuller)->BSCullingProcess_SetAccumulator(0);
         Interface_RestoreMenuElements();
         Interface_IsolateMenuElements(false, false);
         pscene_graph = reinterpret_cast<InterfaceLocalInterface*>(this)->GetRoot();
-        pr->SetCurrentCamera(reinterpret_cast<NiCamera*>(reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData()));
-        reinterpret_cast<FUN_004a0fd0_shell*>(apCuller)->BSCullingProcess_SetAccumulator(
+        pr->SetCurrentCamera(reinterpret_cast<NiCamera*>(reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData()));
+        reinterpret_cast<SetAccumulator_Class*>(apCuller)->BSCullingProcess_SetAccumulator(
             (::InterfaceLocalNiNode*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c));
-        BSShaderUtil_AccumulateScene(reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData(), pscene_graph, apCuller);
-        ShaderUtil_007134d0::SetRenderCamera(
-            reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData(),
-            (Accum_007134d0*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c), false);
-        reinterpret_cast<FUN_004a0fd0_shell*>(apCuller)->BSCullingProcess_SetAccumulator(0);
+        BSShaderUtil_AccumulateScene(reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData(), pscene_graph, apCuller);
+        BSShaderUtil_ShaderUtil::SetRenderCamera(
+            reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData(),
+            (InterfaceManager_Accum*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c), false);
+        reinterpret_cast<SetAccumulator_Class*>(apCuller)->BSCullingProcess_SetAccumulator(0);
         Interface_RestoreMenuElements();
     }
-    else if (!*g_011db2cc.GetLifeStateControlFlag())
+    else if (!*bUsePipboyMode.GetLifeStateControlFlag())
     {
         if (*((unsigned char*)this + 0x148))
-            reinterpret_cast<MTRenderingSystem_Helper*>(MTRender_007134d0::GetSingleton())->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
+            reinterpret_cast<MTRenderingSystem_Helper*>(InterfaceManager_MTRender::GetSingleton())->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
         Interface_IsolateMenuElements(true, true);
         ::InterfaceLocalNiNode* pscene_graph = reinterpret_cast<InterfaceLocalInterface*>(this)->GetRoot();
-        pr->SetCurrentCamera(reinterpret_cast<NiCamera*>(reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData()));
+        pr->SetCurrentCamera(reinterpret_cast<NiCamera*>(reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData()));
         if (!*((unsigned char*)this + 0x148))
         {
-            reinterpret_cast<FUN_004a0fd0_shell*>(apCuller)->BSCullingProcess_SetAccumulator(
+            reinterpret_cast<SetAccumulator_Class*>(apCuller)->BSCullingProcess_SetAccumulator(
                 (::InterfaceLocalNiNode*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c));
-            BSShaderUtil_AccumulateScene(reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData(), pscene_graph,
+            BSShaderUtil_AccumulateScene(reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData(), pscene_graph,
                          apCuller);
         }
         if (!NiXenonRenderer_GetRenderer()->GetCurrentRT())
-            reinterpret_cast<InterfaceCameraAccess*>(reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData())
-                ->SetPort(DAT_011ad840);
-        ShaderUtil_007134d0::SetRenderCamera(
-            reinterpret_cast<SceneRoot_007134d0*>(pscene_graph)->GetAnimationData(),
-            (Accum_007134d0*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c), false);
-        reinterpret_cast<FUN_004a0fd0_shell*>(apCuller)->BSCullingProcess_SetAccumulator(0);
+            reinterpret_cast<InterfaceCameraAccess*>(reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData())
+                ->SetPort(g_kTileShaderViewportRect);
+        BSShaderUtil_ShaderUtil::SetRenderCamera(
+            reinterpret_cast<BSFaceGenNiNode_SceneRoot*>(pscene_graph)->GetAnimationData(),
+            (InterfaceManager_Accum*)(unsigned int)*reinterpret_cast<Flt_Helper*>((char*)this + 0x8c), false);
+        reinterpret_cast<SetAccumulator_Class*>(apCuller)->BSCullingProcess_SetAccumulator(0);
         Interface_RestoreMenuElements();
     }
     else if (*((unsigned char*)this + 0x148))
     {
-        reinterpret_cast<MTRenderingSystem_Helper*>(MTRender_007134d0::GetSingleton())->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
+        reinterpret_cast<MTRenderingSystem_Helper*>(InterfaceManager_MTRender::GetSingleton())->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
     }
-    reinterpret_cast<FUN_00c4f270_shell*>(apCuller)->BSCullingProcess_PopCullMode();
+    reinterpret_cast<BSCullingProcess_View*>(apCuller)->BSCullingProcess_PopCullMode();
 }
-}  // namespace fnv_007134d0
+}  // namespace fnv_DrawInterface_Screen
 
-namespace fnv_0070a0b0 {
-struct FUN_0070a100_Class
+namespace fnv_InterfaceManager_Destroy {
+struct DeleteInterfaceManager_Class
 {
-    void* FUN_0070a100(unsigned int);
+    void* DeleteInterfaceManager(unsigned int);
 };
-extern FUN_0070a100_Class* DAT_011d8a80;
+extern DeleteInterfaceManager_Class* g_pInterfaceManager;
 // @fnv 0x0070a0b0
 // src: COMMUNITY 0x0070a0b0
 // pdb: InterfaceManager::Free | InterfaceManager.obj | debug, object-file run extension, low
 void InterfaceManager_Destroy()
 {
-    if (DAT_011d8a80)
+    if (g_pInterfaceManager)
     {
-        FUN_0070a100_Class* q = DAT_011d8a80;
-        FUN_0070a100_Class* p = q;
+        DeleteInterfaceManager_Class* q = g_pInterfaceManager;
+        DeleteInterfaceManager_Class* p = q;
         void* r;
         if (p)
-            r = p->FUN_0070a100(1);
+            r = p->DeleteInterfaceManager(1);
         else
             r = 0;
-        DAT_011d8a80 = 0;
+        g_pInterfaceManager = 0;
     }
 }
-}  // namespace fnv_0070a0b0
+}  // namespace fnv_InterfaceManager_Destroy
 
-struct FUN_0070acb0_s
+struct DestroyMenuConsoleSingleton_Class
 {
-    void* FUN_0070ad00(int);
+    void* DeleteMenuConsole(int);
 };
 extern ConsoleManager* DAT_MenuConsole_pInstance;
 // @fnv 0x0070acb0
@@ -6848,14 +6870,14 @@ extern ConsoleManager* DAT_MenuConsole_pInstance;
 void DestroyMenuConsoleSingleton()
 {
     ConsoleManager* a;
-    FUN_0070acb0_s* p;
+    DestroyMenuConsoleSingleton_Class* p;
     void* r;
     if (DAT_MenuConsole_pInstance)
     {
         a = DAT_MenuConsole_pInstance;
-        p = reinterpret_cast<FUN_0070acb0_s*>(a);
+        p = reinterpret_cast<DestroyMenuConsoleSingleton_Class*>(a);
         if (p)
-            r = p->FUN_0070ad00(1);
+            r = p->DeleteMenuConsole(1);
         else
             r = 0;
     }
@@ -6864,7 +6886,7 @@ void DestroyMenuConsoleSingleton()
 
 
 // @fnv 0x0070ed30
-// src: COMMUNITY 0x0070ed30
+// src: XBOX_RETAIL_PDB 0x0070ed30
 // pdb: InventoryMenu::IsKeyringOpen | InterfaceManager.obj | retail, upstream name already matches, high
 char InventoryMenu_IsKeyringOpen()
 {
@@ -6878,7 +6900,7 @@ char InventoryMenu_IsKeyringOpen()
     return (char)result;
 }
 
-namespace fnv_0070ee30 {
+namespace fnv_IsStartMenuSaving {
 struct SM7d6
 {
     enum Flag
@@ -6888,38 +6910,39 @@ struct SM7d6
     };
     bool IsFlagSet(Flag);
 };
-extern SM7d6* DAT_011daac0;
+extern SM7d6* g_pStartMenu_011daac0;
 
-// Returns true when DAT_011daac0 has both flag F1 and flag F2 set.
+// Returns true when g_pStartMenu_011daac0 has both flag F1 and flag F2 set.
 // @fnv 0x0070ee30
+// src: XBOX_DEBUG_PDB 0x0070ee30
 // pdb: StartMenu::IsStartMenuSaving | InterfaceManager.obj | debug, object-file gap fill, medium
 bool IsBothFlagsSet()
 {
-    return DAT_011daac0->IsFlagSet(SM7d6::F1) && DAT_011daac0->IsFlagSet(SM7d6::F2);
+    return g_pStartMenu_011daac0->IsFlagSet(SM7d6::F1) && g_pStartMenu_011daac0->IsFlagSet(SM7d6::F2);
 }
-}  // namespace fnv_0070ee30
+}  // namespace fnv_IsStartMenuSaving
 
-struct FUN_007149b0
+struct WaitWithTimeout_Class
 {
     int Method(int a);
 };
-extern unsigned char* DAT_011f5b04;
+extern unsigned char* g_pParallelUpdateTaskManager;
 void NiParallelUpdateTaskManager_End();
-// If DAT_011f5b04 is set, calls Method(a) on the object at offset 0x190; when it returns 1, calls FUN_007149f0 and Method(-1). Returns 0.
+// If g_pParallelUpdateTaskManager is set, calls Method(a) on the object at offset 0x190; when it returns 1, calls NiParallelUpdateTaskManager_End and Method(-1). Returns 0.
 // @fnv 0x00714960
-// src: COMMUNITY 0x00714960
+// src: XBOX_RETAIL_PDB 0x00714960
 // pdb: NiParallelUpdateTaskManager::WaitRenderSema | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: aiTime
 // pdb locals: ires
 int NiParallelUpdateTaskManager_WaitRenderSema(int aiTime)
 {
-    if (DAT_011f5b04)
+    if (g_pParallelUpdateTaskManager)
     {
-        int r = ((FUN_007149b0*)(DAT_011f5b04 + 0x190))->Method(aiTime);
+        int r = ((WaitWithTimeout_Class*)(g_pParallelUpdateTaskManager + 0x190))->Method(aiTime);
         if (r == 1)
         {
             NiParallelUpdateTaskManager_End();
-            ((FUN_007149b0*)(DAT_011f5b04 + 0x190))->Method(-1);
+            ((WaitWithTimeout_Class*)(g_pParallelUpdateTaskManager + 0x190))->Method(-1);
         }
     }
     return 0;
@@ -6927,31 +6950,32 @@ int NiParallelUpdateTaskManager_WaitRenderSema(int aiTime)
 
 
 
-struct FUN_00716a10
+struct EditableTextField_View
 {
     ::BSStringT<char> m0;
     ::BSStringT<char> m1;
-    ~FUN_00716a10();
+    ~EditableTextField_View();
 };
 
 // Destructor for a struct holding two ::BSStringT<char> members; the body is empty and the members are destroyed implicitly.
 // @fnv 0x00716a10
+// src: XBOX_DEBUG_PDB 0x00716a10
 // pdb: EditableTextField::~EditableTextField | InterfaceManager.obj | debug, object-file gap fill, medium
-FUN_00716a10::~FUN_00716a10()
+EditableTextField_View::~EditableTextField_View()
 {}
 
 extern TESDataHandler* g_dataHandler;
 extern void* _g_thePlayer;
-struct FUN_00717600_shell
+struct PreLoadMenus_Class
 {
     void InterfaceManager_PreLoadMainMenus();
     void InterfaceManager_PreLoadMenus();
 };
 // @fnv 0x00717600
-// src: COMMUNITY 0x00717600
+// src: XBOX_RETAIL_PDB 0x00717600
 // pdb: InterfaceManager::PreLoadMenus | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb locals: cmode
-void FUN_00717600_shell::InterfaceManager_PreLoadMenus()
+void PreLoadMenus_Class::InterfaceManager_PreLoadMenus()
 {
     if (_g_thePlayer && ((unsigned char*)this)[0xc9] && !g_dataHandler->GetSaveLoad())
     {
@@ -6962,14 +6986,14 @@ void FUN_00717600_shell::InterfaceManager_PreLoadMenus()
     }
 }
 
-struct FUN_0070f490_Class
+struct GetSlotValue_Class
 {
     int GetSlotValue(int index);
 };
 
 // Maps index 0x15 to slot 4 and 0x14 to slot 1, then returns the int at this+0x5c+slot*4.
 // @fnv 0x0070f490
-int FUN_0070f490_Class::GetSlotValue(int index)
+int GetSlotValue_Class::GetSlotValue(int index)
 {
     int slot = index;
     switch (index)
@@ -6984,7 +7008,7 @@ int FUN_0070f490_Class::GetSlotValue(int index)
     return *(int*)((char*)this + slot * 4 + 0x5c);
 }
 
-namespace fnv_0070ed80 {
+namespace fnv_IsStatsMenuActive {
 
 
 // Returns true if the StatsMenu singleton exists and its bIsActive flag is set, otherwise false.
@@ -7001,9 +7025,9 @@ bool IsStatsMenuActive()
         result = 0;
     return *(bool*)&result;
 }
-}  // namespace fnv_0070ed80
+}  // namespace fnv_IsStatsMenuActive
 
-namespace fnv_00718930 {
+namespace fnv_SetLockpickControlsDisable {
 struct LLD_PlayerCharacter
 {
     void InterfaceManager_SetLockpickControlsDisable(bool);
@@ -7014,7 +7038,7 @@ struct LLD_PlayerCharacter
 LLD_PlayerCharacter* _g_thePlayer;
 
 // @fnv 0x00718930
-// src: XBOX_PDB 0x00718930
+// src: XBOX_DEBUG_PDB 0x00718930
 // pdb: InterfaceManager::SetLockpickControlsDisable | InterfaceManager.obj | debug, upstream name already matches, high
 // pdb params: abDisable
 void LLD_PlayerCharacter::InterfaceManager_SetLockpickControlsDisable(bool abDisable)
@@ -7022,16 +7046,16 @@ void LLD_PlayerCharacter::InterfaceManager_SetLockpickControlsDisable(bool abDis
     _g_thePlayer->SetFlag4(abDisable);
     _g_thePlayer->SetCameraPathEnabled(abDisable, 1);
 }
-}  // namespace fnv_00718930
+}  // namespace fnv_SetLockpickControlsDisable
 
 
-struct Dummy00712450
+struct SetNodeAlpha_Dummy
 {
     int SetNodeAlpha(InterfaceLocalNiNode* node, float value1, float value2);
     unsigned char padding[0xb8];
 };
 
-struct IMH : public Dummy00712450
+struct IMH : public SetNodeAlpha_Dummy
 {
     Tile* tile;
     Tile* CombatController_GetCombatState(const char* path);
@@ -7064,7 +7088,7 @@ void IMH::SetSafeZone(int value)
     {
         this->tile = this->CombatController_GetCombatState("Data\\Menus\\Main\\safe_zone.xml")->Tile_ReadFile();
         this->tile->Set(0xfa3, 1);
-        this->SetNodeAlpha(this->tile->GetModel_0056c7f0(), 1.0f, 0.0f);
+        this->SetNodeAlpha(this->tile->GetNode_0056c7f0(), 1.0f, 0.0f);
     }
     else if (this->tile != 0)
     {
@@ -7082,39 +7106,39 @@ struct StrObj
     int m_len;
 };
 int __cdecl BSStringT_char_SPrintF(StrObj*, const char*, ...);
-int __cdecl FUN_00406d30(char*, unsigned int, const char*);
-int __cdecl FUN_00406d50(char*, unsigned int, const char*);
+int __cdecl BSstrcpy(char*, unsigned int, const char*);
+int __cdecl strcat_s_00406d50(char*, unsigned int, const char*);
 const char* __cdecl ConvertFromUni(const char*, bool);
-void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
-unsigned char __cdecl FUN_00509510(int);
+void* __cdecl FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
+unsigned char __cdecl IsFurnitureSitMarker_00509510(int);
 struct GObj
 {
     int* Setting_Int();
 };
-extern GObj DAT_011f33c8;
-extern GObj DAT_011debac;
-void* __stdcall FUN_005bd5b0(int);
+extern GObj iDebugTextFont;
+extern GObj iDebugTextTopBottomOffset;
+void* __stdcall Instance_005bd5b0(int);
 struct FontObj
 {
     float Font_GetFontSize();
 };
 struct FontMgr
 {
-    FontObj* FUN_005bd5c0();
+    FontObj* GetFont();
 };
-extern float DAT_0103a1c4;
-extern float DAT_01012054;
-extern double DAT_0102f248;
-extern int DAT_011d8c78;
-extern char DAT_011841cc;
-extern char DAT_011846d4;
+extern float kFloat_640;
+extern float kFloat_m1_01012054;
+extern double kDouble_57p2958;
+extern int g_iDebugTextBottomY;
+extern char _FNV_RTTI_TESObjectREFR;
+extern char RTTI_Actor;
 struct SettingObj
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
-extern SettingObj* DAT_01184a98[];
+extern SettingObj* xsLockLevels[];
 
-extern PlayerObj_interfacemanager* DAT_011dea3c;
+extern PlayerObj_interfacemanager* g_thePlayer_011dea3c_2;
 
 DebugText* __cdecl DebugText_Instance(bool);
 struct FormObj
@@ -7196,7 +7220,7 @@ struct FormObj
     virtual void fvp74();
     virtual void fvp75();
     virtual const char* fv130();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 
 struct FullName
@@ -7527,12 +7551,12 @@ struct Obj50
     int d2;
     int d3;
     void FurnitureMark_ctor(int);
-    unsigned int FUN_005094b0();
+    unsigned int Read();
 };
 struct BoundObj
 {
-    unsigned char FUN_00509450(int);
-    void FUN_00509920(float*, unsigned int, float);
+    unsigned char IsMarkerEnabled(int);
+    void GetMarkerTargetOffset(float*, unsigned int, float);
     float GetFurnitureHeading(int);
 };
 struct CellA
@@ -7559,8 +7583,8 @@ struct LockObj
 {
     int m_f0;
     KeyObj* m_f4;
-    unsigned char FUN_005021a0();
-    int FUN_004309e0(struct Refr*);
+    unsigned char IsLocked();
+    int GetLockLevel(struct Refr*);
 };
 struct Refr
 {
@@ -7698,7 +7722,7 @@ struct Refr
     virtual void rvp131();
     virtual void rvp132();
     virtual int rv214();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     const char* TESObjectREFR_GetFullName();
     ExtraObj_interfacemanager* BSFile_GetDevice();
     FormObj* TESObjectREFR_GetOwner();
@@ -7707,19 +7731,19 @@ struct Refr
     unsigned char TESObjectREFR_GetMarkerAtIndex(int, Obj50*);
     unsigned char TESObjectREFR_GetMarkerUsed(int, int);
     LockObj* TESObjectREFR_GetLock();
-    TeleObj* FUN_00568e50();
-    NiPoint3* FUN_00430830();
-    ProcObj* FUN_008d8520();
+    TeleObj* TESObjectREFR_GetTeleport();
+    NiPoint3* GetAngleOnReference_00430830();
+    ProcObj* BSShaderNoLightingProperty_GetBaseTexture();
     BoundObj* BGSSaveFormBuffer_GetForm();
 };
 struct InterfaceListNode
 {
     void* m_item;
     InterfaceListNode* m_next;
-    InterfaceListNode* FUN_00726070();
+    InterfaceListNode* BSstrcat_00726070();
     void** NiPoint3();
 };
-struct FUN_00710ad0_shell
+struct DisplayCurrentPickRef_Class
 {
     char pad00[0x70];
     InterfaceListNode m_kNode;
@@ -7728,14 +7752,15 @@ struct FUN_00710ad0_shell
     unsigned char m_fdd;
     char padde[0x12];
     Refr* m_pReference;
-    void FUN_00714d70(int);
+    void SetField_Class(int);
     void DrawDebugInfo();
 };
 // Draws debug text lines for the selected reference (name, script, furniture, owner, count, markers, lock, teleport, action flags) and clears remaining lines.
 // @fnv 0x00710ad0
+// src: XBOX_DEBUG_PDB 0x00710ad0
 // pdb: InterfaceManager::DisplayCurrentPickRef | InterfaceManager.obj | debug, unique string literal, high
 // pdb locals: ifontHeight, inewLastLoc, iloc, phitRef, irefCt, inameLoc, pcurrRefObj, xMessage, iactionFlags, pact, pactor, furnitureMarker, n, imarkerNumber, pfurniture, delta, plock, pcell, ptel, plinkedDoor, pcellName, pdoorName, message
-void FUN_00710ad0_shell::DrawDebugInfo()
+void DisplayCurrentPickRef_Class::DrawDebugInfo()
 {
     static const char kStr0[] = "\"%s\" (%08x)";
     static const char kStr1[] = "Script name '%s' (%08x)";
@@ -7772,11 +7797,11 @@ void FUN_00710ad0_shell::DrawDebugInfo()
     int savedY;
     InterfaceListNode* node;
     baseY = 0;
-    savedY = (int)((FontMgr*)FUN_005bd5b0(*DAT_011f33c8.Setting_Int() - 1))->FUN_005bd5c0()->Font_GetFontSize() + 3;
-    found = *DAT_011debac.Setting_Int();
+    savedY = (int)((FontMgr*)Instance_005bd5b0(*iDebugTextFont.Setting_Int() - 1))->GetFont()->Font_GetFontSize() + 3;
+    found = *iDebugTextTopBottomOffset.Setting_Int();
     lineH = found + 30;
     idx3 = 0;
-    for (node = &m_kNode; node != 0 && *node->NiPoint3() != 0 && idx3 <= m_f78; node = node->FUN_00726070())
+    for (node = &m_kNode; node != 0 && *node->NiPoint3() != 0 && idx3 <= m_f78; node = node->BSstrcat_00726070())
     {
         baseY = (int)*node->NiPoint3();
         idx3++;
@@ -7787,31 +7812,31 @@ void FUN_00710ad0_shell::DrawDebugInfo()
         Refr* abo;
         int abk;
         StrObj aai;
-        FUN_00714d70(baseY);
+        SetField_Class(baseY);
         m_pReference = (Refr*)baseY;
-        BSStringT_char_SPrintF(&aai, kStr0, m_pReference->TESObjectREFR_GetFullName(), m_pReference->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-        DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)found, 2, -1, DAT_01012054, 0, 0);
+        BSStringT_char_SPrintF(&aai, kStr0, m_pReference->TESObjectREFR_GetFullName(), m_pReference->GetFormID_0084e3a0_2());
+        DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)found, 2, -1, kFloat_m1_01012054, 0, 0);
         if (m_fdd)
         {
             if (m_pReference->BSFile_GetDevice()->ExtraDataList_GetScript() != 0)
             {
                 BSStringT_char_SPrintF(&aai, kStr1, ((FormObj*)m_pReference->BSFile_GetDevice()->ExtraDataList_GetScript())->fv130(),
-                             ((FormObj*)m_pReference->BSFile_GetDevice()->ExtraDataList_GetScript())->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)lineH, 2, -1, DAT_01012054, 0,
+                             ((FormObj*)m_pReference->BSFile_GetDevice()->ExtraDataList_GetScript())->GetFormID_0084e3a0_2());
+                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)lineH, 2, -1, kFloat_m1_01012054, 0,
                                                  0);
                 lineH += savedY;
             }
             if (m_pReference->rv100())
             {
                 abo = m_pReference;
-                if (abo->FUN_008d8520() != 0)
+                if (abo->BSShaderNoLightingProperty_GetBaseTexture() != 0)
                 {
-                    if (abo->FUN_008d8520()->pv4c8() != 0)
+                    if (abo->BSShaderNoLightingProperty_GetBaseTexture()->pv4c8() != 0)
                     {
-                        BSStringT_char_SPrintF(&aai, kStr2, abo->FUN_008d8520()->pv4c8()->fv130(),
-                                     abo->FUN_008d8520()->pv4c8()->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-                        DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)lineH, 2, -1,
-                                                         DAT_01012054, 0, 0);
+                        BSStringT_char_SPrintF(&aai, kStr2, abo->BSShaderNoLightingProperty_GetBaseTexture()->pv4c8()->fv130(),
+                                     abo->BSShaderNoLightingProperty_GetBaseTexture()->pv4c8()->GetFormID_0084e3a0_2());
+                        DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)lineH, 2, -1,
+                                                         kFloat_m1_01012054, 0, 0);
                         lineH += savedY;
                     }
                 }
@@ -7819,41 +7844,41 @@ void FUN_00710ad0_shell::DrawDebugInfo()
             if (m_pReference->TESObjectREFR_GetOwner() != 0)
             {
                 BSStringT_char_SPrintF(&aai, kStr3, m_pReference->TESObjectREFR_GetOwner()->fv130(),
-                             m_pReference->TESObjectREFR_GetOwner()->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)lineH, 2, -1, DAT_01012054, 0,
+                             m_pReference->TESObjectREFR_GetOwner()->GetFormID_0084e3a0_2());
+                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)lineH, 2, -1, kFloat_m1_01012054, 0,
                                                  0);
                 lineH += savedY;
             }
             if ((short)m_pReference->BSFile_GetDevice()->ExtraDataList_GetCount() != 1)
             {
                 BSStringT_char_SPrintF(&aai, kStr4, (int)m_pReference->BSFile_GetDevice()->ExtraDataList_GetCount());
-                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)lineH, 2, -1, DAT_01012054, 0,
+                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)lineH, 2, -1, kFloat_m1_01012054, 0,
                                                  0);
                 lineH += savedY;
             }
             if (m_pReference->rv100())
             {
-                aco = (Refr*)FUN_00ec43fb(m_pReference, 0, &DAT_011841cc, &DAT_011846d4, 0);
+                aco = (Refr*)FNV_DynamicCast_00ec43fb(m_pReference, 0, &_FNV_RTTI_TESObjectREFR, &RTTI_Actor, 0);
                 if (aco->rv214())
                 {
-                    if (aco->FUN_008d8520()->pv4c8() == 0)
+                    if (aco->BSShaderNoLightingProperty_GetBaseTexture()->pv4c8() == 0)
                     {
-                        BSStringT_char_SPrintF(&aai, kStr5, aco->FUN_008d8520()->pv4d0());
+                        BSStringT_char_SPrintF(&aai, kStr5, aco->BSShaderNoLightingProperty_GetBaseTexture()->pv4d0());
                     }
                     else
                     {
-                        BSStringT_char_SPrintF(&aai, kStr6, aco->FUN_008d8520()->pv4c8()->fv130(),
-                                     aco->FUN_008d8520()->pv4c8()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), aco->FUN_008d8520()->pv4d0());
+                        BSStringT_char_SPrintF(&aai, kStr6, aco->BSShaderNoLightingProperty_GetBaseTexture()->pv4c8()->fv130(),
+                                     aco->BSShaderNoLightingProperty_GetBaseTexture()->pv4c8()->GetFormID_0084e3a0_2(), aco->BSShaderNoLightingProperty_GetBaseTexture()->pv4d0());
                     }
-                    DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)lineH, 2, -1,
-                                                     DAT_01012054, 0, 0);
+                    DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)lineH, 2, -1,
+                                                     kFloat_m1_01012054, 0, 0);
                     lineH += savedY;
                 }
             }
             if (m_pReference->TESObjectREFR_IsFurniture())
             {
-                BSStringT_char_SPrintF(&aai, kStr7, (int)(m_pReference->FUN_00430830()->z * DAT_0102f248));
-                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)lineH, 2, -1, DAT_01012054, 0,
+                BSStringT_char_SPrintF(&aai, kStr7, (int)(m_pReference->GetAngleOnReference_00430830()->z * kDouble_57p2958));
+                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)lineH, 2, -1, kFloat_m1_01012054, 0,
                                                  0);
                 lineH += savedY;
                 float dr[3];
@@ -7866,22 +7891,22 @@ void FUN_00710ad0_shell::DrawDebugInfo()
                 while (m_pReference->TESObjectREFR_GetMarkerAtIndex(ce, &co))
                 {
                     cy = m_pReference->BGSSaveFormBuffer_GetForm();
-                    dn = (int)co.FUN_005094b0();
-                    if (cy->FUN_00509450(ce))
+                    dn = (int)co.Read();
+                    if (cy->IsMarkerEnabled(ce))
                     {
-                        cy->FUN_00509920(dr, co.FUN_005094b0(), DAT_011dea3c->TESObjectREFR_GetScale_00567400());
-                        BSStringT_char_SPrintF(&aai, kStr8, FUN_00509510(dn) ? kStr9 : kStr10, dn, (double)dr[0], (double)dr[1],
-                                     (double)dr[2], (int)(cy->GetFurnitureHeading(dn) * DAT_0102f248),
+                        cy->GetMarkerTargetOffset(dr, co.Read(), g_thePlayer_011dea3c_2->GetScale_00567400());
+                        BSStringT_char_SPrintF(&aai, kStr8, IsFurnitureSitMarker_00509510(dn) ? kStr9 : kStr10, dn, (double)dr[0], (double)dr[1],
+                                     (double)dr[2], (int)(cy->GetFurnitureHeading(dn) * kDouble_57p2958),
                                      m_pReference->TESObjectREFR_GetMarkerUsed(ce, 1) ? kStr11 : kStr12);
-                        DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)lineH, 2, -1,
-                                                         DAT_01012054, 0, 0);
+                        DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)lineH, 2, -1,
+                                                         kFloat_m1_01012054, 0, 0);
                         lineH += savedY;
                     }
                     else
                     {
-                        BSStringT_char_SPrintF(&aai, kStr13, FUN_00509510(dn) ? kStr9 : kStr10, dn);
-                        DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)lineH, 2, -1,
-                                                         DAT_01012054, 0, 0);
+                        BSStringT_char_SPrintF(&aai, kStr13, IsFurnitureSitMarker_00509510(dn) ? kStr9 : kStr10, dn);
+                        DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)lineH, 2, -1,
+                                                         kFloat_m1_01012054, 0, 0);
                         lineH += savedY;
                     }
                     ce++;
@@ -7890,22 +7915,22 @@ void FUN_00710ad0_shell::DrawDebugInfo()
             if (m_pReference->TESObjectREFR_GetLock() != 0)
             {
                 LockObj* lockObj = m_pReference->TESObjectREFR_GetLock();
-                BSStringT_char_SPrintF(&aai, kStr14, DAT_01184a98[lockObj->FUN_004309e0(m_pReference)]->FUN_00403df0(),
-                             lockObj->FUN_005021a0() ? kStr15 : kStr16);
-                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)lineH, 2, -1, DAT_01012054, 0,
+                BSStringT_char_SPrintF(&aai, kStr14, xsLockLevels[lockObj->GetLockLevel(m_pReference)]->String_00403df0(),
+                             lockObj->IsLocked() ? kStr15 : kStr16);
+                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)lineH, 2, -1, kFloat_m1_01012054, 0,
                                                  0);
                 lineH += savedY;
                 if (lockObj->m_f4 != 0)
                 {
                     BSStringT_char_SPrintF(&aai, kStr17, lockObj->m_f4->m_fn.TESModel_GetModel());
-                    DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)lineH, 2, -1,
-                                                     DAT_01012054, 0, 0);
+                    DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)lineH, 2, -1,
+                                                     kFloat_m1_01012054, 0, 0);
                     lineH += savedY;
                 }
             }
-            if (m_pReference->FUN_00568e50() != 0)
+            if (m_pReference->TESObjectREFR_GetTeleport() != 0)
             {
-                TeleObj* tele2 = m_pReference->FUN_00568e50();
+                TeleObj* tele2 = m_pReference->TESObjectREFR_GetTeleport();
                 CellA* cellA7 = tele2->DoorTeleportData_GetTeleportCell();
                 CellB* cellB28 = tele2->Modelloader_GetReferencedThis();
                 const char* s705;
@@ -7925,7 +7950,7 @@ void FUN_00710ad0_shell::DrawDebugInfo()
                     s6c45 = cellB28->TESObjectREFR_GetFullName();
                 }
                 BSStringT_char_SPrintF(&aai, kStr20, s705, s6c45);
-                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)lineH, 2, -1, DAT_01012054, 0,
+                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)lineH, 2, -1, kFloat_m1_01012054, 0,
                                                  0);
                 lineH += savedY;
             }
@@ -7933,17 +7958,17 @@ void FUN_00710ad0_shell::DrawDebugInfo()
             if (abk != 0)
             {
                 char buf[256];
-                FUN_00406d30(buf, 256, kStr21);
+                BSstrcpy(buf, 256, kStr21);
                 if (abk & 1)
-                    FUN_00406d50(buf, 256, kStr22);
+                    strcat_s_00406d50(buf, 256, kStr22);
                 if (abk & 2)
-                    FUN_00406d50(buf, 256, kStr23);
+                    strcat_s_00406d50(buf, 256, kStr23);
                 if (abk & 4)
-                    FUN_00406d50(buf, 256, kStr24);
+                    strcat_s_00406d50(buf, 256, kStr24);
                 if (abk & 8)
-                    FUN_00406d50(buf, 256, kStr25);
+                    strcat_s_00406d50(buf, 256, kStr25);
                 BSStringT_char_SPrintF(&aai, ConvertFromUni(buf, false));
-                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), DAT_0103a1c4, (float)lineH, 2, -1, DAT_01012054, 0,
+                DebugText_Instance(true)->Print(aai.Modelloader_GetReferencedThis(), kFloat_640, (float)lineH, 2, -1, kFloat_m1_01012054, 0,
                                                  0);
                 lineH += savedY;
             }
@@ -7954,37 +7979,37 @@ void FUN_00710ad0_shell::DrawDebugInfo()
         int elseLineH;
         int elseBase;
         m_pReference = 0;
-        FUN_00714d70(0);
-        elseBase = (int)((FontMgr*)FUN_005bd5b0(*DAT_011f33c8.Setting_Int() - 1))->FUN_005bd5c0()->Font_GetFontSize() + 3;
-        elseLineH = *DAT_011debac.Setting_Int();
-        DebugText_Instance(true)->Print(kStr26, DAT_0103a1c4, (float)elseLineH, 2, -1, DAT_01012054, 0, 0);
+        SetField_Class(0);
+        elseBase = (int)((FontMgr*)Instance_005bd5b0(*iDebugTextFont.Setting_Int() - 1))->GetFont()->Font_GetFontSize() + 3;
+        elseLineH = *iDebugTextTopBottomOffset.Setting_Int();
+        DebugText_Instance(true)->Print(kStr26, kFloat_640, (float)elseLineH, 2, -1, kFloat_m1_01012054, 0, 0);
     }
     y6 = lineH;
-    while (lineH < DAT_011d8c78)
+    while (lineH < g_iDebugTextBottomY)
     {
-        DebugText_Instance(true)->Print(kStr26, DAT_0103a1c4, (float)lineH, 2, -1, DAT_01012054, 0, 0);
+        DebugText_Instance(true)->Print(kStr26, kFloat_640, (float)lineH, 2, -1, kFloat_m1_01012054, 0, 0);
         lineH += savedY;
     }
-    DAT_011d8c78 = y6;
+    g_iDebugTextBottomY = y6;
 }
 
-struct FUN_00711d80_Global
+struct GetGlobalFloat_Global
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 
-extern FUN_00711d80_Global DAT_011f35f4;
+extern GetGlobalFloat_Global fForegroundMouseMult;
 
-struct FUN_00711d80_cls
+struct GetGlobalFloat_Class
 {
     int unk00;
     float GetGlobalFloat();
 };
 
 // @fnv 0x00711d80
-float FUN_00711d80_cls::GetGlobalFloat()
+float GetGlobalFloat_Class::GetGlobalFloat()
 {
-    return *DAT_011f35f4.Setting_Float_00403e20();
+    return *fForegroundMouseMult.Float_00403e20();
 }
 
 class SettingValue
@@ -7993,30 +8018,30 @@ class SettingValue
     float* GetValue();
 };
 
-extern SettingValue DAT_011f3600;
+extern SettingValue fForegroundMouseBase;
 
-class FUN_00711da0_cls
+class GetSettingValue_Class
 {
   public:
     float GetSettingValue();
 };
 
 // @fnv 0x00711da0
-float FUN_00711da0_cls::GetSettingValue()
+float GetSettingValue_Class::GetSettingValue()
 {
-    return *DAT_011f3600.GetValue();
+    return *fForegroundMouseBase.GetValue();
 }
 
-// FUN_00711de0: member function of a global-manager object.
-// Reads a float out of the value table owned by the global object at DAT_011f3618.
+// Controls_fForegroundMouseAccelBase_Get: member function of a global-manager object.
+// Reads a float out of the value table owned by the global object at fForegroundMouseAccelBase.
 
 class FloatValueOwner
 {
   public:
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 
-extern FloatValueOwner DAT_011f3618;
+extern FloatValueOwner fForegroundMouseAccelBase;
 
 class FloatValueReader
 {
@@ -8028,14 +8053,14 @@ class FloatValueReader
 // src: COMMUNITY 0x00711de0
 float FloatValueReader::Controls_fForegroundMouseAccelBase_Get()
 {
-    return *DAT_011f3618.Setting_Float_00403e20();
+    return *fForegroundMouseAccelBase.Float_00403e20();
 }
 
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, long lReleaseCount,
                                                                 long* lpPreviousCount);
 unsigned int InitScriptRunLock(void* pvLock);
 
-class B714930Semaphore
+class NiSemaphore_Semaphore
 {
   public:
     int m_iArrayLength;
@@ -8047,9 +8072,9 @@ class B714930Semaphore
 
 // Initializes the lock, releases the semaphore by one, and returns the stored value.
 // @fnv 0x00714930
-// src: GUESS 0x00714930 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x00714930
 // pdb: NiSemaphore::Signal | InterfaceManager.obj | debug, object-file gap fill, medium
-int B714930Semaphore::InitializeLockAndReleaseSemaphore()
+int NiSemaphore_Semaphore::InitializeLockAndReleaseSemaphore()
 {
     InitScriptRunLock(this);
     ReleaseSemaphore(m_pSemaphore, 1, 0);
@@ -8057,17 +8082,17 @@ int B714930Semaphore::InitializeLockAndReleaseSemaphore()
 }
 
 
-struct Sub71d580
+struct MenuConsole_Sub
 {
-    void Fn71d580();
+    void ToggleVisible();
 };
 
-Tile* Fn_a09030(int id);
+Tile* Tile_GetMenuByClass_00a09030(int id);
 void Interface_CloseLoadingMenu();
-Sub71d580* Fn_71b160(int idx);
-void Fn_703610();
+MenuConsole_Sub* Instance_0071b160(int idx);
+void HideMenus();
 
-extern bool DAT_0119f348;
+extern bool g_bLastMessageWasType17;
 
 struct MenuMgr
 {
@@ -8155,55 +8180,55 @@ void MenuMgr::ClearMenuIDs()
     {
         if (menuIDs[i])
         {
-            Tile* tile = Fn_a09030(menuIDs[i]);
+            Tile* tile = Tile_GetMenuByClass_00a09030(menuIDs[i]);
             if (tile)
             {
                 Menu* menu = tile->GetMenu();
                 if (menu)
                 {
-                    if (tile == Fn_a09030(0x3ef))
+                    if (tile == Tile_GetMenuByClass_00a09030(0x3ef))
                         Interface_CloseLoadingMenu();
                     else
                         delete menu;
                 }
             }
-            else if (menuIDs[i] == 3 && Fn_71b160(0))
+            else if (menuIDs[i] == 3 && Instance_0071b160(0))
             {
-                Fn_71b160(1)->Fn71d580();
+                Instance_0071b160(1)->ToggleVisible();
             }
             menuIDs[i] = 0;
         }
     }
-    Fn_703610();
+    HideMenus();
     unk0c = 4;
-    DAT_0119f348 = true;
+    g_bLastMessageWasType17 = true;
 }
 
-extern const float DAT_01016970;
+extern const float g_fPrjMaxDistance_01016970;
 
-struct FUN_00717230_bsobj
+struct FontManager_bsobj
 {
-    void FUN_00a1b020();
+    void CalculateStringDimensions();
 };
 
-FUN_00717230_bsobj* __stdcall FUN_005bd5b0(float* out, int arg, void* holder, float scale, int zero);
+FontManager_bsobj* __stdcall Instance_005bd5b0(float* out, int arg, void* holder, float scale, int zero);
 
-class FUN_00717230_cls
+class IsStringWithinWidth_Class
 {
   public:
     char unk00[0x14];
     int m_14;
     void* m_18;
 
-    unsigned char EvaluateValue_00717230(int arg);
+    unsigned char IsStringWithinWidth(int arg);
 };
 
 // @fnv 0x00717230
-// src: GUESS 0x00717230 (confidence: low)
+// src: GUESS 0x00717230 (confidence: medium)
 // pdb: EditableTextField::StringIsOk | InterfaceManager.obj | debug, object-file run extension, low
 // pdb params: sString
 // pdb locals: stringDims
-unsigned char FUN_00717230_cls::EvaluateValue_00717230(int arg)
+unsigned char IsStringWithinWidth_Class::IsStringWithinWidth(int arg)
 {
     struct
     {
@@ -8211,7 +8236,7 @@ unsigned char FUN_00717230_cls::EvaluateValue_00717230(int arg)
         int u1;
         int u2;
     } p;
-    FUN_005bd5b0(&p.f, arg, m_18, DAT_01016970, 0)->FUN_00a1b020();
+    Instance_005bd5b0(&p.f, arg, m_18, g_fPrjMaxDistance_01016970, 0)->CalculateStringDimensions();
     return ((int)p.f <= m_14) ? 1 : 0;
 }
 
@@ -8227,27 +8252,28 @@ void HostY::SetFlag4(bool on)
     on ? (m_fl |= 4) : (m_fl &= ~4);
 }
 
-struct FUN_007190e0_Child
+struct SystemColorManager_SystemColor_Child
 {
     void Apply(int aInColor);
 };
 
-class FUN_007190e0_cls
+class SetColor_Class
 {
   public:
     int unk00;
-    FUN_007190e0_Child* Find(int aiID);
+    SystemColorManager_SystemColor_Child* Find(int aiID);
     bool ApplyToChild(int aiID, int aInColor);
 };
 
 // Finds the child entry for a1 and, if found, applies a2 to it and returns true; otherwise returns false.
 // @fnv 0x007190e0
+// src: XBOX_DEBUG_PDB 0x007190e0
 // pdb: SystemColorManager::SetColor | InterfaceManager.obj | debug, call graph, high
 // pdb params: aiID, aInColor
 // pdb locals: pcolor
-bool FUN_007190e0_cls::ApplyToChild(int aiID, int aInColor)
+bool SetColor_Class::ApplyToChild(int aiID, int aInColor)
 {
-    FUN_007190e0_Child* child = Find(aiID);
+    SystemColorManager_SystemColor_Child* child = Find(aiID);
     if (child != 0)
     {
         child->Apply(aInColor);
@@ -8261,31 +8287,32 @@ bool FUN_007190e0_cls::ApplyToChild(int aiID, int aInColor)
 
 // Setter on a sub-object: calls a member routine on the object pointed to by
 // field +0x0c and stores the stack argument through the pointer it returns.
-struct FUN_00719340_value_obj
+struct SystemColorManager_SoftSystemColor_value_obj
 {
     int* GetValuePtr();
 };
 
-struct FUN_00719340_cls
+struct SystemColorManager_SoftSystemColor_View
 {
     char unk00[0x0c];
-    FUN_00719340_value_obj* m_pValueObj;
+    SystemColorManager_SoftSystemColor_value_obj* m_pValueObj;
     void SetValue(int value);
 };
 
 // @fnv 0x00719340
+// src: XBOX_DEBUG_PDB 0x00719340
 // pdb: SystemColorManager::SoftSystemColor::SetColor | InterfaceManager.obj | debug, vtable slot, medium
 // pdb params: aiColor
-void FUN_00719340_cls::SetValue(int value)
+void SystemColorManager_SoftSystemColor_View::SetValue(int value)
 {
     *m_pValueObj->GetValuePtr() = value;
 }
 
-struct GlobalObject_011d8c4c
+struct bDisable360Controller_GlobalObject
 {
     void Setting_SetValueB(bool flag);
 };
-extern GlobalObject_011d8c4c DAT_011d8c4c;
+extern bDisable360Controller_GlobalObject bDisable360Controller;
 
 struct MenuPanel_cls
 {
@@ -8294,21 +8321,21 @@ struct MenuPanel_cls
 
 struct InputHelper_cls
 {
-    void UpdateState_005407b0();
+    void SetFlag();
 };
 
 struct OSGlobals_cls
 {
     InputHelper_cls* Main_GetControls(bool flag);
 };
-extern OSGlobals_cls* DAT_011dea0c;
+extern OSGlobals_cls* g_osGlobals_011dea0c;
 
 struct InterfaceMgr_cls
 {
     static MenuPanel_cls* __stdcall InterfaceManager_GetSingleton(bool flag);
 };
 
-struct FUN_00719740_cls
+struct InterfaceManager_SetXBOXController_Class
 {
     void InterfaceManager_SetXBOXController(bool flag);
 };
@@ -8318,59 +8345,59 @@ struct FUN_00719740_cls
 // pdb: SystemColorManager::SetColor | InterfaceManager.obj | retail, object-file run extension, low
 // pdb params: aiID, aInColor
 // pdb locals: pcolor
-void FUN_00719740_cls::InterfaceManager_SetXBOXController(bool flag)
+void InterfaceManager_SetXBOXController_Class::InterfaceManager_SetXBOXController(bool flag)
 {
-    DAT_011d8c4c.Setting_SetValueB(flag);
+    bDisable360Controller.Setting_SetValueB(flag);
     InterfaceMgr_cls::InterfaceManager_GetSingleton(flag == 0)->UpdateControllerState();
-    DAT_011dea0c->Main_GetControls(flag)->UpdateState_005407b0();
+    g_osGlobals_011dea0c->Main_GetControls(flag)->SetFlag();
 }
 
-struct FUN_007e6700_Helper
+struct AnimatingText_Helper
 {
     void* __thiscall GetDisplayText(int);
     void* __thiscall AnimatingText_GetFullText();
 };
 
 
-typedef bool(__cdecl* FUN_007e6700_Callback)(void*);
+typedef bool(__cdecl* RefreshEnteredText_Callback)(void*);
 
-struct FUN_007e6700_Class
+struct RefreshEnteredText_Class
 {
     char padding00[0x28];
     Tile* object28;
     Tile* object2C;
     char padding30[4];
-    FUN_007e6700_Helper helper;
+    AnimatingText_Helper helper;
     char padding38[0x58 - 0x38];
-    FUN_007e6700_Callback callback;
+    RefreshEnteredText_Callback callback;
 
-    void __thiscall ProcessState_007e6700();
+    void __thiscall RefreshEnteredText();
 };
 
 // Calls object28 with 0xFC4 and a helper result, then if callback is set calls object2C with 0xFAF and the callback's result.
 // @fnv 0x007e6700
-// src: GUESS 0x007e6700 (confidence: low)
+// src: GUESS 0x007e6700 (confidence: medium)
 // pdb: TextEntryMenu::Create | TextEntryMenu.obj | debug, object-file run extension, low
 // pdb params: title, defaultText, maxTextLen, func
-void __thiscall FUN_007e6700_Class::ProcessState_007e6700()
+void __thiscall RefreshEnteredText_Class::RefreshEnteredText()
 {
     object28->Set(0xFC4, (const char*)helper.GetDisplayText(1));
 
     if (callback != 0)
     {
-        object2C->FUN_00700320(0xFAF, callback(helper.AnimatingText_GetFullText()));
+        object2C->Set_00700320(0xFAF, callback(helper.AnimatingText_GetFullText()));
     }
 }
 
-extern float DAT_01204360;
-extern const double DAT_01012060;
-extern int DAT_01203b58[];
-extern float DAT_01203350[];
-extern int DAT_01203f58[];
-extern float DAT_01203750[];
-extern const double DAT_010231d8;
-extern const double DAT_01017a10;
-extern const double DAT_01012070;
+extern float g_fNoiseTablesInitialized;
+extern const double _gModifierZero_01012060;
+extern int g_aiNoisePermutation[];
+extern float g_afNoiseGradients[];
+extern int g_aiNoisePermutationWrap[];
+extern float g_afNoiseGradientsWrap[];
+extern const double xg_10231d8;
+extern const double kDouble_4096;
+extern const double g_maxLen_01012070;
 extern "C" int __cdecl rand(void);
 float __cdecl EvaluateQuinticPolynomial(float value);
 void __cdecl BSNoise1D_lerp(float blend, float a, float b);
@@ -8382,38 +8409,38 @@ void __cdecl BSNoise1D_lerp(float blend, float a, float b);
 void __cdecl ApplyNoise(float input)
 {
     int nIndex;
-    if (DAT_01204360 == DAT_01012060)
+    if (g_fNoiseTablesInitialized == _gModifierZero_01012060)
     {
         for (nIndex = 0; nIndex < 256; ++nIndex)
         {
-            DAT_01203b58[nIndex] = nIndex;
-            DAT_01203350[nIndex] = float((rand() % 512) - 256) / DAT_010231d8;
+            g_aiNoisePermutation[nIndex] = nIndex;
+            g_afNoiseGradients[nIndex] = float((rand() % 512) - 256) / xg_10231d8;
         }
 
         while (--nIndex)
         {
-            int saved = DAT_01203b58[nIndex];
+            int saved = g_aiNoisePermutation[nIndex];
             int other = rand() % 256;
-            DAT_01203b58[nIndex] = DAT_01203b58[other];
-            DAT_01203b58[other] = saved;
+            g_aiNoisePermutation[nIndex] = g_aiNoisePermutation[other];
+            g_aiNoisePermutation[other] = saved;
         }
 
         for (nIndex = 0; nIndex < 258; ++nIndex)
         {
-            DAT_01203f58[nIndex] = DAT_01203b58[nIndex];
-            DAT_01203750[nIndex] = DAT_01203350[nIndex];
+            g_aiNoisePermutationWrap[nIndex] = g_aiNoisePermutation[nIndex];
+            g_afNoiseGradientsWrap[nIndex] = g_afNoiseGradients[nIndex];
         }
-        DAT_01204360 = 1.0f;
+        g_fNoiseTablesInitialized = 1.0f;
     }
 
-    float localValue = float(input + DAT_01017a10);
+    float localValue = float(input + kDouble_4096);
     int baseIndex = (int(localValue)) & 255;
     int second = (baseIndex + 1) & 255;
     float frac = localValue - int(localValue);
-    float fractionMinusOne = frac - DAT_01012070;
+    float fractionMinusOne = frac - g_maxLen_01012070;
     float left = EvaluateQuinticPolynomial(frac);
-    float right = frac * DAT_01203350[DAT_01203b58[baseIndex]];
-    float weight = fractionMinusOne * DAT_01203350[DAT_01203b58[second]];
+    float right = frac * g_afNoiseGradients[g_aiNoisePermutation[baseIndex]];
+    float weight = fractionMinusOne * g_afNoiseGradients[g_aiNoisePermutation[second]];
     BSNoise1D_lerp(left, right, weight);
 }
 
@@ -8429,7 +8456,7 @@ struct OwnedNonvirtualUI
 struct EmptySoundHandle
 {
     ~EmptySoundHandle();
-    void FUN_00483710();
+    void DoIdle_Class();
     int state;
 };
 struct UISmartPointer
@@ -8437,7 +8464,7 @@ struct UISmartPointer
     OwnedUIObject* ptr;
     ~UISmartPointer();
     OwnedUIObject* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(OwnedUIObject*);
+    void Reset_Class_0066b0d0(OwnedUIObject*);
 };
 struct UIList
 {
@@ -8674,21 +8701,21 @@ struct UIList4c4
 };
 struct UIGlobalList
 {
-    void FUN_00470470();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
-extern UIGlobalList DAT_011d8b54;
-extern unsigned char DAT_011d8909;
+extern UIGlobalList g_kInterfaceGlobalList_011d8b54;
+extern unsigned char _s_bAllowDetach_011d8909;
 void ClearPendingObject();
-void FUN_00a16850();
+void FontManager_Free();
 void MenuManager_Free();
 void Tile_FreeTraitList();
 void Menu_FreeXMLArchive();
-void Runtime_UpdateState_00718bf0();
+void ShutdownSystemColorManager();
 void MessageMenu_ClearMessageQueue();
 void Interface_ClearTempModel();
 void StartMenu_DestroyMenuElements();
 void ClearRenderedMenuDeleteList();
-struct FUN_0070a920
+struct DestroyInterfaceManager_Class
 {
     int unk000;
     UISmartPointer rootA;
@@ -8788,11 +8815,12 @@ struct FUN_0070a920
     UIList4c4 list4c4;
     EmptySoundHandle sound;
     void InterfaceManager_FreeTimerList();
-    ~FUN_0070a920();
+    ~DestroyInterfaceManager_Class();
 };
 // Destructor: deletes owned objects, releases smart pointers, resets globals and calls the UI teardown helpers.
 // @fnv 0x0070a920
-FUN_0070a920::~FUN_0070a920()
+// src: GUESS 0x0070a920 (confidence: high)
+DestroyInterfaceManager_Class::~DestroyInterfaceManager_Class()
 {
     if (objectb4)
     {
@@ -8802,36 +8830,36 @@ FUN_0070a920::~FUN_0070a920()
     ResetSystemUtility();
     DestroyMenuConsoleSingleton();
     ClearPendingObject();
-    FUN_00a16850();
+    FontManager_Free();
     if (rootA.Modelloader_GetReferencedThis())
     {
-        ((EmptySoundHandle*)rootA.Modelloader_GetReferencedThis())->FUN_00483710();
-        rootA.FUN_0066b0d0(0);
+        ((EmptySoundHandle*)rootA.Modelloader_GetReferencedThis())->DoIdle_Class();
+        rootA.Reset_Class_0066b0d0(0);
     }
     if (rootB.Modelloader_GetReferencedThis())
     {
-        ((EmptySoundHandle*)rootB.Modelloader_GetReferencedThis())->FUN_00483710();
-        rootB.FUN_0066b0d0(0);
+        ((EmptySoundHandle*)rootB.Modelloader_GetReferencedThis())->DoIdle_Class();
+        rootB.Reset_Class_0066b0d0(0);
     }
-    DAT_011d8909 = 1;
+    _s_bAllowDetach_011d8909 = 1;
     delete objecta0;
     delete object9c;
-    DAT_011d8909 = 0;
+    _s_bAllowDetach_011d8909 = 0;
     MenuManager_Free();
     delete object28;
-    rootac.FUN_0066b0d0(0);
-    DAT_011d8a80 = 0;
+    rootac.Reset_Class_0066b0d0(0);
+    g_pInterfaceManager = 0;
     Tile_FreeTraitList();
     Tile_FreeMaybePostUpdateList();
     delete object13c;
     InterfaceManager_FreeTimerList();
     Menu_FreeXMLArchive();
-    DAT_011d8b54.FUN_00470470();
-    Runtime_UpdateState_00718bf0();
+    g_kInterfaceGlobalList_011d8b54.BSSimpleList_VATS_COMMAND_RemoveAll();
+    ShutdownSystemColorManager();
     MessageMenu_ClearMessageQueue();
     Interface_ClearTempModel();
     delete object174;
-    root8c.FUN_0066b0d0(0);
+    root8c.Reset_Class_0066b0d0(0);
     delete object94;
     delete object98;
     StartMenu_DestroyMenuElements();
@@ -8897,7 +8925,7 @@ struct SceneNode
     virtual void v53();
     virtual void v54();
     virtual void AttachChildInAvailableSlot(SceneNode*, bool);
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    void SetTranslate_004bc1f0(float, float, float);
     void UpdateProperties();
     void Update(NiUpdateDataH&);
     void SetAppCulled(bool);
@@ -9047,9 +9075,9 @@ struct AccumulatorPtr
     AccumulatorHolder* object;
 };
 
-extern Setting DAT_011d475c;
-extern Setting DAT_011f3368;
-extern const char DAT_0106ef50[];
+extern Setting sCursorFilename_011d475c;
+extern Setting sDefaultTexAtlas;
+extern const char str_DFallout3PlatformsCommonCodeFallout[];
 struct Manager
 {
     unsigned char state;
@@ -9100,20 +9128,20 @@ void CreateFontManager();
 TileImage* HUDMainMenu_Create();
 void HUDMainMenu_UpdateVisibilityState(int);
 // @fnv 0x0070b240
-// src: COMMUNITY 0x0070b240
+// src: XBOX_RETAIL_PDB 0x0070b240
 // pdb: InterfaceManager::InitSecond | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext, pmenutile, pcursor, UpdateData2
 void Manager::InterfaceManager_InitSecond()
 {
-    AutoMemContext j(13, true, DAT_0106ef50, 667);
+    AutoMemContext j(13, true, str_DFallout3PlatformsCommonCodeFallout, 667);
     CreateFontManager();
     TileImage* c = new TileImage;
     c->Init(0, "Cursor", 0);
     c->Set(0xfad, 2000);
     c->Set(0xfb1, 32);
     c->Set(0xfb0, 32);
-    c->Set(0xfcc, ((InterfaceSettingAccess&)DAT_011d475c).FUN_00403df0(1));
-    c->Set(0xff9, ((InterfaceSettingAccess&)DAT_011f3368).FUN_00403df0(1));
+    c->Set(0xfcc, ((InterfaceSettingAccess&)sCursorFilename_011d475c).String_00403df0(1));
+    c->Set(0xff9, ((InterfaceSettingAccess&)sDefaultTexAtlas).String_00403df0(1));
     c->Set(0xfa1, 0);
     c->Set(0xfa2, 0);
     c->Set(0xfa3, 0);
@@ -9122,15 +9150,15 @@ void Manager::InterfaceManager_InitSecond()
     c->Set(0xfb3, 255);
     c->Set(0xfb4, 255);
     c->Tile_UpdateTile(true);
-    root->AttachChildInAvailableSlot(((SceneNode*)c->GetModel_0056c7f0()), true);
-    ((SceneNode*)c->GetModel_0056c7f0())->NiAVObject_SetTranslate_004bc1f0(0.0f, -1.0f, 0.0f);
-    ((SceneNode*)c->GetModel_0056c7f0())->UpdateProperties();
+    root->AttachChildInAvailableSlot(((SceneNode*)c->GetNode_0056c7f0()), true);
+    ((SceneNode*)c->GetNode_0056c7f0())->SetTranslate_004bc1f0(0.0f, -1.0f, 0.0f);
+    ((SceneNode*)c->GetNode_0056c7f0())->UpdateProperties();
     NiUpdateDataH l;
     l.NiUpdateData(0.0f, false, false);
-    ((SceneNode*)c->GetModel_0056c7f0())->Update(l);
+    ((SceneNode*)c->GetNode_0056c7f0())->Update(l);
     cursor = c;
     InterfaceManager_UpdateCursor();
-    ((SceneNode*)cursor->GetModel_0056c7f0())->SetAppCulled(true);
+    ((SceneNode*)cursor->GetNode_0056c7f0())->SetAppCulled(true);
     first = new Accumulator;
     first->ShadowSceneNode_SetSceneGraphIndex(1);
     second = new Accumulator;
@@ -9141,14 +9169,14 @@ void Manager::InterfaceManager_InitSecond()
     HUDMainMenu_UpdateVisibilityState(4);
     if (e)
         e->Set(0xfa3, 0);
-    ((SceneNode*)cursor->GetModel_0056c7f0())->SetAppCulled(true);
+    ((SceneNode*)cursor->GetNode_0056c7f0())->SetAppCulled(true);
     cursor->Set(0xfa3, 0);
     cursor->Tile_UpdateTile(true);
     initialized = true;
 }
 }
 
-namespace fnv_0070f4e0 {
+namespace fnv_QueueHudCallback {
 
 struct PlayerStub
 {
@@ -9293,7 +9321,7 @@ struct PlayerStub
     virtual void v08a();
     virtual bool v22c(int);
     virtual bool v230();
-    bool FUN_005a03f0(unsigned int);
+    bool TestConditionFlags_005a03f0(unsigned int);
     bool PlayerCharacter_Is3rdPerson();
     bool GetUnderAIControl();
     bool PlayerCharacter_GetTempPerson();
@@ -9305,15 +9333,15 @@ struct VATS
 {
     unsigned int GetMode();
 };
-extern VATS DAT_011f2250;
-extern bool DAT_011e0780;
-extern const double DAT_01012060;
+extern VATS actorVats_011f2250;
+extern bool g_bPlayerActionInputBlocked;
+extern const double _gModifierZero_01012060;
 double __cdecl GetCameraShakeMult();
 struct IfaceStub
 {
-    bool FUN_00701450(int);
+    bool HasFader(int);
 };
-extern IfaceStub* DAT_011d8804;
+extern IfaceStub* reloadFade_011d8804;
 struct IMStub
 {
     int unk000;
@@ -9629,12 +9657,12 @@ struct IMStub
 // @fnv 0x0070f4e0
 void IMStub::QueueHudCallback(void (*cb)(), int value)
 {
-    if (!((PlayerStub*)_g_thePlayer)->FUN_005a03f0(4) && !((PlayerStub*)_g_thePlayer)->v22c(0) &&
+    if (!((PlayerStub*)_g_thePlayer)->TestConditionFlags_005a03f0(4) && !((PlayerStub*)_g_thePlayer)->v22c(0) &&
         PlayerCharacter_GetWant3rdPerson((PlayerStub*)_g_thePlayer) == ((PlayerStub*)_g_thePlayer)->PlayerCharacter_Is3rdPerson() &&
         !((PlayerStub*)_g_thePlayer)->GetUnderAIControl() && !((PlayerStub*)_g_thePlayer)->PlayerCharacter_GetTempPerson() &&
         (!HUDMainMenu_pme || !HUDMainMenu_pme->GetVisible()) && InterfaceManager_TileIsAcceptingEvents(0) &&
-        !((PlayerStub*)_g_thePlayer)->v230() && !DAT_011f2250.GetMode() && !DAT_011e0780 &&
-        GetCameraShakeMult() == DAT_01012060 && !DAT_011d8804->FUN_00701450(1))
+        !((PlayerStub*)_g_thePlayer)->v230() && !actorVats_011f2250.GetMode() && !g_bPlayerActionInputBlocked &&
+        GetCameraShakeMult() == _gModifierZero_01012060 && !reloadFade_011d8804->HasFader(1))
     {
         if (value)
             CombatController_GetCombatState()->Set(0x1771, value);
@@ -9647,29 +9675,29 @@ void IMStub::QueueHudCallback(void (*cb)(), int value)
         }
     }
 }
-}  // namespace fnv_0070f4e0
+}  // namespace fnv_QueueHudCallback
 
-namespace fnv_00710060 {
+namespace fnv_GetGamepadInput {
 bool InterfaceManager_Has360Controller();
 int InterfaceManager_CheckMenuButton(int eAction, int abUseThumbstickInput);
-struct C877720
+struct Main
 {
     int Main_GetControls();
 };
-struct C825c00
+struct GetSection_Class
 {
-    unsigned int FUN_00825c00();
+    unsigned int GetSection_00825c00();
 };
-struct C403e20
+struct Float_Class
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern C877720* DAT_011dea0c;
-extern C825c00 DAT_011f6394;
-extern C403e20 DAT_011d8b38;
-extern C403e20 DAT_011d8aa4;
+extern Main* g_osGlobals_011dea0c;
+extern GetSection_Class g_timeGlobal_011f6394_2;
+extern Float_Class fKeyRepeatTime_011d8b38;
+extern Float_Class fXenonMenuDpadRepeatSpeed;
 
-struct FUN_00710060_cls
+struct GetGamepadInput_Class
 {
     char unk00[0x7d];
     bool unk7d;
@@ -9681,7 +9709,7 @@ struct FUN_00710060_cls
 
 // @fnv 0x00710060
 // src: COMMUNITY 0x00710060
-int FUN_00710060_cls::InterfaceManager_GetKeyboardInputCodeFromControllerInput(bool p1, bool p2, bool* p3)
+int GetGamepadInput_Class::InterfaceManager_GetKeyboardInputCodeFromControllerInput(bool p1, bool p2, bool* p3)
 {
     int e;
     int f1;
@@ -9704,7 +9732,7 @@ int FUN_00710060_cls::InterfaceManager_GetKeyboardInputCodeFromControllerInput(b
     result2 = 0;
     if (!InterfaceManager_Has360Controller() || unk7d)
         return result2;
-    aSig = DAT_011dea0c->Main_GetControls();
+    aSig = g_osGlobals_011dea0c->Main_GetControls();
     kPi = true;
     if (InterfaceManager_CheckMenuButton(9, 1) == 2 || InterfaceManager_CheckMenuButton(9, 1) == 1)
     {
@@ -9804,19 +9832,19 @@ int FUN_00710060_cls::InterfaceManager_GetKeyboardInputCodeFromControllerInput(b
             unk15c = result2;
             if ((p1 && a1 + aA2 + nn5 + b2) || (p2 && aA4 + uA3 + b4 + B3))
             {
-                unk160 = (unsigned int)((double)DAT_011f6394.FUN_00825c00() + *DAT_011d8b38.Setting_Float_00403e20());
+                unk160 = (unsigned int)((double)g_timeGlobal_011f6394_2.GetSection_00825c00() + *fKeyRepeatTime_011d8b38.Float_00403e20());
             }
             else
             {
-                unk160 = DAT_011f6394.FUN_00825c00() * 2;
+                unk160 = g_timeGlobal_011f6394_2.GetSection_00825c00() * 2;
             }
         }
-        else if (unk15c == m6 && unk160 <= DAT_011f6394.FUN_00825c00())
+        else if (unk15c == m6 && unk160 <= g_timeGlobal_011f6394_2.GetSection_00825c00())
         {
             result2 = unk15c;
             if ((p1 && a1 + aA2 + nn5 + b2) || (p2 && aA4 + uA3 + b4 + B3))
             {
-                unk160 = (unsigned int)((double)DAT_011f6394.FUN_00825c00() + *DAT_011d8aa4.Setting_Float_00403e20());
+                unk160 = (unsigned int)((double)g_timeGlobal_011f6394_2.GetSection_00825c00() + *fXenonMenuDpadRepeatSpeed.Float_00403e20());
             }
         }
         else if (unk15c != m6)
@@ -9860,11 +9888,11 @@ int FUN_00710060_cls::InterfaceManager_GetKeyboardInputCodeFromControllerInput(b
     if (kPi)
     {
         unk15c = 0;
-        unk160 = DAT_011f6394.FUN_00825c00() * 2;
+        unk160 = g_timeGlobal_011f6394_2.GetSection_00825c00() * 2;
     }
     return result2;
 }
-}  // namespace fnv_00710060
+}  // namespace fnv_GetGamepadInput
 
 
 struct HitRecord
@@ -9876,36 +9904,36 @@ struct HitResults
     unsigned int TESMain_GetThread();
     HitRecord* ProcessArray_GetItem(unsigned int);
 };
-struct GlobalObject_00e98f20
+struct NiPick_GlobalObject
 {
     int queryType, sortType, intersectType, coordinateType;
     int frontOnly, returnNormals, returnTextures, returnColors;
     void* root;
     void* results;
     unsigned int resultCount, resultCapacity, growBy;
-    GlobalObject_00e98f20(int, int);
-    ~GlobalObject_00e98f20();
+    NiPick_GlobalObject(int, int);
+    ~NiPick_GlobalObject();
     void SetByteAtOffset17(int);
-    void SetTarget_00705fc0(void*);
-    void FUN_006ecd40(int);
-    bool FUN_00e98e20(NiPoint3&, NiPoint3&, int);
-    HitResults* FUN_00500940();
+    void NiPick_SetTarget(void*);
+    void Initialize_006ecd40(int);
+    bool PerformPick_00e98e20(NiPoint3&, NiPoint3&, int);
+    HitResults* GetHeader_00500940();
 };
-struct GlobalObject2_0096a2d0
+struct BSSimpleList_VATS_COMMAND_GlobalObject2
 {
     void* item;
-    GlobalObject2_0096a2d0* next;
-    GlobalObject2_0096a2d0();
-    ~GlobalObject2_0096a2d0();
+    BSSimpleList_VATS_COMMAND_GlobalObject2* next;
+    BSSimpleList_VATS_COMMAND_GlobalObject2();
+    ~BSSimpleList_VATS_COMMAND_GlobalObject2();
     bool BSSimpleList_TESLevSpell_IsInList(void*&);
-    void FUN_00905820(void*&);
+    void AddTail_00905820(void*&);
     void*& NiPoint3();
-    GlobalObject2_0096a2d0* FUN_00726070();
-    void FUN_00470470();
+    BSSimpleList_VATS_COMMAND_GlobalObject2* BSstrcat_00726070();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 struct PickWorld
 {
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* GetFormID_0084e3a0_2();
 };
 
 struct CameraData
@@ -9915,7 +9943,7 @@ struct CameraData
 struct SceneCamera
 {
     void SceneGraph_SetCameraFOV(float, int, int, int);
-    CameraData* FUN_006629f0();
+    CameraData* GetAnimationData();
 };
 SceneCamera* Main_GetWorldSceneGraph();
 void* __cdecl TESObjectREFR_FindReferenceFor3D(void*);
@@ -9928,7 +9956,7 @@ struct PickOwner
     float screenY;
     int unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     int unk60, unk64, unk68, unk6c;
-    GlobalObject2_0096a2d0 objects;
+    BSSimpleList_VATS_COMMAND_GlobalObject2 objects;
     int objectCount;
     void UpdatePickObjects();
 };
@@ -9937,41 +9965,41 @@ void PickOwner::UpdatePickObjects()
 {
     NiPoint3 d;
     NiPoint3 e;
-    GlobalObject_00e98f20 c(0, 8);
-    GlobalObject2_0096a2d0 b;
+    NiPick_GlobalObject c(0, 8);
+    BSSimpleList_VATS_COMMAND_GlobalObject2 b;
     bool a = true;
     c.SetByteAtOffset17(1);
-    c.SetTarget_00705fc0(((PickWorld*)g_TES)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-    c.FUN_006ecd40(0);
-    Main_GetWorldSceneGraph()->SceneGraph_SetCameraFOV(PlayerCharacter_GetWorldFOV((PlayerCharacter*)DAT_011dea3c), 0, 0, 0);
-    Main_GetWorldSceneGraph()->FUN_006629f0()->MapScreenToRay((int)screenX, (int)screenY, d, e, 0);
-    if (c.FUN_00e98e20(d, e, 0))
+    c.NiPick_SetTarget(((PickWorld*)g_TES)->GetFormID_0084e3a0_2());
+    c.Initialize_006ecd40(0);
+    Main_GetWorldSceneGraph()->SceneGraph_SetCameraFOV(PlayerCharacter_GetWorldFOV((PlayerCharacter*)g_thePlayer_011dea3c_2), 0, 0, 0);
+    Main_GetWorldSceneGraph()->GetAnimationData()->MapScreenToRay((int)screenX, (int)screenY, d, e, 0);
+    if (c.PerformPick_00e98e20(d, e, 0))
     {
-        GlobalObject2_0096a2d0* existing = &objects;
-        for (unsigned int i = 0; i < c.FUN_00500940()->TESMain_GetThread(); ++i)
+        BSSimpleList_VATS_COMMAND_GlobalObject2* existing = &objects;
+        for (unsigned int i = 0; i < c.GetHeader_00500940()->TESMain_GetThread(); ++i)
         {
-            void* object = TESObjectREFR_FindReferenceFor3D(c.FUN_00500940()->ProcessArray_GetItem(i)->AnimatingText_GetFullText());
+            void* object = TESObjectREFR_FindReferenceFor3D(c.GetHeader_00500940()->ProcessArray_GetItem(i)->AnimatingText_GetFullText());
             if (!b.BSSimpleList_TESLevSpell_IsInList(object))
             {
-                b.FUN_00905820(object);
+                b.AddTail_00905820(object);
                 if (existing && existing->NiPoint3() != object)
                     a = false;
                 else if (a && existing)
-                    existing = existing->FUN_00726070();
+                    existing = existing->BSstrcat_00726070();
             }
         }
     }
-    objects.FUN_00470470();
+    objects.BSSimpleList_VATS_COMMAND_RemoveAll();
     objectCount = 0;
     if (!a)
     {
-        for (GlobalObject2_0096a2d0* node = &b; node && node->NiPoint3(); node = node->FUN_00726070())
-            objects.FUN_00905820(node->NiPoint3());
+        for (BSSimpleList_VATS_COMMAND_GlobalObject2* node = &b; node && node->NiPoint3(); node = node->BSstrcat_00726070())
+            objects.AddTail_00905820(node->NiPoint3());
     }
-    b.FUN_00470470();
+    b.BSSimpleList_VATS_COMMAND_RemoveAll();
 }
 
-extern const double DAT_01032980;
+extern const double kDouble_0p0001;
 namespace std {
 float __cdecl abs(float);
 }
@@ -9995,8 +10023,8 @@ struct AlphaNode
     virtual void v06();
     virtual AlphaGeometry* AsGeometry();
     AlphaNode* NiAVObject_GetParent();
-    unsigned int FUN_0043b480();
-    AlphaNode* FUN_0043b4a0(unsigned int);
+    unsigned int GetArrayCount();
+    AlphaNode* NiNode_GetAt(unsigned int);
 };
 Tile* __cdecl Tile_GetTileFromNode(void*);
 unsigned int __cdecl NiShadeProperty_GetType();
@@ -10030,46 +10058,46 @@ void AlphaInterface::SetNodeAlpha(AlphaNode* node, float value, float inheritedA
         if (current->IsTraitNonZero(4011))
         {
             if (std::abs(value) < 1.0)
-                current->FUN_00700320(4003, false);
+                current->Set_00700320(4003, false);
             else
-                current->FUN_00700320(4003, true);
+                current->Set_00700320(4003, true);
             return;
         }
-        scale = current->FUN_00a011b0(4009) / 255.0;
+        scale = current->GetFloat_00a011b0(4009) / 255.0;
     }
     AlphaGeometry* object = node->AsGeometry();
     if (object)
     {
-        float alpha = std::abs(value) < DAT_01032980 ? 0.0f : BSMAX_00404010(0.0f, BSMIN(value * scale, scale));
+        float alpha = std::abs(value) < kDouble_0p0001 ? 0.0f : PrjMax_00404010(0.0f, BSMIN(value * scale, scale));
         AlphaProperty* property = object->GetProperty(NiShadeProperty_GetType());
         if (property)
             property->TileShaderProperty_SetTileAlpha(alpha);
     }
-    if (pNode && (!current || current->FUN_00a011b0(4010) != 9000.0))
+    if (pNode && (!current || current->GetFloat_00a011b0(4010) != 9000.0))
     {
-        for (unsigned int index = 0; index < pNode->FUN_0043b480(); ++index)
-            SetNodeAlpha(pNode->FUN_0043b4a0(index), value, scale);
+        for (unsigned int index = 0; index < pNode->GetArrayCount(); ++index)
+            SetNodeAlpha(pNode->NiNode_GetAt(index), value, scale);
     }
 }
 
-extern const double DAT_01011590;
-extern const double DAT_0106f290;
+extern const double kDouble_2_01011590;
+extern const double renderDepthScale_0106f290;
 
 
-struct FUN_0043c490_node
+struct NiAVObject_node
 {
-    NiPoint3& GetTranslate_0043c490();
+    NiPoint3& NiAVObject_GetTranslate();
     void NiAVObject_SetTranslate(const NiPoint3* apPos);
     void NiAVObject_Update(const NiUpdateData& arData);
-    void FUN_00450f90(bool abCulled);
+    void NiAVObject_SetAppCulled(bool abCulled);
 };
 
 
-float __cdecl FUN_00715d40();
+float __cdecl InterfaceManager_GetScreenWidth();
 double __cdecl InterfaceManager_GetRealScreenHeight();
 double __cdecl InterfaceManager_GetRealScreenWidth();
 
-struct FUN_007151b0_shell
+struct SetCursorPos_Class
 {
     char pad00[0x28];
     Tile* pTile;
@@ -10084,36 +10112,37 @@ struct FUN_007151b0_shell
 };
 
 // @fnv 0x007151b0
+// src: XBOX_DEBUG_PDB 0x007151b0
 // pdb: InterfaceManager::SetCursorPos | InterfaceManager.obj | debug, call graph (shared callers), high
 // pdb params: afX, afY
 // pdb locals: UpdateData, xnewpos
-__declspec(dllexport) inline void FUN_007151b0_shell::UpdateTilePosition(float afX, float afY)
+__declspec(dllexport) inline void SetCursorPos_Class::UpdateTilePosition(float afX, float afY)
 {
     static NiPoint3 kLast;
 
-    (InterfaceTripleCopy&)kPos = (const InterfaceTripleCopy&)((FUN_0043c490_node*)pTile->GetModel_0056c7f0())->GetTranslate_0043c490();
-    kPos.x = FUN_00715d40() * afX - FUN_00715d40() / DAT_01011590;
-    kPos.z = InterfaceManager_GetScreenHeight() * -afY + InterfaceManager_GetScreenHeight() / DAT_01011590;
-    ((FUN_0043c490_node*)pTile->GetModel_0056c7f0())->NiAVObject_SetTranslate(&kPos);
+    (InterfaceTripleCopy&)kPos = (const InterfaceTripleCopy&)((NiAVObject_node*)pTile->GetNode_0056c7f0())->NiAVObject_GetTranslate();
+    kPos.x = InterfaceManager_GetScreenWidth() * afX - InterfaceManager_GetScreenWidth() / kDouble_2_01011590;
+    kPos.z = InterfaceManager_GetScreenHeight() * -afY + InterfaceManager_GetScreenHeight() / kDouble_2_01011590;
+    ((NiAVObject_node*)pTile->GetNode_0056c7f0())->NiAVObject_SetTranslate(&kPos);
     NiUpdateData kUpdateData(0.0f, false, false);
-    ((FUN_0043c490_node*)pTile->GetModel_0056c7f0())->NiAVObject_Update(kUpdateData);
+    ((NiAVObject_node*)pTile->GetNode_0056c7f0())->NiAVObject_Update(kUpdateData);
 
     NiPoint3 kComputedPos;
-    kComputedPos.x = (kPos.x + 3.0) * (InterfaceManager_GetRealScreenWidth() / FUN_00715d40()) + InterfaceManager_GetRealScreenWidth() / DAT_01011590;
+    kComputedPos.x = (kPos.x + 3.0) * (InterfaceManager_GetRealScreenWidth() / InterfaceManager_GetScreenWidth()) + InterfaceManager_GetRealScreenWidth() / kDouble_2_01011590;
     kComputedPos.y = 0.0f;
-    kComputedPos.z = InterfaceManager_GetRealScreenHeight() / DAT_01011590 - kPos.z * (InterfaceManager_GetRealScreenHeight() / InterfaceManager_GetScreenHeight());
+    kComputedPos.z = InterfaceManager_GetRealScreenHeight() / kDouble_2_01011590 - kPos.z * (InterfaceManager_GetRealScreenHeight() / InterfaceManager_GetScreenHeight());
     if (kComputedPos == kLast)
     {
         (InterfaceTripleCopy&)kLast = (const InterfaceTripleCopy&)kComputedPos;
-        kComputedPos.y = pTile->FUN_00a011b0(0xfad) * DAT_0106f290;
+        kComputedPos.y = pTile->GetFloat_00a011b0(0xfad) * renderDepthScale_0106f290;
         (InterfaceTripleCopy&)kTarget = (const InterfaceTripleCopy&)kComputedPos;
         if (!InterfaceManager_Has360Controller() || bFlag7d)
         {
             m_bDecalsEnabled = true;
             if (InterfaceManager_GetMenuMode() == 2)
             {
-                ((FUN_0043c490_node*)pTile->GetModel_0056c7f0())->FUN_00450f90(false);
-                pTile->FUN_00700320(0xfa3, 1);
+                ((NiAVObject_node*)pTile->GetNode_0056c7f0())->NiAVObject_SetAppCulled(false);
+                pTile->Set_00700320(0xfa3, 1);
             }
         }
     }
@@ -10121,9 +10150,9 @@ __declspec(dllexport) inline void FUN_007151b0_shell::UpdateTilePosition(float a
     if (kTarget.x != kComputedPos.x || kTarget.z != kComputedPos.z)
     {
         m_bDecalsEnabled = true;
-        kTarget.x = InterfaceManager_GetRealScreenWidth() / FUN_00715d40() * kTarget.x + InterfaceManager_GetRealScreenWidth() / DAT_01011590;
-        kTarget.y = pTile->FUN_00a011b0(0xfad) * DAT_0106f290;
-        kTarget.z = InterfaceManager_GetRealScreenHeight() / DAT_01011590 - InterfaceManager_GetRealScreenHeight() / InterfaceManager_GetScreenHeight() * kTarget.z;
+        kTarget.x = InterfaceManager_GetRealScreenWidth() / InterfaceManager_GetScreenWidth() * kTarget.x + InterfaceManager_GetRealScreenWidth() / kDouble_2_01011590;
+        kTarget.y = pTile->GetFloat_00a011b0(0xfad) * renderDepthScale_0106f290;
+        kTarget.z = InterfaceManager_GetRealScreenHeight() / kDouble_2_01011590 - InterfaceManager_GetRealScreenHeight() / InterfaceManager_GetScreenHeight() * kTarget.z;
     }
 }
 
@@ -10138,8 +10167,9 @@ struct KeyboardHandler : InterfaceManager
     unsigned int HandleKeyEvent(int event, int key);
 };
 
-// Translates a key event into a result code, updating modifier flags and shift state and forwarding special keys to FUN_007166f0.
+// Translates a key event into a result code, updating modifier flags and shift state and forwarding special keys to SetRepeatingKey.
 // @fnv 0x007154b0
+// src: XBOX_DEBUG_PDB 0x007154b0
 // pdb: InterfaceManager::GetChar | InterfaceManager.obj | debug, object-file gap fill, medium
 // pdb params: aiEventType, aikey
 // pdb locals: ireturn_val, trans
@@ -10246,11 +10276,11 @@ unsigned int KeyboardHandler::HandleKeyEvent(int event, int key)
 }
 
 // @fnv 0x00715770
-// src: COMMUNITY 0x00715770
+// src: XBOX_DEBUG_PDB 0x00715770
 // pdb: StartMenu::IsInPreIIS | InterfaceManager.obj | debug, object-file gap fill, medium
 bool __cdecl IsInStartMenuAndLoadingMainMenu()
 {
-    return StartMenu_MainMenuIsActive() && DAT_011daac0->IsFlagSet(static_cast<StartMenu::Flag>(0x80000));
+    return StartMenu_MainMenuIsActive() && g_pStartMenu_011daac0->IsFlagSet(static_cast<StartMenu::Flag>(0x80000));
 }
 
 struct FocusMenu
@@ -10324,7 +10354,7 @@ struct FocusManager
 };
 // Updates hover and active tile state for a trait change, notifying listeners, playing sounds and clearing the active tile when needed.
 // @fnv 0x00715860
-// src: XBOX_PDB 0x00715860
+// src: XBOX_RETAIL_PDB 0x00715860
 // pdb: InterfaceManager::SetCurrentFocusTarget | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: apTarget, aiType, abPlaySounds
 // pdb locals: isound_type
@@ -10404,8 +10434,9 @@ struct InterfaceMenuRegistry
 {
     Menu* FindTopMenu();
 };
-InterfaceMenuRegistry* __cdecl FUN_0071e290(bool);
+InterfaceMenuRegistry* __cdecl Instance_0071e290(bool);
 // @fnv 0x007160f0
+// src: XBOX_RETAIL_PDB 0x007160f0
 // pdb: InterfaceManager::ScanForMaxFocus | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: aiMaxFocus, apTarget
 // pdb locals: imax_focus, pbest_match, imin_index, elem, ifocus, pmenu, ptile, pvalue, iindex
@@ -10422,7 +10453,7 @@ Tile* InterfaceManager::ScanForMaxFocus(int* aiMaxFocus, Tile* apTarget)
         current = (-2147483647 - 1);
         if (!apTarget)
         {
-            Menu* root = FUN_0071e290(true)->FindTopMenu();
+            Menu* root = Instance_0071e290(true)->FindTopMenu();
             if (root)
                 apTarget = root->GetTile();
             else
@@ -10490,9 +10521,9 @@ Tile* InterfaceManager::ScanForMaxFocus(int* aiMaxFocus, Tile* apTarget)
 }
 
 // Scale an integer count by a float factor.
-// Calls FUN_00717890 to get an integer value and divides it by the result of FUN_00715da0, returning the quotient as a float.
+// Calls InventoryMenu_GetHeight to get an integer value and divides it by the result of GetScreenHeight, returning the quotient as a float.
 // @fnv 0x00717860
-// src: COMMUNITY 0x00717860
+// src: XBOX_DEBUG_PDB 0x00717860
 // pdb: InterfaceManager::GetMenuHeight | InterfaceManager.obj | debug, upstream name already matches, high
 float __cdecl InterfaceManager_GetMenuHeight()
 {
@@ -10500,10 +10531,10 @@ float __cdecl InterfaceManager_GetMenuHeight()
     return (float)((double)value / InterfaceManager_GetScreenHeight());
 }
 
-extern const double DAT_0101e568;
-float __cdecl FUN_004bd510(float, float);
+extern const double g_d255;
+float __cdecl RoundToNearestStep_004bd510(float, float);
 
-class FUN_00719490_cls
+class SystemColorManager_SystemColor
 {
   public:
     virtual void v0();
@@ -10513,14 +10544,14 @@ class FUN_00719490_cls
 };
 
 // @fnv 0x00719490
-// src: XBOX_PDB 0x00719490
+// src: XBOX_RETAIL_PDB 0x00719490
 // pdb: SystemColorManager::SystemColor::SetColor | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: aInColor
-int FUN_00719490_cls::SystemColorManager_SystemColor_SetColor(float* aInColor)
+int SystemColorManager_SystemColor::SystemColorManager_SystemColor_SetColor(float* aInColor)
 {
-    return v2(PackRgba((unsigned int)FUN_004bd510((float)(aInColor[0] * DAT_0101e568), 1.0f),
-                       (unsigned int)FUN_004bd510((float)(aInColor[1] * DAT_0101e568), 1.0f),
-                       (unsigned int)FUN_004bd510((float)(aInColor[2] * DAT_0101e568), 1.0f), 0xff));
+    return v2(PackRgba((unsigned int)RoundToNearestStep_004bd510((float)(aInColor[0] * g_d255), 1.0f),
+                       (unsigned int)RoundToNearestStep_004bd510((float)(aInColor[1] * g_d255), 1.0f),
+                       (unsigned int)RoundToNearestStep_004bd510((float)(aInColor[2] * g_d255), 1.0f), 0xff));
 }
 
 void Tile_AddToTable(const char*, bool);
@@ -10601,14 +10632,14 @@ void Context::UpdateControllerState(int unused)
 
 struct AnimationItem
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
     int GetField19C();
     int GetField1BC();
     int GetUnk15C();
 };
 struct AnimationReference
 {
-    AnimationItem* FUN_0044ddc0();
+    AnimationItem* GetFlags_0044ddc0_2();
 };
 struct AnimationActorValues
 {
@@ -10616,7 +10647,7 @@ struct AnimationActorValues
     virtual void Copy();
     virtual void Reset();
     virtual float GetCurrentValue(int value);
-    float FUN_0066ef50(int aiWhich);
+    float GetClampedActorFloatValue(int aiWhich);
 };
 struct AnimationPlayer
 {
@@ -10664,10 +10695,10 @@ struct AnimationPlayer
     AnimationActorValues values;
 };
 void BSClamp_float(float*, float, float);
-void FUN_005e58f0(int, PlayerObj_interfacemanager*, ...);
-extern float DAT_011d8a68;
-extern unsigned int DAT_011d8a64;
-extern bool DAT_011d8a50;
+void HandleEntryPoint(int, PlayerObj_interfacemanager*, ...);
+extern float g_fControllerRepeatAccumulator;
+extern unsigned int g_uiLastControllerUpdateTime;
+extern bool g_bInterfaceManagerStateFlag;
 
 // Updates two animation tiles' trait 4009 values from a clamped fade level, sets a status tile, and advances the fade level between -230 and 485.
 // @fnv 0x00719790
@@ -10683,7 +10714,7 @@ void __cdecl InterfaceManager_UpdatePipBoyInventoryEffects(Tile* pTileFade1, Til
     float rate = -230.0f;    // Lower animation bound.
     float maximum;           // Current clamped alpha.
     float minimum = 0.25f;   // Animation rate.
-    maximum = DAT_011d8a68;
+    maximum = g_fControllerRepeatAccumulator;
     BSClamp_float(&maximum, 0.0f, 255.0f);
     float inverse = 255.0 - maximum;
     BSClamp_float(&inverse, 0.0f, 255.0f);
@@ -10694,39 +10725,39 @@ void __cdecl InterfaceManager_UpdatePipBoyInventoryEffects(Tile* pTileFade1, Til
     }
     if (pTilePulseSTR && pItemPulseSTRREQ && !abSkill)
     {
-        AnimationItem* item = pItemPulseSTRREQ ? pItemPulseSTRREQ->FUN_0044ddc0() : 0;
+        AnimationItem* item = pItemPulseSTRREQ ? pItemPulseSTRREQ->GetFlags_0044ddc0_2() : 0;
         float value = 0.0f;
-        FUN_005e58f0(53, DAT_011dea3c, pItemPulseSTRREQ->FUN_0044ddc0(), &value);
-        value += ((AnimationPlayer*)DAT_011dea3c)->values.FUN_0066ef50(5);
-        if (item && item->FUN_00401170() == 40 && value < item->GetField19C())
+        HandleEntryPoint(53, g_thePlayer_011dea3c_2, pItemPulseSTRREQ->GetFlags_0044ddc0_2(), &value);
+        value += ((AnimationPlayer*)g_thePlayer_011dea3c_2)->values.GetClampedActorFloatValue(5);
+        if (item && item->GetFormType_00401170() == 40 && value < item->GetField19C())
             pTilePulseSTR->Tile_Set(4009, inverse > 128.0 ? inverse : maximum, true);
         else
             pTilePulseSTR->Tile_Set(4009, 255.0f, true);
     }
     else if (pTilePulseSTR && pItemPulseSTRREQ && abSkill)
     {
-        AnimationItem* item = pItemPulseSTRREQ ? pItemPulseSTRREQ->FUN_0044ddc0() : 0;
-        float value = ((AnimationPlayer*)DAT_011dea3c)->values.GetCurrentValue(item->GetUnk15C());
-        if (item && item->FUN_00401170() == 40 && value < item->GetField1BC())
+        AnimationItem* item = pItemPulseSTRREQ ? pItemPulseSTRREQ->GetFlags_0044ddc0_2() : 0;
+        float value = ((AnimationPlayer*)g_thePlayer_011dea3c_2)->values.GetCurrentValue(item->GetUnk15C());
+        if (item && item->GetFormType_00401170() == 40 && value < item->GetField1BC())
             pTilePulseSTR->Tile_Set(4009, inverse > 128.0 ? inverse : maximum, true);
         else
             pTilePulseSTR->Tile_Set(4009, 255.0f, true);
     }
     unsigned int alpha = g_timeGlobal.GetSection();  // Current time.
-    unsigned int uiDelta = alpha - DAT_011d8a64;     // Elapsed time.
-    DAT_011d8a64 = alpha;
-    if (DAT_011d8a50)
-        DAT_011d8a68 -= uiDelta * minimum;
+    unsigned int uiDelta = alpha - g_uiLastControllerUpdateTime;     // Elapsed time.
+    g_uiLastControllerUpdateTime = alpha;
+    if (g_bInterfaceManagerStateFlag)
+        g_fControllerRepeatAccumulator -= uiDelta * minimum;
     else
-        DAT_011d8a68 += uiDelta * minimum;
-    BSClamp_float(&DAT_011d8a68, rate, elapsed);
-    if (DAT_011d8a68 >= elapsed)
-        DAT_011d8a50 = true;
-    if (DAT_011d8a68 <= rate)
-        DAT_011d8a50 = false;
+        g_fControllerRepeatAccumulator += uiDelta * minimum;
+    BSClamp_float(&g_fControllerRepeatAccumulator, rate, elapsed);
+    if (g_fControllerRepeatAccumulator >= elapsed)
+        g_bInterfaceManagerStateFlag = true;
+    if (g_fControllerRepeatAccumulator <= rate)
+        g_bInterfaceManagerStateFlag = false;
 }
 
-namespace fnv_00713fb0 {
+namespace fnv_RenderMenu {
 struct D3DVP
 {
     unsigned int X;
@@ -10995,8 +11026,8 @@ struct RT
 
 struct ScreenObj
 {
-    unsigned int FUN_0044ddc0();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFlags_0044ddc0_2();
+    unsigned int GetFormID_0084e3a0_2();
 };
 
 struct Renderer
@@ -11078,14 +11109,14 @@ struct Renderer
 
     Shadow* GetField8B8();
 
-    void* FUN_005585e0();
+    void* GetMapName();
 
     void RendererClearBufferHook(NiColorA* c, int b);
 };
 
 struct Obj10
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
 };
 
 struct Obj6629
@@ -11095,8 +11126,8 @@ struct Obj6629
 
 struct Obj7fa
 {
-    Obj10* FUN_008d80e0();
-    Obj6629* FUN_006629f0();
+    Obj10* GetProcessInteger();
+    Obj6629* GetAnimationData();
 };
 
 struct ScopeE8
@@ -11133,28 +11164,28 @@ struct ObjF0
 
 struct FlagHolder
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
 
-extern FlagHolder DAT_011db2cc;
+extern FlagHolder bUsePipboyMode_011db2cc;
 
-extern unsigned char DAT_011f9426;
+extern unsigned char xg_b_11f9426;
 
-extern float DAT_011ad840;
+extern float g_kTileShaderViewportRect;
 
-extern float DAT_011ad844;
+extern float g_fViewportRight;
 
-extern float DAT_011ad848;
+extern float g_fViewportTop;
 
-extern float DAT_011ad84c;
+extern float g_fViewportBottom;
 
-extern NiColorA DAT_011a9bd0;
+extern NiColorA g_kDefaultColor_011a9bd0;
 
-extern float DAT_01026994;
+extern float kFloat_0p33_01026994;
 
-extern float DAT_010340a4;
+extern float kFloat_0p66;
 
-extern const char DAT_0106ef50[];
+extern const char str_DFallout3PlatformsCommonCodeFallout[];
 
 bool __cdecl BSRenderedTexture_QOutsideFrame();
 
@@ -11176,7 +11207,7 @@ bool __cdecl InterfaceManager_IsCurrentRenderedMenuTopmost();
 
 void __cdecl NiParallelUpdateTaskManager_SignalRenderSema();
 
-void __cdecl FUN_00b6b730();
+void __cdecl EndRenderingTaskThread();
 
 void __cdecl BSRenderState_RestoreZEnable(int aeLock);
 
@@ -11292,12 +11323,12 @@ void MenuMgr::RenderMenu(int a, int b)
     if (BSRenderedTexture_QOutsideFrame())
     {
 
-        if (DAT_011f9426)
+        if (xg_b_11f9426)
         {
 
-            unsigned int uiWidth = Renderer::GetSingleton()->GetScreen()->FUN_0044ddc0();
+            unsigned int uiWidth = Renderer::GetSingleton()->GetScreen()->GetFlags_0044ddc0_2();
 
-            unsigned int uiHeighth = Renderer::GetSingleton()->GetScreen()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            unsigned int uiHeighth = Renderer::GetSingleton()->GetScreen()->GetFormID_0084e3a0_2();
 
             D3DVP kViewportb;
 
@@ -11305,13 +11336,13 @@ void MenuMgr::RenderMenu(int a, int b)
 
             kViewportb.MaxZ = 1.0f;
 
-            kViewportb.X = (unsigned int)(uiWidth * DAT_011ad840);
+            kViewportb.X = (unsigned int)(uiWidth * g_kTileShaderViewportRect);
 
-            kViewportb.Width = (unsigned int)((DAT_011ad844 - DAT_011ad840) * uiWidth);
+            kViewportb.Width = (unsigned int)((g_fViewportRight - g_kTileShaderViewportRect) * uiWidth);
 
-            kViewportb.Y = (unsigned int)(uiHeighth * DAT_011ad84c);
+            kViewportb.Y = (unsigned int)(uiHeighth * g_fViewportBottom);
 
-            kViewportb.Height = (unsigned int)((DAT_011ad848 - DAT_011ad84c) * uiHeighth);
+            kViewportb.Height = (unsigned int)((g_fViewportTop - g_fViewportBottom) * uiHeighth);
 
             Renderer::GetSingleton()->NiXenonRenderer_GetD3DDevice()->SetViewport(&kViewportb);
         }
@@ -11327,13 +11358,13 @@ void MenuMgr::RenderMenu(int a, int b)
 
             Renderer::GetSingleton()->GetBackgroundColor(&kOldColorf);
 
-            Renderer::GetSingleton()->SetBackgroundColor(&DAT_011a9bd0);
+            Renderer::GetSingleton()->SetBackgroundColor(&g_kDefaultColor_011a9bd0);
 
             NiColorA kColord(0.0f, 0.0f, 0.0f, 0.0f);
 
             kColord.r = 0.0f;
 
-            kColord.g = DAT_01026994;
+            kColord.g = kFloat_0p33_01026994;
 
             kColord.b = 1.0f;
 
@@ -11341,7 +11372,7 @@ void MenuMgr::RenderMenu(int a, int b)
 
             Renderer::GetSingleton()->RendererClearBufferHook(&kColord, 1);
 
-            kColord.r = DAT_010340a4;
+            kColord.r = kFloat_0p66;
 
             kColord.g = 1.0f;
 
@@ -11354,14 +11385,14 @@ void MenuMgr::RenderMenu(int a, int b)
             Renderer::GetSingleton()->SetBackgroundColor(&kOldColorf);
         }
 
-        if (DAT_011f9426)
+        if (xg_b_11f9426)
         {
 
-            SkyObject_GetNiNode()->FUN_006629f0()->SetPort(&DAT_011ad840);
+            SkyObject_GetNiNode()->GetAnimationData()->SetPort(&g_kTileShaderViewportRect);
         }
     }
 
-    ScopeE8 kScopee(0xd, 1, DAT_0106ef50, 0x1069);
+    ScopeE8 kScopee(0xd, 1, str_DFallout3PlatformsCommonCodeFallout, 0x1069);
 
     Obj7fa* pMenuh8 = SkyObject_GetNiNode();
 
@@ -11375,11 +11406,11 @@ void MenuMgr::RenderMenu(int a, int b)
         return;
     }
 
-    Obj10* pTilea_ = pMenuh8->FUN_008d80e0();
+    Obj10* pTilea_ = pMenuh8->GetProcessInteger();
 
-    ObjE4 kE4g(pTilea_->FUN_0044ddc0());
+    ObjE4 kE4g(pTilea_->GetFlags_0044ddc0_2());
 
-    ObjF0 kF0f6(pkRenderer->FUN_005585e0());
+    ObjF0 kF0f6(pkRenderer->GetMapName());
 
     if (NiParallelUpdateTaskManager_Get())
     {
@@ -11393,7 +11424,7 @@ void MenuMgr::RenderMenu(int a, int b)
 
     bool bFlagl;
 
-    if (*DAT_011db2cc.FUN_00408d60())
+    if (*bUsePipboyMode_011db2cc.Bool_00408d60())
 
         bFlagl = unk4bc == 2 || ((InterfaceManager_IsInPipboyMenu() || unk168) && InterfaceManager_IsCurrentRenderedMenuTopmost());
 
@@ -11480,7 +11511,7 @@ void MenuMgr::RenderMenu(int a, int b)
 
         BSRenderState_RestoreAlphaToCoverageEnable(0);
 
-        FUN_00b6b730();
+        EndRenderingTaskThread();
 
         Shadow* pShadowf5 = Renderer::GetSingleton()->GetField8B8();
 
@@ -11495,16 +11526,16 @@ void MenuMgr::RenderMenu(int a, int b)
 
         NiParallelUpdateTaskManager_SignalRenderSema();
 }
-}  // namespace fnv_00713fb0
+}  // namespace fnv_RenderMenu
 
-namespace fnv_007126c0 {
+namespace fnv_PickMenus {
 
 
-class FUN_00414430_Rect
+class Floats__4_Rect
 {
   public:
     float fLeft, fTop, fRight, fBottom;
-    FUN_00414430_Rect(float fA, float fB, float fC, float fD);
+    Floats__4_Rect(float fA, float fB, float fC, float fD);
 };
 
 struct PickRect
@@ -11518,17 +11549,17 @@ struct PickRect
 class PickProperty
 {
   public:
-    PickRect* FUN_0050d100();
+    PickRect* GetLightData();
 };
 class PickAVObject
 {
   public:
-    PickProperty* FUN_00a59d30(int iType);
+    PickProperty* NiAVObject_GetProperty(int iType);
 };
 class PickNode
 {
   public:
-    PickAVObject* FUN_0043b4a0(int i);
+    PickAVObject* NiNode_GetAt(int i);
     void NiNode_CompactChildArray();
     void* NiNode_GetAtChecked(int i);
 };
@@ -11537,7 +11568,7 @@ class PickNode
 class PickValueNode
 {
   public:
-    Tile* FUN_00726070();
+    Tile* BSstrcat_00726070();
 };
 
 
@@ -11574,7 +11605,7 @@ class PickRecord
 {
   public:
     PickRecordView* AnimatingText_GetFullText();
-    unsigned short GetRefCount_0047d3d0();
+    unsigned short GetCount_0047d3d0();
 };
 class PickResults
 {
@@ -11587,19 +11618,19 @@ class PickResults
 class PickCamera
 {
   public:
-    void SetPort(const FUN_00414430_Rect& pDataToSerialize);
+    void SetPort(const Floats__4_Rect& pDataToSerialize);
     void MapScreenToRay(int iX, int iY, NiPoint3* pkOrigin, NiPoint3* pkDir, int iValue);
 };
 class PickScene
 {
   public:
-    PickCamera* FUN_006629f0();
+    PickCamera* GetAnimationData();
 };
 
 class PickCursor
 {
   public:
-    void FUN_00450f90(bool bValue);
+    void NiAVObject_SetAppCulled(bool bValue);
 };
 class PickMode
 {
@@ -11622,15 +11653,15 @@ class PickController
 
 struct PickBoolSetting
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
-extern PickBoolSetting DAT_011db2cc;
-extern unsigned char DAT_011f9426;
+extern PickBoolSetting bUsePipboyMode_011db2cc;
+extern unsigned char xg_b_11f9426;
 float InterfaceManager_GetRealScreenWidth();
 float InterfaceManager_GetRealScreenHeight();
-double FUN_00706e40();
+double GetRealScreenWidth();
 float retn1280_0();
-float BSMAX_00404010(float fA, float fB);
+float PrjMax_00404010(float fA, float fB);
 float BSMIN(float fA, float fB);
 bool InterfaceManager_IsCurrentRenderedMenuTopmost();
 
@@ -11952,14 +11983,14 @@ class IMView
 
     PickCursor* BGSProjectile_GetExplosion();
     PickScene* SkyObject_GetNiNode();
-    void* FUN_00714f00();
+    void* GetTopEnterStackEntry();
     bool InterfaceManager_TileIsAcceptingEvents(Tile* pkTileTmp);
     Tile* InterfaceManager_PickMenus(bool abExactTargetOnly);
 };
 
 // Performs a 3D pick at the cursor position, walks the hit results to find a Tile, and returns it or null.
 // @fnv 0x007126c0
-// src: COMMUNITY 0x007126c0
+// src: XBOX_RETAIL_PDB 0x007126c0
 // pdb: InterfaceManager::PickMenus | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: abExactTargetOnly
 // pdb locals: dir, origin, activatePick, ptarget, tempMemContext, fxpos, fypos, preturn, a, ppickRecord, pnode, ptile, bpipboy, ptsp, rect, x, y, pnew_target
@@ -11969,19 +12000,19 @@ Tile* IMView::InterfaceManager_PickMenus(bool abExactTargetOnly)
                                   "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Interface\\InterfaceManager.cpp",
                                   0xd5c);
     Tile* pkResult = 0;
-    BGSProjectile_GetExplosion()->FUN_00450f90(true);
+    BGSProjectile_GetExplosion()->NiAVObject_SetAppCulled(true);
     PickNode* pkRootLoc = (PickNode*)SkyObject_GetNiNode();
     if (m_pkController && m_pkController->GetMode()->IsStartMenuFlag1Set())
-        pkRootLoc = (PickNode*)Tile_GetMenuByClass(FUN_00714f00())->GetModel_0056c7f0();
+        pkRootLoc = (PickNode*)Tile_GetMenuByClass(GetTopEnterStackEntry())->GetNode_0056c7f0();
     NiPick kPickOut(0, 8);
     kPickOut.RadioEntry_Data_SetLastSignalStrength(false);
     kPickOut.SetByteAtOffset17(true);
-    kPickOut.SetTarget_00705fc0((void*)pkRootLoc);
+    kPickOut.NiPick_SetTarget((void*)pkRootLoc);
     NiPoint3 kOriginVal;
     NiPoint3 kWorldPosition;
-    float fX = BSMIN(BSMAX_00404010(0.0f, m_fCursorX), InterfaceManager_GetRealScreenWidth());
-    float fYFinal = BSMIN(BSMAX_00404010(0.0f, m_fCursorY), InterfaceManager_GetRealScreenHeight());
-    if (*DAT_011db2cc.FUN_00408d60())
+    float fX = BSMIN(PrjMax_00404010(0.0f, m_fCursorX), InterfaceManager_GetRealScreenWidth());
+    float fYFinal = BSMIN(PrjMax_00404010(0.0f, m_fCursorY), InterfaceManager_GetRealScreenHeight());
+    if (*bUsePipboyMode_011db2cc.Bool_00408d60())
     {
         if (m_bScaled)
         {
@@ -11991,16 +12022,16 @@ Tile* IMView::InterfaceManager_PickMenus(bool abExactTargetOnly)
         else if (InterfaceManager_IsCurrentRenderedMenuTopmost())
             return 0;
     }
-    if (DAT_011f9426)
-        SkyObject_GetNiNode()->FUN_006629f0()->SetPort(FUN_00414430_Rect(0.0f, 1.0f, 1.0f, 0.0f));
-    SkyObject_GetNiNode()->FUN_006629f0()->MapScreenToRay((int)fX, (int)fYFinal, &kOriginVal, &kWorldPosition, 0);
-    if (kPickOut.FUN_00e98e20(&kOriginVal, &kWorldPosition, 0))
+    if (xg_b_11f9426)
+        SkyObject_GetNiNode()->GetAnimationData()->SetPort(Floats__4_Rect(0.0f, 1.0f, 1.0f, 0.0f));
+    SkyObject_GetNiNode()->GetAnimationData()->MapScreenToRay((int)fX, (int)fYFinal, &kOriginVal, &kWorldPosition, 0);
+    if (kPickOut.PerformPick_00e98e20(&kOriginVal, &kWorldPosition, 0))
     {
         PickRecord* pkRecordVal;
         int i = 0;
-        while (i < ((PickResults*)kPickOut.FUN_00500940())->TESMain_GetThread())
+        while (i < ((PickResults*)kPickOut.GetHeader_00500940())->TESMain_GetThread())
         {
-            pkRecordVal = ((PickResults*)kPickOut.FUN_00500940())->ProcessArray_GetItem(i++);
+            pkRecordVal = ((PickResults*)kPickOut.GetHeader_00500940())->ProcessArray_GetItem(i++);
             PickObject* pkObject = pkRecordVal->AnimatingText_GetFullText() ? pkRecordVal->AnimatingText_GetFullText()->GetObject() : 0;
             if (!pkObject && ((PickTarget*)pkRecordVal->AnimatingText_GetFullText())->NiAVObject_GetParent())
                 pkObject = ((PickTarget*)pkRecordVal->AnimatingText_GetFullText())->NiAVObject_GetParent()->GetOwner();
@@ -12016,20 +12047,20 @@ Tile* IMView::InterfaceManager_PickMenus(bool abExactTargetOnly)
             {
                 if (!InterfaceManager_TileIsAcceptingEvents(pkTileTmp))
                     continue;
-                if (pkTileTmp->IsTraitNonZero(0xfae) && pkTileTmp->GetModel_0056c7f0())
+                if (pkTileTmp->IsTraitNonZero(0xfae) && pkTileTmp->GetNode_0056c7f0())
                 {
-                    bool bScaled = ((InterfacePickMenuAccess*)pkTileTmp)->GetMenuValueView(0xfaa)->FUN_00726070()->FUN_00a011b0() == 112.0f ? 1 : 0;
-                    ((PickNode*)pkTileTmp->GetModel_0056c7f0())->NiNode_CompactChildArray();
-                    if (((PickNode*)pkTileTmp->GetModel_0056c7f0())->NiNode_GetAtChecked(0))
+                    bool bScaled = ((InterfacePickMenuAccess*)pkTileTmp)->GetMenuValueView(0xfaa)->BSstrcat_00726070()->GetFloat_00a011b0() == 112.0f ? 1 : 0;
+                    ((PickNode*)pkTileTmp->GetNode_0056c7f0())->NiNode_CompactChildArray();
+                    if (((PickNode*)pkTileTmp->GetNode_0056c7f0())->NiNode_GetAtChecked(0))
                     {
                         PickProperty* pkProperty =
-                            ((PickNode*)pkTileTmp->GetModel_0056c7f0())->FUN_0043b4a0(0)->FUN_00a59d30(NiShadeProperty_GetType());
+                            ((PickNode*)pkTileTmp->GetNode_0056c7f0())->NiNode_GetAt(0)->NiAVObject_GetProperty(NiShadeProperty_GetType());
                         if (pkProperty)
                         {
-                            PickRect pDataToSerialize = *pkProperty->FUN_0050d100();
-                            if (*DAT_011db2cc.FUN_00408d60() && m_bScaled)
+                            PickRect pDataToSerialize = *pkProperty->GetLightData();
+                            if (*bUsePipboyMode_011db2cc.Bool_00408d60() && m_bScaled)
                             {
-                                float fRatio = FUN_00706e40() / retn1280_0();
+                                float fRatio = GetRealScreenWidth() / retn1280_0();
                                 pDataToSerialize.iLeft = (int)(pDataToSerialize.iLeft * fRatio);
                                 pDataToSerialize.iRight = (int)(pDataToSerialize.iRight * fRatio);
                                 pDataToSerialize.iTop = (int)(pDataToSerialize.iTop * fRatio);
@@ -12056,30 +12087,30 @@ Tile* IMView::InterfaceManager_PickMenus(bool abExactTargetOnly)
             {
                 if (!abExactTargetOnly && !((InterfaceFocusTraitAccess*)pkTileTmp)->FindTraitValue(0xfaa))
                 {
-                    Tile* pkParent = pkTileTmp->FUN_0045cd60();
+                    Tile* pkParent = pkTileTmp->GetNext_0045cd60();
                     while (pkParent && !((InterfaceFocusTraitAccess*)pkParent)->FindTraitValue(0xfaa))
-                        pkParent = pkParent->FUN_0045cd60();
+                        pkParent = pkParent->GetNext_0045cd60();
                     if (pkParent)
                         pkTileTmp = pkParent;
                 }
                 pkResult = pkTileTmp;
                 if (pkResult->GetType() == 0x387)
-                    m_usTileValue = pkRecordVal->GetRefCount_0047d3d0() / 2;
+                    m_usTileValue = pkRecordVal->GetCount_0047d3d0() / 2;
                 else
                     m_usTileValue = 0xffff;
                 break;
             }
         }
     }
-    BGSProjectile_GetExplosion()->FUN_00450f90(false);
+    BGSProjectile_GetExplosion()->NiAVObject_SetAppCulled(false);
     if (m_pkController)
         m_pkController->Refresh();
     return pkResult;
 }
-}  // namespace fnv_007126c0
+}  // namespace fnv_PickMenus
 
 
-struct Source718080
+struct InterfaceManager_Source
 {
     virtual void Apply(Tile* pkEntry);
     virtual int IsActive();
@@ -12088,15 +12119,15 @@ struct Source718080
     virtual void v10();
     virtual Tile* GetEntry(int iIndex, int iFlags);
 };
-struct Node718080
+struct InterfaceManager_Node
 {
-    Source718080*& GetItem();
-    Node718080* GetNext();
-    Source718080* m_item;
-    Node718080* m_pkNext;
+    InterfaceManager_Source*& GetItem();
+    InterfaceManager_Node* GetNext();
+    InterfaceManager_Source* m_item;
+    InterfaceManager_Node* m_pkNext;
 };
-extern Node718080 g_kSources718080;
-struct Target718080
+extern InterfaceManager_Node InterfaceManager_DoWheelMove;
+struct InterfaceManager_Target
 {
     virtual void v00();
     virtual void v04();
@@ -12111,10 +12142,10 @@ struct Target718080
     virtual void Update(int iA, int iB);
 };
 float GetRatio();
-bool FUN_00717920();
+bool IsInterfaceMenuActive_00717920();
 float InterfaceManager_GetMenuHeight();
-extern double g_dOffset718080;
-struct Controller718080
+extern double DoWheelMove;
+struct InterfaceManager_Controller
 {
     int unk00;
     int unk04;
@@ -12133,21 +12164,21 @@ struct Controller718080
     int unk38;
     int unk3C;
     float m_fValue40;
-    void InterfaceManager_HandleMenuAndListboxScroll(Target718080* pkTarget, int iA, int iB);
+    void InterfaceManager_HandleMenuAndListboxScroll(InterfaceManager_Target* pkTarget, int iA, int iB);
 };
 
 // Computes a time value, scans entries for each active source and applies the scan result, then calls pkTarget->Update.
 // @fnv 0x00718080
-// src: COMMUNITY 0x00718080
+// src: XBOX_DEBUG_PDB 0x00718080
 // pdb: InterfaceManager::DoWheelMove | InterfaceManager.obj | debug, object-file gap fill, medium
 // pdb params: apMenu, aiID, apTarget
 // pdb locals: fcursorY, pnode, pcurrChild, icurrIndex
-void Controller718080::InterfaceManager_HandleMenuAndListboxScroll(Target718080* pkTarget, int iA, int iB)
+void InterfaceManager_Controller::InterfaceManager_HandleMenuAndListboxScroll(InterfaceManager_Target* pkTarget, int iA, int iB)
 {
     float fTime = m_fValue40 / GetRatio();
-    if (FUN_00717920())
-        fTime = fTime / InterfaceManager_GetMenuHeight() - g_dOffset718080;
-    for (Node718080* pkNode = &g_kSources718080; pkNode && pkNode->GetItem(); pkNode = pkNode->GetNext())
+    if (IsInterfaceMenuActive_00717920())
+        fTime = fTime / InterfaceManager_GetMenuHeight() - DoWheelMove;
+    for (InterfaceManager_Node* pkNode = &InterfaceManager_DoWheelMove; pkNode && pkNode->GetItem(); pkNode = pkNode->GetNext())
     {
         if (pkNode->GetItem()->IsActive())
         {
@@ -12157,7 +12188,7 @@ void Controller718080::InterfaceManager_HandleMenuAndListboxScroll(Target718080*
             {
                 pkEntry = pkNode->GetItem()->GetEntry(i++, 0);
             } while (pkEntry && (pkEntry->GetScreenY() > fTime ||
-                                 pkEntry->GetScreenY() + pkEntry->FUN_00a011b0(0xfb0) < fTime));
+                                 pkEntry->GetScreenY() + pkEntry->GetFloat_00a011b0(0xfb0) < fTime));
             pkNode->GetItem()->Apply(pkEntry);
         }
     }
@@ -12183,8 +12214,8 @@ struct TextInputField
 
     int BSStringT_char_Length();
     const char* Modelloader_GetReferencedThis();
-    void FUN_00438390(const char* text);
-    bool EvaluateValue_00717230(const char* text);
+    void AssignString_00438390(const char* text);
+    bool IsStringWithinWidth(const char* text);
     void TextEditMenu_Data_HandleKey(int key);
 };
 
@@ -12215,7 +12246,7 @@ void TextInputField::TextEditMenu_Data_HandleKey(int key)
             len = 0;
             abuf[len] = 0;
             iCursor = 0;
-            FUN_00438390(abuf);
+            AssignString_00438390(abuf);
             bSelectAll = false;
         }
         else if (iCursor > 0)
@@ -12225,7 +12256,7 @@ void TextInputField::TextEditMenu_Data_HandleKey(int key)
             len--;
             iCursor--;
             abuf[len] = 0;
-            FUN_00438390(abuf);
+            AssignString_00438390(abuf);
         }
         break;
     case (int)0x80000007:
@@ -12234,7 +12265,7 @@ void TextInputField::TextEditMenu_Data_HandleKey(int key)
             len = 0;
             abuf[len] = 0;
             iCursor = 0;
-            FUN_00438390(abuf);
+            AssignString_00438390(abuf);
             bSelectAll = false;
         }
         else if (iCursor < len)
@@ -12243,7 +12274,7 @@ void TextInputField::TextEditMenu_Data_HandleKey(int key)
                 abuf[k] = abuf[k + 1];
             len--;
             abuf[len] = 0;
-            FUN_00438390(abuf);
+            AssignString_00438390(abuf);
         }
         break;
     case (int)0x80000001:
@@ -12270,7 +12301,7 @@ void TextInputField::TextEditMenu_Data_HandleKey(int key)
             len = 0;
             abuf[len] = 0;
             iCursor = 0;
-            FUN_00438390(abuf);
+            AssignString_00438390(abuf);
             bSelectAll = false;
         }
         else
@@ -12288,24 +12319,24 @@ void TextInputField::TextEditMenu_Data_HandleKey(int key)
             len = 0;
             abuf[len] = 0;
             iCursor = 0;
-            FUN_00438390(abuf);
+            AssignString_00438390(abuf);
             bSelectAll = false;
         }
         for (iM = len; iM > iCursor; iM--)
             abuf[iM] = abuf[iM - 1];
         abuf[iM] = (char)key;
         abuf[len + 1] = 0;
-        if (iMaxWidth == -1 || EvaluateValue_00717230(abuf))
+        if (iMaxWidth == -1 || IsStringWithinWidth(abuf))
         {
             len++;
             iCursor++;
-            FUN_00438390(abuf);
+            AssignString_00438390(abuf);
         }
         break;
     }
 }
 
-namespace s717280 {
+namespace InterfaceManager_View {
 
 
 static const char s_szUIMenuMode[] = "UIMenuMode";
@@ -12317,9 +12348,9 @@ static const char s_szUIPopUpQuestNew[] = "UIPopUpQuestNew";
 static const char s_szUIMenuCancel[] = "UIMenuCancel";
 static const char s_szUILevelUp[] = "UILevelUp";
 
-// Maps recognized values to editor IDs, assigns each fetched handle, then calls FUN_00ad8830(false).
+// Maps recognized values to editor IDs, assigns each fetched handle, then calls Play(false).
 // @fnv 0x00717280
-// src: XBOX_PDB 0x00717280
+// src: XBOX_RETAIL_PDB 0x00717280
 // pdb: InterfaceManager::PlayMenuSound | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: aeMenuSound
 // pdb locals: psoundHand
@@ -12364,7 +12395,7 @@ void InterfaceManager_PlayMenuSound(int aeMenuSound)
 
 }
 
-namespace fnv_00717a40 {
+namespace fnv_CheckMenuButton {
 struct FocusManager
 {
     int unk00;
@@ -12402,20 +12433,20 @@ struct FocusManager
     bool controllerBlocked;
 };
 
-extern unsigned short DAT_011d8a58;
-extern unsigned char DAT_011d8a5a;
-extern unsigned char DAT_011d8a5b;
-extern short DAT_011d8a5c;
-extern short DAT_011d8a5e;
-extern unsigned short DAT_011d8a70;
-extern unsigned char DAT_011d8a72;
-extern unsigned char DAT_011d8a73;
-extern short DAT_011d8a74;
-extern short DAT_011d8a76;
+extern unsigned short g_usPreviousPadButtons;
+extern unsigned char g_ucPreviousLeftTrigger;
+extern unsigned char g_ucPreviousRightTrigger;
+extern short g_sPreviousThumbLX;
+extern short g_sPreviousThumbLY;
+extern unsigned short g_usCurrentPadButtons;
+extern unsigned char g_ucCurrentLeftTrigger;
+extern unsigned char g_ucCurrentRightTrigger;
+extern short g_sCurrentThumbLX;
+extern short g_sCurrentThumbLY;
 
 // Returns 1, 2, 0, or -1 for a controller button or stick axis based on current and previous input state and FocusManager controllerBlocked.
 // @fnv 0x00717a40
-// src: XBOX_PDB 0x00717a40
+// src: XBOX_RETAIL_PDB 0x00717a40
 // pdb: InterfaceManager::CheckMenuButton | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: eAction, abUseThumbstickInput
 // pdb locals: efirst, pcontrols, esecond, uivalue, iy, ix
@@ -12485,20 +12516,20 @@ int __cdecl InterfaceManager_CheckMenuButton(int eAction, bool abUseThumbstickIn
                     switch (uiButtonMask)
                     {
                     case 1:
-                        currentStick = DAT_011d8a5e > 7849;
-                        previousStick = DAT_011d8a76 > 7849;
+                        currentStick = g_sPreviousThumbLY > 7849;
+                        previousStick = g_sCurrentThumbLY > 7849;
                         break;
                     case 2:
-                        currentStick = DAT_011d8a5e < -7849;
-                        previousStick = DAT_011d8a76 < -7849;
+                        currentStick = g_sPreviousThumbLY < -7849;
+                        previousStick = g_sCurrentThumbLY < -7849;
                         break;
                     case 4:
-                        currentStick = DAT_011d8a5c < -7849;
-                        previousStick = DAT_011d8a74 < -7849;
+                        currentStick = g_sPreviousThumbLX < -7849;
+                        previousStick = g_sCurrentThumbLX < -7849;
                         break;
                     case 8:
-                        currentStick = DAT_011d8a5c > 7849;
-                        previousStick = DAT_011d8a74 > 7849;
+                        currentStick = g_sPreviousThumbLX > 7849;
+                        previousStick = g_sCurrentThumbLX > 7849;
                         break;
                     }
                 }
@@ -12511,16 +12542,16 @@ int __cdecl InterfaceManager_CheckMenuButton(int eAction, bool abUseThumbstickIn
                     if (currentStick && !previousStick)
                         return 1;
                 }
-                if (DAT_011d8a70 & uiButtonMask)
+                if (g_usCurrentPadButtons & uiButtonMask)
                 {
-                    if (DAT_011d8a58 & uiButtonMask)
+                    if (g_usPreviousPadButtons & uiButtonMask)
                         return 0;
                     else
                         return 2;
                 }
                 else
                 {
-                    if (DAT_011d8a58 & uiButtonMask)
+                    if (g_usPreviousPadButtons & uiButtonMask)
                         return 1;
                     else
                         return -1;
@@ -12528,16 +12559,16 @@ int __cdecl InterfaceManager_CheckMenuButton(int eAction, bool abUseThumbstickIn
             }
             else if (eAction == 13)
             {
-                if (DAT_011d8a72 > 0)
+                if (g_ucCurrentLeftTrigger > 0)
                 {
-                    if (DAT_011d8a5a > 0)
+                    if (g_ucPreviousLeftTrigger > 0)
                         return 0;
                     else
                         return 2;
                 }
                 else
                 {
-                    if (DAT_011d8a5a > 0)
+                    if (g_ucPreviousLeftTrigger > 0)
                         return 1;
                     else
                         return -1;
@@ -12545,16 +12576,16 @@ int __cdecl InterfaceManager_CheckMenuButton(int eAction, bool abUseThumbstickIn
             }
             else
             {
-                if (DAT_011d8a73 > 0)
+                if (g_ucCurrentRightTrigger > 0)
                 {
-                    if (DAT_011d8a5b > 0)
+                    if (g_ucPreviousRightTrigger > 0)
                         return 0;
                     else
                         return 2;
                 }
                 else
                 {
-                    if (DAT_011d8a5b > 0)
+                    if (g_ucPreviousRightTrigger > 0)
                         return 1;
                     else
                         return -1;
@@ -12566,10 +12597,10 @@ int __cdecl InterfaceManager_CheckMenuButton(int eAction, bool abUseThumbstickIn
     else
         return 1;
 }
-}  // namespace fnv_00717a40
+}  // namespace fnv_CheckMenuButton
 
 #include <stdlib.h>
-namespace fnv_007118d0 {
+namespace fnv_UpdateCursor {
 
 
 struct InputMgrX
@@ -12579,19 +12610,19 @@ struct InputMgrX
     float GetSettingValue();
     float GetGlobalFloat();
     char GetByteAtOffset1B50();
-    float FUN_00711dc0();
+    float Tile_View();
     float Controls_fForegroundMouseAccelBase_Get();
     int Controls_IsMouseInBackground();
 };
 
 
-extern Setting DAT_011d8c5c;
+extern Setting fXenonMenuMouseXYMult;
 
 
 struct NodeX
 {
-    void FUN_00450f90(int a);
-    NiPoint3* GetTranslate_0043c490();
+    void NiAVObject_SetAppCulled(int a);
+    NiPoint3* NiAVObject_GetTranslate();
     void NiAVObject_SetTranslate(NiPoint3* p);
     void NiAVObject_Update(NiUpdateData* r);
 };
@@ -12601,20 +12632,20 @@ struct CheckX
 {
     bool MenuConsole_IsVisible();
 };
-extern CheckX* FUN_0071b160(int a);
+extern CheckX* Instance_0071b160_2(int a);
 
 extern float InterfaceManager_GetScreenRight();
 extern float InterfaceManager_GetScreenLeft();
 extern float GetHalfValue();
 extern float GetNegativeHalfValue();
 extern float BSMIN(float a, float b);
-extern float BSMAX_00404010(float a, float b);
-extern float FUN_00715d40();
+extern float PrjMax_00404010(float a, float b);
+extern float InterfaceManager_GetScreenWidth();
 extern float InterfaceManager_GetScreenHeight();
 extern float InterfaceManager_GetRealScreenWidth();
 extern float InterfaceManager_GetRealScreenHeight();
 
-extern const double DAT_0106f290;
+extern const double renderDepthScale_0106f290;
 
 struct CursorX
 {
@@ -12685,28 +12716,28 @@ struct CursorX
 
 // Reads input to adjust and bound the tile position, updates stored cursor coordinates when x or z changes, and passes update data to the node.
 // @fnv 0x007118d0
-// src: COMMUNITY 0x007118d0
+// src: XBOX_RETAIL_PDB 0x007118d0
 // pdb: InterfaceManager::UpdateCursor | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext, pcontrols, imouseX, UpdateData, fcursorMult, xyz, imouseY
 void CursorX::InterfaceManager_UpdateCursor()
 {
-    if (InterfaceManager_Has360Controller() && !b7d && !FUN_0071b160(1)->MenuConsole_IsVisible())
+    if (InterfaceManager_Has360Controller() && !b7d && !Instance_0071b160_2(1)->MenuConsole_IsVisible())
         return;
     AutoMemHelper kMarker(0xd, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Interface\\InterfaceManager.cpp",
                           0xc51);
     InputMgrX* pInput2 = (InputMgrX*)g_osGlobals->Main_GetControls();
     if ((!InterfaceManager_Has360Controller() || b7d) && !pInput2->Controls_IsMouseInBackground())
     {
-        ((NodeX*)tile28->GetModel_0056c7f0())->FUN_00450f90(0);
-        tile28->FUN_00700320(0xfa3, 1);
+        ((NodeX*)tile28->GetNode_0056c7f0())->NiAVObject_SetAppCulled(0);
+        tile28->Set_00700320(0xfa3, 1);
         int iX = 0;
         int iY = 0;
         if (InterfaceManager_Has360Controller() && !b7d)
         {
             iX = pInput2->GetAxisState(0, 7);
             iY = pInput2->GetAxisState(0, 8);
-            iX = (int)(iX * *DAT_011d8c5c.Setting_Float_00403e20());
-            iY = (int)(-(float)iY * *DAT_011d8c5c.Setting_Float_00403e20());
+            iX = (int)(iX * *fXenonMenuMouseXYMult.Float_00403e20());
+            iY = (int)(-(float)iY * *fXenonMenuMouseXYMult.Float_00403e20());
         }
         else
         {
@@ -12721,36 +12752,36 @@ void CursorX::InterfaceManager_UpdateCursor()
                 fScale =
                     pInput2->GetSettingValue() + pInput2->GetGlobalFloat() * (pInput2->GetByteAtOffset1B50() / 20.0);
             }
-            if (pInput2->FUN_00711dc0() > 0.0)
+            if (pInput2->Tile_View() > 0.0)
             {
-                fScale *= pInput2->Controls_fForegroundMouseAccelBase_Get() + (abs(iX) + abs(iY)) / pInput2->FUN_00711dc0();
+                fScale *= pInput2->Controls_fForegroundMouseAccelBase_Get() + (abs(iX) + abs(iY)) / pInput2->Tile_View();
             }
         }
-        NiPoint3 kPos8 = *((NodeX*)tile28->GetModel_0056c7f0())->GetTranslate_0043c490();
-        kPos8.x = BSMAX_00404010(InterfaceManager_GetScreenLeft() - 2.0,
-                               BSMIN(InterfaceManager_GetScreenRight() - 2.0, iX * FUN_00715d40() / 1280.0 * fScale + kPos8.x));
-        kPos8.y = tile28->FUN_00a011b0(0xfad) * DAT_0106f290;
-        kPos8.z = BSMAX_00404010(GetNegativeHalfValue() + 1.0,
+        NiPoint3 kPos8 = *((NodeX*)tile28->GetNode_0056c7f0())->NiAVObject_GetTranslate();
+        kPos8.x = PrjMax_00404010(InterfaceManager_GetScreenLeft() - 2.0,
+                               BSMIN(InterfaceManager_GetScreenRight() - 2.0, iX * InterfaceManager_GetScreenWidth() / 1280.0 * fScale + kPos8.x));
+        kPos8.y = tile28->GetFloat_00a011b0(0xfad) * renderDepthScale_0106f290;
+        kPos8.z = PrjMax_00404010(GetNegativeHalfValue() + 1.0,
                                BSMIN(GetHalfValue() + 1.0, kPos8.z - iY * InterfaceManager_GetScreenHeight() / 960.0f * fScale));
-        ((NodeX*)tile28->GetModel_0056c7f0())->NiAVObject_SetTranslate(&kPos8);
+        ((NodeX*)tile28->GetNode_0056c7f0())->NiAVObject_SetTranslate(&kPos8);
         if (pos2c.x != kPos8.x || pos2c.z != kPos8.z)
         {
             pos2c = kPos8;
             bED = 1;
-            f38 = InterfaceManager_GetRealScreenWidth() / FUN_00715d40() * pos2c.x + InterfaceManager_GetRealScreenWidth() / 2.0;
-            f3c = tile28->FUN_00a011b0(0xfad) * DAT_0106f290;
+            f38 = InterfaceManager_GetRealScreenWidth() / InterfaceManager_GetScreenWidth() * pos2c.x + InterfaceManager_GetRealScreenWidth() / 2.0;
+            f3c = tile28->GetFloat_00a011b0(0xfad) * renderDepthScale_0106f290;
             f40 = InterfaceManager_GetRealScreenHeight() / 2.0 - InterfaceManager_GetRealScreenHeight() / InterfaceManager_GetScreenHeight() * pos2c.z;
         }
         NiUpdateData kRot6(0.0f, false, false);
-        ((NodeX*)tile28->GetModel_0056c7f0())->NiAVObject_Update(&kRot6);
+        ((NodeX*)tile28->GetNode_0056c7f0())->NiAVObject_Update(&kRot6);
     }
 }
-}  // namespace fnv_007118d0
+}  // namespace fnv_UpdateCursor
 
 #include <windows.h>
-extern int __cdecl FUN_004019a0(void*);
+extern int __cdecl WaitForSingleObjectEx(void*);
 
-struct FUN_007149b0_StandIn
+struct WaitWithTimeout_Class_007149b0
 {
     int unk00;
     int unk04;
@@ -12759,23 +12790,23 @@ struct FUN_007149b0_StandIn
     int WaitWithTimeout(unsigned int a);
 };
 
-// Waits on the HANDLE in unk08 for a milliseconds; returns 1 on WAIT_TIMEOUT, otherwise calls FUN_004019a0 on this and returns its result.
+// Waits on the HANDLE in unk08 for a milliseconds; returns 1 on WAIT_TIMEOUT, otherwise calls WaitForSingleObjectEx on this and returns its result.
 // @fnv 0x007149b0
 // src: GUESS 0x007149b0 (confidence: medium)
 // pdb: NiSemaphore::Wait | InterfaceManager.obj | debug, object-file run extension, low
 // pdb params: aiTime
 // pdb locals: ires
-int FUN_007149b0_StandIn::WaitWithTimeout(unsigned int auiTimeoutMs)
+int WaitWithTimeout_Class_007149b0::WaitWithTimeout(unsigned int auiTimeoutMs)
 {
     unsigned int result = WaitForSingleObject(unk08, auiTimeoutMs);
 
     if (result == WAIT_TIMEOUT)
         return 1;
 
-    return FUN_004019a0(this);
+    return WaitForSingleObjectEx(this);
 }
 
-namespace s716980 {
+namespace EditableTextField {
 
 struct OwnedString
 {
@@ -12812,6 +12843,7 @@ class SoundEntry
 };
 
 // @fnv 0x00716980
+// src: XBOX_DEBUG_PDB 0x00716980
 // pdb: EditableTextField::EditableTextField | InterfaceManager.obj | debug, object-file gap fill, medium
 SoundEntry::SoundEntry()
 {
@@ -12825,9 +12857,9 @@ SoundEntry::SoundEntry()
 
 }
 
-namespace fnv_00718ee0 {
+namespace fnv_Add_00718ee0 {
 struct SystemColorInfo;
-struct FUN_00718ee0_shell : public SystemColorManager
+struct Add_Class_00718ee0 : public SystemColorManager
 {
     void AddColor(char*, unsigned int, unsigned int, unsigned int, SystemColorInfo*, int);
 };
@@ -12835,10 +12867,10 @@ struct FUN_00718ee0_shell : public SystemColorManager
 void* __cdecl operator new(unsigned int);
 unsigned int __cdecl PackRgba(unsigned int, unsigned int, unsigned int, unsigned int);
 
-struct FUN_00719250_stand
+struct SystemColorManager_HardSystemColor_stand
 {
     char pad[0x10];
-    FUN_00719250_stand(const char* apName, unsigned int color, int aiID);
+    SystemColorManager_HardSystemColor_stand(const char* apName, unsigned int color, int aiID);
 };
 
 struct M788
@@ -12846,13 +12878,14 @@ struct M788
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(void*);
 };
 
-struct Shell5 : public FUN_00718ee0_shell
+struct Shell5 : public Add_Class_00718ee0
 {
     void AddColor(const char* apName, unsigned int aiRed, unsigned int aiGreen, unsigned int aiBlue, int aiID);
 };
 
-// Allocates a FUN_00719250_stand entry with packed RGBA, passes it to FUN_004ed8c0, and stores aiID + 1 at offset 0xc.
+// Allocates a SystemColorManager_HardSystemColor_stand entry with packed RGBA, passes it to Allocate, and stores aiID + 1 at offset 0xc.
 // @fnv 0x00718ee0
+// src: XBOX_DEBUG_PDB 0x00718ee0
 // pdb: SystemColorManager::Add | InterfaceManager.obj | debug, call graph, medium
 // pdb params: apName, aiRed, aiGreen, aiBlue, aiID
 void Shell5::AddColor(const char* apName, unsigned int aiRed, unsigned int aiGreen, unsigned int aiBlue, int aiID)
@@ -12862,14 +12895,14 @@ void Shell5::AddColor(const char* apName, unsigned int aiRed, unsigned int aiGre
         aiID = *(int*)((char*)this + 0xc);
     }
 
-    FUN_00719250_stand* pColor = new FUN_00719250_stand(apName, PackRgba(aiRed, aiGreen, aiBlue, 0xff), aiID);
+    SystemColorManager_HardSystemColor_stand* pColor = new SystemColorManager_HardSystemColor_stand(apName, PackRgba(aiRed, aiGreen, aiBlue, 0xff), aiID);
     ((M788*)this)->NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(&pColor);
     *(int*)((char*)this + 0xc) = aiID + 1;
 }
-}  // namespace fnv_00718ee0
+}  // namespace fnv_Add_00718ee0
 
 
-namespace s7182e0 {
+namespace Interface_View {
 
 struct TutorialEntry
 {
@@ -12887,7 +12920,7 @@ struct GameMode
     int m_iMode;
 };
 
-extern GameMode* DAT_011d8a80;
+extern GameMode* g_pInterfaceManager;
 
 bool IsStartMenuFlag1Set();
 bool Interface_IsMenuQueuedToOpen();
@@ -12913,7 +12946,7 @@ struct TutorialState
 
 // Checks game and menu conditions, updates the current entry and due time, and invokes the message and entry routines for eligible entries.
 // @fnv 0x007182e0
-// src: COMMUNITY 0x007182e0
+// src: XBOX_RETAIL_PDB 0x007182e0
 // pdb: InterfaceManager::TutorialManager::Update | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb locals: bcontinue, pmsg, eid
 void TutorialState::InterfaceManager_TutorialManager_Update()
@@ -12924,7 +12957,7 @@ void TutorialState::InterfaceManager_TutorialManager_Update()
     while (bRepeat)
     {
         bRepeat = false;
-        if (!Cmd_Default_Execute() || DAT_011d8a80->m_iMode != 2)
+        if (!Cmd_Default_Execute() || g_pInterfaceManager->m_iMode != 2)
         {
             m_uiDueTime = 0;
             m_iCurrent = 41;
@@ -12979,9 +13012,9 @@ struct Model
 
 struct UpdateList
 {
-    unsigned int FUN_0044ddc0();
-    Tile** FUN_00877a30(int);
-    void FUN_008454f0(bool);
+    unsigned int GetFlags_0044ddc0_2();
+    Tile** NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(int);
+    void Clear_Class_008454f0(bool);
 };
 struct ThreadOwner
 {
@@ -12989,24 +13022,24 @@ struct ThreadOwner
 };
 }
 
-extern "C" unsigned int __cdecl FUN_0040fc90();
+extern "C" unsigned int __cdecl gm_GetCurrentThreadId_0040fc90();
 struct TileModelsUpdateEntry
 {
     void InterfaceManager_UpdateTileModels();
 };
 
 // @fnv 0x00713e20
-// src: COMMUNITY 0x00713e20
+// src: XBOX_RETAIL_PDB 0x00713e20
 // pdb: InterfaceManager::UpdateTileModels | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb locals: itileCt, pmodel, ptile, UpdateData
 void TileModelsUpdateEntry::InterfaceManager_UpdateTileModels()
 {
     unsigned int iTileIndex;
-    for (iTileIndex = 0; iTileIndex < ((TileModelsUpdateDetail::UpdateList*)&g_011d8b44)->FUN_0044ddc0(); iTileIndex++)
+    for (iTileIndex = 0; iTileIndex < ((TileModelsUpdateDetail::UpdateList*)&g_kTileUpdateList)->GetFlags_0044ddc0_2(); iTileIndex++)
     {
         Tile* ptile =
-            *((TileModelsUpdateDetail::UpdateList*)&g_011d8b44)->FUN_00877a30(iTileIndex);
-        TileModelsUpdateDetail::Model* pmodel = ptile ? (TileModelsUpdateDetail::Model*)ptile->GetModel_0056c7f0() : 0;
+            *((TileModelsUpdateDetail::UpdateList*)&g_kTileUpdateList)->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(iTileIndex);
+        TileModelsUpdateDetail::Model* pmodel = ptile ? (TileModelsUpdateDetail::Model*)ptile->GetNode_0056c7f0() : 0;
         if (pmodel)
         {
             TileModelsUpdateDetail::UpdateData updateData;
@@ -13015,49 +13048,49 @@ void TileModelsUpdateEntry::InterfaceManager_UpdateTileModels()
         }
         ((InterfaceTileRenderFlagAccess*)ptile)->ClearFlag();
     }
-    if (FUN_0040fc90() == ((TileModelsUpdateDetail::ThreadOwner*)g_osGlobals)->TESMain_GetThread())
-        ((TileModelsUpdateDetail::UpdateList*)&g_011d8b44)->FUN_008454f0(true);
+    if (gm_GetCurrentThreadId_0040fc90() == ((TileModelsUpdateDetail::ThreadOwner*)g_osGlobals)->TESMain_GetThread())
+        ((TileModelsUpdateDetail::UpdateList*)&g_kTileUpdateList)->Clear_Class_008454f0(true);
 }
 
-namespace fnv_00718db0 {
+namespace fnv_Add {
 struct SystemColorInfo;
-struct FUN_00718db0_shell : public SystemColorManager
+struct Add_Class : public SystemColorManager
 {
     void SystemColorManager_Add(char*, unsigned int, unsigned int, unsigned int, SystemColorInfo*, int);
 };
 
 struct SystemColorInfo;
 
-struct GlobalObject2_0040c150
+struct SettingT_GameSettingCollection_GlobalObject2
 {
     int* Int();
 };
 void* __cdecl operator new(unsigned int);
 unsigned int __cdecl PackRgba(unsigned int, unsigned int, unsigned int, unsigned int);
-struct FUN_007192e0
+struct SystemColorManager_SoftSystemColor
 {
     int a, b, c, d;
-    FUN_007192e0(char*, SystemColorInfo*, int);
+    SystemColorManager_SoftSystemColor(char*, SystemColorInfo*, int);
 };
 struct M788
 {
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(void*);
 };
-// When apSetting->Int() is zero, stores FUN_00718e90(...) there; allocates and passes a FUN_007192e0 entry to FUN_004ed8c0, then stores aiID + 1 at offset 0xc.
+// When apSetting->Int() is zero, stores PackRgba(...) there; allocates and passes a SystemColorManager_SoftSystemColor entry to Allocate, then stores aiID + 1 at offset 0xc.
 // @fnv 0x00718db0
-// src: COMMUNITY 0x00718db0
+// src: XBOX_DEBUG_PDB 0x00718db0
 // pdb: SystemColorManager::Add | InterfaceManager.obj | debug, call graph, medium
 // pdb params: apName, aiRed, aiGreen, aiBlue, apSetting, aiID
-void FUN_00718db0_shell::SystemColorManager_Add(char* apName, unsigned int aiRed, unsigned int aiGreen, unsigned int aiBlue,
+void Add_Class::SystemColorManager_Add(char* apName, unsigned int aiRed, unsigned int aiGreen, unsigned int aiBlue,
                                       SystemColorInfo* apSetting, int aiID)
 {
-    if (*((GlobalObject2_0040c150*)apSetting)->Int() == 0)
-        *((GlobalObject2_0040c150*)apSetting)->Int() = PackRgba(aiRed, aiGreen, aiBlue, 0xff);
-    FUN_007192e0* pColor = new FUN_007192e0(apName, apSetting, aiID);
+    if (*((SettingT_GameSettingCollection_GlobalObject2*)apSetting)->Int() == 0)
+        *((SettingT_GameSettingCollection_GlobalObject2*)apSetting)->Int() = PackRgba(aiRed, aiGreen, aiBlue, 0xff);
+    SystemColorManager_SoftSystemColor* pColor = new SystemColorManager_SoftSystemColor(apName, apSetting, aiID);
     ((M788*)this)->NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(&pColor);
     *(int*)((char*)this + 0xc) = aiID + 1;
 }
-}  // namespace fnv_00718db0
+}  // namespace fnv_Add
 
 struct TutorialMessageView718
 {
@@ -13079,9 +13112,9 @@ struct TutorialMessageGate718
     bool InterfaceManager_TutorialManager_ShowMessage(int aeID, unsigned int aiMenuID, unsigned int auiShowDelay);
 };
 
-// For a valid index, stores the delay and accepted menu ID, then returns whether the form passes the view check, FUN_005d4a40, and unseen check.
+// For a valid index, stores the delay and accepted menu ID, then returns whether the form passes the view check, Cmd_Default_Execute, and unseen check.
 // @fnv 0x00718630
-// src: XBOX_PDB 0x00718630
+// src: XBOX_RETAIL_PDB 0x00718630
 // pdb: InterfaceManager::TutorialManager::ShowMessage | InterfaceManager.obj | retail, upstream name already matches, high
 // pdb params: aeID, aiMenuID, auiShowDelay
 // pdb locals: bshow, pmsg, pform

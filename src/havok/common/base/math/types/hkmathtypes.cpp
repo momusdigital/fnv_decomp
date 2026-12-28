@@ -2,7 +2,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x00cbfe20
-// src: HAVOK_LIB 0x00cbfe20
+// src: XBOX_RETAIL_PDB 0x00cbfe20
 // pdb: hkMath::hkFloorToInt | hkMathTypes.obj | retail, upstream name already matches, high
 // pdb params: r
 // pdb locals: convert

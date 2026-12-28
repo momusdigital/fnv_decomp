@@ -87,9 +87,9 @@ class BSShaderAccumulatorView
     NiPointer<NiRefObject> texture;
 };
 
-extern NiCamera* DAT_011f917c;
-extern void* DAT_011fa050;
-extern void* DAT_011fa054;
+extern NiCamera* g_pShaderManagerCamera;
+extern void* g_pkConvertedTextureName;
+extern void* g_pBackgroundConvertedTextureName;
 extern MemoryManager g_memoryManager;
 void BSShaderManager_SetCurrentAccumulator(BSShaderAccumulatorView* accumulator);
 

@@ -55,12 +55,12 @@ void AnimationInterpolatorNode::BSTransCon_UpdateAllButTarget(float afTime, bool
     }
 }
 
-struct FUN_004f0000_shell : public NiAVObject
+struct NiAVObject_GetHasPropertyController_Class : public NiAVObject
 {
     bool NiAVObject_GetHasPropertyController();
 };
 
-struct FUN_00456630_helper
+struct NiAVObject_helper
 {
     bool NiAVObject_GetBit(unsigned int);
 };
@@ -68,28 +68,28 @@ struct FUN_00456630_helper
 // @fnv 0x004f0000
 // src: COMMUNITY 0x004f0000
 // pdb: NiAVObject::QHasPropController | BSBipNode.obj | debug, object-file run extension, low
-bool FUN_004f0000_shell::NiAVObject_GetHasPropertyController()
+bool NiAVObject_GetHasPropertyController_Class::NiAVObject_GetHasPropertyController()
 {
-    return ((FUN_00456630_helper*)this)->NiAVObject_GetBit(0x40000);
+    return ((NiAVObject_helper*)this)->NiAVObject_GetBit(0x40000);
 }
 
-struct FUN_004f00e0_shell : public NiAVObject
+struct NiAVObject_View : public NiAVObject
 {
     void NiAVObject_SetWorldTranslate(void*);
 };
 
 // @fnv 0x004f00e0
-// src: XBOX_PDB 0x004f00e0
+// src: XBOX_DEBUG_PDB 0x004f00e0
 // pdb: NiAVObject::SetWorldTranslate | BSBipNode.obj | debug, upstream name already matches, high
 // pdb params: kTrn
-void FUN_004f00e0_shell::NiAVObject_SetWorldTranslate(void* kTrn)
+void NiAVObject_View::NiAVObject_SetWorldTranslate(void* kTrn)
 {
     *reinterpret_cast<NiPoint3*>(reinterpret_cast<char*>(this) + 0x8C) = *reinterpret_cast<const NiPoint3*>(kTrn);
 }
 
-extern int DAT_011f36bc;
-extern int g_011f36e4;
-struct FUN_004f0040_shell
+extern int resetControllerRTTI_011f36bc;
+extern int resetOtherRTTI;
+struct UpdateControls_Class
 {
     void UpdateControls(float afTime);
 };
@@ -98,16 +98,16 @@ struct FUN_004f0040_shell
 // pdb: BSBipNode::AdjustPos | BSBipNode.obj | debug, object-file run extension, low
 // pdb params: apObject, arDelta
 // pdb locals: pnode, I
-void FUN_004f0040_shell::UpdateControls(float afTime)
+void UpdateControls_Class::UpdateControls(float afTime)
 {
     NiTimeController* pkControl;
     for (pkControl = ((NiObjectNET*)this)->GetControllers(); pkControl; pkControl = pkControl->GetNext())
     {
-        if (pkControl->GetRTTI() == reinterpret_cast<const NiRTTI*>(&DAT_011f36bc))
+        if (pkControl->GetRTTI() == reinterpret_cast<const NiRTTI*>(&resetControllerRTTI_011f36bc))
         {
             ((AnimationInterpolatorNode*)pkControl)->BSTransCon_UpdateAllButTarget(afTime, false);
         }
-        else if (pkControl->GetRTTI() == reinterpret_cast<const NiRTTI*>(&g_011f36e4))
+        else if (pkControl->GetRTTI() == reinterpret_cast<const NiRTTI*>(&resetOtherRTTI))
         {
             NiUpdateData updateData(afTime, false, false);
             pkControl->Update(updateData);

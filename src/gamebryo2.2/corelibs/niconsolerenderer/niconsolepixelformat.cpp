@@ -6,6 +6,7 @@
 
 // Maps a NiPixelFormat to a D3DFORMAT: returns the renderer hint if set, otherwise selects a format from the pixel format, bit depth and channel masks.
 // @fnv 0x00e7bd20
+// src: XBOX_RETAIL_PDB 0x00e7bd20
 // pdb: NiXenonPixelFormat::DetermineD3DFormat | NiXenonPixelFormat.obj | retail, call graph (shared callers), high
 // pdb params: kDesc
 // pdb locals: bLittleEndian, eD3DFmt, eFormat, ucBPP, uiRedMask, eRep, ucBPC, eComponent, bSigned, uiFormat

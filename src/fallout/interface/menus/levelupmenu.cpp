@@ -24,14 +24,14 @@ class HighlightTile_levelupmenu
 {
 public:
     HighlightTile_levelupmenu* Tile_GetChildByName(const char* name);
-    void SetSpeechChallengeFailure_0071aa60(bool value);
+    void SetEnabled_0071aa60(bool value);
     void Tile_SetChangeFlag(int flags);
     bool GetSpeechChallengeFailure();
-    float FUN_00a011b0(int trait);
+    float GetFloat_00a011b0(int trait);
     void Tile_Set(int trait, float value, bool propagate);
     void SetTraitAndReset(int trait, float value);
     HighlightValue_levelupmenu* Tile_GetValue(int property);
-    bool FUN_0071aa80();
+    bool GetSpeechChallengeFailure_0071aa80();
     HighlightTile_levelupmenu* GetValue(int trait);
     void Link(int trait, HighlightTile_levelupmenu* tile, int sourceTrait);
     void Update(int trait);
@@ -107,8 +107,8 @@ struct ListBoxItemX
 };
 struct LBNode
 {
-    ListBoxItemX** _ref_006815c0();
-    LBNode* _ref_00726070();
+    ListBoxItemX** GetItem_ref_006815c0();
+    LBNode* BSstrcat_00726070_2();
 };
 struct LBList
 {
@@ -123,22 +123,22 @@ void* LBList::FindItemData(Tile* apTile)
     if (!apTile)
         return 0;
     LBNode* pnode = this ? &first : 0;
-    for (; pnode && *pnode->_ref_006815c0(); pnode = pnode->_ref_00726070())
+    for (; pnode && *pnode->GetItem_ref_006815c0(); pnode = pnode->BSstrcat_00726070_2())
     {
-        if ((*pnode->_ref_006815c0())->tile == apTile)
-            return (*pnode->_ref_006815c0())->data;
+        if ((*pnode->GetItem_ref_006815c0())->tile == apTile)
+            return (*pnode->GetItem_ref_006815c0())->data;
     }
     return 0;
 }
 
-struct FUN_00784b80_shell
+struct LevelUpMenu_GetMenuID_Class
 {
     int __thiscall LevelUpMenu_GetMenuID();
 };
 
 // @fnv 0x00784b80
 // src: COMMUNITY 0x00784b80
-int __thiscall FUN_00784b80_shell::LevelUpMenu_GetMenuID()
+int __thiscall LevelUpMenu_GetMenuID_Class::LevelUpMenu_GetMenuID()
 {
     return 0x403;
 }
@@ -150,13 +150,13 @@ int __cdecl LevelUpMenu_GetMenuID_0()
     return 0x403;
 }
 
-namespace fnv_007851d0 {
+namespace fnv_UpdateLevelUpMenu {
 struct PC7d
 {
     NiNodeBooleanState_levelupmenu* GetCharacterProgressionInfo();
 };
 extern PC7d* g_thePlayer;
-extern int DAT_011d9fdc;
+extern int g_pLevelUpMenu;
 extern "C" void __cdecl StatsMenu_UpdatePlayerName();
 void __cdecl HUDMainMenu_ClearXPMeterFinishedMoving();
 void __cdecl CharacterProgression_FinishLevelUp();
@@ -166,45 +166,45 @@ void __cdecl LevelUpMenu_SetPerksFunc(Tile*, ActorValue::Index);
 void __cdecl UpdateLevelUpMenu()
 {
     HUDMainMenu_ClearXPMeterFinishedMoving();
-    if (DAT_011d9fdc != 0)
+    if (g_pLevelUpMenu != 0)
     {
         g_thePlayer->GetCharacterProgressionInfo()->CharacterProgression_FinishLevelUp();
-        ((ListBox_enum_ActorValue__Index_*)((int)DAT_011d9fdc + 0x94))->Traverse(LevelUpMenu_SetPerksFunc, 0, 0x7fffffff);
+        ((ListBox_enum_ActorValue__Index_*)((int)g_pLevelUpMenu + 0x94))->Traverse(LevelUpMenu_SetPerksFunc, 0, 0x7fffffff);
         if (g_thePlayer->GetCharacterProgressionInfo()->QReadyToLevelUp())
             ((Actor*)g_thePlayer)->ConfigureActorState(true, false);
         StatsMenu_UpdatePlayerName();
         StatsMenu::UpdatePlayerTitle();
-        ((Menu*)DAT_011d9fdc)->FUN_00726070()->Set(0x1772, 1);
-        ((Menu*)DAT_011d9fdc)->LoadMenuData();
-        DAT_011d9fdc = 0;
+        ((Menu*)g_pLevelUpMenu)->BSstrcat_00726070()->Set(0x1772, 1);
+        ((Menu*)g_pLevelUpMenu)->LoadMenuData();
+        g_pLevelUpMenu = 0;
     }
 }
-}  // namespace fnv_007851d0
+}  // namespace fnv_UpdateLevelUpMenu
 
-extern int DAT_011d9fdc;
+extern int g_pLevelUpMenu;
 
-struct FUN_007866e0_shell
+struct SetDisplayString_Class
 {
     void UpdateDisplayValue(const char*);
 };
 
 // @fnv 0x00786550
-// src: GUESS 0x00786550 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00786550
 // pdb: LevelUpMenu::UpdateSkillsFunc | LevelUpMenu.obj | debug, object-file gap fill, medium
 // pdb params: apTile, aeIndex
-void LevelUpMenu_ForwardCall_00786550(const char* s)
+void UpdateSkillsFunc(const char* s)
 {
-    ((FUN_007866e0_shell*)(void*)DAT_011d9fdc)->UpdateDisplayValue(s);
+    ((SetDisplayString_Class*)(void*)g_pLevelUpMenu)->UpdateDisplayValue(s);
 }
 
-struct FUN_00784b90_shell
+struct SetTileByID_Class
 {
     void SetTileByID(int aiID, void* apTile);
 };
 
 // Stores apTile into the slot at offset 0x2c indexed by aiID when aiID is in [0,10).
 // @fnv 0x00784b90
-void FUN_00784b90_shell::SetTileByID(int aiID, void* apTile)
+void SetTileByID_Class::SetTileByID(int aiID, void* apTile)
 {
     if (aiID >= 0 && aiID < 10)
         ((void**)((char*)this + 0x2c))[aiID] = apTile;
@@ -221,48 +221,49 @@ struct S
     int ListBox_ItemChange_NumUnfiltered(int);
     int ListBox_ItemChange_GetLastItem();
 };
-// Calls FUN_0071ae60(0), subtracts 1 from the result, and passes it to f, returning f's result.
+// Calls NumUnfiltered(0), subtracts 1 from the result, and passes it to f, returning f's result.
 // @fnv 0x007315b0
-// src: XBOX_PDB 0x007315b0
+// src: XBOX_DEBUG_PDB 0x007315b0
 // pdb: ListBox<ItemChange *>::GetLastItem | BarterMenu.obj | debug, call graph, high
 int S::ListBox_ItemChange_GetLastItem()
 {
     return f(ListBox_ItemChange_NumUnfiltered(0) - 1);
 }
 
-struct FUN_00784bc0_shell
+struct ScalarDeletingDestructor_Class
 {
-    void FUN_00784bf0();
-    void* FUN_00784bc0(unsigned int);
+    void LevelUpMenu_View();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void _Deallocate(void*);
-// Calls FUN_00784bf0, deallocates this when flags has bit 0 set, and returns this.
+// Calls LevelUpMenu_View, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00784bc0
+// src: EXE 0x00784bc0
 // pdb: LevelUpMenu::`scalar deleting destructor' | LevelUpMenu.obj | retail, vtable slot, high
-void* FUN_00784bc0_shell::FUN_00784bc0(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00784bf0();
+    LevelUpMenu_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_00785150_This
+struct IsPerkAvailable_Class
 {
     bool BGSPerk_IsPerkAvailable(TESObjectREFR*);
 };
 // @fnv 0x00785150
-// src: COMMUNITY 0x00785150
+// src: XBOX_DEBUG_PDB 0x00785150
 // pdb: BGSPerk::IsPerkAvailable | LevelUpMenu.obj | debug, upstream name already matches, high
 // pdb params: apActionRef
 // pdb locals: bdummy
-bool FUN_00785150_This::BGSPerk_IsPerkAvailable(TESObjectREFR* apActionRef)
+bool IsPerkAvailable_Class::BGSPerk_IsPerkAvailable(TESObjectREFR* apActionRef)
 {
     bool result;
     return reinterpret_cast<PerkEntryConditionSet*>(reinterpret_cast<char*>(this) + 0x40)->IsTrue(apActionRef, 0, result, false);
 }
 
-struct FUN_00785190_This
+struct HasAllValsNonZero_Class
 {
     int _pad[11];
     int vals[10];
@@ -270,7 +271,7 @@ struct FUN_00785190_This
 };
 // Returns true only if all 10 entries of vals are non-zero; otherwise returns false.
 // @fnv 0x00785190
-bool FUN_00785190_This::HasAllValsNonZero()
+bool HasAllValsNonZero_Class::HasAllValsNonZero()
 {
     for (int i = 0; i < 10; ++i)
     {
@@ -284,24 +285,24 @@ struct Holder
 {
     void UpdateTileEffects(Tile*);
 };
-extern int DAT_011d9fdc;
-extern int DAT_011d9fe0;
-// If the tile reports the state stored in DAT_011d9fe0, clears that state via Set and notifies the holder at DAT_011d9fdc.
+extern int g_pLevelUpMenu;
+extern int g_iLevelUpSelectedTrait;
+// If the tile reports the state stored in g_iLevelUpSelectedTrait, clears that state via Set and notifies the holder at g_pLevelUpMenu.
 // @fnv 0x00786200
-// src: GUESS 0x00786200 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00786200
 // pdb: LevelUpMenu::ResetPerksFunc | LevelUpMenu.obj | debug, object-file gap fill, medium
 // pdb params: apTile, apPerk
 void Object_ClearTileStateAndNotify(Tile* pTile)
 {
-    if (pTile->ContainsTrait(DAT_011d9fe0))
+    if (pTile->ContainsTrait(g_iLevelUpSelectedTrait))
     {
-        pTile->Set(DAT_011d9fe0, 0);
-        ((Holder*)DAT_011d9fdc)->UpdateTileEffects(pTile);
+        pTile->Set(g_iLevelUpSelectedTrait, 0);
+        ((Holder*)g_pLevelUpMenu)->UpdateTileEffects(pTile);
     }
 }
 
-namespace fnv_00786570 {
-extern int DAT_011d9fe0;
+namespace fnv_SetPerksFunc {
+extern int g_iLevelUpSelectedTrait;
 template <int N> struct Pad;
 template <> struct Pad<1>
 {
@@ -319,17 +320,17 @@ struct PC7d : Pad<294>
 };
 extern PC7d* g_thePlayer;
 // @fnv 0x00786570
-// src: XBOX_RETAIL_PDB 0x00786570 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00786570
 // pdb: LevelUpMenu::SetPerksFunc | LevelUpMenu.obj | retail, object-file run extension, high
 // pdb params: apTile, apPerk
 void LevelUpMenu_SetPerksFunc(Tile* apTile, BGSPerk* apPerk)
 {
-    if (apTile->ContainsTrait(DAT_011d9fe0))
+    if (apTile->ContainsTrait(g_iLevelUpSelectedTrait))
         g_thePlayer->Func498(apPerk, g_thePlayer->Func4A0(apPerk, 0, 0) + 1);
 }
-}  // namespace fnv_00786570
+}  // namespace fnv_SetPerksFunc
 
-namespace fnv_007871c0 {
+namespace fnv_Sort {
 struct WeatherEntry;
 struct Holder
 {
@@ -340,6 +341,7 @@ struct Holder
 };
 // Sorts the weather entry list using the given comparison function, then calls ResetAndProcessTiles.
 // @fnv 0x007871c0
+// src: XBOX_RETAIL_PDB 0x007871c0
 // pdb: ListBox<BGSPerk *>::Sort | LevelUpMenu.obj | retail, vtable slot, high
 // pdb params: apCompareFn
 void Holder::SortWeatherEntries(int(__cdecl* apCompareFn)(WeatherEntry*, WeatherEntry*))
@@ -347,36 +349,37 @@ void Holder::SortWeatherEntries(int(__cdecl* apCompareFn)(WeatherEntry*, Weather
     _4.Sort(apCompareFn);
     ResetAndProcessTiles();
 }
-}  // namespace fnv_007871c0
+}  // namespace fnv_Sort
 
-struct Unk_7879c0
+struct ListBox_BGSPerk_Unk
 {
-    void FUN_00786c80();
-    void* FUN_007879c0(unsigned int);
+    void ListBox_BGSPerk_View();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00786c80, then deletes this when flags has bit 0 set, and returns this.
+// Calls ListBox_BGSPerk_View, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x007879c0
+// src: EXE 0x007879c0
 // pdb: ListBox<BGSPerk *>::`scalar deleting destructor' | LevelUpMenu.obj | retail, vtable slot, high
-void* Unk_7879c0::FUN_007879c0(unsigned int flags)
+void* ListBox_BGSPerk_Unk::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00786c80();
+    ListBox_BGSPerk_View();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
 class TESObjectREFR;
-namespace fnv_007864e0 {
+namespace fnv_LevelUpMenu_SetPerkAlphaIfRequirementsNotMet {
 struct PC7d;
-struct FUN_006aabf0_shell
+struct PathingLOSGridMap
 {
     signed char GetByteAt39();
 };
-struct FUN_00785150_This
+struct IsPerkAvailable_Class
 {
     bool BGSPerk_IsPerkAvailable(TESObjectREFR*);
 };
-extern int DAT_011d9ff4;
+extern int g_11d9ff4_011d9ff4;
 extern PC7d* g_thePlayer;
 // @fnv 0x007864e0
 // src: COMMUNITY 0x007864e0
@@ -386,61 +389,61 @@ extern PC7d* g_thePlayer;
 void LevelUpMenu_SetPerkAlphaIfRequirementsNotMet(Tile* tile, TESObjectREFR* reference)
 {
     float value;
-    if (((FUN_00785150_This*)reference)->BGSPerk_IsPerkAvailable((TESObjectREFR*)g_thePlayer) &&
-        (short)((FUN_006aabf0_shell*)reference)->GetByteAt39() <= ((Actor*)g_thePlayer)->GetLevel())
+    if (((IsPerkAvailable_Class*)reference)->BGSPerk_IsPerkAvailable((TESObjectREFR*)g_thePlayer) &&
+        (short)((PathingLOSGridMap*)reference)->GetByteAt39() <= ((Actor*)g_thePlayer)->GetLevel())
         value = 255.0f;
     else
         value = 128.0f;
-    tile->Set(DAT_011d9ff4, value, true);
+    tile->Set(g_11d9ff4_011d9ff4, value, true);
 }
-}  // namespace fnv_007864e0
+}  // namespace fnv_LevelUpMenu_SetPerkAlphaIfRequirementsNotMet
 
-struct FUN_00787760_shell
+struct Select_Class
 {
     void SetTileSelection(int, int);
     void ListBox_BGSPerk_Select(int apSelectItem);
 };
 
 // @fnv 0x00787760
-// src: XBOX_PDB 0x00787760
+// src: XBOX_DEBUG_PDB 0x00787760
 // pdb: ListBox<BGSPerk *>::Select | LevelUpMenu.obj | debug, call graph, high
 // pdb params: apSelectItem
-void FUN_00787760_shell::ListBox_BGSPerk_Select(int apSelectItem)
+void Select_Class::ListBox_BGSPerk_Select(int apSelectItem)
 {
     SetTileSelection(apSelectItem, 0);
 }
 
-struct FUN_00787c40_shell
+struct SetSelection_Class
 {
     void SetTileSelection(int a1, int a2);
     void ListBox_BGSPerk_ToggleSelection(int apSelectItem);
 };
 
 // @fnv 0x00787780
-// src: XBOX_PDB 0x00787780
+// src: XBOX_DEBUG_PDB 0x00787780
 // pdb: ListBox<BGSPerk *>::ToggleSelection | LevelUpMenu.obj | debug, call graph, high
 // pdb params: apSelectItem
-void __thiscall FUN_00787c40_shell::ListBox_BGSPerk_ToggleSelection(int apSelectItem)
+void __thiscall SetSelection_Class::ListBox_BGSPerk_ToggleSelection(int apSelectItem)
 {
     SetTileSelection(apSelectItem, 2);
 }
 
-struct FUN_00787c20_shell
+struct Deselect_Class
 {
     void __thiscall SetTileSelection(unsigned int a, int b);
     void __thiscall SetTileSelection_Thunk(unsigned int a);
 };
 
 // @fnv 0x00787c20
-// src: GUESS 0x00787c20 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00787c20
 // pdb: ListBox<BGSPerk *>::Deselect | LevelUpMenu.obj | debug, object-file gap fill, medium
 // pdb params: apSelectItem
-void __thiscall FUN_00787c20_shell::SetTileSelection_Thunk(unsigned int a)
+void __thiscall Deselect_Class::SetTileSelection_Thunk(unsigned int a)
 {
     SetTileSelection(a, 1);
 }
 
-namespace fnv_00786110 {
+namespace fnv_DoGamepadUpEvent {
 // Exe 0x00786110: unit-local Interface view; declarations and layout are preserved.
 struct LevelupmenuInterfaceView
 {
@@ -457,6 +460,7 @@ struct FakeMenu
     bool HandleButton(int aiButton, float afValue);
 };
 // @fnv 0x00786110
+// src: XBOX_RETAIL_PDB 0x00786110
 // pdb: LevelUpMenu::DoGamepadUpEvent | LevelUpMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 // pdb locals: bhandled
@@ -476,7 +480,7 @@ bool FakeMenu::HandleButton(int aiButton, float afValue)
     }
     return bhandled;
 }
-}  // namespace fnv_00786110
+}  // namespace fnv_DoGamepadUpEvent
 
 // The perk effect array stores the five-field EFIT data copied at 0x00787950.
 // @fnv 0x00787950
@@ -497,28 +501,28 @@ struct TGF
     float GetFloat(int);
 };
 int __cdecl GetTileValueID(const char*, int);
-struct FUN_007879f0
+struct GetIntegerResult_Class
 {
     int GetIntegerResult();
 };
 // @fnv 0x007879f0
 // pdb: ListBox<BGSPerk *>::NumUnfiltered | LevelUpMenu.obj | debug, object-file run extension, low
-int FUN_007879f0::GetIntegerResult()
+int GetIntegerResult_Class::GetIntegerResult()
 {
     static int numFiltered = GetTileValueID("_num_filtered", -1);
     return ((VATSMenu*)this)->GetSelectedTargetIndex() -
            (unsigned int)((TGF*)(*((char**)((char*)this + 0xc))))->GetFloat(numFiltered);
 }
 
-namespace fnv_00785990 {
-struct GlobalObject_0040c150;
+namespace fnv_UpdatePointCounter {
+struct Setting_GlobalObject;
 
-extern GlobalObject_0040c150 g_011d1d48;
-extern GlobalObject_0040c150 g_011d2a00;
-extern GlobalObject_0040c150 g_011d2a24;
-extern GlobalObject_0040c150 g_011d2e74;
+extern Setting_GlobalObject sLevelUpSkillCounterPl;
+extern Setting_GlobalObject sLevelUpPerkCounterPl;
+extern Setting_GlobalObject sLevelUpSkillCounter;
+extern Setting_GlobalObject sLevelUpPerkCounter;
 
-struct FUN_00785990_shell
+struct UpdatePointCounter_Class
 {
     unsigned char pad00[0x28];
     int iValue;
@@ -534,17 +538,17 @@ struct FUN_00785990_shell
 int __cdecl _sprintf_s(char*, unsigned int, char const*, ...);
 
 // @fnv 0x00785990
-// src: XBOX_PDB 0x00785990
+// src: XBOX_RETAIL_PDB 0x00785990
 // pdb: LevelUpMenu::UpdatePointCounter | LevelUpMenu.obj | retail, upstream name already matches, high
 // pdb locals: strcounterStrings, ipointsLeft, strtemp
-void FUN_00785990_shell::LevelUpMenu_UpdatePointCounter()
+void UpdatePointCounter_Class::LevelUpMenu_UpdatePointCounter()
 {
     const char* strcounterStrings[2];
     int ipointsLeft;
     char strtemp[64];
 
-    strcounterStrings[0] = reinterpret_cast<Setting*>(&g_011d1d48)->FUN_00403df0();
-    strcounterStrings[1] = reinterpret_cast<Setting*>(&g_011d2a00)->FUN_00403df0();
+    strcounterStrings[0] = reinterpret_cast<Setting*>(&sLevelUpSkillCounterPl)->String_00403df0();
+    strcounterStrings[1] = reinterpret_cast<Setting*>(&sLevelUpPerkCounterPl)->String_00403df0();
 
     ipointsLeft = m_iPointsRemaining[iValue] - m_iPointsUsed[iValue];
 
@@ -555,8 +559,8 @@ void FUN_00785990_shell::LevelUpMenu_UpdatePointCounter()
     else if (ipointsLeft == 1)
     {
         tile->Set(0xFC4,
-                  iValue == 0 ? reinterpret_cast<Setting*>(&g_011d2a24)->FUN_00403df0()
-                              : reinterpret_cast<Setting*>(&g_011d2e74)->FUN_00403df0(),
+                  iValue == 0 ? reinterpret_cast<Setting*>(&sLevelUpSkillCounter)->String_00403df0()
+                              : reinterpret_cast<Setting*>(&sLevelUpPerkCounter)->String_00403df0(),
                   true);
         tile->Set(0xFA3, 1);
     }
@@ -567,10 +571,10 @@ void FUN_00785990_shell::LevelUpMenu_UpdatePointCounter()
         tile->Set(0xFA3, 1);
     }
 }
-}  // namespace fnv_00785990
+}  // namespace fnv_UpdatePointCounter
 
-namespace fnv_007865d0 {
-class FUN_006aabf0_shell
+namespace fnv_SortPerksFunc {
+class PathingLOSGridMap
 {
   public:
     unsigned char GetByteAt39(void);
@@ -586,10 +590,10 @@ template <class T> class ListBoxItem
 {
   public:
     Tile* m_pInventoryEntryData;
-    FUN_006aabf0_shell* m_pShell;
+    PathingLOSGridMap* m_pShell;
 };
 
-extern int DAT_011d9ff4;
+extern int g_11d9ff4_011d9ff4;
 
 int __cdecl BSstrcmp(char const*, char const*);
 
@@ -603,12 +607,12 @@ int __cdecl LevelUpMenu_SortPerksFunc(ListBoxItem<BGSPerk*>* apItem1, ListBoxIte
     int iresult;
     iresult = 0;
 
-    if (apItem1->m_pInventoryEntryData->GetFloat(DAT_011d9ff4) < apItem2->m_pInventoryEntryData->GetFloat(DAT_011d9ff4))
+    if (apItem1->m_pInventoryEntryData->GetFloat(g_11d9ff4_011d9ff4) < apItem2->m_pInventoryEntryData->GetFloat(g_11d9ff4_011d9ff4))
     {
         iresult = 1;
     }
-    else if (apItem1->m_pInventoryEntryData->GetFloat(DAT_011d9ff4) >
-             apItem2->m_pInventoryEntryData->GetFloat(DAT_011d9ff4))
+    else if (apItem1->m_pInventoryEntryData->GetFloat(g_11d9ff4_011d9ff4) >
+             apItem2->m_pInventoryEntryData->GetFloat(g_11d9ff4_011d9ff4))
     {
         iresult = -1;
     }
@@ -631,9 +635,9 @@ int __cdecl LevelUpMenu_SortPerksFunc(ListBoxItem<BGSPerk*>* apItem1, ListBoxIte
 
     return iresult;
 }
-}  // namespace fnv_007865d0
+}  // namespace fnv_SortPerksFunc
 
-namespace fnv_007866e0 {
+namespace fnv_SetDisplayString {
 struct TGF
 {
     float GetFloat(int);
@@ -641,39 +645,40 @@ struct TGF
 
 int __cdecl _sprintf_s(char*, unsigned int, char const*, ...);
 int __cdecl MinInt(int, int);
-int __cdecl BSMAX_00647b70(int, int);
+int __cdecl MaxI_00647b70(int, int);
 int GetTileValueID(char const*, int);
 
-extern int DAT_011d9fe4;
-extern int DAT_011d9fec;
-extern int DAT_011d9ff0;
-extern char const str_01020764[];
-extern char const str_01073e14[];
+extern int g_iLevelUpBaseValueTrait;
+extern int g_iLevelUpExtraValueTrait;
+extern int g_11d9ff0_011d9ff0;
+extern char const kStatValueFormat[];
+extern char const str_DisplayString[];
 
-struct FUN_007866e0_shell
+struct SetDisplayString_Class
 {
     void UpdateDisplayValue(Tile* apTile);
 };
 
 // @fnv 0x007866e0
+// src: XBOX_RETAIL_PDB 0x007866e0
 // pdb: LevelUpMenu::SetDisplayString | LevelUpMenu.obj | retail, string-set bridge, high
 // pdb params: apTile
 // pdb locals: idisplayValue, strtemp
-void FUN_007866e0_shell::UpdateDisplayValue(Tile* apTile)
+void SetDisplayString_Class::UpdateDisplayValue(Tile* apTile)
 {
-    int idisplayValue = static_cast<int>(apTile->GetFloat(DAT_011d9fe4) + apTile->GetFloat(DAT_011d9fec) +
-                                         apTile->GetFloat(DAT_011d9ff0));
+    int idisplayValue = static_cast<int>(apTile->GetFloat(g_iLevelUpBaseValueTrait) + apTile->GetFloat(g_iLevelUpExtraValueTrait) +
+                                         apTile->GetFloat(g_11d9ff0_011d9ff0));
 
-    idisplayValue = MinInt(BSMAX_00647b70(idisplayValue, 0), 100);
+    idisplayValue = MinInt(MaxI_00647b70(idisplayValue, 0), 100);
 
     char strtemp[16];
-    _sprintf_s(strtemp, 16, str_01020764, idisplayValue);
+    _sprintf_s(strtemp, 16, kStatValueFormat, idisplayValue);
 
-    apTile->Set(GetTileValueID(str_01073e14, -1), strtemp, true);
+    apTile->Set(GetTileValueID(str_DisplayString, -1), strtemp, true);
 }
-}  // namespace fnv_007866e0
+}  // namespace fnv_SetDisplayString
 
-// FUN_00786bb0 : constructor of a polymorphic object. It constructs the base,
+// ListBox_BGSPerk : constructor of a polymorphic object. It constructs the base,
 // constructs the sub-object at +4, installs its own vtable, zeroes a set of
 // members and two words, clears three floats, runs two setup calls and
 // returns this.
@@ -694,7 +699,7 @@ struct ObjSub
 
 void __cdecl AddToHeadList(void* p);
 
-struct FUN_00786bb0 : public ObjBase, public ObjSub
+struct ListBox_BGSPerk : public ObjBase, public ObjSub
 {
     int m_i0c;
     int m_i10;
@@ -706,14 +711,15 @@ struct FUN_00786bb0 : public ObjBase, public ObjSub
     float m_f28;
     unsigned short m_w2c;
 
-    FUN_00786bb0();
+    ListBox_BGSPerk();
     void ListBox_ItemChange_SetFlag(int a, int b);
 };
 
-// Initializes the object's integer, float and short fields to zero, calls FUN_007a1950(0, 1), then AddToHeadList(this).
+// Initializes the object's integer, float and short fields to zero, calls ListBox_ItemChange_SetFlag(0, 1), then AddToHeadList(this).
 // @fnv 0x00786bb0
+// src: XBOX_RETAIL_PDB 0x00786bb0
 // pdb: ListBox<BGSPerk *>::ListBox<BGSPerk *> | LevelUpMenu.obj | retail, call graph (shared callers), high
-FUN_00786bb0::FUN_00786bb0()
+ListBox_BGSPerk::ListBox_BGSPerk()
 {
     m_i14 = 0;
     m_i10 = 0;
@@ -728,13 +734,13 @@ FUN_00786bb0::FUN_00786bb0()
     AddToHeadList(this);
 }
 
-extern int DAT_01071b64;
+extern int str_Selected;
 void* __cdecl Tile_AddUserTrait(const void* data, int flags);
 struct LevelOption
 {
     bool __thiscall IsTraitNonZero(void* data);
 };
-struct FUN_007877a0_Object
+struct ListBox_BGSPerk_IsSelected_Class
 {
     bool ListBox_BGSPerk_IsSelected(LevelOption* option);
 };
@@ -744,28 +750,28 @@ struct FUN_007877a0_Object
 // pdb note: debug build links it to ListBox<BGSPerk *>::IsSelected
 // pdb params: apSelectItem, aeMode
 // pdb locals: bselected
-bool FUN_007877a0_Object::ListBox_BGSPerk_IsSelected(LevelOption* option)
+bool ListBox_BGSPerk_IsSelected_Class::ListBox_BGSPerk_IsSelected(LevelOption* option)
 {
-    static void* cached = Tile_AddUserTrait(&DAT_01071b64, -1);
+    static void* cached = Tile_AddUserTrait(&str_Selected, -1);
     return cached != 0 && option != 0 && option->IsTraitNonZero(cached);
 }
 
 struct LevelValue
 {
-    float __thiscall FUN_00a011b0(unsigned int property);
+    float __thiscall GetFloat_00a011b0(unsigned int property);
     void __thiscall Tile_Set(int property, float value, int doUpdate);
-    void __thiscall FUN_00700320(int property, int value);
+    void __thiscall Set_00700320(int property, int value);
 };
-struct FUN_007879f0_helper
+struct GetIntegerResult_helper
 {
-    unsigned int __thiscall FUN_007879f0();
+    unsigned int __thiscall GetIntegerResult_Class();
 };
-extern const double DAT_01012060;
-extern char str_0106f90c[];
-extern char str_0106f8f8[];
+extern const double _gModifierZero_01012060;
+extern char str_ScrollDelta[];
+extern char str_NumberOfItems[];
 extern "C" int __cdecl Tile_TextToTrait(const char*);
-extern "C" float __cdecl FUN_004e4430(float);
-extern "C" int __cdecl BSMAX_00647b70(int, int);
+extern "C" float __cdecl RoundScaledValue_004e4430(float);
+extern "C" int __cdecl MaxI_00647b70(int, int);
 struct LevelMenuView
 {
     int unk00;
@@ -780,21 +786,21 @@ struct LevelMenuView
     void __thiscall ListBox_BGSPerk_SetTotalListHeight();
 };
 // @fnv 0x007880a0
-// src: XBOX_PDB 0x007880a0
+// src: XBOX_RETAIL_PDB 0x007880a0
 // pdb: ListBox<BGSPerk *>::SetTotalListHeight | LevelUpMenu.obj | retail, call graph, medium
 // pdb locals: inumPages, flistHeight
 void LevelMenuView::ListBox_BGSPerk_SetTotalListHeight()
 {
     if (meter0c)
     {
-        float current = meter0c->FUN_00a011b0(0xFB0);
+        float current = meter0c->GetFloat_00a011b0(0xFB0);
         int count = 1;
-        if (maximum20 > DAT_01012060 && current > DAT_01012060)
+        if (maximum20 > _gModifierZero_01012060 && current > _gModifierZero_01012060)
         {
             if (maximum20 > current)
             {
                 count =
-                    BSMAX_00647b70((int)FUN_004e4430(((float)(unsigned int)((FUN_007879f0_helper*)this)->FUN_007879f0() *
+                    MaxI_00647b70((int)RoundScaledValue_004e4430(((float)(unsigned int)((GetIntegerResult_helper*)this)->GetIntegerResult_Class() *
                                                     (maximum20 - current)) /
                                                    maximum20) +
                                      1,
@@ -802,12 +808,12 @@ void LevelMenuView::ListBox_BGSPerk_SetTotalListHeight()
             }
             if (count > 1)
             {
-                meter0c->Tile_Set(Tile_TextToTrait(str_0106f90c), (maximum20 - current) / (count - 1), 1);
+                meter0c->Tile_Set(Tile_TextToTrait(str_ScrollDelta), (maximum20 - current) / (count - 1), 1);
             }
         }
         if (count14)
         {
-            count14->FUN_00700320(Tile_TextToTrait(str_0106f8f8), count);
+            count14->Set_00700320(Tile_TextToTrait(str_NumberOfItems), count);
         }
     }
 }
@@ -897,7 +903,7 @@ struct LevelView
 };
 // Handles hover for ids 11-14: fills the skill or perk name/description tiles, toggles their visibility and notifies, or selects the parent skill list.
 // @fnv 0x00785280
-// src: XBOX_PDB 0x00785280
+// src: XBOX_RETAIL_PDB 0x00785280
 // pdb: LevelUpMenu::DoEnter | LevelUpMenu.obj | retail, upstream name already matches, high
 // pdb params: aiID, apTarget
 // pdb locals: strDescription
@@ -940,11 +946,11 @@ void LevelView::LevelUpMenu_DoEnter(int aiID, ViewTile* apTarget)
     }
 }
 
-namespace fnv_00785540 {
+namespace fnv_InitLists {
 struct SkillTile
 {
     void SetName(const char*);
-    void FUN_00700320(int, int);
+    void Set_00700320(int, int);
     void Tile_Set(int, float, int);
 };
 struct SkillList
@@ -969,7 +975,7 @@ struct SkillList
     int unk24;
     int unk28;
     int unk2c;
-    void FUN_0075a0d0(Tile*, const char*);
+    void Initialize(Tile*, const char*);
     SkillTile* AddListEntry(int, const char*, int, int);
     SkillTile* AddItemTile(void*, const char*, int, int);
 };
@@ -1332,15 +1338,15 @@ struct Perk
 };
 struct FallbackSetting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
-extern FallbackSetting DAT_011d35b8;
-extern PlayerSkills* DAT_011dea3c;
-extern int DAT_011d9ff0, DAT_011d9fe4, DAT_011d9ff8;
-extern const char str_01073dcc[], str_01073db8[], str_0106eb00[];
-unsigned int FUN_0066ecf0(int);
-int FUN_0066ec10(int, unsigned char);
-const char* FUN_0066e950(int);
+extern FallbackSetting sMissingName;
+extern PlayerSkills* g_thePlayer_011dea3c_2;
+extern int g_11d9ff0_011d9ff0, g_iLevelUpBaseValueTrait, g_iLevelUpRankTrait;
+extern const char str_LUMSkillTemplate[], str_LUMPerkTemplate[], kPerkRankLabelFormat[];
+unsigned int GetCountForSection(int);
+int GetActorValueForSectionIndex(int, unsigned char);
+const char* GetActorValueName(int);
 void CompareActorValueNames();
 int MinInt(int, int);
 bool ActorValue_IsFlagSet(int, unsigned int);
@@ -1388,57 +1394,57 @@ void SkillsMenu::LevelUpMenu_InitLists()
 {
     int iTotalSkillValue = 0;
     int count = 0;
-    skills.FUN_0075a0d0(skillRoot, str_01073dcc);
-    for (unsigned int i = 0; i < FUN_0066ecf0(2); ++i)
+    skills.Initialize(skillRoot, str_LUMSkillTemplate);
+    for (unsigned int i = 0; i < GetCountForSection(2); ++i)
     {
-        int iSkillId = FUN_0066ec10(2, (unsigned char)i);
+        int iSkillId = GetActorValueForSectionIndex(2, (unsigned char)i);
         if (!ActorValue_IsFlagSet(iSkillId, 0x2000))
         {
-            SkillTile* tile = skills.AddListEntry(iSkillId, FUN_0066e950(iSkillId), 0, 0);
-            tile->SetName(FUN_0066e950(iSkillId));
-            tile->FUN_00700320(0xfaa, 11);
-            tile->Tile_Set(DAT_011d9ff0, 0.0f, 1);
-            tile->FUN_00700320(DAT_011d9fe4,
-                              ((ActorValueOwner*)&DAT_011dea3c->values)->GetPermanentActorValue((ActorValue::Index)iSkillId));
+            SkillTile* tile = skills.AddListEntry(iSkillId, GetActorValueName(iSkillId), 0, 0);
+            tile->SetName(GetActorValueName(iSkillId));
+            tile->Set_00700320(0xfaa, 11);
+            tile->Tile_Set(g_11d9ff0_011d9ff0, 0.0f, 1);
+            tile->Set_00700320(g_iLevelUpBaseValueTrait,
+                              ((ActorValueOwner*)&g_thePlayer_011dea3c_2->values)->GetPermanentActorValue((ActorValue::Index)iSkillId));
             iTotalSkillValue +=
-                ((ActorValueOwner*)&DAT_011dea3c->values)->GetPermanentActorValue((ActorValue::Index)iSkillId);
+                ((ActorValueOwner*)&g_thePlayer_011dea3c_2->values)->GetPermanentActorValue((ActorValue::Index)iSkillId);
             ++count;
         }
     }
     skills.Sort(CompareActorValueNames);
-    points = BSMAX_00647b70(MinInt(points, count * 100 - iTotalSkillValue), 0);
-    perks.FUN_0075a0d0(perkRoot, str_01073db8);
-    for (LBNode* node = &availablePerks; node && *node->_ref_006815c0(); node = node->_ref_00726070())
+    points = MaxI_00647b70(MinInt(points, count * 100 - iTotalSkillValue), 0);
+    perks.Initialize(perkRoot, str_LUMPerkTemplate);
+    for (LBNode* node = &availablePerks; node && *node->GetItem_ref_006815c0(); node = node->BSstrcat_00726070_2())
     {
         char acPerkLabel[64];
         {
-            int iPerkRank = DAT_011dea3c->GetPerkRank(*node->_ref_006815c0(), 0);
+            int iPerkRank = g_thePlayer_011dea3c_2->GetPerkRank(*node->GetItem_ref_006815c0(), 0);
             {
                 SkillTile* perkTile = 0;
-                strcpy_s(acPerkLabel, 64, ((Perk*)*node->_ref_006815c0())->name.TESModel_GetModel());
+                strcpy_s(acPerkLabel, 64, ((Perk*)*node->GetItem_ref_006815c0())->name.TESModel_GetModel());
                 if (!BSstrlen(acPerkLabel))
-                    strcpy_s(acPerkLabel, 64, DAT_011d35b8.FUN_00403df0());
-                if (((Perk*)*node->_ref_006815c0())->BGSPerk_GetNumRanks() > 1 && iPerkRank > 0)
-                    BSsprintf(acPerkLabel, 64, str_0106eb00, acPerkLabel, iPerkRank + 1);
-                perkTile = perks.AddItemTile(*node->_ref_006815c0(), acPerkLabel, 0, 0);
-                perkTile->FUN_00700320(0xfaa, 12);
-                perkTile->FUN_00700320(DAT_011d9ff8, iPerkRank + 1);
+                    strcpy_s(acPerkLabel, 64, sMissingName.String_00403df0());
+                if (((Perk*)*node->GetItem_ref_006815c0())->BGSPerk_GetNumRanks() > 1 && iPerkRank > 0)
+                    BSsprintf(acPerkLabel, 64, kPerkRankLabelFormat, acPerkLabel, iPerkRank + 1);
+                perkTile = perks.AddItemTile(*node->GetItem_ref_006815c0(), acPerkLabel, 0, 0);
+                perkTile->Set_00700320(0xfaa, 12);
+                perkTile->Set_00700320(g_iLevelUpRankTrait, iPerkRank + 1);
             }
         }
     }
 }
-}  // namespace fnv_00785540
+}  // namespace fnv_InitLists
 
 int Tile_TextToTrait(const char*);
 void UpdateLevelUpMenu();
 void LevelUpMenu_SetPerkAlphaIfRequirementsNotMet(const char*);
 void LevelUpMenu_SortPerksFunc(const char*);
-extern int DAT_011d9fe8;
-extern int DAT_011d9fd8;
-extern int DAT_011d9fd4;
+extern int g_iLevelUpCurrentPageTrait;
+extern int g_11d9fd8_011d9fd8;
+extern int g_iLevelUpMaxPointsTrait;
 struct RootTile
 {
-    double FUN_00a011b0(int);
+    double GetFloat_00a011b0(int);
     void Set(int, int);
 };
 struct OptionList
@@ -1464,7 +1470,7 @@ struct OptionList
     int unk28;
     int unk2c;
     void ListBox_ItemChange_Traverse(void (*)(const char*), int, int);
-    void FUN_007312e0();
+    void Reset_007312e0();
     void ListBox_enum_ActorValue_Index_RestoreListState(bool);
     void UpdateScrollTile(bool);
 };
@@ -1494,37 +1500,38 @@ struct Target
     int first[2];
     int second[2];
     OptionList listA, listB;
-    RootTile* FUN_00726070();
+    RootTile* BSstrcat_00726070();
     void LevelUpMenu_UpdatePointCounter();
     void SetPage(int);
 };
 // @fnv 0x00785830
+// src: XBOX_RETAIL_PDB 0x00785830
 // pdb: LevelUpMenu::SetCurrentPage | LevelUpMenu.obj | retail, string-set bridge, high
 // pdb params: aePage
 void Target::SetPage(int aePage)
 {
-    if (aePage > FUN_00726070()->FUN_00a011b0(Tile_TextToTrait("_EndPage")))
+    if (aePage > BSstrcat_00726070()->GetFloat_00a011b0(Tile_TextToTrait("_EndPage")))
     {
         UpdateLevelUpMenu();
     }
     else
     {
         unk28 = aePage;
-        FUN_00726070()->Set(DAT_011d9fe8, aePage);
-        FUN_00726070()->Set(DAT_011d9fd8, first[aePage]);
-        FUN_00726070()->Set(DAT_011d9fd4, second[aePage]);
+        BSstrcat_00726070()->Set(g_iLevelUpCurrentPageTrait, aePage);
+        BSstrcat_00726070()->Set(g_11d9fd8_011d9fd8, first[aePage]);
+        BSstrcat_00726070()->Set(g_iLevelUpMaxPointsTrait, second[aePage]);
         LevelUpMenu_UpdatePointCounter();
         switch (unk28)
         {
         case 0:
-            listA.ListBox_ItemChange_Traverse(LevelUpMenu_ForwardCall_00786550, 0, 0x7fffffff);
-            listB.FUN_007312e0();
+            listA.ListBox_ItemChange_Traverse(UpdateSkillsFunc, 0, 0x7fffffff);
+            listB.Reset_007312e0();
             listA.ListBox_enum_ActorValue_Index_RestoreListState(true);
             break;
         case 1:
             listB.ListBox_ItemChange_Traverse(LevelUpMenu_SetPerkAlphaIfRequirementsNotMet, 0, 0x7fffffff);
             listB.Apply(LevelUpMenu_SortPerksFunc);
-            listA.FUN_007312e0();
+            listA.Reset_007312e0();
             listB.UpdateScrollTile(true);
             break;
         }
@@ -1826,22 +1833,22 @@ struct VT_b9166
     virtual void v290();
     virtual double v291(int a, bool& flag);
 };
-extern int DAT_011dea3c;
-extern int DAT_011d9ff0;
+extern int g_thePlayer_011dea3c_2;
+extern int g_11d9ff0_011d9ff0;
 
 // @fnv 0x00786170
-// src: XBOX_PDB 0x00786170
+// src: XBOX_RETAIL_PDB 0x00786170
 // pdb: LevelUpMenu::ResetSkillsFunc | LevelUpMenu.obj | retail, upstream name already matches, high
 // pdb params: apTile, aeIndex
 // pdb locals: bexists
 void __cdecl LevelUpMenu_ResetSkillsFunc(Tile* apTile, int aeIndex)
 {
     bool flag = false;
-    reinterpret_cast<VT_b9166*>(DAT_011dea3c)
-        ->v229(aeIndex, (float)(reinterpret_cast<VT_b9166*>(DAT_011dea3c)->v291(aeIndex, flag) -
-                           (double)apTile->FUN_00a011b0(DAT_011d9ff0)));
-    apTile->Tile_Set(DAT_011d9ff0, 0.0f, 1);
-    reinterpret_cast<FUN_007866e0_shell*>(DAT_011d9fdc)->UpdateDisplayValue((const char*)apTile);
+    reinterpret_cast<VT_b9166*>(g_thePlayer_011dea3c_2)
+        ->v229(aeIndex, (float)(reinterpret_cast<VT_b9166*>(g_thePlayer_011dea3c_2)->v291(aeIndex, flag) -
+                           (double)apTile->GetFloat_00a011b0(g_11d9ff0_011d9ff0)));
+    apTile->Tile_Set(g_11d9ff0_011d9ff0, 0.0f, 1);
+    reinterpret_cast<SetDisplayString_Class*>(g_pLevelUpMenu)->UpdateDisplayValue((const char*)apTile);
 }
 
 struct ContObj
@@ -1867,7 +1874,7 @@ struct NodeSrc
     virtual void ReleaseD();
     virtual int CheckType();
     NodeSrc* FindEntryByLevel(int lvl);
-    ContObj* FUN_0044ddc0();
+    ContObj* GetFlags_0044ddc0_2();
 };
 
 struct EffRec
@@ -1876,12 +1883,12 @@ struct EffRec
     int f04;
     int f08;
     int f0c;
-    void FUN_00403ba0();
+    void ConstructEffectItem_Class();
 };
 
 struct GlobalObj
 {
-    void FUN_008454f0(bool clear);
+    void Clear_Class_008454f0(bool clear);
     void AppendMember(EffRec* rec);
 };
 
@@ -1933,12 +1940,13 @@ struct HolderThis
     LBList list;
 };
 
-extern int DAT_011d9ff8;
-extern GlobalObj DAT_011da050;
+extern int g_iLevelUpRankTrait;
+extern GlobalObj g_LevelUpPointEntries_011da050;
 
 void LevelUpMenu_PerkUpdateFunc(Tile* tile, int aeIndex);
 
 // @fnv 0x007867a0
+// src: XBOX_DEBUG_PDB 0x007867a0
 // pdb: LevelUpMenu::ApplyPerkEffects | LevelUpMenu.obj | debug, call graph, medium
 // pdb params: apTile
 // pdb locals: pcurrPerkEntry, uccurrPerkRank, pprevRankEntry, pcurrPerk, pprevRankEffectList, peffectList, peffectObj, perkEffect, pprevRankEffectObj
@@ -1946,44 +1954,44 @@ void Holder::UpdateTileEffects(Tile* tile)
 {
 
     void* found = ((HolderThis*)this)->list.FindItemData(tile);
-    unsigned char lvl = (unsigned char)((LevelValue*)tile)->FUN_00a011b0(DAT_011d9ff8);
+    unsigned char lvl = (unsigned char)((LevelValue*)tile)->GetFloat_00a011b0(g_iLevelUpRankTrait);
     NodeSrc* first7 = ((NodeSrc*)found)->FindEntryByLevel(lvl);
     NodeSrc* second = (lvl > 1) ? ((NodeSrc*)found)->FindEntryByLevel(lvl - 1) : (NodeSrc*)0;
     if (first7 != 0 && first7->CheckType() == 1)
     {
-        ContObj* cont1 = first7->FUN_0044ddc0();
-        ContObj* contX = second ? second->FUN_0044ddc0() : (ContObj*)0;
-        DAT_011da050.FUN_008454f0(true);
+        ContObj* cont1 = first7->GetFlags_0044ddc0_2();
+        ContObj* contX = second ? second->GetFlags_0044ddc0_2() : (ContObj*)0;
+        g_LevelUpPointEntries_011da050.Clear_Class_008454f0(true);
         LBNode* curVal;
-        for (curVal = cont1 ? &cont1->node : (LBNode*)0; curVal != 0 && *curVal->_ref_006815c0() != 0;
-             curVal = curVal->_ref_00726070())
+        for (curVal = cont1 ? &cont1->node : (LBNode*)0; curVal != 0 && *curVal->GetItem_ref_006815c0() != 0;
+             curVal = curVal->BSstrcat_00726070_2())
         {
             EffRec recVal;
-            recVal.FUN_00403ba0();
-            int av7 = ((EffectItem*)*curVal->_ref_006815c0())->GetAffectedActorValue();
-            recVal.mag = ((EffectItem*)*curVal->_ref_006815c0())->GetMagnitude();
+            recVal.ConstructEffectItem_Class();
+            int av7 = ((EffectItem*)*curVal->GetItem_ref_006815c0())->GetAffectedActorValue();
+            recVal.mag = ((EffectItem*)*curVal->GetItem_ref_006815c0())->GetMagnitude();
             if (av7 == -1)
             {
                 continue;
             }
             LBNode* cur4;
-            for (cur4 = contX ? &contX->node : (LBNode*)0; cur4 != 0 && *cur4->_ref_006815c0() != 0;
-                 cur4 = cur4->_ref_00726070())
+            for (cur4 = contX ? &contX->node : (LBNode*)0; cur4 != 0 && *cur4->GetItem_ref_006815c0() != 0;
+                 cur4 = cur4->BSstrcat_00726070_2())
             {
-                if (((EffectItem*)*cur4->_ref_006815c0())->GetAffectedActorValue() == av7)
+                if (((EffectItem*)*cur4->GetItem_ref_006815c0())->GetAffectedActorValue() == av7)
                 {
-                    recVal.mag -= ((EffectItem*)*cur4->_ref_006815c0())->GetMagnitude();
+                    recVal.mag -= ((EffectItem*)*cur4->GetItem_ref_006815c0())->GetMagnitude();
                 }
             }
-            if (!((LevelOption*)tile)->IsTraitNonZero((void*)DAT_011d9fe0))
+            if (!((LevelOption*)tile)->IsTraitNonZero((void*)g_iLevelUpSelectedTrait))
             {
                 recVal.mag = recVal.mag * -1;
             }
-            if (((EffectItem*)*curVal->_ref_006815c0())->GetEffectSetting()->ShouldNegateMagnitude(av7))
+            if (((EffectItem*)*curVal->GetItem_ref_006815c0())->GetEffectSetting()->ShouldNegateMagnitude(av7))
             {
                 recVal.mag = recVal.mag * -1;
             }
-            DAT_011da050.AppendMember(&recVal);
+            g_LevelUpPointEntries_011da050.AppendMember(&recVal);
         }
     }
     ((HolderThis*)this)->trav.ListBox_ItemChange_Traverse(LevelUpMenu_PerkUpdateFunc, 0, 0x7fffffff);
@@ -2000,13 +2008,13 @@ class C6C80List
     void* m_pkTail;
 };
 
-class FUN_00786c80;
-void __cdecl C6C80Unregister(FUN_00786c80* apLB);
+class ListBox_BGSPerk_View;
+void __cdecl C6C80Unregister(ListBox_BGSPerk_View* apLB);
 
-class FUN_00786c80
+class ListBox_BGSPerk_View
 {
   public:
-    virtual ~FUN_00786c80();
+    virtual ~ListBox_BGSPerk_View();
     void Clear();
 
     C6C80List m_kModels;
@@ -2014,8 +2022,9 @@ class FUN_00786c80
 
 // Clears the object's model list, then unregisters the object from the C6C80 registry.
 // @fnv 0x00786c80
+// src: XBOX_DEBUG_PDB 0x00786c80
 // pdb: ListBox<BGSPerk *>::~ListBox<BGSPerk *> | LevelUpMenu.obj | debug, call graph, medium
-FUN_00786c80::~FUN_00786c80()
+ListBox_BGSPerk_View::~ListBox_BGSPerk_View()
 {
     Clear();
     C6C80Unregister(this);
@@ -2121,7 +2130,7 @@ LBTile* LBItemListBox::AddItemTile(int item, const char* text, int (*sortFunc)(L
     }
 }
 
-namespace fnv_00786f90 {
+namespace fnv_RemoveAll {
 extern bool s_bAllowDetach;
 
 struct LBTile
@@ -2171,6 +2180,7 @@ struct LBListBox
 };
 
 // @fnv 0x00786f90
+// src: XBOX_RETAIL_PDB 0x00786f90
 // pdb: ListBox<BGSPerk *>::RemoveAll | LevelUpMenu.obj | retail, vtable slot, high
 // pdb locals: pkSave
 void LBListBox::ClearItems()
@@ -2204,7 +2214,7 @@ void LBListBox::ClearItems()
     iUnk10 = 0;
     UpdateHighlight();
 }
-}  // namespace fnv_00786f90
+}  // namespace fnv_RemoveAll
 
 int __cdecl Tile_AddUserTrait(const char* pcName, int iDefault);
 
@@ -2225,6 +2235,7 @@ class ListBox787
 
 // If the list box is active and the tile is null or contained and enabled, stores it as the selected tile, updates the selection and returns true.
 // @fnv 0x007871f0
+// src: XBOX_RETAIL_PDB 0x007871f0
 // pdb: ListBox<BGSPerk *>::Highlight | LevelUpMenu.obj | retail, vtable slot, high
 // pdb params: apHighlightItem
 bool ListBox787::SelectTile(Tile* apHighlightItem)
@@ -2250,7 +2261,7 @@ struct IMStandIn
 {
     void InterfaceManager_SetCurrentFocusTarget(int apTarget, int aiType, int abPlaySounds);
 };
-struct FUN_00787600_shell
+struct UpdateScrollTile_Class
 {
     virtual void Unk_00(Tile* apTile);
     virtual void Unk_01();
@@ -2265,7 +2276,7 @@ struct FUN_00787600_shell
     char pad18[0xc];
     float fScrollPos;
     float fValue;
-    unsigned int FUN_007879f0(int aiArg);
+    unsigned int GetIntegerResult_Class(int aiArg);
     void UpdateScrollTile(bool abFlag);
 };
 // @fnv 0x00787600
@@ -2273,14 +2284,14 @@ struct FUN_00787600_shell
 // pdb note: debug build links it to ListBox<BGSPerk *>::RestoreListState
 // pdb params: abPlayFocusSound
 // pdb locals: pnewHighlight
-void FUN_00787600_shell::UpdateScrollTile(bool abFlag)
+void UpdateScrollTile_Class::UpdateScrollTile(bool abFlag)
 {
     Tile* pTile = 0;
     if (m_pFourthMenuObject && pScrollTile)
     {
         pScrollTile->Tile_Set(Tile_TextToTrait("_current_value"), fValue, false);
         pScrollTile->SetTraitFloat(Tile_TextToTrait("_SetInCode"), 1.0f);
-        pTile = Unk_05((unsigned int)BSMIN(fScrollPos, (float)FUN_007879f0(0) - 1.0));
+        pTile = Unk_05((unsigned int)BSMIN(fScrollPos, (float)GetIntegerResult_Class(0) - 1.0));
         ((IMStandIn*)InterfaceManager_GetSingleton())->InterfaceManager_SetCurrentFocusTarget((int)pTile, 0xfc3, abFlag);
         Unk_00(pTile);
         if (!InterfaceManager_Has360Controller())
@@ -2288,21 +2299,21 @@ void FUN_00787600_shell::UpdateScrollTile(bool abFlag)
             if (pTile)
             {
                 GetRootTile(m_pFourthMenuObject)->Tile_GetMenu()
-                    ->HandleMouseoverTileAlt((int)pTile->FUN_00a011b0(0xfaa), pTile);
+                    ->HandleMouseoverTileAlt((int)pTile->GetFloat_00a011b0(0xfaa), pTile);
             }
             Unk_00(0);
         }
     }
 }
 
-struct FUN_00787850_item
+struct ListBox_BGSPerk_item
 {
     Tile* tile;
     void* data;
     unsigned char flag8;
 };
 
-class FUN_00787850_cls
+class DeselectAll_Class
 {
   public:
     int pad;
@@ -2311,41 +2322,41 @@ class FUN_00787850_cls
 };
 
 // @fnv 0x00787850
-// src: XBOX_PDB 0x00787850
+// src: XBOX_DEBUG_PDB 0x00787850
 // pdb: ListBox<BGSPerk *>::DeselectAll | LevelUpMenu.obj | debug, call graph, high
 // pdb params: abUnfilteredOnly
 // pdb locals: pnode
-void FUN_00787850_cls::ListBox_BGSPerk_DeselectAll(unsigned char abUnfilteredOnly)
+void DeselectAll_Class::ListBox_BGSPerk_DeselectAll(unsigned char abUnfilteredOnly)
 {
-    for (LBNode* node = this ? &this->first : 0; node != 0 && *node->_ref_006815c0() != 0; node = node->_ref_00726070())
+    for (LBNode* node = this ? &this->first : 0; node != 0 && *node->GetItem_ref_006815c0() != 0; node = node->BSstrcat_00726070_2())
     {
-        if (abUnfilteredOnly == 0 || ((FUN_00787850_item*)*node->_ref_006815c0())->flag8 == 0)
+        if (abUnfilteredOnly == 0 || ((ListBox_BGSPerk_item*)*node->GetItem_ref_006815c0())->flag8 == 0)
         {
-            reinterpret_cast<FUN_00787c20_shell*>(this)->SetTileSelection_Thunk((unsigned int)(*node->_ref_006815c0())->tile);
+            reinterpret_cast<Deselect_Class*>(this)->SetTileSelection_Thunk((unsigned int)(*node->GetItem_ref_006815c0())->tile);
         }
     }
 }
 
-struct ListItem787aa0
+struct ListBox_BGSPerk_ListItem
 {
     Tile* tile;
     void* data;
     unsigned char unk08;
 };
 
-struct TileCallees787aa0
+struct Tile_TileCallees
 {
-    void FUN_00700320(int a, int b);
+    void Set_00700320(int a, int b);
 };
 
-struct Callees787aa0
+struct ListBox_BGSPerk_Callees
 {
     void AccumulateTileHeight(Tile* apNewTile);
     void ListBox_BGSPerk_SetTotalListHeight();
     void UpdateHighlight();
 };
 
-struct FUN_00787aa0_cls : Callees787aa0
+struct Synchronize_Class : ListBox_BGSPerk_Callees
 {
     int unk00;
     LBNode first;
@@ -2360,21 +2371,22 @@ struct FUN_00787aa0_cls : Callees787aa0
     void ResetAndProcessTiles();
 };
 
-// Clears m_1c and m_20, iterates the list calling FUN_00700320 and AccumulateTileHeight on tiles with unk08 == 0, then calls FUN_007880a0 and UpdateHighlight.
+// Clears m_1c and m_20, iterates the list calling Set_00700320 and AccumulateTileHeight on tiles with unk08 == 0, then calls SetTotalListHeight and UpdateHighlight.
 // @fnv 0x00787aa0
+// src: XBOX_RETAIL_PDB 0x00787aa0
 // pdb: ListBox<BGSPerk *>::Synchronize | LevelUpMenu.obj | retail, call graph, medium
 // pdb locals: pnode
-void FUN_00787aa0_cls::ResetAndProcessTiles()
+void Synchronize_Class::ResetAndProcessTiles()
 {
     m_1c = 0;
     m_20 = 0.0f;
-    for (LBNode* pNode = (this != 0) ? &first : 0; pNode != 0 && *pNode->_ref_006815c0() != 0;
-         pNode = pNode->_ref_00726070())
+    for (LBNode* pNode = (this != 0) ? &first : 0; pNode != 0 && *pNode->GetItem_ref_006815c0() != 0;
+         pNode = pNode->BSstrcat_00726070_2())
     {
-        if (((ListItem787aa0*)*pNode->_ref_006815c0())->unk08 == 0)
+        if (((ListBox_BGSPerk_ListItem*)*pNode->GetItem_ref_006815c0())->unk08 == 0)
         {
-            ((TileCallees787aa0*)(*pNode->_ref_006815c0())->tile)->FUN_00700320(0xfac, m_1c++);
-            AccumulateTileHeight((*pNode->_ref_006815c0())->tile);
+            ((Tile_TileCallees*)(*pNode->GetItem_ref_006815c0())->tile)->Set_00700320(0xfac, m_1c++);
+            AccumulateTileHeight((*pNode->GetItem_ref_006815c0())->tile);
         }
     }
     ListBox_BGSPerk_SetTotalListHeight();
@@ -2382,57 +2394,59 @@ void FUN_00787aa0_cls::ResetAndProcessTiles()
 }
 
 int __cdecl TraitNameToID(const char* name, int unk);
-extern int DAT_011d9fe4;
-extern int DAT_011d9fec;
-extern int DAT_011d9ff0;
-extern int DAT_011d9fe8;
-extern int DAT_011d9fd8;
-extern int DAT_011d9fd4;
-extern int DAT_011d9ff8;
-extern int DAT_011d9fe0;
-extern int DAT_011d9ff4;
+extern int g_iLevelUpBaseValueTrait;
+extern int g_iLevelUpExtraValueTrait;
+extern int g_11d9ff0_011d9ff0;
+extern int g_iLevelUpCurrentPageTrait;
+extern int g_11d9fd8_011d9fd8;
+extern int g_iLevelUpMaxPointsTrait;
+extern int g_iLevelUpRankTrait;
+extern int g_iLevelUpSelectedTrait;
+extern int g_11d9ff4_011d9ff4;
 // Initializes the menu's trait IDs by resolving each trait name to an ID via TraitNameToID and storing the results in the DAT globals.
 // @fnv 0x00784a40
+// src: XBOX_RETAIL_PDB 0x00784a40
 // pdb: LevelUpMenu::LevelUpMenu | LevelUpMenu.obj | retail, string-set bridge, high
 LevelUpMenu::LevelUpMenu()
 {
-    DAT_011d9fe4 = TraitNameToID("_BaseValue", -1);
-    DAT_011d9fec = TraitNameToID("_ExtraValue", -1);
-    DAT_011d9ff0 = TraitNameToID("_AddedValue", -1);
-    DAT_011d9fe8 = TraitNameToID("_CurrentPage", -1);
-    DAT_011d9fd8 = TraitNameToID("_CurrPoints", -1);
-    DAT_011d9fd4 = TraitNameToID("_MaxPoints", -1);
-    DAT_011d9ff8 = TraitNameToID("_Rank", -1);
-    DAT_011d9fe0 = TraitNameToID("_selected", -1);
-    DAT_011d9ff4 = TraitNameToID("_TextAlpha", -1);
+    g_iLevelUpBaseValueTrait = TraitNameToID("_BaseValue", -1);
+    g_iLevelUpExtraValueTrait = TraitNameToID("_ExtraValue", -1);
+    g_11d9ff0_011d9ff0 = TraitNameToID("_AddedValue", -1);
+    g_iLevelUpCurrentPageTrait = TraitNameToID("_CurrentPage", -1);
+    g_11d9fd8_011d9fd8 = TraitNameToID("_CurrPoints", -1);
+    g_iLevelUpMaxPointsTrait = TraitNameToID("_MaxPoints", -1);
+    g_iLevelUpRankTrait = TraitNameToID("_Rank", -1);
+    g_iLevelUpSelectedTrait = TraitNameToID("_selected", -1);
+    g_11d9ff4_011d9ff4 = TraitNameToID("_TextAlpha", -1);
 }
 
-class GlobalObject_009c6a30;
-extern GlobalObject_009c6a30 g_011f2250;
+class VATS_GlobalObject;
+extern VATS_GlobalObject actorVats;
 
-struct FUN_00525430_Class
+struct VATS_IsInVats_Class
 {
     bool VATS_IsInVats();
 };
 bool __cdecl IsStartMenuFlag1Set(void);
 
-// If m_eFadeState equals 4 and neither FUN_00525430 nor IsStartMenuFlag1Set is true, plays the MUSSuccess sound and calls FUN_00a1dc20(0).
+// If m_eFadeState equals 4 and neither VATS_IsInVats nor IsStartMenuFlag1Set is true, plays the MUSSuccess sound and calls Menu_PrepForVisibility(0).
 // @fnv 0x00785e20
+// src: XBOX_RETAIL_PDB 0x00785e20
 // pdb: LevelUpMenu::DoIdle | LevelUpMenu.obj | retail, string-set bridge, high
 void LevelUpMenu::PlayLevelUpSuccessSound()
 {
     if (xFadeState == 4)
     {
-        if (!((FUN_00525430_Class*)&g_011f2250)->VATS_IsInVats() && !IsStartMenuFlag1Set())
+        if (!((VATS_IsInVats_Class*)&actorVats)->VATS_IsInVats() && !IsStartMenuFlag1Set())
         {
             BSAudio::BSAudio_QInstance()->GetSoundHandleByEditorID("MUSSuccess", 0x901).Play(false);
-            ((Menu*)this)->FUN_00a1dc20(false);
+            ((Menu*)this)->Menu_PrepForVisibility(false);
         }
     }
 }
 
 
-struct FUN_00787b70_cls
+struct IsEnabled_Class
 {
     int m_00;
     int m_04;
@@ -2444,9 +2458,9 @@ struct FUN_00787b70_cls
 int __cdecl Tile_AddUserTrait(const char* s, int n);
 
 // @fnv 0x00787b70
-// src: XBOX_PDB 0x00787b70
+// src: XBOX_RETAIL_PDB 0x00787b70
 // pdb: ListBox<BGSPerk *>::IsEnabled | LevelUpMenu.obj | retail, call graph (shared callers), high
-bool FUN_00787b70_cls::ListBox_BGSPerk_IsEnabled()
+bool IsEnabled_Class::ListBox_BGSPerk_IsEnabled()
 {
     static void* sKey = (void*)Tile_AddUserTrait("_enabled", -1);
     return (m_0c != 0 && m_0c->IsTraitNonZero((int)sKey)) ? 1 : 0;
@@ -2466,24 +2480,24 @@ struct ListBox64
     int unk24;
     int unk28;
     int unk2c;
-    int fn_7e1110(Tile* t);
-    void fn_7314c0(void(__cdecl* cb)(Tile*), int a, int b);
+    int FindItemData(Tile* t);
+    void Traverse(void(__cdecl* cb)(Tile*), int a, int b);
 };
 
 struct ListBox94
 {
     int unk00;
-    bool fn_7877a0(Tile* t);
-    void fn_787780(Tile* apSelectItem);
-    void fn_787850(bool abUnfilteredOnly);
-    void fn_787760(Tile* apSelectItem);
-    int fn_7878d0();
-    void fn_7314c0(void(__cdecl* cb)(Tile*), int a, int b);
+    bool ListBox_BGSPerk_IsSelected(Tile* t);
+    void ToggleSelection(Tile* apSelectItem);
+    void DeselectAll(bool abUnfilteredOnly);
+    void Select(Tile* apSelectItem);
+    int ListBox_BGSPerk_NumSelected();
+    void Traverse(void(__cdecl* cb)(Tile*), int a, int b);
 };
 
 struct ClassStandIn
 {
-    bool fn_5a5f40(int av);
+    bool IsTagSkill(int av);
 };
 
 struct PlayerStandIn
@@ -2781,7 +2795,7 @@ struct PlayerStandIn
     virtual void vf290();
     virtual float vf291(int av, bool* out);
 
-    ClassStandIn* fn_884350();
+    ClassStandIn* GetClass();
 };
 
 extern int g_11d9ff4;
@@ -2790,9 +2804,9 @@ extern int g_11d9ff0;
 extern PlayerStandIn* g_11dea3c;
 extern Setting g_11cd6c0;
 
-void __cdecl fn_706f30(int a);
-void __cdecl fn_786170(Tile* t);
-void __cdecl fn_786200(Tile* t);
+void __cdecl PlayMenuSound(int a);
+void __cdecl ResetSkillsFunc(Tile* t);
+void __cdecl ResetPerksFunc(Tile* t);
 
 // 0x00785aa0 handles level-up clicks using +0x28 page state and +0x64/+0x94 lists; shared LevelUpMenu lacks this handler and its named fields.
 struct LevelUpButtonHandler
@@ -2825,16 +2839,17 @@ struct LevelUpButtonHandler
     ListBox64 unk64;
     ListBox94 unk94;
 
-    void fn_7867a0(Tile* t);
-    Tile* fn_726070();
-    void fn_785990();
-    void fn_7866e0(Tile* t);
-    void fn_785830(int aePage);
+    void ApplyPerkEffects(Tile* t);
+    Tile* BSstrcat();
+    void UpdatePointCounter();
+    void SetDisplayString(Tile* t);
+    void SetCurrentPage(int aePage);
     void OnButtonPressed(int aiID, Tile* apTarget);
 };
 
 // Handles button press events (btn) on a tile, updating list states, adjusting values, and navigating between menu pages.
 // @fnv 0x00785aa0
+// src: XBOX_RETAIL_PDB 0x00785aa0
 // pdb: LevelUpMenu::DoClick | LevelUpMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 // pdb locals: idelta, bexists, eindex
@@ -2847,65 +2862,65 @@ void LevelUpButtonHandler::OnButtonPressed(int aiID, Tile* apTarget)
     switch (aiID)
     {
     case 12:
-        if (unk94.fn_7877a0(apTarget))
+        if (unk94.ListBox_BGSPerk_IsSelected(apTarget))
         {
-            unk94.fn_787780(apTarget);
-            fn_7867a0(apTarget);
+            unk94.ToggleSelection(apTarget);
+            ApplyPerkEffects(apTarget);
         }
-        else if (apTarget->FUN_00a011b0(g_11d9ff4) == 255.0)
+        else if (apTarget->GetFloat_00a011b0(g_11d9ff4) == 255.0)
         {
-            unk94.fn_787850(true);
-            unk94.fn_787760(apTarget);
-            fn_7867a0(apTarget);
+            unk94.DeselectAll(true);
+            unk94.Select(apTarget);
+            ApplyPerkEffects(apTarget);
         }
-        (&unk54)[unk28] = unk94.fn_7878d0();
-        fn_726070()->FUN_00700320(g_11d9fd8, (&unk54)[unk28]);
-        fn_785990();
+        (&unk54)[unk28] = unk94.ListBox_BGSPerk_NumSelected();
+        BSstrcat()->Set_00700320(g_11d9fd8, (&unk54)[unk28]);
+        UpdatePointCounter();
         break;
     case 13:
     case 14:
         if (apTarget->IsTraitNonZero(0xfa3))
         {
-            avTmp = unk64.fn_7e1110(apTarget->FUN_0045cd60());
+            avTmp = unk64.FindItemData(apTarget->GetNext_0045cd60());
             delta = (aiID == 13) ? -1 : 1;
             (&unk54)[unk28] += delta;
-            fn_726070()->FUN_00700320(g_11d9fd8, (&unk54)[unk28]);
-            if (g_11dea3c->fn_884350()->fn_5a5f40(avTmp))
+            BSstrcat()->Set_00700320(g_11d9fd8, (&unk54)[unk28]);
+            if (g_11dea3c->GetClass()->IsTagSkill(avTmp))
             {
                 delta *= *g_11cd6c0.Setting_Int();
             }
-            apTarget->FUN_0045cd60()->Tile_Set(g_11d9ff0, apTarget->FUN_0045cd60()->FUN_00a011b0(g_11d9ff0) + delta, true);
+            apTarget->GetNext_0045cd60()->Tile_Set(g_11d9ff0, apTarget->GetNext_0045cd60()->GetFloat_00a011b0(g_11d9ff0) + delta, true);
             bOut = false;
             g_11dea3c->vf229(avTmp, g_11dea3c->vf291(avTmp, &bOut) + delta);
-            fn_7866e0(apTarget->FUN_0045cd60());
-            fn_785990();
+            SetDisplayString(apTarget->GetNext_0045cd60());
+            UpdatePointCounter();
         }
         break;
     case 7:
-        fn_785830(unk28 + 1);
+        SetCurrentPage(unk28 + 1);
         unk48->Tile_Set(0xfc3, 0.0f, true);
         break;
     case 8:
-        fn_785830(unk28 - 1);
+        SetCurrentPage(unk28 - 1);
         unk4c->Tile_Set(0xfc3, 0.0f, true);
         break;
     case 6:
         if ((&unk54)[unk28] > 0)
         {
-            fn_706f30(1);
+            PlayMenuSound(1);
         }
         (&unk54)[unk28] = 0;
-        fn_726070()->FUN_00700320(g_11d9fd8, (&unk54)[unk28]);
+        BSstrcat()->Set_00700320(g_11d9fd8, (&unk54)[unk28]);
         switch (unk28)
         {
         case 0:
-            unk64.fn_7314c0(fn_786170, 0, 0x7fffffff);
+            unk64.Traverse(ResetSkillsFunc, 0, 0x7fffffff);
             break;
         case 1:
-            unk94.fn_7314c0(fn_786200, 0, 0x7fffffff);
+            unk94.Traverse(ResetPerksFunc, 0, 0x7fffffff);
             break;
         }
-        fn_785990();
+        UpdatePointCounter();
         break;
     }
 }
@@ -2991,15 +3006,15 @@ void ScrollBar::ListBox_enum_ActorValue_Index_RestoreListState(bool abSound)
     }
 }
 
-namespace fnv_00787260 {
+namespace fnv_GetHighlightTarget {
 struct LBTile
 {
-    double FUN_00a011b0(int traitID);
+    double GetFloat_00a011b0(int traitID);
     bool IsTraitNonZero(int traitID);
 };
 int __cdecl Tile_TextToTrait(const char* name);
 int __cdecl Tile_AddUserTrait(const char* name, int fallback);
-float __cdecl FUN_004bd510(float value, float step);
+float __cdecl RoundToNearestStep_004bd510(float value, float step);
 
 struct LBItem
 {
@@ -3011,8 +3026,8 @@ struct LBItemList
 {
     LBItem* data;
     LBItemList* next;
-    LBItemList* FUN_00726070();
-    LBItem** FUN_006815c0();
+    LBItemList* BSstrcat_00726070();
+    LBItem** GetItem_Class_006815c0();
 };
 struct LBIndex
 {
@@ -3037,7 +3052,7 @@ struct LBItemListBox : LBItemList
 
 // Finds an enabled tile at the index reached by the key-derived delta, returning null when no different tile is found.
 // @fnv 0x00787260
-// src: GUESS 0x00787260 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00787260
 // pdb: ListBox<BGSPerk *>::GetHighlightTarget | LevelUpMenu.obj | retail, vtable slot, high
 // pdb params: aeButton
 // pdb locals: ptarget, idelta, imaxIndex, inewIndex, ioldIndex, pnode
@@ -3058,14 +3073,14 @@ LBTile* LBItemListBox::FindEnabledTileForKey(int aeButton)
         delta3 = -1;
         break;
     case 15:
-        delta3 = parentTile ? (int)FUN_004bd510((float)(-parentTile->FUN_00a011b0(0xfb0) /
-                                                        parentTile->FUN_00a011b0(Tile_TextToTrait("_scroll_delta"))),
+        delta3 = parentTile ? (int)RoundToNearestStep_004bd510((float)(-parentTile->GetFloat_00a011b0(0xfb0) /
+                                                        parentTile->GetFloat_00a011b0(Tile_TextToTrait("_scroll_delta"))),
                                                 1.0f)
                             : 0;
         break;
     case 16:
-        delta3 = parentTile ? (int)FUN_004bd510((float)(parentTile->FUN_00a011b0(0xfb0) /
-                                                        parentTile->FUN_00a011b0(Tile_TextToTrait("_scroll_delta"))),
+        delta3 = parentTile ? (int)RoundToNearestStep_004bd510((float)(parentTile->GetFloat_00a011b0(0xfb0) /
+                                                        parentTile->GetFloat_00a011b0(Tile_TextToTrait("_scroll_delta"))),
                                                 1.0f)
                             : 0;
         break;
@@ -3075,7 +3090,7 @@ LBTile* LBItemListBox::FindEnabledTileForKey(int aeButton)
         last2 = itemCount - 1;
         if (selectedTile)
         {
-            selected = (int)selectedTile->FUN_00a011b0(0xfac);
+            selected = (int)selectedTile->GetFloat_00a011b0(0xfac);
             index = selected + delta3;
             if (index < 0)
                 index = 0;
@@ -3091,10 +3106,10 @@ LBTile* LBItemListBox::FindEnabledTileForKey(int aeButton)
         }
         while (true)
         {
-            for (node = this; !found7 && node && *node->FUN_006815c0(); node = node->FUN_00726070())
+            for (node = this; !found7 && node && *node->GetItem_Class_006815c0(); node = node->BSstrcat_00726070())
             {
-                if ((*node->FUN_006815c0())->tile->FUN_00a011b0(0xfac) == index)
-                    found7 = (*node->FUN_006815c0())->tile;
+                if ((*node->GetItem_Class_006815c0())->tile->GetFloat_00a011b0(0xfac) == index)
+                    found7 = (*node->GetItem_Class_006815c0())->tile;
             }
             if (found7 && !found7->IsTraitNonZero(Tile_AddUserTrait("_enabled", -1)))
             {
@@ -3124,45 +3139,45 @@ LBTile* LBItemListBox::FindEnabledTileForKey(int aeButton)
     }
     return found7 != selectedTile ? found7 : 0;
 }
-}  // namespace fnv_00787260
+}  // namespace fnv_GetHighlightTarget
 
-struct ListItem_007878d0
+struct ListBox_BGSPerk_NumSelected_ListItem
 {
     int iKey;
 };
 
-struct ListNode_007878d0
+struct ListBox_BGSPerk_NumSelected_ListNode
 {
-    ListItem_007878d0* m_item;
-    ListNode_007878d0* m_pkNext;
-    ListItem_007878d0*& FUN_006815c0();
-    ListNode_007878d0* FUN_00726070();
+    ListBox_BGSPerk_NumSelected_ListItem* m_item;
+    ListBox_BGSPerk_NumSelected_ListNode* m_pkNext;
+    ListBox_BGSPerk_NumSelected_ListItem*& GetItem_Class_006815c0();
+    ListBox_BGSPerk_NumSelected_ListNode* BSstrcat_00726070();
 };
 
-struct Base_007878d0
+struct ListBox_BGSPerk_NumSelected_Base
 {
     int unk00;
 };
 
-struct Counter_007878d0 : Base_007878d0, ListNode_007878d0
+struct ListBox_BGSPerk_NumSelected_Counter : ListBox_BGSPerk_NumSelected_Base, ListBox_BGSPerk_NumSelected_ListNode
 {
     bool ListBox_BGSPerk_IsSelected(int iKey);
     int ListBox_BGSPerk_NumSelected();
 };
 
-// Traverses the linked list and counts items for which FUN_007877a0 returns true.
+// Traverses the linked list and counts items for which ListBox_BGSPerk_IsSelected returns true.
 // @fnv 0x007878d0
 // src: XBOX_PDB 0x007878d0
 // pdb: ListBox<BGSPerk *>::DeselectAll | LevelUpMenu.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ListBox<BGSPerk *>::NumSelected
 // pdb params: abUnfilteredOnly
 // pdb locals: pnode
-int Counter_007878d0::ListBox_BGSPerk_NumSelected()
+int ListBox_BGSPerk_NumSelected_Counter::ListBox_BGSPerk_NumSelected()
 {
     int iCount = 0;
-    for (ListNode_007878d0* pkNode = this; pkNode && pkNode->FUN_006815c0(); pkNode = pkNode->FUN_00726070())
+    for (ListBox_BGSPerk_NumSelected_ListNode* pkNode = this; pkNode && pkNode->GetItem_Class_006815c0(); pkNode = pkNode->BSstrcat_00726070())
     {
-        if (ListBox_BGSPerk_IsSelected(pkNode->FUN_006815c0()->iKey))
+        if (ListBox_BGSPerk_IsSelected(pkNode->GetItem_Class_006815c0()->iKey))
             iCount++;
     }
     return iCount;
@@ -3180,6 +3195,7 @@ struct SkillHighlight
 };
 // Links two tile values to the selected tile, then calls update methods on the highlight box and its edges.
 // @fnv 0x00787d80
+// src: XBOX_RETAIL_PDB 0x00787d80
 // pdb: ListBox<BGSPerk *>::UpdateHighlightBoxPos | LevelUpMenu.obj | retail, call graph, high
 // pdb locals: phighlightY, pselectedHeight, hlBox, tmp
 void SkillHighlight::UpdateHighlight()
@@ -3196,7 +3212,7 @@ void SkillHighlight::UpdateHighlight()
             highlightYValue->Tile_Value_SetFloat(0);
             heightValue->Tile_Value_AddRefValueAction(2000, selected, 4016);
             heightValue->Tile_Value_SetFloat(0);
-            if (selected->FUN_0071aa80())
+            if (selected->GetSpeechChallengeFailure_0071aa80())
             {
                 HighlightTile_levelupmenu* box = Tile_GetTileByName(tile, "lb_highlight_box");
                 if (box)
@@ -3204,19 +3220,19 @@ void SkillHighlight::UpdateHighlight()
                     HighlightTile_levelupmenu* edge = box->Tile_GetChildByName("top");
                     if (edge)
                     {
-                        edge->SetSpeechChallengeFailure_0071aa60(true);
+                        edge->SetEnabled_0071aa60(true);
                         edge->Tile_SetChangeFlag(8);
                         edge = box->Tile_GetChildByName("bottom");
-                        edge->SetSpeechChallengeFailure_0071aa60(true);
+                        edge->SetEnabled_0071aa60(true);
                         edge->Tile_SetChangeFlag(8);
                         edge = box->Tile_GetChildByName("left");
-                        edge->SetSpeechChallengeFailure_0071aa60(true);
+                        edge->SetEnabled_0071aa60(true);
                         edge->Tile_SetChangeFlag(8);
                         edge = box->Tile_GetChildByName("right");
-                        edge->SetSpeechChallengeFailure_0071aa60(true);
+                        edge->SetEnabled_0071aa60(true);
                         edge->Tile_SetChangeFlag(8);
                     }
-                    box->SetSpeechChallengeFailure_0071aa60(true);
+                    box->SetEnabled_0071aa60(true);
                     box->Tile_SetChangeFlag(8);
                 }
             }
@@ -3228,19 +3244,19 @@ void SkillHighlight::UpdateHighlight()
                     HighlightTile_levelupmenu* edge = box->Tile_GetChildByName("top");
                     if (edge)
                     {
-                        edge->SetSpeechChallengeFailure_0071aa60(false);
+                        edge->SetEnabled_0071aa60(false);
                         edge->Tile_SetChangeFlag(8);
                         edge = box->Tile_GetChildByName("bottom");
-                        edge->SetSpeechChallengeFailure_0071aa60(false);
+                        edge->SetEnabled_0071aa60(false);
                         edge->Tile_SetChangeFlag(8);
                         edge = box->Tile_GetChildByName("left");
-                        edge->SetSpeechChallengeFailure_0071aa60(false);
+                        edge->SetEnabled_0071aa60(false);
                         edge->Tile_SetChangeFlag(8);
                         edge = box->Tile_GetChildByName("right");
-                        edge->SetSpeechChallengeFailure_0071aa60(false);
+                        edge->SetEnabled_0071aa60(false);
                         edge->Tile_SetChangeFlag(8);
                     }
-                    box->SetSpeechChallengeFailure_0071aa60(false);
+                    box->SetEnabled_0071aa60(false);
                     box->Tile_SetChangeFlag(8);
                 }
             }
@@ -3254,7 +3270,7 @@ void SkillHighlight::UpdateHighlight()
 }
 
 class TESConditionItem;
-namespace fnv_00784c80 {
+namespace fnv_Create {
 struct DelObj
 {
     virtual ~DelObj();
@@ -3569,11 +3585,11 @@ struct TileB
 };
 struct TileMenuO
 {
-    float FUN_00a011b0(int);
+    float GetFloat_00a011b0(int);
 };
 struct InventoryMenuSetting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
 struct MgrObj
 {
@@ -3581,8 +3597,8 @@ struct MgrObj
 };
 struct TileF
 {
-    void Tile_Set_00a01350(int, const char*, int);
-    void Tile_Set_00a01350(int, int, int);
+    void Set_00a01350(int, const char*, int);
+    void Set_00a01350(int, int, int);
 };
 struct DatObj
 {
@@ -3616,48 +3632,48 @@ struct DatObj
 };
 struct ListObj
 {
-    void FUN_00905820(void**);
-    int FUN_005ae380();
+    void AddTail_00905820(void**);
+    int srand_005ae380();
 };
-extern int DAT_011dea3c;
-extern int DAT_011d4048;
-extern int DAT_011d33d8;
-extern int DAT_011d3564;
-extern int DAT_011d35c4;
-extern int DAT_011d1fec;
-extern int DAT_011da034;
-extern int DAT_011c3f2c;
-extern int DAT_011cd074;
+extern int g_thePlayer_011dea3c_2;
+extern int sLevelUpTitleText;
+extern int sReset;
+extern int sContinue;
+extern int sDone;
+extern int sBack;
+extern int bHideUnavailablePerks;
+extern int g_dataHandler_011c3f2c_2;
+extern int iLevelsPerPerk;
 void* Tile_GetMenuByClass(int);
 void* InterfaceManager_GetSingleton();
 int Warning_005b5e40(const char*);
-float __stdcall FUN_00a01530(int);
+float __stdcall GetInterfaceScale_00a01530(int);
 int BSsprintf(char*, int, const char*, ...);
-struct Dummy648bc0;
-int GamePlayFormulas_GetLevelUpSkillPoints_0(Dummy648bc0*);
-int FUN_005e58f0(int, int, float*);
-unsigned short __fastcall GetLevel_0087f9f0(void*);
+struct GamePlayFormulas_Dummy;
+int GamePlayFormulas_GetLevelUpSkillPoints_0(GamePlayFormulas_Dummy*);
+int HandleEntryPoint(int, int, float*);
+unsigned short __fastcall Actor_GetLevel(void*);
 int& __fastcall Setting_Int(int*);
 struct ContNode;
-ContNode* __fastcall FUN_00726070(ContNode*);
+ContNode* __fastcall BSstrcat_00726070(ContNode*);
 char __fastcall GetByteAtOffset56(char*);
 struct ConditionList_t
 {
-    TESConditionItem* const* FUN_006815c0();
+    TESConditionItem* const* GetItem_Class_006815c0();
 };
-struct FUN_00460fb0_class
+struct InterfaceManager_GetHUDEffects_Class
 {
     void* InterfaceManager_GetHUDEffects();
 };
-struct FUN_006aabf0_shell
+struct PathingLOSGridMap
 {
     unsigned char GetByteAt39();
 };
-struct FUN_005d4ee0Class
+struct BGSPerk_GetNumRanks_Class
 {
     char BGSPerk_GetNumRanks();
 };
-struct FUN_005eb5e0_t
+struct BGSPerk_View
 {
     bool CheckPlayerConditions();
 };
@@ -3667,12 +3683,12 @@ struct ItemO
 };
 struct ByteO
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
 int Tile_TextToTrait(const char*);
 struct HeadO
 {
-    void FUN_00700320(int, int);
+    void Set_00700320(int, int);
 };
 
 static const char s_xml[] = "Data\\Menus\\levelup_menu.xml";
@@ -3683,7 +3699,7 @@ static const char s_curpage[] = "_CurrentPage";
 static const char s_endpage[] = "_EndPage";
 // Loads levelup_menu.xml, initialises the menu, sets up condition lists, and returns the menu pointer or 0 on failure.
 // @fnv 0x00784c80
-// src: XBOX_PDB 0x00784c80
+// src: XBOX_RETAIL_PDB 0x00784c80
 // pdb: LevelUpMenu::Create | LevelUpMenu.obj | retail, upstream name already matches, high
 // pdb locals: pin, ptile, pold_menu_tile, fskillPoints, strtemp, pcurrentPerk, pperk, badd
 int LevelUpMenu_Create()
@@ -3694,91 +3710,91 @@ int LevelUpMenu_Create()
     if (objB)
         delete (DelObj*)objB;
     menu = ((TileB*)((ResourceProvider*)objA)->CombatController_GetCombatState(s_xml))->Tile_ReadFile();
-    DAT_011d9fdc = (int)(void*)((Tile*)menu)->Tile_GetMenu();
-    if (DAT_011d9fdc && ((Menu*)(void*)(unsigned int)DAT_011d9fdc)->GetClass() == LevelUpMenu_GetMenuID_0())
+    g_pLevelUpMenu = (int)(void*)((Tile*)menu)->Tile_GetMenu();
+    if (g_pLevelUpMenu && ((Menu*)(void*)(unsigned int)g_pLevelUpMenu)->GetClass() == LevelUpMenu_GetMenuID_0())
     {
-        ((Menu*)(void*)(unsigned int)DAT_011d9fdc)->FUN_00a1dc70((::TileMenu*)menu, false);
-        if (!((FUN_00785190_This*)(void*)(unsigned int)DAT_011d9fdc)->HasAllValsNonZero())
+        ((Menu*)(void*)(unsigned int)g_pLevelUpMenu)->Menu_SetMenuTile((::TileMenu*)menu, false);
+        if (!((HasAllValsNonZero_Class*)(void*)(unsigned int)g_pLevelUpMenu)->HasAllValsNonZero())
         {
             Warning_005b5e40(s_err);
             return 0;
         }
-        if (((TileMenuO*)menu)->FUN_00a011b0(0xfa7) == 6006.0 || ((TileMenuO*)menu)->FUN_00a011b0(0xfa7) == 102.0)
+        if (((TileMenuO*)menu)->GetFloat_00a011b0(0xfa7) == 6006.0 || ((TileMenuO*)menu)->GetFloat_00a011b0(0xfa7) == 102.0)
         {
-            ((Tile*)menu)->Tile_Set(0xfad, FUN_00a01530(1));
+            ((Tile*)menu)->Tile_Set(0xfad, GetInterfaceScale_00a01530(1));
         }
         ((MgrObj*)((char*)InterfaceManager_GetSingleton() + 0x4d4))->InterfaceManager_TutorialManager_ShowMessage(0x10, LevelUpMenu_GetMenuID_0(), 0x200);
         {
             char buf[64];
-            BSsprintf(buf, 0x40, ((InventoryMenuSetting*)&DAT_011d4048)->FUN_00403df0(),
-                         (int)GetLevel_0087f9f0((void*)(unsigned int)DAT_011dea3c));
-            ((DatObj*)(void*)(unsigned int)DAT_011d9fdc)->f2c->Tile_Set_00a01350(0xfc4, buf, 1);
+            BSsprintf(buf, 0x40, ((InventoryMenuSetting*)&sLevelUpTitleText)->String_00403df0(),
+                         (int)Actor_GetLevel((void*)(unsigned int)g_thePlayer_011dea3c_2));
+            ((DatObj*)(void*)(unsigned int)g_pLevelUpMenu)->f2c->Set_00a01350(0xfc4, buf, 1);
         }
-        ((DatObj*)(void*)(unsigned int)DAT_011d9fdc)
-            ->f44->Tile_Set_00a01350(0xfc4, ((InventoryMenuSetting*)&DAT_011d33d8)->FUN_00403df0(), 1);
-        ((DatObj*)(void*)(unsigned int)DAT_011d9fdc)
-            ->f48->Tile_Set_00a01350(Tile_TextToTrait(s_title0), (int)((InventoryMenuSetting*)&DAT_011d3564)->FUN_00403df0(), 1);
-        ((DatObj*)(void*)(unsigned int)DAT_011d9fdc)
-            ->f48->Tile_Set_00a01350(Tile_TextToTrait(s_title1), (int)((InventoryMenuSetting*)&DAT_011d35c4)->FUN_00403df0(), 1);
+        ((DatObj*)(void*)(unsigned int)g_pLevelUpMenu)
+            ->f44->Set_00a01350(0xfc4, ((InventoryMenuSetting*)&sReset)->String_00403df0(), 1);
+        ((DatObj*)(void*)(unsigned int)g_pLevelUpMenu)
+            ->f48->Set_00a01350(Tile_TextToTrait(s_title0), (int)((InventoryMenuSetting*)&sContinue)->String_00403df0(), 1);
+        ((DatObj*)(void*)(unsigned int)g_pLevelUpMenu)
+            ->f48->Set_00a01350(Tile_TextToTrait(s_title1), (int)((InventoryMenuSetting*)&sDone)->String_00403df0(), 1);
         ((Tile*)menu)->SetTraitFloat(Tile_TextToTrait(s_curpage), 1.0f);
-        ((DatObj*)(void*)(unsigned int)DAT_011d9fdc)
-            ->f4c->Tile_Set_00a01350(0xfc4, ((InventoryMenuSetting*)&DAT_011d1fec)->FUN_00403df0(), 1);
+        ((DatObj*)(void*)(unsigned int)g_pLevelUpMenu)
+            ->f4c->Set_00a01350(0xfc4, ((InventoryMenuSetting*)&sBack)->String_00403df0(), 1);
         {
             float f =
-                (float)GamePlayFormulas_GetLevelUpSkillPoints_0((Dummy648bc0*)(DAT_011dea3c ? (char*)(void*)(unsigned int)DAT_011dea3c + 0xa4 : 0));
-            FUN_005e58f0(10, DAT_011dea3c, &f);
-            ((DatObj*)(void*)(unsigned int)DAT_011d9fdc)->f54 = 0;
-            ((DatObj*)(void*)(unsigned int)DAT_011d9fdc)->f5c = (int)f;
+                (float)GamePlayFormulas_GetLevelUpSkillPoints_0((GamePlayFormulas_Dummy*)(g_thePlayer_011dea3c_2 ? (char*)(void*)(unsigned int)g_thePlayer_011dea3c_2 + 0xa4 : 0));
+            HandleEntryPoint(10, g_thePlayer_011dea3c_2, &f);
+            ((DatObj*)(void*)(unsigned int)g_pLevelUpMenu)->f54 = 0;
+            ((DatObj*)(void*)(unsigned int)g_pLevelUpMenu)->f5c = (int)f;
         }
-        if (GetLevel_0087f9f0((void*)(unsigned int)DAT_011dea3c) % Setting_Int(&DAT_011cd074) == 0)
+        if (Actor_GetLevel((void*)(unsigned int)g_thePlayer_011dea3c_2) % Setting_Int(&iLevelsPerPerk) == 0)
         {
             ContNode* node;
-            for (node = (ContNode*)((FUN_00460fb0_class*)(void*)(unsigned int)DAT_011c3f2c)->InterfaceManager_GetHUDEffects();
-                 node && *((ConditionList_t*)node)->FUN_006815c0(); node = FUN_00726070(node))
+            for (node = (ContNode*)((InterfaceManager_GetHUDEffects_Class*)(void*)(unsigned int)g_dataHandler_011c3f2c_2)->InterfaceManager_GetHUDEffects();
+                 node && *((ConditionList_t*)node)->GetItem_Class_006815c0(); node = BSstrcat_00726070(node))
             {
-                TESConditionItem* item = *((ConditionList_t*)node)->FUN_006815c0();
-                if ((char)((FUN_006aabf0_shell*)item)->GetByteAt39() > 0)
+                TESConditionItem* item = *((ConditionList_t*)node)->GetItem_Class_006815c0();
+                if ((char)((PathingLOSGridMap*)item)->GetByteAt39() > 0)
                 {
-                    if (((ActorV*)(void*)(unsigned int)DAT_011dea3c)->FUN_v4a0(item, 0) <
-                            (int)(unsigned char)((FUN_005d4ee0Class*)item)->BGSPerk_GetNumRanks() &&
-                        !(unsigned char)GetByteAtOffset56((char*)item) && ((ItemO*)item)->IsPerkAttainable(DAT_011dea3c) &&
-                        ((FUN_005eb5e0_t*)item)->CheckPlayerConditions())
+                    if (((ActorV*)(void*)(unsigned int)g_thePlayer_011dea3c_2)->FUN_v4a0(item, 0) <
+                            (int)(unsigned char)((BGSPerk_GetNumRanks_Class*)item)->BGSPerk_GetNumRanks() &&
+                        !(unsigned char)GetByteAtOffset56((char*)item) && ((ItemO*)item)->IsPerkAttainable(g_thePlayer_011dea3c_2) &&
+                        ((BGSPerk_View*)item)->CheckPlayerConditions())
                     {
                         unsigned char flag = 1;
-                        if (*((ByteO*)&DAT_011da034)->FUN_00408d60() &&
-                            (!((FUN_00785150_This*)item)
-                                  ->BGSPerk_IsPerkAvailable((TESObjectREFR*)(void*)(unsigned int)DAT_011dea3c) ||
-                             (char)((FUN_006aabf0_shell*)item)->GetByteAt39() >
-                                 (int)GetLevel_0087f9f0((void*)(unsigned int)DAT_011dea3c)))
+                        if (*((ByteO*)&bHideUnavailablePerks)->Bool_00408d60() &&
+                            (!((IsPerkAvailable_Class*)item)
+                                  ->BGSPerk_IsPerkAvailable((TESObjectREFR*)(void*)(unsigned int)g_thePlayer_011dea3c_2) ||
+                             (char)((PathingLOSGridMap*)item)->GetByteAt39() >
+                                 (int)Actor_GetLevel((void*)(unsigned int)g_thePlayer_011dea3c_2)))
                             flag = 0;
                         if (flag)
-                            ((ListObj*)((char*)(void*)(unsigned int)DAT_011d9fdc + 0xc4))->FUN_00905820((void**)&item);
+                            ((ListObj*)((char*)(void*)(unsigned int)g_pLevelUpMenu + 0xc4))->AddTail_00905820((void**)&item);
                     }
                 }
             }
         }
-        ((DatObj*)(void*)(unsigned int)DAT_011d9fdc)->f58 = 0;
-        ((DatObj*)(void*)(unsigned int)DAT_011d9fdc)->f60 = 1;
-        if (!((ListObj*)((char*)(void*)(unsigned int)DAT_011d9fdc + 0xc4))->FUN_005ae380())
+        ((DatObj*)(void*)(unsigned int)g_pLevelUpMenu)->f58 = 0;
+        ((DatObj*)(void*)(unsigned int)g_pLevelUpMenu)->f60 = 1;
+        if (!((ListObj*)((char*)(void*)(unsigned int)g_pLevelUpMenu + 0xc4))->srand_005ae380())
         {
-            ((HeadO*)FUN_00726070((ContNode*)(void*)(unsigned int)DAT_011d9fdc))
-                ->FUN_00700320(Tile_TextToTrait(s_endpage), 0);
+            ((HeadO*)BSstrcat_00726070((ContNode*)(void*)(unsigned int)g_pLevelUpMenu))
+                ->Set_00700320(Tile_TextToTrait(s_endpage), 0);
         }
-        ((DatObj*)(void*)(unsigned int)DAT_011d9fdc)->LevelUpMenu_InitLists();
-        ((DatObj*)(void*)(unsigned int)DAT_011d9fdc)->SetPage(0);
+        ((DatObj*)(void*)(unsigned int)g_pLevelUpMenu)->LevelUpMenu_InitLists();
+        ((DatObj*)(void*)(unsigned int)g_pLevelUpMenu)->SetPage(0);
         return (int)(void*)menu;
     }
     else
     {
-        if (DAT_011d9fdc)
+        if (g_pLevelUpMenu)
         {
-            if (FUN_00726070((ContNode*)(void*)(unsigned int)DAT_011d9fdc))
-                delete (DelObj*)(void*)(unsigned int)DAT_011d9fdc;
+            if (BSstrcat_00726070((ContNode*)(void*)(unsigned int)g_pLevelUpMenu))
+                delete (DelObj*)(void*)(unsigned int)g_pLevelUpMenu;
         }
     }
     return 0;
 }
-}  // namespace fnv_00784c80
+}  // namespace fnv_Create
 
 struct TileValue
 {
@@ -3786,12 +3802,13 @@ struct TileValue
 };
 // Sets or toggles pkTile's selected trait according to eMode and returns true when it writes the trait.
 // @fnv 0x00787c40
+// src: XBOX_DEBUG_PDB 0x00787c40
 // pdb: ListBox<BGSPerk *>::SetSelection | LevelUpMenu.obj | debug, object-file gap fill, medium
 // pdb params: apSelectItem, aeMode
 // pdb locals: bselected
 bool ListBox_int_::SetTileSelection(Tile* pkTile, int eMode)
 {
-    if (((FUN_00787b70_cls*)this)->ListBox_BGSPerk_IsEnabled() && pkTile && ContainsKey(pkTile))
+    if (((IsEnabled_Class*)this)->ListBox_BGSPerk_IsEnabled() && pkTile && ContainsKey(pkTile))
     {
         static int s_iSelectedTrait = (int)Tile_AddUserTrait("_selected", -1);
         bool bSelected = ((TileValue*)pkTile)->IsTraitNonZero(s_iSelectedTrait);
@@ -3819,9 +3836,9 @@ bool ListBox_int_::SetTileSelection(Tile* pkTile, int eMode)
     return false;
 }
 
-extern int DAT_011d9fe4;
-extern int DAT_011d9fec;
-extern int DAT_011d9ff0;
+extern int g_iLevelUpBaseValueTrait;
+extern int g_iLevelUpExtraValueTrait;
+extern int g_11d9ff0_011d9ff0;
 
 struct LUM_Item
 {
@@ -3832,53 +3849,53 @@ struct LUM_Item
     int unk10;
 };
 
-class GlobalObject_00788300
+class ConstructEffectItemDataArray_GlobalObject
 {
   public:
     unsigned int GetCount();
     LUM_Item* GetItem(unsigned int index);
 };
 
-extern GlobalObject_00788300 g_011da050;
+extern ConstructEffectItemDataArray_GlobalObject g_LevelUpPointEntries;
 
 // Finds the matching item, adjusts its stored value against tile bounds and overflow, then updates a tile trait.
 // @fnv 0x00786240
-// src: XBOX_PDB 0x00786240
+// src: XBOX_RETAIL_PDB 0x00786240
 // pdb: LevelUpMenu::PerkUpdateFunc | LevelUpMenu.obj | retail, string-set bridge, high
 // pdb params: apTile, aeIndex
 // pdb locals: ieffectCt, itotalValue, iUT_Overflow, idifference
 void __cdecl LevelUpMenu_PerkUpdateFunc(LevelValue* apTile, int aeIndex)
 {
-    for (unsigned int i = 0; i < g_011da050.GetCount(); ++i)
+    for (unsigned int i = 0; i < g_LevelUpPointEntries.GetCount(); ++i)
     {
-        if (g_011da050.GetItem(i)->unk10 == aeIndex)
+        if (g_LevelUpPointEntries.GetItem(i)->unk10 == aeIndex)
         {
-            int total = (int)(apTile->FUN_00a011b0(DAT_011d9fe4) + apTile->FUN_00a011b0(DAT_011d9fec) +
-                              apTile->FUN_00a011b0(DAT_011d9ff0));
+            int total = (int)(apTile->GetFloat_00a011b0(g_iLevelUpBaseValueTrait) + apTile->GetFloat_00a011b0(g_iLevelUpExtraValueTrait) +
+                              apTile->GetFloat_00a011b0(g_11d9ff0_011d9ff0));
             int overflowTrait2 = Tile_TextToTrait("_OverflowValue");
-            if (apTile->FUN_00a011b0(overflowTrait2) != DAT_01012060)
+            if (apTile->GetFloat_00a011b0(overflowTrait2) != _gModifierZero_01012060)
             {
-                g_011da050.GetItem(i)->unk00 += (int)apTile->FUN_00a011b0(overflowTrait2);
+                g_LevelUpPointEntries.GetItem(i)->unk00 += (int)apTile->GetFloat_00a011b0(overflowTrait2);
                 apTile->Tile_Set(overflowTrait2, 0.0f, 1);
             }
 
-            if (total + g_011da050.GetItem(i)->unk00 > apTile->FUN_00a011b0(Tile_TextToTrait("_MaxValue")))
+            if (total + g_LevelUpPointEntries.GetItem(i)->unk00 > apTile->GetFloat_00a011b0(Tile_TextToTrait("_MaxValue")))
             {
                 int diff =
-                    (int)((total + g_011da050.GetItem(i)->unk00) - apTile->FUN_00a011b0(Tile_TextToTrait("_MaxValue")));
-                apTile->FUN_00700320(Tile_TextToTrait("_OverflowValue"), diff);
-                g_011da050.GetItem(i)->unk00 -= diff;
+                    (int)((total + g_LevelUpPointEntries.GetItem(i)->unk00) - apTile->GetFloat_00a011b0(Tile_TextToTrait("_MaxValue")));
+                apTile->Set_00700320(Tile_TextToTrait("_OverflowValue"), diff);
+                g_LevelUpPointEntries.GetItem(i)->unk00 -= diff;
             }
-            else if (total + g_011da050.GetItem(i)->unk00 < apTile->FUN_00a011b0(Tile_TextToTrait("_MinValue")))
+            else if (total + g_LevelUpPointEntries.GetItem(i)->unk00 < apTile->GetFloat_00a011b0(Tile_TextToTrait("_MinValue")))
             {
                 int diff =
-                    (int)((total + g_011da050.GetItem(i)->unk00) - apTile->FUN_00a011b0(Tile_TextToTrait("_MinValue")));
-                apTile->FUN_00700320(Tile_TextToTrait("_OverflowValue"), diff);
-                g_011da050.GetItem(i)->unk00 -= diff;
+                    (int)((total + g_LevelUpPointEntries.GetItem(i)->unk00) - apTile->GetFloat_00a011b0(Tile_TextToTrait("_MinValue")));
+                apTile->Set_00700320(Tile_TextToTrait("_OverflowValue"), diff);
+                g_LevelUpPointEntries.GetItem(i)->unk00 -= diff;
             }
 
-            apTile->Tile_Set(DAT_011d9fec,
-                                 (float)(apTile->FUN_00a011b0(DAT_011d9fec) + g_011da050.GetItem(i)->unk00), 1);
+            apTile->Tile_Set(g_iLevelUpExtraValueTrait,
+                                 (float)(apTile->GetFloat_00a011b0(g_iLevelUpExtraValueTrait) + g_LevelUpPointEntries.GetItem(i)->unk00), 1);
         }
     }
 }
@@ -3956,7 +3973,7 @@ class LevelGamepadView
 
 // Processes gamepad button codes to select and activate level-up tiles, returning whether the input was handled.
 // @fnv 0x00785ed0
-// src: XBOX_PDB 0x00785ed0
+// src: XBOX_RETAIL_PDB 0x00785ed0
 // pdb: LevelUpMenu::DoGamepad | LevelUpMenu.obj | retail, upstream name already matches, high
 // pdb params: aiButton, afValue
 // pdb locals: bhandled, parrowTile

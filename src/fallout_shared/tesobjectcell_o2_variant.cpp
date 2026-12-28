@@ -8,24 +8,24 @@ const char kTESObjectCELLCellRefLockEnter[] = "TESObjectCELL::CellRefLockEnter()
 unsigned int TESTerrainLODManager_GetGrassNode();
 NiAVObject* TESMain_GetWeatherRoot();
 
-struct FUN_00b5a9a0_Node
+struct NiTListBase_AddNodeTail_Node
 {
     void* m_pListObject;
     void* m_pNext;
     unsigned int m_uiCount;
 };
 
-struct FUN_00b5a9a0_List
+struct NiTListBase_AddNodeTail_List
 {
-    FUN_00b5a9a0_Node* m_pHead;
-    FUN_00b5a9a0_Node* m_pTail;
+    NiTListBase_AddNodeTail_Node* m_pHead;
+    NiTListBase_AddNodeTail_Node* m_pTail;
     unsigned int m_uiCount;
-    void __thiscall NiTListBase_AddNodeTail(FUN_00b5a9a0_Node* node);
+    void __thiscall NiTListBase_AddNodeTail(NiTListBase_AddNodeTail_Node* node);
 };
 
 // @fnv 0x00b5a9a0
 // src: COMMUNITY 0x00b5a9a0
-void __thiscall FUN_00b5a9a0_List::NiTListBase_AddNodeTail(FUN_00b5a9a0_Node* node)
+void __thiscall NiTListBase_AddNodeTail_List::NiTListBase_AddNodeTail(NiTListBase_AddNodeTail_Node* node)
 {
     node->m_pListObject = 0;
     node->m_pNext = m_pTail;
@@ -46,7 +46,7 @@ void __thiscall FUN_00b5a9a0_List::NiTListBase_AddNodeTail(FUN_00b5a9a0_Node* no
 void* __cdecl _memmove(void* dst, const void* src, unsigned int count);
 void* __cdecl _fnv_zlib_memset(void* ptr, int value, unsigned int count);
 
-struct FUN_00bb39e0_shell
+struct STLSPData
 {
     int m_00;
     int m_04;
@@ -59,7 +59,7 @@ struct FUN_00bb39e0_shell
 // pdb: STLSPData::SetLeafMaps | SpeedTreeLeafShaderProperty.obj | debug, call graph (shared callers), high
 // pdb params: apLeafMaps, aiCount
 // pdb locals: icount
-void FUN_00bb39e0_shell::STLSPData_SetLeafMaps(const void* apLeafMaps, unsigned int aiCount)
+void STLSPData::STLSPData_SetLeafMaps(const void* apLeafMaps, unsigned int aiCount)
 {
     if (apLeafMaps && m_08)
     {

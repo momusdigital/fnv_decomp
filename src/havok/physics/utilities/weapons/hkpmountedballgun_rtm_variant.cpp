@@ -33,10 +33,10 @@ public:
     hkMemoryAllocator& debug();
 };
 #include <xmmintrin.h>
-extern unsigned int DAT_010ec004;
-extern float DAT_01011d78;
-extern float DAT_01016410;
-struct FUN_00e46f90_Obj
+extern unsigned int hkpMountedBallGun_vtable;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_100_01016410;
+struct hkpBallGun_View
 {
     void hkpBallGun_ctor(int a);
 };
@@ -85,7 +85,7 @@ struct MBG
     unsigned int unk5c;
     HKVec m_vContactPosition;
 };
-struct FUN_00e45150_class
+struct hkpMountedBallGun_View
 {
     MBG* hkpMountedBallGun_ctor(int numBullets);
 };
@@ -125,10 +125,10 @@ template <typename T> struct hkQueueQ
 };
 template struct hkQueueQ<hkpRigidBody*>;
 
-namespace S00e451b0_SIMD {
+namespace hkpMountedBallGun_SIMD {
 using ::__m128;
 using ::LocalM128;
-// Exe 0x00e451b0 FUN_00e451b0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e451b0 fireGun: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
@@ -137,83 +137,83 @@ extern "C" LocalM128 _mm_load_ss(const float*);
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 }
-struct S00e451b0_ZScalar
+struct hkpMountedBallGun_ZScalar
 {
-    S00e451b0_SIMD::LocalM128 q;
-    S00e451b0_ZScalar(float f) : q(S00e451b0_SIMD::_mm_load_ss(&f))
+    hkpMountedBallGun_SIMD::LocalM128 q;
+    hkpMountedBallGun_ZScalar(float f) : q(hkpMountedBallGun_SIMD::_mm_load_ss(&f))
     {}
 };
-struct S00e451b0_ZInfo;
-struct S00e451b0_ZSphere
+struct hkpRigidBodyCinfo_ZInfo;
+struct hkReferencedObject_ZSphere
 {
     int unk00;
     unsigned short unk04;
     short unk06;
-    S00e451b0_ZSphere* FUN_00cd8160(float);
-    void FUN_00c905b0();
+    hkReferencedObject_ZSphere* ConstructSphereShape_Class(float);
+    void hkReferencedObject_removeReference();
 };
-struct __declspec(align(16)) S00e451b0_ZInfo
+struct __declspec(align(16)) hkpRigidBodyCinfo_ZInfo
 {
     int unk00;
-    S00e451b0_ZSphere* unk04;
+    hkReferencedObject_ZSphere* unk04;
     int unk08, unk0c;
-    S00e451b0_SIMD::LocalM128 unk10, unk20, unk30, unk40, unk50, unk60, unk70, unk80;
+    hkpMountedBallGun_SIMD::LocalM128 unk10, unk20, unk30, unk40, unk50, unk60, unk70, unk80;
     float unk90, unk94, unk98, unk9c, unkA0, unkA4, unkA8, unkAc, unkB0;
     unsigned char unkB4, unkB5, unkB6, unkB7;
     int unkB8, unkBc;
     void InitializePhysicsFields();
 };
-struct S00e451b0_ZBody
+struct hkReferencedObject_ZBody
 {
     int unk00;
     unsigned short unk04;
     short unk06;
-    struct S00e451b0_ZWorld* unk08;
+    struct hkpWorld_ZWorld* unk08;
     int unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
-    S00e451b0_SIMD::LocalM128 unk40, unk50, unk60, unk70, unk80;
+    hkpMountedBallGun_SIMD::LocalM128 unk40, unk50, unk60, unk70, unk80;
     int unk90, unk94, unk98;
     float unk9c;
-    S00e451b0_ZBody* hkpRigidBody_ctor(S00e451b0_ZInfo*);
-    void FUN_00c905b0();
+    hkReferencedObject_ZBody* hkpRigidBody_ctor(hkpRigidBodyCinfo_ZInfo*);
+    void hkReferencedObject_removeReference();
 };
-struct S00e451b0_ZListener
+struct hkpMountedBallGun_ZListener
 {
     virtual void v0();
     virtual void v4();
     virtual void v8();
-    virtual void vC(S00e451b0_ZBody*);
-    virtual void v10(S00e451b0_ZBody*);
-    virtual void v14(const hkVector4*, const S00e451b0_SIMD::LocalM128*);
+    virtual void vC(hkReferencedObject_ZBody*);
+    virtual void v10(hkReferencedObject_ZBody*);
+    virtual void v14(const hkVector4*, const hkpMountedBallGun_SIMD::LocalM128*);
 };
-struct S00e451b0_ZWorld
+struct hkpWorld_ZWorld
 {
     int unk00, unk04, unk08, unk0c;
     hkVector4 unk10;
-    void hkpWorld_addEntity(S00e451b0_ZBody*, int);
-    void ProcessTarget(bool*, S00e451b0_ZBody*);
+    void hkpWorld_addEntity(hkReferencedObject_ZBody*, int);
+    void ProcessTarget(bool*, hkReferencedObject_ZBody*);
 };
 namespace ZMem {
 __declspec(nothrow) hkMemoryRouterQ_hkpmountedballgun_rtm_variant& __cdecl hkMemoryRouter_getInstance();
 }
-extern const float DAT_0102226c, DAT_01013ea4, DAT_0101df44;
-extern float DAT_010231a8, DAT_010181bc;
-void __cdecl hkpInertiaTensorComputer_setShapeVolumeMassProperties(S00e451b0_ZSphere*, float, S00e451b0_ZInfo*);
-struct __declspec(align(16)) S00e451b0_ZCastResult
+extern const float kFloat_200_0102226c, kFloat_0p01_01013ea4, kFloat_0p2_0101df44;
+extern float kFloat_0p4_010231a8, kFloat_0p05_010181bc;
+void __cdecl hkpInertiaTensorComputer_setShapeVolumeMassProperties(hkReferencedObject_ZSphere*, float, hkpRigidBodyCinfo_ZInfo*);
+struct __declspec(align(16)) hkpMountedBallGun_ZCastResult
 {
-    S00e451b0_SIMD::LocalM128 point, normal;
+    hkpMountedBallGun_SIMD::LocalM128 point, normal;
     unsigned int shapeKey;
-    S00e451b0_ZBody* body;
+    hkReferencedObject_ZBody* body;
 };
-int __cdecl hkpWorldq_CastSphereAndStoreHit(S00e451b0_ZWorld*, const S00e451b0_SIMD::LocalM128*, float, const S00e451b0_SIMD::LocalM128*,
-                         S00e451b0_ZCastResult*);
-void __cdecl hkpFirstPersonGun_calcVelocityToTarget(const S00e451b0_SIMD::LocalM128*, const S00e451b0_SIMD::LocalM128*, const hkVector4*, float,
-                          S00e451b0_SIMD::LocalM128*);
-struct S00e451b0_ZQueue
+int __cdecl hkpWorldq_CastSphereAndStoreHit(hkpWorld_ZWorld*, const hkpMountedBallGun_SIMD::LocalM128*, float, const hkpMountedBallGun_SIMD::LocalM128*,
+                         hkpMountedBallGun_ZCastResult*);
+void __cdecl hkpFirstPersonGun_calcVelocityToTarget(const hkpMountedBallGun_SIMD::LocalM128*, const hkpMountedBallGun_SIMD::LocalM128*, const hkVector4*, float,
+                          hkpMountedBallGun_SIMD::LocalM128*);
+struct hkpMountedBallGun_ZQueue
 {
-    S00e451b0_ZBody** unk00;
+    hkReferencedObject_ZBody** unk00;
     int unk04, unk08, unk0c, unk10;
     void hkQueue_hkpRigidBody_setCapacity(int);
-    void push(S00e451b0_ZBody* body)
+    void push(hkReferencedObject_ZBody* body)
     {
         if (unk10 >= unk04)
         {
@@ -228,39 +228,39 @@ struct S00e451b0_ZQueue
         ++unk0c;
         ++unk10;
     }
-    S00e451b0_ZBody* pop()
+    hkReferencedObject_ZBody* pop()
     {
-        S00e451b0_ZBody* body = unk00[unk08++];
+        hkReferencedObject_ZBody* body = unk00[unk08++];
         if (unk08 == unk04)
             unk08 = 0;
         --unk10;
         return body;
     }
 };
-struct S00e451b0_ZGun : hkpMountedBallGun
+struct hkpMountedBallGun_ZGun : hkpMountedBallGun
 {
-    void hkpMountedBallGun_fireGun(S00e451b0_ZWorld*, const hkTransform*);
+    void hkpMountedBallGun_fireGun(hkpWorld_ZWorld*, const hkTransform*);
 };
 // @fnv 0x00e451b0
-// src: HAVOK_SRC 0x00e451b0
+// src: XBOX_RETAIL_PDB 0x00e451b0
 // pdb: hkpMountedBallGun::fireGun | hkpMountedBallGun.obj | retail, upstream name already matches, high
 // pdb params: world, viewTransform
 // pdb locals: target, ci, targetPos, charPos, to, rb
-void S00e451b0_ZGun::hkpMountedBallGun_fireGun(S00e451b0_ZWorld* world, const hkTransform* viewTransform)
+void hkpMountedBallGun_ZGun::hkpMountedBallGun_fireGun(hkpWorld_ZWorld* world, const hkTransform* viewTransform)
 {
-    S00e451b0_SIMD::LocalM128 direction = *(const S00e451b0_SIMD::LocalM128*)&viewTransform->m_rotation.m_kColumn0;
-    S00e451b0_SIMD::LocalM128 start =
-        S00e451b0_SIMD::_mm_add_ps(S00e451b0_SIMD::_mm_load_ps(reinterpret_cast<const float*>(&viewTransform->m_vTranslation)), direction);
-    S00e451b0_ZScalar distance(200.0f);
-    S00e451b0_SIMD::LocalM128 end = S00e451b0_SIMD::_mm_add_ps(
-        S00e451b0_SIMD::_mm_mul_ps(S00e451b0_SIMD::_mm_shuffle_ps(distance.q, distance.q, 0), direction), start);
-    S00e451b0_ZInfo info;
+    hkpMountedBallGun_SIMD::LocalM128 direction = *(const hkpMountedBallGun_SIMD::LocalM128*)&viewTransform->m_rotation.m_kColumn0;
+    hkpMountedBallGun_SIMD::LocalM128 start =
+        hkpMountedBallGun_SIMD::_mm_add_ps(hkpMountedBallGun_SIMD::_mm_load_ps(reinterpret_cast<const float*>(&viewTransform->m_vTranslation)), direction);
+    hkpMountedBallGun_ZScalar distance(200.0f);
+    hkpMountedBallGun_SIMD::LocalM128 end = hkpMountedBallGun_SIMD::_mm_add_ps(
+        hkpMountedBallGun_SIMD::_mm_mul_ps(hkpMountedBallGun_SIMD::_mm_shuffle_ps(distance.q, distance.q, 0), direction), start);
+    hkpRigidBodyCinfo_ZInfo info;
     info.InitializePhysicsFields();
-    S00e451b0_ZSphere* sphere = (S00e451b0_ZSphere*)ZMem::hkMemoryRouter_getInstance().heap().blockAlloc(0x20);
+    hkReferencedObject_ZSphere* sphere = (hkReferencedObject_ZSphere*)ZMem::hkMemoryRouter_getInstance().heap().blockAlloc(0x20);
     sphere->unk04 = 0x20;
-    sphere = sphere->FUN_00cd8160(m_bulletRadius);
+    sphere = sphere->ConstructSphereShape_Class(m_bulletRadius);
     info.unk90 = m_bulletMass;
-    S00e451b0_SIMD::LocalM128 position = *(S00e451b0_SIMD::LocalM128*)&m_position;
+    hkpMountedBallGun_SIMD::LocalM128 position = *(hkpMountedBallGun_SIMD::LocalM128*)&m_position;
     info.unkB0 = 0.01f;
     info.unkA4 = 0.2f;
     const hkVector4* posPtr = &m_position;
@@ -272,39 +272,39 @@ void S00e451b0_ZGun::hkpMountedBallGun_fireGun(S00e451b0_ZWorld* world, const hk
     hkpInertiaTensorComputer_setShapeVolumeMassProperties(sphere, m_bulletMass * 2.0f, &info);
     info.unk90 = m_bulletMass;
     info.unk94 = 0.0f;
-    info.unk98 = DAT_010231a8;
-    S00e451b0_ZCastResult target;
-    if (!hkpWorldq_CastSphereAndStoreHit(world, &start, DAT_010181bc, &end, &target))
+    info.unk98 = kFloat_0p4_010231a8;
+    hkpMountedBallGun_ZCastResult target;
+    if (!hkpWorldq_CastSphereAndStoreHit(world, &start, kFloat_0p05_010181bc, &end, &target))
     {
         hkpFirstPersonGun_calcVelocityToTarget(&info.unk10, &target.point, &world->unk10, m_bulletVelocity, &info.unk30);
     }
     else
     {
-        S00e451b0_SIMD::LocalM128 speed = S00e451b0_SIMD::_mm_load_ss(&m_bulletVelocity);
-        info.unk30 = S00e451b0_SIMD::_mm_mul_ps(S00e451b0_SIMD::_mm_shuffle_ps(speed, speed, 0), direction);
+        hkpMountedBallGun_SIMD::LocalM128 speed = hkpMountedBallGun_SIMD::_mm_load_ss(&m_bulletVelocity);
+        info.unk30 = hkpMountedBallGun_SIMD::_mm_mul_ps(hkpMountedBallGun_SIMD::_mm_shuffle_ps(speed, speed, 0), direction);
     }
-    S00e451b0_SIMD::LocalM128 hit = target.point;
+    hkpMountedBallGun_SIMD::LocalM128 hit = target.point;
     for (int i = 0; i < m_listeners.m_iElementCount; ++i)
-        ((S00e451b0_ZListener**)m_listeners.m_data)[i]->v14(posPtr, &hit);
-    S00e451b0_ZBody* body = (S00e451b0_ZBody*)ZMem::hkMemoryRouter_getInstance().heap().blockAlloc(0x220);
+        ((hkpMountedBallGun_ZListener**)m_listeners.m_data)[i]->v14(posPtr, &hit);
+    hkReferencedObject_ZBody* body = (hkReferencedObject_ZBody*)ZMem::hkMemoryRouter_getInstance().heap().blockAlloc(0x220);
     body->unk04 = 0x220;
     body = body->hkpRigidBody_ctor(&info);
-    info.unk04->FUN_00c905b0();
+    info.unk04->hkReferencedObject_removeReference();
     body->unk9c = m_damageMultiplier;
     for (int i = 0; i < m_listeners.m_iElementCount; ++i)
-        ((S00e451b0_ZListener**)m_listeners.m_data)[i]->vC(body);
+        ((hkpMountedBallGun_ZListener**)m_listeners.m_data)[i]->vC(body);
     world->hkpWorld_addEntity(body, 1);
-    ((S00e451b0_ZQueue*)m_addedBodies)->push(body);
-    if (((S00e451b0_ZQueue*)m_addedBodies)->unk10 > m_maxBulletsInWorld)
+    ((hkpMountedBallGun_ZQueue*)m_addedBodies)->push(body);
+    if (((hkpMountedBallGun_ZQueue*)m_addedBodies)->unk10 > m_maxBulletsInWorld)
     {
-        body = ((S00e451b0_ZQueue*)m_addedBodies)->pop();
+        body = ((hkpMountedBallGun_ZQueue*)m_addedBodies)->pop();
         for (int i = m_listeners.m_iElementCount - 1; i >= 0; --i)
-            ((S00e451b0_ZListener**)m_listeners.m_data)[i]->v10(body);
+            ((hkpMountedBallGun_ZListener**)m_listeners.m_data)[i]->v10(body);
         if (body->unk08)
         {
             bool removed;
             body->unk08->ProcessTarget(&removed, body);
         }
-        body->FUN_00c905b0();
+        body->hkReferencedObject_removeReference();
     }
 }

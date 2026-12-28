@@ -15,14 +15,14 @@
 class CombatNode_magictarget
 {
 public:
-    unsigned int FUN_00726070();
+    unsigned int BSstrcat_00726070();
     signed char GetByteAtOffset8C();
     bool HasCombatFlag(int);
-    signed char FUN_0073cb80();
+    signed char ReadState98();
     signed char TESCombatStyle_GetPowerAttackF();
     signed char GetByteAtOffset9A();
     signed char GetByteAtOffset9B();
-    signed char FUN_009e8670();
+    signed char GetMethod();
 };
 // EffectNode_magictarget: local type (was include/EffectNode.h, which had no evidence of one real class); its methods are 0x006815c0 ReturnThis, 0x00726070 TESHealthForm::GetHealth, 0x008256d0 BSSimpleList<Actor *>::IsEmpty
 
@@ -32,9 +32,9 @@ public:
     TESForm* form;
     EffectNode_magictarget* next;
 
-    bool __thiscall FUN_008256d0();
-    ActiveEffect** __thiscall FUN_006815c0();
-    EffectNode_magictarget* __thiscall FUN_00726070();
+    bool __thiscall IsEmpty_Class_008256d0();
+    ActiveEffect** __thiscall GetItem_Class_006815c0();
+    EffectNode_magictarget* __thiscall BSstrcat_00726070();
     EffectItem** GetItem();
     EffectNode_magictarget* GetNext();
 };
@@ -79,8 +79,8 @@ int StatsMenu_GetTargetedBodyPart();
 bool MagicSystem_CheckBoundItemEffects(EffectItem*, EffectItem*);
 // Getter bodies are folded in the original executable. These expressions use
 // their existing canonical bindings while retaining each receiver's layout.
-#define EFFECT_ITEM(e) ((e)->GetHavokWorldObjectCountInSceneGraph_0084e3a0())
-#define EFFECT_SPELL(e) ((e)->FUN_0044ddc0())
+#define EFFECT_ITEM(e) ((e)->GetFormID_0084e3a0_2())
+#define EFFECT_SPELL(e) ((e)->GetFlags_0044ddc0_2())
 class BSFileEntry;
 class LocationDescriptor
 {
@@ -93,7 +93,7 @@ class PlayerQuestData
     class Date* GetLogDate();
 };
 
-extern const StartMenu DAT_011d1fc8, DAT_011d3c04;
+extern const StartMenu sChemsWithdrawal, sChemsWornOff;
 extern "C" int sprintf_s(char*, size_t, const char*, ...);
 // Menu.h does not declare this message helper.
 class MagicTargetMessages
@@ -244,6 +244,7 @@ Actor* MagicTarget::GetOwnerActor() const
 
 // Validates a spell effect against the target, applies perk modifiers, dispels or clones the effect, and inserts the new ActiveEffect into the active effect list.
 // @fnv 0x00823210
+// src: XBOX_RETAIL_PDB 0x00823210
 // pdb: MagicTarget::CheckAddEffect | MagicTarget.obj | retail, string-set bridge, high
 // pdb params: apCaster, apSpell, apActiveEffect
 // pdb locals: bdoSpellDispel, bextendDuration, bresetElapsedTime, bignoreResistance, pusageEffect, pingredient, ptargetRefr, fresistance, pactiveEffect, plist, bfound, pitem, pactor, fduration, ppotion, pvacEffect, plimbEffect, pactiveEffects, peffect, penchant, psource
@@ -253,7 +254,7 @@ bool MagicTarget::AddActiveEffect(MagicCaster* caster, MagicItem* spell, ActiveE
     TESObjectREFR* i = GetMagicTargetReference();  // target reference
     if (i)
         Script::GetLocalData((TESForm*)EFFECT_ITEM(effect)->GetEffectSetting(), i->GetExtraData(), 0x2000);
-    bool permanent = EFFECT_ITEM(effect)->IsScriptEffect_008231f0() ? spell->IgnoreResistance() : false;
+    bool permanent = EFFECT_ITEM(effect)->EffectItem_IsScriptEffect() ? spell->IgnoreResistance() : false;
     // Resistance scales the cloned effect unless it came from an ingredient.
     float a = spell->GetSpellType() != 4 && !permanent ? GetEffectiveness(caster, spell, effect) : 1.0f;
     if (a <= 0.0)
@@ -307,7 +308,7 @@ bool MagicTarget::AddActiveEffect(MagicCaster* caster, MagicItem* spell, ActiveE
         Actor* actor = IsActor() ? (this ? (Actor*)((char*)this - 0x94) : 0) : 0;
         if (actor)
         {
-            float duration = effect->FUN_007df1f0();
+            float duration = effect->GetDuration_007df1f0();
             ApplyPerkModifiers(24, actor, &duration);
             effect->BaseProcess_SetLastTimeProcessed(duration);
         }
@@ -320,7 +321,7 @@ bool MagicTarget::AddActiveEffect(MagicCaster* caster, MagicItem* spell, ActiveE
             Actor* actor = IsActor() ? (this ? (Actor*)((char*)this - 0x94) : 0) : 0;
             if (actor)
             {
-                float duration = effect->FUN_007df1f0();
+                float duration = effect->GetDuration_007df1f0();
                 ApplyPerkModifiers(25, actor, &duration);
                 effect->BaseProcess_SetLastTimeProcessed(duration);
             }
@@ -365,7 +366,7 @@ bool MagicTarget::AddActiveEffect(MagicCaster* caster, MagicItem* spell, ActiveE
         {
         case 5:
         case 7:
-            c = effect->FUN_007df1f0() > 0.0 ? true : false;
+            c = effect->GetDuration_007df1f0() > 0.0 ? true : false;
             e = false;
             break;
         case 8:
@@ -413,7 +414,7 @@ bool MagicTarget::AddActiveEffect(MagicCaster* caster, MagicItem* spell, ActiveE
             DebugLog("Effect %s from spell %s added to %s. Mag: %.2f/%d Dur: %.2f/%d",
                      EFFECT_ITEM(h)->GetEffectName().String(), ((TESSoundFile*)spell)->GetSoundFile(),
                      i ? i->GetFullName() : "{NULL}", h->GetFloatAtOffset1C(), EFFECT_ITEM(h)->GetMagnitude(),
-                     h->FUN_007df1f0(), EFFECT_ITEM(h)->GetDuration());
+                     h->GetDuration_007df1f0(), EFFECT_ITEM(h)->GetDuration());
         return true;
     }
     else
@@ -425,6 +426,7 @@ bool MagicTarget::AddActiveEffect(MagicCaster* caster, MagicItem* spell, ActiveE
 
 // Iterates the active effect list, updating each effect and removing finished ones, with wear-off messages for the player.
 // @fnv 0x00823c40
+// src: XBOX_RETAIL_PDB 0x00823c40
 // pdb: MagicTarget::UpdateTarget | MagicTarget.obj | retail, string-set bridge, high
 // pdb params: afSecondsElapsed
 // pdb locals: plist, plistHead, ptarget, pactor, pnext, peffect, bdead, bshouldUpdate, pspell, strMessage, bshowMessage, ppotion, pwearOffMod
@@ -452,13 +454,13 @@ void MagicTarget::UpdateActiveEffects(float afSecondsElapsed)
             bool done = IsEffectFlaggedForRemoval(pEffect);
             bool bShouldUpdate = !done;
             if (bShouldUpdate && TESSpellList::RemoveSpell(((LocationDescriptor*)pEffect)->SetLocRef()) &&
-                pEffect->GetEffectSetting()->IsFlagSet_00403e60(2) && pEffect->GetByteAtOffset17())
+                pEffect->GetEffectSetting()->EffectSetting_IsFlagSet(2) && pEffect->GetByteAtOffset17())
             {
                 bShouldUpdate = pEffect->HasConditions() || ((LowProcess*)pEffect)->LowProcess::GetActiveCombatTarget();
             }
             if (bShouldUpdate)
                 pEffect->UpdateEffect(afSecondsElapsed);
-            if (!done && pEffect->FUN_00705cf0())
+            if (!done && pEffect->IsDone_00705cf0())
             {
                 MagicItem* spell = EFFECT_SPELL(pEffect);
                 MagicTarget* target = (MagicTarget*)((ActorMover*)pEffect)->GetCurrentMoveModeType();
@@ -472,14 +474,14 @@ void MagicTarget::UpdateActiveEffects(float afSecondsElapsed)
                     if (target->ContainsSpell(spell, true))
                     {
                         if (!g_thePlayer->GetActorValue((ActorValue::Index)72))
-                            sprintf_s(message, sizeof(message), DAT_011d1fc8.GetMenuTitle(),
+                            sprintf_s(message, sizeof(message), sChemsWithdrawal.GetMenuTitle(),
                                       ((TESSoundFile*)spell)->GetSoundFile());
                         else
                             show = false;
                     }
                     else
                     {
-                        sprintf_s(message, sizeof(message), DAT_011d3c04.GetMenuTitle(),
+                        sprintf_s(message, sizeof(message), sChemsWornOff.GetMenuTitle(),
                                   ((TESSoundFile*)spell)->GetSoundFile());
                     }
                     if (show)
@@ -520,16 +522,17 @@ int MagicTarget::ActiveEffectListCompareFn(ActiveEffect* first, ActiveEffect* se
     char buffer2[256];
     EffectItem* pEffect = EFFECT_ITEM(first);
     sprintf(buffer1, "%c%.30s%.1f%.1f", 'A', pEffect->GetEffectName().String(),
-            pEffect->GetEffectSetting()->IsFlagSet_00403e60(0x100) ? 1000.0f : first->GetFloatAtOffset1C(),
-            pEffect->GetEffectSetting()->IsFlagSet_00403e60(0x80) ? 1000.0f : first->FUN_007df1f0());
+            pEffect->GetEffectSetting()->EffectSetting_IsFlagSet(0x100) ? 1000.0f : first->GetFloatAtOffset1C(),
+            pEffect->GetEffectSetting()->EffectSetting_IsFlagSet(0x80) ? 1000.0f : first->GetDuration_007df1f0());
     pEffect = EFFECT_ITEM(second);
     sprintf(buffer2, "%c%.30s%.1f%.1f", 'A', pEffect->GetEffectName().String(),
-            pEffect->GetEffectSetting()->IsFlagSet_00403e60(0x100) ? 1000.0f : second->GetFloatAtOffset1C(),
-            pEffect->GetEffectSetting()->IsFlagSet_00403e60(0x80) ? 1000.0f : second->FUN_007df1f0());
+            pEffect->GetEffectSetting()->EffectSetting_IsFlagSet(0x100) ? 1000.0f : second->GetFloatAtOffset1C(),
+            pEffect->GetEffectSetting()->EffectSetting_IsFlagSet(0x80) ? 1000.0f : second->GetDuration_007df1f0());
     return _mbsicmp((const unsigned char*)buffer1, (const unsigned char*)buffer2);
 }
 
 // @fnv 0x00824400
+// src: XBOX_RETAIL_PDB 0x00824400
 // pdb: MagicTarget::Dispel | MagicTarget.obj | retail, call graph (shared callers), high
 // pdb params: apSpell, apCaster, apActiveEffect
 // pdb locals: plist, pnext, peffect
@@ -541,7 +544,7 @@ void MagicTarget::Dispel(MagicItem* spell, MagicCaster* caster, ActiveEffect* ef
         ActiveEffect* current = (ActiveEffect*)((BSSimpleList<BGSPerkEntry*>*)node)->GetItem();
         BSSimpleList<ActiveEffect*>* nextNode =
             (BSSimpleList<ActiveEffect*>*)((BSSimpleList<BGSPerkEntry*>*)node)->GetNext();
-        if (current && !current->FUN_00705cf0() && EFFECT_SPELL(current) == spell &&
+        if (current && !current->IsDone_00705cf0() && EFFECT_SPELL(current) == spell &&
             (caster ? (MagicCaster*)((TESResponse*)current)->GetNext() == caster : true) &&
             (effect ? ((TESTopicInfo*)effect)->GetSpeaker() == ((TESTopicInfo*)current)->GetSpeaker() : true))
         {
@@ -569,6 +572,7 @@ void MagicTarget::Dispel(MagicItem* spell, MagicCaster* caster, ActiveEffect* ef
 }
 
 // @fnv 0x008230f0
+// src: XBOX_RETAIL_PDB 0x008230f0
 // pdb: MagicTarget::AddTarget | MagicTarget.obj | retail, vtable slot, high
 // pdb params: apCaster, apSpell, apActiveEffect, abAreaTarget
 // pdb locals: bignoreResistance
@@ -576,7 +580,7 @@ bool MagicTarget::AddEffectToTarget(MagicCaster* apCaster, MagicItem* apSpell, A
 {
     if (((TESForm*)EFFECT_ITEM(effect))->GetFormID())
     {
-        bool permanent = EFFECT_ITEM(effect)->IsScriptEffect_008231f0() ? apSpell->IgnoreResistance() : false;
+        bool permanent = EFFECT_ITEM(effect)->EffectItem_IsScriptEffect() ? apSpell->IgnoreResistance() : false;
         if (!permanent && !apSpell->GetNoAbsorbOrReflect())
         {
             if (ExecuteEffect(apCaster, apSpell, effect))
@@ -596,6 +600,7 @@ bool MagicTarget::AddEffectToTarget(MagicCaster* apCaster, MagicItem* apSpell, A
 
 // Walks the active effect list and returns true if any ActiveEffect's EffectSetting matches setting.
 // @fnv 0x00822d80
+// src: XBOX_RETAIL_PDB 0x00822d80
 // pdb: MagicTarget::HasEffect | MagicTarget.obj | retail, upstream name already matches, high
 // pdb params: apSetting
 // pdb locals: plist, bfound, pitem
@@ -615,6 +620,7 @@ bool MagicTarget::HasEffect(const EffectSetting* apSetting)
 
 // Looks up the TESForm for id and, if it is a reference, returns that reference's magic target; otherwise returns null.
 // @fnv 0x00825550
+// src: XBOX_RETAIL_PDB 0x00825550
 // pdb: MagicTarget::GetMagicTargetByNumericID | MagicTarget.obj | retail, call graph, high
 // pdb params: aiFormID
 // pdb locals: pform, pref
@@ -632,6 +638,7 @@ MagicTarget* MagicTarget::GetMagicTargetByID(unsigned int aiFormID)
 // The coverage entry labels this MagicTarget, but the PC vtable and both
 // NonActorMagicCaster constructors identify the receiving class as MagicCaster.
 // @fnv 0x00815300
+// src: XBOX_DEBUG_PDB 0x00815300
 // pdb: MagicCaster::MagicCaster | MagicCaster.obj | debug, upstream name already matches, high
 MagicCaster::MagicCaster()
 {
@@ -649,7 +656,7 @@ SpellItem* MagicSystem::GetPipBoyLightSpell()
 }
 
 // @fnv 0x00822f70
-// src: COMMUNITY 0x00822f70
+// src: XBOX_RETAIL_PDB 0x00822f70
 // pdb: MagicTarget::HasRecoverableActorValueEffect | MagicTarget.obj | retail, upstream name already matches, high
 // pdb params: aeWhich
 // pdb locals: plist, bresult, pactor, pitem, babilityCheck
@@ -668,11 +675,11 @@ bool MagicTarget::HasRecoverableActorValueEffect(ActorValue::Index aeWhich)
         {
             bool permanent = (int)((LocationDescriptor*)effect)->SetLocRef() == 4 && !effect->HasConditions() ? 1 : 0;
             if (a->IsPlayerRef() && permanent &&
-                effect->GetEffectSetting()->IsFlagSet_00403e60(2))
+                effect->GetEffectSetting()->EffectSetting_IsFlagSet(2))
             {
                 // Permanent player effects do not count here.
             }
-            else if (effect->GetEffectSetting()->IsFlagSet_00403e60(2))
+            else if (effect->GetEffectSetting()->EffectSetting_IsFlagSet(2))
                 b = true;
         }
         node = (BSSimpleList<ActiveEffect*>*)((BSSimpleList<BGSPerkEntry*>*)node)->GetNext();
@@ -680,6 +687,7 @@ bool MagicTarget::HasRecoverableActorValueEffect(ActorValue::Index aeWhich)
     return b;
 }
 // @fnv 0x00822b90
+// src: XBOX_RETAIL_PDB 0x00822b90
 // pdb: MagicTarget::IsSpellTarget | MagicTarget.obj | retail, call graph, high
 // pdb params: apSpell, abIncludeInactiveSpells
 // pdb locals: plist, bfound, pitem
@@ -699,6 +707,7 @@ bool MagicTarget::HasSpell(MagicItem* apSpell, bool abIncludeInactiveSpells)
 }
 // Walks the active effect list and dispels each ActiveEffect with true, advancing to the next node.
 // @fnv 0x00824970
+// src: XBOX_RETAIL_PDB 0x00824970
 // pdb: MagicTarget::Dispel | MagicTarget.obj | retail, call graph (shared callers), high
 // pdb params: apSpell, apCaster, apActiveEffect
 // pdb locals: plist, pnext, peffect
@@ -714,11 +723,11 @@ void MagicTarget::DispelAllEffects()
     }
 }
 // @fnv 0x008231f0
-// src: XBOX_PDB 0x008231f0
+// src: XBOX_DEBUG_PDB 0x008231f0
 // pdb: EffectItem::IsScriptEffect | MagicTarget.obj | debug, call graph (shared callers), high
-bool EffectItem::IsScriptEffect_008231f0()
+bool EffectItem::EffectItem_IsScriptEffect()
 {
-    return m_pEffectSetting->FUN_007df1b0();
+    return m_pEffectSetting->EffectSetting_IsScriptEffect();
 }
 
 // @fnv 0x004f5d90
@@ -744,15 +753,15 @@ struct FlaggedData
     int ContainsAnyFlag(unsigned int);
 };
 
-struct FUN_00823c20_shell : FlaggedData
+struct EnchantmentItem_View : FlaggedData
 {
     int ActiveEffect_IsExtendDuration();
 };
 
 // @fnv 0x00823c20
-// src: COMMUNITY 0x00823c20
+// src: XBOX_DEBUG_PDB 0x00823c20
 // pdb: EnchantmentItem::IsExtendDuration | MagicTarget.obj | debug, object-file gap fill, medium
-int FUN_00823c20_shell::ActiveEffect_IsExtendDuration()
+int EnchantmentItem_View::ActiveEffect_IsExtendDuration()
 {
     return ContainsAnyFlag(2);
 }
@@ -767,7 +776,7 @@ void ActiveEffect::SetFlag(bool abSet)
 
 // MagicTarget.h does not declare the remaining extension routines below.
 // Keep those receiver declarations local until the shared interface supports them.
-struct FUN_00822cf0_shell : public MagicTarget
+struct IsEffectTarget_Class : public MagicTarget
 {
     bool MagicTarget_IsEffectTarget(int aeID, bool abIncludeInactiveSpells);
 };
@@ -777,7 +786,7 @@ struct FUN_00822cf0_shell : public MagicTarget
 // pdb: MagicTarget::IsEffectTarget | MagicTarget.obj | retail, object-file gap fill, high
 // pdb params: aeID, abIncludeInactiveSpells
 // pdb locals: plist, bfound, pitem
-bool FUN_00822cf0_shell::MagicTarget_IsEffectTarget(int aeID, bool abIncludeInactiveSpells)
+bool IsEffectTarget_Class::MagicTarget_IsEffectTarget(int aeID, bool abIncludeInactiveSpells)
 {
     BSSimpleList<ActiveEffect*>* list = GetActiveEffectList();
     bool found = false;
@@ -804,7 +813,7 @@ typedef char _sizecheck_SpellDispelData[sizeof(MagicEffectContext) == 12 ? 1 : -
 #line 801
 
 void __cdecl Deallocate(void*);
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
     void RemoveAll();
 };
@@ -828,7 +837,7 @@ void MagicTarget::DispelQueuedSpells()
         }
         list = list->GetNext();
     }
-    ((List_009e03e0*)&PostUpdateDispelList)->RemoveAll();
+    ((DetailedActorPathHandler_List*)&PostUpdateDispelList)->RemoveAll();
 }
 
 // Exe 0x00824570: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
@@ -837,7 +846,7 @@ struct MagictargetOffset08View
     unsigned int GetFlags();
 };
 
-struct FUN_00824570_shell : MagicTarget
+struct DispelMatchingActiveEffects_Class : MagicTarget
 {
     void DispelMatchingActiveEffects(unsigned int formID, unsigned int flags, TESResponse* caster);
 };
@@ -847,14 +856,14 @@ struct FUN_00824570_shell : MagicTarget
 // pdb: MagicTarget::Dispel | MagicTarget.obj | debug, object-file run extension, low
 // pdb params: apEffect, apSpell, apCaster
 // pdb locals: plist, pnext, peffect
-void FUN_00824570_shell::DispelMatchingActiveEffects(unsigned int formID, unsigned int flags, TESResponse* caster)
+void DispelMatchingActiveEffects_Class::DispelMatchingActiveEffects(unsigned int formID, unsigned int flags, TESResponse* caster)
 {
     BSSimpleList<ActiveEffect*>* effect = GetActiveEffectList();
     while (effect && !effect->IsEmpty())
     {
         ActiveEffect* active = (ActiveEffect*)effect->GetItem();
         BSSimpleList<ActiveEffect*>* next = effect->GetNext();
-        if (active && !active->FUN_00705cf0() && ((MagictargetOffset08View*)active)->GetFlags() == flags &&
+        if (active && !active->IsDone_00705cf0() && ((MagictargetOffset08View*)active)->GetFlags() == flags &&
             ((caster ? ((TESResponse*)active)->GetNext() == caster : true) &&
              ((TESForm*)active)->GetFormID() == formID))
             active->Dispel(true);
@@ -862,17 +871,17 @@ void FUN_00824570_shell::DispelMatchingActiveEffects(unsigned int formID, unsign
     }
 }
 
-struct FUN_008248e0_shell : public MagicTarget
+struct Dispel_Class : public MagicTarget
 {
-    void MagicTarget_Dispel_008248e0(MagicItem* apEnchantmentSource, bool abNow);
+    void Dispel_008248e0(MagicItem* apEnchantmentSource, bool abNow);
 };
 
 // @fnv 0x008248e0
-// src: XBOX_PDB 0x008248e0
+// src: XBOX_RETAIL_PDB 0x008248e0
 // pdb: MagicTarget::Dispel | MagicTarget.obj | retail, call graph, high
 // pdb params: apSpell, apCaster, apActiveEffect
 // pdb locals: plist, pnext, peffect
-void FUN_008248e0_shell::MagicTarget_Dispel_008248e0(MagicItem* apEnchantmentSource, bool abNow)
+void Dispel_Class::Dispel_008248e0(MagicItem* apEnchantmentSource, bool abNow)
 {
     if (!apEnchantmentSource)
         return;
@@ -884,7 +893,7 @@ void FUN_008248e0_shell::MagicTarget_Dispel_008248e0(MagicItem* apEnchantmentSou
         apList = apList->GetNext();
         if (effect)
         {
-            if (!effect->FUN_00705cf0() &&
+            if (!effect->IsDone_00705cf0() &&
                 reinterpret_cast<TESTopicInfo*>(effect)->GetSpeaker() == reinterpret_cast<TESActorBase*>(apEnchantmentSource))
                 effect->Dispel(abNow);
         }
@@ -896,7 +905,7 @@ struct EvalShell : MagicTarget
     void MagicTarget_EvaluateSpellConditions();
 };
 // @fnv 0x008255a0
-// src: XBOX_PDB 0x008255a0
+// src: XBOX_RETAIL_PDB 0x008255a0
 // pdb: MagicTarget::EvaluateSpellConditions | MagicTarget.obj | retail, upstream name already matches, high
 // pdb locals: plist, pitem
 void EvalShell::MagicTarget_EvaluateSpellConditions()
@@ -916,27 +925,27 @@ struct EffectListNode
 {
     EffectNode_magictarget* item;
     EffectListNode* next;
-    bool _ref_008256d0();
+    bool IsEmpty_008256d0();
     EffectNode_magictarget* GetItem();
     EffectListNode* GetNext();
 };
-struct FUN_00822eb0_shell : MagicTarget
+struct GetUsageMonitorEffectMagnitude_Class : MagicTarget
 {
     float MagicTarget_GetUsageMonitorEffectMagnitude(MagicItem* apSpell);
 };
 // @fnv 0x00822eb0
-// src: XBOX_PDB 0x00822eb0
+// src: XBOX_RETAIL_PDB 0x00822eb0
 // pdb: MagicTarget::GetUsageMonitorEffectMagnitude | MagicTarget.obj | retail, upstream name already matches, high
 // pdb params: apSpell
 // pdb locals: fresult, pmonitorEffect, plist, pitem
-float FUN_00822eb0_shell::MagicTarget_GetUsageMonitorEffectMagnitude(MagicItem* apSpell)
+float GetUsageMonitorEffectMagnitude_Class::MagicTarget_GetUsageMonitorEffectMagnitude(MagicItem* apSpell)
 {
     float fresult = 0.0f;
     EffectItem* pmonitorEffect = apSpell ? ((EffectItemList*)((char*)apSpell + 0xc))->GetUsageMonitorEffect() : 0;
     if (pmonitorEffect && HasSpell(apSpell, true))
     {
         EffectListNode* pEffectNode = (EffectListNode*)GetActiveEffectList();
-        while (pEffectNode && !pEffectNode->_ref_008256d0())
+        while (pEffectNode && !pEffectNode->IsEmpty_008256d0())
         {
             TESForm* pForm = pEffectNode->GetItem()->form;
             if (pForm && pForm->GetFormID() == (unsigned int)pmonitorEffect)
@@ -953,16 +962,16 @@ class S3c60
     bool HasFlag2();
 };
 
-struct FUN_00822e00_shell : public MagicTarget
+struct HasDamageHealthEffect_Class : public MagicTarget
 {
     bool MagicTarget_HasDamageHealthEffect();
 };
 
 // @fnv 0x00822e00
-// src: COMMUNITY 0x00822e00
+// src: XBOX_RETAIL_PDB 0x00822e00
 // pdb: MagicTarget::HasDamageHealthEffect | MagicTarget.obj | retail, upstream name already matches, high
 // pdb locals: plist, bfound, pitem
-bool FUN_00822e00_shell::MagicTarget_HasDamageHealthEffect()
+bool HasDamageHealthEffect_Class::MagicTarget_HasDamageHealthEffect()
 {
     BSSimpleList<ActiveEffect*>* list = GetActiveEffectList();
     bool found = false;
@@ -974,7 +983,7 @@ bool FUN_00822e00_shell::MagicTarget_HasDamageHealthEffect()
         if (effect != 0 && reinterpret_cast<S3c60*>(effect->GetEffectSetting())->HasFlag2() &&
             reinterpret_cast<EffectItem*>(reinterpret_cast<TESForm*>(effect)->GetFormID())->GetAffectedActorValue() ==
                 0x10 &&
-            effect->GetEffectSetting()->IsFlagSet_00403e60(4))
+            effect->GetEffectSetting()->EffectSetting_IsFlagSet(4))
         {
             found = true;
         }
@@ -987,13 +996,13 @@ bool FUN_00822e00_shell::MagicTarget_HasDamageHealthEffect()
 
 // Returns false if pkForm is deleted, otherwise counts enabled, non-deleted forms of iType in the list excluding pkForm and returns whether that count is zero.
 // @fnv 0x00822c30
-// src: COMMUNITY 0x00822c30
+// src: XBOX_RETAIL_PDB 0x00822c30
 // pdb: MagicTarget::IsLastEffect | MagicTarget.obj | retail, upstream name already matches, high
 // pdb params: apSpell, apLastEffect
 // pdb locals: plist, bfound, ieffectCount, pitem
 bool MagicTarget::IsLastEffect(MagicItem* apSpell, ActiveEffect* apLastEffect)
 {
-    if (apLastEffect->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->IsUsageMonitorEffect())
+    if (apLastEffect->GetFormID_0084e3a0_2()->IsUsageMonitorEffect())
         return false;
 
     BSSimpleList<ActiveEffect*>* pkNode = GetActiveEffectList();
@@ -1002,7 +1011,7 @@ bool MagicTarget::IsLastEffect(MagicItem* apSpell, ActiveEffect* apLastEffect)
     while (pkNode)
     {
         ActiveEffect* pkItem6 = pkNode->GetItem();
-        if (pkItem6 && pkItem6->FUN_0044ddc0() == apSpell && pkItem6->ActiveEffect_IsActive() && !pkItem6->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->IsUsageMonitorEffect() &&
+        if (pkItem6 && pkItem6->GetFlags_0044ddc0_2() == apSpell && pkItem6->ActiveEffect_IsActive() && !pkItem6->GetFormID_0084e3a0_2()->IsUsageMonitorEffect() &&
             pkItem6 != apLastEffect)
             iCount6++;
         pkNode = pkNode->GetNext();
@@ -1018,7 +1027,7 @@ class NiNode;
 class CellS
 {
   public:
-    NiNode* Get3D_00545cb0();
+    NiNode* TESObjectCELL_Get3D();
 };
 
 class RefS
@@ -1161,14 +1170,14 @@ void MagicTargetUpd::MagicTarget_StartSpell(unsigned int apSpell)
         Actor* pActor = (Actor*)(MagicTarget*)this;
         if ((pActor && !((const Actor*)pActor)->GetCurrentProcess()) || !((RefS*)GetMagicTargetReference())->Get3D() ||
             !((RefS*)GetMagicTargetReference())->GetParentCell() ||
-            !((RefS*)GetMagicTargetReference())->GetParentCell()->Get3D_00545cb0())
+            !((RefS*)GetMagicTargetReference())->GetParentCell()->TESObjectCELL_Get3D())
             return;
     }
     while (pIter && !pIter->IsEmpty())
     {
         BSSimpleList<ActiveEffect*>* pNextEntry = pIter->GetNext();
         ActiveEffect* pEffect = pIter->GetItem();
-        if (pEffect && (unsigned int)pEffect->FUN_0044ddc0() == apSpell)
+        if (pEffect && (unsigned int)pEffect->GetFlags_0044ddc0_2() == apSpell)
         {
             if (!pEffect->GetByteAtOffset17())
             {
@@ -1179,7 +1188,7 @@ void MagicTargetUpd::MagicTarget_StartSpell(unsigned int apSpell)
             {
                 pEffect->Continue();
             }
-            if (pEffect->FUN_00705cf0())
+            if (pEffect->IsDone_00705cf0())
                 RemoveEffect(pEffect, false);
         }
         pIter = pNextEntry;
@@ -1188,7 +1197,7 @@ void MagicTargetUpd::MagicTarget_StartSpell(unsigned int apSpell)
 
 
 
-class B824800MagicTarget
+class MagicTarget_MagicTarget
 {
   public:
     virtual void VFunc00();
@@ -1201,13 +1210,13 @@ class B824800MagicTarget
 
 // Walks the active effect list and dispels/removes each effect whose archetype matches the given id and whose process level matches when nonzero.
 // @fnv 0x00824800
-void B824800MagicTarget::RemoveEffectsByArchetype(int aiArchetype, int iProcessLevel)
+void MagicTarget_MagicTarget::RemoveEffectsByArchetype(int aiArchetype, int iProcessLevel)
 {
     EffectNode_magictarget* pkPrevious = GetActiveEffectList();
     EffectNode_magictarget* pkEntry = pkPrevious;
-    while (pkEntry && !pkEntry->FUN_008256d0())
+    while (pkEntry && !pkEntry->IsEmpty_Class_008256d0())
     {
-        ActiveEffect* pkEffectA = (ActiveEffect*)*pkEntry->FUN_006815c0();
+        ActiveEffect* pkEffectA = (ActiveEffect*)*pkEntry->GetItem_Class_006815c0();
         bool bLevelMatch = iProcessLevel ? iProcessLevel == (int)GetEffectCaster(pkEffectA) : true;
         if (pkEffectA && !pkEffectA->IsDone() && pkEffectA->GetEffectSetting()->GetArchetype() == aiArchetype &&
             bLevelMatch)
@@ -1218,7 +1227,7 @@ void B824800MagicTarget::RemoveEffectsByArchetype(int aiArchetype, int iProcessL
         else
         {
             pkPrevious = pkEntry;
-            pkEntry = pkEntry->FUN_00726070();
+            pkEntry = pkEntry->BSstrcat_00726070();
         }
     }
 }
@@ -1230,7 +1239,7 @@ struct MagicTargetDispel : MagicTarget
 
 // Iterates the active effect list and dispels each effect whose spell type is 0, 2, 3, 7 or 8, or is an enchantment of type 0.
 // @fnv 0x008249d0
-// src: XBOX_PDB 0x008249d0
+// src: XBOX_RETAIL_PDB 0x008249d0
 // pdb: MagicTarget::DispelAllSpells | MagicTarget.obj | retail, upstream name already matches, high
 // pdb params: abnow
 // pdb locals: plist, peffect, pspell, pench
@@ -1243,7 +1252,7 @@ void MagicTargetDispel::MagicTarget_DispelAllSpells(bool abnow)
         node = node->GetNext();
         if (effect)
         {
-            MagicItem* spell = effect->FUN_0044ddc0();
+            MagicItem* spell = effect->GetFlags_0044ddc0_2();
             if (spell->GetSpellType() == 0 || spell->GetSpellType() == 2 || spell->GetSpellType() == 3 || spell->GetSpellType() == 7 ||
                 spell->GetSpellType() == 8)
             {
@@ -1273,9 +1282,9 @@ bool MagicTarget::ResetEffectElapsedTime(MagicItem* apSpell, MagicCaster* apCast
     {
         ActiveEffect* pEff = pNode2->GetItem();
         BSSimpleList<ActiveEffect*>* pNext3 = pNode2->GetNext();
-        if (pEff && !pEff->FUN_00705cf0() && pEff->FUN_0044ddc0() == apSpell &&
+        if (pEff && !pEff->IsDone_00705cf0() && pEff->GetFlags_0044ddc0_2() == apSpell &&
             (apCaster ? GetEffectCaster(pEff) == apCaster : true) &&
-            (apEffect ? !pEff->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->Compare(apEffect->GetHavokWorldObjectCountInSceneGraph_0084e3a0()) : true))
+            (apEffect ? !pEff->GetFormID_0084e3a0_2()->Compare(apEffect->GetFormID_0084e3a0_2()) : true))
         {
             SetEffectMagnitude(pEff, 0.0f);
             bFound4 = true;
@@ -1308,7 +1317,7 @@ class ListObj
     void SetValue(float afTimeDelta, int abForceUpdate);
 };
 
-class FUN_00824df0_cls
+class MagicTarget_View
 {
   public:
     virtual void vfn_0();
@@ -1320,11 +1329,11 @@ class FUN_00824df0_cls
 
 // Walks the list nodes and, for each item whose object has kind a2, sets its owner to a1 and its value to 0.0f with flag 1.
 // @fnv 0x00824df0
-// src: COMMUNITY 0x00824df0
+// src: XBOX_RETAIL_PDB 0x00824df0
 // pdb: MagicTarget::SetDisplacementSpell | MagicTarget.obj | retail, upstream name already matches, high
 // pdb params: apDisplacementSpell, apDisplacedSpell
 // pdb locals: plist, peffect
-void FUN_00824df0_cls::MagicTarget_SetDisplacementSpell(void* apDisplacementSpell, int apDisplacedSpell)
+void MagicTarget_View::MagicTarget_SetDisplacementSpell(void* apDisplacementSpell, int apDisplacedSpell)
 {
     ListNodeCls* node = GetFirst();
     while (node != 0 && !node->IsDone())
@@ -1339,18 +1348,18 @@ void FUN_00824df0_cls::MagicTarget_SetDisplacementSpell(void* apDisplacementSpel
     }
 }
 
-struct FUN_008251c0_obj
+struct RemoveEffect_Class_008251c0
 {
     virtual void* Release(bool);
 };
-extern int DAT_011c3ea4;
+extern int iNumHWThreads_011c3ea4;
 int* __fastcall Setting_Int(int*);
 bool AILinearTaskThreadManager_QRunningThreads();
-void* __stdcall FUN_004537b0(ActiveEffect*);
+void* __stdcall GetInstance_004537b0(ActiveEffect*);
 void __fastcall RemoveMatchingItem(void*);
 void __fastcall QueueTaskWithValue(void*);
 
-class FUN_008251c0_cls
+class RemoveEffect_Class
 {
   public:
     virtual void vfn_0();
@@ -1364,10 +1373,10 @@ class FUN_008251c0_cls
 };
 
 // @fnv 0x008251c0
-// src: COMMUNITY 0x008251c0
+// src: XBOX_RETAIL_PDB 0x008251c0
 // pdb: MagicTarget::RemoveEffect | MagicTarget.obj | retail, upstream name already matches, high
 // pdb params: apEffect, abImmediate
-void FUN_008251c0_cls::MagicTarget_RemoveEffect(ActiveEffect* apEffect, bool abImmediate)
+void RemoveEffect_Class::MagicTarget_RemoveEffect(ActiveEffect* apEffect, bool abImmediate)
 {
     if (!abImmediate)
     {
@@ -1376,21 +1385,21 @@ void FUN_008251c0_cls::MagicTarget_RemoveEffect(ActiveEffect* apEffect, bool abI
     }
     RemoveMatchingItem(vfn_8(&apEffect));
     vfn_18(apEffect);
-    if (*Setting_Int(&DAT_011c3ea4) > 1 && AILinearTaskThreadManager_QRunningThreads())
+    if (*Setting_Int(&iNumHWThreads_011c3ea4) > 1 && AILinearTaskThreadManager_QRunningThreads())
     {
-        QueueTaskWithValue(FUN_004537b0(apEffect));
+        QueueTaskWithValue(GetInstance_004537b0(apEffect));
         return;
     }
     ActiveEffect* t = apEffect;
     ActiveEffect* p = t;
-    (void)(p ? ((FUN_008251c0_obj*)p)->Release(true) : 0);
+    (void)(p ? ((RemoveEffect_Class_008251c0*)p)->Release(true) : 0);
 }
 
-void* __fastcall FUN_00717e50(void*);
-void* __fastcall FUN_006815c0(void*);
-struct FUN_0095e5f0_node
+void* __fastcall GetPosition_00717e50(void*);
+void* __fastcall GetItem_Class_006815c0(void*);
+struct PlayerCharacter_node
 {
-    FUN_0095e5f0_node* FUN_00726070();
+    PlayerCharacter_node* BSstrcat_00726070();
 };
 // Walk the race spell list and dispatch each entry through the player's spell-removal slot.
 // @fnv 0x0095e5f0
@@ -1401,13 +1410,13 @@ void __fastcall PlayerCharacter_RemoveRaceSpells(PlayerCharacter* player)
 {
     if (player->GetRace())
     {
-        void* node = FUN_00717e50((char*)player->GetRace() + 0x2c);
-        while (node != 0 && *(int*)FUN_006815c0(node) != 0)
+        void* node = GetPosition_00717e50((char*)player->GetRace() + 0x2c);
+        while (node != 0 && *(int*)GetItem_Class_006815c0(node) != 0)
         {
             // The shared header names this slot Unk_F9 but has no argument declaration.
             ((void (__thiscall **)(PlayerCharacter*, int))*(void**)player)[0xf9](
-                player, *(int*)FUN_006815c0(node));
-            node = ((FUN_0095e5f0_node*)node)->FUN_00726070();
+                player, *(int*)GetItem_Class_006815c0(node));
+            node = ((PlayerCharacter_node*)node)->BSstrcat_00726070();
         }
     }
 }
@@ -1416,17 +1425,17 @@ struct Setting_Float
 {
     float* Float();
 };
-extern Setting_Float setting_011d1878;
+extern Setting_Float setting_fAddictionUsageMonitorThreshold;
 
 struct Setting_String
 {
     const char* String();
 };
-extern Setting_String setting_011d4cf0;
+extern Setting_String setting_sChemsAddicted;
 
 void __cdecl ApplyPerkModifiers(int, class Actor*, ...);
 unsigned int __cdecl DialogueRandom();
-void __cdecl FUN_004d5c60(int);
+void __cdecl IncrementMiscStat_004d5c60(int);
 extern "C" int __cdecl sprintf_s(char*, size_t, const char*, ...);
 
 struct StandinISModForm
@@ -1442,7 +1451,7 @@ struct MT : public MagicTarget
     void MagicTarget_EvaluateSpellConditions();
 };
 
-struct FUN_00824e70_shell : public MagicTarget
+struct CheckAddiction_Class : public MagicTarget
 {
     float MagicTarget_GetUsageMonitorEffectMagnitude(MagicItem*);
     void DispelMatchingActiveEffects(EffectItem*, MagicItem*, void*);
@@ -1455,7 +1464,7 @@ struct FUN_00824e70_shell : public MagicTarget
 // pdb: MagicTarget::CheckAddiction | MagicTarget.obj | retail, string-set bridge, high
 // pdb params: apSpell
 // pdb locals: bplayerAddiction, faddictionChance, pusageMonitor, pactor, idieRoll, fusageMonitor, paddictionMod, strMessage
-bool FUN_00824e70_shell::MagicTarget_CheckAddiction(AlchemyItem* apSpell)
+bool CheckAddiction_Class::MagicTarget_CheckAddiction(AlchemyItem* apSpell)
 {
     float fAddictionChance2 = apSpell ? GetAlchemyAddictionChance(apSpell) : 0.0f;
     if (!apSpell || !apSpell->CombatController_GetTarget() || fAddictionChance2 == 0.0)
@@ -1471,13 +1480,13 @@ bool FUN_00824e70_shell::MagicTarget_CheckAddiction(AlchemyItem* apSpell)
     if (pEffectItem)
     {
         float fResistance = MagicTarget_GetUsageMonitorEffectMagnitude(apSpell);
-        if (fResistance <= *setting_011d1878.Float())
+        if (fResistance <= *setting_fAddictionUsageMonitorThreshold.Float())
         {
             return false;
         }
         else
         {
-            fAddictionChance2 = (fResistance - *setting_011d1878.Float()) / 100.0;
+            fAddictionChance2 = (fResistance - *setting_fAddictionUsageMonitorThreshold.Float()) / 100.0;
         }
     }
     ApplyPerkModifiers(0x17, pActor2, &fAddictionChance2);
@@ -1496,10 +1505,10 @@ bool FUN_00824e70_shell::MagicTarget_CheckAddiction(AlchemyItem* apSpell)
     MagicTarget_SetDisplacementSpell(apSpell, (SpellItem*)apSpell->CombatController_GetTarget());
     if (bShowMsg)
     {
-        FUN_004d5c60(10);
+        IncrementMiscStat_004d5c60(10);
         TESImageSpaceModifier* pMod2 = dynamic_cast<TESImageSpaceModifier*>(TESForm::GetFormByID(0x19482));
         char szBuffer3[260];
-        sprintf_s(szBuffer3, sizeof(szBuffer3), setting_011d4cf0.String(), ((TESSoundFile*)((char*)apSpell + sizeof(TESBoundObject)))->GetSoundFile());
+        sprintf_s(szBuffer3, sizeof(szBuffer3), setting_sChemsAddicted.String(), ((TESSoundFile*)((char*)apSpell + sizeof(TESBoundObject)))->GetSoundFile());
         MagicTargetMessages::ShowMessage(szBuffer3, 1, NULL, "UIHealthChemsAddicted", 2.0f, false);
         StandinISModForm::Trigger(pMod2, 1.0f, NULL);
         return true;
@@ -1530,7 +1539,7 @@ bool AddictionEffectQuery::HasMatchingSource(int iType, bool bAny)
     while (pkNode && !bFound)
     {
         ActiveEffect* pkSet = pkNode->GetItem();
-        MagicItem* pkForm = pkSet ? pkSet->FUN_0044ddc0() : 0;
+        MagicItem* pkForm = pkSet ? pkSet->GetFlags_0044ddc0_2() : 0;
         if (pkForm && pkForm->GetSpellType() == 0xa && (!iType || (int)GetEffectSource(pkSet) == iType) &&
             (bAny || pkSet->ActiveEffect_IsActive()))
             bFound = true;
@@ -1539,7 +1548,7 @@ bool AddictionEffectQuery::HasMatchingSource(int iType, bool bAny)
     return bFound;
 }
 
-unsigned int __fastcall FUN_0044ddc0(void* apEffect);
+unsigned int __fastcall GetFlags_0044ddc0_2(void* apEffect);
 class MagicCaster;
 
 // Scans the active effect list for a matching effect and, if found, adds apEffect's magnitude to it and returns whether stacking occurred.
@@ -1556,25 +1565,25 @@ bool MagicTarget::StackEffectDuration(MagicItem* apSpell, MagicCaster* apCaster,
     if (apSpell->GetSpellType() == 7)
     {
         AlchemyItem* pAlchemy = dynamic_cast<AlchemyItem*>(apSpell);
-        if (pAlchemy && ((CombatNode_magictarget*)((char*)pAlchemy + 0x9c))->FUN_00726070() == 0xd)
+        if (pAlchemy && ((CombatNode_magictarget*)((char*)pAlchemy + 0x9c))->BSstrcat_00726070() == 0xd)
             bAddictionValue = true;
     }
     while (!bStackedValue && pNode && !pNode->IsEmpty())
     {
         ActiveEffect* pActive_2 = pNode->GetItem();
         BSSimpleList<ActiveEffect*>* pTmpNext = pNode->GetNext();
-        bool bTmpSame = pActive_2 && (MagicItem*)FUN_0044ddc0(pActive_2) == apSpell;
+        bool bTmpSame = pActive_2 && (MagicItem*)GetFlags_0044ddc0_2(pActive_2) == apSpell;
         if (bAddictionValue)
         {
             AlchemyItem* pOther = dynamic_cast<AlchemyItem*>(apSpell);
             if (pOther)
-                bTmpSame = ((CombatNode_magictarget*)((char*)pOther + 0x9c))->FUN_00726070() == 0xd;
+                bTmpSame = ((CombatNode_magictarget*)((char*)pOther + 0x9c))->BSstrcat_00726070() == 0xd;
         }
-        if (pActive_2 && !pActive_2->FUN_00705cf0() && bTmpSame &&
+        if (pActive_2 && !pActive_2->IsDone_00705cf0() && bTmpSame &&
             (apCaster ? GetEffectCaster(pActive_2) == apCaster : true) &&
             (apEffect ? !EFFECT_ITEM(pActive_2)->Compare(EFFECT_ITEM(apEffect)) : true))
         {
-            pActive_2->BaseProcess_SetLastTimeProcessed(pActive_2->FUN_007df1f0() + apEffect->FUN_007df1f0());
+            pActive_2->BaseProcess_SetLastTimeProcessed(pActive_2->GetDuration_007df1f0() + apEffect->GetDuration_007df1f0());
             bStackedValue = true;
         }
         pNode = pTmpNext;
@@ -1586,10 +1595,10 @@ struct EffectList
 {
     EffectNode_magictarget* item;
     EffectList* next;
-    bool FUN_008256d0();
-    EffectNode_magictarget*& FUN_006815c0();
-    EffectList* FUN_00726070();
-    void FUN_00470470();
+    bool IsEmpty_Class_008256d0();
+    EffectNode_magictarget*& GetItem_Class_006815c0();
+    EffectList* BSstrcat_00726070();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
     ~EffectList();
 };
 
@@ -1603,23 +1612,24 @@ class MagicTargetImpl
     unsigned short layoutPadding6;
     EffectList m_kActiveEffectList;
 };
-// Deletes each non-null EffectNode_magictarget returned while traversing the list, then calls FUN_00470470 on the list.
+// Deletes each non-null EffectNode_magictarget returned while traversing the list, then calls BSSimpleList_VATS_COMMAND_RemoveAll on the list.
 // @fnv 0x00822a80
+// src: XBOX_RETAIL_PDB 0x00822a80
 // pdb: MagicTarget::~MagicTarget | MagicTarget.obj | retail, call graph, high
 // pdb locals: plist, pdata
 MagicTargetImpl::~MagicTargetImpl()
 {
     EffectList* iter = &m_kActiveEffectList;
-    while (iter && !iter->FUN_008256d0())
+    while (iter && !iter->IsEmpty_Class_008256d0())
     {
-        EffectNode_magictarget* effect = iter->FUN_006815c0();
+        EffectNode_magictarget* effect = iter->GetItem_Class_006815c0();
         if (effect)
         {
             delete effect;
         }
-        iter = iter->FUN_00726070();
+        iter = iter->BSstrcat_00726070();
     }
-    m_kActiveEffectList.FUN_00470470();
+    m_kActiveEffectList.BSSimpleList_VATS_COMMAND_RemoveAll();
 }
 
 struct SpellFormBase
@@ -1690,11 +1700,11 @@ void MagicTargetTypedDispel::MagicTarget_Dispel(int aiType)
         {
             ActiveEffect* pEffect = pIter->GetItem();
             BSSimpleList<ActiveEffect*>* pNextEffect = pIter->GetNext();
-            if (pEffect && !pEffect->FUN_00705cf0())
+            if (pEffect && !pEffect->IsDone_00705cf0())
             {
-                AlchemyItem* pAlch = dynamic_cast<AlchemyItem*>(pEffect->FUN_0044ddc0());
+                AlchemyItem* pAlch = dynamic_cast<AlchemyItem*>(pEffect->GetFlags_0044ddc0_2());
                 bool bFlag = pAlch ? pAlch->CanBePoison() : false;
-                if (pEffect->FUN_0044ddc0()->GetSpellType() == aiType || (bFlag && aiType == 5))
+                if (pEffect->GetFlags_0044ddc0_2()->GetSpellType() == aiType || (bFlag && aiType == 5))
                 {
                     pEffect->Dispel(false);
                 }

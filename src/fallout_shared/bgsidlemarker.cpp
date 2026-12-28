@@ -44,6 +44,7 @@ extern "C" void* __cdecl _alloca(size_t size);
 #pragma intrinsic(_alloca)
 
 // @fnv 0x005e9800
+// src: XBOX_DEBUG_PDB 0x005e9800
 // pdb: BGSQuestPerkEntry::BGSQuestPerkEntry | BGSPerk.obj | debug, upstream name already matches, high
 BGSQuestPerkEntry::BGSQuestPerkEntry()
 {
@@ -53,6 +54,7 @@ BGSQuestPerkEntry::BGSQuestPerkEntry()
 
 // If the form is not yet initialized, initializes the BGSIdleCollection at offset 0x30 and marks the form as initialized.
 // @fnv 0x005e7bb0
+// src: XBOX_RETAIL_PDB 0x005e7bb0
 // pdb: BGSIdleMarker::InitItem | BGSIdleMarker.obj | retail, upstream name already matches, high
 void BGSIdleMarker::InitItem()
 {
@@ -68,6 +70,7 @@ void BGSIdleMarker::InitItem()
 
 // Constructs the object and sets its form type to 0x30.
 // @fnv 0x005e7a90
+// src: XBOX_RETAIL_PDB 0x005e7a90
 // pdb: BGSIdleMarker::BGSIdleMarker | BGSIdleMarker.obj | retail, upstream name already matches, high
 BGSIdleMarker::BGSIdleMarker()
 {
@@ -76,54 +79,56 @@ BGSIdleMarker::BGSIdleMarker()
 
 // 0x005e7b10 is the compiler's scalar deleting destructor of BGSIdleMarker (vftable 0x0104664c slot 4).
 
-struct FUN_004855a0
+struct StartForm_Class
 {
     void M();
 };
-struct FUN_00485680
+struct CloseForm_Class
 {
     void M();
 };
-struct FUN_004799f0_shell
+struct Save_Class
 {
     void BGSIdleCollection_Save();
 };
-struct FUN_005e7ed0_shell
+struct Save_Class_005e7ed0
 {
     void BGSIdleMarker_SaveAlt();
 };
 // @fnv 0x005e7ed0
-// src: COMMUNITY 0x005e7ed0
+// src: XBOX_RETAIL_PDB 0x005e7ed0
 // pdb: BGSIdleMarker::Save | BGSIdleMarker.obj | retail, vtable slot, high
-void FUN_005e7ed0_shell::BGSIdleMarker_SaveAlt()
+void Save_Class_005e7ed0::BGSIdleMarker_SaveAlt()
 {
-    ((FUN_004855a0*)this)->M();
-    ((FUN_004799f0_shell*)((char*)this + 0x30))->BGSIdleCollection_Save();
-    ((FUN_00485680*)this)->M();
+    ((StartForm_Class*)this)->M();
+    ((Save_Class*)((char*)this + 0x30))->BGSIdleCollection_Save();
+    ((CloseForm_Class*)this)->M();
 }
 
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
-struct FUN_005e7f00_t
+struct BGSIdleMarker_View
 {
     void CopyFrom(TESForm* apCopy);
 };
-// Casts apCopy to BGSIdleMarker and, if the cast succeeds, forwards it to FUN_004851b0 on this object.
+// Casts apCopy to BGSIdleMarker and, if the cast succeeds, forwards it to CopyAllComponents on this object.
 // @fnv 0x005e7f00
+// src: XBOX_RETAIL_PDB 0x005e7f00
 // pdb: BGSIdleMarker::Copy | BGSIdleMarker.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void FUN_005e7f00_t::CopyFrom(TESForm* apCopy)
+void BGSIdleMarker_View::CopyFrom(TESForm* apCopy)
 {
     BGSIdleMarker* pcopy = dynamic_cast<BGSIdleMarker*>(apCopy);
     if (!pcopy)
         return;
-    ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents((TESForm*)pcopy);
+    ((Copy_Class_005e78f0*)this)->TESForm_CopyAllComponents((TESForm*)pcopy);
 }
 
 // @fnv 0x005e7b40
+// src: XBOX_DEBUG_PDB 0x005e7b40
 // pdb: BGSIdleMarker::~BGSIdleMarker | BGSIdleMarker.obj | debug, upstream name already matches, high
 BGSIdleMarker::~BGSIdleMarker()
 {}
@@ -156,7 +161,7 @@ struct BGSIdleMarkerImpl : public TESForm
 
 // Reads record chunks from the file, updates fields for handled chunks, and constructs a wrapper for the payload chunk.
 // @fnv 0x005e7bf0
-// src: COMMUNITY 0x005e7bf0
+// src: XBOX_RETAIL_PDB 0x005e7bf0
 // pdb: BGSIdleMarker::Load | BGSIdleMarker.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage, icount, isize, ii, temp, PTData
@@ -266,7 +271,7 @@ class IdleMarkerComparison : public BGSIdleMarker
 
 // Returns true if apCompare is not a BGSIdleMarker or if the base form component comparison against it succeeds.
 // @fnv 0x005e7f40
-// src: XBOX_PDB 0x005e7f40
+// src: XBOX_RETAIL_PDB 0x005e7f40
 // pdb: BGSIdleMarker::Compare | BGSIdleMarker.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp

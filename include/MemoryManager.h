@@ -60,7 +60,7 @@ class MemoryManager
     void CreatePool(unsigned int blockSize, unsigned int poolSize, char* description);
     void CreateMemoryPool(unsigned int blockSize, unsigned int poolSize, const char* description);
     void SpecifyPools();
-    void FUN_00e00008(void* pointer, unsigned short type);
+    void ReleaseTypedPointer(void* pointer, unsigned short type);
     void* Game_DoHeapAlloc(unsigned int size);
     bool available(int size);
     void slot0();
@@ -120,8 +120,8 @@ class MemoryManager
         return iNumHeaps + iNumPhysicalHeaps;
     }
     void* GetEntryAt(unsigned int index);
-    void CheckMemoryIntegrity_00aa43a0(int unused);
-    void FUN_00483710();
+    void MemoryManager_CheckMemoryIntegrity(int unused);
+    void DoIdle_Class();
     IMemoryHeap* GetHeapByIndex(unsigned int index);
     IMemoryHeap* GetHeapForPointer(const void* apMem);
     IMemoryHeap* GetHeapForPointer(void* apMem);

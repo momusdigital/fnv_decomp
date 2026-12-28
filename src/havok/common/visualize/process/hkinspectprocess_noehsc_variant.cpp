@@ -44,6 +44,7 @@ __forceinline int GetInspectionPairCount(hkProcess* process)
 // The entry receives hkProcess's subobject (+8); the shared hkInspectProcess has no step override.
 // This ABI adapter keeps ECX and the one stack argument without another process class.
 // @fnv 0x00ddba20
+// src: XBOX_RETAIL_PDB 0x00ddba20
 // pdb: hkInspectProcess::step | hkInspectProcess.obj | retail, vtable slot, high
 // pdb params: frameTimeInMs
 // pdb locals: recursionStack

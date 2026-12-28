@@ -20,14 +20,15 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void UpdateFields_00dfe360();
-    CpuObject* FUN_00dfe3e0(unsigned int flags);
+    void DestroyInterleavedAnimation();
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dfe3e0
+// src: EXE 0x00dfe3e0
 // pdb: hkaInterleavedUncompressedAnimation::`scalar deleting destructor' | hkaInterleavedUncompressedAnimationClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dfe3e0(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateFields_00dfe360();
+    DestroyInterleavedAnimation();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

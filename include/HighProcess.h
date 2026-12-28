@@ -236,7 +236,7 @@ public:
     virtual void ProcessActorReferences(Actor* apActor, Actor* apTarget, Actor* apAlly); // RTTI slot 387                    // 0x00904000 (slot 387)
     void CleanUpAfterProcessUseWeapon(Actor*);                                              // 0x008f9180
     void MiddleHighProcess_ClearShootingAction(Actor*);                                              // 0x0092bf20
-    bool FUN_008e7c00();                                                    // 0x008e7c00
+    bool IsFlag40Set();                                                    // 0x008e7c00
     virtual void UpdateActorPackage(Actor* apActor, bool abFlag, unsigned int aeMoveMode, bool abPursuit); // RTTI slot 166              // 0x008e0f80 (slot 166)
     virtual bool vfn_840(Actor*); // RTTI slot 528                                                   // 0x008e8600 (slot 528)
     virtual void ProcessAmbushWait(Actor*); // RTTI slot 501                                         // 0x008ee3e0 (slot 501)
@@ -254,12 +254,12 @@ public:
     virtual void ProcessGuard(Actor*); // RTTI slot 509                                              // 0x00902290 (slot 509)
     virtual bool ProcessUseItemAt(Actor*); // RTTI slot 502                                          // 0x008f9320 (slot 502)
     void MiddleHighProcess_FindBedChairs(Actor*, int, int);                                    // 0x00922670
-    ActorPackageData* FUN_008d0430();                                       // 0x008d0430
+    ActorPackageData* GetCurrentPackageData_008d0430();                                       // 0x008d0430
     void ProcessGuardInit(Actor*, void*);                                       // 0x00902640
     void HighProcess_ProcessGuardWaitToAttack(Actor*, void*);                                       // 0x00902c80
     virtual unsigned int GetAttackChance(Actor* apActor, float afDistanceSq, float afShortDistSq, float afLongDistSq, bool abAlarmOrCombat, bool abPureTravel) const; // RTTI slot 211 // 0x008daa20 (slot 211)
     virtual bool ShouldAttackTarget(Actor*, Actor*, bool, bool, ActorCombatGroup*, bool, bool, bool, bool, bool, bool, bool, TESPackage*); // RTTI slot 207                                   // 0x009001c0 (slot 207)
-    void FUN_004534f0(Actor*);                  // 0x004534f0 (shared empty body; a direct base-slot call in the original)
+    void Revert_004534f0(Actor*);                  // 0x004534f0 (shared empty body; a direct base-slot call in the original)
     virtual void Update(MobileObject* apObject); // RTTI slot 4
     virtual bool ProcessActivate(Actor*, bool); // RTTI slot 498
     virtual void UpdateActorStateWithOptions(Actor* apActor, bool abNewPackage, bool abIterateIndex, unsigned int aeMoveMode, bool abSecondLoc); // RTTI slot 175   // 0x008e5e90 (override)
@@ -356,7 +356,7 @@ public:
     virtual float GetControllerPhase() const; // RTTI slot 475
     virtual void UpdateActorLighting(float afVal); // RTTI slot 191
     virtual bool IsAsleep() const; // RTTI slot 30
-    virtual double GetDetectionStrength();
+    virtual float GetDetectionStrength();
     virtual bool IsCurrentlyDetected() const; // RTTI slot 385
     virtual bool IsDetecting() const; // RTTI slot 195
     virtual bool HasAssignedAnimation() const; // RTTI slot 312
@@ -412,11 +412,11 @@ public:
     void HandleActorInteraction(Actor*); // 0x008ec460
     void UpdateDialogue(Actor*, TopicX*, TESObjectREFR*, bool, bool, bool); // 0x008dbe30
     void UpdatePackageExecution(Actor*); // 0x008dddf0
-    void Update_008f4020(Actor*, float); // 0x008f4020
+    void HighProcess_Update(Actor*, float); // 0x008f4020
     void HighProcess_ProcessAccombanyOneHour(Actor*, float); // 0x008e0ad0
-    void FUN_0090dc60(Actor*, int, int, int); // 0x0090dc60: folded stack arguments
-    void FUN_008f3fe0(Actor*, float); // 0x008f3fe0
-    void FUN_008eeac0(Actor*); // 0x008eeac0
+    void UpdateTargetAndMovement_0090dc60(Actor*, int, int, int); // 0x0090dc60: folded stack arguments
+    void ProcessAcquireOneHour_Class(Actor*, float); // 0x008f3fe0
+    void SubmitWaterHeightPathingRequest(Actor*); // 0x008eeac0
     void ProcessWanderOneHour(Actor*, float); // 0x008f36c0
     bool HighProcess_ProcessSleepOneHour(Actor*, float); // 0x008f3550
     bool ProcessEatOneHour(Actor*, float); // 0x008f3600

@@ -5,52 +5,53 @@
 #define FNV64_NIPOINTER_INLINE_BODIES
 #include "../../include/ImageSpaceTexture.h"
 // 0x00b5a590 initializes four unaligned scalar matrix rows.
-struct RadialShaderRow_00b5a590 { float x, y, z, w; };
+struct RadialShaderRow_RadialShaderRow { float x, y, z, w; };
 #include <string.h>
 
 extern "C" void* __cdecl DeallocateAlias(void*);
 
-struct FUN_00b5a700_shell
+struct DeleteImageSpaceEffectRadialBlur_Class
 {
-    void FUN_00b5a110();
-    void* FUN_00b5a700(int flag);
+    void DestroyDepthRadialBlurEffect_Class();
+    void* DeleteImageSpaceEffectRadialBlur(int flag);
 };
 
-// Calls FUN_00b5a110, then deallocates this via g_memoryManager if flag has bit 1 set, and returns this.
+// Calls DestroyDepthRadialBlurEffect_Class, then deallocates this via g_memoryManager if flag has bit 1 set, and returns this.
 // @fnv 0x00b5a700
-void* FUN_00b5a700_shell::FUN_00b5a700(int flag)
+// src: GUESS 0x00b5a700 (confidence: medium)
+void* DeleteImageSpaceEffectRadialBlur_Class::DeleteImageSpaceEffectRadialBlur(int flag)
 {
-    FUN_00b5a110();
+    DestroyDepthRadialBlurEffect_Class();
     if (flag & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
 
-struct S_00b5a4a0_MM
+struct MemoryManager_MM
 {
     void* Allocate(unsigned int size);
     void Deallocate(void* p);
 };
-extern S_00b5a4a0_MM g_00b5a4a0_mm;
+extern MemoryManager_MM ImageSpaceEffect__Setup_mm;
 
-struct S_00b5a4a0_EffectParam
+struct ImageSpaceEffect__Setup_EffectParam
 {
     int unk0;
 };
 
-struct S_00b5a4a0_Param : S_00b5a4a0_EffectParam
+struct ImageSpaceShaderParam_Param : ImageSpaceEffect__Setup_EffectParam
 {
-    S_00b5a4a0_Param();
+    ImageSpaceShaderParam_Param();
     static void* operator new(unsigned int size)
     {
-        return g_00b5a4a0_mm.Allocate(size);
+        return ImageSpaceEffect__Setup_mm.Allocate(size);
     }
     static void operator delete(void* p)
     {
-        g_00b5a4a0_mm.Deallocate(p);
+        ImageSpaceEffect__Setup_mm.Deallocate(p);
     }
-    void FUN_00b8ab10(int aiVSize, int aiPSize);
-    void FUN_00b8a790(int idx, float x, float y, float z, float w);
+    void InitConstantMap(int aiVSize, int aiPSize);
+    void SetShaderConstantVector4(int idx, float x, float y, float z, float w);
     int unk4;
     int unk8;
     int unkC;
@@ -86,12 +87,12 @@ struct S_00b5a4a0_Param : S_00b5a4a0_EffectParam
     int unk84;
 };
 
-struct S_00b5a4a0_ParamArray
+struct ImageSpaceEffect__Setup_ParamArray
 {
-    void FUN_00ba3aa0(unsigned int idx, S_00b5a4a0_EffectParam* const& p);
+    void SetAt(unsigned int idx, ImageSpaceEffect__Setup_EffectParam* const& p);
 };
 
-struct S_00b5a4a0_Holder
+struct ImageSpaceEffect__Setup_Holder
 {
     int unk0;
     int unk4;
@@ -150,16 +151,16 @@ struct S_00b5a4a0_Holder
     ImageSpaceTexture* unkD8[8];
 };
 
-struct S_00b5a4a0_Src
+struct ImageSpaceEffect__Setup_Src
 {
     int unk0;
     int unk4;
-    S_00b5a4a0_Holder* unk8;
+    ImageSpaceEffect__Setup_Holder* unk8;
 };
 
-extern int g_00b5a4a0_index;
+extern int ImageSpaceEffect__Setup_index;
 
-struct S_00b5a4a0
+struct ImageSpaceEffect_View
 {
     int unk0;
     int unk4;
@@ -167,28 +168,28 @@ struct S_00b5a4a0
     int unkC;
     int unk10;
     int unk14;
-    S_00b5a4a0_ParamArray m_params;
+    ImageSpaceEffect__Setup_ParamArray m_params;
     void SetTextureArraySize(int aiCount);
-    void FUN_00ba3c70(int idx, ImageSpaceTexture* tex, S_00b5a4a0_Param* param, int d);
+    void SetEffect(int idx, ImageSpaceTexture* tex, ImageSpaceShaderParam_Param* param, int d);
     void SetEffectParamAt(int a, int b, int c);
-    void ImageSpaceEffect__Setup(S_00b5a4a0_Src* src, int unused);
+    void ImageSpaceEffect__Setup(ImageSpaceEffect__Setup_Src* src, int unused);
 };
 
 // @fnv 0x00b5a4a0
 // src: COMMUNITY 0x00b5a4a0
-void S_00b5a4a0::ImageSpaceEffect__Setup(S_00b5a4a0_Src* src, int unused)
+void ImageSpaceEffect_View::ImageSpaceEffect__Setup(ImageSpaceEffect__Setup_Src* src, int unused)
 {
     SetTextureArraySize(1);
-    S_00b5a4a0_Param* param = new S_00b5a4a0_Param;
-    param->FUN_00b8ab10(0, 2);
-    param->FUN_00b8a790(0, 0.1f, 0.0f, 0.0f, 0.0f);
-    FUN_00ba3c70(0, src->unk8->unkD8[g_00b5a4a0_index], param, 0);
-    m_params.FUN_00ba3aa0(0, param);
+    ImageSpaceShaderParam_Param* param = new ImageSpaceShaderParam_Param;
+    param->InitConstantMap(0, 2);
+    param->SetShaderConstantVector4(0, 0.1f, 0.0f, 0.0f, 0.0f);
+    SetEffect(0, src->unk8->unkD8[ImageSpaceEffect__Setup_index], param, 0);
+    m_params.SetAt(0, param);
     SetEffectParamAt(0, 1, 0);
 }
 
-extern float g_f_01013974;
-extern float g_f_012023e0;
+extern float g_f_kFloat_1000_01013974;
+extern float g_fShaderRangeDivisor_012023e0;
 
 
 struct S_EffectArray
@@ -225,7 +226,7 @@ struct ImageSpaceEffect
     ImageSpaceEffect();
 };
 
-struct S_00b5a590_Matrix
+struct RadialShaderRow_Matrix
 {
     // The game's vectors are packed at four-byte boundaries; the shared
     // SIMD type requires sixteen-byte alignment when stored as a member.
@@ -233,12 +234,12 @@ struct S_00b5a590_Matrix
     float m_40;
     int unk44;
 
-    S_00b5a590_Matrix()
+    RadialShaderRow_Matrix()
     {
-        RadialShaderRow_00b5a590& m_00 = *reinterpret_cast<RadialShaderRow_00b5a590*>(m_vectors);
-        RadialShaderRow_00b5a590& m_10 = *reinterpret_cast<RadialShaderRow_00b5a590*>(m_vectors + 4);
-        RadialShaderRow_00b5a590& m_20 = *reinterpret_cast<RadialShaderRow_00b5a590*>(m_vectors + 8);
-        RadialShaderRow_00b5a590& m_30 = *reinterpret_cast<RadialShaderRow_00b5a590*>(m_vectors + 12);
+        RadialShaderRow_RadialShaderRow& m_00 = *reinterpret_cast<RadialShaderRow_RadialShaderRow*>(m_vectors);
+        RadialShaderRow_RadialShaderRow& m_10 = *reinterpret_cast<RadialShaderRow_RadialShaderRow*>(m_vectors + 4);
+        RadialShaderRow_RadialShaderRow& m_20 = *reinterpret_cast<RadialShaderRow_RadialShaderRow*>(m_vectors + 8);
+        RadialShaderRow_RadialShaderRow& m_30 = *reinterpret_cast<RadialShaderRow_RadialShaderRow*>(m_vectors + 12);
         float zero = 0.0f;
         m_00.x = zero;
         m_00.y = zero;
@@ -259,23 +260,23 @@ struct S_00b5a590_Matrix
     }
 };
 
-struct FUN_00b5a590 : ImageSpaceEffect
+struct RadialShaderRow_Class : ImageSpaceEffect
 {
     int unk58;
-    S_00b5a590_Matrix m_5c;
+    RadialShaderRow_Matrix m_5c;
     ImageSpaceTexture m_texA4;
     ImageSpaceTexture m_texB4[2];
 
-    FUN_00b5a590();
-    ~FUN_00b5a590();
+    RadialShaderRow_Class();
+    ~RadialShaderRow_Class();
 };
 
 // @fnv 0x00b5a590
-FUN_00b5a590::FUN_00b5a590()
+RadialShaderRow_Class::RadialShaderRow_Class()
 {
     pTextures.SetSize(4);
 
-    float values[4] = {1.0f, g_f_01013974, 0.0f, g_f_012023e0};
+    float values[4] = {1.0f, g_f_kFloat_1000_01013974, 0.0f, g_fShaderRangeDivisor_012023e0};
     memcpy(m_5c.m_vectors + 8, values, sizeof(values));
     values[0] = 0.0f;
     values[1] = 1.0f;
@@ -286,10 +287,10 @@ FUN_00b5a590::FUN_00b5a590()
     unk58 = 0;
 }
 
-extern float DAT_0101e2bc;
-extern float DAT_01013974;
-extern float DAT_01013d84;
-extern float DAT_012023e0;
+extern float kFloat_0p1_0101e2bc;
+extern float kFloat_1000_01013974;
+extern float kFloat_500_01013d84;
+extern float g_fShaderRangeDivisor;
 
 struct ParamAccessor
 {
@@ -300,44 +301,44 @@ struct ParamAccessor
     char byte56;
 };
 
-struct FUN_00b5a720_cls : S_00b5a4a0
+struct ImageSpaceEffectDepthRadialBlur : ImageSpaceEffect_View
 {
-    void FUN_00ba3ba0(int a, int b, int c, int d, int e, int f, int g);
-    void ImageSpaceEffectDepthRadialBlur_Setup(S_00b5a4a0_Src* apManager, int apParam);
+    void SetThreeInputs(int a, int b, int c, int d, int e, int f, int g);
+    void ImageSpaceEffectDepthRadialBlur_Setup(ImageSpaceEffect__Setup_Src* apManager, int apParam);
 };
 
 // Initializes two texture parameters from src, sets their values and flags, and registers them in m_params.
 // @fnv 0x00b5a720
-// src: XBOX_PDB 0x00b5a720
+// src: XBOX_RETAIL_PDB 0x00b5a720
 // pdb: ImageSpaceEffectDepthRadialBlur::Setup | ImageSpaceEffectRadialBlur.obj | retail, upstream name already matches, high
 // pdb params: apManager, apParam
 // pdb locals: pparam
-void FUN_00b5a720_cls::ImageSpaceEffectDepthRadialBlur_Setup(S_00b5a4a0_Src* apManager, int apParam)
+void ImageSpaceEffectDepthRadialBlur::ImageSpaceEffectDepthRadialBlur_Setup(ImageSpaceEffect__Setup_Src* apManager, int apParam)
 {
-    S_00b5a4a0_Param* p;
+    ImageSpaceShaderParam_Param* p;
 
     SetTextureArraySize(2);
 
-    p = new S_00b5a4a0_Param();
-    p->FUN_00b8ab10(0, 2);
-    p->FUN_00b8a790(0, DAT_0101e2bc, 0.0f, 0.0f, 0.0f);
+    p = new ImageSpaceShaderParam_Param();
+    p->InitConstantMap(0, 2);
+    p->SetShaderConstantVector4(0, kFloat_0p1_0101e2bc, 0.0f, 0.0f, 0.0f);
 
-    ImageSpaceTexture* tex = apManager->unk8->unkD8[g_00b5a4a0_index];
-    FUN_00ba3c70(0, tex, p, 2);
+    ImageSpaceTexture* tex = apManager->unk8->unkD8[ImageSpaceEffect__Setup_index];
+    SetEffect(0, tex, p, 2);
 
-    m_params.FUN_00ba3aa0(0, p);
+    m_params.SetAt(0, p);
     SetEffectParamAt(0, 1, 1);
 
-    p = new S_00b5a4a0_Param();
-    p->FUN_00b8ab10(0, 3);
-    p->FUN_00b8a790(0, 1.0f, DAT_01013974, DAT_01013d84, DAT_012023e0);
+    p = new ImageSpaceShaderParam_Param();
+    p->InitConstantMap(0, 3);
+    p->SetShaderConstantVector4(0, 1.0f, kFloat_1000_01013974, kFloat_500_01013d84, g_fShaderRangeDivisor);
 
     ((ParamAccessor*)p)->byte56 = 0;
-    m_params.FUN_00ba3aa0(1, p);
+    m_params.SetAt(1, p);
 
-    FUN_00ba3ba0(1, 1, 2, 3, 0, 1, 0);
+    SetThreeInputs(1, 1, 2, 3, 0, 1, 0);
 
-    FUN_00ba3c70(1, reinterpret_cast<ImageSpaceTexture*>(apManager->unk8->unkCC), p, 0);
+    SetEffect(1, reinterpret_cast<ImageSpaceTexture*>(apManager->unk8->unkCC), p, 0);
     if (0)
-        m_params.FUN_00ba3aa0(0, p);
+        m_params.SetAt(0, p);
 }

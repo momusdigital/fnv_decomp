@@ -1,4 +1,4 @@
-extern unsigned int DAT_011f42a0;
+extern unsigned int g_kPropertyLock;
 
 #include "../../../../include/NiTStringPointerMap.h"
 // gamebryo2.2/corelibs/nimain/nigeometry.cpp: NiGeometry, NiAVObject and dependencies (23 functions)
@@ -87,8 +87,8 @@ class NiPropertyNode
         return value;
     }
 };
-extern unsigned int DAT_011f42a4;
-extern unsigned int DAT_011f42a0;
+extern unsigned int g_uiDebugTextLockDepth;
+extern unsigned int g_kPropertyLock;
 #include "../../../../include/RecursiveSpinLock.h"
 #include "../../../../include/NiTStringPointerMap.h"
 class ShaderBufferRecord;
@@ -99,15 +99,15 @@ class CloningProcess
 };
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
-extern NiBound DAT_011f4288;
+extern NiBound g_defaultBound;
 inline const NiBound& NiGeometry::GetBoundingVolume() const
 {
     if (m_kWorldBound) return *(NiBound*)m_kWorldBound;
-    return DAT_011f4288;
+    return g_defaultBound;
 }
 inline const NiBound& __fastcall PreviousBound(NiBound* b)
 {
-    return b ? *b : DAT_011f4288;
+    return b ? *b : g_defaultBound;
 }
 inline bool BoundFlag(unsigned int bits, unsigned int shift)
 {
@@ -115,7 +115,7 @@ inline bool BoundFlag(unsigned int bits, unsigned int shift)
 }
 inline NiBound CopyWorldBound(NiBound* b)
 {
-    return b ? *b : DAT_011f4288;
+    return b ? *b : g_defaultBound;
 }
 extern MemoryManager g_memoryManager;
 class NiLODNode;
@@ -137,7 +137,7 @@ inline bool NiIsExactKindOf(const NiRTTI* type, NiD3DShaderInterface* object)
 {
     return object ? object->IsExactKindOf(type) : false;
 }
-extern NiRTTI DAT_011f5d08;
+extern NiRTTI NiShader_ms_RTTI;
 class MagicItem;
 class NiController
 {
@@ -195,6 +195,7 @@ struct NiGeometryProperties
 };
 
 // @fnv 0x00a89ab0
+// src: XBOX_RETAIL_PDB 0x00a89ab0
 // pdb: NiPropertyState::NiPropertyState | NiPropertyState.obj | retail, call graph, medium
 NiGeometry* NiGeometry::CopyMemberData()
 {
@@ -211,6 +212,7 @@ NiGeometry* NiGeometry::CopyMemberData()
 }
 
 // @fnv 0x00a7fd90
+// src: XBOX_DEBUG_PDB 0x00a7fd90
 // pdb: NiGeometry::OnVisible | NiGeometry.obj | debug, upstream name already matches, high
 // pdb params: kCuller
 void NiGeometry::OnVisible(NiCullingProcess& kCuller)
@@ -219,6 +221,7 @@ void NiGeometry::OnVisible(NiCullingProcess& kCuller)
 }
 
 // @fnv 0x00a80b50
+// src: XBOX_RETAIL_PDB 0x00a80b50
 // pdb: NiGeometry::LinkObject | NiGeometry.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiGeometry::LinkObject(NiStream& kStream)
@@ -260,13 +263,14 @@ void NiGeometry::ReplaceModelData(NiGeometryData* data)
 }
 
 // @fnv 0x00a80820
+// src: XBOX_RETAIL_PDB 0x00a80820
 // pdb: NiGeometry::UpdatePropertiesDownward | NiGeometry.obj | retail, call graph (shared callers), high
 // pdb params: pkParentState
 // pdb locals: kPos
 void NiGeometry::UpdatePropertiesDownwardPass(NiPropertyState* pkParentState)
 {
     NiAVObject::UpdatePropertiesDownwardPass(pkParentState);
-    ((RecursiveSpinLock*)&DAT_011f42a0)->Lock(0);
+    ((RecursiveSpinLock*)&g_kPropertyLock)->Lock(0);
     NiPropertyState* propertyState = (NiPropertyState*)((char*)this + 0x9c);
     *propertyState = *pkParentState;
     NiPropertyNode* node = *(NiPropertyNode**)((char*)this + 0x24);
@@ -276,8 +280,8 @@ void NiGeometry::UpdatePropertiesDownwardPass(NiPropertyState* pkParentState)
         if (property && property->GetType() <= 7)
             (*(NiPointer<NiProperty>*)&((NiPropertyState*)((char*)this + 0x9c))->m_aspProps[property->GetType()]) = property;
     }
-    if (--DAT_011f42a4 == 0)
-        DAT_011f42a0 = 0;
+    if (--g_uiDebugTextLockDepth == 0)
+        g_kPropertyLock = 0;
     SetMaterialNeedsUpdate(true);
 }
 
@@ -299,6 +303,7 @@ void NiAVObject::CopyMembers_00a5ac90(NiAVObject* dest, CloningProcess& process)
 
 // Copies the previous world bound, and if flags 19/13 conditions or a zero radius apply, allocates or updates m_kWorldBound and refreshes the flag bit 22.
 // @fnv 0x00a80710
+// src: XBOX_RETAIL_PDB 0x00a80710
 // pdb: NiGeometry::UpdateWorldBound | NiGeometry.obj | retail, upstream name already matches, high
 // pdb locals: oldBound
 void NiGeometry::UpdateWorldBound()
@@ -345,6 +350,7 @@ void NiGeometry::UpdateWorldBound()
 }
 
 // @fnv 0x00a80a10
+// src: XBOX_RETAIL_PDB 0x00a80a10
 // pdb: NiGeometry::ProcessClone | NiGeometry.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: bCloned, pkClone, pkGeom, pkShader
@@ -369,7 +375,7 @@ void NiGeometry::ProcessClone(CloningProcess& kCloning)
     NiD3DShaderInterface* shader = 0;
     if ((unsigned int)m_spShader != (unsigned int)shader)
     {
-        unsigned char exactType = NiIsExactKindOf(&DAT_011f5d08, (NiD3DShaderInterface*)m_spShader);
+        unsigned char exactType = NiIsExactKindOf(&NiShader_ms_RTTI, (NiD3DShaderInterface*)m_spShader);
         if (exactType != (unsigned char)(unsigned int)shader)
         {
             // The original allocation is the size of NiShader (0x14).
@@ -387,10 +393,10 @@ void NiGeometry::ProcessClone(CloningProcess& kCloning)
         {
             geometryClone->m_spShader = m_spShader;
             m_spShader->SetupGeometry(geometryClone);
-            ((RecursiveSpinLock*)&DAT_011f42a0)->Lock((const char*)shader);
+            ((RecursiveSpinLock*)&g_kPropertyLock)->Lock((const char*)shader);
             geometryClone->UpdatePropertiesDownwardPass((NiPropertyState*)((char*)this + 0x9c));
-            if (--DAT_011f42a4 == 0)
-                DAT_011f42a0 = (unsigned int)shader;
+            if (--g_uiDebugTextLockDepth == 0)
+                g_kPropertyLock = (unsigned int)shader;
         }
     }
 }
@@ -415,6 +421,7 @@ struct DummyController
 
 // Stores a pointer to this object's offset 0x9c into the renderer and, if the controller at this+0xc exists, runs its pre-display iterate.
 // @fnv 0x00a80610
+// src: XBOX_DEBUG_PDB 0x00a80610
 // pdb: NiGeometry::RenderImmediate | NiGeometry.obj | debug, upstream name already matches, high
 // pdb params: pkRenderer
 void NiGeometry::RenderImmediate(NiRenderer* pkRenderer)
@@ -463,8 +470,9 @@ struct blob16
 };
 
 
-// Calls FUN_00a5a450, then if the field at offset 0xbc is nonzero sets flags 4 and 2 at 0x30, sets *bSelectiveUpdate true and *bRigid false.
+// Calls SetSelectiveUpdateFlags, then if the field at offset 0xbc is nonzero sets flags 4 and 2 at 0x30, sets *bSelectiveUpdate true and *bRigid false.
 // @fnv 0x00a808f0
+// src: XBOX_RETAIL_PDB 0x00a808f0
 // pdb: NiGeometry::SetSelectiveUpdateFlags | NiGeometry.obj | retail, upstream name already matches, high
 // pdb params: bSelectiveUpdate, bSelectiveUpdateTransforms, bRigid
 void NiGeometry::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpdateTransforms,
@@ -517,7 +525,7 @@ class NiTriShape;
 class NiTriStrips;
 class NiUnsharedGeometryGroup;
 class NiUpdateData;
-namespace fnv_00a80930 {
+namespace fnv_CalculateConsistency {
 struct FourComponentFloatVector;
 struct GeometryDeviceType;
 struct Direct3DDeviceInterface;
@@ -621,15 +629,16 @@ struct SkinView
 };
 // Scans the controller list and skin partition, then passes a consistency flag (0x4000 or 0) to the object at offset 0xb8.
 // @fnv 0x00a80930
+// src: XBOX_RETAIL_PDB 0x00a80930
 // pdb: NiGeometry::CalculateConsistency | NiGeometry.obj | retail, upstream name already matches, high
 // pdb params: bTool
 // pdb locals: eConsistency, pkController, pkSkin, pkRenderer
-} // namespace fnv_00a80930
+} // namespace fnv_CalculateConsistency
 
 void NiGeometry::CalculateConsistency(bool bTool)
 {
     int eConsistency = 0x4000;
-    fnv_00a80930::TimeCtrlView* pkController = *(fnv_00a80930::TimeCtrlView**)((char*)this + 0xc);
+    fnv_CalculateConsistency::TimeCtrlView* pkController = *(fnv_CalculateConsistency::TimeCtrlView**)((char*)this + 0xc);
     while (pkController)
     {
         if (pkController->IsTargetCtrl())
@@ -639,7 +648,7 @@ void NiGeometry::CalculateConsistency(bool bTool)
         }
         pkController = pkController->next;
     }
-    fnv_00a80930::SkinView* pkSkin = *(fnv_00a80930::SkinView**)((char*)this + 0xbc);
+    fnv_CalculateConsistency::SkinView* pkSkin = *(fnv_CalculateConsistency::SkinView**)((char*)this + 0xbc);
     if (pkSkin)
     {
         if (bTool)
@@ -664,11 +673,12 @@ void NiGeometry::CalculateConsistency(bool bTool)
 
 // Registers the model data and skin instance after registering the geometry.
 // @fnv 0x00a80430
+// src: XBOX_RETAIL_PDB 0x00a80430
 // pdb: NiGeometry::RegisterStreamables | NiGeometry.obj | retail, upstream name already matches, high
 // pdb params: kStream
 bool NiGeometry::RegisterStreamables(NiStream& kStream)
 {
-    if (!FUN_00a59f00(kStream))
+    if (!NiAVObject_RegisterStreamables(kStream))
         return false;
     m_spModelData.m_pObject->RegisterStreamables(kStream);
     NiObject* pSecondRegObj = (NiObject*)m_spSkinInstance.m_pObject;
@@ -678,15 +688,16 @@ bool NiGeometry::RegisterStreamables(NiStream& kStream)
 }
 
 
-extern const char* const g_011f4a48_arg1;
+extern const char* const NiLines_ms_RTTI_arg1;
 
 // @fnv 0x00a80530
 const NiRTTI* NiGeometry::GetRTTI() const
 {
-    return (const NiRTTI*)&g_011f4a48_arg1;
+    return (const NiRTTI*)&NiLines_ms_RTTI_arg1;
 }
 
 // @fnv 0x00a809b0
+// src: XBOX_RETAIL_PDB 0x00a809b0
 // pdb: NiGeometry::PurgeRendererData | NiGeometry.obj | retail, upstream name already matches, high
 // pdb params: apkRenderer
 // pdb locals: pkRenderer
@@ -705,6 +716,7 @@ void NiGeometry::PurgeRendererData(NiRenderer* apkRenderer)
 }
 
 // @fnv 0x00a7ff60
+// src: XBOX_DEBUG_PDB 0x00a7ff60
 // pdb: NiGeometry::CalculateNormals | NiGeometry.obj | debug, upstream name already matches, high
 
 void NiGeometry::CalculateNormals()
@@ -714,13 +726,14 @@ void NiGeometry::CalculateNormals()
 
 
 // @fnv 0x00a80470
+// src: XBOX_RETAIL_PDB 0x00a80470
 // pdb: NiGeometry::IsEqual | NiGeometry.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkGeom
 bool NiGeometry::IsEqual(NiObject* pkObject) const
 {
     NiGeometry* apData = (NiGeometry*)pkObject;
-    if (!const_cast<NiGeometry*>(this)->FUN_00a5a260(apData))  // NiAVObject::IsEqual
+    if (!const_cast<NiGeometry*>(this)->NiAVObject_IsEqual(apData))  // NiAVObject::IsEqual
         return false;
 
     const NiObject* thisBC = (const NiObject*)m_spSkinInstance.m_pObject;
@@ -743,7 +756,7 @@ bool NiGeometry::IsEqual(NiObject* pkObject) const
     return bResult;
 }
 
-extern const char* DAT_011f4acc;
+extern const char* NiGeometry_ms_RTTI;
 char* NiViewerStrings_NiGetViewerString_Title(const char*);
 char* NiGetViewerString_00a7d5a0(const char*, const void*);
 char* NiGetViewerString_00a7d5e0(const char*, const char*);
@@ -753,14 +766,14 @@ struct ViewerStrings
     void* vtable;
     char** entries;
     unsigned short capacity, count, effectiveSize, growBy;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char*&);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int);
+    void SetAt_0096ae90(unsigned int, char*&);
     void Add(char* text)
     {
         unsigned int index = count;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
-        FUN_0096ae90(index, text);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(index + growBy);
+        SetAt_0096ae90(index, text);
     }
 };
 struct SkinPartition
@@ -779,13 +792,14 @@ struct SkinInstanceInfo : NiObject
     SkinPartition* partition;
 };
 // @fnv 0x00a80e70
+// src: XBOX_RETAIL_PDB 0x00a80e70
 // pdb: NiGeometry::GetViewerStrings | NiGeometry.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiGeometry::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     ViewerStrings* strings = (ViewerStrings*)pkStrings;
-    FUN_00a5ad00(strings);
-    strings->Add(NiViewerStrings_NiGetViewerString_Title(DAT_011f4acc));
+    NiAVObject_GetViewerStrings(strings);
+    strings->Add(NiViewerStrings_NiGetViewerString_Title(NiGeometry_ms_RTTI));
     strings->Add(NiGetViewerString_00a7d5a0("GeomData", static_cast<NiGeometryData*>(m_spModelData)));
     NiD3DShaderInterface* shader = (NiD3DShaderInterface*)m_spShader;
     if (shader)
@@ -1000,6 +1014,7 @@ struct GeomStream
 
 
 // @fnv 0x00a80bf0
+// src: XBOX_RETAIL_PDB 0x00a80bf0
 // pdb: NiGeometry::LoadBinary | NiGeometry.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: m_uiActiveMaterial_notused, uiNumMaterials, i, uiMaterialExtraData, kName, bShader, kShaderName, uiImplementation, bDefaultMaterialDirtyFlag
@@ -1063,6 +1078,7 @@ template <class T> inline void SaveBinaryValue(NiBinaryStream* stream, T& value)
 }
 
 // @fnv 0x00a80db0
+// src: XBOX_RETAIL_PDB 0x00a80db0
 // pdb: NiGeometry::SaveBinary | NiGeometry.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bDefaultMaterialDirtyFlag, uiNumMaterials
@@ -1089,7 +1105,7 @@ class NiObjectNET_stub
 };
 
 // @fnv 0x00a7fdc0
-// src: XBOX_PDB 0x00a7fdc0
+// src: XBOX_DEBUG_PDB 0x00a7fdc0
 // pdb: NiGeometry::PostLinkObject | NiGeometry.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiObjectNET_stub::NiGeometry_PostLinkObject(int kStream)
@@ -1098,6 +1114,7 @@ void NiObjectNET_stub::NiGeometry_PostLinkObject(int kStream)
 }
 
 // @fnv 0x00a804e0
+// src: XBOX_RETAIL_PDB 0x00a804e0
 // pdb: NiGeometry::NiGeometry | NiGeometry.obj | retail, call graph (shared callers), high
 // pdb params: pkModelData
 NiGeometry::NiGeometry(NiGeometryData* pkModelData) : m_spModelData(pkModelData)
@@ -1116,68 +1133,69 @@ struct WideProduct
         return a * b;
     }
 };
-struct S00a7ff70_P3
+struct NiGeometry_P3
 {
     float x, y, z;
-    S00a7ff70_P3()
+    NiGeometry_P3()
     {}
-    S00a7ff70_P3(float fx, float fy, float afDepth) : x(fx), y(fy), z(afDepth)
+    NiGeometry_P3(float fx, float fy, float afDepth) : x(fx), y(fy), z(afDepth)
     {}
-    S00a7ff70_P3 operator+(const S00a7ff70_P3& p) const
+    NiGeometry_P3 operator+(const NiGeometry_P3& p) const
     {
-        return S00a7ff70_P3(x + p.x, y + p.y, z + p.z);
+        return NiGeometry_P3(x + p.x, y + p.y, z + p.z);
     }
-    S00a7ff70_P3 operator-(const S00a7ff70_P3& p) const
+    NiGeometry_P3 operator-(const NiGeometry_P3& p) const
     {
-        return S00a7ff70_P3(x - p.x, y - p.y, z - p.z);
+        return NiGeometry_P3(x - p.x, y - p.y, z - p.z);
     }
-    S00a7ff70_P3 operator/(float s) const
+    NiGeometry_P3 operator/(float s) const
     {
         float inv = 1.0f / s;
-        return S00a7ff70_P3(inv * x, inv * y, inv * z);
+        return NiGeometry_P3(inv * x, inv * y, inv * z);
     }
 };
 struct GeometryMatrix
 {
     float m_afEntries[3][3];
-    GeometryMatrix FUN_0043f8d0(const GeometryMatrix& o) const;
-    GeometryMatrix FUN_00a588a0(const GeometryMatrix& o) const;
-    bool FUN_004b46a0(GeometryMatrix& inv) const;
-    S00a7ff70_P3 operator*(const S00a7ff70_P3& p) const
+    GeometryMatrix Multiply_0043f8d0(const GeometryMatrix& o) const;
+    GeometryMatrix TransposeTimes(const GeometryMatrix& o) const;
+    bool NiMatrix3_Inverse(GeometryMatrix& inv) const;
+    NiGeometry_P3 operator*(const NiGeometry_P3& p) const
     {
-        return S00a7ff70_P3(m_afEntries[0][0] * p.x + m_afEntries[0][1] * p.y + m_afEntries[0][2] * p.z,
+        return NiGeometry_P3(m_afEntries[0][0] * p.x + m_afEntries[0][1] * p.y + m_afEntries[0][2] * p.z,
                             m_afEntries[1][0] * p.x + m_afEntries[1][1] * p.y + m_afEntries[1][2] * p.z,
                             m_afEntries[2][0] * p.x + m_afEntries[2][1] * p.y + m_afEntries[2][2] * p.z);
     }
-    S00a7ff70_P3 FirstProduct(const S00a7ff70_P3& p) const
+    NiGeometry_P3 FirstProduct(const NiGeometry_P3& p) const
     {
-        return S00a7ff70_P3(m_afEntries[0][0] * p.x + m_afEntries[0][1] * p.y + WideProduct(m_afEntries[0][2], p.z),
+        return NiGeometry_P3(m_afEntries[0][0] * p.x + m_afEntries[0][1] * p.y + WideProduct(m_afEntries[0][2], p.z),
                             WideProduct(m_afEntries[1][0], p.x) + m_afEntries[1][1] * p.y + m_afEntries[1][2] * p.z,
                             WideProduct(m_afEntries[2][0], p.x) + m_afEntries[2][1] * p.y + m_afEntries[2][2] * p.z);
     }
 };
-inline S00a7ff70_P3 operator*(const S00a7ff70_P3& p, const GeometryMatrix& m)
+inline NiGeometry_P3 operator*(const NiGeometry_P3& p, const GeometryMatrix& m)
 {
-    return S00a7ff70_P3(m.m_afEntries[0][0] * p.x + m.m_afEntries[1][0] * p.y + m.m_afEntries[2][0] * p.z,
+    return NiGeometry_P3(m.m_afEntries[0][0] * p.x + m.m_afEntries[1][0] * p.y + m.m_afEntries[2][0] * p.z,
                         m.m_afEntries[0][1] * p.x + m.m_afEntries[1][1] * p.y + m.m_afEntries[2][1] * p.z,
                         m.m_afEntries[0][2] * p.x + m.m_afEntries[1][2] * p.y + m.m_afEntries[2][2] * p.z);
 }
 // Updates the vertices, normals, and model bound using the supplied transform.
 // @fnv 0x00a7ff70
+// src: XBOX_RETAIL_PDB 0x00a7ff70
 // pdb: NiGeometry::ApplyTransform | NiGeometry.obj | retail, upstream name already matches, high
 // pdb params: kMat, kTrn, bOnLeft
 // pdb locals: pkNormal, pkVertex, i, usVertices, kM1, kT1, kInvM1, kInvMat
 void NiGeometry::ApplyTransform(const NiMatrix3& kMat, const NiPoint3& kTrn, bool bOnLeft)
 {
     unsigned short usVertices = m_spModelData.m_pObject->GetVertexCount();
-    S00a7ff70_P3* pkVertex = (S00a7ff70_P3*)m_spModelData.m_pObject->m_pkVertex;
-    S00a7ff70_P3* pkNormal = (S00a7ff70_P3*)m_spModelData.m_pObject->m_pkNormal;
+    NiGeometry_P3* pkVertex = (NiGeometry_P3*)m_spModelData.m_pObject->m_pkVertex;
+    NiGeometry_P3* pkNormal = (NiGeometry_P3*)m_spModelData.m_pObject->m_pkNormal;
     unsigned short i;
     if (bOnLeft)
     {
-        const GeometryMatrix& kRot = ((const GeometryMatrix&)m_kLocal.m_Rotate).FUN_00a588a0((*(const GeometryMatrix*)&kMat).FUN_0043f8d0((const GeometryMatrix&)m_kLocal.m_Rotate));
-        S00a7ff70_P3 kTrans =
-            (((*(const S00a7ff70_P3*)&kTrn) + (*(const GeometryMatrix*)&kMat) * (*(const S00a7ff70_P3*)&m_kLocal.m_Translate) - (*(const S00a7ff70_P3*)&m_kLocal.m_Translate)) * (const GeometryMatrix&)m_kLocal.m_Rotate) /
+        const GeometryMatrix& kRot = ((const GeometryMatrix&)m_kLocal.m_Rotate).TransposeTimes((*(const GeometryMatrix*)&kMat).Multiply_0043f8d0((const GeometryMatrix&)m_kLocal.m_Rotate));
+        NiGeometry_P3 kTrans =
+            (((*(const NiGeometry_P3*)&kTrn) + (*(const GeometryMatrix*)&kMat) * (*(const NiGeometry_P3*)&m_kLocal.m_Translate) - (*(const NiGeometry_P3*)&m_kLocal.m_Translate)) * (const GeometryMatrix&)m_kLocal.m_Rotate) /
             m_kLocal.m_fScale;
         if (pkVertex)
         {
@@ -1187,7 +1205,7 @@ void NiGeometry::ApplyTransform(const NiMatrix3& kMat, const NiPoint3& kTrn, boo
         if (pkNormal)
         {
             GeometryMatrix kInv;
-            kRot.FUN_004b46a0(kInv);
+            kRot.NiMatrix3_Inverse(kInv);
             for (i = 0; i < usVertices; i++)
                 pkNormal[i] = pkNormal[i] * kInv;
         }
@@ -1197,12 +1215,12 @@ void NiGeometry::ApplyTransform(const NiMatrix3& kMat, const NiPoint3& kTrn, boo
         if (pkVertex)
         {
             for (i = 0; i < usVertices; i++)
-                pkVertex[i] = (*(const GeometryMatrix*)&kMat) * pkVertex[i] + (*(const S00a7ff70_P3*)&kTrn);
+                pkVertex[i] = (*(const GeometryMatrix*)&kMat) * pkVertex[i] + (*(const NiGeometry_P3*)&kTrn);
         }
         if (pkNormal)
         {
             GeometryMatrix kInv;
-            (*(const GeometryMatrix*)&kMat).FUN_004b46a0(kInv);
+            (*(const GeometryMatrix*)&kMat).NiMatrix3_Inverse(kInv);
             for (i = 0; i < usVertices; i++)
                 pkNormal[i] = pkNormal[i] * kInv;
         }

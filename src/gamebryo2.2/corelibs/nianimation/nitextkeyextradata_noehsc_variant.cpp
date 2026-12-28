@@ -6,7 +6,7 @@
 #include "../../../../include/NiStringsExtraData.h"
 #include "../../../../include/NiTextKeyExtraData.h"
 
-extern void* g_011f3f28;
+extern void* g_kNiTextKeyExtraDataRTTI;
 
 struct DynamicMemoryAllocator
 {
@@ -31,7 +31,7 @@ class TimedTextEntry
         return m_kText;
     }
     void NiTextKey_SetText(const NiFixedString& kText);
-    void __thiscall FUN_00a578d0(NiStream& stream);
+    void __thiscall LoadBinary(NiStream& stream);
 };
 
 inline bool IsExactTextKeyKind(const NiRTTI* pkRTTI, const NiExtraData* pkObject)
@@ -51,7 +51,7 @@ void __fastcall NiTextKeyExtraData_CopyMembers(NiTextKeyExtraData* self, void*, 
 {
     self->NiExtraData::CopyMembers_00a7b330(pkDest, kCloning);
     pkDest->m_uiNumKeys = self->m_uiNumKeys;
-    if (self->m_uiNumKeys > 0 && IsExactTextKeyKind((const NiRTTI*)&g_011f3f28, self))
+    if (self->m_uiNumKeys > 0 && IsExactTextKeyKind((const NiRTTI*)&g_kNiTextKeyExtraDataRTTI, self))
     {
         pkDest->m_pKeys = new TimedTextEntry[self->m_uiNumKeys];
         for (unsigned int i = 0; i < self->m_uiNumKeys; i++)
@@ -75,6 +75,7 @@ struct BsStream
 };
 
 // @fnv 0x00a46e00
+// src: XBOX_RETAIL_PDB 0x00a46e00
 // pdb: NiTextKeyExtraData::LoadBinary | NiTextKeyExtraData.obj | retail, object-file gap fill, high
 // pdb params: stream
 // pdb locals: uiCount, pTextKeys, uiI
@@ -94,7 +95,7 @@ void __fastcall LoadTextKeys(NiTextKeyExtraData* self, void*, NiStream& stream)
         TimedTextEntry* keys = new TimedTextEntry[uiNumKeys];
         for (unsigned int i = 0; i < uiNumKeys; i++)
         {
-            keys[i].FUN_00a578d0(stream);
+            keys[i].LoadBinary(stream);
         }
         self->m_uiNumKeys = uiNumKeys;
         self->m_pKeys = keys;

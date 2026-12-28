@@ -47,14 +47,14 @@ class hkpVelocityConstraintMotor : public hkpLimitedForceConstraintMotor
           m_useVelocityTargetFromConstraintTargets(o.m_useVelocityTargetFromConstraintTargets)
     {}
 
-    hkpVelocityConstraintMotor* clone_00d861c0() const;
+    hkpVelocityConstraintMotor* clone() const;
 };
 
 // Allocates a chunk from the thread memory router and constructs a copy of this motor in it.
 // @fnv 0x00d861c0
-// src: HAVOK_LIB 0x00d861c0
+// src: XBOX_RETAIL_PDB 0x00d861c0
 // pdb: hkpVelocityConstraintMotor::clone | hkpVelocityConstraintMotor.obj | retail, vtable slot, high
-hkpVelocityConstraintMotor* hkpVelocityConstraintMotor::clone_00d861c0() const
+hkpVelocityConstraintMotor* hkpVelocityConstraintMotor::clone() const
 {
     return new hkpVelocityConstraintMotor(*this);
 }

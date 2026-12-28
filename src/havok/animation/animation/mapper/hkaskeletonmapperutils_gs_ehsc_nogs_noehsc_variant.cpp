@@ -39,9 +39,9 @@ struct hkaSkeletonMapperDataSimpleMapping
     short m_sBoneB;
     MapperQsTransform transform;
 };
-extern hkError* DAT_01268360;
+extern hkError* s_instance_01268360;
 // @fnv 0x00ce5840
-// src: HAVOK_LIB 0x00ce5840
+// src: XBOX_RETAIL_PDB 0x00ce5840
 // pdb: hkaSkeletonMapperUtils::lockTranslationsAutomatically | hkaSkeletonMapperUtils.obj | retail, string-set bridge, high
 // pdb params: mapperData
 // pdb locals: assertBuf, ostr, reportBuf
@@ -74,7 +74,7 @@ int __cdecl hkaSkeletonMapperUtils_lockTranslationsAutomatically(hkaSkeletonMapp
                     char buf[512];
                     hkOstream os(buf, 512);
                     os << "Invalid mapping - cannot lock translation based on it";
-                    DAT_01268360->message(1, 0xabba782a, buf, ".\\Mapper\\hkaSkeletonMapperUtils.cpp", 767);
+                    s_instance_01268360->message(1, 0xabba782a, buf, ".\\Mapper\\hkaSkeletonMapperUtils.cpp", 767);
                     return 1;
                 }
             }
@@ -91,15 +91,15 @@ found:
         char buf[512];
         hkOstream os(buf, 512);
         os << "Invalid mapping - cannot lock translations based on it";
-        DAT_01268360->message(1, 0xabba782a, buf, ".\\Mapper\\hkaSkeletonMapperUtils.cpp", 776);
+        s_instance_01268360->message(1, 0xabba782a, buf, ".\\Mapper\\hkaSkeletonMapperUtils.cpp", 776);
         return 1;
     }
-    DAT_01268360->beginSection(0x87e5654e, "lockTranslationsAutomatically");
+    s_instance_01268360->beginSection(0x87e5654e, "lockTranslationsAutomatically");
     {
         char buf[512];
         hkOstream os(buf, 512);
         os << "Locking translations in skeleton " << skelA->m_name << " from bone " << GetElement(skelA->m_bones, rootA).m_name;
-        DAT_01268360->message(0, -1, buf, ".\\Mapper\\hkaSkeletonMapperUtils.cpp", 784);
+        s_instance_01268360->message(0, -1, buf, ".\\Mapper\\hkaSkeletonMapperUtils.cpp", 784);
     }
     for (int i = 0; i < skelA->m_bones.m_iElementCount; ++i)
     {
@@ -109,12 +109,12 @@ found:
         char buf[512];
         hkOstream os(buf, 512);
         os << "Locking translations in skeleton " << skelB->m_name << " from bone " << GetElement(skelB->m_bones, rootB).m_name;
-        DAT_01268360->message(0, -1, buf, ".\\Mapper\\hkaSkeletonMapperUtils.cpp", 793);
+        s_instance_01268360->message(0, -1, buf, ".\\Mapper\\hkaSkeletonMapperUtils.cpp", 793);
     }
     for (int i = 0; i < skelB->m_bones.m_iElementCount; ++i)
     {
         GetElement(skelB->m_bones, i).m_bLockTranslation = (i > rootB);
     }
-    DAT_01268360->endSection();
+    s_instance_01268360->endSection();
     return 0;
 }

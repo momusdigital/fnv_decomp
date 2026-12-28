@@ -199,6 +199,7 @@ unsigned char NiBlendInterpolator::AddInterpolatorItem(NiInterpolator* interpola
 
 // Removes the interpolator at index, releases it, recomputes high/next-high priorities and single-interpolator state, and invalidates cached weights.
 // @fnv 0x00a36a90
+// src: XBOX_RETAIL_PDB 0x00a36a90
 // pdb: NiBlendInterpolator::RemoveInterpInfo | NiBlendInterpolator.obj | retail, call graph, high
 // pdb params: ucIndex
 // pdb locals: cPriority, kItem, uc, kTempItem
@@ -265,6 +266,7 @@ void NiBlendInterpolator::RemoveInterpolatorAt(unsigned char ucIndex)
 }
 
 // @fnv 0x00a36e80
+// src: XBOX_RETAIL_PDB 0x00a36e80
 // pdb: NiBlendInterpolator::ProcessClone | NiBlendInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: bCloned, pkClone, pkDest, uc, pkInterpolator, pkClonedInterpolator
@@ -291,11 +293,11 @@ void NiBlendInterpolator::ProcessClone(CloningProcess& kCloning)
     }
 }
 
-extern int DAT_0109697c;
+extern int NiBlendInterpolator_vtable;
 
 extern MemoryManager g_memoryManager;
 
-void __fastcall FUN_00a57010(void* pThis);
+void __fastcall DestroyInterpolator(void* pThis);
 
 struct InterpArrayItem_Temp
 {
@@ -307,12 +309,13 @@ struct InterpArrayItem_Temp
     float f4;
 };
 
-// Sets the vtable pointer, destroys each element of the array at offset 0x14, frees it, then calls FUN_00a57010.
+// Sets the vtable pointer, destroys each element of the array at offset 0x14, frees it, then calls DestroyInterpolator.
 // @fnv 0x00a37170
+// src: XBOX_RETAIL_PDB 0x00a37170
 // pdb: NiBlendInterpolator::~NiBlendInterpolator | NiBlendInterpolator.obj | retail, call graph, medium
 void __fastcall DestroyInterpolatorArray(NiBlendInterpolator* pThis, int)
 {
-    *reinterpret_cast<int**>(pThis) = &DAT_0109697c;
+    *reinterpret_cast<int**>(pThis) = &NiBlendInterpolator_vtable;
     InterpArrayItem_Temp* pArray = *reinterpret_cast<InterpArrayItem_Temp**>(reinterpret_cast<char*>(pThis) + 0x14);
     if (pArray)
     {
@@ -326,15 +329,15 @@ void __fastcall DestroyInterpolatorArray(NiBlendInterpolator* pThis, int)
         }
         g_memoryManager.Deallocate(pAlloc);
     }
-    FUN_00a57010(pThis);
+    DestroyInterpolator(pThis);
 }
 
-struct FUN_00a37260_shell : public NiBlendInterpolator
+struct NiBlendInterpolator_View : public NiBlendInterpolator
 {
     void UpdateNormalizedWeights();
 };
 
-extern double _DAT_010241b0;
+extern double kDouble_m3p40282e38;
 
 struct InterpArrayItem_Layout
 {
@@ -368,9 +371,10 @@ struct NiBlendInterpolator_Layout
 
 // Recomputes per-item normalized blend weights from weights, ease spinners and priorities, applying the weight threshold and optional single-winner selection.
 // @fnv 0x00a37260
+// src: XBOX_DEBUG_PDB 0x00a37260
 // pdb: NiBlendInterpolator::ComputeNormalizedWeights | NiBlendInterpolator.obj | debug, call graph, medium
 // pdb locals: uc, fOneMinusHighEaseSpinner, fTotalSumOfWeights, fOneOverTotalSumOfWeights, fSumOfNormalizedWeights, kItem, fRealWeight, fOneOverSumOfNormalizedWeights, ucHighIndex, fHighest
-void FUN_00a37260_shell::UpdateNormalizedWeights()
+void NiBlendInterpolator_View::UpdateNormalizedWeights()
 {
     NiBlendInterpolator_Layout* pThis = reinterpret_cast<NiBlendInterpolator_Layout*>(this);
 
@@ -394,7 +398,7 @@ void FUN_00a37260_shell::UpdateNormalizedWeights()
 
     unsigned char uc;
 
-    if (pThis->m_fHighSumOfWeights == _DAT_010241b0)
+    if (pThis->m_fHighSumOfWeights == kDouble_m3p40282e38)
     {
         pThis->m_fHighSumOfWeights = 0.0f;
         pThis->m_fNextHighSumOfWeights = 0.0f;
@@ -498,12 +502,12 @@ void FUN_00a37260_shell::UpdateNormalizedWeights()
     }
 }
 
-extern const char* const g_011f371c_arg1;
+extern const char* const NiBlendAccumTransformInterpolator_ms_RTTI_arg1;
 // @fnv 0x00a36960
 // src: COMMUNITY 0x00a36960
 const char* const* __cdecl NiBlendInterpolator_GetRTTI()
 {
-    return &g_011f371c_arg1;
+    return &NiBlendAccumTransformInterpolator_ms_RTTI_arg1;
 }
 
 struct InterpS
@@ -588,7 +592,7 @@ void __fastcall CollapseAllInterps(BlendInterpS* self, int)
     }
 }
 
-namespace fnv_00a36e10 {
+namespace fnv_GuaranteeTimeRange {
 struct InterpS
 {
     virtual void v0();
@@ -663,7 +667,7 @@ struct BlendInterpS : InterpS
     InterpS* m_pSingleInterpolator;
 };
 // @fnv 0x00a36e10
-// src: XBOX_PDB 0x00a36e10
+// src: XBOX_RETAIL_PDB 0x00a36e10
 // pdb: NiBlendInterpolator::GuaranteeTimeRange | NiBlendInterpolator.obj | retail, upstream name already matches, high
 // pdb params: fStartTime, fEndTime
 // pdb locals: uc, kItem
@@ -681,9 +685,9 @@ void __fastcall NiBlendInterpolator_GuaranteeTimeRange(BlendInterpS* self, int, 
             kItem->m_spControllerInterpolator->SetActiveTimeRange(m_fStartTime, m_fMaximumDistance);
     }
 }
-}  // namespace fnv_00a36e10
+}  // namespace fnv_GuaranteeTimeRange
 
-namespace fnv_00a36f80 {
+namespace fnv_RegisterStreamables {
 struct InterpS
 {
     virtual void v0();
@@ -753,7 +757,7 @@ struct BlendInterpS : InterpS
 };
 // Registers the base streamables, then registers each item's interpolator when the flag bit is clear; returns false if the base call fails.
 // @fnv 0x00a36f80
-// src: XBOX_PDB 0x00a36f80
+// src: XBOX_RETAIL_PDB 0x00a36f80
 // pdb: NiBlendInterpolator::RegisterStreamables | NiBlendInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uc
@@ -772,9 +776,9 @@ bool __fastcall NiBlendInterpolator_RegisterStreamables(BlendInterpS* self, int,
     }
     return true;
 }
-}  // namespace fnv_00a36f80
+}  // namespace fnv_RegisterStreamables
 
-namespace fnv_00a36fd0 {
+namespace fnv_IsEqual {
 struct ObjS;
 struct InterpS
 {
@@ -831,7 +835,7 @@ struct BlendS
     bool BSAnimNotes_IsEqual(ObjS* apObject);
 };
 // @fnv 0x00a36fd0
-// src: XBOX_PDB 0x00a36fd0
+// src: XBOX_RETAIL_PDB 0x00a36fd0
 // pdb: NiBlendInterpolator::IsEqual | NiBlendInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: us, pkDest
@@ -865,21 +869,21 @@ bool __fastcall NiBlendInterpolator_IsEqual(BlendS* self, int, ObjS* pkObject)
         return false;
     return true;
 }
-}  // namespace fnv_00a36fd0
+}  // namespace fnv_IsEqual
 
-struct FUN_00a370a0_obj
+struct ConstructInterpArrayItem_Class
 {
     int field0;
 };
 // @fnv 0x00a370a0
-// src: GUESS 0x00a370a0 (confidence: low)
-FUN_00a370a0_obj* __fastcall Object_InitializeFields_00a370a0(FUN_00a370a0_obj* self, int)
+// src: GUESS 0x00a370a0 (confidence: high)
+ConstructInterpArrayItem_Class* __fastcall ConstructInterpArrayItem(ConstructInterpArrayItem_Class* self, int)
 {
     self->field0 = 0;
     return self;
 }
 
-class FUN_00a36f10_cls;
+class NiBlendInterpolator_InterpArrayItem;
 
 class EqPeer
 {
@@ -910,7 +914,7 @@ class EqPeer
     virtual bool v23(EqPeer* other);
 };
 
-class FUN_00a36f10_cls
+class NiBlendInterpolator_InterpArrayItem
 {
   public:
     EqPeer* m_pPeer;
@@ -918,7 +922,7 @@ class FUN_00a36f10_cls
     float m_fB;
     unsigned char m_ucC;
     float m_fD;
-    bool NiBlendInterpolator_InterpArrayItem_IsEqual(FUN_00a36f10_cls* kDest);
+    bool NiBlendInterpolator_InterpArrayItem_IsEqual(NiBlendInterpolator_InterpArrayItem* kDest);
 };
 
 // Compares peer pointers (both null or equal via v23) and the four value fields against another instance, returning true only if all match.
@@ -926,7 +930,7 @@ class FUN_00a36f10_cls
 // src: XBOX_RETAIL_PDB 0x00a36f10
 // pdb: NiBlendInterpolator::InterpArrayItem::IsEqual | NiBlendInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kDest
-bool FUN_00a36f10_cls::NiBlendInterpolator_InterpArrayItem_IsEqual(FUN_00a36f10_cls* kDest)
+bool NiBlendInterpolator_InterpArrayItem::NiBlendInterpolator_InterpArrayItem_IsEqual(NiBlendInterpolator_InterpArrayItem* kDest)
 {
     if (m_pPeer != 0 && kDest->m_pPeer == 0)
         return false;
@@ -967,6 +971,7 @@ struct InterpItem
 };
 // Writes the interpolator, weight, normalizedWeight, priority and easeSpinner to the stream via its writer, accumulating byte counts.
 // @fnv 0x00a378d0
+// src: XBOX_RETAIL_PDB 0x00a378d0
 // pdb: NiBlendInterpolator::InterpArrayItem::SaveBinary | NiBlendInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void InterpItem::WriteToStream(NiStream* kStream)
@@ -1081,16 +1086,16 @@ struct LinkedInterpolator
     unsigned int m_iSecondInteger;
     void* m_object;
 };
-extern "C" void* DAT_011f36fc;
-extern "C" InterpolatorRegistry* DAT_011f36f4;
-extern "C" InterpolatorRegistry* DAT_011f36f8;
-extern "C" unsigned char DAT_011a83ff;
-extern "C" char UNK_01096b68, UNK_01096b54, UNK_01096b40;
-extern "C" char UNK_01096b2c, UNK_01096b1c, UNK_01096b08;
-extern "C" char UNK_01096af4, UNK_01096adc, UNK_01096ac4;
-extern "C" char UNK_01096ab4, UNK_01096aa4;
-extern "C" char UNK_01095dbc, UNK_01096a98, UNK_01096a8c;
-extern "C" char UNK_01096a78, UNK_01096a68;
+extern "C" void* NiBlendInterpolator_ms_RTTI;
+extern "C" InterpolatorRegistry* g_pCurrentTreeCtrl;
+extern "C" InterpolatorRegistry* g_pPreviousTreeCtrl;
+extern "C" unsigned char g_ucBlendArrayGrowBy;
+extern "C" char str_MUcArraySize, str_MsUcArrayGrowBy, str_ManagerControlled;
+extern "C" char str_MFWeightThreshold, str_MCHighPriority, str_MCNextHighPriority;
+extern "C" char str_MFHighSumOfWeights, str_MFNextHighSumOfWeights, str_MBOnlyUseHighestWeight;
+extern "C" char str_MUcInterpCount, str_MUcSingleIdx;
+extern "C" char str_NiControllerSequence, str_MCPriority, str_MFWeight;
+extern "C" char str_MFNormalizedWeight, str_MFEaseSpinner;
 extern "C" const char* __cdecl NiViewerStrings_NiGetViewerString_Title(void*);
 extern "C" const char* __cdecl NiGetViewerString_00a7d410(const void*, unsigned int);
 struct ViewerBool
@@ -1108,7 +1113,7 @@ extern "C" const char* __cdecl NiGetViewerString_00a7d550(const void*, float);
 extern "C" const char* __cdecl NiGetViewerString_00a7d5e0(const void*, void*);
 struct InterpolatorRegistry
 {
-    LinkedInterpolator* func_0x00a2e570(NiInterpolator*, unsigned int);
+    LinkedInterpolator* FindItemByBindingId(NiInterpolator*, unsigned int);
 };
 class BlendSerializer : public NiBlendInterpolator
 {
@@ -1117,7 +1122,7 @@ class BlendSerializer : public NiBlendInterpolator
 };
 // Appends viewer strings for the blend interpolator's fields and, for each array entry with a linked interpolator, its priority, weights and interpolator strings.
 // @fnv 0x00a38080
-// src: XBOX_PDB 0x00a38080
+// src: XBOX_RETAIL_PDB 0x00a38080
 // pdb: NiBlendInterpolator::GetViewerStrings | NiBlendInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: n, pseq
@@ -1127,56 +1132,56 @@ void BlendSerializer::NiBlendInterpolator_GetViewerStrings(NiViewerStringsArray*
     const char* uiValue;
     {
         ViewerValue temp;
-        temp.value = NiViewerStrings_NiGetViewerString_Title(DAT_011f36fc);
+        temp.value = NiViewerStrings_NiGetViewerString_Title(NiBlendInterpolator_ms_RTTI);
         pkStrings->Add(temp.value);
-        temp.value = NiGetViewerString_00a7d410(&UNK_01096b68, this->m_ucArraySize);
+        temp.value = NiGetViewerString_00a7d410(&str_MUcArraySize, this->m_ucArraySize);
         pkStrings->Add(temp.value);
-        temp.value = NiGetViewerString_00a7d410(&UNK_01096b54, DAT_011a83ff);
+        temp.value = NiGetViewerString_00a7d410(&str_MsUcArrayGrowBy, g_ucBlendArrayGrowBy);
         pkStrings->Add(temp.value);
         temp.boolean.flag = (this->m_uFlags & 1) != 0;
-        temp.value = NiGetViewerString(&UNK_01096b40, temp.boolean);
+        temp.value = NiGetViewerString(&str_ManagerControlled, temp.boolean);
         pkStrings->Add(temp.value);
-        temp.value = NiGetViewerString_00a7d550(&UNK_01096b2c, this->m_fWeightThreshold);
+        temp.value = NiGetViewerString_00a7d550(&str_MFWeightThreshold, this->m_fWeightThreshold);
         pkStrings->Add(temp.value);
-        temp.value = NiGetViewerString_00a7d4d0(&UNK_01096b1c, this->m_cHighPriority);
+        temp.value = NiGetViewerString_00a7d4d0(&str_MCHighPriority, this->m_cHighPriority);
         pkStrings->Add(temp.value);
-        temp.value = NiGetViewerString_00a7d4d0(&UNK_01096b08, this->m_cNextHighPriority);
+        temp.value = NiGetViewerString_00a7d4d0(&str_MCNextHighPriority, this->m_cNextHighPriority);
         pkStrings->Add(temp.value);
-        temp.value = NiGetViewerString_00a7d550(&UNK_01096af4, this->m_fHighSumOfWeights);
+        temp.value = NiGetViewerString_00a7d550(&str_MFHighSumOfWeights, this->m_fHighSumOfWeights);
         pkStrings->Add(temp.value);
-        temp.value = NiGetViewerString_00a7d550(&UNK_01096adc, this->m_fNextHighSumOfWeights);
+        temp.value = NiGetViewerString_00a7d550(&str_MFNextHighSumOfWeights, this->m_fNextHighSumOfWeights);
         pkStrings->Add(temp.value);
         temp.boolean.flag = ((this->m_uFlags >> 1) & 1) != 0;
-        temp.value = NiGetViewerString(&UNK_01096ac4, temp.boolean);
+        temp.value = NiGetViewerString(&str_MBOnlyUseHighestWeight, temp.boolean);
         pkStrings->Add(temp.value);
-        temp.value = NiGetViewerString_00a7d410(&UNK_01096ab4, this->m_ucInterpCount);
+        temp.value = NiGetViewerString_00a7d410(&str_MUcInterpCount, this->m_ucInterpCount);
         pkStrings->Add(temp.value);
-        temp.value = NiGetViewerString_00a7d410(&UNK_01096aa4, this->m_ucSingleIdx);
+        temp.value = NiGetViewerString_00a7d410(&str_MUcSingleIdx, this->m_ucSingleIdx);
         pkStrings->Add(temp.value);
     }
     for (unsigned int index = 0; index < this->m_ucArraySize; ++index)
     {
-        if (this->m_pkInterpArray[index].m_spControllerInterpolator.m_pObject && DAT_011f36f4)
+        if (this->m_pkInterpArray[index].m_spControllerInterpolator.m_pObject && g_pCurrentTreeCtrl)
         {
             LinkedInterpolator* linked =
-                DAT_011f36f4->func_0x00a2e570(this->m_pkInterpArray[index].m_spControllerInterpolator.m_pObject, 1);
-            if (!linked && DAT_011f36f8)
+                g_pCurrentTreeCtrl->FindItemByBindingId(this->m_pkInterpArray[index].m_spControllerInterpolator.m_pObject, 1);
+            if (!linked && g_pPreviousTreeCtrl)
             {
                 NiInterpolator* retryInterpolator = this->m_pkInterpArray[index].m_spControllerInterpolator.m_pObject;
-                linked = DAT_011f36f8->func_0x00a2e570(retryInterpolator, 1);
+                linked = g_pPreviousTreeCtrl->FindItemByBindingId(retryInterpolator, 1);
             }
             if (linked)
             {
                 void* linkedObject = linked->m_object;
-                uiValue = NiGetViewerString_00a7d5e0(&UNK_01095dbc, linkedObject);
+                uiValue = NiGetViewerString_00a7d5e0(&str_NiControllerSequence, linkedObject);
                 pkStrings->Add(uiValue);
-                uiValue = NiGetViewerString_00a7d410(&UNK_01096a98, (unsigned char)this->m_pkInterpArray[index].m_cPriority);
+                uiValue = NiGetViewerString_00a7d410(&str_MCPriority, (unsigned char)this->m_pkInterpArray[index].m_cPriority);
                 pkStrings->Add(uiValue);
-                uiValue = NiGetViewerString_00a7d550(&UNK_01096a8c, this->m_pkInterpArray[index].m_fWeight);
+                uiValue = NiGetViewerString_00a7d550(&str_MFWeight, this->m_pkInterpArray[index].m_fWeight);
                 pkStrings->Add(uiValue);
-                uiValue = NiGetViewerString_00a7d550(&UNK_01096a78, this->m_pkInterpArray[index].m_fNormalizedWeight);
+                uiValue = NiGetViewerString_00a7d550(&str_MFNormalizedWeight, this->m_pkInterpArray[index].m_fNormalizedWeight);
                 pkStrings->Add(uiValue);
-                uiValue = NiGetViewerString_00a7d550(&UNK_01096a68, this->m_pkInterpArray[index].m_fEaseSpinner);
+                uiValue = NiGetViewerString_00a7d550(&str_MFEaseSpinner, this->m_pkInterpArray[index].m_fEaseSpinner);
                 pkStrings->Add(uiValue);
                 NiInterpolator* finalInterpolator = this->m_pkInterpArray[index].m_spControllerInterpolator.m_pObject;
                 finalInterpolator->GetViewerStrings(pkStrings);
@@ -1250,7 +1255,7 @@ struct SBObject : SBBase
 
 // Serializes the base fields, then unless flag bit 1 is set writes the extra bytes and values, each entry, and the link ID.
 // @fnv 0x00a37ec0
-// src: XBOX_PDB 0x00a37ec0
+// src: XBOX_RETAIL_PDB 0x00a37ec0
 // pdb: NiBlendInterpolator::SaveBinary | NiBlendInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uc
@@ -1285,9 +1290,9 @@ void __cdecl operator delete(void* p, unsigned int n);
 // slot 0).  The real class is the engine's blend interpolator: it owns an
 // array of interpolator entries and a single interpolator, and it carries a
 // handful of flag bytes.
-struct FUN_00a37670_NiBlendInterpolator
+struct NiRefObject_NiBlendInterpolator
 {
-    virtual __declspec(noinline) ~FUN_00a37670_NiBlendInterpolator();
+    virtual __declspec(noinline) ~NiRefObject_NiBlendInterpolator();
     static void operator delete(void* p, unsigned int n);
     int unk04;                      // NiObject
     float m_fLastTime;              // NiInterpolator
@@ -1310,8 +1315,9 @@ struct FUN_00a37670_NiBlendInterpolator
 
 // Clears m_pInterpArray and m_pSingleInterpolator, then sets m_ucInterpCount to zero.
 // @fnv 0x00a37670
+// src: EXE 0x00a37670
 // pdb: NiBlendInterpolator::`scalar deleting destructor' | NiBlendInterpolator.obj | retail, object-file gap fill, high
-FUN_00a37670_NiBlendInterpolator::~FUN_00a37670_NiBlendInterpolator()
+NiRefObject_NiBlendInterpolator::~NiRefObject_NiBlendInterpolator()
 {
     // The real destructor walks the interpolator array and releases every
     // interpolator it holds, then drops the single interpolator.
@@ -1320,7 +1326,7 @@ FUN_00a37670_NiBlendInterpolator::~FUN_00a37670_NiBlendInterpolator()
     m_ucInterpCount = 0;
 }
 
-void FUN_00a37670_NiBlendInterpolator::operator delete(void* p, unsigned int n)
+void NiRefObject_NiBlendInterpolator::operator delete(void* p, unsigned int n)
 {
     ::operator delete(p, n);
 }

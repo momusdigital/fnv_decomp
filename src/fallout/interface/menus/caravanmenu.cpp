@@ -81,8 +81,8 @@ void CaravanMenu::ClearField()
 
 
 // @fnv 0x0073bb30
-// src: COMMUNITY 0x0073bb30
-int CaravanMenu::GetClass_0073bb30()
+// src: EXE 0x0073bb30
+int CaravanMenu::ScalarDeletingDestructor()
 {
     return 0x43b;
 }
@@ -97,24 +97,24 @@ void CaravanMenu::SetTile(int aiIndex, Tile* tile)
     }
 }
 
-struct FUN_0073cba0_shell
+struct GetField614_Class
 {
     int __thiscall GetField614();
 };
 
 // @fnv 0x0073cba0
-int __thiscall FUN_0073cba0_shell::GetField614()
+int __thiscall GetField614_Class::GetField614()
 {
     return *(int*)((char*)this + 0x614);
 }
 
-struct FUN_0073cbc0_shell
+struct GetField618_Class
 {
     unsigned int __thiscall GetField618();
 };
 
 // @fnv 0x0073cbc0
-unsigned int __thiscall FUN_0073cbc0_shell::GetField618()
+unsigned int __thiscall GetField618_Class::GetField618()
 {
     return *(unsigned int*)((char*)this + 0x618);
 }
@@ -126,118 +126,118 @@ int __cdecl CaravanMenu_GetClassStatic()
     return 0x43b;
 }
 
-struct FUN_00740900_shell
+struct GetFieldAtOffset61C_Class
 {
     unsigned int GetFieldAtOffset61C();
 };
 
 // @fnv 0x00740900
-unsigned int FUN_00740900_shell::GetFieldAtOffset61C()
+unsigned int GetFieldAtOffset61C_Class::GetFieldAtOffset61C()
 {
     return ((unsigned int*)this)[0x61c / 4];
 }
 
-struct FUN_00740920_struct
+struct GetField620_struct
 {
     unsigned int __thiscall GetField620();
 };
 
 // @fnv 0x00740920
-unsigned int __thiscall FUN_00740920_struct::GetField620()
+unsigned int __thiscall GetField620_struct::GetField620()
 {
     return *(unsigned int*)((char*)this + 0x620);
 }
 
-struct FUN_00740e50_class
+struct GetMember62C_Class
 {
     unsigned int member_62c;
     unsigned int GetMember62C();
 };
 
 // @fnv 0x00740e50
-unsigned int FUN_00740e50_class::GetMember62C()
+unsigned int GetMember62C_Class::GetMember62C()
 {
     return ((unsigned int*)this)[0x18B];
 }
 
-struct FUN_00740e90_shell
+struct PlayerCharacter_SetCaravanCapLosses_Class
 {
     void PlayerCharacter_SetCaravanCapLosses(int value);
 };
 
 // @fnv 0x00740e90
 // src: XBOX_PDB 0x00740e90
-void FUN_00740e90_shell::PlayerCharacter_SetCaravanCapLosses(int value)
+void PlayerCharacter_SetCaravanCapLosses_Class::PlayerCharacter_SetCaravanCapLosses(int value)
 {
     *(int*)((char*)this + 0x620) = value;
 }
 
-struct FUN_00740eb0_shell
+struct SetField624_Class
 {
     void SetField624(int a);
 };
 
 // @fnv 0x00740eb0
-void FUN_00740eb0_shell::SetField624(int aiValue)
+void SetField624_Class::SetField624(int aiValue)
 {
     *(int*)((char*)this + 0x624) = aiValue;
 }
 
-struct FUN_00740ed0_shell
+struct SetField628_Class
 {
     void SetField628(int value);
 };
 
 // @fnv 0x00740ed0
-void FUN_00740ed0_shell::SetField628(int value)
+void SetField628_Class::SetField628(int value)
 {
     *(int*)((char*)this + 0x628) = value;
 }
 
-struct FUN_00740ef0_shell
+struct PlayerCharacter_SetCaravanLargestWinning_Class
 {
     void __thiscall PlayerCharacter_SetCaravanLargestWinning(int value);
 };
 
 // @fnv 0x00740ef0
 // src: XBOX_PDB 0x00740ef0
-void __thiscall FUN_00740ef0_shell::PlayerCharacter_SetCaravanLargestWinning(int value)
+void __thiscall PlayerCharacter_SetCaravanLargestWinning_Class::PlayerCharacter_SetCaravanLargestWinning(int value)
 {
     ((int*)((char*)this + 0x62c))[0] = value;
 }
 
-struct FUN_00a253d0_shell
+struct Controls_View
 {
     void __thiscall Controls_ClearUserActions(void);
 };
 extern OSGlobals* g_osGlobals;
-extern CaravanMenu* DAT_011d917c;
+extern CaravanMenu* xg_11d917c_011d917c;
 char __cdecl ConsumeByteAtE4(void);
 
 // @fnv 0x0074a270
-// src: COMMUNITY 0x0074a270
+// src: XBOX_DEBUG_PDB 0x0074a270
 // pdb: CaravanMenu::CancelConfirmFunc | CaravanMenu.obj | debug, object-file gap fill, medium
 void __cdecl CaravanMenu_ExitCallback()
 {
     if (!ConsumeByteAtE4())
     {
-        DAT_011d917c->SetFlag(0x20000, 1);
-        reinterpret_cast<FUN_00a253d0_shell*>(g_osGlobals->Main_GetControls())->Controls_ClearUserActions();
+        xg_11d917c_011d917c->SetFlag(0x20000, 1);
+        reinterpret_cast<Controls_View*>(g_osGlobals->Main_GetControls())->Controls_ClearUserActions();
     }
     else
     {
-        DAT_011d917c->SetFlag(1, 0);
+        xg_11d917c_011d917c->SetFlag(1, 0);
     }
 }
 
-struct FUN_00740e70_shell
+struct PlayerCharacter_SetCaravanCapWinnings_Class
 {
     void __thiscall PlayerCharacter_SetCaravanCapWinnings(int value);
 };
 
 // @fnv 0x00740e70
 // src: XBOX_PDB 0x00740e70
-void __thiscall FUN_00740e70_shell::PlayerCharacter_SetCaravanCapWinnings(int value)
+void __thiscall PlayerCharacter_SetCaravanCapWinnings_Class::PlayerCharacter_SetCaravanCapWinnings(int value)
 {
     *(unsigned int*)((char*)this + 0x61c) = value;
 }
@@ -249,12 +249,12 @@ void CaravanMenu::SetFlag(int auiMask, int abSet)
 }
 
 void __cdecl Deallocate(void* p);
-// Calls FUN_0073bba0, then frees this via Deallocate when flags has bit 1 set, and returns this.
+// Calls CaravanMenu_Class, then frees this via Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x0073bb70
 // pdb: CaravanMenu::`scalar deleting destructor' | CaravanMenu.obj | retail, vtable slot, high
 void* __thiscall CaravanMenu::Destroy(unsigned int flags)
 {
-    FUN_0073bba0();
+    CaravanMenu_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -275,45 +275,45 @@ char __thiscall CaravanMenu::HasAllTiles()
 
 // @fnv 0x00740f10
 // src: XBOX_PDB 0x00740f10
-bool CaravanMenu::IsFlagSet_00740f10(unsigned int aFlag)
+bool CaravanMenu::HasFlag_00740f10(unsigned int aFlag)
 {
     return (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0xe74) & aFlag) != 0;
 }
 
 int __cdecl MinInt(int, int);
-int __cdecl BSMAX_00647b70(int, int);
-extern int DAT_011d9174;
+int __cdecl MaxI_00647b70(int, int);
+extern int xg_11d9174_011d9174;
 extern char* _g_thePlayer;
 
 // @fnv 0x0074a090
-// src: COMMUNITY 0x0074a090
+// src: XBOX_DEBUG_PDB 0x0074a090
 // pdb: CaravanMenu::ItemSelectCallback | CaravanMenu.obj | debug, object-file gap fill, medium
 // pdb params: aiValue
 // pdb locals: maxraise, raise
 void __cdecl CaravanMenu_QuantityMenuCallback(int aiAmount)
 {
-    int iDelta = aiAmount - (*(int*)((char*)DAT_011d917c + 0xadc));
-    (*(int*)((char*)DAT_011d917c + 0xadc)) = (*(int*)((char*)DAT_011d917c + 0xadc)) + aiAmount;
-    (*(Tile**)((char*)DAT_011d917c + 0x44))->SetTraitFloat(DAT_011d9174, 1.0f);
-    ((Tile*)(*(Tile**)((char*)DAT_011d917c + 0x44)))
-        ->Set(DAT_011d9174, (*(int*)((char*)DAT_011d917c + 0xadc)));
-    DAT_011d917c->SetFlag(1, 0);
-    int iMax = (int)((*(int*)((char*)DAT_011d917c + 0x110)) * (*(float*)((char*)DAT_011d917c + 0x10c)) +
-                     (*(int*)((char*)DAT_011d917c + 0x110)) * (*(float*)((char*)DAT_011d917c + 0x10c)) *
+    int iDelta = aiAmount - (*(int*)((char*)xg_11d917c_011d917c + 0xadc));
+    (*(int*)((char*)xg_11d917c_011d917c + 0xadc)) = (*(int*)((char*)xg_11d917c_011d917c + 0xadc)) + aiAmount;
+    (*(Tile**)((char*)xg_11d917c_011d917c + 0x44))->SetTraitFloat(xg_11d9174_011d9174, 1.0f);
+    ((Tile*)(*(Tile**)((char*)xg_11d917c_011d917c + 0x44)))
+        ->Set(xg_11d9174_011d9174, (*(int*)((char*)xg_11d917c_011d917c + 0xadc)));
+    xg_11d917c_011d917c->SetFlag(1, 0);
+    int iMax = (int)((*(int*)((char*)xg_11d917c_011d917c + 0x110)) * (*(float*)((char*)xg_11d917c_011d917c + 0x10c)) +
+                     (*(int*)((char*)xg_11d917c_011d917c + 0x110)) * (*(float*)((char*)xg_11d917c_011d917c + 0x10c)) *
                          (((ActorValueOwner*)(_g_thePlayer + 0xa4))->GetActorValueFloatByIndex(0x20) / 100.0));
-    iMax = MinInt(iMax, (*(int*)((char*)DAT_011d917c + 0x110)));
-    if ((*(int*)((char*)DAT_011d917c + 0xadc)) > (*(int*)((char*)DAT_011d917c + 0xae0)))
+    iMax = MinInt(iMax, (*(int*)((char*)xg_11d917c_011d917c + 0x110)));
+    if ((*(int*)((char*)xg_11d917c_011d917c + 0xadc)) > (*(int*)((char*)xg_11d917c_011d917c + 0xae0)))
     {
-        (*(int*)((char*)DAT_011d917c + 0xae0)) = MinInt(iMax, (*(int*)((char*)DAT_011d917c + 0xadc)));
-        (*(Tile**)((char*)DAT_011d917c + 0x40))->SetTraitFloat(DAT_011d9174, 1.0f);
-        ((Tile*)(*(Tile**)((char*)DAT_011d917c + 0x40)))
-            ->Set(DAT_011d9174, (*(int*)((char*)DAT_011d917c + 0xae0)));
+        (*(int*)((char*)xg_11d917c_011d917c + 0xae0)) = MinInt(iMax, (*(int*)((char*)xg_11d917c_011d917c + 0xadc)));
+        (*(Tile**)((char*)xg_11d917c_011d917c + 0x40))->SetTraitFloat(xg_11d9174_011d9174, 1.0f);
+        ((Tile*)(*(Tile**)((char*)xg_11d917c_011d917c + 0x40)))
+            ->Set(xg_11d9174_011d9174, (*(int*)((char*)xg_11d917c_011d917c + 0xae0)));
     }
     iDelta +=
-        BSMAX_00647b70(MinInt((*(int*)((char*)DAT_011d917c + 0xadc)), iMax) - (*(int*)((char*)DAT_011d917c + 0xae0)), 0);
-    ((CaravanMenu*)DAT_011d917c)->CaravanMenu_UpdateCaravanFlags();
-    ((CaravanMenu*)DAT_011d917c)->UpdateTileAlpha(-1);
-    ((CaravanMenu*)DAT_011d917c)->UpdateBettingUI(iMax, iDelta);
+        MaxI_00647b70(MinInt((*(int*)((char*)xg_11d917c_011d917c + 0xadc)), iMax) - (*(int*)((char*)xg_11d917c_011d917c + 0xae0)), 0);
+    ((CaravanMenu*)xg_11d917c_011d917c)->CaravanMenu_UpdateCaravanFlags();
+    ((CaravanMenu*)xg_11d917c_011d917c)->UpdateTileAlpha(-1);
+    ((CaravanMenu*)xg_11d917c_011d917c)->UpdateBettingUI(iMax, iDelta);
 }
 
 struct TGF
@@ -321,17 +321,17 @@ struct TGF
     float GetFloat(int);
 };
 
-extern int DAT_011d9170;
-extern InterfaceManager* DAT_011d9180;
+extern int xg_11d9170_011d9170;
+extern InterfaceManager* g_pCaravanInterfaceManager;
 // @fnv 0x007492f0
 void CaravanMenu::InitType15State(int aiType, int aiPad)
 {
     ((char*)this)[0xe85] = 0;
     if (*(int*)((char*)this + 0x28) == 1 && aiType == 15 && *(int*)((char*)this + 0x2c) == 0)
     {
-        *(int*)((char*)this + 0xaf8) = (int)((TGF*)*(int*)((char*)this + 0x6c))->GetFloat(DAT_011d9170);
+        *(int*)((char*)this + 0xaf8) = (int)((TGF*)*(int*)((char*)this + 0x6c))->GetFloat(xg_11d9170_011d9170);
         ((char*)this)[0xe85] = 1;
-        *(int*)((char*)this + 0xb00) = DAT_011d9180->GetPickCursorX();
+        *(int*)((char*)this + 0xb00) = g_pCaravanInterfaceManager->GetPickCursorX();
     }
 }
 
@@ -374,15 +374,15 @@ void __thiscall NPCHandArrayInfo::CaravanAIPackage_Print_WhatIsHeThinking(NPCHan
 }
 
 struct AnimIdle;
-struct Accum_00733500;
+struct BSCullingProcess_Accum;
 struct S148c0;
 struct MiddleLowProcess;
-struct Mgr_00733500;
+struct RaceSexMenu_Mgr;
 
 S148c0* __cdecl NiXenonRenderer_GetRenderer();
 unsigned int __cdecl Main_GetWorldSceneGraph();
 void __cdecl UpdateCameraFrustum(AnimIdle* animation, float value);
-void __cdecl BSShaderUtil_AccumulateScene(AnimIdle* apCamera, void* apScene, Accum_00733500* aCuller);
+void __cdecl BSShaderUtil_AccumulateScene(AnimIdle* apCamera, void* apScene, BSCullingProcess_Accum* aCuller);
 
 struct S148c0
 {
@@ -393,26 +393,26 @@ struct S148c0
 
 
 
-struct Accum_00733500
+struct BSCullingProcess_Accum
 {
     void BSCullingProcess_PushCullMode(int aeType);
     void BSCullingProcess_SetAccumulator(AnimIdle* apAccumulator);
     void BSCullingProcess_PopCullMode();
 };
 
-struct Mgr_00733500
+struct RaceSexMenu_Mgr
 {
     AnimIdle* RaceSexMenu_GetProjectorFile();
 };
 
-Mgr_00733500* __cdecl _FUN_004b7210();
+RaceSexMenu_Mgr* __cdecl GetMaximumDepth();
 
 
 
 
 
-extern GO g_011d91a8;
-extern float const g_011db5ec_arg1;
+extern GO sceneObject_011d91a8;
+extern float const fRenderedTerminalFOV_default;
 
 
 GO::GO(int value) : value(value)
@@ -446,20 +446,20 @@ GO::~GO()
 void __cdecl CaravanMenu_DrawScene()
 {
     void* pBase;
-    Accum_00733500* uiGlobal;
+    BSCullingProcess_Accum* uiGlobal;
     unsigned int pPackage;
     AnimIdle* pSelected;
 
     NiXenonRenderer_GetRenderer()->RendererClearBufferHook(0, 4);
 
     pBase = (void*)Main_GetWorldSceneGraph();
-    uiGlobal = (Accum_00733500*)((MiddleLowProcess*)pBase)->MiddleLowProcess::GetProcessInteger();
+    uiGlobal = (BSCullingProcess_Accum*)((MiddleLowProcess*)pBase)->MiddleLowProcess::GetProcessInteger();
     uiGlobal->BSCullingProcess_PushCullMode(1);
 
-    pPackage = g_011d91a8.operator unsigned int();
-    UpdateCameraFrustum((AnimIdle*)pPackage, g_011db5ec_arg1);
+    pPackage = sceneObject_011d91a8.operator unsigned int();
+    UpdateCameraFrustum((AnimIdle*)pPackage, fRenderedTerminalFOV_default);
 
-    GO animation((int)_FUN_004b7210()->RaceSexMenu_GetProjectorFile());
+    GO animation((int)GetMaximumDepth()->RaceSexMenu_GetProjectorFile());
 
     uiGlobal->BSCullingProcess_SetAccumulator((AnimIdle*)animation.operator unsigned int());
 
@@ -481,7 +481,7 @@ void __cdecl CaravanMenu_DrawScene()
 
 
 // @fnv 0x0074f600
-// src: COMMUNITY 0x0074f600
+// src: XBOX_DEBUG_PDB 0x0074f600
 // pdb: CaravanMenu::GetRowValue | CaravanMenu.obj | debug, upstream name already matches, high
 // pdb params: aiTrack, aiRow
 // pdb locals: iSize, iValue, i
@@ -523,18 +523,18 @@ int __thiscall CaravanMenu::GetRowValue(int aiTrack, int aiRow)
 struct BSSimpleListTESRaceSize
 {
     int __thiscall GetSize();
-    TESCaravanCard** __thiscall _ref_006815c0();
-    BSSimpleListTESRaceSize* __thiscall _ref_00726070();
+    TESCaravanCard** __thiscall GetItem_ref_006815c0();
+    BSSimpleListTESRaceSize* __thiscall BSstrcat_00726070_2();
 };
 
 
 
-struct FUN_006e2b50_shell
+struct SetCantOpenDoors_Class
 {
     void __thiscall SetCantOpenDoors(bool value);
 };
 
-struct FUN_00729970_shell
+struct BSSimpleArray_TESRecipeCategory_1024
 {
     void __thiscall BSSimpleArray_Sort(void(__cdecl* apFunc)(void));
 };
@@ -554,9 +554,9 @@ bool CaravanMenu::RebuildCardLists()
     TESCaravanCard* pCard;
 
     inactivelist =
-        reinterpret_cast<BSSimpleListTESRaceSize*>(reinterpret_cast<FUN_0073cba0_shell*>(_g_thePlayer)->GetField614());
+        reinterpret_cast<BSSimpleListTESRaceSize*>(reinterpret_cast<GetField614_Class*>(_g_thePlayer)->GetField614());
     activelist =
-        reinterpret_cast<BSSimpleListTESRaceSize*>(reinterpret_cast<FUN_0073cbc0_shell*>(_g_thePlayer)->GetField618());
+        reinterpret_cast<BSSimpleListTESRaceSize*>(reinterpret_cast<GetField618_Class*>(_g_thePlayer)->GetField618());
 
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0xaec) = activelist->GetSize();
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0xaf0) =
@@ -564,29 +564,29 @@ bool CaravanMenu::RebuildCardLists()
 
     i = 0;
 
-    while (inactivelist && *inactivelist->_ref_006815c0())
+    while (inactivelist && *inactivelist->GetItem_ref_006815c0())
     {
-        pCard = *inactivelist->_ref_006815c0();
-        reinterpret_cast<FUN_006e2b50_shell*>(pCard)->SetCantOpenDoors(false);
+        pCard = *inactivelist->GetItem_ref_006815c0();
+        reinterpret_cast<SetCantOpenDoors_Class*>(pCard)->SetCantOpenDoors(false);
         reinterpret_cast<BSSimpleArray<void*>*>(reinterpret_cast<char*>(this) + 0xa6c)
             ->Add(reinterpret_cast<void*&>(pCard));
-        inactivelist = inactivelist->_ref_00726070();
+        inactivelist = inactivelist->BSstrcat_00726070_2();
     }
 
     {
         TESCaravanCard* pCard;
 
-        while (activelist && *activelist->_ref_006815c0())
+        while (activelist && *activelist->GetItem_ref_006815c0())
         {
-            pCard = *activelist->_ref_006815c0();
-            reinterpret_cast<FUN_006e2b50_shell*>(pCard)->SetCantOpenDoors(true);
+            pCard = *activelist->GetItem_ref_006815c0();
+            reinterpret_cast<SetCantOpenDoors_Class*>(pCard)->SetCantOpenDoors(true);
             reinterpret_cast<BSSimpleArray<void*>*>(reinterpret_cast<char*>(this) + 0xa6c)
                 ->Add(reinterpret_cast<void*&>(pCard));
-            activelist = activelist->_ref_00726070();
+            activelist = activelist->BSstrcat_00726070_2();
         }
     }
 
-    reinterpret_cast<FUN_00729970_shell*>(reinterpret_cast<char*>(this) + 0xa6c)->BSSimpleArray_Sort(TESCaravanCard_Compare_0);
+    reinterpret_cast<BSSimpleArray_TESRecipeCategory_1024*>(reinterpret_cast<char*>(this) + 0xa6c)->BSSimpleArray_Sort(TESCaravanCard_Compare_0);
 
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xaf4) =
         (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0xaf0) / 10 > 10)
@@ -598,51 +598,52 @@ bool CaravanMenu::RebuildCardLists()
 
 struct Card
 {
-    bool FUN_0073cb80();
+    bool ReadState98();
 };
 struct CardArray
 {
-    void FUN_00470470();
-    unsigned int FUN_0044ddc0();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
+    unsigned int GetFlags_0044ddc0_2();
     Card*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int index);
-    void FUN_005ae3d0(Card* const& card);
+    void AddHead_005ae3d0(Card* const& card);
 };
 struct Manager
 {
     CardArray* GetField618();
     CardArray* GetField614();
 };
-extern Manager* DAT_011dea3c;
+extern Manager* g_thePlayer_011dea3c_2;
 int CaravanMenu_GetClassStatic();
 void* Tile_GetMenuByClass(int value);
-// If the menu exists, sets its selection to 23 and, when state is 1, splits its cards into two arrays by FUN_0073cb80's result.
+// If the menu exists, sets its selection to 23 and, when state is 1, splits its cards into two arrays by ReadState98's result.
 // @fnv 0x0073ca50
+// src: XBOX_RETAIL_PDB 0x0073ca50
 // pdb: CaravanMenu::Close | CaravanMenu.obj | retail, call graph, medium
 // pdb locals: ptile, pAct, pInact, i
 void __cdecl UpdateCardSelection()
 {
-    if (DAT_011d917c)
+    if (xg_11d917c_011d917c)
     {
-        (*(unsigned int*)((char*)DAT_011d917c + 0x2c)) = 23;
+        (*(unsigned int*)((char*)xg_11d917c_011d917c + 0x2c)) = 23;
         void* owner = Tile_GetMenuByClass(CaravanMenu_GetClassStatic());
         if (!owner)
             return;
-        switch ((*(unsigned int*)((char*)DAT_011d917c + 0x28)))
+        switch ((*(unsigned int*)((char*)xg_11d917c_011d917c + 0x28)))
         {
         default:
             return;
             break;
         case 1:
-            CardArray* second = DAT_011dea3c->GetField618();
-            CardArray* first = DAT_011dea3c->GetField614();
-            second->FUN_00470470();
-            first->FUN_00470470();
-            for (unsigned int index = 0; index < (*(CardArray*)((char*)DAT_011d917c + 0xa6c)).FUN_0044ddc0(); ++index)
+            CardArray* second = g_thePlayer_011dea3c_2->GetField618();
+            CardArray* first = g_thePlayer_011dea3c_2->GetField614();
+            second->BSSimpleList_VATS_COMMAND_RemoveAll();
+            first->BSSimpleList_VATS_COMMAND_RemoveAll();
+            for (unsigned int index = 0; index < (*(CardArray*)((char*)xg_11d917c_011d917c + 0xa6c)).GetFlags_0044ddc0_2(); ++index)
             {
-                if ((*(CardArray*)((char*)DAT_011d917c + 0xa6c)).BSSimpleArray_NiAVObject_1024_GetAt(index)->FUN_0073cb80())
-                    second->FUN_005ae3d0((*(CardArray*)((char*)DAT_011d917c + 0xa6c)).BSSimpleArray_NiAVObject_1024_GetAt(index));
+                if ((*(CardArray*)((char*)xg_11d917c_011d917c + 0xa6c)).BSSimpleArray_NiAVObject_1024_GetAt(index)->ReadState98())
+                    second->AddHead_005ae3d0((*(CardArray*)((char*)xg_11d917c_011d917c + 0xa6c)).BSSimpleArray_NiAVObject_1024_GetAt(index));
                 else
-                    first->FUN_005ae3d0((*(CardArray*)((char*)DAT_011d917c + 0xa6c)).BSSimpleArray_NiAVObject_1024_GetAt(index));
+                    first->AddHead_005ae3d0((*(CardArray*)((char*)xg_11d917c_011d917c + 0xa6c)).BSSimpleArray_NiAVObject_1024_GetAt(index));
             }
             second = 0;
             first = 0;
@@ -675,14 +676,14 @@ struct FNV_74A000_Slot
 
 
 // @fnv 0x0074a000
-// src: XBOX_PDB 0x0074a000
+// src: XBOX_RETAIL_PDB 0x0074a000
 // pdb: CaravanMenu::SetTileTextAlpha | CaravanMenu.obj | retail, upstream name already matches, high
 // pdb params: TI, alpha
 // pdb locals: iter, pTileList
 void CaravanMenu::SetTileTextAlpha(int TI, float alpha)
 {
-    FNV_74A000_Item* item = reinterpret_cast<FNV_74A000_Slot**>(reinterpret_cast<char*>(DAT_011d917c) + 0x30)[TI]->list.Modelloader_GetReferencedThis();
-    FNV_74A000_List* list = &reinterpret_cast<FNV_74A000_Slot**>(reinterpret_cast<char*>(DAT_011d917c) + 0x30)[TI]->list;
+    FNV_74A000_Item* item = reinterpret_cast<FNV_74A000_Slot**>(reinterpret_cast<char*>(xg_11d917c_011d917c) + 0x30)[TI]->list.Modelloader_GetReferencedThis();
+    FNV_74A000_List* list = &reinterpret_cast<FNV_74A000_Slot**>(reinterpret_cast<char*>(xg_11d917c_011d917c) + 0x30)[TI]->list;
 
     while (item && list && *list->NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead())
     {
@@ -762,8 +763,8 @@ struct UIAssetName
 };
 struct UIAssetSource
 {
-    bool FUN_0073cb80();
-    UIAssetName* FUN_0050d100();
+    bool ReadState98();
+    UIAssetName* GetLightData();
     UIAssetName* GetBackTexture();
 };
 struct UIAssetChain
@@ -772,17 +773,17 @@ struct UIAssetChain
 };
 struct UIMenuManager
 {
-    void FUN_004568c0(char*, GO*, int, int);
+    void TES_CreateTextureImage(char*, GO*, int, int);
 };
 struct UIOptions
 {
-    void FUN_00a011b0(int);
+    void GetFloat_00a011b0(int);
 };
-extern "C" UIMenuManager* DAT_011dea10;
-extern char UNK_0101996c, UNK_0101d7fc;
-extern "C" int __cdecl FUN_00ec62c0();
+extern "C" UIMenuManager* g_TES_011dea10;
+extern char kTwoStringFormat_0101996c, str_Textures_0101d7fc;
+extern "C" int __cdecl Stamp_00ec62c0();
 extern "C" void __cdecl BSsprintf(char*, unsigned int, const char*, const char*, const char*);
-extern "C" void __cdecl FUN_004b7240(char*, char*, unsigned int);
+extern "C" void __cdecl SwapPlatformLanguageTexturePath(char*, char*, unsigned int);
 struct HudGlyphMenu
 {
     void CaravanMenu_FlipSelectedCardTextures(int aiTarget);
@@ -797,19 +798,19 @@ void HudGlyphMenu::CaravanMenu_FlipSelectedCardTextures(int aiTarget)
     if (*(void**)((char*)this + 0x91c) && *(void**)((char*)this + 0x97c) && *(void**)((char*)this + 0x9dc) &&
         *(void**)((char*)this + 0xa3c))
     {
-        (*(UIOptions**)((char*)this + 0x6c))->FUN_00a011b0(DAT_011d9170);
-        int imageKey = FUN_00ec62c0();
+        (*(UIOptions**)((char*)this + 0x6c))->GetFloat_00a011b0(xg_11d9170_011d9170);
+        int imageKey = Stamp_00ec62c0();
         char generatedPath[260];
         char resolvedPath[260];
-        if ((*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->FUN_0073cb80())
+        if ((*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->ReadState98())
         {
             GO currentIcon(0);
 
             BSsprintf(
-                generatedPath, 260, &UNK_0101996c, &UNK_0101d7fc,
-                (*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->FUN_0050d100()->TESModel_GetModel());
-            FUN_004b7240(generatedPath, resolvedPath, 260);
-            DAT_011dea10->FUN_004568c0(resolvedPath, &currentIcon, 0, 0);
+                generatedPath, 260, &kTwoStringFormat_0101996c, &str_Textures_0101d7fc,
+                (*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->GetLightData()->TESModel_GetModel());
+            SwapPlatformLanguageTexturePath(generatedPath, resolvedPath, 260);
+            g_TES_011dea10->TES_CreateTextureImage(resolvedPath, &currentIcon, 0, 0);
             if ((unsigned int)currentIcon != 0)
             {
                 ((UIWidget*)*(void**)((char*)this + aiTarget * 4 + 0x8ec))
@@ -817,10 +818,10 @@ void HudGlyphMenu::CaravanMenu_FlipSelectedCardTextures(int aiTarget)
             }
 
             BSsprintf(
-                generatedPath, 260, &UNK_0101996c, &UNK_0101d7fc,
+                generatedPath, 260, &kTwoStringFormat_0101996c, &str_Textures_0101d7fc,
                 (*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->GetBackTexture()->TESModel_GetModel());
-            FUN_004b7240(generatedPath, resolvedPath, 260);
-            DAT_011dea10->FUN_004568c0(resolvedPath, &currentIcon, 0, 0);
+            SwapPlatformLanguageTexturePath(generatedPath, resolvedPath, 260);
+            g_TES_011dea10->TES_CreateTextureImage(resolvedPath, &currentIcon, 0, 0);
             if ((unsigned int)currentIcon != 0)
             {
                 ((UIWidget*)*(void**)((char*)this + aiTarget * 4 + 0x94c))
@@ -828,10 +829,10 @@ void HudGlyphMenu::CaravanMenu_FlipSelectedCardTextures(int aiTarget)
             }
 
             BSsprintf(
-                generatedPath, 260, &UNK_0101996c, &UNK_0101d7fc,
+                generatedPath, 260, &kTwoStringFormat_0101996c, &str_Textures_0101d7fc,
                 (*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->GetBackTexture()->TESModel_GetModel());
-            FUN_004b7240(generatedPath, resolvedPath, 260);
-            DAT_011dea10->FUN_004568c0(resolvedPath, &currentIcon, 0, 0);
+            SwapPlatformLanguageTexturePath(generatedPath, resolvedPath, 260);
+            g_TES_011dea10->TES_CreateTextureImage(resolvedPath, &currentIcon, 0, 0);
             if ((unsigned int)currentIcon != 0)
             {
                 ((UIWidget*)*(void**)((char*)this + aiTarget * 4 + 0x9ac))
@@ -839,25 +840,25 @@ void HudGlyphMenu::CaravanMenu_FlipSelectedCardTextures(int aiTarget)
             }
 
             BSsprintf(
-                generatedPath, 260, &UNK_0101996c, &UNK_0101d7fc,
-                (*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->FUN_0050d100()->TESModel_GetModel());
-            FUN_004b7240(generatedPath, resolvedPath, 260);
-            DAT_011dea10->FUN_004568c0(resolvedPath, &currentIcon, 0, 0);
+                generatedPath, 260, &kTwoStringFormat_0101996c, &str_Textures_0101d7fc,
+                (*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->GetLightData()->TESModel_GetModel());
+            SwapPlatformLanguageTexturePath(generatedPath, resolvedPath, 260);
+            g_TES_011dea10->TES_CreateTextureImage(resolvedPath, &currentIcon, 0, 0);
             if ((unsigned int)currentIcon != 0)
             {
                 ((UIWidget*)*(void**)((char*)this + aiTarget * 4 + 0xa0c))
                     ->SetResource(0, 0, (unsigned int)currentIcon);
             }
         }
-        else if ((*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->FUN_0050d100())
+        else if ((*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->GetLightData())
         {
             GO alternativeIcon(0);
 
             BSsprintf(
-                generatedPath, 260, &UNK_0101996c, &UNK_0101d7fc,
-                (*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->FUN_0050d100()->TESModel_GetModel());
-            FUN_004b7240(generatedPath, resolvedPath, 260);
-            DAT_011dea10->FUN_004568c0(resolvedPath, &alternativeIcon, 0, 0);
+                generatedPath, 260, &kTwoStringFormat_0101996c, &str_Textures_0101d7fc,
+                (*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->GetLightData()->TESModel_GetModel());
+            SwapPlatformLanguageTexturePath(generatedPath, resolvedPath, 260);
+            g_TES_011dea10->TES_CreateTextureImage(resolvedPath, &alternativeIcon, 0, 0);
             if ((unsigned int)alternativeIcon != 0)
             {
                 ((UIWidget*)*(void**)((char*)this + aiTarget * 4 + 0x9ac))
@@ -865,10 +866,10 @@ void HudGlyphMenu::CaravanMenu_FlipSelectedCardTextures(int aiTarget)
             }
 
             BSsprintf(
-                generatedPath, 260, &UNK_0101996c, &UNK_0101d7fc,
+                generatedPath, 260, &kTwoStringFormat_0101996c, &str_Textures_0101d7fc,
                 (*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->GetBackTexture()->TESModel_GetModel());
-            FUN_004b7240(generatedPath, resolvedPath, 260);
-            DAT_011dea10->FUN_004568c0(resolvedPath, &alternativeIcon, 0, 0);
+            SwapPlatformLanguageTexturePath(generatedPath, resolvedPath, 260);
+            g_TES_011dea10->TES_CreateTextureImage(resolvedPath, &alternativeIcon, 0, 0);
             if ((unsigned int)alternativeIcon != 0)
             {
                 ((UIWidget*)*(void**)((char*)this + aiTarget * 4 + 0xa0c))
@@ -876,10 +877,10 @@ void HudGlyphMenu::CaravanMenu_FlipSelectedCardTextures(int aiTarget)
             }
 
             BSsprintf(
-                generatedPath, 260, &UNK_0101996c, &UNK_0101d7fc,
+                generatedPath, 260, &kTwoStringFormat_0101996c, &str_Textures_0101d7fc,
                 (*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->GetBackTexture()->TESModel_GetModel());
-            FUN_004b7240(generatedPath, resolvedPath, 260);
-            DAT_011dea10->FUN_004568c0(resolvedPath, &alternativeIcon, 0, 0);
+            SwapPlatformLanguageTexturePath(generatedPath, resolvedPath, 260);
+            g_TES_011dea10->TES_CreateTextureImage(resolvedPath, &alternativeIcon, 0, 0);
             if ((unsigned int)alternativeIcon != 0)
             {
                 ((UIWidget*)*(void**)((char*)this + aiTarget * 4 + 0x8ec))
@@ -887,10 +888,10 @@ void HudGlyphMenu::CaravanMenu_FlipSelectedCardTextures(int aiTarget)
             }
 
             BSsprintf(
-                generatedPath, 260, &UNK_0101996c, &UNK_0101d7fc,
-                (*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->FUN_0050d100()->TESModel_GetModel());
-            FUN_004b7240(generatedPath, resolvedPath, 260);
-            DAT_011dea10->FUN_004568c0(resolvedPath, &alternativeIcon, 0, 0);
+                generatedPath, 260, &kTwoStringFormat_0101996c, &str_Textures_0101d7fc,
+                (*((UIAssetChain*)((char*)this + 0xa6c))->BSSimpleArray_NiAVObject_1024_GetAt(imageKey))->GetLightData()->TESModel_GetModel());
+            SwapPlatformLanguageTexturePath(generatedPath, resolvedPath, 260);
+            g_TES_011dea10->TES_CreateTextureImage(resolvedPath, &alternativeIcon, 0, 0);
             if ((unsigned int)alternativeIcon != 0)
             {
                 ((UIWidget*)*(void**)((char*)this + aiTarget * 4 + 0x94c))
@@ -900,18 +901,18 @@ void HudGlyphMenu::CaravanMenu_FlipSelectedCardTextures(int aiTarget)
     }
 }
 
-extern float DAT_01017718;
+extern float kFloat_3_01017718;
 
-struct Entry_0074ecb0
+struct CaravanMenu_Entry
 {
     unsigned int m_slots[7];
 };
 
 
 
-// For each of the 7 slots in entry a1, calls FUN_004bc1f0 with zeroed values and DAT_01017718, then FUN_00a59c60 with the result of FUN_0043d410.
+// For each of the 7 slots in entry a1, calls SetTranslate with zeroed values and kFloat_3_01017718, then Update with the result of UpdateObjectLighting_Class.
 // @fnv 0x0074ecb0
-// src: XBOX_PDB 0x0074ecb0
+// src: XBOX_RETAIL_PDB 0x0074ecb0
 // pdb: CaravanMenu::SelectWholeTrack | CaravanMenu.obj | retail, upstream name already matches, high
 // pdb params: aiTrack
 // pdb locals: i
@@ -919,8 +920,8 @@ void CaravanMenu::SelectWholeTrack(int aiTrack)
 {
     for (int i = 0; i < 7; i++)
     {
-        ((NiAVObject*)(*reinterpret_cast<Entry_0074ecb0 (*)[8]>((reinterpret_cast<char*>(this) + 0x198)))[aiTrack].m_slots[i])->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, DAT_01017718);
-        ((NiAVObject*)(*reinterpret_cast<Entry_0074ecb0 (*)[8]>((reinterpret_cast<char*>(this) + 0x198)))[aiTrack].m_slots[i])->Update(NiUpdateData(0.0f, 0, 0));
+        ((NiAVObject*)(*reinterpret_cast<CaravanMenu_Entry (*)[8]>((reinterpret_cast<char*>(this) + 0x198)))[aiTrack].m_slots[i])->SetTranslate_004bc1f0(0.0f, 0.0f, kFloat_3_01017718);
+        ((NiAVObject*)(*reinterpret_cast<CaravanMenu_Entry (*)[8]>((reinterpret_cast<char*>(this) + 0x198)))[aiTrack].m_slots[i])->Update(NiUpdateData(0.0f, 0, 0));
     }
 }
 
@@ -936,9 +937,9 @@ NiUpdateData::NiUpdateData(float t, bool x, bool y)
 
 
 
-// For each of the 7 objects in m_rows[index], calls FUN_004bc1f0 with zero coordinates and Update with a zero-time NiUpdateData.
+// For each of the 7 objects in m_rows[index], calls SetTranslate with zero coordinates and Update with a zero-time NiUpdateData.
 // @fnv 0x0074ed40
-// src: XBOX_PDB 0x0074ed40
+// src: XBOX_RETAIL_PDB 0x0074ed40
 // pdb: CaravanMenu::DeselectWholeTrack | CaravanMenu.obj | retail, upstream name already matches, high
 // pdb params: aiTrack
 // pdb locals: i
@@ -946,7 +947,7 @@ void __thiscall CaravanMenu::DeselectWholeTrack(int aiTrack)
 {
     for (int i = 0; i < 7; i++)
     {
-        (*reinterpret_cast<NiAVObject* (*)[16][7]>((reinterpret_cast<char*>(this) + 0x198)))[aiTrack][i]->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, 0.0f);
+        (*reinterpret_cast<NiAVObject* (*)[16][7]>((reinterpret_cast<char*>(this) + 0x198)))[aiTrack][i]->SetTranslate_004bc1f0(0.0f, 0.0f, 0.0f);
         (*reinterpret_cast<NiAVObject* (*)[16][7]>((reinterpret_cast<char*>(this) + 0x198)))[aiTrack][i]->Update(NiUpdateData(0.0f, false, false));
     }
 }
@@ -956,30 +957,30 @@ struct Vec3Temp
     float x;
     float y;
     float z;
-    Vec3Temp* FUN_0043d410(float, int, int);
+    Vec3Temp* UpdateObjectLighting_Class(float, int, int);
 };
 struct CaravanObj
 {
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    void SetTranslate_004bc1f0(float, float, float);
     void NiAVObject_Update(Vec3Temp*);
 };
 
-extern float DAT_01024100;
+extern float kFloat_m100_01024100;
 
 // @fnv 0x0074edd0
-// src: XBOX_PDB 0x0074edd0
+// src: XBOX_RETAIL_PDB 0x0074edd0
 // pdb: CaravanMenu::DeselectTrackCard | CaravanMenu.obj | retail, upstream name already matches, high
 void CaravanMenu::DeselectTrackCard()
 {
     Vec3Temp a;
     Vec3Temp b;
-    (*reinterpret_cast<CaravanObj**>((reinterpret_cast<char*>(this) + 0xe6c)))->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, DAT_01024100);
-    (*reinterpret_cast<CaravanObj**>((reinterpret_cast<char*>(this) + 0xe70)))->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, DAT_01024100);
-    (*reinterpret_cast<CaravanObj**>((reinterpret_cast<char*>(this) + 0xe6c)))->NiAVObject_Update(a.FUN_0043d410(0.0f, 0, 0));
-    (*reinterpret_cast<CaravanObj**>((reinterpret_cast<char*>(this) + 0xe70)))->NiAVObject_Update(b.FUN_0043d410(0.0f, 0, 0));
+    (*reinterpret_cast<CaravanObj**>((reinterpret_cast<char*>(this) + 0xe6c)))->SetTranslate_004bc1f0(0.0f, 0.0f, kFloat_m100_01024100);
+    (*reinterpret_cast<CaravanObj**>((reinterpret_cast<char*>(this) + 0xe70)))->SetTranslate_004bc1f0(0.0f, 0.0f, kFloat_m100_01024100);
+    (*reinterpret_cast<CaravanObj**>((reinterpret_cast<char*>(this) + 0xe6c)))->NiAVObject_Update(a.UpdateObjectLighting_Class(0.0f, 0, 0));
+    (*reinterpret_cast<CaravanObj**>((reinterpret_cast<char*>(this) + 0xe70)))->NiAVObject_Update(b.UpdateObjectLighting_Class(0.0f, 0, 0));
 }
 
-namespace fnv_0074fc00 {
+namespace fnv_LoadNewCoin {
 int __cdecl MinInt(int, int);
 unsigned int __cdecl GetRandomNumberInRange(int, int);
 
@@ -1172,7 +1173,7 @@ void CaravanCardMenu::CaravanMenu_LoadNewCoin(int aiCoinIndex)
         {
             NiControllerManager* pManager5 = pController4;
             pSequenceTmp = pManager5->NiControllerManager_GetSequenceByName(NiFixedString("Top_Place"));
-            pManager5->FUN_0047aab0(pSequenceTmp, 0, 0, 1.0f, 0.0f, (NiControllerSequence*)0);
+            pManager5->ActivateSequence(pSequenceTmp, 0, 0, 1.0f, 0.0f, (NiControllerSequence*)0);
             UpdateNodeTransforms(pNode);
         }
         break;
@@ -1181,7 +1182,7 @@ void CaravanCardMenu::CaravanMenu_LoadNewCoin(int aiCoinIndex)
         {
             NiControllerManager* pMgr4 = pController4;
             pSequenceTmp = pMgr4->NiControllerManager_GetSequenceByName(NiFixedString("Bottom_Place"));
-            pMgr4->FUN_0047aab0(pSequenceTmp, 0, 0, 1.0f, 0.0f, (NiControllerSequence*)0);
+            pMgr4->ActivateSequence(pSequenceTmp, 0, 0, 1.0f, 0.0f, (NiControllerSequence*)0);
             UpdateNodeTransforms(pNode);
         }
         break;
@@ -1190,18 +1191,18 @@ void CaravanCardMenu::CaravanMenu_LoadNewCoin(int aiCoinIndex)
     sequences->AddHead(pSequenceTmp);
     ((SceneNode*)g_sceneNode)->AttachChildInAvailableSlot(pNode, true);
 }
-}  // namespace fnv_0074fc00
+}  // namespace fnv_LoadNewCoin
 
 struct GameList
 {
-    unsigned int __thiscall FUN_0044ddc0();
+    unsigned int __thiscall GetFlags_0044ddc0_2();
     int* __thiscall BSSimpleArray_NiAVObject_1024_GetAt(unsigned int index);
     void __thiscall BSSimpleArray_Actor_1024_RemoveFast(unsigned int index, int removeFlag);
     ~GameList();
 };
 struct GroupRegistry
 {
-    bool __thiscall FUN_00853130(void* key, GameList** result);
+    bool __thiscall GetAt_00853130(void* key, GameList** result);
     void __thiscall RemoveKey(void* key);
     void __thiscall RemoveValueFromGroup(void* key, int value);
 };
@@ -1213,13 +1214,13 @@ struct GroupRegistry
 void __thiscall GroupRegistry::RemoveValueFromGroup(void* key, int value)
 {
     GameList* entries = 0;
-    if (FUN_00853130(key, &entries))
+    if (GetAt_00853130(key, &entries))
     {
-        for (unsigned int index = 0; index < entries->FUN_0044ddc0(); ++index)
+        for (unsigned int index = 0; index < entries->GetFlags_0044ddc0_2(); ++index)
         {
             if (*entries->BSSimpleArray_NiAVObject_1024_GetAt(index) == value)
             {
-                if (entries->FUN_0044ddc0() == 1)
+                if (entries->GetFlags_0044ddc0_2() == 1)
                 {
                     delete entries;
                     RemoveKey(key);
@@ -1265,11 +1266,11 @@ struct OtherMember
     int c;
     int d;
 };
-extern int DAT_011d9170, DAT_011d9174, DAT_011d916c;
+extern int xg_11d9170_011d9170, xg_11d9174_011d9174, g_iCaravanXTrait;
 int __cdecl RegisterTrait(const char*, int);
 // Retained: CaravanMenu.h lacks typed members and their implicit construction/EH cleanup;
 // using its byte-array layout leaves the original constructor at 0x0073b7e0 unpaired.
-struct FUN_0073b7e0 : Menu
+struct CaravanMenu_View : Menu
 {
     int unk028;
     int unk02c;
@@ -1976,19 +1977,20 @@ struct FUN_0073b7e0 : Menu
     char unke84;
     char unke85;
     char unke86;
-    FUN_0073b7e0();
-    virtual ~FUN_0073b7e0();
+    CaravanMenu_View();
+    virtual ~CaravanMenu_View();
     void Initialize();
     void SetState(int, int);
 };
 // Registers the _current_value, _Value and _x traits, initialises member fields, then calls Initialize and SetState(1,1) and allocates two MenuLists.
 // @fnv 0x0073b7e0
+// src: XBOX_RETAIL_PDB 0x0073b7e0
 // pdb: CaravanMenu::CaravanMenu | CaravanMenu.obj | retail, string-set bridge, high
-FUN_0073b7e0::FUN_0073b7e0()
+CaravanMenu_View::CaravanMenu_View()
 {
-    DAT_011d9170 = RegisterTrait("_current_value", -1);
-    DAT_011d9174 = RegisterTrait("_Value", -1);
-    DAT_011d916c = RegisterTrait("_x", -1);
+    xg_11d9170_011d9170 = RegisterTrait("_current_value", -1);
+    xg_11d9174_011d9174 = RegisterTrait("_Value", -1);
+    g_iCaravanXTrait = RegisterTrait("_x", -1);
     unk02c = 0;
     unk0fc = 0;
     unkadc = 0;
@@ -2344,17 +2346,17 @@ void SceneMenu::CaravanMenu_PrepareShared3DElements()
 
 struct CurrencyForm
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct CurrencyItem
 {
-    CurrencyForm* FUN_0044ddc0();
-    int FUN_00726070();
+    CurrencyForm* GetFlags_0044ddc0_2();
+    int BSstrcat_00726070();
 };
 struct CurrencyLink
 {
-    CurrencyItem** FUN_006815c0();
-    CurrencyLink* FUN_00726070();
+    CurrencyItem** GetItem_Class_006815c0();
+    CurrencyLink* BSstrcat_00726070();
 };
 struct CurrencyList
 {
@@ -2367,8 +2369,8 @@ struct CurrencyHandler
     void UpdateInventoryForReference(CurrencyReference* apVendor);
     CurrencyList* TESDataHandler_GetBarterContainer();
 };
-extern CurrencyHandler* g_011c3f2c;
-extern CurrencyReference* g_011dea3c;
+extern CurrencyHandler* g_dataHandler_011c3f2c;
+extern CurrencyReference* g_thePlayer_011dea3c;
 int TESValueForm_GetFormValue(CurrencyForm* form);
 struct CurrencyQuery
 {
@@ -3080,48 +3082,48 @@ struct CurrencyQuery
 void CurrencyQuery::ComputePlayerAndTargetTotals()
 {
     playerTotal = 0;
-    g_011c3f2c->UpdateInventoryForReference(g_011dea3c);
-    CurrencyList* list = g_011c3f2c->TESDataHandler_GetBarterContainer();
+    g_dataHandler_011c3f2c->UpdateInventoryForReference(g_thePlayer_011dea3c);
+    CurrencyList* list = g_dataHandler_011c3f2c->TESDataHandler_GetBarterContainer();
     playerTotal = list->GetCountableItemCount();
     CurrencyLink* link5 = list->head;
     CurrencyForm* form = 0;
-    while (link5 && *link5->FUN_006815c0())
+    while (link5 && *link5->GetItem_Class_006815c0())
     {
         int count = 0;
-        form = (*link5->FUN_006815c0())->FUN_0044ddc0();
-        if (form && form->FUN_00401170() == 0x74)
+        form = (*link5->GetItem_Class_006815c0())->GetFlags_0044ddc0_2();
+        if (form && form->GetFormType_00401170() == 0x74)
         {
-            if ((*link5->FUN_006815c0())->FUN_00726070() > 0)
+            if ((*link5->GetItem_Class_006815c0())->BSstrcat_00726070() > 0)
             {
-                count = (*link5->FUN_006815c0())->FUN_00726070();
+                count = (*link5->GetItem_Class_006815c0())->BSstrcat_00726070();
                 playerTotal += TESValueForm_GetFormValue(form) * count;
             }
         }
         else
             form = 0;
-        link5 = link5->FUN_00726070();
+        link5 = link5->BSstrcat_00726070();
     }
     targetTotal = 0;
-    g_011c3f2c->UpdateInventoryForReference(target);
-    list = g_011c3f2c->TESDataHandler_GetBarterContainer();
+    g_dataHandler_011c3f2c->UpdateInventoryForReference(target);
+    list = g_dataHandler_011c3f2c->TESDataHandler_GetBarterContainer();
     targetTotal = list->GetCountableItemCount();
     link5 = list->head;
     form = 0;
-    while (link5 && *link5->FUN_006815c0())
+    while (link5 && *link5->GetItem_Class_006815c0())
     {
         int count = 0;
-        form = (*link5->FUN_006815c0())->FUN_0044ddc0();
-        if (form && form->FUN_00401170() == 0x74)
+        form = (*link5->GetItem_Class_006815c0())->GetFlags_0044ddc0_2();
+        if (form && form->GetFormType_00401170() == 0x74)
         {
-            if ((*link5->FUN_006815c0())->FUN_00726070() > 0)
+            if ((*link5->GetItem_Class_006815c0())->BSstrcat_00726070() > 0)
             {
-                count = (*link5->FUN_006815c0())->FUN_00726070();
+                count = (*link5->GetItem_Class_006815c0())->BSstrcat_00726070();
                 targetTotal += TESValueForm_GetFormValue(form) * count;
             }
         }
         else
             form = 0;
-        link5 = link5->FUN_00726070();
+        link5 = link5->BSstrcat_00726070();
     }
 }
 
@@ -3140,7 +3142,7 @@ struct UpdateData
 };
 struct Property
 {
-    int FUN_00441110();
+    int GetMinLevel_00441110();
 };
 struct Node
 {
@@ -3203,68 +3205,68 @@ struct Node
     void NiAVObject_Update(const UpdateData&);
     Node* NiObjectNET_GetController(void*);
     Node* NiControllerManager_GetSequenceByName(const FixedString&);
-    void FUN_0048fef0(float);
-    Property* FUN_00a59d30(int);
+    void DeactivateAll(float);
+    Property* NiAVObject_GetProperty(int);
 };
 struct Loader
 {
     Node* ModelLoader_LoadFile(const char*, int, bool, int, int, int);
 };
-extern Loader* DAT_011c3b3c;
+extern Loader* g_modelLoader_011c3b3c;
 struct Scene
 {
     Node* Modelloader_GetReferencedThis();
 };
-extern Scene DAT_011d91e4;
-extern unsigned int DAT_011f36ac;
+extern Scene g_sceneNode_011d91e4_2;
+extern unsigned int controllerType_011f36ac;
 struct Array
 {
     unsigned int unk00, unk04, unk08, unk0c;
-    void FUN_008454f0(bool);
+    void Clear_Class_008454f0(bool);
 };
 struct PlayerName
 {
-    const char* FUN_005ae380();
+    const char* srand_005ae380();
 };
 struct Player
 {
     PlayerName* GetField618();
 };
-extern Player* DAT_011dea3c;
-extern Setting DAT_011d2e68;
-extern Setting DAT_011d3d48;
-extern Setting DAT_011d2f70;
-extern Setting DAT_011d2160;
-extern Setting DAT_011d2ec8;
-extern Setting DAT_011d3ea4;
-extern Setting DAT_011d354c;
-extern Setting DAT_011d2784;
-extern const char DAT_0107121c[];
-extern const char DAT_010711e4[];
-extern const char DAT_010714c8[];
-extern const char DAT_010714b4[];
-extern const char DAT_010714a8[];
-extern const char DAT_01071494[];
-extern const char DAT_01071480[];
-extern const char DAT_01071474[];
-extern const char DAT_0107145c[];
-extern const char DAT_01071444[];
-extern const char DAT_01071430[];
-extern const char DAT_01071418[];
-extern const char DAT_01071400[];
-extern const char DAT_010713f0[];
-extern const char DAT_010713e4[];
-extern const char DAT_010713d4[];
-extern const char DAT_010713c0[];
-extern const char DAT_010713a8[];
-extern const char DAT_0107139c[];
-extern const char DAT_0107138c[];
-extern const char DAT_0107137c[];
-extern const char DAT_01071368[];
-extern const char DAT_01012058[];
-extern const char DAT_010633a0[];
-extern const char DAT_01071358[];
-extern int DAT_011d9174;
+extern Player* g_thePlayer_011dea3c_2;
+extern Setting sCaravanDeckText;
+extern Setting sRSMRandomize;
+extern Setting sTotalCardsText;
+extern Setting sAllCardsText;
+extern Setting sNavigateText;
+extern Setting sAddText;
+extern Setting sRemoveText;
+extern Setting sPlayCaravanText;
+extern const char str_MeshesTerminalsNVCaravanNVCaravan_0107121c[];
+extern const char str_MeshesTerminalsNVCaravanNVCaravan[];
+extern const char str_DeckStepForward[];
+extern const char str_DeckStepReverse[];
+extern const char str_DeckModify[];
+extern const char str_DeckFastForward[];
+extern const char str_DeckFastReverse[];
+extern const char str_DeckWipe[];
+extern const char str_AvailableStepForward[];
+extern const char str_AvailableStepReverse[];
+extern const char str_AvailableModify[];
+extern const char str_AvailableFastForward[];
+extern const char str_AvailableFastReverse[];
+extern const char str_AvailableWipe[];
+extern const char str_Deck0[];
+extern const char str_Deck0Back0[];
+extern const char str_Available0[];
+extern const char str_Available0Back0[];
+extern const char str_Deck[];
+extern const char str_DeckBack0[];
+extern const char str_Available[];
+extern const char str_AvailableBack0[];
+extern const char kItemNameFormat[];
+extern const char kCaravanDeckButtonText[];
+extern const char str_PCButtonText[];
+extern int xg_11d9174_011d9174;
 int MinInt(int, int);
 void NiTimeController_StartAnimations(Node*);
 void BSsprintf(char*, unsigned int, const char*, ...);
@@ -3272,6 +3274,7 @@ Node* BSUtilities_GetObjectByName(Node*, const char*);
 bool InterfaceManager_Has360Controller();
 int Tile_TextToTrait(const char*);
 // @fnv 0x0073d850
+// src: XBOX_RETAIL_PDB 0x0073d850
 }
 
 // src: XBOX_RETAIL_PDB 0x0073d850
@@ -3280,38 +3283,38 @@ int Tile_TextToTrait(const char*);
 void CaravanMenu::PrepareDeckMenu()
 {
     using namespace CaravanSetup;
-    (*(Node**)((char*)this + 0x18c)) = DAT_011c3b3c->ModelLoader_LoadFile(DAT_0107121c, 0, true, 0, 0, 0);
-    (*(Node**)((char*)this + 0x188)) = DAT_011c3b3c->ModelLoader_LoadFile(DAT_010711e4, 0, true, 0, 0, 0);
-    DAT_011d91e4.Modelloader_GetReferencedThis()->Attach((*(Node**)((char*)this + 0x188)), true);
-    DAT_011d91e4.Modelloader_GetReferencedThis()->Attach((*(Node**)((char*)this + 0x18c)), true);
-    (*(Array*)((char*)this + 0x164)).FUN_008454f0(true);
-    (*(Array*)((char*)this + 0x174)).FUN_008454f0(true);
-    DAT_011d91e4.Modelloader_GetReferencedThis()->NiAVObject_Update(UpdateData(0, 0, 0));
+    (*(Node**)((char*)this + 0x18c)) = g_modelLoader_011c3b3c->ModelLoader_LoadFile(str_MeshesTerminalsNVCaravanNVCaravan_0107121c, 0, true, 0, 0, 0);
+    (*(Node**)((char*)this + 0x188)) = g_modelLoader_011c3b3c->ModelLoader_LoadFile(str_MeshesTerminalsNVCaravanNVCaravan, 0, true, 0, 0, 0);
+    g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->Attach((*(Node**)((char*)this + 0x188)), true);
+    g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->Attach((*(Node**)((char*)this + 0x18c)), true);
+    (*(Array*)((char*)this + 0x164)).Clear_Class_008454f0(true);
+    (*(Array*)((char*)this + 0x174)).Clear_Class_008454f0(true);
+    g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->NiAVObject_Update(UpdateData(0, 0, 0));
     (*(int*)((char*)this + 0xae8)) = CaravanSetup::MinInt((*(int*)((char*)this + 0xadc)), (*(int*)((char*)this + 0xae0)));
-    Node* pNode = (*(Node**)((char*)this + 0x18c))->NiObjectNET_GetController(&DAT_011f36ac);
+    Node* pNode = (*(Node**)((char*)this + 0x18c))->NiObjectNET_GetController(&controllerType_011f36ac);
     if (pNode)
     {
         (*(Node**)((char*)this + 0x270)) = pNode;
-        (*(Node**)((char*)this + 0x274)) = (*(Node**)((char*)this + 0x270))->NiControllerManager_GetSequenceByName(FixedString(DAT_010714c8));
-        (*(Node**)((char*)this + 0x278)) = (*(Node**)((char*)this + 0x270))->NiControllerManager_GetSequenceByName(FixedString(DAT_010714b4));
-        (*(Node**)((char*)this + 0x27c)) = (*(Node**)((char*)this + 0x270))->NiControllerManager_GetSequenceByName(FixedString(DAT_010714a8));
-        (*(Node**)((char*)this + 0x280)) = (*(Node**)((char*)this + 0x270))->NiControllerManager_GetSequenceByName(FixedString(DAT_01071494));
-        (*(Node**)((char*)this + 0x284)) = (*(Node**)((char*)this + 0x270))->NiControllerManager_GetSequenceByName(FixedString(DAT_01071480));
-        (*(Node**)((char*)this + 0x288)) = (*(Node**)((char*)this + 0x270))->NiControllerManager_GetSequenceByName(FixedString(DAT_01071474));
-        (*(Node**)((char*)this + 0x270))->FUN_0048fef0(0);
+        (*(Node**)((char*)this + 0x274)) = (*(Node**)((char*)this + 0x270))->NiControllerManager_GetSequenceByName(FixedString(str_DeckStepForward));
+        (*(Node**)((char*)this + 0x278)) = (*(Node**)((char*)this + 0x270))->NiControllerManager_GetSequenceByName(FixedString(str_DeckStepReverse));
+        (*(Node**)((char*)this + 0x27c)) = (*(Node**)((char*)this + 0x270))->NiControllerManager_GetSequenceByName(FixedString(str_DeckModify));
+        (*(Node**)((char*)this + 0x280)) = (*(Node**)((char*)this + 0x270))->NiControllerManager_GetSequenceByName(FixedString(str_DeckFastForward));
+        (*(Node**)((char*)this + 0x284)) = (*(Node**)((char*)this + 0x270))->NiControllerManager_GetSequenceByName(FixedString(str_DeckFastReverse));
+        (*(Node**)((char*)this + 0x288)) = (*(Node**)((char*)this + 0x270))->NiControllerManager_GetSequenceByName(FixedString(str_DeckWipe));
+        (*(Node**)((char*)this + 0x270))->DeactivateAll(0);
         NiTimeController_StartAnimations((*(Node**)((char*)this + 0x18c)));
     }
-    pNode = (*(Node**)((char*)this + 0x188))->NiObjectNET_GetController(&DAT_011f36ac);
+    pNode = (*(Node**)((char*)this + 0x188))->NiObjectNET_GetController(&controllerType_011f36ac);
     if (pNode)
     {
         (*(Node**)((char*)this + 0x254)) = pNode;
-        (*(Node**)((char*)this + 0x258)) = (*(Node**)((char*)this + 0x254))->NiControllerManager_GetSequenceByName(FixedString(DAT_0107145c));
-        (*(Node**)((char*)this + 0x25c)) = (*(Node**)((char*)this + 0x254))->NiControllerManager_GetSequenceByName(FixedString(DAT_01071444));
-        (*(Node**)((char*)this + 0x260)) = (*(Node**)((char*)this + 0x254))->NiControllerManager_GetSequenceByName(FixedString(DAT_01071430));
-        (*(Node**)((char*)this + 0x264)) = (*(Node**)((char*)this + 0x254))->NiControllerManager_GetSequenceByName(FixedString(DAT_01071418));
-        (*(Node**)((char*)this + 0x268)) = (*(Node**)((char*)this + 0x254))->NiControllerManager_GetSequenceByName(FixedString(DAT_01071400));
-        (*(Node**)((char*)this + 0x26c)) = (*(Node**)((char*)this + 0x254))->NiControllerManager_GetSequenceByName(FixedString(DAT_010713f0));
-        (*(Node**)((char*)this + 0x254))->FUN_0048fef0(0);
+        (*(Node**)((char*)this + 0x258)) = (*(Node**)((char*)this + 0x254))->NiControllerManager_GetSequenceByName(FixedString(str_AvailableStepForward));
+        (*(Node**)((char*)this + 0x25c)) = (*(Node**)((char*)this + 0x254))->NiControllerManager_GetSequenceByName(FixedString(str_AvailableStepReverse));
+        (*(Node**)((char*)this + 0x260)) = (*(Node**)((char*)this + 0x254))->NiControllerManager_GetSequenceByName(FixedString(str_AvailableModify));
+        (*(Node**)((char*)this + 0x264)) = (*(Node**)((char*)this + 0x254))->NiControllerManager_GetSequenceByName(FixedString(str_AvailableFastForward));
+        (*(Node**)((char*)this + 0x268)) = (*(Node**)((char*)this + 0x254))->NiControllerManager_GetSequenceByName(FixedString(str_AvailableFastReverse));
+        (*(Node**)((char*)this + 0x26c)) = (*(Node**)((char*)this + 0x254))->NiControllerManager_GetSequenceByName(FixedString(str_AvailableWipe));
+        (*(Node**)((char*)this + 0x254))->DeactivateAll(0);
         NiTimeController_StartAnimations((*(Node**)((char*)this + 0x188)));
     }
     for (int iClearIndex = 0; iClearIndex < 96; ++iClearIndex)
@@ -3322,99 +3325,99 @@ void CaravanMenu::PrepareDeckMenu()
         {
             char cardNames[4][25];
 
-            BSsprintf(cardNames[0], 25, DAT_010713e4, index + 1, index);
-            BSsprintf(cardNames[1], 25, DAT_010713d4, index + 1);
-            BSsprintf(cardNames[2], 25, DAT_010713c0, index + 1, index);
-            BSsprintf(cardNames[3], 25, DAT_010713a8, index + 1);
+            BSsprintf(cardNames[0], 25, str_Deck0, index + 1, index);
+            BSsprintf(cardNames[1], 25, str_Deck0Back0, index + 1);
+            BSsprintf(cardNames[2], 25, str_Available0, index + 1, index);
+            BSsprintf(cardNames[3], 25, str_Available0Back0, index + 1);
             Node* pCardNode = 0;
             pCardNode = BSUtilities_GetObjectByName((*(Node**)((char*)this + 0x18c)), cardNames[0]);
-            ((Property**)((char*)this + 0x8ec))[index] = (!pCardNode->FUN_00a59d30(3) ? 0
-                                                              : (pCardNode->FUN_00a59d30(3)->FUN_00441110() >= 8 &&
-                                                                 pCardNode->FUN_00a59d30(3)->FUN_00441110() <= 12))
-                                     ? pCardNode->FUN_00a59d30(3)
+            ((Property**)((char*)this + 0x8ec))[index] = (!pCardNode->NiAVObject_GetProperty(3) ? 0
+                                                              : (pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() >= 8 &&
+                                                                 pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() <= 12))
+                                     ? pCardNode->NiAVObject_GetProperty(3)
                                      : 0;
             pCardNode = BSUtilities_GetObjectByName((*(Node**)((char*)this + 0x18c)), cardNames[1]);
-            ((Property**)((char*)this + 0x94c))[index] = (!pCardNode->FUN_00a59d30(3) ? 0
-                                                              : (pCardNode->FUN_00a59d30(3)->FUN_00441110() >= 8 &&
-                                                                 pCardNode->FUN_00a59d30(3)->FUN_00441110() <= 12))
-                                     ? pCardNode->FUN_00a59d30(3)
+            ((Property**)((char*)this + 0x94c))[index] = (!pCardNode->NiAVObject_GetProperty(3) ? 0
+                                                              : (pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() >= 8 &&
+                                                                 pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() <= 12))
+                                     ? pCardNode->NiAVObject_GetProperty(3)
                                      : 0;
             pCardNode = BSUtilities_GetObjectByName((*(Node**)((char*)this + 0x188)), cardNames[2]);
-            ((Property**)((char*)this + 0x9ac))[index] = (!pCardNode->FUN_00a59d30(3) ? 0
-                                                           : (pCardNode->FUN_00a59d30(3)->FUN_00441110() >= 8 &&
-                                                              pCardNode->FUN_00a59d30(3)->FUN_00441110() <= 12))
-                                  ? pCardNode->FUN_00a59d30(3)
+            ((Property**)((char*)this + 0x9ac))[index] = (!pCardNode->NiAVObject_GetProperty(3) ? 0
+                                                           : (pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() >= 8 &&
+                                                              pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() <= 12))
+                                  ? pCardNode->NiAVObject_GetProperty(3)
                                   : 0;
             pCardNode = BSUtilities_GetObjectByName((*(Node**)((char*)this + 0x188)), cardNames[3]);
-            ((Property**)((char*)this + 0xa0c))[index] = (!pCardNode->FUN_00a59d30(3) ? 0
-                                                           : (pCardNode->FUN_00a59d30(3)->FUN_00441110() >= 8 &&
-                                                              pCardNode->FUN_00a59d30(3)->FUN_00441110() <= 12))
-                                  ? pCardNode->FUN_00a59d30(3)
+            ((Property**)((char*)this + 0xa0c))[index] = (!pCardNode->NiAVObject_GetProperty(3) ? 0
+                                                           : (pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() >= 8 &&
+                                                              pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() <= 12))
+                                  ? pCardNode->NiAVObject_GetProperty(3)
                                   : 0;
         }
         else
         {
             char cardNames[4][25];
 
-            BSsprintf(cardNames[0], 25, DAT_0107139c, index + 1, index);
-            BSsprintf(cardNames[1], 25, DAT_0107138c, index + 1);
-            BSsprintf(cardNames[2], 25, DAT_0107137c, index + 1, index);
-            BSsprintf(cardNames[3], 25, DAT_01071368, index + 1);
+            BSsprintf(cardNames[0], 25, str_Deck, index + 1, index);
+            BSsprintf(cardNames[1], 25, str_DeckBack0, index + 1);
+            BSsprintf(cardNames[2], 25, str_Available, index + 1, index);
+            BSsprintf(cardNames[3], 25, str_AvailableBack0, index + 1);
             Node* pCardNode = 0;
             pCardNode = BSUtilities_GetObjectByName((*(Node**)((char*)this + 0x18c)), cardNames[0]);
-            ((Property**)((char*)this + 0x8ec))[index] = (!pCardNode->FUN_00a59d30(3) ? 0
-                                                              : (pCardNode->FUN_00a59d30(3)->FUN_00441110() >= 8 &&
-                                                                 pCardNode->FUN_00a59d30(3)->FUN_00441110() <= 12))
-                                     ? pCardNode->FUN_00a59d30(3)
+            ((Property**)((char*)this + 0x8ec))[index] = (!pCardNode->NiAVObject_GetProperty(3) ? 0
+                                                              : (pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() >= 8 &&
+                                                                 pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() <= 12))
+                                     ? pCardNode->NiAVObject_GetProperty(3)
                                      : 0;
             pCardNode = BSUtilities_GetObjectByName((*(Node**)((char*)this + 0x18c)), cardNames[1]);
-            ((Property**)((char*)this + 0x94c))[index] = (!pCardNode->FUN_00a59d30(3) ? 0
-                                                              : (pCardNode->FUN_00a59d30(3)->FUN_00441110() >= 8 &&
-                                                                 pCardNode->FUN_00a59d30(3)->FUN_00441110() <= 12))
-                                     ? pCardNode->FUN_00a59d30(3)
+            ((Property**)((char*)this + 0x94c))[index] = (!pCardNode->NiAVObject_GetProperty(3) ? 0
+                                                              : (pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() >= 8 &&
+                                                                 pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() <= 12))
+                                     ? pCardNode->NiAVObject_GetProperty(3)
                                      : 0;
             pCardNode = BSUtilities_GetObjectByName((*(Node**)((char*)this + 0x188)), cardNames[2]);
-            ((Property**)((char*)this + 0x9ac))[index] = (!pCardNode->FUN_00a59d30(3) ? 0
-                                                           : (pCardNode->FUN_00a59d30(3)->FUN_00441110() >= 8 &&
-                                                              pCardNode->FUN_00a59d30(3)->FUN_00441110() <= 12))
-                                  ? pCardNode->FUN_00a59d30(3)
+            ((Property**)((char*)this + 0x9ac))[index] = (!pCardNode->NiAVObject_GetProperty(3) ? 0
+                                                           : (pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() >= 8 &&
+                                                              pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() <= 12))
+                                  ? pCardNode->NiAVObject_GetProperty(3)
                                   : 0;
             pCardNode = BSUtilities_GetObjectByName((*(Node**)((char*)this + 0x188)), cardNames[3]);
-            ((Property**)((char*)this + 0xa0c))[index] = (!pCardNode->FUN_00a59d30(3) ? 0
-                                                           : (pCardNode->FUN_00a59d30(3)->FUN_00441110() >= 8 &&
-                                                              pCardNode->FUN_00a59d30(3)->FUN_00441110() <= 12))
-                                  ? pCardNode->FUN_00a59d30(3)
+            ((Property**)((char*)this + 0xa0c))[index] = (!pCardNode->NiAVObject_GetProperty(3) ? 0
+                                                           : (pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() >= 8 &&
+                                                              pCardNode->NiAVObject_GetProperty(3)->GetMinLevel_00441110() <= 12))
+                                  ? pCardNode->NiAVObject_GetProperty(3)
                                   : 0;
         }
     }
     SwapDeckBuildingTextures(12, 0);
     (*(int*)((char*)this + 0x28)) = 1;
     (*(int*)((char*)this + 0x2c)) = 1;
-    (*(Tile**)((char*)this + 0x54))->SetTraitFloat(CaravanSetup::DAT_011d9174, 1.0f);
-    (*(Tile**)((char*)this + 0x54))->Set(CaravanSetup::DAT_011d9174, (*(unsigned int*)((char*)this + 0xaf0)));
-    (*(Tile**)((char*)this + 0x50))->SetTraitFloat(CaravanSetup::DAT_011d9174, 1.0f);
-    (*(Tile**)((char*)this + 0x50))->Set(CaravanSetup::DAT_011d9174, (unsigned int)CaravanSetup::DAT_011dea3c->GetField618()->FUN_005ae380());
+    (*(Tile**)((char*)this + 0x54))->SetTraitFloat(CaravanSetup::xg_11d9174_011d9174, 1.0f);
+    (*(Tile**)((char*)this + 0x54))->Set(CaravanSetup::xg_11d9174_011d9174, (*(unsigned int*)((char*)this + 0xaf0)));
+    (*(Tile**)((char*)this + 0x50))->SetTraitFloat(CaravanSetup::xg_11d9174_011d9174, 1.0f);
+    (*(Tile**)((char*)this + 0x50))->Set(CaravanSetup::xg_11d9174_011d9174, (unsigned int)CaravanSetup::g_thePlayer_011dea3c_2->GetField618()->srand_005ae380());
     char labelText[260];
-    BSsprintf(labelText, 260, DAT_01012058, DAT_011d3d48.FUN_00403df0(), DAT_011d2e68.FUN_00403df0());
-    (*(Tile**)((char*)this + 0x58))->Tile_Set_00a01350(4036, labelText, true);
+    BSsprintf(labelText, 260, kItemNameFormat, sRSMRandomize.String_00403df0(), sCaravanDeckText.String_00403df0());
+    (*(Tile**)((char*)this + 0x58))->Set_00a01350(4036, labelText, true);
     (*(Tile**)((char*)this + 0x58))->Tile_Set(4001, reinterpret_cast<float (__thiscall*)(Tile*, int, bool)>(ReadTileTraitWithPropagation)((*(Tile**)((char*)this + 0x58)), 4001, true) - 150.0);
     (*(Tile**)((char*)this + 0x58))->Tile_SetChangeFlag(1);
     if (!InterfaceManager_Has360Controller())
-        (*(Tile**)((char*)this + 0x58))->Tile_Set_00a01350(Tile_TextToTrait(DAT_01071358), DAT_010633a0, true);
+        (*(Tile**)((char*)this + 0x58))->Set_00a01350(Tile_TextToTrait(str_PCButtonText), kCaravanDeckButtonText, true);
     (*(Tile**)((char*)this + 0x5c))->Tile_Set(4001, reinterpret_cast<float (__thiscall*)(Tile*, int, bool)>(ReadTileTraitWithPropagation)((*(Tile**)((char*)this + 0x5c)), 4001, true) - 150.0);
     (*(Tile**)((char*)this + 0x5c))->Tile_SetChangeFlag(1);
-    (*(Tile**)((char*)this + 0x30))->FUN_00700320(4003, false);
-    (*(Tile**)((char*)this + 0x34))->FUN_00700320(4003, true);
-    (*(Tile**)((char*)this + 0x38))->FUN_00700320(4003, false);
-    (*(Tile**)((char*)this + 0x3c))->FUN_00700320(4003, false);
-    (*(Tile**)((char*)this + 0xd8))->Tile_Set_00a01350(4036, DAT_011d2e68.FUN_00403df0(), true);
-    (*(Tile**)((char*)this + 0xdc))->Tile_Set_00a01350(4036, DAT_011d2f70.FUN_00403df0(), true);
-    (*(Tile**)((char*)this + 0x5c))->Tile_Set_00a01350(4036, DAT_011d2160.FUN_00403df0(), true);
-    (*(Tile**)((char*)this + 0xcc))->Tile_Set_00a01350(4036, DAT_011d2ec8.FUN_00403df0(), true);
-    (*(Tile**)((char*)this + 0x60))->Tile_Set_00a01350(4036, DAT_011d3ea4.FUN_00403df0(), true);
-    (*(Tile**)((char*)this + 0x64))->Tile_Set_00a01350(4036, DAT_011d354c.FUN_00403df0(), true);
-    (*(Tile**)((char*)this + 0x68))->Tile_Set_00a01350(4036, DAT_011d2784.FUN_00403df0(), true);
-    (*(Tile**)((char*)this + 0xcc))->FUN_00700320(4003, false);
+    (*(Tile**)((char*)this + 0x30))->Set_00700320(4003, false);
+    (*(Tile**)((char*)this + 0x34))->Set_00700320(4003, true);
+    (*(Tile**)((char*)this + 0x38))->Set_00700320(4003, false);
+    (*(Tile**)((char*)this + 0x3c))->Set_00700320(4003, false);
+    (*(Tile**)((char*)this + 0xd8))->Set_00a01350(4036, sCaravanDeckText.String_00403df0(), true);
+    (*(Tile**)((char*)this + 0xdc))->Set_00a01350(4036, sTotalCardsText.String_00403df0(), true);
+    (*(Tile**)((char*)this + 0x5c))->Set_00a01350(4036, sAllCardsText.String_00403df0(), true);
+    (*(Tile**)((char*)this + 0xcc))->Set_00a01350(4036, sNavigateText.String_00403df0(), true);
+    (*(Tile**)((char*)this + 0x60))->Set_00a01350(4036, sAddText.String_00403df0(), true);
+    (*(Tile**)((char*)this + 0x64))->Set_00a01350(4036, sRemoveText.String_00403df0(), true);
+    (*(Tile**)((char*)this + 0x68))->Set_00a01350(4036, sPlayCaravanText.String_00403df0(), true);
+    (*(Tile**)((char*)this + 0xcc))->Set_00700320(4003, false);
     (*(Tile**)((char*)this + 0xcc))->Tile_SetChangeFlag(4);
     CaravanMenu_UpdateCaravanFlags();
 }
@@ -3424,7 +3427,7 @@ struct TileNode
 
     TileNode* Tile_GetChildByName(const char*);
 
-    double FUN_00a011b0(unsigned int, int);
+    double GetFloat_00a011b0(unsigned int, int);
 
     void Tile_Set(unsigned int, float);
 
@@ -3432,17 +3435,17 @@ struct TileNode
 
     void SetTraitAndReset(int, float);
 
-    void FUN_00715c60(int, unsigned int);
+    void Set_00715c60(int, unsigned int);
 
-    void Tile_Set_00a01350(int, unsigned int, int);
+    void Set_00a01350(int, unsigned int, int);
 
-    void FUN_00700320(int, int);
+    void Set_00700320(int, int);
 };
 
 
 struct GlobalString
 {
-    unsigned int FUN_00403df0();
+    unsigned int String_00403df0();
 };
 
 struct CaravanState
@@ -3471,31 +3474,31 @@ struct CaravanState
     void SetField628(unsigned int);
 };
 
-extern int DAT_011d9174;
+extern int xg_11d9174_011d9174;
 
-extern const double DAT_0106c948;
+extern const double kDouble_150;
 
-extern const char str_010716a4[];
+extern const char str_GAMECaravanWin[];
 
-extern const char str_01071694[];
+extern const char str_GAMECaravanLose[];
 
-extern const char UNK_01071684[];
+extern const char str_CRMInfoRect[];
 
-extern const char UNK_010714ec[];
+extern const char ammoCountFormat[];
 
-extern GlobalString DAT_011d4b58;
+extern GlobalString sCaravanYouWinText;
 
-extern GlobalString DAT_011d1e6c;
+extern GlobalString sCaravanYouLoseText;
 
-extern GlobalString DAT_011d309c;
+extern GlobalString sCaravanWinningsText;
 
-extern GlobalString DAT_011d4f3c;
+extern GlobalString sCaravanLossesText;
 
-extern GlobalString DAT_011d2ab4;
+extern GlobalString sCaravanWinLossText;
 
-extern GlobalString DAT_011d3360;
+extern GlobalString sCaravanBiggestAnteText;
 
-void __cdecl FUN_004d5c60(int);
+void __cdecl IncrementMiscStat_004d5c60(int);
 
 struct SoundManager
 {
@@ -3517,94 +3520,94 @@ void CaravanMenu::PrepareResultsMenu()
 
     (*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0x2c))) = 3;
 
-    if (IsFlagSet_00740f10(0x400))
+    if (HasFlag_00740f10(0x400))
     {
 
-        ((CaravanState*)DAT_011dea3c)->PlayerCharacter_SetCaravanCapWinnings(((CaravanState*)DAT_011dea3c)->GetFieldAtOffset61C() + (*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))));
+        ((CaravanState*)g_thePlayer_011dea3c_2)->PlayerCharacter_SetCaravanCapWinnings(((CaravanState*)g_thePlayer_011dea3c_2)->GetFieldAtOffset61C() + (*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))));
 
-        ((CaravanState*)DAT_011dea3c)->SetField624(((CaravanState*)DAT_011dea3c)->GetRegionDataManager() + 1);
+        ((CaravanState*)g_thePlayer_011dea3c_2)->SetField624(((CaravanState*)g_thePlayer_011dea3c_2)->GetRegionDataManager() + 1);
 
-        if ((*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))) > ((CaravanState*)DAT_011dea3c)->GetMember62C())
+        if ((*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))) > ((CaravanState*)g_thePlayer_011dea3c_2)->GetMember62C())
 
-            ((CaravanState*)DAT_011dea3c)->PlayerCharacter_SetCaravanLargestWinning((*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))));
+            ((CaravanState*)g_thePlayer_011dea3c_2)->PlayerCharacter_SetCaravanLargestWinning((*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))));
 
-        FUN_004d5c60(0x25);
+        IncrementMiscStat_004d5c60(0x25);
 
-        BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(str_010716a4, 0x121).Play(false);
+        BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(str_GAMECaravanWin, 0x121).Play(false);
     }
     else
     {
 
-        ((CaravanState*)DAT_011dea3c)->PlayerCharacter_SetCaravanCapLosses(((CaravanState*)DAT_011dea3c)->GetField620() + (*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))));
+        ((CaravanState*)g_thePlayer_011dea3c_2)->PlayerCharacter_SetCaravanCapLosses(((CaravanState*)g_thePlayer_011dea3c_2)->GetField620() + (*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))));
 
-        ((CaravanState*)DAT_011dea3c)->SetField628(((CaravanState*)DAT_011dea3c)->TESDataHandler_GetBarterContainer() + 1);
+        ((CaravanState*)g_thePlayer_011dea3c_2)->SetField628(((CaravanState*)g_thePlayer_011dea3c_2)->TESDataHandler_GetBarterContainer() + 1);
 
-        FUN_004d5c60(0x26);
+        IncrementMiscStat_004d5c60(0x26);
 
-        BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(str_01071694, 0x121).Play(false);
+        BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(str_GAMECaravanLose, 0x121).Play(false);
     }
 
     char buffer[0x104];
     {
-        TileNode* pGainTile = (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0x3c)))->Tile_GetChildByName(UNK_01071684);
+        TileNode* pGainTile = (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0x3c)))->Tile_GetChildByName(str_CRMInfoRect);
 
         if (pGainTile != 0)
         {
 
-            pGainTile->Tile_Set(0xfb1, (float)(pGainTile->FUN_00a011b0(0xfb1, 1) + DAT_0106c948));
+            pGainTile->Tile_Set(0xfb1, (float)(pGainTile->GetFloat_00a011b0(0xfb1, 1) + kDouble_150));
 
             pGainTile->Tile_SetChangeFlag(0x10);
         }
     }
 
-    BSsprintf(buffer, 0x104, UNK_010714ec, ((CaravanState*)DAT_011dea3c)->GetRegionDataManager(),
-                 ((CaravanState*)DAT_011dea3c)->TESDataHandler_GetBarterContainer());
+    BSsprintf(buffer, 0x104, ammoCountFormat, ((CaravanState*)g_thePlayer_011dea3c_2)->GetRegionDataManager(),
+                 ((CaravanState*)g_thePlayer_011dea3c_2)->TESDataHandler_GetBarterContainer());
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xac)))->SetTraitAndReset(DAT_011d9174, 1.0f);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xac)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xac)))->FUN_00715c60(DAT_011d9174, ((CaravanState*)DAT_011dea3c)->GetFieldAtOffset61C());
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xac)))->Set_00715c60(xg_11d9174_011d9174, ((CaravanState*)g_thePlayer_011dea3c_2)->GetFieldAtOffset61C());
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb0)))->SetTraitAndReset(DAT_011d9174, 1.0f);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb0)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb0)))->FUN_00715c60(DAT_011d9174, ((CaravanState*)DAT_011dea3c)->GetField620());
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb0)))->Set_00715c60(xg_11d9174_011d9174, ((CaravanState*)g_thePlayer_011dea3c_2)->GetField620());
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb4)))->SetTraitAndReset(DAT_011d9174, 1.0f);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb4)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb4)))->Tile_Set_00a01350(DAT_011d9174, (unsigned int)buffer, 1);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb4)))->Set_00a01350(xg_11d9174_011d9174, (unsigned int)buffer, 1);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb8)))->SetTraitAndReset(DAT_011d9174, 1.0f);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb8)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb8)))->FUN_00715c60(DAT_011d9174, ((CaravanState*)DAT_011dea3c)->GetMember62C());
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb8)))->Set_00715c60(xg_11d9174_011d9174, ((CaravanState*)g_thePlayer_011dea3c_2)->GetMember62C());
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xbc)))->Tile_Set_00a01350(0xfc4, IsFlagSet_00740f10(0x400) ? DAT_011d4b58.FUN_00403df0() : DAT_011d1e6c.FUN_00403df0(), 1);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xbc)))->Set_00a01350(0xfc4, HasFlag_00740f10(0x400) ? sCaravanYouWinText.String_00403df0() : sCaravanYouLoseText.String_00403df0(), 1);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0x30)))->FUN_00700320(0xfa3, 0);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0x30)))->Set_00700320(0xfa3, 0);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0x34)))->FUN_00700320(0xfa3, 0);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0x34)))->Set_00700320(0xfa3, 0);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0x38)))->FUN_00700320(0xfa3, 0);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0x38)))->Set_00700320(0xfa3, 0);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0x3c)))->FUN_00700320(0xfa3, 1);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0x3c)))->Set_00700320(0xfa3, 1);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xec)))->Tile_Set_00a01350(0xfc4, DAT_011d309c.FUN_00403df0(), 1);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xec)))->Set_00a01350(0xfc4, sCaravanWinningsText.String_00403df0(), 1);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xf0)))->Tile_Set_00a01350(0xfc4, DAT_011d4f3c.FUN_00403df0(), 1);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xf0)))->Set_00a01350(0xfc4, sCaravanLossesText.String_00403df0(), 1);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xf4)))->Tile_Set_00a01350(0xfc4, DAT_011d2ab4.FUN_00403df0(), 1);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xf4)))->Set_00a01350(0xfc4, sCaravanWinLossText.String_00403df0(), 1);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xf8)))->Tile_Set_00a01350(0xfc4, DAT_011d3360.FUN_00403df0(), 1);
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xf8)))->Set_00a01350(0xfc4, sCaravanBiggestAnteText.String_00403df0(), 1);
 
-    TransferBarterItems((unsigned int)IsFlagSet_00740f10(0x400));
+    TransferBarterItems((unsigned int)HasFlag_00740f10(0x400));
 }
 
-extern char DAT_01018dec[];
-extern char DAT_01025cc4[];
-extern char DAT_01049638[];
-extern char DAT_01070250[];
-extern char DAT_010716b8[];
-extern char DAT_0107170c[];
-extern char DAT_01183028[];
-extern char DAT_01186130[];
+extern char str_HelpCaravanBetting[];
+extern char str_UIPopUpMessageGeneral[];
+extern char str_InterfaceIconsMessageIconsGlow_01049638[];
+extern char str_SetInCode[];
+extern char str_MENUSCaravanMenuCreationFailedAre[];
+extern char str_DataMenusCaravanMenuXml[];
+extern char FNV_RTTI_TESForm[];
+extern char RTTI_BGSMessage[];
 struct IFace
 {
     virtual ~IFace();
@@ -4580,15 +4583,15 @@ struct Obj917c
     void CaravanMenu_PrepareShared3DElements();
     void PrepareAnteMenu();
 
-    int FUN_00726070();
-    void FUN_00a1dc70(void* p, int z);
-    void FUN_00a1dc20(int abStayHidden);
+    int BSstrcat_00726070();
+    void Menu_SetMenuTile(void* p, int z);
+    void Menu_PrepForVisibility(int abStayHidden);
 };
 
 struct Mid2
 {
-    double FUN_00a011b0(int id);
-    static float FUN_00a01530();
+    double GetFloat_00a011b0(int id);
+    static float GetInterfaceScale_00a01530();
     int Tile_Set(int id, float v, bool b);
     void* Tile_GetMenu();
 };
@@ -4611,17 +4614,17 @@ struct SysObj
 
 struct Handle
 {
-    int FUN_005ae380();
+    int srand_005ae380();
 };
 
 struct OtherObj
 {
-    int FUN_0059bb30();
+    int GetThreadID_0059bb30();
 };
 
 struct GlobalF8
 {
-    const char* FUN_004c69f0();
+    const char* GetString_004c69f0();
 };
 
 
@@ -4640,16 +4643,16 @@ struct CdeclFns
     static int BSsprintf(char* buf, int n, const char* s);
     static bool DispatchMessageToSink(char* buf, int a, const char* s, const char* t, float f, bool b);
     static int Warning_005b5e40(const char* s);
-    static TESForm* __cdecl FUN_00483a00(const char* apSearchID);
-    static int FUN_00ec43fb(int a, int z, const char* source, const char* target, int ref);
+    static TESForm* __cdecl GetFormByEditorID(const char* apSearchID);
+    static int FNV_DynamicCast_00ec43fb(int a, int z, const char* source, const char* target, int ref);
     static int TutorialMenu_Create(BGSMessage* apMessage, int abHelpManual);
 };
 
-extern GlobalF8 g_011d47f8;
-extern char DAT_011d9184;
+extern GlobalF8 sCardCountText;
+extern char g_bCaravanDebugMode;
 
 // @fnv 0x00741060
-// src: COMMUNITY 0x00741060
+// src: XBOX_RETAIL_PDB 0x00741060
 // pdb: CaravanMenu::Create | CaravanMenu.obj | retail, upstream name already matches, high
 // pdb params: apNPCChallenger, apNPCDeck, aiDiffLevel, afBetPercentage, abDebugMode
 // pdb locals: iCardTotal, ptile, pold_menu_tile, strMessage, helpForm
@@ -4657,16 +4660,16 @@ int __cdecl CaravanMenu_Create(int apNPCChallenger, int apNPCDeck, int aiDiffLev
 {
     IFace* p4 = CdeclFns::Tile_GetMenuByClass(0x43b);
     Mid2* mid5;
-    DAT_011d9180 = (InterfaceManager*)_FUN_004b7210();
-    int sum4 = ((Handle*)(size_t)((SysObj*)DAT_011dea3c)->GetField614())->FUN_005ae380() +
-               ((Handle*)(size_t)((SysObj*)DAT_011dea3c)->GetField618())->FUN_005ae380();
+    g_pCaravanInterfaceManager = (InterfaceManager*)GetMaximumDepth();
+    int sum4 = ((Handle*)(size_t)((SysObj*)g_thePlayer_011dea3c_2)->GetField614())->srand_005ae380() +
+               ((Handle*)(size_t)((SysObj*)g_thePlayer_011dea3c_2)->GetField618())->srand_005ae380();
     if (sum4 < 0x1e)
     {
         char buf[0x104];
-        CdeclFns::BSsprintf(buf, 0x104, g_011d47f8.FUN_004c69f0());
-        CdeclFns::DispatchMessageToSink(buf, 0, DAT_01049638, 0, 2.0f, false);
+        CdeclFns::BSsprintf(buf, 0x104, sCardCountText.GetString_004c69f0());
+        CdeclFns::DispatchMessageToSink(buf, 0, str_InterfaceIconsMessageIconsGlow_01049638, 0, 2.0f, false);
         {
-            BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(DAT_01025cc4, 0x121).Play(false);
+            BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(str_UIPopUpMessageGeneral, 0x121).Play(false);
         }
         return 0;
     }
@@ -4675,59 +4678,59 @@ int __cdecl CaravanMenu_Create(int apNPCChallenger, int apNPCDeck, int aiDiffLev
     {
         delete p4;
     }
-    mid5 = ((MgrX*)DAT_011d9180)->CombatController_GetCombatState(DAT_0107170c)->Tile_ReadFile();
-    DAT_011d917c = (CaravanMenu*)mid5->Tile_GetMenu();
-    if (DAT_011d917c && ((Obj917c*)DAT_011d917c)->V13() == CaravanMenu_GetClassStatic())
+    mid5 = ((MgrX*)g_pCaravanInterfaceManager)->CombatController_GetCombatState(str_DataMenusCaravanMenuXml)->Tile_ReadFile();
+    xg_11d917c_011d917c = (CaravanMenu*)mid5->Tile_GetMenu();
+    if (xg_11d917c_011d917c && ((Obj917c*)xg_11d917c_011d917c)->V13() == CaravanMenu_GetClassStatic())
     {
-        ((Obj917c*)DAT_011d917c)->m_100 = apNPCChallenger;
-        ((Obj917c*)DAT_011d917c)->m_104 = ((OtherObj*)(size_t)apNPCDeck)->FUN_0059bb30();
-        ((Obj917c*)DAT_011d917c)->m_108 = aiDiffLevel;
-        ((Obj917c*)DAT_011d917c)->m_10c = afBetPercentage;
-        ((Obj917c*)DAT_011d917c)->FUN_00a1dc70(mid5, 0);
-        if (!(unsigned char)((CaravanMenu*)DAT_011d917c)->HasAllTiles())
+        ((Obj917c*)xg_11d917c_011d917c)->m_100 = apNPCChallenger;
+        ((Obj917c*)xg_11d917c_011d917c)->m_104 = ((OtherObj*)(size_t)apNPCDeck)->GetThreadID_0059bb30();
+        ((Obj917c*)xg_11d917c_011d917c)->m_108 = aiDiffLevel;
+        ((Obj917c*)xg_11d917c_011d917c)->m_10c = afBetPercentage;
+        ((Obj917c*)xg_11d917c_011d917c)->Menu_SetMenuTile(mid5, 0);
+        if (!(unsigned char)((CaravanMenu*)xg_11d917c_011d917c)->HasAllTiles())
         {
-            CdeclFns::Warning_005b5e40(DAT_010716b8);
+            CdeclFns::Warning_005b5e40(str_MENUSCaravanMenuCreationFailedAre);
             UpdateCardSelection();
             return 0;
         }
-        if (mid5->FUN_00a011b0(0xfa7) == 6006.0 || mid5->FUN_00a011b0(0xfa7) == 102.0)
+        if (mid5->GetFloat_00a011b0(0xfa7) == 6006.0 || mid5->GetFloat_00a011b0(0xfa7) == 102.0)
         {
-            mid5->Tile_Set(0xfad, (float)mid5->FUN_00a01530(), true);
+            mid5->Tile_Set(0xfad, (float)mid5->GetInterfaceScale_00a01530(), true);
         }
-        ((Obj917c*)DAT_011d917c)->RebuildCardLists();
-        ((Obj917c*)DAT_011d917c)->m_6c->Tile_Set(0x1004, (float)((Obj917c*)DAT_011d917c)->m_af0, 0);
-        ((Obj917c*)DAT_011d917c)->m_6c->Tile_Set(DAT_011d9170, 12.0f, 0);
-        ((Tile*)((Obj917c*)DAT_011d917c)->m_6c)
-            ->SetTraitFloat(((Obj917c*)DAT_011d917c)->m_6c->Tile_TextToTrait(DAT_01070250), 1.0f);
-        DAT_011d9184 = abDebugMode;
-        ((Obj917c*)DAT_011d917c)->CaravanMenu_PrepareShared3DElements();
-        ((Obj917c*)DAT_011d917c)->PrepareAnteMenu();
-        DAT_011d917c->SetFlag(1, 0);
-        ((Obj917c*)DAT_011d917c)->FUN_00a1dc20(0);
-        if (!((SubObj*)((char*)_FUN_004b7210() + 0x4d4))->InterfaceManager_TutorialManager_HasBeenShown(0x1e))
+        ((Obj917c*)xg_11d917c_011d917c)->RebuildCardLists();
+        ((Obj917c*)xg_11d917c_011d917c)->m_6c->Tile_Set(0x1004, (float)((Obj917c*)xg_11d917c_011d917c)->m_af0, 0);
+        ((Obj917c*)xg_11d917c_011d917c)->m_6c->Tile_Set(xg_11d9170_011d9170, 12.0f, 0);
+        ((Tile*)((Obj917c*)xg_11d917c_011d917c)->m_6c)
+            ->SetTraitFloat(((Obj917c*)xg_11d917c_011d917c)->m_6c->Tile_TextToTrait(str_SetInCode), 1.0f);
+        g_bCaravanDebugMode = abDebugMode;
+        ((Obj917c*)xg_11d917c_011d917c)->CaravanMenu_PrepareShared3DElements();
+        ((Obj917c*)xg_11d917c_011d917c)->PrepareAnteMenu();
+        xg_11d917c_011d917c->SetFlag(1, 0);
+        ((Obj917c*)xg_11d917c_011d917c)->Menu_PrepForVisibility(0);
+        if (!((SubObj*)((char*)GetMaximumDepth() + 0x4d4))->InterfaceManager_TutorialManager_HasBeenShown(0x1e))
         {
-            BGSMessage* r = dynamic_cast<BGSMessage*>(CdeclFns::FUN_00483a00(DAT_01018dec));
+            BGSMessage* r = dynamic_cast<BGSMessage*>(CdeclFns::GetFormByEditorID(str_HelpCaravanBetting));
             if (r)
             {
-                ((Obj917c*)DAT_011d917c)->m_e78 = (unsigned char)CdeclFns::TutorialMenu_Create(r, 0);
-                ((SubObj*)((char*)_FUN_004b7210() + 0x4d4))->SetFlag2(0x1e);
-                ((Obj917c*)DAT_011d917c)->m_e7c = 0x1e;
+                ((Obj917c*)xg_11d917c_011d917c)->m_e78 = (unsigned char)CdeclFns::TutorialMenu_Create(r, 0);
+                ((SubObj*)((char*)GetMaximumDepth() + 0x4d4))->SetFlag2(0x1e);
+                ((Obj917c*)xg_11d917c_011d917c)->m_e7c = 0x1e;
             }
         }
         return (int)mid5;
     }
-    else if (DAT_011d917c)
+    else if (xg_11d917c_011d917c)
     {
-        if (((Obj917c*)DAT_011d917c)->FUN_00726070())
+        if (((Obj917c*)xg_11d917c_011d917c)->BSstrcat_00726070())
         {
-            delete (Obj917c*)DAT_011d917c;
+            delete (Obj917c*)xg_11d917c_011d917c;
         }
     }
     return 0;
 }
 
 bool __cdecl InterfaceManager_Has360Controller();
-bool __cdecl Check_00702450(int v);
+bool __cdecl IsTopMenuID_00702450(int v);
 void __cdecl UpdateCardSelection();
 
 struct CaravanInput
@@ -5701,7 +5704,7 @@ bool CaravanInput::HandleKey(int key)
     bool bHandled = false;
     if (!InterfaceManager_Has360Controller())
     {
-        if (unk28 == 3 && Check_00702450(GetValue()))
+        if (unk28 == 3 && IsTopMenuID_00702450(GetValue()))
         {
             UpdateCardSelection();
             return true;
@@ -5782,16 +5785,17 @@ struct ActionDispatch
     unsigned int unk24;
     unsigned int unk28;
     void* blocked;
-    bool IsFlagSet_00740f10(unsigned int flag);
+    bool HasFlag_00740f10(unsigned int flag);
     void HandleEvent(unsigned int aiID, unsigned int apTarget);
 };
-// If not blocked and FUN_00740f10(1) is false, maps event codes to SetPrimary/SetSecondary calls with a zero value.
+// If not blocked and HasFlag(1) is false, maps event codes to SetPrimary/SetSecondary calls with a zero value.
 // @fnv 0x00749560
+// src: XBOX_RETAIL_PDB 0x00749560
 // pdb: CaravanMenu::DoClick | CaravanMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 void ActionDispatch::HandleEvent(unsigned int aiID, unsigned int apTarget)
 {
-    if (!blocked && !IsFlagSet_00740f10(1))
+    if (!blocked && !HasFlag_00740f10(1))
     {
         switch (aiID)
         {
@@ -5849,7 +5853,7 @@ struct CardsView
     SelectedCard*& At(int);
     unsigned int Count();
 };
-extern int DAT_011d9170;
+extern int xg_11d9170_011d9170;
 struct CaravanControls
 {
     int unk000;
@@ -6804,7 +6808,7 @@ void CaravanControls::CaravanMenu_UpdateCaravanFlags()
         }
         break;
     case 1:
-        if (((CardsView*)&unka6c)->At((int)selection->GetFloat(DAT_011d9170))->IsSpecial())
+        if (((CardsView*)&unka6c)->At((int)selection->GetFloat(xg_11d9170_011d9170))->IsSpecial())
         {
             Enable(4, 1);
             Enable(16, 0);
@@ -6851,13 +6855,13 @@ struct NiUpdateDataH
 {
     float time;
     bool a, b, c, d, e;
-    void FUN_0043d410(float, bool, bool);
+    void UpdateObjectLighting_Class(float, bool, bool);
 };
-void __cdecl FUN_00406d00_format(char*, unsigned int, const char*, ...);
+void __cdecl BSsprintf_format(char*, unsigned int, const char*, ...);
 struct MatchVector
 {
     float x, y, z;
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };
 struct MatchMatrix
 {
@@ -6866,26 +6870,26 @@ struct MatchMatrix
 struct MatchNode
 {
     MatchVector& NiAVObject_GetWorldBound();
-    MatchMatrix& NiAVObject_GetRotate_006a9540();
-    void SetRotate_0043fa80(const MatchMatrix*);
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    MatchMatrix& NiAVObject_GetLocalTransform();
+    void NiPointer_NiGeometryData_Destruct(const MatchMatrix*);
+    void SetTranslate_004bc1f0(float, float, float);
     void Update(const NiUpdateData&);
 };
 struct MatchPointer
 {
     MatchNode* Modelloader_GetReferencedThis();
 };
-extern MatchPointer DAT_011d91e4;
+extern MatchPointer g_sceneNode_011d91e4_2;
 struct MatchScene
 {
-    void FUN_00b5ca70(MatchNode*, float);
+    void AddAllLightsFromNode_Recurse(MatchNode*, float);
 };
-MatchScene* __cdecl FUN_00450b80(int);
+MatchScene* __cdecl GetShadowSceneNodeForIndex_00450b80(int);
 unsigned int __cdecl GetRandomNumberInRange(int, int);
 struct MatchArray
 {
     int data, size, capacity, grow;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     int& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
     void BSSimpleArray_Actor_1024_RemoveFast(unsigned int, int);
 };
@@ -7005,7 +7009,7 @@ void MatchMenu::CaravanMenu_UpdateBettingUI(int maxraise, int raise)
                     if (1.5 * type > billChance)
                     {
                         coinChance = GetRandomNumberInRange(0, 3);
-                        ((MatchMenu*)DAT_011d917c)->CaravanMenu_LoadNewBill(coinChance);
+                        ((MatchMenu*)xg_11d917c_011d917c)->CaravanMenu_LoadNewBill(coinChance);
                         raise -= coinChance < 2 ? (coinChance ? 8 : 2) : 40;
                         bills++;
                     }
@@ -7014,7 +7018,7 @@ void MatchMenu::CaravanMenu_UpdateBettingUI(int maxraise, int raise)
                         coinChance = GetRandomNumberInRange(0, 100);
                         coinChance = coinChance < 90 ? (coinChance < 40 ? 0 : 1) : 2;
                         coinChance = GetRandomNumberInRange(0, 2);
-                        ((MatchMenu*)DAT_011d917c)->CaravanMenu_LoadNewCoin(coinChance);
+                        ((MatchMenu*)xg_11d917c_011d917c)->CaravanMenu_LoadNewCoin(coinChance);
                         raise -= coinChance < 2 ? (coinChance ? 4 : 1) : 100;
                         countCoins++;
                     }
@@ -7030,7 +7034,7 @@ void MatchMenu::CaravanMenu_UpdateBettingUI(int maxraise, int raise)
                     if (1.5 * type > billChance)
                     {
                         coinChance = GetRandomNumberInRange(0, 3);
-                        ((MatchMenu*)DAT_011d917c)->CaravanMenu_LoadNewBill(coinChance);
+                        ((MatchMenu*)xg_11d917c_011d917c)->CaravanMenu_LoadNewBill(coinChance);
                         raise -= coinChance < 2 ? (coinChance ? 8 : 2) : 40;
                         bills++;
                     }
@@ -7038,7 +7042,7 @@ void MatchMenu::CaravanMenu_UpdateBettingUI(int maxraise, int raise)
                     {
                         coinChance = GetRandomNumberInRange(0, 100);
                         coinChance = coinChance < 75 ? (coinChance < 33 ? 0 : 1) : 2;
-                        ((MatchMenu*)DAT_011d917c)->CaravanMenu_LoadNewCoin(coinChance);
+                        ((MatchMenu*)xg_11d917c_011d917c)->CaravanMenu_LoadNewCoin(coinChance);
                         raise -= coinChance < 2 ? (coinChance ? 4 : 1) : 100;
                         countCoins++;
                     }
@@ -7116,45 +7120,45 @@ void MatchMenu::CaravanMenu_UpdateBettingUI(int maxraise, int raise)
                     }
                 }
             }
-            for (unsigned int i = unk160; i < array14c.FUN_0044ddc0(); i++)
+            for (unsigned int i = unk160; i < array14c.GetFlags_0044ddc0_2(); i++)
             {
-                if (!array164.FUN_0044ddc0())
+                if (!array164.GetFlags_0044ddc0_2())
                     break;
-                int value = GetRandomNumberInRange(0, array164.FUN_0044ddc0());
+                int value = GetRandomNumberInRange(0, array164.GetFlags_0044ddc0_2());
                 int rotation = array164.BSSimpleArray_NiAVObject_1024_GetAt(value);
                 array164.BSSimpleArray_Actor_1024_RemoveFast(value, 1);
-                FUN_00406d00_format(name, 260, "Bill-Placement_0%i:0", rotation + 1);
+                BSsprintf_format(name, 260, "Bill-Placement_0%i:0", rotation + 1);
                 MatchNode* selected = BSUtilities_GetObjectByName((void*)unk114, name);
                 MatchVector placement = selected->NiAVObject_GetWorldBound();
-                MatchMatrix position = selected->NiAVObject_GetRotate_006a9540();
-                ((MatchNode*)array14c.BSSimpleArray_NiAVObject_1024_GetAt(i))->SetRotate_0043fa80(&position);
-                ((MatchNode*)array14c.BSSimpleArray_NiAVObject_1024_GetAt(i))->NiAVObject_SetTranslate_004bc1f0(placement.x, placement.y, placement.z);
+                MatchMatrix position = selected->NiAVObject_GetLocalTransform();
+                ((MatchNode*)array14c.BSSimpleArray_NiAVObject_1024_GetAt(i))->NiPointer_NiGeometryData_Destruct(&position);
+                ((MatchNode*)array14c.BSSimpleArray_NiAVObject_1024_GetAt(i))->SetTranslate_004bc1f0(placement.x, placement.y, placement.z);
                 ((MatchNode*)array14c.BSSimpleArray_NiAVObject_1024_GetAt(i))->Update(NiUpdateData(0.0f, false, false));
             }
-            for (unsigned int i = unk148; i < array134.FUN_0044ddc0(); i++)
+            for (unsigned int i = unk148; i < array134.GetFlags_0044ddc0_2(); i++)
             {
-                if (!array174.FUN_0044ddc0())
+                if (!array174.GetFlags_0044ddc0_2())
                     break;
-                int value = GetRandomNumberInRange(0, array174.FUN_0044ddc0());
+                int value = GetRandomNumberInRange(0, array174.GetFlags_0044ddc0_2());
                 int rotation = array174.BSSimpleArray_NiAVObject_1024_GetAt(value);
                 array174.BSSimpleArray_Actor_1024_RemoveFast(value, 1);
                 if (rotation + 1 < 10)
-                    FUN_00406d00_format(name, 260, "Coin-Placement_0%i:0", rotation + 1);
+                    BSsprintf_format(name, 260, "Coin-Placement_0%i:0", rotation + 1);
                 else
-                    FUN_00406d00_format(name, 260, "Coin-Placement_%i:0", rotation + 1);
+                    BSsprintf_format(name, 260, "Coin-Placement_%i:0", rotation + 1);
                 MatchNode* selected = BSUtilities_GetObjectByName((void*)unk118, name);
                 MatchVector placement = selected->NiAVObject_GetWorldBound();
-                MatchMatrix position = selected->NiAVObject_GetRotate_006a9540();
-                ((MatchNode*)array134.BSSimpleArray_NiAVObject_1024_GetAt(i))->SetRotate_0043fa80(&position);
-                ((MatchNode*)array134.BSSimpleArray_NiAVObject_1024_GetAt(i))->NiAVObject_SetTranslate_004bc1f0(placement.x, placement.y, placement.z);
+                MatchMatrix position = selected->NiAVObject_GetLocalTransform();
+                ((MatchNode*)array134.BSSimpleArray_NiAVObject_1024_GetAt(i))->NiPointer_NiGeometryData_Destruct(&position);
+                ((MatchNode*)array134.BSSimpleArray_NiAVObject_1024_GetAt(i))->SetTranslate_004bc1f0(placement.x, placement.y, placement.z);
                 ((MatchNode*)array134.BSSimpleArray_NiAVObject_1024_GetAt(i))->Update(NiUpdateData(0.0f, false, false));
             }
-            if (BSMAX_00647b70(countCoins, bills) > 0)
+            if (MaxI_00647b70(countCoins, bills) > 0)
                 unk02c = 4;
-            zero.FUN_0043d410(0.0f, false, false);
-            DAT_011d91e4.Modelloader_GetReferencedThis()->Update(*(NiUpdateData*)&zero);
-            FUN_00450b80(1)->FUN_00b5ca70(DAT_011d91e4.Modelloader_GetReferencedThis(),
-                                          (float)(DAT_011d91e4.Modelloader_GetReferencedThis()->NiAVObject_GetWorldBound().FUN_0084d030() * 2.5));
+            zero.UpdateObjectLighting_Class(0.0f, false, false);
+            g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->Update(*(NiUpdateData*)&zero);
+            GetShadowSceneNodeForIndex_00450b80(1)->AddAllLightsFromNode_Recurse(g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis(),
+                                          (float)(g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->NiAVObject_GetWorldBound().BSPerformanceTimer_Start() * 2.5));
         }
     }
 }
@@ -8012,6 +8016,7 @@ struct Menu74
 };
 // Moves items and caps between the player and partner up to the budget, either giving the player items (win) or taking them (loss).
 // @fnv 0x0074cc70
+// src: XBOX_DEBUG_PDB 0x0074cc70
 // pdb: CaravanMenu::ExchangeCurrency | CaravanMenu.obj | debug, object-file gap fill, medium
 // pdb params: bPlayerWon
 // pdb locals: iExchange, pObj, pvendorInventory, pListInv, ainumb, iValue, tempcont, tempGold
@@ -8126,7 +8131,7 @@ struct FullNameComponent
 };
 struct CardTexture
 {
-    FullNameComponent* FUN_0050d100();
+    FullNameComponent* GetLightData();
     FullNameComponent* GetBackTexture();
 };
 struct DeckArray
@@ -8135,7 +8140,7 @@ struct DeckArray
     unsigned int size;
     unsigned int capacity;
     unsigned int grow;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     CardTexture*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
 };
 struct ShaderProperty
@@ -8201,12 +8206,12 @@ struct ShaderProperty
     virtual void v58();
     virtual void v59();
     virtual void SetTexture(int, int, Texture*);
-    int FUN_00441110();
+    int GetMinLevel_00441110();
 };
 struct SceneObject
 {
     ShaderProperty* GetProperty(unsigned int);
-    void FUN_00450f90(bool);
+    void NiAVObject_SetAppCulled(bool);
     void Update(const NiUpdateData&);
 };
 SceneObject* __cdecl FindObject(SceneObject*, const char*);
@@ -9144,16 +9149,16 @@ void CardMenuTexture::CaravanMenu_UpdateDealCardTexture(bool abPlayer)
     abPlayer ? CopyCaravanString(path2, 260, textureLiteral0) : CopyCaravanString(path2, 260, opponentDeckName);
     SceneObject* object5 = FindObject(root, path2);
     ShaderProperty* property3 = (!object5->GetProperty(3) ? false
-                                                          : (object5->GetProperty(3)->FUN_00441110() >= 8 &&
-                                                             object5->GetProperty(3)->FUN_00441110() <= 12))
+                                                          : (object5->GetProperty(3)->GetMinLevel_00441110() >= 8 &&
+                                                             object5->GetProperty(3)->GetMinLevel_00441110() <= 12))
                                     ? object5->GetProperty(3)
                                     : 0;
     TextureRef texture(0);
-    if (property3 && (abPlayer ? playerCards.FUN_0044ddc0() : opponentCards.FUN_0044ddc0()) > 4)
+    if (property3 && (abPlayer ? playerCards.GetFlags_0044ddc0_2() : opponentCards.GetFlags_0044ddc0_2()) > 4)
     {
         if (abPlayer)
             FormatPath(path2, 260, textureLiteral1, textureLiteral2,
-                       playerCards.BSSimpleArray_NiAVObject_1024_GetAt(4)->FUN_0050d100()->GetFullName());
+                       playerCards.BSSimpleArray_NiAVObject_1024_GetAt(4)->GetLightData()->GetFullName());
         else
             FormatPath(path2, 260, textureLiteral1, textureLiteral2,
                        opponentCards.BSSimpleArray_NiAVObject_1024_GetAt(4)->GetBackTexture()->GetFullName());
@@ -9166,11 +9171,11 @@ void CardMenuTexture::CaravanMenu_UpdateDealCardTexture(bool abPlayer)
     object5 = FindObject(root, path2);
     property3 = (!object5->GetProperty(3)
                      ? false
-                     : (object5->GetProperty(3)->FUN_00441110() >= 8 && object5->GetProperty(3)->FUN_00441110() <= 12))
+                     : (object5->GetProperty(3)->GetMinLevel_00441110() >= 8 && object5->GetProperty(3)->GetMinLevel_00441110() <= 12))
                     ? object5->GetProperty(3)
                     : 0;
     texture = 0;
-    if (property3 && (abPlayer ? playerBack.FUN_0044ddc0() > 0 : opponentBack.FUN_0044ddc0() > 0))
+    if (property3 && (abPlayer ? playerBack.GetFlags_0044ddc0_2() > 0 : opponentBack.GetFlags_0044ddc0_2() > 0))
     {
         if (abPlayer)
             FormatPath(path2, 260, textureLiteral5,
@@ -9185,26 +9190,26 @@ void CardMenuTexture::CaravanMenu_UpdateDealCardTexture(bool abPlayer)
     }
     else
     {
-        object5->FUN_00450f90(true);
+        object5->NiAVObject_SetAppCulled(true);
         NiUpdateData update(0.0f, false, false);
         object5->Update(update);
     }
 }
 
-namespace fnv_0074d730 {
+namespace fnv_UpdateGameHandTextures {
 struct TexName
 {
     const char* TESModel_GetModel();
 };
 struct CardTex
 {
-    TexName* FUN_0050d100();
+    TexName* GetLightData();
     TexName* GetBackTexture();
 };
 struct TexArray
 {
     unsigned int u00, u04, u08, u0c;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     CardTex*& BSSimpleArray_NiAVObject_1024_GetAt(int);
 };
 struct Texture
@@ -9286,12 +9291,12 @@ struct Shader
     virtual void v3a();
     virtual void v3b();
     virtual void setTexture(int, int, Texture*);
-    int FUN_00441110();
+    int GetMinLevel_00441110();
 };
 struct Scene
 {
     Shader* GetProperty(int);
-    void FUN_00450f90(bool);
+    void NiAVObject_SetAppCulled(bool);
     void update(const UpdateInfo&);
 };
 Scene* __cdecl BSUtilities_GetObjectByName(Scene*, const char*);
@@ -9303,7 +9308,7 @@ struct TextureManager
     void load(char*, TexturePtr&, bool, bool);
 };
 extern TextureManager* g_TES;
-extern bool DAT_011d9184;
+extern bool g_bCaravanDebugMode;
 struct DeckMenu
 {
     unsigned int unk0000;
@@ -10208,7 +10213,7 @@ struct DeckMenu
     unsigned int unk0e3c;
     int playerSelection;
     int opponentSelection;
-    bool IsFlagSet_00740f10(unsigned int);
+    bool HasFlag_00740f10(unsigned int);
     void CaravanMenu_UpdateGameHandTextures(bool, int);
 };
 
@@ -10225,7 +10230,7 @@ void DeckMenu::CaravanMenu_UpdateGameHandTextures(bool abPlayer, int bStartup)
         Scene* node;
         {
             Shader* l;
-            int e = abPlayer ? playerDeck.FUN_0044ddc0() : opponentDeck.FUN_0044ddc0();
+            int e = abPlayer ? playerDeck.GetFlags_0044ddc0_2() : opponentDeck.GetFlags_0044ddc0_2();
             Scene* c = abPlayer ? playerRoot : opponentRoot;
             int j;
             for (j = 0; j < 8; j++)
@@ -10238,8 +10243,8 @@ void DeckMenu::CaravanMenu_UpdateGameHandTextures(bool abPlayer, int bStartup)
                 if (j < e)
                 {
                     l = (!node->GetProperty(3) ? 0
-                                               : (node->GetProperty(3)->FUN_00441110() >= 8 &&
-                                                  node->GetProperty(3)->FUN_00441110() <= 12))
+                                               : (node->GetProperty(3)->GetMinLevel_00441110() >= 8 &&
+                                                  node->GetProperty(3)->GetMinLevel_00441110() <= 12))
                             ? node->GetProperty(3)
                             : 0;
                     TexturePtr texture(0);
@@ -10247,10 +10252,10 @@ void DeckMenu::CaravanMenu_UpdateGameHandTextures(bool abPlayer, int bStartup)
                     {
                         if (abPlayer)
                             formatDeck(nodeName, 260, "Textures\\%s",
-                                       playerDeck.BSSimpleArray_NiAVObject_1024_GetAt(j)->FUN_0050d100()->TESModel_GetModel());
-                        else if (DAT_011d9184)
+                                       playerDeck.BSSimpleArray_NiAVObject_1024_GetAt(j)->GetLightData()->TESModel_GetModel());
+                        else if (g_bCaravanDebugMode)
                             formatDeck(nodeName, 260, "Textures\\%s",
-                                       opponentDeck.BSSimpleArray_NiAVObject_1024_GetAt(j)->FUN_0050d100()->TESModel_GetModel());
+                                       opponentDeck.BSSimpleArray_NiAVObject_1024_GetAt(j)->GetLightData()->TESModel_GetModel());
                         else
                             formatDeck(nodeName, 260, "Textures\\%s",
                                        opponentDeck.BSSimpleArray_NiAVObject_1024_GetAt(j)->GetBackTexture()->TESModel_GetModel());
@@ -10260,9 +10265,9 @@ void DeckMenu::CaravanMenu_UpdateGameHandTextures(bool abPlayer, int bStartup)
                             l->setTexture(0, 0, texture);
                     }
                 }
-                else if (IsFlagSet_00740f10(0x800) && j != 5)
+                else if (HasFlag_00740f10(0x800) && j != 5)
                 {
-                    node->FUN_00450f90(true);
+                    node->NiAVObject_SetAppCulled(true);
                     UpdateInfo ba(0.0f, false, false);
                     node->update(ba);
                     if (abPlayer)
@@ -10270,13 +10275,13 @@ void DeckMenu::CaravanMenu_UpdateGameHandTextures(bool abPlayer, int bStartup)
                     else
                         formatDeck(nodeName, 260, "Opponent-Deck_0%i_Shadow:0", j + 1);
                     node = BSUtilities_GetObjectByName(c, nodeName);
-                    node->FUN_00450f90(true);
+                    node->NiAVObject_SetAppCulled(true);
                     UpdateInfo b(0.0f, false, false);
                     node->update(b);
                 }
-                else if (!IsFlagSet_00740f10(0x800) && e < 5)
+                else if (!HasFlag_00740f10(0x800) && e < 5)
                 {
-                    node->FUN_00450f90(true);
+                    node->NiAVObject_SetAppCulled(true);
                     UpdateInfo ba(0.0f, false, false);
                     node->update(ba);
                     if (abPlayer)
@@ -10284,24 +10289,24 @@ void DeckMenu::CaravanMenu_UpdateGameHandTextures(bool abPlayer, int bStartup)
                     else
                         formatDeck(nodeName, 260, "Opponent-Deck_0%i_Shadow:0", j + 1);
                     node = BSUtilities_GetObjectByName(c, nodeName);
-                    node->FUN_00450f90(true);
+                    node->NiAVObject_SetAppCulled(true);
                     UpdateInfo b(0.0f, false, false);
                     node->update(b);
                 }
             }
-            if (!IsFlagSet_00740f10(0x800))
+            if (!HasFlag_00740f10(0x800))
             {
                 abPlayer ? CopyCaravanString(nodeName, 260, "Player-Deck_06:5") : CopyCaravanString(nodeName, 260, "Opponent-Deck_06:5");
                 node = BSUtilities_GetObjectByName(c, nodeName);
                 l = (!node->GetProperty(3)
                          ? 0
-                         : (node->GetProperty(3)->FUN_00441110() >= 8 && node->GetProperty(3)->FUN_00441110() <= 12))
+                         : (node->GetProperty(3)->GetMinLevel_00441110() >= 8 && node->GetProperty(3)->GetMinLevel_00441110() <= 12))
                         ? node->GetProperty(3)
                         : 0;
                 TexturePtr texture2(0);
                 if (l)
                 {
-                    if (abPlayer ? playerCards.FUN_0044ddc0() > 0 : opponentCards.FUN_0044ddc0() > 0)
+                    if (abPlayer ? playerCards.GetFlags_0044ddc0_2() > 0 : opponentCards.GetFlags_0044ddc0_2() > 0)
                     {
                         if (abPlayer)
                             formatDeck(nodeName, 260, "Textures\\%s",
@@ -10319,16 +10324,16 @@ void DeckMenu::CaravanMenu_UpdateGameHandTextures(bool abPlayer, int bStartup)
         }
     }
 }
-}  // namespace fnv_0074d730
+}  // namespace fnv_UpdateGameHandTextures
 
-extern char UNK_01071a6c;
+extern char str_Card0;
 struct CardShader : UIWidget
 {
-    int FUN_00441110();
+    int GetMinLevel_00441110();
 };
 struct CardNode
 {
-    CardShader* FUN_00a59d30(int type);
+    CardShader* NiAVObject_GetProperty(int type);
 };
 CardNode* __cdecl BSUtilities_GetObjectByName(NiAVObject* root, const char* name);
 int __cdecl _sprintf_s(char* buffer, unsigned int size, const char* format, ...);
@@ -10342,7 +10347,7 @@ struct CardAssetArray
 };
 
 // @fnv 0x0074e220
-// src: COMMUNITY 0x0074e220
+// src: XBOX_RETAIL_PDB 0x0074e220
 // pdb: CaravanMenu::UpdateTrackCardTexture | CaravanMenu.obj | retail, upstream name already matches, high
 // pdb params: aiTrack, aiRow, aiColumn
 // pdb locals: avobj, faceshader, face, texturename, strtmp, textptr
@@ -10353,36 +10358,36 @@ void CaravanMenu::UpdateTrackCardTexture(int aiTrack, int aiRow, int aiColumn)
     char h[260];  // Node name, later reused for the texture filename.
     char a[260];  // Normalized resource path.
     if (aiTrack >= 3)
-        _sprintf_s(h, 260, &UNK_01071a6c, 4 - aiColumn, aiColumn);
+        _sprintf_s(h, 260, &str_Card0, 4 - aiColumn, aiColumn);
     else
-        _sprintf_s(h, 260, &UNK_01071a6c, aiColumn + 1, aiColumn);
+        _sprintf_s(h, 260, &str_Card0, aiColumn + 1, aiColumn);
     CardNode* i = BSUtilities_GetObjectByName(f, h);
     CardShader* s =
-        (!i->FUN_00a59d30(3) ? false
-                             : (i->FUN_00a59d30(3)->FUN_00441110() >= 8 && i->FUN_00a59d30(3)->FUN_00441110() <= 12))
-            ? i->FUN_00a59d30(3)
+        (!i->NiAVObject_GetProperty(3) ? false
+                             : (i->NiAVObject_GetProperty(3)->GetMinLevel_00441110() >= 8 && i->NiAVObject_GetProperty(3)->GetMinLevel_00441110() <= 12))
+            ? i->NiAVObject_GetProperty(3)
             : 0;
     NP p(0);  // Owns the loaded texture resource.
     if (s)
     {
-        _sprintf_s(h, 260, &UNK_0101996c, &UNK_0101d7fc,
-                   (*(*reinterpret_cast<CardAssetArray (*)[8][7]>((reinterpret_cast<char*>(this) + 0xb44)))[aiTrack][aiRow].BSSimpleArray_NiAVObject_1024_GetAt(aiColumn))->FUN_0050d100()->TESModel_GetModel());
-        FUN_004b7240(h, a, 260);
-        DAT_011dea10->FUN_004568c0(a, (GO*)&p, 0, 0);
+        _sprintf_s(h, 260, &kTwoStringFormat_0101996c, &str_Textures_0101d7fc,
+                   (*(*reinterpret_cast<CardAssetArray (*)[8][7]>((reinterpret_cast<char*>(this) + 0xb44)))[aiTrack][aiRow].BSSimpleArray_NiAVObject_1024_GetAt(aiColumn))->GetLightData()->TESModel_GetModel());
+        SwapPlatformLanguageTexturePath(h, a, 260);
+        g_TES_011dea10->TES_CreateTextureImage(a, (GO*)&p, 0, 0);
         if (p)
             s->SetResource(0, 0, p);
     }
 }
 
-namespace fnv_0074e480 {
+namespace fnv_SelectDeckCard {
 struct Position
 {
     float x, y, z;
 };
 struct SceneObject
 {
-    Position& GetTranslate_0043c490();
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    Position& NiAVObject_GetTranslate();
+    void SetTranslate_004bc1f0(float, float, float);
     void Update(const NiUpdateData&);
 };
 struct SelectionArray
@@ -11320,11 +11325,11 @@ struct SelectionMenu
 // pdb locals: facename
 void SelectionMenu::CaravanMenu_SelectDeckCard(bool abUnselectOnly)
 {
-    if (first && first->GetTranslate_0043c490().z > 0.0)
+    if (first && first->NiAVObject_GetTranslate().z > 0.0)
     {
-        first->NiAVObject_SetTranslate_004bc1f0(0.0f, first->GetTranslate_0043c490().y, 0.0f);
+        first->SetTranslate_004bc1f0(0.0f, first->NiAVObject_GetTranslate().y, 0.0f);
         first->Update(NiUpdateData(0.0f, false, false));
-        second->NiAVObject_SetTranslate_004bc1f0(0.0f, first->GetTranslate_0043c490().y, 0.0f);
+        second->SetTranslate_004bc1f0(0.0f, first->NiAVObject_GetTranslate().y, 0.0f);
         second->Update(NiUpdateData(0.0f, false, false));
     }
     if (abUnselectOnly)
@@ -11335,12 +11340,12 @@ void SelectionMenu::CaravanMenu_SelectDeckCard(bool abUnselectOnly)
     formatName(name, 30, "Player-Deck_0%i_Shadow:0", selection + 1);
     second = GetSelectionItem(root, name);
     selectedCard = cards.BSSimpleArray_NiAVObject_1024_GetAt(selection);
-    first->NiAVObject_SetTranslate_004bc1f0(0.0f, first->GetTranslate_0043c490().y, 1.0f);
+    first->SetTranslate_004bc1f0(0.0f, first->NiAVObject_GetTranslate().y, 1.0f);
     first->Update(NiUpdateData(0.0f, false, false));
-    second->NiAVObject_SetTranslate_004bc1f0(0.0f, first->GetTranslate_0043c490().y, 1.0f);
+    second->SetTranslate_004bc1f0(0.0f, first->NiAVObject_GetTranslate().y, 1.0f);
     second->Update(NiUpdateData(0.0f, false, false));
 }
-}  // namespace fnv_0074e480
+}  // namespace fnv_SelectDeckCard
 
 struct CValue
 {
@@ -11367,7 +11372,7 @@ struct CTile
     void Int(int, int);
     void Set(int, float, bool);
 };
-extern int DAT_011d9174;
+extern int xg_11d9174_011d9174;
 struct CStats
 {
     int direction;
@@ -12098,6 +12103,7 @@ struct CMenu
 };
 // Sums the values of the hand's card rows into stats[hand].total, derives suit and direction, and updates the hand's tile display.
 // @fnv 0x0074ee70
+// src: XBOX_RETAIL_PDB 0x0074ee70
 // pdb: CaravanMenu::UpdateTrackValue | CaravanMenu.obj | retail, call graph (shared callers), medium
 // pdb params: aiTrack
 // pdb locals: total, i, cardvalue, j, cardData, iColumn
@@ -12151,8 +12157,8 @@ void CMenu::UpdateHandStats(int hand)
             }
         }
     }
-    tiles[hand]->Float(DAT_011d9174, 1.0f);
-    tiles[hand]->Int(DAT_011d9174, stats[hand].total);
+    tiles[hand]->Float(xg_11d9174_011d9174, 1.0f);
+    tiles[hand]->Int(xg_11d9174_011d9174, stats[hand].total);
     if (stats[hand].total < 21)
     {
         tiles[hand]->Int(4084, 4084);
@@ -12172,7 +12178,7 @@ void CMenu::UpdateHandStats(int hand)
 
 struct CaravanCard
 {
-    int FUN_008d80e0();
+    int GetProcessInteger();
 };
 
 struct CaravanCardArray
@@ -12302,19 +12308,19 @@ void CaravanMenuGrid::MoveSelection(int aiDeltaRow, int aiDeltaCol)
 {
     int iPrevRow = iRow;
     int iPrevCol = iCol;
-    bool bCardValueLow = kHand.GetAt(iHandIndex)->FUN_008d80e0() <= 10;
+    bool bCardValueLow = kHand.GetAt(iHandIndex)->GetProcessInteger() <= 10;
 
     if (aiDeltaRow)
     {
         if (iPrevRow < 3)
         {
             iRow += aiDeltaRow;
-            iRow = MinInt(BSMAX_00647b70(0, iRow), 2);
+            iRow = MinInt(MaxI_00647b70(0, iRow), 2);
         }
         else
         {
             iRow -= aiDeltaRow;
-            iRow = MinInt(BSMAX_00647b70(3, iRow), 5);
+            iRow = MinInt(MaxI_00647b70(3, iRow), 5);
         }
     }
     if (aiDeltaCol && iPrevCol == iCol)
@@ -13138,24 +13144,24 @@ bool PlacementMenu::CaravanMenu_IsValidCardPlacement(int aiTrack, int aiRow, int
     return true;
 }
 
-namespace fnv_0074f9b0 {
+namespace fnv_LoadNewBill {
 struct NiFixedStringBase
 {
-    void FUN_004381b0();
+    void NiFixedString_Destruct();
 };
 struct RTTIObj
 {
     int tag;
 };
-extern RTTIObj DAT_011f36ac;
+extern RTTIObj controllerType_011f36ac;
 struct Ctrl
 {
     void* NiControllerManager_GetSequenceByName(const NiFixedString& name);
-    void FUN_0047aab0(void* res, int a, int b, float c, float d, int e);
+    void ActivateSequence(void* res, int a, int b, float c, float d, int e);
 };
 struct Elem
 {
-    Elem* FUN_00a5d680();
+    Elem* Clone();
     Ctrl* NiObjectNET_GetController(RTTIObj* rtti);
 };
 int __cdecl MinInt(int a, int b);
@@ -13164,12 +13170,12 @@ void __cdecl NiTimeController_StartAnimations(Elem* pkObj);
 struct AddObj
 {
     int tag;
-    unsigned int FUN_007cb2e0(Elem** pp);
+    unsigned int AddUninitialized(Elem** pp);
 };
 struct EDObj
 {
     int tag;
-    void FUN_005ae3d0(void** pp);
+    void AddHead_005ae3d0(void** pp);
 };
 struct VObj
 {
@@ -13235,7 +13241,7 @@ struct MgrObj
     int tag;
     VObj* Modelloader_GetReferencedThis();
 };
-extern MgrObj DAT_011d91e4;
+extern MgrObj g_sceneNode_011d91e4_2;
 struct Owner
 {
     unsigned int unk000;
@@ -13333,9 +13339,9 @@ void Owner::CaravanMenu_LoadNewBill(int aiBillIndex)
     Ctrl* ctrl4;
     void* aRes;
     aiBillIndex = MinInt(aiBillIndex, 2);
-    cloned6 = m_items[aiBillIndex]->FUN_00a5d680();
+    cloned6 = m_items[aiBillIndex]->Clone();
     v6 = GetRandomNumberInRange(0, 3);
-    ctrl4 = cloned6->NiObjectNET_GetController(&DAT_011f36ac);
+    ctrl4 = cloned6->NiObjectNET_GetController(&controllerType_011f36ac);
     switch (v6)
     {
     case 0:
@@ -13343,7 +13349,7 @@ void Owner::CaravanMenu_LoadNewBill(int aiBillIndex)
         {
             Ctrl* p0 = ctrl4;
             aRes = p0->NiControllerManager_GetSequenceByName(NiFixedString("Top_Place"));
-            p0->FUN_0047aab0(aRes, 0, 0, 1.0f, 0.0f, 0);
+            p0->ActivateSequence(aRes, 0, 0, 1.0f, 0.0f, 0);
             NiTimeController_StartAnimations(cloned6);
         }
         break;
@@ -13352,7 +13358,7 @@ void Owner::CaravanMenu_LoadNewBill(int aiBillIndex)
         {
             Ctrl* p1 = ctrl4;
             aRes = p1->NiControllerManager_GetSequenceByName(NiFixedString("Bottom_Place"));
-            p1->FUN_0047aab0(aRes, 0, 0, 1.0f, 0.0f, 0);
+            p1->ActivateSequence(aRes, 0, 0, 1.0f, 0.0f, 0);
             NiTimeController_StartAnimations(cloned6);
         }
         break;
@@ -13361,16 +13367,16 @@ void Owner::CaravanMenu_LoadNewBill(int aiBillIndex)
         {
             Ctrl* p5 = ctrl4;
             aRes = p5->NiControllerManager_GetSequenceByName(NiFixedString("Alt_Place"));
-            p5->FUN_0047aab0(aRes, 0, 0, 1.0f, 0.0f, 0);
+            p5->ActivateSequence(aRes, 0, 0, 1.0f, 0.0f, 0);
             NiTimeController_StartAnimations(cloned6);
         }
         break;
     }
-    m_add.FUN_007cb2e0(&cloned6);
-    m_ed->FUN_005ae3d0(&aRes);
-    DAT_011d91e4.Modelloader_GetReferencedThis()->f55(cloned6, 1);
+    m_add.AddUninitialized(&cloned6);
+    m_ed->AddHead_005ae3d0(&aRes);
+    g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->f55(cloned6, 1);
 }
-}  // namespace fnv_0074f9b0
+}  // namespace fnv_LoadNewBill
 
 struct CaravanHandState
 {
@@ -13378,7 +13384,7 @@ struct CaravanHandState
     int capacity;
     int count;
     int growBy;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
 };
 struct CaravanTrackState
 {
@@ -14314,12 +14320,12 @@ bool CaravanResultMenu::CheckCaravanResult()
         SetFlag(0x400, 0);
         return true;
     }
-    if (handB04.FUN_0044ddc0() == 0 && handB24.FUN_0044ddc0() == 0)
+    if (handB04.GetFlags_0044ddc0_2() == 0 && handB24.GetFlags_0044ddc0_2() == 0)
     {
         SetFlag(0x400, 0);
         return true;
     }
-    else if (handB14.FUN_0044ddc0() == 0 && handB34.FUN_0044ddc0() == 0)
+    else if (handB14.GetFlags_0044ddc0_2() == 0 && handB34.GetFlags_0044ddc0_2() == 0)
     {
         SetFlag(0x400, 1);
         return true;
@@ -14423,8 +14429,8 @@ struct CardNameX
 };
 struct CardItemX
 {
-    bool FUN_0073cb80();
-    CardNameX* FUN_0050d100();
+    bool ReadState98();
+    CardNameX* GetLightData();
     CardNameX* GetBackTexture();
 };
 struct CardArrayX
@@ -14436,11 +14442,11 @@ struct TESX
 {
     void CreateTextureImage(const char* apfilename, TexturePtrX& aspSourceTexture, bool abNoFileOK, bool abArg4);
 };
-extern TESX* xDAT_011dea10;
+extern TESX* xg_TES;
 
-NodeX* xFUN_004aae30(NodeX* apRoot, const char* apName);
-void xFUN_004b7240(const char* apSrc, char* apDst, int aiSize);
-float __fastcall xFUN_00526ae0(CardSlotX* apSlot);
+NodeX* GetObjectByName_004aae30(NodeX* apRoot, const char* apName);
+void SwapPlatformLanguageTexturePath_004b7240(const char* apSrc, char* apDst, int aiSize);
+float __fastcall TESTopic_GetPriority_GetUnk28(CardSlotX* apSlot);
 static const char s_acAvailableShadowFmt[] = "Available_%i_Shadow:0";
 int sprintf_s(char* apBuffer, unsigned int auiSize, const char* apFormat, ...);
 
@@ -14472,56 +14478,56 @@ void CaravanMenu::SwapDeckBuildingTextures(int aiTarget, bool abFastScrolling)
                 {
                     char acName[25];
                     sprintf_s(acName, 0x19, "Deck_0%i:%i", i + 1, i);
-                    pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                    pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                     pNode->GetTransformScale(0.0f, 0.0f, (float)iZOffset);
                     sprintf_s(acName, 0x19, "Deck_0%i_Back:0", i + 1);
-                    pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                    pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                     pNode->GetTransformScale(0.0f, 0.0f, (float)iZOffset);
                     sprintf_s(acName, 0x19, "Available_0%i:%i", i + 1, i);
-                    pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                    pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                     pNode->GetTransformScale(0.0f, 0.0f, (float)iZOffset);
                     sprintf_s(acName, 0x19, "Available_0%i_Back:0", i + 1);
-                    pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                    pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                     pNode->GetTransformScale(0.0f, 0.0f, (float)iZOffset);
                     sprintf_s(acName, 0x19, "Deck_0%i_Shadow:0", i + 1);
-                    pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                    pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                     pNode->GetTransformScale(0.0f, 0.0f, (float)iZOffset);
                     sprintf_s(acName, 0x19, "Available_0%i_Shadow:0", i + 1);
-                    pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                    pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                     pNode->GetTransformScale(0.0f, 0.0f, (float)iZOffset);
                 }
                 else
                 {
                     char acName[25];
                     sprintf_s(acName, 0x19, "Deck_%i:%i", i + 1, i);
-                    pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                    pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                     pNode->GetTransformScale(0.0f, 0.0f, (float)iZOffset);
                     sprintf_s(acName, 0x19, "Deck_%i_Back:0", i + 1);
-                    pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                    pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                     pNode->GetTransformScale(0.0f, 0.0f, (float)iZOffset);
                     sprintf_s(acName, 0x19, "Available_%i:%i", i + 1, i);
-                    pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                    pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                     pNode->GetTransformScale(0.0f, 0.0f, (float)iZOffset);
                     sprintf_s(acName, 0x19, "Available_%i_Back:0", i + 1);
-                    pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                    pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                     pNode->GetTransformScale(0.0f, 0.0f, (float)iZOffset);
                     if (i != 12 && i != 11)
                     {
                         sprintf_s(acName, 0x19, "Deck_%i_Shadow:0", i + 1);
-                        pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                        pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                         pNode->GetTransformScale(0.0f, 0.0f, (float)iZOffset);
                         sprintf_s(acName, 0x19, s_acAvailableShadowFmt, i + 1);
-                        pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                        pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                         pNode->GetTransformScale(0.0f, 0.0f, (float)iZOffset);
                     }
                     else
                     {
                         sprintf_s(acName, 0x19, "Deck_%i_Shadow:0", i + 1);
-                        pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                        pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                         NiPoint3 kPos = pNode->GetTranslate();
                         pNode->GetTransformScale(kPos.x, kPos.y, (float)iZOffset);
                         sprintf_s(acName, 0x19, s_acAvailableShadowFmt, i + 1);
-                        pNode = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                        pNode = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                         kPos = pNode->GetTranslate();
                         pNode->GetTransformScale(kPos.x, kPos.y, (float)iZOffset);
                     }
@@ -14536,130 +14542,130 @@ void CaravanMenu::SwapDeckBuildingTextures(int aiTarget, bool abFastScrolling)
                 {
                     char acName[25];
                     sprintf_s(acName, 0x19, "Deck_0%i:%i", i + 1, i);
-                    pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                    pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                     pNodeB->GetTransformScale(0.0f, 0.0f, 0.0f);
                     sprintf_s(acName, 0x19, "Deck_0%i_Back:0", i + 1);
-                    pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                    pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                     pNodeB->GetTransformScale(0.0f, 0.0f, 0.0f);
                     sprintf_s(acName, 0x19, "Deck_0%i_Shadow:0", i + 1);
-                    pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                    pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                     pNodeB->GetTransformScale(0.0f, 0.0f, 0.0f);
                     sprintf_s(acName, 0x19, "Available_0%i:%i", i + 1, i);
-                    pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                    pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                     pNodeB->GetTransformScale(0.0f, 0.0f, 0.0f);
                     sprintf_s(acName, 0x19, "Available_0%i_Back:0", i + 1);
-                    pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                    pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                     pNodeB->GetTransformScale(0.0f, 0.0f, 0.0f);
                     sprintf_s(acName, 0x19, "Available_0%i_Shadow:0", i + 1);
-                    pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                    pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                     pNodeB->GetTransformScale(0.0f, 0.0f, 0.0f);
                 }
                 else
                 {
                     char acName[25];
                     sprintf_s(acName, 0x19, "Deck_%i:%i", i + 1, i);
-                    pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                    pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                     pNodeB->GetTransformScale(0.0f, 0.0f, 0.0f);
                     sprintf_s(acName, 0x19, "Deck_%i_Back:0", i + 1);
-                    pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                    pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                     pNodeB->GetTransformScale(0.0f, 0.0f, 0.0f);
                     sprintf_s(acName, 0x19, "Available_%i:%i", i + 1, i);
-                    pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                    pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                     pNodeB->GetTransformScale(0.0f, 0.0f, 0.0f);
                     sprintf_s(acName, 0x19, "Available_%i_Back:0", i + 1);
-                    pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                    pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                     pNodeB->GetTransformScale(0.0f, 0.0f, 0.0f);
                     if (i != 12 && i != 11)
                     {
                         sprintf_s(acName, 0x19, "Deck_%i_Shadow:0", i + 1);
-                        pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                        pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                         pNodeB->GetTransformScale(0.0f, 0.0f, 0.0f);
                         sprintf_s(acName, 0x19, s_acAvailableShadowFmt, i + 1);
-                        pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                        pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                         pNodeB->GetTransformScale(0.0f, 0.0f, 0.0f);
                     }
                     else
                     {
                         sprintf_s(acName, 0x19, "Deck_%i_Shadow:0", i + 1);
-                        pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
+                        pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c))), acName);
                         NiPoint3 kPos = pNodeB->GetTranslate();
                         pNodeB->GetTransformScale(kPos.x, kPos.y, 0.0f);
                         sprintf_s(acName, 0x19, s_acAvailableShadowFmt, i + 1);
-                        pNodeB = xFUN_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
+                        pNodeB = GetObjectByName_004aae30((*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188))), acName);
                         kPos = pNodeB->GetTranslate();
                         pNodeB->GetTransformScale(kPos.x, kPos.y, 0.0f);
                     }
                 }
                 (*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x188)))->Update(UpdateDataX(0.0f, 0, 0));
                 (*reinterpret_cast<NodeX**>((reinterpret_cast<char*>(this) + 0x18c)))->Update(UpdateDataX(0.0f, 0, 0));
-                float fValue = xFUN_00526ae0((*reinterpret_cast<CardSlotX* (*)[24]>((reinterpret_cast<char*>(this) + 0x8ec)))[i]);
-                if ((*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->FUN_0073cb80())
+                float fValue = TESTopic_GetPriority_GetUnk28((*reinterpret_cast<CardSlotX* (*)[24]>((reinterpret_cast<char*>(this) + 0x8ec)))[i]);
+                if ((*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->ReadState98())
                 {
                     TexturePtrX spTexture(0);
                     sprintf_s(acPathNum48, 0x104, "%s%s", "Textures\\",
-                              (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->FUN_0050d100()->GetFullName());
-                    xFUN_004b7240(acPathNum48, acFullPathZ, 0x104);
-                    xDAT_011dea10->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
+                              (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->GetLightData()->GetFullName());
+                    SwapPlatformLanguageTexturePath_004b7240(acPathNum48, acFullPathZ, 0x104);
+                    xg_TES->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
                     if (spTexture)
                     {
                         (*reinterpret_cast<CardSlotX* (*)[24]>((reinterpret_cast<char*>(this) + 0x8ec)))[i]->SetTexture(0, 0, spTexture);
                     }
                     sprintf_s(acPathNum48, 0x104, "%s%s", "Textures\\",
                               (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->GetBackTexture()->GetFullName());
-                    xFUN_004b7240(acPathNum48, acFullPathZ, 0x104);
-                    xDAT_011dea10->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
+                    SwapPlatformLanguageTexturePath_004b7240(acPathNum48, acFullPathZ, 0x104);
+                    xg_TES->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
                     if (spTexture)
                     {
                         (*reinterpret_cast<CardSlotX* (*)[24]>((reinterpret_cast<char*>(this) + 0x94c)))[i]->SetTexture(0, 0, spTexture);
                     }
                     sprintf_s(acPathNum48, 0x104, "%s%s", "Textures\\",
                               (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->GetBackTexture()->GetFullName());
-                    xFUN_004b7240(acPathNum48, acFullPathZ, 0x104);
-                    xDAT_011dea10->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
+                    SwapPlatformLanguageTexturePath_004b7240(acPathNum48, acFullPathZ, 0x104);
+                    xg_TES->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
                     if (spTexture)
                     {
                         (*reinterpret_cast<CardSlotX* (*)[24]>((reinterpret_cast<char*>(this) + 0x9ac)))[i]->SetTexture(0, 0, spTexture);
                     }
                     sprintf_s(acPathNum48, 0x104, "%s%s", "Textures\\",
-                              (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->FUN_0050d100()->GetFullName());
-                    xFUN_004b7240(acPathNum48, acFullPathZ, 0x104);
-                    xDAT_011dea10->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
+                              (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->GetLightData()->GetFullName());
+                    SwapPlatformLanguageTexturePath_004b7240(acPathNum48, acFullPathZ, 0x104);
+                    xg_TES->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
                     if (spTexture)
                     {
                         (*reinterpret_cast<CardSlotX* (*)[24]>((reinterpret_cast<char*>(this) + 0xa0c)))[i]->SetTexture(0, 0, spTexture);
                     }
                 }
-                else if ((*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->FUN_0050d100())
+                else if ((*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->GetLightData())
                 {
                     TexturePtrX spTexture(0);
                     sprintf_s(acPathNum48, 0x104, "%s%s", "Textures\\",
-                              (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->FUN_0050d100()->GetFullName());
-                    xFUN_004b7240(acPathNum48, acFullPathZ, 0x104);
-                    xDAT_011dea10->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
+                              (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->GetLightData()->GetFullName());
+                    SwapPlatformLanguageTexturePath_004b7240(acPathNum48, acFullPathZ, 0x104);
+                    xg_TES->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
                     if (spTexture)
                     {
                         (*reinterpret_cast<CardSlotX* (*)[24]>((reinterpret_cast<char*>(this) + 0x9ac)))[i]->SetTexture(0, 0, spTexture);
                     }
                     sprintf_s(acPathNum48, 0x104, "%s%s", "Textures\\",
                               (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->GetBackTexture()->GetFullName());
-                    xFUN_004b7240(acPathNum48, acFullPathZ, 0x104);
-                    xDAT_011dea10->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
+                    SwapPlatformLanguageTexturePath_004b7240(acPathNum48, acFullPathZ, 0x104);
+                    xg_TES->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
                     if (spTexture)
                     {
                         (*reinterpret_cast<CardSlotX* (*)[24]>((reinterpret_cast<char*>(this) + 0xa0c)))[i]->SetTexture(0, 0, spTexture);
                     }
                     sprintf_s(acPathNum48, 0x104, "%s%s", "Textures\\",
                               (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->GetBackTexture()->GetFullName());
-                    xFUN_004b7240(acPathNum48, acFullPathZ, 0x104);
-                    xDAT_011dea10->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
+                    SwapPlatformLanguageTexturePath_004b7240(acPathNum48, acFullPathZ, 0x104);
+                    xg_TES->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
                     if (spTexture)
                     {
                         (*reinterpret_cast<CardSlotX* (*)[24]>((reinterpret_cast<char*>(this) + 0x8ec)))[i]->SetTexture(0, 0, spTexture);
                     }
                     sprintf_s(acPathNum48, 0x104, "%s%s", "Textures\\",
-                              (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->FUN_0050d100()->GetFullName());
-                    xFUN_004b7240(acPathNum48, acFullPathZ, 0x104);
-                    xDAT_011dea10->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
+                              (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->GetLightData()->GetFullName());
+                    SwapPlatformLanguageTexturePath_004b7240(acPathNum48, acFullPathZ, 0x104);
+                    xg_TES->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
                     if (spTexture)
                     {
                         (*reinterpret_cast<CardSlotX* (*)[24]>((reinterpret_cast<char*>(this) + 0x94c)))[i]->SetTexture(0, 0, spTexture);
@@ -14670,13 +14676,13 @@ void CaravanMenu::SwapDeckBuildingTextures(int aiTarget, bool abFastScrolling)
                     TexturePtrX spTexture(0);
                     sprintf_s(acPathNum48, 0x104, "%s%s", "Textures\\",
                               (*reinterpret_cast<CardArrayX*>((reinterpret_cast<char*>(this) + 0xa6c))).GetAt(iCardIndex)->GetBackTexture()->GetFullName());
-                    xFUN_004b7240(acPathNum48, acFullPathZ, 0x104);
-                    xDAT_011dea10->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
+                    SwapPlatformLanguageTexturePath_004b7240(acPathNum48, acFullPathZ, 0x104);
+                    xg_TES->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
                     if (spTexture)
                     {
                         (*reinterpret_cast<CardSlotX* (*)[24]>((reinterpret_cast<char*>(this) + 0x9ac)))[i]->SetTexture(0, 0, spTexture);
                     }
-                    xDAT_011dea10->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
+                    xg_TES->CreateTextureImage(acFullPathZ, spTexture, 0, 0);
                     if (spTexture)
                     {
                         (*reinterpret_cast<CardSlotX* (*)[24]>((reinterpret_cast<char*>(this) + 0x8ec)))[i]->SetTexture(0, 0, spTexture);
@@ -14695,8 +14701,8 @@ struct ArrA
     int a1;
     int a2;
     int a3;
-    unsigned int FUN_0044ddc0();
-    unsigned int* FUN_006f2270();
+    unsigned int GetFlags_0044ddc0_2();
+    unsigned int* BSSimpleArray_NavMeshInfo_const_1024_View();
     void RemoveLastArrayElement();
     ~ArrA();
 };
@@ -14706,7 +14712,7 @@ struct ObjB
     int a1;
     int a2;
     int a3;
-    void FUN_008454f0(bool);
+    void Clear_Class_008454f0(bool);
     ~ObjB();
 };
 struct ObjC
@@ -14715,20 +14721,20 @@ struct ObjC
     int a1;
     int a2;
     int a3;
-    unsigned int FUN_0044ddc0();
-    void FUN_008454f0(bool);
+    unsigned int GetFlags_0044ddc0_2();
+    void Clear_Class_008454f0(bool);
     ~ObjC();
 };
 struct ListObj
 {
     ~ListObj();
-    void** FUN_006815c0();
-    void FUN_0063f7b0();
+    void** GetItem_Class_006815c0();
+    void RemoveHead();
 };
 struct NodeFromGO
 {
     int NiNode_GetChildCount();
-    void DetachAllChildren_00572160();
+    void NiNode_DetachAllChildren();
 };
 struct GlobalPtr
 {
@@ -14741,11 +14747,11 @@ struct ModelLoader
 };
 struct DataHandler
 {
-    void FUN_0046faf0();
+    void TESDataHandler_ClearBarterContainer();
 };
-extern GlobalPtr DAT_011d91a8;
-extern ModelLoader* DAT_011c3b3c;
-extern DataHandler* DAT_011c3f2c;
+extern GlobalPtr sceneObject_011d91a8_2;
+extern ModelLoader* g_modelLoader_011c3b3c;
+extern DataHandler* g_dataHandler_011c3f2c_2;
 int __cdecl sprintf_s(char* v5, unsigned int n, const char* fmt, ...);
 int __cdecl CopyCaravanString(char* v5, unsigned int n, const char* m26);
 
@@ -14767,7 +14773,7 @@ union GridU
 };
 // Retained with the constructor: CaravanMenu.h lacks the typed array members whose
 // destructors and exception cleanup are emitted automatically for 0x0073bba0.
-struct FUN_0073bba0 : Menu
+struct CaravanMenu_Class : Menu
 {
     int m_028;
     int unk02c;
@@ -14932,12 +14938,13 @@ struct FUN_0073bba0 : Menu
     int m_e54[6];
     int m_e6c;
     int m_e70;
-    virtual ~FUN_0073bba0();
+    virtual ~CaravanMenu_Class();
 };
 // @fnv 0x0073bba0
+// src: XBOX_RETAIL_PDB 0x0073bba0
 // pdb: CaravanMenu::~CaravanMenu | CaravanMenu.obj | retail, unique string literal, high
 // pdb locals: filename, i, temp, modelName, j, k, l
-FUN_0073bba0::~FUN_0073bba0()
+CaravanMenu_Class::~CaravanMenu_Class()
 {
     int z8;
     int q47;
@@ -14965,79 +14972,79 @@ FUN_0073bba0::~FUN_0073bba0()
     int v21;
     int v11;
     char v5[260];
-    DAT_011d91a8 = 0;
-    DAT_011c3b3c->ModelLoader_ReleaseFile("Meshes\\Terminals\\NV_Caravan\\NV_Caravan-Table.NIF");
-    ((NiNode*)(ShadowSceneNode*)FUN_00450b80(1))->RemoveObject((NiAVObject*)DAT_011d91e4.Modelloader_GetReferencedThis());
-    ((ShadowSceneNode*)FUN_00450b80(1))->RemoveAllLights();
-    if ((NodeFromGO*)DAT_011d91e4.Modelloader_GetReferencedThis())
+    sceneObject_011d91a8_2 = 0;
+    g_modelLoader_011c3b3c->ModelLoader_ReleaseFile("Meshes\\Terminals\\NV_Caravan\\NV_Caravan-Table.NIF");
+    ((NiNode*)(ShadowSceneNode*)GetShadowSceneNodeForIndex_00450b80(1))->RemoveObject((NiAVObject*)g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis());
+    ((ShadowSceneNode*)GetShadowSceneNodeForIndex_00450b80(1))->RemoveAllLights();
+    if ((NodeFromGO*)g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis())
     {
-        if (((NodeFromGO*)DAT_011d91e4.Modelloader_GetReferencedThis())->NiNode_GetChildCount())
+        if (((NodeFromGO*)g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis())->NiNode_GetChildCount())
         {
-            ((NodeFromGO*)DAT_011d91e4.Modelloader_GetReferencedThis())->DetachAllChildren_00572160();
+            ((NodeFromGO*)g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis())->NiNode_DetachAllChildren();
         }
     }
     m_184 = 0;
     m_240 = 0;
     for (v11 = 0; v11 < 4; v11++)
         m_244[v11] = 0;
-    ((GlobalPtr&)DAT_011d91e4) = 0;
-    DAT_011d917c = 0;
+    ((GlobalPtr&)g_sceneNode_011d91e4_2) = 0;
+    xg_11d917c_011d917c = 0;
     m_100 = 0;
     m_104 = 0;
     sprintf_s(v5, 260, "%sCurrency-Bill_Grid.NIF", "Meshes\\Terminals\\NV_Caravan\\");
-    DAT_011c3b3c->ModelLoader_ReleaseFile(v5);
+    g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(v5);
     sprintf_s(v5, 260, "%sCurrency-Coin_Grid.NIF", "Meshes\\Terminals\\NV_Caravan\\");
-    DAT_011c3b3c->ModelLoader_ReleaseFile(v5);
+    g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(v5);
     m_114 = 0;
     m_118 = 0;
     for (v21 = 0; v21 < 3; v21++)
     {
         sprintf_s(v5, 260, "%sCurrency-Bill_%i.NIF", "Meshes\\Terminals\\NV_Caravan\\", v21 + 1);
-        DAT_011c3b3c->ModelLoader_ReleaseFile(v5);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(v5);
         sprintf_s(v5, 260, "%sCurrency-Coin_%i.NIF", "Meshes\\Terminals\\NV_Caravan\\", v21 + 1);
-        DAT_011c3b3c->ModelLoader_ReleaseFile(v5);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(v5);
         m_128[v21] = 0;
         m_11c[v21] = 0;
     }
-    while (m_134.FUN_0044ddc0() > 0)
+    while (m_134.GetFlags_0044ddc0_2() > 0)
     {
-        v26 = *m_134.FUN_006f2270();
+        v26 = *m_134.BSSimpleArray_NavMeshInfo_const_1024_View();
         m_134.RemoveLastArrayElement();
         v26 = 0;
     }
-    while (m_14c.FUN_0044ddc0() > 0)
+    while (m_14c.GetFlags_0044ddc0_2() > 0)
     {
-        v28 = *m_14c.FUN_006f2270();
+        v28 = *m_14c.BSSimpleArray_NavMeshInfo_const_1024_View();
         m_14c.RemoveLastArrayElement();
         v28 = 0;
     }
-    while (m_15c != 0 && *m_15c->FUN_006815c0() != 0)
+    while (m_15c != 0 && *m_15c->GetItem_Class_006815c0() != 0)
     {
-        v39 = *m_15c->FUN_006815c0();
-        m_15c->FUN_0063f7b0();
+        v39 = *m_15c->GetItem_Class_006815c0();
+        m_15c->RemoveHead();
         v39 = 0;
     }
     delete m_15c;
     m_15c = 0;
-    while (m_144 != 0 && *m_144->FUN_006815c0() != 0)
+    while (m_144 != 0 && *m_144->GetItem_Class_006815c0() != 0)
     {
-        v45 = *m_144->FUN_006815c0();
-        m_144->FUN_0063f7b0();
+        v45 = *m_144->GetItem_Class_006815c0();
+        m_144->RemoveHead();
         v45 = 0;
     }
     delete m_144;
     m_144 = 0;
-    m_174.FUN_008454f0(true);
-    m_164.FUN_008454f0(true);
-    if (DAT_011c3f2c != 0)
-        DAT_011c3f2c->FUN_0046faf0();
+    m_174.Clear_Class_008454f0(true);
+    m_164.Clear_Class_008454f0(true);
+    if (g_dataHandler_011c3f2c_2 != 0)
+        g_dataHandler_011c3f2c_2->TESDataHandler_ClearBarterContainer();
     switch (m_028)
     {
     case 0:
         break;
     case 1: {
-        DAT_011c3b3c->ModelLoader_ReleaseFile("Meshes\\Terminals\\NV_Caravan\\NV_Caravan-Deck.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile("Meshes\\Terminals\\NV_Caravan\\NV_Caravan-Available.NIF");
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile("Meshes\\Terminals\\NV_Caravan\\NV_Caravan-Deck.NIF");
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile("Meshes\\Terminals\\NV_Caravan\\NV_Caravan-Available.NIF");
         m_188 = 0;
         m_18c = 0;
         m_270 = 0;
@@ -15047,8 +15054,8 @@ FUN_0073bba0::~FUN_0073bba0()
             m_258[v59] = 0;
             m_274[v59] = 0;
         }
-        if (m_a6c.FUN_0044ddc0() > 0)
-            m_a6c.FUN_008454f0(true);
+        if (m_a6c.GetFlags_0044ddc0_2() > 0)
+            m_a6c.Clear_Class_008454f0(true);
         for (n8 = 0; n8 < 96; n8++)
             m_8ec[n8] = 0;
     }
@@ -15088,48 +15095,48 @@ FUN_0073bba0::~FUN_0073bba0()
                 }
             }
         }
-        if (m_b04.FUN_0044ddc0() > 0)
-            m_b04.FUN_008454f0(true);
-        if (m_b14.FUN_0044ddc0() > 0)
-            m_b14.FUN_008454f0(true);
-        if (m_b24.FUN_0044ddc0() > 0)
-            m_b24.FUN_008454f0(true);
-        if (m_b34.FUN_0044ddc0() > 0)
-            m_b34.FUN_008454f0(true);
+        if (m_b04.GetFlags_0044ddc0_2() > 0)
+            m_b04.Clear_Class_008454f0(true);
+        if (m_b14.GetFlags_0044ddc0_2() > 0)
+            m_b14.Clear_Class_008454f0(true);
+        if (m_b24.GetFlags_0044ddc0_2() > 0)
+            m_b24.Clear_Class_008454f0(true);
+        if (m_b34.GetFlags_0044ddc0_2() > 0)
+            m_b34.Clear_Class_008454f0(true);
         for (x49 = 0; x49 < 6; x49++)
         {
             for (q13 = 0; q13 < 7; q13++)
             {
-                if (m_b44[x49][q13].FUN_0044ddc0())
-                    m_b44[x49][q13].FUN_008454f0(true);
+                if (m_b44[x49][q13].GetFlags_0044ddc0_2())
+                    m_b44[x49][q13].Clear_Class_008454f0(true);
             }
         }
         CopyCaravanString(n29, 260, "PlayerGrid_1.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
         CopyCaravanString(n29, 260, "PlayerGrid_2.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
         CopyCaravanString(n29, 260, "PlayerGrid_3.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
         CopyCaravanString(n29, 260, "OppGrid_1.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
         CopyCaravanString(n29, 260, "OppGrid_2.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
         CopyCaravanString(n29, 260, "OppGrid_3.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
         CopyCaravanString(n29, 260, "Select_Add.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
         CopyCaravanString(n29, 260, "Select_Remove.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
         m_e6c = 0;
         m_e70 = 0;
         sprintf_s(n29, 260, "%s%s", "Meshes\\Terminals\\NV_Caravan\\", "Player_Deck-Start.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
         sprintf_s(n29, 260, "%s%s", "Meshes\\Terminals\\NV_Caravan\\", "Opponent_Deck-Start.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
         sprintf_s(n29, 260, "%s%s", "Meshes\\Terminals\\NV_Caravan\\", "Player_Deck.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
         sprintf_s(n29, 260, "%s%s", "Meshes\\Terminals\\NV_Caravan\\", "Opponent_Deck.NIF");
-        DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
         m_190 = 0;
         m_194 = 0;
         for (q32 = 0; q32 < 6; q32++)
@@ -15139,10 +15146,10 @@ FUN_0073bba0::~FUN_0073bba0()
             for (z8 = 0; z8 < 7; z8++)
             {
                 sprintf_s(n29, 260, "%sPlayer_%i_0%i.NIF", "Meshes\\Terminals\\NV_Caravan\\", q47 + 1, z8 + 1);
-                DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+                g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
                 m_198.c1[q47].vals[z8] = 0;
                 sprintf_s(n29, 260, "%sOpponent_%i_0%i.NIF", "Meshes\\Terminals\\NV_Caravan\\", q47 + 1, z8 + 1);
-                DAT_011c3b3c->ModelLoader_ReleaseFile(n29);
+                g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(n29);
                 m_198.c2[q47 + 3].vals[z8] = 0;
             }
         }
@@ -15151,13 +15158,13 @@ FUN_0073bba0::~FUN_0073bba0()
     }
 }
 
-extern SettingT_GameSettingCollection_ g_011d3684;
-extern SettingT_GameSettingCollection_ g_011d34f8;
-extern SettingT_GameSettingCollection_ g_011d43b4;
-bool __cdecl Check_00702450(int v);
+extern SettingT_GameSettingCollection_ sNo;
+extern SettingT_GameSettingCollection_ sYes;
+extern SettingT_GameSettingCollection_ sQuitCaravanText;
+bool __cdecl IsTopMenuID_00702450(int v);
 void __cdecl UpdateCardSelection();
 void __cdecl CaravanMenu_ExitCallback();
-void __cdecl FUN_00717de0(int v);
+void __cdecl SendGamepadButton_00717de0(int v);
 void __cdecl Interface_CreateMessageMenu(const char* a1, int a2, int a3, void(__cdecl* a4)(), int a5, int a6, float a7, float a8,
                           const char* a9, const char* a10, int a11);
 struct Target7490
@@ -16084,7 +16091,7 @@ struct Target7490
     int unkE28;
     int unkE2C;
     int unkE30;
-    bool IsFlagSet_00740f10(unsigned int flag);
+    bool HasFlag_00740f10(unsigned int flag);
     void DeselectWholeTrack(int aiTrack);
     void DeselectTrackCard();
     void SetFlag(int a, int b);
@@ -16093,41 +16100,41 @@ struct Target7490
 };
 // Returns false when flag 1 is set or type differs from 10; otherwise branches on unk28 and returns true.
 // @fnv 0x007490e0
-// src: XBOX_PDB 0x007490e0
+// src: XBOX_RETAIL_PDB 0x007490e0
 // pdb: CaravanMenu::DoGamepadUpEvent | CaravanMenu.obj | retail, upstream name already matches, high
 // pdb params: aiButton, afValue
 // pdb locals: bhandled
 bool Target7490::CaravanMenu_DoGamepadUpEvent(int aiButton, int afValue)
 {
     bool bResult = false;
-    if (IsFlagSet_00740f10(1) || aiButton != 10)
+    if (HasFlag_00740f10(1) || aiButton != 10)
         return bResult;
     if (unk28 == 3)
     {
         bResult = true;
-        if (Check_00702450(V13()))
+        if (IsTopMenuID_00702450(V13()))
             UpdateCardSelection();
     }
     if (unk28 == 0)
     {
         bResult = true;
-        if (Check_00702450(V13()))
+        if (IsTopMenuID_00702450(V13()))
             UpdateCardSelection();
-        ((FUN_00a253d0_shell*)g_osGlobals->Main_GetControls())->Controls_ClearUserActions();
+        ((Controls_View*)g_osGlobals->Main_GetControls())->Controls_ClearUserActions();
     }
     else if (unk28 == 1)
     {
         bResult = true;
-        if (Check_00702450(V13()))
+        if (IsTopMenuID_00702450(V13()))
             UpdateCardSelection();
-        ((FUN_00a253d0_shell*)g_osGlobals->Main_GetControls())->Controls_ClearUserActions();
+        ((Controls_View*)g_osGlobals->Main_GetControls())->Controls_ClearUserActions();
     }
     else if (unk28 == 2)
     {
         bResult = true;
-        if (IsFlagSet_00740f10(0x1000))
+        if (HasFlag_00740f10(0x1000))
         {
-            if (IsFlagSet_00740f10(0x2000))
+            if (HasFlag_00740f10(0x2000))
                 DeselectWholeTrack(unkE30);
             else
                 DeselectTrackCard();
@@ -16137,25 +16144,25 @@ bool Target7490::CaravanMenu_DoGamepadUpEvent(int aiButton, int afValue)
             SetFlag(0x10, 1);
             UpdateTileAlpha(-1);
         }
-        else if (Check_00702450(V13()))
+        else if (IsTopMenuID_00702450(V13()))
         {
-            Interface_CreateMessageMenu(g_011d43b4.FUN_00403df0(), 0, 0, CaravanMenu_ExitCallback, 0, 0x17, 0.0f, 0.0f, g_011d34f8.FUN_00403df0(),
-                         g_011d3684.FUN_00403df0(), 0);
+            Interface_CreateMessageMenu(sQuitCaravanText.String_00403df0(), 0, 0, CaravanMenu_ExitCallback, 0, 0x17, 0.0f, 0.0f, sYes.String_00403df0(),
+                         sNo.String_00403df0(), 0);
             SetFlag(1, 1);
             bResult = true;
         }
     }
-    _FUN_004b7210();
-    FUN_00717de0(10);
+    GetMaximumDepth();
+    SendGamepadButton_00717de0(10);
     return true;
 }
 
-namespace fnv_0073d020 {
+namespace fnv_PrepareAnteMenu {
 struct MenuTile
 {
-    void FUN_00700320(int, int);
-    void Tile_Set_00a01350(int, const char*, bool);
-    float FUN_00a011b0(int);
+    void Set_00700320(int, int);
+    void Set_00a01350(int, const char*, bool);
+    float GetFloat_00a011b0(int);
     void Tile_Set(int, float, bool);
     void SetTraitAndReset(int, float);
     MenuTile* Tile_GetChildByName(const char*);
@@ -16168,12 +16175,12 @@ struct Loader
 {
     ModelNode* ModelLoader_LoadFile(const char*, int, bool, bool, bool, bool);
 };
-extern Loader* DAT_011c3b3c;
+extern Loader* g_modelLoader_011c3b3c;
 struct SettingText
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
-extern SettingText DAT_011d2a60, DAT_011d4954, DAT_011d4168, DAT_011d2034, DAT_011d44ec, DAT_011d33fc;
+extern SettingText sCurrentAnteText, sTotalFundsText, sAutoMatchText, sRaiseText, sAcceptText, sExit;
 struct NameView
 {
     const char* TESObjectREFR_GetFullName();
@@ -16184,65 +16191,66 @@ MenuTile* __cdecl Tile_GetTileByName(MenuTile*, const char*);
 struct IntArray
 {
     int unk0, unk4, unk8, unkC;
-    unsigned FUN_007cb2e0(const int&);
+    unsigned AddUninitialized(const int&);
 };
-extern Actor* DAT_011dea3c;
+extern Actor* g_thePlayer_011dea3c_2;
 
 // Loads currency NIFs, resets state, computes bet totals, updates UI labels and controls, and places bills and coins.
 // @fnv 0x0073d020
+// src: XBOX_RETAIL_PDB 0x0073d020
 // pdb: CaravanMenu::PrepareAnteMenu | CaravanMenu.obj | retail, unique string literal, high
 // pdb locals: filename, maxraise, i, pBetTile, pushmeoverthisfar
-}  // namespace fnv_0073d020
+}  // namespace fnv_PrepareAnteMenu
 
 // src: XBOX_RETAIL_PDB 0x0073d020 (was COMMUNITY)
 void CaravanMenu::PrepareAnteMenu()
 {
-    using fnv_0073d020::BSstrlen;
-    using fnv_0073d020::BSsprintf;
-    using fnv_0073d020::Tile_GetTileByName;
-    using fnv_0073d020::DAT_011c3b3c;
-    using fnv_0073d020::DAT_011d2034;
-    using fnv_0073d020::DAT_011d2a60;
-    using fnv_0073d020::DAT_011d33fc;
-    using fnv_0073d020::DAT_011d4168;
-    using fnv_0073d020::DAT_011d44ec;
-    using fnv_0073d020::DAT_011d4954;
-    using fnv_0073d020::DAT_011dea3c;
-    using fnv_0073d020::IntArray;
-    using fnv_0073d020::Loader;
-    using fnv_0073d020::MenuTile;
-    using fnv_0073d020::ModelNode;
-    using fnv_0073d020::NameView;
-    using fnv_0073d020::SettingText;
+    using fnv_PrepareAnteMenu::BSstrlen;
+    using fnv_PrepareAnteMenu::BSsprintf;
+    using fnv_PrepareAnteMenu::Tile_GetTileByName;
+    using fnv_PrepareAnteMenu::g_modelLoader_011c3b3c;
+    using fnv_PrepareAnteMenu::sRaiseText;
+    using fnv_PrepareAnteMenu::sCurrentAnteText;
+    using fnv_PrepareAnteMenu::sExit;
+    using fnv_PrepareAnteMenu::sAutoMatchText;
+    using fnv_PrepareAnteMenu::sAcceptText;
+    using fnv_PrepareAnteMenu::sTotalFundsText;
+    using fnv_PrepareAnteMenu::g_thePlayer_011dea3c_2;
+    using fnv_PrepareAnteMenu::IntArray;
+    using fnv_PrepareAnteMenu::Loader;
+    using fnv_PrepareAnteMenu::MenuTile;
+    using fnv_PrepareAnteMenu::ModelNode;
+    using fnv_PrepareAnteMenu::NameView;
+    using fnv_PrepareAnteMenu::SettingText;
 
     int amount;
     char path[260];
     {
         BSsprintf(path, 260, "%sCurrency-Bill_Grid.NIF", "Meshes\\Terminals\\NV_Caravan\\");
-        (*reinterpret_cast<ModelNode**>((reinterpret_cast<char*>(this) + 0x114))) = DAT_011c3b3c->ModelLoader_LoadFile(path, 0, true, false, false, false);
+        (*reinterpret_cast<ModelNode**>((reinterpret_cast<char*>(this) + 0x114))) = g_modelLoader_011c3b3c->ModelLoader_LoadFile(path, 0, true, false, false, false);
         BSsprintf(path, 260, "%sCurrency-Coin_Grid.NIF", "Meshes\\Terminals\\NV_Caravan\\");
-        (*reinterpret_cast<ModelNode**>((reinterpret_cast<char*>(this) + 0x118))) = DAT_011c3b3c->ModelLoader_LoadFile(path, 0, true, false, false, false);
+        (*reinterpret_cast<ModelNode**>((reinterpret_cast<char*>(this) + 0x118))) = g_modelLoader_011c3b3c->ModelLoader_LoadFile(path, 0, true, false, false, false);
         for (int i = 0; i < 3; i++)
         {
             BSsprintf(path, 260, "%sCurrency-Bill_%i.NIF", "Meshes\\Terminals\\NV_Caravan\\", i + 1);
-            (*reinterpret_cast<ModelNode* (*)[3]>((reinterpret_cast<char*>(this) + 0x128)))[i] = DAT_011c3b3c->ModelLoader_LoadFile(path, 0, true, false, false, false);
+            (*reinterpret_cast<ModelNode* (*)[3]>((reinterpret_cast<char*>(this) + 0x128)))[i] = g_modelLoader_011c3b3c->ModelLoader_LoadFile(path, 0, true, false, false, false);
             BSsprintf(path, 260, "%sCurrency-Coin_%i.NIF", "Meshes\\Terminals\\NV_Caravan\\", i + 1);
-            (*reinterpret_cast<ModelNode* (*)[3]>((reinterpret_cast<char*>(this) + 0x11c)))[i] = DAT_011c3b3c->ModelLoader_LoadFile(path, 0, true, false, false, false);
+            (*reinterpret_cast<ModelNode* (*)[3]>((reinterpret_cast<char*>(this) + 0x11c)))[i] = g_modelLoader_011c3b3c->ModelLoader_LoadFile(path, 0, true, false, false, false);
         }
         (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0x28))) = 0;
         (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0x2c))) = 0;
         (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0x160))) = 0;
         (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0x148))) = 0;
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x30)))->FUN_00700320(0xfa3, 1);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x34)))->FUN_00700320(0xfa3, 0);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x38)))->FUN_00700320(0xfa3, 0);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x3c)))->FUN_00700320(0xfa3, 0);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0xd0)))->Tile_Set_00a01350(0xfc4, DAT_011d2a60.FUN_00403df0(), true);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0xd4)))->Tile_Set_00a01350(0xfc4, DAT_011d4954.FUN_00403df0(), true);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0xc4)))->Tile_Set_00a01350(0xfc4, DAT_011d4168.FUN_00403df0(), true);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0xc0)))->Tile_Set_00a01350(0xfc4, DAT_011d2034.FUN_00403df0(), true);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x4c)))->Tile_Set_00a01350(0xfc4, DAT_011d44ec.FUN_00403df0(), true);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0xc8)))->Tile_Set_00a01350(0xfc4, DAT_011d33fc.FUN_00403df0(), true);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x30)))->Set_00700320(0xfa3, 1);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x34)))->Set_00700320(0xfa3, 0);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x38)))->Set_00700320(0xfa3, 0);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x3c)))->Set_00700320(0xfa3, 0);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0xd0)))->Set_00a01350(0xfc4, sCurrentAnteText.String_00403df0(), true);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0xd4)))->Set_00a01350(0xfc4, sTotalFundsText.String_00403df0(), true);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0xc4)))->Set_00a01350(0xfc4, sAutoMatchText.String_00403df0(), true);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0xc0)))->Set_00a01350(0xfc4, sRaiseText.String_00403df0(), true);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x4c)))->Set_00a01350(0xfc4, sAcceptText.String_00403df0(), true);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0xc8)))->Set_00a01350(0xfc4, sExit.String_00403df0(), true);
         ComputePlayerAndTargetTotals();
         (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xae0))) = (int)((*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0x110))) * (*reinterpret_cast<float*>((reinterpret_cast<char*>(this) + 0x10c))));
         if (BSstrlen((*reinterpret_cast<NameView**>((reinterpret_cast<char*>(this) + 0x100)))->TESObjectREFR_GetFullName()) > 17)
@@ -16250,30 +16258,30 @@ void CaravanMenu::PrepareAnteMenu()
             int value = BSstrlen((*reinterpret_cast<NameView**>((reinterpret_cast<char*>(this) + 0x100)))->TESObjectREFR_GetFullName()) - 17;
             value *= 15;
             MenuTile* extra = Tile_GetTileByName((*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x40))), "CBM_NPCBetValue");
-            extra->Tile_Set(0xfa1, extra->FUN_00a011b0(0xfa1) + value, true);
+            extra->Tile_Set(0xfa1, extra->GetFloat_00a011b0(0xfa1) + value, true);
         }
         MenuTile* info = (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x30)))->Tile_GetChildByName("CBM_InfoRect");
         if (info)
         {
-            info->Tile_Set(0xfb1, info->FUN_00a011b0(0xfb1) + 150.0, true);
+            info->Tile_Set(0xfb1, info->GetFloat_00a011b0(0xfb1) + 150.0, true);
             info->Tile_SetChangeFlag(16);
         }
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x40)))->Tile_Set_00a01350(0xfc4, (*reinterpret_cast<NameView**>((reinterpret_cast<char*>(this) + 0x100)))->TESObjectREFR_GetFullName(), true);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x40)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x40)))->FUN_00700320(DAT_011d9174, (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xae0))));
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x44)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x44)))->FUN_00700320(DAT_011d9174, (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xadc))));
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x48)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x48)))->FUN_00700320(DAT_011d9174, (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xae4))));
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x40)))->Set_00a01350(0xfc4, (*reinterpret_cast<NameView**>((reinterpret_cast<char*>(this) + 0x100)))->TESObjectREFR_GetFullName(), true);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x40)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x40)))->Set_00700320(xg_11d9174_011d9174, (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xae0))));
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x44)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x44)))->Set_00700320(xg_11d9174_011d9174, (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xadc))));
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x48)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+        (*reinterpret_cast<MenuTile**>((reinterpret_cast<char*>(this) + 0x48)))->Set_00700320(xg_11d9174_011d9174, (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xae4))));
         CaravanMenu_UpdateCaravanFlags();
         UpdateTileAlpha(0);
         for (int rank = 0; rank < 9; rank++)
-            (*reinterpret_cast<IntArray*>((reinterpret_cast<char*>(this) + 0x164))).FUN_007cb2e0(rank);
+            (*reinterpret_cast<IntArray*>((reinterpret_cast<char*>(this) + 0x164))).AddUninitialized(rank);
         for (int card = 0; card < 42; card++)
-            (*reinterpret_cast<IntArray*>((reinterpret_cast<char*>(this) + 0x174))).FUN_007cb2e0(card);
-        amount = (int)((*reinterpret_cast<int*>((reinterpret_cast<char*>(DAT_011d917c) + 0x110))) * (*reinterpret_cast<float*>((reinterpret_cast<char*>(DAT_011d917c) + 0x10c))) +
-                       (*reinterpret_cast<int*>((reinterpret_cast<char*>(DAT_011d917c) + 0x110))) * (*reinterpret_cast<float*>((reinterpret_cast<char*>(DAT_011d917c) + 0x10c))) *
-                           (DAT_011dea3c->GetActorValueFloatByIndex(32) / 100.0));
+            (*reinterpret_cast<IntArray*>((reinterpret_cast<char*>(this) + 0x174))).AddUninitialized(card);
+        amount = (int)((*reinterpret_cast<int*>((reinterpret_cast<char*>(xg_11d917c_011d917c) + 0x110))) * (*reinterpret_cast<float*>((reinterpret_cast<char*>(xg_11d917c_011d917c) + 0x10c))) +
+                       (*reinterpret_cast<int*>((reinterpret_cast<char*>(xg_11d917c_011d917c) + 0x110))) * (*reinterpret_cast<float*>((reinterpret_cast<char*>(xg_11d917c_011d917c) + 0x10c))) *
+                           (g_thePlayer_011dea3c_2->GetActorValueFloatByIndex(32) / 100.0));
         UpdateBettingUI(amount, (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xae0))));
     }
 }
@@ -16290,11 +16298,11 @@ struct CMAVObject
 {
     void NiAVObject_Update(const CMUpdateData& data);
     struct A_Point* NiAVObject_GetWorldTranslate();
-    void FUN_00450f90(bool show);
+    void NiAVObject_SetAppCulled(bool show);
 };
 struct CMNode : CMAVObject
 {
-    CMAVObject* FUN_0043b4a0(unsigned int i);
+    CMAVObject* NiNode_GetAt(unsigned int i);
     bool ProjectToScreen(struct A_Point* pt, float* x, float* y, float tolerance);
 };
 struct CMNodePtr
@@ -16309,11 +16317,11 @@ struct CMAudio
 struct CMTile
 {
     void Tile_Set(int trait, float value, bool propagate);
-    void FUN_00700320(int trait, int value);
-    float FUN_00a011b0(int trait);
-    void Tile_Set_00a01350(int trait, const char* apString, bool propagate);
+    void Set_00700320(int trait, int value);
+    float GetFloat_00a011b0(int trait);
+    void Set_00a01350(int trait, const char* apString, bool propagate);
     void SetTraitAndReset(int trait, float value);
-    void FUN_00715c60(int aiTrait, unsigned int aiValue);
+    void Set_00715c60(int aiTrait, unsigned int aiValue);
 };
 struct CMGate
 {
@@ -16344,7 +16352,7 @@ struct CMIntfMgr
     int u4c0, u4c4, u4c8, u4cc, u4d0;
     CMGate gate;
     static bool __cdecl InterfaceManager_Has360Controller();
-    CMTile* FUN_0045cd60();
+    CMTile* GetNext_0045cd60();
 };
 struct CMInput
 {
@@ -16356,7 +16364,7 @@ struct CMOSGlobals
 };
 struct CMTime
 {
-    unsigned int FUN_00825c00();
+    unsigned int GetSection_00825c00();
 };
 struct CMFn
 {
@@ -16364,19 +16372,19 @@ struct CMFn
     static bool __cdecl Interface_IsTopMenuID(unsigned int menuID);
     static float __cdecl NiAbs_00408820(float v);
 };
-extern float DAT_011d9208;
-extern unsigned int DAT_011d9204;
-extern bool DAT_011d9200;
-extern CMTime DAT_011f6394;
-extern CMNodePtr g_011d91e4;
-extern const double DAT_01012060 = 0.0;
-extern const double DAT_010718b8 = 120.0;
-extern const double DAT_010718b0 = 265.0;
+extern float g_fCaravanAnimTime;
+extern unsigned int g_uiCaravanLastState;
+extern bool g_bCaravanIdleStarted;
+extern CMTime g_timeGlobal_011f6394_2;
+extern CMNodePtr g_sceneNode_011d91e4;
+extern const double _gModifierZero_01012060 = 0.0;
+extern const double kDouble_120 = 120.0;
+extern const double kDouble_265 = 265.0;
 struct A_NodeList
 {
     CMAVObject** data;
     unsigned int size, capacity, grow;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     CMAVObject*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int index);
 };
 struct A_Point
@@ -16391,32 +16399,32 @@ struct A_Fn
 };
 struct A_Setting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
-extern A_Setting g_011d372c;
+extern A_Setting sCaravanPressAnyKeyText;
 struct B_Seq
 {
-    float GetEndKeyTime_00508100();
+    float GetEndTime();
 };
 struct B_CtrlMgr
 {
-    bool FUN_0047aab0(B_Seq* seq, int priority, bool startOver, float weight, float easeIn, B_Seq* timeSync);
-    bool FUN_0047b220(B_Seq* seq, float easeOut);
-    void FUN_0048fef0(float fEaseOutTime);
+    bool ActivateSequence(B_Seq* seq, int priority, bool startOver, float weight, float easeIn, B_Seq* timeSync);
+    bool StopSequence_0047b220(B_Seq* seq, float easeOut);
+    void DeactivateAll(float fEaseOutTime);
 };
 struct B_Fn
 {
-    static TESForm* __cdecl FUN_00483a00(const char* apSearchID);
+    static TESForm* __cdecl GetFormByEditorID(const char* apSearchID);
     static bool __cdecl TutorialMenu_Create(BGSMessage* apMessage, int abHelpManual);
 };
 struct C_Card
 {
-    int FUN_008d80e0();
+    int GetProcessInteger();
     unsigned int TES_QPlaceableWaterCount();
 };
 struct D_Seq
 {
-    float GetEndKeyTime_00508100();
+    float GetEndTime();
 };
 struct D_SeqPair
 {
@@ -16425,30 +16433,30 @@ struct D_SeqPair
 };
 struct D_CtrlMgr
 {
-    bool FUN_0047aab0(D_Seq* seq, int priority, bool startOver, float weight, float easeIn, D_Seq* sync);
-    bool FUN_0047b220(D_Seq* seq, float easeOut);
+    bool ActivateSequence(D_Seq* seq, int priority, bool startOver, float weight, float easeIn, D_Seq* sync);
+    bool StopSequence_0047b220(D_Seq* seq, float easeOut);
 };
 struct D_Array
 {
     void* vtbl;
     int* data;
     unsigned int size, capacity;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     int& BSSimpleArray_NiAVObject_1024_GetAt(int index);
-    unsigned int FUN_007cb2e0(int& item);
-    void FUN_008454f0(bool freeMem);
+    unsigned int AddUninitialized(int& item);
+    void Clear_Class_008454f0(bool freeMem);
     void BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(unsigned int index, bool shift);
 };
-__declspec(selectany) extern const float DAT_01012054 = -1.0f;
+__declspec(selectany) extern const float kFloat_m1_01012054 = -1.0f;
 struct E_Move
 {
     int u00, u04, kind, lane, slot, card, priority;
-    int FUN_0044ddc0();
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFlags_0044ddc0_2();
+    int GetFormID_0084e3a0_2();
     int TESMain_GetThread();
-    int FUN_00825c00();
-    void FUN_0041fd00(int lane);
-    void FUN_00437730(int slot);
+    int GetSection_00825c00();
+    void QFrozenCamera(int lane);
+    void SetOwnerQuest(int slot);
     void CaravanAIPackage_Print_WhatIsHeThinking(D_Array* list);
 };
 struct E_Marker
@@ -16471,14 +16479,14 @@ struct E_OSGlobals
 struct E_Fn
 {
     static CMAVObject* __cdecl BSUtilities_GetObjectByName(CMAVObject* root, const char* name);
-    static unsigned int __cdecl FUN_00944460(int lo, int hi);
-    static int __cdecl FUN_00ec7d40(int v);
+    static unsigned int __cdecl RandomInt(int lo, int hi);
+    static int __cdecl ConvertFloatToInt(int v);
     static int __cdecl Tile_TextToTrait(const char* name);
-    static float __cdecl FUN_00715d40();
-    static float __cdecl FUN_00408840(float v);
+    static float __cdecl InterfaceManager_GetScreenWidth();
+    static float __cdecl FloatAbs_00408840(float v);
 };
-extern const double DAT_010718f0 = 7849.0;
-extern const double DAT_01029790 = 32767.0;
+extern const double kDouble_7849 = 7849.0;
+extern const double g_C273D0RandMax_01029790 = 32767.0;
 struct CaravanGame
 {
     virtual void v00();
@@ -16590,13 +16598,13 @@ struct CaravanGame
     bool deckChanged;
     char ue87;
     void SetFlag(int flags, int set);
-    bool IsFlagSet_00740f10(unsigned int flag);
+    bool HasFlag_00740f10(unsigned int flag);
     void UpdateTileAlpha(int eTile);
     void CaravanMenu_UpdateCaravanFlags();
-    CMTile* FUN_00726070();
-    void FUN_00a1d910();
+    CMTile* BSstrcat_00726070();
+    void StartFadeOut();
     void InstantFadeOut();
-    int FUN_0059bb30();
+    int GetThreadID_0059bb30();
     void ClearField();
     void SwapDeckBuildingTextures(int aiTarget, bool abFastScrolling);
     void CaravanMenu_FlipSelectedCardTextures(int aiTarget);
@@ -16618,7 +16626,7 @@ struct CaravanGame
 };
 // Advances the CaravanGame state machine, driving animation sequences, input handling, and card movement based on the current state and mode.
 // @fnv 0x00741500
-// src: XBOX_PDB 0x00741500
+// src: XBOX_RETAIL_PDB 0x00741500
 // pdb: CaravanMenu::DoIdle | CaravanMenu.obj | retail, upstream name already matches, high
 // pdb locals: ielaspedMillis, iyAxis, fxAxis, fyAxis, bisMenuOnTop, fxAxisRatio, ixAxis, cimaxAxisValue, UpdateData1, helpForm, UpdateData3, UpdateData2, obj, iSafeZoneWidth, x, y, i, isAI, faceValue, suitValue, iTrack, iRow, cnt, isize ...
 void CaravanGame::CaravanMenu_DoIdle()
@@ -16636,18 +16644,18 @@ void CaravanGame::CaravanMenu_DoIdle()
     if (!startTime)
     {
         dt = 0;
-        DAT_011d9208 = 0.0f;
-        DAT_011d9204 = 0;
+        g_fCaravanAnimTime = 0.0f;
+        g_uiCaravanLastState = 0;
         stateTimer = 0.0f;
     }
     else if (active)
     {
         SetFlag(0x10000, 1);
-        dt = DAT_011f6394.FUN_00825c00() - startTime;
-        if (DAT_011d9204 != state)
-            DAT_011d9208 = 0.0f;
+        dt = g_timeGlobal_011f6394_2.GetSection_00825c00() - startTime;
+        if (g_uiCaravanLastState != state)
+            g_fCaravanAnimTime = 0.0f;
         else
-            DAT_011d9208 += dt / 1000.0;
+            g_fCaravanAnimTime += dt / 1000.0;
     }
     else
     {
@@ -16663,18 +16671,18 @@ void CaravanGame::CaravanMenu_DoIdle()
     {
         padX = ((CMOSGlobals*)g_osGlobals)->Main_GetControls()->GetAxisState(0, 7);
         padY = ((CMOSGlobals*)g_osGlobals)->Main_GetControls()->GetAxisState(0, 8);
-        if (CMFn::NiAbs_00408820((float)padX) <= DAT_010718f0)
+        if (CMFn::NiAbs_00408820((float)padX) <= kDouble_7849)
             padX = 0;
-        mx = padX / DAT_01029790;
-        if (CMFn::NiAbs_00408820((float)padY) <= DAT_010718f0)
+        mx = padX / g_C273D0RandMax_01029790;
+        if (CMFn::NiAbs_00408820((float)padY) <= kDouble_7849)
             padY = 0;
-        my = -padY / DAT_01029790;
+        my = -padY / g_C273D0RandMax_01029790;
     }
-    startTime = DAT_011f6394.FUN_00825c00();
-    DAT_011d9204 = state;
+    startTime = g_timeGlobal_011f6394_2.GetSection_00825c00();
+    g_uiCaravanLastState = state;
     if (!active || mode == 1)
-        CMFn::InterfaceManager_GetSingleton()->FUN_0045cd60()->Tile_Set(0xfa9, 255.0f, true);
-    if (IsFlagSet_00740f10(0x20000))
+        CMFn::InterfaceManager_GetSingleton()->GetNext_0045cd60()->Tile_Set(0xfa9, 255.0f, true);
+    if (HasFlag_00740f10(0x20000))
     {
         if (active)
         {
@@ -16683,47 +16691,47 @@ void CaravanGame::CaravanMenu_DoIdle()
         }
         return;
     }
-    if (mode == 3 && state == 0 && DAT_011d9208 > 1.0)
+    if (mode == 3 && state == 0 && g_fCaravanAnimTime > 1.0)
         SetFlag(1, 0);
     switch (state)
     {
     // group M
     case 23:
-        if (FUN_0059bb30() != 2)
+        if (GetThreadID_0059bb30() != 2)
         {
-            CMFn::InterfaceManager_GetSingleton()->FUN_0045cd60()->Tile_Set(0xfa9, 255.0f, true);
-            FUN_00726070()->FUN_00700320(0x1772, 1);
-            FUN_00a1d910();
-            DAT_011d917c = 0;
-            if (DAT_011d9200)
+            CMFn::InterfaceManager_GetSingleton()->GetNext_0045cd60()->Tile_Set(0xfa9, 255.0f, true);
+            BSstrcat_00726070()->Set_00700320(0x1772, 1);
+            StartFadeOut();
+            xg_11d917c_011d917c = 0;
+            if (g_bCaravanIdleStarted)
                 InstantFadeOut();
-            DAT_011d9200 = true;
+            g_bCaravanIdleStarted = true;
         }
         break;
     // group A
     case 1: {
         if (!deckBuildSeq)
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
-            menuMgr->FUN_0047aab0(deckBuildSeq, 0, false, 1.0f, 0.0f, 0);
+            menuMgr->ActivateSequence(deckBuildSeq, 0, false, 1.0f, 0.0f, 0);
             SetFlag(1, 1);
             UpdateTileAlpha(-1);
         }
         if (true)
         {
-            CMUpdateData ud(DAT_011d9208, true, false);
-            g_011d91e4.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(ud);
+            CMUpdateData ud(g_fCaravanAnimTime, true, false);
+            g_sceneNode_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(ud);
         }
-        if (DAT_011d9208 >= deckBuildSeq->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= deckBuildSeq->GetEndTime())
         {
             state = 0;
-            menuMgr->FUN_0047b220(deckBuildSeq, 0.0f);
+            menuMgr->StopSequence_0047b220(deckBuildSeq, 0.0f);
             SetFlag(1, 0);
             UpdateTileAlpha(-1);
             if (!CMFn::InterfaceManager_GetSingleton()->gate.InterfaceManager_TutorialManager_HasBeenShown(0x1f))
             {
-                BGSMessage* msg = dynamic_cast<BGSMessage*>(CdeclFns::FUN_00483a00("HelpCaravanDeckBuilding"));
+                BGSMessage* msg = dynamic_cast<BGSMessage*>(CdeclFns::GetFormByEditorID("HelpCaravanDeckBuilding"));
                 if (msg)
                 {
                     helpPending = A_Fn::TutorialMenu_Create(msg, 0);
@@ -16738,55 +16746,55 @@ void CaravanGame::CaravanMenu_DoIdle()
     case 2: {
         if (!startSeq || !sideSeq[0][0] || !sideSeq[1][0])
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
-            menuMgr->FUN_0047aab0(startSeq, 0, false, 1.0f, 0.0f, 0);
+            menuMgr->ActivateSequence(startSeq, 0, false, 1.0f, 0.0f, 0);
             ClearField();
             SetFlag(1, 1);
-            sideMgr[0]->FUN_0047aab0(sideSeq[0][0], 0, false, 1.0f, 0.0f, 0);
-            sideMgr[1]->FUN_0047aab0(sideSeq[1][0], 0, false, 1.0f, 0.0f, 0);
+            sideMgr[0]->ActivateSequence(sideSeq[0][0], 0, false, 1.0f, 0.0f, 0);
+            sideMgr[1]->ActivateSequence(sideSeq[1][0], 0, false, 1.0f, 0.0f, 0);
             stateTimer = 0.0f;
             CMAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("GAMECaravanStartMatch", 0x121).Play(false);
             UpdateTileAlpha(-1);
         }
         if (true)
         {
-            CMUpdateData udWorld(DAT_011d9208, true, false);
-            CMUpdateData udA(DAT_011d9208, true, false);
-            CMUpdateData udB(DAT_011d9208, true, false);
+            CMUpdateData udWorld(g_fCaravanAnimTime, true, false);
+            CMUpdateData udA(g_fCaravanAnimTime, true, false);
+            CMUpdateData udB(g_fCaravanAnimTime, true, false);
             sideNode[0]->NiAVObject_Update(udA);
             sideNode[1]->NiAVObject_Update(udB);
-            g_011d91e4.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(udWorld);
+            g_sceneNode_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(udWorld);
         }
-        if (DAT_011d9208 >= startSeq->GetEndKeyTime_00508100() && DAT_011d9208 >= sideSeq[0][0]->GetEndKeyTime_00508100() &&
-            DAT_011d9208 >= sideSeq[1][0]->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= startSeq->GetEndTime() && g_fCaravanAnimTime >= sideSeq[0][0]->GetEndTime() &&
+            g_fCaravanAnimTime >= sideSeq[1][0]->GetEndTime())
         {
-            menuMgr->FUN_0047b220(startSeq, 0.0f);
-            sideMgr[0]->FUN_0047b220(sideSeq[0][0], 0.0f);
-            sideMgr[1]->FUN_0047b220(sideSeq[1][0], 0.0f);
+            menuMgr->StopSequence_0047b220(startSeq, 0.0f);
+            sideMgr[0]->StopSequence_0047b220(sideSeq[0][0], 0.0f);
+            sideMgr[1]->StopSequence_0047b220(sideSeq[1][0], 0.0f);
             SetFlag(0x800, 1);
             float x = 0.0f;
             float y = 0.0f;
-            int tileWidth = (int)mainTile->FUN_00a011b0(0xfb1);
+            int tileWidth = (int)mainTile->GetFloat_00a011b0(0xfb1);
             CMAVObject* sel = A_Fn::BSUtilities_GetObjectByName(sceneRoot, "Select1_01:0");
-            ((CMNodePtr*)&g_011d91a8)->Modelloader_GetReferencedThis()->ProjectToScreen(sel->NiAVObject_GetWorldTranslate(), &x, &y, 1e-05f);
-            x = tileWidth * x - DAT_010718b8;
+            ((CMNodePtr*)&sceneObject_011d91a8)->Modelloader_GetReferencedThis()->ProjectToScreen(sel->NiAVObject_GetWorldTranslate(), &x, &y, 1e-05f);
+            x = tileWidth * x - kDouble_120;
             laneTile0->Tile_Set(0xfa1, x, true);
             laneTile5->Tile_Set(0xfa1, x, true);
-            x += DAT_010718b0;
+            x += kDouble_265;
             laneTile1->Tile_Set(0xfa1, x, true);
             laneTile4->Tile_Set(0xfa1, x, true);
-            x += DAT_010718b0;
+            x += kDouble_265;
             laneTile2->Tile_Set(0xfa1, x, true);
             laneTile3->Tile_Set(0xfa1, x, true);
-            A_Fn::Tile_GetTileByName(mainTile, "CGM_NPCTrackRect")->FUN_00700320(0xfa3, 1);
-            A_Fn::Tile_GetTileByName(mainTile, "CGM_PlayerTrackRect")->FUN_00700320(0xfa3, 1);
+            A_Fn::Tile_GetTileByName(mainTile, "CGM_NPCTrackRect")->Set_00700320(0xfa3, 1);
+            A_Fn::Tile_GetTileByName(mainTile, "CGM_PlayerTrackRect")->Set_00700320(0xfa3, 1);
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
             state = 0x15;
             if (!CMFn::InterfaceManager_GetSingleton()->gate.InterfaceManager_TutorialManager_HasBeenShown(0x20))
             {
-                BGSMessage* msg = dynamic_cast<BGSMessage*>(CdeclFns::FUN_00483a00("HelpCaravanStartingCaravans"));
+                BGSMessage* msg = dynamic_cast<BGSMessage*>(CdeclFns::GetFormByEditorID("HelpCaravanStartingCaravans"));
                 if (msg)
                 {
                     helpPending = A_Fn::TutorialMenu_Create(msg, 0);
@@ -16801,24 +16809,24 @@ void CaravanGame::CaravanMenu_DoIdle()
     case 3: {
         if (!setupDoneSeq)
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
-            menuMgr->FUN_0047aab0(setupDoneSeq, 0, false, 1.0f, 0.0f, 0);
+            menuMgr->ActivateSequence(setupDoneSeq, 0, false, 1.0f, 0.0f, 0);
             SetFlag(1, 1);
             UpdateTileAlpha(-1);
         }
         if (true)
         {
-            CMUpdateData ud(DAT_011d9208, true, false);
-            g_011d91e4.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(ud);
+            CMUpdateData ud(g_fCaravanAnimTime, true, false);
+            g_sceneNode_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(ud);
         }
-        if (DAT_011d9208 >= setupDoneSeq->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= setupDoneSeq->GetEndTime())
         {
             state = 0;
             mode = 3;
-            menuMgr->FUN_0047b220(setupDoneSeq, 0.0f);
+            menuMgr->StopSequence_0047b220(setupDoneSeq, 0.0f);
             SetFlag(0x4000, 0);
-            infoTile->Tile_Set_00a01350(0xfc4, g_011d372c.FUN_00403df0(), true);
+            infoTile->Set_00a01350(0xfc4, sCaravanPressAnyKeyText.String_00403df0(), true);
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
         }
@@ -16826,23 +16834,23 @@ void CaravanGame::CaravanMenu_DoIdle()
     }
     // group A
     case 4: {
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
             SetFlag(1, 1);
             CMAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("GAMECaravanFundsDrop", 0x121).Play(false);
         }
         if (true)
         {
-            for (unsigned int i = chipsBShown; i < chipsB.FUN_0044ddc0(); i++)
-                chipsB.BSSimpleArray_NiAVObject_1024_GetAt(i)->NiAVObject_Update(CMUpdateData(DAT_011d9208, true, false));
-            for (unsigned int j = chipsAShown; j < chipsA.FUN_0044ddc0(); j++)
-                chipsA.BSSimpleArray_NiAVObject_1024_GetAt(j)->NiAVObject_Update(CMUpdateData(DAT_011d9208, true, false));
+            for (unsigned int i = chipsBShown; i < chipsB.GetFlags_0044ddc0_2(); i++)
+                chipsB.BSSimpleArray_NiAVObject_1024_GetAt(i)->NiAVObject_Update(CMUpdateData(g_fCaravanAnimTime, true, false));
+            for (unsigned int j = chipsAShown; j < chipsA.GetFlags_0044ddc0_2(); j++)
+                chipsA.BSSimpleArray_NiAVObject_1024_GetAt(j)->NiAVObject_Update(CMUpdateData(g_fCaravanAnimTime, true, false));
         }
-        if (DAT_011d9208 > 1.0)
+        if (g_fCaravanAnimTime > 1.0)
         {
             SetFlag(1, 0);
-            chipsBShown = chipsB.FUN_0044ddc0();
-            chipsAShown = chipsA.FUN_0044ddc0();
+            chipsBShown = chipsB.GetFlags_0044ddc0_2();
+            chipsAShown = chipsA.GetFlags_0044ddc0_2();
             state = 0;
         }
         break;
@@ -16851,10 +16859,10 @@ void CaravanGame::CaravanMenu_DoIdle()
     case 5: {
         if (!scrollUpSeqB && !scrollUpSeqA)
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
-            boardMgrB->FUN_0047aab0(scrollUpSeqB, 0, false, 1.0f, 0.0f, 0);
-            boardMgrA->FUN_0047aab0(scrollUpSeqA, 0, false, 1.0f, 0.0f, 0);
+            boardMgrB->ActivateSequence(scrollUpSeqB, 0, false, 1.0f, 0.0f, 0);
+            boardMgrA->ActivateSequence(scrollUpSeqA, 0, false, 1.0f, 0.0f, 0);
             SetFlag(1, 1);
             UpdateTileAlpha(-1);
             scrollPos--;
@@ -16862,34 +16870,34 @@ void CaravanGame::CaravanMenu_DoIdle()
         }
         if (true)
         {
-            CMUpdateData udSceneRoot(DAT_011d9208, true, false);
-            CMUpdateData udBoardB(DAT_011d9208, true, false);
-            CMUpdateData udBoardA(DAT_011d9208, true, false);
-            g_011d91e4.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(udSceneRoot);
+            CMUpdateData udSceneRoot(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardB(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardA(g_fCaravanAnimTime, true, false);
+            g_sceneNode_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(udSceneRoot);
             boardNodeB->NiAVObject_Update(udBoardB);
             boardNodeA->NiAVObject_Update(udBoardA);
         }
-        if (DAT_011d9208 >= scrollUpSeqB->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= scrollUpSeqB->GetEndTime())
         {
-            SwapDeckBuildingTextures(rootTile->FUN_00a011b0(DAT_011d9170) - scrollPos, false);
+            SwapDeckBuildingTextures(rootTile->GetFloat_00a011b0(xg_11d9170_011d9170) - scrollPos, false);
             CMUpdateData udSceneRoot(0.0f, true, false);
             CMUpdateData udBoardB(0.0f, true, false);
             CMUpdateData udBoardA(0.0f, true, false);
-            g_011d91e4.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(udSceneRoot);
+            g_sceneNode_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(udSceneRoot);
             boardNodeB->NiAVObject_Update(udBoardB);
             boardNodeA->NiAVObject_Update(udBoardA);
             if (scrollPos <= 0)
             {
                 state = 0;
-                boardMgrB->FUN_0047b220(scrollUpSeqB, 0.0f);
-                boardMgrA->FUN_0047b220(scrollUpSeqA, 0.0f);
+                boardMgrB->StopSequence_0047b220(scrollUpSeqB, 0.0f);
+                boardMgrA->StopSequence_0047b220(scrollUpSeqA, 0.0f);
                 SetFlag(1, 0);
                 CaravanMenu_UpdateCaravanFlags();
                 UpdateTileAlpha(-1);
             }
             else
             {
-                DAT_011d9208 = 0.0f;
+                g_fCaravanAnimTime = 0.0f;
                 scrollPos--;
             }
             pendingAction = 0;
@@ -16900,51 +16908,51 @@ void CaravanGame::CaravanMenu_DoIdle()
     case 6: {
         if (!scrollDownSeqB && !scrollDownSeqA)
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
-            boardMgrB->FUN_0047aab0(scrollDownSeqB, 0, false, 1.0f, 0.0f, 0);
-            boardMgrA->FUN_0047aab0(scrollDownSeqA, 0, false, 1.0f, 0.0f, 0);
+            boardMgrB->ActivateSequence(scrollDownSeqB, 0, false, 1.0f, 0.0f, 0);
+            boardMgrA->ActivateSequence(scrollDownSeqA, 0, false, 1.0f, 0.0f, 0);
             SetFlag(1, 1);
             UpdateTileAlpha(-1);
             scrollPos--;
-            SwapDeckBuildingTextures(rootTile->FUN_00a011b0(DAT_011d9170) + scrollPos, false);
+            SwapDeckBuildingTextures(rootTile->GetFloat_00a011b0(xg_11d9170_011d9170) + scrollPos, false);
             CMAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("GAMECaravanNavigate", 0x121).Play(false);
         }
         if (true)
         {
-            CMUpdateData udSceneRoot(DAT_011d9208, true, false);
-            CMUpdateData udBoardB(DAT_011d9208, true, false);
-            CMUpdateData udBoardA(DAT_011d9208, true, false);
-            g_011d91e4.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(udSceneRoot);
+            CMUpdateData udSceneRoot(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardB(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardA(g_fCaravanAnimTime, true, false);
+            g_sceneNode_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(udSceneRoot);
             boardNodeB->NiAVObject_Update(udBoardB);
             boardNodeA->NiAVObject_Update(udBoardA);
         }
-        if (DAT_011d9208 >= scrollDownSeqB->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= scrollDownSeqB->GetEndTime())
         {
             if (scrollPos <= 0)
             {
                 state = 0;
-                boardMgrB->FUN_0047b220(scrollDownSeqB, 0.0f);
-                boardMgrA->FUN_0047b220(scrollDownSeqA, 0.0f);
+                boardMgrB->StopSequence_0047b220(scrollDownSeqB, 0.0f);
+                boardMgrA->StopSequence_0047b220(scrollDownSeqA, 0.0f);
                 SetFlag(1, 0);
                 CaravanMenu_UpdateCaravanFlags();
                 UpdateTileAlpha(-1);
             }
             else
             {
-                DAT_011d9208 = 0.0f;
+                g_fCaravanAnimTime = 0.0f;
                 if (scrollPos <= 0)
                 {
                     state = 0;
-                    boardMgrB->FUN_0047b220(scrollUpSeqB, 0.0f);
-                    boardMgrA->FUN_0047b220(scrollUpSeqA, 0.0f);
+                    boardMgrB->StopSequence_0047b220(scrollUpSeqB, 0.0f);
+                    boardMgrA->StopSequence_0047b220(scrollUpSeqA, 0.0f);
                     SetFlag(1, 0);
                     CaravanMenu_UpdateCaravanFlags();
                     UpdateTileAlpha(-1);
                 }
                 else
                 {
-                    DAT_011d9208 = 0.0f;
+                    g_fCaravanAnimTime = 0.0f;
                     scrollPos--;
                 }
             }
@@ -16956,29 +16964,29 @@ void CaravanGame::CaravanMenu_DoIdle()
     case 8: {
         if (!changeDeckSeqB0 && !changeDeckSeqA0)
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
-            SwapDeckBuildingTextures(rootTile->FUN_00a011b0(DAT_011d9170), false);
-            boardMgrB->FUN_0047aab0(changeDeckSeqB0, 0, false, 1.0f, 0.0f, 0);
-            boardMgrA->FUN_0047aab0(changeDeckSeqA0, 0, false, 1.0f, 0.0f, 0);
+            SwapDeckBuildingTextures(rootTile->GetFloat_00a011b0(xg_11d9170_011d9170), false);
+            boardMgrB->ActivateSequence(changeDeckSeqB0, 0, false, 1.0f, 0.0f, 0);
+            boardMgrA->ActivateSequence(changeDeckSeqA0, 0, false, 1.0f, 0.0f, 0);
             SetFlag(1, 1);
             UpdateTileAlpha(-1);
             CMAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("GAMECaravanChangeDeck", 0x121).Play(false);
         }
         if (true)
         {
-            CMUpdateData udSceneRoot(DAT_011d9208, true, false);
-            CMUpdateData udBoardB(DAT_011d9208, true, false);
-            CMUpdateData udBoardA(DAT_011d9208, true, false);
-            g_011d91e4.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(udSceneRoot);
+            CMUpdateData udSceneRoot(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardB(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardA(g_fCaravanAnimTime, true, false);
+            g_sceneNode_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(udSceneRoot);
             boardNodeB->NiAVObject_Update(udBoardB);
             boardNodeA->NiAVObject_Update(udBoardA);
         }
-        if (DAT_011d9208 >= changeDeckSeqB0->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= changeDeckSeqB0->GetEndTime())
         {
             state = 0;
-            boardMgrB->FUN_0047b220(changeDeckSeqB0, 0.0f);
-            boardMgrA->FUN_0047b220(changeDeckSeqA0, 0.0f);
+            boardMgrB->StopSequence_0047b220(changeDeckSeqB0, 0.0f);
+            boardMgrA->StopSequence_0047b220(changeDeckSeqA0, 0.0f);
             SetFlag(1, 0);
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
@@ -16990,29 +16998,29 @@ void CaravanGame::CaravanMenu_DoIdle()
     case 9: {
         if (!changeDeckSeqB && !changeDeckSeqA)
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
-            boardMgrB->FUN_0047aab0(changeDeckSeqB, 0, false, 1.0f, 0.0f, 0);
-            boardMgrA->FUN_0047aab0(changeDeckSeqA, 0, false, 1.0f, 0.0f, 0);
+            boardMgrB->ActivateSequence(changeDeckSeqB, 0, false, 1.0f, 0.0f, 0);
+            boardMgrA->ActivateSequence(changeDeckSeqA, 0, false, 1.0f, 0.0f, 0);
             SetFlag(1, 1);
             UpdateTileAlpha(-1);
             CMAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("GAMECaravanChangeDeck", 0x121).Play(false);
         }
         if (true)
         {
-            CMUpdateData udSceneRoot(DAT_011d9208, true, false);
-            CMUpdateData udBoardB(DAT_011d9208, true, false);
-            CMUpdateData udBoardA(DAT_011d9208, true, false);
-            g_011d91e4.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(udSceneRoot);
+            CMUpdateData udSceneRoot(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardB(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardA(g_fCaravanAnimTime, true, false);
+            g_sceneNode_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(udSceneRoot);
             boardNodeB->NiAVObject_Update(udBoardB);
             boardNodeA->NiAVObject_Update(udBoardA);
         }
-        if (DAT_011d9208 >= changeDeckSeqB->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= changeDeckSeqB->GetEndTime())
         {
             state = 0;
-            SwapDeckBuildingTextures(rootTile->FUN_00a011b0(DAT_011d9170), false);
-            boardMgrB->FUN_0047b220(changeDeckSeqB, 0.0f);
-            boardMgrA->FUN_0047b220(changeDeckSeqA, 0.0f);
+            SwapDeckBuildingTextures(rootTile->GetFloat_00a011b0(xg_11d9170_011d9170), false);
+            boardMgrB->StopSequence_0047b220(changeDeckSeqB, 0.0f);
+            boardMgrA->StopSequence_0047b220(changeDeckSeqA, 0.0f);
             SetFlag(1, 0);
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
@@ -17024,35 +17032,35 @@ void CaravanGame::CaravanMenu_DoIdle()
     case 7: {
         if (!addRemoveSeqB && !addRemoveSeqA)
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
-            boardMgrB->FUN_0047aab0(addRemoveSeqB, 0, false, 1.0f, 0.0f, 0);
-            boardMgrA->FUN_0047aab0(addRemoveSeqA, 0, false, 1.0f, 0.0f, 0);
+            boardMgrB->ActivateSequence(addRemoveSeqB, 0, false, 1.0f, 0.0f, 0);
+            boardMgrA->ActivateSequence(addRemoveSeqA, 0, false, 1.0f, 0.0f, 0);
             SetFlag(1, 1);
             UpdateTileAlpha(-1);
             CMAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("GAMECaravanAddRemove", 0x121).Play(false);
         }
         if (true)
         {
-            CMUpdateData udSceneRoot(DAT_011d9208, true, false);
-            CMUpdateData udBoardB(DAT_011d9208, true, false);
-            CMUpdateData udBoardA(DAT_011d9208, true, false);
-            g_011d91e4.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(udSceneRoot);
+            CMUpdateData udSceneRoot(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardB(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardA(g_fCaravanAnimTime, true, false);
+            g_sceneNode_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(udSceneRoot);
             boardNodeB->NiAVObject_Update(udBoardB);
             boardNodeA->NiAVObject_Update(udBoardA);
         }
-        if (DAT_011d9208 >= addRemoveSeqB->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= addRemoveSeqB->GetEndTime())
         {
             state = 0;
             CaravanMenu_FlipSelectedCardTextures(0xb);
             CMUpdateData udSceneRoot(0.0f, true, false);
             CMUpdateData udBoardB(0.0f, true, false);
             CMUpdateData udBoardA(0.0f, true, false);
-            g_011d91e4.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(udSceneRoot);
+            g_sceneNode_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(udSceneRoot);
             boardNodeB->NiAVObject_Update(udBoardB);
             boardNodeA->NiAVObject_Update(udBoardA);
-            boardMgrB->FUN_0047b220(addRemoveSeqB, 0.0f);
-            boardMgrA->FUN_0047b220(addRemoveSeqA, 0.0f);
+            boardMgrB->StopSequence_0047b220(addRemoveSeqB, 0.0f);
+            boardMgrA->StopSequence_0047b220(addRemoveSeqA, 0.0f);
             SetFlag(1, 0);
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
@@ -17063,35 +17071,35 @@ void CaravanGame::CaravanMenu_DoIdle()
     case 10: {
         if (!deckDoneSeqB && !deckDoneSeqA)
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
-            boardMgrB->FUN_0047aab0(deckDoneSeqB, 0, false, 1.0f, 0.0f, 0);
-            boardMgrA->FUN_0047aab0(deckDoneSeqA, 0, false, 1.0f, 0.0f, 0);
+            boardMgrB->ActivateSequence(deckDoneSeqB, 0, false, 1.0f, 0.0f, 0);
+            boardMgrA->ActivateSequence(deckDoneSeqA, 0, false, 1.0f, 0.0f, 0);
             SetFlag(1, 1);
             UpdateTileAlpha(-1);
             CMAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("GAMECaravanChangeDeck", 0x121).Play(false);
         }
         if (true)
         {
-            CMUpdateData udSceneRoot(DAT_011d9208, true, false);
-            CMUpdateData udBoardB(DAT_011d9208, true, false);
-            CMUpdateData udBoardA(DAT_011d9208, true, false);
-            g_011d91e4.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(udSceneRoot);
+            CMUpdateData udSceneRoot(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardB(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardA(g_fCaravanAnimTime, true, false);
+            g_sceneNode_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(udSceneRoot);
             boardNodeB->NiAVObject_Update(udBoardB);
             boardNodeA->NiAVObject_Update(udBoardA);
         }
-        if (DAT_011d9208 >= deckDoneSeqB->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= deckDoneSeqB->GetEndTime())
         {
             state = 0;
             CaravanMenu_FlipSelectedCardTextures(0xb);
-            CMUpdateData udSceneRoot(DAT_011d9208, true, false);
-            CMUpdateData udBoardB(DAT_011d9208, true, false);
-            CMUpdateData udBoardA(DAT_011d9208, true, false);
-            g_011d91e4.Modelloader_GetReferencedThis()->FUN_0043b4a0(0)->NiAVObject_Update(udSceneRoot);
+            CMUpdateData udSceneRoot(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardB(g_fCaravanAnimTime, true, false);
+            CMUpdateData udBoardA(g_fCaravanAnimTime, true, false);
+            g_sceneNode_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetAt(0)->NiAVObject_Update(udSceneRoot);
             boardNodeB->NiAVObject_Update(udBoardB);
             boardNodeA->NiAVObject_Update(udBoardA);
-            boardMgrB->FUN_0047b220(deckDoneSeqB, 0.0f);
-            boardMgrA->FUN_0047b220(deckDoneSeqA, 0.0f);
+            boardMgrB->StopSequence_0047b220(deckDoneSeqB, 0.0f);
+            boardMgrA->StopSequence_0047b220(deckDoneSeqA, 0.0f);
             deckChanged = true;
             SetFlag(0x4000, 1);
             CaravanMenu_UpdateCaravanFlags();
@@ -17102,14 +17110,14 @@ void CaravanGame::CaravanMenu_DoIdle()
     }
     // group B
     case 11: {
-        int side = IsFlagSet_00740f10(0x4000);
+        int side = HasFlag_00740f10(0x4000);
         if (!removeSeq[side][handIndex] || !cardSeq[curLane][curCol][animStep].in)
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
             UpdateCardTexture();
-            sideMgr[side]->FUN_0047aab0(removeSeq[side][handIndex], 0, false, 1.0f, 0.0f, 0);
-            cardCtrl[curLane][curCol]->FUN_0047aab0(cardSeq[curLane][curCol][animStep].in, 0, false, 1.0f, 0.0f, 0);
+            sideMgr[side]->ActivateSequence(removeSeq[side][handIndex], 0, false, 1.0f, 0.0f, 0);
+            cardCtrl[curLane][curCol]->ActivateSequence(cardSeq[curLane][curCol][animStep].in, 0, false, 1.0f, 0.0f, 0);
             if (side == 0)
                 CaravanMenu_SelectDeckCard(1);
             SetFlag(1, 1);
@@ -17118,30 +17126,30 @@ void CaravanGame::CaravanMenu_DoIdle()
         }
         if (true)
         {
-            CMUpdateData udSide(DAT_011d9208, true, false);
+            CMUpdateData udSide(g_fCaravanAnimTime, true, false);
             sideNode[side]->NiAVObject_Update(udSide);
-            CMUpdateData udCardSlot(DAT_011d9208, true, false);
+            CMUpdateData udCardSlot(g_fCaravanAnimTime, true, false);
             cardNode[curLane][curCol]->NiAVObject_Update(udCardSlot);
         }
-        if (DAT_011d9208 >= removeSeq[side][handIndex]->GetEndKeyTime_00508100() &&
-            DAT_011d9208 >= cardSeq[curLane][curCol][animStep].in->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= removeSeq[side][handIndex]->GetEndTime() &&
+            g_fCaravanAnimTime >= cardSeq[curLane][curCol][animStep].in->GetEndTime())
         {
-            sideMgr[side]->FUN_0047b220(removeSeq[side][handIndex], 0.0f);
-            cardCtrl[curLane][curCol]->FUN_0047b220(cardSeq[curLane][curCol][animStep].in, 0.0f);
-            if ((cardList[2][0].FUN_0044ddc0() && !IsFlagSet_00740f10(0x4000)) ||
-                (cardList[3][0].FUN_0044ddc0() && IsFlagSet_00740f10(0x4000)))
+            sideMgr[side]->StopSequence_0047b220(removeSeq[side][handIndex], 0.0f);
+            cardCtrl[curLane][curCol]->StopSequence_0047b220(cardSeq[curLane][curCol][animStep].in, 0.0f);
+            if ((cardList[2][0].GetFlags_0044ddc0_2() && !HasFlag_00740f10(0x4000)) ||
+                (cardList[3][0].GetFlags_0044ddc0_2() && HasFlag_00740f10(0x4000)))
             {
-                CaravanMenu_UpdateGameHandTextures(!IsFlagSet_00740f10(0x4000), IsFlagSet_00740f10(0x800));
-                sideMgr[side]->FUN_0047aab0(sideSeq[side][1], 0, false, 1.0f, 0.0f, 0);
+                CaravanMenu_UpdateGameHandTextures(!HasFlag_00740f10(0x4000), HasFlag_00740f10(0x800));
+                sideMgr[side]->ActivateSequence(sideSeq[side][1], 0, false, 1.0f, 0.0f, 0);
                 CMUpdateData udWar(0.0f, true, false);
                 sideNode[side]->NiAVObject_Update(udWar);
-                sideMgr[side]->FUN_0047b220(sideSeq[side][1], 0.0f);
-                if (!IsFlagSet_00740f10(0x4000) && cardList[2][0].FUN_0044ddc0() && cardList[3][0].FUN_0044ddc0())
+                sideMgr[side]->StopSequence_0047b220(sideSeq[side][1], 0.0f);
+                if (!HasFlag_00740f10(0x4000) && cardList[2][0].GetFlags_0044ddc0_2() && cardList[3][0].GetFlags_0044ddc0_2())
                 {
                     SetFlag(0x800, 0);
                     if (!CMFn::InterfaceManager_GetSingleton()->gate.InterfaceManager_TutorialManager_HasBeenShown(0x21))
                     {
-                        BGSMessage* msg = dynamic_cast<BGSMessage*>(B_Fn::FUN_00483a00("HelpCaravanContractWar"));
+                        BGSMessage* msg = dynamic_cast<BGSMessage*>(B_Fn::GetFormByEditorID("HelpCaravanContractWar"));
                         if (msg)
                         {
                             helpPending = B_Fn::TutorialMenu_Create(msg, 0);
@@ -17153,22 +17161,22 @@ void CaravanGame::CaravanMenu_DoIdle()
             }
             else
             {
-                CaravanMenu_UpdateGameHandTextures(!IsFlagSet_00740f10(0x4000), true);
-                sideMgr[side]->FUN_0047aab0(removeSeq[side][0], 0, false, 1.0f, 0.0f, 0);
+                CaravanMenu_UpdateGameHandTextures(!HasFlag_00740f10(0x4000), true);
+                sideMgr[side]->ActivateSequence(removeSeq[side][0], 0, false, 1.0f, 0.0f, 0);
                 CMUpdateData udDeck(0.0f, true, false);
                 sideNode[side]->NiAVObject_Update(udDeck);
-                sideMgr[side]->FUN_0047b220(removeSeq[side][0], 0.0f);
+                sideMgr[side]->StopSequence_0047b220(removeSeq[side][0], 0.0f);
             }
-            sideMgr[side]->FUN_0048fef0(0.0f);
+            sideMgr[side]->DeactivateAll(0.0f);
             if (side == 1)
             {
-                handIndex = hand.FUN_0044ddc0() - 1;
+                handIndex = hand.GetFlags_0044ddc0_2() - 1;
                 CaravanMenu_SelectDeckCard(0);
-                if (IsFlagSet_00740f10(0x800) && ((C_Card*)hand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex))->FUN_008d80e0() > 10)
+                if (HasFlag_00740f10(0x800) && ((C_Card*)hand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex))->GetProcessInteger() > 10)
                     SetFlag(4, 1);
             }
-            sideTile[side]->SetTraitAndReset(DAT_011d9174, 1.0f);
-            sideTile[side]->FUN_00715c60(DAT_011d9174, side == 0 ? deck[0].FUN_0044ddc0() : deck[1].FUN_0044ddc0());
+            sideTile[side]->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+            sideTile[side]->Set_00715c60(xg_11d9174_011d9174, side == 0 ? deck[0].GetFlags_0044ddc0_2() : deck[1].GetFlags_0044ddc0_2());
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
             state = 0x15;
@@ -17177,12 +17185,12 @@ void CaravanGame::CaravanMenu_DoIdle()
     }
     // group C
     case 12: {
-        int side = IsFlagSet_00740f10(0x4000);
+        int side = HasFlag_00740f10(0x4000);
         if (!removeSeq[side][handIndex])
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
-            sideMgr[side]->FUN_0047aab0(removeSeq[side][handIndex], 0, false, 1.0f, 0.0f, 0);
+            sideMgr[side]->ActivateSequence(removeSeq[side][handIndex], 0, false, 1.0f, 0.0f, 0);
             if (side == 0)
                 CaravanMenu_SelectDeckCard(true);
             SetFlag(1, 1);
@@ -17191,42 +17199,42 @@ void CaravanGame::CaravanMenu_DoIdle()
         }
         if (true)
         {
-            CMUpdateData ud(DAT_011d9208, true, false);
+            CMUpdateData ud(g_fCaravanAnimTime, true, false);
             sideNode[side]->NiAVObject_Update(ud);
         }
-        if (DAT_011d9208 >= removeSeq[side][handIndex]->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= removeSeq[side][handIndex]->GetEndTime())
         {
-            sideMgr[side]->FUN_0047b220(removeSeq[side][handIndex], 0.0f);
-            if ((cardList[2][0].FUN_0044ddc0() && !IsFlagSet_00740f10(0x4000)) ||
-                (cardList[3][0].FUN_0044ddc0() && IsFlagSet_00740f10(0x4000)))
+            sideMgr[side]->StopSequence_0047b220(removeSeq[side][handIndex], 0.0f);
+            if ((cardList[2][0].GetFlags_0044ddc0_2() && !HasFlag_00740f10(0x4000)) ||
+                (cardList[3][0].GetFlags_0044ddc0_2() && HasFlag_00740f10(0x4000)))
             {
-                CaravanMenu_UpdateGameHandTextures(!IsFlagSet_00740f10(0x4000), IsFlagSet_00740f10(0x800));
-                sideMgr[side]->FUN_0047aab0(sideSeq[side][1], 0, false, 1.0f, 0.0f, 0);
+                CaravanMenu_UpdateGameHandTextures(!HasFlag_00740f10(0x4000), HasFlag_00740f10(0x800));
+                sideMgr[side]->ActivateSequence(sideSeq[side][1], 0, false, 1.0f, 0.0f, 0);
                 CMUpdateData ud(0.0f, true, false);
                 sideNode[side]->NiAVObject_Update(ud);
-                sideMgr[side]->FUN_0047b220(sideSeq[side][1], 0.0f);
+                sideMgr[side]->StopSequence_0047b220(sideSeq[side][1], 0.0f);
             }
             else
             {
-                CaravanMenu_UpdateGameHandTextures(!IsFlagSet_00740f10(0x4000), true);
-                sideMgr[side]->FUN_0047aab0(removeSeq[side][0], 0, false, 1.0f, 0.0f, 0);
+                CaravanMenu_UpdateGameHandTextures(!HasFlag_00740f10(0x4000), true);
+                sideMgr[side]->ActivateSequence(removeSeq[side][0], 0, false, 1.0f, 0.0f, 0);
                 CMUpdateData ud(0.0f, true, false);
                 sideNode[side]->NiAVObject_Update(ud);
-                sideMgr[side]->FUN_0047b220(removeSeq[side][0], 0.0f);
+                sideMgr[side]->StopSequence_0047b220(removeSeq[side][0], 0.0f);
             }
-            sideMgr[side]->FUN_0048fef0(0.0f);
+            sideMgr[side]->DeactivateAll(0.0f);
             if (side == 0)
             {
-                handIndex = hand.FUN_0044ddc0() - 1;
+                handIndex = hand.GetFlags_0044ddc0_2() - 1;
                 CaravanMenu_SelectDeckCard(false);
-                if (IsFlagSet_00740f10(0x800) && ((C_Card*)hand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex))->FUN_008d80e0() > 10)
+                if (HasFlag_00740f10(0x800) && ((C_Card*)hand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex))->GetProcessInteger() > 10)
                     SetFlag(4, 1);
             }
-            sideTile[side]->SetTraitAndReset(DAT_011d9174, 1.0f);
-            sideTile[side]->FUN_00715c60(DAT_011d9174, side == 0 ? deck[0].FUN_0044ddc0() : deck[1].FUN_0044ddc0());
+            sideTile[side]->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+            sideTile[side]->Set_00715c60(xg_11d9174_011d9174, side == 0 ? deck[0].GetFlags_0044ddc0_2() : deck[1].GetFlags_0044ddc0_2());
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
-            if (IsFlagSet_00740f10(0x4000))
+            if (HasFlag_00740f10(0x4000))
             {
                 state = 0x15;
             }
@@ -17240,17 +17248,17 @@ void CaravanGame::CaravanMenu_DoIdle()
     }
     // group C
     case 13: {
-        int side = IsFlagSet_00740f10(0x4000);
+        int side = HasFlag_00740f10(0x4000);
         if (!sideSeq[side][handIndex + 1] || !cardSeq[curLane][curCol][animStep].in)
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
             UpdateCardTexture();
             if ((side == 0 ? pickPlayer : pickOpponent) == -1)
-                sideMgr[side]->FUN_0047aab0(removeSeq[side][handIndex], 0, false, 1.0f, 0.0f, 0);
+                sideMgr[side]->ActivateSequence(removeSeq[side][handIndex], 0, false, 1.0f, 0.0f, 0);
             else
-                sideMgr[side]->FUN_0047aab0(sideSeq[side][handIndex + 1], 0, false, 1.0f, 0.0f, 0);
-            cardCtrl[curLane][curCol]->FUN_0047aab0(cardSeq[curLane][curCol][animStep].in, 0, false, 1.0f, 0.0f, 0);
+                sideMgr[side]->ActivateSequence(sideSeq[side][handIndex + 1], 0, false, 1.0f, 0.0f, 0);
+            cardCtrl[curLane][curCol]->ActivateSequence(cardSeq[curLane][curCol][animStep].in, 0, false, 1.0f, 0.0f, 0);
             if (side == 0)
                 CaravanMenu_SelectDeckCard(true);
             SetFlag(1, 1);
@@ -17259,54 +17267,54 @@ void CaravanGame::CaravanMenu_DoIdle()
         }
         if (true)
         {
-            CMUpdateData ud(DAT_011d9208, true, false);
+            CMUpdateData ud(g_fCaravanAnimTime, true, false);
             sideNode[side]->NiAVObject_Update(ud);
-            CMUpdateData cardUd(DAT_011d9208, true, false);
+            CMUpdateData cardUd(g_fCaravanAnimTime, true, false);
             cardNode[curLane][curCol]->NiAVObject_Update(cardUd);
         }
-        if (DAT_011d9208 >= sideSeq[side][handIndex]->GetEndKeyTime_00508100() &&
-            DAT_011d9208 >= cardSeq[curLane][curCol][animStep].in->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= sideSeq[side][handIndex]->GetEndTime() &&
+            g_fCaravanAnimTime >= cardSeq[curLane][curCol][animStep].in->GetEndTime())
         {
-            sideMgr[side]->FUN_0047b220(sideSeq[side][handIndex + 1], 0.0f);
-            cardCtrl[curLane][curCol]->FUN_0047b220(cardSeq[curLane][curCol][animStep].in, 0.0f);
-            CaravanMenu_UpdateGameHandTextures(!IsFlagSet_00740f10(0x4000), IsFlagSet_00740f10(0x800));
-            sideMgr[side]->FUN_0047aab0(sideSeq[side][1], 0, false, 1.0f, 0.0f, 0);
+            sideMgr[side]->StopSequence_0047b220(sideSeq[side][handIndex + 1], 0.0f);
+            cardCtrl[curLane][curCol]->StopSequence_0047b220(cardSeq[curLane][curCol][animStep].in, 0.0f);
+            CaravanMenu_UpdateGameHandTextures(!HasFlag_00740f10(0x4000), HasFlag_00740f10(0x800));
+            sideMgr[side]->ActivateSequence(sideSeq[side][1], 0, false, 1.0f, 0.0f, 0);
             CMUpdateData ud(0.0f, true, false);
             sideNode[side]->NiAVObject_Update(ud);
-            sideMgr[side]->FUN_0047b220(sideSeq[side][1], 0.0f);
-            if (side == 1 && playedCard->FUN_008d80e0() != 12 && playedCard->FUN_008d80e0() != 15)
+            sideMgr[side]->StopSequence_0047b220(sideSeq[side][1], 0.0f);
+            if (side == 1 && playedCard->GetProcessInteger() != 12 && playedCard->GetProcessInteger() != 15)
             {
-                handIndex = hand.FUN_0044ddc0() - 1;
+                handIndex = hand.GetFlags_0044ddc0_2() - 1;
                 CaravanMenu_SelectDeckCard(false);
-                if (IsFlagSet_00740f10(0x800) && ((C_Card*)hand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex))->FUN_008d80e0() > 10)
+                if (HasFlag_00740f10(0x800) && ((C_Card*)hand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex))->GetProcessInteger() > 10)
                     SetFlag(4, 1);
             }
-            else if (playedCard->FUN_008d80e0() == 12 || playedCard->FUN_008d80e0() == 15)
+            else if (playedCard->GetProcessInteger() == 12 || playedCard->GetProcessInteger() == 15)
             {
-                sideTile[side]->SetTraitAndReset(DAT_011d9174, 1.0f);
-                sideTile[side]->FUN_00715c60(DAT_011d9174, side == 0 ? deck[0].FUN_0044ddc0() : deck[1].FUN_0044ddc0());
-                state = playedCard->FUN_008d80e0() != 12 ? 0x13 : 0x11;
+                sideTile[side]->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+                sideTile[side]->Set_00715c60(xg_11d9174_011d9174, side == 0 ? deck[0].GetFlags_0044ddc0_2() : deck[1].GetFlags_0044ddc0_2());
+                state = playedCard->GetProcessInteger() != 12 ? 0x13 : 0x11;
                 if (state == 0x13)
                 {
-                    int value = ((C_Card*)cardList[curLane][curCol].BSSimpleArray_NiAVObject_1024_GetAt(0))->FUN_008d80e0();
+                    int value = ((C_Card*)cardList[curLane][curCol].BSSimpleArray_NiAVObject_1024_GetAt(0))->GetProcessInteger();
                     unsigned int suitType = ((C_Card*)cardList[curLane][curCol].BSSimpleArray_NiAVObject_1024_GetAt(0))->TES_QPlaceableWaterCount();
                     for (int i = 0; i < 6; i++)
                     {
                         for (int j = 0; j < 7; j++)
                         {
-                            if (!cardList[i][j].FUN_0044ddc0())
+                            if (!cardList[i][j].GetFlags_0044ddc0_2())
                                 break;
                             if (value != 1)
                             {
-                                if (((C_Card*)cardList[i][j].BSSimpleArray_NiAVObject_1024_GetAt(0))->FUN_008d80e0() == value &&
+                                if (((C_Card*)cardList[i][j].BSSimpleArray_NiAVObject_1024_GetAt(0))->GetProcessInteger() == value &&
                                     (i != curLane || j != curCol))
-                                    laneQueue[i].FUN_007cb2e0(j);
+                                    laneQueue[i].AddUninitialized(j);
                             }
                             else
                             {
                                 if (((C_Card*)cardList[i][j].BSSimpleArray_NiAVObject_1024_GetAt(0))->TES_QPlaceableWaterCount() == suitType &&
                                     (i != curLane || j != curCol))
-                                    laneQueue[i].FUN_007cb2e0(j);
+                                    laneQueue[i].AddUninitialized(j);
                             }
                         }
                     }
@@ -17314,8 +17322,8 @@ void CaravanGame::CaravanMenu_DoIdle()
                 }
                 break;
             }
-            sideTile[side]->SetTraitAndReset(DAT_011d9174, 1.0f);
-            sideTile[side]->FUN_00715c60(DAT_011d9174, side == 0 ? deck[0].FUN_0044ddc0() : deck[1].FUN_0044ddc0());
+            sideTile[side]->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+            sideTile[side]->Set_00715c60(xg_11d9174_011d9174, side == 0 ? deck[0].GetFlags_0044ddc0_2() : deck[1].GetFlags_0044ddc0_2());
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
             state = 0x15;
@@ -17324,19 +17332,19 @@ void CaravanGame::CaravanMenu_DoIdle()
     }
     // group C
     case 14: {
-        int side = IsFlagSet_00740f10(0x4000);
+        int side = HasFlag_00740f10(0x4000);
         if (!sideSeq[side][handIndex + 1])
             break;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
             if ((side == 0 ? pickPlayer : pickOpponent) == -1)
             {
-                sideMgr[side]->FUN_0047aab0(removeSeq[side][handIndex], 0, false, 1.0f, 0.0f, 0);
+                sideMgr[side]->ActivateSequence(removeSeq[side][handIndex], 0, false, 1.0f, 0.0f, 0);
                 CMAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("GAMECaravanRemoveCard", 0x121).Play(false);
             }
             else
             {
-                sideMgr[side]->FUN_0047aab0(sideSeq[side][handIndex + 1], 0, false, 1.0f, 0.0f, 0);
+                sideMgr[side]->ActivateSequence(sideSeq[side][handIndex + 1], 0, false, 1.0f, 0.0f, 0);
                 CMAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("GAMECaravanAddRemoveCard", 0x121).Play(false);
             }
             if (side == 0)
@@ -17346,26 +17354,26 @@ void CaravanGame::CaravanMenu_DoIdle()
         }
         if (true)
         {
-            CMUpdateData ud(DAT_011d9208, true, false);
+            CMUpdateData ud(g_fCaravanAnimTime, true, false);
             sideNode[side]->NiAVObject_Update(ud);
         }
-        if (DAT_011d9208 >= sideSeq[side][handIndex]->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime >= sideSeq[side][handIndex]->GetEndTime())
         {
             CaravanMenu_UpdateGameHandTextures(side == 0, false);
-            sideMgr[side]->FUN_0047b220(sideSeq[side][handIndex + 1], 0.0f);
-            sideMgr[side]->FUN_0047aab0(sideSeq[side][1], 0, false, 1.0f, 0.0f, 0);
+            sideMgr[side]->StopSequence_0047b220(sideSeq[side][handIndex + 1], 0.0f);
+            sideMgr[side]->ActivateSequence(sideSeq[side][1], 0, false, 1.0f, 0.0f, 0);
             CMUpdateData ud(0.0f, true, false);
             sideNode[side]->NiAVObject_Update(ud);
-            sideMgr[side]->FUN_0047b220(sideSeq[side][1], 0.0f);
+            sideMgr[side]->StopSequence_0047b220(sideSeq[side][1], 0.0f);
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
-            sideTile[side]->SetTraitAndReset(DAT_011d9174, 1.0f);
-            sideTile[side]->FUN_00715c60(DAT_011d9174, side == 0 ? deck[0].FUN_0044ddc0() : deck[1].FUN_0044ddc0());
+            sideTile[side]->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+            sideTile[side]->Set_00715c60(xg_11d9174_011d9174, side == 0 ? deck[0].GetFlags_0044ddc0_2() : deck[1].GetFlags_0044ddc0_2());
             state = 0x15;
-            handIndex = hand.FUN_0044ddc0() - 1;
-            if (IsFlagSet_00740f10(0x800) && ((C_Card*)hand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex))->FUN_008d80e0() > 10)
+            handIndex = hand.GetFlags_0044ddc0_2() - 1;
+            if (HasFlag_00740f10(0x800) && ((C_Card*)hand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex))->GetProcessInteger() > 10)
                 SetFlag(4, 1);
-            if ((side == 1 && !IsFlagSet_00740f10(0x800)) || (side == 0 && IsFlagSet_00740f10(0x800)))
+            if ((side == 1 && !HasFlag_00740f10(0x800)) || (side == 0 && HasFlag_00740f10(0x800)))
                 CaravanMenu_SelectDeckCard(false);
         }
         break;
@@ -17375,7 +17383,7 @@ void CaravanGame::CaravanMenu_DoIdle()
         if (!cardSeq[curLane][0][0].out)
             break;
         int played = 0;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
             animStep = 4;
             while (!played && animStep > 0)
@@ -17383,10 +17391,10 @@ void CaravanGame::CaravanMenu_DoIdle()
                 animStep--;
                 for (int i = 0; i < 7; i++)
                 {
-                    int n = cardList[curLane][i].FUN_0044ddc0();
+                    int n = cardList[curLane][i].GetFlags_0044ddc0_2();
                     if (n > animStep)
                     {
-                        cardCtrl[curLane][i]->FUN_0047aab0(cardSeq[curLane][i][animStep].out, 0, false, 1.0f, 0.0f, 0);
+                        cardCtrl[curLane][i]->ActivateSequence(cardSeq[curLane][i][animStep].out, 0, false, 1.0f, 0.0f, 0);
                         played++;
                     }
                 }
@@ -17397,37 +17405,37 @@ void CaravanGame::CaravanMenu_DoIdle()
         }
         for (int i = 0; i < 7; i++)
         {
-            if (!cardList[curLane][i].FUN_0044ddc0())
+            if (!cardList[curLane][i].GetFlags_0044ddc0_2())
                 break;
-            cardNode[curLane][i]->NiAVObject_Update(CMUpdateData(DAT_011d9208, true, false));
+            cardNode[curLane][i]->NiAVObject_Update(CMUpdateData(g_fCaravanAnimTime, true, false));
         }
-        if (DAT_011d9208 > cardSeq[curLane][0][animStep].out->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime > cardSeq[curLane][0][animStep].out->GetEndTime())
         {
             for (int i = 0; i < 7; i++)
-                cardCtrl[curLane][i]->FUN_0047b220(cardSeq[curLane][i][animStep].out, 0.0f);
+                cardCtrl[curLane][i]->StopSequence_0047b220(cardSeq[curLane][i][animStep].out, 0.0f);
             while (!played && animStep > 0)
             {
                 animStep--;
                 for (int i = 0; i < 7; i++)
                 {
-                    int n = cardList[curLane][i].FUN_0044ddc0();
+                    int n = cardList[curLane][i].GetFlags_0044ddc0_2();
                     if (n > animStep)
                     {
-                        cardCtrl[curLane][i]->FUN_0047aab0(cardSeq[curLane][i][animStep].out, 0, false, 1.0f, 0.0f, 0);
+                        cardCtrl[curLane][i]->ActivateSequence(cardSeq[curLane][i][animStep].out, 0, false, 1.0f, 0.0f, 0);
                         played++;
                     }
                 }
             }
             if (played)
-                DAT_011d9208 = 0.0f;
+                g_fCaravanAnimTime = 0.0f;
             else
             {
                 for (int i = 0; i < 7; i++)
-                    cardList[curLane][i].FUN_008454f0(true);
+                    cardList[curLane][i].Clear_Class_008454f0(true);
                 state = 0x15;
-                if (IsFlagSet_00740f10(0x4000))
+                if (HasFlag_00740f10(0x4000))
                 {
-                    handIndex = hand.FUN_0044ddc0() - 1;
+                    handIndex = hand.GetFlags_0044ddc0_2() - 1;
                     CaravanMenu_SelectDeckCard(0);
                 }
                 UpdateHandStats(curLane);
@@ -17442,7 +17450,7 @@ void CaravanGame::CaravanMenu_DoIdle()
         if (!cardSeq[curLane][curCol][0].out)
             break;
         int played = 0;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
             animStep = 4;
             while (!played && animStep > 0)
@@ -17450,10 +17458,10 @@ void CaravanGame::CaravanMenu_DoIdle()
                 animStep--;
                 for (int i = curCol; i < 7; i++)
                 {
-                    int n = cardList[curLane][i].FUN_0044ddc0();
+                    int n = cardList[curLane][i].GetFlags_0044ddc0_2();
                     if (n > animStep)
                     {
-                        cardCtrl[curLane][i]->FUN_0047aab0(cardSeq[curLane][i][animStep].out, 0, false, 1.0f, 0.0f, 0);
+                        cardCtrl[curLane][i]->ActivateSequence(cardSeq[curLane][i][animStep].out, 0, false, 1.0f, 0.0f, 0);
                         played++;
                     }
                 }
@@ -17464,45 +17472,45 @@ void CaravanGame::CaravanMenu_DoIdle()
         {
             for (int i = curCol; i < 7; i++)
             {
-                if (!cardList[curLane][i].FUN_0044ddc0())
+                if (!cardList[curLane][i].GetFlags_0044ddc0_2())
                     break;
-                cardNode[curLane][i]->NiAVObject_Update(CMUpdateData(DAT_011d9208, true, false));
+                cardNode[curLane][i]->NiAVObject_Update(CMUpdateData(g_fCaravanAnimTime, true, false));
             }
         }
-        if (DAT_011d9208 > cardSeq[curLane][curCol][animStep].out->GetEndKeyTime_00508100())
+        if (g_fCaravanAnimTime > cardSeq[curLane][curCol][animStep].out->GetEndTime())
         {
             for (int i = curCol; i < 7; i++)
-                cardCtrl[curLane][i]->FUN_0047b220(cardSeq[curLane][i][animStep].out, 0.0f);
+                cardCtrl[curLane][i]->StopSequence_0047b220(cardSeq[curLane][i][animStep].out, 0.0f);
             while (!played && animStep > 0)
             {
                 animStep--;
                 for (int i = curCol; i < 7; i++)
                 {
-                    int n = cardList[curLane][i].FUN_0044ddc0();
+                    int n = cardList[curLane][i].GetFlags_0044ddc0_2();
                     if (n > animStep)
                     {
-                        cardCtrl[curLane][i]->FUN_0047aab0(cardSeq[curLane][i][animStep].out, 0, false, 1.0f, 0.0f, 0);
+                        cardCtrl[curLane][i]->ActivateSequence(cardSeq[curLane][i][animStep].out, 0, false, 1.0f, 0.0f, 0);
                         played++;
                     }
                 }
             }
             if (played)
-                DAT_011d9208 = 0.0f;
+                g_fCaravanAnimTime = 0.0f;
             else
             {
-                if (!IsFlagSet_00740f10(0x8000))
+                if (!HasFlag_00740f10(0x8000))
                 {
                     for (int i = curCol; i < 6; i++)
                     {
-                        cardList[curLane][i].FUN_008454f0(true);
+                        cardList[curLane][i].Clear_Class_008454f0(true);
                         D_Array* next = &cardList[curLane][i + 1];
-                        for (unsigned int j = 0; j < next->FUN_0044ddc0(); j++)
+                        for (unsigned int j = 0; j < next->GetFlags_0044ddc0_2(); j++)
                         {
-                            cardList[curLane][i].FUN_007cb2e0(next->BSSimpleArray_NiAVObject_1024_GetAt(j));
+                            cardList[curLane][i].AddUninitialized(next->BSSimpleArray_NiAVObject_1024_GetAt(j));
                             UpdateTrackCardTexture(curLane, i, j);
                         }
                     }
-                    cardList[curLane][6].FUN_008454f0(true);
+                    cardList[curLane][6].Clear_Class_008454f0(true);
                 }
                 else
                 {
@@ -17512,16 +17520,16 @@ void CaravanGame::CaravanMenu_DoIdle()
                     {
                         for (int i = colStart; i < 6; i++)
                         {
-                            cardList[curLane][i].FUN_008454f0(true);
+                            cardList[curLane][i].Clear_Class_008454f0(true);
                             D_Array* next = &cardList[curLane][i + 1];
-                            for (unsigned int j = 0; j < next->FUN_0044ddc0(); j++)
+                            for (unsigned int j = 0; j < next->GetFlags_0044ddc0_2(); j++)
                             {
-                                cardList[curLane][i].FUN_007cb2e0(next->BSSimpleArray_NiAVObject_1024_GetAt(j));
+                                cardList[curLane][i].AddUninitialized(next->BSSimpleArray_NiAVObject_1024_GetAt(j));
                                 UpdateTrackCardTexture(curLane, i, j);
                             }
                         }
                         laneQueue[curLane].BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(0, true);
-                        if (laneQueue[curLane].FUN_0044ddc0() > 0)
+                        if (laneQueue[curLane].GetFlags_0044ddc0_2() > 0)
                         {
                             int prev = colStart;
                             colStart = laneQueue[curLane].BSSimpleArray_NiAVObject_1024_GetAt(0);
@@ -17543,7 +17551,7 @@ void CaravanGame::CaravanMenu_DoIdle()
             break;
         int played = 0;
         bool none = false;
-        if (DAT_011d9208 == DAT_01012060)
+        if (g_fCaravanAnimTime == _gModifierZero_01012060)
         {
             animStep = -1;
             while (!played && animStep < 4)
@@ -17551,10 +17559,10 @@ void CaravanGame::CaravanMenu_DoIdle()
                 animStep++;
                 for (int i = curCol; i < 7; i++)
                 {
-                    int n = cardList[curLane][i].FUN_0044ddc0();
+                    int n = cardList[curLane][i].GetFlags_0044ddc0_2();
                     if (n > animStep)
                     {
-                        cardCtrl[curLane][i]->FUN_0047aab0(cardSeq[curLane][i][animStep].in, 0, false, 1.0f, 0.0f, 0);
+                        cardCtrl[curLane][i]->ActivateSequence(cardSeq[curLane][i][animStep].in, 0, false, 1.0f, 0.0f, 0);
                         played++;
                     }
                 }
@@ -17567,26 +17575,26 @@ void CaravanGame::CaravanMenu_DoIdle()
         {
             for (int i = curCol; i < 7; i++)
             {
-                if (!cardList[curLane][i].FUN_0044ddc0())
+                if (!cardList[curLane][i].GetFlags_0044ddc0_2())
                     break;
-                cardNode[curLane][i]->NiAVObject_Update(CMUpdateData(DAT_011d9208, true, false));
+                cardNode[curLane][i]->NiAVObject_Update(CMUpdateData(g_fCaravanAnimTime, true, false));
             }
         }
-        if (none || DAT_011d9208 > cardSeq[curLane][curCol][animStep].in->GetEndKeyTime_00508100())
+        if (none || g_fCaravanAnimTime > cardSeq[curLane][curCol][animStep].in->GetEndTime())
         {
             if (!none)
             {
                 for (int i = curCol; i < 7; i++)
-                    cardCtrl[curLane][i]->FUN_0047b220(cardSeq[curLane][i][animStep].in, 0.0f);
+                    cardCtrl[curLane][i]->StopSequence_0047b220(cardSeq[curLane][i][animStep].in, 0.0f);
                 while (!played && animStep < 4)
                 {
                     animStep++;
                     for (int i = curCol; i < 7; i++)
                     {
-                        int n = cardList[curLane][i].FUN_0044ddc0();
+                        int n = cardList[curLane][i].GetFlags_0044ddc0_2();
                         if (n > animStep)
                         {
-                            cardCtrl[curLane][i]->FUN_0047aab0(cardSeq[curLane][i][animStep].in, 0, false, 1.0f, 0.0f,
+                            cardCtrl[curLane][i]->ActivateSequence(cardSeq[curLane][i][animStep].in, 0, false, 1.0f, 0.0f,
                                                                0);
                             played++;
                         }
@@ -17594,11 +17602,11 @@ void CaravanGame::CaravanMenu_DoIdle()
                 }
             }
             if (played)
-                DAT_011d9208 = 0.0f;
+                g_fCaravanAnimTime = 0.0f;
             else
             {
                 UpdateHandStats(curLane);
-                if (IsFlagSet_00740f10(0x8000))
+                if (HasFlag_00740f10(0x8000))
                     state = 0x13;
                 else
                     state = 0x15;
@@ -17610,7 +17618,7 @@ void CaravanGame::CaravanMenu_DoIdle()
     // group D
     case 19:
         SetFlag(0x8000, 1);
-        while (curLane < 6 && !laneQueue[curLane].FUN_0044ddc0())
+        while (curLane < 6 && !laneQueue[curLane].GetFlags_0044ddc0_2())
             curLane++;
         if (curLane >= 6)
         {
@@ -17634,7 +17642,7 @@ void CaravanGame::CaravanMenu_DoIdle()
         }
         if (!deckChanged)
         {
-            handIndex = hand.FUN_0044ddc0() - 1;
+            handIndex = hand.GetFlags_0044ddc0_2() - 1;
             curLane = 0;
             playedCard = 0;
             e4c = 0;
@@ -17650,18 +17658,18 @@ void CaravanGame::CaravanMenu_DoIdle()
         deckChanged = false;
         E_Move move;
         CaravanMenu_ProcessAI(&move);
-        if (IsFlagSet_00740f10(0x800))
+        if (HasFlag_00740f10(0x800))
         {
-            if (move.FUN_0044ddc0() == 6)
+            if (move.GetFlags_0044ddc0_2() == 6)
             {
-                handIndex = move.FUN_00825c00();
+                handIndex = move.GetSection_00825c00();
                 playedCard = (C_Card*)oppHand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex);
                 int drawn = deck[1].BSSimpleArray_NiAVObject_1024_GetAt(pickOpponent);
                 int old = oppHand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex);
                 oppHand.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(handIndex, true);
-                oppHand.FUN_007cb2e0(drawn);
+                oppHand.AddUninitialized(drawn);
                 deck[1].BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(pickOpponent, true);
-                pickOpponent = E_Fn::FUN_00944460(0, deck[1].FUN_0044ddc0());
+                pickOpponent = E_Fn::RandomInt(0, deck[1].GetFlags_0044ddc0_2());
                 CaravanMenu_UpdateDealCardTexture(0);
                 deckChanged = true;
                 state = 0xc;
@@ -17671,53 +17679,53 @@ void CaravanGame::CaravanMenu_DoIdle()
                 int i = 5;
                 while (i > 2)
                 {
-                    if (!cardList[i][0].FUN_0044ddc0())
+                    if (!cardList[i][0].GetFlags_0044ddc0_2())
                         break;
                     i--;
                 }
                 curLane = i;
-                handIndex = move.FUN_00825c00();
+                handIndex = move.GetSection_00825c00();
                 curCol = 0;
-                animStep = cardList[i][curCol].FUN_0044ddc0();
+                animStep = cardList[i][curCol].GetFlags_0044ddc0_2();
                 playedCard = (C_Card*)oppHand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex);
-                move.FUN_0041fd00(i);
-                move.FUN_00437730(0);
-                if ((unsigned char)DAT_011d9184)
+                move.QFrozenCamera(i);
+                move.SetOwnerQuest(0);
+                if ((unsigned char)g_bCaravanDebugMode)
                     move.CaravanAIPackage_Print_WhatIsHeThinking(&oppHand);
                 int cardId = oppHand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex);
                 oppHand.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(handIndex, true);
-                cardList[i][curCol].FUN_007cb2e0(cardId);
+                cardList[i][curCol].AddUninitialized(cardId);
                 state = 0xb;
             }
         }
-        else if (move.FUN_0044ddc0() == 6)
+        else if (move.GetFlags_0044ddc0_2() == 6)
         {
             if (pickOpponent != -1)
             {
-                handIndex = move.FUN_00825c00();
+                handIndex = move.GetSection_00825c00();
                 int drawn = deck[1].BSSimpleArray_NiAVObject_1024_GetAt(pickOpponent);
                 int old = oppHand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex);
                 oppHand.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(handIndex, true);
-                oppHand.FUN_007cb2e0(drawn);
+                oppHand.AddUninitialized(drawn);
                 deck[1].BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(pickOpponent, true);
-                if (!deck[1].FUN_0044ddc0())
+                if (!deck[1].GetFlags_0044ddc0_2())
                     pickOpponent = -1;
                 else
-                    pickOpponent = E_Fn::FUN_00944460(0, deck[1].FUN_0044ddc0());
+                    pickOpponent = E_Fn::RandomInt(0, deck[1].GetFlags_0044ddc0_2());
                 CaravanMenu_UpdateDealCardTexture(0);
             }
             else
             {
-                handIndex = move.FUN_00825c00();
+                handIndex = move.GetSection_00825c00();
                 int old = oppHand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex);
                 oppHand.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(handIndex, true);
                 CaravanMenu_UpdateDealCardTexture(0);
             }
             state = 0xe;
         }
-        else if (move.FUN_0044ddc0() == 5)
+        else if (move.GetFlags_0044ddc0_2() == 5)
         {
-            curLane = move.GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            curLane = move.GetFormID_0084e3a0_2();
             laneMark[curLane].value = 0;
             state = 0xf;
         }
@@ -17725,23 +17733,23 @@ void CaravanGame::CaravanMenu_DoIdle()
         {
             if (pickOpponent != -1)
             {
-                curLane = move.GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                curLane = move.GetFormID_0084e3a0_2();
                 curCol = move.TESMain_GetThread();
-                animStep = cardList[curLane][curCol].FUN_0044ddc0();
-                handIndex = move.FUN_00825c00();
+                animStep = cardList[curLane][curCol].GetFlags_0044ddc0_2();
+                handIndex = move.GetSection_00825c00();
                 playedCard = (C_Card*)oppHand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex);
                 int drawn = deck[1].BSSimpleArray_NiAVObject_1024_GetAt(pickOpponent);
                 int cardId = oppHand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex);
                 oppHand.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(handIndex, true);
-                oppHand.FUN_007cb2e0(drawn);
-                if ((unsigned char)DAT_011d9184)
+                oppHand.AddUninitialized(drawn);
+                if ((unsigned char)g_bCaravanDebugMode)
                     move.CaravanAIPackage_Print_WhatIsHeThinking(&oppHand);
                 deck[1].BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(pickOpponent, true);
-                if (!deck[1].FUN_0044ddc0())
+                if (!deck[1].GetFlags_0044ddc0_2())
                     pickOpponent = -1;
                 else
-                    pickOpponent = E_Fn::FUN_00944460(0, deck[1].FUN_0044ddc0());
-                cardList[curLane][curCol].FUN_007cb2e0(cardId);
+                    pickOpponent = E_Fn::RandomInt(0, deck[1].GetFlags_0044ddc0_2());
+                cardList[curLane][curCol].AddUninitialized(cardId);
                 CaravanMenu_UpdateDealCardTexture(0);
             }
             else
@@ -17749,41 +17757,41 @@ void CaravanGame::CaravanMenu_DoIdle()
                 CMAVObject* deckNode = E_Fn::BSUtilities_GetObjectByName(sideNode[1], "Opponent-Deck_06:5");
                 if (deckNode)
                 {
-                    deckNode->FUN_00450f90(true);
+                    deckNode->NiAVObject_SetAppCulled(true);
                     CMUpdateData ud(0.0f, false, false);
                     deckNode->NiAVObject_Update(ud);
                 }
                 deckNode = E_Fn::BSUtilities_GetObjectByName(sideNode[1], "Opponent-Deck_Back:0");
                 if (deckNode)
                 {
-                    deckNode->FUN_00450f90(true);
+                    deckNode->NiAVObject_SetAppCulled(true);
                     CMUpdateData ud(0.0f, false, false);
                     deckNode->NiAVObject_Update(ud);
                 }
                 deckNode = E_Fn::BSUtilities_GetObjectByName(sideNode[1], "Opponent-Deck_06_Shadow:0");
                 if (deckNode)
                 {
-                    deckNode->FUN_00450f90(true);
+                    deckNode->NiAVObject_SetAppCulled(true);
                     CMUpdateData ud(0.0f, false, false);
                     deckNode->NiAVObject_Update(ud);
                 }
                 deckNode = E_Fn::BSUtilities_GetObjectByName(sideNode[1], "Opponent-Deck_Back_Shadow:0");
                 if (deckNode)
                 {
-                    deckNode->FUN_00450f90(true);
+                    deckNode->NiAVObject_SetAppCulled(true);
                     CMUpdateData ud(0.0f, false, false);
                     deckNode->NiAVObject_Update(ud);
                 }
-                curLane = move.GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                curLane = move.GetFormID_0084e3a0_2();
                 curCol = move.TESMain_GetThread();
-                animStep = cardList[curLane][curCol].FUN_0044ddc0();
-                handIndex = move.FUN_00825c00();
+                animStep = cardList[curLane][curCol].GetFlags_0044ddc0_2();
+                handIndex = move.GetSection_00825c00();
                 playedCard = (C_Card*)oppHand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex);
                 int cardId = oppHand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex);
                 oppHand.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(handIndex, true);
-                if ((unsigned char)DAT_011d9184)
+                if ((unsigned char)g_bCaravanDebugMode)
                     move.CaravanAIPackage_Print_WhatIsHeThinking(&oppHand);
-                cardList[curLane][curCol].FUN_007cb2e0(cardId);
+                cardList[curLane][curCol].AddUninitialized(cardId);
             }
             state = 0xd;
         }
@@ -17802,37 +17810,37 @@ void CaravanGame::CaravanMenu_DoIdle()
         {
             if (padX)
             {
-                int pos = (int)(rootTile->FUN_00a011b0(DAT_011d9170) + mx / E_Fn::FUN_00408840(mx));
+                int pos = (int)(rootTile->GetFloat_00a011b0(xg_11d9170_011d9170) + mx / E_Fn::FloatAbs_00408840(mx));
                 if (pos >= 0 && pos < wagerMax)
                 {
                     scrollPos = 1;
-                    rootTile->Tile_Set(DAT_011d9170, (float)pos, false);
+                    rootTile->Tile_Set(xg_11d9170_011d9170, (float)pos, false);
                     rootTile->SetTraitAndReset(E_Fn::Tile_TextToTrait("_SetInCode"), 1.0f);
-                    state = mx > DAT_01012060 ? 5 : 6;
+                    state = mx > _gModifierZero_01012060 ? 5 : 6;
                 }
             }
             if (!CMIntfMgr::InterfaceManager_Has360Controller())
             {
-                if (((E_Wager*)DAT_011d9180)->TESCombatStyle_GetTargetingFOV() == DAT_01012060 && wagerHeld && mode == 1)
+                if (((E_Wager*)g_pCaravanInterfaceManager)->TESCombatStyle_GetTargetingFOV() == _gModifierZero_01012060 && wagerHeld && mode == 1)
                 {
                     scrollPos = 0;
                     wagerHeld = false;
-                    int cur = (int)rootTile->FUN_00a011b0(DAT_011d9170);
+                    int cur = (int)rootTile->GetFloat_00a011b0(xg_11d9170_011d9170);
                     int diff;
                     if (!(diff = cur - wagerValue) && false)
                     {
-                        int step = (int)(E_Fn::FUN_00715d40() / wagerMax);
-                        int base = ((E_Wager*)DAT_011d9180)->GetPickCursorX();
-                        diff = ((E_Wager*)DAT_011d9180)->GetPickCursorX() - wagerBase;
+                        int step = (int)(E_Fn::InterfaceManager_GetScreenWidth() / wagerMax);
+                        int base = ((E_Wager*)g_pCaravanInterfaceManager)->GetPickCursorX();
+                        diff = ((E_Wager*)g_pCaravanInterfaceManager)->GetPickCursorX() - wagerBase;
                         diff = diff / -step;
                         if (diff)
                         {
-                            rootTile->Tile_Set(DAT_011d9170,
-                                                   (float)MinInt(BSMAX_00647b70(wagerValue + diff, 0), wagerMax), false);
+                            rootTile->Tile_Set(xg_11d9170_011d9170,
+                                                   (float)MinInt(MaxI_00647b70(wagerValue + diff, 0), wagerMax), false);
                             rootTile->SetTraitAndReset(E_Fn::Tile_TextToTrait("_SetInCode"), 1.0f);
-                            if (E_Fn::FUN_00ec7d40(diff) < 5)
+                            if (E_Fn::ConvertFloatToInt(diff) < 5)
                             {
-                                scrollPos = E_Fn::FUN_00ec7d40(diff);
+                                scrollPos = E_Fn::ConvertFloatToInt(diff);
                                 state = diff > 0 ? 5 : 6;
                             }
                             else
@@ -17861,11 +17869,11 @@ void CaravanGame::CaravanMenu_DoIdle()
                     }
                     wagerValue = cur;
                 }
-                else if (!wagerHeld && ((E_Wager*)DAT_011d9180)->TESCombatStyle_GetTargetingFOV() > DAT_01012060)
+                else if (!wagerHeld && ((E_Wager*)g_pCaravanInterfaceManager)->TESCombatStyle_GetTargetingFOV() > _gModifierZero_01012060)
                 {
-                    wagerValue = (int)rootTile->FUN_00a011b0(DAT_011d9170);
+                    wagerValue = (int)rootTile->GetFloat_00a011b0(xg_11d9170_011d9170);
                     wagerHeld = true;
-                    wagerBase = ((E_Wager*)DAT_011d9180)->GetPickCursorX();
+                    wagerBase = ((E_Wager*)g_pCaravanInterfaceManager)->GetPickCursorX();
                 }
                 if (state == 0)
                 {
@@ -17896,10 +17904,10 @@ void CaravanGame::CaravanMenu_DoIdle()
                             stateTimer = startTime;
                             if (mode == 1 && padX)
                             {
-                                int pos = (int)(rootTile->FUN_00a011b0(DAT_011d9170) + padX);
+                                int pos = (int)(rootTile->GetFloat_00a011b0(xg_11d9170_011d9170) + padX);
                                 if (pos >= 0 && pos < wagerMax)
                                 {
-                                    rootTile->Tile_Set(DAT_011d9170, (float)pos, false);
+                                    rootTile->Tile_Set(xg_11d9170_011d9170, (float)pos, false);
                                     rootTile->SetTraitAndReset(E_Fn::Tile_TextToTrait("_SetInCode"), 1.0f);
                                     state = padX > 0 ? 5 : 6;
                                     scrollPos = 1;
@@ -17918,7 +17926,7 @@ void CaravanGame::CaravanMenu_DoIdle()
                 {
                     pendingAction = 0;
                     padY = -1;
-                    my = DAT_01012054;
+                    my = kFloat_m1_01012054;
                 }
                 else if (pendingAction == 0x80000004)
                 {
@@ -17936,39 +17944,39 @@ void CaravanGame::CaravanMenu_DoIdle()
                 {
                     pendingAction = 0;
                     padX = -1;
-                    mx = DAT_01012054;
+                    mx = kFloat_m1_01012054;
                 }
             }
             if (padX || padY)
             {
-                if (DAT_011d9208 - stateTimer > 0.25)
+                if (g_fCaravanAnimTime - stateTimer > 0.25)
                 {
-                    stateTimer = DAT_011d9208;
-                    if (!IsFlagSet_00740f10(0x1000))
+                    stateTimer = g_fCaravanAnimTime;
+                    if (!HasFlag_00740f10(0x1000))
                     {
-                        handIndex = (int)(mx / E_Fn::FUN_00408840(mx) + handIndex);
-                        int count = hand.FUN_0044ddc0();
+                        handIndex = (int)(mx / E_Fn::FloatAbs_00408840(mx) + handIndex);
+                        int count = hand.GetFlags_0044ddc0_2();
                         if (handIndex > count - 1)
                             handIndex = 0;
                         else if (handIndex < 0)
                             handIndex = count - 1;
                         CMAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("GAMECaravanSwitchCard", 0x121).Play(false);
                         CaravanMenu_SelectDeckCard(0);
-                        if (IsFlagSet_00740f10(0x800) && ((C_Card*)hand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex))->FUN_008d80e0() > 10)
+                        if (HasFlag_00740f10(0x800) && ((C_Card*)hand.BSSimpleArray_NiAVObject_1024_GetAt(handIndex))->GetProcessInteger() > 10)
                             SetFlag(4, 1);
                         else
                             SetFlag(4, 0);
                         UpdateTileAlpha(-1);
                     }
-                    else if (!IsFlagSet_00740f10(0x800))
+                    else if (!HasFlag_00740f10(0x800))
                     {
-                        int stepX = (int)(E_Fn::FUN_00408840(mx) < 0.01 ? 0.0 : mx / E_Fn::FUN_00408840(mx));
-                        int stepY = (int)(E_Fn::FUN_00408840(my) < 0.01 ? 0.0 : my / E_Fn::FUN_00408840(my));
-                        if (IsFlagSet_00740f10(0x2000))
+                        int stepX = (int)(E_Fn::FloatAbs_00408840(mx) < 0.01 ? 0.0 : mx / E_Fn::FloatAbs_00408840(mx));
+                        int stepY = (int)(E_Fn::FloatAbs_00408840(my) < 0.01 ? 0.0 : my / E_Fn::FloatAbs_00408840(my));
+                        if (HasFlag_00740f10(0x2000))
                         {
                             DeselectWholeTrack(curLane);
                             curLane = curLane + stepX;
-                            curLane = MinInt(BSMAX_00647b70(0, curLane), 2);
+                            curLane = MinInt(MaxI_00647b70(0, curLane), 2);
                             CMAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("GAMECaravanToggleTrack", 0x121).Play(false);
                             SelectWholeTrack(curLane);
                         }
@@ -17998,31 +18006,31 @@ struct xUpdateData
 };
 struct xNode
 {
-    void FUN_00450f90(bool);
+    void NiAVObject_SetAppCulled(bool);
     void NiAVObject_Update(const xUpdateData&);
 };
-xNode* xFUN_004aae30(xNode*, const char*);
+xNode* GetObjectByName_004aae30(xNode*, const char*);
 struct xTile
 {
     void SetTraitAndReset(int, float);
-    void FUN_00700320(int, int);
-    void FUN_00715c60(int, unsigned int);
-    float FUN_00a011b0(int);
+    void Set_00700320(int, int);
+    void Set_00715c60(int, unsigned int);
+    float GetFloat_00a011b0(int);
 };
 struct xCard
 {
     void SetCantOpenDoors(bool);
-    bool FUN_0073cb80() const;
+    bool ReadState98() const;
 };
 template <class T> struct xArr
 {
     xArr();
     ~xArr();
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     T& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
     void BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(unsigned int, bool);
-    unsigned int FUN_007cb2e0(T&);
-    void FUN_008454f0(bool);
+    unsigned int AddUninitialized(T&);
+    void Clear_Class_008454f0(bool);
     int m_iWordAt00, m_iWordAt04, m_8, m_iThirdValue;
 };
 struct xAudio
@@ -18032,7 +18040,7 @@ struct xAudio
 };
 struct xAVOwner
 {
-    float FUN_0066ef50(int);
+    float GetClampedActorFloatValue(int);
 };
 struct xPlayer
 {
@@ -18044,12 +18052,12 @@ struct xTrack
 {
     int m_iWordAt00, m_iWordAt04, m_8;
 };
-bool xFUN_00702450(void*);
-void xFUN_0073ca50();
-int xFUN_004a8f20(int, int);
-unsigned int xFUN_00944460(int, int);
+bool IsTopMenuID(void*);
+void Close();
+int GetFormWeight(int, int);
+unsigned int RandomInt_00944460(int, int);
 void QuantityMenu_Create(int, void (*)(int), int);
-void xFUN_0074a090(int);
+void ItemSelectCallback(int);
 extern int xg_11d9174;
 extern int xg_11d9170;
 
@@ -18107,7 +18115,7 @@ struct xCaravan
     unsigned char m_e78;
     int m_10c_dummy;
 
-    bool IsFlagSet_00740f10(unsigned int);
+    bool HasFlag_00740f10(unsigned int);
     void SetFlag(int, int);
     void CaravanMenu_UpdateBettingUI(int, int);
     void CaravanMenu_UpdateCaravanFlags();
@@ -18133,39 +18141,39 @@ extern xGameState* xg_11d917c;
 
 // Processes a key press for the caravan card game, updating bets, dealing cards, and managing deck and hand state based on the current game phase.
 // @fnv 0x00747d30
-// src: XBOX_PDB 0x00747d30
+// src: XBOX_RETAIL_PDB 0x00747d30
 // pdb: CaravanMenu::DoGamepad | CaravanMenu.obj | retail, upstream name already matches, high
 // pdb params: aiButton, afValue
 // pdb locals: bhandled, iPreviousAnte, maxbet, index, pTrackCard, deck, update1, pDeckCard, isize, numcards, randomints, i, j, k
 bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
 {
     bool handled = false;
-    if (IsFlagSet_00740f10(1) || m_e78 || !IsFlagSet_00740f10(0x10000))
+    if (HasFlag_00740f10(1) || m_e78 || !HasFlag_00740f10(0x10000))
         return m_2c == 3;
-    if (IsFlagSet_00740f10(0x4000) || m_2c != 0)
+    if (HasFlag_00740f10(0x4000) || m_2c != 0)
         return false;
 
     switch (aiButton)
     {
     case 9:
-        if (IsFlagSet_00740f10(4))
+        if (HasFlag_00740f10(4))
             return false;
         if (m_28 == 3)
         {
             handled = true;
-            if (xFUN_00702450(v13()))
-                xFUN_0073ca50();
+            if (IsTopMenuID(v13()))
+                Close();
         }
         if (m_28 == 0)
         {
             int OLDBET = m_adc;
-            m_adc = xFUN_004a8f20(m_ae0, m_ae4);
+            m_adc = GetFormWeight(m_ae0, m_ae4);
             m_44->SetTraitAndReset(xg_11d9174, 1.0f);
-            m_44->FUN_00700320(xg_11d9174, *(int*)((char*)xg_11d917c + 0xadc));
+            m_44->Set_00700320(xg_11d9174, *(int*)((char*)xg_11d917c + 0xadc));
             handled = true;
             int CAPS =
                 (int)(xg_11d917c->m_110 * xg_11d917c->m_10c +
-                      xg_11d917c->m_110 * xg_11d917c->m_10c * (xg_player_11dea3c->m_av.FUN_0066ef50(0x20) / 100.0));
+                      xg_11d917c->m_110 * xg_11d917c->m_10c * (xg_player_11dea3c->m_av.GetClampedActorFloatValue(0x20) / 100.0));
             CaravanMenu_UpdateBettingUI(CAPS, m_adc - OLDBET);
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
@@ -18174,20 +18182,20 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
         {
             m_aec = m_aec + 1;
             m_50->SetTraitAndReset(xg_11d9174, 1.0f);
-            m_50->FUN_00715c60(xg_11d9174, m_aec);
-            int IDX = (int)m_6c->FUN_00a011b0(xg_11d9170);
+            m_50->Set_00715c60(xg_11d9174, m_aec);
+            int IDX = (int)m_6c->GetFloat_00a011b0(xg_11d9170);
             m_a6c.BSSimpleArray_NiAVObject_1024_GetAt(IDX)->SetCantOpenDoors(true);
             handled = true;
             m_2c = 7;
         }
         else if (m_28 == 2)
         {
-            if (IsFlagSet_00740f10(0x800) && !IsFlagSet_00740f10(0x1000))
+            if (HasFlag_00740f10(0x800) && !HasFlag_00740f10(0x1000))
             {
                 m_e30 = 0;
                 m_e34 = 0;
                 m_e38 = 0;
-                while (m_b44[m_e30][0].FUN_0044ddc0())
+                while (m_b44[m_e30][0].GetFlags_0044ddc0_2())
                     m_e30 = m_e30 + 1;
                 if (m_e30 < 3)
                     CaravanMenu_SelectTrackCard(m_e30, m_e34);
@@ -18197,7 +18205,7 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
                 SetFlag(0x1000, 1);
                 handled = true;
             }
-            else if (!IsFlagSet_00740f10(0x1000))
+            else if (!HasFlag_00740f10(0x1000))
             {
                 xAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("GAMECaravanAddToTrack", 0x121).Play(false);
                 SetFlag(0x1000, 1);
@@ -18209,23 +18217,23 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
             }
             else
             {
-                if (IsFlagSet_00740f10(0x2000))
+                if (HasFlag_00740f10(0x2000))
                 {
                     DeselectWholeTrack(m_e30);
                     m_dec[m_e30].m_iWordAt00 = 0;
                     m_2c = 15;
                     return true;
                 }
-                if (IsFlagSet_00740f10(0x1000))
+                if (HasFlag_00740f10(0x1000))
                 {
-                    if (IsFlagSet_00740f10(0x800))
+                    if (HasFlag_00740f10(0x800))
                     {
                         SetFlag(0x1000, 0);
                         DeselectTrackCard();
                         m_2c = 11;
                         xCard* CARD1 = m_b24.BSSimpleArray_NiAVObject_1024_GetAt(m_e2c);
                         m_b24.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(m_e2c, true);
-                        m_b44[m_e30][m_e34].FUN_007cb2e0(CARD1);
+                        m_b44[m_e30][m_e34].AddUninitialized(CARD1);
                     }
                     else
                     {
@@ -18234,38 +18242,38 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
                         m_2c = 13;
                         if (m_e40 == -1)
                         {
-                            xNode* NODE = xFUN_004aae30(m_190, "Player-Deck_06_Back:0");
+                            xNode* NODE = GetObjectByName_004aae30(m_190, "Player-Deck_06_Back:0");
                             if (NODE)
                             {
-                                NODE->FUN_00450f90(true);
+                                NODE->NiAVObject_SetAppCulled(true);
                                 xUpdateData UD1(0.0f, false, false);
                                 NODE->NiAVObject_Update(UD1);
                             }
-                            NODE = xFUN_004aae30(m_190, "Player-Deck_06:5");
+                            NODE = GetObjectByName_004aae30(m_190, "Player-Deck_06:5");
                             if (NODE)
                             {
-                                NODE->FUN_00450f90(true);
+                                NODE->NiAVObject_SetAppCulled(true);
                                 xUpdateData UD2(0.0f, false, false);
                                 NODE->NiAVObject_Update(UD2);
                             }
-                            NODE = xFUN_004aae30(m_190, "Player-Deck_06:5");
+                            NODE = GetObjectByName_004aae30(m_190, "Player-Deck_06:5");
                             if (NODE)
                             {
-                                NODE->FUN_00450f90(true);
+                                NODE->NiAVObject_SetAppCulled(true);
                                 xUpdateData UD3(0.0f, false, false);
                                 NODE->NiAVObject_Update(UD3);
                             }
-                            NODE = xFUN_004aae30(m_190, "Player-Deck_Back:0");
+                            NODE = GetObjectByName_004aae30(m_190, "Player-Deck_Back:0");
                             if (NODE)
                             {
-                                NODE->FUN_00450f90(true);
+                                NODE->NiAVObject_SetAppCulled(true);
                                 xUpdateData UD4(0.0f, false, false);
                                 NODE->NiAVObject_Update(UD4);
                             }
-                            NODE = xFUN_004aae30(m_190, "Player-Deck_Back_Shadow:0");
+                            NODE = GetObjectByName_004aae30(m_190, "Player-Deck_Back_Shadow:0");
                             if (NODE)
                             {
-                                NODE->FUN_00450f90(true);
+                                NODE->NiAVObject_SetAppCulled(true);
                                 xUpdateData UD5(0.0f, false, false);
                                 NODE->NiAVObject_Update(UD5);
                             }
@@ -18275,20 +18283,20 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
                             xCard* qsSDDgz = m_b04.BSSimpleArray_NiAVObject_1024_GetAt(m_e40);
                             xCard* qfTOqo = m_b24.BSSimpleArray_NiAVObject_1024_GetAt(m_e2c);
                             m_b24.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(m_e2c, true);
-                            m_b24.FUN_007cb2e0(qsSDDgz);
+                            m_b24.AddUninitialized(qsSDDgz);
                             m_b04.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(m_e40, true);
-                            m_b44[m_e30][m_e34].FUN_007cb2e0(qfTOqo);
-                            if (!m_b04.FUN_0044ddc0())
+                            m_b44[m_e30][m_e34].AddUninitialized(qfTOqo);
+                            if (!m_b04.GetFlags_0044ddc0_2())
                                 m_e40 = -1;
                             else
-                                m_e40 = xFUN_00944460(0, m_b04.FUN_0044ddc0());
+                                m_e40 = RandomInt_00944460(0, m_b04.GetFlags_0044ddc0_2());
                             CaravanMenu_UpdateDealCardTexture(true);
                         }
                         else
                         {
                             xCard* CARD2 = m_b24.BSSimpleArray_NiAVObject_1024_GetAt(m_e2c);
                             m_b24.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(m_e2c, true);
-                            m_b44[m_e30][m_e34].FUN_007cb2e0(CARD2);
+                            m_b44[m_e30][m_e34].AddUninitialized(CARD2);
                         }
                     }
                     handled = true;
@@ -18297,13 +18305,13 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
         }
         break;
     case 11:
-        if (IsFlagSet_00740f10(0x10))
+        if (HasFlag_00740f10(0x10))
             return false;
         if (m_28 == 3)
         {
             handled = true;
-            if (xFUN_00702450(v13()))
-                xFUN_0073ca50();
+            if (IsTopMenuID(v13()))
+                Close();
         }
         if (m_28 == 0)
         {
@@ -18311,15 +18319,15 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
             if (m_ae4 - m_adc > 0)
-                QuantityMenu_Create(m_ae4 - m_adc, xFUN_0074a090, 0x7fffffff);
+                QuantityMenu_Create(m_ae4 - m_adc, ItemSelectCallback, 0x7fffffff);
             handled = true;
         }
         else if (m_28 == 1)
         {
             m_aec = m_aec - 1;
             m_50->SetTraitAndReset(xg_11d9174, 1.0f);
-            m_50->FUN_00715c60(xg_11d9174, m_aec);
-            m_a6c.BSSimpleArray_NiAVObject_1024_GetAt((int)m_6c->FUN_00a011b0(xg_11d9170))->SetCantOpenDoors(false);
+            m_50->Set_00715c60(xg_11d9174, m_aec);
+            m_a6c.BSSimpleArray_NiAVObject_1024_GetAt((int)m_6c->GetFloat_00a011b0(xg_11d9170))->SetCantOpenDoors(false);
             handled = true;
             m_2c = 7;
         }
@@ -18328,13 +18336,13 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
         if (1)
         {
         }
-        if (IsFlagSet_00740f10(2))
+        if (HasFlag_00740f10(2))
             return false;
         if (m_28 == 3)
         {
             handled = true;
-            if (xFUN_00702450(v13()))
-                xFUN_0073ca50();
+            if (IsTopMenuID(v13()))
+                Close();
         }
         if (m_28 == 0)
         {
@@ -18359,10 +18367,10 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
         if (m_28 == 3)
         {
             handled = true;
-            if (xFUN_00702450(v13()))
-                xFUN_0073ca50();
+            if (IsTopMenuID(v13()))
+                Close();
         }
-        if (IsFlagSet_00740f10(0x20))
+        if (HasFlag_00740f10(0x20))
             return false;
         if (m_28 == 0)
         {
@@ -18379,10 +18387,10 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
         if (m_28 == 3)
         {
             handled = true;
-            if (xFUN_00702450(v13()))
-                xFUN_0073ca50();
+            if (IsTopMenuID(v13()))
+                Close();
         }
-        if (IsFlagSet_00740f10(0x40))
+        if (HasFlag_00740f10(0x40))
             return false;
         if (m_28 == 0)
         {
@@ -18390,31 +18398,31 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
         else if (m_28 == 1)
         {
             xArr<int> qxQHW;
-            int qArxcFu = m_a6c.FUN_0044ddc0();
+            int qArxcFu = m_a6c.GetFlags_0044ddc0_2();
             for (int I = 0; I < qArxcFu; I++)
             {
-                qxQHW.FUN_007cb2e0(I);
+                qxQHW.AddUninitialized(I);
                 m_a6c.BSSimpleArray_NiAVObject_1024_GetAt(I)->SetCantOpenDoors(false);
                 m_aec = 0;
             }
-            int qAhbO = qArxcFu > 30 ? xFUN_00944460(30, qArxcFu) : 30;
+            int qAhbO = qArxcFu > 30 ? RandomInt_00944460(30, qArxcFu) : 30;
             for (int J = 0; J < qAhbO; J++)
             {
-                int PICK = xFUN_00944460(0, qxQHW.FUN_0044ddc0());
+                int PICK = RandomInt_00944460(0, qxQHW.GetFlags_0044ddc0_2());
                 int CARDIDX = qxQHW.BSSimpleArray_NiAVObject_1024_GetAt(PICK);
                 qxQHW.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(PICK, true);
-                if (!m_a6c.BSSimpleArray_NiAVObject_1024_GetAt(CARDIDX)->FUN_0073cb80())
+                if (!m_a6c.BSSimpleArray_NiAVObject_1024_GetAt(CARDIDX)->ReadState98())
                 {
                     m_aec = m_aec + 1;
                     m_a6c.BSSimpleArray_NiAVObject_1024_GetAt(CARDIDX)->SetCantOpenDoors(true);
                 }
             }
-            qxQHW.FUN_008454f0(true);
+            qxQHW.Clear_Class_008454f0(true);
             m_50->SetTraitAndReset(xg_11d9174, 1.0f);
-            m_50->FUN_00715c60(xg_11d9174, m_aec);
+            m_50->Set_00715c60(xg_11d9174, m_aec);
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
-            SwapDeckBuildingTextures((int)m_6c->FUN_00a011b0(xg_11d9170), false);
+            SwapDeckBuildingTextures((int)m_6c->GetFloat_00a011b0(xg_11d9170), false);
             handled = true;
         }
         break;
@@ -18425,10 +18433,10 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
         if (m_28 == 3)
         {
             handled = true;
-            if (xFUN_00702450(v13()))
-                xFUN_0073ca50();
+            if (IsTopMenuID(v13()))
+                Close();
         }
-        if (IsFlagSet_00740f10(0x80))
+        if (HasFlag_00740f10(0x80))
             return false;
         if (m_28 == 0)
         {
@@ -18438,20 +18446,20 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
         }
         else if (m_28 == 2)
         {
-            if (!IsFlagSet_00740f10(0x1000) && m_b04.FUN_0044ddc0() > 0)
+            if (!HasFlag_00740f10(0x1000) && m_b04.GetFlags_0044ddc0_2() > 0)
             {
-                m_2c = IsFlagSet_00740f10(0x800) ? 12 : 14;
+                m_2c = HasFlag_00740f10(0x800) ? 12 : 14;
                 if (m_e40 != -1)
                 {
                     xCard* DECKCARD2 = m_b04.BSSimpleArray_NiAVObject_1024_GetAt(m_e40);
                     xCard* HANDCARD2 = m_b24.BSSimpleArray_NiAVObject_1024_GetAt(m_e2c);
                     m_b24.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(m_e2c, true);
-                    m_b24.FUN_007cb2e0(DECKCARD2);
+                    m_b24.AddUninitialized(DECKCARD2);
                     m_b04.BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(m_e40, true);
-                    if (!m_b04.FUN_0044ddc0())
+                    if (!m_b04.GetFlags_0044ddc0_2())
                         m_e40 = -1;
                     else
-                        m_e40 = xFUN_00944460(0, m_b04.FUN_0044ddc0());
+                        m_e40 = RandomInt_00944460(0, m_b04.GetFlags_0044ddc0_2());
                     CaravanMenu_UpdateDealCardTexture(true);
                 }
                 else
@@ -18466,10 +18474,10 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
         if (m_28 == 3)
         {
             handled = true;
-            if (xFUN_00702450(v13()))
-                xFUN_0073ca50();
+            if (IsTopMenuID(v13()))
+                Close();
         }
-        if (IsFlagSet_00740f10(0x100))
+        if (HasFlag_00740f10(0x100))
             return false;
         if (m_28 == 0)
         {
@@ -18479,7 +18487,7 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
         }
         else if (m_28 == 2)
         {
-            if (!IsFlagSet_00740f10(0x1000) && !IsFlagSet_00740f10(0x800))
+            if (!HasFlag_00740f10(0x1000) && !HasFlag_00740f10(0x800))
             {
                 SetFlag(0x2000, 1);
                 SetFlag(0x1000, 1);
@@ -18495,8 +18503,8 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
         if (m_28 == 3)
         {
             handled = true;
-            if (xFUN_00702450(v13()))
-                xFUN_0073ca50();
+            if (IsTopMenuID(v13()))
+                Close();
         }
         break;
     }
@@ -18504,19 +18512,19 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
     return handled;
 }
 
-struct List_749a40
+struct CaravanMenu_List
 {
     FNV_74A000_Action** NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead(int, float, int);
 };
-struct Slot_749a40
+struct CaravanMenu_Slot
 {
     int unk00;
-    List_749a40 list;
+    CaravanMenu_List list;
 };
 
 // Updates slots with 128.0f or 255.0f according to flag checks, recursively processing grouped slots.
 // @fnv 0x00749a40
-// src: XBOX_PDB 0x00749a40
+// src: XBOX_RETAIL_PDB 0x00749a40
 // pdb: CaravanMenu::UpdateTileAlpha | CaravanMenu.obj | retail, upstream name already matches, high
 // pdb params: eTile
 void CaravanMenu::UpdateTileAlpha(int eTile)
@@ -18551,34 +18559,34 @@ void CaravanMenu::UpdateTileAlpha(int eTile)
     case 6:
         break;
     case 7:
-        if (((CaravanMenu*)this)->IsFlagSet_00740f10(2) || ((CaravanMenu*)this)->IsFlagSet_00740f10(1))
+        if (((CaravanMenu*)this)->HasFlag_00740f10(2) || ((CaravanMenu*)this)->HasFlag_00740f10(1))
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 128.0f);
         else
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
         break;
     case 37:
-        if (((CaravanMenu*)this)->IsFlagSet_00740f10(4) || ((CaravanMenu*)this)->IsFlagSet_00740f10(1))
+        if (((CaravanMenu*)this)->HasFlag_00740f10(4) || ((CaravanMenu*)this)->HasFlag_00740f10(1))
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 128.0f);
         else
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
         break;
     case 36:
-        if (((CaravanMenu*)this)->IsFlagSet_00740f10(16) || ((CaravanMenu*)this)->IsFlagSet_00740f10(1))
+        if (((CaravanMenu*)this)->HasFlag_00740f10(16) || ((CaravanMenu*)this)->HasFlag_00740f10(1))
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 128.0f);
         else
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
         break;
     case 8:
-        if (((CaravanMenu*)this)->IsFlagSet_00740f10(2))
+        if (((CaravanMenu*)this)->HasFlag_00740f10(2))
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 128.0f);
         else
         {
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
             if ((*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xaec))) < 30)
-                (*((Slot_749a40*)reinterpret_cast<FNV_74A000_Slot**>(reinterpret_cast<char*>(this) + 0x30)[eTile])->list.NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead(4009, 128.0f, 1))
+                (*((CaravanMenu_Slot*)reinterpret_cast<FNV_74A000_Slot**>(reinterpret_cast<char*>(this) + 0x30)[eTile])->list.NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead(4009, 128.0f, 1))
                     ->Tile_Set();
             else
-                (*((Slot_749a40*)reinterpret_cast<FNV_74A000_Slot**>(reinterpret_cast<char*>(this) + 0x30)[eTile])->list.NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead(4009, 255.0f, 1))
+                (*((CaravanMenu_Slot*)reinterpret_cast<FNV_74A000_Slot**>(reinterpret_cast<char*>(this) + 0x30)[eTile])->list.NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead(4009, 255.0f, 1))
                     ->Tile_Set();
         }
         break;
@@ -18586,7 +18594,7 @@ void CaravanMenu::UpdateTileAlpha(int eTile)
         ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
         break;
     case 10:
-        if (((CaravanMenu*)this)->IsFlagSet_00740f10(64))
+        if (((CaravanMenu*)this)->HasFlag_00740f10(64))
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 128.0f);
         else
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
@@ -18595,43 +18603,43 @@ void CaravanMenu::UpdateTileAlpha(int eTile)
         ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
         break;
     case 12:
-        if (((CaravanMenu*)this)->IsFlagSet_00740f10(4) || ((CaravanMenu*)this)->IsFlagSet_00740f10(1))
+        if (((CaravanMenu*)this)->HasFlag_00740f10(4) || ((CaravanMenu*)this)->HasFlag_00740f10(1))
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 128.0f);
         else
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
         break;
     case 13:
-        if (((CaravanMenu*)this)->IsFlagSet_00740f10(16) || ((CaravanMenu*)this)->IsFlagSet_00740f10(1))
+        if (((CaravanMenu*)this)->HasFlag_00740f10(16) || ((CaravanMenu*)this)->HasFlag_00740f10(1))
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 128.0f);
         else
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
         break;
     case 14:
-        if (((CaravanMenu*)this)->IsFlagSet_00740f10(2) || ((CaravanMenu*)this)->IsFlagSet_00740f10(1))
+        if (((CaravanMenu*)this)->HasFlag_00740f10(2) || ((CaravanMenu*)this)->HasFlag_00740f10(1))
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 128.0f);
         else
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
         break;
     case 20:
-        if (((CaravanMenu*)this)->IsFlagSet_00740f10(128) || ((CaravanMenu*)this)->IsFlagSet_00740f10(1))
+        if (((CaravanMenu*)this)->HasFlag_00740f10(128) || ((CaravanMenu*)this)->HasFlag_00740f10(1))
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 128.0f);
         else
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
         break;
     case 21:
-        if (((CaravanMenu*)this)->IsFlagSet_00740f10(256) || ((CaravanMenu*)this)->IsFlagSet_00740f10(1))
+        if (((CaravanMenu*)this)->HasFlag_00740f10(256) || ((CaravanMenu*)this)->HasFlag_00740f10(1))
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 128.0f);
         else
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
         break;
     case 19:
-        if (((CaravanMenu*)this)->IsFlagSet_00740f10(4) || ((CaravanMenu*)this)->IsFlagSet_00740f10(1))
+        if (((CaravanMenu*)this)->HasFlag_00740f10(4) || ((CaravanMenu*)this)->HasFlag_00740f10(1))
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 128.0f);
         else
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
         break;
     case 22:
-        if (((CaravanMenu*)this)->IsFlagSet_00740f10(8) || ((CaravanMenu*)this)->IsFlagSet_00740f10(1))
+        if (((CaravanMenu*)this)->HasFlag_00740f10(8) || ((CaravanMenu*)this)->HasFlag_00740f10(1))
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 128.0f);
         else
             ((CaravanMenu*)this)->SetTileTextAlpha(eTile, 255.0f);
@@ -18639,7 +18647,7 @@ void CaravanMenu::UpdateTileAlpha(int eTile)
     }
 }
 
-namespace fnv_0073ea90 {
+namespace fnv_PrepareGameMenu {
 struct CardBase0
 {
     int m_iType;
@@ -18650,17 +18658,17 @@ struct CardBase1
 };
 struct Card
 {
-    bool FUN_0073cb80();
+    bool ReadState98();
 };
 struct CardList
 {
-    void FUN_00470470();
-    void FUN_005ae3d0(Card* const& card);
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
+    void AddHead_005ae3d0(Card* const& card);
 };
 struct CardNode
 {
-    Card** FUN_006815c0();
-    CardNode* FUN_00726070();
+    Card** GetItem_Class_006815c0();
+    CardNode* BSstrcat_00726070();
 };
 struct CardArray
 {
@@ -18668,11 +18676,11 @@ struct CardArray
     int m_iCapacity;
     int m_iArrayLength;
     int m_iGrow;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     Card*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int index);
-    void FUN_007cb2e0(Card* const& card);
+    void AddUninitialized(Card* const& card);
     void BSSimpleArray_Actor_1024_RemoveFast(int index, int count);
-    void FUN_008454f0(int flag);
+    void Clear_Class_008454f0(int flag);
 };
 struct CaravanGame
 {
@@ -18696,7 +18704,7 @@ struct AnimSeq
 struct AnimCtrl
 {
     AnimSeq* NiControllerManager_GetSequenceByName(const FixedStr& name);
-    void FUN_0048fef0(float fEaseOutTime);
+    void DeactivateAll(float fEaseOutTime);
 };
 struct SceneNode
 {
@@ -18761,9 +18769,9 @@ struct SceneNode
     virtual void v58();
     virtual void v59();
     virtual void RemoveChildAt(int index);
-    void FUN_00450f90(int visible);
+    void NiAVObject_SetAppCulled(int visible);
     void NiAVObject_Update(const NiUpdateData& pos);
-    void NiAVObject_SetTranslate_004bc1f0(float x, float y, float z);
+    void SetTranslate_004bc1f0(float x, float y, float z);
     AnimCtrl* NiObjectNET_GetController(void* rtti);
     int NiNode_GetChildCount();
 };
@@ -18779,17 +18787,17 @@ struct ModelLoader
 struct UiTile
 {
     void SetTraitAndReset(int id, float value);
-    void FUN_00700320(int id, int value);
-    void Tile_Set_00a01350(int id, const char* apString, int propagate);
-    void FUN_00715c60(int aiTrait, int aiValue);
+    void Set_00700320(int id, int value);
+    void Set_00a01350(int id, const char* apString, int propagate);
+    void Set_00715c60(int aiTrait, int aiValue);
     UiTile* Tile_GetChildByName(const char* name);
-    float FUN_00a011b0(int id, int flag);
+    float GetFloat_00a011b0(int id, int flag);
     void Tile_Set(int id, float value);
     void Tile_SetChangeFlag(int value);
 };
 struct GameSetting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
 struct AnimPair
 {
@@ -18807,21 +18815,21 @@ struct SlotState
     int iC;
 };
 
-extern CaravanGame* DAT_011dea3c;
-extern ModelLoader* DAT_011c3b3c;
-extern SceneRoot DAT_011d91e4;
-extern char DAT_011f36ac;
-extern const float DAT_0102caf8;
-extern const double DAT_0106c948;
-extern GameSetting DAT_011d1fec;
-extern GameSetting DAT_011d2964;
-extern GameSetting DAT_011d24b4;
-extern GameSetting DAT_011d41f8;
-extern GameSetting DAT_011d4204;
-extern GameSetting DAT_011d4d80;
-extern GameSetting DAT_011d4198;
-extern GameSetting DAT_011d29f4;
-int __cdecl FUN_00944460(int lo, int hi);
+extern CaravanGame* g_thePlayer_011dea3c_2;
+extern ModelLoader* g_modelLoader_011c3b3c;
+extern SceneRoot g_sceneNode_011d91e4_2;
+extern char controllerType_011f36ac;
+extern const float kFloat_m5_0102caf8;
+extern const double kDouble_150;
+extern GameSetting sBack;
+extern GameSetting sAntePotText;
+extern GameSetting sNetTotalText;
+extern GameSetting sWinLossText;
+extern GameSetting sSelectCardText;
+extern GameSetting sDiscardCardText;
+extern GameSetting sDiscardTrackText;
+extern GameSetting sCancel;
+int __cdecl RandomInt(int lo, int hi);
 int __cdecl BSsprintf(char* buf, int size, const char* fmt, ...);
 void __cdecl NiTimeController_StartAnimations(SceneNode* pkObj);
 
@@ -18829,97 +18837,98 @@ void __cdecl NiTimeController_StartAnimations(SceneNode* pkObj);
 
 // Routes m_hand cards to player and opponent lists, draws eight cards from each deck, builds scene nodes and animation controls, and updates UI tiles.
 // @fnv 0x0073ea90
+// src: XBOX_RETAIL_PDB 0x0073ea90
 // pdb: CaravanMenu::PrepareGameMenu | CaravanMenu.obj | retail, upstream name already matches, high
 // pdb locals: pTimeController, modelName, inactiveList, ivalue, activeList, displaytext, i, index, j, k
-}  // namespace fnv_0073ea90
+}  // namespace fnv_PrepareGameMenu
 
 // src: XBOX_PDB 0x0073ea90
 void CaravanMenu::PrepareGameMenu()
 {
-    using fnv_0073ea90::AnimCtrl;
-    using fnv_0073ea90::AnimPair;
-    using fnv_0073ea90::AnimSeq;
-    using fnv_0073ea90::CaravanGame;
-    using fnv_0073ea90::Card;
-    using fnv_0073ea90::CardAnims;
-    using fnv_0073ea90::CardArray;
-    using fnv_0073ea90::CardBase0;
-    using fnv_0073ea90::CardBase1;
-    using fnv_0073ea90::CardList;
-    using fnv_0073ea90::CardNode;
-    using fnv_0073ea90::DAT_0102caf8;
-    using fnv_0073ea90::DAT_0106c948;
-    using fnv_0073ea90::DAT_011c3b3c;
-    using fnv_0073ea90::DAT_011d1fec;
-    using fnv_0073ea90::DAT_011d24b4;
-    using fnv_0073ea90::DAT_011d2964;
-    using fnv_0073ea90::DAT_011d29f4;
-    using fnv_0073ea90::DAT_011d4198;
-    using fnv_0073ea90::DAT_011d41f8;
-    using fnv_0073ea90::DAT_011d4204;
-    using fnv_0073ea90::DAT_011d4d80;
-    using fnv_0073ea90::DAT_011d91e4;
-    using fnv_0073ea90::DAT_011dea3c;
-    using fnv_0073ea90::DAT_011f36ac;
-    using fnv_0073ea90::BSsprintf;
-    using fnv_0073ea90::FUN_00944460;
-    using fnv_0073ea90::NiTimeController_StartAnimations;
-    using fnv_0073ea90::FixedStr;
-    using fnv_0073ea90::GameSetting;
-    using fnv_0073ea90::ModelLoader;
-    using fnv_0073ea90::SceneNode;
-    using fnv_0073ea90::SceneRoot;
-    using fnv_0073ea90::SlotState;
-    using fnv_0073ea90::UiTile;
-    CardList* pPlayerList = DAT_011dea3c->GetField618();
-    CardList* pOpponent = DAT_011dea3c->GetField614();
-    pPlayerList->FUN_00470470();
-    pOpponent->FUN_00470470();
+    using fnv_PrepareGameMenu::AnimCtrl;
+    using fnv_PrepareGameMenu::AnimPair;
+    using fnv_PrepareGameMenu::AnimSeq;
+    using fnv_PrepareGameMenu::CaravanGame;
+    using fnv_PrepareGameMenu::Card;
+    using fnv_PrepareGameMenu::CardAnims;
+    using fnv_PrepareGameMenu::CardArray;
+    using fnv_PrepareGameMenu::CardBase0;
+    using fnv_PrepareGameMenu::CardBase1;
+    using fnv_PrepareGameMenu::CardList;
+    using fnv_PrepareGameMenu::CardNode;
+    using fnv_PrepareGameMenu::kFloat_m5_0102caf8;
+    using fnv_PrepareGameMenu::kDouble_150;
+    using fnv_PrepareGameMenu::g_modelLoader_011c3b3c;
+    using fnv_PrepareGameMenu::sBack;
+    using fnv_PrepareGameMenu::sNetTotalText;
+    using fnv_PrepareGameMenu::sAntePotText;
+    using fnv_PrepareGameMenu::sCancel;
+    using fnv_PrepareGameMenu::sDiscardTrackText;
+    using fnv_PrepareGameMenu::sWinLossText;
+    using fnv_PrepareGameMenu::sSelectCardText;
+    using fnv_PrepareGameMenu::sDiscardCardText;
+    using fnv_PrepareGameMenu::g_sceneNode_011d91e4_2;
+    using fnv_PrepareGameMenu::g_thePlayer_011dea3c_2;
+    using fnv_PrepareGameMenu::controllerType_011f36ac;
+    using fnv_PrepareGameMenu::BSsprintf;
+    using fnv_PrepareGameMenu::RandomInt;
+    using fnv_PrepareGameMenu::NiTimeController_StartAnimations;
+    using fnv_PrepareGameMenu::FixedStr;
+    using fnv_PrepareGameMenu::GameSetting;
+    using fnv_PrepareGameMenu::ModelLoader;
+    using fnv_PrepareGameMenu::SceneNode;
+    using fnv_PrepareGameMenu::SceneRoot;
+    using fnv_PrepareGameMenu::SlotState;
+    using fnv_PrepareGameMenu::UiTile;
+    CardList* pPlayerList = g_thePlayer_011dea3c_2->GetField618();
+    CardList* pOpponent = g_thePlayer_011dea3c_2->GetField614();
+    pPlayerList->BSSimpleList_VATS_COMMAND_RemoveAll();
+    pOpponent->BSSimpleList_VATS_COMMAND_RemoveAll();
 
-    for (unsigned int i = 0; i < (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).FUN_0044ddc0(); i++)
+    for (unsigned int i = 0; i < (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).GetFlags_0044ddc0_2(); i++)
     {
-        if ((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).BSSimpleArray_NiAVObject_1024_GetAt(i)->FUN_0073cb80())
+        if ((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).BSSimpleArray_NiAVObject_1024_GetAt(i)->ReadState98())
         {
-            pPlayerList->FUN_005ae3d0((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).BSSimpleArray_NiAVObject_1024_GetAt(i));
-            (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb04))).FUN_007cb2e0((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).BSSimpleArray_NiAVObject_1024_GetAt(i));
+            pPlayerList->AddHead_005ae3d0((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).BSSimpleArray_NiAVObject_1024_GetAt(i));
+            (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb04))).AddUninitialized((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).BSSimpleArray_NiAVObject_1024_GetAt(i));
         }
         else
         {
-            pOpponent->FUN_005ae3d0((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).BSSimpleArray_NiAVObject_1024_GetAt(i));
+            pOpponent->AddHead_005ae3d0((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).BSSimpleArray_NiAVObject_1024_GetAt(i));
         }
     }
 
-    while ((*reinterpret_cast<CardNode**>((reinterpret_cast<char*>(this) + 0x104))) && *(*reinterpret_cast<CardNode**>((reinterpret_cast<char*>(this) + 0x104)))->FUN_006815c0())
+    while ((*reinterpret_cast<CardNode**>((reinterpret_cast<char*>(this) + 0x104))) && *(*reinterpret_cast<CardNode**>((reinterpret_cast<char*>(this) + 0x104)))->GetItem_Class_006815c0())
     {
-        (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb14))).FUN_007cb2e0(*(*reinterpret_cast<CardNode**>((reinterpret_cast<char*>(this) + 0x104)))->FUN_006815c0());
-        (*reinterpret_cast<CardNode**>((reinterpret_cast<char*>(this) + 0x104))) = (*reinterpret_cast<CardNode**>((reinterpret_cast<char*>(this) + 0x104)))->FUN_00726070();
+        (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb14))).AddUninitialized(*(*reinterpret_cast<CardNode**>((reinterpret_cast<char*>(this) + 0x104)))->GetItem_Class_006815c0());
+        (*reinterpret_cast<CardNode**>((reinterpret_cast<char*>(this) + 0x104))) = (*reinterpret_cast<CardNode**>((reinterpret_cast<char*>(this) + 0x104)))->BSstrcat_00726070();
     }
 
     for (int iDraw = 0; iDraw < 8; iDraw++)
     {
-        int iPick = FUN_00944460(0, (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb04))).FUN_0044ddc0());
-        (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb24))).FUN_007cb2e0((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb04))).BSSimpleArray_NiAVObject_1024_GetAt(iPick));
+        int iPick = RandomInt(0, (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb04))).GetFlags_0044ddc0_2());
+        (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb24))).AddUninitialized((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb04))).BSSimpleArray_NiAVObject_1024_GetAt(iPick));
         (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb04))).BSSimpleArray_Actor_1024_RemoveFast(iPick, 1);
-        iPick = FUN_00944460(0, (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb14))).FUN_0044ddc0());
-        (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb34))).FUN_007cb2e0((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb14))).BSSimpleArray_NiAVObject_1024_GetAt(iPick));
+        iPick = RandomInt(0, (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb14))).GetFlags_0044ddc0_2());
+        (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb34))).AddUninitialized((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb14))).BSSimpleArray_NiAVObject_1024_GetAt(iPick));
         (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb14))).BSSimpleArray_Actor_1024_RemoveFast(iPick, 1);
     }
 
-    (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xe40))) = FUN_00944460(0, (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb04))).FUN_0044ddc0());
-    (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xe44))) = FUN_00944460(0, (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb14))).FUN_0044ddc0());
+    (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xe40))) = RandomInt(0, (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb04))).GetFlags_0044ddc0_2());
+    (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xe44))) = RandomInt(0, (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb14))).GetFlags_0044ddc0_2());
     (*reinterpret_cast<CardNode**>((reinterpret_cast<char*>(this) + 0x104))) = 0;
     pPlayerList = 0;
     pOpponent = 0;
 
-    if ((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).FUN_0044ddc0() > 0)
+    if ((*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).GetFlags_0044ddc0_2() > 0)
     {
-        (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).FUN_008454f0(1);
+        (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).Clear_Class_008454f0(1);
     }
     for (int iClear = 0; iClear < 0x60; iClear++)
     {
         (*reinterpret_cast<int (*)[0x60]>((reinterpret_cast<char*>(this) + 0x8ec)))[iClear] = 0;
     }
-    (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).FUN_008454f0(1);
+    (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xa6c))).Clear_Class_008454f0(1);
     (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0x254))) = 0;
     (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0x270))) = 0;
     for (int iLane = 0; iLane < 6; iLane++)
@@ -18932,10 +18941,10 @@ void CaravanMenu::PrepareGameMenu()
         (*reinterpret_cast<int (*)[0x60]>((reinterpret_cast<char*>(this) + 0x8ec)))[iClear2] = 0;
     }
 
-    DAT_011d91e4.Modelloader_GetReferencedThis()->RemoveChildAt(DAT_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetChildCount() - 1);
-    DAT_011d91e4.Modelloader_GetReferencedThis()->RemoveChildAt(DAT_011d91e4.Modelloader_GetReferencedThis()->NiNode_GetChildCount() - 1);
-    DAT_011c3b3c->ModelLoader_ReleaseFile("Meshes\\Terminals\\NV_Caravan\\NV_Caravan-Deck.NIF");
-    DAT_011c3b3c->ModelLoader_ReleaseFile("Meshes\\Terminals\\NV_Caravan\\NV_Caravan-Available.NIF");
+    g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->RemoveChildAt(g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->NiNode_GetChildCount() - 1);
+    g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->RemoveChildAt(g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->NiNode_GetChildCount() - 1);
+    g_modelLoader_011c3b3c->ModelLoader_ReleaseFile("Meshes\\Terminals\\NV_Caravan\\NV_Caravan-Deck.NIF");
+    g_modelLoader_011c3b3c->ModelLoader_ReleaseFile("Meshes\\Terminals\\NV_Caravan\\NV_Caravan-Available.NIF");
     (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0x188))) = 0;
     (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0x18c))) = 0;
 
@@ -18946,53 +18955,53 @@ void CaravanMenu::PrepareGameMenu()
         {
             BSsprintf(szModel, 0x104, "%sPlayer_%i_0%i.NIF", "Meshes\\Terminals\\NV_Caravan\\", iSide + 1,
                          iCard + 1);
-            (*reinterpret_cast<SceneNode* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x198)))[iSide][iCard] = DAT_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
-            DAT_011d91e4.Modelloader_GetReferencedThis()->AttachChildInAvailableSlot((*reinterpret_cast<SceneNode* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x198)))[iSide][iCard], 1);
+            (*reinterpret_cast<SceneNode* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x198)))[iSide][iCard] = g_modelLoader_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
+            g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->AttachChildInAvailableSlot((*reinterpret_cast<SceneNode* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x198)))[iSide][iCard], 1);
             BSsprintf(szModel, 0x104, "%sOpponent_%i_0%i.NIF", "Meshes\\Terminals\\NV_Caravan\\", iSide + 1,
                          iCard + 1);
-            (*reinterpret_cast<SceneNode* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x198)))[iSide + 3][iCard] = DAT_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
-            DAT_011d91e4.Modelloader_GetReferencedThis()->AttachChildInAvailableSlot((*reinterpret_cast<SceneNode* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x198)))[iSide + 3][iCard], 1);
+            (*reinterpret_cast<SceneNode* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x198)))[iSide + 3][iCard] = g_modelLoader_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
+            g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->AttachChildInAvailableSlot((*reinterpret_cast<SceneNode* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x198)))[iSide + 3][iCard], 1);
         }
     }
 
     for (int iGrid = 0; iGrid < 3; iGrid++)
     {
         BSsprintf(szModel, 0x104, "%sPlayerGrid_%i.NIF", "Meshes\\Terminals\\NV_Caravan\\", iGrid + 1);
-        (*reinterpret_cast<SceneNode* (*)[3]>((reinterpret_cast<char*>(this) + 0xe54)))[iGrid] = DAT_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
+        (*reinterpret_cast<SceneNode* (*)[3]>((reinterpret_cast<char*>(this) + 0xe54)))[iGrid] = g_modelLoader_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
         BSsprintf(szModel, 0x104, "%sOppGrid_%i.NIF", "Meshes\\Terminals\\NV_Caravan\\", iGrid + 1);
-        (*reinterpret_cast<SceneNode* (*)[3]>((reinterpret_cast<char*>(this) + 0xe60)))[iGrid] = DAT_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
+        (*reinterpret_cast<SceneNode* (*)[3]>((reinterpret_cast<char*>(this) + 0xe60)))[iGrid] = g_modelLoader_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
     }
 
     BSsprintf(szModel, 0x104, "%sSelect_Add.NIF", "Meshes\\Terminals\\NV_Caravan\\");
-    (*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe6c))) = DAT_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
-    DAT_011d91e4.Modelloader_GetReferencedThis()->AttachChildInAvailableSlot((*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe6c))), 1);
+    (*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe6c))) = g_modelLoader_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
+    g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->AttachChildInAvailableSlot((*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe6c))), 1);
     BSsprintf(szModel, 0x104, "%sSelect_Remove.NIF", "Meshes\\Terminals\\NV_Caravan\\");
-    (*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe70))) = DAT_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
-    DAT_011d91e4.Modelloader_GetReferencedThis()->AttachChildInAvailableSlot((*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe70))), 1);
+    (*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe70))) = g_modelLoader_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
+    g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->AttachChildInAvailableSlot((*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe70))), 1);
 
     BSsprintf(szModel, 0x104, "%s%s", "Meshes\\Terminals\\NV_Caravan\\", "Player_Deck.NIF");
-    (*reinterpret_cast<SceneNode* (*)[2]>((reinterpret_cast<char*>(this) + 0x190)))[0] = DAT_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
+    (*reinterpret_cast<SceneNode* (*)[2]>((reinterpret_cast<char*>(this) + 0x190)))[0] = g_modelLoader_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
     BSsprintf(szModel, 0x104, "%s%s", "Meshes\\Terminals\\NV_Caravan\\", "Opponent_Deck.NIF");
-    (*reinterpret_cast<SceneNode* (*)[2]>((reinterpret_cast<char*>(this) + 0x190)))[1] = DAT_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
-    DAT_011d91e4.Modelloader_GetReferencedThis()->AttachChildInAvailableSlot((*reinterpret_cast<SceneNode* (*)[2]>((reinterpret_cast<char*>(this) + 0x190)))[0], 1);
-    DAT_011d91e4.Modelloader_GetReferencedThis()->AttachChildInAvailableSlot((*reinterpret_cast<SceneNode* (*)[2]>((reinterpret_cast<char*>(this) + 0x190)))[1], 1);
+    (*reinterpret_cast<SceneNode* (*)[2]>((reinterpret_cast<char*>(this) + 0x190)))[1] = g_modelLoader_011c3b3c->ModelLoader_LoadFile(szModel, 0, 1, 0, 0, 0);
+    g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->AttachChildInAvailableSlot((*reinterpret_cast<SceneNode* (*)[2]>((reinterpret_cast<char*>(this) + 0x190)))[0], 1);
+    g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->AttachChildInAvailableSlot((*reinterpret_cast<SceneNode* (*)[2]>((reinterpret_cast<char*>(this) + 0x190)))[1], 1);
 
     for (int iGridPos = 0; iGridPos < 6; iGridPos++)
     {
-        (*reinterpret_cast<SceneNode* (*)[3]>((reinterpret_cast<char*>(this) + 0xe54)))[iGridPos]->FUN_00450f90(1);
+        (*reinterpret_cast<SceneNode* (*)[3]>((reinterpret_cast<char*>(this) + 0xe54)))[iGridPos]->NiAVObject_SetAppCulled(1);
         (*reinterpret_cast<SceneNode* (*)[3]>((reinterpret_cast<char*>(this) + 0xe54)))[iGridPos]->NiAVObject_Update(NiUpdateData(0.0f, 0, 0));
     }
     (*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe6c)))->NiAVObject_Update(NiUpdateData(0.0f, 0, 0));
     (*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe70)))->NiAVObject_Update(NiUpdateData(0.0f, 0, 0));
-    (*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe6c)))->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, DAT_0102caf8);
-    (*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe70)))->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, DAT_0102caf8);
+    (*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe6c)))->SetTranslate_004bc1f0(0.0f, 0.0f, kFloat_m5_0102caf8);
+    (*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe70)))->SetTranslate_004bc1f0(0.0f, 0.0f, kFloat_m5_0102caf8);
     (*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe6c)))->NiAVObject_Update(NiUpdateData(0.0f, 0, 0));
     (*reinterpret_cast<SceneNode**>((reinterpret_cast<char*>(this) + 0xe70)))->NiAVObject_Update(NiUpdateData(0.0f, 0, 0));
 
     AnimCtrl* pCtrl;
     for (int iDeck = 0; iDeck < 2; iDeck++)
     {
-        pCtrl = (*reinterpret_cast<SceneNode* (*)[2]>((reinterpret_cast<char*>(this) + 0x190)))[iDeck]->NiObjectNET_GetController(&DAT_011f36ac);
+        pCtrl = (*reinterpret_cast<SceneNode* (*)[2]>((reinterpret_cast<char*>(this) + 0x190)))[iDeck]->NiObjectNET_GetController(&controllerType_011f36ac);
         if (pCtrl != 0)
         {
             (*reinterpret_cast<AnimCtrl* (*)[2]>((reinterpret_cast<char*>(this) + 0x28c)))[iDeck] = pCtrl;
@@ -19010,7 +19019,7 @@ void CaravanMenu::PrepareGameMenu()
             (*reinterpret_cast<AnimSeq* (*)[2][8]>((reinterpret_cast<char*>(this) + 0x2c4)))[iDeck][5] = (*reinterpret_cast<AnimCtrl* (*)[2]>((reinterpret_cast<char*>(this) + 0x28c)))[iDeck]->NiControllerManager_GetSequenceByName(FixedStr("Deck8-Card6_Out"));
             (*reinterpret_cast<AnimSeq* (*)[2][8]>((reinterpret_cast<char*>(this) + 0x2c4)))[iDeck][6] = (*reinterpret_cast<AnimCtrl* (*)[2]>((reinterpret_cast<char*>(this) + 0x28c)))[iDeck]->NiControllerManager_GetSequenceByName(FixedStr("Deck8-Card7_Out"));
             (*reinterpret_cast<AnimSeq* (*)[2][8]>((reinterpret_cast<char*>(this) + 0x2c4)))[iDeck][7] = (*reinterpret_cast<AnimCtrl* (*)[2]>((reinterpret_cast<char*>(this) + 0x28c)))[iDeck]->NiControllerManager_GetSequenceByName(FixedStr("Deck8-Card8_Out"));
-            (*reinterpret_cast<AnimCtrl* (*)[2]>((reinterpret_cast<char*>(this) + 0x28c)))[iDeck]->FUN_0048fef0(0.0f);
+            (*reinterpret_cast<AnimCtrl* (*)[2]>((reinterpret_cast<char*>(this) + 0x28c)))[iDeck]->DeactivateAll(0.0f);
             NiTimeController_StartAnimations((*reinterpret_cast<SceneNode* (*)[2]>((reinterpret_cast<char*>(this) + 0x190)))[iDeck]);
         }
     }
@@ -19019,7 +19028,7 @@ void CaravanMenu::PrepareGameMenu()
     {
         for (int iCol = 0; iCol < 7; iCol++)
         {
-            pCtrl = (*reinterpret_cast<SceneNode* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x198)))[iRow][iCol]->NiObjectNET_GetController(&DAT_011f36ac);
+            pCtrl = (*reinterpret_cast<SceneNode* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x198)))[iRow][iCol]->NiObjectNET_GetController(&controllerType_011f36ac);
             if (pCtrl != 0)
             {
                 (*reinterpret_cast<AnimCtrl* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x304)))[iRow][iCol] = pCtrl;
@@ -19031,19 +19040,19 @@ void CaravanMenu::PrepareGameMenu()
                 (*reinterpret_cast<CardAnims (*)[6][7]>((reinterpret_cast<char*>(this) + 0x3ac)))[iRow][iCol].pairs[1].pOut = (*reinterpret_cast<AnimCtrl* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x304)))[iRow][iCol]->NiControllerManager_GetSequenceByName(FixedStr("Card2_Out"));
                 (*reinterpret_cast<CardAnims (*)[6][7]>((reinterpret_cast<char*>(this) + 0x3ac)))[iRow][iCol].pairs[2].pOut = (*reinterpret_cast<AnimCtrl* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x304)))[iRow][iCol]->NiControllerManager_GetSequenceByName(FixedStr("Card3_Out"));
                 (*reinterpret_cast<CardAnims (*)[6][7]>((reinterpret_cast<char*>(this) + 0x3ac)))[iRow][iCol].pairs[3].pOut = (*reinterpret_cast<AnimCtrl* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x304)))[iRow][iCol]->NiControllerManager_GetSequenceByName(FixedStr("Card4_Out"));
-                (*reinterpret_cast<AnimCtrl* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x304)))[iRow][iCol]->FUN_0048fef0(0.0f);
+                (*reinterpret_cast<AnimCtrl* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x304)))[iRow][iCol]->DeactivateAll(0.0f);
                 for (int iAnim = 0; iAnim < 4; iAnim++)
                 {
                     (*reinterpret_cast<CardAnims (*)[6][7]>((reinterpret_cast<char*>(this) + 0x3ac)))[iRow][iCol].pairs[iAnim].pIn->NiControllerSequence_SetCycleType(2);
                     (*reinterpret_cast<CardAnims (*)[6][7]>((reinterpret_cast<char*>(this) + 0x3ac)))[iRow][iCol].pairs[iAnim].pOut->NiControllerSequence_SetCycleType(2);
                 }
                 NiTimeController_StartAnimations((*reinterpret_cast<SceneNode* (*)[6][7]>((reinterpret_cast<char*>(this) + 0x198)))[iRow][iCol]);
-                (*reinterpret_cast<CardArray (*)[6][7]>((reinterpret_cast<char*>(this) + 0xb44)))[iRow][iCol].FUN_008454f0(1);
+                (*reinterpret_cast<CardArray (*)[6][7]>((reinterpret_cast<char*>(this) + 0xb44)))[iRow][iCol].Clear_Class_008454f0(1);
             }
         }
     }
 
-    DAT_011d91e4.Modelloader_GetReferencedThis()->NiAVObject_Update(NiUpdateData(0.0f, 0, 0));
+    g_sceneNode_011d91e4_2.Modelloader_GetReferencedThis()->NiAVObject_Update(NiUpdateData(0.0f, 0, 0));
 
     for (int iSlot = 0; iSlot < 6; iSlot++)
     {
@@ -19064,58 +19073,59 @@ void CaravanMenu::PrepareGameMenu()
     SetFlag(1, 1);
 
     char szCountBuf[0x104];
-    BSsprintf(szCountBuf, 0x104, "%i/%i", DAT_011dea3c->GetRegionDataManager(), DAT_011dea3c->TESDataHandler_GetBarterContainer());
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x70)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x70)))->FUN_00700320(DAT_011d9174, (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xae8))) * 2);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x74)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-    int nLeft = DAT_011dea3c->GetFieldAtOffset61C() - DAT_011dea3c->GetField620();
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x74)))->FUN_00700320(DAT_011d9174, nLeft);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x78)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x78)))->Tile_Set_00a01350(DAT_011d9174, szCountBuf, 1);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x98)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x98)))->FUN_00700320(DAT_011d9174, 0);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x9c)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x9c)))->FUN_00700320(DAT_011d9174, 0);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xa0)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xa0)))->FUN_00700320(DAT_011d9174, 0);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x8c)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x8c)))->FUN_00700320(DAT_011d9174, 0);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x90)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x90)))->FUN_00700320(DAT_011d9174, 0);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x94)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x94)))->FUN_00700320(DAT_011d9174, 0);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xa4)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xa4)))->FUN_00715c60(DAT_011d9174, (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb04))).FUN_0044ddc0());
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xa8)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xa8)))->FUN_00715c60(DAT_011d9174, (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb14))).FUN_0044ddc0());
+    BSsprintf(szCountBuf, 0x104, "%i/%i", g_thePlayer_011dea3c_2->GetRegionDataManager(), g_thePlayer_011dea3c_2->TESDataHandler_GetBarterContainer());
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x70)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x70)))->Set_00700320(xg_11d9174_011d9174, (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xae8))) * 2);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x74)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+    int nLeft = g_thePlayer_011dea3c_2->GetFieldAtOffset61C() - g_thePlayer_011dea3c_2->GetField620();
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x74)))->Set_00700320(xg_11d9174_011d9174, nLeft);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x78)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x78)))->Set_00a01350(xg_11d9174_011d9174, szCountBuf, 1);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x98)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x98)))->Set_00700320(xg_11d9174_011d9174, 0);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x9c)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x9c)))->Set_00700320(xg_11d9174_011d9174, 0);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xa0)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xa0)))->Set_00700320(xg_11d9174_011d9174, 0);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x8c)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x8c)))->Set_00700320(xg_11d9174_011d9174, 0);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x90)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x90)))->Set_00700320(xg_11d9174_011d9174, 0);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x94)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x94)))->Set_00700320(xg_11d9174_011d9174, 0);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xa4)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xa4)))->Set_00715c60(xg_11d9174_011d9174, (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb04))).GetFlags_0044ddc0_2());
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xa8)))->SetTraitAndReset(xg_11d9174_011d9174, 1.0f);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xa8)))->Set_00715c60(xg_11d9174_011d9174, (*reinterpret_cast<CardArray*>((reinterpret_cast<char*>(this) + 0xb14))).GetFlags_0044ddc0_2());
     (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0x28))) = 2;
     (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0x2c))) = 2;
 
     UiTile* pInfoRect = (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x38)))->Tile_GetChildByName("CGM_InfoRect");
     if (pInfoRect != 0)
     {
-        pInfoRect->Tile_Set(0xfb1, pInfoRect->FUN_00a011b0(0xfb1, 1) + DAT_0106c948);
-        pInfoRect->Tile_Set(0xfa1, pInfoRect->FUN_00a011b0(0xfa1, 1) - DAT_0106c948);
+        pInfoRect->Tile_Set(0xfb1, pInfoRect->GetFloat_00a011b0(0xfb1, 1) + kDouble_150);
+        pInfoRect->Tile_Set(0xfa1, pInfoRect->GetFloat_00a011b0(0xfa1, 1) - kDouble_150);
         pInfoRect->Tile_SetChangeFlag(0x11);
     }
 
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x88)))->Tile_Set_00a01350(0xfc4, DAT_011d1fec.FUN_00403df0(), 1);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x30)))->FUN_00700320(0xfa3, 0);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x34)))->FUN_00700320(0xfa3, 0);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x38)))->FUN_00700320(0xfa3, 1);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x3c)))->FUN_00700320(0xfa3, 0);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xe0)))->Tile_Set_00a01350(0xfc4, DAT_011d2964.FUN_00403df0(), 1);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xe4)))->Tile_Set_00a01350(0xfc4, DAT_011d24b4.FUN_00403df0(), 1);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xe8)))->Tile_Set_00a01350(0xfc4, DAT_011d41f8.FUN_00403df0(), 1);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x7c)))->Tile_Set_00a01350(0xfc4, DAT_011d4204.FUN_00403df0(), 1);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x80)))->Tile_Set_00a01350(0xfc4, DAT_011d4d80.FUN_00403df0(), 1);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x84)))->Tile_Set_00a01350(0xfc4, DAT_011d4198.FUN_00403df0(), 1);
-    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x88)))->Tile_Set_00a01350(0xfc4, DAT_011d29f4.FUN_00403df0(), 1);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x88)))->Set_00a01350(0xfc4, sBack.String_00403df0(), 1);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x30)))->Set_00700320(0xfa3, 0);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x34)))->Set_00700320(0xfa3, 0);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x38)))->Set_00700320(0xfa3, 1);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x3c)))->Set_00700320(0xfa3, 0);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xe0)))->Set_00a01350(0xfc4, sAntePotText.String_00403df0(), 1);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xe4)))->Set_00a01350(0xfc4, sNetTotalText.String_00403df0(), 1);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0xe8)))->Set_00a01350(0xfc4, sWinLossText.String_00403df0(), 1);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x7c)))->Set_00a01350(0xfc4, sSelectCardText.String_00403df0(), 1);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x80)))->Set_00a01350(0xfc4, sDiscardCardText.String_00403df0(), 1);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x84)))->Set_00a01350(0xfc4, sDiscardTrackText.String_00403df0(), 1);
+    (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x88)))->Set_00a01350(0xfc4, sCancel.String_00403df0(), 1);
     CaravanMenu_UpdateCaravanFlags();
 }
 
 class NiSourceTexture;
 // @fnv 0x0074df90
+// src: XBOX_DEBUG_PDB 0x0074df90
 // pdb: CaravanMenu::UpdateSelectedTrackCardTexture | CaravanMenu.obj | debug, object-file gap fill, medium
 // pdb locals: avobj, faceshader, face, texturename, strtmp, textptr
 void CaravanGame::UpdateCardTexture()
@@ -19131,17 +19141,17 @@ void CaravanGame::UpdateCardTexture()
         _sprintf_s(_buf, 260u, "Card_0%i:%i", animStep + 1, animStep);
     }
     CardNode* objFoundX = BSUtilities_GetObjectByName((NiAVObject*)tableVal, _buf);
-    CardShader* prop6 = (!objFoundX->FUN_00a59d30(3) ? 0
-                                                     : (objFoundX->FUN_00a59d30(3)->FUN_00441110() >= 8 &&
-                                                        objFoundX->FUN_00a59d30(3)->FUN_00441110() <= 12))
-                            ? objFoundX->FUN_00a59d30(3)
+    CardShader* prop6 = (!objFoundX->NiAVObject_GetProperty(3) ? 0
+                                                     : (objFoundX->NiAVObject_GetProperty(3)->GetMinLevel_00441110() >= 8 &&
+                                                        objFoundX->NiAVObject_GetProperty(3)->GetMinLevel_00441110() <= 12))
+                            ? objFoundX->NiAVObject_GetProperty(3)
                             : 0;
     char buf2[260];
     NiPointer<NiSourceTexture> objTmp(0);
     if (prop6)
     {
-        _sprintf_s(_buf, 260u, "%s%s", "Textures\\", ((UIAssetSource*)playedCard)->FUN_0050d100()->TESModel_GetModel());
-        FUN_004b7240(_buf, buf2, 260);
+        _sprintf_s(_buf, 260u, "%s%s", "Textures\\", ((UIAssetSource*)playedCard)->GetLightData()->TESModel_GetModel());
+        SwapPlatformLanguageTexturePath(_buf, buf2, 260);
         g_TES->CreateTextureImage(buf2, (TextureRef&)objTmp, false, false);
         if ((unsigned int)(NiSourceTexture*)objTmp)
         {
@@ -19162,8 +19172,8 @@ struct R74Matrix
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
     R74Matrix();
-    void FUN_004a0c90(float);
-    R74Matrix FUN_0043f8d0(R74Matrix&);
+    void NiMatrix3_MakeZRotation(float);
+    R74Matrix Multiply_0043f8d0(R74Matrix&);
 };
 struct R74Resource
 {
@@ -19172,30 +19182,30 @@ struct R74Resource
 struct R74CardSlot
 {
     unsigned int unk00, unk04, unk08, unk0c;
-    int FUN_0044ddc0();
+    int GetFlags_0044ddc0_2();
 };
 struct R74Positioner
 {
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    void SetTranslate_004bc1f0(float, float, float);
 };
 struct R74Animator
 {
-    void SetRotate_0043fa80(R74Matrix*);
+    void NiPointer_NiGeometryData_Destruct(R74Matrix*);
     void NiAVObject_SetTranslate(R74Point*);
 };
 struct R74TextureNode
 {
-    R74Matrix* NiAVObject_GetRotate_006a9540();
+    R74Matrix* NiAVObject_GetLocalTransform();
     R74Point* NiAVObject_GetWorldBound();
     void Update(const NiUpdateData&);
 };
 struct R74Node
 {
-    R74SelectableV* FUN_00a59d30(int);
+    R74SelectableV* NiAVObject_GetProperty(int);
 };
 struct R74ExternalRef
 {
-    R74Str* FUN_0050d100();
+    R74Str* GetLightData();
 };
 struct R74Str
 {
@@ -19203,7 +19213,7 @@ struct R74Str
 };
 struct R74SelectableV
 {
-    int FUN_00441110();
+    int GetMinLevel_00441110();
     virtual void reserved0();
     virtual void reserved1();
     virtual void reserved2();
@@ -19267,15 +19277,15 @@ struct R74SelectableV
     virtual void OnCardSelection(int, int, void*);
 };
 
-extern "C" const char DAT_01071aac[];
-extern "C" const char DAT_01071728[];
-extern "C" const char DAT_01071a84[];
-extern "C" const char DAT_01071aa4[];
-extern "C" const char DAT_01071a78[];
-extern "C" const char DAT_0101996c[];
-extern "C" const char DAT_0101d7fc[];
-extern "C" const float DAT_0104f7c4;
-extern "C" const float DAT_0101ff38;
+extern "C" const char str_Select00[];
+extern "C" const char str_GAMECaravanToggleTrack[];
+extern "C" const char str_GAMECaravanInvalidStackLocation[];
+extern "C" const char str_Add3[];
+extern "C" const char str_Remove3[];
+extern "C" const char kTwoStringFormat[];
+extern "C" const char str_Textures[];
+extern "C" const float kFloat_m50_0104f7c4;
+extern "C" const float kFloat_1p5708;
 struct R74Menu
 {
     unsigned int unk0000;
@@ -20047,60 +20057,60 @@ void R74Menu::CaravanMenu_SelectTrackCard(int aiTrack, int aiRow)
     char buf2[260];
     R74Matrix orientation;
     bool sideTmp = CaravanMenu_IsValidCardPlacement(aiTrack, aiRow, selection, 0);
-    int modeValue = slots[aiTrack][aiRow].FUN_0044ddc0();
+    int modeValue = slots[aiTrack][aiRow].GetFlags_0044ddc0_2();
     if (modeValue > 3)
         modeValue = 3;
     char aBuf1[260];
-    BSsprintf(aBuf1, 0x104u, DAT_01071aac, reinterpret_cast<const char*>(aiRow + 1),
+    BSsprintf(aBuf1, 0x104u, str_Select00, reinterpret_cast<const char*>(aiRow + 1),
                  reinterpret_cast<const char*>(modeValue + 1));
     R74TextureNode* card4 = reinterpret_cast<R74TextureNode*>(BSUtilities_GetObjectByName(cards[aiTrack], aBuf1));
     if (card4)
     {
         if (sideTmp)
         {
-            reinterpret_cast<R74Resource*>(BSAudio_QInstance())->GetSoundByEditorID(DAT_01071728, 0x121).Play(false);
+            reinterpret_cast<R74Resource*>(BSAudio_QInstance())->GetSoundByEditorID(str_GAMECaravanToggleTrack, 0x121).Play(false);
             sel = left;
-            reinterpret_cast<R74Positioner*>(right)->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, DAT_0104f7c4);
+            reinterpret_cast<R74Positioner*>(right)->SetTranslate_004bc1f0(0.0f, 0.0f, kFloat_m50_0104f7c4);
             reinterpret_cast<R74TextureNode*>(right)->Update(NiUpdateData(0.0f, false, false));
             R74Matrix scale;
-            scale.FUN_004a0c90(DAT_0101ff38);
-            orientation = *card4->NiAVObject_GetRotate_006a9540();
-            orientation = orientation.FUN_0043f8d0(scale);
+            scale.NiMatrix3_MakeZRotation(kFloat_1p5708);
+            orientation = *card4->NiAVObject_GetLocalTransform();
+            orientation = orientation.Multiply_0043f8d0(scale);
             pos3 = *card4->NiAVObject_GetWorldBound()->Center();
-            reinterpret_cast<R74Animator*>(sel)->SetRotate_0043fa80(&orientation);
+            reinterpret_cast<R74Animator*>(sel)->NiPointer_NiGeometryData_Destruct(&orientation);
             reinterpret_cast<R74Animator*>(sel)->NiAVObject_SetTranslate(&pos3);
             reinterpret_cast<R74TextureNode*>(sel)->Update(NiUpdateData(0.0f, false, false));
-            sel = BSUtilities_GetObjectByName(sel, DAT_01071aa4);
+            sel = BSUtilities_GetObjectByName(sel, str_Add3);
         }
         else
         {
-            reinterpret_cast<R74Resource*>(BSAudio_QInstance())->GetSoundByEditorID(DAT_01071a84, 0x121).Play(false);
+            reinterpret_cast<R74Resource*>(BSAudio_QInstance())->GetSoundByEditorID(str_GAMECaravanInvalidStackLocation, 0x121).Play(false);
             sel = right;
-            reinterpret_cast<R74Positioner*>(left)->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, DAT_0104f7c4);
+            reinterpret_cast<R74Positioner*>(left)->SetTranslate_004bc1f0(0.0f, 0.0f, kFloat_m50_0104f7c4);
             reinterpret_cast<R74TextureNode*>(left)->Update(NiUpdateData(0.0f, false, false));
             R74Matrix scale;
-            scale.FUN_004a0c90(DAT_0101ff38);
-            orientation = *card4->NiAVObject_GetRotate_006a9540();
-            orientation = orientation.FUN_0043f8d0(scale);
+            scale.NiMatrix3_MakeZRotation(kFloat_1p5708);
+            orientation = *card4->NiAVObject_GetLocalTransform();
+            orientation = orientation.Multiply_0043f8d0(scale);
             pos3 = *card4->NiAVObject_GetWorldBound()->Center();
-            reinterpret_cast<R74Animator*>(sel)->SetRotate_0043fa80(&orientation);
+            reinterpret_cast<R74Animator*>(sel)->NiPointer_NiGeometryData_Destruct(&orientation);
             reinterpret_cast<R74Animator*>(sel)->NiAVObject_SetTranslate(&pos3);
             reinterpret_cast<R74TextureNode*>(sel)->Update(NiUpdateData(0.0f, false, false));
-            sel = BSUtilities_GetObjectByName(sel, DAT_01071a78);
+            sel = BSUtilities_GetObjectByName(sel, str_Remove3);
         }
-        R74SelectableV* selectable = (reinterpret_cast<R74Node*>(sel)->FUN_00a59d30(3) == 0
+        R74SelectableV* selectable = (reinterpret_cast<R74Node*>(sel)->NiAVObject_GetProperty(3) == 0
                                           ? 0
-                                          : (reinterpret_cast<R74Node*>(sel)->FUN_00a59d30(3)->FUN_00441110() >= 8 &&
-                                             reinterpret_cast<R74Node*>(sel)->FUN_00a59d30(3)->FUN_00441110() <= 12))
-                                         ? reinterpret_cast<R74Node*>(sel)->FUN_00a59d30(3)
+                                          : (reinterpret_cast<R74Node*>(sel)->NiAVObject_GetProperty(3)->GetMinLevel_00441110() >= 8 &&
+                                             reinterpret_cast<R74Node*>(sel)->NiAVObject_GetProperty(3)->GetMinLevel_00441110() <= 12))
+                                         ? reinterpret_cast<R74Node*>(sel)->NiAVObject_GetProperty(3)
                                          : 0;
         GO uiReq_(0);
         if (selectable != 0)
         {
-            BSsprintf(aBuf1, 0x104u, DAT_0101996c, DAT_0101d7fc,
-                         reinterpret_cast<R74ExternalRef*>(external)->FUN_0050d100()->TESModel_GetModel());
-            FUN_004b7240(aBuf1, buf2, 0x104);
-            DAT_011dea10->FUN_004568c0(buf2, &uiReq_, 0, 0);
+            BSsprintf(aBuf1, 0x104u, kTwoStringFormat, str_Textures,
+                         reinterpret_cast<R74ExternalRef*>(external)->GetLightData()->TESModel_GetModel());
+            SwapPlatformLanguageTexturePath(aBuf1, buf2, 0x104);
+            g_TES_011dea10->TES_CreateTextureImage(buf2, &uiReq_, 0, 0);
             if ((unsigned int)uiReq_ != 0)
             {
                 selectable->OnCardSelection(0, 0, (void*)(unsigned int)uiReq_);

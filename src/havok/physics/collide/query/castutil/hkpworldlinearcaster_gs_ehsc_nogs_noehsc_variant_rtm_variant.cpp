@@ -42,7 +42,7 @@ struct NodeMatcher
     virtual void v00();
     virtual unsigned char* Match(SlotRecord** ppRecord, int aKey, int aSlot);
 };
-struct FUN_00cfae50_cls
+struct hkpWorldLinearCaster
 {
     int unk00;
     int unk04;
@@ -59,25 +59,25 @@ struct FUN_00cfae50_cls
 
 #include <xmmintrin.h>
 
-extern __m128 DAT_010ec7f0;
-extern float DAT_01016248;
+extern __m128 ones_010ec7f0;
+extern float kFloat_0p5_01016248;
 
-struct __declspec(align(16)) S_00cfaed0_V4
+struct __declspec(align(16)) S__LengthV_V4
 {
     float x, y, z, w;
 };
-struct S_00cfaed0_Sub
+struct S__LengthV_Sub
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c;
-    S_00cfaed0_V4 v30;
+    S__LengthV_V4 v30;
 };
-struct S_00cfaed0_Out
+struct S__LengthV_Out
 {
-    S_00cfaed0_V4 a;
-    S_00cfaed0_V4 b;
+    S__LengthV_V4 a;
+    S__LengthV_V4 b;
 };
-struct S_00cfaed0_Obj
+struct S__LengthV_Class
 {
     virtual void v00();
     virtual void v01();
@@ -86,50 +86,50 @@ struct S_00cfaed0_Obj
     virtual void v04();
     virtual void v05();
     virtual void v06();
-    virtual void v07(S_00cfaed0_Sub* s, float f, S_00cfaed0_Out* out);
+    virtual void v07(S__LengthV_Sub* s, float f, S__LengthV_Out* out);
     int unk04, unk08, unk0c;
 };
-struct S_00cfaed0_P2
+struct S__LengthV_P2
 {
-    S_00cfaed0_Obj* unk00;
+    S__LengthV_Class* unk00;
     int unk04;
-    S_00cfaed0_Sub* unk08;
+    S__LengthV_Sub* unk08;
 };
-struct S_00cfaed0_P3
+struct S__LengthV_P3
 {
-    S_00cfaed0_V4 v;
+    S__LengthV_V4 v;
     float f10;
     float f14;
 };
-struct S_00cfaed0_P5
+struct S__LengthV_P5
 {
     int u00, u04, u08, u0c, u10, u14, u18, u1c;
-    S_00cfaed0_V4 v20;
-    S_00cfaed0_V4 v30;
-    S_00cfaed0_V4 v40;
+    S__LengthV_V4 v20;
+    S__LengthV_V4 v30;
+    S__LengthV_V4 v40;
 };
-struct S_00cfaed0_Info
+struct S__LengthV_Info
 {
-    S_00cfaed0_V4 pos;
-    S_00cfaed0_V4 sum;
-    S_00cfaed0_V4 dir;
+    S__LengthV_V4 pos;
+    S__LengthV_V4 sum;
+    S__LengthV_V4 dir;
     int param;
-    S_00cfaed0_Info()
+    S__LengthV_Info()
     {
         param = 0;
     }
 };
-struct S_00cfaed0_Locals
+struct S__LengthV_Locals
 {
-    S_00cfaed0_Out out;
-    S_00cfaed0_Info info;
+    S__LengthV_Out out;
+    S__LengthV_Info info;
 };
-__forceinline __m128 S_00cfaed0_LengthV(const __m128& d)
+__forceinline __m128 S__LengthV_LengthV(const __m128& d)
 {
     __m128 sq = _mm_mul_ps(d, d);
     return _mm_sqrt_ss(_mm_add_ss(_mm_shuffle_ps(sq, sq, 0xaa), _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq)));
 }
-__forceinline float S_00cfaed0_Length(__m128 d)
+__forceinline float S__LengthV_Length(__m128 d)
 {
     __m128 sq = _mm_mul_ps(d, d);
     float r;
@@ -137,17 +137,17 @@ __forceinline float S_00cfaed0_Length(__m128 d)
                  _mm_sqrt_ss(_mm_add_ss(_mm_shuffle_ps(sq, sq, 0xaa), _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq))));
     return r;
 }
-struct S_00cfaed0_This;
-struct S_00cfaed0_Iface;
-struct S_00cfaed0_IfaceP
+struct S__LengthV_Class_00cfaed0;
+struct S__LengthV_Iface;
+struct S__LengthV_IfaceP
 {
-    S_00cfaed0_Iface* p;
-    S_00cfaed0_Iface* val() const
+    S__LengthV_Iface* p;
+    S__LengthV_Iface* val() const
     {
         return p;
     }
 };
-struct S_00cfaed0_Iface
+struct S__LengthV_Iface
 {
     virtual void v00();
     virtual void v01();
@@ -176,57 +176,57 @@ struct S_00cfaed0_Iface
     virtual void v18();
     virtual void v19();
     virtual void v1a();
-    virtual void v1b(S_00cfaed0_Info* info, S_00cfaed0_This* t);
+    virtual void v1b(S__LengthV_Info* info, S__LengthV_Class_00cfaed0* t);
 };
-struct S_00cfaed0_This
+struct S__LengthV_Class_00cfaed0
 {
     int unk00;
-    S_00cfaed0_P3* p3;
+    S__LengthV_P3* p3;
     int p4, p8, p9;
-    S_00cfaed0_P2* p2;
+    S__LengthV_P2* p2;
     int unk18, unk1c;
     int u20, u24, u28, u2c, u30, u34;
     int unk38, unk3c;
-    S_00cfaed0_V4 v40;
-    S_00cfaed0_V4 v50;
-    S_00cfaed0_V4 v60;
-    S_00cfaed0_V4 v70;
+    S__LengthV_V4 v40;
+    S__LengthV_V4 v50;
+    S__LengthV_V4 v60;
+    S__LengthV_V4 v70;
     float f80;
     float f84;
     int p6;
-    void ComputeValues_00cfaed0(S_00cfaed0_Iface* p1, S_00cfaed0_P2* a2, S_00cfaed0_P3* a3, int a4, S_00cfaed0_P5* a5, int a6,
+    void S__LengthV(S__LengthV_Iface* p1, S__LengthV_P2* a2, S__LengthV_P3* a3, int a4, S__LengthV_P5* a5, int a6,
                       int a7, int a8, int a9);
 };
 
-struct S_00cfaed0_Real
+struct S__LengthV_Real
 {
     __m128 r;
-    S_00cfaed0_Real(const float& x)
+    S__LengthV_Real(const float& x)
     {
         r = _mm_load_ss(&x);
     }
 };
-struct S_00cfaed0_Vec
+struct S__LengthV_Vec
 {
     __m128 q;
-    __forceinline void setInterpolate4(const S_00cfaed0_Vec& a, const S_00cfaed0_Vec& b, const S_00cfaed0_Real& t)
+    __forceinline void setInterpolate4(const S__LengthV_Vec& a, const S__LengthV_Vec& b, const S__LengthV_Real& t)
     {
         __m128 tt = _mm_shuffle_ps(t.r, t.r, 0);
-        q = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, tt), a.q), _mm_mul_ps(b.q, tt));
+        q = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, tt), a.q), _mm_mul_ps(b.q, tt));
     }
-    __forceinline void setSub4(const S_00cfaed0_Vec& a, const S_00cfaed0_Vec& b)
+    __forceinline void setSub4(const S__LengthV_Vec& a, const S__LengthV_Vec& b)
     {
         q = _mm_sub_ps(a.q, b.q);
     }
-    __forceinline void setAdd4(const S_00cfaed0_Vec& a, const S_00cfaed0_Vec& b)
+    __forceinline void setAdd4(const S__LengthV_Vec& a, const S__LengthV_Vec& b)
     {
         q = _mm_add_ps(a.q, b.q);
     }
-    __forceinline void mul4(const S_00cfaed0_Real& t)
+    __forceinline void mul4(const S__LengthV_Real& t)
     {
         q = _mm_mul_ps(_mm_shuffle_ps(t.r, t.r, 0), q);
     }
-    __forceinline void setMul4(const S_00cfaed0_Real& t, const S_00cfaed0_Vec& v)
+    __forceinline void setMul4(const S__LengthV_Real& t, const S__LengthV_Vec& v)
     {
         q = _mm_mul_ps(_mm_shuffle_ps(t.r, t.r, 0), v.q);
     }
@@ -236,8 +236,8 @@ struct S_00cfaed0_Vec
 // pdb: hkpWorldLinearCaster::linearCast | hkpWorldLinearCaster.obj | retail, object-file run extension, low
 // pdb params: broadphase, collA, input, filter, collInput, config, m_broadPhaseCache, castCollector, startPointCollector
 // pdb locals: ci, assertBuf, ostr, aabb
-void S_00cfaed0_This::ComputeValues_00cfaed0(S_00cfaed0_Iface* p1, S_00cfaed0_P2* a2, S_00cfaed0_P3* a3, int a4,
-                                   S_00cfaed0_P5* a5, int a6, int a7, int a8, int a9)
+void S__LengthV_Class_00cfaed0::S__LengthV(S__LengthV_Iface* p1, S__LengthV_P2* a2, S__LengthV_P3* a3, int a4,
+                                   S__LengthV_P5* a5, int a6, int a7, int a8, int a9)
 {
     *(volatile int*)&p8 = a8;
     p9 = *(volatile int*)&a9;
@@ -261,26 +261,26 @@ void S_00cfaed0_This::ComputeValues_00cfaed0(S_00cfaed0_Iface* p1, S_00cfaed0_P2
         float f14;
     } t;
     t.f14 = a3->f14;
-    S_00cfaed0_Locals L;
-    S_00cfaed0_Info& info = L.info;
+    S__LengthV_Locals L;
+    S__LengthV_Info& info = L.info;
     __m128 d = _mm_sub_ps(*(__m128*)&a3->v, *(__m128*)&a2->unk08->v30);
     *(__m128*)&v70 = d;
-    _mm_store_ss(&t.len, S_00cfaed0_LengthV(d));
+    _mm_store_ss(&t.len, S__LengthV_LengthV(d));
     f84 = t.len;
     *(float*)&u28 = t.f14;
-    S_00cfaed0_Out& out = L.out;
+    S__LengthV_Out& out = L.out;
     a2->unk00->v07(a2->unk08, a3->f14, &out);
-    S_00cfaed0_Vec& oa = *(S_00cfaed0_Vec*)&out.a;
-    S_00cfaed0_Vec& ob = *(S_00cfaed0_Vec*)&out.b;
-    S_00cfaed0_Real h1(DAT_01016248), h2(DAT_01016248);
-    S_00cfaed0_Vec pos;
+    S__LengthV_Vec& oa = *(S__LengthV_Vec*)&out.a;
+    S__LengthV_Vec& ob = *(S__LengthV_Vec*)&out.b;
+    S__LengthV_Real h1(kFloat_0p5_01016248), h2(kFloat_0p5_01016248);
+    S__LengthV_Vec pos;
     pos.setInterpolate4(oa, ob, h1);
     f80 = a3->f10;
     *(__m128*)&info.pos = pos.q;
     *(__m128*)&info.sum = _mm_add_ps(pos.q, d);
     info.param = a7;
-    S_00cfaed0_Vec d2;
+    S__LengthV_Vec d2;
     d2.setSub4(ob, oa);
-    ((S_00cfaed0_Vec*)&info.dir)->setMul4(h2, d2);
+    ((S__LengthV_Vec*)&info.dir)->setMul4(h2, d2);
     p1->v1b(&info, this);
 }

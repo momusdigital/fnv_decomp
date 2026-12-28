@@ -13,7 +13,7 @@ template <class T> class PoolAllocatorBase
     static LinkedListEntry* ms_pFreeList;
     static RecursiveSpinLock ms_kPoolState;
 };
-extern unsigned int DAT_011c5f84;
+extern unsigned int g_uiAlphaNodePoolUseCount;
 struct ShaderData
 {
     char pad[108];

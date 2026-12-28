@@ -34,10 +34,10 @@ struct GlobalAllocator
 {
     void* __thiscall Game_DoHeapAlloc(unsigned int uiSize);
 };
-extern GlobalAllocator DAT_011f6238;
+extern GlobalAllocator g_memoryManager_011f6238_2;
 inline void* FileAlloc(unsigned int uiSize)
 {
-    return DAT_011f6238.Game_DoHeapAlloc(uiSize);
+    return g_memoryManager_011f6238_2.Game_DoHeapAlloc(uiSize);
 }
 
 class FileObject
@@ -68,12 +68,12 @@ class FileObject
     {
         return m_pFile != 0;
     }
-    unsigned int FUN_00aa1570(void* pBuffer, unsigned int uiBytes);
+    unsigned int Write_00aa1570(void* pBuffer, unsigned int uiBytes);
     void BSFile_CheckIsGood();
 };
 
 // @fnv 0x00aff490
-// src: XBOX_PDB 0x00aff490
+// src: XBOX_RETAIL_PDB 0x00aff490
 // pdb: BSFile::CheckIsGood | BSFile.obj | retail, upstream name already matches, high
 // pdb locals: bloadCompleteFile, tempMemContext, iread
 void FileObject::BSFile_CheckIsGood()
@@ -94,7 +94,7 @@ void FileObject::BSFile_CheckIsGood()
             {
                 m_uiBufferReadSize = m_uiBufferAllocSize;
                 m_uiPos = 0;
-                uiRead = FUN_00aa1570(m_pBuffer, m_uiBufferAllocSize);
+                uiRead = Write_00aa1570(m_pBuffer, m_uiBufferAllocSize);
                 if (uiRead != m_uiBufferAllocSize)
                     m_bGood = false;
             }
@@ -229,14 +229,14 @@ struct BinaryWriter
     {
         return Write(string.Buffer(), string.Length() + (abWriteNullTerminator != 0));
     }
-    unsigned int BSFile_Write_00affbb0(const StreamString* string, bool abWriteNullTerminator);
+    unsigned int Write_00affbb0(const StreamString* string, bool abWriteNullTerminator);
 };
 // @fnv 0x00affbb0
-// src: XBOX_PDB 0x00affbb0
+// src: XBOX_DEBUG_PDB 0x00affbb0
 // pdb: BSFile::Write | BSFile.obj | debug, vtable slot, medium
 // pdb params: arString, abBinary
 // pdb locals: ibytesWritten
-unsigned int BinaryWriter::BSFile_Write_00affbb0(const StreamString* string, bool abWriteNullTerminator)
+unsigned int BinaryWriter::Write_00affbb0(const StreamString* string, bool abWriteNullTerminator)
 {
     unsigned int result = WriteString(*string, abWriteNullTerminator);
     filePosition += result;

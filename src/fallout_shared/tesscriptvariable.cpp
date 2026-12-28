@@ -12,7 +12,7 @@ void ScriptVariableInfo::Load(TESFile* file)
     {
         file->GetChunkData(this, 24);
         if (file->IsEndianConversionRequired())
-            reinterpret_cast<ScriptVariableEndian*>(this)->ProcessState_005e2870();
+            reinterpret_cast<ScriptVariableEndian*>(this)->SwapScriptVariableEndian();
     }
 }
 
@@ -33,8 +33,8 @@ SL_standin* SL_standin::SCRIPT_LOCAL_SCRIPT_LOCAL(SL_standin* apCopy)
 
 // Zeroes the object's first field, sets the double at offset 0x8 to 0.0, clears the bool at 0x10, and returns the object.
 // @fnv 0x005e28e0
-// src: GUESS 0x005e28e0 (confidence: low)
-ScriptLocalVariable* __fastcall Object_ComputeValue_005e28e0(ScriptLocalVariable* apObject)
+// src: GUESS 0x005e28e0 (confidence: medium)
+ScriptLocalVariable* __fastcall ConstructScriptLocalVariable(ScriptLocalVariable* apObject)
 {
     *(unsigned int*)((char*)apObject + 0x0) = 0;
     *(double*)((char*)apObject + 0x8) = 0.0;
@@ -42,24 +42,24 @@ ScriptLocalVariable* __fastcall Object_ComputeValue_005e28e0(ScriptLocalVariable
     return apObject;
 }
 
-struct Dummy00501c30
+struct BSStringsNotEqual_Dummy
 {
-    bool FUN_00501c30(const char*);
+    bool BSStringsNotEqual(const char*);
 };
 
-struct FUN_005e29a0_shell
+struct IsDifferent_Class
 {
     void* m_p;
     double m_iFourthElementInteger;
     unsigned char m_kPointB;
     char m_pAuxiliaryObject[3];
-    Dummy00501c30 m_dum;
-    bool ProcessAndReturnValue_005e29a0(FUN_005e29a0_shell* other);
+    BSStringsNotEqual_Dummy m_dum;
+    bool IsDifferent(IsDifferent_Class* other);
 };
 
 // @fnv 0x005e29a0
 // src: GUESS 0x005e29a0 (confidence: low)
-bool FUN_005e29a0_shell::ProcessAndReturnValue_005e29a0(FUN_005e29a0_shell* other)
+bool IsDifferent_Class::IsDifferent(IsDifferent_Class* other)
 {
     if (!other)
         return true;
@@ -69,7 +69,7 @@ bool FUN_005e29a0_shell::ProcessAndReturnValue_005e29a0(FUN_005e29a0_shell* othe
         return true;
     if (m_iFourthElementInteger != other->m_iFourthElementInteger)
         return true;
-    if (((Dummy00501c30*)((char*)this + 0x18))->FUN_00501c30((const char*)other + 0x18))
+    if (((BSStringsNotEqual_Dummy*)((char*)this + 0x18))->BSStringsNotEqual((const char*)other + 0x18))
         return true;
     return false;
 }
@@ -83,15 +83,15 @@ void __cdecl BSEndian(unsigned char*, EndianSizeTag<0>);
 void __cdecl BSEndian(unsigned char*, EndianSizeTag<1>);
 void __cdecl BSEndian(unsigned char*, EndianSizeTag<10>);
 
-struct FUN_00414220_shell
+struct SCRIPT_HEADER
 {
     void SCRIPT_HEADER_Endian();
 };
 
 // @fnv 0x00414220
-// src: XBOX_PDB 0x00414220
+// src: XBOX_DEBUG_PDB 0x00414220
 // pdb: SCRIPT_HEADER::Endian | TESScriptShared.obj | debug, upstream name already matches, high
-void FUN_00414220_shell::SCRIPT_HEADER_Endian()
+void SCRIPT_HEADER::SCRIPT_HEADER_Endian()
 {
     BSEndian((unsigned char*)this, EndianSizeTag<0>());
     BSEndian((unsigned char*)this + 4, EndianSizeTag<1>());
@@ -99,26 +99,26 @@ void FUN_00414220_shell::SCRIPT_HEADER_Endian()
     BSEndian((unsigned char*)this + 12, EndianSizeTag<0>());
 }
 
-namespace fnv_005e2910 {
-struct FUN_005e28e0
+namespace fnv_CopyConstructVariableRecord {
+struct ConstructScriptLocalVariable_Class
 {
     int v;
-    FUN_005e28e0();
+    ConstructScriptLocalVariable_Class();
 };
-struct FUN_004037b0
+struct ImageSpaceManager
 {
     int a, b;
-    FUN_004037b0();
-    ~FUN_004037b0();
-    FUN_004037b0& CallAndReturnSelf(const FUN_004037b0&);
-    FUN_004037b0& operator=(const FUN_004037b0& o)
+    ImageSpaceManager();
+    ~ImageSpaceManager();
+    ImageSpaceManager& CallAndReturnSelf(const ImageSpaceManager&);
+    ImageSpaceManager& operator=(const ImageSpaceManager& o)
     {
         return CallAndReturnSelf(o);
     }
 };
 struct Rec
 {
-    FUN_005e28e0 m0;
+    ConstructScriptLocalVariable_Class m0;
     int unk04;
     double d8;
     char c10;
@@ -126,11 +126,12 @@ struct Rec
     char pad12;
     char pad13;
     int unk14;
-    FUN_004037b0 m18;
+    ImageSpaceManager m18;
     Rec(const Rec& o);
 };
 // Copy-constructs Rec by copying m0.v, d8, c10, and m18 from the source Rec.
 // @fnv 0x005e2910
+// src: GUESS 0x005e2910 (confidence: medium)
 Rec::Rec(const Rec& aRec)
 {
     m0.v = aRec.m0.v;
@@ -138,4 +139,4 @@ Rec::Rec(const Rec& aRec)
     c10 = aRec.c10;
     m18.CallAndReturnSelf(aRec.m18);
 }
-}  // namespace fnv_005e2910
+}  // namespace fnv_CopyConstructVariableRecord

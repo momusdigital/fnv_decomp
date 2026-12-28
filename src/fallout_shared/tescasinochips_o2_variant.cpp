@@ -5,9 +5,9 @@
 #include "tescasinochips_packet.h"
 #include <malloc.h>
 
-struct S_00504ff0_Base1
+struct ForwardCasinoChipModelSlot4_Base1
 {
-    virtual void FUN_00504ff0();
+    virtual void ForwardCasinoChipModelSlot4();
     int unk04;
     int unk08;
     int unk0c;
@@ -23,15 +23,16 @@ struct S_00504ff0_Base1
     int unk34;
     int unk38;
 };
-struct S_00504ff0_Base2
+struct ForwardCasinoChipModelSlot4_Base2
 {
-    virtual void FUN_00504ff0();
+    virtual void ForwardCasinoChipModelSlot4();
 };
-struct S_00504ff0_Derived : S_00504ff0_Base1, S_00504ff0_Base2
+struct ForwardCasinoChipModelSlot4_Derived : ForwardCasinoChipModelSlot4_Base1, ForwardCasinoChipModelSlot4_Base2
 {
-    S_00504ff0_Derived();
+    ForwardCasinoChipModelSlot4_Derived();
 // @fnv 0x00504ff0
-    virtual void FUN_00504ff0();
+// src: GUESS 0x00504ff0 (confidence: low)
+    virtual void ForwardCasinoChipModelSlot4();
 };
-S_00504ff0_Derived::S_00504ff0_Derived()
+ForwardCasinoChipModelSlot4_Derived::ForwardCasinoChipModelSlot4_Derived()
 {}

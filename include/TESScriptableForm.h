@@ -22,9 +22,9 @@ public:
     bool IsEqualToBase(BaseFormComponent* component);
     void Save();
     void Initialize(unsigned int);
-    void FUN_006ecd40(unsigned int);
-    void Save_0048cca0();
-    void* FUN_00726070();
+    void Initialize_006ecd40(unsigned int);
+    void TESScriptableForm_Save();
+    void* BSstrcat_00726070();
     void InitItem(TESForm* apOwner);
     static Script* GetScriptForForm(TESForm* form);
     Script* GetScriptForForm();

@@ -29,80 +29,80 @@
 // src/fallout/ai/combat/explosion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/explosion.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 void __cdecl _Deallocate(void*);
-extern NiRTTI g_01268420;
+extern NiRTTI g_kBhkLiquidActionRTTI;
 // src: XBOX_PDB 0x00458b50
 NavMesh* NavMeshPtr::AnimatingText_GetFullText()
 {
     return 0;
 }
-struct FUN_009afc30_shell
+struct getHits_Class
 {
     NavMeshPtr m_navMeshPtr;
     NavMesh* hkpFixedBufferCdPointCollector_getHits();
 };
-struct FUN_009afbb0_shell
+struct ScalarDeletingDestructor_Class
 {
-    virtual ~FUN_009afbb0_shell();
-    void* FUN_009afbb0(unsigned int flags);
+    virtual ~ScalarDeletingDestructor_Class();
+    void* ScalarDeletingDestructor(unsigned int flags);
     void hkpFixedBufferCdPointCollector_dtor();
 };
-extern "C" void __cdecl Object_UpdateFields_009afbe0(void*);
-struct FUN_00621100_shell
+extern "C" void __cdecl FreeHavokBlockOf24Bytes(void*);
+struct SetVtable_Class
 {
     void __thiscall SetVtable(void);
 };
-struct FUN_009afc10_shell
+struct hkpFixedBufferCdPointCollector_Class
 {
     void __thiscall hkpFixedBufferCdPointCollector_dtor();
 };
-struct FUN_009afc50_shell
+struct getNumHits_Class
 {
     char m_auiShapeKeys[0x14];
     NavMeshPtr m_navMeshPtr;
     NavMesh* hkpFixedBufferCdPointCollector_getHits();
 };
-void __cdecl FUN_009ac940(void*);
-struct FUN_009ac910_shell
+void __cdecl DestroyTargetList_Class(void*);
+struct DeleteExplosionTarget_Class
 {
-    void __thiscall FUN_009ac940();
-    void* __thiscall FUN_009ac910(unsigned int flags);
+    void __thiscall DestroyTargetList_Class();
+    void* __thiscall DeleteExplosionTarget(unsigned int flags);
 };
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00cbc920_shell
+struct DestroyLiquidAction_Class_00cbc920
 {
-    void __thiscall FUN_00cbc920();
+    void __thiscall DestroyLiquidAction_Class();
 };
 struct StandIn
 {
-    void* __thiscall FUN_009ae250(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
-struct Twin_0084d030
+struct BSPerformanceTimer_Twin
 {
     float GetStoredFloatValue();
 };
 extern GameTimerRecord g_timeGlobal;
-BSAudio* __cdecl _FUN_00c85750();
+BSAudio* __cdecl hkMemoryRouter_getInstance_00c85750();
 struct UnkObj
 {
     virtual void f0();
     virtual void f1();
     virtual void f2(void*, int);
 };
-void __cdecl Object_UpdateFields_009afbe0(void* a1);
-struct H00622570
+void __cdecl FreeHavokBlockOf24Bytes(void* a1);
+struct SetFlag_Class
 {
-    void __thiscall UpdateState_00622570(bool);
+    void __thiscall SetFlag(bool);
 };
-struct S009afc70
+struct hkpFixedBufferCdPointCollector
 {
     char m_auiShapeKeys[0x14];
     NavMeshPtr m_navMeshPtr;
     void* __thiscall hkpFixedBufferCdPointCollector_hasHit(void*);
 };
 class BGSRagdoll;
-struct FUN_009b0d30_shell
+struct hkpRigidBody_View
 {
-    void __thiscall activate_00c9c1d0();
+    void __thiscall Update_00c9c1d0();
     void __thiscall hkpRigidBody_applyAngularImpulse(int);
 };
 struct RetObj
@@ -150,9 +150,9 @@ struct Standin77900
 {
     bool __thiscall HasAnyFlags(int);
 };
-extern Setting originalRuntimeFloatSetting818;
-extern const float runtimeFloatSettingDefault247;
-struct FUN_009ae0f0
+extern Setting fBSUnitsPerFoot;
+extern const float kFloat_5000_01030020;
+struct hkUnaryActionCinfo
 {
     char _pad[8];
     float m8;
@@ -160,12 +160,12 @@ struct FUN_009ae0f0
     float m10;
     float m14;
     void __thiscall hkUnaryActionCinfo_hkUnaryActionCinfo();
-    FUN_009ae0f0();
+    hkUnaryActionCinfo();
 };
 void* __cdecl operator new(unsigned int);
 TESForm* GetFormByID(unsigned int);
 ActorCause* ActorCause_GetActorCauseByID(int);
-struct FUN_00825ad0
+struct ConstructExtraDataWithValue_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -176,7 +176,7 @@ struct FUN_00825ad0
     unsigned int uiFormID18;
     unsigned int uiFormID1C;
     unsigned int uiFormID20;
-    FUN_00825ad0(void* apOwner);
+    ConstructExtraDataWithValue_Class(void* apOwner);
 };
 struct Vec3f
 {
@@ -184,10 +184,10 @@ struct Vec3f
     float y;
     float z;
 };
-extern const float g_fConst010162c0;
-void* __fastcall Callee00439e90(void* p);
-void* __fastcall Callee0053d280(void* p);
-struct FUN_005762b0_cls
+extern const float g_fConstkFloat_2_010162c0;
+void* __fastcall ProjectileLaunched(void* p);
+void* __fastcall Divide_0053d280(void* p);
+struct TESObjectREFR_View
 {
     virtual void vf0()
     {}
@@ -449,7 +449,7 @@ struct FUN_005762b0_cls
     }
     int TESObjectREFR_GetLookingAtLocation(int a1);
 };
-struct FUN_009ac550_cls : Standin77900
+struct GetEffectiveValue_Class : Standin77900
 {
     char _pad[0x8b];
     float m_8C;
@@ -472,9 +472,9 @@ struct Ae140Base
     int unk0c;
     Ae140Base();
 };
-struct FUN_009ae140_cls : Ae140Base
+struct bhkLiquidAction_View : Ae140Base
 {
-    virtual ~FUN_009ae140_cls();
+    virtual ~bhkLiquidAction_View();
     int m_10;
     float m_14;
     float m_18;
@@ -485,16 +485,16 @@ struct FUN_009ae140_cls : Ae140Base
     unsigned char m_3c;
 
     void Setup(unsigned int arInfo);
-    FUN_009ae140_cls(unsigned int aArg);
+    bhkLiquidAction_View(unsigned int aArg);
 };
 struct VectorHolder
 {
     unsigned int handle;
-    void __thiscall FUN_006815c0();
-    void __thiscall FUN_00537e90(unsigned int);
+    void __thiscall GetItem_Class_006815c0();
+    void __thiscall SetQuantity_Class(unsigned int);
     VectorHolder()
     {
-        FUN_006815c0();
+        GetItem_Class_006815c0();
     }
 };
 struct BaseObject
@@ -507,20 +507,20 @@ struct BaseObject
         hkpCdPointCollector_hkpCdPointCollector();
     }
 };
-struct FUN_009afaf0 : BaseObject
+struct hkpFixedBufferCdPointCollector_View : BaseObject
 {
     VectorHolder first;
     VectorHolder second;
     VectorHolder third;
     VectorHolder fourth;
-    FUN_009afaf0(unsigned int firstValue, unsigned int secondValue);
-    virtual ~FUN_009afaf0();
+    hkpFixedBufferCdPointCollector_View(unsigned int firstValue, unsigned int secondValue);
+    virtual ~hkpFixedBufferCdPointCollector_View();
 };
-struct FUN_009afca0_holder
+struct hkpFixedBufferCdPointCollector_holder
 {
     void __thiscall InvokeCallback(void* param);
 };
-extern void(__cdecl* g_01268430)(void* param, void* thisptr);
+extern void(__cdecl* g_pfnDefaultAddCdPoint)(void* param, void* thisptr);
 struct EntryRecord
 {
     int category;
@@ -529,9 +529,9 @@ struct EntryRecord
 };
 struct SearchNode
 {
-    EntryRecord** FUN_006815c0();
-    SearchNode* FUN_00726070();
-    bool FUN_008256d0();
+    EntryRecord** GetItem_Class_006815c0();
+    SearchNode* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 struct MobileObjectBase
 {
@@ -557,46 +557,46 @@ struct CasterData
     void* pUnk1C;
     TESObjectREFR* pRef20;
 };
-struct GlobalObject_00633c90
+struct Init_GlobalObject_00633c90
 {
-    GlobalObject_00633c90(int v);
-    ~GlobalObject_00633c90();
+    Init_GlobalObject_00633c90(int v);
+    ~Init_GlobalObject_00633c90();
     int m_ptr;
-    GlobalObject_00633c90& operator=(void* p);
+    Init_GlobalObject_00633c90& operator=(void* p);
 };
-struct GlobalObject_0096a2d0
+struct BSSpinLock_GlobalObject
 {
-    GlobalObject_0096a2d0();
-    ~GlobalObject_0096a2d0();
+    BSSpinLock_GlobalObject();
+    ~BSSpinLock_GlobalObject();
     int m_item;
     int m_next;
 };
-struct GlobalObject_0041a250
+struct BSSoundHandle_GlobalObject
 {
-    GlobalObject_0041a250();
-    ~GlobalObject_0041a250();
+    BSSoundHandle_GlobalObject();
+    ~BSSoundHandle_GlobalObject();
     int m_00;
     int m_04;
     int m_08;
 };
-struct GlobalObject_0042f730
+struct NiPointer_ActorCause_GlobalObject
 {
-    GlobalObject_0042f730(void* p);
-    ~GlobalObject_0042f730();
+    NiPointer_ActorCause_GlobalObject(void* p);
+    ~NiPointer_ActorCause_GlobalObject();
     int m_ptr;
     void AssignRetainedObject(void* p);
 };
-struct GlobalObject_006815c0
+struct GetItem_GlobalObject
 {
-    GlobalObject_006815c0();
+    GetItem_GlobalObject();
     float x;
     float y;
     float z;
 };
 extern "C" Vec3f NiPoint3_ZERO;
-struct Base1_9abf30
+struct ConstructExplosion_Base1
 {
-    virtual ~Base1_9abf30();
+    virtual ~ConstructExplosion_Base1();
     virtual void bvtbl00();
     int bf04;
     int bf08;
@@ -604,14 +604,14 @@ struct Base1_9abf30
     int bf10;
     int bf14;
 };
-struct Base2_9abf30
+struct ConstructExplosion_Base2
 {
     virtual void wvtbl00();
 };
-struct FUN_0092eb50 : Base1_9abf30, Base2_9abf30
+struct MobileObject_View : ConstructExplosion_Base1, ConstructExplosion_Base2
 {
-    FUN_0092eb50();
-    virtual ~FUN_0092eb50();
+    MobileObject_View();
+    virtual ~MobileObject_View();
 };
 // When the reference's 3D is loaded, run a world update on its root node with the current time.
 extern float g_fB17A0CurrentTime;
@@ -632,22 +632,22 @@ class B17A0Node
   public:
     void Update(const B17A0UpdateData& kData);
 };
-// FUN_009b2790 v01 - worker7 data round
-struct Holder0042f780
+// Revert v01 - worker7 data round
+struct AssignRetainedObject_Holder
 {
     int m_00;
-    Holder0042f780* AssignRetainedObject(ActorCause* p);
+    AssignRetainedObject_Holder* AssignRetainedObject(ActorCause* p);
 };
 struct HeadW7
 {
-    void* FUN_009ac910(unsigned int flags);
+    void* DeleteExplosionTarget(unsigned int flags);
 };
 struct ListW7
 {
     int m_00;
-    bool _ref_008256d0();
-    HeadW7** _ref_006815c0();
-    void _ref_0063f7b0();
+    bool IsEmpty_008256d0();
+    HeadW7** GetItem_ref_006815c0();
+    void RemoveHead_0063f7b0();
 };
 struct Vec3W7
 {
@@ -660,7 +660,7 @@ struct MatrixWater
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
     MatrixWater();
-    void FUN_004a0c90(float);
+    void NiMatrix3_MakeZRotation(float);
 };
 struct SaveX
 {
@@ -733,7 +733,7 @@ struct SceneX
     virtual void v61();
     virtual void v62();
     virtual void v63();
-    void FUN_00450f90(bool);
+    void NiAVObject_SetAppCulled(bool);
     void BSFadeNode_TurnFadeNodeOn();
     void NiAVObject_SetTranslate(const NiPoint3&);
     void UpdateProperties();
@@ -744,21 +744,21 @@ struct IdFlagState
     IdFlagState();
     ~IdFlagState();
     void operator=(const IdFlagState&);
-    bool FUN_00ad8ce0();
-    bool FUN_00ad8b60(float, float, float);
-    bool FUN_00ad8830(bool);
+    bool IsValid();
+    bool SetPosition(float, float, float);
+    bool Play(bool);
 };
 struct AudioX
 {
     IdFlagState BSAudio_GetSoundHandleByEditorName(const char*, unsigned);
 };
 AudioX* BSAudio_QInstance();
-extern Setting DAT_011d0520, DAT_011d0280, DAT_011d0da4, DAT_011d0ce4, DAT_011d0a78, DAT_011c7ae8;
+extern Setting fExplosionImageSpaceSwapPower, fCameraShakeExplosionDistMult, fExplosionSplashRadius, sExplosionSplashParticles_011d0ce4, iExplosionDebug, bReflectExplosions;
 struct CellX
 {
     void RemoveReference(Explosion*);
     void AddReference(Explosion*, bool);
-    SceneX* FUN_005497a0();
+    SceneX* TESObjectCELL_DynamicNode();
     float TESObjectCELL_GetWaterHeight();
 };
 struct ActorProcX
@@ -832,7 +832,7 @@ struct ActorPtrX
 {
     Actor* Modelloader_GetReferencedThis();
 };
-extern Explosion* DAT_011dea3c;
+extern Explosion* g_thePlayer_011dea3c_2;
 struct ExtraX
 {
     void ExtraDataList_SetRadius(float);
@@ -841,30 +841,30 @@ struct HandlerX
 {
     void PlaceObjectReference(void*, const NiPoint3&, const NiPoint3&, CellX*, void*, int, int, int);
 };
-extern HandlerX* DAT_011c3f2c;
-extern ProcessLists DAT_011e0e80;
+extern HandlerX* g_dataHandler_011c3f2c_2;
+extern ProcessLists g_processLists_011e0e80_2;
 struct ListX
 {
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddHead(Explosion* const&);
 };
-extern ListX DAT_011c7b8c;
+extern ListX g_kDRRefList_011c7b8c;
 struct TesX
 {
-    void FUN_00458e20(SceneX*, float);
+    void AddTempDebugObject(SceneX*, float);
 };
-extern TesX* DAT_011dea10;
+extern TesX* g_TES_011dea10;
 SceneX* CreateOctahedron(float, const NiColorA*, int);
 void* TESImageSpaceModifier_GetExplosionInFace();
-void FUN_005299a0(void*, float, SceneX*);
+void Trigger(void*, float, SceneX*);
 float ComputeSquaredRatioComplement(float, float);
 float FindTimeForNoteKey(SceneX*, const char*, const char*);
 void ShakeCamera(float, const NiPoint3&);
 float RandomFloatTwoPi();
-void BSTempEffectParticle_Spawn_00689210(CellX*, float, const char*, MatrixWater, NiPoint3, float, int, int);
+void Spawn(CellX*, float, const char*, MatrixWater, NiPoint3, float, int, int);
 
 extern MemoryManager g_memoryManager;
 
-struct Node00cbd500
+struct DeleteMapItem_Node
 {
     int unk00;
     int unk04;
@@ -873,7 +873,7 @@ struct Node00cbd500
 
 // @fnv 0x00cbd500
 // src: GUESS 0x00cbd500 (confidence: medium)
-void __stdcall Object_ReleaseStorage_00cbd500(Node00cbd500* p)
+void __stdcall DeleteMapItem(DeleteMapItem_Node* p)
 {
     p->unk08 = 0;
     g_memoryManager.Deallocate(p);
@@ -890,7 +890,7 @@ struct LiquidVec
 
     bool __thiscall HasEqualComponents(const LiquidVec&);
 
-    float __thiscall FUN_00457910();
+    float __thiscall NiPoint3_UnitizeGetLength();
 
     bool operator==(LiquidVec v) const
     {
@@ -938,7 +938,7 @@ struct LiquidVec
     }
 };
 
-extern const float DAT_01016248;
+extern const float kFloat_0p5_01016248;
 
 struct LiquidVecOf : LiquidVec
 {
@@ -1076,7 +1076,7 @@ struct LiquidOwner
 
 struct LiquidCast
 {
-    LiquidOwner* __thiscall FUN_00653290(const void*);
+    LiquidOwner* __thiscall GetbhkBlendCollisionObject(const void*);
 };
 
 struct __declspec(align(8)) LiquidResult
@@ -1085,25 +1085,25 @@ struct __declspec(align(8)) LiquidResult
     unsigned high;
 };
 
-extern const unsigned DAT_01267b70, DAT_012043f8;
+extern const unsigned bhkNiCollisionObject_ms_RTTI, ms_kRTTI_012043f8_2;
 
 LiquidResult* __cdecl bhkWorldObject_GetProperty(LiquidResult*, void*, const void*);
 
-__declspec(noalias) LiquidVec& __cdecl FUN_00458620(LiquidVec*, const LiquidFour*);
+__declspec(noalias) LiquidVec& __cdecl SetNiPoint3FromHkVector4_00458620(LiquidVec*, const LiquidFour*);
 
 LiquidVec& __cdecl HK2NINS(LiquidVec*, const LiquidFour*);
 
-extern const LiquidVec DAT_011f426c, DAT_011a9484;
+extern const LiquidVec ZERO_011f426c, xkUp_011a9484;
 
-extern const LiquidFour DAT_01267e30;
+extern const LiquidFour g_vZero_01267e30;
 
-extern float DAT_011b2178, DAT_011b217c, DAT_011b2180, DAT_011b2184, DAT_011b2188, DAT_011b218c;
+extern float g_fLiquidRadiusFalloffScale, g_fLiquidVerticalForceScale, g_fLiquidDamping_0, g_fLiquidDamping_1, g_fLiquidPositionScale, g_fLiquidVerticalDeltaScale;
 
-extern float DAT_01268428;
+extern float GAME_TO_HAVOK_SCALE_01268428;
 
-extern const double DAT_01012070, DAT_01011598;
+extern const double g_maxLen_01012070, kDouble_m0p5;
 
-extern unsigned char DAT_0126842c;
+extern unsigned char g_ucLiquidGravityFlag;
 
 struct LiquidRigid;
 
@@ -1377,7 +1377,7 @@ struct LiquidRigid
 
     void __thiscall OnTrigger(const LiquidFour&);
 
-    void __thiscall activate_00c9c1d0();
+    void __thiscall Update_00c9c1d0();
 
     int __thiscall getNumConstraints();
 
@@ -1387,7 +1387,7 @@ struct LiquidRigid
 struct LiquidWorld
 {
     void __thiscall OnTrigger(const LiquidFour&);
-    void __thiscall activate_00c9c1d0();
+    void __thiscall Update_00c9c1d0();
 };
 
 struct LiquidBody
@@ -1509,7 +1509,7 @@ struct LiquidBody
     __forceinline void CopyPosition(LiquidVec& out)
     {
         LiquidFour v;
-        FUN_00458620(&out, &GetPosition(v));
+        SetNiPoint3FromHkVector4_00458620(&out, &GetPosition(v));
     }
 };
 
@@ -1523,10 +1523,10 @@ struct LiquidNode
 
 struct LiquidMap
 {
-    __declspec(noalias) bool __thiscall FUN_00a53c30(LiquidTarget*, LiquidNode*&);
+    __declspec(noalias) bool __thiscall GetAt(LiquidTarget*, LiquidNode*&);
 };
 
-extern LiquidMap DAT_011b2190;
+extern LiquidMap g_kLiquidActionMap;
 
 struct LiquidActionCandidate
 {
@@ -1571,12 +1571,12 @@ __forceinline float LiquidPick(bool c, float a, float b)
 
 __forceinline float LiquidMin(float v, float m)
 {
-    return v > DAT_01012070 ? m : v;
+    return v > g_maxLen_01012070 ? m : v;
 }
 
 __forceinline float LiquidMax(float v, float m)
 {
-    return v < DAT_01011598 ? m : v;
+    return v < kDouble_m0p5 ? m : v;
 }
 
 // src: GUESS 0x004390c0 (confidence: high)
@@ -1589,7 +1589,7 @@ __declspec(noinline) bool LiquidVec::HasEqualComponents(const LiquidVec& p)
 }
 
 // @fnv 0x00cbccb0
-// src: XBOX_PDB 0x00cbccb0
+// src: XBOX_RETAIL_PDB 0x00cbccb0
 // pdb: bhkLiquidAction::Update | bhkLiquidAction.obj | retail, upstream name already matches, high
 // pdb params: afDelta
 // pdb locals: pbody, force, pos, velocity, pliquid, forceHK, bantiGrav, fdampeningFactor, bsticking, pliquidList, phk, pcol, i, pconstraint, pdata, buseConstraint, pcontact, filter, id, point, flength, toStick, fstickFactor, stickForce ...
@@ -1598,7 +1598,7 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
 {
 
     LiquidVec force;
-    force = DAT_011f426c;
+    force = ZERO_011f426c;
 
     LiquidLink* link = GetLink0();
 
@@ -1617,12 +1617,12 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
 
                 LiquidRigid* obj = body->object;
 
-                LiquidCast* found = bhkWorldObject_GetProperty(&lookup, obj, &DAT_01267b70)->object;
+                LiquidCast* found = bhkWorldObject_GetProperty(&lookup, obj, &bhkNiCollisionObject_ms_RTTI)->object;
 
                 if (found)
                 {
 
-                    LiquidOwner* other = found->FUN_00653290(&DAT_012043f8);
+                    LiquidOwner* other = found->GetbhkBlendCollisionObject(&ms_kRTTI_012043f8_2);
 
                     if (other && other->unk08)
                     {
@@ -1641,18 +1641,18 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
 
             LiquidRigid* object = body->object;
 
-            unsigned char gravity = DAT_0126842c;
+            unsigned char gravity = g_ucLiquidGravityFlag;
 
             bool hasNormal = false;
 
-            LiquidFour velocity = object ? object->velocity : DAT_01267e30;
+            LiquidFour velocity = object ? object->velocity : g_vZero_01267e30;
 
             LiquidContact contact;
 
-            if (object && object->getNumConstraints() && position.HasEqualComponents(DAT_011f426c))
+            if (object && object->getNumConstraints() && position.HasEqualComponents(ZERO_011f426c))
             {
 
-                for (int i = 0; position.HasEqualComponents(DAT_011f426c) && i < object->getNumConstraints(); ++i)
+                for (int i = 0; position.HasEqualComponents(ZERO_011f426c) && i < object->getNumConstraints(); ++i)
                 {
 
                     LiquidConstraint* c = object->GetEntry(i);
@@ -1686,7 +1686,7 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
                                 if (contact.NormalZ() < 0.5f)
                                 {
 
-                                    FUN_00458620(&position, &contact.position);
+                                    SetNiPoint3FromHkVector4_00458620(&position, &contact.position);
 
                                     HK2NINS(&normal, &contact.normal);
 
@@ -1700,7 +1700,7 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
 
             float damping;
 
-            if (!(position == DAT_011f426c))
+            if (!(position == ZERO_011f426c))
             {
 
                 LiquidVec difference = position;
@@ -1726,10 +1726,10 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
                     force.z = projected.z + force.z;
                 }
 
-                damping = DAT_011b2184;
+                damping = g_fLiquidDamping_1;
             }
             else
-                damping = DAT_011b2180;
+                damping = g_fLiquidDamping_0;
 
             float exponent = (float)(damping * -1.0 * afDelta);
 
@@ -1740,7 +1740,7 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
             if (gravity)
             {
 
-                float vertical = -afDelta * DAT_011b218c * DAT_011b217c;
+                float vertical = -afDelta * g_fLiquidVerticalDeltaScale * g_fLiquidVerticalForceScale;
 
                 velocity.value = _mm_add_ps(velocity.value, _mm_setr_ps(0.0f, 0.0f, vertical, 0.0f));
             }
@@ -1761,7 +1761,7 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
 
                 LiquidNode* node = 0;
 
-                DAT_011b2190.FUN_00a53c30(target, node);
+                g_kLiquidActionMap.GetAt(target, node);
 
                 for (; node; node = node->next)
                 {
@@ -1783,22 +1783,22 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
 
                     LiquidVec raw = {px, py, pz};
 
-                    LiquidVec otherPos = raw * DAT_011b2188;
+                    LiquidVec otherPos = raw * g_fLiquidPositionScale;
 
                     LiquidVec difference = bodyPosition;
 
                     difference -= otherPos;
 
-                    float distance = difference.FUN_00457910();
+                    float distance = difference.NiPoint3_UnitizeGetLength();
 
                     if (distance > 0 && radius + radius > distance)
                     {
 
-                        float ratio = (radius - distance) / (radius * DAT_011b2178);
+                        float ratio = (radius - distance) / (radius * g_fLiquidRadiusFalloffScale);
 
-                        float hi = ratio > DAT_01012070 ? 1.0f : ratio;
+                        float hi = ratio > g_maxLen_01012070 ? 1.0f : ratio;
 
-                        float lo = hi < DAT_01011598 ? -0.5f : hi;
+                        float lo = hi < kDouble_m0p5 ? -0.5f : hi;
 
                         float scale = strength * lo;
 
@@ -1826,7 +1826,7 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
             {
 
                 float neg = -impulse;
-                LiquidVec push = DAT_011a9484 * neg;
+                LiquidVec push = xkUp_011a9484 * neg;
 
                 LiquidVec rotated = {
 
@@ -1843,17 +1843,17 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
 
             LiquidFour result;
 
-            result.value.m128_f32[0] = (float)(force.x) * DAT_01268428;
+            result.value.m128_f32[0] = (float)(force.x) * GAME_TO_HAVOK_SCALE_01268428;
 
-            result.value.m128_f32[1] = force.y * DAT_01268428;
+            result.value.m128_f32[1] = force.y * GAME_TO_HAVOK_SCALE_01268428;
 
-            result.value.m128_f32[2] = force.z * DAT_01268428;
+            result.value.m128_f32[2] = force.z * GAME_TO_HAVOK_SCALE_01268428;
 
             result.value.m128_f32[3] = 0;
 
             owner->force = result;
 
-            if (!(force == DAT_011f426c))
+            if (!(force == ZERO_011f426c))
             {
 
                 LiquidRigid* world = body->object;
@@ -1863,7 +1863,7 @@ void LiquidActionCandidate::bhkLiquidAction_Update(float afDelta)
 
                     body->Object_DoNothing();
 
-                    world->activate_00c9c1d0();
+                    world->Update_00c9c1d0();
 
                     body->Object_DoNothing();
                 }

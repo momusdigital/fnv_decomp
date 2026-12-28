@@ -5,6 +5,7 @@
 #include "playercharacter_decls.h"
 
 // @fnv 0x009520f0
+// src: XBOX_DEBUG_PDB 0x009520f0
 // pdb: PlayerCharacter::StartAnimOn1stPerson | PlayerCharacter.obj | debug, object-file gap fill, medium
 // pdb params: asAnimGroup, aeFlags
 // pdb locals: bsynced, eanimGroup, panim1st, panim, pseq, ebestGroup
@@ -22,10 +23,10 @@ void PlayerCharacter::SetActionGroupFlags(unsigned short group, ACTION_FLAGS fla
         return;
     selection.animation = GetAnimation(true);
     bool copied = false;
-    if (DAT_011977dc[selection.type].availableInThirdPerson)
+    if (g_akAnimGroupInfoTable[selection.type].availableInThirdPerson)
     {
         Animation* thirdPerson = GetAnimation(false);
-        BSAnimGroupSequence* sequence = thirdPerson->Animation_GetCurrentSequence(DAT_011977dc[selection.type].section);
+        BSAnimGroupSequence* sequence = thirdPerson->Animation_GetCurrentSequence(g_akAnimGroupInfoTable[selection.type].section);
         copied = static_cast<bool>(selection.animation->GetSequenceForKey(sequence, group));
     }
     if (!copied)

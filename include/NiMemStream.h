@@ -39,9 +39,9 @@ public:
 
     void NiMemStreamDestructor();
     void SetSwapMode(bool bDoSwap);
-    void __thiscall Seek_00aa2d70(int iNumBytes);
+    void __thiscall ScalarDeletingDestructor(int iNumBytes);
     unsigned int __thiscall MemWrite(const void* pBuffer, unsigned int uiBytes);
-    void FUN_00aa2fb0(char* pBuffer, int uiSize);
+    void NiMemStream_View(char* pBuffer, int uiSize);
     void NiMemStream_NiMemStream();
     char* NiMemStream_Str();
 };

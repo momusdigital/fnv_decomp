@@ -12,11 +12,11 @@
 // src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C" void __cdecl GrowBuffer();
-struct FUN_00e06780_class
+struct AppendChar_Class
 {
     void __thiscall AppendChar(char b);
 };
-struct S_00e066f0_Src
+struct CopyOffsets_Src
 {
     int unk00;
     int unk04;
@@ -32,7 +32,7 @@ struct S_00e066f0_Src
     int m_uiItemCount;
     int m_offsets[8];
 };
-struct S_00e066f0
+struct CopyOffsets_Class
 {
     int unk00;
     int unk04;
@@ -52,14 +52,14 @@ struct S_00e066f0
     int m_uiItemCount;
     int m_entries[8];
 
-    void CopyOffsets(const S_00e066f0_Src* src);
+    void CopyOffsets(const CopyOffsets_Src* src);
 };
 struct AlignRange
 {
     volatile int m_iMinControlPoint;
     volatile int m_iMaxControlPoint;
 };
-struct FUN_00e06730_cls
+struct AlignRanges_Class
 {
     int unk00;
     int unk04;
@@ -108,14 +108,14 @@ struct BufferWriter
     unsigned char* data;
     void hkpMoppCodeGenerator_addParam24(int param);
 };
-struct S_00e06aa0_Pool
+struct hkpMoppDefaultAssembler_Pool
 {
     virtual void vf00();
     virtual void vf04();
     virtual void vf08();
     virtual void Free(void* p);
 };
-struct S_00e06aa0_Item
+struct hkpMoppDefaultAssembler_Item
 {
     int unk00;
     bool m_flag;
@@ -151,12 +151,12 @@ struct S_00e06aa0_Item
     void* m_p70;
     void* m_p74;
 };
-struct S_00e06aa0
+struct hkpMoppDefaultAssembler
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00e06aa0_Pool* m_kNodePool;
+    hkpMoppDefaultAssembler_Pool* m_kNodePool;
     int unk10;
     int unk14;
     int unk18;
@@ -183,7 +183,7 @@ struct S_00e06aa0
     int unk6C;
     int unk70;
     bool m_enabled;
-    void hkpMoppDefaultAssembler_releaseNode(S_00e06aa0_Item* node);
+    void hkpMoppDefaultAssembler_releaseNode(hkpMoppDefaultAssembler_Item* node);
 };
 struct Node
 {
@@ -238,7 +238,7 @@ struct E06C20Object
 
     int hkpMoppDefaultAssembler_addJumpChunk(void* chunkId);
 };
-struct S_00e07040_A
+struct hkpMoppDefaultAssembler_A
 {
     int unk00;
     int unk04;
@@ -251,18 +251,18 @@ struct S_00e07040_A
     int unk20;
     int unk24;
 };
-struct S_00e07040_B
+struct hkpMoppDefaultAssembler_B
 {
     int unk00;
     int unk04;
     int unk08;
 };
-template <class T> inline T S_00e07040_Max(T a, T b)
+template <class T> inline T calcRescaleBits_Max(T a, T b)
 {
     return a > b ? a : b;
 }
 // src: HAVOK_LIB 0x00e07040
-int __stdcall hkpMoppDefaultAssembler_calcRescaleBits(S_00e07040_A* parentInfo, S_00e07040_B* currentInfo)
+int __stdcall hkpMoppDefaultAssembler_calcRescaleBits(hkpMoppDefaultAssembler_A* parentInfo, hkpMoppDefaultAssembler_B* currentInfo)
 {
     int n = currentInfo->unk08 - 8;
     if (n <= 0)
@@ -298,33 +298,33 @@ struct E07510Solver
     void AdjustLimits(E07510Input* a, void* b, void* c);
     void hkpMoppDefaultAssembler_initTopDown(E07510Input* currentNode, void* parentInfo, void* currentInfo, void* rescaleCommandInfo);
 };
-struct S_e07c50_Buf
+struct hkpMoppDefaultAssembler_Buf
 {
     int unk0;
     int unk4;
     int unk8;
     int m_iElementCount;
 };
-struct S_e07c50_Item;
-struct S_e07c50
+struct assembleCutAndTerminalCommand_Item;
+struct assembleCutAndTerminalCommand_Class
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_e07c50_Buf* m_buf;
+    hkpMoppDefaultAssembler_Buf* m_buf;
     int unk14;
     int unk18;
     int unk1C;
     int unk20;
     int unk24;
     int m_uiItemCount;
-    void hkpMoppDefaultAssembler_fixScale(S_e07c50_Item* item);
-    void hkpMoppDefaultAssembler_addTerminals(S_e07c50_Item* thisNode, int parentInfo, int currentInfo);
-    void hkpMoppDefaultAssembler_addCut(S_e07c50_Item* currentNode, int currentInfo);
-    int hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(S_e07c50_Item* currentNode, int parentInfo, int currentInfo);
+    void hkpMoppDefaultAssembler_fixScale(assembleCutAndTerminalCommand_Item* item);
+    void hkpMoppDefaultAssembler_addTerminals(assembleCutAndTerminalCommand_Item* thisNode, int parentInfo, int currentInfo);
+    void hkpMoppDefaultAssembler_addCut(assembleCutAndTerminalCommand_Item* currentNode, int currentInfo);
+    int hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(assembleCutAndTerminalCommand_Item* currentNode, int parentInfo, int currentInfo);
 };
-struct S_e07c50_Item
+struct assembleCutAndTerminalCommand_Item
 {
     int unk0;
     int unk4;
@@ -360,14 +360,14 @@ struct Allocator
     virtual void* unk04(void* p);
     virtual void __thiscall ReleaseBlock(void* p, unsigned short size);
 };
-struct FUN_00e09640_class
+struct hkBaseObject_View
 {
     virtual void unknownVirtual();
     unsigned short unk04;
     void __thiscall DestroyAudioBuffer();
-    FUN_00e09640_class* __thiscall FUN_00e09640(int flags);
+    hkBaseObject_View* __thiscall ScalarDeletingDestructor(int flags);
 };
-struct FUN_00e06800_cls
+struct addCommand16_Class
 {
     int unk00;
     int unk04;
@@ -378,7 +378,7 @@ struct FUN_00e06800_cls
     void __thiscall Flush();
     void __thiscall hkpMoppCodeGenerator_addCommand16(char code, int param);
 };
-struct FUN_00e06880_cls
+struct addCommand24_Class
 {
     int unk00;
     int unk04;
@@ -389,7 +389,7 @@ struct FUN_00e06880_cls
     void __thiscall Flush();
     void __thiscall hkpMoppCodeGenerator_addCommand24(char code, int param);
 };
-struct FUN_00e069a0_cls
+struct addCommand32_Class
 {
     int unk00;
     int unk04;
@@ -400,11 +400,11 @@ struct FUN_00e069a0_cls
     void __thiscall Flush();
     void __thiscall hkpMoppCodeGenerator_addCommand32(char code, unsigned int param);
 };
-struct FUN_00e06490_cls
+struct resize_Class
 {
     void __thiscall GrowBuffer();
 };
-struct FUN_00e06a60_cls
+struct pad_Class
 {
     int unk00;
     int unk04;
@@ -414,7 +414,7 @@ struct FUN_00e06a60_cls
 
     void __thiscall hkpMoppCodeGenerator_pad(int size);
 };
-// FUN_00e06af0 - a small __thiscall member that fills in a result flag.
+// hkpMoppDefaultAssembler_shouldAssemble - a small __thiscall member that fills in a result flag.
 //
 // The original code is exactly:
 //     00e06af0  8b 44 24 08        mov eax, dword ptr [esp + 8]
@@ -432,7 +432,7 @@ struct FUN_00e06a60_cls
 //     00e06b16  c2 0c 00           ret 0ch
 //
 // so the member is
-//     char* FUN_00e06af0(char* out, Actor* actor, int* value)
+//     char* hkpMoppDefaultAssembler_shouldAssemble(char* out, Actor* actor, int* value)
 // and it returns the flag pointer it was given:
 //
 //   * if actor->unk08 is below 0x16 the flag is set to 1 unconditionally;
@@ -444,15 +444,15 @@ struct FUN_00e06a60_cls
 // plain assignments MSVC 2008 keeps the two stores as real branches
 // instead of folding them into a single conditional store.
 // The "actor" the first flag argument points at.
-struct FUN_00e06780_actor
+struct AppendChar_actor
 {
     int unk00;
     int unk04;
     int unk08;
 };
-// The class the member belongs to.  The unit's FUN_00e06780_class carries
+// The class the member belongs to.  The unit's AppendChar_Class carries
 // no data members, so the flag field lives in the derived stand-in.
-struct FUN_00e06780_owner : public FUN_00e06780_class
+struct AppendChar_owner : public AppendChar_Class
 {
     int unk00;
     int unk04;
@@ -461,7 +461,7 @@ struct FUN_00e06780_owner : public FUN_00e06780_class
     int unk10;
     int unk14;
     int unk18;  // +0x18
-    char* __thiscall hkpMoppDefaultAssembler_shouldAssemble(char* out, FUN_00e06780_actor* actor, int* value);
+    char* __thiscall hkpMoppDefaultAssembler_shouldAssemble(char* out, AppendChar_actor* actor, int* value);
 };
 struct Stream
 {
@@ -485,7 +485,7 @@ struct Stream
 
     void hkpMoppCodeGenerator_addCommand16(int code, int param);
 };
-struct FUN_00e06c40_class
+struct addDataOffset_Class
 {
     char pad[0x10];
     Stream* m_stream;
@@ -519,7 +519,7 @@ struct Pkt
     char unk0f;
     char m_b10;
 };
-class FUN_00e06cb0_cls
+class addRescale_Class
 {
   public:
     int unk00;
@@ -530,12 +530,12 @@ class FUN_00e06cb0_cls
 
     void __thiscall hkpMoppDefaultAssembler_addRescale(const Pkt* cmd);
 };
-extern char DAT_01000000;
-struct S_00e06e00_Item
+extern char HasCreatureFlagBit24;
+struct addTerminals_Item
 {
     int unk0;
 };
-struct S_00e06e00_Buf
+struct hkpMoppCodeGenerator_Buf
 {
     int unk0;
     int unk4;
@@ -547,7 +547,7 @@ struct S_00e06e00_Buf
     void hkpMoppCodeGenerator_addCommand24(int code, unsigned int param);
     void hkpMoppCodeGenerator_addCommand32(int code, unsigned int param);
 };
-struct S_00e06e00_A0
+struct hkpMoppDefaultAssembler_A0
 {
     int unk0;
     int unk4;
@@ -561,10 +561,10 @@ struct S_00e06e00_A0
     int unk24;
     int unk28;
     int unk2C;
-    S_00e06e00_Item* unk30[12];
+    addTerminals_Item* unk30[12];
     unsigned int* unk60;
 };
-struct S_00e06e00_A1
+struct hkpMoppDefaultAssembler_A1
 {
     int unk0;
     int unk4;
@@ -585,7 +585,7 @@ struct S_00e06e00_A1
     int unk40;
     int unk44[16];
 };
-struct S_00e06e00_A2
+struct hkpMoppDefaultAssembler_A2
 {
     int unk0;
     int unk4;
@@ -602,42 +602,42 @@ struct S_00e06e00_A2
     int unk30;
     unsigned int unk34;
 };
-struct S_00e06e00_Cls
+struct addTerminals_Class
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00e06e00_Buf* unk10;
-    int hkpMoppDefaultAssembler_addTerminals(S_00e06e00_A0* thisNode, S_00e06e00_A1* parentInfo, S_00e06e00_A2* currentInfo);
-    void WriteOp(int idx, S_00e06e00_Item* item);
+    hkpMoppCodeGenerator_Buf* unk10;
+    int hkpMoppDefaultAssembler_addTerminals(hkpMoppDefaultAssembler_A0* thisNode, hkpMoppDefaultAssembler_A1* parentInfo, hkpMoppDefaultAssembler_A2* currentInfo);
+    void WriteOp(int idx, addTerminals_Item* item);
 };
 extern const double g_thresholdA;
 extern const double g_thresholdB;
 int __stdcall ClassifyVec3Region(const NiPoint3* pVec);
-struct S_00e07070_Pair
+struct hkpMoppDefaultAssembler_Pair
 {
     int unk00;
     int unk04;
 };
-struct S_00e07070_Object
+struct recalcRescale_Class
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00e07070_Pair r[3];
+    hkpMoppDefaultAssembler_Pair r[3];
     int m_24;
     int v[3];
 };
-struct S_00e07070_Result
+struct hkpMoppDefaultAssembler_Result
 {
     char ok;
     int count;
     int q[3];
 };
-extern "C" int __stdcall hkpMoppDefaultAssembler_calcRescaleBits(S_00e07070_Object* parentInfo, S_00e07070_Object* currentInfo);
-void __stdcall hkpMoppDefaultAssembler_recalcRescale(S_00e07070_Object* parent, S_00e07070_Object* info, S_00e07070_Result* cmd);
-struct S_00e07680_Writer
+extern "C" int __stdcall hkpMoppDefaultAssembler_calcRescaleBits(recalcRescale_Class* parentInfo, recalcRescale_Class* currentInfo);
+void __stdcall hkpMoppDefaultAssembler_recalcRescale(recalcRescale_Class* parent, recalcRescale_Class* info, hkpMoppDefaultAssembler_Result* cmd);
+struct hkpMoppCodeGenerator_Writer
 {
     int unk0;
     int unk4;
@@ -654,13 +654,13 @@ struct S_00e07680_Writer
             GrowBuffer();
     }
 };
-struct S_00e07680
+struct hkpMoppDefaultAssembler_View
 {
     int unk0;
     int unk4;
     int unk8;
     int unkc;
-    S_00e07680_Writer* w;
+    hkpMoppCodeGenerator_Writer* w;
     void WriteOffsetDelta(int);
     void hkpMoppDefaultAssembler_addSplit(int pright, int pleft, int directionCode, int lpos, int rpos);
 };
@@ -712,7 +712,7 @@ struct Handler
     int __thiscall hkpMoppDefaultAssembler_assembleNonTerminalCommand(Entry*, Entry*, Entry*, char*);
 };
 extern int __cdecl hkMath_hkFloatToInt(float f);
-struct S_00e07da0_Bounds
+struct BuildRegion_Bounds
 {
     int unk0;
     char b4;
@@ -734,15 +734,15 @@ struct S_00e07da0_Bounds
 
     void AlignRanges();
 };
-struct S_00e07da0_Region : S_00e07da0_Bounds
+struct hkpMoppAssemblerNodeInfo_Region : BuildRegion_Bounds
 {
     int lo48[3];
     int hi54[3];
 
-    void BuildScaledRanges(struct S_00e07da0_Node* node, void* p);
+    void BuildScaledRanges(struct BuildRegion_Node* node, void* p);
     void hkpMoppAssemblerNodeInfo_updateExtents();
 };
-struct S_00e07da0_Result
+struct BuildRegion_Result
 {
     bool valid;
     int value;
@@ -750,7 +750,7 @@ struct S_00e07da0_Result
     int unkC;
     int unk10;
 };
-struct S_00e07da0_Info
+struct BuildRegion_Info
 {
     char b0;
     char b1;
@@ -761,7 +761,7 @@ struct S_00e07da0_Info
     int mins[3];  // 0x0C
     int maxs[3];  // 0x18
 };
-struct S_00e07da0_Node
+struct BuildRegion_Node
 {
     int unk0;
     char b4;
@@ -777,16 +777,16 @@ struct S_00e07da0_Node
     int unk28;
     int count2C;
     int offsets[2];        // 0x30
-    S_00e07da0_Info info;  // 0x38
+    BuildRegion_Info info;  // 0x38
     void* unk5C;
     void* unk60;
     int unk64;
     int unk68;
     int unk6C;
-    S_00e07da0_Node* child70;
-    S_00e07da0_Node* child74;
+    BuildRegion_Node* child70;
+    BuildRegion_Node* child74;
 };
-struct S_00e07da0_Tree
+struct hkpMoppDefaultAssembler_Tree
 {
     int unk0;
     int unk4;
@@ -811,16 +811,16 @@ struct S_00e07da0_Tree
     int unk50;
     float unk54;
 
-    void BuildRegion(S_00e07da0_Node* node, S_00e07da0_Region* parent, S_00e07da0_Region* region);
-    void hkpMoppDefaultAssembler_calcTermCut(S_00e07da0_Node* currentNode, S_00e07da0_Region* currentInfo);
-    void hkpMoppDefaultAssembler_recalcRescale(S_00e07da0_Region* parent, S_00e07da0_Region* info, S_00e07da0_Result* cmd);
+    void BuildRegion(BuildRegion_Node* node, hkpMoppAssemblerNodeInfo_Region* parent, hkpMoppAssemblerNodeInfo_Region* region);
+    void hkpMoppDefaultAssembler_calcTermCut(BuildRegion_Node* currentNode, hkpMoppAssemblerNodeInfo_Region* currentInfo);
+    void hkpMoppDefaultAssembler_recalcRescale(hkpMoppAssemblerNodeInfo_Region* parent, hkpMoppAssemblerNodeInfo_Region* info, BuildRegion_Result* cmd);
     int ClassifyVec3Region(void* p);
-    void hkpMoppDefaultAssembler_findPlanes(S_00e07da0_Node* node, S_00e07da0_Region* info, int* pleft, int* pright);
+    void hkpMoppDefaultAssembler_findPlanes(BuildRegion_Node* node, hkpMoppAssemblerNodeInfo_Region* info, int* pleft, int* pright);
 };
 struct BSAudio;
-extern int DAT_010ea5dc;
-extern int DAT_0102e388;
-struct FUN_00e09450_cls
+extern int hkpMoppDefaultAssembler_vtable;
+extern int hkBaseObject_vtable;
+struct DestroyAudioBuffer_Class
 {
     int m_vptr00;
     int unk04;
@@ -845,33 +845,33 @@ struct FUN_00e09450_cls
     void DestroyAudioBuffer();
 };
 int __cdecl hkMath_hkFloorToInt(float r);
-struct FUN_00e094a0_floatpair
+struct BuildScaledRanges_floatpair
 {
     float lo;
     float hi;
 };
-struct FUN_00e094a0_intpair
+struct BuildScaledRanges_intpair
 {
     int lo;
     int hi;
 };
-struct FUN_00e094a0_floatset
+struct BuildScaledRanges_floatset
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    FUN_00e094a0_floatpair pairs[3];
+    BuildScaledRanges_floatpair pairs[3];
 };
-struct FUN_00e094a0_cls
+struct BuildScaledRanges_Class
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    FUN_00e094a0_intpair m_0c[3];
+    BuildScaledRanges_intpair m_0c[3];
 
-    void BuildScaledRanges(FUN_00e094a0_floatset* a1, float* a2);
+    void BuildScaledRanges(BuildScaledRanges_floatset* a1, float* a2);
 };
-// FUN_00e09540 - compute the level of an object from its bounding box.
+// updateExtents - compute the level of an object from its bounding box.
 //
 // this : the object
 //   +0x08 : the resulting level (a byte-sized value in the original)
@@ -880,7 +880,7 @@ struct FUN_00e094a0_cls
 // The largest of the three axis extents is taken, the number of bits it
 // needs is counted and the level is derived from that; the result is
 // clamped to 0x18.
-struct FUN_00e09540_Self
+struct hkpMoppAssemblerNodeInfo_View
 {
     void* unk00;
     int unk04;
@@ -893,7 +893,7 @@ struct FUN_00e09540_Self
     int unk20;  // z max
     void hkpMoppAssemblerNodeInfo_updateExtents();
 };
-class FUN_00e095d0_cls
+class hkpMoppAssemblerNodeInfo
 {
   public:
     unsigned int m_00;
@@ -918,7 +918,7 @@ class FUN_00e095d0_cls
     unsigned int unk40;
     unsigned int unk44;
 
-    FUN_00e095d0_cls* __thiscall hkpMoppAssemblerNodeInfo_ctor(FUN_00e095d0_cls* parentInfo, unsigned int node, unsigned int codeInfo);
+    hkpMoppAssemblerNodeInfo* __thiscall hkpMoppAssemblerNodeInfo_ctor(hkpMoppAssemblerNodeInfo* parentInfo, unsigned int node, unsigned int codeInfo);
     void __thiscall CopyOffsets(unsigned int a);
     void __thiscall BuildScaledRanges(unsigned int a, unsigned int b);
     void __thiscall hkpMoppAssemblerNodeInfo_updateExtents();
@@ -942,17 +942,17 @@ class E6BC0Encoder
 
     void WriteOp(int iOpcode, int iValue);
 };
-struct FUN_00e06ed0_Class
+struct WriteOffsetDelta_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S_00e06e00_Buf* m_pStreamWriter;
+    hkpMoppCodeGenerator_Buf* m_pStreamWriter;
     void WriteOffsetDelta(int iTarget);
 };
 extern int __cdecl hkMath_hkFloatToInt(float f);
-struct Node07400
+struct hkpMoppDefaultAssembler_Nod
 {
     int unk00;
     char b04;
@@ -993,7 +993,7 @@ template <class T> inline T Max07400(T a, T b)
 {
     return a > b ? a : b;
 }
-struct Tree07400
+struct hkpMoppDefaultAssembler_Tre
 {
     int unk00[15];
     float m_fScale;
@@ -1002,7 +1002,7 @@ struct Tree07400
     int unk5C;
     float m_afMaxCount[3];
 
-    void hkpMoppDefaultAssembler_calcTermCut(Node07400* currentNode, Region07400* currentInfo);
+    void hkpMoppDefaultAssembler_calcTermCut(hkpMoppDefaultAssembler_Nod* currentNode, Region07400* currentInfo);
 };
 struct Arg1Flags
 {
@@ -1037,7 +1037,7 @@ inline void EmitByte(BufWriter* w, unsigned char v)
         w->Flush();
     }
 }
-struct FUN_00e07550_cls
+struct addCut_Class
 {
     int unk00;
     int unk04;
@@ -1140,17 +1140,17 @@ struct MyTree
     float f60[3];
 
     int __thiscall hkpMoppDefaultAssembler_calcRescaleBits(KdCtx* parentInfo, KdCtx* currentInfo);
-    void __thiscall hkpMoppDefaultAssembler_recalcRescale(KdCtx* parent, KdCtx* info, S_00e07070_Result* cmd);
+    void __thiscall hkpMoppDefaultAssembler_recalcRescale(KdCtx* parent, KdCtx* info, hkpMoppDefaultAssembler_Result* cmd);
     int __thiscall hkpMoppDefaultAssembler_preCalcScale(KdNode* currentNode, KdCtx* parentInfo, KdCtx* currentInfo);
 };
 #include <xmmintrin.h>
 extern double _gModifierZero;
-struct FUN_00e07b90_bounds
+struct hkpMoppDefaultAssembler_getScaleInfo_bounds
 {
     float unk00, unk04, unk08, minimumX, maximumX, minimumY, maximumY, minimumZ, maximumZ;
 };
-void __stdcall hkpMoppDefaultAssembler_getScaleInfo(const FUN_00e07b90_bounds* bounds, hkVector4* result);
-struct S_00e07d60_Info
+void __stdcall hkpMoppDefaultAssembler_getScaleInfo(const hkpMoppDefaultAssembler_getScaleInfo_bounds* bounds, hkVector4* result);
+struct updateParams_Info
 {
     float x;
     float y;
@@ -1159,7 +1159,7 @@ struct S_00e07d60_Info
     int i;
     char b;
 };
-struct S_00e07d60
+struct updateParams_Class
 {
     int unk00;
     int unk04;
@@ -1187,7 +1187,7 @@ struct S_00e07d60
     __m128 v;
     int i;
     char b;
-    void UpdateFields_00e07d60(const S_00e07d60_Info& info);
+    void updateParams(const updateParams_Info& info);
 };
 namespace e083 {
 struct Alloc;
@@ -1251,7 +1251,7 @@ struct BvFixup
     int offset;
     int value;
 };
-struct FUN_00e065f0
+struct hkpMoppCodeGenerator_View
 {
     void* m_ppVirtualMethodTable;
     unsigned short m_usMemSizeAndFlags;
@@ -1263,18 +1263,18 @@ struct FUN_00e065f0
 
     void hkpMoppCodeGenerator_pad(int);
     void nullsub_26();
-    FUN_00e065f0(unsigned int size) throw();
+    hkpMoppCodeGenerator_View(unsigned int size) throw();
     void hkpMoppCodeGenerator_dtor();
     void* operator new(unsigned int n)
     {
-        FUN_00e065f0* p = static_cast<FUN_00e065f0*>(((BvAllocator*)hkMemoryRouter::getInstance().m_heap)->AllocateMemoryBlock(n));
+        hkpMoppCodeGenerator_View* p = static_cast<hkpMoppCodeGenerator_View*>(((BvAllocator*)hkMemoryRouter::getInstance().m_heap)->AllocateMemoryBlock(n));
         p->m_usMemSizeAndFlags = (unsigned short)n;
         return p;
     }
 };
 struct WriterEntry
 {
-    FUN_00e065f0* m_pStreamWriter;
+    hkpMoppCodeGenerator_View* m_pStreamWriter;
     unsigned int m_iOwnerObjectOffset;
 };
 struct BvReferenceConverter
@@ -1344,7 +1344,7 @@ struct BvRange
     int unk0c;
     int unk10;
 };
-void __stdcall hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(struct BvNode* currentNode, FUN_00e095d0_cls* parentInfo, FUN_00e095d0_cls* currentInfo);
+void __stdcall hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(struct BvNode* currentNode, hkpMoppAssemblerNodeInfo* parentInfo, hkpMoppAssemblerNodeInfo* currentInfo);
 void* __cdecl hkString_memCpy(void*, const void*, int);
 // src: HAVOK_LIB 0x00e08320
 static void copyJumpCommandInfo(hkArrayBase<BvFixup>* newCommands, hkArrayBase<BvFixup>* originalCommands, int offset)
@@ -1360,14 +1360,14 @@ static void copyJumpCommandInfo(hkArrayBase<BvFixup>* newCommands, hkArrayBase<B
         out->offset = originalCommands->m_data[i].offset + offset;
     }
 }
-static int copyCodeAndEmbedTerminals(BvTree* chunkInfo, FUN_00e065f0* codeWithTerminals, hkArrayBase<int>* codeWithoutTerminals, FUN_00e065f0* terminals);
+static int copyCodeAndEmbedTerminals(BvTree* chunkInfo, hkpMoppCodeGenerator_View* codeWithTerminals, hkArrayBase<int>* codeWithoutTerminals, hkpMoppCodeGenerator_View* terminals);
 struct BvBuilder
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    FUN_00e065f0* m_pStreamWriter;
+    hkpMoppCodeGenerator_View* m_pStreamWriter;
     BvTree* m_iValueAt40;
     int unk18;
     int unk1c;
@@ -1379,9 +1379,9 @@ struct BvBuilder
 
     void hkpMoppDefaultAssembler_addDataOffset(int offset, int numTerminals);
     void hkpMoppDefaultAssembler_assembleJumpChunkCommand(BvNode* currentNode);
-    void hkpMoppDefaultAssembler_initTopDown(BvNode* currentNode, FUN_00e095d0_cls* parentInfo, FUN_00e095d0_cls* currentInfo, BvRange* rescaleCommandInfo);
-    void hkpMoppDefaultAssembler_assembleNonTerminalCommand(BvNode* currentNode, FUN_00e095d0_cls* parentInfo, FUN_00e095d0_cls* currentInfo, BvRange* rescaleCommandInfo);
-    void hkpMoppDefaultAssembler_assembleSubNodeIntoChunks(BvNode* currentNode, FUN_00e095d0_cls* parentInfo, FUN_00e095d0_cls* currentInfo, int chunkId, hkArrayBase<int>* terminalsOut);
+    void hkpMoppDefaultAssembler_initTopDown(BvNode* currentNode, hkpMoppAssemblerNodeInfo* parentInfo, hkpMoppAssemblerNodeInfo* currentInfo, BvRange* rescaleCommandInfo);
+    void hkpMoppDefaultAssembler_assembleNonTerminalCommand(BvNode* currentNode, hkpMoppAssemblerNodeInfo* parentInfo, hkpMoppAssemblerNodeInfo* currentInfo, BvRange* rescaleCommandInfo);
+    void hkpMoppDefaultAssembler_assembleSubNodeIntoChunks(BvNode* currentNode, hkpMoppAssemblerNodeInfo* parentInfo, hkpMoppAssemblerNodeInfo* currentInfo, int chunkId, hkArrayBase<int>* terminalsOut);
 };
 inline void* operator new(unsigned int, void* p)
 {
@@ -1526,11 +1526,11 @@ struct P154Tree
     }
     int hkpMoppDefaultAssembler_calcChunkPoints(P154Node*, P154Region*, P154Region*, P154Array*);
 };
-struct CodeCopySource : FUN_00e065f0
+struct CodeCopySource : hkpMoppCodeGenerator_View
 {
 };
-static int copyCodeAndEmbedTerminals(BvTree* chunkInfo, CodeCopySource* codeWithTerminals, hkArrayBase<int>* codeWithoutTerminals, FUN_00e065f0* terminals);
-int copy_code_caller(BvTree* tree, CodeCopySource* source, hkArrayBase<int>* refs, FUN_00e065f0* destination);
+static int copyCodeAndEmbedTerminals(BvTree* chunkInfo, CodeCopySource* codeWithTerminals, hkArrayBase<int>* codeWithoutTerminals, hkpMoppCodeGenerator_View* terminals);
+int copy_code_caller(BvTree* tree, CodeCopySource* source, hkArrayBase<int>* refs, hkpMoppCodeGenerator_View* destination);
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 struct ObjectWriter
 {
@@ -1543,17 +1543,17 @@ struct ObjectWriter
     int unk18;
     int unk1c;
 
-    void FUN_00e065f0(int size) throw();
+    void hkpMoppCodeGenerator_View(int size) throw();
     ObjectWriter(int size) throw()
     {
-        FUN_00e065f0(size);
+        hkpMoppCodeGenerator_View(size);
     }
     void hkpMoppCodeGenerator_dtor() throw();
     ~ObjectWriter() throw()
     {
         hkpMoppCodeGenerator_dtor();
     }
-    void FUN_00c90510() throw();
+    void hkReferencedObject_addReference() throw();
 };
 struct HelperEntry
 {
@@ -1632,8 +1632,8 @@ struct __declspec(align(8)) MyBounds
     int unk40;
     int unk44;
 
-    void BuildScaledRanges(S_00e07da0_Node* node, void* p) throw();
-    void CopyOffsets(S_00e07da0_Node* node) throw();
+    void BuildScaledRanges(BuildRegion_Node* node, void* p) throw();
+    void CopyOffsets(BuildRegion_Node* node) throw();
     void hkpMoppAssemblerNodeInfo_updateExtents() throw();
 };
 struct __declspec(align(8)) MyRegion : public MyBounds
@@ -1645,20 +1645,20 @@ struct __declspec(align(8)) MyRegion : public MyBounds
     int hi54_1;
     int hi54_2;
 
-    void CopyOffsets(S_00e07da0_Node* node) throw();
-    void BuildScaledRanges(S_00e07da0_Node* node, void* p) throw();
+    void CopyOffsets(BuildRegion_Node* node) throw();
+    void BuildScaledRanges(BuildRegion_Node* node, void* p) throw();
     void hkpMoppAssemblerNodeInfo_updateExtents() throw();
-    void hkpMoppAssemblerNodeInfo_ctor(MyBounds* parentInfo, S_00e07da0_Node* node, void* codeInfo) throw();
+    void hkpMoppAssemblerNodeInfo_ctor(MyBounds* parentInfo, BuildRegion_Node* node, void* codeInfo) throw();
 };
 extern "C" void __cdecl copyCodeAndEmbedTerminals(AssemblerHelper*, ObjectWriter*, void*) throw();
-struct Tree : public FUN_00e09640_class
+struct Tree : public hkBaseObject_View
 {
     virtual void vf04() throw();
     virtual void vf08() throw();
     virtual void vf0c() throw();
     virtual void vf10() throw();
-    virtual void hkpMoppDefaultAssembler_assemble(S_00e07da0_Node* rootNode, int mgr, int minAssembledElems);
-    virtual void vf18(S_00e07da0_Node* node, void* p) throw();
+    virtual void hkpMoppDefaultAssembler_assemble(BuildRegion_Node* rootNode, int mgr, int minAssembledElems);
+    virtual void vf18(BuildRegion_Node* node, void* p) throw();
 
     int unk08;
     int unkC;
@@ -1688,18 +1688,18 @@ struct Tree : public FUN_00e09640_class
     int unk6c;
     int unk70;
 
-    void hkpMoppDefaultAssembler_preCalcScale(S_00e07da0_Node* currentNode, MyBounds* parentInfo, MyRegion* currentInfo) throw();
-    void BuildRegion(S_00e07da0_Node* node, MyRegion* r1, MyRegion* r2) throw();
-    void OptimizeTree(S_00e07da0_Node* node, MyBounds* b1, MyBounds* b2) throw();
-    void hkpMoppDefaultAssembler_calcChunkPoints(S_00e07da0_Node* currentNode, MyBounds* parentInfo, MyRegion* currentInfo, void* terminalsOut) throw();
-    void hkpMoppDefaultAssembler_calcTerminalIdsForChunks(S_00e07da0_Node* currentNode, int chunkId, int currentId) throw();
-    void hkpMoppDefaultAssembler_assembleSubNodeIntoChunks(S_00e07da0_Node* currentNode, MyBounds* parentInfo, MyBounds* currentInfo, int chunkId, void* terminalsOut) throw();
+    void hkpMoppDefaultAssembler_preCalcScale(BuildRegion_Node* currentNode, MyBounds* parentInfo, MyRegion* currentInfo) throw();
+    void BuildRegion(BuildRegion_Node* node, MyRegion* r1, MyRegion* r2) throw();
+    void OptimizeTree(BuildRegion_Node* node, MyBounds* b1, MyBounds* b2) throw();
+    void hkpMoppDefaultAssembler_calcChunkPoints(BuildRegion_Node* currentNode, MyBounds* parentInfo, MyRegion* currentInfo, void* terminalsOut) throw();
+    void hkpMoppDefaultAssembler_calcTerminalIdsForChunks(BuildRegion_Node* currentNode, int chunkId, int currentId) throw();
+    void hkpMoppDefaultAssembler_assembleSubNodeIntoChunks(BuildRegion_Node* currentNode, MyBounds* parentInfo, MyBounds* currentInfo, int chunkId, void* terminalsOut) throw();
     void hkpMoppDefaultAssembler_addDataOffset(int offset, int numTerminals) throw();
 };
-typedef void(__thiscall* Vf18Fn)(Tree*, S_00e07da0_Node*, void*) throw();
+typedef void(__thiscall* Vf18Fn)(Tree*, BuildRegion_Node*, void*) throw();
 
 namespace E078Intrinsics {
-// Exe 0x00e07880 FUN_00e07880: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e07880 findPlanes: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -1792,7 +1792,7 @@ union hkVector4Copy
 hkReal hkMath_hkFloor(hkReal f);
 int hkMath_hkFloatToInt(hkReal f);
 int hkMath_hkFloorToInt(hkReal r);
-extern "C" const double DAT_010ea5c0;
+extern "C" const double kMoppPlaneStretch;
 
 struct QuantNode
 {
@@ -1878,7 +1878,7 @@ static __forceinline int clampIndex(int i)
 }
 
 // @fnv 0x00e07880
-// src: XBOX_PDB 0x00e07880
+// src: XBOX_RETAIL_PDB 0x00e07880
 // pdb: hkpMoppDefaultAssembler::findPlanes | hkpMoppDefaultAssembler.obj | retail, upstream name already matches, high
 // pdb params: node, info, pleft, pright
 // pdb locals: sInv
@@ -1947,7 +1947,7 @@ void KdQuantizer::hkpMoppDefaultAssembler_findPlanes(const QuantNode* node, cons
     }
     else if (numNonZero == 3)
     {
-        stretch = DAT_010ea5c0;
+        stretch = kMoppPlaneStretch;
         norm = 0.3333333432674408;
     }
 

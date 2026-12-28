@@ -129,6 +129,7 @@ class hkpWorldRayCaster
 };
 
 // @fnv 0x00cbf710
+// src: XBOX_RETAIL_PDB 0x00cbf710
 // pdb: hkpWorldRayCaster::addBroadPhaseHandle | hkpWorldRayCaster.obj | retail, vtable slot, high
 // pdb params: broadPhaseHandle, castIndex
 float hkpWorldRayCaster::CastRay(const hkpTypedBroadPhaseHandle* broadPhaseHandle, int castIndex)

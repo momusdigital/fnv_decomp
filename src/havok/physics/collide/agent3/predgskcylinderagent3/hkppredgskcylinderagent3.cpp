@@ -64,7 +64,7 @@ struct Manager
 
 extern "C" Manager* __cdecl hkMemoryRouter_getInstance();
 extern "C" void __cdecl hkPredGskAgent3_sepNormal(void*, void*, void*, void*);
-extern double DAT_010cf218;
+extern double kDouble_0p002;
 
 struct Node
 {
@@ -145,7 +145,7 @@ struct __declspec(align(16)) LocalSource
     void CopyBase(LocalSource* src);
 };
 
-// Copies the source, wraps flagged slots in new nodes, runs the flags init and FUN_00d41930, restores old objects, and returns result.val.
+// Copies the source, wraps flagged slots in new nodes, runs the flags init and sepNormal, restores old objects, and returns result.val.
 // @fnv 0x00d40be0
 // pdb: separatingDistanceUsingCapsuleRepresentations | hkpPredGskCylinderAgent3.obj | retail, object-file run extension, low
 // pdb params: input, entry, agentData
@@ -190,7 +190,7 @@ float __cdecl ComputeExtendedResult(LocalSource* source, void* apArg, FNVFlags* 
             Node* node = pManager->allocator->allocate(0x40);
             node->unk04 = 0x40;
             float v = record->unk10;
-            float val = (v + record->GetVal()) + DAT_010cf218;
+            float val = (v + record->GetVal()) + kDouble_0p002;
             node = node->Init((char*)record + 0x20, (char*)record + 0x30, val);
             if (pTempObject)
             {
@@ -281,11 +281,11 @@ void D40AF0Caller(D40AF0State* s, D40AF0Mask* m)
     convertCylinderCacheToCapsuleCache(s, m);
 }
 
-void __fastcall FUN_00c905b0(void* selfVal);
+void __fastcall hkReferencedObject_removeReference(void* selfVal);
 
-// For k in 0..1, if vals[k] is non-null, calls FUN_00c905b0 on **slots[k] and then stores vals[k] into *slots[k].
+// For k in 0..1, if vals[k] is non-null, calls hkReferencedObject_removeReference on **slots[k] and then stores vals[k] into *slots[k].
 // @fnv 0x00d409d0
-// src: HAVOK_LIB 0x00d409d0
+// src: XBOX_RETAIL_PDB 0x00d409d0
 // pdb: restoreOriginalShapesInCdBodies | hkpPredGskCylinderAgent3.obj | retail, upstream name already matches, high
 // pdb params: cdBodies, originalCdBodies
 static __declspec(noinline) void restoreOriginalShapesInCdBodies(void** cdBodies, void** originalCdBodies)
@@ -295,18 +295,18 @@ static __declspec(noinline) void restoreOriginalShapesInCdBodies(void** cdBodies
         if (cdBodies[k] != 0)
         {
             void* obj = originalCdBodies[k];
-            FUN_00c905b0(*(void**)*(void**)obj);
+            hkReferencedObject_removeReference(*(void**)*(void**)obj);
             *(void**)originalCdBodies[k] = cdBodies[k];
         }
     }
 }
 
-void** volatile g_d409d0_vals;
-void** volatile g_d409d0_slots;
+void** volatile restoreOriginalShapesInCdBodies_vals;
+void** volatile restoreOriginalShapesInCdBodies_slots;
 
 void d409d0_probe_caller(void)
 {
-    restoreOriginalShapesInCdBodies(g_d409d0_vals, g_d409d0_slots);
+    restoreOriginalShapesInCdBodies(restoreOriginalShapesInCdBodies_vals, restoreOriginalShapesInCdBodies_slots);
 }
 
 inline void* operator new(unsigned int, void* p) throw()
@@ -345,7 +345,7 @@ struct D40A10Shape
     float unk34;
     float unk38;
     float unk3c;
-    float FUN_00d571a0();
+    float GetVal();
 };
 
 struct D40A10Node
@@ -355,7 +355,7 @@ struct D40A10Node
     short unk06;
     int unk08;
     int unk0c;
-    D40A10Node* FUN_00d22590(float* vertexA, float* vertexB, float val);
+    D40A10Node* hkpCapsuleShape_Class(float* vertexA, float* vertexB, float val);
 };
 
 struct D40A10Entry
@@ -372,9 +372,9 @@ struct D40A10Entry
     }
 };
 
-// For i in 0..1: if a[i] is set, builds a node via FUN_00d22590 into out[i], saves the object's old record in b[i] and replaces it with out[i]; else b[i] = 0.
+// For i in 0..1: if a[i] is set, builds a node via hkpCapsuleShape_Class into out[i], saves the object's old record in b[i] and replaces it with out[i]; else b[i] = 0.
 // @fnv 0x00d40a10
-// src: HAVOK_LIB 0x00d40a10
+// src: XBOX_RETAIL_PDB 0x00d40a10
 // pdb: replaceCylindersWithCapsulesInCdBodies | hkpPredGskCylinderAgent3.obj | retail, upstream name already matches, high
 // pdb params: cdBodies, isReplacedWithCapsule, temporaryCdBodies, originalCdBodies
 static __declspec(noinline) void replaceCylindersWithCapsulesInCdBodies(int* cdBodies, FNVTypeRecord** isReplacedWithCapsule, FNVObject** temporaryCdBodies,
@@ -390,8 +390,8 @@ static __declspec(noinline) void replaceCylindersWithCapsulesInCdBodies(int* cdB
             D40A10Node* node = (D40A10Node*)((D40A10Holder*)hkMemoryRouter_getInstance())->heap().allocate(0x40);
             node->unk04 = 0x40;
             float t = shape->unk10;
-            float val = t + shape->FUN_00d571a0() + DAT_010cf218;
-            D40A10Node* pResult = node->FUN_00d22590(&shape->unk20, &shape->unk30, val);
+            float val = t + shape->GetVal() + kDouble_0p002;
+            D40A10Node* pResult = node->hkpCapsuleShape_Class(&shape->unk20, &shape->unk30, val);
             new (dst) D40A10Entry(list[i]->record, list[i]->record->unknown8);
             dst->m_node = pResult;
             dst->m_uiEdgeIndex = -1;

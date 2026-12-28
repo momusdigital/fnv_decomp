@@ -154,7 +154,7 @@ struct FNVCuboid
         return v;
     }
 };
-struct FUN_00a693e0
+struct DestroyBaseCuller_Class
 {
     unsigned vptr, flags;
     void* visible;
@@ -162,17 +162,17 @@ struct FUN_00a693e0
     float left, right, top, bottom, nearDist, farDist;
     unsigned ortho;
     FNVPlaneArray poly;
-    ~FUN_00a693e0();
+    ~DestroyBaseCuller_Class();
 };
-struct FUN_00a69400 : FUN_00a693e0
+struct NiCullingProcess_View : DestroyBaseCuller_Class
 {
-    FUN_00a69400(void*);
-    ~FUN_00a69400()
+    NiCullingProcess_View(void*);
+    ~NiCullingProcess_View()
     {}
     void NiCullingProcess_SetFrustum(void*);
 };
 // @fnv 0x00b9c020
-// src: COMMUNITY 0x00b9c020
+// src: XBOX_RETAIL_PDB 0x00b9c020
 // pdb: ShadowSceneLight::FrustumFrustumIntersection | ShadowSceneLight.obj | retail, upstream name already matches, high
 // pdb params: apCamera1, apCamera2
 // pdb locals: U, kcullproc, pfrustpoints, R, kconnection, kFrust1Points, V, kcamera1Planes, pfrustplanes, P, kFrust2Points, kcamera2Planes, frad, ifrust, ipt, binside, ipl, iside, ied, b, a, aside, bside, t ...
@@ -201,7 +201,7 @@ unsigned char __stdcall ShadowSceneLight_FrustumFrustumIntersection(FNVCuboid* a
     vertsB[2] = pos + farDist * forward + farDist * up - farDist * right;
     vertsB[3] = pos + farDist * forward - farDist * up + farDist * right;
     vertsB[4] = pos + farDist * forward - farDist * up - farDist * right;
-    FUN_00a69400 scratch(0);
+    NiCullingProcess_View scratch(0);
     scratch.camera = apCamera1;
     scratch.NiCullingProcess_SetFrustum(&apCamera1->fdc);
     first = scratch.poly;

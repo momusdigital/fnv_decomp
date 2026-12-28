@@ -11,7 +11,7 @@
 
 NiBlendInterpolator* __fastcall ConstructBlendInterpolator(NiBlendInterpolator*, int, int, float, int);
 // @fnv 0x00a57750
-// src: XBOX_PDB 0x00a57750
+// src: XBOX_DEBUG_PDB 0x00a57750
 // pdb: NiBoolInterpController::CreateBlendInterpolator | NiBoolInterpController.obj | debug, upstream name already matches, high
 // pdb params: usIndex, bManagerControlled, bAccumulateAnimations, fWeightThreshold, ucArraySize
 NiBlendInterpolator* __stdcall NiBoolInterpController_CreateBlendInterpolator(int usIndex, int bManagerControlled, int bAccumulateAnimations, float fWeightThreshold, int ucArraySize)
@@ -22,18 +22,18 @@ NiBlendInterpolator* __stdcall NiBoolInterpController_CreateBlendInterpolator(in
     return 0;
 }
 
-extern char const* const g_011f3f08_arg1;
-void __stdcall FUN_00a390a0(StrArr*);
+extern char const* const g_kNiBoolInterpControllerRTTI_arg1;
+void __stdcall NiSingleInterpController_GetViewerStrings(StrArr*);
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
-// Appends the string returned by FUN_00a7d330(g_011f3f08_arg1) to the StrArr at index e, growing it by the value at offset 14 plus e when e >= c.
+// Appends the string returned by NiGetViewerString(g_kNiBoolInterpControllerRTTI_arg1) to the StrArr at index e, growing it by the value at offset 14 plus e when e >= c.
 // @fnv 0x00a57800
-// src: XBOX_PDB 0x00a57800
+// src: XBOX_RETAIL_PDB 0x00a57800
 // pdb: NiBoolInterpController::GetViewerStrings | NiBoolInterpController.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiBoolInterpController_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a390a0(pkStrings);
-    char* pString = NiViewerStrings_NiGetViewerString_Title(g_011f3f08_arg1);
+    NiSingleInterpController_GetViewerStrings(pkStrings);
+    char* pString = NiViewerStrings_NiGetViewerString_Title(g_kNiBoolInterpControllerRTTI_arg1);
     unsigned int e = pkStrings->m_usSize;
     unsigned int c = pkStrings->m_usMaxSize;
     if (e >= c)
@@ -41,7 +41,7 @@ void __stdcall NiBoolInterpController_GetViewerStrings(StrArr* pkStrings)
     pkStrings->SetAt(e, pString);
 }
 
-extern unsigned int DAT_011f404c;
+extern unsigned int g_kBoolInterpolatorRTTI;
 // Casts pkInterp to a NiBoolInterpolator, reads the pose value and passes it to the interpolator's setter.
 // @fnv 0x00a577c0
 // pdb: NiBoolInterpController::SynchronizePoseInterpolator | NiBoolInterpController.obj | retail, object-file run extension, low
@@ -54,12 +54,13 @@ void NiBoolInterpController::SetBoolInterpolatorValue(NiInterpolator* pkInterp, 
     if (pkInterp == 0)
         pkBoolInterp = 0;
     else
-        pkBoolInterp = (NiBoolInterpolator*)pkInterp->DynamicCast((const NiRTTI*)&DAT_011f404c);
+        pkBoolInterp = (NiBoolInterpolator*)pkInterp->DynamicCast((const NiRTTI*)&g_kBoolInterpolatorRTTI);
     GetPoseValue(bPoseValue);
     pkBoolInterp->SetPoseValue(bPoseValue);
 }
 
 // @fnv 0x00a57710
+// src: XBOX_RETAIL_PDB 0x00a57710
 // pdb: NiFloatInterpController::`scalar deleting destructor' | NiFloatInterpController.obj | debug, object-file run extension, low
 NiInterpolator* NiBoolInterpController::GetInterpolatorAtIndex(unsigned short usIndex)
 {
@@ -69,6 +70,7 @@ NiInterpolator* NiBoolInterpController::GetInterpolatorAtIndex(unsigned short us
 }
 
 // @fnv 0x00a57c10
+// src: XBOX_DEBUG_PDB 0x00a57c10
 // pdb: NiBoolInterpController::IsEqual | NiBoolInterpController.obj | debug, upstream name already matches, high
 // pdb params: pkObject
 bool NiBoolInterpController::IsEqual(NiObject* pkObject) const

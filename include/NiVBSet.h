@@ -9,7 +9,7 @@ public:
     unsigned int unk00;
     NiVBBlock** m_pData;
 
-    void FUN_00a93c50(unsigned int);
+    void RemoveAt(unsigned int);
 };
 
 // pdb: class NiVBSet, size 0x34 (here 0x24), 10 members

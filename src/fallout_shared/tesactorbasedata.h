@@ -101,6 +101,7 @@ FNV_STATIC_ASSERT(sizeof(ActorBaseAttributes) == 24);
 FNV_STATIC_ASSERT(sizeof(TESActorBaseData) == 52);
 
 // @fnv 0x0047c7d0
+// src: XBOX_DEBUG_PDB 0x0047c7d0
 // pdb: TESActorBaseData::GetIsGhost | TESActorBaseData.obj | debug, upstream name already matches, high
 bool TESActorBaseData::GetIsGhost() const
 {
@@ -108,6 +109,7 @@ bool TESActorBaseData::GetIsGhost() const
 }
 
 // @fnv 0x0047c7f0
+// src: XBOX_DEBUG_PDB 0x0047c7f0
 // pdb: TESActorBaseData::GetInvulnerable | TESActorBaseData.obj | debug, vtable slot, medium
 bool TESActorBaseData::GetIsInvulnerable() const
 {
@@ -121,6 +123,7 @@ bool TESActorBaseData::GetNoKnockdowns() const
 }
 
 // @fnv 0x0047c830
+// src: XBOX_DEBUG_PDB 0x0047c830
 // pdb: TESActorBaseData::GetAutoCalcServiceFlags | TESActorBaseData.obj | debug, vtable slot, medium
 bool TESActorBaseData::GetNoHeadTracking() const
 {

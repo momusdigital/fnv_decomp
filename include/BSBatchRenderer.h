@@ -34,9 +34,9 @@ public:
 
     __declspec(noinline) ~NiTPointerList_BSBatchRenderer__GeometryGroup___()
     {
-        FUN_00b71300();
+        ClearLights_00b71300();
     }
-    void FUN_00b71300();
+    void ClearLights_00b71300();
 
     NiTListItem_BSBatchRenderer__GeometryGroup___* m_pkHead;
     NiTListItem_BSBatchRenderer__GeometryGroup___* m_pkTail;
@@ -77,7 +77,7 @@ public:
     bool FindPassBucket(unsigned int&, int&, bool&);
     bool FindOrCreateGroupBucket(unsigned int&, int&);
     void ReleaseGeometryGroups();
-    void FUN_00b99730();
+    void RemoveHead();
     void ClearAllGroups(int);
     void UpdateVisibility(int idx, Cam_af60* cam, bool flag, float maxDist);
 };

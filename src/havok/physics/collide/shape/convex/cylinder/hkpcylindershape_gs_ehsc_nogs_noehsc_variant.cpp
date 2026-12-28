@@ -7,10 +7,10 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "../../../../../../../include/hkpCylinderShape.h"
 int __cdecl hkpCylinderShape_ReturnConstant_0x12();
-extern char DAT_01268940[];
+extern char hkpConvexShapeClass[];
 void __cdecl hkReferencedObject_calcContentStatistics(void* collector, const char* cls);
 void __cdecl hkpCylinderShape_calcContentStatistics(void* item, const char*);
-struct C00d573e0 {
+struct SetValue_Class {
     char  pad00[0x10];
     volatile float f10;
     float f14;
@@ -21,46 +21,46 @@ struct C00d573e0 {
     void SetValue(float v);
 };
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
-extern char DAT_010305a8;
-extern char DAT_010d0f1c;
-extern float DAT_011b5be8;
+extern char hkpShape_vtable;
+extern char hkpCylinderShape_vtable;
+extern float g_fCylinderShapeBias;
 // src: HAVOK_LIB 0x00d571d0
 static __declspec(noinline) float minValueRoundedUpTo1()
 {
     return 0.0f;
 }
-struct S00d57b20_Obj {
+struct getVtablehkpCylinderShape_Class {
     void* unk00;
     int unk04;
     int unk08;
     int unk0C;
 
-    S00d57b20_Obj* __thiscall hkpCylinderShape_hkpCylinderShape_00d57b20(int condition);
+    getVtablehkpCylinderShape_Class* __thiscall getVtablehkpCylinderShape(int condition);
 };
 
 #include <xmmintrin.h>
-namespace fnv_00d57aa0 {
-extern int DAT_010d0f1c;
-extern float DAT_011b5be8;
-extern float DAT_01030ff0;
+namespace fnv_hkpCylinderShape_hkpCylinderShape {
+extern int hkpCylinderShape_vtable;
+extern float g_fCylinderShapeBias;
+extern float kFloat_0p8_01030ff0;
 
 // src: HAVOK_LIB 0x00d571d0
 static __declspec(noinline) float minValueRoundedUpTo1()
 {
-    return DAT_01030ff0;
+    return kFloat_0p8_01030ff0;
 }
 
 static __declspec(noinline) void __stdcall SetValue(float value)
 {
-    DAT_011b5be8 = value;
+    g_fCylinderShapeBias = value;
 }
 
 static __declspec(noinline) void InitPerpendiculars()
 {
-    DAT_011b5be8 = DAT_01030ff0;
+    g_fCylinderShapeBias = kFloat_0p8_01030ff0;
 }
 
-struct S00d57aa0_Obj {
+struct hkpCylinderShape_hkpCylinderShape_Class {
     void* vft;
     short unk04;
     short unk06;
@@ -91,7 +91,7 @@ struct S00d57aa0_Obj {
 // src: XBOX_PDB 0x00d57aa0
 // pdb: hkpCylinderShape::hkpCylinderShape | hkpCylinderShape.obj | retail, object-file run extension, low
 // pdb params: flag
-void* __thiscall S00d57aa0_Obj::hkpCylinderShape_hkpCylinderShape(
+void* __thiscall hkpCylinderShape_hkpCylinderShape_Class::hkpCylinderShape_hkpCylinderShape(
     const float* a,
     const float* b,
     float c,
@@ -101,10 +101,10 @@ void* __thiscall S00d57aa0_Obj::hkpCylinderShape_hkpCylinderShape(
     unk06 = 1;
     unk08 = 0;
     unk0c = 2;
-    vft = &DAT_010d0f1c;
+    vft = &hkpCylinderShape_vtable;
 
-    if (DAT_011b5be8 < 0.0f) {
-        DAT_011b5be8 = 1.0f - minValueRoundedUpTo1();
+    if (g_fCylinderShapeBias < 0.0f) {
+        g_fCylinderShapeBias = 1.0f - minValueRoundedUpTo1();
     }
 
     _mm_store_ps(&unk20, _mm_load_ps(a));
@@ -113,7 +113,7 @@ void* __thiscall S00d57aa0_Obj::hkpCylinderShape_hkpCylinderShape(
     SetValue(c);
     InitPerpendiculars();
 
-    unk18 = DAT_01030ff0;
+    unk18 = kFloat_0p8_01030ff0;
     return this;
 }
-}  // namespace fnv_00d57aa0
+}  // namespace fnv_hkpCylinderShape_hkpCylinderShape

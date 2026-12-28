@@ -36,6 +36,7 @@ int TileText::GetType()
 }
 
 // @fnv 0x00a21a10
+// src: XBOX_RETAIL_PDB 0x00a21a10
 // pdb: TileText::Init | TileText.obj | retail, upstream name already matches, high
 // pdb params: apParent, apName, apReplacedTile
 void TileText::Init(Tile* apParent, const char* apName, Tile* apReplacedTile)
@@ -51,8 +52,9 @@ void TileText::Init(Tile* apParent, const char* apName, Tile* apReplacedTile)
     SetTileType(3);
 }
 
-int __cdecl FUN_00ec6da0(const char*, const char*);
+int __cdecl CompareEvent(const char*, const char*);
 // @fnv 0x00a225b0
+// src: XBOX_DEBUG_PDB 0x00a225b0
 // pdb: TileText::PostParse | TileText.obj | debug, vtable slot, medium
 // pdb params: aiTrait, afValue, axString
 // pdb locals: strValue
@@ -61,7 +63,7 @@ Tile* TileText::SetTraitValue(int aiTrait, float afValue, const char* axString)
     if (aiTrait == 0xfc4)
     {
         const char* strValue = GetString(0xfc4);
-        if (!strValue || (strValue && !FUN_00ec6da0(axString, strValue)))
+        if (!strValue || (strValue && !CompareEvent(axString, strValue)))
         {
             SetImageFlags(2);
             return (Tile*)(void*)this;
@@ -84,9 +86,9 @@ unsigned __cdecl BSMAX(unsigned, unsigned);
 
 void* __cdecl FormHeap_Allocate(unsigned);
 
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl TESFile_FreeDecompressedBuffer(void*);
 
-void __cdecl FUN_00401460(void*, const void*, unsigned);
+void __cdecl __memcpy_00401460(void*, const void*, unsigned);
 
 // local form of BSStringT<char>: 0x00a21af0 needs the forced-inline default ctor and local destructor/Set split; shared replacement changes bytes.
 struct TextString
@@ -154,7 +156,7 @@ struct Color4
     }
 };
 
-extern float DAT_01095268, DAT_01095264, DAT_01095260;
+extern float kFloat_0p4588, kFloat_0p2314, kFloat_0p1294;
 
 struct TextParams
 {
@@ -169,7 +171,7 @@ struct TextParams
 
     TextString text;
 
-    __forceinline TextParams(Color4 initialColor = Color4(DAT_01095268, DAT_01095264, DAT_01095260, 1.0f))
+    __forceinline TextParams(Color4 initialColor = Color4(kFloat_0p4588, kFloat_0p2314, kFloat_0p1294, 1.0f))
         : color(), text()
     {
 
@@ -204,14 +206,14 @@ inline Font* FontManager::GetFont(int index)
     return pFont[index];
 }
 
-extern FontManager* DAT_011f33f8;
+extern FontManager* pInstance_011f33f8;
 
 inline FontManager* FontManager::Get()
 {
-    return DAT_011f33f8;
+    return pInstance_011f33f8;
 }
 
-int __cdecl FUN_004019a0(void*);
+int __cdecl WaitForSingleObjectEx(void*);
 int __cdecl NiAtomicIncrement_0040b460(void*);
 
 struct TextNode
@@ -385,7 +387,7 @@ struct TextNode
 
     void DecRefCount()
     {
-        if (!FUN_004019a0(&unk04))
+        if (!WaitForSingleObjectEx(&unk04))
             unkV01();
     }
     int IncRefCount()
@@ -502,7 +504,7 @@ struct NewTextNode
 
     NewTextNode(unsigned);
     static void* operator new(unsigned);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
 };
 
 struct NodePtr
@@ -539,19 +541,19 @@ struct NameHeader
     long references;
     unsigned length;
 };
-extern char* DAT_0109b220;
-extern void* DAT_01094cfc[];
-char* __cdecl FUN_00a5b690(const char*);
+extern char* ms_pcEmptyString_0109b220_2;
+extern void* Extra_vtable[];
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 struct NameString
 {
     char* value;
     NameString(const char* text)
     {
-        value = text ? FUN_00a5b690(text) : DAT_0109b220;
+        value = text ? NiGlobalStringTable_AddString(text) : ms_pcEmptyString_0109b220_2;
     }
     ~NameString()
     {
-        if (value != DAT_0109b220)
+        if (value != ms_pcEmptyString_0109b220_2)
         {
             NameHeader* header = (NameHeader*)value - 1;
             InterlockedDecrement(&header->references);
@@ -571,27 +573,27 @@ struct TileExtra
     TextNode* node;
     const NameString& GetFilename_00a62660() const;
     const TypeInfo* GetTypeInfo() const;
-    void FUN_00a7b2e0();
+    void NiExtraData_Class();
     void AssignFixedString(const NameString&);
     TileExtra(Tile* owner, TextNode* object)
     {
-        FUN_00a7b2e0();
-        vtable = DAT_01094cfc;
+        NiExtraData_Class();
+        vtable = Extra_vtable;
         tile = owner;
         node = object;
         NameString extraName("Tileptr");
         AssignFixedString(extraName);
     }
     static void* operator new(unsigned);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
 };
 
-int __cdecl FUN_00a305b0(char*, unsigned, const char*, ...);
-const char* __cdecl FUN_00ec7750(const char*, const char*);
-void* __cdecl _NiMalloc_00aa1070(unsigned);
-void __cdecl _NiFree_00aa10f0(void*);
+int __cdecl NiSprintf_00a305b0(char*, unsigned, const char*, ...);
+const char* __cdecl strstr_00ec7750(const char*, const char*);
+void* __cdecl NiMalloc_00aa1070(unsigned);
+void __cdecl NiFree_00aa10f0(void*);
 char* __cdecl CopyFilePath(char*, unsigned, const char*, unsigned);
-int __cdecl FUN_00ec6bd2(char*, unsigned, const char*);
+int __cdecl _strcat_s(char*, unsigned, const char*);
 inline bool TextNode::SetExtraDataName(TileExtra* extra)
 {
     if (!extra)
@@ -602,25 +604,25 @@ inline bool TextNode::SetExtraDataName(TileExtra* extra)
         if (typeName && BSstrlen(typeName))
         {
             char suffix[6];
-            FUN_00a305b0(suffix, 6, "ED%03d", extraCount);
-            const char* marker = FUN_00ec7750(typeName, "ExtraData");
-            char* newName = (char*)_NiMalloc_00aa1070(
+            NiSprintf_00a305b0(suffix, 6, "ED%03d", extraCount);
+            const char* marker = strstr_00ec7750(typeName, "ExtraData");
+            char* newName = (char*)NiMalloc_00aa1070(
                 ((marker > typeName ? (unsigned)(marker - typeName) : 0) + BSstrlen(suffix) + 1));
             CopyFilePath(newName, ((marker > typeName ? (unsigned)(marker - typeName) : 0) + BSstrlen(suffix) + 1),
                          typeName, marker > typeName ? (unsigned)(marker - typeName) : 0);
-            FUN_00ec6bd2(newName, ((marker > typeName ? (unsigned)(marker - typeName) : 0) + BSstrlen(suffix) + 1),
+            _strcat_s(newName, ((marker > typeName ? (unsigned)(marker - typeName) : 0) + BSstrlen(suffix) + 1),
                          suffix);
             {
                 NameString assignedName(newName);
                 extra->AssignFixedString(assignedName);
             }
-            _NiFree_00aa10f0(newName);
+            NiFree_00aa10f0(newName);
         }
     }
     return NiObjectNET_AddExtraData(extra);
 }
 
-float __cdecl FUN_00706e00();
+float __cdecl GetScreenWidth();
 
 TextNode* __cdecl Interface_GetInterfaceRoot();
 
@@ -641,6 +643,7 @@ inline float ParseFloatValue(const int& value)
 
 // Creates a TextNode using tile text and settings, adds it to a node, and attaches a TileExtra.
 // @fnv 0x00a21af0
+// src: XBOX_RETAIL_PDB 0x00a21af0
 // pdb: TileText::MakeNode | TileText.obj | retail, object-file run extension, high
 // pdb locals: apParent, pfont, ifont, pfontManager, iwidth, ijust, fy, xColor, iold_baseline, ilines, ilinegap, ipage_num, bishtml, falpha, fbrightness, fx, iheight, strValue, xtext, xTextData, piconShape, ptextShape
 NiNode* TileText::CalculateNode()
@@ -658,33 +661,33 @@ NiNode* TileText::CalculateNode()
 
     float unknown;
 
-    float x = FUN_00a011b0(0xfa1);
+    float x = GetFloat_00a011b0(0xfa1);
 
-    float kPos = -FUN_00a011b0(0xfa2);
+    float kPos = -GetFloat_00a011b0(0xfa2);
 
-    int maximumX = (int)FUN_00a011b0(0xfba);
+    int maximumX = (int)GetFloat_00a011b0(0xfba);
 
-    int countVal = (int)FUN_00a011b0(0xfbb);
+    int countVal = (int)GetFloat_00a011b0(0xfbb);
 
-    int maximumTmp = (int)FUN_00a011b0(0xfbc);
+    int maximumTmp = (int)GetFloat_00a011b0(0xfbc);
 
-    int offsetTmp = (int)FUN_00a011b0(0xff7);
+    int offsetTmp = (int)GetFloat_00a011b0(0xff7);
 
-    int kIndex = (int)FUN_00a011b0(0xfb7);
+    int kIndex = (int)GetFloat_00a011b0(0xfb7);
 
-    int entry = ClampFont((int)FUN_00a011b0(0xfb9)) - 1;
+    int entry = ClampFont((int)GetFloat_00a011b0(0xfb9)) - 1;
 
-    FontManager* data = DAT_011f33f8;
+    FontManager* data = pInstance_011f33f8;
 
     Font* fontA = data ? data->GetFont(entry) : 0;
 
-    int index = (int)FUN_00a011b0(0xfbd);
+    int index = (int)GetFloat_00a011b0(0xfbd);
 
-    bool allowedX = FUN_00a011b0(0xfbe) > 0.0;
+    bool allowedX = GetFloat_00a011b0(0xfbe) > 0.0;
 
-    float scale = FUN_00a011b0(0xfa9);
+    float scale = GetFloat_00a011b0(0xfa9);
 
-    unknown = FUN_00a011b0(0xff5);
+    unknown = GetFloat_00a011b0(0xff5);
 
     Color4 colorX(scale != 0.0 ? scale / 255.0 : 0.0);
 
@@ -701,7 +704,7 @@ NiNode* TileText::CalculateNode()
         current.Set(text, 0);
 
     if (maximumX < 1)
-        maximumX = (int)FUN_00706e00();
+        maximumX = (int)GetScreenWidth();
 
     if (maximumTmp < 1)
         maximumTmp = 0x7fffffff;
@@ -710,7 +713,7 @@ NiNode* TileText::CalculateNode()
 
     fontA->SetHeight((float)(oldStateVal + offsetTmp));
 
-    if (allowedX || DAT_011f33f8->bUseNewFonts)
+    if (allowedX || pInstance_011f33f8->bUseNewFonts)
     {
 
         reinterpret_cast<NodePtr&>(spModel) = (TextNode*)new NewTextNode(0);
@@ -752,14 +755,14 @@ NiNode* TileText::CalculateNode()
 
         SetPosition(first->GetPosition());
 
-        first->SetPosition(NiPoint3(x, (float)(FUN_00a011b0(0xfad) * -0.00800000037997961), kPos));
+        first->SetPosition(NiPoint3(x, (float)(GetFloat_00a011b0(0xfad) * -0.00800000037997961), kPos));
 
         ((TextNode*)reinterpret_cast<NodePtr&>(spModel))->AddObject(first, true);
 
         if (second)
         {
 
-            second->SetPosition(NiPoint3(x, (float)(FUN_00a011b0(0xfad) * -0.00800000037997961), kPos));
+            second->SetPosition(NiPoint3(x, (float)(GetFloat_00a011b0(0xfad) * -0.00800000037997961), kPos));
 
             ((TextNode*)reinterpret_cast<NodePtr&>(spModel))->AddObject(second, true);
         }

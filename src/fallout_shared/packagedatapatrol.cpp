@@ -35,6 +35,7 @@ public:
 
 // Writes the two bytes at offsets 4 and 5 of this object into the save buffer via SaveData.
 // @fnv 0x0067c5e0
+// src: XBOX_RETAIL_PDB 0x0067c5e0
 // pdb: TESPatrolPackageData::SaveGame | PackageDataPatrol.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
 void TESPatrolPackageData::SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
@@ -46,6 +47,7 @@ void TESPatrolPackageData::SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // Reads two single bytes from the load buffer into the object at offsets 4 and 5.
 // @fnv 0x0067c620
+// src: XBOX_RETAIL_PDB 0x0067c620
 // pdb: TESPatrolPackageData::LoadGame | PackageDataPatrol.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void __thiscall TESPatrolPackageData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -54,27 +56,29 @@ void __thiscall TESPatrolPackageData::LoadGame(BGSLoadFormBuffer* apLoadGameBuff
     apLoadGameBuffer->ReadTypedData(static_cast<void*>(&bStartingLocationAtLinkedRef), 1);
 }
 
-struct FUN_0067c650_shell
+struct PatrolRefData_View
 {
     float f;
     PackageEventActionData_packagedatapatrol sub;
-    FUN_0067c650_shell();
+    PatrolRefData_View();
 };
 
 // Initializes f to 0.0f and constructs the action data.
 // @fnv 0x0067c650
+// src: XBOX_DEBUG_PDB 0x0067c650
 // pdb: PatrolRefData::PatrolRefData | PackageDataPatrol.obj | debug, call graph, high
-FUN_0067c650_shell::FUN_0067c650_shell() : f(0.0f), sub()
+PatrolRefData_View::PatrolRefData_View() : f(0.0f), sub()
 {}
 
-struct FUN_0067c670_shell
+struct PatrolRefData_Class
 {
     void CallNestedMethod();
 };
 
 // @fnv 0x0067c670
+// src: XBOX_DEBUG_PDB 0x0067c670
 // pdb: PatrolRefData::~PatrolRefData | PackageDataPatrol.obj | debug, object-file gap fill, medium
-void FUN_0067c670_shell::CallNestedMethod()
+void PatrolRefData_Class::CallNestedMethod()
 {
     reinterpret_cast<PackageEventActionData_packagedatapatrol*>(reinterpret_cast<char*>(this) + 4)->Clear();
 }
@@ -83,9 +87,9 @@ void FUN_0067c670_shell::CallNestedMethod()
 // Keep its local implementation until that declaration is available.
 struct Base6450
 {
-    void __thiscall FUN_0067ad20();
+    void __thiscall InitializePackageDataBase();
 };
-extern int DAT_010689e4;
+extern int TESPatrolPackageData_vtable;
 struct Param6450
 {
     unsigned char a;
@@ -95,63 +99,64 @@ struct S6450 : Base6450
 {
     S6450* __thiscall TESPatrolPackageData_TESPatrolPackageData(Param6450 v);
 };
-// Calls FUN_0067ad20, stores a pointer to DAT_010689e4 at offset 0 and copies v.a and v.b into bytes at offsets 4 and 5, then returns this.
+// Calls InitializePackageDataBase, stores a pointer to TESPatrolPackageData_vtable at offset 0 and copies v.a and v.b into bytes at offsets 4 and 5, then returns this.
 // @fnv 0x0067c450
-// src: EXE 0x0067c450
+// src: XBOX_DEBUG_PDB 0x0067c450
 // pdb: TESPatrolPackageData::TESPatrolPackageData | PackageDataPatrol.obj | debug, object-file gap fill, medium
 // pdb params: aPatrolData
 S6450* __thiscall S6450::TESPatrolPackageData_TESPatrolPackageData(Param6450 aParams)
 {
-    FUN_0067ad20();
-    *reinterpret_cast<unsigned int*>(this) = reinterpret_cast<unsigned int>(&DAT_010689e4);
+    InitializePackageDataBase();
+    *reinterpret_cast<unsigned int*>(this) = reinterpret_cast<unsigned int>(&TESPatrolPackageData_vtable);
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 4) = aParams.a;
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5) = aParams.b;
     return this;
 }
 
-struct FUN_0067c690_t
+struct PatrolRefData
 {
     float m_fPatrolValue;
     PackageEventActionData_packagedatapatrol sub;
-    FUN_0067c690_t(void* p);
+    PatrolRefData(void* p);
 };
 // @fnv 0x0067c690
+// src: XBOX_DEBUG_PDB 0x0067c690
 // pdb: PatrolRefData::PatrolRefData | PackageDataPatrol.obj | debug, object-file gap fill, medium
 // pdb params: aData
-FUN_0067c690_t::FUN_0067c690_t(void* apValue)
+PatrolRefData::PatrolRefData(void* apValue)
     : m_fPatrolValue(*static_cast<float*>(apValue)), sub()
 {}
 
-struct Target0067c6f0
+struct Copy_Target
 {
     float f;
     PackageEventActionData_packagedatapatrol c;
-    void PatrolRefData_Copy(Target0067c6f0* src);
+    void PatrolRefData_Copy(Copy_Target* src);
 };
 // @fnv 0x0067c6f0
 // src: COMMUNITY 0x0067c6f0
 // pdb: PatrolRefData::PatrolRefData | PackageDataPatrol.obj | retail, object-file run extension, low
 // pdb note: debug build links it to PatrolRefData::Copy
-void Target0067c6f0::PatrolRefData_Copy(Target0067c6f0* apSource)
+void Copy_Target::PatrolRefData_Copy(Copy_Target* apSource)
 {
     f = apSource->f;
     c.Copy(&apSource->c);
 }
 
-struct FUN_0067c720_shell
+struct Compare_Class
 {
     float m_fPatrolValue;
     void CallNestedMethod();
-    bool PatrolRefData_Compare(const FUN_0067c720_shell* apCompare);
+    bool PatrolRefData_Compare(const Compare_Class* apCompare);
 };
 // @fnv 0x0067c720
-// src: XBOX_PDB 0x0067c720
+// src: XBOX_RETAIL_PDB 0x0067c720
 // pdb: PatrolRefData::Compare | PackageDataPatrol.obj | retail, upstream name already matches, high
 // pdb params: apCompare
-bool FUN_0067c720_shell::PatrolRefData_Compare(const FUN_0067c720_shell* apCompare)
+bool Compare_Class::PatrolRefData_Compare(const Compare_Class* apCompare)
 {
     if (reinterpret_cast<PackageEventActionData_packagedatapatrol*>(reinterpret_cast<char*>(this) + 4)->Compare(
-            reinterpret_cast<PackageEventActionData_packagedatapatrol*>(reinterpret_cast<char*>(const_cast<FUN_0067c720_shell*>(apCompare)) + 4)))
+            reinterpret_cast<PackageEventActionData_packagedatapatrol*>(reinterpret_cast<char*>(const_cast<Compare_Class*>(apCompare)) + 4)))
         return true;
     if (m_fPatrolValue != apCompare->m_fPatrolValue)
         return true;
@@ -159,7 +164,7 @@ bool FUN_0067c720_shell::PatrolRefData_Compare(const FUN_0067c720_shell* apCompa
 }
 
 
-struct FUN_0067c6c0_shell
+struct InitItem_Class
 {
     char pad[4];
     MagicCaster caster;
@@ -168,10 +173,10 @@ struct FUN_0067c6c0_shell
 };
 
 // @fnv 0x0067c6c0
-// src: XBOX_PDB 0x0067c6c0
+// src: XBOX_DEBUG_PDB 0x0067c6c0
 // pdb: PatrolRefData::InitItem | PackageDataPatrol.obj | debug, upstream name already matches, high
 // pdb params: apOwner
-void FUN_0067c6c0_shell::PatrolRefData_InitItem(int apOwner)
+void InitItem_Class::PatrolRefData_InitItem(int apOwner)
 {
     caster.SetSelectedMagicItem(3);
     reinterpret_cast<PackageEventActionData_packagedatapatrol*>(reinterpret_cast<char*>(this) + 4)->InitItem(apOwner);
@@ -189,10 +194,10 @@ bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(unsigned int id, void* p, unsigned int size);
 
 // @fnv 0x0067c570
-// src: XBOX_PDB 0x0067c570
+// src: XBOX_RETAIL_PDB 0x0067c570
 // pdb: TESPatrolPackageData::Save | PackageDataPatrol.obj | retail, vtable slot, high
 // pdb locals: patrolData
-void TESPatrolPackageData::Save_0067c570()
+void TESPatrolPackageData::TESPatrolPackageData_Save()
 {
     unsigned char patrolData[2];
     memset(patrolData, 0, 2);
@@ -205,11 +210,13 @@ void TESPatrolPackageData::Save_0067c570()
 }
 
 // @fnv 0x0067c490
+// src: XBOX_DEBUG_PDB 0x0067c490
 // pdb: TESPatrolPackageData::~TESPatrolPackageData | PackageDataPatrol.obj | debug, upstream name already matches, high
 TESPatrolPackageData::~TESPatrolPackageData()
 {}
 
 // @fnv 0x0067da40
+// src: GUESS 0x0067da40 (confidence: medium)
 PackageEventActionData_packagedatapatrol::PackageEventActionData_packagedatapatrol()
 {
     m_pIdleForm = 0;
@@ -219,11 +226,11 @@ PackageEventActionData_packagedatapatrol::PackageEventActionData_packagedatapatr
 }
 
 // @fnv 0x0067c500
-// src: XBOX_PDB 0x0067c500
+// src: XBOX_RETAIL_PDB 0x0067c500
 // pdb: TESPatrolPackageData::Compare | PackageDataPatrol.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool TESPatrolPackageData::Compare_0067c500(TESPackageData* apCompare)
+bool TESPatrolPackageData::TESPatrolPackageData_Compare(TESPackageData* apCompare)
 {
     TESPatrolPackageData* pcomp = dynamic_cast<TESPatrolPackageData*>(apCompare);
     if (!pcomp)
@@ -237,11 +244,11 @@ bool TESPatrolPackageData::Compare_0067c500(TESPackageData* apCompare)
 
 // Copies the two boolean fields from a TESPatrolPackageData source into this TESPatrolPackageData instance.
 // @fnv 0x0067c4b0
-// src: XBOX_PDB 0x0067c4b0
+// src: XBOX_RETAIL_PDB 0x0067c4b0
 // pdb: TESPatrolPackageData::Copy | PackageDataPatrol.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void TESPatrolPackageData::Copy_0067c4b0(TESPackageData* apCopy)
+void TESPatrolPackageData::TESPatrolPackageData_Copy(TESPackageData* apCopy)
 {
     TESPatrolPackageData* pcopy;
     pcopy = dynamic_cast<TESPatrolPackageData*>(apCopy);

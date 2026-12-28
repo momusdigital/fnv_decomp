@@ -1,9 +1,9 @@
 
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+void* __cdecl NiMalloc_00aa1070(unsigned int size);
 
-class FUN_00a8f010_cls
+class NiPixelData
 {
   public:
     unsigned int unk00;
@@ -39,12 +39,12 @@ class FUN_00a8f010_cls
 // src: XBOX_RETAIL_PDB 0x00a8f010
 // pdb: NiPixelData::AllocateData | NiPixelData_Xenon.obj | retail, call graph, high
 // pdb params: uiLevels, uiFaces, uiBytes
-void FUN_00a8f010_cls::NiPixelData_AllocateData(int uiLevels, volatile int uiFaces, int uiBytes)
+void NiPixelData::NiPixelData_AllocateData(int uiLevels, volatile int uiFaces, int uiBytes)
 {
     unsigned int stride = (unsigned int)(uiBytes + 3) & 0xfffffffcu;
     int rows = uiFaces * (int)stride;
     unsigned int total = (unsigned int)(rows + uiLevels * 12 + 4);
-    char* base = (char*)_NiMalloc_00aa1070(total);
+    char* base = (char*)NiMalloc_00aa1070(total);
     m_50 = base;
     m_54 = base + rows;
     m_58 = m_54 + uiLevels * 4;

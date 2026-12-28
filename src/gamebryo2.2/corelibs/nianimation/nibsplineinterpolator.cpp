@@ -30,6 +30,7 @@ __forceinline void NiBinaryStream::Write(void* value)
 }
 
 // @fnv 0x00a58080
+// src: XBOX_RETAIL_PDB 0x00a58080
 // pdb: NiBSplineInterpolator::LoadBinary | NiBSplineInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiBSplineInterpolator::LoadBinary(NiStream& kStream)
@@ -41,19 +42,20 @@ void NiBSplineInterpolator::LoadBinary(NiStream& kStream)
     AssignSplineObject(m_spBasisData, kStream.DeserializeObject());
 }
 
-extern "C" const char* g_011f3fe4_arg1;
+extern "C" const char* g_kNiBSplineInterpolatorRTTI_arg1;
 
 // The shared class does not yet declare this RTTI override.
 // @fnv 0x00a57f70
 const NiRTTI* __fastcall NiBSplineInterpolator_GetRTTI(const NiBSplineInterpolator*)
 {
-    return reinterpret_cast<const NiRTTI*>(&g_011f3fe4_arg1);
+    return reinterpret_cast<const NiRTTI*>(&g_kNiBSplineInterpolatorRTTI_arg1);
 }
 
 bool __fastcall RegisterInterpolatorStreamables(NiBSplineInterpolator*, void*, NiStream&);
 
 // The shared class does not yet declare this streaming override.
 // @fnv 0x00a57e50
+// src: XBOX_RETAIL_PDB 0x00a57e50
 // pdb: NiBSplineInterpolator::RegisterStreamables | NiBSplineInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 bool __fastcall NiBSplineInterpolator_RegisterStreamables(NiBSplineInterpolator* self, void* unused, NiStream& kStream)
@@ -69,27 +71,27 @@ bool __fastcall NiBSplineInterpolator_RegisterStreamables(NiBSplineInterpolator*
     return true;
 }
 
-void __fastcall FUN_00a57f80(void*);
+void __fastcall NiBSplineInterpolator_Destruct(void*);
 void __cdecl _delete(void*, unsigned int);
 
 // @fnv 0x00a581e0
 // pdb: NiBSplineInterpolator::`scalar deleting destructor' | NiBSplineInterpolator.obj | retail, object-file gap fill, high
 void* __fastcall NiBSplineInterpolator_Delete(NiBSplineInterpolator* self, void* unused, unsigned int auiFlags)
 {
-    FUN_00a57f80(self);
+    NiBSplineInterpolator_Destruct(self);
     if (auiFlags & 1)
         _delete(self, 0x1c);
     return self;
 }
 
-extern double DAT_010231b0;
-extern double DAT_010241b0;
+extern double kDouble_3p40282e38;
+extern double kDouble_m3p40282e38_010241b0;
 
 // @fnv 0x00a57d60
 // pdb: NiPoint3InterpController::`scalar deleting destructor' | NiPoint3InterpController.obj | debug, object-file run extension, low
 void NiBSplineInterpolator::GetInterpolatorTimeRange(float& fBegin, float& fEnd) const
 {
-    if (fBegin == DAT_010231b0 && fEnd == DAT_010241b0)
+    if (fBegin == kDouble_3p40282e38 && fEnd == kDouble_m3p40282e38_010241b0)
         fEnd = fBegin = 0.0f;
     else
     {
@@ -136,6 +138,7 @@ bool __fastcall IsInterpolatorEqual(NiBSplineInterpolator*, void*, NiObject*);
 
 // The shared class does not yet declare this equality override.
 // @fnv 0x00a57e90
+// src: XBOX_RETAIL_PDB 0x00a57e90
 // pdb: NiBSplineInterpolator::IsEqual | NiBSplineInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkOther
 // pdb locals: pkOtherInterp
@@ -163,6 +166,7 @@ void __fastcall SaveInterpolatorBinary(NiBSplineInterpolator*, void*, NiStream*)
 
 // The shared class does not yet declare this streaming override.
 // @fnv 0x00a58160
+// src: XBOX_RETAIL_PDB 0x00a58160
 // pdb: NiBSplineInterpolator::SaveBinary | NiBSplineInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void __fastcall NiBSplineInterpolator_SaveBinary(NiBSplineInterpolator* self, void* unused, NiStream* pStream)
@@ -196,6 +200,7 @@ void __fastcall GetInterpolatorViewerStrings(NiBSplineInterpolator*, void*, NiVi
 
 // The shared class does not yet declare this viewer override.
 // @fnv 0x00a58200
+// src: XBOX_RETAIL_PDB 0x00a58200
 // pdb: NiBSplineInterpolator::GetViewerStrings | NiBSplineInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall NiBSplineInterpolator_GetViewerStrings(NiBSplineInterpolator* self, void* unused, NiViewerStringsArray* pkStrings)

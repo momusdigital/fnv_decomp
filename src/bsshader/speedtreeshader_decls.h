@@ -9,6 +9,6 @@ class SpeedTreeLeafShaderConstantMapSetup
   public:
     static void SpeedTreeShader_SetShaderConstants(NiD3DShaderConstantMap*, int);
 };
-extern float DAT_01200678[4];
-extern float DAT_01200688[64];
+extern float g_afTreeShaderData[4];
+extern float g_akSpeedTreeWindMatrices[64];
 #endif

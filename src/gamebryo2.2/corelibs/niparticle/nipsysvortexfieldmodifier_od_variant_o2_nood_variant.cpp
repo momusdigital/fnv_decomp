@@ -8,11 +8,11 @@
 // produce (ebp frame in an /O2 unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 // src/gamebryo2.2/corelibs/niparticle/nipsysvortexfieldmodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysvortexfieldmodifier.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern "C" void* g_01202688;
+extern "C" void* g_kNiPSysFieldModifierRTTI;
 void* __cdecl NiPSysVortexFieldModifier_GetRTTI();
 
-// FUN_00c26de0: NiPSysFieldModifier-style Update with attenuation - per-particle
-// force from FUN_00c26820, scaled by magnitude * dt / dist^attenuation.
+// Update: NiPSysFieldModifier-style Update with attenuation - per-particle
+// force from ComputeForce, scaled by magnitude * dt / dist^attenuation.
 extern "C" double __cdecl pow(double, double);
 
 struct TPoint3
@@ -29,13 +29,13 @@ struct TPoint3
         return TPoint3(x - kPt.x, y - kPt.y, z - kPt.z);
     }
     bool HasEqualComponents(const TPoint3& kPt) const;
-    float FUN_00457990() const;
+    float Length_00457990() const;
     void Unitize_004a0c10();
     TPoint3& ScaleComponents(float fScalar);
-    TPoint3& ComputeValue_0063c8a0(const TPoint3& kPt);
+    TPoint3& AddTo_0063c8a0(const TPoint3& kPt);
 };
 
-extern const TPoint3 DAT_011f426c;
+extern const TPoint3 ZERO_011f426c;
 
 struct TAVObject
 {
@@ -148,11 +148,11 @@ struct TFieldModifier
     void NiPSysVortexFieldModifier_Update(float fTime, TPSysData* pkData);
     void ApplyVortexVelocityWithinDistance(float fTime, TPSysData* pkData);
     void ApplyParticleForces(float fTime, TPSysData* pkData);
-    __declspec(noalias) TPoint3 Object_ProcessAndReturnValue_00c26820(const TPoint3& kFieldPos, const TPoint3& kFieldDir, const TPoint3& kPos);
+    __declspec(noalias) TPoint3 ComputeForce_00c26820(const TPoint3& kFieldPos, const TPoint3& kFieldDir, const TPoint3& kPos);
 };
 
 // @fnv 0x00c26de0
-// src: XBOX_PDB 0x00c26de0
+// src: XBOX_RETAIL_PDB 0x00c26de0
 // pdb: NiPSysVortexFieldModifier::Update | NiPSysVortexFieldModifier.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkData
 // pdb locals: kVortexToPSys, kInvPSys, kPosition, kDirection, kPSys, kVortex, us, pkCurrentParticle, fDeltaT, kParticlePosition, fDistance, kDeltaV
@@ -162,7 +162,7 @@ void TFieldModifier::NiPSysVortexFieldModifier_Update(float fTime, TPSysData* pk
         return;
     if (pkData->GetShaderParticleCount() == 0)
         return;
-    if (m_kLightVector.HasEqualComponents(DAT_011f426c))
+    if (m_kLightVector.HasEqualComponents(ZERO_011f426c))
         return;
     if (!m_pkFieldObject)
         return;
@@ -187,11 +187,11 @@ void TFieldModifier::NiPSysVortexFieldModifier_Update(float fTime, TPSysData* pk
         float targetStorage[sizeof(NiTransform) / sizeof(float)];
         NiTransform& kPSysXform = *reinterpret_cast<NiTransform*>(targetStorage);
         kPSysXform = m_pkTarget->m_kWorldSpaceTransform;
-        kPSysXform.FUN_004b4880(kInvPSys);
+        kPSysXform.Invert_004b4880(kInvPSys);
     }
 
     {
-        NiTransform kFieldToPSys = kInvPSys.FUN_0062c250(kFieldXform);
+        NiTransform kFieldToPSys = kInvPSys.Multiply_0062c250(kFieldXform);
         TPoint3 kFieldPos = reinterpret_cast<const TPoint3&>(kFieldToPSys.m_Translate);
         NiPoint3 kRotatedDir = static_cast<const NiMatrix3&>(kFieldToPSys.m_Rotate).operator*(
             reinterpret_cast<const NiPoint3&>(m_kLightVector));
@@ -206,17 +206,17 @@ void TFieldModifier::NiPSysVortexFieldModifier_Update(float fTime, TPSysData* pk
             {
                 TPoint3 kPos = pkData->GetVertices()[i];
                 TPoint3 kDiff = kPos - reinterpret_cast<const TPoint3&>(kFieldToPSys.m_Translate);
-                float fDist = kDiff.FUN_00457990();
+                float fDist = kDiff.Length_00457990();
                 if (fDist != 0.0f)
                 {
                     if (!m_bEnableMaxDistance || fDist <= m_fDistanceLimit)
                     {
-                        TPoint3 kForce = Object_ProcessAndReturnValue_00c26820(kFieldPos, kFieldDir, kPos);
+                        TPoint3 kForce = ComputeForce_00c26820(kFieldPos, kFieldDir, kPos);
                         if (m_fFieldAttenuation == 0.0f)
                             kForce.ScaleComponents(fDeltaT * m_fInfluence);
                         else
                             kForce.ScaleComponents(fDeltaT * m_fInfluence / NiPow(fDist, m_fFieldAttenuation));
-                        pkInfo->m_kValue.ComputeValue_0063c8a0(kForce);
+                        pkInfo->m_kValue.AddTo_0063c8a0(kForce);
                     }
                 }
             }

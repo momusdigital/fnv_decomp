@@ -5,6 +5,7 @@
 #include "../../../../include/NiTPointerMap.h"
 #include "niskininstance_decls.h"
 // @fnv 0x00a86340
+// src: XBOX_RETAIL_PDB 0x00a86340
 // pdb: NiSkinInstance::LoadBinary | NiSkinInstance.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiSkinInstance::LoadBinary(NiStream& kStream)
@@ -17,6 +18,7 @@ void NiSkinInstance::LoadBinary(NiStream& kStream)
     kStream.ReadUnsignedInteger();
 }
 // @fnv 0x00a86380
+// src: XBOX_RETAIL_PDB 0x00a86380
 // pdb: NiSkinInstance::LinkObject | NiSkinInstance.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiBoneCount, i
@@ -34,6 +36,7 @@ void NiSkinInstance::LinkObject(NiStream& kStream)
 }
 
 // @fnv 0x00a864d0
+// src: XBOX_RETAIL_PDB 0x00a864d0
 // pdb: NiSkinInstance::IsEqual | NiSkinInstance.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkSkinInstance
@@ -63,6 +66,7 @@ __forceinline void VisitLinkedObject(NiObject* object, NiStream& stream)
     object->RegisterStreamables(stream);
 }
 // @fnv 0x00a86460
+// src: XBOX_RETAIL_PDB 0x00a86460
 // pdb: NiSkinInstance::RegisterStreamables | NiSkinInstance.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiBoneCount, i
@@ -90,6 +94,7 @@ class NiPtrAssignHelper
 };
 
 // @fnv 0x00a86740
+// src: XBOX_RETAIL_PDB 0x00a86740
 // pdb: NiSkinInstance::PostLinkObject | NiSkinInstance.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiSkinInstance::PostLinkObject(NiStream& kStream)
@@ -141,11 +146,11 @@ inline void* operator new(size_t, unsigned int uiSize) throw()
 
 // Clones the skin instance when cloneable, remapping the skin root and bone objects through the cloning map and copying the bone pointer array.
 // @fnv 0x00a86830
-// src: XBOX_PDB 0x00a86830
+// src: XBOX_RETAIL_PDB 0x00a86830
 // pdb: NiSkinInstance::CreateClone | NiSkinInstance.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: uiBoneCount, bCloned, pkClone, pkSkinInstance, i
-NiSkinInstance* NiSkinInstance::CreateClone_00a86830(CloningProcess& kCloning)
+NiSkinInstance* NiSkinInstance::CreateClone(CloningProcess& kCloning)
 {
     if (!IsCloneable(kCloning))
         return this;
@@ -200,6 +205,7 @@ inline void SerializeValue(NiStream& kStream, const unsigned int& uiValue)
 
 // Writes the skin instance's link IDs, bone count and each bone's link ID to the stream.
 // @fnv 0x00a867a0
+// src: XBOX_RETAIL_PDB 0x00a867a0
 // pdb: NiSkinInstance::SaveBinary | NiSkinInstance.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiBoneCount, i
@@ -304,7 +310,7 @@ void* NiMalloc(unsigned int);
 void NiFree(void*);
 int CompareBoneNames(const void*, const void*);
 extern "C" void __cdecl SortNames(void*, unsigned int, unsigned int, int(__cdecl*)(const void*, const void*));
-void FUN_00a305b0(char*, unsigned int, const char*, ...);
+void NiSprintf_00a305b0(char*, unsigned int, const char*, ...);
 struct BonePtr
 {
     Named* p;
@@ -319,6 +325,7 @@ struct BonePtr
 };
 // Adds skin and parent labels, hardware partition and bone count values, sorted bone labels, then calls partition->Describe.
 // @fnv 0x00a86920
+// src: XBOX_RETAIL_PDB 0x00a86920
 // pdb: NiSkinInstance::GetViewerStrings | NiSkinInstance.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 // pdb locals: pkSkinData, pkParent, ppcNames, b, pkPartition, uiPartitions, uiBones, pstring, acBone
@@ -350,7 +357,7 @@ void NiSkinInstance::GetViewerStrings(NiViewerStringsArray* pkStrings)
         for (unsigned int index = 0; index < uiBoneCount; ++index)
         {
             char szIndex[10];
-            FUN_00a305b0(szIndex, 10, "  %3d", index);
+            NiSprintf_00a305b0(szIndex, 10, "  %3d", index);
             apStrings->AddInline(Label(szIndex, ppBoneNames[index] ? ppBoneNames[index] : "<noname>"));
         }
         for (unsigned int index = 0; index < uiBoneCount; ++index)

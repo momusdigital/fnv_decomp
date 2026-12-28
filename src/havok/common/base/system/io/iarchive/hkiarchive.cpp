@@ -4,7 +4,7 @@
 
 #include "../../../../../../../include/hkReferencedObject.h"
 
-struct FUN_00dd9110_class
+struct SetReferencedObject_Class
 {
     int m_iWordAt00;
     int m_cByteAtOffset1;
@@ -13,26 +13,26 @@ struct FUN_00dd9110_class
 };
 
 // @fnv 0x00dd9110
-void FUN_00dd9110_class::SetReferencedObject(hkReferencedObject* apObject)
+void SetReferencedObject_Class::SetReferencedObject(hkReferencedObject* apObject)
 {
     apObject->addReference();
     m_cByteAtOffset2->removeReference();
     m_cByteAtOffset2 = apObject;
 }
 
-int DAT_010d7c80;
+int hkIArchive_vtable;
 
-struct FUN_00dd9130_class
+struct Init_Class
 {
-    FUN_00dd9130_class* Init(hkReferencedObject* p, bool b);
+    Init_Class* Init(hkReferencedObject* p, bool b);
 };
 
 // Stores the vtable pointer, reference object and bool flag into this, then calls the object's method and returns this.
 // @fnv 0x00dd9130
-FUN_00dd9130_class* FUN_00dd9130_class::Init(hkReferencedObject* apObject, bool abFlag)
+Init_Class* Init_Class::Init(hkReferencedObject* apObject, bool abFlag)
 {
     *(unsigned short*)((char*)this + 6) = 1;
-    *(int**)this = &DAT_010d7c80;
+    *(int**)this = &hkIArchive_vtable;
     *(hkReferencedObject**)((char*)this + 8) = apObject;
     *(bool*)((char*)this + 12) = abFlag;
     apObject->addReference();
@@ -48,17 +48,17 @@ struct Inner
     virtual void Tail(int a);
 };
 
-struct FUN_00dd90d0_cls
+struct ReadRawData_Class
 {
     int unk00;
     int unk04;
     Inner* m_08;
-    void ForwardCall_00dd90d0(int a);
+    void ReadRawData(int a);
 };
 
 // @fnv 0x00dd90d0
-// src: GUESS 0x00dd90d0 (confidence: low)
-void FUN_00dd90d0_cls::ForwardCall_00dd90d0(int a)
+// src: GUESS 0x00dd90d0 (confidence: medium)
+void ReadRawData_Class::ReadRawData(int a)
 {
     m_08->Tail(a);
 }
@@ -93,22 +93,23 @@ class hkWrapperDD90
 };
 
 // @fnv 0x00dd90e0
+// src: XBOX_RETAIL_PDB 0x00dd90e0
 // pdb: hkIArchive::isOk | hkIArchive.obj | retail, call graph, medium
 ArchiveStreamResult hkWrapperDD90::GetStreamResult()
 {
     return m_stream->getResult();
 }
 
-struct FnvCpu_FUN_00dd9100_CpuObject
+struct GetValue_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
     int value;
-    int GetValue_00dd9100();
+    int GetValue();
 };
 // @fnv 0x00dd9100
 // src: GUESS 0x00dd9100 (confidence: high)
-int FnvCpu_FUN_00dd9100_CpuObject::GetValue_00dd9100()
+int GetValue_FnvCpu_FUN_CpuObject::GetValue()
 {
     return value;
 }
@@ -137,7 +138,7 @@ static __forceinline void swapByte(unsigned char& low, unsigned char& high)
 }
 // Writes itemSize*itemCount bytes to the stream writer, then swaps byte order in-place for 2, 4, or 8-byte items when m_swapByteOrder is set.
 // @fnv 0x00dd8fe0
-// src: HAVOK_LIB 0x00dd8fe0
+// src: XBOX_RETAIL_PDB 0x00dd8fe0
 // pdb: hkIArchive::readArrayGeneric | hkIArchive.obj | retail, upstream name already matches, high
 // pdb params: array, elemsize, arraySize
 // pdb locals: assertBuf, ostr

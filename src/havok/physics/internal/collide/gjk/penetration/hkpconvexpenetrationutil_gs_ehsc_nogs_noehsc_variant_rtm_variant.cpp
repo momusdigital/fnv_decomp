@@ -33,10 +33,10 @@ struct Obj
     int m_iThirdValue;
     int m_auiShapeKeys[4];
     Entry m_usTrailingValue[4];
-    void ProcessEntries_00e2d440();
+    void InitializeTetrahedronHull();
     void SetEntries(const hkVector4* a, const hkVector4* b, const hkVector4* c);
 };
-struct FUN_00df9c40_Obj
+struct PushVectorTriple_Class
 {
     int unk00;
     int unk04;
@@ -74,7 +74,7 @@ extern "C" __m128 _mm_add_ps(__m128 a, __m128 b);
 extern "C" __m128 _mm_sub_ps(__m128 a, __m128 b);
 extern "C" __m128 _mm_xor_ps(__m128 a, __m128 b);
 extern "C" void _mm_store_ps(float* p, __m128 a);
-extern const __m128 DAT_010c44d0;
+extern const __m128 negateMask_010c44d0;
 extern "C" __m128 _mm_shuffle_ps(__m128 a, __m128 b, unsigned int imm);
 extern "C" __m128 _mm_unpacklo_ps(__m128 a, __m128 b);
 extern "C" __m128 _mm_unpackhi_ps(__m128 a, __m128 b);
@@ -89,7 +89,7 @@ struct hkpCdVertexPairDF9B
 class hkpMinkowskiDF9B
 {
   public:
-    void UpdateState_00df9b50(const hkVector4& kDirection, hkpCdVertexPairDF9B& kOut) const;
+    void GetMinkowskiSupportVertex(const hkVector4& kDirection, hkpCdVertexPairDF9B& kOut) const;
 
     hkTransform m_kTransform;
     unsigned int unk40, unk44, unk48, unk4C, unk50;
@@ -104,7 +104,7 @@ extern "C" __m128 _mm_mul_ps(__m128, __m128);
 extern "C" __m128 _mm_add_ss(__m128, __m128);
 extern "C" __m128 _mm_shuffle_ps(__m128, __m128, unsigned int);
 extern "C" void _mm_store_ss(float*, __m128);
-template <class T> struct S00df9ef0_Pad
+template <class T> struct FindBestProjection_Pad
 {
     T* m_p;
     __forceinline T* val() const
@@ -116,20 +116,20 @@ template <class T> struct S00df9ef0_Pad
         return m_p;
     }
 };
-struct S00df9ef0_Hit
+struct FindBestProjection_Hit
 {
     hkVector4 a;
     hkVector4 b;
     hkVector4 c;
     int d;
 };
-struct S00df9ef0_Obj
+struct FindBestProjection_Class
 {
-    void UpdateState_00df9b50(const hkVector4* in, hkVector4* out);
+    void GetMinkowskiSupportVertex(const hkVector4* in, hkVector4* out);
 
-    void ComputeValues_00df9ef0(hkVector4* p, S00df9ef0_Pad<hkVector4> r, S00df9ef0_Hit* q, S00df9ef0_Pad<float> outF);
+    void FindBestProjection(hkVector4* p, FindBestProjection_Pad<hkVector4> r, FindBestProjection_Hit* q, FindBestProjection_Pad<float> outF);
 };
-static float S00df9ef0_Dot3(__m128 v)
+static float FindBestProjection_Dot3(__m128 v)
 {
     __m128 s1 = _mm_add_ss(_mm_shuffle_ps(v, v, 0x55), v);
     __m128 s = _mm_add_ss(_mm_shuffle_ps(v, v, 0xaa), s1);
@@ -195,7 +195,7 @@ struct Tester
     int unk38;
     int unk3C;
     hkVector4 m_40;
-    int ComputeValues_00df9c90(Shape* shape, const Tri* tri, const hkVector4* pos, int* result);
+    int TryToExpandPolytope(Shape* shape, const Tri* tri, const hkVector4* pos, int* result);
 };
 
 extern "C" void _ReadWriteBarrier();
@@ -219,15 +219,15 @@ extern "C" __m128 _mm_sqrt_ss(__m128);
 extern "C" double fabs(double);
 extern "C" __m128 _mm_setzero_ps();
 extern "C" __m128 _mm_set_ss(float);
-extern const __m128 DAT_010c44d0;
-extern const __m128 DAT_01268380;
-extern const __m128 DAT_01017d10;
-extern const __m128 DAT_010ec7f0;
-extern const float DAT_01011d78;
-extern const float DAT_01017718;
-extern const float DAT_01016248;
-extern const double DAT_010c9300;
-extern const int DAT_01267e30;
+extern const __m128 negateMask_010c44d0;
+extern const __m128 g_kUnitAxisY;
+extern const __m128 absMask_01017d10;
+extern const __m128 ones_010ec7f0;
+extern const float g_fZeroE36120_01011d78;
+extern const float kFloat_3_01017718;
+extern const float kFloat_0p5_01016248;
+extern const double g_dD6C180Offset_010c9300;
+extern const int g_vZero_01267e30;
 void __cdecl Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates(const void* g, void* a, void* b, void* c, void* out);
 
 struct Scalar
@@ -315,10 +315,10 @@ struct Host
     int unk64;
     hkVector4* pts;
     int feat;
-    void UpdateState_00df9b50(const hkVector4* direction, Support* support);
+    void GetMinkowskiSupportVertex(const hkVector4* direction, Support* support);
     void PushVectorTriple(const Support* support);
-    void ComputeValues_00df9ef0(const hkVector4* direction, const hkVector4* point, Support* support, float* distance);
-    int ProcessAndReturnValue_00df9fe0(Output* out, int* pfeat);
+    void FindBestProjection(const hkVector4* direction, const hkVector4* point, Support* support, float* distance);
+    int BuildTetrahedron(Output* out, int* pfeat);
 };
 
 static inline float absScalar(float v)
@@ -347,11 +347,11 @@ static __forceinline void makePerp(const hkVector4& edge, hkVector4& perp)
     perp.m_vComponents.m128_f32[sel] = -edge.m_vComponents.m128_f32[other];
 }
 // @fnv 0x00df9fe0
-// src: GUESS 0x00df9fe0 (confidence: low)
+// src: GUESS 0x00df9fe0 (confidence: medium)
 // pdb: hkpConvexPenetrationUtil::builtTetrahedron | hkpConvexPenetrationUtil.obj | retail, object-file run extension, low
 // pdb params: output, gjkStatus
 // pdb locals: triangleNormal, a, f, lambda, assertBuf, ostr
-int Host::ProcessAndReturnValue_00df9fe0(Output* out, int* pfeat)
+int Host::BuildTetrahedron(Output* out, int* pfeat)
 {
     const hkVector4* point;
     int best = -1;
@@ -446,13 +446,13 @@ stage0: {
     _ReadBarrier();
     float lv = simdLen;
     {
-        __m128 mask = DAT_010c44d0;
+        __m128 mask = negateMask_010c44d0;
         __m128 v = v30.m_vComponents;
         initial.m_vComponents = _mm_xor_ps(v, mask);
     }
     if (lv <= thresh)
-        initial.m_vComponents = DAT_01268380;
-    UpdateState_00df9b50(&initial, &support);
+        initial.m_vComponents = g_kUnitAxisY;
+    GetMinkowskiSupportVertex(&initial, &support);
     PushVectorTriple(&support);
     point = pts;
     float nextLen = point[0].dot(point[0]);
@@ -464,12 +464,12 @@ stage0: {
 pointSupport: {
     point = pts;
     best = 1;
-    UpdateState_00df9b50(point, &support2);
+    GetMinkowskiSupportVertex(point, &support2);
     hkVector4 delta, negative;
     delta.sub(support2.c, pts[0]);
     float distance = delta.dot(delta);
-    negative.m_vComponents = _mm_xor_ps(point->m_vComponents, DAT_010c44d0);
-    UpdateState_00df9b50(&negative, &support);
+    negative.m_vComponents = _mm_xor_ps(point->m_vComponents, negateMask_010c44d0);
+    GetMinkowskiSupportVertex(&negative, &support);
     hkVector4 delta2;
     delta2.sub(support.c, pts[0]);
     float distance2 = delta2.dot(delta2);
@@ -490,8 +490,8 @@ lineSupport: {
     perp.normalize();
     second.normalize();
     float d1, d2;
-    ComputeValues_00df9ef0(&perp, pts, &support, &d1);
-    ComputeValues_00df9ef0(&second, pts, &support2, &d2);
+    FindBestProjection(&perp, pts, &support, &d1);
+    FindBestProjection(&second, pts, &support2, &d2);
     if (d1 > d2)
     {
         PushVectorTriple(&support);
@@ -504,7 +504,7 @@ triangleSupport: {
     best = 3;
     normal.normalize();
     float distance;
-    ComputeValues_00df9ef0(&normal, pts, &support, &distance);
+    FindBestProjection(&normal, pts, &support, &distance);
     if (distance < f40)
         goto outTriangle;
     PushVectorTriple(&support);
@@ -528,12 +528,12 @@ outLine: {
     makePerp(edge, out->direction);
     out->direction.normalize();
     hkVector4 ab;
-    ab.m_vComponents = _mm_and_ps(pts[0].m_vComponents, DAT_01017d10);
+    ab.m_vComponents = _mm_and_ps(pts[0].m_vComponents, absMask_01017d10);
     float s = ab.sum(), u = ab.sum();
-    float t = s / (s + u + DAT_010c9300);
+    float t = s / (s + u + g_dD6C180Offset_010c9300);
     __m128 ts = _mm_load_ss(&t);
     ts = _mm_shuffle_ps(ts, ts, 0);
-    out->point.m_vComponents = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, ts), mat[0].m_vComponents), _mm_mul_ps(mat[1].m_vComponents, ts));
+    out->point.m_vComponents = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, ts), mat[0].m_vComponents), _mm_mul_ps(mat[1].m_vComponents, ts));
     *pfeat = 0;
     _ReadWriteBarrier();
     return 1;
@@ -541,7 +541,7 @@ outLine: {
 outTriangle: {
     out->distance = 0.0f;
     out->direction = normal;
-    Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates(&DAT_01267e30, pts, &pts[1], &pts[2], &scratch);
+    Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates(&g_vZero_01267e30, pts, &pts[1], &pts[2], &scratch);
     __m128 c0 = _mm_load_ss(&scratch.m_vComponents.m128_f32[0]);
     __m128 c1, c2;
     {

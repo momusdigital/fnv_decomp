@@ -43,11 +43,11 @@ class Scratch_cls
     unsigned int unk48;
     unsigned int unk4C;
 };
-extern int DAT_010173f0;
-class FUN_00b2e680_cls
+extern int npos_010173f0_2;
+class CopyConstructLeafInfo_Class
 {
   public:
-    FUN_00b2e680_cls(const FUN_00b2e680_cls& src);
+    CopyConstructLeafInfo_Class(const CopyConstructLeafInfo_Class& src);
 
     unsigned char m_b00;
     NiPoint3 m_p04;
@@ -57,14 +57,14 @@ class FUN_00b2e680_cls
     NiPoint3 m_p3c;
     NiPoint3 m_p48;
 };
-struct S_00b3cf40_Random
+struct CIdvRandom_Random
 {
-    S_00b3cf40_Random();
-    ~S_00b3cf40_Random();
-    float FUN_00b3f130(float lo, float fMax);
+    CIdvRandom_Random();
+    ~CIdvRandom_Random();
+    float GetUniform(float lo, float fMax);
 };
-static const float DAT_01022958 = 10000.0f;
-struct S_00b3cf40
+static const float kFloat_10000_01022958 = 10000.0f;
+struct Init_Class
 {
     int unk00;
     int unk04;
@@ -93,7 +93,7 @@ struct S_00b3cf40
 
 #include <string>
 #include <vector>
-extern const float DAT_01030ff0, DAT_0101df44, DAT_01016248, DAT_010a587c, DAT_01017b78;
+extern const float kFloat_0p8_01030ff0, kFloat_0p2_0101df44, kFloat_0p5_01016248, kFloat_0p12, kFloat_10_01017b78;
 struct LeafPoint
 {
     float x, y, z;
@@ -104,27 +104,27 @@ struct LeafPoint
     LeafPoint(float xx, float yy);
     LeafPoint(float xx, float yy, float zz);
 };
-extern int DAT_01170384;
+extern int g_kParseErrorThrowInfo;
 
-struct S00b3d1b0_Str : std::string
+struct SIdvLeafInfo_Str : std::string
 {
-    S00b3d1b0_Str()
+    SIdvLeafInfo_Str()
     {}
-    S00b3d1b0_Str(const S00b3d1b0_Str& s) : std::string(s)
+    SIdvLeafInfo_Str(const SIdvLeafInfo_Str& s) : std::string(s)
     {}
 };
 
 extern "C" int* __cdecl _errno();
 extern "C" char* __cdecl strerror(int);
 
-struct S00b3d1b0_ErrBase
+struct SIdvLeafInfo_ErrBase
 {
     void** vtable;
     int unk04;
     int unk08;
     std::string m_str;
 
-    S00b3d1b0_ErrBase(const std::string& str);
+    SIdvLeafInfo_ErrBase(const std::string& str);
 };
 
 inline const std::string* ErrorMessage(const std::string& s)
@@ -136,29 +136,29 @@ inline std::string SystemError(int code)
 {
     return code ? std::string(strerror(*_errno())) : std::string("");
 }
-struct S00b3d1b0_Err : S00b3d1b0_ErrBase
+struct SIdvLeafInfo_Err : SIdvLeafInfo_ErrBase
 {
-    S00b3d1b0_Err(const std::string& msg, bool code = false)
-        : S00b3d1b0_ErrBase(msg + " [" + (code ? std::string(strerror(*_errno())) : std::string("")) + "]")
+    SIdvLeafInfo_Err(const std::string& msg, bool code = false)
+        : SIdvLeafInfo_ErrBase(msg + " [" + (code ? std::string(strerror(*_errno())) : std::string("")) + "]")
     {}
-    S00b3d1b0_Err(const std::string& msg, int code)
-        : S00b3d1b0_ErrBase(std::string(ErrorMessage(msg)->begin(), msg.end()) + " [" +
+    SIdvLeafInfo_Err(const std::string& msg, int code)
+        : SIdvLeafInfo_ErrBase(std::string(ErrorMessage(msg)->begin(), msg.end()) + " [" +
                             (code ? std::string(strerror(*_errno())) : std::string()) + "]")
     {}
-    S00b3d1b0_Err(const S00b3d1b0_Err&);
-    ~S00b3d1b0_Err();
+    SIdvLeafInfo_Err(const SIdvLeafInfo_Err&);
+    ~SIdvLeafInfo_Err();
 };
 
-struct S00b3d1b0_Name : S00b3d1b0_Str
+struct CIdvFilename_Name : SIdvLeafInfo_Str
 {
-    S00b3d1b0_Name()
+    CIdvFilename_Name()
     {}
-    S00b3d1b0_Name(S00b3d1b0_Str s) : S00b3d1b0_Str(s)
+    CIdvFilename_Name(SIdvLeafInfo_Str s) : SIdvLeafInfo_Str(s)
     {}
-    S00b3d1b0_Name ProcessEntries_00b09f90();
+    CIdvFilename_Name NoPath();
 };
 
-struct S00b3d1b0_Src
+struct CTreeFileAccess_Src
 {
     int GetNextElement();
     int ReadToken()
@@ -166,56 +166,56 @@ struct S00b3d1b0_Src
         return GetNextElement();
     }
     float CTreeFileAccess_ParseFloat();
-    char ProcessAndTransformResult_00b06180();
+    char ParseBool();
     LeafPoint GetVector3();
-    S00b3d1b0_Str CTreeFileAccess_ParseString();
+    SIdvLeafInfo_Str CTreeFileAccess_ParseString();
 };
 
-struct S00b3d1b0_Leaf
+struct SIdvLeafInfo_Leaf
 {
     char m_iWordAt00;
     LeafPoint m_iWordAt04;
     float m_10;
-    S00b3d1b0_Name m_14;
+    CIdvFilename_Name m_14;
     LeafPoint m_30;
     LeafPoint m_3c;
     LeafPoint m_48;
 
-    S00b3d1b0_Leaf()
-        : m_iWordAt00(false), m_iWordAt04(DAT_01030ff0), m_10(DAT_0101df44), m_30(DAT_01016248, 1.0f, 0.0f),
-          m_3c(DAT_010a587c, DAT_010a587c, 0.0f), m_48(DAT_01017b78, DAT_01017b78, 0.0f)
+    SIdvLeafInfo_Leaf()
+        : m_iWordAt00(false), m_iWordAt04(kFloat_0p8_01030ff0), m_10(kFloat_0p2_0101df44), m_30(kFloat_0p5_01016248, 1.0f, 0.0f),
+          m_3c(kFloat_0p12, kFloat_0p12, 0.0f), m_48(kFloat_10_01017b78, kFloat_10_01017b78, 0.0f)
     {}
 };
 
 template <>
-__forceinline std::vector<S00b3d1b0_Leaf>::iterator std::vector<S00b3d1b0_Leaf>::erase(const_iterator first_arg,
+__forceinline std::vector<SIdvLeafInfo_Leaf>::iterator std::vector<SIdvLeafInfo_Leaf>::erase(const_iterator first_arg,
                                                                                        const_iterator last_arg)
 {
     _Destroy(stdext::unchecked_copy(last_arg._Myptr, _Mylast, first_arg._Myptr), _Mylast);
     _Mylast -= last_arg._Myptr - first_arg._Myptr;
     return _Make_iter(first_arg);
 }
-struct S00b3d1b0_Obj
+struct SIdvLeafInfo
 {
     char m_iWordAt00;
     float m_iWordAt04;
     int m_8;
     int m_iThirdValue;
-    std::vector<S00b3d1b0_Leaf> m_10;
+    std::vector<SIdvLeafInfo_Leaf> m_10;
     float m_28;
     float m_2c;
     float m_30;
     int m_34;
 
-    void SIdvLeafInfo_Parse(S00b3d1b0_Src* cFile);
+    void SIdvLeafInfo_Parse(CTreeFileAccess_Src* cFile);
 };
 
 // @fnv 0x00b3d1b0
-// src: XBOX_PDB 0x00b3d1b0
+// src: XBOX_RETAIL_PDB 0x00b3d1b0
 // pdb: SIdvLeafInfo::Parse | LeafInfo.obj | retail, upstream name already matches, high
 // pdb params: cFile
 // pdb locals: nToken, nCount, i, sLeaf
-void S00b3d1b0_Obj::SIdvLeafInfo_Parse(S00b3d1b0_Src* cFile)
+void SIdvLeafInfo::SIdvLeafInfo_Parse(CTreeFileAccess_Src* cFile)
 {
     int aTag = cFile->ReadToken();
     int count;
@@ -234,13 +234,13 @@ void S00b3d1b0_Obj::SIdvLeafInfo_Parse(S00b3d1b0_Src* cFile)
             m_30 = cFile->CTreeFileAccess_ParseFloat();
             break;
         case 3003:
-            cFile->ProcessAndTransformResult_00b06180();
+            cFile->ParseBool();
             break;
         case 3004:
             cFile->CTreeFileAccess_ParseFloat();
             break;
         case 3009:
-            m_iWordAt00 = cFile->ProcessAndTransformResult_00b06180();
+            m_iWordAt00 = cFile->ParseBool();
             break;
         case 3010:
             m_iWordAt04 = cFile->CTreeFileAccess_ParseFloat();
@@ -249,7 +249,7 @@ void S00b3d1b0_Obj::SIdvLeafInfo_Parse(S00b3d1b0_Src* cFile)
             cFile->CTreeFileAccess_ParseFloat();
             break;
         case 3006:
-            cFile->ProcessAndTransformResult_00b06180();
+            cFile->ParseBool();
             break;
         case 3007:
             m_28 = cFile->CTreeFileAccess_ParseFloat();
@@ -264,7 +264,7 @@ void S00b3d1b0_Obj::SIdvLeafInfo_Parse(S00b3d1b0_Src* cFile)
             m_10.resize(count);
             for (i = 0; i < count; ++i)
             {
-                S00b3d1b0_Leaf leaf;
+                SIdvLeafInfo_Leaf leaf;
                 aTag = cFile->ReadToken();
                 aTag = cFile->ReadToken();
                 do
@@ -272,7 +272,7 @@ void S00b3d1b0_Obj::SIdvLeafInfo_Parse(S00b3d1b0_Src* cFile)
                     switch (aTag)
                     {
                     case 4000:
-                        leaf.m_iWordAt00 = cFile->ProcessAndTransformResult_00b06180();
+                        leaf.m_iWordAt00 = cFile->ParseBool();
                         break;
                     case 4001:
                         leaf.m_iWordAt04 = cFile->GetVector3();
@@ -282,7 +282,7 @@ void S00b3d1b0_Obj::SIdvLeafInfo_Parse(S00b3d1b0_Src* cFile)
                         break;
                     case 4003:
                         leaf.m_14 = cFile->CTreeFileAccess_ParseString();
-                        leaf.m_14 = leaf.m_14.ProcessEntries_00b09f90();
+                        leaf.m_14 = leaf.m_14.NoPath();
                         break;
                     case 4004:
                         leaf.m_30 = cFile->GetVector3();
@@ -297,7 +297,7 @@ void S00b3d1b0_Obj::SIdvLeafInfo_Parse(S00b3d1b0_Src* cFile)
                         cFile->CTreeFileAccess_ParseFloat();
                         break;
                     default:
-                        throw S00b3d1b0_Err("malformed single leaf information", false);
+                        throw SIdvLeafInfo_Err("malformed single leaf information", false);
                     }
                     aTag = cFile->ReadToken();
                 } while (aTag != 1008);
@@ -307,7 +307,7 @@ void S00b3d1b0_Obj::SIdvLeafInfo_Parse(S00b3d1b0_Src* cFile)
             break;
         }
         default:
-            throw S00b3d1b0_Err("malformed general leaf information", (int)0);
+            throw SIdvLeafInfo_Err("malformed general leaf information", (int)0);
         }
         aTag = cFile->ReadToken();
     } while (aTag != 1005);

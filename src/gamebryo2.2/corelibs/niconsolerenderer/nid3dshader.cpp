@@ -59,7 +59,7 @@ inline void NiD3DShaderConstantMap::DecRefCount()
 // @fnv 0x00e80580
 unsigned int NiD3DShader::IsRendererActive()
 {
-    return DAT_0126f74c != 0;
+    return g_pCurrentShaderObject_0126f74c != 0;
 }
 
 // @fnv 0x00e81100
@@ -67,18 +67,18 @@ unsigned int NiD3DShader::IsRendererActive()
 // pdb: NiD3DShader::_SDMInit | NiD3DShader.obj | retail, string-set bridge, high
 void NiD3DShader::_SDMInit()
 {
-    char* oldString = DAT_0126f750;
-    if (oldString != &DAT_010ef37c)
+    char* oldString = g_kSCMExtraDataName;
+    if (oldString != &str_NDLSCMData)
     {
-        DAT_0126f750 = NiGlobalStringTable::AddString(&DAT_010ef37c);
+        g_kSCMExtraDataName = NiGlobalStringTable::AddString(&str_NDLSCMData);
         if (oldString != EmptyFS.m_kHandle)
             InterlockedDecrement((long volatile*)(oldString - 8));
     }
-    DAT_0126f738 = &SetShadowWorldView;
-    DAT_0126f73c = &NiD3DShader_PackWorldPerspectiveEffect;
-    DAT_0126f740 = &UpdateWorldViewMatrix;
-    DAT_0126f744 = &SetWorldViewFromShadow;
-    DAT_0126f748 = &SetWorldViewMatrix;
+    g_apfnSetShaderTransforms = &SetShadowWorldView;
+    g_pfnPackWorldPerspectiveEffect = &NiD3DShader_PackWorldPerspectiveEffect;
+    g_pfnUpdateWorldViewMatrix = &UpdateWorldViewMatrix;
+    g_pfnSetWorldViewFromShadow = &SetWorldViewFromShadow;
+    g_pfnSetWorldViewMatrix = &SetWorldViewMatrix;
 }
 
 #include "nid3dshader_depth.h"
@@ -98,16 +98,16 @@ NiDX9AdditionalDepthStencilBufferData* NiDX9AdditionalDepthStencilBufferData::Cr
     // DX9 device parameters are not yet named in the shared renderer layout.
     unsigned int adapterFormat = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(renderer) + 0x5d0);
     unsigned int deviceType = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(renderer) + 0x5c8);
-    DepthDevice* d3d = DAT_0126f0d8;
+    DepthDevice* d3d = g_pkE6EC20Device_0126f0d8;
     unsigned int adapter = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(renderer) + 0x5c4);
     int hr = d3d->CheckDeviceFormat(adapter, deviceType, adapterFormat, 2, 1, d3dFormat);
     if (hr < 0)
     {
-        ((void(__cdecl*)(const char*, ...)) & NiD3DDefaultShader::SetShaderName)(&DAT_010ef1f0, GetHRESULTText(hr));
+        ((void(__cdecl*)(const char*, ...)) & NiD3DDefaultShader::SetShaderName)(&str_NiDX9AdditionalDepthStencilBufferDat, GetHRESULTText(hr));
         return 0;
     }
     NiDX9AdditionalDepthStencilBufferData* data = new NiDX9AdditionalDepthStencilBufferData;
-    data->m_bDiscard = DAT_011bf400;
+    data->m_bDiscard = g_iTextureDiscardMode;
     data->m_eMSAAPref = static_cast<Ni2DBuffer::MultiSamplePreference>(preference);
     unsigned int multisampleType;
     switch (preference)
@@ -134,7 +134,7 @@ NiDX9AdditionalDepthStencilBufferData* NiDX9AdditionalDepthStencilBufferData::Cr
                                           reinterpret_cast<DepthSurface**>(&data->m_pkSurface), 0);
     if (hr < 0)
     {
-        ((void(__cdecl*)(const char*, ...)) & NiD3DDefaultShader::SetShaderName)(&DAT_010ef1f0, GetHRESULTText(hr));
+        ((void(__cdecl*)(const char*, ...)) & NiD3DDefaultShader::SetShaderName)(&str_NiDX9AdditionalDepthStencilBufferDat, GetHRESULTText(hr));
         delete data;
         return 0;
     }
@@ -156,7 +156,7 @@ extern "C" void __cdecl NiD3DPass_InitializePools();
 extern "C" void __cdecl CreateStagePool();
 
 // @fnv 0x00e80620
-// src: COMMUNITY 0x00e80620
+// src: XBOX_RETAIL_PDB 0x00e80620
 // pdb: NiD3DShader::InitializePools | NiD3DShader.obj | retail, upstream name already matches, high
 void __cdecl NiD3DShader_InitializePools()
 {
@@ -168,7 +168,7 @@ extern "C" void __cdecl ClearSpawnedObject();
 extern "C" void __cdecl DestroyStagePool();
 
 // @fnv 0x00e80630
-// src: COMMUNITY 0x00e80630
+// src: XBOX_RETAIL_PDB 0x00e80630
 // pdb: NiD3DShader::ShutdownPools | NiD3DShader.obj | retail, upstream name already matches, high
 void __cdecl NiD3DShader_ShutdownPools()
 {
@@ -180,10 +180,10 @@ void __cdecl NiD3DShader_ShutdownPools()
 // pdb: NiD3DShader::_SDMShutdown | NiD3DShader.obj | debug, object-file run extension, low
 void ResetGlobalString()
 {
-    char* old = DAT_0126f750;
+    char* old = g_kSCMExtraDataName;
     if (old != 0)
     {
-        DAT_0126f750 = NiGlobalStringTable::AddString(0);
+        g_kSCMExtraDataName = NiGlobalStringTable::AddString(0);
         if (old != EmptyFS.m_kHandle)
             InterlockedDecrement((long*)(old - 8));
     }
@@ -204,12 +204,12 @@ void __fastcall UseShaderDeclaration(NiD3DShader* shader, void*, NiD3DShaderDecl
     }
 }
 
-extern const char* const g_0126f754_arg1;
+extern const char* const NiD3DShader_ms_RTTI_base;
 
 // @fnv 0x00e818c0
 void* __fastcall GetShaderInstanceDesc(NiD3DShaderInterface* shader, void*)
 {
-    return (void*)&g_0126f754_arg1;
+    return (void*)&NiD3DShader_ms_RTTI_base;
 }
 
 extern "C" void __cdecl BindShaderConstants(NiD3DShader*, NiGeometry*);
@@ -228,13 +228,13 @@ struct FakeRenderer008
     virtual unsigned int V8(void*, void*, void*, void*, void*, void*, void*, int);
 };
 // @fnv 0x00e805b0
-// src: COMMUNITY 0x00e805b0
+// src: XBOX_RETAIL_PDB 0x00e805b0
 // pdb: NiD3DShader::SetupRenderingPass | NiD3DShader.obj | retail, upstream name already matches, high
 // pdb params: pkGeometry, pkSkin, pkRendererData, pkState, pkEffects, kWorld, kWorldBound
 // pdb locals: uiRet, pkBuffData
 unsigned int __stdcall NiD3DShader_SetupRenderingPass(void* pkGeometry, void* pkSkin, void* pkRendererData, void* pkState, void* pkEffects, void* kWorld, void* kWorldBound)
 {
-    return ((FakeRenderer008*)DAT_0126f74c)->V8(pkGeometry, pkSkin, pkRendererData, pkState, pkEffects, kWorld, kWorldBound, 0);
+    return ((FakeRenderer008*)g_pCurrentShaderObject_0126f74c)->V8(pkGeometry, pkSkin, pkRendererData, pkState, pkEffects, kWorld, kWorldBound, 0);
 }
 
 struct VirtHelper
@@ -272,6 +272,7 @@ unsigned int __fastcall SetupGeometryShader(NiD3DShader* shader, void*, void* a1
 }
 
 // @fnv 0x00e818a0
+// src: XBOX_RETAIL_PDB 0x00e818a0
 // pdb: NiD3DShaderInterface::NiD3DShaderInterface | NiD3DShaderInterface.obj | retail, upstream name already matches, high
 NiD3DShaderInterface::NiD3DShaderInterface() throw()
 {
@@ -287,7 +288,7 @@ void __fastcall UnloadShader(NiD3DShader* shader, void*)
     NiD3DPass* pkPass;
     NiD3DVertexShader* pkVS;
     NiD3DPixelShader* pkPS;
-    pkPass = (NiD3DPass*)DAT_0126f74c;
+    pkPass = (NiD3DPass*)g_pCurrentShaderObject_0126f74c;
     if (pkPass)
     {
         pkPS = pkPass->m_spPixelShader.m_pObject;
@@ -301,13 +302,14 @@ void __fastcall UnloadShader(NiD3DShader* shader, void*)
 }
 
 // @fnv 0x00e814b0
+// src: XBOX_RETAIL_PDB 0x00e814b0
 // pdb: NiD3DShader::RecreateRendererData | NiD3DShader.obj | retail, call graph (shared callers), medium
 // pdb locals: pkPass, pkVS, pkPS
 void __fastcall BuildVertexShader(NiD3DShader* shader, void*)
 {
     if (shader->m_pkD3DRenderer)
     {
-        NiD3DPass* pkPass = (NiD3DPass*)DAT_0126f74c;
+        NiD3DPass* pkPass = (NiD3DPass*)g_pCurrentShaderObject_0126f74c;
         NiD3DVertexShader* pkVS;
         NiD3DPixelShader* pkPS;
         if (pkPass)
@@ -336,7 +338,7 @@ unsigned int __fastcall UpdateGeometryEffects(NiD3DShader* shader, void*, void* 
 }
 
 // Dispatch a member pointer of this object to a global dispatcher object.
-// The global dispatcher is looked up through the module global DAT_0126f74c;
+// The global dispatcher is looked up through the module global g_pCurrentShaderObject_0126f74c;
 // when it is not created yet the call is skipped.
 
 class GlobalDispatchTarget
@@ -351,7 +353,7 @@ class GlobalDispatchTarget
 // @fnv 0x00e80590
 unsigned int __fastcall GetPassCount(NiD3DShader* shader, void*)
 {
-    GlobalDispatchTarget* pTarget = *reinterpret_cast<GlobalDispatchTarget**>(&DAT_0126f74c);
+    GlobalDispatchTarget* pTarget = *reinterpret_cast<GlobalDispatchTarget**>(&g_pCurrentShaderObject_0126f74c);
     if (pTarget != 0)
     {
         pTarget->v3(reinterpret_cast<void*>(shader->m_uiCurrentPass));
@@ -359,15 +361,15 @@ unsigned int __fastcall GetPassCount(NiD3DShader* shader, void*)
     return 0;
 }
 
-extern int DAT_01101294;
+extern int g_uiPassKeyShift;
 
-struct FUN_00e80640_Entry
+struct AddEntry_Entry
 {
     unsigned int m_uiKey;
     unsigned int m_uiCurrentValue;
 };
 
-class FUN_00e80640_cls
+class AddEntry_Class
 {
   public:
     unsigned int m_uiUnk00;
@@ -377,7 +379,7 @@ class FUN_00e80640_cls
     unsigned int m_uiUnk10;
     unsigned int m_uiUnk14;
     unsigned int m_auiCount[3];
-    FUN_00e80640_Entry* m_apEntries[3];
+    AddEntry_Entry* m_apEntries[3];
 
     void AddEntry(unsigned int a1, unsigned int a2, unsigned int idx, unsigned int a4, bool flag);
 };
@@ -385,10 +387,10 @@ class FUN_00e80640_cls
 // @fnv 0x00e80640
 // pdb: NiD3DShader::SetupGeometry | NiD3DShader.obj | debug, object-file run extension, low
 // pdb params: pkGeometry
-void FUN_00e80640_cls::AddEntry(unsigned int uiKeyLow, unsigned int uiKeyHigh, unsigned int uiArrayIndex,
+void AddEntry_Class::AddEntry(unsigned int uiKeyLow, unsigned int uiKeyHigh, unsigned int uiArrayIndex,
                                 unsigned int uiValue, bool flag)
 {
-    unsigned int v = (flag ? 0xff : uiKeyHigh) << DAT_01101294;
+    unsigned int v = (flag ? 0xff : uiKeyHigh) << g_uiPassKeyShift;
     m_apEntries[uiArrayIndex][m_auiCount[uiArrayIndex]].m_uiKey = v | uiKeyLow;
     m_apEntries[uiArrayIndex][m_auiCount[uiArrayIndex]].m_uiCurrentValue = uiValue;
     m_auiCount[uiArrayIndex]++;
@@ -428,11 +430,12 @@ ShaderLibrary* NiD3DShaderFactory_GetD3DShaderFactory();
 void PurgeD3DShader();
 typedef void (__thiscall *PurgeD3DShaderFunction)(NiDX9Renderer*, NiD3DShaderInterface*);
 
-void FUN_00e7f6b0(void* pkGroup);
+void ReleaseRenderStateGroup(void* pkGroup);
 
 unsigned int __fastcall GetImplementation(NiShader* shader);
 
 // @fnv 0x00e806c0
+// src: XBOX_RETAIL_PDB 0x00e806c0
 // pdb: NiD3DShader::~NiD3DShader | NiD3DShader.obj | retail, upstream name already matches, high
 // pdb locals: pkShaderFactory
 NiD3DShader::~NiD3DShader() throw()
@@ -452,9 +455,9 @@ NiD3DShader::~NiD3DShader() throw()
         reinterpret_cast<PurgeD3DShaderFunction>(&PurgeD3DShader)(
             reinterpret_cast<NiDX9Renderer*>(m_pkD3DRenderer), this);
     m_bInitialized = false;
-    FUN_00e7f6b0(m_pkRenderStateGroup);
+    ReleaseRenderStateGroup(m_pkRenderStateGroup);
     m_uiCurrentPass = 0;
-    DAT_0126f74c = 0;
+    g_pCurrentShaderObject_0126f74c = 0;
 }
 
 struct RenderState
@@ -479,6 +482,7 @@ struct IndexController
     virtual void vfn_2c(unsigned int index);
 };
 // @fnv 0x00e807d0
+// src: XBOX_DEBUG_PDB 0x00e807d0
 // pdb: NiD3DShader::SetupTransformations | NiD3DShader.obj | debug, call graph, high
 // pdb params: pkGeometry, pkSkin, pkPartition, pkRendererData, pkState, pkEffects, kWorld, kWorldBound
 int __fastcall SetupTransformations(NiD3DShader* shader, void*, void* unusedFirst, void* geometry, void* info, void* unusedFourth,
@@ -507,7 +511,7 @@ int __fastcall SetupTransformations(NiD3DShader* shader, void*, void* unusedFirs
     return 0;
 }
 
-namespace fnv_00e811d0 {
+namespace fnv_RenderPartitionedSkinGeometry {
 // The shader binding cache has counters at 0x18/0x20 (constructor 0x00ee8910); NiExtraData ends at 0x0c.
 struct ShaderConstantBindingCounts
 {
@@ -521,9 +525,9 @@ struct ShaderConstantBindingCounts
     int unk1C;
     int m_uiPixelCount;
 };
-extern char* DAT_0126f750;
+extern char* g_kSCMExtraDataName;
 
-extern int DAT_0126f74c;
+extern int g_pCurrentShaderObject_0126f74c;
 
 struct PassStub
 {
@@ -629,25 +633,25 @@ unsigned int __fastcall RenderPartitionedSkinGeometry(NiD3DShader* shader, void*
     if (apObject)
     {
         ShaderConstantBindingCounts* pExtraData = reinterpret_cast<ShaderConstantBindingCounts*>(
-            apObject->GetExtraData(*reinterpret_cast<NiFixedString*>(&DAT_0126f750)));
+            apObject->GetExtraData(*reinterpret_cast<NiFixedString*>(&g_kSCMExtraDataName)));
         if (pExtraData)
         {
             pExtraData->m_uiVertexCount = 0;
             pExtraData->m_uiPixelCount = 0;
         }
     }
-    unsigned int result = ((NiD3DPass*)DAT_0126f74c)->SetupShaderPrograms((NiGeometry*)apObject, (const NiSkinInstance*)a2, a3, (NiGeometryBufferData*)a4, (const NiPropertyState*)a5, (const NiDynamicEffectState*)a6, (const NiTransform*)a7, (const NiBound*)a8, (unsigned int)shader->m_uiCurrentPass);
+    unsigned int result = ((NiD3DPass*)g_pCurrentShaderObject_0126f74c)->SetupShaderPrograms((NiGeometry*)apObject, (const NiSkinInstance*)a2, a3, (NiGeometryBufferData*)a4, (const NiPropertyState*)a5, (const NiDynamicEffectState*)a6, (const NiTransform*)a7, (const NiBound*)a8, (unsigned int)shader->m_uiCurrentPass);
     NiD3DShaderConstantMap* pSubShader30 = shader->m_spPixelConstantMap.m_pObject;
     if (pSubShader30)
     {
-        void* t = ((NiD3DPass*)DAT_0126f74c)->m_spPixelShader.m_pObject;
+        void* t = ((NiD3DPass*)g_pCurrentShaderObject_0126f74c)->m_spPixelShader.m_pObject;
         if (t)
             pSubShader30->ConfigureShaderConstantMap((NiD3DShaderProgram*)t, (NiGeometry*)apObject, (const NiSkinInstance*)a2, (const NiSkinPartition::Partition*)a3, (NiGeometryBufferData*)a4, (const NiPropertyState*)a5, (const NiDynamicEffectState*)a6, *(const NiTransform*)a7, *(const NiBound*)a8, (unsigned int)shader->m_uiCurrentPass, true);
     }
     NiD3DShaderConstantMap* pSubShader34 = shader->m_spVertexConstantMap.m_pObject;
     if (pSubShader34)
     {
-        void* t = ((NiD3DPass*)DAT_0126f74c)->m_spVertexShader.m_pObject;
+        void* t = ((NiD3DPass*)g_pCurrentShaderObject_0126f74c)->m_spVertexShader.m_pObject;
         if (t)
             pSubShader34->ConfigureShaderConstantMap((NiD3DShaderProgram*)t, (NiGeometry*)apObject, (const NiSkinInstance*)a2, (const NiSkinPartition::Partition*)a3, (NiGeometryBufferData*)a4, (const NiPropertyState*)a5, (const NiDynamicEffectState*)a6, *(const NiTransform*)a7, *(const NiBound*)a8, (unsigned int)shader->m_uiCurrentPass, true);
     }
@@ -659,15 +663,15 @@ unsigned int __fastcall RenderPartitionedSkinGeometry(NiD3DShader* shader, void*
     }
     return result;
 }
-}  // namespace fnv_00e811d0
+}  // namespace fnv_RenderPartitionedSkinGeometry
 
 // @fnv 0x00e814f0
-// src: COMMUNITY 0x00e814f0
+// src: XBOX_DEBUG_PDB 0x00e814f0
 // pdb: NiD3DShader::GetVSPresentAllPasses | NiD3DShader.obj | debug, upstream name already matches, high
 // pdb locals: pkPass
 char __cdecl NiD3DShader_GetVSPresentAllPasses(void)
 {
-    return *(int*)(DAT_0126f74c + 0x5c) != 0;
+    return *(int*)(g_pCurrentShaderObject_0126f74c + 0x5c) != 0;
 }
 
 // Global renderer state pointer; the dword flag at +0x44 of the pointed-to
@@ -679,12 +683,12 @@ struct RendererState008
 };
 
 // @fnv 0x00e81500
-// src: COMMUNITY 0x00e81500
+// src: XBOX_DEBUG_PDB 0x00e81500
 // pdb: NiD3DShader::GetPSPresentAllPasses | NiD3DShader.obj | debug, upstream name already matches, high
 // pdb locals: pkPass
 unsigned char NiD3DShader_GetPSPresentAllPasses()
 {
-    RendererState008* pState = reinterpret_cast<RendererState008*>(DAT_0126f74c);
+    RendererState008* pState = reinterpret_cast<RendererState008*>(g_pCurrentShaderObject_0126f74c);
     return pState->m_iFadeIndex != 0;
 }
 
@@ -1391,9 +1395,9 @@ struct ModelRendererView
     ViewMatrix m_kSecondShadowMatrix;
 };
 
-extern unsigned int DAT_0126f0e4;
+extern unsigned int g_uiProjectedTexTransformFlags;
 
-// Sets beam texture state values, flags m_bFlag5e from DAT_0126f0e4, and builds pkState->m_kWorldView from the renderer view, rotation and translation.
+// Sets beam texture state values, flags m_bFlag5e from g_uiProjectedTexTransformFlags, and builds pkState->m_kWorldView from the renderer view, rotation and translation.
 // @fnv 0x00e80a50
 // src: COMMUNITY 0x00e80a50
 // pdb: NiD3DShader::PrepareGeometryForRendering | NiD3DShader.obj | debug, object-file run extension, low
@@ -1403,7 +1407,7 @@ void __cdecl NiD3DShader_PackWorldPerspectiveEffect(const ModelMatrix3* pkRot, c
                           const ModelRendererView* pkRenderer)
 {
     pkState->m_pCurrentRenderState->SetStageValue(0xb, 0x20000, bSave);
-    unsigned int uiValue = DAT_0126f0e4;
+    unsigned int uiValue = g_uiProjectedTexTransformFlags;
     if (uiValue != 0 && uiValue != 0x100)
         pkState->m_bFlag5e = true;
     else
@@ -1451,7 +1455,7 @@ struct Binding
     unsigned int key;
     void* data;
 };
-struct FUN_00ee8910
+struct ConstructScmExtraData_Class
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14;
     unsigned int vertexCount, unk1c, pixelCount;
@@ -1462,16 +1466,16 @@ struct FUN_00ee8910
     {
         return Object_DispatchCommandFour(size);
     }
-    FUN_00ee8910(char**, unsigned int, unsigned int);
+    ConstructScmExtraData_Class(char**, unsigned int, unsigned int);
     void AddVertex(unsigned int pass, ConstantEntry* entry, void* data)
     {
-        vertices[vertexCount].key = (pass << DAT_01101294) | entry->key;
+        vertices[vertexCount].key = (pass << g_uiPassKeyShift) | entry->key;
         vertices[vertexCount].data = data;
         ++vertexCount;
     }
     void AddPixel(unsigned int pass, ConstantEntry* entry, void* data)
     {
-        pixels[pixelCount].key = (pass << DAT_01101294) | entry->key;
+        pixels[pixelCount].key = (pass << g_uiPassKeyShift) | entry->key;
         pixels[pixelCount].data = data;
         ++pixelCount;
     }
@@ -1479,15 +1483,15 @@ struct FUN_00ee8910
 struct GeometryAccess
 {
     void DeleteExtraDataByKey(char**);
-    void* FUN_00a5bdd0(const NiFixedString&);
-    bool SetExtraDataName(FUN_00ee8910*);
+    void* NiObjectNET_GetExtraData(const NiFixedString&);
+    bool SetExtraDataName(ConstructScmExtraData_Class*);
 };
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 // @fnv 0x00e81510
 extern "C" void __cdecl BindShaderConstants(NiD3DShader* shader, NiGeometry* geometry)
 {
     GeometryAccess* pGeometryAccess = reinterpret_cast<GeometryAccess*>(geometry);
-    pGeometryAccess->DeleteExtraDataByKey(&DAT_0126f750);
+    pGeometryAccess->DeleteExtraDataByKey(&g_kSCMExtraDataName);
     unsigned int vertexCount = 0;
     unsigned int pixelCount = 0;
     if (shader->m_spVertexConstantMap.m_pObject)
@@ -1510,7 +1514,7 @@ extern "C" void __cdecl BindShaderConstants(NiD3DShader* shader, NiGeometry* geo
                 ++pixelCount;
         }
     }
-    NiD3DPass* pass = reinterpret_cast<NiD3DPass*>(DAT_0126f74c);
+    NiD3DPass* pass = reinterpret_cast<NiD3DPass*>(g_pCurrentShaderObject_0126f74c);
     if (pass)
     {
         NiD3DShaderConstantMap* pConstantMap = pass->m_spPixelConstantMap.m_pObject;
@@ -1538,8 +1542,8 @@ extern "C" void __cdecl BindShaderConstants(NiD3DShader* shader, NiGeometry* geo
     }
     if (vertexCount > 0 || pixelCount > 0)
     {
-        FUN_00ee8910* bindings = new FUN_00ee8910(&DAT_0126f750, vertexCount, pixelCount);
-        pass = reinterpret_cast<NiD3DPass*>(DAT_0126f74c);
+        ConstructScmExtraData_Class* bindings = new ConstructScmExtraData_Class(&g_kSCMExtraDataName, vertexCount, pixelCount);
+        pass = reinterpret_cast<NiD3DPass*>(g_pCurrentShaderObject_0126f74c);
         if (pass)
         {
             unsigned int count = 0;
@@ -1550,7 +1554,7 @@ extern "C" void __cdecl BindShaderConstants(NiD3DShader* shader, NiGeometry* geo
                 ConstantEntry* entry = GetConstantMapEntry(shader->m_spPixelConstantMap.m_pObject, i);
                 if (entry && (entry->flags & 0xf0000000) == 0x30000000)
                 {
-                    void* data = pGeometryAccess->FUN_00a5bdd0(entry->name);
+                    void* data = pGeometryAccess->NiObjectNET_GetExtraData(entry->name);
                     if (data)
                         bindings->AddPixel(255, entry, data);
                 }
@@ -1563,7 +1567,7 @@ extern "C" void __cdecl BindShaderConstants(NiD3DShader* shader, NiGeometry* geo
                 ConstantEntry* entry = GetConstantMapEntry(shader->m_spVertexConstantMap.m_pObject, i);
                 if (entry && (entry->flags & 0xf0000000) == 0x30000000)
                 {
-                    void* data = pGeometryAccess->FUN_00a5bdd0(entry->name);
+                    void* data = pGeometryAccess->NiObjectNET_GetExtraData(entry->name);
                     if (data)
                         bindings->AddVertex(255, entry, data);
                 }
@@ -1577,7 +1581,7 @@ extern "C" void __cdecl BindShaderConstants(NiD3DShader* shader, NiGeometry* geo
                     ConstantEntry* entry = GetConstantMapEntry(pConstantMap, i);
                     if (entry && (entry->flags & 0xf0000000) == 0x30000000)
                     {
-                        void* data = pGeometryAccess->FUN_00a5bdd0(entry->name);
+                        void* data = pGeometryAccess->NiObjectNET_GetExtraData(entry->name);
                         if (data)
                             bindings->AddPixel(0, entry, data);
                     }
@@ -1592,7 +1596,7 @@ extern "C" void __cdecl BindShaderConstants(NiD3DShader* shader, NiGeometry* geo
                     ConstantEntry* entry = GetConstantMapEntry(pConstantMap, i);
                     if (entry && (entry->flags & 0xf0000000) == 0x30000000)
                     {
-                        void* data = pGeometryAccess->FUN_00a5bdd0(entry->name);
+                        void* data = pGeometryAccess->NiObjectNET_GetExtraData(entry->name);
                         if (data)
                             bindings->AddVertex(0, entry, data);
                     }
@@ -1603,17 +1607,17 @@ extern "C" void __cdecl BindShaderConstants(NiD3DShader* shader, NiGeometry* geo
     }
 }
 
-extern "C" void __cdecl FUN_00e81a90();
+extern "C" void __cdecl NiD3DShaderInterface_Initialize();
 
 // @fnv 0x00e80570
-// src: XBOX_PDB 0x00e80570
+// src: XBOX_DEBUG_PDB 0x00e80570
 // pdb: NiD3DShader::Initialize | NiD3DShader.obj | debug, upstream name already matches, high
 void __cdecl NiD3DShader_Initialize()
 {
-    FUN_00e81a90();
+    NiD3DShaderInterface_Initialize();
 }
 
-struct FnvCpu_FUN_00eea530_CpuObject
+struct NiD3DShader_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1629,9 +1633,9 @@ struct FnvCpu_FUN_00eea530_CpuObject
     int NiD3DShader_GetShaderDecl();
 };
 // @fnv 0x00eea530
-// src: COMMUNITY 0x00eea530
+// src: XBOX_DEBUG_PDB 0x00eea530
 // pdb: NiD3DShader::GetShaderDecl | NiD3DShader.obj | debug, upstream name already matches, high
-int FnvCpu_FUN_00eea530_CpuObject::NiD3DShader_GetShaderDecl()
+int NiD3DShader_FnvCpu_FUN_CpuObject::NiD3DShader_GetShaderDecl()
 {
     return value;
 }

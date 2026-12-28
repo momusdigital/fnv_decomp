@@ -52,18 +52,18 @@ template <class Allocator, class T> class DecalNiTPointerListBase
 
 class TESTopic;
 // 0x0043b1b0 -> 0x0043b1d0 loads the first pointer as a string; this is a folded string view, not list traversal.
-struct FirstPointerStringView_0043b1b0
+struct BSstrnicmp_FirstPointerStringView
 {
-    const char* FUN_0043b1b0();
+    const char* BSstrnicmp();
 };
 #include "../../include/TESTopicInfoData.h"
 
-extern Setting DAT_011c5904;
-extern int DAT_011c57ec;
-extern unsigned int DAT_011c57f4;
-extern "C" const char DAT_0101e1c8[];
-extern "C" const char DAT_0101e19c[];
-extern "C" const char DAT_0101e174[];
+extern Setting bDebugDecals_011c5904;
+extern int g_iSimpleDecalCount;
+extern unsigned int g_uiSimpleDecalUpdateFlags;
+extern "C" const char str_DECALDecalSucceededOcclusionQuery[];
+extern "C" const char str_DECALDecalFailedOcclusionQuery[];
+extern "C" const char str_DECALPlacingSimpleDecal[];
 
 #include "../../include/NiRenderer.h"
 NiRenderer* NiXenonRenderer_GetRenderer();

@@ -11,6 +11,7 @@ static inline void AssignCollisionObject(NiAVObject* object, NiCollisionObject* 
 }
 
 // @fnv 0x00a80fd0
+// src: XBOX_DEBUG_PDB 0x00a80fd0
 // pdb: NiCollisionObject::LoadBinary | NiCollisionObject.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiCollisionObject::LoadBinary(NiStream& kStream)
@@ -19,6 +20,7 @@ void NiCollisionObject::LoadBinary(NiStream& kStream)
     kStream.ResetStreamState();
 }
 // @fnv 0x00a80ff0
+// src: XBOX_RETAIL_PDB 0x00a80ff0
 // pdb: NiCollisionObject::LinkObject | NiCollisionObject.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiCollisionObject::LinkObject(NiStream& kStream)
@@ -27,6 +29,7 @@ void NiCollisionObject::LinkObject(NiStream& kStream)
     m_pkSceneObject = static_cast<NiAVObject*>(kStream.GetLoadedObject());
 }
 // @fnv 0x00a810b0
+// src: XBOX_DEBUG_PDB 0x00a810b0
 // pdb: NiCollisionObject::SetSceneGraphObject | NiCollisionObject.obj | debug, call graph (shared callers), medium
 // pdb params: pkSceneObject
 void NiCollisionObject::SetSceneObject(NiAVObject* object)
@@ -42,16 +45,17 @@ NiCollisionObject::NiCollisionObject(NiAVObject* apSceneObject) : m_pkSceneObjec
         AssignCollisionObject(apSceneObject, this);
 }
 
-extern char const* const g_01267b70_arg1;
+extern char const* const bhkNiCollisionObject_ms_RTTI_base;
 
 // @fnv 0x00a810a0
 // src: COMMUNITY 0x00a810a0
 char const* const* __cdecl NiCollisionObject_GetRTTI()
 {
-    return &g_01267b70_arg1;
+    return &bhkNiCollisionObject_ms_RTTI_base;
 }
 
 // @fnv 0x00a81010
+// src: XBOX_RETAIL_PDB 0x00a81010
 // pdb: NiCollisionObject::RegisterStreamables | NiCollisionObject.obj | retail, upstream name already matches, high
 // pdb params: kStream
 bool NiCollisionObject::RegisterStreamables(NiStream& kStream)
@@ -64,6 +68,7 @@ bool NiCollisionObject::RegisterStreamables(NiStream& kStream)
 }
 
 // @fnv 0x00a81040
+// src: XBOX_RETAIL_PDB 0x00a81040
 // pdb: NiCollisionObject::SaveBinary | NiCollisionObject.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiCollisionObject::SaveBinary(NiStream& kStream)
@@ -73,6 +78,7 @@ void NiCollisionObject::SaveBinary(NiStream& kStream)
 }
 
 // @fnv 0x00a81060
+// src: XBOX_RETAIL_PDB 0x00a81060
 // pdb: NiCollisionObject::IsEqual | NiCollisionObject.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 bool NiCollisionObject::IsEqual(NiObject* pkObject) const
@@ -106,6 +112,7 @@ const char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString
 const char* __cdecl NiGetViewerString_00a7d5a0(char const* pcPrefix, void* pvValue);
 
 // @fnv 0x00a81100
+// src: XBOX_RETAIL_PDB 0x00a81100
 // pdb: NiCollisionObject::GetViewerStrings | NiCollisionObject.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void NiCollisionObject::GetViewerStrings(NiViewerStringsArray* pkStrings)
@@ -116,6 +123,7 @@ void NiCollisionObject::GetViewerStrings(NiViewerStringsArray* pkStrings)
 }
 
 // @fnv 0x00a81160
+// src: XBOX_RETAIL_PDB 0x00a81160
 // pdb: NiCollisionObject::AddViewerStrings | NiCollisionObject.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiCollisionObject::AddViewerStrings(NiViewerStringsArray* pkStrings)

@@ -9,7 +9,7 @@ extern "C" unsigned int __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
 extern "C" int __cdecl memmove_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
 void* __cdecl operator new(unsigned int uiSize);
-void __cdecl FUN_00ec7c56();
+void __cdecl InvalidParameterNoInfoS_00ec7c56();
 namespace std {
 class exception
 {
@@ -251,7 +251,7 @@ struct String : public StringVal
     const char& operator[](unsigned int uiOff) const
     {
         if (!(uiOff <= m_uiSize))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         do
         {
         } while (0);
@@ -383,8 +383,8 @@ void __cdecl Object_Length_error_Thunk()
 
 namespace xlenb0f {
 extern "C" unsigned int __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -392,12 +392,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)

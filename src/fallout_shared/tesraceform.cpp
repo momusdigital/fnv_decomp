@@ -33,6 +33,7 @@ unsigned char ToArrayIndex(int section, Index actorValue);
 
 // Resolves the stored race form ID against the owner's file, looks up the TESRace, and warns if the race cannot be found.
 // @fnv 0x0048b920
+// src: XBOX_RETAIL_PDB 0x0048b920
 // pdb: TESRaceForm::InitItem | TESRaceForm.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: itempint
@@ -63,6 +64,7 @@ void TESRaceForm::InitItem(TESForm* apOwner)
 
 // Returns a skill value from kData arrays (plus offset unless IsAutoCalculated), otherwise delegates to ActorValueOwner::GetActorValue.
 // @fnv 0x00607850
+// src: XBOX_RETAIL_PDB 0x00607850
 // pdb: TESNPC::GetActorValue | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: aiWhich
 // pdb locals: iresult, i
@@ -85,6 +87,7 @@ int TESNPC::GetActorValue(ActorValue::Index aiWhich)
 
 // Casts component to TESRaceForm and, if successful, sets this form's race to the component's race.
 // @fnv 0x0048b870
+// src: XBOX_RETAIL_PDB 0x0048b870
 // pdb: TESRaceForm::CopyComponent | TESRaceForm.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pcopy
@@ -98,6 +101,7 @@ void TESRaceForm::BaseFormRecord(BaseFormComponent* apCopyFC)
 
 // Returns the actor value for the given ActorValue::Index converted to float.
 // @fnv 0x005f7480
+// src: XBOX_RETAIL_PDB 0x005f7480
 // pdb: TESActorBase::GetActorFloatValue | TESCreature.obj | retail, vtable slot, high
 // pdb params: aiWhich
 float TESActorBase::GetCurrentActorValue(ActorValue::Index aiWhich)
@@ -107,6 +111,7 @@ float TESActorBase::GetCurrentActorValue(ActorValue::Index aiWhich)
 
 // Returns true if apCompareFC is not a TESRaceForm or its race differs from this form's race; otherwise false.
 // @fnv 0x0048b8c0
+// src: XBOX_RETAIL_PDB 0x0048b8c0
 // pdb: TESRaceForm::CompareComponent | TESRaceForm.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pcompare

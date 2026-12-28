@@ -15,7 +15,7 @@ struct DialoguePackageComparison : TESDialoguePackageData
 };
 
 // @fnv 0x0067b470
-// src: XBOX_PDB 0x0067b470
+// src: XBOX_RETAIL_PDB 0x0067b470
 // pdb: TESDialoguePackageData::Compare | PackageDataDialogue.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp

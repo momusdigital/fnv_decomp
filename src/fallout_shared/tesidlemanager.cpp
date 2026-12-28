@@ -24,6 +24,7 @@ bool TESIdleManager::GetUsedItemActivate()
 }
 
 // @fnv 0x00600690
+// src: XBOX_RETAIL_PDB 0x00600690
 // pdb: TESIdleManager::GetLooseIdleArray | TESIdleManager.obj | retail, object-file run extension, high
 // pdb params: apIdleDir
 // pdb locals: pretarray, proot
@@ -54,7 +55,7 @@ void TESIdleManager::GetIdleDirName(const char* apInDir, char* apOutDir)
     if (apInDir && apInDir[0])
     {
         TaskQueueInterface::CopyStringToBuffer(buffer, sizeof(buffer), apInDir);
-        match = FUN_004812f0(buffer, fnv_tesidlemanager_idle_anims);
+        match = AudStrStr(buffer, fnv_tesidlemanager_idle_anims);
         if (match)
         {
             match += BSStringLength<char>(fnv_tesidlemanager_idle_anims);
@@ -77,6 +78,7 @@ void TESIdleManager::GetIdleDirName(const char* apInDir, char* apOutDir)
 
 // Builds a path from directory and the idle anims folder, looks it up in the map, and returns the weapon's list from the found entry.
 // @fnv 0x00600700
+// src: XBOX_RETAIL_PDB 0x00600700
 // pdb: TESIdleManager::GetRootFilenameList | TESIdleManager.obj | retail, call graph (shared callers), high
 // pdb params: apIdleDir, aeWeaponGroup
 // pdb locals: pret, plastSlash, searchPath, proot
@@ -103,6 +105,7 @@ BSSimpleList<const char*>* TESIdleManager::FindIdleArrayEntry(const char* apIdle
 }
 
 // @fnv 0x005ffc20
+// src: XBOX_DEBUG_PDB 0x005ffc20
 // pdb: TESIdleManager::InitLoadedIdles | TESIdleManager.obj | debug, object-file gap fill, medium
 // pdb locals: isize, iter, i, pidle, proot, pignore, icount, tempstring
 void TESIdleManager::InitializeIdleAnimations()
@@ -128,6 +131,7 @@ void TESIdleManager::InitializeIdleAnimations()
 }
 
 // @fnv 0x00600950
+// src: XBOX_RETAIL_PDB 0x00600950
 // pdb: TESIdleManager::GetIdleToPlay | TESIdleManager.obj | retail, call graph (shared callers), medium
 // pdb params: apActionRef, apTargetRef
 // pdb locals: pretidle, pactionAnim, idledir, parray, icount, i, pidle
@@ -215,7 +219,7 @@ IdleAnimationDirectoryEntry* TESIdleManager::AddRootIdleArray(const char* apIdle
         IdleAnimationDirectoryEntry* fallback;
         {
             IdleAnimationDirectoryEntry* supplied;
-            if ((!DAT_011cb71c || abForceList) && apIdleDir && apIdleDir[0])
+            if ((!g_bAddingRootFilenames || abForceList) && apIdleDir && apIdleDir[0])
             {
                 result = (IdleAnimationDirectoryEntry*)GetRootIdleArray(apIdleDir);
                 if (!result)
@@ -236,10 +240,10 @@ IdleAnimationDirectoryEntry* TESIdleManager::AddRootIdleArray(const char* apIdle
                         }
                     }
                     fallback = new IdleAnimationDirectoryEntry(apIdleDir);
-                    DAT_011cb71c = true;
+                    g_bAddingRootFilenames = true;
                     fallback->IDLE_ANIM_ROOT_AddRootFilenameList(
                         g_modelLoader->GetModelFileList(apIdleDir, true, false, ANIM_GROUP_WEAPON_ENUM_AGW_NONE));
-                    DAT_011cb71c = false;
+                    g_bAddingRootFilenames = false;
                     InsertOrUpdate(apIdleDir, fallback);
                     result = fallback;
                 }
@@ -249,12 +253,12 @@ IdleAnimationDirectoryEntry* TESIdleManager::AddRootIdleArray(const char* apIdle
     return result;
 }
 
-bool __fastcall _ref_008256d0(BSSimpleList<const char*>*);
-const char** __fastcall _ref_006815c0(BSSimpleList<const char*>*);
-void __fastcall _ref_0063f7b0(BSSimpleList<const char*>*);
+bool __fastcall IsEmpty_008256d0(BSSimpleList<const char*>*);
+const char** __fastcall GetItem_ref_006815c0(BSSimpleList<const char*>*);
+void __fastcall RemoveHead_0063f7b0(BSSimpleList<const char*>*);
 
 // @fnv 0x006003c0
-// src: XBOX_RETAIL_PDB 0x006003c0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x006003c0
 // pdb: TESIdleManager::RebuildRootFilenameLists | TESIdleManager.obj | retail, call graph, high
 // pdb locals: iter, pidledir, proot, n, pfilename
 void __fastcall TESIdleManager_RebuildRootFilenameLists(void* thisPtr)
@@ -271,11 +275,11 @@ void __fastcall TESIdleManager_RebuildRootFilenameLists(void* thisPtr)
             {
                 if (root->m_ppFileListsByWeapon[i])
                 {
-                    while (!_ref_008256d0(root->m_ppFileListsByWeapon[i]))
+                    while (!IsEmpty_008256d0(root->m_ppFileListsByWeapon[i]))
                     {
-                        const char* pString = *_ref_006815c0(root->m_ppFileListsByWeapon[i]);
+                        const char* pString = *GetItem_ref_006815c0(root->m_ppFileListsByWeapon[i]);
                         delete pString;
-                        _ref_0063f7b0(root->m_ppFileListsByWeapon[i]);
+                        RemoveHead_0063f7b0(root->m_ppFileListsByWeapon[i]);
                     }
                     delete root->m_ppFileListsByWeapon[i];
                     root->m_ppFileListsByWeapon[i] = 0;
@@ -286,7 +290,7 @@ void __fastcall TESIdleManager_RebuildRootFilenameLists(void* thisPtr)
     }
 }
 
-struct FUN_006004f0_shell : public TESIdleManager
+struct TESIdleManager_View : public TESIdleManager
 {
     NiFormArray* TESIdleManager_AddRootIdleArray(TESForm*);
 };
@@ -296,7 +300,7 @@ struct FUN_006004f0_shell : public TESIdleManager
 // pdb: TESIdleManager::AddRootIdleArray | TESIdleManager.obj | retail, call graph, high
 // pdb params: apIdleDir, apList, abForceList
 // pdb locals: pretarray, proot, plastSlash, searchPath
-NiFormArray* FUN_006004f0_shell::TESIdleManager_AddRootIdleArray(TESForm* apForm)
+NiFormArray* TESIdleManager_View::TESIdleManager_AddRootIdleArray(TESForm* apForm)
 {
     IdleAnimationDirectoryEntry* pretarray = 0;
     if (apForm)
@@ -308,8 +312,8 @@ NiFormArray* FUN_006004f0_shell::TESIdleManager_AddRootIdleArray(TESForm* apForm
     return (NiFormArray*)pretarray;
 }
 
-namespace fnv_00600560 {
-struct FUN_00600560_shell : public TESIdleManager
+namespace fnv_GetRootIdleArray {
+struct GetRootIdleArray_Class : public TESIdleManager
 {
     NiFormArray* TESIdleManager_GetRootIdleArray(TESForm*);
 };
@@ -320,7 +324,7 @@ struct FUN_00600560_shell : public TESIdleManager
 // pdb: TESIdleManager::GetRootIdleArray | TESIdleManager.obj | retail, object-file run extension, high
 // pdb params: apIdleDir
 // pdb locals: pretarray, proot
-NiFormArray* FUN_00600560_shell::TESIdleManager_GetRootIdleArray(TESForm* apIdleDir)
+NiFormArray* GetRootIdleArray_Class::TESIdleManager_GetRootIdleArray(TESForm* apIdleDir)
 {
     NiFormArray* pretarray = 0;
     if (apIdleDir && *(const char*)apIdleDir)
@@ -333,10 +337,10 @@ NiFormArray* FUN_00600560_shell::TESIdleManager_GetRootIdleArray(TESForm* apIdle
     }
     return pretarray;
 }
-}  // namespace fnv_00600560
+}  // namespace fnv_GetRootIdleArray
 
-namespace fnv_00600630 {
-struct FUN_00600630_shell : public TESIdleManager
+namespace fnv_GetLooseIdleArray {
+struct GetLooseIdleArray_Class : public TESIdleManager
 {
     NiFormArray* TESIdleManager_GetLooseIdleArray(TESForm*);
 };
@@ -347,7 +351,7 @@ struct FUN_00600630_shell : public TESIdleManager
 // pdb: TESIdleManager::GetLooseIdleArray | TESIdleManager.obj | retail, object-file run extension, high
 // pdb params: apIdleDir
 // pdb locals: pretarray, proot
-NiFormArray* FUN_00600630_shell::TESIdleManager_GetLooseIdleArray(TESForm* apIdleDir)
+NiFormArray* GetLooseIdleArray_Class::TESIdleManager_GetLooseIdleArray(TESForm* apIdleDir)
 {
     NiFormArray* pretarray = 0;
     if (apIdleDir && *(const char*)apIdleDir != '\0')
@@ -360,7 +364,7 @@ NiFormArray* FUN_00600630_shell::TESIdleManager_GetLooseIdleArray(TESForm* apIdl
     }
     return pretarray;
 }
-}  // namespace fnv_00600630
+}  // namespace fnv_GetLooseIdleArray
 
 extern int _fnv_tesidlemanager_used_item;
 
@@ -371,22 +375,22 @@ void TESIdleManager_SetUsedItem(int param)
     _fnv_tesidlemanager_used_item = param;
 }
 
-extern int DAT_01199c8c;
+extern int g_iUsedItemLevel;
 
 // @fnv 0x00600910
 // src: XBOX_PDB 0x00600910
 int __cdecl TESIdleManager_GetUsedItemLevel()
 {
-    return DAT_01199c8c;
+    return g_iUsedItemLevel;
 }
 
-extern int DAT_01199c8c;
+extern int g_iUsedItemLevel;
 
 // @fnv 0x00600920
 // src: XBOX_PDB 0x00600920
 void TESIdleManager_SetUsedItemLevel(int value)
 {
-    DAT_01199c8c = value;
+    g_iUsedItemLevel = value;
 }
 
 extern unsigned char _fnv_tesidlemanager_used_item_activate;
@@ -399,32 +403,33 @@ void TESIdleManager_SetUsedItemActivate(unsigned char value)
 }
 
 void _Deallocate(void*);
-struct S005fff90
+struct IDLE_ANIM_ROOT
 {
-    void FUN_005fffc0();
-    void* FUN_005fff90(unsigned int);
+    void IDLE_ANIM_ROOT_View();
+    void* DeleteIdleAnimRoot(unsigned int);
 };
 // @fnv 0x005fff90
+// src: GUESS 0x005fff90 (confidence: medium)
 // pdb: IDLE_ANIM_ROOT::`scalar deleting destructor' | TESIdleManager.obj | debug, object-file gap fill, medium
-void* S005fff90::FUN_005fff90(unsigned int flags)
+void* IDLE_ANIM_ROOT::DeleteIdleAnimRoot(unsigned int flags)
 {
-    FUN_005fffc0();
+    IDLE_ANIM_ROOT_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_006005c0_shell : public TESIdleManager
+struct GetRootIdleArray_Class_006005c0 : public TESIdleManager
 {
     NiFormArray* _TESIdleManager_GetIdleAnimRoot(const char* apForm);
 };
 
 // @fnv 0x006005c0
-// src: COMMUNITY 0x006005c0
+// src: XBOX_RETAIL_PDB 0x006005c0
 // pdb: TESIdleManager::GetRootIdleArray | TESIdleManager.obj | retail, object-file run extension, high
 // pdb params: apIdleDir
 // pdb locals: pretarray, proot
-NiFormArray* FUN_006005c0_shell::_TESIdleManager_GetIdleAnimRoot(const char* apForm)
+NiFormArray* GetRootIdleArray_Class_006005c0::_TESIdleManager_GetIdleAnimRoot(const char* apForm)
 {
     NiFormArray* result = 0;
     if (apForm)
@@ -436,25 +441,26 @@ NiFormArray* FUN_006005c0_shell::_TESIdleManager_GetIdleAnimRoot(const char* apF
     return result;
 }
 
-struct S_005fffc0_C
+struct IDLE_ANIM_ROOT_Class
 {
     int unk00;
     int unk04;
-    ~S_005fffc0_C();
+    ~IDLE_ANIM_ROOT_Class();
 };
 
-struct FUN_005fffc0
+struct IDLE_ANIM_ROOT_View
 {
     NiFormArray unk00;
     NiFormArray unk18;
-    S_005fffc0_C unk30;
-    ~FUN_005fffc0();
+    IDLE_ANIM_ROOT_Class unk30;
+    ~IDLE_ANIM_ROOT_View();
 };
 
 // Destroys the directory entry's form arrays and list data.
 // @fnv 0x005fffc0
+// src: XBOX_DEBUG_PDB 0x005fffc0
 // pdb: IDLE_ANIM_ROOT::~IDLE_ANIM_ROOT | TESIdleManager.obj | debug, object-file gap fill, medium
-FUN_005fffc0::~FUN_005fffc0()
+IDLE_ANIM_ROOT_View::~IDLE_ANIM_ROOT_View()
 {}
 
 struct FilenameList
@@ -492,6 +498,7 @@ struct IdleCleanup
 };
 // Iterates the container, deleting each root's forms, file lists and filenames, then deletes all forms in forms and clears both containers.
 // @fnv 0x005ffd20
+// src: XBOX_DEBUG_PDB 0x005ffd20
 // pdb: TESIdleManager::DestroyRootIdleArrays | TESIdleManager.obj | debug, object-file gap fill, medium
 // pdb locals: isize, iter, proot, pignore, icount, i, pidle, n, pfilename
 void IdleCleanup::DeleteAllOwnedForms()
@@ -545,10 +552,10 @@ void IdleCleanup::DeleteAllOwnedForms()
 void __fastcall ClearIdleFormArray(NiFormArray* array);
 
 // @fnv 0x00600030
-// src: GUESS 0x00600030 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00600030
 // pdb: TESIdleManager::DestroyRootIdleArrayForms | TESIdleManager.obj | debug, object-file gap fill, medium
 // pdb locals: iter, proot, pignore, icount, i, pidle
-void TESIdleManager::ReleaseStorage_00600030()
+void TESIdleManager::DestroyRootIdleArrayForms()
 {
     void* a = ((NiTPointerMap<void*, NiFormArray*>*)this)->GetFirstPos();
     while (a != 0)

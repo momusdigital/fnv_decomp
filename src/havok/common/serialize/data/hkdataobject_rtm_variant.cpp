@@ -6,14 +6,14 @@
 
 // src/havok/common/serialize/data/hkdataobject.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/hkdataobject.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00dba680_cls
+struct hkDataClass_getName_Class
 {
     void* vtbl;
     void* p1;
     void* p2;
     void __thiscall hkDataClass_getName();
 };
-struct FUN_00dbaab0_cls
+struct DispatchFloatToVtbl_Class
 {
     void* vtbl;
     void* p1;
@@ -29,7 +29,7 @@ struct Inner
 struct This
 {
     Inner* object;
-    void ForwardCall_00dba690();
+    void GetNumOwnMembers();
 };
 struct dba6d0_Ret
 {
@@ -44,7 +44,7 @@ struct dba6d0_Target
     virtual void v4();
     virtual dba6d0_Ret v5(int h);
 };
-struct FUN_00dba6d0_cls
+struct ForwardToImplSlotFive_Class
 {
     dba6d0_Target* m_p;
     dba6d0_Ret __thiscall CallVirtualV5(const int& h);
@@ -62,7 +62,7 @@ struct Target
 struct Wrapper
 {
     Target* target;
-    void ForwardCall_00dba6f0();
+    void GetNumAllMembers();
 };
 // Exe 0x00dbacd0: unit-local Interface view; declarations and layout are preserved.
 struct HkdataobjectInterfaceView
@@ -78,12 +78,12 @@ struct HkdataobjectInterfaceView
     virtual void f8();
     virtual void f9();
 };
-struct FUN_00dba730_cls
+struct GetNumMembers_Class
 {
     HkdataobjectInterfaceView* ptr;
-    void ForwardCall_00dba730();
+    void GetNumMembers();
 };
-struct FUN_00dba740_Target
+struct GetMemberIndexByName_Target
 {
     virtual void unk00();
     virtual void unk04();
@@ -98,33 +98,33 @@ struct FUN_00dba740_Target
     virtual void unk28();
     virtual void unk2C(int a);
 };
-struct FUN_00dba740_Owner
+struct GetMemberIndexByName_Owner
 {
-    FUN_00dba740_Target* unk00;
+    GetMemberIndexByName_Target* unk00;
 
-    void InvokeVirtualMethod_00dba740(int a);
+    void GetMemberIndexByName(int a);
 };
-struct FUN_00dba750
+struct ConstructNullDataObject_Class
 {
     void* m_pObject;
 
-    FUN_00dba750();
+    ConstructNullDataObject_Class();
 };
-struct S_00dba890_Vec
+struct GetObjectMember_Vec
 {
     float x, y, z;
 };
-struct S_00dba890_Impl
+struct GetObjectMember_Impl
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual S_00dba890_Vec Get(int i);
+    virtual GetObjectMember_Vec Get(int i);
 };
-struct S_00dba890_Wrap
+struct GetObjectMember_Wrap
 {
-    S_00dba890_Impl* m_pClassImpl;
-    S_00dba890_Vec Get_Thunk(int i);
+    GetObjectMember_Impl* m_pClassImpl;
+    GetObjectMember_Vec Get_Thunk(int i);
 };
 struct DBA8C0Target
 {
@@ -140,14 +140,14 @@ struct DBA8C0Owner
 {
     DBA8C0Target* unk00;
 
-    void InvokeVirtualMethod_00dba8c0(int a);
+    void IsValidIterator(int a);
 };
-struct FUN_00dba980_cls
+struct hkDataObject_isNull_Class
 {
     void* m_p00;
     bool hkDataObject_isNull() const;
 };
-struct FUN_00dba9c0_target
+struct hkDataObject_Value_target
 {
     virtual void unk00();
     virtual void unk04();
@@ -162,9 +162,9 @@ struct FUN_00dba9c0_target
     virtual void unk28();
     virtual void Dispatch2c(void* arg);
 };
-struct FUN_00dba9c0_cls
+struct hkDataObject_Value
 {
-    FUN_00dba9c0_target* target;
+    hkDataObject_Value_target* target;
     void* payload;
     void hkDataObject_Value_asString();
 };
@@ -188,7 +188,7 @@ struct Inner2
     virtual void v15();
     virtual void v16(int a, __int64 b);
 };
-struct FUN_00dbaaf0_cls
+struct DispatchToInner_Class
 {
     Inner2* m_p;
     int m_iWordAt04;
@@ -221,7 +221,7 @@ struct AudioHandle
     void* object;
     void Apply_Thunk(unsigned int, unsigned int);
 };
-struct S_00dbab30_Target
+struct S__Target_Target_00dbab30
 {
     virtual void unk00();
     virtual void unk04();
@@ -245,23 +245,23 @@ struct S_00dbab30_Target
     virtual void unk4C();
     virtual int unk50(int a, int b);
 };
-struct S_00dbab30_Ref
+struct S__Target_Ref
 {
-    S_00dbab30_Target* m_target;
+    S__Target_Target_00dbab30* m_target;
     int m_04;
-    int ForwardCall_00dbab30(int b);
+    int S__Target_00dbab30(int b);
 };
-struct FUN_00dbab70_obj
+struct ReleaseEntryReference_Class_00dbab70
 {
     unsigned short m_u04;
     short m_sCount06;
     int m_iRefCount;
-    virtual ~FUN_00dbab70_obj();
+    virtual ~ReleaseEntryReference_Class_00dbab70();
 };
-struct FUN_00dbab70_cls
+struct ReleaseEntryReference_Class
 {
-    FUN_00dbab70_obj* m_pEntryObject;
-    void ReleaseStorage_00dbab70();
+    ReleaseEntryReference_Class_00dbab70* m_pEntryObject;
+    void ReleaseEntryReference();
 };
 struct ResultPair
 {
@@ -271,31 +271,31 @@ struct ResultPair
     ResultPair(void* apFirst, void* apSecond) : m_pFirst(apFirst), m_pSecond(apSecond)
     {}
 };
-struct FUN_00dbabb0_cls
+struct CreateResultPair_Class
 {
     void* m_pIntegerData;
     ResultPair CreateResultPair(void* apExtra);
 };
-struct S_00dbabd0_Inner
+struct S__Inner_Inner
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
 };
-struct S_00dbabd0
+struct S__Inner_Class
 {
-    S_00dbabd0_Inner* m_inner;
-    void ForwardCall_00dbabd0();
+    S__Inner_Inner* m_inner;
+    void S__Inner();
 };
-struct Inner_dbac40
+struct GetValueType_Inner
 {
     virtual void v0();
     virtual void v1();
 };
-struct Outer_dbac40
+struct GetValueType_Outer
 {
-    Inner_dbac40* p;
-    void InvokeVirtualMethod_00dbac40();
+    GetValueType_Inner* p;
+    void GetValueType();
 };
 struct dbac70_Target
 {
@@ -311,13 +311,13 @@ struct dbac70_Target
     virtual void v9();
     virtual void v10(int a);
 };
-struct FUN_00dbac70_cls
+struct GetStringValue_Class
 {
     dbac70_Target* m_p;
     int m_f;
-    void __thiscall ForwardCall_00dbac70();
+    void __thiscall GetStringValue();
 };
-struct S_00dbac90_Obj
+struct ForwardStoredArgToImpl_Class_00dbac90
 {
     virtual void vf00();
     virtual void vf04();
@@ -337,9 +337,9 @@ struct S_00dbac90_Obj
     virtual void vf3C();
     virtual void vf40(void* arg);
 };
-struct S_00dbac90
+struct ForwardStoredArgToImpl_Class
 {
-    S_00dbac90_Obj* m_obj;
+    ForwardStoredArgToImpl_Class_00dbac90* m_obj;
     void* m_arg;
     void CallVirtualWithArg();
 };
@@ -367,16 +367,16 @@ struct ValueProvider
     virtual void v19();
     virtual void* CreateValue(void* source);
 };
-struct FUN_00dba760_cls
+struct hkDataObject
 {
     void* value;
     void hkDataObject_hkDataObject(void* newValue);
 };
-struct FUN_00dbaca0_cls
+struct CreateValueInto_Class
 {
     ValueProvider* provider;
     void* source;
-    FUN_00dba760_cls* CreateValueInto(FUN_00dba760_cls* output);
+    hkDataObject* CreateValueInto(hkDataObject* output);
 };
 struct dbad00_Target
 {
@@ -403,11 +403,11 @@ struct dbad00_Target
     virtual void v20();
     virtual void v21(int a, int b);
 };
-struct FUN_00dbad00_cls
+struct SetObjectValue_Class
 {
     dbad00_Target* m_p;
     int m_f;
-    void __thiscall InvokeVirtualMethod_00dbad00(int* a);
+    void __thiscall SetObjectValue(int* a);
 };
 struct dbad60_Target
 {
@@ -422,11 +422,11 @@ struct dbad60_Target
     virtual void v8();
     virtual void v9(int a, int b);
 };
-struct FUN_00dbad60_cls
+struct SetVectorValue_Class
 {
     dbad60_Target* m_p;
     int m_f;
-    void __thiscall InvokeVirtualMethod_00dbad60(int a, int b);
+    void __thiscall SetVectorValue(int a, int b);
 };
 struct DBADC0Target
 {
@@ -448,7 +448,7 @@ struct DBADC0Binding
     DBADC0Target* m_target;
     void* m_data;
 
-    void InvokeVirtualMethod_00dbadc0(void* arg);
+    void SetStringValue(void* arg);
 };
 struct Callback
 {
@@ -461,16 +461,16 @@ struct Callback
     virtual void unk18();
     virtual void* invoke(void* argument);
 };
-struct FUN_00dbab50_cls
+struct hkDataArray_View
 {
-    void __thiscall FUN_00dbab50(void* value);
+    void __thiscall hkDataArray(void* value);
 };
-struct FUN_00dbaea0_cls
+struct swizzleObjectMember_Class
 {
     Callback* target;
-    FUN_00dbab50_cls* __thiscall InvokeCallbackInto(FUN_00dbab50_cls* output, void* argument);
+    hkDataArray_View* __thiscall InvokeCallbackInto(hkDataArray_View* output, void* argument);
 };
-struct FUN_00dbaf10_callback
+struct DispatchRecords_callback
 {
     virtual void f0();
     virtual void f1();
@@ -481,16 +481,16 @@ struct FUN_00dbaf10_callback
     virtual void f6();
     virtual void dispatch(int index, void* record);
 };
-struct FUN_00dbaf10_cls
+struct DispatchRecords_Class
 {
-    FUN_00dbaf10_callback* vtbl;
+    DispatchRecords_callback* vtbl;
     void* p1;
     void* p2;
-    int __thiscall ForwardCall_00dba6f0();
+    int __thiscall GetNumAllMembers();
     void __thiscall DispatchRecords(void* records);
 };
 extern char __stdcall Equals(void*);
-bool __stdcall Hkdataobject_UpdateState_00dbaf90(void* param_1);
+bool __stdcall IsStreamValid(void* param_1);
 struct DBAFB0Source
 {
     virtual void unk00();
@@ -519,10 +519,10 @@ struct DBAFB0Handle
 
     DBAFB0Result GetResult();
 };
-struct FUN_00dba650_cls
+struct SetField00_Class
 {
     unsigned int m_00;
-    FUN_00dba650_cls* SetField00(unsigned int value);
+    SetField00_Class* SetField00(unsigned int value);
 };
 struct CpuObject
 {
@@ -546,18 +546,18 @@ void __thiscall ValueHolder::SetValue(void* p)
 {
     m_uiFilterValue = (void*)((unsigned int)m_uiFilterValue << ((unsigned int)p & 31));
 }
-struct FUN_00dba6a0_cls
+struct getParent_Class
 {
     VirtualTarget* m_00;
     void* __thiscall SetShiftedValue(void* a1);
 };
-// FUN_00dba700 - forwarding stub (9 bytes).
+// ForwardPointerToImpl - forwarding stub (9 bytes).
 //
 // The object behind `this` owns a target object (its first member).  The stub
 // tail-jumps to the target's virtual function that lives at vtable offset
 // 0x20, forwarding its own argument unchanged (the callee pops it, so the
 // stub needs no prologue and no epilogue of its own).
-struct Sub_dba700
+struct ForwardPointerToImpl_Sub
 {
     virtual void v00();
     virtual void v04();
@@ -569,12 +569,12 @@ struct Sub_dba700
     virtual void v1C();
     virtual void v20(void* a);
 };
-struct Owner_dba700
+struct ForwardPointerToImpl_Owner
 {
-    Sub_dba700* m_target;
-    void __thiscall InvokeVirtualMethod_00dba700(void* a);
+    ForwardPointerToImpl_Sub* m_target;
+    void __thiscall ForwardPointerToImpl(void* a);
 };
-struct FnvCpu_FUN_00dba710_CpuInterface
+struct ForwardIntToImpl_FnvCpu_FUN_CpuInterface
 {
     virtual void slot00();
     virtual void slot04();
@@ -585,10 +585,10 @@ struct FnvCpu_FUN_00dba710_CpuInterface
     virtual void slot18();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dba710_CpuOwner
+struct ForwardIntToImpl_FnvCpu_FUN_CpuOwner
 {
-    FnvCpu_FUN_00dba710_CpuInterface* target;
-    void ForwardCall_00dba710(int arg0);
+    ForwardIntToImpl_FnvCpu_FUN_CpuInterface* target;
+    void ForwardIntToImpl(int arg0);
 };
 struct RefObj
 {
@@ -597,11 +597,11 @@ struct RefObj
     unsigned short m_w06;
     int m_i08;
 };
-struct FUN_00dba780_cls
+struct hkDataObject_View
 {
     RefObj* m_pReference;
 
-    FUN_00dba780_cls* hkDataObject_ctor(FUN_00dba780_cls* o);
+    hkDataObject_View* hkDataObject_ctor(hkDataObject_View* o);
 };
 struct RefCountedObj
 {
@@ -611,10 +611,10 @@ struct RefCountedObj
     short m_refFlags;
     int m_iObjectReferenceCount;
 };
-struct FUN_00dba7a0_cls
+struct AssignRefCounted_Class
 {
     RefCountedObj* m_pEntryObject;
-    void __thiscall AssignRefCounted(FUN_00dba7a0_cls* src);
+    void __thiscall AssignRefCounted(AssignRefCounted_Class* src);
 };
 struct DBA7F0Object
 {
@@ -628,9 +628,9 @@ struct DBA7F0Ref
 {
     DBA7F0Object* m_pRetainedObject;
 
-    void ReleaseStorage_00dba7f0();
+    void release_00dba7f0();
 };
-struct FUN_00dba810_pair
+struct hkDataObject_pair
 {
     unsigned int lo;
     unsigned int hi;
@@ -639,13 +639,13 @@ class ValueSource
 {
   public:
     virtual void v0();
-    virtual FUN_00dba810_pair* v1(FUN_00dba810_pair* out);
+    virtual hkDataObject_pair* v1(hkDataObject_pair* out);
 };
-struct FUN_00dba810_cls
+struct getHandle_Class
 {
     ValueSource* m_pSource;
 
-    FUN_00dba810_pair GetSourcePair();
+    hkDataObject_pair GetSourcePair();
 };
 struct VTarget
 {
@@ -654,12 +654,12 @@ struct VTarget
     virtual void v2() = 0;
     virtual void v3(void* a, void* b) = 0;
 };
-struct FUN_00dba870_cls
+struct GetMemberByName_Class
 {
     VTarget* m_pFlagTarget;
-    void* __thiscall UpdateState_00dba870(void* a, void* b);
+    void* __thiscall GetMemberByName(void* a, void* b);
 };
-struct FUN_00dba8b0_tgt
+struct GetMemberIterator_tgt
 {
     virtual void unk00();
     virtual void unk04();
@@ -668,12 +668,12 @@ struct FUN_00dba8b0_tgt
     virtual void unk10();
     virtual void unk14();
 };
-struct FUN_00dba8b0_cls
+struct GetMemberIterator_Class
 {
-    FUN_00dba8b0_tgt* m_00;
-    void __thiscall ForwardCall_00dba8b0();
+    GetMemberIterator_tgt* m_00;
+    void __thiscall GetMemberIterator();
 };
-struct FnvCpu_FUN_00dba8d0_CpuInterface
+struct GetNextIterator_FnvCpu_FUN_CpuInterface
 {
     virtual void slot00();
     virtual void slot04();
@@ -684,12 +684,12 @@ struct FnvCpu_FUN_00dba8d0_CpuInterface
     virtual void slot18();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dba8d0_CpuOwner
+struct GetNextIterator_FnvCpu_FUN_CpuOwner
 {
-    FnvCpu_FUN_00dba8d0_CpuInterface* target;
-    void ForwardCall_00dba8d0(int arg0);
+    GetNextIterator_FnvCpu_FUN_CpuInterface* target;
+    void GetNextIterator(int arg0);
 };
-// FUN_00dba8e0 (0x00dba8e0, 9 bytes) - forwarding stub.
+// GetIteratorMemberName (0x00dba8e0, 9 bytes) - forwarding stub.
 //
 //   mov ecx, [ecx]        ; ecx = this->m_00   (the owned sub-object)
 //   mov eax, [ecx]        ; eax = m_00->vptr
@@ -710,7 +710,7 @@ struct FnvCpu_FUN_00dba8d0_CpuOwner
 // (jmp eax) - which is what the original does.  The virtual therefore takes
 // one pointer argument and returns void (a non-void return would reserve EAX
 // for the result and push the call target into EDX instead).
-struct Sub_dba8e0
+struct GetIteratorMemberName_Sub
 {
     virtual void v00();
     virtual void v04();
@@ -722,10 +722,10 @@ struct Sub_dba8e0
     virtual void v1C();
     virtual void v20(void* a);
 };
-struct Owner_dba8e0
+struct GetIteratorMemberName_Owner
 {
-    Sub_dba8e0* m_target;
-    void __thiscall InvokeVirtualMethod_00dba8e0(void* a);
+    GetIteratorMemberName_Sub* m_target;
+    void __thiscall GetIteratorMemberName(void* a);
 };
 struct Dispatch
 {
@@ -740,13 +740,13 @@ struct Dispatch
     virtual void v20();
     virtual void* V24(void* apFirst, void* apSecond);
 };
-struct FUN_00dba8f0_cls
+struct GetIteratorValue_Class
 {
     Dispatch* m_pDispatch;
 
-    void* EvaluateValue_00dba8f0(void* apFirst, void* apSecond);
+    void* GetIteratorValue(void* apFirst, void* apSecond);
 };
-struct FnvCpu_FUN_00dba910_CpuInterface
+struct ForwardMemberArgToImpl_FnvCpu_FUN_CpuInterface
 {
     virtual void slot00();
     virtual void slot04();
@@ -754,12 +754,12 @@ struct FnvCpu_FUN_00dba910_CpuInterface
     virtual void slot0c();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dba910_CpuOwner
+struct ForwardMemberArgToImpl_FnvCpu_FUN_CpuOwner
 {
-    FnvCpu_FUN_00dba910_CpuInterface* target;
-    void ForwardCall_00dba910(int arg0);
+    ForwardMemberArgToImpl_FnvCpu_FUN_CpuInterface* target;
+    void ForwardMemberArgToImpl(int arg0);
 };
-struct S_00dba990_Target
+struct S__Target_Target
 {
     virtual void v0();
     virtual void v1();
@@ -775,12 +775,12 @@ struct S_00dba990_Target
     virtual void v11();
     virtual int v12(void* arg);
 };
-struct S_00dba990
+struct S__Target_Class
 {
-    S_00dba990_Target* m_pFlagTarget;
+    S__Target_Target* m_pFlagTarget;
     void* m_arg;
 
-    int ForwardCall_00dba990();
+    int S__Target();
 };
 struct InnerObj
 {
@@ -799,13 +799,13 @@ struct InnerObj
     virtual void* v12();
     virtual void* v13(void* a);
 };
-struct FUN_00dba9d0_cls
+struct GetWrappedDataObject_Class
 {
     InnerObj* m_00;
     void* m_04;
-    void* __thiscall GetWrappedDataObject(FUN_00dba760_cls* arg);
+    void* __thiscall GetWrappedDataObject(hkDataObject* arg);
 };
-struct FUN_00dbaa30_target
+struct SetIntValue_target
 {
     virtual void v00();
     virtual void v04();
@@ -825,11 +825,11 @@ struct FUN_00dbaa30_target
     virtual void v3c();
     virtual void v40(void* p, __int64 a);
 };
-struct FUN_00dbaa30_cls
+struct SetIntValue_Class
 {
-    FUN_00dbaa30_target* m_00;
+    SetIntValue_target* m_00;
     void* m_04;
-    void __thiscall ForwardCall_00dbaa30(int a1);
+    void __thiscall SetIntValue(int a1);
 };
 // DispatchToObject: forwards a call through the object stored at offset 0.
 struct VirtDispatchIface
@@ -858,7 +858,7 @@ struct VirtDispatchIface
     virtual void v21();
     virtual void Dispatch(void* p1, void* value);
 };
-struct FUN_00dbaa50_cls
+struct DispatchToObject_Class
 {
     void* m_pObject;
     void* m_pParam;
@@ -915,14 +915,14 @@ struct SpawnedDispatcher
     virtual void v3C();
     virtual void v40(void* target, int a, int b);
 };
-struct FUN_00dbaa90_cls
+struct SetInt64Value_Class
 {
     SpawnedDispatcher* m_pDispatcher;
     void* m_pFlagTarget;
 
-    void ForwardCall_00dbaa90(int a, int b);
+    void SetInt64Value(int a, int b);
 };
-struct FUN_00dbaad0_target
+struct ForwardIntValueToImpl_target
 {
     virtual void v00();
     virtual void v01();
@@ -944,22 +944,22 @@ struct FUN_00dbaad0_target
     virtual void v11();
     virtual void v12(void* p, int a);
 };
-struct FUN_00dbaad0_cls
+struct ForwardIntValueToImpl_Class
 {
-    FUN_00dbaad0_target* m_00;
+    ForwardIntValueToImpl_target* m_00;
     void* m_04;
-    void __thiscall ForwardCall_00dbaad0(int a1);
+    void __thiscall ForwardIntValueToImpl(int a1);
 };
 struct SpawnedPair
 {
     void* first;
     void* second;
 };
-struct FUN_00dbab90_cls
+struct GetElementValueAt_Class
 {
     void* m_pObservedSource;
 
-    SpawnedPair __thiscall UpdateState_00dbab90(void* value);
+    SpawnedPair __thiscall GetElementValueAt(void* value);
 };
 struct DBABE0Target
 {
@@ -998,13 +998,13 @@ struct VirtualTarget00
     virtual void v18();
     virtual void v19(void* q, int a1, int a2);
 };
-struct FUN_00dbad80_cls
+struct ForwardStoredArgAndTwoInts_Class
 {
     VirtualTarget00* m_pFlagTarget;
     void* m_pArg;
-    void __thiscall InvokeVirtualMethod_00dbad80(int a1, int a2);
+    void __thiscall ForwardStoredArgAndTwoInts(int a1, int a2);
 };
-struct FUN_00dbade0_obj
+struct hkDataArray_setAll_Class_00dbade0
 {
     virtual void v00();
     virtual void v04();
@@ -1043,12 +1043,12 @@ struct FUN_00dbade0_obj
     virtual void v88();
     virtual void v8c(int a);
 };
-struct FUN_00dbade0_cls
+struct hkDataArray_setAll_Class
 {
-    FUN_00dbade0_obj* m_00;
+    hkDataArray_setAll_Class_00dbade0* m_00;
     void __thiscall hkDataArray_setAll(int a);
 };
-struct FnvCpu_FUN_00dbadf0_CpuInterface
+struct hkDataArray_setAll_FnvCpu_FUN_CpuInterface
 {
     virtual void slot00();
     virtual void slot04();
@@ -1086,12 +1086,12 @@ struct FnvCpu_FUN_00dbadf0_CpuInterface
     virtual void slot84();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dbadf0_CpuOwner
+struct hkDataArray_setAll_FnvCpu_FUN_CpuOwner
 {
-    FnvCpu_FUN_00dbadf0_CpuInterface* target;
-    void hkDataArray_setAll_00dbadf0(int arg0);
+    hkDataArray_setAll_FnvCpu_FUN_CpuInterface* target;
+    void hkDataArray_setAll(int arg0);
 };
-struct FnvCpu_FUN_00dbae00_CpuInterface
+struct hkDataArray_setAll_FnvCpu_FUN_CpuInterface_00dbae00
 {
     virtual void slot00();
     virtual void slot04();
@@ -1128,12 +1128,12 @@ struct FnvCpu_FUN_00dbae00_CpuInterface
     virtual void slot80();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dbae00_CpuOwner
+struct hkDataArray_setAll_FnvCpu_FUN_CpuOwner_00dbae00
 {
-    FnvCpu_FUN_00dbae00_CpuInterface* target;
-    void hkDataArray_setAll_00dbae00(int arg0);
+    hkDataArray_setAll_FnvCpu_FUN_CpuInterface_00dbae00* target;
+    void hkDataArray_setAll(int arg0);
 };
-struct FnvCpu_FUN_00dbae30_CpuInterface
+struct ForwardArrayIntArgument_FnvCpu_FUN_CpuInterface
 {
     virtual void slot00();
     virtual void slot04();
@@ -1167,12 +1167,12 @@ struct FnvCpu_FUN_00dbae30_CpuInterface
     virtual void slot74();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dbae30_CpuOwner
+struct ForwardArrayIntArgument_FnvCpu_FUN_CpuOwner
 {
-    FnvCpu_FUN_00dbae30_CpuInterface* target;
-    void ForwardCall_00dbae30(int arg0);
+    ForwardArrayIntArgument_FnvCpu_FUN_CpuInterface* target;
+    void ForwardArrayIntArgument(int arg0);
 };
-struct FUN_00dbae60_Inner
+struct ForwardArraySingleInt_Inner
 {
     virtual void v00();
     virtual void v01();
@@ -1203,13 +1203,13 @@ struct FUN_00dbae60_Inner
     virtual void v1a();
     virtual void Tail(int a);
 };
-struct FUN_00dbae60_cls
+struct ForwardArraySingleInt_Class
 {
-    FUN_00dbae60_Inner* m_00;
-    void __thiscall InvokeVirtualMethod_00dbae60(int a);
+    ForwardArraySingleInt_Inner* m_00;
+    void __thiscall ForwardArraySingleInt(int a);
 };
 // The controller reached through this->controller is a polymorphic object.
-// FUN_00dbae80 forwards to the virtual at vtable offset 0x64 (slot 25) of that
+// SetRealValues forwards to the virtual at vtable offset 0x64 (slot 25) of that
 // controller; the two arguments are already in the caller's stack frame, so the
 // forwarded call is a plain tail jump.
 struct Controller_cls
@@ -1241,17 +1241,17 @@ struct Controller_cls
     virtual void v24(void* a, void* b);
     virtual void v25(void* a, void* b);
 };
-struct FUN_00dbae80_cls
+struct SetRealValues_Class
 {
     Controller_cls* controller;  // +0x00
     void* p1;                    // +0x04
-    void __thiscall InvokeVirtualMethod_00dbae80(void* a, void* b);
+    void __thiscall SetRealValues(void* a, void* b);
 };
-// FUN_00dbae90 : the stub family - load a sub-object out of `this` and tail-jump
+// ForwardArrayPointerArgument : the stub family - load a sub-object out of `this` and tail-jump
 // to one of its virtuals.  The target is in EAX, which means the callee takes ONE
 // 4-byte stack argument forwarded in place.  The virtual sits at vtable offset
 // 0x60, and MSVC puts the first virtual at vptr+0, so 24 virtuals are needed.
-struct Sub_dbae90
+struct ForwardArrayPointerArgument_Sub
 {
     virtual void v00();
     virtual void v04();
@@ -1279,12 +1279,12 @@ struct Sub_dbae90
     virtual void v5C();
     virtual void v60(void* a);
 };
-struct Own_dbae90
+struct ForwardArrayPointerArgument_Own
 {
-    Sub_dbae90* m_sub;
-    void __thiscall ForwardCall_00dbae90(void* a);
+    ForwardArrayPointerArgument_Sub* m_sub;
+    void __thiscall ForwardArrayPointerArgument(void* a);
 };
-struct S_00dbaed0_Elem
+struct hkDataClass_Elem
 {
     int unk00;
     int unk04;
@@ -1292,7 +1292,7 @@ struct S_00dbaed0_Elem
     int unk0c;
     int unk10;
 };
-struct S_00dbaed0_Target
+struct hkDataClass_Target
 {
     virtual void v0();
     virtual void v1();
@@ -1304,13 +1304,13 @@ struct S_00dbaed0_Target
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    virtual void vfn28(int index, S_00dbaed0_Elem* e);
+    virtual void vfn28(int index, hkDataClass_Elem* e);
 };
-struct S_00dbaed0_Obj
+struct hkDataClass_View
 {
-    S_00dbaed0_Target* m_target;
-    int ForwardCall_00dba730();
-    void hkDataClass_getAllMemberInfo(S_00dbaed0_Elem** minfos);
+    hkDataClass_Target* m_target;
+    int GetNumMembers();
+    void hkDataClass_getAllMemberInfo(hkDataClass_Elem** minfos);
 };
 struct S_Alloc
 {
@@ -1411,7 +1411,7 @@ struct S_Out
     int m8;
     S_Arr arr;
 };
-struct S_00dbafe0
+struct hkDataClass
 {
     S_Iface* iface;
     void FillOutFromInterface(S_Out* out);
@@ -1428,14 +1428,14 @@ struct Fnv299VTarget
     virtual void unk1C();
     virtual void unk20(int arg);
 };
-struct FUN_00dbac50_cls
+struct DispatchToVTableSlot8_Class
 {
     Fnv299VTarget* m_00;
     int m_04;
     void __thiscall DispatchToVTableSlot8(int a1);
 };
 typedef void(__thiscall* Fnv299Dispatch)(Fnv299VTarget*, int);
-void __cdecl Object_DoNothing_00dba660();
+void __cdecl DoNothingDataObjectStub();
 struct ObjectValue
 {
     void* object;
@@ -1462,11 +1462,11 @@ struct DBAB50Object
     short m_sReferenceCount;
     int m_iReferenceCount;
 };
-struct FUN_00dbab50
+struct hkDataArray
 {
     DBAB50Object* m_pRetainedObject;
 
-    FUN_00dbab50(DBAB50Object* p);
+    hkDataArray(DBAB50Object* p);
 };
 struct DB8000_Alloc
 {
@@ -1492,13 +1492,13 @@ struct DB8000_Handle
 {
     unsigned int m_00;
     DB8000_Handle* SetField00(unsigned int value);
-    void Object_DoNothing_00dba660();
+    void DoNothingDataObjectStub();
 };
 struct DB8000_Ref
 {
     void* m_pRetainedObject;
     void hkDataObject_hkDataObject(void* p);
-    void ReleaseStorage_00dba7f0();
+    void release_00dba7f0();
 };
 typedef hkArray<void*> DB8000_PtrArray;
 struct DB8000_Out
@@ -1573,7 +1573,7 @@ struct DB8000_Self
     void hkDataWorldDict_renameClass(DB8000_Handle* klass, const char* newName);
     void RenameClassMember(DB8000_Handle* klass, int oldName, int newName);
     void addClassMember(DB8000_Handle* h, int name, int type, int typeName, int tupleCount);
-    void ProcessEntries_00dc7600(DB8000_Handle* klass, int name);
+    void removeClassMember(DB8000_Handle* klass, int name);
     void InitAndRun(const char* name, DB8000_PtrArray* out);
     void AssignRefCountedSlot(DB8000_Handle* klass, DB8000_Handle* parent);
     void CallWithReset(const char* name, DB8000_PtrArray* out);
@@ -1582,15 +1582,15 @@ struct DB8000_Self
     void hkDataWorldDict_setClassVersion(DB8000_Handle* klass, int newVersion);
 };
 static int __cdecl applyPatchesFinally(DB8000_Self* self, DB8000_ItemArray* items);
-extern volatile DB8000_Self* g_db8000_self;
-volatile DB8000_ItemArray* g_db8000_items;
-extern volatile int g_db8000_ret;
-void call_db8000();
+extern volatile DB8000_Self* applyPatchesFinally_self;
+volatile DB8000_ItemArray* applyPatchesFinally_items;
+extern volatile int applyPatchesFinally_ret;
+void applyPatchesFinally_00db8000();
 struct DataClassMemberAccess
 {
-    S_00dbaed0_Target* m_pClassImpl;
+    hkDataClass_Target* m_pClassImpl;
 
-    void InvokeVirtualMethod_00dba720(int index, S_00dbaed0_Elem* info) const;
+    void GetMemberInfo(int index, hkDataClass_Elem* info) const;
 };
 struct MemberValueHandle;
 struct MemberValueTarget
@@ -1637,7 +1637,7 @@ struct ArrayReserveTarget
 struct ArrayReserveHandle
 {
     ArrayReserveTarget* m_inner;
-    void ForwardCall_00dbabf0(int a);
+    void ReserveElements(int a);
 };
 struct BulkArrayTarget
 {
@@ -1677,7 +1677,7 @@ struct BulkArrayTarget
 struct BulkArrayWrapper
 {
     BulkArrayTarget* m_inner;
-    void InvokeVirtualMethod_00dbae20(const short* values, int count);
+    void SetInt16Values(const short* values, int count);
 };
 struct ArrayBulkIntTarget
 {
@@ -1715,7 +1715,7 @@ struct ArrayBulkIntTarget
 struct ArrayBulkIntBinding
 {
     ArrayBulkIntTarget* m_pArrayBulkIntTarget;
-    void InvokeVirtualMethod_00dbae40(const int* values, int count);
+    void SetIntValues(const int* values, int count);
 };
 struct ArrayBulkInterface
 {
@@ -1764,13 +1764,13 @@ struct ArrayBulkOwner
 {
     ArrayBulkTarget* object;
 };
-void __fastcall Hkdataobject_UpdateState_00dbae70(ArrayBulkOwner* self, int forwarded);
+void __fastcall ForwardToArrayImplVirtual(ArrayBulkOwner* self, int forwarded);
 struct DataObjectHandle
 {
     RefObj* object;
     DataObjectHandle* __thiscall hkDataObject_hkDataObject(RefObj* p);
 };
-struct DataClassResult : FUN_00dba650_cls
+struct DataClassResult : SetField00_Class
 {
     DataClassResult* SetField00(unsigned int value);
     DataClassResult(unsigned int value)
@@ -1797,7 +1797,7 @@ struct DataClassProvider
 struct DataClassAccess
 {
     DataClassProvider* provider;
-    DataClassResult ProcessAndReturnValue_00dbac20();
+    DataClassResult GetElementClass();
 };
 
 struct MemberArrayProvider
@@ -1831,12 +1831,12 @@ struct MemberArrayValue
 {
     MemberArrayProvider* provider;
     const char* name;
-    FUN_00dbab50 GetMemberArrayValue() const;
+    hkDataArray GetMemberArrayValue() const;
 };
 
 // @fnv 0x00dbacd0
 // src: GUESS 0x00dbacd0 (confidence: medium)
-FUN_00dbab50 MemberArrayValue::GetMemberArrayValue() const
+hkDataArray MemberArrayValue::GetMemberArrayValue() const
 {
-    return FUN_00dbab50(provider->getArray(name));
+    return hkDataArray(provider->getArray(name));
 }

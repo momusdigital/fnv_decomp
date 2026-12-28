@@ -155,6 +155,7 @@ void hkxVertexBufferVertexData::ResizeVertexData(int aiVertexCount) throw()
 }
 
 // @fnv 0x00e3e380
+// src: XBOX_RETAIL_PDB 0x00e3e380
 // pdb: hkxVertexBuffer::hkxVertexBuffer | hkxVertexBuffer.obj | retail, upstream name already matches, high
 // pdb params: f
 hkxVertexBuffer::hkxVertexBuffer(FinishingFlag f) throw()
@@ -198,7 +199,7 @@ void hkxVertexBuffer::CopyFrom(const hkxVertexBuffer& kOther, bool bResizeToMatc
     }
 }
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vtable;
 // @fnv 0x00e3e760
 void hkxVertexBuffer::Destroy()
 {
@@ -214,7 +215,7 @@ void hkxVertexBuffer::Destroy()
     a.m_data = 0;
     a.m_iCapacityState = 0x80000000;
     m_data.DestroyArrays();
-    *(int*)this = (int)(unsigned int)&DAT_0102e388;
+    *(int*)this = (int)(unsigned int)&hkBaseObject_vtable;
 }
 
 // @fnv 0x00e3e7b0
@@ -236,7 +237,7 @@ public:
 
 // Copies data between buffers, using stride-sized array copies for matching descriptions and per-element copies otherwise.
 // @fnv 0x00e3e030
-// src: XBOX_PDB 0x00e3e030
+// src: XBOX_RETAIL_PDB 0x00e3e030
 // pdb: hkxVertexBuffer::copyVertex | hkxVertexBuffer.obj | retail, upstream name already matches, high
 // pdb params: other, vertFrom, vertTo
 // pdb locals: dataUsageCount, assertBuf, ostr
@@ -334,7 +335,7 @@ void hkxVertexBuffer::copyVertex(const hkxVertexBuffer* other, int vertFrom, int
 
 // Rebuilds desc from input, computes offsets and strides, then sizes each data array for n vertices.
 // @fnv 0x00e3e3a0
-// src: XBOX_PDB 0x00e3e3a0
+// src: XBOX_RETAIL_PDB 0x00e3e3a0
 // pdb: hkxVertexBuffer::setNumVertices | hkxVertexBuffer.obj | retail, upstream name already matches, high
 // pdb params: n, format
 void hkxVertexBuffer::setNumVertices(int n, const hkxVertexDescription& format) throw()

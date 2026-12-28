@@ -106,17 +106,17 @@ public:
 
     bool HasConditions();
     bool ActiveEffect_IsActive();
-    float FUN_007df1f0();
+    float GetDuration_007df1f0();
     void BaseProcess_SetLastTimeProcessed(float);
     void ActiveEffect_SetMagnitude(float);
-    MagicTarget* FUN_0059bb30();
-    void* FUN_006733e0();
-    MagicItem* FUN_0044ddc0();
-    EffectItem* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    EffectSetting* FUN_007df1d0();
-    void FUN_00808680();
-    void FUN_00804bc0(float);
-    bool FUN_00705cf0();
+    MagicTarget* GetThreadID_0059bb30();
+    void* GetParentQuest_006733e0();
+    MagicItem* GetFlags_0044ddc0_2();
+    EffectItem* GetFormID_0084e3a0_2();
+    EffectSetting* ActiveEffect_GetEffectSetting();
+    void BoundItemEffect_Start();
+    void ActiveEffect_AdjustEffectiveness(float);
+    bool IsDone_00705cf0();
 
     static void LoadActiveEffectList(BGSLoadFormBuffer*, BSSimpleList<ActiveEffect*>*);
     static ActiveEffect* LoadActiveEffect(BGSLoadFormBuffer*);

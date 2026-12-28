@@ -18,10 +18,10 @@ class MenuTopicText
   public:
     void ImageSpaceModifierInstanceDOF_SetMaskConst();
 };
-class GlobalObject2_0040c150
+class SettingT_GameSettingCollection_GlobalObject2
 {
   public:
     int* Int();
 };
-extern GlobalObject2_0040c150 g_011d0dc8;
+extern SettingT_GameSettingCollection_GlobalObject2 iDialogueDummySpeakThisIntOrBelow;
 #endif

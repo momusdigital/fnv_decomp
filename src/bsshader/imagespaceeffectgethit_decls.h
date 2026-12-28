@@ -4,16 +4,16 @@ extern "C"
 {
     void SetEffectFourArgs();
     void SetEffectFiveArgs();
-    void FUN_00f2d57b();
+    void CallExternalStub();
     extern unsigned int __security_cookie;
-    extern float DAT_011f940c;
-    extern double DAT_01012640;
-    extern double DAT_0104eea0;
-    extern float DAT_0120240c;
-    extern float DAT_012023fc;
-    extern float DAT_01202400;
-    extern float DAT_010162c0;
-    extern float DAT_012003c4;
+    extern float g_fShaderTimeSeconds;
+    extern double kDouble_3600;
+    extern double kDouble_6p28318;
+    extern float g_fGetHitEffectIntensity;
+    extern float g_fHitEffectBlurScale;
+    extern float g_fHighestDoubleVisionValue;
+    extern float kFloat_2_010162c0;
+    extern float g_fBlurBase;
     double __cdecl cos(double);
     double __cdecl sin(double);
 }

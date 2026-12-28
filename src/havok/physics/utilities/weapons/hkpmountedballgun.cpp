@@ -28,11 +28,11 @@ public:
 };
 
 #include <xmmintrin.h>
-extern unsigned int DAT_010ec004;
-extern float DAT_01011d78;
-extern float DAT_01016410;
+extern unsigned int hkpMountedBallGun_vtable;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_100_01016410;
 
-struct FUN_00e46f90_Obj
+struct hkpBallGun_View
 {
     void hkpBallGun_ctor(int a);
 };
@@ -83,24 +83,24 @@ struct MBG
     HKVec m_vContactPosition;
 };
 
-struct FUN_00e45150_class
+struct hkpMountedBallGun_View
 {
     MBG* hkpMountedBallGun_ctor(int numBullets);
 };
 
-// Calls FUN_00e46f90 with a, sets the vtable, type 4 and the name "MountedBallGun", and stores a vector from DAT_01011d78 and DAT_01016410 in the final member.
+// Calls hkpBallGun::hkpBallGun with a, sets the vtable, type 4 and the name "MountedBallGun", and stores a vector from g_fZeroE36120_01011d78 and kFloat_100_01016410 in the final member.
 // @fnv 0x00e45150
 // src: XBOX_RETAIL_PDB 0x00e45150
 // pdb: hkpMountedBallGun::hkpMountedBallGun | hkpMountedBallGun.obj | retail, string-set bridge, high
 // pdb params: flag
-MBG* FUN_00e45150_class::hkpMountedBallGun_ctor(int numBullets)
+MBG* hkpMountedBallGun_View::hkpMountedBallGun_ctor(int numBullets)
 {
     MBG* self = (MBG*)this;
-    ((FUN_00e46f90_Obj*)this)->hkpBallGun_ctor(numBullets);
-    self->vfptr = (void*)&DAT_010ec004;
+    ((hkpBallGun_View*)this)->hkpBallGun_ctor(numBullets);
+    self->vfptr = (void*)&hkpMountedBallGun_vtable;
     self->m_type = 4;
     self->m_name = "MountedBallGun";
-    __m128 v = _mm_setr_ps(DAT_01011d78, DAT_01016410, DAT_01011d78, DAT_01011d78);
+    __m128 v = _mm_setr_ps(g_fZeroE36120_01011d78, kFloat_100_01016410, g_fZeroE36120_01011d78, g_fZeroE36120_01011d78);
     self->m_vContactPosition.v = v;
     return self;
 }

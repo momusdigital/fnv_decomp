@@ -6,42 +6,42 @@
 
 // src/havok/common/internal/collide/tree/aabbtree/queryutils/hkaabbtreequeryutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/collide/tree/aabbtree/queryutils/hkaabbtreequeryutils.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00d1bb40_Class
+struct GetElementAddress_Class
 {
-    int* GetElementAddress_00d1bb40(unsigned short index);
+    int* GetElementAddress(unsigned short index);
 };
 inline void* __cdecl operator new(unsigned int, void* where) throw()
 {
     return where;
 }
-struct S_00d1bcb0_Allocator
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator
 {
     int unk00;
 };
-struct S_00d1bcb0_Router
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d1bcb0_Allocator* m_pStreamAllocator;
-    S_00d1bcb0_Allocator& heap()
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator* m_pStreamAllocator;
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
-S_00d1bcb0_Router* hkMemoryRouter_getInstance();
-void ResizeAudioStream(S_00d1bcb0_Allocator& mem, void* array, int sizeElem);
-struct S_00d1bcb0_Entry
+hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Router* hkMemoryRouter_getInstance();
+void ResizeAudioStream(hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator& mem, void* array, int sizeElem);
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Entry
 {
     int m_kPointA;
     int m_kPointB;
 };
-typedef hkArray<S_00d1bcb0_Entry> S_00d1bcb0_Array;
-struct S_00d1bcb0
+typedef hkArray<hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Entry> hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Array;
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector
 {
     int unk00;
-    S_00d1bcb0_Array* m_ppData;
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Array* m_ppData;
     bool AppendPointPairAndReturnFalse(int leafA, int leafB);
 };
 extern int __cdecl Object_CollectAABBTreeHits(void*, int, int, int, int, int);
@@ -49,7 +49,7 @@ int __cdecl CallWithDefaults(void* arg0, int arg1, int arg2);
 int __cdecl Object_CollectAABBTreeHits(void* a, void* b, int c, int d, void* e, void* f);
 int __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_queryAabb(void* a, void* b, void* e, void* f);
 extern int __cdecl Object_CollectAABBTreeHits(void*, int, int, int, int, int);
-int __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_queryAabb_00d1d500(void* arg0, int arg1, int arg2);
+int __cdecl GetAabbHits_00d1d500(void* arg0, int arg1, int arg2);
 extern "C" void* __cdecl hkAabb_QueryAllIfTreePresent(void* p, int a, int b, int c, int d, int e);
 // @fnv 0x00d1d540
 // src: XBOX_PDB 0x00d1d540
@@ -63,19 +63,19 @@ extern "C" void* __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsi
 extern "C" void* __cdecl Object_CollectOverlappingTreeLeaves(void* p, int a, int b, int c, int d, int e);
 // @fnv 0x00d1d570
 // src: GUESS 0x00d1d570 (confidence: low)
-extern "C" void* __cdecl AabbTree_ProcessIfPresent_00d1d570(void* p, int a, int b)
+extern "C" void* __cdecl QueryAabbE15_00d1d570(void* p, int a, int b)
 {
     if (!p)
         return p;
     return Object_CollectOverlappingTreeLeaves(p, a, b, 0, 0, 0);
 }
 
-extern "C" void __cdecl Object_ProcessEntries_00d1ca00();
+extern "C" void __cdecl CastRayBundle();
 // @fnv 0x00d1d530
 // src: GUESS 0x00d1d530 (confidence: low)
-extern "C" void __cdecl AabbTree_ForwardCall_00d1d530()
+extern "C" void __cdecl ForwardAabbTreeCastQuery()
 {
-    Object_ProcessEntries_00d1ca00();
+    CastRayBundle();
 }
 
 #include <xmmintrin.h>
@@ -105,7 +105,7 @@ struct RayTree
     int unk10;
     int unk14;
     int unk18;
-    FUN_00d1bb40_Class nodes;
+    GetElementAddress_Class nodes;
 };
 
 struct RayQuerySet
@@ -126,11 +126,11 @@ extern const __m128 kActiveMasks[];
 extern const int kBitMasks[];
 
 // @fnv 0x00d1ca00
-// src: GUESS 0x00d1ca00 (confidence: low)
+// src: GUESS 0x00d1ca00 (confidence: medium)
 // pdb: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb,unsigned short>::castRayBundleSpu | hkAabbTreeQueryUtils.obj | retail, object-file run extension, low
 // pdb params: tree, nodeSpu, escapeNode, rayBundle, collectors, earlyHitFractions
 // pdb locals: earlyHittFractionsV
-void Object_ProcessEntries_00d1ca00(RayTree* tree, Node* node, Node* endNode, const RayQuerySet* rayBundle, RayCollector** collectors,
+void CastRayBundle(RayTree* tree, Node* node, Node* endNode, const RayQuerySet* rayBundle, RayCollector** collectors,
                   const float* maxDistances)
 {
     __m128 maxT = _mm_setr_ps(maxDistances[0], maxDistances[1], maxDistances[2], maxDistances[3]);
@@ -141,7 +141,7 @@ void Object_ProcessEntries_00d1ca00(RayTree* tree, Node* node, Node* endNode, co
 
         Node* nextNode;
         if (node->m_siblingIndex != 0x7fff)
-            nextNode = (Node*)tree->nodes.GetElementAddress_00d1bb40(node->m_siblingIndex);
+            nextNode = (Node*)tree->nodes.GetElementAddress(node->m_siblingIndex);
         else
             nextNode = 0;
 
@@ -184,7 +184,7 @@ void Object_ProcessEntries_00d1ca00(RayTree* tree, Node* node, Node* endNode, co
         {
             if ((node->m_flags & 0x8000) == 0)
             {
-                node = (Node*)tree->nodes.GetElementAddress_00d1bb40(node->m_childIndex);
+                node = (Node*)tree->nodes.GetElementAddress(node->m_childIndex);
                 continue;
             }
 

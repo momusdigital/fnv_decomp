@@ -59,7 +59,7 @@ class TESDataHandler
     bool LoadDescriptionForForm();
 };
 extern TESDataHandler* g_dataHandler;
-extern NiTPointerMap<unsigned int, TESObjectREFR*>* DAT_011c40b0;
+extern NiTPointerMap<unsigned int, TESObjectREFR*>* g_pTempFileIDMap;
 class TESWorldSpace
 {
   public:
@@ -140,6 +140,6 @@ class TESFullName
     void SetFullName(const char*);
 };
 extern "C" void* memset(void*, int, unsigned int);
-extern float DAT_01031920;
-extern const char DAT_010187a0[];
+extern float kFloat_m2048;
+extern const char str_CELLSTryingToGetExteriorCellFor[];
 int Warning(const char*, ...);

@@ -68,10 +68,10 @@ public:
 #include "../../../include/SpellItem.h"
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-extern const char DAT_010793e0[];
+extern const char str_GAMEEFFECTSCouldNotLoadActiveEffect[];
 void FNV_Warning(const char*, ...);
 // @fnv 0x00805920
-// src: XBOX_PDB 0x00805920
+// src: XBOX_RETAIL_PDB 0x00805920
 // pdb: ActiveEffect::LoadActiveEffect | ActiveEffect.obj | retail, call graph, high
 // pdb params: apActor
 // pdb locals: ieffectIndex, isize, ispellID, pspell, peffect, pactiveEffect
@@ -81,9 +81,9 @@ ActiveEffect* ActiveEffect_LoadActiveEffect(BGSLoadFormBuffer* apActor)
     unsigned int magicItemID;
     unsigned char recordIndex;
     MagicItem* magicItem;
-    if (g_TESSaveLoadGame->FUN_008df040() >= 42)
+    if (g_TESSaveLoadGame->Version() >= 42)
         g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&effectSize, 2);
-    g_TESSaveLoadGame->FUN_00857aa0(&magicItemID, 4);
+    g_TESSaveLoadGame->LoadNumericID_Class(&magicItemID, 4);
     g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&recordIndex, 1);
     magicItem = MagicItem::GetMagicItemByNumericID(magicItemID);
     if (magicItem)
@@ -98,7 +98,7 @@ ActiveEffect* ActiveEffect_LoadActiveEffect(BGSLoadFormBuffer* apActor)
             return active;
         }
     }
-    g_TESSaveLoadGame->FUN_00857bd0(effectSize);
-    FNV_Warning(DAT_010793e0, magicItemID, recordIndex);
+    g_TESSaveLoadGame->Init_Class_00857bd0(effectSize);
+    FNV_Warning(str_GAMEEFFECTSCouldNotLoadActiveEffect, magicItemID, recordIndex);
     return 0;
 }

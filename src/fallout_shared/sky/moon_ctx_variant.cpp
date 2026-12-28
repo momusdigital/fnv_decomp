@@ -41,10 +41,10 @@ class MoonTextureCoordinate
     MoonTextureCoordinate();
     MoonTextureCoordinate(float, float);
 };
-class FUN_00baf3c0
+class BSShaderData
 {
   public:
-    FUN_00baf3c0();
+    BSShaderData();
     unsigned int shaderType;
     unsigned int unk04;
     unsigned int unk08;
@@ -91,16 +91,17 @@ class FUN_00baf3c0
     unsigned int unkb4;
     void BSShaderData_Convert(NiTriShape*, unsigned int);
 };
-class B006815c0
+class NiMatrix3_View
 {
   public:
     float m[3][3];
-    B006815c0();
-    void FUN_00524ac0(float);
+    NiMatrix3_View();
+    void NiMatrix3_MakeXRotation(float);
 };
 extern void* __cdecl NiMalloc(unsigned int);
-extern "C" void __cdecl FUN_00b57e30(NiNode*, int, int);
+extern "C" void __cdecl PrepareObject(NiNode*, int, int);
 // @fnv 0x00634e20
+// src: XBOX_RETAIL_PDB 0x00634e20
 // pdb: Moon::Initialize | Moon.obj | retail, upstream name already matches, high
 // pdb params: apSkyRoot, apName
 // pdb locals: pVerticesShadow, pColorsShadow, pTexturesShadow, sVertOrderShadow, sVertOrderMoon, tempMemContext, pTexturesMoon, pColorsMoon, pNormalsMoon, pVerticesMoon, bsshaderdata, pNormalsShadow, defaultColor, spAlpha, spTex, ptex, pprop, matrixMoon
@@ -181,7 +182,7 @@ void Moon::Initialize(NiNode* apSkyRoot, const char* apName)
         ((NiTriShape*)spMoonMesh)->AttachProperty(alpha);
         alpha = 0;
     }
-    FUN_00baf3c0 kB;
+    BSShaderData kB;
     kB.shaderType = 6;
     kB.shadowType = 6;
     kB.BSShaderData_Convert(spMoonMesh, 1);
@@ -207,12 +208,12 @@ void Moon::Initialize(NiNode* apSkyRoot, const char* apName)
     ((NiNode*)spRoot)->AttachChildInAvailableSlot((NiAVObject*)(NiNode*)spShadowNode, true);
     ((NiNode*)spRoot)->AttachChildInAvailableSlot((NiAVObject*)(NiNode*)spMoonNode, true);
     {
-        B006815c0 rotation;
-        rotation.FUN_00524ac0(-1.5707963705062866f);
-        ((NiTriShape*)spMoonMesh)->NiAVObject_SetTranslate_004bc1f0(0, 512, 0);
-        ((NiTriShape*)spMoonMesh)->SetRotate_0043fa80(&rotation);
-        ((NiTriShape*)spShadowMesh)->NiAVObject_SetTranslate_004bc1f0(0, 512, 0);
-        ((NiTriShape*)spShadowMesh)->SetRotate_0043fa80(&rotation);
-        FUN_00b57e30(spRoot, 0, 0);
+        NiMatrix3_View rotation;
+        rotation.NiMatrix3_MakeXRotation(-1.5707963705062866f);
+        ((NiTriShape*)spMoonMesh)->SetTranslate_004bc1f0(0, 512, 0);
+        ((NiTriShape*)spMoonMesh)->NiPointer_NiGeometryData_Destruct(&rotation);
+        ((NiTriShape*)spShadowMesh)->SetTranslate_004bc1f0(0, 512, 0);
+        ((NiTriShape*)spShadowMesh)->NiPointer_NiGeometryData_Destruct(&rotation);
+        PrepareObject(spRoot, 0, 0);
     }
 }

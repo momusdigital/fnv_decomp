@@ -93,6 +93,7 @@ hkBool hkpRemoveTerminalsMoppModifier::shouldTerminalBeRemoved(hkUint32 id, cons
 }
 
 // @fnv 0x00e48550
+// src: XBOX_DEBUG_PDB 0x00e48550
 // pdb: hkpRemoveTerminalsMoppModifier2::shouldTerminalBeRemoved | hkpRemoveTerminalsMoppModifier.obj | debug, upstream name already matches, high
 // pdb params: id, properties
 hkBool hkpRemoveTerminalsMoppModifier2::shouldTerminalBeRemoved(hkUint32 id, const hkUint32* properties) throw()
@@ -107,6 +108,7 @@ struct PackedTerminalRemoveInfo
 };
 
 // @fnv 0x00e48580
+// src: XBOX_RETAIL_PDB 0x00e48580
 // pdb: hkpRemoveTerminalsMoppModifier::addTerminalRemoveInfo | hkpRemoveTerminalsMoppModifier.obj | retail, upstream name already matches, high
 // pdb params: relativeMoppAddress
 void hkpRemoveTerminalsMoppModifier::addTerminalRemoveInfo(int relativeMoppAddress) throw()
@@ -122,7 +124,7 @@ void hkpRemoveTerminalsMoppModifier::addTerminalRemoveInfo(int relativeMoppAddre
     entry->hi = relativeMoppAddress;
 }
 
-extern const hkTransform DAT_01268370;
+extern const hkTransform g_kIdentityTransformC8C;
 void __cdecl ConstructTemporaryObject(const hkpMoppCode* code, const hkAabb& aabb, hkpMoppModifier* modifier);
 
 inline hkUint32 shapeKey(const hkArray<hkUint32>& shapes, int i)
@@ -131,6 +133,7 @@ inline hkUint32 shapeKey(const hkArray<hkUint32>& shapes, int i)
 }
 
 // @fnv 0x00e485d0
+// src: XBOX_RETAIL_PDB 0x00e485d0
 // pdb: hkpRemoveTerminalsMoppModifier::hkpRemoveTerminalsMoppModifier | hkpRemoveTerminalsMoppModifier.obj | retail, object-file gap fill, high
 // pdb params: moppCode, shapeContainer, shapesToRemove
 // pdb locals: aabb, shapeBuffer, localAabb
@@ -143,13 +146,13 @@ hkpRemoveTerminalsMoppModifier::hkpRemoveTerminalsMoppModifier(
         hkpShapeBuffer buffer;
         {
             const hkpShape* shape = shapeContainer->GetShapeForKey(shapeKey(shapesToRemove, 0), buffer);
-            shape->CalculateAabb(DAT_01268370, 0.0f, aabb);
+            shape->CalculateAabb(g_kIdentityTransformC8C, 0.0f, aabb);
         }
         for (int i = 1; i < shapesToRemove.GetLogicalSize(); i++)
         {
             const hkpShape* shape = shapeContainer->GetShapeForKey(shapeKey(shapesToRemove, i), buffer);
             hkAabb nextAabb;
-            shape->CalculateAabb(DAT_01268370, 0.0f, nextAabb);
+            shape->CalculateAabb(g_kIdentityTransformC8C, 0.0f, nextAabb);
             aabb.m_kMinimumCorner.setMin4(aabb.m_kMinimumCorner, nextAabb.m_kMinimumCorner);
             aabb.m_kMaximumCorner.setMax4(aabb.m_kMaximumCorner, nextAabb.m_kMaximumCorner);
         }
@@ -160,6 +163,7 @@ hkpRemoveTerminalsMoppModifier::hkpRemoveTerminalsMoppModifier(
 }
 
 // @fnv 0x00e486e0
+// src: XBOX_RETAIL_PDB 0x00e486e0
 // pdb: hkpRemoveTerminalsMoppModifier::hkpRemoveTerminalsMoppModifier | hkpRemoveTerminalsMoppModifier.obj | retail, object-file gap fill, high
 // pdb params: moppCode, shapeContainer, shapesToRemove
 // pdb locals: aabb, shapeBuffer, localAabb
@@ -173,11 +177,12 @@ hkpRemoveTerminalsMoppModifier::hkpRemoveTerminalsMoppModifier(
 
 // 0x00e48740 restores 0x010e8894, the hkpMoppModifier vfptr; its old listener stand-in was misidentified.
 // @fnv 0x00e48740
+// src: XBOX_RETAIL_PDB 0x00e48740
 // pdb: hkpRemoveTerminalsMoppModifier::~hkpRemoveTerminalsMoppModifier | hkpRemoveTerminalsMoppModifier.obj | retail, upstream name already matches, high
 hkpRemoveTerminalsMoppModifier::~hkpRemoveTerminalsMoppModifier() throw()
 {}
 
-struct __declspec(align(16)) FUN_00e67230_Obj
+struct __declspec(align(16)) hkpMoppModifyVirtualMachine
 {
     int storage[20];
     void hkpMoppModifyVirtualMachine_queryAabb(int a1, int a2, int a3);
@@ -189,6 +194,6 @@ struct __declspec(align(16)) FUN_00e67230_Obj
 // pdb locals: machine
 void __cdecl ConstructTemporaryObject(int a1, int a2, int a3)
 {
-    FUN_00e67230_Obj tmp;
+    hkpMoppModifyVirtualMachine tmp;
     tmp.hkpMoppModifyVirtualMachine_queryAabb(a1, a2, a3);
 }

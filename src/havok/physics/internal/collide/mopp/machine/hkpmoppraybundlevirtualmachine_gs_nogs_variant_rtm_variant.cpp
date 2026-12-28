@@ -8,7 +8,7 @@
 // src/havok/physics/internal/collide/mopp/machine/hkpmoppraybundlevirtualmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppraybundlevirtualmachine.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include <xmmintrin.h>
-__declspec(align(16)) struct FUN_00dd4a50_cls
+__declspec(align(16)) struct CopyQueryState_Class
 {
     __m128 m_v00;
     unsigned int m_i10;
@@ -19,10 +19,10 @@ __declspec(align(16)) struct FUN_00dd4a50_cls
     unsigned int m_i30;
     unsigned int m_i34;
 
-    FUN_00dd4a50_cls* InitializeFields_00dd4a50(const FUN_00dd4a50_cls* src);
+    CopyQueryState_Class* CopyQueryState(const CopyQueryState_Class* src);
 };
 
-extern const char str_010d7b64[];
+extern const char str_CollideMoppMachine_010d7b64[];
 class ScalarValue {
  __m128 data;
  public:
@@ -69,14 +69,14 @@ class PackedVector {
 };
 typedef PackedVector FourFloats;
 typedef __m128 PackedQuad;
-extern const FourFloats DAT_010c44d0;
-extern const FourFloats DAT_010ce1c0;
+extern const FourFloats negateMask_010c44d0;
+extern const FourFloats allBits;
 static __forceinline __m128 ReciprocalNative(__m128 x) {
  __m128 approximation=_mm_rcp_ps(x);
  return _mm_sub_ps(_mm_add_ps(approximation,approximation),_mm_mul_ps(_mm_mul_ps(approximation,x),approximation));
 }
 __forceinline void PackedVector::setReciprocal4(const PackedVector& a) { value=ReciprocalNative(a.value); }
-__forceinline void PackedVector::setNeg4(const PackedVector& a) { value=_mm_xor_ps(a.value,DAT_010c44d0.getQuad()); }
+__forceinline void PackedVector::setNeg4(const PackedVector& a) { value=_mm_xor_ps(a.value,negateMask_010c44d0.getQuad()); }
 class CompareValue {
  __m128 bits;
  friend class PackedVector;
@@ -84,7 +84,7 @@ class CompareValue {
  __forceinline void setSelect(const CompareValue& a,const CompareValue& b,const CompareValue& c) {bits=_mm_or_ps(_mm_and_ps(c.bits,b.bits),_mm_andnot_ps(c.bits,a.bits));}
  __forceinline void setAnd(const CompareValue& a,const CompareValue& b) { bits=_mm_and_ps(a.bits,b.bits); }
  __forceinline void setOr(const CompareValue& a,const CompareValue& b) { bits=_mm_or_ps(a.bits,b.bits); }
- __forceinline void setNot(const CompareValue& a) { bits=_mm_andnot_ps(a.bits,DAT_010ce1c0.getQuad()); }
+ __forceinline void setNot(const CompareValue& a) { bits=_mm_andnot_ps(a.bits,allBits.getQuad()); }
  __forceinline int allAreSet() const { return _mm_movemask_ps(bits)==15; }
  __forceinline int anyIsSet() const { return _mm_movemask_ps(bits); }
 };
@@ -135,7 +135,7 @@ struct QueryState {
 
     unsigned int properties[1];
 
-    QueryState& __thiscall InitializeFields_00dd4a50(const QueryState*);
+    QueryState& __thiscall CopyQueryState(const QueryState*);
 
 };
 
@@ -257,9 +257,9 @@ struct Shape {
 
 struct ErrorStream {
  int unk00,unk04,unk08;
- __declspec(nothrow) void FUN_00cb1600(void*,int) throw();
- __declspec(nothrow) void FUN_00cc00e0() throw();
- __declspec(nothrow) void ProcessAndReturnValue_00cc01c0(const char*) throw();
+ __declspec(nothrow) void hkErrStream_View(void*,int) throw();
+ __declspec(nothrow) void hkOstream_View() throw();
+ __declspec(nothrow) void Append(const char*) throw();
 };
 struct ErrorHandler {
 
@@ -273,21 +273,21 @@ struct ErrorHandler {
 
 };
 
-extern ErrorHandler* DAT_01268360;
+extern ErrorHandler* s_instance_01268360;
 
-extern unsigned char DAT_01269cbe;
+extern unsigned char g_bMoppRayBundleKeyCodeValid;
 
-extern __declspec(nothrow) void __cdecl FUN_00df22f0(unsigned char*) throw();
+extern __declspec(nothrow) void __cdecl ValidateHavokKeyCode(unsigned char*) throw();
 
-extern const float DAT_01011d78;
+extern const float g_fZeroE36120_01011d78;
 
-extern const FourFloats DAT_010c7170;
+extern const FourFloats g_rowMask_010c7170;
 
-extern const FourFloats DAT_010ce1c0;
+extern const FourFloats allBits;
 
-extern const FourFloats DAT_010c44d0;
+extern const FourFloats negateMask_010c44d0;
 
-extern const unsigned int DAT_010c92e0[4];
+extern const unsigned int kBitMasks[4];
 
 
 
@@ -310,15 +310,15 @@ static __declspec(noinline) int hkpProcessFlyingColors(const FourFloats* mask, c
 
     __m128 less=_mm_and_ps(_mm_cmpgt_ps(end->getQuad(),start->getQuad()),mask->getQuad());
 
-    __m128 total=SelectVector(mask->getQuad(),DAT_010c7170.getQuad(),_mm_setzero_ps());
+    __m128 total=SelectVector(mask->getQuad(),g_rowMask_010c7170.getQuad(),_mm_setzero_ps());
 
-    total=_mm_mul_ps(total,DAT_010c7170.getQuad());
+    total=_mm_mul_ps(total,g_rowMask_010c7170.getQuad());
 
     total=_mm_add_ps(_mm_shuffle_ps(total,total,0x4e),total);
 
-    __m128 count=SelectVector(less,DAT_010c7170.getQuad(),_mm_setzero_ps());
+    __m128 count=SelectVector(less,g_rowMask_010c7170.getQuad(),_mm_setzero_ps());
 
-    count=_mm_mul_ps(count,DAT_010c7170.getQuad());
+    count=_mm_mul_ps(count,g_rowMask_010c7170.getQuad());
 
     total=_mm_add_ps(_mm_shuffle_ps(total,total,0xb1),total);
 
@@ -335,7 +335,7 @@ static __declspec(noinline) int hkpProcessFlyingColors(const FourFloats* mask, c
 }
 
 // src: GUESS 0x00dd2fd0 (confidence: low)
-static __declspec(noinline) void hkSimdReal_ComputeValues_00dd2fd0(const FourFloats* endDistance,
+static __declspec(noinline) void ComputeInterpolationWeights(const FourFloats* endDistance,
 
     const FourFloats* startDistance, FourFloats* startWeight, FourFloats* endWeight) {
 
@@ -345,7 +345,7 @@ static __declspec(noinline) void hkSimdReal_ComputeValues_00dd2fd0(const FourFlo
 
     endWeight->getQuad()=_mm_mul_ps(endDistance->getQuad(),reciprocal);
 
-    endWeight->getQuad()=_mm_xor_ps(endWeight->getQuad(),DAT_010c44d0.getQuad());
+    endWeight->getQuad()=_mm_xor_ps(endWeight->getQuad(),negateMask_010c44d0.getQuad());
 
 }
 
@@ -371,13 +371,13 @@ static __forceinline void ClipPlane(RayQuerySet* result,const RayQuerySet* origi
 
     __m128 reciprocal=RefineReciprocal(_mm_sub_ps(startDistance,endDistance)).getQuad();
 
-    __m128 startWeight=_mm_xor_ps(_mm_mul_ps(reciprocal,endDistance),DAT_010c44d0.getQuad());
+    __m128 startWeight=_mm_xor_ps(_mm_mul_ps(reciprocal,endDistance),negateMask_010c44d0.getQuad());
 
     __m128 endWeight=_mm_mul_ps(reciprocal,startDistance);
 
     __m128 direction=keepBelow?_mm_cmpgt_ps(endDistance,startDistance):_mm_cmpgt_ps(startDistance,endDistance);
 
-    __m128 startMask=_mm_and_ps(_mm_andnot_ps(direction,DAT_010ce1c0.getQuad()),crossing);
+    __m128 startMask=_mm_and_ps(_mm_andnot_ps(direction,allBits.getQuad()),crossing);
 
     __m128 endMask=_mm_and_ps(direction,crossing);
 
@@ -491,11 +491,11 @@ __forceinline void UpdateNext(const QueryState* state,RayQuerySet* next);
 
 
 __forceinline void RayBundleTraversalMachine::UpdateNext(const QueryState* state,RayQuerySet* next) {
-__m128 beyond=_mm_sub_ps(DAT_010c7170.getQuad(),hitFractions.getQuad());
+__m128 beyond=_mm_sub_ps(g_rowMask_010c7170.getQuad(),hitFractions.getQuad());
 
             __m128 hit;
 
-            hit = _mm_cmplt_ps(hitFractions.getQuad(),DAT_010c7170.getQuad());
+            hit = _mm_cmplt_ps(hitFractions.getQuad(),g_rowMask_010c7170.getQuad());
 
             __m128 endpointX=_mm_add_ps(_mm_mul_ps(originalEndX.getQuad(),beyond),_mm_mul_ps(originalStartX.getQuad(),hitFractions.getQuad()));
 
@@ -530,7 +530,7 @@ __m128 beyond=_mm_sub_ps(DAT_010c7170.getQuad(),hitFractions.getQuad());
 }
 
 // @fnv 0x00dd3210
-// src: XBOX_PDB 0x00dd3210
+// src: XBOX_RETAIL_PDB 0x00dd3210
 // pdb: hkpMoppRayBundleVirtualMachine::queryRayOnTree | hkpMoppRayBundleVirtualMachine.obj | retail, string-set bridge, high
 // pdb params: query, PC, fQuery, chunkId
 // pdb locals: scaledQuery, commandVec, leftBundle, rightBundle, shifts, assertBuf, ostr
@@ -538,11 +538,11 @@ void RayBundleTraversalMachine::hkpMoppRayBundleVirtualMachine_queryRayOnTree(co
 
                                RayQuerySet* fQuery, unsigned int chunkId) {
 
-    if (DAT_01269cbe == 0) {
+    if (g_bMoppRayBundleKeyCodeValid == 0) {
 
-        FUN_00df22f0(&DAT_01269cbe);
+        ValidateHavokKeyCode(&g_bMoppRayBundleKeyCodeValid);
 
-        if (DAT_01269cbe == 0) return;
+        if (g_bMoppRayBundleKeyCodeValid == 0) return;
 
     }
 
@@ -723,7 +723,7 @@ boundLow=_mm_shuffle_ps(packed,packed,0xaa);
 
             boundLow=boundHigh.getQuad();
 
-            boundHigh=_mm_add_ps(boundHigh.getQuad(),DAT_010c7170.getQuad());
+            boundHigh=_mm_add_ps(boundHigh.getQuad(),g_rowMask_010c7170.getQuad());
 
             PC+=3;leftJump=0;rightJump=PC[-1];
 
@@ -832,7 +832,7 @@ CompareValue direction=startDistance.compareLessThan4(endDistance);
  prune.setSelect(high,low,direction);
  CompareValue both;
  {CompareValue notLeft,notRight;notLeft.setNot(belowMask);notRight.setNot(aboveMask);both.setAnd(notLeft,notRight);}
- prune.setAnd(both,prune);CompareValue hitTest=hitFractions.compareLessThan4(DAT_010c7170);prune.setAnd(prune,hitTest);prune.setNot(prune);prune.setAnd(MaskOf(next->active),prune);StoreMask(next->active,prune);
+ prune.setAnd(both,prune);CompareValue hitTest=hitFractions.compareLessThan4(g_rowMask_010c7170);prune.setAnd(prune,hitTest);prune.setNot(prune);prune.setAnd(MaskOf(next->active),prune);StoreMask(next->active,prune);
  }
 
             if(!_mm_movemask_ps(next->active.getQuad())) return;
@@ -896,7 +896,7 @@ ordinarySplit: { // Clip the current rays to an axis-aligned interval.
 
             VectorValue reject=_mm_or_ps(_mm_andnot_ps(increasing,rejectDown),_mm_and_ps(value,increasing));
 
-            fQuery->active=_mm_and_ps(_mm_andnot_ps(reject,DAT_010ce1c0.getQuad()),fQuery->active.getQuad());
+            fQuery->active=_mm_and_ps(_mm_andnot_ps(reject,allBits.getQuad()),fQuery->active.getQuad());
 
             if(!_mm_movemask_ps(fQuery->active.getQuad())) return;
 
@@ -911,7 +911,7 @@ endDistance=PlaneDiff(projectEnd.getQuad(),boundHigh.getQuad());
 
             VectorValue ty=_mm_cmplt_ps(_mm_mul_ps(endDistance.getQuad(),startDistance.getQuad()),_mm_setzero_ps());
 
-            hkSimdReal_ComputeValues_00dd2fd0(&endDistance,&startDistance,&toWeight,&fromWeight);
+            ComputeInterpolationWeights(&endDistance,&startDistance,&toWeight,&fromWeight);
 
             VectorValue fraction=_mm_and_ps(ty,decreasing);
 
@@ -942,7 +942,7 @@ lowerEndDistance=PlaneDiff(projectEnd.getQuad(),boundLow.getQuad());
 
             ty=_mm_cmplt_ps(_mm_mul_ps(lowerEndDistance.getQuad(),lowerStartDistance.getQuad()),_mm_setzero_ps());
 
-            hkSimdReal_ComputeValues_00dd2fd0(&lowerEndDistance,&lowerStartDistance,&lowerToWeight,&lowerFromWeight);
+            ComputeInterpolationWeights(&lowerEndDistance,&lowerStartDistance,&lowerToWeight,&lowerFromWeight);
 
             fraction=_mm_and_ps(ty,increasing);
 
@@ -988,7 +988,7 @@ lowerEndDistance=PlaneDiff(projectEnd.getQuad(),boundLow.getQuad());
 
 case 1:case 2:case 3:case 4:{
 float txByte=decoded1,tyByte=decoded2,tzByte=decoded3;
-FourFloats translation;translation=_mm_setr_ps(txByte,tyByte,tzByte,DAT_01011d78);
+FourFloats translation;translation=_mm_setr_ps(txByte,tyByte,tzByte,g_fZeroE36120_01011d78);
  PackedQuad factors[4]={{2.f,2.f,2.f,2.f},{4.f,4.f,4.f,4.f},{8.f,8.f,8.f,8.f},{16.f,16.f,16.f,16.f}};
  FourFloats factor;factor.getQuad()=factors[command-1];
  FourFloats broadcast;
@@ -1004,7 +1004,7 @@ propertyCopy.offset.setAdd4(query->offset,translation);propertyCopy.offset.mul4(
  query=&propertyCopy;PC+=4;continue;}
         case 9:
 
-            if (query!=&propertyCopy) {propertyCopy.InitializeFields_00dd4a50(query);query=&propertyCopy;}
+            if (query!=&propertyCopy) {propertyCopy.CopyQueryState(query);query=&propertyCopy;}
 
             propertyCopy.primitiveBase+=byte1;
 
@@ -1014,7 +1014,7 @@ propertyCopy.offset.setAdd4(query->offset,translation);propertyCopy.offset.mul4(
 
             int rejectUp=(byte1<<8)+splitNode;
 
-            if (query!=&propertyCopy) {propertyCopy.InitializeFields_00dd4a50(query);query=&propertyCopy;}
+            if (query!=&propertyCopy) {propertyCopy.CopyQueryState(query);query=&propertyCopy;}
 
             propertyCopy.primitiveBase+=rejectUp;
 
@@ -1026,7 +1026,7 @@ propertyCopy.offset.setAdd4(query->offset,translation);propertyCopy.offset.mul4(
 
             int rejectUp=((((byte1<<8)+splitNode)<<8)+byte3)*256+PC[4];
 
-            if (query!=&propertyCopy) {propertyCopy.InitializeFields_00dd4a50(query);query=&propertyCopy;}
+            if (query!=&propertyCopy) {propertyCopy.CopyQueryState(query);query=&propertyCopy;}
 
             propertyCopy.primitiveBase=rejectUp;
 
@@ -1059,7 +1059,7 @@ localState: { // Preserve the changed property while copying shared state.
 
             unsigned int property=propertyCopy.properties[0];
 
-            if(query!=&propertyCopy) {propertyCopy.InitializeFields_00dd4a50(query);query=&propertyCopy;}
+            if(query!=&propertyCopy) {propertyCopy.CopyQueryState(query);query=&propertyCopy;}
 
             propertyCopy.properties[0]=property;
 
@@ -1073,13 +1073,13 @@ localState: { // Preserve the changed property while copying shared state.
 
             {
 
-                ErrorStream stream;stream.FUN_00cb1600(messageStorage,512);
+                ErrorStream stream;stream.hkErrStream_View(messageStorage,512);
 
-                stream.ProcessAndReturnValue_00cc01c0("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
+                stream.Append("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
 
-int r=DAT_01268360->Report(3,0x1298fedd,(const char*)messageStorage,
+int r=s_instance_01268360->Report(3,0x1298fedd,(const char*)messageStorage,
 
-                    str_010d7b64,0x346);if(r){if(r&1){__debugbreak();stream.FUN_00cc00e0();}else{__debugbreak();stream.FUN_00cc00e0();}}else{stream.FUN_00cc00e0();}
+                    str_CollideMoppMachine_010d7b64,0x346);if(r){if(r&1){__debugbreak();stream.hkOstream_View();}else{__debugbreak();stream.hkOstream_View();}}else{stream.hkOstream_View();}
 
                 
 
@@ -1199,7 +1199,7 @@ leafNode: {
 
             (*reinterpret_cast<OutputLane*>(reinterpret_cast<unsigned char*>(output)+laneOffset)).PopDepth();
 
-            if(DAT_010c92e0[lane]&_mm_movemask_ps(AlignedView(_mm_load_ps(hits.getQuad().m128_f32)))) {
+            if(kBitMasks[lane]&_mm_movemask_ps(AlignedView(_mm_load_ps(hits.getQuad().m128_f32)))) {
 
                 hitFractions(lane)=(*reinterpret_cast<OutputLane*>(reinterpret_cast<unsigned char*>(output)+laneOffset)).fraction;
 

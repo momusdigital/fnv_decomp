@@ -90,6 +90,7 @@ float __thiscall TESCombatStyle::GetRandomValue()
 
 // @fnv 0x009d2520: scalar deleting destructor emitted by the compiler.
 // @fnv 0x009d2550
+// src: XBOX_DEBUG_PDB 0x009d2550
 // pdb: CombatProcedureBeInCover::`scalar deleting destructor' | CombatProcedureBeInCover.obj | debug, vtable slot, medium
 // pdb: CombatProcedureBeInCover::~CombatProcedureBeInCover | CombatProcedureBeInCover.obj | debug, upstream name already matches, high
 CombatProcedureBeInCover::~CombatProcedureBeInCover()
@@ -100,6 +101,7 @@ struct TESAmmoInitCalls
     Actor* GetFieldBC();
 };
 // @fnv 0x009d2570
+// src: XBOX_RETAIL_PDB 0x009d2570
 // pdb: CombatProcedureHideFromTarget::Shutdown | CombatProcedureHideFromTarget.obj | retail, vtable slot, high
 // pdb locals: pattacker
 void CombatProcedureBeInCover::StopAttackerAndEngageTarget()
@@ -110,15 +112,16 @@ void CombatProcedureBeInCover::StopAttackerAndEngageTarget()
     RunProcedure();
 }
 
-struct FUN_00980070_shell
+struct GetCurrentCombatStyle_Class
 {
     unsigned int GetCurrentCombatStyle();
 };
-struct FUN_008d7f40_shell
+struct Start_Class
 {
-    void FUN_008d7f40(float);
+    void Start_008d7f40(float);
 };
 // @fnv 0x009d33e0
+// src: XBOX_RETAIL_PDB 0x009d33e0
 // pdb: CombatProcedureBeInCover::FiredProjectile | CombatProcedureBeInCover.obj | retail, vtable slot, high
 // pdb params: apProjectile
 void CombatProcedureBeInCover::UpdateCombatProcedure(Projectile* apProjectile)
@@ -126,16 +129,16 @@ void CombatProcedureBeInCover::UpdateCombatProcedure(Projectile* apProjectile)
     switch (eState)
     {
     case 1:
-        ((FUN_008d7f40_shell*)&WaitBehindCoverTimer)
-            ->FUN_008d7f40(GetCoverWaitTime((TESCombatStyle*)((FUN_00980070_shell*)(int)pCombatController)->GetCurrentCombatStyle()));
+        ((Start_Class*)&WaitBehindCoverTimer)
+            ->Start_008d7f40(GetCoverWaitTime((TESCombatStyle*)((GetCurrentCombatStyle_Class*)(int)pCombatController)->GetCurrentCombatStyle()));
         break;
     case 2:
         ((CombatProcedureEngageTarget*)this)->CombatProcedure_GetAttacker()->StopMoving();
         RunProcedure();
         eState = COVER_STATE_FIRING_OUT_OF_COVER;
-        ((FUN_008d7f40_shell*)&FiringOutOfCoverTimer)
-            ->FUN_008d7f40(
-                ((TESCombatStyle*)((FUN_00980070_shell*)(int)pCombatController)->GetCurrentCombatStyle())->GetRandomValue());
+        ((Start_Class*)&FiringOutOfCoverTimer)
+            ->Start_008d7f40(
+                ((TESCombatStyle*)((GetCurrentCombatStyle_Class*)(int)pCombatController)->GetCurrentCombatStyle())->GetRandomValue());
         break;
     }
 }
@@ -151,24 +154,25 @@ enum DEBUGTEXT_JUSTIFY
 };
 
 extern const char $SG2706[];
-extern const char str_01091084[];
-extern const char str_0109135c[];
-extern const char str_01091380[];
-extern const char str_010913a4[];
-extern const char str_010913c8[];
-extern const char str_010913ec[];
-extern const char str_010913fc[];
-extern const char str_01091414[];
-extern const char str_01091420[];
-extern const char str_01091434[];
-extern const char str_01091458[];
-extern const char str_01091474[];
-extern const char str_0109148c[];
-extern const char str_01091498[];
-extern const char str_010914b0[];
+extern const char str_FiringTimer[];
+extern const char str_FireLocation[];
+extern const char str_CoverLocation[];
+extern const char str_ReevaluateCoverTimer[];
+extern const char str_HoldingGroundTimer[];
+extern const char str_HOLDINGGROUND[];
+extern const char str_MOVINGINANDROTATE[];
+extern const char str_MOVINGIN[];
+extern const char str_FIRINGOUTOFCOVER[];
+extern const char str_TargetBlockedTimer[];
+extern const char str_WaitingTimer[];
+extern const char str_WAITINGOUTOFCOVER[];
+extern const char str_MOVINGOUT[];
+extern const char str_WaitTimer[];
+extern const char str_WAITINGBEHINDCOVER[];
 
 // Prints debug text describing the current cover state and its timers, positions and target-blocked status via pDebugText.
 // @fnv 0x009d3470
+// src: XBOX_RETAIL_PDB 0x009d3470
 // pdb: CombatProcedureBeInCover::DisplayDebugText | CombatProcedureBeInCover.obj | retail, string-set bridge, high
 // pdb params: apDebugText, aeLocation, aeJustify
 void CombatProcedureBeInCover::DebugText(IDebugText* apDebugText, DEBUGTEXT_LOCATION aeLocation,
@@ -181,55 +185,55 @@ void CombatProcedureBeInCover::DebugText(IDebugText* apDebugText, DEBUGTEXT_LOCA
         break;
 
     case COVER_STATE_WAITING_BEHIND_COVER:
-        apDebugText->Print(aeLocation, aeJustify, str_010914b0);
-        apDebugText->Print(aeLocation, aeJustify, str_01091498, WaitBehindCoverTimer.GetElapsedTime(), WaitBehindCoverTimer.GetValue());
+        apDebugText->Print(aeLocation, aeJustify, str_WAITINGBEHINDCOVER);
+        apDebugText->Print(aeLocation, aeJustify, str_WaitTimer, WaitBehindCoverTimer.GetElapsedTime(), WaitBehindCoverTimer.GetValue());
         break;
 
     case COVER_STATE_MOVING_OUT:
-        apDebugText->Print(aeLocation, aeJustify, str_0109148c);
+        apDebugText->Print(aeLocation, aeJustify, str_MOVINGOUT);
         break;
 
     case COVER_STATE_WAITING_OUT_OF_COVER:
-        apDebugText->Print(aeLocation, aeJustify, str_01091474);
-        apDebugText->Print(aeLocation, aeJustify, str_01091458, WaitingOutOfCoverTimer.GetElapsedTime(),
+        apDebugText->Print(aeLocation, aeJustify, str_WAITINGOUTOFCOVER);
+        apDebugText->Print(aeLocation, aeJustify, str_WaitingTimer, WaitingOutOfCoverTimer.GetElapsedTime(),
                           WaitingOutOfCoverTimer.GetValue());
         if (TargetBlockedTimer.CombatTimer_IsSet())
         {
-            apDebugText->Print(aeLocation, aeJustify, str_01091434, TargetBlockedTimer.GetElapsedTime(),
+            apDebugText->Print(aeLocation, aeJustify, str_TargetBlockedTimer, TargetBlockedTimer.GetElapsedTime(),
                               TargetBlockedTimer.GetValue());
         }
         break;
 
     case COVER_STATE_FIRING_OUT_OF_COVER:
-        apDebugText->Print(aeLocation, aeJustify, str_01091420);
-        apDebugText->Print(aeLocation, aeJustify, str_01091084, FiringOutOfCoverTimer.GetElapsedTime(),
+        apDebugText->Print(aeLocation, aeJustify, str_FIRINGOUTOFCOVER);
+        apDebugText->Print(aeLocation, aeJustify, str_FiringTimer, FiringOutOfCoverTimer.GetElapsedTime(),
                           FiringOutOfCoverTimer.GetValue());
         break;
 
     case COVER_STATE_MOVING_IN:
-        apDebugText->Print(aeLocation, aeJustify, str_01091414);
+        apDebugText->Print(aeLocation, aeJustify, str_MOVINGIN);
         break;
 
     case COVER_STATE_MOVING_IN_AND_ROTATE:
-        apDebugText->Print(aeLocation, aeJustify, str_010913fc);
+        apDebugText->Print(aeLocation, aeJustify, str_MOVINGINANDROTATE);
         break;
 
     case COVER_STATE_HOLDING_GROUND:
-        apDebugText->Print(aeLocation, aeJustify, str_010913ec);
-        apDebugText->Print(aeLocation, aeJustify, str_010913c8, HoldingGroundTimer.GetElapsedTime(),
+        apDebugText->Print(aeLocation, aeJustify, str_HOLDINGGROUND);
+        apDebugText->Print(aeLocation, aeJustify, str_HoldingGroundTimer, HoldingGroundTimer.GetElapsedTime(),
                           HoldingGroundTimer.GetValue());
         break;
     }
 
     if (ReevaluateCoverTimer.CombatTimer_IsSet())
     {
-        apDebugText->Print(aeLocation, aeJustify, str_010913a4, ReevaluateCoverTimer.GetElapsedTime(),
+        apDebugText->Print(aeLocation, aeJustify, str_ReevaluateCoverTimer, ReevaluateCoverTimer.GetElapsedTime(),
                           ReevaluateCoverTimer.GetValue());
     }
 
-    apDebugText->Print(aeLocation, aeJustify, str_01091380, CurrentCoverPosition[0], CurrentCoverPosition[1], CurrentCoverPosition[2]);
+    apDebugText->Print(aeLocation, aeJustify, str_CoverLocation, CurrentCoverPosition[0], CurrentCoverPosition[1], CurrentCoverPosition[2]);
 
-    apDebugText->Print(aeLocation, aeJustify, str_0109135c, CurrentFirePosition[0], CurrentFirePosition[1],
+    apDebugText->Print(aeLocation, aeJustify, str_FireLocation, CurrentFirePosition[0], CurrentFirePosition[1],
                       CurrentFirePosition[2]);
 }
 
@@ -251,6 +255,7 @@ struct CoverTimer
 // The shared class stores these vectors and timers as raw storage.
 // Invoke their constructors explicitly to preserve the original initialization calls.
 // @fnv 0x009d2440
+// src: XBOX_DEBUG_PDB 0x009d2440
 // pdb: CombatProcedureBeInCover::CombatProcedureBeInCover | CombatProcedureBeInCover.obj | debug, upstream name already matches, high
 // pdb params: apCombatCoverLocation
 CombatProcedureBeInCover::CombatProcedureBeInCover(void* apCombatCoverLocation) : eState(COVER_STATE_INITIALIZING), pCoverLocation(apCombatCoverLocation)
@@ -266,27 +271,28 @@ CombatProcedureBeInCover::CombatProcedureBeInCover(void* apCombatCoverLocation) 
     ((CoverTimer*)&TargetBlockedTimer)->CoverTimer::CoverTimer();
 }
 
-struct FUN_00586150_shell
+struct CombatController_GetCombatState_Class
 {
     void* CombatController_GetCombatState();
 };
 
-struct FUN_0097fb60_shell
+struct GetFieldAtE8_Class
 {
     int GetFieldAtE8();
 };
 
-struct FUN_00865e50_shell
+struct SaveData_Class
 {
-    void FUN_00865e50(void* p, int size, int flags);
+    void SaveData_00865e50(void* p, int size, int flags);
 };
 
-struct FUN_009a5eb0_shell
+struct CombatTimer_View
 {
-    void FUN_009a5eb0(void* a1);
+    void CombatTimer_SaveGame(void* a1);
 };
 
 // @fnv 0x009d3800
+// src: XBOX_RETAIL_PDB 0x009d3800
 // pdb: CombatProcedureBeInCover::SaveGame | CombatProcedureBeInCover.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 // pdb locals: bsecondaryCoverLocation
@@ -295,32 +301,33 @@ void CombatProcedureBeInCover::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     unsigned char flag;
 
     CombatProcedure::SaveGame(apSaveGameBuffer);
-    flag = ((FUN_0097fb60_shell*)((FUN_00586150_shell*)((void*)pCombatController))->CombatController_GetCombatState())->GetFieldAtE8() ==
+    flag = ((GetFieldAtE8_Class*)((CombatController_GetCombatState_Class*)((void*)pCombatController))->CombatController_GetCombatState())->GetFieldAtE8() ==
            (int)pCoverLocation;
-    ((FUN_00865e50_shell*)apSaveGameBuffer)->FUN_00865e50(&eState, 4, 0);
-    ((FUN_00865e50_shell*)apSaveGameBuffer)->FUN_00865e50(&flag, 1, 0);
-    ((FUN_00865e50_shell*)apSaveGameBuffer)->FUN_00865e50(CurrentCoverPosition, 0xc, 0);
-    ((FUN_00865e50_shell*)apSaveGameBuffer)->FUN_00865e50(CurrentFirePosition, 0xc, 0);
-    ((FUN_00865e50_shell*)apSaveGameBuffer)->FUN_00865e50(LookAtPosition, 0xc, 0);
-    ((FUN_009a5eb0_shell*)&WaitBehindCoverTimer)->FUN_009a5eb0(apSaveGameBuffer);
-    ((FUN_009a5eb0_shell*)&WaitingOutOfCoverTimer)->FUN_009a5eb0(apSaveGameBuffer);
-    ((FUN_009a5eb0_shell*)&FiringOutOfCoverTimer)->FUN_009a5eb0(apSaveGameBuffer);
-    ((FUN_009a5eb0_shell*)&ReevaluateCoverTimer)->FUN_009a5eb0(apSaveGameBuffer);
-    ((FUN_009a5eb0_shell*)&HoldingGroundTimer)->FUN_009a5eb0(apSaveGameBuffer);
-    ((FUN_009a5eb0_shell*)&TargetBlockedTimer)->FUN_009a5eb0(apSaveGameBuffer);
+    ((SaveData_Class*)apSaveGameBuffer)->SaveData_00865e50(&eState, 4, 0);
+    ((SaveData_Class*)apSaveGameBuffer)->SaveData_00865e50(&flag, 1, 0);
+    ((SaveData_Class*)apSaveGameBuffer)->SaveData_00865e50(CurrentCoverPosition, 0xc, 0);
+    ((SaveData_Class*)apSaveGameBuffer)->SaveData_00865e50(CurrentFirePosition, 0xc, 0);
+    ((SaveData_Class*)apSaveGameBuffer)->SaveData_00865e50(LookAtPosition, 0xc, 0);
+    ((CombatTimer_View*)&WaitBehindCoverTimer)->CombatTimer_SaveGame(apSaveGameBuffer);
+    ((CombatTimer_View*)&WaitingOutOfCoverTimer)->CombatTimer_SaveGame(apSaveGameBuffer);
+    ((CombatTimer_View*)&FiringOutOfCoverTimer)->CombatTimer_SaveGame(apSaveGameBuffer);
+    ((CombatTimer_View*)&ReevaluateCoverTimer)->CombatTimer_SaveGame(apSaveGameBuffer);
+    ((CombatTimer_View*)&HoldingGroundTimer)->CombatTimer_SaveGame(apSaveGameBuffer);
+    ((CombatTimer_View*)&TargetBlockedTimer)->CombatTimer_SaveGame(apSaveGameBuffer);
 }
 
 class Tile;
 
 
 unsigned int __fastcall GetFieldValue(unsigned int* apData);
-struct FUN_009a5f20_Timer
+struct CombatTimer_Timer
 {
     char data[8];
-    void FUN_009a5f20(BGSLoadFormBuffer* apLoadGameBuffer);
+    void CombatTimer_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 // Loads state, cover location, three 3-float vectors and six timers from the form buffer, resolving the cover location via the interface manager.
 // @fnv 0x009d38f0
+// src: XBOX_RETAIL_PDB 0x009d38f0
 // pdb: CombatProcedureBeInCover::LoadGame | CombatProcedureBeInCover.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: bsecondaryCoverLocation
@@ -331,36 +338,36 @@ void CombatProcedureBeInCover::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->LoadData(&eState, 4u);
     apLoadGameBuffer->LoadData(&bHasCover, 1u);
     if (bHasCover)
-        pCoverLocation = (void*)((FUN_0097fb60_shell*)(((InterfaceManager*)pCombatController))->CombatController_GetCombatState())->GetFieldAtE8();
+        pCoverLocation = (void*)((GetFieldAtE8_Class*)(((InterfaceManager*)pCombatController))->CombatController_GetCombatState())->GetFieldAtE8();
     else
         pCoverLocation = (void*)GetFieldValue((unsigned int*)(((InterfaceManager*)pCombatController))->CombatController_GetCombatState());
     apLoadGameBuffer->LoadData(CurrentCoverPosition, 0xcu);
     apLoadGameBuffer->LoadData(CurrentFirePosition, 0xcu);
     apLoadGameBuffer->LoadData(LookAtPosition, 0xcu);
-    ((FUN_009a5f20_Timer*)&WaitBehindCoverTimer)->FUN_009a5f20(apLoadGameBuffer);
-    ((FUN_009a5f20_Timer*)&WaitingOutOfCoverTimer)->FUN_009a5f20(apLoadGameBuffer);
-    ((FUN_009a5f20_Timer*)&FiringOutOfCoverTimer)->FUN_009a5f20(apLoadGameBuffer);
-    ((FUN_009a5f20_Timer*)&ReevaluateCoverTimer)->FUN_009a5f20(apLoadGameBuffer);
-    ((FUN_009a5f20_Timer*)&HoldingGroundTimer)->FUN_009a5f20(apLoadGameBuffer);
-    ((FUN_009a5f20_Timer*)&TargetBlockedTimer)->FUN_009a5f20(apLoadGameBuffer);
+    ((CombatTimer_Timer*)&WaitBehindCoverTimer)->CombatTimer_LoadGame(apLoadGameBuffer);
+    ((CombatTimer_Timer*)&WaitingOutOfCoverTimer)->CombatTimer_LoadGame(apLoadGameBuffer);
+    ((CombatTimer_Timer*)&FiringOutOfCoverTimer)->CombatTimer_LoadGame(apLoadGameBuffer);
+    ((CombatTimer_Timer*)&ReevaluateCoverTimer)->CombatTimer_LoadGame(apLoadGameBuffer);
+    ((CombatTimer_Timer*)&HoldingGroundTimer)->CombatTimer_LoadGame(apLoadGameBuffer);
+    ((CombatTimer_Timer*)&TargetBlockedTimer)->CombatTimer_LoadGame(apLoadGameBuffer);
 }
 
 struct CoverPoint
 {
     float x, y, z;
     CoverPoint operator-(const CoverPoint&) const;
-    float FUN_004a7290() const;
+    float BSMultiBound_QShape() const;
 };
 struct CoverClock
 {
     int started;
     float duration;
     bool CombatTimer_IsSet();
-    bool FUN_008d7f80();
-    void FUN_008d7f40(float);
+    bool Check();
+    void Start_008d7f40(float);
     float GetElapsedTime();
     float GetValue();
-    float AStarSearch_EvaluateValue_006a7f50();
+    float GetX_006a7f50();
     void Reset();
 };
 struct CoverRequest
@@ -589,7 +596,7 @@ struct CoverStamp
 {
     int value;
     float GetElapsedTime();
-    float AStarSearch_EvaluateValue_006a7f50();
+    float GetX_006a7f50();
 };
 struct CoverState
 {
@@ -615,7 +622,7 @@ struct CoverSetting
 {
     float* Float();
 };
-extern CoverSetting originalRuntimeFloatSetting378, originalRuntimeFloatSetting379;
+extern CoverSetting fCoverWaitReloadClipPercent, fCoverFiringReloadClipPercent;
 void ComputePositions(CoverManager*, CombatCoverPoint*, CoverPoint&, CoverPoint&);
 // Calls used by the cover state machine that are not declared on the shared class yet.
 struct CoverProcedureCalls
@@ -626,6 +633,7 @@ struct CoverProcedureCalls
 static const char kCoverLOS[] = "Target has LOS on Cover position";
 // Validates the cover location, reevaluates paths/LOS, and advances the cover procedure state machine through movement, firing and holding phases.
 // @fnv 0x009d25b0
+// src: XBOX_RETAIL_PDB 0x009d25b0
 // pdb: CombatProcedureBeInCover::Update | CombatProcedureBeInCover.obj | retail, string-set bridge, high
 // pdb locals: pcombatGroup, ptarget, pcombatState, bledgeCover, bcoverInvalid, pattacker, breevaluatedCover, bcanSneak, bcoverSafe, targetVec, targetLoc, originalTargetLoc, request, fheight, flastAttackTimeStamp, fcurrentAmmoClipPercent, fdistToCoverSquared, attackerLoc
 void CombatProcedureBeInCover::UpdateCoverState()
@@ -644,10 +652,10 @@ void CombatProcedureBeInCover::UpdateCoverState()
     bool canFire4 = ((CombatCoverPoint*)pCoverLocation)->CanFire();
     bool active8 = (((CoverManager*)pCombatController))->CombatController_GetAttackerCanSneak();
     if (!(*(CoverClock*)&ReevaluateCoverTimer).CombatTimer_IsSet())
-        (*(CoverClock*)&ReevaluateCoverTimer).FUN_008d7f40(1.0f);
-    else if ((*(CoverClock*)&ReevaluateCoverTimer).FUN_008d7f80())
+        (*(CoverClock*)&ReevaluateCoverTimer).Start_008d7f40(1.0f);
+    else if ((*(CoverClock*)&ReevaluateCoverTimer).Check())
     {
-        (*(CoverClock*)&ReevaluateCoverTimer).FUN_008d7f40(1.0f);
+        (*(CoverClock*)&ReevaluateCoverTimer).Start_008d7f40(1.0f);
         evaluatedA = true;
         if (eState != 0)
         {
@@ -659,7 +667,7 @@ void CombatProcedureBeInCover::UpdateCoverState()
                     actor_->StopMoving();
                     ((CoverProcedureCalls*)this)->ClearLook();
                     eState = COVER_STATE_HOLDING_GROUND;
-                    (*(CoverClock*)&HoldingGroundTimer).FUN_008d7f40(2.0f);
+                    (*(CoverClock*)&HoldingGroundTimer).Start_008d7f40(2.0f);
                     changedVal = true;
                 }
             }
@@ -668,7 +676,7 @@ void CombatProcedureBeInCover::UpdateCoverState()
                 CoverPoint coverPos9 = targetTmp->GetPosition();
                 CoverPoint targetPos = ((CombatCoverPoint*)pCoverLocation)->position;
                 CoverPoint delta = coverPos9 - targetPos;
-                if (delta.FUN_004a7290() > 589824.0 && group7->HasLOS(targetTmp))
+                if (delta.BSMultiBound_QShape() > 589824.0 && group7->HasLOS(targetTmp))
                     ((CombatCoverPoint*)pCoverLocation)->SetFlag(1);
             }
         }
@@ -691,18 +699,18 @@ void CombatProcedureBeInCover::UpdateCoverState()
         eState = COVER_STATE_MOVING_IN_AND_ROTATE;
         if (((CombatCoverPoint*)pCoverLocation)->CanRotate())
             ((CoverProcedureCalls*)this)->LookAt((*(CoverPoint*)LookAtPosition), 3);
-        ((CombatProcedureEngageTarget*)this)->SetMoveMode_00996e20(3);
+        ((CombatProcedureEngageTarget*)this)->SetMoveMode(3);
         break;
     }
     case 1: {
         if (!actor_->IsAttacking())
         {
             if (combat7->GetStamp().GetElapsedTime() > 0.5 &&
-                actor_->AttackTime() < *originalRuntimeFloatSetting378.Float())
+                actor_->AttackTime() < *fCoverWaitReloadClipPercent.Float())
             {
                 actor_->UpdateAttackState();
             }
-            else if ((*(CoverClock*)&WaitBehindCoverTimer).FUN_008d7f80())
+            else if ((*(CoverClock*)&WaitBehindCoverTimer).Check())
             {
                 CoverRequest request;
                 actor_->SetupPath(request, (*(CoverPoint*)CurrentFirePosition), actor_->GetContainingCell(), actor_->GetWorld(), 0.0f, 0);
@@ -715,7 +723,7 @@ void CombatProcedureBeInCover::UpdateCoverState()
                     ((CoverProcedureCalls*)this)->ClearLook();
                 ((CoverProcedureCalls*)this)->LookAt(targetTmp->GetAim(), 1);
                 eState = COVER_STATE_MOVING_OUT;
-                ((CombatProcedureEngageTarget*)this)->SetMoveMode_00996e20(canFire4 && active8 ? 2 : 1);
+                ((CombatProcedureEngageTarget*)this)->SetMoveMode(canFire4 && active8 ? 2 : 1);
             }
         }
         break;
@@ -730,19 +738,19 @@ void CombatProcedureBeInCover::UpdateCoverState()
         {
             eState = COVER_STATE_WAITING_OUT_OF_COVER;
             ((CoverProcedureCalls*)this)->ClearLook();
-            (*(CoverClock*)&WaitingOutOfCoverTimer).FUN_008d7f40(GetOutOfCoverWaitTime((((CoverManager*)pCombatController))->GetCurrentCombatStyle()));
+            (*(CoverClock*)&WaitingOutOfCoverTimer).Start_008d7f40(GetOutOfCoverWaitTime((((CoverManager*)pCombatController))->GetCurrentCombatStyle()));
         }
         break;
     }
     case 3: {
         CoverStamp stamp = combat7->GetStamp();
-        if (stamp.AStarSearch_EvaluateValue_006a7f50() > (*(CoverClock*)&WaitBehindCoverTimer).AStarSearch_EvaluateValue_006a7f50())
+        if (stamp.GetX_006a7f50() > (*(CoverClock*)&WaitBehindCoverTimer).GetX_006a7f50())
         {
             eState = COVER_STATE_FIRING_OUT_OF_COVER;
-            (*(CoverClock*)&FiringOutOfCoverTimer).FUN_008d7f40((((CoverManager*)pCombatController))->GetCurrentCombatStyle()->GetRandomValue());
+            (*(CoverClock*)&FiringOutOfCoverTimer).Start_008d7f40((((CoverManager*)pCombatController))->GetCurrentCombatStyle()->GetRandomValue());
             (*(CoverClock*)&TargetBlockedTimer).Reset();
         }
-        else if ((*(CoverClock*)&WaitingOutOfCoverTimer).FUN_008d7f80())
+        else if ((*(CoverClock*)&WaitingOutOfCoverTimer).Check())
         {
             combat7->End(0);
             ((CombatProcedureEngageTarget*)this)->Fail("Waited out of cover without firing");
@@ -757,8 +765,8 @@ void CombatProcedureBeInCover::UpdateCoverState()
         if (combat7->IsBlocked())
         {
             if (!(*(CoverClock*)&TargetBlockedTimer).CombatTimer_IsSet())
-                (*(CoverClock*)&TargetBlockedTimer).FUN_008d7f40(2.0f);
-            else if ((*(CoverClock*)&TargetBlockedTimer).FUN_008d7f80())
+                (*(CoverClock*)&TargetBlockedTimer).Start_008d7f40(2.0f);
+            else if ((*(CoverClock*)&TargetBlockedTimer).Check())
             {
                 combat7->End(1);
                 ((CombatProcedureEngageTarget*)this)->Fail("Waited out of cover but was blocked");
@@ -769,7 +777,7 @@ void CombatProcedureBeInCover::UpdateCoverState()
     }
     case 4: {
         float attackTime_ = actor_->AttackTime();
-        if (attackTime_ < *originalRuntimeFloatSetting379.Float() || actor_->IsAttacking() || (*(CoverClock*)&FiringOutOfCoverTimer).FUN_008d7f80())
+        if (attackTime_ < *fCoverFiringReloadClipPercent.Float() || actor_->IsAttacking() || (*(CoverClock*)&FiringOutOfCoverTimer).Check())
         {
             CoverRequest request;
             actor_->SetupPath(request, (*(CoverPoint*)CurrentCoverPosition), actor_->GetContainingCell(), actor_->GetWorld(), 0.0f, 0);
@@ -778,7 +786,7 @@ void CombatProcedureBeInCover::UpdateCoverState()
                 ((CombatProcedureEngageTarget*)this)->Fail("Cannot setup path to move back to Cover position");
                 return;
             }
-            ((CombatProcedureEngageTarget*)this)->SetMoveMode_00996e20(canFire4 && active8 ? 2 : 1);
+            ((CombatProcedureEngageTarget*)this)->SetMoveMode(canFire4 && active8 ? 2 : 1);
             eState = COVER_STATE_MOVING_IN;
         }
         break;
@@ -793,18 +801,18 @@ void CombatProcedureBeInCover::UpdateCoverState()
         {
             eState = COVER_STATE_WAITING_BEHIND_COVER;
             ((CoverProcedureCalls*)this)->ClearLook();
-            ((CombatProcedureEngageTarget*)this)->SetMoveMode_00996e20(2);
-            (*(CoverClock*)&WaitBehindCoverTimer).FUN_008d7f40(GetCoverWaitTime((((CoverManager*)pCombatController))->GetCurrentCombatStyle()));
+            ((CombatProcedureEngageTarget*)this)->SetMoveMode(2);
+            (*(CoverClock*)&WaitBehindCoverTimer).Start_008d7f40(GetCoverWaitTime((((CoverManager*)pCombatController))->GetCurrentCombatStyle()));
         }
         else
         {
-            float dist9 = (actor_->GetPosition() - (*(CoverPoint*)CurrentCoverPosition)).FUN_004a7290();
+            float dist9 = (actor_->GetPosition() - (*(CoverPoint*)CurrentCoverPosition)).BSMultiBound_QShape();
             if (dist9 < 1024.0)
             {
                 eState = COVER_STATE_MOVING_IN_AND_ROTATE;
                 if (((CombatCoverPoint*)pCoverLocation)->CanRotate())
                     ((CoverProcedureCalls*)this)->LookAt((*(CoverPoint*)LookAtPosition), 3);
-                ((CombatProcedureEngageTarget*)this)->SetMoveMode_00996e20(1);
+                ((CombatProcedureEngageTarget*)this)->SetMoveMode(1);
             }
         }
         break;
@@ -819,8 +827,8 @@ void CombatProcedureBeInCover::UpdateCoverState()
         if (actor_->PathFinished())
         {
             eState = COVER_STATE_WAITING_BEHIND_COVER;
-            ((CombatProcedureEngageTarget*)this)->SetMoveMode_00996e20(2);
-            (*(CoverClock*)&WaitBehindCoverTimer).FUN_008d7f40(GetCoverWaitTime((((CoverManager*)pCombatController))->GetCurrentCombatStyle()));
+            ((CombatProcedureEngageTarget*)this)->SetMoveMode(2);
+            (*(CoverClock*)&WaitBehindCoverTimer).Start_008d7f40(GetCoverWaitTime((((CoverManager*)pCombatController))->GetCurrentCombatStyle()));
         }
         break;
     }
@@ -834,10 +842,10 @@ void CombatProcedureBeInCover::UpdateCoverState()
                 ((CombatProcedureEngageTarget*)this)->Fail("Cannot setup path to move back to Cover position");
                 return;
             }
-            ((CombatProcedureEngageTarget*)this)->SetMoveMode_00996e20(canFire4 && active8 ? 2 : 1);
+            ((CombatProcedureEngageTarget*)this)->SetMoveMode(canFire4 && active8 ? 2 : 1);
             eState = COVER_STATE_MOVING_IN;
         }
-        else if ((*(CoverClock*)&HoldingGroundTimer).FUN_008d7f80())
+        else if ((*(CoverClock*)&HoldingGroundTimer).Check())
         {
             combat7->End(0);
             ((CombatProcedureEngageTarget*)this)->Fail(kCoverLOS);
@@ -848,7 +856,7 @@ void CombatProcedureBeInCover::UpdateCoverState()
             CoverPoint delta = targetTmp->GetPosition();
             CoverPoint targetPos = actor_->GetPosition();
             CoverPoint actorPos6 = targetPos - delta;
-            if (actorPos6.FUN_004a7290() < 262144.0)
+            if (actorPos6.BSMultiBound_QShape() < 262144.0)
             {
                 combat7->End(0);
                 ((CombatProcedureEngageTarget*)this)->Fail(kCoverLOS);

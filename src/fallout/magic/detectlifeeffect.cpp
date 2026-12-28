@@ -10,27 +10,28 @@
 #include "../../../include/NiPoint3.h"
 #include "../../../include/ValueModifierEffect.h"
 
-extern "C" unsigned char DAT_011dc034;
+extern "C" unsigned char g_bPlayerRunningDetectLife;
 
 // @fnv 0x0080cec0
 // src: XBOX_PDB 0x0080cec0
 void __cdecl DetectLifeEffect_CheckPlayerRunningDetectLife()
 {
-    DAT_011dc034 = 0;
+    g_bPlayerRunningDetectLife = 0;
 }
 
 struct TESEffectShader;
 
-extern TESEffectShader* DAT_011c3588;
+extern TESEffectShader* g_pLifeDetectedEffectShader;
 
 // @fnv 0x0080d0d0
 // src: XBOX_PDB 0x0080d0d0
 TESEffectShader* __cdecl MagicSystem_GetDetectLifeShaderEffect()
 {
-    return DAT_011c3588;
+    return g_pLifeDetectedEffectShader;
 }
 
 // @fnv 0x0080cd90
+// src: XBOX_DEBUG_PDB 0x0080cd90
 // pdb: DetectLifeEffect::~DetectLifeEffect | DetectLifeEffect.obj | debug, upstream name already matches, high
 DetectLifeEffect::~DetectLifeEffect()
 {
@@ -45,6 +46,7 @@ struct RetObj
 };
 
 // @fnv 0x0080ce60
+// src: XBOX_RETAIL_PDB 0x0080ce60
 // pdb: DetectLifeEffect::Start | DetectLifeEffect.obj | retail, upstream name already matches, high
 void DetectLifeEffect::Start()
 {
@@ -54,6 +56,7 @@ void DetectLifeEffect::Start()
 }
 
 // @fnv 0x0080d0e0
+// src: XBOX_RETAIL_PDB 0x0080d0e0
 // pdb: DetectLifeEffect::Finish | DetectLifeEffect.obj | retail, upstream name already matches, high
 void DetectLifeEffect::Finish()
 {
@@ -65,6 +68,7 @@ void DetectLifeEffect::Finish()
 void* operator new(unsigned int size) throw();
 
 // @fnv 0x0080cdb0
+// src: XBOX_RETAIL_PDB 0x0080cdb0
 // pdb: DetectLifeEffect::Copy | DetectLifeEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
 ActiveEffect* DetectLifeEffect::Copy()
@@ -75,10 +79,10 @@ ActiveEffect* DetectLifeEffect::Copy()
 }
 
 #include "../../../include/NiMemObject.h"
-struct FUN_0081f580 : public NiMemObject
+struct MagicShaderHitEffect_View : public NiMemObject
 {
-    FUN_0081f580(Actor* pkRef, TESEffectShader* apEffectData, float afTime);
-    virtual ~FUN_0081f580();
+    MagicShaderHitEffect_View(Actor* pkRef, TESEffectShader* apEffectData, float afTime);
+    virtual ~MagicShaderHitEffect_View();
     virtual void e01();
     virtual void e02();
     virtual void e03();
@@ -132,14 +136,14 @@ struct FUN_0081f580 : public NiMemObject
 };
 struct Mgr80c
 {
-    void ProcessLists_AddTempEffect(FUN_0081f580* apTempEffect);
+    void ProcessLists_AddTempEffect(MagicShaderHitEffect_View* apTempEffect);
     void ProcessLists_FinishMagicShaderHitEffect(Actor* pkRef, TESEffectShader* pkShader);
 };
 TESEffectShader* __cdecl MagicSystem_GetDetectLifeShaderEffect();
-extern Actor* DAT_011dea3c;
-extern Setting DAT_011d15e0;
-extern float DAT_01012054;
-extern Mgr80c DAT_011e0e80;
+extern Actor* g_thePlayer_011dea3c_2;
+extern Setting fMagicUnitsPerFoot;
+extern float kFloat_m1_01012054;
+extern Mgr80c g_processLists_011e0e80_2;
 
 // @fnv 0x0080ced0
 // pdb: DetectLifeEffect::CheckActorDetected | DetectLifeEffect.obj | debug, call graph, low
@@ -148,20 +152,20 @@ extern Mgr80c DAT_011e0e80;
 bool __cdecl UpdateEffectShaderOnActor(Actor* pkRef, bool bStopEffect)
 {
     TESEffectShader* pkShader2 = MagicSystem_GetDetectLifeShaderEffect();
-    if (!pkShader2 || !pkRef || pkRef == DAT_011dea3c || !pkRef->MobileObject::FUN_008d8520())
+    if (!pkShader2 || !pkRef || pkRef == g_thePlayer_011dea3c_2 || !pkRef->MobileObject::BSShaderNoLightingProperty_GetBaseTexture())
         return false;
     float fZero = 0.0f;
-    float fDistSq = fZero * *DAT_011d15e0.Setting_Float_00403e20();
+    float fDistSq = fZero * *fMagicUnitsPerFoot.Float_00403e20();
     fDistSq *= fDistSq;
-    NiPoint3 kPlayerPos9 = *static_cast<const Actor*>(DAT_011dea3c)->GetPos();
-    if (static_cast<const NiPoint3&>(kPlayerPos9).SubtractIntoVector(*static_cast<const Actor*>(pkRef)->GetPos()).FUN_004a7290() < fDistSq && !pkRef->HasHealth(false) &&
-        !pkRef->MobileObject::FUN_008d8520()->FUN_0045cd60() && !pkRef->FUN_00477ba0())
+    NiPoint3 kPlayerPos9 = *static_cast<const Actor*>(g_thePlayer_011dea3c_2)->GetPos();
+    if (static_cast<const NiPoint3&>(kPlayerPos9).SubtractIntoVector(*static_cast<const Actor*>(pkRef)->GetPos()).BSMultiBound_QShape() < fDistSq && !pkRef->HasHealth(false) &&
+        !pkRef->MobileObject::BSShaderNoLightingProperty_GetBaseTexture()->GetNext_0045cd60() && !pkRef->IsDisabled_00477ba0())
     {
         if (!bStopEffect)
         {
-            FUN_0081f580* pkEffect = new FUN_0081f580(pkRef, pkShader2, DAT_01012054);
+            MagicShaderHitEffect_View* pkEffect = new MagicShaderHitEffect_View(pkRef, pkShader2, kFloat_m1_01012054);
             if (pkEffect->IsValid())
-                DAT_011e0e80.ProcessLists_AddTempEffect(pkEffect);
+                g_processLists_011e0e80_2.ProcessLists_AddTempEffect(pkEffect);
             else
                 delete pkEffect;
         }
@@ -170,7 +174,7 @@ bool __cdecl UpdateEffectShaderOnActor(Actor* pkRef, bool bStopEffect)
     else
     {
         if (bStopEffect)
-            DAT_011e0e80.ProcessLists_FinishMagicShaderHitEffect(pkRef, pkShader2);
+            g_processLists_011e0e80_2.ProcessLists_FinishMagicShaderHitEffect(pkRef, pkShader2);
         return false;
     }
 }

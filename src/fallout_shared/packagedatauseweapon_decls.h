@@ -20,8 +20,8 @@ class LocationDescriptor
     TESObjectREFR* GetLocationReference();
 };
 
-extern TESBoundObject* DAT_011ca244;
-extern TESBoundObject* DAT_011ca248;
+extern TESBoundObject* g_pAlternateCombatMarker;
+extern TESBoundObject* g_pCombatMarker_011ca248;
 
 void* __cdecl operator new(unsigned int size);
 void __cdecl operator delete(void* pointer);

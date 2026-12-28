@@ -6,6 +6,7 @@
 #include "../../../include/NavMesh.h"
 #include "../../../include/PathingAvoidNode.h"
 // @fnv 0x005582f0
+// src: XBOX_DEBUG_PDB 0x005582f0
 // pdb: NavMesh::GetTriangle | TESObjectCELL.obj | debug, call graph, medium
 // pdb params: asTriangleIndex
 NavMeshTriangle* NavMesh::GetTriangle(unsigned short index)
@@ -27,6 +28,7 @@ typedef char _sizecheck_PathingAvoidNode[sizeof(PathingAvoidNode) == 36 ? 1 : -1
 
 // Reads a type byte, two floats and a 12-byte block from the load buffer, plus a second 12-byte block when the type is 1.
 // @fnv 0x006dc910
+// src: XBOX_RETAIL_PDB 0x006dc910
 // pdb: PathingAvoidNode::LoadGame | PathingAvoidNode.obj | retail, object-file gap fill, high
 // pdb params: apLoadGameBuffer
 // pdb locals: ctype
@@ -54,7 +56,7 @@ struct AvoidNodeList
 };
 
 // @fnv 0x006dc9f0
-// src: COMMUNITY 0x006dc9f0
+// src: XBOX_RETAIL_PDB 0x006dc9f0
 // pdb: PathingAvoidNodeArray::ComputeCenter | PathingAvoidNode.obj | retail, upstream name already matches, high
 // pdb params: arStartPoint, arCenter
 // pdb locals: isize, ftotalAvoidMult, fdistanceUpperBound, i, favoidNodeMult, avoidNode, closestPoint, deltaVector, testVector, fdot, flength

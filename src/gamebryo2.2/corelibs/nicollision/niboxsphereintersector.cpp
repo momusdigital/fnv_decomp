@@ -67,7 +67,7 @@ struct Blk15
     float f0e;
 };
 
-struct FUN_00eb3ca0_cls
+struct AccumulateAndEvaluate_Class
 {
     int unk00;
     int unk04;
@@ -93,14 +93,14 @@ struct FUN_00eb3ca0_cls
 };
 
 extern float __cdecl GetSqrDistanceToOrientedBox(float* a, float* b, float* c, float* d, float* e);
-extern const double DAT_01012070;
+extern const double g_maxLen_01012070;
 
-// Scales a and b by s, adds them into the block and vector offsets, then evaluates GetSqrDistanceToOrientedBox and returns the result times m_40 minus DAT_01012070.
+// Scales a and b by s, adds them into the block and vector offsets, then evaluates GetSqrDistanceToOrientedBox and returns the result times m_40 minus g_maxLen_01012070.
 // @fnv 0x00eb3ca0
 // pdb: NiBoxSphereIntersector::Pseudodistance | NiBoxSphereIntersector.obj | retail, object-file run extension, low
 // pdb params: kV0, kV1, fTime
 // pdb locals: kMCenter, fPseudodistance, kMBox
-float FUN_00eb3ca0_cls::AccumulateAndEvaluate(const float* a, const float* b, float afScale)
+float AccumulateAndEvaluate_Class::AccumulateAndEvaluate(const float* a, const float* b, float afScale)
 {
     float fScaledX = a[0] * afScale;
     Blk15 blkAccum = *(Blk15*)((char*)m_pBlk + 4);
@@ -123,7 +123,7 @@ float FUN_00eb3ca0_cls::AccumulateAndEvaluate(const float* a, const float* b, fl
     vecSum.y = fSumY;
     vecSum.z = fSumZ;
 
-    return (float)(GetSqrDistanceToOrientedBox(&vecSum.x, &blkAccum.f00, &m_44, &m_48, &m_4c) * m_40 - DAT_01012070);
+    return (float)(GetSqrDistanceToOrientedBox(&vecSum.x, &blkAccum.f00, &m_44, &m_48, &m_4c) * m_40 - g_maxLen_01012070);
 }
 
 static __forceinline NiPoint3 AddInitial(const NiPoint3* aPtr, const NiPoint3* bPtr)
@@ -132,23 +132,23 @@ static __forceinline NiPoint3 AddInitial(const NiPoint3* aPtr, const NiPoint3* b
     const NiPoint3& b = *bPtr;
     return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
-struct S_00eb3d90_Box
+struct NiBoxSphereIntersector_Box
 {
     NiPoint3 m_kCenter;
     NiPoint3 m_akAxes[3];
 };
-struct S_00eb3d90_Frame
+struct NiBoxSphereIntersector_Frame
 {
     int unk00;
-    S_00eb3d90_Box m_kBoundsBox;
+    NiBoxSphereIntersector_Box m_kBoundsBox;
 };
-struct S_00eb3d90_Sphere
+struct NiBoxSphereIntersector_Sphere
 {
     int unk00;
     NiPoint3 m_kCenterPosition;
     float m_fSphereRadius;
 };
-struct S_00eb3d90
+struct NiBoxSphereIntersector
 {
     int unk00;
     int unk04;
@@ -160,8 +160,8 @@ struct S_00eb3d90
     float m_vScale;
     NiPoint3 m_pos;
     NiPoint3 m_dir;
-    S_00eb3d90_Frame* m_frame;
-    S_00eb3d90_Sphere* m_pSphere;
+    NiBoxSphereIntersector_Frame* m_frame;
+    NiBoxSphereIntersector_Sphere* m_pSphere;
     int unk40;
     float m_afOffset[3];
     __forceinline void SetPosition(const NiPoint3& kBase)
@@ -176,7 +176,7 @@ struct S_00eb3d90
         NiPoint3 kWorldPosition;
         kWorldPosition = start;
         kWorldPosition.Unitize();
-        S_00eb3d90_Sphere* pSphere = m_pSphere;
+        NiBoxSphereIntersector_Sphere* pSphere = m_pSphere;
         NiPoint3 kTmp;
         kTmp = m_frame->m_kBoundsBox.m_kCenter - kWorldPosition * (pSphere->m_fSphereRadius * 2.0f);
         kWorldPosition.Sub(kTmp, pSphere->m_kCenterPosition);
@@ -188,11 +188,11 @@ struct S_00eb3d90
 };
 // Computes m_pos and m_dir from start and end based on m_type, using SetFromSphere, SetPosition, or a midpoint of the sphere and box centers.
 // @fnv 0x00eb3d90
-// src: GAMEBRYO_SRC 0x00eb3d90
+// src: XBOX_RETAIL_PDB 0x00eb3d90
 // pdb: NiBoxSphereIntersector::ComputeContactInformation | NiBoxSphereIntersector.obj | retail, upstream name already matches, high
 // pdb params: kV0, kV1
 // pdb locals: kMCenter, i, fDeltaVSqr, fEpsilon, kNormal1, kV0Unit
-void S_00eb3d90::NiBoxSphereIntersector_ComputeContactInformation(const NiPoint3& kV0, const NiPoint3& kV1)
+void NiBoxSphereIntersector::NiBoxSphereIntersector_ComputeContactInformation(const NiPoint3& kV0, const NiPoint3& kV1)
 {
     if (m_type == 2)
     {

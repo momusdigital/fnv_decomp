@@ -6,56 +6,56 @@
 #include "memoryheap_decls.h"
 #include "../../include/MemoryManager.h"
 __declspec(dllimport) int __stdcall VirtualFree(void*, unsigned long, unsigned long);
-struct FUN_00aa7ab0_s
+struct MemoryHeap_View
 {
     unsigned int MemoryHeap_CleanExtraPages(char* apMem, unsigned int aiCurrentSize, unsigned int aiFreeBytes);
 };
-struct FUN_00aa7a30_shell
+struct FreeVirtualMemory_Class
 {
     unsigned int FreeVirtualMemory(const void* p);
 };
-struct FUN_00aa7c00_shell
+struct TotalSize_Class
 {
     unsigned int __thiscall MemoryHeap_TotalSize(const void* apPointer);
 };
-struct FUN_00aa7c30_shell
+struct GetCalculatedMemoryUsed_Class
 {
     int return_0_7();
 };
-struct FUN_00aa7c50_s
+struct GetReportedMemoryUsed_Class
 {
     int return_0_0();
 };
-struct FUN_00aa7c60_cls
+struct AbstractHeap_View
 {
     char pad[0x20f0];
     bool m_bFlag;
     void GetHeapStats(void* apStats, bool abFullBlockInfo);
     void UpdateStats(void* apStats, bool abFullBlockInfo);
 };
-struct FUN_00aa7d60_blk
+struct MemoryHeap_blk
 {
     unsigned int a;
     unsigned int flags;
 };
-struct FUN_00aa7d60_cls
+struct DecommitPages_Class
 {
     char pad0[0x10];
     unsigned int m_uiPage;
-    void MemoryHeap_DecommitPages(FUN_00aa7d60_blk* apBlock);
+    void MemoryHeap_DecommitPages(MemoryHeap_blk* apBlock);
 };
 extern MemoryManager g_memoryManager;
 struct FakeHeap
 {
-    void FUN_00aa7930();
-    void* FUN_00aa7e20(unsigned int);
+    void RunNoArgumentStep();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void __fastcall MemoryHeap_DoNothing(void* this_ptr);
-struct FUN_00b02710_Cls
+struct CommitPages_Class
 {
     void AbstractHeap_CommitPages(void*, int);
 };
-struct FUN_00aa79a0_shell
+struct ReserveAndCommitMemory_Class
 {
     char pad0[0x10];
     unsigned int m_uiPage;  // +0x10
@@ -64,18 +64,18 @@ struct FUN_00aa79a0_shell
 
     void* ReserveAndCommitMemory(unsigned int dwReserveSize, unsigned int dwCommitSize);
 };
-struct FUN_00aa7ca0_obj
+struct OutputBucketInfo_Class_00aa7ca0
 {
     virtual void v00();
     virtual void v01();
     virtual unsigned int v02(void* pOut, unsigned int uiSize);
 };
-struct FUN_00aa7ca0_cls
+struct OutputBucketInfo_Class
 {
     char pad0[0x20f0];
     bool m_bFlag;
-    unsigned int WriteBucketInfo(FUN_00aa7ca0_obj* apFile);
-    unsigned int MemoryHeap_OutputBucketInfo(FUN_00aa7ca0_obj* apFile);
+    unsigned int WriteBucketInfo(OutputBucketInfo_Class_00aa7ca0* apFile);
+    unsigned int MemoryHeap_OutputBucketInfo(OutputBucketInfo_Class_00aa7ca0* apFile);
 };
 struct AA7D00Stream
 {
@@ -2232,7 +2232,7 @@ class HeapValidator
 };
 
 // @fnv 0x00aa7b70
-// src: XBOX_PDB 0x00aa7b70
+// src: XBOX_DEBUG_PDB 0x00aa7b70
 // pdb: MemoryHeap::BlockIsOk | MemoryHeap.obj | debug, upstream name already matches, high
 // pdb params: apPointer
 // pdb locals: pblock

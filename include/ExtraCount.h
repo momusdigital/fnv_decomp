@@ -13,5 +13,5 @@ public:
 
     ExtraCount();
     ExtraCount(short aCount);
-    bool Compare_00431c50(BSExtraData* compare);
+    bool ExtraCount_Compare(BSExtraData* compare);
 };

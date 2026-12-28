@@ -19,6 +19,7 @@ float BSFaceGenKeyframe::GetTime()
 }
 
 // @fnv 0x0064f850
+// src: XBOX_DEBUG_PDB 0x0064f850
 // pdb: BSFaceGenKeyframeMultiple::SetToZero | BSFaceGenKeyframe.obj | debug, vtable slot, medium
 void BSFaceGenKeyframeMultiple::NormalizeFaceGenValues()
 {
@@ -50,6 +51,7 @@ bool BSFaceGenKeyframe::SetTime(float time)
 }
 
 // @fnv 0x0064ed00
+// src: XBOX_RETAIL_PDB 0x0064ed00
 // pdb: BSFaceGenKeyframeMultiple::~BSFaceGenKeyframeMultiple | BSFaceGenKeyframe.obj | retail, upstream name already matches, high
 BSFaceGenKeyframeMultiple::~BSFaceGenKeyframeMultiple()
 {
@@ -66,6 +68,7 @@ bool BSFaceGenKeyframeMultiple::IsQuantityInRange(unsigned int uiIndex)
 
 // Returns the largest value among the keyframes whose validity check passes, or 0.0f if none do.
 // @fnv 0x0064f760
+// src: XBOX_RETAIL_PDB 0x0064f760
 // pdb: BSFaceGenKeyframeMultiple::GetStrength | BSFaceGenKeyframe.obj | retail, vtable slot, high
 // pdb locals: fmax, i
 float BSFaceGenKeyframeMultiple::GetAttributeStrength()
@@ -108,6 +111,7 @@ BSFaceGenKeyframeMultiple::BSFaceGenKeyframeMultiple(BS_FACEGEN_MORPH_TYPE aeMor
 }
 
 // @fnv 0x0064f480
+// src: XBOX_RETAIL_PDB 0x0064f480
 // pdb: BSFaceGenKeyframeMultiple::ClearData | BSFaceGenKeyframe.obj | retail, upstream name already matches, high
 // pdb params: abForceZero
 // pdb locals: breturn, i
@@ -130,6 +134,7 @@ bool BSFaceGenKeyframeMultiple::ClearData(bool abForceZero)
 }
 
 // @fnv 0x0064fc00
+// src: XBOX_RETAIL_PDB 0x0064fc00
 // pdb: BSFaceGenKeyframeMultiple::ResetQuantityArray | BSFaceGenKeyframe.obj | retail, vtable slot, high
 // pdb params: aiNumQuantities, abForceZero
 void BSFaceGenKeyframeMultiple::ApplyFaceGenValues(unsigned int aiNumQuantities, bool abForceZero)
@@ -166,6 +171,7 @@ BSFaceGenKeyframe::~BSFaceGenKeyframe()
 
 // Returns true if apOther is not a matching BSFaceGenKeyframeMultiple or any of its per-index values differ from this keyframe's.
 // @fnv 0x0064f690
+// src: XBOX_RETAIL_PDB 0x0064f690
 // pdb: BSFaceGenKeyframeMultiple::Compare | BSFaceGenKeyframe.obj | retail, vtable slot, high
 // pdb params: apOther
 // pdb locals: pkeyframe, i
@@ -190,31 +196,32 @@ bool BSFaceGenKeyframeMultiple::DiffersFrom(BSFaceGenKeyframe* apOther)
     return false;
 }
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting1262;
+extern SettingT_GameSettingCollection_ fExpressionChangePerSec;
 
-// Returns the float value of originalRuntimeFloatSetting1262 if it is greater than 0.0, otherwise returns 0.0f.
+// Returns the float value of fExpressionChangePerSec if it is greater than 0.0, otherwise returns 0.0f.
 // @fnv 0x0064fb10
-// src: XBOX_PDB 0x0064fb10
+// src: XBOX_DEBUG_PDB 0x0064fb10
 // pdb: BSFaceGenAnimationData::GetExpressionTargetChangePerSec | BSFaceGenKeyframe.obj | debug, upstream name already matches, high
 float __cdecl BSFaceGenAnimationData_GetExpressionTargetChangePerSec()
 {
-    return originalRuntimeFloatSetting1262.Float()->f > 0.0 ? originalRuntimeFloatSetting1262.Float()->f : 0.0f;
+    return fExpressionChangePerSec.Float()->f > 0.0 ? fExpressionChangePerSec.Float()->f : 0.0f;
 }
 
-namespace fnv_0064fb50 {
-extern SettingT_GameSettingCollection_ g_011d577c;
+namespace fnv_GetExpressionStrengthAddPerSec {
+extern SettingT_GameSettingCollection_ fExpressionStrengthAdd;
 
-// Returns the float value from g_011d577c if it is greater than zero, otherwise returns 0.0f.
+// Returns the float value from fExpressionStrengthAdd if it is greater than zero, otherwise returns 0.0f.
 // @fnv 0x0064fb50
-// src: XBOX_PDB 0x0064fb50
+// src: XBOX_DEBUG_PDB 0x0064fb50
 // pdb: BSFaceGenAnimationData::GetExpressionStrengthAddPerSec | BSFaceGenKeyframe.obj | debug, upstream name already matches, high
 float __cdecl BSFaceGenAnimationData_GetExpressionStrengthAddPerSec()
 {
-    return g_011d577c.Float()->f > 0.0 ? g_011d577c.Float()->f : 0.0f;
+    return fExpressionStrengthAdd.Float()->f > 0.0 ? fExpressionStrengthAdd.Float()->f : 0.0f;
 }
-}  // namespace fnv_0064fb50
+}  // namespace fnv_GetExpressionStrengthAddPerSec
 
 // @fnv 0x0064ec10
+// src: XBOX_RETAIL_PDB 0x0064ec10
 // pdb: BSFaceGenKeyframeMultiple::BSFaceGenKeyframeMultiple | BSFaceGenKeyframe.obj | retail, call graph (shared callers), high
 // pdb params: aeType, aiNumQuantities
 BSFaceGenKeyframeMultiple::BSFaceGenKeyframeMultiple(const BSFaceGenKeyframeMultiple& aOther)
@@ -230,6 +237,7 @@ BSFaceGenKeyframeMultiple::BSFaceGenKeyframeMultiple(const BSFaceGenKeyframeMult
 }
 
 // @fnv 0x0064f5b0
+// src: XBOX_RETAIL_PDB 0x0064f5b0
 // pdb: BSFaceGenKeyframeMultiple::CopyFrom | BSFaceGenKeyframe.obj | retail, vtable slot, high
 // pdb params: apFrom
 // pdb locals: pfromMultiple, i
@@ -249,10 +257,10 @@ void BSFaceGenKeyframeMultiple::CopyFromKeyframe(BSFaceGenKeyframe* apFrom)
 
 // Allocates a new keyframe by copying *this and returns the pointer.
 // @fnv 0x0064f530
-// src: XBOX_PDB 0x0064f530
+// src: XBOX_RETAIL_PDB 0x0064f530
 // pdb: BSFaceGenKeyframeMultiple::CreateCopy | BSFaceGenKeyframe.obj | retail, vtable slot, high
 // pdb locals: preturn
-BSFaceGenKeyframeMultiple* BSFaceGenKeyframeMultiple::CreateCopy_0064f530()
+BSFaceGenKeyframeMultiple* BSFaceGenKeyframeMultiple::CreateCopy()
 {
     BSFaceGenKeyframeMultiple* preturn;
     preturn = new BSFaceGenKeyframeMultiple(*this);
@@ -263,8 +271,8 @@ extern double _gModifierZero;
 
 // Loops over the keyframes, calling the virtual at vtable slot 19; returns false if any keyframe is active and its value exceeds _gModifierZero, otherwise true.
 // @fnv 0x0064f7e0
-// src: XBOX_PDB 0x0064f7e0
-bool BSFaceGenKeyframeMultiple::IsEmpty_0064f7e0()
+// src: GUESS 0x0064f7e0 (confidence: high)
+bool BSFaceGenKeyframeMultiple::IsKeyframeEmpty()
 {
     unsigned int i;
     for (i = 0; i < iNumQuantities; ++i)
@@ -276,6 +284,7 @@ bool BSFaceGenKeyframeMultiple::IsEmpty_0064f7e0()
 }
 
 // @fnv 0x0064ed60
+// src: XBOX_RETAIL_PDB 0x0064ed60
 // pdb: BSFaceGenKeyframeMultiple::AddToList | BSFaceGenKeyframe.obj | retail, vtable slot, high
 // pdb params: apList
 // pdb locals: ptail, ptailMultiple, padd
@@ -301,6 +310,7 @@ bool BSFaceGenKeyframeMultiple::AddToCompatibleList(NiTPointerList<BSFaceGenKeyf
 
 // Blends this frame's quantities with frames a and b using weight clamped to [0,1], copying or interpolating per index, and returns the last SetQuantity result.
 // @fnv 0x0064f0b0
+// src: XBOX_RETAIL_PDB 0x0064f0b0
 // pdb: BSFaceGenKeyframeMultiple::MergeMorphDataFrom | BSFaceGenKeyframe.obj | retail, vtable slot, high
 // pdb params: apSource, afBlend, abMergeZeroes, abClearValueIfNoUpdate
 // pdb locals: bchanged, fblend, psource, i
@@ -370,11 +380,12 @@ bool BSFaceGenKeyframeMultiple::BlendWith(BSFaceGenKeyframe* apSource1, BSFaceGe
     return resultB;
 }
 
-namespace fnv_0064eea0 {
+namespace fnv_MergeMorphDataFrom {
 bool __cdecl FloatEQ(float a, float b, float c);
 }
 
 // @fnv 0x0064eea0
+// src: XBOX_RETAIL_PDB 0x0064eea0
 // pdb: BSFaceGenKeyframeMultiple::MergeMorphDataFrom | BSFaceGenKeyframe.obj | retail, vtable slot, high
 // pdb params: apSource, afBlend, abMergeZeroes, abClearValueIfNoUpdate
 // pdb locals: bchanged, fblend, psource, i
@@ -408,7 +419,7 @@ bool BSFaceGenKeyframeMultiple::BlendFrom(BSFaceGenKeyframe* apSource, float afB
 
     for (unsigned int i = 0; i < iNumQuantities; ++i)
     {
-        if (!abMergeZeroes && fnv_0064eea0::FloatEQ(pfOther->BSFaceGenKeyframeMultiple_GetQuantity(i), 0.0f, 0.001f))
+        if (!abMergeZeroes && fnv_MergeMorphDataFrom::FloatEQ(pfOther->BSFaceGenKeyframeMultiple_GetQuantity(i), 0.0f, 0.001f))
         {
             continue;
         }
@@ -438,6 +449,7 @@ float xAbs(float f);
 
 // For compatible inputs, moves active values toward pOther by a time-scaled step and returns true.
 // @fnv 0x0064f900
+// src: XBOX_RETAIL_PDB 0x0064f900
 // pdb: BSFaceGenKeyframeMultiple::UpdateToTarget | BSFaceGenKeyframe.obj | retail, vtable slot, high
 // pdb params: afTime, apTarget
 // pdb locals: bchanged, fdiff, pkeyframe, fchange, i

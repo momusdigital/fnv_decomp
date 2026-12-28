@@ -1,40 +1,40 @@
 // src/havok/physics/utilities/visualdebugger/viewer/hkpshapedisplaybuilder.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/hkpshapedisplaybuilder.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_00ddfcd0_Allocator
+struct hkpUserShapeDisplayBuildercreate_Allocator
 {
     virtual void v0();
     virtual void* AllocateMemoryBlock(int nbytes);
 };
 
-struct S_00ddfcd0_Router
+struct hkpUserShapeDisplayBuildercreate_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00ddfcd0_Allocator* m_pStreamAllocator;
-    S_00ddfcd0_Allocator& heap()
+    hkpUserShapeDisplayBuildercreate_Allocator* m_pStreamAllocator;
+    hkpUserShapeDisplayBuildercreate_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-S_00ddfcd0_Router* hkMemoryRouter_getInstance();
+hkpUserShapeDisplayBuildercreate_Router* hkMemoryRouter_getInstance();
 
-struct S_00ddfcd0_RefObj
+struct hkpUserShapeDisplayBuildercreate_RefObj
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    S_00ddfcd0_RefObj() throw()
+    hkpUserShapeDisplayBuildercreate_RefObj() throw()
     {
         m_sReferenceCount = 1;
     }
-    virtual ~S_00ddfcd0_RefObj() throw()
+    virtual ~hkpUserShapeDisplayBuildercreate_RefObj() throw()
     {}
     void* operator new(unsigned int nbytes)
     {
-        S_00ddfcd0_RefObj* b = static_cast<S_00ddfcd0_RefObj*>(hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(nbytes));
+        hkpUserShapeDisplayBuildercreate_RefObj* b = static_cast<hkpUserShapeDisplayBuildercreate_RefObj*>(hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(nbytes));
         b->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return b;
     }
@@ -42,30 +42,30 @@ struct S_00ddfcd0_RefObj
     {}
 };
 
-struct S_00ddfcd0_Array
+struct hkpUserShapeDisplayBuildercreate_Array
 {
     void* m_data;
     int m_iElementCount;
     int m_iCapacityState;
-    S_00ddfcd0_Array() throw() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
+    hkpUserShapeDisplayBuildercreate_Array() throw() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
     {}
 };
 
-struct S_00ddfcd0_Obj : S_00ddfcd0_RefObj
+struct hkpUserShapeDisplayBuilder : hkpUserShapeDisplayBuildercreate_RefObj
 {
-    S_00ddfcd0_Array m_ppData;
-    S_00ddfcd0_Obj() throw()
+    hkpUserShapeDisplayBuildercreate_Array m_ppData;
+    hkpUserShapeDisplayBuilder() throw()
     {}
-    virtual ~S_00ddfcd0_Obj() throw();
+    virtual ~hkpUserShapeDisplayBuilder() throw();
 };
 
-// Allocates and constructs a new S_00ddfcd0_Obj through the router's heap and returns it as a S_00ddfcd0_RefObj pointer.
+// Allocates and constructs a new hkpUserShapeDisplayBuilder through the router's heap and returns it as a hkpUserShapeDisplayBuildercreate_RefObj pointer.
 // @fnv 0x00ddfcd0
-// src: XBOX_PDB 0x00ddfcd0
+// src: XBOX_RETAIL_PDB 0x00ddfcd0
 // pdb: hkpUserShapeDisplayBuildercreate | hkpShapeDisplayBuilder.obj | retail, upstream name already matches, high
-S_00ddfcd0_RefObj* hkpUserShapeDisplayBuildercreate()
+hkpUserShapeDisplayBuildercreate_RefObj* hkpUserShapeDisplayBuildercreate()
 {
-    return new S_00ddfcd0_Obj;
+    return new hkpUserShapeDisplayBuilder;
 }
 
 struct HkArrayRaw
@@ -102,12 +102,12 @@ struct HkDisplayConvexObj
     unsigned short m_u04;
     unsigned short unk06;
 
-    HkDisplayConvexObj* FUN_00de1d20(HkArrayPairBlock* a1);
+    HkDisplayConvexObj* hkDisplayConvex(HkArrayPairBlock* a1);
 };
 
-void __cdecl FUN_00c90940(HkAllocator* mem, HkArrayRaw* array, int sizeElem);
+void __cdecl reserveMore(HkAllocator* mem, HkArrayRaw* array, int sizeElem);
 
-struct FUN_00ddfc30_cls
+struct hkpShapeDisplayBuilder
 {
     int unk00;
     int unk04;
@@ -120,10 +120,10 @@ struct FUN_00ddfc30_cls
 
 // If m_pConvex is null, allocates a pair block and a 0x60-byte object, stores it in m_pConvex and appends it to a1's array; returns m_pConvex.
 // @fnv 0x00ddfc30
-// src: HAVOK_LIB 0x00ddfc30
+// src: XBOX_RETAIL_PDB 0x00ddfc30
 // pdb: hkpShapeDisplayBuilder::getCurrentRawGeometry | hkpShapeDisplayBuilder.obj | retail, upstream name already matches, high
 // pdb params: displayGeometries
-HkDisplayConvexObj* FUN_00ddfc30_cls::hkpShapeDisplayBuilder_getCurrentRawGeometry(HkArrayRaw* displayGeometries)
+HkDisplayConvexObj* hkpShapeDisplayBuilder::hkpShapeDisplayBuilder_getCurrentRawGeometry(HkArrayRaw* displayGeometries)
 {
     int zero = 0;
     if (m_pConvex == (HkDisplayConvexObj*)zero)
@@ -147,12 +147,12 @@ HkDisplayConvexObj* FUN_00ddfc30_cls::hkpShapeDisplayBuilder_getCurrentRawGeomet
         pHolder = (HkAllocHolder*)hkMemoryRouter_getInstance();
         mem = pHolder->m_pAllocator->Alloc(0x60);
         ((HkDisplayConvexObj*)mem)->m_u04 = 0x60;
-        m_pConvex = ((HkDisplayConvexObj*)mem)->FUN_00de1d20(pBlock);
+        m_pConvex = ((HkDisplayConvexObj*)mem)->hkDisplayConvex(pBlock);
 
         pHolder = (HkAllocHolder*)hkMemoryRouter_getInstance();
         if (displayGeometries->m_iArrayLength == (int)(displayGeometries->m_uCapFlags & 0x3fffffffu))
         {
-            FUN_00c90940(pHolder->m_pAllocator, displayGeometries, 4);
+            reserveMore(pHolder->m_pAllocator, displayGeometries, 4);
         }
         int idx = displayGeometries->m_iArrayLength;
         HkDisplayConvexObj** pArrayData = (HkDisplayConvexObj**)displayGeometries->m_pData;

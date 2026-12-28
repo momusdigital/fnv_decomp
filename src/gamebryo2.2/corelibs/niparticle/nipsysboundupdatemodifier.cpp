@@ -113,7 +113,7 @@ struct MM
     void _DeallocateAlias(void* apMem);
 };
 extern MM g_memoryManager;
-extern int DAT_010c0134;
+extern int NiPSysBoundUpdateModifier_vtable;
 void __cdecl _delete(void* p, unsigned int s);
 
 // Restores the vtable, releases the bounds, destroys the base, and optionally deletes this.
@@ -122,7 +122,7 @@ void __cdecl _delete(void* p, unsigned int s);
 void* NiPSysBoundUpdateModifier::Destroy(unsigned int auiFlags)
 {
     void* p = m_pkBounds;
-    *(void**)this = (void*)&DAT_010c0134;
+    *(void**)this = (void*)&NiPSysBoundUpdateModifier_vtable;
     g_memoryManager._DeallocateAlias(p);
     reinterpret_cast<NiPSysPositionModifier*>(this)->NiPSysPositionModifier::~NiPSysPositionModifier();
     if (auiFlags & 1)
@@ -136,7 +136,7 @@ inline NiPSysBoundUpdateModifier* InitializeBoundUpdateModifier(void* memory) th
     // the bound-update vtable and initializing the shared extension fields.
     ::new (memory) NiPSysPositionModifier;
     NiPSysBoundUpdateModifier* object = static_cast<NiPSysBoundUpdateModifier*>(memory);
-    *(void**)object = (void*)&DAT_010c0134;
+    *(void**)object = (void*)&NiPSysBoundUpdateModifier_vtable;
     object->m_usUpdateSkip = 0;
     object->m_usUpdateCount = 0;
     object->m_pkBounds = 0;
@@ -157,6 +157,7 @@ NiObject* NiPSysBoundUpdateModifier::MakeClone(CloningProcess& kCloning)
 }
 
 // @fnv 0x00c2e3f0
+// src: XBOX_RETAIL_PDB 0x00c2e3f0
 // pdb: NiPSysBoundUpdateModifier::SaveBinary | NiPSysBoundUpdateModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysBoundUpdateModifier::SaveBinary(NiStream& kStream)
@@ -181,6 +182,7 @@ template <class T> inline void LoadBoundUpdateValue(NiStream& kStream, T& value)
 
 // Loads the modifier base data, reads the update skip, and rebuilds the bounds array.
 // @fnv 0x00c2e370
+// src: XBOX_RETAIL_PDB 0x00c2e370
 // pdb: NiPSysBoundUpdateModifier::LoadBinary | NiPSysBoundUpdateModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: usUpdateSkip
@@ -200,7 +202,7 @@ void NiPSysBoundUpdateModifier::LoadBinary(NiStream& kStream)
     }
 }
 
-extern "C" void* g_01202788;
+extern "C" void* ms_kRTTI_01202788;
 
 struct NiStrTable
 {
@@ -234,16 +236,17 @@ extern "C" char* __cdecl NiViewerStrings_NiGetViewerString_Title(char* s);
 extern "C" char* __cdecl NiGetViewerString_00a7d450(const char* pcPrefix, unsigned short sValue);
 
 // @fnv 0x00c2e430
+// src: XBOX_RETAIL_PDB 0x00c2e430
 // pdb: NiPSysBoundUpdateModifier::GetViewerStrings | NiPSysBoundUpdateModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void BoundUpdateOperations::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     reinterpret_cast<ModifierViewerStrings*>(this)->ModifierViewerStrings::GetViewerStrings(pkStrings);
-    reinterpret_cast<NiStrTable*>(pkStrings)->Add(NiViewerStrings_NiGetViewerString_Title((char*)g_01202788));
+    reinterpret_cast<NiStrTable*>(pkStrings)->Add(NiViewerStrings_NiGetViewerString_Title((char*)ms_kRTTI_01202788));
     reinterpret_cast<NiStrTable*>(pkStrings)->Add(NiGetViewerString_00a7d450("Update Skip", m_usUpdateSkip));
 }
 
-extern NiBound DAT_011f4288;
+extern NiBound g_defaultBound;
 
 struct Particle
 {
@@ -327,7 +330,7 @@ void BoundUpdateOperations::UpdateMeshBounds(float fTime, NiPSysData* pkTarget)
     }
 
     Particle* pFirstParticle = pkData->m_pkParticles[0];
-    NiBound* pkFirstBound = pFirstParticle->m_pkBound ? pFirstParticle->m_pkBound : &DAT_011f4288;
+    NiBound* pkFirstBound = pFirstParticle->m_pkBound ? pFirstParticle->m_pkBound : &g_defaultBound;
     NiBound kBound = *pkFirstBound;
     for (int i = m_usUpdateCount; i < iCount; i += iSkip)
     {
@@ -335,7 +338,7 @@ void BoundUpdateOperations::UpdateMeshBounds(float fTime, NiPSysData* pkTarget)
         NiBound* pkParticleBound = pkParticle->m_pkBound;
         if (!pkParticleBound)
         {
-            pkParticleBound = &DAT_011f4288;
+            pkParticleBound = &g_defaultBound;
         }
         kBound.Merge(pkParticleBound);
     }
@@ -475,8 +478,8 @@ template<class T> inline void CopyBoundCenter(NiPoint3& destination, const T& so
     memcpy(&destination, &source, sizeof(NiPoint3));
 }
 
-extern NiRTTI g_012027c0;
-extern NiRTTI g_01202680;
+extern NiRTTI g_kNiMeshPSysDataRTTI;
+extern NiRTTI g_kBSStripPSysDataRTTI;
 
 // Computes the particle system's bounding sphere from sampled positions and radii, merging previous samples and storing the result in pkData->m_kBound.
 // @fnv 0x00c2df20
@@ -493,12 +496,12 @@ void BoundUpdateOperations::UpdateBounds(float fTime, NiPSysData* pkData)
         m_usUpdateCount = 0;
         return;
     }
-    if (pkData->IsKindOfType(&g_012027c0))
+    if (pkData->IsKindOfType(&g_kNiMeshPSysDataRTTI))
     {
         UpdateMeshBounds(fTime, pkData);
         return;
     }
-    if (pkData->IsKindOfType(&g_01202680))
+    if (pkData->IsKindOfType(&g_kBSStripPSysDataRTTI))
     {
         UpdateMultiVertexBounds(fTime, pkData);
         return;

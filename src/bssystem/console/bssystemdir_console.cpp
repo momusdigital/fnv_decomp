@@ -10,7 +10,7 @@ BSSystemFile__ErrorCode DirectoryIterator::BSSystemDir_NextEntry(bool& abIsCompl
 {
     if (m_pFindHandle == 0)
     {
-        m_pFindHandle = DAT_00fdf070(m_acSearchPath, &m_kFindData);
+        m_pFindHandle = g_pfnFindFirstFile(m_acSearchPath, &m_kFindData);
         if (m_pFindHandle == (void*)-1)
             m_eErrorCode = EC_FAILED;
         else
@@ -22,20 +22,20 @@ BSSystemFile__ErrorCode DirectoryIterator::BSSystemDir_NextEntry(bool& abIsCompl
         m_eErrorCode = EC_FAILED;
         return m_eErrorCode;
     }
-    abIsComplete = !DAT_00fdf068(m_pFindHandle, &m_kFindData);
+    abIsComplete = !g_pfnFindNextFile(m_pFindHandle, &m_kFindData);
     return m_eErrorCode;
 }
 
 extern "C" __declspec(dllimport) int __stdcall FindClose(void*);
-struct FUN_00b007d0_shell
+struct BSSystemDir
 {
     int BSSystemDir_DoClose();
 };
 // Closes the handle stored at the start of the object unless it is -1, then returns the int at offset 0x248.
 // @fnv 0x00b007d0
-// src: COMMUNITY 0x00b007d0
+// src: XBOX_RETAIL_PDB 0x00b007d0
 // pdb: BSSystemDir::DoClose | BSSystemDir_Xenon.obj | retail, upstream name already matches, high
-int FUN_00b007d0_shell::BSSystemDir_DoClose()
+int BSSystemDir::BSSystemDir_DoClose()
 {
     if (*(int*)this != -1)
         FindClose(*(void**)this);

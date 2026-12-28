@@ -15,9 +15,9 @@ public:
 
     float CombatTimer_GetTargetTime();
     float GetValue() const { return fValue; }
-    BGSEntryPointFunctionDataOneValue* Duplicate_005e6670();
-    bool Compare_005e6700(BGSEntryPointFunctionData* apCompare);
-    void Save_005e6760();
-    bool Load_005e6790(TESFile* apFile);
+    BGSEntryPointFunctionDataOneValue* BGSEntryPointFunctionDataOneValue_Duplicate();
+    bool BGSEntryPointFunctionDataOneValue_Compare(BGSEntryPointFunctionData* apCompare);
+    void BGSEntryPointFunctionDataOneValue_Save();
+    bool BGSEntryPointFunctionDataOneValue_Load(TESFile* apFile);
     bool vf03(BGSEntryPointFunctionData* apCompare);
 };

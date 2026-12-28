@@ -25,12 +25,12 @@ struct Elem20
 };
 struct TriX
 {
-    unsigned short GetVert_005582d0(int i);
+    unsigned short GetVertex(int i);
 };
 struct MeshX
 {
-    TriX* FUN_005582f0(unsigned short t);
-    const NiPoint3& GetVertex_0068f0a0(unsigned short v);
+    TriX* NavMesh_GetTriangle(unsigned short t);
+    const NiPoint3& Vertex_0068f0a0(unsigned short v);
 };
 struct ArrD
 {
@@ -41,8 +41,8 @@ struct ArrD
     void* alloc;
     ArrD(int aiReserveSize, int aiInitialSize, void* apHeap);
     ~ArrD();
-    unsigned int FUN_0044ddc0();
-    Elem20* GetIndexedValue_006b3160(int idx);
+    unsigned int GetFlags_0044ddc0_2();
+    Elem20* GetItem_006b3160(int idx);
 };
 struct ArrE
 {
@@ -592,7 +592,7 @@ struct Ctx12
 NiPoint3 __cdecl NavMeshMath_RandomPointOnTriangle(NiPoint3* aVert0, NiPoint3* aVert1, NiPoint3* aVert2);
 
 // @fnv 0x006d34d0
-// src: XBOX_PDB 0x006d34d0
+// src: XBOX_RETAIL_PDB 0x006d34d0
 // pdb: Pathing::FindClosePointViaNavMesh | Pathfind.obj | retail, upstream name already matches, high
 // pdb params: apRequest, apRetPt
 // pdb locals: closePointSearch, nodes, ptri, stri, verts, startNode, links, endNode, spNavMesh
@@ -612,12 +612,12 @@ bool __cdecl Pathing_FindClosePointViaNavMesh(void* apRequest, NiPoint3* apRetPt
     ArrE arrE3(0x20, 0, 0);
     if (!big3.NavMeshSearchClosePoint_BuildNodePath(apRequest, &info2, &arrD3, &arrE3))
         return false;
-    Elem20 elem = *arrD3.GetIndexedValue_006b3160(arrD3.FUN_0044ddc0() - 1);
+    Elem20 elem = *arrD3.GetItem_006b3160(arrD3.GetFlags_0044ddc0_2() - 1);
     NiPoint3 pts[3];
-    TriX* triPtr7 = ((MeshX*)elem.mesh)->FUN_005582f0(elem.tri);
-    *(NiPoint3*)&pts[0] = ((MeshX*)elem.mesh)->GetVertex_0068f0a0(triPtr7->GetVert_005582d0(0));
-    *(NiPoint3*)&pts[1] = ((MeshX*)elem.mesh)->GetVertex_0068f0a0(triPtr7->GetVert_005582d0(1));
-    *(NiPoint3*)&pts[2] = ((MeshX*)elem.mesh)->GetVertex_0068f0a0(triPtr7->GetVert_005582d0(2));
+    TriX* triPtr7 = ((MeshX*)elem.mesh)->NavMesh_GetTriangle(elem.tri);
+    *(NiPoint3*)&pts[0] = ((MeshX*)elem.mesh)->Vertex_0068f0a0(triPtr7->GetVertex(0));
+    *(NiPoint3*)&pts[1] = ((MeshX*)elem.mesh)->Vertex_0068f0a0(triPtr7->GetVertex(1));
+    *(NiPoint3*)&pts[2] = ((MeshX*)elem.mesh)->Vertex_0068f0a0(triPtr7->GetVertex(2));
     *apRetPt = (const NiPoint3&)NavMeshMath_RandomPointOnTriangle((NiPoint3*)&pts[0], (NiPoint3*)&pts[1], (NiPoint3*)&pts[2]);
     return true;
 }

@@ -29,9 +29,9 @@ class NiFloatInterpolator : public NiKeyBasedInterpolator
     void IncRefCount();
     void DecRefCount();
     bool Update(float time, NiObjectNET* target, float& result);
-    NiFloatInterpolator* FUN_00a3c390(float value);
+    NiFloatInterpolator* NiFloatInterpolator_Class(float value);
     void SetFloatValue(float value);
-    void FUN_007fc2b0(NiFloatData* data);
+    void SetFloatData(NiFloatData* data);
     void SetKeyData(void* pkKeys, unsigned int uiNumKeys, unsigned int eType);
     void SetAnimationKeys(TimedAnimationKey* pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);
     void SetAnimationKeys(void* keys, unsigned int count, unsigned int type);

@@ -53,9 +53,9 @@ void* __cdecl NiMeshParticleSystem_GetRTTI()
     return &NiMeshParticleSystem_ms_RTTI;
 }
 
-extern int DAT_010bdd84;
+extern int NiMeshParticleSystem_vtable;
 // @fnv 0x00c21e90
-// src: XBOX_PDB 0x00c21e90
+// src: XBOX_RETAIL_PDB 0x00c21e90
 // pdb: NiMeshParticleSystem::CreateObject | NiMeshParticleSystem.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiMeshParticleSystem_CreateObject()
@@ -63,9 +63,9 @@ void* __cdecl NiMeshParticleSystem_CreateObject()
     void* p = NiParticleSystem::operator new(0x118);
     if (p)
     {
-        static_cast<NiParticleSystem*>(p)->NiParticleSystem_00c1b5c0();
+        static_cast<NiParticleSystem*>(p)->NiParticleSystem_Construct();
         *(float*)((char*)p + 0x110) = 0.0f;
-        *(void**)((char*)p + 0) = &DAT_010bdd84;
+        *(void**)((char*)p + 0) = &NiMeshParticleSystem_vtable;
         *(char*)((char*)p + 0x114) = 1;
         return p;
     }
@@ -76,11 +76,11 @@ void* __cdecl NiMeshParticleSystem_CreateObject()
 struct NiMeshParticleSystem : NiParticleSystem
 {
     float m_f110;
-    void __thiscall UpdateRigidDownwardPass_00c21910(NiUpdateData&, unsigned int);
+    void __thiscall UpdateSelectedDownwardPass_00c21910(NiUpdateData&, unsigned int);
 };
 // @fnv 0x00c21910
-// src: XBOX_PDB 0x00c21910
-void __thiscall NiMeshParticleSystem::UpdateRigidDownwardPass_00c21910(NiUpdateData& UpdateData, unsigned int uFlags)
+// src: XBOX_RETAIL_PDB 0x00c21910
+void __thiscall NiMeshParticleSystem::UpdateSelectedDownwardPass_00c21910(NiUpdateData& UpdateData, unsigned int uFlags)
 {
     if (UpdateData.pad2)
     {
@@ -91,7 +91,7 @@ void __thiscall NiMeshParticleSystem::UpdateRigidDownwardPass_00c21910(NiUpdateD
     m_f110 = UpdateData.fTime;
 }
 
-namespace fnv_00c21b60 {
+namespace fnv_UpdatePropertiesDownward {
 class NiMeshParticleSystem : public NiGeometry
 {
   public:
@@ -107,9 +107,9 @@ void __thiscall NiMeshParticleSystem::UpdatePropertiesDownward(NiPropertyState* 
     NiGeometry::UpdatePropertiesDownwardPass(pkParentState);
     MeshNode(static_cast<NiMeshPSysData*>(m_spModelData.m_pObject))->UpdatePropertiesDownwardPass(&m_PropertyState);
 }
-}  // namespace fnv_00c21b60
+}  // namespace fnv_UpdatePropertiesDownward
 
-namespace fnv_00c21bb0 {
+namespace fnv_UpdateSelective {
 struct NiMeshParticleSystem : NiParticleSystem
 {
     void __thiscall UpdateSelective(bool&, bool, bool&);
@@ -127,32 +127,32 @@ void __thiscall NiMeshParticleSystem::UpdateSelective(bool& bSelectiveUpdate, bo
     bRigid = false;
     MeshNode(pkData)->m_uFlags &= ~0x10;
 }
-}  // namespace fnv_00c21bb0
+}  // namespace fnv_UpdateSelective
 
-namespace fnv_00c21dc0 {
-char* __cdecl _FUN_00a7d330(void*);
+namespace fnv_AppendString {
+char* __cdecl NiGetViewerString_00a7d330(void*);
 struct NiMeshParticleSystem : NiParticleSystem
 {
     void __thiscall AppendString(StrArr*);
 };
-// Calls the base particle system handler, then appends the string returned by _FUN_00a7d330 to pkStrings, growing it if full.
+// Calls the base particle system handler, then appends the string returned by NiGetViewerString_00a7d330 to pkStrings, growing it if full.
 // @fnv 0x00c21dc0
 // pdb: NiMeshParticleSystem::GetViewerStrings | NiMeshParticleSystem.obj | retail, object-file run extension, low
 // pdb params: pkStrings
 void __thiscall NiMeshParticleSystem::AppendString(StrArr* pkStrings)
 {
     NiParticleSystem::WriteParticleSystemInfo(pkStrings);
-    char* pcString = _FUN_00a7d330(NiMeshParticleSystem_ms_RTTI);
+    char* pcString = NiGetViewerString_00a7d330(NiMeshParticleSystem_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
     pkStrings->SetAt(uiSize, pcString);
 }
-}  // namespace fnv_00c21dc0
+}  // namespace fnv_AppendString
 
-namespace fnv_00c21ed0 {
-// Unit-local view of NiTPointerListBase for 0x00c21ed0 (namespace fnv_00c21ed0): built on the shared NiTPointerListBase, that code does not compile or does not match.
-struct NiTPointerListBase_00c21ed0
+namespace fnv_Destroy {
+// Unit-local view of NiTPointerListBase for 0x00c21ed0 (namespace fnv_Destroy): built on the shared NiTPointerListBase, that code does not compile or does not match.
+struct NiTPointerListBase_NiTPointerAllocator_unsigned_int_NiPointer_NiProperty_NiTPointerListBase
 {
     void __thiscall RemoveAll();
 };
@@ -160,8 +160,8 @@ void __cdecl _delete(void*, unsigned int);
 struct NiMeshParticleSystem
 {
     char _pad[0xC8];
-    NiTPointerListBase_00c21ed0 m_kNode;
-    void __thiscall UpdateFields_00a80580();
+    NiTPointerListBase_NiTPointerAllocator_unsigned_int_NiPointer_NiProperty_NiTPointerListBase m_kNode;
+    void __thiscall DestroyGeometry();
     void* __thiscall Destroy(unsigned int);
 };
 // @fnv 0x00c21ed0
@@ -169,15 +169,15 @@ struct NiMeshParticleSystem
 void* __thiscall NiMeshParticleSystem::Destroy(unsigned int flags)
 {
     m_kNode.RemoveAll();
-    this->UpdateFields_00a80580();
+    this->DestroyGeometry();
     if (flags & 1)
         _delete(this, 0x118);
     return this;
 }
-}  // namespace fnv_00c21ed0
+}  // namespace fnv_Destroy
 
-namespace fnv_00c26350 {
-extern NiColorA DAT_011a9be0;
+namespace fnv_GetParticleColor {
+extern NiColorA g_defaultImageSpaceParam;
 struct NiMeshParticleSystem
 {
     NiColorA* __thiscall GetParticleColor(unsigned short, unsigned short);
@@ -195,9 +195,9 @@ NiColorA* __thiscall NiMeshParticleSystem::GetParticleColor(unsigned short ausBl
         char* ptr = *(char**)(v1 + base);
         return (NiColorA*)(ptr + v2 + 0x6c);
     }
-    return &DAT_011a9be0;
+    return &g_defaultImageSpaceParam;
 }
-}  // namespace fnv_00c26350
+}  // namespace fnv_GetParticleColor
 
 struct NiMeshParticleSystemClone : NiMeshParticleSystem
 {
@@ -206,7 +206,7 @@ struct NiMeshParticleSystemClone : NiMeshParticleSystem
 };
 // Allocates and constructs a NiMeshParticleSystemClone, copies m_f110 and the byte at offset 0x114 from this, and returns it.
 // @fnv 0x00c21e20
-// src: XBOX_PDB 0x00c21e20
+// src: XBOX_RETAIL_PDB 0x00c21e20
 // pdb: NiMeshParticleSystem::CreateClone | NiMeshParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -215,14 +215,14 @@ NiMeshParticleSystemClone* __thiscall NiMeshParticleSystemClone::NiMeshParticleS
     NiMeshParticleSystemClone* result = static_cast<NiMeshParticleSystemClone*>(operator new(sizeof(NiMeshParticleSystemClone)));
     if (result)
     {
-        result->NiParticleSystem::NiParticleSystem_00c1b5c0();
+        result->NiParticleSystem::NiParticleSystem_Construct();
         result->m_f110 = 0.0f;
-        *(unsigned int*)result = (unsigned int)&DAT_010bdd84;
+        *(unsigned int*)result = (unsigned int)&NiMeshParticleSystem_vtable;
         *(unsigned char*)((char*)result + 0x114) = 1;
     }
     else
         result = 0;
-    CopyMembers_00c1b6f0(result, kCloning);
+    CopyMembers(result, kCloning);
     result->m_f110 = m_f110;
     *(unsigned char*)((char*)result + 0x114) = *(unsigned char*)((char*)this + 0x114);
     return result;
@@ -231,19 +231,20 @@ NiMeshParticleSystemClone* __thiscall NiMeshParticleSystemClone::NiMeshParticleS
 
 int __cdecl _NiStricmp(const char* s1, const char* s2);
 int __cdecl sprintf(char* buffer, const char* format, ...);
-extern void(__cdecl* DAT_011ac2ac)(char* buffer, const char* message, int value);
+extern void(__cdecl* g_pfnLogStreamMessage)(char* buffer, const char* message, int value);
 
-struct FUN_00c21960_shell
+struct LoadBinary_Class
 {
     void __thiscall CheckUnsupportedMeshParticle(void* kStream);
-    void __thiscall FUN_00c1b3a0(void* kStream);
+    void __thiscall NiParticleSystem_LoadBinary(void* kStream);
 };
 
 // @fnv 0x00c21960
+// src: XBOX_RETAIL_PDB 0x00c21960
 // pdb: NiMeshParticleSystem::LoadBinary | NiMeshParticleSystem.obj | retail, string-set bridge, high
 // pdb params: kStream
 // pdb locals: pname, bshowMessage, pdude, string
-void __thiscall FUN_00c21960_shell::CheckUnsupportedMeshParticle(void* kStream)
+void __thiscall LoadBinary_Class::CheckUnsupportedMeshParticle(void* kStream)
 {
     const char* pname = reinterpret_cast<char*>(kStream) + 0xE0;
     bool bWarn = true;
@@ -272,13 +273,13 @@ void __thiscall FUN_00c21960_shell::CheckUnsupportedMeshParticle(void* kStream)
 
         sprintf(acMessage, "File %s contains a mesh particle system! %s remove it.", pname, pdude);
 
-        if (DAT_011ac2ac)
+        if (g_pfnLogStreamMessage)
         {
-            DAT_011ac2ac(acMessage, "Unsupported Object", 0);
+            g_pfnLogStreamMessage(acMessage, "Unsupported Object", 0);
         }
     }
 
-    FUN_00c1b3a0(kStream);
+    NiParticleSystem_LoadBinary(kStream);
 }
 
 
@@ -325,7 +326,7 @@ void MeshPSysDataGroups::NiMeshPSysData_PurgeRendererDataForPools(void* pkRender
 
 
 
-struct FUN_00c21b90_cls
+struct TailViaMid_Class
 {
     int unk00;
     int unk04;
@@ -378,20 +379,20 @@ struct FUN_00c21b90_cls
 };
 
 // @fnv 0x00c21b90
-void FUN_00c21b90_cls::TailViaMid(int aiValue)
+void TailViaMid_Class::TailViaMid(int aiValue)
 {
     MeshNode(m_B8)->OnVisible(*reinterpret_cast<NiCullingProcess*>(aiValue));
 }
 
-struct FUN_00c21c60_src
+struct CopySourceToOutput_src
 {
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
     float m_0c;
 };
-extern FUN_00c21c60_src DAT_011f4288;
-struct FUN_00c21c60_cls
+extern CopySourceToOutput_src g_defaultBound;
+struct NiParticleSystem_View
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -401,7 +402,7 @@ struct FUN_00c21c60_cls
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1C;
-    FUN_00c21c60_src* m_20;
+    CopySourceToOutput_src* m_20;
     unsigned int unk24;
     unsigned int unk28;
     unsigned int unk2C;
@@ -443,18 +444,18 @@ struct FUN_00c21c60_cls
     void Refresh();
     void CopySourceToOutput();
 };
-// Calls Refresh, then copies m_00, m_04, m_08 and m_0c from the source record (or DAT_011f4288 if null) into m_20.
+// Calls Refresh, then copies m_00, m_04, m_08 and m_0c from the source record (or g_defaultBound if null) into m_20.
 // @fnv 0x00c21c60
 // pdb: NiMeshParticleSystem::UpdateWorldBound | NiMeshParticleSystem.obj | retail, object-file run extension, low
 // pdb locals: pkData
-void FUN_00c21c60_cls::CopySourceToOutput()
+void NiParticleSystem_View::CopySourceToOutput()
 {
     Refresh();
     NiNode* y = MeshNode(m_b8);
-    FUN_00c21c60_src* pSource = y->m_kWorldBound != 0 ? reinterpret_cast<FUN_00c21c60_src*>(y->m_kWorldBound) : &DAT_011f4288;
+    CopySourceToOutput_src* pSource = y->m_kWorldBound != 0 ? reinterpret_cast<CopySourceToOutput_src*>(y->m_kWorldBound) : &g_defaultBound;
     unsigned int a = pSource->m_00;
     volatile float fValue = pSource->m_0c;
-    FUN_00c21c60_src* pOutput = m_20;
+    CopySourceToOutput_src* pOutput = m_20;
     pOutput->m_00 = a;
     pOutput->m_04 = pSource->m_04;
     unsigned int uiData = pSource->m_08;
@@ -462,7 +463,7 @@ void FUN_00c21c60_cls::CopySourceToOutput()
     pOutput->m_08 = uiData;
 }
 
-extern "C" NiRTTI DAT_01202500;
+extern "C" NiRTTI g_kPrecipitationParticleRTTI_0;
 extern "C" NiRTTI NiPSysMeshUpdateModifier_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202530 (old: DAT_01202530/g_01202530)
 struct NiObjectNode
 {
@@ -477,13 +478,13 @@ struct NiObjectNode
     }
 };
 // @fnv 0x00c21cb0
-// src: XBOX_PDB 0x00c21cb0
+// src: XBOX_RETAIL_PDB 0x00c21cb0
 // pdb: NiMeshParticleSystem::PurgeRendererData | NiMeshParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: pkRenderer
 // pdb locals: pkData, kIter, pkModifier, pkPSME, uiNumGeoms, i, pkGeom, pkPSMUM, pkMesh
 void __thiscall NiObject::NiMeshParticleSystem_PurgeRendererData(unsigned int pkRenderer)
 {
-    FUN_00a809b0(pkRenderer);
+    NiGeometry_PurgeRendererData(pkRenderer);
     NiObject* pLinkedObject = *(NiObject**)((char*)this + 0xb8);
     if (pLinkedObject)
     {
@@ -499,7 +500,7 @@ void __thiscall NiObject::NiMeshParticleSystem_PurgeRendererData(unsigned int pk
             continue;
         for (const NiRTTI* type = object->QueryRTTI(); type; type = type->m_pkBaseRTTI)
         {
-            if (type == &DAT_01202500)
+            if (type == &g_kPrecipitationParticleRTTI_0)
             {
                 unsigned int count = object->MeshChildCount();
                 for (unsigned int i = 0; i < count; ++i)
@@ -545,10 +546,10 @@ extern const void* NiParticleSystemVtable;
 // Construct the original particle base explicitly: the shared default constructor
 // currently declares a different base-construction call.
 // @fnv 0x00c1b5c0
-// src: EXE 0x00c1b5c0
+// src: XBOX_RETAIL_PDB 0x00c1b5c0
 // pdb: NiParticleSystem::NiParticleSystem | NiParticleSystem.obj | retail, call graph, medium
 // pdb params: usMaxNumParticles, bHasColors, bHasRotations, bWorldSpace
-NiParticleSystem* NiParticleSystem::NiParticleSystem_00c1b5c0()
+NiParticleSystem* NiParticleSystem::NiParticleSystem_Construct()
 {
     // Keep the list and time writes in the original construction order.
     volatile NiParticleSystem* state = this;
@@ -565,14 +566,14 @@ NiParticleSystem* NiParticleSystem::NiParticleSystem_00c1b5c0()
 }
 
 extern "C" NiRTTI NiPSysUpdateCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202690 (old: DAT_01202690/g_01202690)
-struct FUN_00c21a80_obj;
-struct FUN_00c21a80_node
+struct UpdateDownwardPass_Class;
+struct NiMeshParticleSystem_node
 {
-    FUN_00c21a80_node* m_pNext;
+    NiMeshParticleSystem_node* m_pNext;
     unsigned int unk04;
-    FUN_00c21a80_obj* m_pInventoryEntryData;
+    UpdateDownwardPass_Class* m_pInventoryEntryData;
 };
-struct FUN_00c21a80_obj
+struct UpdateDownwardPass_Class
 {
     virtual void v00();
     virtual void v01();
@@ -633,9 +634,9 @@ struct FUN_00c21a80_obj
     unsigned int unk24;
     unsigned int unk28;
     unsigned int unk2C;
-    FUN_00c21a80_obj* m_pNext30;
+    UpdateDownwardPass_Class* m_pNext30;
 };
-struct FUN_00c21a80_cls
+struct NiMeshParticleSystem_View
 {
     virtual void v00();
     virtual void v01();
@@ -687,13 +688,13 @@ struct FUN_00c21a80_cls
     virtual void v47();
     unsigned int unk04;
     unsigned int unk08;
-    FUN_00c21a80_obj* m_pList0C;
+    UpdateDownwardPass_Class* m_pList0C;
     unsigned int unk10;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1C;
     unsigned int unk20;
-    FUN_00c21a80_node* m_pList24;
+    NiMeshParticleSystem_node* m_pList24;
     unsigned int unk28;
     unsigned int unk2C;
     unsigned int unk30;
@@ -758,31 +759,31 @@ struct FUN_00c21a80_cls
 };
 // Runs update callbacks over the node and object lists, defers the found object's v37, then stores the update time and flag.
 // @fnv 0x00c21a80
-// src: XBOX_PDB 0x00c21a80
+// src: XBOX_RETAIL_PDB 0x00c21a80
 // pdb: NiMeshParticleSystem::UpdateDownwardPass | NiMeshParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 // pdb locals: pkUpdateController, kPos, pkControl, pkProperty
-void FUN_00c21a80_cls::NiMeshParticleSystem_UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
+void NiMeshParticleSystem_View::NiMeshParticleSystem_UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
 {
     if (UpdateData.pad2)
     {
         UpdateData.pad3 = true;
         return;
     }
-    FUN_00c21a80_obj* pDeferredObj = 0;
+    UpdateDownwardPass_Class* pDeferredObj = 0;
     if (UpdateData.pad1 != 0)
     {
-        FUN_00c21a80_node* node = m_pList24;
+        NiMeshParticleSystem_node* node = m_pList24;
         while (node)
         {
-            FUN_00c21a80_obj*& ref = node->m_pInventoryEntryData;
+            UpdateDownwardPass_Class*& ref = node->m_pInventoryEntryData;
             node = node->m_pNext;
             if (ref && ref->m_0c != 0)
             {
                 ref->v36(UpdateData);
             }
         }
-        FUN_00c21a80_obj* obj = (FUN_00c21a80_obj*)m_pList0C;
+        UpdateDownwardPass_Class* obj = (UpdateDownwardPass_Class*)m_pList0C;
         while (obj)
         {
             const NiRTTI* pEntry = static_cast<const NiRTTI*>(obj->v02());
@@ -818,7 +819,7 @@ void FUN_00c21a80_cls::NiMeshParticleSystem_UpdateDownwardPass(NiUpdateData& Upd
 extern "C" __declspec(noreturn) void __cdecl NiParticleSystem_SetModelData();
 
 // @fnv 0x00c21900
-// src: XBOX_PDB 0x00c21900
+// src: XBOX_DEBUG_PDB 0x00c21900
 // pdb: NiMeshParticleSystem::SetModelData | NiMeshParticleSystem.obj | debug, upstream name already matches, high
 // pdb params: pkModelData
 __declspec(noreturn) void __cdecl NiMeshParticleSystem_SetModelData()
@@ -845,7 +846,7 @@ struct Ps21Node
     char _pad9c[0x1c];
     NiMeshPSysData* m_b8;
 
-    void FUN_00c1add0(unsigned int UpdateData);
+    void UpdateWorldData(unsigned int UpdateData);
     void CopyFromNode(unsigned int a1);
 };
 
@@ -856,7 +857,7 @@ struct Ps21Node
 // pdb locals: pkData
 void Ps21Node::CopyFromNode(unsigned int a1)
 {
-    FUN_00c1add0(a1);
+    UpdateWorldData(a1);
     NiMeshPSysData* owner = m_b8;
     *reinterpret_cast<Xf36*>(&MeshNode(owner)->m_kLocal.m_Rotate) = m_68;
     NiNode* y = MeshNode(owner);

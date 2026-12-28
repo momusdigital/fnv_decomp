@@ -78,13 +78,13 @@ class HeapFreeBlock : public MemoryBlockHeader
 };
 
 class AbstractHeapLogger;
-extern AbstractHeapLogger* DAT_011f6388;
+extern AbstractHeapLogger* g_pHeapLogger;
 class AbstractHeapLogger
 {
   public:
     static __forceinline AbstractHeapLogger* Get()
     {
-        return DAT_011f6388;
+        return g_pHeapLogger;
     }
     virtual void vfn_00();
     virtual void vfn_04();
@@ -95,7 +95,7 @@ class AbstractHeapLogger
 };
 __forceinline bool AbstractHeapHasLog()
 {
-    return DAT_011f6388 != 0;
+    return g_pHeapLogger != 0;
 }
 extern "C"
 {

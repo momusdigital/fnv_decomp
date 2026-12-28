@@ -13,9 +13,9 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 void __cdecl operator delete(void*);
-struct FUN_00b2ae60_shell
+struct DestroyIfFlagged_Class
 {
-    void __thiscall FUN_00b2ae90();
+    void __thiscall DestroyEmptyObject();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
 };
 struct RandomNumberGenerator
@@ -23,8 +23,8 @@ struct RandomNumberGenerator
     void Reseed(long);
     float GenerateRandomFloat(float, float);
 };
-extern float DAT_0108cb00;
-extern float _DAT_010162c0;
+extern float kFloat_1e06;
+extern float kFloat_2_010162c0_2;
 
 struct ElementIterator
 {
@@ -32,18 +32,18 @@ struct ElementIterator
 };
 
 
-extern unsigned int DAT_010173f0;
-struct FUN_00b04d40_Obj
+extern unsigned int npos_010173f0_2;
+struct CVec3_View
 {
     float CVec3_Distance(int cVec);
 };
-extern FUN_00b04d40_Obj DAT_011f8e9c;
-extern double DAT_01012060;
-extern double DAT_01012070;
+extern CVec3_View g_fCameraPositionX;
+extern double _gModifierZero_01012060;
+extern double g_maxLen_01012070;
 
-struct FUN_00b3d720_String
+struct SIdvLeafTexture_String
 {
-    void __thiscall fopen_0044a730(bool a, unsigned int b);
+    void __thiscall _Tidy_0044a730(bool a, unsigned int b);
     int unk00;
     int unk04;
     int unk08;
@@ -52,14 +52,14 @@ struct FUN_00b3d720_String
     int unk14;
     int unk18;
 };
-struct FUN_00b3d720_Class
+struct SIdvLeafTexture
 {
     bool unk00;
     float unk04;
     float unk08;
     float unk0C;
     float unk10;
-    FUN_00b3d720_String unk14;
+    SIdvLeafTexture_String unk14;
     float unk30;
     float unk34;
     float unk38;
@@ -70,26 +70,26 @@ struct FUN_00b3d720_Class
     float unk4C;
     float unk50;
 
-    FUN_00b3d720_Class* __thiscall SIdvLeafTexture_SIdvLeafTexture();
+    SIdvLeafTexture* __thiscall SIdvLeafTexture_SIdvLeafTexture();
 };
-extern float DAT_01030ff0;
-extern float DAT_0101df44;
-extern float DAT_01016248;
-extern float DAT_010a587c;
-extern float DAT_01017b78;
+extern float kFloat_0p8_01030ff0;
+extern float kFloat_0p2_0101df44;
+extern float kFloat_0p5_01016248;
+extern float kFloat_0p12;
+extern float kFloat_10_01017b78;
 
-void __stdcall FUN_00ec5fce(void* self, unsigned int elemSize, unsigned int count, void* dtor);
-void FUN_00b33370();
+void __stdcall DestroyArrayElements(void* self, unsigned int elemSize, unsigned int count, void* dtor);
+void DestroyUIntVector_Class();
 
-struct S00b2b490_Guard
+struct S_Guard_Guard_00b2b490
 {
-    S00b2b490_Guard()
+    S_Guard_Guard_00b2b490()
     {}
-    ~S00b2b490_Guard()
+    ~S_Guard_Guard_00b2b490()
     {}
 };
 
-struct S00b2b490_Elem
+struct S_Guard_Elem
 {
     void* m0;
     int unk04;
@@ -97,12 +97,12 @@ struct S00b2b490_Elem
     int unk0c;
     int unk10;
     int unk14;
-    void UpdateState_00b17f50();
-    void* FUN_00b2b490(unsigned int flags);
+    void Tidy();
+    void* S_Guard(unsigned int flags);
 };
 
 // @fnv 0x00b2b490
-void* S00b2b490_Elem::FUN_00b2b490(unsigned int flags)
+void* S_Guard_Elem::S_Guard(unsigned int flags)
 {
     int u1;
     int u2;
@@ -112,7 +112,7 @@ void* S00b2b490_Elem::FUN_00b2b490(unsigned int flags)
     int u6;
     if (flags & 2)
     {
-        FUN_00ec5fce(this, 0x18, *((unsigned int*)this - 1), FUN_00b33370);
+        DestroyArrayElements(this, 0x18, *((unsigned int*)this - 1), DestroyUIntVector_Class);
         if (flags & 1)
         {
             operator delete((char*)this - 4);
@@ -120,8 +120,8 @@ void* S00b2b490_Elem::FUN_00b2b490(unsigned int flags)
         return (char*)this - 4;
     }
     {
-        S00b2b490_Guard g;
-        UpdateState_00b17f50();
+        S_Guard_Guard_00b2b490 g;
+        Tidy();
     }
     {
         void* p = m0;
@@ -134,9 +134,9 @@ void* S00b2b490_Elem::FUN_00b2b490(unsigned int flags)
     return this;
 }
 
-extern const char* DAT_011ad36c;
-extern unsigned int DAT_010173f0;
-void FUN_00ec7c56();
+extern const char* g_pszExpectedFileSignature;
+extern unsigned int npos_010173f0_2;
+void InvalidParameterNoInfoS_00ec7c56();
 void std_Traits_helper_copy_s_std_char_traits_char(char*, unsigned int, const char*, unsigned int);
 unsigned int __cdecl strlen(const char*);
 
@@ -162,17 +162,17 @@ struct SptString : SptStringBase
     unsigned int capacity;
     SptString(const char* text) : SptStringBase(SptAllocator())
     {
-        fopen_0044a730(false, 0);
+        _Tidy_0044a730(false, 0);
         assign(text);
     }
     SptString() : SptStringBase(SptAllocator())
     {
-        fopen_0044a730(false, 0);
+        _Tidy_0044a730(false, 0);
     }
     SptString(const SptString& rhs) : SptStringBase(SptAllocator())
     {
-        fopen_0044a730(false, 0);
-        assign(rhs, 0, DAT_010173f0);
+        _Tidy_0044a730(false, 0);
+        assign(rhs, 0, npos_010173f0_2);
     }
     void range_error();
     bool grow(unsigned int, bool = false);
@@ -206,9 +206,9 @@ struct SptString : SptStringBase
     SptString& AppendChars(unsigned int, char);
     ~SptString()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
-    SptString& FUN_0044a4c0(const char*);
+    SptString& CIdvFilename(const char*);
     void deallocate(char*, unsigned int);
     char* pointer()
     {
@@ -219,7 +219,7 @@ struct SptString : SptStringBase
         pointer()[length = n] = char();
     }
 // src: XBOX_PDB 0x0044a730
-    void fopen_0044a730(bool built, unsigned int n)
+    void _Tidy_0044a730(bool built, unsigned int n)
     {
         if (!built)
         {
@@ -244,7 +244,7 @@ struct SptString : SptStringBase
     }
     int compare(unsigned int, unsigned int, const char*, unsigned int) const;
 // src: GUESS 0x00ac9da0 (confidence: low)
-    int UpdateFields_00ac9da0(const SptString& rhs) const
+    int compare_00ac9da0(const SptString& rhs) const
     {
         unsigned int n = rhs.size();
         const char* p = rhs.pointer();
@@ -256,7 +256,7 @@ struct SptString : SptStringBase
 __forceinline bool operator==(const SptString& left, const SptString& right)
 {
     int unused;
-    return left.UpdateFields_00ac9da0(right) == 0;
+    return left.compare_00ac9da0(right) == 0;
 }
 __forceinline bool operator!=(const SptString& left, const SptString& right)
 {
@@ -271,8 +271,8 @@ inline SptString operator+(const SptString& left, const SptString& right)
 {
     return SptString(left).append(right);
 }
-int* FUN_00ec85e3();
-char* FUN_00ecdb42(int);
+int* GetErrnoPointer();
+char* GetErrnoMessage(int);
 
 struct SptException
 {
@@ -294,7 +294,7 @@ struct SptRuntimeError : SptException
 struct SptError : SptRuntimeError
 {
     SptError(const SptString& text, bool append)
-        : SptRuntimeError(text + " [" + (append ? SptString(FUN_00ecdb42(*FUN_00ec85e3())) : SptString("")) + "]")
+        : SptRuntimeError(text + " [" + (append ? SptString(GetErrnoMessage(*GetErrnoPointer())) : SptString("")) + "]")
     {}
     SptError(const SptError&);
     ~SptError();
@@ -302,11 +302,11 @@ struct SptError : SptRuntimeError
 
 inline CTreeEngine::SptFilename::~SptFilename()
 {
-    fopen_0044a730(true, 0);
+    _Tidy_0044a730(true, 0);
 }
 __forceinline void CTreeEngine::SptFilename::operator=(const SptFilename& rhs)
 {
-    EvaluateValue_00b2b910(SptFilename(rhs));
+    AssignFilename(SptFilename(rhs));
 }
 
 struct CTreeFileAccessBuffer
@@ -323,7 +323,7 @@ struct CTreeFileAccessBuffer
     char& operator[](unsigned int n)
     {
         if (n >= size())
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return m_kRayStart[n];
     }
 };
@@ -355,11 +355,11 @@ struct CTreeFileAccessImpl : ElementIterator
 };
 
 // @fnv 0x00b2b550
-// src: XBOX_PDB 0x00b2b550
+// src: XBOX_RETAIL_PDB 0x00b2b550
 // pdb: CTreeEngine::Parse | TreeEngine.obj | retail, string-set bridge, high
 // pdb params: cFile
 // pdb locals: nToken, bSuccess, strHeader
-bool CTreeEngine::Parse_00b2b550(CTreeFileAccessImpl* cFile)
+bool CTreeEngine::Parse(CTreeFileAccessImpl* cFile)
 {
     bool bSuccess = false;
 
@@ -370,7 +370,7 @@ bool CTreeEngine::Parse_00b2b550(CTreeFileAccessImpl* cFile)
     }
 
     SptString str3 = ((CTreeFileAccessImpl*)cFile)->CTreeFileAccess_ParseString();
-    if (str3 != SptString(DAT_011ad36c))
+    if (str3 != SptString(g_pszExpectedFileSignature))
     {
         throw SptError("not a valid SpeedTree SPT file", false);
     }
@@ -407,7 +407,7 @@ bool CTreeEngine::Parse_00b2b550(CTreeFileAccessImpl* cFile)
 
     if (m_fOverrideTreeSize > -1.0f)
     {
-        SetSize_00b2bd20(m_fOverrideTreeSize, m_fOverrideTreeVariance);
+        SetSize(m_fOverrideTreeSize, m_fOverrideTreeVariance);
     }
 
     bSuccess = true;
@@ -416,23 +416,23 @@ bool CTreeEngine::Parse_00b2b550(CTreeFileAccessImpl* cFile)
 
 
 // @fnv 0x00b2b910
-// src: GUESS 0x00b2b910 (confidence: low)
-CTreeEngine::SptFilename& CTreeEngine::SptFilename::EvaluateValue_00b2b910(const SptFilename& rhs)
+// src: GUESS 0x00b2b910 (confidence: high)
+CTreeEngine::SptFilename& CTreeEngine::SptFilename::AssignFilename(const SptFilename& rhs)
 {
     typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > FilenameString;
-    reinterpret_cast<FilenameString*>(this)->assign(reinterpret_cast<const FilenameString&>(rhs), 0, DAT_010173f0);
+    reinterpret_cast<FilenameString*>(this)->assign(reinterpret_cast<const FilenameString&>(rhs), 0, npos_010173f0_2);
     return *this;
 }
 
 namespace shutb2b9 {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
     _Ptr->~T();
 }
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -440,12 +440,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -916,7 +916,7 @@ template <class I, class O, class C> inline O GvCopyOpt(I _First, I _Last, O _De
     int _Off = _Last - _First;
     O _Result = _Dest + _Off;
     if (_Off > 0)
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     return _Result;
 }
 template <class I, class O> inline O GvUncheckedCopy(I _First, I _Last, O _Dest)
@@ -1033,7 +1033,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Pvector != 0 && ((GvVector<T>*)_Pvector)->_Myfirst <= _Ptr &&
                   _Ptr <= ((GvVector<T>*)_Pvector)->_Mylast))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         this->_Set_container(_Pvector);
@@ -1044,14 +1044,14 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!this->_Has_container())
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         {
             if (!(_Myptr + _Off <= ((GvVector<T>*)this->_Getmycont())->_Mylast &&
                   _Myptr + _Off >= ((GvVector<T>*)this->_Getmycont())->_Myfirst))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         _Myptr += _Off;
@@ -1062,7 +1062,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         do
@@ -1079,7 +1079,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return _Myptr - _Right._Myptr;
@@ -1239,7 +1239,7 @@ template <class T> struct GvVector : GvVectorVal<T>
         {
             if (!(_Pos < size()))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return *(_Myfirst + _Pos);
@@ -1357,8 +1357,8 @@ void __fastcall ClearTreeGeometry(CTreeEngine* tree)
     }
 }
 
-extern float DAT_010a5664;
-extern float DAT_010a5668;
+extern float kFloat_8;
+extern float kFloat_180;
 inline float& TreeVectorComponent(NiPoint3* point, int i)
 {
     return (&point->x)[i];
@@ -1372,15 +1372,15 @@ inline void SetTreeVector(NiPoint3* point, float fX, float fY, float fZ)
 }
 
 // @fnv 0x00b2bc70
-// src: COMMUNITY 0x00b2bc70
+// src: XBOX_DEBUG_PDB 0x00b2bc70
 // pdb: CTreeEngine::SetWind | TreeEngine.obj | debug, upstream name already matches, high
 // pdb params: fStrength
 // pdb locals: fLeafFrequency, fLeafThrow
 void CTreeEngine::SetWind(float fStrength)
 {
     *(float*)((char*)this + 0x124) = fStrength;
-    float fY = DAT_010a5664 * fStrength * TreeVectorComponent((NiPoint3*)&m_sub10c, 1);
-    float fX = DAT_010a5668 * fStrength * TreeVectorComponent((NiPoint3*)&m_sub10c, 0);
+    float fY = kFloat_8 * fStrength * TreeVectorComponent((NiPoint3*)&m_sub10c, 1);
+    float fX = kFloat_180 * fStrength * TreeVectorComponent((NiPoint3*)&m_sub10c, 0);
     SetTreeVector((NiPoint3*)((char*)this + 0x118), -fX, fX, fY);
 }
 
@@ -1396,19 +1396,19 @@ struct S2bde0_Str
     S2bde0_Str(const char* s);
     __forceinline S2bde0_Str(const S2bde0_Str& r)
     {
-        fopen_0044a730(false, 0);
-        AssignSubstring(r, 0, DAT_010173f0);
+        _Tidy_0044a730(false, 0);
+        AssignSubstring(r, 0, npos_010173f0_2);
     }
     inline S2bde0_Str(struct S2bde0_RStr s);
     __forceinline ~S2bde0_Str()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
-    void fopen_0044a730(bool b, unsigned n);
+    void _Tidy_0044a730(bool b, unsigned n);
     S2bde0_Str& AssignSubstring(const S2bde0_Str& r, unsigned o, unsigned n);
     __forceinline S2bde0_Str& operator=(const S2bde0_Str& r)
     {
-        AssignSubstring(r, 0, DAT_010173f0);
+        AssignSubstring(r, 0, npos_010173f0_2);
         return *this;
     }
 };
@@ -1418,12 +1418,12 @@ struct S2bde0_RStr : S2bde0_Str
 struct S2bde0_Name : S2bde0_Str
 {
     using S2bde0_Str::operator=;
-    S2bde0_Str ProcessEntries_00b09f90();
+    S2bde0_Str NoPath();
 };
 inline S2bde0_Str::S2bde0_Str(S2bde0_RStr s)
 {
-    fopen_0044a730(false, 0);
-    AssignSubstring(s, 0, DAT_010173f0);
+    _Tidy_0044a730(false, 0);
+    AssignSubstring(s, 0, npos_010173f0_2);
 }
 struct S2bde0_ExBase
 {
@@ -1439,19 +1439,19 @@ struct S2bde0_ExBase
     S2bde0_ExBase(const S2bde0_Str& s);
     virtual ~S2bde0_ExBase();
 };
-struct FUN_00b09480 : S2bde0_ExBase
+struct IdvFileError_View : S2bde0_ExBase
 {
-    FUN_00b09480(const S2bde0_Str& msg, bool bErrno) : S2bde0_ExBase(bErrno ? S2bde0_Str("e") : msg)
+    IdvFileError_View(const S2bde0_Str& msg, bool bErrno) : S2bde0_ExBase(bErrno ? S2bde0_Str("e") : msg)
     {
         int dq[42];
         dq[0] = 0;
     }
-    virtual ~FUN_00b09480();
+    virtual ~IdvFileError_View();
 };
 struct S2bde0_Parser
 {
     float CTreeFileAccess_ParseFloat();
-    bool ProcessAndTransformResult_00b06180();
+    bool ParseBool();
     S2bde0_RStr CTreeFileAccess_ParseString();
 };
 struct S2bde0_Ctx
@@ -1536,7 +1536,7 @@ inline void S2bde0_Reset()
 }
 
 // @fnv 0x00b2bde0
-// src: XBOX_PDB 0x00b2bde0
+// src: XBOX_RETAIL_PDB 0x00b2bde0
 // pdb: CTreeEngine::ParseTreeInfo | TreeEngine.obj | retail, string-set bridge, high
 // pdb params: cFile
 // pdb locals: nToken, nSeed
@@ -1554,7 +1554,7 @@ void CTreeEngine::ParseTreeInfo(ElementIterator* cFile)
             (*(S2bde0_Name*)&m_sTreeInfo) = kTmp;
         }
             {
-                (*(S2bde0_Name*)&m_sTreeInfo) = (*(S2bde0_Name*)&m_sTreeInfo).ProcessEntries_00b09f90();
+                (*(S2bde0_Name*)&m_sTreeInfo) = (*(S2bde0_Name*)&m_sTreeInfo).NoPath();
                 break;
             }
         case 0x7d5: {
@@ -1572,7 +1572,7 @@ void CTreeEngine::ParseTreeInfo(ElementIterator* cFile)
             ((ElementIterator*)cFile)->GetNextElement();
             break;
         case 0x7d2:
-            ((S2bde0_Parser*)cFile)->ProcessAndTransformResult_00b06180();
+            ((S2bde0_Parser*)cFile)->ParseBool();
             break;
         case 0x7d6:
             (*(float*)&unk4c) = ((S2bde0_Parser*)cFile)->CTreeFileAccess_ParseFloat();
@@ -1584,17 +1584,17 @@ void CTreeEngine::ParseTreeInfo(ElementIterator* cFile)
             ParseBranchInfo(cFile);
             break;
         default:
-            throw FUN_00b09480("malformed general tree information", false);
+            throw IdvFileError_View("malformed general tree information", false);
         }
         iToken = ((ElementIterator*)cFile)->GetNextElement();
     } while (iToken != 0x3eb);
     DeadEnd();
 }
 
-namespace fnv_00b2c130 {
-void __cdecl FUN_00ec7c56();
+namespace fnv_BuildBranchLods {
+void __cdecl InvalidParameterNoInfoS_00ec7c56();
 void __cdecl CIdvBranch_SortBranchVector(void* vAllBranches);
-void __cdecl FormHeapFreeAndLog_00401030(void* p);
+void __cdecl TESFile_FreeDecompressedBuffer(void* p);
 
 struct Elem
 {
@@ -1612,7 +1612,7 @@ struct Elem
     void BuildStripIndices(int a, void* p);
 };
 
-struct FUN_00b17db0;
+struct ConstructEmptyBuffer_Class;
 struct CIter
 {
     int m_00;
@@ -1620,9 +1620,9 @@ struct CIter
 };
 struct Iter : CIter
 {
-    Iter(Elem** p, FUN_00b17db0* v)
+    Iter(Elem** p, ConstructEmptyBuffer_Class* v)
     {
-        FUN_00b42980(p, v);
+        ConstructCheckedIterator_Class(p, v);
     }
     Iter()
     {}
@@ -1630,12 +1630,12 @@ struct Iter : CIter
     {
         (CIter&)* this = (const CIter&)o;
     }
-    void FUN_00b42980(Elem** p, FUN_00b17db0* v);
-    void UpdateState_00b2e330(int i);
+    void ConstructCheckedIterator_Class(Elem** p, ConstructEmptyBuffer_Class* v);
+    void OffsetConstIterator(int i);
     Iter operator+(int i)
     {
         Iter tmp = *this;
-        tmp.UpdateState_00b2e330(i);
+        tmp.OffsetConstIterator(i);
         return tmp;
     }
 };
@@ -1646,23 +1646,23 @@ struct VB
     ~VB()
     {
         void* p = m_00;
-        FormHeapFreeAndLog_00401030(p);
+        TESFile_FreeDecompressedBuffer(p);
     }
 };
 
-struct FUN_00b17db0 : VB
+struct ConstructEmptyBuffer_Class : VB
 {
     int m_04;
     int m_08;
     Elem** m_pRayStart;
     Elem** m_kRayEnd;
-    FUN_00b17db0();
-    ~FUN_00b17db0()
+    ConstructEmptyBuffer_Class();
+    ~ConstructEmptyBuffer_Class()
     {
         int d[7];
-        UpdateState_00b17f50();
+        Tidy();
     }
-    void UpdateState_00b17f50();
+    void Tidy();
     unsigned int size()
     {
         return m_kRayEnd - m_pRayStart;
@@ -1670,39 +1670,39 @@ struct FUN_00b17db0 : VB
     Elem*& operator[](unsigned int i)
     {
         if (i >= size())
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return m_pRayStart[i];
     }
     Iter begin()
     {
         return Iter(m_pRayStart, this);
     }
-    void UpdateState_00b15390(Elem** pp);
-    Iter EvaluateValue_00b2def0(CIter p);
-    Iter UpdateState_00b156b0(CIter p, Elem** pp);
+    void push_back(Elem** pp);
+    Iter EraseElementAt(CIter p);
+    Iter InsertOneInt(CIter p, Elem** pp);
 };
 
-struct FUN_00b3f100
+struct CIdvRandom
 {
     char m_00;
-    FUN_00b3f100();
-    ~FUN_00b3f100()
+    CIdvRandom();
+    ~CIdvRandom()
     {
-        FUN_00aa7830();
+        IMemoryHeap_View();
     }
-    void FUN_00aa7830();
-    float FUN_00b3f130(float a, float fMax);
+    void IMemoryHeap_View();
+    float GetUniform(float a, float fMax);
 };
 
 struct Obj58
 {
-    void CIdvBranch_BuildBranchVector(FUN_00b17db0* vAllBranches);
+    void CIdvBranch_BuildBranchVector(ConstructEmptyBuffer_Class* vAllBranches);
 };
 
 struct Obj5c
 {
     int m_00[34];
-    FUN_00b17db0 m_88;
+    ConstructEmptyBuffer_Class m_88;
     void CIndexedGeometry_DeleteLodStrip(int usLodLevel);
     void CIndexedGeometry_ResetStripCounter(unsigned short nLodLevel);
     void CIndexedGeometry_AddStrip(int nLodLevel, int pStrip, int nStripLength);
@@ -1738,18 +1738,18 @@ inline float Lerp(CTreeEngine* tree, float t, float a)
 {
     return a + (tree->m_sWindInfo - a) * t;
 }
-} // namespace fnv_00b2c130
+} // namespace fnv_BuildBranchLods
 
 // @fnv 0x00b2c130
-// src: COMMUNITY 0x00b2c130
+// src: XBOX_RETAIL_PDB 0x00b2c130
 // pdb: CTreeEngine::BuildBranchLods | TreeEngine.obj | retail, upstream name already matches, high
 // pdb locals: vAllBranches, fSavePercent, fTotalVolume, cRandom, nNumBranchLodLevels, fLargestVolume, vSavedBranches, i, fVolume, fFuzziness, fOneMinusFuzziness, uiLod, fPercent, nBranchCount, fTargetVolume, fLodVolume, j, k
 void CTreeEngine::BuildBranchLods()
 {
-    using namespace fnv_00b2c130;
+    using namespace fnv_BuildBranchLods;
     int v_j;
     Dead2();
-    FUN_00b17db0 k;
+    ConstructEmptyBuffer_Class k;
     if (((Obj58*)m_pBranch))
     {
         if ((unsigned short)(((Obj5c*)m_pBranchGeometry)->m_88.size() / 3) > 0)
@@ -1768,9 +1768,9 @@ void CTreeEngine::BuildBranchLods()
         if (eq > v_maxA)
             v_maxA = eq;
     }
-    FUN_00b3f100 q;
+    CIdvRandom q;
     float fDist = 1.0f - unk104;
-    FUN_00b17db0 v_cntIn;
+    ConstructEmptyBuffer_Class v_cntIn;
     for (dir = 0; dir < k.size(); dir++)
     {
         float v_z;
@@ -1779,14 +1779,14 @@ void CTreeEngine::BuildBranchLods()
         if (v_z > v_maxA * fDist)
         {
             Dead9();
-            v_cntIn.UpdateState_00b15390(&k[dir]);
-            k.EvaluateValue_00b2def0(k.begin() + dir);
+            v_cntIn.push_back(&k[dir]);
+            k.EraseElementAt(k.begin() + dir);
             dir--;
         }
         else
         {
             Dead5();
-            float v_g = q.FUN_00b3f130(0.0f, unk100);
+            float v_g = q.GetUniform(0.0f, unk100);
             float v_r = 1.0f - v_g;
             v_z = v_r * v_z + v_g * v_maxA;
             v_z = Max(v_z, 0.0f);
@@ -1798,7 +1798,7 @@ void CTreeEngine::BuildBranchLods()
     {
         int v_n;
         for (v_n = 0; v_n < v_cntIn.size(); v_n++)
-            k.UpdateState_00b156b0(k.begin(), &v_cntIn[v_n]);
+            k.InsertOneInt(k.begin(), &v_cntIn[v_n]);
     }
     Dead9();
     unsigned int v_k;
@@ -1900,44 +1900,45 @@ class VectorValB2CB50 : public AuxBaseB2CB50
     ElemB2CB50* m_pkLast;
     ElemB2CB50* m_pkEnd;
 };
-class FUN_00b2cb50 : public VectorValB2CB50
+class CLeafLodEngine : public VectorValB2CB50
 {
   public:
-    ~FUN_00b2cb50();
+    ~CLeafLodEngine();
 };
 
 // @fnv 0x00b2cb50
+// src: XBOX_DEBUG_PDB 0x00b2cb50
 // pdb: CLeafLodEngine::~CLeafLodEngine | TreeEngine.obj | debug, object-file gap fill, medium
-FUN_00b2cb50::~FUN_00b2cb50()
+CLeafLodEngine::~CLeafLodEngine()
 {
     Tidy();
 }
 
-namespace fnv_00b2cbc0 {
-struct FUN_0044a4c0
+namespace fnv_ParseLeafCluster {
+struct CIdvFilename
 {
     int iAl;
     char acBuf[16];
     int iSize;
     int iRes;
-    FUN_0044a4c0(const char* s);
-    FUN_0044a4c0(const FUN_0044a4c0& r);
-    ~FUN_0044a4c0()
+    CIdvFilename(const char* s);
+    CIdvFilename(const CIdvFilename& r);
+    ~CIdvFilename()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
-    void fopen_0044a730(bool b, unsigned n);
+    void _Tidy_0044a730(bool b, unsigned n);
 };
-struct FUN_00b096a0
+struct ConstructRuntimeError_Class
 {
     int aiBase[9];
-    FUN_00b096a0(const FUN_0044a4c0& s);
-    virtual ~FUN_00b096a0();
+    ConstructRuntimeError_Class(const CIdvFilename& s);
+    virtual ~ConstructRuntimeError_Class();
 };
-struct FUN_00b09480 : FUN_00b096a0
+struct IdvFileError_View : ConstructRuntimeError_Class
 {
-    FUN_00b09480(const FUN_0044a4c0& msg, bool bErrno);
-    virtual ~FUN_00b09480();
+    IdvFileError_View(const CIdvFilename& msg, bool bErrno);
+    virtual ~IdvFileError_View();
 };
 struct ByteVec
 {
@@ -1959,7 +1960,7 @@ struct LodQ
     int ai[6];
     LodQ();
     ~LodQ();
-    void UpdateState_00b15390(const int& v);
+    void push_back(const int& v);
 };
 inline void DeadTop()
 {
@@ -1967,17 +1968,17 @@ inline void DeadTop()
     aiD[88] = 0;
 }
 
-} // namespace fnv_00b2cbc0
+} // namespace fnv_ParseLeafCluster
 
 // @fnv 0x00b2cbc0
-// src: XBOX_PDB 0x00b2cbc0
+// src: XBOX_RETAIL_PDB 0x00b2cbc0
 // pdb: CTreeEngine::ParseLeafCluster | TreeEngine.obj | retail, string-set bridge, high
 // pdb params: cFile
 // pdb locals: nLeafLod, nToken, nNumLeafLodLevels
 void CTreeEngine::ParseLeafCluster(ElementIterator* cFile)
 {
-    using namespace fnv_00b2cbc0;
-    using fnv_00b2cbc0::FUN_00b09480;
+    using namespace fnv_ParseLeafCluster;
+    using fnv_ParseLeafCluster::IdvFileError_View;
     DeadTop();
     int iCount = 0;
     int iLevel = cFile->GetNextElement();
@@ -1988,15 +1989,15 @@ void CTreeEngine::ParseLeafCluster(ElementIterator* cFile)
     while (iTok != 0x1b59)
     {
         if (iCount >= m_bParsedLeafLods)
-            throw FUN_00b09480("too many leaf lod levels", false);
+            throw IdvFileError_View("too many leaf lod levels", false);
         if (iTok != 0x1b5a)
-            throw FUN_00b09480("malformed leaf lod data", false);
+            throw IdvFileError_View("malformed leaf lod data", false);
         iTok = cFile->GetNextElement();
         while (iTok != 0x1b5b)
         {
             if (iTok != 0x1b5c)
-                throw FUN_00b09480("malformed leaf lod data", false);
-            (*(LodQ**)&m_fLargeBranchPercent)[iCount].UpdateState_00b15390(CBillboardLeaf_Parse((Parser*)cFile));
+                throw IdvFileError_View("malformed leaf lod data", false);
+            (*(LodQ**)&m_fLargeBranchPercent)[iCount].push_back(CBillboardLeaf_Parse((Parser*)cFile));
             iTok = cFile->GetNextElement();
         }
         iCount++;
@@ -2005,7 +2006,7 @@ void CTreeEngine::ParseLeafCluster(ElementIterator* cFile)
     (*(bool*)&m_nBranchesWeightLevel) = true;
 }
 
-namespace fnv_00b2d090 {
+namespace fnv_ParseTextureControls {
 struct TextureControlB2D090
 {
     int unk00;
@@ -2020,7 +2021,7 @@ struct TextureControlB2D090
     char unk1F;
     float m_fValue;
 };
-} // namespace fnv_00b2d090
+} // namespace fnv_ParseTextureControls
 
 // ParseBool is defined in the class: VC9 declines to inline it here but keeps its two slots (0x00b2d090's frame gap
 // above the first operator[]); its out-of-line copy is 0x00b06180.
@@ -2043,13 +2044,13 @@ inline IdvFileError::IdvFileError(const std::string& strMessage, bool bUseErrno)
 {}
 
 // @fnv 0x00b2d090
-// src: XBOX_PDB 0x00b2d090
+// src: XBOX_RETAIL_PDB 0x00b2d090
 // pdb: CTreeEngine::ParseTextureControls | TreeEngine.obj | retail, string-set bridge, high
 // pdb params: cFile
 // pdb locals: i
 void CTreeEngine::ParseTextureControls(TreeFileAccess* cFile)
 {
-    using namespace fnv_00b2d090;
+    using namespace fnv_ParseTextureControls;
     for (unsigned int i = 0; i < (*(std::vector<TextureControlB2D090*>*)&m_vBranchInfo).size(); ++i)
     {
         if (cFile->ParseToken() != 15002)
@@ -2072,7 +2073,7 @@ struct Reader
     float ParseReal();
 };
 
-namespace fnv_00b2d2e0 {
+namespace fnv_ParseFlareInfo {
 struct Flare
 {
     int unk00;
@@ -2096,16 +2097,16 @@ struct Flare
     float value48;
     float value4c;
 };
-} // namespace fnv_00b2d2e0
+} // namespace fnv_ParseFlareInfo
 
 // @fnv 0x00b2d2e0
-// src: XBOX_PDB 0x00b2d2e0
+// src: XBOX_RETAIL_PDB 0x00b2d2e0
 // pdb: CTreeEngine::ParseFlareInfo | TreeEngine.obj | retail, string-set bridge, high
 // pdb params: cFile
 // pdb locals: i
 void CTreeEngine::ParseFlareInfo(Reader* cFile)
 {
-    using namespace fnv_00b2d2e0;
+    using namespace fnv_ParseFlareInfo;
     for (unsigned int index = 0; index < (*(std::vector<Flare*>*)&m_vBranchInfo).size(); ++index)
     {
         if (cFile->ParseToken() != 0x3e82)
@@ -2192,12 +2193,12 @@ inline Elem* _Checked_base(Elem* const& _It)
     _Unchanged_checked_iterator_base_type_tag _Base_tag;
     return _Checked_base(_It, _Base_tag);
 }
-Elem* __cdecl Object_ProcessAndReturnValue_00b2e500(Elem*, Elem*, Elem*, random_access_iterator_tag, _Nonscalar_ptr_iterator_tag,
+Elem* __cdecl CopyRecordRangeReturnEnd(Elem*, Elem*, Elem*, random_access_iterator_tag, _Nonscalar_ptr_iterator_tag,
                            _Range_checked_iterator_tag);
-Elem* __cdecl Runtime_EvaluateValue_00b2e3f0(Elem*, Elem*, Elem*);
+Elem* __cdecl CopyRecordRangeForward(Elem*, Elem*, Elem*);
 inline Elem* copy_new(Elem* _First, Elem* _Last, Elem* _Dest)
 {
-    return Object_ProcessAndReturnValue_00b2e500(_Checked_base(_First), _Checked_base(_Last), _Dest, _Iter_random(_First, _Dest),
+    return CopyRecordRangeReturnEnd(_Checked_base(_First), _Checked_base(_Last), _Dest, _Iter_random(_First, _Dest),
                         _Ptr_cat(_First, _Dest), _Range_checked_iterator_tag());
 }
 void __cdecl operator delete(void*);
@@ -2208,10 +2209,10 @@ struct Alloc
         ::operator delete(_Ptr);
     }
 };
-Elem* __cdecl Runtime_ProcessEntries_00b2e570(Elem*, Elem*, Elem*, Alloc&, _Nonscalar_ptr_iterator_tag, _Range_checked_iterator_tag);
+Elem* __cdecl UninitializedCopyRecords(Elem*, Elem*, Elem*, Alloc&, _Nonscalar_ptr_iterator_tag, _Range_checked_iterator_tag);
 inline Elem* unchecked_uninitialized_copy(Elem* _First, Elem* _Last, Elem* _Dest, Alloc& _Al)
 {
-    return Runtime_ProcessEntries_00b2e570(_Checked_base(_First), _Checked_base(_Last), _Dest, _Al, _Ptr_cat(_First, _Dest),
+    return UninitializedCopyRecords(_Checked_base(_First), _Checked_base(_Last), _Dest, _Al, _Ptr_cat(_First, _Dest),
                         _Range_checked_iterator_tag());
 }
 struct BaseAux
@@ -2226,7 +2227,7 @@ struct VecVal : BaseAlloc
 {
     Alloc _Alval;
 };
-inline void S00b2db10_padA()
+inline void SetLeafTextures_padA()
 {
     int a0;
     int a1;
@@ -2241,7 +2242,7 @@ inline void S00b2db10_padA()
     int a10;
     int a11;
 }
-inline void S00b2db10_padB()
+inline void SetLeafTextures_padB()
 {
     int b0;
     int b1;
@@ -2250,7 +2251,7 @@ inline void S00b2db10_padB()
     int b4;
     int b5;
 }
-inline void S00b2db10_padC()
+inline void SetLeafTextures_padC()
 {
     int c0;
     int c1;
@@ -2261,12 +2262,12 @@ inline void S00b2db10_padC()
     int c6;
     int c7;
 }
-inline void S00b2db10_padC2()
+inline void SetLeafTextures_padC2()
 {
     char s0;
     char s1;
 }
-inline void S00b2db10_padD()
+inline void SetLeafTextures_padD()
 {
     int d0;
     int d1;
@@ -2279,7 +2280,7 @@ inline void S00b2db10_padD()
     int d8;
     int d9;
 }
-inline void S00b2db10_padE()
+inline void SetLeafTextures_padE()
 {
     int e0;
     int e1;
@@ -2332,14 +2333,14 @@ struct Elem54Vector : VecVal
     Elem54Vector& CTreeEngine_SetLeafTextures(const Elem54Vector& vTextures);
 };
 // @fnv 0x00b2db10
-// src: COMMUNITY 0x00b2db10
+// src: XBOX_DEBUG_PDB 0x00b2db10
 // pdb: CTreeEngine::SetLeafTextures | TreeEngine.obj | debug, upstream name already matches, high
 // pdb params: vTextures
 Elem54Vector& Elem54Vector::CTreeEngine_SetLeafTextures(const Elem54Vector& vTextures)
 {
     if (this != &vTextures)
     {
-        S00b2db10_padA();
+        SetLeafTextures_padA();
         if (vTextures.size() == 0)
             ClearAllElements();
         else if (vTextures.size() <= size())
@@ -2347,17 +2348,17 @@ Elem54Vector& Elem54Vector::CTreeEngine_SetLeafTextures(const Elem54Vector& vTex
             Elem* z = copy_new(vTextures._Myfirst, vTextures._Mylast, _Myfirst);
             B2EDestroyRange_Thunk(z, _Mylast);
             _Mylast = _Myfirst + vTextures.size();
-            S00b2db10_padB();
+            SetLeafTextures_padB();
         }
         else if (vTextures.size() <= capacity())
         {
             Elem* z;
             z = vTextures._Myfirst + size();
-            Runtime_EvaluateValue_00b2e3f0(vTextures._Myfirst, z, _Myfirst);
-            S00b2db10_padC();
-            S00b2db10_padC2();
+            CopyRecordRangeForward(vTextures._Myfirst, z, _Myfirst);
+            SetLeafTextures_padC();
+            SetLeafTextures_padC2();
             _Mylast = _Ucopy(z, vTextures._Mylast, _Mylast);
-            S00b2db10_padD();
+            SetLeafTextures_padD();
         }
         else
         {
@@ -2368,7 +2369,7 @@ Elem54Vector& Elem54Vector::CTreeEngine_SetLeafTextures(const Elem54Vector& vTex
             }
             if (InitBuffer(vTextures.size()))
             {
-                S00b2db10_padE();
+                SetLeafTextures_padE();
                 _Mylast = _Ucopy(vTextures._Myfirst, vTextures._Mylast, _Myfirst);
             }
         }
@@ -2376,21 +2377,21 @@ Elem54Vector& Elem54Vector::CTreeEngine_SetLeafTextures(const Elem54Vector& vTex
     return *this;
 }
 
-struct FUN_0044a4c0
+struct CIdvFilename
 {
     int iAl;
     char acBuf[16];
     int iSize;
     int iRes;
-    FUN_0044a4c0(const char* s);
-    FUN_0044a4c0(const FUN_0044a4c0& r);
-    ~FUN_0044a4c0()
+    CIdvFilename(const char* s);
+    CIdvFilename(const CIdvFilename& r);
+    ~CIdvFilename()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
-    void fopen_0044a730(bool b, unsigned n);
+    void _Tidy_0044a730(bool b, unsigned n);
 };
-struct FUN_00b096a0
+struct ConstructRuntimeError_Class
 {
     int unk04;
     int unk08;
@@ -2401,17 +2402,17 @@ struct FUN_00b096a0
     int unk1c;
     int unk20;
     int unk24;
-    FUN_00b096a0(const FUN_0044a4c0& s);
-    virtual ~FUN_00b096a0();
+    ConstructRuntimeError_Class(const CIdvFilename& s);
+    virtual ~ConstructRuntimeError_Class();
 };
 namespace LodErrorDetail {
-struct FUN_00b09480 : FUN_00b096a0
+struct IdvFileError_View : ConstructRuntimeError_Class
 {
-    FUN_00b09480(const FUN_0044a4c0& msg, bool bErrno);
-    virtual ~FUN_00b09480();
+    IdvFileError_View(const CIdvFilename& msg, bool bErrno);
+    virtual ~IdvFileError_View();
 };
 }
-extern const float DAT_0101e2bc;
+extern const float kFloat_0p1_0101e2bc;
 inline void DeadTop()
 {
     int aiD[63];
@@ -2419,7 +2420,7 @@ inline void DeadTop()
 }
 
 // @fnv 0x00b2ceb0
-// src: XBOX_PDB 0x00b2ceb0
+// src: XBOX_RETAIL_PDB 0x00b2ceb0
 // pdb: CTreeEngine::ParseLodInfo | TreeEngine.obj | retail, string-set bridge, high
 // pdb params: cFile
 // pdb locals: nToken
@@ -2440,7 +2441,7 @@ void __thiscall CTreeEngine::ParseLodInfo(ElementIterator* cFile)
         case 0x2332:
             this->unkFC = static_cast<S2bde0_Parser*>(static_cast<void*>(cFile))->CTreeFileAccess_ParseFloat();
             if (this->unkFC == 0.0f)
-                this->unkFC = DAT_0101e2bc;
+                this->unkFC = kFloat_0p1_0101e2bc;
             break;
         case 0x2333:
             this->m_bParsedLeafLods = cFile->GetNextElement();
@@ -2455,17 +2456,17 @@ void __thiscall CTreeEngine::ParseLodInfo(ElementIterator* cFile)
             this->unk104 = static_cast<S2bde0_Parser*>(static_cast<void*>(cFile))->CTreeFileAccess_ParseFloat();
             break;
         default:
-            throw LodErrorDetail::FUN_00b09480("malformed engine lod data", false);
+            throw LodErrorDetail::IdvFileError_View("malformed engine lod data", false);
         }
     } while ((token = cFile->GetNextElement()) != 0x232e);
 }
 
-extern const char str_010a54cc[];
-extern char DAT_01170384;
+extern const char str_MalformedBranchData[];
+extern char g_kParseErrorThrowInfo;
 
-extern "C" void __stdcall FUN_00ec7894(void* pException, void* apThrowInfo);
+extern "C" void __stdcall __CxxThrowException_00ec7894(void* pException, void* apThrowInfo);
 
-struct S00b2c790_Error
+struct CTreeEngine_Error
 {
     int unk00;
     int unk04;
@@ -2478,18 +2479,18 @@ struct S00b2c790_Error
     int unk20;
     int unk24;
 
-    void FUN_00b09480(S2bde0_Str* text, int value);
+    void IdvFileError_View(S2bde0_Str* text, int value);
 };
 
-struct S00b2c790_Sub
+struct CTreeEngine_Sub
 {
     void std_vector_clear();
-    void UpdateState_00b15390(int* value);
+    void push_back(int* value);
 };
 
-__forceinline S00b2c790_Sub* TreeSub(CTreeEngine* tree)
+__forceinline CTreeEngine_Sub* TreeSub(CTreeEngine* tree)
 {
-    return reinterpret_cast<S00b2c790_Sub*>(reinterpret_cast<char*>(tree) + 0x60);
+    return reinterpret_cast<CTreeEngine_Sub*>(reinterpret_cast<char*>(tree) + 0x60);
 }
 
 __forceinline void TreeClear()
@@ -2507,7 +2508,7 @@ int __cdecl SIdvBranchInfo_Parse(ElementIterator* cFile);
 // pdb locals: nToken, nSize, i, pInfo
 void CTreeEngine::ParseBranchInfo(ElementIterator* cFile)
 {
-    S00b2c790_Error error2;
+    CTreeEngine_Error error2;
     int count_2;
     int index4;
     int item5;
@@ -2520,14 +2521,14 @@ void CTreeEngine::ParseBranchInfo(ElementIterator* cFile)
     for (index4 = 0; index4 < count_2; ++index4)
     {
         item5 = SIdvBranchInfo_Parse(reinterpret_cast<ElementIterator*>(cFile));
-        TreeSub(this)->UpdateState_00b15390(&item5);
+        TreeSub(this)->push_back(&item5);
     }
 
     branchCount = reinterpret_cast<ElementIterator*>(cFile)->GetNextElement();
     if (branchCount != 0x3f7)
     {
-        S2bde0_Str text4(str_010a54cc);
-        error2.FUN_00b09480(&text4, 0);
-        FUN_00ec7894(&error2, &DAT_01170384);
+        S2bde0_Str text4(str_MalformedBranchData);
+        error2.IdvFileError_View(&text4, 0);
+        __CxxThrowException_00ec7894(&error2, &g_kParseErrorThrowInfo);
     }
 }

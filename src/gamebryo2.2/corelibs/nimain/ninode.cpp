@@ -87,10 +87,10 @@ __forceinline void NiRefObject::DecRefCount()
         DeleteThis();
 }
 
-extern NiBound DAT_011f4288;
+extern NiBound g_defaultBound;
 inline const NiBound& GetBound(NiAVObject* object)
 {
-    return object->m_kWorldBound ? *(NiBound*)object->m_kWorldBound : DAT_011f4288;
+    return object->m_kWorldBound ? *(NiBound*)object->m_kWorldBound : g_defaultBound;
 }
 inline unsigned char NiAVObject::SelectedFlag() const { return (m_uFlags >> 1) & 1; }
 inline unsigned char NiAVObject::RigidFlag() const { return (m_uFlags >> 4) & 1; }
@@ -121,6 +121,7 @@ struct NiAVObjectBaseCalls
 
 // Searches this node's children recursively for an object matching name, returning the first match or null.
 // @fnv 0x00a5e560
+// src: XBOX_RETAIL_PDB 0x00a5e560
 // pdb: NiNode::GetObjectByName | NiNode.obj | retail, upstream name already matches, high
 // pdb params: kName
 // pdb locals: pkObject, i, pkChild
@@ -143,6 +144,7 @@ NiAVObject* NiNode::GetObjectByName(const NiFixedString& kName) const
 }
 
 // @fnv 0x00a5dc80
+// src: XBOX_DEBUG_PDB 0x00a5dc80
 // pdb: BSFadeNode::CopyMembers | BSFadeNode.obj | debug, call graph, medium
 // pdb params: pDest, arCloneData
 void NiNode::CopyMemberData(NiNode* target, CloningProcess& process)
@@ -161,6 +163,7 @@ void NiNode::CopyMemberData(NiNode* target, CloningProcess& process)
 
 // Applies the property state to this node, propagates it to all children, and destroys the temporary state if one was created.
 // @fnv 0x00a5db60
+// src: XBOX_RETAIL_PDB 0x00a5db60
 // pdb: NiNode::UpdatePropertiesDownward | NiNode.obj | retail, vtable slot, high
 // pdb params: pkParentState
 // pdb locals: spState, i, pkChild
@@ -181,6 +184,7 @@ void NiNode::UpdatePropertiesDownwardPass(NiPropertyState* pkParentState)
 
 // Updates world data when the transform flag is set, recurses into children, and recomputes or merges m_kWorldBound from child bounds.
 // @fnv 0x00a5e0b0
+// src: XBOX_RETAIL_PDB 0x00a5e0b0
 // pdb: NiNode::UpdateTransformAndBounds | NiNode.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
 // pdb locals: pkChild, isize, i
@@ -234,6 +238,7 @@ void NiNode::UpdateTransformAndBounds(NiUpdateData& UpdateData)
 
 // Updates controllers and world data, then recurses into children, merging or setting the world bound depending on bound flags.
 // @fnv 0x00a5dd70
+// src: XBOX_RETAIL_PDB 0x00a5dd70
 // pdb: NiNode::UpdateDownwardPass | NiNode.obj | retail, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 // pdb locals: pkChild, isize, i
@@ -290,6 +295,7 @@ void NiNode::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
 
 // Updates selected child nodes' controllers and world bounds, recursing into selected children and merging their bounds into m_kWorldBound.
 // @fnv 0x00a5ded0
+// src: XBOX_RETAIL_PDB 0x00a5ded0
 // pdb: NiNode::UpdateSelectedDownwardPass | NiNode.obj | retail, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 // pdb locals: boldUpdateValue, pkChild, isize, bdoTransforms, i
@@ -363,30 +369,30 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned int u
 #pragma optimize("", off)
 // Stores the dimmer and updates the revision ID.
 // @fnv 0x0050dd20
-// src: XBOX_PDB 0x0050dd20
+// src: XBOX_DEBUG_PDB 0x0050dd20
 // pdb: NiLight::SetDimmer | TESLight.obj | debug, upstream name already matches, high
 // pdb params: fDimmer
 void NiPointLight::NiLight_SetDimmer(float fDimmer)
 {
     m_fDimmer = fDimmer;
-    FUN_004bc2c0();
+    IncRevisionID_004bc2c0();
 }
 #pragma optimize("", on)
 
 struct BSTempEffect;
 struct NiCullingProcess;
 
-struct FUN_00a5db30_shell : public NiNode
+struct UpdateUpwardPass_Class : public NiNode
 {
     void NiNode_UpdateUpwardPass();
 };
 
 // Calls the object's virtual at offset 0xbc, then if the parent pointer at 0x18 is set, calls the parent's virtual at offset 0xfc.
 // @fnv 0x00a5db30
-// src: XBOX_PDB 0x00a5db30
+// src: XBOX_RETAIL_PDB 0x00a5db30
 // pdb: NiNode::UpdateUpwardPass | NiNode.obj | retail, upstream name already matches, high
 // pdb locals: pParent
-void FUN_00a5db30_shell::NiNode_UpdateUpwardPass()
+void UpdateUpwardPass_Class::NiNode_UpdateUpwardPass()
 {
     int* pParent = *(int**)((char*)this + 0x18);
     (*(void(__thiscall**)(void*))(*(int*)this + 0xbc))(this);
@@ -413,17 +419,17 @@ struct bhkLimitedHingeConstraint;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
 
-struct FUN_00a5dbe0_shell : public NiNode
+struct OnVisible_Class : public NiNode
 {
     void NiNode_OnVisible(NiCullingProcess*);
 };
 
 // @fnv 0x00a5dbe0
-// src: XBOX_PDB 0x00a5dbe0
+// src: XBOX_RETAIL_PDB 0x00a5dbe0
 // pdb: NiNode::OnVisible | NiNode.obj | retail, upstream name already matches, high
 // pdb params: kCuller
 // pdb locals: isize, pchildren, i, pkChild
-void FUN_00a5dbe0_shell::NiNode_OnVisible(NiCullingProcess* kCuller)
+void OnVisible_Class::NiNode_OnVisible(NiCullingProcess* kCuller)
 {
     if (*(void**)((char*)this + 0x20) && *(float*)(*(char**)((char*)this + 0x20) + 0xc) != 0.0f)
     {
@@ -437,22 +443,22 @@ void FUN_00a5dbe0_shell::NiNode_OnVisible(NiCullingProcess* kCuller)
     }
 }
 
-namespace fnv_00a5dce0 {
+namespace fnv_ProcessClone {
 
 using ::NiMemObject;
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
-struct FUN_00a5dce0_shell : public NiNode
+struct ProcessClone_Class : public NiNode
 {
     void NiNode_ProcessClone(CloningProcess*);
 };
 
 // Processes the clone of this node and recursively processes each child node through the cloning map.
 // @fnv 0x00a5dce0
-// src: XBOX_PDB 0x00a5dce0
+// src: XBOX_RETAIL_PDB 0x00a5dce0
 // pdb: NiNode::ProcessClone | NiNode.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: bCloned, pkClone, i, pkChild
-void FUN_00a5dce0_shell::NiNode_ProcessClone(CloningProcess* kCloning)
+void ProcessClone_Class::NiNode_ProcessClone(CloningProcess* kCloning)
 {
     ((NiAVObjectBaseCalls*)this)->ProcessClone(*kCloning);
 
@@ -466,39 +472,39 @@ void FUN_00a5dce0_shell::NiNode_ProcessClone(CloningProcess* kCloning)
             pkChild->ProcessClone(*kCloning);
     }
 }
-}  // namespace fnv_00a5dce0
+}  // namespace fnv_ProcessClone
 
 class BSTempEffect;
 class NiCullingProcess;
-namespace fnv_00a5dd40 {
+namespace fnv_LoadBinary {
 
-struct FUN_00a5dd40_shell : public NiNode
+struct LoadBinary_Class : public NiNode
 {
     void NiNode_LoadBinary(NiStream*);
 };
 
 // @fnv 0x00a5dd40
-// src: XBOX_PDB 0x00a5dd40
+// src: XBOX_RETAIL_PDB 0x00a5dd40
 // pdb: NiNode::LoadBinary | NiNode.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void FUN_00a5dd40_shell::NiNode_LoadBinary(NiStream* kStream)
+void LoadBinary_Class::NiNode_LoadBinary(NiStream* kStream)
 {
     ((NiAVObjectBaseCalls*)this)->LoadBinary(*kStream);
     kStream->ReadUnsignedInteger();
     kStream->ReadUnsignedInteger();
     *(unsigned int*)((char*)this + 0x30) &= ~0x00200000;
 }
-}  // namespace fnv_00a5dd40
+}  // namespace fnv_LoadBinary
 
 bool __fastcall HasNodeWithNonZeroValue(NiAVObject* pThis);
 
-struct FUN_00a5e3a0_Helper
+struct MemoryManager_Helper
 {
     void NiNode_UpdatePropertiesUpward(NiPropertyState*& pkState);
 };
 
 // @fnv 0x00a5e3a0
-// src: XBOX_PDB 0x00a5e3a0
+// src: XBOX_RETAIL_PDB 0x00a5e3a0
 // pdb: NiNode::UpdatePropertiesUpward | NiNode.obj | retail, upstream name already matches, high
 // pdb params: aspPropertyState
 // pdb locals: spParentState
@@ -511,7 +517,7 @@ void __fastcall NiNode_UpdatePropertiesUpward(NiAVObject* pThis, int, NiProperty
     else
         *(unsigned int*)((char*)pThis + 0x30) &= ~0x40000;
 
-    FUN_00a5e3a0_Helper* pkParent = *(FUN_00a5e3a0_Helper**)((char*)pThis + 0x18);
+    MemoryManager_Helper* pkParent = *(MemoryManager_Helper**)((char*)pThis + 0x18);
     if (pkParent)
     {
         pkParent->NiNode_UpdatePropertiesUpward(pkParentState);
@@ -538,15 +544,16 @@ void __fastcall NiNode_UpdatePropertiesUpward(NiAVObject* pThis, int, NiProperty
     }
 }
 
-void __fastcall UpdateFields_00c5faa0(void* pThis);
+void __fastcall DestroyDerivedSceneNode(void* pThis);
 
 #include "../../../../include/NiMemObject.h"
 
-// Calls FUN_00a5e930 on pThis, then frees pThis with NiMemObject::operator delete when flags has bit 0 set, and returns pThis.
+// Calls NiNode_View on pThis, then frees pThis with NiMemObject::operator delete when flags has bit 0 set, and returns pThis.
 // @fnv 0x00a5ece0
-void* __fastcall FUN_00a5ece0(void* pThis, int, unsigned int flags)
+// src: EXE 0x00a5ece0
+void* __fastcall ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
-    UpdateFields_00c5faa0(pThis);
+    DestroyDerivedSceneNode(pThis);
     if (flags & 1)
     {
         NiMemObject::operator delete(pThis, 0xAC);
@@ -621,6 +628,7 @@ struct NodeStub
 
 // Retrieves the child reference at index i from node and decrements its reference count if non-null.
 // @fnv 0x00a5d8a0
+// src: XBOX_DEBUG_PDB 0x00a5d8a0
 // pdb: NiNode::DetachChildAt | NiNode.obj | debug, vtable slot, medium
 // pdb params: i
 // pdb locals: spobject
@@ -632,7 +640,7 @@ void __fastcall ReleaseChildRef(NiNode* node, int, unsigned int uiIndex)
         spRetainedObject->DecRefCount();
 }
 
-namespace fnv_00a5d8f0 {
+namespace fnv_DetachChild {
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct NodeStub
 {
@@ -697,7 +705,7 @@ struct NodeStub
 };
 
 // @fnv 0x00a5d8f0
-// src: XBOX_PDB 0x00a5d8f0
+// src: XBOX_RETAIL_PDB 0x00a5d8f0
 // pdb: NiNode::DetachChild | NiNode.obj | retail, upstream name already matches, high
 // pdb params: pkChild
 // pdb locals: spobject
@@ -708,7 +716,7 @@ void __fastcall NiNode_DetachChild(NiNode* node, int, NiAVObject* pkChild)
     if (spRetainedObject)
         spRetainedObject->DecRefCount();
 }
-}  // namespace fnv_00a5d8f0
+}  // namespace fnv_DetachChild
 
 struct NiRenderer;
 struct ChildStub
@@ -771,18 +779,18 @@ struct ChildStub
 };
 struct BaseStub
 {
-    void FUN_00a59e50(NiRenderer*);
+    void PurgeRendererData(NiRenderer*);
 };
 
-// Calls FUN_00a59e50 on the node, then calls PurgeRendererData on each non-null child in the node's child array.
+// Calls PurgeRendererData on the node, then calls PurgeRendererData on each non-null child in the node's child array.
 // @fnv 0x00a5dc30
-// src: XBOX_PDB 0x00a5dc30
+// src: XBOX_RETAIL_PDB 0x00a5dc30
 // pdb: NiNode::PurgeRendererData | NiNode.obj | retail, upstream name already matches, high
 // pdb params: apkRenderer
 // pdb locals: pkRenderer, i, pkChild
 void __fastcall NiNode_PurgeRendererData(NiNode* node, int, NiRenderer* pkRenderer)
 {
-    ((BaseStub*)node)->FUN_00a59e50(pkRenderer);
+    ((BaseStub*)node)->PurgeRendererData(pkRenderer);
     for (unsigned int i = 0; i < *(unsigned short*)((char*)node + 0xa6); i++)
     {
         ChildStub* c = (*(ChildStub***)((char*)node + 0xa0))[i];
@@ -792,7 +800,7 @@ void __fastcall NiNode_PurgeRendererData(NiNode* node, int, NiRenderer* pkRender
 }
 
 // @fnv 0x00a5e1f0
-// src: XBOX_PDB 0x00a5e1f0
+// src: XBOX_RETAIL_PDB 0x00a5e1f0
 // pdb: NiNode::UpdateRigidDownwardPass | NiNode.obj | retail, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 // pdb locals: boldUpdateValue, pkChild, isize, i
@@ -822,7 +830,7 @@ void __fastcall NiNode_UpdateRigidDownwardPass(NiNode* node, int, NiUpdateData& 
     }
 }
 
-namespace fnv_00a5e280 {
+namespace fnv_UpdateControllers {
 struct ChildStub
 {
     virtual void V00();
@@ -864,6 +872,7 @@ struct ChildStub
 };
 
 // @fnv 0x00a5e280
+// src: XBOX_RETAIL_PDB 0x00a5e280
 // pdb: NiNode::UpdateControllers | NiNode.obj | retail, vtable slot, high
 // pdb params: UpdateData
 // pdb locals: isize, ui, pkChild
@@ -878,9 +887,9 @@ void __fastcall UpdateChildControllers(NiNode* node, int, NiUpdateData& kData)
             c->UpdateControllers(kData);
     }
 }
-}  // namespace fnv_00a5e280
+}  // namespace fnv_UpdateControllers
 
-namespace fnv_00a5e5b0 {
+namespace fnv_RegisterStreamables {
 struct ChildStub
 {
     virtual void V00();
@@ -908,17 +917,18 @@ struct ChildStub
 };
 struct BaseStub
 {
-    bool FUN_00a59f00(NiStream&);
+    bool NiAVObject_RegisterStreamables(NiStream&);
 };
 
-// Calls FUN_00a59f00 on the node, then registers streamables for each of its child pointers, returning false if the base call fails.
+// Calls NiAVObject_RegisterStreamables on the node, then registers streamables for each of its child pointers, returning false if the base call fails.
 // @fnv 0x00a5e5b0
+// src: XBOX_RETAIL_PDB 0x00a5e5b0
 // pdb: NiNode::RegisterStreamables | NiNode.obj | retail, vtable slot, high
 // pdb params: kStream
 // pdb locals: i, pkChild
 bool __fastcall RegisterChildStreamables(NiNode* node, int, NiStream& kStream)
 {
-    if (!((BaseStub*)node)->FUN_00a59f00(kStream))
+    if (!((BaseStub*)node)->NiAVObject_RegisterStreamables(kStream))
         return false;
     for (unsigned int i = 0; i < *(unsigned short*)((char*)node + 0xa6); i++)
     {
@@ -928,9 +938,9 @@ bool __fastcall RegisterChildStreamables(NiNode* node, int, NiStream& kStream)
     }
     return true;
 }
-}  // namespace fnv_00a5e5b0
+}  // namespace fnv_RegisterStreamables
 
-namespace fnv_00a89890 {
+namespace fnv_NiPropertyState {
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct ArrStub
 {
@@ -959,9 +969,9 @@ void __fastcall NiPropertyState_dtor(ArrStub* self)
             o->DecRefCount();
     }
 }
-}  // namespace fnv_00a89890
+}  // namespace fnv_NiPropertyState
 
-namespace fnv_00a93ea0 {
+namespace fnv_SetChildAndReleasePrevious {
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct NodeStub
 {
@@ -1031,6 +1041,7 @@ struct NodeStub
 
 // Calls SetAt on the node with index i and pkChild, then decrements the ref count of the returned child if non-null.
 // @fnv 0x00a93ea0
+// src: GUESS 0x00a93ea0 (confidence: high)
 // pdb: BSParticleSystemManager::SetAt | BSParticleSystemManager.obj | retail, call graph, low
 // pdb note: debug build links it to NiNode::SetAt
 // pdb params: i, pkChild
@@ -1042,29 +1053,29 @@ void __fastcall SetChildAt(NiNode* node, int, unsigned int uiIndex, NiAVObject* 
     if (spRetainedObject)
         spRetainedObject->DecRefCount();
 }
-}  // namespace fnv_00a93ea0
+}  // namespace fnv_SetChildAndReleasePrevious
 
-extern const char* DAT_011f4428;
-char* __cdecl _FUN_00a7d330(const char*);
+extern const char* xNodeRTTI;
+char* __cdecl NiGetViewerString_00a7d330(const char*);
 char* __cdecl NiGetViewerString(const char*, bool);
 
-struct FUN_00a5ea70_t
+struct NiAVObject_View
 {
     char pad_00[0x20];
     NiBound* m_kWorldBound;
 
-    void FUN_00a5ad00(StrArr*);
+    void NiAVObject_GetViewerStrings(StrArr*);
     void NiNode_GetViewerStrings(StrArr* pkStrings);
 };
 
 // @fnv 0x00a5ea70
-// src: XBOX_PDB 0x00a5ea70
+// src: XBOX_RETAIL_PDB 0x00a5ea70
 // pdb: NiNode::GetViewerStrings | NiNode.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void FUN_00a5ea70_t::NiNode_GetViewerStrings(StrArr* pkStrings)
+void NiAVObject_View::NiNode_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a5ad00(pkStrings);
-    pkStrings->AddInline(_FUN_00a7d330(DAT_011f4428));
+    NiAVObject_GetViewerStrings(pkStrings);
+    pkStrings->AddInline(NiGetViewerString_00a7d330(xNodeRTTI));
     int bVisual = (m_kWorldBound && ((NiBound*)m_kWorldBound)->m_fRadius != 0.0f) ? 1 : 0;
     pkStrings->AddInline(NiGetViewerString("m_bVisual", bVisual != 0));
 }
@@ -1161,6 +1172,7 @@ struct StandInNode
 
 // Applies a transform to each child node, composing the matrix and translation with this node's own when bOnLeft is set.
 // @fnv 0x00a5d940
+// src: XBOX_RETAIL_PDB 0x00a5d940
 // pdb: NiNode::ApplyTransform | NiNode.obj | retail, vtable slot, high
 // pdb params: kMat, kTrn, bOnLeft
 // pdb locals: pkChild, i, kM1, kT1
@@ -1281,7 +1293,7 @@ struct ChildNode
 };
 
 // @fnv 0x00a5ee30
-// src: XBOX_PDB 0x00a5ee30
+// src: XBOX_RETAIL_PDB 0x00a5ee30
 // pdb: NiNode::SetAt | NiNode.obj | retail, upstream name already matches, high
 // pdb params: i, pkChild
 // pdb locals: spobject
@@ -1438,13 +1450,13 @@ unsigned int __fastcall InsertObjectArrayAt(
     return uiIndex;
 }
 
-class FUN_00a5edc0_sub
+class InsertChildAt_sub
 {
   public:
-    void FUN_00a5ebe0(NiRefObject* a1, NiRefObject** slot);
+    void InsertObjectArrayAt(NiRefObject* a1, NiRefObject** slot);
 };
 
-class FUN_00a5edc0_cls
+class InsertChildAt_Class
 {
   public:
     unsigned int unk00;
@@ -1486,17 +1498,17 @@ class FUN_00a5edc0_cls
     unsigned int unk90;
     unsigned int unk94;
     unsigned int unk98;
-    FUN_00a5edc0_sub m_sub;
+    InsertChildAt_sub m_sub;
 
     void SetParent(void* owner);
     void NiNode_InsertChildAt(NiRefObject* i, NiRefObject* pkChild);
 };
 
 // @fnv 0x00a5edc0
-// src: XBOX_PDB 0x00a5edc0
+// src: XBOX_RETAIL_PDB 0x00a5edc0
 // pdb: NiNode::InsertChildAt | NiNode.obj | retail, upstream name already matches, high
 // pdb params: i, pkChild
-void FUN_00a5edc0_cls::NiNode_InsertChildAt(NiRefObject* i, NiRefObject* pkChild)
+void InsertChildAt_Class::NiNode_InsertChildAt(NiRefObject* i, NiRefObject* pkChild)
 {
     if (pkChild)
     {
@@ -1507,7 +1519,7 @@ void FUN_00a5edc0_cls::NiNode_InsertChildAt(NiRefObject* i, NiRefObject* pkChild
         ((NiAVObject*)pkChild)->AssignParent((NiNode*)this);
         NiRefObject* pRefObject = pkChild;
         pfnIncRef(rc);
-        m_sub.FUN_00a5ebe0(i, &pRefObject);
+        m_sub.InsertObjectArrayAt(i, &pRefObject);
         if (pfnDecRef(rc) == 0)
         {
             pkChild->DeleteThis();
@@ -1606,7 +1618,7 @@ class BA5EFA0Node : public BA5EFA0AVObject
 };
 
 // @fnv 0x00a5efa0
-// src: XBOX_PDB 0x00a5efa0
+// src: XBOX_RETAIL_PDB 0x00a5efa0
 // pdb: NiNode::CreateClone | NiNode.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -1630,7 +1642,7 @@ struct Bnd
         r = rr;
     }
 };
-extern Bnd DAT_011f4288;
+extern Bnd g_defaultBound;
 struct AV
 {
     char pad[0x20];
@@ -1647,7 +1659,7 @@ struct AV
     }
     const Bnd& GetWB() const
     {
-        return m_pWorldBound ? *m_pWorldBound : DAT_011f4288;
+        return m_pWorldBound ? *m_pWorldBound : g_defaultBound;
     }
 };
 }
@@ -1659,10 +1671,11 @@ class Node2 : public AV
     AV** m_pBase;
     unsigned short m_usMax;
     unsigned short m_usSize;
-    void FUN_005467e0();
+    void CreateBoundIfNone();
     void UpdateWorldBoundFromChildren();
 };
 // @fnv 0x00a5e2d0
+// src: XBOX_RETAIL_PDB 0x00a5e2d0
 // pdb: NiNode::UpdateWorldBound | NiNode.obj | retail, vtable slot, high
 // pdb locals: pkChild, isize, i
 void Node2::UpdateWorldBoundFromChildren()
@@ -1676,7 +1689,7 @@ void Node2::UpdateWorldBoundFromChildren()
             AV* c = m_pBase[i];
             if (c && c->m_pWorldBound && c->m_pWorldBound->r != 0.0f)
             {
-                FUN_005467e0();
+                CreateBoundIfNone();
                 const Bnd& b = c->GetWB();
                 m_pWorldBound->Set(b.c, b.r);
                 i++;
@@ -1694,7 +1707,7 @@ void Node2::UpdateWorldBoundFromChildren()
     }
 }
 
-struct S_00a5eb20_Obj
+struct NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject
 {
     virtual void unk_dtor() throw();
     virtual void DeleteThis() throw();
@@ -1709,20 +1722,20 @@ struct S_00a5eb20_Obj
             DeleteThis();
     }
 };
-struct S_00a5eb20_Ptr
+struct NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Ptr
 {
-    S_00a5eb20_Obj* m_p;
-    S_00a5eb20_Ptr(S_00a5eb20_Obj* p) throw() : m_p(p)
+    NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject* m_p;
+    NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Ptr(NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject* p) throw() : m_p(p)
     {
         if (m_p)
             m_p->IncRefCount();
     }
-    ~S_00a5eb20_Ptr() throw()
+    ~NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Ptr() throw()
     {
         if (m_p)
             m_p->DecRefCount();
     }
-    S_00a5eb20_Ptr& operator=(const S_00a5eb20_Ptr& o) throw()
+    NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Ptr& operator=(const NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Ptr& o) throw()
     {
         if (m_p != o.m_p)
         {
@@ -1734,36 +1747,36 @@ struct S_00a5eb20_Ptr
         }
         return *this;
     }
-    bool operator==(const S_00a5eb20_Ptr& o) const throw()
+    bool operator==(const NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Ptr& o) const throw()
     {
         return m_p == o.m_p;
     }
 };
-struct S_00a5eb20_Arr
+struct NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Arr
 {
     int unk00;
-    S_00a5eb20_Ptr* m_pBase;
+    NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Ptr* m_pBase;
     unsigned short m_usMaxSize;
     unsigned short m_usESize;
     unsigned short m_usElementCount;
     unsigned short m_usGrowBy;
-    void FUN_0060bef0(unsigned int n);
-    void FUN_004b0310(unsigned int i, const S_00a5eb20_Ptr& e);
-    unsigned int NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_AddFirstEmpty(const S_00a5eb20_Ptr& element);
+    void SetSize(unsigned int n);
+    void SetAt(unsigned int i, const NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Ptr& e);
+    unsigned int NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_AddFirstEmpty(const NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Ptr& element);
 };
 // Adds a ref-counted pointer to the array: reuses the first null slot or appends, growing the array if needed, and returns its index or -1 for a null pointer.
 // @fnv 0x00a5eb20
-// src: XBOX_PDB 0x00a5eb20
+// src: XBOX_RETAIL_PDB 0x00a5eb20
 // pdb: NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >::AddFirstEmpty | BSPortalGraph.obj | retail, call graph, high
 // pdb params: element
 // pdb locals: i
-unsigned int S_00a5eb20_Arr::NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_AddFirstEmpty(const S_00a5eb20_Ptr& element)
+unsigned int NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Arr::NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_AddFirstEmpty(const NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Ptr& element)
 {
-    if (element == S_00a5eb20_Ptr(0))
+    if (element == NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Ptr(0))
         return (unsigned int)-1;
     for (unsigned short i = 0; i < m_usESize; ++i)
     {
-        if (m_pBase[i] == S_00a5eb20_Ptr(0))
+        if (m_pBase[i] == NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Ptr(0))
         {
             m_pBase[i] = element;
             ++m_usElementCount;
@@ -1772,8 +1785,8 @@ unsigned int S_00a5eb20_Arr::NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPoi
     }
     unsigned int index = m_usESize;
     if (index >= m_usMaxSize)
-        FUN_0060bef0(m_usGrowBy + index);
-    FUN_004b0310(index, element);
+        SetSize(m_usGrowBy + index);
+    SetAt(index, element);
     return index;
 }
 
@@ -1806,17 +1819,17 @@ struct NiEqAVObject
 };
 struct NiNodeEq : NiNode
 {
-    bool FUN_00a5a260(NiAVObject* pkObject);
+    bool NiAVObject_IsEqual(NiAVObject* pkObject);
     bool NiNode_IsEqual(NiAVObject* pkObject);
 };
 // @fnv 0x00a5e600
-// src: XBOX_PDB 0x00a5e600
+// src: XBOX_RETAIL_PDB 0x00a5e600
 // pdb: NiNode::IsEqual | NiNode.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkNode, uiCount0, uiCount1, i, pkChild1, pkChild0
 bool NiNodeEq::NiNode_IsEqual(NiAVObject* pkObject)
 {
-    if (!FUN_00a5a260(pkObject))
+    if (!NiAVObject_IsEqual(pkObject))
         return false;
 
     NiNodeEq* pkNode = (NiNodeEq*)pkObject;
@@ -1840,7 +1853,7 @@ bool NiNodeEq::NiNode_IsEqual(NiAVObject* pkObject)
     return true;
 }
 
-class FUN_00a59dc0_shell
+class NiGeometry_View
 {
   public:
     void SetBoundObject(void*);
@@ -1848,10 +1861,10 @@ class FUN_00a59dc0_shell
 };
 
 // @fnv 0x00a7fdb0
-// src: XBOX_PDB 0x00a7fdb0
+// src: XBOX_DEBUG_PDB 0x00a7fdb0
 // pdb: NiGeometry::SetBound | NiGeometry.obj | debug, upstream name already matches, high
 // pdb params: apBound
-void FUN_00a59dc0_shell::NiGeometry_SetBound(void* apBound)
+void NiGeometry_View::NiGeometry_SetBound(void* apBound)
 {
     SetBoundObject(apBound);
 }
@@ -1878,19 +1891,19 @@ class NodeA5E8
     unsigned short m_usMaxSize;
     unsigned short m_usSize;
 
-    void FUN_00a5a900(NiStream& kStream);
+    void SaveBinary(NiStream& kStream);
     void NiNode_SaveBinary(NiStream& kStream);
 };
 
 // Saves the node's size, child link IDs, and a terminating zero to the stream after calling the base save routine.
 // @fnv 0x00a5e880
-// src: XBOX_PDB 0x00a5e880
+// src: XBOX_RETAIL_PDB 0x00a5e880
 // pdb: NiNode::SaveBinary | NiNode.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiChildrenSize, iListSize, i, pkChild
 void NodeA5E8::NiNode_SaveBinary(NiStream& kStream)
 {
-    FUN_00a5a900(kStream);
+    SaveBinary(kStream);
     unsigned int ItemUpdateArray = m_usSize;
     SaveStreamValue(*kStream.GetBinaryStream(), ItemUpdateArray);
     for (unsigned int i = 0; i < ItemUpdateArray; i++)
@@ -1947,7 +1960,7 @@ struct SUNode
     void* unk0C;
     int unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
     unsigned int m_uFlags;
-    bool FUN_00a5a0e0();
+    bool HasAVTransformController();
     bool HasNodeWithNonZeroValue();
     void NiNode_SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpdateTransforms, bool& bRigid);
     bool GetSelectiveUpdateTransformsOverride() const
@@ -1994,13 +2007,13 @@ struct SUArray
 
 // Computes selective update flags from this node and child results, then stores them in this node's flag word.
 // @fnv 0x00a5e440
-// src: XBOX_PDB 0x00a5e440
+// src: XBOX_RETAIL_PDB 0x00a5e440
 // pdb: NiNode::SetSelectiveUpdateFlags | NiNode.obj | retail, upstream name already matches, high
 // pdb params: bSelectiveUpdate, bSelectiveUpdateTransforms, bRigid
 // pdb locals: bAnimatedTransform, bSelectiveUpdatePropertyControllers, ui, pkChild, bSelectiveUpdateTemp, bRigidTemp
 void SUNode::NiNode_SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpdateTransforms, bool& bRigid)
 {
-    bool bTransformControllers = FUN_00a5a0e0();
+    bool bTransformControllers = HasAVTransformController();
     if (!bSelectiveUpdateTransforms)
         bSelectiveUpdateTransforms = bTransformControllers || GetSelectiveUpdateTransformsOverride();
     bSelectiveUpdate = bSelectiveUpdateTransforms;
@@ -2033,7 +2046,7 @@ void SUNode::NiNode_SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelect
         bRigid = false;
 }
 
-namespace fnv_00a5e690 {
+namespace fnv_DetachChildAt {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* p);
 
@@ -2049,13 +2062,13 @@ struct NiRefA
     unsigned int m_i18;
 };
 
-struct S00a5e690_sub
+struct NiNode_sub
 {
     unsigned int m_u00;
-    void __declspec(noinline) FUN_00869260(NiRefA*& out, unsigned int index);
+    void __declspec(noinline) RemoveAt(NiRefA*& out, unsigned int index);
 };
 
-struct S00a5e690_Obj
+struct DetachChildAt_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -2096,7 +2109,7 @@ struct S00a5e690_Obj
     unsigned int unk90;
     unsigned int unk94;
     unsigned int unk98;
-    S00a5e690_sub m_sub;
+    NiNode_sub m_sub;
     NiRefA** m_children;
     unsigned short m_unkA4;
     unsigned short m_usEffectiveSize;
@@ -2104,17 +2117,18 @@ struct S00a5e690_Obj
     void GetChild(unsigned int i, NiRefA** aspAVObject);
 };
 
-void S00a5e690_sub::FUN_00869260(NiRefA*& out, unsigned int index)
+void NiNode_sub::RemoveAt(NiRefA*& out, unsigned int index)
 {
     out = reinterpret_cast<NiRefA*>(index);
 }
 
 // Returns the child at index via out, releasing the previous value and any temporary reference.
 // @fnv 0x00a5e690
+// src: XBOX_RETAIL_PDB 0x00a5e690
 // pdb: NiNode::DetachChildAt | NiNode.obj | retail, vtable slot, high
 // pdb params: i
 // pdb locals: spobject
-void S00a5e690_Obj::GetChild(unsigned int i, NiRefA** aspAVObject)
+void DetachChildAt_Class::GetChild(unsigned int i, NiRefA** aspAVObject)
 {
     if (i < m_usEffectiveSize)
     {
@@ -2126,7 +2140,7 @@ void S00a5e690_Obj::GetChild(unsigned int i, NiRefA** aspAVObject)
             incFn(&n->m_uiRefCount);
             n->m_i18 = 0;
             NiRefA*& slot = reinterpret_cast<NiRefA*&>(i);
-            m_sub.FUN_00869260(slot, iIndex);
+            m_sub.RemoveAt(slot, iIndex);
             NiRefA* r = slot;
             if (r != 0)
             {
@@ -2163,9 +2177,9 @@ void S00a5e690_Obj::GetChild(unsigned int i, NiRefA** aspAVObject)
         }
     }
 }
-}  // namespace fnv_00a5e690
+}  // namespace fnv_DetachChildAt
 
-namespace fnv_00a5e780 {
+namespace fnv_DetachChild_00a5e780 {
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct RefObj
@@ -2269,7 +2283,7 @@ struct ChildArray
     {
         return m_pBase[i];
     }
-    RawPtr FUN_00869260(unsigned int i) throw();
+    RawPtr RemoveAt(unsigned int i) throw();
 };
 struct NodeStandIn
 {
@@ -2280,14 +2294,14 @@ struct NodeStandIn
     unsigned int unk64, unk68, unk6c, unk70, unk74, unk78, unk7c, unk80;
     unsigned int unk84, unk88, unk8c, unk90, unk94, unk98;
     ChildArray m_kChildList;
-    void NiNode_DetachChild_00a5e780(RefObj* pkChild, RefPtr& pChild);
+    void DetachChild(RefObj* pkChild, RefPtr& pChild);
 };
 // @fnv 0x00a5e780
-// src: XBOX_PDB 0x00a5e780
+// src: XBOX_DEBUG_PDB 0x00a5e780
 // pdb: NiNode::DetachChild | NiNode.obj | debug, vtable slot, medium
 // pdb params: pkChild, aspAVObject
 // pdb locals: i, spChild
-void NodeStandIn::NiNode_DetachChild_00a5e780(RefObj* pkChild, RefPtr& spRemovedChild)
+void NodeStandIn::DetachChild(RefObj* pkChild, RefPtr& spRemovedChild)
 {
     for (unsigned int i = 0; i < m_kChildList.GetSize(); i++)
     {
@@ -2295,16 +2309,16 @@ void NodeStandIn::NiNode_DetachChild_00a5e780(RefObj* pkChild, RefPtr& spRemoved
         if (spChild && spChild == pkChild)
         {
             spChild->m_pParentNode = 0;
-            m_kChildList.FUN_00869260(i);
+            m_kChildList.RemoveAt(i);
             spRemovedChild = spChild;
             return;
         }
     }
     spRemovedChild = 0;
 }
-}  // namespace fnv_00a5e780
+}  // namespace fnv_DetachChild_00a5e780
 
-namespace sa5e9d0 {
+namespace NiNode_View {
 
 struct Object;
 
@@ -2312,7 +2326,7 @@ struct Object;
 
 struct ObjectArray
 {
-    void FUN_0060bef0(unsigned int uiSize);
+    void SetSize(unsigned int uiSize);
 };
 
 class Node
@@ -2428,6 +2442,7 @@ class Node
 
 // Reads the child object count and objects from pkStream, then reads and discards uiEffects objects based on m_uiFileVersion.
 // @fnv 0x00a5e9d0
+// src: XBOX_RETAIL_PDB 0x00a5e9d0
 // pdb: NiNode::LinkObject | NiNode.obj | retail, vtable slot, high
 // pdb params: kStream
 // pdb locals: uiSize, i, pkChild
@@ -2437,7 +2452,7 @@ void Node::ReadChildListFromStream(NiStream* kStream)
     unsigned int ItemUpdateArray = kStream->GetLinkID();
     if (ItemUpdateArray)
     {
-        m_kChildList.FUN_0060bef0(ItemUpdateArray);
+        m_kChildList.SetSize(ItemUpdateArray);
         for (unsigned int i = 0; i < ItemUpdateArray; i++)
         {
             Object* pkChild = reinterpret_cast<Object*>(kStream->GetLoadedObject());
@@ -2459,7 +2474,7 @@ void Node::ReadChildListFromStream(NiStream* kStream)
 
 }
 
-namespace fnv_00a5ed10 {
+namespace fnv_AttachChild {
 struct HeldChild;
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -2496,15 +2511,15 @@ struct ChildArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0060bef0(unsigned int uiSize) throw();
-    void FUN_004b0310(unsigned int uiIndex, const HeldChild& element) throw();
+    void SetSize(unsigned int uiSize) throw();
+    void SetAt(unsigned int uiIndex, const HeldChild& element) throw();
     void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_AddFirstEmpty(const HeldChild& element) throw();
     void Add(const HeldChild& element) throw()
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0060bef0(uiIndex + m_usGrowBy);
-        FUN_004b0310(uiIndex, element);
+            SetSize(uiIndex + m_usGrowBy);
+        SetAt(uiIndex, element);
     }
 };
 
@@ -2577,7 +2592,7 @@ struct HeldChild
     }
 };
 
-__declspec(noinline) void ChildArray::FUN_004b0310(unsigned int uiIndex, const HeldChild& element) throw()
+__declspec(noinline) void ChildArray::SetAt(unsigned int uiIndex, const HeldChild& element) throw()
 {
     if (uiIndex >= m_usSize)
     {
@@ -2629,7 +2644,7 @@ __declspec(noinline) void ChildArray::NiTArray_NiPointer_NiAVObject_NiTNewInterf
 
 // Adds pkChild to m_kChildList, placing it in the first available slot if firstAvailable is true, otherwise appending it.
 // @fnv 0x00a5ed10
-// src: XBOX_PDB 0x00a5ed10
+// src: XBOX_RETAIL_PDB 0x00a5ed10
 // pdb: NiNode::AttachChild | NiNode.obj | retail, upstream name already matches, high
 // pdb params: pkChild, bFirstAvail
 void ChildNode::NiNode_AttachChild(ChildObj* pkChild, bool bFirstAvail)
@@ -2649,4 +2664,4 @@ void ChildNode::NiNode_AttachChild(ChildObj* pkChild, bool bFirstAvail)
         pkChild->DecRefCount();
     }
 }
-}  // namespace fnv_00a5ed10
+}  // namespace fnv_AttachChild

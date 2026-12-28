@@ -6,7 +6,7 @@
 // The original reduced SIMD lane declaration preserves VC9 RTM alias analysis;
 // the additional integer lane views in xmmintrin.h change this function's code.
 #define _INCLUDED_MM2
-// Exe 0x00e36700 FUN_00e36700: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e36700 calcAabbOfWheel: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -42,7 +42,7 @@ inline void hkVector4::set(float x, float y, float z, float w)
     *reinterpret_cast<LocalM128*>(this) = _mm_setr_ps(x, y, z, w);
 }
 
-void __cdecl hkAabbUtil_calcAabb_00d26230(int transform, int extents, int center, float tolerance, int output);
+void __cdecl hkAabbUtil_calcAabb(int transform, int extents, int center, float tolerance, int output);
 
 // The shared collide class supplies the layout; this unit's bounds method is
 // declared here because the shared header does not yet declare that method.
@@ -53,7 +53,7 @@ public:
 };
 
 // @fnv 0x00e36700
-// src: XBOX_PDB 0x00e36700
+// src: XBOX_RETAIL_PDB 0x00e36700
 // pdb: hkpVehicleLinearCastWheelCollide::calcAabbOfWheel | hkpVehicleLinearCastWheelCollide.obj | retail, upstream name already matches, high
 // pdb params: vehicle, wheelNum, aabbOut
 // pdb locals: halfExtents, center
@@ -72,6 +72,6 @@ void __thiscall WheelBoundsCalculator::hkpVehicleLinearCastWheelCollide_calcAabb
     center.set(0.0f, -halfHeight, 0.0f, 0.0f);
 
     int transform = reinterpret_cast<int>(&m_wheelStates.m_data[index].m_kMotionTransform);
-    hkAabbUtil_calcAabb_00d26230(transform, reinterpret_cast<int>(&extents), reinterpret_cast<int>(&center), zero,
+    hkAabbUtil_calcAabb(transform, reinterpret_cast<int>(&extents), reinterpret_cast<int>(&center), zero,
                  reinterpret_cast<int>(&aabbOut));
 }

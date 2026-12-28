@@ -15,6 +15,7 @@ inline unsigned int* ComponentSize(const unsigned int& size)
 
 // Reads the control point count and compact control point count from the stream, allocating and reading the corresponding float and short arrays.
 // @fnv 0x00a52870
+// src: XBOX_RETAIL_PDB 0x00a52870
 // pdb: NiBSplineData::LoadBinary | NiBSplineData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiBSplineData::LoadBinary(NiStream& kStream)
@@ -26,7 +27,7 @@ void NiBSplineData::LoadBinary(NiStream& kStream)
     pStream->m_uiAbsoluteCurrentPos += pStream->m_pfnRead(pStream, puiControlPointCount, 4, ComponentSize(4), 1);
     if (*puiControlPointCount)
     {
-        float* pfControlPoints = (float*)_NiMalloc_00aa1070(*puiControlPointCount * 4);
+        float* pfControlPoints = (float*)NiMalloc_00aa1070(*puiControlPointCount * 4);
         unsigned int controlPointBytes = *puiControlPointCount * 4;
         m_pafControlPoints = pfControlPoints;
         pStream = kStream.m_pkIstr;
@@ -39,7 +40,7 @@ void NiBSplineData::LoadBinary(NiStream& kStream)
     pStream->m_uiAbsoluteCurrentPos += pStream->m_pfnRead(pStream, puiControlPointCount, 4, ComponentSize(4), 1);
     if (*puiControlPointCount)
     {
-        short* psCompactControlPoints = (short*)_NiMalloc_00aa1070(*puiControlPointCount * 2);
+        short* psCompactControlPoints = (short*)NiMalloc_00aa1070(*puiControlPointCount * 2);
         unsigned int compactControlPointBytes = *puiControlPointCount * 2;
         m_pasCompactControlPoints = psCompactControlPoints;
         pStream = kStream.m_pkIstr;
@@ -82,21 +83,22 @@ void NiBSplineData::CalculateSplineValue(float time, float* value, unsigned int 
     }
 }
 
-extern int DAT_01099e54;
+extern int NiBSplineData_vtable;
 void __cdecl _NiFreeAlias(void*);
-void __fastcall FUN_00a5d3d0(void*);
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __fastcall NiRefObject_Class_00a5d3d0(void*);
+void __cdecl _delete_00aa1460(void*, unsigned int);
 
 // @fnv 0x00a52510
-void* __fastcall FUN_00a52510(void** pThis, int, unsigned int flags)
+// src: EXE 0x00a52510
+void* __fastcall ScalarDeletingDestructor(void** pThis, int, unsigned int flags)
 {
-    *pThis = &DAT_01099e54;
+    *pThis = &NiBSplineData_vtable;
     _NiFreeAlias(pThis[2]);
     _NiFreeAlias(pThis[3]);
-    FUN_00a5d3d0(pThis);
+    NiRefObject_Class_00a5d3d0(pThis);
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x18);
+        _delete_00aa1460(pThis, 0x18);
     }
     return pThis;
 }
@@ -128,6 +130,7 @@ inline void NiBinaryStream::BinaryWrite(const void* buffer, unsigned int totalBy
 
 // Saves the base spline data, then writes the control point count and array, followed by the compact control points.
 // @fnv 0x00a52950
+// src: XBOX_RETAIL_PDB 0x00a52950
 // pdb: NiBSplineData::SaveBinary | NiBSplineData.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void __fastcall SaveSplineControlPoints(NiBSplineData* self, int, NiStream& stream)
@@ -148,8 +151,8 @@ void __fastcall SaveSplineControlPoints(NiBSplineData* self, int, NiStream& stre
 }
 
 extern void* NiBSplineData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4034 (old: g_011f4034)
-extern const char str_01099f08[];
-extern const char str_01099ee8[];
+extern const char str_MUiControlPointCount[];
+extern const char str_MUiCompactControlPointCount[];
 
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* pv);
 void* __cdecl NiGetViewerString_00a7d510(const char* pcName, unsigned int uiValue);
@@ -162,11 +165,12 @@ struct ArrayArg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int uiNewEnd);
-    void FUN_0096ae90(unsigned int uiPos, void* pvData);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int uiNewEnd);
+    void SetAt_0096ae90(unsigned int uiPos, void* pvData);
 };
 
 // @fnv 0x00a52a20
+// src: XBOX_RETAIL_PDB 0x00a52a20
 // pdb: NiBSplineData::GetViewerStrings | NiBSplineData.obj | retail, string-set bridge, high
 // pdb params: pStrings
 void __fastcall GetSplineViewerStrings(NiBSplineData* self, int, ArrayArg& kStream)
@@ -177,27 +181,27 @@ void __fastcall GetSplineViewerStrings(NiBSplineData* self, int, ArrayArg& kStre
         unsigned int uiPos = kStream.m_0a;
         if (uiPos >= kStream.m_08)
         {
-            kStream.FUN_0096ad30(uiPos + kStream.m_0e);
+            kStream.NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiPos + kStream.m_0e);
         }
-        kStream.FUN_0096ae90(uiPos, &p);
+        kStream.SetAt_0096ae90(uiPos, &p);
     }
     {
-        void* q = NiGetViewerString_00a7d510(str_01099f08, self->m_uiControlPointCount);
+        void* q = NiGetViewerString_00a7d510(str_MUiControlPointCount, self->m_uiControlPointCount);
         unsigned int uiPos = kStream.m_0a;
         if (uiPos >= kStream.m_08)
         {
-            kStream.FUN_0096ad30(uiPos + kStream.m_0e);
+            kStream.NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiPos + kStream.m_0e);
         }
-        kStream.FUN_0096ae90(uiPos, &q);
+        kStream.SetAt_0096ae90(uiPos, &q);
     }
     {
-        void* r = NiGetViewerString_00a7d510(str_01099ee8, self->m_uiCompactControlPointCount);
+        void* r = NiGetViewerString_00a7d510(str_MUiCompactControlPointCount, self->m_uiCompactControlPointCount);
         unsigned int uiPos = kStream.m_0a;
         if (uiPos >= kStream.m_08)
         {
-            kStream.FUN_0096ad30(uiPos + kStream.m_0e);
+            kStream.NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiPos + kStream.m_0e);
         }
-        kStream.FUN_0096ae90(uiPos, &r);
+        kStream.SetAt_0096ae90(uiPos, &r);
     }
 }
 

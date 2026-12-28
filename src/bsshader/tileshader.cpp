@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define DestroyIfFlagged DestroyIfFlagged_fnv_00bcae60
+#define DestroyIfFlagged DestroyIfFlagged_fnv
 
 #define FNV64_NIPOINTER_COMPARE_DECLS
 #include "../../include/NiPointer.h"
@@ -68,9 +68,9 @@ void TileShader::UpdateMaterial(const NiPropertyState* state)
 
 class NiGPUProgram;
 
-extern NiGPUProgram* DAT_012021e0;
-extern NiGPUProgram* DAT_012021e4;
-extern int DAT_0126f74c;
+extern NiGPUProgram* g_spDecalShaderDeclaration;
+extern NiGPUProgram* g_spSkinnedDecalShaderDeclaration;
+extern int g_pCurrentShaderObject_0126f74c;
 
 // @fnv 0x00bcb180
 // pdb: TileShader::ClearPassStages | TileShader.obj | debug, object-file run extension, low
@@ -80,30 +80,30 @@ void __fastcall SelectGPUProgram(char* this_ptr, int, int arg)
     switch (arg)
     {
     case 0x24c:
-        DAT_0126f74c = *(int*)(this_ptr + 0x6c);
-        *(NiPointer<NiGPUProgram>*)(this_ptr + 0x28) = DAT_012021e0;
+        g_pCurrentShaderObject_0126f74c = *(int*)(this_ptr + 0x6c);
+        *(NiPointer<NiGPUProgram>*)(this_ptr + 0x28) = g_spDecalShaderDeclaration;
         break;
     case 0x24d:
-        DAT_0126f74c = *(int*)(this_ptr + 0x70);
-        *(NiPointer<NiGPUProgram>*)(this_ptr + 0x28) = DAT_012021e4;
+        g_pCurrentShaderObject_0126f74c = *(int*)(this_ptr + 0x70);
+        *(NiPointer<NiGPUProgram>*)(this_ptr + 0x28) = g_spSkinnedDecalShaderDeclaration;
         break;
     }
 }
 
-extern int DAT_0126f74c;
+extern int g_pCurrentShaderObject_0126f74c;
 
-struct FUN_00bca500_shell
+struct InitPass_Class
 {
     void __thiscall TileShader_InitPass(void* auiCurrentPass);
 };
 
 // @fnv 0x00bca500
-// src: XBOX_PDB 0x00bca500
+// src: XBOX_DEBUG_PDB 0x00bca500
 // pdb: TileShader::InitPass | TileShader.obj | debug, upstream name already matches, high
 // pdb params: auiCurrentPass
-void __thiscall FUN_00bca500_shell::TileShader_InitPass(void* auiCurrentPass)
+void __thiscall InitPass_Class::TileShader_InitPass(void* auiCurrentPass)
 {
-    DAT_0126f74c = *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x6c);
+    g_pCurrentShaderObject_0126f74c = *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x6c);
 }
 
 extern "C" void* TileShader_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012021b8 (old: g_012021b8)
@@ -141,7 +141,7 @@ void __fastcall SetFlagState(void* thisptr, int, int a3)
 
 
 
-// Calls UnkA0 on each non-null vertex shader when unk28 is set, then Unk88 on each non-null pixel shader, and finally calls FUN_00be08b0.
+// Calls UnkA0 on each non-null vertex shader when unk28 is set, then Unk88 on each non-null pixel shader, and finally calls NiDX9FragmentShader_RecreateRendererData.
 // @fnv 0x00bca070
 // pdb: TileShader::RecreateRendererData | TileShader.obj | retail, object-file run extension, low
 // pdb locals: i
@@ -169,21 +169,21 @@ void TileShader::RebuildPrograms()
 void __cdecl _delete(void*, unsigned int);
 struct X
 {
-    void __thiscall FUN_00bca510();
+    void __thiscall TileShader_View();
     void* __thiscall DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_00bca510, then if bit 0 of a1 is set frees this with _delete and returns this.
+// Calls TileShader_View, then if bit 0 of a1 is set frees this with _delete and returns this.
 // @fnv 0x00bcae60
 // pdb: TileShader::`scalar deleting destructor' | TileShader.obj | retail, object-file gap fill, high
 void* __thiscall X::DestroyIfFlagged(unsigned int auiFlags)
 {
-    FUN_00bca510();
+    TileShader_View();
     if (auiFlags & 1)
         _delete(this, 0x90);
     return this;
 }
 
-namespace fnv_00bcaca0 {
+namespace fnv_TileShader {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
@@ -203,20 +203,20 @@ struct RefObj
     }
 };
 
-// Unit-local view of NiPointer for 0x00bcaca0 (namespace fnv_00bcaca0): built on the shared NiPointer, that code does not compile or does not match.
-template <class T> class NiPointer_00bcaca0
+// Unit-local view of NiPointer for 0x00bcaca0 (namespace fnv_TileShader): built on the shared NiPointer, that code does not compile or does not match.
+template <class T> class TileShader_NiPointer
 {
   public:
-    NiPointer_00bcaca0()
+    TileShader_NiPointer()
     {
         m_pObject = 0;
     }
-    ~NiPointer_00bcaca0()
+    ~TileShader_NiPointer()
     {
         if (m_pObject)
             ((RefObj*)m_pObject)->DecRefCount();
     }
-    NiPointer_00bcaca0& operator=(T* pObject)
+    TileShader_NiPointer& operator=(T* pObject)
     {
         if (m_pObject != pObject)
         {
@@ -233,37 +233,38 @@ template <class T> class NiPointer_00bcaca0
 
 
 
-extern NiColorA DAT_01202188;
-extern NiColorA DAT_012021a8;
+extern NiColorA g_kTileTintColor;
+extern NiColorA g_fInverseGamma;
 
 
 
-struct FUN_00bcaca0 : public BSShader
+struct TileShader_Class : public BSShader
 {
-    NiPointer_00bcaca0<NiD3DPass> m_spPass[1];
-    NiPointer_00bcaca0<NiD3DPixelShader> m_spPS1[3];
-    NiPointer_00bcaca0<NiD3DPixelShader> m_spPS2[3];
-    NiPointer_00bcaca0<NiD3DVertexShader> m_sp88;
-    NiPointer_00bcaca0<NiD3DVertexShader> m_sp8c;
-    FUN_00bcaca0(NiD3DVertexShader* apShaderDecl, NiD3DVertexShader* apShaderDeclVC);
-    virtual ~FUN_00bcaca0();
+    TileShader_NiPointer<NiD3DPass> m_spPass[1];
+    TileShader_NiPointer<NiD3DPixelShader> m_spPS1[3];
+    TileShader_NiPointer<NiD3DPixelShader> m_spPS2[3];
+    TileShader_NiPointer<NiD3DVertexShader> m_sp88;
+    TileShader_NiPointer<NiD3DVertexShader> m_sp8c;
+    TileShader_Class(NiD3DVertexShader* apShaderDecl, NiD3DVertexShader* apShaderDeclVC);
+    virtual ~TileShader_Class();
 };
 
 // @fnv 0x00bcaca0
+// src: XBOX_RETAIL_PDB 0x00bcaca0
 // pdb: TileShader::TileShader | TileShader.obj | retail, call graph, high
 // pdb params: apShaderDecl, apShaderDeclVC
-FUN_00bcaca0::FUN_00bcaca0(NiD3DVertexShader* apShaderDecl, NiD3DVertexShader* apShaderDeclVC)
+TileShader_Class::TileShader_Class(NiD3DVertexShader* apShaderDecl, NiD3DVertexShader* apShaderDeclVC)
 {
     bFirstPass = true;
     iShaderType = 0x14;
     m_sp88 = apShaderDecl;
     m_sp8c = apShaderDeclVC;
-    DAT_01202188 = NiColorA(1.0f, 1.0f, 1.0f, 1.0f);
-    DAT_012021a8 = NiColorA(1.0f, 1.0f, 1.0f, 1.0f);
+    g_kTileTintColor = NiColorA(1.0f, 1.0f, 1.0f, 1.0f);
+    g_fInverseGamma = NiColorA(1.0f, 1.0f, 1.0f, 1.0f);
 }
-}  // namespace fnv_00bcaca0
+}  // namespace fnv_TileShader
 
-struct FUN_00bcaff0_shell : public TileShader
+struct CreateConstantMaps_Class : public TileShader
 {
     void TileShader_CreateConstantMaps();
 };
@@ -287,27 +288,27 @@ struct TileShaderLayout
     NiPointer<NiD3DShaderConstantMap> m_spSecondShaderConstantMap;
     NiPointer<NiD3DShaderConstantMap> m_spFirstShaderConstantMap;
 };
-extern float DAT_01202188[4];
-extern float DAT_01202198[4];
+extern float g_kTileTintColor[4];
+extern float g_afTileTexScroll_0[4];
 
 // Lazily creates the two NiD3DShaderConstantMap objects and adds the tintcolor, WorldViewProjTranspose and TexScroll entries.
 // @fnv 0x00bcaff0
 // src: XBOX_RETAIL_PDB 0x00bcaff0
 // pdb: TileShader::CreateConstantMaps | TileShader.obj | retail, string-set bridge, high
 // pdb locals: uiConstantPoint4Flags, uiDefinedMatrixFlags
-void FUN_00bcaff0_shell::TileShader_CreateConstantMaps()
+void CreateConstantMaps_Class::TileShader_CreateConstantMaps()
 {
     TileShaderLayout* p = (TileShaderLayout*)this;
     if (p->m_spSecondShaderConstantMap == 0)
     {
         p->m_spSecondShaderConstantMap = new NiD3DShaderConstantMap(p->m_pOwnerShader, 2);
-        p->m_spSecondShaderConstantMap->SetConstant("tintcolor", 0x10000007, 0, 0, 1, "", 0x10, 4, DAT_01202188, false);
+        p->m_spSecondShaderConstantMap->SetConstant("tintcolor", 0x10000007, 0, 0, 1, "", 0x10, 4, g_kTileTintColor, false);
     }
     if (p->m_spFirstShaderConstantMap == 0)
     {
         p->m_spFirstShaderConstantMap = new NiD3DShaderConstantMap(p->m_pOwnerShader, 0);
         p->m_spFirstShaderConstantMap->SetConstant("WorldViewProjTranspose", 0x20000009, 0, 0, 4, 0, 0, 0, 0, false);
-        p->m_spFirstShaderConstantMap->SetConstant("TexScroll", 0x10000007, 0, 4, 1, "", 0x10, 4, DAT_01202198, false);
+        p->m_spFirstShaderConstantMap->SetConstant("TexScroll", 0x10000007, 0, 4, 1, "", 0x10, 4, g_afTileTexScroll_0, false);
     }
 }
 
@@ -315,10 +316,10 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volati
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 #include "../../include/_D3DXMACRO.h"
 
-struct VSPtr_bca0d0
+struct TileShader_VSPtr
 {
     NiD3DVertexShader* m_pObject;
-    VSPtr_bca0d0& operator=(NiD3DVertexShader* pObject)
+    TileShader_VSPtr& operator=(NiD3DVertexShader* pObject)
     {
         if (m_pObject != pObject)
         {
@@ -335,24 +336,24 @@ struct VSPtr_bca0d0
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 extern const char $SG3295[];
 void* _fnv_zlib_memset(void*, int, unsigned int);
-struct TileShaderDef_bca0d0
+struct TileShader_TileShaderDef
 {
     const char* pFile;
     _D3DXMACRO kMacros[9];
 };
-struct FUN_00bca0d0_shell : BSShader
+struct LoadVertexShaders_Class : BSShader
 {
     unsigned int unk6C;
-    VSPtr_bca0d0 m_spVertexShaders[3];
+    TileShader_VSPtr m_spVertexShaders[3];
     void TileShader_LoadVertexShaders();
 };
 // @fnv 0x00bca0d0
 // src: XBOX_RETAIL_PDB 0x00bca0d0
 // pdb: TileShader::LoadVertexShaders | TileShader.obj | retail, string-set bridge, high
 // pdb locals: pvs1Shader, ptempFName, pcacheFName, i
-void FUN_00bca0d0_shell::TileShader_LoadVertexShaders()
+void LoadVertexShaders_Class::TileShader_LoadVertexShaders()
 {
-    TileShaderDef_bca0d0 kDefs[3];
+    TileShader_TileShaderDef kDefs[3];
     kDefs[0].pFile = "tile\\tile.v.hlsl";
     kDefs[0].kMacros[0].Name = 0;
     _fnv_zlib_memset(&kDefs[0].kMacros[0].Definition, 0, 0x44);
@@ -380,16 +381,16 @@ void FUN_00bca0d0_shell::TileShader_LoadVertexShaders()
 }
 
 
-struct FUN_00bca6c0_shell : NiShader
+struct Initialize_Class : NiShader
 {
     bool TileShader_Initialize();
 };
 // Calls NiShader::Initialize, then releases three pairs of reference-counted objects and a NiD3DPass, clearing each pointer and returning true.
 // @fnv 0x00bca6c0
-// src: XBOX_PDB 0x00bca6c0
+// src: XBOX_RETAIL_PDB 0x00bca6c0
 // pdb: TileShader::Initialize | TileShader.obj | retail, upstream name already matches, high
 // pdb locals: i
-bool FUN_00bca6c0_shell::TileShader_Initialize()
+bool Initialize_Class::TileShader_Initialize()
 {
     NiShader::Initialize();
     for (int i = 0; i < 3; ++i)
@@ -422,7 +423,7 @@ bool FUN_00bca6c0_shell::TileShader_Initialize()
     return true;
 }
 
-extern void* DAT_011f9508;
+extern void* g_pkRenderer_011f9508;
 
 struct A51BF0Base
 {
@@ -481,9 +482,9 @@ struct NiD3DVertexDeclaration
     virtual void vfn_0b4();
 };
 
-struct FUN_00bcaca0 : A51BF0Base
+struct TileShader_Class : A51BF0Base
 {
-    FUN_00bcaca0(NiD3DVertexDeclaration*, NiD3DVertexDeclaration*);
+    TileShader_Class(NiD3DVertexDeclaration*, NiD3DVertexDeclaration*);
 
     virtual void v00();
     virtual void v01();
@@ -574,13 +575,13 @@ struct FUN_00bcaca0 : A51BF0Base
 };
 
 // @fnv 0x00bcae90
-// src: XBOX_PDB 0x00bcae90
+// src: XBOX_RETAIL_PDB 0x00bcae90
 // pdb: TileShader::CreateShader | TileShader.obj | retail, upstream name already matches, high
 // pdb locals: spShaderDeclVC, spShaderDecl, pshader
-FUN_00bcaca0* TileShader_CreateShader()
+TileShader_Class* TileShader_CreateShader()
 {
-    NiD3DVertexDeclaration* pFirstObject = NiD3DVertexDeclaration::Create(DAT_011f9508, 2, 1);
-    NiD3DVertexDeclaration* pSecondObject = NiD3DVertexDeclaration::Create(DAT_011f9508, 3, 1);
+    NiD3DVertexDeclaration* pFirstObject = NiD3DVertexDeclaration::Create(g_pkRenderer_011f9508, 2, 1);
+    NiD3DVertexDeclaration* pSecondObject = NiD3DVertexDeclaration::Create(g_pkRenderer_011f9508, 3, 1);
 
     pFirstObject->vfn_08c(0, 0, 0, 2, 0);
     pFirstObject->vfn_08c(1, 0, 5, 1, 0);
@@ -591,7 +592,7 @@ FUN_00bcaca0* TileShader_CreateShader()
     pSecondObject->vfn_08c(2, 0, 4, 3, 0);
     pSecondObject->vfn_0b4();
 
-    FUN_00bcaca0* pshader = new FUN_00bcaca0(pFirstObject, pSecondObject);
+    TileShader_Class* pshader = new TileShader_Class(pFirstObject, pSecondObject);
 
     pshader->vfn_04c();
     pshader->vfn_13c();
@@ -603,11 +604,11 @@ FUN_00bcaca0* TileShader_CreateShader()
     return pshader;
 }
 
-extern unsigned int DAT_011ffce8;
-extern unsigned long DAT_011ff9d8[];
-extern void* DAT_011f9508;
+extern unsigned int g_uiShaderBufferTableIndex;
+extern unsigned long g_aiB7DE0PushCounts_011ff9d8[];
+extern void* g_pkRenderer_011f9508;
 
-// If the counter at DAT_011ff9d8[idx] is zero, sets render state 0xAE through NiDX9Renderer::pRenderState, then adds a2 to the counter.
+// If the counter at g_aiB7DE0PushCounts_011ff9d8[idx] is zero, sets render state 0xAE through NiDX9Renderer::pRenderState, then adds a2 to the counter.
 // @fnv 0x00b984f0
 // pdb: BSRenderState::SetScissorRect | BSRenderState_Xenon.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSRenderState::SetScissorEnable
@@ -615,16 +616,16 @@ extern void* DAT_011f9508;
 // pdb locals: prenderer, ScissorRect
 void AddToCounterIfIdle(unsigned int uiValue, unsigned int uiIncrement)
 {
-    unsigned int idx = DAT_011ffce8;
-    if (DAT_011ff9d8[idx] == 0)
+    unsigned int idx = g_uiShaderBufferTableIndex;
+    if (g_aiB7DE0PushCounts_011ff9d8[idx] == 0)
     {
-        NiDX9Renderer* pR = (NiDX9Renderer*)DAT_011f9508;
+        NiDX9Renderer* pR = (NiDX9Renderer*)g_pkRenderer_011f9508;
         NiDX9RenderState* p = pR->pRenderState;
         // The shared render-state header has slot 26, but does not yet declare its four arguments.
         typedef void (__thiscall *SetRenderState)(NiDX9RenderState*, unsigned int, unsigned int, unsigned int, unsigned int);
         ((SetRenderState)(*(void***)p)[26])(p, 0xae, uiValue & 0xFF, 0, 0);
     }
-    DAT_011ff9d8[idx] += uiIncrement;
+    g_aiB7DE0PushCounts_011ff9d8[idx] += uiIncrement;
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -633,10 +634,10 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 
 
-struct PSPtr_bca240
+struct TileShader_PSPtr
 {
     NiD3DPixelShader* m_pObject;
-    PSPtr_bca240& operator=(NiD3DPixelShader* pObject)
+    TileShader_PSPtr& operator=(NiD3DPixelShader* pObject)
     {
         if (m_pObject != pObject)
         {
@@ -652,19 +653,19 @@ struct PSPtr_bca240
 
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 
-struct TileShaderDef_bca240
+struct LoadPixelShaders_TileShaderDef
 {
     const char* pFile;
     _D3DXMACRO kMacros[9];
 };
 
-struct FUN_00bca240_shell : BSShader
+struct LoadPixelShaders_Class : BSShader
 {
     unsigned int unk6C;
     unsigned int unk70;
     unsigned int unk74;
     unsigned int unk78;
-    PSPtr_bca240 m_spPixelShaders[3];
+    TileShader_PSPtr m_spPixelShaders[3];
     void TileShader_LoadPixelShaders();
 };
 
@@ -673,9 +674,9 @@ struct FUN_00bca240_shell : BSShader
 // src: XBOX_RETAIL_PDB 0x00bca240
 // pdb: TileShader::LoadPixelShaders | TileShader.obj | retail, string-set bridge, high
 // pdb locals: ptempFName, ptarget, pcacheFName, i, pps1Shader
-void FUN_00bca240_shell::TileShader_LoadPixelShaders()
+void LoadPixelShaders_Class::TileShader_LoadPixelShaders()
 {
-    TileShaderDef_bca240 kDefs[3];
+    LoadPixelShaders_TileShaderDef kDefs[3];
     kDefs[0].pFile = "tile\\tile.p.hlsl";
     kDefs[0].kMacros[0].Name = 0;
     _fnv_zlib_memset(&kDefs[0].kMacros[0].Definition, 0, 0x44);
@@ -714,10 +715,10 @@ struct RefObject
             DeleteThis();
     }
 };
-struct FUN_00b66f20
+struct Release_Class
 {
     RefObject* object;
-    ~FUN_00b66f20()
+    ~Release_Class()
     {
         if (object)
             object->Dec();
@@ -732,10 +733,10 @@ struct FUN_00b66f20
     }
 };
 
-struct FUN_00b79930
+struct NiD3DPass_ReleasePassReference_Class
 {
     NiD3DPass* object;
-    ~FUN_00b79930()
+    ~NiD3DPass_ReleasePassReference_Class()
     {
         if (object)
             ReleasePassReference(object);
@@ -750,20 +751,21 @@ struct FUN_00b79930
     }
 };
 
-struct FUN_00bca510 : BSShader
+struct TileShader_View : BSShader
 {
-    FUN_00b79930 pass[1];
-    FUN_00b66f20 vertex[3];
-    FUN_00b66f20 pixel[3];
-    FUN_00b66f20 other88;
-    FUN_00b66f20 other8c;
-    virtual ~FUN_00bca510();
+    NiD3DPass_ReleasePassReference_Class pass[1];
+    Release_Class vertex[3];
+    Release_Class pixel[3];
+    Release_Class other88;
+    Release_Class other8c;
+    virtual ~TileShader_View();
 };
 // Releases the vertex, pixel and pass references, then resets enabled64, other88 and value60.
 // @fnv 0x00bca510
+// src: XBOX_DEBUG_PDB 0x00bca510
 // pdb: TileShader::~TileShader | TileShader.obj | debug, call graph, medium
 // pdb locals: i
-FUN_00bca510::~FUN_00bca510()
+TileShader_View::~TileShader_View()
 {
     for (unsigned int i = 0; i < 3; ++i)
         vertex[i].Clear();
@@ -804,7 +806,7 @@ struct RenderState321
 {
     void SetNodeValue(unsigned int state, unsigned int value, bool save);
 };
-RenderState321* FUN_00e7f5d0();
+RenderState321* GetFreeRenderStateGroup();
 struct Pass321
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10;
@@ -815,11 +817,11 @@ struct Pass321
     RenderState321* GetState()
     {
         if (!state)
-            state = FUN_00e7f5d0();
+            state = GetFreeRenderStateGroup();
         return state;
     }
 };
-void FUN_00e804d0(Pass321*&);
+void CreateNewPass(Pass321*&);
 void AssignStageFromPool(Stage321*&);
 void ConfigureBeamStage(Stage321*, unsigned int, unsigned int, unsigned int, unsigned int);
 struct Shader321
@@ -834,7 +836,7 @@ struct Shader321
 // pdb locals: ui, spStage
 bool Shader321::ConfigurePassStages()
 {
-    FUN_00e804d0(pass);
+    CreateNewPass(pass);
     StagePtr321 stage;
     AssignStageFromPool(stage.object);
     ConfigureBeamStage(stage.object, 0, 1, 2, 1);
@@ -849,7 +851,7 @@ bool Shader321::ConfigurePassStages()
     return true;
 }
 
-namespace fnv_00bca980 {
+namespace fnv_SetupMaterial {
 struct NiRectI
 {
     int left;
@@ -858,14 +860,14 @@ struct NiRectI
     int bottom;
 };
 
-extern NiColorA DAT_01202188;
-extern float DAT_01202198;
-extern float DAT_0120219c;
-extern float DAT_012021a0;
-extern float DAT_012021a4;
-extern NiRectF_tileshader DAT_011ad840;
-extern unsigned char DAT_011f9426;
-extern char DAT_011f4288;
+extern NiColorA g_kTileTintColor;
+extern float g_afTileTexScroll_0;
+extern float g_fTileTexScroll_1;
+extern float g_fTileTexScroll_2;
+extern float g_fTileTexScroll_3;
+extern NiRectF_tileshader g_kTileShaderViewportRect;
+extern unsigned char xg_b_11f9426;
+extern char g_defaultBound;
 
 void AccumulateAndDispatch(int, int, int, int, int);
 void BSRenderState_SetStencilAction(unsigned int, unsigned int, unsigned int, unsigned int);
@@ -946,7 +948,7 @@ struct ShaderManager
 {
     ShaderCtx* unk00;
 };
-extern ShaderManager* DAT_011f91e0;
+extern ShaderManager* g_pkSh651Pass;
 
 struct ShaderList
 {
@@ -975,7 +977,7 @@ struct ShaderList
     int unk58;
     void* unk5C;
 };
-extern ShaderList* DAT_0126f74c;
+extern ShaderList* g_pCurrentShaderObject_0126f74c;
 
 struct AlphaProp
 {
@@ -1034,27 +1036,27 @@ struct Shader
     virtual void Draw(void*, ShaderCtx*, void*, int, void*, const NiPropertyState*, int, void*, void*, int, int);
 };
 
-extern NiRenderer* DAT_011f4748;
+extern NiRenderer* ms_pRenderer_011f4748;
 
 struct ShaderProp
 {
     void NiDX9Renderer_SetModelTransform(void*, int);
 };
 
-}  // namespace fnv_00bca980
+}  // namespace fnv_SetupMaterial
 
 // @fnv 0x00bca980
 void TileShader::SetupMaterial(const NiPropertyState* state)
 {
-    using namespace fnv_00bca980;
-    ShaderManager* mgr = fnv_00bca980::DAT_011f91e0;
+    using namespace fnv_SetupMaterial;
+    ShaderManager* mgr = fnv_SetupMaterial::g_pkSh651Pass;
     if (!mgr)
         return;
     ShaderCtx* ctx = mgr->unk00;
     void* sub68 = &ctx->unk68;
     void* v20 = ctx->unk20;
     if (!v20)
-        v20 = &fnv_00bca980::DAT_011f4288;
+        v20 = &fnv_SetupMaterial::g_defaultBound;
     void* p34 = ctx->unkB8->unk34;
     void* vBC = ctx->unkBC;
     TileShaderProperty* mat = (TileShaderProperty*)state->m_aspProps[3];
@@ -1062,29 +1064,29 @@ void TileShader::SetupMaterial(const NiPropertyState* state)
 
     if (mat->bUseTexScroll)
     {
-        fnv_00bca980::DAT_01202198 = mat->fTexScrollX[0];
-        fnv_00bca980::DAT_0120219c = mat->fTexScrollX[1];
-        fnv_00bca980::DAT_012021a0 = mat->fTexScrollX[2];
-        fnv_00bca980::DAT_012021a4 = mat->fTexScrollX[3];
+        fnv_SetupMaterial::g_afTileTexScroll_0 = mat->fTexScrollX[0];
+        fnv_SetupMaterial::g_fTileTexScroll_1 = mat->fTexScrollX[1];
+        fnv_SetupMaterial::g_fTileTexScroll_2 = mat->fTexScrollX[2];
+        fnv_SetupMaterial::g_fTileTexScroll_3 = mat->fTexScrollX[3];
     }
     float scale = 1.0f;
-    fnv_00bca980::DAT_01202188 = *(NiColorA*)mat->m_afUnk68;
+    fnv_SetupMaterial::g_kTileTintColor = *(NiColorA*)mat->m_afUnk68;
     AlphaProp* pAlpha = (AlphaProp*)state->m_aspProps[2];
     if (pAlpha)
         scale = pAlpha->unk3C;
-    fnv_00bca980::DAT_01202188.a = mat->fAlpha * scale;
+    fnv_SetupMaterial::g_kTileTintColor.a = mat->fAlpha * scale;
 
     Shader* pShader = (Shader*)m_spPixelConstantMap.m_pObject;
     if (pShader)
     {
-        void* q = fnv_00bca980::DAT_0126f74c->unk44;
+        void* q = fnv_SetupMaterial::g_pCurrentShaderObject_0126f74c->unk44;
         if (q)
             pShader->Draw(q, ctx, vBC, 0, p34, state, 0, sub68, v20, 0, 1);
     }
     pShader = (Shader*)m_spVertexConstantMap.m_pObject;
     if (pShader)
     {
-        void* q = fnv_00bca980::DAT_0126f74c->unk5C;
+        void* q = fnv_SetupMaterial::g_pCurrentShaderObject_0126f74c->unk5C;
         if (q)
             pShader->Draw(q, ctx, vBC, 0, p34, state, 0, sub68, v20, 0, 1);
     }
@@ -1092,14 +1094,14 @@ void TileShader::SetupMaterial(const NiPropertyState* state)
     if (mat->bUseScissor)
     {
         NiRectI rect = *(NiRectI*)mat->ScissorRect;
-        if (fnv_00bca980::DAT_011f9426)
+        if (fnv_SetupMaterial::xg_b_11f9426)
         {
-            NiRenderer* dev = fnv_00bca980::DAT_011f4748;
-            if (fnv_00bca980::DAT_011f4748->GetCurrentRT() == dev->GetDefaultRT())
+            NiRenderer* dev = fnv_SetupMaterial::ms_pRenderer_011f4748;
+            if (fnv_SetupMaterial::ms_pRenderer_011f4748->GetCurrentRT() == dev->GetDefaultRT())
             {
-                NiRectF_tileshader vp = fnv_00bca980::DAT_011ad840;
-                unsigned int h1 = fnv_00bca980::DAT_011f4748->GetDefaultBackBuffer()->m_uiHeight;
-                Ni2DBuffer* rt = fnv_00bca980::DAT_011f4748->GetDefaultBackBuffer();
+                NiRectF_tileshader vp = fnv_SetupMaterial::g_kTileShaderViewportRect;
+                unsigned int h1 = fnv_SetupMaterial::ms_pRenderer_011f4748->GetDefaultBackBuffer()->m_uiHeight;
+                Ni2DBuffer* rt = fnv_SetupMaterial::ms_pRenderer_011f4748->GetDefaultBackBuffer();
                 rect.top = (int)(h1 * vp.m_fMaximumV + rect.top * (vp.m_fMinimumV - vp.m_fMaximumV));
                 rect.bottom = (int)(rt->m_uiHeight * vp.m_fMaximumV + rect.bottom * (vp.m_fMinimumV - vp.m_fMaximumV));
             }
@@ -1117,7 +1119,7 @@ void TileShader::SetupMaterial(const NiPropertyState* state)
     }
 }
 
-namespace fnv_00bca760 {
+namespace fnv_ApplyToRenderer {
 template <class T> struct FieldPtr
 {
     T* object;
@@ -1221,7 +1223,7 @@ struct RefTarget
     unsigned int m_uiRefCount;
 
     void ApplyPairToState(int iValue);
-    void FUN_00e7eb00(bool bFlag);
+    void SetupPassOpt_ApplyAttMap(bool bFlag);
     void NiD3DTextureStage_ReturnStageToPool();
 
     __forceinline void IncRefCount()
@@ -1279,7 +1281,7 @@ struct ShaderState
     void NiD3DPass_SetPixelShader(void* pkPixelShader);
 };
 
-extern ShaderState* DAT_0126f74c;
+extern ShaderState* g_pCurrentShaderObject_0126f74c;
 
 struct GeometryData
 {
@@ -1397,25 +1399,25 @@ void PassShader::ApplyToRenderer(RenderPassArg* pArg)
     bool bAlt = pGeom->GetAlt();
     bool bNext = pGeom->GetNext() != 0;
     bool bSecond = pGeom->GetSecond();
-    Renderer* pRenderer = DAT_0126f74c->NiD3DPass_GetD3DRenderState();
-    ShaderState* state = DAT_0126f74c;
+    Renderer* pRenderer = g_pCurrentShaderObject_0126f74c->NiD3DPass_GetD3DRenderState();
+    ShaderState* state = g_pCurrentShaderObject_0126f74c;
     if (!bSecond)
     {
         if (bAlt)
             state->NiD3DPass_SetVertexShader(m_pVertexB);
         else
             state->NiD3DPass_SetVertexShader(m_pVertexA);
-        pRenderer->SetPixelShader(DAT_0126f74c->m_pPixelProgram->GetHandle(0));
-        state = DAT_0126f74c;
+        pRenderer->SetPixelShader(g_pCurrentShaderObject_0126f74c->m_pPixelProgram->GetHandle(0));
+        state = g_pCurrentShaderObject_0126f74c;
         if (bNext)
         {
             state->NiD3DPass_SetPixelShader(m_pPixelB);
-            pRenderer->SetVertexShader(DAT_0126f74c->m_pVertexProgram->GetVertexHandle(0));
+            pRenderer->SetVertexShader(g_pCurrentShaderObject_0126f74c->m_pVertexProgram->GetVertexHandle(0));
         }
         else
         {
             state->NiD3DPass_SetPixelShader(m_pPixelA);
-            pRenderer->SetVertexShader(DAT_0126f74c->m_pVertexProgram->GetVertexHandle(0));
+            pRenderer->SetVertexShader(g_pCurrentShaderObject_0126f74c->m_pVertexProgram->GetVertexHandle(0));
         }
         {
             unsigned int uiConst = m_uiConstA;
@@ -1426,9 +1428,9 @@ void PassShader::ApplyToRenderer(RenderPassArg* pArg)
     {
         state->NiD3DPass_SetVertexShader(m_pVertexC);
         void* pPixelC = m_pPixelC;
-        DAT_0126f74c->NiD3DPass_SetPixelShader(pPixelC);
-        pRenderer->SetPixelShader(DAT_0126f74c->m_pPixelProgram->GetHandle(0));
-        pRenderer->SetVertexShader(DAT_0126f74c->m_pVertexProgram->GetVertexHandle(0));
+        g_pCurrentShaderObject_0126f74c->NiD3DPass_SetPixelShader(pPixelC);
+        pRenderer->SetPixelShader(g_pCurrentShaderObject_0126f74c->m_pPixelProgram->GetHandle(0));
+        pRenderer->SetVertexShader(g_pCurrentShaderObject_0126f74c->m_pVertexProgram->GetVertexHandle(0));
         {
             unsigned int uiConst = m_uiConstB;
             SetConstant(uiConst);
@@ -1436,24 +1438,24 @@ void PassShader::ApplyToRenderer(RenderPassArg* pArg)
     }
 
     int iValue = bAlt ? 3 : pGeom->m_iTargetValue;
-    RefPtr<RefTarget> spFirst(DAT_0126f74c->m_pTargets->m_pFirst);
-    RefPtr<RefTarget> spSecond(DAT_0126f74c->m_pTargets->m_pSecond);
+    RefPtr<RefTarget> spFirst(g_pCurrentShaderObject_0126f74c->m_pTargets->m_pFirst);
+    RefPtr<RefTarget> spSecond(g_pCurrentShaderObject_0126f74c->m_pTargets->m_pSecond);
     spFirst->ApplyPairToState(iValue);
     if (!pGeom->m_bNoTarget && pGeom->m_pFlagTarget)
     {
         spFirst->m_pFlagTarget = pGeom->m_pFlagTarget;
-        spFirst->FUN_00e7eb00(true);
+        spFirst->SetupPassOpt_ApplyAttMap(true);
     }
     GeometryData* pNext = pGeom->m_pNext;
     if (pNext)
     {
         spSecond->ApplyPairToState(0);
         spSecond->m_pFlagTarget = pNext;
-        spSecond->FUN_00e7eb00(false);
+        spSecond->SetupPassOpt_ApplyAttMap(false);
     }
     else if (spSecond)
     {
         spSecond->m_pFlagTarget = 0;
     }
 }
-}  // namespace fnv_00bca760
+}  // namespace fnv_ApplyToRenderer

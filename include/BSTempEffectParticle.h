@@ -44,7 +44,7 @@ class BSTempEffectParticle : public BSTempEffect
     void SetParentCell(TESObjectCELL* apCell);
     bool CheckShouldSave();
     void PlaySequence(const char* apcSequenceName);
-    void Detach_006896c0();
+    void BSTempEffectParticle_Detach();
     bool UpdateTransform(float afTimeDelta);
     bool LoadFromSave();
 

@@ -24,6 +24,7 @@ extern "C" void* __cdecl memset(void*, int, size_t);
 
 // Constructs a TESAmmoEffect: zeroes effectData and sets the form type to ENUM_FORM_ID_AMEF_ID.
 // @fnv 0x00599c40
+// src: XBOX_RETAIL_PDB 0x00599c40
 // pdb: TESAmmoEffect::TESAmmoEffect | TESAmmoEffect.obj | retail, upstream name already matches, high
 TESAmmoEffect::TESAmmoEffect() : TESForm(), TESFullName()
 {
@@ -39,6 +40,7 @@ extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern "C" void* __cdecl _alloca(size_t);
 
 // @fnv 0x00599d70
+// src: XBOX_RETAIL_PDB 0x00599d70
 // pdb: TESAmmoEffect::Load | TESAmmoEffect.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage
@@ -80,12 +82,12 @@ bool TESAmmoEffect::Load(TESFile* apFile)
     return true;
 }
 
-// Calls FUN_00599d00, then deletes this object if bit 0 of flags is set, and returns this.
+// Calls TESAmmoEffect_Destruct, then deletes this object if bit 0 of flags is set, and returns this.
 // @fnv 0x00599cd0
 // pdb: TESAmmoEffect::`scalar deleting destructor' | TESAmmoEffect.obj | retail, vtable slot, high
 void* TESAmmoEffect::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00599d00();
+    TESAmmoEffect_Destruct();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -93,11 +95,12 @@ void* TESAmmoEffect::DestroyIfFlagged(unsigned int flags)
 
 bool __cdecl TESForm_QEndianSwapOnSave();
 // @fnv 0x00599ef0
+// src: XBOX_RETAIL_PDB 0x00599ef0
 // pdb: TESAmmoEffect::Save | TESAmmoEffect.obj | retail, vtable slot, high
 void TESAmmoEffect::SaveAmmoEffect()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::SaveName_00487010();
     if (TESForm_QEndianSwapOnSave())
         ((ContainerItemExtraFileData*)((char*)this + 0x24))->Endian();
     TESForm::TESForm___SaveData((char*)this + 0x24, 0xc);
@@ -108,6 +111,7 @@ void TESAmmoEffect::SaveAmmoEffect()
 
 void* __memcpy(void*, const void*, unsigned int);
 // @fnv 0x00599f60
+// src: XBOX_RETAIL_PDB 0x00599f60
 // pdb: TESAmmoEffect::Copy | TESAmmoEffect.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pmisc
@@ -122,8 +126,8 @@ void TESAmmoEffect::CopyFromAmmoEffect(TESForm* apCopy)
 
 struct AmmoEffectValue
 {
-    int FUN_0045cd60();
-    int FUN_0059bb30();
+    int GetNext_0045cd60();
+    int GetThreadID_0059bb30();
     float NiPSysSpawnModifier_GetLifeSpan();
 };
 struct AmmoEffectList
@@ -132,12 +136,13 @@ struct AmmoEffectList
     AmmoEffectList* next;
     AmmoEffectList();
     ~AmmoEffectList();
-    AmmoEffectValue*& FUN_006815c0();
-    AmmoEffectList* FUN_00726070();
-    void FUN_005ae3d0(AmmoEffectValue*&);
-    void FUN_00905820(AmmoEffectValue*&);
+    AmmoEffectValue*& GetItem_Class_006815c0();
+    AmmoEffectList* BSstrcat_00726070();
+    void AddHead_005ae3d0(AmmoEffectValue*&);
+    void AddTail_00905820(AmmoEffectValue*&);
 };
 // @fnv 0x0059a030
+// src: XBOX_DEBUG_PDB 0x0059a030
 // pdb: TESAmmoEffect::ApplyAmmoEffect | TESAmmoEffect.obj | debug, object-file gap fill, medium
 // pdb params: aiEffectType, pEffectList, afOriginalValue
 // pdb locals: fReturnValue, pEffectsLocal, iOperation, pEffect, iEffect, fEffectModifier
@@ -147,20 +152,20 @@ float ComputeAmmoEffectValue(int iEffectType, AmmoEffectList* pEffectList, float
     if (!pEffectList)
         return fResult;
     AmmoEffectList* sorted = new AmmoEffectList;
-    while (pEffectList && pEffectList->FUN_006815c0())
+    while (pEffectList && pEffectList->GetItem_Class_006815c0())
     {
-        if (pEffectList->FUN_006815c0()->FUN_0045cd60() == 1)
-            sorted->FUN_005ae3d0(pEffectList->FUN_006815c0());
+        if (pEffectList->GetItem_Class_006815c0()->GetNext_0045cd60() == 1)
+            sorted->AddHead_005ae3d0(pEffectList->GetItem_Class_006815c0());
         else
-            sorted->FUN_00905820(pEffectList->FUN_006815c0());
-        pEffectList = pEffectList->FUN_00726070();
+            sorted->AddTail_00905820(pEffectList->GetItem_Class_006815c0());
+        pEffectList = pEffectList->BSstrcat_00726070();
     }
-    while (sorted && sorted->FUN_006815c0())
+    while (sorted && sorted->GetItem_Class_006815c0())
     {
-        AmmoEffectValue* effect = sorted->FUN_006815c0();
-        sorted = sorted->FUN_00726070();
-        int effectType = effect->FUN_0059bb30();
-        int iOperation = effect->FUN_0045cd60();
+        AmmoEffectValue* effect = sorted->GetItem_Class_006815c0();
+        sorted = sorted->BSstrcat_00726070();
+        int effectType = effect->GetThreadID_0059bb30();
+        int iOperation = effect->GetNext_0045cd60();
         float magnitude = effect->NiPSysSpawnModifier_GetLifeSpan();
         if (effectType != iEffectType)
             continue;
@@ -184,6 +189,7 @@ float ComputeAmmoEffectValue(int iEffectType, AmmoEffectList* pEffectList, float
 extern "C" int __cdecl memcmp(const void* pvA, const void* pvB, size_t ItemUpdateArray);
 
 // @fnv 0x00599fc0
+// src: XBOX_RETAIL_PDB 0x00599fc0
 // pdb: TESAmmoEffect::Compare | TESAmmoEffect.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -212,12 +218,12 @@ class AmmoEffectSetting
     const char* String();
 };
 
-extern AmmoEffectSetting g_011caa94;
-extern AmmoEffectSetting g_011caa84;
-extern AmmoEffectSetting g_011caaa0;
-extern AmmoEffectSetting g_011caa78;
-extern AmmoEffectSetting g_011caaac;
-extern AmmoEffectSetting g_011caab8;
+extern AmmoEffectSetting sAmmoEffectDAM;
+extern AmmoEffectSetting sAmmoEffectDR;
+extern AmmoEffectSetting sAmmoEffectDT;
+extern AmmoEffectSetting sAmmoEffectSpread;
+extern AmmoEffectSetting sAmmoEffectCondition;
+extern AmmoEffectSetting sAmmoEffectFatigue;
 
 class AmmoEffectDesc
 {
@@ -255,22 +261,22 @@ void AmmoEffectDesc::TESAmmoEffect_BuildMenuString(char* astrResult, int auiResu
     switch (GetEffectType())
     {
     case 0:
-        AmmoEffectCRT::strcpy_s(nameText_2, 64, g_011caa94.String());
+        AmmoEffectCRT::strcpy_s(nameText_2, 64, sAmmoEffectDAM.String());
         break;
     case 1:
-        AmmoEffectCRT::strcpy_s(nameText_2, 64, g_011caa84.String());
+        AmmoEffectCRT::strcpy_s(nameText_2, 64, sAmmoEffectDR.String());
         break;
     case 2:
-        AmmoEffectCRT::strcpy_s(nameText_2, 64, g_011caaa0.String());
+        AmmoEffectCRT::strcpy_s(nameText_2, 64, sAmmoEffectDT.String());
         break;
     case 3:
-        AmmoEffectCRT::strcpy_s(nameText_2, 64, g_011caa78.String());
+        AmmoEffectCRT::strcpy_s(nameText_2, 64, sAmmoEffectSpread.String());
         break;
     case 4:
-        AmmoEffectCRT::strcpy_s(nameText_2, 64, g_011caaac.String());
+        AmmoEffectCRT::strcpy_s(nameText_2, 64, sAmmoEffectCondition.String());
         break;
     case 5:
-        AmmoEffectCRT::strcpy_s(nameText_2, 64, g_011caab8.String());
+        AmmoEffectCRT::strcpy_s(nameText_2, 64, sAmmoEffectFatigue.String());
         break;
     }
     _sprintf_s(astrResult, auiResultLen, "%s %s %.2f", nameText_2, opText, (double)GetValue());

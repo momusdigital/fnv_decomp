@@ -19,7 +19,7 @@ extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
 
 #include "../../../../../../../include/Vec4.h"
 
-extern const LocalM128 DAT_010c4c00;
+extern const LocalM128 negateMask_010c4c00;
 struct Node
 {
     virtual void s00();
@@ -3412,10 +3412,10 @@ void ProcessCollision(In* in, void* p1, Arg2* p2, Arg3* p3, Arg4* p4, VecS* p5, 
             goto AfterV;
         if (host->m_16 == 6)
             goto AfterV;
-        _mm_store_ps(&vec.x, _mm_xor_ps(_mm_load_ps(&vec.x), DAT_010c4c00));
+        _mm_store_ps(&vec.x, _mm_xor_ps(_mm_load_ps(&vec.x), negateMask_010c4c00));
         iSupport =
             QuerySupport((Node*)host, p3, (unsigned char*)p3 + 8, &out, in->m_00->m_08, hr, in->m_04->m_08, &vec);
-        _mm_store_ps(&vec.x, _mm_xor_ps(_mm_load_ps(&vec.x), DAT_010c4c00));
+        _mm_store_ps(&vec.x, _mm_xor_ps(_mm_load_ps(&vec.x), negateMask_010c4c00));
     }
     if (!iSupport)
     {

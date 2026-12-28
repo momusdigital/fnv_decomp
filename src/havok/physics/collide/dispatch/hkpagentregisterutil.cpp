@@ -14,17 +14,17 @@ struct FlagCBFD
 class WorldCBFD
 {
   public:
-    void FUN_00cfb1e0(FlagCBFD kFlag);
+    void SetEnableChecks_Class(FlagCBFD kFlag);
 };
 
-void __cdecl hkpCollisionDispatcher_ProcessState_00d46410(WorldCBFD* pkWorld);
+void __cdecl RegisterAlternateShapeTypes(WorldCBFD* pkWorld);
 void __cdecl ConfigureVtblHandlers(WorldCBFD* pkWorld);
 void __cdecl hkpMultiSphereAgent_registerAgent(WorldCBFD* dispatcher);
 void __cdecl RegisterAll(WorldCBFD* pkWorld);
 void __cdecl hkpShapeCollectionAgent_registerAgent(WorldCBFD* dispatcher);
 void __cdecl hkpAgentRegisterUtil__registerListAgents(WorldCBFD* dis);
 void __cdecl hkpTransformAgent_registerAgent(WorldCBFD* dispatcher);
-void __cdecl Object_UpdateFields_00d42960(WorldCBFD* pkWorld);
+void __cdecl RegisterPhantomAgent(WorldCBFD* pkWorld);
 void __cdecl hkpAgentRegisterUtil__registerTerminalAgents(WorldCBFD* dis);
 
 // Calls a sequence of registration and configuration functions on pkWorld, toggling a flag between two of them.
@@ -33,15 +33,15 @@ void __cdecl hkpAgentRegisterUtil__registerTerminalAgents(WorldCBFD* dis);
 // pdb params: dis
 void __cdecl InitializeWorld(WorldCBFD* pkWorld)
 {
-    hkpCollisionDispatcher_ProcessState_00d46410(pkWorld);
+    RegisterAlternateShapeTypes(pkWorld);
     ConfigureVtblHandlers(pkWorld);
     hkpMultiSphereAgent_registerAgent(pkWorld);
     RegisterAll(pkWorld);
-    pkWorld->FUN_00cfb1e0(FlagCBFD(false));
+    pkWorld->SetEnableChecks_Class(FlagCBFD(false));
     hkpShapeCollectionAgent_registerAgent(pkWorld);
-    pkWorld->FUN_00cfb1e0(FlagCBFD(true));
+    pkWorld->SetEnableChecks_Class(FlagCBFD(true));
     hkpAgentRegisterUtil__registerListAgents(pkWorld);
     hkpTransformAgent_registerAgent(pkWorld);
-    Object_UpdateFields_00d42960(pkWorld);
+    RegisterPhantomAgent(pkWorld);
     hkpAgentRegisterUtil__registerTerminalAgents(pkWorld);
 }

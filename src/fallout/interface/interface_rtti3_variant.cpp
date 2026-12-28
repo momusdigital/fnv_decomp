@@ -17,7 +17,7 @@
 
 enum { eVATSMenu = 1056 };
 
-struct FUN_009373f0_shell : public InterfaceManager
+struct GetKey_Class : public InterfaceManager
 {
     bool TESTextureList_GetTextureCount();
 };
@@ -26,12 +26,12 @@ Tile* Tile_GetMenuByClass(int);
 void ShutdownVats();
 
 // @fnv 0x00705780
-// src: COMMUNITY 0x00705780
+// src: XBOX_DEBUG_PDB 0x00705780
 // pdb: Interface::CloseVATSMenu | Interface.obj | debug, call graph (shared callers), high
 // pdb locals: pmenu, ptile
 void __cdecl VATSCameraData_Accept()
 {
-    if (InterfaceManager_GetSingleton() && reinterpret_cast<FUN_009373f0_shell*>(InterfaceManager_GetSingleton())->TESTextureList_GetTextureCount())
+    if (InterfaceManager_GetSingleton() && reinterpret_cast<GetKey_Class*>(InterfaceManager_GetSingleton())->TESTextureList_GetTextureCount())
     {
         Tile* pTile = (Tile*)Tile_GetMenuByClass(eVATSMenu);
         VATSMenu* pVATSMenuInstance = pTile ? dynamic_cast<VATSMenu*>(static_cast<const Tile*>(pTile)->GetMenu()) : 0;

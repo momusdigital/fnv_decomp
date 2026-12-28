@@ -27,6 +27,7 @@ struct QuestObjectiveLocalMethods : BGSQuestObjective
 
 // If not yet initialized, stores quest and calls InitItem on each entry of the target list, then marks the objective initialized.
 // @fnv 0x005ec210
+// src: XBOX_RETAIL_PDB 0x005ec210
 // pdb: BGSQuestObjective::InitItem | BGSQuestObjective.obj | retail, upstream name already matches, high
 // pdb params: apUser
 // pdb locals: pTargetList
@@ -47,6 +48,7 @@ void BGSQuestObjective::InitItem(TESQuest* apUser)
 }
 
 // @fnv 0x005ec1b0
+// src: XBOX_DEBUG_PDB 0x005ec1b0
 // pdb: BGSQuestObjective::InitializeData | BGSQuestObjective.obj | debug, object-file gap fill, medium
 void BGSQuestObjective::Initialize()
 {
@@ -58,6 +60,7 @@ void BGSQuestObjective::Initialize()
 }
 
 // @fnv 0x005ec090
+// src: XBOX_RETAIL_PDB 0x005ec090
 // pdb: BGSQuestObjective::BGSQuestObjective | BGSQuestObjective.obj | retail, upstream name already matches, high
 BGSQuestObjective::BGSQuestObjective()
 {
@@ -66,6 +69,7 @@ BGSQuestObjective::BGSQuestObjective()
 
 // Returns the string stored at offset 8 of this objective, or g_emptyTopicInfoPrompt when that string is empty.
 // @fnv 0x005ec330
+// src: XBOX_DEBUG_PDB 0x005ec330
 // pdb: BGSQuestObjective::GetDisplayText | BGSQuestObjective.obj | debug, upstream name already matches, high
 const char* BGSQuestObjective::GetDisplayText()
 {
@@ -76,6 +80,7 @@ const char* BGSQuestObjective::GetDisplayText()
 extern "C" void* __cdecl _alloca(size_t);
 // Reads chunks from apFile: stores the QOBJ chunk's int in iIndex, and on the NNAM chunk passes its data (or null) to SetDisplayText, then returns.
 // @fnv 0x005ec370
+// src: XBOX_RETAIL_PDB 0x005ec370
 // pdb: BGSQuestObjective::Load | BGSQuestObjective.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage
@@ -109,8 +114,8 @@ void BGSQuestObjective::Load(TESFile* apFile)
 
 struct ListOps
 {
-    RegionObjectEntry** _ref_006815c0();
-    ListOps* _ref_00726070();
+    RegionObjectEntry** GetItem_ref_006815c0();
+    ListOps* BSstrcat_00726070_2();
 };
 struct TgtOps
 {
@@ -137,6 +142,7 @@ extern PlayerCharacter* g_thePlayer;
 
 // If the objective's object reference is 1, walks the target list and appends targets whose condition passes to apListToFill, calling the player op on each.
 // @fnv 0x005ec500
+// src: XBOX_RETAIL_PDB 0x005ec500
 // pdb: BGSQuestObjective::UpdateCurrentTargetList | BGSQuestObjective.obj | retail, call graph (shared callers), high
 // pdb params: apListToFill
 // pdb locals: pTarget, pMasterList
@@ -146,10 +152,10 @@ void BGSQuestObjective::AddMatchingTargetsToList(void* apListToFill)
         return;
     ListOps* pMasterList = reinterpret_cast<ListOps*>(GetTargetList());
     RegionObjectEntry* pTarget = 0;
-    while (pMasterList && *pMasterList->_ref_006815c0())
+    while (pMasterList && *pMasterList->GetItem_ref_006815c0())
     {
-        pTarget = *pMasterList->_ref_006815c0();
-        pMasterList = pMasterList->_ref_00726070();
+        pTarget = *pMasterList->GetItem_ref_006815c0();
+        pMasterList = pMasterList->BSstrcat_00726070_2();
         if (((CondOps*)((TgtOps*)pTarget)->GetPosition())->ContainsTrait(((TgtOps*)pTarget)->GetReference(0), 0))
         {
             static_cast<PlayerObjectiveUpdates*>(g_thePlayer)->AddObjectiveTarget(((TgtOps*)pTarget)->GetReference(1), ((TgtOps*)pTarget)->GetSourceFiles(),
@@ -160,6 +166,7 @@ void BGSQuestObjective::AddMatchingTargetsToList(void* apListToFill)
 }
 
 // @fnv 0x005ec310
+// src: XBOX_DEBUG_PDB 0x005ec310
 // pdb: BGSQuestObjective::GetDisplayTextLength | BGSQuestObjective.obj | debug, object-file gap fill, medium
 unsigned int QuestObjectiveLocalMethods::GetDisplayTextLength()
 {
@@ -168,22 +175,24 @@ unsigned int QuestObjectiveLocalMethods::GetDisplayTextLength()
 
 struct StandIn
 {
-    void FUN_0060ffe0();
-    void* FUN_005ec4d0(unsigned int);
+    void DestroyQuestTarget_Class();
+    void* DeleteQuestTarget(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_0060ffe0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls DestroyQuestTarget_Class, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x005ec4d0
+// src: GUESS 0x005ec4d0 (confidence: medium)
 // pdb: TESQuestTarget::`scalar deleting destructor' | BGSQuestObjective.obj | debug, object-file run extension, low
-void* StandIn::FUN_005ec4d0(unsigned int flags)
+void* StandIn::DeleteQuestTarget(unsigned int flags)
 {
-    FUN_0060ffe0();
+    DestroyQuestTarget_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 // @fnv 0x005ec1f0
+// src: XBOX_DEBUG_PDB 0x005ec1f0
 // pdb: BGSQuestObjective::ClearData | BGSQuestObjective.obj | debug, call graph, medium
 void QuestObjectiveLocalMethods::Clear()
 {
@@ -199,12 +208,12 @@ void QuestObjectiveLocalMethods::BGSQuestObjective_SetDisplayText(const char* ap
     reinterpret_cast<StrMem*>(&cDisplayText)->Set(apDisplayText, 0);
 }
 
-namespace fnv_005ec280 {
-struct FUN_00485910_shell
+namespace fnv_Save {
+struct AddChunk_Class
 {
-    static void __cdecl TESForm_AddChunk_00485910(int, void*);
+    static void __cdecl AddChunk_00485910(int, void*);
 };
-struct FUN_004856f0_shell
+struct TESForm_View
 {
     static void __cdecl TESForm_AddChunkArray(int, const char*, unsigned int);
 };
@@ -212,7 +221,7 @@ struct Date
 {
     ~Date();
 };
-}  // namespace fnv_005ec280
+}  // namespace fnv_Save
 
 // @fnv 0x005ec280
 // src: XBOX_RETAIL_PDB 0x005ec280
@@ -220,18 +229,18 @@ struct Date
 // pdb locals: pTargetList
 void QuestObjectiveLocalMethods::BGSQuestObjective_Save()
 {
-    fnv_005ec280::FUN_00485910_shell::TESForm_AddChunk_00485910(0x4a424f51, ((BSSimpleList<RegionObjectEntry*>*)this)->GetNext());
-    fnv_005ec280::FUN_004856f0_shell::TESForm_AddChunkArray(0x4d414e4e, GetDisplayText(),
+    fnv_Save::AddChunk_Class::AddChunk_00485910(0x4a424f51, ((BSSimpleList<RegionObjectEntry*>*)this)->GetNext());
+    fnv_Save::TESForm_View::TESForm_AddChunkArray(0x4d414e4e, GetDisplayText(),
                                      GetDisplayTextLength() + 1);
     BSSimpleList<RegionObjectEntry*>* list = GetTargetList();
     while (list && !list->IsEmpty())
     {
-        ((fnv_005ec280::Date*)list->GetItem())->fnv_005ec280::Date::~Date();
+        ((fnv_Save::Date*)list->GetItem())->fnv_Save::Date::~Date();
         list = list->GetNext();
     }
 }
 
-namespace fnv_005ec5d0 {
+namespace fnv_SetState {
 // Objective notification flags are not declared by the shared quest header yet.
 struct QuestObjectiveFlags : TESQuest
 {
@@ -244,15 +253,16 @@ extern PlayerCharacter* _g_thePlayer;
 void __cdecl HUDMainMenu_ShowQuestName(void*);
 void __cdecl HUDMainMenu_ShowQuestObjective(char const*, int, int);
 
-}  // namespace fnv_005ec5d0
+}  // namespace fnv_SetState
 
 // @fnv 0x005ec5d0
+// src: XBOX_RETAIL_PDB 0x005ec5d0
 // pdb: BGSQuestObjective::SetState | BGSQuestObjective.obj | retail, upstream name already matches, high
 // pdb params: aeNewState
 // pdb locals: powner
 void BGSQuestObjective::SetState(QUEST_OBJECTIVE_STATE aeNewState)
 {
-    using namespace fnv_005ec5d0;
+    using namespace fnv_SetState;
     TESQuest* powner = TESMain_GetThread();
 
     powner->MarkAsModified(0x20000000);
@@ -291,29 +301,30 @@ void BGSQuestObjective::SetState(QUEST_OBJECTIVE_STATE aeNewState)
 }
 
 // @fnv 0x005ec140
+// src: XBOX_DEBUG_PDB 0x005ec140
 // pdb: BGSQuestObjective::~BGSQuestObjective | BGSQuestObjective.obj | debug, upstream name already matches, high
 BGSQuestObjective::~BGSQuestObjective()
 {
     static_cast<QuestObjectiveLocalMethods*>(this)->Clear();
 }
 
-struct FUN_005ec460_List
+struct ClearTargets_List
 {
-    bool FUN_008256d0();
-    StandIn** FUN_006815c0();
-    void FUN_0063f7b0();
+    bool IsEmpty_Class_008256d0();
+    StandIn** GetItem_Class_006815c0();
+    void RemoveHead();
 };
 // @fnv 0x005ec460
 // pdb: BGSQuestObjective::ClearTargetList | BGSQuestObjective.obj | debug, object-file run extension, low
 // pdb locals: pList
 void QuestObjectiveLocalMethods::ClearTargets()
 {
-    FUN_005ec460_List* list = reinterpret_cast<FUN_005ec460_List*>(GetTargetList());
-    while (list && !list->FUN_008256d0())
+    ClearTargets_List* list = reinterpret_cast<ClearTargets_List*>(GetTargetList());
+    while (list && !list->IsEmpty_Class_008256d0())
     {
-        StandIn* target = *list->FUN_006815c0();
+        StandIn* target = *list->GetItem_Class_006815c0();
         StandIn* deletionTarget = target;
-        deletionTarget ? deletionTarget->FUN_005ec4d0(1) : 0;
-        list->FUN_0063f7b0();
+        deletionTarget ? deletionTarget->DeleteQuestTarget(1) : 0;
+        list->RemoveHead();
     }
 }

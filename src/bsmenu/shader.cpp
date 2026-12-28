@@ -2,18 +2,18 @@
 
 void __cdecl NiGlobalStringTable_DecRefCount(void*);
 void __cdecl NiGlobalStringTable_IncRefCount(int const&);
-struct FUN_0043ba10_shell
+struct AssignInternedString_Class
 {
     int m;
-    FUN_0043ba10_shell* AssignInternedString(FUN_0043ba10_shell* other);
+    AssignInternedString_Class* AssignInternedString(AssignInternedString_Class* other);
 };
-// If other's m differs from this m, calls FUN_0043ba60 with other's m, calls FUN_004381d0 on this, then stores other's m; returns this.
+// If other's m differs from this m, calls IncRefCount with other's m, calls DecRefCount on this, then stores other's m; returns this.
 // @fnv 0x0043ba10
 // src: GUESS 0x0043ba10 (confidence: high)
 // pdb: NiFixedString::operator= | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: kString
 // pdb locals: kHandle
-FUN_0043ba10_shell* FUN_0043ba10_shell::AssignInternedString(FUN_0043ba10_shell* other)
+AssignInternedString_Class* AssignInternedString_Class::AssignInternedString(AssignInternedString_Class* other)
 {
     int tmp;
     if (m != other->m)

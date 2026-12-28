@@ -15,7 +15,7 @@ unsigned int NiVertexColorProperty_GetType();
 bool DialogMenu_IsDialogActive();
 unsigned int HudMainMenu_GetMenuID();
 
-extern bool DAT_011d9514;
-extern bool DAT_011c70eb;
+extern bool g_bDialogActive;
+extern bool g_bStretchDebugTextWidth;
 
 #endif

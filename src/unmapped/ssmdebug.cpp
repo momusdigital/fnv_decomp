@@ -10,24 +10,24 @@ struct GcScopedLock
 
 struct GcRefList
 {
-    void FUN_008693c0(void* ppkRef);
+    void AddElement(void* ppkRef);
 };
-extern GcRefList g_kDeferredRefs_011de874;
-extern GcRefList g_kPendingRefs_011de8bc;
+extern GcRefList g_kDeferredRefs_ms_kReferencesQueuedForRemoval;
+extern GcRefList g_kPendingRefs_ObjectGarbageB;
 
 struct GcManager
 {
     void ModelLoader_CancelReference(void* apRef);
-    bool FUN_00868250();
+    bool Lock_00868250();
     void ModelLoader_UnlockModelMap();
 };
-extern GcManager* g_pkGcManager_011c3b3c;
+extern GcManager* g_pkGcManager_g_modelLoader;
 
 struct GcLoader
 {
     bool BGSSaveLoadGame_GetSaveGameLoading();
 };
-extern GcLoader* g_pkLoader_011ddf38;
+extern GcLoader* g_pkLoader_g_BGSSaveLoadGame;
 extern __declspec(thread) bool t_bInLoad;
 
 struct GcBaseForm
@@ -40,7 +40,7 @@ struct GcParentCell
 };
 struct GcExtra
 {
-    GcParentCell* FUN_00586170();
+    GcParentCell* GetWorldTerrainManager();
 };
 
 class GcRef
@@ -318,7 +318,7 @@ class GcRef
     virtual void v268();
     virtual void StopCombat(int i);
 
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     void TESObjectREFR_Release3DRelatedData();
     void TESForm_RemoveFromDataStructures();
     GcBaseForm* BGSSaveFormBuffer_GetForm();
@@ -332,14 +332,14 @@ static const char s_szLockName[] = "GarbageCollector::Add(TESObjectREFR)";
 extern const char g_szGcEnd[] = "";
 
 // @fnv 0x00867f90
-// src: COMMUNITY 0x00867f90
+// src: XBOX_RETAIL_PDB 0x00867f90
 // pdb: GarbageCollector::Add | GarbageCollector.obj | retail, string-set bridge, high
 // pdb params: apRef
 // pdb locals: tempAutoEvent, i, pactor, pworld
 void __cdecl GarbageCollector_Add_TESObjectREFR(GcRef* apRef)
 {
     GcScopedLock kLock(1, s_szLockName);
-    if (TESForm_GetFormByNumericID(apRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0()) != apRef)
+    if (TESForm_GetFormByNumericID(apRef->GetFormID_0084e3a0_2()) != apRef)
     {
         delete apRef;
     }
@@ -358,30 +358,30 @@ void __cdecl GarbageCollector_Add_TESObjectREFR(GcRef* apRef)
             pkDead->Projectile_SetDesiredTarget(0);
             pkDead->Projectile_SetFlag(0x400, 0);
         }
-        g_pkGcManager_011c3b3c->ModelLoader_CancelReference(apRef);
+        g_pkGcManager_g_modelLoader->ModelLoader_CancelReference(apRef);
         apRef->TESForm_RemoveFromDataStructures();
         if (apRef->BGSSaveFormBuffer_GetForm()->TESForm_GetHasSpokenFlag())
         {
             GcExtra* pkExtra = apRef->TESObjectREFR_GetWorldSpace();
-            if (pkExtra && pkExtra->FUN_00586170())
-                pkExtra->FUN_00586170()->ReleaseTree(apRef);
+            if (pkExtra && pkExtra->GetWorldTerrainManager())
+                pkExtra->GetWorldTerrainManager()->ReleaseTree(apRef);
         }
         apRef->AssignEditorID(0);
-        if (!t_bInLoad || (g_pkLoader_011ddf38 && g_pkLoader_011ddf38->BGSSaveLoadGame_GetSaveGameLoading()))
+        if (!t_bInLoad || (g_pkLoader_g_BGSSaveLoadGame && g_pkLoader_g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading()))
         {
-            if (g_pkGcManager_011c3b3c->FUN_00868250())
+            if (g_pkGcManager_g_modelLoader->Lock_00868250())
             {
                 delete apRef;
-                g_pkGcManager_011c3b3c->ModelLoader_UnlockModelMap();
+                g_pkGcManager_g_modelLoader->ModelLoader_UnlockModelMap();
             }
             else
             {
-                g_kPendingRefs_011de8bc.FUN_008693c0(&apRef);
+                g_kPendingRefs_ObjectGarbageB.AddElement(&apRef);
             }
         }
         else
         {
-            g_kDeferredRefs_011de874.FUN_008693c0(&apRef);
+            g_kDeferredRefs_ms_kReferencesQueuedForRemoval.AddElement(&apRef);
         }
     }
 }

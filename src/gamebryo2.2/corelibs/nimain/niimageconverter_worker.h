@@ -9,6 +9,6 @@ class NiImageConverter
     static NiImageConverter* GetSharedImageConverter();
 };
 
-extern NiImageConverter* DAT_011f4a7c;
+extern NiImageConverter* g_spSharedImageConverter;
 
 #endif

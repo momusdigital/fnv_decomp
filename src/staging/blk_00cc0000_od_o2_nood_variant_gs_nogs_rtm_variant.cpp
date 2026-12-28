@@ -189,11 +189,11 @@ extern "C"
     __m128 _mm_unpackhi_ps(__m128, __m128);
     __m128 _mm_xor_ps(__m128, __m128);
 }
-extern "C" const __m128 DAT_010c71e0;
-extern "C" const __m128 DAT_010c44d0;
-extern "C" const __m128 DAT_010c4c00;
-extern "C" const __m128 DAT_010c7170;
-extern "C" const __m128 DAT_010c4c10;
+extern "C" const __m128 g_rotationOffset_010c71e0;
+extern "C" const __m128 negateMask_010c44d0;
+extern "C" const __m128 negateMask_010c4c00;
+extern "C" const __m128 g_rowMask_010c7170;
+extern "C" const __m128 g_absMask_010c4c10;
 struct __declspec(align(16)) PoseVector
 {
     union
@@ -237,7 +237,7 @@ struct __declspec(align(16)) PoseVector
     __forceinline void rotate(const PoseVector& q, const PoseVector& v)
     {
         __m128 real = _mm_shuffle_ps(q.value, q.value, 0xff);
-        PoseVector square(_mm_add_ps(_mm_mul_ps(real, real), DAT_010c71e0));
+        PoseVector square(_mm_add_ps(_mm_mul_ps(real, real), g_rotationOffset_010c71e0));
         PoseVector accum(_mm_mul_ps(v.value, square.value));
         __m128 dot3 = q.dotLoaded(v);
         PoseVector dotSplat(_mm_shuffle_ps(dot3, dot3, 0));
@@ -251,7 +251,7 @@ struct __declspec(align(16)) PoseVector
     __forceinline void rotateBack(const PoseVector& q, const PoseVector& v)
     {
         __m128 real = _mm_shuffle_ps(q.value, q.value, 0xff);
-        PoseVector square(_mm_add_ps(_mm_mul_ps(real, real), DAT_010c71e0));
+        PoseVector square(_mm_add_ps(_mm_mul_ps(real, real), g_rotationOffset_010c71e0));
         PoseVector accum(_mm_mul_ps(v.value, square.value));
         __m128 dot3 = q.dot(v);
         PoseVector dotSplat(_mm_shuffle_ps(dot3, dot3, 0));
@@ -307,12 +307,12 @@ struct PoseTransform
     __forceinline void inverse(const PoseTransform& p)
     {
         translation.rotateBack(p.rotation.vector, p.translation);
-        translation.value = _mm_xor_ps(translation.value, DAT_010c44d0);
-        rotation.vector.value = _mm_xor_ps(p.rotation.vector.value, DAT_010c4c00);
-        __m128 input = _mm_shuffle_ps(p.scale.value, _mm_unpackhi_ps(p.scale.value, DAT_010c7170), 0xc4);
+        translation.value = _mm_xor_ps(translation.value, negateMask_010c44d0);
+        rotation.vector.value = _mm_xor_ps(p.rotation.vector.value, negateMask_010c4c00);
+        __m128 input = _mm_shuffle_ps(p.scale.value, _mm_unpackhi_ps(p.scale.value, g_rowMask_010c7170), 0xc4);
         __m128 seed = _mm_rcp_ps(input);
         __m128 correction = _mm_mul_ps(_mm_mul_ps(input, seed), seed);
-        scale.value = _mm_and_ps(_mm_sub_ps(_mm_add_ps(seed, seed), correction), DAT_010c4c10);
+        scale.value = _mm_and_ps(_mm_sub_ps(_mm_add_ps(seed, seed), correction), g_absMask_010c4c10);
     }
     __forceinline void multiply(const PoseTransform& a, const PoseTransform& b)
     {
@@ -397,7 +397,7 @@ struct PoseState
     }
     PoseTransform& hkaPose_accessBoneLocalSpace(int boneIdx);
 };
-struct FUN_00d4f2a0
+struct hkpRagdollLimitsData
 {
     int unk00;
     unsigned short m_iElementCount;
@@ -431,26 +431,26 @@ struct FUN_00d4f2a0
     int unkB8;
     int unkBC;
 
-    FUN_00d4f2a0();
+    hkpRagdollLimitsData();
     static void operator delete(void* p) throw()
     {}
     static __forceinline void* operator new(unsigned int size) throw()
     {
         hkMemoryRouter& h = hkMemoryRouter::getInstance();
         void* p = h.heap().blockAlloc(size);
-        ((FUN_00d4f2a0*)p)->m_iElementCount = (unsigned short)size;
+        ((hkpRagdollLimitsData*)p)->m_iElementCount = (unsigned short)size;
         return p;
     }
 };
-struct FUN_00cc5f30_cls
+struct hkConstraintCinfo
 {
     int unk00;
-    FUN_00d4f2a0* m_pSrc;
+    hkpRagdollLimitsData* m_pSrc;
 
-    void hkRagdollLimitsConstraintCinfo_CloneData(FUN_00d4f2a0* apData, int arCloneData);
-    void ReleaseObject(FUN_00d4f2a0* apData, int a2);
+    void hkRagdollLimitsConstraintCinfo_CloneData(hkpRagdollLimitsData* apData, int arCloneData);
+    void ReleaseObject(hkpRagdollLimitsData* apData, int a2);
 };
-struct S_00ccbce0_Source
+struct bhkExtendedMeshShape_Source
 {
     int unk00;
     int unk04;
@@ -508,32 +508,32 @@ struct S_00ccbce0_Source
     int unkE0;
     float unkE4;
 };
-struct S_00ccbce0_Ref
+struct bhkExtendedMeshShape_Ref
 {
-    virtual void FUN_00ccbce0_ref0();
-    virtual void FUN_00ccbce0_ref1();
+    virtual void CopyCinfo_ref0();
+    virtual void CopyCinfo_ref1();
 
     LONG unk04;
 };
-struct S_00ccbce0_Output
+struct bhkExtendedMeshShape_Output
 {
     int unk00;
-    S_00ccbce0_Ref* unk04;
+    bhkExtendedMeshShape_Ref* unk04;
     float unk08;
     int unk0c;
     __m128 unk10;
 };
-struct S_00ccbce0_Owner
+struct bhkShape_Owner
 {
     int unk00;
     int unk04;
-    S_00ccbce0_Source* unk08;
+    bhkExtendedMeshShape_Source* unk08;
     int unk0c;
     int unk10;
-    S_00ccbce0_Ref* unk14;
+    bhkExtendedMeshShape_Ref* unk14;
 
-    void __thiscall bhkShape_CopyCinfo(S_00ccbce0_Output* arInfo);
-    void __thiscall bhkExtendedMeshShape_CopyCinfo(S_00ccbce0_Output* arInfo);
+    void __thiscall bhkShape_CopyCinfo(bhkExtendedMeshShape_Output* arInfo);
+    void __thiscall bhkExtendedMeshShape_CopyCinfo(bhkExtendedMeshShape_Output* arInfo);
 };
 extern "C" __m128 _mm_setr_ps(float, float, float, float);
 struct BytePair
@@ -622,7 +622,7 @@ struct EntityOwner
     virtual int AddCinfo(EntityCinfo* info);
     int bhkSpringAction_Init(EntityCinfo* arInfo);
 };
-class S_00cd3c20_Obj
+class bhkCharacterStateClimbing
 {
   public:
     void bhkCharacterController_UpdateState();
@@ -953,7 +953,7 @@ class S_00cd3c20_Obj
     int unk51c;
     int unk520;
 };
-void __stdcall bhkCharacterStateClimbing_Update(S_00cd3c20_Obj* arInput);
+void __stdcall bhkCharacterStateClimbing_Update(bhkCharacterStateClimbing* arInput);
 struct IntegerBlock18
 {
     int unk00;
@@ -996,7 +996,7 @@ struct ShapeObj
     static void operator delete(void* p, unsigned int nbytes);
 
     ShapeObj(int iType, const hkVector4& kVec, float fA, float fB);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct ShapeOwner
 {
@@ -1050,11 +1050,11 @@ struct ShapeOwner
     virtual void finish(struct IntegerBlock18* pkInfo);
     void bhkMotorAction_Init(IntegerBlock18* arInfo);
 };
-struct S00cc4610_Ref
+struct bhkAngularDashpotAction_Ref
 {
-    void __thiscall FUN_00c905b0();
+    void __thiscall hkReferencedObject_removeReference();
 };
-struct S00cc4610_Out
+struct bhkAngularDashpotAction_Out
 {
     int unk00;
     unsigned short m_iElementCount;
@@ -1070,16 +1070,16 @@ struct S00cc4610_Out
     float m_34;
     int unk38;
     int unk3C;
-    S00cc4610_Out(int entityA, int entityB, int userData);
+    bhkAngularDashpotAction_Out(int entityA, int entityB, int userData);
     void* operator new(unsigned int n)
     {
         hkMemoryAllocator& a = hkMemoryRouter::getInstance().heap();
         void* p = a.blockAlloc(n);
-        ((S00cc4610_Out*)p)->m_iElementCount = (unsigned short)n;
+        ((bhkAngularDashpotAction_Out*)p)->m_iElementCount = (unsigned short)n;
         return p;
     }
 };
-struct S00cc4610_In
+struct bhkAngularDashpotAction_In
 {
     int unk00;
     int m_04;
@@ -1092,24 +1092,24 @@ struct S00cc4610_In
     float m_20;
     float m_24;
 };
-struct S00cc4610_Scope
+struct bhkAngularDashpotAction_Scope
 {
     int saved;
-    S00cc4610_Scope()
+    bhkAngularDashpotAction_Scope()
     {
         saved = tls_memContext;
         tls_memContext = 0x10;
     }
-    ~S00cc4610_Scope()
+    ~bhkAngularDashpotAction_Scope()
     {
         tls_memContext = saved;
     }
 };
-static inline void s00cc4610_copy(__m128& d, const __m128& s)
+static inline void Init_copy(__m128& d, const __m128& s)
 {
     d = s;
 }
-struct S00cc4610_Self
+struct bhkAngularDashpotAction
 {
     virtual void v00();
     virtual void v01();
@@ -1146,7 +1146,7 @@ struct S00cc4610_Self
     virtual void v32();
     virtual void v33();
     virtual void v34();
-    virtual void v35(S00cc4610_Out* o);
+    virtual void v35(bhkAngularDashpotAction_Out* o);
     virtual void v36();
     virtual void v37();
     virtual void v38();
@@ -1158,8 +1158,8 @@ struct S00cc4610_Self
     virtual void v44();
     virtual void v45();
     virtual void v46();
-    virtual void v47(S00cc4610_In* i);
-    void bhkAngularDashpotAction_Init(S00cc4610_In* arInfo);
+    virtual void v47(bhkAngularDashpotAction_In* i);
+    void bhkAngularDashpotAction_Init(bhkAngularDashpotAction_In* arInfo);
 };
 struct Cc7Bool
 {
@@ -1193,7 +1193,7 @@ struct Cc7Tmp
     Cc7Vector translation;
     void hkTransform_setMulInverseMul(void* base, void* arg);
 };
-extern const float g_011c5c70_arg1;
+extern const float fMsWaterCount_default;
 struct Cc7Owner
 {
     virtual void v00();
@@ -1232,7 +1232,7 @@ struct ScratchGeometry
     Lane128Q dimensions;
     float tolerance, radius, margin;
     unsigned char useA, useB, specialShape, useD, useE;
-    void FUN_00d54de0();
+    void ConstructMoppCompilerInput_Class();
 };
 struct LunaAction
 {
@@ -1272,28 +1272,28 @@ struct RotationSource525
 };
 struct StringArray525 : NiTObjectArray<char*>
 {
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char* const&);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int);
+    void SetAt_0096ae90(unsigned int, char* const&);
     void append(char* const& value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            FUN_0096ad30(index + m_usGrowBy);
-        FUN_0096ae90(index, value);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(index + m_usGrowBy);
+        SetAt_0096ae90(index, value);
     }
 };
 class PositionText525
 {
   public:
     float x, y, z;
-    char* GetViewerString_00a59af0(const char*);
+    char* NiPoint3_GetViewerString(const char*);
 };
 extern void* bhkPlaneShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268670 (old: DAT_01268670/g_01268670)
-extern const char DAT_0101c29c[];
-extern const char DAT_010ca6a4[];
+extern const char str_Normal[];
+extern const char str_Constant[];
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(void*);
 char* __cdecl NiGetViewerString_00a7d550(const char*, float);
-void __cdecl FUN_00458620(PositionText525*, const Quaternion525*);
+void __cdecl SetNiPoint3FromHkVector4_00458620(PositionText525*, const Quaternion525*);
 struct RotationOwner525
 {
     unsigned int unk00, unk04;
@@ -1892,8 +1892,8 @@ struct Body
 };
 extern Transform identity;
 extern const char nodeName[];
-void HK2NI_00624b10(Mat*, Transform*);
-void FUN_00458620(NiPoint3*, __m128*);
+void GethkTransform(Mat*, Transform*);
+void SetNiPoint3FromHkVector4_00458620(NiPoint3*, __m128*);
 struct Subject
 {
     int unk00, unk04;
@@ -1906,8 +1906,8 @@ extern "C"
     __m128 _mm_min_ps(__m128, __m128);
     __m128 _mm_max_ps(__m128, __m128);
 }
-extern float DAT_0104da48;
-extern float DAT_0104e148;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern float emptyMaximum_0104e148;
 struct BoundsEntry
 {
     hkVector4 translation;
@@ -1936,27 +1936,27 @@ class BoundsOwner
     void hkaPose_getModelSpaceAabb(BoundsBox* aabbOut);
 };
 extern __declspec(thread) int DAT_tls_field;
-struct S00cc2530_ScopedHeap306
+struct bhkCachingShapePhantom_ScopedHeap306
 {
     unsigned int old;
-    S00cc2530_ScopedHeap306(unsigned int n)
+    bhkCachingShapePhantom_ScopedHeap306(unsigned int n)
     {
         old = DAT_tls_field;
         DAT_tls_field = n;
     }
-    ~S00cc2530_ScopedHeap306()
+    ~bhkCachingShapePhantom_ScopedHeap306()
     {
         DAT_tls_field = old;
     }
 };
-struct S00cc2530_Source306
+struct bhkCachingShapePhantom_Source306
 {
     int a, b, unk08, unk0c, unk10, unk14, unk18, unk1c;
     float m[16];
 };
-struct S00cc2530_FUN_00d4ce10
+struct hkReferencedObject_FUN_00d4ce10
 {
-    virtual ~S00cc2530_FUN_00d4ce10();
+    virtual ~hkReferencedObject_FUN_00d4ce10();
     unsigned short memorySize;
     short references;
     unsigned int unk08;
@@ -2050,12 +2050,12 @@ struct S00cc2530_FUN_00d4ce10
     unsigned int unk168;
     unsigned int unk16c;
 
-    S00cc2530_FUN_00d4ce10(int, const __m128*, int);
+    hkReferencedObject_FUN_00d4ce10(int, const __m128*, int);
     void removeReference();
     static void* operator new(unsigned int n)
     {
         void* p = hkMemoryRouter::getInstance().heap().blockAlloc(n);
-        static_cast<S00cc2530_FUN_00d4ce10*>(p)->memorySize = (unsigned short)n;
+        static_cast<hkReferencedObject_FUN_00d4ce10*>(p)->memorySize = (unsigned short)n;
         return p;
     }
     static void operator delete(void* p)
@@ -2063,7 +2063,7 @@ struct S00cc2530_FUN_00d4ce10
         hkMemoryRouter::getInstance().heap().blockFree(p, 0x170);
     }
 };
-__forceinline __m128* BuildTransform306(S00cc2530_Source306* src, __m128* t)
+__forceinline __m128* BuildTransform306(bhkCachingShapePhantom_Source306* src, __m128* t)
 {
     t[0] = _mm_setr_ps(src->m[0], src->m[1], src->m[2], src->m[3]);
     t[1] = _mm_setr_ps(src->m[4], src->m[5], src->m[6], src->m[7]);
@@ -2071,7 +2071,7 @@ __forceinline __m128* BuildTransform306(S00cc2530_Source306* src, __m128* t)
     t[3] = _mm_setr_ps(src->m[12], src->m[13], src->m[14], src->m[15]);
     return t;
 }
-struct S00cc2530_Owner306
+struct bhkCachingShapePhantom_Owner306
 {
     virtual void slot00();
     virtual void slot04();
@@ -2108,7 +2108,7 @@ struct S00cc2530_Owner306
     virtual void slot80();
     virtual void slot84();
     virtual void slot88();
-    virtual void Set(S00cc2530_FUN_00d4ce10*);
+    virtual void Set(hkReferencedObject_FUN_00d4ce10*);
     virtual void slot90();
     virtual void slot94();
     virtual void slot98();
@@ -2120,8 +2120,8 @@ struct S00cc2530_Owner306
     virtual void slotb0();
     virtual void slotb4();
     virtual void slotb8();
-    virtual void OnSource(S00cc2530_Source306*);
-    void bhkCachingShapePhantom_Init(S00cc2530_Source306*);
+    virtual void OnSource(bhkCachingShapePhantom_Source306*);
+    void bhkCachingShapePhantom_Init(bhkCachingShapePhantom_Source306*);
 };
 struct SourceGeometry
 {
@@ -2132,7 +2132,7 @@ struct SourceGeometry
     __m128 dimensions;
     unsigned int material;
     volatile unsigned int flags;
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct InitializePathingRequestFromPosition
 {
@@ -2143,12 +2143,12 @@ struct InitializePathingRequestFromPosition
 };
 struct RefCountedObject
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 namespace fnvc_adapt {
 extern SourceGeometry* __cdecl hkpMoppUtility_buildCode(const void* shapeContainer, ScratchGeometry* moppInput, unsigned int reindexInfo);
 }
-extern int DAT_0102e368;
+extern int getVtablehkpMoppCode;
 struct Shape : RefCountedObject
 {
     const void** volatile methods;
@@ -2169,7 +2169,7 @@ struct Shape : RefCountedObject
     }
     Shape(const __m128& scaled, unsigned int materialValue, unsigned int shapeFlags)
     {
-        methods = reinterpret_cast<const void**>(&DAT_0102e368);
+        methods = reinterpret_cast<const void**>(&getVtablehkpMoppCode);
         state = 1;
         dimensions = scaled;
         flags = shapeFlags;
@@ -2178,7 +2178,7 @@ struct Shape : RefCountedObject
         kind = 2;
     }
 };
-struct FUN_00cc9d00 : RefCountedObject
+struct hkScaledMoppBvTreeShape : RefCountedObject
 {
     unsigned int unk00;
     unsigned short size;
@@ -2186,11 +2186,11 @@ struct FUN_00cc9d00 : RefCountedObject
     unsigned int unk08, unk0c;
     __m128 dimensions;
     unsigned int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c;
-    FUN_00cc9d00(ObjectType* type, Shape* shape, SourceGeometry* geometry);
+    hkScaledMoppBvTreeShape(ObjectType* type, Shape* shape, SourceGeometry* geometry);
     static void* operator new(unsigned int bytes)
     {
         hkMemoryRouter& router = hkMemoryRouter::getInstance();
-        FUN_00cc9d00* result = static_cast<FUN_00cc9d00*>(router.heap().blockAlloc(bytes));
+        hkScaledMoppBvTreeShape* result = static_cast<hkScaledMoppBvTreeShape*>(router.heap().blockAlloc(bytes));
         result->size = (unsigned short)bytes;
         return result;
     }
@@ -2198,7 +2198,7 @@ struct FUN_00cc9d00 : RefCountedObject
 };
 struct OutputHandler
 {
-    void bhkMoppBvTreeShape_Init_00cca6f0(InitializePathingRequestFromPosition* request);
+    void bhkSerializable_Init(InitializePathingRequestFromPosition* request);
 };
 typedef void(__thiscall* OutputMethod)(OutputHandler*, void*);
 typedef void(__thiscall* RequestMethod)(OutputHandler*, InitializePathingRequestFromPosition*);
@@ -2379,14 +2379,14 @@ struct ThreadTlsBlock
     unsigned int unk02B0;
     unsigned int m_2b4;
 };
-extern volatile unsigned int DAT_0126fd98;
+extern volatile unsigned int g_uiTlsIndex;
 struct TlsFlagGuard
 {
     ThreadTlsBlock* m_blk;
     unsigned int m_saved;
     TlsFlagGuard()
     {
-        unsigned int index = DAT_0126fd98;
+        unsigned int index = g_uiTlsIndex;
         m_blk = reinterpret_cast<ThreadTlsBlock**>(__readfsdword(0x2c))[index];
         m_saved = m_blk->m_2b4;
         m_blk->m_2b4 = 0x10;
@@ -2397,7 +2397,7 @@ struct TlsFlagGuard
     }
 };
 extern unsigned int bhkCylinderShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268694 (old: DAT_01268694/g_01268694/g_target_00ccd0f0)
-extern float DAT_010c72bc;
+extern float g_fConvexRadiusCCD_010c72bc;
 struct NameArr
 {
     virtual ~NameArr();
@@ -2406,8 +2406,8 @@ struct NameArr
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int n);
-    void FUN_0096ae90(unsigned int i, const unsigned int& v);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int n);
+    void SetAt_0096ae90(unsigned int i, const unsigned int& v);
 };
 struct __declspec(align(16)) Blk
 {
@@ -2423,16 +2423,16 @@ struct __declspec(align(16)) Blk
 struct TagObj
 {
     float x, y, z;
-    unsigned int GetViewerString_00a59af0(const char* pPrefix);
+    unsigned int NiPoint3_GetViewerString(const char* pPrefix);
 };
 unsigned int __cdecl NiViewerStrings_NiGetViewerString_Title(unsigned int v);
 namespace fnvc_adapt {
 unsigned int __cdecl NiGetViewerString_00a7d550(const char* s, float f);
 }
 void __cdecl HK2NINS(TagObj* arNiP, const __m128* arhkV);
-extern const char g_011d3e74_arg1[];
-extern const char str_010ca918[];
-extern const char str_010ca914[];
+extern const char sStatsRADAbbrev_default[];
+extern const char str_VA[];
+extern const char str_VB[];
 class NamedShape
 {
   public:
@@ -2446,9 +2446,9 @@ static void AddName(NameArr* arr, const unsigned int& v)
     unsigned int n = arr->m_usSize;
     if (n >= arr->m_usMaxSize)
     {
-        arr->FUN_0096ad30(n + arr->m_usGrowBy);
+        arr->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(n + arr->m_usGrowBy);
     }
-    arr->FUN_0096ae90(n, v);
+    arr->SetAt_0096ae90(n, v);
 }
 extern "C" void _mm_store_ss(float*, __m128);
 struct AlignedPairData
@@ -2504,10 +2504,10 @@ struct ContactManifold
     AlignedPairData m_kStorage[8];
     ContactManifold* m_other;
 
-    void ProcessEntries_00cd3080();
+    void PruneOccludedContactPoints();
 };
 extern "C" __m128 _mm_setzero_ps();
-extern float DAT_011b153c;
+extern float g_fRadiusF14;
 struct ShapeInfo_SI
 {
     int unk00;
@@ -2537,7 +2537,7 @@ struct ShapeObj_SI : hkpConvexShape
     hkVector4 m_v40;
     hkVector4 m_v50;
 
-    __forceinline ShapeObj_SI(const hkVector4& a, const hkVector4& b, const hkVector4& c, float fRadius = DAT_011b153c)
+    __forceinline ShapeObj_SI(const hkVector4& a, const hkVector4& b, const hkVector4& c, float fRadius = g_fRadiusF14)
         : hkpConvexShape(3, fRadius)
     {
         m_v20.m_vComponents = a.m_vComponents;
@@ -2663,7 +2663,7 @@ class CylinderInitOwner
     void __thiscall bhkCylinderShape_Init(const __m128& arTop, const __m128& arBottom, float afRad);
     void __thiscall bhkCylinderShape_Init(ParamSrc*);
 };
-void* __cdecl FUN_00ec44d0(void*, const void*, unsigned);
+void* __cdecl _memmove_00ec44d0(void*, const void*, unsigned);
 void* __cdecl Object_DispatchCommandFour(unsigned);
 void __cdecl FreeStorage(void*);
 using ::MemoryManager;
@@ -2751,16 +2751,16 @@ struct MeshPart
 
     ~MeshPart();
 };
-struct FUN_00a5d3a0
+struct NiObject_Class
 {
 
-    FUN_00a5d3a0();
+    NiObject_Class();
 
-    virtual ~FUN_00a5d3a0();
+    virtual ~NiObject_Class();
 
     unsigned references;
 };
-struct Mesh : FUN_00a5d3a0
+struct Mesh : NiObject_Class
 {
 
     unsigned count;
@@ -2976,7 +2976,7 @@ struct ExtendedMeshBuilder
 
     virtual void Apply(Result*);
 
-    void bhkExtendedMeshShape_Init_00ccc980(ExtendedMeshInput*);
+    void BuildMeshFromGeometry(ExtendedMeshInput*);
 };
 void* __cdecl NiMalloc(unsigned);
 __declspec(noinline) void IndexArray::Resize(unsigned requested)
@@ -3021,14 +3021,14 @@ __declspec(noinline) void IndexArray::Resize(unsigned requested)
 
     FreeStorage(old);
 }
-struct FUN_00ccea00Block
+struct bhkConvexTransformShape_Block
 {
     __m128 m_v0;
     __m128 m_v1;
     __m128 m_v2;
     __m128 m_v3;
 };
-struct FUN_00ccea00Inner
+struct bhkConvexTransformShape_Inner
 {
     int unk00;
     int unk04;
@@ -3038,25 +3038,25 @@ struct FUN_00ccea00Inner
     int unk14;
     int unk18;
     int unk1C;
-    FUN_00ccea00Block m_20;
+    bhkConvexTransformShape_Block m_20;
 };
-struct FUN_00ccea00Out
+struct bhkConvexTransformShape_Out
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    FUN_00ccea00Block m_10;
+    bhkConvexTransformShape_Block m_10;
 };
-extern FUN_00ccea00Block DAT_01268370;
-struct FUN_00ccea00Holder
+extern bhkConvexTransformShape_Block g_kIdentityTransformC8C;
+struct bhkConvexShape_Holder
 {
     int unk00;
     int unk04;
-    FUN_00ccea00Inner* m_08;
+    bhkConvexTransformShape_Inner* m_08;
 
-    void bhkConvexShape_CopyCinfo(FUN_00ccea00Out* out);
-    void bhkConvexTransformShape_CopyCinfo(FUN_00ccea00Out* arInfo);
+    void bhkConvexShape_CopyCinfo(bhkConvexTransformShape_Out* out);
+    void bhkConvexTransformShape_CopyCinfo(bhkConvexTransformShape_Out* arInfo);
 };
 
 #include <math.h>
@@ -3069,14 +3069,14 @@ extern "C" __m128 _mm_set_ss(float);
 extern "C" __m128 _mm_load_ss(const float*);
 extern "C" void _mm_store_ss(float*, __m128);
 
-extern const float DAT_01011d78;
-extern const float DAT_01017718;
-extern const float DAT_01016248;
-extern const double DAT_01011588;
-extern const double DAT_010cb650;
-extern const double DAT_0109deb0;
+extern const float g_fZeroE36120_01011d78;
+extern const float kFloat_3_01017718;
+extern const float kFloat_0p5_01016248;
+extern const double kDouble_0p5_01011588;
+extern const double kDouble_m0p999999;
+extern const double kDouble_0p999999;
 
-inline float sqrt_cdb910(float x)
+inline float SetShortestRotationDamped(float x)
 {
     return sqrt(x);
 }
@@ -3122,9 +3122,9 @@ __forceinline void hkVector4::normalize4()
     l = _mm_add_ps(_mm_shuffle_ps(l, l, 0x4e), l);
     l = _mm_add_ps(_mm_shuffle_ps(l, l, 0xb1), l);
     __m128 e = _mm_rsqrt_ss(l);
-    __m128 zero = _mm_set_ss(DAT_01011d78);
-    __m128 three = _mm_set_ss(DAT_01017718);
-    __m128 half = _mm_set_ss(DAT_01016248);
+    __m128 zero = _mm_set_ss(g_fZeroE36120_01011d78);
+    __m128 three = _mm_set_ss(kFloat_3_01017718);
+    __m128 half = _mm_set_ss(kFloat_0p5_01016248);
     __m128 ree = _mm_mul_ss(_mm_mul_ss(l, e), e);
     __m128 mask = _mm_cmpeq_ss(l, zero);
     __m128 res = _mm_mul_ss(_mm_mul_ss(half, e), _mm_sub_ss(three, ree));
@@ -3132,38 +3132,38 @@ __forceinline void hkVector4::normalize4()
     m_vComponents = _mm_mul_ps(_mm_shuffle_ps(res, res, 0), m_vComponents);
 }
 
-extern const hkVector4 DAT_010c71b0;
+extern const hkVector4 g_hkQuadZero_010c71b0;
 
-struct Quat_cdb910
+struct SetShortestRotationDamped_Quat
 {
     hkVector4 m_vec;
     void hkQuaternionf_setFlippedRotation(const hkVector4& from);
-    void UpdateState_00cdb910(float t, const hkVector4& from, const hkVector4& to);
+    void SetShortestRotationDamped_00cdb910(float t, const hkVector4& from, const hkVector4& to);
 };
 
 // @fnv 0x00cdb910
-// src: GUESS 0x00cdb910 (confidence: low)
+// src: GUESS 0x00cdb910 (confidence: medium)
 // pdb: hkQuaternion::setShortestRotationDamped | hkaTwoJointsIkSolver.obj | retail, object-file run extension, low
 // pdb params: gain, from, to
 // pdb locals: cross, rescaleSin, assertBuf, ostr
-void Quat_cdb910::UpdateState_00cdb910(float t, const hkVector4& from, const hkVector4& to)
+void SetShortestRotationDamped_Quat::SetShortestRotationDamped_00cdb910(float t, const hkVector4& from, const hkVector4& to)
 {
     float d = from.dot3scalar(to);
     float c = t * d + (1.0f - t);
-    float v = (1.0f + c) * DAT_01011588;
-    if (v <= 0.0f || d < DAT_010cb650)
+    float v = (1.0f + c) * kDouble_0p5_01011588;
+    if (v <= 0.0f || d < kDouble_m0p999999)
     {
         hkQuaternionf_setFlippedRotation(from);
         return;
     }
     {
-        if (d > DAT_0109deb0)
+        if (d > kDouble_0p999999)
         {
-            m_vec = DAT_010c71b0;
+            m_vec = g_hkQuadZero_010c71b0;
             return;
         }
-        float s = sqrt_cdb910(v);
-        float scale = (t * DAT_01011588) / s;
+        float s = SetShortestRotationDamped(v);
+        float scale = (t * kDouble_0p5_01011588) / s;
         hkVector4 axis;
         axis.setCross(from, to);
         axis.mul4(scale);

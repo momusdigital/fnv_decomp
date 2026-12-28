@@ -22,5 +22,5 @@ public:
     virtual bool Recreate(NiD3DPixelShader* pkPixelShader);
     virtual bool Recreate(NiD3DVertexShader* pkVertexShader);
 
-    void* __thiscall FUN_00e91be0(unsigned int);
+    void* __thiscall DestroyShaderProgramCreator_00e91be0(unsigned int);
 };

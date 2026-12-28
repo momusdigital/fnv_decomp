@@ -13,13 +13,13 @@ void NetworkSystemUtility::RegisterCallback(void(__cdecl* callback)(NetEvent, un
 // pdb note: debug build links it to BSNetworkSystemUtility::QInstance
 NetworkSystemUtility& NetworkSystemUtility::GetRandomGenerator()
 {
-    if (!DAT_011f7270)
-        DAT_011f7270 = new NetworkSystemUtility;
-    return *DAT_011f7270;
+    if (!g_pNetworkSystemUtility)
+        g_pNetworkSystemUtility = new NetworkSystemUtility;
+    return *g_pNetworkSystemUtility;
 }
 
 // @fnv 0x00af2d40
-// src: COMMUNITY 0x00af2d40
+// src: XBOX_DEBUG_PDB 0x00af2d40
 // pdb: BSNetworkSystemUtility::BSNetworkSystemUtility | BSNetworkSystemUtility_Xenon.obj | debug, upstream name already matches, high
 void* __fastcall BSNetworkSystemUtility_BSNetworkSystemUtility(void* pThis)
 {
@@ -28,11 +28,11 @@ void* __fastcall BSNetworkSystemUtility_BSNetworkSystemUtility(void* pThis)
     return pThis;
 }
 
-struct FUN_00af2d60_Class
+struct DoNothingInNetworkUtility_Class
 {
     void nullsub_327();
 };
 // @fnv 0x00af2d60
-// src: COMMUNITY 0x00af2d60
-void FUN_00af2d60_Class::nullsub_327()
+// src: GUESS 0x00af2d60 (confidence: low)
+void DoNothingInNetworkUtility_Class::nullsub_327()
 {}

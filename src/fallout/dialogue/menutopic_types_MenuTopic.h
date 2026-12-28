@@ -52,9 +52,9 @@ class MenuTopic
     // void* __cdecl MenuTopic::*(unsigned int)
     MenuTopic(TESQuest*, TESTopic*, TESTopicInfo*, MobileObject*, bool);
     DialogueResponse* GetActiveResponse();
-    MenuTopicText* FUN_0045cd60(float);
+    MenuTopicText* GetNext_0045cd60(float);
     BSStringT<char> BSStringT_char_RemoveCurlyContent();
-    void MenuTopic_FillResponseList_0083df80(TESQuest*, TESTopic*, TESTopicInfo*, MobileObject*);
+    void MenuTopic_FillResponseList(TESQuest*, TESTopic*, TESTopicInfo*, MobileObject*);
     void FillResponseList();
     void SaveTopic();
     TESTopicInfo* GetTopicInfo();

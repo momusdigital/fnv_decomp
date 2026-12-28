@@ -14,8 +14,8 @@ public:
     ~SL() {}
     void AddHead(SkySoundObj**);
     void RemoveAll();
-    Item*& FUN_006815c0();
-    void FUN_0063f7b0();
-    SL* FUN_00726070();
+    Item*& GetItem_Class_006815c0();
+    void RemoveHead();
+    SL* BSstrcat_00726070();
     void RemoveMatchingItem(Actor* const& a);
 };

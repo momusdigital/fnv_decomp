@@ -15,7 +15,7 @@ extern "C"
 }
 
 // @fnv 0x00cea7c0
-// src: HAVOK_LIB 0x00cea7c0
+// src: XBOX_RETAIL_PDB 0x00cea7c0
 // pdb: hkaRagdollUtils::reorderAndAlignForRagdoll | hkaRagdollUtils.obj | retail, upstream name already matches, high
 // pdb params: rigidBodiesInOut, constraintsInOut, warnOnAlignment
 int __cdecl hkaRagdollUtils_reorderAndAlignForRagdoll(void* rigidBodiesInOut, void* constraintsInOut, void* warnOnAlignment)
@@ -145,11 +145,11 @@ struct ShapeOwner
     int unk08;
     InnerShape* inner;
 };
-extern char str_010cbd34[];
-extern char str_010cbd50[];
+extern char str_UtilsHkaRagdollUtilsCpp[];
+extern char str_UnsupportedTypeOfConstraintInRagDoll[];
 
 // @fnv 0x00ce9c40
-// src: HAVOK_LIB 0x00ce9c40
+// src: XBOX_RETAIL_PDB 0x00ce9c40
 // pdb: _accessConstraintPivotA | hkaRagdollUtils.obj | retail, upstream name already matches, high
 // pdb params: constraint
 // pdb locals: assertBuf, ostr
@@ -173,15 +173,15 @@ static __declspec(noinline) void* _accessConstraintPivotA(ShapeOwner* constraint
     default: {
         char buf[0x200];
         hkErrStream os(buf, sizeof(buf));
-        os << str_010cbd50;
-        hkError::s_instance->message(1, 0xabbabf3b, buf, str_010cbd34, 0xb4);
+        os << str_UnsupportedTypeOfConstraintInRagDoll;
+        hkError::s_instance->message(1, 0xabbabf3b, buf, str_UtilsHkaRagdollUtilsCpp, 0xb4);
     }
         return 0;
     }
 }
 volatile int g_in9c40;
 volatile int g_out9c40;
-void CallTarget_ce9c40()
+void accessConstraintPivotA()
 {
     g_out9c40 = (int)_accessConstraintPivotA((ShapeOwner*)g_in9c40);
 }

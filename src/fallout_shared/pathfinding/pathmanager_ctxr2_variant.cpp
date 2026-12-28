@@ -9,7 +9,7 @@ class PathManagerImpl
     char pad[0x14c0];
 };
 
-class BSSpinLock_r006eb6b0
+class BSCriticalSection_BSSpinLock_r
 {
   public:
     void Lock(const char*);
@@ -35,19 +35,19 @@ struct PathIndex
     bool LockFreeMap_PathingRequest_PathingTaskData_GetNext(PathWorkList* arIterator, PathingRequest** arKey, int* arData, bool abSwitchBuckets);
 };
 
-struct FUN_006eb6b0_cls : public PathManagerImpl
+struct PathManagerImpl_View : public PathManagerImpl
 {
     void PathManagerImpl_CancelCurrentPathsAndPause_0(int id);
 };
 
 // @fnv 0x006eb6b0
-// src: COMMUNITY 0x006eb6b0
+// src: XBOX_DEBUG_PDB 0x006eb6b0
 // pdb: PathManagerImpl::ClearInventoryPointersFromCurrentRequests | PathManager.obj | debug, object-file gap fill, medium
 // pdb params: apInventory
 // pdb locals: it, prequest, ptaskData
-void FUN_006eb6b0_cls::PathManagerImpl_CancelCurrentPathsAndPause_0(int id)
+void PathManagerImpl_View::PathManagerImpl_CancelCurrentPathsAndPause_0(int id)
 {
-    reinterpret_cast<BSSpinLock_r006eb6b0*>(reinterpret_cast<char*>(this) + 0xc38)
+    reinterpret_cast<BSCriticalSection_BSSpinLock_r*>(reinterpret_cast<char*>(this) + 0xc38)
         ->Lock("PathManagerImpl::CancelCurrentPathsAndPause");
     PathingRequest* ref;
     int outA2;
@@ -64,5 +64,5 @@ void FUN_006eb6b0_cls::PathManagerImpl_CancelCurrentPathsAndPause_0(int id)
             }
         }
     }
-    reinterpret_cast<BSSpinLock_r006eb6b0*>(reinterpret_cast<char*>(this) + 0xc38)->Unlock();
+    reinterpret_cast<BSCriticalSection_BSSpinLock_r*>(reinterpret_cast<char*>(this) + 0xc38)->Unlock();
 }

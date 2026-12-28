@@ -1,4 +1,4 @@
-extern "C" unsigned char DAT_011f6370[];
+extern "C" unsigned char g_abWarningContextDisabled[];
 
 
 // src/staging/blk_00c20000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
@@ -17,7 +17,7 @@ extern "C" unsigned char DAT_011f6370[];
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
-struct FUN_00c3a090_Class
+struct NiObject_View
 {
     char __thiscall BSMultiBoundRoom_IsEqual(void* pkObject);
     char __thiscall IsSameAs(void* pObject);
@@ -25,195 +25,198 @@ struct FUN_00c3a090_Class
 
 // Calls IsSameAs with arg and returns its result unchanged.
 // @fnv 0x00c3a090
-// src: XBOX_PDB 0x00c3a090
+// src: XBOX_DEBUG_PDB 0x00c3a090
 // pdb: BSMultiBoundRoom::IsEqual | BSMultiBoundRoom.obj | debug, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: bres
-char __thiscall FUN_00c3a090_Class::BSMultiBoundRoom_IsEqual(void* pkObject)
+char __thiscall NiObject_View::BSMultiBoundRoom_IsEqual(void* pkObject)
 {
     char result = IsSameAs(pkObject);
     return result;
 }
 
-extern "C" void* g_01202828;
+extern "C" void* BSMultiBoundRoom_ms_RTTI;
 
-struct FUN_00c3a610_Class
+struct BSMultiBoundRoom_GetRTTI_Class
 {
     void* __thiscall BSMultiBoundRoom_GetRTTI();
 };
 
 // @fnv 0x00c3a610
 // src: COMMUNITY 0x00c3a610
-void* __thiscall FUN_00c3a610_Class::BSMultiBoundRoom_GetRTTI()
+void* __thiscall BSMultiBoundRoom_GetRTTI_Class::BSMultiBoundRoom_GetRTTI()
 {
-    return &g_01202828;
+    return &BSMultiBoundRoom_ms_RTTI;
 }
 
 extern MemoryManager g_memoryManager;
 
-struct FUN_00c3a640_Class
+struct AllocatePointerBuffer_Class
 {
-    void* AllocateStorage_00c3a640(unsigned int size);
+    void* AllocatePointerBuffer(unsigned int size);
 };
 
 // Allocates size*4 bytes through g_memoryManager and returns the resulting pointer.
 // @fnv 0x00c3a640
-// src: GUESS 0x00c3a640 (confidence: medium)
-void* FUN_00c3a640_Class::AllocateStorage_00c3a640(unsigned int size)
+// src: GUESS 0x00c3a640 (confidence: high)
+void* AllocatePointerBuffer_Class::AllocatePointerBuffer(unsigned int size)
 {
     void* result = g_memoryManager.Allocate(size << 2);
     return result;
 }
 
-namespace fnv_00c3a670 {
+namespace fnv_ReallocatePointerBuffer {
 extern MemoryManager g_memoryManager;
 
-struct FUN_00c3a670_Class
+struct ReallocatePointerBuffer_Class
 {
     void* Reallocate_Thunk(void* old, unsigned int count);
 };
 
 // @fnv 0x00c3a670
-// src: GUESS 0x00c3a670 (confidence: medium)
-void* __thiscall FUN_00c3a670_Class::Reallocate_Thunk(void* apBlock, unsigned int count)
+// src: GUESS 0x00c3a670 (confidence: high)
+void* __thiscall ReallocatePointerBuffer_Class::Reallocate_Thunk(void* apBlock, unsigned int count)
 {
     return g_memoryManager.Reallocate(apBlock, count * 4);
 }
-}  // namespace fnv_00c3a670
+}  // namespace fnv_ReallocatePointerBuffer
 
-extern "C" void* g_012043dc;
+extern "C" void* BSReference_ms_RTTI;
 
-struct FUN_00c3b9e0_Class
+struct GetGlobalPointer_Class
 {
     void* __thiscall GetGlobalPointer();
 };
 
 // @fnv 0x00c3b9e0
-void* __thiscall FUN_00c3b9e0_Class::GetGlobalPointer()
+void* __thiscall GetGlobalPointer_Class::GetGlobalPointer()
 {
-    return &g_012043dc;
+    return &BSReference_ms_RTTI;
 }
 
-extern "C" void* g_012043e4;
+extern "C" void* BSNodeReferences_ms_RTTI;
 
-struct FUN_00c3ba70_Class
+struct BSNodeReferences_GetRTTI_Class
 {
     void* __thiscall BSNodeReferences_GetRTTI();
 };
 
 // @fnv 0x00c3ba70
 // src: COMMUNITY 0x00c3ba70
-void* __thiscall FUN_00c3ba70_Class::BSNodeReferences_GetRTTI()
+void* __thiscall BSNodeReferences_GetRTTI_Class::BSNodeReferences_GetRTTI()
 {
-    return &g_012043e4;
+    return &BSNodeReferences_ms_RTTI;
 }
 
 // @fnv 0x00c3c200
 // src: GUESS 0x00c3c200 (confidence: low)
-int __cdecl Object_ComputeValue_00c3c200()
+int __cdecl ReturnZeroForMessage()
 {
     int v = 0;
     return v;
 }
 
-extern const void* DAT_010c14e8;
-extern void __cdecl SetVtableAndProcessState_00c3d930();
+extern const void* QueuedChildren_vtable;
+extern void __cdecl DestroyQueuedFileArray();
 
-struct FUN_00c3c520_class
+struct DestroyQueuedChildren_Class
 {
     const void* vtbl;
-    void __thiscall SetVirtualTable_00c3c520();
+    void __thiscall DestroyQueuedChildren();
 };
 
 // @fnv 0x00c3c520
-// src: GUESS 0x00c3c520 (confidence: low)
+// src: GUESS 0x00c3c520 (confidence: medium)
 // pdb: QueuedChildren::~QueuedChildren | QueuedFiles.obj | debug, object-file run extension, low
-void __thiscall FUN_00c3c520_class::SetVirtualTable_00c3c520()
+void __thiscall DestroyQueuedChildren_Class::DestroyQueuedChildren()
 {
-    vtbl = &DAT_010c14e8;
-    ((void(__thiscall*)(void*))SetVtableAndProcessState_00c3d930)(this);
+    vtbl = &QueuedChildren_vtable;
+    ((void(__thiscall*)(void*))DestroyQueuedFileArray)(this);
 }
 
-extern int DAT_010c1510;
+extern int QueuedParents_vtable;
 // @fnv 0x00c3c570
-// src: GUESS 0x00c3c570 (confidence: low)
+// src: GUESS 0x00c3c570 (confidence: medium)
 // pdb: QueuedParents::~QueuedParents | QueuedFiles.obj | debug, object-file run extension, low
-void __thiscall QueuedParents::SetVtableAndProcessState_00c3c570()
+void __thiscall QueuedParents::DestroyQueuedParents()
 {
-    *reinterpret_cast<int**>(this) = &DAT_010c1510;
-    SetVtableAndProcessState_00c3d930();
+    *reinterpret_cast<int**>(this) = &QueuedParents_vtable;
+    DestroyQueuedFileArray();
 }
 
-extern int DAT_010c14fc;
+extern int _BSSimpleArray_V_NiPointer_VQueuedFile_vtable;
 
-struct FUN_00c3d930_Class
+struct DestroyQueuedFileArray_Class
 {
     void* vftable;
     void __thiscall BSSimpleArray_NiPointer_QueuedFile_1024_Clear(int);
-    void __thiscall SetVtableAndProcessState_00c3d930();
+    void __thiscall DestroyQueuedFileArray();
 };
 
-// Sets the vftable to DAT_010c14fc and calls FUN_00c3d980 with 1.
+// Sets the vftable to _BSSimpleArray_V_NiPointer_VQueuedFile_vtable and calls BSSimpleArray_NiPointer_QueuedFile_1024_Clear with 1.
 // @fnv 0x00c3d930
-// src: GUESS 0x00c3d930 (confidence: low)
+// src: GUESS 0x00c3d930 (confidence: high)
 // pdb: BSSimpleArray<NiPointer<QueuedFile>,1024>::_Reallocate | QueuedFiles.obj | debug, object-file run extension, low
 // pdb params: apBuffer, aiNewSizeInItem
-void __thiscall FUN_00c3d930_Class::SetVtableAndProcessState_00c3d930()
+void __thiscall DestroyQueuedFileArray_Class::DestroyQueuedFileArray()
 {
     char buf[0x18];
-    vftable = &DAT_010c14fc;
+    vftable = &_BSSimpleArray_V_NiPointer_VQueuedFile_vtable;
     BSSimpleArray_NiPointer_QueuedFile_1024_Clear(1);
 }
 
-struct FUN_00c3f6f0_Class
+struct LockFreeQueue_NiPointer_IOTask
 {
     void LockFreeMap_int64_NiPointer_BSTask_int64_IncrementCount();
 };
 
 // @fnv 0x00c3f6f0
-// src: COMMUNITY 0x00c3f6f0
+// src: XBOX_DEBUG_PDB 0x00c3f6f0
 // pdb: LockFreeQueue<NiPointer<IOTask> >::IncrementCount | IOManager.obj | debug, vtable slot, medium
-void FUN_00c3f6f0_Class::LockFreeMap_int64_NiPointer_BSTask_int64_IncrementCount()
+void LockFreeQueue_NiPointer_IOTask::LockFreeMap_int64_NiPointer_BSTask_int64_IncrementCount()
 {
     InterlockedIncrement((volatile long*)((char*)this + 0x18));
 }
 
-struct FUN_00c3f710_Class
+struct LockFreePriorityQueue_NiPointer_IOTask
 {
     void IncrementRefCount();
 };
 
 // @fnv 0x00c3f710
+// src: XBOX_DEBUG_PDB 0x00c3f710
 // pdb: LockFreePriorityQueue<NiPointer<IOTask> >::IncrementCount | IOManager.obj | debug, vtable slot, medium
-void FUN_00c3f710_Class::IncrementRefCount()
+void LockFreePriorityQueue_NiPointer_IOTask::IncrementRefCount()
 {
     InterlockedIncrement((volatile long*)((char*)this + 0xc));
 }
 
-struct FUN_00c3f730_Class
+struct LockFreePriorityQueue_NiPointer_IOTask_View
 {
     void __thiscall DecrementRefCount();
 };
 
 // @fnv 0x00c3f730
+// src: XBOX_DEBUG_PDB 0x00c3f730
 // pdb: LockFreePriorityQueue<NiPointer<IOTask> >::DecrementCount | IOManager.obj | debug, vtable slot, medium
-void __thiscall FUN_00c3f730_Class::DecrementRefCount()
+void __thiscall LockFreePriorityQueue_NiPointer_IOTask_View::DecrementRefCount()
 {
     InterlockedDecrement((volatile long*)(this + 0xc));
 }
 
-struct FUN_00c3fc80_class
+struct InvokeTaskSecondMethod_Class
 {
     void __thiscall CallSecondVirtualMethod(void* p);
 };
 
 // @fnv 0x00c3fc80
-void __thiscall FUN_00c3fc80_class::CallSecondVirtualMethod(void* apObject)
+// src: GUESS 0x00c3fc80 (confidence: low)
+void __thiscall InvokeTaskSecondMethod_Class::CallSecondVirtualMethod(void* apObject)
 {
     ((void(__thiscall*)(void*))(*reinterpret_cast<void***>(apObject))[1])(apObject);
 }
 
-struct FUN_00c35980_Class
+struct BSOcclusionPlane_GetJoinedPlaneType_Class
 {
     int BSOcclusionPlane_GetJoinedPlaneType();
 };
@@ -221,7 +224,7 @@ struct FUN_00c35980_Class
 // Returns 2 if the fields at offsets 0xec or 0xf4 are set, 1 if 0xf0 or 0xf8 are set, otherwise 0.
 // @fnv 0x00c35980
 // src: COMMUNITY 0x00c35980
-int FUN_00c35980_Class::BSOcclusionPlane_GetJoinedPlaneType()
+int BSOcclusionPlane_GetJoinedPlaneType_Class::BSOcclusionPlane_GetJoinedPlaneType()
 {
     if (*(int*)((char*)this + 0xec) || *(int*)((char*)this + 0xf4))
         return 2;
@@ -230,28 +233,29 @@ int FUN_00c35980_Class::BSOcclusionPlane_GetJoinedPlaneType()
     return 0;
 }
 
-struct FUN_00c3a080_Class
+struct BSMultiBoundRoom_CreateClone_Class
 {
     void* __thiscall BSMultiBoundRoom_CreateClone(int arg);
 };
 
 // @fnv 0x00c3a080
 // src: COMMUNITY 0x00c3a080
-void* FUN_00c3a080_Class::BSMultiBoundRoom_CreateClone(int arg)
+void* BSMultiBoundRoom_CreateClone_Class::BSMultiBoundRoom_CreateClone(int arg)
 {
     return 0;
 }
 
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void*);
-struct FUN_00c3a0c0_Class
+struct GetViewerStrings_Class
 {
     void* __thiscall BSMultiBoundNode_GetViewerStrings(unsigned int apStrings);
     void __thiscall AddFirstEmptyFromGlobal(unsigned int a);
 };
 // @fnv 0x00c3a0c0
+// src: XBOX_DEBUG_PDB 0x00c3a0c0
 // pdb: BSMultiBoundRoom::GetViewerStrings | BSMultiBoundRoom.obj | debug, vtable slot, medium
 // pdb params: pStrings
-void __thiscall FUN_00c3a0c0_Class::AddFirstEmptyFromGlobal(unsigned int pArray)
+void __thiscall GetViewerStrings_Class::AddFirstEmptyFromGlobal(unsigned int pArray)
 {
     struct
     {
@@ -260,64 +264,65 @@ void __thiscall FUN_00c3a0c0_Class::AddFirstEmptyFromGlobal(unsigned int pArray)
     } locals;
     char pad[12];
     BSMultiBoundNode_GetViewerStrings(pArray);
-    locals.p = g_01202828;
+    locals.p = BSMultiBoundRoom_ms_RTTI;
     locals.u = (unsigned int)NiViewerStrings_NiGetViewerString_Title(locals.p);
     ((NiTPrimitiveArray<unsigned int>*)pArray)->AddFirstEmpty(locals.u);
 }
 
-struct FUN_00c3a100_Class
+struct BSMultiBoundRoom_LinkObject_Class
 {
     void __thiscall BSMultiBoundRoom_LinkObject(int);
 };
 // @fnv 0x00c3a100
 // src: COMMUNITY 0x00c3a100
-void __thiscall FUN_00c3a100_Class::BSMultiBoundRoom_LinkObject(int)
+void __thiscall BSMultiBoundRoom_LinkObject_Class::BSMultiBoundRoom_LinkObject(int)
 {}
 
-struct FUN_00c3a110_Class
+struct BSMultiBoundRoom_LoadBinary_Class
 {
     void __thiscall BSMultiBoundRoom_LoadBinary(int arg);
 };
 
 // @fnv 0x00c3a110
 // src: COMMUNITY 0x00c3a110
-void FUN_00c3a110_Class::BSMultiBoundRoom_LoadBinary(int arg)
+void BSMultiBoundRoom_LoadBinary_Class::BSMultiBoundRoom_LoadBinary(int arg)
 {}
 
-struct FUN_00c3a120_Class
+struct BSMultiBoundRoom_SaveBinary_Class
 {
     void __thiscall BSMultiBoundRoom_SaveBinary(int);
 };
 
 // @fnv 0x00c3a120
 // src: COMMUNITY 0x00c3a120
-void __thiscall FUN_00c3a120_Class::BSMultiBoundRoom_SaveBinary(int)
+void __thiscall BSMultiBoundRoom_SaveBinary_Class::BSMultiBoundRoom_SaveBinary(int)
 {}
 
-struct FUN_00c3a130_Class
+struct BSMultiBoundRoom_RegisterStreamables_Class
 {
     char __thiscall BSMultiBoundRoom_RegisterStreamables(void* arg);
 };
 
 // @fnv 0x00c3a130
 // src: COMMUNITY 0x00c3a130
-char __thiscall FUN_00c3a130_Class::BSMultiBoundRoom_RegisterStreamables(void* arg)
+char __thiscall BSMultiBoundRoom_RegisterStreamables_Class::BSMultiBoundRoom_RegisterStreamables(void* arg)
 {
     return 1;
 }
 
 extern "C" void __cdecl operator delete(void*, unsigned int);
-struct FUN_00c3a140_Class
+struct ScalarDeletingDestructor_Class
 {
-    void __thiscall FUN_00c39770();
-    void* __thiscall FUN_00c3a140(unsigned int flags);
+    void __thiscall BSMultiBoundRoom_View();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00c39770, then deletes this with operator delete when flags has bit 0 set, and returns this.
+// Calls BSMultiBoundRoom_View, then deletes this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c3a140
+// src: EXE 0x00c3a140
 // pdb: BSMultiBoundRoom::`scalar deleting destructor' | BSMultiBoundRoom.obj | debug, vtable slot, medium
-void* FUN_00c3a140_Class::FUN_00c3a140(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c39770();
+    BSMultiBoundRoom_View();
     if (flags & 1)
         operator delete(this, 0xec);
     return this;
@@ -325,190 +330,193 @@ void* FUN_00c3a140_Class::FUN_00c3a140(unsigned int flags)
 
 // Calls UpdateDownwardPass with data and flags, then invokes the object's virtual method at vtable slot 47 on this.
 // @fnv 0x00c3a5b0
-// src: XBOX_PDB 0x00c3a5b0
+// src: XBOX_RETAIL_PDB 0x00c3a5b0
 // pdb: BSMultiBoundNode::UpdateDownwardPass | BSMultiBoundRoom.obj | retail, vtable slot, high
 // pdb params: UpdateData, uFlags
-void __thiscall BSMultiBoundNode::UpdateDownwardPass_00c3a5b0(NiUpdateData& UpdateData, unsigned int uFlags)
+void __thiscall BSMultiBoundNode::BSMultiBoundNode_UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
 {
     NiNode::UpdateDownwardPass(UpdateData, uFlags);
     UpdateWorldBound();
 }
 
-struct FUN_00c3a620_Class
+struct BSSimpleArray_ShadowSceneLight_1024_Class
 {
-    void __thiscall SetVirtualTableAndProcessState_00c3a620();
+    void __thiscall BSSimpleArray_ShadowSceneLight_1024_Destruct();
 };
-struct FUN_00c3a6a0_Class
+struct ScalarDeletingDestructor_Class_00c3a6a0
 {
-    void* __thiscall FUN_00c3a6a0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c3a6a0
+// src: EXE 0x00c3a6a0
 // pdb: BSSimpleArray<ShadowSceneLight *,1024>::`scalar deleting destructor' | BSMultiBoundRoom.obj | retail, vtable slot, high
-void* __thiscall FUN_00c3a6a0_Class::FUN_00c3a6a0(unsigned int flags)
+void* __thiscall ScalarDeletingDestructor_Class_00c3a6a0::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00c3a620_Class*)this)->SetVirtualTableAndProcessState_00c3a620();
+    ((BSSimpleArray_ShadowSceneLight_1024_Class*)this)->BSSimpleArray_ShadowSceneLight_1024_Destruct();
     if (flags & 1)
         ((MemoryManager*)&g_memoryManager)->Deallocate(this);
     return this;
 }
 
-extern char DAT_01202c50[260];
-extern char DAT_01202fa0[];
+extern char g_acWarningFileName[260];
+extern char g_acMessageFileBasePath[];
 // @fnv 0x00c3bb90
-// src: COMMUNITY 0x00c3bb90
+// src: XBOX_RETAIL_PDB 0x00c3bb90
 // pdb: MessageHandler::SetWarningFileName | MessageHandler.obj | retail, call graph, medium
 // pdb params: apFileName
 void MessageHandler_SetAllWarningFileNames(const char* src)
 {
-    strcpy_s(DAT_01202c50, 260, DAT_01202fa0);
-    strcat_s(DAT_01202c50, 260, src);
+    strcpy_s(g_acWarningFileName, 260, g_acMessageFileBasePath);
+    strcat_s(g_acWarningFileName, 260, src);
 }
 
-namespace fnv_00c3bbe0 {
-extern char DAT_01202b48[260];
-extern char DAT_01202fa0;
+namespace fnv_SetProgramFlowFileName {
+extern char g_acProgramFlowFileName[260];
+extern char g_acMessageFileBasePath;
 char* __cdecl _strcpy_s(char* dest, unsigned int size, const char* src);
 char* __cdecl _strcat_s(char* dest, unsigned int size, const char* src);
 // @fnv 0x00c3bbe0
-// src: COMMUNITY 0x00c3bbe0
+// src: XBOX_RETAIL_PDB 0x00c3bbe0
 // pdb: MessageHandler::SetProgramFlowFileName | MessageHandler.obj | retail, upstream name already matches, high
 // pdb params: apFileName
 void __cdecl MessageHandler_SetProgramFlowFileName(const char* apFileName)
 {
-    _strcpy_s(DAT_01202b48, 260, &DAT_01202fa0);
-    _strcat_s(DAT_01202b48, 260, apFileName);
+    _strcpy_s(g_acProgramFlowFileName, 260, &g_acMessageFileBasePath);
+    _strcat_s(g_acProgramFlowFileName, 260, apFileName);
 }
-}  // namespace fnv_00c3bbe0
+}  // namespace fnv_SetProgramFlowFileName
 
-extern char DAT_01202a40[0x104];
-extern char DAT_01202fa0[0x104];
-// Copies DAT_01202fa0 into DAT_01202a40, then appends p to it.
+extern char g_acProgrammerOutputFileName[0x104];
+extern char g_acMessageFileBasePath[0x104];
+// Copies g_acMessageFileBasePath into g_acProgrammerOutputFileName, then appends p to it.
 // @fnv 0x00c3bc30
-// src: COMMUNITY 0x00c3bc30
+// src: XBOX_RETAIL_PDB 0x00c3bc30
 // pdb: MessageHandler::SetProgrammerOutputFileName | MessageHandler.obj | retail, upstream name already matches, high
 // pdb params: apFileName
 void __cdecl MessageHandler_SetProgrammerOutputFileName(const char* apFileName)
 {
-    strcpy_s(DAT_01202a40, 0x104, DAT_01202fa0);
-    strcat_s(DAT_01202a40, 0x104, apFileName);
+    strcpy_s(g_acProgrammerOutputFileName, 0x104, g_acMessageFileBasePath);
+    strcat_s(g_acProgrammerOutputFileName, 0x104, apFileName);
 }
 
-namespace fnv_00c3bc80 {
-extern char DAT_01202938[256];
-extern char DAT_01202fa0[256];
+namespace fnv_SetCrashTraceFileName {
+extern char g_acCrashTraceFileName[256];
+extern char g_acMessageFileBasePath[256];
 void __cdecl _strcpy_s(char* dst, unsigned int, const char* src);
 void __cdecl _strcat_s(char* dst, unsigned int, const char* src);
-// Copies DAT_01202fa0 into DAT_01202938, then appends src to that buffer.
+// Copies g_acMessageFileBasePath into g_acCrashTraceFileName, then appends src to that buffer.
 // @fnv 0x00c3bc80
-// src: COMMUNITY 0x00c3bc80
+// src: XBOX_RETAIL_PDB 0x00c3bc80
 // pdb: MessageHandler::SetCrashTraceFileName | MessageHandler.obj | retail, upstream name already matches, high
 // pdb params: apFileName
 void __cdecl MessageHandler_SetCrashTraceFileName(const char* apFileName)
 {
-    _strcpy_s(DAT_01202938, 0x104, DAT_01202fa0);
-    _strcat_s(DAT_01202938, 0x104, apFileName);
+    _strcpy_s(g_acCrashTraceFileName, 0x104, g_acMessageFileBasePath);
+    _strcat_s(g_acCrashTraceFileName, 0x104, apFileName);
 }
-}  // namespace fnv_00c3bc80
+}  // namespace fnv_SetCrashTraceFileName
 
-extern const void* DAT_010c14a8;
+extern const void* MessageHandler_vtable;
 
-// Calls BSCoreMessage_BSCoreMessage, sets the vtable to DAT_010c14a8, stores b in bStatic, sets MessageHandler::pHandler to this and returns this.
+// Calls BSCoreMessage_BSCoreMessage, sets the vtable to MessageHandler_vtable, stores b in bStatic, sets MessageHandler::pHandler to this and returns this.
 // @fnv 0x00c3bcf0
 // src: EXE 0x00c3bcf0
 MessageHandler* __thiscall MessageHandler::MessageHandler_00c3bcf0(bool abStatic)
 {
     BSCoreMessage_BSCoreMessage();
-    *(const void**)this = &DAT_010c14a8;
+    *(const void**)this = &MessageHandler_vtable;
     bStatic = abStatic;
     MessageHandler::pHandler = this;
     return this;
 }
 
-struct FUN_00c3c070_Class
+struct std__Ref_count_base__Get_deleter_Class
 {
     void* __thiscall std__Ref_count_base__Get_deleter(int arg);
 };
 
 // @fnv 0x00c3c070
 // src: COMMUNITY 0x00c3c070
-void* __thiscall FUN_00c3c070_Class::std__Ref_count_base__Get_deleter(int arg)
+void* __thiscall std__Ref_count_base__Get_deleter_Class::std__Ref_count_base__Get_deleter(int arg)
 {
     return 0;
 }
 
-extern "C" unsigned char DAT_011af49c;
+extern "C" unsigned char g_bWarningMessageBoxDisabled;
 
 // @fnv 0x00c3c0c0
-// src: GUESS 0x00c3c0c0 (confidence: low)
-void __cdecl Object_ProcessEntries_00c3c0c0()
+// src: GUESS 0x00c3c0c0 (confidence: high)
+void __cdecl ResetWarningSuppression()
 {
     for (int i = 0; i < 0x18; ++i)
-        ((unsigned char*)DAT_011f6370)[i] = 0;
-    DAT_011af49c = 0;
+        ((unsigned char*)g_abWarningContextDisabled)[i] = 0;
+    g_bWarningMessageBoxDisabled = 0;
 }
 
-namespace fnv_00c3d380 {
-struct FUN_00c3d380_Class : public FUN_00c3c520_class
+namespace fnv_ScalarDeletingDestructor {
+struct BSSimpleArray_NiPointer_QueuedFile_1024 : public DestroyQueuedChildren_Class
 {
-    void* __thiscall FUN_00c3d380(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c3d380
+// src: EXE 0x00c3d380
 // pdb: QueuedChildren::`scalar deleting destructor' | QueuedFiles.obj | retail, vtable slot, high
-void* __thiscall FUN_00c3d380_Class::FUN_00c3d380(unsigned int flags)
+void* __thiscall BSSimpleArray_NiPointer_QueuedFile_1024::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVirtualTable_00c3c520();
+    DestroyQueuedChildren();
     if (flags & 1)
         ((MemoryManager*)&g_memoryManager)->Deallocate(this);
     return this;
 }
-}  // namespace fnv_00c3d380
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00c3d410 {
-struct _Base_00441d20
+namespace fnv_DestroySelf {
+struct QueuedFileLoad_Base
 {
-    ~_Base_00441d20();
+    ~QueuedFileLoad_Base();
 };
-struct FUN_00c3d410_Class : _Base_00441d20
+struct DestroySelf_Class : QueuedFileLoad_Base
 {
     void* __thiscall DestroySelf(unsigned int flags);
 };
 // Runs the base destructor, frees this via the memory manager when flags has bit 0 set, and returns this.
 // @fnv 0x00c3d410
 // pdb: QueuedFileEntry::`scalar deleting destructor' | QueuedFiles.obj | retail, vtable slot, high
-void* __thiscall FUN_00c3d410_Class::DestroySelf(unsigned int flags)
+void* __thiscall DestroySelf_Class::DestroySelf(unsigned int flags)
 {
-    _Base_00441d20::~_Base_00441d20();
+    QueuedFileLoad_Base::~QueuedFileLoad_Base();
     if (flags & 1)
         ((MemoryManager*)&g_memoryManager)->Deallocate(this);
     return this;
 }
-}  // namespace fnv_00c3d410
+}  // namespace fnv_DestroySelf
 
-namespace fnv_00c3d950 {
-struct FUN_00c3d950_Class
+namespace fnv_ScalarDeletingDestructor_00c3d950 {
+struct BSSimpleArray_NiPointer_QueuedFile_1024_View
 {
-    void* __thiscall FUN_00c3d950(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c3d950
+// src: EXE 0x00c3d950
 // pdb: BSSimpleArray<NiPointer<QueuedFile>,1024>::`scalar deleting destructor' | QueuedFiles.obj | retail, vtable slot, high
-void* __thiscall FUN_00c3d950_Class::FUN_00c3d950(unsigned int flags)
+void* __thiscall BSSimpleArray_NiPointer_QueuedFile_1024_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00c3d930_Class*)this)->SetVtableAndProcessState_00c3d930();
+    ((DestroyQueuedFileArray_Class*)this)->DestroyQueuedFileArray();
     if (flags & 1)
         ((MemoryManager*)&g_memoryManager)->Deallocate(this);
     return this;
 }
-}  // namespace fnv_00c3d950
+}  // namespace fnv_ScalarDeletingDestructor_00c3d950
 
-struct FUN_00c3fca0_Class
+struct BSTaskManager___int64
 {
     void __thiscall BSTaskManager_int64_RemoveTask(void* a);
-    void __thiscall ProcessStateTransitionFourToFive_00c3fca0(void* p);
+    void __thiscall RunAndRemoveTask(void* p);
 };
-// Sets the field at offset 0xc to 4, calls the object's virtual method at vtable index 2, then sets the field to 5 and calls FUN_0044e050.
+// Sets the field at offset 0xc to 4, calls the object's virtual method at vtable index 2, then sets the field to 5 and calls RemoveTask.
 // @fnv 0x00c3fca0
-// src: GUESS 0x00c3fca0 (confidence: low)
-void __thiscall FUN_00c3fca0_Class::ProcessStateTransitionFourToFive_00c3fca0(void* apObject)
+// src: GUESS 0x00c3fca0 (confidence: medium)
+void __thiscall BSTaskManager___int64::RunAndRemoveTask(void* apObject)
 {
     *(int*)((char*)apObject + 0xc) = 4;
     ((void(__thiscall*)(void*))(*(void***)apObject)[2])(apObject);
@@ -516,14 +524,14 @@ void __thiscall FUN_00c3fca0_Class::ProcessStateTransitionFourToFive_00c3fca0(vo
     BSTaskManager_int64_RemoveTask(apObject);
 }
 
-struct FUN_00c3fe00_Class
+struct LockFreeMapInterface_LockFreeMapInterface_Class
 {
     void* __thiscall LockFreeMapInterface_LockFreeMapInterface(int a, int b, int c, int d);
 };
 // Stores the four arguments into the first four fields and zeroes the fields at offsets 0x10 through 0x20, returning this.
 // @fnv 0x00c3fe00
 // src: COMMUNITY 0x00c3fe00
-void* __thiscall FUN_00c3fe00_Class::LockFreeMapInterface_LockFreeMapInterface(int aiField0, int aiField1, int aiField2, int aiField3)
+void* __thiscall LockFreeMapInterface_LockFreeMapInterface_Class::LockFreeMapInterface_LockFreeMapInterface(int aiField0, int aiField1, int aiField2, int aiField3)
 {
     int* p4 = (int*)((char*)this + 0x14);
     *p4 = 0;
@@ -541,17 +549,17 @@ void* __thiscall FUN_00c3fe00_Class::LockFreeMapInterface_LockFreeMapInterface(i
 
 void __fastcall BSTask_int64_DecRefCount(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-struct FUN_00c416a0_Class
+struct LockFreeMapInterface_Find_0_Class
 {
     bool __thiscall LockFreeMapInterface_Find_0(int a, int b, int c);
 };
-struct FUN_00c3fe80_Class : FUN_00c416a0_Class
+struct LockFreeMapInterface_GetAt_Class : LockFreeMapInterface_Find_0_Class
 {
     bool __thiscall LockFreeMapInterface_GetAt(int a, int b, int c, void** out);
 };
 // @fnv 0x00c3fe80
 // src: COMMUNITY 0x00c3fe80
-bool FUN_00c3fe80_Class::LockFreeMapInterface_GetAt(int aiArg1, int aiArg2, int aiArg3, void** ppOut)
+bool LockFreeMapInterface_GetAt_Class::LockFreeMapInterface_GetAt(int aiArg1, int aiArg2, int aiArg3, void** ppOut)
 {
     bool result = LockFreeMapInterface_Find_0(aiArg1, aiArg2, aiArg3);
     if (result)
@@ -648,42 +656,42 @@ int __cdecl Setting_DataType_00c33090(const char* p)
     return result;
 }
 
-typedef void*(__cdecl* PFN_00c3c100)(void*, void*, unsigned int);
-extern PFN_00c3c100 DAT_01202d5c;
-extern int DAT_01202d70;
+typedef void*(__cdecl* DoMessageBox)(void*, void*, unsigned int);
+extern DoMessageBox g_pfnMessageBoxCallback;
+extern int g_hMessageBoxCbtHook;
 void __cdecl MessageHandler_InstallMessageBoxHook();
 void __cdecl MessageHandler_RemoveMessageBoxHook();
 // @fnv 0x00c3c100
-// src: COMMUNITY 0x00c3c100
+// src: XBOX_DEBUG_PDB 0x00c3c100
 // pdb: MessageHandler::DoMessageBox | MessageHandler.obj | debug, upstream name already matches, high
 // pdb params: apText, apCaption, aiType
 // pdb locals: iretVal
 void* __cdecl MessageHandler_DoMessageBox(void* apText, void* apCaption, unsigned int aiType)
 {
     void* r = 0;
-    if (DAT_01202d5c)
+    if (g_pfnMessageBoxCallback)
     {
         bool bAdjusted = false;
         if (aiType & 3)
         {
             MessageHandler_InstallMessageBoxHook();
-            if (DAT_01202d70)
+            if (g_hMessageBoxCbtHook)
             {
                 aiType &= 0xffffefff;
                 aiType |= 0x2000;
                 bAdjusted = true;
             }
         }
-        r = DAT_01202d5c(apText, apCaption, aiType);
+        r = g_pfnMessageBoxCallback(apText, apCaption, aiType);
         if (bAdjusted)
             MessageHandler_RemoveMessageBoxHook();
     }
     return r;
 }
 
-struct FUN_00c465a0;
-struct FUN_00c4fb10_shell;
-struct FUN_00c61b10;
+struct ConstructWindModifier_Class;
+struct BSMultiBoundSphere;
+struct BSPSysArrayEmitter_View;
 
 typedef NiObject*(__cdecl* PFN_NiObjectLoader)(void);
 
@@ -694,10 +702,10 @@ NiObject* __cdecl NiBSBoneLODController_CreateObject();
 NiObject* __cdecl BSBound_CreateObject();
 NiObject* __cdecl BSXFlags_CreateObject();
 NiObject* __cdecl CreateNamedNode();
-FUN_00c465a0* __cdecl BSWindModifier_CreateObject();
+ConstructWindModifier_Class* __cdecl BSWindModifier_CreateObject();
 NiObject* __cdecl CreatePositionModifierObject();
 NiObject* __cdecl BSFurnitureMarker_CreateObject();
-FUN_00c61b10* __cdecl BSPSysArrayEmitter_CreateObject();
+BSPSysArrayEmitter_View* __cdecl BSPSysArrayEmitter_CreateObject();
 NiObject* __cdecl BSWArray_CreateObject();
 NiObject* __cdecl BSDamageStage_CreateObject();
 NiObject* __cdecl BSBlastNode_CreateObject();
@@ -709,121 +717,122 @@ NiObject* __cdecl CreateNewObject();
 NiObject* __cdecl BSMultiBoundAABB_CreateObject();
 NiObject* __cdecl CreateBC36500Object();
 NiObject* __cdecl BSMultiBoundCapsule_CreateObject();
-FUN_00c4fb10_shell* __cdecl BSMultiBoundSphere_CreateObject();
+BSMultiBoundSphere* __cdecl BSMultiBoundSphere_CreateObject();
 NiObject* __cdecl BSPSysSimpleColorModifier_CreateObject();
 NiObject* __cdecl BSDebrisNode_CreateObject();
 NiObject* __cdecl CreatePositionModifierInstance();
 
-extern char const g_012043dc_arg0[];
-extern char const g_012043e4_arg0[];
-extern char const g_012031b8_arg0[];
-extern char const g_012031e8_arg0[];
-extern char const g_01202de0_arg0[];
-extern char const g_012043d4_arg0[];
-extern char const g_01202e60_arg0[];
-extern char const g_012043c8_arg0[];
-extern char const g_012031c4_arg0[];
-extern char const g_012043b0_arg0[];
-extern char const g_012043a4_arg0[];
-extern char const g_01202e8c_arg0[];
-extern char const g_01202e7c_arg0[];
-extern char const g_01202de8_arg0[];
-extern char const g_01203340_arg0[];
-extern char const g_0120436c_arg0[];
-extern char const g_01202810_arg0[];
-extern char const g_01202e74_arg0[];
-extern char const g_01202820_arg0[];
-extern char const g_01202818_arg0[];
-extern char const g_01204398_arg0[];
-extern char const g_01203108_arg0[];
-extern char const g_01204390_arg0[];
-extern char const g_01202e84_arg0[];
-extern char const g_01204388_arg0[];
+extern char const BSReference_ms_RTTI_name[];
+extern char const BSNodeReferences_ms_RTTI_name[];
+extern char const NiBSBoneLODController_ms_RTTI_name[];
+extern char const BSBound_ms_RTTI_name[];
+extern char const BSXFlags_ms_RTTI_name[];
+extern char const BSDecalPlacementVectorExtraData_ms_RTTI_name[];
+extern char const BSWindModifier_ms_RTTI_name[];
+extern char const BSParentVelocityModifier_ms_RTTI_name[];
+extern char const BSFurnitureMarker_ms_RTTI_name[];
+extern char const BSPSysArrayEmitter_ms_RTTI_name[];
+extern char const BSWArray_ms_RTTI_name[];
+extern char const BSDamageStage_ms_RTTI_name[];
+extern char const BSBlastNode_ms_RTTI_name[];
+extern char const BSValueNode_ms_RTTI_name[];
+extern char const BSPSysMultiTargetEmitterCtlr_ms_RTTI_name[];
+extern char const BSMasterParticleSystem_ms_RTTI_name[];
+extern char const BSMultiBound_ms_RTTI_name[];
+extern char const BSMultiBoundNode_ms_RTTI_name[];
+extern char const BSMultiBoundAABB_ms_RTTI_name[];
+extern char const BSMultiBoundOBB_ms_RTTI_name[];
+extern char const BSMultiBoundCapsule_ms_RTTI_name[];
+extern char const BSMultiBoundSphere_ms_RTTI_name[];
+extern char const BSPSysSimpleColorModifier_ms_RTTI_name[];
+extern char const BSDebrisNode_ms_RTTI_name[];
+extern char const BSPSysStripUpdateModifier_ms_RTTI_name[];
 
 // @fnv 0x00c3a6d0
-// src: COMMUNITY 0x00c3a6d0
+// src: XBOX_RETAIL_PDB 0x00c3a6d0
 // pdb: BSStream::InitLoaders | BSStream.obj | retail, string-set bridge, high
 void BSStream_InitLoaders()
 {
-    NiStream::RegisterObjectLoader(g_012043dc_arg0, BSReference_CreateObject);
-    NiStream::RegisterObjectLoader(g_012043e4_arg0, BSNodeReferences_CreateObject);
-    NiStream::RegisterObjectLoader(g_012031b8_arg0, NiBSBoneLODController_CreateObject);
-    NiStream::RegisterObjectLoader(g_012031e8_arg0, BSBound_CreateObject);
-    NiStream::RegisterObjectLoader(g_01202de0_arg0, BSXFlags_CreateObject);
-    NiStream::RegisterObjectLoader(g_012043d4_arg0, CreateNamedNode);
-    NiStream::RegisterObjectLoader(g_01202e60_arg0, reinterpret_cast<PFN_NiObjectLoader>(BSWindModifier_CreateObject));
-    NiStream::RegisterObjectLoader(g_012043c8_arg0, CreatePositionModifierObject);
-    NiStream::RegisterObjectLoader(g_012031c4_arg0, BSFurnitureMarker_CreateObject);
-    NiStream::RegisterObjectLoader(g_012043b0_arg0, reinterpret_cast<PFN_NiObjectLoader>(BSPSysArrayEmitter_CreateObject));
-    NiStream::RegisterObjectLoader(g_012043a4_arg0, BSWArray_CreateObject);
-    NiStream::RegisterObjectLoader(g_01202e8c_arg0, BSDamageStage_CreateObject);
-    NiStream::RegisterObjectLoader(g_01202e7c_arg0, BSBlastNode_CreateObject);
-    NiStream::RegisterObjectLoader(g_01202de8_arg0, BSValueNode_CreateObject);
-    NiStream::RegisterObjectLoader(g_01203340_arg0, BSPSysMultiTargetEmitterCtlr_CreateObject);
-    NiStream::RegisterObjectLoader(g_0120436c_arg0, BSMasterParticleSystem_CreateObject);
-    NiStream::RegisterObjectLoader(g_01202810_arg0, BSMultiBound_CreateObject);
-    NiStream::RegisterObjectLoader(g_01202e74_arg0, CreateNewObject);
-    NiStream::RegisterObjectLoader(g_01202820_arg0, BSMultiBoundAABB_CreateObject);
-    NiStream::RegisterObjectLoader(g_01202818_arg0, CreateBC36500Object);
-    NiStream::RegisterObjectLoader(g_01204398_arg0, BSMultiBoundCapsule_CreateObject);
-    NiStream::RegisterObjectLoader(g_01203108_arg0, reinterpret_cast<PFN_NiObjectLoader>(BSMultiBoundSphere_CreateObject));
-    NiStream::RegisterObjectLoader(g_01204390_arg0, BSPSysSimpleColorModifier_CreateObject);
-    NiStream::RegisterObjectLoader(g_01202e84_arg0, BSDebrisNode_CreateObject);
-    NiStream::RegisterObjectLoader(g_01204388_arg0, CreatePositionModifierInstance);
+    NiStream::RegisterObjectLoader(BSReference_ms_RTTI_name, BSReference_CreateObject);
+    NiStream::RegisterObjectLoader(BSNodeReferences_ms_RTTI_name, BSNodeReferences_CreateObject);
+    NiStream::RegisterObjectLoader(NiBSBoneLODController_ms_RTTI_name, NiBSBoneLODController_CreateObject);
+    NiStream::RegisterObjectLoader(BSBound_ms_RTTI_name, BSBound_CreateObject);
+    NiStream::RegisterObjectLoader(BSXFlags_ms_RTTI_name, BSXFlags_CreateObject);
+    NiStream::RegisterObjectLoader(BSDecalPlacementVectorExtraData_ms_RTTI_name, CreateNamedNode);
+    NiStream::RegisterObjectLoader(BSWindModifier_ms_RTTI_name, reinterpret_cast<PFN_NiObjectLoader>(BSWindModifier_CreateObject));
+    NiStream::RegisterObjectLoader(BSParentVelocityModifier_ms_RTTI_name, CreatePositionModifierObject);
+    NiStream::RegisterObjectLoader(BSFurnitureMarker_ms_RTTI_name, BSFurnitureMarker_CreateObject);
+    NiStream::RegisterObjectLoader(BSPSysArrayEmitter_ms_RTTI_name, reinterpret_cast<PFN_NiObjectLoader>(BSPSysArrayEmitter_CreateObject));
+    NiStream::RegisterObjectLoader(BSWArray_ms_RTTI_name, BSWArray_CreateObject);
+    NiStream::RegisterObjectLoader(BSDamageStage_ms_RTTI_name, BSDamageStage_CreateObject);
+    NiStream::RegisterObjectLoader(BSBlastNode_ms_RTTI_name, BSBlastNode_CreateObject);
+    NiStream::RegisterObjectLoader(BSValueNode_ms_RTTI_name, BSValueNode_CreateObject);
+    NiStream::RegisterObjectLoader(BSPSysMultiTargetEmitterCtlr_ms_RTTI_name, BSPSysMultiTargetEmitterCtlr_CreateObject);
+    NiStream::RegisterObjectLoader(BSMasterParticleSystem_ms_RTTI_name, BSMasterParticleSystem_CreateObject);
+    NiStream::RegisterObjectLoader(BSMultiBound_ms_RTTI_name, BSMultiBound_CreateObject);
+    NiStream::RegisterObjectLoader(BSMultiBoundNode_ms_RTTI_name, CreateNewObject);
+    NiStream::RegisterObjectLoader(BSMultiBoundAABB_ms_RTTI_name, BSMultiBoundAABB_CreateObject);
+    NiStream::RegisterObjectLoader(BSMultiBoundOBB_ms_RTTI_name, CreateBC36500Object);
+    NiStream::RegisterObjectLoader(BSMultiBoundCapsule_ms_RTTI_name, BSMultiBoundCapsule_CreateObject);
+    NiStream::RegisterObjectLoader(BSMultiBoundSphere_ms_RTTI_name, reinterpret_cast<PFN_NiObjectLoader>(BSMultiBoundSphere_CreateObject));
+    NiStream::RegisterObjectLoader(BSPSysSimpleColorModifier_ms_RTTI_name, BSPSysSimpleColorModifier_CreateObject);
+    NiStream::RegisterObjectLoader(BSDebrisNode_ms_RTTI_name, BSDebrisNode_CreateObject);
+    NiStream::RegisterObjectLoader(BSPSysStripUpdateModifier_ms_RTTI_name, CreatePositionModifierInstance);
 }
 
 extern "C" void __cdecl operator delete(void*, unsigned int);
 
-struct FUN_00c3ba80_Class
+struct ScalarDeletingDestructor_Class_00c3ba80
 {
-    void __thiscall FUN_00c3bab0();
-    void* __thiscall FUN_00c3ba80(unsigned int flags);
+    void __thiscall BSNodeReferences_View();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
     int a, b, c, d;
 };
 
-// Calls FUN_00c3bab0, then deletes this with operator delete when flags has bit 0 set, and returns this.
+// Calls BSNodeReferences_View, then deletes this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c3ba80
+// src: EXE 0x00c3ba80
 // pdb: BSNodeReferences::`scalar deleting destructor' | BSStream.obj | retail, vtable slot, high
-void* __thiscall FUN_00c3ba80_Class::FUN_00c3ba80(unsigned int flags)
+void* __thiscall ScalarDeletingDestructor_Class_00c3ba80::ScalarDeletingDestructor(unsigned int flags)
 {
     int x, y, z;
-    FUN_00c3bab0();
+    BSNodeReferences_View();
     if (flags & 1)
         operator delete(this, 0x18);
     return this;
 }
 
-extern "C" unsigned char DAT_01202d55;
+extern "C" unsigned char g_bYesNoMessageBoxActive;
 void* __cdecl MessageHandler_DoMessageBox(void*, void*, unsigned int);
 
-// Sets DAT_01202d55 to 1, calls FUN_00c3c100 with a, "Confirm" and 0x2034, then resets DAT_01202d55 to 0 and returns the result.
+// Sets g_bYesNoMessageBoxActive to 1, calls DoMessageBox with a, "Confirm" and 0x2034, then resets g_bYesNoMessageBoxActive to 0 and returns the result.
 // @fnv 0x00c3c180
-// src: COMMUNITY 0x00c3c180
+// src: XBOX_DEBUG_PDB 0x00c3c180
 // pdb: MessageHandler::MenuMessageBoxYesNo | MessageHandler.obj | debug, upstream name already matches, high
 // pdb params: apMessageText
 // pdb locals: ibutton
 void* __cdecl MessageHandler_MenuMessageBoxYesNo(void* apMessageText)
 {
     void* result;
-    DAT_01202d55 = 1;
+    g_bYesNoMessageBoxActive = 1;
     result = MessageHandler_DoMessageBox(apMessageText, "Confirm", 0x2034);
-    DAT_01202d55 = 0;
+    g_bYesNoMessageBoxActive = 0;
     return result;
 }
 
-extern unsigned char DAT_01202d55;
+extern unsigned char g_bYesNoMessageBoxActive;
 
-// Sets DAT_01202d55 to 1, calls FUN_00c3c100 with a, "Confirm" and 0x2033, then resets DAT_01202d55 to 0 and returns the result.
+// Sets g_bYesNoMessageBoxActive to 1, calls DoMessageBox with a, "Confirm" and 0x2033, then resets g_bYesNoMessageBoxActive to 0 and returns the result.
 // @fnv 0x00c3c1c0
-// src: COMMUNITY 0x00c3c1c0
+// src: XBOX_DEBUG_PDB 0x00c3c1c0
 // pdb: MessageHandler::MenuMessageBoxYesNoAll | MessageHandler.obj | debug, upstream name already matches, high
 // pdb params: apMessageText
 // pdb locals: ibutton
 void* __cdecl MessageHandler_MenuMessageBoxYesNoAll(void* apMessageText)
 {
-    DAT_01202d55 = 1;
+    g_bYesNoMessageBoxActive = 1;
     void* result = MessageHandler_DoMessageBox(apMessageText, "Confirm", 0x2033);
-    DAT_01202d55 = 0;
+    g_bYesNoMessageBoxActive = 0;
     return result;
 }
 
@@ -838,24 +847,26 @@ void* MessageHandler::DestroyAndFree(unsigned int flags)
 }
 
 extern MemoryManager g_memoryManager;
-// Calls FUN_00c3c570, then deallocates this via g_memoryManager when flags has bit 0 set, and returns this.
+// Calls DestroyQueuedParents, then deallocates this via g_memoryManager when flags has bit 0 set, and returns this.
 // @fnv 0x00c3d3b0
+// src: EXE 0x00c3d3b0
 // pdb: QueuedParents::`scalar deleting destructor' | QueuedFiles.obj | retail, vtable slot, high
-void* QueuedParents::FUN_00c3d3b0(unsigned int flags)
+void* QueuedParents::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_00c3c570();
+    DestroyQueuedParents();
     if (flags & 1)
         ((MemoryManager*)&g_memoryManager)->Deallocate(this);
     return this;
 }
 
-struct FUN_00c42f00_Class
+struct BSTaskThread
 {
     void __thiscall DestroyResources();
-    void* __thiscall FUN_00c3f130(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c3f130
-void* __thiscall FUN_00c42f00_Class::FUN_00c3f130(unsigned int flags)
+// src: EXE 0x00c3f130
+void* __thiscall BSTaskThread::ScalarDeletingDestructor(unsigned int flags)
 {
     this->DestroyResources();
     if (flags & 1)
@@ -863,9 +874,9 @@ void* __thiscall FUN_00c42f00_Class::FUN_00c3f130(unsigned int flags)
     return this;
 }
 
-int __cdecl FUN_00ec6130(int value);
+int __cdecl _strlen_00ec6130(int value);
 
-struct FUN_00c32fb0_cls
+struct GetFormatSize_Class
 {
     int m_00;
     int m_04;
@@ -873,9 +884,9 @@ struct FUN_00c32fb0_cls
     int GetFormatSize();
 };
 
-// Returns a size based on the first character of m_08: 1 for b/c/h, 4 for a/f/i/r/u, and for S/s the result of FUN_00ec6130 on m_04 plus 1, else 0.
+// Returns a size based on the first character of m_08: 1 for b/c/h, 4 for a/f/i/r/u, and for S/s the result of _strlen_00ec6130 on m_04 plus 1, else 0.
 // @fnv 0x00c32fb0
-int FUN_00c32fb0_cls::GetFormatSize()
+int GetFormatSize_Class::GetFormatSize()
 {
     int result = 0;
     if (m_08 != 0)
@@ -898,7 +909,7 @@ int FUN_00c32fb0_cls::GetFormatSize()
         case 's':
             if ((this != 0 ? this->m_04 : 0) != 0)
             {
-                result = FUN_00ec6130(this != 0 ? this->m_04 : 0) + 1;
+                result = _strlen_00ec6130(this != 0 ? this->m_04 : 0) + 1;
             }
             break;
         default:
@@ -921,7 +932,7 @@ struct StateMatrix3
     unsigned int entries[9];
 };
 
-struct FUN_00c337c0_State
+struct BSOcclusionPlane_State
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -972,13 +983,14 @@ struct FUN_00c337c0_State
     unsigned char dirtyE4;
     unsigned char dirtyE5;
 
-    void CopyStateTo(FUN_00c337c0_State* destination, unsigned int unused);
+    void CopyStateTo(BSOcclusionPlane_State* destination, unsigned int unused);
 };
 
 // @fnv 0x00c337c0
+// src: XBOX_DEBUG_PDB 0x00c337c0
 // pdb: BSOcclusionPlane::CopyMembers | BSOcclusionPlane.obj | debug, call graph, medium
 // pdb params: pDest, arCloneData
-void FUN_00c337c0_State::CopyStateTo(FUN_00c337c0_State* destination, unsigned int unused)
+void BSOcclusionPlane_State::CopyStateTo(BSOcclusionPlane_State* destination, unsigned int unused)
 {
     destination->primary = primary;
     destination->dirtyE4 = 1;
@@ -996,23 +1008,23 @@ void FUN_00c337c0_State::CopyStateTo(FUN_00c337c0_State* destination, unsigned i
     destination->scalar = value;
 }
 
-struct FUN_00c347d0_Elem
+struct BSOcclusionPlane_Elem
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
 };
 
-struct FUN_00c347d0_Slot
+struct BSOcclusionPlane_Slot
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    int Probe(FUN_00c347d0_Elem* e);
+    int Probe(BSOcclusionPlane_Elem* e);
 };
 
-struct FUN_00c347d0_Scratch
+struct BSOcclusionPlane_Scratch
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1057,32 +1069,32 @@ struct FUN_00c347d0_Scratch
     unsigned int unkA0;
 };
 
-struct FUN_00c347d0_Obj
+struct BSOcclusionPlane_View
 {
-    FUN_00c347d0_Slot m_slot[6];
+    BSOcclusionPlane_Slot m_slot[6];
     unsigned int m_uiMask;
 };
 
-struct FUN_00c347d0_cls
+struct CompletelyWithinFrustum_Class
 {
-    void Init(FUN_00c347d0_Elem* apPoints);
-    bool BSOcclusionPlane_CompletelyWithinFrustum(FUN_00c347d0_Obj* aPlanes);
+    void Init(BSOcclusionPlane_Elem* apPoints);
+    bool BSOcclusionPlane_CompletelyWithinFrustum(BSOcclusionPlane_View* aPlanes);
 };
 
 // @fnv 0x00c347d0
-// src: COMMUNITY 0x00c347d0
+// src: XBOX_RETAIL_PDB 0x00c347d0
 // pdb: BSOcclusionPlane::CompletelyWithinFrustum | BSOcclusionPlane.obj | retail, upstream name already matches, high
 // pdb params: aPlanes
 // pdb locals: kpoints, i, j
-bool FUN_00c347d0_cls::BSOcclusionPlane_CompletelyWithinFrustum(FUN_00c347d0_Obj* aPlanes)
+bool CompletelyWithinFrustum_Class::BSOcclusionPlane_CompletelyWithinFrustum(BSOcclusionPlane_View* aPlanes)
 {
-    FUN_00c347d0_Scratch b1;
-    FUN_00c347d0_Elem res[4];
+    BSOcclusionPlane_Scratch b1;
+    BSOcclusionPlane_Elem res[4];
     int tt = 4;
-    FUN_00c347d0_Elem* g1 = res;
+    BSOcclusionPlane_Elem* g1 = res;
     while (--tt >= 0)
     {
-        g1 = (FUN_00c347d0_Elem*)((char*)g1 + 12);
+        g1 = (BSOcclusionPlane_Elem*)((char*)g1 + 12);
     }
     int lst;
     int val;
@@ -1133,7 +1145,7 @@ class Scratch18
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
 };
 
-class FUN_00c39a80_cls
+class AddOccluder_Class
 {
   public:
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34,
@@ -1146,10 +1158,10 @@ class FUN_00c39a80_cls
 
 // If a1 is nonzero, acquires a Node from m_c0's Sub08, stores a1 in its m_08, and passes it to m_c0.Consume.
 // @fnv 0x00c39a80
-// src: XBOX_PDB 0x00c39a80
+// src: XBOX_RETAIL_PDB 0x00c39a80
 // pdb: BSMultiBoundRoom::AddOccluder | BSMultiBoundRoom.obj | retail, upstream name already matches, high
 // pdb params: apOccluder
-void FUN_00c39a80_cls::BSMultiBoundRoom_AddOccluder(unsigned int apOccluder)
+void AddOccluder_Class::BSMultiBoundRoom_AddOccluder(unsigned int apOccluder)
 {
     Scratch18 scratch;
     Node* n;
@@ -1162,30 +1174,30 @@ void FUN_00c39a80_cls::BSMultiBoundRoom_AddOccluder(unsigned int apOccluder)
     }
 }
 
-extern "C" int DAT_010c117c;
+extern "C" int BSSimpleArray_PAVShadowSceneLight_vtable;
 
-struct FUN_00c3a220_cls
+struct BSSimpleArray_ShadowSceneLight_1024
 {
     void* m_vptr;
 
     void InitBuffer(int a, int b);
-    FUN_00c3a220_cls* SetVirtualTable_00c3a220();
+    BSSimpleArray_ShadowSceneLight_1024* BSSimpleArray_ShadowSceneLight_1024_Construct();
 };
 
-// Sets the vtable pointer to DAT_010c117c, calls InitBuffer with 0 and 0, and returns this.
+// Sets the vtable pointer to BSSimpleArray_PAVShadowSceneLight_vtable, calls InitBuffer with 0 and 0, and returns this.
 // @fnv 0x00c3a220
-// src: GUESS 0x00c3a220 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00c3a220
 // pdb: BSSimpleArray<ShadowSceneLight *,1024>::BSSimpleArray<ShadowSceneLight *,1024> | BSMultiBoundRoom.obj | debug, call graph, medium
-FUN_00c3a220_cls* FUN_00c3a220_cls::SetVirtualTable_00c3a220()
+BSSimpleArray_ShadowSceneLight_1024* BSSimpleArray_ShadowSceneLight_1024::BSSimpleArray_ShadowSceneLight_1024_Construct()
 {
     int unk04;
     int unk08;
-    m_vptr = (void*)&DAT_010c117c;
+    m_vptr = (void*)&BSSimpleArray_PAVShadowSceneLight_vtable;
     InitBuffer(0, 0);
     return this;
 }
 
-struct FUN_00c3a350_cls
+struct InitBuffer_Class
 {
     void** m_pBuffer;
     unsigned int m_uiLogicalSize;
@@ -1198,7 +1210,7 @@ struct FUN_00c3a350_cls
 };
 
 // @fnv 0x00c3a350
-void FUN_00c3a350_cls::InitBuffer(unsigned int auiCapacity, unsigned int auiCount)
+void InitBuffer_Class::InitBuffer(unsigned int auiCapacity, unsigned int auiCount)
 {
     m_pBuffer = 0;
     m_uiLogicalSize = 0;
@@ -1222,33 +1234,33 @@ void FUN_00c3a350_cls::InitBuffer(unsigned int auiCapacity, unsigned int auiCoun
     }
 }
 
-struct FUN_00c3a4b0_node
+struct RemoveHead_node
 {
-    FUN_00c3a4b0_node* m_00;
+    RemoveHead_node* m_00;
     void* m_04;
     unsigned int m_08;
 };
 
-struct FUN_00c3a4b0_sub
+struct NiTPointerAllocator_unsigned_int_sub
 {
     unsigned int m_uiItemCount;
-    void __thiscall NiTPointerAllocator_unsigned_int_Deallocate(FUN_00c3a4b0_node* p);
+    void __thiscall NiTPointerAllocator_unsigned_int_Deallocate(RemoveHead_node* p);
 };
 
-struct FUN_00c3a4b0_cls
+struct RemoveHead_Class
 {
-    FUN_00c3a4b0_node* m_00;
+    RemoveHead_node* m_00;
     void* m_04;
-    FUN_00c3a4b0_sub m_08;
-    unsigned int __thiscall UpdateState_00c3a4b0();
+    NiTPointerAllocator_unsigned_int_sub m_08;
+    unsigned int __thiscall RemoveHead();
 };
 
 // @fnv 0x00c3a4b0
 // src: GUESS 0x00c3a4b0 (confidence: low)
-unsigned int FUN_00c3a4b0_cls::UpdateState_00c3a4b0()
+unsigned int RemoveHead_Class::RemoveHead()
 {
-    FUN_00c3a4b0_node unusedNode;
-    FUN_00c3a4b0_node* pRemoved = this->m_00;
+    RemoveHead_node unusedNode;
+    RemoveHead_node* pRemoved = this->m_00;
     this->m_00 = this->m_00->m_00;
     if (this->m_00 != 0)
     {
@@ -1265,28 +1277,28 @@ unsigned int FUN_00c3a4b0_cls::UpdateState_00c3a4b0()
     return uiValue;
 }
 
-struct FUN_00c3a530_node
+struct RemoveTail_node
 {
-    FUN_00c3a530_node* m_00;
-    FUN_00c3a530_node* m_04;
+    RemoveTail_node* m_00;
+    RemoveTail_node* m_04;
     void* m_08;
 };
 
-struct FUN_00c3a530_alloc
+struct NiTPointerAllocator_unsigned_int_alloc
 {
     unsigned int m_uiCount;
-    void FreeNode(FUN_00c3a530_node* node);
+    void FreeNode(RemoveTail_node* node);
 };
 
-struct FUN_00c3a530_cls
+struct RemoveTail_Class
 {
-    FUN_00c3a530_node* m_00;
-    FUN_00c3a530_node* m_04;
-    FUN_00c3a530_alloc m_08;
-    void* UpdateState_00c3a530();
+    RemoveTail_node* m_00;
+    RemoveTail_node* m_04;
+    NiTPointerAllocator_unsigned_int_alloc m_08;
+    void* RemoveTail();
 };
 
-struct FUN_00c3a530_pad
+struct RemoveTail_pad
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1298,10 +1310,10 @@ struct FUN_00c3a530_pad
 // src: GUESS 0x00c3a530 (confidence: low)
 // pdb: NiCullingProcess::IsExactKindOf | BSMultiBoundRoom.obj | debug, object-file run extension, low
 // pdb params: pkRTTI
-void* FUN_00c3a530_cls::UpdateState_00c3a530()
+void* RemoveTail_Class::RemoveTail()
 {
-    FUN_00c3a530_pad pad;
-    FUN_00c3a530_node* pNode = m_04;
+    RemoveTail_pad pad;
+    RemoveTail_node* pNode = m_04;
     void* p;
     m_04 = m_04->m_04;
     if (m_04 != 0)
@@ -1321,6 +1333,7 @@ void* FUN_00c3a530_cls::UpdateState_00c3a530()
 
 // Calls the base upward pass, then updates the world bound through the shared virtual declaration.
 // @fnv 0x00c3a5e0
+// src: XBOX_RETAIL_PDB 0x00c3a5e0
 // pdb: BSMultiBoundNode::UpdateUpwardPass | BSMultiBoundRoom.obj | retail, upstream name already matches, high
 void BSMultiBoundNode::UpdateUpwardPass()
 {
@@ -1328,34 +1341,34 @@ void BSMultiBoundNode::UpdateUpwardPass()
     UpdateWorldBound();
 }
 
-namespace fnv_00c3a620 {
-extern "C" void* DAT_010c117c;
+namespace fnv_BSSimpleArray_ShadowSceneLight_1024 {
+extern "C" void* BSSimpleArray_PAVShadowSceneLight_vtable;
 
 class SpawnedBase
 {
   public:
-    void UpdateFields_00b5af80(unsigned int flags);
+    void Clear(unsigned int flags);
     int m_vptr;
     int unk04;
 };
 
-class FUN_00c3a620_cls : public SpawnedBase
+class BSSimpleArray_ShadowSceneLight_1024_View : public SpawnedBase
 {
   public:
-    void SetVirtualTableAndProcessState_00c3a620();
+    void BSSimpleArray_ShadowSceneLight_1024_Destruct();
 };
 
-// Sets the object's vtable pointer to DAT_010c117c and calls SpawnedBase::FUN_00b5af80 with flags 1.
+// Sets the object's vtable pointer to BSSimpleArray_PAVShadowSceneLight_vtable and calls SpawnedBase::Clear with flags 1.
 // @fnv 0x00c3a620
-// src: GUESS 0x00c3a620 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00c3a620
 // pdb: BSSimpleArray<ShadowSceneLight *,1024>::~BSSimpleArray<ShadowSceneLight *,1024> | BSMultiBoundRoom.obj | debug, call graph (shared callers), medium
-void FUN_00c3a620_cls::SetVirtualTableAndProcessState_00c3a620()
+void BSSimpleArray_ShadowSceneLight_1024_View::BSSimpleArray_ShadowSceneLight_1024_Destruct()
 {
     int unk00;
-    this->m_vptr = (int)&DAT_010c117c;
-    this->SpawnedBase::UpdateFields_00b5af80(1);
+    this->m_vptr = (int)&BSSimpleArray_PAVShadowSceneLight_vtable;
+    this->SpawnedBase::Clear(1);
 }
-}  // namespace fnv_00c3a620
+}  // namespace fnv_BSSimpleArray_ShadowSceneLight_1024
 
 extern "C" size_t __cdecl strlen(const char*);
 
@@ -1468,33 +1481,33 @@ void __cdecl BuildDataPath(char* outPath, const char* srcPath, const char* suffi
     }
 }
 
-extern "C" unsigned char DAT_01202b48;
+extern "C" unsigned char g_acProgramFlowFileName;
 
 // @fnv 0x00c3bbd0
 // src: COMMUNITY 0x00c3bbd0
 void* __cdecl GetProgramFlowTextPath()
 {
-    return &DAT_01202b48;
+    return &g_acProgramFlowFileName;
 }
 
-extern char DAT_01202a40[0x104];
+extern char g_acProgrammerOutputFileName[0x104];
 
 // @fnv 0x00c3bc20
 // src: COMMUNITY 0x00c3bc20
 char* __cdecl MessageHandler_GetProgrammerOutputFileName()
 {
-    return DAT_01202a40;
+    return g_acProgrammerOutputFileName;
 }
 
-// FUN_00c3bc70 returns the address of the 0x104-byte scratch buffer that the
-// sibling helpers FUN_00c3bc80 (strcpy_s/strcat_s on it) operate on.
-extern char DAT_01202938[0x104];
+// MessageHandler_GetCrashTraceFileName returns the address of the 0x104-byte scratch buffer that the
+// sibling helpers SetCrashTraceFileName (strcpy_s/strcat_s on it) operate on.
+extern char g_acCrashTraceFileName[0x104];
 
 // @fnv 0x00c3bc70
 // src: COMMUNITY 0x00c3bc70
 char* __cdecl MessageHandler_GetCrashTraceFileName()
 {
-    return DAT_01202938;
+    return g_acCrashTraceFileName;
 }
 
 // @fnv 0x00c3bcd0
@@ -1504,17 +1517,17 @@ int __cdecl return_0_8()
     return 0;
 }
 
-extern "C" unsigned char DAT_011af49d;
-extern "C" unsigned char DAT_011af49e;
-extern "C" unsigned char DAT_011af49f;
-extern unsigned char DAT_011f6370[0x18];
-extern unsigned int DAT_01202d74;
-extern unsigned int DAT_011f6388;
+extern "C" unsigned char g_bAllowYesToAllWarnings;
+extern "C" unsigned char g_bSkipProgramFlows;
+extern "C" unsigned char g_bSkipInitializationFlows;
+extern unsigned char g_abWarningContextDisabled[0x18];
+extern unsigned int pHandler_01202d74;
+extern unsigned int g_pHeapLogger;
 void __cdecl MessageHandler_InitSDM();
 
-// Calls FUN_00c3c460, stores four bytes and a function pointer into globals, clears DAT_011f6370, and copies DAT_01202d74 into DAT_011f6388.
+// Calls InitSDM, stores four bytes and a function pointer into globals, clears g_abWarningContextDisabled, and copies pHandler_01202d74 into g_pHeapLogger.
 // @fnv 0x00c3bd30
-// src: COMMUNITY 0x00c3bd30
+// src: XBOX_RETAIL_PDB 0x00c3bd30
 // pdb: MessageHandler::Init | MessageHandler.obj | retail, upstream name already matches, high
 // pdb params: abDisableWarningMessageBox, abAllowYesToAll, abSkipProgramFlows, abSkipInitializationFlows, apMessageBoxCallback
 // pdb locals: i
@@ -1525,16 +1538,16 @@ void __cdecl MessageHandler_Init(unsigned char abDisableWarningMessageBox, unsig
     unsigned int unk08;
     int i;
     MessageHandler_InitSDM();
-    DAT_011af49c = abDisableWarningMessageBox;
-    DAT_011af49d = abAllowYesToAll;
-    DAT_011af49e = abSkipProgramFlows;
-    DAT_011af49f = abSkipInitializationFlows;
-    DAT_01202d5c = reinterpret_cast<PFN_00c3c100>(apMessageBoxCallback);
+    g_bWarningMessageBoxDisabled = abDisableWarningMessageBox;
+    g_bAllowYesToAllWarnings = abAllowYesToAll;
+    g_bSkipProgramFlows = abSkipProgramFlows;
+    g_bSkipInitializationFlows = abSkipInitializationFlows;
+    g_pfnMessageBoxCallback = reinterpret_cast<DoMessageBox>(apMessageBoxCallback);
     for (i = 0; i < 0x18; i++)
     {
-        DAT_011f6370[i] = 0;
+        g_abWarningContextDisabled[i] = 0;
     }
-    DAT_011f6388 = DAT_01202d74;
+    g_pHeapLogger = pHandler_01202d74;
 }
 
 int* __cdecl MessageHandler_GetWarningFileName();
@@ -1543,6 +1556,7 @@ int __cdecl GetFileSize(int* buf, int* out);
 
 
 // @fnv 0x00c3bda0
+// src: XBOX_RETAIL_PDB 0x00c3bda0
 // pdb: MessageHandler::~MessageHandler | MessageHandler.obj | retail, upstream name already matches, high
 // pdb locals: uisize
 MessageHandler::~MessageHandler()
@@ -1559,13 +1573,13 @@ MessageHandler::~MessageHandler()
 
 // @fnv 0x00c3be40
 // src: GUESS 0x00c3be40 (confidence: high)
-int Object_ReturnZero_00c3be40()
+int C335A0Report()
 {
     return 0;
 }
 
 // @fnv 0x00c3c220
-// src: XBOX_PDB 0x00c3c220
+// src: XBOX_DEBUG_PDB 0x00c3c220
 // pdb: MessageHandler::Output | MessageHandler.obj | debug, upstream name already matches, high
 // pdb params: apFileName, apMessage, pbuffer
 // pdb locals: isize, varArgs
@@ -1578,29 +1592,29 @@ int __cdecl MessageHandler_Output()
 
 extern "C" void __cdecl CbtHookProc(int code, WPARAM wParam, LPARAM lParam);
 
-extern int DAT_01202d70;
+extern int g_hMessageBoxCbtHook;
 
 // @fnv 0x00c3c250
 // src: COMMUNITY 0x00c3c250
 void __cdecl MessageHandler_InstallMessageBoxHook()
 {
-    if (DAT_01202d70 == 0)
+    if (g_hMessageBoxCbtHook == 0)
     {
-        DAT_01202d70 = (int)SetWindowsHookExA(5, (HOOKPROC)CbtHookProc, 0, GetCurrentThreadId());
+        g_hMessageBoxCbtHook = (int)SetWindowsHookExA(5, (HOOKPROC)CbtHookProc, 0, GetCurrentThreadId());
     }
 }
 
 
 
-// If the global hook handle DAT_01202d70 is set, unhooks it with UnhookWindowsHookEx and clears the handle.
+// If the global hook handle g_hMessageBoxCbtHook is set, unhooks it with UnhookWindowsHookEx and clears the handle.
 // @fnv 0x00c3c280
 // src: COMMUNITY 0x00c3c280
 void __cdecl MessageHandler_RemoveMessageBoxHook()
 {
-    if (DAT_01202d70 != 0)
+    if (g_hMessageBoxCbtHook != 0)
     {
-        UnhookWindowsHookEx((HHOOK)DAT_01202d70);
-        DAT_01202d70 = 0;
+        UnhookWindowsHookEx((HHOOK)g_hMessageBoxCbtHook);
+        g_hMessageBoxCbtHook = 0;
     }
 }
 
@@ -1649,7 +1663,7 @@ int __stdcall CbtHookProc(int code, unsigned int wParam, int lParam)
 {
     if (code < 0)
     {
-        return CallNextHookEx((HHOOK)DAT_01202d70, code, wParam, lParam);
+        return CallNextHookEx((HHOOK)g_hMessageBoxCbtHook, code, wParam, lParam);
     }
     switch (code)
     {
@@ -1665,10 +1679,10 @@ int __stdcall CbtHookProc(int code, unsigned int wParam, int lParam)
         break;
     }
     }
-    return CallNextHookEx((HHOOK)DAT_01202d70, code, wParam, lParam);
+    return CallNextHookEx((HHOOK)g_hMessageBoxCbtHook, code, wParam, lParam);
 }
 
-// Sets the vtable to DAT_010c14fc, calls Resize(5, 0), then sets it to DAT_010c1510 and returns this.
+// Sets the vtable to _BSSimpleArray_V_NiPointer_VQueuedFile_vtable, calls Resize(5, 0), then sets it to QueuedParents_vtable and returns this.
 // @fnv 0x00c3c540
 // src: COMMUNITY 0x00c3c540
 // pdb: QueuedParents::QueuedParents | QueuedFiles.obj | debug, object-file run extension, low
@@ -1680,9 +1694,9 @@ int* __thiscall QueuedParents::QueuedParents_00c3c540()
     int unused10;
     int unused14;
 
-    *reinterpret_cast<int**>(this) = &DAT_010c14fc;
+    *reinterpret_cast<int**>(this) = &_BSSimpleArray_V_NiPointer_VQueuedFile_vtable;
     this->Resize(5, 0);
-    *reinterpret_cast<int**>(this) = &DAT_010c1510;
+    *reinterpret_cast<int**>(this) = &QueuedParents_vtable;
 
     return reinterpret_cast<int*>(this);
 }
@@ -1733,6 +1747,7 @@ class C3CAE0Request
 
 // Notifies each task in m_pkTasks with iStatus, then forwards this request and iStatus to g_pkC3CAE0Manager.
 // @fnv 0x00c3cae0
+// src: XBOX_RETAIL_PDB 0x00c3cae0
 // pdb: QueuedFile::Requeue | QueuedFiles.obj | retail, vtable slot, high
 // pdb params: aeNewPriority
 // pdb locals: inumChildren, i, pqueuedFile
@@ -1765,14 +1780,15 @@ class C3D3E0Palette
     int unk00;
 
     ~C3D3E0Palette();
-    C3D3E0Palette* FUN_00c3d3e0(unsigned int uiFlags);
+    C3D3E0Palette* ScalarDeletingDestructor(unsigned int uiFlags);
 };
 
 // Scalar deleting destructor.
 // Destructs the object, frees it via g_kC3D3E0Heap when uiFlags has bit 0 set, and returns this.
 // @fnv 0x00c3d3e0
+// src: EXE 0x00c3d3e0
 // pdb: QueuedFile::`scalar deleting destructor' | QueuedFiles.obj | debug, vtable slot, medium
-C3D3E0Palette* C3D3E0Palette::FUN_00c3d3e0(unsigned int uiFlags)
+C3D3E0Palette* C3D3E0Palette::ScalarDeletingDestructor(unsigned int uiFlags)
 {
     this->C3D3E0Palette::~C3D3E0Palette();
     if (uiFlags & 1)
@@ -1832,7 +1848,7 @@ void Array::Resize(unsigned int reserve, unsigned int count)
     }
 }
 
-class FUN_00c3d870_cls
+class BSSimpleArray_BGSBodyPart_1024
 {
   public:
     virtual void* v0();
@@ -1853,7 +1869,7 @@ class FUN_00c3d870_cls
 // pdb: BSSimpleArray<NiPointer<QueuedFile>,1024>::Add | QueuedFiles.obj | debug, object-file run extension, low
 // pdb params: aValue
 // pdb locals: iindex
-void FUN_00c3d870_cls::QueuedChildren_SetLength(void* a1, void* a2)
+void BSSimpleArray_BGSBodyPart_1024::QueuedChildren_SetLength(void* a1, void* a2)
 {
     void* tmp;
     void* q;
@@ -1880,14 +1896,14 @@ void FUN_00c3d870_cls::QueuedChildren_SetLength(void* a1, void* a2)
     }
 }
 
-struct S_00c3db60_Item
+struct IOManager_Item
 {
-    virtual ~S_00c3db60_Item();
+    virtual ~IOManager_Item();
 };
-struct S_00c3db60_Base
+struct IOManager_Base
 {
-    S_00c3db60_Base();
-    virtual ~S_00c3db60_Base();
+    IOManager_Base();
+    virtual ~IOManager_Base();
     int unk04;
     int unk08;
     int unk0c;
@@ -1913,20 +1929,21 @@ struct S_00c3db60_Base
     int unk5c;
     int unk60;
 };
-struct FUN_00c3db60 : S_00c3db60_Base
+struct IOManager_View : IOManager_Base
 {
-    S_00c3db60_Item* unk64;
-    virtual ~FUN_00c3db60();
+    IOManager_Item* unk64;
+    virtual ~IOManager_View();
 };
 // Destructor that deletes the owned item pointer unk64.
 // @fnv 0x00c3db60
+// src: XBOX_DEBUG_PDB 0x00c3db60
 // pdb: IOManager::~IOManager | IOManager.obj | debug, object-file gap fill, medium
-FUN_00c3db60::~FUN_00c3db60()
+IOManager_View::~IOManager_View()
 {
     delete unk64;
 }
 
-struct FUN_00c3df40_Param1
+struct IOManager_Param1
 {
     int unk00;
     int unk04;
@@ -1935,25 +1952,25 @@ struct FUN_00c3df40_Param1
     __int64 unk10;
 };
 
-struct FUN_00c3df40_Class
+struct IOManager
 {
-    void __thiscall BSTaskManager_int64_RequeueTask(FUN_00c3df40_Param1* a1, __int64 a2);
-    void __thiscall IOManager_RequeueTask(FUN_00c3df40_Param1* apTask, int aeNewPriority);
+    void __thiscall BSTaskManager_int64_RequeueTask(IOManager_Param1* a1, __int64 a2);
+    void __thiscall IOManager_RequeueTask(IOManager_Param1* apTask, int aeNewPriority);
 };
 
 // @fnv 0x00c3df40
-// src: XBOX_PDB 0x00c3df40
+// src: XBOX_DEBUG_PDB 0x00c3df40
 // pdb: IOManager::RequeueTask | IOManager.obj | debug, upstream name already matches, high
 // pdb params: apTask, aeNewPriority
 // pdb locals: ikey
-void __thiscall FUN_00c3df40_Class::IOManager_RequeueTask(FUN_00c3df40_Param1* apTask, int aeNewPriority)
+void __thiscall IOManager::IOManager_RequeueTask(IOManager_Param1* apTask, int aeNewPriority)
 {
     __int64 val = apTask->unk10;
     val = (val & 0xFFFFFFFFFF00FFFFULL) + ((__int64)aeNewPriority << 16);
     this->BSTaskManager_int64_RequeueTask(apTask, val);
 }
 
-struct FUN_00c3f650_cls
+struct Modulo_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1961,7 +1978,7 @@ struct FUN_00c3f650_cls
     unsigned int Modulo(volatile unsigned int value, unsigned int unused);
 };
 // @fnv 0x00c3f650
-unsigned int FUN_00c3f650_cls::Modulo(volatile unsigned int value, unsigned int unused)
+unsigned int Modulo_Class::Modulo(volatile unsigned int value, unsigned int unused)
 {
     return value % m_uiModulus;
 }
@@ -1978,36 +1995,36 @@ unsigned __int64 C3F670Timer::LockFreeMap_int64_NiPointer_BSTask_int64_GenerateK
     return uiTicks;
 }
 
-struct FUN_00c3f690_pair
+struct CopyPair_pair
 {
     int x;
     int y;
 };
 
-struct FUN_00c3f690_cls
+struct CopyPair_Class
 {
     int unk00;
-    void __thiscall CopyPair(FUN_00c3f690_pair p, FUN_00c3f690_pair* out);
+    void __thiscall CopyPair(CopyPair_pair p, CopyPair_pair* out);
 };
 
 // @fnv 0x00c3f690
-void FUN_00c3f690_cls::CopyPair(FUN_00c3f690_pair aPair, FUN_00c3f690_pair* out)
+void CopyPair_Class::CopyPair(CopyPair_pair aPair, CopyPair_pair* out)
 {
     *out = aPair;
 }
 
-struct S_00c3f6b0_Class
+struct IsGreaterOrEqual_Class
 {
     bool IsGreaterOrEqual(__int64 a, __int64 b);
 };
 // Returns whether a is greater than or equal to b.
 // @fnv 0x00c3f6b0
-bool S_00c3f6b0_Class::IsGreaterOrEqual(__int64 a, __int64 b)
+bool IsGreaterOrEqual_Class::IsGreaterOrEqual(__int64 a, __int64 b)
 {
     return a >= b;
 }
 
-struct FUN_00c3fa70_elem
+struct DestroyOwnedElementArray_elem
 {
     virtual int vDtor(int flags);
 };
@@ -2017,7 +2034,7 @@ struct DynamicMemoryAllocator
     void MemoryManager_Deallocate(void* apMem);
 };
 
-extern "C" DynamicMemoryAllocator DAT_011f6238;
+extern "C" DynamicMemoryAllocator g_memoryManager_011f6238_2;
 
 struct TeardownBase
 {
@@ -2025,7 +2042,7 @@ struct TeardownBase
     ~TeardownBase();
 };
 
-struct FUN_00c3fa70_cls : public TeardownBase
+struct DestroyOwnedElementArray_Class : public TeardownBase
 {
     int unk04;
     int unk08;
@@ -2046,18 +2063,19 @@ struct FUN_00c3fa70_cls : public TeardownBase
     int unk44;
     int unk48;
     unsigned int m_uCount4c;
-    FUN_00c3fa70_elem** m_ppItems50;
+    DestroyOwnedElementArray_elem** m_ppItems50;
     void* m_p54;
 
-    virtual ~FUN_00c3fa70_cls();
+    virtual ~DestroyOwnedElementArray_Class();
 };
 
 // @fnv 0x00c3fa70
-FUN_00c3fa70_cls::~FUN_00c3fa70_cls()
+// src: GUESS 0x00c3fa70 (confidence: medium)
+DestroyOwnedElementArray_Class::~DestroyOwnedElementArray_Class()
 {
     unsigned int i = 0;
-    FUN_00c3fa70_elem* item3;
-    FUN_00c3fa70_elem* eTmp;
+    DestroyOwnedElementArray_elem* item3;
+    DestroyOwnedElementArray_elem* eTmp;
     for (; i < m_uCount4c; i++)
     {
         item3 = m_ppItems50[i];
@@ -2065,9 +2083,9 @@ FUN_00c3fa70_cls::~FUN_00c3fa70_cls()
         (eTmp != 0) ? eTmp->vDtor(1) : 0;
     }
     void* pItems = m_ppItems50;
-    DAT_011f6238.MemoryManager_Deallocate(pItems);
+    g_memoryManager_011f6238_2.MemoryManager_Deallocate(pItems);
     void* pTail2 = m_p54;
-    DAT_011f6238.MemoryManager_Deallocate(pTail2);
+    g_memoryManager_011f6238_2.MemoryManager_Deallocate(pTail2);
 }
 
 struct BoundShape
@@ -2200,7 +2218,7 @@ struct MultiBoundNodeStandIn
 };
 
 // @fnv 0x00c39890
-// src: XBOX_PDB 0x00c39890
+// src: XBOX_RETAIL_PDB 0x00c39890
 // pdb: BSMultiBoundRoom::OnVisible | BSMultiBoundRoom.obj | retail, upstream name already matches, high
 // pdb params: kCuller
 // pdb locals: pprevcfrustum, pcfrustum, kpushcull, kresult, pkbsCuller, i, pkChild
@@ -2311,9 +2329,9 @@ union SettingValue
     float real;
     const char* string;
 };
-extern SettingValue DAT_01202800;
+extern SettingValue g_bAD6F40DefaultEnabled;
 
-struct FUN_00c33280_Class
+struct Setting
 {
     unsigned int m_00;
     SettingValue value;
@@ -2321,13 +2339,13 @@ struct FUN_00c33280_Class
     void __thiscall Setting_GetViewerStrings(NiTPrimitiveArray<unsigned int>* apStringsA);
 };
 
-// Builds two spaces plus m_08 in a 256-byte buffer, formats value by the type from FUN_00c33090(m_08), and adds the helper's result to arr via AddFirstEmpty.
+// Builds two spaces plus m_08 in a 256-byte buffer, formats value by the type from Setting_DataType(m_08), and adds the helper's result to arr via AddFirstEmpty.
 // @fnv 0x00c33280
-// src: XBOX_PDB 0x00c33280
+// src: XBOX_RETAIL_PDB 0x00c33280
 // pdb: Setting::GetViewerStrings | Setting.obj | retail, upstream name already matches, high
 // pdb params: apStringsA
 // pdb locals: pname
-void __thiscall FUN_00c33280_Class::Setting_GetViewerStrings(NiTPrimitiveArray<unsigned int>* apStringsA)
+void __thiscall Setting::Setting_GetViewerStrings(NiTPrimitiveArray<unsigned int>* apStringsA)
 {
     char aBuf[256];
     unsigned int ai;
@@ -2362,22 +2380,22 @@ void __thiscall FUN_00c33280_Class::Setting_GetViewerStrings(NiTPrimitiveArray<u
     switch (Setting_DataType_00c33090(m_08))
     {
     case 0:
-        d4 = this ? &value.boolean : (DAT_01202800.boolean = false, &DAT_01202800.boolean);
+        d4 = this ? &value.boolean : (g_bAD6F40DefaultEnabled.boolean = false, &g_bAD6F40DefaultEnabled.boolean);
         bi = NiGetViewerString(aBuf, *d4);
         apStringsA->AddFirstEmpty(bi);
         break;
     case 1:
     case 2:
-        by = this ? &value.character : (DAT_01202800.character = 0, &DAT_01202800.character);
+        by = this ? &value.character : (g_bAD6F40DefaultEnabled.character = 0, &g_bAD6F40DefaultEnabled.character);
         gf = FormatStringAssignment(aBuf, *by);
         apStringsA->AddFirstEmpty(gf);
     case 3:
-        ap = this ? &value.integer : (DAT_01202800.integer = 0, &DAT_01202800.integer);
+        ap = this ? &value.integer : (g_bAD6F40DefaultEnabled.integer = 0, &g_bAD6F40DefaultEnabled.integer);
         fl = NiGetViewerString_00a7d4d0(aBuf, *ap);
         apStringsA->AddFirstEmpty(fl);
         break;
     case 5:
-        ff = this ? &value.real : (DAT_01202800.real = 0.0f, &DAT_01202800.real);
+        ff = this ? &value.real : (g_bAD6F40DefaultEnabled.real = 0.0f, &g_bAD6F40DefaultEnabled.real);
         eh = NiGetViewerString_00a7d550(aBuf, *ff);
         apStringsA->AddFirstEmpty(eh);
         break;
@@ -2391,76 +2409,76 @@ void __thiscall FUN_00c33280_Class::Setting_GetViewerStrings(NiTPrimitiveArray<u
         break;
     case 4:
     default:
-        cb = this ? &value.unsignedInteger : (DAT_01202800.unsignedInteger = 0, &DAT_01202800.unsignedInteger);
+        cb = this ? &value.unsignedInteger : (g_bAD6F40DefaultEnabled.unsignedInteger = 0, &g_bAD6F40DefaultEnabled.unsignedInteger);
         dg = NiGetViewerString_00a7d510(aBuf, *cb);
         apStringsA->AddFirstEmpty(dg);
         break;
     }
 }
 
-struct FUN_00c3a250_Class
+struct Remove_Class
 {
-    void FUN_00c3a250(int& a);
+    void Remove(int& a);
 };
 
-struct FUN_00c39ad0_Class
+struct BSMultiBoundRoom
 {
     int unk00[0x30];
-    FUN_00c3a250_Class m_c0;
+    Remove_Class m_c0;
 
     void BSMultiBoundRoom_RemoveOccluder(int apOccluder);
 };
 
-// If a is non-zero, forwards it to m_c0.FUN_00c3a250.
+// If a is non-zero, forwards it to m_c0.Remove.
 // @fnv 0x00c39ad0
-// src: XBOX_PDB 0x00c39ad0
+// src: XBOX_RETAIL_PDB 0x00c39ad0
 // pdb: BSMultiBoundRoom::RemoveOccluder | BSMultiBoundRoom.obj | retail, upstream name already matches, high
 // pdb params: apOccluder
-void FUN_00c39ad0_Class::BSMultiBoundRoom_RemoveOccluder(int apOccluder)
+void BSMultiBoundRoom::BSMultiBoundRoom_RemoveOccluder(int apOccluder)
 {
     int pad0[10];
     int pad1[9];
     if (apOccluder)
     {
-        m_c0.FUN_00c3a250(apOccluder);
+        m_c0.Remove(apOccluder);
     }
 }
 
-struct S00c3a2e0_Ptr
+struct S_Alloc_Ptr
 {
     void* unk00;
-    void FUN_0066b0d0(void* value);
+    void Reset_Class_0066b0d0(void* value);
 };
 
-struct S00c3a2e0_Node
+struct S_Alloc_Node
 {
-    S00c3a2e0_Node* unk00;
+    S_Alloc_Node* unk00;
     void* unk04;
-    S00c3a2e0_Ptr unk08;
+    S_Alloc_Ptr unk08;
 };
 
-struct S00c3a2e0_Alloc
+struct NiTPointerAllocator_unsigned_int_Alloc
 {
     void* unk00;
     void NiTPointerAllocator_unsigned_int_Deallocate(void* value);
 };
 
-struct S00c3a2e0_Cls
+struct S_Alloc_Class
 {
-    S00c3a2e0_Node* unk00;
+    S_Alloc_Node* unk00;
     unsigned int unk04;
-    S00c3a2e0_Alloc unk08;
+    NiTPointerAllocator_unsigned_int_Alloc unk08;
 
-    void ProcessEntries_00c3a2e0();
+    void S_Alloc_00c3a2e0();
 };
 
-// Walks the list from unk00, calls FUN_0066b0d0(0) on each node and passes it to FUN_0045cee0, then zeroes unk08.unk00, unk00 and unk04.
+// Walks the list from unk00, calls Reset_Class_0066b0d0(0) on each node and passes it to Deallocate, then zeroes unk08.unk00, unk00 and unk04.
 // @fnv 0x00c3a2e0
 // src: GUESS 0x00c3a2e0 (confidence: low)
-void S00c3a2e0_Cls::ProcessEntries_00c3a2e0()
+void S_Alloc_Class::S_Alloc_00c3a2e0()
 {
-    S00c3a2e0_Node* pNext;
-    S00c3a2e0_Node* p;
+    S_Alloc_Node* pNext;
+    S_Alloc_Node* p;
     int u1;
     int u2;
     int u3;
@@ -2472,7 +2490,7 @@ void S00c3a2e0_Cls::ProcessEntries_00c3a2e0()
     {
         pNext = p;
         p = p->unk00;
-        pNext->unk08.FUN_0066b0d0(0);
+        pNext->unk08.Reset_Class_0066b0d0(0);
         this->unk08.NiTPointerAllocator_unsigned_int_Deallocate(pNext);
     }
     this->unk08.unk00 = 0;
@@ -2485,12 +2503,12 @@ void S00c3a2e0_Cls::ProcessEntries_00c3a2e0()
 void nullsub_339()
 {}
 
-extern int DAT_01202d78;
-extern char* DAT_01202d58;
-extern bool DAT_01202d90;
-extern char DAT_01015890[];
-extern char DAT_010c14c0[];
-extern char DAT_0101f520[];
+extern int g_kLogWriteCriticalSection;
+extern char* g_pLogHeaderAuthorInfo;
+extern bool g_bWritingLogHeader;
+extern char str_UNKNOWN[];
+extern char str_By[];
+extern char g_acNewlineText[];
 extern "C" int __cdecl sprintf_s(char*, unsigned int, const char*, ...);
 struct C3BEFile
 {
@@ -2502,7 +2520,7 @@ struct C3BEFile
 };
 // Returns true immediately; the unreachable code after it writes text to path through a file object, recursing once with a message under a critical section.
 // @fnv 0x00c3be50
-// src: COMMUNITY 0x00c3be50
+// src: XBOX_DEBUG_PDB 0x00c3be50
 // pdb: MessageHandler::WriteFile | MessageHandler.obj | debug, upstream name already matches, high
 // pdb params: apFileName, apBuffer, abFlush
 // pdb locals: bres, File, streamHeader, pauthor, isize, uiWrite
@@ -2511,19 +2529,19 @@ bool __cdecl MessageHandler_WriteFile(const char* apFileName, const char* apBuff
     return true;
     if (!apFileName)
         return true;
-    EnterCriticalSection((LPCRITICAL_SECTION)&DAT_01202d78);
-    if (DAT_01202d58 && !DAT_01202d90)
+    EnterCriticalSection((LPCRITICAL_SECTION)&g_kLogWriteCriticalSection);
+    if (g_pLogHeaderAuthorInfo && !g_bWritingLogHeader)
     {
-        DAT_01202d90 = true;
-        char* prefix = DAT_01202d58 + 8;
+        g_bWritingLogHeader = true;
+        char* prefix = g_pLogHeaderAuthorInfo + 8;
         if (!*prefix)
-            prefix = DAT_01015890;
+            prefix = str_UNKNOWN;
         char buffer[256];
-        sprintf_s(buffer, 256, DAT_010c14c0, DAT_01202d58 + 0xe0, prefix);
+        sprintf_s(buffer, 256, str_By, g_pLogHeaderAuthorInfo + 0xe0, prefix);
         MessageHandler_WriteFile(apFileName, buffer, false);
-        DAT_01202d90 = false;
+        g_bWritingLogHeader = false;
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_01202d78);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&g_kLogWriteCriticalSection);
     bool success = false;
     C3BEFile file(apFileName, 1, 1, 0);
     if (file.m_00 == 0)
@@ -2531,10 +2549,10 @@ bool __cdecl MessageHandler_WriteFile(const char* apFileName, const char* apBuff
         unsigned __int64 written = strlen(apBuffer);
         unsigned __int64 length;
         file.m_00 = file.BSSystemFile_DoWrite(apBuffer, written, &length);
-        if (!DAT_01202d90 && success && (apBuffer[written - 2] != '\r' || apBuffer[written - 1] != '\n'))
+        if (!g_bWritingLogHeader && success && (apBuffer[written - 2] != '\r' || apBuffer[written - 1] != '\n'))
         {
             written = 2;
-            file.m_00 = file.BSSystemFile_DoWrite(DAT_0101f520, written, &length);
+            file.m_00 = file.BSSystemFile_DoWrite(g_acNewlineText, written, &length);
         }
         if (abFlush)
             file.m_00 = file.BSSystemFile_DoFlush();
@@ -2581,7 +2599,7 @@ struct Vtbl090
     int limit;
 };
 
-struct FUN_00c42b60_class
+struct DrainPendingEntries_Class
 {
     Vtbl090* vtbl;
     int unk04;
@@ -2589,13 +2607,13 @@ struct FUN_00c42b60_class
     int count;
     Node090* head;
     int CopyData_00c42b80();
-    void UpdateReferenceState_00c3f090(Node090* node);
+    void UpdateReferenceState(Node090* node);
 };
 
-// Clears node's pointer (via FUN_0044dd60), pushes node onto head, increments count, and calls FUN_00c42b80 when count equals vtbl->limit.
+// Clears node's pointer (via BSTask_int64_DecRefCount), pushes node onto head, increments count, and calls CopyData when count equals vtbl->limit.
 // @fnv 0x00c3f090
 // src: GUESS 0x00c3f090 (confidence: low)
-void FUN_00c42b60_class::UpdateReferenceState_00c3f090(Node090* node)
+void DrainPendingEntries_Class::UpdateReferenceState(Node090* node)
 {
     int CN2;
     int CN;
@@ -2622,7 +2640,7 @@ void FUN_00c42b60_class::UpdateReferenceState_00c3f090(Node090* node)
         CopyData_00c42b80();
 }
 
-struct FUN_00c41610_Obj
+struct SetSlotValue_Class
 {
     void* unk00;
     unsigned int unk04;
@@ -2630,24 +2648,24 @@ struct FUN_00c41610_Obj
     int __thiscall SetSlotValue(void* arg);
 };
 
-struct FUN_00c3f750_Class
+struct LockFreeMap_GetInterface_Class
 {
     void* unk00;
     void* unk04;
     void* unk08;
     void* unk0c;
     void* unk10;
-    FUN_00c41610_Obj* unk14;
+    SetSlotValue_Class* unk14;
 
     int __thiscall LockFreeMap_GetInterface();
 };
 
-extern "C" int(__stdcall* DAT_00fdf044)(unsigned int index);
+extern "C" int(__stdcall* g_pfnTlsGetValue)(unsigned int index);
 
-// Calls DAT_00fdf044 with unk14->unk04 and returns the result if nonzero; otherwise returns unk14->SetSlotValue(this).
+// Calls g_pfnTlsGetValue with unk14->unk04 and returns the result if nonzero; otherwise returns unk14->SetSlotValue(this).
 // @fnv 0x00c3f750
 // src: COMMUNITY 0x00c3f750
-int __thiscall FUN_00c3f750_Class::LockFreeMap_GetInterface()
+int __thiscall LockFreeMap_GetInterface_Class::LockFreeMap_GetInterface()
 {
     int tmp;
     int d2;
@@ -2656,11 +2674,11 @@ int __thiscall FUN_00c3f750_Class::LockFreeMap_GetInterface()
     int v;
     int j;
     int found;
-    FUN_00c41610_Obj* obj;
+    SetSlotValue_Class* obj;
 
     obj = this->unk14;
     v = (int)obj->unk04;
-    found = DAT_00fdf044((unsigned int)v);
+    found = g_pfnTlsGetValue((unsigned int)v);
 
     if (found)
     {

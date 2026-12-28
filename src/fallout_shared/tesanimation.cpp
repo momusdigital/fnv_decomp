@@ -7,6 +7,7 @@
 unsigned int __cdecl BSStringLength(const char*);
 
 // @fnv 0x0047f9f0
+// src: XBOX_RETAIL_PDB 0x0047f9f0
 // pdb: TESAnimation::~TESAnimation | TESAnimation.obj | retail, upstream name already matches, high
 TESAnimation::~TESAnimation()
 {
@@ -15,6 +16,7 @@ TESAnimation::~TESAnimation()
 
 // Removes and deletes every filename string from the animation list until it is empty.
 // @fnv 0x0047fa50
+// src: XBOX_RETAIL_PDB 0x0047fa50
 // pdb: TESAnimation::ClearDataComponent | TESAnimation.obj | retail, vtable slot, high
 // pdb locals: pkfFilename
 void TESAnimation::ClearComponent()
@@ -78,6 +80,7 @@ TESAnimation::TESAnimation()
 
 int __cdecl _stricmp(const char*, const char*);
 // @fnv 0x0047fcb0
+// src: XBOX_RETAIL_PDB 0x0047fcb0
 // pdb: TESAnimation::IsKFFileInList | TESAnimation.obj | retail, upstream name already matches, high
 // pdb params: apFilename
 // pdb locals: pkfFileList, pkfFilename
@@ -104,6 +107,7 @@ struct TaskQueueInterface
 };
 // If the path is not already present, allocates a copy of it, copies the string into it and appends it to the list.
 // @fnv 0x0047fd20
+// src: XBOX_DEBUG_PDB 0x0047fd20
 // pdb: TESAnimation::AddKFFile | TESAnimation.obj | debug, object-file gap fill, medium
 // pdb params: apFilename
 // pdb locals: iFilenameLen, pkfFilename
@@ -121,6 +125,7 @@ void TESAnimation::AddPathToList(const char* apPath)
 
 // Casts apCopyFC to TESAnimation, frees this component, then copies each filename from the source's file list via AddPathToList.
 // @fnv 0x0047fb50
+// src: XBOX_RETAIL_PDB 0x0047fb50
 // pdb: TESAnimation::CopyComponent | TESAnimation.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pkfFileList, pcopy, pkfFilename
@@ -143,6 +148,7 @@ void TESAnimation::CopyFromBase(BaseFormComponent* apCopyFC)
 int __cdecl CompareNamesNoCase(const char* a, const char* b);
 
 // @fnv 0x0047fbd0
+// src: XBOX_RETAIL_PDB 0x0047fbd0
 // pdb: TESAnimation::CompareComponent | TESAnimation.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pkfFileList, pkfFileListCompare, pcompare, pkfFilename, pkfFilenameCompare

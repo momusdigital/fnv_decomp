@@ -92,7 +92,7 @@ public:
     hkpConstraintOwner* getOwner() const;
     hkBool isConstrainedToWorld() const throw();
     ConstraintPriority getPriority() const { return (ConstraintPriority)m_priority; }
-    hkpConstraintInstance* clone_00cf3fa0(hkpEntity* newEntityA, hkpEntity* newEntityB, int mode) const throw();
+    hkpConstraintInstance* hkpConstraintInstance_clone(hkpEntity* newEntityA, hkpEntity* newEntityB, int mode) const throw();
 
     hkpConstraintOwner* m_owner; // src: XBOX_RETAIL_PDB +0x8 (old: m_pOwnerObject)
     hkpConstraintData* m_data;

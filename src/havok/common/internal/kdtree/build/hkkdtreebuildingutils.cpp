@@ -135,7 +135,7 @@ void __cdecl hkKdTreeBuildingUtils_buildTree(void* buffers, int* treeOut, int pr
     soundObj.Stop();
 }
 
-struct __declspec(align(16)) S_00d9dab0_Aabb16
+struct __declspec(align(16)) hkKdTreeBuildingUtils_Aabb16
 {
     unsigned short m_min0;
     unsigned short m_min1;
@@ -147,29 +147,30 @@ struct __declspec(align(16)) S_00d9dab0_Aabb16
     unsigned short m_key1;
 };
 
-struct S_00d9dab0_Coll
+struct hkKdTreeBuildingUtils_Coll
 {
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0c();
     virtual unsigned int GetIteratorKey(int i);
-    virtual void getAabb(unsigned int key, S_00d9dab0_Aabb16* out);
+    virtual void getAabb(unsigned int key, hkKdTreeBuildingUtils_Aabb16* out);
 };
 
 // Fills out[start..end) with AABBs from coll, storing the iterator key split into m_key and m_key1 in each entry.
 // @fnv 0x00d9dab0
+// src: XBOX_RETAIL_PDB 0x00d9dab0
 // pdb: hkKdTreeBuildingUtils::projectPrimitives | hkKdTreeBuildingUtils.obj | retail, call graph, medium
 // pdb params: mediator, startIdx, endIdx, entriesOut
 // pdb locals: bounds, primId
-void FillAabbArray(S_00d9dab0_Coll* coll, int start, int end, S_00d9dab0_Aabb16* out)
+void FillAabbArray(hkKdTreeBuildingUtils_Coll* coll, int start, int end, hkKdTreeBuildingUtils_Aabb16* out)
 {
-    S_00d9dab0_Aabb16* p = out + start;
+    hkKdTreeBuildingUtils_Aabb16* p = out + start;
     for (int i = start; i < end; i++)
     {
         _mm_prefetch((const char*)(p + 4), _MM_HINT_NTA);
         unsigned int key = coll->GetIteratorKey(i);
-        S_00d9dab0_Aabb16 aabb;
+        hkKdTreeBuildingUtils_Aabb16 aabb;
         coll->getAabb(key, &aabb);
         aabb.m_key = (unsigned short)key;
         aabb.m_key1 = (unsigned short)(key >> 16);
@@ -206,7 +207,7 @@ struct S9d950_Box
 
 // Relocates pair entries in apA->m_pairs when aiB >= 8, then stores the max of apC's four fields into apA->unk0c.
 // @fnv 0x00d9d950
-// src: HAVOK_LIB 0x00d9d950
+// src: XBOX_DEBUG_PDB 0x00d9d950
 // pdb: hkKdTreeBuildingUtils::completeDistributedBuild | hkKdTreeBuildingUtils.obj | debug, upstream name already matches, high
 // pdb params: treeInOut, numPrimitives, depths, subJobSizes
 void __cdecl hkKdTreeBuildingUtils_completeDistributedBuild(S9d950_Owner* treeInOut, int numPrimitives, const S9d950_Box* depths, const int* subJobSizes)

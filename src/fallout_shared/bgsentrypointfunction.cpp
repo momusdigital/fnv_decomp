@@ -47,7 +47,7 @@ float RandomFloat(float afMin, float afMax);
 
 // Validates arguments, then adds a random float between the source's two values to the first value in apapValues.
 // @fnv 0x005e5d80
-// src: XBOX_RETAIL_PDB 0x005e5d80 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x005e5d80
 // pdb: BGSEntryPointFunction::AddRangeToValueFunction | BGSEntryPointFunction.obj | retail, object-file run extension, high
 // pdb params: apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData
 // pdb locals: pvalue, pfunctionData
@@ -123,7 +123,7 @@ bool BGSEntryPointFunction_CheckFunctionArguments(int iUnused, int iType, E5DF0A
 
 // Validates the modifier, then adds the counter value times ReadValueA to the result.
 // @fnv 0x005e5df0
-// src: XBOX_RETAIL_PDB 0x005e5df0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x005e5df0
 // pdb: BGSEntryPointFunction::AddActorValueMultFunction | BGSEntryPointFunction.obj | retail, object-file run extension, high
 // pdb params: apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData
 // pdb locals: pperkOwner, pvalue, eactorValue, fmult, pfunctionData
@@ -145,7 +145,7 @@ extern "C" char* __cdecl fnv_strcpy(char* dst, const char* src);
 
 // Replaces choiceText with an allocated copy of text, or zero when text is null.
 // @fnv 0x005e6c60
-// src: XBOX_PDB 0x005e6c60
+// src: XBOX_RETAIL_PDB 0x005e6c60
 // pdb: BGSEntryPointFunctionDataActivateChoice::SetLabel | BGSEntryPointFunction.obj | retail, upstream name already matches, high
 // pdb params: apLabel
 void BGSEntryPointFunctionDataActivateChoice::SetLabel(const char* apLabel)
@@ -161,9 +161,9 @@ void BGSEntryPointFunctionDataActivateChoice::SetLabel(const char* apLabel)
 }
 
 bool __cdecl BGSEntryPointFunction_CheckFunctionArguments(int, int, void*, void*, unsigned char, void*, void*);
-// Calls FUN_005e5b80 to validate arguments, then writes the result of a5->FUN_006b9130() into the float pointed to by *a4.
+// Calls CheckFunctionArguments to validate arguments, then writes the result of a5->CombatTimer_GetTargetTime() into the float pointed to by *a4.
 // @fnv 0x005e5c70
-// src: XBOX_RETAIL_PDB 0x005e5c70 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x005e5c70
 // pdb: BGSEntryPointFunction::SetValueFunction | BGSEntryPointFunction.obj | retail, object-file run extension, high
 // pdb params: apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData
 // pdb locals: pvalue, pfunctionData
@@ -187,7 +187,7 @@ float __cdecl abs(float);
 
 // Validates entry function arguments, then sets the first value in apapValues to its absolute value.
 // @fnv 0x005e5ea0
-// src: XBOX_RETAIL_PDB 0x005e5ea0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x005e5ea0
 // pdb: BGSEntryPointFunction::AbsoluteValueFunction | BGSEntryPointFunction.obj | retail, object-file run extension, high
 // pdb params: apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData
 // pdb locals: pvalue
@@ -202,7 +202,7 @@ void __cdecl BGSEntryPointFunction_AbsoluteValueFunction(int apPerkOwner, int ae
 }
 
 // @fnv 0x005e5ef0
-// src: XBOX_RETAIL_PDB 0x005e5ef0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x005e5ef0
 // pdb: BGSEntryPointFunction::NegativeAbsoluteValueFunction | BGSEntryPointFunction.obj | retail, object-file run extension, high
 // pdb params: apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData
 // pdb locals: pvalue
@@ -219,32 +219,36 @@ void BGSEntryPointFunction_NegativeAbsoluteValueFunction(int apPerkOwner, int ae
 void __cdecl _Deallocate(void*);
 
 // @fnv 0x005e6490
+// src: XBOX_DEBUG_PDB 0x005e6490
 // pdb: BGSEntryPointFunctionDataTwoValue::~BGSEntryPointFunctionDataTwoValue | BGSEntryPointFunction.obj | debug, upstream name already matches, high
-void BGSEntryPointFunctionDataTwoValue::FUN_005e6490()
+void BGSEntryPointFunctionDataTwoValue::BGSEntryPointFunctionDataTwoValue_Destruct()
 {
     BGSEntryPointFunctionData::~BGSEntryPointFunctionData();
 }
 
 // @fnv 0x005e64e0
-void* BGSEntryPointFunctionDataTwoValue::FUN_005e64e0(unsigned int flags)
+// src: EXE 0x005e64e0
+void* BGSEntryPointFunctionDataTwoValue::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_005e6490();
+    BGSEntryPointFunctionDataTwoValue_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 // @fnv 0x005e65d0
+// src: EXE 0x005e65d0
 // pdb: BGSEntryPointFunctionDataActivateChoice::`scalar deleting destructor' | BGSEntryPointFunction.obj | retail, vtable slot, high
-void* BGSEntryPointFunctionDataActivateChoice::FUN_005e65d0(unsigned int flags)
+void* BGSEntryPointFunctionDataActivateChoice::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_005e6600();
+    BGSEntryPointFunctionDataActivateChoice_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 // @fnv 0x005e64b0
+// src: XBOX_DEBUG_PDB 0x005e64b0
 // pdb: BGSEntryPointFunctionDataTwoValue::BGSEntryPointFunctionDataTwoValue | BGSEntryPointFunction.obj | debug, upstream name already matches, high
 BGSEntryPointFunctionDataTwoValue::BGSEntryPointFunctionDataTwoValue()
 {
@@ -254,10 +258,10 @@ BGSEntryPointFunctionDataTwoValue::BGSEntryPointFunctionDataTwoValue()
 
 // Allocates a one-value copy.
 // @fnv 0x005e6670
-// src: XBOX_PDB 0x005e6670
+// src: XBOX_RETAIL_PDB 0x005e6670
 // pdb: BGSEntryPointFunctionDataOneValue::Duplicate | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb locals: pduplicate
-BGSEntryPointFunctionDataOneValue* BGSEntryPointFunctionDataOneValue::Duplicate_005e6670()
+BGSEntryPointFunctionDataOneValue* BGSEntryPointFunctionDataOneValue::BGSEntryPointFunctionDataOneValue_Duplicate()
 {
     BGSEntryPointFunctionDataOneValue* pduplicate = new BGSEntryPointFunctionDataOneValue;
     pduplicate->fValue = fValue;
@@ -266,11 +270,11 @@ BGSEntryPointFunctionDataOneValue* BGSEntryPointFunctionDataOneValue::Duplicate_
 
 // Returns true if apCompare is not a BGSEntryPointFunctionDataOneValue or its fValue differs from this object's fValue.
 // @fnv 0x005e6700
-// src: XBOX_PDB 0x005e6700
+// src: XBOX_RETAIL_PDB 0x005e6700
 // pdb: BGSEntryPointFunctionDataOneValue::Compare | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: poneValue
-bool BGSEntryPointFunctionDataOneValue::Compare_005e6700(BGSEntryPointFunctionData* apCompare)
+bool BGSEntryPointFunctionDataOneValue::BGSEntryPointFunctionDataOneValue_Compare(BGSEntryPointFunctionData* apCompare)
 {
     BGSEntryPointFunctionDataOneValue* poneValue;
     poneValue = dynamic_cast<BGSEntryPointFunctionDataOneValue*>(apCompare);
@@ -283,10 +287,10 @@ bool BGSEntryPointFunctionDataOneValue::Compare_005e6700(BGSEntryPointFunctionDa
 
 // Allocates a two-value copy.
 // @fnv 0x005e67f0
-// src: XBOX_PDB 0x005e67f0
+// src: XBOX_RETAIL_PDB 0x005e67f0
 // pdb: BGSEntryPointFunctionDataTwoValue::Duplicate | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb locals: pduplicate
-BGSEntryPointFunctionDataTwoValue* BGSEntryPointFunctionDataTwoValue::Duplicate_005e67f0()
+BGSEntryPointFunctionDataTwoValue* BGSEntryPointFunctionDataTwoValue::BGSEntryPointFunctionDataTwoValue_Duplicate()
 {
     BGSEntryPointFunctionDataTwoValue* pduplicate = new BGSEntryPointFunctionDataTwoValue;
     pduplicate->fValue1 = fValue1;
@@ -296,11 +300,11 @@ BGSEntryPointFunctionDataTwoValue* BGSEntryPointFunctionDataTwoValue::Duplicate_
 
 // Returns true if the dynamic_cast to BGSEntryPointFunctionDataTwoValue fails or if either float field differs from apCompare.
 // @fnv 0x005e6890
-// src: XBOX_PDB 0x005e6890
+// src: XBOX_RETAIL_PDB 0x005e6890
 // pdb: BGSEntryPointFunctionDataTwoValue::Compare | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: ptwoValue
-bool BGSEntryPointFunctionDataTwoValue::Compare_005e6890(BGSEntryPointFunctionData* apCompare)
+bool BGSEntryPointFunctionDataTwoValue::BGSEntryPointFunctionDataTwoValue_Compare(BGSEntryPointFunctionData* apCompare)
 {
     BGSEntryPointFunctionDataTwoValue* ptwoValue = dynamic_cast<BGSEntryPointFunctionDataTwoValue*>(apCompare);
     if (!ptwoValue)
@@ -313,30 +317,30 @@ bool BGSEntryPointFunctionDataTwoValue::Compare_005e6890(BGSEntryPointFunctionDa
 }
 
 // @fnv 0x005e69d0
-// src: XBOX_PDB 0x005e69d0
+// src: XBOX_RETAIL_PDB 0x005e69d0
 // pdb: BGSEntryPointFunctionDataLeveledList::Duplicate | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb locals: pduplicate
-BGSEntryPointFunctionDataLeveledList* BGSEntryPointFunctionDataLeveledList::Duplicate_005e69d0()
+BGSEntryPointFunctionDataLeveledList* BGSEntryPointFunctionDataLeveledList::BGSEntryPointFunctionDataLeveledList_Duplicate()
 {
     BGSEntryPointFunctionDataLeveledList* pduplicate = new BGSEntryPointFunctionDataLeveledList;
     pduplicate->pLeveledList = pLeveledList;
     return pduplicate;
 }
 
-unsigned int __cdecl _FUN_00485910(unsigned int, unsigned int);
+unsigned int __cdecl AddChunk(unsigned int, unsigned int);
 
 // @fnv 0x005e6ab0
-// src: XBOX_PDB 0x005e6ab0
+// src: XBOX_RETAIL_PDB 0x005e6ab0
 // pdb: BGSEntryPointFunctionDataLeveledList::Save | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb locals: ileveledListID
-void BGSEntryPointFunctionDataLeveledList::Save_005e6ab0()
+void BGSEntryPointFunctionDataLeveledList::BGSEntryPointFunctionDataLeveledList_Save()
 {
     BGSEntryPointFunctionData::Save();
     unsigned int ileveledListID = 0;
     if (pLeveledList != 0)
     {
-        ileveledListID = pLeveledList->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        _FUN_00485910(0x44465045, ileveledListID);
+        ileveledListID = pLeveledList->GetFormID_0084e3a0_2();
+        AddChunk(0x44465045, ileveledListID);
     }
 }
 
@@ -346,24 +350,24 @@ template <int Value> struct EndianSizeTag
 void __cdecl BSEndian(int*, EndianSizeTag<4>);
 struct TESFile_s
 {
-    unsigned int _ref_00401660();
-    void _ref_00472890(void*, unsigned int);
+    unsigned int GetChunkSize();
+    void TESFile_GetChunkData(void*, unsigned int);
     bool GetChunkData();
 };
 
 // Reads a leveled list ID, byte-swapping it when GetChunkData returns true.
 // @fnv 0x005e6b00
-// src: XBOX_PDB 0x005e6b00
+// src: XBOX_RETAIL_PDB 0x005e6b00
 // pdb: BGSEntryPointFunctionDataLeveledList::Load | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: isize, ileveledListID
-bool BGSEntryPointFunctionDataLeveledList::Load_005e6b00(TESFile_s* apFile)
+bool BGSEntryPointFunctionDataLeveledList::BGSEntryPointFunctionDataLeveledList_Load(TESFile_s* apFile)
 {
-    unsigned int isize = apFile->_ref_00401660();
+    unsigned int isize = apFile->GetChunkSize();
     if (isize != 4)
         return false;
     unsigned int ileveledListID = 0;
-    apFile->_ref_00472890(&ileveledListID, 0);
+    apFile->TESFile_GetChunkData(&ileveledListID, 0);
     if (apFile->GetChunkData())
         BSEndian((int*)&ileveledListID, EndianSizeTag<4>());
     pLeveledList = reinterpret_cast<TESLevItem*>(ileveledListID);
@@ -373,25 +377,25 @@ bool BGSEntryPointFunctionDataLeveledList::Load_005e6b00(TESFile_s* apFile)
 unsigned int __cdecl _strlen(const char*);
 unsigned int __cdecl _BSStringLength(const char*);
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
-void __cdecl TESForm_AddChunk_00485950(unsigned int, unsigned int);
+void __cdecl AddChunk_00485950(unsigned int, unsigned int);
 
 // @fnv 0x005e6e50
-// src: XBOX_PDB 0x005e6e50
+// src: XBOX_RETAIL_PDB 0x005e6e50
 // pdb: BGSEntryPointFunctionDataActivateChoice::Save | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb locals: iquestID
-void BGSEntryPointFunctionDataActivateChoice::Save_005e6e50()
+void BGSEntryPointFunctionDataActivateChoice::BGSEntryPointFunctionDataActivateChoice_Save()
 {
     BGSEntryPointFunctionData::Save();
     unsigned int z = 0;
     if (pActivateChoiceLabel && _strlen(pActivateChoiceLabel))
         TESForm_AddChunkArray(0x32465045, pActivateChoiceLabel, _BSStringLength(pActivateChoiceLabel) + 1);
-    TESForm_AddChunk_00485950(0x33465045, cFlags);
-    FUN_00413f40()->Script_SaveResultScript();
+    AddChunk_00485950(0x33465045, cFlags);
+    GetName_Class()->Script_SaveResultScript();
 }
 
-// Validates the arguments, then adds the return value of FUN_006b9130 to the first pointed-to float.
+// Validates the arguments, then adds the return value of CombatTimer_GetTargetTime to the first pointed-to float.
 // @fnv 0x005e5cc0
-// src: XBOX_RETAIL_PDB 0x005e5cc0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x005e5cc0
 // pdb: BGSEntryPointFunction::AddValueFunction | BGSEntryPointFunction.obj | retail, object-file run extension, high
 // pdb params: apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData
 // pdb locals: pvalue, pfunctionData
@@ -411,29 +415,30 @@ void BGSEntryPointFunction_AddValueFunction(int apPerkOwner, int aeFunctionType,
 }
 
 // @fnv 0x005e6470
+// src: GUESS 0x005e6470 (confidence: high)
 // pdb: BGSEntryPointFunctionDataOneValue::~BGSEntryPointFunctionDataOneValue | BGSEntryPointFunction.obj | debug, object-file run extension, low
 BGSEntryPointFunctionData::~BGSEntryPointFunctionData()
 {
 }
 
-void __cdecl TESForm_AddChunk_00485910(unsigned int chunkID, float value);
+void __cdecl AddChunk_00485910(unsigned int chunkID, float value);
 
 // @fnv 0x005e6760
-// src: XBOX_PDB 0x005e6760
+// src: XBOX_RETAIL_PDB 0x005e6760
 // pdb: BGSEntryPointFunctionDataOneValue::Save | BGSEntryPointFunction.obj | retail, vtable slot, high
-void BGSEntryPointFunctionDataOneValue::Save_005e6760()
+void BGSEntryPointFunctionDataOneValue::BGSEntryPointFunctionDataOneValue_Save()
 {
     BGSEntryPointFunctionData::Save();
-    TESForm_AddChunk_00485910(0x44465045, fValue);
+    AddChunk_00485910(0x44465045, fValue);
 }
 
 class ActionPointCostSetting
 {
   public:
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 
-extern ActionPointCostSetting* DAT_0119baf8[22];
+extern ActionPointCostSetting* g_apActionPointCostSettingTable[22];
 
 // Returns the action point cost for the given action index, or 0.0f if the index is out of range.
 // @fnv 0x0066dc70
@@ -442,7 +447,7 @@ float ActionPoints_GetCost(int aiAction)
 {
     float cost = 0.0f;
     if (aiAction >= 0 && aiAction < 22)
-        cost = *DAT_0119baf8[aiAction]->Setting_Float_00403e20();
+        cost = *g_apActionPointCostSettingTable[aiAction]->Float_00403e20();
     return cost;
 }
 
@@ -454,7 +459,7 @@ typedef unsigned int (__thiscall *EntryPointDataTypeCall)(BGSEntryPointFunctionD
 
 // Checks the function type, argument count, non-null arguments, and, when present, data type; warns and returns false on mismatches.
 // @fnv 0x005e5b80
-// src: EXE 0x005e5b80
+// src: XBOX_RETAIL_PDB 0x005e5b80
 // pdb: BGSEntryPointFunction::CheckFunctionArguments | BGSEntryPointFunction.obj | retail, upstream name already matches, high
 // pdb params: aeExpectedFunctionType, acExpectedFunctionData, apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData
 // pdb locals: pfunctionData, i
@@ -502,6 +507,7 @@ bool BGSEntryPointFunction_CheckFunctionArguments(int aeExpectedFunctionType, un
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
 
 // @fnv 0x005e6250
+// src: XBOX_DEBUG_PDB 0x005e6250
 // pdb: BGSEntryPointFunctionData::StartFunctionData | BGSEntryPointFunction.obj | debug, call graph, medium
 // pdb locals: cfunctionDataType
 void BGSEntryPointFunctionData::Save()
@@ -517,14 +523,14 @@ struct EntryPointFloatPair
     void TwoValues_Endian();
 };
 bool TESForm_QEndianSwapOnSave();
-void FUN_00485990(unsigned int, void*, int);
+void AddChunkData(unsigned int, void*, int);
 
 // Copies two float fields into a local pair, conditionally byte-swaps it, and passes its address and size to a helper.
 // @fnv 0x005e6900
-// src: XBOX_PDB 0x005e6900
+// src: XBOX_RETAIL_PDB 0x005e6900
 // pdb: BGSEntryPointFunctionDataTwoValue::Save | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb locals: saveData
-void BGSEntryPointFunctionDataTwoValue::Save_005e6900()
+void BGSEntryPointFunctionDataTwoValue::BGSEntryPointFunctionDataTwoValue_Save()
 {
     BGSEntryPointFunctionData::Save();
     EntryPointFloatPair data;
@@ -532,18 +538,18 @@ void BGSEntryPointFunctionDataTwoValue::Save_005e6900()
     data.fSecondFunctionValue = fValue2;
     if (TESForm_QEndianSwapOnSave())
         data.TwoValues_Endian();
-    FUN_00485990(0x44465045, &data, 8);
+    AddChunkData(0x44465045, &data, 8);
     if (TESForm_QEndianSwapOnSave())
         data.TwoValues_Endian();
 }
 
 // Returns true if the cast to BGSEntryPointFunctionDataLeveledList fails or if pLeveledList differs from the other entry's pLeveledList, otherwise false.
 // @fnv 0x005e6a60
-// src: XBOX_PDB 0x005e6a60
+// src: XBOX_RETAIL_PDB 0x005e6a60
 // pdb: BGSEntryPointFunctionDataLeveledList::Compare | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pleveledList
-bool BGSEntryPointFunctionDataLeveledList::Compare_005e6a60(BGSEntryPointFunctionData* apCompare)
+bool BGSEntryPointFunctionDataLeveledList::BGSEntryPointFunctionDataLeveledList_Compare(BGSEntryPointFunctionData* apCompare)
 {
     BGSEntryPointFunctionDataLeveledList* pleveledList = dynamic_cast<BGSEntryPointFunctionDataLeveledList*>(apCompare);
     if (!pleveledList)
@@ -563,7 +569,7 @@ struct G2
     void AddHead(int*);
 };
 
-struct FUN_005e61b0_Local
+struct BGSEntryPointFunction_Local
 {
     G2* pList;
     void* pLocals;
@@ -573,11 +579,11 @@ bool __cdecl BGSEntryPointFunction_CheckFunctionArguments(int, int, void*, void*
 
 // Runs the challenge name object's script when it starts locked; otherwise adds the challenge pointer to pList.
 // @fnv 0x005e61b0
-// src: COMMUNITY 0x005e61b0
+// src: XBOX_DEBUG_PDB 0x005e61b0
 // pdb: BGSEntryPointFunction::AddActivateChoiceFunction | BGSEntryPointFunction.obj | debug, object-file gap fill, medium
 // pdb params: apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData
 // pdb locals: plist, ptarget, pfunctionData, pscript
-void __cdecl EntryPointFunction_AddActivateChoice(void* arg1, void* arg2, bool arg3, FUN_005e61b0_Local* apLocal, TESChallenge* apChallenge)
+void __cdecl EntryPointFunction_AddActivateChoice(void* arg1, void* arg2, bool arg3, BGSEntryPointFunction_Local* apLocal, TESChallenge* apChallenge)
 {
     if (!BGSEntryPointFunction_CheckFunctionArguments(2, 4, arg1, arg2, arg3, apLocal, apChallenge))
         return;
@@ -603,16 +609,16 @@ void __cdecl EntryPointFunction_AddActivateChoice(void* arg1, void* arg2, bool a
 
 // Reads fValue and converts its endianness; rejects chunks whose size is not four.
 // @fnv 0x005e6790
-// src: XBOX_PDB 0x005e6790
+// src: XBOX_RETAIL_PDB 0x005e6790
 // pdb: BGSEntryPointFunctionDataOneValue::Load | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: isize
-bool BGSEntryPointFunctionDataOneValue::Load_005e6790(TESFile* apFile)
+bool BGSEntryPointFunctionDataOneValue::BGSEntryPointFunctionDataOneValue_Load(TESFile* apFile)
 {
-    unsigned int isize = reinterpret_cast<TESFile_s*>(apFile)->_ref_00401660();
+    unsigned int isize = reinterpret_cast<TESFile_s*>(apFile)->GetChunkSize();
     if (isize != 4)
         return false;
-    reinterpret_cast<TESFile_s*>(apFile)->_ref_00472890(&fValue, 0);
+    reinterpret_cast<TESFile_s*>(apFile)->TESFile_GetChunkData(&fValue, 0);
     if (reinterpret_cast<TESFile_s*>(apFile)->GetChunkData())
         BSEndian((int*)&fValue, EndianSizeTag<4>());
     return true;
@@ -620,10 +626,10 @@ bool BGSEntryPointFunctionDataOneValue::Load_005e6790(TESFile* apFile)
 
 // Copies the activation choice label, script, and flags.
 // @fnv 0x005e6cd0
-// src: XBOX_PDB 0x005e6cd0
+// src: XBOX_RETAIL_PDB 0x005e6cd0
 // pdb: BGSEntryPointFunctionDataActivateChoice::Duplicate | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb locals: pduplicate
-BGSEntryPointFunctionData* BGSEntryPointFunctionDataActivateChoice::Duplicate_005e6cd0()
+BGSEntryPointFunctionData* BGSEntryPointFunctionDataActivateChoice::BGSEntryPointFunctionDataActivateChoice_Duplicate()
 {
     BGSEntryPointFunctionDataActivateChoice* pduplicate = new BGSEntryPointFunctionDataActivateChoice();
 
@@ -638,11 +644,11 @@ int __cdecl BSstrcmp(const char* lhs, const char* rhs);
 
 // Returns true if the cast fails, a label comparison is nonzero, the form comparison returns true, or flags differ.
 // @fnv 0x005e6d80
-// src: XBOX_PDB 0x005e6d80
+// src: XBOX_RETAIL_PDB 0x005e6d80
 // pdb: BGSEntryPointFunctionDataActivateChoice::Compare | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pactivateChoice
-bool BGSEntryPointFunctionDataActivateChoice::Compare_005e6d80(BGSEntryPointFunctionData* apCompare)
+bool BGSEntryPointFunctionDataActivateChoice::BGSEntryPointFunctionDataActivateChoice_Compare(BGSEntryPointFunctionData* apCompare)
 {
     BGSEntryPointFunctionDataActivateChoice* pOtherChoice =
         dynamic_cast<BGSEntryPointFunctionDataActivateChoice*>(apCompare);
@@ -658,7 +664,7 @@ bool BGSEntryPointFunctionDataActivateChoice::Compare_005e6d80(BGSEntryPointFunc
         BSstrcmp(pActivateChoiceLabel,
                      pOtherChoice->pActivateChoiceLabel))
         return true;
-    if (FUN_00413f40()->Script_CompareResultScripts(pOtherChoice->FUN_00413f40()))
+    if (GetName_Class()->Script_CompareResultScripts(pOtherChoice->GetName_Class()))
         return true;
     if (cFlags != pOtherChoice->cFlags)
         return true;
@@ -745,18 +751,19 @@ class ActivationChoiceFormView
     virtual void Unknown128();
     virtual void Unknown12C();
     virtual const char* GetName();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 
-extern char str_010463f0[];
+extern char str_MASTERFILEErrorsWereEncountered[];
 
 int __cdecl MessageHandler_QWarningCount();
 void __cdecl MessageHandler_IncDisableWarningCount(bool disabled);
 void __cdecl MessageHandler_SetWarningCount(int count);
 void __cdecl Warning_005b5e40(const char* message, const char* name, unsigned int formID);
 
-// Calls resultScript with form, then logs a message when the subsequent count returned by FUN_0046e8a0 is nonzero.
+// Calls resultScript with form, then logs a message when the subsequent count returned by Warning is nonzero.
 // @fnv 0x005e7230
+// src: XBOX_RETAIL_PDB 0x005e7230
 // pdb: BGSEntryPointFunctionDataActivateChoice::InitItem | BGSEntryPointFunction.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: iwarnings, iprevwarnings
@@ -772,48 +779,48 @@ void BGSEntryPointFunctionDataActivateChoice::InitItem(TESForm* apOwner)
     MessageHandler_SetWarningCount(savedWarnings);
 
     if (newWarnings != 0)
-        Warning_005b5e40(str_010463f0, reinterpret_cast<ActivationChoiceFormView*>(apOwner)->GetName(),
-                     reinterpret_cast<ActivationChoiceFormView*>(apOwner)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        Warning_005b5e40(str_MASTERFILEErrorsWereEncountered, reinterpret_cast<ActivationChoiceFormView*>(apOwner)->GetName(),
+                     reinterpret_cast<ActivationChoiceFormView*>(apOwner)->GetFormID_0084e3a0_2());
 }
 
-namespace fnv_005e6970 {
+namespace fnv_Load {
 struct TESFile_s
 {
-    unsigned int _ref_00401660();
-    void _ref_00472890(void*, unsigned int);
-    bool _ref_00401680();
+    unsigned int GetChunkSize();
+    void TESFile_GetChunkData(void*, unsigned int);
+    bool IsEndianConversionRequired();
 };
 
-struct EntryPointTwoValueChunk_5e6970
+struct TwoValues_EntryPointTwoValueChunk
 {
     float valueA;
     float valueB;
     void TwoValues_Endian();
 };
 
-} // namespace fnv_005e6970
+} // namespace fnv_Load
 
 // Reads the two floats, converting their endianness when required.
 // @fnv 0x005e6970
-// src: XBOX_PDB 0x005e6970
+// src: XBOX_RETAIL_PDB 0x005e6970
 // pdb: BGSEntryPointFunctionDataTwoValue::Load | BGSEntryPointFunction.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: saveData, isize
-bool BGSEntryPointFunctionDataTwoValue::Load_005e6970(TESFile* apFile)
+bool BGSEntryPointFunctionDataTwoValue::BGSEntryPointFunctionDataTwoValue_Load(TESFile* apFile)
 {
-    fnv_005e6970::EntryPointTwoValueChunk_5e6970 data;
-    unsigned int size = reinterpret_cast<fnv_005e6970::TESFile_s*>(apFile)->_ref_00401660();
+    fnv_Load::TwoValues_EntryPointTwoValueChunk data;
+    unsigned int size = reinterpret_cast<fnv_Load::TESFile_s*>(apFile)->GetChunkSize();
     if (size != 8)
         return false;
-    reinterpret_cast<fnv_005e6970::TESFile_s*>(apFile)->_ref_00472890(&data, size);
-    if (reinterpret_cast<fnv_005e6970::TESFile_s*>(apFile)->_ref_00401680())
+    reinterpret_cast<fnv_Load::TESFile_s*>(apFile)->TESFile_GetChunkData(&data, size);
+    if (reinterpret_cast<fnv_Load::TESFile_s*>(apFile)->IsEndianConversionRequired())
         data.TwoValues_Endian();
     fValue1 = data.valueA;
     fValue2 = data.valueB;
     return true;
 }
 
-void FUN_00485d50(unsigned int&, TESFile*);
+void AddCompileIndex(unsigned int&, TESFile*);
 TESForm* TESForm_GetFormByNumericID(unsigned int);
 
 class EntryPointOwnerView : public TESForm
@@ -825,16 +832,16 @@ int Warning(const char*, ...);
 
 // Resolves pLeveledList's numeric value to a TESLevItem and warns if the resolved form is not one.
 // @fnv 0x005e6b70
-// src: XBOX_PDB 0x005e6b70
+// src: XBOX_RETAIL_PDB 0x005e6b70
 // pdb: BGSEntryPointFunctionDataLeveledList::InitItem | BGSEntryPointFunction.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: itempint
-void BGSEntryPointFunctionDataLeveledList::InitItem_005e6b70(TESForm* apOwner)
+void BGSEntryPointFunctionDataLeveledList::BGSEntryPointFunctionDataLeveledList_InitItem(TESForm* apOwner)
 {
     if (pLeveledList)
     {
         unsigned int itempint = (unsigned int)pLeveledList;
-        FUN_00485d50(itempint, apOwner->FUN_00484e60(-1));
+        AddCompileIndex(itempint, apOwner->TESForm_GetFile(-1));
         pLeveledList = dynamic_cast<TESLevItem*>(TESForm_GetFormByNumericID(itempint));
         if (!pLeveledList)
         {
@@ -843,16 +850,17 @@ void BGSEntryPointFunctionDataLeveledList::InitItem_005e6b70(TESForm* apOwner)
                         apOwner->GetName());
             else
                 Warning("MASTERFILE: Unable to find leveled list (%08X) on owner object (%08X).", itempint,
-                        apOwner->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                        apOwner->GetFormID_0084e3a0_2());
         }
     }
 }
 
 // Initializes the label, script, and flags, then initializes the choice data.
 // @fnv 0x005e6540
+// src: XBOX_RETAIL_PDB 0x005e6540
 // pdb: BGSEntryPointFunctionDataActivateChoice::BGSEntryPointFunctionDataActivateChoice | BGSEntryPointFunction.obj | retail, upstream name already matches, high
 BGSEntryPointFunctionDataActivateChoice::BGSEntryPointFunctionDataActivateChoice()
     : BGSEntryPointFunctionData(), pActivateChoiceLabel(0), resultScript(), cFlags(0)
 {
-    FUN_005e6c30();
+    InitializeData();
 }

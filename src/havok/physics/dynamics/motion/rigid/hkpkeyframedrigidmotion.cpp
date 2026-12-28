@@ -19,6 +19,7 @@ extern "C" LocalM128 _mm_setzero_ps();
 
 
 // @fnv 0x00d1df70
+// src: XBOX_RETAIL_PDB 0x00d1df70
 // pdb: hkpKeyframedRigidMotion::setStoredMotion | hkpKeyframedRigidMotion.obj | retail, vtable slot, high
 // pdb params: savedMotion
 void __fastcall SetAndAddReference(hkpKeyframedRigidMotion* motion, void*, hkReferencedObject* apObject)
@@ -30,22 +31,22 @@ void __fastcall SetAndAddReference(hkpKeyframedRigidMotion* motion, void*, hkRef
     motion->m_savedMotion = reinterpret_cast<hkpMaxSizeMotion*>(apObject);
 }
 
-extern int DAT_010c6bec;
-extern int _DAT_0102e388;
-// Sets the vtable to DAT_010c6bec, releases the reference at offset 0x118 if present, then sets the vtable to _DAT_0102e388.
+extern int getVtablehkpKeyframedRigidMotion;
+extern int hkBaseObject_vtable;
+// Sets the vtable to getVtablehkpKeyframedRigidMotion, releases the reference at offset 0x118 if present, then sets the vtable to hkBaseObject_vtable.
 // @fnv 0x00d1dff0
 // src: XBOX_RETAIL_PDB 0x00d1dff0
 // pdb: hkpKeyframedRigidMotion::~hkpKeyframedRigidMotion | hkpKeyframedRigidMotion.obj | retail, call graph (shared callers), high
 void __fastcall hkpKeyframedRigidMotion_dtor(hkpKeyframedRigidMotion* motion, void*)
 {
-    *reinterpret_cast<void**>(motion) = (void*)&DAT_010c6bec;
+    *reinterpret_cast<void**>(motion) = (void*)&getVtablehkpKeyframedRigidMotion;
     if (motion->m_savedMotion)
         reinterpret_cast<hkReferencedObject*>(motion->m_savedMotion)->removeReference();
-    *reinterpret_cast<void**>(motion) = (void*)&_DAT_0102e388;
+    *reinterpret_cast<void**>(motion) = (void*)&hkBaseObject_vtable;
 }
 
 // @fnv 0x00d1dec0
-// src: COMMUNITY 0x00d1dec0
+// src: XBOX_DEBUG_PDB 0x00d1dec0
 // pdb: hkpKeyframedRigidMotion::setMass | hkpKeyframedRigidMotion.obj | debug, vtable slot, medium
 // pdb params: m
 // pdb locals: assertBuf, ostr
@@ -53,7 +54,7 @@ void __stdcall nullsub_38(int)
 {}
 
 // @fnv 0x00d1ded0
-// src: COMMUNITY 0x00d1ded0
+// src: XBOX_DEBUG_PDB 0x00d1ded0
 // pdb: hkpKeyframedRigidMotion::setMassInv | hkpKeyframedRigidMotion.obj | debug, vtable slot, medium
 // pdb params: mInv
 // pdb locals: assertBuf, ostr
@@ -61,7 +62,7 @@ void __stdcall nullsub_39(int)
 {}
 
 // @fnv 0x00d1dee0
-// src: COMMUNITY 0x00d1dee0
+// src: XBOX_DEBUG_PDB 0x00d1dee0
 // pdb: hkpKeyframedRigidMotion::setInertiaLocal | hkpKeyframedRigidMotion.obj | debug, vtable slot, medium
 // pdb params: inertia
 // pdb locals: assertBuf, ostr
@@ -69,7 +70,7 @@ void __stdcall nullsub_40(int)
 {}
 
 // @fnv 0x00d1def0
-// src: COMMUNITY 0x00d1def0
+// src: XBOX_DEBUG_PDB 0x00d1def0
 // pdb: hkpKeyframedRigidMotion::setInertiaInvLocal | hkpKeyframedRigidMotion.obj | debug, vtable slot, medium
 // pdb params: inertiaInv
 // pdb locals: assertBuf, ostr
@@ -122,6 +123,7 @@ __forceinline void hkVector4::setZero4()
 
 // Calls hkpMotion(kPosition, kRotationBasis, false), zeroes the saved-motion fields and inverse inertia, and selects keyframed motion.
 // @fnv 0x00d1dfa0
+// src: XBOX_RETAIL_PDB 0x00d1dfa0
 // pdb: hkpKeyframedRigidMotion::hkpKeyframedRigidMotion | hkpKeyframedRigidMotion.obj | retail, upstream name already matches, high
 // pdb params: position, rotation
 hkpKeyframedRigidMotion::hkpKeyframedRigidMotion(const hkVector4& position, const hkQuaternion& rotation) throw()
@@ -133,7 +135,7 @@ hkpKeyframedRigidMotion::hkpKeyframedRigidMotion(const hkVector4& position, cons
     m_type = MOTION_KEYFRAMED;
 }
 
-struct FUN_00d1e030_t
+struct hkpKeyframedRigidMotion_getInertiaWorld_Class
 {
     float f0, f1, f2, f3;
     float f4, f5, f6, f7;
@@ -142,7 +144,7 @@ struct FUN_00d1e030_t
 };
 // @fnv 0x00d1e030
 // src: HAVOK_SRC 0x00d1e030
-void __stdcall hkpKeyframedRigidMotion_getInertiaWorld(FUN_00d1e030_t* p)
+void __stdcall hkpKeyframedRigidMotion_getInertiaWorld(hkpKeyframedRigidMotion_getInertiaWorld_Class* p)
 {
     LocalM128 z = _mm_setzero_ps();
     *(LocalM128*)&p->f0 = z;
@@ -168,7 +170,7 @@ void __stdcall ZeroFloats(float* apFloats)
     *(reinterpret_cast<LocalM128*>(apFloats) + 2) = z;
 }
 
-namespace fnv_00d1e090 {
+namespace fnv_ComputeVelocityAlongDirection {
 // Exe 0x00d1dfa0 0hkpKeyframedRigidMotion: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
@@ -228,7 +230,7 @@ void __fastcall ComputeVelocityAlongDirection(const hkpKeyframedRigidMotion* mot
     *angularResult = q.w;
     *zeroResult = 0.0f;
 }
-}  // namespace fnv_00d1e090
+}  // namespace fnv_ComputeVelocityAlongDirection
 
 extern "C" void _mm_store_ps(float*, LocalM128);
 

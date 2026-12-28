@@ -56,7 +56,7 @@ void __stdcall GetPunctuationChars(char** apOutString, int* apiLength)
     *apiLength = 5;
 }
 
-extern hkProcess* DAT_01269cd0;
+extern hkProcess* hkProcessFactory_registerProcess_01269cd0;
 extern hkInspectProcess* hkInspectProcess_m_tag; // src: XBOX_RETAIL_PDB 0x01269cd4 (old: DAT_01269cd4)
 void __cdecl hkInspectProcess_create(hkProcess*);
 extern hkProcessFactory* hkProcessFactory_registerProcess;
@@ -72,7 +72,7 @@ void __cdecl hkInspectProcess_registerProcess()
 
 // If addObject is set, calls WriteObjectHeader with object, type and flags; otherwise calls RemovePair with object.
 // @fnv 0x00ddb5d0
-// src: HAVOK_LIB 0x00ddb5d0
+// src: XBOX_DEBUG_PDB 0x00ddb5d0
 // pdb: myTrackedObjectCallback | hkInspectProcess.obj | debug, upstream name already matches, high
 // pdb params: ptr, klass, wasAdded, tagId, userCallbackHandle
 void __cdecl myTrackedObjectCallback(void* ptr, int klass, char wasAdded, int tagId, hkInspectProcess* userCallbackHandle)
@@ -95,13 +95,13 @@ extern hkInspectProcess* hkStatisticsProcess_m_tag; // src: XBOX_RETAIL_PDB 0x01
 // pdb: hkStatisticsProcess::registerProcess | hkStatisticsProcess.obj | retail, string-set bridge, high
 hkInspectProcess* __cdecl hkStatisticsProcess_registerProcess()
 {
-    return hkStatisticsProcess_m_tag = ((hkProcessFactory*)DAT_01269cd0)->RegisterProcess("Statistics", CreateImpl);
+    return hkStatisticsProcess_m_tag = ((hkProcessFactory*)hkProcessFactory_registerProcess_01269cd0)->RegisterProcess("Statistics", CreateImpl);
 }
 
 
 // @fnv 0x00ddbeb0
-// src: GUESS 0x00ddbeb0 (confidence: low)
-hkInspectProcess* hkInspectProcess_GetDAT01269cd4()
+// src: EXE 0x00ddbeb0
+hkInspectProcess* hkInspectProcess_GethkInspectProcess_m_tag()
 {
     return hkInspectProcess_m_tag;
 }
@@ -137,13 +137,14 @@ struct hkInspectArray
 void __cdecl myTrackedObjectCallback(void* ptr);
 
 // These callbacks are not yet declared by ProcessContext's shared layout.
-extern "C" void FUN_00cd13c0();
-extern "C" void FUN_00cd1140();
+extern "C" void addTrackedObjectCallback();
+extern "C" void removeTrackedObjectCallback();
 typedef void (__thiscall* AddInspectCallback)(ProcessContext*, void(__cdecl*)(void*), void*);
 typedef void (__thiscall* RemoveInspectCallback)(ProcessContext*,
     void(__cdecl*)(void*, int, char, int, hkInspectProcess*));
 
 // @fnv 0x00ddb600
+// src: XBOX_RETAIL_PDB 0x00ddb600
 // pdb: hkInspectProcess::hkInspectProcess | hkInspectProcess.obj | retail, upstream name already matches, high
 // pdb params: contexts
 hkInspectProcess::hkInspectProcess(const hkSourceListDDB6& contexts) throw()
@@ -154,11 +155,11 @@ hkInspectProcess::hkInspectProcess(const hkSourceListDDB6& contexts) throw()
     if (m_vdb)
     {
         reinterpret_cast<hkReferencedObject*>(m_vdb)->addReference();
-        reinterpret_cast<AddInspectCallback>(FUN_00cd13c0)(m_vdb, myTrackedObjectCallback, this);
+        reinterpret_cast<AddInspectCallback>(addTrackedObjectCallback)(m_vdb, myTrackedObjectCallback, this);
     }
 }
 
-namespace fnv_00ddb670 {
+namespace fnv_hkInspectProcess {
 extern "C" hkMemoryRouterQ_hkinspectprocess& __cdecl hkMemoryRouter_getInstance();
 
 template <class T> __forceinline void destructDDB6(T* t, int n)
@@ -180,12 +181,12 @@ struct hkInspectEntryDDB6
     int unk04;
 };
 
-}  // namespace fnv_00ddb670
+}  // namespace fnv_hkInspectProcess
 
 template <typename T>
 __forceinline void hkArrayBase<T>::clear()
 {
-    fnv_00ddb670::destructDDB6(m_data, m_iElementCount);
+    fnv_hkInspectProcess::destructDDB6(m_data, m_iElementCount);
     m_iElementCount = 0;
 }
 
@@ -216,24 +217,25 @@ __forceinline void hkArrayBase<T>::removeAt(int index)
 }
 
 // @fnv 0x00ddb670
+// src: XBOX_RETAIL_PDB 0x00ddb670
 // pdb: hkInspectProcess::~hkInspectProcess | hkInspectProcess.obj | retail, upstream name already matches, high
 hkInspectProcess::~hkInspectProcess() throw()
 {
-    using namespace fnv_00ddb670;
+    using namespace fnv_hkInspectProcess;
     ProcessContext* pkContext = m_vdb;
     if (pkContext)
     {
         for (int i = 0; i < pkContext->unk2c; i++)
             RemovePair(reinterpret_cast<hkProcessObjectDDB6*>(pkContext->unk28)[i].m_object);
-        reinterpret_cast<RemoveInspectCallback>(FUN_00cd1140)(m_vdb, myTrackedObjectCallback);
+        reinterpret_cast<RemoveInspectCallback>(removeTrackedObjectCallback)(m_vdb, myTrackedObjectCallback);
         reinterpret_cast<hkReferencedObject*>(m_vdb)->removeReference();
     }
-    reinterpret_cast<hkArray<hkInspectEntryDDB6>*>(&m_autoUpdateList)->_clearAndDeallocate(fnv_00ddb670::hkMemoryRouter_getInstance().heap());
+    reinterpret_cast<hkArray<hkInspectEntryDDB6>*>(&m_autoUpdateList)->_clearAndDeallocate(fnv_hkInspectProcess::hkMemoryRouter_getInstance().heap());
 }
 
 void* __cdecl hkMemoryRouter_getInstance();
 // @fnv 0x00ddb710
-// src: HAVOK_LIB 0x00ddb710
+// src: XBOX_RETAIL_PDB 0x00ddb710
 // pdb: hkInspectProcess::create | hkInspectProcess.obj | retail, upstream name already matches, high
 // pdb params: contexts
 void* __cdecl hkInspectProcess_create(unsigned int contexts)
@@ -283,10 +285,10 @@ struct LayoutRulesDDB3
     unsigned char m_bReusePaddingOptimization;
     unsigned char m_bEmptyBaseClassOptimization;
 };
-extern const LayoutRulesDDB3 DAT_011b7b88;
+extern const LayoutRulesDDB3 g_kHostLayoutRules;
 
-class GlobalObjectO2_00d472a0;
-extern GlobalObjectO2_00d472a0 g_0126cae8;
+class hkClass_GlobalObjectO2;
+extern hkClass_GlobalObjectO2 g_kClassCE4D;
 
 struct TrackedObjectDDB3
 {
@@ -297,6 +299,7 @@ struct TrackedObjectDDB3
 
 // Writes layout rules and each tracked object entry to the output archive.
 // @fnv 0x00ddb3a0
+// src: XBOX_RETAIL_PDB 0x00ddb3a0
 // pdb: hkInspectProcess::init | hkInspectProcess.obj | retail, upstream name already matches, high
 void hkInspectProcess::init()
 {
@@ -304,11 +307,11 @@ void hkInspectProcess::init()
         return;
     reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint32(0xd);
     reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(0x20);
-    reinterpret_cast<hkOArchive*>(m_outStream)->WriteInt64(reinterpret_cast<int>(&g_0126cae8), 0);
-    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(DAT_011b7b88.m_ucBytesInPointer);
-    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(DAT_011b7b88.m_bLittleEndian);
-    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(DAT_011b7b88.m_bReusePaddingOptimization);
-    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(DAT_011b7b88.m_bEmptyBaseClassOptimization);
+    reinterpret_cast<hkOArchive*>(m_outStream)->WriteInt64(reinterpret_cast<int>(&g_kClassCE4D), 0);
+    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(g_kHostLayoutRules.m_ucBytesInPointer);
+    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(g_kHostLayoutRules.m_bLittleEndian);
+    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(g_kHostLayoutRules.m_bReusePaddingOptimization);
+    reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(g_kHostLayoutRules.m_bEmptyBaseClassOptimization);
     hkArray<TrackedObjectDDB3>& kObjects = *reinterpret_cast<hkArray<TrackedObjectDDB3>*>(&m_vdb->unk28);
     for (int i = 0; i < kObjects.GetLogicalSize(); i++)
     {
@@ -317,14 +320,14 @@ void hkInspectProcess::init()
     }
 }
 
-namespace fnv_00ddb550 {
+namespace fnv_RemovePair {
 struct hkPairDDB5
 {
     int m_key;
     int m_uiFilterValue;
 };
 
-}  // namespace fnv_00ddb550
+}  // namespace fnv_RemovePair
 
 // Writes a removal header and key, removes the matching inspection pair, and returns 9.
 // @fnv 0x00ddb550
@@ -332,7 +335,7 @@ struct hkPairDDB5
 // pdb params: ptr
 int hkInspectProcess::RemovePair(int iKey)
 {
-    using namespace fnv_00ddb550;
+    using namespace fnv_RemovePair;
     reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint32(9);
     reinterpret_cast<hkOArchive*>(m_outStream)->WriteUint8(0x22);
     reinterpret_cast<hkOArchive*>(m_outStream)->WriteInt64(iKey, 0);
@@ -415,7 +418,7 @@ struct hkLayoutRulesQ
     unsigned char m_bEmptyBaseClassOptimization;
 };
 
-extern hkLayoutRulesQ DAT_010d6ae8;
+extern hkLayoutRulesQ g_kPCLayoutRules;
 
 // Constructor at 0x00dc1680 is hkStructureLayout; no shared header is available yet.
 // pdb: class hkStructureLayout, size 0x4, 1 members
@@ -451,14 +454,14 @@ __forceinline int hkInspectProcess::sendRecursiveQ(const void* object, const hkC
 }
 
 // @fnv 0x00ddb770
-// src: HAVOK_LIB 0x00ddb770
+// src: XBOX_RETAIL_PDB 0x00ddb770
 // pdb: hkInspectProcess::writeObject | hkInspectProcess.obj | retail, upstream name already matches, high
 // pdb params: ptr, klass, recurse, recursionStack
 // pdb locals: refs, buffer, pcLayout, asw
 int hkInspectProcess::writeObject(const void* ptr, const hkClass* klass, hkBool recurse,
                                     hkArrQLocalForm<hkWrittenObjectQ>* recursionStack) throw()
 {
-    hkStructureLayout layout(DAT_010d6ae8);
+    hkStructureLayout layout(g_kPCLayoutRules);
     hkArrQLocalForm<hkObjectPatchQ> patches;
 
     const hkClass* realClass = klass;
@@ -515,7 +518,7 @@ int hkInspectProcess::writeObject(const void* ptr, const hkClass* klass, hkBool 
     return total;
 }
 
-namespace fnv_00ddb450 {
+namespace fnv_FindMemberItem {
 struct hkPathArray
 {
     unsigned short* unk00;
@@ -526,7 +529,7 @@ static __forceinline int nextIndex(const hkPathArray* path, int i)
 }
 // Walks a hkPathArray through hkClassMember types to compute and return the pointer to a nested member within data.
 // @fnv 0x00ddb450
-// src: HAVOK_LIB 0x00ddb450
+// src: XBOX_RETAIL_PDB 0x00ddb450
 // pdb: _FindMemberItem | hkInspectProcess.obj | retail, upstream name already matches, high
 // pdb params: memberPtr, memberPath, curMemberIndex, t, subType, member
 static __declspec(noinline) void* __cdecl _FindMemberItem(const hkClassMember* member, char* data, const hkPathArray* path,
@@ -602,8 +605,8 @@ static __declspec(noinline) void* __cdecl _FindMemberItem(const hkClassMember* m
     }
 }
 
-void* S00ddb450_Call(int type, char* data, const hkPathArray* path, int i, const hkClassMember* member)
+void* FindMemberItem_Call(int type, char* data, const hkPathArray* path, int i, const hkClassMember* member)
 {
     return _FindMemberItem(member, data, path, type, i);
 }
-}  // namespace fnv_00ddb450
+}  // namespace fnv_FindMemberItem

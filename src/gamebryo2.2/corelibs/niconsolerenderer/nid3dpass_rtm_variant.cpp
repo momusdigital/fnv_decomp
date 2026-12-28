@@ -2,7 +2,7 @@
 
 #include "../../../../include/NiD3DPass.h"
 
-struct Matrix4_b7dde0
+struct ShadowLightShader_Matrix4
 {
     float m11;
     float m12;
@@ -22,7 +22,7 @@ struct Matrix4_b7dde0
     float m44;
 };
 
-struct TextureSource_b7dde0
+struct ShadowLightShader_TextureSource
 {
     virtual void v00() = 0;
     virtual void v01() = 0;
@@ -130,15 +130,15 @@ struct TextureSource_b7dde0
     unsigned int* handle;
 };
 
-struct DrawArgument_b7dde0
+struct ShadowLightShader_DrawArgument
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    TextureSource_b7dde0* source;
+    ShadowLightShader_TextureSource* source;
 };
 
-struct GeometryView_b7dde0
+struct ShadowLightShader_GeometryView
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -169,7 +169,7 @@ struct GeometryView_b7dde0
     unsigned char transform;
 };
 
-struct TextureStageView_b7dde0
+struct ShadowLightShader_TextureStageView
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -177,13 +177,13 @@ struct TextureStageView_b7dde0
     void ApplyPairToState(unsigned int);
 };
 
-struct StagePair_b7dde0
+struct ShadowLightShader_StagePair
 {
     NiD3DPass* first;
     NiD3DPass* second;
 };
 
-struct BloodShaderView_b7dde0
+struct ShadowLightShader_BloodShaderView
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -194,60 +194,60 @@ struct BloodShaderView_b7dde0
     unsigned int unk18;
     unsigned int unk1C;
     unsigned int unk20;
-    StagePair_b7dde0* passes;
+    ShadowLightShader_StagePair* passes;
 };
 
-extern int DAT_0126f74c;
+extern int g_pCurrentShaderObject_0126f74c;
 class NiGeometry;
-extern NiGeometry** DAT_011f91e0;
+extern NiGeometry** g_pkSh651Pass;
 
-void __cdecl BSUtilities_GetInverseWorldMatrix(unsigned char*, int, Matrix4_b7dde0*);
+void __cdecl BSUtilities_GetInverseWorldMatrix(unsigned char*, int, ShadowLightShader_Matrix4*);
 
-struct BloodDraw_b7dde0
+struct ShadowLightShader_BloodDraw
 {
-    void ShadowLightShader_SetupGeometryOpt_WorldViewProj(GeometryView_b7dde0*, unsigned char*);
-    void ShadowLightShader_SetupGeometryOpt_LightDir(Matrix4_b7dde0*);
+    void ShadowLightShader_SetupGeometryOpt_WorldViewProj(ShadowLightShader_GeometryView*, unsigned char*);
+    void ShadowLightShader_SetupGeometryOpt_LightDir(ShadowLightShader_Matrix4*);
     void* GetTextureByIndex(char*, int);
 
-    void ShadowLightShader_Setup_ADT_Opt(DrawArgument_b7dde0*);
+    void ShadowLightShader_Setup_ADT_Opt(ShadowLightShader_DrawArgument*);
 };
 
 // @fnv 0x00b7dde0
-// src: COMMUNITY 0x00b7dde0
+// src: XBOX_DEBUG_PDB 0x00b7dde0
 // pdb: ShadowLightShader::SetupGeometry_ADT_Opt | ShadowLightShader.obj | debug, object-file gap fill, medium
 // pdb params: apState
 // pdb locals: pgeometry, d3dInvWorld, apRenderPass, pkStage, aWorld, pprop
-void BloodDraw_b7dde0::ShadowLightShader_Setup_ADT_Opt(DrawArgument_b7dde0* argument)
+void ShadowLightShader_BloodDraw::ShadowLightShader_Setup_ADT_Opt(ShadowLightShader_DrawArgument* argument)
 {
-    TextureSource_b7dde0* source = argument->source;
-    BloodShaderView_b7dde0* global = reinterpret_cast<BloodShaderView_b7dde0*>(DAT_0126f74c);
-    StagePair_b7dde0* passes = global->passes;
+    ShadowLightShader_TextureSource* source = argument->source;
+    ShadowLightShader_BloodShaderView* global = reinterpret_cast<ShadowLightShader_BloodShaderView*>(g_pCurrentShaderObject_0126f74c);
+    ShadowLightShader_StagePair* passes = global->passes;
     NiD3DPass* pass = passes->first;
 
-    reinterpret_cast<TextureStageView_b7dde0*>(pass)->texture = *source->handle;
+    reinterpret_cast<ShadowLightShader_TextureStageView*>(pass)->texture = *source->handle;
 
-    reinterpret_cast<TextureStageView_b7dde0*>(pass)->ApplyPairToState(source->GetValue());
+    reinterpret_cast<ShadowLightShader_TextureStageView*>(pass)->ApplyPairToState(source->GetValue());
 
-    global = reinterpret_cast<BloodShaderView_b7dde0*>(DAT_0126f74c);
+    global = reinterpret_cast<ShadowLightShader_BloodShaderView*>(g_pCurrentShaderObject_0126f74c);
     passes = global->passes;
     pass = passes->second;
 
-    reinterpret_cast<TextureStageView_b7dde0*>(pass)->texture =
+    reinterpret_cast<ShadowLightShader_TextureStageView*>(pass)->texture =
         reinterpret_cast<unsigned int>(GetTextureByIndex(reinterpret_cast<char*>(source), 0));
 
-    reinterpret_cast<TextureStageView_b7dde0*>(pass)->ApplyPairToState(source->GetValue());
+    reinterpret_cast<ShadowLightShader_TextureStageView*>(pass)->ApplyPairToState(source->GetValue());
 
-    global = reinterpret_cast<BloodShaderView_b7dde0*>(DAT_0126f74c);
+    global = reinterpret_cast<ShadowLightShader_BloodShaderView*>(g_pCurrentShaderObject_0126f74c);
     passes = global->passes;
     passes->first->ApplyRenderStateChanges(false);
 
-    global = reinterpret_cast<BloodShaderView_b7dde0*>(DAT_0126f74c);
+    global = reinterpret_cast<ShadowLightShader_BloodShaderView*>(g_pCurrentShaderObject_0126f74c);
     passes = global->passes;
     passes->second->ApplyRenderStateChanges(false);
 
-    GeometryView_b7dde0* geom = reinterpret_cast<GeometryView_b7dde0*>(*DAT_011f91e0);
+    ShadowLightShader_GeometryView* geom = reinterpret_cast<ShadowLightShader_GeometryView*>(*g_pkSh651Pass);
     unsigned char* field = &geom->transform;
-    Matrix4_b7dde0 local;
+    ShadowLightShader_Matrix4 local;
 
     BSUtilities_GetInverseWorldMatrix(field, 0, &local);
     ShadowLightShader_SetupGeometryOpt_WorldViewProj(geom, field);

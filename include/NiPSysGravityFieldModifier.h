@@ -18,8 +18,8 @@ public:
     virtual void GetViewerStrings(NiViewerStringsArray* pkStrings);
     virtual void Update(float time, NiPSysData* data);
 
-    char IsEqual_00c26db0(NiPSysGravityFieldModifier* other);
-    void FUN_00c267f0(NiStream& stream);
+    char NiObject_IsEqual(NiPSysGravityFieldModifier* other);
+    void NiPSysGravityFieldModifier_SaveBinary(NiStream& stream);
     void* DestroyIfFlagged(unsigned int flags);
     NiPSysGravityFieldModifier* Ctor();
     void ApplyGravityToParticles(float time, NiPSysData* data);

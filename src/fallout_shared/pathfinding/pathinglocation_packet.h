@@ -17,4 +17,4 @@ const BSSimpleArray<const NavMeshInfo*, 1024>* ForwardToPathing(TESWorldSpace*, 
 
 
 
-extern double DAT_0106cd60;
+extern double kDouble_16384;

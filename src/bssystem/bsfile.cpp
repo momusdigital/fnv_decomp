@@ -1,9 +1,9 @@
-struct FUN_00affa10_V;
-int __cdecl BSFile_ReadAndSwap(FUN_00affa10_V*, void*, unsigned int, void*, void*);
+struct BSFile_V;
+int __cdecl BSFile_ReadAndSwap(BSFile_V*, void*, unsigned int, void*, void*);
 struct VTableV18_b7074;
 int __cdecl BSFile_WriteAndSwap(VTableV18_b7074*, unsigned int, unsigned int, void*, void*);
-struct DummyVTable_00aff9d0;
-int __cdecl ForwardVTableCall(DummyVTable_00aff9d0*, int, int);
+struct BSFile_DummyVTable;
+int __cdecl ForwardVTableCall(BSFile_DummyVTable*, int, int);
 void __cdecl CallVirtualMethodAtOffset48(void*, int, int);
 
 // bssystem/bsfile.cpp: BSFile, BSFileW (21 functions)
@@ -11,13 +11,15 @@ void __cdecl CallVirtualMethodAtOffset48(void*, int, int);
 #include "bsfile_decls.h"
 
 // @fnv 0x00affc60
+// src: XBOX_DEBUG_PDB 0x00affc60
 // pdb: BSFile::Exist | BSFile.obj | debug, vtable slot, medium
 bool BSFile::Write()
 {
-    return FUN_00ecbf05(pFileName, 0) != -1;
+    return CheckFileAccess(pFileName, 0) != -1;
 }
 
 // @fnv 0x00afb780
+// src: XBOX_DEBUG_PDB 0x00afb780
 // pdb: ArchiveFile::GetSize | Archive.obj | debug, object-file gap fill, medium
 unsigned int BSFile::GetFilePosition()
 {
@@ -25,7 +27,7 @@ unsigned int BSFile::GetFilePosition()
 }
 
 // Reads +0x168, past the end of BSFile (0x158 bytes): the owner is another class.
-struct FUN_00afc0a0_Owner
+struct CompressedArchiveFile_Owner
 {
     unsigned char unk000[0x168];
     unsigned int unk168;
@@ -33,14 +35,16 @@ struct FUN_00afc0a0_Owner
 };
 
 // @fnv 0x00afc0a0
+// src: XBOX_DEBUG_PDB 0x00afc0a0
 // pdb: CompressedArchiveFile::GetSize | Archive.obj | debug, object-file gap fill, medium
-unsigned int FUN_00afc0a0_Owner::GetValue168()
+unsigned int CompressedArchiveFile_Owner::GetValue168()
 {
     return unk168;
 }
 
 // Flushes and closes m_pFile when m_bGood and m_pFile are set, then deallocates m_pBuffer and clears m_pBuffer and m_pFile.
 // @fnv 0x00affd10
+// src: XBOX_RETAIL_PDB 0x00affd10
 // pdb: BSFile::Close | BSFile.obj | retail, upstream name already matches, high
 // pdb locals: dwBytesIO
 void BSFile::Close()
@@ -57,6 +61,7 @@ void BSFile::Close()
 }
 
 // @fnv 0x00aff240
+// src: XBOX_RETAIL_PDB 0x00aff240
 // pdb: BSFile::~BSFile | BSFile.obj | retail, upstream name already matches, high
 BSFile::~BSFile()
 {
@@ -85,6 +90,7 @@ void BSFile::SetEndianSwap(bool doSwap)
 
 // Opens the file if m_pFile is null, reads bytes into buffer via NiFile::FileRead, adds the result to m_uiBufferSize and returns it.
 // @fnv 0x00b00650
+// src: XBOX_DEBUG_PDB 0x00b00650
 // pdb: BSFile::ReadF | BSFile_Xenon.obj | debug, vtable slot, medium
 // pdb params: apBuffer, aiBytes
 // pdb locals: ibytesRead, uiAvailBufferBytes, uiRead, ioffset, ipos, ialignedPos, iamountRead, iseekPos, isizeToRead, dwResult, irelativeSeekPos, ierror, ibytesToRead
@@ -99,6 +105,7 @@ unsigned int BSFile::Read(void* buffer, unsigned int bytes)
 
 // Resets the buffer position and end, allocates m_pBuffer of bufferSize if needed, sets m_bGood, and returns m_bGood.
 // @fnv 0x00afb5f0
+// src: XBOX_DEBUG_PDB 0x00afb5f0
 // pdb: ArchiveFile::Open | Archive.obj | debug, object-file gap fill, medium
 // pdb params: abWaitForOpen, abTextMode
 bool BSFile::AttachFileStream(bool, bool)
@@ -121,6 +128,7 @@ bool BSFile::AttachFileStream(bool, bool)
 
 // BSFile vftable slot 10.
 // @fnv 0x00b004e0
+// src: XBOX_RETAIL_PDB 0x00b004e0
 // pdb: BSFile::GetSize | BSFile_Xenon.obj | retail, upstream name already matches, high
 // pdb locals: uioldPos
 unsigned int BSFile::GetSize()
@@ -140,6 +148,7 @@ unsigned int BSFile::GetSize()
 }
 
 // @fnv 0x00aff300
+// src: XBOX_RETAIL_PDB 0x00aff300
 // pdb: BSFile::Open | BSFile.obj | retail, upstream name already matches, high
 // pdb params: abWaitForOpen, abTextMode
 // pdb locals: Attributes, RWFlags, CreationType, Error, dwResult, dwLastError, cpMode
@@ -183,7 +192,7 @@ bool BSFile::Open(bool, bool abTextMode)
     return m_bGood;
 }
 
-struct DummyVTable_00aff9d0
+struct BSFile_DummyVTable
 {
     virtual void v00();
     virtual void v04();
@@ -206,27 +215,28 @@ struct DummyVTable_00aff9d0
 };
 
 // @fnv 0x00aff9d0
+// src: XBOX_DEBUG_PDB 0x00aff9d0
 // pdb: BSFile::RdNoSwap | BSFile.obj | debug, object-file gap fill, medium
 // pdb params: apThis, apBuffer, aiBytes, apNothing1, aiNothing2
-int __cdecl ForwardVTableCall(DummyVTable_00aff9d0* apObject, int aiArg1, int aiArg2)
+int __cdecl ForwardVTableCall(BSFile_DummyVTable* apObject, int aiArg1, int aiArg2)
 {
     return apObject->v44(aiArg1, aiArg2);
 }
 
-struct FUN_005d43c0_
+struct BSFile_View
 {
     void* BSFile_GetDevice();
 };
 
 // @fnv 0x005d43c0
-// src: XBOX_PDB 0x005d43c0
+// src: XBOX_DEBUG_PDB 0x005d43c0
 // pdb: BSFile::GetDevice | BSFile.obj | debug, upstream name already matches, high
-void* FUN_005d43c0_::BSFile_GetDevice()
+void* BSFile_View::BSFile_GetDevice()
 {
     return (char*)this + 0x44;
 }
 
-struct FUN_00afbf60_shell
+struct IsField158NonZero_Class
 {
     char pad[0x158];
     int field_158;
@@ -234,13 +244,13 @@ struct FUN_00afbf60_shell
 };
 
 // @fnv 0x00afbf60
-bool FUN_00afbf60_shell::IsField158NonZero()
+bool IsField158NonZero_Class::IsField158NonZero()
 {
     return field_158 != 0;
 }
 
 // @fnv 0x00afc410
-// src: XBOX_PDB 0x00afc410
+// src: XBOX_DEBUG_PDB 0x00afc410
 // pdb: CompressedArchiveFile::Exist | Archive.obj | debug, upstream name already matches, high
 bool __fastcall CompressedArchiveFile_Exist(void* this_ptr)
 {
@@ -248,6 +258,7 @@ bool __fastcall CompressedArchiveFile_Exist(void* this_ptr)
 }
 
 // @fnv 0x00aff9f0
+// src: XBOX_DEBUG_PDB 0x00aff9f0
 // pdb: BSFile::WrNoSwap | BSFile.obj | debug, object-file gap fill, medium
 // pdb params: apThis, apBuffer, aiBytes, apNothing1, aiNothing2
 void __cdecl CallVirtualMethodAtOffset48(void* apObject, int aiArg1, int aiArg2)
@@ -255,7 +266,7 @@ void __cdecl CallVirtualMethodAtOffset48(void* apObject, int aiArg1, int aiArg2)
     (*(void(__thiscall**)(void*, int, int))(*(char**)apObject + 0x48))(apObject, aiArg1, aiArg2);
 }
 
-struct FUN_00affa10_V
+struct BSFile_V
 {
     virtual void v0();
     virtual void v1();
@@ -281,11 +292,11 @@ int __cdecl NiBinaryStream_DoByteSwap(void*, unsigned int, void*, void*);
 
 // If p3 is positive, calls p1->v17(p2, p3), then if p4 is set calls SwapBufferBySizes(p2, p3, p4, p5), and returns the v17 result.
 // @fnv 0x00affa10
-// src: COMMUNITY 0x00affa10
+// src: XBOX_DEBUG_PDB 0x00affa10
 // pdb: BSFile::RdSwap | BSFile.obj | debug, object-file gap fill, medium
 // pdb params: apThis, apBuffer, aiBytes, apComponentSizes, aiNumComponents
 // pdb locals: aibytesRead
-int __cdecl BSFile_ReadAndSwap(FUN_00affa10_V* p1, void* apData, unsigned int auiSize, void* apExtra, void* apExtraArg)
+int __cdecl BSFile_ReadAndSwap(BSFile_V* p1, void* apData, unsigned int auiSize, void* apExtra, void* apExtraArg)
 {
     if (auiSize <= 0)
         return 0;
@@ -316,16 +327,17 @@ struct Base17
     virtual void v16();
     virtual unsigned int Read(void*, unsigned int);
 };
-struct FUN_00affc90_t : public Base17
+struct GetLine_Class : public Base17
 {
     unsigned int ReadUntilTerminator(char*, unsigned int, unsigned short);
 };
 // Reads bytes one at a time into buf until term or maxLen-1 is reached, null-terminates buf, and returns the total bytes read.
 // @fnv 0x00affc90
+// src: XBOX_DEBUG_PDB 0x00affc90
 // pdb: BSFile::GetLine | BSFile.obj | debug, vtable slot, medium
 // pdb params: pBuffer, uiMaxBytes, cMark
 // pdb locals: uiBytesRead, i, c, uiRead
-unsigned int FUN_00affc90_t::ReadUntilTerminator(char* pBuffer, unsigned int maxLen, unsigned short usTerminator)
+unsigned int GetLine_Class::ReadUntilTerminator(char* pBuffer, unsigned int maxLen, unsigned short usTerminator)
 {
     unsigned int ibytesRead;
     unsigned int itotal;
@@ -346,7 +358,7 @@ unsigned int FUN_00affc90_t::ReadUntilTerminator(char* pBuffer, unsigned int max
     return itotal;
 }
 
-struct S_00aff2a0_Class
+struct OpenByFilePointer_Class
 {
     virtual void v00();
 
@@ -366,12 +378,12 @@ struct S_00aff2a0_Class
     unsigned char __thiscall BSFile_OpenByFilePointer(int);
 };
 
-// If unk24 is already set returns 1; otherwise clears unk18, unk14 and unk20, stores a1 in unk24, calls FUN_00aff490 and returns unk2c.
+// If unk24 is already set returns 1; otherwise clears unk18, unk14 and unk20, stores a1 in unk24, calls CheckIsGood and returns unk2c.
 // @fnv 0x00aff2a0
-// src: XBOX_PDB 0x00aff2a0
+// src: XBOX_RETAIL_PDB 0x00aff2a0
 // pdb: BSFile::OpenByFilePointer | BSFile.obj | retail, upstream name already matches, high
 // pdb params: apFile
-unsigned char __thiscall S_00aff2a0_Class::BSFile_OpenByFilePointer(int apFile)
+unsigned char __thiscall OpenByFilePointer_Class::BSFile_OpenByFilePointer(int apFile)
 {
     if ((bool)(int)(unk24 != 0))
     {
@@ -411,11 +423,11 @@ struct VTableV18_b7074
     virtual int v18(void* p, unsigned int n);
 };
 
-void __cdecl FUN_00ec44d0(void* p, unsigned int a, unsigned int b);
+void __cdecl _memmove_00ec44d0(void* p, unsigned int a, unsigned int b);
 int __cdecl NiBinaryStream_DoByteSwap(void*, unsigned int, void*, void*);
 
 // @fnv 0x00affa60
-// src: COMMUNITY 0x00affa60
+// src: XBOX_DEBUG_PDB 0x00affa60
 // pdb: BSFile::WrSwap | BSFile.obj | debug, object-file gap fill, medium
 // pdb params: apThis, apBuffer, aiBytes, apComponentSizes, aiNumComponents
 // pdb locals: ptmpArray, ibytesWritten
@@ -431,7 +443,7 @@ int __cdecl BSFile_WriteAndSwap(VTableV18_b7074* self, unsigned int a1, unsigned
         void* tmp = g_memoryManager.Allocate(auiSize);
         p = tmp;
     }
-    FUN_00ec44d0(p, a1, auiSize);
+    _memmove_00ec44d0(p, a1, auiSize);
     if (apExtra != 0)
     {
         NiBinaryStream_DoByteSwap(p, auiSize, apExtra, a4);
@@ -444,15 +456,15 @@ int __cdecl BSFile_WriteAndSwap(VTableV18_b7074* self, unsigned int a1, unsigned
     return kRet;
 }
 
-struct FUN_00affaf0_H
+struct BSFile_H
 {
     unsigned int handle;
     unsigned short index;
 };
 
-int __cdecl FUN_00ecdb00(unsigned int handle);
+int __cdecl GetWideStringLength(unsigned int handle);
 
-struct FUN_00affaf0_W
+struct BSFile_W
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -460,24 +472,24 @@ struct FUN_00affaf0_W
     unsigned int(__cdecl* m_pfnWrite)(void* self, unsigned int h, unsigned int n, int* flag, int x);
 };
 
-struct FUN_00affaf0_cls : public BSFile
+struct Write_Class : public BSFile
 {
-    unsigned int BSFile_Write(FUN_00affaf0_H* a1, bool b);
+    unsigned int BSFile_Write(BSFile_H* a1, bool b);
 };
 
 // @fnv 0x00affaf0
-// src: XBOX_PDB 0x00affaf0
+// src: XBOX_DEBUG_PDB 0x00affaf0
 // pdb: BSFile::Write | BSFile.obj | debug, vtable slot, medium
 // pdb params: arString, abBinary
 // pdb locals: ibytesWritten
-unsigned int FUN_00affaf0_cls::BSFile_Write(FUN_00affaf0_H* pEntry, bool bIncrement)
+unsigned int Write_Class::BSFile_Write(BSFile_H* pEntry, bool bIncrement)
 {
     unsigned int key;
     unsigned int h4;
     int flag;
-    unsigned int r3 = ((FUN_00affaf0_W*)this)
+    unsigned int r3 = ((BSFile_W*)this)
                           ->m_pfnWrite(this, (h4 = pEntry->handle, flag = 1, h4),
-                                       ((pEntry->index == 0xffff ? FUN_00ecdb00(key = pEntry->handle) : pEntry->index) +
+                                       ((pEntry->index == 0xffff ? GetWideStringLength(key = pEntry->handle) : pEntry->index) +
                                         (bIncrement ? 1 : 0)) *
                                            2,
                                        &flag, 1);
@@ -545,6 +557,7 @@ struct BSFileW
     unsigned int ReadWideString(WStrOut* out, unsigned int maxBytes);
 };
 // @fnv 0x00aff640
+// src: XBOX_DEBUG_PDB 0x00aff640
 // pdb: BSFile::Read | BSFile.obj | debug, vtable slot, medium
 // pdb params: arString, aiMaxLength
 // pdb locals: ptempBuf, itotal, ibytesRead, ibuffer, iread, ch

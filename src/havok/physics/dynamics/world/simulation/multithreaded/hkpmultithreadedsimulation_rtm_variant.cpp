@@ -45,15 +45,15 @@ __forceinline void Vec4::set(float start, float end)
 // src/havok/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010c63bc;
-struct FUN_00d04300
+extern int hkpBroadPhaseListener_vtable;
+struct hkpBroadPhaseListener
 {
     int* m_p;
-    FUN_00d04300(bool del);
+    hkpBroadPhaseListener(bool del);
 };
 int __fastcall hkpMultiThreadedSimulation_getMultithreadConfig(int self, int, int* out);
 void __fastcall hkpMultiThreadedSimulation_setMultithreadConfig(void* this_, int, int* arg, int);
-struct S_00d02020_Owner
+struct hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_Owner
 {
     virtual void v00();
     virtual void v04();
@@ -66,34 +66,34 @@ struct S_00d02020_Owner
     virtual void v20();
     virtual void v24(void* other);
 };
-struct S_00d02020_Collidable
+struct hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_Collidable
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
     char m_iOwnerOffset;
-    S_00d02020_Owner* getOwner()
+    hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_Owner* getOwner()
     {
-        return (S_00d02020_Owner*)((char*)this + m_iOwnerOffset);
+        return (hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_Owner*)((char*)this + m_iOwnerOffset);
     }
 };
-struct S_00d02020_Handle
+struct hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_Handle
 {
     int m_iOwnerObjectOffset;
     char m_type;
     char m_iOwnerOffset;
-    S_00d02020_Collidable* getOwner()
+    hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_Collidable* getOwner()
     {
-        return (S_00d02020_Collidable*)((char*)this + m_iOwnerOffset);
+        return (hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_Collidable*)((char*)this + m_iOwnerOffset);
     }
 };
-struct S_00d02020_Pair
+struct hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_Pair
 {
-    S_00d02020_Handle* m_kPointA;
-    S_00d02020_Handle* m_kPointB;
+    hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_Handle* m_kPointA;
+    hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_Handle* m_kPointB;
 };
-void __stdcall hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_removeCollisionPair(S_00d02020_Pair* pair);
+void __stdcall hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_removeCollisionPair(hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_Pair* pair);
 struct CompareValue
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -207,7 +207,7 @@ struct Owner
     int unk54;
     Reserve* reserve;
 };
-struct FUN_00d0d020
+struct hkpContinuousSimulation
 {
     virtual void method0();
     int unk04, unk08;
@@ -228,7 +228,7 @@ struct FUN_00d0d020
     int unk44;
     int unk48;
     int unk4C;
-    __declspec(nothrow) FUN_00d0d020(World*);
+    __declspec(nothrow) hkpContinuousSimulation(World*);
 };
 struct ListenerA
 {
@@ -259,20 +259,20 @@ struct Array
     Array() : data(0), count(0), capacity(0x80000000)
     {}
 };
-struct FUN_00cf6da0
+struct hkCriticalSection_View
 {
     int debugInfo, lockCount, recursionCount;
     void* owningThread;
     void* semaphore;
     unsigned spinCount;
-    __declspec(nothrow) FUN_00cf6da0(int);
+    __declspec(nothrow) hkCriticalSection_View(int);
 };
-struct FUN_00c90f30
+struct SetUnk00_Class
 {
     int value;
-    __declspec(nothrow) FUN_00c90f30();
+    __declspec(nothrow) SetUnk00_Class();
 };
-struct FUN_00d02c80 : FUN_00d0d020
+struct hkpMultiThreadedSimulation : hkpContinuousSimulation
 {
     virtual void method0();
     ListenerA a;
@@ -280,10 +280,10 @@ struct FUN_00d02c80 : FUN_00d0d020
     ListenerC c;
     volatile bool enabled;
     Array first;
-    FUN_00cf6da0 firstLock;
+    hkCriticalSection_View firstLock;
     Array second;
-    FUN_00cf6da0 secondLock;
-    FUN_00c90f30 counter;
+    hkCriticalSection_View secondLock;
+    SetUnk00_Class counter;
     int unkB8, unkBC;
     volatile int active;
     int unkC4;
@@ -301,7 +301,7 @@ struct FUN_00d02c80 : FUN_00d0d020
     int unkF4;
     int unkF8;
     int unkFC;
-    FUN_00cf6da0 queueLock;
+    hkCriticalSection_View queueLock;
     int unk118;
     int unk11C;
     int unk120;
@@ -312,10 +312,10 @@ struct FUN_00d02c80 : FUN_00d0d020
     int unk134;
     int unk138;
     int unk13C;
-    FUN_00cf6da0 workLock;
-    FUN_00d02c80(World*);
+    hkCriticalSection_View workLock;
+    hkpMultiThreadedSimulation(World*);
 };
-// FUN_00d01fc0  (0x00d01fc0, 89 bytes)
+// addCollisionPair  (0x00d01fc0, 89 bytes)
 //
 // The function takes a pair of "handle" pointers.  Each handle is a small
 // header (a dword, a one byte type tag at +4 and a signed byte offset at +5)
@@ -381,7 +381,7 @@ struct PairArray
 char* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void* mem, PairArray* array, int sizeElem);
 void __cdecl hkpWorldAgentUtil_addAgent(char* collA, char* collB, char* input);
-struct FUN_00d026e0_cls
+struct hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener
 {
     int unk00;
     char* m_04;
@@ -394,7 +394,7 @@ struct SortPair8
 };
 typedef bool(__cdecl* SortPairLess)(const SortPair8* lhs, const SortPair8* rhs);
 void __cdecl QuickSortPairs(SortPair8* apPairs, int lo, int hi, SortPairLess apLess);
-void __stdcall hkpMultiThreadedSimulation_MtBroadPhaseBorderListener_removeCollisionPair(S_00d02020_Pair* pair);
+void __stdcall hkpMultiThreadedSimulation_MtBroadPhaseBorderListener_removeCollisionPair(hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_Pair* pair);
 void __stdcall hkpMultiThreadedSimulation_61(int);
 void __stdcall hkpMultiThreadedSimulation_assertThereIsNoCollisionInformationForEntities(int, int, int);
 struct OwnerD020;
@@ -459,7 +459,7 @@ struct __declspec(align(16)) CollisionInput
     int unk50, unk54, unk58, unk5C, unk60;
     void* scratch;
     int unk68, unk6C, unk70, unk74, unk78, unk7C;
-    void FUN_00cfa7d0(const CollisionInput*);
+    void CopyConstructCollisionInput_Class(const CollisionInput*);
 };
 struct __declspec(align(16)) SolverContext
 {
@@ -600,7 +600,7 @@ struct ThreadState
     }
 };
 void* __cdecl hkpAgentSectorHeader_allocate(int, int);
-extern int DAT_01269210;
+extern int weldingEdgeAngleTable;
 struct Processor;
 struct __declspec(align(16)) ProcessingContext
 {
@@ -760,7 +760,7 @@ struct EntityQ
     SimulationIslandQ* m_pSimulationIsland;
     int unkd0;
     int m_d4;
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 struct SimulationIslandQ
 {
@@ -787,7 +787,7 @@ struct CollideSimQ
     void ProcessCollisionEntries(EntityQ** entities, int numEntities, void* input, InputQ* entitiesNeedingPsiCollisionDetection) throw();
 };
 extern "C" void _ReadWriteBarrier(void);
-struct S00d02880_Elem
+struct getIslandEntriesInfo_Elem
 {
     int key;
     int unk04;
@@ -796,7 +796,7 @@ struct S00d02880_Elem
     int unk10;
     int unk14;
 };
-struct S00d02880_Heap
+struct getIslandEntriesInfo_Heap
 {
     int unk00;
     int unk04;
@@ -804,13 +804,13 @@ struct S00d02880_Heap
     int unk0c;
     void* unk10;
 };
-struct S00d02880_Arr
+struct getIslandEntriesInfo_Arr
 {
-    S00d02880_Elem* m_data;
+    getIslandEntriesInfo_Elem* m_data;
     int m_uiItemCount;
     unsigned int m_capFlags;
 };
-static inline void S00d02880_Zero(S00d02880_Elem* p)
+static inline void getIslandEntriesInfo_Zero(getIslandEntriesInfo_Elem* p)
 {
     if (p)
     {
@@ -822,15 +822,15 @@ static inline void S00d02880_Zero(S00d02880_Elem* p)
         p->unk14 = 0;
     }
 }
-struct S00d02880_Key
+struct getIslandEntriesInfo_Key
 {
     int v;
 };
-static S00d02880_Elem* getIslandEntriesInfo(S00d02880_Arr* island, S00d02880_Key islandEntriesInfos);
-S00d02880_Elem* S00d02880_Call(S00d02880_Arr* a, S00d02880_Key key);
+static getIslandEntriesInfo_Elem* getIslandEntriesInfo(getIslandEntriesInfo_Arr* island, getIslandEntriesInfo_Key islandEntriesInfos);
+getIslandEntriesInfo_Elem* getIslandEntriesInfo_Call(getIslandEntriesInfo_Arr* a, getIslandEntriesInfo_Key key);
 #include <windows.h>
 #include <xmmintrin.h>
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 struct TraceRecord
 {
     const char* name;
@@ -846,7 +846,7 @@ struct TraceBuffer
 };
 static __forceinline void WriteTrace(const char* name)
 {
-    TraceBuffer* trace = static_cast<TraceBuffer*>(TlsGetValue(DAT_0126835c));
+    TraceBuffer* trace = static_cast<TraceBuffer*>(TlsGetValue(g_pMonitorStream_0126835c));
     if (trace->next < trace->end)
     {
         TraceRecord* record = trace->next;
@@ -864,15 +864,15 @@ struct Logger
     virtual void unused2();
     virtual void Log(int level, unsigned int code, void* text, const char* file, int line);
 };
-extern Logger* DAT_01268360;
+extern Logger* s_instance_01268360;
 struct MessageBuilder
 {
     char* buffer;
     unsigned int capacity;
     char* cursor;
     __declspec(nothrow) MessageBuilder(char* buf, unsigned int bufSize);
-    void ProcessAndReturnValue_00cc01c0(const char* text);
-    void FUN_00cc00e0();
+    void Append(const char* text);
+    void hkOstream_View();
 };
 struct ObjectLink
 {
@@ -949,7 +949,7 @@ struct EventMeta
     char* begin10;
     char* begin14;
 };
-struct FUN_00d02e70_cls
+struct addToiEventWithCriticalSectionLock_Class
 {
     int unk00;
     int unk04;
@@ -1030,8 +1030,8 @@ template <class T, class L> inline void sortPairs(T* data, int count, L less)
     }
 }
 void __cdecl sortPairList(PairList<TypedPair>& pairs);
-extern int DAT_01269200;
-__declspec(selectany) extern const float DAT_0104da48 = 3.402820018375656e+38f;
+extern int g_eOutOfMemoryState_01269200;
+__declspec(selectany) extern const float g_D2E9B0MaxDistance_0104da48 = 3.402820018375656e+38f;
 struct ProfileNamedRecord : TraceRecord
 {
     const char* sub;
@@ -1117,7 +1117,7 @@ struct ToiResult
 
     ExtendedProperties properties;
 
-    __forceinline ToiResult() : time(DAT_0104da48)
+    __forceinline ToiResult() : time(g_D2E9B0MaxDistance_0104da48)
     {}
 };
 struct OutputBase
@@ -1154,7 +1154,7 @@ struct Output : OutputBase
     __forceinline void reset()
     {
         firstFree = contacts;
-        toi.time = DAT_0104da48;
+        toi.time = g_D2E9B0MaxDistance_0104da48;
         potential = 0;
     }
 };
@@ -2059,8 +2059,8 @@ struct StepWorld
 
     void IncrementCounter();
     void nullsub_6();
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void ExecutePendingOperations_Class();
+    void ExecutePendingOperationQueues_00c91140();
     void hkpWorld_unlock();
     int hkpWorld_getMemoryWatchDog();
 };
@@ -4330,8 +4330,8 @@ struct SubObj
     {
         return m_78;
     }
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void ExecutePendingOperations_Class();
+    void ExecutePendingOperationQueues_00c91140();
 };
 struct ElemSub
 {
@@ -4664,7 +4664,7 @@ struct Elem
     unsigned char unkE9_61;
     unsigned char unkE9_62;
     float m_14c;
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct ParamObj
 {
@@ -4710,7 +4710,7 @@ struct ThisCls
 };
 
 namespace StepBeginSse {
-// Exe 0x00d022b0 FUN_00d022b0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d022b0 stepBeginSt: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -4739,8 +4739,8 @@ extern "C"
 }
 extern "C" void _ReadWriteBarrier();
 extern "C" void __debugbreak();
-extern int DAT_01269210;
-extern char DAT_010ccbb0, DAT_010cc5bc, DAT_010cc5b0, DAT_01076f38;
+extern int weldingEdgeAngleTable;
+extern char str_LtPhysics, str_StInit, str_StActions, str_Lt;
 namespace StepBeginDetail {
 struct Ring
 {
@@ -4764,12 +4764,12 @@ struct Entry12
 };
 static __forceinline void writeBeginTrace(volatile int& ts)
 {
-    Ring* ring = (Ring*)TlsGetValue(DAT_0126835c);
+    Ring* ring = (Ring*)TlsGetValue(g_pMonitorStream_0126835c);
     Entry16* cur = (Entry16*)ring->cur;
     if ((int*)cur < ring->end)
     {
-        cur->id = &DAT_010ccbb0;
-        cur->id2 = &DAT_010cc5bc;
+        cur->id = &str_LtPhysics;
+        cur->id2 = &str_StInit;
         _ReadWriteBarrier();
         ts = (int)__rdtsc();
         cur->ts = ts;
@@ -4779,7 +4779,7 @@ static __forceinline void writeBeginTrace(volatile int& ts)
 }
 static __forceinline void writeTrace(const char* name, volatile int& ts2)
 {
-    Ring* ring2 = (Ring*)TlsGetValue(DAT_0126835c);
+    Ring* ring2 = (Ring*)TlsGetValue(g_pMonitorStream_0126835c);
     Entry12* cur2 = (Entry12*)ring2->cur;
     if ((int*)cur2 < ring2->end)
     {
@@ -5045,7 +5045,7 @@ struct RegB
     int unk74;
     int unk78;
     int unk7c;
-    void FUN_00cfa7d0(Sub78* s);
+    void CopyConstructCollisionInput_Class(Sub78* s);
 };
 struct EdiObj
 {
@@ -5191,15 +5191,15 @@ struct Obj
         if (--m_94 == 0 && m_9c == 0)
         {
             if (m_8c)
-                FUN_00c91120();
+                ExecutePendingOperations_Class();
             if (m_a4 == 1 && m_90)
-                UpdateFields_00c91140();
+                ExecutePendingOperationQueues_00c91140();
         }
     }
     void* hkpWorld_getMemoryWatchDog();
     void ComputeMemoryUsage(MemoryInfo* out);
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void ExecutePendingOperations_Class();
+    void ExecutePendingOperationQueues_00c91140();
     void nullsub_6();
 };
 struct Simulation
@@ -5266,7 +5266,7 @@ static __forceinline void scaleGravity(Vec4* dst, const Obj& world, const float&
                                               StepBeginSse::_mm_load_ps((const float*)&world.m_10)));
 }
 // @fnv 0x00d022b0
-// src: XBOX_PDB 0x00d022b0
+// src: XBOX_RETAIL_PDB 0x00d022b0
 // pdb: hkpMultiThreadedSimulation::stepBeginSt | hkpMultithreadedSimulation.obj | retail, upstream name already matches, high
 // pdb params: jobQueue, physicsDeltaTime
 // pdb locals: memInfo, physicsStepInfo, assertBuf, ostr, deltaTime, job
@@ -5323,12 +5323,12 @@ int Simulation::hkpMultiThreadedSimulation_stepBeginSt(ArgCls* jobQueue, float p
     Obj* world = m_0c;
     EdiObj* edi = world->m_74;
     edi->m_114 = &world->m_1d0;
-    edi->m_90.FUN_00cfa7d0(m_0c->m_78);
+    edi->m_90.CopyConstructCollisionInput_Class(m_0c->m_78);
     world = m_0c;
     edi->m_10.hkpConstraintQueryIn_set(&world->m_1e0, &world->m_1d0, world->m_1b8);
     edi->m_110 = this;
     edi->m_118 = m_0c->m_78->m_08;
-    edi->m_11c = &DAT_01269210;
+    edi->m_11c = &weldingEdgeAngleTable;
     edi->m_00 = m_0c;
     world = m_0c;
     int count = world->m_2c;
@@ -5336,7 +5336,7 @@ int Simulation::hkpMultiThreadedSimulation_stepBeginSt(ArgCls* jobQueue, float p
     {
         if (world->m_b0)
         {
-            writeTrace(&DAT_010cc5b0, scratch.ticks);
+            writeTrace(&str_StActions, scratch.ticks);
             m_0c->m_98 -= 1;
             hkpSimulation_applyActions();
             m_0c->m_98 += 1;
@@ -5353,7 +5353,7 @@ int Simulation::hkpMultiThreadedSimulation_stepBeginSt(ArgCls* jobQueue, float p
     m_b8 = world->m_2c;
     m_bc = world->m_38;
     world->nullsub_6();
-    writeTrace(&DAT_01076f38, scratch.ticks);
+    writeTrace(&str_Lt, scratch.ticks);
     return 0;
 }
 

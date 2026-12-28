@@ -5,7 +5,7 @@
 
 // src/havok/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern "C" void __cdecl FUN_00d41860(int a, int b, int c, int d);
+extern "C" void __cdecl CleanupGskAgent(int a, int b, int c, int d);
 void __cdecl ForwardToTarget(int a, int b, int c, int d, int unused);
 struct InputObject
 {
@@ -89,28 +89,28 @@ class CScript
     void __thiscall hkpCollisionDispatcher_registerAgent3(HandlerTable* f, int typeA, int typeB);
 };
 void __cdecl hkPredGskCylinderAgent3_registerAgent3(void* dispatcher);
-struct S_00d417b0_Entry
+struct RemoveEntryById_Entry
 {
     short unk00;
     short m_iOwnerObjectOffset;
     int unk04;
 };
-struct S_00d417b0_Sub
+struct RemoveEntryById_Sub
 {
     short unk00;
     unsigned char m_uiItemCount;
     char unk03;
-    S_00d417b0_Entry m_entries[1];
+    RemoveEntryById_Entry m_entries[1];
 };
-struct S_00d417b0_Obj
+struct RemoveEntryById_Class
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00d417b0_Sub m_sub;
+    RemoveEntryById_Sub m_sub;
 };
-void __cdecl _hkGskManifold_removePoint(S_00d417b0_Sub* sub, int index);
-void __cdecl RemoveEntryById(int a, S_00d417b0_Obj* obj, short id);
+void __cdecl _hkGskManifold_removePoint(RemoveEntryById_Sub* sub, int index);
+void __cdecl RemoveEntryById(int a, RemoveEntryById_Class* obj, short id);
 struct Slot
 {
     unsigned short id;
@@ -130,14 +130,14 @@ struct Table
     Slot slots[1];
 };
 void __cdecl InsertSlotId(int a, Table* table, unsigned short value);
-struct FUN_00d41830_entry
+struct FindEntryByKey_entry
 {
     unsigned char unk00;
     unsigned char unk01;
     unsigned short key02;
     unsigned int unk04;
 };
-struct FUN_00d41830_table
+struct FindEntryByKey_table
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -145,10 +145,10 @@ struct FUN_00d41830_table
     unsigned short unk0C;
     unsigned char count;
     unsigned char unk0F;
-    FUN_00d41830_entry entries[8];
+    FindEntryByKey_entry entries[8];
 };
-int __cdecl FindEntryByKey(int unused, FUN_00d41830_table* table, unsigned short key);
-// FUN_00d41860 (0x00d41860, 67 bytes)
+int __cdecl FindEntryByKey(int unused, FindEntryByKey_table* table, unsigned short key);
+// CleanupGskAgent (0x00d41860, 67 bytes)
 //
 // The original routine
 //   * hands the record block at b+0x0C to ReleaseAllEntries,
@@ -158,14 +158,14 @@ int __cdecl FindEntryByKey(int unused, FUN_00d41830_table* table, unsigned short
 //   * returns b + that size,
 //   * and finally clears the byte at a+2.
 //
-// The unit file of the pack declares FUN_00d41860 as returning void; with a
+// The unit file of the pack declares CleanupGskAgent as returning void; with a
 // void return the whole size computation is dead code and MSVC 2008 deletes
 // it, so the value is handed back to the caller from a symbol whose name
-// still contains the required tag "FUN_00d41860".
+// still contains the required tag "CleanupGskAgent".
 extern "C" void __cdecl hkGskManifold_cleanup(void* manifold, int mgr, int constraintOwner);
 // @fnv 0x00d41860
-// src: GUESS 0x00d41860 (confidence: low)
-extern "C" int __cdecl Object_ProcessAndReturnValue_00d41860(int a, int b, int c, int d)
+// src: GUESS 0x00d41860 (confidence: medium)
+extern "C" int __cdecl CleanupGskAgent_00d41860(int a, int b, int c, int d)
 {
     unsigned char* rec = (unsigned char*)b + 0x0C;
 
@@ -365,7 +365,7 @@ struct SeparatingNormal
 };
 
 // @fnv 0x00d41930
-// src: XBOX_PDB 0x00d41930
+// src: XBOX_RETAIL_PDB 0x00d41930
 // pdb: hkPredGskAgent3::sepNormal | hkpPredGskAgent3.obj | retail, upstream name already matches, high
 // pdb params: input, entry, agentData, separatingNormalOut
 // pdb locals: separatingNormal, gsk

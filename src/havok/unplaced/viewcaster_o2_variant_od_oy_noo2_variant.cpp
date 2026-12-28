@@ -13,7 +13,7 @@
 #include "../../../include/NiPoint3.h"
 #include "../../../include/NiAVObject.h"
 #include "../../../include/hkBool.h"
-// HitArray accessors bind to the shared FUN_00726070 (0x00726070) and GetEntryAt (0x00807770).
+// HitArray accessors bind to the shared BSstrcat_00726070 (0x00726070) and GetEntryAt (0x00807770).
 #include "../../../include/HitArray.h"
 // Transform631 held four aligned Havok columns, rather than Transform.h's packed scene transform.
 #include "../../../include/hkTransform.h"
@@ -794,7 +794,7 @@ class ViewCaster
 };
 
 // @fnv 0x00631d60
-// src: XBOX_PDB 0x00631d60
+// src: XBOX_RETAIL_PDB 0x00631d60
 // pdb: ViewCaster::FindActivateREFR | ViewCaster.obj | retail, upstream name already matches, high
 // pdb params: aOrigin, aDirection, afPickDistance, afObjectDistance, abIsFuzzy
 // pdb locals: tempMemContext, presult, pw, ihavokPicks, hkto, fshapeCastDistance, ifuzzyPicks, bhits, fhavokPickDistance, activatePick, PointCollector, phavokPickRef, buseFuzzy, pshapeCastRef, igamebryoPicks, nito, fshapeCastCenterPointDistance, hkfrom, pfuzzyBody, input, plastBody, plast, pcurrent, i ...
@@ -847,7 +847,7 @@ TESObjectREFR* ViewCaster::FindActivateREFR(const NiPoint3* aOrigin, const NiPoi
             TESObjectREFR* pkLast = 0;
             TESObjectREFR* pkRef = 0;
             Entity631* pkLastEntity = 0;
-            for (int i = 0; i < kQuery.GetHits()->FUN_00726070(); i++)
+            for (int i = 0; i < kQuery.GetHits()->BSstrcat_00726070(); i++)
             {
                 g_iLine631 = 0xdaf;
                 Hit631 kHit(*reinterpret_cast<Hit631*>(kQuery.GetHits()->GetEntryAt(i)));
@@ -865,7 +865,7 @@ TESObjectREFR* ViewCaster::FindActivateREFR(const NiPoint3* aOrigin, const NiPoi
                     NiAVObject* pkRoot = reinterpret_cast<NiAVObject*>(pkRef->GetNiNode());
                     while (!bHidden && pkWalk && pkWalk != pkRoot)
                     {
-                        bHidden |= pkWalk->GetAppCulled_00456610();
+                        bHidden |= pkWalk->NiAVObject_GetAppCulled();
                         pkWalk = reinterpret_cast<NiAVObject*>(pkWalk->GetParent());
                     }
                     if (bHidden)
@@ -930,7 +930,7 @@ TESObjectREFR* ViewCaster::FindActivateREFR(const NiPoint3* aOrigin, const NiPoi
                         if (pkRef->IsActor())
                         {
                             Process631* pkProcess = reinterpret_cast<Process631*>(static_cast<Actor*>(pkRef)->GetProcess());
-                            Controller631* pkController = reinterpret_cast<Controller631*>(static_cast<Actor*>(pkRef)->FUN_009306d0());
+                            Controller631* pkController = reinterpret_cast<Controller631*>(static_cast<Actor*>(pkRef)->GetCharController_009306d0());
                             if (pkProcess && pkController && pkController->GetMode() == 1)
                             {
                                 int iState = pkProcess->GetState();
@@ -956,7 +956,7 @@ TESObjectREFR* ViewCaster::FindActivateREFR(const NiPoint3* aOrigin, const NiPoi
                         kIntersectionOffset.setSub4(kHit.GetPosition(), kFrom);
                         hkVector4 kWorldPosition;
                         kWorldPosition.setSub4(kTo, kFrom);
-                        kWorldPosition.normalize3_0062aea0();
+                        kWorldPosition.hkVector4_normalize3();
                         kWorldPosition.hkVector4_mul4(kWorldPosition.dot3(kIntersectionOffset));
                         hkVector4 kPerp;
                         kPerp.setSub4(kIntersectionOffset, kWorldPosition);

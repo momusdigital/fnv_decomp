@@ -10,7 +10,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 // Keep the original intrinsic layout: the CRT's extra byte arrays change VC9 /GS stack allocation.
 #define _INCLUDED_MM2
-// Exe 0x00dd6510 FUN_00dd6510: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00dd6510 FindEdgeEndPlaneIntersections: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -55,16 +55,16 @@ struct A
     int f3;
     int f4;
 
-    void FUN_00d76ca0();
-    int ProcessEntries_00d774a0(void*, int, void*);
-    void ProcessState_00d76120(int, int);
-    void ReleaseStorage_00d76940();
+    void hkgpConvexHull_View();
+    int BuildFromPlanes(void*, int, void*);
+    void S_ArrLocalForm(int, int);
+    void FinishA();
 };
 int __cdecl ProcessArg(Arg* a, int second);
 
 #include <math.h>
 typedef LocalM128 hkQuadReal;
-extern const hkQuadReal DAT_010c44d0;
+extern const hkQuadReal negateMask_010c44d0;
 inline hkSimdReal::hkSimdReal()
 {}
 inline hkSimdReal::hkSimdReal(float f)
@@ -133,7 +133,7 @@ inline hkSimdReal hkVector4::getComponent(int i) const
 }
 inline void hkVector4::setNeg4(const hkVector4& a)
 {
-    m_vComponents = _mm_xor_ps(a.m_vComponents, DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(a.m_vComponents, negateMask_010c44d0);
 }
 inline hkSimdReal hkVector4::dot3(const hkVector4& x) const
 {
@@ -153,7 +153,7 @@ struct PlaneSet
     int m_iValue;
 };
 // src: GUESS 0x00dd6380 (confidence: low)
-__declspec(noinline) int Object_ProcessAndReturnValue_00dd6380(PlaneSet* set, int a, int b, int c, PointResult* out)
+__declspec(noinline) int S_PointResult(PlaneSet* set, int a, int b, int c, PointResult* out)
 {
     const hkVector4& pa = set->m_kPlaneArray[a];
     const hkVector4& pb = set->m_kPlaneArray[b];
@@ -187,8 +187,8 @@ __declspec(noinline) int Object_ProcessAndReturnValue_00dd6380(PlaneSet* set, in
     return 0;
 }
 // @fnv 0x00dd6510
-// src: GUESS 0x00dd6510 (confidence: low)
-int hkVector4_ProcessEntries_00dd6510(const hkVector4* direction, PlaneSet* set, int first, int second, PointResult* neg, PointResult* pos)
+// src: GUESS 0x00dd6510 (confidence: medium)
+int FindEdgeEndPlaneIntersections(const hkVector4* direction, PlaneSet* set, int first, int second, PointResult* neg, PointResult* pos)
 {
     neg->m_kPointA = -1;
     neg->m_kPointB = -1;
@@ -202,7 +202,7 @@ int hkVector4_ProcessEntries_00dd6510(const hkVector4* direction, PlaneSet* set,
         if (i == first || i == second)
             continue;
         PointResult p;
-        if (Object_ProcessAndReturnValue_00dd6380(set, first, second, i, &p) != 0)
+        if (S_PointResult(set, first, second, i, &p) != 0)
             continue;
         if (!initialized)
         {

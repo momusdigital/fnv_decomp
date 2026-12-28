@@ -58,7 +58,7 @@ struct ContactBody
     char unk100[0x10c - 0x100];
     float m_limitC;
 };
-bool Object_ProcessEntries_00d28560(void* unused, char** items, int count, int offset);
+bool CanDeactivateRigidMotions_00d28560(void* unused, char** items, int count, int offset);
 inline void* operator new(unsigned int, void* p) throw() { return p; }
 inline void operator delete(void*, void*) throw() {}
 
@@ -68,10 +68,10 @@ static inline FinishingFlag NotFinishing()
     flag.m_bFinishing = 0;
     return flag;
 }
-class S00d2c8a0_Base
+class getVtablehkLiquidAction_Base
 {
 public:
-    S00d2c8a0_Base(FinishingFlag flag);  // FUN_00d2c7e0
+    getVtablehkLiquidAction_Base(FinishingFlag flag);  // ConstructActionWithSubObject_Class
     virtual void vf00();
     int unk04;
     int unk08;
@@ -81,10 +81,10 @@ public:
     int unk18;
     int unk1C;
 };
-class S00d2c8a0_Derived : public S00d2c8a0_Base
+class hkLiquidAction_Derived : public getVtablehkLiquidAction_Base
 {
 public:
-    S00d2c8a0_Derived(FinishingFlag flag) : S00d2c8a0_Base(flag) {}
+    hkLiquidAction_Derived(FinishingFlag flag) : getVtablehkLiquidAction_Base(flag) {}
     virtual void vf04();
     __m128 m_kScaleFactors;
 };
@@ -94,11 +94,11 @@ struct SortPair {
     unsigned int val;
 };
 // @fnv 0x00d36520
-// src: GUESS 0x00d36520 (confidence: low)
+// src: GUESS 0x00d36520 (confidence: high)
 // pdb: hkAlgorithm::quickSortRecursive<hkShapeKeyPair,hkAlgorithm::less<hkShapeKeyPair> > | hkpCollectionCollectionAgent3.obj | retail, object-file run extension, low
 // pdb params: pArr, d, h, cmpLess
 // pdb locals: str
-extern "C" void Object_ProcessEntries_00d36520(SortPair* arr, int lo, int hi, unsigned int extra)
+extern "C" void QuickSortShapeKeyPairs(SortPair* arr, int lo, int hi, unsigned int extra)
 {
     int i;
     int j;
@@ -128,7 +128,7 @@ extern "C" void Object_ProcessEntries_00d36520(SortPair* arr, int lo, int hi, un
             ++i;
         } while (i <= j);
         if (lo < j) {
-            Object_ProcessEntries_00d36520(arr, lo, j, extra);
+            QuickSortShapeKeyPairs(arr, lo, j, extra);
         }
         if (i >= hi) {
             break;
@@ -143,7 +143,7 @@ void ReleaseHandles();
 void RemoveKeyFromTable();
 void InsertIntoSlotArray();
 void nullsub_15();
-void hkCollideCapsuleUtilCapsVsTri_ProcessEntries_00d39150();
+void GetCapsuleTriangleSeparatingNormal();
 void hkCapsuleTriangleAgent3_process();
 
 typedef float hkReal;
@@ -437,11 +437,11 @@ return ST_CP_EDGE;
 }
 return ST_CP_MISS;}
 // @fnv 0x00d3d8c0
-// src: GUESS 0x00d3d8c0 (confidence: low)
+// src: GUESS 0x00d3d8c0 (confidence: high)
 // pdb: hkpSphereTriangleAgent::staticGetClosestPoints | hkpSphereTriangleAgent.obj | retail, object-file run extension, low
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: featureOutput, event, cache, numFeatures, weldedNormal, pointPos
-void __cdecl hkpCdBody_ProcessAndReturnValue_00d3d8c0(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const CollisionAgentContext&input,hkpCdPointCollector&collector)
+void __cdecl GetSphereTriangleClosestPoints(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const CollisionAgentContext&input,hkpCdPointCollector&collector)
 {
 {hkMonitorStream&mStream=hkMonitorStream::getInstance();if(mStream.memoryAvailable()){::hkMonitorStream::TimerCommand*h=reinterpret_cast<::hkMonitorStream::TimerCommand*>(mStream.getEnd());h->m_commandAndMonitor="T" "t" "SphereTri";h->setTime();mStream.setEnd((char*)(h+1));}};ScopedTimer timeblock47;
 const hkpTriangleShape*triB=static_cast<const hkpTriangleShape*>(bodyB.getShape());
@@ -472,7 +472,7 @@ collector.AddCdPoint(event);
 }
 
 
-namespace fnv_00d37d30 {
+namespace fnv_ScalarDeletingDestructor {
 
 
 inline hkMemoryAllocator& HeapD37D30(hkMemoryRouter& holder)
@@ -503,12 +503,12 @@ struct D37D30ArrayPolicy
     static __forceinline void destroy(hkArrayBase<T>& self) { D37D30Array_destroy(self); }
 };
 
-class FUN_00d37d30 : public hkReferencedObject {
+class hkBaseObject_View : public hkReferencedObject {
 public:
     int unk08;
     hkArray<unsigned short, D37D30ArrayPolicy> m_ppIndices;
 
-    FUN_00d37d30();
+    hkBaseObject_View();
 
     static void operator delete(void* p) {
         HeapD37D30(hkMemoryRouter_getInstance()).blockFree(p, static_cast<hkReferencedObject*>(p)->m_memSizeAndFlags);
@@ -516,11 +516,12 @@ public:
 };
 
 // @fnv 0x00d37d30
+// src: EXE 0x00d37d30
 // pdb: hkpMultiRayConvexAgent::`scalar deleting destructor' | hkpMultiRayConvexAgent.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00d37d30::FUN_00d37d30() {
+hkBaseObject_View::hkBaseObject_View() {
 }
-}  // namespace fnv_00d37d30
+}  // namespace fnv_ScalarDeletingDestructor
 
 
 template <class T, class A> __forceinline hkArray<T, A>::~hkArray()

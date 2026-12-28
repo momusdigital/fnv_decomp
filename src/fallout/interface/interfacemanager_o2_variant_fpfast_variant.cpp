@@ -100,7 +100,7 @@ struct Sub1e0
 {
     void BSPortalGraph_ProcessQueue();
 };
-struct GlobalObject_0096a2d0
+struct BSSpinLock_GlobalObject
 {
     void* owner;
     int count;
@@ -111,15 +111,15 @@ struct GlobalObject_0096a2d0
             owner = 0;
     }
 };
-extern BSTextureManager* DAT_011f91a8;
-extern NiBound DAT_011f4288;
-extern float DAT_010231d0;
+extern BSTextureManager* g_pkBSTextureManager_011f91a8;
+extern NiBound g_defaultBound;
+extern float kFloat_150_010231d0;
 __forceinline NiBound* BoundOf(Item* i)
 {
     NiBound* b = i->bound;
-    return b ? b : &DAT_011f4288;
+    return b ? b : &g_defaultBound;
 }
-extern GlobalObject_0096a2d0 DAT_011f9ea0, DAT_011f9ec0;
+extern BSSpinLock_GlobalObject g_kMultiBoundLockB5D_011f9ea0, g_kObjectUpdateQueueLock;
 struct Owner
 {
     unsigned int u0, u4, u8, uC, u10, u14, u18, u1C;
@@ -147,18 +147,18 @@ struct Owner
     void ShadowSceneNode_AddQueuedShadowLight(Item*);
     void ShadowSceneNode_AddQueuedLight(Item*);
     void ShadowSceneNode_UpdateQueuedDynamicLight(Item*);
-    void FUN_00b5d300(Item*);
+    void UpdateQueuedLight(Item*);
     void ShadowSceneNode_RemoveQueuedLight(NiPointer<Item>&);
     void ShadowSceneNode_ProcessQueuedLights();
 };
 void ShadowSceneNode_UpdateQueuedObjectLightingStart(Item*, Owner*, int, bool);
 // @fnv 0x00b5fd60
-// src: XBOX_PDB 0x00b5fd60
+// src: XBOX_RETAIL_PDB 0x00b5fd60
 // pdb: ShadowSceneNode::ProcessQueuedLights | ShadowSceneNode.obj | retail, upstream name already matches, high
 // pdb locals: iobjIter, tempAutoEvent, ilightIter, plight, pobj
 void Owner::ShadowSceneNode_ProcessQueuedLights()
 {
-    DAT_011f9ea0.Lock(0);
+    g_kMultiBoundLockB5D_011f9ea0.Lock(0);
     void* pos = list0e4.GetHeadPos();
     while (pos)
     {
@@ -180,7 +180,7 @@ void Owner::ShadowSceneNode_ProcessQueuedLights()
             if (item->flag_fc)
                 ShadowSceneNode_UpdateQueuedDynamicLight(item);
             else
-                FUN_00b5d300(item);
+                UpdateQueuedLight(item);
         }
     }
     pos = list0f0.GetHeadPos();
@@ -194,7 +194,7 @@ void Owner::ShadowSceneNode_ProcessQueuedLights()
                 NiPointer<Item> spItem = item;
                 if (spItem)
                 {
-                    DAT_011f91a8->BSTextureManager_ReturnFrustumShadowTexture(spItem->field_10c);
+                    g_pkBSTextureManager_011f91a8->BSTextureManager_ReturnFrustumShadowTexture(spItem->field_10c);
                     spItem->field_10c = 0;
                     ShadowSceneNode_RemoveQueuedLight(spItem);
                 }
@@ -206,14 +206,14 @@ void Owner::ShadowSceneNode_ProcessQueuedLights()
             }
         }
     }
-    DAT_011f9ec0.Lock(0);
+    g_kObjectUpdateQueueLock.Lock(0);
     pos = list114.GetHeadPos();
     while (pos)
     {
         Item* item = list114.GetNext(pos);
         if (item)
         {
-            if (item->IsVisibleThing() && BoundOf(item)->m_fRadius < DAT_010231d0)
+            if (item->IsVisibleThing() && BoundOf(item)->m_fRadius < kFloat_150_010231d0)
                 ShadowSceneNode_UpdateQueuedObjectLightingStart(item, this, 1, true);
             else
                 ShadowSceneNode_UpdateQueuedObjectLightingStart(item, this, 1, false);
@@ -225,7 +225,7 @@ void Owner::ShadowSceneNode_ProcessQueuedLights()
         Item* item = list108.GetNext(pos);
         if (item)
         {
-            if (item->IsVisibleThing() && BoundOf(item)->m_fRadius < DAT_010231d0)
+            if (item->IsVisibleThing() && BoundOf(item)->m_fRadius < kFloat_150_010231d0)
                 ShadowSceneNode_UpdateQueuedObjectLightingStart(item, this, 0, true);
             else
                 ShadowSceneNode_UpdateQueuedObjectLightingStart(item, this, 0, false);
@@ -239,6 +239,6 @@ void Owner::ShadowSceneNode_ProcessQueuedLights()
     list108.RemoveAll();
     list114.RemoveAll();
     flag_1fc = true;
-    DAT_011f9ec0.Unlock();
-    DAT_011f9ea0.Unlock();
+    g_kObjectUpdateQueueLock.Unlock();
+    g_kMultiBoundLockB5D_011f9ea0.Unlock();
 }

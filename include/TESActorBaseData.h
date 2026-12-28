@@ -175,12 +175,12 @@ public:
     void CopyFactionList(TESActorBaseData* source);
     TESActorBaseData& operator=(const TESActorBaseData& other);
 
-    bool FUN_00461580(unsigned int flag);
+    bool TESForm_LoadGameDataOLD(unsigned int flag);
     unsigned short GetCalcLevelMin_0047d390();
-    unsigned short GetAnimGroupType_0047d3b0();
+    unsigned short GetCalcLevelMax_0047d3b0();
     unsigned short TESActorBaseData_GetLevel();
-    void LoadGame_0047ea70(BGSLoadFormBuffer* apLoadGameBuffer);
-    void FUN_0050f9a0(TESLevItem* item);
+    void TESActorBaseData_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void SetSpell_0050f9a0(TESLevItem* item);
     void TESCreature_SetNoBloodSpray(bool abVal);
 
     bool GetVATSmeleeDisabled();

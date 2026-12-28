@@ -12,17 +12,17 @@
 #include "../../include/BGSMessage.h"
 #include <stddef.h>
 
-// If DAT_011c40c8 is clear, sets it true, reads GetName(), resets it, and returns the name's length or 0 when there is no name.
+// If g_bGettingFormEditorID is clear, sets it true, reads GetName(), resets it, and returns the name's length or 0 when there is no name.
 // @fnv 0x00474cb0
-// src: XBOX_PDB 0x00474cb0
+// src: XBOX_RETAIL_PDB 0x00474cb0
 // pdb: TESForm::GetFormEditorIDLength | BGSAmmoForm.obj | retail, upstream name already matches, high
 int TESForm::GetFormEditorIDLength()
 {
-    if (DAT_011c40c8)
+    if (g_bGettingFormEditorID)
         return 0;
-    DAT_011c40c8 = true;
+    g_bGettingFormEditorID = true;
     const char* name = GetName();
-    DAT_011c40c8 = false;
+    g_bGettingFormEditorID = false;
     return name ? BSStringLength(name) : 0;
 }
 
@@ -31,7 +31,7 @@ ScriptFunctionInfo* GetFunctionByOpcode(SCRIPT_OUTPUT output)
 {
     ScriptFunctionInfo* result = 0;
     if (output >= 0x100 && output < 0x1cd)
-        result = &DAT_0118e8e0[output - 0x100];
+        result = &g_aConsoleCommands[output - 0x100];
     else if (output >= 0x1000 && output < 0x1280)
         result = (ScriptFunctionInfo*)&g_scriptCommands[output - 0x1000];
     return result;
@@ -85,6 +85,7 @@ struct S7f
     void SetValue(unsigned char a);
 };
 // @fnv 0x007f7c90
+// src: XBOX_DEBUG_PDB 0x007f7c90
 // pdb: FORenderedMenu::GetParentNodeToRender | FOPipboyManager.obj | debug, object-file gap fill, medium
 void S7f::SetValue(unsigned char aucValue)
 {
@@ -120,8 +121,8 @@ struct TesscriptcompilerInterfaceView
 {
     static void __cdecl PrintDebugMessage(const char*);
 };
-extern int DAT_011908f0;
-extern int DAT_01196d18;
+extern int g_iLastConsoleCommandOpcode;
+extern int g_iLastScriptCommandOpcode;
 struct S5a
 {
     S5a* ScriptCompiler_ctor();
@@ -131,9 +132,9 @@ struct S5a
 // pdb: ScriptCompiler::ScriptCompiler | TESScriptCompiler.obj | retail, string-set bridge, high
 S5a* S5a::ScriptCompiler_ctor()
 {
-    if (DAT_01196d18 != 0x1280)
+    if (g_iLastScriptCommandOpcode != 0x1280)
         TesscriptcompilerInterfaceView::PrintDebugMessage("The script function list doesn't have all the names filled in.\r\n");
-    if (DAT_011908f0 != 0x1cd)
+    if (g_iLastConsoleCommandOpcode != 0x1cd)
         TesscriptcompilerInterfaceView::PrintDebugMessage("The script console-command list doesn't have all the names filled in.\r\n");
     return this;
 }
@@ -166,15 +167,15 @@ ScriptVariableData* ScriptVariableData::SCRIPT_WORD_ctor()
     return this;
 }
 
-void __cdecl FUN_00ec8d33(int a, int b, int c);
+void __cdecl ParseIntegerFromString(int a, int b, int c);
 
 // @fnv 0x005afe10
-// src: XBOX_PDB 0x005afe10
+// src: XBOX_DEBUG_PDB 0x005afe10
 // pdb: BSstrtoul | TESScriptCompiler.obj | debug, upstream name already matches, high
 // pdb params: apString, apEndPtr, aiBase
 void __cdecl BSstrtoul(int apString, int apEndPtr, int aiBase)
 {
-    FUN_00ec8d33(apString, apEndPtr, aiBase);
+    ParseIntegerFromString(apString, apEndPtr, aiBase);
 }
 
 // Advances *apOffset past tab, space and comma characters in apExpLine, stopping at the first other character.
@@ -199,9 +200,9 @@ void __cdecl ScriptCompiler_SkipWhiteSpace(const char* apExpLine, int* apOffset)
 
 int __cdecl ScriptCompiler_MessageBoxCompile(unsigned short asParamCount, void* apParameters, void* apScriptLine, void* arg4, int abIsMessageBox, int abStringOnly);
 
-// Calls FUN_005b3cd0 with the first four arguments and zero for the last two.
+// Calls MessageBoxCompile with the first four arguments and zero for the last two.
 // @fnv 0x005b3c70
-// src: EXE 0x005b3c70
+// src: XBOX_DEBUG_PDB 0x005b3c70
 // pdb: ScriptCompiler::MessageCompile | TESScriptCompiler.obj | debug, object-file gap fill, medium
 // pdb params: asParamCount, apParameters, apScriptLine, apCompileData
 int __cdecl Cmd_ShowMessage_Parse(unsigned short arg1, void* arg2, void* arg3, void* arg4)
@@ -212,7 +213,7 @@ int __cdecl Cmd_ShowMessage_Parse(unsigned short arg1, void* arg2, void* arg3, v
 int __cdecl ScriptCompiler_MessageBoxCompile(unsigned short, void*, void*, void*, int, int);
 
 // @fnv 0x005b3c40
-// src: EXE 0x005b3c40
+// src: XBOX_DEBUG_PDB 0x005b3c40
 // pdb: ScriptCompiler::MessageBoxCompile | TESScriptCompiler.obj | debug, object-file gap fill, medium
 // pdb params: asParamCount, apParameters, apScriptLine, apCompileData
 int __cdecl Cmd_EssentialDeathReload_Parse(unsigned short param1, void* param2, void* param3, void* param4)
@@ -222,9 +223,9 @@ int __cdecl Cmd_EssentialDeathReload_Parse(unsigned short param1, void* param2, 
 
 int __cdecl ScriptCompiler_MessageBoxCompile(unsigned short, void*, void*, void*, int, int);
 
-// Calls FUN_005b3cd0 with the given arguments plus 0 and 1, returning its result.
+// Calls MessageBoxCompile with the given arguments plus 0 and 1, returning its result.
 // @fnv 0x005b3ca0
-// src: EXE 0x005b3ca0
+// src: XBOX_DEBUG_PDB 0x005b3ca0
 // pdb: ScriptCompiler::OldMessageCompile | TESScriptCompiler.obj | debug, object-file gap fill, medium
 // pdb params: asParamCount, apParameters, apScriptLine, apCompileData
 int __cdecl Cmd_ShowWarning_Parse(unsigned short arg1, void* arg2, void* arg3, void* arg4)
@@ -235,27 +236,28 @@ int __cdecl Cmd_ShowWarning_Parse(unsigned short arg1, void* arg2, void* arg3, v
 void __cdecl _Deallocate(void*);
 struct List
 {
-    bool _ref_008256d0();
-    void*& _ref_006815c0();
-    void _ref_0063f7b0();
+    bool IsEmpty_008256d0();
+    void*& GetItem_ref_006815c0();
+    void RemoveHead_0063f7b0();
 };
 // @fnv 0x005ae670
+// src: XBOX_DEBUG_PDB 0x005ae670
 // pdb: ScriptCompileData::ClearAllScriptLines | TESScriptCompiler.obj | debug, call graph, medium
 // pdb locals: pList
 void TESDataHandler::ClearHairList()
 {
     List* pList = (List*)GetTESHairList();
-    while (pList && !pList->_ref_008256d0())
+    while (pList && !pList->IsEmpty_008256d0())
     {
-        void* item = pList->_ref_006815c0();
+        void* item = pList->GetItem_ref_006815c0();
         _Deallocate(item);
-        pList->_ref_0063f7b0();
+        pList->RemoveHead_0063f7b0();
     }
 }
 
 void* __cdecl memset(void* dst, int c, unsigned int n);
 
-struct FUN_005af370_shell
+struct SCRIPT_LINE
 {
     unsigned int m_uiValueBeforeData;
     char m_data[0x200];
@@ -265,12 +267,13 @@ struct FUN_005af370_shell
     unsigned int m_uiValueAfterSecondBuffer;
     char m_pAuxiliaryObject[8];
     unsigned int m_uiTrailingValue;
-    FUN_005af370_shell();
+    SCRIPT_LINE();
 };
 
 // @fnv 0x005af370
+// src: XBOX_RETAIL_PDB 0x005af370
 // pdb: SCRIPT_LINE::SCRIPT_LINE | TESScriptCompiler.obj | retail, call graph, high
-FUN_005af370_shell::FUN_005af370_shell()
+SCRIPT_LINE::SCRIPT_LINE()
 {
     m_uiValueBeforeData = 0;
     uiSize = 0;
@@ -281,7 +284,7 @@ FUN_005af370_shell::FUN_005af370_shell()
     memset((char*)this + 0x20c, 0, 0x200);
 }
 
-namespace fnv_005afeb0 {
+namespace fnv_IsValidVariableName {
 struct TaskQueueInterface
 {
     static void __cdecl CopyStringToBuffer(char*, unsigned int, const char*);
@@ -294,7 +297,7 @@ struct ScriptVariableData
 };
 bool __cdecl ScriptCompiler_GetFunction(char*);
 // @fnv 0x005afeb0
-// src: COMMUNITY 0x005afeb0
+// src: XBOX_RETAIL_PDB 0x005afeb0
 // pdb: ScriptCompiler::IsValidVariableName | TESScriptCompiler.obj | retail, upstream name already matches, high
 // pdb params: apVarName
 // pdb locals: checkword, pform
@@ -312,11 +315,11 @@ bool __cdecl ScriptCompiler_IsValidVariableName(const char* apVarName)
         return false;
     return true;
 }
-}  // namespace fnv_005afeb0
+}  // namespace fnv_IsValidVariableName
 
 #include "../../include/COMPILER_NAME.h"
 
-namespace fnv_005aedb0 {
+namespace fnv_CompilePartialScript {
 
 class Str6a70
 {
@@ -326,10 +329,10 @@ class Str6a70
     Str6a70& operator=(const char*);
 };
 void* __memcpy(void*, const void*, unsigned int);
-extern const char* DAT_0118ca7c[];
+extern const char* g_apScriptCompilerNames[];
 
-struct FUN_005ae490;
-struct FUN_005ae5c0;
+struct ScriptCompileData_View;
+struct ScriptCompileData_Class;
 template <class A, class B> class ScriptCompileDataT
 {
   public:
@@ -348,13 +351,13 @@ template <class A, class B> class ScriptCompileDataT
     ScriptCompileDataT();
     ~ScriptCompileDataT();
 };
-typedef ScriptCompileDataT<FUN_005ae490, FUN_005ae5c0> CStringArgument;
+typedef ScriptCompileDataT<ScriptCompileData_View, ScriptCompileData_Class> CStringArgument;
 
-}  // namespace fnv_005aedb0
+}  // namespace fnv_CompilePartialScript
 
-// Builds compile data from the script and optional owner object, sets the compiler name, then calls FUN_005aeb90 to compile the script.
+// Builds compile data from the script and optional owner object, sets the compiler name, then calls Compile to compile the script.
 // @fnv 0x005aedb0
-// src: XBOX_PDB 0x005aedb0
+// src: XBOX_RETAIL_PDB 0x005aedb0
 // pdb: ScriptCompiler::CompilePartialScript | TESScriptCompiler.obj | retail, upstream name already matches, high
 // pdb params: apScript, apOwnerObject, index, abOnLoad
 // pdb locals: bret, compileData
@@ -362,13 +365,13 @@ bool ScriptCompiler::CompilePartialScript(Script* apScript, TESObjectREFR* apOwn
                                   bool abOnLoad)
 {
     bool bResult;
-    fnv_005aedb0::CStringArgument compileData;
+    fnv_CompilePartialScript::CStringArgument compileData;
     compileData.m_eCompilerIndex = index;
     compileData.bPartial = true;
     if (apOwnerObject && apOwnerObject->TESObjectREFR_GetScriptPointer())
     {
         compileData.pScript = apOwnerObject->TESObjectREFR_GetScriptPointer();
-        fnv_005aedb0::__memcpy(compileData.kHeader, compileData.pScript->GetHeader(), 0x14);
+        fnv_CompilePartialScript::__memcpy(compileData.kHeader, compileData.pScript->GetHeader(), 0x14);
         Script::CopyScriptReferences(
             compileData.pScript->GetReferencedObjectList(),
             (BSSimpleList<ScriptReferencedObject*>*)compileData.kRefObjects, 0);
@@ -378,11 +381,11 @@ bool ScriptCompiler::CompilePartialScript(Script* apScript, TESObjectREFR* apOwn
         compileData.pScript = apScript;
     }
     if (index == 1 || !((TESForm*)compileData.pScript)->GetFormEditorIDLength())
-        compileData.m_pName = fnv_005aedb0::DAT_0118ca7c[compileData.m_eCompilerIndex];
+        compileData.m_pName = fnv_CompilePartialScript::g_apScriptCompilerNames[compileData.m_eCompilerIndex];
     else
         ((::BSStringT<char>*)&compileData.m_pName)->Set(((TESForm*)compileData.pScript)->GetName(), 0);
     compileData.pText = apScript->GetText();
-    bResult = Compile_005aeb90(apScript, (CStringArgument*)&compileData);
+    bResult = Compile(apScript, (CStringArgument*)&compileData);
     return bResult;
 }
 
@@ -390,9 +393,9 @@ void* __cdecl memset(void*, int, unsigned int);
 char* __cdecl ourCalloc(int, int);
 
 extern char $SG3295[];
-extern int _data_011c16bc;
+extern int g_uiSharedDword;
 
-struct FUN_005ae490
+struct ScriptCompileData_View
 {
     unsigned char _padding0[4];
     int _field04;
@@ -409,12 +412,13 @@ struct FUN_005ae490
     int _field4c;
     SL _field50;
 
-    FUN_005ae490();
+    ScriptCompileData_View();
 };
 
 // @fnv 0x005ae490
+// src: XBOX_DEBUG_PDB 0x005ae490
 // pdb: ScriptCompileData::ScriptCompileData | TESScriptCompiler.obj | debug, call graph, high
-FUN_005ae490::FUN_005ae490()
+ScriptCompileData_View::ScriptCompileData_View()
 {
     _field1c = 0;
     _field04 = 0;
@@ -434,7 +438,7 @@ FUN_005ae490::FUN_005ae490()
     _field14 = 0;
 }
 
-namespace fnv_005ae5c0 {
+namespace fnv_ScriptCompileData {
 
 
 struct ListX
@@ -447,7 +451,7 @@ void __cdecl _Deallocate(void* ptr);
 void __fastcall ScriptCompileData_ClearAllReferenceObjects(void* ptr);
 void __fastcall ScriptCompileData_ClearAllVariables(void* ptr);
 
-struct FUN_005ae5c0
+struct ScriptCompileData_Class
 {
     unsigned char padding00[0x0c];
     ::BSStringT<char> _field0c;
@@ -459,20 +463,21 @@ struct FUN_005ae5c0
     unsigned int value;
     ListX list3;
 
-    ~FUN_005ae5c0();
+    ~ScriptCompileData_Class();
 };
 
 // Runs TESDataHandler cleanup, calls two helper teardown routines on this, then deallocates pOutput.
 // @fnv 0x005ae5c0
+// src: XBOX_RETAIL_PDB 0x005ae5c0
 // pdb: ScriptCompileData::~ScriptCompileData | TESScriptCompiler.obj | retail, call graph, high
-FUN_005ae5c0::~FUN_005ae5c0()
+ScriptCompileData_Class::~ScriptCompileData_Class()
 {
     ((TESDataHandler*)this)->ClearHairList();
     ScriptCompileData_ClearAllReferenceObjects(this);
     ScriptCompileData_ClearAllVariables(this);
     _Deallocate(pOutput);
 }
-}  // namespace fnv_005ae5c0
+}  // namespace fnv_ScriptCompileData
 
 extern "C" int __cdecl isalnum(int);
 extern "C" void* __cdecl memset(void*, int, unsigned int);
@@ -569,14 +574,14 @@ int __cdecl ScriptCompiler_GetNextLine(ScriptSource* apCompileData, ScriptLineBu
     }
 }
 
-struct Node_5afe30
+struct ScriptCompileData_Node
 {
-    void** _ref_006815c0();
-    Node_5afe30* _ref_00726070();
-    bool _ref_008256d0();
+    void** GetItem_ref_006815c0();
+    ScriptCompileData_Node* BSstrcat_00726070_2();
+    bool IsEmpty_008256d0();
 };
 
-struct Cls_5afe30
+struct ScriptCompileData
 {
     int unk00;
     int unk04;
@@ -590,29 +595,30 @@ struct Cls_5afe30
     int unk24;
     int unk28;
     unsigned int count2c;
-    Node_5afe30* BSFile_GetDevice();
+    ScriptCompileData_Node* BSFile_GetDevice();
     void* GetNodeValue(unsigned int idx);
 };
 
 // Returns the value stored in the idx-th node of the list, or null if idx is 0 or exceeds count2c.
 // @fnv 0x005afe30
+// src: XBOX_DEBUG_PDB 0x005afe30
 // pdb: ScriptCompileData::GetReferencedObject | TESScriptCompiler.obj | debug, object-file gap fill, medium
 // pdb params: aiIndex
 // pdb locals: aiCount, pList
-void* Cls_5afe30::GetNodeValue(unsigned int uiIndex)
+void* ScriptCompileData::GetNodeValue(unsigned int uiIndex)
 {
     if (uiIndex == 0)
         return 0;
     if (uiIndex > count2c)
         return 0;
     unsigned int uiPos = 1;
-    Node_5afe30* p = BSFile_GetDevice();
-    while (p && !p->_ref_008256d0() && uiPos < uiIndex)
+    ScriptCompileData_Node* p = BSFile_GetDevice();
+    while (p && !p->IsEmpty_008256d0() && uiPos < uiIndex)
     {
         ++uiPos;
-        p = p->_ref_00726070();
+        p = p->BSstrcat_00726070_2();
     }
-    return *p->_ref_006815c0();
+    return *p->GetItem_ref_006815c0();
 }
 
 struct ScriptCommandView
@@ -635,7 +641,7 @@ struct ScriptWordView
     char variableType;
     unsigned int functionCode;
 };
-extern ScriptCommandView DAT_0118cb50[];
+extern ScriptCommandView g_aScriptStatementCommands[];
 int __cdecl BSstricmp(const char*, const char*);
 
 // Matches word->text against the long or short names of three command tables and, on a hit, stores 'X' in variableType and the command opcode in functionCode.
@@ -649,11 +655,11 @@ bool __cdecl ScriptCompiler_GetFunction(ScriptWordView* apWord)
     int index;
     for (index = 0; index < 16; ++index)
     {
-        if (BSstricmp(DAT_0118cb50[index].longName, apWord->text) == 0 ||
-            BSstricmp(DAT_0118cb50[index].shortName, apWord->text) == 0)
+        if (BSstricmp(g_aScriptStatementCommands[index].longName, apWord->text) == 0 ||
+            BSstricmp(g_aScriptStatementCommands[index].shortName, apWord->text) == 0)
         {
             apWord->variableType = 'X';
-            apWord->functionCode = DAT_0118cb50[index].opcode;
+            apWord->functionCode = g_aScriptStatementCommands[index].opcode;
             return true;
         }
     }
@@ -669,11 +675,11 @@ bool __cdecl ScriptCompiler_GetFunction(ScriptWordView* apWord)
     }
     for (index = 0; index < 205; ++index)
     {
-        if (BSstricmp(apWord->text, reinterpret_cast<ScriptCommandView*>(DAT_0118e8e0)[index].longName) == 0 ||
-            BSstricmp(apWord->text, reinterpret_cast<ScriptCommandView*>(DAT_0118e8e0)[index].shortName) == 0)
+        if (BSstricmp(apWord->text, reinterpret_cast<ScriptCommandView*>(g_aConsoleCommands)[index].longName) == 0 ||
+            BSstricmp(apWord->text, reinterpret_cast<ScriptCommandView*>(g_aConsoleCommands)[index].shortName) == 0)
         {
             apWord->variableType = 'X';
-            apWord->functionCode = reinterpret_cast<ScriptCommandView*>(DAT_0118e8e0)[index].opcode;
+            apWord->functionCode = reinterpret_cast<ScriptCommandView*>(g_aConsoleCommands)[index].opcode;
             return true;
         }
     }
@@ -728,30 +734,30 @@ bool __cdecl HasBalancedQuotes(const char* pcString, int offset)
     return true;
 }
 
-struct FUN_005ae730_shell
+struct ClearAllVariables_Class
 {
-    List* ComputeValue_005a8080();
+    List* GetRankDataList_005a8080();
     void ScriptCompileData_ClearAllVariables();
 };
 struct HairObject
 {
     void* DestroyAndFree(unsigned int);
 };
-// Walks the list from FUN_005a8080 and, while the list is non-null and its check fails, calls DestroyAndFree(1) on each item and advances with FUN_0063f7b0.
+// Walks the list from GetRankDataList_Class and, while the list is non-null and its check fails, calls DestroyAndFree(1) on each item and advances with RemoveHead.
 // @fnv 0x005ae730
-// src: COMMUNITY 0x005ae730
+// src: XBOX_RETAIL_PDB 0x005ae730
 // pdb: ScriptCompileData::ClearAllVariables | TESScriptCompiler.obj | retail, upstream name already matches, high
 // pdb locals: pList
-void FUN_005ae730_shell::ScriptCompileData_ClearAllVariables()
+void ClearAllVariables_Class::ScriptCompileData_ClearAllVariables()
 {
-    List* list = ComputeValue_005a8080();
-    while (list && !list->_ref_008256d0())
+    List* list = GetRankDataList_005a8080();
+    while (list && !list->IsEmpty_008256d0())
     {
         HairObject* object;
-        void* item = list->_ref_006815c0();
+        void* item = list->GetItem_ref_006815c0();
         object = static_cast<HairObject*>(item);
         object ? object->DestroyAndFree(1) : 0;
-        list->_ref_0063f7b0();
+        list->RemoveHead_0063f7b0();
     }
 }
 
@@ -760,26 +766,26 @@ struct Target;
 struct TesscriptcompilerListNodeView;
 struct Item;
 
-extern char DAT_01183028[];
-extern char DAT_011841cc[];
+extern char FNV_RTTI_TESForm[];
+extern char _FNV_RTTI_TESObjectREFR[];
 
 struct Mgr
 {
     void* TESDataHandler_GetGlobal(ScriptRefHolder* apGlobalID);
 };
-extern Mgr* DAT_011c3f2c;
+extern Mgr* g_dataHandler_011c3f2c_2;
 
 int __cdecl BSstrlen(ScriptRefHolder* p);
-void* __cdecl FUN_00ec43fb(void* obj, int vfdelta, void* src, void* dst, int isRef);
-int __cdecl FUN_00ec7ec0(char* s, ScriptRefHolder* p, int idx);
-int __cdecl FUN_00ec89e9(int c);
+void* __cdecl FNV_DynamicCast_00ec43fb(void* obj, int vfdelta, void* src, void* dst, int isRef);
+int __cdecl __strnicmp(char* s, ScriptRefHolder* p, int idx);
+int __cdecl IsAlphaNumericChar(int c);
 Target* __cdecl TESScriptableForm_GetFormScript(TESForm* f);
 
 
 
 struct Target
 {
-    bool FUN_005ac6a0(ScriptRefHolder* varName, int* auiID);
+    bool FindVariable(ScriptRefHolder* varName, int* auiID);
 };
 
 // Exe 0x005ae7a0: unit-local ListNode view; declarations and layout are preserved.
@@ -818,7 +824,7 @@ struct CompilerCtx
     char unk00[0x4c];
     Target* m_4c;
 
-    TesscriptcompilerListNodeView* ComputeValue_005a8080();
+    TesscriptcompilerListNodeView* GetRankDataList_005a8080();
     bool ScriptCompileData_GetReferencedObject(ScriptRefHolder* apCurrentWord, int abAddRefVariable, int abAllowUnknownRef);
     bool ScriptCompileData_GetVariable(ScriptRefHolder* apCurrentWord);
 };
@@ -842,7 +848,7 @@ bool CompilerCtx::ScriptCompileData_GetVariable(ScriptRefHolder* apCurrentWord)
     if (apCurrentWord->m_210 != 0)
     {
         t5 = 0;
-        r2 = (TESObjectREFR*)FUN_00ec43fb(apCurrentWord->m_210, 0, DAT_01183028, DAT_011841cc, 0);
+        r2 = (TESObjectREFR*)FNV_DynamicCast_00ec43fb(apCurrentWord->m_210, 0, FNV_RTTI_TESForm, _FNV_RTTI_TESObjectREFR, 0);
         if (r2 != 0)
         {
             r2->TESObjectREFR_InitScript();
@@ -852,7 +858,7 @@ bool CompilerCtx::ScriptCompileData_GetVariable(ScriptRefHolder* apCurrentWord)
         {
             if (apCurrentWord->m_210 != 0)
             {
-                if (apCurrentWord->m_210->FUN_00401170() == 0x47)
+                if (apCurrentWord->m_210->GetFormType_00401170() == 0x47)
                 {
                     t5 = TESScriptableForm_GetFormScript(apCurrentWord->m_210);
                 }
@@ -863,7 +869,7 @@ bool CompilerCtx::ScriptCompileData_GetVariable(ScriptRefHolder* apCurrentWord)
             apCurrentWord->m_20c = 0;
             return false;
         }
-        apCurrentWord->m_204 = t5->FUN_005ac6a0(apCurrentWord, &apCurrentWord->m_20c);
+        apCurrentWord->m_204 = t5->FindVariable(apCurrentWord, &apCurrentWord->m_20c);
         if (apCurrentWord->m_204 == 0)
         {
             apCurrentWord->m_20c = 0;
@@ -881,15 +887,15 @@ bool CompilerCtx::ScriptCompileData_GetVariable(ScriptRefHolder* apCurrentWord)
         }
     }
 
-    cur = ComputeValue_005a8080();
+    cur = GetRankDataList_005a8080();
     apCurrentWord->m_20c = 0;
     while (cur != 0 && cur->Slot() != 0)
     {
         item = (Item*)cur->Slot();
-        if (FUN_00ec7ec0(item->m_18.GetBuf(), apCurrentWord, idx) == 0)
+        if (__strnicmp(item->m_18.GetBuf(), apCurrentWord, idx) == 0)
         {
             cA = item->m_18.GetBuf()[idx];
-            if (FUN_00ec89e9(cA) == 0 && cA != '-' && cA != '_')
+            if (IsAlphaNumericChar(cA) == 0 && cA != '-' && cA != '_')
             {
                 if (item->flag != 0)
                 {
@@ -908,14 +914,14 @@ bool CompilerCtx::ScriptCompileData_GetVariable(ScriptRefHolder* apCurrentWord)
 
     if (m_4c != 0)
     {
-        apCurrentWord->m_204 = m_4c->FUN_005ac6a0(apCurrentWord, &apCurrentWord->m_20c);
+        apCurrentWord->m_204 = m_4c->FindVariable(apCurrentWord, &apCurrentWord->m_20c);
         if (apCurrentWord->m_204)
         {
             return true;
         }
     }
 
-    if (DAT_011c3f2c->TESDataHandler_GetGlobal(apCurrentWord) != 0)
+    if (g_dataHandler_011c3f2c_2->TESDataHandler_GetGlobal(apCurrentWord) != 0)
     {
         if (ScriptCompileData_GetReferencedObject(apCurrentWord, 0, 0))
         {
@@ -950,6 +956,7 @@ void __cdecl Interface_PrintLine(int a);
 void __cdecl Warning_005b5e40(int a);
 
 // @fnv 0x005aea90
+// src: XBOX_RETAIL_PDB 0x005aea90
 // pdb: ScriptCompiler::ScriptError | TESScriptCompiler.obj | retail, string-set bridge, high
 // pdb params: apCompileData, text, buffer
 // pdb locals: cErrorMessage, varArgs
@@ -984,21 +991,21 @@ struct ScriptHeaderView
     unsigned char flags;
 };
 // @fnv 0x005aeb90
-// src: XBOX_PDB 0x005aeb90
+// src: XBOX_RETAIL_PDB 0x005aeb90
 // pdb: ScriptCompiler::Compile | TESScriptCompiler.obj | retail, string-set bridge, high
 // pdb params: apScript, apCompileData
 // pdb locals: pCurrentLine, pList, eExp, pLastList, pFirstLine
-bool ScriptCompiler::Compile_005aeb90(Script* apScript, CStringArgument* apCompileData)
+bool ScriptCompiler::Compile(Script* apScript, CStringArgument* apCompileData)
 {
     if (!apScript || !apCompileData)
         return false;
     ((S7f*)apScript)->SetValue(0);
-    Node_5afe30* buffer = 0;
-    Node_5afe30* previous = 0;
+    ScriptCompileData_Node* buffer = 0;
+    ScriptCompileData_Node* previous = 0;
     unsigned int opcode = 0xffff;
-    ((ScriptHeaderView*)apCompileData->header)->scriptType = apScript->FUN_00500940()->scriptType;
-    ((ScriptHeaderView*)apCompileData->header)->flags = apScript->FUN_00500940()->flags;
-    ((ScriptHeaderView*)apCompileData->header)->variableCount = apScript->FUN_00500940()->variableCount;
+    ((ScriptHeaderView*)apCompileData->header)->scriptType = apScript->GetHeader_00500940()->scriptType;
+    ((ScriptHeaderView*)apCompileData->header)->flags = apScript->GetHeader_00500940()->flags;
+    ((ScriptHeaderView*)apCompileData->header)->variableCount = apScript->GetHeader_00500940()->variableCount;
     if (apCompileData->input)
     {
         do
@@ -1010,13 +1017,13 @@ bool ScriptCompiler::Compile_005aeb90(Script* apScript, CStringArgument* apCompi
         apCompileData->m_uiLastLineNumber = 0;
         if (!apCompileData->m_bIsPartialScript)
         {
-            buffer = (Node_5afe30*)apCompileData->GetScriptLineList();
-            if (!buffer || (buffer && buffer->_ref_008256d0()))
+            buffer = (ScriptCompileData_Node*)apCompileData->GetScriptLineList();
+            if (!buffer || (buffer && buffer->IsEmpty_008256d0()))
             {
                 ScriptCompileError((ScriptSource*)apCompileData, scriptNameError);
                 return false;
             }
-            ScriptLineBuffer* first = (ScriptLineBuffer*)*buffer->_ref_006815c0();
+            ScriptLineBuffer* first = (ScriptLineBuffer*)*buffer->GetItem_ref_006815c0();
             opcode = first->unk410;
             if (opcode == 0xffff)
             {
@@ -1031,17 +1038,17 @@ bool ScriptCompiler::Compile_005aeb90(Script* apScript, CStringArgument* apCompi
                 return false;
         }
     }
-    buffer = (Node_5afe30*)apCompileData->GetScriptLineList();
+    buffer = (ScriptCompileData_Node*)apCompileData->GetScriptLineList();
     ScriptLineBuffer* currentLine = 0;
-    while (buffer && !buffer->_ref_008256d0())
+    while (buffer && !buffer->IsEmpty_008256d0())
     {
-        currentLine = (ScriptLineBuffer*)*buffer->_ref_006815c0();
+        currentLine = (ScriptLineBuffer*)*buffer->GetItem_ref_006815c0();
         opcode = currentLine->unk410;
         apCompileData->m_uiLastLineNumber = currentLine->m_uiValueBeforeData;
         if (!ScriptCompiler_CompileLine(apScript, apCompileData, currentLine))
             return false;
         previous = buffer;
-        buffer = buffer->_ref_00726070();
+        buffer = buffer->BSstrcat_00726070_2();
     }
     ((ScriptHeaderView*)apCompileData->header)->unk08 = apCompileData->m_uiOutputOffset;
     if (!apCompileData->IsPartialScript())
@@ -1076,19 +1083,19 @@ struct Line95
 };
 struct Queue95
 {
-    void FUN_00905820(Line95**);
+    void AddTail_00905820(Line95**);
 };
 struct Name95
 {
     int value;
     int length;
-    void FUN_004037f0(const char*, int);
+    void Set(const char*, int);
 };
-unsigned int __cdecl FUN_00ec6130(const char*);
+unsigned int __cdecl _strlen_00ec6130(const char*);
 int __cdecl ScriptCompiler_GetNextLine(CStringArgument*, Line95*);
 int __cdecl ScriptCompiler_GetNextWord(CStringArgument*, Word95*, const char*, unsigned int*, int, int);
 void __cdecl ReportScriptError(CStringArgument*, const char*, ...);
-void __cdecl FUN_00406d30(char*, unsigned int, const char*);
+void __cdecl BSstrcpy(char*, unsigned int, const char*);
 // @fnv 0x005aeed0
 // src: XBOX_RETAIL_PDB 0x005aeed0
 // pdb: ScriptCompiler::GetNextExpression | TESScriptCompiler.obj | retail, unique string literal, high
@@ -1096,7 +1103,7 @@ void __cdecl FUN_00406d30(char*, unsigned int, const char*);
 // pdb locals: pNewLine, iOffset, bFound, currentWordSize, currentWord, uiOffset, scriptWord
 unsigned int ScriptCompiler::GetNextExpression(CStringArgument* apCompileData)
 {
-    if (apCompileData->m_uiInputOffset >= FUN_00ec6130(apCompileData->input))
+    if (apCompileData->m_uiInputOffset >= _strlen_00ec6130(apCompileData->input))
         return 65535;
     Line95* line8 = new Line95;
     line8->number = apCompileData->m_uiLastLineNumber + 1;
@@ -1135,7 +1142,7 @@ unsigned int ScriptCompiler::GetNextExpression(CStringArgument* apCompileData)
     if (valid46)
     {
         line8->code = word26.code;
-        FUN_00406d30(line8->input, 512, line8->input + line8->cursor);
+        BSstrcpy(line8->input, 512, line8->input + line8->cursor);
         line8->size -= line8->cursor;
         apCompileData->m_uiLastLineNumber = line8->number;
         if (line8->code == 29)
@@ -1143,7 +1150,7 @@ unsigned int ScriptCompiler::GetNextExpression(CStringArgument* apCompileData)
             unsigned int cursor33 = 0;
             Word95 name21;
             if (ScriptCompiler_GetNextWord(apCompileData, &name21, line8->input, &cursor33, 0, 0))
-                ((Name95*)&apCompileData->m_kScriptName)->FUN_004037f0(name21.text, 0);
+                ((Name95*)&apCompileData->m_kScriptName)->Set(name21.text, 0);
             else
             {
                 ReportScriptError(apCompileData, "Syntax Error.  Missing script name.");
@@ -1159,7 +1166,7 @@ unsigned int ScriptCompiler::GetNextExpression(CStringArgument* apCompileData)
             delete line8;
             return 65535;
         }
-        ((Queue95*)apCompileData->GetScriptLineList())->FUN_00905820(&line8);
+        ((Queue95*)apCompileData->GetScriptLineList())->AddTail_00905820(&line8);
         return line8->code;
     }
     else
@@ -1258,12 +1265,12 @@ int ScriptBlockScanner::ScriptCompiler_CountIfLines(CStringArgument* apCompileDa
 }
 
 // CRT isalnum in the game image
-int __cdecl FUN_00ec86e1(int c);
+int __cdecl ClassifyCharacter(int c);
 int strcpy_s(char* dst, unsigned int size, const char* src);
 void* __memcpy(void* dst, const void* src, unsigned int size);
 
 typedef bool(__cdecl* ScriptParseFunctionB15)(unsigned short usParamCount, void* pParams,
-                                              FUN_005af370_shell* pkLineBuffer, CStringArgument* pkData);
+                                              SCRIPT_LINE* pkLineBuffer, CStringArgument* pkData);
 
 struct ScriptFunctionB15
 {
@@ -1280,9 +1287,9 @@ struct ScriptFunctionB15
 
 int __cdecl ScriptCompiler_GetNextWord(CStringArgument* apCompileData, ScriptVariableData* apNextWord, char* pInput, unsigned int* auiLineOffset,
                          int abAllowVariable, int abAllowUnknownRef);
-ScriptFunctionB15* __cdecl FUN_005b1120(unsigned int m_uiReferenceID);
+ScriptFunctionB15* __cdecl GetFunctionByOpcode_005b1120(unsigned int m_uiReferenceID);
 
-struct FUN_005b1570_Class
+struct ScriptCompiler_View
 {
     int ScriptCompiler_ReplaceVariablesAndFunctions(CStringArgument* apCompileData, unsigned int* apScriptLine, char* apPostfix, char* apExpLine);
 };
@@ -1292,7 +1299,7 @@ struct FUN_005b1570_Class
 // pdb: ScriptCompiler::ReplaceVariablesAndFunctions | TESScriptCompiler.obj | retail, string-set bridge, high
 // pdb params: apCompileData, apScriptLine, apPostfix, apExpLine
 // pdb locals: inSize, expCount, n, currentWord, pFunctionDef, pParameterDef, tempLine, sCount, pCompile
-int FUN_005b1570_Class::ScriptCompiler_ReplaceVariablesAndFunctions(CStringArgument* apCompileData, unsigned int* apScriptLine, char* apPostfix,
+int ScriptCompiler_View::ScriptCompiler_ReplaceVariablesAndFunctions(CStringArgument* apCompileData, unsigned int* apScriptLine, char* apPostfix,
                                           char* apExpLine)
 {
     unsigned int uiIndex;
@@ -1303,7 +1310,7 @@ int FUN_005b1570_Class::ScriptCompiler_ReplaceVariablesAndFunctions(CStringArgum
     uiOutOffset = 0;
     for (uiIndex = 0; uiIndex < uiLength; uiIndex++)
     {
-        if (FUN_00ec86e1(apPostfix[uiIndex]) || apPostfix[uiIndex] == '"')
+        if (ClassifyCharacter(apPostfix[uiIndex]) || apPostfix[uiIndex] == '"')
         {
             ScriptVariableData kWord;
             kWord.SCRIPT_WORD_ctor();
@@ -1340,7 +1347,7 @@ int FUN_005b1570_Class::ScriptCompiler_ReplaceVariablesAndFunctions(CStringArgum
                 *(unsigned short*)(apExpLine + uiOutOffset) = kWord.m_uiReferenceID;
                 uiOutOffset += 2;
 
-                ScriptFunctionB15* pkFunction = FUN_005b1120(kWord.m_uiReferenceID);
+                ScriptFunctionB15* pkFunction = GetFunctionByOpcode_005b1120(kWord.m_uiReferenceID);
                 if (!pkFunction)
                 {
                     ScriptCompileError((ScriptSource*)apCompileData, "Syntax Error.  Undefined function '%s'.", &kWord);
@@ -1358,7 +1365,7 @@ int FUN_005b1570_Class::ScriptCompiler_ReplaceVariablesAndFunctions(CStringArgum
                     void* pParams = pkFunction->pParameters;
                     ScriptParseFunctionB15 pfnCompile = pkFunction->m_pfnCompile;
                     unsigned short usParamCount = pkFunction->usParamCount;
-                    FUN_005af370_shell kLineBuffer;
+                    SCRIPT_LINE kLineBuffer;
                     strcpy_s(kLineBuffer.m_data, 0x200, apPostfix + uiIndex);
                     kLineBuffer.m_uiValueAfterSecondBuffer = 0;
                     kLineBuffer.m_uiValueBeforeData = *apScriptLine;
@@ -1412,12 +1419,12 @@ struct ScriptLineS
 };
 struct ScriptLineNode
 {
-    ScriptLineS*& FUN_006815c0();
-    ScriptLineNode* FUN_00726070();
+    ScriptLineS*& GetItem_Class_006815c0();
+    ScriptLineNode* BSstrcat_00726070();
 };
-bool __fastcall FUN_008256d0(ScriptLineNode* pkNode);
+bool __fastcall IsEmpty_Class_008256d0(ScriptLineNode* pkNode);
 // @fnv 0x005b1180
-// src: XBOX_PDB 0x005b1180
+// src: XBOX_RETAIL_PDB 0x005b1180
 // pdb: ScriptCompiler::VerifyBlocks | TESScriptCompiler.obj | retail, string-set bridge, high
 // pdb params: apCompileData
 // pdb locals: pCurrentLine, bInsideBlock, pList, exp
@@ -1426,9 +1433,9 @@ bool ScriptCompiler::VerifyBlocks(CStringArgument* apCompileData)
     unsigned int uiType5;
     bool bInBlock = false;
     ScriptLineNode* pIterCur = (ScriptLineNode*)apCompileData->GetScriptLineList();
-    while (pIterCur && !FUN_008256d0(pIterCur))
+    while (pIterCur && !IsEmpty_Class_008256d0(pIterCur))
     {
-        ScriptLineS* pkLine = pIterCur->FUN_006815c0();
+        ScriptLineS* pkLine = pIterCur->GetItem_Class_006815c0();
         uiType5 = pkLine->m_uiType;
         switch (uiType5)
         {
@@ -1471,12 +1478,12 @@ bool ScriptCompiler::VerifyBlocks(CStringArgument* apCompileData)
             }
             break;
         }
-        pIterCur = pIterCur->FUN_00726070();
+        pIterCur = pIterCur->BSstrcat_00726070();
     }
     return true;
 }
 
-namespace fnv_005b12c0 {
+namespace fnv_CountBlockLines {
 struct ScriptLine
 {
     unsigned int m_uiValueBeforeData;
@@ -1744,19 +1751,19 @@ struct ScriptLine
 
 struct LineNode
 {
-    ScriptLine** FUN_006815c0();
-    LineNode* FUN_00726070();
-    bool FUN_008256d0();
+    ScriptLine** GetItem_Class_006815c0();
+    LineNode* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 
 struct CStringArgument
 {
-    LineNode* FUN_00613790();
+    LineNode* GetTESHairList();
 };
 
 void ReportScriptError(CStringArgument* apData, const char* apMsg, ...);
 
-struct FUN_005b12c0_owner
+struct ScriptCompiler_owner
 {
     int ScriptCompiler_CountBlockLines(CStringArgument* apCompileData, unsigned int* apStartingLine);
 };
@@ -1766,16 +1773,16 @@ struct FUN_005b12c0_owner
 // pdb: ScriptCompiler::CountBlockLines | TESScriptCompiler.obj | retail, string-set bridge, high
 // pdb params: apCompileData, apStartingLine
 // pdb locals: done, pCurrentLine, pList, exp, count
-int FUN_005b12c0_owner::ScriptCompiler_CountBlockLines(CStringArgument* apCompileData, unsigned int* apStartingLine)
+int ScriptCompiler_owner::ScriptCompiler_CountBlockLines(CStringArgument* apCompileData, unsigned int* apStartingLine)
 {
     int count = 0;
     int type;
     int done = 0;
-    LineNode* node5 = apCompileData->FUN_00613790();
+    LineNode* node5 = apCompileData->GetTESHairList();
     ScriptLine* line6;
-    while (node5 && !node5->FUN_008256d0() && !done)
+    while (node5 && !node5->IsEmpty_Class_008256d0() && !done)
     {
-        line6 = *node5->FUN_006815c0();
+        line6 = *node5->GetItem_Class_006815c0();
         if (line6->m_uiValueBeforeData > *apStartingLine)
         {
             type = line6->unk410;
@@ -1799,7 +1806,7 @@ int FUN_005b12c0_owner::ScriptCompiler_CountBlockLines(CStringArgument* apCompil
                 break;
             }
         }
-        node5 = node5->FUN_00726070();
+        node5 = node5->BSstrcat_00726070();
     }
     if (!done)
     {
@@ -1808,7 +1815,7 @@ int FUN_005b12c0_owner::ScriptCompiler_CountBlockLines(CStringArgument* apCompil
     }
     return count;
 }
-}  // namespace fnv_005b12c0
+}  // namespace fnv_CountBlockLines
 
 class Item5AE6C0
 {
@@ -1854,7 +1861,7 @@ int __cdecl strcpy_s(char* dst, unsigned int n, const char* src);
 extern "C" int isalnum(int c);
 extern "C" int isalpha(int c);
 extern "C" void* _FNV_DynamicCast(void* obj, int a, void* src, void* dst, int b);
-extern int DAT_01186500;
+extern int RTTI_TESQuest;
 struct ScriptFuncDef
 {
     int field00;
@@ -1869,7 +1876,7 @@ struct CompilerShell : public CStringArgument
 };
 // Parses a quoted string or identifier from apExpLine into apWord, resolving references or script commands when aAllowRef is set.
 // @fnv 0x005af5f0
-// src: XBOX_PDB 0x005af5f0
+// src: XBOX_RETAIL_PDB 0x005af5f0
 // pdb: ScriptCompiler::GetNextWord | TESScriptCompiler.obj | retail, string-set bridge, high
 // pdb params: apCompileData, apNextWord, apExpLine, auiLineOffset, abAllowVariable, abAllowUnknownRef
 // pdb locals: offset, quote1, quote2, pRefTest, pQuestTest, pScriptRefObj
@@ -1969,8 +1976,8 @@ int __cdecl ScriptCompiler_GetNextWord(CompilerShell* apCompileData, ScriptVaria
             ScriptFuncDef* pScriptFunction = apCompileData->GetNodeValue(apNextWord->m_uiVariableID);
             void* castA;
             void* castB;
-            castB = _FNV_DynamicCast(pScriptFunction->pForm, 0, &DAT_01183028, &DAT_011841cc, 0);
-            castA = _FNV_DynamicCast(pScriptFunction->pForm, 0, &DAT_01183028, &DAT_01186500, 0);
+            castB = _FNV_DynamicCast(pScriptFunction->pForm, 0, &FNV_RTTI_TESForm, &_FNV_RTTI_TESObjectREFR, 0);
+            castA = _FNV_DynamicCast(pScriptFunction->pForm, 0, &FNV_RTTI_TESForm, &RTTI_TESQuest, 0);
             if (castB == 0 && castA == 0 && !abAllowUnknownRef)
             {
                 ReportScriptError(
@@ -1997,11 +2004,11 @@ int __cdecl ScriptCompiler_GetNextWord(CompilerShell* apCompileData, ScriptVaria
     return len;
 }
 
-namespace fnv_005afa50 {
-struct FUN_005afa50_list
+namespace fnv_VerifyReferencedObjectList {
+struct ScriptCompileData_list
 {
     void*& head();
-    FUN_005afa50_list* next();
+    ScriptCompileData_list* next();
 };
 
 struct CStringArgument
@@ -2023,15 +2030,15 @@ struct CStringArgument
     int unk38;
     int unk3C;
     int unk40;
-    FUN_005afa50_list m_kReferencedObjectList;
+    ScriptCompileData_list m_kReferencedObjectList;
 };
 
-struct FUN_005afa50_shell : public CStringArgument
+struct VerifyReferencedObjectList_Class : public CStringArgument
 {
     bool ScriptCompileData_VerifyReferencedObjectList();
 };
 
-struct FUN_005afa50_obj
+struct ImageSpaceManager
 {
     unsigned char _pad0[8];
     unsigned int m_08;
@@ -2041,17 +2048,17 @@ struct FUN_005afa50_obj
 
 void __cdecl ReportScriptError(void* owner, const char* fmt, const char* name);
 
-// Walks m_kReferencedObjectList and returns false, logging via FUN_005aea90, if any item has both m_08 and m_0c zero.
+// Walks m_kReferencedObjectList and returns false, logging via ScriptError, if any item has both m_08 and m_0c zero.
 // @fnv 0x005afa50
-// src: XBOX_PDB 0x005afa50
+// src: XBOX_RETAIL_PDB 0x005afa50
 // pdb: ScriptCompileData::VerifyReferencedObjectList | TESScriptCompiler.obj | retail, string-set bridge, high
 // pdb locals: pList, pRefObj
-bool FUN_005afa50_shell::ScriptCompileData_VerifyReferencedObjectList()
+bool VerifyReferencedObjectList_Class::ScriptCompileData_VerifyReferencedObjectList()
 {
-    FUN_005afa50_list* list = &m_kReferencedObjectList;
+    ScriptCompileData_list* list = &m_kReferencedObjectList;
     while (list != 0 && list->head() != 0)
     {
-        FUN_005afa50_obj* item = (FUN_005afa50_obj*)list->head();
+        ImageSpaceManager* item = (ImageSpaceManager*)list->head();
         list = list->next();
         if (item->m_08 == 0 && item->m_0c == 0)
         {
@@ -2061,15 +2068,15 @@ bool FUN_005afa50_shell::ScriptCompileData_VerifyReferencedObjectList()
     }
     return true;
 }
-}  // namespace fnv_005afa50
+}  // namespace fnv_VerifyReferencedObjectList
 
 #include <stdlib.h>
 int __cdecl IsIntegerString(const char*);
-void* __cdecl FUN_00401460(void*, const void*, unsigned int);
+void* __cdecl __memcpy_00401460(void*, const void*, unsigned int);
 unsigned int __cdecl BSstrlen(const char*);
 
 namespace MsgCompileData {
-extern "C" char DAT_01186130[];
+extern "C" char RTTI_BGSMessage[];
 }
 struct MessageParseWord_5b3c
 {
@@ -2098,7 +2105,7 @@ void __cdecl ReportScriptError(void*, const char*, ...);
 
 // Parses and compiles a MessageBox script line into binary output, handling literal text, parameters, variables, buttons, and duration.
 // @fnv 0x005b3cd0
-// src: XBOX_RETAIL_PDB 0x005b3cd0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x005b3cd0
 // pdb: ScriptCompiler::MessageBoxCompile | TESScriptCompiler.obj | retail, unique string literal, high
 // pdb params: asParamCount, apParameters, apScriptLine, apCompileData
 bool __cdecl ScriptCompiler_MessageBoxCompile(unsigned short asParamCount, MessageParameter_5b3c* apParameters, ScriptLineBuffer* apScriptLine,
@@ -2136,7 +2143,7 @@ bool __cdecl ScriptCompiler_MessageBoxCompile(unsigned short asParamCount, Messa
                                 *(unsigned short*)&apScriptLine->cOutput[apScriptLine->m_uiValueAfterSecondBuffer] =
                                     (unsigned short)size;
                                 apScriptLine->m_uiValueAfterSecondBuffer += 2;
-                                FUN_00401460(&apScriptLine->cOutput[apScriptLine->m_uiValueAfterSecondBuffer], &message, size);
+                                __memcpy_00401460(&apScriptLine->cOutput[apScriptLine->m_uiValueAfterSecondBuffer], &message, size);
                                 apScriptLine->m_uiValueAfterSecondBuffer += size;
                             }
                             else
@@ -2166,7 +2173,7 @@ bool __cdecl ScriptCompiler_MessageBoxCompile(unsigned short asParamCount, Messa
                                     return false;
                                 }
                                 form = static_cast<BGSMessage*>(
-                                    _FNV_DynamicCast(word.form, 0, DAT_01183028, MsgCompileData::DAT_01186130, 0));
+                                    _FNV_DynamicCast(word.form, 0, FNV_RTTI_TESForm, MsgCompileData::RTTI_BGSMessage, 0));
                                 if (word.variable == 0 && form == 0)
                                 {
                                     ReportScriptError(context,
@@ -2292,7 +2299,7 @@ bool __cdecl ScriptCompiler_MessageBoxCompile(unsigned short asParamCount, Messa
                                             *(unsigned short*)&apScriptLine->cOutput[apScriptLine->m_uiValueAfterSecondBuffer] =
                                                 (unsigned short)size;
                                             apScriptLine->m_uiValueAfterSecondBuffer += 2;
-                                            FUN_00401460(&apScriptLine->cOutput[apScriptLine->m_uiValueAfterSecondBuffer], &words[j],
+                                            __memcpy_00401460(&apScriptLine->cOutput[apScriptLine->m_uiValueAfterSecondBuffer], &words[j],
                                                          size);
                                             apScriptLine->m_uiValueAfterSecondBuffer += size;
                                         }

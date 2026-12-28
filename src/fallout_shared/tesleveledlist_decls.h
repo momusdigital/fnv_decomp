@@ -2,7 +2,7 @@
 #ifndef FNV_TESLEVELEDLIST_WORKER_DECLS_H
 #define FNV_TESLEVELEDLIST_WORKER_DECLS_H
 
-extern unsigned int DAT_010a2480;
+extern unsigned int kSeekFromStart;
 
 // pdb: class ContainerItemExtra, size 0xc, 5 members
 class ContainerItemExtra

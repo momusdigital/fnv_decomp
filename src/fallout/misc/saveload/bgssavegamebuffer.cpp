@@ -15,7 +15,7 @@ public:
     void GrowBuffer();
 };
 
-struct FUN_0043aa40_shell
+struct DoorTeleportData
 {
     int m_00;
     int m_04;
@@ -25,15 +25,15 @@ struct FUN_0043aa40_shell
     int m_14;
     int m_18;
     int m_1c;
-    void __thiscall SaveFields_0043aa40(BGSSaveFormBuffer* apBuffer);
+    void __thiscall DoorTeleportData_SaveGame(BGSSaveFormBuffer* apBuffer);
 };
 
 // Writes three ranges of this object (offsets 4, 0x10, 0x1c) and the form at m_00 into the save buffer.
 // @fnv 0x0043aa40
-// src: GUESS 0x0043aa40 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x0043aa40
 // pdb: DoorTeleportData::SaveGame | TeleportData.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
-void FUN_0043aa40_shell::SaveFields_0043aa40(BGSSaveFormBuffer* apBuffer)
+void DoorTeleportData::DoorTeleportData_SaveGame(BGSSaveFormBuffer* apBuffer)
 {
     apBuffer->SaveData((void*)((char*)this + 4), 0xc, 0);
     apBuffer->SaveData((void*)((char*)this + 0x10), 0xc, 0);
@@ -41,38 +41,39 @@ void FUN_0043aa40_shell::SaveFields_0043aa40(BGSSaveFormBuffer* apBuffer)
     apBuffer->SerializeFormData((void*)this->m_00, 0);
 }
 
-extern BGSSaveLoadManager* DAT_011de134;
+extern BGSSaveLoadManager* travelSave_011de134;
 
-struct FUN_00846330_shell
+struct BGSSaveLoadFile_View
 {
     void __thiscall BGSSaveLoadFile_Write(int a, int b);
 };
 
 // @fnv 0x00865c80
+// src: XBOX_DEBUG_PDB 0x00865c80
 // pdb: BGSSaveGameBuffer::Save | BGSSaveGameBuffer.obj | debug, call graph, medium
 // pdb params: apFile, aiSize
 void BGSSaveGameBuffer::Save(SaveLoadFile* a1, unsigned int a2)
 {
-    if (DAT_011de134->InterfaceManager_GetMenuMode())
+    if (travelSave_011de134->InterfaceManager_GetMenuMode())
     {
         if (a2)
         {
-            ((FUN_00846330_shell*)a1)->BGSSaveLoadFile_Write(0, a2);
+            ((BGSSaveLoadFile_View*)a1)->BGSSaveLoadFile_Write(0, a2);
         }
     }
     else
     {
         if (pBuffer && a2)
         {
-            ((FUN_00846330_shell*)a1)->BGSSaveLoadFile_Write((int)pBuffer, a2);
+            ((BGSSaveLoadFile_View*)a1)->BGSSaveLoadFile_Write((int)pBuffer, a2);
         }
     }
 }
 
-void __cdecl _fnv_call_845cc0(const char* fmt, unsigned int value);
+void __cdecl SaveGameWarning_00845cc0(const char* fmt, unsigned int value);
 
 // @fnv 0x00865f60
-// src: XBOX_PDB 0x00865f60
+// src: XBOX_RETAIL_PDB 0x00865f60
 // pdb: BGSSaveGameBuffer::SaveVariableSizedValue | BGSSaveGameBuffer.obj | retail, call graph, high
 // pdb params: aiVariableValue
 // pdb locals: cvalue, svalue, ivalue
@@ -99,21 +100,21 @@ void BGSSaveGameBuffer::SaveVariableSizedValue(unsigned int aiVariableValue)
     }
     else
     {
-        _fnv_call_845cc0("SAVELOAD: Variable-sized value %08X is too large to be stored.", aiVariableValue);
+        SaveGameWarning_00845cc0("SAVELOAD: Variable-sized value %08X is too large to be stored.", aiVariableValue);
     }
 }
 
-struct FUN_00835f10_shell
+struct FalloutRadio_FORadioReceiver
 {
     void __thiscall DynamicRadio_Save(BGSSaveFormBuffer* apBuffer);
 };
 
 // Writes the object's pointer to the save buffer, then saves four consecutive one-byte fields at offsets 0x1c through 0x1f.
 // @fnv 0x00835f10
-// src: COMMUNITY 0x00835f10
+// src: XBOX_DEBUG_PDB 0x00835f10
 // pdb: FalloutRadio::FORadioReceiver::SaveGame | FalloutRadio.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
-void __thiscall FUN_00835f10_shell::DynamicRadio_Save(BGSSaveFormBuffer* apBuffer)
+void __thiscall FalloutRadio_FORadioReceiver::DynamicRadio_Save(BGSSaveFormBuffer* apBuffer)
 {
     apBuffer->SerializeFormData(*(void**)this, 0);
     apBuffer->SaveData((char*)this + 0x1c, 1, 0);
@@ -122,7 +123,7 @@ void __thiscall FUN_00835f10_shell::DynamicRadio_Save(BGSSaveFormBuffer* apBuffe
     apBuffer->SaveData((char*)this + 0x1f, 1, 0);
 }
 
-struct FUN_009f3850_shell
+struct SandBoxChoiceListItem
 {
     void* m_00;
     int m_04;
@@ -132,10 +133,10 @@ struct FUN_009f3850_shell
 };
 
 // @fnv 0x009f3850
-// src: XBOX_PDB 0x009f3850
+// src: XBOX_DEBUG_PDB 0x009f3850
 // pdb: SandBoxChoiceListItem::SaveGame | SandBoxPackage.obj | debug, upstream name already matches, high
 // pdb params: apSaveGameBuffer
-void __thiscall FUN_009f3850_shell::SandBoxChoiceListItem_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+void __thiscall SandBoxChoiceListItem::SandBoxChoiceListItem_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveData(&m_04, 4, 0);
     apSaveGameBuffer->SaveData(&m_08, 4, 0);
@@ -143,7 +144,7 @@ void __thiscall FUN_009f3850_shell::SandBoxChoiceListItem_SaveGame(BGSSaveFormBu
     apSaveGameBuffer->SerializeFormData(m_00, 0);
 }
 
-struct FUN_006e2350_shell
+struct SaveState_Class
 {
     void __thiscall SaveState_006e2350(BGSSaveFormBuffer* apBuffer);
 };
@@ -152,7 +153,7 @@ struct FUN_006e2350_shell
 // src: GUESS 0x006e2350 (confidence: medium)
 // pdb: PathingNode::SaveGame | PathingNode.obj | retail, object-file run extension, low
 // pdb params: apSaveGameBuffer
-void __thiscall FUN_006e2350_shell::SaveState_006e2350(BGSSaveFormBuffer* apBuffer)
+void __thiscall SaveState_Class::SaveState_006e2350(BGSSaveFormBuffer* apBuffer)
 {
     apBuffer->SaveData(this, 4, 0);
     apBuffer->SaveData((char*)this + 0x2c, 12, 0);
@@ -161,7 +162,7 @@ void __thiscall FUN_006e2350_shell::SaveState_006e2350(BGSSaveFormBuffer* apBuff
                                                                                               apBuffer);
 }
 
-struct FUN_006f50b0_shell
+struct SaveGame_Class
 {
     int m_00;
     int m_04;
@@ -170,15 +171,15 @@ struct FUN_006f50b0_shell
 
 // Saves 4 bytes of this object, saves the pointer at offset 0x2c, then calls the virtual save on the sub-object at offset 4.
 // @fnv 0x006f50b0
-// src: COMMUNITY 0x006f50b0
+// src: GUESS 0x006f50b0 (confidence: medium)
 // pdb: VirtualPathingNode::SaveGame | VirtualPathingNode.obj | retail, object-file run extension, low
 // pdb params: apSaveGameBuffer
-void __thiscall FUN_006f50b0_shell::VirtualPathingNode_Save(BGSSaveFormBuffer* apBuffer)
+void __thiscall SaveGame_Class::VirtualPathingNode_Save(BGSSaveFormBuffer* apBuffer)
 {
     apBuffer->SaveData(this, 4, 0);
     apBuffer->SerializeFormData(*(void**)((char*)this + 0x2c), 0);
-    ((void(__thiscall*)(FUN_006f50b0_shell*, BGSSaveFormBuffer*))(*(void**)(*(void**)((char*)this + 4))))(
-        (FUN_006f50b0_shell*)((char*)this + 4), apBuffer);
+    ((void(__thiscall*)(SaveGame_Class*, BGSSaveFormBuffer*))(*(void**)(*(void**)((char*)this + 4))))(
+        (SaveGame_Class*)((char*)this + 4), apBuffer);
 }
 
 struct Flt
@@ -186,16 +187,16 @@ struct Flt
     operator unsigned int();
 };
 
-struct FUN_0083d690_shell
+struct DialogueResponse
 {
     void __thiscall DialogueResponse_SaveGame(BGSSaveFormBuffer* apBuffer);
 };
 
 // @fnv 0x0083d690
-// src: COMMUNITY 0x0083d690
+// src: XBOX_DEBUG_PDB 0x0083d690
 // pdb: DialogueResponse::SaveGame | DialogueResponse.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
-void __thiscall FUN_0083d690_shell::DialogueResponse_SaveGame(BGSSaveFormBuffer* apBuffer)
+void __thiscall DialogueResponse::DialogueResponse_SaveGame(BGSSaveFormBuffer* apBuffer)
 {
     apBuffer->SaveString((const char*)((Flt*)this)->operator unsigned int(), 0);
     apBuffer->SaveString((const char*)((Flt*)((char*)this + 0x10))->operator unsigned int(), 0);
@@ -207,12 +208,12 @@ void __thiscall FUN_0083d690_shell::DialogueResponse_SaveGame(BGSSaveFormBuffer*
     apBuffer->SerializeFormData(*(void**)((char*)this + 0x20), 0);
 }
 
-struct FUN_00857bd0
+struct Init_Class_00857bd0
 {
     void __thiscall Init(unsigned int);
 };
 void* __cdecl __memcpy(void* a1, const void* a2, unsigned int a3);
-struct FUN_008579b0_shell
+struct TESSaveLoadGame
 {
     int m_00;
     int m_04;
@@ -226,17 +227,18 @@ struct FUN_008579b0_shell
 };
 // Copies a2 bytes from a1 into the buffer at this+0x14, then calls Init with a2.
 // @fnv 0x008579b0
-// src: XBOX_PDB 0x008579b0
+// src: XBOX_RETAIL_PDB 0x008579b0
 // pdb: TESSaveLoadGame::SaveGameDataOLD | TESSaveLoadGame.obj | retail, upstream name already matches, high
 // pdb params: apData, aiSize
-void __thiscall FUN_008579b0_shell::TESSaveLoadGame_SaveGameDataOLD(void* apData, unsigned int aiSize)
+void __thiscall TESSaveLoadGame::TESSaveLoadGame_SaveGameDataOLD(void* apData, unsigned int aiSize)
 {
     __memcpy(*(void**)((char*)this + 0x14), apData, aiSize);
-    ((FUN_00857bd0*)this)->Init(aiSize);
+    ((Init_Class_00857bd0*)this)->Init(aiSize);
 }
 
 // Writes size bytes from data into the buffer at the given offset, using the buffer's stored base position.
 // @fnv 0x00865570
+// src: XBOX_DEBUG_PDB 0x00865570
 // pdb: BGSSaveGameBuffer::SaveDataToBuffer | BGSLoadGameSubBuffer.obj | debug, call graph, medium
 // pdb params: apData, aiSize, abDirectSave
 void BGSSaveGameBuffer::WriteAtOffset(void* data, unsigned int size, unsigned int offset)
@@ -247,6 +249,7 @@ void BGSSaveGameBuffer::WriteAtOffset(void* data, unsigned int size, unsigned in
 void __cdecl _Deallocate(void*);
 // Restores the base vtable and deallocates pBuffer.
 // @fnv 0x00865c10
+// src: XBOX_DEBUG_PDB 0x00865c10
 // pdb: BGSSaveGameBuffer::~BGSSaveGameBuffer | BGSSaveGameBuffer.obj | debug, upstream name already matches, high
 BGSSaveGameBuffer::~BGSSaveGameBuffer()
 {
@@ -254,55 +257,58 @@ BGSSaveGameBuffer::~BGSSaveGameBuffer()
     _Deallocate(p);
 }
 
-void __cdecl ForwardToShell(FUN_00846330_shell*, void*, int);
+void __cdecl ForwardToShell(BGSSaveLoadFile_View*, void*, int);
 // @fnv 0x00865c40
+// src: XBOX_RETAIL_PDB 0x00865c40
 // pdb: BGSSaveGameBuffer::Save | BGSSaveGameBuffer.obj | retail, upstream name already matches, high
 // pdb params: apFile
 void BGSSaveGameBuffer::Save(SaveLoadFile* apFile)
 {
-    ForwardToShell((FUN_00846330_shell*)apFile, &iBufferPosition, 4);
+    ForwardToShell((BGSSaveLoadFile_View*)apFile, &iBufferPosition, 4);
     Save(apFile, iBufferPosition);
 }
 
-struct Dummy84eaf0
+struct BGSNumericIDIndex_Dummy
 {
     void __thiscall ClearNumericIDIndex();
     void __thiscall BGSNumericIDIndex_SetNumericID(unsigned int);
     int m_auiShapeKeys;
 };
 // @fnv 0x00865db0
+// src: XBOX_RETAIL_PDB 0x00865db0
 // pdb: BGSSaveGameBuffer::SaveFormID | BGSSaveGameBuffer.obj | retail, call graph, high
 // pdb params: aiFormID, aiUnusuedMetaDataArg
 // pdb locals: formIDIndex
 void BGSSaveGameBuffer::SerializeFormData(unsigned int aiFormID, unsigned int aiUnusuedMetaDataArg)
 {
-    Dummy84eaf0 p;
+    BGSNumericIDIndex_Dummy p;
     p.ClearNumericIDIndex();
     p.BGSNumericIDIndex_SetNumericID(aiFormID);
     WriteAtOffset(&p, 3, 0);
 }
 
-namespace fnv_00865df0 {
-struct Dummy84eaf0
+namespace fnv_SaveFormID {
+struct BGSNumericIDIndex_Dummy
 {
     void __thiscall ClearNumericIDIndex();
 };
-struct PackedFormID : Dummy84eaf0
+struct PackedFormID : BGSNumericIDIndex_Dummy
 {
     unsigned m_iOwnerObjectOffset;
     void __thiscall BGSNumericIDIndex_SetNumericID(unsigned);
 };
-}  // namespace fnv_00865df0
+}  // namespace fnv_SaveFormID
 
 // @fnv 0x00865df0
+// src: XBOX_RETAIL_PDB 0x00865df0
 // pdb: BGSSaveGameBuffer::SaveFormID | BGSSaveGameBuffer.obj | retail, call graph, high
 // pdb params: aiFormID, aiUnusuedMetaDataArg
 // pdb locals: formIDIndex
 void BGSSaveGameBuffer::SerializeFormData(TESForm* apForm, unsigned aiUnusuedMetaDataArg)
 {
     unsigned formID;
-    fnv_00865df0::PackedFormID formIDIndex;
-    formID = apForm ? apForm->GetHavokWorldObjectCountInSceneGraph_0084e3a0() : 0;
+    fnv_SaveFormID::PackedFormID formIDIndex;
+    formID = apForm ? apForm->GetFormID_0084e3a0_2() : 0;
     formIDIndex.ClearNumericIDIndex();
     formIDIndex.BGSNumericIDIndex_SetNumericID(formID);
     WriteAtOffset(&formIDIndex, 3, 0);
@@ -330,7 +336,7 @@ void BGSSaveGameBuffer::SaveData(NiMatrix3* aMatrix, unsigned int aiUnused1, uns
 
 // Appends a single '#' character at iBufferPosition and returns the previous position.
 // @fnv 0x00865f20
-// src: XBOX_PDB 0x00865f20
+// src: XBOX_RETAIL_PDB 0x00865f20
 // pdb: BGSSaveGameBuffer::StartVariableSizedValue | BGSSaveGameBuffer.obj | retail, upstream name already matches, high
 // pdb locals: cvalue, iposition
 unsigned int BGSSaveGameBuffer::StartVariableSizedValue()
@@ -343,7 +349,7 @@ unsigned int BGSSaveGameBuffer::StartVariableSizedValue()
     return iposition;
 }
 
-struct FUN_0083fb10_shell
+struct MenuTopic
 {
     void __thiscall MenuTopic_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
@@ -352,7 +358,7 @@ struct FUN_0083fb10_shell
 // src: XBOX_DEBUG_PDB 0x0083fb10
 // pdb: MenuTopic::SaveGame | MenuTopic.obj | debug, call graph, high
 // pdb params: apSaveGameBuffer
-void __thiscall FUN_0083fb10_shell::MenuTopic_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+void __thiscall MenuTopic::MenuTopic_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveString((const char*)(unsigned int)*(Flt*)this, 0);
     apSaveGameBuffer->SaveData((char*)this + 8, 1, 0);
@@ -383,11 +389,11 @@ void BGSSaveGameBuffer::SaveString(const char* apString, int aiUnusuedMetaDataAr
 }
 
 // @fnv 0x00865ff0
-// src: XBOX_PDB 0x00865ff0
+// src: XBOX_RETAIL_PDB 0x00865ff0
 // pdb: BGSSaveGameBuffer::SaveVariableSizedValue | BGSSaveGameBuffer.obj | retail, call graph, high
 // pdb params: aiVariableValue
 // pdb locals: cvalue, svalue, ivalue
-void BGSSaveGameBuffer::SaveVariableSizedValue_00865ff0(unsigned int aiVariableValue, unsigned int aiPosition)
+void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveVariableSizedValue(unsigned int aiVariableValue, unsigned int aiPosition)
 {
     if (aiVariableValue < 0x40)
     {
@@ -408,7 +414,7 @@ void BGSSaveGameBuffer::SaveVariableSizedValue_00865ff0(unsigned int aiVariableV
     }
     else
     {
-        _fnv_call_845cc0("SAVELOAD: Variable-sized value %08X is too large to be stored.", aiVariableValue);
+        SaveGameWarning_00845cc0("SAVELOAD: Variable-sized value %08X is too large to be stored.", aiVariableValue);
     }
 }
 
@@ -420,10 +426,11 @@ void BGSSaveGameBuffer::BGSSaveFormBuffer_dtor()
     BGSSaveGameBuffer::~BGSSaveGameBuffer();
 }
 
-void* __cdecl FUN_00401460(void* a1, const void* a2, unsigned int a3);
+void* __cdecl __memcpy_00401460(void* a1, const void* a2, unsigned int a3);
 
 // Grows the buffer to fit the data and optional terminator, then updates its position and debug overhead.
 // @fnv 0x00865ce0
+// src: XBOX_RETAIL_PDB 0x00865ce0
 // pdb: BGSSaveGameBuffer::SaveData | BGSSaveGameBuffer.obj | retail, upstream name already matches, medium
 // pdb note: debug build links it to BGSSaveGameBuffer::SaveDataToBuffer
 // pdb params: apData, aiSize, aiUnusuedMetaDataArg
@@ -436,14 +443,14 @@ void BGSSaveGameBuffer::SaveData(void* pSource, unsigned int uiLength, unsigned 
         static_cast<BGSSaveGameBufferGrowth*>(this)->GrowBuffer();
     }
 
-    if (!DAT_011de134->InterfaceManager_GetMenuMode())
+    if (!travelSave_011de134->InterfaceManager_GetMenuMode())
     {
-        FUN_00401460(pBuffer + a3, pSource, uiLength);
+        __memcpy_00401460(pBuffer + a3, pSource, uiLength);
     }
 
     if ((unsigned char)a4 == 0)
     {
-        if (!DAT_011de134->InterfaceManager_GetMenuMode())
+        if (!travelSave_011de134->InterfaceManager_GetMenuMode())
         {
             pBuffer[a3 + uiLength] = 0x7c;
         }
@@ -537,6 +544,7 @@ class F54C0Owner : public F54C0OwnerBase, public F54C0Interface
 
 // If this is an item, refreshes it directly; otherwise gets the owner's item and refreshes that.
 // @fnv 0x008254c0
+// src: XBOX_RETAIL_PDB 0x008254c0
 // pdb: MagicTarget::GetMagicTargetFormID | MagicTarget.obj | retail, call graph, high
 // pdb locals: pnonactorTarget, pactor
 void F54C0Interface::RefreshItem()

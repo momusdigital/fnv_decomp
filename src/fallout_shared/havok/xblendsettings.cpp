@@ -1,11 +1,11 @@
 // src/fallout_shared/havok/xblendsettings.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/xblendsettings.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_005e0830_shell
+struct Open_Class_005e0830
 {
-    bool FUN_005e0830(const char* a, int b);
+    bool Open_Class(const char* a, int b);
 };
-struct FUN_005e01b0_shell
+struct SettingCollection_Setting
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -18,15 +18,15 @@ struct FUN_005e01b0_shell
     virtual bool vfn_20();
     bool SettingCollection_Setting_WriteSettingsToFile(const char* apFileName);
 };
-// Calls FUN_005e0830 with the file name and 1; if it succeeds, calls vfn_20 and vfn_1c and returns the result.
+// Calls Open_Class with the file name and 1; if it succeeds, calls vfn_20 and vfn_1c and returns the result.
 // @fnv 0x005e01b0
-// src: XBOX_RETAIL_PDB 0x005e01b0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x005e01b0
 // pdb: SettingCollection<Setting>::WriteSettingsToFile | XBlendSettings.obj | retail, call graph (shared callers), high
 // pdb params: apFileName
 // pdb locals: bres
-bool FUN_005e01b0_shell::SettingCollection_Setting_WriteSettingsToFile(const char* apFileName)
+bool SettingCollection_Setting::SettingCollection_Setting_WriteSettingsToFile(const char* apFileName)
 {
-    bool bres = reinterpret_cast<FUN_005e0830_shell*>(this)->FUN_005e0830(apFileName, 1);
+    bool bres = reinterpret_cast<Open_Class_005e0830*>(this)->Open_Class(apFileName, 1);
     if (bres)
     {
         bres = vfn_20();

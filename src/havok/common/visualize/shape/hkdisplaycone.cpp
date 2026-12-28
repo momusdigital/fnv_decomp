@@ -75,8 +75,9 @@ struct MeshBuilder
     volatile int segmentCount;
     void __thiscall InitializeGeometry();
 };
-// Allocates GeometryBuffers, calls FUN_00de54b0, appends initialVertex to vertices, and fills edges with segmentCount entries.
+// Allocates GeometryBuffers, calls generateConeVertices, appends initialVertex to vertices, and fills edges with segmentCount entries.
 // @fnv 0x00de57a0
+// src: XBOX_RETAIL_PDB 0x00de57a0
 // pdb: hkDisplayCone::buildGeometry | hkDisplayCone.obj | retail, vtable slot, high
 void __thiscall MeshBuilder::InitializeGeometry()
 {
@@ -133,13 +134,13 @@ void __thiscall MeshBuilder::InitializeGeometry()
     last.start = index;
 }
 
-namespace fnv_00de58c0 {
-struct __declspec(align(16)) S_00de58c0_V4
+namespace fnv_getWireframeGeometry {
+struct __declspec(align(16)) hkDisplayCone_V4
 {
     float x, y, z, w;
 };
 
-struct S_00de58c0_Heap
+struct hkDisplayCone_Heap
 {
     virtual void v0();
     virtual void v1();
@@ -148,40 +149,40 @@ struct S_00de58c0_Heap
     virtual void ReturnMemory(void* p, int bytes);
 };
 
-struct S_00de58c0_Router
+struct hkDisplayCone_Router
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S_00de58c0_Heap* m_pStreamAllocator;
-    S_00de58c0_Heap& heap()
+    hkDisplayCone_Heap* m_pStreamAllocator;
+    hkDisplayCone_Heap& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-struct S_00de58c0_Arr
+struct hkDisplayCone_Arr
 {
-    S_00de58c0_V4* m_data;
+    hkDisplayCone_V4* m_data;
     int m_iElementCount;
     int m_cap;
 };
 
-struct S_00de58c0_Local
+struct hkDisplayCone_Local
 {
-    S_00de58c0_V4* m_data;
+    hkDisplayCone_V4* m_data;
     int m_iElementCount;
     int m_cap;
     int m_pStackAllocation;
     float m_buf[1024];
 };
 
-struct S_00de58c0_Alloc;
-S_00de58c0_Router* __cdecl hkMemoryRouter_getInstance();
-void __cdecl hkArrayUtil__reserve(S_00de58c0_Alloc* mem, S_00de58c0_Arr* array, int numElem, int sizeElem);
+struct hkDisplayCone_Alloc;
+hkDisplayCone_Router* __cdecl hkMemoryRouter_getInstance();
+void __cdecl hkArrayUtil__reserve(hkDisplayCone_Alloc* mem, hkDisplayCone_Arr* array, int numElem, int sizeElem);
 
-struct S_00de58c0_Obj
+struct hkDisplayCone
 {
     int unk00;
     int unk04;
@@ -207,31 +208,31 @@ struct S_00de58c0_Obj
     int unk54;
     int unk58;
     int unk5c;
-    S_00de58c0_V4 m_60;
+    hkDisplayCone_V4 m_60;
     int unk70;
     int unk74;
     int unk78;
     int unk7c;
     int m_80;
-    void hkDisplayCone_generateConeVertices(struct S_00de58c0_Local* conePoints);
-    void hkDisplayCone_getWireframeGeometry(struct S_00de58c0_Arr* lines, struct S_00de58c0_Alloc* a);
+    void hkDisplayCone_generateConeVertices(struct hkDisplayCone_Local* conePoints);
+    void hkDisplayCone_getWireframeGeometry(struct hkDisplayCone_Arr* lines, struct hkDisplayCone_Alloc* a);
 };
 
-static inline __m128& Q(S_00de58c0_V4& v)
+static inline __m128& Q(hkDisplayCone_V4& v)
 {
     return *(__m128*)&v;
 }
 
-// Fills a local array via FUN_00de54b0, then writes four vectors per entry to out (m_60, entry i twice, entry i+1 mod m_80), growing out as needed.
+// Fills a local array via generateConeVertices, then writes four vectors per entry to out (m_60, entry i twice, entry i+1 mod m_80), growing out as needed.
 // @fnv 0x00de58c0
-// src: HAVOK_SRC 0x00de58c0
+// src: XBOX_RETAIL_PDB 0x00de58c0
 // pdb: hkDisplayCone::getWireframeGeometry | hkDisplayCone.obj | retail, upstream name already matches, high
 // pdb params: lines, a
 // pdb locals: conePoints
-void S_00de58c0_Obj::hkDisplayCone_getWireframeGeometry(S_00de58c0_Arr* lines, S_00de58c0_Alloc* a)
+void hkDisplayCone::hkDisplayCone_getWireframeGeometry(hkDisplayCone_Arr* lines, hkDisplayCone_Alloc* a)
 {
-    S_00de58c0_Local tmp;
-    tmp.m_data = (S_00de58c0_V4*)tmp.m_buf;
+    hkDisplayCone_Local tmp;
+    tmp.m_data = (hkDisplayCone_V4*)tmp.m_buf;
     tmp.m_iElementCount = 0;
     tmp.m_cap = 0x80000100;
     hkDisplayCone_generateConeVertices(&tmp);
@@ -252,9 +253,9 @@ void S_00de58c0_Obj::hkDisplayCone_getWireframeGeometry(S_00de58c0_Arr* lines, S
         iRead++;
         Q(lines->m_data[iWrite++]) = Q(tmp.m_data[iRead % m_80]);
     }
-    S_00de58c0_Heap& h = hkMemoryRouter_getInstance()->heap();
+    hkDisplayCone_Heap& h = hkMemoryRouter_getInstance()->heap();
     tmp.m_iElementCount = 0;
     if ((tmp.m_cap & 0x80000000) == 0)
         h.ReturnMemory(tmp.m_data, (tmp.m_cap & 0x3fffffff) * 16);
 }
-}  // namespace fnv_00de58c0
+}  // namespace fnv_getWireframeGeometry

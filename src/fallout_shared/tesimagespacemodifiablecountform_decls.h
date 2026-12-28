@@ -13,8 +13,8 @@ class TESImageSpaceModifiableCountForm_6_
     TESImageSpaceModifier* m_pImageSpaceModifier[6];
     void InitItem(TESForm* owner);
 };
-extern const char DAT_0101cc80[];
-extern const char DAT_0101cc30[];
-extern const char DAT_0101cbe8[];
+extern const char str_MASTERFILEUnableToFind_0101cc80[];
+extern const char str_MASTERFILEUnableToFind_0101cc30[];
+extern const char str_MASTERFILEUnableToFind[];
 int __cdecl Warning(const char*, ...);
 #endif

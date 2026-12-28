@@ -2,13 +2,13 @@
 // src/havok/physics/collide/query/collector/kdtreecollector/hkpkdtreecollidableraycaster.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/collector/kdtreecollector/hkpkdtreecollidableraycaster.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00d97a10_Class
+struct hkKdTreeCollidableRayBundleCaster_getHitFractions_Class
 {
     void hkKdTreeCollidableRayBundleCaster_getHitFractions(float* p) const;
 };
 // @fnv 0x00d97a10
 // src: HAVOK_LIB 0x00d97a10
-void FUN_00d97a10_Class::hkKdTreeCollidableRayBundleCaster_getHitFractions(float* afOut) const
+void hkKdTreeCollidableRayBundleCaster_getHitFractions_Class::hkKdTreeCollidableRayBundleCaster_getHitFractions(float* afOut) const
 {
     const float* m = *(const float**)((const char*)this + 0x10);
     afOut[0] = m[0x10 / 4];
@@ -17,7 +17,7 @@ void FUN_00d97a10_Class::hkKdTreeCollidableRayBundleCaster_getHitFractions(float
     afOut[3] = m[0x130 / 4];
 }
 
-struct S_00d979e0_Inner
+struct hkpKdTreeCollidableRaycaster_getHitFraction_Inner
 {
     int unk0;
     int unk4;
@@ -26,25 +26,25 @@ struct S_00d979e0_Inner
     float unk10;
 };
 
-struct S_00d979e0
+struct hkpKdTreeCollidableRaycaster_getHitFraction_Class
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d979e0_Inner* unk10;
+    hkpKdTreeCollidableRaycaster_getHitFraction_Inner* unk10;
     float hkpKdTreeCollidableRaycaster_getHitFraction() const;
 };
 
 // Returns the float at offset 0x10 of the inner struct pointed to by unk10.
 // @fnv 0x00d979e0
 // src: HAVOK_SRC 0x00d979e0
-float S_00d979e0::hkpKdTreeCollidableRaycaster_getHitFraction() const
+float hkpKdTreeCollidableRaycaster_getHitFraction_Class::hkpKdTreeCollidableRaycaster_getHitFraction() const
 {
     return unk10->unk10;
 }
 
-struct S_00d98300_Entry
+struct ResetEntries_Entry
 {
     float m_00;
     int m_04;
@@ -74,19 +74,19 @@ struct S_00d98300_Entry
         m_10 = -1;
     }
 };
-struct S_00d98300
+struct ResetEntries_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    S_00d98300_Entry m_entries[4];
+    ResetEntries_Entry m_entries[4];
     void ResetEntries();
 };
 
 // Resets all four entries of the array by calling reset() on each.
 // @fnv 0x00d98300
-void S_00d98300::ResetEntries()
+void ResetEntries_Class::ResetEntries()
 {
     m_entries[0].reset();
     m_entries[1].reset();
@@ -119,7 +119,7 @@ struct NestedFlagBlock
     unsigned long flag;    // 0x50
 };
 
-struct FUN_00d979c0_Class
+struct GetFlag_Class
 {
     unsigned long dword_00;   // 0x00
     unsigned long dword_04;   // 0x04
@@ -131,7 +131,7 @@ struct FUN_00d979c0_Class
 };
 
 // @fnv 0x00d979c0
-bool* FUN_00d979c0_Class::GetFlag(bool* pbFlag)
+bool* GetFlag_Class::GetFlag(bool* pbFlag)
 {
     *pbFlag = (nested->flag != 0);
     return pbFlag;
@@ -143,18 +143,18 @@ struct SpawnedBase
     {}
 };
 
-struct FUN_00d979f0_cls : SpawnedBase
+struct ResetFields_Class : SpawnedBase
 {
     int m_i04;
     int m_i08;
     int m_i0C;
     int m_i10;
 
-    FUN_00d979f0_cls* ResetFields() throw();
+    ResetFields_Class* ResetFields() throw();
 };
 
 // @fnv 0x00d979f0
-FUN_00d979f0_cls* FUN_00d979f0_cls::ResetFields() throw()
+ResetFields_Class* ResetFields_Class::ResetFields() throw()
 {
     this->SpawnedBase::~SpawnedBase();
     m_i04 = 0;
@@ -168,14 +168,15 @@ FUN_00d979f0_cls* FUN_00d979f0_cls::ResetFields() throw()
 
 void __cdecl operator delete(void* pvMem);
 
-class FUN_00d979a0
+class hkKdTreeBundleCastCollector
 {
 // @fnv 0x00d979a0
+// src: EXE 0x00d979a0
 // pdb: hkKdTreeBundleCastCollector::`scalar deleting destructor' | hkpKdTreeCollidableRaycaster.obj | retail, vtable slot, high
   public:
-    FUN_00d979a0()
+    hkKdTreeBundleCastCollector()
     {}
-    virtual ~FUN_00d979a0()
+    virtual ~hkKdTreeBundleCastCollector()
     {}
 
     static void* operator new(unsigned int, void* p)
@@ -191,32 +192,32 @@ class FUN_00d979a0
 // Placement construction so the vtable (and with it the deleting destructor) is emitted.
 void* D979A0Make(void* pvMem)
 {
-    return new (pvMem) FUN_00d979a0;
+    return new (pvMem) hkKdTreeBundleCastCollector;
 }
 
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
 
-struct S00d97bf0_Rec
+struct hkpKdTreeCollidableRaycaster_Rec
 {
     const char* name;
     unsigned int tsc;
     unsigned int unk08;
 };
 
-struct S00d97bf0_Pool
+struct hkpKdTreeCollidableRaycaster_Pool
 {
     void* unk00;
-    S00d97bf0_Rec* cur;
+    hkpKdTreeCollidableRaycaster_Rec* cur;
     void* unk08;
-    S00d97bf0_Rec* end;
+    hkpKdTreeCollidableRaycaster_Rec* end;
 };
 
-struct S00d97bf0_Obj;
+struct hkpKdTreeCollidableRaycaster;
 
-void __cdecl hkKdTreeUtils_castRayIterative(int* p, int a, int b, int c, S00d97bf0_Obj* d);
+void __cdecl hkKdTreeUtils_castRayIterative(int* p, int a, int b, int c, hkpKdTreeCollidableRaycaster* d);
 
-struct S00d97bf0_Obj
+struct hkpKdTreeCollidableRaycaster
 {
     virtual void v0();
     virtual void v1();
@@ -230,23 +231,23 @@ struct S00d97bf0_Obj
     int __thiscall hkpKdTreeCollidableRaycaster_castRayIterative(int a0, int a1, int a2, int a3);
 };
 
-// Records TtKdTreeCastRayIter and Et timing markers, stores a2 and a3, calls FUN_00d98ca0 and v2, then returns a0.
+// Records TtKdTreeCastRayIter and Et timing markers, stores a2 and a3, calls castRayIterative and v2, then returns a0.
 // @fnv 0x00d97bf0
-// src: HAVOK_LIB 0x00d97bf0
+// src: XBOX_RETAIL_PDB 0x00d97bf0
 // pdb: hkpKdTreeCollidableRaycaster::castRayIterative | hkpKdTreeCollidableRaycaster.obj | retail, string-set bridge, high
 // pdb params: tree, input, output
-int __thiscall S00d97bf0_Obj::hkpKdTreeCollidableRaycaster_castRayIterative(int a0, int a1, int a2, int a3)
+int __thiscall hkpKdTreeCollidableRaycaster::hkpKdTreeCollidableRaycaster_castRayIterative(int a0, int a1, int a2, int a3)
 {
-    extern void* DAT_00fdf044;
-    extern unsigned long DAT_0126835c;
-    extern const char str_010d406c[];
-    extern const char str_010c41f8[];
+    extern void* g_pfnTlsGetValue;
+    extern unsigned long g_pMonitorStream_0126835c;
+    extern const char str_TtKdTreeCastRayIter[];
+    extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 
-    typedef S00d97bf0_Pool*(__stdcall * AllocFn)(unsigned long);
-    AllocFn alloc = (AllocFn)DAT_00fdf044;
+    typedef hkpKdTreeCollidableRaycaster_Pool*(__stdcall * AllocFn)(unsigned long);
+    AllocFn alloc = (AllocFn)g_pfnTlsGetValue;
 
-    S00d97bf0_Pool* pool = alloc(DAT_0126835c);
-    S00d97bf0_Rec* rec = pool->cur;
+    hkpKdTreeCollidableRaycaster_Pool* pool = alloc(g_pMonitorStream_0126835c);
+    hkpKdTreeCollidableRaycaster_Rec* rec = pool->cur;
 
     if (rec < pool->end)
     {
@@ -267,7 +268,7 @@ int __thiscall S00d97bf0_Obj::hkpKdTreeCollidableRaycaster_castRayIterative(int 
 
     v2(a0);
 
-    pool = alloc(DAT_0126835c);
+    pool = alloc(g_pMonitorStream_0126835c);
     rec = pool->cur;
 
     if (rec < pool->end)
@@ -317,14 +318,14 @@ struct D98360Base
     int unk04;
 };
 
-struct FUN_00d98360 : D98360Base
+struct hkKdTreeBundleCastCollector_View : D98360Base
 {
     int unk08;
     int unk0C;
     int unk10;
 
-    FUN_00d98360();
-    virtual ~FUN_00d98360();
+    hkKdTreeBundleCastCollector_View();
+    virtual ~hkKdTreeBundleCastCollector_View();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
@@ -332,11 +333,12 @@ struct FUN_00d98360 : D98360Base
     }
 };
 
-// Empty destructor for the FUN_00d98360 class.
+// Empty destructor for the hkKdTreeBundleCastCollector_View class.
 // @fnv 0x00d98360
+// src: EXE 0x00d98360
 // pdb: hkKdTreeCollidableRayBundleCaster::`scalar deleting destructor' | hkpKdTreeCollidableRaycaster.obj | retail, vtable slot, high
-FUN_00d98360::~FUN_00d98360()
+hkKdTreeBundleCastCollector_View::~hkKdTreeBundleCastCollector_View()
 {}
 
-FUN_00d98360::FUN_00d98360()
+hkKdTreeBundleCastCollector_View::hkKdTreeBundleCastCollector_View()
 {}

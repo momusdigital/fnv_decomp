@@ -7,9 +7,9 @@
 #include "../../include/NiPlane.h"
 #include "../../include/NiProperty.h"
 
-extern NiColor DAT_011f4998;
-extern const double DAT_010b9e30;
-extern const double DAT_0103a480;
+extern NiColor g_kColorZero;
+extern const double kDouble_0p83;
+extern const double kDouble_163840;
 // include/BSFogProperty.h lacks the NiFogProperty base, virtual destructor,
 // and typed fog-plane members required by the original constructor.
 // local form of BSFogProperty: 0x00bb8180 needs the inlined NiFogProperty base ctor and virtual teardown absent from the shared opaque layout.

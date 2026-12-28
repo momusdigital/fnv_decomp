@@ -22,15 +22,15 @@ struct State
 };
 void hkpInertiaTensorComputer_computeConvexHullMassProperties(void* vertices, float radius, void* result);
 int __cdecl ApplyLimitToReceiver(int owner, int context, int count, float limit, Receiver* receiver, float value);
-struct FUN_00cebe80_Struct
+struct hkpInertiaTensorComputer_shiftInertiaToCom_Struct
 {
     float unk00;
     float unk04;
     float unk08;
 };
-void __cdecl hkpInertiaTensorComputer_shiftInertiaToCom(FUN_00cebe80_Struct* pThis, float fParam2, float* pOut);
+void __cdecl hkpInertiaTensorComputer_shiftInertiaToCom(hkpInertiaTensorComputer_shiftInertiaToCom_Struct* pThis, float fParam2, float* pOut);
 void __cdecl AddInertiaTensor(float* param_1, float param_2, float* param_3);
-struct FUN_00cec6b0_cls
+struct InternalInertiaTensorComputer_computeInertialTensorInternal_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -77,7 +77,7 @@ struct CECCD0Value
     void set(float v);
     void ScaleValue(float scale);
 };
-struct S_00ced230_T
+struct hkpInertiaTensorComputer_clipInertia_Class
 {
     float unk00;
     float unk04;
@@ -119,8 +119,8 @@ static inline float S_MaxLT(float x, float y)
 {
     return (x < y) ? y : x;
 }
-void __cdecl hkpInertiaTensorComputer_clipInertia(float d, S_00ced230_T* p);
-struct S_00cee1c0_Heap
+void __cdecl hkpInertiaTensorComputer_clipInertia(float d, hkpInertiaTensorComputer_clipInertia_Class* p);
+struct hkpInertiaTensorComputer_Heap
 {
     virtual void v00();
     virtual void v04();
@@ -128,27 +128,27 @@ struct S_00cee1c0_Heap
     virtual void v0C();
     virtual void Free(void* p, unsigned int size);
 };
-struct S_00cee1c0_Router
+struct hkpInertiaTensorComputer_Router
 {
     unsigned int cursor;
     int unk04;
     int unk08;
     int unk0C;
-    S_00cee1c0_Heap* heap;
+    hkpInertiaTensorComputer_Heap* heap;
 };
-struct S_00cee1c0_Arr
+struct hkpInertiaTensorComputer_Arr
 {
     unsigned int* m_data;
     int m_iElementCount;
     unsigned int m_cap;
     unsigned int* m_pTrailingData;
 };
-S_00cee1c0_Router* hkMemoryRouter_getInstance();
-float __cdecl hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt(S_00cee1c0_Arr* constraints, int unk, float inertiaFactorHint);
+hkpInertiaTensorComputer_Router* hkMemoryRouter_getInstance();
+float __cdecl hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt(hkpInertiaTensorComputer_Arr* constraints, int unk, float inertiaFactorHint);
 void __cdecl hkpInertiaTensorComputer_optimizeInertiasOfConstraintTree(unsigned int* constraints, int numConstraints, int rootBody, float inertiaFactorHint);
 
 #include <xmmintrin.h>
-// FUN_00cf07a0 - 120 bytes
+// setShapeVolumeMassProperties - 120 bytes
 //
 // The function builds a 0x50-byte aggregate in its frame (two floats followed
 // by four 16-byte vectors), hands the aggregate to a helper which writes a
@@ -193,7 +193,7 @@ struct Dest
 void __cdecl hkpInertiaTensorComputer_computeShapeVolumeMassProperties(void* a, float b, float* out);
 
 // @fnv 0x00cf07a0
-// src: XBOX_PDB 0x00cf07a0
+// src: XBOX_RETAIL_PDB 0x00cf07a0
 // pdb: hkpInertiaTensorComputer::setShapeVolumeMassProperties | hkpInertiaTensorComputer.obj | retail, upstream name already matches, high
 // pdb params: shape, mass, bodyInfo
 // pdb locals: massProperties, assertBuf, ostr

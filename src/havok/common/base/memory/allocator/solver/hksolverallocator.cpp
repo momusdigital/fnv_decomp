@@ -66,36 +66,36 @@ void hkSolverAllocator::GetMemoryStatistics(hkMemoryStatistics* statistics)
     statistics->m_iFree = m_iBlockSize2;
 }
 
-struct FUN_00d5e8a0_Class : hkSolverAllocator
+struct CanAllocate_Class : hkSolverAllocator
 {
     bool CanAllocate(int size);
 };
 
 // @fnv 0x00d5e8a0
-bool FUN_00d5e8a0_Class::CanAllocate(int size)
+bool CanAllocate_Class::CanAllocate(int size)
 {
     return size <= m_uiLogicalSize - m_iAllocated;
 }
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 
-extern int DAT_010d1110;
+extern int hkSolverAllocator_vtable;
 
-struct FUN_00c66560_class
+struct DeleteMemoryAllocator_Class
 {
     void* m_pVftable;
 
-    __declspec(noinline) void UpdateFields_00cbf1a0();
+    __declspec(noinline) void ConstructMemoryAllocator();
 };
 
 // src: GUESS 0x00cbf1a0 (confidence: low)
-void FUN_00c66560_class::UpdateFields_00cbf1a0()
+void DeleteMemoryAllocator_Class::ConstructMemoryAllocator()
 {
-    volatile int* p = &DAT_010d1110;
+    volatile int* p = &hkSolverAllocator_vtable;
     *p = *p;
 }
 
-struct FUN_00cd06a0_class : public FUN_00c66560_class
+struct DeleteThreadMemory_Class : public DeleteMemoryAllocator_Class
 {
     unsigned char m_aPadding[0x120];
     unsigned char m_CriticalSection[24];
@@ -104,12 +104,12 @@ struct FUN_00cd06a0_class : public FUN_00c66560_class
 };
 
 // @fnv 0x00d5e940
-void FUN_00cd06a0_class::ResetVftableAndDeleteCriticalSection()
+void DeleteThreadMemory_Class::ResetVftableAndDeleteCriticalSection()
 {
     void* criticalSection = &m_CriticalSection;
-    m_pVftable = &DAT_010d1110;
+    m_pVftable = &hkSolverAllocator_vtable;
     DeleteCriticalSection(criticalSection);
-    UpdateFields_00cbf1a0();
+    ConstructMemoryAllocator();
 }
 
 // @fnv 0x00c661c0
@@ -119,7 +119,7 @@ int __stdcall hkMemoryAllocator_getAllocatedSize(unsigned int arg0, unsigned int
     return (int)arg1;
 }
 
-struct S_00d5e8f0
+struct hkSolverAllocator_resetPeakMemoryStatistics_Class
 {
     int unk0;
     int unk4;
@@ -131,13 +131,13 @@ struct S_00d5e8f0
 };
 // @fnv 0x00d5e8f0
 // src: HAVOK_LIB 0x00d5e8f0
-void S_00d5e8f0::hkSolverAllocator_resetPeakMemoryStatistics()
+void hkSolverAllocator_resetPeakMemoryStatistics_Class::hkSolverAllocator_resetPeakMemoryStatistics()
 {
     unk14 = unkC - unk4;
 }
 
 // @fnv 0x00d5e880
-// src: COMMUNITY 0x00d5e880
+// src: XBOX_DEBUG_PDB 0x00d5e880
 // pdb: hkSolverAllocator::blockAlloc | hkSolverAllocator.obj | debug, upstream name already matches, high
 // pdb params: numBytes
 // pdb locals: assertBuf, ostr
@@ -147,7 +147,7 @@ int __stdcall hkSolverAllocator_blockAlloc(int numBytes)
 }
 
 // @fnv 0x00d5e890
-// src: COMMUNITY 0x00d5e890
+// src: XBOX_DEBUG_PDB 0x00d5e890
 // pdb: hkSolverAllocator::blockFree | hkSolverAllocator.obj | debug, vtable slot, medium
 // pdb params: p, numBytes
 // pdb locals: assertBuf, ostr
@@ -265,7 +265,7 @@ void hkObjD5E9::hkSolverAllocator_setBuffer(char* vbuffer, int bufferSize)
     LeaveCriticalSection(&m_kCriticalSection);
 }
 
-namespace fnv_00d5e9b0 {
+namespace fnv_bufAlloc {
 struct hkFreeBlockD5E9
 {
     char* m_kRayStart;
@@ -360,6 +360,7 @@ class hkBlockAllocatorD5E9
 };
 
 // @fnv 0x00d5e9b0
+// src: XBOX_RETAIL_PDB 0x00d5e9b0
 // pdb: hkSolverAllocator::bufAlloc | hkSolverAllocator.obj | retail, vtable slot, high
 // pdb params: reqNumInOut
 // pdb locals: assertBuf, ostr
@@ -410,7 +411,7 @@ char* hkBlockAllocatorD5E9::Allocate(int* reqNumInOut) throw()
     updateStats();
     return pResult;
 }
-}  // namespace fnv_00d5e9b0
+}  // namespace fnv_bufAlloc
 
 inline void* operator new(unsigned int, void* ptr)
 {
@@ -467,46 +468,47 @@ template <>
 __forceinline hkArray<hkPairD5E9>::~hkArray()
 {}
 
-class FUN_00cf6da0
+class hkCriticalSection_View
 {
   public:
     int unk00;
-    FUN_00cf6da0(int flag);
+    hkCriticalSection_View(int flag);
 };
 
-class FUN_00d5e900
+class hkSolverAllocator_View
 {
   public:
-    virtual ~FUN_00d5e900();
+    virtual ~hkSolverAllocator_View();
     int m_04;
     int m_08;
     int m_0C;
     int m_10;
     int m_14;
     hkInplaceArray<hkPairD5E9, 32> m_pairs;
-    FUN_00cf6da0 m_pChildAtom;
+    hkCriticalSection_View m_pChildAtom;
 
-    FUN_00d5e900();
+    hkSolverAllocator_View();
 };
 
 // @fnv 0x00d5e900
-FUN_00d5e900::FUN_00d5e900() : m_04(0), m_08(0), m_0C(0), m_10(0), m_14(0), m_pChildAtom(0)
+// src: GUESS 0x00d5e900 (confidence: medium)
+hkSolverAllocator_View::hkSolverAllocator_View() : m_04(0), m_08(0), m_0C(0), m_10(0), m_14(0), m_pChildAtom(0)
 {}
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
-struct S00d5eb10_Block
+struct hkSolverAllocator_Block
 {
     void* p;
     int size;
-    S00d5eb10_Block()
+    hkSolverAllocator_Block()
     {}
-    S00d5eb10_Block(void* p_, int s_) : p(p_), size(s_)
+    hkSolverAllocator_Block(void* p_, int s_) : p(p_), size(s_)
     {}
 };
 
-struct S00d5eb10_CS
+struct hkSolverAllocator_CS
 {
     int unk00;
     int unk04;
@@ -516,26 +518,26 @@ struct S00d5eb10_CS
     int unk14;
 };
 
-struct S00d5eb10_Alloc : public FUN_00c66560_class
+struct hkSolverAllocator_Alloc : public DeleteMemoryAllocator_Class
 {
     void* unk04;
     void* unk08;
     void* m_pTileTemplate;
     int m_numAllocations;
     int unk14;
-    hkInplaceArray<S00d5eb10_Block, 32> m_kBlocks;
-    S00d5eb10_CS m_pWorldLock;
+    hkInplaceArray<hkSolverAllocator_Block, 32> m_kBlocks;
+    hkSolverAllocator_CS m_pWorldLock;
 
     void hkSolverAllocator_bufFree(void* data, int size);
 };
 
 // Updates allocation bookkeeping; moves m_pTileTemplate backward for an adjacent block, otherwise merges with or inserts into m_kBlocks.
 // @fnv 0x00d5eb10
-// src: HAVOK_LIB 0x00d5eb10
+// src: XBOX_RETAIL_PDB 0x00d5eb10
 // pdb: hkSolverAllocator::bufFree | hkSolverAllocator.obj | retail, upstream name already matches, high
 // pdb params: data, size
 // pdb locals: e
-void S00d5eb10_Alloc::hkSolverAllocator_bufFree(void* data, int size)
+void hkSolverAllocator_Alloc::hkSolverAllocator_bufFree(void* data, int size)
 {
     void* cs = &m_pWorldLock;
     EnterCriticalSection(cs);
@@ -547,7 +549,7 @@ void S00d5eb10_Alloc::hkSolverAllocator_bufFree(void* data, int size)
             goto exit;
         do
         {
-            S00d5eb10_Block& freeBlock = m_kBlocks.back();
+            hkSolverAllocator_Block& freeBlock = m_kBlocks.back();
             if (freeBlock.size + (char*)freeBlock.p != (char*)data)
                 goto exit;
             m_pTileTemplate = m_kBlocks.back().p;
@@ -561,7 +563,7 @@ void S00d5eb10_Alloc::hkSolverAllocator_bufFree(void* data, int size)
     if (iCount == 0)
     {
         int iIndex = m_kBlocks.m_iElementCount++;
-        S00d5eb10_Block& newBlock = m_kBlocks.m_data[iIndex];
+        hkSolverAllocator_Block& newBlock = m_kBlocks.m_data[iIndex];
         newBlock.p = data;
         newBlock.size = size;
         LeaveCriticalSection(cs);
@@ -578,7 +580,7 @@ void S00d5eb10_Alloc::hkSolverAllocator_bufFree(void* data, int size)
 
     if (i >= 0)
     {
-        S00d5eb10_Block& b = m_kBlocks.m_data[i];
+        hkSolverAllocator_Block& b = m_kBlocks.m_data[i];
         if (b.size + (char*)b.p == (char*)data)
         {
             b.size += size;
@@ -594,7 +596,7 @@ void S00d5eb10_Alloc::hkSolverAllocator_bufFree(void* data, int size)
 
     if (i < iCount - 1)
     {
-        S00d5eb10_Block& kNextBlock = m_kBlocks.m_data[i + 1];
+        hkSolverAllocator_Block& kNextBlock = m_kBlocks.m_data[i + 1];
         if (kNextBlock.p == (char*)data + size)
         {
             kNextBlock.size += size;
@@ -604,22 +606,22 @@ void S00d5eb10_Alloc::hkSolverAllocator_bufFree(void* data, int size)
         }
     }
 
-    m_kBlocks._insertAt(*(hkMemoryAllocator*)0, i + 1, S00d5eb10_Block(data, size));
+    m_kBlocks._insertAt(*(hkMemoryAllocator*)0, i + 1, hkSolverAllocator_Block(data, size));
 exit:
     LeaveCriticalSection(cs);
 }
 
-struct SolverDeletingView : FUN_00cd06a0_class
+struct SolverDeletingView : DeleteThreadMemory_Class
 {
-    SolverDeletingView* UpdateState_00d5ed70(unsigned int flags);
+    SolverDeletingView* DeleteSolverAllocator(unsigned int flags);
 };
 
 // @fnv 0x00d5ed70
-// src: GUESS 0x00d5ed70 (confidence: low)
+// src: GUESS 0x00d5ed70 (confidence: high)
 // pdb: hkSolverAllocator::`scalar deleting destructor' | hkSolverAllocator.obj | retail, vtable slot, high
-SolverDeletingView* SolverDeletingView::UpdateState_00d5ed70(unsigned int)
+SolverDeletingView* SolverDeletingView::DeleteSolverAllocator(unsigned int)
 {
-    void (FUN_00cd06a0_class::*destroy)() = &FUN_00cd06a0_class::ResetVftableAndDeleteCriticalSection;
+    void (DeleteThreadMemory_Class::*destroy)() = &DeleteThreadMemory_Class::ResetVftableAndDeleteCriticalSection;
     (this->*destroy)();
     return this;
 }

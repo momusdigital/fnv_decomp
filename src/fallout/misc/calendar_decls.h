@@ -11,7 +11,7 @@ class TESGlobalValueReader
 
 extern "C" float __cdecl floor(float);
 
-extern "C" double DAT_01012640;
-extern "C" float DAT_011de7e4;
-extern "C" unsigned int DAT_011de7e8;
+extern "C" double kDouble_3600;
+extern "C" float g_fCalendarLastHour;
+extern "C" unsigned int g_uiCalendarUpdateInitFlags;
 unsigned short __cdecl GetShortFromTable(int);

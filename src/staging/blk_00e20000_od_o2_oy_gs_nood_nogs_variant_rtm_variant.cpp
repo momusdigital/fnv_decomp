@@ -23,19 +23,19 @@ using ::_mm_shuffle_ps;
 using ::_mm_add_ps;
 using ::_mm_mul_ps;
 }
-extern float DAT_01012068;
-extern float DAT_01011d78;
+extern float kFloat_1;
+extern float g_fZeroE36120_01011d78;
 
 static __forceinline LocalM128 inverseSpan(LocalM128 a, LocalM128 b)
 {
-    return _mm_div_ss(_mm_load_ss(&DAT_01012068), _mm_add_ss(a, b));
+    return _mm_div_ss(_mm_load_ss(&kFloat_1), _mm_add_ss(a, b));
 }
 // @fnv 0x00e33760
-// src: GUESS 0x00e33760 (confidence: low)
+// src: GUESS 0x00e33760 (confidence: high)
 // pdb: hkaSplineCompressedAnimation::evaluateSimple | hkaSplineCompressedAnimation.obj | retail, object-file run extension, low
 // pdb params: u, p, U, P, out
 // pdb locals: N, right, left
-void Object_UpdateFields_00e33760(float t, int unused, const float* knots, const LocalM128* ctrl, LocalM128* out)
+void EvaluateCubicSpline(float t, int unused, const float* knots, const LocalM128* ctrl, LocalM128* out)
 {
     float f;
     LocalM128 left[4], right[4];
@@ -50,7 +50,7 @@ void Object_UpdateFields_00e33760(float t, int unused, const float* knots, const
     left[2] = _mm_load_ss(&f);
     f = knots[4] - t;
     right[2] = _mm_load_ss(&f);
-    LocalM128 zero = _mm_load_ss(&DAT_01011d78);
+    LocalM128 zero = _mm_load_ss(&g_fZeroE36120_01011d78);
     LocalM128 n03 = _mm_div_ss(_mm_add_ss(zero, n12), _mm_add_ss(right[1], left[2]));
     LocalM128 n22 = _mm_div_ss(_mm_mul_ss(left[1], inv), _mm_add_ss(right[2], left[1]));
     f = t - knots[0];

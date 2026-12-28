@@ -13,6 +13,7 @@ public:
 
 // Initializes the base request and the flee radius.
 // @fnv 0x006e5390
+// src: XBOX_RETAIL_PDB 0x006e5390
 // pdb: PathingRequestFlee::PathingRequestFlee | PathingRequestFlee.obj | retail, call graph, high
 PathingRequestFlee::PathingRequestFlee()
 {
@@ -32,6 +33,7 @@ void* PathingRequestFlee::DestroyAndFree(unsigned int flags)
 
 // Constructs the base from the owner and takes its goal radius.
 // @fnv 0x006e5400
+// src: GUESS 0x006e5400 (confidence: high)
 // pdb: PathingRequestFlee::PathingRequestFlee | PathingRequestFlee.obj | retail, object-file run extension, low
 PathingRequestFlee::PathingRequestFlee(PathingRequestOwner* owner) : PathingRequest(owner)
 {
@@ -39,6 +41,7 @@ PathingRequestFlee::PathingRequestFlee(PathingRequestOwner* owner) : PathingRequ
 }
 
 // @fnv 0x006e5470
+// src: XBOX_RETAIL_PDB 0x006e5470
 // pdb: PathingRequestFlee::CopyTo | PathingRequestFlee.obj | retail, vtable slot, high
 // pdb params: apDest
 // pdb locals: pdest
@@ -51,6 +54,7 @@ void PathingRequestFlee::CopyToWithFleeData(PathingRequest* apDest)
 
 // Saves the base request and the flee radius.
 // @fnv 0x006e54b0
+// src: XBOX_RETAIL_PDB 0x006e54b0
 // pdb: PathingRequestFlee::SaveGame | PathingRequestFlee.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 void PathingRequestFlee::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
@@ -61,6 +65,7 @@ void PathingRequestFlee::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // Loads the base request and the flee radius.
 // @fnv 0x006e54e0
+// src: XBOX_RETAIL_PDB 0x006e54e0
 // pdb: PathingRequestFlee::LoadGame | PathingRequestFlee.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void PathingRequestFlee::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)

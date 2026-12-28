@@ -1,14 +1,14 @@
 // src/havok/animation/animation/rig/hkaboneattachmentclass.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/rig/hkaboneattachmentclass.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00cb0c00_class
+struct release_Class
 {
     int unk00;
-    void Object_UpdateFields_00cb0c00();
+    void release_00cb0c00();
 };
 struct OwnedObject
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct Callback
 {
@@ -25,13 +25,13 @@ struct CallbackManager
     Callback* callback;
 };
 CallbackManager* hkMemoryRouter_getInstance();
-extern int DAT_0102e388;
+extern int hkBaseObject_vtable;
 struct Owner
 {
     void* vtable;
     unsigned short unk04;
     unsigned short unk06;
-    FUN_00cb0c00_class child08;
+    release_Class child08;
     int unk0c;
     int unk10;
     int unk14;
@@ -50,19 +50,20 @@ struct Owner
     int unk48;
     int unk4c;
     OwnedObject* owned50;
-    FUN_00cb0c00_class child54;
-    Owner* FUN_00dfe620(unsigned int flags);
+    release_Class child54;
+    Owner* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dfe620
+// src: EXE 0x00dfe620
 // pdb: hkaBoneAttachment::`scalar deleting destructor' | hkaBoneAttachmentClass.obj | retail, vtable slot, high
-Owner* Owner::FUN_00dfe620(unsigned int flags)
+Owner* Owner::ScalarDeletingDestructor(unsigned int flags)
 {
-    child54.Object_UpdateFields_00cb0c00();
+    child54.release_00cb0c00();
     if (owned50)
-        owned50->FUN_00c905b0();
+        owned50->hkReferencedObject_removeReference();
     owned50 = 0;
-    child08.Object_UpdateFields_00cb0c00();
-    vtable = &DAT_0102e388;
+    child08.release_00cb0c00();
+    vtable = &hkBaseObject_vtable;
     if (flags & 1)
     {
         CallbackManager* manager = hkMemoryRouter_getInstance();

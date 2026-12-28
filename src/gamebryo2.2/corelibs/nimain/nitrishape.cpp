@@ -20,21 +20,22 @@ NiTriShape::NiTriShape(unsigned short usVertices, NiPoint3* pkVertex, NiPoint3* 
                                         usTriangles, pusTriList))
 {}
 
-void __fastcall FUN_00a89760(void* pThis);
+void __fastcall DestroyEmptyDerivedObject(void* pThis);
 
-// Calls FUN_00a89760 on pThis, frees pThis with operator delete when flags has bit 0 set, and returns pThis.
+// Calls DestroyEmptyDerivedObject on pThis, frees pThis with operator delete when flags has bit 0 set, and returns pThis.
 // @fnv 0x00a74530
 // pdb: NiTriShape::NiTriShape | NiTriShape.obj | debug, object-file run extension, low
 void* __fastcall DestroyNiTriShape(void* pThis, int, unsigned int flags)
 {
-    FUN_00a89760(pThis);
+    DestroyEmptyDerivedObject(pThis);
     if (flags & 1)
         NiMemObject::operator delete(pThis, sizeof(NiTriShape));
     return pThis;
 }
 
-// Calls FUN_00a80610 on this, then if the renderer's state at offset 0x200 is 1 or 2 and byte 0x208 is 1, invokes renderer vtable slot 0x1b4 with this.
+// Calls RenderImmediate on this, then if the renderer's state at offset 0x200 is 1 or 2 and byte 0x208 is 1, invokes renderer vtable slot 0x1b4 with this.
 // @fnv 0x00a74600
+// src: XBOX_DEBUG_PDB 0x00a74600
 // pdb: NiTriShape::OnlyRenderImmediate | NiTriShape.obj | debug, vtable slot, medium
 // pdb params: apkRenderer
 // pdb locals: pkRenderer
@@ -54,6 +55,7 @@ NiTriBasedGeom* __fastcall InitTriBasedGeom(NiTriBasedGeom* self) throw();
 extern const void* const NiTriShape_vftable[];
 
 // @fnv 0x00a744a0
+// src: XBOX_RETAIL_PDB 0x00a744a0
 // pdb: NiTriShape::NiTriShape | NiTriShape.obj | retail, call graph, medium
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod, usTriangles, pusTriList
 NiTriShape* __fastcall InitTriShape(NiTriShape* self) throw()
@@ -64,6 +66,7 @@ NiTriShape* __fastcall InitTriShape(NiTriShape* self) throw()
 }
 
 // @fnv 0x00a744d0
+// src: XBOX_RETAIL_PDB 0x00a744d0
 // pdb: NiTriShape::CreateObject | NiTriShape.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiObject* NiTriShape::CreateObject()
@@ -74,15 +77,16 @@ NiObject* NiTriShape::CreateObject()
     return 0;
 }
 
-extern const char g_011f5b34_arg1[];
+extern const char BSResizableTriShape_ms_RTTI_base[];
 // @fnv 0x00a74520
 // src: COMMUNITY 0x00a74520
 const char* __cdecl NiTriShape_GetRTTI()
 {
-    return g_011f5b34_arg1;
+    return BSResizableTriShape_ms_RTTI_base;
 }
 
 // @fnv 0x00a74560
+// src: XBOX_DEBUG_PDB 0x00a74560
 // pdb: NiTriShape::GetModelTriangle | NiTriShape.obj | debug, vtable slot, medium
 // pdb params: usTriangle, pkP0, pkP1, pkP2
 // pdb locals: pkVertex, pusTriList, pkModelData, usStart
@@ -110,6 +114,7 @@ NiObject* NiTriShape::MakeClone(CloningProcess& kCloning)
 }
 
 // @fnv 0x00a89720
+// src: XBOX_RETAIL_PDB 0x00a89720
 // pdb: NiTriBasedGeom::NiTriBasedGeom | NiTriBasedGeom.obj | retail, call graph (shared callers), medium
 // pdb params: pkModelData
 __declspec(noinline) NiTriBasedGeom::NiTriBasedGeom(NiTriBasedGeomData* data) throw() : NiGeometry(data)
@@ -117,6 +122,7 @@ __declspec(noinline) NiTriBasedGeom::NiTriBasedGeom(NiTriBasedGeomData* data) th
 
 // Calls the base renderer, then submits this shape through renderer slot 107 when a render target is active.
 // @fnv 0x00a745c0
+// src: XBOX_RETAIL_PDB 0x00a745c0
 // pdb: NiTriShape::RenderImmediate | NiTriShape.obj | retail, upstream name already matches, high
 // pdb params: apkRenderer
 // pdb locals: pkRenderer
@@ -131,20 +137,21 @@ void NiTriShape::RenderImmediate(NiRenderer* apkRenderer)
     }
 }
 
-namespace fnv_00a74690 {
+namespace fnv_GetViewerStrings {
 char* NiViewerStrings_NiGetViewerString_Title(const char*);
-extern const char* const g_011f5b34_arg1;
-}  // namespace fnv_00a74690
+extern const char* const BSResizableTriShape_ms_RTTI_base;
+}  // namespace fnv_GetViewerStrings
 
-// Calls the base handler, resolves g_011f5b34_arg1 to a string, grows pkStrings if its index reached the size, then stores the string at that index.
+// Calls the base handler, resolves BSResizableTriShape_ms_RTTI_base to a string, grows pkStrings if its index reached the size, then stores the string at that index.
 // @fnv 0x00a74690
+// src: XBOX_RETAIL_PDB 0x00a74690
 // pdb: NiTriShape::GetViewerStrings | NiTriShape.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void NiTriShape::GetViewerStrings(NiViewerStringsArray* strings)
 {
     StrArr* pkStrings = reinterpret_cast<StrArr*>(strings);
     NiTriBasedGeom::GetViewerStrings(strings);
-    char* pStr = fnv_00a74690::NiViewerStrings_NiGetViewerString_Title(fnv_00a74690::g_011f5b34_arg1);
+    char* pStr = fnv_GetViewerStrings::NiViewerStrings_NiGetViewerString_Title(fnv_GetViewerStrings::BSResizableTriShape_ms_RTTI_base);
     unsigned int uiIndex = *(unsigned short*)((char*)pkStrings + 0xa);
     if (uiIndex >= *(unsigned short*)((char*)pkStrings + 8))
         pkStrings->SetSize(uiIndex + *(unsigned short*)((char*)pkStrings + 0xe));
@@ -166,7 +173,7 @@ NiTriShape* __fastcall NiTriShape_ctor(NiTriShape* self, void*, NiTriBasedGeomDa
 extern void __cdecl NiParticleMeshes_CopyMembers();
 
 // @fnv 0x00a744c0
-// src: XBOX_PDB 0x00a744c0
+// src: XBOX_DEBUG_PDB 0x00a744c0
 // pdb: NiTriShape::CopyMembers | NiTriShape.obj | debug, upstream name already matches, high
 // pdb params: pkDest, kCloning
 void __cdecl NiTriShape_CopyMembers()
@@ -176,7 +183,7 @@ void __cdecl NiTriShape_CopyMembers()
 
 void NiLines_RegisterStreamables();
 // @fnv 0x00a74500
-// src: XBOX_PDB 0x00a74500
+// src: XBOX_DEBUG_PDB 0x00a74500
 // pdb: NiParticleMeshes::RegisterStreamables | NiParticleMeshes.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiParticleMeshes_RegisterStreamables()
@@ -186,7 +193,7 @@ void NiParticleMeshes_RegisterStreamables()
 
 void NiLines_IsEqual();
 // @fnv 0x00a74510
-// src: XBOX_PDB 0x00a74510
+// src: XBOX_DEBUG_PDB 0x00a74510
 // pdb: NiParticleMeshes::IsEqual | NiParticleMeshes.obj | debug, upstream name already matches, high
 // pdb params: pkObject
 void NiParticleMeshes_IsEqual()
@@ -197,7 +204,7 @@ void NiParticleMeshes_IsEqual()
 void NiLines_LinkObject(NiStream& kStream);
 
 // @fnv 0x00a98eb0
-// src: XBOX_PDB 0x00a98eb0
+// src: XBOX_DEBUG_PDB 0x00a98eb0
 // pdb: NiParticleMeshes::LinkObject | NiParticleMeshes.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiParticleMeshes_LinkObject(NiStream& kStream)
@@ -208,7 +215,7 @@ void NiParticleMeshes_LinkObject(NiStream& kStream)
 void __cdecl NiLines_SaveBinary();
 
 // @fnv 0x00a71d10
-// src: XBOX_PDB 0x00a71d10
+// src: XBOX_DEBUG_PDB 0x00a71d10
 // pdb: NiParticleMeshes::SaveBinary | NiParticleMeshes.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl NiParticleMeshes_SaveBinary()

@@ -30,91 +30,93 @@ struct RegionPoint
     char Point[8];
 };
 typedef char _sizecheck_TESRegionPoint[sizeof(RegionPoint) == 8 ? 1 : -1];
-struct FUN_0052ce20_shell : public RegionPoint
+struct TESRegionPoint_SetX_Class : public RegionPoint
 {
     void TESRegionPoint_SetX(float);
 };
 
 // @fnv 0x0052ce20
 // src: XBOX_PDB 0x0052ce20
-void FUN_0052ce20_shell::TESRegionPoint_SetX(float afX)
+void TESRegionPoint_SetX_Class::TESRegionPoint_SetX(float afX)
 {
     *(float*)this = afX;
 }
 
-struct FUN_004f5600_shell
+struct ConstructRegionObjectBase_Class
 {
     int m_vftable;
-    FUN_004f5600_shell();
+    ConstructRegionObjectBase_Class();
 };
 
-extern int DAT_01023ee4;
+extern int TESRegionObjectBase_vtable;
 
 // @fnv 0x004f5600
-FUN_004f5600_shell::FUN_004f5600_shell()
+// src: GUESS 0x004f5600 (confidence: high)
+ConstructRegionObjectBase_Class::ConstructRegionObjectBase_Class()
 {
-    m_vftable = (int)&DAT_01023ee4;
+    m_vftable = (int)&TESRegionObjectBase_vtable;
 }
 
-extern int DAT_01023ec4;
+extern int TESRegionGrassObject_vtable;
 
-struct FUN_004f5920_shell
+struct ConstructRegionGrassObject_Class_004f5920
 {
-    void SetVirtualTable_004f5920();
+    void ConstructRegionGrassObject();
 };
 
 // @fnv 0x004f5920
-// src: GUESS 0x004f5920 (confidence: low)
-void FUN_004f5920_shell::SetVirtualTable_004f5920()
+// src: GUESS 0x004f5920 (confidence: medium)
+void ConstructRegionGrassObject_Class_004f5920::ConstructRegionGrassObject()
 {
-    *reinterpret_cast<int**>(this) = &DAT_01023ec4;
+    *reinterpret_cast<int**>(this) = &TESRegionGrassObject_vtable;
 }
 
-namespace fnv_004f55d0 {
-struct FUN_004f5920_shell
+namespace fnv_ScalarDeletingDestructor {
+struct ConstructRegionGrassObject_Class_004f5920
 {
-    void SetVirtualTable_004f5920();
+    void ConstructRegionGrassObject();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_004f55d0_shell
+struct ScalarDeletingDestructor_Class
 {
-    void* FUN_004f55d0(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_004f5920 on this, frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls ConstructRegionGrassObject on this, frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x004f55d0
+// src: EXE 0x004f55d0
 // pdb: TESRegionGrassObject::`scalar deleting destructor' | TESRegionGrassObject.obj | retail, vtable slot, high
-void* FUN_004f55d0_shell::FUN_004f55d0(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_004f5920_shell*)this)->SetVirtualTable_004f5920();
+    ((ConstructRegionGrassObject_Class_004f5920*)this)->ConstructRegionGrassObject();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_004f55d0
+}  // namespace fnv_ScalarDeletingDestructor
 
-struct FUN_004f5590
+struct ConstructRegionGrassObject_Class
 {
     int first;
     int second;
     int third;
-    FUN_004f5590(int a, int b);
+    ConstructRegionGrassObject_Class(int a, int b);
 };
-struct FUN_004f5940_factory
+struct TESRegionGrassObject_factory
 {
     virtual void v0();
     virtual int GetFirst();
     virtual void v2();
     virtual int GetSecond();
-    FUN_004f5590* TESRegionGrassObject_Copy(FUN_004f5590* apCopyInto);
+    ConstructRegionGrassObject_Class* TESRegionGrassObject_Copy(ConstructRegionGrassObject_Class* apCopyInto);
 };
 // @fnv 0x004f5940
-// src: XBOX_PDB 0x004f5940
+// src: XBOX_RETAIL_PDB 0x004f5940
 // pdb: TESRegionGrassObject::Copy | TESRegionGrassObject.obj | retail, upstream name already matches, high
 // pdb params: apCopyInto
 // pdb locals: pcopy
-FUN_004f5590* FUN_004f5940_factory::TESRegionGrassObject_Copy(FUN_004f5590* apCopyInto)
+ConstructRegionGrassObject_Class* TESRegionGrassObject_factory::TESRegionGrassObject_Copy(ConstructRegionGrassObject_Class* apCopyInto)
 {
-    FUN_004f5590* result = apCopyInto != 0 ? apCopyInto : new FUN_004f5590(GetFirst(), GetSecond());
+    ConstructRegionGrassObject_Class* result = apCopyInto != 0 ? apCopyInto : new ConstructRegionGrassObject_Class(GetFirst(), GetSecond());
     return result;
 }
 
@@ -303,6 +305,7 @@ struct PlcPlacer
 };
 
 // @fnv 0x004f59f0
+// src: XBOX_RETAIL_PDB 0x004f59f0
 // pdb: TESRegionGrassObject::GetGenerateChance | TESRegionGrassObject.obj | retail, vtable slot, high
 // pdb params: arWorldLoc, apWorldSpace, abRegionTest
 // pdb locals: pcell, fchance, pgrass, locAsPt, ptexTest, fwaterdist, flandheight, fwaterheight, fdist, normal, facenormal, fangle
@@ -503,17 +506,18 @@ struct GrassIds
     unsigned int object;
     unsigned int parent;
 };
-struct FUN_004f5620 : BaseGrass
+struct TESRegionGrassObject_View : BaseGrass
 {
     RegionForm* object;
     RegionForm* parent;
-    FUN_004f5620(GrassIds* apObjectData);
+    TESRegionGrassObject_View(GrassIds* apObjectData);
 };
 // Resolves the object and parent form IDs from GrassIds, validates their types, and assigns them to the object and parent fields with warnings on mismatch.
 // @fnv 0x004f5620
+// src: XBOX_RETAIL_PDB 0x004f5620
 // pdb: TESRegionGrassObject::TESRegionGrassObject | TESRegionGrassObject.obj | retail, string-set bridge, high
 // pdb params: apObject, apParent
-FUN_004f5620::FUN_004f5620(GrassIds* apObjectData)
+TESRegionGrassObject_View::TESRegionGrassObject_View(GrassIds* apObjectData)
 {
     RegionForm* texture;
     RegionForm* grass;

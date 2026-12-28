@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define GetReputationName GetReputationName_fnv_00616710
+#define GetReputationName TESReputation_GetReputationTitle
 
 #include "../../../../include/SettingT.h"
 #include "../../../../include/BSSimpleArray.h"
@@ -87,9 +87,9 @@ public:
     void ListBox_enum_ActorValue_Index_UpdateHighlightBoxPos();
     void ListBox_enum_MiscStatManager_MiscStatID_UpdateHighlightBoxPos();
     void ListBox_ItemChange_ScrollToHighlight();
-    void UpdateHighlightTraits_007a73e0();
+    void ListBox_TESObjectREFR_UpdateHighlightBoxPos();
     __declspec(dllexport) void UpdateHighlight();
-    void UpdateState_0072c2b0();
+    void UpdateHighlightBoxPos();
 };
 // HighlightTile_mapmenu: local type (was include/HighlightTile.h, which had no evidence of one real class); its methods are 0x00700320 Tile::Set, 0x0071aa60 Tile::SetSpeechChallengeFailure, 0x0071aa80 Tile::ShouldPaintRed, 0x00a00f30 Tile::GetValue
 // HighlightValue_mapmenu: local type (was include/HighlightValue.h, which had no evidence of one real class); its methods are 0x00a09130 Tile::Value::AddRefValueAction, 0x00a09410 Tile::Value::SetFloat
@@ -107,14 +107,14 @@ class HighlightTile_mapmenu
 {
 public:
     HighlightTile_mapmenu* Tile_GetChildByName(const char* name);
-    void SetSpeechChallengeFailure_0071aa60(bool value);
+    void SetEnabled_0071aa60(bool value);
     void Tile_SetChangeFlag(int flags);
     bool GetSpeechChallengeFailure();
-    float FUN_00a011b0(int trait);
+    float GetFloat_00a011b0(int trait);
     void Tile_Set(int trait, float value, bool propagate);
     void SetTraitAndReset(int trait, float value);
     HighlightValue_mapmenu* Tile_GetValue(int property);
-    bool FUN_0071aa80();
+    bool GetSpeechChallengeFailure_0071aa80();
     HighlightTile_mapmenu* GetValue(int trait);
     void Link(int trait, HighlightTile_mapmenu* tile, int sourceTrait);
     void Update(int trait);
@@ -217,7 +217,7 @@ class Conversation
 
 template <> void ListBox<TESQuest*>::ClearSelection(bool);
 
-extern const double DAT_01074f68, DAT_010301a8;
+extern const double kDouble_850, kUnreferencedDouble;
 void MapMenu_RenderLocalMapGrid(bool);
 // pdb: class Calendar, size 0x1c (here 0x1), 7 members
 class Calendar
@@ -234,22 +234,22 @@ struct SystemLocaleState
 extern SystemLocaleState gSystemLocaleState;
 extern Calendar g_calendar;
 int BSstrcmp(const char*, const char*);
-extern SettingT_GameSettingCollection_ DAT_011d1da8, DAT_011d3f64, DAT_011d45f4, DAT_011d3414, DAT_011d2f10,
-    DAT_011d3180, DAT_011d4cfc, DAT_011d27a8, DAT_011d3798, DAT_011d3210, DAT_011d21e4;
-extern int DAT_011da354, DAT_011da358, DAT_011da350, DAT_011da34c, DAT_011da35c;
-extern MapMenu* DAT_011da368;
+extern SettingT_GameSettingCollection_ sTravel, sMakeActiveQuest, sPlayAudio, sTune, sStopAudio,
+    sPlaceMarker, sShowLocation, sShowAllNotes, sShowActiveNotes, sNextChallenge, sData;
+extern int g_iMapTitleTrait, g_iMapValueTrait, g_iMapXTrait, g_iMapYTrait, g_iMapMagnificationTrait;
+extern MapMenu* g_pkMenu79B_011da368;
 extern PlayerCharacter* g_thePlayer;
 extern TimeGlobal g_timeGlobal;
 extern OSGlobals* g_osGlobals;
-extern bool DAT_011da36c, DAT_011da36d, DAT_011da36f, DAT_011da408;
-extern signed char DAT_011da36e;
-extern unsigned int DAT_011da40c;
-extern int DAT_011da344, DAT_011da348, DAT_011da360;
-extern SettingT<INISettingCollection> DAT_011da3b8;
-extern SettingT_GameSettingCollection_ DAT_011d47bc, DAT_011d4438, DAT_011d4960, DAT_011d33a8, DAT_011d4f54,
-    DAT_011d3a2c, DAT_011d34f8, DAT_011d3684, DAT_011d4a38, DAT_011d48e8, DAT_011db458, DAT_011db37c;
-extern SettingT_GameSettingCollection_* DAT_011a03e4[3];
-extern SettingT_GameSettingCollection_ DAT_011d38ac, DAT_011d204c, DAT_011d5020, DAT_011d28a4, DAT_011d4aec;
+extern bool g_bWorldMapNeedsRebuild, g_bShowChallengeList, g_bMapDialogPending, g_bMapDialogPromptShown;
+extern signed char g_cMapTabMode;
+extern unsigned int g_uiMapDialogPauseTime;
+extern int g_iB79B820ValueTrait_011da344, g_iMapSelectedTrait, g_iMapCurrentTabTrait;
+extern SettingT<INISettingCollection> bRenderLocalMapContinually;
+extern SettingT_GameSettingCollection_ fNoteGreyOutTime, sMoveMarkerQuestion_011d4438, sMoveMarker_011d4960, sRemoveMarker_011d33a8, sLeaveMarker_011d4f54,
+    sSetMarkerQuestion_011d3a2c, sYes_011d34f8, sNo_011d3684, sTravelQuestion_011d4a38, sNoFastTravelUndiscovered_011d48e8, fMiniBurstDuration_011db458, fMiniBurstIntensity_011db37c;
+extern SettingT_GameSettingCollection_* g_apMapTabModeSettings[3];
+extern SettingT_GameSettingCollection_ sLocalMapTabText, sWorldMapTabText, sQuestsTabText, sMiscTabText, sCommsTabText_011d4aec;
 int MapMenu_GetClassStatic();
 InterfaceManager* InterfaceManager_GetSingleton();
 bool InterfaceManager_Has360Controller();
@@ -288,13 +288,13 @@ void TileImage::SetSourceTexture(NiAVObject* apTexture)
 // pdb: MapMenu::SetPlayerMarker | MapMenu.obj | debug, object-file run extension, low
 void MapMenu::SetMapPositionToPlayer()
 {
-    if (DAT_011da368 && g_thePlayer->QPlayerMapMarker())
+    if (g_pkMenu79B_011da368 && g_thePlayer->QPlayerMapMarker())
     {
         TESObjectREFR* ref = g_thePlayer->QPlayerMapMarker();
-        DAT_011da368->PlayerMarkerPos = *static_cast<const TESObjectREFR*>(ref)->GetPos();
-        DAT_011da368->PlayerMarkerSpace = g_thePlayer->QPlayerMapMarker()->GetParentWorldSpace();
-        if (!DAT_011da368->PlayerMarkerSpace)
-            DAT_011da368->PlayerMarkerSpace = g_thePlayer->QPlayerMapMarker()->GetParentCell();
+        g_pkMenu79B_011da368->PlayerMarkerPos = *static_cast<const TESObjectREFR*>(ref)->GetPos();
+        g_pkMenu79B_011da368->PlayerMarkerSpace = g_thePlayer->QPlayerMapMarker()->GetParentWorldSpace();
+        if (!g_pkMenu79B_011da368->PlayerMarkerSpace)
+            g_pkMenu79B_011da368->PlayerMarkerSpace = g_thePlayer->QPlayerMapMarker()->GetParentCell();
     }
 }
 
@@ -303,16 +303,16 @@ void MapMenu::SetMapPositionToPlayer()
 // pdb: MapMenu::ClearAudioLogSubtites | MapMenu.obj | retail, object-file run extension, high
 void MapMenu::ClearAudioLogSubtites()
 {
-    if (DAT_011da368)
+    if (g_pkMenu79B_011da368)
     {
-        if (DAT_011da368->m_pkActiveSoundList && reinterpret_cast<BSSoundHandle&>(DAT_011da368->m_pkActiveSoundList->GetItem()).IsPlaying())
-            reinterpret_cast<BSSoundHandle&>(DAT_011da368->m_pkActiveSoundList->GetItem()).Stop();
-        DAT_011da368->m_kSoundList.RemoveAll();
-        DAT_011da368->SubtitlesToShow.Clear(true);
-        DAT_011da368->m_pkActiveSoundList = 0;
-        DAT_011da368->fSoundDurationMillis = 0.0f;
-        DAT_011da368->iSoundPlayStartTime = 0;
-        DAT_011da368->bSoundsLoading = false;
+        if (g_pkMenu79B_011da368->m_pkActiveSoundList && reinterpret_cast<BSSoundHandle&>(g_pkMenu79B_011da368->m_pkActiveSoundList->GetItem()).IsPlaying())
+            reinterpret_cast<BSSoundHandle&>(g_pkMenu79B_011da368->m_pkActiveSoundList->GetItem()).Stop();
+        g_pkMenu79B_011da368->m_kSoundList.RemoveAll();
+        g_pkMenu79B_011da368->SubtitlesToShow.Clear(true);
+        g_pkMenu79B_011da368->m_pkActiveSoundList = 0;
+        g_pkMenu79B_011da368->fSoundDurationMillis = 0.0f;
+        g_pkMenu79B_011da368->iSoundPlayStartTime = 0;
+        g_pkMenu79B_011da368->bSoundsLoading = false;
     }
 }
 
@@ -321,31 +321,32 @@ void MapMenu::ClearAudioLogSubtites()
 // pdb note: debug build links it to MapMenu::ClearWorldMapTexture
 void MapMenu::OpenMap()
 {
-    if (MapInterface::GetSelectedTargetIndex(MapInterface::Map) && DAT_011da368->iCurrentPage == 33)
+    if (MapInterface::GetSelectedTargetIndex(MapInterface::Map) && g_pkMenu79B_011da368->iCurrentPage == 33)
         return;
-    if (DAT_011da368)
+    if (g_pkMenu79B_011da368)
     {
         NiAVObject* node =
-            DAT_011da368->m_pTiles[4]->GetModel_0056c7f0() ? DAT_011da368->m_pTiles[4]->GetModel_0056c7f0()->NiNode_GetAtChecked(0) : 0;
+            g_pkMenu79B_011da368->m_pTiles[4]->GetNode_0056c7f0() ? g_pkMenu79B_011da368->m_pTiles[4]->GetNode_0056c7f0()->NiNode_GetAtChecked(0) : 0;
         TileShaderProperty* property =
             node ? reinterpret_cast<TileShaderProperty*>(node->GetProperty(NiShadeProperty_GetType())) : 0;
         if (property && property->BGSCameraShot_GetLocationNode())
         {
             property->SetTextureImage(0);
-            DAT_011da368->m_pTiles[4]->Set(0xfcc, "", true);
-            DAT_011da36c = true;
+            g_pkMenu79B_011da368->m_pTiles[4]->Set(0xfcc, "", true);
+            g_bWorldMapNeedsRebuild = true;
         }
     }
 }
 
 // @fnv 0x007a1490
+// src: XBOX_RETAIL_PDB 0x007a1490
 // pdb: MapMenu::ClearMapMemory | MapMenu.obj | retail, call graph (shared callers), high
 // pdb locals: pavObj, ptsp, pnode, a, pobj
 void MapMenu::UpdateMapPosition()
 {
-    if (DAT_011da368)
+    if (g_pkMenu79B_011da368)
     {
-        NiNode* localNode = DAT_011da368->m_pTiles[2]->GetModel_0056c7f0();
+        NiNode* localNode = g_pkMenu79B_011da368->m_pTiles[2]->GetNode_0056c7f0();
         if (!localNode)
             return;
         for (unsigned int i = 0; i < GetMapNodeChildCount(localNode); ++i)
@@ -354,44 +355,45 @@ void MapMenu::UpdateMapPosition()
             if (child)
                 localNode->RemoveObject(child);
         }
-        DAT_011da368->m_pTiles[2]->ResetImage();
-        DAT_011da368->m_pTiles[2]->Set(0xfa3, 0);
-        DAT_011da368->m_pTiles[3]->Set(0xfa3, 0);
-        DAT_011da368->m_pTiles[3]->UpdateTrait(0xff5);
-        DAT_011da368->LocalMapMarkerList.RemoveAll();
-        DAT_011da368->m_pTiles[4]->ResetImage();
-        DAT_011da368->m_pTiles[5]->UpdateTrait(0xff5);
-        DAT_011da368->WorldMapMarkerList.RemoveAll();
-        DAT_011da368->debugWaypoints.Clear(true);
-        DAT_011da368->uiNextLocalMapGrid = 0;
-        DAT_011da368->pMapTile = 0;
-        NiAVObject* node = DAT_011da368->m_pTiles[16]->GetModel_0056c7f0()
-                               ? DAT_011da368->m_pTiles[16]->GetModel_0056c7f0()->NiNode_GetAtChecked(0)
+        g_pkMenu79B_011da368->m_pTiles[2]->ResetImage();
+        g_pkMenu79B_011da368->m_pTiles[2]->Set(0xfa3, 0);
+        g_pkMenu79B_011da368->m_pTiles[3]->Set(0xfa3, 0);
+        g_pkMenu79B_011da368->m_pTiles[3]->UpdateTrait(0xff5);
+        g_pkMenu79B_011da368->LocalMapMarkerList.RemoveAll();
+        g_pkMenu79B_011da368->m_pTiles[4]->ResetImage();
+        g_pkMenu79B_011da368->m_pTiles[5]->UpdateTrait(0xff5);
+        g_pkMenu79B_011da368->WorldMapMarkerList.RemoveAll();
+        g_pkMenu79B_011da368->debugWaypoints.Clear(true);
+        g_pkMenu79B_011da368->uiNextLocalMapGrid = 0;
+        g_pkMenu79B_011da368->pMapTile = 0;
+        NiAVObject* node = g_pkMenu79B_011da368->m_pTiles[16]->GetNode_0056c7f0()
+                               ? g_pkMenu79B_011da368->m_pTiles[16]->GetNode_0056c7f0()->NiNode_GetAtChecked(0)
                                : 0;
         TileShaderProperty* property =
             node ? reinterpret_cast<TileShaderProperty*>(node->GetProperty(NiShadeProperty_GetType())) : 0;
         if (property && property->BGSCameraShot_GetLocationNode())
         {
             property->SetTextureImage(0);
-            DAT_011da368->m_pTiles[16]->Set(0xfcc, "", true);
+            g_pkMenu79B_011da368->m_pTiles[16]->Set(0xfcc, "", true);
         }
-        DAT_011da368->ResetWaveform();
+        g_pkMenu79B_011da368->ResetWaveform();
     }
 }
 
 // Initializes the MapMenu by caching tile IDs for its UI elements and resetting its member fields to default values.
 // @fnv 0x00796740
+// src: XBOX_RETAIL_PDB 0x00796740
 // pdb: MapMenu::MapMenu | MapMenu.obj | retail, upstream name already matches, high
 MapMenu::MapMenu()
 {
-    DAT_011da354 = Tile::GetTraitID("_Title");
-    DAT_011da358 = Tile::GetTraitID("_Value");
-    DAT_011da360 = Tile::GetTraitID("_CurrentTab");
-    DAT_011da348 = Tile::GetTraitID("_selected");
-    DAT_011da344 = Tile::GetTraitID("_TextAlpha");
-    DAT_011da350 = Tile::GetTraitID("_x");
-    DAT_011da34c = Tile::GetTraitID("_y");
-    DAT_011da35c = Tile::GetTraitID("_Magnification");
+    g_iMapTitleTrait = Tile::GetTraitID("_Title");
+    g_iMapValueTrait = Tile::GetTraitID("_Value");
+    g_iMapCurrentTabTrait = Tile::GetTraitID("_CurrentTab");
+    g_iMapSelectedTrait = Tile::GetTraitID("_selected");
+    g_iB79B820ValueTrait_011da344 = Tile::GetTraitID("_TextAlpha");
+    g_iMapXTrait = Tile::GetTraitID("_x");
+    g_iMapYTrait = Tile::GetTraitID("_y");
+    g_iMapMagnificationTrait = Tile::GetTraitID("_Magnification");
     fWaveformAnimationStartTime = 0.0f;
     bShowingAllNotes = true;
     m_pkActiveSoundList = 0;
@@ -439,7 +441,7 @@ TESObjectREFR* PlayerCharacter::QPlayerMapMarker()
 
 // Clears the float at offset 0x88 and sets the tile at offset 0x68 to value 0xfa3 with 0.
 // @fnv 0x0079c090
-// src: XBOX_PDB 0x0079c090
+// src: XBOX_DEBUG_PDB 0x0079c090
 // pdb: MapMenu::ResetWaveform | MapMenu.obj | debug, upstream name already matches, high
 void MapMenu::ResetWaveform()
 {
@@ -447,53 +449,53 @@ void MapMenu::ResetWaveform()
     (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(this) + 0x68))->Set(0xfa3, 0);
 }
 
-// If DAT_011da368 is set, calls Set on the Tile at offset 0x30 with DAT_011da35c and afMagnification.
+// If g_pkMenu79B_011da368 is set, calls Set on the Tile at offset 0x30 with g_iMapMagnificationTrait and afMagnification.
 // @fnv 0x007a1820
-// src: COMMUNITY 0x007a1820
+// src: XBOX_DEBUG_PDB 0x007a1820
 // pdb: MapMenu::SetLocalMapMagnification | MapMenu.obj | debug, upstream name already matches, high
 // pdb params: afMagnification
 void __cdecl MapMenu_SetLocalMapMagnification(float afMagnification)
 {
-    if (DAT_011da368)
+    if (g_pkMenu79B_011da368)
     {
-        (*(Tile**)((char*)DAT_011da368 + 0x30))->Set(DAT_011da35c, afMagnification, true);
+        (*(Tile**)((char*)g_pkMenu79B_011da368 + 0x30))->Set(g_iMapMagnificationTrait, afMagnification, true);
     }
 }
 
-// If DAT_011da368 is set, calls Set on the Tile at offset 0x38 with DAT_011da35c and afMagnification.
+// If g_pkMenu79B_011da368 is set, calls Set on the Tile at offset 0x38 with g_iMapMagnificationTrait and afMagnification.
 // @fnv 0x007a1850
-// src: COMMUNITY 0x007a1850
+// src: XBOX_DEBUG_PDB 0x007a1850
 // pdb: MapMenu::SetWorldMapMagnification | MapMenu.obj | debug, upstream name already matches, high
 // pdb params: afMagnification
 void __cdecl MapMenu_SetWorldMapMagnification(float afMagnification)
 {
-    if (DAT_011da368)
+    if (g_pkMenu79B_011da368)
     {
-        (*(Tile**)((char*)DAT_011da368 + 0x38))->Set(DAT_011da35c, afMagnification, true);
+        (*(Tile**)((char*)g_pkMenu79B_011da368 + 0x38))->Set(g_iMapMagnificationTrait, afMagnification, true);
     }
 }
 
-extern int DAT_01075530;
+extern int BSSimpleArray_V_BSStringT_D_vtable;
 
-struct Dummy_007a1a70
+struct BSSimpleArray_BSStringT_char_1024_BSSimpleArray_Dummy
 {
     void* vtable;
-    void UpdateState_007a63f0(int, int);
+    void AllocateArrayStorage(int, int);
 };
 
-// Sets the object's vtable to DAT_01075530 and calls FUN_007a63f0 with 0, 0, returning the object.
+// Sets the object's vtable to BSSimpleArray_V_BSStringT_D_vtable and calls AllocateArrayStorage with 0, 0, returning the object.
 // @fnv 0x007a1a70
 // src: EXE 0x007a1a70
 // pdb: BSSimpleArray<BSStringT<char>,1024>::BSSimpleArray<BSStringT<char>,1024> | MapMenu.obj | debug, object-file run extension, low
-Dummy_007a1a70* __fastcall BSSimpleArray_BSStringT_char_1024_BSSimpleArray(Dummy_007a1a70* pThis)
+BSSimpleArray_BSStringT_char_1024_BSSimpleArray_Dummy* __fastcall BSSimpleArray_BSStringT_char_1024_BSSimpleArray(BSSimpleArray_BSStringT_char_1024_BSSimpleArray_Dummy* pThis)
 {
-    pThis->vtable = &DAT_01075530;
-    pThis->UpdateState_007a63f0(0, 0);
+    pThis->vtable = &BSSimpleArray_V_BSStringT_D_vtable;
+    pThis->AllocateArrayStorage(0, 0);
     return pThis;
 }
 
 // @fnv 0x009c8640
-// src: XBOX_PDB 0x009c8640
+// src: XBOX_DEBUG_PDB 0x009c8640
 // pdb: BGSCameraShot::GetLocationNode | DebugTextVATS.obj | debug, upstream name already matches, high
 NiTexture* TileShaderProperty::BGSCameraShot_GetLocationNode()
 {
@@ -518,6 +520,7 @@ extern double _gModifierZero;
 
 // Updates the map menu: toggles the playing item, handles map input modes, moves the highlight, marks notes read, and refreshes the menu.
 // @fnv 0x0079a130
+// src: XBOX_RETAIL_PDB 0x0079a130
 // pdb: MapMenu::DoIdle | MapMenu.obj | retail, vtable slot, high
 // pdb locals: i, fhighlightX, fhighlightY, pcurrNote, pcurrTile
 void MapMenu::UpdateDialog()
@@ -532,16 +535,16 @@ void MapMenu::UpdateDialog()
         reinterpret_cast<BSSoundHandle&>(m_pkActiveSoundList->GetItem()).IsPlaying())
     {
         reinterpret_cast<BSSoundHandle&>(m_pkActiveSoundList->GetItem()).Pause();
-        DAT_011da36f = true;
-        DAT_011da40c = g_timeGlobal.GetTimeStamp();
+        g_bMapDialogPending = true;
+        g_uiMapDialogPauseTime = g_timeGlobal.GetTimeStamp();
     }
     else if (!MapInterface::GetSelectedTargetIndex((MapInterface::enumMenus)0x3f5) &&
              !MapInterface::GetSelectedTargetIndex((MapInterface::enumMenus)0x3e9) && m_pkActiveSoundList &&
-             DAT_011da36f)
+             g_bMapDialogPending)
     {
         reinterpret_cast<BSSoundHandle&>(m_pkActiveSoundList->GetItem()).Play(false);
-        DAT_011da36f = false;
-        iSoundPlayStartTime += g_timeGlobal.GetTimeStamp() - DAT_011da40c;
+        g_bMapDialogPending = false;
+        iSoundPlayStartTime += g_timeGlobal.GetTimeStamp() - g_uiMapDialogPauseTime;
     }
 
     if (!MapInterface::GetPipboyManagerInstance()->IsUnk28Set())
@@ -549,12 +552,12 @@ void MapMenu::UpdateDialog()
 
     if (MapInterface::GetSelectedTargetIndex(MapInterface::Map))
     {
-        switch (DAT_011da368->iCurrentPage)
+        switch (g_pkMenu79B_011da368->iCurrentPage)
         {
         case 0x20:
-            if (DAT_011da3b8.Bool()[0] && MapInterface::GetPipboyManagerInstance()->GetByteAtOffsetB9())
+            if (bRenderLocalMapContinually.Bool()[0] && MapInterface::GetPipboyManagerInstance()->GetByteAtOffsetB9())
             {
-                DAT_011da368->uiNextLocalMapGrid = 0;
+                g_pkMenu79B_011da368->uiNextLocalMapGrid = 0;
                 for (i = 0; i < 25; i++)
                     MapMenu_RenderLocalMapGrid(false);
             }
@@ -564,7 +567,7 @@ void MapMenu::UpdateDialog()
                 fhighlightX = InterfaceManager_GetSingleton()->InterfaceManager_GetPipboyMouseX() - ((A7d*)m_pTiles[6]->GetParent())->GetTotalFloat();
                 fhighlightY =
                     InterfaceManager_GetSingleton()->GetScaledValue() - ((C7d*)m_pTiles[6]->GetParent())->GetAccumulatedFloat();
-                if (fhighlightX < _gModifierZero || fhighlightY < _gModifierZero || fhighlightX > DAT_01074f68 ||
+                if (fhighlightX < _gModifierZero || fhighlightY < _gModifierZero || fhighlightX > kDouble_850 ||
                     fhighlightY > 500.0)
                 {
                     InterfaceManager_GetSingleton()->GetParent()->Set(0xfa9, 255.0f, true);
@@ -586,7 +589,7 @@ void MapMenu::UpdateDialog()
         case 0x23:
             if (uiNoteEnterStartTime)
             {
-                if (g_timeGlobal.GetTimeStamp() - uiNoteEnterStartTime >= DAT_011d47bc.Float()->f * 1000.0)
+                if (g_timeGlobal.GetTimeStamp() - uiNoteEnterStartTime >= fNoteGreyOutTime.Float()->f * 1000.0)
                 {
                     pcurrNote = m_pSelectedNote;
                     pcurrTile = 0;
@@ -595,7 +598,7 @@ void MapMenu::UpdateDialog()
                     pcurrTile = lbNotesList.GetTileForData(pcurrNote);
                     if (pcurrNote && pcurrTile)
                     {
-                        pcurrTile->Set(DAT_011da344, 128.0f, true);
+                        pcurrTile->Set(g_iB79B820ValueTrait_011da344, 128.0f, true);
                         ((NoteReadState*)pcurrNote)->SetRead(true);
                         uiNoteEnterStartTime = 0;
                     }
@@ -609,36 +612,37 @@ void MapMenu::UpdateDialog()
                 ResetWaveform();
             break;
         }
-        DAT_011da408 = false;
+        g_bMapDialogPromptShown = false;
     }
-    else if (!DAT_011da408 && !InterfaceManager_Has360Controller() && iCurrentPage <= 0x21)
+    else if (!g_bMapDialogPromptShown && !InterfaceManager_Has360Controller() && iCurrentPage <= 0x21)
     {
         InterfaceManager_GetSingleton()->GetParent()->Set(0xfa9, 255.0f, true);
-        DAT_011da408 = true;
+        g_bMapDialogPromptShown = true;
     }
 
     if (bSoundsLoading || m_pkActiveSoundList)
         MapMenu_UpdatePlayingSounds(this);
 }
 
-struct FUN_007240c0
+struct ListBoxBase_View
 {
-    FUN_007240c0();
+    ListBoxBase_View();
     virtual void vfn();
 };
 void __cdecl AddToHeadList(void*);
-struct FUN_007a1c90 : public FUN_007240c0, public SL
+struct ConstructListBox_Class : public ListBoxBase_View, public SL
 {
     int f0c, f10, f14, f18;
     short f1c;
     float f20, f24, f28;
     short f2c;
-    FUN_007a1c90();
+    ConstructListBox_Class();
     virtual void vfn();
 };
 // Zeroes the list box fields, clears the selected tile, and calls AddToHeadList on this.
 // @fnv 0x007a1c90
-FUN_007a1c90::FUN_007a1c90()
+// src: GUESS 0x007a1c90 (confidence: medium)
+ConstructListBox_Class::ConstructListBox_Class()
 {
     f14 = 0;
     f10 = 0;
@@ -653,22 +657,22 @@ FUN_007a1c90::FUN_007a1c90()
     AddToHeadList(this);
 }
 
-extern bool DAT_011da36d;
-extern int DAT_011da344;
-extern int DAT_011da348;
-extern int DAT_011da360;
-extern SettingT_GameSettingCollection_* DAT_011a03e4[];
-extern SettingT_GameSettingCollection_ g_011d33a8;
-extern SettingT_GameSettingCollection_ g_011d34f8;
-extern SettingT_GameSettingCollection_ g_011d3684;
-extern SettingT_GameSettingCollection_ g_011d3a2c;
-extern SettingT_GameSettingCollection_ g_011d4438;
-extern SettingT_GameSettingCollection_ g_011d48e8;
-extern SettingT_GameSettingCollection_ g_011d4960;
-extern SettingT_GameSettingCollection_ g_011d4a38;
-extern SettingT_GameSettingCollection_ g_011d4f54;
-extern SettingT_GameSettingCollection_ g_011db37c;
-extern SettingT_GameSettingCollection_ g_011db458;
+extern bool g_bShowChallengeList;
+extern int g_iB79B820ValueTrait_011da344;
+extern int g_iMapSelectedTrait;
+extern int g_iMapCurrentTabTrait;
+extern SettingT_GameSettingCollection_* g_apMapTabModeSettings[];
+extern SettingT_GameSettingCollection_ sRemoveMarker;
+extern SettingT_GameSettingCollection_ sYes;
+extern SettingT_GameSettingCollection_ sNo;
+extern SettingT_GameSettingCollection_ sSetMarkerQuestion;
+extern SettingT_GameSettingCollection_ sMoveMarkerQuestion;
+extern SettingT_GameSettingCollection_ sNoFastTravelUndiscovered;
+extern SettingT_GameSettingCollection_ sMoveMarker;
+extern SettingT_GameSettingCollection_ sTravelQuestion;
+extern SettingT_GameSettingCollection_ sLeaveMarker;
+extern SettingT_GameSettingCollection_ fMiniBurstIntensity;
+extern SettingT_GameSettingCollection_ fMiniBurstDuration;
 extern PlayerCharacter* g_thePlayer;
 int sprintf_s(char*, unsigned int, const char*, ...);
 int _stricmp(const char*, const char*);
@@ -679,33 +683,34 @@ void SetMapMenuTraitUnselected(Tile*, TESObjectREFR*);
 void MapMenu_SetPlayerMarkerCallback();
 void OnPCFastTravel();
 
-struct FUN_0053d280_shell
+struct Divide_Class
 {
-    MapPoint3 ProcessAndReturnValue_0053d280(float) const;
+    MapPoint3 Divide_0053d280_2(float) const;
 };
-struct FUN_0083b9a0_shell
+struct Conversation_View
 {
     void Conversation_FirstItem();
 };
-struct FUN_007a19a0_shell
+struct BSSimpleList_BSSoundHandle_AddTail_Class
 {
     void BSSimpleList_BSSoundHandle_AddTail(const BSSoundHandle&);
 };
-struct FUN_007a1ac0_shell
+struct BSSimpleArray_BSStringT_char_1024_Add_Class_007a1ac0
 {
     void BSSimpleArray_BSStringT_char_1024_Add(BSStringT<char>&);
 };
-struct FUN_007a2e30_shell
+struct ListBox_BGSNote_View
 {
     void ApplyNoteFilter(bool (*)(BGSNote*));
 };
-struct FUN_007a5730_shell
+struct Filter_Class
 {
     void ListBox_TESChallenge_Filter(bool (*)(TESChallenge*));
 };
 
 
 // @fnv 0x00796fd0
+// src: XBOX_RETAIL_PDB 0x00796fd0
 // pdb: MapMenu::DoClick | MapMenu.obj | retail, unique string literal, high
 // pdb params: aiID, apTarget
 // pdb locals: hsndHandle, pnote, bisSoundNote, bnoteMatch, poldSelectedTile, bsoundStopped, pVoiceNoteNPC, pVoiceNoteConvo, pcurrTile, bunselected, ptargetRef, centerPoint, imarkerCt, pcurrMarker, strtemp
@@ -725,7 +730,7 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
         }
         break;
     case 24:
-        if (!DAT_011da36d)
+        if (!g_bShowChallengeList)
         {
             BSSoundHandle hsndHandle;
             BGSNote* pnote = lbNotesList.GetSelectedData(apTarget);
@@ -737,11 +742,11 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
                 bool bsoundStopped = false;
                 poldSelectedTile = lbNotesList.GetTileForData(m_pSelectedNote);
                 if (poldSelectedTile)
-                    poldSelectedTile->Set(DAT_011da348, 0);
+                    poldSelectedTile->Set(g_iMapSelectedTrait, 0);
                 if (!bnoteMatch || (bisSoundNote && !m_pkActiveSoundList))
                 {
                     SelectNote(pnote);
-                    apTarget->Set(DAT_011da348, 1);
+                    apTarget->Set(g_iMapSelectedTrait, 1);
                     m_pSelectedNote = pnote;
                     m_pTiles[13]->Set(0x1004, 1);
                 }
@@ -757,14 +762,14 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
                 }
                 if (bisSoundNote && !pnote->GetUnk7d())
                 {
-                    apTarget->Set(DAT_011da344, 128.0f, true);
+                    apTarget->Set(g_iB79B820ValueTrait_011da344, 128.0f, true);
                     pnote->SetSoundNotePlayed(true);
                 }
                 if (bisSoundNote && (!bnoteMatch || !bsoundStopped))
                 {
                     if (pnote->GetNoteType() == 0 && pnote->GetNoteSound())
                     {
-                        ((FUN_007a19a0_shell*)&m_kSoundList)
+                        ((BSSimpleList_BSSoundHandle_AddTail_Class*)&m_kSoundList)
                             ->BSSimpleList_BSSoundHandle_AddTail(reinterpret_cast<const BSSoundHandle&>(BSAudio::GetSingleton()->GetSoundHandleByFormID(
                                 reinterpret_cast<TESForm*>(pnote->GetNoteSound())->GetFormID(), 0x101)));
                         bSoundsLoading = true;
@@ -776,13 +781,13 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
                         Conversation* pVoiceNoteConvo = 0;
                         pVoiceNoteNPC->ClearReferenceState(reinterpret_cast<TESBoundObject*>(pnote->GetNoteSpeaker()));
                         pVoiceNoteConvo = new Conversation(pVoiceNoteNPC, g_thePlayer, pnote->GetNoteTopic());
-                        ((FUN_0083b9a0_shell*)pVoiceNoteConvo)->Conversation_FirstItem();
+                        ((Conversation_View*)pVoiceNoteConvo)->Conversation_FirstItem();
                         if (pVoiceNoteConvo->GetCurrentItem() &&
                             pVoiceNoteConvo->GetCurrentItem()->SelectDefaultResponseList())
                         {
                             do
                             {
-                                ((FUN_007a1ac0_shell*)&SubtitlesToShow)
+                                ((BSSimpleArray_BSStringT_char_1024_Add_Class_007a1ac0*)&SubtitlesToShow)
                                     ->BSSimpleArray_BSStringT_char_1024_Add(
                                         pVoiceNoteConvo->GetCurrentItem()->GetActiveResponse()->GetDialogueText());
                                 pVoiceNoteConvo->GetCurrentItem()->GetInfo()->RunResultScript(0, pVoiceNoteNPC);
@@ -790,7 +795,7 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
                                     *pVoiceNoteConvo->GetCurrentItem()->GetActiveResponse()->GetVoiceFilePath(), 0x105,
                                     0));
                                 hsndHandle.SetVolume(0.9f);
-                                ((FUN_007a19a0_shell*)&m_kSoundList)->BSSimpleList_BSSoundHandle_AddTail(hsndHandle);
+                                ((BSSimpleList_BSSoundHandle_AddTail_Class*)&m_kSoundList)->BSSimpleList_BSSoundHandle_AddTail(hsndHandle);
                                 pVoiceNoteConvo->GetCurrentItem()->GetInfo()->RunResultScript(1, pVoiceNoteNPC);
                                 bSoundsLoading = true;
                             } while (pVoiceNoteConvo->GetCurrentItem()->NextResponse());
@@ -810,9 +815,9 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
         break;
     case 25: {
         Tile* pcurrTile = lbRadioStationsList.GetHighlightedItem();
-        if (pcurrTile->GetFloat(DAT_011da344) == 255.0)
+        if (pcurrTile->GetFloat(g_iB79B820ValueTrait_011da344) == 255.0)
         {
-            bool bunselected = !pcurrTile->ContainsTrait(DAT_011da348);
+            bool bunselected = !pcurrTile->ContainsTrait(g_iMapSelectedTrait);
             ResetWaveform();
             lbRadioStationsList.Traverse(SetMapMenuTraitUnselected, 0, 0x7fffffff);
             if (FalloutRadio_IsPipboyRadioEnabled())
@@ -821,7 +826,7 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
             {
                 FalloutRadio::SetRadioEnabled(true);
                 FalloutRadio_TunePipboyToStation(lbRadioStationsList.GetSelectedData(), false);
-                pcurrTile->Set(DAT_011da348, 1);
+                pcurrTile->Set(g_iMapSelectedTrait, 1);
             }
             UpdateSelectedQuestMarkers();
         }
@@ -836,19 +841,19 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
         switch (iCurrentPage)
         {
         case 0x23:
-            if (!DAT_011da36d)
+            if (!g_bShowChallengeList)
             {
                 bShowingAllNotes = !bShowingAllNotes;
-                ((FUN_007a2e30_shell*)&lbNotesList)->ApplyNoteFilter(MapMenu_ShouldHideNote);
+                ((ListBox_BGSNote_View*)&lbNotesList)->ApplyNoteFilter(MapMenu_ShouldHideNote);
                 m_pTiles[13]->Set(0xfa3, 0);
                 m_pTiles[12]->Set(Tile::GetTraitID("_ShowingAllNotes"), bShowingAllNotes);
             }
             else
             {
-                if (++DAT_011da36e > 2)
-                    DAT_011da36e = 0;
-                ((FUN_007a5730_shell*)&lbChallengeList)->ListBox_TESChallenge_Filter(MapMenu_ChallengeFilterFunc);
-                m_pTiles[21]->Set(0xfc4, DAT_011a03e4[DAT_011da36e]->String(), true);
+                if (++g_cMapTabMode > 2)
+                    g_cMapTabMode = 0;
+                ((Filter_Class*)&lbChallengeList)->ListBox_TESChallenge_Filter(MapMenu_ChallengeFilterFunc);
+                m_pTiles[21]->Set(0xfc4, g_apMapTabModeSettings[g_cMapTabMode]->String(), true);
                 m_pTiles[20]->Set(0xfa3, 0);
                 m_pTiles[13]->Set(0xfa3, 0);
             }
@@ -874,14 +879,14 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
                 {
                     PlayerMarkerSpace = pMapSpace;
                     reinterpret_cast<MapPoint3&>(PlayerMarkerPos) = MapToWorldCoord(
-                        ((const FUN_0053d280_shell*)&reinterpret_cast<MapPoint3&>(PlayerMarkerPos))->ProcessAndReturnValue_0053d280(pMapTile->GetFloat(0xfb1)),
+                        ((const Divide_Class*)&reinterpret_cast<MapPoint3&>(PlayerMarkerPos))->Divide_0053d280_2(pMapTile->GetFloat(0xfb1)),
                         PlayerMarkerSpace->GetFormType() == ENUM_FORM_ID_WRLD_ID ? (TESWorldSpace*)PlayerMarkerSpace : 0);
                     reinterpret_cast<MapPoint3&>(PlayerMarkerPos) = reinterpret_cast<MapPoint3&>(PlayerMarkerPos);
                 }
                 else
                 {
                     reinterpret_cast<MapPoint3&>(PlayerMarkerPos) = MapToWorldCoord(
-                        ((const FUN_0053d280_shell*)&reinterpret_cast<MapPoint3&>(PlayerMarkerPos))->ProcessAndReturnValue_0053d280(pMapTile->GetFloat(0xfb1)),
+                        ((const Divide_Class*)&reinterpret_cast<MapPoint3&>(PlayerMarkerPos))->Divide_0053d280_2(pMapTile->GetFloat(0xfb1)),
                         0);
                     PlayerMarkerSpace = CalculatePlayerMarkerSpace(reinterpret_cast<MapPoint3&>(PlayerMarkerPos));
                     if (PlayerMarkerSpace)
@@ -892,11 +897,11 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
                 m_pTiles[6]->Set(0xfa3, 0);
                 BSAudio::GetSingleton()->GetSoundHandleByEditorID("UIPopUpMapMarkerAdded ", 0x121).Play(false);
                 if (g_thePlayer->QPlayerMapMarker())
-                    MapInterface::ShowButtonDialog(g_011d4438.String(), 0, 0, MapMenu_SetPlayerMarkerCallback, 0, 0x17, 0.0f, 0.0f,
-                                                g_011d4960.String(), g_011d33a8.String(), g_011d4f54.String(), 0);
+                    MapInterface::ShowButtonDialog(sMoveMarkerQuestion.String(), 0, 0, MapMenu_SetPlayerMarkerCallback, 0, 0x17, 0.0f, 0.0f,
+                                                sMoveMarker.String(), sRemoveMarker.String(), sLeaveMarker.String(), 0);
                 else
-                    MapInterface::ShowButtonDialog(g_011d3a2c.String(), 0, 0, MapMenu_SetPlayerMarkerCallback, 3, 0x17, 0.0f, 0.0f,
-                                                g_011d34f8.String(), g_011d3684.String(), 0);
+                    MapInterface::ShowButtonDialog(sSetMarkerQuestion.String(), 0, 0, MapMenu_SetPlayerMarkerCallback, 3, 0x17, 0.0f, 0.0f,
+                                                sYes.String(), sNo.String(), 0);
             }
             break;
         case 0x22:
@@ -940,11 +945,11 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
             {
                 char strtemp[256];
                 HandleMouseoverTileAlt(aiID, apTarget);
-                sprintf_s(strtemp, 256, "%s %s?", g_011d4a38.String(),
+                sprintf_s(strtemp, 256, "%s %s?", sTravelQuestion.String(),
                           pFastTravelMarker->GetMapMarkerData()->GetMapLabel());
                 m_pTiles[6]->Set(0xfa3, 0);
-                MapInterface::ShowButtonDialog(strtemp, 0, 0, OnPCFastTravel, 0, 0x17, 0.0f, 0.0f, g_011d34f8.String(),
-                                            g_011d3684.String(), 0);
+                MapInterface::ShowButtonDialog(strtemp, 0, 0, OnPCFastTravel, 0, 0x17, 0.0f, 0.0f, sYes.String(),
+                                            sNo.String(), 0);
             }
             else
             {
@@ -954,7 +959,7 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
         else if (iCurrentPage == 0x21 && !m_pTiles[11]->ContainsTrait(0xfaf) &&
                  _stricmp(apTarget->GetString(GetTileValueID("_LocationName", -1)), "Companion"))
         {
-            MapInterface::ShowMessage(g_011d48e8.String(), 2, 0, 0, 2.0f, false);
+            MapInterface::ShowMessage(sNoFastTravelUndiscovered.String(), 2, 0, 0, 2.0f, false);
         }
         break;
     case 2:
@@ -967,11 +972,11 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
     case 34:
     case 35:
     case 36:
-        m_pTiles[17]->Set(DAT_011da360, aiID - 0x20);
+        m_pTiles[17]->Set(g_iMapCurrentTabTrait, aiID - 0x20);
         iCurrentPage = aiID;
         ((MapInterface*)InterfaceManager_GetSingleton())
             ->GetPipboyManager()
-            ->TriggerBurst(g_011db458.Float()->f, g_011db37c.Float()->f, 0.5f);
+            ->TriggerBurst(fMiniBurstDuration.Float()->f, fMiniBurstIntensity.Float()->f, 0.5f);
         if (!Interface_Has360Controller() && aiID != 0x20 && aiID != 0x21)
             InterfaceManager_GetSingleton()->GetParent()->Set(0xfa9, 255.0f, true);
         m_pTiles[13]->Set(0xfa3, 0);
@@ -983,66 +988,67 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
     }
 }
 
-extern bool DAT_011dd434;
+extern bool g_bRadioEnabled;
 
 // @fnv 0x00798440
 // src: XBOX_PDB 0x00798440
 bool FalloutRadio_IsPipboyRadioEnabled()
 {
-    return DAT_011dd434;
+    return g_bRadioEnabled;
 }
 
-extern MapMenu* DAT_011da368;
+extern MapMenu* g_pkMenu79B_011da368;
 
 // If the global MapMenu exists and its field at offset 0x90 equals a1, resets that field to 0.
 // @fnv 0x0079b430
 // src: COMMUNITY 0x0079b430
 void __cdecl MapMenu_ResetCurrentNoteIfEqualTo(int aiValue)
 {
-    if (DAT_011da368 && *(int*)((char*)DAT_011da368 + 0x90) == aiValue)
+    if (g_pkMenu79B_011da368 && *(int*)((char*)g_pkMenu79B_011da368 + 0x90) == aiValue)
     {
-        *(int*)((char*)DAT_011da368 + 0x90) = 0;
+        *(int*)((char*)g_pkMenu79B_011da368 + 0x90) = 0;
     }
 }
 
-extern int DAT_011da348;
+extern int g_iMapSelectedTrait;
 
 // @fnv 0x0079be80
 // src: COMMUNITY 0x0079be80
 void SetMapMenuTraitUnselected(Tile* pThis)
 {
-    pThis->Set(DAT_011da348, 0);
+    pThis->Set(g_iMapSelectedTrait, 0);
 }
 
-extern "C" unsigned int DAT_011dd42c;
+extern "C" unsigned int g_pActiveRadioStation_011dd42c;
 
 // @fnv 0x0079c070
 // src: COMMUNITY 0x0079c070
 unsigned int __cdecl GetPipboyRadio()
 {
-    return DAT_011dd42c;
+    return g_pActiveRadioStation_011dd42c;
 }
 
-extern BSSimpleList<unsigned int> DAT_011dd59c;
+extern BSSimpleList<unsigned int> g_kRadioStationIDList;
 
 // @fnv 0x0079c080
 // src: COMMUNITY 0x0079c080
 BSSimpleList<unsigned int>* __cdecl FalloutRadio_GetDiscoveredStationsList()
 {
-    return &DAT_011dd59c;
+    return &g_kRadioStationIDList;
 }
 
-extern int DAT_011da35c;
-extern MapMenu* DAT_011da368;
+extern int g_iMapMagnificationTrait;
+extern MapMenu* g_pkMenu79B_011da368;
 
-// Returns the float setting at DAT_011da35c from DAT_011da368's tile, or 1.0f when DAT_011da368 is null.
+// Returns the float setting at g_iMapMagnificationTrait from g_pkMenu79B_011da368's tile, or 1.0f when g_pkMenu79B_011da368 is null.
 // @fnv 0x007a17a0
+// src: XBOX_DEBUG_PDB 0x007a17a0
 // pdb: MapMenu::GetLocalMapMagnification | MapMenu.obj | debug, object-file gap fill, medium
 float __cdecl GetMapMenuFloatSetting()
 {
     float result;
-    if (DAT_011da368)
-        result = ((Tile*)*(void**)((void**)DAT_011da368 + 0x30 / 4))->GetFloat(DAT_011da35c);
+    if (g_pkMenu79B_011da368)
+        result = ((Tile*)*(void**)((void**)g_pkMenu79B_011da368 + 0x30 / 4))->GetFloat(g_iMapMagnificationTrait);
     else
         result = 1.0f;
     return result;
@@ -1054,20 +1060,21 @@ bool BGSNote::GetUnk7d()
     return bHasBeenRead;
 }
 
-extern float DAT_01074f70;
-extern float DAT_01074f74;
+extern float kFloat_170;
+extern float kFloat_348;
 
 
 // When a 360 controller is present, sets tiles 0xFA1 and 0xFA2 on m_tile to the two global float values.
 // @fnv 0x0079a610
+// src: XBOX_RETAIL_PDB 0x0079a610
 // pdb: MapMenu::DoControllerSwitch | MapMenu.obj | retail, vtable slot, high
 // pdb params: abHas360Controller
 void MapMenu::HandleControllerConnectOrDisconnect(bool abHas360Controller)
 {
     if (abHas360Controller)
     {
-        m_pTiles[6]->Set(0xFA1, DAT_01074f74, true);
-        m_pTiles[6]->Set(0xFA2, DAT_01074f70, true);
+        m_pTiles[6]->Set(0xFA1, kFloat_348, true);
+        m_pTiles[6]->Set(0xFA2, kFloat_170, true);
     }
 }
 
@@ -1098,22 +1105,23 @@ bool MapMenu::HasNoZeroEntries()
     return true;
 }
 
-extern double const DAT_0106e7f8;
+extern double const kDouble_960;
 int __cdecl Renderer_GetScreenHeight();
 struct S
 {
     float GetScaledValue();
 };
-// Returns the float at offset 0x4B0 multiplied by DAT_0106e7f8 and divided by the result of FUN_004dc200().
+// Returns the float at offset 0x4B0 multiplied by kDouble_960 and divided by the result of Renderer_GetScreenHeight().
 // @fnv 0x007983c0
 // pdb: InterfaceManager::GetPipboyMouseY | MapMenu.obj | debug, object-file run extension, low
 float S::GetScaledValue()
 {
-    return (float)(*(float*)((char*)this + 0x4B0) * DAT_0106e7f8 / Renderer_GetScreenHeight());
+    return (float)(*(float*)((char*)this + 0x4B0) * kDouble_960 / Renderer_GetScreenHeight());
 }
 
 // For ID 4, reads floats 4001 and 4002 from the Tile at offset 0x38 and stores them at offsets 0x120 and 0x124.
 // @fnv 0x00798480
+// src: XBOX_RETAIL_PDB 0x00798480
 // pdb: MapMenu::DoDownClick | MapMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 void MapMenu::HandleMouseoverTileAlt(unsigned int aiID, Tile* apTarget)
@@ -1132,7 +1140,7 @@ struct MagicTarget;
 // src: COMMUNITY 0x0079bc50
 bool MapMenu_IsQuestMapMenuSelectedQuest(BGSQuestObjective* pMagicCaster)
 {
-    return pMagicCaster && *(TESQuest**)((char*)DAT_011da368 + 0xCC) != pMagicCaster->TESMain_GetThread();
+    return pMagicCaster && *(TESQuest**)((char*)g_pkMenu79B_011da368 + 0xCC) != pMagicCaster->TESMain_GetThread();
 }
 
 struct RefH
@@ -1143,7 +1151,7 @@ void* __fastcall _FNV_GetObjectReference(RefH*);
 bool __cdecl BGSTalkingActivator_IsNonPipboyRadioStation(void*, int);
 // Returns true if p is null, disabled, or its object reference passes IsRadioStationTalkingActivator with 0.
 // @fnv 0x0079be30
-// src: COMMUNITY 0x0079be30
+// src: XBOX_RETAIL_PDB 0x0079be30
 // pdb: MapMenu::RadioFilterFunc | MapMenu.obj | retail, upstream name already matches, high
 // pdb params: pcurrStation
 bool MapMenu_RadioFilterFunc(RefH* pcurrStation)
@@ -1151,45 +1159,46 @@ bool MapMenu_RadioFilterFunc(RefH* pcurrStation)
     return pcurrStation == 0 || pcurrStation->GetDisabled() || BGSTalkingActivator_IsNonPipboyRadioStation(_FNV_GetObjectReference(pcurrStation), 0);
 }
 
-// If DAT_011da368 is set, calls SetValue on the PipboyManager with the value at DAT_011da368+0x80 minus 0x20 and a.
+// If g_pkMenu79B_011da368 is set, calls SetValue on the PipboyManager with the value at g_pkMenu79B_011da368+0x80 minus 0x20 and a.
 // @fnv 0x0079c340
-// src: XBOX_PDB 0x0079c340
+// src: XBOX_DEBUG_PDB 0x0079c340
 // pdb: MapMenu::SetKnobPosition | MapMenu.obj | debug, upstream name already matches, high
 // pdb params: abPlaySounds
 void MapMenu_SetKnobPosition(bool abPlaySounds)
 {
-    if (DAT_011da368)
+    if (g_pkMenu79B_011da368)
         ((MapInterface*)InterfaceManager_GetSingleton())->GetPipboyManager()
-            ->SetTabKnobPosition(*(int*)((char*)DAT_011da368 + 0x80) - 0x20, abPlaySounds);
+            ->SetTabKnobPosition(*(int*)((char*)g_pkMenu79B_011da368 + 0x80) - 0x20, abPlaySounds);
 }
 
-extern SettingT_GameSettingCollection_ g_011c63cc;
-extern MapMenu* _DAT_011da368;
+extern SettingT_GameSettingCollection_ uGridsToLoad;
+extern MapMenu* g_pkMenu79B_011da368_2;
 // @fnv 0x007a1750
-// src: XBOX_PDB 0x007a1750
+// src: XBOX_DEBUG_PDB 0x007a1750
 // pdb: MapMenu::ShouldRenderLocalMap | MapMenu.obj | debug, upstream name already matches, high
 bool MapMenu_ShouldRenderLocalMap()
 {
-    return _DAT_011da368 != 0 && _DAT_011da368->uiNextLocalMapGrid < *reinterpret_cast<int*>(g_011c63cc.Int()) * *reinterpret_cast<int*>(g_011c63cc.Int());
+    return g_pkMenu79B_011da368_2 != 0 && g_pkMenu79B_011da368_2->uiNextLocalMapGrid < *reinterpret_cast<int*>(uGridsToLoad.Int()) * *reinterpret_cast<int*>(uGridsToLoad.Int());
 }
 
-namespace fnv_007a17e0 {
-extern MapMenu* _DAT_011da368;
-// Returns the tile's float value for DAT_011da35c when _DAT_011da368 is set, otherwise returns 1.0f.
+namespace fnv_GetWorldMapMagnification {
+extern MapMenu* g_pkMenu79B_011da368_2;
+// Returns the tile's float value for g_iMapMagnificationTrait when g_pkMenu79B_011da368_2 is set, otherwise returns 1.0f.
 // @fnv 0x007a17e0
+// src: XBOX_DEBUG_PDB 0x007a17e0
 // pdb: MapMenu::GetWorldMapMagnification | MapMenu.obj | debug, object-file gap fill, medium
 float GetTileFloatOrDefault()
 {
     float fValue;
-    if (_DAT_011da368)
-        fValue = _DAT_011da368->m_pTiles[4]->GetFloat(DAT_011da35c);
+    if (g_pkMenu79B_011da368_2)
+        fValue = g_pkMenu79B_011da368_2->m_pTiles[4]->GetFloat(g_iMapMagnificationTrait);
     else
         fValue = 1.0f;
     return fValue;
 }
-}  // namespace fnv_007a17e0
+}  // namespace fnv_GetWorldMapMagnification
 
-struct FUN_007a5a30_Host
+struct ListBox_BGSNote_SetVisible_Class
 {
     char _pad[12];
     Tile* tileAtC;
@@ -1198,12 +1207,12 @@ struct FUN_007a5a30_Host
 // Calls Set on tileAtC with value 0xFA3 and the given bool.
 // @fnv 0x007a5a30
 // src: XBOX_PDB 0x007a5a30
-void FUN_007a5a30_Host::ListBox_BGSNote_SetVisible(bool a1)
+void ListBox_BGSNote_SetVisible_Class::ListBox_BGSNote_SetVisible(bool a1)
 {
     tileAtC->Set(0xFA3, a1);
 }
 
-struct S007a6280
+struct ListBox_BGSQuestObjective
 {
     virtual void v0();
     virtual void v1();
@@ -1214,11 +1223,11 @@ struct S007a6280
     int ListBox_BGSQuestObjective_NumUnfiltered(int);
     unsigned int ListBox_BGSQuestObjective_GetLastItem();
 };
-// Returns v5 called with the result of FUN_007a7830(0) minus one.
+// Returns v5 called with the result of NumUnfiltered(0) minus one.
 // @fnv 0x007a6280
-// src: XBOX_PDB 0x007a6280
+// src: XBOX_DEBUG_PDB 0x007a6280
 // pdb: ListBox<BGSQuestObjective *>::GetLastItem | MapMenu.obj | debug, call graph, medium
-unsigned int S007a6280::ListBox_BGSQuestObjective_GetLastItem()
+unsigned int ListBox_BGSQuestObjective::ListBox_BGSQuestObjective_GetLastItem()
 {
     return v5(ListBox_BGSQuestObjective_NumUnfiltered(0) - 1);
 }
@@ -1243,9 +1252,9 @@ bool __fastcall HasChallengeDisplayFlag(const TESChallenge* challenge)
     return *(const unsigned short*)((const char*)challenge + 0x5c) & 4;
 }
 
-extern int DAT_01075530;
+extern int BSSimpleArray_V_BSStringT_D_vtable;
 
-struct FUN_007a1aa0_shell : public MapArray<BSStringT<char>, 1024>
+struct BSSimpleArray_BSStringT_char_1024 : public MapArray<BSStringT<char>, 1024>
 {
     void BSSimpleArray_BSStringT_char_1024_dtor();
 };
@@ -1253,18 +1262,19 @@ struct FUN_007a1aa0_shell : public MapArray<BSStringT<char>, 1024>
 // @fnv 0x007a1aa0
 // src: XBOX_RETAIL_PDB 0x007a1aa0
 // pdb: BSSimpleArray<BSStringT<char>,1024>::~BSSimpleArray<BSStringT<char>,1024> | MapMenu.obj | retail, call graph (shared callers), high
-void FUN_007a1aa0_shell::BSSimpleArray_BSStringT_char_1024_dtor()
+void BSSimpleArray_BSStringT_char_1024::BSSimpleArray_BSStringT_char_1024_dtor()
 {
-    *reinterpret_cast<int**>(this) = &DAT_01075530;
+    *reinterpret_cast<int**>(this) = &BSSimpleArray_V_BSStringT_D_vtable;
     Clear(true);
 }
 
-extern int DAT_011da4a8;
+extern int numFiltered_011da4a8;
 
-extern int DAT_011da4ac;
+extern int g_iDeclaredOnlyInt;
 
 
 // @fnv 0x007a7830
+// src: XBOX_RETAIL_PDB 0x007a7830
 // pdb: ListBox<BGSQuestObjective *>::NumUnfiltered | MapMenu.obj | retail, object-file run extension, high
 
 // src: XBOX_PDB 0x007a7830
@@ -1278,7 +1288,7 @@ int VATSMenu::ListBox_BGSQuestObjective_NumUnfiltered()
 
 }
 
-namespace fnv_006f49c0 {
+namespace fnv_ComputeLength {
 
 struct DoorRef
 {
@@ -1423,45 +1433,46 @@ struct MapmenuOffset08View
 {
     unsigned int GetFlags();
 };
-struct S006949d0
+struct BSSimpleArray_TeleportLink_1024
 {
     DoorEntry* GetAt(int);
     DoorEntry* GetFirst();
     DoorEntry* BSSimpleArray_TeleportLink_1024_GetLast();
 };
 
-}  // namespace fnv_006f49c0
+}  // namespace fnv_ComputeLength
 
 // @fnv 0x006f49c0
+// src: XBOX_RETAIL_PDB 0x006f49c0
 // pdb: TeleportPath::ComputeLength | TeleportPath.obj | retail, call graph (shared callers), high
 // pdb locals: ftotalLength, i
 float PathingPath::CalculatePathDistance()
 {
-    using namespace fnv_006f49c0;
+    using namespace fnv_ComputeLength;
     float ftotalLength = 0.0f;
     unsigned int i;
     if (((ArrHelper*)(&Spaces))->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
         return -1.0f;
     if (((ArrHelper*)(&Doors))->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
         return (static_cast<const NiPoint3&>(End) - static_cast<const NiPoint3&>(Start)).Length();
-    ftotalLength += (*((S006949d0*)(&Doors))->GetFirst()->door->GetPos() - static_cast<const NiPoint3&>(Start)).Length();
+    ftotalLength += (*((BSSimpleArray_TeleportLink_1024*)(&Doors))->GetFirst()->door->GetPos() - static_cast<const NiPoint3&>(Start)).Length();
     for (i = 1; i < ((MapmenuOffset08View*)(&Doors))->GetFlags(); i++)
         ftotalLength +=
-            (*((S006949d0*)(&Doors))->GetAt(i)->door->GetPos() - ((S006949d0*)(&Doors))->GetAt(i - 1)->pos).Length();
-    ftotalLength += (static_cast<const NiPoint3&>(End) - ((S006949d0*)(&Doors))->BSSimpleArray_TeleportLink_1024_GetLast()->pos).Length();
+            (*((BSSimpleArray_TeleportLink_1024*)(&Doors))->GetAt(i)->door->GetPos() - ((BSSimpleArray_TeleportLink_1024*)(&Doors))->GetAt(i - 1)->pos).Length();
+    ftotalLength += (static_cast<const NiPoint3&>(End) - ((BSSimpleArray_TeleportLink_1024*)(&Doors))->BSSimpleArray_TeleportLink_1024_GetLast()->pos).Length();
     return ftotalLength;
 }
 
-namespace fnv_00798a00 {
+namespace fnv_StartFastTravel {
 struct PlayerTargetLocation
 {
     char data[0x34];
 };
-struct FUN_00456540_shell : public PlayerTargetLocation
+struct PLAYER_TARGET_LOC : public PlayerTargetLocation
 {
-    FUN_00456540_shell();
+    PLAYER_TARGET_LOC();
 };
-extern MapMenu* _DAT_011da368;
+extern MapMenu* g_pkMenu79B_011da368_2;
 extern PlayerCharacter* _g_thePlayer;
 // The approved PlayerCharacter header lacks this target-location setter.
 // Add only that declaration on a derived view, without duplicating its layout.
@@ -1470,22 +1481,23 @@ struct MapPlayerTargetExtension : PlayerCharacter
     void SetMapTargetLocation(PlayerTargetLocation*);
 };
 // @fnv 0x00798a00
-// src: XBOX_PDB 0x00798a00
+// src: XBOX_RETAIL_PDB 0x00798a00
 // pdb: MapMenu::StartFastTravel | MapMenu.obj | retail, upstream name already matches, high
 // pdb locals: ploc
 void MapMenu_StartFastTravel()
 {
-    if (_DAT_011da368 && reinterpret_cast<PlayerTargetLocation*>(_DAT_011da368->pFastTravelMarker))
+    if (g_pkMenu79B_011da368_2 && reinterpret_cast<PlayerTargetLocation*>(g_pkMenu79B_011da368_2->pFastTravelMarker))
     {
-        FUN_00456540_shell* loc = new FUN_00456540_shell;
-        *(PlayerTargetLocation**)(loc->data + 0x30) = reinterpret_cast<PlayerTargetLocation*>(_DAT_011da368->pFastTravelMarker);
+        PLAYER_TARGET_LOC* loc = new PLAYER_TARGET_LOC;
+        *(PlayerTargetLocation**)(loc->data + 0x30) = reinterpret_cast<PlayerTargetLocation*>(g_pkMenu79B_011da368_2->pFastTravelMarker);
         static_cast<MapPlayerTargetExtension*>(_g_thePlayer)->SetMapTargetLocation(loc);
-        _DAT_011da368->pFastTravelMarker = 0;
+        g_pkMenu79B_011da368_2->pFastTravelMarker = 0;
     }
 }
-}  // namespace fnv_00798a00
+}  // namespace fnv_StartFastTravel
 
 // @fnv 0x00798ad0
+// src: XBOX_RETAIL_PDB 0x00798ad0
 // pdb: MapMenu::StopNoteSound | MapMenu.obj | retail, string-set bridge, high
 void MapMenu::RefreshMapData()
 {
@@ -1502,7 +1514,7 @@ void MapMenu::RefreshMapData()
     BSAudio::DeactivateAudio();
 }
 
-namespace fnv_0079b8e0 {
+namespace fnv_UpdateQuests {
 namespace S {
 struct RegionObjectEntry
 {
@@ -1511,13 +1523,13 @@ struct RegionObjectEntry
 
 }
 
-struct FUN_006317a0_struct
+struct AddEight_struct
 {
     int AddEight(int);
 };
-extern float DAT_01074ffc;
+extern float kFloat_320;
 extern void* _g_thePlayer;
-bool _FUN_004b71d0();
+bool InterfaceManager_Has360Controller_004b71d0();
 InterfaceManager* InterfaceManager_GetSingleton();
 int __fastcall PlayerCharacter_GetActiveQuest(char*);
 bool __cdecl MapMenu_IsQuestMapMenuSelectedQuest(BGSQuestObjective*);
@@ -1540,83 +1552,84 @@ struct ListBoxS
 };
 
 // @fnv 0x0079b8e0
+// src: XBOX_RETAIL_PDB 0x0079b8e0
 // pdb: MapMenu::UpdateQuests | MapMenu.obj | retail, string-set bridge, high
 // pdb locals: pobjectiveList, pcurrQuest, pnewTile, pactiveQuestTile
-}  // namespace fnv_0079b8e0
+}  // namespace fnv_UpdateQuests
 
 void MapMenu::UpdateQuestObjectiveList()
 {
-    ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x130))->V7();
-    ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x1c0))->V7();
+    ((fnv_UpdateQuests::ListBoxS*)((char*)this + 0x130))->V7();
+    ((fnv_UpdateQuests::ListBoxS*)((char*)this + 0x1c0))->V7();
     BSSimpleList<BGSQuestObjective*>* pobjectiveList;
-    for (pobjectiveList = (BSSimpleList<BGSQuestObjective*>*)GetPlayerMapObjectives(reinterpret_cast<PlayerCharacter*>(fnv_0079b8e0::_g_thePlayer));
+    for (pobjectiveList = (BSSimpleList<BGSQuestObjective*>*)GetPlayerMapObjectives(reinterpret_cast<PlayerCharacter*>(fnv_UpdateQuests::_g_thePlayer));
          pobjectiveList && !pobjectiveList->IsEmpty(); pobjectiveList = pobjectiveList->GetNext())
     {
         TESQuest* pQuest =
-            (TESQuest*)((BGSQuestObjective*)*((fnv_0079b8e0::S::RegionObjectEntry*)pobjectiveList)->GetReference())->TESMain_GetThread();
-        if (((BGSQuestObjective*)*((fnv_0079b8e0::S::RegionObjectEntry*)pobjectiveList)->GetReference())->GetDisplayed())
+            (TESQuest*)((BGSQuestObjective*)*((fnv_UpdateQuests::S::RegionObjectEntry*)pobjectiveList)->GetReference())->TESMain_GetThread();
+        if (((BGSQuestObjective*)*((fnv_UpdateQuests::S::RegionObjectEntry*)pobjectiveList)->GetReference())->GetDisplayed())
         {
             Tile* pTile =
-                ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x1c0))
+                ((fnv_UpdateQuests::ListBoxS*)((char*)this + 0x1c0))
                     ->MapMenuObjectivesList_Append(
-                        (BGSQuestObjective*)*((fnv_0079b8e0::S::RegionObjectEntry*)pobjectiveList)->GetReference(),
-                        ((BGSQuestObjective*)*((fnv_0079b8e0::S::RegionObjectEntry*)pobjectiveList)->GetReference())->GetDisplayText(),
+                        (BGSQuestObjective*)*((fnv_UpdateQuests::S::RegionObjectEntry*)pobjectiveList)->GetReference(),
+                        ((BGSQuestObjective*)*((fnv_UpdateQuests::S::RegionObjectEntry*)pobjectiveList)->GetReference())->GetDisplayText(),
                         0, 0);
-            (*(Tile**)((fnv_0079b8e0::FUN_006317a0_struct*)((char*)pTile + 4))
+            (*(Tile**)((fnv_UpdateQuests::AddEight_struct*)((char*)pTile + 4))
                   ->AddEight((int)((BSSimpleList<BGSQuestObjective*>*)((char*)pTile + 4))->GetNext()))
-                ->Set(0xfba, fnv_0079b8e0::DAT_01074ffc, true);
+                ->Set(0xfba, fnv_UpdateQuests::kFloat_320, true);
             pTile->Set(Tile::GetTraitID("_ShowEmptyMarker"), 1);
             pTile->Set(Tile::GetTraitID("_enabled"), 0);
-            if (((BGSQuestObjective*)*((fnv_0079b8e0::S::RegionObjectEntry*)pobjectiveList)->GetReference())->GetCompleted())
+            if (((BGSQuestObjective*)*((fnv_UpdateQuests::S::RegionObjectEntry*)pobjectiveList)->GetReference())->GetCompleted())
             {
-                pTile->Set(DAT_011da344, 128.0f, true);
-                pTile->Set(DAT_011da348, 1);
+                pTile->Set(g_iB79B820ValueTrait_011da344, 128.0f, true);
+                pTile->Set(g_iMapSelectedTrait, 1);
             }
             else if (pQuest->GetCompleted())
             {
-                pTile->Set(DAT_011da344, 128.0f, true);
+                pTile->Set(g_iB79B820ValueTrait_011da344, 128.0f, true);
             }
             else
             {
-                pTile->Set(DAT_011da344, 255.0f, true);
+                pTile->Set(g_iB79B820ValueTrait_011da344, 255.0f, true);
             }
             if (!((ListBox<BGSNote*>*)((char*)this + 0x130))->GetTileForData((BGSNote*&)pQuest))
             {
-                Tile* pTile = ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x130))
+                Tile* pTile = ((fnv_UpdateQuests::ListBoxS*)((char*)this + 0x130))
                                   ->ListBox_TESQuest_AddItem(
                                       pQuest, (const char*)((TESFullName*)((char*)pQuest + 0x30))->GetFullName(), 0, 0);
                 pTile->Set(0xfaa, 0x17);
-                pTile->Set(DAT_011da344, pQuest->GetCompleted() ? 128.0f : 255.0f, true);
-                if (pQuest == (TESQuest*)fnv_0079b8e0::PlayerCharacter_GetActiveQuest((char*)fnv_0079b8e0::_g_thePlayer))
-                    pTile->Set(DAT_011da348, 1);
+                pTile->Set(g_iB79B820ValueTrait_011da344, pQuest->GetCompleted() ? 128.0f : 255.0f, true);
+                if (pQuest == (TESQuest*)fnv_UpdateQuests::PlayerCharacter_GetActiveQuest((char*)fnv_UpdateQuests::_g_thePlayer))
+                    pTile->Set(g_iMapSelectedTrait, 1);
             }
         }
     }
-    ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x1c0))->V8(fnv_0079b8e0::MapMenu_Quest_CompareForSorting);
-    ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x130))->V8(fnv_0079b8e0::MapMenu_Quest_CompareForSorting);
-    ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x130))->ListBox_TESQuest_SetEnabled(true);
-    if (fnv_0079b8e0::PlayerCharacter_GetActiveQuest((char*)fnv_0079b8e0::_g_thePlayer))
+    ((fnv_UpdateQuests::ListBoxS*)((char*)this + 0x1c0))->V8(fnv_UpdateQuests::MapMenu_Quest_CompareForSorting);
+    ((fnv_UpdateQuests::ListBoxS*)((char*)this + 0x130))->V8(fnv_UpdateQuests::MapMenu_Quest_CompareForSorting);
+    ((fnv_UpdateQuests::ListBoxS*)((char*)this + 0x130))->ListBox_TESQuest_SetEnabled(true);
+    if (fnv_UpdateQuests::PlayerCharacter_GetActiveQuest((char*)fnv_UpdateQuests::_g_thePlayer))
     {
         Tile* pactiveQuestTile;
         {
-            BGSNote* pactive = (BGSNote*)fnv_0079b8e0::PlayerCharacter_GetActiveQuest((char*)fnv_0079b8e0::_g_thePlayer);
+            BGSNote* pactive = (BGSNote*)fnv_UpdateQuests::PlayerCharacter_GetActiveQuest((char*)fnv_UpdateQuests::_g_thePlayer);
             pactiveQuestTile = ((ListBox<BGSNote*>*)((char*)this + 0x130))->GetTileForData(pactive);
         }
         HandleMouseover(0x17, pactiveQuestTile);
-        if (fnv_0079b8e0::_FUN_004b71d0())
+        if (fnv_UpdateQuests::InterfaceManager_Has360Controller_004b71d0())
         {
-            fnv_0079b8e0::InterfaceManager_GetSingleton()->InterfaceManager_SetCurrentFocusTarget(reinterpret_cast<Tile*>(pactiveQuestTile), 0xfc3, 1);
-            ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x130))->V4();
+            fnv_UpdateQuests::InterfaceManager_GetSingleton()->InterfaceManager_SetCurrentFocusTarget(reinterpret_cast<Tile*>(pactiveQuestTile), 0xfc3, 1);
+            ((fnv_UpdateQuests::ListBoxS*)((char*)this + 0x130))->V4();
         }
     }
     else
     {
-        ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x1c0))->ApplyObjectiveFilter(fnv_0079b8e0::MapMenu_IsQuestMapMenuSelectedQuest);
+        ((fnv_UpdateQuests::ListBoxS*)((char*)this + 0x1c0))->ApplyObjectiveFilter(fnv_UpdateQuests::MapMenu_IsQuestMapMenuSelectedQuest);
     }
 }
 
 
-struct FUN_004a0c90_shell
+struct NiMatrix3_View
 {
     unsigned int field0;
     unsigned int field1;
@@ -1627,30 +1640,30 @@ struct FUN_004a0c90_shell
     unsigned int field6;
     unsigned int field7;
     unsigned int field8;
-    void FUN_004a0c90(float);
+    void NiMatrix3_MakeZRotation(float);
 };
 
-extern FUN_004a0c90_shell DAT_011a9448;
-extern double _DAT_01012060;
+extern NiMatrix3_View IDENTITY_011a9448_2;
+extern double _gModifierZero_01012060_2;
 
 NiPoint3 __cdecl NiPoint3_TransformByMatrix3(NiPoint3 const&, float const*);
 // The approved cell header lacks the original north-rotation accessor.
 float __fastcall GetMapCellNorthRotation(TESObjectCELL*);
 
 // @fnv 0x00555b10
-// src: XBOX_PDB 0x00555b10
+// src: XBOX_RETAIL_PDB 0x00555b10
 // pdb: TESObjectCELL::AdjustCoordForNorthRotation | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb params: aStartCoord, aOutCoord, abClockwise
 // pdb locals: frot, rotmat
 void TESObjectCELL::AdjustCoordForNorthRotation(NiPoint3& aStartCoord, NiPoint3& aOutCoord, bool abClockwise)
 {
-    FUN_004a0c90_shell shell;
+    NiMatrix3_View shell;
     float f = GetMapCellNorthRotation(this) * (abClockwise ? -1.0f : 1.0f);
 
     if (f != 0.0)
     {
-        shell = DAT_011a9448;
-        shell.FUN_004a0c90(f);
+        shell = IDENTITY_011a9448_2;
+        shell.NiMatrix3_MakeZRotation(f);
         aOutCoord = NiPoint3_TransformByMatrix3(aStartCoord, reinterpret_cast<float const*>(&shell));
     }
     else
@@ -1659,35 +1672,36 @@ void TESObjectCELL::AdjustCoordForNorthRotation(NiPoint3& aStartCoord, NiPoint3&
     }
 }
 
-extern SettingT_GameSettingCollection_ g_011cba0c;
-extern SettingT_GameSettingCollection_ g_011cba88;
-extern SettingT_GameSettingCollection_ g_011cbb04;
-extern SettingT_GameSettingCollection_ g_011cbb2c;
-extern SettingT_GameSettingCollection_ g_011cbb58;
-extern SettingT_GameSettingCollection_ g_011cbbb0;
-extern SettingT_GameSettingCollection_ g_011cbbd8;
-extern SettingT_GameSettingCollection_ g_011cbbf0;
-extern SettingT_GameSettingCollection_ g_011cbc08;
-extern SettingT_GameSettingCollection_ g_011cbc40;
-extern SettingT_GameSettingCollection_ g_011cbc60;
-extern SettingT_GameSettingCollection_ g_011cbce4;
-extern SettingT_GameSettingCollection_ g_011cbcfc;
-extern SettingT_GameSettingCollection_ g_011cbd28;
-extern SettingT_GameSettingCollection_ g_011cbd74;
-extern SettingT_GameSettingCollection_ g_011cbd84;
+extern SettingT_GameSettingCollection_ sRepTitlePosThreeNegThree;
+extern SettingT_GameSettingCollection_ sRepTitlePosOneNegTwo;
+extern SettingT_GameSettingCollection_ sRepTitlePosTwoNegThree;
+extern SettingT_GameSettingCollection_ sRepTitlePosThreeNegOne;
+extern SettingT_GameSettingCollection_ sRepTitlePosTwoNegTwo;
+extern SettingT_GameSettingCollection_ sRepTitlePosTwoNegNone;
+extern SettingT_GameSettingCollection_ sRepTitlePosThreeNegTwo;
+extern SettingT_GameSettingCollection_ sRepTitlePosOneNegOne;
+extern SettingT_GameSettingCollection_ sRepTitlePosThreeNegNone;
+extern SettingT_GameSettingCollection_ sRepTitlePosNoneNegTwo;
+extern SettingT_GameSettingCollection_ sRepTitlePosTwoNegOne;
+extern SettingT_GameSettingCollection_ sRepTitlePosNoneNegNone;
+extern SettingT_GameSettingCollection_ sRepTitlePosNoneNegThree;
+extern SettingT_GameSettingCollection_ sRepTitlePosOneNegNone;
+extern SettingT_GameSettingCollection_ sRepTitlePosNoneNegOne;
+extern SettingT_GameSettingCollection_ sRepTitlePosOneNegThree;
 
 // Looks up the positive and negative reputation indices and returns the title string from the 4x4 table of game settings.
 // @fnv 0x00616710
+// src: XBOX_DEBUG_PDB 0x00616710
 // pdb: TESReputation::GetReputationTitle | TESReputation.obj | debug, call graph, high
 // pdb locals: cPosIndex, cNegIndex, pRepTitles
 const char* TESReputation::GetReputationName()
 {
     char cPosIndex;
     char cNegIndex;
-    SettingT_GameSettingCollection_* pRepTitles[4][4] = {{&g_011cbce4, &g_011cbd28, &g_011cbbb0, &g_011cbc08},
-                                                         {&g_011cbd74, &g_011cbbf0, &g_011cbc60, &g_011cbb2c},
-                                                         {&g_011cbc40, &g_011cba88, &g_011cbb58, &g_011cbbd8},
-                                                         {&g_011cbcfc, &g_011cbd84, &g_011cbb04, &g_011cba0c}};
+    SettingT_GameSettingCollection_* pRepTitles[4][4] = {{&sRepTitlePosNoneNegNone, &sRepTitlePosOneNegNone, &sRepTitlePosTwoNegNone, &sRepTitlePosThreeNegNone},
+                                                         {&sRepTitlePosNoneNegOne, &sRepTitlePosOneNegOne, &sRepTitlePosTwoNegOne, &sRepTitlePosThreeNegOne},
+                                                         {&sRepTitlePosNoneNegTwo, &sRepTitlePosOneNegTwo, &sRepTitlePosTwoNegTwo, &sRepTitlePosThreeNegTwo},
+                                                         {&sRepTitlePosNoneNegThree, &sRepTitlePosOneNegThree, &sRepTitlePosTwoNegThree, &sRepTitlePosThreeNegThree}};
 
     cPosIndex = 0;
     cNegIndex = 0;
@@ -1696,7 +1710,7 @@ const char* TESReputation::GetReputationName()
     return pRepTitles[cNegIndex][cPosIndex]->String();
 }
 
-struct S006949d0
+struct BSSimpleArray_TeleportLink_1024
 {
     void* GetAt(int);
     char pad[8];
@@ -1705,40 +1719,41 @@ struct S006949d0
 };
 
 // @fnv 0x006cedb0
-// src: XBOX_PDB 0x006cedb0
+// src: XBOX_DEBUG_PDB 0x006cedb0
 // pdb: BSSimpleArray<TeleportLink,1024>::GetLast | PathBuilder.obj | debug, call graph (shared callers), medium
-void S006949d0::BSSimpleArray_TeleportLink_1024_GetLast()
+void BSSimpleArray_TeleportLink_1024::BSSimpleArray_TeleportLink_1024_GetLast()
 {
     GetAt(count - 1);
 }
 
-namespace fnv_0079b460 {
-struct FUN_007a59a0_Host
+namespace fnv_ToggleNotesChallengeMode {
+struct SetEnabled_Class
 {
     void ListBox_TESChallenge_SetEnabled(bool);
 };
 
-struct FUN_007a30e0_Host
+struct ListBox_BGSNote
 {
     void ListBox_BGSNote_SetEnabled(bool);
 };
 
-struct FUN_007a5a30_Host
+struct ListBox_BGSNote_SetVisible_Class
 {
     void ListBox_BGSNote_SetVisible(bool);
 };
 
 
-extern SettingT_GameSettingCollection_ g_011d2a78;
-extern SettingT_GameSettingCollection_ g_011d2d18;
-extern MapMenu* _DAT_011da368;
-extern signed char DAT_011da36e;
+extern SettingT_GameSettingCollection_ sChallengeToggle;
+extern SettingT_GameSettingCollection_ sNotesToggle;
+extern MapMenu* g_pkMenu79B_011da368_2;
+extern signed char g_cMapTabMode;
 
 // @fnv 0x0079b460
+// src: XBOX_RETAIL_PDB 0x0079b460
 // pdb: MapMenu::ToggleNotesChallengeMode | MapMenu.obj | retail, string-set bridge, high
 // pdb params: bChange
 // pdb locals: pchallengeText
-}  // namespace fnv_0079b460
+}  // namespace fnv_ToggleNotesChallengeMode
 
 // src: XBOX_PDB 0x0079b460
 void MapMenu::ToggleNotesChallengeMode(bool bChange)
@@ -1746,13 +1761,13 @@ void MapMenu::ToggleNotesChallengeMode(bool bChange)
     Tile* pchallengeText;
 
     if (bChange)
-        DAT_011da36d = !DAT_011da36d;
+        g_bShowChallengeList = !g_bShowChallengeList;
 
-    reinterpret_cast<fnv_0079b460::FUN_007a59a0_Host*>(reinterpret_cast<char*>(this) + 0x1f0)->ListBox_TESChallenge_SetEnabled(DAT_011da36d);
-    reinterpret_cast<fnv_0079b460::FUN_007a5a30_Host*>(reinterpret_cast<char*>(this) + 0x1f0)->ListBox_BGSNote_SetVisible(DAT_011da36d);
+    reinterpret_cast<fnv_ToggleNotesChallengeMode::SetEnabled_Class*>(reinterpret_cast<char*>(this) + 0x1f0)->ListBox_TESChallenge_SetEnabled(g_bShowChallengeList);
+    reinterpret_cast<fnv_ToggleNotesChallengeMode::ListBox_BGSNote_SetVisible_Class*>(reinterpret_cast<char*>(this) + 0x1f0)->ListBox_BGSNote_SetVisible(g_bShowChallengeList);
 
-    reinterpret_cast<fnv_0079b460::FUN_007a30e0_Host*>(reinterpret_cast<char*>(this) + 0x160)->ListBox_BGSNote_SetEnabled(!DAT_011da36d);
-    reinterpret_cast<fnv_0079b460::FUN_007a5a30_Host*>(reinterpret_cast<char*>(this) + 0x160)->ListBox_BGSNote_SetVisible(!DAT_011da36d);
+    reinterpret_cast<fnv_ToggleNotesChallengeMode::ListBox_BGSNote*>(reinterpret_cast<char*>(this) + 0x160)->ListBox_BGSNote_SetEnabled(!g_bShowChallengeList);
+    reinterpret_cast<fnv_ToggleNotesChallengeMode::ListBox_BGSNote_SetVisible_Class*>(reinterpret_cast<char*>(this) + 0x160)->ListBox_BGSNote_SetVisible(!g_bShowChallengeList);
 
     (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(this) + 0x5c))->Set(0xfa3, 1);
 
@@ -1763,20 +1778,20 @@ void MapMenu::ToggleNotesChallengeMode(bool bChange)
         pchallengeText->Set(0xfc4, "", true);
     }
 
-    if (DAT_011da36d)
+    if (g_bShowChallengeList)
     {
-        (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(fnv_0079b460::_DAT_011da368) + 0x70))
-            ->Set(0xfc4, fnv_0079b460::g_011d2d18.String(), true);
-        (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(fnv_0079b460::_DAT_011da368) + 0x7c))->Set(0xfa3, 1);
+        (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(fnv_ToggleNotesChallengeMode::g_pkMenu79B_011da368_2) + 0x70))
+            ->Set(0xfc4, fnv_ToggleNotesChallengeMode::sNotesToggle.String(), true);
+        (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(fnv_ToggleNotesChallengeMode::g_pkMenu79B_011da368_2) + 0x7c))->Set(0xfa3, 1);
         (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(this) + 0x7c))
-            ->Set(0xfc4, DAT_011a03e4[fnv_0079b460::DAT_011da36e]->String(), true);
+            ->Set(0xfc4, g_apMapTabModeSettings[fnv_ToggleNotesChallengeMode::g_cMapTabMode]->String(), true);
     }
     else
     {
-        (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(fnv_0079b460::_DAT_011da368) + 0x70))
-            ->Set(0xfc4, fnv_0079b460::g_011d2a78.String(), true);
-        (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(fnv_0079b460::_DAT_011da368) + 0x58))->Set(0xfaf, 1);
-        (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(fnv_0079b460::_DAT_011da368) + 0x7c))->Set(0xfa3, 0);
+        (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(fnv_ToggleNotesChallengeMode::g_pkMenu79B_011da368_2) + 0x70))
+            ->Set(0xfc4, fnv_ToggleNotesChallengeMode::sChallengeToggle.String(), true);
+        (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(fnv_ToggleNotesChallengeMode::g_pkMenu79B_011da368_2) + 0x58))->Set(0xfaf, 1);
+        (*reinterpret_cast<Tile**>(reinterpret_cast<char*>(fnv_ToggleNotesChallengeMode::g_pkMenu79B_011da368_2) + 0x7c))->Set(0xfa3, 0);
     }
 
     if (bChange)
@@ -1786,10 +1801,10 @@ void MapMenu::ToggleNotesChallengeMode(bool bChange)
 
 int __fastcall GetChallengeFilterValue(TESChallenge*);
 
-namespace fnv_0079b720 {
+namespace fnv_MapMenu_ChallengeFilterFunc {
 
-extern int _DAT_011da368;
-extern signed char DAT_011da36e;
+extern int g_pkMenu79B_011da368_2;
+extern signed char g_cMapTabMode;
 
 // @fnv 0x0079b720
 // src: XBOX_PDB 0x0079b720
@@ -1802,7 +1817,7 @@ bool __cdecl MapMenu_ChallengeFilterFunc(TESChallenge* challenge)
     {
         int challengeType;
 
-        if (_DAT_011da368 != 0)
+        if (g_pkMenu79B_011da368_2 != 0)
         {
             if (challenge->GetUnlocked() != 0)
                 result = true;
@@ -1819,19 +1834,19 @@ bool __cdecl MapMenu_ChallengeFilterFunc(TESChallenge* challenge)
             }
         }
 
-        if (DAT_011da36e == 0)
+        if (g_cMapTabMode == 0)
         {
             if (challengeType == 2 || challengeType == 0 || challengeType == 1)
                 return false;
         }
 
-        if (DAT_011da36e == 1)
+        if (g_cMapTabMode == 1)
         {
             if (challengeType == 3 || challengeType == 8)
                 return false;
         }
 
-        if (DAT_011da36e == 2)
+        if (g_cMapTabMode == 2)
         {
             if (challengeType == 11 || challengeType == 10 || challengeType == 9 || challengeType == 6 ||
                 challengeType == 5 || challengeType == 4 || challengeType == 12 || challengeType == 13)
@@ -1841,9 +1856,9 @@ bool __cdecl MapMenu_ChallengeFilterFunc(TESChallenge* challenge)
         return result;
     }
 }
-}  // namespace fnv_0079b720
+}  // namespace fnv_MapMenu_ChallengeFilterFunc
 
-struct FUN_0079bd70_data
+struct CompareMobileObjects_data
 {
     Tile* pTile;
     MobileObject* pMobileObject;
@@ -1855,15 +1870,15 @@ int __cdecl BSstrcmp(char const*, char const*);
 // pdb: MapMenu::RadioSortFunc | MapMenu.obj | retail, object-file run extension, low
 // pdb params: apItem1, apItem2
 // pdb locals: iresult
-int __cdecl CompareMobileObjects(FUN_0079bd70_data* pFirst, FUN_0079bd70_data* pSecond)
+int __cdecl CompareMobileObjects(CompareMobileObjects_data* pFirst, CompareMobileObjects_data* pSecond)
 {
     int result = 0;
 
-    if (pFirst->pTile->GetFloat(DAT_011da344) == 255.0 && pFirst->pTile->GetFloat(DAT_011da344) != 255.0)
+    if (pFirst->pTile->GetFloat(g_iB79B820ValueTrait_011da344) == 255.0 && pFirst->pTile->GetFloat(g_iB79B820ValueTrait_011da344) != 255.0)
     {
         result = -1;
     }
-    else if (pFirst->pTile->GetFloat(DAT_011da344) != 255.0 && pFirst->pTile->GetFloat(DAT_011da344) == 255.0)
+    else if (pFirst->pTile->GetFloat(g_iB79B820ValueTrait_011da344) != 255.0 && pFirst->pTile->GetFloat(g_iB79B820ValueTrait_011da344) == 255.0)
     {
         result = 1;
     }
@@ -1875,11 +1890,12 @@ int __cdecl CompareMobileObjects(FUN_0079bd70_data* pFirst, FUN_0079bd70_data* p
     return result;
 }
 
-extern double DAT_01075008;
-extern double DAT_01075010;
+extern double kDouble_0p101562;
+extern double kDouble_0p796875;
 
 
 // @fnv 0x0079c380
+// src: XBOX_RETAIL_PDB 0x0079c380
 // pdb: MapMenu::WorldToMapCoord | MapMenu.obj | retail, call graph, high
 // pdb params: aWorldCoord, apWorldspace
 // pdb locals: MapCoord
@@ -1904,78 +1920,78 @@ MapPoint3 MapMenu::WorldToMapPosition(MapPoint3 aWorldCoord, TESWorldSpace* apWo
 
     if (*reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(this) + 0x80) == 0x21)
     {
-        markerPosition.x = markerPosition.x * DAT_01075010 + DAT_01075008;
-        markerPosition.y = markerPosition.y * DAT_01075010 + DAT_01075008;
+        markerPosition.x = markerPosition.x * kDouble_0p796875 + kDouble_0p101562;
+        markerPosition.y = markerPosition.y * kDouble_0p796875 + kDouble_0p101562;
     }
 
     return markerPosition;
 }
 
-struct FUN_007a86b0_Item
+struct DeleteString_Item
 {
     char data[8];
 };
 
-struct FUN_007a63b0_holder
+struct BSSimpleArray_BSStringT_char_1024_DestructItems_holder
 {
-    void BSSimpleArray_BSStringT_char_1024_DestructItems(FUN_007a86b0_Item*, unsigned int);
+    void BSSimpleArray_BSStringT_char_1024_DestructItems(DeleteString_Item*, unsigned int);
 };
 
-struct FUN_006f3170_Class
+struct BSSimpleArray_HasSufficientCapacity_Class
 {
     bool BSSimpleArray_HasSufficientCapacity(void);
 };
 
-struct FUN_00869600_Class
+struct BSSimpleArray_GetOptimalCapacity_Class
 {
     unsigned int BSSimpleArray_GetOptimalCapacity(void);
 };
 
-struct FUN_006c8a30_Class
+struct BSSimpleArray_ObstacleTaskNavMeshOperation_1024_Clear_Class
 {
-    void FUN_006a8500(void);
+    void DeallocateBuffer(void);
 };
 
-struct FUN_00692480
+struct UpdateEntryValue_Class
 {
-    virtual void FUN_00692480_dummy(void);
-    virtual FUN_007a86b0_Item* FUN_00692480_alloc(unsigned int);
+    virtual void UpdateEntryValue_dummy(void);
+    virtual DeleteString_Item* UpdateEntryValue_alloc(unsigned int);
 
     void Method(char*, char*, unsigned int);
 };
 
-typedef BSSimpleArray<FUN_007a86b0_Item, 1024> FUN_007a1b10_shell;
+typedef BSSimpleArray<DeleteString_Item, 1024> RemoveAt_Class;
 
 
 // @fnv 0x007a1b10
-template <> void BSSimpleArray<FUN_007a86b0_Item, 1024>::RemoveAt(unsigned int aiIndex, bool abShrink)
+template <> void BSSimpleArray<DeleteString_Item, 1024>::RemoveAt(unsigned int aiIndex, bool abShrink)
 {
     unsigned int inewSize;
-    FUN_007a86b0_Item* pnewBuffer;
+    DeleteString_Item* pnewBuffer;
 
-    if (abShrink && reinterpret_cast<FUN_006f3170_Class*>(this)->BSSimpleArray_HasSufficientCapacity())
+    if (abShrink && reinterpret_cast<BSSimpleArray_HasSufficientCapacity_Class*>(this)->BSSimpleArray_HasSufficientCapacity())
     {
-        inewSize = reinterpret_cast<FUN_00869600_Class*>(this)->BSSimpleArray_GetOptimalCapacity();
+        inewSize = reinterpret_cast<BSSimpleArray_GetOptimalCapacity_Class*>(this)->BSSimpleArray_GetOptimalCapacity();
         pnewBuffer = this->_Allocate(inewSize);
 
-        reinterpret_cast<FUN_00692480*>(this)->Method(reinterpret_cast<char*>(pnewBuffer),
+        reinterpret_cast<UpdateEntryValue_Class*>(this)->Method(reinterpret_cast<char*>(pnewBuffer),
                                                       reinterpret_cast<char*>(this->pBuffer), aiIndex);
 
-        reinterpret_cast<FUN_007a63b0_holder*>(this)->BSSimpleArray_BSStringT_char_1024_DestructItems(this->pBuffer + aiIndex, 1);
+        reinterpret_cast<BSSimpleArray_BSStringT_char_1024_DestructItems_holder*>(this)->BSSimpleArray_BSStringT_char_1024_DestructItems(this->pBuffer + aiIndex, 1);
 
-        reinterpret_cast<FUN_00692480*>(this)->Method(reinterpret_cast<char*>(pnewBuffer + aiIndex),
+        reinterpret_cast<UpdateEntryValue_Class*>(this)->Method(reinterpret_cast<char*>(pnewBuffer + aiIndex),
                                                       reinterpret_cast<char*>(this->pBuffer + aiIndex + 1),
                                                       this->iSize - 1);
 
-        reinterpret_cast<FUN_006c8a30_Class*>(this)->FUN_006a8500();
+        reinterpret_cast<BSSimpleArray_ObstacleTaskNavMeshOperation_1024_Clear_Class*>(this)->DeallocateBuffer();
         this->pBuffer = pnewBuffer;
         this->SimpleArrayStorage = inewSize;
     }
     else
     {
-        reinterpret_cast<FUN_007a63b0_holder*>(this)->BSSimpleArray_BSStringT_char_1024_DestructItems(this->pBuffer + aiIndex, 1);
+        reinterpret_cast<BSSimpleArray_BSStringT_char_1024_DestructItems_holder*>(this)->BSSimpleArray_BSStringT_char_1024_DestructItems(this->pBuffer + aiIndex, 1);
 
-        reinterpret_cast<FUN_00692480*>(this)->Method(reinterpret_cast<char*>(this->pBuffer + aiIndex),
+        reinterpret_cast<UpdateEntryValue_Class*>(this)->Method(reinterpret_cast<char*>(this->pBuffer + aiIndex),
                                                       reinterpret_cast<char*>(this->pBuffer + aiIndex + 1),
                                                       this->iSize - aiIndex - 1);
     }
@@ -1983,7 +1999,7 @@ template <> void BSSimpleArray<FUN_007a86b0_Item, 1024>::RemoveAt(unsigned int a
     this->iSize = this->iSize - 1;
 }
 
-struct FUN_007a4c50_shell
+struct SetEnabled_Class_007a4c50
 {
     void* fields[3];
     Tile* m_pListTile;
@@ -1992,15 +2008,17 @@ struct FUN_007a4c50_shell
 
 // Sets the _enabled trait on the Tile to abVal using the cached trait index.
 // @fnv 0x007a4c50
+// src: XBOX_RETAIL_PDB 0x007a4c50
 // pdb: ListBox<BGSQuestObjective *>::SetEnabled | MapMenu.obj | retail, call graph, high
 // pdb params: abVal
-void FUN_007a4c50_shell::SetEnabledTrait(bool abVal)
+void SetEnabled_Class_007a4c50::SetEnabledTrait(bool abVal)
 {
     static int enabledTrait = GetTileValueID("_enabled", -1);
     m_pListTile->Set(enabledTrait, abVal);
 }
 
 // @fnv 0x007a6a50
+// src: XBOX_RETAIL_PDB 0x007a6a50
 // pdb: ListBox<BGSNote *>::NumUnfiltered | MapMenu.obj | retail, call graph (shared callers), high
 unsigned int VATSMenu::GetUnfilteredCount()
 {
@@ -2013,14 +2031,14 @@ unsigned int VATSMenu::GetUnfilteredCount()
 struct FNVEmitter;
 struct FNVLinkedNode
 {
-    FNVEmitter** FUN_006815c0();
-    FNVLinkedNode* FUN_00726070();
+    FNVEmitter** GetItem_Class_006815c0();
+    FNVLinkedNode* BSstrcat_00726070();
 };
 struct FNVLinkedList
 {
     FNVLinkedNode* TESDataHandler_GetWorldSpaceList();
 };
-extern FNVLinkedList* DAT_011c3f2c;
+extern FNVLinkedList* g_dataHandler_011c3f2c_2;
 struct FNVElement
 {
     int data0;
@@ -2029,7 +2047,7 @@ struct FNVElement
 };
 struct FNVEmitter
 {
-    FNVEmitter* FUN_00586390(int aeFlags);
+    FNVEmitter* GetParentWorld(int aeFlags);
     void GetCurrentCellMarkerDataRefs(FNVElement* element);
     FNVElement* TESWorldSpace_BuildMapMarkerList(bool abLocalOnly);
 };
@@ -2043,9 +2061,9 @@ struct FNVEmitter
 FNVElement* FNVEmitter::TESWorldSpace_BuildMapMarkerList(bool abLocalOnly)
 {
     FNVElement* result = 0;
-    if (FUN_00586390(2) && !abLocalOnly)
+    if (GetParentWorld(2) && !abLocalOnly)
     {
-        result = FUN_00586390(2)->TESWorldSpace_BuildMapMarkerList(false);
+        result = GetParentWorld(2)->TESWorldSpace_BuildMapMarkerList(false);
     }
     else
     {
@@ -2053,15 +2071,15 @@ FNVElement* FNVEmitter::TESWorldSpace_BuildMapMarkerList(bool abLocalOnly)
         GetCurrentCellMarkerDataRefs(result);
         if (!abLocalOnly)
         {
-            FNVLinkedNode* node = DAT_011c3f2c->TESDataHandler_GetWorldSpaceList();
+            FNVLinkedNode* node = g_dataHandler_011c3f2c_2->TESDataHandler_GetWorldSpaceList();
             while (node)
             {
-                FNVEmitter* emitter = *node->FUN_006815c0();
-                if (emitter && emitter->FUN_00586390(2) == this)
+                FNVEmitter* emitter = *node->GetItem_Class_006815c0();
+                if (emitter && emitter->GetParentWorld(2) == this)
                 {
                     emitter->GetCurrentCellMarkerDataRefs(result);
                 }
-                node = node->FUN_00726070();
+                node = node->BSstrcat_00726070();
             }
         }
     }
@@ -2090,10 +2108,10 @@ struct QueueOwner
     unsigned int capacity;
     unsigned int flags;
     HandlerRegistration* first;
-    void __thiscall FUN_00418900(const HandlerArgument& argument);
+    void __thiscall FUN_copy(const HandlerArgument& argument);
     void __thiscall ClearQueue();
 };
-// Deletes every node in the linked list, nulling each node's next pointer, then calls FUN_00418900 with a HandlerArgument(0).
+// Deletes every node in the linked list, nulling each node's next pointer, then calls FUN_copy with a HandlerArgument(0).
 // @fnv 0x0076b7a0
 // pdb: HackingMenu::GridRow::GetMaxTally | HackingMenu.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSSimpleList<BSSoundHandle>::AddHead
@@ -2107,44 +2125,45 @@ void QueueOwner::ClearQueue()
         delete first;
         first = next;
     }
-    FUN_00418900(HandlerArgument(0));
+    FUN_copy(HandlerArgument(0));
 }
 
 // @fnv 0x00796a80
+// src: XBOX_RETAIL_PDB 0x00796a80
 // pdb: MapMenu::~MapMenu | MapMenu.obj | retail, upstream name already matches, high
 MapMenu::~MapMenu()
 {
-    DAT_011da368 = 0;
+    g_pkMenu79B_011da368 = 0;
 }
 
-class B799100SpellList
+class TESCondition_SpellList
 {
   public:
-    bool FUN_00680c30(void* apActionRef);
+    bool IsTrue(void* apActionRef);
 };
 
-class B799100ActiveEffect
+class TESQuestTarget_ActiveEffect
 {
   public:
     void* GetSpell(int abAllowPickUpActor, int iUnk2);
-    B799100SpellList* GetSpellList();
+    TESCondition_SpellList* GetSpellList();
 };
 
-class B799100EffectNode
+class MapMenu_EffectNode
 {
   public:
-    B799100ActiveEffect** GetItem();
-    B799100EffectNode* GetNext();
+    TESQuestTarget_ActiveEffect** GetItem();
+    MapMenu_EffectNode* GetNext();
 };
 
-class B799100MagicTarget
+class MapMenu_MagicTarget
 {
   public:
-    bool FUN_005a5dc0();
-    B799100EffectNode* GetActiveEffectList();
+    bool GetCompleted();
+    MapMenu_EffectNode* GetActiveEffectList();
 };
 
-class B799100State
+class MapMenu_State
 {
   public:
     int unk00;
@@ -2199,26 +2218,26 @@ class B799100State
     int unkC4;
     int unkC8;
     int unkCC;
-    B799100ActiveEffect* m_pkFoundEffect;
+    TESQuestTarget_ActiveEffect* m_pkFoundEffect;
 };
 
-extern B799100State* g_pkB799100State;
+extern MapMenu_State* g_pkBFindQuestObjectiveTargetFuncState;
 
 // @fnv 0x00799100
-// src: XBOX_PDB 0x00799100
+// src: XBOX_RETAIL_PDB 0x00799100
 // pdb: MapMenu::FindQuestObjectiveTargetFunc | MapMenu.obj | retail, upstream name already matches, high
 // pdb params: apTile, apObjective
 // pdb locals: ptargetObj, ptarget
-void __cdecl MapMenu_FindQuestObjectiveTargetFunc(void* apTile, B799100MagicTarget* apObjective)
+void __cdecl MapMenu_FindQuestObjectiveTargetFunc(void* apTile, MapMenu_MagicTarget* apObjective)
 {
-    if (!g_pkB799100State->m_pkFoundEffect && apObjective && !apObjective->FUN_005a5dc0())
+    if (!g_pkBFindQuestObjectiveTargetFuncState->m_pkFoundEffect && apObjective && !apObjective->GetCompleted())
     {
-        for (B799100EffectNode* pkIter = apObjective->GetActiveEffectList();
-             !g_pkB799100State->m_pkFoundEffect && pkIter && *pkIter->GetItem(); pkIter = pkIter->GetNext())
+        for (MapMenu_EffectNode* pkIter = apObjective->GetActiveEffectList();
+             !g_pkBFindQuestObjectiveTargetFuncState->m_pkFoundEffect && pkIter && *pkIter->GetItem(); pkIter = pkIter->GetNext())
         {
-            B799100ActiveEffect* pkEffect = *pkIter->GetItem();
-            if (pkEffect->GetSpellList()->FUN_00680c30(pkEffect->GetSpell(0, 0)))
-                g_pkB799100State->m_pkFoundEffect = pkEffect;
+            TESQuestTarget_ActiveEffect* pkEffect = *pkIter->GetItem();
+            if (pkEffect->GetSpellList()->IsTrue(pkEffect->GetSpell(0, 0)))
+                g_pkBFindQuestObjectiveTargetFuncState->m_pkFoundEffect = pkEffect;
         }
     }
 }
@@ -2250,7 +2269,7 @@ extern int g_iB79B820ValueTrait;
 
 int __cdecl BSstrcmp(const char* pcA, const char* pcB);
 
-// Compares two items by a tile float value (128/255 ordering) or, otherwise, by their sound file names via FUN_00408b20.
+// Compares two items by a tile float value (128/255 ordering) or, otherwise, by their sound file names via BSstrcmp.
 // @fnv 0x0079b820
 // pdb: MapMenu::ChallengeSortFunc | MapMenu.obj | debug, object-file run extension, low
 // pdb params: apItem1, apItem2
@@ -2269,10 +2288,10 @@ int __cdecl CompareItems(B79B820Item* pkA, B79B820Item* pkB)
     return iResult;
 }
 
-extern double DAT_0102e430;
-extern double DAT_0101e568;
+extern double kDouble_128;
+extern double g_d255;
 
-// Compares two objects by a value at DAT_011da344, falling back to the value at 0xfac, returning -1, 0 or 1.
+// Compares two objects by a value at g_iB79B820ValueTrait_011da344, falling back to the value at 0xfac, returning -1, 0 or 1.
 // @fnv 0x0079bc90
 // src: COMMUNITY 0x0079bc90
 // pdb: MapMenu::QuestSortFunc | MapMenu.obj | retail, object-file run extension, low
@@ -2282,20 +2301,20 @@ extern double DAT_0101e568;
 int __cdecl MapMenu_Quest_CompareForSorting(Tile** apFirst, Tile** apSecond)
 {
     int result2 = 0;
-    float f3 = (*apFirst)->FUN_00a011b0(DAT_011da344);
-    float f2 = (*apSecond)->FUN_00a011b0(DAT_011da344);
-    if (f3 == DAT_0102e430 && f2 == DAT_0101e568)
+    float f3 = (*apFirst)->GetFloat_00a011b0(g_iB79B820ValueTrait_011da344);
+    float f2 = (*apSecond)->GetFloat_00a011b0(g_iB79B820ValueTrait_011da344);
+    if (f3 == kDouble_128 && f2 == g_d255)
     {
         result2 = 1;
     }
-    else if (f3 == DAT_0101e568 && f2 == DAT_0102e430)
+    else if (f3 == g_d255 && f2 == kDouble_128)
     {
         result2 = -1;
     }
     else
     {
-        float g1 = (*apFirst)->FUN_00a011b0(0xfac);
-        float g3 = (*apSecond)->FUN_00a011b0(0xfac);
+        float g1 = (*apFirst)->GetFloat_00a011b0(0xfac);
+        float g3 = (*apSecond)->GetFloat_00a011b0(0xfac);
         if (g1 < g3)
         {
             result2 = -1;
@@ -2308,8 +2327,8 @@ int __cdecl MapMenu_Quest_CompareForSorting(Tile** apFirst, Tile** apSecond)
     return result2;
 }
 
-extern const double DAT_01075020;
-extern const double DAT_01075018;
+extern const double kDouble_1p2549;
+extern const double kDouble_0p127451;
 
 
 // @fnv 0x0079c450
@@ -2324,8 +2343,8 @@ MapPoint3 MapMenu::MapToWorldCoord(MapPoint3 aMapCoord, TESWorldSpace* apWorldsp
 
     if (*(int*)((char*)this + 0x80) == 0x21)
     {
-        pos.x = (float)(pos.x * DAT_01075020 - DAT_01075018);
-        pos.y = (float)(pos.y * DAT_01075020 - DAT_01075018);
+        pos.x = (float)(pos.x * kDouble_1p2549 - kDouble_0p127451);
+        pos.y = (float)(pos.y * kDouble_1p2549 - kDouble_0p127451);
     }
 
     result.x = (MapSECorner.x - MapNWCorner.x) * pos.x + MapNWCorner.x;
@@ -2340,19 +2359,19 @@ MapPoint3 MapMenu::MapToWorldCoord(MapPoint3 aMapCoord, TESWorldSpace* apWorldsp
     return result;
 }
 
-struct FUN_007a1ac0_Entry
+struct BSSimpleArray_BSStringT_char_1024_Add_Entry
 {
     unsigned int unk00;
     unsigned int unk04;
     void CallAndReturnSelf(BSStringT<char>& arString);
 };
 
-struct FUN_007a1ac0_cls
+struct BSSimpleArray_BSStringT_char_1024_Add_Class
 {
     unsigned int unk00;
-    FUN_007a1ac0_Entry* m_04;
+    BSSimpleArray_BSStringT_char_1024_Add_Entry* m_04;
     unsigned int BSSimpleArray_NiPoint2_1024_AddUninitialized();
-    void ConstructElements(FUN_007a1ac0_Entry* p, int flag);
+    void ConstructElements(BSSimpleArray_BSStringT_char_1024_Add_Entry* p, int flag);
     unsigned int BSSimpleArray_BSStringT_char_1024_Add(BSStringT<char>& s);
 };
 
@@ -2362,7 +2381,7 @@ struct FUN_007a1ac0_cls
 // pdb: BSSimpleArray<BSStringT<char>,1024>::Add | MapMenu.obj | debug, object-file run extension, low
 // pdb params: aValue
 // pdb locals: iindex
-unsigned int FUN_007a1ac0_cls::BSSimpleArray_BSStringT_char_1024_Add(BSStringT<char>& aString)
+unsigned int BSSimpleArray_BSStringT_char_1024_Add_Class::BSSimpleArray_BSStringT_char_1024_Add(BSStringT<char>& aString)
 {
     unsigned int uiIndex = BSSimpleArray_NiPoint2_1024_AddUninitialized();
     ConstructElements(&m_04[uiIndex], 1);
@@ -2377,17 +2396,18 @@ struct SpawnedSub
 
 void __cdecl SpawnedFree(void* apLB);
 
-struct FUN_007a1d60_cls
+struct ListBox_TESQuest
 {
-    virtual ~FUN_007a1d60_cls();
+    virtual ~ListBox_TESQuest();
     void Cleanup();
     SpawnedSub m_04;
 };
 
 // Runs Cleanup, then frees the object with SpawnedFree.
 // @fnv 0x007a1d60
+// src: XBOX_DEBUG_PDB 0x007a1d60
 // pdb: ListBox<TESQuest *>::~ListBox<TESQuest *> | MapMenu.obj | debug, call graph (shared callers), medium
-FUN_007a1d60_cls::~FUN_007a1d60_cls()
+ListBox_TESQuest::~ListBox_TESQuest()
 {
     Cleanup();
     SpawnedFree(this);
@@ -2405,12 +2425,12 @@ struct LBTile
 {
     Menu* GetMenu();
     LBValue* FindTraitValue(int);
-    float FUN_00a011b0(int);
+    float GetFloat_00a011b0(int);
 };
 
 struct LBMenu
 {
-    Tile* FUN_00a1ddb0(LBTile*, const char*, int);
+    Tile* Menu_RenderTemplate(LBTile*, const char*, int);
 };
 
 int __cdecl Tile_AddUserTrait(const char*, int);
@@ -2459,7 +2479,7 @@ Tile* LBox::AddItem(int item, const char* text, int (*sortFunc)(LBItem*, LBItem*
     if (parentTile && (templateName || altTemplate))
     {
         Tile* newTile =
-            ((LBMenu*)parentTile->GetMenu())->FUN_00a1ddb0(parentTile, altTemplate ? altTemplate : templateName, 0);
+            ((LBMenu*)parentTile->GetMenu())->Menu_RenderTemplate(parentTile, altTemplate ? altTemplate : templateName, 0);
         if (!newTile->GetValue(0xfaa))
             newTile->Set(0xfaa, -1);
         if (text)
@@ -2482,12 +2502,12 @@ Tile* LBox::AddItem(int item, const char* text, int (*sortFunc)(LBItem*, LBItem*
         }
         if (GetRaceCount() == 1)
         {
-            if (parentTile->FUN_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)) > _gModifierZero)
+            if (parentTile->GetFloat_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)) > _gModifierZero)
             {
                 LBValue* value = parentTile->FindTraitValue(0xfb0);
                 value->RemoveFromReactions();
                 value->Tile_Value_AddRefValueAction(0x7d0, newTile, 0xfb0);
-                value->AppendFloatAction(0x7d3, parentTile->FUN_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)));
+                value->AppendFloatAction(0x7d3, parentTile->GetFloat_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)));
                 value->Tile_Value_SetFloat(0);
             }
         }
@@ -2514,6 +2534,7 @@ public:
 
 // Updates the container highlight traits and toggles its box edges for the selected tile.
 // @fnv 0x007a6c80
+// src: XBOX_RETAIL_PDB 0x007a6c80
 // pdb: ListBox<BGSNote *>::UpdateHighlightBoxPos | MapMenu.obj | retail, call graph, high
 // pdb locals: phighlightY, pselectedHeight, hlBox, tmp
 void MapHighlightList::UpdateHighlightBox()
@@ -2539,19 +2560,19 @@ void MapHighlightList::UpdateHighlightBox()
                     HighlightTile_mapmenu* pSide = pBox->Tile_GetChildByName("top");
                     if (pSide)
                     {
-                        pSide->SetSpeechChallengeFailure_0071aa60(true);
+                        pSide->SetEnabled_0071aa60(true);
                         pSide->Tile_SetChangeFlag(8);
                         pSide = pBox->Tile_GetChildByName("bottom");
-                        pSide->SetSpeechChallengeFailure_0071aa60(true);
+                        pSide->SetEnabled_0071aa60(true);
                         pSide->Tile_SetChangeFlag(8);
                         pSide = pBox->Tile_GetChildByName("left");
-                        pSide->SetSpeechChallengeFailure_0071aa60(true);
+                        pSide->SetEnabled_0071aa60(true);
                         pSide->Tile_SetChangeFlag(8);
                         pSide = pBox->Tile_GetChildByName("right");
-                        pSide->SetSpeechChallengeFailure_0071aa60(true);
+                        pSide->SetEnabled_0071aa60(true);
                         pSide->Tile_SetChangeFlag(8);
                     }
-                    pBox->SetSpeechChallengeFailure_0071aa60(true);
+                    pBox->SetEnabled_0071aa60(true);
                     pBox->Tile_SetChangeFlag(8);
                 }
             }
@@ -2563,19 +2584,19 @@ void MapHighlightList::UpdateHighlightBox()
                     HighlightTile_mapmenu* pSide = pBox->Tile_GetChildByName("top");
                     if (pSide)
                     {
-                        pSide->SetSpeechChallengeFailure_0071aa60(false);
+                        pSide->SetEnabled_0071aa60(false);
                         pSide->Tile_SetChangeFlag(8);
                         pSide = pBox->Tile_GetChildByName("bottom");
-                        pSide->SetSpeechChallengeFailure_0071aa60(false);
+                        pSide->SetEnabled_0071aa60(false);
                         pSide->Tile_SetChangeFlag(8);
                         pSide = pBox->Tile_GetChildByName("left");
-                        pSide->SetSpeechChallengeFailure_0071aa60(false);
+                        pSide->SetEnabled_0071aa60(false);
                         pSide->Tile_SetChangeFlag(8);
                         pSide = pBox->Tile_GetChildByName("right");
-                        pSide->SetSpeechChallengeFailure_0071aa60(false);
+                        pSide->SetEnabled_0071aa60(false);
                         pSide->Tile_SetChangeFlag(8);
                     }
-                    pBox->SetSpeechChallengeFailure_0071aa60(false);
+                    pBox->SetEnabled_0071aa60(false);
                     pBox->Tile_SetChangeFlag(8);
                 }
             }
@@ -2588,8 +2609,8 @@ void MapHighlightList::UpdateHighlightBox()
     }
 }
 
-float FUN_004e4430(float);
-int BSMAX_00647b70(int, int);
+float RoundScaledValue_004e4430(float);
+int MaxI_00647b70(int, int);
 
 struct ScrollListHost
 {
@@ -2608,7 +2629,7 @@ struct ScrollListHost
 
 // Computes a scroll count from the list tile's float value and total height, sets _scroll_delta on the list tile and _number_of_items on the count tile.
 // @fnv 0x007a7080
-// src: XBOX_PDB 0x007a7080
+// src: XBOX_RETAIL_PDB 0x007a7080
 // pdb: ListBox<BGSNote *>::SetTotalListHeight | MapMenu.obj | retail, call graph, high
 // pdb locals: inumPages, flistHeight
 void ScrollListHost::ListBox_BGSNote_SetTotalListHeight()
@@ -2622,7 +2643,7 @@ void ScrollListHost::ListBox_BGSNote_SetTotalListHeight()
             if (fTotalHeight > m_fGlyphExtent)
             {
                 iCount =
-                    BSMAX_00647b70((int)FUN_004e4430(GetItemCount() * (fTotalHeight - m_fGlyphExtent) / fTotalHeight) + 1, 2);
+                    MaxI_00647b70((int)RoundScaledValue_004e4430(GetItemCount() * (fTotalHeight - m_fGlyphExtent) / fTotalHeight) + 1, 2);
             }
             if (iCount > 1)
             {
@@ -2657,7 +2678,7 @@ struct EntryNode
     EntryNode* GetNext();
 };
 
-struct FUN_007a78e0_cls
+struct Synchronize_Class
 {
     int unk00;
     EntryNode m_kNode;
@@ -2679,7 +2700,7 @@ struct FUN_007a78e0_cls
 // src: XBOX_RETAIL_PDB 0x007a78e0
 // pdb: ListBox<BGSQuestObjective *>::Synchronize | MapMenu.obj | retail, call graph, high
 // pdb locals: pnode
-void FUN_007a78e0_cls::ListBox_BGSQuestObjective_Synchronize()
+void Synchronize_Class::ListBox_BGSQuestObjective_Synchronize()
 {
     m_1c = 0;
     m_20 = 0.0f;
@@ -2695,9 +2716,9 @@ void FUN_007a78e0_cls::ListBox_BGSQuestObjective_Synchronize()
     Finish2();
 }
 
-extern double _DAT_01012060;
-float __cdecl FUN_004e4430(float);
-int __cdecl BSMAX_00647b70(int, int);
+extern double _gModifierZero_01012060_2;
+float __cdecl RoundScaledValue_004e4430(float);
+int __cdecl MaxI_00647b70(int, int);
 
 struct ListScrollHost
 {
@@ -2715,7 +2736,7 @@ struct ListScrollHost
 };
 
 // @fnv 0x007a8580
-// src: XBOX_PDB 0x007a8580
+// src: XBOX_RETAIL_PDB 0x007a8580
 // pdb: ListBox<TESChallenge *>::SetTotalListHeight | MapMenu.obj | retail, call graph, high
 // pdb locals: inumPages, flistHeight
 void ListScrollHost::ListBox_TESChallenge_SetTotalListHeight()
@@ -2724,12 +2745,12 @@ void ListScrollHost::ListBox_TESChallenge_SetTotalListHeight()
     {
         float fValue = scrollBar->GetFloat(0xfb0);
         int iVisibleItemCount = 1;
-        if (visibleHeight > _DAT_01012060 && fValue > _DAT_01012060)
+        if (visibleHeight > _gModifierZero_01012060_2 && fValue > _gModifierZero_01012060_2)
         {
             if (visibleHeight > fValue)
             {
                 iVisibleItemCount =
-                    BSMAX_00647b70((int)FUN_004e4430(GetItemCount() * (visibleHeight - fValue) / visibleHeight) + 1, 2);
+                    MaxI_00647b70((int)RoundScaledValue_004e4430(GetItemCount() * (visibleHeight - fValue) / visibleHeight) + 1, 2);
             }
             if (iVisibleItemCount > 1)
             {
@@ -2744,14 +2765,14 @@ void ListScrollHost::ListBox_TESChallenge_SetTotalListHeight()
     }
 }
 
-void __cdecl FUN_007a1490();
+void __cdecl ClearMapMemory();
 
 template <> void ListBox<BGSQuestObjective*>::ClearSelection(bool);
 template <> void ListBox<BGSNote*>::ClearSelection(bool);
 
-// Loads map_menu.xml, stores the resulting MapMenu in DAT_011da368, initializes its marker lists and tiles, and returns the menu tile or 0 on failure.
+// Loads map_menu.xml, stores the resulting MapMenu in g_pkMenu79B_011da368, initializes its marker lists and tiles, and returns the menu tile or 0 on failure.
 // @fnv 0x00796b90
-// src: XBOX_PDB 0x00796b90
+// src: XBOX_RETAIL_PDB 0x00796b90
 // pdb: MapMenu::Create | MapMenu.obj | retail, upstream name already matches, high
 // pdb locals: pin, ptile, pold_menu_tile, pavObj, ptsp
 Tile* __cdecl MapMenu_Create()
@@ -2763,14 +2784,14 @@ Tile* __cdecl MapMenu_Create()
         delete oldMenu;
     }
     Tile* menuTile = interfaceManager->CombatController_GetCombatState()->ReadFile("Data\\Menus\\Main\\map_menu.xml");
-    DAT_011da368 = (MapMenu*)menuTile->GetMenu();
-    Menu::RemoveFromXMLArchive("Data\\Menus\\Main\\map_menu.xml", DAT_011da368);
-    if (DAT_011da368 && DAT_011da368->GetClass() == 0x3ff)
+    g_pkMenu79B_011da368 = (MapMenu*)menuTile->GetMenu();
+    Menu::RemoveFromXMLArchive("Data\\Menus\\Main\\map_menu.xml", g_pkMenu79B_011da368);
+    if (g_pkMenu79B_011da368 && g_pkMenu79B_011da368->GetClass() == 0x3ff)
     {
-        DAT_011da368->Menu_SetRenderedMenu();
-        DAT_011da368->Menu::SetTileMenu((TileMenu*)menuTile, false);
-        DAT_011da368 = DAT_011da368;
-        if (!DAT_011da368->HasNoZeroEntries())
+        g_pkMenu79B_011da368->Menu_SetRenderedMenu();
+        g_pkMenu79B_011da368->Menu::SetTileMenu((TileMenu*)menuTile, false);
+        g_pkMenu79B_011da368 = g_pkMenu79B_011da368;
+        if (!g_pkMenu79B_011da368->HasNoZeroEntries())
         {
             Warning("MENUS: Map Menu Creation Failed... Are your menu and art resources up to date?");
             return 0;
@@ -2778,32 +2799,32 @@ Tile* __cdecl MapMenu_Create()
         if (menuTile->GetFloat(0xfa7) == 6006.0 || menuTile->GetFloat(0xfa7) == 102.0)
             menuTile->Set(0xfad, Tile::GetInterfaceScale(), true);
         InterfaceManager_GetSingleton()->kTutorialManager.ShowMessage(0x1a, MapMenu_GetClassStatic(), 0x200);
-        MapInterface::Interface_InitializeTabline(DAT_011da368->m_pTiles[17], 0x20, DAT_011d38ac.String(), DAT_011d204c.String(),
-                                        DAT_011d5020.String(), DAT_011d28a4.String(), DAT_011d4aec.String(), 0);
-        DAT_011da368->lbQuestsList.Initialize(DAT_011da368->m_pTiles[7], "MM_ListMarkerTemplate");
-        DAT_011da368->lbQuestsList.ClearSelection(false);
-        DAT_011da368->lbQuestObjectivesList.Initialize(DAT_011da368->m_pTiles[15], "MM_ListMarkerTemplate");
-        DAT_011da368->lbQuestObjectivesList.ClearSelection(false);
-        DAT_011da368->lbNotesList.Initialize(DAT_011da368->m_pTiles[8], "MM_ListMarkerTemplate");
-        DAT_011da368->lbNotesList.ClearSelection(false);
-        DAT_011da368->lbChallengeList.Initialize(DAT_011da368->m_pTiles[19], "MM_ListMarkerTemplate");
-        DAT_011da368->lbRadioStationsList.Initialize(DAT_011da368->m_pTiles[10], "MM_ListMarkerTemplate");
-        NiAVObject* object = DAT_011da368->m_pTiles[16]->GetModel_0056c7f0()
-                                 ? DAT_011da368->m_pTiles[16]->GetModel_0056c7f0()->NiNode_GetAtChecked(0)
+        MapInterface::Interface_InitializeTabline(g_pkMenu79B_011da368->m_pTiles[17], 0x20, sLocalMapTabText.String(), sWorldMapTabText.String(),
+                                        sQuestsTabText.String(), sMiscTabText.String(), sCommsTabText_011d4aec.String(), 0);
+        g_pkMenu79B_011da368->lbQuestsList.Initialize(g_pkMenu79B_011da368->m_pTiles[7], "MM_ListMarkerTemplate");
+        g_pkMenu79B_011da368->lbQuestsList.ClearSelection(false);
+        g_pkMenu79B_011da368->lbQuestObjectivesList.Initialize(g_pkMenu79B_011da368->m_pTiles[15], "MM_ListMarkerTemplate");
+        g_pkMenu79B_011da368->lbQuestObjectivesList.ClearSelection(false);
+        g_pkMenu79B_011da368->lbNotesList.Initialize(g_pkMenu79B_011da368->m_pTiles[8], "MM_ListMarkerTemplate");
+        g_pkMenu79B_011da368->lbNotesList.ClearSelection(false);
+        g_pkMenu79B_011da368->lbChallengeList.Initialize(g_pkMenu79B_011da368->m_pTiles[19], "MM_ListMarkerTemplate");
+        g_pkMenu79B_011da368->lbRadioStationsList.Initialize(g_pkMenu79B_011da368->m_pTiles[10], "MM_ListMarkerTemplate");
+        NiAVObject* object = g_pkMenu79B_011da368->m_pTiles[16]->GetNode_0056c7f0()
+                                 ? g_pkMenu79B_011da368->m_pTiles[16]->GetNode_0056c7f0()->NiNode_GetAtChecked(0)
                                  : 0;
         TileShaderProperty* property = object ? (TileShaderProperty*)object->GetProperty(NiShadeProperty_GetType()) : 0;
         if (property)
-            property->FUN_007700d0(true);
-        DAT_011da368->m_pTiles[6]->Set(Tile_AddUserTrait("_Title", -1), "", true);
-        DAT_011da368->m_pTiles[5]->SetFlag8000(true);
-        DAT_011da368->m_pTiles[3]->SetFlag8000(true);
-        FUN_007a1490();
-        DAT_011da368->Menu::SetMenuVisibility(true);
+            property->SetFlagAt91(true);
+        g_pkMenu79B_011da368->m_pTiles[6]->Set(Tile_AddUserTrait("_Title", -1), "", true);
+        g_pkMenu79B_011da368->m_pTiles[5]->SetFlag8000(true);
+        g_pkMenu79B_011da368->m_pTiles[3]->SetFlag8000(true);
+        ClearMapMemory();
+        g_pkMenu79B_011da368->Menu::SetMenuVisibility(true);
         return menuTile;
     }
-    else if (DAT_011da368 && DAT_011da368->FUN_00726070())
+    else if (g_pkMenu79B_011da368 && g_pkMenu79B_011da368->BSstrcat_00726070())
     {
-        delete DAT_011da368;
+        delete g_pkMenu79B_011da368;
     }
     return 0;
 }
@@ -2818,7 +2839,7 @@ struct MenuInterfaceCalls
 };
 
 // @fnv 0x00798710
-// src: COMMUNITY 0x00798710
+// src: XBOX_DEBUG_PDB 0x00798710
 // pdb: MapMenu::FastTravelCallback | MapMenu.obj | debug, object-file gap fill, medium
 void __cdecl OnPCFastTravel()
 {
@@ -2828,20 +2849,20 @@ void __cdecl OnPCFastTravel()
     }
     else
     {
-        DAT_011da368->pFastTravelMarker = 0;
+        g_pkMenu79B_011da368->pFastTravelMarker = 0;
     }
     if (!InterfaceManager_Has360Controller())
     {
-        ((Tile*)DAT_011da368->m_pTiles[6])
+        ((Tile*)g_pkMenu79B_011da368->m_pTiles[6])
             ->Tile_Set(4001, ((MenuInterfaceCalls*)InterfaceManager_GetSingleton())->InterfaceManager_GetPipboyMouseX(true) -
-                                     ((A7d*)DAT_011da368->m_pTiles[6]->GetParent())->GetTotalFloat() -
-                                     ((Tile*)DAT_011da368->m_pTiles[6])->FUN_00a011b0(4017) / 2.0);
-        ((Tile*)DAT_011da368->m_pTiles[6])
+                                     ((A7d*)g_pkMenu79B_011da368->m_pTiles[6]->GetParent())->GetTotalFloat() -
+                                     ((Tile*)g_pkMenu79B_011da368->m_pTiles[6])->GetFloat_00a011b0(4017) / 2.0);
+        ((Tile*)g_pkMenu79B_011da368->m_pTiles[6])
             ->Tile_Set(4002, ((MenuInterfaceCalls*)InterfaceManager_GetSingleton())->GetScaledValue(true) -
-                                     ((C7d*)DAT_011da368->m_pTiles[6]->GetParent())->GetAccumulatedFloat() -
-                                     ((Tile*)DAT_011da368->m_pTiles[6])->FUN_00a011b0(4016) / 2.0);
+                                     ((C7d*)g_pkMenu79B_011da368->m_pTiles[6]->GetParent())->GetAccumulatedFloat() -
+                                     ((Tile*)g_pkMenu79B_011da368->m_pTiles[6])->GetFloat_00a011b0(4016) / 2.0);
     }
-    DAT_011da368->m_pTiles[6]->Set(4003, 1);
+    g_pkMenu79B_011da368->m_pTiles[6]->Set(4003, 1);
 }
 
 char ConsumeByteAtE4();
@@ -2860,7 +2881,7 @@ struct PlayerMarkerCalls : public PlayerCharacter
 
 // Reads a mode, updates the player/map marker accordingly, resets the marker position, and repositions the marker element unless a condition holds.
 // @fnv 0x00798840
-// src: COMMUNITY 0x00798840
+// src: XBOX_RETAIL_PDB 0x00798840
 // pdb: MapMenu::SetPlayerMarkerCallback | MapMenu.obj | retail, upstream name already matches, high
 // pdb locals: cresult
 void MapMenu_SetPlayerMarkerCallback()
@@ -2871,36 +2892,36 @@ void MapMenu_SetPlayerMarkerCallback()
     case 0:
     case 3:
         ((PlayerMarkerCalls*)g_thePlayer)
-            ->PlaceMarker(reinterpret_cast<MapPoint3&>(DAT_011da368->PlayerMarkerPos), DAT_011da368->PlayerMarkerSpace);
+            ->PlaceMarker(reinterpret_cast<MapPoint3&>(g_pkMenu79B_011da368->PlayerMarkerPos), g_pkMenu79B_011da368->PlayerMarkerSpace);
         if (cMode == 0)
-            ((MapMenuMarkerCalls*)DAT_011da368)->MapMenu_DeletePlayerMarker();
-        ((MapMenuMarkerCalls*)DAT_011da368)->MapMenu_CreatePlayerMarker();
+            ((MapMenuMarkerCalls*)g_pkMenu79B_011da368)->MapMenu_DeletePlayerMarker();
+        ((MapMenuMarkerCalls*)g_pkMenu79B_011da368)->MapMenu_CreatePlayerMarker();
         break;
     case 1:
         ((PlayerMarkerCalls*)g_thePlayer)->PlayerCharacter_RemovePlayerMapMarker();
-        ((MapMenuMarkerCalls*)DAT_011da368)->MapMenu_DeletePlayerMarker();
+        ((MapMenuMarkerCalls*)g_pkMenu79B_011da368)->MapMenu_DeletePlayerMarker();
         break;
     }
-    reinterpret_cast<MapPoint3&>(DAT_011da368->PlayerMarkerPos) = MapPoint3::ZERO;
-    DAT_011da368->PlayerMarkerSpace = 0;
+    reinterpret_cast<MapPoint3&>(g_pkMenu79B_011da368->PlayerMarkerPos) = MapPoint3::ZERO;
+    g_pkMenu79B_011da368->PlayerMarkerSpace = 0;
     if (!InterfaceManager_Has360Controller())
     {
-        DAT_011da368->m_pTiles[6]->Set(0xfa1,
+        g_pkMenu79B_011da368->m_pTiles[6]->Set(0xfa1,
                                        (float)(InterfaceManager_GetSingleton()->InterfaceManager_GetPipboyMouseX() -
-                                               DAT_011da368->m_pTiles[6]->GetParent()->GetScreenX() -
-                                               DAT_011da368->m_pTiles[6]->GetFloat(0xfb1) / 2.0),
+                                               g_pkMenu79B_011da368->m_pTiles[6]->GetParent()->GetScreenX() -
+                                               g_pkMenu79B_011da368->m_pTiles[6]->GetFloat(0xfb1) / 2.0),
                                        true);
-        DAT_011da368->m_pTiles[6]->Set(0xfa2,
+        g_pkMenu79B_011da368->m_pTiles[6]->Set(0xfa2,
                                        (float)(InterfaceManager_GetSingleton()->GetScaledValue() -
-                                               DAT_011da368->m_pTiles[6]->GetParent()->GetScreenY() -
-                                               DAT_011da368->m_pTiles[6]->GetFloat(0xfb0) / 2.0),
+                                               g_pkMenu79B_011da368->m_pTiles[6]->GetParent()->GetScreenY() -
+                                               g_pkMenu79B_011da368->m_pTiles[6]->GetFloat(0xfb0) / 2.0),
                                        true);
     }
-    DAT_011da368->m_pTiles[6]->Set(0xfa3, 1);
+    g_pkMenu79B_011da368->m_pTiles[6]->Set(0xfa3, 1);
 }
 
 int __cdecl MinInt(int, int);
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl PrjMax_00404010(float, float);
 int __cdecl Tile_TextToTrait(const char*);
 
 class MapChallengeText : public TESChallenge
@@ -2943,9 +2964,9 @@ void MapMenu_Shell::MapMenu_LoadChallenge(TESChallenge* apChallenge)
 
     height8 = FontManager::Instance()->GetStringDimensions(buffer_, 1, 400.0f, 0).y;
     fUnk218 = height8 - dataTextTile_2->GetParent()->GetFloat(0xfb0);
-    fUnk218 = BSMAX_00404010(0.0f, fUnk218);
+    fUnk218 = PrjMax_00404010(0.0f, fUnk218);
 
-    scrollbarTile7->Set(Tile_TextToTrait("_number_of_items"), FUN_004e4430(fUnk218 / kScrollDelta) + 1.0, true);
+    scrollbarTile7->Set(Tile_TextToTrait("_number_of_items"), RoundScaledValue_004e4430(fUnk218 / kScrollDelta) + 1.0, true);
     scrollbarTile7->Set(Tile_TextToTrait("_current_value"), 0.0f, false);
     ((Tile*)scrollbarTile7)->SetTraitFloat(Tile_TextToTrait("_SetInCode"), 1.0f);
 }
@@ -2956,7 +2977,7 @@ struct WidgetTile
     void Tile_Set(int before, float value, int flag);
     void SetTraitFloat(int before, float value);
     void SetTraitFloat(int before);
-    double FUN_00a011b0(int before);
+    double GetFloat_00a011b0(int before);
     bool IsTraitNonZero(int before);
 };
 struct WidgetSource
@@ -2974,11 +2995,11 @@ struct UIManager
 };
 struct Clock
 {
-    int FUN_00825c00();
+    int GetSection_00825c00();
 };
 struct Metrics
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 struct ElementList
 {
@@ -3004,31 +3025,32 @@ bool __cdecl Interface_Has360Controller();
 double __cdecl NiAbs_00408820(float value);
 int __cdecl Tile_TextToTrait(const void* key);
 int __cdecl Tile_TextToTrait(const void* key, float value);
-int __cdecl FUN_00ec62c0();
+int __cdecl Stamp_00ec62c0();
 void __cdecl InterfaceManager_PlayMenuSound(int);
 void __cdecl Interface_SetInventoryMenuVisible(int, int, int);
 void __cdecl ShowStatsMenu(int, int);
 
-extern WorldInput* DAT_011dea0c;
-extern const double DAT_010718f0;
-extern const double DAT_010745f8;
-extern const double DAT_01074f38;
-extern const double DAT_01074f30;
-extern const double DAT_0102fc70;
-extern const double DAT_01029790;
-extern const double DAT_01012060;
-extern const float DAT_01012054;
-extern const float DAT_01018204;
-extern Clock DAT_011f6394;
-extern Metrics DAT_011d8b88;
-extern int DAT_011da404;
-extern int DAT_011da348;
-extern const char DAT_01074ec8[];
-extern const char DAT_010702d8[];
-extern const char DAT_01070250[];
+extern WorldInput* g_osGlobals_011dea0c;
+extern const double kDouble_7849;
+extern const double kDouble_8689;
+extern const double kDouble_0p075;
+extern const double kDouble_m20;
+extern const double kDouble_20;
+extern const double g_C273D0RandMax_01029790;
+extern const double _gModifierZero_01012060;
+extern const float kFloat_m1_01012054;
+extern const float kFloat_1p2_01018204;
+extern Clock g_timeGlobal_011f6394_2;
+extern Metrics fKeyRepeatInterval;
+extern int g_uiLastMapControllerInputTime;
+extern int g_iMapSelectedTrait;
+extern const char str_MMTextScrollbar[];
+extern const char str_CurrentValue[];
+extern const char str_SetInCode[];
 
 // Handles a UI input command: updates property widgets from world input, adjusts the current tile, and dispatches mode changes and history actions.
 // @fnv 0x00799790
+// src: XBOX_RETAIL_PDB 0x00799790
 // pdb: MapMenu::DoGamepad | MapMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 // pdb locals: bresult, iyAxis, pcontrols, cimaxAxisValue, ixAxis, fyscale, pscrollbar, iscrollDelta, icurrScrollbarValue, iUT_CurrentValue, xelem, pcurrTile
@@ -3042,28 +3064,28 @@ bool MapMenu::HandleControllerInput(int aiButton, Tile* afValue)
 
         if (Interface_Has360Controller())
         {
-            WidgetTile* selectedProperty = DAT_011dea0c->Main_GetControls();
+            WidgetTile* selectedProperty = g_osGlobals_011dea0c->Main_GetControls();
             int valueY = 0x7fff;
             int valueX = 0;
             int selected = 0;
             if (iCurrentPage == 0x20 || iCurrentPage == 0x21)
             {
                 float value = 0.0f;
-                selected = DAT_011dea0c->Main_GetControls(0, 8)->GetAxisState();
-                if (NiAbs_00408820((float)selected) <= DAT_010718f0)
+                selected = g_osGlobals_011dea0c->Main_GetControls(0, 8)->GetAxisState();
+                if (NiAbs_00408820((float)selected) <= kDouble_7849)
                     selected = 0;
                 if (selected != 0)
                 {
-                    value = (float)NiAbs_00408820((float)((double)selected / DAT_01029790));
-                    static_cast<ZoomMenu*>(this)->MapMenu_ZoomMap(selected > 0, (float)(1.0 + (double)value * DAT_01074f38));
+                    value = (float)NiAbs_00408820((float)((double)selected / g_C273D0RandMax_01029790));
+                    static_cast<ZoomMenu*>(this)->MapMenu_ZoomMap(selected > 0, (float)(1.0 + (double)value * kDouble_0p075));
                     changed = true;
                 }
             }
-            valueX = DAT_011dea0c->Main_GetControls(0, 9)->GetAxisState();
-            selected = DAT_011dea0c->Main_GetControls(0, 10)->GetAxisState();
-            if (NiAbs_00408820((float)valueX) <= DAT_010745f8)
+            valueX = g_osGlobals_011dea0c->Main_GetControls(0, 9)->GetAxisState();
+            selected = g_osGlobals_011dea0c->Main_GetControls(0, 10)->GetAxisState();
+            if (NiAbs_00408820((float)valueX) <= kDouble_8689)
                 valueX = 0;
-            if (NiAbs_00408820((float)selected) <= DAT_010745f8)
+            if (NiAbs_00408820((float)selected) <= kDouble_8689)
                 selected = 0;
             switch (iCurrentPage)
             {
@@ -3075,14 +3097,14 @@ bool MapMenu::HandleControllerInput(int aiButton, Tile* afValue)
                     {
                         reinterpret_cast<WidgetTile*>(pMapTile)->Tile_Set(0xfea, 1.0f, 1);
                         reinterpret_cast<WidgetTile*>(pMapTile)->Tile_Set(0xfeb, 1.0f, 1);
-                        reinterpret_cast<WidgetTile*>(pMapTile)->SetTraitFloat(0xfee, (float)((double)valueX * DAT_01074f30 / DAT_01029790));
-                        reinterpret_cast<WidgetTile*>(pMapTile)->SetTraitFloat(0xfef, (float)((double)selected * DAT_0102fc70 / DAT_01029790));
+                        reinterpret_cast<WidgetTile*>(pMapTile)->SetTraitFloat(0xfee, (float)((double)valueX * kDouble_m20 / g_C273D0RandMax_01029790));
+                        reinterpret_cast<WidgetTile*>(pMapTile)->SetTraitFloat(0xfef, (float)((double)selected * kDouble_20 / g_C273D0RandMax_01029790));
                         changed = true;
                     }
                     else
                     {
-                        reinterpret_cast<WidgetTile*>(pMapTile)->Tile_Set(0xfea, DAT_01012054, 1);
-                        reinterpret_cast<WidgetTile*>(pMapTile)->Tile_Set(0xfeb, DAT_01012054, 1);
+                        reinterpret_cast<WidgetTile*>(pMapTile)->Tile_Set(0xfea, kFloat_m1_01012054, 1);
+                        reinterpret_cast<WidgetTile*>(pMapTile)->Tile_Set(0xfeb, kFloat_m1_01012054, 1);
                     }
                     UpdateMapHighlight();
                 }
@@ -3090,25 +3112,25 @@ bool MapMenu::HandleControllerInput(int aiButton, Tile* afValue)
             case 0x22:
             case 0x23: {
                 WidgetTile* item =
-                    iCurrentPage == 0x22 ? (WidgetTile*)reinterpret_cast<Clock&>(lbQuestObjectivesList).FUN_00825c00() : reinterpret_cast<WidgetSource*>(m_pTiles[13])->Tile_GetChildByName(DAT_01074ec8);
-                if (item && item->FUN_00a011b0(0xfa3) != DAT_01012060)
+                    iCurrentPage == 0x22 ? (WidgetTile*)reinterpret_cast<Clock&>(lbQuestObjectivesList).GetSection_00825c00() : reinterpret_cast<WidgetSource*>(m_pTiles[13])->Tile_GetChildByName(str_MMTextScrollbar);
+                if (item && item->GetFloat_00a011b0(0xfa3) != _gModifierZero_01012060)
                 {
                     int direction = 0;
                     if (selected)
                         direction = (selected < 0) ? 1 : -1;
                     if (direction)
                     {
-                        if (!DAT_011da404 || (double)(unsigned)(DAT_011f6394.FUN_00825c00() - DAT_011da404) >
-                                                 (double)*DAT_011d8b88.Setting_Float_00403e20())
+                        if (!g_uiLastMapControllerInputTime || (double)(unsigned)(g_timeGlobal_011f6394_2.GetSection_00825c00() - g_uiLastMapControllerInputTime) >
+                                                 (double)*fKeyRepeatInterval.Float_00403e20())
                         {
-                            int before = Tile_TextToTrait(DAT_010702d8);
-                            int property = (int)item->FUN_00a011b0(before);
+                            int before = Tile_TextToTrait(str_CurrentValue);
+                            int property = (int)item->GetFloat_00a011b0(before);
                             item->Tile_Set(before, (float)(property + direction), 0);
-                            if ((double)property != item->FUN_00a011b0(before))
+                            if ((double)property != item->GetFloat_00a011b0(before))
                             {
-                                item->SetTraitFloat(Tile_TextToTrait(DAT_01070250), 1.0f);
+                                item->SetTraitFloat(Tile_TextToTrait(str_SetInCode), 1.0f);
                             }
-                            DAT_011da404 = DAT_011f6394.FUN_00825c00();
+                            g_uiLastMapControllerInputTime = g_timeGlobal_011f6394_2.GetSection_00825c00();
                             changed = true;
                         }
                     }
@@ -3136,7 +3158,7 @@ bool MapMenu::HandleControllerInput(int aiButton, Tile* afValue)
                 while (cursor != 0)
                 {
                     int value = *reinterpret_cast<CollectionHolder*>(m_pTiles[4])->list.NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetNext(&cursor);
-                    if (((WidgetTile*)value)->IsTraitNonZero(DAT_011da348))
+                    if (((WidgetTile*)value)->IsTraitNonZero(g_iMapSelectedTrait))
                     {
                         HandleSelection(0x1a, reinterpret_cast<Tile*>(value));
                         changed = true;
@@ -3149,7 +3171,7 @@ bool MapMenu::HandleControllerInput(int aiButton, Tile* afValue)
         case 0x10:
             if (iCurrentPage == 0x20 || iCurrentPage == 0x21)
             {
-                static_cast<ZoomMenu*>(this)->MapMenu_ZoomMap(aiButton == 0x10, DAT_01018204);
+                static_cast<ZoomMenu*>(this)->MapMenu_ZoomMap(aiButton == 0x10, kFloat_1p2_01018204);
                 changed = true;
             }
             break;
@@ -3179,7 +3201,7 @@ struct RenderState
 };
 RenderState* GetRenderState();
 extern SettingT_GameSettingCollection_ localeSetting;
-extern SettingT_GameSettingCollection_ g_011d4aec;
+extern SettingT_GameSettingCollection_ sCommsTabText;
 int TraitID(const char*);
 // @fnv 0x0079aba0
 // src: XBOX_RETAIL_PDB 0x0079aba0
@@ -3187,40 +3209,40 @@ int TraitID(const char*);
 // pdb locals: iMinute, fHour, strtemp
 void MapMenu::UpdateMenu()
 {
-    if (DAT_011da368 && GetRenderState()->IsReady())
+    if (g_pkMenu79B_011da368 && GetRenderState()->IsReady())
     {
         BSStringT<char> text;
         float hour = calendarState.GetGameTime();
         int minutes = (hour - (int)hour) * 60.0;
         text.PrintfString("%s, %d:%02d", (const char*)calendarState.Calendar_GetDateString(), (int)hour, minutes);
-        DAT_011da368->m_pTiles[1]->Set(0xfc4, (const char*)text, true);
+        g_pkMenu79B_011da368->m_pTiles[1]->Set(0xfc4, (const char*)text, true);
         g_thePlayer->SetDateTimeText(text);
-        DAT_011da368->m_pTiles[0]->Set(0xfc4, (const char*)text, true);
+        g_pkMenu79B_011da368->m_pTiles[0]->Set(0xfc4, (const char*)text, true);
         if (BSstrcmp(localeSetting.String(), "ENGLISH"))
         {
-            DAT_011da368->m_pTiles[11]->Set(TraitID("_Title_1"), DAT_011d1da8.String(), true);
-            DAT_011da368->m_pTiles[11]->Set(TraitID("_Title_2"), DAT_011d3f64.String(), true);
-            DAT_011da368->m_pTiles[11]->Set(TraitID("_Title_3"), DAT_011d45f4.String(), true);
-            DAT_011da368->m_pTiles[11]->Set(TraitID("_Title_4"), DAT_011d3414.String(), true);
-            DAT_011da368->m_pTiles[11]->Set(TraitID("_Title_5"), DAT_011d2f10.String(), true);
-            DAT_011da368->m_pTiles[11]->GetValue(DAT_011da354)->SetBooleanValue(true);
-            DAT_011da368->m_pTiles[12]->Set(TraitID("_Title_1"), DAT_011d3180.String(), true);
-            DAT_011da368->m_pTiles[12]->Set(TraitID("_Title_2"), DAT_011d4cfc.String(), true);
-            DAT_011da368->m_pTiles[12]->Set(TraitID("_Title_3"), DAT_011d27a8.String(), true);
-            DAT_011da368->m_pTiles[12]->Set(TraitID("_Title_4"), DAT_011d3798.String(), true);
-            DAT_011da368->m_pTiles[12]->Set(TraitID("_Title_5"), DAT_011d3210.String(), true);
-            DAT_011da368->m_pTiles[12]->GetValue(DAT_011da354)->SetBooleanValue(true);
-            DAT_011da368->m_pTiles[17]->GetChildById(0x24)->Set(0xfc4, g_011d4aec.String(), true);
-            DAT_011da368->FUN_00726070()->GetNamedChild("MM_Headline_Title")->Set(0xfc4, DAT_011d21e4.String(), true);
+            g_pkMenu79B_011da368->m_pTiles[11]->Set(TraitID("_Title_1"), sTravel.String(), true);
+            g_pkMenu79B_011da368->m_pTiles[11]->Set(TraitID("_Title_2"), sMakeActiveQuest.String(), true);
+            g_pkMenu79B_011da368->m_pTiles[11]->Set(TraitID("_Title_3"), sPlayAudio.String(), true);
+            g_pkMenu79B_011da368->m_pTiles[11]->Set(TraitID("_Title_4"), sTune.String(), true);
+            g_pkMenu79B_011da368->m_pTiles[11]->Set(TraitID("_Title_5"), sStopAudio.String(), true);
+            g_pkMenu79B_011da368->m_pTiles[11]->GetValue(g_iMapTitleTrait)->SetBooleanValue(true);
+            g_pkMenu79B_011da368->m_pTiles[12]->Set(TraitID("_Title_1"), sPlaceMarker.String(), true);
+            g_pkMenu79B_011da368->m_pTiles[12]->Set(TraitID("_Title_2"), sShowLocation.String(), true);
+            g_pkMenu79B_011da368->m_pTiles[12]->Set(TraitID("_Title_3"), sShowAllNotes.String(), true);
+            g_pkMenu79B_011da368->m_pTiles[12]->Set(TraitID("_Title_4"), sShowActiveNotes.String(), true);
+            g_pkMenu79B_011da368->m_pTiles[12]->Set(TraitID("_Title_5"), sNextChallenge.String(), true);
+            g_pkMenu79B_011da368->m_pTiles[12]->GetValue(g_iMapTitleTrait)->SetBooleanValue(true);
+            g_pkMenu79B_011da368->m_pTiles[17]->GetChildById(0x24)->Set(0xfc4, sCommsTabText.String(), true);
+            g_pkMenu79B_011da368->BSstrcat_00726070()->GetNamedChild("MM_Headline_Title")->Set(0xfc4, sData.String(), true);
         }
-        DAT_011da368->UpdateSelectedQuestMarkers();
+        g_pkMenu79B_011da368->UpdateSelectedQuestMarkers();
     }
 }
 
 class NoteTile
 {
   public:
-    void FUN_00700320(int m_uiSoundID, int iValue);
+    void Set_00700320(int m_uiSoundID, int iValue);
     void Tile_Set(int m_uiSoundID, float fValue, bool bPropagate);
 };
 class NotesListBox
@@ -3245,7 +3267,7 @@ class NoteSource
     BGSNote* GetItemAt(int iIndex);
     void* PlayerCharacter_GetActiveQuest();
 };
-extern NoteSource* DAT_011dea3c;
+extern NoteSource* g_thePlayer_011dea3c_2;
 int __cdecl Tile_TextToTrait(const char* pcTrait);
 
 
@@ -3255,21 +3277,21 @@ int __cdecl Tile_TextToTrait(const char* pcTrait);
 // pdb locals: inextY, inoteCt, pcurrNote, pnewTile
 void MapMenu::UpdateNotes()
 {
-    if (DAT_011da368)
+    if (g_pkMenu79B_011da368)
     {
         int iUnusedCount = 0;
         reinterpret_cast<NotesListBox&>(lbNotesList).FreeAllTiles();
-        for (int i = 0; i < DAT_011dea3c->PlayerCharacter_GetNumberofNotes(); i++)
+        for (int i = 0; i < g_thePlayer_011dea3c_2->PlayerCharacter_GetNumberofNotes(); i++)
         {
-            BGSNote* pkNote = DAT_011dea3c->GetItemAt(i);
+            BGSNote* pkNote = g_thePlayer_011dea3c_2->GetItemAt(i);
             NoteTile* pkTile2 = reinterpret_cast<NotesListBox&>(lbNotesList).ListBox_BGSNote_AddItem(pkNote, pkNote->TESFullName::GetFullName(), 0, 0);
-            pkTile2->FUN_00700320(0xfaa, 0x18);
-            pkTile2->Tile_Set(DAT_011da344, pkNote->GetUnk7d() ? 128.0f : 255.0f, true);
+            pkTile2->Set_00700320(0xfaa, 0x18);
+            pkTile2->Tile_Set(g_iB79B820ValueTrait_011da344, pkNote->GetUnk7d() ? 128.0f : 255.0f, true);
         }
         reinterpret_cast<NotesListBox&>(lbNotesList).ListBox_BGSNote_SetEnabled(true);
         reinterpret_cast<NotesListBox&>(lbNotesList).ApplyNoteFilter(MapMenu_ShouldHideNote);
-        reinterpret_cast<NoteTile*>(m_pTiles[12])->FUN_00700320(Tile_TextToTrait("_ShowingAllNotes"), bShowingAllNotes);
-        reinterpret_cast<NoteTile*>(m_pTiles[12])->FUN_00700320(0xfaf, DAT_011dea3c->PlayerCharacter_GetActiveQuest() != 0);
+        reinterpret_cast<NoteTile*>(m_pTiles[12])->Set_00700320(Tile_TextToTrait("_ShowingAllNotes"), bShowingAllNotes);
+        reinterpret_cast<NoteTile*>(m_pTiles[12])->Set_00700320(0xfaf, g_thePlayer_011dea3c_2->PlayerCharacter_GetActiveQuest() != 0);
     }
 }
 
@@ -3327,18 +3349,18 @@ struct Challenge600
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14;
     TESFullName name;
-    int FUN_005f5930();
+    int GetStartsLocked_005f5930();
     int TESChallenge_GetUnlocked();
     int TESChallenge_GetCompleted();
 };
 struct Node600
 {
-    Challenge600*& FUN_006815c0();
-    Node600* FUN_00726070();
+    Challenge600*& GetItem_Class_006815c0();
+    Node600* BSstrcat_00726070();
 };
 struct Handler600
 {
-    Node600* FUN_00461150();
+    Node600* GetTESChallengeList_00461150();
 };
 extern Handler600* g_dataHandler;
 
@@ -3365,35 +3387,35 @@ struct List600
 void MapMenu::UpdateChallenges()
 {
     reinterpret_cast<List600&>(lbChallengeList).Clear();
-    Node600* node = g_dataHandler->FUN_00461150();
+    Node600* node = g_dataHandler->GetTESChallengeList_00461150();
     Challenge600* item = 0;
     while (node)
     {
-        item = node->FUN_006815c0();
-        if (item && (!item->FUN_005f5930() || item->TESChallenge_GetUnlocked()))
+        item = node->GetItem_Class_006815c0();
+        if (item && (!item->GetStartsLocked_005f5930() || item->TESChallenge_GetUnlocked()))
         {
             Tile* tile = reinterpret_cast<List600&>(lbChallengeList).AddItem(item, item->name.GetFullName(), 0, 0);
-            tile->FUN_00700320(0xfaa, 0x18);
-            tile->Tile_Set(DAT_011da344, item->TESChallenge_GetCompleted() ? 128.0f : 255.0f, true);
+            tile->Set_00700320(0xfaa, 0x18);
+            tile->Tile_Set(g_iB79B820ValueTrait_011da344, item->TESChallenge_GetCompleted() ? 128.0f : 255.0f, true);
         }
-        node = node->FUN_00726070();
+        node = node->BSstrcat_00726070();
     }
     reinterpret_cast<List600&>(lbChallengeList).ListBox_TESChallenge_Filter(MapMenu_ChallengeFilterFunc);
     reinterpret_cast<List600&>(lbChallengeList).Sort(CompareItems);
 }
 
-namespace fnv_0079bea0 {
-extern "C" int DAT_011dea3c;
-extern "C" int DAT_011da348;
-extern "C" int DAT_011da344;
-extern "C" float DAT_0101e704;
-extern "C" float DAT_01023cd8;
+namespace fnv_RefreshRadioList {
+extern "C" int g_thePlayer_011dea3c_2;
+extern "C" int g_iMapSelectedTrait;
+extern "C" int g_iB79B820ValueTrait_011da344;
+extern "C" float kFloat_128_0101e704;
+extern "C" float kFloat_255;
 
-extern "C" void __cdecl FUN_004ff1a0(int, void*, int);
+extern "C" void __cdecl GetRadioStationsInRangeOfRef(int, void*, int);
 extern unsigned int __cdecl GetPipboyRadio();
 extern BSSimpleList<unsigned int>* __cdecl FalloutRadio_GetDiscoveredStationsList();
 extern bool MapMenu_RadioFilterFunc(RefH*);
-extern int __cdecl CompareMobileObjects(FUN_0079bd70_data*, FUN_0079bd70_data*);
+extern int __cdecl CompareMobileObjects(CompareMobileObjects_data*, CompareMobileObjects_data*);
 
 struct RadioEntry
 {
@@ -3401,12 +3423,12 @@ struct RadioEntry
 };
 struct RadioTile : Tile
 {
-    void FUN_00707e10(unsigned int);
+    void Tile_SetName(unsigned int);
 };
 struct UIRecord : BSStringT<char>
 {
     bool BSSimpleList_TESLevSpell_IsInList(unsigned int*);
-    void FUN_00470470();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 struct RadioList
 {
@@ -3417,27 +3439,27 @@ struct RadioList
 typedef void(__thiscall* RadioMethod)(RadioList*);
 typedef void(__thiscall* RadioCallback)(RadioList*, void*);
 // @fnv 0x0079bea0
-}  // namespace fnv_0079bea0
+}  // namespace fnv_RefreshRadioList
 
 void MapMenu::RefreshRadioList()
 {
-    fnv_0079bea0::UIRecord record;
-    fnv_0079bea0::FUN_004ff1a0(fnv_0079bea0::DAT_011dea3c, &record, 0);
-    ((fnv_0079bea0::RadioMethod)((fnv_0079bea0::RadioList*)&lbRadioStationsList)->vtable[7])((fnv_0079bea0::RadioList*)&lbRadioStationsList);
-    for (BSSimpleList<unsigned int>* node = fnv_0079bea0::FalloutRadio_GetDiscoveredStationsList(); node && node->GetItem(); node = node->GetNext())
+    fnv_RefreshRadioList::UIRecord record;
+    fnv_RefreshRadioList::GetRadioStationsInRangeOfRef(fnv_RefreshRadioList::g_thePlayer_011dea3c_2, &record, 0);
+    ((fnv_RefreshRadioList::RadioMethod)((fnv_RefreshRadioList::RadioList*)&lbRadioStationsList)->vtable[7])((fnv_RefreshRadioList::RadioList*)&lbRadioStationsList);
+    for (BSSimpleList<unsigned int>* node = fnv_RefreshRadioList::FalloutRadio_GetDiscoveredStationsList(); node && node->GetItem(); node = node->GetNext())
     {
-        fnv_0079bea0::RadioTile* tile =
-            (fnv_0079bea0::RadioTile*)((fnv_0079bea0::RadioList*)&lbRadioStationsList)
-                ->ListBox_TESObjectREFR_AddItem((fnv_0079bea0::RadioEntry*)node->GetItem(), ((fnv_0079bea0::RadioEntry*)node->GetItem())->TESObjectREFR_GetFullName(), 0, 0);
+        fnv_RefreshRadioList::RadioTile* tile =
+            (fnv_RefreshRadioList::RadioTile*)((fnv_RefreshRadioList::RadioList*)&lbRadioStationsList)
+                ->ListBox_TESObjectREFR_AddItem((fnv_RefreshRadioList::RadioEntry*)node->GetItem(), ((fnv_RefreshRadioList::RadioEntry*)node->GetItem())->TESObjectREFR_GetFullName(), 0, 0);
         tile->Set(0xfaa, 0x19);
-        tile->FUN_00707e10(((fnv_0079bea0::RadioEntry*)node->GetItem())->TESObjectREFR_GetFullName());
-        tile->Set(fnv_0079bea0::DAT_011da348, fnv_0079bea0::GetPipboyRadio() && node->GetItem() == *(unsigned int*)fnv_0079bea0::GetPipboyRadio());
-        tile->Set(fnv_0079bea0::DAT_011da344, record.BSSimpleList_TESLevSpell_IsInList(&node->GetItem()) ? fnv_0079bea0::DAT_01023cd8 : fnv_0079bea0::DAT_0101e704, true);
+        tile->Tile_SetName(((fnv_RefreshRadioList::RadioEntry*)node->GetItem())->TESObjectREFR_GetFullName());
+        tile->Set(fnv_RefreshRadioList::g_iMapSelectedTrait, fnv_RefreshRadioList::GetPipboyRadio() && node->GetItem() == *(unsigned int*)fnv_RefreshRadioList::GetPipboyRadio());
+        tile->Set(fnv_RefreshRadioList::g_iB79B820ValueTrait_011da344, record.BSSimpleList_TESLevSpell_IsInList(&node->GetItem()) ? fnv_RefreshRadioList::kFloat_255 : fnv_RefreshRadioList::kFloat_128_0101e704, true);
     }
-    ((fnv_0079bea0::RadioList*)&lbRadioStationsList)->ListBox_TESObjectREFR_Filter(&fnv_0079bea0::MapMenu_RadioFilterFunc);
-    ((fnv_0079bea0::RadioCallback)((fnv_0079bea0::RadioList*)&lbRadioStationsList)->vtable[8])((fnv_0079bea0::RadioList*)&lbRadioStationsList,
-                                                                   (void*)&fnv_0079bea0::CompareMobileObjects);
-    record.FUN_00470470();
+    ((fnv_RefreshRadioList::RadioList*)&lbRadioStationsList)->ListBox_TESObjectREFR_Filter(&fnv_RefreshRadioList::MapMenu_RadioFilterFunc);
+    ((fnv_RefreshRadioList::RadioCallback)((fnv_RefreshRadioList::RadioList*)&lbRadioStationsList)->vtable[8])((fnv_RefreshRadioList::RadioList*)&lbRadioStationsList,
+                                                                   (void*)&fnv_RefreshRadioList::CompareMobileObjects);
+    record.BSSimpleList_VATS_COMMAND_RemoveAll();
 }
 
 
@@ -3451,15 +3473,15 @@ struct WaveProperty
 {
     void SetFloats(float, float);
 };
-extern MapMenu* DAT_011da368;
-extern float DAT_011da414;
-extern unsigned int DAT_011da418;
-extern SettingT_GameSettingCollection_ g_011d505c;
+extern MapMenu* g_pkMenu79B_011da368;
+extern float g_fMapWaveformScroll;
+extern unsigned int g_uiMapWaveformLastTick;
+extern SettingT_GameSettingCollection_ sRadioWaveformFileFormat;
 unsigned int gm_GetTickCount();
 unsigned int DialogueRandom();
 int formatText(char*, unsigned int, const char*, ...);
 int CopyMapWaveText(char*, unsigned int, const char*);
-// Drives a wave property's animation over 750ms, stepping DAT_011da414 every 10ms and picking a random direction label when done.
+// Drives a wave property's animation over 750ms, stepping g_fMapWaveformScroll every 10ms and picking a random direction label when done.
 // @fnv 0x0079c0c0
 // src: XBOX_RETAIL_PDB 0x0079c0c0
 // pdb: MapMenu::UpdateWaveform | MapMenu.obj | retail, string-set bridge, high
@@ -3470,25 +3492,25 @@ void __fastcall MapMenu_UpdateWaveform(MapMenu* menu)
     const int interval5 = 10;
     char buffer_[64];
     NiAVObject* object =
-        DAT_011da368->m_pTiles[16]->GetModel_0056c7f0() ? DAT_011da368->m_pTiles[16]->GetModel_0056c7f0()->NiNode_GetAtChecked(0) : 0;
+        g_pkMenu79B_011da368->m_pTiles[16]->GetNode_0056c7f0() ? g_pkMenu79B_011da368->m_pTiles[16]->GetNode_0056c7f0()->NiNode_GetAtChecked(0) : 0;
     WaveProperty* property = object ? (WaveProperty*)object->GetProperty(NiShadeProperty_GetType()) : 0;
     if (!property)
         return;
     if (menu->fWaveformAnimationStartTime == 0.0)
     {
         AnimationRef reference2(0);
-        formatText(buffer_, 64, g_011d505c.String(), menu->m_pTiles[16]->GetString(0xfd2));
-        DAT_011da368->m_pTiles[16]->Set(0xfcc, buffer_, true);
+        formatText(buffer_, 64, sRadioWaveformFileFormat.String(), menu->m_pTiles[16]->GetString(0xfd2));
+        g_pkMenu79B_011da368->m_pTiles[16]->Set(0xfcc, buffer_, true);
         menu->fWaveformAnimationStartTime = (float)gm_GetTickCount();
         menu->m_pTiles[16]->Set(0xfa3, 1);
     }
-    if (gm_GetTickCount() - DAT_011da418 >= interval5)
+    if (gm_GetTickCount() - g_uiMapWaveformLastTick >= interval5)
     {
-        property->SetFloats(DAT_011da414, 0.0f);
-        DAT_011da414 = DAT_011da414 + 0.1f;
-        if (DAT_011da414 > 1.0)
-            DAT_011da414 = DAT_011da414 - 1.0;
-        DAT_011da418 = gm_GetTickCount();
+        property->SetFloats(g_fMapWaveformScroll, 0.0f);
+        g_fMapWaveformScroll = g_fMapWaveformScroll + 0.1f;
+        if (g_fMapWaveformScroll > 1.0)
+            g_fMapWaveformScroll = g_fMapWaveformScroll - 1.0;
+        g_uiMapWaveformLastTick = gm_GetTickCount();
     }
     if ((float)gm_GetTickCount() - menu->fWaveformAnimationStartTime >= duration9)
     {
@@ -3557,29 +3579,29 @@ ZoomInterface* GetInterface();
 extern ZoomTES* zoomTES;
 extern ZoomInt zoomGrid;
 extern ZoomSetting zoomSound, zoomSpeed;
-extern int DAT_011da35c;
+extern int g_iMapMagnificationTrait;
 bool MapMenu_ShouldRenderLocalMap();
 float BSMIN(float, float);
-float BSMAX_00404010(float, float);
-extern ZoomSetting originalRuntimeFloatSetting1242;
-extern ZoomSetting originalRuntimeFloatSetting1243;
-extern ZoomSetting originalRuntimeFloatSetting1244;
-extern ZoomSetting originalRuntimeFloatSetting1245;
-extern ZoomSetting originalRuntimeFloatSetting1246;
-extern ZoomSetting originalRuntimeFloatSetting1247;
-extern ZoomSetting originalRuntimeFloatSetting1248;
-extern ZoomSetting originalRuntimeFloatSetting1249;
-extern ZoomSetting originalRuntimeFloatSetting1250;
-extern ZoomSetting originalRuntimeFloatSetting1251;
-extern ZoomSetting originalRuntimeFloatSetting1252;
-extern ZoomSetting originalRuntimeFloatSetting1253;
-extern ZoomSetting originalRuntimeFloatSetting1254;
-extern ZoomSetting originalRuntimeFloatSetting1255;
-extern ZoomSetting originalRuntimeFloatSetting1256;
-extern ZoomSetting originalRuntimeFloatSetting1257;
+float PrjMax_00404010(float, float);
+extern ZoomSetting fWorldMapMinZoom;
+extern ZoomSetting fWorldMapMaxZoom;
+extern ZoomSetting fWorldMapMarkerMinSize;
+extern ZoomSetting fWorldMapMarkerMaxSize;
+extern ZoomSetting fWorldQuestMarkerMinSize;
+extern ZoomSetting fWorldQuestMarkerMaxSize;
+extern ZoomSetting fWorldfPlayerCursorMinSize;
+extern ZoomSetting fWorldPlayerCursorMaxSize;
+extern ZoomSetting fLocalMapMinZoom;
+extern ZoomSetting fLocalMapMaxZoom;
+extern ZoomSetting fLocalMapMarkerMinSize;
+extern ZoomSetting fLocalMapMarkerMaxSize;
+extern ZoomSetting fLocalQuestMarkerMinSize;
+extern ZoomSetting fLocalQuestMarkerMaxSize;
+extern ZoomSetting fLocalfPlayerCursorMinSize;
+extern ZoomSetting fLocalPlayerCursorMaxSize;
 // Zooms the map tile by a factor, updates its scale and position, rescales grid children on page 32, plays the zoom sound and finishes the menu.
 // @fnv 0x0079c5a0
-// src: XBOX_PDB 0x0079c5a0
+// src: XBOX_RETAIL_PDB 0x0079c5a0
 // pdb: MapMenu::ZoomMap | MapMenu.obj | retail, upstream name already matches, high
 // pdb params: abZoomIn, afZoomDelta
 // pdb locals: MapCenter, bmagnificationChange, fnewMagnification, fmagnificationRatio, pmapModel, uimapside, isubmapCt, ptri, fnewTrisize, upd, fnewTilesize, fzoomRateRatio
@@ -3588,61 +3610,61 @@ void ZoomMenu::MapMenu_ZoomMap(bool abZoomIn, float afZoomDelta)
     if (!pMapTile || (iCurrentPage == 32 && MapMenu_ShouldRenderLocalMap()))
         return;
     bool _changed = true;
-    float scale2 = (abZoomIn ? afZoomDelta : 1.0 / afZoomDelta) * pMapTile->GetFloat(DAT_011da35c);
+    float scale2 = (abZoomIn ? afZoomDelta : 1.0 / afZoomDelta) * pMapTile->GetFloat(g_iMapMagnificationTrait);
     ZoomPoint centerVal(pMapTile->GetParent()->GetFloat(0xfb1) / 2.0 - pMapTile->GetFloat(0xfa1),
                         pMapTile->GetParent()->GetFloat(0xfb0) / 2.0 - pMapTile->GetFloat(0xfa2));
     if (iCurrentPage == 32)
     {
         float fraction7 = 0.0f;
-        scale2 = BSMAX_00404010(BSMIN(scale2, *originalRuntimeFloatSetting1251.Float()),
-                              *originalRuntimeFloatSetting1250.Float());
-        fraction7 = (scale2 - *originalRuntimeFloatSetting1250.Float()) /
-                    (*originalRuntimeFloatSetting1251.Float() - *originalRuntimeFloatSetting1250.Float());
+        scale2 = PrjMax_00404010(BSMIN(scale2, *fLocalMapMaxZoom.Float()),
+                              *fLocalMapMinZoom.Float());
+        fraction7 = (scale2 - *fLocalMapMinZoom.Float()) /
+                    (*fLocalMapMaxZoom.Float() - *fLocalMapMinZoom.Float());
         pMapTile->Set(4100,
-                  (double)*originalRuntimeFloatSetting1252.Float() +
-                      ((double)*originalRuntimeFloatSetting1253.Float() - *originalRuntimeFloatSetting1252.Float()) *
+                  (double)*fLocalMapMarkerMinSize.Float() +
+                      ((double)*fLocalMapMarkerMaxSize.Float() - *fLocalMapMarkerMinSize.Float()) *
                           fraction7,
                   true);
         pMapTile->Set(4101,
-                  (double)*originalRuntimeFloatSetting1254.Float() +
-                      ((double)*originalRuntimeFloatSetting1255.Float() - *originalRuntimeFloatSetting1254.Float()) *
+                  (double)*fLocalQuestMarkerMinSize.Float() +
+                      ((double)*fLocalQuestMarkerMaxSize.Float() - *fLocalQuestMarkerMinSize.Float()) *
                           fraction7,
                   true);
         pMapTile->Set(4102,
-                  (double)*originalRuntimeFloatSetting1256.Float() +
-                      ((double)*originalRuntimeFloatSetting1257.Float() - *originalRuntimeFloatSetting1256.Float()) *
+                  (double)*fLocalfPlayerCursorMinSize.Float() +
+                      ((double)*fLocalPlayerCursorMaxSize.Float() - *fLocalfPlayerCursorMinSize.Float()) *
                           fraction7,
                   true);
     }
     else
     {
         float unusedDimension = 0.0f;
-        scale2 = BSMAX_00404010(BSMIN(scale2, *originalRuntimeFloatSetting1243.Float()),
-                              *originalRuntimeFloatSetting1242.Float());
-        unusedDimension = (scale2 - *originalRuntimeFloatSetting1242.Float()) /
-                          (*originalRuntimeFloatSetting1243.Float() - *originalRuntimeFloatSetting1242.Float());
+        scale2 = PrjMax_00404010(BSMIN(scale2, *fWorldMapMaxZoom.Float()),
+                              *fWorldMapMinZoom.Float());
+        unusedDimension = (scale2 - *fWorldMapMinZoom.Float()) /
+                          (*fWorldMapMaxZoom.Float() - *fWorldMapMinZoom.Float());
         pMapTile->Set(4100,
-                  (double)*originalRuntimeFloatSetting1244.Float() +
-                      ((double)*originalRuntimeFloatSetting1245.Float() - *originalRuntimeFloatSetting1244.Float()) *
+                  (double)*fWorldMapMarkerMinSize.Float() +
+                      ((double)*fWorldMapMarkerMaxSize.Float() - *fWorldMapMarkerMinSize.Float()) *
                           unusedDimension,
                   true);
         pMapTile->Set(4101,
-                  (double)*originalRuntimeFloatSetting1246.Float() +
-                      ((double)*originalRuntimeFloatSetting1247.Float() - *originalRuntimeFloatSetting1246.Float()) *
+                  (double)*fWorldQuestMarkerMinSize.Float() +
+                      ((double)*fWorldQuestMarkerMaxSize.Float() - *fWorldQuestMarkerMinSize.Float()) *
                           unusedDimension,
                   true);
         pMapTile->Set(4102,
-                  (double)*originalRuntimeFloatSetting1248.Float() +
-                      ((double)*originalRuntimeFloatSetting1249.Float() - *originalRuntimeFloatSetting1248.Float()) *
+                  (double)*fWorldfPlayerCursorMinSize.Float() +
+                      ((double)*fWorldPlayerCursorMaxSize.Float() - *fWorldfPlayerCursorMinSize.Float()) *
                           unusedDimension,
                   true);
     }
-    _changed = scale2 != pMapTile->GetFloat(DAT_011da35c);
+    _changed = scale2 != pMapTile->GetFloat(g_iMapMagnificationTrait);
     centerVal.Scale(pMapTile->GetFloat(0xfcd) * scale2 / pMapTile->GetFloat(0xfb1));
-    pMapTile->Set(DAT_011da35c, scale2, true);
+    pMapTile->Set(g_iMapMagnificationTrait, scale2, true);
     if (iCurrentPage == 32)
     {
-        ZoomNode* nodeB = reinterpret_cast<ZoomNode*>(pMapTile->GetModel_0056c7f0());
+        ZoomNode* nodeB = reinterpret_cast<ZoomNode*>(pMapTile->GetNode_0056c7f0());
         unsigned int gridA = *zoomGrid.Int();
         for (unsigned int index_ = 0; nodeB && index_ < gridA * gridA; index_++)
         {
@@ -3688,9 +3710,9 @@ struct DoorInfoView
 struct MarkerRefView : TESObjectREFR
 {
     DoorBaseView* BGSSaveFormBuffer_GetForm();
-    bool FUN_00477ba0();
+    bool IsDisabled_00477ba0();
     bool TESObjectREFR_GetIsHiddenDoor();
-    DoorInfoView* FUN_00568e50();
+    DoorInfoView* TESObjectREFR_GetTeleport();
 };
 int __cdecl TruncateFloatToInt(float);
 int __cdecl TESObjectCELL_GetSeenValue(MapPoint3&);
@@ -3708,11 +3730,12 @@ struct MapView : MapMenu
 {
     void MapMenu_ZoomMap(bool, float);
     MapPoint3 GetMarkerPosition(MapPoint3, TESWorldSpace*);
-    Tile* FUN_00a1ddb0(Tile*, const char*, bool);
-    void FUN_0079dbb0();
+    Tile* Menu_RenderTemplate(Tile*, const char*, bool);
+    void MapMenu_AddMapIcons();
 };
 // Computes the local map's world bounds from the player position or parent cell, updates the map view, and places door markers on the map tile.
 // @fnv 0x0079d410
+// src: XBOX_RETAIL_PDB 0x0079d410
 // pdb: MapMenu::UpdateLocalMap | MapMenu.obj | retail, string-set bridge, high
 // pdb locals: playerLoc, pworld, pplayerCell, icellx, icelly, SECellCoord, playerIntLoc, NWCellCoord, pcurrMarkerObj, pcurrMarker, markerPos, falpha, markerTilePos, pcurrDoor, pmarkerTile, pteleportData, strDoorDestinationName
 void MapMenu::UpdateLocalMap()
@@ -3725,19 +3748,19 @@ void MapMenu::UpdateLocalMap()
     {
         MapPoint3 b = c;
         pAdjustNorthRotationCell->AdjustCoordForNorthRotation(reinterpret_cast<NiPoint3&>(c), reinterpret_cast<NiPoint3&>(b), true);
-        int e = ((TruncateFloatToInt(b.x) - 2048) >> 12) - (*reinterpret_cast<int*>(g_011c63cc.Int()) >> 1);
-        int d = ((TruncateFloatToInt(b.y) - 2048) >> 12) - (*reinterpret_cast<int*>(g_011c63cc.Int()) >> 1);
-        MapPoint3 a((float)((e << 12) + 2048), (float)(((d + *reinterpret_cast<int*>(g_011c63cc.Int()) - 1) << 12) + 2048), 0.0f);
-        MapPoint3 c((float)(((e + *reinterpret_cast<int*>(g_011c63cc.Int()) - 1) << 12) + 2048), (float)((d << 12) + 2048), 0.0f);
+        int e = ((TruncateFloatToInt(b.x) - 2048) >> 12) - (*reinterpret_cast<int*>(uGridsToLoad.Int()) >> 1);
+        int d = ((TruncateFloatToInt(b.y) - 2048) >> 12) - (*reinterpret_cast<int*>(uGridsToLoad.Int()) >> 1);
+        MapPoint3 a((float)((e << 12) + 2048), (float)(((d + *reinterpret_cast<int*>(uGridsToLoad.Int()) - 1) << 12) + 2048), 0.0f);
+        MapPoint3 c((float)(((e + *reinterpret_cast<int*>(uGridsToLoad.Int()) - 1) << 12) + 2048), (float)((d << 12) + 2048), 0.0f);
         MapNWCorner = NiPoint2(a.x, a.y + 4096.0);
         MapSECorner = NiPoint2(c.x + 4096.0, c.y);
     }
     else
     {
-        int e = ((TruncateFloatToInt(c.x)) >> 12) - (*reinterpret_cast<int*>(g_011c63cc.Int()) >> 1);
-        int d = ((TruncateFloatToInt(c.y)) >> 12) - (*reinterpret_cast<int*>(g_011c63cc.Int()) >> 1);
-        MapPoint3 a((float)(e << 12), (float)((d + *reinterpret_cast<int*>(g_011c63cc.Int()) - 1) << 12), 0.0f);
-        MapPoint3 b((float)((e + *reinterpret_cast<int*>(g_011c63cc.Int()) - 1) << 12), (float)(d << 12), 0.0f);
+        int e = ((TruncateFloatToInt(c.x)) >> 12) - (*reinterpret_cast<int*>(uGridsToLoad.Int()) >> 1);
+        int d = ((TruncateFloatToInt(c.y)) >> 12) - (*reinterpret_cast<int*>(uGridsToLoad.Int()) >> 1);
+        MapPoint3 a((float)(e << 12), (float)((d + *reinterpret_cast<int*>(uGridsToLoad.Int()) - 1) << 12), 0.0f);
+        MapPoint3 b((float)((e + *reinterpret_cast<int*>(uGridsToLoad.Int()) - 1) << 12), (float)(d << 12), 0.0f);
         MapNWCorner = NiPoint2(a.x, a.y + 4096.0);
         MapSECorner = NiPoint2(b.x + 4096.0, b.y);
     }
@@ -3756,7 +3779,7 @@ void MapMenu::UpdateLocalMap()
                 MarkerRefView* e = (MarkerRefView*)node->GetItem();
                 DoorBaseView* a = e->BGSSaveFormBuffer_GetForm()->GetFormType() == 28 ? e->BGSSaveFormBuffer_GetForm() : 0;
                 MapPoint3 d = reinterpret_cast<const MapPoint3&>(*static_cast<const TESObjectREFR*>(e)->GetPos());
-                if (e->FUN_00477ba0() || e->TESObjectREFR_GetIsHiddenDoor() || (!a || a->IsFlag4Set()))
+                if (e->IsDisabled_00477ba0() || e->TESObjectREFR_GetIsHiddenDoor() || (!a || a->IsFlag4Set()))
                     continue;
                 if (pAdjustNorthRotationCell)
                     pAdjustNorthRotationCell->AdjustCoordForNorthRotation(reinterpret_cast<NiPoint3&>(d), reinterpret_cast<NiPoint3&>(d), true);
@@ -3766,11 +3789,11 @@ void MapMenu::UpdateLocalMap()
                     c = (float)(TESObjectCELL_GetSeenValue(d) / 4.0 * c);
                 if (c > 0.0 && b.x >= 0.0 && b.x <= 1.0 && b.y >= 0.0 && b.y <= 1.0)
                 {
-                    Tile* g = ((MapView*)DAT_011da368)->FUN_00a1ddb0(m_pTiles[2], "MapMarkerTemplate", false);
-                    DoorInfoView* f = e->FUN_00568e50();
+                    Tile* g = ((MapView*)g_pkMenu79B_011da368)->Menu_RenderTemplate(m_pTiles[2], "MapMarkerTemplate", false);
+                    DoorInfoView* f = e->TESObjectREFR_GetTeleport();
                     g->Set(4010, 26);
-                    g->Set(DAT_011da350, b.x, true);
-                    g->Set(DAT_011da34c, b.y, true);
+                    g->Set(g_iMapXTrait, b.x, true);
+                    g->Set(g_iMapYTrait, b.y, true);
                     g->Set(4009, c, true);
                     g->Set(4044, "Interface\\Icons\\Local Map\\icon_local_door.dds", true);
                     if (f)
@@ -3796,7 +3819,7 @@ struct TargetPtr
 };
 struct SearchHit
 {
-    TargetPtr* FUN_00568e50();
+    TargetPtr* TESObjectREFR_GetTeleport();
 };
 struct HitList
 {
@@ -3810,7 +3833,7 @@ struct HitList
     int unk1c;
     int unk20;
     int unk24;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     SearchHit** BSSimpleArray_TeleportLink_1024_GetLast();
 };
 struct SearchResults
@@ -4412,18 +4435,19 @@ struct Reference
     Reference* marker;
     bool TESObjectREFR_GetInterior();
     void* TESObjectREFR_GetWorldSpace();
-    World* FUN_008d6f30();
+    World* GetParentCell_008d6f30_2();
     Reference* QPlayerMapMarker();
 };
-extern Reference* DAT_011dea3c;
+extern Reference* g_thePlayer_011dea3c_2;
 
-extern int DAT_011da350, DAT_011da34c;
-extern const float DAT_01016248, DAT_01023cd8, DAT_0101e704;
-extern const double DAT_010290d0, DAT_01011590;
+extern int g_iMapXTrait, g_iMapYTrait;
+extern const float kFloat_0p5_01016248, kFloat_255, kFloat_128_0101e704;
+extern const double g_dC75910SpeedScale, kDouble_2_01011590;
 
 }
 
 // @fnv 0x0079dbb0
+// src: XBOX_RETAIL_PDB 0x0079dbb0
 // pdb: MapMenu::AddMapIcons | MapMenu.obj | retail, call graph, high
 // pdb locals: playerMapPos, parrowTile, playerLockData, pathToTarget, frotationAngle, playerWorldPos
 void MapMenu::UpdatePlayerMapMarker()
@@ -4431,49 +4455,49 @@ void MapMenu::UpdatePlayerMapMarker()
     using namespace MapMarkerUpdate;
     Tile* tile = iCurrentPage == 33 ? m_pTiles[5] : m_pTiles[3];
     {
-        NiPoint3 point(DAT_01016248, DAT_01016248, 0.0f);
-        if (iCurrentPage == 33 && MapMarkerUpdate::DAT_011dea3c->TESObjectREFR_GetInterior())
+        NiPoint3 point(kFloat_0p5_01016248, kFloat_0p5_01016248, 0.0f);
+        if (iCurrentPage == 33 && MapMarkerUpdate::g_thePlayer_011dea3c_2->TESObjectREFR_GetInterior())
         {
-            (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = MapMarkerUpdate::DAT_011dea3c->marker;
+            (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = MapMarkerUpdate::g_thePlayer_011dea3c_2->marker;
             if (!(*reinterpret_cast<Reference**>(&pMapPlayerRef)))
             {
                 SearchResults results;
-                Origin origin(MapMarkerUpdate::DAT_011dea3c);
-                if (Pathing_BuildTeleportDoorPath(Query(MapMarkerUpdate::DAT_011dea3c), Query(), &results, 3, 0.0f, &origin, 2))
+                Origin origin(MapMarkerUpdate::g_thePlayer_011dea3c_2);
+                if (Pathing_BuildTeleportDoorPath(Query(MapMarkerUpdate::g_thePlayer_011dea3c_2), Query(), &results, 3, 0.0f, &origin, 2))
                 {
-                    if (results.hits.FUN_0044ddc0() > 0)
-                        (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = (*results.hits.BSSimpleArray_TeleportLink_1024_GetLast())->FUN_00568e50()->Modelloader_GetReferencedThis();
+                    if (results.hits.GetFlags_0044ddc0_2() > 0)
+                        (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = (*results.hits.BSSimpleArray_TeleportLink_1024_GetLast())->TESObjectREFR_GetTeleport()->Modelloader_GetReferencedThis();
                     if (!(*reinterpret_cast<Reference**>(&pMapPlayerRef)))
-                        (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = MapMarkerUpdate::DAT_011dea3c;
+                        (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = MapMarkerUpdate::g_thePlayer_011dea3c_2;
                 }
             }
         }
         else
-            (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = MapMarkerUpdate::DAT_011dea3c;
+            (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = MapMarkerUpdate::g_thePlayer_011dea3c_2;
         if ((*reinterpret_cast<Reference**>(&pMapPlayerRef)))
         {
             NiPoint3 position = (*reinterpret_cast<Reference**>(&pMapPlayerRef))->Position();
             if ((*reinterpret_cast<World**>(&pAdjustNorthRotationCell)))
                 (*reinterpret_cast<World**>(&pAdjustNorthRotationCell))->AdjustCoordForNorthRotation(position, position, 1);
             point = Menu::GetMarkerPosition(position, (*reinterpret_cast<Reference**>(&pMapPlayerRef))->TESObjectREFR_GetWorldSpace());
-            tile->FUN_00700320(4003, 1);
-            tile->Tile_Set(MapMarkerUpdate::DAT_011da350, point.x, 1);
-            tile->Tile_Set(MapMarkerUpdate::DAT_011da34c, point.y, 1);
-            float angle = -MapMarkerUpdate::DAT_011dea3c->Heading(0) - DAT_010290d0;
-            angle -= MapMarkerUpdate::DAT_011dea3c->TESObjectREFR_GetInterior() ? MapMarkerUpdate::DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetNorthRotation() : 0.0f;
+            tile->Set_00700320(4003, 1);
+            tile->Tile_Set(MapMarkerUpdate::g_iMapXTrait, point.x, 1);
+            tile->Tile_Set(MapMarkerUpdate::g_iMapYTrait, point.y, 1);
+            float angle = -MapMarkerUpdate::g_thePlayer_011dea3c_2->Heading(0) - g_dC75910SpeedScale;
+            angle -= MapMarkerUpdate::g_thePlayer_011dea3c_2->TESObjectREFR_GetInterior() ? MapMarkerUpdate::g_thePlayer_011dea3c_2->GetParentCell_008d6f30_2()->TESObjectCELL_GetNorthRotation() : 0.0f;
             tile->Tile_Set(4090, angle, 1);
         }
         else
-            tile->FUN_00700320(4003, 0);
+            tile->Set_00700320(4003, 0);
         if (!tile->Tile_HasFadeControl(4085))
-            tile->StartFade(4085, DAT_0101e704, DAT_01023cd8, 1.0f, 1);
+            tile->StartFade(4085, kFloat_128_0101e704, kFloat_255, 1.0f, 1);
         pMapTile->Tile_Set(
-            4001, pMapTile->FUN_0045cd60()->FUN_00a011b0(4017) / DAT_01011590 - pMapTile->FUN_00a011b0(4017) * point.x, 0);
+            4001, pMapTile->GetNext_0045cd60()->GetFloat_00a011b0(4017) / kDouble_2_01011590 - pMapTile->GetFloat_00a011b0(4017) * point.x, 0);
         pMapTile->Tile_Set(
-            4002, pMapTile->FUN_0045cd60()->FUN_00a011b0(4016) / DAT_01011590 - pMapTile->FUN_00a011b0(4016) * point.y, 0);
+            4002, pMapTile->GetNext_0045cd60()->GetFloat_00a011b0(4016) / kDouble_2_01011590 - pMapTile->GetFloat_00a011b0(4016) * point.y, 0);
         MapMenu_AddQuestMarkers();
         UpdateMapMarkers();
-        if (MapMarkerUpdate::DAT_011dea3c->QPlayerMapMarker())
+        if (MapMarkerUpdate::g_thePlayer_011dea3c_2->QPlayerMapMarker())
         {
             MapMenu_DeletePlayerMarker();
             MapMenu_CreatePlayerMarker();
@@ -4481,11 +4505,11 @@ void MapMenu::UpdatePlayerMapMarker()
     }
 }
 
-namespace fnv_0079e0a0 {
+namespace fnv_AddQuestMarkers {
 struct MarkerTile;
 struct MarkerChildren
 {
-    MarkerTile* FUN_0057c730(MarkerTile*&);
+    MarkerTile* Remove(MarkerTile*&);
 };
 struct MarkerTile
 {
@@ -4496,14 +4520,14 @@ struct MarkerTile
 };
 struct QuestTargetOps
 {
-    TESObjectREFR* FUN_006101b0(bool);
+    TESObjectREFR* GetReference(bool);
     PathingPath* TESDataHandler_GetWorldSpaceList();
     TESObjectREFR* TESQuestTarget_QTrackingRef();
 };
 struct QuestNode
 {
-    QuestTargetOps** FUN_006815c0();
-    QuestNode* FUN_00726070();
+    QuestTargetOps** GetItem_Class_006815c0();
+    QuestNode* BSstrcat_00726070();
 };
 struct PlayerQuestOps
 {
@@ -4516,9 +4540,9 @@ struct RefMapOps
 };
 struct SettingQuestOps
 {
-    MapINISettingValue* FUN_00408d60();
+    MapINISettingValue* Bool_00408d60();
 };
-extern SettingQuestOps g_011e07f0;
+extern SettingQuestOps bShowQuestMarkers;
 extern const char markerWorld[], markerLocal[], markerTexture[];
 struct MarkerValue
 {
@@ -4528,7 +4552,7 @@ struct MarkerValue
 };
 struct MarkerTileOps
 {
-    void FUN_00700320(int, int);
+    void Set_00700320(int, int);
     MarkerValue* Tile_GetValue(int);
 };
 struct MarkerMap : MapMenu
@@ -4536,11 +4560,11 @@ struct MarkerMap : MapMenu
     TESObjectREFR* SelectTarget(TESObjectREFR*, PathingPath*);
     void MapMenu_CreateWaypointPath(TESObjectREFR*, TESObjectREFR*, PathingPath*, int);
     MapPoint3 GetMarkerPosition(MapPoint3, TESWorldSpace*);
-    Tile* FUN_00a1ddb0(Tile*, const char*, int);
+    Tile* Menu_RenderTemplate(Tile*, const char*, int);
     void MapMenu_AddQuestMarkers();
 };
 // @fnv 0x0079e0a0
-// src: XBOX_PDB 0x0079e0a0
+// src: XBOX_RETAIL_PDB 0x0079e0a0
 // pdb: MapMenu::AddQuestMarkers | MapMenu.obj | retail, string-set bridge, high
 // pdb locals: premove, pcurrQuestTarget, ptargetMapRef, ptargetRef, markerPos, markerTilePos, pbrightness, psubMarkerTile
 void MarkerMap::MapMenu_AddQuestMarkers()
@@ -4548,7 +4572,7 @@ void MarkerMap::MapMenu_AddQuestMarkers()
     MarkerTile* tile = ((MarkerTile*)pMapTile)->Tile_GetChildByID(27);
     while (tile)
     {
-        ((MarkerTile*)pMapTile)->children.FUN_0057c730(tile);
+        ((MarkerTile*)pMapTile)->children.Remove(tile);
         tile->Tile_Release();
         delete tile;
         tile = ((MarkerTile*)pMapTile)->Tile_GetChildByID(27);
@@ -4556,27 +4580,27 @@ void MarkerMap::MapMenu_AddQuestMarkers()
     tile = ((MarkerTile*)pMapTile)->Tile_GetChildByID(29);
     while (tile)
     {
-        ((MarkerTile*)pMapTile)->children.FUN_0057c730(tile);
+        ((MarkerTile*)pMapTile)->children.Remove(tile);
         tile->Tile_Release();
         delete tile;
         tile = ((MarkerTile*)pMapTile)->Tile_GetChildByID(29);
     }
     for (QuestNode* node = ((PlayerQuestOps*)g_thePlayer)->PlayerCharacter_GetCurrentTargetList();
-         g_011e07f0.FUN_00408d60()->b && node && *node->FUN_006815c0(); node = node->FUN_00726070())
+         bShowQuestMarkers.Bool_00408d60()->b && node && *node->GetItem_Class_006815c0(); node = node->BSstrcat_00726070())
     {
-        TESObjectREFR* reference = (*node->FUN_006815c0())->FUN_006101b0(true);
+        TESObjectREFR* reference = (*node->GetItem_Class_006815c0())->GetReference(true);
         TESObjectREFR* target = iCurrentPage == 33
-                                    ? SelectTarget(reference, (*node->FUN_006815c0())->TESDataHandler_GetWorldSpaceList())
-                                    : (*node->FUN_006815c0())->TESQuestTarget_QTrackingRef();
+                                    ? SelectTarget(reference, (*node->GetItem_Class_006815c0())->TESDataHandler_GetWorldSpaceList())
+                                    : (*node->GetItem_Class_006815c0())->TESQuestTarget_QTrackingRef();
         if (target)
         {
             if (iCurrentPage == 33)
-                MapMenu_CreateWaypointPath(pMapPlayerRef, target, (*node->FUN_006815c0())->TESDataHandler_GetWorldSpaceList(), 29);
+                MapMenu_CreateWaypointPath(pMapPlayerRef, target, (*node->GetItem_Class_006815c0())->TESDataHandler_GetWorldSpaceList(), 29);
         }
         else if (reference && ((iCurrentPage == 33 && !((RefMapOps*)reference)->TESObjectREFR_GetInterior()) ||
                                (iCurrentPage == 32 && reference->GetParentCell() == g_thePlayer->GetParentCell())))
         {
-            target = (*node->FUN_006815c0())->FUN_006101b0(true);
+            target = (*node->GetItem_Class_006815c0())->GetReference(true);
         }
         if (target)
         {
@@ -4588,13 +4612,13 @@ void MarkerMap::MapMenu_AddQuestMarkers()
             {
                 Tile* value = 0;
                 if (iCurrentPage == 33)
-                    value = ((MarkerMap*)DAT_011da368)->FUN_00a1ddb0(pMapTile, markerWorld, 0);
+                    value = ((MarkerMap*)g_pkMenu79B_011da368)->Menu_RenderTemplate(pMapTile, markerWorld, 0);
                 else
-                    value = ((MarkerMap*)DAT_011da368)->FUN_00a1ddb0(pMapTile, markerLocal, 0);
-                value->Set(DAT_011da350, mapPosition.x, true);
-                value->Set(DAT_011da34c, mapPosition.y, true);
+                    value = ((MarkerMap*)g_pkMenu79B_011da368)->Menu_RenderTemplate(pMapTile, markerLocal, 0);
+                value->Set(g_iMapXTrait, mapPosition.x, true);
+                value->Set(g_iMapYTrait, mapPosition.y, true);
                 value->Set(0xfcc, markerTexture, true);
-                ((MarkerTileOps*)value)->FUN_00700320(0xfaa, 27);
+                ((MarkerTileOps*)value)->Set_00700320(0xfaa, 27);
                 MarkerValue* marker = ((MarkerTileOps*)value)->Tile_GetValue(0xff5);
                 marker->RemoveFromReactions();
                 marker->Tile_Value_AddRefValueAction(2000, iCurrentPage == 33 ? m_pTiles[5] : m_pTiles[3], 0xff5);
@@ -4603,7 +4627,7 @@ void MarkerMap::MapMenu_AddQuestMarkers()
         }
     }
 }
-}  // namespace fnv_0079e0a0
+}  // namespace fnv_AddQuestMarkers
 
 #include <stdio.h>
 
@@ -4624,7 +4648,7 @@ struct MarkerReference : TESObjectREFR
 };
 struct MarkerTile : Tile
 {
-    float FUN_00a011b0(int);
+    float GetFloat_00a011b0(int);
     MarkerTile* Tile_GetChildByName(const char*);
     void Tile_SetChangeFlag(int);
 };
@@ -4666,14 +4690,14 @@ void MarkerMenu::UpdateQuestMarkers()
                 pAdjustNorthRotationCell->AdjustCoordForNorthRotation(reinterpret_cast<NiPoint3&>(_point2), reinterpret_cast<NiPoint3&>(_point2), true);
             aCollision = GetMarkerPosition(_point2, aFirst->TESObjectREFR_GetWorldSpace());
             aOffset = GetMarkerPosition(_pos2, aFirst->TESObjectREFR_GetWorldSpace());
-            float _target = ((MarkerTile*)pMapTile)->FUN_00a011b0(0xfb1);
-            float _scale = ((MarkerTile*)pMapTile)->FUN_00a011b0(0xfb0);
+            float _target = ((MarkerTile*)pMapTile)->GetFloat_00a011b0(0xfb1);
+            float _scale = ((MarkerTile*)pMapTile)->GetFloat_00a011b0(0xfb0);
             _target *= aOffset.x;
             _scale *= aOffset.y;
             float fX7 = _target;
             float fY3 = _scale;
-            a->Set(DAT_011da350, aOffset.x, true);
-            a->Set(DAT_011da34c, aOffset.y, true);
+            a->Set(g_iMapXTrait, aOffset.x, true);
+            a->Set(g_iMapYTrait, aOffset.y, true);
             a->Set(0xfa1, fX7, true);
             a->Set(0xfa2, fY3, true);
             a->Set(0xfc4, aMap->GetFullName(), true);
@@ -4703,8 +4727,8 @@ void MarkerMenu::UpdateQuestMarkers()
     }
 }
 
-namespace fnv_0079ea30 {
-extern const double DAT_01016968;
+namespace fnv_UpdateMapMarkers {
+extern const double g_dCellHalfSize;
 extern "C" int sprintf(char*, const char*, ...);
 Tile* __cdecl Tile_CreateByID(int);
 TESWorldSpace* __fastcall TESObjectREFR_GetWorldSpace(TESObjectREFR*);
@@ -4727,12 +4751,12 @@ struct PlayerCharacterExt : public PlayerCharacter
 // The shared child-list header lacks the removal method bound to 0x0057c730.
 struct TileChildrenList
 {
-    void FUN_0057c730(Tile**);
+    void Remove(Tile**);
 };
 
 struct MapMenuExt : public MapMenu
 {
-    Tile* FUN_00a1ddb0(Tile*, const char*, int);
+    Tile* Menu_RenderTemplate(Tile*, const char*, int);
     void UpdateMapMarkers();
 };
 
@@ -4744,7 +4768,7 @@ void MapMenuExt::UpdateMapMarkers()
     Tile* element = pMapTile->GetChildById(0x25);
     while (element)
     {
-        reinterpret_cast<TileChildrenList&>(pMapTile->xChildren).FUN_0057c730(&element);
+        reinterpret_cast<TileChildrenList&>(pMapTile->xChildren).Remove(&element);
         element->Release();
         delete element;
         element = pMapTile->GetChildById(0x25);
@@ -4753,7 +4777,7 @@ void MapMenuExt::UpdateMapMarkers()
     element = pMapTile->GetChildById(0x26);
     while (element)
     {
-        reinterpret_cast<TileChildrenList&>(pMapTile->xChildren).FUN_0057c730(&element);
+        reinterpret_cast<TileChildrenList&>(pMapTile->xChildren).Remove(&element);
         element->Release();
         delete element;
         element = pMapTile->GetChildById(0x26);
@@ -4781,7 +4805,7 @@ void MapMenuExt::UpdateMapMarkers()
         }
 
         float deltaA = ((TESObjectREFRExt*)kPRef)->TESObjectREFR_GetDistanceFromReference(g_thePlayer, 0, 0);
-        if (deltaA < DAT_01016968 && iCurrentPage == 0x21)
+        if (deltaA < g_dCellHalfSize && iCurrentPage == 0x21)
         {
             headX = headX->GetNext();
             continue;
@@ -4826,15 +4850,15 @@ void MapMenuExt::UpdateMapMarkers()
 
             if (iCurrentPage == 0x21)
             {
-                ui_ = ((MapMenuExt*)DAT_011da368)->FUN_00a1ddb0(pMapTile, "WorldMapQuestMarkerTemplate", 0);
+                ui_ = ((MapMenuExt*)g_pkMenu79B_011da368)->Menu_RenderTemplate(pMapTile, "WorldMapQuestMarkerTemplate", 0);
             }
             else
             {
-                ui_ = ((MapMenuExt*)DAT_011da368)->FUN_00a1ddb0(pMapTile, "LocalMapQuestMarkerTemplate", 0);
+                ui_ = ((MapMenuExt*)g_pkMenu79B_011da368)->Menu_RenderTemplate(pMapTile, "LocalMapQuestMarkerTemplate", 0);
             }
 
-            ui_->Set(DAT_011da350, pt1A.x, true);
-            ui_->Set(DAT_011da34c, pt1A.y, true);
+            ui_->Set(g_iMapXTrait, pt1A.x, true);
+            ui_->Set(g_iMapYTrait, pt1A.y, true);
 
             char buf[64];
             sprintf(buf, "%s Marker", ((TESObjectREFRExt*)dest)->GetFullName());
@@ -4858,8 +4882,8 @@ void MapMenuExt::UpdateMapMarkers()
 
             newTile = Tile_CreateByID(0x387);
             newTile->Init(pMapTile, ((TESObjectREFRExt*)kPRef)->GetFullName(), 0);
-            newTile->Set(DAT_011da350, kPt22.x, true);
-            newTile->Set(DAT_011da34c, kPt22.y, true);
+            newTile->Set(g_iMapXTrait, kPt22.x, true);
+            newTile->Set(g_iMapYTrait, kPt22.y, true);
             newTile->SetName(((TESObjectREFRExt*)dest)->GetFullName());
 
             newTile->Set(0xfa1, fadeXX, true);
@@ -4894,18 +4918,18 @@ void MapMenuExt::UpdateMapMarkers()
         headX = headX->GetNext();
     }
 }
-}  // namespace fnv_0079ea30
+}  // namespace fnv_UpdateMapMarkers
 
 struct QuestMapPlayer : PlayerCharacter
 {
     TESObjectREFR* PlayerCharacter_QPlayerMarkerTrackingRef();
-    void* FUN_008d6f30();
+    void* GetParentCell_008d6f30_2();
     TESWorldSpace* TESObjectREFR_GetWorldSpace();
 };
 struct QuestMapReference : TESObjectREFR
 {
     bool TESObjectREFR_GetInterior();
-    void* FUN_008d6f30();
+    void* GetParentCell_008d6f30_2();
     TESWorldSpace* TESObjectREFR_GetWorldSpace();
 };
 struct QuestMapMenu : MapMenu
@@ -4933,8 +4957,8 @@ void QuestMapMenu::MapMenu_CreatePlayerMarker()
     else if (g_thePlayer->QPlayerMapMarker())
     {
         if ((iCurrentPage == 33 && !((QuestMapReference*)g_thePlayer->QPlayerMapMarker())->TESObjectREFR_GetInterior()) ||
-            (iCurrentPage == 32 && ((QuestMapReference*)g_thePlayer->QPlayerMapMarker())->FUN_008d6f30() ==
-                                            ((QuestMapPlayer*)g_thePlayer)->FUN_008d6f30()))
+            (iCurrentPage == 32 && ((QuestMapReference*)g_thePlayer->QPlayerMapMarker())->GetParentCell_008d6f30_2() ==
+                                            ((QuestMapPlayer*)g_thePlayer)->GetParentCell_008d6f30_2()))
             reference = g_thePlayer->QPlayerMapMarker();
     }
     if (reference)
@@ -4951,12 +4975,12 @@ void QuestMapMenu::MapMenu_CreatePlayerMarker()
                 Tile* marker = 0;
                 if (iCurrentPage == 33)
                     marker =
-                        ((LBMenu*)DAT_011da368)->FUN_00a1ddb0((LBTile*)pMapTile, "WorldMapQuestMarkerTemplate", 0);
+                        ((LBMenu*)g_pkMenu79B_011da368)->Menu_RenderTemplate((LBTile*)pMapTile, "WorldMapQuestMarkerTemplate", 0);
                 else
                     marker =
-                        ((LBMenu*)DAT_011da368)->FUN_00a1ddb0((LBTile*)pMapTile, "LocalMapQuestMarkerTemplate", 0);
-                marker->Set(DAT_011da350, mapPosition.x, true);
-                marker->Set(DAT_011da34c, mapPosition.y, true);
+                        ((LBMenu*)g_pkMenu79B_011da368)->Menu_RenderTemplate((LBTile*)pMapTile, "LocalMapQuestMarkerTemplate", 0);
+                marker->Set(g_iMapXTrait, mapPosition.x, true);
+                marker->Set(g_iMapYTrait, mapPosition.y, true);
                 marker->Set(0xfcc, "glow_hud_compass_pc_marker.dds", true);
                 marker->Set(0xfaa, 28);
                 marker->Set(0xfad, 5.0f, true);
@@ -5078,6 +5102,7 @@ class F7E0Picker
 
 // Returns the last flagged target from pkData's target list when pkRef is persistent, else m_pkDefault or pkRef; returns 0 for empty data.
 // @fnv 0x0079f7e0
+// src: XBOX_RETAIL_PDB 0x0079f7e0
 // pdb: MapMenu::GetWorldMapTrackingRef | MapMenu.obj | retail, call graph (shared callers), high
 // pdb params: apRef, apPathToRef
 // pdb locals: ptrackingRef, bfound, ispaceCt
@@ -5109,32 +5134,32 @@ F7E0Ref* F7E0Picker::SelectTarget(F7E0Ref* apRef, PathingPath* apPathToRef)
     return pkResult;
 }
 
-namespace fnv_0079f8d0 {
+namespace fnv_CreateWaypointPath {
 struct RefHandle053
 {
     TESObjectREFR* Modelloader_GetReferencedThis();
 };
 struct Ref053 : TESObjectREFR
 {
-    RefHandle053* FUN_00568e50();
+    RefHandle053* TESObjectREFR_GetTeleport();
     bool TESObjectREFR_GetInterior();
 };
 struct PathArray053
 {
     TESObjectREFR** data;
     unsigned int size, capacity, grow;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     TESObjectREFR*& GetElementAddress16(unsigned int);
 };
 double __cdecl ForwardFloatAndInt(float, int);
-float __cdecl NiSqrt_004579e0(float);
+float __cdecl ComputeSquareRoot(float);
 float __cdecl NiATan2(float, float);
 struct Map053 : MapMenu
 {
     void MapMenu_CreateWaypointPath(TESObjectREFR*, TESObjectREFR*, PathingPath*, int);
 };
 // @fnv 0x0079f8d0
-// src: XBOX_PDB 0x0079f8d0
+// src: XBOX_RETAIL_PDB 0x0079f8d0
 // pdb: MapMenu::CreateWaypointPath | MapMenu.obj | retail, string-set bridge, high
 // pdb params: apStartRef, apTargetRef, apPathToTarget, aiID
 // pdb locals: startLoc, istartDoorIndex, ptargetTile, targetLoc, pstartTile, fmapWidth, iendDoorIndex, fmapHeight, waypointList, idoorCt, pdoorRef, pwaypointTile, markerTilePos, pwaypointObj, waypoint1, plineTile, waypoint2
@@ -5148,47 +5173,47 @@ void Map053::MapMenu_CreateWaypointPath(TESObjectREFR* apStartRef, TESObjectREFR
     MapPoint3 height = WorldToMapPosition(reinterpret_cast<const MapPoint3&>(*static_cast<const TESObjectREFR*>(apTargetRef)->GetPos()), apTargetRef->GetParentWorldSpace());
     Tile* startPos = 0;
     width = 0;
-    startPos = DAT_011da368->CreateTileFromTemplate(pMapTile, "WaypointTemplate", 0);
-    startPos->Set(DAT_011da350, endPos.x, true);
-    startPos->Set(DAT_011da34c, endPos.y, true);
+    startPos = g_pkMenu79B_011da368->CreateTileFromTemplate(pMapTile, "WaypointTemplate", 0);
+    startPos->Set(g_iMapXTrait, endPos.x, true);
+    startPos->Set(g_iMapYTrait, endPos.y, true);
     startPos->Set(0xfaa, aiID);
     startPos->Set(0xfa9, 0.0f, true);
     if (((TESForm*)_FNV_GetObjectReference((RefH*)apStartRef))->GetFormType() == 0x1c &&
-        ((Ref053*)((Ref053*)apStartRef)->FUN_00568e50()->Modelloader_GetReferencedThis())->TESObjectREFR_GetInterior())
+        ((Ref053*)((Ref053*)apStartRef)->TESObjectREFR_GetTeleport()->Modelloader_GetReferencedThis())->TESObjectREFR_GetInterior())
         startPos->Set(0x1004, 1);
     first.AddTail(startPos);
     int waypoints = 0;
     float last;
-    int begin = (*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).FUN_0044ddc0() - 1;
-    for (unsigned int i = 0; i < (*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).FUN_0044ddc0(); i++)
+    int begin = (*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetFlags_0044ddc0_2() - 1;
+    for (unsigned int i = 0; i < (*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetFlags_0044ddc0_2(); i++)
     {
         if ((*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetElementAddress16(i) == apStartRef ||
-            ((Ref053*)(*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetElementAddress16(i))->FUN_00568e50()->Modelloader_GetReferencedThis() == apStartRef)
+            ((Ref053*)(*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetElementAddress16(i))->TESObjectREFR_GetTeleport()->Modelloader_GetReferencedThis() == apStartRef)
             waypoints = i + 1;
         if ((*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetElementAddress16(i) == apTargetRef ||
-            ((Ref053*)(*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetElementAddress16(i))->FUN_00568e50()->Modelloader_GetReferencedThis() == apTargetRef)
+            ((Ref053*)(*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetElementAddress16(i))->TESObjectREFR_GetTeleport()->Modelloader_GetReferencedThis() == apTargetRef)
             begin = i - 1;
     }
     for (int j = waypoints; j <= begin; j++)
     {
         TESObjectREFR* ref = !((Ref053*)(*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetElementAddress16(j))->TESObjectREFR_GetInterior() ? (*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetElementAddress16(j) : 0;
         if (!ref)
-            ref = ((Ref053*)(*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetElementAddress16(j))->FUN_00568e50()->Modelloader_GetReferencedThis();
+            ref = ((Ref053*)(*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetElementAddress16(j))->TESObjectREFR_GetTeleport()->Modelloader_GetReferencedThis();
         if (ref && !((Ref053*)ref)->TESObjectREFR_GetInterior())
         {
-            Tile* middle = DAT_011da368->CreateTileFromTemplate(pMapTile, "WaypointTemplate", 0);
+            Tile* middle = g_pkMenu79B_011da368->CreateTileFromTemplate(pMapTile, "WaypointTemplate", 0);
             MapPoint3 middlePos = WorldToMapPosition(reinterpret_cast<const MapPoint3&>(*static_cast<const TESObjectREFR*>(ref)->GetPos()), ref->GetParentWorldSpace());
-            middle->Set(DAT_011da350, middlePos.x, true);
-            middle->Set(DAT_011da34c, middlePos.y, true);
+            middle->Set(g_iMapXTrait, middlePos.x, true);
+            middle->Set(g_iMapYTrait, middlePos.y, true);
             middle->Set(0xfaa, aiID);
-            if (((Ref053*)((Ref053*)(*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetElementAddress16(j))->FUN_00568e50()->Modelloader_GetReferencedThis())->TESObjectREFR_GetInterior())
+            if (((Ref053*)((Ref053*)(*reinterpret_cast<PathArray053*>(&apPathToTarget->Doors)).GetElementAddress16(j))->TESObjectREFR_GetTeleport()->Modelloader_GetReferencedThis())->TESObjectREFR_GetInterior())
                 middle->Set(0x1004, 1);
             first.AddTail(middle);
         }
     }
-    width = DAT_011da368->CreateTileFromTemplate(pMapTile, "WaypointTemplate", 0);
-    width->Set(DAT_011da350, height.x, true);
-    width->Set(DAT_011da34c, height.y, true);
+    width = g_pkMenu79B_011da368->CreateTileFromTemplate(pMapTile, "WaypointTemplate", 0);
+    width->Set(g_iMapXTrait, height.x, true);
+    width->Set(g_iMapYTrait, height.y, true);
     width->Set(0xfaa, aiID);
     width->Set(0xfa9, 0.0f, true);
     first.AddTail(width);
@@ -5196,20 +5221,20 @@ void Map053::MapMenu_CreateWaypointPath(TESObjectREFR* apStartRef, TESObjectREFR
     float finish = pMapTile ? pMapTile->GetFloat(0xfce) : 0.0f;
     for (BSSimpleList<Tile*>* node = &first; node && node->GetItem() && node->GetNext(); node = node->GetNext())
     {
-        Tile* line = DAT_011da368->CreateTileFromTemplate(node->GetItem(), "PathLineTemplate", 0);
-        NiPoint2 b(node->GetItem()->GetFloat(DAT_011da350), node->GetItem()->GetFloat(DAT_011da34c));
-        NiPoint2 a(node->GetNext()->GetItem()->GetFloat(DAT_011da350),
-                          node->GetNext()->GetItem()->GetFloat(DAT_011da34c));
+        Tile* line = g_pkMenu79B_011da368->CreateTileFromTemplate(node->GetItem(), "PathLineTemplate", 0);
+        NiPoint2 b(node->GetItem()->GetFloat(g_iMapXTrait), node->GetItem()->GetFloat(g_iMapYTrait));
+        NiPoint2 a(node->GetNext()->GetItem()->GetFloat(g_iMapXTrait),
+                          node->GetNext()->GetItem()->GetFloat(g_iMapYTrait));
         line->Set(0xfaa, aiID);
         line->Set(0x1004,
-                  NiSqrt_004579e0(ForwardFloatAndInt((a.x - b.x) * last, 2) + ForwardFloatAndInt((a.y - b.y) * finish, 2)),
+                  ComputeSquareRoot(ForwardFloatAndInt((a.x - b.x) * last, 2) + ForwardFloatAndInt((a.y - b.y) * finish, 2)),
                   true);
         line->Set(0xffa, -NiATan2(a.y - b.y, a.x - b.x), true);
         if (line->GetParent()->IsTraitNonZero(0x1004))
             line->Set(0xfcc, "Interface\\Worldmap\\waypoint_path_interior.dds", true);
     }
 }
-}  // namespace fnv_0079f8d0
+}  // namespace fnv_CreateWaypointPath
 
 struct InsertTile;
 struct InsertAction
@@ -5221,34 +5246,34 @@ struct InsertAction
 };
 struct CloneTile
 {
-    InsertTile* FUN_00a1ddb0();
+    InsertTile* Menu_RenderTemplate();
 };
 struct InsertTile
 {
     CloneTile* Tile_GetMenu(InsertTile*, const char*, int);
     void* Tile_GetValue(int);
-    void FUN_00700320(int, int);
-    void Tile_Set_00a01350(int, const char*, bool);
-    float FUN_00a011b0(int);
+    void Set_00700320(int, int);
+    void Set_00a01350(int, const char*, bool);
+    float GetFloat_00a011b0(int);
     InsertAction* FindTraitValue(int);
 };
-struct FUN_007a62e0
+struct InitializeListBoxItem_Class
 {
     InsertTile* tile;
     void* data;
     unsigned int flags;
-    FUN_007a62e0(InsertTile*, void* const&);
+    InitializeListBoxItem_Class(InsertTile*, void* const&);
 };
-typedef int(__cdecl* InsertCompare)(FUN_007a62e0*, FUN_007a62e0*);
+typedef int(__cdecl* InsertCompare)(InitializeListBoxItem_Class*, InitializeListBoxItem_Class*);
 struct InsertList
 {
     unsigned int first, last;
-    void BSSimpleList_ActiveEffect_Insert(FUN_007a62e0*, InsertCompare);
-    void FUN_00905820(FUN_007a62e0* const&);
+    void BSSimpleList_ActiveEffect_Insert(InitializeListBoxItem_Class*, InsertCompare);
+    void AddTail_00905820(InitializeListBoxItem_Class* const&);
 };
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
-extern const char DAT_0106f860[];
+extern const char _kListBoxNumFiltered_0106f860[];
 extern int __cdecl Tile_AddUserTrait(const char*, int);
 struct ListInserter
 {
@@ -5261,7 +5286,7 @@ struct ListInserter
     bool ListBox_unsigned_int_GetFlag(unsigned int);
     void ListBox_TESQuest_Synchronize();
     void AccumulateTileHeight(InsertTile*);
-    void UpdateScrollTraits_007a6920();
+    void SetTotalListHeight();
     int GetRaceCount();
     InsertTile* ListBox_TESQuest_AddItem(void*, const char*, InsertCompare, const char*);
 };
@@ -5275,34 +5300,34 @@ InsertTile* ListInserter::ListBox_TESQuest_AddItem(void* aAssociatedData, const 
 {
     if (root && (templateName || apcTemplateName))
     {
-        InsertTile* pTile = root->Tile_GetMenu(root, apcTemplateName ? apcTemplateName : templateName, 0)->FUN_00a1ddb0();
+        InsertTile* pTile = root->Tile_GetMenu(root, apcTemplateName ? apcTemplateName : templateName, 0)->Menu_RenderTemplate();
         InsertAction* action;
         if (!pTile->Tile_GetValue(0xfaa))
-            pTile->FUN_00700320(0xfaa, -1);
+            pTile->Set_00700320(0xfaa, -1);
         if (apcItemString)
-            pTile->Tile_Set_00a01350(0xfc4, apcItemString, true);
+            pTile->Set_00a01350(0xfc4, apcItemString, true);
         if (apCompareFn)
         {
-            items.BSSimpleList_ActiveEffect_Insert(new FUN_007a62e0(pTile, aAssociatedData), apCompareFn);
+            items.BSSimpleList_ActiveEffect_Insert(new InitializeListBoxItem_Class(pTile, aAssociatedData), apCompareFn);
             if (ListBox_unsigned_int_GetFlag(0))
                 ListBox_TESQuest_Synchronize();
         }
         else
         {
-            items.FUN_00905820(new FUN_007a62e0(pTile, aAssociatedData));
+            items.AddTail_00905820(new InitializeListBoxItem_Class(pTile, aAssociatedData));
             if (ListBox_unsigned_int_GetFlag(0))
             {
                 AccumulateTileHeight(pTile);
-                UpdateScrollTraits_007a6920();
+                SetTotalListHeight();
             }
-            pTile->FUN_00700320(0xfac, nextID++);
+            pTile->Set_00700320(0xfac, nextID++);
         }
-        if (GetRaceCount() == 1 && root->FUN_00a011b0(Tile_AddUserTrait(DAT_0106f860, -1)) > 0.0)
+        if (GetRaceCount() == 1 && root->GetFloat_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered_0106f860, -1)) > 0.0)
         {
             action = root->FindTraitValue(0xfb0);
             action->RemoveFromReactions();
             action->Tile_Value_AddRefValueAction(2000, pTile, 0xfb0);
-            action->AppendFloatAction(2003, root->FUN_00a011b0(Tile_AddUserTrait(DAT_0106f860, -1)));
+            action->AppendFloatAction(2003, root->GetFloat_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered_0106f860, -1)));
             action->Tile_Value_SetFloat(0);
         }
         return pTile;
@@ -5322,18 +5347,18 @@ struct MyValue
 struct MyTile
 {
     int Tile_GetValue(int);
-    void FUN_00700320(int, int);
-    void Tile_Set_00a01350(int, const char*, int);
+    void Set_00700320(int, int);
+    void Set_00a01350(int, const char*, int);
 };
 struct MyMaker
 {
-    MyTile* FUN_00a1ddb0();
+    MyTile* Menu_RenderTemplate();
 };
 struct MyParent
 {
     MyMaker* Tile_GetMenu(MyParent*, const char*, int);
     MyValue* FindTraitValue(int);
-    float FUN_00a011b0(int);
+    float GetFloat_00a011b0(int);
 };
 struct MyItem
 {
@@ -5351,7 +5376,7 @@ struct MyList
 };
 int __cdecl Tile_AddUserTrait(const char*, int);
 extern const char _kListBoxNumFiltered[];
-extern double _DAT_01012060;
+extern double _gModifierZero_01012060_2;
 
 struct MyBox
 {
@@ -5380,11 +5405,11 @@ MyTile* MyBox::ListBox_BGSNote_AddItem(int aAssociatedData, const char* apcItemS
     if (parentTile && (templateName || apcTemplateName))
     {
         MyTile* tile_2 =
-            parentTile->Tile_GetMenu(parentTile, apcTemplateName ? apcTemplateName : templateName, 0)->FUN_00a1ddb0();
+            parentTile->Tile_GetMenu(parentTile, apcTemplateName ? apcTemplateName : templateName, 0)->Menu_RenderTemplate();
         if (!tile_2->Tile_GetValue(4010))
-            tile_2->FUN_00700320(4010, -1);
+            tile_2->Set_00700320(4010, -1);
         if (apcItemString)
-            tile_2->Tile_Set_00a01350(4036, apcItemString, 1);
+            tile_2->Set_00a01350(4036, apcItemString, 1);
         if (apCompareFn)
         {
             list.BSSimpleList_ActiveEffect_Insert(new MyItem(tile_2, &aAssociatedData), apCompareFn);
@@ -5399,14 +5424,14 @@ MyTile* MyBox::ListBox_BGSNote_AddItem(int aAssociatedData, const char* apcItemS
                 AccumulateTileHeight(tile_2);
                 ListBox_BGSNote_SetTotalListHeight();
             }
-            tile_2->FUN_00700320(4012, itemCount++);
+            tile_2->Set_00700320(4012, itemCount++);
         }
-        if (GetRaceCount() == 1 && parentTile->FUN_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)) > _DAT_01012060)
+        if (GetRaceCount() == 1 && parentTile->GetFloat_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)) > _gModifierZero_01012060_2)
         {
             MyValue* value = parentTile->FindTraitValue(4016);
             value->RemoveFromReactions();
             value->Tile_Value_AddRefValueAction(2000, tile_2, 4016);
-            value->AppendFloatAction(2003, parentTile->FUN_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)));
+            value->AppendFloatAction(2003, parentTile->GetFloat_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)));
             value->Tile_Value_SetFloat(0);
         }
         return tile_2;
@@ -5419,8 +5444,8 @@ MyTile* MyBox::ListBox_BGSNote_AddItem(int aAssociatedData, const char* apcItemS
 
 struct NoteFilterTile : Tile
 {
-    float FUN_00a011b0(int);
-    void FUN_00715c60(int, int);
+    float GetFloat_00a011b0(int);
+    void Set_00715c60(int, int);
 };
 struct NoteFilterItem
 {
@@ -5432,8 +5457,8 @@ struct NoteFilterList
 {
     NoteFilterItem* item;
     NoteFilterList* next;
-    NoteFilterItem*& FUN_006815c0();
-    NoteFilterList* FUN_00726070();
+    NoteFilterItem*& GetItem_Class_006815c0();
+    NoteFilterList* BSstrcat_00726070();
 };
 struct NoteFilterBox : NoteFilterList
 {
@@ -5456,6 +5481,7 @@ struct NoteFilterBox : NoteFilterList
     void ApplyNoteFilter(bool (*apFilterFn)(BGSNote*));
 };
 // @fnv 0x007a2e30
+// src: XBOX_RETAIL_PDB 0x007a2e30
 // pdb: ListBox<BGSNote *>::Filter | MapMenu.obj | retail, call graph, high
 // pdb params: apFilterFn
 // pdb locals: isaveHLIndex, uifilterCount, pnode
@@ -5466,28 +5492,28 @@ void NoteFilterBox::ApplyNoteFilter(bool (*apFilterFn)(BGSNote*))
     static int numFiltered = Tile_AddUserTrait("_num_filtered", -1);
     count = 0;
     height = 0.0f;
-    for (NoteFilterList* node = this; node && node->FUN_006815c0(); node = node->FUN_00726070())
+    for (NoteFilterList* node = this; node && node->GetItem_Class_006815c0(); node = node->BSstrcat_00726070())
     {
-        node->FUN_006815c0()->filtered = apFilterFn && apFilterFn(node->FUN_006815c0()->note);
-        if (node->FUN_006815c0()->filtered)
+        node->GetItem_Class_006815c0()->filtered = apFilterFn && apFilterFn(node->GetItem_Class_006815c0()->note);
+        if (node->GetItem_Class_006815c0()->filtered)
         {
-            if (node->FUN_006815c0()->tile == selected)
+            if (node->GetItem_Class_006815c0()->tile == selected)
             {
-                selectedIndex = (int)node->FUN_006815c0()->tile->FUN_00a011b0(0xfac);
+                selectedIndex = (int)node->GetItem_Class_006815c0()->tile->GetFloat_00a011b0(0xfac);
                 selected = 0;
             }
-            node->FUN_006815c0()->tile->Set(0xfac, -1);
+            node->GetItem_Class_006815c0()->tile->Set(0xfac, -1);
             ++filteredCount;
         }
         else
         {
             if (selectedIndex >= 0 && count == selectedIndex)
-                selected = node->FUN_006815c0()->tile;
-            node->FUN_006815c0()->tile->Set(0xfac, count++);
-            AccumulateTileHeight(node->FUN_006815c0()->tile);
+                selected = node->GetItem_Class_006815c0()->tile;
+            node->GetItem_Class_006815c0()->tile->Set(0xfac, count++);
+            AccumulateTileHeight(node->GetItem_Class_006815c0()->tile);
         }
     }
-    parent->FUN_00715c60(numFiltered, filteredCount);
+    parent->Set_00715c60(numFiltered, filteredCount);
     ListBox_BGSNote_SetTotalListHeight();
     if (!selected && selectedIndex >= 0)
         selected = GetTile(selectedIndex, false);
@@ -5511,7 +5537,7 @@ class MenuItem7A3
 
 // Sets the _enabled trait on the menu item's tile to the given boolean value.
 // @fnv 0x007a30e0
-// src: XBOX_PDB 0x007a30e0
+// src: XBOX_RETAIL_PDB 0x007a30e0
 // pdb: ListBox<BGSNote *>::SetEnabled | MapMenu.obj | retail, call graph (shared callers), medium
 // pdb params: abVal
 void MenuItem7A3::ListBox_BGSNote_SetEnabled(bool bEnabled)
@@ -5525,10 +5551,10 @@ float BSMIN(float a, float b);
 
 Tile* __fastcall GetRootMenuTile(Tile*);
 
-InterfaceManager* GetInterfaceManager_7a3580();
-bool IsMenuMode_7a3580();
+InterfaceManager* ListBox_BGSNote_RestoreListState();
+bool RestoreListState();
 
-struct ListBoxStandIn_7a3580
+struct ListBox_BGSNote_ListBoxStandIn
 {
     virtual void SetSelected(Tile* apTile);
     virtual void v04();
@@ -5553,10 +5579,11 @@ struct ListBoxStandIn_7a3580
 };
 
 // @fnv 0x007a3580
+// src: XBOX_RETAIL_PDB 0x007a3580
 // pdb: ListBox<BGSNote *>::RestoreListState | MapMenu.obj | retail, call graph, high
 // pdb params: abPlayFocusSound
 // pdb locals: pnewHighlight
-void ListBoxStandIn_7a3580::UpdateScrollSelection(bool abPlayFocusSound)
+void ListBox_BGSNote_ListBoxStandIn::UpdateScrollSelection(bool abPlayFocusSound)
 {
     Tile* pTile = 0;
     if (pListTile && m_pHighlightedTile)
@@ -5564,9 +5591,9 @@ void ListBoxStandIn_7a3580::UpdateScrollSelection(bool abPlayFocusSound)
         m_pHighlightedTile->Set(Tile_TextToTrait("_current_value"), fScrollValue, false);
         m_pHighlightedTile->SetTraitFloat(Tile_TextToTrait("_SetInCode"), 1.0f);
         pTile = GetTileAt((unsigned int)BSMIN(fScrollPos, GetCount(0) - 1.0));
-        GetInterfaceManager_7a3580()->InterfaceManager_SetCurrentFocusTarget(pTile, 0xfc3, abPlayFocusSound);
+        ListBox_BGSNote_RestoreListState()->InterfaceManager_SetCurrentFocusTarget(pTile, 0xfc3, abPlayFocusSound);
         SetSelected(pTile);
-        if (!IsMenuMode_7a3580())
+        if (!RestoreListState())
         {
             if (pTile)
             {
@@ -5589,7 +5616,7 @@ struct InsertBox
     bool ListBox_unsigned_int_GetFlag(unsigned int);
     void AccumulateTileHeight(Tile*);
     int GetRaceCount();
-    void ProcessEntries_007a7260();
+    void ListBox_TESObjectREFR_Synchronize();
     void ListBox_TESObjectREFR_SetTotalListHeight();
     Tile* ListBox_TESObjectREFR_AddItem(int item, const char* text, int (*sortFunc)(LBItem*, LBItem*), const char* altTemplate);
 };
@@ -5604,7 +5631,7 @@ Tile* InsertBox::ListBox_TESObjectREFR_AddItem(int item, const char* text, int (
     if (parentTile && (templateName || altTemplate))
     {
         Tile* tile =
-            ((LBMenu*)parentTile->GetMenu())->FUN_00a1ddb0(parentTile, altTemplate ? altTemplate : templateName, 0);
+            ((LBMenu*)parentTile->GetMenu())->Menu_RenderTemplate(parentTile, altTemplate ? altTemplate : templateName, 0);
         if (!tile->GetValue(0xfaa))
             tile->Set(0xfaa, -1);
         if (text)
@@ -5613,7 +5640,7 @@ Tile* InsertBox::ListBox_TESObjectREFR_AddItem(int item, const char* text, int (
         {
             list.BSSimpleList_ActiveEffect_Insert(new LBItem(tile, &item), sortFunc);
             if (ListBox_unsigned_int_GetFlag(0))
-                ProcessEntries_007a7260();
+                ListBox_TESObjectREFR_Synchronize();
         }
         else
         {
@@ -5625,12 +5652,12 @@ Tile* InsertBox::ListBox_TESObjectREFR_AddItem(int item, const char* text, int (
             }
             tile->Set(0xfac, itemCount++);
         }
-        if (GetRaceCount() == 1 && parentTile->FUN_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)) > _DAT_01012060)
+        if (GetRaceCount() == 1 && parentTile->GetFloat_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)) > _gModifierZero_01012060_2)
         {
             LBValue* value = parentTile->FindTraitValue(0xfb0);
             value->RemoveFromReactions();
             value->Tile_Value_AddRefValueAction(0x7d0, tile, 0xfb0);
-            value->AppendFloatAction(0x7d3, parentTile->FUN_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)));
+            value->AppendFloatAction(0x7d3, parentTile->GetFloat_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)));
             value->Tile_Value_SetFloat(0);
         }
         return tile;
@@ -5641,7 +5668,7 @@ Tile* InsertBox::ListBox_TESObjectREFR_AddItem(int item, const char* text, int (
     }
 }
 
-namespace fnv_007a44e0 {
+namespace fnv_MapMenuObjectivesList_Append {
 struct InsertBox : LBox
 {
     void ListBox_BGSQuestObjective_Synchronize();
@@ -5657,7 +5684,7 @@ Tile* InsertBox::MapMenuObjectivesList_Append(int object, const char* text, int 
 {
     if (parentTile && (templateName || alt))
     {
-        Tile* tile_2 = ((LBMenu*)parentTile->GetMenu())->FUN_00a1ddb0(parentTile, alt ? alt : templateName, 0);
+        Tile* tile_2 = ((LBMenu*)parentTile->GetMenu())->Menu_RenderTemplate(parentTile, alt ? alt : templateName, 0);
         LBValue* value;
         if (!tile_2->GetValue(0xfaa))
             tile_2->Set(0xfaa, -1);
@@ -5681,12 +5708,12 @@ Tile* InsertBox::MapMenuObjectivesList_Append(int object, const char* text, int 
                 tile_2->Set(0xfac, itemCount++);
             }
         }
-        if (GetRaceCount() == 1 && parentTile->FUN_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)) > 0.0)
+        if (GetRaceCount() == 1 && parentTile->GetFloat_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)) > 0.0)
         {
             value = parentTile->FindTraitValue(0xfb0);
             value->RemoveFromReactions();
             value->Tile_Value_AddRefValueAction(0x7d0, tile_2, 0xfb0);
-            value->AppendFloatAction(0x7d3, parentTile->FUN_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)));
+            value->AppendFloatAction(0x7d3, parentTile->GetFloat_00a011b0(Tile_AddUserTrait(_kListBoxNumFiltered, -1)));
             value->Tile_Value_SetFloat(0);
         }
         return tile_2;
@@ -5694,7 +5721,7 @@ Tile* InsertBox::MapMenuObjectivesList_Append(int object, const char* text, int 
     else
         return 0;
 }
-}  // namespace fnv_007a44e0
+}  // namespace fnv_MapMenuObjectivesList_Append
 
 struct FilterItem
 {
@@ -5706,8 +5733,8 @@ struct FilterNode
 {
     FilterItem* item;
     FilterNode* next;
-    FilterItem*& FUN_006815c0();
-    FilterNode* FUN_00726070();
+    FilterItem*& GetItem_Class_006815c0();
+    FilterNode* BSstrcat_00726070();
 };
 struct FilterVirtual
 {
@@ -5720,7 +5747,7 @@ struct FilterVirtual
 };
 struct FilterTile
 {
-    void FUN_00715c60(int, int);
+    void Set_00715c60(int, int);
 };
 struct FilterHost : FilterVirtual, FilterNode
 {
@@ -5738,10 +5765,11 @@ struct FilterHost : FilterVirtual, FilterNode
 };
 struct FilterItemTile
 {
-    void FUN_00700320(int, int);
+    void Set_00700320(int, int);
 };
 // Marks each item filtered by predicate, hides filtered tiles, renumbers visible ones, updates the filtered count and reselects a tile.
 // @fnv 0x007a49e0
+// src: XBOX_RETAIL_PDB 0x007a49e0
 // pdb: ListBox<BGSQuestObjective *>::Filter | MapMenu.obj | retail, call graph, high
 // pdb params: apFilterFn
 // pdb locals: isaveHLIndex, uifilterCount, pnode
@@ -5752,28 +5780,28 @@ void FilterHost::ApplyObjectiveFilter(bool (*apFilterFn)(BGSQuestObjective*))
     static int numFilteredTrait = Tile_AddUserTrait("_num_filtered", -1);
     count = 0;
     height = 0.0f;
-    for (FilterNode* node = this; node && node->FUN_006815c0(); node = node->FUN_00726070())
+    for (FilterNode* node = this; node && node->GetItem_Class_006815c0(); node = node->BSstrcat_00726070())
     {
-        node->FUN_006815c0()->filtered = apFilterFn && apFilterFn(node->FUN_006815c0()->object);
-        if (node->FUN_006815c0()->filtered)
+        node->GetItem_Class_006815c0()->filtered = apFilterFn && apFilterFn(node->GetItem_Class_006815c0()->object);
+        if (node->GetItem_Class_006815c0()->filtered)
         {
-            if (node->FUN_006815c0()->tile == selected)
+            if (node->GetItem_Class_006815c0()->tile == selected)
             {
-                selectedIndex = (int)node->FUN_006815c0()->tile->FUN_00a011b0(0xfac);
+                selectedIndex = (int)node->GetItem_Class_006815c0()->tile->GetFloat_00a011b0(0xfac);
                 selected = 0;
             }
-            ((FilterItemTile*)node->FUN_006815c0()->tile)->FUN_00700320(0xfac, -1);
+            ((FilterItemTile*)node->GetItem_Class_006815c0()->tile)->Set_00700320(0xfac, -1);
             filteredCount++;
         }
         else
         {
             if (selectedIndex >= 0 && count == selectedIndex)
-                selected = node->FUN_006815c0()->tile;
-            ((FilterItemTile*)node->FUN_006815c0()->tile)->FUN_00700320(0xfac, count++);
-            AccumulateTileHeight(node->FUN_006815c0()->tile);
+                selected = node->GetItem_Class_006815c0()->tile;
+            ((FilterItemTile*)node->GetItem_Class_006815c0()->tile)->Set_00700320(0xfac, count++);
+            AccumulateTileHeight(node->GetItem_Class_006815c0()->tile);
         }
     }
-    parent->FUN_00715c60(numFilteredTrait, filteredCount);
+    parent->Set_00715c60(numFilteredTrait, filteredCount);
     ListBox_BGSQuestObjective_SetTotalListHeight();
     if (!selected && selectedIndex >= 0)
         selected = v5(selectedIndex, false);
@@ -5782,20 +5810,20 @@ void FilterHost::ApplyObjectiveFilter(bool (*apFilterFn)(BGSQuestObjective*))
     UpdateSelectionState();
 }
 
-struct FUN_007a5730_node
+struct ListBox_TESChallenge_node
 {
     FNVEmitter** Slot();
-    FUN_007a5730_node* Next();
+    ListBox_TESChallenge_node* Next();
 };
 
-struct FUN_007a5730_item
+struct ListBox_TESChallenge_item
 {
     Tile* tile;
     int object;
     unsigned char filtered;
 };
 
-struct FUN_007a5730_self
+struct ListBox_TESChallenge_View
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -5822,92 +5850,92 @@ int __cdecl LookupSetting(const char*, int);
 
 // Applies filter to each item, marks filtered items, updates selection and counts, then refreshes and finishes the list.
 // @fnv 0x007a5730
-// src: XBOX_PDB 0x007a5730
+// src: XBOX_RETAIL_PDB 0x007a5730
 // pdb: ListBox<TESChallenge *>::Filter | MapMenu.obj | retail, call graph (shared callers), high
 // pdb params: apFilterFn
 // pdb locals: isaveHLIndex, uifilterCount, pnode
-void FUN_007a5730_shell::ListBox_TESChallenge_Filter(bool (*apFilterFn)(TESChallenge*))
+void Filter_Class::ListBox_TESChallenge_Filter(bool (*apFilterFn)(TESChallenge*))
 {
     int filteredCount = 0;
     int selIdx = -1;
     static int numFiltered = LookupSetting("_num_filtered", -1);
-    ((FUN_007a5730_self*)this)->count = 0;
-    ((FUN_007a5730_self*)this)->scroll = 0.0f;
-    FUN_007a5730_node* node = this ? (FUN_007a5730_node*)((char*)this + 4) : 0;
+    ((ListBox_TESChallenge_View*)this)->count = 0;
+    ((ListBox_TESChallenge_View*)this)->scroll = 0.0f;
+    ListBox_TESChallenge_node* node = this ? (ListBox_TESChallenge_node*)((char*)this + 4) : 0;
     for (; node && *node->Slot(); node = node->Next())
     {
-        ((FUN_007a5730_item*)*node->Slot())->filtered =
-            (apFilterFn && apFilterFn((TESChallenge*)((FUN_007a5730_item*)*node->Slot())->object)) ? 1 : 0;
-        if (((FUN_007a5730_item*)*node->Slot())->filtered)
+        ((ListBox_TESChallenge_item*)*node->Slot())->filtered =
+            (apFilterFn && apFilterFn((TESChallenge*)((ListBox_TESChallenge_item*)*node->Slot())->object)) ? 1 : 0;
+        if (((ListBox_TESChallenge_item*)*node->Slot())->filtered)
         {
-            if (((FUN_007a5730_item*)*node->Slot())->tile == ((FUN_007a5730_self*)this)->selected)
+            if (((ListBox_TESChallenge_item*)*node->Slot())->tile == ((ListBox_TESChallenge_View*)this)->selected)
             {
-                selIdx = (int)((FUN_007a5730_item*)*node->Slot())->tile->GetFloat(0xfac);
-                ((FUN_007a5730_self*)this)->selected = 0;
+                selIdx = (int)((ListBox_TESChallenge_item*)*node->Slot())->tile->GetFloat(0xfac);
+                ((ListBox_TESChallenge_View*)this)->selected = 0;
             }
-            ((FUN_007a5730_item*)*node->Slot())->tile->FUN_00700320(0xfac, -1);
+            ((ListBox_TESChallenge_item*)*node->Slot())->tile->Set_00700320(0xfac, -1);
             filteredCount++;
         }
         else
         {
-            if (selIdx >= 0 && ((FUN_007a5730_self*)this)->count == selIdx)
-                ((FUN_007a5730_self*)this)->selected = ((FUN_007a5730_item*)*node->Slot())->tile;
-            ((FUN_007a5730_item*)*node->Slot())->tile->FUN_00700320(0xfac, ((FUN_007a5730_self*)this)->count++);
-            ((FUN_007a5730_self*)this)->Relink(((FUN_007a5730_item*)*node->Slot())->tile);
+            if (selIdx >= 0 && ((ListBox_TESChallenge_View*)this)->count == selIdx)
+                ((ListBox_TESChallenge_View*)this)->selected = ((ListBox_TESChallenge_item*)*node->Slot())->tile;
+            ((ListBox_TESChallenge_item*)*node->Slot())->tile->Set_00700320(0xfac, ((ListBox_TESChallenge_View*)this)->count++);
+            ((ListBox_TESChallenge_View*)this)->Relink(((ListBox_TESChallenge_item*)*node->Slot())->tile);
         }
     }
-    ((FUN_007a5730_self*)this)->parentTile->Set(numFiltered, (unsigned int)filteredCount);
-    ((FUN_007a5730_self*)this)->Refresh();
-    if (((FUN_007a5730_self*)this)->selected == 0 && selIdx >= 0)
-        ((FUN_007a5730_self*)this)->selected = ((FUN_007a5730_self*)this)->vfn_14(selIdx, false);
-    if (((FUN_007a5730_self*)this)->selected == 0 && selIdx >= 0)
-        ((FUN_007a5730_self*)this)->selected = ((FUN_007a5730_self*)this)->Pick();
-    ((FUN_007a5730_self*)this)->Finish();
+    ((ListBox_TESChallenge_View*)this)->parentTile->Set(numFiltered, (unsigned int)filteredCount);
+    ((ListBox_TESChallenge_View*)this)->Refresh();
+    if (((ListBox_TESChallenge_View*)this)->selected == 0 && selIdx >= 0)
+        ((ListBox_TESChallenge_View*)this)->selected = ((ListBox_TESChallenge_View*)this)->vfn_14(selIdx, false);
+    if (((ListBox_TESChallenge_View*)this)->selected == 0 && selIdx >= 0)
+        ((ListBox_TESChallenge_View*)this)->selected = ((ListBox_TESChallenge_View*)this)->Pick();
+    ((ListBox_TESChallenge_View*)this)->Finish();
 }
 
-struct FUN_007a6b00_item
+struct ListBox_BGSNote_item
 {
     Tile* displayTile;
     unsigned int metadata04;
     unsigned char inactive;
 };
-struct FUN_007a6b00_listNode : SL
+struct ListBox_BGSNote_listNode : SL
 {
-    FUN_007a6b00_item** FUN_006815c0();
-    FUN_007a6b00_listNode* FUN_00726070();
+    ListBox_BGSNote_item** GetItem_Class_006815c0();
+    ListBox_BGSNote_listNode* BSstrcat_00726070();
 };
-struct FUN_007a6b00_shell : FUN_007a1c90
+struct Synchronize_Class_007a6b00 : ConstructListBox_Class
 {
     void ListBox_BGSNote_Synchronize();
     void AccumulateTileHeight(Tile*);
     void ListBox_BGSNote_SetTotalListHeight();
     void UpdateHighlightBox();
 };
-// Resets f1c and f20, assigns sequential indices to active display tiles via Set(0xfac, ...), then calls FUN_007a7080 and UpdateHighlightBox.
+// Resets f1c and f20, assigns sequential indices to active display tiles via Set(0xfac, ...), then calls SetTotalListHeight and UpdateHighlightBox.
 // @fnv 0x007a6b00
 // src: XBOX_RETAIL_PDB 0x007a6b00
 // pdb: ListBox<BGSNote *>::Synchronize | MapMenu.obj | retail, call graph, high
 // pdb locals: pnode
-void FUN_007a6b00_shell::ListBox_BGSNote_Synchronize()
+void Synchronize_Class_007a6b00::ListBox_BGSNote_Synchronize()
 {
     f1c = 0;
     f20 = 0.0f;
-    for (FUN_007a6b00_listNode* node = reinterpret_cast<FUN_007a6b00_listNode*>(static_cast<SL*>(this));
-         node != 0 && *node->FUN_006815c0() != 0; node = node->FUN_00726070())
+    for (ListBox_BGSNote_listNode* node = reinterpret_cast<ListBox_BGSNote_listNode*>(static_cast<SL*>(this));
+         node != 0 && *node->GetItem_Class_006815c0() != 0; node = node->BSstrcat_00726070())
     {
-        if ((*node->FUN_006815c0())->inactive == 0)
+        if ((*node->GetItem_Class_006815c0())->inactive == 0)
         {
-            (*node->FUN_006815c0())->displayTile->Set(0xfac, static_cast<unsigned short>(f1c++));
-            AccumulateTileHeight((*node->FUN_006815c0())->displayTile);
+            (*node->GetItem_Class_006815c0())->displayTile->Set(0xfac, static_cast<unsigned short>(f1c++));
+            AccumulateTileHeight((*node->GetItem_Class_006815c0())->displayTile);
         }
     }
     ListBox_BGSNote_SetTotalListHeight();
     UpdateHighlightBox();
 }
 
-float FUN_004e4430(float fValue);
-int BSMAX_00647b70(int iA, int iB);
-struct FUN_007a7700_Menu
+float RoundScaledValue_004e4430(float fValue);
+int MaxI_00647b70(int iA, int iB);
+struct ListBox_TESObjectREFR_Menu
 {
     char pad00[0xc];
     Tile* m_pHighlightedTile;
@@ -5923,17 +5951,17 @@ struct FUN_007a7700_Menu
 // src: XBOX_RETAIL_PDB 0x007a7700
 // pdb: ListBox<TESObjectREFR *>::SetTotalListHeight | MapMenu.obj | retail, call graph, high
 // pdb locals: inumPages, flistHeight
-void FUN_007a7700_Menu::ListBox_TESObjectREFR_SetTotalListHeight()
+void ListBox_TESObjectREFR_Menu::ListBox_TESObjectREFR_SetTotalListHeight()
 {
     if (m_pHighlightedTile)
     {
-        float fPageSize = m_pHighlightedTile->FUN_00a011b0(0xfb0);
+        float fPageSize = m_pHighlightedTile->GetFloat_00a011b0(0xfb0);
         int iCount = 1;
         if (fScrollRange > 0.0 && fPageSize > 0.0)
         {
             if (fScrollRange > fPageSize)
                 iCount =
-                    BSMAX_00647b70((int)FUN_004e4430(GetUnfilteredRaceCount() * (fScrollRange - fPageSize) / fScrollRange) + 1, 2);
+                    MaxI_00647b70((int)RoundScaledValue_004e4430(GetUnfilteredRaceCount() * (fScrollRange - fPageSize) / fScrollRange) + 1, 2);
             if (iCount > 1)
                 m_pHighlightedTile->Set(Tile::GetTraitID("_scroll_delta"), (fScrollRange - fPageSize) / (iCount - 1),
                                         true);
@@ -5952,14 +5980,14 @@ struct SelectAction
 struct SelectTile
 {
     SelectAction* Tile_GetValue(int);
-    bool FUN_0071aa80();
-    void SetSpeechChallengeFailure_0071aa60(bool);
+    bool GetSpeechChallengeFailure_0071aa80();
+    void SetEnabled_0071aa60(bool);
     void Tile_SetChangeFlag(int);
     SelectTile* Tile_GetChildByName(const char*);
-    void FUN_00700320(int, int);
+    void Set_00700320(int, int);
 };
-extern const char DAT_0106f8c0[], DAT_0106f8ac[], DAT_0106f898[], DAT_0106f894[], DAT_0106f88c[], DAT_0106f884[],
-    DAT_0106f87c[];
+extern const char str_HighlightY[], str_SelectedHeight[], str_LbHighlightBox[], str_Top[], str_Bottom[], str_Left[],
+    str_Right[];
 extern int __cdecl Tile_AddUserTrait(const char*, int);
 extern SelectTile* __cdecl Tile_GetTileByName(SelectTile*, const char*);
 struct SelectionList
@@ -5971,82 +5999,83 @@ struct SelectionList
 };
 // Updates the root tile's actions and child tiles based on whether a selected tile exists and whether it is enabled.
 // @fnv 0x007a7a60
+// src: XBOX_RETAIL_PDB 0x007a7a60
 // pdb: ListBox<BGSQuestObjective *>::UpdateHighlightBoxPos | MapMenu.obj | retail, call graph, high
 // pdb locals: phighlightY, pselectedHeight, hlBox, tmp
 void SelectionList::UpdateSelectionState()
 {
-    static int DAT_011da4bc = Tile_AddUserTrait(DAT_0106f8c0, -1);
-    static int DAT_011da4b8 = Tile_AddUserTrait(DAT_0106f8ac, -1);
+    static int g_iHighlightYTraitID = Tile_AddUserTrait(str_HighlightY, -1);
+    static int g_iSelectedHeightTraitID = Tile_AddUserTrait(str_SelectedHeight, -1);
     if (root)
     {
         if (selected)
         {
-            SelectAction* first = root->Tile_GetValue(DAT_011da4bc);
-            SelectAction* second6 = root->Tile_GetValue(DAT_011da4b8);
+            SelectAction* first = root->Tile_GetValue(g_iHighlightYTraitID);
+            SelectAction* second6 = root->Tile_GetValue(g_iSelectedHeightTraitID);
             first->Tile_Value_AddRefValueAction(2000, selected, 0xfa2);
             first->Tile_Value_SetFloat(0);
             second6->Tile_Value_AddRefValueAction(2000, selected, 0xfb0);
             second6->Tile_Value_SetFloat(0);
-            if (selected->FUN_0071aa80())
+            if (selected->GetSpeechChallengeFailure_0071aa80())
             {
-                SelectTile* container = Tile_GetTileByName(root, DAT_0106f898);
+                SelectTile* container = Tile_GetTileByName(root, str_LbHighlightBox);
                 if (container)
                 {
-                    SelectTile* part = container->Tile_GetChildByName(DAT_0106f894);
+                    SelectTile* part = container->Tile_GetChildByName(str_Top);
                     if (part)
                     {
-                        part->SetSpeechChallengeFailure_0071aa60(true);
+                        part->SetEnabled_0071aa60(true);
                         part->Tile_SetChangeFlag(8);
-                        part = container->Tile_GetChildByName(DAT_0106f88c);
-                        part->SetSpeechChallengeFailure_0071aa60(true);
+                        part = container->Tile_GetChildByName(str_Bottom);
+                        part->SetEnabled_0071aa60(true);
                         part->Tile_SetChangeFlag(8);
-                        part = container->Tile_GetChildByName(DAT_0106f884);
-                        part->SetSpeechChallengeFailure_0071aa60(true);
+                        part = container->Tile_GetChildByName(str_Left);
+                        part->SetEnabled_0071aa60(true);
                         part->Tile_SetChangeFlag(8);
-                        part = container->Tile_GetChildByName(DAT_0106f87c);
-                        part->SetSpeechChallengeFailure_0071aa60(true);
+                        part = container->Tile_GetChildByName(str_Right);
+                        part->SetEnabled_0071aa60(true);
                         part->Tile_SetChangeFlag(8);
                     }
-                    container->SetSpeechChallengeFailure_0071aa60(true);
+                    container->SetEnabled_0071aa60(true);
                     container->Tile_SetChangeFlag(8);
                 }
             }
             else
             {
-                SelectTile* containerOff4 = Tile_GetTileByName(root, DAT_0106f898);
+                SelectTile* containerOff4 = Tile_GetTileByName(root, str_LbHighlightBox);
                 if (containerOff4)
                 {
-                    SelectTile* partOff3 = containerOff4->Tile_GetChildByName(DAT_0106f894);
+                    SelectTile* partOff3 = containerOff4->Tile_GetChildByName(str_Top);
                     if (partOff3)
                     {
-                        partOff3->SetSpeechChallengeFailure_0071aa60(false);
+                        partOff3->SetEnabled_0071aa60(false);
                         partOff3->Tile_SetChangeFlag(8);
-                        partOff3 = containerOff4->Tile_GetChildByName(DAT_0106f88c);
-                        partOff3->SetSpeechChallengeFailure_0071aa60(false);
+                        partOff3 = containerOff4->Tile_GetChildByName(str_Bottom);
+                        partOff3->SetEnabled_0071aa60(false);
                         partOff3->Tile_SetChangeFlag(8);
-                        partOff3 = containerOff4->Tile_GetChildByName(DAT_0106f884);
-                        partOff3->SetSpeechChallengeFailure_0071aa60(false);
+                        partOff3 = containerOff4->Tile_GetChildByName(str_Left);
+                        partOff3->SetEnabled_0071aa60(false);
                         partOff3->Tile_SetChangeFlag(8);
-                        partOff3 = containerOff4->Tile_GetChildByName(DAT_0106f87c);
-                        partOff3->SetSpeechChallengeFailure_0071aa60(false);
+                        partOff3 = containerOff4->Tile_GetChildByName(str_Right);
+                        partOff3->SetEnabled_0071aa60(false);
                         partOff3->Tile_SetChangeFlag(8);
                     }
-                    containerOff4->SetSpeechChallengeFailure_0071aa60(false);
+                    containerOff4->SetEnabled_0071aa60(false);
                     containerOff4->Tile_SetChangeFlag(8);
                 }
             }
         }
         else
         {
-            root->FUN_00700320(DAT_011da4bc, -1);
-            root->FUN_00700320(DAT_011da4b8, 0);
+            root->Set_00700320(g_iHighlightYTraitID, -1);
+            root->Set_00700320(g_iSelectedHeightTraitID, 0);
         }
     }
 }
 
 extern double _gModifierZero;
-float __cdecl FUN_004e4430(float);
-int __cdecl BSMAX_00647b70(int, int);
+float __cdecl RoundScaledValue_004e4430(float);
+int __cdecl MaxI_00647b70(int, int);
 
 struct ScrollList
 {
@@ -6065,7 +6094,7 @@ struct ScrollList
 
 // Computes a scroll delta from the tile's float value and total height, stores it on the tile, and sets the item count on pItemCount.
 // @fnv 0x007a7d80
-// src: XBOX_PDB 0x007a7d80
+// src: XBOX_RETAIL_PDB 0x007a7d80
 // pdb: ListBox<BGSQuestObjective *>::SetTotalListHeight | MapMenu.obj | retail, call graph, medium
 // pdb locals: inumPages, flistHeight
 void ScrollList::ListBox_BGSQuestObjective_SetTotalListHeight()
@@ -6079,7 +6108,7 @@ void ScrollList::ListBox_BGSQuestObjective_SetTotalListHeight()
             if (fTotalHeight > m_fGlyphExtent)
             {
                 iCount =
-                    BSMAX_00647b70((int)FUN_004e4430(GetVisibleCount() * (fTotalHeight - m_fGlyphExtent) / fTotalHeight) + 1, 2);
+                    MaxI_00647b70((int)RoundScaledValue_004e4430(GetVisibleCount() * (fTotalHeight - m_fGlyphExtent) / fTotalHeight) + 1, 2);
             }
             if (iCount > 1)
             {
@@ -6094,14 +6123,14 @@ void ScrollList::ListBox_BGSQuestObjective_SetTotalListHeight()
     }
 }
 
-struct FUN_006f48b0
+struct TeleportPath
 {
     int d[14];
-    FUN_006f48b0();
-    ~FUN_006f48b0();
+    TeleportPath();
+    ~TeleportPath();
     float GetPathLength();
 };
-typedef FUN_006f48b0 D6200Obj;
+typedef TeleportPath D6200Obj;
 bool __cdecl BuildPathWithDoors(void* a, void* b, D6200Obj* o, int c, int d);
 // Builds a D6200Obj via BuildPathWithDoors; on success writes o.GetPathLength() to out and returns true, otherwise writes 0.0f and returns false.
 // @fnv 0x006d6200
@@ -6132,7 +6161,7 @@ struct Item
 };
 struct ItemList
 {
-    void FUN_0057c730(Item** pp);
+    void Remove(Item** pp);
 };
 struct Mgr
 {
@@ -6142,7 +6171,7 @@ struct Mgr
 };
 }
 // @fnv 0x0079f6f0
-// src: XBOX_PDB 0x0079f6f0
+// src: XBOX_RETAIL_PDB 0x0079f6f0
 // pdb: MapMenu::DeletePlayerMarker | MapMenu.obj | retail, upstream name already matches, high
 // pdb locals: premove
 void Menu::MapMenu_DeletePlayerMarker()
@@ -6150,14 +6179,14 @@ void Menu::MapMenu_DeletePlayerMarker()
     n79::Item* p = reinterpret_cast<n79::Mgr*>(static_cast<MapMenu*>(this)->pMapTile)->Tile_GetChildByID(0x1c);
     if (p)
     {
-        reinterpret_cast<n79::Mgr*>(static_cast<MapMenu*>(this)->pMapTile)->m_kNode.FUN_0057c730(&p);
+        reinterpret_cast<n79::Mgr*>(static_cast<MapMenu*>(this)->pMapTile)->m_kNode.Remove(&p);
         p->Tile_Release();
         delete p;
     }
     p = reinterpret_cast<n79::Mgr*>(static_cast<MapMenu*>(this)->pMapTile)->Tile_GetChildByID(0x1e);
     while (p)
     {
-        reinterpret_cast<n79::Mgr*>(static_cast<MapMenu*>(this)->pMapTile)->m_kNode.FUN_0057c730(&p);
+        reinterpret_cast<n79::Mgr*>(static_cast<MapMenu*>(this)->pMapTile)->m_kNode.Remove(&p);
         p->Tile_Release();
         delete p;
         p = reinterpret_cast<n79::Mgr*>(static_cast<MapMenu*>(this)->pMapTile)->Tile_GetChildByID(0x1e);
@@ -6175,7 +6204,7 @@ struct ListBoxEnable
 
 // Stores bEnabled into pParentTile under the _enabled trait key.
 // @fnv 0x007a2350
-// src: XBOX_PDB 0x007a2350
+// src: XBOX_RETAIL_PDB 0x007a2350
 // pdb: ListBox<TESQuest *>::SetEnabled | MapMenu.obj | retail, call graph, high
 // pdb params: abVal
 void ListBoxEnable::ListBox_TESQuest_SetEnabled(bool abVal)
@@ -6186,25 +6215,25 @@ void ListBoxEnable::ListBox_TESQuest_SetEnabled(bool abVal)
 
 struct Tile;
 
-struct FUN_007a3d20_item
+struct ListBox_TESObjectREFR_Filter_item
 {
     Tile* tile;
     int object;
     unsigned char isFilteredOut;
 };
 
-struct FUN_007a3d20_node
+struct ListBox_TESObjectREFR_Filter_node
 {
-    FUN_007a3d20_item** FUN_006815c0();
-    FUN_007a3d20_node* FUN_00726070();
-    FUN_007a3d20_item* item;
-    FUN_007a3d20_node* next;
+    ListBox_TESObjectREFR_Filter_item** GetItem_Class_006815c0();
+    ListBox_TESObjectREFR_Filter_node* BSstrcat_00726070();
+    ListBox_TESObjectREFR_Filter_item* item;
+    ListBox_TESObjectREFR_Filter_node* next;
 };
 
-int __cdecl FUN_00ec62c0();
+int __cdecl Stamp_00ec62c0();
 int __cdecl Tile_AddUserTrait(const char*, int);
 
-struct FUN_007a3d20_cls
+struct ListBox_TESObjectREFR
 {
     virtual void vfn00();
     virtual void vfn04();
@@ -6213,7 +6242,7 @@ struct FUN_007a3d20_cls
     virtual void vfn10();
     virtual Tile* vfn14(int, int);
 
-    FUN_007a3d20_node list;
+    ListBox_TESObjectREFR_Filter_node list;
     Tile* parentTile;
     Tile* selected;
     Tile* scrollBar;
@@ -6223,8 +6252,8 @@ struct FUN_007a3d20_cls
 
     void ListBox_TESObjectREFR_Filter(bool (*pfnFilter)(int));
     void ListBox_TESObjectREFR_SetTotalListHeight();
-    Tile* ForwardCall_007a6250();
-    void UpdateHighlightTraits_007a73e0();
+    Tile* SelectLastEntry();
+    void ListBox_TESObjectREFR_UpdateHighlightBoxPos();
     void AccumulateTileHeight(Tile*);
 };
 
@@ -6233,7 +6262,7 @@ struct FUN_007a3d20_cls
 // pdb: ListBox<TESObjectREFR *>::Filter | MapMenu.obj | retail, object-file run extension, low
 // pdb params: apFilterFn
 // pdb locals: isaveHLIndex, uifilterCount, pnode
-void FUN_007a3d20_cls::ListBox_TESObjectREFR_Filter(bool (*pfnFilter)(int))
+void ListBox_TESObjectREFR::ListBox_TESObjectREFR_Filter(bool (*pfnFilter)(int))
 {
     int count = 0;
     int selIdx = -1;
@@ -6242,27 +6271,27 @@ void FUN_007a3d20_cls::ListBox_TESObjectREFR_Filter(bool (*pfnFilter)(int))
     this->itemCount = 0;
     this->unk20 = 0.0f;
 
-    for (FUN_007a3d20_node* node = this ? &this->list : 0; node != 0 && *node->FUN_006815c0() != 0;
-         node = node->FUN_00726070())
+    for (ListBox_TESObjectREFR_Filter_node* node = this ? &this->list : 0; node != 0 && *node->GetItem_Class_006815c0() != 0;
+         node = node->BSstrcat_00726070())
     {
-        (*node->FUN_006815c0())->isFilteredOut = (pfnFilter != 0 && pfnFilter((*node->FUN_006815c0())->object)) ? 1 : 0;
+        (*node->GetItem_Class_006815c0())->isFilteredOut = (pfnFilter != 0 && pfnFilter((*node->GetItem_Class_006815c0())->object)) ? 1 : 0;
 
-        if ((*node->FUN_006815c0())->isFilteredOut)
+        if ((*node->GetItem_Class_006815c0())->isFilteredOut)
         {
-            if ((*node->FUN_006815c0())->tile == this->selected)
+            if ((*node->GetItem_Class_006815c0())->tile == this->selected)
             {
-                selIdx = (int)(*node->FUN_006815c0())->tile->GetFloat(0xfac);
+                selIdx = (int)(*node->GetItem_Class_006815c0())->tile->GetFloat(0xfac);
                 this->selected = 0;
             }
-            (*node->FUN_006815c0())->tile->FUN_00700320(0xfac, -1);
+            (*node->GetItem_Class_006815c0())->tile->Set_00700320(0xfac, -1);
             count++;
         }
         else
         {
             if (selIdx >= 0 && this->itemCount == selIdx)
-                this->selected = (*node->FUN_006815c0())->tile;
-            (*node->FUN_006815c0())->tile->FUN_00700320(0xfac, this->itemCount++);
-            this->AccumulateTileHeight((*node->FUN_006815c0())->tile);
+                this->selected = (*node->GetItem_Class_006815c0())->tile;
+            (*node->GetItem_Class_006815c0())->tile->Set_00700320(0xfac, this->itemCount++);
+            this->AccumulateTileHeight((*node->GetItem_Class_006815c0())->tile);
         }
     }
 
@@ -6271,8 +6300,8 @@ void FUN_007a3d20_cls::ListBox_TESObjectREFR_Filter(bool (*pfnFilter)(int))
     if (this->selected == 0 && selIdx >= 0)
         this->selected = this->vfn14(selIdx, 0);
     if (this->selected == 0 && selIdx >= 0)
-        this->selected = this->ForwardCall_007a6250();
-    this->UpdateHighlightTraits_007a73e0();
+        this->selected = this->SelectLastEntry();
+    this->ListBox_TESObjectREFR_UpdateHighlightBoxPos();
 }
 
 int Tile_AddUserTrait(const char* pszName, int iIndex);
@@ -6288,7 +6317,7 @@ class TileOwnerW
 
 // Caches the trait index for "_enabled" and sets that trait on m_pkTile to bValue.
 // @fnv 0x007a59a0
-// src: XBOX_PDB 0x007a59a0
+// src: XBOX_RETAIL_PDB 0x007a59a0
 // pdb: ListBox<TESChallenge *>::SetEnabled | MapMenu.obj | retail, call graph, medium
 // pdb params: abVal
 void TileOwnerW::ListBox_TESChallenge_SetEnabled(bool abEnabled)
@@ -6308,11 +6337,11 @@ struct BQ
 struct CQ
 {
     void SetEnabledTrait(int);
-    int FUN_00825c00();
+    int GetSection_00825c00();
 };
 struct RQ
 {
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 };
 bool InterfaceManager_Has360Controller();
 struct OwnQ
@@ -6334,6 +6363,7 @@ struct OwnQ
 };
 // Dispatches iEvent to call member methods, update fields, or notify when pRef and kC1c0 return equal values.
 // @fnv 0x00799690
+// src: XBOX_RETAIL_PDB 0x00799690
 // pdb: MapMenu::DoLeave | MapMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 void OwnQ::HandleEvent(int aiID, RQ* apTarget)
@@ -6353,13 +6383,13 @@ void OwnQ::HandleEvent(int aiID, RQ* apTarget)
             unk94 = 0;
         break;
     case -1:
-        if (apTarget && apTarget->FUN_0045cd60() == kC1c0.FUN_00825c00())
+        if (apTarget && apTarget->GetNext_0045cd60() == kC1c0.GetSection_00825c00())
             Notify(0xf, 0);
         break;
     }
 }
 
-namespace fnv_0079a660 {
+namespace fnv_UpdatePlayingSounds {
 struct AMPoint
 {
     float x, y, z;
@@ -6367,8 +6397,8 @@ struct AMPoint
 
 struct AMSoundNode
 {
-    BSSoundHandle* FUN_006815c0();  // GetItem
-    AMSoundNode* GetHavokWorldObjectCountInSceneGraph_0084e3a0();    // GetNext
+    BSSoundHandle* GetItem_Class_006815c0();  // GetItem
+    AMSoundNode* GetFormID_0084e3a0_2();    // GetNext
 };
 
 class AMPlayer
@@ -6501,7 +6531,7 @@ class AMPlayer
     virtual void v07c();
     virtual const AMPoint& GetPosition();  // +0x1f4
 };
-extern AMPlayer* DAT_011dea3c;
+extern AMPlayer* g_thePlayer_011dea3c_2;
 
 void Interface_ShowSubtitle(const char* apString, BSSoundHandle ahandle, AMPoint aSpeakerLoc, AMPlayer* apTarget, int abForceShow);
 int Tile_TextToTrait(const char* pcTrait);
@@ -6510,15 +6540,15 @@ float BSMIN(float fA, float fB);
 
 struct AMTimer
 {
-    unsigned int FUN_00825c00();
+    unsigned int GetSection_00825c00();
 };
-extern AMTimer DAT_011f6394;
-extern unsigned int DAT_011da410;
+extern AMTimer g_timeGlobal_011f6394_2;
+extern unsigned int g_uiMapSoundWaitStartTime;
 struct AMStringSetting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
-extern AMStringSetting DAT_011d3960;
+extern AMStringSetting sRemaining_011d3960;
 
 struct AMSubtitleText
 {
@@ -6549,18 +6579,18 @@ void __fastcall MapMenu_UpdatePlayingSounds(MapMenu* menu)
         bool bNonePlayingOld = true;
         int iTotalLoc = 0;
         int iCount = 0;
-        for (AMSoundNode* pkNode = &reinterpret_cast<AMSoundNode&>(menu->m_kSoundList); pkNode; pkNode = pkNode->GetHavokWorldObjectCountInSceneGraph_0084e3a0())
+        for (AMSoundNode* pkNode = &reinterpret_cast<AMSoundNode&>(menu->m_kSoundList); pkNode; pkNode = pkNode->GetFormID_0084e3a0_2())
         {
-            if (pkNode->FUN_006815c0()->IsValid())
+            if (pkNode->GetItem_Class_006815c0()->IsValid())
             {
                 bNonePlayingOld = false;
                 if (!reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList))
                     reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList) = pkNode;
-                if (!pkNode->FUN_006815c0()->GetDuration())
+                if (!pkNode->GetItem_Class_006815c0()->GetDuration())
                     bAllReady = false;
                 else
                 {
-                    iTotalLoc += pkNode->FUN_006815c0()->GetDuration();
+                    iTotalLoc += pkNode->GetItem_Class_006815c0()->GetDuration();
                     iCount++;
                 }
             }
@@ -6574,51 +6604,51 @@ void __fastcall MapMenu_UpdatePlayingSounds(MapMenu* menu)
         {
             menu->bSoundsLoading = false;
             menu->fSoundDurationMillis = (iCount - 1) * 500 + iTotalLoc;
-            reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->FUN_006815c0()->Play(false);
-            reinterpret_cast<unsigned int&>(menu->iSoundPlayStartTime) = DAT_011f6394.FUN_00825c00();
-            Interface_ShowSubtitle(reinterpret_cast<AMSubtitles&>(menu->SubtitlesToShow).GetElement(0)->Modelloader_GetReferencedThis(), *reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->FUN_006815c0(),
-                         DAT_011dea3c->GetPosition(), DAT_011dea3c, 0);
+            reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->GetItem_Class_006815c0()->Play(false);
+            reinterpret_cast<unsigned int&>(menu->iSoundPlayStartTime) = g_timeGlobal_011f6394_2.GetSection_00825c00();
+            Interface_ShowSubtitle(reinterpret_cast<AMSubtitles&>(menu->SubtitlesToShow).GetElement(0)->Modelloader_GetReferencedThis(), *reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->GetItem_Class_006815c0(),
+                         g_thePlayer_011dea3c_2->GetPosition(), g_thePlayer_011dea3c_2, 0);
             reinterpret_cast<AMSubtitles&>(menu->SubtitlesToShow).RemoveAt(0, 1);
         }
     }
     else if (menu->fSoundDurationMillis > 0.0)
     {
-        float fTimeOffset = DAT_011f6394.FUN_00825c00() - reinterpret_cast<unsigned int&>(menu->iSoundPlayStartTime);
+        float fTimeOffset = g_timeGlobal_011f6394_2.GetSection_00825c00() - reinterpret_cast<unsigned int&>(menu->iSoundPlayStartTime);
         int iRemaining = 0;
         fTimeOffset = BSMIN(fTimeOffset, menu->fSoundDurationMillis);
         iRemaining = (int)(menu->fSoundDurationMillis - fTimeOffset);
         BSsprintf(acText, 0x40, "%02d:%02d:%01d %s", iRemaining / 60000, iRemaining % 60000 / 1000,
-                     iRemaining % 1000 / 100, DAT_011d3960.FUN_00403df0());
-        menu->m_pTiles[13]->Tile_Set_00a01350(Tile_TextToTrait("_ItemStringInfo"), acText, 1);
+                     iRemaining % 1000 / 100, sRemaining_011d3960.String_00403df0());
+        menu->m_pTiles[13]->Set_00a01350(Tile_TextToTrait("_ItemStringInfo"), acText, 1);
         menu->m_pTiles[13]->Tile_Set(Tile_TextToTrait("_AudioFileCompletion"), fTimeOffset / menu->fSoundDurationMillis, 1);
     }
-    if (reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList) && !reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->FUN_006815c0()->IsValid())
+    if (reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList) && !reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->GetItem_Class_006815c0()->IsValid())
     {
-        if (!DAT_011da410)
-            DAT_011da410 = DAT_011f6394.FUN_00825c00();
-        if (reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() && DAT_011f6394.FUN_00825c00() - DAT_011da410 > 500)
+        if (!g_uiMapSoundWaitStartTime)
+            g_uiMapSoundWaitStartTime = g_timeGlobal_011f6394_2.GetSection_00825c00();
+        if (reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->GetFormID_0084e3a0_2() && g_timeGlobal_011f6394_2.GetSection_00825c00() - g_uiMapSoundWaitStartTime > 500)
         {
-            reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList) = reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->FUN_006815c0()->Play(false);
-            DAT_011da410 = 0;
-            Interface_ShowSubtitle(reinterpret_cast<AMSubtitles&>(menu->SubtitlesToShow).GetElement(0)->Modelloader_GetReferencedThis(), *reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->FUN_006815c0(),
-                         DAT_011dea3c->GetPosition(), DAT_011dea3c, 1);
+            reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList) = reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->GetFormID_0084e3a0_2();
+            reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->GetItem_Class_006815c0()->Play(false);
+            g_uiMapSoundWaitStartTime = 0;
+            Interface_ShowSubtitle(reinterpret_cast<AMSubtitles&>(menu->SubtitlesToShow).GetElement(0)->Modelloader_GetReferencedThis(), *reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->GetItem_Class_006815c0(),
+                         g_thePlayer_011dea3c_2->GetPosition(), g_thePlayer_011dea3c_2, 1);
             reinterpret_cast<AMSubtitles&>(menu->SubtitlesToShow).RemoveAt(0, 1);
         }
-        else if (!reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->GetHavokWorldObjectCountInSceneGraph_0084e3a0())
+        else if (!reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->GetFormID_0084e3a0_2())
         {
-            BSsprintf(acText, 0x40, "00:00:0 %s", DAT_011d3960.FUN_00403df0());
-            menu->m_pTiles[13]->Tile_Set_00a01350(Tile_TextToTrait("_ItemStringInfo"), acText, 1);
+            BSsprintf(acText, 0x40, "00:00:0 %s", sRemaining_011d3960.String_00403df0());
+            menu->m_pTiles[13]->Set_00a01350(Tile_TextToTrait("_ItemStringInfo"), acText, 1);
             menu->m_pTiles[13]->Tile_Set(Tile_TextToTrait("_AudioFileCompletion"), 1.0f, 1);
-            menu->m_pTiles[13]->FUN_00700320(0x1004, 0);
+            menu->m_pTiles[13]->Set_00700320(0x1004, 0);
             menu->RefreshMapData();
         }
     }
 }
-}  // namespace fnv_0079a660
+}  // namespace fnv_UpdatePlayingSounds
 
-extern const double DAT_01012060;
-extern float DAT_01056528;
+extern const double _gModifierZero_01012060;
+extern float kFloat_1p1_01056528;
 
 struct PipboyLookup_host
 {
@@ -6627,8 +6657,9 @@ struct PipboyLookup_host
 
 
 
-// If m_i80 is 0x20 or 0x21, pushes a flag based on PipboyLookup Query divided by 0x78 compared to DAT_01012060, with value DAT_01056528.
+// If m_i80 is 0x20 or 0x21, pushes a flag based on PipboyLookup Query divided by 0x78 compared to _gModifierZero_01012060, with value kFloat_1p1_01056528.
 // @fnv 0x0079c530
+// src: XBOX_RETAIL_PDB 0x0079c530
 // pdb: MapMenu::DoWheelMove | MapMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 void MapMenu::HandleMousewheel(unsigned int aiID, Tile* apTarget)
@@ -6636,12 +6667,12 @@ void MapMenu::HandleMousewheel(unsigned int aiID, Tile* apTarget)
     if (iCurrentPage == 0x21 || iCurrentPage == 0x20)
     {
         static_cast<ZoomMenu*>(this)->MapMenu_ZoomMap(
-            (double)(reinterpret_cast<PipboyLookup_host*>(InterfaceManager_GetSingleton())->Query() / 0x78) > DAT_01012060,
-            DAT_01056528);
+            (double)(reinterpret_cast<PipboyLookup_host*>(InterfaceManager_GetSingleton())->Query() / 0x78) > _gModifierZero_01012060,
+            kFloat_1p1_01056528);
     }
 }
 
-namespace fnv_0079cdb0 {
+namespace fnv_UpdateWorldMap {
 struct MMMapData
 {
     int iWidth;   // +0x00
@@ -6655,11 +6686,11 @@ struct MMMapData
 class MMTile
 {
   public:
-    void Tile_Set_00a01350(int m_iValueId, const char* apString, int iFlag);
-    void FUN_00715c60(int aiTrait, int aiValue);
+    void Set_00a01350(int m_iValueId, const char* apString, int iFlag);
+    void Set_00715c60(int aiTrait, int aiValue);
     void Tile_Set(int m_iValueId, float fValue, int iFlag);
-    void FUN_00700320(int m_iValueId, int iValue);
-    void FUN_00707e10(const char* pcName);
+    void Set_00700320(int m_iValueId, int iValue);
+    void Tile_SetName(const char* pcName);
     MMTile* Tile_GetChildByID(int aiID);
 };
 
@@ -6674,20 +6705,20 @@ class MMWorld : public TESWorldSpace
 
 struct MMWorldNode
 {
-    MMWorld** FUN_006815c0();
+    MMWorld** GetItem_Class_006815c0();
 };
 struct MMWorldList
 {
     MMWorldNode* TESDataHandler_GetWorldSpaceList();
 };
-extern MMWorldList* DAT_011c3f2c;
+extern MMWorldList* g_dataHandler_011c3f2c_2;
 
 class MMRef;
 struct MMRefNode
 {
-    MMRef** FUN_006815c0();
-    MMRefNode* FUN_00726070();
-    void FUN_00470470();
+    MMRef** GetItem_Class_006815c0();
+    MMRefNode* BSstrcat_00726070();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
     ~MMRefNode();
 };
 
@@ -6701,10 +6732,10 @@ struct MMLocationName
 };
 struct MMMarkerData
 {
-    bool FUN_00438ed0();
+    bool GetVisible();
     const char* MapMarkerData_GetLocationName();
     MMLocationName* TESMain_GetThread();
-    bool FUN_00438ef0();
+    bool IsTravelLocation();
     int MapMarkerData_GetMarkerType();
 };
 
@@ -6839,19 +6870,19 @@ class MMRef
     virtual const MapPoint3& GetPos();  // +0x1f4
     MMParent* TESObjectREFR_GetWorldSpace();
     MMMarkerData* TESObjectREFR_GetMapMarkerData();
-    bool FUN_00440da0();
+    bool GetDisabled_00440da0_2();
 };
 
 struct MMRefList
 {
-    void FUN_00905820(MMRef** ppkRef);
+    void AddTail_00905820(MMRef** ppkRef);
 };
 
 // Extra map helpers absent from the shared MapMenu declaration.
 class MMMenu : public MapMenu
 {
 public:
-    MMTile* FUN_00a1ddb0(MMTile*, const char*, int);
+    MMTile* Menu_RenderTemplate(MMTile*, const char*, int);
     void MapMenu_ZoomMap(int, float);
     MapPoint3 GetMarkerPosition(MapPoint3, MMParent*);
 };
@@ -6865,93 +6896,94 @@ struct MMPoint2
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormId);
 int BSsprintf(char* pcBuffer, unsigned int uiSize, const char* pcFormat, ...);
 int Tile_AddUserTrait(const char* pcTrait, int iIndex);
-extern unsigned int DAT_011da370;
-extern const char* DAT_011a0404[];
+extern unsigned int g_uiMapMarkerIndex;
+extern const char* g_apMapMarkerIconPaths[];
 
 // Ensures root space and map data, updates tile dimensions, and populates marker list from root space references.
 // @fnv 0x0079cdb0
-}  // namespace fnv_0079cdb0
+// src: XBOX_RETAIL_PDB 0x0079cdb0
+}  // namespace fnv_UpdateWorldMap
 
 // src: XBOX_RETAIL_PDB 0x0079cdb0
 // pdb: MapMenu::UpdateWorldMap | MapMenu.obj | retail, string-set bridge, high
 // pdb locals: prootWorldData, inextMarkerIndex, pfullMarkerList, pcurrMarkerObj, pcurrMarker, pmarkerTile, markerPos, pmarkerRootWorldspace, sLocName, markerTilePos, pRep
 void MapMenu::UpdateWorldMap()
 {
-    fnv_0079cdb0::MMMapData* pkData = reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace) ? reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace)->GetWorldMapData() : 0;
-    if (!reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace) || !pkData || !pkData->iWidth || !pkData->iHeight)
+    fnv_UpdateWorldMap::MMMapData* pkData = reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace) ? reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace)->GetWorldMapData() : 0;
+    if (!reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace) || !pkData || !pkData->iWidth || !pkData->iHeight)
     {
-        reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace) = (fnv_0079cdb0::MMWorld*)dynamic_cast<TESWorldSpace*>(fnv_0079cdb0::TESForm_GetFormByNumericID(0x3c));
-        pkData = reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace) ? reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace)->GetWorldMapData() : 0;
+        reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace) = (fnv_UpdateWorldMap::MMWorld*)dynamic_cast<TESWorldSpace*>(fnv_UpdateWorldMap::TESForm_GetFormByNumericID(0x3c));
+        pkData = reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace) ? reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace)->GetWorldMapData() : 0;
         bRootSpaceChanged = true;
     }
-    if (!reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace) || !pkData || !pkData->iWidth || !pkData->iHeight)
+    if (!reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace) || !pkData || !pkData->iWidth || !pkData->iHeight)
     {
-        reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace) = *fnv_0079cdb0::DAT_011c3f2c->TESDataHandler_GetWorldSpaceList()->FUN_006815c0();
-        pkData = reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace) ? reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace)->GetWorldMapData() : 0;
+        reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace) = *fnv_UpdateWorldMap::g_dataHandler_011c3f2c_2->TESDataHandler_GetWorldSpaceList()->GetItem_Class_006815c0();
+        pkData = reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace) ? reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace)->GetWorldMapData() : 0;
         bRootSpaceChanged = true;
     }
-    reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pMapSpace) = reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace);
+    reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pMapSpace) = reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace);
     pAdjustNorthRotationCell = 0;
-    if (reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace) && pkData)
+    if (reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace) && pkData)
     {
-        if (DAT_011da36c || bRootSpaceChanged)
+        if (g_bWorldMapNeedsRebuild || bRootSpaceChanged)
         {
-            reinterpret_cast<fnv_0079cdb0::MMTile*>(m_pTiles[4])->Tile_Set_00a01350(0xfcc, reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace)->GetWorldMapTextureName(), 1);
-            reinterpret_cast<fnv_0079cdb0::MMTile*>(m_pTiles[4])->FUN_00715c60(0xfcd, pkData->iWidth);
-            reinterpret_cast<fnv_0079cdb0::MMTile*>(m_pTiles[4])->FUN_00715c60(0xfce, pkData->iHeight);
-            DAT_011da36c = false;
+            reinterpret_cast<fnv_UpdateWorldMap::MMTile*>(m_pTiles[4])->Set_00a01350(0xfcc, reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace)->GetWorldMapTextureName(), 1);
+            reinterpret_cast<fnv_UpdateWorldMap::MMTile*>(m_pTiles[4])->Set_00715c60(0xfcd, pkData->iWidth);
+            reinterpret_cast<fnv_UpdateWorldMap::MMTile*>(m_pTiles[4])->Set_00715c60(0xfce, pkData->iHeight);
+            g_bWorldMapNeedsRebuild = false;
             bRootSpaceChanged = false;
         }
-        static_cast<fnv_0079cdb0::MMMenu*>(this)->MapMenu_ZoomMap(1, 1.0f);
-        *(fnv_0079cdb0::MMPoint2*)&MapNWCorner = fnv_0079cdb0::MMPoint2(pkData->sMinX << 12, (pkData->sMinY << 12) + 0x1000);
-        *(fnv_0079cdb0::MMPoint2*)&MapSECorner = fnv_0079cdb0::MMPoint2((pkData->sMaxX << 12) + 0x1000, pkData->sMaxY << 12);
-        if (!reinterpret_cast<fnv_0079cdb0::MMTile*>(m_pTiles[4])->Tile_GetChildByID(0x1a))
+        static_cast<fnv_UpdateWorldMap::MMMenu*>(this)->MapMenu_ZoomMap(1, 1.0f);
+        *(fnv_UpdateWorldMap::MMPoint2*)&MapNWCorner = fnv_UpdateWorldMap::MMPoint2(pkData->sMinX << 12, (pkData->sMinY << 12) + 0x1000);
+        *(fnv_UpdateWorldMap::MMPoint2*)&MapSECorner = fnv_UpdateWorldMap::MMPoint2((pkData->sMaxX << 12) + 0x1000, pkData->sMaxY << 12);
+        if (!reinterpret_cast<fnv_UpdateWorldMap::MMTile*>(m_pTiles[4])->Tile_GetChildByID(0x1a))
         {
-            fnv_0079cdb0::MMRefNode* pkList = reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace)->TESWorldSpace_BuildMapMarkerList(0);
-            fnv_0079cdb0::DAT_011da370 = 0;
-            for (fnv_0079cdb0::MMRefNode* pkIter = pkList; pkIter && *pkIter->FUN_006815c0(); pkIter = pkIter->FUN_00726070())
+            fnv_UpdateWorldMap::MMRefNode* pkList = reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace)->TESWorldSpace_BuildMapMarkerList(0);
+            fnv_UpdateWorldMap::g_uiMapMarkerIndex = 0;
+            for (fnv_UpdateWorldMap::MMRefNode* pkIter = pkList; pkIter && *pkIter->GetItem_Class_006815c0(); pkIter = pkIter->BSstrcat_00726070())
             {
-                fnv_0079cdb0::MMRef* pkRef = *pkIter->FUN_006815c0();
+                fnv_UpdateWorldMap::MMRef* pkRef = *pkIter->GetItem_Class_006815c0();
                 MapPoint3 kPos = pkRef->GetPos();
-                fnv_0079cdb0::MMParent* pkSpace = pkRef->TESObjectREFR_GetWorldSpace();
+                fnv_UpdateWorldMap::MMParent* pkSpace = pkRef->TESObjectREFR_GetWorldSpace();
                 while (pkSpace && pkSpace->EffectSetting_GetLight())
                     pkSpace = pkSpace->EffectSetting_GetLight();
-                if (!pkRef->TESObjectREFR_GetMapMarkerData()->FUN_00438ed0() || pkRef->FUN_00440da0())
+                if (!pkRef->TESObjectREFR_GetMapMarkerData()->GetVisible() || pkRef->GetDisabled_00440da0_2())
                     continue;
-                if (pkSpace != (fnv_0079cdb0::MMParent*)reinterpret_cast<fnv_0079cdb0::MMWorld*&>(pRootMapSpace))
+                if (pkSpace != (fnv_UpdateWorldMap::MMParent*)reinterpret_cast<fnv_UpdateWorldMap::MMWorld*&>(pRootMapSpace))
                     continue;
-                fnv_0079cdb0::MMTile* pkMarkerEntry = ((fnv_0079cdb0::MMMenu*)DAT_011da368)->FUN_00a1ddb0(reinterpret_cast<fnv_0079cdb0::MMTile*>(m_pTiles[4]), "MapMarkerTemplate", 0);
+                fnv_UpdateWorldMap::MMTile* pkMarkerEntry = ((fnv_UpdateWorldMap::MMMenu*)g_pkMenu79B_011da368)->Menu_RenderTemplate(reinterpret_cast<fnv_UpdateWorldMap::MMTile*>(m_pTiles[4]), "MapMarkerTemplate", 0);
                 if (pkMarkerEntry)
                 {
                     char acText[256];
-                    MapPoint3 kMapPos = static_cast<fnv_0079cdb0::MMMenu*>(this)->GetMarkerPosition(kPos, pkRef->TESObjectREFR_GetWorldSpace());
-                    fnv_0079cdb0::MMLocationName* pkName = pkRef->TESObjectREFR_GetMapMarkerData()->TESMain_GetThread();
+                    MapPoint3 kMapPos = static_cast<fnv_UpdateWorldMap::MMMenu*>(this)->GetMarkerPosition(kPos, pkRef->TESObjectREFR_GetWorldSpace());
+                    fnv_UpdateWorldMap::MMLocationName* pkName = pkRef->TESObjectREFR_GetMapMarkerData()->TESMain_GetThread();
                     if (pkName)
                     {
-                        fnv_0079cdb0::BSsprintf(acText, 0x100, "%s\n(%s)", pkRef->TESObjectREFR_GetMapMarkerData()->MapMarkerData_GetLocationName(),
+                        fnv_UpdateWorldMap::BSsprintf(acText, 0x100, "%s\n(%s)", pkRef->TESObjectREFR_GetMapMarkerData()->MapMarkerData_GetLocationName(),
                                      pkName->GetReputationTitle());
-                        pkMarkerEntry->Tile_Set_00a01350(fnv_0079cdb0::Tile_AddUserTrait("_LocationName", -1), acText, 1);
+                        pkMarkerEntry->Set_00a01350(fnv_UpdateWorldMap::Tile_AddUserTrait("_LocationName", -1), acText, 1);
                     }
                     else
-                        pkMarkerEntry->Tile_Set_00a01350(fnv_0079cdb0::Tile_AddUserTrait("_LocationName", -1),
+                        pkMarkerEntry->Set_00a01350(fnv_UpdateWorldMap::Tile_AddUserTrait("_LocationName", -1),
                                                     pkRef->TESObjectREFR_GetMapMarkerData()->MapMarkerData_GetLocationName(), 1);
-                    pkMarkerEntry->FUN_00707e10(pkRef->TESObjectREFR_GetMapMarkerData()->MapMarkerData_GetLocationName());
-                    pkMarkerEntry->FUN_00700320(0xfaa, 0x1a);
-                    pkMarkerEntry->Tile_Set(DAT_011da350, kMapPos.x, 1);
-                    pkMarkerEntry->Tile_Set(DAT_011da34c, kMapPos.y, 1);
-                    if (pkRef->TESObjectREFR_GetMapMarkerData()->FUN_00438ef0())
-                        pkMarkerEntry->Tile_Set_00a01350(0xfcc, fnv_0079cdb0::DAT_011a0404[pkRef->TESObjectREFR_GetMapMarkerData()->MapMarkerData_GetMarkerType()], 1);
+                    pkMarkerEntry->Tile_SetName(pkRef->TESObjectREFR_GetMapMarkerData()->MapMarkerData_GetLocationName());
+                    pkMarkerEntry->Set_00700320(0xfaa, 0x1a);
+                    pkMarkerEntry->Tile_Set(g_iMapXTrait, kMapPos.x, 1);
+                    pkMarkerEntry->Tile_Set(g_iMapYTrait, kMapPos.y, 1);
+                    if (pkRef->TESObjectREFR_GetMapMarkerData()->IsTravelLocation())
+                        pkMarkerEntry->Set_00a01350(0xfcc, fnv_UpdateWorldMap::g_apMapMarkerIconPaths[pkRef->TESObjectREFR_GetMapMarkerData()->MapMarkerData_GetMarkerType()], 1);
                     else
                     {
-                        pkMarkerEntry->Tile_Set_00a01350(0xfcc, "Interface\\Icons\\World Map\\icon_map_undiscovered.dds", 1);
-                        pkMarkerEntry->FUN_00700320(0x1004, 0);
+                        pkMarkerEntry->Set_00a01350(0xfcc, "Interface\\Icons\\World Map\\icon_map_undiscovered.dds", 1);
+                        pkMarkerEntry->Set_00700320(0x1004, 0);
                     }
-                    pkMarkerEntry->FUN_00700320(fnv_0079cdb0::Tile_AddUserTrait("_MarkerIndex", -1), fnv_0079cdb0::DAT_011da370);
-                    reinterpret_cast<fnv_0079cdb0::MMRefList&>(WorldMapMarkerList).FUN_00905820(&pkRef);
-                    fnv_0079cdb0::DAT_011da370++;
+                    pkMarkerEntry->Set_00700320(fnv_UpdateWorldMap::Tile_AddUserTrait("_MarkerIndex", -1), fnv_UpdateWorldMap::g_uiMapMarkerIndex);
+                    reinterpret_cast<fnv_UpdateWorldMap::MMRefList&>(WorldMapMarkerList).AddTail_00905820(&pkRef);
+                    fnv_UpdateWorldMap::g_uiMapMarkerIndex++;
                 }
             }
-            pkList->FUN_00470470();
+            pkList->BSSimpleList_VATS_COMMAND_RemoveAll();
             delete pkList;
         }
         UpdatePlayerMapMarker();
@@ -6959,7 +6991,7 @@ void MapMenu::UpdateWorldMap()
 }
 
 
-namespace fnv_007993d0 {
+namespace fnv_LoadNote {
 struct NoteTextSource
 {
     virtual void unused00();
@@ -6981,12 +7013,12 @@ struct NoteInput
 struct NoteTile
 {
     NoteTile* Tile_GetChildByName(const char*);
-    float FUN_00a011b0(int);
-    void FUN_00700320(int, int);
-    void Tile_Set_00a01350(int, const char*, bool);
+    float GetFloat_00a011b0(int);
+    void Set_00700320(int, int);
+    void Set_00a01350(int, const char*, bool);
     void Tile_Set(int, float, bool);
     void SetTraitFloat(int, float);
-    NoteTile* FUN_0045cd60();
+    NoteTile* GetNext_0045cd60();
 };
 struct NoteExtent
 {
@@ -6994,68 +7026,69 @@ struct NoteExtent
 };
 struct NoteFont
 {
-    NoteExtent* FUN_00a1b020(NoteExtent*, const char*, int, float, int);
+    NoteExtent* CalculateStringDimensions(NoteExtent*, const char*, int, float, int);
 };
-NoteFont* FUN_005bd5b0();
+NoteFont* Instance_005bd5b0();
 int Tile_TextToTrait(const char*);
-float BSMAX_00404010(float, float);
-float FUN_004e4430(float);
+float PrjMax_00404010(float, float);
+float RoundScaledValue_004e4430(float);
 struct NoteSetting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
-extern NoteSetting g_011d3960;
+extern NoteSetting sRemaining;
 // Populates the note menu's data tile with text, image, or time-string content based on the note type, and configures the scrollbar for text overflow.
 // @fnv 0x007993d0
+// src: XBOX_RETAIL_PDB 0x007993d0
 // pdb: MapMenu::LoadNote | MapMenu.obj | retail, string-set bridge, high
 // pdb params: apNote
 // pdb locals: fheightDifference, pscrollbar, fscrollDelta, pnoteText, ftextHeight, strtemp
-}  // namespace fnv_007993d0
+}  // namespace fnv_LoadNote
 
 void MapMenu::SetNote(BGSNote* apNote)
 {
     float textHeight2;
-    fnv_007993d0::NoteTile* textTile2;
+    fnv_LoadNote::NoteTile* textTile2;
     float scrollDelta;
-    fnv_007993d0::NoteTile* scrollbar2;
+    fnv_LoadNote::NoteTile* scrollbar2;
     float overflow3;
-    fnv_007993d0::NoteExtent extent4;
+    fnv_LoadNote::NoteExtent extent4;
     char timeText2[64];
-    switch (reinterpret_cast<fnv_007993d0::NoteInput*>(apNote)->GetNoteType())
+    switch (reinterpret_cast<fnv_LoadNote::NoteInput*>(apNote)->GetNoteType())
     {
     case 1:
-        textTile2 = reinterpret_cast<fnv_007993d0::NoteTile*>(m_pTiles[13])->Tile_GetChildByName("MM_DataText");
-        scrollbar2 = reinterpret_cast<fnv_007993d0::NoteTile*>(m_pTiles[13])->Tile_GetChildByName("MM_TextScrollbar");
-        scrollDelta = scrollbar2->FUN_00a011b0(fnv_007993d0::Tile_TextToTrait("_ScrollDelta"));
+        textTile2 = reinterpret_cast<fnv_LoadNote::NoteTile*>(m_pTiles[13])->Tile_GetChildByName("MM_DataText");
+        scrollbar2 = reinterpret_cast<fnv_LoadNote::NoteTile*>(m_pTiles[13])->Tile_GetChildByName("MM_TextScrollbar");
+        scrollDelta = scrollbar2->GetFloat_00a011b0(fnv_LoadNote::Tile_TextToTrait("_ScrollDelta"));
         overflow3 = 0.0f;
-        reinterpret_cast<fnv_007993d0::NoteTile*>(m_pTiles[13])->FUN_00700320(fnv_007993d0::Tile_TextToTrait("_ItemType"), 1);
-        textTile2->Tile_Set_00a01350(0xfc4, reinterpret_cast<fnv_007993d0::NoteInput*>(apNote)->GetNoteText()->GetText((BGSNote*)apNote, 0x4d414e54), true);
+        reinterpret_cast<fnv_LoadNote::NoteTile*>(m_pTiles[13])->Set_00700320(fnv_LoadNote::Tile_TextToTrait("_ItemType"), 1);
+        textTile2->Set_00a01350(0xfc4, reinterpret_cast<fnv_LoadNote::NoteInput*>(apNote)->GetNoteText()->GetText((BGSNote*)apNote, 0x4d414e54), true);
         textHeight2 =
-            fnv_007993d0::FUN_005bd5b0()
-                ->FUN_00a1b020(&extent4, reinterpret_cast<fnv_007993d0::NoteInput*>(apNote)->GetNoteText()->GetText((BGSNote*)apNote, 0x4d414e54), 1, 400.0f, 0)
+            fnv_LoadNote::Instance_005bd5b0()
+                ->CalculateStringDimensions(&extent4, reinterpret_cast<fnv_LoadNote::NoteInput*>(apNote)->GetNoteText()->GetText((BGSNote*)apNote, 0x4d414e54), 1, 400.0f, 0)
                 ->y;
-        overflow3 = textHeight2 - textTile2->FUN_0045cd60()->FUN_00a011b0(0xfb0);
-        overflow3 = fnv_007993d0::BSMAX_00404010(0.0f, overflow3);
-        scrollbar2->Tile_Set(fnv_007993d0::Tile_TextToTrait("_number_of_items"), fnv_007993d0::FUN_004e4430(overflow3 / scrollDelta) + 1.0, true);
-        scrollbar2->Tile_Set(fnv_007993d0::Tile_TextToTrait("_current_value"), 0.0f, false);
-        scrollbar2->SetTraitFloat(fnv_007993d0::Tile_TextToTrait("_SetInCode"), 1.0f);
+        overflow3 = textHeight2 - textTile2->GetNext_0045cd60()->GetFloat_00a011b0(0xfb0);
+        overflow3 = fnv_LoadNote::PrjMax_00404010(0.0f, overflow3);
+        scrollbar2->Tile_Set(fnv_LoadNote::Tile_TextToTrait("_number_of_items"), fnv_LoadNote::RoundScaledValue_004e4430(overflow3 / scrollDelta) + 1.0, true);
+        scrollbar2->Tile_Set(fnv_LoadNote::Tile_TextToTrait("_current_value"), 0.0f, false);
+        scrollbar2->SetTraitFloat(fnv_LoadNote::Tile_TextToTrait("_SetInCode"), 1.0f);
         break;
     case 2:
-        reinterpret_cast<fnv_007993d0::NoteTile*>(m_pTiles[13])->Tile_GetChildByName("MM_DataImage")->Tile_Set_00a01350(0xfcc, reinterpret_cast<fnv_007993d0::NoteInput*>(apNote)->GetNoteImage()->TESModel_GetModel(), true);
-        reinterpret_cast<fnv_007993d0::NoteTile*>(m_pTiles[13])->FUN_00700320(fnv_007993d0::Tile_TextToTrait("_ItemType"), 2);
+        reinterpret_cast<fnv_LoadNote::NoteTile*>(m_pTiles[13])->Tile_GetChildByName("MM_DataImage")->Set_00a01350(0xfcc, reinterpret_cast<fnv_LoadNote::NoteInput*>(apNote)->GetNoteImage()->TESModel_GetModel(), true);
+        reinterpret_cast<fnv_LoadNote::NoteTile*>(m_pTiles[13])->Set_00700320(fnv_LoadNote::Tile_TextToTrait("_ItemType"), 2);
         break;
     case 0:
     case 3:
-        reinterpret_cast<fnv_007993d0::NoteTile*>(m_pTiles[13])->FUN_00700320(fnv_007993d0::Tile_TextToTrait("_ItemType"), 3);
+        reinterpret_cast<fnv_LoadNote::NoteTile*>(m_pTiles[13])->Set_00700320(fnv_LoadNote::Tile_TextToTrait("_ItemType"), 3);
         if (!m_pkActiveSoundList)
         {
-            sprintf_s(timeText2, 64, "--:--:- %s", fnv_007993d0::g_011d3960.FUN_00403df0());
-            reinterpret_cast<fnv_007993d0::NoteTile*>(m_pTiles[13])->Tile_Set_00a01350(fnv_007993d0::Tile_TextToTrait("_ItemStringInfo"), timeText2, true);
-            reinterpret_cast<fnv_007993d0::NoteTile*>(m_pTiles[13])->Tile_Set(fnv_007993d0::Tile_TextToTrait("_AudioFileCompletion"), 0.0f, true);
+            sprintf_s(timeText2, 64, "--:--:- %s", fnv_LoadNote::sRemaining.String_00403df0());
+            reinterpret_cast<fnv_LoadNote::NoteTile*>(m_pTiles[13])->Set_00a01350(fnv_LoadNote::Tile_TextToTrait("_ItemStringInfo"), timeText2, true);
+            reinterpret_cast<fnv_LoadNote::NoteTile*>(m_pTiles[13])->Tile_Set(fnv_LoadNote::Tile_TextToTrait("_AudioFileCompletion"), 0.0f, true);
         }
         break;
     }
-    reinterpret_cast<fnv_007993d0::NoteTile*>(m_pTiles[13])->FUN_00700320(0xfa3, 1);
+    reinterpret_cast<fnv_LoadNote::NoteTile*>(m_pTiles[13])->Set_00700320(0xfa3, 1);
 }
 
 
@@ -7064,6 +7097,7 @@ int __cdecl Tile_AddUserTrait(const char*, int);
 HighlightTile_mapmenu* __cdecl Tile_GetTileByName(Tile*, const char*);
 // Sets two container traits and applies the selected tile speech challenge failure flag to the highlight box and edges.
 // @fnv 0x007a8260
+// src: XBOX_RETAIL_PDB 0x007a8260
 // pdb: ListBox<TESChallenge *>::UpdateHighlightBoxPos | MapMenu.obj | retail, call graph, high
 // pdb locals: phighlightY, pselectedHeight, hlBox, tmp
 void HighlightList_mapmenu::UpdateHighlight()
@@ -7088,19 +7122,19 @@ void HighlightList_mapmenu::UpdateHighlight()
                     HighlightTile_mapmenu* edge = box->Tile_GetChildByName("top");
                     if (edge)
                     {
-                        edge->SetSpeechChallengeFailure_0071aa60(true);
+                        edge->SetEnabled_0071aa60(true);
                         edge->Tile_SetChangeFlag(8);
                         edge = box->Tile_GetChildByName("bottom");
-                        edge->SetSpeechChallengeFailure_0071aa60(true);
+                        edge->SetEnabled_0071aa60(true);
                         edge->Tile_SetChangeFlag(8);
                         edge = box->Tile_GetChildByName("left");
-                        edge->SetSpeechChallengeFailure_0071aa60(true);
+                        edge->SetEnabled_0071aa60(true);
                         edge->Tile_SetChangeFlag(8);
                         edge = box->Tile_GetChildByName("right");
-                        edge->SetSpeechChallengeFailure_0071aa60(true);
+                        edge->SetEnabled_0071aa60(true);
                         edge->Tile_SetChangeFlag(8);
                     }
-                    box->SetSpeechChallengeFailure_0071aa60(true);
+                    box->SetEnabled_0071aa60(true);
                     box->Tile_SetChangeFlag(8);
                 }
             }
@@ -7112,19 +7146,19 @@ void HighlightList_mapmenu::UpdateHighlight()
                     HighlightTile_mapmenu* edge = box->Tile_GetChildByName("top");
                     if (edge)
                     {
-                        edge->SetSpeechChallengeFailure_0071aa60(false);
+                        edge->SetEnabled_0071aa60(false);
                         edge->Tile_SetChangeFlag(8);
                         edge = box->Tile_GetChildByName("bottom");
-                        edge->SetSpeechChallengeFailure_0071aa60(false);
+                        edge->SetEnabled_0071aa60(false);
                         edge->Tile_SetChangeFlag(8);
                         edge = box->Tile_GetChildByName("left");
-                        edge->SetSpeechChallengeFailure_0071aa60(false);
+                        edge->SetEnabled_0071aa60(false);
                         edge->Tile_SetChangeFlag(8);
                         edge = box->Tile_GetChildByName("right");
-                        edge->SetSpeechChallengeFailure_0071aa60(false);
+                        edge->SetEnabled_0071aa60(false);
                         edge->Tile_SetChangeFlag(8);
                     }
-                    box->SetSpeechChallengeFailure_0071aa60(false);
+                    box->SetEnabled_0071aa60(false);
                     box->Tile_SetChangeFlag(8);
                 }
             }
@@ -7137,10 +7171,10 @@ void HighlightList_mapmenu::UpdateHighlight()
     }
 }
 
-namespace fnv_00798cb0 {
-extern int DAT_011da400;
-extern char str_010739a0[];
-extern SettingT_GameSettingCollection_ DAT_011db2f0, DAT_011db358;
+namespace fnv_DoEnter {
+extern int g_iLastHoveredMapTab;
+extern char str_ItemType[];
+extern SettingT_GameSettingCollection_ fScrollKnobIncrement_011db2f0, fScrollKnobRate_011db358;
 extern void MapMenu_IsQuestMapMenuSelectedQuest(Tile*, BGSQuestObjective*);
 extern void MapMenu_FindQuestObjectiveTargetFunc(Tile*, BGSQuestObjective*);
 extern int Tile_TextToTrait(const char*);
@@ -7167,7 +7201,7 @@ struct Burst
 };
 struct Proxy
 {
-    Burst* FUN_00704370();
+    Burst* GetPipboyManager_00704370();
 };
 struct ClickVtable
 {
@@ -7179,10 +7213,11 @@ struct ClickVtable
 };
 // Handles codes 23–25 for list selections and updates the selected index, with additional handling for codes 14, 15, and -1.
 // @fnv 0x00798cb0
+// src: XBOX_RETAIL_PDB 0x00798cb0
 // pdb: MapMenu::DoEnter | MapMenu.obj | retail, string-set bridge, high
 // pdb params: aiID, apTarget
 // pdb locals: inewHighlightIndex, pcurrNote, pcurrChallenge
-}  // namespace fnv_00798cb0
+}  // namespace fnv_DoEnter
 
 void MapMenu::HandleMouseover(unsigned int aiID, Tile* apTarget)
 {
@@ -7195,18 +7230,18 @@ void MapMenu::HandleMouseover(unsigned int aiID, Tile* apTarget)
         if (apTarget)
         {
             pDisplayedQuest = lbQuestsList.GetSelectedData(apTarget);
-            lbQuestObjectivesList.Filter((bool (*)(BGSQuestObjective*))fnv_00798cb0::MapMenu_IsQuestMapMenuSelectedQuest);
+            lbQuestObjectivesList.Filter((bool (*)(BGSQuestObjective*))fnv_DoEnter::MapMenu_IsQuestMapMenuSelectedQuest);
             index = apTarget ? (int)apTarget->GetFloat(0xfac) : 0;
-            m_pTiles[13]->Set(Tile::GetTraitID(fnv_00798cb0::str_010739a0), 4);
+            m_pTiles[13]->Set(Tile::GetTraitID(fnv_DoEnter::str_ItemType), 4);
             m_pTiles[13]->Set(0xfa3, 1);
             pDisplayedQuestTarget = 0;
-            lbQuestObjectivesList.Traverse(fnv_00798cb0::MapMenu_FindQuestObjectiveTargetFunc, 0, 0x7fffffff);
+            lbQuestObjectivesList.Traverse(fnv_DoEnter::MapMenu_FindQuestObjectiveTargetFunc, 0, 0x7fffffff);
             m_pTiles[12]->Set(0xfaf, pDisplayedQuestTarget != 0);
             m_pTiles[11]->Set(0xfaf, pDisplayedQuest && !pDisplayedQuest->GetCompleted() ? 1 : 0);
         }
         break;
     case 24:
-        if (!DAT_011da36d)
+        if (!g_bShowChallengeList)
         {
             challenge = lbNotesList.GetSelectedData(apTarget);
             index = lbNotesList.GetHighlightedItem() ? (int)lbNotesList.GetHighlightedItem()->GetFloat(0xfac) : 0;
@@ -7227,31 +7262,31 @@ void MapMenu::HandleMouseover(unsigned int aiID, Tile* apTarget)
             if (InterfaceManager_Has360Controller() || note)
                 static_cast<MapMenu_Shell*>(this)->MapMenu_LoadChallenge(note);
             m_pTiles[13]->Set(0xfa3, 1);
-            fnv_00798cb0::Interface_PlayMenuSound(4);
+            fnv_DoEnter::Interface_PlayMenuSound(4);
         }
         break;
     case 25:
         index = lbRadioStationsList.GetHighlightedItem() ? (int)lbRadioStationsList.GetHighlightedItem()->GetFloat(0xfac) : 0;
         break;
     case 14:
-        ((fnv_00798cb0::MapEnterNoteSelection*)&lbNotesList)->ListBox_BGSNote_SetEnabled(false);
+        ((fnv_DoEnter::MapEnterNoteSelection*)&lbNotesList)->ListBox_BGSNote_SetEnabled(false);
         break;
     case 15:
-        ((fnv_00798cb0::QuestSelection*)&lbQuestsList)->ListBox_TESQuest_SetEnabled(false);
-        ((fnv_00798cb0::MapEnterObjectiveSelection*)&lbQuestObjectivesList)->SetEnabledTrait(true);
+        ((fnv_DoEnter::QuestSelection*)&lbQuestsList)->ListBox_TESQuest_SetEnabled(false);
+        ((fnv_DoEnter::MapEnterObjectiveSelection*)&lbQuestObjectivesList)->SetEnabledTrait(true);
         break;
     case -1:
-        if (apTarget && ((fnv_00798cb0::SelectedIndex*)apTarget)->GetProcessLevel() == ((TimeGlobal*)&lbQuestObjectivesList)->GetTimeStamp())
-            ((fnv_00798cb0::ClickVtable*)this)->v10(15, 0);
+        if (apTarget && ((fnv_DoEnter::SelectedIndex*)apTarget)->GetProcessLevel() == ((TimeGlobal*)&lbQuestObjectivesList)->GetTimeStamp())
+            ((fnv_DoEnter::ClickVtable*)this)->v10(15, 0);
         break;
     }
-    if (fnv_00798cb0::DAT_011da400 != index && (aiID == 23 || aiID == 24 || aiID == 25))
+    if (fnv_DoEnter::g_iLastHoveredMapTab != index && (aiID == 23 || aiID == 24 || aiID == 25))
     {
-        ((fnv_00798cb0::Proxy*)InterfaceManager_GetSingleton())
-            ->FUN_00704370()
-            ->FOPipboyManager_MoveKnob(0, fnv_00798cb0::DAT_011da400 < index ? fnv_00798cb0::DAT_011db2f0.Float()->f : -fnv_00798cb0::DAT_011db2f0.Float()->f,
-                           fnv_00798cb0::DAT_011db358.Float()->f, 1);
-        fnv_00798cb0::DAT_011da400 = index;
+        ((fnv_DoEnter::Proxy*)InterfaceManager_GetSingleton())
+            ->GetPipboyManager_00704370()
+            ->FOPipboyManager_MoveKnob(0, fnv_DoEnter::g_iLastHoveredMapTab < index ? fnv_DoEnter::fScrollKnobIncrement_011db2f0.Float()->f : -fnv_DoEnter::fScrollKnobIncrement_011db2f0.Float()->f,
+                           fnv_DoEnter::fScrollKnobRate_011db358.Float()->f, 1);
+        fnv_DoEnter::g_iLastHoveredMapTab = index;
     }
 }
 

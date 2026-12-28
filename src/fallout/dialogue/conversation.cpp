@@ -21,17 +21,18 @@ class Conversation
     Conversation(Character*, PlayerCharacter*, TESTopic*);
     short GetDialogueItemIndex(DialogueItem* apDialogueItem);
     DialogueItem* GetDialogueItemByIndex(unsigned short);
-    unsigned short GetSaveSize_0083bb30();
+    unsigned short GetSaveSize();
     void SaveConversation();
     void LoadFromSave();
-    void InitLoadGameTES_0083c220();
-    void SaveGameBGS_0083c270(BGSSaveFormBuffer*);
-    void LoadGameBGS_0083c330(BGSLoadFormBuffer*);
-    void InitLoadGame_0083c420(BGSLoadFormBuffer*);
-    void FUN_0083c8a0(DialogueItem*);
+    void Conversation_InitLoadGame();
+    void SaveGame_0083c270(BGSSaveFormBuffer*);
+    void LoadGameBGS(BGSLoadFormBuffer*);
+    void InitLoadGame(BGSLoadFormBuffer*);
+    void SelectResponse(DialogueItem*);
 };
 
 // @fnv 0x0083c7b0
+// src: XBOX_DEBUG_PDB 0x0083c7b0
 // pdb: DialogueItem::FirstResponse | DialogueItem.obj | debug, call graph, high
 bool DialogueItem::SelectDefaultResponseList()
 {
@@ -43,10 +44,10 @@ bool DialogueItem::SelectDefaultResponseList()
 void __fastcall ResolveDialogueItemSpeaker(DialogueItem*);
 // Resolves each dialogue item speaker until the list is empty or ends.
 // @fnv 0x0083c220
-// src: COMMUNITY 0x0083c220
+// src: XBOX_DEBUG_PDB 0x0083c220
 // pdb: Conversation::InitLoadGame | Conversation.obj | debug, object-file gap fill, medium
 // pdb locals: plist, pdialogueItem
-void Conversation::InitLoadGameTES_0083c220()
+void Conversation::Conversation_InitLoadGame()
 {
     BSSimpleList<DialogueItem*>* current = &lDialogueItems;
     while (current && !current->IsEmpty())
@@ -59,10 +60,10 @@ void Conversation::InitLoadGameTES_0083c220()
 
 // Iterates the dialogue item list and calls each item's load function with the buffer.
 // @fnv 0x0083c420
-// src: XBOX_PDB 0x0083c420
+// src: XBOX_RETAIL_PDB 0x0083c420
 // pdb: Conversation::InitLoadGame | Conversation.obj | retail, object-file run extension, high
 // pdb locals: plist, pdialogueItem
-void Conversation::InitLoadGame_0083c420(BGSLoadFormBuffer* apLoadGameBuffer)
+void Conversation::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BSSimpleList<DialogueItem*>* pCurrentElementNext = &lDialogueItems;
     while (pCurrentElementNext)
@@ -80,7 +81,7 @@ void __cdecl _FNV_Warning(const char*);
 
 // Walks the dialogue item list looking for item and returns its index, warning and returning 0 if not found.
 // @fnv 0x0083ba50
-// src: XBOX_PDB 0x0083ba50
+// src: XBOX_DEBUG_PDB 0x0083ba50
 // pdb: Conversation::GetDialogueItemIndex | Conversation.obj | debug, upstream name already matches, high
 // pdb params: apDialogueItem
 // pdb locals: plist, iindex
@@ -114,6 +115,7 @@ void FNV_Warning(const char*, ...);
 
 // Reads a save block header and dialogue item count, creates and appends DialogueItem objects, sets the current item, and warns on buffer overrun or underrun.
 // @fnv 0x0083bec0
+// src: XBOX_RETAIL_PDB 0x0083bec0
 // pdb: Conversation::LoadGame | Conversation.obj | retail, string-set bridge, high
 // pdb locals: icount, istartBufferPosition, iblockSize, icurrentItem, iblockHeader, pheader, pform, i, pdialogueItem, icurrentBufferPosition
 void Conversation::LoadFromSave()
@@ -142,7 +144,7 @@ void Conversation::LoadFromSave()
                 FNV_Warning(
                     "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Current version is %i",
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Dialogue\\Conversation.cpp", 0xe7,
-                    g_TESSaveLoadGame->FUN_008df040());
+                    g_TESSaveLoadGame->Version());
             }
         }
         uiStartBufferPosition = g_TESSaveLoadGame->GetTimeStamp();
@@ -159,7 +161,7 @@ void Conversation::LoadFromSave()
     short sCurrentItemIndex;
     g_TESSaveLoadGame->ReadTypedData(&sCurrentItemIndex, 2);
     if (sCurrentItemIndex != -1)
-        FUN_0083c8a0(GetDialogueItemByIndex(sCurrentItemIndex));
+        SelectResponse(GetDialogueItemByIndex(sCurrentItemIndex));
     else
         pCurrentItem = 0;
     if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
@@ -192,20 +194,20 @@ void Conversation::LoadFromSave()
                     "SAVELOAD: LoadGame Buffer overrun of %i bytes in file %s on line %i.  Current version is %i",
                     uiCurrentBufferPosition - (usBlockSize + uiStartBufferPosition),
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Dialogue\\Conversation.cpp", 0xfd,
-                    g_TESSaveLoadGame->FUN_008df040());
+                    g_TESSaveLoadGame->Version());
             else if (uiCurrentBufferPosition < usBlockSize + uiStartBufferPosition)
                 FNV_Warning(
                     "SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Current version is %i",
                     usBlockSize + uiStartBufferPosition - uiCurrentBufferPosition,
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Dialogue\\Conversation.cpp", 0xfd,
-                    g_TESSaveLoadGame->FUN_008df040());
+                    g_TESSaveLoadGame->Version());
         }
     }
 }
 
 // Walks the dialogue item list until the entry at aiIndex is found and returns its item, warning and returning 0 if the index is out of range.
 // @fnv 0x0083bac0
-// src: XBOX_PDB 0x0083bac0
+// src: XBOX_DEBUG_PDB 0x0083bac0
 // pdb: Conversation::GetDialogueItemByIndex | Conversation.obj | debug, upstream name already matches, high
 // pdb params: aiIndex
 // pdb locals: plist, iindex
@@ -230,7 +232,7 @@ DialogueItem* Conversation::GetDialogueItemByIndex(unsigned short aiIndex)
 // pdb: Conversation::SaveGame | Conversation.obj | retail, object-file run extension, low
 // pdb note: debug build links it to Conversation::LoadGame
 // pdb locals: icount, plist, itempStartPosition, iblockSize, pcount, icurrentItem, pblockSize, iblockHeader, pdialogueItem, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void Conversation::LoadGameBGS_0083c330(BGSLoadFormBuffer* buffer)
+void Conversation::LoadGameBGS(BGSLoadFormBuffer* buffer)
 {
     short count;
     unsigned int currentItem = buffer->ReadElementCount();
@@ -248,7 +250,7 @@ void Conversation::LoadGameBGS_0083c330(BGSLoadFormBuffer* buffer)
 
     if (count != -1)
     {
-        FUN_0083c8a0(
+        SelectResponse(
             GetDialogueItemByIndex(static_cast<unsigned short>(count)));
     }
 }
@@ -256,6 +258,7 @@ void Conversation::LoadGameBGS_0083c330(BGSLoadFormBuffer* buffer)
 void __cdecl TESTopic_CreateConversation(Character*, PlayerCharacter*, Conversation*, TESTopic*);
 
 // @fnv 0x0083b850
+// src: XBOX_RETAIL_PDB 0x0083b850
 // pdb: Conversation::Conversation | Conversation.obj | retail, upstream name already matches, high
 Conversation::Conversation(Character* apSpeaker, PlayerCharacter* apTarget, TESTopic* apStartingTopic)
 {
@@ -274,7 +277,7 @@ struct FormIDEntry
     unsigned char cVersion;
 };
 unsigned short __fastcall GetDialogueItemSaveSize(DialogueItem*);
-extern Setting g_011de4e8;
+extern Setting bDebugSaveBuffer;
 TESForm* LookupFormByID(unsigned int);
 void SaveWarning(const char*, ...);
 static const char kConversationFile[] = "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Dialogue\\Conversation.cpp";
@@ -283,10 +286,10 @@ static const char kSaveSizeFormFormat[] =
 static const char kSaveSizeFormat[] = "GetSaveSize(): %-5i ending at line %i in file %s";
 
 // @fnv 0x0083bb30
-// src: XBOX_PDB 0x0083bb30
+// src: XBOX_RETAIL_PDB 0x0083bb30
 // pdb: Conversation::GetSaveSize | Conversation.obj | retail, call graph (shared callers), high
 // pdb locals: isize, itempStartSize, plist, pdialogueItem, pheader, pform
-unsigned short Conversation::GetSaveSize_0083bb30()
+unsigned short Conversation::GetSaveSize()
 {
     unsigned short size3 = 0;
     unsigned short start = size3;
@@ -304,7 +307,7 @@ unsigned short Conversation::GetSaveSize_0083bb30()
         node5 = node5->GetNext();
     }
     size3 += 2;
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
         FormIDEntry* header3 = static_cast<FormIDEntry*>(g_TESSaveLoadGame->GetHitSound());
         if (header3)
@@ -336,7 +339,7 @@ void __fastcall DialogueItem_SaveGame(DialogueItem*, DialogueSaveBufferArgument)
 // pdb: Conversation::InitLoadGame | Conversation.obj | retail, object-file run extension, low
 // pdb note: debug build links it to Conversation::SaveGame
 // pdb locals: plist, pdialogueItem
-void Conversation::SaveGameBGS_0083c270(BGSSaveFormBuffer* pkBuffer)
+void Conversation::SaveGame_0083c270(BGSSaveFormBuffer* pkBuffer)
 {
     int iCount7 = 0;
     unsigned int uiChunk = pkBuffer->StartVariableSizedValue();
@@ -351,21 +354,22 @@ void Conversation::SaveGameBGS_0083c270(BGSSaveFormBuffer* pkBuffer)
         }
         pkNode4 = pkNode4->GetNext();
     }
-    pkBuffer->SaveVariableSizedValue_00865ff0(iCount7, uiChunk);
+    pkBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(iCount7, uiChunk);
     short sIndex3 = pCurrentItem ? GetDialogueItemIndex(pCurrentItem->GetItem()) : -1;
     pkBuffer->SaveData(&sIndex3, 2, 0);
 }
 
 void __fastcall SaveDialogueItemToSave(DialogueItem*);
 
-extern "C" char DAT_01015318;
-extern "C" char DAT_0101536c;
-extern "C" char DAT_010153a0;
-extern "C" char DAT_0107db20;
+extern "C" char str_SAVELOADSaveGameBlockInFileOnLineIs;
+extern "C" char str_SaveGameEndingAtLineInFile;
+extern "C" char str_SaveGameForFormWithFlagsEndingAtLine;
+extern "C" char str_DFallout3PlatformsCommonCodeFallout;
 void __cdecl ProgramFlow(const char* fmt, ...);
 void __cdecl Warning_005b5e40(const char* fmt, const char* file, int line);
 
 // @fnv 0x0083bc80
+// src: XBOX_RETAIL_PDB 0x0083bc80
 // pdb: Conversation::SaveGame | Conversation.obj | retail, object-file run extension, high
 // pdb locals: icount, plist, itempStartPosition, iblockSize, pcount, icurrentItem, pblockSize, iblockHeader, pdialogueItem, icurrentBufferPosition, pheader, pform, istartBufferPosition
 void Conversation::SaveConversation()
@@ -373,7 +377,7 @@ void Conversation::SaveConversation()
     short sCount_ = 0;                                  // slot -0x10
     short* pSizeTmp = 0;                                // slot -0x04
     unsigned int pCount7 = g_TESSaveLoadGame->GetTimeStamp();  // slot -0x14
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
         pCount7 = g_TESSaveLoadGame->GetTimeStamp();
     if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
     {
@@ -398,19 +402,19 @@ void Conversation::SaveConversation()
     if (pCurrentItem)
         pNode2 = GetDialogueItemIndex(pCurrentItem->GetItem());
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&pNode2, 2);
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
         unsigned int uiEndTime4 = g_TESSaveLoadGame->GetTimeStamp();  // slot -0x2c
         void* _pWorld = g_TESSaveLoadGame->GetHitSound();             // slot -0x28
         if (_pWorld)
         {
             TESForm* pForm = TESForm_GetFormByNumericID(*(unsigned int*)_pWorld);  // -0x30
-            ProgramFlow(&DAT_010153a0, uiEndTime4 - pCount7, *(unsigned int*)_pWorld, pForm->GetName(),
-                         *(unsigned int*)((char*)_pWorld + 5), 0xe1, &DAT_0107db20);
+            ProgramFlow(&str_SaveGameForFormWithFlagsEndingAtLine, uiEndTime4 - pCount7, *(unsigned int*)_pWorld, pForm->GetName(),
+                         *(unsigned int*)((char*)_pWorld + 5), 0xe1, &str_DFallout3PlatformsCommonCodeFallout);
         }
         else
         {
-            ProgramFlow(&DAT_0101536c, uiEndTime4 - pCount7, 0xe1, &DAT_0107db20);
+            ProgramFlow(&str_SaveGameEndingAtLineInFile, uiEndTime4 - pCount7, 0xe1, &str_DFallout3PlatformsCommonCodeFallout);
         }
     }
     if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
@@ -418,7 +422,7 @@ void Conversation::SaveConversation()
         unsigned int uiEnd7 = g_TESSaveLoadGame->GetTimeStamp();  // slot -0x34
         unsigned int uiStart2 = (unsigned int)pSizeTmp;    // slot -0x38
         if (uiEnd7 > uiStart2 + 0xffff)
-            Warning_005b5e40(&DAT_01015318, &DAT_0107db20, 0xe1);
+            Warning_005b5e40(&str_SAVELOADSaveGameBlockInFileOnLineIs, &str_DFallout3PlatformsCommonCodeFallout, 0xe1);
         *pSizeTmp = (short)(uiEnd7 - uiStart2);
     }
 }

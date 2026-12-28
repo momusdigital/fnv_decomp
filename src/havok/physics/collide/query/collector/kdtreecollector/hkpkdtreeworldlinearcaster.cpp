@@ -84,6 +84,7 @@ class hkpKdTreeWorldLinearCaster
 
 // Checks the collidable filter, then dispatches the five-argument linear cast at agent-table offset +0x0c.
 // @fnv 0x00d98430
+// src: XBOX_RETAIL_PDB 0x00d98430
 // pdb: hkpKdTreeWorldLinearCaster::addMidPhaseHit | hkpKdTreeWorldLinearCaster.obj | retail, vtable slot, high
 // pdb params: primId
 hkBool hkpKdTreeWorldLinearCaster::QueryPenetrations(const hkpCollidable& primId)

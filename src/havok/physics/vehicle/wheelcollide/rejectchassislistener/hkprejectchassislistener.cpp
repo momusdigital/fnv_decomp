@@ -4,23 +4,23 @@
 
 #include "havok/hkpRejectChassisListener.h"
 
-extern "C" void* DAT_010c925c;
-extern "C" void* DAT_0102e388;
-struct FUN_00e360f0
+extern "C" void* hkpPhantomOverlapListener_vtable;
+extern "C" void* hkBaseObject_vtable;
+struct Destroy_Class
 {
     void* m_pVTable;
     int m_unk0;
     void* m_pListener;
-    ~FUN_00e360f0();
+    ~Destroy_Class();
 };
 // @fnv 0x00e360f0
-FUN_00e360f0::~FUN_00e360f0()
+Destroy_Class::~Destroy_Class()
 {
-    m_pListener = &DAT_010c925c;
-    m_pVTable = &DAT_0102e388;
+    m_pListener = &hkpPhantomOverlapListener_vtable;
+    m_pVTable = &hkBaseObject_vtable;
 }
 
-struct FUN_00e36100_StandIn
+struct hkpRejectChassisListener_collidableAddedCallback_Class
 {
     int m_unk0;
     void hkpRejectChassisListener_collidableAddedCallback(int* pArg);
@@ -28,18 +28,18 @@ struct FUN_00e36100_StandIn
 
 // @fnv 0x00e36100
 // src: HAVOK_LIB 0x00e36100
-void FUN_00e36100_StandIn::hkpRejectChassisListener_collidableAddedCallback(int* pArg)
+void hkpRejectChassisListener_collidableAddedCallback_Class::hkpRejectChassisListener_collidableAddedCallback(int* pArg)
 {
     if (*(int*)(pArg + 1) == *(int*)(this + 1) || *((unsigned char*)*(int*)(pArg + 1) + 0x18) != 1)
         *(int*)(pArg + 2) = 1;
 }
 
 // @fnv 0x00e360e0
-// src: GUESS 0x00e360e0 (confidence: high)
-void __stdcall Object_DoNothing_00e360e0(int arg)
+// src: GUESS 0x00e360e0 (confidence: medium)
+void __stdcall IgnorePhantomOverlapRemoved(int arg)
 {}
 
-// FUN_00dfbd70: this-adjusting thunk {adjustor 8} for the virtual FunAdjust_Host::FUN_00dfbd70
+// ScalarDeletingDestructor: this-adjusting thunk {adjustor 8} for the virtual FunAdjust_Host::ScalarDeletingDestructor
 // reached through its secondary copy (shim base). The final overrider's body lives in its own
 // translation unit, so it is only declared here.
 
@@ -52,7 +52,7 @@ struct FunAdjust_Plat
 struct FunAdjust_Host
 {
     void* m_unk00;
-    virtual void FUN_00dfbd70(int* pArg);
+    virtual void ScalarDeletingDestructor(int* pArg);
 };
 
 struct FunAdjust_Shim : FunAdjust_Host
@@ -64,60 +64,62 @@ struct FunAdjust_Derived : FunAdjust_Plat, FunAdjust_Host, FunAdjust_Shim
 {
     FunAdjust_Derived();
 // @fnv 0x00dfbd70
-    void FUN_00dfbd70(int* pArg);
+// src: EXE 0x00dfbd70
+    void ScalarDeletingDestructor(int* pArg);
     void* m_unk10;
 };
 
 FunAdjust_Derived::FunAdjust_Derived()
 {}
 
-class hkMemoryAllocatorXdfbd40
+class hkBaseObject_hkMemoryAllocatorX
 {
   public:
-    virtual ~hkMemoryAllocatorXdfbd40() throw();
+    virtual ~hkBaseObject_hkMemoryAllocatorX() throw();
     virtual void* AllocateMemoryBlock(int iNumBytes) throw();
     virtual void ReleaseBlock(void* p, int iNumBytes) throw();
 };
 
-struct hkMemoryRouterXdfbd40
+struct hkBaseObject_hkMemoryRouterX
 {
     int m_00;
     int m_04;
     int m_08;
     int m_0c;
-    hkMemoryAllocatorXdfbd40* m_pStreamAllocator;
+    hkBaseObject_hkMemoryAllocatorX* m_pStreamAllocator;
 
-    hkMemoryAllocatorXdfbd40& heap()
+    hkBaseObject_hkMemoryAllocatorX& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-extern "C" hkMemoryRouterXdfbd40& __cdecl hkMemoryRouter_getInstance() throw();
+extern "C" hkBaseObject_hkMemoryRouterX& __cdecl hkMemoryRouter_getInstance() throw();
 
-class hkObjdfbd40 : public hkpRejectChassisListener
+class hkBaseObject_hkObj : public hkpRejectChassisListener
 {
   public:
-    hkObjdfbd40* FUN_00dfbd40(unsigned int uiFlags) throw();
+    hkBaseObject_hkObj* ScalarDeletingDestructor(unsigned int uiFlags) throw();
 
     static void operator delete(void* p) throw()
     {
-        hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<hkObjdfbd40*>(p)->GetAllocationSize());
+        hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<hkBaseObject_hkObj*>(p)->GetAllocationSize());
     }
     int GetAllocationSize() const
     {
         return m_memSizeAndFlags;
     }
-    void FUN_00e360f0() throw();
+    void Destroy_Class() throw();
 };
 
-// Calls FUN_00e360f0, then calls operator delete on this if bit 0 of uiFlags is set, and returns this.
+// Calls Destroy_Class, then calls operator delete on this if bit 0 of uiFlags is set, and returns this.
 // @fnv 0x00dfbd40
+// src: EXE 0x00dfbd40
 // pdb: hkpRejectChassisListener::`scalar deleting destructor' | hkpVehicleLinearCastWheelCollideClass.obj | retail, vtable slot, high
-hkObjdfbd40* hkObjdfbd40::FUN_00dfbd40(unsigned int uiFlags) throw()
+hkBaseObject_hkObj* hkBaseObject_hkObj::ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
-    this->FUN_00e360f0();
+    this->Destroy_Class();
     if (uiFlags & 1)
-        hkObjdfbd40::operator delete(this);
+        hkBaseObject_hkObj::operator delete(this);
     return this;
 }

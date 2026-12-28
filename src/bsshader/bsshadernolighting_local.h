@@ -40,7 +40,7 @@ template <> inline NiPointer<NiD3DPass>::~NiPointer();
 #include "../../include/NiColorA.h"
 
 class NiRenderer;
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* g_pkRenderer_011f9508;
 class NiMaterialProperty;
 #include "../../include/_D3DXMACRO.h"
 
@@ -210,8 +210,8 @@ FNV_NOLIGHTING_ASSERT(offsetof(BSShaderNoLighting, m_pkVertexDeclarationVariant1
 
 #endif
 
-extern NiColorA DAT_011a9be0;
-extern NiColorA DAT_01202010;
+extern NiColorA g_defaultImageSpaceParam;
+extern NiColorA g_kNoLightingMaterialColor;
 
 #include "NiPoint3.h"
 
@@ -246,12 +246,12 @@ class ShaderPassRenderer
     virtual void SetWireframeProperty(NiWireframeProperty*);
 };
 
-extern NiGeometry** DAT_011f91e0;
-extern unsigned int DAT_011f91e4;
-extern NiBound DAT_011f4288;
-extern NiPoint3 DAT_011f474c;
-extern int DAT_0126f74c;
-extern NiColorA DAT_01202020;
-extern NiColorA DAT_01202030;
+extern NiGeometry** g_pkSh651Pass;
+extern unsigned int g_iSh651Pass;
+extern NiBound g_defaultBound;
+extern NiPoint3 g_kWorldPositionOffset;
+extern int g_pCurrentShaderObject_0126f74c;
+extern NiColorA g_kNoLightingMaterialAlpha;
+extern NiColorA g_kNoLightingFalloff;
 void __cdecl BSRenderState_SetZWriteEnable(unsigned int, unsigned int);
 void __cdecl BSRenderState_SetZEnable(unsigned int, unsigned int);

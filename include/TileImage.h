@@ -28,8 +28,8 @@ class TileImage : public Tile
     void SetSourceTexture(NiTexture* apTexture);
 
     NiNode* GetNiNode();
-    using Tile::FUN_00a011b0;
-    float FUN_00a011b0(unsigned int trait, int value);
+    using Tile::GetFloat_00a011b0;
+    float GetFloat_00a011b0(unsigned int trait, int value);
     void Tile_FinalPostParse(unsigned int aiTrait, float afValue);
 
     static void ReadFloatAttribute(const char* name, float& value, float defaultValue, char* buffer);

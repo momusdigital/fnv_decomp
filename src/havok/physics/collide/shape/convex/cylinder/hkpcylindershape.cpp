@@ -11,7 +11,7 @@ int __cdecl hkpCylinderShape_ReturnConstant_0x12()
     return 0x12;
 }
 
-// FUN_00d571a0: __thiscall getter returning the float at this+0x14,
+// GetVal: __thiscall getter returning the float at this+0x14,
 // which is hkpCylinderShape::m_fCylinderRadius in the pack's layout
 // (vptr 0x0, m_usMemSizeAndFlags 0x4, m_sReferenceCount 0x6, m_ulUserData 0x8,
 //  m_type 0xC, m_fSphereRadius 0x10, m_fCylinderRadius 0x14).
@@ -21,16 +21,16 @@ hkReal hkpCylinderShape::getCylinderRadius() const {
     return m_cylRadius;
 }
 
-extern char DAT_01268940[];
+extern char hkpConvexShapeClass[];
 void __cdecl hkReferencedObject_calcContentStatistics(void* collector, const char* cls);
 // @fnv 0x00d571c0
 // src: XBOX_PDB 0x00d571c0
 void __cdecl hkpCylinderShape_calcContentStatistics(void* item, const char*)
 {
-    hkReferencedObject_calcContentStatistics(item, DAT_01268940);
+    hkReferencedObject_calcContentStatistics(item, hkpConvexShapeClass);
 }
 
-struct C00d573e0 {
+struct SetValue_Class {
     char  pad00[0x10];
     volatile float f10;
     float f14;
@@ -42,7 +42,7 @@ struct C00d573e0 {
 };
 
 // @fnv 0x00d573e0
-void C00d573e0::SetValue(float afValue) {
+void SetValue_Class::SetValue(float afValue) {
     f14 = afValue;
     f2c = f10 + afValue;
     f3c = afValue + f10;
@@ -50,9 +50,9 @@ void C00d573e0::SetValue(float afValue) {
 
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
-extern char DAT_010305a8;
-extern char DAT_010d0f1c;
-extern float DAT_011b5be8;
+extern char hkpShape_vtable;
+extern char hkpCylinderShape_vtable;
+extern float g_fCylinderShapeBias;
 
 // src: HAVOK_LIB 0x00d571d0
 static __declspec(noinline) float minValueRoundedUpTo1()
@@ -60,31 +60,31 @@ static __declspec(noinline) float minValueRoundedUpTo1()
     return 0.0f;
 }
 
-struct S00d57b20_Obj {
+struct getVtablehkpCylinderShape_Class {
     void* unk00;
     int unk04;
     int unk08;
     int unk0C;
 
-    S00d57b20_Obj* __thiscall hkpCylinderShape_hkpCylinderShape_00d57b20(int condition);
+    getVtablehkpCylinderShape_Class* __thiscall getVtablehkpCylinderShape(int condition);
 };
 
 // @fnv 0x00d57b20
-// src: HAVOK_LIB 0x00d57b20
+// src: HAVOK_SRC 0x00d57b20
 // pdb: hkpCylinderShape::hkpCylinderShape | hkpCylinderShape.obj | retail, object-file run extension, low
 // pdb params: flag
-S00d57b20_Obj* __thiscall S00d57b20_Obj::hkpCylinderShape_hkpCylinderShape_00d57b20(int condition)
+getVtablehkpCylinderShape_Class* __thiscall getVtablehkpCylinderShape_Class::getVtablehkpCylinderShape(int condition)
 {
-    unk00 = &DAT_010305a8;
+    unk00 = &hkpShape_vtable;
 
     if (condition)
         unk0C = 0;
 
     unk0C = 0x12;
-    unk00 = &DAT_010d0f1c;
+    unk00 = &hkpCylinderShape_vtable;
 
-    if (condition && DAT_011b5be8 < 0.0f)
-        DAT_011b5be8 = 1.0f - minValueRoundedUpTo1();
+    if (condition && g_fCylinderShapeBias < 0.0f)
+        g_fCylinderShapeBias = 1.0f - minValueRoundedUpTo1();
 
     unk0C = 2;
     return this;
@@ -92,7 +92,7 @@ S00d57b20_Obj* __thiscall S00d57b20_Obj::hkpCylinderShape_hkpCylinderShape_00d57
 
 #include <xmmintrin.h>
 #include <math.h>
-namespace fnv_00d57220 {
+namespace fnv_InitPerpendiculars {
 // Exe 0x00d57220 InitPerpendiculars: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
@@ -125,7 +125,7 @@ extern "C" LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 #endif
 
-struct Vec_d57220v {
+struct InitPerpendiculars_Vec_v {
     LocalM128 q;
     float& operator()(int i) { return q.m128_f32[i]; }
     const float& operator()(int i) const { return q.m128_f32[i]; }
@@ -143,7 +143,7 @@ struct Vec_d57220v {
         r = _mm_andnot_ps(mask, r);
         q = _mm_mul_ps(_mm_shuffle_ps(r, r, 0), v);
     }
-    void setCross(const Vec_d57220v& a, const Vec_d57220v& b)
+    void setCross(const InitPerpendiculars_Vec_v& a, const InitPerpendiculars_Vec_v& b)
     {
         LocalM128 c0 = _mm_mul_ps(_mm_shuffle_ps(a.q, a.q, 0xc9), _mm_shuffle_ps(b.q, b.q, 0xd2));
         LocalM128 c1 = _mm_mul_ps(_mm_shuffle_ps(a.q, a.q, 0xd2), _mm_shuffle_ps(b.q, b.q, 0xc9));
@@ -151,16 +151,16 @@ struct Vec_d57220v {
     }
 };
 
-static inline float Abs_d57220v(float r) { return (float)fabs(r); }
+static inline float Abs_InitPerpendicularsv(float r) { return (float)fabs(r); }
 
-static __forceinline void Perp_d57220v(const Vec_d57220v& vectorIn, Vec_d57220v& biVectorOut)
+static __forceinline void Perp_InitPerpendicularsv(const InitPerpendiculars_Vec_v& vectorIn, InitPerpendiculars_Vec_v& biVectorOut)
 {
     int minIdx = 0;
     int ok1 = 1;
     int ok2 = 2;
-    float a0 = Abs_d57220v(vectorIn(0));
-    float a1 = Abs_d57220v(vectorIn(1));
-    float a2 = Abs_d57220v(vectorIn(2));
+    float a0 = Abs_InitPerpendicularsv(vectorIn(0));
+    float a1 = Abs_InitPerpendicularsv(vectorIn(1));
+    float a2 = Abs_InitPerpendicularsv(vectorIn(2));
     if (a1 < a0) {
         ok1 = 0;
         minIdx = 1;
@@ -175,7 +175,7 @@ static __forceinline void Perp_d57220v(const Vec_d57220v& vectorIn, Vec_d57220v&
     biVectorOut(ok2) = -vectorIn(ok1);
 }
 
-struct Cyl_d57220 {
+struct InitPerpendiculars_Cyl {
     int unk00;
     int unk04;
     int unk08;
@@ -184,10 +184,10 @@ struct Cyl_d57220 {
     int unk14;
     int unk18;
     int unk1c;
-    Vec_d57220v m_kVertexA;
-    Vec_d57220v m_kVertexB;
-    Vec_d57220v m_kPerpendicular1;
-    Vec_d57220v m_kPerpendicular2;
+    InitPerpendiculars_Vec_v m_kVertexA;
+    InitPerpendiculars_Vec_v m_kVertexB;
+    InitPerpendiculars_Vec_v m_kPerpendicular1;
+    InitPerpendiculars_Vec_v m_kPerpendicular2;
     void InitPerpendiculars();
 };
 
@@ -196,20 +196,20 @@ struct Cyl_d57220 {
 // pdb: assertRoundUpThreshold | hkpCylinderShape.obj | debug, object-file run extension, low
 // pdb params: intRoundUpThreshold
 // pdb locals: assertBuf, ostr
-void Cyl_d57220::InitPerpendiculars()
+void InitPerpendiculars_Cyl::InitPerpendiculars()
 {
-    Vec_d57220v dir;
+    InitPerpendiculars_Vec_v dir;
     dir.q = _mm_sub_ps(m_kVertexB.q, m_kVertexA.q);
     dir.normalize3();
-    Perp_d57220v(dir, m_kPerpendicular1);
+    Perp_InitPerpendicularsv(dir, m_kPerpendicular1);
     m_kPerpendicular1.normalize3();
     m_kPerpendicular2.setCross(dir, m_kPerpendicular1);
 }
-}  // namespace fnv_00d57220
+}  // namespace fnv_InitPerpendiculars
 
-extern float DAT_01016248;
+extern float kFloat_0p5_01016248;
 
-struct S00d57830 {
+struct hkpCylinderShape_getCentreImpl_Class {
     void* m_ppVirtualMethodTable;
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
@@ -225,10 +225,10 @@ struct S00d57830 {
     void hkpCylinderShape_getCentreImpl(__m128* out);
 };
 
-// Stores (m_kVertexA + m_kVertexB) scaled by DAT_01016248 into *out.
+// Stores (m_kVertexA + m_kVertexB) scaled by kFloat_0p5_01016248 into *out.
 // @fnv 0x00d57830
 // src: XBOX_PDB 0x00d57830
-void S00d57830::hkpCylinderShape_getCentreImpl(__m128* out)
+void hkpCylinderShape_getCentreImpl_Class::hkpCylinderShape_getCentreImpl(__m128* out)
 {
     __m128 a = this->m_kVertexA;
     __m128 b = this->m_kVertexB;
@@ -236,16 +236,16 @@ void S00d57830::hkpCylinderShape_getCentreImpl(__m128* out)
 
     *out = sum;
 
-    __m128 c = _mm_load_ss(&DAT_01016248);
+    __m128 c = _mm_load_ss(&kFloat_0p5_01016248);
     __m128 s = _mm_shuffle_ps(c, c, 0);
 
     *out = _mm_mul_ps(s, sum);
 }
 
-struct FnvCpu_FUN_00d57870_CpuData0 {
+struct CopyField30_FnvCpu_FUN_CpuData0 {
     __m128 field00;
 };
-struct FnvCpu_FUN_00d57870_CpuObject {
+struct CopyField30_FnvCpu_FUN_CpuObject {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -259,28 +259,28 @@ struct FnvCpu_FUN_00d57870_CpuObject {
     unsigned int unk28;
     unsigned int unk2c;
     __m128 field30;
-    void CopyField30(FnvCpu_FUN_00d57870_CpuData0* input0);
+    void CopyField30(CopyField30_FnvCpu_FUN_CpuData0* input0);
 };
 // @fnv 0x00d57870
-void FnvCpu_FUN_00d57870_CpuObject::CopyField30(FnvCpu_FUN_00d57870_CpuData0* apCpuData)
+void CopyField30_FnvCpu_FUN_CpuObject::CopyField30(CopyField30_FnvCpu_FUN_CpuData0* apCpuData)
 {
     apCpuData->field00 = this->field30;
 }
 
-namespace fnv_00d571d0 {
-namespace c571 { const float DAT_01056528 = 1.1f; }
+namespace fnv_minValueRoundedUpTo1 {
+namespace c571 { const float kFloat_1p1_01056528 = 1.1f; }
 using namespace c571;
 // @fnv 0x00d571d0
-// src: HAVOK_LIB 0x00d571d0
+// src: XBOX_DEBUG_PDB 0x00d571d0
 // pdb: minValueRoundedUpTo1 | hkpCylinderShape.obj | debug, upstream name already matches, high
 // pdb locals: assertBuf, ostr
 float __cdecl minValueRoundedUpTo1()
 {
-    for (float fValue = 0.0f; fValue < DAT_01056528; fValue += 0.009999999776482582)
+    for (float fValue = 0.0f; fValue < kFloat_1p1_01056528; fValue += 0.009999999776482582)
     {
         if (fnv_FloatToInt(fValue) != 0)
             return fValue;
     }
     return 1.0f;
 }
-}  // namespace fnv_00d571d0
+}  // namespace fnv_minValueRoundedUpTo1

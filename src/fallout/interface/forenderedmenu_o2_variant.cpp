@@ -34,7 +34,7 @@ struct SpawnedSub : SpawnedSubBase
     }
 };
 
-class FUN_00e98f20
+class NiPick
 {
   public:
     unsigned int unk00;
@@ -51,13 +51,14 @@ class FUN_00e98f20
     unsigned char unk32;
     unsigned char unk33;
 
-    FUN_00e98f20(unsigned int uiResultsInitialSize, unsigned int uiResultsGrowBy);
+    NiPick(unsigned int uiResultsInitialSize, unsigned int uiResultsGrowBy);
 };
 
 // @fnv 0x00e98f20
+// src: XBOX_RETAIL_PDB 0x00e98f20
 // pdb: NiPick::NiPick | NiPick.obj | retail, object-file run extension, high
 // pdb params: uiResultsInitialSize, uiResultsGrowBy
-FUN_00e98f20::FUN_00e98f20(unsigned int uiResultsInitialSize, unsigned int uiResultsGrowBy) : m_pReference(0), m_sub(uiResultsInitialSize, uiResultsGrowBy)
+NiPick::NiPick(unsigned int uiResultsInitialSize, unsigned int uiResultsGrowBy) : m_pReference(0), m_sub(uiResultsInitialSize, uiResultsGrowBy)
 {
     unk00 = 0;
     unk04 = 0;

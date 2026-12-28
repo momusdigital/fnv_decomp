@@ -35,6 +35,7 @@ bool TESIdleForm::CheckIdleFile(void)
 }
 
 // @fnv 0x005ff430
+// src: XBOX_DEBUG_PDB 0x005ff430
 // pdb: TESIdleForm::CheckConditions | TESIdleForm.obj | debug, object-file gap fill, medium
 // pdb params: apActionRef, apTargetRef, abRecurseUp
 // pdb locals: bretval
@@ -58,10 +59,11 @@ bool TESIdleForm::IsValidForReferences(TESObjectREFR* actionRef, TESObjectREFR* 
 }
 
 // @fnv 0x005fe400
+// src: XBOX_RETAIL_PDB 0x005fe400
 // pdb: TESIdleForm::ClearData | TESIdleForm.obj | retail, upstream name already matches, high
 void TESIdleForm::ClearData()
 {
-    if (g_dataHandler->FUN_004516b0() && !g_dataHandler->TESDataHandler_GetClearingData() && DAT_011cb6a0->InterfaceManager_GetMagicPageNumber() &&
+    if (g_dataHandler->GetSaveLoad_004516b0() && !g_dataHandler->TESDataHandler_GetClearingData() && g_pSvc_011cb6a0->InterfaceManager_GetMagicPageNumber() &&
         GetInitialized())
         UnregisterIdleForm();
     reinterpret_cast<PerkEntryConditionSet*>(reinterpret_cast<TESTopicInfo*>(this)->GetAddTopicList())
@@ -69,6 +71,7 @@ void TESIdleForm::ClearData()
 }
 
 // @fnv 0x005ff2e0
+// src: XBOX_DEBUG_PDB 0x005ff2e0
 // pdb: TESIdleForm::GetIdleToPlay | TESIdleForm.obj | debug, object-file gap fill, medium
 // pdb params: apActionRef, apTargetRef, apReplayDelayList
 // pdb locals: pretidle, icount, pdelayList, bdelay, pdelay, pgoodchild, i, pchildidle
@@ -142,7 +145,7 @@ void TESIdleForm::FixNextIdles(NiFormArray* apArray)
     orderState.next = 0;
     for (unsigned int i = 0; i < orderState.size; ++i)
     {
-        TESIdleForm* idle = reinterpret_cast<TESIdleForm*>(dynamic_cast<TESIdleForm*>(apArray->FUN_00877a30(i)));
+        TESIdleForm* idle = reinterpret_cast<TESIdleForm*>(dynamic_cast<TESIdleForm*>(apArray->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i)));
         if (idle)
         {
             if (idle == this)
@@ -198,11 +201,11 @@ bool TESIdleForm::InitParents()
     state.previous = pPrevIdle;
     if (IsFlag40Set())
     {
-        NiFormArray* loose = DAT_011cb6a0->GetIdleArray(this);
+        NiFormArray* loose = g_pSvc_011cb6a0->GetIdleArray(this);
         if (!loose)
         {
-            DAT_011cb6a0->TESIdleManager_AddRootIdleArray(this);
-            loose = DAT_011cb6a0->GetIdleArray(this);
+            g_pSvc_011cb6a0->TESIdleManager_AddRootIdleArray(this);
+            loose = g_pSvc_011cb6a0->GetIdleArray(this);
         }
         if (loose)
         {
@@ -221,7 +224,7 @@ bool TESIdleForm::InitParents()
     if (state.parent)
         state.array = state.parent->AssignParentPath();
     else
-        state.array = DAT_011cb6a0->TESIdleManager_AddRootIdleArray(this);
+        state.array = g_pSvc_011cb6a0->TESIdleManager_AddRootIdleArray(this);
     if (state.array)
     {
         if (state.previous)
@@ -248,6 +251,7 @@ bool TESIdleForm::InitParents()
 
 // Reads the idle form's chunk stream (EDID, OBND, MODL/MODT, DATA, CTDA, ANAM), applying each subrecord and returning true on success.
 // @fnv 0x005fe810
+// src: XBOX_RETAIL_PDB 0x005fe810
 // pdb: TESIdleForm::Load | TESIdleForm.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage, ids
@@ -258,7 +262,7 @@ bool TESIdleForm::LoadForm(TESFile* apFile)
     LoadRecordHeader(apFile);
     struct ReferenceItemCountEntry
     {
-        FUN_005a71d0 links;
+        TwoValues links;
         char* editorID;
         int chunk;
     } idleRecord;
@@ -291,7 +295,7 @@ bool TESIdleForm::LoadForm(TESFile* apFile)
                 idleRecord.links.TwoValues_Endian();
             pParentIdle = reinterpret_cast<TESIdleForm*>(idleRecord.links.parent);
             pPrevIdle = reinterpret_cast<TESIdleForm*>(idleRecord.links.previous);
-            DAT_011cb6a0->AddIdleToArray(this);
+            g_pSvc_011cb6a0->AddIdleToArray(this);
             break;
         }
         if (idleRecord.chunk == 0x41544144 && apFile->IsEndianConversionRequired())
@@ -308,20 +312,21 @@ template <int N> struct EndianSizeTag
 
 void __cdecl BSEndian(unsigned short*, EndianSizeTag<2>);
 
-struct FUN_005fea20_shell
+struct IDLE_DATA
 {
     void SwapEndian();
 };
 
 // Swaps the byte order of the 16-bit value at object offset 4 using BSEndian.
 // @fnv 0x005fea20
+// src: XBOX_DEBUG_PDB 0x005fea20
 // pdb: IDLE_DATA::Endian | TESIdleForm.obj | debug, object-file gap fill, medium
-void FUN_005fea20_shell::SwapEndian()
+void IDLE_DATA::SwapEndian()
 {
     BSEndian((unsigned short*)((char*)this + 4), EndianSizeTag<2>());
 }
 
-struct FUN_005ff190_shell
+struct TESIdleForm_SetIdleAnimGroupSection_Class
 {
     char pad[0x38];
     unsigned char m_0x38;
@@ -330,14 +335,14 @@ struct FUN_005ff190_shell
 
 // @fnv 0x005ff190
 // src: XBOX_PDB 0x005ff190
-void FUN_005ff190_shell::TESIdleForm_SetIdleAnimGroupSection(bool set)
+void TESIdleForm_SetIdleAnimGroupSection_Class::TESIdleForm_SetIdleAnimGroupSection(bool set)
 {
     bool b = set;
     m_0x38 &= 0xC0;
     m_0x38 |= b;
 }
 
-struct FUN_005ff1d0_shell : public TESIdleForm
+struct TESIdleForm_GetAllowNoFile_Class : public TESIdleForm
 {
     bool TESIdleForm_GetAllowNoFile();
 };
@@ -345,7 +350,7 @@ struct FUN_005ff1d0_shell : public TESIdleForm
 // Returns true when the flag bit 0x80 is set in the byte at offset 0x38 of this TESIdleForm, otherwise false.
 // @fnv 0x005ff1d0
 // src: COMMUNITY 0x005ff1d0
-bool FUN_005ff1d0_shell::TESIdleForm_GetAllowNoFile()
+bool TESIdleForm_GetAllowNoFile_Class::TESIdleForm_GetAllowNoFile()
 {
     if (*(unsigned char*)((char*)this + 0x38) & 0x80)
         return true;
@@ -353,14 +358,14 @@ bool FUN_005ff1d0_shell::TESIdleForm_GetAllowNoFile()
         return false;
 }
 
-struct FUN_005ff200_shell
+struct IsFlag40Set_Class
 {
     unsigned char m_0x38;
     bool IsFlag40Set();
 };
 
 // @fnv 0x005ff200
-bool FUN_005ff200_shell::IsFlag40Set()
+bool IsFlag40Set_Class::IsFlag40Set()
 {
     if (((unsigned char*)this)[0x38] & 0x40)
         return true;
@@ -368,14 +373,14 @@ bool FUN_005ff200_shell::IsFlag40Set()
         return false;
 }
 
-struct FUN_005ff220_shell
+struct SetFlag40_Class
 {
     void SetFlag40(bool bFlag);
 };
 
 // Sets or clears bit 0x40 in the byte at offset 0x38 of this object based on bFlag.
 // @fnv 0x005ff220
-void FUN_005ff220_shell::SetFlag40(bool abSet)
+void SetFlag40_Class::SetFlag40(bool abSet)
 {
     if (abSet)
         ((unsigned char*)this)[0x38] |= 0x40;
@@ -383,7 +388,7 @@ void FUN_005ff220_shell::SetFlag40(bool abSet)
         ((unsigned char*)this)[0x38] &= ~0x40;
 }
 
-struct FUN_005ff260_shell
+struct TESIdleForm_GetNoAttacking_Class
 {
     unsigned char m_3e;
     bool TESIdleForm_GetNoAttacking();
@@ -391,7 +396,7 @@ struct FUN_005ff260_shell
 
 // @fnv 0x005ff260
 // src: COMMUNITY 0x005ff260
-bool FUN_005ff260_shell::TESIdleForm_GetNoAttacking()
+bool TESIdleForm_GetNoAttacking_Class::TESIdleForm_GetNoAttacking()
 {
     if (reinterpret_cast<unsigned char*>(this)[0x3e] & 1)
         return true;
@@ -399,17 +404,17 @@ bool FUN_005ff260_shell::TESIdleForm_GetNoAttacking()
         return false;
 }
 
-struct FUN_005ff4a0_shell : public TESIdleForm
+struct GetChildCount_Class : public TESIdleForm
 {
     unsigned int TESIdleForm_GetChildCount();
 };
 
 // Returns the form ID of the TESForm pointer stored at offset 0x40, or 0 if that pointer is null.
 // @fnv 0x005ff4a0
-// src: COMMUNITY 0x005ff4a0
+// src: XBOX_DEBUG_PDB 0x005ff4a0
 // pdb: TESIdleForm::GetChildCount | TESIdleForm.obj | debug, upstream name already matches, high
 // pdb locals: iretval
-unsigned int FUN_005ff4a0_shell::TESIdleForm_GetChildCount()
+unsigned int GetChildCount_Class::TESIdleForm_GetChildCount()
 {
     unsigned int iretval = 0;
     if (reinterpret_cast<TESForm**>(reinterpret_cast<char*>(this) + 0x40)[0])
@@ -417,26 +422,26 @@ unsigned int FUN_005ff4a0_shell::TESIdleForm_GetChildCount()
     return iretval;
 }
 
-struct FUN_005ff160_shell : public TESIdleForm
+struct GetFlagsMasked_Class : public TESIdleForm
 {
     int GetFlagsMasked();
 };
 
 // Reads the byte at offset 0x38, clears bits 0x40 and 0x80, and returns the result.
 // @fnv 0x005ff160
-int FUN_005ff160_shell::GetFlagsMasked()
+int GetFlagsMasked_Class::GetFlagsMasked()
 {
     unsigned char ctemp = ((unsigned char*)this)[0x38];
     ctemp &= 0xffffff3f;
     return ctemp;
 }
 
-struct FUN_00600d90_shell
+struct NiTStringTemplateMap_NiTMap_char_const_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_View
 {
-    void FUN_00600d90();
+    void NiTStringTemplateMap_NiTMap_char_const_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT();
 };
 
-struct FUN_00600d70_shell
+struct NiTStringMap_IDLE_ANIM_ROOT_View
 {
     void NiTStringMap_IDLE_ANIM_ROOT_dtor();
 };
@@ -444,69 +449,72 @@ struct FUN_00600d70_shell
 // @fnv 0x00600d70
 // src: XBOX_DEBUG_PDB 0x00600d70
 // pdb: NiTStringMap<IDLE_ANIM_ROOT *>::~NiTStringMap<IDLE_ANIM_ROOT *> | TESIdleManager.obj | debug, call graph (shared callers), high
-void FUN_00600d70_shell::NiTStringMap_IDLE_ANIM_ROOT_dtor()
+void NiTStringMap_IDLE_ANIM_ROOT_View::NiTStringMap_IDLE_ANIM_ROOT_dtor()
 {
-    ((FUN_00600d90_shell*)this)->FUN_00600d90();
+    ((NiTStringTemplateMap_NiTMap_char_const_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_View*)this)->NiTStringTemplateMap_NiTMap_char_const_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT();
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_005fe130_shell
+struct ScalarDeletingDestructor_Class
 {
-    void FUN_005fe180();
-    void* FUN_005fe130(unsigned int);
+    void TESIdleForm_View();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_005fe180, then deallocates this when bit 0 of flags is set, and returns this.
+// Calls TESIdleForm_View, then deallocates this when bit 0 of flags is set, and returns this.
 // @fnv 0x005fe130
+// src: EXE 0x005fe130
 // pdb: TESIdleForm::`scalar deleting destructor' | TESIdleForm.obj | retail, vtable slot, high
-void* FUN_005fe130_shell::FUN_005fe130(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_005fe180();
+    TESIdleForm_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_005fe160_shell : public TESModel
+struct TESModelAnim_View : public TESModel
 {
-    FUN_005fe160_shell();
+    TESModelAnim_View();
 };
 // @fnv 0x005fe160
+// src: XBOX_DEBUG_PDB 0x005fe160
 // pdb: TESModelAnim::TESModelAnim | TESIdleForm.obj | debug, call graph, high
-FUN_005fe160_shell::FUN_005fe160_shell()
+TESModelAnim_View::TESModelAnim_View()
 {}
 
-struct FUN_005ff4d0_shell : public TESIdleForm
+struct GetChildByIndex_Class : public TESIdleForm
 {
     TESIdleForm* GetIdleFormByIndex(unsigned int);
 };
 
-struct FUN_004d6170_shell
+struct NiFormArray_View
 {
-    TESForm* FUN_004d6170(unsigned int);
+    TESForm* GetFormAt(unsigned int);
 };
-struct Off40_5ff4d0
+struct TESIdleForm_Off40
 {
     char _0[0x40];
-    FUN_004d6170_shell* p;
+    NiFormArray_View* p;
 };
 // Looks up the form at aiIndex through the pointer at offset 0x40 and returns it cast to TESIdleForm, or null if that pointer is unset.
 // @fnv 0x005ff4d0
+// src: XBOX_DEBUG_PDB 0x005ff4d0
 // pdb: TESIdleForm::GetChildByIndex | TESIdleForm.obj | debug, object-file gap fill, medium
 // pdb params: aiIndex
 // pdb locals: pretidle
-TESIdleForm* FUN_005ff4d0_shell::GetIdleFormByIndex(unsigned int aiIndex)
+TESIdleForm* GetChildByIndex_Class::GetIdleFormByIndex(unsigned int aiIndex)
 {
     TESIdleForm* pretidle = 0;
-    if (((Off40_5ff4d0*)this)->p)
+    if (((TESIdleForm_Off40*)this)->p)
     {
-        pretidle = dynamic_cast<TESIdleForm*>(((Off40_5ff4d0*)this)->p->FUN_004d6170(aiIndex));
+        pretidle = dynamic_cast<TESIdleForm*>(((TESIdleForm_Off40*)this)->p->GetFormAt(aiIndex));
     }
     return pretidle;
 }
 
 unsigned int __cdecl GetRandomNumberInRange(int a, int b);
 
-struct FUN_005ff770_shell
+struct GetRandomValue_Class
 {
     char pad[0x39];
     unsigned char m_39;
@@ -516,7 +524,7 @@ struct FUN_005ff770_shell
 
 // Returns 0 if m_39 or m_3a is zero, m_39 if it is 0xff, m_3a-1 if m_3a <= m_39, else a random value in [m_39, m_3a] minus 1.
 // @fnv 0x005ff770
-char FUN_005ff770_shell::GetRandomValue()
+char GetRandomValue_Class::GetRandomValue()
 {
     if (!m_39 || !m_3a)
         return 0;
@@ -534,14 +542,15 @@ struct TaskQueueInterface
     static void __cdecl CopyStringToBuffer(char* dest, unsigned int size, const char* src);
 };
 
-struct FUN_005ff7f0_shell
+struct SetFormEditorID_Class
 {
     bool SetStringIfChanged(const char* apEditorID);
 };
 // @fnv 0x005ff7f0
+// src: XBOX_RETAIL_PDB 0x005ff7f0
 // pdb: TESIdleForm::SetFormEditorID | TESIdleForm.obj | retail, vtable slot, high
 // pdb params: apEditorID
-bool FUN_005ff7f0_shell::SetStringIfChanged(const char* apEditorID)
+bool SetFormEditorID_Class::SetStringIfChanged(const char* apEditorID)
 {
     unsigned int len = _BSStringLength(apEditorID) + 1;
     char* buf = (char*)_alloca(len);
@@ -552,17 +561,17 @@ bool FUN_005ff7f0_shell::SetStringIfChanged(const char* apEditorID)
     return true;
 }
 
-struct FUN_005e79a0_t
+struct Compare_Class
 {
     bool TESForm_CompareAllComponents(TESForm* apCompare);
 };
 
-struct FUN_005fe510_compare_shell
+struct TESCondition_compare_shell
 {
     bool Compare(PerkEntryConditionSet* apCompare);
 };
 
-struct FUN_005fe510_shell
+struct Compare_Class_005fe510
 {
     char pad_0x00[0x38];
     unsigned char m_0x38;
@@ -578,59 +587,60 @@ struct FUN_005fe510_shell
 
 // Compares this TESIdleForm against apCompare: returns true if apCompare is not a TESIdleForm or if any compared field or add-topic list differs.
 // @fnv 0x005fe510
+// src: XBOX_RETAIL_PDB 0x005fe510
 // pdb: TESIdleForm::Compare | TESIdleForm.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool FUN_005fe510_shell::IsDifferentFrom(TESForm* apCompare)
+bool Compare_Class_005fe510::IsDifferentFrom(TESForm* apCompare)
 {
     TESIdleForm* pOtherIdle = dynamic_cast<TESIdleForm*>(apCompare);
     if (!pOtherIdle)
         return true;
 
-    if (reinterpret_cast<FUN_005e79a0_t*>(this)->TESForm_CompareAllComponents(pOtherIdle))
+    if (reinterpret_cast<Compare_Class*>(this)->TESForm_CompareAllComponents(pOtherIdle))
         return true;
 
-    if (reinterpret_cast<FUN_005fe510_compare_shell*>(reinterpret_cast<TESTopicInfo*>(this)->GetAddTopicList())
+    if (reinterpret_cast<TESCondition_compare_shell*>(reinterpret_cast<TESTopicInfo*>(this)->GetAddTopicList())
             ->Compare(reinterpret_cast<PerkEntryConditionSet*>(reinterpret_cast<TESTopicInfo*>(pOtherIdle)->GetAddTopicList())))
         return true;
 
-    if (m_0x38 != reinterpret_cast<FUN_005fe510_shell*>(pOtherIdle)->m_0x38)
+    if (m_0x38 != reinterpret_cast<Compare_Class_005fe510*>(pOtherIdle)->m_0x38)
         return true;
 
-    if (m_0x39 != reinterpret_cast<FUN_005fe510_shell*>(pOtherIdle)->m_0x39)
+    if (m_0x39 != reinterpret_cast<Compare_Class_005fe510*>(pOtherIdle)->m_0x39)
         return true;
 
-    if (m_0x3a != reinterpret_cast<FUN_005fe510_shell*>(pOtherIdle)->m_0x3a)
+    if (m_0x3a != reinterpret_cast<Compare_Class_005fe510*>(pOtherIdle)->m_0x3a)
         return true;
 
-    if (m_0x3c != reinterpret_cast<FUN_005fe510_shell*>(pOtherIdle)->m_0x3c)
+    if (m_0x3c != reinterpret_cast<Compare_Class_005fe510*>(pOtherIdle)->m_0x3c)
         return true;
 
     if (*(reinterpret_cast<unsigned char*>(this) + 0x3e) !=
-        *(reinterpret_cast<unsigned char*>(reinterpret_cast<FUN_005fe510_shell*>(pOtherIdle)) + 0x3e))
+        *(reinterpret_cast<unsigned char*>(reinterpret_cast<Compare_Class_005fe510*>(pOtherIdle)) + 0x3e))
         return true;
 
     return false;
 }
 
-struct FUN_004855a0
+struct StartForm_Class
 {
     void M();
 };
 
-struct FUN_00485680
+struct CloseForm_Class
 {
     void M();
 };
 
-struct FUN_004891d0_obj
+struct BSSendSceneGraphCommand
 {
     void WriteToBuffer(unsigned int, unsigned int);
 };
 
-struct Idle_008b2010
+struct Actor_Idle
 {
-    Idle_008b2010* GetState();
+    Actor_Idle* GetState();
 };
 
 // TESConditionSave_tesidleform: local type (was include/TESConditionSave.h, which had no evidence of one real class); its methods are 0x00680910 TESCondition::Save
@@ -639,39 +649,39 @@ class TESConditionSave_tesidleform
 public:
     void Save();
 };
-struct FUN_00485e00_shell
+struct SaveData_Class
 {
     void TESForm___SaveData(int, int);
 };
 
-struct FUN_005fea50_shell
+struct Save_Class
 {
     void TESIdleForm_Save();
 };
 
-bool __cdecl _FUN_00401500();
-void __cdecl _FUN_00485990(unsigned int, void*, unsigned int);
+bool __cdecl TESForm_QEndianSwapOnSave_00401500();
+void __cdecl AddChunkData(unsigned int, void*, unsigned int);
 
 // @fnv 0x005fea50
-// src: XBOX_PDB 0x005fea50
+// src: XBOX_RETAIL_PDB 0x005fea50
 // pdb: TESIdleForm::Save | TESIdleForm.obj | retail, upstream name already matches, high
 // pdb locals: ids, pprev
-void FUN_005fea50_shell::TESIdleForm_Save()
+void Save_Class::TESIdleForm_Save()
 {
-    reinterpret_cast<FUN_004855a0*>(this)->M();
+    reinterpret_cast<StartForm_Class*>(this)->M();
 
-    reinterpret_cast<FUN_004891d0_obj*>(reinterpret_cast<char*>(this) + 0x18)->WriteToBuffer(0x4c444f4d, 0x54444f4d);
+    reinterpret_cast<BSSendSceneGraphCommand*>(reinterpret_cast<char*>(this) + 0x18)->WriteToBuffer(0x4c444f4d, 0x54444f4d);
 
     reinterpret_cast<TESConditionSave_tesidleform*>(reinterpret_cast<TESTopicInfo*>(this)->GetAddTopicList())->Save();
 
-    FUN_005a71d0 a;
+    TwoValues a;
     BGSImpactData* pImpactData;
 
     memset(&a, 0, 8);
 
-    if (reinterpret_cast<Idle_008b2010*>(this)->GetState())
+    if (reinterpret_cast<Actor_Idle*>(this)->GetState())
     {
-        a.parent = reinterpret_cast<TESForm*>(reinterpret_cast<Idle_008b2010*>(this)->GetState())->GetFormID();
+        a.parent = reinterpret_cast<TESForm*>(reinterpret_cast<Actor_Idle*>(this)->GetState())->GetFormID();
     }
 
     if (!reinterpret_cast<TESForm*>(this)->IsDeleted())
@@ -683,85 +693,87 @@ void FUN_005fea50_shell::TESIdleForm_Save()
             a.previous = reinterpret_cast<TESForm*>(pImpactData)->GetFormID();
     }
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         a.TwoValues_Endian();
 
-    _FUN_00485990(0x4d414e41, &a, 8);
+    AddChunkData(0x4d414e41, &a, 8);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         a.TwoValues_Endian();
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         reinterpret_cast<IdleAnimationData*>(reinterpret_cast<char*>(this) + 0x38)->SwapEndian();
 
-    reinterpret_cast<FUN_00485e00_shell*>(this)->TESForm___SaveData(
+    reinterpret_cast<SaveData_Class*>(this)->TESForm___SaveData(
         reinterpret_cast<int>(reinterpret_cast<char*>(this) + 0x38), 8);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         reinterpret_cast<IdleAnimationData*>(reinterpret_cast<char*>(this) + 0x38)->SwapEndian();
 
-    reinterpret_cast<FUN_00485680*>(this)->M();
+    reinterpret_cast<CloseForm_Class*>(this)->M();
 }
 
-struct FUN_00680a70_obj
+struct TESCondition
 {
-    void Copy(FUN_00680a70_obj* apCopy, int apOwner);
+    void Copy(TESCondition* apCopy, int apOwner);
 };
 
-struct FUN_005054b0_shell
+struct TESForm_View
 {
     void TESForm_CopyAllComponents(TESForm* apForm);
 };
 
 bool __fastcall TESForm_GetTemporary(void const* apForm);
 
-struct FUN_005fe470_shell : public TESIdleForm
+struct Copy_Class : public TESIdleForm
 {
     void CopyFromIdleForm(TESForm* apCopy);
 };
 
-// Casts apForm to TESIdleForm, copies its base data and add-topic list, then restores the previous flag if FUN_004077c0 returns false.
+// Casts apForm to TESIdleForm, copies its base data and add-topic list, then restores the previous flag if IsTemporary returns false.
 // @fnv 0x005fe470
+// src: XBOX_RETAIL_PDB 0x005fe470
 // pdb: TESIdleForm::Copy | TESIdleForm.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy, bloose
-void FUN_005fe470_shell::CopyFromIdleForm(TESForm* apCopy)
+void Copy_Class::CopyFromIdleForm(TESForm* apCopy)
 {
     TESIdleForm* other = dynamic_cast<TESIdleForm*>(apCopy);
     if (!other)
         return;
-    reinterpret_cast<FUN_005054b0_shell*>(this)->TESForm_CopyAllComponents(other);
-    reinterpret_cast<FUN_00680a70_obj*>(reinterpret_cast<TESTopicInfo*>(this)->GetAddTopicList())
-        ->Copy(reinterpret_cast<FUN_00680a70_obj*>(reinterpret_cast<TESTopicInfo*>(other)->GetAddTopicList()),
+    reinterpret_cast<TESForm_View*>(this)->TESForm_CopyAllComponents(other);
+    reinterpret_cast<TESCondition*>(reinterpret_cast<TESTopicInfo*>(this)->GetAddTopicList())
+        ->Copy(reinterpret_cast<TESCondition*>(reinterpret_cast<TESTopicInfo*>(other)->GetAddTopicList()),
                          0);
-    bool bFlag = reinterpret_cast<FUN_005ff200_shell*>(this)->IsFlag40Set();
+    bool bFlag = reinterpret_cast<IsFlag40Set_Class*>(this)->IsFlag40Set();
     data = other->data;
     if (!TESForm_GetTemporary(this))
-        reinterpret_cast<FUN_005ff220_shell*>(this)->SetFlag40(bFlag);
+        reinterpret_cast<SetFlag40_Class*>(this)->SetFlag40(bFlag);
 }
 
 struct FormCopyMap
 {
-    bool FUN_00853130(TESForm* key, TESForm*& value);
+    bool GetAt_00853130(TESForm* key, TESForm*& value);
 };
 struct IdleArrayMethods
 {
-    void FUN_0061bdc0();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    TESForm*& FUN_00877a30(unsigned int);
-    void FUN_00864280(unsigned int);
-    void FUN_0061bd20(unsigned int, TESForm*&);
+    void Compact();
+    unsigned int GetFormID_0084e3a0_2();
+    TESForm*& NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int);
+    void SetSize(unsigned int);
+    void SetAt(unsigned int, TESForm*&);
 };
 struct IdleCopy : TESIdleForm
 {
     TESForm* TESForm_CreateDuplicateForm(unsigned char, FormCopyMap*);
-    void FUN_008d8040(TESIdleForm*);
-    void FUN_00673400(TESIdleForm*);
-    IdleArrayMethods* FUN_005fe770();
+    void SetCurrentCombatTarget(TESIdleForm*);
+    void SetRegion(TESIdleForm*);
+    IdleArrayMethods* CreateChildArray();
     TESIdleForm* CopyIdleForm(unsigned char abCreateEditorID, FormCopyMap* apCopyMap);
 };
-// Creates a copy of a TESIdleForm via FUN_004867a0, remaps two referenced forms through map, and copies the idle array entries into the copy's array.
+// Creates a copy of a TESIdleForm via CreateDuplicateForm, remaps two referenced forms through map, and copies the idle array entries into the copy's array.
 // @fnv 0x005fe600
+// src: XBOX_RETAIL_PDB 0x005fe600
 // pdb: TESIdleForm::CreateDuplicateForm | TESIdleForm.obj | retail, vtable slot, high
 // pdb params: abCreateEditorID, apCopyMap
 // pdb locals: pparentidle, pdupidle, pform, pprevidle, icount, pduparray, plastchild, i, pchildidle, pdupchild
@@ -780,28 +792,28 @@ TESIdleForm* IdleCopy::CopyIdleForm(unsigned char abCreateEditorID, FormCopyMap*
     TESForm* k;
     i = dynamic_cast<TESIdleForm*>(TESForm_CreateDuplicateForm(abCreateEditorID, apCopyMap));
     h = 0;
-    if (!apCopyMap->FUN_00853130(pParentIdle, h) || !h)
+    if (!apCopyMap->GetAt_00853130(pParentIdle, h) || !h)
         h = pParentIdle;
     s = static_cast<TESIdleForm*>(h);
-    static_cast<IdleCopy*>(i)->FUN_008d8040(s);
+    static_cast<IdleCopy*>(i)->SetCurrentCombatTarget(s);
     h = 0;
-    if (!apCopyMap->FUN_00853130(pPrevIdle, h) || !h)
+    if (!apCopyMap->GetAt_00853130(pPrevIdle, h) || !h)
         h = pPrevIdle;
     p = static_cast<TESIdleForm*>(h);
-    static_cast<IdleCopy*>(i)->FUN_00673400(p);
+    static_cast<IdleCopy*>(i)->SetRegion(p);
     if (pChildIdles)
     {
-        reinterpret_cast<IdleArrayMethods*>(pChildIdles)->FUN_0061bdc0();
-        cf = reinterpret_cast<IdleArrayMethods*>(pChildIdles)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        eb = static_cast<IdleCopy*>(i)->FUN_005fe770();
-        eb->FUN_00864280(cf);
+        reinterpret_cast<IdleArrayMethods*>(pChildIdles)->Compact();
+        cf = reinterpret_cast<IdleArrayMethods*>(pChildIdles)->GetFormID_0084e3a0_2();
+        eb = static_cast<IdleCopy*>(i)->CreateChildArray();
+        eb->SetSize(cf);
         f = 0;
         for (q = 0; q < cf; q++)
         {
-            ba = reinterpret_cast<IdleArrayMethods*>(pChildIdles)->FUN_00877a30(q);
+            ba = reinterpret_cast<IdleArrayMethods*>(pChildIdles)->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(q);
             b = ba->CreateForm(reinterpret_cast<void*>(abCreateEditorID), apCopyMap);
             k = b;
-            eb->FUN_0061bd20(q, k);
+            eb->SetAt(q, k);
             f = b;
         }
     }
@@ -853,7 +865,7 @@ void IdleFormDetach::DetachFromIdleList()
 {
     if (IsLooseIdle())
     {
-        IdleFormRemovableArray* pArray = ((IdleManagerStub*)DAT_011cb6a0)->GetLooseIdles((TESIdleForm*)this);
+        IdleFormRemovableArray* pArray = ((IdleManagerStub*)g_pSvc_011cb6a0)->GetLooseIdles((TESIdleForm*)this);
         unsigned int uiIndex_2 = pArray->GetIndexOf((TESForm*)this);
         if (uiIndex_2 != -1)
         {
@@ -868,7 +880,7 @@ void IdleFormDetach::DetachFromIdleList()
         if (GetParentIdle())
             pSiblingsA = GetParentIdle()->GetChildArray();
         else
-            pSiblingsA = ((IdleManagerStub*)DAT_011cb6a0)->GetRootArray((TESIdleForm*)this);
+            pSiblingsA = ((IdleManagerStub*)g_pSvc_011cb6a0)->GetRootArray((TESIdleForm*)this);
         if (pSiblingsA)
         {
             unsigned int uiPos4 = pSiblingsA->GetIndexOf((TESForm*)this);
@@ -949,7 +961,7 @@ struct IdleHandler
     bool Busy();
 };
 
-struct FUN_005fe180 : IdleBase, IdleModel
+struct TESIdleForm_View : IdleBase, IdleModel
 {
     PerkEntryConditionSet conditions;
     int data38;
@@ -958,7 +970,7 @@ struct FUN_005fe180 : IdleBase, IdleModel
     int parent44;
     int prev48;
     BSStringT<char> name;
-    virtual ~FUN_005fe180();
+    virtual ~TESIdleForm_View();
     void Clear();
     IdleParent* Parent();
     IdleLink* Previous();
@@ -967,7 +979,8 @@ struct FUN_005fe180 : IdleBase, IdleModel
 };
 // Clears the idle, unlinks it from its parent or the root/other arrays, then detaches and deletes all children and the children container.
 // @fnv 0x005fe180
-FUN_005fe180::~FUN_005fe180()
+// src: GUESS 0x005fe180 (confidence: high)
+TESIdleForm_View::~TESIdleForm_View()
 {
     Clear();
     if (!g_dataHandler->TESDataHandler_GetClearingData())
@@ -978,7 +991,7 @@ FUN_005fe180::~FUN_005fe180()
         }
         else
         {
-            IdleBaseArray* array = ((IdleManager*)DAT_011cb6a0)->FindRoot(this);
+            IdleBaseArray* array = ((IdleManager*)g_pSvc_011cb6a0)->FindRoot(this);
             if (array)
             {
                 unsigned int index = array->Find(this);
@@ -991,7 +1004,7 @@ FUN_005fe180::~FUN_005fe180()
                     array->Compact();
                 }
             }
-            array = ((IdleManager*)DAT_011cb6a0)->FindOther(this);
+            array = ((IdleManager*)g_pSvc_011cb6a0)->FindOther(this);
             if (array)
             {
                 unsigned int other = array->Find(this);
@@ -1034,9 +1047,9 @@ struct IdleInit : TESIdleForm
     TESConditionInit_tesidleform* GetAddTopicList();
     int GetFlagsMasked();
     void TESIdleForm_SetIdleAnimGroupSection(int);
-    void FUN_008d8040(TESIdleForm*);
-    void FUN_00673400(TESIdleForm*);
-    void FUN_00484ab0(int);
+    void SetCurrentCombatTarget(TESIdleForm*);
+    void SetRegion(TESIdleForm*);
+    void SetInitializationState_00484ab0(int);
     void InitLoad();
 };
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
@@ -1044,6 +1057,7 @@ void __cdecl ResolveFormID(unsigned int*, TESFile*);
 void __cdecl FNV_Warning(const char*, ...);
 // Initializes the idle form once: sets up the add-topic list, validates the anim group, resolves parent and previous idle forms, and marks it initialized.
 // @fnv 0x005feb90
+// src: XBOX_RETAIL_PDB 0x005feb90
 // pdb: TESIdleForm::InitItem | TESIdleForm.obj | retail, string-set bridge, high
 // pdb locals: itempint, esect, pparent, tempstring, pprev
 void IdleInit::InitLoad()
@@ -1078,7 +1092,7 @@ void IdleInit::InitLoad()
             GetDebugName(&name);
             FNV_Warning("MASTERFILE: Could not find parent idle (%08X) for %s.", uiFormId, name.String());
         }
-        FUN_008d8040(parent);
+        SetCurrentCombatTarget(parent);
     }
     uiFormId = (unsigned int)pPrevIdle;
     if (uiFormId)
@@ -1091,7 +1105,7 @@ void IdleInit::InitLoad()
             GetDebugName(&name);
             FNV_Warning("MASTERFILE: Could not find previous idle (%08X) for %s.", uiFormId, name.String());
         }
-        FUN_00673400(previous);
+        SetRegion(previous);
     }
-    FUN_00484ab0(1);
+    SetInitializationState_00484ab0(1);
 }

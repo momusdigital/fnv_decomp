@@ -58,6 +58,6 @@ __forceinline void ReserveBillboardWorkspace()
         workspace17, workspace18, workspace19, workspace20, workspace21, workspace22;
 }
 #include <math.h>
-extern const double DAT_010a4d90;
-extern CVec3 DAT_011f8d08, DAT_011f8d14, DAT_011f8d20, DAT_011f8d2c;
+extern const double kDouble_57p2958;
+extern CVec3 g_akBasisC780, g_kBillboardCorner1, g_kBillboardCorner2, g_kBillboardCorner3;
 #endif

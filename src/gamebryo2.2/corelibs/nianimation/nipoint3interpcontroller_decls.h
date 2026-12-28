@@ -1,6 +1,6 @@
-extern unsigned char DAT_0109a914;
-extern unsigned int DAT_0109a0b4;
-extern unsigned int DAT_011f404c;
+extern unsigned char kInvalidBoolValue;
+extern unsigned int NiBoolInterpA535_vtable;
+extern unsigned int g_kBoolInterpolatorRTTI;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 
 inline void* operator new(unsigned int, NiBoolInterpController& p)

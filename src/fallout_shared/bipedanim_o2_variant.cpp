@@ -37,7 +37,7 @@ bool NiAVObject::NiObjectNET_AddExtraData(const NiFixedString& kKey, NiExtraData
 }
 
 // @fnv 0x00b553d0
-// src: COMMUNITY 0x00b553d0
+// src: XBOX_RETAIL_PDB 0x00b553d0
 // pdb: BSShaderManager::SetEmittanceRecurse | BSShaderManager.obj | retail, upstream name already matches, high
 // pdb params: apObject, aColor
 // pdb locals: pmatproperty, pgeometry, pshaderproperty, pnode, ucount, uindex, pchild
@@ -78,8 +78,8 @@ void __cdecl BSShaderManager_SetEmittanceRecurse(NiGeometry* apObject, NiPoint3*
     }
 }
 
-NiAVObject* BSUtilities_GetObjectByName_00c4b310(NiAVObject* apScene, const char* apName, int bTestScenegraph);
-NiAVObject* BSUtilities_GetObjectByName_00c4b470(NiAVObject* apScene, NiFixedString* apName, int bTestScenegraph);
+NiAVObject* GetObjectByName_00c4b310(NiAVObject* apScene, const char* apName, int bTestScenegraph);
+NiAVObject* GetObjectByName_00c4b470(NiAVObject* apScene, NiFixedString* apName, int bTestScenegraph);
 struct AttachInfo
 {
     void* m_data;
@@ -110,19 +110,19 @@ static __forceinline NiAVObject* FindAttachParent(NiAVObject* obj, NiAVObject* r
 }
 
 // @fnv 0x00c89050
-// src: XBOX_PDB 0x00c89050
+// src: XBOX_RETAIL_PDB 0x00c89050
 // pdb: WeaponObject::UpdateConstraints | WeaponObject.obj | retail, string-set bridge, high
 // pdb params: abEnable, aOwnerFilter, apRoot3d, abDefaultKeyframed
 // pdb locals: pweaponBone, pbackpack, pweaponAttach, pbackpackAttach
 void __stdcall WeaponObject_UpdateConstraints(void* abEnable, AttachInfo aOwnerFilter, NiAVObject* apRoot3d, bool abDefaultKeyframed)
 {
-    NiAVObject* obj = BSUtilities_GetObjectByName_00c4b310(apRoot3d, "Weapon", 0);
+    NiAVObject* obj = GetObjectByName_00c4b310(apRoot3d, "Weapon", 0);
     NiAVObject* parent = FindAttachParent(obj, apRoot3d);
     if (obj && parent)
         WeaponObject_Constrain(abEnable, aOwnerFilter, obj, parent, abDefaultKeyframed);
 
     static NiFixedString kBackpack("Backpack");
-    obj = BSUtilities_GetObjectByName_00c4b470(apRoot3d, &kBackpack, 0);
+    obj = GetObjectByName_00c4b470(apRoot3d, &kBackpack, 0);
     parent = FindAttachParent(obj, apRoot3d);
     if (obj && parent)
         WeaponObject_Constrain(abEnable, aOwnerFilter, obj, parent, abDefaultKeyframed);

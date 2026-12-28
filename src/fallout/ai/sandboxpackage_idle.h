@@ -17,10 +17,10 @@ class Animation
     BSAnimGroupSequence* GetPlayingSequence();
 };
 
-extern SettingT_GameSettingCollection_ g_011cde98;
-extern TESBoundObject* DAT_011ca244;
-extern TESBoundObject* DAT_011ca248;
-extern const float runtimeFloatSettingDefault94;
-extern float DAT_010249d8;
+extern SettingT_GameSettingCollection_ iAIDistanceRadiusMinLocation;
+extern TESBoundObject* g_pAlternateCombatMarker;
+extern TESBoundObject* g_pCombatMarker_011ca248;
+extern const float kFloat_20_01017868;
+extern float kFloat_90_010249d8;
 float AiFormulas_ComputeRandomSandboxSubProcessDuration(void*, SANDBOX_PROCEDURE);
 #endif

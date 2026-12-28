@@ -46,7 +46,7 @@ struct SplatterShaderInfo
 extern int BSShaderBloodSplatter_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011fedc8 (old: g_011fedc8)
 int* __cdecl BSShaderBloodSplatter_GetRTTI();
 
-struct FUN_0068ab60_shell
+struct NiTArray_NiAVObject_NiTMallocInterface_NiAVObject
 {
     void __thiscall NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_dtor();
     void __thiscall NiTPrimitiveArray_NiAVObject_dtor();
@@ -54,7 +54,7 @@ struct FUN_0068ab60_shell
 // @fnv 0x0068ab60
 // src: XBOX_DEBUG_PDB 0x0068ab60
 // pdb: NiTPrimitiveArray<NiAVObject *>::~NiTPrimitiveArray<NiAVObject *> | BSTempEffectParticle.obj | debug, call graph (shared callers), high
-void __thiscall FUN_0068ab60_shell::NiTPrimitiveArray_NiAVObject_dtor()
+void __thiscall NiTArray_NiAVObject_NiTMallocInterface_NiAVObject::NiTPrimitiveArray_NiAVObject_dtor()
 {
     NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_dtor();
 }

@@ -10,6 +10,7 @@ int Warning(const char*, ...);
 
 // Resolves the stored form ID to a TESImageSpaceModifier via the owner's file and warns if it cannot be found.
 // @fnv 0x00487490
+// src: XBOX_RETAIL_PDB 0x00487490
 // pdb: TESImageSpaceModifiableForm::InitItem | TESImageSpaceModifiableForm.obj | retail, upstream name already matches, high
 // pdb params: apOwner
 // pdb locals: uitemp
@@ -40,15 +41,17 @@ void TESImageSpaceModifiableForm::InitItem(TESForm* apOwner)
 
 // Initialises the base component and clears the image space modifier.
 // @fnv 0x00487420
+// src: XBOX_DEBUG_PDB 0x00487420
 // pdb: TESImageSpaceModifiableForm::TESImageSpaceModifiableForm | TESImageSpaceModifiableForm.obj | debug, upstream name already matches, high
 TESImageSpaceModifiableForm::TESImageSpaceModifiableForm()
 {
     ClearComponent();
 }
 
-extern "C" void TESForm_AddChunk_00485910(unsigned int, unsigned int);
+extern "C" void AddChunk_00485910(unsigned int, unsigned int);
 
 // @fnv 0x00487450
+// src: XBOX_DEBUG_PDB 0x00487450
 // pdb: TESImageSpaceModifiableForm::Save | TESImageSpaceModifiableForm.obj | debug, upstream name already matches, high
 // pdb locals: uitemp
 void TESImageSpaceModifiableForm::Save()
@@ -56,11 +59,12 @@ void TESImageSpaceModifiableForm::Save()
     if (pFormImageSpaceModifying)
     {
         unsigned int id = pFormImageSpaceModifying->GetFormID();
-        TESForm_AddChunk_00485910(0x4D414E4D, id);
+        AddChunk_00485910(0x4D414E4D, id);
     }
 }
 
 // @fnv 0x00487570
+// src: XBOX_RETAIL_PDB 0x00487570
 // pdb: TESImageSpaceModifiableForm::CopyComponent | TESImageSpaceModifiableForm.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pcopy
@@ -78,6 +82,7 @@ void TESImageSpaceModifiableForm::CopyFromBase(BaseFormComponent* apCopyFC)
 
 // Returns true if the cast fails or the two modifier getters return different values.
 // @fnv 0x004875c0
+// src: XBOX_RETAIL_PDB 0x004875c0
 // pdb: TESImageSpaceModifiableForm::CompareComponent | TESImageSpaceModifiableForm.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pcompare

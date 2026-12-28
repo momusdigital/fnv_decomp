@@ -32,7 +32,7 @@ struct CurveOutput
 
 extern "C" double pow(double, double);
 extern "C" double fabs(double);
-extern "C" const double DAT_010ec9e0;
+extern "C" const double kPowerStepExponent;
 
 static __m128 HSum(__m128 m)
 {
@@ -50,11 +50,11 @@ static float Power(float x, float y)
 }
 static float PowerStep(float x)
 {
-    return (float)pow(x, DAT_010ec9e0);
+    return (float)pow(x, kPowerStepExponent);
 }
 
 // @fnv 0x00e593f0
-// src: XBOX_PDB 0x00e593f0
+// src: XBOX_RETAIL_PDB 0x00e593f0
 // pdb: hkVehicleFrictionDescriptionInitValues | hkpVehicleFrictionSolver.obj | retail, upstream name already matches, high
 // pdb params: ci, out
 // pdb locals: virtInvMass, assertBuf, ostr

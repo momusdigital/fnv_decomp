@@ -11,11 +11,11 @@
 #include "../../../../include/NiPSysData.h"
 
 extern "C" void* NiPSysColliderManager_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202780 (old: g_01202780)
-extern int DAT_010c008c;
+extern int NiPSysColliderManager_vtable;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 void __cdecl _delete(void*, unsigned int);
-char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_00a7d330(void*);
 
 struct Owner
 {
@@ -46,7 +46,7 @@ void* __cdecl NiPSysColliderManager_GetRTTI()
 }
 
 // @fnv 0x00c2d5b0
-// src: EXE 0x00c2d5b0
+// src: XBOX_RETAIL_PDB 0x00c2d5b0
 // pdb: NiPSysColliderManager::CreateObject | NiPSysColliderManager.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiPSysColliderManager* __cdecl NiPSysColliderManager_CreateObject()
@@ -55,7 +55,7 @@ NiPSysColliderManager* __cdecl NiPSysColliderManager_CreateObject()
     if (p)
     {
         reinterpret_cast<NiPSysPositionModifier*>(p)->NiPSysPositionModifier::NiPSysPositionModifier();
-        *(int**)p = &DAT_010c008c;
+        *(int**)p = &NiPSysColliderManager_vtable;
         p->m_spColliders = 0;
         return p;
     }
@@ -83,6 +83,7 @@ void NiPSysColliderManager::CloneCollider(NiPSysColliderManager* pkDest, Cloning
 }
 
 // @fnv 0x00c2d410
+// src: XBOX_RETAIL_PDB 0x00c2d410
 // pdb: NiPSysColliderManager::ProcessClone | NiPSysColliderManager.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 void NiPSysColliderManager::ProcessClone(CloningProcess& kCloning)
@@ -94,6 +95,7 @@ void NiPSysColliderManager::ProcessClone(CloningProcess& kCloning)
 }
 
 // @fnv 0x00c2d440
+// src: XBOX_RETAIL_PDB 0x00c2d440
 // pdb: NiPSysColliderManager::LinkObject | NiPSysColliderManager.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysColliderManager::LinkObject(NiStream& kStream)
@@ -115,6 +117,7 @@ void NiPSysColliderManager::LinkObject(NiStream& kStream)
 }
 
 // @fnv 0x00c2d4a0
+// src: XBOX_RETAIL_PDB 0x00c2d4a0
 // pdb: NiPSysColliderManager::RegisterStreamables | NiPSysColliderManager.obj | retail, upstream name already matches, high
 // pdb params: kStream
 bool NiPSysColliderManager::RegisterStreamables(NiStream& kStream)
@@ -128,11 +131,12 @@ bool NiPSysColliderManager::RegisterStreamables(NiStream& kStream)
 }
 
 // @fnv 0x00c2d4d0
+// src: XBOX_RETAIL_PDB 0x00c2d4d0
 // pdb: NiPSysColliderManager::SaveBinary | NiPSysColliderManager.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysColliderManager::SaveBinary(NiStream& kStream)
 {
-    NiPSysModifier::FUN_00c31950(kStream);
+    NiPSysModifier::NiPSysModifier_SaveBinary(kStream);
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_spColliders));
 }
 
@@ -153,13 +157,14 @@ void* NiPSysColliderManager::ReleaseCollider(unsigned int flag)
 }
 
 // @fnv 0x00c2d630
+// src: XBOX_RETAIL_PDB 0x00c2d630
 // pdb: NiPSysColliderManager::GetViewerStrings | NiPSysColliderManager.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void NiPSysColliderManager::GetViewerStrings(NiViewerStringsArray* strings)
 {
     StrArr* pkStrings = reinterpret_cast<StrArr*>(strings);
     static_cast<ModifierViewerStrings*>(static_cast<NiPSysModifier*>(this))->GetViewerStrings(pkStrings);
-    char* pcString = _FUN_00a7d330(NiPSysColliderManager_ms_RTTI);
+    char* pcString = NiGetViewerString_00a7d330(NiPSysColliderManager_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
@@ -168,6 +173,7 @@ void NiPSysColliderManager::GetViewerStrings(NiViewerStringsArray* strings)
 }
 
 // @fnv 0x00c2d300
+// src: XBOX_RETAIL_PDB 0x00c2d300
 // pdb: NiPSysColliderManager::Update | NiPSysColliderManager.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkData
 // pdb locals: us, fTimeStepStart, fCollisionTime, pkFirstCollider
@@ -209,7 +215,7 @@ NiObject* NiPSysColliderManager::MakeClone(CloningProcess& cp)
     if (pkNew != 0)
     {
         reinterpret_cast<NiPSysPositionModifier*>(pkNew)->NiPSysPositionModifier::NiPSysPositionModifier();
-        *(int**)pkNew = &DAT_010c008c;
+        *(int**)pkNew = &NiPSysColliderManager_vtable;
     }
     else
     {
@@ -220,6 +226,7 @@ NiObject* NiPSysColliderManager::MakeClone(CloningProcess& cp)
 }
 
 // @fnv 0x00c2d4f0
+// src: XBOX_RETAIL_PDB 0x00c2d4f0
 // pdb: NiPSysColliderManager::IsEqual | NiPSysColliderManager.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest

@@ -10,14 +10,14 @@
 #include <xmmintrin.h>
 #include "../../include/hkVector4.h"
 #include "../../include/hkQuaternion.h"
-extern __declspec(align(16)) const unsigned int DAT_010c44d0[4];
+extern __declspec(align(16)) const unsigned int negateMask_010c44d0[4];
 
 
 // @fnv 0x00d6bec0
-// src: GUESS 0x00d6bec0 (confidence: low)
+// src: GUESS 0x00d6bec0 (confidence: high)
 // pdb: hkFixedArray<MatrixCache>::operator[] | hkaKeyFrameHierarchyUtility.obj | debug, object-file run extension, low
 // pdb params: i
-void hkQuaternion::UpdateFields_00d6bec0(const hkQuaternion& q, hkVector4& out) const
+void hkQuaternion::ComputeAngularDifference_00d6bec0(const hkQuaternion& q, hkVector4& out) const
 {
     const __m128& qVec = *reinterpret_cast<const __m128*>(&q);
     const __m128& vec = *reinterpret_cast<const __m128*>(this);
@@ -34,10 +34,10 @@ void hkQuaternion::UpdateFields_00d6bec0(const hkQuaternion& q, hkVector4& out) 
     d = _mm_add_ps(_mm_shuffle_ps(d, d, 0x4e), d);
     d = _mm_add_ps(_mm_shuffle_ps(d, d, 0xb1), d);
     if (_mm_movemask_ps(d) & 1)
-        out.m_vComponents = _mm_xor_ps(out.m_vComponents, *(const __m128*)DAT_010c44d0);
+        out.m_vComponents = _mm_xor_ps(out.m_vComponents, *(const __m128*)negateMask_010c44d0);
 }
 
-namespace fnv_00d6c470 {
+namespace fnv_BuildTwinAngularBilateralRows {
 struct FaceCode
 {
     unsigned char unk00;
@@ -53,26 +53,26 @@ union ThreeVectors
         __m128 z;
     };
 };
-extern unsigned char DAT_010d33c1[];
-extern unsigned char DAT_010d33c2[];
-extern __m128 DAT_010c44d0;
+extern unsigned char kFaceFirstAxisOffsetTable[];
+extern unsigned char kFaceSecondAxisOffsetTable[];
+extern __m128 negateMask_010c44d0;
 extern void __cdecl hk1dAngularBilateralConstraintBuildJacobian(ThreeVectors*, int, int);
 
 // @fnv 0x00d6c470
-// src: GUESS 0x00d6c470 (confidence: low)
-static __declspec(noinline) void Runtime_UpdateState_00d6c470(const FaceCode* face, const __m128* normals, const unsigned char* points,
+// src: GUESS 0x00d6c470 (confidence: medium)
+static __declspec(noinline) void BuildTwinAngularBilateralRows(const FaceCode* face, const __m128* normals, const unsigned char* points,
                                               int a, int b)
 {
     unsigned int index = face->index;
-    unsigned int first = DAT_010d33c1[index];
-    unsigned int second = DAT_010d33c2[index];
+    unsigned int first = kFaceFirstAxisOffsetTable[index];
+    unsigned int second = kFaceSecondAxisOffsetTable[index];
     ThreeVectors basis;
     basis.x = normals[index];
     basis.z = *reinterpret_cast<const __m128*>(points + first);
     basis.y = *reinterpret_cast<const __m128*>(points + second);
     hk1dAngularBilateralConstraintBuildJacobian(&basis, a, b);
     basis.z = *reinterpret_cast<const __m128*>(points + second);
-    basis.y = _mm_xor_ps(DAT_010c44d0, *reinterpret_cast<const __m128*>(points + first));
+    basis.y = _mm_xor_ps(negateMask_010c44d0, *reinterpret_cast<const __m128*>(points + first));
     hk1dAngularBilateralConstraintBuildJacobian(&basis, a, b);
 }
 const FaceCode* volatile inputFace;
@@ -86,9 +86,9 @@ extern "C" int getA();
 extern "C" int getB();
 void invoke()
 {
-    Runtime_UpdateState_00d6c470(getFace(), getNormals(), getPoints(), getA(), getB());
+    BuildTwinAngularBilateralRows(getFace(), getNormals(), getPoints(), getA(), getB());
 }
-}  // namespace fnv_00d6c470
+}  // namespace fnv_BuildTwinAngularBilateralRows
 
 struct Span
 {
@@ -103,7 +103,7 @@ struct Box
     char* p;
 };
 
-extern unsigned char DAT_010d33c0[];
+extern unsigned char g_aucCyclicAxisOffsetTable[];
 
 void __cdecl hk1dAngularBilateralConstraintBuildJacobian(__m128* vec, int a1, int a2);
 
@@ -115,16 +115,16 @@ struct Triple
 };
 
 // @fnv 0x00d6c500
-// src: GUESS 0x00d6c500 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d6c500(Span* span, int a1, Box base, Box p10, int a2)
+// src: GUESS 0x00d6c500 (confidence: medium)
+static __declspec(noinline) void BuildAngularRowsForSpan(Span* span, int a1, Box base, Box p10, int a2)
 {
     char* b = base.p;
     for (int i = span->start; i < span->start + span->count; ++i)
     {
         Triple t;
-        t.first = *(__m128*)(b + DAT_010d33c0[i]);
-        t.second = *(__m128*)(b + DAT_010d33c0[i + 1]);
-        t.third = *(__m128*)(p10.p + DAT_010d33c0[i + 2]);
+        t.first = *(__m128*)(b + g_aucCyclicAxisOffsetTable[i]);
+        t.second = *(__m128*)(b + g_aucCyclicAxisOffsetTable[i + 1]);
+        t.third = *(__m128*)(p10.p + g_aucCyclicAxisOffsetTable[i + 2]);
         hk1dAngularBilateralConstraintBuildJacobian(&t.second, a1, a2);
     }
 }
@@ -138,6 +138,6 @@ extern int g_sink;
 
 void zz_call()
 {
-    Object_ProcessEntries_00d6c500(g_span, g_a1, g_base, g_p10, g_a2);
+    BuildAngularRowsForSpan(g_span, g_a1, g_base, g_p10, g_a2);
     g_sink = 1;
 }

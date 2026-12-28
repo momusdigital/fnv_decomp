@@ -17,10 +17,10 @@ typedef ::__m128 LocalM128;
 extern "C" LocalM128 _mm_load_ps(float const* p);
 extern "C" void _mm_store_ps(float* p, LocalM128 a);
 
-struct __declspec(align(16)) FUN_005611c0_t
+struct __declspec(align(16)) hkQuaternion_View
 {
     float x, y, z, w;
-    FUN_005611c0_t(const FUN_005611c0_t& o)
+    hkQuaternion_View(const hkQuaternion_View& o)
     {
         *(LocalM128*)&x = *(const LocalM128*)&o.x;
     }
@@ -36,11 +36,11 @@ struct Buffer
 void __cdecl hkaSplineCompressedAnimation_writeAlignQuaternion(int type, Buffer* data);
 void __cdecl hkaSplineCompressedAnimation_writeZeros(int n, Buffer* data);
 void __cdecl CallHandlerByIndex(int, int, int);
-extern int DAT_010eb3d0[];
+extern int kQuantizationByteSizeTable[];
 
 struct VecArray
 {
-    FUN_005611c0_t* m_data;
+    hkQuaternion_View* m_data;
 };
 
 // pdb: structure Writer, size 0x74 (here 0x7c), 8 members
@@ -49,24 +49,24 @@ struct Writer
     char pad[0x74];
     Buffer m_buf;
 
-    void ProcessEntries_00e319e0(unsigned char flags, int type, const FUN_005611c0_t* v, int last, const VecArray* arr);
+    void WriteRotationTrack(unsigned char flags, int type, const hkQuaternion_View* v, int last, const VecArray* arr);
 };
 
 // @fnv 0x00e319e0
-// src: GUESS 0x00e319e0 (confidence: low)
+// src: GUESS 0x00e319e0 (confidence: medium)
 // pdb: hkaSplineCompressedAnimation::writeRotation | hkaSplineCompressedAnimationCtor.obj | retail, object-file run extension, low
 // pdb params: mask, type, mean, n, P
 // pdb locals: assertBuf, ostr, q
-void Writer::ProcessEntries_00e319e0(unsigned char flags, int type, const FUN_005611c0_t* apVec, int last,
+void Writer::WriteRotationTrack(unsigned char flags, int type, const hkQuaternion_View* apVec, int last,
                           const VecArray* apVecArray)
 {
     if (flags & 0xf0)
     {
         hkaSplineCompressedAnimation_writeAlignQuaternion(type, &m_buf);
-        int size = DAT_010eb3d0[type];
+        int size = kQuantizationByteSizeTable[type];
         for (int i = 0; i <= last; i++)
         {
-            FUN_005611c0_t t = apVecArray->m_data[i];
+            hkQuaternion_View t = apVecArray->m_data[i];
             t.hkQuaternion_normalize();
             hkaSplineCompressedAnimation_writeZeros(size, &m_buf);
             CallHandlerByIndex(type, (int)&t, (int)(m_buf.m_data + m_buf.m_iElementCount - size));
@@ -75,15 +75,15 @@ void Writer::ProcessEntries_00e319e0(unsigned char flags, int type, const FUN_00
     else if (flags & 0x0f)
     {
         hkaSplineCompressedAnimation_writeAlignQuaternion(type, &m_buf);
-        int size = DAT_010eb3d0[type];
-        FUN_005611c0_t t = *apVec;
+        int size = kQuantizationByteSizeTable[type];
+        hkQuaternion_View t = *apVec;
         t.hkQuaternion_normalize();
         hkaSplineCompressedAnimation_writeZeros(size, &m_buf);
         CallHandlerByIndex(type, (int)&t, (int)(m_buf.m_data + m_buf.m_iElementCount - size));
     }
 }
 
-namespace fnv_00e31ad0 {
+namespace fnv_WriteUInt16ToBuffer {
 struct Buffer
 {
     unsigned short* data;
@@ -98,15 +98,15 @@ void __cdecl WriteUInt16ToBuffer(unsigned short value, Buffer* buffer)
     hkaSplineCompressedAnimation_writeZeros(2, buffer);
     *(unsigned short*)((char*)buffer->data + buffer->byteSize - 2) = value;
 }
-}  // namespace fnv_00e31ad0
+}  // namespace fnv_WriteUInt16ToBuffer
 
 void ResizeAudioStream(hkMemory& mem, void* array, int sizeElem);
-template <typename T> inline void S_00e31ca0_constructWithCopy(T* p, int n, const T& t)
+template <typename T> inline void AppendScaledValues_constructWithCopy(T* p, int n, const T& t)
 {
     for (int i = 0; i < n; i++)
         p[i] = t;
 }
-typedef hkArray<unsigned char> S_00e31ca0_ByteArray;
+typedef hkArray<unsigned char> AppendScaledValues_ByteArray;
 __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
 {
 return reinterpret_cast<hkMemoryAllocator&>(GetThreadHeap(hkThreadMemory::GetMonitorStream()));
@@ -117,15 +117,15 @@ hkMemory& alloc = reinterpret_cast<hkMemory&>(sharedAlloc);
 
         if (m_iElementCount == getCapacity())
             ResizeAudioStream(alloc, this, sizeof(unsigned char));
-        S_00e31ca0_constructWithCopy<unsigned char>(m_data + m_iElementCount, 1, t);
+        AppendScaledValues_constructWithCopy<unsigned char>(m_data + m_iElementCount, 1, t);
         m_iElementCount++;
 
 }
 
-typedef hkArrayBase<float> S_00e31ca0_FloatArray;
-void WriteUInt16ToBuffer(int v, S_00e31ca0_ByteArray& out);
-void AppendChar(int v, S_00e31ca0_ByteArray& out);
-struct S_00e31ca0
+typedef hkArrayBase<float> AppendScaledValues_FloatArray;
+void WriteUInt16ToBuffer(int v, AppendScaledValues_ByteArray& out);
+void AppendChar(int v, AppendScaledValues_ByteArray& out);
+struct AppendScaledValues_Class
 {
     int unk0;
     int unk4;
@@ -156,14 +156,14 @@ struct S_00e31ca0
     int unk68;
     int unk6C;
     int unk70;
-    S_00e31ca0_ByteArray m_out;
-    void AppendScaledValues(int a, int b, S_00e31ca0_FloatArray& values);
+    AppendScaledValues_ByteArray m_out;
+    void AppendScaledValues(int a, int b, AppendScaledValues_FloatArray& values);
 };
 // @fnv 0x00e31ca0
 // pdb: hkaSplineCompressedAnimation::writeKnots | hkaSplineCompressedAnimationCtor.obj | retail, object-file run extension, low
 // pdb params: n, p, U
 // pdb locals: assertBuf, ostr
-void S_00e31ca0::AppendScaledValues(int aiFirst, int aiSecond, S_00e31ca0_FloatArray& arValues)
+void AppendScaledValues_Class::AppendScaledValues(int aiFirst, int aiSecond, AppendScaledValues_FloatArray& arValues)
 {
     int last = aiFirst + aiSecond + 1;
     WriteUInt16ToBuffer(aiFirst, m_out);
@@ -253,10 +253,10 @@ class E32C80Base
     int unk40;
 };
 
-class FUN_00e32c80 : public E32C80Base
+class hkaSplineCompressedAnimation_View : public E32C80Base
 {
   public:
-    FUN_00e32c80(void* info, void* arg1, void* arg2);
+    hkaSplineCompressedAnimation_View(void* info, void* arg1, void* arg2);
     virtual void unk00();
 
     void init(void* info, void* arg1, void* arg2);
@@ -270,10 +270,11 @@ class FUN_00e32c80 : public E32C80Base
 
 // Constructs the object by forwarding info, arg1 and arg2 to init after initializing the E32C80Base base with info.
 // @fnv 0x00e32c80
+// src: GUESS 0x00e32c80 (confidence: medium)
 // pdb: hkaSplineCompressedAnimation::hkaSplineCompressedAnimation | hkaSplineCompressedAnimationCtor.obj | retail, object-file run extension, low
 // pdb params: raw, trackParams, animationParams
 // pdb locals: ptcp
-FUN_00e32c80::FUN_00e32c80(void* info, void* arg1, void* arg2) : E32C80Base(info)
+hkaSplineCompressedAnimation_View::hkaSplineCompressedAnimation_View(void* info, void* arg1, void* arg2) : E32C80Base(info)
 {
     init(info, arg1, arg2);
 }
@@ -306,24 +307,25 @@ struct Struct28
     char data[28];
 };
 
-struct FUN_00e32cf0_Class
+struct DestroyPerTrackCompressionParams_Class
 {
     hkArray<Struct28> arr1;
     hkArray<int> arr2;
     hkArray<int> arr3;
 
-    ~FUN_00e32cf0_Class() throw();
+    ~DestroyPerTrackCompressionParams_Class() throw();
 };
 
 // Destructor for a container holding three hkArray members; the arrays are destroyed by their own destructors.
 // @fnv 0x00e32cf0
+// src: GUESS 0x00e32cf0 (confidence: low)
 // pdb: hkaSplineCompressedAnimation::PerTrackCompressionParams::~PerTrackCompressionParams | hkaSplineCompressedAnimationCtor.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkaSplineCompressedAnimation::readAlignQuaternion
-FUN_00e32cf0_Class::~FUN_00e32cf0_Class() throw()
+DestroyPerTrackCompressionParams_Class::~DestroyPerTrackCompressionParams_Class() throw()
 {}
 
-void __cdecl Object_UpdateFields_00e31740(unsigned char a, unsigned int b, char** pp);
-void __cdecl Object_UpdateFields_00e31780(unsigned char a, unsigned int b, char** pp);
+void __cdecl DecodeScalarSplineBlock(unsigned char a, unsigned int b, char** pp);
+void __cdecl DecodeKnotsAndAlignCursor(unsigned char a, unsigned int b, char** pp);
 
 union e319Rec
 {
@@ -366,7 +368,7 @@ struct e319Cls
 };
 
 // @fnv 0x00e31900
-// src: HAVOK_LIB 0x00e31900
+// src: XBOX_RETAIL_PDB 0x00e31900
 // pdb: hkaSplineCompressedAnimation::handleEndian | hkaSplineCompressedAnimationCtor.obj | retail, upstream name already matches, high
 // pdb locals: data, rotq, scaq, posq, fltq, fltm
 void e319Cls::hkaSplineCompressedAnimation_handleEndian()
@@ -381,14 +383,14 @@ void e319Cls::hkaSplineCompressedAnimation_handleEndian()
         {
             e319Rec rec;
             rec.raw = *pSrc++;
-            Object_UpdateFields_00e31740(*pSrc++, rec.f.lo, &p);
-            Object_UpdateFields_00e31780(*pSrc++, rec.f.mid, &p);
-            Object_UpdateFields_00e31740(*pSrc++, rec.f.hi, &p);
+            DecodeScalarSplineBlock(*pSrc++, rec.f.lo, &p);
+            DecodeKnotsAndAlignCursor(*pSrc++, rec.f.mid, &p);
+            DecodeScalarSplineBlock(*pSrc++, rec.f.hi, &p);
         }
         for (int iTail = 0; iTail < m_14; iTail++)
         {
             unsigned char ucTail = *pSrc++;
-            Object_UpdateFields_00e31740((unsigned char)(ucTail & 0xf9), (ucTail >> 1) & 3, &p);
+            DecodeScalarSplineBlock((unsigned char)(ucTail & 0xf9), (ucTail >> 1) & 3, &p);
         }
     }
 }
@@ -477,23 +479,24 @@ struct BaseL
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     int unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40;
 };
-struct FUN_00e32af0 : BaseL
+struct hkaSplineCompressedAnimation : BaseL
 {
     ArrLLocalForm<int> m_arr44;
     ArrLLocalForm<int> m_arr50;
     ArrLLocalForm<int> m_arr5c;
     ArrLLocalForm<int> m_arr68;
     ArrLLocalForm<int> m_arr74;
-    FUN_00e32af0(SrcL* src, const Elem28L* elem, void* arg3) throw();
+    hkaSplineCompressedAnimation(SrcL* src, const Elem28L* elem, void* arg3) throw();
     void InitL(SrcL* src, LocalArraysL* arrays, void* arg3) throw();
 };
 
 // Builds temporary arrays from src counts and elem, zero-fills them, then calls InitL to initialize the object.
 // @fnv 0x00e32af0
+// src: GUESS 0x00e32af0 (confidence: medium)
 // pdb: hkaSplineCompressedAnimation::hkaSplineCompressedAnimation | hkaSplineCompressedAnimationCtor.obj | retail, object-file run extension, low
 // pdb params: raw, trackParams, animationParams
 // pdb locals: ptcp
-FUN_00e32af0::FUN_00e32af0(SrcL* pSource, const Elem28L* elem, void* arg3) throw() : BaseL(pSource)
+hkaSplineCompressedAnimation::hkaSplineCompressedAnimation(SrcL* pSource, const Elem28L* elem, void* arg3) throw() : BaseL(pSource)
 {
     LocalArraysL arrays;
     arrays.m_pElements.pushBack(*elem);
@@ -584,7 +587,7 @@ void AnimationCompressor::WriteCompressedAnimation(unsigned char mask, int quant
     }
 }
 
-namespace fnv_00e31800 {
+namespace fnv_writeZeros {
 struct Buf
 {
     char* m_data;
@@ -596,9 +599,9 @@ extern "C" void _ReadWriteBarrier(void);
 
 void __cdecl ResizeAudioStream(void* mem, Buf* array, int sizeElem);
 
-// Appends count zero bytes to buf, calling FUN_00c90940 when its length equals the masked capacity.
+// Appends count zero bytes to buf, calling reserveMore when its length equals the masked capacity.
 // @fnv 0x00e31800
-// src: HAVOK_LIB 0x00e31800
+// src: XBOX_RETAIL_PDB 0x00e31800
 // pdb: hkaSplineCompressedAnimation::writeZeros | hkaSplineCompressedAnimationCtor.obj | retail, upstream name already matches, high
 // pdb params: n, data
 void __cdecl hkaSplineCompressedAnimation_writeZeros(int n, Buf* data)
@@ -619,9 +622,9 @@ void __cdecl hkaSplineCompressedAnimation_writeZeros(int n, Buf* data)
         } while (--n);
     }
 }
-}  // namespace fnv_00e31800
+}  // namespace fnv_writeZeros
 
-namespace fnv_00e31850 {
+namespace fnv_writeAlign {
 #include <string.h>
 
 struct BufferInfo
@@ -633,7 +636,7 @@ struct BufferInfo
 extern void __cdecl ResizeAudioStream(void*, BufferInfo*, int);
 // Appends zero bytes until no bits selected by alignment minus one remain set in the buffer length.
 // @fnv 0x00e31850
-// src: HAVOK_LIB 0x00e31850
+// src: XBOX_RETAIL_PDB 0x00e31850
 // pdb: hkaSplineCompressedAnimation::writeAlign | hkaSplineCompressedAnimationCtor.obj | retail, upstream name already matches, high
 // pdb params: align, data
 void __cdecl hkaSplineCompressedAnimation_writeAlign(unsigned int align, BufferInfo* buffer)
@@ -648,28 +651,28 @@ void __cdecl hkaSplineCompressedAnimation_writeAlign(unsigned int align, BufferI
         ++buffer->length;
     }
 }
-}  // namespace fnv_00e31850
+}  // namespace fnv_writeAlign
 
-namespace fnv_00e318a0 {
-extern unsigned int DAT_010eb3e8[];
+namespace fnv_writeAlignQuaternion {
+extern unsigned int kQuaternionAlignMaskTable[];
 
-struct FUN_00e318a0_buf
+struct hkaSplineCompressedAnimation_buf
 {
     char* m_pData;
     unsigned int m_uLength;
     unsigned int m_uCapacityFlags;
 };
 
-extern void __cdecl ResizeAudioStream(void* mem, FUN_00e318a0_buf* array, int sizeElem);
+extern void __cdecl ResizeAudioStream(void* mem, hkaSplineCompressedAnimation_buf* array, int sizeElem);
 
 // @fnv 0x00e318a0
-// src: HAVOK_LIB 0x00e318a0
+// src: XBOX_RETAIL_PDB 0x00e318a0
 // pdb: hkaSplineCompressedAnimation::writeAlignQuaternion | hkaSplineCompressedAnimationCtor.obj | retail, upstream name already matches, high
 // pdb params: type, data
 // pdb locals: assertBuf, ostr
-void __cdecl hkaSplineCompressedAnimation_writeAlignQuaternion(unsigned int type, FUN_00e318a0_buf* data)
+void __cdecl hkaSplineCompressedAnimation_writeAlignQuaternion(unsigned int type, hkaSplineCompressedAnimation_buf* data)
 {
-    unsigned int mask = DAT_010eb3e8[type];
+    unsigned int mask = kQuaternionAlignMaskTable[type];
     if ((data->m_uLength & mask) != 0)
     {
         do
@@ -683,8 +686,8 @@ void __cdecl hkaSplineCompressedAnimation_writeAlignQuaternion(unsigned int type
             char* p = (char*)((unsigned int)*pp + data->m_uLength);
             *p = 0;
             data->m_uLength++;
-            mask = *(volatile unsigned int*)&DAT_010eb3e8[type];
+            mask = *(volatile unsigned int*)&kQuaternionAlignMaskTable[type];
         } while ((data->m_uLength & mask) != 0);
     }
 }
-}  // namespace fnv_00e318a0
+}  // namespace fnv_writeAlignQuaternion

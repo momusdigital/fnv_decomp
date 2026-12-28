@@ -44,7 +44,7 @@ struct CNTOChunkData
     void TwoValues_Endian();
 };
 
-extern "C" ContainerItemExtraOwner* DAT_011c9348;
+extern "C" ContainerItemExtraOwner* g_pLoadingContainerItem;
 
 int __cdecl Warning(const char*, ...);
 

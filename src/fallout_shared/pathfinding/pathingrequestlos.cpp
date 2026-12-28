@@ -11,6 +11,7 @@
 extern void* g_PathingRequestLOS_vtable;
 
 // @fnv 0x004b1480
+// src: XBOX_RETAIL_PDB 0x004b1480
 // pdb: ClampAngle | GlobalFunc.obj | retail, call graph (shared callers), high
 // pdb params: afAngle
 float WrapAngle(float afAngle)
@@ -22,21 +23,22 @@ float WrapAngle(float afAngle)
     return afAngle;
 }
 
-struct C006e39d0
+struct BSSimpleArrayRefCounted_PathingAvoidNode_1024
 {
-    void FUN_006e39d0();
+    void BSSimpleArrayRefCounted_PathingAvoidNode_1024_View();
 };
 void __cdecl _delete(void*, unsigned int);
-struct S006e3a50
+struct BSSimpleArray_PathingAvoidNode_1024
 {
-    void* FUN_006e3a50(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_006e39d0 on this, deletes this with size 24 when flags has bit 0 set, and returns this.
+// Calls BSSimpleArrayRefCounted_PathingAvoidNode_1024_View on this, deletes this with size 24 when flags has bit 0 set, and returns this.
 // @fnv 0x006e3a50
+// src: EXE 0x006e3a50
 // pdb: BSSimpleArrayRefCounted<PathingAvoidNode,1024>::`scalar deleting destructor' | PathingRequest.obj | debug, vtable slot, medium
-void* S006e3a50::FUN_006e3a50(unsigned int flags)
+void* BSSimpleArray_PathingAvoidNode_1024::ScalarDeletingDestructor(unsigned int flags)
 {
-    reinterpret_cast<C006e39d0*>(this)->FUN_006e39d0();
+    reinterpret_cast<BSSimpleArrayRefCounted_PathingAvoidNode_1024*>(this)->BSSimpleArrayRefCounted_PathingAvoidNode_1024_View();
     if (flags & 1)
         _delete(this, 24);
     return this;
@@ -53,6 +55,7 @@ void* PathingRequestLOS::DestroyAndFree(unsigned int flags)
 }
 
 // @fnv 0x006e5c00
+// src: XBOX_RETAIL_PDB 0x006e5c00
 // pdb: PathingRequestLOS::LoadGame | PathingRequestLOS.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: isaveGameCount, i, ignoreLoc
@@ -83,6 +86,7 @@ void PathingRequestLOS::SetSearchCenter(NiPoint3 v, float w)
 }
 
 // @fnv 0x006e5a80
+// src: XBOX_RETAIL_PDB 0x006e5a80
 // pdb: PathingRequestLOS::CopyTo | PathingRequestLOS.obj | retail, upstream name already matches, high
 // pdb params: apDest
 // pdb locals: pdest
@@ -97,6 +101,7 @@ void PathingRequestLOS::CopyTo(PathingRequest* apDest)
 }
 
 // @fnv 0x006e5b20
+// src: XBOX_RETAIL_PDB 0x006e5b20
 // pdb: PathingRequestLOS::SaveGame | PathingRequestLOS.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 // pdb locals: isaveGameCount, i, ignoreLoc
@@ -125,25 +130,28 @@ void PathingRequestLOS::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     apSaveGameBuffer->SaveData(&m_d4, 4, 0);
 }
 
-extern float g_fFUN006e57e0_c4;
+extern float PathingRequestLOS_Construct_c4;
 
 // @fnv 0x006e57e0
+// src: XBOX_DEBUG_PDB 0x006e57e0
 // pdb: PathingRequestLOS::PathingRequestLOS | PathingRequestLOS.obj | debug, call graph, medium
 PathingRequestLOS::PathingRequestLOS()
     : PathingRequest(),
       m_b0(((*reinterpret_cast<void**>(this) = &g_PathingRequestLOS_vtable), 0)),
       m_b4(), m_c8()
 {
-    m_c4 = g_fFUN006e57e0_c4;
+    m_c4 = PathingRequestLOS_Construct_c4;
     m_d4 = 0.0f;
 }
 
 // @fnv 0x006e58d0
+// src: XBOX_RETAIL_PDB 0x006e58d0
 // pdb: PathingRequestLOS::~PathingRequestLOS | PathingRequestLOS.obj | retail, upstream name already matches, high
 PathingRequestLOS::~PathingRequestLOS()
 {}
 
 // @fnv 0x006e5940
+// src: XBOX_RETAIL_PDB 0x006e5940
 // pdb: PathingRequestLOS::PathingRequestLOS | PathingRequestLOS.obj | retail, object-file run extension, high
 PathingRequestLOS::PathingRequestLOS(const PathingRequestLOS& aRequest)
     : PathingRequest(const_cast<PathingRequestLOS*>(&aRequest)),

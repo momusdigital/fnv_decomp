@@ -9,17 +9,17 @@
 class NavMeshTriangle
 {
   public:
-    unsigned short GetVert_005582d0(int index);               // 0x005582d0 Vertices[index] (folded ushort-array getter)
+    unsigned short GetVertex(int index);               // 0x005582d0 Vertices[index] (folded ushort-array getter)
     bool IsEdgeFlagSet(int edge);                          // 0x0068f1d0 m_uiTriangleFlags & (1 << edge)
     unsigned char IsEdgeConnected(int edge);                  // 0x0068f200 Triangles[edge] != 0xFFFF
-    unsigned short GetEdgeExtraInfo_0068f2c0(int edge);                 // 0x0068f2c0 Triangles[edge]
+    unsigned short GetNeighbor(int edge);                 // 0x0068f2c0 Triangles[edge]
     bool HasFlags();                                       // 0x00690770 m_uiTriangleFlags & 0x0FBE0000 (cover bits)
     void ClearFlag(int edge);                              // 0x00690790 clear bit edge, Triangles[edge] = 0xFFFF
     void SetArrayValue(int edge, unsigned short value);    // 0x006907d0 ClearFlag(edge), Triangles[edge] = value
     void SetEdge(int edge, unsigned short value);          // 0x006907d0 (same function)
     bool GetFlag(int flag);                                // 0x00691140 m_uiTriangleFlags & flag
-    bool FUN_00691140(unsigned int flag);                  // 0x00691140 (same function)
-    void SetFlag_00691570(unsigned int flag);                  // 0x00691570 m_uiTriangleFlags |= flag
+    bool GetFlag_00691140(unsigned int flag);                  // 0x00691140 (same function)
+    void SetFlagB(unsigned int flag);                  // 0x00691570 m_uiTriangleFlags |= flag
     bool HasFlag40();                                      // 0x00693b70 m_uiTriangleFlags & 0x40
     bool IsNoLargeCreature();                                   // 0x00693b90 GetFlag(0x10)
     unsigned short GetBits13To15();                        // 0x00699790 (m_uiTriangleFlags & 0xE000) >> 13

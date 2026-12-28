@@ -6,7 +6,7 @@
 #include "../../../include/MemoryManager.h"
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-struct FUN_00b02310_shell
+struct BSWin32TaskletManager_CloseTaskGroupData_Class
 {
     bool BSWin32TaskletManager_CloseTaskGroupData(unsigned char* param);
 };
@@ -15,7 +15,7 @@ struct DelObj
     virtual ~DelObj()
     {}
 };
-struct FUN_00b02360_shell
+struct DeleteIfNotNull_Class
 {
     void DeleteIfNotNull(DelObj* p);
 };
@@ -23,52 +23,52 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
                                                                              unsigned long dwMilliseconds);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* lpAddend);
 extern "C" __declspec(dllimport) void __stdcall ExitThread(unsigned long dwExitCode);
-struct Inner_00b023b0
+struct WaitAndExitThread_Inner
 {
     long cnt;
     void* h;
 };
-struct Outer_00b023b0
+struct WaitAndExitThread_Outer
 {
     char pad[8];
-    Inner_00b023b0 inner;
+    WaitAndExitThread_Inner inner;
     void ResumeAllThreads();
 };
-void __stdcall WaitAndExitThread(Outer_00b023b0* p);
+void __stdcall WaitAndExitThread(WaitAndExitThread_Outer* p);
 extern "C" __declspec(dllimport) void __stdcall ExitThread(unsigned long);
-struct Unk00b023f0
+struct BSTaskletManager_Unk
 {
     void CallVfn1OnAllEntries();
     void BSWin32TaskletManager_ProcessQueue();
     void CallVirtualOnAllEntries();
 };
-void __stdcall BSWin32TaskletManager_ThreadProc(Unk00b023f0* p);
+void __stdcall BSWin32TaskletManager_ThreadProc(BSTaskletManager_Unk* p);
 extern "C" __declspec(dllimport) unsigned long __stdcall ResumeThread(void*);
-struct FUN_00b02420_Data
+struct ResumeAllThreads_Data
 {
     unsigned char pad[0x1C];
     unsigned int cnt;
     void* h[1];
     void ResumeAllThreads();
 };
-struct FUN_00b02600_shell
+struct ContainsValue_Class
 {
     bool ContainsValue(int);
 };
 extern MemoryManager g_memoryManager;
-struct S00b02640
+struct BSTaskletManager
 {
     void DestroyAndFreeLibraries();
-    void* FUN_00b02640(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-struct FUN_00b02130_shell
+struct QueueItem_Class
 {
     bool QueueItem(void* p);
 };
 extern "C" __declspec(dllimport) void __stdcall ReleaseSemaphore(void* hSemaphore, long cReleaseCount,
                                                                  long* lPreviousCount);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* lpAddend);
-struct FUN_00b020a0_shell
+struct BSWin32TaskletManager_OpenTaskGroupData_Class
 {
     char BSWin32TaskletManager_OpenTaskGroupData(void* p);
 };
@@ -77,12 +77,12 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForMultipleObjects(
                                                                                 int bWaitAll,
                                                                                 unsigned long dwMilliseconds);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
-struct FUN_00b01f50_shell
+struct BSWin32TaskletManager_ShutdownAllTasks_Class
 {
     void BSWin32TaskletManager_ShutdownAllTasks();
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
-struct Lock_00b02220
+struct TryStartTask_Lock
 {
     int m_debugInfo;
     int m_lLockCount;
@@ -91,38 +91,38 @@ struct Lock_00b02220
     void* m_lockSemaphore;
     unsigned int m_spinCount;
 };
-struct FUN_00b02220_Owner
+struct TryStartTask_Owner
 {
     int u000;
     int u004;
     int u008;
     int u00C;
     int u010;
-    Lock_00b02220 m_kLock;
+    TryStartTask_Lock m_kLock;
     bool m_bEnableState;
     bool m_bPending;
     short u02E;
     int u030;
     int m_iArrayLength;
 };
-struct FUN_00b02220_Task
+struct TryStartTask_Task
 {
     int unk00;
     bool m_bDone;
     char u005;
     short u006;
-    FUN_00b02220_Owner* m_pkOwnerManager;
+    TryStartTask_Owner* m_pkOwnerManager;
     int unk0C;
     long m_lBusy;
 };
-struct FUN_00b02220_Class : FUN_00b02130_shell
+struct TryStartTask_Class : QueueItem_Class
 {
     bool TryStartTask(void* pOwner, void* pTask, bool bClearPending);
 };
 
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 
-struct Spawned_b02010
+struct BSWin32TaskletManager_CreateTaskGroupData_Spawned
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -139,26 +139,26 @@ struct Spawned_b02010
     unsigned int unk30;
     unsigned int unk34;
     unsigned int unk38;
-    Spawned_b02010();
+    BSWin32TaskletManager_CreateTaskGroupData_Spawned();
     static void* operator new(unsigned int size)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(size);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
     }
     static void operator delete(void*)
     {}
 };
 
-struct Owner_b02010
+struct BSWin32TaskletManager_CreateTaskGroupData_Owner
 {
     unsigned int unk00;
-    bool BSWin32TaskletManager_CreateTaskGroupData(Spawned_b02010** out);
+    bool BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager_CreateTaskGroupData_Spawned** out);
 };
 
 // @fnv 0x00b02010
 // src: COMMUNITY 0x00b02010
-bool Owner_b02010::BSWin32TaskletManager_CreateTaskGroupData(Spawned_b02010** out)
+bool BSWin32TaskletManager_CreateTaskGroupData_Owner::BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager_CreateTaskGroupData_Spawned** out)
 {
-    Spawned_b02010* v = new Spawned_b02010;
+    BSWin32TaskletManager_CreateTaskGroupData_Spawned* v = new BSWin32TaskletManager_CreateTaskGroupData_Spawned;
     *out = v;
     return v != 0;
 }

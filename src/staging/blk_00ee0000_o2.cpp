@@ -4,36 +4,38 @@
 
 #include "../../include/layout_support.h"
 
-extern "C" void __cdecl _Call_a5d3a0();
-extern int DAT_011011ec;
+extern "C" void __cdecl NiObject_Call();
+extern int NiShaderDeclaration_vtable;
 
-struct FUN_00ee88b0
+struct ConstructNiShaderDeclaration_Class
 {
     int m_vftable;
-    FUN_00ee88b0();
+    ConstructNiShaderDeclaration_Class();
 };
 
 // @fnv 0x00ee88b0
-FUN_00ee88b0::FUN_00ee88b0()
+// src: GUESS 0x00ee88b0 (confidence: high)
+ConstructNiShaderDeclaration_Class::ConstructNiShaderDeclaration_Class()
 {
-    _Call_a5d3a0();
-    m_vftable = (int)&DAT_011011ec;
+    NiObject_Call();
+    m_vftable = (int)&NiShaderDeclaration_vtable;
 }
 
 extern const char* _EmptyFS;
-struct FUN_00ee8a10
+struct CopyConstructRefString_Class
 {
     const char* m_pString;
     unsigned int m_uiCharacterCount;
     unsigned int m_uiMaxLength;
     unsigned int m_uiValue1;
     unsigned int m_uiRefCount;
-    FUN_00ee8a10(const FUN_00ee8a10& src);
+    CopyConstructRefString_Class(const CopyConstructRefString_Class& src);
 };
 
 // Copy constructor: shares src's string buffer with interlocked refcount increment/decrement and copies the remaining fields.
 // @fnv 0x00ee8a10
-FUN_00ee8a10::FUN_00ee8a10(const FUN_00ee8a10& src)
+// src: GUESS 0x00ee8a10 (confidence: high)
+CopyConstructRefString_Class::CopyConstructRefString_Class(const CopyConstructRefString_Class& src)
 {
     const char* newStr = src.m_pString;
     if (m_pString != newStr)
@@ -50,14 +52,14 @@ FUN_00ee8a10::FUN_00ee8a10(const FUN_00ee8a10& src)
     m_uiRefCount = src.m_uiRefCount;
 }
 
-namespace fnv_00eea710 {
+namespace fnv_AssignRefCounted {
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
 extern "C++" void* _EmptyFS __asm__("__EmptyFS");
 #else
 extern "C" void* _EmptyFS;
 #endif
 
-struct FUN_00eea710_class
+struct AssignRefCounted_Class
 {
     void* m_vftable;
     void* m_field_04;
@@ -74,7 +76,7 @@ struct FUN_00eea710_class
 // pdb: NiLookAtInterpolator::ResolveDependencies | NiLookAtInterpolator.obj | debug, object-file run extension, low
 // pdb params: pkPalette
 // pdb locals: pkTarget
-void FUN_00eea710_class::AssignRefCounted(void** apSource)
+void AssignRefCounted_Class::AssignRefCounted(void** apSource)
 {
     void* src = *apSource;
     if (m_field_18 != src)
@@ -86,20 +88,21 @@ void FUN_00eea710_class::AssignRefCounted(void** apSource)
         m_field_18 = src;
     }
 }
-}  // namespace fnv_00eea710
+}  // namespace fnv_AssignRefCounted
 
-struct FUN_00ee89f0
+struct ConstructEmptyRefString_Class
 {
     const char* m_pString;
     unsigned int m_uiCharacterCount;
     unsigned int m_uiMaxLength;
     unsigned int m_uiValue1;
     unsigned int m_uiRefCount;
-    FUN_00ee89f0();
+    ConstructEmptyRefString_Class();
 };
 
 // @fnv 0x00ee89f0
-FUN_00ee89f0::FUN_00ee89f0()
+// src: GUESS 0x00ee89f0 (confidence: medium)
+ConstructEmptyRefString_Class::ConstructEmptyRefString_Class()
 {
     m_pString = _EmptyFS;
     m_uiCharacterCount = 0;
@@ -108,20 +111,20 @@ FUN_00ee89f0::FUN_00ee89f0()
     m_uiRefCount = 0;
 }
 
-struct FUN_00eea650_stand_in
+struct AssignReferencedString_stand_in
 {
     void* m_vftable;
     unsigned int m_uiUnknown1;
     unsigned int m_uiUnknown2;
     const char* m_pString;
 
-    void AssignReferencedString_00eea650(const FUN_00ee8a10& src);
+    void AssignReferencedString(const CopyConstructRefString_Class& src);
 };
 
 // Copies the source string pointer, incrementing its refcount and decrementing the old string's refcount when they differ.
 // @fnv 0x00eea650
 // src: GUESS 0x00eea650 (confidence: high)
-void FUN_00eea650_stand_in::AssignReferencedString_00eea650(const FUN_00ee8a10& aSource)
+void AssignReferencedString_stand_in::AssignReferencedString(const CopyConstructRefString_Class& aSource)
 {
     const char* pcSourceString = aSource.m_pString;
     if (m_pString != pcSourceString)
@@ -145,7 +148,7 @@ int __stdcall gethostname_0(char* name, int namelen)
     return gethostname(name, namelen);
 }
 
-// FUN_00ee6d92: 6-byte 'jmp [IAT]' forwarder to WSOCK32 ordinal 13 (listen, stdcall, 2 args).
+// listen_0: 6-byte 'jmp [IAT]' forwarder to WSOCK32 ordinal 13 (listen, stdcall, 2 args).
 extern "C" __declspec(dllimport) int __stdcall listen(unsigned int s, int backlog);
 
 // @fnv 0x00ee6d92
@@ -155,7 +158,7 @@ int __stdcall listen_0(unsigned int s, int backlog)
     return listen(s, backlog);
 }
 
-// FUN_00ee6d98: 6-byte 'jmp [IAT]' forwarder to WSOCK32 ordinal 2 (bind, stdcall, 3 args).
+// bind_0: 6-byte 'jmp [IAT]' forwarder to WSOCK32 ordinal 2 (bind, stdcall, 3 args).
 extern "C" __declspec(dllimport) int __stdcall bind(unsigned int s, const void* name, int namelen);
 
 // @fnv 0x00ee6d98
@@ -177,7 +180,7 @@ char* __stdcall inet_ntoa_0(unsigned int addr)
     return inet_ntoa(addr);
 }
 
-// FUN_00ee6daa — import forwarding stub: a tail jump through the ws2_32
+// ntohs_0 — import forwarding stub: a tail jump through the ws2_32
 // import table slot to ntohs. The wrapper's own argument is already in the
 // callee's argument position, so with matching __stdcall cleanup the /O2
 // tail call compiles to a single `jmp dword ptr [__imp__ntohs@4]` (6 bytes).
@@ -193,7 +196,7 @@ unsigned short __stdcall ntohs_0(unsigned short netshort)
     return ntohs(netshort);
 }
 
-// FUN_00ee6db0: 6-byte 'jmp [IAT]' forwarder to WSOCK32 ordinal 1 (accept, stdcall, 3 args).
+// accept_0: 6-byte 'jmp [IAT]' forwarder to WSOCK32 ordinal 1 (accept, stdcall, 3 args).
 extern "C" __declspec(dllimport) unsigned int __stdcall accept(unsigned int s, void* addr, int* addrlen);
 
 // @fnv 0x00ee6db0
@@ -205,23 +208,23 @@ int __stdcall accept_0(unsigned int s, void* addr, int* addrlen)
 
 extern "C" int __cdecl __WSAFDIsSet(unsigned long, void*);
 
-extern void(__cdecl* const FUN_00DF3880)();
+extern void(__cdecl* const CallVoidRoutine)();
 
 // @fnv 0x00ee6db6
 // src: COMMUNITY 0x00ee6db6
 void __cdecl _WSAFDIsSet_0()
 {
 
-    FUN_00DF3880();
+    CallVoidRoutine();
 }
 
-extern "C" void(__cdecl* DAT_00fdf37c)();
+extern "C" void(__cdecl* g_pfnSelect)();
 
 // @fnv 0x00ee6dbc
 // src: COMMUNITY 0x00ee6dbc
 void __cdecl select_0()
 {
-    DAT_00fdf37c();
+    g_pfnSelect();
 }
 
 extern "C" __declspec(dllimport) void __cdecl ImportedFunction();
@@ -260,22 +263,22 @@ extern "C" PFN_D3DXMatrixInverse __imp__D3DXMatrixInverse;
 
 // @fnv 0x00ee6dda
 // src: COMMUNITY 0x00ee6dda
-void __cdecl D3DXMatrixInverse_00ee6dda()
+void __cdecl Invert_00ee6dda()
 {
     __imp__D3DXMatrixInverse();
 }
 
-// FUN_00ee6de0: 6-byte 'jmp [IAT]' forwarder to d3dx9_38 D3DXMatrixMultiply (stdcall, 3 args).
+// Multiply: 6-byte 'jmp [IAT]' forwarder to d3dx9_38 D3DXMatrixMultiply (stdcall, 3 args).
 extern "C" __declspec(dllimport) void* __stdcall D3DXMatrixMultiply(void* pOut, const void* pM1, const void* pM2);
 
 // @fnv 0x00ee6de0
 // src: COMMUNITY 0x00ee6de0
-void* __stdcall D3DXMatrixMultiply_00ee6de0(void* pOut, const void* pM1, const void* pM2)
+void* __stdcall Multiply_00ee6de0(void* pOut, const void* pM1, const void* pM2)
 {
     return D3DXMatrixMultiply(pOut, pM1, pM2);
 }
 
-// FUN_00ee6de6: 6-byte jmp [IAT] stub forwarding to stdcall d3dx9_38 D3DXLoadSurfaceFromSurface (8 stack args).
+// D3DXLoadSurfaceFromSurface: 6-byte jmp [IAT] stub forwarding to stdcall d3dx9_38 D3DXLoadSurfaceFromSurface (8 stack args).
 extern "C" __declspec(dllimport) int __stdcall D3DXLoadSurfaceFromSurface(void* pDestSurface, const void* pDestPalette,
                                                                           const void* pDestRect, void* pSrcSurface,
                                                                           const void* pSrcPalette, const void* pSrcRect,
@@ -290,7 +293,7 @@ int __stdcall D3DXLoadSurfaceFromSurface_00ee6de6(void* pDestSurface, const void
                                       ColorKey);
 }
 
-// FUN_00ee6dec: 6-byte jmp [IAT] stub forwarding to stdcall d3dx9_38 D3DXVec3Normalize.
+// D3DXVec3Normalize: 6-byte jmp [IAT] stub forwarding to stdcall d3dx9_38 D3DXVec3Normalize.
 extern "C" __declspec(dllimport) void* __stdcall D3DXVec3Normalize(void* pOut, const void* pV);
 
 // @fnv 0x00ee6dec
@@ -309,17 +312,17 @@ extern FNVImportEntry g_D3DXVec3TransformNormal;
 
 // @fnv 0x00ee6df2
 // src: COMMUNITY 0x00ee6df2
-void D3DXVec3TransformNormal_00ee6df2(void)
+void D3DXVec3TransformCoord_00ee6df2(void)
 {
     g_D3DXVec3TransformNormal();
 }
 
-// FUN_00ee6df8: 6-byte jmp [IAT] stub forwarding to stdcall d3dx9_38 D3DXVec3TransformCoord.
+// BSTransformCoord: 6-byte jmp [IAT] stub forwarding to stdcall d3dx9_38 D3DXVec3TransformCoord.
 extern "C" __declspec(dllimport) void* __stdcall D3DXVec3TransformCoord(void* pOut, const void* pV, const void* pM);
 
 // @fnv 0x00ee6df8
 // src: COMMUNITY 0x00ee6df8
-void* __stdcall D3DXVec3TransformCoord_00ee6df8(void* pOut, const void* pV, const void* pM)
+void* __stdcall BSTransformCoord_00ee6df8(void* pOut, const void* pV, const void* pM)
 {
     return D3DXVec3TransformCoord(pOut, pV, pM);
 }
@@ -337,7 +340,7 @@ D3DXMATRIX* __stdcall D3DXMatrixMultiplyTranspose_00ee6dfe(D3DXMATRIX* output, c
     return D3DXMatrixMultiplyTranspose(output, first, second);
 }
 
-// FUN_00ee6e04: 6-byte jmp [IAT] stub forwarding to stdcall d3dx9_38 D3DXMatrixRotationYawPitchRoll (4 args).
+// D3DXMatrixRotationYawPitchRoll: 6-byte jmp [IAT] stub forwarding to stdcall d3dx9_38 D3DXMatrixRotationYawPitchRoll (4 args).
 extern "C" __declspec(dllimport) void* __stdcall D3DXMatrixRotationYawPitchRoll(void* pOut, unsigned int Yaw,
                                                                                 unsigned int Pitch, unsigned int Roll);
 
@@ -358,7 +361,7 @@ long __stdcall DirectInput8Create_0(void* hinst, unsigned long dwVersion, const 
     return DirectInput8Create(hinst, dwVersion, riidltf, ppvOut, punkOuter);
 }
 
-// FUN_00ee81e0: forwards to DSOUND ordinal 11 (DirectSoundCreate8), tail-jumped through the IAT.
+// DirectSoundCreate8: forwards to DSOUND ordinal 11 (DirectSoundCreate8), tail-jumped through the IAT.
 extern "C" __declspec(dllimport) long __stdcall DirectSoundCreate8(const void* pcGuidDevice, void** ppDS8,
                                                                    void* pUnkOuter);
 
@@ -369,7 +372,7 @@ long __stdcall DirectSoundCreate8_00ee81e0(const void* pcGuidDevice, void** ppDS
     return DirectSoundCreate8(pcGuidDevice, ppDS8, pUnkOuter);
 }
 
-// FUN_00ee81e6: forwards to libvorbisfile ov_clear (1 arg, cdecl), tail-jumped through the IAT.
+// ov_clear: forwards to libvorbisfile ov_clear (1 arg, cdecl), tail-jumped through the IAT.
 extern "C" __declspec(dllimport) int __cdecl ov_clear(void* vf);
 
 // @fnv 0x00ee81e6
@@ -379,7 +382,7 @@ int __cdecl ov_clear_00ee81e6(void* vf)
     return ov_clear(vf);
 }
 
-// FUN_00ee81ec: forwards to libvorbisfile ov_pcm_total (2 args, cdecl, 64-bit return), tail-jumped through the IAT.
+// ov_pcm_total: forwards to libvorbisfile ov_pcm_total (2 args, cdecl, 64-bit return), tail-jumped through the IAT.
 extern "C" __declspec(dllimport) __int64 __cdecl ov_pcm_total(void* vf, int i);
 
 // @fnv 0x00ee81ec
@@ -389,7 +392,7 @@ __int64 __cdecl ov_pcm_total_00ee81ec(void* vf, int i)
     return ov_pcm_total(vf, i);
 }
 
-// FUN_00ee81f2: forwards to libvorbisfile ov_seekable (1 arg, cdecl), tail-jumped through the IAT.
+// ov_seekable: forwards to libvorbisfile ov_seekable (1 arg, cdecl), tail-jumped through the IAT.
 extern "C" __declspec(dllimport) int __cdecl ov_seekable(void* vf);
 
 // @fnv 0x00ee81f2
@@ -399,7 +402,7 @@ int __cdecl ov_seekable_00ee81f2(void* vf)
     return ov_seekable(vf);
 }
 
-// FUN_00ee81f8: forwards to libvorbisfile ov_info (2 args, tail-jumped through the IAT).
+// ov_info: forwards to libvorbisfile ov_info (2 args, tail-jumped through the IAT).
 extern "C" __declspec(dllimport) void* __cdecl ov_info(void* vf, int link);
 
 // @fnv 0x00ee81f8
@@ -409,18 +412,18 @@ void* __cdecl ov_info_00ee81f8(void* vf, int link)
     return ov_info(vf, link);
 }
 
-extern "C" void(__cdecl* const FUN_00fdf438)();
+extern "C" void(__cdecl* const g_pfnNoReturnImport)();
 
 // @fnv 0x00ee81fe
 // src: COMMUNITY 0x00ee81fe
-__declspec(noreturn) void __cdecl ov_open_callbacks_00ee81fe()
+__declspec(noreturn) void __cdecl ov_open_callbacks()
 {
     typedef void(__cdecl * noreturn_func_t)();
-    noreturn_func_t func = (noreturn_func_t)FUN_00fdf438;
+    noreturn_func_t func = (noreturn_func_t)g_pfnNoReturnImport;
     func();
 }
 
-// FUN_00ee8204: 6-byte 'jmp [IAT]' forwarder to libvorbisfile ov_read (cdecl, 7 args).
+// ov_read: 6-byte 'jmp [IAT]' forwarder to libvorbisfile ov_read (cdecl, 7 args).
 extern "C" __declspec(dllimport) int __cdecl ov_read(void* vf, char* buffer, int length, int bigendianp, int word,
                                                      int sgned, int* bitstream);
 
@@ -431,15 +434,15 @@ int __cdecl ov_read_00ee8204(void* vf, char* buffer, int length, int bigendianp,
     return ov_read(vf, buffer, length, bigendianp, word, sgned, bitstream);
 }
 
-extern "C" void (*DAT_00fdf398)();
+extern "C" void (*g_pfnKillRumblesImport)();
 
 // @fnv 0x00ee820a
-// src: XBOX_PDB 0x00ee820a
+// src: XBOX_RETAIL_PDB 0x00ee820a
 // pdb: XInputManager::KillRumbles | XInputManager.obj | retail, upstream name already matches, high
 // pdb locals: i
 void __cdecl XInputManager_KillRumbles()
 {
-    DAT_00fdf398();
+    g_pfnKillRumblesImport();
 }
 
 extern "C" __declspec(dllimport) void __stdcall RtlUnwind(void* TargetFrame, void* TargetIp, void* ExceptionRecord,
@@ -452,21 +455,21 @@ void __stdcall RtlUnwind_0(void* TargetFrame, void* TargetIp, void* ExceptionRec
     RtlUnwind(TargetFrame, TargetIp, ExceptionRecord, ReturnValue);
 }
 
-struct FUN_00ee88d0_base
+struct BaseTeardown_base
 {
-    virtual ~FUN_00ee88d0_base();
+    virtual ~BaseTeardown_base();
 };
 
-struct FUN_00ee88d0_cls : FUN_00ee88d0_base
+struct NiShaderDeclaration : BaseTeardown_base
 {
-    virtual ~FUN_00ee88d0_cls();
+    virtual ~NiShaderDeclaration();
 };
 
 // @fnv 0x00ee88d0
-FUN_00ee88d0_cls::~FUN_00ee88d0_cls()
+NiShaderDeclaration::~NiShaderDeclaration()
 {}
 
-class FUN_00eea550_cls
+class NiMaterialResource_SetSource_Class
 {
   public:
     int unk00;
@@ -484,7 +487,7 @@ class FUN_00eea550_cls
 
 // @fnv 0x00eea550
 // src: COMMUNITY 0x00eea550
-void FUN_00eea550_cls::NiMaterialResource_SetSource(int value)
+void NiMaterialResource_SetSource_Class::NiMaterialResource_SetSource(int value)
 {
     m_20 = value;
 }
@@ -510,7 +513,7 @@ void CpuObject::NiMaterialResource_SetExtraData(int value)
     this->value = value;
 }
 
-namespace fnv_00eea570 {
+namespace fnv_NiMaterialResource_SetObjectType {
 struct CpuObject
 {
     unsigned int unk00;
@@ -532,12 +535,12 @@ void CpuObject::NiMaterialResource_SetObjectType(int value)
 {
     this->value = value;
 }
-}  // namespace fnv_00eea570
+}  // namespace fnv_NiMaterialResource_SetObjectType
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern const char* _EmptyFS;
-extern volatile long DAT_011f4400;
-extern unsigned int UNK_0101dce4;
+extern volatile long ms_lObjectCount_011f4400;
+extern unsigned int vftable_NiRefObject;
 
 struct FixedStringOwner
 {
@@ -567,8 +570,8 @@ void FixedStringOwner::ReleaseStrings()
     if (m_firstString != _EmptyFS)
         InterlockedDecrement(reinterpret_cast<volatile long*>(const_cast<char*>(m_firstString) - 8));
 
-    m_vftable = &UNK_0101dce4;
-    InterlockedDecrement(&DAT_011f4400);
+    m_vftable = &vftable_NiRefObject;
+    InterlockedDecrement(&ms_lObjectCount_011f4400);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
@@ -606,7 +609,7 @@ void FixedStringHolder::AssignReferencedString_00eea690(const char** source)
     }
 }
 
-class FUN_00eea4f0_cls
+class NiMaterialResource_GetSemantic_Class
 {
   public:
     int unk00;
@@ -619,12 +622,12 @@ class FUN_00eea4f0_cls
 
 // @fnv 0x00eea4f0
 // src: XBOX_PDB 0x00eea4f0
-int* FUN_00eea4f0_cls::NiMaterialResource_GetSemantic()
+int* NiMaterialResource_GetSemantic_Class::NiMaterialResource_GetSemantic()
 {
     return &unk0C;
 }
 
-struct FUN_00eea500_Holder
+struct NiMaterialResource_GetLabel_Holder
 {
     int unk00;
     int unk04;
@@ -636,23 +639,23 @@ struct FUN_00eea500_Holder
 
 // @fnv 0x00eea500
 // src: XBOX_PDB 0x00eea500
-int* FUN_00eea500_Holder::NiMaterialResource_GetLabel()
+int* NiMaterialResource_GetLabel_Holder::NiMaterialResource_GetLabel()
 {
     return &unk10;
 }
 
-struct FnvCpu_FUN_00eea520_CpuObject
+struct NiMaterialResource_GetDefaultValue_FnvCpu_FUN_CpuObject
 {
     char* NiMaterialResource_GetDefaultValue();
 };
 // @fnv 0x00eea520
 // src: XBOX_PDB 0x00eea520
-char* FnvCpu_FUN_00eea520_CpuObject::NiMaterialResource_GetDefaultValue()
+char* NiMaterialResource_GetDefaultValue_FnvCpu_FUN_CpuObject::NiMaterialResource_GetDefaultValue()
 {
     return reinterpret_cast<char*>(this) + 24;
 }
 
-extern volatile long DAT_011f4400;
+extern volatile long ms_lObjectCount_011f4400;
 extern const char* _EmptyFS;
 struct FixedStringBase
 {
@@ -662,7 +665,7 @@ struct FixedStringBase
 };
 FixedStringBase::FixedStringBase() : m_unknown04(0)
 {
-    InterlockedIncrement(&DAT_011f4400);
+    InterlockedIncrement(&ms_lObjectCount_011f4400);
 }
 struct StringValue
 {
@@ -678,16 +681,17 @@ struct MemberCount
     MemberCount() : m_iElementCount(0), m_pRayCursor(0), m_flags(0)
     {}
 };
-struct FUN_00eea580 : FixedStringBase
+struct NiMaterialResource : FixedStringBase
 {
     StringValue m_pHeadNode, m_iSecondInteger, m_third, m_fourth, m_fifth;
     unsigned int m_sState;
     MemberCount m_counts;
-    FUN_00eea580();
+    NiMaterialResource();
     virtual void Release();
 };
 // @fnv 0x00eea580
-FUN_00eea580::FUN_00eea580()
+// src: GUESS 0x00eea580 (confidence: low)
+NiMaterialResource::NiMaterialResource()
 {
     m_sState = 1;
 }
@@ -698,7 +702,7 @@ class ItemEE88
     unsigned short NiMaterialNodeLibrary_GetVersion();
 };
 
-class FUN_00ee8850_C
+class GetTotalValue_Class
 {
   public:
     int unk00;
@@ -714,13 +718,13 @@ class FUN_00ee8850_C
     unsigned int GetTotalValue(int iType);
 };
 
-// Returns a base value from m_usValue0 or m_usValue2 shifted left by 16, plus the sum of FUN_00eea4e0 over all m_ppItems.
+// Returns a base value from m_usValue0 or m_usValue2 shifted left by 16, plus the sum of NiMaterialNodeLibrary_GetVersion over all m_ppItems.
 // @fnv 0x00ee8850
 // pdb: NiFragmentMaterial::GetProgramVersion | NiFragmentMaterial.obj | retail, call graph, low
 // pdb note: debug build links it to NiRenderTargetGroup::`scalar deleting destructor'
 // pdb params: eType
 // pdb locals: uiVersion, ui, pkLib
-unsigned int FUN_00ee8850_C::GetTotalValue(int iType)
+unsigned int GetTotalValue_Class::GetTotalValue(int iType)
 {
     unsigned int uiResult = 0;
     switch (iType)

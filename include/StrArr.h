@@ -15,7 +15,7 @@ public:
     StrArr(unsigned int uiMaxSize, unsigned int uiGrowBy);
 
     void SetSize(unsigned int size);
-    void FUN_00c4c920(unsigned int size);
+    void SetSize_00c4c920(unsigned int size);
     void SetAt(unsigned int index, char*& element);
     void SetAt(unsigned int index, char* const& element);
     void SetAt(unsigned int index, char** element);

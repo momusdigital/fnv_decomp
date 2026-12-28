@@ -5,7 +5,7 @@
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* h, unsigned long ms);
 
 // @fnv 0x00d04380
-// src: XBOX_PDB 0x00d04380
+// src: XBOX_DEBUG_PDB 0x00d04380
 // pdb: hkSemaphore::acquire | hkWin32Semaphore.obj | debug, upstream name already matches, high
 int __fastcall hkSemaphore_acquire(void* h, int)
 {
@@ -13,18 +13,18 @@ int __fastcall hkSemaphore_acquire(void* h, int)
 }
 
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* h, long releaseCount, long* previousCount);
-struct FUN_00d04390
+struct wait_Class
 {
     void* handle;
     unsigned long wait(unsigned long amount);
 };
 // @fnv 0x00d04390
-unsigned long FUN_00d04390::wait(unsigned long amount)
+unsigned long wait_Class::wait(unsigned long amount)
 {
     return (unsigned long)ReleaseSemaphore(*(void**)this, (long)amount, 0);
 }
 
-struct FUN_00d97970_cls
+struct hkKdTree
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -38,14 +38,14 @@ struct FUN_00d97970_cls
     unsigned int m_24;
 
     void InitBase(unsigned int aValue);
-    FUN_00d97970_cls* Init(unsigned int aValue);
+    hkKdTree* Init(unsigned int aValue);
 };
 
 // @fnv 0x00d97970
 // pdb: hkKdTree::hkKdTree | hkKdTree.obj | retail, object-file run extension, low
 // pdb params: prealloc
 // pdb locals: assertBuf, ostr
-FUN_00d97970_cls* FUN_00d97970_cls::Init(unsigned int aValue)
+hkKdTree* hkKdTree::Init(unsigned int aValue)
 {
     volatile unsigned int* pWords = (volatile unsigned int*)this;
     pWords[0] = 0;
@@ -59,32 +59,32 @@ FUN_00d97970_cls* FUN_00d97970_cls::Init(unsigned int aValue)
 }
 
 #include <windows.h>
-struct FUN_00d04350_cls
+struct hkSemaphore
 {
     void* handle;
-    FUN_00d04350_cls* hkSemaphore_ctor(long initialCount, long maxCount);
+    hkSemaphore* hkSemaphore_ctor(long initialCount, long maxCount);
 };
 
 // @fnv 0x00d04350
 // src: XBOX_RETAIL_PDB 0x00d04350
 // pdb: hkSemaphore::hkSemaphore | hkWin32Semaphore.obj | retail, call graph (shared callers), high
 // pdb params: initialCount, maxCount
-FUN_00d04350_cls* FUN_00d04350_cls::hkSemaphore_ctor(long initialCount, long maxCount)
+hkSemaphore* hkSemaphore::hkSemaphore_ctor(long initialCount, long maxCount)
 {
     handle = CreateSemaphoreA(0, initialCount, maxCount, 0);
     return this;
 }
 
-struct FUN_00d04370_cls
+struct CloseSemaphoreHandle_Class
 {
     HANDLE m_hHandle;
 
-    void ForwardCall_00d04370();
+    void CloseSemaphoreHandle();
 };
 
 // @fnv 0x00d04370
-// src: GUESS 0x00d04370 (confidence: low)
-void FUN_00d04370_cls::ForwardCall_00d04370()
+// src: GUESS 0x00d04370 (confidence: high)
+void CloseSemaphoreHandle_Class::CloseSemaphoreHandle()
 {
     CloseHandle(m_hHandle);
 }

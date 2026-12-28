@@ -18,6 +18,7 @@
 struct Context { void hkpWorld_addWorldPostSimulationListener(void* worldListener); };
 // Registers the viewer's post-simulation listener with the world.
 // @fnv 0x00de2950
+// src: XBOX_RETAIL_PDB 0x00de2950
 void hkpPhysicsContextWorldListener::WorldAddedCallback(hkpWorld* world) {
  hkpContactPointViewer* owner = static_cast<hkpContactPointViewer*>(this);
  void* value;
@@ -28,18 +29,19 @@ void hkpPhysicsContextWorldListener::WorldAddedCallback(hkpWorld* world) {
  reinterpret_cast<Context*>(world)->hkpWorld_addWorldPostSimulationListener(value);
 }
 
-struct S_00de2980_World { int ClearValue(hkpWorldPostSimulationListener* p); };
+struct hkpPhysicsContextWorldListener_World { int ClearValue(hkpWorldPostSimulationListener* p); };
 // @fnv 0x00de2980
-// src: GUESS 0x00de2980 (confidence: low)
-void hkpPhysicsContextWorldListener::UpdateFields_00de2980(void* world) throw()
+// src: XBOX_RETAIL_PDB 0x00de2980
+void hkpPhysicsContextWorldListener::worldRemovedCallback(void* world) throw()
 {
-    S_00de2980_World* pWorld = static_cast<S_00de2980_World*>(world);
+    hkpPhysicsContextWorldListener_World* pWorld = static_cast<hkpPhysicsContextWorldListener_World*>(world);
     pWorld->ClearValue(static_cast<hkpWorldPostSimulationListener*>(
         static_cast<hkpContactPointViewer*>(this)));
 }
 
 // Initializes the base with owner, sets the float member to 0.0f and stores userData in the pointer member.
 // @fnv 0x00de29b0
+// src: XBOX_RETAIL_PDB 0x00de29b0
 // pdb: hkpContactPointViewer::hkpContactPointViewer | hkpContactPointViewer.obj | retail, upstream name already matches, high
 // pdb params: contexts, color
 hkpContactPointViewer::hkpContactPointViewer(void* contexts, void* color)
@@ -49,11 +51,11 @@ hkpContactPointViewer::hkpContactPointViewer(void* contexts, void* color)
 
 struct ContactArray { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; void** data; int size; };
 __forceinline hkpWorldPostSimulationListener::~hkpWorldPostSimulationListener() throw() {
-    static_cast<hkpContactPointViewer*>(this)->hkpWorldViewerBase::FUN_00ddcc60();
+    static_cast<hkpContactPointViewer*>(this)->hkpWorldViewerBase::hkpWorldViewerBase_View();
 }
 __forceinline hkpContactPointViewer::~hkpContactPointViewer() throw() {
     for (int i = 0; this->contacts && i < this->contacts->size; ++i)
-        this->hkpPhysicsContextWorldListener::UpdateFields_00de2980(this->contacts->data[i]);
+        this->hkpPhysicsContextWorldListener::worldRemovedCallback(this->contacts->data[i]);
 }
 // @fnv 0x00de2a40
 // src: XBOX_RETAIL_PDB 0x00de2a40
@@ -69,6 +71,7 @@ struct SpawnedSub {
 
 // Iterates the list stored in the process and passes each entry to its callback.
 // @fnv 0x00de2a00
+// src: XBOX_RETAIL_PDB 0x00de2a00
 // pdb: hkpContactPointViewer::init | hkpContactPointViewer.obj | retail, upstream name already matches, high
 void hkpContactPointViewer::ProcessSpawnedList()
 {
@@ -90,18 +93,18 @@ extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 }
 
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 
-struct S_00de2fa0_Array {
+struct hkpContactPointViewer_Array {
     void** m_data;
     int m_iElementCount;
 };
 
-struct S_00de2fa0_Base0 {
+struct hkpContactPointViewer_Base0 {
     virtual void vfn_00() = 0;
     virtual void vfn_04() = 0;
     virtual void vfn_08() = 0;
-    virtual S_00de2fa0_Array* vfn_0c(hkpWorld* a) = 0;
+    virtual hkpContactPointViewer_Array* vfn_0c(hkpWorld* a) = 0;
     int unk04;
     int unk08;
     int unk0c;
@@ -113,17 +116,18 @@ struct S_00de2fa0_Base0 {
     int unk24;
 };
 
-struct S_00de2fa0 : S_00de2fa0_Base0, hkpWorldPostSimulationListener {
+struct hkpContactPointViewer_View : hkpContactPointViewer_Base0, hkpWorldPostSimulationListener {
     virtual void postSimulationCallback(hkpWorld* a);
-    void drawAllContactPointsInIsland_00de2da0(void* island);
+    void hkpContactPointViewer_drawAllContactPointsInIsland(void* island);
 };
 
-// Writes profiler markers to the TLS stream, then iterates the array returned by vfn_0c and calls FUN_00de2da0 on each element.
+// Writes profiler markers to the TLS stream, then iterates the array returned by vfn_0c and calls drawAllContactPointsInIsland on each element.
 // @fnv 0x00de2fa0
+// src: XBOX_RETAIL_PDB 0x00de2fa0
 // pdb: hkpContactPointViewer::postSimulationCallback | hkpContactPointViewer.obj | retail, vtable slot, high
 // pdb params: world
-void S_00de2fa0::postSimulationCallback(hkpWorld* apArg) {
-    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+void hkpContactPointViewer_View::postSimulationCallback(hkpWorld* apArg) {
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* p = stream->m_end.m_storage;
     if (p < stream->m_capacityMinus16.m_storage) {
         *(const char**)p = "TthkpActiveContactPointViewer::postSimulationCallback";
@@ -133,12 +137,12 @@ void S_00de2fa0::postSimulationCallback(hkpWorld* apArg) {
         stream->m_end.m_storage = p + 12;
     }
 
-    S_00de2fa0_Array* arr = vfn_0c(apArg);
+    hkpContactPointViewer_Array* arr = vfn_0c(apArg);
     for (int i = 0; i < arr->m_iElementCount; ++i) {
-        drawAllContactPointsInIsland_00de2da0(arr->m_data[i]);
+        hkpContactPointViewer_drawAllContactPointsInIsland(arr->m_data[i]);
     }
 
-    hkMonitorStream* stream2 = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* stream2 = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* pCursor2 = stream2->m_end.m_storage;
     if (pCursor2 < stream2->m_capacityMinus16.m_storage) {
         *(const char**)pCursor2 = "Et";
@@ -183,13 +187,13 @@ struct HkDisplayConvexObj
     unsigned short m_u04;
     unsigned short unk06;
 
-    HkDisplayConvexObj* FUN_00de1d20(HkArrayPairBlock* a1);
+    HkDisplayConvexObj* hkDisplayConvex(HkArrayPairBlock* a1);
 };
 
 HkAllocHolder* __cdecl hkMemoryRouter_getInstance() throw();
 void __cdecl ResizeAudioStream(HkAllocator* mem, HkArrayRaw* array, int sizeElem);
 
-struct FUN_00de4340_cls
+struct GetOrCreateConvex_Class
 {
     int unk00;
     int unk04;
@@ -203,7 +207,7 @@ struct FUN_00de4340_cls
 // @fnv 0x00de4340
 // pdb: hkpConvexRadiusBuilder::getCurrentRawGeometry | hkpConvexRadiusBuilder.obj | retail, object-file run extension, low
 // pdb params: displayGeometries
-HkDisplayConvexObj* FUN_00de4340_cls::GetOrCreateConvex(HkArrayRaw* a1)
+HkDisplayConvexObj* GetOrCreateConvex_Class::GetOrCreateConvex(HkArrayRaw* a1)
 {
     int zero = 0;
     if (m_pConvex == (HkDisplayConvexObj*)zero)
@@ -227,7 +231,7 @@ HkDisplayConvexObj* FUN_00de4340_cls::GetOrCreateConvex(HkArrayRaw* a1)
         h = hkMemoryRouter_getInstance();
         pMemory = h->m_pAllocator->Alloc(0x60);
         ((HkDisplayConvexObj*)pMemory)->m_u04 = 0x60;
-        m_pConvex = ((HkDisplayConvexObj*)pMemory)->FUN_00de1d20(pPairBlock);
+        m_pConvex = ((HkDisplayConvexObj*)pMemory)->hkDisplayConvex(pPairBlock);
 
         h = hkMemoryRouter_getInstance();
         if (a1->m_iArrayLength == (int)(a1->m_uCapFlags & 0x3fffffffu))
@@ -249,7 +253,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 extern "C" unsigned __int64 __rdtsc();
 
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 
 struct ProfEntry { const char* name; unsigned tsc; unsigned unk08; };
 
@@ -271,7 +275,7 @@ struct Target {
     virtual void Draw(const Vec67* a,const Vec67* b,int color,void* body,int tag);
 };
 
-// Exe 0x00de2aa0 FUN_00de2aa0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00de2aa0 hkContactPointViewer_displayArrow: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; } __m128, LocalM128;
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128,LocalM128,int);
@@ -435,15 +439,15 @@ struct Cont {
 };
 
 // @fnv 0x00de2da0
-// src: EXE 0x00de2da0
+// src: XBOX_RETAIL_PDB 0x00de2da0
 // pdb: hkpContactPointViewer::drawAllContactPointsInIsland | hkpContactPointViewer.obj | retail, string-set bridge, high
 // pdb params: island
 // pdb locals: HKLOOP_sectorIndex, contactPoints
-void hkpContactPointViewer::drawAllContactPointsInIsland_00de2da0(Cont* island)
+void hkpContactPointViewer::hkpContactPointViewer_drawAllContactPointsInIsland(Cont* island)
 
 {
 
-    union { volatile unsigned ticks; char* f; }; float* value;  { ProfList* pl = (ProfList*)TlsGetValue(DAT_0126835c);     
+    union { volatile unsigned ticks; char* f; }; float* value;  { ProfList* pl = (ProfList*)TlsGetValue(g_pMonitorStream_0126835c);     
 
      ProfEntry* eb = pl->cur;
 
@@ -514,7 +518,7 @@ void hkpContactPointViewer::drawAllContactPointsInIsland_00de2da0(Cont* island)
 
     } } }
 
-    pl = (ProfList*)TlsGetValue(DAT_0126835c);
+    pl = (ProfList*)TlsGetValue(g_pMonitorStream_0126835c);
 
     ProfEntry* ea = pl->cur;
 
@@ -563,18 +567,18 @@ void _mm_store_ss(float* p, LocalM128 a);
 
 #include <math.h>
 
-extern const float DAT_01011d78;
+extern const float g_fZeroE36120_01011d78;
 
-extern const float DAT_01017718;
+extern const float kFloat_3_01017718;
 
-extern const float DAT_01016248;
+extern const float kFloat_0p5_01016248;
 
-extern const float DAT_01019de0;
+extern const float kFloat_0p85_01019de0;
 
-extern const float DAT_010c69c4;
-__declspec(selectany) extern const float DAT_010c69c0 = -(1.0f - 0.85f);
+extern const float kFloat_0p15;
+__declspec(selectany) extern const float kFloat_m0p15 = -(1.0f - 0.85f);
 
-extern const LocalM128 DAT_010ec7f0;
+extern const LocalM128 ones_010ec7f0;
 
 
 
@@ -586,7 +590,7 @@ static inline void markContactArrowProfile67(const char* name)
 
 {
 
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
 
     ProfEntry* p = (ProfEntry*)s->m_end.val();
 
@@ -619,7 +623,7 @@ static inline LocalM128 contactArrowDot3_67(const LocalM128& a, const LocalM128&
 static inline float contactArrowAbs67(float r) { return (float)fabs(r); }
 
 // @fnv 0x00de2aa0
-// src: XBOX_PDB 0x00de2aa0
+// src: XBOX_RETAIL_PDB 0x00de2aa0
 // pdb: hkContactPointViewer_displayArrow | hkpContactPointViewer.obj | retail, upstream name already matches, high
 // pdb params: handler, from, dir, color, id, tag
 // pdb locals: p1, p0, to, ort
@@ -694,11 +698,11 @@ static __declspec(noinline) void hkContactPointViewer_displayArrow(Target* handl
 
         LocalM128 r = _mm_rsqrt_ss(len2);
 
-        LocalM128 zero = _mm_cmpeq_ss(len2, _mm_set_ss(DAT_01011d78));
+        LocalM128 zero = _mm_cmpeq_ss(len2, _mm_set_ss(g_fZeroE36120_01011d78));
 
-        LocalM128 t = _mm_sub_ss(_mm_set_ss(DAT_01017718), _mm_mul_ss(_mm_mul_ss(len2, r), r));
+        LocalM128 t = _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), _mm_mul_ss(_mm_mul_ss(len2, r), r));
 
-        LocalM128 inv = _mm_andnot_ps(zero, _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248), r), t));
+        LocalM128 inv = _mm_andnot_ps(zero, _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248), r), t));
 
         ort.m_vComponents = _mm_mul_ps(_mm_shuffle_ps(inv, inv, 0), ort.m_vComponents);
 
@@ -708,7 +712,7 @@ static __declspec(noinline) void hkContactPointViewer_displayArrow(Target* handl
 
     ort.m_vComponents = _mm_mul_ps(ort.m_vComponents, _mm_shuffle_ps(len, len, 0));
 
-    float cc = DAT_01019de0;
+    float cc = kFloat_0p85_01019de0;
 
     LocalM128 t0 = _mm_load_ss(&cc);
 
@@ -716,15 +720,15 @@ static __declspec(noinline) void hkContactPointViewer_displayArrow(Target* handl
 
     ContactArrowVector67 p;
 
-    p.m_vComponents = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, t), from.m_vComponents), _mm_mul_ps(t, to.m_vComponents));
+    p.m_vComponents = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, t), from.m_vComponents), _mm_mul_ps(t, to.m_vComponents));
 
-    float f1 = DAT_010c69c4;
+    float f1 = kFloat_0p15;
 
     LocalM128 r1 = _mm_load_ss(&f1);
 
     geometry.p1.m_vComponents = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r1, r1, 0), ort.m_vComponents), p.m_vComponents);
 
-    float f2 = DAT_010c69c0;
+    float f2 = kFloat_m0p15;
 
     LocalM128 r2 = _mm_load_ss(&f2);
 

@@ -20,11 +20,11 @@ class NiParticleMeshesData : public NiParticlesData
     virtual void vf35();
     virtual void vf41(unsigned short);
 
-    void LoadBinary_00a98a10(NiStream&);
+    void NiObject_LoadBinary(NiStream&);
     void SetActiveVertexCount(unsigned short);
     bool RegisterStreamables_00a98a80(NiStream&);
-    void SaveBinary_00a98ab0(NiStream&);
-    void LinkObject_00a98d60(NiStream&);
+    void NiObject_SaveBinary(NiStream&);
+    void NiParticleMeshesData_LinkObject(NiStream&);
     bool IsMeshNodeEqual(void*);
     void RemoveParticleMesh(unsigned short);
     void UpdateParticleMeshes();

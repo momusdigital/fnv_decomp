@@ -53,7 +53,7 @@ struct Obj
     char pad0[0xc];
     Inner* inner;
 };
-extern hkError* DAT_01268360;
+extern hkError* s_instance_01268360;
 static bool _isConstraintSupported(Obj* constraint, bool warnIfNot) throw();
 void caller(Obj* obj);
 struct SpawnedAllocator
@@ -133,22 +133,22 @@ struct ScratchArray
     }
 };
 // The shared stream header does not yet declare the signed-integer overload.
-extern "C" void FUN_00cc0280();
+extern "C" void WriteInt_00cc0280();
 static __forceinline hkOstream& writeInt(hkOstream& stream, int value) throw()
 {
     typedef hkOstream& (__thiscall *WriteInt)(hkOstream*, int);
-    return reinterpret_cast<WriteInt>(&FUN_00cc0280)(&stream, value);
+    return reinterpret_cast<WriteInt>(&WriteInt_00cc0280)(&stream, value);
 }
 extern "C" void __cdecl hkArrayUtil__reserve(HeapAllocator* mem, ScratchArray* array, int numElem, int sizeElem);
-extern "C" const char DAT_010cbde0[];
-extern "C" const char DAT_010cbdec[];
-extern "C" const char DAT_010cbe00[];
-extern "C" const char DAT_010cbd34[];
+extern "C" const char str_Expecting[];
+extern "C" const char str_ConstraintsNot[];
+extern "C" const char str_CanTCreateRagDoll[];
+extern "C" const char str_UtilsHkaRagdollUtilsCpp[];
 struct BSAudio;
-BSAudio* __cdecl _FUN_00c85750() throw();
+BSAudio* __cdecl hkMemoryRouter_getInstance_00c85750() throw();
 static ScratchAllocator* scratchState() throw()
 {
-    return reinterpret_cast<ScratchAllocator*>(_FUN_00c85750());
+    return reinterpret_cast<ScratchAllocator*>(hkMemoryRouter_getInstance_00c85750());
 }
 static int* reserveScratch(int bytes) throw()
 {
@@ -280,7 +280,7 @@ static int findNode(const IntArray* nodes, void* value)
     return -1;
 }
 // @fnv 0x00cea030
-// src: HAVOK_LIB 0x00cea030
+// src: XBOX_RETAIL_PDB 0x00cea030
 // pdb: hkaRagdollUtils::reorderForRagdoll | hkaRagdollUtils.obj | retail, string-set bridge, high
 // pdb params: rigidBodies, constraints
 // pdb locals: numRigidBodies, numConstraints, hierarchy, associatedConstraints, assertBuf, ostr, depths
@@ -294,10 +294,10 @@ extern "C" int __cdecl hkaRagdollUtils_reorderForRagdoll(void* rigidBodies, void
     {
         int messageStorage[128];
         hkErrStream message(messageStorage, 512);
-        writeInt(writeInt(message.ProcessAndReturnValue_00cc01c0(DAT_010cbde0), nodeCount - 1)
-            .ProcessAndReturnValue_00cc01c0(DAT_010cbdec), linkCount)
-            .ProcessAndReturnValue_00cc01c0(DAT_010cbe00);
-        DAT_01268360->message(1, 0xabba54bb, reinterpret_cast<const char*>(messageStorage), DAT_010cbd34, 0x144);
+        writeInt(writeInt(message.Append(str_Expecting), nodeCount - 1)
+            .Append(str_ConstraintsNot), linkCount)
+            .Append(str_CanTCreateRagDoll);
+        s_instance_01268360->message(1, 0xabba54bb, reinterpret_cast<const char*>(messageStorage), str_UtilsHkaRagdollUtilsCpp, 0x144);
         return 1;
     }
     int nodeBytes;
@@ -366,9 +366,9 @@ extern "C" int __cdecl hkaRagdollUtils_reorderForRagdoll(void* rigidBodies, void
 extern "C" void _ReadWriteBarrier(void);
 extern "C" void _WriteBarrier(void);
 
-extern const float DAT_010959f4;
-extern const float DAT_01012068;
-extern const __m128 DAT_010c71b0;
+extern const float kFloat_1em06;
+extern const float kFloat_1;
+extern const __m128 g_hkQuadZero_010c71b0;
 
 struct PivotVec;
 struct Bits
@@ -490,10 +490,10 @@ int __cdecl alignChildrenToConstraints(A1W constraints, void* warnOnAlignment)
         PivotVec pivotInA = *(const PivotVec*)_accessConstraintPivotA(constraint);
         Shape* shape = constraint->shape;
         PivotXform childFromConstraint;
-        childFromConstraint.m_rotation = *(const PivotVec*)&DAT_010c71b0;
-        childFromConstraint.m_vScale.SetAllComponents(DAT_01012068);
+        childFromConstraint.m_rotation = *(const PivotVec*)&g_hkQuadZero_010c71b0;
+        childFromConstraint.m_vScale.SetAllComponents(kFloat_1);
         childFromConstraint.m_vTranslation = pivotInA;
-        if (childFromConstraint.m_vTranslation.lengthSquared3() > DAT_010959f4)
+        if (childFromConstraint.m_vTranslation.lengthSquared3() > kFloat_1em06)
         {
             if (moveRigidBodyPivot((Qs*)&childFromConstraint, shape) != 0)
                 result = 1;

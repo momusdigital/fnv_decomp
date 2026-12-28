@@ -48,14 +48,14 @@ struct hkpShapeCollectionAgent
     void* p1;
     void* p2;
     int count;
-    void cleanup_00d436f0(int info);
+    void cleanup(int info);
 };
 
 // @fnv 0x00d436f0
-// src: HAVOK_SRC 0x00d436f0
+// src: XBOX_RETAIL_PDB 0x00d436f0
 // pdb: hkpShapeCollectionAgent::cleanup | hkpShapeCollectionAgent.obj | retail, vtable slot, high
 // pdb params: info
-void hkpShapeCollectionAgent::cleanup_00d436f0(int info)
+void hkpShapeCollectionAgent::cleanup(int info)
 {
     for (int i = 0; i < count; ++i)
     {
@@ -86,7 +86,7 @@ struct ShapeEntry
     ShapeItem* m_pInventoryEntryData;  // +0x4
 };
 
-class FUN_00d43730_cls
+class invalidateTim_Class
 {
   public:
     int unk00;
@@ -99,9 +99,10 @@ class FUN_00d43730_cls
 };
 
 // @fnv 0x00d43730
+// src: XBOX_RETAIL_PDB 0x00d43730
 // pdb: hkpShapeCollectionAgent::invalidateTim | hkpShapeCollectionAgent.obj | retail, vtable slot, high
 // pdb params: input
-void FUN_00d43730_cls::CallShapeItems(int input)
+void invalidateTim_Class::CallShapeItems(int input)
 {
     int i = 0;
     if (m_uiItemCount > 0)
@@ -114,7 +115,7 @@ void FUN_00d43730_cls::CallShapeItems(int input)
     }
 }
 
-namespace fnv_00d43760 {
+namespace fnv_warpTime {
 struct ShapeItem
 {
     virtual void v00();
@@ -136,7 +137,7 @@ struct ShapeEntry
     ShapeItem* m_pInventoryEntryData;  // +0x4
 };
 
-class FUN_00d43760_cls
+class warpTime_Class
 {
   public:
     int unk00;
@@ -149,9 +150,10 @@ class FUN_00d43760_cls
 };
 
 // @fnv 0x00d43760
+// src: XBOX_RETAIL_PDB 0x00d43760
 // pdb: hkpShapeCollectionAgent::warpTime | hkpShapeCollectionAgent.obj | retail, vtable slot, high
 // pdb params: oldTime, newTime, input
-void FUN_00d43760_cls::DispatchToEntries(float oldTime, float newTime, int input)
+void warpTime_Class::DispatchToEntries(float oldTime, float newTime, int input)
 {
     int i = 0;
     if (m_uiItemCount > 0)
@@ -163,13 +165,13 @@ void FUN_00d43760_cls::DispatchToEntries(float oldTime, float newTime, int input
         } while (i < m_uiItemCount);
     }
 }
-}  // namespace fnv_00d43760
+}  // namespace fnv_warpTime
 
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-extern "C" unsigned long DAT_0126835c;
+extern "C" unsigned long g_pMonitorStream_0126835c;
 
 struct CollisionAgentContext
 {
@@ -186,7 +188,7 @@ typedef void(__cdecl* AgentFunc)(const hkpCdBody* local_body, const hkpCdBody* b
 
 __forceinline void hkTimerBegin(const char* tag)
 {
-    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* cur = stream->m_end.m_storage;
     if (cur < stream->m_capacityMinus16.m_storage)
     {
@@ -201,7 +203,7 @@ __forceinline void hkTimerBegin(const char* tag)
 
 __forceinline void hkTimerEnd()
 {
-    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* cur = stream->m_end.m_storage;
     if (cur < stream->m_capacityMinus16.m_storage)
     {
@@ -266,15 +268,15 @@ void __cdecl Object_QueryClosestPoints_Thunk()
     QueryClosestPoints();
 }
 
-void hkCollectorD347_ProcessState_00d34790();
+void GetShapeCollectionPenetrationsFlipped();
 // @fnv 0x00d36990
-// src: GUESS 0x00d36990 (confidence: low)
-void Hkpshapecollectionagent_ForwardCall_00d36990()
+// src: GUESS 0x00d36990 (confidence: medium)
+void ForwardToFlippedPenetrations()
 {
-    hkCollectorD347_ProcessState_00d34790();
+    GetShapeCollectionPenetrationsFlipped();
 }
 
-extern char DAT_010cf318[];
+extern char hkpShapeCollectionAgent_vtable[];
 
 struct ContactMgrS;
 struct AgentS;
@@ -366,19 +368,20 @@ struct InplaceArrayS : AgentArray
         init();
     }
 };
-struct FUN_00d440f0 : CollisionAgentS
+struct hkpShapeCollectionAgent_Class : CollisionAgentS
 {
     InplaceArrayS m_agents2;
-    FUN_00d440f0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input, ContactMgrS* mgr);
+    hkpShapeCollectionAgent_Class(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input, ContactMgrS* mgr);
     virtual void a02();
 };
 
 // Reserves space for the shapes in bodyA's container and appends a key/agent pair for each shape accepted by the filter.
 // @fnv 0x00d440f0
+// src: XBOX_RETAIL_PDB 0x00d440f0
 // pdb: hkpShapeCollectionAgent::hkpShapeCollectionAgent | hkpShapeCollectionAgent.obj | retail, call graph (shared callers), high
 // pdb params: bodyA, bodyB, input, mgr
 // pdb locals: shapeBuffer, newOperandA, assertBuf, ostr
-FUN_00d440f0::FUN_00d440f0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
+hkpShapeCollectionAgent_Class::hkpShapeCollectionAgent_Class(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
                            ContactMgrS* mgr)
     : CollisionAgentS(mgr)
 {
@@ -531,7 +534,7 @@ class ShapeCollectionAgentA
 
 // Iterates shape keys in bodyA's container, creating or updating collision agents for enabled pairs and removing agents for disabled ones.
 // @fnv 0x00d43f10
-// src: HAVOK_LIB 0x00d43f10
+// src: XBOX_RETAIL_PDB 0x00d43f10
 // pdb: hkpShapeCollectionAgent::updateShapeCollectionFilter | hkpShapeCollectionAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, constraintOwner
 // pdb locals: shapeBuffer, shapeContainer, newOperandA, assertBuf, ostr
@@ -624,7 +627,7 @@ struct Agent : hkpShapeCollectionAgent
 
 // Records profiler markers, resolves each pair's shape key, and dispatches its child body to the handler.
 // @fnv 0x00d43aa0
-// src: HAVOK_LIB 0x00d43aa0
+// src: XBOX_RETAIL_PDB 0x00d43aa0
 // pdb: hkpShapeCollectionAgent::linearCast | hkpShapeCollectionAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: shapeBuffer, newOperandA, assertBuf, ostr
@@ -669,21 +672,21 @@ void Agent::hkpShapeCollectionAgent_linearCast(hkpCdBody* bodyA, int bodyB, int 
     }
 }
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
-struct S_00d43cd0_TimerCommand
+struct hkpShapeCollectionAgent_TimerCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
     unsigned int m_uiEndTicks;
 };
 
-static inline void S_00d43cd0_Timer(const char* name)
+static inline void getPenetrations_Timer(const char* name)
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (s->m_end.m_storage < s->m_capacityMinus16.m_storage)
     {
-        S_00d43cd0_TimerCommand* h = (S_00d43cd0_TimerCommand*)s->m_end.val();
+        hkpShapeCollectionAgent_TimerCommand* h = (hkpShapeCollectionAgent_TimerCommand*)s->m_end.val();
         h->m_pCommandName = name;
         _ReadWriteBarrier();
         unsigned int t = (unsigned int)__rdtsc();
@@ -692,60 +695,61 @@ static inline void S_00d43cd0_Timer(const char* name)
     }
 }
 
-struct __declspec(align(16)) S_00d43cd0_ShapeBuffer
+struct __declspec(align(16)) hkpShapeCollectionAgent_ShapeBuffer
 {
     unsigned int m_data[128];
 };
 
-struct S_00d43cd0_Input;
+struct hkpShapeCollectionAgent_Input;
 
-struct S_00d43cd0_Collector
+struct hkpShapeCollectionAgent_Collector
 {
     void* vtbl;
     char m_fHitDistance;
 };
 
-struct S_00d43cd0_Agent
+struct hkpShapeCollectionAgent_Agent
 {
     virtual void unk00();
     virtual void unk04();
     virtual void unk08();
-    virtual void process(const hkpCdBody& a, const hkpCdBody& b, const S_00d43cd0_Input& input,
-                         S_00d43cd0_Collector& c);
+    virtual void process(const hkpCdBody& a, const hkpCdBody& b, const hkpShapeCollectionAgent_Input& input,
+                         hkpShapeCollectionAgent_Collector& c);
 };
 
-struct S_00d43cd0_Entry
+struct hkpShapeCollectionAgent_Entry
 {
     unsigned int m_key;
-    S_00d43cd0_Agent* m_pCollisionAgent;
+    hkpShapeCollectionAgent_Agent* m_pCollisionAgent;
 };
 
-struct S_00d43cd0
+struct hkpShapeCollectionAgent_View
 {
     void* vtbl;
     int unk04;
     int unk08;
-    S_00d43cd0_Entry* m_entries;
+    hkpShapeCollectionAgent_Entry* m_entries;
     int m_iElementCount;
     void ProcessCollisionEntries(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
-                                 const S_00d43cd0_Input& input, S_00d43cd0_Collector& collector);
+                                 const hkpShapeCollectionAgent_Input& input, hkpShapeCollectionAgent_Collector& collector);
 };
 
 // Iterates m_entries, resolving each key to a shape, and calls the agent's process on bodyA/bodyB until the collector reports a hit.
 // @fnv 0x00d43cd0
+// src: XBOX_RETAIL_PDB 0x00d43cd0
 // pdb: hkpShapeCollectionAgent::getPenetrations | hkpShapeCollectionAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: shapeBuffer, newOperandA, assertBuf, ostr
-void S_00d43cd0::ProcessCollisionEntries(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
-                                         const S_00d43cd0_Input& input, S_00d43cd0_Collector& collector)
+void hkpShapeCollectionAgent_View::ProcessCollisionEntries(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+                                         const hkpShapeCollectionAgent_Input& input, hkpShapeCollectionAgent_Collector& collector)
 {
-    S_00d43cd0_Timer("TtShapeCollection");
+    getPenetrations_Timer("TtShapeCollection");
 
     const hkpShapeContainer* container = bodyA.m_shape->GetShapeContainer();
     hkpCdBody newBodyA(&bodyA);
-    S_00d43cd0_ShapeBuffer shapeBuffer;
+    hkpShapeCollectionAgent_ShapeBuffer shapeBuffer;
 
-    S_00d43cd0_Entry* pEntry = m_entries;
+    hkpShapeCollectionAgent_Entry* pEntry = m_entries;
     int n = m_iElementCount - 1;
     if (n >= 0)
     {
@@ -761,24 +765,24 @@ void S_00d43cd0::ProcessCollisionEntries(const hkpCdBody& bodyA, const hkpCdBody
         } while (--n >= 0);
     }
 
-    S_00d43cd0_Timer("Et");
+    getPenetrations_Timer("Et");
 }
 
 extern DWORD hkMonitorStreamTls;
 
-struct S_00d43dc0_TimerCommand
+struct staticGetPenetrations_TimerCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
     unsigned int m_uiEndTicks;
 };
 
-static inline void S_00d43dc0_Timer(const char* name)
+static inline void staticGetPenetrations_Timer(const char* name)
 {
     hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(hkMonitorStreamTls);
     if (s->m_end.m_storage < s->m_capacityMinus16.m_storage)
     {
-        S_00d43dc0_TimerCommand* h = (S_00d43dc0_TimerCommand*)s->m_end.val();
+        staticGetPenetrations_TimerCommand* h = (staticGetPenetrations_TimerCommand*)s->m_end.val();
         h->m_pCommandName = name;
         _ReadWriteBarrier();
         unsigned int t = (unsigned int)__rdtsc();
@@ -787,12 +791,12 @@ static inline void S_00d43dc0_Timer(const char* name)
     }
 }
 
-struct S_00d43dc0_Bool
+struct hkpShapeCollectionAgent_Bool
 {
     char m_cBooleanValue;
-    S_00d43dc0_Bool()
+    hkpShapeCollectionAgent_Bool()
     {}
-    S_00d43dc0_Bool(bool b)
+    hkpShapeCollectionAgent_Bool(bool b)
     {
         m_cBooleanValue = (char)b;
     }
@@ -802,41 +806,41 @@ struct S_00d43dc0_Bool
     }
 };
 
-struct __declspec(align(16)) S_00d43dc0_ShapeBuffer
+struct __declspec(align(16)) staticGetPenetrations_ShapeBuffer
 {
     unsigned int m_data[128];
 };
 
-struct S_00d43dc0_CdBodyPairCollector
+struct hkpShapeCollectionAgent_CdBodyPairCollector
 {
     void* vtbl;
-    S_00d43dc0_Bool m_fHitDistance;
-    S_00d43dc0_Bool getEarlyOut() const
+    hkpShapeCollectionAgent_Bool m_fHitDistance;
+    hkpShapeCollectionAgent_Bool getEarlyOut() const
     {
         return m_fHitDistance;
     }
 };
 
-typedef void(__cdecl* S_00d43dc0_GetPenetrationsFunc)(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+typedef void(__cdecl* staticGetPenetrations_GetPenetrationsFunc)(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
                                                       const CollisionAgentContext& input,
-                                                      S_00d43dc0_CdBodyPairCollector& collector);
+                                                      hkpShapeCollectionAgent_CdBodyPairCollector& collector);
 
 // Iterates shapes in bodyA's container, calls the dispatcher's penetration query for each enabled shape, and stops early if the collector requests it.
 // @fnv 0x00d43dc0
-// src: HAVOK_LIB 0x00d43dc0
+// src: XBOX_RETAIL_PDB 0x00d43dc0
 // pdb: hkpShapeCollectionAgent::staticGetPenetrations | hkpShapeCollectionAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: shapeBuffer, newOperandA, assertBuf, ostr
 void __cdecl hkpShapeCollectionAgent_staticGetPenetrations(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
-                          const CollisionAgentContext& input, S_00d43dc0_CdBodyPairCollector& collector)
+                          const CollisionAgentContext& input, hkpShapeCollectionAgent_CdBodyPairCollector& collector)
 {
-    S_00d43dc0_Timer("TtShapeCollection");
+    staticGetPenetrations_Timer("TtShapeCollection");
 
     const hkpShapeContainer* shapeContainer = bodyA.getShape()->GetShapeContainer();
     hkpCdBody newOperandA(&bodyA);
 
     int typeB = bodyB.getShape()->getType();
-    S_00d43dc0_ShapeBuffer shapeBuffer;
+    staticGetPenetrations_ShapeBuffer shapeBuffer;
 
     for (unsigned int key = shapeContainer->GetFirstKey(); key != 0xffffffff;
          key = shapeContainer->GetNextShapeKey(key))
@@ -845,8 +849,8 @@ void __cdecl hkpShapeCollectionAgent_staticGetPenetrations(const hkpCdBody& body
         {
             const hkpShape* shape = shapeContainer->GetShapeForKey(key, *(hkpShapeBuffer*)&shapeBuffer);
             newOperandA.SetCollisionShapeAndKey(shape, key);
-            S_00d43dc0_GetPenetrationsFunc getPenetrationsFunc =
-                (S_00d43dc0_GetPenetrationsFunc)input.m_pCollisionDispatcher->m_agent2Funcs[
+            staticGetPenetrations_GetPenetrationsFunc getPenetrationsFunc =
+                (staticGetPenetrations_GetPenetrationsFunc)input.m_pCollisionDispatcher->m_agent2Funcs[
                     input.m_pCollisionDispatcher->m_agent2TypeMap[shape->getType()][typeB]].m_pQueryPenetrationsFunc;
             getPenetrationsFunc(newOperandA, bodyB, input, collector);
             if (collector.getEarlyOut())
@@ -856,12 +860,12 @@ void __cdecl hkpShapeCollectionAgent_staticGetPenetrations(const hkpCdBody& body
         }
     }
 
-    S_00d43dc0_Timer("Et");
+    staticGetPenetrations_Timer("Et");
 }
 
 extern "C" void _ReadWriteBarrier(void);
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
 unsigned __int64 __cdecl __rdtsc(void);
 
@@ -895,20 +899,20 @@ class ShapeObject
     virtual void vtbl10(void* pKey, DWORD a1, DWORD a2, DWORD a3);
 };
 
-struct FUN_00d43880_cls : public hkpShapeCollectionAgent
+struct getClosestPoints_Class : public hkpShapeCollectionAgent
 {
     void hkpShapeCollectionAgent_getClosestPoints(hkpCdBody* bodyA, DWORD bodyB, DWORD input, DWORD collector);
 };
 
 // Between profiler records, resolves each key to a child body and passes it to the pair's object.
 // @fnv 0x00d43880
-// src: HAVOK_LIB 0x00d43880
+// src: XBOX_RETAIL_PDB 0x00d43880
 // pdb: hkpShapeCollectionAgent::getClosestPoints | hkpShapeCollectionAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: shapeBuffer, newOperandA, assertBuf, ostr
-void FUN_00d43880_cls::hkpShapeCollectionAgent_getClosestPoints(hkpCdBody* bodyA, DWORD bodyB, DWORD input, DWORD collector)
+void getClosestPoints_Class::hkpShapeCollectionAgent_getClosestPoints(hkpCdBody* bodyA, DWORD bodyB, DWORD input, DWORD collector)
 {
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -940,7 +944,7 @@ void FUN_00d43880_cls::hkpShapeCollectionAgent_getClosestPoints(hkpCdBody* bodyA
         } while (i >= 0);
     }
 
-    pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -952,8 +956,8 @@ void FUN_00d43880_cls::hkpShapeCollectionAgent_getClosestPoints(hkpCdBody* bodyA
     }
 }
 
-extern const char str_010cf300[];
-extern const char str_010c41f8[];
+extern const char str_TtShapeCollection[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 
 __declspec(align(16)) struct hkpShapeBuffer
 {
@@ -965,14 +969,14 @@ typedef void(__cdecl* LinearCastFunc)(const hkpCdBody* local_body, const hkpCdBo
 
 // Iterates each shape in bodyA's collection, dispatches the linear-cast agent for enabled shapes against bodyB, and times the work.
 // @fnv 0x00d43b90
-// src: HAVOK_LIB 0x00d43b90
+// src: XBOX_RETAIL_PDB 0x00d43b90
 // pdb: hkpShapeCollectionAgent::staticLinearCast | hkpShapeCollectionAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: shapeBuffer, newOperandA, assertBuf, ostr
 void __cdecl hkpShapeCollectionAgent_staticLinearCast(const hkpCdBody* bodyA, const hkpCdBody* bodyB, const CollisionAgentContext* input, void* collector,
                           void* startCollector)
 {
-    hkTimerBegin(str_010cf300);
+    hkTimerBegin(str_TtShapeCollection);
 
     const hkpShapeContainer* collection = bodyA->m_shape->GetShapeContainer();
     hkpCdBody localBody;
@@ -1002,12 +1006,12 @@ void __cdecl hkpShapeCollectionAgent_staticLinearCast(const hkpCdBody* bodyA, co
         } while (key != -1);
     }
 
-    hkTimerBegin(str_010c41f8);
+    hkTimerBegin(g_CFFCF0TimerEnd_010c41f8_2);
 }
 
 extern "C" void _ReadWriteBarrier(void);
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
 unsigned __int64 __cdecl __rdtsc(void);
 
@@ -1035,13 +1039,13 @@ struct CollectionProcessAgent : hkpShapeCollectionAgent
 
 // Records profiler ticks around resolving child bodies and dispatching each through v18.
 // @fnv 0x00d437a0
-// src: HAVOK_LIB 0x00d437a0
+// src: XBOX_RETAIL_PDB 0x00d437a0
 // pdb: hkpShapeCollectionAgent::processCollision | hkpShapeCollectionAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: shapeBuffer, newOperandA, assertBuf, ostr
 void CollectionProcessAgent::hkpShapeCollectionAgent_processCollision(hkpCdBody* bodyA, unsigned int bodyB, unsigned int input, unsigned int result)
 {
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -1068,7 +1072,7 @@ void CollectionProcessAgent::hkpShapeCollectionAgent_processCollision(hkpCdBody*
         pEntry++;
     }
 
-    pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);

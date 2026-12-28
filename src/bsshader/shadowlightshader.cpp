@@ -179,160 +179,160 @@ void ShadowLightShader::CreateConstantMaps()
     if (!m_spSecondShaderConstantMap.m_pObject)
     {
         m_spSecondShaderConstantMap = new NiD3DShaderConstantMap(m_pShaderObject, 0u);
-        m_spSecondShaderConstantMap.m_pObject->AddConstant8(DAT_010A1E50, 0x20000009, 0, DAT_01011584, 0x0, 0, 0, false);
-        m_spSecondShaderConstantMap.m_pObject->AddConstant8("SkinWorldViewProjTranspose", 0x20000009, 1, DAT_01011584, 0x0, 0,
+        m_spSecondShaderConstantMap.m_pObject->AddConstant8(kDistantLODConstantName, 0x20000009, 0, g_emptyTopicInfoPrompt_01011584, 0x0, 0, 0, false);
+        m_spSecondShaderConstantMap.m_pObject->AddConstant8("SkinWorldViewProjTranspose", 0x20000009, 1, g_emptyTopicInfoPrompt_01011584, 0x0, 0,
                                                       0, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("ShadowProj", 0x10000009, 0, 18, 4, DAT_01011584, 0x40, 4,
-                                                        DAT_011fd968, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("SkinWorldTranspose", 0x10000009, 0, 9, 4, DAT_01011584, 0x40,
-                                                        4, DAT_011fec88, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("WorldTranspose", 0x10000009, 0, 8, 4, DAT_01011584, 0x40, 4,
-                                                        DAT_011fecc8, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("ShadowProjData", 0x10000007, 0, 22, 1, DAT_01011584, 0x10, 4,
-                                                        DAT_011fd874, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("ShadowProjTransform", 0x10000007, 0, 23, 1, DAT_01011584, 0x10,
-                                                        4, DAT_011fd884, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("HighDetailRange", 0x10000007, 0, 12, 1, DAT_01011584, 0x10, 4,
-                                                        DAT_011fa2e0, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("LightData", 0x10000009, 0, 25, 10, DAT_01011584, 0xa0, 4,
-                                                        DAT_011fd9a8, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant(DAT_010AF60C, 0x10000007, 0, 14, 1, DAT_01011584, 0x10, 4,
-                                                        DAT_011FA280, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant(DAT_010AF5E4, 0x10000007, 0, 15, 1, DAT_01011584, 0x10, 4,
-                                                        DAT_011FA290, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("EyePosition", 0x10000007, 0, 16, 1, DAT_01011584, 0x10, 4,
-                                                        DAT_011fd894, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("BoundCenter", 0x10000007, 0, 24, 1, DAT_01011584, 0x10, 4,
-                                                        DAT_011fd8b4, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("LODLandParams", 0x10000007, 0, 19, 1, DAT_01011584, 0x10, 4,
-                                                        DAT_011fa0b0, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("DepthData", 0x10000007, 0, 17, 1, DAT_01011584, 0x10, 4,
-                                                        DAT_011fd954, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("PrevWorldViewPT", 0x10000009, 0, 35, 4, DAT_01011584, 0x40, 4,
-                                                        DAT_011fed08, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("PrevWorldViewT", 0x10000009, 0, 39, 4, DAT_01011584, 0x40, 4,
-                                                        DAT_011fed48, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("ShadowProj", 0x10000009, 0, 18, 4, g_emptyTopicInfoPrompt_01011584, 0x40, 4,
+                                                        g_kShadowLightMatrixConstant, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("SkinWorldTranspose", 0x10000009, 0, 9, 4, g_emptyTopicInfoPrompt_01011584, 0x40,
+                                                        4, g_afShadowLightTransformData, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("WorldTranspose", 0x10000009, 0, 8, 4, g_emptyTopicInfoPrompt_01011584, 0x40, 4,
+                                                        g_kShadowLightTransposedMatrix, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("ShadowProjData", 0x10000007, 0, 22, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                        g_kShadowLightFogColor, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("ShadowProjTransform", 0x10000007, 0, 23, 1, g_emptyTopicInfoPrompt_01011584, 0x10,
+                                                        4, g_afShadowProjTransform, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("HighDetailRange", 0x10000007, 0, 12, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                        g_afHighDetailRange, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("LightData", 0x10000009, 0, 25, 10, g_emptyTopicInfoPrompt_01011584, 0xa0, 4,
+                                                        g_afLightPositionRadiusArray, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant(kShadowLightConstantNameRegister14, 0x10000007, 0, 14, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                        g_kFogParamConstant, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant(kShadowLightConstantNameRegister15, 0x10000007, 0, 15, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                        g_kFogColorConstant, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("EyePosition", 0x10000007, 0, 16, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                        g_afEyePositionConstant, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("BoundCenter", 0x10000007, 0, 24, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                        g_fWorldBoundCenterX, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("LODLandParams", 0x10000007, 0, 19, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                        g_afLODLandParams, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("DepthData", 0x10000007, 0, 17, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                        shaderConstant_011fd954, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("PrevWorldViewPT", 0x10000009, 0, 35, 4, g_emptyTopicInfoPrompt_01011584, 0x40, 4,
+                                                        g_afPrevWorldViewPT, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("PrevWorldViewT", 0x10000009, 0, 39, 4, g_emptyTopicInfoPrompt_01011584, 0x40, 4,
+                                                        g_afPrevWorldViewT, false);
         m_spSecondShaderConstantMap.m_pObject->SetConstant("BoneMatrix3", 0x20000009, 1179648, 44, 54, 0, 0x0, 0, 0,
                                                         false);
-        m_spSecondShaderConstantMap.m_pObject->AddConstant8("WorldViewTranspose", 0x20000009, 4, DAT_01011584, 0x0, 0, 0,
+        m_spSecondShaderConstantMap.m_pObject->AddConstant8("WorldViewTranspose", 0x20000009, 4, g_emptyTopicInfoPrompt_01011584, 0x0, 0, 0,
                                                       false);
-        m_spSecondShaderConstantMap.m_pObject->AddConstant8("SkinWorldViewTranspose", 0x20000009, 5, DAT_01011584, 0x0, 0, 0,
+        m_spSecondShaderConstantMap.m_pObject->AddConstant8("SkinWorldViewTranspose", 0x20000009, 5, g_emptyTopicInfoPrompt_01011584, 0x0, 0, 0,
                                                       false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("Time", 0x10000004, 0, 13, 1, DAT_01011584, 0x4, 4,
-                                                        DAT_011fd868, false);
-        m_spSecondShaderConstantMap.m_pObject->SetConstant("PrevBoneMatrix3", 0x10000009, 0, 98, 54, DAT_01011584, 0x360,
-                                                        4, DAT_011fa580, false);
-        DAT_011febd8 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, DAT_010A1E50);
-        DAT_011febdc = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "WorldTranspose");
-        DAT_011fec08 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "SkinWorldTranspose");
-        DAT_011febe0 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "SkinWorldViewProjTranspose");
-        DAT_011febe4 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "ShadowProj");
-        DAT_011febe8 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "ShadowProjData");
-        DAT_011febec = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "ShadowProjTransform");
-        DAT_011fec18 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "HighDetailRange");
-        DAT_011febf0 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "LightData");
-        DAT_011febf4 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, DAT_010AF60C);
-        DAT_011febf8 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, DAT_010AF5E4);
-        DAT_011febfc = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "EyePosition");
-        DAT_011fec00 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "BoneMatrix3");
-        DAT_011fec0c = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "WorldViewTranspose");
-        DAT_011fec10 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "SkinWorldViewTranspose");
-        DAT_011fec14 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "Time");
-        DAT_011fec1c = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "BoundCenter");
-        DAT_011fec2c = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "LODLandParams");
-        DAT_011fec20 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "DepthData");
-        DAT_011fec24 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "PrevWorldViewPT");
-        DAT_011fec28 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "PrevWorldViewT");
-        DAT_011fec04 = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "PrevBoneMatrix3");
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("Time", 0x10000004, 0, 13, 1, g_emptyTopicInfoPrompt_01011584, 0x4, 4,
+                                                        g_afTimeScrollAngleConstant, false);
+        m_spSecondShaderConstantMap.m_pObject->SetConstant("PrevBoneMatrix3", 0x10000009, 0, 98, 54, g_emptyTopicInfoPrompt_01011584, 0x360,
+                                                        4, g_afPrevBoneMatrix3, false);
+        g_aspSecondMapConstantEntries = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, kDistantLODConstantName);
+        g_spWorldTransposeConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "WorldTranspose");
+        g_spSkinWorldTransposeConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "SkinWorldTranspose");
+        g_spSkinWorldViewProjTransposeConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "SkinWorldViewProjTranspose");
+        g_spShadowProjConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "ShadowProj");
+        g_spShadowProjDataConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "ShadowProjData");
+        g_spShadowProjTransformConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "ShadowProjTransform");
+        g_spHighDetailRangeConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "HighDetailRange");
+        g_spLightDataConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "LightData");
+        g_spShadowLightNamedConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, kShadowLightConstantNameRegister14);
+        g_spSecondMapNamedConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, kShadowLightConstantNameRegister15);
+        g_spEyePositionConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "EyePosition");
+        g_spBoneMatrix3ConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "BoneMatrix3");
+        g_spWorldViewTransposeConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "WorldViewTranspose");
+        g_spSkinWorldViewTransposeConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "SkinWorldViewTranspose");
+        g_spTimeConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "Time");
+        g_spBoundCenterConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "BoundCenter");
+        g_spLODLandParamsConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "LODLandParams");
+        g_spDepthDataConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "DepthData");
+        g_spPrevWorldViewPTConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "PrevWorldViewPT");
+        g_spPrevWorldViewTConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "PrevWorldViewT");
+        g_spPrevBoneMatrix3ConstantEntry = GetConstantMapEntry(m_spSecondShaderConstantMap.m_pObject, "PrevBoneMatrix3");
         spDefaultVertexConstantMap = m_spSecondShaderConstantMap;
     }
     if (!m_spFirstShaderConstantMap.m_pObject)
     {
         m_spFirstShaderConstantMap = new NiD3DShaderConstantMap(m_pShaderObject, 2u);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("eye dir", 0x10000007, 0, 0, 1, DAT_01011584, 0x10, 4,
-                                                       DAT_011fd8a4, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant(DAT_010AF568, 0x10000007, 0, 1, 1, DAT_01011584, 0x10, 4,
-                                                       DAT_011FA0C0, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("LightColors", 0x10000009, 0, 3, 10, DAT_01011584, 0xa0, 4,
-                                                       DAT_011FA0D0, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("Light Direction", 0x10000007, 0, 18, 1, DAT_01011584, 0x10, 4,
-                                                       DAT_011fd9a8, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("Light Position0", 0x10000007, 0, 19, 1, DAT_01011584, 0x10, 4,
-                                                       DAT_011fd9b8, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("Light Position1", 0x10000007, 0, 20, 1, DAT_01011584, 0x10, 4,
-                                                       DAT_011fd9c8, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("Light Position2", 0x10000007, 0, 21, 1, DAT_01011584, 0x10, 4,
-                                                       DAT_011fd9d8, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("Light Position3", 0x10000007, 0, 22, 1, DAT_01011584, 0x10, 4,
-                                                       DAT_011fd9e8, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("Emittance Color", 0x10000007, 0, 2, 1, DAT_01011584, 0x10, 4,
-                                                       DAT_011fa270, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("EyePosition", 0x10000007, 0, 17, 1, DAT_01011584, 0x10, 4,
-                                                       DAT_011fd894, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("Toggles", 0x10000007, 0, 27, 1, DAT_01011584, 0x10, 4,
-                                                       DAT_011fa2d0, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("HairTint", 0x10000007, 0, 28, 1, DAT_01011584, 0x10, 4,
-                                                       DAT_011fa090, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("STBBColorConstants", 0x10000007, 0, 30, 1, DAT_01011584, 0x10,
-                                                       4, DAT_011fa2f0, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("LODTEXPARAMS", 0x10000007, 0, 31, 1, DAT_01011584, 0x10, 4,
-                                                       DAT_011fa300, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("RefractionParams", 0x10000004, 0, 29, 1, DAT_01011584, 0x4, 4,
-                                                       DAT_011fd944, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("FogParams", 0x10000004, 0, 14, 1, DAT_01011584, 0x4, 4,
-                                                       DAT_011fd8c4, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("FogColor", 0x10000004, 0, 15, 1, DAT_01011584, 0x4, 4,
-                                                       DAT_011fd8d4, false);
-        m_spFirstShaderConstantMap.m_pObject->SetConstant("FogPlane", 0x10000004, 0, 16, 1, DAT_01011584, 0x4, 4,
-                                                       DAT_011fd8e4, false);
-        DAT_011fec6c = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "HairTint");
-        DAT_011fec30 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "eye dir");
-        DAT_011fec34 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, DAT_010AF568);
-        DAT_011fec38 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "LightColors");
-        DAT_011fec48 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Light Direction");
-        DAT_011fec4c = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Light Position0");
-        DAT_011fec50 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Light Position1");
-        DAT_011fec54 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Light Position2");
-        DAT_011fec58 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Light Position3");
-        DAT_011fec3c = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Emittance Color");
-        DAT_011fec44 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "EyePosition");
-        DAT_011fec40 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Toggles");
-        DAT_011fec70 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "RefractionParams");
-        DAT_011fec74 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "FogParams");
-        DAT_011fec78 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "FogColor");
-        DAT_011fec7c = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "FogPlane");
-        DAT_011fec80 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "LODTEXPARAMS");
-        DAT_011fec84 = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "STBBColorConstants");
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("eye dir", 0x10000007, 0, 0, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                       g_afEyeDirectionConstant, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant(kShadowLightConstantNameRegister1, 0x10000007, 0, 1, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                       g_akTintColorConstants, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("LightColors", 0x10000009, 0, 3, 10, g_emptyTopicInfoPrompt_01011584, 0xa0, 4,
+                                                       g_akShaderTintColors, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("Light Direction", 0x10000007, 0, 18, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                       g_afLightPositionRadiusArray, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("Light Position0", 0x10000007, 0, 19, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                       g_kShadowLightDefaultColor_0, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("Light Position1", 0x10000007, 0, 20, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                       g_kShadowLightDefaultColor_1, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("Light Position2", 0x10000007, 0, 21, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                       g_kShadowLightDefaultColor_2, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("Light Position3", 0x10000007, 0, 22, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                       g_afVertexConstantAfterLightArray, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("Emittance Color", 0x10000007, 0, 2, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                       g_kShadowLightColorConstant, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("EyePosition", 0x10000007, 0, 17, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                       g_afEyePositionConstant, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("Toggles", 0x10000007, 0, 27, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                       g_kShadowLightFogColorConstant, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("HairTint", 0x10000007, 0, 28, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                       g_kShadowLightDefaultColor, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("STBBColorConstants", 0x10000007, 0, 30, 1, g_emptyTopicInfoPrompt_01011584, 0x10,
+                                                       4, g_kShadowLightPassConstant, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("LODTEXPARAMS", 0x10000007, 0, 31, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                       g_afLODTexParams, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("RefractionParams", 0x10000004, 0, 29, 1, g_emptyTopicInfoPrompt_01011584, 0x4, 4,
+                                                       g_afRefractionPowerConstant, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("FogParams", 0x10000004, 0, 14, 1, g_emptyTopicInfoPrompt_01011584, 0x4, 4,
+                                                       g_afEffectPlaneConstant, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("FogColor", 0x10000004, 0, 15, 1, g_emptyTopicInfoPrompt_01011584, 0x4, 4,
+                                                       g_afVertexConstantAfterEffectPlane, false);
+        m_spFirstShaderConstantMap.m_pObject->SetConstant("FogPlane", 0x10000004, 0, 16, 1, g_emptyTopicInfoPrompt_01011584, 0x4, 4,
+                                                       g_afTransformedPlaneConstant, false);
+        g_spHairTintConstant = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "HairTint");
+        g_aspFirstMapConstantEntries = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "eye dir");
+        g_spFirstMapLeadConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, kShadowLightConstantNameRegister1);
+        g_spLightColorsConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "LightColors");
+        g_spLightDirectionConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Light Direction");
+        g_spLightPosition0ConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Light Position0");
+        g_spLightPosition1ConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Light Position1");
+        g_spLightPosition2ConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Light Position2");
+        g_spLightPosition3ConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Light Position3");
+        g_spEmittanceColorConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Emittance Color");
+        g_spEyePositionConstant = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "EyePosition");
+        g_spTogglesConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "Toggles");
+        g_spRefractionParamsConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "RefractionParams");
+        g_spFogParamsConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "FogParams");
+        g_spFogColorConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "FogColor");
+        g_spFogPlaneConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "FogPlane");
+        g_spLODTexParamsConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "LODTEXPARAMS");
+        g_spSTBBColorConstantsConstantEntry = GetConstantMapEntry(m_spFirstShaderConstantMap.m_pObject, "STBBColorConstants");
         spDefaultPixelConstantMap = m_spFirstShaderConstantMap;
     }
     if (!spTexEffectVConstantMap.m_pObject)
     {
         spTexEffectVConstantMap = new NiD3DShaderConstantMap(m_pShaderObject, 0u);
-        spTexEffectVConstantMap.m_pObject->AddConstant8(DAT_010A1E50, 0x20000009, 0, DAT_01011584, 0x0, 0, 0, false);
-        spTexEffectVConstantMap.m_pObject->AddConstant8("SkinWorldViewProjTranspose", 0x20000009, 4, DAT_01011584, 0x0, 0, 0,
+        spTexEffectVConstantMap.m_pObject->AddConstant8(kDistantLODConstantName, 0x20000009, 0, g_emptyTopicInfoPrompt_01011584, 0x0, 0, 0, false);
+        spTexEffectVConstantMap.m_pObject->AddConstant8("SkinWorldViewProjTranspose", 0x20000009, 4, g_emptyTopicInfoPrompt_01011584, 0x0, 0, 0,
                                              false);
         spTexEffectVConstantMap.m_pObject->SetConstant("BoneMatrix3", 0x20000009, 1179648, 14, 54, 0, 0x0, 0, 0, false);
-        spTexEffectVConstantMap.m_pObject->SetConstant("EyePosition", 0x10000007, 0, 8, 1, DAT_01011584, 0x10, 4, DAT_011fd894,
+        spTexEffectVConstantMap.m_pObject->SetConstant("EyePosition", 0x10000007, 0, 8, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4, g_afEyePositionConstant,
                                                false);
-        spTexEffectVConstantMap.m_pObject->SetConstant("U Offset", 0x10000004, 0, 9, 1, DAT_01011584, 0x4, 4, DAT_011fd85c,
+        spTexEffectVConstantMap.m_pObject->SetConstant("U Offset", 0x10000004, 0, 9, 1, g_emptyTopicInfoPrompt_01011584, 0x4, 4, g_fTexEffectUOffset,
                                                false);
-        spTexEffectVConstantMap.m_pObject->SetConstant("V Offset", 0x10000004, 0, 10, 1, DAT_01011584, 0x4, 4, DAT_011fd860,
+        spTexEffectVConstantMap.m_pObject->SetConstant("V Offset", 0x10000004, 0, 10, 1, g_emptyTopicInfoPrompt_01011584, 0x4, 4, g_fTexEffectVOffset,
                                                false);
-        spTexEffectVConstantMap.m_pObject->SetConstant("Z scaler", 0x10000004, 0, 11, 1, DAT_01011584, 0x4, 4, DAT_011fd864,
+        spTexEffectVConstantMap.m_pObject->SetConstant("Z scaler", 0x10000004, 0, 11, 1, g_emptyTopicInfoPrompt_01011584, 0x4, 4, g_afZScalerConstant,
                                                false);
-        spTexEffectVConstantMap.m_pObject->SetConstant("FogParam", 0x10000007, 0, 12, 1, DAT_01011584, 0x10, 4, DAT_011fd934,
+        spTexEffectVConstantMap.m_pObject->SetConstant("FogParam", 0x10000007, 0, 12, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4, g_kTexEffectFogParam,
                                                false);
-        spTexEffectVConstantMap.m_pObject->SetConstant("FogColor", 0x10000007, 0, 13, 1, DAT_01011584, 0x10, 4, DAT_011fd924,
+        spTexEffectVConstantMap.m_pObject->SetConstant("FogColor", 0x10000007, 0, 13, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4, g_kTexEffectFogColor,
                                                false);
     }
     if (!m_spFillColorConstantMap.m_pObject)
     {
         m_spFillColorConstantMap = new NiD3DShaderConstantMap(m_pShaderObject, 2u);
-        m_spFillColorConstantMap.m_pObject->SetConstant("Fill Color", 0x10000007, 0, 0, 1, DAT_01011584, 0x10, 4,
-                                                     DAT_011fd8f4, false);
-        m_spFillColorConstantMap.m_pObject->SetConstant("Rim Color", 0x10000007, 0, 1, 1, DAT_01011584, 0x10, 4,
-                                                     DAT_011fd904, false);
-        m_spFillColorConstantMap.m_pObject->SetConstant("fVars", 0x10000007, 0, 2, 1, DAT_01011584, 0x10, 4, DAT_011fd914,
+        m_spFillColorConstantMap.m_pObject->SetConstant("Fill Color", 0x10000007, 0, 0, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                     g_kShadowLightFirstDataVector, false);
+        m_spFillColorConstantMap.m_pObject->SetConstant("Rim Color", 0x10000007, 0, 1, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4,
+                                                     g_kShadowLightSecondDataVector, false);
+        m_spFillColorConstantMap.m_pObject->SetConstant("fVars", 0x10000007, 0, 2, 1, g_emptyTopicInfoPrompt_01011584, 0x10, 4, g_fFillColorVarsConstant,
                                                      false);
     }
 }
@@ -345,48 +345,48 @@ struct __declspec(align(16)) Mat16
     float m[4][4];
 };
 
-// If the global at DAT_011fec08 has a nonzero byte at offset 8 and param_1 is nonzero, copies an identity 4x4 matrix into DAT_011fec88.
+// If the global at g_spSkinWorldTransposeConstantEntry has a nonzero byte at offset 8 and param_1 is nonzero, copies an identity 4x4 matrix into g_afShadowLightTransformData.
 // @fnv 0x00b79050
 // pdb: ShadowLightShader::SetupGeometryConstants_SkinToCube | ShadowLightShader.obj | debug, call graph, low
 // pdb params: apSkin
 // pdb locals: kD3DMat
 void __stdcall ResetTransform(int param_1)
 {
-    if ((*(char**)&DAT_011fec08)[8] != 0 && param_1 != 0)
+    if ((*(char**)&g_spSkinWorldTransposeConstantEntry)[8] != 0 && param_1 != 0)
     {
         Mat16 identityMat;
         identityMat.m[0][1] = identityMat.m[0][2] = identityMat.m[0][3] = identityMat.m[1][0] = identityMat.m[1][2] =
             identityMat.m[1][3] = identityMat.m[2][0] = identityMat.m[2][1] = identityMat.m[2][3] =
                 identityMat.m[3][0] = identityMat.m[3][1] = identityMat.m[3][2] = 0.0f;
         identityMat.m[0][0] = identityMat.m[1][1] = identityMat.m[2][2] = identityMat.m[3][3] = 1.0f;
-        memcpy((void*)DAT_011fec88, &identityMat, 0x40);
+        memcpy((void*)g_afShadowLightTransformData, &identityMat, 0x40);
     }
 }
 
-extern float _DAT_011f940c;
-extern const double _DAT_01012640;
-extern const double _DAT_0104eea0;
+extern float g_fShaderTimeSeconds_011f940c;
+extern const double kDouble_3600;
+extern const double kDouble_6p28318;
 
-// If the byte at offset 8 of DAT_011fec14.m_pObject is non-zero, writes a scaled value derived from param_1's int at offset 0xe4 to DAT_011fd868.
+// If the byte at offset 8 of g_spTimeConstantEntry.m_pObject is non-zero, writes a scaled value derived from param_1's int at offset 0xe4 to g_afTimeScrollAngleConstant.
 // @fnv 0x00b790d0
 // pdb: ShadowLightShader::SetupGeometryConstants_RefractionTime | ShadowLightShader.obj | debug, call graph, low
 // pdb params: pprop
 void __stdcall UpdateScaledValue(const char* param_1)
 {
-    if (*((const char*)DAT_011fec14.m_pObject + 8) != 0)
+    if (*((const char*)g_spTimeConstantEntry.m_pObject + 8) != 0)
     {
-        *(float*)DAT_011fd868 = (_DAT_011f940c / _DAT_01012640) * _DAT_0104eea0 * *(const int*)(param_1 + 0xe4);
+        *(float*)g_afTimeScrollAngleConstant = (g_fShaderTimeSeconds_011f940c / kDouble_3600) * kDouble_6p28318 * *(const int*)(param_1 + 0xe4);
     }
 }
 
 
 inline Vec4::Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
 
-extern Vec4 _DAT_011FA0C0[];
+extern Vec4 g_akTintColorConstants_011fa0c0_2[];
 
-// For message 0x93/0x1f1-0x1f5 sets an object field from param_2[9]+2, then writes two Vec4 flag vectors into _DAT_011FA0C0 based on param_2[11].
+// For message 0x93/0x1f1-0x1f5 sets an object field from param_2[9]+2, then writes two Vec4 flag vectors into g_akTintColorConstants_011fa0c0_2 based on param_2[11].
 // @fnv 0x00b79410
-// src: COMMUNITY 0x00b79410
+// src: XBOX_DEBUG_PDB 0x00b79410
 // pdb: ShadowLightShader::SetupGeometryConstants_LandTextureMask | ShadowLightShader.obj | debug, upstream name already matches, high
 // pdb params: epass, apRenderPass
 // pdb locals: ic0, bset, ic1, itexture, kmask
@@ -408,7 +408,7 @@ void __stdcall ShadowLightShader_SetupGeometryConstants_LandTextureMask(unsigned
         int iValue = apRenderPass[9] + 2;
         if (iValue <= 3)
             iValue = 3;
-        *(int*)((char*)DAT_011fec38.m_pObject + 0x20) = iValue;
+        *(int*)((char*)g_spLightColorsConstantEntry.m_pObject + 0x20) = iValue;
         break;
     }
     case 0x1f6:
@@ -420,49 +420,49 @@ void __stdcall ShadowLightShader_SetupGeometryConstants_LandTextureMask(unsigned
     }
 
     int c = apRenderPass[11];
-    _DAT_011FA0C0[iSlotA] =
+    g_akTintColorConstants_011fa0c0_2[iSlotA] =
         Vec4(c == 1 ? 1.0f : 0.0f, c == 2 ? 1.0f : 0.0f, c == 3 ? 1.0f : 0.0f, c == 4 ? 1.0f : 0.0f);
-    _DAT_011FA0C0[iSlotB] =
+    g_akTintColorConstants_011fa0c0_2[iSlotB] =
         Vec4(c == 5 ? 1.0f : 0.0f, c == 6 ? 1.0f : 0.0f, c == 7 ? 1.0f : 0.0f, c == 8 ? 1.0f : 0.0f);
 }
 
-extern const float g_011c3bb8_arg1;
-extern float DAT_011fd948;
+extern const float fLODFadeOutPercent_default;
+extern float g_fRefractionFadeFactor;
 
 // @fnv 0x00b796f0
-// src: COMMUNITY 0x00b796f0
+// src: XBOX_DEBUG_PDB 0x00b796f0
 // pdb: ShadowLightShader::SetupGeometryConstants_RefractionPower | ShadowLightShader.obj | debug, upstream name already matches, high
 // pdb params: pprop
 void __stdcall ShadowLightShader_SetupGeometryConstants_RefractionPower(const char* pprop)
 {
-    if (*((const char*)DAT_011fec70.m_pObject + 8) != 0)
+    if (*((const char*)g_spRefractionParamsConstantEntry.m_pObject + 8) != 0)
     {
-        *const_cast<float*>(DAT_011fd944) = *(const float*)(pprop + 0xe0);
+        *const_cast<float*>(g_afRefractionPowerConstant) = *(const float*)(pprop + 0xe0);
         if ((*(const unsigned int*)(pprop + 0x24) & 0x10) > 0)
-            DAT_011fd948 = g_011c3bb8_arg1;
+            g_fRefractionFadeFactor = fLODFadeOutPercent_default;
         else
-            DAT_011fd948 = 1.0f;
+            g_fRefractionFadeFactor = 1.0f;
     }
 }
 
-extern float DAT_011fa304;
-extern float DAT_011fa308;
-extern float DAT_011fa30c;
+extern float g_fLODTexParamsY;
+extern float g_fLODTexParamsZ;
+extern float g_fLODTexParamsW;
 
 struct Float4
 {
     float x, y, z, w;
 };
 
-// If the byte at offset 8 of DAT_011fec80.m_pObject is non-zero, copies four floats from param_1[0x3c..0x3f] into DAT_011fa300 as a Float4.
+// If the byte at offset 8 of g_spLODTexParamsConstantEntry.m_pObject is non-zero, copies four floats from param_1[0x3c..0x3f] into g_afLODTexParams as a Float4.
 // @fnv 0x00b798c0
-// src: COMMUNITY 0x00b798c0
+// src: XBOX_DEBUG_PDB 0x00b798c0
 // pdb: ShadowLightShader::SetupGeometryConstants_LODTexParams | ShadowLightShader.obj | debug, upstream name already matches, high
 // pdb params: pprop
 // pdb locals: texparams
 void __stdcall ShadowLightShader_SetupGeometryConstants_LODTexParams(const float* pprop)
 {
-    if (*reinterpret_cast<const char*>(reinterpret_cast<const char*>(DAT_011fec80.m_pObject) + 8) != 0)
+    if (*reinterpret_cast<const char*>(reinterpret_cast<const char*>(g_spLODTexParamsConstantEntry.m_pObject) + 8) != 0)
     {
         Float4 v;
         v.x = pprop[0x3c];
@@ -470,13 +470,13 @@ void __stdcall ShadowLightShader_SetupGeometryConstants_LODTexParams(const float
         v.w = pprop[0x3e];
         v.z = pprop[0x3f];
 
-        *reinterpret_cast<Float4*>(const_cast<float*>(DAT_011fa300)) = v;
+        *reinterpret_cast<Float4*>(const_cast<float*>(g_afLODTexParams)) = v;
     }
 }
 
 // Assigns pObj to the NiPointer at pThis+0x5c, releasing the old object and incrementing the new one's reference count.
 // @fnv 0x00b79950
-// src: GAMEBRYO_LIB 0x00b79950
+// src: XBOX_DEBUG_PDB 0x00b79950
 // pdb: NiD3DPass::SetVertexShader | NiXenonErrorShader.obj | debug, upstream name already matches, high
 // pdb params: pkVertexShader
 void __fastcall NiD3DPass_SetVertexShader(char* pkVertexShader, int, NiRefObject* pObj)
@@ -527,72 +527,72 @@ int __fastcall ShadowLightShader_GetShaderDeclaration(unsigned char* _this, int,
     return *reinterpret_cast<int*>(_this + 0x6c);
 }
 
-extern int DAT_011fdff8[];
-extern int DAT_011febd4;
+extern int g_passTable_011fdff8[];
+extern int g_ShadowLightPassStageArrayEnd;
 
 typedef void(__thiscall* Fn128)(void*, int);
 
-// Calls the virtual function at offset 0x128 on self for each int in DAT_011fdff8 up to &DAT_011febd4.
+// Calls the virtual function at offset 0x128 on self for each int in g_passTable_011fdff8 up to &g_ShadowLightPassStageArrayEnd.
 // @fnv 0x00b78a40
-// src: COMMUNITY 0x00b78a40
+// src: XBOX_RETAIL_PDB 0x00b78a40
 // pdb: ShadowLightShader::ClearPassStages | ShadowLightShader.obj | retail, upstream name already matches, high
 // pdb locals: i
 void __fastcall ShadowLightShader_ClearPassStages(void** self)
 {
-    int* p = DAT_011fdff8;
+    int* p = g_passTable_011fdff8;
     do
     {
         reinterpret_cast<Fn128*>(*self)[0x128 / 4](self, *p);
         ++p;
-    } while (reinterpret_cast<int>(p) < reinterpret_cast<int>(&DAT_011febd4));
+    } while (reinterpret_cast<int>(p) < reinterpret_cast<int>(&g_ShadowLightPassStageArrayEnd));
 }
 
-extern float DAT_012023e0;
-extern float DAT_011fd958;
+extern float g_fShaderRangeDivisor;
+extern float g_fFarNearResetValue;
 
 // @fnv 0x00b78a70
-// src: COMMUNITY 0x00b78a70
+// src: XBOX_DEBUG_PDB 0x00b78a70
 // pdb: ShadowLightShader::UpdateFarNear | ShadowLightShader.obj | debug, upstream name already matches, high
 void ShadowLightShader_UpdateFarNear()
 {
-    const_cast<float*>(DAT_011fd954)[0] = 1.0f / DAT_012023e0;
-    DAT_011fd958 = 0.0f;
+    const_cast<float*>(shaderConstant_011fd954)[0] = 1.0f / g_fShaderRangeDivisor;
+    g_fFarNearResetValue = 0.0f;
 }
 
-extern const double runtimeInitializationDouble5;
-extern float DAT_011f474c;
-extern float DAT_011f4750;
-extern float DAT_011f95f4;
-extern float DAT_011f95f8;
-extern float DAT_011f95fc;
-extern float DAT_011f9600;
+extern const double kDouble_15_01015a38;
+extern float g_kWorldPositionOffset;
+extern float g_fPosAdjustY;
+extern float g_fRectCenterX;
+extern float g_fRectCenterY;
+extern float g_fRectHalfWidth;
+extern float g_fRectHalfHeight;
 
 
 
 // @fnv 0x00b79100
-// src: COMMUNITY 0x00b79100
+// src: XBOX_DEBUG_PDB 0x00b79100
 // pdb: ShadowLightShader::SetupGeometryConstants_HighDetailRange | ShadowLightShader.obj | debug, upstream name already matches, high
 // pdb params: apGeometry
 // pdb locals: adjustedLoadedRange, ploadedRange
 void __stdcall ShadowLightShader_SetupGeometryConstants_HighDetailRange(int apGeometry)
 {
-    if ((*reinterpret_cast<char**>(&DAT_011fec18))[8])
+    if ((*reinterpret_cast<char**>(&g_spHighDetailRangeConstantEntry))[8])
     {
         Vec4 v;
-        v.x = DAT_011f95f4 - DAT_011f474c;
-        v.y = DAT_011f95f8 - DAT_011f4750;
-        v.z = DAT_011f95fc - runtimeInitializationDouble5;
-        v.w = DAT_011f9600 - runtimeInitializationDouble5;
-        *reinterpret_cast<Vec4*>(const_cast<float*>(DAT_011fa2e0)) = v;
+        v.x = g_fRectCenterX - g_kWorldPositionOffset;
+        v.y = g_fRectCenterY - g_fPosAdjustY;
+        v.z = g_fRectHalfWidth - kDouble_15_01015a38;
+        v.w = g_fRectHalfHeight - kDouble_15_01015a38;
+        *reinterpret_cast<Vec4*>(const_cast<float*>(g_afHighDetailRange)) = v;
     }
 }
 
-extern NiBound DAT_011f4288;
-extern float DAT_011f474c;
-extern float DAT_011f4750;
-extern float DAT_011f4754;
-extern float DAT_011fd8b8;
-extern float DAT_011fd8bc;
+extern NiBound g_defaultBound;
+extern float g_kWorldPositionOffset;
+extern float g_fPosAdjustY;
+extern float g_fPosAdjustZ;
+extern float g_fWorldBoundCenterY;
+extern float g_fWorldBoundCenterZ;
 
 // @fnv 0x00b79180
 // src: COMMUNITY 0x00b79180
@@ -602,20 +602,20 @@ extern float DAT_011fd8bc;
 // pdb locals: auiCurrentPass, pprop
 void __stdcall ShadowLightShader_SetupGeometryConstants_WorldBoundCenter(void* param_1)
 {
-    NiShaderConstantMapEntry* p = *(NiShaderConstantMapEntry**)(void*)&DAT_011fec1c;
+    NiShaderConstantMapEntry* p = *(NiShaderConstantMapEntry**)(void*)&g_spBoundCenterConstantEntry;
     if (*(unsigned char*)((unsigned char*)p + 8) != 0)
     {
         float* pFloats = *(float**)((unsigned char*)param_1 + 0x20);
         if (pFloats == 0)
-            pFloats = (float*)&DAT_011f4288;
+            pFloats = (float*)&g_defaultBound;
 
         float vals[3];
-        vals[0] = pFloats[0] - DAT_011f474c;
-        vals[1] = pFloats[1] - DAT_011f4750;
-        vals[2] = pFloats[2] - DAT_011f4754;
-        *(float*)DAT_011fd8b4 = vals[0];
-        DAT_011fd8b8 = vals[1];
-        DAT_011fd8bc = vals[2];
+        vals[0] = pFloats[0] - g_kWorldPositionOffset;
+        vals[1] = pFloats[1] - g_fPosAdjustY;
+        vals[2] = pFloats[2] - g_fPosAdjustZ;
+        *(float*)g_fWorldBoundCenterX = vals[0];
+        g_fWorldBoundCenterY = vals[1];
+        g_fWorldBoundCenterZ = vals[2];
     }
 }
 
@@ -643,7 +643,7 @@ GO* __cdecl AllocateGOArray(unsigned int count)
     return new GO[count];
 }
 
-struct FUN_00b79d80_obj
+struct NiD3DShader_SetUsesNiRenderState_Class
 {
     char pad[0x24];
     bool flag;
@@ -651,13 +651,13 @@ struct FUN_00b79d80_obj
 
 // @fnv 0x00b79d80
 // src: COMMUNITY 0x00b79d80
-bool __fastcall NiD3DShader_SetUsesNiRenderState(FUN_00b79d80_obj* self, int edx, bool value)
+bool __fastcall NiD3DShader_SetUsesNiRenderState(NiD3DShader_SetUsesNiRenderState_Class* self, int edx, bool value)
 {
     self->flag = value;
     return true;
 }
 
-struct FUN_00b79da0_obj
+struct NiD3DShaderInterface_SetIsBestImplementation_Class
 {
     char pad[0x20];
     bool flag;
@@ -666,23 +666,23 @@ struct FUN_00b79da0_obj
 // Stores the given boolean value into the flag field of the object.
 // @fnv 0x00b79da0
 // src: XBOX_PDB 0x00b79da0
-void __fastcall NiD3DShaderInterface_SetIsBestImplementation(FUN_00b79da0_obj* self, int edx, bool value)
+void __fastcall NiD3DShaderInterface_SetIsBestImplementation(NiD3DShaderInterface_SetIsBestImplementation_Class* self, int edx, bool value)
 {
     self->flag = value;
 }
 
-extern const char g_012022b4_arg1[];
+extern const char ParallaxShader_ms_RTTI_base[];
 
 // @fnv 0x00b79dd0
 // src: COMMUNITY 0x00b79dd0
 const char* __cdecl ShadowLightShader_GetRTTI()
 {
-    return g_012022b4_arg1;
+    return ParallaxShader_ms_RTTI_base;
 }
 
 extern int _fnv_particle_shader_renderer_level;
 
-struct FUN_00b78980_shell
+struct ReloadShaders_Class
 {
     void __thiscall ShadowLightShader_PresetZOnlyPasses_1x();
     void __thiscall ShadowLightShader_PresetAmbientPasses_1x();
@@ -714,7 +714,7 @@ struct FUN_00b78980_shell
 // @fnv 0x00b78980
 // src: XBOX_RETAIL_PDB 0x00b78980
 // pdb: ShadowLightShader::ReloadShaders | ShadowLightShader.obj | retail, object-file gap fill, high
-void __thiscall FUN_00b78980_shell::ShadowLightShader_ReloadShaders()
+void __thiscall ReloadShaders_Class::ShadowLightShader_ReloadShaders()
 {
     ((void(__thiscall*)(void*))(*(void***)this)[0x51])(this);
     ShadowLightShader_PresetZOnlyPasses_1x();
@@ -749,29 +749,29 @@ void __thiscall FUN_00b78980_shell::ShadowLightShader_ReloadShaders()
     }
 }
 
-namespace fnv_00b78ef0 {
-struct Matrix_b78ef0
+namespace fnv_UpdateEyePosition {
+struct UpdateEyePosition_Matrix
 {
     float m[16];
 };
-void* __stdcall D3DXVec3TransformCoord_00ee6df8(NiPoint3* out, const NiPoint3* v, const Matrix_b78ef0* m);
-extern float DAT_011f474c;
-extern float DAT_011f4750;
-extern float DAT_011f4754;
-extern float DAT_011fa2a0;
-extern float DAT_011fa2a4;
-extern float DAT_011fa2a8;
+void* __stdcall BSTransformCoord_00ee6df8(NiPoint3* out, const NiPoint3* v, const UpdateEyePosition_Matrix* m);
+extern float g_kWorldPositionOffset;
+extern float g_fPosAdjustY;
+extern float g_fPosAdjustZ;
+extern float g_kBSOrigin_011fa2a0;
+extern float g_fEyePosOverrideY;
+extern float g_fEyePosOverrideZ;
 
 // @fnv 0x00b78ef0
 // pdb: ShadowLightShader::SetupGeometryConstants_EyePos | ShadowLightShader.obj | debug, call graph, low
 // pdb params: epass, aWorld, d3dInvWorld
 // pdb locals: eyepos, vEyeObjectPos, vEyePos, vEyeDir
-void __stdcall UpdateEyePosition(unsigned int type, char* geom, Matrix_b78ef0 matrix)
+void __stdcall UpdateEyePosition(unsigned int type, char* geom, UpdateEyePosition_Matrix matrix)
 {
-    if ((*(char**)&DAT_011febfc)[8] || (*(char**)&DAT_011fec44)[8])
+    if ((*(char**)&g_spEyePositionConstantEntry)[8] || (*(char**)&g_spEyePositionConstant)[8])
     {
-        float* eyePos = (float*)DAT_011fd894;
-        float* eyeDir = (float*)DAT_011fd8a4;
+        float* eyePos = (float*)g_afEyePositionConstant;
+        float* eyeDir = (float*)g_afEyeDirectionConstant;
         switch (type)
         {
         case 0x244:
@@ -783,9 +783,9 @@ void __stdcall UpdateEyePosition(unsigned int type, char* geom, Matrix_b78ef0 ma
         case 0x24a:
         case 0x24b: {
             NiPoint3& pos = *(NiPoint3*)matrix.m;
-            pos.x = DAT_011fa2a0;
-            pos.y = DAT_011fa2a4;
-            pos.z = DAT_011fa2a8;
+            pos.x = g_kBSOrigin_011fa2a0;
+            pos.y = g_fEyePosOverrideY;
+            pos.z = g_fEyePosOverrideZ;
             NiPoint3 dir;
             dir.x = pos.x - *(float*)(geom + 0x24);
             dir.y = pos.y - *(float*)(geom + 0x28);
@@ -795,9 +795,9 @@ void __stdcall UpdateEyePosition(unsigned int type, char* geom, Matrix_b78ef0 ma
             eyeDir[1] = dir.y;
             eyeDir[2] = dir.z;
             eyeDir[3] = 0.0f;
-            pos.x -= DAT_011f474c;
-            pos.y -= DAT_011f4750;
-            pos.z -= DAT_011f4754;
+            pos.x -= g_kWorldPositionOffset;
+            pos.y -= g_fPosAdjustY;
+            pos.z -= g_fPosAdjustZ;
             eyePos[0] = pos.x;
             eyePos[1] = pos.y;
             eyePos[2] = pos.z;
@@ -807,10 +807,10 @@ void __stdcall UpdateEyePosition(unsigned int type, char* geom, Matrix_b78ef0 ma
         default: {
             NiPoint3 out;
             NiPoint3 pos;
-            pos.x = DAT_011fa2a0;
-            pos.y = DAT_011fa2a4;
-            pos.z = DAT_011fa2a8;
-            D3DXVec3TransformCoord_00ee6df8(&out, &pos, &matrix);
+            pos.x = g_kBSOrigin_011fa2a0;
+            pos.y = g_fEyePosOverrideY;
+            pos.z = g_fEyePosOverrideZ;
+            BSTransformCoord_00ee6df8(&out, &pos, &matrix);
             eyePos[0] = out.x;
             eyePos[1] = out.y;
             eyePos[2] = out.z;
@@ -820,15 +820,15 @@ void __stdcall UpdateEyePosition(unsigned int type, char* geom, Matrix_b78ef0 ma
         }
     }
 }
-}  // namespace fnv_00b78ef0
+}  // namespace fnv_UpdateEyePosition
 
 struct BSFogProperty;
 BSFogProperty* __cdecl BSShaderManager_GetFogProperty(int);
-extern unsigned char DAT_011f91c4;
-extern float DAT_010af2f0;
-extern float DAT_011fa2d4;
-extern float DAT_011fa2d8;
-extern float DAT_011fa2dc;
+extern unsigned char g_ucCurrentSceneGraphIndex;
+extern float kFloat_0p00390625;
+extern float g_fShaderToggleConstantY;
+extern float g_fShaderGeometryAlpha;
+extern float g_fShaderAlphaConstant;
 struct GeomS
 {
     virtual void Gb0();
@@ -1012,51 +1012,51 @@ struct ShaderS
     void ApplyFogAndAlpha(unsigned int uiPass, void* pArg2, GeomS* pGeom, void* pArg4, PropS* pProp, MatS* pMatrix);
 };
 
-// Sets fog or pass-specific state, then updates DAT_011fa2dc/DAT_011fa2d8 alpha values from the geometry and material flags.
+// Sets fog or pass-specific state, then updates g_fShaderAlphaConstant/g_fShaderGeometryAlpha alpha values from the geometry and material flags.
 // @fnv 0x00b795b0
 // pdb: ShadowLightShader::SetupGeometryConstants_Toggles | ShadowLightShader.obj | debug, call graph, low
 // pdb params: epass, pgeometry, pprop, pmaterialProperty, apRenderPass, palphaProp
 // pdb locals: pmasktex
 void ShaderS::ApplyFogAndAlpha(unsigned int uiPass, void* pArg2, GeomS* pGeom, void* pArg4, PropS* pProp, MatS* pMatrix)
 {
-    if (!(*(char**)&DAT_011fec40)[8])
+    if (!(*(char**)&g_spTogglesConstantEntry)[8])
         return;
     if (uiPass - 0x1f7 <= 0x37)
         ShadowLightShader_UpdateTogglesConstantLand(pArg2, 0, pGeom, 0);
     else
-        SetFog(pArg2, BSShaderManager_GetFogProperty(DAT_011f91c4), pArg4);
+        SetFog(pArg2, BSShaderManager_GetFogProperty(g_ucCurrentSceneGraphIndex), pArg4);
     if (pProp && !pProp->bFlag)
-        DAT_011fa2d4 = 0.0f;
+        g_fShaderToggleConstantY = 0.0f;
     if (!((((GeomData*)pGeom)->uiFlags & 0x4000) > 0) && (uiPass < 0x248 || uiPass > 0x24b))
     {
         if ((unsigned char)(pMatrix->usFlags >> 9) & 1)
         {
             float fRef = pMatrix->ucAlpha;
             float fAlpha = 1.0 > fRef ? 1.0f : fRef;
-            DAT_011fa2dc = fAlpha / 255.0;
+            g_fShaderAlphaConstant = fAlpha / 255.0;
         }
         else
         {
-            DAT_011fa2dc = pMatrix->GetBit(1) ? DAT_010af2f0 : 0.0f;
+            g_fShaderAlphaConstant = pMatrix->GetBit(1) ? kFloat_0p00390625 : 0.0f;
         }
         return;
     }
     if (uiPass - 0x248 <= 3)
     {
-        DAT_011fa2dc = pGeom->GetFlag(5, 0) ? 1.0f : 0.0f;
-        DAT_011fa2d8 = ((GeomData*)pGeom)->fAlpha;
+        g_fShaderAlphaConstant = pGeom->GetFlag(5, 0) ? 1.0f : 0.0f;
+        g_fShaderGeometryAlpha = ((GeomData*)pGeom)->fAlpha;
     }
 }
 
-namespace fnv_00b7a170 {
+namespace fnv_ResetShaderState {
 void* _fnv_zlib_memset(void*, int, unsigned int);
-extern NiPointer<NiShaderConstantMapEntry> DAT_011fdd88[156];
-extern NiPointer<NiShaderConstantMapEntry> DAT_011fda48[208];
-extern NiD3DPass* DAT_011fdff8[759];
-extern int DAT_011fcc80[759];
-extern int DAT_011fc0a0[759];
-extern int DAT_011fb4c0[759];
-extern int DAT_011fa8e0[759];
+extern NiPointer<NiShaderConstantMapEntry> g_aspShadowLightVertexShaders[156];
+extern NiPointer<NiShaderConstantMapEntry> shaderModel1Programs_011fda48[208];
+extern NiD3DPass* g_passTable_011fdff8[759];
+extern int g_auiShaderPassEnableMasks[759];
+extern int g_auiShaderPassEnableTable[759];
+extern int g_aiShaderPassMaskTable[759];
+extern int g_aiShaderPassCacheTable[759];
 
 // Initializes the shader system, clears constant map entries and pass arrays, releases stored passes, and zeroes the shader state buffers.
 // @fnv 0x00b7a170
@@ -1067,36 +1067,36 @@ bool __fastcall ResetShaderState(BSShader* shader)
     shader->BSShader::Initialize();
     int i;
     for (i = 0; i < 156; i++)
-        DAT_011fdd88[i] = 0;
+        g_aspShadowLightVertexShaders[i] = 0;
     for (i = 0; i < 208; i++)
-        DAT_011fda48[i] = 0;
+        shaderModel1Programs_011fda48[i] = 0;
     for (i = 0; i < 759; i++)
     {
-        NiD3DPass* pPass = DAT_011fdff8[i];
+        NiD3DPass* pPass = g_passTable_011fdff8[i];
         if (pPass)
         {
             if (--pPass->m_uiRefCount == 0)
                 pPass->DestroyPass();
-            DAT_011fdff8[i] = 0;
+            g_passTable_011fdff8[i] = 0;
         }
     }
     for (i = 0; i < 22; i++)
-        (&DAT_011febd8)[i] = 0;
+        (&g_aspSecondMapConstantEntries)[i] = 0;
     for (i = 0; i < 22; i++)
-        (&DAT_011fec30)[i] = 0;
-    _fnv_zlib_memset(DAT_011fcc80, 0, 0xbdc);
-    _fnv_zlib_memset(DAT_011fc0a0, 0, 0xbdc);
-    _fnv_zlib_memset(DAT_011fb4c0, 0, 0xbdc);
-    _fnv_zlib_memset(DAT_011fa8e0, 0, 0xbdc);
+        (&g_aspFirstMapConstantEntries)[i] = 0;
+    _fnv_zlib_memset(g_auiShaderPassEnableMasks, 0, 0xbdc);
+    _fnv_zlib_memset(g_auiShaderPassEnableTable, 0, 0xbdc);
+    _fnv_zlib_memset(g_aiShaderPassMaskTable, 0, 0xbdc);
+    _fnv_zlib_memset(g_aiShaderPassCacheTable, 0, 0xbdc);
     return true;
 }
-}  // namespace fnv_00b7a170
+}  // namespace fnv_ResetShaderState
 
-namespace fnv_00b7a730 {
-extern NiPointer<NiD3DPass> DAT_011fdff8[0x2f7];
-extern NiD3DVertexShader* DAT_011fdd88;
+namespace fnv_InitializePasses {
+extern NiPointer<NiD3DPass> g_passTable_011fdff8[0x2f7];
+extern NiD3DVertexShader* g_aspShadowLightVertexShaders;
 extern int _fnv_particle_shader_renderer_level;
-struct FUN_00b78980_shell
+struct ReloadShaders_Class
 {
     void ShadowLightShader_PresetAmbientPasses_1x();
     void ConfigureRenderPasses();
@@ -1126,14 +1126,14 @@ struct FUN_00b78980_shell
     bool InitializePasses();
 };
 
-// Resets all 0x2f7 NiD3DPass entries to DAT_011fdd88, then runs the base pass setup and, at particle shader level >= 2, the extra setup routines; returns true.
+// Resets all 0x2f7 NiD3DPass entries to g_aspShadowLightVertexShaders, then runs the base pass setup and, at particle shader level >= 2, the extra setup routines; returns true.
 // @fnv 0x00b7a730
-bool FUN_00b78980_shell::InitializePasses()
+bool ReloadShaders_Class::InitializePasses()
 {
     for (unsigned int i = 0; i < 0x2f7; i++)
     {
-        NiD3DPass::CreateD3DPass(DAT_011fdff8[i]);
-        DAT_011fdff8[i]->m_spVertexShader = DAT_011fdd88;
+        NiD3DPass::CreateD3DPass(g_passTable_011fdff8[i]);
+        g_passTable_011fdff8[i]->m_spVertexShader = g_aspShadowLightVertexShaders;
     }
     ShadowLightShader_PresetZOnlyPasses_1x();
     ShadowLightShader_PresetConstAlphaPasses_1x();
@@ -1168,10 +1168,10 @@ bool FUN_00b78980_shell::InitializePasses()
     }
     return true;
 }
-}  // namespace fnv_00b7a730
+}  // namespace fnv_InitializePasses
 
 extern "C" void* _fnv_zlib_memset(void*, int, unsigned int);
-void __cdecl FUN_00be0c00(const char* param_1, char* param_2);
+void __cdecl MakePath(const char* param_1, char* param_2);
 int __cdecl sprintf_s(char* buf, unsigned int size, const char* fmt, ...);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
@@ -1181,10 +1181,10 @@ struct RefObj
     virtual void Release();
     long refCount;
 };
-extern RefObj* DAT_011fdd88[];
-extern RefObj* DAT_011fde04[];
-extern RefObj* DAT_011fde5c[];
-extern int DAT_011f91c0;
+extern RefObj* g_aspShadowLightVertexShaders[];
+extern RefObj* g_aspShadowLightVertexShadersFrom31[];
+extern RefObj* g_aspShadowLightVertexShadersFrom53[];
+extern int _fnv_particle_shader_renderer_level_011f91c0;
 struct ShaderEntry
 {
     const char* f00;
@@ -1210,7 +1210,7 @@ struct ShaderEntry
 struct B71
 {
     void ShadowLightShader_LoadVertexShaders();
-    void* FUN_00be0fe0(char* apFilename, const char** apMacro, const char* apTarget, char* apCacheName);
+    void* CompileVertexShaderHLSL(char* apFilename, const char** apMacro, const char* apTarget, char* apCacheName);
 };
 // Fills a shader-entry table and creates/refreshes the vertex shader objects in three global arrays, releasing replaced ones.
 // @fnv 0x00b71bf0
@@ -2156,10 +2156,10 @@ void B71::ShadowLightShader_LoadVertexShaders()
         {
             if (e->f00 != 0)
             {
-                FUN_00be0c00(e->f00, pathBuffers[0]);
+                MakePath(e->f00, pathBuffers[0]);
                 sprintf_s(pathBuffers[1], 0x104, "SLS1%03i.vso", i);
-                RefObj* pNewShader = (RefObj*)FUN_00be0fe0(pathBuffers[0], &e->f01, "vs_2_0", pathBuffers[1]);
-                RefObj* pOldShader = DAT_011fdd88[i];
+                RefObj* pNewShader = (RefObj*)CompileVertexShaderHLSL(pathBuffers[0], &e->f01, "vs_2_0", pathBuffers[1]);
+                RefObj* pOldShader = g_aspShadowLightVertexShaders[i];
                 if (pOldShader != pNewShader)
                 {
                     if (pOldShader != 0)
@@ -2167,7 +2167,7 @@ void B71::ShadowLightShader_LoadVertexShaders()
                         if (InterlockedDecrement(&pOldShader->refCount) == 0)
                             pOldShader->Release();
                     }
-                    DAT_011fdd88[i] = pNewShader;
+                    g_aspShadowLightVertexShaders[i] = pNewShader;
                     if (pNewShader != 0)
                         InterlockedIncrement(&pNewShader->refCount);
                 }
@@ -2181,10 +2181,10 @@ void B71::ShadowLightShader_LoadVertexShaders()
         {
             if (e->f00 != 0)
             {
-                FUN_00be0c00(e->f00, pathBuffers[0]);
+                MakePath(e->f00, pathBuffers[0]);
                 sprintf_s(pathBuffers[1], 0x104, "SLS1S%03i.vso", i);
-                RefObj* pNewShader = (RefObj*)FUN_00be0fe0(pathBuffers[0], &e->f01, "vs_2_0", pathBuffers[1]);
-                RefObj* pOldShader = DAT_011fde04[i];
+                RefObj* pNewShader = (RefObj*)CompileVertexShaderHLSL(pathBuffers[0], &e->f01, "vs_2_0", pathBuffers[1]);
+                RefObj* pOldShader = g_aspShadowLightVertexShadersFrom31[i];
                 if (pOldShader != pNewShader)
                 {
                     if (pOldShader != 0)
@@ -2192,14 +2192,14 @@ void B71::ShadowLightShader_LoadVertexShaders()
                         if (InterlockedDecrement(&pOldShader->refCount) == 0)
                             pOldShader->Release();
                     }
-                    DAT_011fde04[i] = pNewShader;
+                    g_aspShadowLightVertexShadersFrom31[i] = pNewShader;
                     if (pNewShader != 0)
                         InterlockedIncrement(&pNewShader->refCount);
                 }
             }
         }
     }
-    if (DAT_011f91c0 >= 2)
+    if (_fnv_particle_shader_renderer_level_011f91c0 >= 2)
     {
         {
             int i = 0;
@@ -2208,20 +2208,20 @@ void B71::ShadowLightShader_LoadVertexShaders()
             {
                 if (e->f00 == 0)
                 {
-                    RefObj* pOldShader = DAT_011fde5c[i];
+                    RefObj* pOldShader = g_aspShadowLightVertexShadersFrom53[i];
                     if (pOldShader != 0)
                     {
                         if (InterlockedDecrement(&pOldShader->refCount) == 0)
                             pOldShader->Release();
-                        DAT_011fde5c[i] = 0;
+                        g_aspShadowLightVertexShadersFrom53[i] = 0;
                     }
                 }
                 else
                 {
-                    FUN_00be0c00(e->f00, pathBuffers[0]);
+                    MakePath(e->f00, pathBuffers[0]);
                     sprintf_s(pathBuffers[1], 0x104, "SLS2%03i.vso", i);
-                    RefObj* pNewShader = (RefObj*)FUN_00be0fe0(pathBuffers[0], &e->f01, "vs_2_0", pathBuffers[1]);
-                    RefObj* pOldShader = DAT_011fde5c[i];
+                    RefObj* pNewShader = (RefObj*)CompileVertexShaderHLSL(pathBuffers[0], &e->f01, "vs_2_0", pathBuffers[1]);
+                    RefObj* pOldShader = g_aspShadowLightVertexShadersFrom53[i];
                     if (pOldShader != pNewShader)
                     {
                         if (pOldShader != 0)
@@ -2229,7 +2229,7 @@ void B71::ShadowLightShader_LoadVertexShaders()
                             if (InterlockedDecrement(&pOldShader->refCount) == 0)
                                 pOldShader->Release();
                         }
-                        DAT_011fde5c[i] = pNewShader;
+                        g_aspShadowLightVertexShadersFrom53[i] = pNewShader;
                         if (pNewShader != 0)
                             InterlockedIncrement(&pNewShader->refCount);
                     }
@@ -2279,7 +2279,7 @@ inline void NiD3DPass::SetPixelShader(NiD3DPixelShader* pkPixelShader)
     m_spPixelShader = pkPixelShader;
 }
 
-namespace fnv_00bebd20 {
+namespace fnv_PresetADTPasses_2x {
 typedef bool SAVETYPE;
 
 class NiD3DBaseTexture;
@@ -2451,206 +2451,206 @@ inline void SetFlag2(unsigned int& ruiFlag, unsigned int uiValue)
     SetFlag(ruiFlag, uiValue);
 }
 
-extern NiD3DBaseTexture* DAT_011f9534;
-extern unsigned int DAT_011faccc;
-extern unsigned int DAT_011facd0;
-extern unsigned int DAT_011facd4;
-extern unsigned int DAT_011facd8;
-extern unsigned int DAT_011facdc;
-extern unsigned int DAT_011facf0;
-extern unsigned int DAT_011facf8;
-extern unsigned int DAT_011fad04;
-extern unsigned int DAT_011fad08;
-extern unsigned int DAT_011fad0c;
-extern unsigned int DAT_011fad10;
-extern unsigned int DAT_011fad20;
-extern unsigned int DAT_011fad24;
-extern unsigned int DAT_011fad28;
-extern unsigned int DAT_011fad34;
-extern unsigned int DAT_011fad38;
-extern unsigned int DAT_011fad3c;
-extern unsigned int DAT_011fad4c;
-extern unsigned int DAT_011fad50;
-extern unsigned int DAT_011fad54;
-extern unsigned int DAT_011fad60;
-extern unsigned int DAT_011fad64;
-extern unsigned int DAT_011fad68;
-extern unsigned int DAT_011fad78;
-extern unsigned int DAT_011fad7c;
-extern unsigned int DAT_011fad80;
-extern unsigned int DAT_011fb1b4;
-extern unsigned int DAT_011fb8ac;
-extern unsigned int DAT_011fb8b0;
-extern unsigned int DAT_011fb8b4;
-extern unsigned int DAT_011fb8b8;
-extern unsigned int DAT_011fb8bc;
-extern unsigned int DAT_011fb8d0;
-extern unsigned int DAT_011fb8d4;
-extern unsigned int DAT_011fb8d8;
-extern unsigned int DAT_011fb8e4;
-extern unsigned int DAT_011fb8e8;
-extern unsigned int DAT_011fb8ec;
-extern unsigned int DAT_011fb8f0;
-extern unsigned int DAT_011fb900;
-extern unsigned int DAT_011fb904;
-extern unsigned int DAT_011fb908;
-extern unsigned int DAT_011fb914;
-extern unsigned int DAT_011fb918;
-extern unsigned int DAT_011fb91c;
-extern unsigned int DAT_011fb92c;
-extern unsigned int DAT_011fb930;
-extern unsigned int DAT_011fb934;
-extern unsigned int DAT_011fb940;
-extern unsigned int DAT_011fb944;
-extern unsigned int DAT_011fb948;
-extern unsigned int DAT_011fb958;
-extern unsigned int DAT_011fb95c;
-extern unsigned int DAT_011fb960;
-extern unsigned int DAT_011fbd94;
-extern unsigned int DAT_011fc0e0;
-extern unsigned int DAT_011fc0e4;
-extern unsigned int DAT_011fc0e8;
-extern unsigned int DAT_011fc0ec;
-extern unsigned int DAT_011fc48c;
-extern unsigned int DAT_011fc490;
-extern unsigned int DAT_011fc494;
-extern unsigned int DAT_011fc498;
-extern unsigned int DAT_011fc49c;
-extern unsigned int DAT_011fc4b0;
-extern unsigned int DAT_011fc4b4;
-extern unsigned int DAT_011fc4b8;
-extern unsigned int DAT_011fc4c4;
-extern unsigned int DAT_011fc4c8;
-extern unsigned int DAT_011fc4cc;
-extern unsigned int DAT_011fc4d0;
-extern unsigned int DAT_011fc4e0;
-extern unsigned int DAT_011fc4e4;
-extern unsigned int DAT_011fc4e8;
-extern unsigned int DAT_011fc4f4;
-extern unsigned int DAT_011fc4f8;
-extern unsigned int DAT_011fc4fc;
-extern unsigned int DAT_011fc50c;
-extern unsigned int DAT_011fc510;
-extern unsigned int DAT_011fc514;
-extern unsigned int DAT_011fc520;
-extern unsigned int DAT_011fc524;
-extern unsigned int DAT_011fc528;
-extern unsigned int DAT_011fc538;
-extern unsigned int DAT_011fc53c;
-extern unsigned int DAT_011fc540;
-extern unsigned int DAT_011fc974;
-extern unsigned int DAT_011fccc0;
-extern unsigned int DAT_011fccc4;
-extern unsigned int DAT_011fccc8;
-extern unsigned int DAT_011fcccc;
-extern unsigned int DAT_011fd06c;
-extern unsigned int DAT_011fd070;
-extern unsigned int DAT_011fd074;
-extern unsigned int DAT_011fd078;
-extern unsigned int DAT_011fd07c;
-extern unsigned int DAT_011fd090;
-extern unsigned int DAT_011fd094;
-extern unsigned int DAT_011fd098;
-extern unsigned int DAT_011fd0a4;
-extern unsigned int DAT_011fd0a8;
-extern unsigned int DAT_011fd0ac;
-extern unsigned int DAT_011fd0b0;
-extern unsigned int DAT_011fd0c0;
-extern unsigned int DAT_011fd0c4;
-extern unsigned int DAT_011fd0c8;
-extern unsigned int DAT_011fd0d4;
-extern unsigned int DAT_011fd0d8;
-extern unsigned int DAT_011fd0dc;
-extern unsigned int DAT_011fd0ec;
-extern unsigned int DAT_011fd0f0;
-extern unsigned int DAT_011fd0f4;
-extern unsigned int DAT_011fd100;
-extern unsigned int DAT_011fd104;
-extern unsigned int DAT_011fd108;
-extern unsigned int DAT_011fd118;
-extern unsigned int DAT_011fd11c;
-extern unsigned int DAT_011fd120;
-extern unsigned int DAT_011fd554;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb08;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb0c;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb10;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb14;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb18;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb1c;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb20;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb24;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb28;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb2c;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb30;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb34;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb38;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb3c;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb40;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb44;
-extern NiPointer<NiD3DVertexShader> DAT_011fdb48;
-extern NiPointer<NiD3DVertexShader> DAT_011fdc20;
-extern NiPointer<NiD3DVertexShader> DAT_011fdc24;
-extern NiPointer<NiD3DVertexShader> DAT_011fdc28;
-extern NiPointer<NiD3DVertexShader> DAT_011fdc2c;
-extern NiPointer<NiD3DPixelShader> DAT_011fde5c;
-extern NiPointer<NiD3DPixelShader> DAT_011fde60;
-extern NiPointer<NiD3DPixelShader> DAT_011fde64;
-extern NiPointer<NiD3DPixelShader> DAT_011fde68;
-extern NiPointer<NiD3DPixelShader> DAT_011fde6c;
-extern NiPointer<NiD3DPixelShader> DAT_011fde70;
-extern NiPointer<NiD3DPixelShader> DAT_011fde74;
-extern NiPointer<NiD3DPixelShader> DAT_011fde78;
-extern NiPointer<NiD3DPixelShader> DAT_011fde7c;
-extern NiPointer<NiD3DPixelShader> DAT_011fde80;
-extern NiPointer<NiD3DPixelShader> DAT_011fde84;
-extern NiPointer<NiD3DPixelShader> DAT_011fde88;
-extern NiPointer<NiD3DPixelShader> DAT_011fdf58;
-extern NiPointer<NiD3DPixelShader> DAT_011fdf5c;
-extern NiPointer<NiD3DPixelShader> DAT_011fdf60;
-extern NiPointer<NiD3DPixelShader> DAT_011fdf64;
-extern NiPointer<D3DPassObj> DAT_011fe038;
-extern NiPointer<D3DPassObj> DAT_011fe03c;
-extern NiPointer<D3DPassObj> DAT_011fe040;
-extern NiPointer<D3DPassObj> DAT_011fe044;
-extern NiPointer<D3DPassObj> DAT_011fe3e4;
-extern NiPointer<D3DPassObj> DAT_011fe3e8;
-extern NiPointer<D3DPassObj> DAT_011fe3ec;
-extern NiPointer<D3DPassObj> DAT_011fe3f0;
-extern NiPointer<D3DPassObj> DAT_011fe3f4;
-extern NiPointer<D3DPassObj> DAT_011fe408;
-extern NiPointer<D3DPassObj> DAT_011fe40c;
-extern NiPointer<D3DPassObj> DAT_011fe410;
-extern NiPointer<D3DPassObj> DAT_011fe41c;
-extern NiPointer<D3DPassObj> DAT_011fe420;
-extern NiPointer<D3DPassObj> DAT_011fe424;
-extern NiPointer<D3DPassObj> DAT_011fe428;
-extern NiPointer<D3DPassObj> DAT_011fe438;
-extern NiPointer<D3DPassObj> DAT_011fe43c;
-extern NiPointer<D3DPassObj> DAT_011fe440;
-extern NiPointer<D3DPassObj> DAT_011fe44c;
-extern NiPointer<D3DPassObj> DAT_011fe450;
-extern NiPointer<D3DPassObj> DAT_011fe454;
-extern NiPointer<D3DPassObj> DAT_011fe464;
-extern NiPointer<D3DPassObj> DAT_011fe468;
-extern NiPointer<D3DPassObj> DAT_011fe46c;
-extern NiPointer<D3DPassObj> DAT_011fe478;
-extern NiPointer<D3DPassObj> DAT_011fe47c;
-extern NiPointer<D3DPassObj> DAT_011fe480;
-extern NiPointer<D3DPassObj> DAT_011fe490;
-extern NiPointer<D3DPassObj> DAT_011fe494;
-extern NiPointer<D3DPassObj> DAT_011fe498;
-extern NiPointer<D3DPassObj> DAT_011fe8cc;
+extern NiD3DBaseTexture* g_spAttenuationTexture;
+extern unsigned int g_uiADTPassFlags_0;
+extern unsigned int g_uiADTPassFlags_1;
+extern unsigned int g_uiADTPassFlags_2;
+extern unsigned int g_uiADTPassFlags_3;
+extern unsigned int g_uiADTPassFlags_4;
+extern unsigned int g_uiADTPassFlags_5;
+extern unsigned int g_uiADTPassFlags_6;
+extern unsigned int g_uiShadowPresetFlags_0;
+extern unsigned int g_uiShadowPresetFlags_1;
+extern unsigned int g_uiShadowPresetFlags_2;
+extern unsigned int g_uiShadowPresetFlags_3;
+extern unsigned int g_uiShadowPresetFlags_4;
+extern unsigned int g_uiShadowPresetFlags_5;
+extern unsigned int g_uiShadowPresetFlags_6;
+extern unsigned int g_uiShadowPresetFlags_7;
+extern unsigned int g_uiShadowPresetFlags_8;
+extern unsigned int g_uiShadowPresetFlags_9;
+extern unsigned int g_uiShadowPresetFlags_10;
+extern unsigned int g_uiShadowPresetFlags_11;
+extern unsigned int g_uiShadowPresetFlags_12;
+extern unsigned int g_uiShadowPresetFlags_13;
+extern unsigned int g_uiShadowPresetFlags_14;
+extern unsigned int g_uiShadowPresetFlags_15;
+extern unsigned int g_uiShadowPresetFlags_16;
+extern unsigned int g_uiShadowPresetFlags_17;
+extern unsigned int g_uiShadowPresetFlags_18;
+extern unsigned int g_uiADTPassValue_0;
+extern unsigned int g_uiADTPassFlags_0_011fb8ac;
+extern unsigned int g_uiADTPassFlags_1_011fb8b0;
+extern unsigned int g_uiADTPassFlags_2_011fb8b4;
+extern unsigned int g_uiADTPassFlags_3_011fb8b8;
+extern unsigned int g_uiADTPassFlags_4_011fb8bc;
+extern unsigned int g_uiADTPassFlags_9;
+extern unsigned int g_uiADTPassFlags_10;
+extern unsigned int g_uiADTPassFlags_11;
+extern unsigned int g_uiADTPassFlags_14;
+extern unsigned int g_uiADTPassFlags_15;
+extern unsigned int g_uiADTPassFlags_16;
+extern unsigned int g_uiADTPassFlags_17;
+extern unsigned int g_uiADTPassFlags_21;
+extern unsigned int g_uiADTPassFlags_22;
+extern unsigned int g_uiADTPassFlags_23;
+extern unsigned int g_uiADTPassFlags_26;
+extern unsigned int g_uiADTPassFlags_27;
+extern unsigned int g_uiADTPassFlags_28;
+extern unsigned int g_uiADTPassFlags_32;
+extern unsigned int g_uiADTPassFlags_33;
+extern unsigned int g_uiADTPassFlags_34;
+extern unsigned int g_uiADTPassFlags_37;
+extern unsigned int g_uiADTPassFlags_38;
+extern unsigned int g_uiADTPassFlags_39;
+extern unsigned int g_uiADTPassFlags_43;
+extern unsigned int g_uiADTPassFlags_44;
+extern unsigned int g_uiADTPassFlags_45;
+extern unsigned int g_uiShadowPassFlags_4;
+extern unsigned int g_uiShadowPassMode_15;
+extern unsigned int g_uiShadowPassMode_16;
+extern unsigned int g_uiShadowPassMode_17;
+extern unsigned int g_uiShadowPassMode_18;
+extern unsigned int g_uiShadowADT2xPassFlags_0;
+extern unsigned int g_uiShadowADT2xPassFlags_1;
+extern unsigned int g_uiShadowADT2xPassFlags_2;
+extern unsigned int g_uiShadowADT2xPassFlags_3;
+extern unsigned int g_uiShadowADT2xPassFlags_4;
+extern unsigned int g_uiShadowADT2xPassFlags_9;
+extern unsigned int g_uiShadowADT2xPassFlags_10;
+extern unsigned int g_uiShadowADT2xPassFlags_11;
+extern unsigned int g_uiShadowADT2xPassFlags_14;
+extern unsigned int g_uiShadowADT2xPassFlags_15;
+extern unsigned int g_uiShadowADT2xPassFlags_16;
+extern unsigned int g_uiShadowADT2xPassFlags_17;
+extern unsigned int g_uiShadowADT2xPassFlags_21;
+extern unsigned int g_uiShadowADT2xPassFlags_22;
+extern unsigned int g_uiShadowADT2xPassFlags_23;
+extern unsigned int g_uiShadowADT2xPassFlags_26;
+extern unsigned int g_uiShadowADT2xPassFlags_27;
+extern unsigned int g_uiShadowADT2xPassFlags_28;
+extern unsigned int g_uiShadowADT2xPassFlags_32;
+extern unsigned int g_uiShadowADT2xPassFlags_33;
+extern unsigned int g_uiShadowADT2xPassFlags_34;
+extern unsigned int g_uiShadowADT2xPassFlags_37;
+extern unsigned int g_uiShadowADT2xPassFlags_38;
+extern unsigned int g_uiShadowADT2xPassFlags_39;
+extern unsigned int g_uiShadowADT2xPassFlags_43;
+extern unsigned int g_uiShadowADT2xPassFlags_44;
+extern unsigned int g_uiShadowADT2xPassFlags_45;
+extern unsigned int g_uiADTPassFlags_2x_0;
+extern unsigned int g_uiSetBitsPassFlags_0;
+extern unsigned int g_uiSetBitsPassFlags_1;
+extern unsigned int g_uiSetBitsPassFlags_2;
+extern unsigned int g_uiSetBitsPassFlags_3;
+extern unsigned int g_uiADT2xPassFlags_0;
+extern unsigned int g_uiADT2xPassFlags_1;
+extern unsigned int g_uiADT2xPassFlags_2;
+extern unsigned int g_uiADT2xPassFlags_3;
+extern unsigned int g_uiADT2xPassFlags_4;
+extern unsigned int g_uiADT2xPassFlags_5;
+extern unsigned int g_uiADT2xPassFlags_6;
+extern unsigned int g_uiADT2xPassFlags_7;
+extern unsigned int g_uiADT2xPassFlags_8;
+extern unsigned int g_uiADT2xPassFlags_9;
+extern unsigned int g_uiADT2xPassFlags_10;
+extern unsigned int g_uiADT2xPassFlags_11;
+extern unsigned int g_uiADT2xPassFlags_12;
+extern unsigned int g_uiADT2xPassFlags_13;
+extern unsigned int g_uiADT2xPassFlags_14;
+extern unsigned int g_uiADT2xPassFlags_15;
+extern unsigned int g_uiADT2xPassFlags_16;
+extern unsigned int g_uiADT2xPassFlags_17;
+extern unsigned int g_uiADT2xPassFlags_18;
+extern unsigned int g_uiADT2xPassFlags_19;
+extern unsigned int g_uiADT2xPassFlags_20;
+extern unsigned int g_uiADT2xPassFlags_21;
+extern unsigned int g_uiADT2xPassFlags_22;
+extern unsigned int g_uiADT2xPassFlags_23;
+extern unsigned int g_uiADT2xPassFlags_24;
+extern unsigned int g_uiADT2xPassFlags_25;
+extern unsigned int g_uiADT2xPassFlags_26;
+extern unsigned int g_uiADTPassFlags2x;
+extern NiPointer<NiD3DVertexShader> shaderModel2Programs_011fdb08;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_0;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_1;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_2;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_3;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_4;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_5;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_6;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_7;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_8;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_9;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_10;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_11;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_12;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_13;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_14;
+extern NiPointer<NiD3DVertexShader> g_aspADTPassVertexShader_15;
+extern NiPointer<NiD3DVertexShader> g_spShadowLightShader_0;
+extern NiPointer<NiD3DVertexShader> g_spShadowLightShader_1;
+extern NiPointer<NiD3DVertexShader> g_spShadowLightShader_2;
+extern NiPointer<NiD3DVertexShader> g_spShadowLightShader_3;
+extern NiPointer<NiD3DPixelShader> g_aspShadowLightVertexShadersFrom53;
+extern NiPointer<NiD3DPixelShader> g_spADT2xVertexShader_54;
+extern NiPointer<NiD3DPixelShader> g_spADTPixelShader_0;
+extern NiPointer<NiD3DPixelShader> g_spADTPixelShader_1;
+extern NiPointer<NiD3DPixelShader> g_spADTPixelShader_2;
+extern NiPointer<NiD3DPixelShader> g_spADTPixelShader_3;
+extern NiPointer<NiD3DPixelShader> g_spADTPixelShader_4;
+extern NiPointer<NiD3DPixelShader> g_spADTPixelShader_5;
+extern NiPointer<NiD3DPixelShader> g_spADTPixelShader_6;
+extern NiPointer<NiD3DPixelShader> g_spADTPixelShader_7;
+extern NiPointer<NiD3DPixelShader> g_spADTPixelShader_8;
+extern NiPointer<NiD3DPixelShader> g_spADTPixelShader_9;
+extern NiPointer<NiD3DPixelShader> g_spExtraPassPixelShader_0;
+extern NiPointer<NiD3DPixelShader> g_spExtraPassPixelShader_1;
+extern NiPointer<NiD3DPixelShader> g_spExtraPassPixelShader_2;
+extern NiPointer<NiD3DPixelShader> g_spExtraPassPixelShader_3;
+extern NiPointer<D3DPassObj> g_spShadowLightPass_0;
+extern NiPointer<D3DPassObj> g_spShadowLightPass_1;
+extern NiPointer<D3DPassObj> g_spShadowLightPass_2;
+extern NiPointer<D3DPassObj> g_spShadowLightPass_3;
+extern NiPointer<D3DPassObj> g_spADTPass2x_0;
+extern NiPointer<D3DPassObj> g_spADTPass2x_1;
+extern NiPointer<D3DPassObj> g_spADTPass2x_2;
+extern NiPointer<D3DPassObj> g_spADTPass2x_3;
+extern NiPointer<D3DPassObj> g_spADTPass2x_4;
+extern NiPointer<D3DPassObj> g_spADTPass2x_5;
+extern NiPointer<D3DPassObj> g_spADTPass2x_6;
+extern NiPointer<D3DPassObj> g_spADTPass2x_7;
+extern NiPointer<D3DPassObj> g_spADTPass2x_8;
+extern NiPointer<D3DPassObj> g_spADTPass2x_9;
+extern NiPointer<D3DPassObj> g_spADTPass2x_10;
+extern NiPointer<D3DPassObj> g_spADTPass2x_11;
+extern NiPointer<D3DPassObj> g_spADTPass2x_12;
+extern NiPointer<D3DPassObj> g_spADTPass2x_13;
+extern NiPointer<D3DPassObj> g_spADTPass2x_14;
+extern NiPointer<D3DPassObj> g_spADTPass2x_15;
+extern NiPointer<D3DPassObj> g_spADTPass2x_16;
+extern NiPointer<D3DPassObj> g_spADTPass2x_17;
+extern NiPointer<D3DPassObj> g_spADTPass2x_18;
+extern NiPointer<D3DPassObj> g_spADTPass2x_19;
+extern NiPointer<D3DPassObj> g_spADTPass2x_20;
+extern NiPointer<D3DPassObj> g_spADTPass2x_21;
+extern NiPointer<D3DPassObj> g_spADTPass2x_22;
+extern NiPointer<D3DPassObj> g_spADTPass2x_23;
+extern NiPointer<D3DPassObj> g_spADTPass2x_24;
+extern NiPointer<D3DPassObj> g_spADTPass2x_25;
+extern NiPointer<D3DPassObj> g_spADTPass2x_26;
+extern NiPointer<D3DPassObj> g_spADTPass2x;
 
 // For each global D3DPassObj, creates up to 8 stages via SetupStage, assigns shaders and render states, and sets render flags.
 // @fnv 0x00bebd20
-// src: COMMUNITY 0x00bebd20
+// src: XBOX_RETAIL_PDB 0x00bebd20
 // pdb: ShadowLightShader::PresetADTPasses_2x | ShadowLightShader_Preset_2x.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void ShadowLightShader_PresetADTPasses_2x()
 {
     NiPointer<D3DPassObj> spRenderPass;
     NiPointer<BeamStage> spStage;
-    spRenderPass = DAT_011fe3e4;
+    spRenderPass = g_spADTPass2x_0;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -2670,7 +2670,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -2680,18 +2680,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde5c);
-    spRenderPass->SetVertexShader(DAT_011fdb08);
+    spRenderPass->SetPixelShader(g_aspShadowLightVertexShadersFrom53);
+    spRenderPass->SetVertexShader(shaderModel2Programs_011fdb08);
     spRenderPass->SetRenderState(0x1b, 0, true);
     spRenderPass->SetRenderState(0xf, 0, true);
     spRenderPass->SetRenderState(7, 1, true);
     spRenderPass->SetRenderState(0x17, 4, true);
     spRenderPass->SetRenderState(0xe, 1, true);
-    SetFlag(DAT_011fd06c, 0x380);
-    SetFlag(DAT_011fc48c, 0x2c);
-    SetFlag(DAT_011fb8ac, 0x300);
-    SetFlag(DAT_011faccc, 0);
-    spRenderPass = DAT_011fe3e8;
+    SetFlag(g_uiADT2xPassFlags_0, 0x380);
+    SetFlag(g_uiShadowADT2xPassFlags_0, 0x2c);
+    SetFlag(g_uiADTPassFlags_0_011fb8ac, 0x300);
+    SetFlag(g_uiADTPassFlags_0, 0);
+    spRenderPass = g_spADTPass2x_1;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -2711,7 +2711,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -2721,13 +2721,13 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde5c);
-    spRenderPass->SetVertexShader(DAT_011fdb0c);
-    SetFlag(DAT_011fd070, 0x380);
-    SetFlag(DAT_011fc490, 0x2c);
-    SetFlag(DAT_011fb8b0, 0x300);
-    SetFlag(DAT_011facd0, 0x24);
-    spRenderPass = DAT_011fe3ec;
+    spRenderPass->SetPixelShader(g_aspShadowLightVertexShadersFrom53);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_0);
+    SetFlag(g_uiADT2xPassFlags_1, 0x380);
+    SetFlag(g_uiShadowADT2xPassFlags_1, 0x2c);
+    SetFlag(g_uiADTPassFlags_1_011fb8b0, 0x300);
+    SetFlag(g_uiADTPassFlags_1, 0x24);
+    spRenderPass = g_spADTPass2x_2;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -2747,7 +2747,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -2757,13 +2757,13 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde60);
-    spRenderPass->SetVertexShader(DAT_011fdb10);
-    SetFlag(DAT_011fd074, 0x380);
-    SetFlag(DAT_011fc494, 0x2c);
-    SetFlag(DAT_011fb8b4, 0x300);
-    SetFlag(DAT_011facd4, 0x24);
-    spRenderPass = DAT_011fe8cc;
+    spRenderPass->SetPixelShader(g_spADT2xVertexShader_54);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_1);
+    SetFlag(g_uiADT2xPassFlags_2, 0x380);
+    SetFlag(g_uiShadowADT2xPassFlags_2, 0x2c);
+    SetFlag(g_uiADTPassFlags_2_011fb8b4, 0x300);
+    SetFlag(g_uiADTPassFlags_2, 0x24);
+    spRenderPass = g_spADTPass2x;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -2783,7 +2783,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -2793,17 +2793,17 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde78);
-    spRenderPass->SetVertexShader(DAT_011fdb28);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_5);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_7);
     spRenderPass->SetRenderState(0x1b, 0, true);
     spRenderPass->SetRenderState(7, 1, true);
     spRenderPass->SetRenderState(0x17, 4, true);
     spRenderPass->SetRenderState(0xe, 1, true);
-    SetFlag(DAT_011fd554, 0x380);
-    SetFlag(DAT_011fc974, 0x40002c);
-    SetFlag(DAT_011fbd94, 0x300);
-    SetFlag(DAT_011fb1b4, 0x400028);
-    spRenderPass = DAT_011fe3f0;
+    SetFlag(g_uiADTPassFlags2x, 0x380);
+    SetFlag(g_uiADTPassFlags_2x_0, 0x40002c);
+    SetFlag(g_uiShadowPassFlags_4, 0x300);
+    SetFlag(g_uiADTPassValue_0, 0x400028);
+    spRenderPass = g_spADTPass2x_3;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -2825,7 +2825,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -2835,18 +2835,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 1, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde64);
-    spRenderPass->SetVertexShader(DAT_011fdb14);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_0);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_2);
     spRenderPass->SetRenderState(0x1b, 0, true);
     spRenderPass->SetRenderState(0xf, 0, true);
     spRenderPass->SetRenderState(7, 1, true);
     spRenderPass->SetRenderState(0x17, 4, true);
     spRenderPass->SetRenderState(0xe, 1, true);
-    SetFlag(DAT_011fd078, 0x420384);
-    SetFlag(DAT_011fc498, 0x20002c);
-    SetFlag(DAT_011fb8b8, 0x20380);
-    SetFlag(DAT_011facd8, 0x2c);
-    spRenderPass = DAT_011fe3f4;
+    SetFlag(g_uiADT2xPassFlags_3, 0x420384);
+    SetFlag(g_uiShadowADT2xPassFlags_3, 0x20002c);
+    SetFlag(g_uiADTPassFlags_3_011fb8b8, 0x20380);
+    SetFlag(g_uiADTPassFlags_3, 0x2c);
+    spRenderPass = g_spADTPass2x_4;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -2866,7 +2866,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -2876,18 +2876,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde5c);
-    spRenderPass->SetVertexShader(DAT_011fdb18);
+    spRenderPass->SetPixelShader(g_aspShadowLightVertexShadersFrom53);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_3);
     spRenderPass->SetRenderState(0x1b, 0, true);
     spRenderPass->SetRenderState(0xf, 0, true);
     spRenderPass->SetRenderState(7, 1, true);
     spRenderPass->SetRenderState(0x17, 4, true);
     spRenderPass->SetRenderState(0xe, 1, true);
-    SetFlag(DAT_011fd07c, 0x380);
-    SetFlag(DAT_011fc49c, 0x3c);
-    SetFlag(DAT_011fb8bc, 0x300);
-    SetFlag(DAT_011facdc, 0xc);
-    spRenderPass = DAT_011fe408;
+    SetFlag(g_uiADT2xPassFlags_4, 0x380);
+    SetFlag(g_uiShadowADT2xPassFlags_4, 0x3c);
+    SetFlag(g_uiADTPassFlags_4_011fb8bc, 0x300);
+    SetFlag(g_uiADTPassFlags_4, 0xc);
+    spRenderPass = g_spADTPass2x_5;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -2907,7 +2907,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -2917,18 +2917,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde5c);
-    spRenderPass->SetVertexShader(DAT_011fdb2c);
+    spRenderPass->SetPixelShader(g_aspShadowLightVertexShadersFrom53);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_8);
     spRenderPass->SetRenderState(0x1b, 0, true);
     spRenderPass->SetRenderState(0xf, 0, true);
     spRenderPass->SetRenderState(7, 1, true);
     spRenderPass->SetRenderState(0x17, 4, true);
     spRenderPass->SetRenderState(0xe, 1, true);
-    SetFlag(DAT_011fd090, 0x380);
-    SetFlag(DAT_011fc4b0, 0x3c);
-    SetFlag(DAT_011fb8d0, 0x300);
-    SetFlag(DAT_011facf0, 0xc);
-    spRenderPass = DAT_011fe40c;
+    SetFlag(g_uiADT2xPassFlags_5, 0x380);
+    SetFlag(g_uiShadowADT2xPassFlags_9, 0x3c);
+    SetFlag(g_uiADTPassFlags_9, 0x300);
+    SetFlag(g_uiADTPassFlags_5, 0xc);
+    spRenderPass = g_spADTPass2x_6;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -2948,7 +2948,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -2958,17 +2958,17 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde68);
-    spRenderPass->SetVertexShader(DAT_011fdb08);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_1);
+    spRenderPass->SetVertexShader(shaderModel2Programs_011fdb08);
     spRenderPass->SetRenderState(0x1b, 0, true);
     spRenderPass->SetRenderState(0xf, 0, true);
     spRenderPass->SetRenderState(7, 1, true);
     spRenderPass->SetRenderState(0x17, 4, true);
     spRenderPass->SetRenderState(0xe, 1, true);
-    SetFlag(DAT_011fd094, 0xb80);
-    SetFlag(DAT_011fc4b4, 0x2c);
-    SetFlag(DAT_011fb8d4, 0x308);
-    spRenderPass = DAT_011fe410;
+    SetFlag(g_uiADT2xPassFlags_6, 0xb80);
+    SetFlag(g_uiShadowADT2xPassFlags_10, 0x2c);
+    SetFlag(g_uiADTPassFlags_10, 0x308);
+    spRenderPass = g_spADTPass2x_7;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -2988,7 +2988,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -2998,18 +2998,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde68);
-    spRenderPass->SetVertexShader(DAT_011fdb18);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_1);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_3);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd098, 0xb80);
-    SetFlag(DAT_011fc4b8, 0x3c);
-    SetFlag(DAT_011fb8d8, 0x300);
-    SetFlag(DAT_011facf8, 0xc);
-    spRenderPass = DAT_011fe41c;
+    SetFlag(g_uiADT2xPassFlags_7, 0xb80);
+    SetFlag(g_uiShadowADT2xPassFlags_11, 0x3c);
+    SetFlag(g_uiADTPassFlags_11, 0x300);
+    SetFlag(g_uiADTPassFlags_6, 0xc);
+    spRenderPass = g_spADTPass2x_8;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3029,7 +3029,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3039,18 +3039,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde68);
-    spRenderPass->SetVertexShader(DAT_011fdb2c);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_1);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_8);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0a4, 0xb80);
-    SetFlag(DAT_011fc4c4, 0x3c);
-    SetFlag(DAT_011fb8e4, 0x300);
-    SetFlag(DAT_011fad04, 0xc);
-    spRenderPass = DAT_011fe420;
+    SetFlag(g_uiADT2xPassFlags_8, 0xb80);
+    SetFlag(g_uiShadowADT2xPassFlags_14, 0x3c);
+    SetFlag(g_uiADTPassFlags_14, 0x300);
+    SetFlag(g_uiShadowPresetFlags_0, 0xc);
+    spRenderPass = g_spADTPass2x_9;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3070,7 +3070,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3080,18 +3080,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde6c);
-    spRenderPass->SetVertexShader(DAT_011fdb1c);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_2);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_4);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0a8, 0x3f0);
-    SetFlag(DAT_011fc4c8, 0x2c);
-    SetFlag(DAT_011fb8e8, 0x360);
-    SetFlag(DAT_011fad08, 8);
-    spRenderPass = DAT_011fe424;
+    SetFlag(g_uiADT2xPassFlags_9, 0x3f0);
+    SetFlag(g_uiShadowADT2xPassFlags_15, 0x2c);
+    SetFlag(g_uiADTPassFlags_15, 0x360);
+    SetFlag(g_uiShadowPresetFlags_1, 8);
+    spRenderPass = g_spADTPass2x_10;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3111,7 +3111,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3121,18 +3121,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde70);
-    spRenderPass->SetVertexShader(DAT_011fdb20);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_3);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_5);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0ac, 0x4203f0);
-    SetFlag(DAT_011fc4cc, 0x2c);
-    SetFlag(DAT_011fb8ec, 0x20360);
-    SetFlag(DAT_011fad0c, 8);
-    spRenderPass = DAT_011fe428;
+    SetFlag(g_uiADT2xPassFlags_10, 0x4203f0);
+    SetFlag(g_uiShadowADT2xPassFlags_16, 0x2c);
+    SetFlag(g_uiADTPassFlags_16, 0x20360);
+    SetFlag(g_uiShadowPresetFlags_2, 8);
+    spRenderPass = g_spADTPass2x_11;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3152,7 +3152,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3162,18 +3162,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde6c);
-    spRenderPass->SetVertexShader(DAT_011fdb24);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_2);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_6);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0b0, 0x3f0);
-    SetFlag(DAT_011fc4d0, 0x3c);
-    SetFlag(DAT_011fb8f0, 0x360);
-    SetFlag(DAT_011fad10, 0xc);
-    spRenderPass = DAT_011fe438;
+    SetFlag(g_uiADT2xPassFlags_11, 0x3f0);
+    SetFlag(g_uiShadowADT2xPassFlags_17, 0x3c);
+    SetFlag(g_uiADTPassFlags_17, 0x360);
+    SetFlag(g_uiShadowPresetFlags_3, 0xc);
+    spRenderPass = g_spADTPass2x_12;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3193,7 +3193,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3203,18 +3203,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde6c);
-    spRenderPass->SetVertexShader(DAT_011fdb30);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_2);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_9);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0c0, 0x3f0);
-    SetFlag(DAT_011fc4e0, 0x3c);
-    SetFlag(DAT_011fb900, 0x360);
-    SetFlag(DAT_011fad20, 0xc);
-    spRenderPass = DAT_011fe43c;
+    SetFlag(g_uiADT2xPassFlags_12, 0x3f0);
+    SetFlag(g_uiShadowADT2xPassFlags_21, 0x3c);
+    SetFlag(g_uiADTPassFlags_21, 0x360);
+    SetFlag(g_uiShadowPresetFlags_4, 0xc);
+    spRenderPass = g_spADTPass2x_13;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3234,7 +3234,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3244,18 +3244,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde74);
-    spRenderPass->SetVertexShader(DAT_011fdb1c);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_4);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_4);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0c4, 0xbf0);
-    SetFlag(DAT_011fc4e4, 0x2c);
-    SetFlag(DAT_011fb904, 0x360);
-    SetFlag(DAT_011fad24, 8);
-    spRenderPass = DAT_011fe440;
+    SetFlag(g_uiADT2xPassFlags_13, 0xbf0);
+    SetFlag(g_uiShadowADT2xPassFlags_22, 0x2c);
+    SetFlag(g_uiADTPassFlags_22, 0x360);
+    SetFlag(g_uiShadowPresetFlags_5, 8);
+    spRenderPass = g_spADTPass2x_14;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3275,7 +3275,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3285,18 +3285,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde74);
-    spRenderPass->SetVertexShader(DAT_011fdb24);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_4);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_6);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0c8, 0xbf0);
-    SetFlag(DAT_011fc4e8, 0x3c);
-    SetFlag(DAT_011fb908, 0x360);
-    SetFlag(DAT_011fad28, 0xc);
-    spRenderPass = DAT_011fe44c;
+    SetFlag(g_uiADT2xPassFlags_14, 0xbf0);
+    SetFlag(g_uiShadowADT2xPassFlags_23, 0x3c);
+    SetFlag(g_uiADTPassFlags_23, 0x360);
+    SetFlag(g_uiShadowPresetFlags_6, 0xc);
+    spRenderPass = g_spADTPass2x_15;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3316,7 +3316,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3326,18 +3326,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde74);
-    spRenderPass->SetVertexShader(DAT_011fdb30);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_4);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_9);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0d4, 0xbf0);
-    SetFlag(DAT_011fc4f4, 0x3c);
-    SetFlag(DAT_011fb914, 0x360);
-    SetFlag(DAT_011fad34, 0xc);
-    spRenderPass = DAT_011fe450;
+    SetFlag(g_uiADT2xPassFlags_15, 0xbf0);
+    SetFlag(g_uiShadowADT2xPassFlags_26, 0x3c);
+    SetFlag(g_uiADTPassFlags_26, 0x360);
+    SetFlag(g_uiShadowPresetFlags_7, 0xc);
+    spRenderPass = g_spADTPass2x_16;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3357,7 +3357,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3367,18 +3367,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde7c);
-    spRenderPass->SetVertexShader(DAT_011fdb34);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_6);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_10);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0d8, 0x380);
-    SetFlag(DAT_011fc4f8, 0x2c);
-    SetFlag(DAT_011fb918, 0x300);
-    SetFlag(DAT_011fad38, 0);
-    spRenderPass = DAT_011fe454;
+    SetFlag(g_uiADT2xPassFlags_16, 0x380);
+    SetFlag(g_uiShadowADT2xPassFlags_27, 0x2c);
+    SetFlag(g_uiADTPassFlags_27, 0x300);
+    SetFlag(g_uiShadowPresetFlags_8, 0);
+    spRenderPass = g_spADTPass2x_17;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3398,7 +3398,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3408,18 +3408,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde7c);
-    spRenderPass->SetVertexShader(DAT_011fdb38);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_6);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_11);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0dc, 0x380);
-    SetFlag(DAT_011fc4fc, 0x3c);
-    SetFlag(DAT_011fb91c, 0x300);
-    SetFlag(DAT_011fad3c, 4);
-    spRenderPass = DAT_011fe464;
+    SetFlag(g_uiADT2xPassFlags_17, 0x380);
+    SetFlag(g_uiShadowADT2xPassFlags_28, 0x3c);
+    SetFlag(g_uiADTPassFlags_28, 0x300);
+    SetFlag(g_uiShadowPresetFlags_9, 4);
+    spRenderPass = g_spADTPass2x_18;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3439,7 +3439,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3449,18 +3449,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde7c);
-    spRenderPass->SetVertexShader(DAT_011fdb3c);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_6);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_12);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0ec, 0x380);
-    SetFlag(DAT_011fc50c, 0x3c);
-    SetFlag(DAT_011fb92c, 0x300);
-    SetFlag(DAT_011fad4c, 4);
-    spRenderPass = DAT_011fe468;
+    SetFlag(g_uiADT2xPassFlags_18, 0x380);
+    SetFlag(g_uiShadowADT2xPassFlags_32, 0x3c);
+    SetFlag(g_uiADTPassFlags_32, 0x300);
+    SetFlag(g_uiShadowPresetFlags_10, 4);
+    spRenderPass = g_spADTPass2x_19;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3480,7 +3480,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3490,18 +3490,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde80);
-    spRenderPass->SetVertexShader(DAT_011fdb34);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_7);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_10);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0f0, 0xb80);
-    SetFlag(DAT_011fc510, 0x2c);
-    SetFlag(DAT_011fb930, 0x300);
-    SetFlag(DAT_011fad50, 0);
-    spRenderPass = DAT_011fe46c;
+    SetFlag(g_uiADT2xPassFlags_19, 0xb80);
+    SetFlag(g_uiShadowADT2xPassFlags_33, 0x2c);
+    SetFlag(g_uiADTPassFlags_33, 0x300);
+    SetFlag(g_uiShadowPresetFlags_11, 0);
+    spRenderPass = g_spADTPass2x_20;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3521,7 +3521,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3531,18 +3531,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde80);
-    spRenderPass->SetVertexShader(DAT_011fdb38);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_7);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_11);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd0f4, 0xb80);
-    SetFlag(DAT_011fc514, 0x3c);
-    SetFlag(DAT_011fb934, 0x300);
-    SetFlag(DAT_011fad54, 4);
-    spRenderPass = DAT_011fe478;
+    SetFlag(g_uiADT2xPassFlags_20, 0xb80);
+    SetFlag(g_uiShadowADT2xPassFlags_34, 0x3c);
+    SetFlag(g_uiADTPassFlags_34, 0x300);
+    SetFlag(g_uiShadowPresetFlags_12, 4);
+    spRenderPass = g_spADTPass2x_21;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3562,7 +3562,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3572,18 +3572,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde80);
-    spRenderPass->SetVertexShader(DAT_011fdb3c);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_7);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_12);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd100, 0xb80);
-    SetFlag(DAT_011fc520, 0x3c);
-    SetFlag(DAT_011fb940, 0x300);
-    SetFlag(DAT_011fad60, 4);
-    spRenderPass = DAT_011fe47c;
+    SetFlag(g_uiADT2xPassFlags_21, 0xb80);
+    SetFlag(g_uiShadowADT2xPassFlags_37, 0x3c);
+    SetFlag(g_uiADTPassFlags_37, 0x300);
+    SetFlag(g_uiShadowPresetFlags_13, 4);
+    spRenderPass = g_spADTPass2x_22;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3603,7 +3603,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3613,18 +3613,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde84);
-    spRenderPass->SetVertexShader(DAT_011fdb40);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_8);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_13);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd104, 0x3f0);
-    SetFlag(DAT_011fc524, 0x2c);
-    SetFlag(DAT_011fb944, 0x360);
-    SetFlag(DAT_011fad64, 0);
-    spRenderPass = DAT_011fe480;
+    SetFlag(g_uiADT2xPassFlags_22, 0x3f0);
+    SetFlag(g_uiShadowADT2xPassFlags_38, 0x2c);
+    SetFlag(g_uiADTPassFlags_38, 0x360);
+    SetFlag(g_uiShadowPresetFlags_14, 0);
+    spRenderPass = g_spADTPass2x_23;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3644,7 +3644,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3654,18 +3654,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde84);
-    spRenderPass->SetVertexShader(DAT_011fdb44);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_8);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_14);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd108, 0x3f0);
-    SetFlag(DAT_011fc528, 0x3c);
-    SetFlag(DAT_011fb948, 0x360);
-    SetFlag(DAT_011fad68, 4);
-    spRenderPass = DAT_011fe490;
+    SetFlag(g_uiADT2xPassFlags_23, 0x3f0);
+    SetFlag(g_uiShadowADT2xPassFlags_39, 0x3c);
+    SetFlag(g_uiADTPassFlags_39, 0x360);
+    SetFlag(g_uiShadowPresetFlags_15, 4);
+    spRenderPass = g_spADTPass2x_24;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3685,7 +3685,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3695,18 +3695,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde84);
-    spRenderPass->SetVertexShader(DAT_011fdb48);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_8);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_15);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd118, 0x3f0);
-    SetFlag(DAT_011fc538, 0x3c);
-    SetFlag(DAT_011fb958, 0x360);
-    SetFlag(DAT_011fad78, 4);
-    spRenderPass = DAT_011fe494;
+    SetFlag(g_uiADT2xPassFlags_24, 0x3f0);
+    SetFlag(g_uiShadowADT2xPassFlags_43, 0x3c);
+    SetFlag(g_uiADTPassFlags_43, 0x360);
+    SetFlag(g_uiShadowPresetFlags_16, 4);
+    spRenderPass = g_spADTPass2x_25;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3726,7 +3726,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3736,18 +3736,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde88);
-    spRenderPass->SetVertexShader(DAT_011fdb40);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_9);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_13);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd11c, 0xbf0);
-    SetFlag(DAT_011fc53c, 0x2c);
-    SetFlag(DAT_011fb95c, 0x360);
-    SetFlag(DAT_011fad7c, 0);
-    spRenderPass = DAT_011fe498;
+    SetFlag(g_uiADT2xPassFlags_25, 0xbf0);
+    SetFlag(g_uiShadowADT2xPassFlags_44, 0x2c);
+    SetFlag(g_uiADTPassFlags_44, 0x360);
+    SetFlag(g_uiShadowPresetFlags_17, 0);
+    spRenderPass = g_spADTPass2x_26;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3767,7 +3767,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3777,18 +3777,18 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde88);
-    spRenderPass->SetVertexShader(DAT_011fdb44);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_9);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_14);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd120, 0xbf0);
-    SetFlag(DAT_011fc540, 0x3c);
-    SetFlag(DAT_011fb960, 0x360);
-    SetFlag(DAT_011fad80, 4);
-    spRenderPass = DAT_011fe498;
+    SetFlag(g_uiADT2xPassFlags_26, 0xbf0);
+    SetFlag(g_uiShadowADT2xPassFlags_45, 0x3c);
+    SetFlag(g_uiADTPassFlags_45, 0x360);
+    SetFlag(g_uiShadowPresetFlags_18, 4);
+    spRenderPass = g_spADTPass2x_26;
     if (spRenderPass->GetStageCount() < 8)
     {
         BeamStage::CreateNewStage(spStage);
@@ -3808,7 +3808,7 @@ void ShadowLightShader_PresetADTPasses_2x()
         spRenderPass->SetStage(4, spStage);
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 5, 3, 0, 1);
-        spStage->m_pkTexture = DAT_011f9534;
+        spStage->m_pkTexture = g_spAttenuationTexture;
         spStage->m_uiTextureFormat = 1;
         spRenderPass->SetStage(5, spStage);
         BeamStage::CreateNewStage(spStage);
@@ -3818,83 +3818,83 @@ void ShadowLightShader_PresetADTPasses_2x()
         SetupStage(spStage, 7, 3, 0, 1);
         spRenderPass->SetStage(7, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fde88);
-    spRenderPass->SetVertexShader(DAT_011fdb44);
+    spRenderPass->SetPixelShader(g_spADTPixelShader_9);
+    spRenderPass->SetVertexShader(g_aspADTPassVertexShader_14);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fd120, 0xbf0);
-    SetFlag(DAT_011fc540, 0x3c);
-    SetFlag(DAT_011fb960, 0x360);
-    SetFlag(DAT_011fad80, 4);
-    spRenderPass = DAT_011fe038;
+    SetFlag(g_uiADT2xPassFlags_26, 0xbf0);
+    SetFlag(g_uiShadowADT2xPassFlags_45, 0x3c);
+    SetFlag(g_uiADTPassFlags_45, 0x360);
+    SetFlag(g_uiShadowPresetFlags_18, 4);
+    spRenderPass = g_spShadowLightPass_0;
     if (spRenderPass->GetStageCount() < 1)
     {
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 0, 1, 2, 1);
         spRenderPass->SetStage(spRenderPass->m_uiStageMask, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fdf58);
-    spRenderPass->SetVertexShader(DAT_011fdc20);
+    spRenderPass->SetPixelShader(g_spExtraPassPixelShader_0);
+    spRenderPass->SetVertexShader(g_spShadowLightShader_0);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fccc0, 0x4080);
-    SetFlag(DAT_011fc0e0, 0);
-    spRenderPass = DAT_011fe03c;
+    SetFlag(g_uiSetBitsPassFlags_0, 0x4080);
+    SetFlag(g_uiShadowPassMode_15, 0);
+    spRenderPass = g_spShadowLightPass_1;
     if (spRenderPass->GetStageCount() < 1)
     {
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 0, 1, 2, 1);
         spRenderPass->SetStage(spRenderPass->m_uiStageMask, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fdf5c);
-    spRenderPass->SetVertexShader(DAT_011fdc24);
+    spRenderPass->SetPixelShader(g_spExtraPassPixelShader_1);
+    spRenderPass->SetVertexShader(g_spShadowLightShader_1);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 1, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fccc4, 0x4080);
-    SetFlag(DAT_011fc0e4, 0);
-    spRenderPass = DAT_011fe040;
+    SetFlag(g_uiSetBitsPassFlags_1, 0x4080);
+    SetFlag(g_uiShadowPassMode_16, 0);
+    spRenderPass = g_spShadowLightPass_2;
     if (spRenderPass->GetStageCount() < 1)
     {
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 0, 1, 2, 1);
         spRenderPass->SetStage(spRenderPass->m_uiStageMask, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fdf60);
-    spRenderPass->SetVertexShader(DAT_011fdc28);
+    spRenderPass->SetPixelShader(g_spExtraPassPixelShader_2);
+    spRenderPass->SetVertexShader(g_spShadowLightShader_2);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 0, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fccc8, 0x8880);
-    SetFlag(DAT_011fc0e8, 0);
-    spRenderPass = DAT_011fe044;
+    SetFlag(g_uiSetBitsPassFlags_2, 0x8880);
+    SetFlag(g_uiShadowPassMode_17, 0);
+    spRenderPass = g_spShadowLightPass_3;
     if (spRenderPass->GetStageCount() < 1)
     {
         BeamStage::CreateNewStage(spStage);
         SetupStage(spStage, 0, 1, 2, 1);
         spRenderPass->SetStage(spRenderPass->m_uiStageMask, spStage);
     }
-    spRenderPass->SetPixelShader(DAT_011fdf64);
-    spRenderPass->SetVertexShader(DAT_011fdc2c);
+    spRenderPass->SetPixelShader(g_spExtraPassPixelShader_3);
+    spRenderPass->SetVertexShader(g_spShadowLightShader_3);
     spRenderPass->SetRenderState2(0x1b, 0, true);
     spRenderPass->SetRenderState2(0xf, 1, true);
     spRenderPass->SetRenderState2(7, 1, true);
     spRenderPass->SetRenderState2(0x17, 4, true);
     spRenderPass->SetRenderState2(0xe, 1, true);
-    SetFlag(DAT_011fcccc, 0x8880);
-    SetFlag(DAT_011fc0ec, 0);
+    SetFlag(g_uiSetBitsPassFlags_3, 0x8880);
+    SetFlag(g_uiShadowPassMode_18, 0);
 }
-}  // namespace fnv_00bebd20
+}  // namespace fnv_PresetADTPasses_2x
 
 struct GraphicsResource
 {
@@ -3949,7 +3949,7 @@ struct GraphicsSystem
     unsigned int unk60;
     unsigned int strongCount64;
     void NiD3DPass_SetStage(unsigned int device, unsigned int value);
-    void FUN_00e80190();
+    void ReturnPassToPool();
 };
 struct TemporaryResource
 {
@@ -3977,14 +3977,14 @@ struct ScopedSystem
     ~ScopedSystem()
     {
         if (ptr && --ptr->strongCount64 == 0)
-            ptr->FUN_00e80190();
+            ptr->ReturnPassToPool();
     }
     void reset(GraphicsSystem* p)
     {
         if (p != ptr)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00e80190();
+                ptr->ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -3995,7 +3995,7 @@ struct ScopedSystem
         if (ptr != p)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00e80190();
+                ptr->ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -4017,16 +4017,16 @@ struct ScopedTemporary
             ptr->DecRefCount();
     }
 };
-extern GraphicsSystem* DAT_011fe938;
-extern GraphicsSystem* DAT_011fe93c;
-extern GraphicsResource* DAT_011fdfb8;
-extern GraphicsResource* DAT_011fdfbc;
-extern GraphicsResource* DAT_011fdc6c;
-extern int DAT_011fd5c0, DAT_011fc9e0, DAT_011fd5c4, DAT_011fc9e4;
+extern GraphicsSystem* g_pTextureEffectPass2x_0;
+extern GraphicsSystem* g_pTextureEffectPass2x_1;
+extern GraphicsResource* g_spTextureEffectShader_0;
+extern GraphicsResource* g_spTextureEffectShader_1;
+extern GraphicsResource* g_spTextureEffect2xPixelShader_0;
+extern int g_auiTextureEffectPassFlags2x_0, g_uiTextureEffectPassFlags_2x_0, g_auiTextureEffectPassFlags2x_1, g_uiTextureEffectPassFlags_2x_1;
 extern "C" void __cdecl AssignStageFromPool(ScopedTemporary* out);
 extern "C" void __cdecl ConfigureBeamStage(TemporaryResource* apStage, unsigned int aiStageNum, unsigned int aiAddressValue, unsigned int aiMipFilter,
                                            unsigned int abAniso);
-extern "C" GraphicsManager* __cdecl FUN_00e7f5d0();
+extern "C" GraphicsManager* __cdecl GetFreeRenderStateGroup();
 // For each of two global graphics systems, creates temporary resources when version < 2, assigns materials, and applies a fixed list of manager settings.
 // @fnv 0x00c00be0
 // src: XBOX_RETAIL_PDB 0x00c00be0
@@ -4036,7 +4036,7 @@ void __cdecl ShadowLightShader_PresetTextureEffectPasses_2x()
 {
     ScopedSystem systemScope;
     ScopedTemporary temporary;
-    systemScope.reset(DAT_011fe938);
+    systemScope.reset(g_pTextureEffectPass2x_0);
     if (systemScope->GetVersion() < 2)
     {
         AssignStageFromPool(&temporary);
@@ -4046,34 +4046,34 @@ void __cdecl ShadowLightShader_PresetTextureEffectPasses_2x()
         ConfigureBeamStage(temporary.ptr, 1, 1, 2, 1);
         systemScope->NiD3DPass_SetStage(systemScope->device14, (unsigned int)temporary.ptr);
     }
-    systemScope->material5c = DAT_011fdfb8;
-    systemScope->material44 = DAT_011fdc6c;
+    systemScope->material5c = g_spTextureEffectShader_0;
+    systemScope->material44 = g_spTextureEffect2xPixelShader_0;
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0x1b, 1, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0x13, 5, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0x14, 6, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0xab, 1, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0xf, 0, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(7, 1, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0x17, 3, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0xe, 0, 1);
-    DAT_011fd5c0 = DAT_011fc9e0 = 0;
-    systemScope.resetFromGlobal(DAT_011fe93c);
+    g_auiTextureEffectPassFlags2x_0 = g_uiTextureEffectPassFlags_2x_0 = 0;
+    systemScope.resetFromGlobal(g_pTextureEffectPass2x_1);
     if (systemScope->GetVersion() < 2)
     {
         AssignStageFromPool(&temporary);
@@ -4083,33 +4083,33 @@ void __cdecl ShadowLightShader_PresetTextureEffectPasses_2x()
         ConfigureBeamStage(temporary.ptr, 1, 1, 2, 1);
         systemScope->NiD3DPass_SetStage(systemScope->device14, (unsigned int)temporary.ptr);
     }
-    systemScope->material5c = DAT_011fdfbc;
-    systemScope->material44 = DAT_011fdc6c;
+    systemScope->material5c = g_spTextureEffectShader_1;
+    systemScope->material44 = g_spTextureEffect2xPixelShader_0;
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0x1b, 1, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0x13, 5, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0x14, 6, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0xab, 1, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0xf, 0, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(7, 1, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0x17, 3, 1);
     if (!systemScope->manager30)
-        systemScope->manager30 = FUN_00e7f5d0();
+        systemScope->manager30 = GetFreeRenderStateGroup();
     systemScope->manager30->SetNodeValue(0xe, 0, 1);
-    DAT_011fd5c4 = DAT_011fc9e4 = 0;
+    g_auiTextureEffectPassFlags2x_1 = g_uiTextureEffectPassFlags_2x_1 = 0;
 }
 
 inline NiPoint2 NiPoint2::operator-(const NiPoint2& b) const
@@ -4154,31 +4154,31 @@ struct Gate
     bool enabled;
 };
 
-extern float DAT_011f940c, DAT_011f94ac;
-extern float DAT_011ad838;
-extern const float DAT_011ad808;
-extern NiPoint2 DAT_011f962c, DAT_011f9634;
-extern bool DAT_011f94aa;
-float __cdecl BSMAX_00404010(float, float);
+extern float g_fShaderTimeSeconds, reloadHeight;
+extern float g_fLandLODFadeSeconds;
+extern const float g_fLODLandDropAmount;
+extern NiPoint2 reloadCurrent, reloadPrevious;
+extern bool reloadFlagB;
+float __cdecl PrjMax_00404010(float, float);
 float __cdecl BSMIN(float, float);
 // @fnv 0x00b791f0
-// src: COMMUNITY 0x00b791f0
+// src: XBOX_RETAIL_PDB 0x00b791f0
 // pdb: ShadowLightShader::SetupGeometryConstants_LODLandParams | ShadowLightShader.obj | retail, upstream name already matches, high
 // pdb params: epass, pprop, pgeometry
 // pdb locals: lerpedcenter, translate, fcurrenttime, flerpval
 void __stdcall ShadowLightShader_SetupGeometryConstants_LODLandParams(unsigned int epass, Params* pprop, Params* pgeometry)
 {
-    if (!reinterpret_cast<Gate*>(DAT_011fec2c.m_pObject)->enabled)
+    if (!reinterpret_cast<Gate*>(g_spLODLandParamsConstantEntry.m_pObject)->enabled)
         return;
     if (epass == 254)
     {
-        (*reinterpret_cast<ShadowlightshaderVector4fView*>(const_cast<float*>(DAT_011fa0b0))) =
-            ShadowlightshaderVector4fView(pprop->value80, DAT_011ad808, 0.0f, 0.0f);
+        (*reinterpret_cast<ShadowlightshaderVector4fView*>(const_cast<float*>(g_afLODLandParams))) =
+            ShadowlightshaderVector4fView(pprop->value80, g_fLODLandDropAmount, 0.0f, 0.0f);
         return;
     }
     if (epass == 97)
     {
-        (*reinterpret_cast<ShadowlightshaderVector4fView*>(const_cast<float*>(DAT_011fa0b0))) = ShadowlightshaderVector4fView(1.0f, 0.0f, 0.0f, 0.0f);
+        (*reinterpret_cast<ShadowlightshaderVector4fView*>(const_cast<float*>(g_afLODLandParams))) = ShadowlightshaderVector4fView(1.0f, 0.0f, 0.0f, 0.0f);
         return;
     }
     if (epass == 560)
@@ -4188,14 +4188,14 @@ void __stdcall ShadowLightShader_SetupGeometryConstants_LODLandParams(unsigned i
             float x, y, z;
         };
         Triple pos = *reinterpret_cast<Triple*>(&pgeometry->x);
-        float ratio = (DAT_011f940c - DAT_011f94ac) / (DAT_011ad838 * 5.0);
-        ratio = BSMIN(1.0f, BSMAX_00404010(0.0f, ratio));
-        NiPoint2 uv = (DAT_011f962c - DAT_011f9634) * ratio + DAT_011f9634;
+        float ratio = (g_fShaderTimeSeconds - reloadHeight) / (g_fLandLODFadeSeconds * 5.0);
+        ratio = BSMIN(1.0f, PrjMax_00404010(0.0f, ratio));
+        NiPoint2 uv = (reloadCurrent - reloadPrevious) * ratio + reloadPrevious;
         if (ratio == 1.0f)
-            DAT_011f94aa = false;
-        (*reinterpret_cast<ShadowlightshaderVector4fView*>(const_cast<float*>(DAT_011fa0b0))) = *reinterpret_cast<ShadowlightshaderVector4fView*>(&pprop->z);
-        reinterpret_cast<ShadowlightshaderVector4fView*>(const_cast<float*>(DAT_011fa0b0))->z = uv.x - pos.x;
-        reinterpret_cast<ShadowlightshaderVector4fView*>(const_cast<float*>(DAT_011fa0b0))->w = uv.y - pos.y;
+            reloadFlagB = false;
+        (*reinterpret_cast<ShadowlightshaderVector4fView*>(const_cast<float*>(g_afLODLandParams))) = *reinterpret_cast<ShadowlightshaderVector4fView*>(&pprop->z);
+        reinterpret_cast<ShadowlightshaderVector4fView*>(const_cast<float*>(g_afLODLandParams))->z = uv.x - pos.x;
+        reinterpret_cast<ShadowlightshaderVector4fView*>(const_cast<float*>(g_afLODLandParams))->w = uv.y - pos.y;
     }
 }
 
@@ -4223,36 +4223,36 @@ struct NLPlane
     {}
 };
 
-extern NLPt3 DAT_011fa2a0;
-extern NLPlane DAT_011f9604;
-extern float DAT_011f9614;
-extern float DAT_011f9618;
+extern NLPt3 g_kBSOrigin_011fa2a0;
+extern NLPlane g_kWaterFogPlane;
+extern float g_kWaterCameraDimensions;
+extern float g_fWaterFogEndDistance;
 
 // @fnv 0x00b79730
 // pdb: ShadowLightShader::SetupGeometryConstants_WaterFog | ShadowLightShader.obj | debug, object-file run extension, low
 // pdb locals: knear, waterplane, eyepos, waterplanenormal, feyetoplanedist, kfar
 void __cdecl UpdatePlaneFromPoint()
 {
-    if (reinterpret_cast<char*>(DAT_011fec7c.m_pObject)[8])
+    if (reinterpret_cast<char*>(g_spFogPlaneConstantEntry.m_pObject)[8])
     {
 
-        NLPt3 pt(DAT_011fa2a0.x, DAT_011fa2a0.y, DAT_011fa2a0.z);
+        NLPt3 pt(g_kBSOrigin_011fa2a0.x, g_kBSOrigin_011fa2a0.y, g_kBSOrigin_011fa2a0.z);
         NLPlane plane;
-        plane = DAT_011f9604;
-        NLPt3 normal = DAT_011f9604.normal;
+        plane = g_kWaterFogPlane;
+        NLPt3 normal = g_kWaterFogPlane.normal;
         float i = plane.normal.Dot(pt);
         NLPlane outPlane(normal.x, normal.y, normal.z, i - plane.constant);
-        *(NLPlane*)DAT_011fd8e4 = outPlane;
+        *(NLPlane*)g_afTransformedPlaneConstant = outPlane;
 
-        float m_fEndValue = DAT_011f9618;
-        float dot = DAT_011f9614;
+        float m_fEndValue = g_fWaterFogEndDistance;
+        float dot = g_kWaterCameraDimensions;
         if (m_fEndValue == 0.0f && dot == 0.0f)
         {
-            *(NLPlane*)DAT_011fd8c4 = NLPlane(0.0f, 0.0f, -1.0f, 0.0f);
+            *(NLPlane*)g_afEffectPlaneConstant = NLPlane(0.0f, 0.0f, -1.0f, 0.0f);
         }
         else
         {
-            *(NLPlane*)DAT_011fd8c4 = NLPlane(m_fEndValue, m_fEndValue - dot, 1.0f, 1.0f);
+            *(NLPlane*)g_afEffectPlaneConstant = NLPlane(m_fEndValue, m_fEndValue - dot, 1.0f, 1.0f);
         }
     }
 }
@@ -4294,19 +4294,20 @@ struct ShaderVector
     {}
 };
 extern ShaderVector shaderConstant;
-extern float DAT_012023e0;
-struct FUN_00b79b00 : ShaderBase
+extern float g_fShaderRangeDivisor;
+struct ShadowLightShader_View : ShaderBase
 {
     int mode;
     NiPointer<NiRefObject> resource6c, resource70, resource74, resource78;
     NiPointer<NiRefObject> resource7c, resource80, resource84, resource88;
-    virtual ~FUN_00b79b00();
-    FUN_00b79b00(NiRefObject*, NiRefObject*, NiRefObject*, NiRefObject*);
+    virtual ~ShadowLightShader_View();
+    ShadowLightShader_View(NiRefObject*, NiRefObject*, NiRefObject*, NiRefObject*);
 };
 // @fnv 0x00b79b00
+// src: XBOX_RETAIL_PDB 0x00b79b00
 // pdb: ShadowLightShader::ShadowLightShader | ShadowLightShader.obj | retail, call graph, medium
 // pdb params: apShaderDecl, apSkinnedShaderDecl, apModelSpaceNormShaderDecl, apSplatTexturingShaderDecl
-FUN_00b79b00::FUN_00b79b00(NiRefObject* apResourceA, NiRefObject* apResourceB, NiRefObject* apResourceC,
+ShadowLightShader_View::ShadowLightShader_View(NiRefObject* apResourceA, NiRefObject* apResourceB, NiRefObject* apResourceC,
                            NiRefObject* apResourceD)
 {
     mode = 1;
@@ -4319,13 +4320,13 @@ FUN_00b79b00::FUN_00b79b00(NiRefObject* apResourceA, NiRefObject* apResourceB, N
     resource7c = 0;
     resource88 = 0;
     resource84 = 0;
-    shaderConstant = ShaderVector(1.0f / DAT_012023e0, 0, 0, 0);
+    shaderConstant = ShaderVector(1.0f / g_fShaderRangeDivisor, 0, 0, 0);
     unk60 = 0;
 }
 
-namespace fnv_00b7a380 {
+namespace fnv_CreateShader {
 
-struct FUN_00e76700_desc
+struct NiXenonShaderDeclaration_desc
 {
     virtual void v000();
     virtual void v001();
@@ -4374,11 +4375,15 @@ struct FUN_00e76700_desc
     virtual void v044();
     virtual void v045();
 };
-extern void* DAT_011f9508;
-FUN_00e76700_desc* __cdecl NiDX9ShaderDeclaration_Create(void* apRenderer, int aiType, int aiFlag);
+extern void* g_pkRenderer_011f9508;
+NiXenonShaderDeclaration_desc* __cdecl NiDX9ShaderDeclaration_Create(void* apRenderer, int aiType, int aiFlag);
 
-class FUN_00b79b00
+class ShadowLightShader_View
 {
+  public:
+    static void operator delete(void* memory, unsigned int size);
+
+  private:
   public:
     virtual void v000();
     virtual void v001();
@@ -4428,7 +4433,7 @@ class FUN_00b79b00
     virtual void v045();
     virtual void v046();
     virtual void v047();
-    virtual void v048(FUN_00e76700_desc* apDesc);
+    virtual void v048(NiXenonShaderDeclaration_desc* apDesc);
     virtual void v049();
     virtual void v050();
     virtual void v051();
@@ -4469,21 +4474,21 @@ class FUN_00b79b00
     {
         return BSFaceGenMorphData::operator new(size);
     }
-    FUN_00b79b00(FUN_00e76700_desc* ap0, FUN_00e76700_desc* ap1, FUN_00e76700_desc* ap2, FUN_00e76700_desc* ap3);
+    ShadowLightShader_View(NiXenonShaderDeclaration_desc* ap0, NiXenonShaderDeclaration_desc* ap1, NiXenonShaderDeclaration_desc* ap2, NiXenonShaderDeclaration_desc* ap3);
     char pad[0x88];
 };
 
-// Builds four morph descriptors via FUN_00e76700, fills them with v035/v037 entries, creates a FUN_00b79b00 from them, runs its setup calls and returns it.
+// Builds four morph descriptors via Create, fills them with v035/v037 entries, creates a ShadowLightShader_View from them, runs its setup calls and returns it.
 // @fnv 0x00b7a380
-// src: COMMUNITY 0x00b7a380
+// src: XBOX_RETAIL_PDB 0x00b7a380
 // pdb: ShadowLightShader::CreateShader | ShadowLightShader.obj | retail, upstream name already matches, high
 // pdb locals: pModelSpaceNormShaderDecl, pSplatTexturingShaderDecl, spShaderDecl, eInput, pshader, pSkinnedShaderDecl
-FUN_00b79b00* __cdecl ShadowLightShader_CreateShader()
+ShadowLightShader_View* __cdecl ShadowLightShader_CreateShader()
 {
-    FUN_00e76700_desc* pDesc0 = NiDX9ShaderDeclaration_Create(DAT_011f9508, 6, 1);
-    FUN_00e76700_desc* pDesc1 = NiDX9ShaderDeclaration_Create(DAT_011f9508, 8, 1);
-    FUN_00e76700_desc* pDesc2 = NiDX9ShaderDeclaration_Create(DAT_011f9508, 3, 1);
-    FUN_00e76700_desc* pDesc3 = NiDX9ShaderDeclaration_Create(DAT_011f9508, 8, 1);
+    NiXenonShaderDeclaration_desc* pDesc0 = NiDX9ShaderDeclaration_Create(g_pkRenderer_011f9508, 6, 1);
+    NiXenonShaderDeclaration_desc* pDesc1 = NiDX9ShaderDeclaration_Create(g_pkRenderer_011f9508, 8, 1);
+    NiXenonShaderDeclaration_desc* pDesc2 = NiDX9ShaderDeclaration_Create(g_pkRenderer_011f9508, 3, 1);
+    NiXenonShaderDeclaration_desc* pDesc3 = NiDX9ShaderDeclaration_Create(g_pkRenderer_011f9508, 8, 1);
     pDesc0->v035(0, 0, 0, 2, 0);
     pDesc0->v035(1, 3, 3, 2, 0);
     pDesc0->v035(2, 5, 4, 3, 0);
@@ -4513,7 +4518,7 @@ FUN_00b79b00* __cdecl ShadowLightShader_CreateShader()
     pDesc3->v037(0, 6, 8, (int)0x80000000, 3, 5, 1, 0);
     pDesc3->v037(0, 7, 9, (int)0x80000001, 3, 5, 2, 0);
     pDesc3->v045();
-    FUN_00b79b00* pShader = new FUN_00b79b00(pDesc0, pDesc1, pDesc2, pDesc3);
+    ShadowLightShader_View* pShader = new ShadowLightShader_View(pDesc0, pDesc1, pDesc2, pDesc3);
     pShader->v019();
     pShader->v081();
     pShader->v084();
@@ -4521,7 +4526,7 @@ FUN_00b79b00* __cdecl ShadowLightShader_CreateShader()
     pShader->v048(pDesc0);
     return pShader;
 }
-}  // namespace fnv_00b7a380
+}  // namespace fnv_CreateShader
 
 inline void NiRefObj_shadowlightshader::DeleteThis() throw()
 {
@@ -4572,13 +4577,13 @@ struct Pass
     int unk60;
     unsigned int m_ref;
     __forceinline void IncRefCount() { ++m_ref; }
-    __forceinline void DecRefCount() { if (--m_ref == 0) FUN_00e80190(); }
-    void FUN_00e80190();
+    __forceinline void DecRefCount() { if (--m_ref == 0) ReturnPassToPool(); }
+    void ReturnPassToPool();
     void NiD3DPass_SetStage(int a, Tmp* t);
     State* GetState()
     {
         if (!m_30)
-            m_30 = (State*)FUN_00e7f5d0();
+            m_30 = (State*)GetFreeRenderStateGroup();
         return m_30;
     }
     static void Assign(NiRefObj_shadowlightshader*& d, NiRefObj_shadowlightshader* s)
@@ -4620,85 +4625,85 @@ template <class T> struct NiPtr2
 };
 void AssignStageFromPool(NiPtr2<Tmp>* out);
 void ConfigureBeamStage(Tmp* apStage, bool aiStageNum, bool aiAddressValue, int aiMipFilter, bool abAniso);
-extern NiPointer<Pass> DAT_011fe01c;
-extern NiPointer<Pass> DAT_011fe048;
-extern NiPointer<Pass> DAT_011fe04c;
-extern NiPointer<Pass> DAT_011fe158;
-extern NiPointer<Pass> DAT_011fe15c;
-extern NiPointer<Pass> DAT_011fe160;
-extern NiPointer<Pass> DAT_011fe164;
-extern NiPointer<Pass> DAT_011fe168;
-extern NiPointer<Pass> DAT_011fe16c;
-extern NiPointer<Pass> DAT_011fe170;
-extern NiPointer<Pass> DAT_011fe174;
-extern NiPointer<Pass> DAT_011fe17c;
-extern NiPointer<Pass> DAT_011fe180;
-extern NiPointer<Pass> DAT_011fe184;
-extern NiPointer<Pass> DAT_011feb50;
-extern NiPointer<Pass> DAT_011feb54;
-extern NiRefObj_shadowlightshader* DAT_011fda48;
-extern NiRefObj_shadowlightshader* DAT_011fdad8;
-extern NiRefObj_shadowlightshader* DAT_011fdadc;
-extern NiRefObj_shadowlightshader* DAT_011fdae0;
-extern NiRefObj_shadowlightshader* DAT_011fdd5c;
-extern NiRefObj_shadowlightshader* DAT_011fdd60;
-extern NiRefObj_shadowlightshader* DAT_011fdd64;
-extern NiRefObj_shadowlightshader* DAT_011fddcc;
-extern NiRefObj_shadowlightshader* DAT_011fdde8;
-extern NiRefObj_shadowlightshader* DAT_011fde54;
-extern NiRefObj_shadowlightshader* DAT_011fde64;
-extern NiRefObj_shadowlightshader* DAT_011fdff4;
-extern unsigned int DAT_011fa930;
-extern unsigned int DAT_011fa934;
-extern unsigned int DAT_011faa44;
-extern unsigned int DAT_011faa4c;
-extern unsigned int DAT_011faa54;
-extern unsigned int DAT_011faa5c;
-extern unsigned int DAT_011fb438;
-extern unsigned int DAT_011fb43c;
-extern unsigned int DAT_011fb644;
-extern unsigned int DAT_011fc0c4;
-extern unsigned int DAT_011fc0f0;
-extern unsigned int DAT_011fc0f4;
-extern unsigned int DAT_011fc200;
-extern unsigned int DAT_011fc204;
-extern unsigned int DAT_011fc208;
-extern unsigned int DAT_011fc20c;
-extern unsigned int DAT_011fc210;
-extern unsigned int DAT_011fc214;
-extern unsigned int DAT_011fc218;
-extern unsigned int DAT_011fc21c;
-extern unsigned int DAT_011fc224;
-extern unsigned int DAT_011fc228;
-extern unsigned int DAT_011fc22c;
-extern unsigned int DAT_011fcbf8;
-extern unsigned int DAT_011fcbfc;
-extern unsigned int DAT_011fcca4;
-extern unsigned int DAT_011fccd0;
-extern unsigned int DAT_011fccd4;
-extern unsigned int DAT_011fcde0;
-extern unsigned int DAT_011fcde4;
-extern unsigned int DAT_011fcde8;
-extern unsigned int DAT_011fcdec;
-extern unsigned int DAT_011fcdf0;
-extern unsigned int DAT_011fcdf4;
-extern unsigned int DAT_011fcdf8;
-extern unsigned int DAT_011fcdfc;
-extern unsigned int DAT_011fce04;
-extern unsigned int DAT_011fce08;
-extern unsigned int DAT_011fce0c;
-extern unsigned int DAT_011fd7d8;
-extern unsigned int DAT_011fd7dc;
+extern NiPointer<Pass> g_spAmbientPass_0;
+extern NiPointer<Pass> g_spAmbientPass_1;
+extern NiPointer<Pass> g_spAmbientPass_2;
+extern NiPointer<Pass> g_spAmbientPass_3;
+extern NiPointer<Pass> g_spAmbientPass_4;
+extern NiPointer<Pass> g_spAmbientPass_5;
+extern NiPointer<Pass> g_spAmbientPass_6;
+extern NiPointer<Pass> g_spAmbientPass_7;
+extern NiPointer<Pass> g_spAmbientPass_8;
+extern NiPointer<Pass> g_spAmbientPass_9;
+extern NiPointer<Pass> g_spAmbientPass_10;
+extern NiPointer<Pass> g_spAmbientPass_11;
+extern NiPointer<Pass> g_spAmbientPass_12;
+extern NiPointer<Pass> g_spAmbientPass_13;
+extern NiPointer<Pass> g_spAmbientPass1x_0;
+extern NiPointer<Pass> g_spAmbientPass1x_1;
+extern NiRefObj_shadowlightshader* shaderModel1Programs_011fda48;
+extern NiRefObj_shadowlightshader* g_spAmbientPassShader_0;
+extern NiRefObj_shadowlightshader* g_spAmbientPassShader_1;
+extern NiRefObj_shadowlightshader* g_spAmbientPassShader_2;
+extern NiRefObj_shadowlightshader* g_spAmbient1xPixelShader_0;
+extern NiRefObj_shadowlightshader* g_spAmbient1xPixelShader_1;
+extern NiRefObj_shadowlightshader* g_spAmbient1xPixelShader_2;
+extern NiRefObj_shadowlightshader* g_spAmbient1xVertexShader_17;
+extern NiRefObj_shadowlightshader* g_spAmbient1xVertexShader_24;
+extern NiRefObj_shadowlightshader* g_spAmbient1xVertexShader_51;
+extern NiRefObj_shadowlightshader* g_spADTPixelShader_0;
+extern NiRefObj_shadowlightshader* g_spAmbientShader_0;
+extern unsigned int g_uiAmbientPassSetting_0;
+extern unsigned int g_uiAmbientPassSetting_1;
+extern unsigned int g_uiAmbientPassSetting_2;
+extern unsigned int g_uiAmbientPassSetting_3;
+extern unsigned int g_uiAmbientPassSetting_4;
+extern unsigned int g_uiAmbientPassSetting_5;
+extern unsigned int g_uiAmbientPassValue_0;
+extern unsigned int g_uiAmbientPassValue_1;
+extern unsigned int g_uiAmbientPassMask_0;
+extern unsigned int g_uiShadowPassMode_8;
+extern unsigned int g_uiShadowPassMode_19;
+extern unsigned int g_uiShadowPassMode_20;
+extern unsigned int g_uiShadowPassMode_87;
+extern unsigned int g_uiShadowPassMode_88;
+extern unsigned int g_uiShadowPassMode_89;
+extern unsigned int g_uiShadowAmbient1xPassFlags_0;
+extern unsigned int g_uiShadowAmbient1xPassFlags_1;
+extern unsigned int g_uiShadowAmbient1xPassFlags_2;
+extern unsigned int g_uiShadowAmbient1xPassFlags_3;
+extern unsigned int g_uiShadowAmbient1xPassFlags_4;
+extern unsigned int g_uiShadowAmbient1xPassFlags_6;
+extern unsigned int g_uiShadowAmbient1xPassFlags_7;
+extern unsigned int g_uiShadowAmbient1xPassFlags_8;
+extern unsigned int g_uiAmbientPassFlags_1x_0;
+extern unsigned int g_uiAmbientPassFlags_1x_1;
+extern unsigned int g_uiAmbientPassFlags_1x_2;
+extern unsigned int g_uiAmbientPassFlags_1x_3;
+extern unsigned int g_uiAmbientPassFlags_1x_4;
+extern unsigned int g_uiAmbientPassFlags_1x_5;
+extern unsigned int g_uiAmbientPassFlags_1x_6;
+extern unsigned int g_uiAmbientPassFlags_1x_7;
+extern unsigned int g_uiAmbientPassFlags_1x_8;
+extern unsigned int g_uiAmbientPassFlags_1x_9;
+extern unsigned int g_uiAmbientPassFlags_1x_10;
+extern unsigned int g_uiAmbientPassFlags_1x_11;
+extern unsigned int g_uiAmbientPassFlags_1x_12;
+extern unsigned int g_uiAmbientPassFlags_1x_13;
+extern unsigned int g_uiAmbientPassFlags_1x_14;
+extern unsigned int g_uiAmbientPassFlags_1x_15;
+extern unsigned int g_auiAmbientPassFlags1x_0;
+extern unsigned int g_auiAmbientPassFlags1x_1;
 
 // @fnv 0x00be22b0
-// src: COMMUNITY 0x00be22b0
+// src: XBOX_RETAIL_PDB 0x00be22b0
 // pdb: ShadowLightShader::PresetAmbientPasses_1x | ShadowLightShader_Preset_1x.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void ShadowLightShader_PresetAmbientPasses_1x()
 {
     NiPointer<Pass> pass;
     NiPtr2<Tmp> tmp;
-    pass = DAT_011fe01c;
+    pass = g_spAmbientPass_0;
     unsigned int n = pass->m_18;
     if (n < 1)
     {
@@ -4706,81 +4711,81 @@ void ShadowLightShader_PresetAmbientPasses_1x()
         ConfigureBeamStage(tmp, 0, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c((NiRefObj_shadowlightshader*)DAT_011fdd88[0]);
-    pass->SetTex0x44(DAT_011fda48);
+    pass->SetTex0x5c((NiRefObj_shadowlightshader*)g_aspShadowLightVertexShaders[0]);
+    pass->SetTex0x44(shaderModel1Programs_011fda48);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 2, 1);
     pass->GetState()->SetNodeValue(0xe, 0, 1);
     pass->GetState()->SetNodeValue(0x16, 1, 1);
-    DAT_011fcca4 = 0x800;
-    DAT_011fc0c4 = 4;
-    pass = DAT_011fe158;
+    g_uiAmbientPassFlags_1x_2 = 0x800;
+    g_uiShadowPassMode_8 = 4;
+    pass = g_spAmbientPass_3;
     if (pass->m_18 < 1)
     {
         AssignStageFromPool(&tmp);
         ConfigureBeamStage(tmp, 0, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c((NiRefObj_shadowlightshader*)DAT_011fdd88[0]);
-    pass->SetTex0x44(DAT_011fda48);
+    pass->SetTex0x5c((NiRefObj_shadowlightshader*)g_aspShadowLightVertexShaders[0]);
+    pass->SetTex0x44(shaderModel1Programs_011fda48);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 1, 1);
-    DAT_011fcde0 = 0;
-    DAT_011fc200 = 4;
-    pass = DAT_011fe17c;
+    g_uiAmbientPassFlags_1x_5 = 0;
+    g_uiShadowPassMode_87 = 4;
+    pass = g_spAmbientPass_11;
     if (pass->m_18 < 1)
     {
         AssignStageFromPool(&tmp);
         ConfigureBeamStage(tmp, 0, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c(DAT_011fde64);
-    pass->SetTex0x44(DAT_011fdd5c);
+    pass->SetTex0x5c(g_spADTPixelShader_0);
+    pass->SetTex0x44(g_spAmbient1xPixelShader_0);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 1, 1);
-    DAT_011fce04 = 0x420304;
-    DAT_011fc224 = 4;
-    DAT_011fb644 = 0x20304;
-    pass = DAT_011fe180;
+    g_uiAmbientPassFlags_1x_13 = 0x420304;
+    g_uiShadowAmbient1xPassFlags_6 = 4;
+    g_uiAmbientPassMask_0 = 0x20304;
+    pass = g_spAmbientPass_12;
     if (pass->m_18 < 1)
     {
         AssignStageFromPool(&tmp);
         ConfigureBeamStage(tmp, 0, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c(DAT_011fddcc);
-    pass->SetTex0x44(DAT_011fdd60);
+    pass->SetTex0x5c(g_spAmbient1xVertexShader_17);
+    pass->SetTex0x44(g_spAmbient1xPixelShader_1);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 1, 1);
-    DAT_011fce08 = 0x300;
-    DAT_011fc228 = 4;
-    pass = DAT_011fe184;
+    g_uiAmbientPassFlags_1x_14 = 0x300;
+    g_uiShadowAmbient1xPassFlags_7 = 4;
+    pass = g_spAmbientPass_13;
     if (pass->m_18 < 1)
     {
         AssignStageFromPool(&tmp);
         ConfigureBeamStage(tmp, 0, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c(DAT_011fdff4);
-    pass->SetTex0x44(DAT_011fdd64);
+    pass->SetTex0x5c(g_spAmbientShader_0);
+    pass->SetTex0x44(g_spAmbient1xPixelShader_2);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 1, 1);
-    DAT_011fce0c = 0x300;
-    DAT_011fc22c = 4;
-    pass = DAT_011fe15c;
+    g_uiAmbientPassFlags_1x_15 = 0x300;
+    g_uiShadowAmbient1xPassFlags_8 = 4;
+    pass = g_spAmbientPass_4;
     if (pass->m_18 < 1)
     {
         AssignStageFromPool(&tmp);
@@ -4790,33 +4795,33 @@ void ShadowLightShader_PresetAmbientPasses_1x()
         ConfigureBeamStage(tmp, 1, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c(DAT_011fdde8);
-    pass->SetTex0x44(DAT_011fdad8);
+    pass->SetTex0x5c(g_spAmbient1xVertexShader_24);
+    pass->SetTex0x44(g_spAmbientPassShader_0);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 1, 1);
-    DAT_011fcde4 = 0;
-    DAT_011fc204 = 0x14;
-    DAT_011faa44 = 4;
-    pass = DAT_011fe160;
+    g_uiAmbientPassFlags_1x_6 = 0;
+    g_uiShadowPassMode_88 = 0x14;
+    g_uiAmbientPassSetting_2 = 4;
+    pass = g_spAmbientPass_5;
     if (pass->m_18 < 1)
     {
         AssignStageFromPool(&tmp);
         ConfigureBeamStage(tmp, 0, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c((NiRefObj_shadowlightshader*)DAT_011fdd88[0]);
-    pass->SetTex0x44(DAT_011fda48);
+    pass->SetTex0x5c((NiRefObj_shadowlightshader*)g_aspShadowLightVertexShaders[0]);
+    pass->SetTex0x44(shaderModel1Programs_011fda48);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 1, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 1, 1);
-    DAT_011fcde8 = 0;
-    DAT_011fc208 = 4;
-    pass = DAT_011fe164;
+    g_uiAmbientPassFlags_1x_7 = 0;
+    g_uiShadowPassMode_89 = 4;
+    pass = g_spAmbientPass_6;
     if (pass->m_18 < 2)
     {
         AssignStageFromPool(&tmp);
@@ -4826,33 +4831,33 @@ void ShadowLightShader_PresetAmbientPasses_1x()
         ConfigureBeamStage(tmp, 1, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c(DAT_011fdde8);
-    pass->SetTex0x44(DAT_011fdad8);
+    pass->SetTex0x5c(g_spAmbient1xVertexShader_24);
+    pass->SetTex0x44(g_spAmbientPassShader_0);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 1, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 1, 1);
-    DAT_011fcdec = 0;
-    DAT_011fc20c = 0x14;
-    DAT_011faa4c = 4;
-    pass = DAT_011fe168;
+    g_uiAmbientPassFlags_1x_8 = 0;
+    g_uiShadowAmbient1xPassFlags_0 = 0x14;
+    g_uiAmbientPassSetting_3 = 4;
+    pass = g_spAmbientPass_7;
     if (pass->m_18 < 1)
     {
         AssignStageFromPool(&tmp);
         ConfigureBeamStage(tmp, 0, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c((NiRefObj_shadowlightshader*)DAT_011fde04[0]);
-    pass->SetTex0x44(DAT_011fda48);
+    pass->SetTex0x5c((NiRefObj_shadowlightshader*)g_aspShadowLightVertexShadersFrom31[0]);
+    pass->SetTex0x44(shaderModel1Programs_011fda48);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 1, 1);
-    DAT_011fcdf0 = 0x800;
-    DAT_011fc210 = 4;
-    pass = DAT_011fe16c;
+    g_uiAmbientPassFlags_1x_9 = 0x800;
+    g_uiShadowAmbient1xPassFlags_1 = 4;
+    pass = g_spAmbientPass_8;
     if (pass->m_18 < 1)
     {
         AssignStageFromPool(&tmp);
@@ -4862,33 +4867,33 @@ void ShadowLightShader_PresetAmbientPasses_1x()
         ConfigureBeamStage(tmp, 1, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c(DAT_011fde54);
-    pass->SetTex0x44(DAT_011fdad8);
+    pass->SetTex0x5c(g_spAmbient1xVertexShader_51);
+    pass->SetTex0x44(g_spAmbientPassShader_0);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 1, 1);
-    DAT_011fcdf4 = 0x800;
-    DAT_011fc214 = 0x14;
-    DAT_011faa54 = 4;
-    pass = DAT_011fe170;
+    g_uiAmbientPassFlags_1x_10 = 0x800;
+    g_uiShadowAmbient1xPassFlags_2 = 0x14;
+    g_uiAmbientPassSetting_4 = 4;
+    pass = g_spAmbientPass_9;
     if (pass->m_18 < 1)
     {
         AssignStageFromPool(&tmp);
         ConfigureBeamStage(tmp, 0, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c((NiRefObj_shadowlightshader*)DAT_011fde04[0]);
-    pass->SetTex0x44(DAT_011fda48);
+    pass->SetTex0x5c((NiRefObj_shadowlightshader*)g_aspShadowLightVertexShadersFrom31[0]);
+    pass->SetTex0x44(shaderModel1Programs_011fda48);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 1, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 1, 1);
-    DAT_011fcdf8 = 0x800;
-    DAT_011fc218 = 4;
-    pass = DAT_011fe174;
+    g_uiAmbientPassFlags_1x_11 = 0x800;
+    g_uiShadowAmbient1xPassFlags_3 = 4;
+    pass = g_spAmbientPass_10;
     if (pass->m_18 < 2)
     {
         AssignStageFromPool(&tmp);
@@ -4898,93 +4903,94 @@ void ShadowLightShader_PresetAmbientPasses_1x()
         ConfigureBeamStage(tmp, 1, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c(DAT_011fde54);
-    pass->SetTex0x44(DAT_011fdad8);
+    pass->SetTex0x5c(g_spAmbient1xVertexShader_51);
+    pass->SetTex0x44(g_spAmbientPassShader_0);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 1, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 1, 1);
-    DAT_011fcdfc = 0x800;
-    DAT_011fc21c = 0x14;
-    DAT_011faa5c = 4;
-    pass = DAT_011feb50;
+    g_uiAmbientPassFlags_1x_12 = 0x800;
+    g_uiShadowAmbient1xPassFlags_4 = 0x14;
+    g_uiAmbientPassSetting_5 = 4;
+    pass = g_spAmbientPass1x_0;
     if (pass->m_18 < 1)
     {
         AssignStageFromPool(&tmp);
         ConfigureBeamStage(tmp, 0, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c(DAT_011fdde8);
-    pass->SetTex0x44(DAT_011fdadc);
+    pass->SetTex0x5c(g_spAmbient1xVertexShader_24);
+    pass->SetTex0x44(g_spAmbientPassShader_1);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 1, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 0, 1);
-    DAT_011fd7d8 = 0;
-    DAT_011fcbf8 = 0x14;
-    DAT_011fb438 = 4;
-    pass = DAT_011feb54;
+    g_auiAmbientPassFlags1x_0 = 0;
+    g_uiAmbientPassFlags_1x_0 = 0x14;
+    g_uiAmbientPassValue_0 = 4;
+    pass = g_spAmbientPass1x_1;
     if (pass->m_18 < 1)
     {
         AssignStageFromPool(&tmp);
         ConfigureBeamStage(tmp, 0, 1, 2, 1);
         pass->NiD3DPass_SetStage(pass->m_14, tmp);
     }
-    pass->SetTex0x5c(DAT_011fde54);
-    pass->SetTex0x44(DAT_011fdadc);
+    pass->SetTex0x5c(g_spAmbient1xVertexShader_51);
+    pass->SetTex0x44(g_spAmbientPassShader_1);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 1, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 0, 1);
-    DAT_011fd7dc = 0x800;
-    DAT_011fcbfc = 0x14;
-    DAT_011fb43c = 4;
-    pass = DAT_011fe048;
-    pass->SetTex0x5c(DAT_011fdde8);
-    pass->SetTex0x44(DAT_011fdae0);
+    g_auiAmbientPassFlags1x_1 = 0x800;
+    g_uiAmbientPassFlags_1x_1 = 0x14;
+    g_uiAmbientPassValue_1 = 4;
+    pass = g_spAmbientPass_1;
+    pass->SetTex0x5c(g_spAmbient1xVertexShader_24);
+    pass->SetTex0x44(g_spAmbientPassShader_2);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 1, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 0, 1);
-    DAT_011fccd0 = 0;
-    DAT_011fc0f0 = 0x14;
-    DAT_011fa930 = 4;
-    pass = DAT_011fe04c;
-    pass->SetTex0x5c(DAT_011fde54);
-    pass->SetTex0x44(DAT_011fdae0);
+    g_uiAmbientPassFlags_1x_3 = 0;
+    g_uiShadowPassMode_19 = 0x14;
+    g_uiAmbientPassSetting_0 = 4;
+    pass = g_spAmbientPass_2;
+    pass->SetTex0x5c(g_spAmbient1xVertexShader_51);
+    pass->SetTex0x44(g_spAmbientPassShader_2);
     pass->GetState()->SetNodeValue(0x1b, 0, 1);
     pass->GetState()->SetNodeValue(0xf, 1, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(0x17, 4, 1);
     pass->GetState()->SetNodeValue(0xe, 0, 1);
-    DAT_011fccd4 = 0x800;
-    DAT_011fc0f4 = 0x14;
-    DAT_011fa934 = 4;
+    g_uiAmbientPassFlags_1x_4 = 0x800;
+    g_uiShadowPassMode_20 = 0x14;
+    g_uiAmbientPassSetting_1 = 4;
 }
 
-extern GraphicsSystem* DAT_011fe1e8;
-extern GraphicsSystem* DAT_011fe1ec;
-extern GraphicsResource* DAT_011fddc8;
-extern GraphicsResource* DAT_011fdabc;
-extern GraphicsResource* DAT_011fde44;
-extern unsigned int DAT_011f9534;
-extern unsigned int DAT_011f9538;
-extern unsigned int DAT_011f950c;
-extern unsigned int DAT_011fce70, DAT_011fc290, DAT_011fce74, DAT_011fc294;
+extern GraphicsSystem* g_pInitGraphicsResource_0;
+extern GraphicsSystem* g_pInitGraphicsResource_1;
+extern GraphicsResource* g_spResourceInitVertexShader_16;
+extern GraphicsResource* g_spInitResourcePassShader;
+extern GraphicsResource* g_spResourceInitVertexShader_47;
+extern unsigned int g_spAttenuationTexture;
+extern unsigned int g_spAttenuationTextureAlias;
+extern unsigned int g_spDefaultStageTexture;
+extern unsigned int g_uiInitGraphicsPassFlags_0, g_uiRenderPassFlags_24, g_uiInitGraphicsPassFlags_1, g_uiRenderPassFlags_25;
 
 // Configures two graphics systems: sets materials and manager entries, and for version < 4 creates and registers four temporary resources per system.
 // @fnv 0x00be7420
+// src: XBOX_DEBUG_PDB 0x00be7420
 // pdb: ShadowLightShader::PresetAmbDiffDirAndPtPasses_1x | ShadowLightShader_Preset_1x.obj | debug, object-file gap fill, medium
 // pdb locals: sppass, spstage
 void __cdecl InitGraphicsResources()
 {
     ScopedSystem system;
     ScopedTemporary temporary;
-    system.reset(DAT_011fe1e8);
+    system.reset(g_pInitGraphicsResource_0);
 
     if (system->GetVersion() < 4)
     {
@@ -4994,40 +5000,40 @@ void __cdecl InitGraphicsResources()
 
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 1, 3, 2, 1);
-        *(unsigned int*)((char*)temporary.ptr + 8) = DAT_011f9534;
+        *(unsigned int*)((char*)temporary.ptr + 8) = g_spAttenuationTexture;
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temporary.ptr);
 
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 2, 3, 2, 1);
-        *(unsigned int*)((char*)temporary.ptr + 8) = DAT_011f9538;
+        *(unsigned int*)((char*)temporary.ptr + 8) = g_spAttenuationTextureAlias;
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temporary.ptr);
 
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 3, 1, 2, 1);
-        *(unsigned int*)((char*)temporary.ptr + 8) = DAT_011f950c;
+        *(unsigned int*)((char*)temporary.ptr + 8) = g_spDefaultStageTexture;
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fddc8;
-    system->material44 = DAT_011fdabc;
+    system->material5c = g_spResourceInitVertexShader_16;
+    system->material44 = g_spInitResourcePassShader;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fce70 = 128;
-    DAT_011fc290 = 12;
+    g_uiInitGraphicsPassFlags_0 = 128;
+    g_uiRenderPassFlags_24 = 12;
 
-    system.resetFromGlobal(DAT_011fe1ec);
+    system.resetFromGlobal(g_pInitGraphicsResource_1);
     if (system->GetVersion() < 4)
     {
         AssignStageFromPool(&temporary);
@@ -5035,108 +5041,108 @@ void __cdecl InitGraphicsResources()
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 1, 3, 2, 1);
-        *(unsigned int*)((char*)temporary.ptr + 8) = DAT_011f9534;
+        *(unsigned int*)((char*)temporary.ptr + 8) = g_spAttenuationTexture;
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 2, 3, 2, 1);
-        *(unsigned int*)((char*)temporary.ptr + 8) = DAT_011f9538;
+        *(unsigned int*)((char*)temporary.ptr + 8) = g_spAttenuationTextureAlias;
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 3, 1, 2, 1);
-        *(unsigned int*)((char*)temporary.ptr + 8) = DAT_011f950c;
+        *(unsigned int*)((char*)temporary.ptr + 8) = g_spDefaultStageTexture;
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fde44;
-    system->material44 = DAT_011fdabc;
+    system->material5c = g_spResourceInitVertexShader_47;
+    system->material44 = g_spInitResourcePassShader;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fce74 = 0x880;
-    DAT_011fc294 = 12;
+    g_uiInitGraphicsPassFlags_1 = 0x880;
+    g_uiRenderPassFlags_25 = 12;
 }
 
-extern GraphicsSystem* DAT_011fe4a8;
-extern GraphicsSystem* DAT_011fe4b0;
-extern GraphicsSystem* DAT_011fe4ac;
-extern GraphicsSystem* DAT_011fe4b4;
-extern GraphicsResource* DAT_011fdd98;
-extern GraphicsResource* DAT_011fde14;
-extern GraphicsResource* DAT_011fdd94;
-extern GraphicsResource* DAT_011fde10;
-extern GraphicsResource* DAT_011fda50;
-extern GraphicsResource* DAT_011fda4c;
-extern unsigned int DAT_011fd130;
-extern unsigned int DAT_011fd138;
-extern unsigned int DAT_011fd134;
-extern unsigned int DAT_011fd13c;
-extern unsigned int DAT_011fc550;
-extern unsigned int DAT_011fc558;
-extern unsigned int DAT_011fc554;
-extern unsigned int DAT_011fc55c;
-extern unsigned int DAT_011fad90;
-extern unsigned int DAT_011fad98;
-extern unsigned int DAT_011fad94;
-extern unsigned int DAT_011fad9c;
-extern unsigned int DAT_011f9534;
-extern unsigned int DAT_011f9538;
-extern unsigned int DAT_011f950c;
+extern GraphicsSystem* g_spDiffuseDirPass1x_0;
+extern GraphicsSystem* g_spDiffuseDirPass1x_2;
+extern GraphicsSystem* g_spDiffuseDirPass1x_1;
+extern GraphicsSystem* g_spDiffuseDirPass1x_3;
+extern GraphicsResource* g_spDiffuseDir1xVertexShader_4;
+extern GraphicsResource* g_spDiffuseDir1xVertexShader_35;
+extern GraphicsResource* g_spDiffuseDir1xVertexShader_3;
+extern GraphicsResource* g_spDiffuseDir1xVertexShader_34;
+extern GraphicsResource* g_spDiffuseDirPassShader_1;
+extern GraphicsResource* g_spDiffuseDirPassShader_0;
+extern unsigned int g_uiDiffuseDir1xPassFlags_0;
+extern unsigned int g_uiDiffuseDir1xPassFlags_2;
+extern unsigned int g_uiDiffuseDir1xPassFlags_1;
+extern unsigned int g_uiDiffuseDir1xPassFlags_3;
+extern unsigned int g_uiShadowDiffuseDir1xPassFlags_0;
+extern unsigned int g_uiShadowDiffuseDir1xPassFlags_2;
+extern unsigned int g_uiShadowDiffuseDir1xPassFlags_1;
+extern unsigned int g_uiShadowDiffuseDir1xPassFlags_3;
+extern unsigned int g_uiDiffuseDirPassFlags_0;
+extern unsigned int g_uiDiffuseDirPassFlags_2;
+extern unsigned int g_uiDiffuseDirPassFlags_1;
+extern unsigned int g_uiDiffuseDirPassFlags_3;
+extern unsigned int g_spAttenuationTexture;
+extern unsigned int g_spAttenuationTextureAlias;
+extern unsigned int g_spDefaultStageTexture;
 // @fnv 0x00be78e0
-// src: COMMUNITY 0x00be78e0
+// src: XBOX_DEBUG_PDB 0x00be78e0
 // pdb: ShadowLightShader::PresetDiffuseLightPasses_1x | ShadowLightShader_Preset_1x.obj | debug, object-file gap fill, medium
 // pdb locals: sppass, spstage
 void __cdecl ShadowLightShader_PresetDiffuseDirPasses_1x()
 {
     ScopedSystem system;
     ScopedTemporary temp;
-    system.resetFromGlobal(DAT_011fe4a8);
+    system.resetFromGlobal(g_spDiffuseDirPass1x_0);
     if (system->GetVersion() < 1)
     {
         AssignStageFromPool(&temp);
         ConfigureBeamStage(temp.ptr, 0, 1, 2, 1);
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temp.ptr);
     }
-    system->material5c = DAT_011fdd98;
-    system->material44 = DAT_011fda50;
+    system->material5c = g_spDiffuseDir1xVertexShader_4;
+    system->material44 = g_spDiffuseDirPassShader_1;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(19, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(20, 2, 1);
-    DAT_011fd130 = 128;
-    DAT_011fc550 = 8;
-    DAT_011fad90 = 8;
-    system.resetFromGlobal(DAT_011fe4b0);
+    g_uiDiffuseDir1xPassFlags_0 = 128;
+    g_uiShadowDiffuseDir1xPassFlags_0 = 8;
+    g_uiDiffuseDirPassFlags_0 = 8;
+    system.resetFromGlobal(g_spDiffuseDirPass1x_2);
     if (system->GetVersion() < 1)
     {
         AssignStageFromPool(&temp);
         ConfigureBeamStage(temp.ptr, 0, 1, 2, 1);
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temp.ptr);
     }
-    system->material5c = DAT_011fde14;
-    system->material44 = DAT_011fda50;
+    system->material5c = g_spDiffuseDir1xVertexShader_35;
+    system->material44 = g_spDiffuseDirPassShader_1;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(19, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(20, 2, 1);
-    DAT_011fd138 = 2176;
-    DAT_011fc558 = 8;
-    DAT_011fad98 = 8;
-    system.resetFromGlobal(DAT_011fe4ac);
+    g_uiDiffuseDir1xPassFlags_2 = 2176;
+    g_uiShadowDiffuseDir1xPassFlags_2 = 8;
+    g_uiDiffuseDirPassFlags_2 = 8;
+    system.resetFromGlobal(g_spDiffuseDirPass1x_1);
     if (system->GetVersion() < 4)
     {
         AssignStageFromPool(&temp);
@@ -5144,29 +5150,29 @@ void __cdecl ShadowLightShader_PresetDiffuseDirPasses_1x()
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temp.ptr);
         AssignStageFromPool(&temp);
         ConfigureBeamStage(temp.ptr, 1, 3, 2, 1);
-        temp.ptr->unk08 = DAT_011f9534;
+        temp.ptr->unk08 = g_spAttenuationTexture;
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temp.ptr);
         AssignStageFromPool(&temp);
         ConfigureBeamStage(temp.ptr, 2, 3, 2, 1);
-        temp.ptr->unk08 = DAT_011f9538;
+        temp.ptr->unk08 = g_spAttenuationTextureAlias;
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temp.ptr);
         AssignStageFromPool(&temp);
         ConfigureBeamStage(temp.ptr, 3, 1, 2, 1);
-        temp.ptr->unk08 = DAT_011f950c;
+        temp.ptr->unk08 = g_spDefaultStageTexture;
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temp.ptr);
     }
-    system->material5c = DAT_011fdd94;
-    system->material44 = DAT_011fda4c;
+    system->material5c = g_spDiffuseDir1xVertexShader_3;
+    system->material44 = g_spDiffuseDirPassShader_0;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(19, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(20, 2, 1);
-    DAT_011fd134 = 128;
-    DAT_011fc554 = 8;
-    DAT_011fad94 = 8;
-    system.resetFromGlobal(DAT_011fe4b4);
+    g_uiDiffuseDir1xPassFlags_1 = 128;
+    g_uiShadowDiffuseDir1xPassFlags_1 = 8;
+    g_uiDiffuseDirPassFlags_1 = 8;
+    system.resetFromGlobal(g_spDiffuseDirPass1x_3);
     if (system->GetVersion() < 4)
     {
         AssignStageFromPool(&temp);
@@ -5174,28 +5180,28 @@ void __cdecl ShadowLightShader_PresetDiffuseDirPasses_1x()
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temp.ptr);
         AssignStageFromPool(&temp);
         ConfigureBeamStage(temp.ptr, 1, 3, 2, 1);
-        temp.ptr->unk08 = DAT_011f9534;
+        temp.ptr->unk08 = g_spAttenuationTexture;
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temp.ptr);
         AssignStageFromPool(&temp);
         ConfigureBeamStage(temp.ptr, 2, 3, 2, 1);
-        temp.ptr->unk08 = DAT_011f9538;
+        temp.ptr->unk08 = g_spAttenuationTextureAlias;
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temp.ptr);
         AssignStageFromPool(&temp);
         ConfigureBeamStage(temp.ptr, 3, 1, 2, 1);
-        temp.ptr->unk08 = DAT_011f950c;
+        temp.ptr->unk08 = g_spDefaultStageTexture;
         system->NiD3DPass_SetStage(system->device14, (unsigned int)temp.ptr);
     }
-    system->material5c = DAT_011fde10;
-    system->material44 = DAT_011fda4c;
+    system->material5c = g_spDiffuseDir1xVertexShader_34;
+    system->material44 = g_spDiffuseDirPassShader_0;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(19, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(20, 2, 1);
-    DAT_011fd13c = 2176;
-    DAT_011fc55c = 8;
-    DAT_011fad9c = 8;
+    g_uiDiffuseDir1xPassFlags_3 = 2176;
+    g_uiShadowDiffuseDir1xPassFlags_3 = 8;
+    g_uiDiffuseDirPassFlags_3 = 8;
 }
 
 namespace ShaderVariants {
@@ -5227,7 +5233,7 @@ struct RenderStateBlock
 {
     void SetNodeValue(unsigned int, unsigned int, bool);
 };
-RenderStateBlock* FUN_00e7f5d0();
+RenderStateBlock* GetFreeRenderStateGroup();
 struct ShaderStage
 {
     unsigned int unk00;
@@ -5276,7 +5282,7 @@ struct ShaderStagePointer
 };
 void AssignStageFromPool(ShaderStagePointer*);
 void ConfigureBeamStage(ShaderStage*, unsigned int, unsigned int, unsigned int, bool);
-extern unsigned int DAT_011f9534;
+extern unsigned int g_spAttenuationTexture;
 struct ShaderPass
 {
     unsigned int unk00;
@@ -5309,12 +5315,12 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00e80190();
+    void ReturnPassToPool();
     void NiD3DPass_SetStage(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* GetState()
     {
         if (!state)
-            state = FUN_00e7f5d0();
+            state = GetFreeRenderStateGroup();
         return state;
     }
 };
@@ -5326,14 +5332,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00e80190();
+            object->ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00e80190();
+                object->ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -5344,62 +5350,62 @@ struct ShaderPassPointer
         return object;
     }
 };
-extern RefObject* DAT_011fda54;
-extern RefObject* DAT_011fda58;
-extern RefObject* DAT_011fda5c;
-extern RefObject* DAT_011fda60;
-extern RefObject* DAT_011fdd9c;
-extern RefObject* DAT_011fdda0;
-extern RefObject* DAT_011fdda4;
-extern RefObject* DAT_011fde18;
-extern RefObject* DAT_011fde1c;
-extern RefObject* DAT_011fde20;
-extern ShaderPass* DAT_011fe520;
-extern ShaderPass* DAT_011fe524;
-extern ShaderPass* DAT_011fe528;
-extern ShaderPass* DAT_011fe52c;
-extern ShaderPass* DAT_011fe530;
-extern ShaderPass* DAT_011fe534;
-extern ShaderPass* DAT_011fe538;
-extern ShaderPass* DAT_011fe540;
-extern unsigned int DAT_011fc5c8;
-extern unsigned int DAT_011fc5cc;
-extern unsigned int DAT_011fc5d0;
-extern unsigned int DAT_011fc5d4;
-extern unsigned int DAT_011fc5d8;
-extern unsigned int DAT_011fc5dc;
-extern unsigned int DAT_011fc5e0;
-extern unsigned int DAT_011fc5e8;
-extern unsigned int DAT_011fd1a8;
-extern unsigned int DAT_011fd1ac;
-extern unsigned int DAT_011fd1b0;
-extern unsigned int DAT_011fd1b4;
-extern unsigned int DAT_011fd1b8;
-extern unsigned int DAT_011fd1bc;
-extern unsigned int DAT_011fd1c0;
-extern unsigned int DAT_011fd1c8;
+extern RefObject* g_spTexturePassPixelShader_0;
+extern RefObject* g_spTexturePassPixelShader_1;
+extern RefObject* g_spTexturePassPixelShader_2;
+extern RefObject* g_spTexturePassPixelShader_3;
+extern RefObject* g_spTexture1xVertexShader_5;
+extern RefObject* g_spTexture1xVertexShader_6;
+extern RefObject* g_spTexture1xVertexShader_7;
+extern RefObject* g_spTexture1xVertexShader_36;
+extern RefObject* g_spTexture1xVertexShader_37;
+extern RefObject* g_spTexture1xVertexShader_38;
+extern ShaderPass* g_spTexturePass1x_0;
+extern ShaderPass* g_spTexturePass1x_1;
+extern ShaderPass* g_spTexturePass1x_2;
+extern ShaderPass* g_spTexturePass1x_3;
+extern ShaderPass* g_spTexturePass1x_4;
+extern ShaderPass* g_spTexturePass1x_5;
+extern ShaderPass* g_spTexturePass1x_6;
+extern ShaderPass* g_spTexturePass1x_7;
+extern unsigned int g_uiShadowTexture1xPassFlags_0;
+extern unsigned int g_uiShadowTexture1xPassFlags_1;
+extern unsigned int g_uiShadowTexture1xPassFlags_2;
+extern unsigned int g_uiShadowTexture1xPassFlags_3;
+extern unsigned int g_uiShadowTexture1xPassFlags_4;
+extern unsigned int g_uiShadowTexture1xPassFlags_5;
+extern unsigned int g_uiShadowTexture1xPassFlags_6;
+extern unsigned int g_uiShadowTexture1xPassFlags_8;
+extern unsigned int g_uiTexture1xPassFlags_0;
+extern unsigned int g_uiTexture1xPassFlags_1;
+extern unsigned int g_uiTexture1xPassFlags_2;
+extern unsigned int g_uiTexture1xPassFlags_3;
+extern unsigned int g_uiTexture1xPassFlags_4;
+extern unsigned int g_uiTexture1xPassFlags_5;
+extern unsigned int g_uiTexture1xPassFlags_6;
+extern unsigned int g_uiTexture1xPassFlags_7;
 // @fnv 0x00be7f40
-// src: COMMUNITY 0x00be7f40
+// src: XBOX_RETAIL_PDB 0x00be7f40
 // pdb: ShadowLightShader::PresetTexturePasses_1x | ShadowLightShader_Preset_1x.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void ShadowLightShader_PresetTexturePasses_1x()
 {
     ShaderPassPointer pass;
     ShaderStagePointer stage;
-    pass = DAT_011fe520;
+    pass = g_spTexturePass1x_0;
     if (pass->Count() < 1)
     {
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 0, 1, 2, true);
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fdd9c;
-    pass->pixelShader = DAT_011fda54;
+    pass->vertexShader = g_spTexture1xVertexShader_5;
+    pass->pixelShader = g_spTexturePassPixelShader_0;
     pass->GetState()->SetNodeValue(19, 9, 1);
     pass->GetState()->SetNodeValue(20, 1, 1);
-    DAT_011fd1a8 = 0;
-    DAT_011fc5c8 = 0;
-    pass = DAT_011fe524;
+    g_uiTexture1xPassFlags_0 = 0;
+    g_uiShadowTexture1xPassFlags_0 = 0;
+    pass = g_spTexturePass1x_1;
     if (pass->Count() < 3)
     {
         AssignStageFromPool(&stage);
@@ -5412,13 +5418,13 @@ void ShadowLightShader_PresetTexturePasses_1x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fdda4;
-    pass->pixelShader = DAT_011fda5c;
+    pass->vertexShader = g_spTexture1xVertexShader_7;
+    pass->pixelShader = g_spTexturePassPixelShader_2;
     pass->GetState()->SetNodeValue(19, 9, 1);
     pass->GetState()->SetNodeValue(20, 1, 1);
-    DAT_011fd1ac = 0;
-    DAT_011fc5cc = 0;
-    pass = DAT_011fe528;
+    g_uiTexture1xPassFlags_1 = 0;
+    g_uiShadowTexture1xPassFlags_1 = 0;
+    pass = g_spTexturePass1x_2;
     if (pass->Count() < 2)
     {
         AssignStageFromPool(&stage);
@@ -5428,52 +5434,52 @@ void ShadowLightShader_PresetTexturePasses_1x()
         ConfigureBeamStage(stage.object, 1, 1, 2, true);
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fdda0;
-    pass->pixelShader = DAT_011fda60;
+    pass->vertexShader = g_spTexture1xVertexShader_6;
+    pass->pixelShader = g_spTexturePassPixelShader_3;
     pass->GetState()->SetNodeValue(19, 9, 1);
     pass->GetState()->SetNodeValue(20, 1, 1);
-    DAT_011fd1b0 = 0;
-    DAT_011fc5d0 = 16;
-    pass = DAT_011fe52c;
+    g_uiTexture1xPassFlags_2 = 0;
+    g_uiShadowTexture1xPassFlags_2 = 16;
+    pass = g_spTexturePass1x_3;
     if (pass->Count() < 1)
     {
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 0, 1, 2, true);
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fde18;
-    pass->pixelShader = DAT_011fda54;
+    pass->vertexShader = g_spTexture1xVertexShader_36;
+    pass->pixelShader = g_spTexturePassPixelShader_0;
     pass->GetState()->SetNodeValue(19, 9, 1);
     pass->GetState()->SetNodeValue(20, 1, 1);
-    DAT_011fd1b4 = 2048;
-    DAT_011fc5d4 = 0;
-    pass = DAT_011fe530;
+    g_uiTexture1xPassFlags_3 = 2048;
+    g_uiShadowTexture1xPassFlags_3 = 0;
+    pass = g_spTexturePass1x_4;
     if (pass->Count() < 1)
     {
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 0, 1, 2, true);
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fdda0;
-    pass->pixelShader = DAT_011fda58;
+    pass->vertexShader = g_spTexture1xVertexShader_6;
+    pass->pixelShader = g_spTexturePassPixelShader_1;
     pass->GetState()->SetNodeValue(19, 9, 1);
     pass->GetState()->SetNodeValue(20, 1, 1);
-    DAT_011fd1b8 = 0;
-    DAT_011fc5d8 = 0;
-    pass = DAT_011fe534;
+    g_uiTexture1xPassFlags_4 = 0;
+    g_uiShadowTexture1xPassFlags_4 = 0;
+    pass = g_spTexturePass1x_5;
     if (pass->Count() < 1)
     {
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 0, 1, 2, true);
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fde1c;
-    pass->pixelShader = DAT_011fda58;
+    pass->vertexShader = g_spTexture1xVertexShader_37;
+    pass->pixelShader = g_spTexturePassPixelShader_1;
     pass->GetState()->SetNodeValue(19, 9, 1);
     pass->GetState()->SetNodeValue(20, 1, 1);
-    DAT_011fd1bc = 2048;
-    DAT_011fc5dc = 0;
-    pass = DAT_011fe538;
+    g_uiTexture1xPassFlags_5 = 2048;
+    g_uiShadowTexture1xPassFlags_5 = 0;
+    pass = g_spTexturePass1x_6;
     if (pass->Count() < 3)
     {
         AssignStageFromPool(&stage);
@@ -5486,13 +5492,13 @@ void ShadowLightShader_PresetTexturePasses_1x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fde20;
-    pass->pixelShader = DAT_011fda5c;
+    pass->vertexShader = g_spTexture1xVertexShader_38;
+    pass->pixelShader = g_spTexturePassPixelShader_2;
     pass->GetState()->SetNodeValue(19, 9, 1);
     pass->GetState()->SetNodeValue(20, 1, 1);
-    DAT_011fd1c0 = 2048;
-    DAT_011fc5e0 = 0;
-    pass = DAT_011fe540;
+    g_uiTexture1xPassFlags_6 = 2048;
+    g_uiShadowTexture1xPassFlags_6 = 0;
+    pass = g_spTexturePass1x_7;
     if (pass->Count() < 2)
     {
         AssignStageFromPool(&stage);
@@ -5502,17 +5508,17 @@ void ShadowLightShader_PresetTexturePasses_1x()
         ConfigureBeamStage(stage.object, 1, 1, 2, true);
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fde1c;
-    pass->pixelShader = DAT_011fda60;
+    pass->vertexShader = g_spTexture1xVertexShader_37;
+    pass->pixelShader = g_spTexturePassPixelShader_3;
     pass->GetState()->SetNodeValue(19, 9, 1);
     pass->GetState()->SetNodeValue(20, 1, 1);
-    DAT_011fd1c8 = 2048;
-    DAT_011fc5e8 = 16;
+    g_uiTexture1xPassFlags_7 = 2048;
+    g_uiShadowTexture1xPassFlags_8 = 16;
 }
 
 }
 
-namespace fnv_00be8960 {
+namespace fnv_PresetSpecularPasses_1x {
 struct RefObject
 {
     virtual void slot0();
@@ -5541,7 +5547,7 @@ struct RenderStateBlock
 {
     void SetNodeValue(unsigned int, unsigned int, bool);
 };
-RenderStateBlock* FUN_00e7f5d0();
+RenderStateBlock* GetFreeRenderStateGroup();
 struct ShaderStage
 {
     unsigned int unk00;
@@ -5590,7 +5596,7 @@ struct ShaderStagePointer
 };
 void AssignStageFromPool(ShaderStagePointer*);
 void ConfigureBeamStage(ShaderStage*, unsigned int, unsigned int, unsigned int, bool);
-extern unsigned int DAT_011f9534;
+extern unsigned int g_spAttenuationTexture;
 struct ShaderPass
 {
     unsigned int unk00;
@@ -5623,12 +5629,12 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00e80190();
+    void ReturnPassToPool();
     void NiD3DPass_SetStage(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* GetState()
     {
         if (!state)
-            state = FUN_00e7f5d0();
+            state = GetFreeRenderStateGroup();
         return state;
     }
 };
@@ -5640,14 +5646,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00e80190();
+            object->ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00e80190();
+                object->ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -5658,48 +5664,48 @@ struct ShaderPassPointer
         return object;
     }
 };
-extern ShaderPass* DAT_011fe548;
-extern ShaderPass* DAT_011fe54c;
-extern ShaderPass* DAT_011fe550;
-extern ShaderPass* DAT_011fe554;
-extern RefObject* DAT_011fddac;
-extern RefObject* DAT_011fda68;
-extern RefObject* DAT_011fdda8;
-extern RefObject* DAT_011fda64;
-extern RefObject* DAT_011fde28;
-extern RefObject* DAT_011fde24;
-extern unsigned int DAT_011f9538;
-extern unsigned int DAT_011f950c;
-extern unsigned int DAT_011fd1d0;
-extern unsigned int DAT_011fc5f0;
-extern unsigned int DAT_011fd1d4;
-extern unsigned int DAT_011fc5f4;
-extern unsigned int DAT_011fd1d8;
-extern unsigned int DAT_011fc5f8;
-extern unsigned int DAT_011fd1dc;
-extern unsigned int DAT_011fc5fc;
+extern ShaderPass* g_spSpecularPass1x_0;
+extern ShaderPass* g_spSpecularPass1x_1;
+extern ShaderPass* g_spSpecularPass1x_2;
+extern ShaderPass* g_spSpecularPass1x_3;
+extern RefObject* g_spSpecular1xVertexShader_9;
+extern RefObject* g_spSpecularPassPixelShader_1;
+extern RefObject* g_spSpecular1xVertexShader_8;
+extern RefObject* g_spSpecularPassPixelShader_0;
+extern RefObject* g_spSpecular1xVertexShader_40;
+extern RefObject* g_spSpecular1xVertexShader_39;
+extern unsigned int g_spAttenuationTextureAlias;
+extern unsigned int g_spDefaultStageTexture;
+extern unsigned int g_uiSpecular1xPassFlags_0;
+extern unsigned int g_uiShadowSpecular1xPassFlags_0;
+extern unsigned int g_uiSpecular1xPassFlags_1;
+extern unsigned int g_uiShadowSpecular1xPassFlags_1;
+extern unsigned int g_uiSpecular1xPassFlags_2;
+extern unsigned int g_uiShadowSpecular1xPassFlags_2;
+extern unsigned int g_uiSpecular1xPassFlags_3;
+extern unsigned int g_uiShadowSpecular1xPassFlags_3;
 // @fnv 0x00be8960
-// src: COMMUNITY 0x00be8960
+// src: XBOX_DEBUG_PDB 0x00be8960
 // pdb: ShadowLightShader::PresetSpecularPasses_1x | ShadowLightShader_Preset_1x.obj | debug, upstream name already matches, high
 // pdb locals: sppass, spstage
 void ShadowLightShader_PresetSpecularPasses_1x()
 {
     ShaderPassPointer pass;
     ShaderStagePointer stage;
-    pass = DAT_011fe548;
+    pass = g_spSpecularPass1x_0;
     if (pass->Count() < 1)
     {
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 0, 1, 2, true);
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fddac;
-    pass->pixelShader = DAT_011fda68;
+    pass->vertexShader = g_spSpecular1xVertexShader_9;
+    pass->pixelShader = g_spSpecularPassPixelShader_1;
     pass->GetState()->SetNodeValue(19, 2, 1);
     pass->GetState()->SetNodeValue(20, 2, 1);
-    DAT_011fd1d0 = 0x480;
-    DAT_011fc5f0 = 8;
-    pass = DAT_011fe54c;
+    g_uiSpecular1xPassFlags_0 = 0x480;
+    g_uiShadowSpecular1xPassFlags_0 = 8;
+    pass = g_spSpecularPass1x_1;
     if (pass->Count() < 4)
     {
         AssignStageFromPool(&stage);
@@ -5707,37 +5713,37 @@ void ShadowLightShader_PresetSpecularPasses_1x()
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 1, 3, 2, true);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 2, 3, 2, true);
-        stage.object->texture = DAT_011f9538;
+        stage.object->texture = g_spAttenuationTextureAlias;
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 3, 1, 2, true);
-        stage.object->texture = DAT_011f950c;
+        stage.object->texture = g_spDefaultStageTexture;
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fdda8;
-    pass->pixelShader = DAT_011fda64;
+    pass->vertexShader = g_spSpecular1xVertexShader_8;
+    pass->pixelShader = g_spSpecularPassPixelShader_0;
     pass->GetState()->SetNodeValue(19, 2, 1);
     pass->GetState()->SetNodeValue(20, 2, 1);
-    DAT_011fd1d4 = 0x480;
-    DAT_011fc5f4 = 8;
-    pass = DAT_011fe550;
+    g_uiSpecular1xPassFlags_1 = 0x480;
+    g_uiShadowSpecular1xPassFlags_1 = 8;
+    pass = g_spSpecularPass1x_2;
     if (pass->Count() < 1)
     {
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 0, 1, 2, true);
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fde28;
-    pass->pixelShader = DAT_011fda68;
+    pass->vertexShader = g_spSpecular1xVertexShader_40;
+    pass->pixelShader = g_spSpecularPassPixelShader_1;
     pass->GetState()->SetNodeValue(19, 2, 1);
     pass->GetState()->SetNodeValue(20, 2, 1);
-    DAT_011fd1d8 = 0xc80;
-    DAT_011fc5f8 = 8;
-    pass = DAT_011fe554;
+    g_uiSpecular1xPassFlags_2 = 0xc80;
+    g_uiShadowSpecular1xPassFlags_2 = 8;
+    pass = g_spSpecularPass1x_3;
     if (pass->Count() < 4)
     {
         AssignStageFromPool(&stage);
@@ -5745,49 +5751,49 @@ void ShadowLightShader_PresetSpecularPasses_1x()
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 1, 3, 2, true);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 2, 3, 2, true);
-        stage.object->texture = DAT_011f9538;
+        stage.object->texture = g_spAttenuationTextureAlias;
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 3, 1, 2, true);
-        stage.object->texture = DAT_011f950c;
+        stage.object->texture = g_spDefaultStageTexture;
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fde24;
-    pass->pixelShader = DAT_011fda64;
+    pass->vertexShader = g_spSpecular1xVertexShader_39;
+    pass->pixelShader = g_spSpecularPassPixelShader_0;
     pass->GetState()->SetNodeValue(19, 2, 1);
     pass->GetState()->SetNodeValue(20, 2, 1);
-    DAT_011fd1dc = 0xc80;
-    DAT_011fc5fc = 8;
+    g_uiSpecular1xPassFlags_3 = 0xc80;
+    g_uiShadowSpecular1xPassFlags_3 = 8;
 }
-}  // namespace fnv_00be8960
+}  // namespace fnv_PresetSpecularPasses_1x
 
-extern GraphicsSystem* DAT_011fe908;
-extern GraphicsSystem* DAT_011fe90c;
-extern GraphicsSystem* DAT_011fe910;
-extern GraphicsSystem* DAT_011fe914;
-extern GraphicsResource* DAT_011fddd4;
-extern GraphicsResource* DAT_011fde48;
-extern GraphicsResource* DAT_011fdac8;
-extern GraphicsResource* DAT_011fdacc;
-extern unsigned int DAT_011fd58c;
-extern unsigned int DAT_011fd590;
-extern unsigned int DAT_011fd594;
-extern unsigned int DAT_011fd598;
-extern unsigned int DAT_011fc9ac;
-extern unsigned int DAT_011fc9b0;
-extern unsigned int DAT_011fc9b4;
-extern unsigned int DAT_011fc9b8;
-extern unsigned int DAT_011fb1ec;
-extern unsigned int DAT_011fb1f0;
-extern unsigned int DAT_011fb1f4;
-extern unsigned int DAT_011fb1f8;
+extern GraphicsSystem* g_pEnvMapPass1x_0;
+extern GraphicsSystem* g_pEnvMapPass1x_1;
+extern GraphicsSystem* g_pEnvMapPass1x_2;
+extern GraphicsSystem* g_pEnvMapPass1x_3;
+extern GraphicsResource* g_spEnvMap1xVertexShader_19;
+extern GraphicsResource* g_spEnvMap1xVertexShader_48;
+extern GraphicsResource* g_spEnvMapPassShader_0;
+extern GraphicsResource* g_spEnvMapPassShader_1;
+extern unsigned int g_auiEnvMapPassFlags1x_0;
+extern unsigned int g_auiEnvMapPassFlags1x_1;
+extern unsigned int g_auiEnvMapPassFlags1x_2;
+extern unsigned int g_auiEnvMapPassFlags1x_3;
+extern unsigned int g_uiEnvMapPassFlags_1x_0;
+extern unsigned int g_uiEnvMapPassFlags_1x_1;
+extern unsigned int g_uiEnvMapPassFlags_1x_2;
+extern unsigned int g_uiEnvMapPassFlags_1x_3;
+extern unsigned int g_uiEnvMapPassValue_0;
+extern unsigned int g_uiEnvMapPassValue_1;
+extern unsigned int g_uiEnvMapPassValue_2;
+extern unsigned int g_uiEnvMapPassValue_3;
 
 // @fnv 0x00be8fb0
-// src: COMMUNITY 0x00be8fb0
+// src: XBOX_DEBUG_PDB 0x00be8fb0
 // pdb: ShadowLightShader::PresetEnvMapPasses_1x | ShadowLightShader_Preset_1x.obj | debug, upstream name already matches, high
 // pdb locals: sppass, spstage
 void __cdecl ShadowLightShader_PresetEnvMapPasses_1x()
@@ -5795,7 +5801,7 @@ void __cdecl ShadowLightShader_PresetEnvMapPasses_1x()
     ScopedSystem system;
     ScopedTemporary temporary;
 
-    system.resetFromGlobal(DAT_011fe908);
+    system.resetFromGlobal(g_pEnvMapPass1x_0);
     if (system->GetVersion() < 4)
     {
         AssignStageFromPool(&temporary);
@@ -5811,34 +5817,34 @@ void __cdecl ShadowLightShader_PresetEnvMapPasses_1x()
         ConfigureBeamStage(temporary.ptr, 3, 1, 2, 1);
         system->NiD3DPass_SetStage(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
     }
-    system->material5c = DAT_011fddd4;
-    system->material44 = DAT_011fdac8;
+    system->material5c = g_spEnvMap1xVertexShader_19;
+    system->material44 = g_spEnvMapPassShader_0;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(19, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(20, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 3, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 0, 1);
-    DAT_011fd58c = 1028;
-    DAT_011fc9ac = 36;
-    DAT_011fb1ec = 4;
+    g_auiEnvMapPassFlags1x_0 = 1028;
+    g_uiEnvMapPassFlags_1x_0 = 36;
+    g_uiEnvMapPassValue_0 = 4;
 
-    system.resetFromGlobal(DAT_011fe90c);
+    system.resetFromGlobal(g_pEnvMapPass1x_1);
     if (system->GetVersion() < 4)
     {
         AssignStageFromPool(&temporary);
@@ -5854,34 +5860,34 @@ void __cdecl ShadowLightShader_PresetEnvMapPasses_1x()
         ConfigureBeamStage(temporary.ptr, 3, 1, 2, 1);
         system->NiD3DPass_SetStage(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
     }
-    system->material5c = DAT_011fddd4;
-    system->material44 = DAT_011fdacc;
+    system->material5c = g_spEnvMap1xVertexShader_19;
+    system->material44 = g_spEnvMapPassShader_1;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(19, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(20, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 3, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 0, 1);
-    DAT_011fd590 = 1028;
-    DAT_011fc9b0 = 36;
-    DAT_011fb1f0 = 4;
+    g_auiEnvMapPassFlags1x_1 = 1028;
+    g_uiEnvMapPassFlags_1x_1 = 36;
+    g_uiEnvMapPassValue_1 = 4;
 
-    system.resetFromGlobal(DAT_011fe910);
+    system.resetFromGlobal(g_pEnvMapPass1x_2);
     if (system->GetVersion() < 4)
     {
         AssignStageFromPool(&temporary);
@@ -5897,34 +5903,34 @@ void __cdecl ShadowLightShader_PresetEnvMapPasses_1x()
         ConfigureBeamStage(temporary.ptr, 3, 1, 2, 1);
         system->NiD3DPass_SetStage(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
     }
-    system->material5c = DAT_011fde48;
-    system->material44 = DAT_011fdac8;
+    system->material5c = g_spEnvMap1xVertexShader_48;
+    system->material44 = g_spEnvMapPassShader_0;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(19, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(20, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 3, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 0, 1);
-    DAT_011fd594 = 3076;
-    DAT_011fc9b4 = 36;
-    DAT_011fb1f4 = 4;
+    g_auiEnvMapPassFlags1x_2 = 3076;
+    g_uiEnvMapPassFlags_1x_2 = 36;
+    g_uiEnvMapPassValue_2 = 4;
 
-    system.resetFromGlobal(DAT_011fe914);
+    system.resetFromGlobal(g_pEnvMapPass1x_3);
     if (system->GetVersion() < 4)
     {
         AssignStageFromPool(&temporary);
@@ -5940,35 +5946,35 @@ void __cdecl ShadowLightShader_PresetEnvMapPasses_1x()
         ConfigureBeamStage(temporary.ptr, 3, 1, 2, 1);
         system->NiD3DPass_SetStage(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
     }
-    system->material5c = DAT_011fde48;
-    system->material44 = DAT_011fdacc;
+    system->material5c = g_spEnvMap1xVertexShader_48;
+    system->material44 = g_spEnvMapPassShader_1;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(19, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(20, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 3, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 0, 1);
-    DAT_011fd598 = 3076;
-    DAT_011fc9b8 = 36;
-    DAT_011fb1f8 = 4;
+    g_auiEnvMapPassFlags1x_3 = 3076;
+    g_uiEnvMapPassFlags_1x_3 = 36;
+    g_uiEnvMapPassValue_3 = 4;
 }
 
-namespace fnv_00beb070 {
+namespace fnv_PresetZOnlyPasses_1x {
 struct RefObject
 {
     virtual void slot0();
@@ -5997,7 +6003,7 @@ struct RenderStateBlock
 {
     void SetNodeValue(unsigned int, unsigned int, bool);
 };
-RenderStateBlock* FUN_00e7f5d0();
+RenderStateBlock* GetFreeRenderStateGroup();
 struct ShaderStage
 {
     unsigned int unk00;
@@ -6046,7 +6052,7 @@ struct ShaderStagePointer
 };
 void AssignStageFromPool(ShaderStagePointer*);
 void ConfigureBeamStage(ShaderStage*, unsigned int, unsigned int, unsigned int, bool);
-extern unsigned int DAT_011f9534;
+extern unsigned int g_spAttenuationTexture;
 struct ShaderPass
 {
     unsigned int unk00;
@@ -6079,18 +6085,18 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00e80190();
+    void ReturnPassToPool();
     void NiD3DPass_SetStage(unsigned int, ShaderStage*);
     __forceinline void SetState(unsigned int key, unsigned int value, bool save)
     {
         if (!state)
-            state = FUN_00e7f5d0();
+            state = GetFreeRenderStateGroup();
         state->SetNodeValue(key, value, save);
     }
     __forceinline RenderStateBlock* GetState()
     {
         if (!state)
-            state = FUN_00e7f5d0();
+            state = GetFreeRenderStateGroup();
         return state;
     }
 };
@@ -6102,14 +6108,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00e80190();
+            object->ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00e80190();
+                object->ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -6120,47 +6126,47 @@ struct ShaderPassPointer
         return object;
     }
 };
-extern ShaderPass* DAT_011fdffc;
-extern ShaderPass* DAT_011fe000;
-extern ShaderPass* DAT_011fe004;
-extern ShaderPass* DAT_011fe008;
-extern ShaderPass* DAT_011fe00c;
-extern RefObject* DAT_011fdd88;
-extern RefObject* DAT_011fde04;
-extern RefObject* DAT_011fda48;
-extern float DAT_01200458;
-extern unsigned int DAT_011fcc84;
-extern unsigned int DAT_011fcc88;
-extern unsigned int DAT_011fcc8c;
-extern unsigned int DAT_011fcc90;
-extern unsigned int DAT_011fcc94;
-extern unsigned int DAT_011fc0a4;
-extern unsigned int DAT_011fc0a8;
-extern unsigned int DAT_011fc0ac;
-extern unsigned int DAT_011fc0b0;
-extern unsigned int DAT_011fc0b4;
+extern ShaderPass* g_spZOnlyPass_0;
+extern ShaderPass* g_spZOnlyPass_1;
+extern ShaderPass* g_spZOnlyPass_2;
+extern ShaderPass* g_spZOnlyPass_3;
+extern ShaderPass* g_spZOnlyPass_4;
+extern RefObject* g_aspShadowLightVertexShaders;
+extern RefObject* g_aspShadowLightVertexShadersFrom31;
+extern RefObject* shaderModel1Programs_011fda48;
+extern float g_fDecalDepthBias;
+extern unsigned int g_uiZOnlyPassFlags_1x_3;
+extern unsigned int g_uiZOnlyPassFlags_1x_4;
+extern unsigned int g_uiZOnlyPassFlags_1x_5;
+extern unsigned int g_uiZOnlyPassFlags_1x_6;
+extern unsigned int g_uiZOnlyPassFlags_1x_7;
+extern unsigned int g_uiShadowPassMode_0;
+extern unsigned int g_uiShadowPassMode_1;
+extern unsigned int g_uiShadowPassMode_2;
+extern unsigned int g_uiShadowPassMode_3;
+extern unsigned int g_uiShadowPassMode_4;
 // @fnv 0x00beb070
-// src: COMMUNITY 0x00beb070
+// src: XBOX_RETAIL_PDB 0x00beb070
 // pdb: ShadowLightShader::PresetZOnlyPasses_1x | ShadowLightShader_Preset_1x.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void ShadowLightShader_PresetZOnlyPasses_1x()
 {
     ShaderPassPointer pass;
     ShaderStagePointer stage;
-    pass = DAT_011fdffc;
-    pass->vertexShader = DAT_011fdd88;
-    pass->pixelShader = DAT_011fda48;
+    pass = g_spZOnlyPass_0;
+    pass->vertexShader = g_aspShadowLightVertexShaders;
+    pass->pixelShader = shaderModel1Programs_011fda48;
     pass->GetState()->SetNodeValue(27, 0, 1);
     pass->GetState()->SetNodeValue(15, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(23, 4, 1);
     pass->GetState()->SetNodeValue(14, 1, 1);
     pass->GetState()->SetNodeValue(168, 0, 1);
-    DAT_011fcc84 = 0;
-    DAT_011fc0a4 = 0;
-    pass = DAT_011fe000;
-    pass->vertexShader = DAT_011fdd88;
-    pass->pixelShader = DAT_011fda48;
+    g_uiZOnlyPassFlags_1x_3 = 0;
+    g_uiShadowPassMode_0 = 0;
+    pass = g_spZOnlyPass_1;
+    pass->vertexShader = g_aspShadowLightVertexShaders;
+    pass->pixelShader = shaderModel1Programs_011fda48;
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 1, 2, true);
     pass->NiD3DPass_SetStage(pass->unk14, stage.object);
@@ -6170,28 +6176,28 @@ void ShadowLightShader_PresetZOnlyPasses_1x()
     pass->GetState()->SetNodeValue(23, 4, 1);
     pass->GetState()->SetNodeValue(14, 1, 1);
     pass->GetState()->SetNodeValue(168, 0, 1);
-    DAT_011fcc88 = 0;
-    DAT_011fc0a8 = 0;
-    pass = DAT_011fe004;
-    pass->vertexShader = DAT_011fde04;
-    pass->pixelShader = DAT_011fda48;
+    g_uiZOnlyPassFlags_1x_4 = 0;
+    g_uiShadowPassMode_1 = 0;
+    pass = g_spZOnlyPass_2;
+    pass->vertexShader = g_aspShadowLightVertexShadersFrom31;
+    pass->pixelShader = shaderModel1Programs_011fda48;
     pass->GetState()->SetNodeValue(27, 0, 1);
     pass->GetState()->SetNodeValue(15, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(23, 4, 1);
     pass->GetState()->SetNodeValue(14, 1, 1);
     pass->GetState()->SetNodeValue(168, 0, 1);
-    DAT_011fcc8c = 2048;
-    DAT_011fc0ac = 0;
-    pass = DAT_011fe008;
+    g_uiZOnlyPassFlags_1x_5 = 2048;
+    g_uiShadowPassMode_2 = 0;
+    pass = g_spZOnlyPass_3;
     if (pass->Count() < 1)
     {
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 0, 1, 2, true);
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fdd88;
-    pass->pixelShader = DAT_011fda48;
+    pass->vertexShader = g_aspShadowLightVertexShaders;
+    pass->pixelShader = shaderModel1Programs_011fda48;
     pass->GetState()->SetNodeValue(27, 0, 1);
     pass->GetState()->SetNodeValue(15, 1, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
@@ -6199,20 +6205,20 @@ void ShadowLightShader_PresetZOnlyPasses_1x()
     pass->GetState()->SetNodeValue(14, 1, 1);
     pass->GetState()->SetNodeValue(168, 0, 1);
     {
-        float bias = DAT_01200458;
+        float bias = g_fDecalDepthBias;
         pass->SetState(195, *(unsigned int*)&bias, 1);
     }
-    DAT_011fcc90 = 0;
-    DAT_011fc0b0 = 0;
-    pass = DAT_011fe00c;
+    g_uiZOnlyPassFlags_1x_6 = 0;
+    g_uiShadowPassMode_3 = 0;
+    pass = g_spZOnlyPass_4;
     if (pass->Count() < 1)
     {
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.object, 0, 1, 2, true);
         pass->NiD3DPass_SetStage(pass->unk14, stage.object);
     }
-    pass->vertexShader = DAT_011fde04;
-    pass->pixelShader = DAT_011fda48;
+    pass->vertexShader = g_aspShadowLightVertexShadersFrom31;
+    pass->pixelShader = shaderModel1Programs_011fda48;
     pass->GetState()->SetNodeValue(27, 0, 1);
     pass->GetState()->SetNodeValue(15, 1, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
@@ -6220,13 +6226,13 @@ void ShadowLightShader_PresetZOnlyPasses_1x()
     pass->GetState()->SetNodeValue(14, 1, 1);
     pass->GetState()->SetNodeValue(168, 0, 1);
     {
-        float bias = DAT_01200458;
+        float bias = g_fDecalDepthBias;
         pass->SetState(195, *(unsigned int*)&bias, 1);
     }
-    DAT_011fcc94 = 2048;
-    DAT_011fc0b4 = 0;
+    g_uiZOnlyPassFlags_1x_7 = 2048;
+    g_uiShadowPassMode_4 = 0;
 }
-}  // namespace fnv_00beb070
+}  // namespace fnv_PresetZOnlyPasses_1x
 
 struct BfPass : GraphicsSystem
 {
@@ -6235,7 +6241,7 @@ struct BfPass : GraphicsSystem
     __forceinline GraphicsManager* Manager()
     {
         if (!manager30)
-            manager30 = FUN_00e7f5d0();
+            manager30 = GetFreeRenderStateGroup();
         return manager30;
     }
 };
@@ -6261,42 +6267,42 @@ struct BfResourcePair
         return first;
     }
 };
-extern BfResourcePair DAT_011fdd68[];
-extern unsigned int DAT_011f91b0, DAT_011f948c, DAT_011f9534;
-extern float DAT_01200458;
-extern GraphicsSystem *DAT_011fe24c, *DAT_011fe250, *DAT_011fe254, *DAT_011fe264, *DAT_011fe268, *DAT_011fe26c,
-    *DAT_011fe278, *DAT_011fe27c, *DAT_011fe280, *DAT_011fe290, *DAT_011fe294, *DAT_011fe298, *DAT_011fe2a4,
-    *DAT_011fe2a8, *DAT_011fe2ac, *DAT_011fe2bc, *DAT_011fe2c0, *DAT_011fe2c4, *DAT_011fe2d0, *DAT_011fe2d4,
-    *DAT_011fe2d8, *DAT_011fe2e8, *DAT_011fe2ec, *DAT_011fe2f0, *DAT_011fe304, *DAT_011fe308, *DAT_011fe310,
-    *DAT_011fe314, *DAT_011fe31c, *DAT_011fe320, *DAT_011fe324, *DAT_011fe32c, *DAT_011fe330, *DAT_011fe338,
-    *DAT_011fe33c, *DAT_011fe340, *DAT_011fe348, *DAT_011fe34c, *DAT_011fe8bc, *DAT_011fe8c0, *DAT_011fe8c4;
-extern GraphicsResource *DAT_011fde8c, *DAT_011fdb4c, *DAT_011fdb50, *DAT_011fdb54, *DAT_011fde90, *DAT_011fde94,
-    *DAT_011fdb58, *DAT_011fdb5c, *DAT_011fdb60, *DAT_011fde98, *DAT_011fde9c, *DAT_011fdb64, *DAT_011fdb68,
-    *DAT_011fdb6c, *DAT_011fdea0, *DAT_011fdea4, *DAT_011fdb70, *DAT_011fdb74, *DAT_011fdb78, *DAT_011fdea8,
-    *DAT_011fdeac, *DAT_011fdb7c, *DAT_011fdb80, *DAT_011fdeb0, *DAT_011fdeb4, *DAT_011fdb84, *DAT_011fdeb8,
-    *DAT_011fdb88, *DAT_011fdb8c, *DAT_011fdebc, *DAT_011fdec0, *DAT_011fdb90, *DAT_011fdec4, *DAT_011fdb94,
-    *DAT_011fdb98, *DAT_011fdec8, *DAT_011fdfc0, *DAT_011fdfc4, *DAT_011fdfc8;
-extern unsigned int DAT_011fced4, DAT_011fc2f4, DAT_011fb714, DAT_011fab34, DAT_011fced8, DAT_011fc2f8, DAT_011fb718,
-    DAT_011fab38, DAT_011fcedc, DAT_011fc2fc, DAT_011fb71c, DAT_011fab3c, DAT_011fceec, DAT_011fc30c, DAT_011fb72c,
-    DAT_011fab4c, DAT_011fcef0, DAT_011fc310, DAT_011fb730, DAT_011fab50, DAT_011fcef4, DAT_011fc314, DAT_011fb734,
-    DAT_011fab54, DAT_011fcf00, DAT_011fc320, DAT_011fb740, DAT_011fab60, DAT_011fcf04, DAT_011fc324, DAT_011fb744,
-    DAT_011fab64, DAT_011fcf08, DAT_011fc328, DAT_011fb748, DAT_011fab68, DAT_011fcf18, DAT_011fc338, DAT_011fb758,
-    DAT_011fab78, DAT_011fcf1c, DAT_011fc33c, DAT_011fb75c, DAT_011fab7c, DAT_011fcf20, DAT_011fc340, DAT_011fb760,
-    DAT_011fab80, DAT_011fcf2c, DAT_011fc34c, DAT_011fb76c, DAT_011fab8c, DAT_011fcf30, DAT_011fc350, DAT_011fb770,
-    DAT_011fab90, DAT_011fcf34, DAT_011fc354, DAT_011fb774, DAT_011fab94, DAT_011fcf44, DAT_011fc364, DAT_011fb784,
-    DAT_011faba4, DAT_011fcf48, DAT_011fc368, DAT_011fb788, DAT_011faba8, DAT_011fcf4c, DAT_011fc36c, DAT_011fb78c,
-    DAT_011fabac, DAT_011fcf58, DAT_011fc378, DAT_011fb798, DAT_011fabb8, DAT_011fcf5c, DAT_011fc37c, DAT_011fb79c,
-    DAT_011fabbc, DAT_011fcf60, DAT_011fc380, DAT_011fb7a0, DAT_011fabc0, DAT_011fcf70, DAT_011fc390, DAT_011fb7b0,
-    DAT_011fabd0, DAT_011fcf74, DAT_011fc394, DAT_011fb7b4, DAT_011fabd4, DAT_011fcf78, DAT_011fc398, DAT_011fb7b8,
-    DAT_011fabd8, DAT_011fcf8c, DAT_011fc3ac, DAT_011fb7cc, DAT_011fabec, DAT_011fcf90, DAT_011fc3b0, DAT_011fb7d0,
-    DAT_011fabf0, DAT_011fcf98, DAT_011fc3b8, DAT_011fb7d8, DAT_011fabf8, DAT_011fcf9c, DAT_011fc3bc, DAT_011fb7dc,
-    DAT_011fabfc, DAT_011fcfa4, DAT_011fc3c4, DAT_011fb7e4, DAT_011fac04, DAT_011fcfa8, DAT_011fc3c8, DAT_011fb7e8,
-    DAT_011fac08, DAT_011fcfac, DAT_011fc3cc, DAT_011fb7ec, DAT_011fac0c, DAT_011fcfb4, DAT_011fc3d4, DAT_011fb7f4,
-    DAT_011fac14, DAT_011fcfb8, DAT_011fc3d8, DAT_011fb7f8, DAT_011fac18, DAT_011fcfc0, DAT_011fc3e0, DAT_011fb800,
-    DAT_011fac20, DAT_011fcfc4, DAT_011fc3e4, DAT_011fb804, DAT_011fac24, DAT_011fcfc8, DAT_011fc3e8, DAT_011fb808,
-    DAT_011fac28, DAT_011fcfd0, DAT_011fc3f0, DAT_011fb810, DAT_011fac30, DAT_011fcfd4, DAT_011fc3f4, DAT_011fb814,
-    DAT_011fac34, DAT_011fd544, DAT_011fc964, DAT_011fbd84, DAT_011fd548, DAT_011fc968, DAT_011fbd88, DAT_011fd54c,
-    DAT_011fc96c, DAT_011fbd8c;
+extern BfResourcePair g_aShadowLightPixelShaderPairs[];
+extern unsigned int shaderPassCount_011f91b0, g_uiPixelShaderModelOffset, g_spAttenuationTexture;
+extern float g_fDecalDepthBias;
+extern GraphicsSystem *g_spADTSPass_0, *g_spADTSPass_1, *g_spADTSPass_2, *g_spADTSPass_3, *g_spADTSPass_4, *g_spADTSPass_5,
+    *g_spADTSPass_6, *g_spADTSPass_7, *g_spADTSPass2x_0, *g_spADTSPass2x_1, *g_spADTSPass2x_2, *g_spADTSPass2x_3, *g_spADTSPass2x_4,
+    *g_spADTSPass2x_5, *g_spADTSPass2x_6, *g_spADTSPass2x_7, *g_spADTSPass2x_8, *g_spADTSPass2x_9, *g_spADTSPass2x_10, *g_spADTSPass2x_11,
+    *g_spADTSPass2x_12, *g_spADTSPass2x_13, *g_spADTSPass2x_14, *g_spADTSPass2x_15, *g_spADTSPass2x_16, *g_spADTSPass2x_17, *g_spADTSPass2x_18,
+    *g_spADTSPass2x_19, *g_spADTSPass2x_20, *g_spADTSPass2x_21, *g_spADTSPass2x_22, *g_spADTSPass2x_23, *g_spADTSPass2x_24, *g_spADTSPass2x_25,
+    *g_spADTSPass2x_26, *g_spADTSPass2x_27, *g_spADTSPass2x_28, *g_spADTSPass2x_29, *g_spZOnlyPass1x_0, *g_spZOnlyPass1x_1, *g_spZOnlyPass1x_2;
+extern GraphicsResource *g_spADTSVertexShader_0, *g_aspADTSPassPixelShader_0, *g_aspADTSPassPixelShader_1, *g_aspADTSPassPixelShader_2, *g_spADTSVertexShader_1, *g_spADTSVertexShader_2,
+    *g_aspADTSPassPixelShader_3, *g_aspADTSPassPixelShader_4, *g_aspADTSPassPixelShader_5, *g_spZOnlyVertexShader_0, *g_spZOnlyVertexShader_1, *g_aspADTSPassPixelShader_6, *g_aspADTSPassPixelShader_7,
+    *g_aspADTSPassPixelShader_8, *g_spZOnlyVertexShader_2, *g_spZOnlyVertexShader_3, *g_aspADTSPassPixelShader_9, *g_aspADTSPassPixelShader_10, *g_aspADTSPassPixelShader_11, *g_spZOnlyVertexShader_4,
+    *g_spZOnlyVertexShader_5, *g_aspADTSPassPixelShader_12, *g_spZOnly1xPixelShader_0, *g_spZOnlyVertexShader_6, *g_spZOnlyVertexShader_7, *g_spZOnly1xPixelShader_1, *g_spZOnlyVertexShader_8,
+    *g_spZOnly1xPixelShader_2, *g_spZOnly1xPixelShader_3, *g_spZOnlyVertexShader_9, *g_spZOnlyVertexShader_10, *g_spZOnly1xPixelShader_4, *g_spZOnlyVertexShader_11, *g_spZOnly1xPixelShader_5,
+    *g_spZOnly1xPixelShader_6, *g_spZOnlyVertexShader_12, *g_spZOnlyExtraVertexShader_0, *g_spZOnlyExtraVertexShader_1, *g_spZOnlyExtraVertexShader_2;
+extern unsigned int g_uiADTS2xPassFlags_0, g_uiShadowADTS2xPassFlags_0, g_uiADTSPassValue_0, g_uiADTSPassSetting_0, g_uiADTS2xPassFlags_1, g_uiShadowADTS2xPassFlags_1, g_uiADTSPassValue_1,
+    g_uiADTSPassSetting_1, g_uiADTS2xPassFlags_2, g_uiShadowADTS2xPassFlags_2, g_uiADTSPassValue_2, g_uiADTSPassSetting_2, g_uiADTS2xPassFlags_3, g_uiShadowADTS2xPassFlags_6, g_uiADTSPassValue_3,
+    g_uiADTSPassSetting_3, g_uiADTS2xPassFlags_4, g_uiShadowADTS2xPassFlags_7, g_uiADTSPassValue_4, g_uiADTSPassSetting_4, g_uiADTS2xPassFlags_5, g_uiShadowADTS2xPassFlags_8, g_uiADTSPassValue_5,
+    g_uiADTSPassSetting_5, g_uiADTS2xPassFlags_6, g_uiShadowADTS2xPassFlags_11, g_uiADTSPassValue_6, g_uiADTSPassSetting_6, g_uiADTS2xPassFlags_7, g_uiShadowADTS2xPassFlags_12, g_uiADTSPassFlags_0,
+    g_uiADTSPassSetting_7, g_uiADTS2xPassFlags_8, g_uiShadowADTS2xPassFlags_13, g_uiADTSPassFlags_1, g_uiADTSPassSetting_8, g_uiADTS2xPassFlags_9, g_uiShadowADTS2xPassFlags_17, g_uiADTSPassFlags_5,
+    g_uiADTSPassSetting_9, g_uiADTS2xPassFlags_10, g_uiShadowADTS2xPassFlags_18, g_uiADTSPassFlags_6, g_uiADTSPassSetting_10, g_uiADTS2xPassFlags_11, g_uiShadowADTS2xPassFlags_19, g_uiADTSPassFlags_7,
+    g_uiADTSPassSetting_11, g_uiADTS2xPassFlags_12, g_uiShadowADTS2xPassFlags_22, g_uiADTSPassFlags_10, g_uiADTSPassSetting_12, g_uiADTS2xPassFlags_13, g_uiShadowADTS2xPassFlags_23, g_uiADTSPassFlags_11,
+    g_uiADTSPassSetting_13, g_uiADTS2xPassFlags_14, g_uiShadowADTS2xPassFlags_24, g_uiADTSPassFlags_12, g_uiADTSPassSetting_14, g_uiADTS2xPassFlags_15, g_uiShadowADTS2xPassFlags_28, g_uiADTSPassFlags_16,
+    g_uiADTSPassSetting_15, g_uiADTS2xPassFlags_16, g_uiShadowADTS2xPassFlags_29, g_uiADTSPassFlags_17, g_uiADTSPassSetting_16, g_uiADTS2xPassFlags_17, g_uiShadowADTS2xPassFlags_30, g_uiADTSPassFlags_18,
+    g_uiADTSPassSetting_17, g_uiADTS2xPassFlags_18, g_uiShadowADTS2xPassFlags_33, g_uiADTSPassFlags_21, g_uiADTSPassSetting_18, g_uiADTS2xPassFlags_19, g_uiShadowADTS2xPassFlags_34, g_uiADTSPassFlags_22,
+    g_uiADTSPassSetting_19, g_uiADTS2xPassFlags_20, g_uiShadowADTS2xPassFlags_35, g_uiADTSPassFlags_23, g_uiADTSPassSetting_20, g_uiADTS2xPassFlags_21, g_uiShadowADTS2xPassFlags_39, g_uiADTSPassFlags_27,
+    g_uiADTSPassSetting_21, g_uiADTS2xPassFlags_22, g_uiShadowADTS2xPassFlags_40, g_uiADTSPassFlags_28, g_uiADTSPassSetting_22, g_uiADTS2xPassFlags_23, g_uiShadowADTS2xPassFlags_41, g_uiADTSPassFlags_29,
+    g_uiZOnlyPassFlags_0, g_uiADTS2xPassFlags_24, g_uiShadowADTS2xPassFlags_46, g_uiADTSPassFlags_34, g_uiZOnlyPassFlags_1, g_uiADTS2xPassFlags_25, g_uiShadowADTS2xPassFlags_47, g_uiADTSPassFlags_35,
+    g_uiZOnlyPassFlags_2, g_uiADTS2xPassFlags_26, g_uiShadowADTS2xPassFlags_49, g_uiADTSPassFlags_37, g_uiZOnlyPassFlags_3, g_uiADTS2xPassFlags_27, g_uiShadowADTS2xPassFlags_50, g_uiADTSPassFlags_38,
+    g_uiZOnlyPassFlags_4, g_uiADTS2xPassFlags_28, g_uiShadowADTS2xPassFlags_52, g_uiADTSPassFlags_40, g_uiZOnlyPassFlags_5, g_uiADTS2xPassFlags_29, g_uiShadowADTS2xPassFlags_53, g_uiADTSPassFlags_41,
+    g_uiZOnlyPassFlags_6, g_uiADTS2xPassFlags_30, g_uiShadowADTS2xPassFlags_54, g_uiADTSPassFlags_42, g_uiZOnlyPassFlags_7, g_uiADTS2xPassFlags_31, g_uiShadowADTS2xPassFlags_56, g_uiADTSPassFlags_44,
+    g_uiZOnlyPassFlags_8, g_uiADTS2xPassFlags_32, g_uiShadowADTS2xPassFlags_57, g_uiADTSPassFlags_45, g_uiZOnlyPassFlags_9, g_uiADTS2xPassFlags_33, g_uiShadowADTS2xPassFlags_59, g_uiADTSPassFlags_47,
+    g_uiZOnlyPassFlags_10, g_uiADTS2xPassFlags_34, g_uiShadowADTS2xPassFlags_60, g_uiADTSPassFlags_48, g_uiZOnlyPassFlags_11, g_uiADTS2xPassFlags_35, g_uiShadowADTS2xPassFlags_61, g_uiADTSPassFlags_49,
+    g_uiZOnlyPassFlags_12, g_uiADTS2xPassFlags_36, g_uiShadowADTS2xPassFlags_63, g_uiADTSPassFlags_51, g_uiZOnlyPassFlags_13, g_uiADTS2xPassFlags_37, g_uiShadowADTS2xPassFlags_64, g_uiADTSPassFlags_52,
+    g_uiZOnlyPassFlags_14, g_auiZOnlyPassFlags1x_0, g_uiZOnlyPassFlags_1x_0, g_uiShadowPassFlags_0, g_auiZOnlyPassFlags1x_1, g_uiZOnlyPassFlags_1x_1, g_uiShadowPassFlags_1, g_auiZOnlyPassFlags1x_2,
+    g_uiZOnlyPassFlags_1x_2, g_uiShadowPassFlags_2;
 struct BfRef
 {
     GraphicsSystem* ptr;
@@ -6305,7 +6311,7 @@ struct BfRef
     ~BfRef()
     {
         if (ptr && --ptr->strongCount64 == 0)
-            ptr->FUN_00e80190();
+            ptr->ReturnPassToPool();
     }
     GraphicsSystem* operator->() const
     {
@@ -6316,7 +6322,7 @@ struct BfRef
         if (ptr != other)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00e80190();
+                ptr->ReturnPassToPool();
             ptr = other;
             if (ptr)
                 ++ptr->strongCount64;
@@ -6328,7 +6334,7 @@ struct BfRef
         if (ptr != other)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00e80190();
+                ptr->ReturnPassToPool();
             ptr = other;
             if (ptr)
                 ++ptr->strongCount64;
@@ -6344,7 +6350,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
 {
     BfRef p;
     ScopedTemporary t;
-    p.Reset(DAT_011fe24c);
+    p.Reset(g_spADTSPass_0);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6364,7 +6370,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6374,18 +6380,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde8c);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb4c);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spADTSVertexShader_0);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_0);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fced4 = 0x780;
-    DAT_011fc2f4 = 0x2c;
-    DAT_011fb714 = 0x300;
-    DAT_011fab34 = 0x8;
-    p.Reset(DAT_011fe250);
+    g_uiADTS2xPassFlags_0 = 0x780;
+    g_uiShadowADTS2xPassFlags_0 = 0x2c;
+    g_uiADTSPassValue_0 = 0x300;
+    g_uiADTSPassSetting_0 = 0x8;
+    p.Reset(g_spADTSPass_1);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6405,7 +6411,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6415,18 +6421,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde8c);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb50);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spADTSVertexShader_0);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fced8 = 0x780;
-    DAT_011fc2f8 = 0x3c;
-    DAT_011fb718 = 0x300;
-    DAT_011fab38 = 0xc;
-    p.Reset(DAT_011fe254);
+    g_uiADTS2xPassFlags_1 = 0x780;
+    g_uiShadowADTS2xPassFlags_1 = 0x3c;
+    g_uiADTSPassValue_1 = 0x300;
+    g_uiADTSPassSetting_1 = 0xc;
+    p.Reset(g_spADTSPass_2);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6446,7 +6452,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6456,18 +6462,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde8c);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb54);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spADTSVertexShader_0);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_2);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcedc = 0x780;
-    DAT_011fc2fc = 0x3c;
-    DAT_011fb71c = 0x300;
-    DAT_011fab3c = 0xc;
-    p.Reset(DAT_011fe264);
+    g_uiADTS2xPassFlags_2 = 0x780;
+    g_uiShadowADTS2xPassFlags_2 = 0x3c;
+    g_uiADTSPassValue_2 = 0x300;
+    g_uiADTSPassSetting_2 = 0xc;
+    p.Reset(g_spADTSPass_3);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6487,7 +6493,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6497,18 +6503,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde90);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb4c);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spADTSVertexShader_1);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_0);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fceec = 0xf80;
-    DAT_011fc30c = 0x2c;
-    DAT_011fb72c = 0x300;
-    DAT_011fab4c = 0x8;
-    p.Reset(DAT_011fe268);
+    g_uiADTS2xPassFlags_3 = 0xf80;
+    g_uiShadowADTS2xPassFlags_6 = 0x2c;
+    g_uiADTSPassValue_3 = 0x300;
+    g_uiADTSPassSetting_3 = 0x8;
+    p.Reset(g_spADTSPass_4);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6528,7 +6534,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6538,18 +6544,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde90);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb50);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spADTSVertexShader_1);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcef0 = 0xf80;
-    DAT_011fc310 = 0x3c;
-    DAT_011fb730 = 0x300;
-    DAT_011fab50 = 0xc;
-    p.Reset(DAT_011fe26c);
+    g_uiADTS2xPassFlags_4 = 0xf80;
+    g_uiShadowADTS2xPassFlags_7 = 0x3c;
+    g_uiADTSPassValue_4 = 0x300;
+    g_uiADTSPassSetting_4 = 0xc;
+    p.Reset(g_spADTSPass_5);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6569,7 +6575,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6579,18 +6585,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde90);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb54);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spADTSVertexShader_1);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_2);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcef4 = 0xf80;
-    DAT_011fc314 = 0x3c;
-    DAT_011fb734 = 0x300;
-    DAT_011fab54 = 0xc;
-    p.Reset(DAT_011fe278);
+    g_uiADTS2xPassFlags_5 = 0xf80;
+    g_uiShadowADTS2xPassFlags_8 = 0x3c;
+    g_uiADTSPassValue_5 = 0x300;
+    g_uiADTSPassSetting_5 = 0xc;
+    p.Reset(g_spADTSPass_6);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6610,7 +6616,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6620,18 +6626,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde94);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb58);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spADTSVertexShader_2);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_3);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf00 = 0x7f0;
-    DAT_011fc320 = 0x2c;
-    DAT_011fb740 = 0x360;
-    DAT_011fab60 = 0x8;
-    p.Reset(DAT_011fe27c);
+    g_uiADTS2xPassFlags_6 = 0x7f0;
+    g_uiShadowADTS2xPassFlags_11 = 0x2c;
+    g_uiADTSPassValue_6 = 0x360;
+    g_uiADTSPassSetting_6 = 0x8;
+    p.Reset(g_spADTSPass_7);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6651,7 +6657,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6661,18 +6667,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde94);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb5c);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spADTSVertexShader_2);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_4);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf04 = 0x7f0;
-    DAT_011fc324 = 0x3c;
-    DAT_011fb744 = 0x360;
-    DAT_011fab64 = 0xc;
-    p.Reset(DAT_011fe280);
+    g_uiADTS2xPassFlags_7 = 0x7f0;
+    g_uiShadowADTS2xPassFlags_12 = 0x3c;
+    g_uiADTSPassFlags_0 = 0x360;
+    g_uiADTSPassSetting_7 = 0xc;
+    p.Reset(g_spADTSPass2x_0);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6692,7 +6698,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6702,18 +6708,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde94);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb60);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spADTSVertexShader_2);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_5);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf08 = 0x7f0;
-    DAT_011fc328 = 0x3c;
-    DAT_011fb748 = 0x360;
-    DAT_011fab68 = 0xc;
-    p.Reset(DAT_011fe290);
+    g_uiADTS2xPassFlags_8 = 0x7f0;
+    g_uiShadowADTS2xPassFlags_13 = 0x3c;
+    g_uiADTSPassFlags_1 = 0x360;
+    g_uiADTSPassSetting_8 = 0xc;
+    p.Reset(g_spADTSPass2x_1);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6733,7 +6739,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6743,18 +6749,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde98);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb58);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_0);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_3);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf18 = 0xff0;
-    DAT_011fc338 = 0x2c;
-    DAT_011fb758 = 0x360;
-    DAT_011fab78 = 0x8;
-    p.Reset(DAT_011fe294);
+    g_uiADTS2xPassFlags_9 = 0xff0;
+    g_uiShadowADTS2xPassFlags_17 = 0x2c;
+    g_uiADTSPassFlags_5 = 0x360;
+    g_uiADTSPassSetting_9 = 0x8;
+    p.Reset(g_spADTSPass2x_2);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6774,7 +6780,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6784,18 +6790,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde98);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb5c);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_0);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_4);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf1c = 0xff0;
-    DAT_011fc33c = 0x3c;
-    DAT_011fb75c = 0x360;
-    DAT_011fab7c = 0xc;
-    p.Reset(DAT_011fe298);
+    g_uiADTS2xPassFlags_10 = 0xff0;
+    g_uiShadowADTS2xPassFlags_18 = 0x3c;
+    g_uiADTSPassFlags_6 = 0x360;
+    g_uiADTSPassSetting_10 = 0xc;
+    p.Reset(g_spADTSPass2x_3);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6815,7 +6821,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6825,18 +6831,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde98);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb60);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_0);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_5);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf20 = 0xff0;
-    DAT_011fc340 = 0x3c;
-    DAT_011fb760 = 0x360;
-    DAT_011fab80 = 0xc;
-    p.Reset(DAT_011fe2a4);
+    g_uiADTS2xPassFlags_11 = 0xff0;
+    g_uiShadowADTS2xPassFlags_19 = 0x3c;
+    g_uiADTSPassFlags_7 = 0x360;
+    g_uiADTSPassSetting_11 = 0xc;
+    p.Reset(g_spADTSPass2x_4);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6856,7 +6862,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6866,18 +6872,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde9c);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb64);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_1);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_6);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf2c = 0x780;
-    DAT_011fc34c = 0x2c;
-    DAT_011fb76c = 0x300;
-    DAT_011fab8c = 0x0;
-    p.Reset(DAT_011fe2a8);
+    g_uiADTS2xPassFlags_12 = 0x780;
+    g_uiShadowADTS2xPassFlags_22 = 0x2c;
+    g_uiADTSPassFlags_10 = 0x300;
+    g_uiADTSPassSetting_12 = 0x0;
+    p.Reset(g_spADTSPass2x_5);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6897,7 +6903,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6907,18 +6913,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde9c);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb68);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_1);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_7);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf30 = 0x780;
-    DAT_011fc350 = 0x3c;
-    DAT_011fb770 = 0x300;
-    DAT_011fab90 = 0x4;
-    p.Reset(DAT_011fe2ac);
+    g_uiADTS2xPassFlags_13 = 0x780;
+    g_uiShadowADTS2xPassFlags_23 = 0x3c;
+    g_uiADTSPassFlags_11 = 0x300;
+    g_uiADTSPassSetting_13 = 0x4;
+    p.Reset(g_spADTSPass2x_6);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6938,7 +6944,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6948,18 +6954,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fde9c);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb6c);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_1);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_8);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf34 = 0x780;
-    DAT_011fc354 = 0x3c;
-    DAT_011fb774 = 0x300;
-    DAT_011fab94 = 0x4;
-    p.Reset(DAT_011fe2bc);
+    g_uiADTS2xPassFlags_14 = 0x780;
+    g_uiShadowADTS2xPassFlags_24 = 0x3c;
+    g_uiADTSPassFlags_12 = 0x300;
+    g_uiADTSPassSetting_14 = 0x4;
+    p.Reset(g_spADTSPass2x_7);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -6979,7 +6985,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -6989,18 +6995,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdea0);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb64);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_2);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_6);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf44 = 0xf80;
-    DAT_011fc364 = 0x2c;
-    DAT_011fb784 = 0x300;
-    DAT_011faba4 = 0x0;
-    p.Reset(DAT_011fe2c0);
+    g_uiADTS2xPassFlags_15 = 0xf80;
+    g_uiShadowADTS2xPassFlags_28 = 0x2c;
+    g_uiADTSPassFlags_16 = 0x300;
+    g_uiADTSPassSetting_15 = 0x0;
+    p.Reset(g_spADTSPass2x_8);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7020,7 +7026,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7030,18 +7036,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdea0);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb68);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_2);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_7);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf48 = 0xf80;
-    DAT_011fc368 = 0x3c;
-    DAT_011fb788 = 0x300;
-    DAT_011faba8 = 0x4;
-    p.Reset(DAT_011fe2c4);
+    g_uiADTS2xPassFlags_16 = 0xf80;
+    g_uiShadowADTS2xPassFlags_29 = 0x3c;
+    g_uiADTSPassFlags_17 = 0x300;
+    g_uiADTSPassSetting_16 = 0x4;
+    p.Reset(g_spADTSPass2x_9);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7061,7 +7067,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7071,18 +7077,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdea0);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb6c);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_2);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_8);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf4c = 0xf80;
-    DAT_011fc36c = 0x3c;
-    DAT_011fb78c = 0x300;
-    DAT_011fabac = 0x4;
-    p.Reset(DAT_011fe2d0);
+    g_uiADTS2xPassFlags_17 = 0xf80;
+    g_uiShadowADTS2xPassFlags_30 = 0x3c;
+    g_uiADTSPassFlags_18 = 0x300;
+    g_uiADTSPassSetting_17 = 0x4;
+    p.Reset(g_spADTSPass2x_10);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7102,7 +7108,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7112,18 +7118,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdea4);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb70);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_3);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_9);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf58 = 0x7f0;
-    DAT_011fc378 = 0x2c;
-    DAT_011fb798 = 0x360;
-    DAT_011fabb8 = 0x8;
-    p.Reset(DAT_011fe2d4);
+    g_uiADTS2xPassFlags_18 = 0x7f0;
+    g_uiShadowADTS2xPassFlags_33 = 0x2c;
+    g_uiADTSPassFlags_21 = 0x360;
+    g_uiADTSPassSetting_18 = 0x8;
+    p.Reset(g_spADTSPass2x_11);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7143,7 +7149,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7153,18 +7159,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdea4);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb74);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_3);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_10);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf5c = 0x7f0;
-    DAT_011fc37c = 0x3c;
-    DAT_011fb79c = 0x360;
-    DAT_011fabbc = 0xc;
-    p.Reset(DAT_011fe2d8);
+    g_uiADTS2xPassFlags_19 = 0x7f0;
+    g_uiShadowADTS2xPassFlags_34 = 0x3c;
+    g_uiADTSPassFlags_22 = 0x360;
+    g_uiADTSPassSetting_19 = 0xc;
+    p.Reset(g_spADTSPass2x_12);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7184,7 +7190,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7194,18 +7200,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdea4);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb78);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_3);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_11);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf60 = 0x7f0;
-    DAT_011fc380 = 0x3c;
-    DAT_011fb7a0 = 0x360;
-    DAT_011fabc0 = 0xc;
-    p.Reset(DAT_011fe2e8);
+    g_uiADTS2xPassFlags_20 = 0x7f0;
+    g_uiShadowADTS2xPassFlags_35 = 0x3c;
+    g_uiADTSPassFlags_23 = 0x360;
+    g_uiADTSPassSetting_20 = 0xc;
+    p.Reset(g_spADTSPass2x_13);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7225,7 +7231,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7235,18 +7241,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdea8);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb70);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_4);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_9);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf70 = 0xff0;
-    DAT_011fc390 = 0x2c;
-    DAT_011fb7b0 = 0x360;
-    DAT_011fabd0 = 0x8;
-    p.Reset(DAT_011fe2ec);
+    g_uiADTS2xPassFlags_21 = 0xff0;
+    g_uiShadowADTS2xPassFlags_39 = 0x2c;
+    g_uiADTSPassFlags_27 = 0x360;
+    g_uiADTSPassSetting_21 = 0x8;
+    p.Reset(g_spADTSPass2x_14);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7266,7 +7272,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7276,18 +7282,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdea8);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb74);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_4);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_10);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf74 = 0xff0;
-    DAT_011fc394 = 0x3c;
-    DAT_011fb7b4 = 0x360;
-    DAT_011fabd4 = 0xc;
-    p.Reset(DAT_011fe2f0);
+    g_uiADTS2xPassFlags_22 = 0xff0;
+    g_uiShadowADTS2xPassFlags_40 = 0x3c;
+    g_uiADTSPassFlags_28 = 0x360;
+    g_uiADTSPassSetting_22 = 0xc;
+    p.Reset(g_spADTSPass2x_15);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7307,7 +7313,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7317,18 +7323,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdea8);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb78);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_4);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_11);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf78 = 0xff0;
-    DAT_011fc398 = 0x3c;
-    DAT_011fb7b8 = 0x360;
-    DAT_011fabd8 = 0xc;
-    p.AssignNiD3DPass(DAT_011fe304);
+    g_uiADTS2xPassFlags_23 = 0xff0;
+    g_uiShadowADTS2xPassFlags_41 = 0x3c;
+    g_uiADTSPassFlags_29 = 0x360;
+    g_uiZOnlyPassFlags_0 = 0xc;
+    p.AssignNiD3DPass(g_spADTSPass2x_16);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7348,7 +7354,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7358,18 +7364,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdeac);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb7c);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_5);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_12);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf8c = 0x80380;
-    DAT_011fc3ac = 0x13c;
-    DAT_011fb7cc = 0x300;
-    DAT_011fabec = 0x0;
-    p.AssignNiD3DPass(DAT_011fe308);
+    g_uiADTS2xPassFlags_24 = 0x80380;
+    g_uiShadowADTS2xPassFlags_46 = 0x13c;
+    g_uiADTSPassFlags_34 = 0x300;
+    g_uiZOnlyPassFlags_1 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_17);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7389,7 +7395,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7399,18 +7405,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdeac);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb80);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_5);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_spZOnly1xPixelShader_0);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf90 = 0x80380;
-    DAT_011fc3b0 = 0x13c;
-    DAT_011fb7d0 = 0x300;
-    DAT_011fabf0 = 0x0;
-    p.AssignNiD3DPass(DAT_011fe310);
+    g_uiADTS2xPassFlags_25 = 0x80380;
+    g_uiShadowADTS2xPassFlags_47 = 0x13c;
+    g_uiADTSPassFlags_35 = 0x300;
+    g_uiZOnlyPassFlags_2 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_18);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7430,7 +7436,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7440,18 +7446,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdeb0);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb7c);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_6);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aspADTSPassPixelShader_12);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf98 = 0x80b80;
-    DAT_011fc3b8 = 0x13c;
-    DAT_011fb7d8 = 0x300;
-    DAT_011fabf8 = 0x0;
-    p.AssignNiD3DPass(DAT_011fe314);
+    g_uiADTS2xPassFlags_26 = 0x80b80;
+    g_uiShadowADTS2xPassFlags_49 = 0x13c;
+    g_uiADTSPassFlags_37 = 0x300;
+    g_uiZOnlyPassFlags_3 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_19);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7471,7 +7477,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7481,18 +7487,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdeb0);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb80);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_6);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_spZOnly1xPixelShader_0);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcf9c = 0x80b80;
-    DAT_011fc3bc = 0x13c;
-    DAT_011fb7dc = 0x300;
-    DAT_011fabfc = 0x0;
-    p.AssignNiD3DPass(DAT_011fe31c);
+    g_uiADTS2xPassFlags_27 = 0x80b80;
+    g_uiShadowADTS2xPassFlags_50 = 0x13c;
+    g_uiADTSPassFlags_38 = 0x300;
+    g_uiZOnlyPassFlags_4 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_20);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7512,7 +7518,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7522,18 +7528,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdeb4);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb84);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_7);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_spZOnly1xPixelShader_1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcfa4 = 0x80380;
-    DAT_011fc3c4 = 0x13c;
-    DAT_011fb7e4 = 0x300;
-    DAT_011fac04 = 0x0;
-    p.AssignNiD3DPass(DAT_011fe320);
+    g_uiADTS2xPassFlags_28 = 0x80380;
+    g_uiShadowADTS2xPassFlags_52 = 0x13c;
+    g_uiADTSPassFlags_40 = 0x300;
+    g_uiZOnlyPassFlags_5 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_21);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7553,7 +7559,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7563,13 +7569,13 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdeb8);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb88);
-    DAT_011fcfa8 = 0x80380;
-    DAT_011fc3c8 = 0x13c;
-    DAT_011fb7e8 = 0x300;
-    DAT_011fac08 = 0x0;
-    p.AssignNiD3DPass(DAT_011fe324);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_8);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_spZOnly1xPixelShader_2);
+    g_uiADTS2xPassFlags_29 = 0x80380;
+    g_uiShadowADTS2xPassFlags_53 = 0x13c;
+    g_uiADTSPassFlags_41 = 0x300;
+    g_uiZOnlyPassFlags_6 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_22);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7589,7 +7595,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7599,18 +7605,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdeb4);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb8c);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_7);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_spZOnly1xPixelShader_3);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcfac = 0x80380;
-    DAT_011fc3cc = 0x13c;
-    DAT_011fb7ec = 0x300;
-    DAT_011fac0c = 0x0;
-    p.AssignNiD3DPass(DAT_011fe32c);
+    g_uiADTS2xPassFlags_30 = 0x80380;
+    g_uiShadowADTS2xPassFlags_54 = 0x13c;
+    g_uiADTSPassFlags_42 = 0x300;
+    g_uiZOnlyPassFlags_7 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_23);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7630,7 +7636,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7640,18 +7646,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdebc);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb84);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_9);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_spZOnly1xPixelShader_1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcfb4 = 0x80b80;
-    DAT_011fc3d4 = 0x13c;
-    DAT_011fb7f4 = 0x300;
-    DAT_011fac14 = 0x0;
-    p.AssignNiD3DPass(DAT_011fe330);
+    g_uiADTS2xPassFlags_31 = 0x80b80;
+    g_uiShadowADTS2xPassFlags_56 = 0x13c;
+    g_uiADTSPassFlags_44 = 0x300;
+    g_uiZOnlyPassFlags_8 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_24);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7671,7 +7677,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7681,18 +7687,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdebc);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb8c);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_9);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_spZOnly1xPixelShader_3);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcfb8 = 0x80b80;
-    DAT_011fc3d8 = 0x13c;
-    DAT_011fb7f8 = 0x300;
-    DAT_011fac18 = 0x0;
-    p.AssignNiD3DPass(DAT_011fe338);
+    g_uiADTS2xPassFlags_32 = 0x80b80;
+    g_uiShadowADTS2xPassFlags_57 = 0x13c;
+    g_uiADTSPassFlags_45 = 0x300;
+    g_uiZOnlyPassFlags_9 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_25);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7712,7 +7718,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7722,18 +7728,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdec0);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb90);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_10);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_spZOnly1xPixelShader_4);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcfc0 = 0x80780;
-    DAT_011fc3e0 = 0x13c;
-    DAT_011fb800 = 0x300;
-    DAT_011fac20 = 0x0;
-    p.AssignNiD3DPass(DAT_011fe33c);
+    g_uiADTS2xPassFlags_33 = 0x80780;
+    g_uiShadowADTS2xPassFlags_59 = 0x13c;
+    g_uiADTSPassFlags_47 = 0x300;
+    g_uiZOnlyPassFlags_10 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_26);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7753,7 +7759,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7763,13 +7769,13 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdec4);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb94);
-    DAT_011fcfc4 = 0x80780;
-    DAT_011fc3e4 = 0x13c;
-    DAT_011fb804 = 0x300;
-    DAT_011fac24 = 0x0;
-    p.AssignNiD3DPass(DAT_011fe340);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_11);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_spZOnly1xPixelShader_5);
+    g_uiADTS2xPassFlags_34 = 0x80780;
+    g_uiShadowADTS2xPassFlags_60 = 0x13c;
+    g_uiADTSPassFlags_48 = 0x300;
+    g_uiZOnlyPassFlags_11 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_27);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7789,7 +7795,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7799,18 +7805,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdec0);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb98);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_10);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_spZOnly1xPixelShader_6);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcfc8 = 0x80780;
-    DAT_011fc3e8 = 0x13c;
-    DAT_011fb808 = 0x300;
-    DAT_011fac28 = 0x0;
-    p.AssignNiD3DPass(DAT_011fe348);
+    g_uiADTS2xPassFlags_35 = 0x80780;
+    g_uiShadowADTS2xPassFlags_61 = 0x13c;
+    g_uiADTSPassFlags_49 = 0x300;
+    g_uiZOnlyPassFlags_12 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_28);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7830,7 +7836,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7840,18 +7846,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdec8);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb90);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_12);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_spZOnly1xPixelShader_4);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcfd0 = 0x80f80;
-    DAT_011fc3f0 = 0x13c;
-    DAT_011fb810 = 0x300;
-    DAT_011fac30 = 0x0;
-    p.AssignNiD3DPass(DAT_011fe34c);
+    g_uiADTS2xPassFlags_36 = 0x80f80;
+    g_uiShadowADTS2xPassFlags_63 = 0x13c;
+    g_uiADTSPassFlags_51 = 0x300;
+    g_uiZOnlyPassFlags_13 = 0x0;
+    p.AssignNiD3DPass(g_spADTSPass2x_29);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7871,7 +7877,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7881,18 +7887,18 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdec8);
-    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdb98);
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyVertexShader_12);
+    ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_spZOnly1xPixelShader_6);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(15, 0, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(7, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(23, 4, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(14, 1, 1);
-    DAT_011fcfd4 = 0x80f80;
-    DAT_011fc3f4 = 0x13c;
-    DAT_011fb814 = 0x300;
-    DAT_011fac34 = 0x0;
-    p.AssignNiD3DPass(DAT_011fe8bc);
+    g_uiADTS2xPassFlags_37 = 0x80f80;
+    g_uiShadowADTS2xPassFlags_64 = 0x13c;
+    g_uiADTSPassFlags_52 = 0x300;
+    g_uiZOnlyPassFlags_14 = 0x0;
+    p.AssignNiD3DPass(g_spZOnlyPass1x_0);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7912,7 +7918,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7922,15 +7928,15 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    if (DAT_011f91b0 == 1 || DAT_011f91b0 == 2)
+    if (shaderPassCount_011f91b0 == 1 || shaderPassCount_011f91b0 == 2)
         ((BfRenderer*)p->unk24)->state18->NiD3DTextureStage_SetFilterMode(0);
     else
         ((BfRenderer*)p->unk24)->state18->NiD3DTextureStage_SetFilterMode(1);
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdfc0);
-    if (DAT_011f91b0 == 3)
-        ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdd68[DAT_011f948c].First());
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyExtraVertexShader_0);
+    if (shaderPassCount_011f91b0 == 3)
+        ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aShadowLightPixelShaderPairs[g_uiPixelShaderModelOffset].First());
     else
-        ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdd68[0].First());
+        ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aShadowLightPixelShaderPairs[0].First());
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(19, 9, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(20, 1, 1);
@@ -7942,13 +7948,13 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
             float f;
             unsigned int u;
         } value;
-        value.f = DAT_01200458;
+        value.f = g_fDecalDepthBias;
         ((BfPass*)p.ptr)->Manager()->SetNodeValue(195, value.u, 1);
     }
-    DAT_011fd544 = 0x184;
-    DAT_011fc964 = 0x8;
-    DAT_011fbd84 = 0x100;
-    p.AssignNiD3DPass(DAT_011fe8c0);
+    g_auiZOnlyPassFlags1x_0 = 0x184;
+    g_uiZOnlyPassFlags_1x_0 = 0x8;
+    g_uiShadowPassFlags_0 = 0x100;
+    p.AssignNiD3DPass(g_spZOnlyPass1x_1);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -7968,7 +7974,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -7978,15 +7984,15 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    if (DAT_011f91b0 == 1 || DAT_011f91b0 == 2)
+    if (shaderPassCount_011f91b0 == 1 || shaderPassCount_011f91b0 == 2)
         ((BfRenderer*)p->unk24)->state18->NiD3DTextureStage_SetFilterMode(0);
     else
         ((BfRenderer*)p->unk24)->state18->NiD3DTextureStage_SetFilterMode(1);
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdfc4);
-    if (DAT_011f91b0 == 3)
-        ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdd68[DAT_011f948c].First());
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyExtraVertexShader_1);
+    if (shaderPassCount_011f91b0 == 3)
+        ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aShadowLightPixelShaderPairs[g_uiPixelShaderModelOffset].First());
     else
-        ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdd68[0].First());
+        ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aShadowLightPixelShaderPairs[0].First());
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(19, 9, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(20, 1, 1);
@@ -7997,14 +8003,14 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
             float f;
             unsigned int u;
         } value;
-        value.f = DAT_01200458;
+        value.f = g_fDecalDepthBias;
         ((BfPass*)p.ptr)->Manager()->SetNodeValue(195, value.u, 1);
     }
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(152, 63, 1);
-    DAT_011fd548 = 0x984;
-    DAT_011fc968 = 0x8;
-    DAT_011fbd88 = 0x100;
-    p.AssignNiD3DPass(DAT_011fe8c4);
+    g_auiZOnlyPassFlags1x_1 = 0x984;
+    g_uiZOnlyPassFlags_1x_1 = 0x8;
+    g_uiShadowPassFlags_1 = 0x100;
+    p.AssignNiD3DPass(g_spZOnlyPass1x_2);
     if (p->GetVersion() < 8)
     {
         AssignStageFromPool(&t);
@@ -8024,7 +8030,7 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         p->NiD3DPass_SetStage(4, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
         ConfigureBeamStage(t.ptr, 5, 3, 0, 1);
-        t.ptr->unk08 = DAT_011f9534;
+        t.ptr->unk08 = g_spAttenuationTexture;
         t.ptr->unk0c = 1;
         p->NiD3DPass_SetStage(5, (unsigned int)t.ptr);
         AssignStageFromPool(&t);
@@ -8035,15 +8041,15 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
         ConfigureBeamStage(t.ptr, 7, 3, 0, 1);
         p->NiD3DPass_SetStage(7, (unsigned int)t.ptr);
     }
-    if (DAT_011f91b0 == 1 || DAT_011f91b0 == 2)
+    if (shaderPassCount_011f91b0 == 1 || shaderPassCount_011f91b0 == 2)
         ((BfRenderer*)p->unk24)->state18->NiD3DTextureStage_SetFilterMode(0);
     else
         ((BfRenderer*)p->unk24)->state18->NiD3DTextureStage_SetFilterMode(1);
-    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(DAT_011fdfc8);
-    if (DAT_011f91b0 == 3)
-        ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdd68[DAT_011f948c].First());
+    ((BfPass*)p.ptr)->NiD3DPass_SetVertexShader(g_spZOnlyExtraVertexShader_2);
+    if (shaderPassCount_011f91b0 == 3)
+        ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aShadowLightPixelShaderPairs[g_uiPixelShaderModelOffset].First());
     else
-        ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(DAT_011fdd68[0].First());
+        ((BfPass*)p.ptr)->NiD3DPass_SetPixelShader(g_aShadowLightPixelShaderPairs[0].First());
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(27, 1, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(19, 9, 1);
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(20, 1, 1);
@@ -8054,111 +8060,111 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x()
             float f;
             unsigned int u;
         } value;
-        value.f = DAT_01200458;
+        value.f = g_fDecalDepthBias;
         ((BfPass*)p.ptr)->Manager()->SetNodeValue(195, value.u, 1);
     }
     ((BfPass*)p.ptr)->Manager()->SetNodeValue(152, 63, 1);
-    DAT_011fd54c = 0x184;
-    DAT_011fc96c = 0x8;
-    DAT_011fbd8c = 0x100;
+    g_auiZOnlyPassFlags1x_2 = 0x184;
+    g_uiZOnlyPassFlags_1x_2 = 0x8;
+    g_uiShadowPassFlags_2 = 0x100;
 }
 
-extern unsigned int DAT_011f9534;
-extern unsigned int DAT_011fac3c;
-extern unsigned int DAT_011fac40;
-extern unsigned int DAT_011fac50;
-extern unsigned int DAT_011fac54;
-extern unsigned int DAT_011fac60;
-extern unsigned int DAT_011fac64;
-extern unsigned int DAT_011fac78;
-extern unsigned int DAT_011fac84;
-extern unsigned int DAT_011fac88;
-extern unsigned int DAT_011fac98;
-extern unsigned int DAT_011fac9c;
-extern unsigned int DAT_011faca8;
-extern unsigned int DAT_011facac;
-extern unsigned int DAT_011facbc;
-extern unsigned int DAT_011facc0;
-extern unsigned int DAT_011fb840;
-extern unsigned int DAT_011fb844;
-extern unsigned int DAT_011fb858;
-extern unsigned int DAT_011fb888;
-extern unsigned int DAT_011fb88c;
-extern unsigned int DAT_011fb89c;
-extern unsigned int DAT_011fb8a0;
-extern unsigned int DAT_011fc3fc;
-extern unsigned int DAT_011fc400;
-extern unsigned int DAT_011fc410;
-extern unsigned int DAT_011fc414;
-extern unsigned int DAT_011fc420;
-extern unsigned int DAT_011fc424;
-extern unsigned int DAT_011fc438;
-extern unsigned int DAT_011fc444;
-extern unsigned int DAT_011fc448;
-extern unsigned int DAT_011fc458;
-extern unsigned int DAT_011fc45c;
-extern unsigned int DAT_011fc468;
-extern unsigned int DAT_011fc46c;
-extern unsigned int DAT_011fc47c;
-extern unsigned int DAT_011fc480;
-extern unsigned int DAT_011fcfdc;
-extern unsigned int DAT_011fcfe0;
-extern unsigned int DAT_011fcff0;
-extern unsigned int DAT_011fcff4;
-extern unsigned int DAT_011fd000;
-extern unsigned int DAT_011fd004;
-extern unsigned int DAT_011fd014;
-extern unsigned int DAT_011fd018;
-extern unsigned int DAT_011fd024;
-extern unsigned int DAT_011fd028;
-extern unsigned int DAT_011fd038;
-extern unsigned int DAT_011fd03c;
-extern unsigned int DAT_011fd048;
-extern unsigned int DAT_011fd04c;
-extern unsigned int DAT_011fd05c;
-extern unsigned int DAT_011fd060;
-extern GraphicsResource* DAT_011fdb9c;
-extern GraphicsResource* DAT_011fdba0;
-extern GraphicsResource* DAT_011fdba4;
-extern GraphicsResource* DAT_011fdba8;
-extern GraphicsResource* DAT_011fdbac;
-extern GraphicsResource* DAT_011fdbb0;
-extern GraphicsResource* DAT_011fdbb4;
-extern GraphicsResource* DAT_011fdbb8;
-extern GraphicsResource* DAT_011fdecc;
-extern GraphicsResource* DAT_011fded0;
-extern GraphicsResource* DAT_011fded4;
-extern GraphicsResource* DAT_011fded8;
-extern GraphicsResource* DAT_011fdedc;
-extern GraphicsResource* DAT_011fdee0;
-extern GraphicsResource* DAT_011fdee4;
-extern GraphicsResource* DAT_011fdee8;
-extern GraphicsSystem* DAT_011fe354;
-extern GraphicsSystem* DAT_011fe358;
-extern GraphicsSystem* DAT_011fe368;
-extern GraphicsSystem* DAT_011fe36c;
-extern GraphicsSystem* DAT_011fe378;
-extern GraphicsSystem* DAT_011fe37c;
-extern GraphicsSystem* DAT_011fe38c;
-extern GraphicsSystem* DAT_011fe390;
-extern GraphicsSystem* DAT_011fe39c;
-extern GraphicsSystem* DAT_011fe3a0;
-extern GraphicsSystem* DAT_011fe3b0;
-extern GraphicsSystem* DAT_011fe3b4;
-extern GraphicsSystem* DAT_011fe3c0;
-extern GraphicsSystem* DAT_011fe3c4;
-extern GraphicsSystem* DAT_011fe3d4;
-extern GraphicsSystem* DAT_011fe3d8;
+extern unsigned int g_spAttenuationTexture;
+extern unsigned int g_uiADPassFlags_0;
+extern unsigned int g_uiADPassFlags_1;
+extern unsigned int g_uiADPassFlags_2;
+extern unsigned int g_uiADPassFlags_3;
+extern unsigned int g_uiADPassFlags_4;
+extern unsigned int g_uiADPassFlags_5;
+extern unsigned int g_uiADPassFlags_6;
+extern unsigned int g_uiADPassFlags_7;
+extern unsigned int g_uiADPassFlags_8;
+extern unsigned int g_uiADPassFlags_9;
+extern unsigned int g_uiADPassFlags_10;
+extern unsigned int g_uiADPassFlags_11;
+extern unsigned int g_uiADPassFlags_12;
+extern unsigned int g_uiADPassFlags_13;
+extern unsigned int g_uiADPassFlags_14;
+extern unsigned int g_uiADPassFlags_0_011fb840;
+extern unsigned int g_uiADPassFlags_1_011fb844;
+extern unsigned int g_uiADPassFlags_6_011fb858;
+extern unsigned int g_uiADPassFlags_18;
+extern unsigned int g_uiADPassFlags_19;
+extern unsigned int g_uiADPassFlags_23;
+extern unsigned int g_uiADPassFlags_24;
+extern unsigned int g_uiShadowAD2xPassFlags_0;
+extern unsigned int g_uiShadowAD2xPassFlags_1;
+extern unsigned int g_uiShadowAD2xPassFlags_5;
+extern unsigned int g_uiShadowAD2xPassFlags_6;
+extern unsigned int g_uiShadowAD2xPassFlags_9;
+extern unsigned int g_uiShadowAD2xPassFlags_10;
+extern unsigned int g_uiShadowAD2xPassFlags_15;
+extern unsigned int g_uiShadowAD2xPassFlags_18;
+extern unsigned int g_uiShadowAD2xPassFlags_19;
+extern unsigned int g_uiShadowAD2xPassFlags_23;
+extern unsigned int g_uiShadowAD2xPassFlags_24;
+extern unsigned int g_uiShadowAD2xPassFlags_27;
+extern unsigned int g_uiShadowAD2xPassFlags_28;
+extern unsigned int g_uiShadowAD2xPassFlags_32;
+extern unsigned int g_uiShadowAD2xPassFlags_33;
+extern unsigned int g_uiAD2xPassFlags_0;
+extern unsigned int g_uiAD2xPassFlags_1;
+extern unsigned int g_uiAD2xPassFlags_2;
+extern unsigned int g_uiAD2xPassFlags_3;
+extern unsigned int g_uiAD2xPassFlags_4;
+extern unsigned int g_uiAD2xPassFlags_5;
+extern unsigned int g_uiAD2xPassFlags_6;
+extern unsigned int g_uiAD2xPassFlags_7;
+extern unsigned int g_uiAD2xPassFlags_8;
+extern unsigned int g_uiAD2xPassFlags_9;
+extern unsigned int g_uiAD2xPassFlags_10;
+extern unsigned int g_uiAD2xPassFlags_11;
+extern unsigned int g_uiAD2xPassFlags_12;
+extern unsigned int g_uiAD2xPassFlags_13;
+extern unsigned int g_uiAD2xPassFlags_14;
+extern unsigned int g_uiAD2xPassFlags_15;
+extern GraphicsResource* g_spAD2xPixelShader_0;
+extern GraphicsResource* g_spAD2xPixelShader_1;
+extern GraphicsResource* g_spAD2xPixelShader_2;
+extern GraphicsResource* g_spAD2xPixelShader_3;
+extern GraphicsResource* g_spShadowLightPixelShader_0;
+extern GraphicsResource* g_spShadowLightPixelShader_1;
+extern GraphicsResource* g_spShadowLightPixelShader_2;
+extern GraphicsResource* g_spShadowLightPixelShader_3;
+extern GraphicsResource* g_spADPassShader_0;
+extern GraphicsResource* g_spADPassShader_1;
+extern GraphicsResource* g_spADPassShader_2;
+extern GraphicsResource* g_spADPassShader_3;
+extern GraphicsResource* g_spADPassShader_4;
+extern GraphicsResource* g_spADPassShader_5;
+extern GraphicsResource* g_spADPassShader_6;
+extern GraphicsResource* g_spADPassShader_7;
+extern GraphicsSystem* g_spADPass2x_0;
+extern GraphicsSystem* g_spADPass2x_1;
+extern GraphicsSystem* g_spADPass2x_2;
+extern GraphicsSystem* g_spADPass2x_3;
+extern GraphicsSystem* g_spADPass2x_4;
+extern GraphicsSystem* g_spADPass2x_5;
+extern GraphicsSystem* g_spADPass2x_6;
+extern GraphicsSystem* g_spADPass2x_7;
+extern GraphicsSystem* g_spADPass2x_8;
+extern GraphicsSystem* g_spADPass2x_9;
+extern GraphicsSystem* g_spADPass2x_10;
+extern GraphicsSystem* g_spADPass2x_11;
+extern GraphicsSystem* g_spADPass2x_12;
+extern GraphicsSystem* g_spADPass2x_13;
+extern GraphicsSystem* g_spADPass2x_14;
+extern GraphicsSystem* g_spADPass2x_15;
 
 // @fnv 0x00bf66c0
-// src: COMMUNITY 0x00bf66c0
+// src: XBOX_RETAIL_PDB 0x00bf66c0
 // pdb: ShadowLightShader::PresetADPasses_2x | ShadowLightShader_Preset_2x.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void ShadowLightShader_PresetADPasses_2x()
 {
     ScopedSystem system;
     ScopedTemporary temporary;
-    system.resetFromGlobal(DAT_011fe354);
+    system.resetFromGlobal(g_spADPass2x_0);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8175,7 +8181,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8185,28 +8191,28 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fdecc;
-    system->material44 = DAT_011fdb9c;
+    system->material5c = g_spADPassShader_0;
+    system->material44 = g_spAD2xPixelShader_0;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fcfdc = 0x480;
-    DAT_011fc3fc = 0xc;
-    DAT_011fac3c = 0;
+    g_uiAD2xPassFlags_0 = 0x480;
+    g_uiShadowAD2xPassFlags_0 = 0xc;
+    g_uiADPassFlags_0 = 0;
 
-    system.resetFromGlobal(DAT_011fe358);
+    system.resetFromGlobal(g_spADPass2x_1);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8223,7 +8229,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8233,28 +8239,28 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fdecc;
-    system->material44 = DAT_011fdba0;
+    system->material5c = g_spADPassShader_0;
+    system->material44 = g_spAD2xPixelShader_1;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fcfe0 = 0x480;
-    DAT_011fc400 = 0x1c;
-    DAT_011fac40 = 4;
+    g_uiAD2xPassFlags_1 = 0x480;
+    g_uiShadowAD2xPassFlags_1 = 0x1c;
+    g_uiADPassFlags_1 = 4;
 
-    system.resetFromGlobal(DAT_011fe368);
+    system.resetFromGlobal(g_spADPass2x_2);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8271,7 +8277,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8281,28 +8287,28 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fded0;
-    system->material44 = DAT_011fdb9c;
+    system->material5c = g_spADPassShader_1;
+    system->material44 = g_spAD2xPixelShader_0;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fcff0 = 0xc80;
-    DAT_011fc410 = 0xc;
-    DAT_011fac50 = 0;
+    g_uiAD2xPassFlags_2 = 0xc80;
+    g_uiShadowAD2xPassFlags_5 = 0xc;
+    g_uiADPassFlags_2 = 0;
 
-    system.resetFromGlobal(DAT_011fe36c);
+    system.resetFromGlobal(g_spADPass2x_3);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8319,7 +8325,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8329,28 +8335,28 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fded0;
-    system->material44 = DAT_011fdba0;
+    system->material5c = g_spADPassShader_1;
+    system->material44 = g_spAD2xPixelShader_1;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fcff4 = 0xc80;
-    DAT_011fc414 = 0x1c;
-    DAT_011fac54 = 4;
+    g_uiAD2xPassFlags_3 = 0xc80;
+    g_uiShadowAD2xPassFlags_6 = 0x1c;
+    g_uiADPassFlags_3 = 4;
 
-    system.resetFromGlobal(DAT_011fe378);
+    system.resetFromGlobal(g_spADPass2x_4);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8367,7 +8373,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8377,29 +8383,29 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fded4;
-    system->material44 = DAT_011fdba4;
+    system->material5c = g_spADPassShader_2;
+    system->material44 = g_spAD2xPixelShader_2;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fd000 = 0x4f0;
-    DAT_011fc420 = 0xc;
-    DAT_011fb840 = 0x60;
-    DAT_011fac60 = 0;
+    g_uiAD2xPassFlags_4 = 0x4f0;
+    g_uiShadowAD2xPassFlags_9 = 0xc;
+    g_uiADPassFlags_0_011fb840 = 0x60;
+    g_uiADPassFlags_4 = 0;
 
-    system.resetFromGlobal(DAT_011fe37c);
+    system.resetFromGlobal(g_spADPass2x_5);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8416,7 +8422,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8426,29 +8432,29 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fded4;
-    system->material44 = DAT_011fdba8;
+    system->material5c = g_spADPassShader_2;
+    system->material44 = g_spAD2xPixelShader_3;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fd004 = 0x4f0;
-    DAT_011fc424 = 0x1c;
-    DAT_011fb844 = 0x60;
-    DAT_011fac64 = 4;
+    g_uiAD2xPassFlags_5 = 0x4f0;
+    g_uiShadowAD2xPassFlags_10 = 0x1c;
+    g_uiADPassFlags_1_011fb844 = 0x60;
+    g_uiADPassFlags_5 = 4;
 
-    system.resetFromGlobal(DAT_011fe38c);
+    system.resetFromGlobal(g_spADPass2x_6);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8465,7 +8471,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8475,29 +8481,29 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fded8;
-    system->material44 = DAT_011fdba4;
+    system->material5c = g_spADPassShader_3;
+    system->material44 = g_spAD2xPixelShader_2;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fd014 = 0xcf0;
-    DAT_011fc424 = 0xc;
-    DAT_011fb844 = 0x60;
-    DAT_011fac64 = 0;
+    g_uiAD2xPassFlags_6 = 0xcf0;
+    g_uiShadowAD2xPassFlags_10 = 0xc;
+    g_uiADPassFlags_1_011fb844 = 0x60;
+    g_uiADPassFlags_5 = 0;
 
-    system.resetFromGlobal(DAT_011fe390);
+    system.resetFromGlobal(g_spADPass2x_7);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8514,7 +8520,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8524,29 +8530,29 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fded8;
-    system->material44 = DAT_011fdba8;
+    system->material5c = g_spADPassShader_3;
+    system->material44 = g_spAD2xPixelShader_3;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fd018 = 0xcf0;
-    DAT_011fc438 = 0x1c;
-    DAT_011fb858 = 0x60;
-    DAT_011fac78 = 4;
+    g_uiAD2xPassFlags_7 = 0xcf0;
+    g_uiShadowAD2xPassFlags_15 = 0x1c;
+    g_uiADPassFlags_6_011fb858 = 0x60;
+    g_uiADPassFlags_6 = 4;
 
-    system.resetFromGlobal(DAT_011fe39c);
+    system.resetFromGlobal(g_spADPass2x_8);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8563,7 +8569,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8573,28 +8579,28 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fdedc;
-    system->material44 = DAT_011fdbac;
+    system->material5c = g_spADPassShader_4;
+    system->material44 = g_spShadowLightPixelShader_0;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fd024 = 0x480;
-    DAT_011fc444 = 0xc;
-    DAT_011fac84 = 0;
+    g_uiAD2xPassFlags_8 = 0x480;
+    g_uiShadowAD2xPassFlags_18 = 0xc;
+    g_uiADPassFlags_7 = 0;
 
-    system.resetFromGlobal(DAT_011fe3a0);
+    system.resetFromGlobal(g_spADPass2x_9);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8611,7 +8617,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8621,28 +8627,28 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fdedc;
-    system->material44 = DAT_011fdbb0;
+    system->material5c = g_spADPassShader_4;
+    system->material44 = g_spShadowLightPixelShader_1;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fd028 = 0x480;
-    DAT_011fc448 = 0x1c;
-    DAT_011fac88 = 4;
+    g_uiAD2xPassFlags_9 = 0x480;
+    g_uiShadowAD2xPassFlags_19 = 0x1c;
+    g_uiADPassFlags_8 = 4;
 
-    system.resetFromGlobal(DAT_011fe3b0);
+    system.resetFromGlobal(g_spADPass2x_10);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8659,7 +8665,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8669,28 +8675,28 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fdee0;
-    system->material44 = DAT_011fdbac;
+    system->material5c = g_spADPassShader_5;
+    system->material44 = g_spShadowLightPixelShader_0;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fd038 = 0xc80;
-    DAT_011fc458 = 0xc;
-    DAT_011fac98 = 0;
+    g_uiAD2xPassFlags_10 = 0xc80;
+    g_uiShadowAD2xPassFlags_23 = 0xc;
+    g_uiADPassFlags_9 = 0;
 
-    system.resetFromGlobal(DAT_011fe3b4);
+    system.resetFromGlobal(g_spADPass2x_11);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8707,7 +8713,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8717,28 +8723,28 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fdee0;
-    system->material44 = DAT_011fdbb0;
+    system->material5c = g_spADPassShader_5;
+    system->material44 = g_spShadowLightPixelShader_1;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fd03c = 0xc80;
-    DAT_011fc45c = 0x1c;
-    DAT_011fac9c = 4;
+    g_uiAD2xPassFlags_11 = 0xc80;
+    g_uiShadowAD2xPassFlags_24 = 0x1c;
+    g_uiADPassFlags_10 = 4;
 
-    system.resetFromGlobal(DAT_011fe3c0);
+    system.resetFromGlobal(g_spADPass2x_12);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8755,7 +8761,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8765,29 +8771,29 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fdee4;
-    system->material44 = DAT_011fdbb4;
+    system->material5c = g_spADPassShader_6;
+    system->material44 = g_spShadowLightPixelShader_2;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fd048 = 0x4f0;
-    DAT_011fc468 = 0xc;
-    DAT_011fb888 = 0x60;
-    DAT_011faca8 = 0;
+    g_uiAD2xPassFlags_12 = 0x4f0;
+    g_uiShadowAD2xPassFlags_27 = 0xc;
+    g_uiADPassFlags_18 = 0x60;
+    g_uiADPassFlags_11 = 0;
 
-    system.resetFromGlobal(DAT_011fe3c4);
+    system.resetFromGlobal(g_spADPass2x_13);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8804,7 +8810,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8814,29 +8820,29 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fdee4;
-    system->material44 = DAT_011fdbb8;
+    system->material5c = g_spADPassShader_6;
+    system->material44 = g_spShadowLightPixelShader_3;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fd04c = 0x4f0;
-    DAT_011fc46c = 0x1c;
-    DAT_011fb88c = 0x60;
-    DAT_011facac = 4;
+    g_uiAD2xPassFlags_13 = 0x4f0;
+    g_uiShadowAD2xPassFlags_28 = 0x1c;
+    g_uiADPassFlags_19 = 0x60;
+    g_uiADPassFlags_12 = 4;
 
-    system.resetFromGlobal(DAT_011fe3d4);
+    system.resetFromGlobal(g_spADPass2x_14);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8853,7 +8859,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8863,29 +8869,29 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fdee8;
-    system->material44 = DAT_011fdbb4;
+    system->material5c = g_spADPassShader_7;
+    system->material44 = g_spShadowLightPixelShader_2;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fd05c = 0xcf0;
-    DAT_011fc47c = 0xc;
-    DAT_011fb89c = 0x60;
-    DAT_011facbc = 0;
+    g_uiAD2xPassFlags_14 = 0xcf0;
+    g_uiShadowAD2xPassFlags_32 = 0xc;
+    g_uiADPassFlags_23 = 0x60;
+    g_uiADPassFlags_13 = 0;
 
-    system.resetFromGlobal(DAT_011fe3d8);
+    system.resetFromGlobal(g_spADPass2x_15);
     if (system->GetVersion() < 7)
     {
         AssignStageFromPool(&temporary);
@@ -8902,7 +8908,7 @@ void ShadowLightShader_PresetADPasses_2x()
         system->NiD3DPass_SetStage(3, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
         ConfigureBeamStage(temporary.ptr, 4, 3, 0, 1);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         system->NiD3DPass_SetStage(4, (unsigned int)temporary.ptr);
         AssignStageFromPool(&temporary);
@@ -8912,53 +8918,53 @@ void ShadowLightShader_PresetADPasses_2x()
         ConfigureBeamStage(temporary.ptr, 6, 3, 0, 1);
         system->NiD3DPass_SetStage(6, (unsigned int)temporary.ptr);
     }
-    system->material5c = DAT_011fdee8;
-    system->material44 = DAT_011fdbb8;
+    system->material5c = g_spADPassShader_7;
+    system->material44 = g_spShadowLightPixelShader_3;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(27, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(15, 0, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(7, 1, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(23, 4, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(14, 1, 1);
-    DAT_011fd060 = 0xcf0;
-    DAT_011fc480 = 0x1c;
-    DAT_011fb8a0 = 0x60;
-    DAT_011facc0 = 4;
+    g_uiAD2xPassFlags_15 = 0xcf0;
+    g_uiShadowAD2xPassFlags_33 = 0x1c;
+    g_uiADPassFlags_24 = 0x60;
+    g_uiADPassFlags_14 = 4;
 }
 
-extern GraphicsSystem* DAT_011fe4c0;
-extern GraphicsSystem* DAT_011fe4cc;
-extern GraphicsSystem* DAT_011fe4f0;
-extern GraphicsSystem* DAT_011fe4fc;
-extern GraphicsResource* DAT_011fdeec;
-extern GraphicsResource* DAT_011fdef0;
-extern GraphicsResource* DAT_011fdef4;
-extern GraphicsResource* DAT_011fdef8;
-extern GraphicsResource* DAT_011fdbbc;
-extern GraphicsResource* DAT_011fdbc0;
-extern unsigned int DAT_011f9534;
-extern unsigned int DAT_011fd148, DAT_011fc568;
-extern unsigned int DAT_011fd154, DAT_011fc574;
-extern unsigned int DAT_011fd178, DAT_011fc598;
-extern unsigned int DAT_011fd184, DAT_011fc5a4;
+extern GraphicsSystem* g_spDiffusePass2x_0;
+extern GraphicsSystem* g_spDiffusePass2x_1;
+extern GraphicsSystem* g_spDiffusePass2x_2;
+extern GraphicsSystem* g_spDiffusePass2x_3;
+extern GraphicsResource* g_spDiffusePassShader_0;
+extern GraphicsResource* g_spDiffusePassShader_1;
+extern GraphicsResource* g_spDiffusePassShader_2;
+extern GraphicsResource* g_spDiffusePassShader_3;
+extern GraphicsResource* g_spDiffuse2xPixelShader_0;
+extern GraphicsResource* g_spDiffuse2xPixelShader_1;
+extern unsigned int g_spAttenuationTexture;
+extern unsigned int g_uiDiffuse2xPassFlags_0, g_uiShadowDiffuse2xPassFlags_0;
+extern unsigned int g_uiDiffuse2xPassFlags_1, g_uiShadowDiffuse2xPassFlags_3;
+extern unsigned int g_uiDiffuse2xPassFlags_2, g_uiShadowDiffuse2xPassFlags_12;
+extern unsigned int g_uiDiffuse2xPassFlags_3, g_uiShadowDiffuse2xPassFlags_15;
 // @fnv 0x00bf8f70
-// src: COMMUNITY 0x00bf8f70
+// src: XBOX_RETAIL_PDB 0x00bf8f70
 // pdb: ShadowLightShader::PresetDiffusePtPasses_2x | ShadowLightShader_Preset_2x.obj | retail, object-file gap fill, high
 // pdb locals: sppass, spstage
-void FUN_00b78980_shell::ShadowLightShader_PresetDiffusePasses_2x()
+void ReloadShaders_Class::ShadowLightShader_PresetDiffusePasses_2x()
 {
     ScopedSystem system;
     ScopedTemporary temporary;
-    system.resetFromGlobal(DAT_011fe4c0);
+    system.resetFromGlobal(g_spDiffusePass2x_0);
     if (system->GetVersion() < 4)
     {
         AssignStageFromPool(&temporary);
@@ -8971,22 +8977,22 @@ void FUN_00b78980_shell::ShadowLightShader_PresetDiffusePasses_2x()
         ConfigureBeamStage(temporary.ptr, 2, 1, 2, 1);
         system->NiD3DPass_SetStage(2, reinterpret_cast<unsigned int>(temporary.ptr));
         AssignStageFromPool(&temporary);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         ConfigureBeamStage(temporary.ptr, 3, 3, 0, 1);
         system->NiD3DPass_SetStage(3, reinterpret_cast<unsigned int>(temporary.ptr));
     }
-    system->material5c = DAT_011fdeec;
-    system->material44 = DAT_011fdbbc;
+    system->material5c = g_spDiffusePassShader_0;
+    system->material44 = g_spDiffuse2xPixelShader_0;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(19, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(20, 2, 1);
-    DAT_011fd148 = 128;
-    DAT_011fc568 = 8;
-    system.resetFromGlobal(DAT_011fe4cc);
+    g_uiDiffuse2xPassFlags_0 = 128;
+    g_uiShadowDiffuse2xPassFlags_0 = 8;
+    system.resetFromGlobal(g_spDiffusePass2x_1);
     if (system->GetVersion() < 4)
     {
         AssignStageFromPool(&temporary);
@@ -8999,22 +9005,22 @@ void FUN_00b78980_shell::ShadowLightShader_PresetDiffusePasses_2x()
         ConfigureBeamStage(temporary.ptr, 2, 1, 2, 1);
         system->NiD3DPass_SetStage(2, reinterpret_cast<unsigned int>(temporary.ptr));
         AssignStageFromPool(&temporary);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         ConfigureBeamStage(temporary.ptr, 3, 3, 0, 1);
         system->NiD3DPass_SetStage(3, reinterpret_cast<unsigned int>(temporary.ptr));
     }
-    system->material5c = DAT_011fdef0;
-    system->material44 = DAT_011fdbbc;
+    system->material5c = g_spDiffusePassShader_1;
+    system->material44 = g_spDiffuse2xPixelShader_0;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(19, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(20, 2, 1);
-    DAT_011fd154 = 2176;
-    DAT_011fc574 = 8;
-    system.resetFromGlobal(DAT_011fe4f0);
+    g_uiDiffuse2xPassFlags_1 = 2176;
+    g_uiShadowDiffuse2xPassFlags_3 = 8;
+    system.resetFromGlobal(g_spDiffusePass2x_2);
     if (system->GetVersion() < 4)
     {
         AssignStageFromPool(&temporary);
@@ -9027,22 +9033,22 @@ void FUN_00b78980_shell::ShadowLightShader_PresetDiffusePasses_2x()
         ConfigureBeamStage(temporary.ptr, 2, 1, 2, 1);
         system->NiD3DPass_SetStage(2, reinterpret_cast<unsigned int>(temporary.ptr));
         AssignStageFromPool(&temporary);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         temporary.ptr->unk0c = 1;
         ConfigureBeamStage(temporary.ptr, 3, 3, 0, 1);
         system->NiD3DPass_SetStage(3, reinterpret_cast<unsigned int>(temporary.ptr));
     }
-    system->material5c = DAT_011fdef4;
-    system->material44 = DAT_011fdbc0;
+    system->material5c = g_spDiffusePassShader_2;
+    system->material44 = g_spDiffuse2xPixelShader_1;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(19, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(20, 2, 1);
-    DAT_011fd178 = 128;
-    DAT_011fc598 = 8;
-    system.resetFromGlobal(DAT_011fe4fc);
+    g_uiDiffuse2xPassFlags_2 = 128;
+    g_uiShadowDiffuse2xPassFlags_12 = 8;
+    system.resetFromGlobal(g_spDiffusePass2x_3);
     if (system->GetVersion() < 4)
     {
         AssignStageFromPool(&temporary);
@@ -9055,23 +9061,23 @@ void FUN_00b78980_shell::ShadowLightShader_PresetDiffusePasses_2x()
         ConfigureBeamStage(temporary.ptr, 2, 1, 2, 1);
         system->NiD3DPass_SetStage(2, reinterpret_cast<unsigned int>(temporary.ptr));
         AssignStageFromPool(&temporary);
-        temporary.ptr->unk08 = DAT_011f9534;
+        temporary.ptr->unk08 = g_spAttenuationTexture;
         ConfigureBeamStage(temporary.ptr, 3, 3, 0, 1);
         system->NiD3DPass_SetStage(3, reinterpret_cast<unsigned int>(temporary.ptr));
     }
-    system->material5c = DAT_011fdef8;
-    system->material44 = DAT_011fdbc0;
+    system->material5c = g_spDiffusePassShader_3;
+    system->material44 = g_spDiffuse2xPixelShader_1;
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(19, 2, 1);
     if (!system->manager30)
-        system->manager30 = FUN_00e7f5d0();
+        system->manager30 = GetFreeRenderStateGroup();
     system->manager30->SetNodeValue(20, 2, 1);
-    DAT_011fd184 = 2176;
-    DAT_011fc5a4 = 8;
+    g_uiDiffuse2xPassFlags_3 = 2176;
+    g_uiShadowDiffuse2xPassFlags_15 = 8;
 }
 
-namespace fnv_00bf96b0 {
+namespace fnv_PresetSpecularPasses_2x {
 struct RefObject
 {
     virtual void slot0();
@@ -9100,7 +9106,7 @@ struct RenderStateBlock
 {
     void SetNodeValue(unsigned int, unsigned int, bool);
 };
-RenderStateBlock* FUN_00e7f5d0();
+RenderStateBlock* GetFreeRenderStateGroup();
 struct ShaderStage
 {
     unsigned int unk00;
@@ -9149,7 +9155,7 @@ struct ShaderStagePointer
 };
 void AssignStageFromPool(ShaderStagePointer*);
 void ConfigureBeamStage(ShaderStage*, unsigned int, unsigned int, unsigned int, bool);
-extern unsigned int DAT_011f9534;
+extern unsigned int g_spAttenuationTexture;
 struct ShaderPass
 {
     unsigned int unk00;
@@ -9182,14 +9188,14 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00e80190();
+    void ReturnPassToPool();
     void NiD3DPass_SetVertexShader(RefObject*);
     void NiD3DPass_SetPixelShader(RefObject*);
     void NiD3DPass_SetStage(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* GetState()
     {
         if (!state)
-            state = FUN_00e7f5d0();
+            state = GetFreeRenderStateGroup();
         return state;
     }
 };
@@ -9201,14 +9207,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00e80190();
+            object->ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00e80190();
+                object->ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -9219,97 +9225,97 @@ struct ShaderPassPointer
         return object;
     }
 };
-extern ShaderPass* DAT_011fe560;
-extern RefObject* DAT_011fdefc;
-extern RefObject* DAT_011fdbc4;
-extern unsigned int DAT_011fd1e8;
-extern unsigned int DAT_011fc608;
-extern ShaderPass* DAT_011fe564;
-extern RefObject* DAT_011fdbc8;
-extern unsigned int DAT_011fd1ec;
-extern unsigned int DAT_011fc60c;
-extern ShaderPass* DAT_011fe56c;
-extern RefObject* DAT_011fdf00;
-extern unsigned int DAT_011fd1f4;
-extern unsigned int DAT_011fc614;
-extern ShaderPass* DAT_011fe570;
-extern unsigned int DAT_011fd1f8;
-extern unsigned int DAT_011fc618;
-extern ShaderPass* DAT_011fe578;
-extern RefObject* DAT_011fdf04;
-extern RefObject* DAT_011fdbcc;
-extern unsigned int DAT_011fd200;
-extern unsigned int DAT_011fc620;
-extern unsigned int DAT_011fba40;
-extern ShaderPass* DAT_011fe57c;
-extern RefObject* DAT_011fdbd0;
-extern unsigned int DAT_011fd204;
-extern unsigned int DAT_011fc624;
-extern ShaderPass* DAT_011fe584;
-extern RefObject* DAT_011fdf08;
-extern unsigned int DAT_011fd20c;
-extern unsigned int DAT_011fc62c;
-extern unsigned int DAT_011fba4c;
-extern ShaderPass* DAT_011fe588;
-extern unsigned int DAT_011fd210;
-extern unsigned int DAT_011fc630;
-extern ShaderPass* DAT_011fe590;
-extern RefObject* DAT_011fdf0c;
-extern RefObject* DAT_011fdbd4;
-extern unsigned int DAT_011fd218;
-extern unsigned int DAT_011fc638;
-extern ShaderPass* DAT_011fe594;
-extern RefObject* DAT_011fdbd8;
-extern unsigned int DAT_011fd21c;
-extern unsigned int DAT_011fc63c;
-extern ShaderPass* DAT_011fe59c;
-extern RefObject* DAT_011fdf10;
-extern unsigned int DAT_011fd224;
-extern unsigned int DAT_011fc644;
-extern ShaderPass* DAT_011fe5a0;
-extern unsigned int DAT_011fd228;
-extern unsigned int DAT_011fc648;
-extern ShaderPass* DAT_011fe5a8;
-extern RefObject* DAT_011fdf14;
-extern RefObject* DAT_011fdbdc;
-extern unsigned int DAT_011fd230;
-extern unsigned int DAT_011fc650;
-extern ShaderPass* DAT_011fe5ac;
-extern RefObject* DAT_011fdbe0;
-extern unsigned int DAT_011fd234;
-extern unsigned int DAT_011fc654;
-extern ShaderPass* DAT_011fe5b4;
-extern RefObject* DAT_011fdf18;
-extern unsigned int DAT_011fd23c;
-extern unsigned int DAT_011fc65c;
-extern ShaderPass* DAT_011fe5b8;
-extern unsigned int DAT_011fd240;
-extern unsigned int DAT_011fc660;
-extern ShaderPass* DAT_011fe5c0;
-extern RefObject* DAT_011fdf1c;
-extern RefObject* DAT_011fdbe4;
-extern unsigned int DAT_011fd248;
-extern unsigned int DAT_011fc668;
-extern ShaderPass* DAT_011fe5c4;
-extern RefObject* DAT_011fdbe8;
-extern unsigned int DAT_011fd24c;
-extern unsigned int DAT_011fc66c;
-extern ShaderPass* DAT_011fe5cc;
-extern RefObject* DAT_011fdf20;
-extern unsigned int DAT_011fd254;
-extern unsigned int DAT_011fc674;
-extern ShaderPass* DAT_011fe5d0;
-extern unsigned int DAT_011fd258;
-extern unsigned int DAT_011fc678;
+extern ShaderPass* g_spSpecularPass2x_0;
+extern RefObject* g_spSpecularVertexShader_0;
+extern RefObject* g_spSpecular2xPixelShader_0;
+extern unsigned int g_uiSpecular2xPassFlags_0;
+extern unsigned int g_uiShadowSpecular2xPassFlags_0;
+extern ShaderPass* g_spSpecularPass2x_1;
+extern RefObject* g_spSpecular2xPixelShader_1;
+extern unsigned int g_uiSpecular2xPassFlags_1;
+extern unsigned int g_uiShadowSpecular2xPassFlags_1;
+extern ShaderPass* g_spSpecularPass2x_2;
+extern RefObject* g_spSpecularVertexShader_1;
+extern unsigned int g_uiSpecular2xPassFlags_2;
+extern unsigned int g_uiShadowSpecular2xPassFlags_3;
+extern ShaderPass* g_spSpecularPass2x_3;
+extern unsigned int g_uiSpecular2xPassFlags_3;
+extern unsigned int g_uiShadowSpecular2xPassFlags_4;
+extern ShaderPass* g_spSpecularPass2x_4;
+extern RefObject* g_spSpecularVertexShader_2;
+extern RefObject* g_spSpecular2xPixelShader_2;
+extern unsigned int g_uiSpecular2xPassFlags_4;
+extern unsigned int g_uiShadowSpecular2xPassFlags_6;
+extern unsigned int g_uiSpecularPassFlags_0;
+extern ShaderPass* g_spSpecularPass2x_5;
+extern RefObject* g_spSpecular2xPixelShader_3;
+extern unsigned int g_uiSpecular2xPassFlags_5;
+extern unsigned int g_uiShadowSpecular2xPassFlags_7;
+extern ShaderPass* g_spSpecularPass2x_6;
+extern RefObject* g_spSpecularVertexShader_3;
+extern unsigned int g_uiSpecular2xPassFlags_6;
+extern unsigned int g_uiShadowSpecular2xPassFlags_9;
+extern unsigned int g_uiSpecularPassFlags_3;
+extern ShaderPass* g_spSpecularPass2x_7;
+extern unsigned int g_uiSpecular2xPassFlags_7;
+extern unsigned int g_uiShadowSpecular2xPassFlags_10;
+extern ShaderPass* g_spSpecularPass2x_8;
+extern RefObject* g_spSpecularVertexShader_4;
+extern RefObject* g_spSpecular2xPixelShader_4;
+extern unsigned int g_uiSpecular2xPassFlags_8;
+extern unsigned int g_uiShadowSpecular2xPassFlags_12;
+extern ShaderPass* g_spSpecularPass2x_9;
+extern RefObject* g_spSpecular2xPixelShader_5;
+extern unsigned int g_uiSpecular2xPassFlags_9;
+extern unsigned int g_uiShadowSpecular2xPassFlags_13;
+extern ShaderPass* g_spSpecularPass2x_10;
+extern RefObject* g_spSpecularVertexShader_5;
+extern unsigned int g_uiSpecular2xPassFlags_10;
+extern unsigned int g_uiShadowSpecular2xPassFlags_15;
+extern ShaderPass* g_spSpecularPass2x_11;
+extern unsigned int g_uiSpecular2xPassFlags_11;
+extern unsigned int g_uiShadowSpecular2xPassFlags_16;
+extern ShaderPass* g_spSpecularPass2x_12;
+extern RefObject* g_spSpecularVertexShader_6;
+extern RefObject* g_spSpecular2xPixelShader_6;
+extern unsigned int g_uiSpecular2xPassFlags_12;
+extern unsigned int g_uiShadowSpecular2xPassFlags_18;
+extern ShaderPass* g_spSpecularPass2x_13;
+extern RefObject* g_spShadowLightPixelShader_4;
+extern unsigned int g_uiSpecular2xPassFlags_13;
+extern unsigned int g_uiShadowSpecular2xPassFlags_19;
+extern ShaderPass* g_spSpecularPass2x_14;
+extern RefObject* g_spSpecularVertexShader_7;
+extern unsigned int g_uiSpecular2xPassFlags_14;
+extern unsigned int g_uiPresetPassFlags40_0;
+extern ShaderPass* g_spSpecularPass2x_15;
+extern unsigned int g_uiSpecular2xPassFlags_15;
+extern unsigned int g_uiPresetPassFlags40_1;
+extern ShaderPass* g_spSpecularPass2x_16;
+extern RefObject* g_spSpecularVertexShader_8;
+extern RefObject* g_spShadowLightPixelShader_5;
+extern unsigned int g_uiSpecular2xPassFlags_16;
+extern unsigned int g_uiPresetPassFlags40_2;
+extern ShaderPass* g_spSpecularPass2x_17;
+extern RefObject* g_spShadowLightPixelShader_6;
+extern unsigned int g_uiSpecular2xPassFlags_17;
+extern unsigned int g_uiPresetPassFlags40_3;
+extern ShaderPass* g_spSpecularPass2x_18;
+extern RefObject* g_spSpecularVertexShader_9;
+extern unsigned int g_uiSpecular2xPassFlags_18;
+extern unsigned int g_uiPresetPassFlags40_4;
+extern ShaderPass* g_spSpecularPass2x_19;
+extern unsigned int g_uiSpecular2xPassFlags_19;
+extern unsigned int g_uiPresetPassFlags40_5;
 // @fnv 0x00bf96b0
-// src: COMMUNITY 0x00bf96b0
+// src: XBOX_RETAIL_PDB 0x00bf96b0
 // pdb: ShadowLightShader::PresetSpecularPasses_2x | ShadowLightShader_Preset_2x.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void ShadowLightShader_PresetSpecularPasses_2x()
 {
     ShaderPassPointer pass;
     ShaderStagePointer stage;
-    pass = DAT_011fe560;
+    pass = g_spSpecularPass2x_0;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9322,7 +9328,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9333,13 +9339,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 3, 0, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdefc;
-    pass->pixelShader = DAT_011fdbc4;
+    pass->vertexShader = g_spSpecularVertexShader_0;
+    pass->pixelShader = g_spSpecular2xPixelShader_0;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd1e8 = 0x480;
-    DAT_011fc608 = 0x28;
-    pass = DAT_011fe564;
+    g_uiSpecular2xPassFlags_0 = 0x480;
+    g_uiShadowSpecular2xPassFlags_0 = 0x28;
+    pass = g_spSpecularPass2x_1;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9352,7 +9358,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9363,13 +9369,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 3, 0, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdefc;
-    pass->pixelShader = DAT_011fdbc8;
+    pass->vertexShader = g_spSpecularVertexShader_0;
+    pass->pixelShader = g_spSpecular2xPixelShader_1;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd1ec = 0x480;
-    DAT_011fc60c = 0x28;
-    pass = DAT_011fe56c;
+    g_uiSpecular2xPassFlags_1 = 0x480;
+    g_uiShadowSpecular2xPassFlags_1 = 0x28;
+    pass = g_spSpecularPass2x_2;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9382,7 +9388,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9393,13 +9399,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 3, 0, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf00;
-    pass->pixelShader = DAT_011fdbc4;
+    pass->vertexShader = g_spSpecularVertexShader_1;
+    pass->pixelShader = g_spSpecular2xPixelShader_0;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd1f4 = 0xc80;
-    DAT_011fc614 = 0x28;
-    pass = DAT_011fe570;
+    g_uiSpecular2xPassFlags_2 = 0xc80;
+    g_uiShadowSpecular2xPassFlags_3 = 0x28;
+    pass = g_spSpecularPass2x_3;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9412,7 +9418,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9423,13 +9429,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 3, 0, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf00;
-    pass->pixelShader = DAT_011fdbc8;
+    pass->vertexShader = g_spSpecularVertexShader_1;
+    pass->pixelShader = g_spSpecular2xPixelShader_1;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd1f8 = 0xc80;
-    DAT_011fc618 = 0x28;
-    pass = DAT_011fe578;
+    g_uiSpecular2xPassFlags_3 = 0xc80;
+    g_uiShadowSpecular2xPassFlags_4 = 0x28;
+    pass = g_spSpecularPass2x_4;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9442,7 +9448,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9453,14 +9459,14 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 3, 0, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf04;
-    pass->pixelShader = DAT_011fdbcc;
+    pass->vertexShader = g_spSpecularVertexShader_2;
+    pass->pixelShader = g_spSpecular2xPixelShader_2;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd200 = 0x4f0;
-    DAT_011fc620 = 0x28;
-    DAT_011fba40 = 0x60;
-    pass = DAT_011fe57c;
+    g_uiSpecular2xPassFlags_4 = 0x4f0;
+    g_uiShadowSpecular2xPassFlags_6 = 0x28;
+    g_uiSpecularPassFlags_0 = 0x60;
+    pass = g_spSpecularPass2x_5;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9473,7 +9479,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9484,14 +9490,14 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 3, 0, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf04;
-    pass->pixelShader = DAT_011fdbd0;
+    pass->vertexShader = g_spSpecularVertexShader_2;
+    pass->pixelShader = g_spSpecular2xPixelShader_3;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd204 = 0x4f0;
-    DAT_011fc624 = 0x28;
-    DAT_011fba40 = 0x60;
-    pass = DAT_011fe584;
+    g_uiSpecular2xPassFlags_5 = 0x4f0;
+    g_uiShadowSpecular2xPassFlags_7 = 0x28;
+    g_uiSpecularPassFlags_0 = 0x60;
+    pass = g_spSpecularPass2x_6;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9504,7 +9510,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9515,14 +9521,14 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 3, 0, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf08;
-    pass->pixelShader = DAT_011fdbcc;
+    pass->vertexShader = g_spSpecularVertexShader_3;
+    pass->pixelShader = g_spSpecular2xPixelShader_2;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd20c = 0xcf0;
-    DAT_011fc62c = 0x28;
-    DAT_011fba4c = 0x60;
-    pass = DAT_011fe588;
+    g_uiSpecular2xPassFlags_6 = 0xcf0;
+    g_uiShadowSpecular2xPassFlags_9 = 0x28;
+    g_uiSpecularPassFlags_3 = 0x60;
+    pass = g_spSpecularPass2x_7;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9535,7 +9541,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9546,14 +9552,14 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 3, 0, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf08;
-    pass->pixelShader = DAT_011fdbd0;
+    pass->vertexShader = g_spSpecularVertexShader_3;
+    pass->pixelShader = g_spSpecular2xPixelShader_3;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd210 = 0xcf0;
-    DAT_011fc630 = 0x28;
-    DAT_011fba4c = 0x60;
-    pass = DAT_011fe590;
+    g_uiSpecular2xPassFlags_7 = 0xcf0;
+    g_uiShadowSpecular2xPassFlags_10 = 0x28;
+    g_uiSpecularPassFlags_3 = 0x60;
+    pass = g_spSpecularPass2x_8;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9566,7 +9572,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9577,13 +9583,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 1, 2, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf0c;
-    pass->pixelShader = DAT_011fdbd4;
+    pass->vertexShader = g_spSpecularVertexShader_4;
+    pass->pixelShader = g_spSpecular2xPixelShader_4;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd218 = 0x480;
-    DAT_011fc638 = 0x28;
-    pass = DAT_011fe594;
+    g_uiSpecular2xPassFlags_8 = 0x480;
+    g_uiShadowSpecular2xPassFlags_12 = 0x28;
+    pass = g_spSpecularPass2x_9;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9596,7 +9602,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9607,13 +9613,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 1, 2, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf0c;
-    pass->pixelShader = DAT_011fdbd8;
+    pass->vertexShader = g_spSpecularVertexShader_4;
+    pass->pixelShader = g_spSpecular2xPixelShader_5;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd21c = 0x480;
-    DAT_011fc63c = 0x28;
-    pass = DAT_011fe59c;
+    g_uiSpecular2xPassFlags_9 = 0x480;
+    g_uiShadowSpecular2xPassFlags_13 = 0x28;
+    pass = g_spSpecularPass2x_10;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9626,7 +9632,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9637,13 +9643,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 1, 2, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf10;
-    pass->pixelShader = DAT_011fdbd4;
+    pass->vertexShader = g_spSpecularVertexShader_5;
+    pass->pixelShader = g_spSpecular2xPixelShader_4;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd224 = 0xc80;
-    DAT_011fc644 = 0x28;
-    pass = DAT_011fe5a0;
+    g_uiSpecular2xPassFlags_10 = 0xc80;
+    g_uiShadowSpecular2xPassFlags_15 = 0x28;
+    pass = g_spSpecularPass2x_11;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9656,7 +9662,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9667,13 +9673,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 1, 2, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf10;
-    pass->pixelShader = DAT_011fdbd8;
+    pass->vertexShader = g_spSpecularVertexShader_5;
+    pass->pixelShader = g_spSpecular2xPixelShader_5;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd228 = 0xc80;
-    DAT_011fc648 = 0x28;
-    pass = DAT_011fe5a8;
+    g_uiSpecular2xPassFlags_11 = 0xc80;
+    g_uiShadowSpecular2xPassFlags_16 = 0x28;
+    pass = g_spSpecularPass2x_12;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9686,7 +9692,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9697,13 +9703,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 1, 2, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf14;
-    pass->pixelShader = DAT_011fdbdc;
+    pass->vertexShader = g_spSpecularVertexShader_6;
+    pass->pixelShader = g_spSpecular2xPixelShader_6;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd230 = 0x480;
-    DAT_011fc650 = 0x28;
-    pass = DAT_011fe5ac;
+    g_uiSpecular2xPassFlags_12 = 0x480;
+    g_uiShadowSpecular2xPassFlags_18 = 0x28;
+    pass = g_spSpecularPass2x_13;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9716,7 +9722,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9727,13 +9733,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 1, 2, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf14;
-    pass->pixelShader = DAT_011fdbe0;
+    pass->vertexShader = g_spSpecularVertexShader_6;
+    pass->pixelShader = g_spShadowLightPixelShader_4;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd234 = 0x480;
-    DAT_011fc654 = 0x28;
-    pass = DAT_011fe5b4;
+    g_uiSpecular2xPassFlags_13 = 0x480;
+    g_uiShadowSpecular2xPassFlags_19 = 0x28;
+    pass = g_spSpecularPass2x_14;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9746,7 +9752,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9757,13 +9763,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 1, 2, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf18;
-    pass->pixelShader = DAT_011fdbdc;
+    pass->vertexShader = g_spSpecularVertexShader_7;
+    pass->pixelShader = g_spSpecular2xPixelShader_6;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd23c = 0xc80;
-    DAT_011fc65c = 0x28;
-    pass = DAT_011fe5b8;
+    g_uiSpecular2xPassFlags_14 = 0xc80;
+    g_uiPresetPassFlags40_0 = 0x28;
+    pass = g_spSpecularPass2x_15;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9776,7 +9782,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9787,13 +9793,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 1, 2, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf18;
-    pass->pixelShader = DAT_011fdbe0;
+    pass->vertexShader = g_spSpecularVertexShader_7;
+    pass->pixelShader = g_spShadowLightPixelShader_4;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd240 = 0xc80;
-    DAT_011fc660 = 0x28;
-    pass = DAT_011fe5c0;
+    g_uiSpecular2xPassFlags_15 = 0xc80;
+    g_uiPresetPassFlags40_1 = 0x28;
+    pass = g_spSpecularPass2x_16;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9806,7 +9812,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9817,13 +9823,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 1, 2, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf1c;
-    pass->pixelShader = DAT_011fdbe4;
+    pass->vertexShader = g_spSpecularVertexShader_8;
+    pass->pixelShader = g_spShadowLightPixelShader_5;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd248 = 0x480;
-    DAT_011fc668 = 0x28;
-    pass = DAT_011fe5c4;
+    g_uiSpecular2xPassFlags_16 = 0x480;
+    g_uiPresetPassFlags40_2 = 0x28;
+    pass = g_spSpecularPass2x_17;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9836,7 +9842,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9847,13 +9853,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 1, 2, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf1c;
-    pass->pixelShader = DAT_011fdbe8;
+    pass->vertexShader = g_spSpecularVertexShader_8;
+    pass->pixelShader = g_spShadowLightPixelShader_6;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd24c = 0x480;
-    DAT_011fc66c = 0x28;
-    pass = DAT_011fe5cc;
+    g_uiSpecular2xPassFlags_17 = 0x480;
+    g_uiPresetPassFlags40_3 = 0x28;
+    pass = g_spSpecularPass2x_18;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9866,7 +9872,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9877,13 +9883,13 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 1, 2, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->vertexShader = DAT_011fdf20;
-    pass->pixelShader = DAT_011fdbe4;
+    pass->vertexShader = g_spSpecularVertexShader_9;
+    pass->pixelShader = g_spShadowLightPixelShader_5;
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd254 = 0xc80;
-    DAT_011fc674 = 0x28;
-    pass = DAT_011fe5d0;
+    g_uiSpecular2xPassFlags_18 = 0xc80;
+    g_uiPresetPassFlags40_4 = 0x28;
+    pass = g_spSpecularPass2x_19;
     if (pass->Count() < 6)
     {
         AssignStageFromPool(&stage);
@@ -9896,7 +9902,7 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 2, 1, 2, true);
         pass->NiD3DPass_SetStage(2, stage.object);
         AssignStageFromPool(&stage);
-        stage.object->texture = DAT_011f9534;
+        stage.object->texture = g_spAttenuationTexture;
         stage.object->unk0c = 1;
         ConfigureBeamStage(stage.object, 3, 3, 0, true);
         pass->NiD3DPass_SetStage(3, stage.object);
@@ -9907,16 +9913,16 @@ void ShadowLightShader_PresetSpecularPasses_2x()
         ConfigureBeamStage(stage.object, 5, 1, 2, true);
         pass->NiD3DPass_SetStage(5, stage.object);
     }
-    pass->NiD3DPass_SetVertexShader(DAT_011fdf20);
-    pass->NiD3DPass_SetPixelShader(DAT_011fdbe8);
+    pass->NiD3DPass_SetVertexShader(g_spSpecularVertexShader_9);
+    pass->NiD3DPass_SetPixelShader(g_spShadowLightPixelShader_6);
     pass->GetState()->SetNodeValue(19, 2, true);
     pass->GetState()->SetNodeValue(20, 2, true);
-    DAT_011fd258 = 0xc80;
-    DAT_011fc678 = 0x28;
+    g_uiSpecular2xPassFlags_19 = 0xc80;
+    g_uiPresetPassFlags40_5 = 0x28;
 }
-}  // namespace fnv_00bf96b0
+}  // namespace fnv_PresetSpecularPasses_2x
 
-namespace fnv_00be39e0 {
+namespace fnv_PresetAmbDiffTexPasses_1x {
 struct StageReturn
 {
     int unk00;
@@ -9964,7 +9970,7 @@ struct StageSub
 {
     void __thiscall SetNodeValue(int a, int b, int c);
 };
-void* __cdecl FUN_00e7f5d0();
+void* __cdecl GetFreeRenderStateGroup();
 struct RendVtbl
 {
     void* f0;
@@ -10023,7 +10029,7 @@ struct RendObj
                 InterlockedIncrement(&replacement->unk04);
         }
     }
-    void FUN_00e80190();
+    void ReturnPassToPool();
     __forceinline void IncRefCount()
     {
         ++refs;
@@ -10031,7 +10037,7 @@ struct RendObj
     __forceinline void DecRefCount()
     {
         if (--refs == 0)
-            FUN_00e80190();
+            ReturnPassToPool();
     }
     __forceinline unsigned int GetStageCount() const
     {
@@ -10040,7 +10046,7 @@ struct RendObj
     __forceinline void SetState(int state, int value, int enabled)
     {
         if (!f30)
-            f30 = (StageSub*)FUN_00e7f5d0();
+            f30 = (StageSub*)GetFreeRenderStateGroup();
         f30->SetNodeValue(state, value, enabled);
     }
 };
@@ -10048,7 +10054,7 @@ struct RendObj
 struct RendObj2
 {
     void __thiscall NiD3DPass_SetStage(void* a, void* b);
-    void __thiscall FUN_00e80190();
+    void __thiscall ReturnPassToPool();
     void __thiscall NiD3DPass_SetPixelShader(RendObj* pkPixelShader);
     void __thiscall NiD3DPass_SetVertexShader(RendObj* pkVertexShader);
 };
@@ -10059,203 +10065,204 @@ struct PassObj : RendObj
     {
         int& r = refs;
         if (--r == 0)
-            FUN_00e80190();
+            ReturnPassToPool();
     }
 };
 typedef NiPointer<PassObj> PassPtr;
 
-extern SPtr DAT_011fe188;
-extern SPtr DAT_011fe18c;
-extern RendObj* DAT_011fddb0;
-extern RendObj* DAT_011fda6c;
-extern int DAT_011fce10;
-extern int DAT_011fc230;
-extern SPtr DAT_011fe1f4;
-extern RendObj* DAT_011fddb8;
-extern RendObj* DAT_011fda7c;
-extern RendObj* DAT_011fddb4;
-extern RendObj* DAT_011fda70;
-extern int DAT_011fce14;
-extern int DAT_011fc234;
-extern int DAT_011fce7c;
-extern int DAT_011fc29c;
-extern int DAT_011fb6bc;
-extern SPtr DAT_011fe1f8;
-extern RendObj* DAT_011fddbc;
-extern RendObj* DAT_011fda80;
-extern int DAT_011fce80;
-extern int DAT_011fc2a0;
-extern int DAT_011fb6c0;
-extern SPtr DAT_011fe190;
-extern RendObj* DAT_011fda9c;
-extern int DAT_011fce18;
-extern int DAT_011fc238;
-extern int DAT_011faa78;
-extern SPtr DAT_011fe194;
-extern RendObj* DAT_011fdaac;
-extern int DAT_011fce1c;
-extern int DAT_011fc23c;
-extern int DAT_011faa7c;
-extern SPtr DAT_011fe1fc;
-extern RendObj* DAT_011fdaa0;
-extern int DAT_011fce84;
-extern int DAT_011fc2a4;
-extern int DAT_011fb6c4;
-extern SPtr DAT_011fe200;
-extern SPtr DAT_011fe198;
-extern SPtr DAT_011fe19c;
-extern SPtr DAT_011fe1a0;
-extern SPtr DAT_011fe1a4;
-extern RendObj* DAT_011fdaa4;
-extern int DAT_011fce2c;
-extern int DAT_011fc24c;
-extern int DAT_011faa8c;
-extern RendObj* DAT_011fda84;
-extern int DAT_011fce28;
-extern int DAT_011fc248;
-extern SPtr DAT_011fe204;
-extern RendObj* DAT_011fda78;
-extern int DAT_011fce8c;
-extern int DAT_011fc2ac;
-extern int DAT_011fb6cc;
-extern SPtr DAT_011fe208;
-extern RendObj* DAT_011fda88;
-extern int DAT_011fce90;
-extern int DAT_011fc2b0;
-extern int DAT_011fb6d0;
-extern RendObj* DAT_011fda74;
-extern int DAT_011fce24;
-extern int DAT_011fc244;
-extern RendObj* DAT_011fddc0;
-extern SPtr DAT_011fe1bc;
-extern int DAT_011fce44;
-extern int DAT_011fc264;
-extern int DAT_011faaa4;
-extern SPtr DAT_011fe224;
-extern SPtr DAT_011fe228;
-extern SPtr DAT_011fe1c4;
-extern RendObj* DAT_011fde3c;
-extern int DAT_011fce4c;
-extern int DAT_011fc26c;
-extern int DAT_011fceac;
-extern int DAT_011fc2cc;
-extern int DAT_011fb6ec;
-extern int DAT_011fab0c;
-extern SPtr DAT_011fe1b4;
-extern RendObj* DAT_011fde2c;
-extern int DAT_011fce3c;
-extern int DAT_011fc25c;
-extern SPtr DAT_011fe1b8;
-extern RendObj* DAT_011fde30;
-extern int DAT_011fce40;
-extern int DAT_011fc260;
-extern SPtr DAT_011fe21c;
-extern RendObj* DAT_011fde34;
-extern int DAT_011fcea4;
-extern int DAT_011fc2c4;
-extern int DAT_011fb6e4;
-extern SPtr DAT_011fe220;
-extern RendObj* DAT_011fde38;
-extern int DAT_011fcea8;
-extern int DAT_011fc2c8;
-extern int DAT_011fb6e8;
-extern SPtr DAT_011fe1a8;
-extern RendObj* DAT_011fdab4;
-extern int DAT_011fce30;
-extern int DAT_011fc250;
-extern int DAT_011faa90;
-extern SPtr DAT_011fe20c;
-extern RendObj* DAT_011fddc4;
-extern RendObj* DAT_011fda90;
-extern int DAT_011fce94;
-extern int DAT_011fc2b4;
-extern int DAT_011fb6d4;
-extern SPtr DAT_011fe1ac;
-extern RendObj* DAT_011fda94;
-extern int DAT_011fce34;
-extern int DAT_011fc254;
-extern PassPtr DAT_011fe1b0;
-extern PassPtr DAT_011fe218;
-extern RendObj* DAT_011fda8c;
-extern int DAT_011fce20;
-extern int DAT_011fc240;
-extern RendObj* DAT_011fdab0;
-extern int DAT_011fce88;
-extern int DAT_011fc2a8;
-extern int DAT_011fb6c8;
-extern ImpFn DAT_00fdf1c4_ptr;
-extern ImpFn DAT_00fdf1c0_ptr;
-extern SPtr DAT_11FE234;
-extern RendObj* DAT_11FDE40;
-extern RendObj* DAT_11FDA90;
-extern int DAT_11FCEBC;
-extern int DAT_11FC2DC;
-extern int DAT_11FB6FC;
-extern SPtr DAT_11FE1C8;
-extern RendObj* DAT_11FDE2C;
-extern RendObj* DAT_11FDA74;
-extern int DAT_11FCE50;
-extern int DAT_11FC270;
-extern SPtr DAT_11FE1CC;
-extern RendObj* DAT_11FDE30;
-extern RendObj* DAT_11FDA84;
-extern int DAT_11FCE54;
-extern int DAT_11FC274;
-extern SPtr DAT_11FE22C;
-extern RendObj* DAT_11FDE34;
-extern RendObj* DAT_11FDA78;
-extern int DAT_11FCEB4;
-extern int DAT_11FC2D4;
-extern int DAT_11FB6F4;
-extern SPtr DAT_11FE230;
-extern RendObj* DAT_11FDE38;
-extern RendObj* DAT_11FDA88;
-extern int DAT_11FCEB8;
-extern int DAT_11FC2D8;
-extern int DAT_11FB6F8;
-extern SPtr DAT_11FE1D0;
-extern RendObj* DAT_11FDAA4;
-extern int DAT_11FCE58;
-extern int DAT_11FC278;
-extern int DAT_11FAAB8;
-extern SPtr DAT_11FE1D4;
-extern RendObj* DAT_11FDAB4;
-extern int DAT_11FCE5C;
-extern int DAT_11FC27C;
-extern int DAT_11FAABC;
-extern SPtr DAT_11FE1D8;
-extern RendObj* DAT_11FDE3C;
-extern RendObj* DAT_11FDA94;
-extern int DAT_11FCE60;
-extern int DAT_11FC280;
-extern int DAT_11FAAC0;
-extern SPtr DAT_11FE238;
-extern RendObj* DAT_11FDAA8;
-extern int DAT_11FCEC0;
-extern int DAT_11FC2E0;
-extern int DAT_11FB700;
-extern int DAT_11FAB20;
-extern SPtr DAT_11FE23C;
-extern RendObj* DAT_11FDAB8;
-extern int DAT_11FAB24;
-extern int DAT_11FCEC4;
-extern int DAT_11FC2E4;
-extern int DAT_11FB704;
-extern PassPtr DAT_011fe1dc;
-extern PassPtr DAT_011fe240;
-struct FUN_00b78980_shell
+extern SPtr g_spConfiguredPass_0;
+extern SPtr g_spConfiguredPass_1;
+extern RendObj* g_spRenderVertexShader_10;
+extern RendObj* g_spReloadPassShader_0;
+extern int g_uiRenderPassFlags80_0;
+extern int g_uiRenderPassFlags_0;
+extern SPtr g_spConfiguredPassExtra_0;
+extern RendObj* g_spRenderVertexShader_12;
+extern RendObj* g_spReloadPassShader_2;
+extern RendObj* g_spRenderVertexShader_11;
+extern RendObj* g_spReloadPassShader_1;
+extern int g_uiRenderPassFlags80_1;
+extern int g_uiRenderPassFlags_1;
+extern int g_uiConfiguredDefaultPassFlags_0;
+extern int g_uiRenderPassFlags_27;
+extern int g_uiConfigurePassValue_0;
+extern SPtr g_spConfiguredPassExtra_1;
+extern RendObj* g_spRenderVertexShader_13;
+extern RendObj* g_spReloadPassShader_3;
+extern int g_uiConfiguredDefaultPassFlags_1;
+extern int g_uiRenderPassFlags_28;
+extern int g_uiConfigurePassValue_1;
+extern SPtr g_spConfiguredPass_2;
+extern RendObj* g_spReloadPassShader_5;
+extern int g_uiRenderPassFlags80_2;
+extern int g_uiRenderPassFlags_2;
+extern int g_uiRenderPassSetting_0;
+extern SPtr g_spConfiguredPass_3;
+extern RendObj* g_spReloadPassShader_7;
+extern int g_uiRenderPassFlags80_3;
+extern int g_uiRenderPassFlags_3;
+extern int g_uiRenderPassSetting_1;
+extern SPtr g_spConfiguredPassExtra_2;
+extern RendObj* g_spReloadPassShader_6;
+extern int g_uiConfiguredDefaultPassFlags_2;
+extern int g_uiRenderPassFlags_29;
+extern int g_uiConfigurePassValue_2;
+extern SPtr g_spConfiguredPassExtra_3;
+extern SPtr g_spConfiguredPass_4;
+extern SPtr g_spConfiguredPass_5;
+extern SPtr g_spConfiguredPass_6;
+extern SPtr g_spConfiguredPass_7;
+extern RendObj* g_spPassPixelShader_6;
+extern int g_uiRenderPassFlags80_7;
+extern int g_uiRenderPassFlags_7;
+extern int g_uiRenderPassSetting_2;
+extern RendObj* g_spPassPixelShader_2;
+extern int g_uiRenderPassFlags80_6;
+extern int g_uiRenderPassFlags_6;
+extern SPtr g_spConfiguredPassExtra_4;
+extern RendObj* g_spPassPixelShader_1;
+extern int g_uiShadowLightGroup380PassFlags_0;
+extern int g_uiRenderPassFlags_31;
+extern int g_uiConfigurePassValue_4;
+extern SPtr g_spConfiguredPassExtra_5;
+extern RendObj* g_spPassPixelShader_3;
+extern int g_uiShadowLightGroup380PassFlags_1;
+extern int g_uiRenderPassFlags_32;
+extern int g_uiConfigurePassValue_5;
+extern RendObj* g_spPassPixelShader_0;
+extern int g_uiRenderPassFlags80_5;
+extern int g_uiRenderPassFlags_5;
+extern RendObj* g_spRenderVertexShader_14;
+extern SPtr g_spConfiguredPass_13;
+extern int g_uiRenderPassFlags880_2;
+extern int g_uiRenderPassFlags_13;
+extern int g_uiRenderPassSetting_4;
+extern SPtr g_spConfiguredPassExtra_10;
+extern SPtr g_spConfiguredPassExtra_11;
+extern SPtr g_spConfiguredPass_14;
+extern RendObj* g_spPassVertexShader_4;
+extern int g_uiRenderPassFlags880_3;
+extern int g_uiRenderPassFlags_15;
+extern int g_uiShadowLightGroupB80PassFlags_2;
+extern int g_uiRenderPassFlags_39;
+extern int g_uiConfigurePassValue_9;
+extern int g_uiRenderPassSetting_5;
+extern SPtr g_spConfiguredPass_11;
+extern RendObj* g_spPassVertexShader_0;
+extern int g_uiRenderPassFlags880_0;
+extern int g_uiRenderPassFlags_11;
+extern SPtr g_spConfiguredPass_12;
+extern RendObj* g_spPassVertexShader_1;
+extern int g_uiRenderPassFlags880_1;
+extern int g_uiRenderPassFlags_12;
+extern SPtr g_spConfiguredPassExtra_8;
+extern RendObj* g_spPassVertexShader_2;
+extern int g_uiShadowLightGroupB80PassFlags_0;
+extern int g_uiRenderPassFlags_37;
+extern int g_uiConfigurePassValue_7;
+extern SPtr g_spConfiguredPassExtra_9;
+extern RendObj* g_spPassVertexShader_3;
+extern int g_uiShadowLightGroupB80PassFlags_1;
+extern int g_uiRenderPassFlags_38;
+extern int g_uiConfigurePassValue_8;
+extern SPtr g_spConfiguredPass_8;
+extern RendObj* g_spPassPixelShader_8;
+extern int g_uiRenderPassFlags80_8;
+extern int g_uiRenderPassFlags_8;
+extern int g_uiRenderPassSetting_3;
+extern SPtr g_spConfiguredPassExtra_6;
+extern RendObj* g_spShadowLightVertexShader_15;
+extern RendObj* g_spPassPixelShader_4;
+extern int g_uiShadowLightGroup380PassFlags_2;
+extern int g_uiRenderPassFlags_33;
+extern int g_uiConfigurePassValue_6;
+extern SPtr g_spConfiguredPass_9;
+extern RendObj* g_spPassPixelShader_5;
+extern int g_uiRenderPassFlags80_9;
+extern int g_uiRenderPassFlags_9;
+extern PassPtr g_spConfiguredPass_10;
+extern PassPtr g_spConfiguredPassExtra_7;
+extern RendObj* g_spReloadPassShader_4;
+extern int g_uiRenderPassFlags80_4;
+extern int g_uiRenderPassFlags_4;
+extern RendObj* g_spReloadPassShader_8;
+extern int g_uiConfiguredDefaultPassFlags_3;
+extern int g_uiRenderPassFlags_30;
+extern int g_uiConfigurePassValue_3;
+extern ImpFn LocalDecrement_ptr;
+extern ImpFn g_pfnInterlockedIncrement_ptr;
+extern SPtr g_spShaderRenderPass_7;
+extern RendObj* g_spPassVertexShader_5;
+extern RendObj* g_spPassPixelShader_4_011fda90;
+extern int g_auiShaderSetupValue2944_2;
+extern int g_auiShaderSetupByteSize_7;
+extern int g_auiShaderSetupValue768_2;
+extern SPtr g_spShaderRenderPass_0;
+extern RendObj* g_spPassVertexShader_0_011fde2c;
+extern RendObj* g_spPassPixelShader_0_011fda74;
+extern int g_auiShaderSetupValue2176_0;
+extern int g_auiShaderSetupByteSize_0;
+extern SPtr g_spShaderRenderPass_1;
+extern RendObj* g_spPassVertexShader_1_011fde30;
+extern RendObj* g_spPassPixelShader_2_011fda84;
+extern int g_auiShaderSetupValue2176_1;
+extern int g_auiShaderSetupByteSize_1;
+extern SPtr g_spShaderRenderPass_5;
+extern RendObj* g_spPassVertexShader_2_011fde34;
+extern RendObj* g_spPassPixelShader_1_011fda78;
+extern int g_auiShaderSetupValue2944_0;
+extern int g_auiShaderSetupByteSize_5;
+extern int g_auiShaderSetupValue768_0;
+extern SPtr g_spShaderRenderPass_6;
+extern RendObj* g_spPassVertexShader_3_011fde38;
+extern RendObj* g_spPassPixelShader_3_011fda88;
+extern int g_auiShaderSetupValue2944_1;
+extern int g_auiShaderSetupByteSize_6;
+extern int g_auiShaderSetupValue768_1;
+extern SPtr g_spShaderRenderPass_2;
+extern RendObj* g_spPassPixelShader_6_011fdaa4;
+extern int g_auiShaderSetupValue2176_2;
+extern int g_auiShaderSetupByteSize_2;
+extern int g_auiShaderSetupCountFour_0;
+extern SPtr g_spShaderRenderPass_3;
+extern RendObj* g_spPassPixelShader_8_011fdab4;
+extern int g_auiShaderSetupValue2176_3;
+extern int g_auiShaderSetupByteSize_3;
+extern int g_auiShaderSetupCountFour_1;
+extern SPtr g_spShaderRenderPass_4;
+extern RendObj* g_spPassVertexShader_4_011fde3c;
+extern RendObj* g_spPassPixelShader_5_011fda94;
+extern int g_auiShaderSetupValue2176_4;
+extern int g_auiShaderSetupByteSize_4;
+extern int g_auiShaderSetupCountFour_2;
+extern SPtr g_spShaderRenderPass_8;
+extern RendObj* g_spPassPixelShader_7;
+extern int g_auiShaderSetupValue2944_3;
+extern int g_auiShaderSetupByteSize_8;
+extern int g_auiShaderSetupValue768_3;
+extern int g_auiShaderSetupCountFour_3;
+extern SPtr g_spShaderRenderPass_9;
+extern RendObj* g_spPassPixelShader_9;
+extern int g_auiShaderSetupCountFour_4;
+extern int g_auiShaderSetupValue2944_4;
+extern int g_auiShaderSetupByteSize_9;
+extern int g_auiShaderSetupValue768_4;
+extern PassPtr g_spConfiguredPass_15;
+extern PassPtr g_spConfiguredPassExtra_12;
+struct ReloadShaders_Class
 {
     void __thiscall ConfigureRenderPasses();
 };
 // Configures each render pass: builds missing stages, assigns shaders and render objects, sets render states, and writes per-pass constants.
 // @fnv 0x00be39e0
+// src: XBOX_DEBUG_PDB 0x00be39e0
 // pdb: ShadowLightShader::PresetAmbDiffTexPasses_1x | ShadowLightShader_Preset_1x.obj | debug, object-file gap fill, medium
 // pdb locals: sppass, spstage
-void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
+void __thiscall ReloadShaders_Class::ConfigureRenderPasses()
 {
     SPtr pPass;
     StagePtr aLocal;
-    pPass = DAT_011fe188;
+    pPass = g_spConfiguredPass_0;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10266,16 +10273,16 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
     ImpFn imp4 = InterlockedDecrement;
-    pPass->SetPixelShader(DAT_011fddb0, imp4);
-    pPass->SetVertexShader(DAT_011fda6c, imp4);
+    pPass->SetPixelShader(g_spRenderVertexShader_10, imp4);
+    pPass->SetVertexShader(g_spReloadPassShader_0, imp4);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0xf, 0x0, 0x1);
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce10 = 0x80;
-    DAT_011fc230 = 0xc;
-    pPass = DAT_011fe18c;
+    g_uiRenderPassFlags80_0 = 0x80;
+    g_uiRenderPassFlags_0 = 0xc;
+    pPass = g_spConfiguredPass_1;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10285,7 +10292,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    RendObj* pNewObj = DAT_011fddb8;
+    RendObj* pNewObj = g_spRenderVertexShader_12;
     RendObj* pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10298,7 +10305,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fda7c;
+    pNewObj = g_spReloadPassShader_2;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10316,9 +10323,9 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce14 = 0x80;
-    DAT_011fc234 = 0xc;
-    pPass = DAT_011fe1f4;
+    g_uiRenderPassFlags80_1 = 0x80;
+    g_uiRenderPassFlags_1 = 0xc;
+    pPass = g_spConfiguredPassExtra_0;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10328,7 +10335,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddb4;
+    pNewObj = g_spRenderVertexShader_11;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10341,7 +10348,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fda70;
+    pNewObj = g_spReloadPassShader_1;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10360,10 +10367,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
     int g380 = 0x380;
-    DAT_011fce7c = g380;
-    DAT_011fc29c = 0xc;
-    DAT_011fb6bc = 0x300;
-    pPass = DAT_011fe1f8;
+    g_uiConfiguredDefaultPassFlags_0 = g380;
+    g_uiRenderPassFlags_27 = 0xc;
+    g_uiConfigurePassValue_0 = 0x300;
+    pPass = g_spConfiguredPassExtra_1;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10373,7 +10380,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddbc;
+    pNewObj = g_spRenderVertexShader_13;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10386,7 +10393,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fda80;
+    pNewObj = g_spReloadPassShader_3;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10404,10 +10411,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce80 = g380;
-    DAT_011fc2a0 = 0xc;
-    DAT_011fb6c0 = 0x300;
-    pPass = DAT_011fe190;
+    g_uiConfiguredDefaultPassFlags_1 = g380;
+    g_uiRenderPassFlags_28 = 0xc;
+    g_uiConfigurePassValue_1 = 0x300;
+    pPass = g_spConfiguredPass_2;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10420,7 +10427,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddb0;
+    pNewObj = g_spRenderVertexShader_10;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10433,7 +10440,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fda9c;
+    pNewObj = g_spReloadPassShader_5;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10451,10 +10458,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce18 = 0x80;
-    DAT_011fc238 = 0x1c;
-    DAT_011faa78 = 4;
-    pPass = DAT_011fe194;
+    g_uiRenderPassFlags80_2 = 0x80;
+    g_uiRenderPassFlags_2 = 0x1c;
+    g_uiRenderPassSetting_0 = 4;
+    pPass = g_spConfiguredPass_3;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10467,7 +10474,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddb8;
+    pNewObj = g_spRenderVertexShader_12;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10480,7 +10487,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fdaac;
+    pNewObj = g_spReloadPassShader_7;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10498,10 +10505,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce1c = 0x80;
-    DAT_011fc23c = 0x1c;
-    DAT_011faa7c = 4;
-    pPass = DAT_011fe1fc;
+    g_uiRenderPassFlags80_3 = 0x80;
+    g_uiRenderPassFlags_3 = 0x1c;
+    g_uiRenderPassSetting_1 = 4;
+    pPass = g_spConfiguredPassExtra_2;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10514,7 +10521,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddb4;
+    pNewObj = g_spRenderVertexShader_11;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10527,7 +10534,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fdaa0;
+    pNewObj = g_spReloadPassShader_6;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10545,10 +10552,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce84 = g380;
-    DAT_011fc2a4 = 0xc;
-    DAT_011fb6c4 = 0x300;
-    pPass = DAT_011fe200;
+    g_uiConfiguredDefaultPassFlags_2 = g380;
+    g_uiRenderPassFlags_29 = 0xc;
+    g_uiConfigurePassValue_2 = 0x300;
+    pPass = g_spConfiguredPassExtra_3;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10561,7 +10568,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddbc;
+    pNewObj = g_spRenderVertexShader_13;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10574,7 +10581,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fdab0;
+    pNewObj = g_spReloadPassShader_8;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10592,10 +10599,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce88 = g380;
-    DAT_011fc2a8 = 0xc;
-    DAT_011fb6c8 = 0x300;
-    pPass = DAT_011fe198;
+    g_uiConfiguredDefaultPassFlags_3 = g380;
+    g_uiRenderPassFlags_30 = 0xc;
+    g_uiConfigurePassValue_3 = 0x300;
+    pPass = g_spConfiguredPass_4;
     if (pPass->GetStageCount() < 4)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10611,7 +10618,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 3, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddc0;
+    pNewObj = g_spRenderVertexShader_14;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10624,7 +10631,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fda8c;
+    pNewObj = g_spReloadPassShader_4;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10642,9 +10649,9 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce20 = 0x80;
-    DAT_011fc240 = 0xc;
-    pPass = DAT_011fe19c;
+    g_uiRenderPassFlags80_4 = 0x80;
+    g_uiRenderPassFlags_4 = 0xc;
+    pPass = g_spConfiguredPass_5;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10654,7 +10661,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddb0;
+    pNewObj = g_spRenderVertexShader_10;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10667,7 +10674,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fda74;
+    pNewObj = g_spPassPixelShader_0;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10687,9 +10694,9 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce24 = 0x80;
-    DAT_011fc244 = 0xc;
-    pPass = DAT_011fe1a0;
+    g_uiRenderPassFlags80_5 = 0x80;
+    g_uiRenderPassFlags_5 = 0xc;
+    pPass = g_spConfiguredPass_6;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10699,7 +10706,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddb8;
+    pNewObj = g_spRenderVertexShader_12;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10712,7 +10719,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fda84;
+    pNewObj = g_spPassPixelShader_2;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10732,9 +10739,9 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce28 = 0x80;
-    DAT_011fc248 = 0xc;
-    pPass = DAT_011fe204;
+    g_uiRenderPassFlags80_6 = 0x80;
+    g_uiRenderPassFlags_6 = 0xc;
+    pPass = g_spConfiguredPassExtra_4;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10744,7 +10751,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddb4;
+    pNewObj = g_spRenderVertexShader_11;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10757,7 +10764,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fda78;
+    pNewObj = g_spPassPixelShader_1;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10777,10 +10784,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce8c = g380;
-    DAT_011fc2ac = 0xc;
-    DAT_011fb6cc = 0x300;
-    pPass = DAT_011fe208;
+    g_uiShadowLightGroup380PassFlags_0 = g380;
+    g_uiRenderPassFlags_31 = 0xc;
+    g_uiConfigurePassValue_4 = 0x300;
+    pPass = g_spConfiguredPassExtra_5;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10790,7 +10797,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddbc;
+    pNewObj = g_spRenderVertexShader_13;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10803,7 +10810,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fda88;
+    pNewObj = g_spPassPixelShader_3;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10823,10 +10830,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce90 = g380;
-    DAT_011fc2b0 = 0xc;
-    DAT_011fb6d0 = 0x300;
-    pPass = DAT_011fe1a4;
+    g_uiShadowLightGroup380PassFlags_1 = g380;
+    g_uiRenderPassFlags_32 = 0xc;
+    g_uiConfigurePassValue_5 = 0x300;
+    pPass = g_spConfiguredPass_7;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10839,7 +10846,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddb0;
+    pNewObj = g_spRenderVertexShader_10;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10852,7 +10859,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    pNewObj = DAT_011fdaa4;
+    pNewObj = g_spPassPixelShader_6;
     pOldObj = pPass->f44;
     if (pOldObj != pNewObj)
     {
@@ -10872,10 +10879,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce2c = 0x80;
-    DAT_011fc24c = 0x1c;
-    DAT_011faa8c = 4;
-    pPass = DAT_011fe1a8;
+    g_uiRenderPassFlags80_7 = 0x80;
+    g_uiRenderPassFlags_7 = 0x1c;
+    g_uiRenderPassSetting_2 = 4;
+    pPass = g_spConfiguredPass_8;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10888,7 +10895,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    pNewObj = DAT_011fddb8;
+    pNewObj = g_spRenderVertexShader_12;
     pOldObj = pPass->f5c;
     if (pOldObj != pNewObj)
     {
@@ -10901,7 +10908,7 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         if (pNewObj != 0)
             InterlockedIncrement(&pNewObj->unk04);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_011fdab4);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_8);
     pPass->SetState(0x1b, 0x1, 0x1);
     pPass->SetState(0x13, 0x5, 0x1);
     pPass->SetState(0x14, 0x6, 0x1);
@@ -10909,10 +10916,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce30 = 0x80;
-    DAT_011fc250 = 0x1c;
-    DAT_011faa90 = 4;
-    pPass = DAT_011fe20c;
+    g_uiRenderPassFlags80_8 = 0x80;
+    g_uiRenderPassFlags_8 = 0x1c;
+    g_uiRenderPassSetting_3 = 4;
+    pPass = g_spConfiguredPassExtra_6;
     if (pPass->GetStageCount() < 4)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10928,17 +10935,17 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 3, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_011fddc4);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_011fda90);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spShadowLightVertexShader_15);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_4);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0xf, 0x0, 0x1);
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce94 = g380;
-    DAT_011fc2b4 = 0xc;
-    DAT_011fb6d4 = 0x300;
-    pPass = DAT_011fe1ac;
+    g_uiShadowLightGroup380PassFlags_2 = g380;
+    g_uiRenderPassFlags_33 = 0xc;
+    g_uiConfigurePassValue_6 = 0x300;
+    pPass = g_spConfiguredPass_9;
     if (pPass->GetStageCount() < 4)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10954,8 +10961,8 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 3, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_011fddc0);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_011fda94);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spRenderVertexShader_14);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_5);
     pPass->SetState(0x1b, 0x1, 0x1);
     pPass->SetState(0x13, 0x5, 0x1);
     pPass->SetState(0x14, 0x6, 0x1);
@@ -10963,13 +10970,13 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce34 = 0x80;
-    DAT_011fc254 = 0xc;
+    g_uiRenderPassFlags80_9 = 0x80;
+    g_uiRenderPassFlags_9 = 0xc;
     {
-        DAT_011fe1b0 = (PassObj*)0;
-        DAT_011fe218 = (PassObj*)0;
+        g_spConfiguredPass_10 = (PassObj*)0;
+        g_spConfiguredPassExtra_7 = (PassObj*)0;
     }
-    pPass = DAT_011fe1b4;
+    pPass = g_spConfiguredPass_11;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10979,16 +10986,16 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_011fde2c);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_011fda6c);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_0);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spReloadPassShader_0);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0xf, 0x0, 0x1);
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce3c = 0x880;
-    DAT_011fc25c = 0xc;
-    pPass = DAT_011fe1b8;
+    g_uiRenderPassFlags880_0 = 0x880;
+    g_uiRenderPassFlags_11 = 0xc;
+    pPass = g_spConfiguredPass_12;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -10998,16 +11005,16 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_011fde30);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_011fda7c);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_1);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spReloadPassShader_2);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0xf, 0x0, 0x1);
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce40 = 0x880;
-    DAT_011fc260 = 0xc;
-    pPass = DAT_011fe21c;
+    g_uiRenderPassFlags880_1 = 0x880;
+    g_uiRenderPassFlags_12 = 0xc;
+    pPass = g_spConfiguredPassExtra_8;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11017,17 +11024,17 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_011fde34);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_011fda70);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_2);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spReloadPassShader_1);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0xf, 0x0, 0x1);
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fcea4 = 0xb80;
-    DAT_011fc2c4 = 0xc;
-    DAT_011fb6e4 = 0x300;
-    pPass = DAT_011fe220;
+    g_uiShadowLightGroupB80PassFlags_0 = 0xb80;
+    g_uiRenderPassFlags_37 = 0xc;
+    g_uiConfigurePassValue_7 = 0x300;
+    pPass = g_spConfiguredPassExtra_9;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11037,17 +11044,17 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_011fde38);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_011fda80);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_3);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spReloadPassShader_3);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0xf, 0x0, 0x1);
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fcea8 = 0xb80;
-    DAT_011fc2c8 = 0xc;
-    DAT_011fb6e8 = 0x300;
-    pPass = DAT_011fe1bc;
+    g_uiShadowLightGroupB80PassFlags_1 = 0xb80;
+    g_uiRenderPassFlags_38 = 0xc;
+    g_uiConfigurePassValue_8 = 0x300;
+    pPass = g_spConfiguredPass_13;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11060,17 +11067,17 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_011fde2c);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_011fda9c);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_0);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spReloadPassShader_5);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0xf, 0x0, 0x1);
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce44 = 0x880;
-    DAT_011fc264 = 0x1c;
-    DAT_011faaa4 = 4;
-    pPass = DAT_011fe224;
+    g_uiRenderPassFlags880_2 = 0x880;
+    g_uiRenderPassFlags_13 = 0x1c;
+    g_uiRenderPassSetting_4 = 4;
+    pPass = g_spConfiguredPassExtra_10;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11083,18 +11090,18 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_011fde34);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_011fdaa0);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_2);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spReloadPassShader_6);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0xf, 0x0, 0x1);
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fceac = 0xb80;
-    DAT_011fc2cc = 0x1c;
-    DAT_011fb6ec = 0x300;
-    DAT_011fab0c = 0x4;
-    pPass = DAT_011fe228;
+    g_uiShadowLightGroupB80PassFlags_2 = 0xb80;
+    g_uiRenderPassFlags_39 = 0x1c;
+    g_uiConfigurePassValue_9 = 0x300;
+    g_uiRenderPassSetting_5 = 0x4;
+    pPass = g_spConfiguredPassExtra_11;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11107,18 +11114,18 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_011fde38);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_011fdab0);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_3);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spReloadPassShader_8);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0xf, 0x0, 0x1);
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fceac = 0xb80;
-    DAT_011fc2cc = 0x1c;
-    DAT_011fb6ec = 0x300;
-    DAT_011fab0c = 0x4;
-    pPass = DAT_011fe1c4;
+    g_uiShadowLightGroupB80PassFlags_2 = 0xb80;
+    g_uiRenderPassFlags_39 = 0x1c;
+    g_uiConfigurePassValue_9 = 0x300;
+    g_uiRenderPassSetting_5 = 0x4;
+    pPass = g_spConfiguredPass_14;
     if (pPass->GetStageCount() < 4)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11134,16 +11141,16 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 3, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_011fde3c);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_011fda8c);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_4);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spReloadPassShader_4);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0xf, 0x0, 0x1);
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_011fce4c = 0x880;
-    DAT_011fc26c = 0xc;
-    pPass = DAT_11FE234;
+    g_uiRenderPassFlags880_3 = 0x880;
+    g_uiRenderPassFlags_15 = 0xc;
+    pPass = g_spShaderRenderPass_7;
     if (pPass->GetStageCount() < 4)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11159,17 +11166,17 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 3, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_11FDE40);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_11FDA90);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_5);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_4_011fda90);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0xf, 0x0, 0x1);
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_11FCEBC = 0xb80;
-    DAT_11FC2DC = 0xc;
-    DAT_11FB6FC = 0x300;
-    pPass = DAT_11FE1C8;
+    g_auiShaderSetupValue2944_2 = 0xb80;
+    g_auiShaderSetupByteSize_7 = 0xc;
+    g_auiShaderSetupValue768_2 = 0x300;
+    pPass = g_spShaderRenderPass_0;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11179,8 +11186,8 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_11FDE2C);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_11FDA74);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_0_011fde2c);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_0_011fda74);
     pPass->SetState(0x1b, 0x1, 0x1);
     pPass->SetState(0x13, 0x5, 0x1);
     pPass->SetState(0x14, 0x6, 0x1);
@@ -11188,9 +11195,9 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_11FCE50 = 0x880;
-    DAT_11FC270 = 0xc;
-    pPass = DAT_11FE1CC;
+    g_auiShaderSetupValue2176_0 = 0x880;
+    g_auiShaderSetupByteSize_0 = 0xc;
+    pPass = g_spShaderRenderPass_1;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11200,8 +11207,8 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_11FDE30);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_11FDA84);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_1_011fde30);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_2_011fda84);
     pPass->SetState(0x1b, 0x1, 0x1);
     pPass->SetState(0x13, 0x5, 0x1);
     pPass->SetState(0x14, 0x6, 0x1);
@@ -11209,9 +11216,9 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_11FCE54 = 0x880;
-    DAT_11FC274 = 0xc;
-    pPass = DAT_11FE22C;
+    g_auiShaderSetupValue2176_1 = 0x880;
+    g_auiShaderSetupByteSize_1 = 0xc;
+    pPass = g_spShaderRenderPass_5;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11221,8 +11228,8 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_11FDE34);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_11FDA78);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_2_011fde34);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_1_011fda78);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0x13, 0x5, 0x1);
     pPass->SetState(0x14, 0x6, 0x1);
@@ -11230,10 +11237,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_11FCEB4 = 0xb80;
-    DAT_11FC2D4 = 0xc;
-    DAT_11FB6F4 = 0x300;
-    pPass = DAT_11FE230;
+    g_auiShaderSetupValue2944_0 = 0xb80;
+    g_auiShaderSetupByteSize_5 = 0xc;
+    g_auiShaderSetupValue768_0 = 0x300;
+    pPass = g_spShaderRenderPass_6;
     if (pPass->GetStageCount() < 2)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11243,8 +11250,8 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 1, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_11FDE38);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_11FDA88);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_3_011fde38);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_3_011fda88);
     pPass->SetState(0x1b, 0x0, 0x1);
     pPass->SetState(0x13, 0x5, 0x1);
     pPass->SetState(0x14, 0x6, 0x1);
@@ -11252,10 +11259,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_11FCEB8 = 0xb80;
-    DAT_11FC2D8 = 0xc;
-    DAT_11FB6F8 = 0x300;
-    pPass = DAT_11FE1D0;
+    g_auiShaderSetupValue2944_1 = 0xb80;
+    g_auiShaderSetupByteSize_6 = 0xc;
+    g_auiShaderSetupValue768_1 = 0x300;
+    pPass = g_spShaderRenderPass_2;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11268,8 +11275,8 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_11FDE2C);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_11FDAA4);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_0_011fde2c);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_6_011fdaa4);
     pPass->SetState(0x1b, 0x1, 0x1);
     pPass->SetState(0x13, 0x5, 0x1);
     pPass->SetState(0x14, 0x6, 0x1);
@@ -11277,10 +11284,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_11FCE58 = 0x880;
-    DAT_11FC278 = 0x1c;
-    DAT_11FAAB8 = 4;
-    pPass = DAT_11FE1D4;
+    g_auiShaderSetupValue2176_2 = 0x880;
+    g_auiShaderSetupByteSize_2 = 0x1c;
+    g_auiShaderSetupCountFour_0 = 4;
+    pPass = g_spShaderRenderPass_3;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11293,8 +11300,8 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_11FDE30);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_11FDAB4);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_1_011fde30);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_8_011fdab4);
     pPass->SetState(0x1b, 0x1, 0x1);
     pPass->SetState(0x13, 0x5, 0x1);
     pPass->SetState(0x14, 0x6, 0x1);
@@ -11302,10 +11309,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_11FCE5C = 0x880;
-    DAT_11FC27C = 0x1c;
-    DAT_11FAABC = 4;
-    pPass = DAT_11FE1D8;
+    g_auiShaderSetupValue2176_3 = 0x880;
+    g_auiShaderSetupByteSize_3 = 0x1c;
+    g_auiShaderSetupCountFour_1 = 4;
+    pPass = g_spShaderRenderPass_4;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11321,8 +11328,8 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 3, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_11FDE3C);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_11FDA94);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_4_011fde3c);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_5_011fda94);
     pPass->SetState(0x1b, 0x1, 0x1);
     pPass->SetState(0x13, 0x5, 0x1);
     pPass->SetState(0x14, 0x6, 0x1);
@@ -11330,10 +11337,10 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_11FCE60 = 0x880;
-    DAT_11FC280 = 0xc;
-    DAT_11FAAC0 = 4;
-    pPass = DAT_11FE238;
+    g_auiShaderSetupValue2176_4 = 0x880;
+    g_auiShaderSetupByteSize_4 = 0xc;
+    g_auiShaderSetupCountFour_2 = 4;
+    pPass = g_spShaderRenderPass_8;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11346,8 +11353,8 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_11FDE34);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_11FDAA8);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_2_011fde34);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_7);
     pPass->SetState(0x1b, 0x1, 0x1);
     pPass->SetState(0x13, 0x5, 0x1);
     pPass->SetState(0x14, 0x6, 0x1);
@@ -11355,11 +11362,11 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_11FCEC0 = 0xb80;
-    DAT_11FC2E0 = 0x1c;
-    DAT_11FB700 = 0x300;
-    DAT_11FAB20 = 4;
-    pPass = DAT_11FE23C;
+    g_auiShaderSetupValue2944_3 = 0xb80;
+    g_auiShaderSetupByteSize_8 = 0x1c;
+    g_auiShaderSetupValue768_3 = 0x300;
+    g_auiShaderSetupCountFour_3 = 4;
+    pPass = g_spShaderRenderPass_9;
     if (pPass->GetStageCount() < 3)
     {
         AssignStageFromPool(aLocal.m_pObject);
@@ -11372,8 +11379,8 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
         ConfigureBeamStage(aLocal.m_pObject, 2, 1, 2, 1);
         ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetStage(pPass->f14, aLocal.m_pObject);
     }
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(DAT_11FDE38);
-    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(DAT_11FDAB8);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetVertexShader(g_spPassVertexShader_3_011fde38);
+    ((RendObj2*)pPass.m_pObject)->NiD3DPass_SetPixelShader(g_spPassPixelShader_9);
     pPass->SetState(0x1b, 0x1, 0x1);
     pPass->SetState(0x13, 0x5, 0x1);
     pPass->SetState(0x14, 0x6, 0x1);
@@ -11381,18 +11388,18 @@ void __thiscall FUN_00b78980_shell::ConfigureRenderPasses()
     pPass->SetState(0x7, 0x1, 0x1);
     pPass->SetState(0x17, 0x4, 0x1);
     pPass->SetState(0xe, 0x1, 0x1);
-    DAT_11FAB24 = 4;
-    DAT_11FCEC4 = 0xb80;
-    DAT_11FC2E4 = 0x1c;
-    DAT_11FB704 = 0x300;
+    g_auiShaderSetupCountFour_4 = 4;
+    g_auiShaderSetupValue2944_4 = 0xb80;
+    g_auiShaderSetupByteSize_9 = 0x1c;
+    g_auiShaderSetupValue768_4 = 0x300;
     {
-        DAT_011fe1dc = (PassObj*)0;
-        DAT_011fe240 = (PassObj*)0;
+        g_spConfiguredPass_15 = (PassObj*)0;
+        g_spConfiguredPassExtra_12 = (PassObj*)0;
     }
 }
-}  // namespace fnv_00be39e0
+}  // namespace fnv_PresetAmbDiffTexPasses_1x
 
-namespace fnv_00c01020 {
+namespace fnv_PresetRenderNormalsPasses_2x {
 struct StageReturn
 {
     int m_00;
@@ -11433,7 +11440,7 @@ class Sub30
   public:
     void SetNodeValue(int a, int b, int c);
 };
-Sub30* FUN_00e7f5d0();
+Sub30* GetFreeRenderStateGroup();
 void ConfigureBeamStage(StageReturn* apStage, int aiStageNum, int aiAddressValue, int aiMipFilter, int abAniso);
 class NIPtr
 {
@@ -11487,9 +11494,9 @@ class ObjC
     NIPtr m_5c;
     int m_60;
     int m_64;
-    void FUN_00e80190();
+    void ReturnPassToPool();
     inline void IncRefCount() { m_64++; }
-    inline void DecRefCount() { if (--m_64 == 0) FUN_00e80190(); }
+    inline void DecRefCount() { if (--m_64 == 0) ReturnPassToPool(); }
     void NiD3DPass_SetStage(int a, StageReturn* sr);
 };
 // Exe ObjC ownership uses its reference counter at +0x64.
@@ -11507,31 +11514,31 @@ class SRPtr
     }
 };
 
-extern ObjC* DAT_011fe780;
-extern ObjC* DAT_011fe784;
-extern ObjC* DAT_011fe788;
-extern ObjC* DAT_011fe78c;
-extern ObjC* DAT_011fe790;
-extern NiRefObject* DAT_011fdf6c;
-extern NiRefObject* DAT_011fdf70;
-extern NiRefObject* DAT_011fdf74;
-extern NiRefObject* DAT_011fdf78;
-extern NiRefObject* DAT_011fdf7c;
-extern NiRefObject* DAT_011fdc34;
-extern NiRefObject* DAT_011fdc38;
-extern NiRefObject* DAT_011fdc3c;
-extern int DAT_011fd408;
-extern int DAT_011fc828;
-extern int DAT_011fd40c;
-extern int DAT_011fc82c;
-extern int DAT_011fd410;
-extern int DAT_011fc830;
-extern int DAT_011fd414;
-extern int DAT_011fc834;
-extern int DAT_011fd418;
-extern int DAT_011fc838;
+extern ObjC* g_spRenderNormalsPass2x_0;
+extern ObjC* g_spRenderNormalsPass2x_1;
+extern ObjC* g_spRenderNormalsPass2x_2;
+extern ObjC* g_spRenderNormalsPass2x_3;
+extern ObjC* g_spRenderNormalsPass2x_4;
+extern NiRefObject* g_spRenderNormalsShader_0;
+extern NiRefObject* g_spRenderNormalsShader_1;
+extern NiRefObject* g_spRenderNormalsShader_2;
+extern NiRefObject* g_spRenderNormalsShader_3;
+extern NiRefObject* g_spRenderNormalsShader_4;
+extern NiRefObject* g_spRenderNormals2xPixelShader_0;
+extern NiRefObject* g_spRenderNormals2xPixelShader_1;
+extern NiRefObject* g_spRenderNormals2xPixelShader_2;
+extern int g_uiRenderNormals2xPassFlags_0;
+extern int g_uiRenderNormalsPassFlags_2x_0;
+extern int g_uiRenderNormals2xPassFlags_1;
+extern int g_uiRenderNormalsPassFlags_2x_1;
+extern int g_uiRenderNormals2xPassFlags_2;
+extern int g_uiRenderNormalsPassFlags_2x_2;
+extern int g_uiRenderNormals2xPassFlags_3;
+extern int g_uiRenderNormalsPassFlags_2x_3;
+extern int g_uiRenderNormals2xPassFlags_4;
+extern int g_uiRenderNormalsPassFlags_2x_4;
 
-class FUN_00b78980_shell
+class ReloadShaders_Class
 {
   public:
     void ShadowLightShader_PresetRenderNormalsPasses_2x();
@@ -11540,19 +11547,19 @@ class FUN_00b78980_shell
 // src: XBOX_RETAIL_PDB 0x00c01020
 // pdb: ShadowLightShader::PresetRenderNormalsPasses_2x | ShadowLightShader_Preset_2x.obj | retail, object-file gap fill, high
 // pdb locals: sppass, spstage
-void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
+void ReloadShaders_Class::ShadowLightShader_PresetRenderNormalsPasses_2x()
 {
     ObjPtr pObj;
     SRPtr sr;
 
-    if (pObj.m_pObject != DAT_011fe780)
+    if (pObj.m_pObject != g_spRenderNormalsPass2x_0)
     {
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->FUN_00e80190();
+                pObj.m_pObject->ReturnPassToPool();
         }
-        pObj.m_pObject = DAT_011fe780;
+        pObj.m_pObject = g_spRenderNormalsPass2x_0;
         if (pObj.m_pObject)
             pObj.m_pObject->m_64++;
     }
@@ -11562,36 +11569,36 @@ void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
         ConfigureBeamStage(sr.m_pObject, 0, 1, 2, 1);
         pObj->NiD3DPass_SetStage(pObj->m_14, sr.m_pObject);
     }
-    pObj->m_5c = DAT_011fdf6c;
-    pObj->m_44 = DAT_011fdc34;
+    pObj->m_5c = g_spRenderNormalsShader_0;
+    pObj->m_44 = g_spRenderNormals2xPixelShader_0;
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(27, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(15, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(7, 1, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(23, 4, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(14, 1, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(168, 15, 1);
-    DAT_011fd408 = 16384;
-    DAT_011fc828 = 131072;
-    if (pObj.m_pObject != DAT_011fe784)
+    g_uiRenderNormals2xPassFlags_0 = 16384;
+    g_uiRenderNormalsPassFlags_2x_0 = 131072;
+    if (pObj.m_pObject != g_spRenderNormalsPass2x_1)
     {
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->FUN_00e80190();
+                pObj.m_pObject->ReturnPassToPool();
         }
-        pObj.m_pObject = DAT_011fe784;
+        pObj.m_pObject = g_spRenderNormalsPass2x_1;
         if (pObj.m_pObject)
             pObj.m_pObject->m_64++;
     }
@@ -11601,36 +11608,36 @@ void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
         ConfigureBeamStage(sr.m_pObject, 0, 1, 2, 1);
         pObj->NiD3DPass_SetStage(pObj->m_14, sr.m_pObject);
     }
-    pObj->m_5c = DAT_011fdf70;
-    pObj->m_44 = DAT_011fdc34;
+    pObj->m_5c = g_spRenderNormalsShader_1;
+    pObj->m_44 = g_spRenderNormals2xPixelShader_0;
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(27, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(15, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(7, 1, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(23, 4, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(14, 1, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(168, 15, 1);
-    DAT_011fd40c = 34816;
-    DAT_011fc82c = 131072;
-    if (pObj.m_pObject != DAT_011fe788)
+    g_uiRenderNormals2xPassFlags_1 = 34816;
+    g_uiRenderNormalsPassFlags_2x_1 = 131072;
+    if (pObj.m_pObject != g_spRenderNormalsPass2x_2)
     {
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->FUN_00e80190();
+                pObj.m_pObject->ReturnPassToPool();
         }
-        pObj.m_pObject = DAT_011fe788;
+        pObj.m_pObject = g_spRenderNormalsPass2x_2;
         if (pObj.m_pObject)
             pObj.m_pObject->m_64++;
     }
@@ -11640,102 +11647,102 @@ void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
         ConfigureBeamStage(sr.m_pObject, 0, 1, 2, 1);
         pObj->NiD3DPass_SetStage(pObj->m_14, sr.m_pObject);
     }
-    pObj->m_5c = DAT_011fdf74;
-    pObj->m_44 = DAT_011fdc38;
+    pObj->m_5c = g_spRenderNormalsShader_2;
+    pObj->m_44 = g_spRenderNormals2xPixelShader_1;
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(27, 1, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(19, 5, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(20, 6, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(15, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(7, 1, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(23, 4, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(14, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(168, 15, 1);
-    DAT_011fd410 = 82944;
-    DAT_011fc830 = 131072;
-    if (pObj.m_pObject != DAT_011fe78c)
+    g_uiRenderNormals2xPassFlags_2 = 82944;
+    g_uiRenderNormalsPassFlags_2x_2 = 131072;
+    if (pObj.m_pObject != g_spRenderNormalsPass2x_3)
     {
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->FUN_00e80190();
+                pObj.m_pObject->ReturnPassToPool();
         }
-        pObj.m_pObject = DAT_011fe78c;
+        pObj.m_pObject = g_spRenderNormalsPass2x_3;
         if (pObj.m_pObject)
             pObj.m_pObject->m_64++;
     }
-    pObj->m_5c = DAT_011fdf78;
-    pObj->m_44 = DAT_011fdc3c;
+    pObj->m_5c = g_spRenderNormalsShader_3;
+    pObj->m_44 = g_spRenderNormals2xPixelShader_2;
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(27, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(15, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(7, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(14, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(168, 15, 1);
-    DAT_011fd414 = 0;
-    DAT_011fc834 = 0;
-    if (pObj.m_pObject != DAT_011fe790)
+    g_uiRenderNormals2xPassFlags_3 = 0;
+    g_uiRenderNormalsPassFlags_2x_3 = 0;
+    if (pObj.m_pObject != g_spRenderNormalsPass2x_4)
     {
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->FUN_00e80190();
+                pObj.m_pObject->ReturnPassToPool();
         }
-        pObj.m_pObject = DAT_011fe790;
+        pObj.m_pObject = g_spRenderNormalsPass2x_4;
         if (pObj.m_pObject)
             pObj.m_pObject->m_64++;
     }
-    pObj->m_5c = DAT_011fdf7c;
-    pObj->m_44 = DAT_011fdc3c;
+    pObj->m_5c = g_spRenderNormalsShader_4;
+    pObj->m_44 = g_spRenderNormals2xPixelShader_2;
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(27, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(15, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(7, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(14, 0, 1);
     if (pObj->m_30 == 0)
-        pObj->m_30 = FUN_00e7f5d0();
+        pObj->m_30 = GetFreeRenderStateGroup();
     pObj->m_30->SetNodeValue(168, 15, 1);
-    DAT_011fd418 = 2048;
-    DAT_011fc838 = 0;
+    g_uiRenderNormals2xPassFlags_4 = 2048;
+    g_uiRenderNormalsPassFlags_2x_4 = 0;
 }
-}  // namespace fnv_00c01020
+}  // namespace fnv_PresetRenderNormalsPasses_2x
 
-struct P3_bbb890
+struct UpdateTransformedPosition_P3
 {
     float x, y, z;
 };
-struct M_bbb890
+struct UpdateTransformedPosition_M
 {
     float m[4][4];
 };
@@ -11846,7 +11853,7 @@ struct Property119
     unsigned int unk64;
     unsigned int unk68;
     float time;
-    Light119* __thiscall FUN_00b70590(void*&);
+    Light119* __thiscall GetFirstActiveLight(void*&);
 };
 struct Pass119
 {
@@ -11997,23 +12004,23 @@ struct Scene119
     unsigned int unk1d8;
     unsigned int unk1dc;
     unsigned int unk1e0;
-    P3_bbb890 position;
+    UpdateTransformedPosition_P3 position;
 };
 
-extern unsigned int DAT_011f91b8;
-extern Scene119* DAT_011f91c8;
-extern bool DAT_011f941e;
-extern float DAT_011f9184;
-extern const float DAT_01016248;
-extern Quad119 DAT_011fa170[];
-extern float DAT_011fa1f0[];
-// 0x00b4f5d0 returns DAT_011f95f0; its +0x154 color is BSShaderAccumulator::kSilhouetteColor.
+extern unsigned int g_uiShaderRenderMode;
+extern Scene119* g_apShadowSceneNodes;
+extern bool g_bNoSky_011f941e_2;
+extern float g_fImageSpaceLightDimmer;
+extern const float kFloat_0p5_01016248;
+extern Quad119 g_akLightPositionTable[];
+extern float g_akWaterTintColors[];
+// 0x00b4f5d0 returns g_spCurrentAccumulator_011f95f0; its +0x154 color is BSShaderAccumulator::kSilhouetteColor.
 BSShaderAccumulator* __cdecl BSShaderManager_GetCurrentAccumulator();
 void __cdecl UpdateWaterTint(unsigned int, Light119*, float);
-P3_bbb890* __stdcall D3DXVec3TransformCoord_00ee6df8(P3_bbb890*, const P3_bbb890*, const M_bbb890*);
-P3_bbb890* __stdcall D3DXVec3TransformNormal_00ee6df2(P3_bbb890*, const P3_bbb890*, const M_bbb890*);
-P3_bbb890* __stdcall D3DXVec3Normalize_00ee6dec(P3_bbb890*, const P3_bbb890*);
-static inline void Scl(P3_bbb890& v, float f)
+UpdateTransformedPosition_P3* __stdcall BSTransformCoord_00ee6df8(UpdateTransformedPosition_P3*, const UpdateTransformedPosition_P3*, const UpdateTransformedPosition_M*);
+UpdateTransformedPosition_P3* __stdcall D3DXVec3TransformCoord_00ee6df2(UpdateTransformedPosition_P3*, const UpdateTransformedPosition_P3*, const UpdateTransformedPosition_M*);
+UpdateTransformedPosition_P3* __stdcall D3DXVec3Normalize_00ee6dec(UpdateTransformedPosition_P3*, const UpdateTransformedPosition_P3*);
+static inline void Scl(UpdateTransformedPosition_P3& v, float f)
 {
     v.x *= f;
     v.y *= f;
@@ -12029,31 +12036,31 @@ static inline Quad119 QMul(const Quad119& v, float f)
 // @fnv 0x00b78a90
 // pdb: ShadowLightShader::InitPass | ShadowLightShader.obj | debug, object-file run extension, low
 // pdb params: auiCurrentPass
-void __stdcall UpdateLightPass(Property119* pProperty, Pass119* pass, M_bbb890 matrix, Scale119* scale, unsigned int id,
+void __stdcall UpdateLightPass(Property119* pProperty, Pass119* pass, UpdateTransformedPosition_M matrix, Scale119* scale, unsigned int id,
                                unsigned int world)
 {
     float time = pProperty->time;
-    if (DAT_011f91b8 == 15)
+    if (g_uiShaderRenderMode == 15)
     {
         BSShaderAccumulator* renderer = BSShaderManager_GetCurrentAccumulator();
-        unsigned int* color = reinterpret_cast<unsigned int*>(const_cast<unsigned char*>(DAT_011FA0C0));
+        unsigned int* color = reinterpret_cast<unsigned int*>(const_cast<unsigned char*>(g_akTintColorConstants));
         color[0] = reinterpret_cast<const unsigned int*>(&renderer->kSilhouetteColor)[0];
         color[1] = reinterpret_cast<const unsigned int*>(&renderer->kSilhouetteColor)[1];
         color[2] = reinterpret_cast<const unsigned int*>(&renderer->kSilhouetteColor)[2];
         color[3] = reinterpret_cast<const unsigned int*>(&renderer->kSilhouetteColor)[3];
         return;
     }
-    if (*reinterpret_cast<unsigned char*>(&DAT_011febf0.m_pObject->m_bEnabled))
+    if (*reinterpret_cast<unsigned char*>(&g_spLightDataConstantEntry.m_pObject->m_bEnabled))
     {
         if (pass->type >= 16 && pass->type <= 19)
-            DAT_011febf0.m_pObject->m_uiRegisterCount = 1;
+            g_spLightDataConstantEntry.m_pObject->m_uiRegisterCount = 1;
         else
-            DAT_011febf0.m_pObject->m_uiRegisterCount = pass->count;
+            g_spLightDataConstantEntry.m_pObject->m_uiRegisterCount = pass->count;
     }
-    if (*reinterpret_cast<unsigned char*>(&DAT_011fec38.m_pObject->m_bEnabled))
-        DAT_011fec38.m_pObject->m_uiRegisterCount = pass->count;
-    if (*reinterpret_cast<unsigned char*>(&DAT_011fec4c.m_pObject->m_bEnabled))
-        DAT_011fec4c.m_pObject->m_uiRegisterCount = pass->count - 1;
+    if (*reinterpret_cast<unsigned char*>(&g_spLightColorsConstantEntry.m_pObject->m_bEnabled))
+        g_spLightColorsConstantEntry.m_pObject->m_uiRegisterCount = pass->count;
+    if (*reinterpret_cast<unsigned char*>(&g_spLightPosition0ConstantEntry.m_pObject->m_bEnabled))
+        g_spLightPosition0ConstantEntry.m_pObject->m_uiRegisterCount = pass->count - 1;
     for (unsigned char i = 0; i < pass->count; ++i)
     {
         if (i >= 10)
@@ -12063,25 +12070,25 @@ void __stdcall UpdateLightPass(Property119* pProperty, Pass119* pass, M_bbb890 m
         unsigned int index = i;
         if (pass->type >= 16 && pass->type <= 19)
         {
-            reinterpret_cast<Quad119*>(const_cast<float*>(DAT_011fd9a8))[index] = DAT_011fa170[index];
-            reinterpret_cast<Quad119*>(const_cast<float*>(DAT_011fd9a8))[index].w =
-                reinterpret_cast<const Quad119*>(DAT_011fa1f0)[index].x;
+            reinterpret_cast<Quad119*>(const_cast<float*>(g_afLightPositionRadiusArray))[index] = g_akLightPositionTable[index];
+            reinterpret_cast<Quad119*>(const_cast<float*>(g_afLightPositionRadiusArray))[index].w =
+                reinterpret_cast<const Quad119*>(g_akWaterTintColors)[index].x;
         }
         else if (light)
         {
             if (light->kind)
             {
-                P3_bbb890 position;
-                position.x = DAT_011fa170[index].x;
-                position.y = DAT_011fa170[index].y;
-                position.z = DAT_011fa170[index].z;
-                P3_bbb890 sceneOffset = DAT_011f91c8->position;
+                UpdateTransformedPosition_P3 position;
+                position.x = g_akLightPositionTable[index].x;
+                position.y = g_akLightPositionTable[index].y;
+                position.z = g_akLightPositionTable[index].z;
+                UpdateTransformedPosition_P3 sceneOffset = g_apShadowSceneNodes->position;
                 position.x = sceneOffset.x + position.x;
                 position.y = sceneOffset.y + position.y;
                 position.z = sceneOffset.z + position.z;
-                P3_bbb890 transformedPos;
-                D3DXVec3TransformCoord_00ee6df8(&transformedPos, &position, &matrix);
-                float radius = reinterpret_cast<const Quad119*>(DAT_011fa1f0)[index].x;
+                UpdateTransformedPosition_P3 transformedPos;
+                BSTransformCoord_00ee6df8(&transformedPos, &position, &matrix);
+                float radius = reinterpret_cast<const Quad119*>(g_akWaterTintColors)[index].x;
                 if (!world)
                 {
                     if (pass->type >= 0x231 && pass->type <= 0x233)
@@ -12091,51 +12098,51 @@ void __stdcall UpdateLightPass(Property119* pProperty, Pass119* pass, M_bbb890 m
                     else
                         radius /= scale->scale;
                 }
-                reinterpret_cast<Quad119*>(const_cast<float*>(DAT_011fd9a8))[index].x = transformedPos.x;
-                reinterpret_cast<Quad119*>(const_cast<float*>(DAT_011fd9a8))[index].y = transformedPos.y;
-                reinterpret_cast<Quad119*>(const_cast<float*>(DAT_011fd9a8))[index].z = transformedPos.z;
-                reinterpret_cast<Quad119*>(const_cast<float*>(DAT_011fd9a8))[index].w = radius;
+                reinterpret_cast<Quad119*>(const_cast<float*>(g_afLightPositionRadiusArray))[index].x = transformedPos.x;
+                reinterpret_cast<Quad119*>(const_cast<float*>(g_afLightPositionRadiusArray))[index].y = transformedPos.y;
+                reinterpret_cast<Quad119*>(const_cast<float*>(g_afLightPositionRadiusArray))[index].z = transformedPos.z;
+                reinterpret_cast<Quad119*>(const_cast<float*>(g_afLightPositionRadiusArray))[index].w = radius;
             }
             else
             {
-                P3_bbb890 lightDirection;
-                lightDirection.x = -reinterpret_cast<const Quad119*>(DAT_011fa1f0)[index].x;
-                lightDirection.y = -reinterpret_cast<const Quad119*>(DAT_011fa1f0)[index].y;
-                lightDirection.z = -reinterpret_cast<const Quad119*>(DAT_011fa1f0)[index].z;
-                P3_bbb890 transformedPos;
-                D3DXVec3TransformNormal_00ee6df2(&transformedPos, &lightDirection, &matrix);
+                UpdateTransformedPosition_P3 lightDirection;
+                lightDirection.x = -reinterpret_cast<const Quad119*>(g_akWaterTintColors)[index].x;
+                lightDirection.y = -reinterpret_cast<const Quad119*>(g_akWaterTintColors)[index].y;
+                lightDirection.z = -reinterpret_cast<const Quad119*>(g_akWaterTintColors)[index].z;
+                UpdateTransformedPosition_P3 transformedPos;
+                D3DXVec3TransformCoord_00ee6df2(&transformedPos, &lightDirection, &matrix);
                 D3DXVec3Normalize_00ee6dec(&lightDirection, &transformedPos);
-                reinterpret_cast<Quad119*>(const_cast<float*>(DAT_011fd9a8))[index].x = lightDirection.x;
-                reinterpret_cast<Quad119*>(const_cast<float*>(DAT_011fd9a8))[index].y = lightDirection.y;
-                reinterpret_cast<Quad119*>(const_cast<float*>(DAT_011fd9a8))[index].z = lightDirection.z;
-                reinterpret_cast<Quad119*>(const_cast<float*>(DAT_011fd9a8))[index].w =
-                    reinterpret_cast<const Quad119*>(DAT_011fa1f0)[index].w;
+                reinterpret_cast<Quad119*>(const_cast<float*>(g_afLightPositionRadiusArray))[index].x = lightDirection.x;
+                reinterpret_cast<Quad119*>(const_cast<float*>(g_afLightPositionRadiusArray))[index].y = lightDirection.y;
+                reinterpret_cast<Quad119*>(const_cast<float*>(g_afLightPositionRadiusArray))[index].z = lightDirection.z;
+                reinterpret_cast<Quad119*>(const_cast<float*>(g_afLightPositionRadiusArray))[index].w =
+                    reinterpret_cast<const Quad119*>(g_akWaterTintColors)[index].w;
             }
         }
     }
-    Quad119& diffuseColor = *reinterpret_cast<Quad119*>(const_cast<unsigned char*>(DAT_011FA0D0));
-    if (DAT_011f941e && (pProperty->flags & 0x400) > 0 && pass->count > 0 && !pass->lights[0]->kind)
+    Quad119& diffuseColor = *reinterpret_cast<Quad119*>(const_cast<unsigned char*>(g_akShaderTintColors));
+    if (g_bNoSky_011f941e_2 && (pProperty->flags & 0x400) > 0 && pass->count > 0 && !pass->lights[0]->kind)
     {
-        diffuseColor = QMul(diffuseColor, DAT_011f9184);
+        diffuseColor = QMul(diffuseColor, g_fImageSpaceLightDimmer);
     }
     if (id == 0x24b)
     {
         scale = 0;
-        if (DAT_011f91b8 != 10)
+        if (g_uiShaderRenderMode != 10)
         {
-            Light119* light = pProperty->FUN_00b70590(reinterpret_cast<void*&>(scale));
+            Light119* light = pProperty->GetFirstActiveLight(reinterpret_cast<void*&>(scale));
             if (!light || !light->kind)
-                diffuseColor = *reinterpret_cast<const Quad119*>(DAT_011FA0C0);
+                diffuseColor = *reinterpret_cast<const Quad119*>(g_akTintColorConstants);
         }
         else
         {
-            Light119* light = pProperty->FUN_00b70590(reinterpret_cast<void*&>(scale));
+            Light119* light = pProperty->GetFirstActiveLight(reinterpret_cast<void*&>(scale));
             if (!light || !light->kind)
             {
                 Quad119 color;
-                color.x = DAT_01016248;
-                color.y = DAT_01016248;
-                color.z = DAT_01016248;
+                color.x = kFloat_0p5_01016248;
+                color.y = kFloat_0p5_01016248;
+                color.z = kFloat_0p5_01016248;
                 color.w = 1.0f;
                 diffuseColor = color;
             }
@@ -12144,7 +12151,7 @@ void __stdcall UpdateLightPass(Property119* pProperty, Pass119* pass, M_bbb890 m
 }
 
 // 0x00b79d70  mov al,[ecx+0x10]; ret
-struct C00b79d70
+struct IsShaderInitialized_Class
 {
     char pad00[0x10];
     unsigned char m10;
@@ -12152,14 +12159,14 @@ struct C00b79d70
 };
 
 // @fnv 0x00b79d70
-// src: COMMUNITY 0x00b79d70
-unsigned char C00b79d70::NiShader_IsInitialized()
+// src: GUESS 0x00b79d70 (confidence: medium)
+unsigned char IsShaderInitialized_Class::NiShader_IsInitialized()
 {
     return m10;
 }
 
 // 0x00b79d90  mov al,[ecx+0x20]; ret
-struct C00b79d90
+struct NiD3DShaderInterface_GetIsBestImplementation_Class
 {
     char pad00[0x20];
     unsigned char m20;
@@ -12168,12 +12175,12 @@ struct C00b79d90
 
 // @fnv 0x00b79d90
 // src: COMMUNITY 0x00b79d90
-unsigned char C00b79d90::NiD3DShaderInterface_GetIsBestImplementation()
+unsigned char NiD3DShaderInterface_GetIsBestImplementation_Class::NiD3DShaderInterface_GetIsBestImplementation()
 {
     return m20;
 }
 
-namespace fnv_00bfbf60 {
+namespace fnv_PresetEnvMapPasses_2x {
 struct StageReturn
 {
     char m_acPad00[0x8];
@@ -12193,49 +12200,49 @@ void AssignStageFromPool(StageReturn*& rpkStage);
 void ConfigureBeamStage(StageReturn* apStage, unsigned int aiStageNum, unsigned int aiAddressValue, unsigned int aiMipFilter,
                         unsigned int abAniso);
 
-struct StagePtr_bfbf60
+struct ShadowLightShader_StagePtr
 {
     StageReturn* m_pObject;
-    StagePtr_bfbf60() : m_pObject(0)
+    ShadowLightShader_StagePtr() : m_pObject(0)
     {}
-    ~StagePtr_bfbf60()
+    ~ShadowLightShader_StagePtr()
     {
         if (m_pObject != 0)
             m_pObject->DecRefCount();
     }
 };
 
-extern NiPointer<NiD3DPass> DAT_011fe918;
-extern NiPointer<NiD3DPass> DAT_011fe91c;
-extern NiPointer<NiD3DPass> DAT_011fe920;
-extern NiPointer<NiD3DPass> DAT_011fe924;
-extern NiD3DVertexShader* DAT_011fdf24;
-extern NiD3DVertexShader* DAT_011fdf28;
-extern NiD3DVertexShader* DAT_011fdf2c;
-extern NiD3DPixelShader* DAT_011fdbec;
-extern NiD3DPixelShader* DAT_011fdbf0;
-extern NiD3DPixelShader* DAT_011fdbf4;
-extern unsigned int DAT_011fd5a0;
-extern unsigned int DAT_011fd5a4;
-extern unsigned int DAT_011fd5a8;
-extern unsigned int DAT_011fd5ac;
-extern unsigned int DAT_011fc9c0;
-extern unsigned int DAT_011fc9c4;
-extern unsigned int DAT_011fc9c8;
-extern unsigned int DAT_011fc9cc;
-extern unsigned int DAT_011f9544;
+extern NiPointer<NiD3DPass> g_spEnvMapPass2x_0;
+extern NiPointer<NiD3DPass> g_spEnvMapPass2x_1;
+extern NiPointer<NiD3DPass> g_spEnvMapPass2x_2;
+extern NiPointer<NiD3DPass> g_spEnvMapPass2x_3;
+extern NiD3DVertexShader* g_spEnvMapVertexShader_0;
+extern NiD3DVertexShader* g_spEnvMapVertexShader_1;
+extern NiD3DVertexShader* g_spEnvMapVertexShader_2;
+extern NiD3DPixelShader* g_spEnvMap2xPixelShader_0;
+extern NiD3DPixelShader* g_spEnvMap2xPixelShader_1;
+extern NiD3DPixelShader* g_spEnvMap2xPixelShader_2;
+extern unsigned int g_auiEnvMapPassFlags2x_0;
+extern unsigned int g_auiEnvMapPassFlags2x_1;
+extern unsigned int g_auiEnvMapPassFlags2x_2;
+extern unsigned int g_auiEnvMapPassFlags2x_3;
+extern unsigned int g_uiEnvMapPassFlags_2x_0;
+extern unsigned int g_uiEnvMapPassFlags_2x_1;
+extern unsigned int g_uiEnvMapPassFlags_2x_2;
+extern unsigned int g_uiEnvMapPassFlags_2x_3;
+extern unsigned int g_spDefaultCubeMap;
 
 // For each of four global passes, fills missing stages, assigns shader programs, sets render states and writes per-pass constants.
 // @fnv 0x00bfbf60
-// src: COMMUNITY 0x00bfbf60
+// src: XBOX_RETAIL_PDB 0x00bfbf60
 // pdb: ShadowLightShader::PresetEnvMapPasses_2x | ShadowLightShader_Preset_2x.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void ShadowLightShader_PresetEnvMapPasses_2x()
 {
     NiPointer<NiD3DPass> spRenderPass;
-    StagePtr_bfbf60 spStage;
+    ShadowLightShader_StagePtr spStage;
 
-    spRenderPass = DAT_011fe918;
+    spRenderPass = g_spEnvMapPass2x_0;
     unsigned int uiStageCount = spRenderPass->m_uiStageCount;
     if (uiStageCount < 4)
     {
@@ -12252,8 +12259,8 @@ void ShadowLightShader_PresetEnvMapPasses_2x()
         ConfigureBeamStage(spStage.m_pObject, 3, 1, 2, 1);
         spRenderPass->NiD3DPass_SetStage(spRenderPass->m_uiCurrentStage, reinterpret_cast<::BeamStage*>(spStage.m_pObject));
     }
-    spRenderPass->m_spVertexShader = DAT_011fdf24;
-    spRenderPass->m_spPixelShader = DAT_011fdbec;
+    spRenderPass->m_spVertexShader = g_spEnvMapVertexShader_0;
+    spRenderPass->m_spPixelShader = g_spEnvMap2xPixelShader_0;
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x1b, 1, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x13, 2, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x14, 2, true);
@@ -12261,10 +12268,10 @@ void ShadowLightShader_PresetEnvMapPasses_2x()
     spRenderPass->GetRenderStateGroup()->SetRenderState(7, 1, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x17, 3, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0xe, 0, true);
-    DAT_011fd5a0 = 0x704;
-    DAT_011fc9c0 = 0x24;
+    g_auiEnvMapPassFlags2x_0 = 0x704;
+    g_uiEnvMapPassFlags_2x_0 = 0x24;
 
-    spRenderPass = DAT_011fe91c;
+    spRenderPass = g_spEnvMapPass2x_1;
     if (spRenderPass->m_uiStageCount < 4)
     {
         AssignStageFromPool(spStage.m_pObject);
@@ -12280,8 +12287,8 @@ void ShadowLightShader_PresetEnvMapPasses_2x()
         ConfigureBeamStage(spStage.m_pObject, 3, 1, 2, 1);
         spRenderPass->NiD3DPass_SetStage(spRenderPass->m_uiCurrentStage, reinterpret_cast<::BeamStage*>(spStage.m_pObject));
     }
-    spRenderPass->m_spVertexShader = DAT_011fdf28;
-    spRenderPass->m_spPixelShader = DAT_011fdbec;
+    spRenderPass->m_spVertexShader = g_spEnvMapVertexShader_1;
+    spRenderPass->m_spPixelShader = g_spEnvMap2xPixelShader_0;
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x1b, 1, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x13, 2, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x14, 2, true);
@@ -12289,10 +12296,10 @@ void ShadowLightShader_PresetEnvMapPasses_2x()
     spRenderPass->GetRenderStateGroup()->SetRenderState(7, 1, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x17, 3, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0xe, 0, true);
-    DAT_011fd5a4 = 0x2f00;
-    DAT_011fc9c4 = 0x24;
+    g_auiEnvMapPassFlags2x_1 = 0x2f00;
+    g_uiEnvMapPassFlags_2x_1 = 0x24;
 
-    spRenderPass = DAT_011fe920;
+    spRenderPass = g_spEnvMapPass2x_2;
     if (spRenderPass->m_uiStageCount < 4)
     {
         AssignStageFromPool(spStage.m_pObject);
@@ -12308,8 +12315,8 @@ void ShadowLightShader_PresetEnvMapPasses_2x()
         ConfigureBeamStage(spStage.m_pObject, 3, 1, 2, 1);
         spRenderPass->NiD3DPass_SetStage(spRenderPass->m_uiCurrentStage, reinterpret_cast<::BeamStage*>(spStage.m_pObject));
     }
-    spRenderPass->m_spVertexShader = DAT_011fdf24;
-    spRenderPass->m_spPixelShader = DAT_011fdbf0;
+    spRenderPass->m_spVertexShader = g_spEnvMapVertexShader_0;
+    spRenderPass->m_spPixelShader = g_spEnvMap2xPixelShader_1;
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x1b, 1, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x13, 2, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x14, 2, true);
@@ -12317,10 +12324,10 @@ void ShadowLightShader_PresetEnvMapPasses_2x()
     spRenderPass->GetRenderStateGroup()->SetRenderState(7, 1, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x17, 3, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0xe, 0, true);
-    DAT_011fd5a8 = 0x704;
-    DAT_011fc9c8 = 0x24;
+    g_auiEnvMapPassFlags2x_2 = 0x704;
+    g_uiEnvMapPassFlags_2x_2 = 0x24;
 
-    spRenderPass = DAT_011fe924;
+    spRenderPass = g_spEnvMapPass2x_3;
     if (spRenderPass->m_uiStageCount < 2)
     {
         AssignStageFromPool(spStage.m_pObject);
@@ -12328,12 +12335,12 @@ void ShadowLightShader_PresetEnvMapPasses_2x()
         spRenderPass->NiD3DPass_SetStage(spRenderPass->m_uiCurrentStage, reinterpret_cast<::BeamStage*>(spStage.m_pObject));
         AssignStageFromPool(spStage.m_pObject);
         ConfigureBeamStage(spStage.m_pObject, 1, 1, 2, 1);
-        spStage.m_pObject->m_uiUnk08 = DAT_011f9544;
+        spStage.m_pObject->m_uiUnk08 = g_spDefaultCubeMap;
         spStage.m_pObject->m_uiUnk0c = 1;
         spRenderPass->NiD3DPass_SetStage(spRenderPass->m_uiCurrentStage, reinterpret_cast<::BeamStage*>(spStage.m_pObject));
     }
-    spRenderPass->m_spVertexShader = DAT_011fdf2c;
-    spRenderPass->m_spPixelShader = DAT_011fdbf4;
+    spRenderPass->m_spVertexShader = g_spEnvMapVertexShader_2;
+    spRenderPass->m_spPixelShader = g_spEnvMap2xPixelShader_2;
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x1b, 1, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x13, 2, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x14, 2, true);
@@ -12341,18 +12348,18 @@ void ShadowLightShader_PresetEnvMapPasses_2x()
     spRenderPass->GetRenderStateGroup()->SetRenderState(7, 1, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x17, 3, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0xe, 0, true);
-    DAT_011fd5ac = 0x40704;
-    DAT_011fc9cc = 0x2c;
+    g_auiEnvMapPassFlags2x_3 = 0x40704;
+    g_uiEnvMapPassFlags_2x_3 = 0x2c;
 }
-}  // namespace fnv_00bfbf60
+}  // namespace fnv_PresetEnvMapPasses_2x
 
-namespace fnv_00c01c20 {
+namespace fnv_PresetVelocityPasses_2x {
 class FNVConfigMap
 {
   public:
     void SetNodeValue(unsigned int id, unsigned int value, unsigned int enabled);
 };
-FNVConfigMap* __cdecl FUN_00e7f5d0();
+FNVConfigMap* __cdecl GetFreeRenderStateGroup();
 struct FNVConfigObject
 {
     unsigned int unk00;
@@ -12381,7 +12388,7 @@ struct FNVConfigObject
     NiPointer<NiD3DShaderConstantMap> m_spBeta;
     unsigned int unk60;
     unsigned int m_uiReferences;
-    void FUN_00e80190();
+    void ReturnPassToPool();
     void IncRefCount()
     {
         ++m_uiReferences;
@@ -12389,19 +12396,19 @@ struct FNVConfigObject
     void DecRefCount()
     {
         if (--m_uiReferences == 0)
-            FUN_00e80190();
+            ReturnPassToPool();
     }
 };
-extern NiPointer<FNVConfigObject> DAT_011fe7a0;
-extern NiPointer<FNVConfigObject> DAT_011fe7a4;
-extern NiD3DShaderConstantMap* DAT_011fdf8c;
-extern NiD3DShaderConstantMap* DAT_011fdf90;
-extern NiD3DShaderConstantMap* DAT_011fdc44;
-extern unsigned int DAT_011fd428;
-extern unsigned int DAT_011fd42c;
-extern unsigned int DAT_011fc848;
-extern unsigned int DAT_011fc84c;
-extern const float DAT_01200458;
+extern NiPointer<FNVConfigObject> g_spVelocityPass2x_0;
+extern NiPointer<FNVConfigObject> g_spVelocityPass2x_1;
+extern NiD3DShaderConstantMap* g_spVelocityConstantMap_0;
+extern NiD3DShaderConstantMap* g_spVelocityConstantMap_1;
+extern NiD3DShaderConstantMap* g_spVelocity2xPixelShader_0;
+extern unsigned int g_uiVelocity2xPassFlags_0;
+extern unsigned int g_uiVelocity2xPassFlags_1;
+extern unsigned int g_uiVelocityPassFlags_2x_0;
+extern unsigned int g_uiVelocityPassFlags_2x_1;
+extern const float g_fDecalDepthBias;
 
 // Assigns shader constant maps and config values to two FNVConfigObject instances and sets four global constants.
 // @fnv 0x00c01c20
@@ -12412,76 +12419,76 @@ void __cdecl ShadowLightShader_PresetVelocityPasses_2x()
 {
     NiPointer<FNVConfigObject> p;
     NiPointer<FNVConfigObject> unused;
-    p = DAT_011fe7a0;
-    p->m_spBeta = DAT_011fdf8c;
-    p->m_spAlpha = DAT_011fdc44;
+    p = g_spVelocityPass2x_0;
+    p->m_spBeta = g_spVelocityConstantMap_0;
+    p->m_spAlpha = g_spVelocity2xPixelShader_0;
     if (!p->m_pConfig)
-        p->m_pConfig = FUN_00e7f5d0();
+        p->m_pConfig = GetFreeRenderStateGroup();
     p->m_pConfig->SetNodeValue(27, 0, 1);
     if (!p->m_pConfig)
-        p->m_pConfig = FUN_00e7f5d0();
+        p->m_pConfig = GetFreeRenderStateGroup();
     p->m_pConfig->SetNodeValue(15, 0, 1);
     if (!p->m_pConfig)
-        p->m_pConfig = FUN_00e7f5d0();
+        p->m_pConfig = GetFreeRenderStateGroup();
     p->m_pConfig->SetNodeValue(7, 1, 1);
     if (!p->m_pConfig)
-        p->m_pConfig = FUN_00e7f5d0();
+        p->m_pConfig = GetFreeRenderStateGroup();
     p->m_pConfig->SetNodeValue(23, 4, 1);
     if (!p->m_pConfig)
-        p->m_pConfig = FUN_00e7f5d0();
+        p->m_pConfig = GetFreeRenderStateGroup();
     p->m_pConfig->SetNodeValue(14, 1, 1);
     union FNVBits
     {
         float f;
         unsigned int u;
     } floatBits;
-    floatBits.f = DAT_01200458;
+    floatBits.f = g_fDecalDepthBias;
     if (!p->m_pConfig)
-        p->m_pConfig = FUN_00e7f5d0();
+        p->m_pConfig = GetFreeRenderStateGroup();
     p->m_pConfig->SetNodeValue(195, floatBits.u, 1);
     if (!p->m_pConfig)
-        p->m_pConfig = FUN_00e7f5d0();
+        p->m_pConfig = GetFreeRenderStateGroup();
     p->m_pConfig->SetNodeValue(22, 1, 1);
-    DAT_011fd428 = 0x384000;
-    DAT_011fc848 = 0;
-    p = DAT_011fe7a4;
+    g_uiVelocity2xPassFlags_0 = 0x384000;
+    g_uiVelocityPassFlags_2x_0 = 0;
+    p = g_spVelocityPass2x_1;
     {
-        p->m_spBeta = DAT_011fdf90;
-        p->m_spAlpha = DAT_011fdc44;
+        p->m_spBeta = g_spVelocityConstantMap_1;
+        p->m_spAlpha = g_spVelocity2xPixelShader_0;
         if (!p->m_pConfig)
-            p->m_pConfig = FUN_00e7f5d0();
+            p->m_pConfig = GetFreeRenderStateGroup();
         p->m_pConfig->SetNodeValue(27, 0, 1);
         if (!p->m_pConfig)
-            p->m_pConfig = FUN_00e7f5d0();
+            p->m_pConfig = GetFreeRenderStateGroup();
         p->m_pConfig->SetNodeValue(15, 0, 1);
         if (!p->m_pConfig)
-            p->m_pConfig = FUN_00e7f5d0();
+            p->m_pConfig = GetFreeRenderStateGroup();
         p->m_pConfig->SetNodeValue(7, 1, 1);
         if (!p->m_pConfig)
-            p->m_pConfig = FUN_00e7f5d0();
+            p->m_pConfig = GetFreeRenderStateGroup();
         p->m_pConfig->SetNodeValue(23, 4, 1);
         if (!p->m_pConfig)
-            p->m_pConfig = FUN_00e7f5d0();
+            p->m_pConfig = GetFreeRenderStateGroup();
         p->m_pConfig->SetNodeValue(14, 1, 1);
         union FNVBits
         {
             float f;
             unsigned int u;
         } floatBits;
-        floatBits.f = DAT_01200458;
+        floatBits.f = g_fDecalDepthBias;
         if (!p->m_pConfig)
-            p->m_pConfig = FUN_00e7f5d0();
+            p->m_pConfig = GetFreeRenderStateGroup();
         p->m_pConfig->SetNodeValue(195, floatBits.u, 1);
         if (!p->m_pConfig)
-            p->m_pConfig = FUN_00e7f5d0();
+            p->m_pConfig = GetFreeRenderStateGroup();
         p->m_pConfig->SetNodeValue(22, 1, 1);
     }
-    DAT_011fd42c = 0x389800;
-    DAT_011fc84c = 0;
+    g_uiVelocity2xPassFlags_1 = 0x389800;
+    g_uiVelocityPassFlags_2x_1 = 0;
 }
-}  // namespace fnv_00c01c20
+}  // namespace fnv_PresetVelocityPasses_2x
 
-namespace fnv_00c01f60 {
+namespace fnv_PresetLocalMapPasses_2x {
 
 
 
@@ -12509,27 +12516,27 @@ class DummyStage
     }
 };
 
-extern NiPointer<NiD3DPass> DAT_011fe7a8;
-extern NiPointer<NiD3DPass> DAT_011fe7ac;
-extern NiPointer<NiD3DPass> DAT_011fe7b0;
+extern NiPointer<NiD3DPass> g_spLocalMapPass2x_0;
+extern NiPointer<NiD3DPass> g_spLocalMapPass2x_1;
+extern NiPointer<NiD3DPass> g_spLocalMapPass2x_2;
 
-extern NiD3DVertexShader* DAT_011fdfac;
-extern NiD3DVertexShader* DAT_011fdfb0;
-extern NiD3DVertexShader* DAT_011fdfb4;
+extern NiD3DVertexShader* g_spLocalMapVertexShader_0;
+extern NiD3DVertexShader* g_spLocalMapVertexShader_1;
+extern NiD3DVertexShader* g_spLocalMapVertexShader_2;
 
-extern NiD3DPixelShader* DAT_011fdc64;
-extern NiD3DPixelShader* DAT_011fdc68;
+extern NiD3DPixelShader* g_spLocalMap2xPixelShader_0;
+extern NiD3DPixelShader* g_spLocalMap2xPixelShader_1;
 
-extern unsigned int DAT_011fd430;
-extern unsigned int DAT_011fd434;
-extern unsigned int DAT_011fd438;
+extern unsigned int g_uiLocalMap2xPassFlags_0;
+extern unsigned int g_uiLocalMap2xPassFlags_1;
+extern unsigned int g_uiLocalMap2xPassFlags_2;
 
-extern unsigned int DAT_011fc850;
-extern unsigned int DAT_011fc854;
-extern unsigned int DAT_011fc858;
+extern unsigned int g_uiLocalMapPassFlags_2x_0;
+extern unsigned int g_uiLocalMapPassFlags_2x_1;
+extern unsigned int g_uiLocalMapPassFlags_2x_2;
 
 // @fnv 0x00c01f60
-// src: COMMUNITY 0x00c01f60
+// src: XBOX_RETAIL_PDB 0x00c01f60
 // pdb: ShadowLightShader::PresetLocalMapPasses_2x | ShadowLightShader_Preset_2x.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void ShadowLightShader_PresetLocalMapPasses_2x()
@@ -12537,48 +12544,48 @@ void ShadowLightShader_PresetLocalMapPasses_2x()
     NiPointer<NiD3DPass> spRenderPass;
     DummyStage spStage;
 
-    spRenderPass = DAT_011fe7a8;
-    spRenderPass->m_spVertexShader = DAT_011fdfac;
-    spRenderPass->m_spPixelShader = DAT_011fdc64;
+    spRenderPass = g_spLocalMapPass2x_0;
+    spRenderPass->m_spVertexShader = g_spLocalMapVertexShader_0;
+    spRenderPass->m_spPixelShader = g_spLocalMap2xPixelShader_0;
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x1b, 0, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0xf, 0, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(7, 1, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x17, 4, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0xe, 1, true);
-    DAT_011fd430 = 0x4000;
-    DAT_011fc850 = 0;
+    g_uiLocalMap2xPassFlags_0 = 0x4000;
+    g_uiLocalMapPassFlags_2x_0 = 0;
 
-    spRenderPass = DAT_011fe7ac;
-    spRenderPass->m_spVertexShader = DAT_011fdfb0;
-    spRenderPass->m_spPixelShader = DAT_011fdc64;
+    spRenderPass = g_spLocalMapPass2x_1;
+    spRenderPass->m_spVertexShader = g_spLocalMapVertexShader_1;
+    spRenderPass->m_spPixelShader = g_spLocalMap2xPixelShader_0;
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x1b, 0, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0xf, 0, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(7, 1, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x17, 4, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0xe, 1, true);
-    DAT_011fd434 = 0x8800;
-    DAT_011fc854 = 0;
+    g_uiLocalMap2xPassFlags_1 = 0x8800;
+    g_uiLocalMapPassFlags_2x_1 = 0;
 
-    spRenderPass = DAT_011fe7b0;
-    spRenderPass->m_spVertexShader = DAT_011fdfb4;
-    spRenderPass->m_spPixelShader = DAT_011fdc68;
+    spRenderPass = g_spLocalMapPass2x_2;
+    spRenderPass->m_spVertexShader = g_spLocalMapVertexShader_2;
+    spRenderPass->m_spPixelShader = g_spLocalMap2xPixelShader_1;
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x1b, 0, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0xf, 0, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(7, 1, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0x17, 8, true);
     spRenderPass->GetRenderStateGroup()->SetRenderState(0xe, 1, true);
-    DAT_011fd438 = 0;
-    DAT_011fc858 = 0;
+    g_uiLocalMap2xPassFlags_2 = 0;
+    g_uiLocalMapPassFlags_2x_2 = 0;
 }
-}  // namespace fnv_00c01f60
+}  // namespace fnv_PresetLocalMapPasses_2x
 
 struct LightManager
 {
     void NiDX9Renderer_CalculateBoneMatrices(void* geometry, int transform, int flag0, int pass, int enabled);
 };
-extern LightManager* DAT_011f9508;
-extern void* DAT_0126f74c;
-extern "C" const char DAT_010A1CAC[];
+extern LightManager* g_pkRenderer_011f9508;
+extern void* g_pCurrentShaderObject_0126f74c;
+extern "C" const char kBoneMatrix3[];
 
 struct ShaderVirtualObject
 {
@@ -12602,20 +12609,20 @@ struct ShaderAdapter : ShadowLightShader
 int ShaderAdapter::ApplyShaderConstants(int a1, void* geometry, void* constantData, int a4, int a5, int a6,
                                         int transform, int a8)
 {
-    if ((constantData && *reinterpret_cast<int*>(layoutPadding38) == 0 && DAT_011fec00.m_pObject &&
-         *reinterpret_cast<char*>(reinterpret_cast<char*>(DAT_011fec00.m_pObject) + 8)) ||
+    if ((constantData && *reinterpret_cast<int*>(layoutPadding38) == 0 && g_spBoneMatrix3ConstantEntry.m_pObject &&
+         *reinterpret_cast<char*>(reinterpret_cast<char*>(g_spBoneMatrix3ConstantEntry.m_pObject) + 8)) ||
         m_spSecondShaderConstantMap.m_pObject == spTexEffectVConstantMap.m_pObject)
     {
-        DAT_011f9508->NiDX9Renderer_CalculateBoneMatrices(geometry, transform, 0, 3, 1);
+        g_pkRenderer_011f9508->NiDX9Renderer_CalculateBoneMatrices(geometry, transform, 0, 3, 1);
         void* geometryData = *reinterpret_cast<void**>(reinterpret_cast<char*>(geometry) + 0x28);
         if (m_spSecondShaderConstantMap.m_pObject == spTexEffectVConstantMap.m_pObject)
         {
             ShaderVirtualObject* pass =
-                *reinterpret_cast<ShaderVirtualObject**>(reinterpret_cast<char*>(DAT_0126f74c) + 0x5c);
+                *reinterpret_cast<ShaderVirtualObject**>(reinterpret_cast<char*>(g_pCurrentShaderObject_0126f74c) + 0x5c);
             ShaderVirtualObject* map = reinterpret_cast<ShaderVirtualObject*>(spTexEffectVConstantMap.m_pObject);
             void** applySlot = pass->vtable + 30;
             void* result = reinterpret_cast<FindConstantFn>(reinterpret_cast<void* volatile*>(map->vtable)[28])(
-                map, DAT_010A1CAC, geometryData,
+                map, kBoneMatrix3, geometryData,
                 *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(constantData) + 0x20), 3,
                 *reinterpret_cast<void**>(reinterpret_cast<char*>(constantData) + 4));
             reinterpret_cast<ApplyConstantFn>(*applySlot)(pass, result);
@@ -12623,9 +12630,9 @@ int ShaderAdapter::ApplyShaderConstants(int a1, void* geometry, void* constantDa
         else
         {
             ShaderVirtualObject* pass =
-                *reinterpret_cast<ShaderVirtualObject**>(reinterpret_cast<char*>(DAT_0126f74c) + 0x5c);
+                *reinterpret_cast<ShaderVirtualObject**>(reinterpret_cast<char*>(g_pCurrentShaderObject_0126f74c) + 0x5c);
             reinterpret_cast<ApplyConstantDataFn>(pass->vtable[30])(
-                pass, DAT_011fec00.m_pObject, geometryData,
+                pass, g_spBoneMatrix3ConstantEntry.m_pObject, geometryData,
                 *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(constantData) + 0x20), 3,
                 *reinterpret_cast<void**>(reinterpret_cast<char*>(constantData) + 4));
         }
@@ -12633,7 +12640,7 @@ int ShaderAdapter::ApplyShaderConstants(int a1, void* geometry, void* constantDa
     return 0;
 }
 
-namespace fnv_00beac70 {
+namespace fnv_PresetTextureEffectPasses_1x {
 struct StageReturn : public NiMemObject
 {
     int unk00;
@@ -12771,22 +12778,23 @@ class PassPointer
     }
 };
 
-extern PassPointer DAT_011fe930;
-extern PassPointer DAT_011fe934;
-extern NiD3DShaderConstantMap* DAT_011fde00;
-extern NiD3DShaderConstantMap* DAT_011fde58;
-extern NiD3DShaderConstantMap* DAT_011fdb00;
-extern int DAT_011fd5b8;
-extern int DAT_011fd5bc;
-extern int DAT_011fc9d8;
-extern int DAT_011fc9dc;
+extern PassPointer g_spBeamPass_0;
+extern PassPointer g_spBeamPass_1;
+extern NiD3DShaderConstantMap* g_spBeamVertexShader_30;
+extern NiD3DShaderConstantMap* g_spBeamVertexShader_52;
+extern NiD3DShaderConstantMap* g_spBeamPassShader;
+extern int g_auiBeamPassFlags_0;
+extern int g_auiBeamPassFlags_1;
+extern int g_uiBeamPassFlags_0;
+extern int g_uiBeamPassFlags_1;
 
 extern void AssignStageFromPool(StageReturn*&);
 extern int ConfigureBeamStage(void*, int, int, int, int);
-extern PassSubObject* FUN_00e7f5d0();
+extern PassSubObject* GetFreeRenderStateGroup();
 
 // Configures two beam render passes by assigning stages, setting shader constant maps, and updating sub-object node values.
 // @fnv 0x00beac70
+// src: XBOX_DEBUG_PDB 0x00beac70
 // pdb: ShadowLightShader::PresetTextureEffectPasses_1x | ShadowLightShader_Preset_1x.obj | debug, object-file gap fill, medium
 // pdb locals: sppass, spstage
 void ConfigureBeamPasses()
@@ -12794,7 +12802,7 @@ void ConfigureBeamPasses()
     PassPointer spRenderPass;
     StageReturnHolder stageReturn;
 
-    spRenderPass = DAT_011fe930;
+    spRenderPass = g_spBeamPass_0;
 
     unsigned int type = spRenderPass->unk18;
     if (type < 2)
@@ -12807,55 +12815,55 @@ void ConfigureBeamPasses()
         spRenderPass->NiD3DPass_SetStage(spRenderPass->unk14, stageReturn.m_pObject);
     }
 
-    spRenderPass->unk5c = DAT_011fde00;
-    spRenderPass->unk44 = DAT_011fdb00;
+    spRenderPass->unk5c = g_spBeamVertexShader_30;
+    spRenderPass->unk44 = g_spBeamPassShader;
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(0x1b, 1, 1);
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(0x13, 5, 1);
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(0x14, 6, 1);
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(0xf, 0, 1);
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(7, 1, 1);
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(0x17, 3, 1);
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(0xe, 0, 1);
 
-    DAT_011fd5b8 = 0;
-    DAT_011fc9d8 = 0;
+    g_auiBeamPassFlags_0 = 0;
+    g_uiBeamPassFlags_0 = 0;
 
-    spRenderPass = DAT_011fe934;
+    spRenderPass = g_spBeamPass_1;
 
     if (spRenderPass->unk18 < 2)
     {
@@ -12867,57 +12875,57 @@ void ConfigureBeamPasses()
         spRenderPass->NiD3DPass_SetStage(spRenderPass->unk14, stageReturn.m_pObject);
     }
 
-    spRenderPass->unk5c = DAT_011fde58;
-    spRenderPass->unk44 = DAT_011fdb00;
+    spRenderPass->unk5c = g_spBeamVertexShader_52;
+    spRenderPass->unk44 = g_spBeamPassShader;
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(0x1b, 1, 1);
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(0x13, 5, 1);
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(0x14, 6, 1);
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(0xf, 0, 1);
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(7, 1, 1);
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(0x17, 3, 1);
 
     if (!spRenderPass->unk30)
     {
-        spRenderPass->unk30 = FUN_00e7f5d0();
+        spRenderPass->unk30 = GetFreeRenderStateGroup();
     }
     spRenderPass->unk30->SetNodeValue(0xe, 0, 1);
 
-    DAT_011fd5bc = 0;
-    DAT_011fc9dc = 0;
+    g_auiBeamPassFlags_1 = 0;
+    g_uiBeamPassFlags_1 = 0;
 }
-}  // namespace fnv_00beac70
+}  // namespace fnv_PresetTextureEffectPasses_1x
 
-namespace fnv_00bfc860 {
+namespace fnv_PresetLandscape_2x {
 class BeamStage
 {
   public:
@@ -12940,419 +12948,419 @@ class BeamStage
 extern "C" void __cdecl AssignStageFromPool(NiPointer<BeamStage>& stage);
 extern "C" void __cdecl ConfigureBeamStage(BeamStage* apStage, unsigned int aiStageNum, unsigned char aiAddressValue, unsigned int aiMipFilter,
                                            unsigned char abAniso);
-extern unsigned char DAT_011ad80c;
-extern unsigned int DAT_011f953c, DAT_011f9540, DAT_011f9534;
-extern unsigned int DAT_011fab2c;
-extern unsigned int DAT_011fab30;
-extern unsigned int DAT_011fb09c;
-extern unsigned int DAT_011fb0a0;
-extern unsigned int DAT_011fb0a8;
-extern unsigned int DAT_011fb0ac;
-extern unsigned int DAT_011fb0b4;
-extern unsigned int DAT_011fb0b8;
-extern unsigned int DAT_011fb0bc;
-extern unsigned int DAT_011fb0c0;
-extern unsigned int DAT_011fb0c4;
-extern unsigned int DAT_011fb0c8;
-extern unsigned int DAT_011fb0cc;
-extern unsigned int DAT_011fb0d0;
-extern unsigned int DAT_011fb0d4;
-extern unsigned int DAT_011fb0d8;
-extern unsigned int DAT_011fb0dc;
-extern unsigned int DAT_011fb0e0;
-extern unsigned int DAT_011fb0e4;
-extern unsigned int DAT_011fb0e8;
-extern unsigned int DAT_011fb0ec;
-extern unsigned int DAT_011fb0f0;
-extern unsigned int DAT_011fb0f4;
-extern unsigned int DAT_011fb0f8;
-extern unsigned int DAT_011fb0fc;
-extern unsigned int DAT_011fb100;
-extern unsigned int DAT_011fb104;
-extern unsigned int DAT_011fb108;
-extern unsigned int DAT_011fb10c;
-extern unsigned int DAT_011fb110;
-extern unsigned int DAT_011fb114;
-extern unsigned int DAT_011fb118;
-extern unsigned int DAT_011fb11c;
-extern unsigned int DAT_011fb120;
-extern unsigned int DAT_011fb124;
-extern unsigned int DAT_011fb128;
-extern unsigned int DAT_011fb12c;
-extern unsigned int DAT_011fb130;
-extern unsigned int DAT_011fb134;
-extern unsigned int DAT_011fb138;
-extern unsigned int DAT_011fb13c;
-extern unsigned int DAT_011fb140;
-extern unsigned int DAT_011fb144;
-extern unsigned int DAT_011fb148;
-extern unsigned int DAT_011fb14c;
-extern unsigned int DAT_011fb150;
-extern unsigned int DAT_011fb154;
-extern unsigned int DAT_011fb158;
-extern unsigned int DAT_011fb15c;
-extern unsigned int DAT_011fb160;
-extern unsigned int DAT_011fb164;
-extern unsigned int DAT_011fb168;
-extern unsigned int DAT_011fb16c;
-extern unsigned int DAT_011fb170;
-extern unsigned int DAT_011fb174;
-extern unsigned int DAT_011fb178;
-extern unsigned int DAT_011fb17c;
-extern unsigned int DAT_011fb180;
-extern unsigned int DAT_011fb184;
-extern unsigned int DAT_011fb188;
-extern unsigned int DAT_011fb18c;
-extern unsigned int DAT_011fb190;
-extern unsigned int DAT_011fb194;
-extern unsigned int DAT_011fb198;
-extern unsigned int DAT_011fb19c;
-extern unsigned int DAT_011fb1a0;
-extern unsigned int DAT_011fb70c;
-extern unsigned int DAT_011fb710;
-extern unsigned int DAT_011fbc88;
-extern unsigned int DAT_011fbc8c;
-extern unsigned int DAT_011fbc9c;
-extern unsigned int DAT_011fbca0;
-extern unsigned int DAT_011fbca4;
-extern unsigned int DAT_011fbca8;
-extern unsigned int DAT_011fbcac;
-extern unsigned int DAT_011fbcb0;
-extern unsigned int DAT_011fbcb4;
-extern unsigned int DAT_011fbcb8;
-extern unsigned int DAT_011fbcbc;
-extern unsigned int DAT_011fbcc0;
-extern unsigned int DAT_011fbcc4;
-extern unsigned int DAT_011fbcc8;
-extern unsigned int DAT_011fbccc;
-extern unsigned int DAT_011fbcd0;
-extern unsigned int DAT_011fbcd4;
-extern unsigned int DAT_011fbcd8;
-extern unsigned int DAT_011fbcdc;
-extern unsigned int DAT_011fbce0;
-extern unsigned int DAT_011fbce4;
-extern unsigned int DAT_011fbce8;
-extern unsigned int DAT_011fbcec;
-extern unsigned int DAT_011fbcf0;
-extern unsigned int DAT_011fbcf4;
-extern unsigned int DAT_011fbcf8;
-extern unsigned int DAT_011fbcfc;
-extern unsigned int DAT_011fbd00;
-extern unsigned int DAT_011fbd04;
-extern unsigned int DAT_011fbd08;
-extern unsigned int DAT_011fbd0c;
-extern unsigned int DAT_011fbd10;
-extern unsigned int DAT_011fbd14;
-extern unsigned int DAT_011fbd18;
-extern unsigned int DAT_011fbd1c;
-extern unsigned int DAT_011fbd20;
-extern unsigned int DAT_011fbd24;
-extern unsigned int DAT_011fbd28;
-extern unsigned int DAT_011fbd2c;
-extern unsigned int DAT_011fbd30;
-extern unsigned int DAT_011fbd34;
-extern unsigned int DAT_011fbd38;
-extern unsigned int DAT_011fbd3c;
-extern unsigned int DAT_011fbd40;
-extern unsigned int DAT_011fbd44;
-extern unsigned int DAT_011fbd48;
-extern unsigned int DAT_011fbd4c;
-extern unsigned int DAT_011fbd50;
-extern unsigned int DAT_011fbd54;
-extern unsigned int DAT_011fbd58;
-extern unsigned int DAT_011fbd5c;
-extern unsigned int DAT_011fbd60;
-extern unsigned int DAT_011fbd64;
-extern unsigned int DAT_011fbd68;
-extern unsigned int DAT_011fbd6c;
-extern unsigned int DAT_011fbd70;
-extern unsigned int DAT_011fbd74;
-extern unsigned int DAT_011fbd78;
-extern unsigned int DAT_011fbd7c;
-extern unsigned int DAT_011fbd80;
-extern unsigned int DAT_011fc2ec;
-extern unsigned int DAT_011fc2f0;
-extern unsigned int DAT_011fc85c;
-extern unsigned int DAT_011fc860;
-extern unsigned int DAT_011fc864;
-extern unsigned int DAT_011fc868;
-extern unsigned int DAT_011fc86c;
-extern unsigned int DAT_011fc870;
-extern unsigned int DAT_011fc874;
-extern unsigned int DAT_011fc878;
-extern unsigned int DAT_011fc87c;
-extern unsigned int DAT_011fc880;
-extern unsigned int DAT_011fc884;
-extern unsigned int DAT_011fc888;
-extern unsigned int DAT_011fc88c;
-extern unsigned int DAT_011fc890;
-extern unsigned int DAT_011fc894;
-extern unsigned int DAT_011fc898;
-extern unsigned int DAT_011fc89c;
-extern unsigned int DAT_011fc8a0;
-extern unsigned int DAT_011fc8a4;
-extern unsigned int DAT_011fc8a8;
-extern unsigned int DAT_011fc8ac;
-extern unsigned int DAT_011fc8b0;
-extern unsigned int DAT_011fc8b4;
-extern unsigned int DAT_011fc8b8;
-extern unsigned int DAT_011fc8bc;
-extern unsigned int DAT_011fc8c0;
-extern unsigned int DAT_011fc8c4;
-extern unsigned int DAT_011fc8c8;
-extern unsigned int DAT_011fc8cc;
-extern unsigned int DAT_011fc8d0;
-extern unsigned int DAT_011fc8d4;
-extern unsigned int DAT_011fc8d8;
-extern unsigned int DAT_011fc8dc;
-extern unsigned int DAT_011fc8e0;
-extern unsigned int DAT_011fc8e4;
-extern unsigned int DAT_011fc8e8;
-extern unsigned int DAT_011fc8ec;
-extern unsigned int DAT_011fc8f0;
-extern unsigned int DAT_011fc8f4;
-extern unsigned int DAT_011fc8f8;
-extern unsigned int DAT_011fc8fc;
-extern unsigned int DAT_011fc900;
-extern unsigned int DAT_011fc904;
-extern unsigned int DAT_011fc908;
-extern unsigned int DAT_011fc90c;
-extern unsigned int DAT_011fc910;
-extern unsigned int DAT_011fc914;
-extern unsigned int DAT_011fc918;
-extern unsigned int DAT_011fc91c;
-extern unsigned int DAT_011fc920;
-extern unsigned int DAT_011fc924;
-extern unsigned int DAT_011fc928;
-extern unsigned int DAT_011fc92c;
-extern unsigned int DAT_011fc930;
-extern unsigned int DAT_011fc934;
-extern unsigned int DAT_011fc938;
-extern unsigned int DAT_011fc93c;
-extern unsigned int DAT_011fc940;
-extern unsigned int DAT_011fc944;
-extern unsigned int DAT_011fc948;
-extern unsigned int DAT_011fc94c;
-extern unsigned int DAT_011fc950;
-extern unsigned int DAT_011fc954;
-extern unsigned int DAT_011fc958;
-extern unsigned int DAT_011fc95c;
-extern unsigned int DAT_011fc960;
-extern unsigned int DAT_011fcecc;
-extern unsigned int DAT_011fced0;
-extern unsigned int DAT_011fd43c;
-extern unsigned int DAT_011fd440;
-extern unsigned int DAT_011fd444;
-extern unsigned int DAT_011fd448;
-extern unsigned int DAT_011fd44c;
-extern unsigned int DAT_011fd450;
-extern unsigned int DAT_011fd454;
-extern unsigned int DAT_011fd458;
-extern unsigned int DAT_011fd45c;
-extern unsigned int DAT_011fd460;
-extern unsigned int DAT_011fd464;
-extern unsigned int DAT_011fd468;
-extern unsigned int DAT_011fd46c;
-extern unsigned int DAT_011fd470;
-extern unsigned int DAT_011fd474;
-extern unsigned int DAT_011fd478;
-extern unsigned int DAT_011fd47c;
-extern unsigned int DAT_011fd480;
-extern unsigned int DAT_011fd484;
-extern unsigned int DAT_011fd488;
-extern unsigned int DAT_011fd48c;
-extern unsigned int DAT_011fd490;
-extern unsigned int DAT_011fd494;
-extern unsigned int DAT_011fd498;
-extern unsigned int DAT_011fd49c;
-extern unsigned int DAT_011fd4a0;
-extern unsigned int DAT_011fd4a4;
-extern unsigned int DAT_011fd4a8;
-extern unsigned int DAT_011fd4ac;
-extern unsigned int DAT_011fd4b0;
-extern unsigned int DAT_011fd4b4;
-extern unsigned int DAT_011fd4b8;
-extern unsigned int DAT_011fd4bc;
-extern unsigned int DAT_011fd4c0;
-extern unsigned int DAT_011fd4c4;
-extern unsigned int DAT_011fd4c8;
-extern unsigned int DAT_011fd4cc;
-extern unsigned int DAT_011fd4d0;
-extern unsigned int DAT_011fd4d4;
-extern unsigned int DAT_011fd4d8;
-extern unsigned int DAT_011fd4dc;
-extern unsigned int DAT_011fd4e0;
-extern unsigned int DAT_011fd4e4;
-extern unsigned int DAT_011fd4e8;
-extern unsigned int DAT_011fd4ec;
-extern unsigned int DAT_011fd4f0;
-extern unsigned int DAT_011fd4f4;
-extern unsigned int DAT_011fd4f8;
-extern unsigned int DAT_011fd4fc;
-extern unsigned int DAT_011fd500;
-extern unsigned int DAT_011fd504;
-extern unsigned int DAT_011fd508;
-extern unsigned int DAT_011fd50c;
-extern unsigned int DAT_011fd510;
-extern unsigned int DAT_011fd514;
-extern unsigned int DAT_011fd518;
-extern unsigned int DAT_011fd51c;
-extern unsigned int DAT_011fd520;
-extern unsigned int DAT_011fd524;
-extern unsigned int DAT_011fd528;
-extern unsigned int DAT_011fd52c;
-extern unsigned int DAT_011fd530;
-extern unsigned int DAT_011fd534;
-extern unsigned int DAT_011fd538;
-extern unsigned int DAT_011fd53c;
-extern unsigned int DAT_011fd540;
-extern NiD3DPixelShader* DAT_011fdbf8;
-extern NiD3DPixelShader* DAT_011fdbfc;
-extern NiD3DPixelShader* DAT_011fdc00;
-extern NiD3DPixelShader* DAT_011fdc0c;
-extern NiD3DPixelShader* DAT_011fdc48;
-extern NiD3DPixelShader* DAT_011fdc4c;
-extern NiD3DPixelShader* DAT_011fdc50;
-extern NiD3DPixelShader* DAT_011fdc54;
-extern NiD3DPixelShader* DAT_011fdc58;
-extern NiD3DPixelShader* DAT_011fdc5c;
-extern NiD3DPixelShader* DAT_011fdc60;
-extern NiD3DPixelShader* DAT_011fdc78;
-extern NiD3DPixelShader* DAT_011fdc7c;
-extern NiD3DPixelShader* DAT_011fdc80;
-extern NiD3DPixelShader* DAT_011fdc84;
-extern NiD3DPixelShader* DAT_011fdc88;
-extern NiD3DPixelShader* DAT_011fdc8c;
-extern NiD3DPixelShader* DAT_011fdc90;
-extern NiD3DPixelShader* DAT_011fdc94;
-extern NiD3DPixelShader* DAT_011fdc98;
-extern NiD3DPixelShader* DAT_011fdc9c;
-extern NiD3DPixelShader* DAT_011fdca0;
-extern NiD3DPixelShader* DAT_011fdca4;
-extern NiD3DPixelShader* DAT_011fdca8;
-extern NiD3DPixelShader* DAT_011fdcac;
-extern NiD3DPixelShader* DAT_011fdcb0;
-extern NiD3DPixelShader* DAT_011fdcb4;
-extern NiD3DPixelShader* DAT_011fdcb8;
-extern NiD3DPixelShader* DAT_011fdcbc;
-extern NiD3DPixelShader* DAT_011fdcc0;
-extern NiD3DPixelShader* DAT_011fdcc4;
-extern NiD3DPixelShader* DAT_011fdcc8;
-extern NiD3DPixelShader* DAT_011fdccc;
-extern NiD3DPixelShader* DAT_011fdcd0;
-extern NiD3DPixelShader* DAT_011fdcd4;
-extern NiD3DPixelShader* DAT_011fdcd8;
-extern NiD3DPixelShader* DAT_011fdcdc;
-extern NiD3DPixelShader* DAT_011fdce0;
-extern NiD3DPixelShader* DAT_011fdce4;
-extern NiD3DPixelShader* DAT_011fdce8;
-extern NiD3DPixelShader* DAT_011fdcec;
-extern NiD3DPixelShader* DAT_011fdcf0;
-extern NiD3DPixelShader* DAT_011fdcf4;
-extern NiD3DPixelShader* DAT_011fdcf8;
-extern NiD3DPixelShader* DAT_011fdcfc;
-extern NiD3DPixelShader* DAT_011fdd00;
-extern NiD3DPixelShader* DAT_011fdd04;
-extern NiD3DPixelShader* DAT_011fdd08;
-extern NiD3DPixelShader* DAT_011fdd0c;
-extern NiD3DPixelShader* DAT_011fdd10;
-extern NiD3DPixelShader* DAT_011fdd14;
-extern NiD3DPixelShader* DAT_011fdd18;
-extern NiD3DPixelShader* DAT_011fdd1c;
-extern NiD3DPixelShader* DAT_011fdd20;
-extern NiD3DPixelShader* DAT_011fdd24;
-extern NiD3DPixelShader* DAT_011fdd28;
-extern NiD3DPixelShader* DAT_011fdd2c;
-extern NiD3DPixelShader* DAT_011fdd30;
-extern NiD3DPixelShader* DAT_011fdd34;
-extern NiD3DPixelShader* DAT_011fdd38;
-extern NiD3DPixelShader* DAT_011fdd3c;
-extern NiD3DPixelShader* DAT_011fdd40;
-extern NiD3DPixelShader* DAT_011fdd44;
-extern NiD3DPixelShader* DAT_011fdd48;
-extern NiD3DPixelShader* DAT_011fdd4c;
-extern NiD3DPixelShader* DAT_011fdd50;
-extern NiD3DPixelShader* DAT_011fdd54;
-extern NiD3DPixelShader* DAT_011fdd58;
-extern NiD3DVertexShader* DAT_011fdf30;
-extern NiD3DVertexShader* DAT_011fdf34;
-extern NiD3DVertexShader* DAT_011fdf38;
-extern NiD3DVertexShader* DAT_011fdf44;
-extern NiD3DVertexShader* DAT_011fdf94;
-extern NiD3DVertexShader* DAT_011fdf98;
-extern NiD3DVertexShader* DAT_011fdf9c;
-extern NiD3DVertexShader* DAT_011fdfa0;
-extern NiD3DVertexShader* DAT_011fdfa4;
-extern NiD3DVertexShader* DAT_011fdfa8;
-extern NiD3DVertexShader* DAT_011fdfec;
-extern NiD3DVertexShader* DAT_011fdff0;
-extern NiPointer<NiD3DPass> DAT_011fe244;
-extern NiPointer<NiD3DPass> DAT_011fe248;
-extern NiPointer<NiD3DPass> DAT_011fe7b4;
-extern NiPointer<NiD3DPass> DAT_011fe7b8;
-extern NiPointer<NiD3DPass> DAT_011fe7bc;
-extern NiPointer<NiD3DPass> DAT_011fe7c0;
-extern NiPointer<NiD3DPass> DAT_011fe7c4;
-extern NiPointer<NiD3DPass> DAT_011fe7c8;
-extern NiPointer<NiD3DPass> DAT_011fe7cc;
-extern NiPointer<NiD3DPass> DAT_011fe7d0;
-extern NiPointer<NiD3DPass> DAT_011fe7d4;
-extern NiPointer<NiD3DPass> DAT_011fe7d8;
-extern NiPointer<NiD3DPass> DAT_011fe7dc;
-extern NiPointer<NiD3DPass> DAT_011fe7e0;
-extern NiPointer<NiD3DPass> DAT_011fe7e4;
-extern NiPointer<NiD3DPass> DAT_011fe7e8;
-extern NiPointer<NiD3DPass> DAT_011fe7ec;
-extern NiPointer<NiD3DPass> DAT_011fe7f0;
-extern NiPointer<NiD3DPass> DAT_011fe7f4;
-extern NiPointer<NiD3DPass> DAT_011fe7f8;
-extern NiPointer<NiD3DPass> DAT_011fe7fc;
-extern NiPointer<NiD3DPass> DAT_011fe800;
-extern NiPointer<NiD3DPass> DAT_011fe804;
-extern NiPointer<NiD3DPass> DAT_011fe808;
-extern NiPointer<NiD3DPass> DAT_011fe80c;
-extern NiPointer<NiD3DPass> DAT_011fe810;
-extern NiPointer<NiD3DPass> DAT_011fe814;
-extern NiPointer<NiD3DPass> DAT_011fe818;
-extern NiPointer<NiD3DPass> DAT_011fe81c;
-extern NiPointer<NiD3DPass> DAT_011fe820;
-extern NiPointer<NiD3DPass> DAT_011fe824;
-extern NiPointer<NiD3DPass> DAT_011fe828;
-extern NiPointer<NiD3DPass> DAT_011fe82c;
-extern NiPointer<NiD3DPass> DAT_011fe830;
-extern NiPointer<NiD3DPass> DAT_011fe834;
-extern NiPointer<NiD3DPass> DAT_011fe838;
-extern NiPointer<NiD3DPass> DAT_011fe83c;
-extern NiPointer<NiD3DPass> DAT_011fe840;
-extern NiPointer<NiD3DPass> DAT_011fe844;
-extern NiPointer<NiD3DPass> DAT_011fe848;
-extern NiPointer<NiD3DPass> DAT_011fe84c;
-extern NiPointer<NiD3DPass> DAT_011fe850;
-extern NiPointer<NiD3DPass> DAT_011fe854;
-extern NiPointer<NiD3DPass> DAT_011fe858;
-extern NiPointer<NiD3DPass> DAT_011fe85c;
-extern NiPointer<NiD3DPass> DAT_011fe860;
-extern NiPointer<NiD3DPass> DAT_011fe864;
-extern NiPointer<NiD3DPass> DAT_011fe868;
-extern NiPointer<NiD3DPass> DAT_011fe86c;
-extern NiPointer<NiD3DPass> DAT_011fe870;
-extern NiPointer<NiD3DPass> DAT_011fe874;
-extern NiPointer<NiD3DPass> DAT_011fe878;
-extern NiPointer<NiD3DPass> DAT_011fe87c;
-extern NiPointer<NiD3DPass> DAT_011fe880;
-extern NiPointer<NiD3DPass> DAT_011fe884;
-extern NiPointer<NiD3DPass> DAT_011fe888;
-extern NiPointer<NiD3DPass> DAT_011fe88c;
-extern NiPointer<NiD3DPass> DAT_011fe894;
-extern NiPointer<NiD3DPass> DAT_011fe898;
-extern NiPointer<NiD3DPass> DAT_011fe89c;
-extern NiPointer<NiD3DPass> DAT_011fe8a0;
-extern NiPointer<NiD3DPass> DAT_011fe8a4;
-extern NiPointer<NiD3DPass> DAT_011fe8a8;
-extern NiPointer<NiD3DPass> DAT_011fe8ac;
-extern NiPointer<NiD3DPass> DAT_011fe8b0;
-extern NiPointer<NiD3DPass> DAT_011fe8b4;
-extern NiPointer<NiD3DPass> DAT_011fe8b8;
+extern unsigned char g_bUseNoiseMap;
+extern unsigned int g_spNoiseTexturePrimary, g_spNoiseTextureAlternate, g_spAttenuationTexture;
+extern unsigned int g_uiLandscapePassSetting_0;
+extern unsigned int g_uiLandscapePassSetting_1;
+extern unsigned int g_uiLandscapePassValue_0;
+extern unsigned int g_uiLandscapePassValue_1;
+extern unsigned int g_uiLandscapePassValue_2;
+extern unsigned int g_uiLandscapePassValue_3;
+extern unsigned int g_uiLandscapePassValue_4;
+extern unsigned int g_uiLandscapePassValue_5;
+extern unsigned int g_uiLandscapePassValue_6;
+extern unsigned int g_uiLandscapePassValue_7;
+extern unsigned int g_uiLandscapePassValue_8;
+extern unsigned int g_uiLandscapePassValue_9;
+extern unsigned int g_uiLandscapePassValue_10;
+extern unsigned int g_uiLandscapePassValue_11;
+extern unsigned int g_uiLandscapePassValue_12;
+extern unsigned int g_uiLandscapePassValue_13;
+extern unsigned int g_uiLandscapePassValue_14;
+extern unsigned int g_uiLandscapePassValue_15;
+extern unsigned int g_uiLandscapePassValue_16;
+extern unsigned int g_uiLandscapePassValue_17;
+extern unsigned int g_uiLandscapePassValue_18;
+extern unsigned int g_uiLandscapePassValue_19;
+extern unsigned int g_uiLandscapePassValue_20;
+extern unsigned int g_uiLandscapePassValue_21;
+extern unsigned int g_uiLandscapePassValue_22;
+extern unsigned int g_uiLandscapePassValue_23;
+extern unsigned int g_uiLandscapePassValue_24;
+extern unsigned int g_uiLandscapePassValue_25;
+extern unsigned int g_uiLandscapePassValue_26;
+extern unsigned int g_uiLandscapePassValue_27;
+extern unsigned int g_uiLandscapePassValue_28;
+extern unsigned int g_uiLandscapePassValue_29;
+extern unsigned int g_uiLandscapePassValue_30;
+extern unsigned int g_uiLandscapePassValue_31;
+extern unsigned int g_uiLandscapePassValue_32;
+extern unsigned int g_uiLandscapePassValue_33;
+extern unsigned int g_uiLandscapePassValue_34;
+extern unsigned int g_uiLandscapePassValue_35;
+extern unsigned int g_uiLandscapePassValue_36;
+extern unsigned int g_uiLandscapePassValue_37;
+extern unsigned int g_uiLandscapePassValue_38;
+extern unsigned int g_uiLandscapePassValue_39;
+extern unsigned int g_uiLandscapePassValue_40;
+extern unsigned int g_uiLandscapePassValue_41;
+extern unsigned int g_uiLandscapePassValue_42;
+extern unsigned int g_uiLandscapePassValue_43;
+extern unsigned int g_uiLandscapePassValue_44;
+extern unsigned int g_uiLandscapePassValue_45;
+extern unsigned int g_uiLandscapePassValue_46;
+extern unsigned int g_uiLandscapePassValue_47;
+extern unsigned int g_uiLandscapePassValue_48;
+extern unsigned int g_uiLandscapePassValue_49;
+extern unsigned int g_uiLandscapePassValue_50;
+extern unsigned int g_uiLandscapePassValue_51;
+extern unsigned int g_uiLandscapePassValue_52;
+extern unsigned int g_uiLandscapePassValue_53;
+extern unsigned int g_uiLandscapePassValue_54;
+extern unsigned int g_uiLandscapePassValue_55;
+extern unsigned int g_uiLandscapePassValue_56;
+extern unsigned int g_uiLandscapePassValue_57;
+extern unsigned int g_uiLandscapePassValue_58;
+extern unsigned int g_uiLandscapePassValue_59;
+extern unsigned int g_uiLandscapePassValue_60;
+extern unsigned int g_uiLandscapePassValue_61;
+extern unsigned int g_uiLandscapePassValue_62;
+extern unsigned int g_uiLandscapePassValue_63;
+extern unsigned int g_uiLandscape2xPresetValue;
+extern unsigned int g_uiLandscapePassMask_0;
+extern unsigned int g_uiLandscapePassFlags_0;
+extern unsigned int g_uiLandscapePassFlags_1;
+extern unsigned int g_uiLandscapePassFlags_5;
+extern unsigned int g_uiLandscapePassFlags_6;
+extern unsigned int g_uiLandscapePassFlags_7;
+extern unsigned int g_uiLandscapePassFlags_8;
+extern unsigned int g_uiLandscapePassFlags_9;
+extern unsigned int g_uiLandscapePassFlags_10;
+extern unsigned int g_uiLandscapePassFlags_11;
+extern unsigned int g_uiLandscapePassFlags_12;
+extern unsigned int g_uiLandscapePassFlags_13;
+extern unsigned int g_uiLandscapePassFlags_14;
+extern unsigned int g_uiLandscapePassFlags_15;
+extern unsigned int g_uiLandscapePassFlags_16;
+extern unsigned int g_uiLandscapePassFlags_17;
+extern unsigned int g_uiLandscapePassFlags_18;
+extern unsigned int g_uiLandscapePassFlags_19;
+extern unsigned int g_uiLandscapePassFlags_20;
+extern unsigned int g_uiLandscapePassFlags_21;
+extern unsigned int g_uiLandscapePassFlags_22;
+extern unsigned int g_uiLandscapePassFlags_23;
+extern unsigned int g_uiLandscapePassFlags_24;
+extern unsigned int g_uiLandscapePassFlags_25;
+extern unsigned int g_uiLandscapePassFlags_26;
+extern unsigned int g_uiLandscapePassFlags_27;
+extern unsigned int g_uiLandscapePassFlags_28;
+extern unsigned int g_uiLandscapePassFlags_29;
+extern unsigned int g_uiLandscapePassFlags_30;
+extern unsigned int g_uiLandscapePassFlags_31;
+extern unsigned int g_uiLandscapePassFlags_32;
+extern unsigned int g_uiLandscapePassFlags_33;
+extern unsigned int g_uiLandscapePassFlags_34;
+extern unsigned int g_uiLandscapePassFlags_35;
+extern unsigned int g_uiLandscapePassFlags_36;
+extern unsigned int g_uiLandscapePassFlags_37;
+extern unsigned int g_uiLandscapePassFlags_38;
+extern unsigned int g_uiLandscapePassFlags_39;
+extern unsigned int g_uiLandscapePassFlags_40;
+extern unsigned int g_uiLandscapePassFlags_41;
+extern unsigned int g_uiLandscapePassFlags_42;
+extern unsigned int g_uiLandscapePassFlags_43;
+extern unsigned int g_uiLandscapePassFlags_44;
+extern unsigned int g_uiLandscapePassFlags_45;
+extern unsigned int g_uiLandscapePassFlags_46;
+extern unsigned int g_uiLandscapePassFlags_47;
+extern unsigned int g_uiLandscapePassFlags_48;
+extern unsigned int g_uiLandscapePassFlags_49;
+extern unsigned int g_uiLandscapePassFlags_50;
+extern unsigned int g_uiLandscapePassFlags_51;
+extern unsigned int g_uiLandscapePassFlags_52;
+extern unsigned int g_uiLandscapePassFlags_53;
+extern unsigned int g_uiLandscapePassFlags_54;
+extern unsigned int g_uiLandscapePassFlags_55;
+extern unsigned int g_uiLandscapePassFlags_56;
+extern unsigned int g_uiLandscapePassFlags_57;
+extern unsigned int g_uiLandscapePassFlags_58;
+extern unsigned int g_uiLandscapePassFlags_59;
+extern unsigned int g_uiLandscapePassFlags_60;
+extern unsigned int g_uiLandscapePassFlags_61;
+extern unsigned int g_uiLandscapePassFlags_62;
+extern unsigned int g_uiShadowLandscape2xPassFlags_0;
+extern unsigned int g_uiShadowLandscape2xPassFlags_1;
+extern unsigned int g_uiLandscapePassFlags_0_011fc85c;
+extern unsigned int g_uiLandscapePassFlags_1_011fc860;
+extern unsigned int g_uiLandscapePassFlags_2;
+extern unsigned int g_uiLandscapePassFlags_3;
+extern unsigned int g_uiLandscapePassFlags_4;
+extern unsigned int g_uiLandscapePassFlags_5_011fc870;
+extern unsigned int g_uiLandscapePassFlags_6_011fc874;
+extern unsigned int g_uiLandscapePassFlags_7_011fc878;
+extern unsigned int g_uiLandscapePassFlags_8_011fc87c;
+extern unsigned int g_uiLandscapePassFlags_9_011fc880;
+extern unsigned int g_uiLandscapePassFlags_10_011fc884;
+extern unsigned int g_uiLandscapePassFlags_11_011fc888;
+extern unsigned int g_uiLandscapePassFlags_12_011fc88c;
+extern unsigned int g_uiLandscapePassFlags_13_011fc890;
+extern unsigned int g_uiLandscapePassFlags_14_011fc894;
+extern unsigned int g_uiLandscapePassFlags_15_011fc898;
+extern unsigned int g_uiLandscapePassFlags_16_011fc89c;
+extern unsigned int g_uiLandscapePassFlags_17_011fc8a0;
+extern unsigned int g_uiLandscapePassFlags_18_011fc8a4;
+extern unsigned int g_uiLandscapePassFlags_19_011fc8a8;
+extern unsigned int g_uiLandscapePassFlags_20_011fc8ac;
+extern unsigned int g_uiLandscapePassFlags_21_011fc8b0;
+extern unsigned int g_uiLandscapePassFlags_22_011fc8b4;
+extern unsigned int g_uiLandscapePassFlags_23_011fc8b8;
+extern unsigned int g_uiLandscapePassFlags_24_011fc8bc;
+extern unsigned int g_uiLandscapePassFlags_25_011fc8c0;
+extern unsigned int g_uiLandscapePassFlags_26_011fc8c4;
+extern unsigned int g_uiLandscapePassFlags_27_011fc8c8;
+extern unsigned int g_uiLandscapePassFlags_28_011fc8cc;
+extern unsigned int g_uiLandscapePassFlags_29_011fc8d0;
+extern unsigned int g_uiLandscapePassFlags_30_011fc8d4;
+extern unsigned int g_uiLandscapePassFlags_31_011fc8d8;
+extern unsigned int g_uiLandscapePassFlags_32_011fc8dc;
+extern unsigned int g_uiLandscapePassFlags_33_011fc8e0;
+extern unsigned int g_uiLandscapePassFlags_34_011fc8e4;
+extern unsigned int g_uiLandscapePassFlags_35_011fc8e8;
+extern unsigned int g_uiLandscapePassFlags_36_011fc8ec;
+extern unsigned int g_uiLandscapePassFlags_37_011fc8f0;
+extern unsigned int g_uiLandscapePassFlags_38_011fc8f4;
+extern unsigned int g_uiLandscapePassFlags_39_011fc8f8;
+extern unsigned int g_uiLandscapePassFlags_40_011fc8fc;
+extern unsigned int g_uiLandscapePassFlags_41_011fc900;
+extern unsigned int g_uiLandscapePassFlags_42_011fc904;
+extern unsigned int g_uiLandscapePassFlags_43_011fc908;
+extern unsigned int g_uiLandscapePassFlags_44_011fc90c;
+extern unsigned int g_uiLandscapePassFlags_45_011fc910;
+extern unsigned int g_uiLandscapePassFlags_46_011fc914;
+extern unsigned int g_uiLandscapePassFlags_47_011fc918;
+extern unsigned int g_uiLandscapePassFlags_48_011fc91c;
+extern unsigned int g_uiLandscapePassFlags_49_011fc920;
+extern unsigned int g_uiLandscapePassFlags_50_011fc924;
+extern unsigned int g_uiLandscapePassFlags_51_011fc928;
+extern unsigned int g_uiLandscapePassFlags_52_011fc92c;
+extern unsigned int g_uiLandscapePassFlags_53_011fc930;
+extern unsigned int g_uiLandscapePassFlags_54_011fc934;
+extern unsigned int g_uiLandscapePassFlags_55_011fc938;
+extern unsigned int g_uiLandscapePassFlags_56_011fc93c;
+extern unsigned int g_uiLandscapePassFlags_57_011fc940;
+extern unsigned int g_uiLandscapePassFlags_58_011fc944;
+extern unsigned int g_uiLandscapePassFlags_59_011fc948;
+extern unsigned int g_uiLandscapePassFlags_60_011fc94c;
+extern unsigned int g_uiLandscapePassFlags_61_011fc950;
+extern unsigned int g_uiLandscapePassFlags_62_011fc954;
+extern unsigned int g_uiLandscapePassFlags_63;
+extern unsigned int g_uiLandscapePassFlags_64;
+extern unsigned int g_uiLandscapePassFlags_65;
+extern unsigned int g_uiLandscape2xLeadPassFlags_0;
+extern unsigned int g_uiLandscape2xLeadPassFlags_1;
+extern unsigned int g_uiLandscape2xPassFlags_0;
+extern unsigned int g_uiLandscape2xPassFlags_1;
+extern unsigned int g_uiLandscape2xPassFlags_2;
+extern unsigned int g_uiLandscape2xPassFlags_3;
+extern unsigned int g_uiLandscape2xPassFlags_4;
+extern unsigned int g_uiLandscape2xPassFlags_5;
+extern unsigned int g_uiLandscape2xPassFlags_6;
+extern unsigned int g_uiLandscape2xPassFlags_7;
+extern unsigned int g_auiLandscapePassFlags2x_0;
+extern unsigned int g_auiLandscapePassFlags2x_1;
+extern unsigned int g_auiLandscapePassFlags2x_2;
+extern unsigned int g_auiLandscapePassFlags2x_3;
+extern unsigned int g_auiLandscapePassFlags2x_4;
+extern unsigned int g_auiLandscapePassFlags2x_5;
+extern unsigned int g_auiLandscapePassFlags2x_6;
+extern unsigned int g_auiLandscapePassFlags2x_7;
+extern unsigned int g_auiLandscapePassFlags2x_8;
+extern unsigned int g_auiLandscapePassFlags2x_9;
+extern unsigned int g_auiLandscapePassFlags2x_10;
+extern unsigned int g_auiLandscapePassFlags2x_11;
+extern unsigned int g_auiLandscapePassFlags2x_12;
+extern unsigned int g_auiLandscapePassFlags2x_13;
+extern unsigned int g_auiLandscapePassFlags2x_14;
+extern unsigned int g_auiLandscapePassFlags2x_15;
+extern unsigned int g_auiLandscapePassFlags2x_16;
+extern unsigned int g_auiLandscapePassFlags2x_17;
+extern unsigned int g_auiLandscapePassFlags2x_18;
+extern unsigned int g_auiLandscapePassFlags2x_19;
+extern unsigned int g_auiLandscapePassFlags2x_20;
+extern unsigned int g_auiLandscapePassFlags2x_21;
+extern unsigned int g_auiLandscapePassFlags2x_22;
+extern unsigned int g_auiLandscapePassFlags2x_23;
+extern unsigned int g_auiLandscapePassFlags2x_24;
+extern unsigned int g_auiLandscapePassFlags2x_25;
+extern unsigned int g_auiLandscapePassFlags2x_26;
+extern unsigned int g_auiLandscapePassFlags2x_27;
+extern unsigned int g_auiLandscapePassFlags2x_28;
+extern unsigned int g_auiLandscapePassFlags2x_29;
+extern unsigned int g_auiLandscapePassFlags2x_30;
+extern unsigned int g_auiLandscapePassFlags2x_31;
+extern unsigned int g_auiLandscapePassFlags2x_32;
+extern unsigned int g_auiLandscapePassFlags2x_33;
+extern unsigned int g_auiLandscapePassFlags2x_34;
+extern unsigned int g_auiLandscapePassFlags2x_35;
+extern unsigned int g_auiLandscapePassFlags2x_36;
+extern unsigned int g_auiLandscapePassFlags2x_37;
+extern unsigned int g_auiLandscapePassFlags2x_38;
+extern unsigned int g_auiLandscapePassFlags2x_39;
+extern unsigned int g_auiLandscapePassFlags2x_40;
+extern unsigned int g_auiLandscapePassFlags2x_41;
+extern unsigned int g_auiLandscapePassFlags2x_42;
+extern unsigned int g_auiLandscapePassFlags2x_43;
+extern unsigned int g_auiLandscapePassFlags2x_44;
+extern unsigned int g_auiLandscapePassFlags2x_45;
+extern unsigned int g_auiLandscapePassFlags2x_46;
+extern unsigned int g_auiLandscapePassFlags2x_47;
+extern unsigned int g_auiLandscapePassFlags2x_48;
+extern unsigned int g_auiLandscapePassFlags2x_49;
+extern unsigned int g_auiLandscapePassFlags2x_50;
+extern unsigned int g_auiLandscapePassFlags2x_51;
+extern unsigned int g_auiLandscapePassFlags2x_52;
+extern unsigned int g_auiLandscapePassFlags2x_53;
+extern unsigned int g_auiLandscapePassFlags2x_54;
+extern unsigned int g_auiLandscapePassFlags2x_55;
+extern unsigned int g_auiLandscapePassFlags2x_56;
+extern unsigned int g_auiLandscapePassFlags2x_57;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_0;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_7;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_8;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_9;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_1;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_2;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_3;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_4;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_5;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_6;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_7;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_8;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_9;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_10;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_11;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_12;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_13;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_14;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_15;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_16;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_17;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_18;
+extern NiD3DPixelShader* g_spLandscape2xPixelShader_19;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_10;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_11;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_12;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_13;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_14;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_15;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_16;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_17;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_18;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_19;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_20;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_21;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_22;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_23;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_24;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_25;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_26;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_27;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_28;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_29;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_30;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_31;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_32;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_33;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_34;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_35;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_36;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_37;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_38;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_39;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_40;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_41;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_42;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_43;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_44;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_45;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_46;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_47;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_48;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_49;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_50;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_51;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_52;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_53;
+extern NiD3DPixelShader* g_spShadowLightPixelShader_54;
+extern NiD3DVertexShader* g_spLandscapeBaseVertexShader_0;
+extern NiD3DVertexShader* g_spLandscapeBaseVertexShader_1;
+extern NiD3DVertexShader* g_spLandscapeBaseVertexShader_2;
+extern NiD3DVertexShader* g_spLandscapeBaseVertexShader_3;
+extern NiD3DVertexShader* g_spLandscapeVertexShader_0;
+extern NiD3DVertexShader* g_spLandscapeVertexShader_1;
+extern NiD3DVertexShader* g_spLandscapeVertexShader_2;
+extern NiD3DVertexShader* g_spLandscapeVertexShader_3;
+extern NiD3DVertexShader* g_spLandscapeVertexShader_4;
+extern NiD3DVertexShader* g_spLandscapeVertexShader_5;
+extern NiD3DVertexShader* g_spLandscapeExtraVertexShader_0;
+extern NiD3DVertexShader* g_spLandscapeExtraVertexShader_1;
+extern NiPointer<NiD3DPass> g_spLandscapePass_0;
+extern NiPointer<NiD3DPass> g_spLandscapePass_1;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_0;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_1;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_2;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_3;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_4;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_5;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_6;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_7;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_8;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_9;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_10;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_11;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_12;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_13;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_14;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_15;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_16;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_17;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_18;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_19;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_20;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_21;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_22;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x_23;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_0_011fe814;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_1_011fe818;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_2_011fe81c;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_3_011fe820;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_4;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_5;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_6;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_7;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_8;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_9;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_10;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_11;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_12;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_13;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_14;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_15;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_16;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_17;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_18;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_19;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_20;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_21;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_22;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_23;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_24;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_25;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_26;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_27;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_28;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_29;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_30;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_31;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_32;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_33;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_34;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_35;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_36;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_37;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_38;
+extern NiPointer<NiD3DPass> g_spShadowLightPass_39;
+extern NiPointer<NiD3DPass> g_spLandscapePass2x;
 // Ensures stage counts, configures beam stages and render states on many pass objects, and assigns global values.
 // @fnv 0x00bfc860
 // src: XBOX_RETAIL_PDB 0x00bfc860
@@ -13362,7 +13370,7 @@ void ShadowLightShader_PresetLandscape_2x()
 {
     NiPointer<NiD3DPass> system;
     NiPointer<BeamStage> temporary;
-    system = DAT_011fe244;
+    system = g_spLandscapePass_0;
     if (system->GetStageCount() < 2)
     {
         AssignStageFromPool(temporary);
@@ -13372,18 +13380,18 @@ void ShadowLightShader_PresetLandscape_2x()
         ConfigureBeamStage(temporary, 1, 1, 2, 1);
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
     }
-    system->SetVertexShader(DAT_011fdf94);
-    system->SetPixelShader(DAT_011fdc48);
+    system->SetVertexShader(g_spLandscapeVertexShader_0);
+    system->SetPixelShader(g_spLandscape2xPixelShader_1);
     system->SetRenderState(27, 0, true);
     system->SetRenderState(15, 0, true);
     system->SetRenderState(7, 1, true);
     system->SetRenderState(23, 4, true);
     system->SetRenderState(14, 1, true);
-    DAT_011fcecc = 128;
-    DAT_011fc2ec = 12;
-    DAT_011fb70c = 128;
-    DAT_011fab2c = 4;
-    system = DAT_011fe7c0;
+    g_uiLandscape2xLeadPassFlags_0 = 128;
+    g_uiShadowLandscape2xPassFlags_0 = 12;
+    g_uiLandscape2xPresetValue = 128;
+    g_uiLandscapePassSetting_0 = 4;
+    system = g_spLandscapePass2x_3;
     if (system->GetStageCount() < 2)
     {
         AssignStageFromPool(temporary);
@@ -13393,8 +13401,8 @@ void ShadowLightShader_PresetLandscape_2x()
         ConfigureBeamStage(temporary, 1, 1, 2, 1);
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
     }
-    system->SetVertexShader(DAT_011fdf98);
-    system->SetPixelShader(DAT_011fdc4c);
+    system->SetVertexShader(g_spLandscapeVertexShader_1);
+    system->SetPixelShader(g_spLandscape2xPixelShader_2);
     system->SetRenderState(27, 1, true);
     system->SetRenderState(19, 5, true);
     system->SetRenderState(20, 6, true);
@@ -13404,11 +13412,11 @@ void ShadowLightShader_PresetLandscape_2x()
     system->SetRenderState(7, 1, true);
     system->SetRenderState(23, 4, true);
     system->SetRenderState(14, 0, true);
-    DAT_011fd448 = 128;
-    DAT_011fc868 = 12;
-    DAT_011fbc88 = 128;
-    DAT_011fb0a8 = 4;
-    system = DAT_011fe8b8;
+    g_uiLandscape2xPassFlags_3 = 128;
+    g_uiLandscapePassFlags_3 = 12;
+    g_uiLandscapePassFlags_0 = 128;
+    g_uiLandscapePassValue_2 = 4;
+    system = g_spLandscapePass2x;
     if (system->GetStageCount() < 2)
     {
         AssignStageFromPool(temporary);
@@ -13421,14 +13429,14 @@ void ShadowLightShader_PresetLandscape_2x()
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         AssignStageFromPool(temporary);
         ConfigureBeamStage(temporary, 2, 1, 2, 1);
-        unsigned int source = *(DAT_011ad80c ? &DAT_011f953c : &DAT_011f9540);
+        unsigned int source = *(g_bUseNoiseMap ? &g_spNoiseTexturePrimary : &g_spNoiseTextureAlternate);
         temporary->unk08 = source;
         temporary->unk0c = 1;
         temporary->ApplyPairToState(3);
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
     }
-    system->SetVertexShader(DAT_011fdf9c);
-    system->SetPixelShader(DAT_011fdc50);
+    system->SetVertexShader(g_spLandscapeVertexShader_2);
+    system->SetPixelShader(g_spLandscape2xPixelShader_3);
     system->SetRenderState(27, 1, true);
     system->SetRenderState(19, 5, true);
     system->SetRenderState(20, 6, true);
@@ -13438,11 +13446,11 @@ void ShadowLightShader_PresetLandscape_2x()
     system->SetRenderState(7, 1, true);
     system->SetRenderState(23, 4, true);
     system->SetRenderState(14, 0, true);
-    DAT_011fd540 = 4195200;
-    DAT_011fc960 = 12;
-    DAT_011fbd80 = 128;
-    DAT_011fb1a0 = 772;
-    system = DAT_011fe7bc;
+    g_auiLandscapePassFlags2x_57 = 4195200;
+    g_uiLandscapePassFlags_65 = 12;
+    g_uiLandscapePassFlags_62 = 128;
+    g_uiLandscapePassValue_63 = 772;
+    system = g_spLandscapePass2x_2;
     if (system->GetStageCount() < 2)
     {
         AssignStageFromPool(temporary);
@@ -13452,8 +13460,8 @@ void ShadowLightShader_PresetLandscape_2x()
         ConfigureBeamStage(temporary, 1, 1, 2, 1);
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
     }
-    system->SetVertexShader(DAT_011fdfa0);
-    system->SetPixelShader(DAT_011fdc54);
+    system->SetVertexShader(g_spLandscapeVertexShader_3);
+    system->SetPixelShader(g_spLandscape2xPixelShader_4);
     system->SetRenderState(19, 5, true);
     system->SetRenderState(20, 2, true);
     system->SetRenderState(15, 1, true);
@@ -13462,9 +13470,9 @@ void ShadowLightShader_PresetLandscape_2x()
     system->SetRenderState(7, 1, true);
     system->SetRenderState(23, 4, true);
     system->SetRenderState(14, 0, true);
-    DAT_011fd444 = 0;
-    DAT_011fc864 = 8;
-    system = DAT_011fe7c8;
+    g_uiLandscape2xPassFlags_2 = 0;
+    g_uiLandscapePassFlags_2 = 8;
+    system = g_spLandscapePass2x_5;
     if (system->GetStageCount() < 2)
     {
         AssignStageFromPool(temporary);
@@ -13474,8 +13482,8 @@ void ShadowLightShader_PresetLandscape_2x()
         ConfigureBeamStage(temporary, 1, 1, 2, 1);
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
     }
-    system->SetVertexShader(DAT_011fdfa0);
-    system->SetPixelShader(DAT_011fdc58);
+    system->SetVertexShader(g_spLandscapeVertexShader_3);
+    system->SetPixelShader(g_spLandscape2xPixelShader_5);
     system->SetRenderState(27, 1, true);
     system->SetRenderState(19, 5, true);
     system->SetRenderState(20, 2, true);
@@ -13485,9 +13493,9 @@ void ShadowLightShader_PresetLandscape_2x()
     system->SetRenderState(7, 1, true);
     system->SetRenderState(23, 4, true);
     system->SetRenderState(14, 0, true);
-    DAT_011fd450 = 0;
-    DAT_011fc870 = 8;
-    system = DAT_011fe7b4;
+    g_uiLandscape2xPassFlags_5 = 0;
+    g_uiLandscapePassFlags_5_011fc870 = 8;
+    system = g_spLandscapePass2x_0;
     if (system->GetStageCount() < 2)
     {
         AssignStageFromPool(temporary);
@@ -13497,8 +13505,8 @@ void ShadowLightShader_PresetLandscape_2x()
         ConfigureBeamStage(temporary, 1, 1, 2, 1);
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
     }
-    system->SetVertexShader(DAT_011fdfa4);
-    system->SetPixelShader(DAT_011fdc5c);
+    system->SetVertexShader(g_spLandscapeVertexShader_4);
+    system->SetPixelShader(g_spLandscape2xPixelShader_6);
     system->SetRenderState(19, 5, true);
     system->SetRenderState(20, 2, true);
     system->SetRenderState(15, 1, true);
@@ -13507,10 +13515,10 @@ void ShadowLightShader_PresetLandscape_2x()
     system->SetRenderState(7, 1, true);
     system->SetRenderState(23, 4, true);
     system->SetRenderState(14, 0, true);
-    DAT_011fd43c = 128;
-    DAT_011fc85c = 8;
-    DAT_011fb09c = 0;
-    system = DAT_011fe7cc;
+    g_uiLandscape2xPassFlags_0 = 128;
+    g_uiLandscapePassFlags_0_011fc85c = 8;
+    g_uiLandscapePassValue_0 = 0;
+    system = g_spLandscapePass2x_6;
     if (system->GetStageCount() < 2)
     {
         AssignStageFromPool(temporary);
@@ -13520,8 +13528,8 @@ void ShadowLightShader_PresetLandscape_2x()
         ConfigureBeamStage(temporary, 1, 1, 2, 1);
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
     }
-    system->SetVertexShader(DAT_011fdfa8);
-    system->SetPixelShader(DAT_011fdc60);
+    system->SetVertexShader(g_spLandscapeVertexShader_5);
+    system->SetPixelShader(g_spLandscape2xPixelShader_7);
     system->SetRenderState(27, 1, true);
     system->SetRenderState(19, 5, true);
     system->SetRenderState(20, 2, true);
@@ -13531,10 +13539,10 @@ void ShadowLightShader_PresetLandscape_2x()
     system->SetRenderState(7, 1, true);
     system->SetRenderState(23, 4, true);
     system->SetRenderState(14, 0, true);
-    DAT_011fd454 = 128;
-    DAT_011fc874 = 28;
-    DAT_011fb0b4 = 0;
-    system = DAT_011fe248;
+    g_uiLandscape2xPassFlags_6 = 128;
+    g_uiLandscapePassFlags_6_011fc874 = 28;
+    g_uiLandscapePassValue_4 = 0;
+    system = g_spLandscapePass_1;
     if (system->GetStageCount() < 4)
     {
         AssignStageFromPool(temporary);
@@ -13550,18 +13558,18 @@ void ShadowLightShader_PresetLandscape_2x()
         ConfigureBeamStage(temporary, 3, 3, 0, 1);
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
     }
-    system->SetVertexShader(DAT_011fdf30);
-    system->SetPixelShader(DAT_011fdbf8);
+    system->SetVertexShader(g_spLandscapeBaseVertexShader_0);
+    system->SetPixelShader(g_spLandscape2xPixelShader_0);
     system->SetRenderState(27, 0, true);
     system->SetRenderState(15, 0, true);
     system->SetRenderState(7, 1, true);
     system->SetRenderState(23, 4, true);
     system->SetRenderState(14, 1, true);
-    DAT_011fced0 = 240;
-    DAT_011fc2f0 = 12;
-    DAT_011fb710 = 224;
-    DAT_011fab30 = 4;
-    system = DAT_011fe7d4;
+    g_uiLandscape2xLeadPassFlags_1 = 240;
+    g_uiShadowLandscape2xPassFlags_1 = 12;
+    g_uiLandscapePassMask_0 = 224;
+    g_uiLandscapePassSetting_1 = 4;
+    system = g_spLandscapePass2x_8;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13571,13 +13579,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdc78);
-    DAT_011fd45c = 768;
-    DAT_011fc87c = 172;
-    DAT_011fbc9c = 768;
-    DAT_011fb0bc = 132;
-    system = DAT_011fe7dc;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spLandscape2xPixelShader_8);
+    g_auiLandscapePassFlags2x_0 = 768;
+    g_uiLandscapePassFlags_8_011fc87c = 172;
+    g_uiLandscapePassFlags_5 = 768;
+    g_uiLandscapePassValue_6 = 132;
+    system = g_spLandscapePass2x_10;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13587,13 +13595,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdc80);
-    DAT_011fd464 = 768;
-    DAT_011fc884 = 172;
-    DAT_011fbca4 = 768;
-    DAT_011fb0c4 = 132;
-    system = DAT_011fe7d8;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spLandscape2xPixelShader_10);
+    g_auiLandscapePassFlags2x_2 = 768;
+    g_uiLandscapePassFlags_10_011fc884 = 172;
+    g_uiLandscapePassFlags_7 = 768;
+    g_uiLandscapePassValue_8 = 132;
+    system = g_spLandscapePass2x_9;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13603,13 +13611,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
-    system->SetPixelShader(DAT_011fdc7c);
-    DAT_011fd460 = 880;
-    DAT_011fc880 = 172;
-    DAT_011fbca0 = 864;
-    DAT_011fb0c0 = 132;
-    system = DAT_011fe7e0;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
+    system->SetPixelShader(g_spLandscape2xPixelShader_9);
+    g_auiLandscapePassFlags2x_1 = 880;
+    g_uiLandscapePassFlags_9_011fc880 = 172;
+    g_uiLandscapePassFlags_6 = 864;
+    g_uiLandscapePassValue_7 = 132;
+    system = g_spLandscapePass2x_11;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13619,13 +13627,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
-    system->SetPixelShader(DAT_011fdc84);
-    DAT_011fd468 = 880;
-    DAT_011fc888 = 172;
-    DAT_011fbca8 = 864;
-    DAT_011fb0c8 = 132;
-    system = DAT_011fe7e4;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
+    system->SetPixelShader(g_spLandscape2xPixelShader_11);
+    g_auiLandscapePassFlags2x_3 = 880;
+    g_uiLandscapePassFlags_11_011fc888 = 172;
+    g_uiLandscapePassFlags_8 = 864;
+    g_uiLandscapePassValue_9 = 132;
+    system = g_spLandscapePass2x_12;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13635,13 +13643,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdc88);
-    DAT_011fd46c = 768;
-    DAT_011fc88c = 4012;
-    DAT_011fbcac = 768;
-    DAT_011fb0cc = 132;
-    system = DAT_011fe7ec;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spLandscape2xPixelShader_12);
+    g_auiLandscapePassFlags2x_4 = 768;
+    g_uiLandscapePassFlags_12_011fc88c = 4012;
+    g_uiLandscapePassFlags_9 = 768;
+    g_uiLandscapePassValue_10 = 132;
+    system = g_spLandscapePass2x_14;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13651,13 +13659,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdc90);
-    DAT_011fd474 = 768;
-    DAT_011fc894 = 4012;
-    DAT_011fbcb4 = 768;
-    DAT_011fb0d4 = 132;
-    system = DAT_011fe7e8;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spLandscape2xPixelShader_14);
+    g_auiLandscapePassFlags2x_6 = 768;
+    g_uiLandscapePassFlags_14_011fc894 = 4012;
+    g_uiLandscapePassFlags_11 = 768;
+    g_uiLandscapePassValue_12 = 132;
+    system = g_spLandscapePass2x_13;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13667,13 +13675,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
-    system->SetPixelShader(DAT_011fdc8c);
-    DAT_011fd470 = 880;
-    DAT_011fc890 = 1964;
-    DAT_011fbcb0 = 864;
-    DAT_011fb0d0 = 132;
-    system = DAT_011fe7f0;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
+    system->SetPixelShader(g_spLandscape2xPixelShader_13);
+    g_auiLandscapePassFlags2x_5 = 880;
+    g_uiLandscapePassFlags_13_011fc890 = 1964;
+    g_uiLandscapePassFlags_10 = 864;
+    g_uiLandscapePassValue_11 = 132;
+    system = g_spLandscapePass2x_15;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13683,13 +13691,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
-    system->SetPixelShader(DAT_011fdc94);
-    DAT_011fd478 = 880;
-    DAT_011fc898 = 1964;
-    DAT_011fbcb8 = 864;
-    DAT_011fb0d8 = 132;
-    system = DAT_011fe7f4;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
+    system->SetPixelShader(g_spLandscape2xPixelShader_15);
+    g_auiLandscapePassFlags2x_7 = 880;
+    g_uiLandscapePassFlags_15_011fc898 = 1964;
+    g_uiLandscapePassFlags_12 = 864;
+    g_uiLandscapePassValue_13 = 132;
+    system = g_spLandscapePass2x_16;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13699,13 +13707,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdc98);
-    DAT_011fd47c = 768;
-    DAT_011fc89c = 172;
-    DAT_011fbcbc = 768;
-    DAT_011fb0dc = 132;
-    system = DAT_011fe7fc;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spLandscape2xPixelShader_16);
+    g_auiLandscapePassFlags2x_8 = 768;
+    g_uiLandscapePassFlags_16_011fc89c = 172;
+    g_uiLandscapePassFlags_13 = 768;
+    g_uiLandscapePassValue_14 = 132;
+    system = g_spLandscapePass2x_18;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13715,13 +13723,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdca0);
-    DAT_011fd484 = 768;
-    DAT_011fc8a4 = 172;
-    DAT_011fbcc4 = 768;
-    DAT_011fb0e4 = 132;
-    system = DAT_011fe7f8;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spLandscape2xPixelShader_18);
+    g_auiLandscapePassFlags2x_10 = 768;
+    g_uiLandscapePassFlags_18_011fc8a4 = 172;
+    g_uiLandscapePassFlags_15 = 768;
+    g_uiLandscapePassValue_16 = 132;
+    system = g_spLandscapePass2x_17;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13731,13 +13739,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
-    system->SetPixelShader(DAT_011fdc9c);
-    DAT_011fd480 = 880;
-    DAT_011fc8a0 = 172;
-    DAT_011fbcc0 = 864;
-    DAT_011fb0e0 = 132;
-    system = DAT_011fe800;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
+    system->SetPixelShader(g_spLandscape2xPixelShader_17);
+    g_auiLandscapePassFlags2x_9 = 880;
+    g_uiLandscapePassFlags_17_011fc8a0 = 172;
+    g_uiLandscapePassFlags_14 = 864;
+    g_uiLandscapePassValue_15 = 132;
+    system = g_spLandscapePass2x_19;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13747,13 +13755,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
-    system->SetPixelShader(DAT_011fdca4);
-    DAT_011fd488 = 880;
-    DAT_011fc8a8 = 172;
-    DAT_011fbcc8 = 864;
-    DAT_011fb0e8 = 132;
-    system = DAT_011fe804;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
+    system->SetPixelShader(g_spLandscape2xPixelShader_19);
+    g_auiLandscapePassFlags2x_11 = 880;
+    g_uiLandscapePassFlags_19_011fc8a8 = 172;
+    g_uiLandscapePassFlags_16 = 864;
+    g_uiLandscapePassValue_17 = 132;
+    system = g_spLandscapePass2x_20;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13763,13 +13771,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdca8);
-    DAT_011fd48c = 768;
-    DAT_011fc8ac = 4012;
-    DAT_011fbccc = 768;
-    DAT_011fb0ec = 132;
-    system = DAT_011fe80c;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spShadowLightPixelShader_10);
+    g_auiLandscapePassFlags2x_12 = 768;
+    g_uiLandscapePassFlags_20_011fc8ac = 4012;
+    g_uiLandscapePassFlags_17 = 768;
+    g_uiLandscapePassValue_18 = 132;
+    system = g_spLandscapePass2x_22;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13779,13 +13787,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdcb0);
-    DAT_011fd494 = 768;
-    DAT_011fc8b4 = 4012;
-    DAT_011fbcd4 = 768;
-    DAT_011fb0f4 = 132;
-    system = DAT_011fe808;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spShadowLightPixelShader_12);
+    g_auiLandscapePassFlags2x_14 = 768;
+    g_uiLandscapePassFlags_22_011fc8b4 = 4012;
+    g_uiLandscapePassFlags_19 = 768;
+    g_uiLandscapePassValue_20 = 132;
+    system = g_spLandscapePass2x_21;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13795,13 +13803,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
-    system->SetPixelShader(DAT_011fdcac);
-    DAT_011fd490 = 880;
-    DAT_011fc8b0 = 1964;
-    DAT_011fbcd0 = 864;
-    DAT_011fb0f0 = 132;
-    system = DAT_011fe810;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
+    system->SetPixelShader(g_spShadowLightPixelShader_11);
+    g_auiLandscapePassFlags2x_13 = 880;
+    g_uiLandscapePassFlags_21_011fc8b0 = 1964;
+    g_uiLandscapePassFlags_18 = 864;
+    g_uiLandscapePassValue_19 = 132;
+    system = g_spLandscapePass2x_23;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13811,13 +13819,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
-    system->SetPixelShader(DAT_011fdcb4);
-    DAT_011fd498 = 880;
-    DAT_011fc8b8 = 1964;
-    DAT_011fbcd8 = 864;
-    DAT_011fb0f8 = 132;
-    system = DAT_011fe814;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
+    system->SetPixelShader(g_spShadowLightPixelShader_13);
+    g_auiLandscapePassFlags2x_15 = 880;
+    g_uiLandscapePassFlags_23_011fc8b8 = 1964;
+    g_uiLandscapePassFlags_20 = 864;
+    g_uiLandscapePassValue_21 = 132;
+    system = g_spShadowLightPass_0_011fe814;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13827,13 +13835,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdcb8);
-    DAT_011fd49c = 768;
-    DAT_011fc8bc = 172;
-    DAT_011fbcdc = 768;
-    DAT_011fb0fc = 132;
-    system = DAT_011fe81c;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spShadowLightPixelShader_14);
+    g_auiLandscapePassFlags2x_16 = 768;
+    g_uiLandscapePassFlags_24_011fc8bc = 172;
+    g_uiLandscapePassFlags_21 = 768;
+    g_uiLandscapePassValue_22 = 132;
+    system = g_spShadowLightPass_2_011fe81c;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13843,13 +13851,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdcc0);
-    DAT_011fd4a4 = 768;
-    DAT_011fc8c4 = 172;
-    DAT_011fbce4 = 768;
-    DAT_011fb104 = 132;
-    system = DAT_011fe818;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spShadowLightPixelShader_16);
+    g_auiLandscapePassFlags2x_18 = 768;
+    g_uiLandscapePassFlags_26_011fc8c4 = 172;
+    g_uiLandscapePassFlags_23 = 768;
+    g_uiLandscapePassValue_24 = 132;
+    system = g_spShadowLightPass_1_011fe818;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13859,13 +13867,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
-    system->SetPixelShader(DAT_011fdcbc);
-    DAT_011fd4a0 = 880;
-    DAT_011fc8c0 = 172;
-    DAT_011fbce0 = 864;
-    DAT_011fb100 = 132;
-    system = DAT_011fe820;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
+    system->SetPixelShader(g_spShadowLightPixelShader_15);
+    g_auiLandscapePassFlags2x_17 = 880;
+    g_uiLandscapePassFlags_25_011fc8c0 = 172;
+    g_uiLandscapePassFlags_22 = 864;
+    g_uiLandscapePassValue_23 = 132;
+    system = g_spShadowLightPass_3_011fe820;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13875,13 +13883,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
-    system->SetPixelShader(DAT_011fdcc4);
-    DAT_011fd4a8 = 880;
-    DAT_011fc8c8 = 172;
-    DAT_011fbce8 = 864;
-    DAT_011fb108 = 132;
-    system = DAT_011fe824;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
+    system->SetPixelShader(g_spShadowLightPixelShader_17);
+    g_auiLandscapePassFlags2x_19 = 880;
+    g_uiLandscapePassFlags_27_011fc8c8 = 172;
+    g_uiLandscapePassFlags_24 = 864;
+    g_uiLandscapePassValue_25 = 132;
+    system = g_spShadowLightPass_4;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13891,13 +13899,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdcc8);
-    DAT_011fd4ac = 768;
-    DAT_011fc8cc = 4012;
-    DAT_011fbcec = 768;
-    DAT_011fb10c = 132;
-    system = DAT_011fe82c;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spShadowLightPixelShader_18);
+    g_auiLandscapePassFlags2x_20 = 768;
+    g_uiLandscapePassFlags_28_011fc8cc = 4012;
+    g_uiLandscapePassFlags_25 = 768;
+    g_uiLandscapePassValue_26 = 132;
+    system = g_spShadowLightPass_6;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13907,13 +13915,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdcd0);
-    DAT_011fd4b4 = 768;
-    DAT_011fc8d4 = 4012;
-    DAT_011fbcf4 = 768;
-    DAT_011fb114 = 132;
-    system = DAT_011fe828;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spShadowLightPixelShader_20);
+    g_auiLandscapePassFlags2x_22 = 768;
+    g_uiLandscapePassFlags_30_011fc8d4 = 4012;
+    g_uiLandscapePassFlags_27 = 768;
+    g_uiLandscapePassValue_28 = 132;
+    system = g_spShadowLightPass_5;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13923,13 +13931,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
-    system->SetPixelShader(DAT_011fdccc);
-    DAT_011fd4b0 = 880;
-    DAT_011fc8d0 = 1964;
-    DAT_011fbcf0 = 864;
-    DAT_011fb110 = 132;
-    system = DAT_011fe830;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
+    system->SetPixelShader(g_spShadowLightPixelShader_19);
+    g_auiLandscapePassFlags2x_21 = 880;
+    g_uiLandscapePassFlags_29_011fc8d0 = 1964;
+    g_uiLandscapePassFlags_26 = 864;
+    g_uiLandscapePassValue_27 = 132;
+    system = g_spShadowLightPass_7;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13939,13 +13947,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
-    system->SetPixelShader(DAT_011fdcd4);
-    DAT_011fd4b8 = 880;
-    DAT_011fc8d8 = 1964;
-    DAT_011fbcf8 = 864;
-    DAT_011fb118 = 132;
-    system = DAT_011fe834;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
+    system->SetPixelShader(g_spShadowLightPixelShader_21);
+    g_auiLandscapePassFlags2x_23 = 880;
+    g_uiLandscapePassFlags_31_011fc8d8 = 1964;
+    g_uiLandscapePassFlags_28 = 864;
+    g_uiLandscapePassValue_29 = 132;
+    system = g_spShadowLightPass_8;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13955,13 +13963,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdcd8);
-    DAT_011fd4bc = 768;
-    DAT_011fc8dc = 172;
-    DAT_011fbcfc = 768;
-    DAT_011fb11c = 132;
-    system = DAT_011fe83c;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spShadowLightPixelShader_22);
+    g_auiLandscapePassFlags2x_24 = 768;
+    g_uiLandscapePassFlags_32_011fc8dc = 172;
+    g_uiLandscapePassFlags_29 = 768;
+    g_uiLandscapePassValue_30 = 132;
+    system = g_spShadowLightPass_10;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -13971,13 +13979,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdfec);
-    system->SetPixelShader(DAT_011fdce0);
-    DAT_011fd4c4 = 768;
-    DAT_011fc8e4 = 172;
-    DAT_011fbd04 = 768;
-    DAT_011fb124 = 132;
-    system = DAT_011fe838;
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_0);
+    system->SetPixelShader(g_spShadowLightPixelShader_24);
+    g_auiLandscapePassFlags2x_26 = 768;
+    g_uiLandscapePassFlags_34_011fc8e4 = 172;
+    g_uiLandscapePassFlags_31 = 768;
+    g_uiLandscapePassValue_32 = 132;
+    system = g_spShadowLightPass_9;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -13987,14 +13995,14 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->SetVertexShader(DAT_011fdff0);
+    system->SetVertexShader(g_spLandscapeExtraVertexShader_1);
     // These shader setters remain calls, as in the original pass initialization.
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdcdc));
-    DAT_011fd4c0 = 880;
-    DAT_011fc8e0 = 172;
-    DAT_011fbd00 = 864;
-    DAT_011fb120 = 132;
-    system = DAT_011fe840;
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_23));
+    g_auiLandscapePassFlags2x_25 = 880;
+    g_uiLandscapePassFlags_33_011fc8e0 = 172;
+    g_uiLandscapePassFlags_30 = 864;
+    g_uiLandscapePassValue_31 = 132;
+    system = g_spShadowLightPass_11;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14004,13 +14012,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdce4));
-    DAT_011fd4c8 = 880;
-    DAT_011fc8e8 = 172;
-    DAT_011fbd08 = 864;
-    DAT_011fb128 = 132;
-    system = DAT_011fe844;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_25));
+    g_auiLandscapePassFlags2x_27 = 880;
+    g_uiLandscapePassFlags_35_011fc8e8 = 172;
+    g_uiLandscapePassFlags_32 = 864;
+    g_uiLandscapePassValue_33 = 132;
+    system = g_spShadowLightPass_12;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14020,13 +14028,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdce8));
-    DAT_011fd4cc = 768;
-    DAT_011fc8ec = 4012;
-    DAT_011fbd0c = 768;
-    DAT_011fb12c = 132;
-    system = DAT_011fe84c;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_26));
+    g_auiLandscapePassFlags2x_28 = 768;
+    g_uiLandscapePassFlags_36_011fc8ec = 4012;
+    g_uiLandscapePassFlags_33 = 768;
+    g_uiLandscapePassValue_34 = 132;
+    system = g_spShadowLightPass_14;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14036,13 +14044,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdcf0));
-    DAT_011fd4d4 = 768;
-    DAT_011fc8f4 = 4012;
-    DAT_011fbd14 = 768;
-    DAT_011fb134 = 132;
-    system = DAT_011fe848;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_28));
+    g_auiLandscapePassFlags2x_30 = 768;
+    g_uiLandscapePassFlags_38_011fc8f4 = 4012;
+    g_uiLandscapePassFlags_35 = 768;
+    g_uiLandscapePassValue_36 = 132;
+    system = g_spShadowLightPass_13;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14052,13 +14060,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdcec));
-    DAT_011fd4d0 = 880;
-    DAT_011fc8f0 = 1964;
-    DAT_011fbd10 = 864;
-    DAT_011fb130 = 132;
-    system = DAT_011fe850;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_27));
+    g_auiLandscapePassFlags2x_29 = 880;
+    g_uiLandscapePassFlags_37_011fc8f0 = 1964;
+    g_uiLandscapePassFlags_34 = 864;
+    g_uiLandscapePassValue_35 = 132;
+    system = g_spShadowLightPass_15;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14068,13 +14076,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdcf4));
-    DAT_011fd4d8 = 880;
-    DAT_011fc8f8 = 1964;
-    DAT_011fbd18 = 864;
-    DAT_011fb138 = 132;
-    system = DAT_011fe854;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_29));
+    g_auiLandscapePassFlags2x_31 = 880;
+    g_uiLandscapePassFlags_39_011fc8f8 = 1964;
+    g_uiLandscapePassFlags_36 = 864;
+    g_uiLandscapePassValue_37 = 132;
+    system = g_spShadowLightPass_16;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14084,13 +14092,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdcf8));
-    DAT_011fd4dc = 768;
-    DAT_011fc8fc = 172;
-    DAT_011fbd1c = 768;
-    DAT_011fb13c = 132;
-    system = DAT_011fe85c;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_30));
+    g_auiLandscapePassFlags2x_32 = 768;
+    g_uiLandscapePassFlags_40_011fc8fc = 172;
+    g_uiLandscapePassFlags_37 = 768;
+    g_uiLandscapePassValue_38 = 132;
+    system = g_spShadowLightPass_18;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14100,13 +14108,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd00));
-    DAT_011fd4e4 = 768;
-    DAT_011fc904 = 172;
-    DAT_011fbd24 = 768;
-    DAT_011fb144 = 132;
-    system = DAT_011fe858;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_32));
+    g_auiLandscapePassFlags2x_34 = 768;
+    g_uiLandscapePassFlags_42_011fc904 = 172;
+    g_uiLandscapePassFlags_39 = 768;
+    g_uiLandscapePassValue_40 = 132;
+    system = g_spShadowLightPass_17;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14116,13 +14124,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdcfc));
-    DAT_011fd4e0 = 880;
-    DAT_011fc900 = 172;
-    DAT_011fbd20 = 864;
-    DAT_011fb140 = 132;
-    system = DAT_011fe860;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_31));
+    g_auiLandscapePassFlags2x_33 = 880;
+    g_uiLandscapePassFlags_41_011fc900 = 172;
+    g_uiLandscapePassFlags_38 = 864;
+    g_uiLandscapePassValue_39 = 132;
+    system = g_spShadowLightPass_19;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14132,13 +14140,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd04));
-    DAT_011fd4e8 = 880;
-    DAT_011fc908 = 172;
-    DAT_011fbd28 = 864;
-    DAT_011fb148 = 132;
-    system = DAT_011fe864;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_33));
+    g_auiLandscapePassFlags2x_35 = 880;
+    g_uiLandscapePassFlags_43_011fc908 = 172;
+    g_uiLandscapePassFlags_40 = 864;
+    g_uiLandscapePassValue_41 = 132;
+    system = g_spShadowLightPass_20;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14148,13 +14156,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd08));
-    DAT_011fd4ec = 768;
-    DAT_011fc90c = 4012;
-    DAT_011fbd2c = 768;
-    DAT_011fb14c = 132;
-    system = DAT_011fe86c;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_34));
+    g_auiLandscapePassFlags2x_36 = 768;
+    g_uiLandscapePassFlags_44_011fc90c = 4012;
+    g_uiLandscapePassFlags_41 = 768;
+    g_uiLandscapePassValue_42 = 132;
+    system = g_spShadowLightPass_22;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14164,13 +14172,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd10));
-    DAT_011fd4f4 = 768;
-    DAT_011fc914 = 4012;
-    DAT_011fbd34 = 768;
-    DAT_011fb154 = 132;
-    system = DAT_011fe868;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_36));
+    g_auiLandscapePassFlags2x_38 = 768;
+    g_uiLandscapePassFlags_46_011fc914 = 4012;
+    g_uiLandscapePassFlags_43 = 768;
+    g_uiLandscapePassValue_44 = 132;
+    system = g_spShadowLightPass_21;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14180,13 +14188,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd0c));
-    DAT_011fd4f0 = 880;
-    DAT_011fc910 = 1964;
-    DAT_011fbd30 = 864;
-    DAT_011fb150 = 132;
-    system = DAT_011fe870;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_35));
+    g_auiLandscapePassFlags2x_37 = 880;
+    g_uiLandscapePassFlags_45_011fc910 = 1964;
+    g_uiLandscapePassFlags_42 = 864;
+    g_uiLandscapePassValue_43 = 132;
+    system = g_spShadowLightPass_23;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14196,13 +14204,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd14));
-    DAT_011fd4f8 = 880;
-    DAT_011fc918 = 1964;
-    DAT_011fbd38 = 864;
-    DAT_011fb158 = 132;
-    system = DAT_011fe874;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_37));
+    g_auiLandscapePassFlags2x_39 = 880;
+    g_uiLandscapePassFlags_47_011fc918 = 1964;
+    g_uiLandscapePassFlags_44 = 864;
+    g_uiLandscapePassValue_45 = 132;
+    system = g_spShadowLightPass_24;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14212,13 +14220,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd18));
-    DAT_011fd4fc = 768;
-    DAT_011fc91c = 172;
-    DAT_011fbd3c = 768;
-    DAT_011fb15c = 132;
-    system = DAT_011fe87c;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_38));
+    g_auiLandscapePassFlags2x_40 = 768;
+    g_uiLandscapePassFlags_48_011fc91c = 172;
+    g_uiLandscapePassFlags_45 = 768;
+    g_uiLandscapePassValue_46 = 132;
+    system = g_spShadowLightPass_26;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14228,13 +14236,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd20));
-    DAT_011fd504 = 768;
-    DAT_011fc924 = 172;
-    DAT_011fbd44 = 768;
-    DAT_011fb164 = 132;
-    system = DAT_011fe878;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_40));
+    g_auiLandscapePassFlags2x_42 = 768;
+    g_uiLandscapePassFlags_50_011fc924 = 172;
+    g_uiLandscapePassFlags_47 = 768;
+    g_uiLandscapePassValue_48 = 132;
+    system = g_spShadowLightPass_25;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14244,13 +14252,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd1c));
-    DAT_011fd500 = 880;
-    DAT_011fc920 = 172;
-    DAT_011fbd40 = 864;
-    DAT_011fb160 = 132;
-    system = DAT_011fe880;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_39));
+    g_auiLandscapePassFlags2x_41 = 880;
+    g_uiLandscapePassFlags_49_011fc920 = 172;
+    g_uiLandscapePassFlags_46 = 864;
+    g_uiLandscapePassValue_47 = 132;
+    system = g_spShadowLightPass_27;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14260,13 +14268,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd24));
-    DAT_011fd508 = 880;
-    DAT_011fc928 = 172;
-    DAT_011fbd48 = 864;
-    DAT_011fb168 = 132;
-    system = DAT_011fe884;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_41));
+    g_auiLandscapePassFlags2x_43 = 880;
+    g_uiLandscapePassFlags_51_011fc928 = 172;
+    g_uiLandscapePassFlags_48 = 864;
+    g_uiLandscapePassValue_49 = 132;
+    system = g_spShadowLightPass_28;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14276,13 +14284,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd28));
-    DAT_011fd50c = 768;
-    DAT_011fc92c = 4012;
-    DAT_011fbd4c = 768;
-    DAT_011fb16c = 132;
-    system = DAT_011fe88c;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_42));
+    g_auiLandscapePassFlags2x_44 = 768;
+    g_uiLandscapePassFlags_52_011fc92c = 4012;
+    g_uiLandscapePassFlags_49 = 768;
+    g_uiLandscapePassValue_50 = 132;
+    system = g_spShadowLightPass_30;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14292,13 +14300,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd30));
-    DAT_011fd514 = 768;
-    DAT_011fc934 = 4012;
-    DAT_011fbd54 = 768;
-    DAT_011fb174 = 132;
-    system = DAT_011fe888;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_44));
+    g_auiLandscapePassFlags2x_46 = 768;
+    g_uiLandscapePassFlags_54_011fc934 = 4012;
+    g_uiLandscapePassFlags_51 = 768;
+    g_uiLandscapePassValue_52 = 132;
+    system = g_spShadowLightPass_29;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14308,13 +14316,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd2c));
-    DAT_011fd510 = 880;
-    DAT_011fc930 = 1964;
-    DAT_011fbd50 = 864;
-    DAT_011fb170 = 132;
-    system = DAT_011fe888;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_43));
+    g_auiLandscapePassFlags2x_45 = 880;
+    g_uiLandscapePassFlags_53_011fc930 = 1964;
+    g_uiLandscapePassFlags_50 = 864;
+    g_uiLandscapePassValue_51 = 132;
+    system = g_spShadowLightPass_29;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14324,13 +14332,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd34));
-    DAT_011fd518 = 880;
-    DAT_011fc938 = 1964;
-    DAT_011fbd58 = 864;
-    DAT_011fb178 = 132;
-    system = DAT_011fe894;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_45));
+    g_auiLandscapePassFlags2x_47 = 880;
+    g_uiLandscapePassFlags_55_011fc938 = 1964;
+    g_uiLandscapePassFlags_52 = 864;
+    g_uiLandscapePassValue_53 = 132;
+    system = g_spShadowLightPass_31;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14340,13 +14348,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd38));
-    DAT_011fd51c = 768;
-    DAT_011fc93c = 172;
-    DAT_011fbd5c = 768;
-    DAT_011fb17c = 132;
-    system = DAT_011fe89c;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_46));
+    g_auiLandscapePassFlags2x_48 = 768;
+    g_uiLandscapePassFlags_56_011fc93c = 172;
+    g_uiLandscapePassFlags_53 = 768;
+    g_uiLandscapePassValue_54 = 132;
+    system = g_spShadowLightPass_33;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14356,13 +14364,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd40));
-    DAT_011fd524 = 768;
-    DAT_011fc944 = 172;
-    DAT_011fbd64 = 768;
-    DAT_011fb184 = 132;
-    system = DAT_011fe898;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_48));
+    g_auiLandscapePassFlags2x_50 = 768;
+    g_uiLandscapePassFlags_58_011fc944 = 172;
+    g_uiLandscapePassFlags_55 = 768;
+    g_uiLandscapePassValue_56 = 132;
+    system = g_spShadowLightPass_32;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14372,13 +14380,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd3c));
-    DAT_011fd520 = 880;
-    DAT_011fc940 = 172;
-    DAT_011fbd60 = 864;
-    DAT_011fb180 = 132;
-    system = DAT_011fe8a0;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_47));
+    g_auiLandscapePassFlags2x_49 = 880;
+    g_uiLandscapePassFlags_57_011fc940 = 172;
+    g_uiLandscapePassFlags_54 = 864;
+    g_uiLandscapePassValue_55 = 132;
+    system = g_spShadowLightPass_34;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14388,13 +14396,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd44));
-    DAT_011fd528 = 880;
-    DAT_011fc948 = 172;
-    DAT_011fbd68 = 864;
-    DAT_011fb188 = 132;
-    system = DAT_011fe8a4;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_49));
+    g_auiLandscapePassFlags2x_51 = 880;
+    g_uiLandscapePassFlags_59_011fc948 = 172;
+    g_uiLandscapePassFlags_56 = 864;
+    g_uiLandscapePassValue_57 = 132;
+    system = g_spShadowLightPass_35;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14404,13 +14412,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd48));
-    DAT_011fd52c = 768;
-    DAT_011fc94c = 4012;
-    DAT_011fbd6c = 768;
-    DAT_011fb18c = 132;
-    system = DAT_011fe8ac;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_50));
+    g_auiLandscapePassFlags2x_52 = 768;
+    g_uiLandscapePassFlags_60_011fc94c = 4012;
+    g_uiLandscapePassFlags_57 = 768;
+    g_uiLandscapePassValue_58 = 132;
+    system = g_spShadowLightPass_37;
     if (system->GetStageCount() < 14)
     {
         for (int stage = 0; stage < 14; ++stage)
@@ -14420,13 +14428,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd50));
-    DAT_011fd534 = 768;
-    DAT_011fc954 = 4012;
-    DAT_011fbd74 = 768;
-    DAT_011fb194 = 132;
-    system = DAT_011fe8a8;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_52));
+    g_auiLandscapePassFlags2x_54 = 768;
+    g_uiLandscapePassFlags_62_011fc954 = 4012;
+    g_uiLandscapePassFlags_59 = 768;
+    g_uiLandscapePassValue_60 = 132;
+    system = g_spShadowLightPass_36;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14436,13 +14444,13 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd4c));
-    DAT_011fd530 = 880;
-    DAT_011fc950 = 1964;
-    DAT_011fbd70 = 864;
-    DAT_011fb190 = 132;
-    system = DAT_011fe8b0;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_51));
+    g_auiLandscapePassFlags2x_53 = 880;
+    g_uiLandscapePassFlags_61_011fc950 = 1964;
+    g_uiLandscapePassFlags_58 = 864;
+    g_uiLandscapePassValue_59 = 132;
+    system = g_spShadowLightPass_38;
     if (system->GetStageCount() < 16)
     {
         for (int stage = 0; stage < 16; ++stage)
@@ -14452,25 +14460,25 @@ void ShadowLightShader_PresetLandscape_2x()
             system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         }
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdff0));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd54));
-    DAT_011fd538 = 880;
-    DAT_011fc958 = 1964;
-    DAT_011fbd78 = 864;
-    DAT_011fb198 = 132;
-    system = DAT_011fe8b4;
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdfec));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdd58));
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_53));
+    g_auiLandscapePassFlags2x_55 = 880;
+    g_uiLandscapePassFlags_63 = 1964;
+    g_uiLandscapePassFlags_60 = 864;
+    g_uiLandscapePassValue_61 = 132;
+    system = g_spShadowLightPass_39;
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeExtraVertexShader_0));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_54));
     system->SetRenderState(27, 0, true);
     system->SetRenderState(15, 0, true);
     system->SetRenderState(7, 1, true);
     system->SetRenderState(23, 4, true);
     system->SetRenderState(14, 1, true);
-    DAT_011fd53c = 768;
-    DAT_011fc95c = 4;
-    DAT_011fbd7c = 768;
-    DAT_011fb19c = 4;
-    system = DAT_011fe7c4;
+    g_auiLandscapePassFlags2x_56 = 768;
+    g_uiLandscapePassFlags_64 = 4;
+    g_uiLandscapePassFlags_61 = 768;
+    g_uiLandscapePassValue_62 = 4;
+    system = g_spLandscapePass2x_4;
     if (system->GetStageCount() < 4)
     {
         AssignStageFromPool(temporary);
@@ -14486,8 +14494,8 @@ void ShadowLightShader_PresetLandscape_2x()
         ConfigureBeamStage(temporary, 3, 3, 0, 1);
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdf34));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdbfc));
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeBaseVertexShader_1));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_7));
     system->SetRenderState(27, 1, true);
     system->SetRenderState(19, 5, true);
     system->SetRenderState(20, 6, true);
@@ -14497,11 +14505,11 @@ void ShadowLightShader_PresetLandscape_2x()
     system->SetRenderState(7, 1, true);
     system->SetRenderState(23, 4, true);
     system->SetRenderState(14, 0, true);
-    DAT_011fd44c = 240;
-    DAT_011fc86c = 12;
-    DAT_011fbc8c = 224;
-    DAT_011fb0ac = 4;
-    system = DAT_011fe7b8;
+    g_uiLandscape2xPassFlags_4 = 240;
+    g_uiLandscapePassFlags_4 = 12;
+    g_uiLandscapePassFlags_1 = 224;
+    g_uiLandscapePassValue_3 = 4;
+    system = g_spLandscapePass2x_1;
     if (system->GetStageCount() < 3)
     {
         AssignStageFromPool(temporary);
@@ -14512,22 +14520,22 @@ void ShadowLightShader_PresetLandscape_2x()
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         AssignStageFromPool(temporary);
         ConfigureBeamStage(temporary, 2, 3, 0, 1);
-        temporary->unk08 = DAT_011f9534;
+        temporary->unk08 = g_spAttenuationTexture;
         temporary->unk0c = 1;
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdf38));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdc00));
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeBaseVertexShader_2));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_8));
     system->SetRenderState(19, 5, true);
     system->SetRenderState(20, 2, true);
     system->SetRenderState(15, 0, true);
     system->SetRenderState(7, 1, true);
     system->SetRenderState(23, 4, true);
     system->SetRenderState(14, 0, true);
-    DAT_011fd440 = 128;
-    DAT_011fc860 = 12;
-    DAT_011fb0a0 = 4;
-    system = DAT_011fe7d0;
+    g_uiLandscape2xPassFlags_1 = 128;
+    g_uiLandscapePassFlags_1_011fc860 = 12;
+    g_uiLandscapePassValue_1 = 4;
+    system = g_spLandscapePass2x_7;
     if (system->GetStageCount() < 3)
     {
         AssignStageFromPool(temporary);
@@ -14538,12 +14546,12 @@ void ShadowLightShader_PresetLandscape_2x()
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
         AssignStageFromPool(temporary);
         ConfigureBeamStage(temporary, 2, 3, 0, 1);
-        temporary->unk08 = DAT_011f9534;
+        temporary->unk08 = g_spAttenuationTexture;
         temporary->unk0c = 1;
         system->AppendStage(reinterpret_cast<::BeamStage*>(temporary.m_pObject));
     }
-    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(DAT_011fdf44));
-    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(DAT_011fdc0c));
+    system->NiD3DPass_SetVertexShader(reinterpret_cast<NiD3DPixelShader*>(g_spLandscapeBaseVertexShader_3));
+    system->NiD3DPass_SetPixelShader(reinterpret_cast<NiD3DVertexShader*>(g_spShadowLightPixelShader_9));
     system->SetRenderState(27, 1, true);
     system->SetRenderState(19, 5, true);
     system->SetRenderState(20, 2, true);
@@ -14553,11 +14561,11 @@ void ShadowLightShader_PresetLandscape_2x()
     system->SetRenderState(7, 1, true);
     system->SetRenderState(23, 4, true);
     system->SetRenderState(14, 0, true);
-    DAT_011fd458 = 128;
-    DAT_011fc878 = 28;
-    DAT_011fb0b8 = 0;
+    g_uiLandscape2xPassFlags_7 = 128;
+    g_uiLandscapePassFlags_7_011fc878 = 28;
+    g_uiLandscapePassValue_5 = 0;
 }
-}  // namespace fnv_00bfc860
+}  // namespace fnv_PresetLandscape_2x
 
 class ObjectArray : public NiTObjectArray<NiPointer<NiRefObject> >
 {
@@ -14578,14 +14586,14 @@ void ObjectArray::NiTObjectArray_NiPointer_NiShaderConstantMapEntry_RemoveAll()
     m_usESize = 0;
 }
 
-namespace fnv_00b79de0 {
-struct FUN_00be0f10
+namespace fnv_DestroyShadowLightShader {
+struct BSShader_View
 {
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
     NiPointer<NiRefObject> resource28;
     int unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48;
     int unk4c, unk50, unk54, unk58, unk5c, unk60, unk64;
-    virtual ~FUN_00be0f10();
+    virtual ~BSShader_View();
 };
 struct RendObj;
 struct RendVtbl
@@ -14607,7 +14615,7 @@ struct RendObj
     RendObj* f5c;
     int unk60;
     int refs;
-    void FUN_00e80190();
+    void ReturnPassToPool();
     void IncRefCount()
     {
         ++refs;
@@ -14615,36 +14623,37 @@ struct RendObj
     void DecRefCount()
     {
         if (--refs == 0)
-            FUN_00e80190();
+            ReturnPassToPool();
     }
 };
-extern void* DAT_010af2f8;
-extern NiPointer<NiRefObject> DAT_011fdd88[156];
-extern NiPointer<NiRefObject> DAT_011fda48[208];
-extern NiPointer<RendObj> DAT_011fdff8[759];
-struct FUN_00b79de0 : FUN_00be0f10
+extern void* ShadowLightShader_vtable;
+extern NiPointer<NiRefObject> g_aspShadowLightVertexShaders[156];
+extern NiPointer<NiRefObject> shaderModel1Programs_011fda48[208];
+extern NiPointer<RendObj> g_passTable_011fdff8[759];
+struct DestroyShadowLightShader_Class : BSShader_View
 {
     int mode;
     NiPointer<NiRefObject> resource6c, resource70, resource74, resource78;
     NiPointer<NiRefObject> resource7c, resource80, resource84, resource88;
-    ~FUN_00b79de0();
+    ~DestroyShadowLightShader_Class();
 };
 // Destructor that zeroes global NiPointer arrays and member resource pointers.
 // @fnv 0x00b79de0
+// src: GUESS 0x00b79de0 (confidence: medium)
 // pdb: ShadowLightShader::~ShadowLightShader | ShadowLightShader.obj | retail, object-file run extension, low
 // pdb locals: i
-FUN_00b79de0::~FUN_00b79de0()
+DestroyShadowLightShader_Class::~DestroyShadowLightShader_Class()
 {
     for (int i = 0; i < 156; ++i)
-        DAT_011fdd88[i] = 0;
+        g_aspShadowLightVertexShaders[i] = 0;
     for (int i = 0; i < 208; ++i)
-        DAT_011fda48[i] = 0;
+        shaderModel1Programs_011fda48[i] = 0;
     for (int i = 0; i < 759; ++i)
-        DAT_011fdff8[i] = 0;
+        g_passTable_011fdff8[i] = 0;
     for (int i = 0; i < 22; ++i)
-        reinterpret_cast<NiPointer<NiRefObject>*>(&DAT_011febd8)[i] = 0;
+        reinterpret_cast<NiPointer<NiRefObject>*>(&g_aspSecondMapConstantEntries)[i] = 0;
     for (int i = 0; i < 22; ++i)
-        reinterpret_cast<NiPointer<NiRefObject>*>(&DAT_011fec30)[i] = 0;
+        reinterpret_cast<NiPointer<NiRefObject>*>(&g_aspFirstMapConstantEntries)[i] = 0;
     resource28 = 0;
     resource6c = 0;
     resource70 = 0;
@@ -14655,7 +14664,7 @@ FUN_00b79de0::~FUN_00b79de0()
     resource88 = 0;
     resource84 = 0;
 }
-}  // namespace fnv_00b79de0
+}  // namespace fnv_DestroyShadowLightShader
 
 namespace ShaderBias {
 struct RefObject
@@ -14686,7 +14695,7 @@ struct RenderStateBlock
 {
     void SetNodeValue(unsigned int, unsigned int, bool);
 };
-RenderStateBlock* FUN_00e7f5d0();
+RenderStateBlock* GetFreeRenderStateGroup();
 struct ShaderStage
 {
     unsigned int unk00;
@@ -14735,7 +14744,7 @@ struct ShaderStagePointer
 };
 void AssignStageFromPool(ShaderStagePointer*);
 void ConfigureBeamStage(ShaderStage*, unsigned int, unsigned int, unsigned int, bool);
-extern unsigned int DAT_011f9534;
+extern unsigned int g_spAttenuationTexture;
 struct ShaderPass
 {
     unsigned int unk00;
@@ -14768,12 +14777,12 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00e80190();
+    void ReturnPassToPool();
     void NiD3DPass_SetStage(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* const& GetState()
     {
         if (!state)
-            state = FUN_00e7f5d0();
+            state = GetFreeRenderStateGroup();
         return state;
     }
 };
@@ -14785,14 +14794,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00e80190();
+            object->ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00e80190();
+                object->ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -14803,63 +14812,64 @@ struct ShaderPassPointer
         return object;
     }
 };
-extern float DAT_01200458;
-extern RefObject* DAT_011fdc40;
-extern ShaderPass* DAT_011fe794;
-extern RefObject* DAT_011fdf80;
-extern unsigned int DAT_011fd41c, DAT_011fc83c;
-extern ShaderPass* DAT_011fe798;
-extern RefObject* DAT_011fdf84;
-extern unsigned int DAT_011fd420, DAT_011fc840;
-extern ShaderPass* DAT_011fe79c;
-extern RefObject* DAT_011fdf88;
-extern unsigned int DAT_011fd424, DAT_011fc844;
+extern float g_fDecalDepthBias;
+extern RefObject* g_spDepth2xPixelShader_0;
+extern ShaderPass* g_spDepthPass2x_0;
+extern RefObject* g_spDepthVertexShader_0;
+extern unsigned int g_uiDepth2xPassFlags_0, g_uiDepthPassFlags_2x_0;
+extern ShaderPass* g_spDepthPass2x_1;
+extern RefObject* g_spDepthVertexShader_1;
+extern unsigned int g_uiDepth2xPassFlags_1, g_uiDepthPassFlags_2x_1;
+extern ShaderPass* g_spDepthPass2x_2;
+extern RefObject* g_spDepthVertexShader_2;
+extern unsigned int g_uiDepth2xPassFlags_2, g_uiDepthPassFlags_2x_2;
 // Returns the 32-bit value read from the address of the float parameter as an unsigned integer.
-// @fnv 0x00c017c0
-// pdb: ShadowLightShader::PresetDepthPasses_2x | ShadowLightShader_Preset_2x.obj | retail, upstream name already matches, high
-// pdb locals: sppass, spstage
 inline unsigned int FloatBits(float value)
 {
     return *(unsigned int*)&value;
 }
+// @fnv 0x00c017c0
+// src: XBOX_RETAIL_PDB 0x00c017c0
+// pdb: ShadowLightShader::PresetDepthPasses_2x | ShadowLightShader_Preset_2x.obj | retail, upstream name already matches, high
+// pdb locals: sppass, spstage
 // src: COMMUNITY 0x00c017c0
 void ShadowLightShader_PresetDepthPasses_2x()
 {
     ShaderPassPointer pass;
     ShaderStagePointer stage;
-    pass = DAT_011fe794;
-    pass->vertexShader = DAT_011fdf80;
-    pass->pixelShader = DAT_011fdc40;
+    pass = g_spDepthPass2x_0;
+    pass->vertexShader = g_spDepthVertexShader_0;
+    pass->pixelShader = g_spDepth2xPixelShader_0;
     pass->GetState()->SetNodeValue(27, 0, 1);
     pass->GetState()->SetNodeValue(15, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(23, 4, 1);
     pass->GetState()->SetNodeValue(14, 1, 1);
-    pass->GetState()->SetNodeValue(195, FloatBits(DAT_01200458), 1);
-    DAT_011fd41c = 540672;
-    DAT_011fc83c = 0;
-    pass = DAT_011fe798;
-    pass->vertexShader = DAT_011fdf84;
-    pass->pixelShader = DAT_011fdc40;
+    pass->GetState()->SetNodeValue(195, FloatBits(g_fDecalDepthBias), 1);
+    g_uiDepth2xPassFlags_0 = 540672;
+    g_uiDepthPassFlags_2x_0 = 0;
+    pass = g_spDepthPass2x_1;
+    pass->vertexShader = g_spDepthVertexShader_1;
+    pass->pixelShader = g_spDepth2xPixelShader_0;
     pass->GetState()->SetNodeValue(27, 0, 1);
     pass->GetState()->SetNodeValue(15, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(23, 4, 1);
     pass->GetState()->SetNodeValue(14, 1, 1);
-    pass->GetState()->SetNodeValue(195, FloatBits(DAT_01200458), 1);
-    DAT_011fd420 = 559104;
-    DAT_011fc840 = 0;
-    pass = DAT_011fe79c;
-    pass->vertexShader = DAT_011fdf88;
-    pass->pixelShader = DAT_011fdc40;
+    pass->GetState()->SetNodeValue(195, FloatBits(g_fDecalDepthBias), 1);
+    g_uiDepth2xPassFlags_1 = 559104;
+    g_uiDepthPassFlags_2x_1 = 0;
+    pass = g_spDepthPass2x_2;
+    pass->vertexShader = g_spDepthVertexShader_2;
+    pass->pixelShader = g_spDepth2xPixelShader_0;
     pass->GetState()->SetNodeValue(27, 0, 1);
     pass->GetState()->SetNodeValue(15, 0, 1);
     pass->GetState()->SetNodeValue(7, 1, 1);
     pass->GetState()->SetNodeValue(23, 4, 1);
     pass->GetState()->SetNodeValue(14, 1, 1);
-    pass->GetState()->SetNodeValue(195, FloatBits(DAT_01200458), 1);
-    DAT_011fd424 = 540672;
-    DAT_011fc844 = 0;
+    pass->GetState()->SetNodeValue(195, FloatBits(g_fDecalDepthBias), 1);
+    g_uiDepth2xPassFlags_2 = 540672;
+    g_uiDepthPassFlags_2x_2 = 0;
 }
 }
 
@@ -15098,7 +15108,7 @@ extern const char shader_CONSTALPHA[];  // "CONSTALPHA"
 
 // Builds shader definition tables, resolves source paths, and calls Compile with index-based .pso filenames for selected entries.
 // @fnv 0x00b74210
-// src: COMMUNITY 0x00b74210
+// src: XBOX_RETAIL_PDB 0x00b74210
 // pdb: ShadowLightShader::LoadPixelShaders | ShadowLightShader.obj | retail, upstream name already matches, high
 // pdb locals: emitMult, ptempFName, specMult, elevel, pps2Filename, pcacheFName, i, pps1Shader, pc5, cpShadowMode, pc2, shadowbiasX
 void ShaderCompiler::ShadowLightShader_LoadPixelShaders()
@@ -15704,7 +15714,7 @@ void ShaderCompiler::ShadowLightShader_LoadPixelShaders()
     }
 }
 
-namespace fnv_00b7dab0 {
+namespace fnv_UpdateRenderPass {
 struct MatX
 {
     float _11, _12, _13, _14, _21, _22, _23, _24, _31, _32, _33, _34, _41, _42, _43, _44;
@@ -15800,9 +15810,9 @@ struct StX
 {
     GeoX* m0;
 };
-extern StX* DAT_011f91e0;
-extern int DAT_011f91e4;
-extern char DAT_011f4288;
+extern StX* g_pkSh651Pass;
+extern int g_iSh651Pass;
+extern char g_defaultBound;
 struct GX
 {
     int unk00;
@@ -15830,7 +15840,7 @@ struct GX
     int unk58;
     void* m5c;
 };
-extern GX* DAT_0126f74c;
+extern GX* g_pCurrentShaderObject_0126f74c;
 class LstX
 {
   public:
@@ -15846,7 +15856,7 @@ class OutX
 };
 void __cdecl BSUtilities_GetInverseWorldMatrix(void* aWorld, void* apSkin, MatX* aOut);
 void __cdecl BSRenderState_SetZWriteEnable(int abEnabled, int aeLock);
-void __cdecl FUN_00b98380(int auiMask, int aeLock);
+void __cdecl SetColorWriteEnable(int auiMask, int aeLock);
 void __cdecl UpdatePlaneFromPoint();
 class RX
 {
@@ -15891,13 +15901,13 @@ class RX
 // pdb locals: pgeometry, apSkin, epass, d3dInvWorld, pmaterialProperty, palphaProp, apRenderPass, aWorld, worldBound, pprop, pbufferData
 void RX::UpdateRenderPass(ArgX* apArg)
 {
-    StX* s = DAT_011f91e0;
+    StX* s = g_pkSh651Pass;
     GeoX* g = s->m0;
-    int type = DAT_011f91e4;
+    int type = g_iSh651Pass;
     NiTransform* t = &g->m68;
     void* n = g->m20;
     if (!n)
-        n = &DAT_011f4288;
+        n = &g_defaultBound;
     int c18 = g->mB8->m34;
     void* q = g->mBC;
     PropX* p = apArg->mC;
@@ -15906,7 +15916,7 @@ void RX::UpdateRenderPass(ArgX* apArg)
     if ((type == 6 || type == 8) && (p->m20 & 0x40000) > 0 && (f->f & 1))
     {
         BSRenderState_SetZWriteEnable(0, 1);
-        FUN_00b98380(0, 1);
+        SetColorWriteEnable(0, 1);
     }
     MatX m;
     BSUtilities_GetInverseWorldMatrix(t, q, &m);
@@ -15942,23 +15952,23 @@ void RX::UpdateRenderPass(ArgX* apArg)
     LstX* l30 = m30;
     if (l30)
     {
-        void* d = DAT_0126f74c->m44;
+        void* d = g_pCurrentShaderObject_0126f74c->m44;
         if (d)
             l30->Fn(d, g, q, 0, c18, apArg, 0, t, n, 0, 1);
     }
     LstX* l34 = m34;
     if (l34)
     {
-        void* d = DAT_0126f74c->m5c;
+        void* d = g_pCurrentShaderObject_0126f74c->m5c;
         if (d)
             l34->Fn(d, g, q, 0, c18, apArg, 0, t, n, 0, 1);
     }
     if (apArg->m10 && (apArg->m10->f & 1))
         m1c->Fn(apArg->m10);
 }
-}  // namespace fnv_00b7dab0
+}  // namespace fnv_UpdateRenderPass
 
-namespace fnv_00be9920 {
+namespace fnv_PresetFogPasses_1x {
 struct StageReturn
 {
     int unk00;
@@ -16006,7 +16016,7 @@ struct StageSub
 {
     void __thiscall SetNodeValue(int a, int b, int c);
 };
-void* __cdecl FUN_00e7f5d0();
+void* __cdecl GetFreeRenderStateGroup();
 struct RendVtbl
 {
     void* f0;
@@ -16065,7 +16075,7 @@ struct RendObj
                 InterlockedIncrement(&replacement->unk04);
         }
     }
-    void FUN_00e80190();
+    void ReturnPassToPool();
     __forceinline void IncRefCount()
     {
         ++refs;
@@ -16073,7 +16083,7 @@ struct RendObj
     __forceinline void DecRefCount()
     {
         if (--refs == 0)
-            FUN_00e80190();
+            ReturnPassToPool();
     }
     __forceinline unsigned int GetStageCount() const
     {
@@ -16082,7 +16092,7 @@ struct RendObj
     __forceinline void SetState(int state, int value, int enabled)
     {
         if (!f30)
-            f30 = (StageSub*)FUN_00e7f5d0();
+            f30 = (StageSub*)GetFreeRenderStateGroup();
         f30->SetNodeValue(state, value, enabled);
     }
 };
@@ -16090,7 +16100,7 @@ struct RendObj
 struct RendObj2
 {
     void __thiscall NiD3DPass_SetStage(void* a, void* b);
-    void __thiscall FUN_00e80190();
+    void __thiscall ReturnPassToPool();
     void __thiscall NiD3DPass_SetPixelShader(RendObj* a);
     void __thiscall NiD3DPass_SetVertexShader(RendObj* a);
 };
@@ -16101,44 +16111,44 @@ struct PassObj : RendObj
     {
         int& r = refs;
         if (--r == 0)
-            FUN_00e80190();
+            ReturnPassToPool();
     }
 };
 typedef NiPointer<PassObj> PassPtr;
 
-extern SPtr DAT_011fe940;
-extern SPtr DAT_011fe944;
-extern SPtr DAT_011fe948;
-extern SPtr DAT_011fe94c;
-extern RendObj* DAT_011fddcc;
-extern RendObj* DAT_011fddd0;
-extern RendObj* DAT_011fde08;
-extern RendObj* DAT_011fde0c;
-extern RendObj* DAT_011fdac0;
-extern RendObj* DAT_011fdac4;
-extern int DAT_011fd5c8, DAT_011fc9e8, DAT_011fbe08;
-extern int DAT_011fd5cc, DAT_011fc9ec, DAT_011fbe0c;
-extern int DAT_011fd5d0, DAT_011fc9f0, DAT_011fbe10;
-extern int DAT_011fd5d4, DAT_011fc9f4, DAT_011fbe14;
+extern SPtr g_spFogPass1x_0;
+extern SPtr g_spFogPass1x_1;
+extern SPtr g_spFogPass1x_2;
+extern SPtr g_spFogPass1x_3;
+extern RendObj* g_spAmbient1xVertexShader_17;
+extern RendObj* g_spFog1xVertexShader_18;
+extern RendObj* g_spFog1xVertexShader_32;
+extern RendObj* g_spFog1xVertexShader_33;
+extern RendObj* g_spFogPassVertexShader_0;
+extern RendObj* g_spFogPassVertexShader_1;
+extern int g_auiFogPassFlags1x_0, g_uiFogPassFlags_1x_0, g_uiFogPassFlags_0;
+extern int g_auiFogPassFlags1x_1, g_uiFogPassFlags_1x_1, g_uiFogPassFlags_1;
+extern int g_auiFogPassFlags1x_2, g_uiFogPassFlags_1x_2, g_uiFogPassFlags_2;
+extern int g_auiFogPassFlags1x_3, g_uiFogPassFlags_1x_3, g_uiFogPassFlags_3;
 
 // Configures four global render objects by adding a stage if needed, setting pixel/vertex shaders, render states, and associated global values.
 // @fnv 0x00be9920
-// src: COMMUNITY 0x00be9920
+// src: XBOX_RETAIL_PDB 0x00be9920
 // pdb: ShadowLightShader::PresetFogPasses_1x | ShadowLightShader_Preset_1x.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void __cdecl ShadowLightShader_PresetFogPasses_1x()
 {
     SPtr pRendObj;
     StagePtr stage;
-    pRendObj = DAT_011fe940;
+    pRendObj = g_spFogPass1x_0;
     if (pRendObj->GetStageCount() < 1)
     {
         AssignStageFromPool(stage.m_pObject);
         ConfigureBeamStage(stage.m_pObject, 0, 1, 2, 1);
         ((RendObj2*)pRendObj.m_pObject)->NiD3DPass_SetStage(pRendObj->f14, stage.m_pObject);
     }
-    pRendObj->SetPixelShader(DAT_011fddcc, InterlockedDecrement);
-    pRendObj->SetVertexShader(DAT_011fdac0, InterlockedDecrement);
+    pRendObj->SetPixelShader(g_spAmbient1xVertexShader_17, InterlockedDecrement);
+    pRendObj->SetVertexShader(g_spFogPassVertexShader_0, InterlockedDecrement);
     pRendObj->SetState(27, 1, 1);
     pRendObj->SetState(19, 5, 1);
     pRendObj->SetState(20, 6, 1);
@@ -16146,19 +16156,19 @@ void __cdecl ShadowLightShader_PresetFogPasses_1x()
     pRendObj->SetState(7, 1, 1);
     pRendObj->SetState(23, 3, 1);
     pRendObj->SetState(14, 0, 1);
-    DAT_011fd5c8 = 768;
-    DAT_011fc9e8 = 0;
-    DAT_011fbe08 = 0x300;
+    g_auiFogPassFlags1x_0 = 768;
+    g_uiFogPassFlags_1x_0 = 0;
+    g_uiFogPassFlags_0 = 0x300;
 
-    pRendObj = DAT_011fe944;
+    pRendObj = g_spFogPass1x_1;
     if (pRendObj->GetStageCount() < 1)
     {
         AssignStageFromPool(stage.m_pObject);
         ConfigureBeamStage(stage.m_pObject, 0, 1, 2, 1);
         ((RendObj2*)pRendObj.m_pObject)->NiD3DPass_SetStage(pRendObj->f14, stage.m_pObject);
     }
-    pRendObj->SetPixelShader(DAT_011fddd0, InterlockedDecrement);
-    pRendObj->SetVertexShader(DAT_011fdac4, InterlockedDecrement);
+    pRendObj->SetPixelShader(g_spFog1xVertexShader_18, InterlockedDecrement);
+    pRendObj->SetVertexShader(g_spFogPassVertexShader_1, InterlockedDecrement);
     pRendObj->SetState(27, 1, 1);
     pRendObj->SetState(19, 5, 1);
     pRendObj->SetState(20, 6, 1);
@@ -16166,19 +16176,19 @@ void __cdecl ShadowLightShader_PresetFogPasses_1x()
     pRendObj->SetState(7, 1, 1);
     pRendObj->SetState(23, 3, 1);
     pRendObj->SetState(14, 0, 1);
-    DAT_011fd5cc = 768;
-    DAT_011fc9ec = 0;
-    DAT_011fbe0c = 0x300;
+    g_auiFogPassFlags1x_1 = 768;
+    g_uiFogPassFlags_1x_1 = 0;
+    g_uiFogPassFlags_1 = 0x300;
 
-    pRendObj = DAT_011fe948;
+    pRendObj = g_spFogPass1x_2;
     if (pRendObj->GetStageCount() < 1)
     {
         AssignStageFromPool(stage.m_pObject);
         ConfigureBeamStage(stage.m_pObject, 0, 1, 2, 1);
         ((RendObj2*)pRendObj.m_pObject)->NiD3DPass_SetStage(pRendObj->f14, stage.m_pObject);
     }
-    pRendObj->SetPixelShader(DAT_011fde08, InterlockedDecrement);
-    pRendObj->SetVertexShader(DAT_011fdac0, InterlockedDecrement);
+    pRendObj->SetPixelShader(g_spFog1xVertexShader_32, InterlockedDecrement);
+    pRendObj->SetVertexShader(g_spFogPassVertexShader_0, InterlockedDecrement);
     pRendObj->SetState(27, 1, 1);
     pRendObj->SetState(19, 5, 1);
     pRendObj->SetState(20, 6, 1);
@@ -16186,19 +16196,19 @@ void __cdecl ShadowLightShader_PresetFogPasses_1x()
     pRendObj->SetState(7, 1, 1);
     pRendObj->SetState(23, 3, 1);
     pRendObj->SetState(14, 0, 1);
-    DAT_011fd5d0 = 2816;
-    DAT_011fc9f0 = 0;
-    DAT_011fbe10 = 0x300;
+    g_auiFogPassFlags1x_2 = 2816;
+    g_uiFogPassFlags_1x_2 = 0;
+    g_uiFogPassFlags_2 = 0x300;
 
-    pRendObj = DAT_011fe94c;
+    pRendObj = g_spFogPass1x_3;
     if (pRendObj->GetStageCount() < 1)
     {
         AssignStageFromPool(stage.m_pObject);
         ConfigureBeamStage(stage.m_pObject, 0, 1, 2, 1);
         ((RendObj2*)pRendObj.m_pObject)->NiD3DPass_SetStage(pRendObj->f14, stage.m_pObject);
     }
-    pRendObj->SetPixelShader(DAT_011fde0c, InterlockedDecrement);
-    pRendObj->SetVertexShader(DAT_011fdac4, InterlockedDecrement);
+    pRendObj->SetPixelShader(g_spFog1xVertexShader_33, InterlockedDecrement);
+    pRendObj->SetVertexShader(g_spFogPassVertexShader_1, InterlockedDecrement);
     pRendObj->SetState(27, 1, 1);
     pRendObj->SetState(19, 5, 1);
     pRendObj->SetState(20, 6, 1);
@@ -16206,8 +16216,8 @@ void __cdecl ShadowLightShader_PresetFogPasses_1x()
     pRendObj->SetState(7, 1, 1);
     pRendObj->SetState(23, 3, 1);
     pRendObj->SetState(14, 0, 1);
-    DAT_011fd5d4 = 2816;
-    DAT_011fc9f4 = 0;
-    DAT_011fbe14 = 0x300;
+    g_auiFogPassFlags1x_3 = 2816;
+    g_uiFogPassFlags_1x_3 = 0;
+    g_uiFogPassFlags_3 = 0x300;
 }
-}  // namespace fnv_00be9920
+}  // namespace fnv_PresetFogPasses_1x

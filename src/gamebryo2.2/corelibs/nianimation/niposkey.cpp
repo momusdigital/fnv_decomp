@@ -3,15 +3,16 @@
 #include "PointStorage.h"
 #include "niposkey_decls.h"
 
-// Finds the key interval containing time, interpolates between the lower and upper keys via DAT_011f3ca8[type], updates lastIndex and returns the result.
+// Finds the key interval containing time, interpolates between the lower and upper keys via g_apfnPosInterpTable[type], updates lastIndex and returns the result.
 // @fnv 0x00a27490
+// src: XBOX_RETAIL_PDB 0x00a27490
 // pdb: NiPosKey::GenInterp | NiPosKey.obj | retail, call graph (shared callers), high
 // pdb params: fTime, pkKeys, eType, uiNumKeys, uiLastIdx, ucSize
 // pdb locals: fLastTime, uiNextIdx, fNormTime, uiNumKeysM1, kResult, interp, fNextTime, uiLastIdxCopy
 NiPoint3 PositionKeyInterpolator::InterpolatePosition(float fTime, PositionKeyInterpolator* pkKeys, KeyType eType,
                                                       unsigned int uiNumKeys, unsigned int& uiLastIdx, unsigned char ucSize)
 {
-    if (uiNumKeys == 1 || fTime == DAT_010241b0)
+    if (uiNumKeys == 1 || fTime == kDouble_m3p40282e38_010241b0)
         return pkKeys->GetPos();
 
     unsigned int last = uiNumKeys - 1;
@@ -39,7 +40,7 @@ NiPoint3 PositionKeyInterpolator::InterpolatePosition(float fTime, PositionKeyIn
 
     float normalizedTime = (fTime - lowerTime) / (upperTime - lowerTime);
     NiPoint3 result;
-    DAT_011f3ca8[eType](normalizedTime, pkKeys->GetKeyAtIndex(lower, ucSize), pkKeys->GetKeyAtIndex(upper, ucSize), &result);
+    g_apfnPosInterpTable[eType](normalizedTime, pkKeys->GetKeyAtIndex(lower, ucSize), pkKeys->GetKeyAtIndex(upper, ucSize), &result);
     uiLastIdx = lower;
     return result;
 }
@@ -102,10 +103,10 @@ struct PKey
         return (PKey*)((char*)this + i * s);
     }
 };
-extern NiPosKeyPoint3 DAT_011f365c;
-NiPosKeyPoint3 __cdecl FUN_00a27490(float fTime, PKey* pkKeys, int eType, unsigned int uiNumKeys, unsigned int& uiLastIdx,
+extern NiPosKeyPoint3 g_kDefaultPosKeyPoint;
+NiPosKeyPoint3 __cdecl GenInterp(float fTime, PKey* pkKeys, int eType, unsigned int uiNumKeys, unsigned int& uiLastIdx,
                         unsigned char ucSize);
-// Returns the key position for time, clamping to the first/last key when time is out of range, otherwise delegating to FUN_00a27490.
+// Returns the key position for time, clamping to the first/last key when time is out of range, otherwise delegating to GenInterp.
 // @fnv 0x00a276a0
 // pdb: NiPosKey::GenInterpDefault | NiPosKey.obj | retail, object-file run extension, low
 // pdb params: fTime, pkKeys, eType, uiNumKeys, ucSize
@@ -119,14 +120,14 @@ NiPosKeyPoint3 __cdecl GetKeyPosAtTime(float time, PKey* keys, int type, unsigne
         if (time > keys->GetKeyAtIndex(count - 1, size)->GetTime())
             return keys->GetKeyAtIndex(count - 1, size)->GetPos();
         unsigned int lastIndex = 0;
-        return FUN_00a27490(time, keys, type, count, lastIndex, size);
+        return GenInterp(time, keys, type, count, lastIndex, size);
     }
-    return DAT_011f365c;
+    return g_kDefaultPosKeyPoint;
 }
 
 #include <math.h>
-extern NiPosInterpFunction DAT_011f3c18[NiAnimationKey::NUMKEYTYPES];
-extern NiPosInterpFunction DAT_011f3b88[NiAnimationKey::NUMKEYTYPES];
+extern NiPosInterpFunction g_apfnKeyInterpolators[NiAnimationKey::NUMKEYTYPES];
+extern NiPosInterpFunction g_apfnPosKeySecondDerivative[NiAnimationKey::NUMKEYTYPES];
 // The curve helpers hand their results back as plain point storage (copied out through a temporary).
 inline PointStorage ScaleCurveVector(const NiPoint3& v, float s)
 {
@@ -162,8 +163,8 @@ void __cdecl ComputeFrenetFrame(float time, const NiAnimationKey* key0, const Ni
                                 NiAnimationKey::KeyType type, NiPoint3& tangent, NiPoint3& normal, NiPoint3& binormal,
                                 float& curvature)
 {
-    NiPosInterpFunction pFirstDerivative = DAT_011f3c18[type];
-    NiPosInterpFunction pSecondDerivative = DAT_011f3b88[type];
+    NiPosInterpFunction pFirstDerivative = g_apfnKeyInterpolators[type];
+    NiPosInterpFunction pSecondDerivative = g_apfnPosKeySecondDerivative[type];
     NiPoint3 velocity, vAcceleration;
     pFirstDerivative(time, key0, key1, &velocity);
     pSecondDerivative(time, key0, key1, &vAcceleration);

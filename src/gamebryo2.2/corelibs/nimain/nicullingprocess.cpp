@@ -7,13 +7,13 @@
 #include "../../../../include/NiBound.h"
 #include "../../../../include/NiPlane.h"
 
-extern char const* const g_01201f7c_arg1;
+extern char const* const BSFadeNodeCuller_ms_RTTI_base;
 
 // @fnv 0x00a693f0
 // src: COMMUNITY 0x00a693f0
 char const* const* const __cdecl NiCullingProcess_GetRTTI()
 {
-    return &g_01201f7c_arg1;
+    return &BSFadeNodeCuller_ms_RTTI_base;
 }
 
 struct SevenInts
@@ -36,7 +36,7 @@ struct S694a0
 };
 // If _0c is set, copies seven ints from src into _10, calls SetFromFrustum on _10 and _0c+0x68, then sets _8c to 63.
 // @fnv 0x00a694a0
-// src: XBOX_PDB 0x00a694a0
+// src: XBOX_RETAIL_PDB 0x00a694a0
 // pdb: NiCullingProcess::SetFrustum | NiCullingProcess.obj | retail, upstream name already matches, high
 // pdb params: kFrustum
 void __thiscall S694a0::NiCullingProcess_SetFrustum(void* kFrustum)
@@ -57,7 +57,7 @@ struct WorkerS694a0
     void __thiscall NiCullingProcess_DoCulling(NiAVObject* apObject);
 };
 // @fnv 0x00a694e0
-// src: COMMUNITY 0x00a694e0
+// src: XBOX_RETAIL_PDB 0x00a694e0
 // pdb: NiCullingProcess::DoCulling | NiCullingProcess.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: uiSaveActive, pnty, yy, res1, signMask, pntz, rad, rbnd, zz, tmp, pntx, negRad, xx, dot, res2, dot2
@@ -116,10 +116,10 @@ class A69400FrustumPlanes
     unsigned int m_uiActivePlaneMask;
 };
 
-class FUN_00a69400
+class NiCullingProcess_View
 {
   public:
-    FUN_00a69400(void* pkCamera);
+    NiCullingProcess_View(void* pkCamera);
     virtual void vfunc00();
 
     bool m_bUpdated;
@@ -130,9 +130,10 @@ class FUN_00a69400
 };
 
 // @fnv 0x00a69400
+// src: XBOX_RETAIL_PDB 0x00a69400
 // pdb: NiCullingProcess::NiCullingProcess | NiCullingProcess.obj | retail, call graph (shared callers), medium
 // pdb params: pkVisibleSet
-FUN_00a69400::FUN_00a69400(void* pkCamera)
+NiCullingProcess_View::NiCullingProcess_View(void* pkCamera)
     : m_bUpdated(false), m_kCameraFrustum(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, false)
 {
     m_pkAccumulationCamera = pkCamera;
@@ -187,15 +188,15 @@ struct GlobalMgr
     void* unk08;
     void __thiscall SetFromCamera(void*);
 };
-extern GlobalMgr* DAT_011f4748;
+extern GlobalMgr* ms_pRenderer_011f4748;
 struct RefLookup
 {
     RefObjView* volatile obj;
-    void __thiscall FUN_0066b0d0(void*);
+    void __thiscall Reset_Class_0066b0d0(void*);
 };
 struct Handler
 {
-    void __thiscall FUN_00a59e00(void*);
+    void __thiscall NiAVObject_Cull(void*);
 };
 struct Sub694a0 : S694a0
 {
@@ -219,15 +220,15 @@ void Sub694a0::ProcessWorkerWithHandler(void* worker, Handler* handler, void* te
         refLookup.obj = 0;
         if (!*(void**)(_00 + 8))
         {
-            refLookup.FUN_0066b0d0(DAT_011f4748->unk08);
+            refLookup.Reset_Class_0066b0d0(ms_pRenderer_011f4748->unk08);
             ref = refLookup.obj;
             if (ref)
                 ref->vslot35(worker);
         }
-        handler->FUN_00a59e00(this);
+        handler->NiAVObject_Cull(this);
         if (ref)
         {
-            DAT_011f4748->SetFromCamera(worker);
+            ms_pRenderer_011f4748->SetFromCamera(worker);
             ref->vslot36();
         }
         if (temporary)
@@ -242,7 +243,7 @@ struct WorkerA69640 : WorkerS694a0
 {
     void __thiscall ProcessObject(NiAVObject* object);
 };
-// Checks bits 12, 20 and 11 of the object's flags and either invokes the object's callback or calls FUN_00a694e0 based on them and this->flags.
+// Checks bits 12, 20 and 11 of the object's flags and either invokes the object's callback or calls DoCulling based on them and this->flags.
 // @fnv 0x00a69640
 void WorkerA69640::ProcessObject(NiAVObject* object)
 {
@@ -264,14 +265,15 @@ void WorkerA69640::ProcessObject(NiAVObject* object)
 }
 
 extern MemoryManager g_memoryManager;
-struct FUN_00a69470
+struct ScalarDeletingDestructor_Class
 {
-    virtual ~FUN_00a69470();
+    virtual ~ScalarDeletingDestructor_Class();
     void operator delete(void* p)
     {
         g_memoryManager.Deallocate(p);
     }
 };
 // @fnv 0x00a69470
-FUN_00a69470::~FUN_00a69470()
+// src: EXE 0x00a69470
+ScalarDeletingDestructor_Class::~ScalarDeletingDestructor_Class()
 {}

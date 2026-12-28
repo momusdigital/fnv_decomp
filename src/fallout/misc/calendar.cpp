@@ -14,6 +14,7 @@ char Calendar::GetGameHour()
 }
 
 // @fnv 0x00867950
+// src: XBOX_DEBUG_PDB 0x00867950
 // pdb: Calendar::GetTimeScale | calendar.obj | debug, call graph, high
 float Calendar::GetGameTimeScale()
 {
@@ -21,6 +22,7 @@ float Calendar::GetGameTimeScale()
 }
 
 // @fnv 0x00867ef0
+// src: XBOX_DEBUG_PDB 0x00867ef0
 // pdb: Calendar::GetDayOfTheWeek | calendar.obj | debug, call graph, medium
 DAYS_OF_THE_WEEK Calendar::GetGameDayOfWeek()
 {
@@ -28,6 +30,7 @@ DAYS_OF_THE_WEEK Calendar::GetGameDayOfWeek()
 }
 
 // @fnv 0x00867d60
+// src: XBOX_DEBUG_PDB 0x00867d60
 // pdb: Calendar::GetDay | calendar.obj | debug, call graph, medium
 int Calendar::GetDayOfMonth()
 {
@@ -58,6 +61,7 @@ unsigned int Calendar::GetDaysPassed()
 
 // Returns the value read from the global value reader if present, otherwise 12.0f.
 // @fnv 0x00867da0
+// src: XBOX_DEBUG_PDB 0x00867da0
 // pdb: Calendar::GetHour | calendar.obj | debug, call graph, medium
 float Calendar::GetGameTime()
 {
@@ -66,6 +70,7 @@ float Calendar::GetGameTime()
 
 // Returns the month from the calendar's global value reader, or August when no reader is set.
 // @fnv 0x00867d20
+// src: XBOX_DEBUG_PDB 0x00867d20
 // pdb: Calendar::GetMonth | calendar.obj | debug, call graph, medium
 CALENDAR_MONTH Calendar::GetCurrentMonth()
 {
@@ -74,6 +79,7 @@ CALENDAR_MONTH Calendar::GetCurrentMonth()
 }
 
 // @fnv 0x00867e30
+// src: XBOX_DEBUG_PDB 0x00867e30
 // pdb: Calendar::GetHoursPassed | calendar.obj | debug, call graph, high
 // pdb locals: fdays
 unsigned int Calendar::GetGameHoursPassed()
@@ -85,22 +91,23 @@ unsigned int Calendar::GetGameHoursPassed()
 
 // Advances the calendar clock by afDeltaTime, rolling hours into days, months and years and updating the related global values.
 // @fnv 0x00867a40
+// src: XBOX_RETAIL_PDB 0x00867a40
 // pdb: Calendar::Update | calendar.obj | retail, upstream name already matches, high
 // pdb params: afSeconds
 // pdb locals: fHour, fhourfraction, fYear, fMonth, fDay, sDaysInMonth
 void Calendar::Update(float afSeconds)
 {
     float fHour;
-    float fHoursPassed = reinterpret_cast<TESGlobalValueReader*>(pHourGlobal)->GetValue() * afSeconds / DAT_01012640;
+    float fHoursPassed = reinterpret_cast<TESGlobalValueReader*>(pHourGlobal)->GetValue() * afSeconds / kDouble_3600;
     fHour = reinterpret_cast<TESGlobalValueReader*>(m_pHourGlobal)->GetValue() + fHoursPassed;
 
-    if (!(DAT_011de7e8 & 1))
+    if (!(g_uiCalendarUpdateInitFlags & 1))
     {
-        DAT_011de7e8 |= 1;
-        DAT_011de7e4 = fHour;
+        g_uiCalendarUpdateInitFlags |= 1;
+        g_fCalendarLastHour = fHour;
     }
 
-    if (bUnknown1C || DAT_011de7e4 + 1.0 < fHour)
+    if (bUnknown1C || g_fCalendarLastHour + 1.0 < fHour)
     {
         int iDays = (int)reinterpret_cast<TESGlobalValueReader*>(m_pGameDaysPassedGlobal)->GetValue();
         m_pGameDaysPassedGlobal->SetValue((float)(iDays + fHour / 24.0));
@@ -138,11 +145,11 @@ void Calendar::Update(float afSeconds)
 
     m_pGameDaysPassedGlobal->SetValue(
         (float)(reinterpret_cast<TESGlobalValueReader*>(m_pGameDaysPassedGlobal)->GetValue() + fHoursPassed / 24.0));
-    DAT_011de7e4 = fHour;
+    g_fCalendarLastHour = fHour;
     m_pHourGlobal->SetValue(fHour);
 }
 
-struct FUN_00867c60_shell : public Calendar
+struct Calendar_GetYear_Class : public Calendar
 {
     unsigned int Calendar_GetYear();
 };
@@ -153,25 +160,25 @@ struct FUN_00867c60_shell : public Calendar
 // pdb: Calendar::GetHoursPassed | calendar.obj | retail, object-file run extension, low
 // pdb note: debug build links it to Calendar::GetYear
 // pdb locals: fdays
-unsigned int FUN_00867c60_shell::Calendar_GetYear()
+unsigned int Calendar_GetYear_Class::Calendar_GetYear()
 {
     return (int)(*(TESGlobalValueReader**)this ? (*(TESGlobalValueReader**)this)->GetValue() : 77.0f);
 }
 
-struct FUN_008aced0_cv
+struct HasCachedFlag_cv
 {
     char pad[0x44];
     unsigned int flags;
 };
-struct FUN_008aced0_cls
+struct HasCachedFlag_Class
 {
     char pad[0x2c];
-    FUN_008aced0_cv* cached;
+    HasCachedFlag_cv* cached;
     bool HasCachedFlag(unsigned int aeWhich);
 };
 // Returns true when cached is non-null and its flags contain the bit(s) in aeWhich, otherwise false.
 // @fnv 0x008aced0
-bool FUN_008aced0_cls::HasCachedFlag(unsigned int aeWhich)
+bool HasCachedFlag_Class::HasCachedFlag(unsigned int aeWhich)
 {
     return cached ? (cached->flags & aeWhich) != 0 : false;
 }
@@ -183,12 +190,12 @@ void __fastcall Menu_SetRenderedMenu(void* aThis)
     *(char*)((char*)aThis + 0x1C) = 1;
 }
 
-extern StartMenu* DAT_011895b8[7];
+extern StartMenu* g_apDayOfWeekNameSettings[7];
 struct CalendarProxy : public Calendar
 {
     const char* Calendar_GetDayOfWeekString();
 };
-// Gets the current day of the week, returns its name from DAT_011895b8, or "Bad Day" if the day is invalid.
+// Gets the current day of the week, returns its name from g_apDayOfWeekNameSettings, or "Bad Day" if the day is invalid.
 // @fnv 0x00867f10
 // src: XBOX_DEBUG_PDB 0x00867f10
 // pdb: Calendar::GetDayOfWeekString | calendar.obj | debug, unique string literal, high
@@ -198,29 +205,29 @@ const char* CalendarProxy::Calendar_GetDayOfWeekString()
     DAYS_OF_THE_WEEK eday;
     eday = GetGameDayOfWeek();
     if (eday != DAYS_OF_THE_WEEK_DAY_NONE && eday < DAYS_OF_THE_WEEK_DAY_COUNT)
-        return static_cast<const StartMenu*>(DAT_011895b8[eday])->GetMenuTitle();
+        return static_cast<const StartMenu*>(g_apDayOfWeekNameSettings[eday])->GetMenuTitle();
     return "Bad Day";
 }
 
-extern double DAT_01012638;
-struct FUN_00526ac0_shell
+extern double kDouble_60;
+struct GetValue_Class
 {
     float BSMultiBoundCapsule_QMultiBoundRadius();
 };
-struct FUN_00867ea0_shell
+struct Calendar_View
 {
     char _pad[16];
-    FUN_00526ac0_shell* m_ptr;
+    GetValue_Class* m_ptr;
     float Calendar_GetMinutesPassed();
 };
 // @fnv 0x00867ea0
-// src: COMMUNITY 0x00867ea0
+// src: XBOX_DEBUG_PDB 0x00867ea0
 // pdb: Calendar::GetMinutesPassed | calendar.obj | debug, upstream name already matches, high
 // pdb locals: fdays
-float FUN_00867ea0_shell::Calendar_GetMinutesPassed()
+float Calendar_View::Calendar_GetMinutesPassed()
 {
     float days = m_ptr ? m_ptr->BSMultiBoundCapsule_QMultiBoundRadius() : 1.0f;
-    return days * 24.0 * DAT_01012638;
+    return days * 24.0 * kDouble_60;
 }
 
 // Calendar: format the current game date as "MM.DD.YY".
@@ -259,19 +266,19 @@ DateString CalendarDateFormatter::Calendar_GetDateString()
 
 struct Thing
 {
-    int FUN_00867d20();
+    int GetMonth();
     int Calendar_GetSeason();
 };
 
 // Maps values 0 through 11 to results 0 through 3 using a switch.
 // @fnv 0x00867ca0
-// src: COMMUNITY 0x00867ca0
+// src: XBOX_DEBUG_PDB 0x00867ca0
 // pdb: Calendar::GetSeason | calendar.obj | debug, upstream name already matches, high
 // pdb locals: eretval
 int Thing::Calendar_GetSeason()
 {
     int result = 0;
-    switch (FUN_00867d20())
+    switch (GetMonth())
     {
     case 0:
     case 1:

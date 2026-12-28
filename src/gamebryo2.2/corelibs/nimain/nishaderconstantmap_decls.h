@@ -136,7 +136,7 @@ int strcpy_s(char*, unsigned int, char*);
 extern "C" char* strchr(char*, int);
 extern "C" int isdigit(int);
 extern "C" char* strtok_s(char*, const char*, char**);
-long FUN_00eca6d3(const char*);
+long SLStrToLong(const char*);
 int NiStricmp(const char*, const char*);
 
 #endif

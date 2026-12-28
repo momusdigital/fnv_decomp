@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define DestroyAndFree DestroyAndFree_fnv_00845580
+#define DestroyAndFree ScalarDeletingDestructor
 
 // fallout/misc/saveload/bgssaveloadchangesmap.cpp: BGSSaveLoadChangesMap, CombatTargetMap, FormChangeRecord, DelStandIn (17 functions)
 
@@ -9,6 +9,7 @@
 #include <new>
 
 // @fnv 0x00845550
+// src: XBOX_RETAIL_PDB 0x00845550
 // pdb: BGSSaveLoadChangesMap::BGSSaveLoadChangesMap | BGSSaveLoadChangesMap.obj | retail, upstream name already matches, high
 // the base map constructor 0x00845b30 with 0x13af buckets, then the vftable 0x0107ed68
 BGSSaveLoadChangesMap::BGSSaveLoadChangesMap() : NiTPointerMap<unsigned int, FormChangeRecord*>(0x13AF)
@@ -17,6 +18,7 @@ BGSSaveLoadChangesMap::BGSSaveLoadChangesMap() : NiTPointerMap<unsigned int, For
 
 // Looks up the actor in the map and returns its array of combat targets, or null if not present.
 // @fnv 0x009a4250
+// src: XBOX_DEBUG_PDB 0x009a4250
 // pdb: BGSSaveLoadChangesMap::GetChanges | BGSSaveLoadChangesMap.obj | debug, call graph, medium
 // pdb params: aiFormID
 // pdb locals: pchanges
@@ -35,7 +37,7 @@ BSSimpleArray<Actor*, 1024>* CombatTargetMap::GetTargetsForActor(Actor* actor)
 // pdb locals: pformChanges
 bool BGSSaveLoadChangesMap::CheckChangeFlags(unsigned int aiFormID, FormChangeMask aiChangeFlags)
 {
-    FormChangeRecord* changes = FUN_009a4250(aiFormID);
+    FormChangeRecord* changes = BGSSaveLoadChangesMap_GetChanges(aiFormID);
     if (changes)
         return ((FormChangeMask*)changes)->ContainsAnyFlags(aiChangeFlags.Modelloader_GetReferencedThis());
     return false;
@@ -48,7 +50,7 @@ bool BGSSaveLoadChangesMap::CheckChangeFlags(unsigned int aiFormID, FormChangeMa
 // pdb locals: pformChanges
 void BGSSaveLoadChangesMap::AddChangeFlags(unsigned int aiFormID, FormChangeMask aiChangeFlags)
 {
-    FormChangeRecord* changes = FUN_009a4250(aiFormID);
+    FormChangeRecord* changes = BGSSaveLoadChangesMap_GetChanges(aiFormID);
     if (!changes)
     {
         changes = new FormChangeRecord();
@@ -59,10 +61,11 @@ void BGSSaveLoadChangesMap::AddChangeFlags(unsigned int aiFormID, FormChangeMask
         return;
     }
 
-    changes->FUN_00841100((char*)aiChangeFlags.Modelloader_GetReferencedThis());
+    changes->AddFlags_00841100((char*)aiChangeFlags.Modelloader_GetReferencedThis());
 }
 
 // @fnv 0x00845880
+// src: XBOX_DEBUG_PDB 0x00845880
 // pdb: BGSFormChanges::BGSFormChanges | BGSSaveLoadChangesMap.obj | debug, object-file gap fill, medium
 FormChangeRecord::FormChangeRecord()
 {}
@@ -75,7 +78,7 @@ FormChangeRecord::FormChangeRecord()
 // pdb locals: pformChanges
 void BGSSaveLoadChangesMap::SetChangeFlags(unsigned int aiFormID, FormChangeMask aiChangeFlags)
 {
-    FormChangeRecord* changes = FUN_009a4250(aiFormID);
+    FormChangeRecord* changes = BGSSaveLoadChangesMap_GetChanges(aiFormID);
     if (!changes)
     {
         changes = new FormChangeRecord();
@@ -92,7 +95,7 @@ void BGSSaveLoadChangesMap::SetChangeFlags(unsigned int aiFormID, FormChangeMask
 // pdb locals: pformChanges
 bool BGSSaveLoadChangesMap::RemoveChanges(unsigned int aiFormID)
 {
-    FormChangeRecord* changes = FUN_009a4250(aiFormID);
+    FormChangeRecord* changes = BGSSaveLoadChangesMap_GetChanges(aiFormID);
     if (changes)
     {
         delete changes;
@@ -109,10 +112,10 @@ bool BGSSaveLoadChangesMap::RemoveChanges(unsigned int aiFormID)
 // pdb locals: pformChanges
 bool BGSSaveLoadChangesMap::RemoveChangeFlags(unsigned int aiFormID, FormChangeMask aiChangeFlags)
 {
-    FormChangeRecord* changes = FUN_009a4250(aiFormID);
+    FormChangeRecord* changes = BGSSaveLoadChangesMap_GetChanges(aiFormID);
     if (changes && !changes->flags.Modelloader_GetReferencedThis())
     {
-        changes->FUN_00562210(aiChangeFlags.Modelloader_GetReferencedThis());
+        changes->Clear_00562210(aiChangeFlags.Modelloader_GetReferencedThis());
         if (((FormChangeMask*)changes)->Modelloader_GetReferencedThis())
             return false;
         if (((TESDataHandlerAccess*)g_dataHandler)->FormIDExists(aiFormID))
@@ -149,44 +152,45 @@ CF845 Ctm845::GetFirstEntry(void* actor)
     return CF845(0);
 }
 
-extern int DAT_01031fac;
+extern int _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
 
-struct FUN_00845b30_arg
+struct NiTPointerMap_unsigned_int_BGSFormChanges_arg
 {
     unsigned int val;
 };
 
-void __fastcall FUN_005890c0(int* self, FUN_00845b30_arg a);
+void __fastcall ConstructReferenceListMap_Class(int* self, NiTPointerMap_unsigned_int_BGSFormChanges_arg a);
 
-// Calls FUN_005890c0 on self, then stores the address of DAT_01031fac into *self and returns self.
+// Calls ConstructReferenceListMap_Class on self, then stores the address of _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable into *self and returns self.
 // @fnv 0x00845b30
-// src: EXE 0x00845b30
+// src: XBOX_DEBUG_PDB 0x00845b30
 // pdb: NiTPointerMap<unsigned int,BGSFormChanges *>::NiTPointerMap<unsigned int,BGSFormChanges *> | BGSSaveLoadChangesMap.obj | debug, object-file gap fill, medium
 // pdb params: uiHashSize
-int* __fastcall NiTPointerMap_unsigned_int_BGSFormChanges_NiTPointerMap(int* self, FUN_00845b30_arg aArg)
+int* __fastcall NiTPointerMap_unsigned_int_BGSFormChanges_NiTPointerMap(int* self, NiTPointerMap_unsigned_int_BGSFormChanges_arg aArg)
 {
-    FUN_005890c0(self, aArg);
-    *self = (int)&DAT_01031fac;
+    ConstructReferenceListMap_Class(self, aArg);
+    *self = (int)&_NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
     return self;
 }
 
 void __fastcall DeleteAllEntries(void*);
 
-struct FUN_009a5df0
+struct NiTMap_unsigned_int_CombatThreat
 {
     virtual void dummy();
-    ~FUN_009a5df0();
+    ~NiTMap_unsigned_int_CombatThreat();
 };
 
-struct FUN_00845c00 : FUN_009a5df0
+struct NiTPointerMap_unsigned_int_BGSFormChanges : NiTMap_unsigned_int_CombatThreat
 {
-    ~FUN_00845c00();
+    ~NiTPointerMap_unsigned_int_BGSFormChanges();
 };
 
 // Destructor that calls DeleteAllEntries on this object.
 // @fnv 0x00845c00
+// src: XBOX_DEBUG_PDB 0x00845c00
 // pdb: NiTPointerMap<unsigned int,BGSFormChanges *>::~NiTPointerMap<unsigned int,BGSFormChanges *> | BGSSaveLoadChangesMap.obj | debug, call graph (shared callers), high
-FUN_00845c00::~FUN_00845c00()
+NiTPointerMap_unsigned_int_BGSFormChanges::~NiTPointerMap_unsigned_int_BGSFormChanges()
 {
     DeleteAllEntries(this);
 }
@@ -195,7 +199,7 @@ void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
@@ -203,17 +207,18 @@ struct DelStandIn
 };
 // Runs the destructor, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x00845580
+// src: EXE 0x00845580
 // pdb: BGSSaveLoadChangesMap::`scalar deleting destructor' | BGSSaveLoadChangesMap.obj | retail, vtable slot, high
 void* DelStandIn::DestroyAndFree(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
 
-struct FUN_00845610_shell : public BGSSaveLoadChangesMap
+struct BGSSaveLoadChangesMap_View : public BGSSaveLoadChangesMap
 {
     void DeleteAllChanges();
 };
@@ -232,9 +237,10 @@ template <class K, class V> struct NiTPointerMapView
 }
 // Iterates the map's entries, deletes each stored change object, then clears the map.
 // @fnv 0x00845610
+// src: XBOX_DEBUG_PDB 0x00845610
 // pdb: BGSSaveLoadChangesMap::RemoveAllChanges | BGSSaveLoadChangesMap.obj | debug, call graph, medium
 // pdb locals: it, iformID, pchanges
-void FUN_00845610_shell::DeleteAllChanges()
+void BGSSaveLoadChangesMap_View::DeleteAllChanges()
 {
     void* it = ((NavMeshVertexMap*)this)->GetFirstPos();
     while (it)
@@ -247,7 +253,7 @@ void FUN_00845610_shell::DeleteAllChanges()
     ((p07::NiTPointerMapView<unsigned int, unsigned int>*)this)->RemoveAll();
 }
 
-namespace fnv_00845760 {
+namespace fnv_GetChangeBuffer {
 struct CF845
 {
     CF845(int);
@@ -263,7 +269,7 @@ struct S845
     CF845 BGSSaveLoadChangesMap_GetChangeBuffer(unsigned int aiFormID);
 };
 // @fnv 0x00845760
-// src: COMMUNITY 0x00845760
+// src: XBOX_RETAIL_PDB 0x00845760
 // pdb: BGSSaveLoadChangesMap::GetChangeBuffer | BGSSaveLoadChangesMap.obj | retail, upstream name already matches, high
 // pdb params: aiFormID
 // pdb locals: pformChanges
@@ -275,11 +281,11 @@ CF845 S845::BGSSaveLoadChangesMap_GetChangeBuffer(unsigned int aiFormID)
         return ((Fake845*)pEntry)->buf;
     return 0;
 }
-}  // namespace fnv_00845760
+}  // namespace fnv_GetChangeBuffer
 
 int __fastcall Modelloader_GetReferencedThis(int*);
 
-// Looks up or creates a per-form entry in the map, sets its quantity from FUN_00559450(quantity) and stores extra at offset 4.
+// Looks up or creates a per-form entry in the map, sets its quantity from ImageSpaceManager(quantity) and stores extra at offset 4.
 // @fnv 0x00845960
 // src: XBOX_RETAIL_PDB 0x00845960
 // pdb: BGSSaveLoadChangesMap::SetChangeBuffer | BGSSaveLoadChangesMap.obj | retail, object-file run extension, high
@@ -297,17 +303,17 @@ void BGSSaveLoadChangesMap::SetChangeBuffer(unsigned int aiFormID, unsigned int 
     ((unsigned int*)((char*)array + 4))[0] = aUnloadedFormBuffer;
 }
 
-extern int DAT_0107eda8;
+extern int NiTMapBase_V_NiTPointerAllocator_I_vtable;
 void* __cdecl _NiMalloc(unsigned int size);
 void* __cdecl memset(void* dest, int c, unsigned int count);
 
-struct FUN_00845b90_shell
+struct InitArray_Class
 {
     int* vtable_;
     int count_;
     void* data_;
     int tail_;
-    FUN_00845b90_shell* InitArray(int size);
+    InitArray_Class* InitArray(int size);
 };
 
 // Sets the vtable, stores size in count_, allocates count_*4 bytes for data_, zeroes them, and returns this.
@@ -315,9 +321,9 @@ struct FUN_00845b90_shell
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,BGSFormChanges *>::NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,BGSFormChanges *> | BGSSaveLoadChangesMap.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
 // pdb locals: uiSize
-FUN_00845b90_shell* FUN_00845b90_shell::InitArray(int aiCount)
+InitArray_Class* InitArray_Class::InitArray(int aiCount)
 {
-    vtable_ = &DAT_0107eda8;
+    vtable_ = &NiTMapBase_V_NiTPointerAllocator_I_vtable;
     count_ = aiCount;
     tail_ = 0;
     unsigned int bytes = count_ * 4;
@@ -332,11 +338,12 @@ class BGSSaveLoadChangesMapBase
   public:
     unsigned int layout[4];
 };
-struct FUN_00845b60 : BGSSaveLoadChangesMapBase
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BGSFormChanges : BGSSaveLoadChangesMapBase
 {
-    virtual ~FUN_00845b60();
+    virtual ~NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BGSFormChanges();
 };
 // @fnv 0x00845b60
+// src: EXE 0x00845b60
 // pdb: NiTPointerMap<unsigned int,BGSFormChanges *>::`scalar deleting destructor' | BGSSaveLoadChangesMap.obj | retail, vtable slot, high
-FUN_00845b60::~FUN_00845b60()
+NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BGSFormChanges::~NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BGSFormChanges()
 {}

@@ -28,17 +28,17 @@ __declspec(align(16)) struct Vec4Pod
 };
 
 // @fnv 0x00ce2ca0
-// src: GUESS 0x00ce2ca0 (confidence: low)
-void Object_UpdateFields_00ce2ca0(void* unused, __m128* dst, const __m128* a, const __m128* b)
+// src: GUESS 0x00ce2ca0 (confidence: medium)
+void MultiplyQsTransforms(void* unused, __m128* dst, const __m128* a, const __m128* b)
 {
     dst[0] = _mm_add_ps(_mm_mul_ps(a[2], b[0]), a[0]);
     ((Vec4Target*)(dst + 1))->setMul(a + 1, b + 1);
     dst[2] = b[2];
 }
 
-extern const __m128 DAT_010c4c10;
+extern const __m128 g_absMask_010c4c10;
 
-struct FUN_00cf2280_cls
+struct hkSweptTransform_initSweptTransform_Class
 {
     __m128 m_00;
     __m128 m_10;
@@ -51,10 +51,10 @@ struct FUN_00cf2280_cls
 
 // @fnv 0x00cf2280
 // src: XBOX_PDB 0x00cf2280
-void FUN_00cf2280_cls::hkSweptTransform_initSweptTransform(const __m128* a, const __m128* b)
+void hkSweptTransform_initSweptTransform_Class::hkSweptTransform_initSweptTransform(const __m128* a, const __m128* b)
 {
-    m_00 = _mm_and_ps(*a, DAT_010c4c10);
-    m_10 = _mm_and_ps(*a, DAT_010c4c10);
+    m_00 = _mm_and_ps(*a, g_absMask_010c4c10);
+    m_10 = _mm_and_ps(*a, g_absMask_010c4c10);
     m_20 = *b;
     m_30 = *b;
     m_40 = _mm_setzero_ps();
@@ -62,7 +62,7 @@ void FUN_00cf2280_cls::hkSweptTransform_initSweptTransform(const __m128* a, cons
 
 extern "C" void _ReadWriteBarrier(void);
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
 unsigned __int64 __cdecl __rdtsc(void);
 
@@ -134,7 +134,7 @@ class RayCaster
 void RayCaster::hkpSimpleWorldRayCaster_castRay(RayWorld* broadphase, RayInput* input, char* filter, int output)
 {
     volatile DWORD tick;
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -162,7 +162,7 @@ void RayCaster::hkpSimpleWorldRayCaster_castRay(RayWorld* broadphase, RayInput* 
     _mm_store_ps((float*)&q.m_vFrom, from);
     broadphase->CastRay(&q, this, 0);
 
-    pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);

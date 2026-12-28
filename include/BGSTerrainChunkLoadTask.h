@@ -33,7 +33,7 @@ public:
     virtual void OnChildCompletion();
     virtual unsigned char GetFileIndex();
 
-    bool GetDescription_006fc400(char* apDescription, unsigned int aiBufferSize);
+    bool BGSTerrainChunkLoadTask_GetDescription(char* apDescription, unsigned int aiBufferSize);
 
     bool unk30;
     unsigned char unk31[3];

@@ -5,6 +5,7 @@
 #include "bgsmovieplayer_decls.h"
 
 // @fnv 0x00867290
+// src: XBOX_DEBUG_PDB 0x00867290
 // pdb: BGSMoviePlayer::GetDevice | BGSMoviePlayer.obj | debug, upstream name already matches, high
 // pdb locals: pDXRenderer
 Direct3DDeviceInterface* BGSMoviePlayer::GetDevice()
@@ -14,6 +15,7 @@ Direct3DDeviceInterface* BGSMoviePlayer::GetDevice()
 }
 
 // @fnv 0x008672b0
+// src: XBOX_DEBUG_PDB 0x008672b0
 // pdb: BGSMoviePlayer::LockRenderer | BGSMoviePlayer.obj | debug, vtable slot, medium
 // pdb locals: pDXRenderer
 void BGSMoviePlayer::StartScene()
@@ -23,6 +25,7 @@ void BGSMoviePlayer::StartScene()
 }
 
 // @fnv 0x008672d0
+// src: XBOX_DEBUG_PDB 0x008672d0
 // pdb: BGSMoviePlayer::UnlockRenderer | BGSMoviePlayer.obj | debug, vtable slot, medium
 // pdb locals: pDXRenderer
 void BGSMoviePlayer::FinishScene()
@@ -32,6 +35,7 @@ void BGSMoviePlayer::FinishScene()
 }
 
 // @fnv 0x00867410
+// src: XBOX_DEBUG_PDB 0x00867410
 // pdb: BGSMoviePlayer::GetMainThreadID | BGSMoviePlayer.obj | debug, vtable slot, medium
 unsigned int BGSMoviePlayer::GetUptimeMilliseconds()
 {
@@ -40,30 +44,33 @@ unsigned int BGSMoviePlayer::GetUptimeMilliseconds()
     return 0;
 }
 
-// Returns whether the current NiRenderer reports a value of 1 from FUN_004e9530.
+// Returns whether the current NiRenderer reports a value of 1 from GetRendererFrameState.
 // @fnv 0x008673e0
+// src: XBOX_DEBUG_PDB 0x008673e0
 // pdb: BGSMoviePlayer::IsRendererInsideFrame | BGSMoviePlayer.obj | debug, vtable slot, medium
 // pdb locals: pDXRenderer
 bool BGSMoviePlayer::IsDeviceReady()
 {
     NiRenderer* renderer = Renderer_GetNIRenderer();
-    return renderer->FUN_004e9530() == 1;
+    return renderer->GetRendererFrameState() == 1;
 }
 
 // @fnv 0x00867220
+// src: XBOX_RETAIL_PDB 0x00867220
 // pdb: BGSMoviePlayer::UnmuteAudio | BGSMoviePlayer.obj | retail, vtable slot, high
 void BGSMoviePlayer::EndMoviePlayback()
 {
-    if (DAT_011de714 && BSAudio_QInstance()->TESRegionData_GetPriority())
+    if (g_bMoviePlaybackActive && BSAudio_QInstance()->TESRegionData_GetPriority())
     {
         BSAudio_QInstance()->SetUseMultipleThreads(false);
-        DAT_011de714 = 0;
+        g_bMoviePlaybackActive = 0;
     }
     BSAudio_QInstance()->UnPauseWorldSounds();
 }
 
-// Returns the result of FUN_004de0e0 when FUN_004de070 and FUN_004de080 both succeed, otherwise returns FUN_004dc1f0.
+// Returns the result of Get_1280_ when is_bEyeFinity and IsEyefinity both succeed, otherwise returns Renderer_GetScreenWidth.
 // @fnv 0x008672f0
+// src: XBOX_DEBUG_PDB 0x008672f0
 // pdb: BGSMoviePlayer::GetScreenWidth | BGSMoviePlayer.obj | debug, vtable slot, medium
 unsigned int BGSMoviePlayer::UpdateInterfaceState()
 {
@@ -72,8 +79,9 @@ unsigned int BGSMoviePlayer::UpdateInterfaceState()
     return Renderer_GetScreenWidth();
 }
 
-// Returns the result of FUN_004de0f0 when FUN_004de070 and FUN_004de080 both succeed, otherwise returns FUN_004dc200.
+// Returns the result of Get_720_ when is_bEyeFinity and IsEyefinity both succeed, otherwise returns Renderer_GetScreenHeight.
 // @fnv 0x00867340
+// src: XBOX_DEBUG_PDB 0x00867340
 // pdb: BGSMoviePlayer::GetScreenHeight | BGSMoviePlayer.obj | debug, vtable slot, medium
 unsigned int BGSMoviePlayer::GetFirstInterfaceFloat()
 {
@@ -83,24 +91,26 @@ unsigned int BGSMoviePlayer::GetFirstInterfaceFloat()
 }
 
 // @fnv 0x008671a0
+// src: XBOX_RETAIL_PDB 0x008671a0
 // pdb: BGSMoviePlayer::MuteAudio | BGSMoviePlayer.obj | retail, vtable slot, high
 void BGSMoviePlayer::BeginMoviePlayback()
 {
     if (!BSAudio_QInstance()->TESRegionData_GetPriority())
     {
         BSAudio_QInstance()->SetUseMultipleThreads(true);
-        DAT_011de714 = 1;
+        g_bMoviePlaybackActive = 1;
     }
     BSAudio_QInstance()->BSAudio_PauseWorldSounds();
     if (!BSAudio_QInstance()->TESRegionData_GetPriority())
     {
-        DAT_011de714 = 0;
+        g_bMoviePlaybackActive = 0;
         BSAudio_QInstance()->Update(true);
         BSAudio_QInstance()->Update(true);
     }
 }
 
 // @fnv 0x00867440
+// src: XBOX_RETAIL_PDB 0x00867440
 // pdb: BGSMoviePlayer::CheckContinuePlaying | BGSMoviePlayer.obj | retail, vtable slot, high
 // pdb params: abAllowInterruption
 // pdb locals: pControls, igamePad, icurrentController
@@ -108,7 +118,7 @@ bool BGSMoviePlayer::UpdateMoviePlayback(bool abAllowInterruption)
 {
     int deviceStatus;
 
-    if (!FUN_00ec1840(abAllowInterruption))
+    if (!CheckContinuePlaying(abAllowInterruption))
         return false;
 
     deviceStatus = NiXenonRenderer_GetRenderer()->NiXenonRenderer_GetD3DDevice()->TestCooperativeLevel();
@@ -122,7 +132,7 @@ bool BGSMoviePlayer::UpdateMoviePlayback(bool abAllowInterruption)
         if (wheel->Controls_GetUserAction(5, true) || wheel->Controls_GetUserAction(0x1c, true))
         {
             if (MoviePlayer_GetPlayingSequence())
-                FUN_00ec29b0();
+                RequestInterruption_00ec29b0();
             wheel->Controls_UpdateValues();
             return false;
         }
@@ -130,7 +140,7 @@ bool BGSMoviePlayer::UpdateMoviePlayback(bool abAllowInterruption)
     return true;
 }
 
-// Returns the screen width override from FUN_004de0e0 when FUN_004de070 and FUN_004de080 both succeed, otherwise returns 0.
+// Returns the screen width override from Get_1280_ when is_bEyeFinity and IsEyefinity both succeed, otherwise returns 0.
 // @fnv 0x00867390
 unsigned int BGSMoviePlayer::GetScreenWidthOverride()
 {
@@ -139,18 +149,18 @@ unsigned int BGSMoviePlayer::GetScreenWidthOverride()
     return 0;
 }
 
-extern "C" float DAT_01189494;
+extern "C" float g_fCenterDisplayWidth;
 
 // @fnv 0x004de0e0
 // src: COMMUNITY 0x004de0e0
 float Get_1280_()
 {
-    return DAT_01189494;
+    return g_fCenterDisplayWidth;
 }
 
 void __cdecl FalloutAudioMedia_MediaPause(void);
 // @fnv 0x00867270
-// src: XBOX_PDB 0x00867270
+// src: XBOX_DEBUG_PDB 0x00867270
 // pdb: BGSMoviePlayer::PauseMusic | BGSMoviePlayer.obj | debug, upstream name already matches, high
 void __thiscall BGSMoviePlayer::PauseMusic()
 {
@@ -158,12 +168,13 @@ void __thiscall BGSMoviePlayer::PauseMusic()
 }
 
 void _Deallocate(void*);
-// Calls FUN_00867180, then deallocates this if the low bit of flags is set, and returns this.
+// Calls BGSMoviePlayer::~BGSMoviePlayer, then deallocates this if the low bit of flags is set, and returns this.
 // @fnv 0x00867150
+// src: EXE 0x00867150
 // pdb: BGSMoviePlayer::`scalar deleting destructor' | BGSMoviePlayer.obj | retail, vtable slot, high
-void* __thiscall BGSMoviePlayer::FUN_00867150(unsigned int flags)
+void* __thiscall BGSMoviePlayer::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateFields_00867180();
+    BGSMoviePlayer_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -171,24 +182,24 @@ void* __thiscall BGSMoviePlayer::FUN_00867150(unsigned int flags)
 
 void __cdecl ResetThreadFlags(void);
 // @fnv 0x00867280
-// src: XBOX_PDB 0x00867280
+// src: XBOX_DEBUG_PDB 0x00867280
 // pdb: BGSMoviePlayer::UnPauseMusic | BGSMoviePlayer.obj | debug, upstream name already matches, high
 void __thiscall BGSMoviePlayer::UnPauseMusic()
 {
     ResetThreadFlags();
 }
 
-extern int DAT_01082564;
-struct FUN_00ec15e0_shell
+extern int BGSMoviePlayer_vtable;
+struct MoviePlayer_Class
 {
-    void __thiscall FUN_00ec15e0();
+    void __thiscall MoviePlayer_Destruct();
 };
 
 // @fnv 0x00867180
-// src: GUESS 0x00867180 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00867180
 // pdb: BGSMoviePlayer::~BGSMoviePlayer | BGSMoviePlayer.obj | debug, object-file gap fill, medium
-void __thiscall BGSMoviePlayer::UpdateFields_00867180()
+void __thiscall BGSMoviePlayer::BGSMoviePlayer_Destruct()
 {
-    *(void**)this = &DAT_01082564;
-    ((FUN_00ec15e0_shell*)this)->FUN_00ec15e0();
+    *(void**)this = &BGSMoviePlayer_vtable;
+    ((MoviePlayer_Class*)this)->MoviePlayer_Destruct();
 }

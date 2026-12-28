@@ -10,14 +10,14 @@
 unsigned int ShaderPassRenderer::NiXenonRenderer_CreateDirect3D9(unsigned int useEx)
 {
     unsigned int result = 0;
-    if (!DAT_0126f0d8)
+    if (!g_pkE6EC20Device_0126f0d8)
     {
         if (!InitD3D9CreateFunctions())
             goto failure;
-        if (DAT_0126f0e0 && (unsigned char)useEx)
+        if (g_pfnDirect3DCreate9Ex && (unsigned char)useEx)
         {
             DepthDevice* device;
-            DAT_0126f0e0(32, &device);
+            g_pfnDirect3DCreate9Ex(32, &device);
             if (!device)
             {
                 NiD3DDefaultShader::SetShaderName("Create D3D9Ex instance...FAILED\n");
@@ -25,15 +25,15 @@ unsigned int ShaderPassRenderer::NiXenonRenderer_CreateDirect3D9(unsigned int us
             }
             else
             {
-                DAT_0126f0d0 = true;
-                DAT_0126f0d8 = device;
+                g_bUseDynamicTextures = true;
+                g_pkE6EC20Device_0126f0d8 = device;
                 NiD3DDefaultShader::SetShaderName("Create D3D9Ex instance...SUCCESSFUL\n");
             }
         }
-        if (!DAT_0126f0d8)
+        if (!g_pkE6EC20Device_0126f0d8)
         {
-            DAT_0126f0d8 = DAT_0126f0dc(32);
-            if (!DAT_0126f0d8)
+            g_pkE6EC20Device_0126f0d8 = g_pfnE6EC20Create(32);
+            if (!g_pkE6EC20Device_0126f0d8)
             {
             failure:
                 NiD3DDefaultShader::SetShaderName("Create D3D9 instance...FAILED\n");
@@ -45,7 +45,7 @@ unsigned int ShaderPassRenderer::NiXenonRenderer_CreateDirect3D9(unsigned int us
     return result;
 }
 
-struct FUN_00a77960_shell
+struct IsField4InRange_Class
 {
     int field0;
     int field4;
@@ -54,7 +54,7 @@ struct FUN_00a77960_shell
 
 // @fnv 0x00a77960
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiImageReader *>::NewItem | NiDevImageConverter.obj | debug, object-file run extension, low
-int __thiscall FUN_00a77960_shell::IsField4InRange()
+int __thiscall IsField4InRange_Class::IsField4InRange()
 {
     if (field4 >= 4 && field4 <= 6)
         return 1;

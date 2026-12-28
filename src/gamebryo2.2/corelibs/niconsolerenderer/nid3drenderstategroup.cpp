@@ -2,26 +2,27 @@
 
 #include "nid3drenderstategroup_decls.h"
 #include "../../../../include/NiDX9RenderState.h"
-// Returns the render state group from DAT_0126f718, setting its flag to true if it was false.
+// Returns the render state group from g_pkE7F610WorkerQueue_0126f718, setting its flag to true if it was false.
 // @fnv 0x00e7f5d0
+// src: XBOX_RETAIL_PDB 0x00e7f5d0
 // pdb: NiD3DRenderStateGroup::GetFreeRenderStateGroup | NiD3DRenderStateGroup.obj | retail, call graph, high
 // pdb locals: pkGroup
 D3DRenderStateGroup* D3DRenderStateGroup::GetCurrentRenderStateGroup()
 {
-    D3DRenderStateGroup* group = DAT_0126f718->Get();
+    D3DRenderStateGroup* group = g_pkE7F610WorkerQueue_0126f718->Get();
     if (!group->m_bHasBeenApplied)
         group->m_bHasBeenApplied = true;
     return group;
 }
 
-struct Entry00e7ef40
+struct NiD3DRenderStateGroup_Entry
 {
     int m_iFadeIndex;
     int m_iPad;
-    Entry00e7ef40* m_pkNext;
+    NiD3DRenderStateGroup_Entry* m_pkNext;
 };
-// DAT_0126f714 is NiDX9Renderer::pRenderState, assigned by NiD3DPass::SetActiveRenderer (0x00e7eea0).
-extern NiDX9RenderState* DAT_0126f714;
+// g_pkPassRenderState is NiDX9Renderer::pRenderState, assigned by NiD3DPass::SetActiveRenderer (0x00e7eea0).
+extern NiDX9RenderState* g_pkPassRenderState;
 
 // The shared header leaves the render-state cache at 0x124 in its padding and slot 26 untyped.
 inline int GetCachedRenderState(NiDX9RenderState* state, int key)
@@ -35,23 +36,23 @@ inline void SetCachedRenderState(NiDX9RenderState* state, int key, int value, in
     reinterpret_cast<SetState>((*reinterpret_cast<void***>(state))[26])(state, key, value, save, force);
 }
 
-struct Group00e7ef40
+struct NiD3DRenderStateGroup_Group
 {
     char _pad0[16];
-    Entry00e7ef40* m_pkSaved;
+    NiD3DRenderStateGroup_Entry* m_pkSaved;
     unsigned int NiD3DRenderStateGroup_RestoreRenderStates();
 };
 // @fnv 0x00e7ef40
-// src: XBOX_PDB 0x00e7ef40
+// src: XBOX_RETAIL_PDB 0x00e7ef40
 // pdb: NiD3DRenderStateGroup::RestoreRenderStates | NiD3DRenderStateGroup.obj | retail, upstream name already matches, high
 // pdb locals: pkRSEntry
-unsigned int Group00e7ef40::NiD3DRenderStateGroup_RestoreRenderStates()
+unsigned int NiD3DRenderStateGroup_Group::NiD3DRenderStateGroup_RestoreRenderStates()
 {
-    Entry00e7ef40* pkRSEntry = m_pkSaved;
+    NiD3DRenderStateGroup_Entry* pkRSEntry = m_pkSaved;
     while (pkRSEntry)
     {
         int iState = pkRSEntry->m_iFadeIndex;
-        NiDX9RenderState* pRenderer = DAT_0126f714;
+        NiDX9RenderState* pRenderer = g_pkPassRenderState;
         int iVal = GetCachedRenderState(pRenderer, iState);
         SetCachedRenderState(pRenderer, iState, iVal, 0, 0);
         pkRSEntry = pkRSEntry->m_pkNext;
@@ -59,87 +60,87 @@ unsigned int Group00e7ef40::NiD3DRenderStateGroup_RestoreRenderStates()
     return 0;
 }
 
-struct Group00e7eed0
+struct ApplyGroupEntries_Group
 {
     char _pad0[16];
-    Entry00e7ef40* m_pkSaved;
+    NiD3DRenderStateGroup_Entry* m_pkSaved;
     unsigned int ApplyGroupEntries();
 };
-// Iterates the group's entry list calling DAT_0126f714->Set with flag 0, then the saved list with flag 1, and returns 0.
+// Iterates the group's entry list calling g_pkPassRenderState->Set with flag 0, then the saved list with flag 1, and returns 0.
 // @fnv 0x00e7eed0
-unsigned int Group00e7eed0::ApplyGroupEntries()
+unsigned int ApplyGroupEntries_Group::ApplyGroupEntries()
 {
-    Entry00e7ef40* entry = *(Entry00e7ef40**)((char*)this + 8);
+    NiD3DRenderStateGroup_Entry* entry = *(NiD3DRenderStateGroup_Entry**)((char*)this + 8);
     while (entry)
     {
-        SetCachedRenderState(DAT_0126f714, entry->m_iFadeIndex, entry->m_iPad, 0, 0);
+        SetCachedRenderState(g_pkPassRenderState, entry->m_iFadeIndex, entry->m_iPad, 0, 0);
         entry = entry->m_pkNext;
     }
     entry = m_pkSaved;
     while (entry)
     {
-        SetCachedRenderState(DAT_0126f714, entry->m_iFadeIndex, entry->m_iPad, 1, 0);
+        SetCachedRenderState(g_pkPassRenderState, entry->m_iFadeIndex, entry->m_iPad, 1, 0);
         entry = entry->m_pkNext;
     }
     return 0;
 }
 
-struct Helper00b8d460;
-Helper00b8d460* SpawnHelper00b8d460();
+struct NiD3DRenderStateGroup_Helper;
+NiD3DRenderStateGroup_Helper* SetState_00b8d460();
 
-struct Helper00b8d460
+struct NiD3DRenderStateGroup_Helper
 {
     void Init(int a, int b, int c);
 };
 
-struct Sub00b8d460
+struct ImageSpaceShaderVolumetricFog_Sub
 {
     char _pad0[0x30];
-    Helper00b8d460* m_pHelper;
+    NiD3DRenderStateGroup_Helper* m_pHelper;
 };
 
-struct Owner00b8d460
+struct ImageSpaceShaderVolumetricFog_Owner
 {
     char _pad0[0x5c];
-    Sub00b8d460* m_pSub;
+    ImageSpaceShaderVolumetricFog_Sub* m_pSub;
 
     void ImageSpaceShaderVolumetricFog_SetState();
 };
 
 // Ensures m_pSub->m_pHelper exists, then initialises it three times with (0x34,1,1), (0x38,3,1) and (0x39,1,1).
 // @fnv 0x00b8d460
-// src: COMMUNITY 0x00b8d460
+// src: XBOX_RETAIL_PDB 0x00b8d460
 // pdb: ImageSpaceShaderVolumetricFog::SetState | ImageSpaceManager.obj | retail, upstream name already matches, high
-void Owner00b8d460::ImageSpaceShaderVolumetricFog_SetState()
+void ImageSpaceShaderVolumetricFog_Owner::ImageSpaceShaderVolumetricFog_SetState()
 {
-    Sub00b8d460* pSub = m_pSub;
+    ImageSpaceShaderVolumetricFog_Sub* pSub = m_pSub;
     if (pSub->m_pHelper == 0)
     {
-        pSub->m_pHelper = SpawnHelper00b8d460();
+        pSub->m_pHelper = SetState_00b8d460();
     }
     pSub->m_pHelper->Init(0x34, 1, 1);
 
     pSub = m_pSub;
     if (pSub->m_pHelper == 0)
     {
-        pSub->m_pHelper = SpawnHelper00b8d460();
+        pSub->m_pHelper = SetState_00b8d460();
     }
     pSub->m_pHelper->Init(0x38, 3, 1);
 
     pSub = m_pSub;
     if (pSub->m_pHelper == 0)
     {
-        pSub->m_pHelper = SpawnHelper00b8d460();
+        pSub->m_pHelper = SetState_00b8d460();
     }
     pSub->m_pHelper->Init(0x39, 1, 1);
 }
 
-extern "C" void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
-extern "C" char str_010b0158;
-extern "C" char str_010b5c70;
-extern "C" char str_010b5c64;
-extern "C" char str_010a93ec;
-extern "C" char str_010a93cc;
+extern "C" void* __cdecl _fnv_zlib_memset_00ec61c0(void*, int, unsigned int);
+extern "C" char str_Imagespace1xVBaseVHlsl_010b0158;
+extern "C" char str_Imagespace2xPVatsScanPHlsl;
+extern "C" char str_IFVATSSCAN;
+extern "C" char str_Vs11_010a93ec;
+extern "C" char str_Ps20_010a93cc;
 
 struct RenderBuffer
 {
@@ -168,7 +169,7 @@ struct RenderState
 {
     void SetNodeValue(unsigned int state, unsigned int value, unsigned int enabled);
 };
-extern "C" RenderState* __cdecl FUN_00e7f5d0();
+extern "C" RenderState* __cdecl GetFreeRenderStateGroup();
 
 struct GroupState
 {
@@ -217,31 +218,31 @@ typedef void(__thiscall* CommitState)(RenderOwner*);
 void RenderOwner::ImageSpaceShaderVATSScan_ReloadShaders()
 {
     RenderBuffer currentBuffer;
-    currentBuffer.typeInfo = &str_010b0158;
+    currentBuffer.typeInfo = &str_Imagespace1xVBaseVHlsl_010b0158;
     currentBuffer.state = 0;
-    FUN_00ec61c0(&currentBuffer.state08, 0, 0x44);
+    _fnv_zlib_memset_00ec61c0(&currentBuffer.state08, 0, 0x44);
 
     RenderBuffer fallbackBuffer;
-    fallbackBuffer.typeInfo = &str_010b5c70;
+    fallbackBuffer.typeInfo = &str_Imagespace2xPVatsScanPHlsl;
     fallbackBuffer.state = 0;
-    FUN_00ec61c0(&fallbackBuffer.state08, 0, 0x44);
+    _fnv_zlib_memset_00ec61c0(&fallbackBuffer.state08, 0, 0x44);
 
     reinterpret_cast<ApplyState>(virtualTable[0x13c / sizeof(void*)])(this, &currentBuffer, &fallbackBuffer,
-                                                                      &str_010b5c64, &str_010a93ec, &str_010a93cc);
+                                                                      &str_IFVATSSCAN, &str_Vs11_010a93ec, &str_Ps20_010a93cc);
     reinterpret_cast<CommitState>(virtualTable[0x14c / sizeof(void*)])(this);
 
     GroupState* stateOwner = group;
     if (!stateOwner->state)
-        stateOwner->state = FUN_00e7f5d0();
+        stateOwner->state = GetFreeRenderStateGroup();
     stateOwner->state->SetNodeValue(0x1b, 1, 1);
 
     GroupState* nextOwner = group;
     if (!nextOwner->state)
-        nextOwner->state = FUN_00e7f5d0();
+        nextOwner->state = GetFreeRenderStateGroup();
     nextOwner->state->SetNodeValue(0x13, 5, 1);
 
     if (!nextOwner->state)
-        nextOwner->state = FUN_00e7f5d0();
+        nextOwner->state = GetFreeRenderStateGroup();
     nextOwner->state->SetNodeValue(0x14, 6, 1);
 }
 
@@ -252,7 +253,7 @@ struct StateNode
     StateNode* prev;
     StateNode* next;
 };
-extern ObjectPool<StateNode, NiTNewInterface<StateNode> >* DAT_0126f71c;
+extern ObjectPool<StateNode, NiTNewInterface<StateNode> >* g_pkE7F610BufferQueue_0126f71c;
 struct StateGroup
 {
     int unk00;
@@ -288,6 +289,7 @@ struct StateGroup
     void SetNodeValue(unsigned int, unsigned int, bool);
 };
 // @fnv 0x00e7f430
+// src: XBOX_RETAIL_PDB 0x00e7f430
 // pdb: NiD3DRenderStateGroup::SetRenderState | NiD3DRenderStateGroup.obj | retail, call graph, high
 // pdb params: uiRenderState, uiValue, bSave
 // pdb locals: pkRSEntry, bInSave
@@ -315,7 +317,7 @@ void StateGroup::SetNodeValue(unsigned int key, unsigned int value, bool target)
     }
     else
     {
-        StateNode* fresh = DAT_0126f71c->Get();
+        StateNode* fresh = g_pkE7F610BufferQueue_0126f71c->Get();
         fresh->prev = 0;
         fresh->next = 0;
         fresh->key = key;
@@ -327,29 +329,29 @@ void StateGroup::SetNodeValue(unsigned int key, unsigned int value, bool target)
     }
 }
 
-extern char DAT_011ad832;
-struct Holder_b92d20
+extern char g_bShadowMapFormatSupported;
+struct ConfigureRenderState_Holder
 {
     char pad[0x30];
     RenderState* pState;
     RenderState* Get()
     {
         if (!pState)
-            pState = FUN_00e7f5d0();
+            pState = GetFreeRenderStateGroup();
         return pState;
     }
 };
 struct B92D20Obj
 {
     char pad[0x5c];
-    Holder_b92d20* pHolder;
+    ConfigureRenderState_Holder* pHolder;
     void ConfigureRenderState();
 };
 // @fnv 0x00b92d20
 // pdb: ImageSpaceShaderWaterWadingHeightmap::~ImageSpaceShaderWaterWadingHeightmap | ImageSpaceManager.obj | debug, object-file run extension, low
 void B92D20Obj::ConfigureRenderState()
 {
-    if (DAT_011ad832)
+    if (g_bShadowMapFormatSupported)
     {
         pHolder->Get()->SetNodeValue(0x34, 1, 1);
         pHolder->Get()->SetNodeValue(0x38, 3, 1);
@@ -430,7 +432,7 @@ void StateGroupE7F5::RemoveNodeByKey(unsigned int uiKey)
         {
             RemoveA(pkNode);
         }
-        reinterpret_cast<StateNodePoolE7F5*>(DAT_0126f71c)->ReleaseObject(pkNode);
+        reinterpret_cast<StateNodePoolE7F5*>(g_pkE7F610BufferQueue_0126f71c)->ReleaseObject(pkNode);
     }
 }
 
@@ -439,15 +441,15 @@ struct RenderPassB71 : GroupState
     void NiD3DPass_SetRenderState(unsigned int uiRenderState, unsigned int uiValue, int);
 };
 
-// Ensures state is initialized via FUN_00e7f5d0, then calls SetNodeValue on state with stateKey, value, and true.
+// Ensures state is initialized via GetFreeRenderStateGroup, then calls SetNodeValue on state with stateKey, value, and true.
 // @fnv 0x00b71a10
-// src: COMMUNITY 0x00b71a10
+// src: XBOX_RETAIL_PDB 0x00b71a10
 // pdb: NiD3DPass::SetRenderState | NiXenonFragmentShader.obj | retail, upstream name already matches, high
 // pdb params: uiRenderState, uiValue, abSave
 void RenderPassB71::NiD3DPass_SetRenderState(unsigned int uiRenderState, unsigned int uiValue, int)
 {
     if (!state)
-        state = FUN_00e7f5d0();
+        state = GetFreeRenderStateGroup();
     state->SetNodeValue(uiRenderState, uiValue, true);
 }
 
@@ -469,18 +471,18 @@ void RenderOwnerEntryB8F160::ImageSpaceShaderCopyRenderTarget1_Func_84()
 {
     GroupState* pass = group;
     if (!pass->state)
-        pass->state = FUN_00e7f5d0();
+        pass->state = GetFreeRenderStateGroup();
     ((RenderStateCallB8F160*)pass->state)->SetNodeValue(0xA8, 0, true);
 
     pass = group;
     if (!pass->state)
-        pass->state = FUN_00e7f5d0();
+        pass->state = GetFreeRenderStateGroup();
     ((RenderStateCallB8F160*)pass->state)->SetNodeValue(0xBE, 0xF, true);
 }
 
-extern int DAT_011ae680;
+extern int g_uiSunbeamsStencilReference;
 
-// Ensures the owner's group state exists and sets node values 0x34, 0x38, and 0x39 to 1, 4, and DAT_011ae680 respectively.
+// Ensures the owner's group state exists and sets node values 0x34, 0x38, and 0x39 to 1, 4, and g_uiSunbeamsStencilReference respectively.
 // @fnv 0x00b8f2f0
 // src: GUESS 0x00b8f2f0 (confidence: medium)
 // pdb: ImageSpaceShaderStencilCopy::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
@@ -489,22 +491,22 @@ void __fastcall Nid3drenderstategroup_SetGroupNodeValues34And38And39(RenderOwner
 {
     GroupState* group = owner->group;
     if (!group->state)
-        group->state = FUN_00e7f5d0();
+        group->state = GetFreeRenderStateGroup();
     group->state->SetNodeValue(0x34, 1, true);
 
     group = owner->group;
     if (!group->state)
-        group->state = FUN_00e7f5d0();
+        group->state = GetFreeRenderStateGroup();
     group->state->SetNodeValue(0x38, 4, true);
 
     group = owner->group;
-    int reference = DAT_011ae680;
+    int reference = g_uiSunbeamsStencilReference;
     if (!group->state)
-        group->state = FUN_00e7f5d0();
+        group->state = GetFreeRenderStateGroup();
     group->state->SetNodeValue(0x39, reference, true);
 }
 
-// If owner->group->state is null, assigns FUN_00e7f5d0() to it, then sets node values 14, 52, and 56.
+// If owner->group->state is null, assigns GetFreeRenderStateGroup() to it, then sets node values 14, 52, and 56.
 // @fnv 0x00b8f4b0
 // src: GUESS 0x00b8f4b0 (confidence: medium)
 // pdb: ImageSpaceShaderStencilCopyNoTextureNoDepth::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
@@ -513,16 +515,16 @@ void __fastcall Nid3drenderstategroup_SetGroupNodeValues14And52And56(RenderOwner
 {
     GroupState* group = owner->group;
     if (!group->state)
-        group->state = FUN_00e7f5d0();
+        group->state = GetFreeRenderStateGroup();
     group->state->SetNodeValue(14, 0, true);
 
     group = owner->group;
     if (!group->state)
-        group->state = FUN_00e7f5d0();
+        group->state = GetFreeRenderStateGroup();
     group->state->SetNodeValue(52, 1, true);
 
     group = owner->group;
     if (!group->state)
-        group->state = FUN_00e7f5d0();
+        group->state = GetFreeRenderStateGroup();
     group->state->SetNodeValue(56, 3, true);
 }

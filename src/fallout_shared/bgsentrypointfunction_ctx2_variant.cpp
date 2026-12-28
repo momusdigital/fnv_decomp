@@ -8,7 +8,7 @@
 #include "../../include/TESContainer.h"
 #include "../../include/TESLeveledList.h"
 
-struct BoundObj5e5f50
+struct BGSEntryPointFunction_BoundObj
 {
     virtual void b0();
     virtual void b1();
@@ -72,15 +72,15 @@ struct BoundObj5e5f50
 struct InventoryItemEntry
 {
     int m_iCountDelta;
-    BoundObj5e5f50* pObj;
+    BGSEntryPointFunction_BoundObj* pObj;
 };
 struct ListShell
 {
-    bool FUN_008256d0();
-    InventoryItemEntry** FUN_006815c0();
-    ListShell* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    InventoryItemEntry** GetItem_Class_006815c0();
+    ListShell* BSstrcat_00726070();
 };
-struct LevForm5e5f50
+struct BGSEntryPointFunction_LevForm
 {
     virtual void vfn00();
     unsigned char m_ucFormType;
@@ -96,16 +96,16 @@ struct LevForm5e5f50
     unsigned int unk2C;
     TESLeveledList list;
 };
-struct DataLeveledList5e5f50
+struct BGSEntryPointFunction_DataLeveledList
 {
-    LevForm5e5f50* FUN_00726070();
+    BGSEntryPointFunction_LevForm* BSstrcat_00726070();
 };
 Script* __fastcall ExtraDataList_GetScript(ExtraDataList*);
-Script* __cdecl TESScriptableForm_GetFormScript(BoundObj5e5f50*);
+Script* __cdecl TESScriptableForm_GetFormScript(BGSEntryPointFunction_BoundObj*);
 bool __cdecl BGSEntryPointFunction_CheckFunctionArguments(int, int, void*, int, unsigned char, void**, void*);
 
 // @fnv 0x005e5f50
-// src: XBOX_PDB 0x005e5f50
+// src: XBOX_RETAIL_PDB 0x005e5f50
 // pdb: BGSEntryPointFunction::AddLeveledListToTargetFunction | BGSEntryPointFunction.obj | retail, upstream name already matches, high
 // pdb params: apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData
 // pdb locals: plist, pinventory, ptarget, tempcont, pfunctionData, pboundObject, pdata, pScript, pExtra, n
@@ -114,18 +114,18 @@ void __cdecl BGSEntryPointFunction_AddLeveledListToTargetFunction(void* apPerkOw
 {
     if (!BGSEntryPointFunction_CheckFunctionArguments(1, 3, apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData))
         return;
-    DataLeveledList5e5f50* pfunctionData = (DataLeveledList5e5f50*)apData;
+    BGSEntryPointFunction_DataLeveledList* pfunctionData = (BGSEntryPointFunction_DataLeveledList*)apData;
     Actor* ptarget = (Actor*)*apFunctionArgument;
     TESContainer tempcont;
-    pfunctionData->FUN_00726070()->list.CalculateCurrentFormListForRef(apPerkOwner, &tempcont);
+    pfunctionData->BSstrcat_00726070()->list.CalculateCurrentFormListForRef(apPerkOwner, &tempcont);
     InventoryChanges* pinventory = InventoryChanges::CreateForReference(ptarget);
-    ListShell* pCurrentElementNext = tempcont.FUN_00717e50();
+    ListShell* pCurrentElementNext = tempcont.GetPosition_00717e50();
     if (pinventory)
     {
-        while (pCurrentElementNext && !pCurrentElementNext->FUN_008256d0() && *pCurrentElementNext->FUN_006815c0())
+        while (pCurrentElementNext && !pCurrentElementNext->IsEmpty_Class_008256d0() && *pCurrentElementNext->GetItem_Class_006815c0())
         {
-            InventoryItemEntry* pdata = *pCurrentElementNext->FUN_006815c0();
-            BoundObj5e5f50* pboundObject = 0;
+            InventoryItemEntry* pdata = *pCurrentElementNext->GetItem_Class_006815c0();
+            BGSEntryPointFunction_BoundObj* pboundObject = 0;
             if (pdata->pObj && pdata->pObj->IsLeveledOrPlayable())
                 pboundObject = pdata->pObj;
             if (pboundObject)
@@ -149,7 +149,7 @@ void __cdecl BGSEntryPointFunction_AddLeveledListToTargetFunction(void* apPerkOw
                 else
                     ptarget->AddItem((TESForm*)pboundObject, 0, pdata->m_iCountDelta);
             }
-            pCurrentElementNext = pCurrentElementNext->FUN_00726070();
+            pCurrentElementNext = pCurrentElementNext->BSstrcat_00726070();
         }
     }
 }

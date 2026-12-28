@@ -3,7 +3,7 @@
 // src/havok/common/serialize/data/hkdataobject.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/hkdataobject.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00dba680_cls
+struct hkDataClass_getName_Class
 {
     void* vtbl;
     void* p1;
@@ -12,15 +12,15 @@ struct FUN_00dba680_cls
 };
 // @fnv 0x00dba680
 // src: XBOX_PDB 0x00dba680
-void __thiscall FUN_00dba680_cls::hkDataClass_getName()
+void __thiscall hkDataClass_getName_Class::hkDataClass_getName()
 {
     void* self = *(void**)this;
     void** vt = *(void***)self;
-    void(__thiscall * f)(FUN_00dba680_cls*) = *(void(__thiscall*)(FUN_00dba680_cls*))vt[2];
-    f((FUN_00dba680_cls*)self);
+    void(__thiscall * f)(hkDataClass_getName_Class*) = *(void(__thiscall*)(hkDataClass_getName_Class*))vt[2];
+    f((hkDataClass_getName_Class*)self);
 }
 
-struct FUN_00dbaab0_cls
+struct DispatchFloatToVtbl_Class
 {
     void* vtbl;
     void* p1;
@@ -28,7 +28,7 @@ struct FUN_00dbaab0_cls
 };
 
 // @fnv 0x00dbaab0
-void __thiscall FUN_00dbaab0_cls::DispatchFloatToVtbl(float f)
+void __thiscall DispatchFloatToVtbl_Class::DispatchFloatToVtbl(float f)
 {
     void* obj = this;
     void* vt = *(void**)(obj);
@@ -48,23 +48,23 @@ struct Inner
 struct This
 {
     Inner* object;
-    void ForwardCall_00dba690();
+    void GetNumOwnMembers();
 };
 // @fnv 0x00dba690
 // src: GUESS 0x00dba690 (confidence: low)
-void This::ForwardCall_00dba690()
+void This::GetNumOwnMembers()
 {
     object->v3();
 }
 
-namespace fnv_00dba6c0 {
+namespace fnv_hkDataClass_getWorld {
 struct Inner
 {
     virtual void v0();
     virtual void v1();
 };
 
-struct FUN_00dba6c0_cls
+struct hkDataClass_getWorld_Class
 {
     Inner* m_p;
     void hkDataClass_getWorld();
@@ -72,11 +72,11 @@ struct FUN_00dba6c0_cls
 
 // @fnv 0x00dba6c0
 // src: XBOX_PDB 0x00dba6c0
-void FUN_00dba6c0_cls::hkDataClass_getWorld()
+void hkDataClass_getWorld_Class::hkDataClass_getWorld()
 {
     m_p->v1();
 }
-}  // namespace fnv_00dba6c0
+}  // namespace fnv_hkDataClass_getWorld
 
 struct dba6d0_Ret
 {
@@ -91,13 +91,14 @@ struct dba6d0_Target
     virtual void v4();
     virtual dba6d0_Ret v5(int h);
 };
-struct FUN_00dba6d0_cls
+struct ForwardToImplSlotFive_Class
 {
     dba6d0_Target* m_p;
     dba6d0_Ret __thiscall CallVirtualV5(const int& h);
 };
 // @fnv 0x00dba6d0
-dba6d0_Ret FUN_00dba6d0_cls::CallVirtualV5(const int& h)
+// src: GUESS 0x00dba6d0 (confidence: low)
+dba6d0_Ret ForwardToImplSlotFive_Class::CallVirtualV5(const int& h)
 {
     return m_p->v5(h);
 }
@@ -115,11 +116,11 @@ struct Target
 struct Wrapper
 {
     Target* target;
-    void ForwardCall_00dba6f0();
+    void GetNumAllMembers();
 };
 // @fnv 0x00dba6f0
 // src: GUESS 0x00dba6f0 (confidence: low)
-void Wrapper::ForwardCall_00dba6f0()
+void Wrapper::GetNumAllMembers()
 {
     target->invoke();
 }
@@ -138,19 +139,19 @@ struct HkdataobjectInterfaceView
     virtual void f8();
     virtual void f9();
 };
-struct FUN_00dba730_cls
+struct GetNumMembers_Class
 {
     HkdataobjectInterfaceView* ptr;
-    void ForwardCall_00dba730();
+    void GetNumMembers();
 };
 // @fnv 0x00dba730
-// src: GUESS 0x00dba730 (confidence: low)
-void FUN_00dba730_cls::ForwardCall_00dba730()
+// src: GUESS 0x00dba730 (confidence: high)
+void GetNumMembers_Class::GetNumMembers()
 {
     ptr->f9();
 }
 
-struct FUN_00dba740_Target
+struct GetMemberIndexByName_Target
 {
     virtual void unk00();
     virtual void unk04();
@@ -166,54 +167,55 @@ struct FUN_00dba740_Target
     virtual void unk2C(int a);
 };
 
-struct FUN_00dba740_Owner
+struct GetMemberIndexByName_Owner
 {
-    FUN_00dba740_Target* unk00;
+    GetMemberIndexByName_Target* unk00;
 
-    void InvokeVirtualMethod_00dba740(int a);
+    void GetMemberIndexByName(int a);
 };
 
 // @fnv 0x00dba740
-// src: GUESS 0x00dba740 (confidence: low)
-void FUN_00dba740_Owner::InvokeVirtualMethod_00dba740(int a)
+// src: GUESS 0x00dba740 (confidence: medium)
+void GetMemberIndexByName_Owner::GetMemberIndexByName(int a)
 {
     unk00->unk2C(a);
 }
 
-struct FUN_00dba750
+struct ConstructNullDataObject_Class
 {
     void* m_pObject;
 
-    FUN_00dba750();
+    ConstructNullDataObject_Class();
 };
 
 // @fnv 0x00dba750
-FUN_00dba750::FUN_00dba750()
+// src: GUESS 0x00dba750 (confidence: medium)
+ConstructNullDataObject_Class::ConstructNullDataObject_Class()
 {
     m_pObject = 0;
 }
 
-struct S_00dba890_Vec
+struct GetObjectMember_Vec
 {
     float x, y, z;
 };
-struct S_00dba890_Impl
+struct GetObjectMember_Impl
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual S_00dba890_Vec Get(int i);
+    virtual GetObjectMember_Vec Get(int i);
 };
-struct S_00dba890_Wrap
+struct GetObjectMember_Wrap
 {
-    S_00dba890_Impl* m_pClassImpl;
-    S_00dba890_Vec Get_Thunk(int i);
+    GetObjectMember_Impl* m_pClassImpl;
+    GetObjectMember_Vec Get_Thunk(int i);
 };
 // @fnv 0x00dba890
 // src: GUESS 0x00dba890 (confidence: medium)
 // pdb: hkDataObject::operator[] | hkDataObject.obj | retail, call graph, high
 // pdb params: name
-S_00dba890_Vec S_00dba890_Wrap::Get_Thunk(int i)
+GetObjectMember_Vec GetObjectMember_Wrap::Get_Thunk(int i)
 {
     return m_pClassImpl->Get(i);
 }
@@ -233,17 +235,17 @@ struct DBA8C0Owner
 {
     DBA8C0Target* unk00;
 
-    void InvokeVirtualMethod_00dba8c0(int a);
+    void IsValidIterator(int a);
 };
 
 // @fnv 0x00dba8c0
-// src: GUESS 0x00dba8c0 (confidence: low)
-void DBA8C0Owner::InvokeVirtualMethod_00dba8c0(int a)
+// src: GUESS 0x00dba8c0 (confidence: medium)
+void DBA8C0Owner::IsValidIterator(int a)
 {
     unk00->unk18(a);
 }
 
-namespace fnv_00dba920 {
+namespace fnv_getType {
 struct FirstInterface
 {
     virtual void slot0();
@@ -281,6 +283,7 @@ struct Target
 };
 // If object is set, acquires a second interface, queries it with value, writes the result into a ResultData and returns its value field; otherwise returns 0.
 // @fnv 0x00dba920
+// src: XBOX_RETAIL_PDB 0x00dba920
 // pdb: hkDataObject::Value::getType | hkDataObject.obj | retail, call graph, medium
 // pdb locals: minfo
 int Target::QueryAndWriteResult()
@@ -301,9 +304,9 @@ int Target::QueryAndWriteResult()
     }
     return 0;
 }
-}  // namespace fnv_00dba920
+}  // namespace fnv_getType
 
-struct FUN_00dba980_cls
+struct hkDataObject_isNull_Class
 {
     void* m_p00;
     bool hkDataObject_isNull() const;
@@ -311,12 +314,12 @@ struct FUN_00dba980_cls
 
 // @fnv 0x00dba980
 // src: XBOX_PDB 0x00dba980
-bool FUN_00dba980_cls::hkDataObject_isNull() const
+bool hkDataObject_isNull_Class::hkDataObject_isNull() const
 {
     return m_p00 == 0;
 }
 
-namespace fnv_00dba9a0 {
+namespace fnv_DispatchToInterface {
 // Exe 0x00dba9a0: unit-local Interface view; declarations and layout are preserved.
 struct HkdataobjectInterfaceView
 {
@@ -336,20 +339,20 @@ struct HkdataobjectInterfaceView
     virtual void f13();
     virtual void f14(void* first, unsigned int second);
 };
-struct FUN_00dba9a0_cls
+struct DispatchToInterface_Class
 {
     HkdataobjectInterfaceView* ptr;
     void* p1;
     void DispatchToInterface(unsigned int param);
 };
 // @fnv 0x00dba9a0
-void FUN_00dba9a0_cls::DispatchToInterface(unsigned int param)
+void DispatchToInterface_Class::DispatchToInterface(unsigned int param)
 {
     ptr->f14(p1, param);
 }
-}  // namespace fnv_00dba9a0
+}  // namespace fnv_DispatchToInterface
 
-struct FUN_00dba9c0_target
+struct hkDataObject_Value_target
 {
     virtual void unk00();
     virtual void unk04();
@@ -365,22 +368,22 @@ struct FUN_00dba9c0_target
     virtual void Dispatch2c(void* arg);
 };
 
-struct FUN_00dba9c0_cls
+struct hkDataObject_Value
 {
-    FUN_00dba9c0_target* target;
+    hkDataObject_Value_target* target;
     void* payload;
     void hkDataObject_Value_asString();
 };
 
 // @fnv 0x00dba9c0
-// src: XBOX_PDB 0x00dba9c0
+// src: XBOX_DEBUG_PDB 0x00dba9c0
 // pdb: hkDataObject::Value::asString | hkDataObject.obj | debug, upstream name already matches, high
-void FUN_00dba9c0_cls::hkDataObject_Value_asString()
+void hkDataObject_Value::hkDataObject_Value_asString()
 {
     target->Dispatch2c(payload);
 }
 
-namespace fnv_00dbaa00 {
+namespace fnv_GetRealValue {
 struct Delegate
 {
     virtual void slot00(void*) = 0;
@@ -404,15 +407,15 @@ struct Wrapper
 {
     Delegate* delegate;
     void* value;
-    void InvokeVirtualMethod_00dbaa00();
+    void GetRealValue();
 };
 // @fnv 0x00dbaa00
-// src: GUESS 0x00dbaa00 (confidence: low)
-void Wrapper::InvokeVirtualMethod_00dbaa00()
+// src: GUESS 0x00dbaa00 (confidence: high)
+void Wrapper::GetRealValue()
 {
     delegate->Target(value);
 }
-}  // namespace fnv_00dbaa00
+}  // namespace fnv_GetRealValue
 
 struct Inner2
 {
@@ -435,7 +438,7 @@ struct Inner2
     virtual void v16(int a, __int64 b);
 };
 
-struct FUN_00dbaaf0_cls
+struct DispatchToInner_Class
 {
     Inner2* m_p;
     int m_iWordAt04;
@@ -443,7 +446,7 @@ struct FUN_00dbaaf0_cls
 };
 
 // @fnv 0x00dbaaf0
-void FUN_00dbaaf0_cls::DispatchToInner(unsigned char b)
+void DispatchToInner_Class::DispatchToInner(unsigned char b)
 {
     m_p->v16(m_iWordAt04, b);
 }
@@ -482,7 +485,7 @@ void AudioHandle::Apply_Thunk(unsigned int a, unsigned int b)
     system->Apply(object, a, b);
 }
 
-struct S_00dbab30_Target
+struct S__Target_Target_00dbab30
 {
     virtual void unk00();
     virtual void unk04();
@@ -506,38 +509,38 @@ struct S_00dbab30_Target
     virtual void unk4C();
     virtual int unk50(int a, int b);
 };
-struct S_00dbab30_Ref
+struct S__Target_Ref
 {
-    S_00dbab30_Target* m_target;
+    S__Target_Target_00dbab30* m_target;
     int m_04;
-    int ForwardCall_00dbab30(int b);
+    int S__Target_00dbab30(int b);
 };
 // @fnv 0x00dbab30
 // src: GUESS 0x00dbab30 (confidence: low)
-int S_00dbab30_Ref::ForwardCall_00dbab30(int b)
+int S__Target_Ref::S__Target_00dbab30(int b)
 {
     return m_target->unk50(m_04, b);
 }
 
-struct FUN_00dbab70_obj
+struct ReleaseEntryReference_Class_00dbab70
 {
     unsigned short m_u04;
     short m_sCount06;
     int m_iRefCount;
-    virtual ~FUN_00dbab70_obj();
+    virtual ~ReleaseEntryReference_Class_00dbab70();
 };
 
-struct FUN_00dbab70_cls
+struct ReleaseEntryReference_Class
 {
-    FUN_00dbab70_obj* m_pEntryObject;
-    void ReleaseStorage_00dbab70();
+    ReleaseEntryReference_Class_00dbab70* m_pEntryObject;
+    void ReleaseEntryReference();
 };
 
 // @fnv 0x00dbab70
-// src: GUESS 0x00dbab70 (confidence: low)
-void FUN_00dbab70_cls::ReleaseStorage_00dbab70()
+// src: GUESS 0x00dbab70 (confidence: medium)
+void ReleaseEntryReference_Class::ReleaseEntryReference()
 {
-    FUN_00dbab70_obj* pObj = m_pEntryObject;
+    ReleaseEntryReference_Class_00dbab70* pObj = m_pEntryObject;
     if (pObj)
     {
         pObj->m_sCount06--;
@@ -555,7 +558,7 @@ struct ResultPair
     {}
 };
 
-struct FUN_00dbabb0_cls
+struct CreateResultPair_Class
 {
     void* m_pIntegerData;
     ResultPair CreateResultPair(void* apExtra);
@@ -563,32 +566,32 @@ struct FUN_00dbabb0_cls
 
 // @fnv 0x00dbabb0
 // src: GUESS 0x00dbabb0 (confidence: medium)
-ResultPair FUN_00dbabb0_cls::CreateResultPair(void* apExtra)
+ResultPair CreateResultPair_Class::CreateResultPair(void* apExtra)
 {
     return ResultPair(m_pIntegerData, apExtra);
 }
 
-struct S_00dbabd0_Inner
+struct S__Inner_Inner
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
 };
 
-struct S_00dbabd0
+struct S__Inner_Class
 {
-    S_00dbabd0_Inner* m_inner;
-    void ForwardCall_00dbabd0();
+    S__Inner_Inner* m_inner;
+    void S__Inner();
 };
 
 // @fnv 0x00dbabd0
 // src: GUESS 0x00dbabd0 (confidence: low)
-void S_00dbabd0::ForwardCall_00dbabd0()
+void S__Inner_Class::S__Inner()
 {
     m_inner->v2();
 }
 
-namespace fnv_00dbac00 {
+namespace fnv_GetArraySize {
 struct Target
 {
     virtual void slot0();
@@ -601,29 +604,29 @@ struct Target
 struct Wrapper
 {
     Target* target;
-    void InvokeVirtualMethod_00dbac00();
+    void GetArraySize();
 };
 // @fnv 0x00dbac00
-// src: GUESS 0x00dbac00 (confidence: low)
-void Wrapper::InvokeVirtualMethod_00dbac00()
+// src: GUESS 0x00dbac00 (confidence: medium)
+void Wrapper::GetArraySize()
 {
     target->Invoke();
 }
-}  // namespace fnv_00dbac00
+}  // namespace fnv_GetArraySize
 
-struct Inner_dbac40
+struct GetValueType_Inner
 {
     virtual void v0();
     virtual void v1();
 };
-struct Outer_dbac40
+struct GetValueType_Outer
 {
-    Inner_dbac40* p;
-    void InvokeVirtualMethod_00dbac40();
+    GetValueType_Inner* p;
+    void GetValueType();
 };
 // @fnv 0x00dbac40
-// src: GUESS 0x00dbac40 (confidence: low)
-void Outer_dbac40::InvokeVirtualMethod_00dbac40()
+// src: GUESS 0x00dbac40 (confidence: medium)
+void GetValueType_Outer::GetValueType()
 {
     p->v1();
 }
@@ -642,20 +645,20 @@ struct dbac70_Target
     virtual void v9();
     virtual void v10(int a);
 };
-struct FUN_00dbac70_cls
+struct GetStringValue_Class
 {
     dbac70_Target* m_p;
     int m_f;
-    void __thiscall ForwardCall_00dbac70();
+    void __thiscall GetStringValue();
 };
 // @fnv 0x00dbac70
-// src: GUESS 0x00dbac70 (confidence: low)
-void FUN_00dbac70_cls::ForwardCall_00dbac70()
+// src: GUESS 0x00dbac70 (confidence: medium)
+void GetStringValue_Class::GetStringValue()
 {
     m_p->v10(m_f);
 }
 
-namespace fnv_00dbac80 {
+namespace fnv_ApplyValue {
 struct Target
 {
     virtual void method00();
@@ -683,9 +686,9 @@ void Wrapper::ApplyValue()
 {
     target->apply(value);
 }
-}  // namespace fnv_00dbac80
+}  // namespace fnv_ApplyValue
 
-struct S_00dbac90_Obj
+struct ForwardStoredArgToImpl_Class_00dbac90
 {
     virtual void vf00();
     virtual void vf04();
@@ -705,14 +708,15 @@ struct S_00dbac90_Obj
     virtual void vf3C();
     virtual void vf40(void* arg);
 };
-struct S_00dbac90
+struct ForwardStoredArgToImpl_Class
 {
-    S_00dbac90_Obj* m_obj;
+    ForwardStoredArgToImpl_Class_00dbac90* m_obj;
     void* m_arg;
     void CallVirtualWithArg();
 };
 // @fnv 0x00dbac90
-void S_00dbac90::CallVirtualWithArg()
+// src: GUESS 0x00dbac90 (confidence: low)
+void ForwardStoredArgToImpl_Class::CallVirtualWithArg()
 {
     m_obj->vf40(m_arg);
 }
@@ -741,20 +745,20 @@ struct ValueProvider
     virtual void v19();
     virtual void* CreateValue(void* source);
 };
-struct FUN_00dba760_cls
+struct hkDataObject
 {
     void* value;
     void hkDataObject_hkDataObject(void* newValue);
 };
-struct FUN_00dbaca0_cls
+struct CreateValueInto_Class
 {
     ValueProvider* provider;
     void* source;
-    FUN_00dba760_cls* CreateValueInto(FUN_00dba760_cls* output);
+    hkDataObject* CreateValueInto(hkDataObject* output);
 };
-// Calls provider->CreateValue(source) and stores the result into output via FUN_00dba760, then returns output.
+// Calls provider->CreateValue(source) and stores the result into output via hkDataObject::hkDataObject, then returns output.
 // @fnv 0x00dbaca0
-FUN_00dba760_cls* FUN_00dbaca0_cls::CreateValueInto(FUN_00dba760_cls* output)
+hkDataObject* CreateValueInto_Class::CreateValueInto(hkDataObject* output)
 {
     output->hkDataObject_hkDataObject(provider->CreateValue(source));
     return output;
@@ -785,20 +789,20 @@ struct dbad00_Target
     virtual void v20();
     virtual void v21(int a, int b);
 };
-struct FUN_00dbad00_cls
+struct SetObjectValue_Class
 {
     dbad00_Target* m_p;
     int m_f;
-    void __thiscall InvokeVirtualMethod_00dbad00(int* a);
+    void __thiscall SetObjectValue(int* a);
 };
 // @fnv 0x00dbad00
-// src: GUESS 0x00dbad00 (confidence: low)
-void FUN_00dbad00_cls::InvokeVirtualMethod_00dbad00(int* piValue)
+// src: GUESS 0x00dbad00 (confidence: medium)
+void SetObjectValue_Class::SetObjectValue(int* piValue)
 {
     m_p->v21(m_f, *piValue);
 }
 
-namespace fnv_00dbad20 {
+namespace fnv_ForwardFloatToSystem {
 struct AudioInterface
 {
     virtual void Reserved0();
@@ -823,14 +827,14 @@ struct AudioHandle
     void Apply_Thunk(float);
 };
 // @fnv 0x00dbad20
-// src: GUESS 0x00dbad20 (confidence: medium)
+// src: GUESS 0x00dbad20 (confidence: low)
 void AudioHandle::Apply_Thunk(float value)
 {
     system->Apply(object, value);
 }
-}  // namespace fnv_00dbad20
+}  // namespace fnv_ForwardFloatToSystem
 
-namespace fnv_00dbad40 {
+namespace fnv_ForwardStoredValueAndArg {
 struct Delegate
 {
     virtual void slot00(void*, void*) = 0;
@@ -854,15 +858,15 @@ struct Wrapper
 {
     Delegate* delegate;
     void* value;
-    void InvokeVirtualMethod_00dbad40(void*);
+    void ForwardStoredValueAndArg(void*);
 };
 // @fnv 0x00dbad40
 // src: GUESS 0x00dbad40 (confidence: low)
-void Wrapper::InvokeVirtualMethod_00dbad40(void* arg)
+void Wrapper::ForwardStoredValueAndArg(void* arg)
 {
     delegate->Target(value, arg);
 }
-}  // namespace fnv_00dbad40
+}  // namespace fnv_ForwardStoredValueAndArg
 
 struct dbad60_Target
 {
@@ -877,20 +881,20 @@ struct dbad60_Target
     virtual void v8();
     virtual void v9(int a, int b);
 };
-struct FUN_00dbad60_cls
+struct SetVectorValue_Class
 {
     dbad60_Target* m_p;
     int m_f;
-    void __thiscall InvokeVirtualMethod_00dbad60(int a, int b);
+    void __thiscall SetVectorValue(int a, int b);
 };
 // @fnv 0x00dbad60
-// src: GUESS 0x00dbad60 (confidence: low)
-void FUN_00dbad60_cls::InvokeVirtualMethod_00dbad60(int aiArg, int aiUnused)
+// src: GUESS 0x00dbad60 (confidence: medium)
+void SetVectorValue_Class::SetVectorValue(int aiArg, int aiUnused)
 {
     m_p->v9(m_f, aiArg);
 }
 
-namespace fnv_00dbada0 {
+namespace fnv_InvokeOnInterface {
 // Exe 0x00dbada0: unit-local Interface view; declarations and layout are preserved.
 struct HkdataobjectInterfaceView
 {
@@ -924,7 +928,7 @@ void Wrapper::InvokeOnInterface(int argument)
 {
     interfaceObject->Invoke(value, argument);
 }
-}  // namespace fnv_00dbada0
+}  // namespace fnv_InvokeOnInterface
 
 struct DBADC0Target
 {
@@ -947,17 +951,17 @@ struct DBADC0Binding
     DBADC0Target* m_target;
     void* m_data;
 
-    void InvokeVirtualMethod_00dbadc0(void* arg);
+    void SetStringValue(void* arg);
 };
 
 // @fnv 0x00dbadc0
-// src: GUESS 0x00dbadc0 (confidence: low)
-void DBADC0Binding::InvokeVirtualMethod_00dbadc0(void* arg)
+// src: GUESS 0x00dbadc0 (confidence: medium)
+void DBADC0Binding::SetStringValue(void* arg)
 {
     m_target->call(m_data, arg);
 }
 
-namespace fnv_00dbae10 {
+namespace fnv_hkDataArray_setAll {
 struct Inner
 {
     virtual void v00();
@@ -998,16 +1002,16 @@ struct Inner
 struct Outer
 {
     Inner* unk00;
-    int hkDataArray_setAll_00dbae10(int a);
+    int hkDataArray_setAll(int a);
 };
 
 // @fnv 0x00dbae10
 // src: HAVOK_LIB 0x00dbae10
-int Outer::hkDataArray_setAll_00dbae10(int a)
+int Outer::hkDataArray_setAll(int a)
 {
     return unk00->v80(a);
 }
-}  // namespace fnv_00dbae10
+}  // namespace fnv_hkDataArray_setAll
 
 struct Callback
 {
@@ -1020,26 +1024,27 @@ struct Callback
     virtual void unk18();
     virtual void* invoke(void* argument);
 };
-struct FUN_00dbab50_cls
+struct hkDataArray_View
 {
-    void __thiscall FUN_00dbab50(void* value);
+    void __thiscall hkDataArray(void* value);
 };
-struct FUN_00dbaea0_cls
+struct swizzleObjectMember_Class
 {
     Callback* target;
-    FUN_00dbab50_cls* __thiscall InvokeCallbackInto(FUN_00dbab50_cls* output, void* argument);
+    hkDataArray_View* __thiscall InvokeCallbackInto(hkDataArray_View* output, void* argument);
 };
-// Calls invoke on the stored callback with argument, passes the result to output's FUN_00dbab50, and returns output.
+// Calls invoke on the stored callback with argument, passes the result to output's hkDataArray, and returns output.
 // @fnv 0x00dbaea0
+// src: XBOX_RETAIL_PDB 0x00dbaea0
 // pdb: hkDataArray::swizzleObjectMember | hkDataObject.obj | retail, call graph, medium
 // pdb params: name
-FUN_00dbab50_cls* __thiscall FUN_00dbaea0_cls::InvokeCallbackInto(FUN_00dbab50_cls* output, void* argument)
+hkDataArray_View* __thiscall swizzleObjectMember_Class::InvokeCallbackInto(hkDataArray_View* output, void* argument)
 {
-    output->FUN_00dbab50(this->target->invoke(argument));
+    output->hkDataArray(this->target->invoke(argument));
     return output;
 }
 
-struct FUN_00dbaf10_callback
+struct DispatchRecords_callback
 {
     virtual void f0();
     virtual void f1();
@@ -1050,21 +1055,21 @@ struct FUN_00dbaf10_callback
     virtual void f6();
     virtual void dispatch(int index, void* record);
 };
-struct FUN_00dbaf10_cls
+struct DispatchRecords_Class
 {
-    FUN_00dbaf10_callback* vtbl;
+    DispatchRecords_callback* vtbl;
     void* p1;
     void* p2;
-    int __thiscall ForwardCall_00dba6f0();
+    int __thiscall GetNumAllMembers();
     void __thiscall DispatchRecords(void* records);
 };
 // @fnv 0x00dbaf10
 // pdb: hkDataClass::getAllDeclaredMemberInfo | hkDataObject.obj | retail, object-file run extension, low
 // pdb params: minfos
 // pdb locals: assertBuf, ostr
-void __thiscall FUN_00dbaf10_cls::DispatchRecords(void* records)
+void __thiscall DispatchRecords_Class::DispatchRecords(void* records)
 {
-    int count = ForwardCall_00dba6f0();
+    int count = GetNumAllMembers();
     int index = 0;
     if (count > 0)
     {
@@ -1081,7 +1086,7 @@ void __thiscall FUN_00dbaf10_cls::DispatchRecords(void* records)
 extern char __stdcall Equals(void*);
 // @fnv 0x00dbaf90
 // src: GUESS 0x00dbaf90 (confidence: low)
-bool __stdcall Hkdataobject_UpdateState_00dbaf90(void* param_1)
+bool __stdcall IsStreamValid(void* param_1)
 {
     char result = Equals(param_1);
     return result == 0;
@@ -1120,6 +1125,7 @@ struct DBAFB0Handle
 
 // Returns a DBAFB0Result constructed from the value the source object returns for m_key.
 // @fnv 0x00dbafb0
+// src: XBOX_RETAIL_PDB 0x00dbafb0
 // pdb: BSOcclusionQuery::GetResult | BSOcclusionQuery.obj | retail, upstream name already matches, high
 // pdb params: pResult, bFlush
 // pdb locals: dwflags, hRes
@@ -1128,15 +1134,15 @@ DBAFB0Result DBAFB0Handle::GetResult()
     return DBAFB0Result(m_pObservedSource->getValue(m_key));
 }
 
-struct FUN_00dba650_cls
+struct SetField00_Class
 {
     unsigned int m_00;
-    FUN_00dba650_cls* SetField00(unsigned int value);
+    SetField00_Class* SetField00(unsigned int value);
 };
 
 // @fnv 0x00dba650
 // src: GUESS 0x00dba650 (confidence: low)
-FUN_00dba650_cls* FUN_00dba650_cls::SetField00(unsigned int value)
+SetField00_Class* SetField00_Class::SetField00(unsigned int value)
 {
     this->m_00 = value;
     return this;
@@ -1174,28 +1180,29 @@ void __thiscall ValueHolder::SetValue(void* p)
     m_uiFilterValue = (void*)((unsigned int)m_uiFilterValue << ((unsigned int)p & 31));
 }
 
-struct FUN_00dba6a0_cls
+struct getParent_Class
 {
     VirtualTarget* m_00;
     void* __thiscall SetShiftedValue(void* a1);
 };
 
 // @fnv 0x00dba6a0
+// src: XBOX_RETAIL_PDB 0x00dba6a0
 // pdb: hkDataClass::getParent | hkDataObject.obj | retail, call graph (shared callers), medium
-void* __thiscall FUN_00dba6a0_cls::SetShiftedValue(void* pTarget)
+void* __thiscall getParent_Class::SetShiftedValue(void* pTarget)
 {
     void* r = m_00->v10();
     reinterpret_cast<ValueHolder*>(pTarget)->SetValue(r);
     return pTarget;
 }
 
-// FUN_00dba700 - forwarding stub (9 bytes).
+// ForwardPointerToImpl - forwarding stub (9 bytes).
 //
 // The object behind `this` owns a target object (its first member).  The stub
 // tail-jumps to the target's virtual function that lives at vtable offset
 // 0x20, forwarding its own argument unchanged (the callee pops it, so the
 // stub needs no prologue and no epilogue of its own).
-struct Sub_dba700
+struct ForwardPointerToImpl_Sub
 {
     virtual void v00();
     virtual void v04();
@@ -1208,20 +1215,20 @@ struct Sub_dba700
     virtual void v20(void* a);
 };
 
-struct Owner_dba700
+struct ForwardPointerToImpl_Owner
 {
-    Sub_dba700* m_target;
-    void __thiscall InvokeVirtualMethod_00dba700(void* a);
+    ForwardPointerToImpl_Sub* m_target;
+    void __thiscall ForwardPointerToImpl(void* a);
 };
 
 // @fnv 0x00dba700
 // src: GUESS 0x00dba700 (confidence: low)
-void __thiscall Owner_dba700::InvokeVirtualMethod_00dba700(void* a)
+void __thiscall ForwardPointerToImpl_Owner::ForwardPointerToImpl(void* a)
 {
     m_target->v20(a);
 }
 
-struct FnvCpu_FUN_00dba710_CpuInterface
+struct ForwardIntToImpl_FnvCpu_FUN_CpuInterface
 {
     virtual void slot00();
     virtual void slot04();
@@ -1232,14 +1239,14 @@ struct FnvCpu_FUN_00dba710_CpuInterface
     virtual void slot18();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dba710_CpuOwner
+struct ForwardIntToImpl_FnvCpu_FUN_CpuOwner
 {
-    FnvCpu_FUN_00dba710_CpuInterface* target;
-    void ForwardCall_00dba710(int arg0);
+    ForwardIntToImpl_FnvCpu_FUN_CpuInterface* target;
+    void ForwardIntToImpl(int arg0);
 };
 // @fnv 0x00dba710
 // src: GUESS 0x00dba710 (confidence: low)
-void FnvCpu_FUN_00dba710_CpuOwner::ForwardCall_00dba710(int arg0)
+void ForwardIntToImpl_FnvCpu_FUN_CpuOwner::ForwardIntToImpl(int arg0)
 {
     target->Invoke(arg0);
 }
@@ -1252,18 +1259,18 @@ struct RefObj
     int m_i08;
 };
 
-struct FUN_00dba780_cls
+struct hkDataObject_View
 {
     RefObj* m_pReference;
 
-    FUN_00dba780_cls* hkDataObject_ctor(FUN_00dba780_cls* o);
+    hkDataObject_View* hkDataObject_ctor(hkDataObject_View* o);
 };
 
 // @fnv 0x00dba780
 // src: XBOX_DEBUG_PDB 0x00dba780
 // pdb: hkDataObject::hkDataObject | hkDataObject.obj | debug, call graph (shared callers), high
 // pdb params: o
-FUN_00dba780_cls* FUN_00dba780_cls::hkDataObject_ctor(FUN_00dba780_cls* o)
+hkDataObject_View* hkDataObject_View::hkDataObject_ctor(hkDataObject_View* o)
 {
     RefObj* pRef = o->m_pReference;
     m_pReference = pRef;
@@ -1284,16 +1291,16 @@ struct RefCountedObj
     int m_iObjectReferenceCount;
 };
 
-struct FUN_00dba7a0_cls
+struct AssignRefCounted_Class
 {
     RefCountedObj* m_pEntryObject;
-    void __thiscall AssignRefCounted(FUN_00dba7a0_cls* src);
+    void __thiscall AssignRefCounted(AssignRefCounted_Class* src);
 };
 
 // @fnv 0x00dba7a0
 // pdb: hkDataObject::operator= | hkDataObject.obj | debug, object-file run extension, low
 // pdb params: o
-void __thiscall FUN_00dba7a0_cls::AssignRefCounted(FUN_00dba7a0_cls* src)
+void __thiscall AssignRefCounted_Class::AssignRefCounted(AssignRefCounted_Class* src)
 {
     RefCountedObj* newObj = src->m_pEntryObject;
     if (newObj)
@@ -1332,12 +1339,12 @@ struct DBA7F0Ref
 {
     DBA7F0Object* m_pRetainedObject;
 
-    void ReleaseStorage_00dba7f0();
+    void release_00dba7f0();
 };
 
 // @fnv 0x00dba7f0
 // src: GUESS 0x00dba7f0 (confidence: low)
-void DBA7F0Ref::ReleaseStorage_00dba7f0()
+void DBA7F0Ref::release_00dba7f0()
 {
     DBA7F0Object* object = m_pRetainedObject;
     if (object)
@@ -1349,7 +1356,7 @@ void DBA7F0Ref::ReleaseStorage_00dba7f0()
     }
 }
 
-struct FUN_00dba810_pair
+struct hkDataObject_pair
 {
     unsigned int lo;
     unsigned int hi;
@@ -1359,27 +1366,28 @@ class ValueSource
 {
   public:
     virtual void v0();
-    virtual FUN_00dba810_pair* v1(FUN_00dba810_pair* out);
+    virtual hkDataObject_pair* v1(hkDataObject_pair* out);
 };
 
-struct FUN_00dba810_cls
+struct getHandle_Class
 {
     ValueSource* m_pSource;
 
-    FUN_00dba810_pair GetSourcePair();
+    hkDataObject_pair GetSourcePair();
 };
 
 // Returns the pair from m_pSource->v1, or a zero pair when m_pSource is null.
 // @fnv 0x00dba810
+// src: XBOX_RETAIL_PDB 0x00dba810
 // pdb: hkDataObject::getHandle | hkDataObject.obj | retail, call graph (shared callers), high
 // pdb locals: h
-FUN_00dba810_pair FUN_00dba810_cls::GetSourcePair()
+hkDataObject_pair getHandle_Class::GetSourcePair()
 {
-    FUN_00dba810_pair zeroPair;
-    FUN_00dba810_pair tmpPair;
+    hkDataObject_pair zeroPair;
+    hkDataObject_pair tmpPair;
     zeroPair.lo = 0;
     zeroPair.hi = 0;
-    FUN_00dba810_pair* src;
+    hkDataObject_pair* src;
     if (m_pSource != 0)
     {
         src = m_pSource->v1(&tmpPair);
@@ -1399,24 +1407,24 @@ struct VTarget
     virtual void v3(void* a, void* b) = 0;
 };
 
-struct FUN_00dba870_cls
+struct GetMemberByName_Class
 {
     VTarget* m_pFlagTarget;
-    void* __thiscall UpdateState_00dba870(void* a, void* b);
+    void* __thiscall GetMemberByName(void* a, void* b);
 };
 
 // @fnv 0x00dba870
-// src: GUESS 0x00dba870 (confidence: low)
+// src: GUESS 0x00dba870 (confidence: medium)
 // pdb: hkDataObject::operator[] | hkDataObject.obj | retail, call graph (shared callers), high
 // pdb params: name
-void* FUN_00dba870_cls::UpdateState_00dba870(void* a, void* b)
+void* GetMemberByName_Class::GetMemberByName(void* a, void* b)
 {
     VTarget* target = this->m_pFlagTarget;
     target->v3(a, b);
     return a;
 }
 
-struct FUN_00dba8b0_tgt
+struct GetMemberIterator_tgt
 {
     virtual void unk00();
     virtual void unk04();
@@ -1426,20 +1434,20 @@ struct FUN_00dba8b0_tgt
     virtual void unk14();
 };
 
-struct FUN_00dba8b0_cls
+struct GetMemberIterator_Class
 {
-    FUN_00dba8b0_tgt* m_00;
-    void __thiscall ForwardCall_00dba8b0();
+    GetMemberIterator_tgt* m_00;
+    void __thiscall GetMemberIterator();
 };
 
 // @fnv 0x00dba8b0
-// src: GUESS 0x00dba8b0 (confidence: low)
-void FUN_00dba8b0_cls::ForwardCall_00dba8b0()
+// src: GUESS 0x00dba8b0 (confidence: medium)
+void GetMemberIterator_Class::GetMemberIterator()
 {
     m_00->unk14();
 }
 
-struct FnvCpu_FUN_00dba8d0_CpuInterface
+struct GetNextIterator_FnvCpu_FUN_CpuInterface
 {
     virtual void slot00();
     virtual void slot04();
@@ -1450,19 +1458,19 @@ struct FnvCpu_FUN_00dba8d0_CpuInterface
     virtual void slot18();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dba8d0_CpuOwner
+struct GetNextIterator_FnvCpu_FUN_CpuOwner
 {
-    FnvCpu_FUN_00dba8d0_CpuInterface* target;
-    void ForwardCall_00dba8d0(int arg0);
+    GetNextIterator_FnvCpu_FUN_CpuInterface* target;
+    void GetNextIterator(int arg0);
 };
 // @fnv 0x00dba8d0
-// src: GUESS 0x00dba8d0 (confidence: low)
-void FnvCpu_FUN_00dba8d0_CpuOwner::ForwardCall_00dba8d0(int arg0)
+// src: GUESS 0x00dba8d0 (confidence: high)
+void GetNextIterator_FnvCpu_FUN_CpuOwner::GetNextIterator(int arg0)
 {
     target->Invoke(arg0);
 }
 
-// FUN_00dba8e0 (0x00dba8e0, 9 bytes) - forwarding stub.
+// GetIteratorMemberName (0x00dba8e0, 9 bytes) - forwarding stub.
 //
 //   mov ecx, [ecx]        ; ecx = this->m_00   (the owned sub-object)
 //   mov eax, [ecx]        ; eax = m_00->vptr
@@ -1483,7 +1491,7 @@ void FnvCpu_FUN_00dba8d0_CpuOwner::ForwardCall_00dba8d0(int arg0)
 // (jmp eax) - which is what the original does.  The virtual therefore takes
 // one pointer argument and returns void (a non-void return would reserve EAX
 // for the result and push the call target into EDX instead).
-struct Sub_dba8e0
+struct GetIteratorMemberName_Sub
 {
     virtual void v00();
     virtual void v04();
@@ -1496,15 +1504,15 @@ struct Sub_dba8e0
     virtual void v20(void* a);
 };
 
-struct Owner_dba8e0
+struct GetIteratorMemberName_Owner
 {
-    Sub_dba8e0* m_target;
-    void __thiscall InvokeVirtualMethod_00dba8e0(void* a);
+    GetIteratorMemberName_Sub* m_target;
+    void __thiscall GetIteratorMemberName(void* a);
 };
 
 // @fnv 0x00dba8e0
-// src: GUESS 0x00dba8e0 (confidence: low)
-void __thiscall Owner_dba8e0::InvokeVirtualMethod_00dba8e0(void* a)
+// src: GUESS 0x00dba8e0 (confidence: medium)
+void __thiscall GetIteratorMemberName_Owner::GetIteratorMemberName(void* a)
 {
     m_target->v20(a);
 }
@@ -1523,22 +1531,22 @@ struct Dispatch
     virtual void* V24(void* apFirst, void* apSecond);
 };
 
-struct FUN_00dba8f0_cls
+struct GetIteratorValue_Class
 {
     Dispatch* m_pDispatch;
 
-    void* EvaluateValue_00dba8f0(void* apFirst, void* apSecond);
+    void* GetIteratorValue(void* apFirst, void* apSecond);
 };
 
 // @fnv 0x00dba8f0
-// src: GUESS 0x00dba8f0 (confidence: low)
-void* FUN_00dba8f0_cls::EvaluateValue_00dba8f0(void* apFirst, void* apSecond)
+// src: GUESS 0x00dba8f0 (confidence: medium)
+void* GetIteratorValue_Class::GetIteratorValue(void* apFirst, void* apSecond)
 {
     m_pDispatch->V24(apFirst, apSecond);
     return apFirst;
 }
 
-struct FnvCpu_FUN_00dba910_CpuInterface
+struct ForwardMemberArgToImpl_FnvCpu_FUN_CpuInterface
 {
     virtual void slot00();
     virtual void slot04();
@@ -1546,19 +1554,19 @@ struct FnvCpu_FUN_00dba910_CpuInterface
     virtual void slot0c();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dba910_CpuOwner
+struct ForwardMemberArgToImpl_FnvCpu_FUN_CpuOwner
 {
-    FnvCpu_FUN_00dba910_CpuInterface* target;
-    void ForwardCall_00dba910(int arg0);
+    ForwardMemberArgToImpl_FnvCpu_FUN_CpuInterface* target;
+    void ForwardMemberArgToImpl(int arg0);
 };
 // @fnv 0x00dba910
 // src: GUESS 0x00dba910 (confidence: low)
-void FnvCpu_FUN_00dba910_CpuOwner::ForwardCall_00dba910(int arg0)
+void ForwardMemberArgToImpl_FnvCpu_FUN_CpuOwner::ForwardMemberArgToImpl(int arg0)
 {
     target->Invoke(arg0);
 }
 
-struct S_00dba990_Target
+struct S__Target_Target
 {
     virtual void v0();
     virtual void v1();
@@ -1575,18 +1583,18 @@ struct S_00dba990_Target
     virtual int v12(void* arg);
 };
 
-struct S_00dba990
+struct S__Target_Class
 {
-    S_00dba990_Target* m_pFlagTarget;
+    S__Target_Target* m_pFlagTarget;
     void* m_arg;
 
-    int ForwardCall_00dba990();
+    int S__Target();
 };
 
 // @fnv 0x00dba990
 // src: GUESS 0x00dba990 (confidence: low)
 // pdb: hkDataObject::Value::asInt | hkDataObject.obj | retail, call graph, low
-int S_00dba990::ForwardCall_00dba990()
+int S__Target_Class::S__Target()
 {
     return m_pFlagTarget->v12(m_arg);
 }
@@ -1609,18 +1617,18 @@ struct InnerObj
     virtual void* v13(void* a);
 };
 
-struct FUN_00dba9d0_cls
+struct GetWrappedDataObject_Class
 {
     InnerObj* m_00;
     void* m_04;
-    void* __thiscall GetWrappedDataObject(FUN_00dba760_cls* arg);
+    void* __thiscall GetWrappedDataObject(hkDataObject* arg);
 };
 
-// Calls v13 on m_00 with m_04, passes the result to arg's FUN_00dba760, and returns arg.
+// Calls v13 on m_00 with m_04, passes the result to arg's hkDataObject::hkDataObject, and returns arg.
 // @fnv 0x00dba9d0
 // src: GUESS 0x00dba9d0 (confidence: medium)
 // pdb: hkDataObject::Value::asObject | hkDataObject.obj | retail, call graph (shared callers), low
-void* __thiscall FUN_00dba9d0_cls::GetWrappedDataObject(FUN_00dba760_cls* arg)
+void* __thiscall GetWrappedDataObject_Class::GetWrappedDataObject(hkDataObject* arg)
 {
     void* result = m_00->v13(m_04);
 
@@ -1629,7 +1637,7 @@ void* __thiscall FUN_00dba9d0_cls::GetWrappedDataObject(FUN_00dba760_cls* arg)
     return arg;
 }
 
-struct FUN_00dbaa30_target
+struct SetIntValue_target
 {
     virtual void v00();
     virtual void v04();
@@ -1650,16 +1658,16 @@ struct FUN_00dbaa30_target
     virtual void v40(void* p, __int64 a);
 };
 
-struct FUN_00dbaa30_cls
+struct SetIntValue_Class
 {
-    FUN_00dbaa30_target* m_00;
+    SetIntValue_target* m_00;
     void* m_04;
-    void __thiscall ForwardCall_00dbaa30(int a1);
+    void __thiscall SetIntValue(int a1);
 };
 
 // @fnv 0x00dbaa30
-// src: GUESS 0x00dbaa30 (confidence: low)
-void __thiscall FUN_00dbaa30_cls::ForwardCall_00dbaa30(int aiValue)
+// src: GUESS 0x00dbaa30 (confidence: medium)
+void __thiscall SetIntValue_Class::SetIntValue(int aiValue)
 {
     m_00->v40(m_04, (__int64)aiValue);
 }
@@ -1692,7 +1700,7 @@ struct VirtDispatchIface
     virtual void Dispatch(void* p1, void* value);
 };
 
-struct FUN_00dbaa50_cls
+struct DispatchToObject_Class
 {
     void* m_pObject;
     void* m_pParam;
@@ -1700,7 +1708,7 @@ struct FUN_00dbaa50_cls
 };
 
 // @fnv 0x00dbaa50
-void __thiscall FUN_00dbaa50_cls::DispatchToObject(void** pArg)
+void __thiscall DispatchToObject_Class::DispatchToObject(void** pArg)
 {
     VirtDispatchIface* obj = (VirtDispatchIface*)m_pObject;
     obj->Dispatch(m_pParam, *pArg);
@@ -1766,22 +1774,22 @@ struct SpawnedDispatcher
     virtual void v40(void* target, int a, int b);
 };
 
-struct FUN_00dbaa90_cls
+struct SetInt64Value_Class
 {
     SpawnedDispatcher* m_pDispatcher;
     void* m_pFlagTarget;
 
-    void ForwardCall_00dbaa90(int a, int b);
+    void SetInt64Value(int a, int b);
 };
 
 // @fnv 0x00dbaa90
-// src: GUESS 0x00dbaa90 (confidence: low)
-void FUN_00dbaa90_cls::ForwardCall_00dbaa90(int aiArg1, int aiArg2)
+// src: GUESS 0x00dbaa90 (confidence: medium)
+void SetInt64Value_Class::SetInt64Value(int aiArg1, int aiArg2)
 {
     m_pDispatcher->v40(m_pFlagTarget, aiArg1, aiArg2);
 }
 
-struct FUN_00dbaad0_target
+struct ForwardIntValueToImpl_target
 {
     virtual void v00();
     virtual void v01();
@@ -1804,16 +1812,16 @@ struct FUN_00dbaad0_target
     virtual void v12(void* p, int a);
 };
 
-struct FUN_00dbaad0_cls
+struct ForwardIntValueToImpl_Class
 {
-    FUN_00dbaad0_target* m_00;
+    ForwardIntValueToImpl_target* m_00;
     void* m_04;
-    void __thiscall ForwardCall_00dbaad0(int a1);
+    void __thiscall ForwardIntValueToImpl(int a1);
 };
 
 // @fnv 0x00dbaad0
 // src: GUESS 0x00dbaad0 (confidence: low)
-void FUN_00dbaad0_cls::ForwardCall_00dbaad0(int aiValue)
+void ForwardIntValueToImpl_Class::ForwardIntValueToImpl(int aiValue)
 {
     m_00->v12(m_04, aiValue);
 }
@@ -1824,16 +1832,16 @@ struct SpawnedPair
     void* second;
 };
 
-struct FUN_00dbab90_cls
+struct GetElementValueAt_Class
 {
     void* m_pObservedSource;
 
-    SpawnedPair __thiscall UpdateState_00dbab90(void* value);
+    SpawnedPair __thiscall GetElementValueAt(void* value);
 };
 
 // @fnv 0x00dbab90
-// src: GUESS 0x00dbab90 (confidence: low)
-SpawnedPair FUN_00dbab90_cls::UpdateState_00dbab90(void* value)
+// src: GUESS 0x00dbab90 (confidence: medium)
+SpawnedPair GetElementValueAt_Class::GetElementValueAt(void* value)
 {
     SpawnedPair r;
     r.first = m_pObservedSource;
@@ -1864,7 +1872,7 @@ void DBABE0Binding::Get_Thunk(void* arg)
     m_target->get(arg);
 }
 
-namespace fnv_00dbac10 {
+namespace fnv_GetUnderlyingType {
 struct CpuInterface
 {
     virtual void slot00();
@@ -1873,15 +1881,15 @@ struct CpuInterface
 struct CpuObject
 {
     CpuInterface* target;
-    void ForwardCall_00dbac10();
+    void GetUnderlyingType();
 };
 // @fnv 0x00dbac10
-// src: GUESS 0x00dbac10 (confidence: low)
-void CpuObject::ForwardCall_00dbac10()
+// src: GUESS 0x00dbac10 (confidence: medium)
+void CpuObject::GetUnderlyingType()
 {
     target->Invoke();
 }
-}  // namespace fnv_00dbac10
+}  // namespace fnv_GetUnderlyingType
 
 struct VirtualTarget00
 {
@@ -1907,21 +1915,21 @@ struct VirtualTarget00
     virtual void v19(void* q, int a1, int a2);
 };
 
-struct FUN_00dbad80_cls
+struct ForwardStoredArgAndTwoInts_Class
 {
     VirtualTarget00* m_pFlagTarget;
     void* m_pArg;
-    void __thiscall InvokeVirtualMethod_00dbad80(int a1, int a2);
+    void __thiscall ForwardStoredArgAndTwoInts(int a1, int a2);
 };
 
 // @fnv 0x00dbad80
 // src: GUESS 0x00dbad80 (confidence: low)
-void __thiscall FUN_00dbad80_cls::InvokeVirtualMethod_00dbad80(int aiArg1, int aiArg2)
+void __thiscall ForwardStoredArgAndTwoInts_Class::ForwardStoredArgAndTwoInts(int aiArg1, int aiArg2)
 {
     m_pFlagTarget->v19(m_pArg, aiArg1, aiArg2);
 }
 
-struct FUN_00dbade0_obj
+struct hkDataArray_setAll_Class_00dbade0
 {
     virtual void v00();
     virtual void v04();
@@ -1961,20 +1969,20 @@ struct FUN_00dbade0_obj
     virtual void v8c(int a);
 };
 
-struct FUN_00dbade0_cls
+struct hkDataArray_setAll_Class
 {
-    FUN_00dbade0_obj* m_00;
+    hkDataArray_setAll_Class_00dbade0* m_00;
     void __thiscall hkDataArray_setAll(int a);
 };
 
 // @fnv 0x00dbade0
 // src: HAVOK_LIB 0x00dbade0
-void FUN_00dbade0_cls::hkDataArray_setAll(int a)
+void hkDataArray_setAll_Class::hkDataArray_setAll(int a)
 {
     m_00->v8c(a);
 }
 
-struct FnvCpu_FUN_00dbadf0_CpuInterface
+struct hkDataArray_setAll_FnvCpu_FUN_CpuInterface
 {
     virtual void slot00();
     virtual void slot04();
@@ -2012,19 +2020,19 @@ struct FnvCpu_FUN_00dbadf0_CpuInterface
     virtual void slot84();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dbadf0_CpuOwner
+struct hkDataArray_setAll_FnvCpu_FUN_CpuOwner
 {
-    FnvCpu_FUN_00dbadf0_CpuInterface* target;
-    void hkDataArray_setAll_00dbadf0(int arg0);
+    hkDataArray_setAll_FnvCpu_FUN_CpuInterface* target;
+    void hkDataArray_setAll(int arg0);
 };
 // @fnv 0x00dbadf0
 // src: HAVOK_LIB 0x00dbadf0
-void FnvCpu_FUN_00dbadf0_CpuOwner::hkDataArray_setAll_00dbadf0(int arg0)
+void hkDataArray_setAll_FnvCpu_FUN_CpuOwner::hkDataArray_setAll(int arg0)
 {
     target->Invoke(arg0);
 }
 
-struct FnvCpu_FUN_00dbae00_CpuInterface
+struct hkDataArray_setAll_FnvCpu_FUN_CpuInterface_00dbae00
 {
     virtual void slot00();
     virtual void slot04();
@@ -2061,19 +2069,19 @@ struct FnvCpu_FUN_00dbae00_CpuInterface
     virtual void slot80();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dbae00_CpuOwner
+struct hkDataArray_setAll_FnvCpu_FUN_CpuOwner_00dbae00
 {
-    FnvCpu_FUN_00dbae00_CpuInterface* target;
-    void hkDataArray_setAll_00dbae00(int arg0);
+    hkDataArray_setAll_FnvCpu_FUN_CpuInterface_00dbae00* target;
+    void hkDataArray_setAll(int arg0);
 };
 // @fnv 0x00dbae00
 // src: HAVOK_LIB 0x00dbae00
-void FnvCpu_FUN_00dbae00_CpuOwner::hkDataArray_setAll_00dbae00(int arg0)
+void hkDataArray_setAll_FnvCpu_FUN_CpuOwner_00dbae00::hkDataArray_setAll(int arg0)
 {
     target->Invoke(arg0);
 }
 
-struct FnvCpu_FUN_00dbae30_CpuInterface
+struct ForwardArrayIntArgument_FnvCpu_FUN_CpuInterface
 {
     virtual void slot00();
     virtual void slot04();
@@ -2107,19 +2115,19 @@ struct FnvCpu_FUN_00dbae30_CpuInterface
     virtual void slot74();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00dbae30_CpuOwner
+struct ForwardArrayIntArgument_FnvCpu_FUN_CpuOwner
 {
-    FnvCpu_FUN_00dbae30_CpuInterface* target;
-    void ForwardCall_00dbae30(int arg0);
+    ForwardArrayIntArgument_FnvCpu_FUN_CpuInterface* target;
+    void ForwardArrayIntArgument(int arg0);
 };
 // @fnv 0x00dbae30
 // src: GUESS 0x00dbae30 (confidence: low)
-void FnvCpu_FUN_00dbae30_CpuOwner::ForwardCall_00dbae30(int arg0)
+void ForwardArrayIntArgument_FnvCpu_FUN_CpuOwner::ForwardArrayIntArgument(int arg0)
 {
     target->Invoke(arg0);
 }
 
-struct FUN_00dbae60_Inner
+struct ForwardArraySingleInt_Inner
 {
     virtual void v00();
     virtual void v01();
@@ -2151,21 +2159,21 @@ struct FUN_00dbae60_Inner
     virtual void Tail(int a);
 };
 
-struct FUN_00dbae60_cls
+struct ForwardArraySingleInt_Class
 {
-    FUN_00dbae60_Inner* m_00;
-    void __thiscall InvokeVirtualMethod_00dbae60(int a);
+    ForwardArraySingleInt_Inner* m_00;
+    void __thiscall ForwardArraySingleInt(int a);
 };
 
 // @fnv 0x00dbae60
 // src: GUESS 0x00dbae60 (confidence: low)
-void FUN_00dbae60_cls::InvokeVirtualMethod_00dbae60(int a)
+void ForwardArraySingleInt_Class::ForwardArraySingleInt(int a)
 {
     m_00->Tail(a);
 }
 
 // The controller reached through this->controller is a polymorphic object.
-// FUN_00dbae80 forwards to the virtual at vtable offset 0x64 (slot 25) of that
+// SetRealValues forwards to the virtual at vtable offset 0x64 (slot 25) of that
 // controller; the two arguments are already in the caller's stack frame, so the
 // forwarded call is a plain tail jump.
 struct Controller_cls
@@ -2198,25 +2206,25 @@ struct Controller_cls
     virtual void v25(void* a, void* b);
 };
 
-struct FUN_00dbae80_cls
+struct SetRealValues_Class
 {
     Controller_cls* controller;  // +0x00
     void* p1;                    // +0x04
-    void __thiscall InvokeVirtualMethod_00dbae80(void* a, void* b);
+    void __thiscall SetRealValues(void* a, void* b);
 };
 
 // @fnv 0x00dbae80
-// src: GUESS 0x00dbae80 (confidence: low)
-void __thiscall FUN_00dbae80_cls::InvokeVirtualMethod_00dbae80(void* a, void* b)
+// src: GUESS 0x00dbae80 (confidence: medium)
+void __thiscall SetRealValues_Class::SetRealValues(void* a, void* b)
 {
     controller->v25(a, b);
 }
 
-// FUN_00dbae90 : the stub family - load a sub-object out of `this` and tail-jump
+// ForwardArrayPointerArgument : the stub family - load a sub-object out of `this` and tail-jump
 // to one of its virtuals.  The target is in EAX, which means the callee takes ONE
 // 4-byte stack argument forwarded in place.  The virtual sits at vtable offset
 // 0x60, and MSVC puts the first virtual at vptr+0, so 24 virtuals are needed.
-struct Sub_dbae90
+struct ForwardArrayPointerArgument_Sub
 {
     virtual void v00();
     virtual void v04();
@@ -2244,19 +2252,19 @@ struct Sub_dbae90
     virtual void v5C();
     virtual void v60(void* a);
 };
-struct Own_dbae90
+struct ForwardArrayPointerArgument_Own
 {
-    Sub_dbae90* m_sub;
-    void __thiscall ForwardCall_00dbae90(void* a);
+    ForwardArrayPointerArgument_Sub* m_sub;
+    void __thiscall ForwardArrayPointerArgument(void* a);
 };
 // @fnv 0x00dbae90
 // src: GUESS 0x00dbae90 (confidence: low)
-void __thiscall Own_dbae90::ForwardCall_00dbae90(void* a)
+void __thiscall ForwardArrayPointerArgument_Own::ForwardArrayPointerArgument(void* a)
 {
     m_sub->v60(a);
 }
 
-struct S_00dbaed0_Elem
+struct hkDataClass_Elem
 {
     int unk00;
     int unk04;
@@ -2265,7 +2273,7 @@ struct S_00dbaed0_Elem
     int unk10;
 };
 
-struct S_00dbaed0_Target
+struct hkDataClass_Target
 {
     virtual void v0();
     virtual void v1();
@@ -2277,40 +2285,40 @@ struct S_00dbaed0_Target
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    virtual void vfn28(int index, S_00dbaed0_Elem* e);
+    virtual void vfn28(int index, hkDataClass_Elem* e);
 };
 
-struct S_00dbaed0_Obj
+struct hkDataClass_View
 {
-    S_00dbaed0_Target* m_target;
-    int ForwardCall_00dba730();
-    void hkDataClass_getAllMemberInfo(S_00dbaed0_Elem** minfos);
+    hkDataClass_Target* m_target;
+    int GetNumMembers();
+    void hkDataClass_getAllMemberInfo(hkDataClass_Elem** minfos);
 };
 
-// Calls FUN_00dba730 for a count, then for each index passes the corresponding element to m_target->vfn28.
+// Calls GetNumMembers for a count, then for each index passes the corresponding element to m_target->vfn28.
 // @fnv 0x00dbaed0
 // src: XBOX_RETAIL_PDB 0x00dbaed0
 // pdb: hkDataClass::getAllMemberInfo | hkDataObject.obj | retail, call graph (shared callers), high
 // pdb params: minfos
 // pdb locals: assertBuf, ostr
-void S_00dbaed0_Obj::hkDataClass_getAllMemberInfo(S_00dbaed0_Elem** minfos)
+void hkDataClass_View::hkDataClass_getAllMemberInfo(hkDataClass_Elem** minfos)
 {
-    int n = ForwardCall_00dba730();
+    int n = GetNumMembers();
     for (int i = 0; i < n; i++)
         m_target->vfn28(i, *minfos + i);
 }
 
-namespace fnv_00dbaf50 {
+namespace fnv_Equals {
 struct SpawnedPair
 {
     int unk00;
     int unk04;
 };
 
-struct FUN_00dbaf50_cls
+struct Equals_Class
 {
     void Fill(SpawnedPair* apOut);
-    bool Equals(FUN_00dbaf50_cls* apOther);
+    bool Equals(Equals_Class* apOther);
 };
 
 // Fills two SpawnedPair values via Fill and returns whether both of their fields are equal.
@@ -2318,7 +2326,7 @@ struct FUN_00dbaf50_cls
 // pdb: hkDataObject::operator== | hkDataObject.obj | retail, object-file run extension, low
 // pdb params: o
 // pdb locals: oh, h
-bool FUN_00dbaf50_cls::Equals(FUN_00dbaf50_cls* apOther)
+bool Equals_Class::Equals(Equals_Class* apOther)
 {
     SpawnedPair aLeft;
     SpawnedPair aRight;
@@ -2326,7 +2334,7 @@ bool FUN_00dbaf50_cls::Equals(FUN_00dbaf50_cls* apOther)
     apOther->Fill(&aRight);
     return aLeft.unk00 == aRight.unk00 && aLeft.unk04 == aRight.unk04;
 }
-}  // namespace fnv_00dbaf50
+}  // namespace fnv_Equals
 
 struct S_Alloc
 {
@@ -2433,7 +2441,7 @@ struct S_Out
     S_Arr arr;
 };
 
-struct S_00dbafe0
+struct hkDataClass
 {
     S_Iface* iface;
     void FillOutFromInterface(S_Out* out);
@@ -2441,10 +2449,11 @@ struct S_00dbafe0
 
 // Fills an S_Out from iface: copies v2/v3, resolves v4's v2, sizes arr to v6 and stores each v7 item with its mc v2.
 // @fnv 0x00dbafe0
+// src: XBOX_RETAIL_PDB 0x00dbafe0
 // pdb: hkDataClass::getCinfo | hkDataObject.obj | retail, call graph, medium
 // pdb params: cinfo
 // pdb locals: msrc
-void S_00dbafe0::FillOutFromInterface(S_Out* out)
+void hkDataClass::FillOutFromInterface(S_Out* out)
 {
     out->m0 = iface->v2();
     out->m4 = iface->v3();
@@ -2472,7 +2481,7 @@ struct Fnv299VTarget
     virtual void unk1C();
     virtual void unk20(int arg);
 };
-struct FUN_00dbac50_cls
+struct DispatchToVTableSlot8_Class
 {
     Fnv299VTarget* m_00;
     int m_04;
@@ -2480,7 +2489,7 @@ struct FUN_00dbac50_cls
 };
 typedef void(__thiscall* Fnv299Dispatch)(Fnv299VTarget*, int);
 // @fnv 0x00dbac50
-void FUN_00dbac50_cls::DispatchToVTableSlot8(int aiArg)
+void DispatchToVTableSlot8_Class::DispatchToVTableSlot8(int aiArg)
 {
     Fnv299VTarget* t = m_00;
     void* volatile* table = *(void* volatile**)t;
@@ -2491,7 +2500,7 @@ void FUN_00dbac50_cls::DispatchToVTableSlot8(int aiArg)
 
 // @fnv 0x00dba660
 // src: GUESS 0x00dba660 (confidence: high)
-void __cdecl Object_DoNothing_00dba660()
+void __cdecl DoNothingDataObjectStub()
 {}
 
 struct ObjectValue
@@ -2517,6 +2526,7 @@ struct ProviderWrapper
 };
 
 // @fnv 0x00dba850
+// src: XBOX_RETAIL_PDB 0x00dba850
 // pdb: hkDataObject::getClass | hkDataObject.obj | retail, call graph (shared callers), medium
 ObjectValue ProviderWrapper::GetObjectValue()
 {
@@ -2532,17 +2542,18 @@ struct DBAB50Object
     int m_iReferenceCount;
 };
 
-struct FUN_00dbab50
+struct hkDataArray
 {
     DBAB50Object* m_pRetainedObject;
 
-    FUN_00dbab50(DBAB50Object* p);
+    hkDataArray(DBAB50Object* p);
 };
 
 // @fnv 0x00dbab50
+// src: XBOX_DEBUG_PDB 0x00dbab50
 // pdb: hkDataArray::hkDataArray | hkDataObject.obj | debug, call graph, medium
 // pdb params: i
-FUN_00dbab50::FUN_00dbab50(DBAB50Object* apObject)
+hkDataArray::hkDataArray(DBAB50Object* apObject)
 {
     m_pRetainedObject = apObject;
     if (apObject)
@@ -2578,14 +2589,14 @@ struct DB8000_Handle
 {
     unsigned int m_00;
     DB8000_Handle* SetField00(unsigned int value);
-    void Object_DoNothing_00dba660();
+    void DoNothingDataObjectStub();
 };
 
 struct DB8000_Ref
 {
     void* m_pRetainedObject;
     void hkDataObject_hkDataObject(void* p);
-    void ReleaseStorage_00dba7f0();
+    void release_00dba7f0();
 };
 
 struct DB8000_PtrArrayLocalForm
@@ -2694,7 +2705,7 @@ struct DB8000_Self
     void hkDataWorldDict_renameClass(DB8000_Handle* klass, const char* newName);
     void RenameClassMember(DB8000_Handle* klass, int oldName, int newName);
     void addClassMember(DB8000_Handle* h, int name, int type, int typeName, int tupleCount);
-    void ProcessEntries_00dc7600(DB8000_Handle* klass, int name);
+    void removeClassMember(DB8000_Handle* klass, int name);
     void InitAndRun(const char* name, DB8000_PtrArrayLocalForm* out);
     void AssignRefCountedSlot(DB8000_Handle* klass, DB8000_Handle* parent);
     void CallWithReset(const char* name, DB8000_PtrArrayLocalForm* out);
@@ -2705,7 +2716,7 @@ struct DB8000_Self
 
 // Iterates items, selects a name, and dispatches recognized operations through self; some item fields also control reference handling.
 // @fnv 0x00db8000
-// src: XBOX_PDB 0x00db8000
+// src: XBOX_RETAIL_PDB 0x00db8000
 // pdb: applyPatchesFinally | hkVersionPatchManager.obj | retail, upstream name already matches, high
 // pdb params: worldToUpdate, patchInfos
 // pdb locals: patchIndex, klass, assertBuf, ostr, cinfo, objs, obj, newP, castClass
@@ -2764,7 +2775,7 @@ static __declspec(noinline) int __cdecl applyPatchesFinally(DB8000_Self* worldTo
                                            op->m_data->m_0c);
                         break;
                     case 2:
-                        worldToUpdate->ProcessEntries_00dc7600(&hMain, op->m_data->m_00);
+                        worldToUpdate->removeClassMember(&hMain, op->m_data->m_00);
                         break;
                     case 4: {
                         DB8000_Callback pCallback = (DB8000_Callback)op->m_data->m_04;
@@ -2776,7 +2787,7 @@ static __declspec(noinline) int __cdecl applyPatchesFinally(DB8000_Self* worldTo
                             DB8000_Ref ref4;
                             ref4.hkDataObject_hkDataObject(arr4.m_data[kIndex]);
                             pCallback(&ref4);
-                            ref4.ReleaseStorage_00dba7f0();
+                            ref4.release_00dba7f0();
                         }
                         arr4.ClearAndRelease();
                         break;
@@ -2787,7 +2798,7 @@ static __declspec(noinline) int __cdecl applyPatchesFinally(DB8000_Self* worldTo
                         DB8000_Handle hSub7;
                         hSub7.SetField00(val);
                         worldToUpdate->AssignRefCountedSlot(&hMain, &hSub7);
-                        hSub7.Object_DoNothing_00dba660();
+                        hSub7.DoNothingDataObjectStub();
                         break;
                     }
                     case 5: {
@@ -2802,10 +2813,10 @@ static __declspec(noinline) int __cdecl applyPatchesFinally(DB8000_Self* worldTo
                             DB8000_Ref ref5;
                             ref5.hkDataObject_hkDataObject(arr5.m_data[kIndex]);
                             worldToUpdate->hkDataWorldDict_castObject(&ref5, &hSub5);
-                            ref5.ReleaseStorage_00dba7f0();
+                            ref5.release_00dba7f0();
                         }
                         arr5.ClearAndRelease();
-                        hSub5.Object_DoNothing_00dba660();
+                        hSub5.DoNothingDataObjectStub();
                         break;
                     }
                     default:
@@ -2825,31 +2836,31 @@ static __declspec(noinline) int __cdecl applyPatchesFinally(DB8000_Self* worldTo
                 worldToUpdate->hkDataWorldDict_setClassVersion(&hMain, unk0c);
             }
 
-            hMain.Object_DoNothing_00dba660();
+            hMain.DoNothingDataObjectStub();
             ++i;
         } while (i < patchInfos->m_iElementCount);
     }
     return 0;
 }
 
-volatile DB8000_Self* g_db8000_self;
-volatile DB8000_ItemArray* g_db8000_items;
-volatile int g_db8000_ret;
-void call_db8000()
+volatile DB8000_Self* applyPatchesFinally_self;
+volatile DB8000_ItemArray* applyPatchesFinally_items;
+volatile int applyPatchesFinally_ret;
+void applyPatchesFinally_00db8000()
 {
-    g_db8000_ret = applyPatchesFinally((DB8000_Self*)g_db8000_self, (DB8000_ItemArray*)g_db8000_items);
+    applyPatchesFinally_ret = applyPatchesFinally((DB8000_Self*)applyPatchesFinally_self, (DB8000_ItemArray*)applyPatchesFinally_items);
 }
 
 struct DataClassMemberAccess
 {
-    S_00dbaed0_Target* m_pClassImpl;
+    hkDataClass_Target* m_pClassImpl;
 
-    void InvokeVirtualMethod_00dba720(int index, S_00dbaed0_Elem* info) const;
+    void GetMemberInfo(int index, hkDataClass_Elem* info) const;
 };
 
 // @fnv 0x00dba720
-// src: GUESS 0x00dba720 (confidence: low)
-void DataClassMemberAccess::InvokeVirtualMethod_00dba720(int index, S_00dbaed0_Elem* info) const
+// src: GUESS 0x00dba720 (confidence: medium)
+void DataClassMemberAccess::GetMemberInfo(int index, hkDataClass_Elem* info) const
 {
     m_pClassImpl->vfn28(index, info);
 }
@@ -2910,12 +2921,12 @@ struct ArrayReserveTarget
 struct ArrayReserveHandle
 {
     ArrayReserveTarget* m_inner;
-    void ForwardCall_00dbabf0(int a);
+    void ReserveElements(int a);
 };
 
 // @fnv 0x00dbabf0
-// src: GUESS 0x00dbabf0 (confidence: low)
-void ArrayReserveHandle::ForwardCall_00dbabf0(int a)
+// src: GUESS 0x00dbabf0 (confidence: medium)
+void ArrayReserveHandle::ReserveElements(int a)
 {
     m_inner->v0C(a);
 }
@@ -2959,12 +2970,12 @@ struct BulkArrayTarget
 struct BulkArrayWrapper
 {
     BulkArrayTarget* m_inner;
-    void InvokeVirtualMethod_00dbae20(const short* values, int count);
+    void SetInt16Values(const short* values, int count);
 };
 
 // @fnv 0x00dbae20
-// src: GUESS 0x00dbae20 (confidence: low)
-void BulkArrayWrapper::InvokeVirtualMethod_00dbae20(const short* values, int count)
+// src: GUESS 0x00dbae20 (confidence: medium)
+void BulkArrayWrapper::SetInt16Values(const short* values, int count)
 {
     m_inner->v7C(values, count);
 }
@@ -3006,12 +3017,12 @@ struct ArrayBulkIntTarget
 struct ArrayBulkIntBinding
 {
     ArrayBulkIntTarget* m_pArrayBulkIntTarget;
-    void InvokeVirtualMethod_00dbae40(const int* values, int count);
+    void SetIntValues(const int* values, int count);
 };
 
 // @fnv 0x00dbae40
-// src: GUESS 0x00dbae40 (confidence: low)
-void ArrayBulkIntBinding::InvokeVirtualMethod_00dbae40(const int* values, int count)
+// src: GUESS 0x00dbae40 (confidence: medium)
+void ArrayBulkIntBinding::SetIntValues(const int* values, int count)
 {
     m_pArrayBulkIntTarget->Forward(values, count);
 }
@@ -3075,7 +3086,7 @@ struct ArrayBulkOwner
 
 // @fnv 0x00dbae70
 // src: GUESS 0x00dbae70 (confidence: low)
-void __fastcall Hkdataobject_UpdateState_00dbae70(ArrayBulkOwner* self, int forwarded)
+void __fastcall ForwardToArrayImplVirtual(ArrayBulkOwner* self, int forwarded)
 {
     ArrayBulkTarget* object = self->object;
     object->vtbl[26](object, forwarded);
@@ -3088,7 +3099,7 @@ struct DataObjectHandle
 };
 
 // @fnv 0x00dba760
-// src: XBOX_PDB 0x00dba760
+// src: XBOX_DEBUG_PDB 0x00dba760
 // pdb: hkDataObject::hkDataObject | hkDataObject.obj | debug, call graph, medium
 // pdb params: i
 DataObjectHandle* DataObjectHandle::hkDataObject_hkDataObject(RefObj* apObject)
@@ -3102,7 +3113,7 @@ DataObjectHandle* DataObjectHandle::hkDataObject_hkDataObject(RefObj* apObject)
     return this;
 }
 
-struct DataClassResult : FUN_00dba650_cls
+struct DataClassResult : SetField00_Class
 {
     DataClassResult* SetField00(unsigned int value);
     DataClassResult(unsigned int value)
@@ -3132,12 +3143,12 @@ struct DataClassProvider
 struct DataClassAccess
 {
     DataClassProvider* provider;
-    DataClassResult ProcessAndReturnValue_00dbac20();
+    DataClassResult GetElementClass();
 };
 
 // @fnv 0x00dbac20
-// src: GUESS 0x00dbac20 (confidence: low)
-DataClassResult DataClassAccess::ProcessAndReturnValue_00dbac20()
+// src: GUESS 0x00dbac20 (confidence: medium)
+DataClassResult DataClassAccess::GetElementClass()
 {
     return DataClassResult(provider->getClassValue());
 }

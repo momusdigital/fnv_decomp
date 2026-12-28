@@ -18,7 +18,7 @@ extern "C"
 }
 
 // @fnv 0x00cea7c0
-// src: HAVOK_LIB 0x00cea7c0
+// src: XBOX_RETAIL_PDB 0x00cea7c0
 // pdb: hkaRagdollUtils::reorderAndAlignForRagdoll | hkaRagdollUtils.obj | retail, upstream name already matches, high
 // pdb params: rigidBodiesInOut, constraintsInOut, warnOnAlignment
 int __cdecl hkaRagdollUtils_reorderAndAlignForRagdoll(void* rigidBodiesInOut, void* constraintsInOut, void* warnOnAlignment)
@@ -163,7 +163,7 @@ struct Owner390
     Constraint390* data;
 };
 // @fnv 0x00ce9cf0
-// src: HAVOK_LIB 0x00ce9cf0
+// src: XBOX_RETAIL_PDB 0x00ce9cf0
 // pdb: _accessConstraintPivotB | hkaRagdollUtils.obj | retail, upstream name already matches, high
 // pdb params: constraint
 // pdb locals: assertBuf, ostr
@@ -271,7 +271,7 @@ static __declspec(noinline) Target* _accessConstraintPivotB(Obj* constraint) thr
 }
 
 // @fnv 0x00ce9e90
-// src: XBOX_PDB 0x00ce9e90
+// src: XBOX_RETAIL_PDB 0x00ce9e90
 // pdb: alignConstraintSpacesToChildren | hkaRagdollUtils.obj | retail, upstream name already matches, high
 // pdb params: constraints
 // pdb locals: pivotInWorld, assertBuf, ostr

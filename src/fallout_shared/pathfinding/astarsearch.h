@@ -4,6 +4,7 @@
 #include "astarsearch_decls.h"
 
 // @fnv 0x00b00a00
+// src: XBOX_RETAIL_PDB 0x00b00a00
 // pdb: BSTaskletManager::QInstance | BSTaskletManager_Xenon.obj | retail, call graph, high
 inline BSWin32TaskletManager& GetTaskletManager()
 {
@@ -12,6 +13,7 @@ inline BSWin32TaskletManager& GetTaskletManager()
 }
 
 // @fnv 0x006a7e00
+// src: XBOX_DEBUG_PDB 0x006a7e00
 // pdb: AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::GetOrCreateAStarNode | NavMeshSearch.obj | debug, call graph, high
 // pdb params: aiKey, afCost, aRetNode
 // pdb locals: pBuckHead, pcurrent, pprev
@@ -123,6 +125,7 @@ CREATE_ASTARNODE_RESULT AStarSearch<AStarNodeData*, AStarNodeLink*>::CreateOrUpd
 }
 
 // @fnv 0x006a7c90
+// src: XBOX_DEBUG_PDB 0x006a7c90
 // pdb: AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::AddStartNode | NavMeshSearch.obj | debug, call graph, high
 // pdb params: aiKey, aNodeData, afHeuristic
 // pdb locals: pastarNode
@@ -148,6 +151,7 @@ AStarNode<NavMeshTriangleReference, NavMeshTriangleEdgeReference>* AStarSearch<N
 }
 
 // @fnv 0x006a8010
+// src: XBOX_DEBUG_PDB 0x006a8010
 // pdb: AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::BuildNodePath | NavMeshSearch.obj | debug, call graph, medium
 // pdb locals: iloopCount, ConnectedNodes, ptempLastSearchedNode, i, pconnectedNode
 AStarNode<NavMeshTriangleReference, NavMeshTriangleEdgeReference>* AStarSearch<NavMeshTriangleReference, NavMeshTriangleEdgeReference>::ComputePath()
@@ -199,6 +203,7 @@ AStarNode<NavMeshTriangleReference, NavMeshTriangleEdgeReference>* AStarSearch<N
 }
 
 // @fnv 0x006a7d60
+// src: XBOX_DEBUG_PDB 0x006a7d60
 // pdb: AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::Search | NavMeshSearch.obj | debug, call graph, high
 // pdb params: apReturnArray, apReturnLinkArray, abReturnBestPathIfFailed
 // pdb locals: pbestNode, psolutionNode, bretValue

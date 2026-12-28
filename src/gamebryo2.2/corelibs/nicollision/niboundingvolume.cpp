@@ -2,15 +2,15 @@
 // src/gamebryo2.2/corelibs/nicollision/niboundingvolume.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niboundingvolume.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_00e9cb10_BinStream;
-typedef unsigned int (*S_00e9cb10_WriteFn)(S_00e9cb10_BinStream*, const void*, unsigned int, unsigned int*,
+struct NiBoundingVolume_BinStream;
+typedef unsigned int (*SaveBinary_WriteFn)(NiBoundingVolume_BinStream*, const void*, unsigned int, unsigned int*,
                                            unsigned int);
-struct S_00e9cb10_BinStream
+struct NiBoundingVolume_BinStream
 {
     void* vtbl;
     unsigned int m_uiStreamFlags;
     int unk8;
-    S_00e9cb10_WriteFn m_pfnWrite;
+    SaveBinary_WriteFn m_pfnWrite;
     inline unsigned int BinaryWrite(const void* p, unsigned int n, unsigned int* sizes, unsigned int count)
     {
         unsigned int w = m_pfnWrite(this, p, n, sizes, count);
@@ -18,12 +18,12 @@ struct S_00e9cb10_BinStream
         return w;
     }
 };
-template <class T> inline void S_00e9cb10_SaveBinary(S_00e9cb10_BinStream& s, T& v)
+template <class T> inline void SaveBinary_SaveBinary(NiBoundingVolume_BinStream& s, T& v)
 {
     unsigned int comp = sizeof(T);
     s.BinaryWrite(&v, sizeof(T), &comp, 1);
 }
-struct S_00e9cb10_Stream
+struct NiBoundingVolume_Stream
 {
     int unk0;
     int unk4;
@@ -173,26 +173,27 @@ struct S_00e9cb10_Stream
     int unk244;
     int unk248;
     int unk24C;
-    S_00e9cb10_BinStream* m_pBackingStream;
+    NiBoundingVolume_BinStream* m_pBackingStream;
 };
-struct S_00e9cb10_Obj
+struct NiBoundingVolume
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual int v3();
-    void SaveValueToStream(S_00e9cb10_Stream* kStream);
+    void SaveValueToStream(NiBoundingVolume_Stream* kStream);
 };
 // @fnv 0x00e9cb10
+// src: XBOX_RETAIL_PDB 0x00e9cb10
 // pdb: NiBoundingVolume::SaveBinary | NiBoundingVolume.obj | retail, call graph, high
 // pdb params: kStream
-void S_00e9cb10_Obj::SaveValueToStream(S_00e9cb10_Stream* kStream)
+void NiBoundingVolume::SaveValueToStream(NiBoundingVolume_Stream* kStream)
 {
     int v = v3();
-    S_00e9cb10_SaveBinary(*kStream->m_pBackingStream, v);
+    SaveBinary_SaveBinary(*kStream->m_pBackingStream, v);
 }
 
-extern void(__cdecl* DAT_0126fa7c)(void);
+extern void(__cdecl* g_apfnBoundingVolumeLoaders)(void);
 
 struct e9Sink
 {
@@ -214,9 +215,9 @@ struct e9Obj
 
 typedef unsigned int(__cdecl* e9Dispatch)(e9Obj*);
 
-// Reads a 4-byte type from the object's sink and dispatches to the handler at DAT_0126fa7c[type] when the type is in 0..5, otherwise returns 0.
+// Reads a 4-byte type from the object's sink and dispatches to the handler at g_apfnBoundingVolumeLoaders[type] when the type is in 0..5, otherwise returns 0.
 // @fnv 0x00e9cab0
-// src: XBOX_PDB 0x00e9cab0
+// src: XBOX_RETAIL_PDB 0x00e9cab0
 // pdb: NiBoundingVolume::CreateFromStream | NiBoundingVolume.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: iType, fnCF
@@ -227,6 +228,6 @@ unsigned int __cdecl NiBoundingVolume_CreateFromStream(e9Obj* kStream)
     if (iType < 0)
         return 0;
     if (iType < 6)
-        return ((e9Dispatch*)&DAT_0126fa7c)[iType](kStream);
+        return ((e9Dispatch*)&g_apfnBoundingVolumeLoaders)[iType](kStream);
     return 0;
 }

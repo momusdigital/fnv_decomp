@@ -22,7 +22,7 @@ hkTransform& FromHK(hkTransform& out, const NiTransform& in)
 // @fnv 0x00458620
 NiPoint3& SetNiPoint3FromHkVector4(NiPoint3& out, const hkVector4& in)
 {
-    // These output lanes are initialized by FUN_00458700.
+    // These output lanes are initialized by getSimdAt.
     __m128 x, y, z;
     out.x = HK2NI(in.hkVector4_getSimdAt(reinterpret_cast<hkSimdReal&>(x), 0).getReal());
     out.y = HK2NI(in.hkVector4_getSimdAt(reinterpret_cast<hkSimdReal&>(y), 1).getReal());

@@ -9,7 +9,7 @@
 #include "../../../../include/NiUpdateData.h"
 #include "../../../../include/TESSaveLoadGame.h"
 
-// FUN_009b4740 (0x009b4740) reads impact position at +0x04 and normal at +0x10.
+// ProcessBounce (0x009b4740) reads impact position at +0x04 and normal at +0x10.
 class GrenadeImpactDataLayout
 {
   public:
@@ -18,7 +18,7 @@ class GrenadeImpactDataLayout
     NiPoint3 normal;
 };
 
-extern TESSaveLoadGame* DAT_011de45c;
+extern TESSaveLoadGame* g_TESSaveLoadGame_011de45c_2;
 void bhkWorld_UpdatePosition(NiAVObject*, bool, bool);
 void NiPoint3_UnitizeVector(NiPoint3*);
 void TESHavokUtilities_AddVelocity(NiAVObject*, const NiPoint3&, bool);
@@ -33,7 +33,7 @@ bool __fastcall GrenadeProjectile_ProcessBounce(GrenadeProjectile* projectile)
     {
         NiNode* node1 = projectile->GetNiNode();
         GrenadeImpactDataLayout* impact = reinterpret_cast<GrenadeImpactDataLayout*>(projectile->kImpacts.GetItem());
-        if (!DAT_011de45c->FUN_0047c850())
+        if (!g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces())
         {
             bhkWorld_UpdatePosition(node1, true, false);
             node1->NiAVObject_SetTranslate(impact->position + impact->normal * node1->GetWorldBoundRadius());

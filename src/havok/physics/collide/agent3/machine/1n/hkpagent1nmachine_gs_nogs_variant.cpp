@@ -75,8 +75,8 @@ struct BlockPoolBlock {
 typedef hkArrayBase<BlockPoolBlock*> BlockPoolArray;
 void __cdecl InitBlockPool(BlockPoolArray* blocks);
 // hkAgentNmMachine: update the collision filter of one agent entry
-struct S_00da40e0_ConstraintOwner;
-struct __declspec(align(16)) S_00da40e0_MotionState {
+struct ProcessCollisionEntry_ConstraintOwner;
+struct __declspec(align(16)) ProcessCollisionEntry_MotionState {
     int unk00;
     int unk04;
     int unk08;
@@ -123,52 +123,52 @@ struct __declspec(align(16)) S_00da40e0_MotionState {
     int unkAC;
 };
 
-struct S_00da40e0_ShapeCollectionFilter {
+struct ProcessCollisionEntry_ShapeCollectionFilter {
     virtual hkBool IsCollisionEnabled(const hkpCollisionInput& input, const hkpCdBody& a,
         const hkpCdBody& b, const hkpShapeContainer& containerShapeA,
         const hkpShapeContainer& containerShapeB, unsigned int keyA, unsigned int keyB) const = 0;
 };
-struct S_00da40e0_CollidableCollidableFilter {
+struct ProcessCollisionEntry_CollidableCollidableFilter {
     virtual void unk0();
 };
-struct S_00da40e0_ShapeKeyPair {
+struct ProcessCollisionEntry_ShapeKeyPair {
     unsigned int m_uiShapeKeyA;
     unsigned int m_uiShapeKeyB;
 };
-struct S_00da40e0_Entry {
+struct ProcessCollisionEntry_Entry {
     unsigned char m_ucAgentType;
     unsigned char m_ucNnTrackType;
     unsigned char m_usNumContactPoints;
     unsigned char m_iElementCount;
-    S_00da40e0_ShapeKeyPair m_kShapeKeyPair;
+    ProcessCollisionEntry_ShapeKeyPair m_kShapeKeyPair;
 };
-struct S_00da40e0_AgentData;
-typedef void (__cdecl *S_00da40e0_DestroyFunc)(S_00da40e0_Entry* entry, S_00da40e0_AgentData* agentData,
-    hkpContactMgr* mgr, S_00da40e0_ConstraintOwner& constraintOwner, hkpCollisionDispatcher* dispatcher);
-typedef void (__cdecl *S_00da40e0_UpdateFilterFunc)(S_00da40e0_Entry* entry, S_00da40e0_AgentData* agentData,
+struct ProcessCollisionEntry_AgentData;
+typedef void (__cdecl *ProcessCollisionEntry_DestroyFunc)(ProcessCollisionEntry_Entry* entry, ProcessCollisionEntry_AgentData* agentData,
+    hkpContactMgr* mgr, ProcessCollisionEntry_ConstraintOwner& constraintOwner, hkpCollisionDispatcher* dispatcher);
+typedef void (__cdecl *ProcessCollisionEntry_UpdateFilterFunc)(ProcessCollisionEntry_Entry* entry, ProcessCollisionEntry_AgentData* agentData,
     const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input,
-    hkpContactMgr* mgr, S_00da40e0_ConstraintOwner& constraintOwner);
+    hkpContactMgr* mgr, ProcessCollisionEntry_ConstraintOwner& constraintOwner);
 
-struct S_00da40e0_FilterHolder;
+struct ProcessCollisionEntry_FilterHolder;
 
-struct S_00da40e0_FilterHolder : S_00da40e0_CollidableCollidableFilter {
+struct ProcessCollisionEntry_FilterHolder : ProcessCollisionEntry_CollidableCollidableFilter {
     int unk04;
     int unk08;
 };
-struct S_00da40e0_Filter : S_00da40e0_FilterHolder, S_00da40e0_ShapeCollectionFilter {
+struct ProcessCollisionEntry_Filter : ProcessCollisionEntry_FilterHolder, ProcessCollisionEntry_ShapeCollectionFilter {
 };
-struct S_00da40e0_Input {
+struct ProcessCollisionEntry_Input {
     const hkpCdBody* m_pBodyA;
     const hkpCdBody* m_pBodyB;
     const hkpShapeContainer* m_containerA;
     const hkpShapeContainer* m_containerB;
     const hkpCollisionInput* m_pRayCastInput;
     hkpContactMgr* m_pContactManager;
-    S_00da40e0_ConstraintOwner* m_pConstraintOwner;
+    ProcessCollisionEntry_ConstraintOwner* m_pConstraintOwner;
 };
 const hkpCdBody* __cdecl hkAgentMachine_processTransformedShapes(const hkpCdBody* cdBody, hkpCdBody* newCdBodies,
-    S_00da40e0_MotionState* newMotionStates, int numSlots, unsigned char& changeCounter);
-S_00da40e0_Entry* __cdecl ProcessCollisionEntry(const S_00da40e0_Input& aInput, S_00da40e0_Entry* entry, S_00da40e0_AgentData* agentData);
+    ProcessCollisionEntry_MotionState* newMotionStates, int numSlots, unsigned char& changeCounter);
+ProcessCollisionEntry_Entry* __cdecl ProcessCollisionEntry(const ProcessCollisionEntry_Input& aInput, ProcessCollisionEntry_Entry* entry, ProcessCollisionEntry_AgentData* agentData);
 // hkpAgent1nMachine shape-collection filter visitor (one container side): re-check the filter for
 struct ShapeCollectionFilter1n {
     virtual hkBool IsCollisionEnabled(const hkpCollisionInput& input, const hkpCdBody& a,
@@ -177,11 +177,11 @@ struct ShapeCollectionFilter1n {
         const hkpCdBody& b, const hkpShapeContainer& containerShapeA,
         const hkpShapeContainer& containerShapeB, unsigned int keyA, unsigned int keyB) const = 0;
 };
-struct Filter1n : S_00da40e0_FilterHolder, ShapeCollectionFilter1n {
+struct Filter1n : ProcessCollisionEntry_FilterHolder, ShapeCollectionFilter1n {
 };
-S_00da40e0_Entry* __cdecl ProcessEntryPair(const S_00da40e0_Input& in, S_00da40e0_Entry* entry, S_00da40e0_AgentData* agentData);
+ProcessCollisionEntry_Entry* __cdecl ProcessEntryPair(const ProcessCollisionEntry_Input& in, ProcessCollisionEntry_Entry* entry, ProcessCollisionEntry_AgentData* agentData);
 
-extern const float DAT_01012054;
+extern const float kFloat_m1_01012054;
 
 struct FourByteState
 {
@@ -211,7 +211,7 @@ struct CollisionAgentContext
 {
     char* m_pCollisionDispatcher;
 };
-void hkpAgent1nSector_ProcessEntries_00da3510(AgentSectorPointerArray& agentTrack, CollisionAgentContext& input);
+void InvalidateAgentSeparationCaches(AgentSectorPointerArray& agentTrack, CollisionAgentContext& input);
 typedef void (__cdecl *Da35FuncPtr)(void* entry, void* payload, float fa, float fb, void* holder);
 void __cdecl _hkAgent1nMachine_WarpTime(hkpAgent1nSector*** container, float fa, float fb, void** holder);
 static void* __cdecl Da35Search(hkpAgent1nSector*** container, int key1, int key2, void** out)
@@ -269,7 +269,7 @@ __forceinline BlockPoolHeap& fullHeap()
 {
     return static_cast<BlockPoolHeap&>(hkMemoryRouter_getInstance().heap());
 }
-void hkAgent1nMachine_Destroy(BlockPoolArray* blocks, hkpCollisionDispatcher* dispatcher, hkpContactMgr* mgr, S_00da40e0_ConstraintOwner& owner);
+void hkAgent1nMachine_Destroy(BlockPoolArray* blocks, hkpCollisionDispatcher* dispatcher, hkpContactMgr* mgr, ProcessCollisionEntry_ConstraintOwner& owner);
 #include <string.h>
 #include "../../../../../../../include/hkMatrix3.h"
 struct StreamAllocator : BlockPoolAllocator {
@@ -637,11 +637,11 @@ return HK_CONTACT_PAIR_NO_CONFLICT;
 }
 return HK_CONTACT_PAIR_REJECT_NEW;}
 // @fnv 0x00da3930
-// src: GUESS 0x00da3930 (confidence: low)
+// src: GUESS 0x00da3930 (confidence: high)
 // pdb: hkAgent1nMachine_Weld | hkpAgent1nMachine.obj | retail, object-file run extension, low
 // pdb params: input, shapeCollection, output
 // pdb locals: shapeBuffer, conflictContacts, newIds, modifiedBodyB, points, shapesB, shapeBuffer2
-void __cdecl hkpAgent3Input_ProcessEntries_00da3930(hkpAgent3Input&input,const hkpShapeContainer*shapeCollection,WorldOperationEntry&output)
+void __cdecl WeldAgentContactPoints(hkpAgent3Input&input,const hkpShapeContainer*shapeCollection,WorldOperationEntry&output)
 {
 int numConflictContacts=0;
 hkUint16 conflictContacts[HK_MAX_CONTACT_POINT];

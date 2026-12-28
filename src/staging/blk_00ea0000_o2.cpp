@@ -113,13 +113,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool Equal_00439090(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 ProjectileLaunched_00439e90(const LocalVec3& other);
+    LocalVec3 ProjectileLaunched_00439e90(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -127,32 +127,32 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
-    float FUN_00457910();
-    float FUN_00457990();
-    float FUN_00457990() const;
+    void UpdateObjectLighting_Class(float x, int y, int z);
+    void UpdateObjectLighting_Class(float x, unsigned int y, unsigned int z);
+    float NiPoint3_UnitizeGetLength();
+    float Length_00457990();
+    float Length_00457990() const;
     void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    float BSMultiBound_QShape();
+    float BSMultiBound_QShape() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 Divide_0053d280_2(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
-    void ComputeValue_0063c8a0(const LocalVec3* other);
-    void ComputeValue_0063c8a0(void* other);
-    void FUN_006815c0();
+    void AddTo_0063c8a0(const LocalVec3* other);
+    void AddTo_0063c8a0(void* other);
+    void GetItem_Class_006815c0();
     float CVec3_Distance(LocalVec3* cVec);
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
-    float FUN_00b2a180(void* other);
+    void CVec3_Normalize();
+    LocalVec3 Compute(void* other);
+    LocalVec3 Compute(const LocalVec3& other) const;
+    float DotProduct_Class(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void DestroyMonitorStreamStringMap();
+    void ConstructEmptyArray_Class();
 };
 // LocalVector3: unit-local copy of the former shared stand-in Vector3. Same layout as NiPoint3 but with the stand-in's inline bodies (constructor, operator-, SquaredLength); with NiPoint3, DistanceSquaredToSegment (0x00eaf1f0) does not match.
 class FloatMatrix3;
@@ -191,10 +191,10 @@ public:
     void Normalize();
     float Length() const;
 
-    LocalVector3 Diff_00b13040(const LocalVector3& other) const;
-    LocalVector3 FUN_00b12890(const FloatMatrix3& matrix) const;
-    LocalVector3 FUN_00b12810(const LocalVector3& other) const;
-    void Normalize_00b12790();
+    LocalVector3 Compute(const LocalVector3& other) const;
+    LocalVector3 TransformByMatrix(const FloatMatrix3& matrix) const;
+    LocalVector3 Cross_fnv(const LocalVector3& other) const;
+    void CVec3_Normalize();
     void __thiscall SubtractIntoVector(LocalVector3* dest, void* context);
     void __thiscall Unitize_004a0c10();
 // src: GUESS 0x00439ef0 (confidence: high)
@@ -202,7 +202,7 @@ public:
     {
         return LocalVector3(x - other.x, y - other.y, z - other.z);
     }
-    float FUN_004a7290() const
+    float BSMultiBound_QShape() const
     {
         return x * x + y * y + z * z;
     }
@@ -306,25 +306,25 @@ static inline NiPoint3 AddTriangleVertices(const NiPoint3& a, const NiPoint3& b)
     return r;
 }
 
-struct FUN_00eae690_Class
+struct IsEquivalentWithEqualFloat_Class
 {
     char pad[0x18];
     float m_f;
-    char Object_HasEqualSixFloats(const FUN_00eae690_Class& o);
-    int IsEquivalentWithEqualFloat(const FUN_00eae690_Class& o);
+    char Object_HasEqualSixFloats(const IsEquivalentWithEqualFloat_Class& o);
+    int IsEquivalentWithEqualFloat(const IsEquivalentWithEqualFloat_Class& o);
 };
 
-// Returns 1 when FUN_00eb60e0(o) succeeds and m_f equals o.m_f, otherwise 0.
+// Returns 1 when Object_HasEqualSixFloats(o) succeeds and m_f equals o.m_f, otherwise 0.
 // @fnv 0x00eae690
 // src: GUESS 0x00eae690 (confidence: medium)
-int FUN_00eae690_Class::IsEquivalentWithEqualFloat(const FUN_00eae690_Class& aOther)
+int IsEquivalentWithEqualFloat_Class::IsEquivalentWithEqualFloat(const IsEquivalentWithEqualFloat_Class& aOther)
 {
     if (Object_HasEqualSixFloats(aOther) && !(m_f != aOther.m_f))
         return 1;
     return 0;
 }
 
-struct FUN_00eb60e0_t
+struct Object_HasEqualSixFloats_Class
 {
     float a[6];
 };
@@ -334,7 +334,7 @@ struct FUN_00eb60e0_t
 // src: GUESS 0x00eb60e0 (confidence: high)
 // pdb: NiSegment::operator== | NiSegment.obj | debug, object-file run extension, low
 // pdb params: kSegment
-int __fastcall Object_HasEqualSixFloats(FUN_00eb60e0_t* p, int, FUN_00eb60e0_t* q)
+int __fastcall Object_HasEqualSixFloats(Object_HasEqualSixFloats_Class* p, int, Object_HasEqualSixFloats_Class* q)
 {
     if (!(p->a[0] != q->a[0] || p->a[1] != q->a[1] || p->a[2] != q->a[2] || p->a[3] != q->a[3] || p->a[4] != q->a[4] ||
           p->a[5] != q->a[5]))
@@ -346,11 +346,12 @@ extern MemoryManager _g_memoryManager;
 struct Isect
 {
     void SetVtbl();
-    Isect* FUN_00eaee30(char);
+    Isect* ScalarDeletingDestructor(char);
 };
-// Calls FUN_00eae6d0, then deallocates this via _g_memoryManager if flag has bit 1 set, and returns this.
+// Calls SetVtbl, then deallocates this via _g_memoryManager if flag has bit 1 set, and returns this.
 // @fnv 0x00eaee30
-Isect* Isect::FUN_00eaee30(char flag)
+// src: EXE 0x00eaee30
+Isect* Isect::ScalarDeletingDestructor(char flag)
 {
     SetVtbl();
     if (flag & 1)
@@ -358,7 +359,7 @@ Isect* Isect::FUN_00eaee30(char flag)
     return this;
 }
 
-struct S_00eae9e0_P1
+struct InitFromParams_P1
 {
     int unk00;
     int unk04;
@@ -377,7 +378,7 @@ struct S_00eae9e0_P1
     float unk38;
 };
 
-struct S_00eae9e0_P2
+struct InitFromParams_P2
 {
     int unk00;
     float unk04;
@@ -386,10 +387,10 @@ struct S_00eae9e0_P2
     float unk10;
 };
 
-extern char DAT_010f1aa0;
-extern float DAT_010f1a98;
+extern char NiCapsuleSphereIntersector_vtable;
+extern float kFloat_3p40282e38;
 
-struct FUN_00eae9e0_cls
+struct InitFromParams_Class
 {
     void* unk00;
     float unk04;
@@ -405,29 +406,29 @@ struct FUN_00eae9e0_cls
     float unk2c;
     float unk30;
     float unk34;
-    S_00eae9e0_P1* unk38;
-    S_00eae9e0_P2* unk3c;
+    InitFromParams_P1* unk38;
+    InitFromParams_P2* unk3c;
     float unk40;
     float unk44;
 
-    void FUN_00eae720(float a1, float a2, float a3, int a4);
-    FUN_00eae9e0_cls* InitFromParams(S_00eae9e0_P1* a1, S_00eae9e0_P2* a2, float a3, float a4, float a5, int a6);
+    void NiIntersector(float a1, float a2, float a3, int a4);
+    InitFromParams_Class* InitFromParams(InitFromParams_P1* a1, InitFromParams_P2* a2, float a3, float a4, float a5, int a6);
 };
 
 // @fnv 0x00eae9e0
 // pdb: NiCapsuleSphereIntersector::NiCapsuleSphereIntersector | NiCapsuleSphereIntersector.obj | retail, object-file run extension, low
 // pdb params: kCapsule, kSphere, fMaxTime, fDerivativeTimeStep, fPseudodistanceThreshold, iMaxIterations
 // pdb locals: fRadiusSum
-FUN_00eae9e0_cls* FUN_00eae9e0_cls::InitFromParams(S_00eae9e0_P1* a1, S_00eae9e0_P2* a2, float a3, float a4, float a5,
+InitFromParams_Class* InitFromParams_Class::InitFromParams(InitFromParams_P1* a1, InitFromParams_P2* a2, float a3, float a4, float a5,
                                                    int a6)
 {
-    FUN_00eae720(a3, a4, a5, a6);
+    NiIntersector(a3, a4, a5, a6);
     unk38 = a1;
-    unk00 = (void*)&DAT_010f1aa0;
+    unk00 = (void*)&NiCapsuleSphereIntersector_vtable;
     unk3c = a2;
     float s = a1->unk38 + a2->unk10;
     unk40 = 1.0f / (s * s);
-    unk44 = DAT_010f1a98;
+    unk44 = kFloat_3p40282e38;
     return this;
 }
 
@@ -439,8 +440,8 @@ struct FNVVectorParameter
     int unk0c;
     float extent10;
 };
-extern "C" int FUN_00eb3c40_VTable;
-extern "C" float FUN_00eb3c40_Default;
+extern "C" int InitRegion_VTable;
+extern "C" float InitRegion_Default;
 struct FNVRegion
 {
     void* vtable;
@@ -463,7 +464,7 @@ struct FNVRegion
     float axis44;
     float axis48;
     float axis4c;
-    void FUN_00eae720(float x, float y, float z, void* userdata);
+    void NiIntersector(float x, float y, float z, void* userdata);
     FNVRegion* InitRegion(void* owner, FNVVectorParameter* bounds, float x, float y, float z, void* userdata);
 };
 // @fnv 0x00eb3c40
@@ -473,15 +474,15 @@ struct FNVRegion
 // pdb locals: i
 FNVRegion* FNVRegion::InitRegion(void* owner, FNVVectorParameter* bounds, float x, float y, float z, void* userdata)
 {
-    FUN_00eae720(x, y, z, userdata);
+    NiIntersector(x, y, z, userdata);
     bounds3c = bounds;
-    vtable = &FUN_00eb3c40_VTable;
+    vtable = &InitRegion_VTable;
     owner38 = owner;
     inverseSquare40 = 1.0f / (bounds->extent10 * bounds->extent10);
     FNVRegion* __restrict p = this;
-    p->axis44 = FUN_00eb3c40_Default;
-    p->axis48 = FUN_00eb3c40_Default;
-    p->axis4c = FUN_00eb3c40_Default;
+    p->axis44 = InitRegion_Default;
+    p->axis48 = InitRegion_Default;
+    p->axis4c = InitRegion_Default;
     return this;
 }
 
@@ -563,7 +564,7 @@ float __cdecl GetSqrDistanceToOrientedBox(const BoxVec3* point, const OrientedBo
     return sqrDist;
 }
 
-struct S_00eb5e30_Obj
+struct ConstructSphereTriIntersector_Class
 {
     int unk00;
     int unk04;
@@ -571,7 +572,7 @@ struct S_00eb5e30_Obj
     int unk0c;
     float unk10;
 };
-struct S_00eb5e30_Base
+struct NiIntersector_Base
 {
     virtual void v00();
     int unk04;
@@ -587,26 +588,27 @@ struct S_00eb5e30_Base
     int unk2c;
     int unk30;
     int unk34;
-    S_00eb5e30_Base(float a, float b, float c, int d);
+    NiIntersector_Base(float a, float b, float c, int d);
 };
 // pdb: class NiSphereTriIntersector, size 0x6c, bases: NiIntersector, 5 members
-struct NiSphereTriIntersector : S_00eb5e30_Base // src: EXE 0x010f1b2c (vtable; old: FUN_00eb5e30)
+struct NiSphereTriIntersector : NiIntersector_Base // src: EXE 0x010f1b2c (vtable; old: ConstructSphereTriIntersector)
 {
-    S_00eb5e30_Obj* m_kSphere; // src: XBOX_RETAIL_PDB +0x38 (old: unk38)
+    ConstructSphereTriIntersector_Class* m_kSphere; // src: XBOX_RETAIL_PDB +0x38 (old: unk38)
     NiPoint3 m_kTri; // src: XBOX_RETAIL_PDB +0x3c (old: unk3c)
     NiPoint3 unk48;
     NiPoint3 unk54;
     float m_fInvRadiusSqr; // src: XBOX_RETAIL_PDB +0x60 (old: unk60)
     float m_fParameter0; // src: XBOX_RETAIL_PDB +0x64 (old: unk64)
     float m_fParameter1; // src: XBOX_RETAIL_PDB +0x68 (old: unk68)
-    NiSphereTriIntersector(S_00eb5e30_Obj* o, const NiPoint3* p0, const NiPoint3* p1, const NiPoint3* p2, float a,
+    NiSphereTriIntersector(ConstructSphereTriIntersector_Class* o, const NiPoint3* p0, const NiPoint3* p1, const NiPoint3* p2, float a,
                  float b, float c, int d);
 };
-static float DAT_010f1b24 = 3.4028234663852886e+38f;
+static float kfSphereTriMaxFloat = 3.4028234663852886e+38f;
 // @fnv 0x00eb5e30
-NiSphereTriIntersector::NiSphereTriIntersector(S_00eb5e30_Obj* pObj, const NiPoint3* pOrigin, const NiPoint3* pPoint1,
+// src: GUESS 0x00eb5e30 (confidence: high)
+NiSphereTriIntersector::NiSphereTriIntersector(ConstructSphereTriIntersector_Class* pObj, const NiPoint3* pOrigin, const NiPoint3* pPoint1,
                            const NiPoint3* pPoint2, float a, float b, float c, int d)
-    : S_00eb5e30_Base(a, b, c, d)
+    : NiIntersector_Base(a, b, c, d)
 {
     m_kSphere = pObj;
     m_kTri = *pOrigin;
@@ -621,30 +623,31 @@ NiSphereTriIntersector::NiSphereTriIntersector(S_00eb5e30_Obj* pObj, const NiPoi
     vEdge2.z = pPoint2->z - pOrigin->z;
     unk54 = vEdge2;
     m_fInvRadiusSqr = 1.0f / (pObj->unk10 * pObj->unk10);
-    m_fParameter1 = m_fParameter0 = DAT_010f1b24;
+    m_fParameter1 = m_fParameter0 = kfSphereTriMaxFloat;
 }
 
-struct FUN_00aa4060_Class
+struct Deallocate_Class
 {
     void* __thiscall MemoryManager_Deallocate(void* apMem);
 };
 
-extern FUN_00aa4060_Class DAT_011f6238;
+extern Deallocate_Class g_memoryManager_011f6238_2;
 
-struct FUN_00eb6b50_Class
+struct ScalarDeletingDestructor_Class
 {
-    void __thiscall FUN_00eb8ab0();
-    int __thiscall FUN_00eb6b50(unsigned char flags);
+    void __thiscall NiOBBNode();
+    int __thiscall ScalarDeletingDestructor(unsigned char flags);
 };
 
-// Calls FUN_00eb8ab0, and if bit 0 of flags is set passes this to DAT_011f6238.FUN_00aa4060; returns this as int.
+// Calls NiOBBNode, and if bit 0 of flags is set passes this to g_memoryManager_011f6238_2.Deallocate; returns this as int.
 // @fnv 0x00eb6b50
-int __thiscall FUN_00eb6b50_Class::FUN_00eb6b50(unsigned char flags)
+// src: EXE 0x00eb6b50
+int __thiscall ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned char flags)
 {
-    this->FUN_00eb8ab0();
+    this->NiOBBNode();
     if ((flags & 1) != 0)
     {
-        DAT_011f6238.MemoryManager_Deallocate(this);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(this);
     }
     return reinterpret_cast<int>(this);
 }
@@ -655,10 +658,10 @@ class EB8AB0Object
     virtual ~EB8AB0Object();
 };
 
-class FUN_00eb8ab0
+class NiOBBNode
 {
   public:
-    virtual ~FUN_00eb8ab0();
+    virtual ~NiOBBNode();
 
     int unk04;
     int unk08;
@@ -697,8 +700,9 @@ class FUN_00eb8ab0
 
 // Destructor that deletes m_pkPrimary and, if it was non-null, also deletes m_pkSecondary.
 // @fnv 0x00eb8ab0
+// src: GUESS 0x00eb8ab0 (confidence: medium)
 // pdb: NiOBBLeaf::`scalar deleting destructor' | NiOBBLeaf.obj | debug, object-file run extension, low
-FUN_00eb8ab0::~FUN_00eb8ab0()
+NiOBBNode::~NiOBBNode()
 {
     if (m_pkPrimary)
     {
@@ -737,12 +741,12 @@ bool OrientedBoxBounds::HasEqualBoxComponents(const OrientedBoxBounds& kOther) c
     return true;
 }
 
-namespace fnv_00eae6d0 {
-// FUN_00eae6d0 (7 bytes):  mov dword ptr [ecx], 0x010f1a84 ; ret
+namespace fnv_SetVtbl {
+// SetVtbl (7 bytes):  mov dword ptr [ecx], 0x010f1a84 ; ret
 //
 // The game's `Isect` class (RTTI name .?AVNiIntersector@@) keeps its vtable
 // pointer as an ordinary first member at offset +0x00 instead of a real vptr,
-// and FUN_00eae6d0 simply points that member at the class' vftable
+// and SetVtbl simply points that member at the class' vftable
 // (0x010f1a84 - the NiIntersector vftable whose slot 0 is the destructor
 //  0x00eae770, which resets the very same pointer again).
 //
@@ -750,7 +754,7 @@ namespace fnv_00eae6d0 {
 // an undefined extern makes the store a plain DIR32 relocation with addend 0;
 // the checker then binds it to 0x010f1a84 from the original's own bytes.
 
-extern int DAT_010f1a84;
+extern int NiIntersector_vtable;
 
 struct Isect
 {
@@ -762,9 +766,9 @@ struct Isect
 // src: GUESS 0x00eae6d0 (confidence: low)
 void Isect::SetVtbl()
 {
-    m_pVtbl = &DAT_010f1a84;
+    m_pVtbl = &NiIntersector_vtable;
 }
-}  // namespace fnv_00eae6d0
+}  // namespace fnv_SetVtbl
 
 struct Segment3
 {
@@ -799,7 +803,7 @@ float __cdecl DistanceSquaredToSegment(const LocalVector3& rkPoint, const Segmen
     return kDiff.SquaredLength();
 }
 
-namespace fnv_00eb3230 {
+namespace fnv_TriangleTriangleDistance {
 static __forceinline void assignVec(LocalVec3& target, const LocalVec3& source)
 {
     memcpy(&target, &source, sizeof(LocalVec3));
@@ -925,9 +929,9 @@ float __cdecl TriangleTriangleDistance(const Triangle3* aTriA, const Triangle3* 
     }
     return fBestDist;
 }
-}  // namespace fnv_00eb3230
+}  // namespace fnv_TriangleTriangleDistance
 
-struct FUN_00eb5f10_Tail
+struct NiTransform_Tail
 {
     int unk00;
     int unk04;
@@ -942,25 +946,25 @@ struct FUN_00eb5f10_Tail
     int unk28;
     int unk2c;
     int unk30;
-    void FUN_00a86bf0();
+    void MakeIdentity();
 };
-struct FUN_00eb5f10_Small
+struct InitFromKind_Small
 {
-    FUN_00eb5f10_Small* FUN_00eb6b90(void*, int, int, int, int);
+    InitFromKind_Small* S__Transform(void*, int, int, int, int);
 };
-struct FUN_00eb5f10_Large
+struct InitFromKind_Large
 {
-    void* FUN_00eba1b0(void*, unsigned short, int, int, int, int);
+    void* NiOBBNode_View(void*, unsigned short, int, int, int, int);
 };
-struct FUN_00eb5f10_Manager
+struct MemoryManager_Manager
 {
     void* Game_DoHeapAlloc(unsigned int);
 };
-extern int _DAT_011f426c;
-extern int _DAT_011f4270;
-extern int _DAT_011f4274;
-extern char UNK_010f1b44;
-struct FUN_00eb5f10_Class
+extern int ZERO_011f426c_2;
+extern int g_fZeroVectorY_011f4270;
+extern int g_fZeroVectorZ_011f4274;
+extern char NiOBBRoot_vtable;
+struct InitFromKind_Class
 {
     void** vtable;
     float unk04;
@@ -969,33 +973,33 @@ struct FUN_00eb5f10_Class
     int unk10;
     int unk14;
     int unk18;
-    FUN_00eb5f10_Tail unk1c;
+    NiTransform_Tail unk1c;
     int unk50;
-    FUN_00eb5f10_Class* InitFromKind(unsigned short kind, int arg2, int arg3, int arg4, int arg5);
+    InitFromKind_Class* InitFromKind(unsigned short kind, int arg2, int arg3, int arg4, int arg5);
 };
-// Allocates an object sized by kind, stores it in unk08, initialises unk04/unk10/unk14/unk18/unk0c/unk50 and calls unk1c.FUN_00a86bf0.
+// Allocates an object sized by kind, stores it in unk08, initialises unk04/unk10/unk14/unk18/unk0c/unk50 and calls unk1c.MakeIdentity.
 // @fnv 0x00eb5f10
-FUN_00eb5f10_Class* FUN_00eb5f10_Class::InitFromKind(unsigned short kind, int arg2, int arg3, int arg4, int arg5)
+InitFromKind_Class* InitFromKind_Class::InitFromKind(unsigned short kind, int arg2, int arg3, int arg4, int arg5)
 {
-    vtable = (void**)&UNK_010f1b44;
-    FUN_00eb5f10_Manager* manager = (FUN_00eb5f10_Manager*)&_g_memoryManager;
+    vtable = (void**)&NiOBBRoot_vtable;
+    MemoryManager_Manager* manager = (MemoryManager_Manager*)&_g_memoryManager;
     void* object;
     if (kind > 1)
     {
         object = manager->Game_DoHeapAlloc(0x8c);
-        object = object ? ((FUN_00eb5f10_Large*)object)->FUN_00eba1b0(this, kind, arg2, arg3, arg4, arg5) : 0;
+        object = object ? ((InitFromKind_Large*)object)->NiOBBNode_View(this, kind, arg2, arg3, arg4, arg5) : 0;
     }
     else
     {
         object = manager->Game_DoHeapAlloc(0x98);
-        object = object ? ((FUN_00eb5f10_Small*)object)->FUN_00eb6b90(this, arg2, arg3, arg4, 0) : 0;
+        object = object ? ((InitFromKind_Small*)object)->S__Transform(this, arg2, arg3, arg4, 0) : 0;
     }
     unk08 = object;
     unk04 = 0.0f;
-    unk10 = _DAT_011f426c;
-    unk14 = _DAT_011f4270;
-    unk18 = _DAT_011f4274;
-    unk1c.FUN_00a86bf0();
+    unk10 = ZERO_011f426c_2;
+    unk14 = g_fZeroVectorY_011f4270;
+    unk18 = g_fZeroVectorZ_011f4274;
+    unk1c.MakeIdentity();
     unk0c = 0;
     unk50 = 0;
     return this;
@@ -1006,7 +1010,7 @@ struct SphereBound
     LocalVector3 center;
     float radius;
 };
-extern SphereBound DAT_011f4288;
+extern SphereBound g_defaultBound;
 struct BoundedObject
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
@@ -1021,7 +1025,7 @@ inline float my_dot(const LocalVector3& a, const LocalVector3& b)
 // @fnv 0x00eada70
 bool RayIntersectsBound(BoundedObject* object, const LocalVector3& origin, const LocalVector3& direction)
 {
-    SphereBound bound = object->bound ? *object->bound : DAT_011f4288;
+    SphereBound bound = object->bound ? *object->bound : g_defaultBound;
     LocalVector3 delta = origin - bound.center;
     float deltaSquared = delta.SquaredLength();
     float distance = deltaSquared - bound.radius * bound.radius;
@@ -1034,7 +1038,7 @@ bool RayIntersectsBound(BoundedObject* object, const LocalVector3& origin, const
     return projection * projection >= distance * directionSquared;
 }
 
-namespace sead090 {
+namespace NiCollisionData {
 
 class Node
 {
@@ -1075,12 +1079,12 @@ Node* Runtime_CreateNode()
 
 }
 
-extern int DAT_010f1abc;
-static const float DAT_010f1ab4 = 3.402823466e+38f;
+extern int NiCapsuleCapsuleIntersector_vtable;
+static const float kfNodeInitMaxFloat = 3.402823466e+38f;
 
-extern "C" void __stdcall FUN_00eae720(float a3, float a4, float a5, int a6);
+extern "C" void __stdcall NiIntersector(float a3, float a4, float a5, int a6);
 
-struct S_00eaedc0_Class
+struct Initialize_Class
 {
     void* m_00;
     int unk04;
@@ -1102,23 +1106,23 @@ struct S_00eaedc0_Class
     float m_44;
     float m_48;
 
-    S_00eaedc0_Class* Initialize(int a1, int a2, float a3, float a4, float a5, int a6);
+    Initialize_Class* Initialize(int a1, int a2, float a3, float a4, float a5, int a6);
 };
 
 // Sets m_38 and m_3c from a1/a2, computes m_40 as the inverse squared sum of their 0x38 fields, and initializes m_44/m_48 to FLT_MAX.
 // @fnv 0x00eaedc0
 // pdb: NiCapsuleSphereIntersector::`scalar deleting destructor' | NiCapsuleSphereIntersector.obj | debug, object-file run extension, low
-S_00eaedc0_Class* S_00eaedc0_Class::Initialize(int a1, int a2, float a3, float a4, float a5, int a6)
+Initialize_Class* Initialize_Class::Initialize(int a1, int a2, float a3, float a4, float a5, int a6)
 {
-    FUN_00eae720(a3, a4, a5, a6);
+    NiIntersector(a3, a4, a5, a6);
     m_38 = a1;
-    m_00 = (void*)&DAT_010f1abc;
+    m_00 = (void*)&NiCapsuleCapsuleIntersector_vtable;
     m_3c = a2;
 
     float s = *reinterpret_cast<float*>(m_38 + 0x38) + *reinterpret_cast<float*>(m_3c + 0x38);
     m_40 = 1.0f / (s * s);
 
-    float c = DAT_010f1ab4;
+    float c = kfNodeInitMaxFloat;
     m_44 = c;
     m_48 = c;
     return this;
@@ -1759,8 +1763,8 @@ float __cdecl NiSqrDistance_Compute_00eaff20(const OriginDirectionPair& kSeg, co
     return fSqrDist;
 }
 
-namespace fnv_00eb1d20 {
-// FUN_00eb1d20: squared distance between a segment and a triangle (Eberly's
+namespace fnv_NiSqrDistance_Compute {
+// NiSqrDistance_Compute: squared distance between a segment and a triangle (Eberly's
 // Segment3/Triangle3 SqrDistance), returning the segment and triangle params.
 
 struct OriginDirectionPair
@@ -1776,7 +1780,7 @@ struct Triangle3D
     NiPoint3 m_kPoint2;
 };
 
-extern double DAT_0101dae8;
+extern double kDouble_1em05;
 float NiSqrDistance_Compute(const OriginDirectionPair& kSeg0, const OriginDirectionPair& kSeg1, float& fSeg0Param,
                    float& fSeg1Param);
 float GetSquaredDistanceToTriangle(const NiPoint3& kPnt, const Triangle3D& kTri, float& fTriParam0, float& fTriParam1);
@@ -1808,7 +1812,7 @@ float NiSqrDistance_Compute_00eb1d20(const OriginDirectionPair& kSeg, const Tria
     float fDot = fabsf(kN * kSeg.m_kLightVector);
     float fNLen = static_cast<const NiPoint3&>(kN).Length();
     float fDLen = sqrtf((float)(dX * dX + dY * dY + dZ * dZ));
-    float fTol = (float)(fDLen * fNLen * DAT_0101dae8);
+    float fTol = (float)(fDLen * fNLen * kDouble_1em05);
 
     if (fDot > fTol)
     {
@@ -2278,7 +2282,7 @@ float NiSqrDistance_Compute_00eb1d20(const OriginDirectionPair& kSeg, const Tria
 
     return fSqrDist;
 }
-}  // namespace fnv_00eb1d20
+}  // namespace fnv_NiSqrDistance_Compute
 
 struct ClampPoint
 {
@@ -2359,7 +2363,7 @@ float ClampDist(ClampPoint* p, ClampBox* b)
     return s;
 }
 
-struct S00eb4de0_Box
+struct Case0_Box
 {
     NiPoint3 center;
     NiPoint3 axis[3];
@@ -2372,11 +2376,11 @@ struct S00eb4de0_Box
 
 // Clamps a point into a box along a direction, accumulating squared distance and computing the line parameter.
 // @fnv 0x00eb4de0
-// src: GAMEBRYO_LIB 0x00eb4de0
+// src: XBOX_RETAIL_PDB 0x00eb4de0
 // pdb: Case0 | NiDistSegBox.obj | retail, upstream name already matches, high
 // pdb params: kBox, i0, i1, i2, rkPnt, rkDir, fLParam, rfSqrDistance
 // pdb locals: fProd1, fProd0, fInvLSqr, fDelta, fInv, fPmE0, fPmE1, fPpE1, fPpE0
-static __declspec(noinline) void Case0(const S00eb4de0_Box& kBox, int i0, int i1, int i2,
+static __declspec(noinline) void Case0(const Case0_Box& kBox, int i0, int i1, int i2,
                                               NiPoint3& rkPnt, const NiPoint3& rkDir, float* fLParam,
                                               float& rfSqrDistance)
 {
@@ -2447,27 +2451,27 @@ static __declspec(noinline) void Case0(const S00eb4de0_Box& kBox, int i0, int i1
     }
 }
 
-struct S00eb4de0_Line
+struct Case0_Line
 {
     NiPoint3 origin;
     NiPoint3 direction;
 };
-static inline float S00eb4de0_Dot(const NiPoint3& a, const NiPoint3& b)
+static inline float Case0_Dot(const NiPoint3& a, const NiPoint3& b)
 {
     return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
-float S00eb4de0_Caller(const S00eb4de0_Line& rkLine, const S00eb4de0_Box& rkBox, float* pfLParam)
+float Case0_Caller(const Case0_Line& rkLine, const Case0_Box& rkBox, float* pfLParam)
 {
     NiPoint3 kDiff;
     for (int k = 0; k < 3; k++)
         kDiff[k] = rkLine.origin[k] - rkBox.center[k];
     NiPoint3 kPnt, kWorldPosition;
-    kPnt[0] = S00eb4de0_Dot(kDiff, rkBox.axis[0]);
-    kPnt[1] = S00eb4de0_Dot(kDiff, rkBox.axis[1]);
-    kPnt[2] = S00eb4de0_Dot(kDiff, rkBox.axis[2]);
-    kWorldPosition[0] = S00eb4de0_Dot(rkLine.direction, rkBox.axis[0]);
-    kWorldPosition[1] = S00eb4de0_Dot(rkLine.direction, rkBox.axis[1]);
-    kWorldPosition[2] = S00eb4de0_Dot(rkLine.direction, rkBox.axis[2]);
+    kPnt[0] = Case0_Dot(kDiff, rkBox.axis[0]);
+    kPnt[1] = Case0_Dot(kDiff, rkBox.axis[1]);
+    kPnt[2] = Case0_Dot(kDiff, rkBox.axis[2]);
+    kWorldPosition[0] = Case0_Dot(rkLine.direction, rkBox.axis[0]);
+    kWorldPosition[1] = Case0_Dot(rkLine.direction, rkBox.axis[1]);
+    kWorldPosition[2] = Case0_Dot(rkLine.direction, rkBox.axis[2]);
     bool bReflect[3];
     int i;
     for (i = 0; i < 3; i++)
@@ -2539,7 +2543,7 @@ union AxisIndex
 };
 // Clamps a point to an oriented box on two axes, accumulating squared distance, and stores the parameter along the first axis.
 // @fnv 0x00eb5010
-// src: GAMEBRYO_LIB 0x00eb5010
+// src: XBOX_RETAIL_PDB 0x00eb5010
 // pdb: Case00 | NiDistSegBox.obj | retail, upstream name already matches, high
 // pdb params: kBox, i0, i1, i2, rkPnt, rkDir, fLParam, rfSqrDistance
 // pdb locals: fDelta
@@ -2599,16 +2603,16 @@ void* NiMalloc(unsigned int);
 void NiFreeAlias(void*);
 inline void* __cdecl operator new[](size_t n)
 {
-    return ((Alloc139&)DAT_011f6238).Game_DoHeapAlloc(n);
+    return ((Alloc139&)g_memoryManager_011f6238_2).Game_DoHeapAlloc(n);
 }
 inline NiPoint3 NiPoint3::operator*(double f) const
 {
     return NiPoint3(x * f, y * f, z * f);
 }
 
-struct FUN_00eba1b0
+struct NiOBBNode_View
 {
-    virtual ~FUN_00eba1b0();
+    virtual ~NiOBBNode_View();
     int unk04;
     int unk08;
     int unk0c;
@@ -2643,15 +2647,16 @@ struct FUN_00eba1b0
     int unk80;
     int unk84;
     int unk88;
-    FUN_00eba1b0(int, unsigned short, const unsigned short*, const NiPoint3*, int, int);
+    NiOBBNode_View(int, unsigned short, const unsigned short*, const NiPoint3*, int, int);
     void BuildNode(int, const unsigned short*, const NiPoint3*, int, float*, NiPoint3*, int, int, int*, int*, int);
 };
 // Computes each triangle's area and centroid from indices and vertices, then calls BuildNode with them plus temporary order and scratch arrays.
 // @fnv 0x00eba1b0
+// src: GUESS 0x00eba1b0 (confidence: high)
 // pdb: NiOBBNode::CreateRecursive | NiOBBNode.obj | retail, object-file run extension, low
 // pdb params: pRoot, pTriList, pVertex, pWVertex, pArea, pCentroid, i0, i1, pISplit, pOSplit, iBinSize
 // pdb locals: j0, j1
-FUN_00eba1b0::FUN_00eba1b0(int arg1, unsigned short count, const unsigned short* indices, const NiPoint3* vertices,
+NiOBBNode_View::NiOBBNode_View(int arg1, unsigned short count, const unsigned short* indices, const NiPoint3* vertices,
                            int arg5, int arg6)
 {
     unk7c = 0;
@@ -2681,7 +2686,7 @@ FUN_00eba1b0::FUN_00eba1b0(int arg1, unsigned short count, const unsigned short*
     BuildNode(arg1, indices, vertices, arg5, areas, centers, 0, count - 1, order, scratch, arg6);
     NiFreeAlias(scratch);
     NiFreeAlias(order);
-    DAT_011f6238.MemoryManager_Deallocate(centers);
+    g_memoryManager_011f6238_2.MemoryManager_Deallocate(centers);
     NiFreeAlias(areas);
     unk88 = 0;
 }
@@ -2707,7 +2712,7 @@ struct LBBox
 };
 
 // src: GAMEBRYO_LIB 0x00eb4590
-static void Face_00eb4590(const LBBox& rkBox, int i0, int i1, int i2, LBPoint3& rkPnt, const LBPoint3& rkDir,
+static void ComputeFaceSquaredDistance(const LBBox& rkBox, int i0, int i1, int i2, LBPoint3& rkPnt, const LBPoint3& rkDir,
                          const LBPoint3& rkPmE, float* pfLParam, float& rfSqrDistance)
 {
     LBPoint3 kPpE;
@@ -2874,9 +2879,9 @@ static void Face_00eb4590(const LBBox& rkBox, int i0, int i1, int i2, LBPoint3& 
     }
 }
 
-// Compares products of rkDir and rkPnt minus box extents to choose an axis order, then calls FUN_00eb4590 with it.
+// Compares products of rkDir and rkPnt minus box extents to choose an axis order, then calls ComputeFaceSquaredDistance with it.
 // @fnv 0x00eb4cd0
-// src: GAMEBRYO_LIB 0x00eb4cd0
+// src: XBOX_RETAIL_PDB 0x00eb4cd0
 // pdb: CaseNoZeros | NiDistSegBox.obj | retail, upstream name already matches, high
 // pdb params: kBox, rkPnt, rkDir, fLParam, rfSqrDistance
 // pdb locals: kPmE, fProdDyPx, fProdDyPz, fProdDxPz, fProdDzPx, fProdDxPy, fProdDzPy
@@ -2897,18 +2902,18 @@ static void CaseNoZeros(LBPoint3& kBox, const LBPoint3& rkDir, const LBBox& rkBo
         fProdDzPx = rkDir.z * kPmE.x;
         fProdDxPz = rkDir.x * kPmE.z;
         if (fProdDzPx >= fProdDxPz)
-            Face_00eb4590(rkBox, 0, 1, 2, kBox, rkDir, kPmE, fLParam, rfSqrDistance);
+            ComputeFaceSquaredDistance(rkBox, 0, 1, 2, kBox, rkDir, kPmE, fLParam, rfSqrDistance);
         else
-            Face_00eb4590(rkBox, 2, 0, 1, kBox, rkDir, kPmE, fLParam, rfSqrDistance);
+            ComputeFaceSquaredDistance(rkBox, 2, 0, 1, kBox, rkDir, kPmE, fLParam, rfSqrDistance);
     }
     else
     {
         fProdDzPy = rkDir.z * kPmE.y;
         fProdDyPz = rkDir.y * kPmE.z;
         if (fProdDzPy >= fProdDyPz)
-            Face_00eb4590(rkBox, 1, 2, 0, kBox, rkDir, kPmE, fLParam, rfSqrDistance);
+            ComputeFaceSquaredDistance(rkBox, 1, 2, 0, kBox, rkDir, kPmE, fLParam, rfSqrDistance);
         else
-            Face_00eb4590(rkBox, 2, 0, 1, kBox, rkDir, kPmE, fLParam, rfSqrDistance);
+            ComputeFaceSquaredDistance(rkBox, 2, 0, 1, kBox, rkDir, kPmE, fLParam, rfSqrDistance);
     }
 }
 
@@ -3325,27 +3330,27 @@ float __cdecl NiSqrDistance_Compute_00eb6150(const NiPoint3& kPnt, const Triangl
     }
 }
 
-extern double DAT_01012060;
-struct S00eb50f0_Seg
+extern double _gModifierZero_01012060;
+struct SqrDistSegBox_Seg
 {
     BoxVec3 origin;
     BoxVec3 dir;
 };
 
-static inline float& S00eb50f0_At(BoxVec3& v, int i)
+static inline float& SqrDistSegBox_At(BoxVec3& v, int i)
 {
     return (&v.x)[i];
 }
-static inline const float& S00eb50f0_At(const BoxVec3& v, int i)
+static inline const float& SqrDistSegBox_At(const BoxVec3& v, int i)
 {
     return (&v.x)[i];
 }
-static inline const float& S00eb50f0_Ext(const OrientedBox& b, int i)
+static inline const float& SqrDistSegBox_Ext(const OrientedBox& b, int i)
 {
     return (&b.extent0)[i];
 }
 
-static inline BoxVec3 S00eb50f0_Sub(const BoxVec3& a, const BoxVec3& b)
+static inline BoxVec3 SqrDistSegBox_Sub(const BoxVec3& a, const BoxVec3& b)
 {
     BoxVec3 r;
     r.x = a.x - b.x;
@@ -3353,7 +3358,7 @@ static inline BoxVec3 S00eb50f0_Sub(const BoxVec3& a, const BoxVec3& b)
     r.z = a.z - b.z;
     return r;
 }
-static inline float S00eb50f0_Dot(const BoxVec3& a, const BoxVec3& b)
+static inline float SqrDistSegBox_Dot(const BoxVec3& a, const BoxVec3& b)
 {
     return b.x * a.x + b.y * a.y + b.z * a.z;
 }
@@ -3368,202 +3373,202 @@ static inline SArg1 MakeSArg1(int x)
     return r;
 }
 // src: GAMEBRYO_LIB 0x00eb4590
-static void Face_00eb4590(const OrientedBox& rkBox, SArg1 arg1, int i1, int i2, BoxVec3& rkPnt, const BoxVec3& rkDir,
+static void ComputeFaceSquaredDistance(const OrientedBox& rkBox, SArg1 arg1, int i1, int i2, BoxVec3& rkPnt, const BoxVec3& rkDir,
                          const BoxVec3& rkPmE, float& rfLParam, float& rfSqrDistance)
 {
     int i0 = arg1.value;
     BoxVec3 kPpE;
     float fLSqr, fInv, fTmp, fParam, fT, fTimeSinceScaleStart;
 
-    S00eb50f0_At(kPpE, i1) = S00eb50f0_At(rkPnt, i1) + S00eb50f0_Ext(rkBox, i1);
-    S00eb50f0_At(kPpE, i2) = S00eb50f0_At(rkPnt, i2) + S00eb50f0_Ext(rkBox, i2);
-    if (S00eb50f0_At(rkDir, i0) * S00eb50f0_At(kPpE, i1) >= S00eb50f0_At(rkDir, i1) * S00eb50f0_At(rkPmE, i0))
+    SqrDistSegBox_At(kPpE, i1) = SqrDistSegBox_At(rkPnt, i1) + SqrDistSegBox_Ext(rkBox, i1);
+    SqrDistSegBox_At(kPpE, i2) = SqrDistSegBox_At(rkPnt, i2) + SqrDistSegBox_Ext(rkBox, i2);
+    if (SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(kPpE, i1) >= SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(rkPmE, i0))
     {
-        if (S00eb50f0_At(rkDir, i0) * S00eb50f0_At(kPpE, i2) >= S00eb50f0_At(rkDir, i2) * S00eb50f0_At(rkPmE, i0))
+        if (SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(kPpE, i2) >= SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(rkPmE, i0))
         {
-            S00eb50f0_At(rkPnt, i0) = S00eb50f0_Ext(rkBox, i0);
-            fInv = 1.0f / S00eb50f0_At(rkDir, i0);
-            S00eb50f0_At(rkPnt, i1) -= S00eb50f0_At(rkDir, i1) * S00eb50f0_At(rkPmE, i0) * fInv;
-            S00eb50f0_At(rkPnt, i2) -= S00eb50f0_At(rkDir, i2) * S00eb50f0_At(rkPmE, i0) * fInv;
-            rfLParam = -S00eb50f0_At(rkPmE, i0) * fInv;
+            SqrDistSegBox_At(rkPnt, i0) = SqrDistSegBox_Ext(rkBox, i0);
+            fInv = 1.0f / SqrDistSegBox_At(rkDir, i0);
+            SqrDistSegBox_At(rkPnt, i1) -= SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(rkPmE, i0) * fInv;
+            SqrDistSegBox_At(rkPnt, i2) -= SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(rkPmE, i0) * fInv;
+            rfLParam = -SqrDistSegBox_At(rkPmE, i0) * fInv;
         }
         else
         {
             fLSqr =
-                S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkDir, i0) + S00eb50f0_At(rkDir, i2) * S00eb50f0_At(rkDir, i2);
-            fTmp = fLSqr * S00eb50f0_At(kPpE, i1) -
-                   S00eb50f0_At(rkDir, i1) * (S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                              S00eb50f0_At(rkDir, i2) * S00eb50f0_At(kPpE, i2));
-            if (fTmp <= 2.0f * fLSqr * S00eb50f0_Ext(rkBox, i1))
+                SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkDir, i0) + SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(rkDir, i2);
+            fTmp = fLSqr * SqrDistSegBox_At(kPpE, i1) -
+                   SqrDistSegBox_At(rkDir, i1) * (SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                              SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(kPpE, i2));
+            if (fTmp <= 2.0f * fLSqr * SqrDistSegBox_Ext(rkBox, i1))
             {
                 fT = fTmp / fLSqr;
-                fLSqr += S00eb50f0_At(rkDir, i1) * S00eb50f0_At(rkDir, i1);
-                fTmp = S00eb50f0_At(kPpE, i1) - fT;
-                fTimeSinceScaleStart = S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                       S00eb50f0_At(rkDir, i1) * fTmp +
-                                       S00eb50f0_At(rkDir, i2) * S00eb50f0_At(kPpE, i2);
+                fLSqr += SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(rkDir, i1);
+                fTmp = SqrDistSegBox_At(kPpE, i1) - fT;
+                fTimeSinceScaleStart = SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                       SqrDistSegBox_At(rkDir, i1) * fTmp +
+                                       SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(kPpE, i2);
                 fParam = -fTimeSinceScaleStart / fLSqr;
-                rfSqrDistance += S00eb50f0_At(rkPmE, i0) * S00eb50f0_At(rkPmE, i0) + fTmp * fTmp +
-                                 S00eb50f0_At(kPpE, i2) * S00eb50f0_At(kPpE, i2) + fTimeSinceScaleStart * fParam;
+                rfSqrDistance += SqrDistSegBox_At(rkPmE, i0) * SqrDistSegBox_At(rkPmE, i0) + fTmp * fTmp +
+                                 SqrDistSegBox_At(kPpE, i2) * SqrDistSegBox_At(kPpE, i2) + fTimeSinceScaleStart * fParam;
                 rfLParam = fParam;
-                S00eb50f0_At(rkPnt, i0) = S00eb50f0_Ext(rkBox, i0);
-                S00eb50f0_At(rkPnt, i1) = fT - S00eb50f0_Ext(rkBox, i1);
-                S00eb50f0_At(rkPnt, i2) = -S00eb50f0_Ext(rkBox, i2);
+                SqrDistSegBox_At(rkPnt, i0) = SqrDistSegBox_Ext(rkBox, i0);
+                SqrDistSegBox_At(rkPnt, i1) = fT - SqrDistSegBox_Ext(rkBox, i1);
+                SqrDistSegBox_At(rkPnt, i2) = -SqrDistSegBox_Ext(rkBox, i2);
             }
             else
             {
-                fLSqr += S00eb50f0_At(rkDir, i1) * S00eb50f0_At(rkDir, i1);
-                fTimeSinceScaleStart = S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                       S00eb50f0_At(rkDir, i1) * S00eb50f0_At(rkPmE, i1) +
-                                       S00eb50f0_At(rkDir, i2) * S00eb50f0_At(kPpE, i2);
+                fLSqr += SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(rkDir, i1);
+                fTimeSinceScaleStart = SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                       SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(rkPmE, i1) +
+                                       SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(kPpE, i2);
                 fParam = -fTimeSinceScaleStart / fLSqr;
-                rfSqrDistance += S00eb50f0_At(rkPmE, i0) * S00eb50f0_At(rkPmE, i0) +
-                                 S00eb50f0_At(rkPmE, i1) * S00eb50f0_At(rkPmE, i1) +
-                                 S00eb50f0_At(kPpE, i2) * S00eb50f0_At(kPpE, i2) + fTimeSinceScaleStart * fParam;
+                rfSqrDistance += SqrDistSegBox_At(rkPmE, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                 SqrDistSegBox_At(rkPmE, i1) * SqrDistSegBox_At(rkPmE, i1) +
+                                 SqrDistSegBox_At(kPpE, i2) * SqrDistSegBox_At(kPpE, i2) + fTimeSinceScaleStart * fParam;
                 rfLParam = fParam;
-                S00eb50f0_At(rkPnt, i0) = S00eb50f0_Ext(rkBox, i0);
-                S00eb50f0_At(rkPnt, i1) = S00eb50f0_Ext(rkBox, i1);
-                S00eb50f0_At(rkPnt, i2) = -S00eb50f0_Ext(rkBox, i2);
+                SqrDistSegBox_At(rkPnt, i0) = SqrDistSegBox_Ext(rkBox, i0);
+                SqrDistSegBox_At(rkPnt, i1) = SqrDistSegBox_Ext(rkBox, i1);
+                SqrDistSegBox_At(rkPnt, i2) = -SqrDistSegBox_Ext(rkBox, i2);
             }
         }
     }
     else
     {
-        if (S00eb50f0_At(rkDir, i0) * S00eb50f0_At(kPpE, i2) >= S00eb50f0_At(rkDir, i2) * S00eb50f0_At(rkPmE, i0))
+        if (SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(kPpE, i2) >= SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(rkPmE, i0))
         {
             fLSqr =
-                S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkDir, i0) + S00eb50f0_At(rkDir, i1) * S00eb50f0_At(rkDir, i1);
-            fTmp = fLSqr * S00eb50f0_At(kPpE, i2) -
-                   S00eb50f0_At(rkDir, i2) * (S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                              S00eb50f0_At(rkDir, i1) * S00eb50f0_At(kPpE, i1));
-            if (fTmp <= 2.0f * fLSqr * S00eb50f0_Ext(rkBox, i2))
+                SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkDir, i0) + SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(rkDir, i1);
+            fTmp = fLSqr * SqrDistSegBox_At(kPpE, i2) -
+                   SqrDistSegBox_At(rkDir, i2) * (SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                              SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(kPpE, i1));
+            if (fTmp <= 2.0f * fLSqr * SqrDistSegBox_Ext(rkBox, i2))
             {
                 fT = fTmp / fLSqr;
-                fLSqr += S00eb50f0_At(rkDir, i2) * S00eb50f0_At(rkDir, i2);
-                fTmp = S00eb50f0_At(kPpE, i2) - fT;
-                fTimeSinceScaleStart = S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                       S00eb50f0_At(rkDir, i1) * S00eb50f0_At(kPpE, i1) +
-                                       S00eb50f0_At(rkDir, i2) * fTmp;
+                fLSqr += SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(rkDir, i2);
+                fTmp = SqrDistSegBox_At(kPpE, i2) - fT;
+                fTimeSinceScaleStart = SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                       SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(kPpE, i1) +
+                                       SqrDistSegBox_At(rkDir, i2) * fTmp;
                 fParam = -fTimeSinceScaleStart / fLSqr;
-                rfSqrDistance += S00eb50f0_At(rkPmE, i0) * S00eb50f0_At(rkPmE, i0) +
-                                 S00eb50f0_At(kPpE, i1) * S00eb50f0_At(kPpE, i1) + fTmp * fTmp +
+                rfSqrDistance += SqrDistSegBox_At(rkPmE, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                 SqrDistSegBox_At(kPpE, i1) * SqrDistSegBox_At(kPpE, i1) + fTmp * fTmp +
                                  fTimeSinceScaleStart * fParam;
                 rfLParam = fParam;
-                S00eb50f0_At(rkPnt, i0) = S00eb50f0_Ext(rkBox, i0);
-                S00eb50f0_At(rkPnt, i1) = -S00eb50f0_Ext(rkBox, i1);
-                S00eb50f0_At(rkPnt, i2) = fT - S00eb50f0_Ext(rkBox, i2);
+                SqrDistSegBox_At(rkPnt, i0) = SqrDistSegBox_Ext(rkBox, i0);
+                SqrDistSegBox_At(rkPnt, i1) = -SqrDistSegBox_Ext(rkBox, i1);
+                SqrDistSegBox_At(rkPnt, i2) = fT - SqrDistSegBox_Ext(rkBox, i2);
             }
             else
             {
-                fLSqr += S00eb50f0_At(rkDir, i2) * S00eb50f0_At(rkDir, i2);
-                fTimeSinceScaleStart = S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                       S00eb50f0_At(rkDir, i1) * S00eb50f0_At(kPpE, i1) +
-                                       S00eb50f0_At(rkDir, i2) * S00eb50f0_At(rkPmE, i2);
+                fLSqr += SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(rkDir, i2);
+                fTimeSinceScaleStart = SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                       SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(kPpE, i1) +
+                                       SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(rkPmE, i2);
                 fParam = -fTimeSinceScaleStart / fLSqr;
-                rfSqrDistance += S00eb50f0_At(rkPmE, i0) * S00eb50f0_At(rkPmE, i0) +
-                                 S00eb50f0_At(kPpE, i1) * S00eb50f0_At(kPpE, i1) +
-                                 S00eb50f0_At(rkPmE, i2) * S00eb50f0_At(rkPmE, i2) + fTimeSinceScaleStart * fParam;
+                rfSqrDistance += SqrDistSegBox_At(rkPmE, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                 SqrDistSegBox_At(kPpE, i1) * SqrDistSegBox_At(kPpE, i1) +
+                                 SqrDistSegBox_At(rkPmE, i2) * SqrDistSegBox_At(rkPmE, i2) + fTimeSinceScaleStart * fParam;
                 rfLParam = fParam;
-                S00eb50f0_At(rkPnt, i0) = S00eb50f0_Ext(rkBox, i0);
-                S00eb50f0_At(rkPnt, i1) = -S00eb50f0_Ext(rkBox, i1);
-                S00eb50f0_At(rkPnt, i2) = S00eb50f0_Ext(rkBox, i2);
+                SqrDistSegBox_At(rkPnt, i0) = SqrDistSegBox_Ext(rkBox, i0);
+                SqrDistSegBox_At(rkPnt, i1) = -SqrDistSegBox_Ext(rkBox, i1);
+                SqrDistSegBox_At(rkPnt, i2) = SqrDistSegBox_Ext(rkBox, i2);
             }
         }
         else
         {
             fLSqr =
-                S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkDir, i0) + S00eb50f0_At(rkDir, i2) * S00eb50f0_At(rkDir, i2);
-            fTmp = fLSqr * S00eb50f0_At(kPpE, i1) -
-                   S00eb50f0_At(rkDir, i1) * (S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                              S00eb50f0_At(rkDir, i2) * S00eb50f0_At(kPpE, i2));
+                SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkDir, i0) + SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(rkDir, i2);
+            fTmp = fLSqr * SqrDistSegBox_At(kPpE, i1) -
+                   SqrDistSegBox_At(rkDir, i1) * (SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                              SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(kPpE, i2));
             if (fTmp >= 0.0f)
             {
-                if (fTmp <= 2.0f * fLSqr * S00eb50f0_Ext(rkBox, i1))
+                if (fTmp <= 2.0f * fLSqr * SqrDistSegBox_Ext(rkBox, i1))
                 {
                     fT = fTmp / fLSqr;
-                    fLSqr += S00eb50f0_At(rkDir, i1) * S00eb50f0_At(rkDir, i1);
-                    fTmp = S00eb50f0_At(kPpE, i1) - fT;
-                    fTimeSinceScaleStart = S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                           S00eb50f0_At(rkDir, i1) * fTmp +
-                                           S00eb50f0_At(rkDir, i2) * S00eb50f0_At(kPpE, i2);
+                    fLSqr += SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(rkDir, i1);
+                    fTmp = SqrDistSegBox_At(kPpE, i1) - fT;
+                    fTimeSinceScaleStart = SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                           SqrDistSegBox_At(rkDir, i1) * fTmp +
+                                           SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(kPpE, i2);
                     fParam = -fTimeSinceScaleStart / fLSqr;
-                    rfSqrDistance += S00eb50f0_At(rkPmE, i0) * S00eb50f0_At(rkPmE, i0) + fTmp * fTmp +
-                                     S00eb50f0_At(kPpE, i2) * S00eb50f0_At(kPpE, i2) + fTimeSinceScaleStart * fParam;
+                    rfSqrDistance += SqrDistSegBox_At(rkPmE, i0) * SqrDistSegBox_At(rkPmE, i0) + fTmp * fTmp +
+                                     SqrDistSegBox_At(kPpE, i2) * SqrDistSegBox_At(kPpE, i2) + fTimeSinceScaleStart * fParam;
                     rfLParam = fParam;
-                    S00eb50f0_At(rkPnt, i0) = S00eb50f0_Ext(rkBox, i0);
-                    S00eb50f0_At(rkPnt, i1) = fT - S00eb50f0_Ext(rkBox, i1);
-                    S00eb50f0_At(rkPnt, i2) = -S00eb50f0_Ext(rkBox, i2);
+                    SqrDistSegBox_At(rkPnt, i0) = SqrDistSegBox_Ext(rkBox, i0);
+                    SqrDistSegBox_At(rkPnt, i1) = fT - SqrDistSegBox_Ext(rkBox, i1);
+                    SqrDistSegBox_At(rkPnt, i2) = -SqrDistSegBox_Ext(rkBox, i2);
                 }
                 else
                 {
-                    fLSqr += S00eb50f0_At(rkDir, i1) * S00eb50f0_At(rkDir, i1);
-                    fTimeSinceScaleStart = S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                           S00eb50f0_At(rkDir, i1) * S00eb50f0_At(rkPmE, i1) +
-                                           S00eb50f0_At(rkDir, i2) * S00eb50f0_At(kPpE, i2);
+                    fLSqr += SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(rkDir, i1);
+                    fTimeSinceScaleStart = SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                           SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(rkPmE, i1) +
+                                           SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(kPpE, i2);
                     fParam = -fTimeSinceScaleStart / fLSqr;
-                    rfSqrDistance += S00eb50f0_At(rkPmE, i0) * S00eb50f0_At(rkPmE, i0) +
-                                     S00eb50f0_At(rkPmE, i1) * S00eb50f0_At(rkPmE, i1) +
-                                     S00eb50f0_At(kPpE, i2) * S00eb50f0_At(kPpE, i2) + fTimeSinceScaleStart * fParam;
+                    rfSqrDistance += SqrDistSegBox_At(rkPmE, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                     SqrDistSegBox_At(rkPmE, i1) * SqrDistSegBox_At(rkPmE, i1) +
+                                     SqrDistSegBox_At(kPpE, i2) * SqrDistSegBox_At(kPpE, i2) + fTimeSinceScaleStart * fParam;
                     rfLParam = fParam;
-                    S00eb50f0_At(rkPnt, i0) = S00eb50f0_Ext(rkBox, i0);
-                    S00eb50f0_At(rkPnt, i1) = S00eb50f0_Ext(rkBox, i1);
-                    S00eb50f0_At(rkPnt, i2) = -S00eb50f0_Ext(rkBox, i2);
+                    SqrDistSegBox_At(rkPnt, i0) = SqrDistSegBox_Ext(rkBox, i0);
+                    SqrDistSegBox_At(rkPnt, i1) = SqrDistSegBox_Ext(rkBox, i1);
+                    SqrDistSegBox_At(rkPnt, i2) = -SqrDistSegBox_Ext(rkBox, i2);
                 }
                 return;
             }
             fLSqr =
-                S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkDir, i0) + S00eb50f0_At(rkDir, i1) * S00eb50f0_At(rkDir, i1);
-            fTmp = fLSqr * S00eb50f0_At(kPpE, i2) -
-                   S00eb50f0_At(rkDir, i2) * (S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                              S00eb50f0_At(rkDir, i1) * S00eb50f0_At(kPpE, i1));
+                SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkDir, i0) + SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(rkDir, i1);
+            fTmp = fLSqr * SqrDistSegBox_At(kPpE, i2) -
+                   SqrDistSegBox_At(rkDir, i2) * (SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                              SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(kPpE, i1));
             if (fTmp >= 0.0f)
             {
-                if (fTmp <= 2.0f * fLSqr * S00eb50f0_Ext(rkBox, i2))
+                if (fTmp <= 2.0f * fLSqr * SqrDistSegBox_Ext(rkBox, i2))
                 {
                     fT = fTmp / fLSqr;
-                    fLSqr += S00eb50f0_At(rkDir, i2) * S00eb50f0_At(rkDir, i2);
-                    fTmp = S00eb50f0_At(kPpE, i2) - fT;
-                    fTimeSinceScaleStart = S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                           S00eb50f0_At(rkDir, i1) * S00eb50f0_At(kPpE, i1) +
-                                           S00eb50f0_At(rkDir, i2) * fTmp;
+                    fLSqr += SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(rkDir, i2);
+                    fTmp = SqrDistSegBox_At(kPpE, i2) - fT;
+                    fTimeSinceScaleStart = SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                           SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(kPpE, i1) +
+                                           SqrDistSegBox_At(rkDir, i2) * fTmp;
                     fParam = -fTimeSinceScaleStart / fLSqr;
-                    rfSqrDistance += S00eb50f0_At(rkPmE, i0) * S00eb50f0_At(rkPmE, i0) +
-                                     S00eb50f0_At(kPpE, i1) * S00eb50f0_At(kPpE, i1) + fTmp * fTmp +
+                    rfSqrDistance += SqrDistSegBox_At(rkPmE, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                     SqrDistSegBox_At(kPpE, i1) * SqrDistSegBox_At(kPpE, i1) + fTmp * fTmp +
                                      fTimeSinceScaleStart * fParam;
                     rfLParam = fParam;
-                    S00eb50f0_At(rkPnt, i0) = S00eb50f0_Ext(rkBox, i0);
-                    S00eb50f0_At(rkPnt, i1) = -S00eb50f0_Ext(rkBox, i1);
-                    S00eb50f0_At(rkPnt, i2) = fT - S00eb50f0_Ext(rkBox, i2);
+                    SqrDistSegBox_At(rkPnt, i0) = SqrDistSegBox_Ext(rkBox, i0);
+                    SqrDistSegBox_At(rkPnt, i1) = -SqrDistSegBox_Ext(rkBox, i1);
+                    SqrDistSegBox_At(rkPnt, i2) = fT - SqrDistSegBox_Ext(rkBox, i2);
                 }
                 else
                 {
-                    fLSqr += S00eb50f0_At(rkDir, i2) * S00eb50f0_At(rkDir, i2);
-                    fTimeSinceScaleStart = S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                           S00eb50f0_At(rkDir, i1) * S00eb50f0_At(kPpE, i1) +
-                                           S00eb50f0_At(rkDir, i2) * S00eb50f0_At(rkPmE, i2);
+                    fLSqr += SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(rkDir, i2);
+                    fTimeSinceScaleStart = SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                           SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(kPpE, i1) +
+                                           SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(rkPmE, i2);
                     fParam = -fTimeSinceScaleStart / fLSqr;
-                    rfSqrDistance += S00eb50f0_At(rkPmE, i0) * S00eb50f0_At(rkPmE, i0) +
-                                     S00eb50f0_At(kPpE, i1) * S00eb50f0_At(kPpE, i1) +
-                                     S00eb50f0_At(rkPmE, i2) * S00eb50f0_At(rkPmE, i2) + fTimeSinceScaleStart * fParam;
+                    rfSqrDistance += SqrDistSegBox_At(rkPmE, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                     SqrDistSegBox_At(kPpE, i1) * SqrDistSegBox_At(kPpE, i1) +
+                                     SqrDistSegBox_At(rkPmE, i2) * SqrDistSegBox_At(rkPmE, i2) + fTimeSinceScaleStart * fParam;
                     rfLParam = fParam;
-                    S00eb50f0_At(rkPnt, i0) = S00eb50f0_Ext(rkBox, i0);
-                    S00eb50f0_At(rkPnt, i1) = -S00eb50f0_Ext(rkBox, i1);
-                    S00eb50f0_At(rkPnt, i2) = S00eb50f0_Ext(rkBox, i2);
+                    SqrDistSegBox_At(rkPnt, i0) = SqrDistSegBox_Ext(rkBox, i0);
+                    SqrDistSegBox_At(rkPnt, i1) = -SqrDistSegBox_Ext(rkBox, i1);
+                    SqrDistSegBox_At(rkPnt, i2) = SqrDistSegBox_Ext(rkBox, i2);
                 }
                 return;
             }
-            fLSqr += S00eb50f0_At(rkDir, i2) * S00eb50f0_At(rkDir, i2);
-            fTimeSinceScaleStart = S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkPmE, i0) +
-                                   S00eb50f0_At(rkDir, i1) * S00eb50f0_At(kPpE, i1) +
-                                   S00eb50f0_At(rkDir, i2) * S00eb50f0_At(kPpE, i2);
+            fLSqr += SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(rkDir, i2);
+            fTimeSinceScaleStart = SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                                   SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(kPpE, i1) +
+                                   SqrDistSegBox_At(rkDir, i2) * SqrDistSegBox_At(kPpE, i2);
             fParam = -fTimeSinceScaleStart / fLSqr;
-            rfSqrDistance += S00eb50f0_At(rkPmE, i0) * S00eb50f0_At(rkPmE, i0) +
-                             S00eb50f0_At(kPpE, i1) * S00eb50f0_At(kPpE, i1) +
-                             S00eb50f0_At(kPpE, i2) * S00eb50f0_At(kPpE, i2) + fTimeSinceScaleStart * fParam;
+            rfSqrDistance += SqrDistSegBox_At(rkPmE, i0) * SqrDistSegBox_At(rkPmE, i0) +
+                             SqrDistSegBox_At(kPpE, i1) * SqrDistSegBox_At(kPpE, i1) +
+                             SqrDistSegBox_At(kPpE, i2) * SqrDistSegBox_At(kPpE, i2) + fTimeSinceScaleStart * fParam;
             rfLParam = fParam;
-            S00eb50f0_At(rkPnt, i0) = S00eb50f0_Ext(rkBox, i0);
-            S00eb50f0_At(rkPnt, i1) = -S00eb50f0_Ext(rkBox, i1);
-            S00eb50f0_At(rkPnt, i2) = -S00eb50f0_Ext(rkBox, i2);
+            SqrDistSegBox_At(rkPnt, i0) = SqrDistSegBox_Ext(rkBox, i0);
+            SqrDistSegBox_At(rkPnt, i1) = -SqrDistSegBox_Ext(rkBox, i1);
+            SqrDistSegBox_At(rkPnt, i2) = -SqrDistSegBox_Ext(rkBox, i2);
         }
     }
 }
@@ -3595,18 +3600,18 @@ static void CaseNoZeros(const OrientedBox& kBox, PointArg pArg, DirArg dArg, flo
         fProdDzPx = rkDir.z * kPmE.x;
         fProdDxPz = rkDir.x * kPmE.z;
         if (fProdDzPx >= fProdDxPz)
-            Face_00eb4590(kBox, MakeSArg1(0), 1, 2, rkPnt, rkDir, kPmE, fLParam, rfSqrDistance);
+            ComputeFaceSquaredDistance(kBox, MakeSArg1(0), 1, 2, rkPnt, rkDir, kPmE, fLParam, rfSqrDistance);
         else
-            Face_00eb4590(kBox, MakeSArg1(2), 0, 1, rkPnt, rkDir, kPmE, fLParam, rfSqrDistance);
+            ComputeFaceSquaredDistance(kBox, MakeSArg1(2), 0, 1, rkPnt, rkDir, kPmE, fLParam, rfSqrDistance);
     }
     else
     {
         fProdDzPy = rkDir.z * kPmE.y;
         fProdDyPz = rkDir.y * kPmE.z;
         if (fProdDzPy >= fProdDyPz)
-            Face_00eb4590(kBox, MakeSArg1(1), 2, 0, rkPnt, rkDir, kPmE, fLParam, rfSqrDistance);
+            ComputeFaceSquaredDistance(kBox, MakeSArg1(1), 2, 0, rkPnt, rkDir, kPmE, fLParam, rfSqrDistance);
         else
-            Face_00eb4590(kBox, MakeSArg1(2), 0, 1, rkPnt, rkDir, kPmE, fLParam, rfSqrDistance);
+            ComputeFaceSquaredDistance(kBox, MakeSArg1(2), 0, 1, rkPnt, rkDir, kPmE, fLParam, rfSqrDistance);
     }
 }
 
@@ -3614,72 +3619,72 @@ static void CaseNoZeros(const OrientedBox& kBox, PointArg pArg, DirArg dArg, flo
 static void Case0(const OrientedBox& kBox, int i0, int i1, int i2, BoxVec3& rkPnt, const BoxVec3& rkDir,
                          float& fLParam, float& rfSqrDistance)
 {
-    float fPmE0 = S00eb50f0_At(rkPnt, i0) - S00eb50f0_Ext(kBox, i0);
-    float fPmE1 = S00eb50f0_At(rkPnt, i1) - S00eb50f0_Ext(kBox, i1);
-    float fProd0 = S00eb50f0_At(rkDir, i1) * fPmE0;
-    float fProd1 = S00eb50f0_At(rkDir, i0) * fPmE1;
+    float fPmE0 = SqrDistSegBox_At(rkPnt, i0) - SqrDistSegBox_Ext(kBox, i0);
+    float fPmE1 = SqrDistSegBox_At(rkPnt, i1) - SqrDistSegBox_Ext(kBox, i1);
+    float fProd0 = SqrDistSegBox_At(rkDir, i1) * fPmE0;
+    float fProd1 = SqrDistSegBox_At(rkDir, i0) * fPmE1;
     float fTimeSinceScaleStart, fInvLSqr, fInv;
 
     if (fProd0 >= fProd1)
     {
-        S00eb50f0_At(rkPnt, i0) = S00eb50f0_Ext(kBox, i0);
-        float fPpE1 = S00eb50f0_At(rkPnt, i1) + S00eb50f0_Ext(kBox, i1);
-        fTimeSinceScaleStart = fProd0 - S00eb50f0_At(rkDir, i0) * fPpE1;
+        SqrDistSegBox_At(rkPnt, i0) = SqrDistSegBox_Ext(kBox, i0);
+        float fPpE1 = SqrDistSegBox_At(rkPnt, i1) + SqrDistSegBox_Ext(kBox, i1);
+        fTimeSinceScaleStart = fProd0 - SqrDistSegBox_At(rkDir, i0) * fPpE1;
         if (fTimeSinceScaleStart >= 0.0f)
         {
-            fInvLSqr = 1.0f / (S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkDir, i0) +
-                               S00eb50f0_At(rkDir, i1) * S00eb50f0_At(rkDir, i1));
+            fInvLSqr = 1.0f / (SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkDir, i0) +
+                               SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(rkDir, i1));
             rfSqrDistance += fTimeSinceScaleStart * fTimeSinceScaleStart * fInvLSqr;
             {
-                S00eb50f0_At(rkPnt, i1) = -S00eb50f0_Ext(kBox, i1);
-                fLParam = -(S00eb50f0_At(rkDir, i0) * fPmE0 + S00eb50f0_At(rkDir, i1) * fPpE1) * fInvLSqr;
+                SqrDistSegBox_At(rkPnt, i1) = -SqrDistSegBox_Ext(kBox, i1);
+                fLParam = -(SqrDistSegBox_At(rkDir, i0) * fPmE0 + SqrDistSegBox_At(rkDir, i1) * fPpE1) * fInvLSqr;
             }
         }
         else
         {
             {
-                fInv = 1.0f / S00eb50f0_At(rkDir, i0);
-                S00eb50f0_At(rkPnt, i1) -= fProd0 * fInv;
+                fInv = 1.0f / SqrDistSegBox_At(rkDir, i0);
+                SqrDistSegBox_At(rkPnt, i1) -= fProd0 * fInv;
                 fLParam = -fPmE0 * fInv;
             }
         }
     }
     else
     {
-        S00eb50f0_At(rkPnt, i1) = S00eb50f0_Ext(kBox, i1);
-        float fPpE0 = S00eb50f0_At(rkPnt, i0) + S00eb50f0_Ext(kBox, i0);
-        fTimeSinceScaleStart = fProd1 - S00eb50f0_At(rkDir, i1) * fPpE0;
+        SqrDistSegBox_At(rkPnt, i1) = SqrDistSegBox_Ext(kBox, i1);
+        float fPpE0 = SqrDistSegBox_At(rkPnt, i0) + SqrDistSegBox_Ext(kBox, i0);
+        fTimeSinceScaleStart = fProd1 - SqrDistSegBox_At(rkDir, i1) * fPpE0;
         if (fTimeSinceScaleStart >= 0.0f)
         {
-            fInvLSqr = 1.0f / (S00eb50f0_At(rkDir, i0) * S00eb50f0_At(rkDir, i0) +
-                               S00eb50f0_At(rkDir, i1) * S00eb50f0_At(rkDir, i1));
+            fInvLSqr = 1.0f / (SqrDistSegBox_At(rkDir, i0) * SqrDistSegBox_At(rkDir, i0) +
+                               SqrDistSegBox_At(rkDir, i1) * SqrDistSegBox_At(rkDir, i1));
             rfSqrDistance += fTimeSinceScaleStart * fTimeSinceScaleStart * fInvLSqr;
             {
-                S00eb50f0_At(rkPnt, i0) = -S00eb50f0_Ext(kBox, i0);
-                fLParam = -(S00eb50f0_At(rkDir, i0) * fPpE0 + S00eb50f0_At(rkDir, i1) * fPmE1) * fInvLSqr;
+                SqrDistSegBox_At(rkPnt, i0) = -SqrDistSegBox_Ext(kBox, i0);
+                fLParam = -(SqrDistSegBox_At(rkDir, i0) * fPpE0 + SqrDistSegBox_At(rkDir, i1) * fPmE1) * fInvLSqr;
             }
         }
         else
         {
             {
-                fInv = 1.0f / S00eb50f0_At(rkDir, i1);
-                S00eb50f0_At(rkPnt, i0) -= fProd1 * fInv;
+                fInv = 1.0f / SqrDistSegBox_At(rkDir, i1);
+                SqrDistSegBox_At(rkPnt, i0) -= fProd1 * fInv;
                 fLParam = -fPmE1 * fInv;
             }
         }
     }
 
-    if (S00eb50f0_At(rkPnt, i2) < -S00eb50f0_Ext(kBox, i2))
+    if (SqrDistSegBox_At(rkPnt, i2) < -SqrDistSegBox_Ext(kBox, i2))
     {
-        fTimeSinceScaleStart = S00eb50f0_At(rkPnt, i2) + S00eb50f0_Ext(kBox, i2);
+        fTimeSinceScaleStart = SqrDistSegBox_At(rkPnt, i2) + SqrDistSegBox_Ext(kBox, i2);
         rfSqrDistance += fTimeSinceScaleStart * fTimeSinceScaleStart;
-        S00eb50f0_At(rkPnt, i2) = -S00eb50f0_Ext(kBox, i2);
+        SqrDistSegBox_At(rkPnt, i2) = -SqrDistSegBox_Ext(kBox, i2);
     }
-    else if (S00eb50f0_At(rkPnt, i2) > S00eb50f0_Ext(kBox, i2))
+    else if (SqrDistSegBox_At(rkPnt, i2) > SqrDistSegBox_Ext(kBox, i2))
     {
-        fTimeSinceScaleStart = S00eb50f0_At(rkPnt, i2) - S00eb50f0_Ext(kBox, i2);
+        fTimeSinceScaleStart = SqrDistSegBox_At(rkPnt, i2) - SqrDistSegBox_Ext(kBox, i2);
         rfSqrDistance += fTimeSinceScaleStart * fTimeSinceScaleStart;
-        S00eb50f0_At(rkPnt, i2) = S00eb50f0_Ext(kBox, i2);
+        SqrDistSegBox_At(rkPnt, i2) = SqrDistSegBox_Ext(kBox, i2);
     }
 }
 
@@ -3689,34 +3694,34 @@ static void Case00(const OrientedBox& kBox, int i0, int i1, int i2, BoxVec3& rkP
 {
     float fTimeSinceScaleStart;
 
-    fLParam = (S00eb50f0_Ext(kBox, i0) - S00eb50f0_At(rkPnt, i0)) / S00eb50f0_At(rkDir, i0);
+    fLParam = (SqrDistSegBox_Ext(kBox, i0) - SqrDistSegBox_At(rkPnt, i0)) / SqrDistSegBox_At(rkDir, i0);
 
-    S00eb50f0_At(rkPnt, i0) = S00eb50f0_Ext(kBox, i0);
+    SqrDistSegBox_At(rkPnt, i0) = SqrDistSegBox_Ext(kBox, i0);
 
-    if (S00eb50f0_At(rkPnt, i1) < -S00eb50f0_Ext(kBox, i1))
+    if (SqrDistSegBox_At(rkPnt, i1) < -SqrDistSegBox_Ext(kBox, i1))
     {
-        fTimeSinceScaleStart = S00eb50f0_At(rkPnt, i1) + S00eb50f0_Ext(kBox, i1);
+        fTimeSinceScaleStart = SqrDistSegBox_At(rkPnt, i1) + SqrDistSegBox_Ext(kBox, i1);
         rfSqrDistance += fTimeSinceScaleStart * fTimeSinceScaleStart;
-        S00eb50f0_At(rkPnt, i1) = -S00eb50f0_Ext(kBox, i1);
+        SqrDistSegBox_At(rkPnt, i1) = -SqrDistSegBox_Ext(kBox, i1);
     }
-    else if (S00eb50f0_At(rkPnt, i1) > S00eb50f0_Ext(kBox, i1))
+    else if (SqrDistSegBox_At(rkPnt, i1) > SqrDistSegBox_Ext(kBox, i1))
     {
-        fTimeSinceScaleStart = S00eb50f0_At(rkPnt, i1) - S00eb50f0_Ext(kBox, i1);
+        fTimeSinceScaleStart = SqrDistSegBox_At(rkPnt, i1) - SqrDistSegBox_Ext(kBox, i1);
         rfSqrDistance += fTimeSinceScaleStart * fTimeSinceScaleStart;
-        S00eb50f0_At(rkPnt, i1) = S00eb50f0_Ext(kBox, i1);
+        SqrDistSegBox_At(rkPnt, i1) = SqrDistSegBox_Ext(kBox, i1);
     }
 
-    if (S00eb50f0_At(rkPnt, i2) < -S00eb50f0_Ext(kBox, i2))
+    if (SqrDistSegBox_At(rkPnt, i2) < -SqrDistSegBox_Ext(kBox, i2))
     {
-        fTimeSinceScaleStart = S00eb50f0_At(rkPnt, i2) + S00eb50f0_Ext(kBox, i2);
+        fTimeSinceScaleStart = SqrDistSegBox_At(rkPnt, i2) + SqrDistSegBox_Ext(kBox, i2);
         rfSqrDistance += fTimeSinceScaleStart * fTimeSinceScaleStart;
-        S00eb50f0_At(rkPnt, i2) = -S00eb50f0_Ext(kBox, i2);
+        SqrDistSegBox_At(rkPnt, i2) = -SqrDistSegBox_Ext(kBox, i2);
     }
-    else if (S00eb50f0_At(rkPnt, i2) > S00eb50f0_Ext(kBox, i2))
+    else if (SqrDistSegBox_At(rkPnt, i2) > SqrDistSegBox_Ext(kBox, i2))
     {
-        fTimeSinceScaleStart = S00eb50f0_At(rkPnt, i2) - S00eb50f0_Ext(kBox, i2);
+        fTimeSinceScaleStart = SqrDistSegBox_At(rkPnt, i2) - SqrDistSegBox_Ext(kBox, i2);
         rfSqrDistance += fTimeSinceScaleStart * fTimeSinceScaleStart;
-        S00eb50f0_At(rkPnt, i2) = S00eb50f0_Ext(kBox, i2);
+        SqrDistSegBox_At(rkPnt, i2) = SqrDistSegBox_Ext(kBox, i2);
     }
 }
 
@@ -3770,29 +3775,29 @@ static void ClampPointToBox(const OrientedBox& rkBox, BoxVec3& rkPnt, float& rfS
 // pdb: NiSqrDistance::Compute | NiDistSegBox.obj | retail, object-file run extension, low
 // pdb params: kPoint, kBox, fBoxParam0, fBoxParam1, fBoxParam2
 // pdb locals: kClosest, fSqrDistance, kDiff, i, fDelta
-float __cdecl NiSqrDistance_Compute_00eb50f0(const S00eb50f0_Seg* apSegment, const OrientedBox* box, float* pfLParam, float* pfBParam0,
+float __cdecl SqrDistSegBox(const SqrDistSegBox_Seg* apSegment, const OrientedBox* box, float* pfLParam, float* pfBParam0,
                            float* pfBParam1, float* pfBParam2)
 {
-    BoxVec3 kDiff = S00eb50f0_Sub(apSegment->origin, box->center);
+    BoxVec3 kDiff = SqrDistSegBox_Sub(apSegment->origin, box->center);
     BoxVec3 kPnt;
-    kPnt.x = S00eb50f0_Dot(box->axis0, kDiff);
-    kPnt.y = S00eb50f0_Dot(box->axis1, kDiff);
-    kPnt.z = S00eb50f0_Dot(kDiff, box->axis2);
+    kPnt.x = SqrDistSegBox_Dot(box->axis0, kDiff);
+    kPnt.y = SqrDistSegBox_Dot(box->axis1, kDiff);
+    kPnt.z = SqrDistSegBox_Dot(kDiff, box->axis2);
     bool bReflect[3];
     int i;
     float fSqrDistance;
     {
         BoxVec3 kWorldPosition;
-        kWorldPosition.x = S00eb50f0_Dot(box->axis0, apSegment->dir);
-        kWorldPosition.y = S00eb50f0_Dot(box->axis1, apSegment->dir);
-        kWorldPosition.z = S00eb50f0_Dot(box->axis2, apSegment->dir);
+        kWorldPosition.x = SqrDistSegBox_Dot(box->axis0, apSegment->dir);
+        kWorldPosition.y = SqrDistSegBox_Dot(box->axis1, apSegment->dir);
+        kWorldPosition.z = SqrDistSegBox_Dot(box->axis2, apSegment->dir);
 
         for (i = 0; i < 3; i++)
         {
-            if (S00eb50f0_At(kWorldPosition, i) < 0.0f)
+            if (SqrDistSegBox_At(kWorldPosition, i) < 0.0f)
             {
-                S00eb50f0_At(kPnt, i) = -S00eb50f0_At(kPnt, i);
-                S00eb50f0_At(kWorldPosition, i) = -S00eb50f0_At(kWorldPosition, i);
+                SqrDistSegBox_At(kPnt, i) = -SqrDistSegBox_At(kPnt, i);
+                SqrDistSegBox_At(kWorldPosition, i) = -SqrDistSegBox_At(kWorldPosition, i);
                 bReflect[i] = true;
             }
             else
@@ -3844,14 +3849,14 @@ float __cdecl NiSqrDistance_Compute_00eb50f0(const S00eb50f0_Seg* apSegment, con
         }
     }
 
-    if (*pfLParam >= DAT_01012060)
+    if (*pfLParam >= _gModifierZero_01012060)
     {
         if (*pfLParam <= 1.0f)
         {
             for (i = 0; i < 3; i++)
             {
                 if (bReflect[i])
-                    S00eb50f0_At(kPnt, i) = -S00eb50f0_At(kPnt, i);
+                    SqrDistSegBox_At(kPnt, i) = -SqrDistSegBox_At(kPnt, i);
             }
             *pfBParam0 = kPnt.x;
             *pfBParam1 = kPnt.y;
@@ -3903,12 +3908,12 @@ class PortBox
 
 // For axis order i0,i1,i2, moves origin to a box point and updates lineParam and sqrDistance from direction, PmE and the box extents.
 // @fnv 0x00eb4590
-// src: GAMEBRYO_LIB 0x00eb4590
+// src: GUESS 0x00eb4590 (confidence: high)
 // pdb: Face | NiDistSegBox.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiSqrDistance::Compute
 // pdb params: kBox, i0, i1, i2, rkPnt, rkDir, rkPmE, fLParam, rfSqrDistance
 // pdb locals: fT, fParam, fDelta, fTmp, kPpE, fInv, fLSqr
-static __declspec(noinline) void Face_00eb4590(const PortBox& box, int aiAxis0, int aiAxis1, int aiAxis2,
+static __declspec(noinline) void ComputeFaceSquaredDistance(const PortBox& box, int aiAxis0, int aiAxis1, int aiAxis2,
                                               PortPoint& origin, const PortPoint& direction, const PortPoint& PmE,
                                               float& lineParam, float& sqrDistance)
 {
@@ -4087,11 +4092,11 @@ extern "C" __declspec(noinline) void face_public_entry(const PortBox* box, int a
                                                        PortPoint* origin, const PortPoint* direction,
                                                        const PortPoint* difference, float* line, float* distance)
 {
-    Face_00eb4590(*box, axis0, axis1, axis2, *origin, *(const PortPoint*)direction, *difference, *line, *distance);
+    ComputeFaceSquaredDistance(*box, axis0, axis1, axis2, *origin, *(const PortPoint*)direction, *difference, *line, *distance);
 }
 
-namespace fltmax_eb3750 {
-static float DAT_010f1ad0 = 3.402823466e+38f;
+namespace ConstructCapsuleTriIntersector_fltmax {
+static float kfCapsuleTriMaxFloat = 3.402823466e+38f;
 }
 
 struct FloatVec3Local
@@ -4122,7 +4127,7 @@ class SpawnedBase
 };
 
 // pdb: class NiCapsuleTriIntersector, size 0x6c, bases: NiIntersector, 5 members
-class NiCapsuleTriIntersector : public SpawnedBase // src: EXE 0x010f1ad8 (vtable; old: FUN_00eb3750)
+class NiCapsuleTriIntersector : public SpawnedBase // src: EXE 0x010f1ad8 (vtable; old: ConstructCapsuleTriIntersector)
 {
   public:
     float* m_kCapsule; // src: XBOX_RETAIL_PDB +0x38 (old: m_38)
@@ -4138,6 +4143,7 @@ class NiCapsuleTriIntersector : public SpawnedBase // src: EXE 0x010f1ad8 (vtabl
 
 // Stores a1 and *a2, stores a3-a2 and a4-a2, sets m_60 to 1/(a1[14]*a1[14]) and sets m_64 and m_68 to the float max constant.
 // @fnv 0x00eb3750
+// src: GUESS 0x00eb3750 (confidence: high)
 // pdb: NiTrigon::GetPoint | NiTrigon.obj | debug, object-file run extension, low
 // pdb params: fS0, fS1
 NiCapsuleTriIntersector::NiCapsuleTriIntersector(float* apFloats, FloatVec3Local* apVecA, FloatVec3Local* apVecB, FloatVec3Local* apVecC,
@@ -4161,19 +4167,19 @@ NiCapsuleTriIntersector::NiCapsuleTriIntersector(float* apFloats, FloatVec3Local
         m_54 = d;
     }
     m_fInvRadiusSqr = 1.0f / (apFloats[14] * apFloats[14]);
-    m_fParameter1 = m_fParameter0 = fltmax_eb3750::DAT_010f1ad0;
+    m_fParameter1 = m_fParameter0 = ConstructCapsuleTriIntersector_fltmax::kfCapsuleTriMaxFloat;
 }
 
-extern NiPoint3 DAT_011a9490;
-extern NiPoint3 DAT_011f426c;
-extern NiPoint3 DAT_011a946c;
-extern NiPoint3 DAT_011a9478;
-extern NiPoint3 DAT_011a9484;
+extern NiPoint3 g_fBlurDefaultX;
+extern NiPoint3 ZERO_011f426c;
+extern NiPoint3 g_kOBUnitX_011a946c;
+extern NiPoint3 xg_11a9478_011a9478;
+extern NiPoint3 xkUp_011a9484;
 
 class Helper
 {
   public:
-    NiBoundingVolume* __thiscall FUN_00ea0820(const NiPoint3& akExtents, const NiPoint3& akCenter,
+    NiBoundingVolume* __thiscall ConstructBoxBV_Class(const NiPoint3& akExtents, const NiPoint3& akCenter,
                                               const NiPoint3& akAxis0, const NiPoint3& akAxis1,
                                               const NiPoint3& akAxis2);
 };
@@ -4183,7 +4189,7 @@ struct MemoryManagerAllocHelper
     void* Allocate(unsigned int auiSize);
 };
 
-// Allocates 0x40 bytes, builds a NiBoundingVolume via FUN_00ea0820 from five global NiPoint3 values, calls LoadBinary(apStream) and returns it.
+// Allocates 0x40 bytes, builds a NiBoundingVolume via ConstructBoxBV_Class from five global NiPoint3 values, calls LoadBinary(apStream) and returns it.
 // @fnv 0x00ea7490
 // src: COMMUNITY 0x00ea7490
 // pdb: NiBoxBV::Clone | NiBoxBV.obj | debug, object-file run extension, low
@@ -4192,7 +4198,7 @@ NiBoundingVolume* __cdecl NiRegisterBVStream(void* apStream)
 {
     Helper* pkHelper = (Helper*)((MemoryManagerAllocHelper*)&_g_memoryManager)->Allocate(0x40);
     NiBoundingVolume* pkVolume =
-        pkHelper ? pkHelper->FUN_00ea0820(DAT_011a9490, DAT_011f426c, DAT_011a946c, DAT_011a9478, DAT_011a9484) : 0;
+        pkHelper ? pkHelper->ConstructBoxBV_Class(g_fBlurDefaultX, ZERO_011f426c, g_kOBUnitX_011a946c, xg_11a9478_011a9478, xkUp_011a9484) : 0;
     pkVolume->LoadBinary(*static_cast<NiStream*>(apStream));
     return pkVolume;
 }

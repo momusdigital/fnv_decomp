@@ -63,7 +63,7 @@ class MobileObject;
 class PathfindQueueStorage_processlists
 {
 public:
-    void ProcessArray_RemoveActor_0096aaf0(MobileObject* apActor, int aWhichList);
+    void RemoveActor(MobileObject* apActor, int aWhichList);
 };
 #include "../../../include/PerkEntryConditionSet.h"
 #include "../../../include/PlacedObjectInfo.h"
@@ -146,7 +146,7 @@ struct ProcessListsCombatMethods : CombatController
 // Extra declarations needed by this unit; the shared classes remain authoritative.
 struct ProcessListsLowProcessAccess : LowProcess
 {
-    float FUN_007df1f0();
+    float GetDuration_007df1f0();
 };
 struct ProcessListsMiddleHighProcessAccess : MiddleHighProcess
 {
@@ -185,6 +185,7 @@ extern PlayerCharacter* pPlayer;
 
 // Returns the extra data of the given type from the reference's extra data list.
 // @fnv 0x00527080
+// src: XBOX_DEBUG_PDB 0x00527080
 // pdb: TESObjectREFR::GetExtraData | BGSLoadedReferenceCollection.obj | debug, upstream name already matches, high
 // pdb params: aType
 BSExtraData* TESObjectREFR::GetExtraData(unsigned char aType) const
@@ -193,6 +194,7 @@ BSExtraData* TESObjectREFR::GetExtraData(unsigned char aType) const
 }
 
 // @fnv 0x00975300
+// src: XBOX_DEBUG_PDB 0x00975300
 // pdb: BGSProjectile::GetHasExplosionAltTrigger | CombatThreatMap.obj | debug, upstream name already matches, high
 bool BGSProjectile::GetHasExplosionAltTrigger() const
 {
@@ -228,6 +230,7 @@ void ProcessLists::RemoveActorFromAliveList(Actor* actor)
 
 // Clears the alive actor list, then adds every non-dead Actor from the high-priority process array to it.
 // @fnv 0x0096e310
+// src: XBOX_DEBUG_PDB 0x0096e310
 // pdb: ProcessLists::CalculateAliveActorList | ProcessLists.obj | debug, upstream name already matches, high
 // pdb locals: parray, i, pmob, pactor
 void ProcessLists::CalculateAliveActorList()
@@ -249,6 +252,7 @@ void ProcessLists::CalculateAliveActorList()
 
 // Iterates the high-priority process list, and for each entry that is an actor with a non-null field, calls Update(0.0f).
 // @fnv 0x0096c7c0
+// src: XBOX_RETAIL_PDB 0x0096c7c0
 // pdb: ProcessLists::RunActorUpdates | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: i, pMobile, pmob
 void ProcessLists::RunActorUpdates()
@@ -268,6 +272,7 @@ void ProcessLists::RunActorUpdates()
 
 // Scans the high-process list for a talking activator whose temp ref is the given actor and returns true if one is found.
 // @fnv 0x00973d50
+// src: XBOX_RETAIL_PDB 0x00973d50
 // pdb: ProcessLists::IsActorTalkingThroughActivator | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apAct
 // pdb locals: pMob, i, pactor, pmobil
@@ -289,6 +294,7 @@ bool ProcessLists::IsActorTalkingThroughActivator(Actor* apAct)
 }
 
 // @fnv 0x0096e870
+// src: XBOX_DEBUG_PDB 0x0096e870
 // pdb: ProcessLists::AddActorToTempChangeList | ProcessLists.obj | debug, call graph, high
 // pdb params: apActor
 // pdb locals: enewLevel, eoldLevel
@@ -348,6 +354,7 @@ void ProcessLists::UpdateMagicTempEffects(float timeDelta)
 }
 
 // @fnv 0x0096e9b0
+// src: XBOX_RETAIL_PDB 0x0096e9b0
 // pdb: ProcessLists::UpdateFollowerTempList | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: apList, pHead, pLeader, pref, ppack
 void ProcessLists::UpdateFollowerTempList()
@@ -377,6 +384,7 @@ void ProcessLists::UpdateFollowerTempList()
 }
 
 // @fnv 0x00974420
+// src: XBOX_RETAIL_PDB 0x00974420
 // pdb: ProcessLists::UpdateTempEffects | ProcessLists.obj | retail, call graph, high
 // pdb params: afDeltaTime
 // pdb locals: i, pmob, pprocess, pelist, bfirst, peffect
@@ -437,6 +445,7 @@ void ProcessLists::UpdateInterfaceTempEffects(float afDeltaTime)
 }
 
 // @fnv 0x00972bb0
+// src: XBOX_RETAIL_PDB 0x00972bb0
 // pdb: ProcessLists::AnimateDeadActors | ProcessLists.obj | retail, call graph (shared callers), high
 // pdb locals: pmob, i, pactor
 void ProcessLists::UpdateHighProcess()
@@ -481,7 +490,7 @@ bool Actor::QUpdateLighting()
 bool* Setting::Bool()
 {
     SETTING_VALUE* value =
-        this ? &this->uValue : (((SETTING_VALUE*)&DAT_01202800)->b = false, (SETTING_VALUE*)&DAT_01202800);
+        this ? &this->uValue : (((SETTING_VALUE*)&g_bAD6F40DefaultEnabled)->b = false, (SETTING_VALUE*)&g_bAD6F40DefaultEnabled);
     return reinterpret_cast<bool*>(value);
 }
 
@@ -491,8 +500,8 @@ bool* Setting::Bool()
 // pdb params: apActor
 void ProcessLists::RemoveActorFromTempChangeList(MobileObject* apActor)
 {
-    if (apActor == DAT_011e0e38)
-        DAT_011e0e38 = 0;
+    if (apActor == g_ref_011e0e38)
+        g_ref_011e0e38 = 0;
     m_kObjectReferenceList.Remove(apActor);
     if (apActor)
         apActor->bInTempChangeList = false;
@@ -500,6 +509,7 @@ void ProcessLists::RemoveActorFromTempChangeList(MobileObject* apActor)
 
 #pragma optimize("gty", on)
 // @fnv 0x00c68f00
+// src: XBOX_DEBUG_PDB 0x00c68f00
 // pdb: bhkWorld::StopBatchingRemovals | bhkWorld.obj | debug, call graph, medium
 // pdb params: abAllowPartial
 void bhkWorld::SetWorldActive(bool arg)
@@ -524,20 +534,22 @@ void bhkWorld::SetWorldActive(bool arg)
 }
 #pragma optimize("", off)
 
-// Stores time in DAT_011e0e2c, resetting it to 0.0f if it exceeds DAT_0108c160 or is NaN/non-finite.
+// Stores time in g_fProcessListsAdvanceTime, resetting it to 0.0f if it exceeds kDouble_100000 or is NaN/non-finite.
 // @fnv 0x0096d4b0
+// src: XBOX_RETAIL_PDB 0x0096d4b0
 // pdb: ProcessLists::SetSystemTimeClock | ProcessLists.obj | retail, call graph (shared callers), high
 // pdb params: afvalue
 void ProcessLists::AdvanceProcessLists(float afvalue)
 {
-    DAT_011e0e2c = afvalue;
-    if (DAT_011e0e2c > DAT_0108c160)
-        DAT_011e0e2c = 0.0f;
-    if (FNV_IsNaN(DAT_011e0e2c) || !FNV_Finite(DAT_011e0e2c))
-        DAT_011e0e2c = 0.0f;
+    g_fProcessListsAdvanceTime = afvalue;
+    if (g_fProcessListsAdvanceTime > kDouble_100000)
+        g_fProcessListsAdvanceTime = 0.0f;
+    if (FNV_IsNaN(g_fProcessListsAdvanceTime) || !FNV_Finite(g_fProcessListsAdvanceTime))
+        g_fProcessListsAdvanceTime = 0.0f;
 }
 
 // @fnv 0x00975af0
+// src: XBOX_RETAIL_PDB 0x00975af0
 // pdb: ProcessLists::InitLoadGame | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: i, plist, pcrime
@@ -581,6 +593,7 @@ bool ProcessLists::CanAddActorToList(Actor* actor, int count)
 }
 
 // @fnv 0x00975c50
+// src: XBOX_RETAIL_PDB 0x00975c50
 // pdb: ProcessLists::Revert | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: i, pGlobalCrimeList, pcrime
@@ -603,7 +616,7 @@ void ProcessLists::Revert(BGSLoadGameBuffer* apLoadGameBuffer)
     BGSDecalManager_RemoveAllDecals();
 }
 
-// Scans the temp-effect list for a MagicShaderHitEffect matching target with the lowest FUN_00621b00 value and no IsUnk28Set, returning it.
+// Scans the temp-effect list for a MagicShaderHitEffect matching target with the lowest ActorPackage_GetPackageStartTime value and no IsUnk28Set, returning it.
 // @fnv 0x00974cb0
 // pdb: ProcessLists::FindActiveShaderHitEffect | ProcessLists.obj | retail, object-file run extension, low
 // pdb params: apEffectTarget
@@ -620,7 +633,7 @@ MagicShaderHitEffect* ProcessLists::FindMagicShaderHitEffect(TESObjectREFR* targ
         {
             BSTempEffect* effect = current->GetItem();
             if (effect &&
-                NiObject_IsKindOf(reinterpret_cast<const NiRTTI*>(&g_011dc804), reinterpret_cast<NiAVObject*>(effect)))
+                NiObject_IsKindOf(reinterpret_cast<const NiRTTI*>(&MagicShaderHitEffect_ms_RTTI), reinterpret_cast<NiAVObject*>(effect)))
             {
                 MagicShaderHitEffect* shader = reinterpret_cast<MagicShaderHitEffect*>(effect);
                 if (reinterpret_cast<BGSTerrainManager*>(shader)->GetMinLevel() ==
@@ -638,28 +651,28 @@ MagicShaderHitEffect* ProcessLists::FindMagicShaderHitEffect(TESObjectREFR* targ
     return result;
 }
 
-struct FUN_00632d20_shell : public Crime
+struct RadioEntry_Data_SetLastSignalStrength_Class : public Crime
 {
     void RadioEntry_Data_SetLastSignalStrength(bool);
 };
 
 // @fnv 0x00632d20
 // src: COMMUNITY 0x00632d20
-void FUN_00632d20_shell::RadioEntry_Data_SetLastSignalStrength(bool abflag)
+void RadioEntry_Data_SetLastSignalStrength_Class::RadioEntry_Data_SetLastSignalStrength(bool abflag)
 {
     *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x10) = abflag;
 }
 
-struct FUN_0096bbc0_list
+struct ProcessLists_list
 {
     virtual void v0(MobileObject*);
     int GetFirst();
 };
-struct FUN_0096bbc0_cls
+struct ProcessLists_View
 {
     char pad[4];
     MobileObjectProcessArray pa;
-    void ProcessLists_IterateMobs(FUN_0096bbc0_list* arIterOp);
+    void ProcessLists_IterateMobs(ProcessLists_list* arIterOp);
 };
 // Iterates the process list for the given process type, calling l->v0 on each loaded MobileObject.
 // @fnv 0x0096bbc0
@@ -667,7 +680,7 @@ struct FUN_0096bbc0_cls
 // pdb: ProcessLists::IterateMobs | ProcessLists.obj | retail, call graph, high
 // pdb params: arIterOp
 // pdb locals: iendIndex, I, pmob
-void FUN_0096bbc0_cls::ProcessLists_IterateMobs(FUN_0096bbc0_list* arIterOp)
+void ProcessLists_View::ProcessLists_IterateMobs(ProcessLists_list* arIterOp)
 {
     unsigned int end = pa.GetTail((PROCESS_TYPE)arIterOp->GetFirst());
     for (unsigned int i = pa.GetHead((PROCESS_TYPE)arIterOp->GetFirst()); i < end; i++)
@@ -680,7 +693,7 @@ void FUN_0096bbc0_cls::ProcessLists_IterateMobs(FUN_0096bbc0_list* arIterOp)
 
 // Updates the player's current AI process, then calls ProcessDetectionStateLists on each actor's AI process in the high-process list.
 // @fnv 0x0096c710
-// src: XBOX_PDB 0x0096c710
+// src: XBOX_RETAIL_PDB 0x0096c710
 // pdb: ProcessLists::ReconcileDetectionDataForActor | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: i, pmob
 void __fastcall ProcessLists_ReconcileDetectionDataForActor(ProcessLists* pProcessLists)
@@ -702,18 +715,18 @@ void __fastcall ProcessLists_ReconcileDetectionDataForActor(ProcessLists* pProce
     }
 }
 
-struct FUN_0096cfa0_cls
+struct SkipHighListFadeIn_Class
 {
     char pad[4];
     MobileObjectProcessArray pa;
     void ProcessLists_SkipHighListFadeIn();
 };
-// Iterates the collection up to its tail count, and for each valid MobileObject whose virtual check passes, calls FUN_008ff030 on its current AI process.
+// Iterates the collection up to its tail count, and for each valid MobileObject whose virtual check passes, calls SkipFadeIn on its current AI process.
 // @fnv 0x0096cfa0
-// src: COMMUNITY 0x0096cfa0
+// src: XBOX_RETAIL_PDB 0x0096cfa0
 // pdb: ProcessLists::SkipHighListFadeIn | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: pmob, i
-void FUN_0096cfa0_cls::ProcessLists_SkipHighListFadeIn()
+void SkipHighListFadeIn_Class::ProcessLists_SkipHighListFadeIn()
 {
     MobileObject* pmob = 0;
     for (unsigned int i = 0; i < pa.GetTail((PROCESS_TYPE)0); i++)
@@ -724,32 +737,32 @@ void FUN_0096cfa0_cls::ProcessLists_SkipHighListFadeIn()
     }
 }
 
-struct FUN_0096d490_shell : public ProcessLists
+struct ProcessLists_GetSystemTimeClock_Class : public ProcessLists
 {
     float ProcessLists_GetSystemTimeClock();
 };
 
 // @fnv 0x0096d490
 // src: XBOX_PDB 0x0096d490
-float FUN_0096d490_shell::ProcessLists_GetSystemTimeClock()
+float ProcessLists_GetSystemTimeClock_Class::ProcessLists_GetSystemTimeClock()
 {
-    return DAT_011e0e2c;
+    return g_fProcessListsAdvanceTime;
 }
 
-struct FUN_0096e570_shell : public ProcessLists
+struct SortActorsCloseToPlayer_Class : public ProcessLists
 {
     void ProcessLists_SortActorsCloseToPlayer();
 };
 
-extern Setting g_011cde2c;
+extern Setting iAINumberActorsComplexScene;
 int __cdecl ProcessLists_DistanceListCompareFn(Actor*, Actor*);
 
-// Locks the list, shell-sorts the Actor pointers at offset 0x88 by FUN_00970ee0, then clears and shrinks the count at 0x150 down to *g_011cde2c.Int().
+// Locks the list, shell-sorts the Actor pointers at offset 0x88 by DistanceListCompareFn, then clears and shrinks the count at 0x150 down to *iAINumberActorsComplexScene.Int().
 // @fnv 0x0096e570
-// src: XBOX_PDB 0x0096e570
+// src: XBOX_RETAIL_PDB 0x0096e570
 // pdb: ProcessLists::SortActorsCloseToPlayer | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: igap, iright, ileft, i, j, pswap
-void FUN_0096e570_shell::ProcessLists_SortActorsCloseToPlayer()
+void SortActorsCloseToPlayer_Class::ProcessLists_SortActorsCloseToPlayer()
 {
     m_kActorListLock.Lock(0);
 
@@ -776,7 +789,7 @@ void FUN_0096e570_shell::ProcessLists_SortActorsCloseToPlayer()
         }
     }
 
-    while (m_iActorCount > *g_011cde2c.Int())
+    while (m_iActorCount > *iAINumberActorsComplexScene.Int())
     {
         m_apActorCache[m_iActorCount - 1] = 0;
         m_iActorCount = m_iActorCount - 1;
@@ -785,7 +798,7 @@ void FUN_0096e570_shell::ProcessLists_SortActorsCloseToPlayer()
     m_kActorListLock.BSSpinLock_Unlock();
 }
 
-struct FUN_0096e6f0_shell : public ProcessLists
+struct ProcessArray_View : public ProcessLists
 {
     void RemoveActor(Actor*);
 };
@@ -793,11 +806,12 @@ struct FUN_0096e6f0_shell : public ProcessLists
 void __cdecl BSmemmove(void*, unsigned int, const void*, unsigned int);
 
 // @fnv 0x0096e6f0
+// src: XBOX_RETAIL_PDB 0x0096e6f0
 // pdb: ProcessArray::RemoveActor | ProcessArray.obj | retail, upstream name already matches, medium
 // pdb note: debug build links it to ProcessLists::RemoveActorCloseToPlayer
 // pdb params: auiIndex
 // pdb locals: ProcessLevel
-void FUN_0096e6f0_shell::RemoveActor(Actor* pactor)
+void ProcessArray_View::RemoveActor(Actor* pactor)
 {
     m_kActorListLock.Lock(0);
     for (int icurActor = 0; icurActor < m_iActorCount; ++icurActor)
@@ -817,7 +831,7 @@ void FUN_0096e6f0_shell::RemoveActor(Actor* pactor)
     m_kActorListLock.BSSpinLock_Unlock();
 }
 
-extern double DAT_0102c188;
+extern double kDouble_350;
 
 struct ProcessListsPlayerDialogueAccess : PlayerCharacter
 {
@@ -827,17 +841,17 @@ struct BGSMessageInitAccess
 {
     unsigned int GetIconFormID();
 };
-struct FUN_00973de0_cls
+struct MoveFollowersOnToPlayer_Class
 {
     char pad[4];
     MobileObjectProcessArray pa;
     void ProcessLists_MoveFollowersOnToPlayer();
 };
 // @fnv 0x00973de0
-// src: COMMUNITY 0x00973de0
+// src: XBOX_RETAIL_PDB 0x00973de0
 // pdb: ProcessLists::MoveFollowersOnToPlayer | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: pMob, i, pactor
-void FUN_00973de0_cls::ProcessLists_MoveFollowersOnToPlayer()
+void MoveFollowersOnToPlayer_Class::ProcessLists_MoveFollowersOnToPlayer()
 {
     MobileObject* pmob = 0;
     for (unsigned int i = 0; i < ((BGSMessageInitAccess*)&pa)->GetIconFormID(); i++)
@@ -849,11 +863,11 @@ void FUN_00973de0_cls::ProcessLists_MoveFollowersOnToPlayer()
         if (a && !a->HasHealth(false))
         {
             if ((((ProcessListsPlayerDialogueAccess*)pPlayer)->CanAddressActor(a) &&
-                 ((ProcessListsPlayerDialogueAccess*)pPlayer)->GetDistanceToReference(a, false, false) > DAT_0102c188) ||
+                 ((ProcessListsPlayerDialogueAccess*)pPlayer)->GetDistanceToReference(a, false, false) > kDouble_350) ||
                 a->IsPlayerTeammate())
             {
                 a->SetSpeakingState(false);
-                a->Actor_MoveActorAndFollowers_008ad910(pPlayer, false, false);
+                a->MoveActorAndFollowers_008ad910(pPlayer, false, false);
             }
         }
     }
@@ -861,9 +875,9 @@ void FUN_00973de0_cls::ProcessLists_MoveFollowersOnToPlayer()
 
 struct TESFormList
 {
-    bool _ref_008256d0();
-    MobileObject** _ref_006815c0();
-    void _ref_00905330(MobileObject**);
+    bool IsEmpty_008256d0();
+    MobileObject** GetItem_ref_006815c0();
+    void BSSimpleList_VATS_COMMAND_ref(MobileObject**);
     TESFormList* GetFirst();
 };
 // 009bec50 tests projectile flag 0x80 and calls Projectile slot 0x2f8 (staging/blk_009a0000_od.cpp).
@@ -871,21 +885,21 @@ struct ProjectileRemovalMethods : Projectile
 {
     bool Projectile_PostProcess(float);
 };
-// Walks the list at self+0x70 and removes entries whose Projectile returns true from FUN_009bec50(0.0f).
+// Walks the list at self+0x70 and removes entries whose Projectile returns true from PostProcess(0.0f).
 // @fnv 0x00975080
-// src: COMMUNITY 0x00975080
+// src: XBOX_RETAIL_PDB 0x00975080
 // pdb: ProcessLists::PostProcessProjectiles | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: plast, pcurrent, pprojectile, pmob, bremove
 void __fastcall ProcessLists_PostProcessProjectiles(char* self)
 {
-    if (!((TESFormList*)(self + 0x70))->_ref_008256d0())
+    if (!((TESFormList*)(self + 0x70))->IsEmpty_008256d0())
     {
         TESFormList* prev = (TESFormList*)(self + 0x70);
         TESFormList* cur = prev;
         bool b;
-        while (cur && !cur->_ref_008256d0())
+        while (cur && !cur->IsEmpty_008256d0())
         {
-            MobileObject* ref = *cur->_ref_006815c0();
+            MobileObject* ref = *cur->GetItem_ref_006815c0();
             b = false;
             {
                 Projectile* pProjectile = dynamic_cast<Projectile*>(ref);
@@ -896,7 +910,7 @@ void __fastcall ProcessLists_PostProcessProjectiles(char* self)
             }
             if (b)
             {
-                ((TESFormList*)(self + 0x70))->_ref_00905330(&ref);
+                ((TESFormList*)(self + 0x70))->BSSimpleList_VATS_COMMAND_ref(&ref);
                 if (cur != prev)
                     cur = prev->GetFirst();
             }
@@ -909,16 +923,17 @@ void __fastcall ProcessLists_PostProcessProjectiles(char* self)
     }
 }
 
-struct FUN_00975f90_cls
+struct HandleInvalidPositions_Class
 {
     char pad[4];
     MobileObjectProcessArray pa;
     void ClearMobileObjectData();
 };
 // @fnv 0x00975f90
+// src: XBOX_RETAIL_PDB 0x00975f90
 // pdb: ProcessLists::HandleInvalidPositions | ProcessLists.obj | retail, call graph, high
 // pdb locals: pMob, i, pactor
-void FUN_00975f90_cls::ClearMobileObjectData()
+void HandleInvalidPositions_Class::ClearMobileObjectData()
 {
     MobileObject* pmob = 0;
     for (unsigned int i = 0; i < pa.GetTail((PROCESS_TYPE)0); i++)
@@ -982,28 +997,28 @@ struct MuzzleFlash
 typedef char _sizecheck_MuzzleFlash[sizeof(MuzzleFlash) == 32 ? 1 : -1];
 #endif
 #line 982
-struct FUN_00978890_shell : public ProcessLists
+struct UpdateMuzzleFlashes_Class_00978890 : public ProcessLists
 {
     void UpdateMuzzleFlashes(float);
 };
 
-struct FUN_00978890_m
+struct MuzzleFlash_m
 {
     unsigned char GetKey();
     unsigned int GetMinLevel();
     void MuzzleFlash_Update(float, unsigned int);
 };
-struct FUN_00978890_list
+struct BSSimpleList_VATS_COMMAND_list
 {
-    bool _ref_008256d0();
-    MuzzleFlash** _ref_006815c0();
-    FUN_00978890_list* GetFirst();
-    void _ref_00905330(MuzzleFlash**);
+    bool IsEmpty_008256d0();
+    MuzzleFlash** GetItem_ref_006815c0();
+    BSSimpleList_VATS_COMMAND_list* GetFirst();
+    void BSSimpleList_VATS_COMMAND_ref(MuzzleFlash**);
 };
-struct FUN_00978890_cls
+struct UpdateMuzzleFlashes_Class
 {
     char pad[0x68];
-    FUN_00978890_list list;
+    BSSimpleList_VATS_COMMAND_list list;
     void UpdateMuzzleFlashes(float dt);
 };
 // Iterates the muzzle flash list, updates each flash with dt and its min level, and removes flashes whose key is zero.
@@ -1011,25 +1026,25 @@ struct FUN_00978890_cls
 // pdb: ProcessLists::UpdateReferenceMuzzleFlashes | ProcessLists.obj | retail, object-file run extension, low
 // pdb params: afDeltaTime
 // pdb locals: plist, bfirst, pflash, bremove
-void FUN_00978890_cls::UpdateMuzzleFlashes(float dt)
+void UpdateMuzzleFlashes_Class::UpdateMuzzleFlashes(float dt)
 {
-    if (!list._ref_008256d0())
+    if (!list.IsEmpty_008256d0())
     {
-        FUN_00978890_list* pCurrentElementNext = &list;
+        BSSimpleList_VATS_COMMAND_list* pCurrentElementNext = &list;
         bool bfirst = true;
         while (pCurrentElementNext)
         {
-            MuzzleFlash* pflash = *pCurrentElementNext->_ref_006815c0();
+            MuzzleFlash* pflash = *pCurrentElementNext->GetItem_ref_006815c0();
             if (!bfirst)
                 pCurrentElementNext = pCurrentElementNext->GetFirst();
             bool bremove = pflash != 0;
             if (pflash)
             {
-                bremove = !((FUN_00978890_m*)pflash)->GetKey();
-                ((FUN_00978890_m*)pflash)->MuzzleFlash_Update(dt, ((FUN_00978890_m*)pflash)->GetMinLevel());
+                bremove = !((MuzzleFlash_m*)pflash)->GetKey();
+                ((MuzzleFlash_m*)pflash)->MuzzleFlash_Update(dt, ((MuzzleFlash_m*)pflash)->GetMinLevel());
                 if (bremove)
                 {
-                    list._ref_00905330(&pflash);
+                    list.BSSimpleList_VATS_COMMAND_ref(&pflash);
                     MuzzleFlash* t1 = pflash;
                     MuzzleFlash* t2 = t1;
                     t2 ? t2->__vecDelDtor(1) : 0;
@@ -1044,20 +1059,20 @@ void FUN_00978890_cls::UpdateMuzzleFlashes(float dt)
     }
 }
 
-extern int DAT_0108c23c;
+extern int BSSimpleArray_PAVAnimation_vtable;
 class NavMeshInfo;
 
 // @fnv 0x00978e70
 // src: XBOX_PDB 0x00978e70
 void* __fastcall BSSimpleArray_Animation_1024_BSSimpleArray_Animation_1024(void* pThis)
 {
-    *reinterpret_cast<int**>(pThis) = &DAT_0108c23c;
+    *reinterpret_cast<int**>(pThis) = &BSSimpleArray_PAVAnimation_vtable;
     reinterpret_cast<BSSimpleArray<NavMeshInfo*, 1024>*>(pThis)->BSSimpleArray_float_1024_InitialSetup(0, false);
     return pThis;
 }
 
 typedef char _sizecheck__LARGE_INTEGER[sizeof(_LARGE_INTEGER) == 8 ? 1 : -1];
-struct FUN_0096b050_shell : public ProcessLists
+struct UpdateLowList_Class : public ProcessLists
 {
     void UpdateLowProcesses(float, bool);
 };
@@ -1230,21 +1245,22 @@ class Calendar
 __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* apCount);
 bool __fastcall MobileObject_GetRunsInLow(MobileObject* apObject);
 int __fastcall GameSettingCollection_File(void* apActor);
-bool __cdecl FUN_005ac740();
+bool __cdecl IsConsolePlatform_Class();
 
 extern Calendar g_calendar;
-extern SettingT_GameSettingCollection_ g_011e0e64;
-extern __int64 DAT_011e0e20;
-extern unsigned int DAT_011e0e30;
-extern bool DAT_011e0e34;
-extern RecursiveSpinLock DAT_011f11a0;
+extern SettingT_GameSettingCollection_ iLowProcessingMilliseconds;
+extern __int64 g_i64PerformanceFrequency;
+extern unsigned int g_uiLowProcessUpdateIndex;
+extern bool g_bClearingCellsForTransition;
+extern RecursiveSpinLock resetLock_011f11a0;
 extern const double _gModifierZero;
 
 // @fnv 0x0096b050
+// src: XBOX_RETAIL_PDB 0x0096b050
 // pdb: ProcessLists::UpdateLowList | ProcessLists.obj | retail, call graph, high
 // pdb params: afDelta, abSleeping
 // pdb locals: bstopflag, TempList, pproc, plisttemp, ihigh, iamount, pmob, imaxTime, fcurrenthour, bfirst, i, icurrentTime, flastprocesstime, fhour, pact
-void FUN_0096b050_shell::UpdateLowProcesses(float afDelta, bool abSleeping)
+void UpdateLowList_Class::UpdateLowProcesses(float afDelta, bool abSleeping)
 {
     bool bstopflag;
     BSSimpleList<MobileObject*>* TempList;
@@ -1261,17 +1277,17 @@ void FUN_0096b050_shell::UpdateLowProcesses(float afDelta, bool abSleeping)
     TempList = new BSSimpleList<MobileObject*>;
     iProcessIndex = 0;
     QueryPerformanceCounter(&imaxTime);
-    imaxTime += g_011e0e64.Int()->u * DAT_011e0e20 / 1000;
+    imaxTime += iLowProcessingMilliseconds.Int()->u * g_i64PerformanceFrequency / 1000;
     bfirst = true;
     ihigh = ((ProcessLists*)this)->m_kMobileObjectProcessList.GetTail(PROCESS_TYPE_PROCESS_TYPE_LOW);
-    if (!DAT_011e0e30 || DAT_011e0e30 >= ihigh)
-        DAT_011e0e30 = ((ProcessLists*)this)->m_kMobileObjectProcessList.GetHead(PROCESS_TYPE_PROCESS_TYPE_LOW);
+    if (!g_uiLowProcessUpdateIndex || g_uiLowProcessUpdateIndex >= ihigh)
+        g_uiLowProcessUpdateIndex = ((ProcessLists*)this)->m_kMobileObjectProcessList.GetHead(PROCESS_TYPE_PROCESS_TYPE_LOW);
     iProcessIndex = ihigh;
     if (iProcessIndex > ihigh || abSleeping)
         iProcessIndex = ihigh;
     fcurrenthour = g_calendar.GetGameTime();
     bstopflag = false;
-    for (unsigned int i = DAT_011e0e30; i < iProcessIndex && !bstopflag; i++)
+    for (unsigned int i = g_uiLowProcessUpdateIndex; i < iProcessIndex && !bstopflag; i++)
     {
         pmob = ((ProcessLists*)this)->m_kMobileObjectProcessList.GetItem(i);
         if (!abSleeping && i % 5 == 0)
@@ -1291,11 +1307,11 @@ void FUN_0096b050_shell::UpdateLowProcesses(float afDelta, bool abSleeping)
                 {
                     TempList->AddHead(pmob);
                 }
-                else if (!DAT_011e0e34)
+                else if (!g_bClearingCellsForTransition)
                 {
                     if (MobileObject_GetRunsInLow(pmob))
                     {
-                        float flastprocesstime = ((ProcessListsLowProcessAccess*)pproc)->FUN_007df1f0();
+                        float flastprocesstime = ((ProcessListsLowProcessAccess*)pproc)->GetDuration_007df1f0();
                         if (flastprocesstime == -1.0)
                         {
                             ((LowProcess*)pproc)->LowProcess::ResetPackageState();
@@ -1308,7 +1324,7 @@ void FUN_0096b050_shell::UpdateLowProcesses(float afDelta, bool abSleeping)
                                 if (pproc->IsProcessConditionMet())
                                 {
                                     ((MobileObjectExt*)pmob)->Update(afDelta);
-                                    if (FUN_005ac740())
+                                    if (IsConsolePlatform_Class())
                                         ((MobileObjectExt*)pmob)->TESObjectREFR_RunScript();
                                     Actor* pact = 0;
                                     if (pmob && pmob->IsActor())
@@ -1326,20 +1342,20 @@ void FUN_0096b050_shell::UpdateLowProcesses(float afDelta, bool abSleeping)
                 }
             }
         }
-        DAT_011e0e30 = i + 1;
+        g_uiLowProcessUpdateIndex = i + 1;
     }
     plisttemp = TempList;
     while (plisttemp && plisttemp->GetItem())
     {
         pmob = plisttemp->GetItem();
         ((PathfindQueueStorage_processlists*)&((ProcessLists*)this)->m_kMobileObjectProcessList)
-            ->ProcessArray_RemoveActor_0096aaf0(pmob, PROCESS_TYPE_PROCESS_TYPE_LOW);
+            ->RemoveActor(pmob, PROCESS_TYPE_PROCESS_TYPE_LOW);
         if (pmob->GetDisabled())
         {
-            DAT_011f11a0.Lock(0);
+            resetLock_011f11a0.Lock(0);
             delete pmob->GetCurrentAIProcess();
             ((MobileObjectExt*)pmob)->SetCurrentProcess(0);
-            DAT_011f11a0.BSSpinLock_Unlock();
+            resetLock_011f11a0.BSSpinLock_Unlock();
         }
         plisttemp = plisttemp->GetNext();
     }
@@ -1347,7 +1363,7 @@ void FUN_0096b050_shell::UpdateLowProcesses(float afDelta, bool abSleeping)
     delete TempList;
 }
 
-namespace fnv_0096bcd0 {
+namespace fnv_CalculateLightValue {
 
 struct ExtraFollowerList
 {
@@ -1398,8 +1414,8 @@ struct TimeGlobal
 extern Calendar g_calendar;
 extern TimeGlobal g_timeGlobal;
 extern PlayerCharacter* g_thePlayer;
-extern bool DAT_011e0e34;
-extern float _DAT_010162c0;
+extern bool g_bClearingCellsForTransition;
+extern float kFloat_2_010162c0_2;
 void __cdecl HighProcess_ClearWanderStarted();
 
 struct ProcessListsHigh : public ProcessLists
@@ -1408,7 +1424,7 @@ struct ProcessListsHigh : public ProcessLists
 };
 
 // @fnv 0x0096bcd0
-// src: XBOX_PDB 0x0096bcd0
+// src: XBOX_RETAIL_PDB 0x0096bcd0
 // pdb: MiddleHighProcess::CalculateLightValue | MiddleHighProcess.obj | retail, upstream name already matches, high
 // pdb params: apActor, abIgnoreTorch
 // pdb locals: flight, kiter, pscenenode, fambientpoint, plight, ptorch, flightpoint, pshadowlight, fdirpoint, prefLight, p1stPerson3d, p1stPersonNode, psunlight, inumberlights, point, fTargetHeight, pcolor, afDirectionalLum, afAmbientLum
@@ -1429,7 +1445,7 @@ void ProcessListsHigh::MiddleHighProcess_CalculateLightValue(float apActor, bool
         {
             if (!pmob->IsDeleted() && !pmob->GetDisabled() && pmob->GetCurrentAIProcess() &&
                 ((MobileObjectProcess*)pmob)->GetCurrentProcessLevel() == PROCESS_TYPE_PROCESS_TYPE_HIGH &&
-                !DAT_011e0e34)
+                !g_bClearingCellsForTransition)
             {
                 Actor* pact = 0;
                 bool updatefollower = true;
@@ -1452,8 +1468,8 @@ void ProcessListsHigh::MiddleHighProcess_CalculateLightValue(float apActor, bool
                 }
                 if (pact && g_thePlayer->IsSleepingOrResting())
                 {
-                    ((LivingActor*)pact)->RestoreHealth(_DAT_010162c0);
-                    ((LivingActor*)pact)->Actor_RestoreFatigue(_DAT_010162c0);
+                    ((LivingActor*)pact)->RestoreHealth(kFloat_2_010162c0_2);
+                    ((LivingActor*)pact)->Actor_RestoreFatigue(kFloat_2_010162c0_2);
                 }
                 if (updatefollower)
                 {
@@ -1527,10 +1543,10 @@ void ProcessListsHigh::MiddleHighProcess_CalculateLightValue(float apActor, bool
     }
     ((ProcessListsUpdate*)this)->ProcessLists_DisableExcessDeadActors(g_timeGlobal.GetStoredFloatValue());
 }
-}  // namespace fnv_0096bcd0
+}  // namespace fnv_CalculateLightValue
 
-namespace fnv_00977cb0 {
-struct FUN_00977cb0_shell : public ProcessLists
+namespace fnv_StartActorDialogue {
+struct StartActorDialogue_Class : public ProcessLists
 {
     void StartActorDialogue(int, TESObjectREFR*, bool);
 };
@@ -1549,7 +1565,7 @@ struct ActorDetect
     int CalculateDetectionLevel(int, Actor*, bool*, bool, int, bool, bool*);
     bool UpdateActorPackageState(int);
 };
-struct FUN_00884480_shell
+struct CanSpeak_Class
 {
     bool Actor_CanSpeak();
 };
@@ -2026,13 +2042,13 @@ struct PC7d
     virtual Actor* GetDialogueTarget();
 };
 extern double _gModifierZero;
-extern Setting originalRuntimeFloatSetting1062;
-extern Setting originalRuntimeFloatSetting1060;
+extern Setting fCommentOnPlayerKnockingThings;
+extern Setting fCommentOnPlayerActionsTimer;
 extern PC7d* g_thePlayer;
 
 // Picks a nearby actor for the given dialogue action, validates it, and starts a topic on it, resetting the cooldown timer.
 // @fnv 0x00977cb0
-void FUN_00977cb0_shell::StartActorDialogue(int eaction, TESObjectREFR* apObject, bool abMakecomment)
+void StartActorDialogue_Class::StartActorDialogue(int eaction, TESObjectREFR* apObject, bool abMakecomment)
 {
     if (!eaction)
         return;
@@ -2048,7 +2064,7 @@ void FUN_00977cb0_shell::StartActorDialogue(int eaction, TESObjectREFR* apObject
             pTalk = g_thePlayer->GetDialogueTarget();
             if (pTalk)
             {
-                if (pTalk->GetSitSleepState() == 9 || !((FUN_00884480_shell*)pTalk)->Actor_CanSpeak() || pTalk->HasHealth(false) ||
+                if (pTalk->GetSitSleepState() == 9 || !((CanSpeak_Class*)pTalk)->Actor_CanSpeak() || pTalk->HasHealth(false) ||
                     ((PCH*)pTalk)->HasCombatState() ||
                     (((ActorDetect*)pTalk)->UpdateActorPackageState(4) && !pTalk->IsPlayerTeammate()) ||
                     ((::TESObjectREFR*)pTalk)->GetDistanceToReference(reinterpret_cast<TESObjectREFR*>(g_thePlayer), false, false) > idistance)
@@ -2070,7 +2086,7 @@ void FUN_00977cb0_shell::StartActorDialogue(int eaction, TESObjectREFR* apObject
                 bool bsetactor = true;
                 bool bisTeammate = pact ? pact->IsPlayerTeammate() : false;
                 if (pact && pact->GetCurrentAIProcess() && pact->GetSitSleepState() != 9 &&
-                    ((FUN_00884480_shell*)pact)->Actor_CanSpeak() && !Actor_IsTalking(pact) &&
+                    ((CanSpeak_Class*)pact)->Actor_CanSpeak() && !Actor_IsTalking(pact) &&
                     !((ProcStub*)pact->GetCurrentAIProcess())->IsInDialogue() &&
                     ((ActorDetect*)pact)
                             ->CalculateDetectionLevel(0, (Actor*)g_thePlayer, &blineofsight, false, 0, false, 0) > 0 &&
@@ -2084,7 +2100,7 @@ void FUN_00977cb0_shell::StartActorDialogue(int eaction, TESObjectREFR* apObject
                             m_fProcessUpdateTimer > _gModifierZero)
                             bsetactor = false;
                         else
-                            m_fProcessUpdateTimer = *originalRuntimeFloatSetting1062.Float();
+                            m_fProcessUpdateTimer = *fCommentOnPlayerKnockingThings.Float();
                     }
                     if (bsetactor)
                         pTalk = pact;
@@ -2144,26 +2160,26 @@ void FUN_00977cb0_shell::StartActorDialogue(int eaction, TESObjectREFR* apObject
         {
             TESTopic* pTopic = TESTopic::GetAudioBackendData(DIALOGUE_TYPE_DT_TOPIC, iElementIndex);
             ((ProcessListsActorDialogueAccess*)pTalk)->SelectTopic(pTopic);
-            m_fProcessListValue2 = *originalRuntimeFloatSetting1060.Float();
+            m_fProcessListValue2 = *fCommentOnPlayerActionsTimer.Float();
         }
     }
 }
-}  // namespace fnv_00977cb0
+}  // namespace fnv_StartActorDialogue
 
-namespace fnv_008661e0 {
-extern "C" void* __cdecl FUN_00ec7ce3(void*, unsigned int, const void*, unsigned int);
+namespace fnv_BSmemmove {
+extern "C" void* __cdecl C44E4A0MemMoveS_00ec7ce3(void*, unsigned int, const void*, unsigned int);
 
 // @fnv 0x008661e0
-// src: XBOX_PDB 0x008661e0
+// src: XBOX_DEBUG_PDB 0x008661e0
 // pdb: BSmemmove | BGSSaveGameBuffer.obj | debug, upstream name already matches, high
 // pdb params: apDest, aiDestSize, apSrc, aiCount
 void* __cdecl BSmemmove(void* apDest, unsigned int aiDestSize, const void* apSrc, unsigned int aiCount)
 {
-    return FUN_00ec7ce3(apDest, aiDestSize, apSrc, aiCount);
+    return C44E4A0MemMoveS_00ec7ce3(apDest, aiDestSize, apSrc, aiCount);
 }
-}  // namespace fnv_008661e0
+}  // namespace fnv_BSmemmove
 
-struct FUN_0096cc80_shell
+struct SetByte50_Class
 {
     char m_00[0x50];
     unsigned char m_50;
@@ -2171,7 +2187,7 @@ struct FUN_0096cc80_shell
 };
 
 // @fnv 0x0096cc80
-void __thiscall FUN_0096cc80_shell::SetByte50(unsigned char value)
+void __thiscall SetByte50_Class::SetByte50(unsigned char value)
 {
     m_50 = value;
 }
@@ -2194,13 +2210,13 @@ char __fastcall GetField18Byte(char* thisPtr)
     return thisPtr[0x18];
 }
 
-// Calls FindKeyIndex with arg1 and arg2, then passes its result to FUN_0096aa40.
+// Calls FindKeyIndex with arg1 and arg2, then passes its result to RemoveIndex.
 // @fnv 0x0096aaf0
-// src: XBOX_PDB 0x0096aaf0
+// src: XBOX_DEBUG_PDB 0x0096aaf0
 // pdb: ProcessArray::RemoveActor | ProcessArray.obj | debug, call graph (shared callers), high
 // pdb params: apActor, aWhichList
 // pdb locals: actorindex
-void PathfindQueueStorage_processlists::ProcessArray_RemoveActor_0096aaf0(MobileObject* apActor, int aWhichList)
+void PathfindQueueStorage_processlists::RemoveActor(MobileObject* apActor, int aWhichList)
 {
     int r = ((ProcessListsPathfindAccess*)this)->FindKeyIndex(reinterpret_cast<int>(apActor), aWhichList);
     ((ProcessListsPathfindAccess*)this)->RemoveIndex(r);
@@ -2398,16 +2414,16 @@ struct IndexedTaskData
 typedef char _sizecheck_BSParallelArrayTask[sizeof(IndexedTaskData) == 16 ? 1 : -1];
 #endif
 #line 2390
-struct FUN_0096c970_shell : public ProcessLists
+struct ParallelUpdateAnimationScenegraph_Class : public ProcessLists
 {
     void ProcessLists_ParallelUpdateAnimationScenegraph();
 };
 
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     bool* GetLifeStateControlFlag();
 };
-extern GlobalObject_0045cf30 g_011f1260;
+extern ConstructBoolSetting_GlobalObject bTaskletActorSceneGraphUpdates;
 
 struct AnimUpdateHelper
 {
@@ -2418,27 +2434,27 @@ struct MobileLightHelper
     void SetByteAt14E(bool);
 };
 void __cdecl UpdateAnimSceneGraph(unsigned int, void*);
-struct FUN_0087cf10_shell
+struct Construct_Class
 {
-    FUN_0087cf10_shell* Construct(void(__cdecl*)(unsigned int, void*), void*, unsigned int);
+    Construct_Class* Construct(void(__cdecl*)(unsigned int, void*), void*, unsigned int);
 };
 struct TaskQueueParallelManager
 {
     void BSParallelTaskManager_RunTask_1(void*);
 };
-extern TaskQueueParallelManager* DAT_01202df4;
+extern TaskQueueParallelManager* g_pTaskQueueParallelManager;
 
 // @fnv 0x0096c970
-// src: XBOX_PDB 0x0096c970
+// src: XBOX_RETAIL_PDB 0x0096c970
 // pdb: ProcessLists::ParallelUpdateAnimationScenegraph | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: ifirstActor, buseParallelTask, ilastActor, inumActors, animationArray, i, pMobile, panim, bupdated, animationArrayTask
-void FUN_0096c970_shell::ProcessLists_ParallelUpdateAnimationScenegraph()
+void ParallelUpdateAnimationScenegraph_Class::ProcessLists_ParallelUpdateAnimationScenegraph()
 {
     unsigned int ifirstActor = m_kMobileObjectProcessList.GetHead(PROCESS_TYPE_PROCESS_TYPE_HIGH);
     bool buseParallelTask;
     unsigned int ilastActor = m_kMobileObjectProcessList.GetTail(PROCESS_TYPE_PROCESS_TYPE_MIDDLE_HIGH);
     unsigned int inumActors = ilastActor - ifirstActor;
-    buseParallelTask = *g_011f1260.GetLifeStateControlFlag();
+    buseParallelTask = *bTaskletActorSceneGraphUpdates.GetLifeStateControlFlag();
     if (inumActors)
     {
         BSScrapArray<Animation*, 1024> animationArray;
@@ -2467,14 +2483,14 @@ void FUN_0096c970_shell::ProcessLists_ParallelUpdateAnimationScenegraph()
         if (animationArray.GetTarget())
         {
             IndexedTaskData animationArrayTask;
-            ((FUN_0087cf10_shell*)&animationArrayTask)
+            ((Construct_Class*)&animationArrayTask)
                 ->Construct(UpdateAnimSceneGraph, &animationArray, animationArray.GetTarget());
-            DAT_01202df4->BSParallelTaskManager_RunTask_1(&animationArrayTask);
+            g_pTaskQueueParallelManager->BSParallelTaskManager_RunTask_1(&animationArrayTask);
         }
     }
 }
 
-struct FUN_0096cb50_shell : public ProcessLists
+struct RunActorRagdollAnimationUpdates_Class : public ProcessLists
 {
     void ProcessLists_RunActorRagdollAnimationUpdates();
 };
@@ -2495,7 +2511,7 @@ struct ActorDialogueHelper
 // src: XBOX_RETAIL_PDB 0x0096cb50
 // pdb: ProcessLists::RunActorRagdollAnimationUpdates | ProcessLists.obj | retail, call graph, high
 // pdb locals: i, pmobile, pactor, bhasControllerEnabled
-void FUN_0096cb50_shell::ProcessLists_RunActorRagdollAnimationUpdates()
+void RunActorRagdollAnimationUpdates_Class::ProcessLists_RunActorRagdollAnimationUpdates()
 {
     for (unsigned int i = m_kMobileObjectProcessList.GetHead(PROCESS_TYPE_PROCESS_TYPE_HIGH);
          i < m_kMobileObjectProcessList.GetTail(PROCESS_TYPE_PROCESS_TYPE_HIGH); ++i)
@@ -2519,29 +2535,29 @@ void FUN_0096cb50_shell::ProcessLists_RunActorRagdollAnimationUpdates()
     }
 }
 
-struct FUN_009707f0_shell
+struct Projectile_SetSourceRef_Class
 {
     void Projectile_SetSourceRef(int value);
 };
 
 // @fnv 0x009707f0
 // src: COMMUNITY 0x009707f0
-void FUN_009707f0_shell::Projectile_SetSourceRef(int value)
+void Projectile_SetSourceRef_Class::Projectile_SetSourceRef(int value)
 {
     *(int*)((char*)this + 0xfc) = value;
 }
 
-struct FUN_00971ba0_shell
+struct TurnOffMovementinHigh_Class
 {
     void ProcessLists_TurnOffMovementinHigh();
 };
 
 // Iterates the list at this+4 and, for each non-null entry cast to Actor, calls Unk_81(1) and PickAnimations(1.0f, 1.0f).
 // @fnv 0x00971ba0
-// src: XBOX_PDB 0x00971ba0
+// src: XBOX_RETAIL_PDB 0x00971ba0
 // pdb: ProcessLists::TurnOffMovementinHigh | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: pMob, i, pactor
-void FUN_00971ba0_shell::ProcessLists_TurnOffMovementinHigh()
+void TurnOffMovementinHigh_Class::ProcessLists_TurnOffMovementinHigh()
 {
     MobileObject* pCurrentObject = 0;
     for (unsigned int i = 0; i < ((MobileObjectProcessArray*)((char*)this + 4))->GetTail((PROCESS_TYPE)0); ++i)
@@ -2558,11 +2574,11 @@ void FUN_00971ba0_shell::ProcessLists_TurnOffMovementinHigh()
     }
 }
 
-namespace fnv_009724e0 {
+namespace fnv_FindMobileObjectByValue {
 class TESFormList
 {
   public:
-    MobileObject** _ref_006815c0();
+    MobileObject** GetItem_ref_006815c0();
     TESFormList* GetFirst();
 };
 // 0x0045cd60 is a folded +0x28 getter (also TESResponse::GetNext); the object read here is not a TESResponse
@@ -2570,14 +2586,14 @@ struct Getter28View
 {
     int GetNext();
 };
-struct FUN_009724e0_shell
+struct FindMobileObjectByValue_Class
 {
     MobileObject* FindMobileObjectByValue(int, int);
 };
 
 // Scans the list at this+0x44 indexed by iList for a MobileObject whose GetNext() equals iValue, returning the first match or null.
 // @fnv 0x009724e0
-MobileObject* FUN_009724e0_shell::FindMobileObjectByValue(int iList, int iValue)
+MobileObject* FindMobileObjectByValue_Class::FindMobileObjectByValue(int iList, int iValue)
 {
     if (iList <= -1 || iList > 5)
         return 0;
@@ -2585,44 +2601,44 @@ MobileObject* FUN_009724e0_shell::FindMobileObjectByValue(int iList, int iValue)
     TESFormList* pNode = ((TESFormList**)((char*)this + 0x44))[iList];
     TESFormList* pCurrent = pNode;
     pRet = 0;
-    while (pCurrent && *pCurrent->_ref_006815c0() && !pRet)
+    while (pCurrent && *pCurrent->GetItem_ref_006815c0() && !pRet)
     {
-        MobileObject* pObject = *pCurrent->_ref_006815c0();
+        MobileObject* pObject = *pCurrent->GetItem_ref_006815c0();
         pCurrent = pCurrent->GetFirst();
         if (((Getter28View*)pObject)->GetNext() == iValue)
             pRet = pObject;
     }
     return pRet;
 }
-}  // namespace fnv_009724e0
+}  // namespace fnv_FindMobileObjectByValue
 
-namespace fnv_00974af0 {
+namespace fnv_FinishMagicShaderHitEffectAll {
 class TESFormList
 {
   public:
-    NiPointer<BSTempEffect>* _ref_006815c0();
+    NiPointer<BSTempEffect>* GetItem_ref_006815c0();
     TESFormList* GetFirst();
 };
 
-struct FUN_00974af0_shell
+struct FinishMagicShaderHitEffectAll_Class
 {
     void ProcessLists_FinishMagicShaderHitEffectAll(char*);
 };
 
 // @fnv 0x00974af0
-// src: XBOX_RETAIL_PDB 0x00974af0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00974af0
 // pdb: ProcessLists::FinishMagicShaderHitEffectAll | ProcessLists.obj | retail, object-file gap fill, high
 // pdb params: apShader
 // pdb locals: pelist, peffect, pshaderEffect
-void FUN_00974af0_shell::ProcessLists_FinishMagicShaderHitEffectAll(char* apShader)
+void FinishMagicShaderHitEffectAll_Class::ProcessLists_FinishMagicShaderHitEffectAll(char* apShader)
 {
     if (!((BSSimpleList<NiPointer<BSTempEffect> >*)((char*)this + 0x60))->IsEmpty())
     {
         TESFormList* pIter = (TESFormList*)((char*)this + 0x60);
         while (pIter)
         {
-            BSTempEffect* pEffect = *pIter->_ref_006815c0();
-            if (pEffect && NiObject_IsKindOf((const NiRTTI*)&g_011dc804, (NiAVObject*)pEffect))
+            BSTempEffect* pEffect = *pIter->GetItem_ref_006815c0();
+            if (pEffect && NiObject_IsKindOf((const NiRTTI*)&MagicShaderHitEffect_ms_RTTI, (NiAVObject*)pEffect))
             {
                 MagicHitEffect* pHitEffect = (MagicHitEffect*)pEffect;
                 if (static_cast<ProcessListsMagicHitEffectAccess*>(pHitEffect)->GetData() == apShader)
@@ -2632,30 +2648,30 @@ void FUN_00974af0_shell::ProcessLists_FinishMagicShaderHitEffectAll(char* apShad
         }
     }
 }
-}  // namespace fnv_00974af0
+}  // namespace fnv_FinishMagicShaderHitEffectAll
 
-namespace fnv_00977660 {
-struct FUN_00977660_shell : public ProcessLists
+namespace fnv_RebuildActorsCloseToPlayer {
+struct RebuildActorsCloseToPlayer_Class : public ProcessLists
 {
     void ProcessLists_RebuildActorsCloseToPlayer();
 };
 
-struct FUN_0096e570_shell
+struct SortActorsCloseToPlayer_Class
 {
     void ProcessLists_SortActorsCloseToPlayer();
 };
 void* __cdecl MemsetWrapper(void*, int, unsigned int);
-extern Setting originalRuntimeFloatSetting248;
+extern Setting fShaderShadowUpdateDistance_011ccf94;
 struct ProcessListsInsertHelper
 {
     void ProcessLists_InsertActorCloseToPlayer(Actor*);
 };
 
 // @fnv 0x00977660
-// src: XBOX_PDB 0x00977660
+// src: XBOX_RETAIL_PDB 0x00977660
 // pdb: ProcessLists::RebuildActorsCloseToPlayer | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: pMob, pactor, i, fdistancefromplayer
-void FUN_00977660_shell::ProcessLists_RebuildActorsCloseToPlayer()
+void RebuildActorsCloseToPlayer_Class::ProcessLists_RebuildActorsCloseToPlayer()
 {
     m_kActorListLock.Lock(0);
     m_iActorCount = 0;
@@ -2672,24 +2688,24 @@ void FUN_00977660_shell::ProcessLists_RebuildActorsCloseToPlayer()
         if (pactor)
         {
             float fdistancefromplayer = ((::TESObjectREFR*)pactor)->GetDistanceToReference(pPlayer, false, false);
-            if (fdistancefromplayer < *originalRuntimeFloatSetting248.Float())
+            if (fdistancefromplayer < *fShaderShadowUpdateDistance_011ccf94.Float())
                 ((ProcessListsInsertHelper*)&g_kProcessLists)->ProcessLists_InsertActorCloseToPlayer(pactor);
         }
     }
-    ((FUN_0096e570_shell*)&g_kProcessLists)->ProcessLists_SortActorsCloseToPlayer();
+    ((SortActorsCloseToPlayer_Class*)&g_kProcessLists)->ProcessLists_SortActorsCloseToPlayer();
 }
-}  // namespace fnv_00977660
+}  // namespace fnv_RebuildActorsCloseToPlayer
 
-struct FUN_009784c0_shell
+struct RunActorMagicUpdates_Class
 {
     void ProcessLists_RunActorMagicUpdates();
 };
 
 // @fnv 0x009784c0
-// src: COMMUNITY 0x009784c0
+// src: XBOX_RETAIL_PDB 0x009784c0
 // pdb: ProcessLists::RunActorMagicUpdates | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: pmob, i, pact
-void FUN_009784c0_shell::ProcessLists_RunActorMagicUpdates()
+void RunActorMagicUpdates_Class::ProcessLists_RunActorMagicUpdates()
 {
     MobileObject* pObject = 0;
     for (unsigned int i = ((MobileObjectProcessArray*)((char*)this + 4))->GetHead((PROCESS_TYPE)0);
@@ -2710,14 +2726,14 @@ void __thiscall ProcessListsPlayerDetectionAccess::SetDetectionFlag(char acValue
     ((char*)this)[0x66c] = acValue;
 }
 
-namespace fnv_0096cb20 {
+namespace fnv_UpdateAnimSceneGraph {
 struct AnimUpdateHelper
 {
     bool Animation_UpdateQueuedScenegraph();
 };
-// Retrieves the element at index from the array, casts it to AnimUpdateHelper, and returns the result of FUN_00493930 on it.
+// Retrieves the element at index from the array, casts it to AnimUpdateHelper, and returns the result of UpdateQueuedScenegraph on it.
 // @fnv 0x0096cb20
-// src: COMMUNITY 0x0096cb20
+// src: XBOX_DEBUG_PDB 0x0096cb20
 // pdb: UpdateAnimSceneGraph | ProcessLists.obj | debug, upstream name already matches, high
 // pdb params: apData, aiIndex
 // pdb locals: panim, parray
@@ -2727,7 +2743,7 @@ bool UpdateAnimSceneGraph(BSSimpleArray<unsigned int, 1024>* apData, int aiIndex
     AnimUpdateHelper* pHelper = (AnimUpdateHelper*)pArray->GetAt(aiIndex);
     return pHelper->Animation_UpdateQueuedScenegraph();
 }
-}  // namespace fnv_0096cb20
+}  // namespace fnv_UpdateAnimSceneGraph
 
 struct FakeObj
 {
@@ -2780,6 +2796,7 @@ struct ParentSpaceNode
 };
 // Calls Check on the node's object with the node's float and sets the node's byte at offset 9 to 1 when the check fails.
 // @fnv 0x00974960
+// src: XBOX_DEBUG_PDB 0x00974960
 // pdb: UpdateTempEffect | ProcessLists.obj | debug, object-file gap fill, medium
 // pdb params: apData, aiIndex
 // pdb locals: effectTaskData, parray
@@ -2793,36 +2810,36 @@ void MarkNodeIfCheckFails(BSSimpleArray<ParentSpaceNode, 1024>* pArray, int iInd
     }
 }
 
-extern double DAT_01011598;
-struct FUN_009781a0_shell
+extern double kDouble_m0p5;
+struct ProcessLists_DecreasePlayerActionCommentTimer_Class
 {
     char _pad[0x154];
     float _154;
     void ProcessLists_DecreasePlayerActionCommentTimer();
 };
-// Adds the global double DAT_01011598 to the float at offset 0x154.
+// Adds the global double kDouble_m0p5 to the float at offset 0x154.
 // @fnv 0x009781a0
 // src: COMMUNITY 0x009781a0
-void FUN_009781a0_shell::ProcessLists_DecreasePlayerActionCommentTimer()
+void ProcessLists_DecreasePlayerActionCommentTimer_Class::ProcessLists_DecreasePlayerActionCommentTimer()
 {
-    _154 += DAT_01011598;
+    _154 += kDouble_m0p5;
 }
 
-namespace fnv_0096c860 {
-struct C00493930
+namespace fnv_UpdateAnimationScenegraph {
+struct Animation_View
 {
     bool Animation_UpdateQueuedScenegraph();
 };
 
-struct FUN_0096c860_shell : ProcessLists
+struct UpdateAnimationScenegraph_Class : ProcessLists
 {
     void ProcessLists_UpdateAnimationScenegraph();
 };
 // @fnv 0x0096c860
-// src: XBOX_PDB 0x0096c860
+// src: XBOX_RETAIL_PDB 0x0096c860
 // pdb: ProcessLists::UpdateAnimationScenegraph | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: i, pMobile, bupdated, panim
-void FUN_0096c860_shell::ProcessLists_UpdateAnimationScenegraph()
+void UpdateAnimationScenegraph_Class::ProcessLists_UpdateAnimationScenegraph()
 {
     unsigned int i = m_kMobileObjectProcessList.GetHead(PROCESS_TYPE_PROCESS_TYPE_HIGH);
     for (; i < m_kMobileObjectProcessList.GetTail(PROCESS_TYPE_PROCESS_TYPE_MIDDLE_HIGH); ++i)
@@ -2833,7 +2850,7 @@ void FUN_0096c860_shell::ProcessLists_UpdateAnimationScenegraph()
             AnimData* panim = pMobile->GetAnimData();
             bool bupdated = false;
             if (panim)
-                bupdated = ((C00493930*)panim)->Animation_UpdateQueuedScenegraph();
+                bupdated = ((Animation_View*)panim)->Animation_UpdateQueuedScenegraph();
             if (((Actor*)pMobile)->QUpdateLighting() && bupdated)
             {
                 ((ShadowSceneNode*)NiAdditionalGeometryData::GetShadowSceneNodeForIndex(0))
@@ -2843,25 +2860,25 @@ void FUN_0096c860_shell::ProcessLists_UpdateAnimationScenegraph()
         }
     }
 }
-}  // namespace fnv_0096c860
+}  // namespace fnv_UpdateAnimationScenegraph
 
 struct Flt
 {
     operator unsigned int();
 };
-extern const NiRTTI g_011d6b04;
+extern const NiRTTI BSTempEffectGeometryDecal_ms_RTTI;
 
-struct FUN_00974c30_shell
+struct FinishGeometryDecalEffects_Class
 {
     BSSimpleList<NiPointer<BSTempEffect> > effects;
     void ProcessLists_FinishGeometryDecalEffects();
 };
-// Iterates the effect list at offset 0x58 and calls FUN_00929260(1) on each decal that passes the RTTI check against g_011d6b04.
+// Iterates the effect list at offset 0x58 and calls BGSTerrainManager_SetNeedsImmediateUpdate(1) on each decal that passes the RTTI check against BSTempEffectGeometryDecal_ms_RTTI.
 // @fnv 0x00974c30
-// src: COMMUNITY 0x00974c30
+// src: XBOX_RETAIL_PDB 0x00974c30
 // pdb: ProcessLists::FinishGeometryDecalEffects | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: pelist, peffect, pgeomDecalEffect
-void FUN_00974c30_shell::ProcessLists_FinishGeometryDecalEffects()
+void FinishGeometryDecalEffects_Class::ProcessLists_FinishGeometryDecalEffects()
 {
     if (!((BSSimpleList<NiPointer<BSTempEffect> >*)((char*)this + 0x58))->IsEmpty())
     {
@@ -2869,7 +2886,7 @@ void FUN_00974c30_shell::ProcessLists_FinishGeometryDecalEffects()
         while (list)
         {
             BSTempEffectGeometryDecal* decal = (BSTempEffectGeometryDecal*)(unsigned int)(*(Flt*)&list->GetItem());
-            if (decal && NiObject_IsKindOf(&g_011d6b04, (NiAVObject*)decal))
+            if (decal && NiObject_IsKindOf(&BSTempEffectGeometryDecal_ms_RTTI, (NiAVObject*)decal))
             {
                 ProcessListsMiddleHighProcessAccess* target = (ProcessListsMiddleHighProcessAccess*)decal;
                 target->BGSTerrainManager_SetNeedsImmediateUpdate(1);
@@ -2879,8 +2896,8 @@ void FUN_00974c30_shell::ProcessLists_FinishGeometryDecalEffects()
     }
 }
 
-namespace fnv_00978550 {
-struct FUN_00978550_shell
+namespace fnv_RunActorScripts {
+struct RunActorScripts_Class
 {
     void* p;
     MobileObjectProcessArray arr;
@@ -2893,12 +2910,12 @@ class MobileObjectExt : public MobileObject
     void TESObjectREFR_RunScript();
 };
 
-// Iterates the high-process list and calls FUN_00565870 on each entry that is an actor.
+// Iterates the high-process list and calls RunScript on each entry that is an actor.
 // @fnv 0x00978550
-// src: COMMUNITY 0x00978550
+// src: XBOX_RETAIL_PDB 0x00978550
 // pdb: ProcessLists::RunActorScripts | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: pmob, i
-void FUN_00978550_shell::ProcessLists_RunActorScripts()
+void RunActorScripts_Class::ProcessLists_RunActorScripts()
 {
     MobileObject* actor = 0;
     for (unsigned int index = arr.GetHead(PROCESS_TYPE_PROCESS_TYPE_HIGH);
@@ -2909,10 +2926,11 @@ void FUN_00978550_shell::ProcessLists_RunActorScripts()
             reinterpret_cast<MobileObjectExt*>(actor)->TESObjectREFR_RunScript();
     }
 }
-}  // namespace fnv_00978550
+}  // namespace fnv_RunActorScripts
 
 // Retrieves the actor at the given array index and invokes its update callback.
 // @fnv 0x0096cf60
+// src: XBOX_DEBUG_PDB 0x0096cf60
 // pdb: UpdateActorAnimationMovement | ProcessLists.obj | debug, object-file gap fill, medium
 // pdb params: apData, aiIndex
 // pdb locals: pactor, parray
@@ -2925,7 +2943,7 @@ void ExecElementAt(BSSimpleArray<unsigned int, 0x400>* apArray, int aiIndex)
     }
 }
 
-namespace fnv_00971fd0 {
+namespace fnv_RemoveCrimesForYieldCheck {
 struct CTSHelper
 {
     CTSHelper();
@@ -2934,9 +2952,9 @@ struct CTSHelper
 };
 struct NodeS
 {
-    bool _ref_008256d0();
-    void** _ref_006815c0();
-    void _ref_00905330(void* const* item);
+    bool IsEmpty_008256d0();
+    void** GetItem_ref_006815c0();
+    void BSSimpleList_VATS_COMMAND_ref(void* const* item);
 };
 struct TESFormList
 {
@@ -2951,21 +2969,21 @@ struct TESObjectREFR_GetFlags_Helper
 {
     unsigned int CallGetFlags();
 };
-struct FUN_009722e0_shell
+struct IsEnemyFactionofOtherCrime_Class
 {
     bool IsActorInOtherList(void* apRef, TESTopicInfo* apInfo);
 };
-struct FUN_0047eb90_shell
+struct TESFaction_View
 {
-    void ForwardCall_0047eb90(int);
+    void SetPCAnEnemy(int);
 };
-struct FUN_0041cf00_shell
+struct GetPlayerCrimeList_Class
 {
     void* ExtraDataList_GetPlayerCrimeList();
 };
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
-    ~List_009e03e0();
+    ~DetailedActorPathHandler_List();
     void* pItem;
     void* pNext;
 };
@@ -2973,17 +2991,17 @@ struct G2
 {
     void AddHead(int*);
 };
-struct FUN_00971fd0_shell
+struct RemoveCrimesForYieldCheck_Class
 {
     SL* ProcessLists_RemoveCrimesForYieldCheck(float afTime);
 };
 
 // @fnv 0x00971fd0
-// src: XBOX_PDB 0x00971fd0
+// src: XBOX_RETAIL_PDB 0x00971fd0
 // pdb: ProcessLists::RemoveCrimesForYieldCheck | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: afTime
 // pdb locals: plist, bflag, plastlist, pReturnList, pcrime, pfactlist, pref, pfac, pact, pcrimelist
-SL* FUN_00971fd0_shell::ProcessLists_RemoveCrimesForYieldCheck(float afTime)
+SL* RemoveCrimesForYieldCheck_Class::ProcessLists_RemoveCrimesForYieldCheck(float afTime)
 {
     SL* pList;
     {
@@ -2991,18 +3009,18 @@ SL* FUN_00971fd0_shell::ProcessLists_RemoveCrimesForYieldCheck(float afTime)
         pList = new SL;
         bool bPickResultFound = false;
         NodeS* pPrev = 0;
-        while (pIter && !pIter->_ref_008256d0() && !bPickResultFound)
+        while (pIter && !pIter->IsEmpty_008256d0() && !bPickResultFound)
         {
-            TESTopicInfo* pItem = *(TESTopicInfo**)pIter->_ref_006815c0();
+            TESTopicInfo* pItem = *(TESTopicInfo**)pIter->GetItem_ref_006815c0();
             if (((ProcessListsTopicInfoAccess*)pItem)->Crime_GetTimeStamp().GetElapsedTime() <= afTime)
             {
                 {
                     NodeS* pNode = (NodeS*)pItem->GetConversationData();
-                    while (pNode && !pNode->_ref_008256d0())
+                    while (pNode && !pNode->IsEmpty_008256d0())
                     {
-                        FUN_0047eb90_shell* pRef = *(FUN_0047eb90_shell**)pNode->_ref_006815c0();
-                        if (!((FUN_009722e0_shell*)&g_kProcessLists)->IsActorInOtherList(pRef, pItem))
-                            pRef->ForwardCall_0047eb90(0);
+                        TESFaction_View* pRef = *(TESFaction_View**)pNode->GetItem_ref_006815c0();
+                        if (!((IsEnemyFactionofOtherCrime_Class*)&g_kProcessLists)->IsActorInOtherList(pRef, pItem))
+                            pRef->SetPCAnEnemy(0);
                         pNode = (NodeS*)((TESFormList*)pNode)->GetFirst();
                     }
                 }
@@ -3010,11 +3028,11 @@ SL* FUN_00971fd0_shell::ProcessLists_RemoveCrimesForYieldCheck(float afTime)
                 if (pTarget && pTarget->IsActor())
                 {
                     Actor* pActor = (Actor*)pTarget;
-                    NodeS* pActorList = (NodeS*)((FUN_0041cf00_shell*)pActor->GetExtra())->ExtraDataList_GetPlayerCrimeList();
+                    NodeS* pActorList = (NodeS*)((GetPlayerCrimeList_Class*)pActor->GetExtra())->ExtraDataList_GetPlayerCrimeList();
                     if (pActorList)
-                        pActorList->_ref_00905330((void* const*)&pItem);
+                        pActorList->BSSimpleList_VATS_COMMAND_ref((void* const*)&pItem);
                 }
-                pIter->_ref_00905330((void* const*)&pItem);
+                pIter->BSSimpleList_VATS_COMMAND_ref((void* const*)&pItem);
                 pIter = pPrev;
                 if (!pIter)
                     pIter = *(NodeS**)((char*)this + 0x50);
@@ -3027,14 +3045,14 @@ SL* FUN_00971fd0_shell::ProcessLists_RemoveCrimesForYieldCheck(float afTime)
             }
         }
     }
-    if (((NodeS*)pList)->_ref_008256d0())
+    if (((NodeS*)pList)->IsEmpty_008256d0())
     {
-        delete (List_009e03e0*)pList;
+        delete (DetailedActorPathHandler_List*)pList;
         pList = 0;
     }
     return pList;
 }
-}  // namespace fnv_00971fd0
+}  // namespace fnv_RemoveCrimesForYieldCheck
 
 struct NiStream;
 class bhkCharacterProxy;
@@ -3049,7 +3067,7 @@ class hkpPhantom;
 class hkpShapePhantom;
 class hkpSurfaceInfo;
 class hkpWorld;
-namespace fnv_0096e3c0 {
+namespace fnv_InsertActorCloseToPlayer {
 struct CloningProcess;
 struct ahkpCharacterProxy;
 struct BhkPhysicsObject;
@@ -3063,7 +3081,7 @@ struct blob1
 {
     char b[1];
 };
-struct FUN_0096e3c0_shell : public ProcessLists
+struct InsertActorCloseToPlayer_Class : public ProcessLists
 {
     void ProcessLists_InsertActorCloseToPlayer(Actor*);
 };
@@ -3072,15 +3090,15 @@ struct bhkCharacterController_shell
 {
     float bhkCharacterController_QLODDistance() const;
 };
-extern Setting g_011cde2c;
+extern Setting iAINumberActorsComplexScene;
 void __cdecl BSmemmove(void*, unsigned int, const void*, unsigned int);
 
 // @fnv 0x0096e3c0
-// src: XBOX_PDB 0x0096e3c0
+// src: XBOX_RETAIL_PDB 0x0096e3c0
 // pdb: ProcessLists::InsertActorCloseToPlayer | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: fdist, pcon, ballreadyExists, icurActor, ilocToInsert, potherCon, inumElementsToCopy
-void FUN_0096e3c0_shell::ProcessLists_InsertActorCloseToPlayer(Actor* apActor)
+void InsertActorCloseToPlayer_Class::ProcessLists_InsertActorCloseToPlayer(Actor* apActor)
 {
     if (!apActor)
         return;
@@ -3111,31 +3129,31 @@ void FUN_0096e3c0_shell::ProcessLists_InsertActorCloseToPlayer(Actor* apActor)
                 if (fdist < ((bhkCharacterController_shell*)potherCon)->bhkCharacterController_QLODDistance())
                     break;
             }
-            if (ilocToInsert < 50 && ilocToInsert < *g_011cde2c.Int())
+            if (ilocToInsert < 50 && ilocToInsert < *iAINumberActorsComplexScene.Int())
             {
                 int inumElementsToCopy = 49 - ilocToInsert;
                 ::BSmemmove(&m_apActorCache[ilocToInsert + 1], sizeof(m_apActorCache), &m_apActorCache[ilocToInsert],
                                inumElementsToCopy * sizeof(Actor*));
                 m_apActorCache[ilocToInsert] = apActor;
-                if (m_iActorCount < *g_011cde2c.Int() && m_iActorCount < 50)
+                if (m_iActorCount < *iAINumberActorsComplexScene.Int() && m_iActorCount < 50)
                     ++m_iActorCount;
             }
         }
         m_kActorListLock.Unlock();
     }
 }
-}  // namespace fnv_0096e3c0
+}  // namespace fnv_InsertActorCloseToPlayer
 
-namespace fnv_00972570 {
+namespace fnv_FindCrime {
 struct TESFormList
 {
     TESFormList* GetFirst();
 };
 
-Crime** __fastcall _ref_006815c0(void*);
+Crime** __fastcall GetItem_ref_006815c0(void*);
 
 
-struct FUN_00972570_shell
+struct FindCrime_Class
 {
     char pad[0x44];
     TESFormList* crimeLists[6];
@@ -3145,7 +3163,7 @@ struct FUN_00972570_shell
 
 // Searches the crime list for crimeType for a crime whose form ID and target match, returning it or null.
 // @fnv 0x00972570
-Crime* FUN_00972570_shell::FindCrime(unsigned int formID, TESObjectREFR* target, int crimeType)
+Crime* FindCrime_Class::FindCrime(unsigned int formID, TESObjectREFR* target, int crimeType)
 {
     if (!(crimeType > -1 && crimeType <= 5))
         return 0;
@@ -3153,9 +3171,9 @@ Crime* FUN_00972570_shell::FindCrime(unsigned int formID, TESObjectREFR* target,
     TESFormList* pHead = crimeLists[crimeType];
     TESFormList* pNode = pHead;
     Crime* pInventoryObject = 0;
-    while (pNode && *_ref_006815c0(pNode) && !pInventoryObject)
+    while (pNode && *GetItem_ref_006815c0(pNode) && !pInventoryObject)
     {
-        Crime* pItem = *_ref_006815c0(pNode);
+        Crime* pItem = *GetItem_ref_006815c0(pNode);
         pNode = pNode->GetFirst();
         if (((TESForm*)pItem)->GetFormID() == formID && pItem->GetTarget() == target)
         {
@@ -3164,22 +3182,22 @@ Crime* FUN_00972570_shell::FindCrime(unsigned int formID, TESObjectREFR* target,
     }
     return pInventoryObject;
 }
-}  // namespace fnv_00972570
+}  // namespace fnv_FindCrime
 
-namespace fnv_00974a50 {
+namespace fnv_FinishMagicShaderHitEffect {
 struct Flt
 {
     operator unsigned int();
 };
 
-Flt* __fastcall _ref_006815c0(void*);
+Flt* __fastcall GetItem_ref_006815c0(void*);
 
 struct TESFormList
 {
     TESFormList* GetFirst();
 };
 
-struct FUN_00974a50_shell
+struct FinishMagicShaderHitEffect_Class
 {
     char pad[0x60];
     BSSimpleList<NiPointer<BSTempEffect> > tempEffects;
@@ -3188,19 +3206,19 @@ struct FUN_00974a50_shell
 };
 
 // @fnv 0x00974a50
-// src: XBOX_PDB 0x00974a50
+// src: XBOX_RETAIL_PDB 0x00974a50
 // pdb: ProcessLists::FinishMagicShaderHitEffect | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apEffectTarget, apShader
 // pdb locals: pelist, peffect, pshaderEffect
-void FUN_00974a50_shell::ProcessLists_FinishMagicShaderHitEffect(TESObjectREFR* apEffectTarget, void* apShader)
+void FinishMagicShaderHitEffect_Class::ProcessLists_FinishMagicShaderHitEffect(TESObjectREFR* apEffectTarget, void* apShader)
 {
     if (!tempEffects.IsEmpty())
     {
         TESFormList* pelist = (TESFormList*)&tempEffects;
         while (pelist)
         {
-            BSTempEffect* peffect = (BSTempEffect*)_ref_006815c0(pelist)->operator unsigned int();
-            if (peffect && NiObject_IsKindOf((const NiRTTI*)&g_011dc804, (NiAVObject*)peffect))
+            BSTempEffect* peffect = (BSTempEffect*)GetItem_ref_006815c0(pelist)->operator unsigned int();
+            if (peffect && NiObject_IsKindOf((const NiRTTI*)&MagicShaderHitEffect_ms_RTTI, (NiAVObject*)peffect))
             {
                 MagicShaderHitEffect* pshaderEffect = (MagicShaderHitEffect*)peffect;
                 if (((BGSTerrainManager*)pshaderEffect)->GetMinLevel() == (unsigned int)apEffectTarget &&
@@ -3213,7 +3231,7 @@ void FUN_00974a50_shell::ProcessLists_FinishMagicShaderHitEffect(TESObjectREFR* 
         }
     }
 }
-}  // namespace fnv_00974a50
+}  // namespace fnv_FinishMagicShaderHitEffect
 
 class ActorPackageData;
 class AnimIdle;
@@ -3250,7 +3268,7 @@ class TESObjectSTAT;
 class TESObjectWEAP;
 class TESWorldSpace;
 class bhkCharacterController;
-namespace fnv_00977130 {
+namespace fnv_DisableExcessDeadActors {
 struct ActorValueStore;
 struct Animation;
 
@@ -3275,7 +3293,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00977130_shell : public ProcessLists
+struct DisableExcessDeadActors_Class : public ProcessLists
 {
     void ProcessLists_DisableExcessDeadActors(float);
 };
@@ -3284,18 +3302,18 @@ struct FUN_00977130_shell : public ProcessLists
 bool Main_GetSceneIsComplex();
 bool __fastcall TESObjectREFR_HasQuestObject(Actor*);
 extern double _gModifierZero;
-extern Setting originalRuntimeFloatSetting1023;
-extern Setting originalRuntimeFloatSetting1024;
-extern Setting g_011d08f8;
-extern Setting g_011d0964;
-extern Setting g_011d09a0;
-extern Setting g_011d0cd8;
+extern Setting fRemoveExcessDeadTime;
+extern Setting fRemoveExcessComplexDeadTime;
+extern Setting iRemoveExcessDeadComplexTotalActorCount;
+extern Setting iRemoveExcessDeadComplexCount;
+extern Setting iRemoveExcessDeadTotalActorCount;
+extern Setting iRemoveExcessDeadCount;
 // 0x0045cd60 is a folded +0x28 getter (also TESResponse::GetNext); the object read here is not a TESResponse
 struct Getter28View
 {
     int GetNext();
 };
-struct Fn56ac90
+struct GetEnableStateChildList_Fn
 {
     void* TESObjectREFR_GetEnableStateChildList();
 };
@@ -3394,11 +3412,11 @@ struct ActorV_S
 };
 
 // @fnv 0x00977130
-// src: XBOX_PDB 0x00977130
+// src: XBOX_RETAIL_PDB 0x00977130
 // pdb: ProcessLists::DisableExcessDeadActors | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: afDeltaTime
 // pdb locals: pMob, bcomplex, ideadCount, iactorCount, iactorsDead, deadActors, iactorsTotal, i, pactor, pprocess, phigh, plist, foldestDeadTime, poldestDeadActor
-void FUN_00977130_shell::ProcessLists_DisableExcessDeadActors(float afDeltaTime)
+void DisableExcessDeadActors_Class::ProcessLists_DisableExcessDeadActors(float afDeltaTime)
 {
     SemaphoreTimingState -= afDeltaTime;
     if (SemaphoreTimingState <= _gModifierZero)
@@ -3430,8 +3448,8 @@ void FUN_00977130_shell::ProcessLists_DisableExcessDeadActors(float afDeltaTime)
                             !TESObjectREFR_HasQuestObject(pactor) && !((::Actor*)pactor)->TESObjectREFR_IsDead(0) &&
                             ((HighProcess*)pprocess)->GetMovementTimer() < _gModifierZero)
                         {
-                            if (!((Fn56ac90*)pactor)->TESObjectREFR_GetEnableStateChildList() ||
-                                ((BSSimpleList<Actor*>*)((Fn56ac90*)pactor)->TESObjectREFR_GetEnableStateChildList())->IsEmpty())
+                            if (!((GetEnableStateChildList_Fn*)pactor)->TESObjectREFR_GetEnableStateChildList() ||
+                                ((BSSimpleList<Actor*>*)((GetEnableStateChildList_Fn*)pactor)->TESObjectREFR_GetEnableStateChildList())->IsEmpty())
                             {
                                 ideadCount++;
                                 deadActors.AddTail(pactor);
@@ -3445,9 +3463,9 @@ void FUN_00977130_shell::ProcessLists_DisableExcessDeadActors(float afDeltaTime)
         if (iactorCount < 25)
             bcomplex = false;
         SemaphoreTimingState =
-            bcomplex ? *originalRuntimeFloatSetting1024.Float() : *originalRuntimeFloatSetting1023.Float();
-        iactorsDead = bcomplex ? *g_011d0964.Int() : *g_011d0cd8.Int();
-        iactorsTotal = bcomplex ? *g_011d08f8.Int() : *g_011d09a0.Int();
+            bcomplex ? *fRemoveExcessComplexDeadTime.Float() : *fRemoveExcessDeadTime.Float();
+        iactorsDead = bcomplex ? *iRemoveExcessDeadComplexCount.Int() : *iRemoveExcessDeadCount.Int();
+        iactorsTotal = bcomplex ? *iRemoveExcessDeadComplexTotalActorCount.Int() : *iRemoveExcessDeadTotalActorCount.Int();
         if (ideadCount < iactorsDead || iactorCount < iactorsTotal)
         {
             deadActors.RemoveAll();
@@ -3496,9 +3514,9 @@ void FUN_00977130_shell::ProcessLists_DisableExcessDeadActors(float afDeltaTime)
         deadActors.RemoveAll();
     }
 }
-}  // namespace fnv_00977130
+}  // namespace fnv_DisableExcessDeadActors
 
-struct FUN_009785d0_shell
+struct RemoveDetectionEventsOnActors_Class
 {
     int unk0;
     MobileObjectProcessArray processes;
@@ -3510,7 +3528,7 @@ struct FUN_009785d0_shell
 // src: XBOX_DEBUG_PDB 0x009785d0
 // pdb: ProcessLists::RemoveDetectionEventsOnActors | ProcessLists.obj | debug, call graph, high
 // pdb locals: pmob, i
-void FUN_009785d0_shell::ProcessLists_RemoveDetectionEventsOnActors()
+void RemoveDetectionEventsOnActors_Class::ProcessLists_RemoveDetectionEventsOnActors()
 {
     MobileObject* pObject = 0;
     for (unsigned int i = processes.GetHead(PROCESS_TYPE_PROCESS_TYPE_HIGH);
@@ -3524,7 +3542,7 @@ void FUN_009785d0_shell::ProcessLists_RemoveDetectionEventsOnActors()
     }
 }
 
-struct FUN_0096bc50_shell
+struct CountHighProcessActors_Class
 {
     unsigned int pad0;
     MobileObjectProcessArray processes;
@@ -3535,7 +3553,7 @@ struct FUN_0096bc50_shell
 // @fnv 0x0096bc50
 // pdb: ProcessLists::CountHighActors | ProcessLists.obj | debug, object-file run extension, low
 // pdb locals: iactorcount, i, pmob
-unsigned int FUN_0096bc50_shell::CountHighProcessActors()
+unsigned int CountHighProcessActors_Class::CountHighProcessActors()
 {
     unsigned int count = 0;
     for (unsigned int index = processes.GetHead(PROCESS_TYPE_PROCESS_TYPE_HIGH);
@@ -3550,11 +3568,11 @@ unsigned int FUN_0096bc50_shell::CountHighProcessActors()
 
 struct CrimeListNode
 {
-    bool vfn_008256d0();
+    bool IsEmpty();
     BGSPerk** GetItem();
     CrimeListNode* GetFirst();
 };
-struct FUN_00972740_shell
+struct Crime_CreateIndex_Class
 {
     unsigned short Crime_CreateIndex(unsigned int aeType, BGSPerk* apCrime);
 };
@@ -3566,11 +3584,11 @@ void FNV_Warning(const char*);
 // pdb note: debug build links it to ProcessLists::GetCrimeIndex
 // pdb params: apActor
 // pdb locals: pitem, pGlobalCrimeList, i, pcrime, pfactlist, pfac
-unsigned short FUN_00972740_shell::Crime_CreateIndex(unsigned int aeType, BGSPerk* apCrime)
+unsigned short Crime_CreateIndex_Class::Crime_CreateIndex(unsigned int aeType, BGSPerk* apCrime)
 {
     unsigned short iElementIndex = 0;
     CrimeListNode* pCurrentElementNext = *(CrimeListNode**)((char*)this + aeType * 4 + 0x44);
-    while (pCurrentElementNext && !pCurrentElementNext->vfn_008256d0())
+    while (pCurrentElementNext && !pCurrentElementNext->IsEmpty())
     {
         if (apCrime == *pCurrentElementNext->GetItem())
             return iElementIndex;
@@ -3581,7 +3599,7 @@ unsigned short FUN_00972740_shell::Crime_CreateIndex(unsigned int aeType, BGSPer
     return 0;
 }
 
-namespace fnv_00974b80 {
+namespace fnv_FinishMagicModelHitEffect {
 struct TESFormList
 {
     void* GetFirst();
@@ -3592,18 +3610,18 @@ struct ScriptText
     char* GetText();
 };
 int __cdecl BSstrcmp(char const*, char const*);
-extern const NiRTTI g_011dc724;
-struct FUN_00974b80_shell
+extern const NiRTTI MagicModelHitEffect_ms_RTTI;
+struct FinishMagicModelHitEffect_Class
 {
     BSSimpleList<NiPointer<BSTempEffect> > listEffects;
     void ProcessLists_FinishMagicModelHitEffect(unsigned int apEffectTarget, char* apFilename);
 };
 // @fnv 0x00974b80
-// src: XBOX_PDB 0x00974b80
+// src: XBOX_RETAIL_PDB 0x00974b80
 // pdb: ProcessLists::FinishMagicModelHitEffect | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apEffectTarget, apFilename
 // pdb locals: pelist, peffect, psmodelEffect
-void FUN_00974b80_shell::ProcessLists_FinishMagicModelHitEffect(unsigned int apEffectTarget, char* apFilename)
+void FinishMagicModelHitEffect_Class::ProcessLists_FinishMagicModelHitEffect(unsigned int apEffectTarget, char* apFilename)
 {
     if (!((BSSimpleList<NiPointer<BSTempEffect> >*)((char*)this + 0x60))->IsEmpty())
     {
@@ -3611,7 +3629,7 @@ void FUN_00974b80_shell::ProcessLists_FinishMagicModelHitEffect(unsigned int apE
         while (node)
         {
             unsigned int effect = (unsigned int)(GO*)(void*)(node->GetItem());
-            if (effect && NiObject_IsKindOf(&g_011dc724, (NiAVObject*)(void*)effect))
+            if (effect && NiObject_IsKindOf(&MagicModelHitEffect_ms_RTTI, (NiAVObject*)(void*)effect))
             {
                 MagicHitEffect* pEffect = (MagicHitEffect*)(void*)effect;
                 if (((BGSTerrainManager*)pEffect)->GetMinLevel() == apEffectTarget &&
@@ -3622,7 +3640,7 @@ void FUN_00974b80_shell::ProcessLists_FinishMagicModelHitEffect(unsigned int apE
         }
     }
 }
-}  // namespace fnv_00974b80
+}  // namespace fnv_FinishMagicModelHitEffect
 
 // pdb: class Modifier, size 0x8 (here 0x1), 2 members
 struct Modifier
@@ -3637,15 +3655,15 @@ struct ConsoleManager
     void MenuConsole_PrintLine(char const* text, char const* context);
 };
 
-Modifier* __cdecl _FUN_004b7210();
+Modifier* __cdecl GetMaximumDepth();
 unsigned char __cdecl CombatController_GetShowVerboseMessages();
 
 // @fnv 0x00703c00
-// src: COMMUNITY 0x00703c00
+// src: XBOX_RETAIL_PDB 0x00703c00
 // pdb: Interface::PrintLine | Interface.obj | retail, upstream name already matches, high
 void __cdecl Interface_PrintLine(char const* text, char const* context)
 {
-    if (_FUN_004b7210() && _FUN_004b7210()->GetKey())
+    if (GetMaximumDepth() && GetMaximumDepth()->GetKey())
     {
         if (ConsoleManager::Instance(false) && ConsoleManager::Instance(true)->IsConsoleActive() || CombatController_GetShowVerboseMessages())
         {
@@ -3656,8 +3674,8 @@ void __cdecl Interface_PrintLine(char const* text, char const* context)
     }
 }
 
-namespace fnv_009721f0 {
-extern unsigned int _data_011c16bc;
+namespace fnv_AddtoGlobalCrimeList {
+extern unsigned int g_uiSharedDword;
 
 struct TESFormList
 {
@@ -3674,23 +3692,24 @@ struct G2
     void __thiscall AddHead(int* value);
 };
 
-struct FUN_009721f0_layout
+struct ProcessLists_layout
 {
     unsigned char padding[0x44];
     SL* bItemFound[5];
 };
 
-struct FUN_009721f0_shell
+struct AddtoGlobalCrimeList_Class
 {
     void AddObjectToList(TESFormList* apCrime);
 };
 
 // If objectList's first value is in [0,4], gets or creates the SL at that index, adds objectList to it if not already present, and stores it back.
 // @fnv 0x009721f0
+// src: XBOX_DEBUG_PDB 0x009721f0
 // pdb: ProcessLists::AddtoGlobalCrimeList | ProcessLists.obj | debug, call graph, high
 // pdb params: apCrime
 // pdb locals: pGlobalCrimeList
-void FUN_009721f0_shell::AddObjectToList(TESFormList* apCrime)
+void AddtoGlobalCrimeList_Class::AddObjectToList(TESFormList* apCrime)
 {
     if (apCrime)
     {
@@ -3698,7 +3717,7 @@ void FUN_009721f0_shell::AddObjectToList(TESFormList* apCrime)
         {
             if ((int)apCrime->GetFirst() < 5)
             {
-                SL* list = reinterpret_cast<FUN_009721f0_layout*>(this)->bItemFound[(int)apCrime->GetFirst()];
+                SL* list = reinterpret_cast<ProcessLists_layout*>(this)->bItemFound[(int)apCrime->GetFirst()];
 
                 if (!list)
                     list = new SL;
@@ -3706,14 +3725,14 @@ void FUN_009721f0_shell::AddObjectToList(TESFormList* apCrime)
                 if (!reinterpret_cast<LH*>(list)->IsInList(reinterpret_cast<int&>(apCrime)))
                     reinterpret_cast<G2*>(list)->AddHead(reinterpret_cast<int*>(&apCrime));
 
-                reinterpret_cast<FUN_009721f0_layout*>(this)->bItemFound[(int)apCrime->GetFirst()] = list;
+                reinterpret_cast<ProcessLists_layout*>(this)->bItemFound[(int)apCrime->GetFirst()] = list;
             }
         }
     }
 }
-}  // namespace fnv_009721f0
+}  // namespace fnv_AddtoGlobalCrimeList
 
-namespace fnv_009754f0 {
+namespace fnv_SaveGame {
 struct SaveManager;
 
 
@@ -3722,19 +3741,19 @@ struct TESFormList
     void* GetFirst();
 };
 
-struct _ref_008256d0_shell
+struct IsEmpty_ref_shell
 {
-    unsigned char _ref_008256d0();
+    unsigned char IsEmpty_008256d0();
 };
 
-struct FUN_009ebca0_shell
+struct WriteToSave_Class
 {
     void WriteToSave();
 };
 
-extern SaveManager* DAT_011de45c;
+extern SaveManager* g_TESSaveLoadGame_011de45c_2;
 
-struct FUN_009754f0_shell
+struct SaveGame_Class
 {
     void* pad[0x11];
     void* lists[5];
@@ -3743,12 +3762,12 @@ struct FUN_009754f0_shell
 };
 
 // @fnv 0x009754f0
-// src: COMMUNITY 0x009754f0
+// src: XBOX_DEBUG_PDB 0x009754f0
 // pdb: ProcessLists::SaveGame | ProcessLists.obj | debug, call graph, medium
 // pdb locals: i, icount, plist, pcount, pcrime
-void FUN_009754f0_shell::ProcessLists_SaveGame_Crimes()
+void SaveGame_Class::ProcessLists_SaveGame_Crimes()
 {
-    reinterpret_cast<TESSaveLoadGame*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&DAT_011e0e2c, 4);
+    reinterpret_cast<TESSaveLoadGame*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&g_fProcessListsAdvanceTime, 4);
 
     int i;
     unsigned int* time;
@@ -3757,14 +3776,14 @@ void FUN_009754f0_shell::ProcessLists_SaveGame_Crimes()
     for (i = 0; i < 5; ++i)
     {
         unsigned short count = 0;
-        time = reinterpret_cast<unsigned int*>(reinterpret_cast<const GameTimerRecord*>(DAT_011de45c)->GetTime());
-        reinterpret_cast<TESSaveLoadGame*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&count, 2);
+        time = reinterpret_cast<unsigned int*>(reinterpret_cast<const GameTimerRecord*>(g_TESSaveLoadGame_011de45c_2)->GetTime());
+        reinterpret_cast<TESSaveLoadGame*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&count, 2);
         list = lists[i];
 
-        while (list != 0 && !reinterpret_cast<_ref_008256d0_shell*>(list)->_ref_008256d0())
+        while (list != 0 && !reinterpret_cast<IsEmpty_ref_shell*>(list)->IsEmpty_008256d0())
         {
             BGSPerk* perk = reinterpret_cast<BSSimpleList<BGSPerk*>*>(list)->GetItem();
-            reinterpret_cast<FUN_009ebca0_shell*>(perk)->WriteToSave();
+            reinterpret_cast<WriteToSave_Class*>(perk)->WriteToSave();
             ++count;
             list = reinterpret_cast<TESFormList*>(list)->GetFirst();
         }
@@ -3772,9 +3791,9 @@ void FUN_009754f0_shell::ProcessLists_SaveGame_Crimes()
         *reinterpret_cast<unsigned short*>(time) = count;
     }
 }
-}  // namespace fnv_009754f0
+}  // namespace fnv_SaveGame
 
-struct FUN_00975ea0_shell
+struct InitActorLeveledItems_Class
 {
     unsigned int m_unused;
     MobileObjectProcessArray m_processArray;
@@ -3783,10 +3802,10 @@ struct FUN_00975ea0_shell
 
 // Iterates the low and middle-low process arrays and, for each living actor, calls its vtable slot at offset 0x208 with argument 1.
 // @fnv 0x00975ea0
-// src: XBOX_PDB 0x00975ea0
+// src: XBOX_RETAIL_PDB 0x00975ea0
 // pdb: ProcessLists::InitActorLeveledItems | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: i, processLevel, j, pmob, pactor
-void FUN_00975ea0_shell::ProcessLists_InitActorLeveledItems()
+void InitActorLeveledItems_Class::ProcessLists_InitActorLeveledItems()
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -3820,21 +3839,21 @@ void FUN_00975ea0_shell::ProcessLists_InitActorLeveledItems()
     }
 }
 
-bool FUN_009336c0(MobileObject* pCurrentObject);
+bool MobileObject_IsinDialogue(MobileObject* pCurrentObject);
 
 PlayerCharacter* _g_thePlayer;
 
-struct FUN_00974fc0_shell
+struct StopAllActorsInDialog_Class
 {
     void ProcessLists_StopAllActorsInDialog();
 };
 
-// Iterates the high-process list, and for each actor that passes FUN_009336c0 and is not the player, calls Unk_A2.
+// Iterates the high-process list, and for each actor that passes MobileObject_IsinDialogue and is not the player, calls Unk_A2.
 // @fnv 0x00974fc0
-// src: XBOX_PDB 0x00974fc0
+// src: XBOX_RETAIL_PDB 0x00974fc0
 // pdb: ProcessLists::StopAllActorsInDialog | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: pMob, i, pactor
-void FUN_00974fc0_shell::ProcessLists_StopAllActorsInDialog()
+void StopAllActorsInDialog_Class::ProcessLists_StopAllActorsInDialog()
 {
     MobileObject* i8;
     unsigned int pMob4;
@@ -3848,7 +3867,7 @@ void FUN_00974fc0_shell::ProcessLists_StopAllActorsInDialog()
         pactor = 0;
         if (i8 && i8->IsActor())
             pactor = (Actor*)i8;
-        if (pactor && ((::MobileObject*)pactor)->FUN_009336c0() &&
+        if (pactor && ((::MobileObject*)pactor)->MobileObject_IsinDialogue() &&
             ((::MobileObject*)pactor)->GetPackageTargetRef() != _g_thePlayer)
         {
             pactor->Unk_A2();
@@ -3856,7 +3875,7 @@ void FUN_00974fc0_shell::ProcessLists_StopAllActorsInDialog()
     }
 }
 
-struct FUN_00978420_shell
+struct UpdateHighListAnimation_Class
 {
     unsigned int m_unknown;
     MobileObjectProcessArray m_processArray;
@@ -3866,11 +3885,11 @@ struct FUN_00978420_shell
 
 // Iterates the high-priority process array and calls M154(f) on each entry that is an actor.
 // @fnv 0x00978420
-// src: XBOX_DEBUG_PDB 0x00978420 (was COMMUNITY)
+// src: XBOX_DEBUG_PDB 0x00978420
 // pdb: ProcessLists::UpdateHighListAnimation | ProcessLists.obj | debug, call graph, high
 // pdb params: afDelta, abSleeping
 // pdb locals: pact, pmob, i
-void FUN_00978420_shell::ProcessLists_UpdateHighListAnimation(float afDelta, int abSleeping)
+void UpdateHighListAnimation_Class::ProcessLists_UpdateHighListAnimation(float afDelta, int abSleeping)
 {
     MobileObject* pObject5 = 0;
     MobileObject* pActor2 = 0;
@@ -3890,10 +3909,10 @@ void FUN_00978420_shell::ProcessLists_UpdateHighListAnimation(float afDelta, int
 
 struct LinkedListNode
 {
-    int FUN_005ae380();
-    void** FUN_006815c0();
-    void FUN_00726c60(void** item);
-    LinkedListNode* FUN_00726070();
+    int srand_005ae380();
+    void** GetItem_Class_006815c0();
+    void SetItem(void** item);
+    LinkedListNode* BSstrcat_00726070();
     void BSSimpleList_BubbleSort(int(__cdecl* compare)(void*, void*));
 };
 // @fnv 0x007a8790
@@ -3907,7 +3926,7 @@ void LinkedListNode::BSSimpleList_BubbleSort(int(__cdecl* compare)(void*, void*)
     LinkedListNode* previous = 0;
     if (current != 0)
     {
-        int iterations = current->FUN_005ae380();
+        int iterations = current->srand_005ae380();
         bool swapped = true;
         while (iterations && swapped)
         {
@@ -3916,17 +3935,17 @@ void LinkedListNode::BSSimpleList_BubbleSort(int(__cdecl* compare)(void*, void*)
             {
                 if (previous != 0)
                 {
-                    void* currentItem = *current->FUN_006815c0();
-                    void* previousItem = *previous->FUN_006815c0();
+                    void* currentItem = *current->GetItem_Class_006815c0();
+                    void* previousItem = *previous->GetItem_Class_006815c0();
                     if (compare(previousItem, currentItem) > 0)
                     {
-                        current->FUN_00726c60(&previousItem);
-                        previous->FUN_00726c60(&currentItem);
+                        current->SetItem(&previousItem);
+                        previous->SetItem(&currentItem);
                         swapped = true;
                     }
                 }
                 previous = current;
-                current = current->FUN_00726070();
+                current = current->BSstrcat_00726070();
             }
             --iterations;
         }
@@ -4151,7 +4170,7 @@ class ProcessLoopX
     unsigned char Get450FF0();
 };
 
-struct FUN_0096cca0_shell
+struct RunActorAnimationUpdates_Class
 {
     unsigned int m_unk0;
     MobileObjectProcessArray m_processArray;
@@ -4159,10 +4178,10 @@ struct FUN_0096cca0_shell
 };
 
 // @fnv 0x0096cca0
-// src: COMMUNITY 0x0096cca0
+// src: XBOX_RETAIL_PDB 0x0096cca0
 // pdb: ProcessLists::RunActorAnimationUpdates | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: i, pmob, pcell, pact
-void FUN_0096cca0_shell::ProcessLists_RunActorAnimationUpdates()
+void RunActorAnimationUpdates_Class::ProcessLists_RunActorAnimationUpdates()
 {
     unsigned int i;
     for (i = m_processArray.GetHead((PROCESS_TYPE)0); i < m_processArray.GetTail((PROCESS_TYPE)0); i++)
@@ -4464,8 +4483,8 @@ struct ProcTaskManager
 {
     void Queue(ProcParallelTask*);
 };
-extern ProcTaskManager* DAT_01202df4_mgr;
-extern Setting g_011f126c;
+extern ProcTaskManager* g_pTaskQueueParallelManager_mgr;
+extern Setting bTaskletActorAnimMovementUpdates;
 struct ProcScrapArray
 {
     ProcScrapArray();
@@ -4485,7 +4504,7 @@ struct ProcListsExt : public ProcessLists
 };
 
 // @fnv 0x0096cda0
-// src: COMMUNITY 0x0096cda0
+// src: XBOX_RETAIL_PDB 0x0096cda0
 // pdb: ProcessLists::ParallelActorAnimationMovementUpdates | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: ifirstActor, buseParallelTask, ilastActor, inumActors, actorArray, i, pmob, pact, actorArrayTask
 void ProcListsExt::ProcessLists_ParallelActorAnimationMovementUpdates()
@@ -4493,7 +4512,7 @@ void ProcListsExt::ProcessLists_ParallelActorAnimationMovementUpdates()
     unsigned int head8 = m_kMobileObjectProcessList.GetHead((PROCESS_TYPE)0);
     unsigned int tailVal = m_kMobileObjectProcessList.GetTail((PROCESS_TYPE)0);
     unsigned int count = tailVal - head8;
-    bool bParallel = *g_011f126c.Bool();
+    bool bParallel = *bTaskletActorAnimMovementUpdates.Bool();
     if (count)
     {
         ProcScrapArray actors;
@@ -4519,7 +4538,7 @@ void ProcListsExt::ProcessLists_ParallelActorAnimationMovementUpdates()
         {
             ProcParallelTask kTask;
             kTask.Init(ProcTaskFunc, &actors, actors.GetSize());
-            DAT_01202df4_mgr->Queue(&kTask);
+            g_pTaskQueueParallelManager_mgr->Queue(&kTask);
         }
     }
 }
@@ -4534,7 +4553,7 @@ struct CellProcessState
 
 struct CellProcessType
 {
-    int FUN_0041ca90();
+    int GetPackType_Class();
 };
 
 struct CellProcessManager
@@ -4548,13 +4567,13 @@ struct CellProcessManager
 struct ActorProcessProxy
 {
     CellProcessManager* BSFile_GetDevice();
-    int FUN_008d8520();
+    int BSShaderNoLightingProperty_GetBaseTexture();
     CellProcessType* Actor_GetPackageSetAsPcurrent();
-    int FUN_00931850();
+    int GetCurrentProcessLevel_00931850();
     void Actor_EndInterruptPackage(int flag);
 };
 
-extern float DAT_01084838;
+extern float kFloat_3600;
 
 // @fnv 0x0096d520
 // pdb: ProcessLists::~ProcessLists | ProcessLists.obj | retail, object-file run extension, low
@@ -4584,20 +4603,20 @@ void __cdecl ProcessPlayerCellActors()
             MobileObject* actor = firstIt->GetItem();
             if (actor && actor != pPlayer)
             {
-                if (reinterpret_cast<ActorProcessProxy*>(actor)->FUN_008d8520())
+                if (reinterpret_cast<ActorProcessProxy*>(actor)->BSShaderNoLightingProperty_GetBaseTexture())
                 {
                     CellProcessType* process = reinterpret_cast<ActorProcessProxy*>(actor)->Actor_GetPackageSetAsPcurrent();
                     CellProcessType* replacement =
                         reinterpret_cast<ActorProcessProxy*>(actor)->BSFile_GetDevice()->ExtraDataList_GetPackageExtra();
                     if (replacement)
                         process = replacement;
-                    if (!process || (process->FUN_0041ca90() != 1 && process->FUN_0041ca90() != 7))
+                    if (!process || (process->GetPackType_Class() != 1 && process->GetPackType_Class() != 7))
                     {
                         actorsToExamine->AddHead(actor);
                     }
                     else
                     {
-                        int result = reinterpret_cast<ActorProcessProxy*>(actor)->FUN_00931850();
+                        int result = reinterpret_cast<ActorProcessProxy*>(actor)->GetCurrentProcessLevel_00931850();
                         if (result)
                         {
                             typedef void(__thiscall * VirtualAction)(MobileObject*, int);
@@ -4605,7 +4624,7 @@ void __cdecl ProcessPlayerCellActors()
                             reinterpret_cast<VirtualAction>((*reinterpret_cast<void***>(actor))[0x10D])(actor, 0);
                             reinterpret_cast<ActorProcessProxy*>(actor)->Actor_EndInterruptPackage(0);
                             reinterpret_cast<VirtualFloat>((*reinterpret_cast<void***>(actor))[0x97])(actor,
-                                                                                                      DAT_01084838);
+                                                                                                      kFloat_3600);
                         }
                     }
                 }
@@ -4630,36 +4649,36 @@ void __cdecl ProcessPlayerCellActors()
     }
 }
 
-struct Settings970d50
+struct Calendar_Settings
 {
-    float FUN_00867da0();
+    float GetHour();
     int Calendar_GetYear();
-    int FUN_00867d20();
-    bool FUN_00867d60();
+    int GetMonth();
+    bool GetDay();
 };
-extern Settings970d50 DAT_011de7b8;
+extern Calendar_Settings g_calendar_011de7b8_2;
 extern float g_f5920GameTime;
-extern int DAT_011e035c;
-extern int DAT_011a39c4;
-extern bool DAT_011e0360;
+extern int g_u5920Day;
+extern int g_u5920Hour;
+extern bool g_c5920Minute;
 
 void __cdecl Script_InitActionList(::Actor*, void*);
 
-struct Lists970d50 : ProcessLists
+struct ProcessLists_Lists : ProcessLists
 {
     void ProcessLists_InitPackageLocations();
 };
 // @fnv 0x00970d50
-// src: XBOX_PDB 0x00970d50
+// src: XBOX_RETAIL_PDB 0x00970d50
 // pdb: ProcessLists::InitPackageLocations | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: pMob, i, pactor
-void Lists970d50::ProcessLists_InitPackageLocations()
+void ProcessLists_Lists::ProcessLists_InitPackageLocations()
 {
     MobileObject* object = 0;
-    g_f5920GameTime = DAT_011de7b8.FUN_00867da0();
-    DAT_011e035c = DAT_011de7b8.Calendar_GetYear();
-    DAT_011a39c4 = DAT_011de7b8.FUN_00867d20();
-    DAT_011e0360 = DAT_011de7b8.FUN_00867d60();
+    g_f5920GameTime = g_calendar_011de7b8_2.GetHour();
+    g_u5920Day = g_calendar_011de7b8_2.Calendar_GetYear();
+    g_u5920Hour = g_calendar_011de7b8_2.GetMonth();
+    g_c5920Minute = g_calendar_011de7b8_2.GetDay();
     for (unsigned int index = m_kMobileObjectProcessList.GetHead((PROCESS_TYPE)3);
          index < m_kMobileObjectProcessList.GetTail((PROCESS_TYPE)3); ++index)
     {
@@ -4670,14 +4689,14 @@ void Lists970d50::ProcessLists_InitPackageLocations()
         if (actor)
         {
             Script_InitActionList(actor, actor->BSFile_GetDevice());
-            if (actor->FUN_00440d80() || !actor->BGSSaveFormBuffer_GetForm() || actor->GetActorValue((ActorValue::Index)16) <= 0)
+            if (actor->IsDeleted_00440d80_2() || !actor->BGSSaveFormBuffer_GetForm() || actor->GetActorValue((ActorValue::Index)16) <= 0)
             {
-                if (!actor->FUN_00440d80() && actor->BGSSaveFormBuffer_GetForm() && actor->GetActorValue((ActorValue::Index)16) <= 0)
+                if (!actor->IsDeleted_00440d80_2() && actor->BGSSaveFormBuffer_GetForm() && actor->GetActorValue((ActorValue::Index)16) <= 0)
                 {
-                    actor->FUN_008a1800(2);
+                    actor->Actor_SetLifeState(2);
                 }
-                if (actor->FUN_008d8520())
-                    ((::PathfindQueueStorage_processlists*)&m_kMobileObjectProcessList)->ProcessArray_RemoveActor_0096aaf0(object, 3);
+                if (actor->BSShaderNoLightingProperty_GetBaseTexture())
+                    ((::PathfindQueueStorage_processlists*)&m_kMobileObjectProcessList)->RemoveActor(object, 3);
             }
             else
             {
@@ -4687,18 +4706,18 @@ void Lists970d50::ProcessLists_InitPackageLocations()
     }
 }
 
-extern void* DAT_011dea3c;
+extern void* g_thePlayer_011dea3c_2;
 
-// Compares the values returned by FUN_005723b0 for pA and pB, returning -1, 0 or 1.
+// Compares the values returned by GetDistanceFromReference for pA and pB, returning -1, 0 or 1.
 // @fnv 0x00970ee0
-// src: XBOX_PDB 0x00970ee0
+// src: XBOX_RETAIL_PDB 0x00970ee0
 // pdb: ProcessLists::DistanceListCompareFn | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apCompare1, apCompare2
 // pdb locals: fdist1, fdist2
 int __cdecl ProcessLists_DistanceListCompareFn(Actor* apCompare1, Actor* apCompare2)
 {
-    float fB = ((::TESObjectREFR*)apCompare1)->TESObjectREFR_GetDistanceFromReference(static_cast<TESObjectREFR*>(DAT_011dea3c), 0, 0);
-    float fA = ((::TESObjectREFR*)apCompare2)->TESObjectREFR_GetDistanceFromReference(static_cast<TESObjectREFR*>(DAT_011dea3c), 0, 0);
+    float fB = ((::TESObjectREFR*)apCompare1)->TESObjectREFR_GetDistanceFromReference(static_cast<TESObjectREFR*>(g_thePlayer_011dea3c_2), 0, 0);
+    float fA = ((::TESObjectREFR*)apCompare2)->TESObjectREFR_GetDistanceFromReference(static_cast<TESObjectREFR*>(g_thePlayer_011dea3c_2), 0, 0);
     int result;
     if (fB < fA)
         result = -1;
@@ -4707,24 +4726,24 @@ int __cdecl ProcessLists_DistanceListCompareFn(Actor* apCompare1, Actor* apCompa
     return result;
 }
 
-struct S_972600_Crime
+struct ProcessLists_Crime
 {
-    int FUN_00726070();
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    int FUN_0044ddc0();
-    int FUN_0045cd60();
+    int BSstrcat_00726070();
+    int GetFormID_0084e3a0_2();
+    int GetFlags_0044ddc0_2();
+    int GetNext_0045cd60();
     bool IsActorInList(int);
 };
-struct S_972600_Node
+struct IsCrimeinGlobalCrimeList_Node
 {
-    S_972600_Crime** FUN_006815c0();
-    S_972600_Node* FUN_00726070();
+    ProcessLists_Crime** GetItem_Class_006815c0();
+    IsCrimeinGlobalCrimeList_Node* BSstrcat_00726070();
 };
-struct S_972600_Lists
+struct IsCrimeinGlobalCrimeList_Lists
 {
     int unk00;
     int unk04[16];
-    S_972600_Node* unk44[6];
+    IsCrimeinGlobalCrimeList_Node* unk44[6];
     bool ProcessLists_IsCrimeinGlobalCrimeList(int a, int b, int c, int d, int e, int f);
 };
 // Scans the crime list at index d for an entry matching the given filters and returns true if one is found.
@@ -4733,54 +4752,54 @@ struct S_972600_Lists
 // pdb: ProcessLists::IsCrimeinGlobalCrimeList | ProcessLists.obj | debug, call graph (shared callers), high
 // pdb params: apTarget, apCriminal, apAwareCrime, aeType, apform, aiCrimeNumber
 // pdb locals: pitem, pGlobalCrimeList, pcrime
-bool S_972600_Lists::ProcessLists_IsCrimeinGlobalCrimeList(int a, int b, int c, int aiListIndex, int aiUnused, int f)
+bool IsCrimeinGlobalCrimeList_Lists::ProcessLists_IsCrimeinGlobalCrimeList(int a, int b, int c, int aiListIndex, int aiUnused, int f)
 {
     if (aiListIndex <= -1 || aiListIndex > 5)
         return false;
-    S_972600_Node* pHead = unk44[aiListIndex];
-    S_972600_Node* pNode = pHead;
-    while (pNode && *pNode->FUN_006815c0())
+    IsCrimeinGlobalCrimeList_Node* pHead = unk44[aiListIndex];
+    IsCrimeinGlobalCrimeList_Node* pNode = pHead;
+    while (pNode && *pNode->GetItem_Class_006815c0())
     {
-        S_972600_Crime* crime = *pNode->FUN_006815c0();
-        pNode = pNode->FUN_00726070();
-        if ((crime->FUN_00726070() == aiListIndex || aiListIndex == -1) && crime->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == b &&
-            (crime->FUN_0044ddc0() == a || a == 0) && (f == -1 || f == crime->FUN_0045cd60()) &&
+        ProcessLists_Crime* crime = *pNode->GetItem_Class_006815c0();
+        pNode = pNode->BSstrcat_00726070();
+        if ((crime->BSstrcat_00726070() == aiListIndex || aiListIndex == -1) && crime->GetFormID_0084e3a0_2() == b &&
+            (crime->GetFlags_0044ddc0_2() == a || a == 0) && (f == -1 || f == crime->GetNext_0045cd60()) &&
             (c == 0 || crime->IsActorInList(c)))
             return true;
     }
     return false;
 }
 
-struct FUN_009726e0_idx
+struct ProcessLists_idx
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
 };
 
-struct FUN_009726e0_elem
+struct BSSimpleList_VATS_COMMAND_elem
 {
-    void RemoveMatchingItem(FUN_009726e0_idx** pp);
+    void RemoveMatchingItem(ProcessLists_idx** pp);
 };
 
-struct FUN_009726e0_cls
+struct RemoveCrimeGlobalCrimeList_Class
 {
     char pad[0x44];
-    FUN_009726e0_elem* m_44[6];
-    void ProcessLists_RemoveCrimeGlobalCrimeList(FUN_009726e0_idx* apCrime);
+    BSSimpleList_VATS_COMMAND_elem* m_44[6];
+    void ProcessLists_RemoveCrimeGlobalCrimeList(ProcessLists_idx* apCrime);
 };
 
 // @fnv 0x009726e0
-// src: COMMUNITY 0x009726e0
+// src: XBOX_RETAIL_PDB 0x009726e0
 // pdb: ProcessLists::RemoveCrimeGlobalCrimeList | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apCrime
 // pdb locals: pGlobalCrimeList
-void FUN_009726e0_cls::ProcessLists_RemoveCrimeGlobalCrimeList(FUN_009726e0_idx* apCrime)
+void RemoveCrimeGlobalCrimeList_Class::ProcessLists_RemoveCrimeGlobalCrimeList(ProcessLists_idx* apCrime)
 {
-    if (apCrime == 0 || apCrime->FUN_00726070() <= -1 || apCrime->FUN_00726070() > 5)
+    if (apCrime == 0 || apCrime->BSstrcat_00726070() <= -1 || apCrime->BSstrcat_00726070() > 5)
     {
     }
     else
     {
-        FUN_009726e0_elem* e = m_44[apCrime->FUN_00726070()];
+        BSSimpleList_VATS_COMMAND_elem* e = m_44[apCrime->BSstrcat_00726070()];
         if (e != 0)
         {
             e->RemoveMatchingItem(&apCrime);
@@ -4790,15 +4809,15 @@ void FUN_009726e0_cls::ProcessLists_RemoveCrimeGlobalCrimeList(FUN_009726e0_idx*
 
 class ContNode;
 
-struct FUN_009727c0_list
+struct ProcessLists_GetCrimeByIndex_list
 {
-    bool _ref_008256d0();
-    Crime** FUN_006815c0();
+    bool IsEmpty_008256d0();
+    Crime** GetItem_Class_006815c0();
 };
 
-ContNode* __fastcall FUN_00726070(ContNode* node);
+ContNode* __fastcall BSstrcat_00726070(ContNode* node);
 
-struct FUN_009727c0_shell : public ProcessLists
+struct ProcessLists_GetCrimeByIndex_Class : public ProcessLists
 {
     Crime* ProcessLists_GetCrimeByIndex(int listIndex, unsigned short crimeIndex);
 };
@@ -4810,74 +4829,74 @@ struct FUN_009727c0_shell : public ProcessLists
 // pdb note: debug build links it to ProcessLists::GetCrimeByIndex
 // pdb params: apCrime
 // pdb locals: pGlobalCrimeList
-Crime* FUN_009727c0_shell::ProcessLists_GetCrimeByIndex(int listIndex, unsigned short crimeIndex)
+Crime* ProcessLists_GetCrimeByIndex_Class::ProcessLists_GetCrimeByIndex(int listIndex, unsigned short crimeIndex)
 {
     void FNV_Warning(const char* text, ...);
     unsigned short i = 0;
-    FUN_009727c0_list* node = reinterpret_cast<FUN_009727c0_list*>(m_pkCrimeLists[listIndex]);
-    while (node != 0 && !node->_ref_008256d0())
+    ProcessLists_GetCrimeByIndex_list* node = reinterpret_cast<ProcessLists_GetCrimeByIndex_list*>(m_pkCrimeLists[listIndex]);
+    while (node != 0 && !node->IsEmpty_008256d0())
     {
         if (i == crimeIndex)
         {
-            return *node->FUN_006815c0();
+            return *node->GetItem_Class_006815c0();
         }
         i++;
-        node = reinterpret_cast<FUN_009727c0_list*>(FUN_00726070(reinterpret_cast<ContNode*>(node)));
+        node = reinterpret_cast<ProcessLists_GetCrimeByIndex_list*>(BSstrcat_00726070(reinterpret_cast<ContNode*>(node)));
     }
     FNV_Warning("AI: When trying to get a crime by its index, the index was larger than the size of the crime list.");
     return 0;
 }
 
-struct List_973590
+struct ProcessLists_List
 {
     bool BSSimpleList_TESLevSpell_IsInList(Actor*&);
-    void FUN_005ae3d0(Actor*&);
+    void AddHead_005ae3d0(Actor*&);
 };
-struct Node_973590
+struct ProcessLists_Node
 {
-    bool FUN_008256d0();
-    Actor** FUN_006815c0();
-    Node_973590* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    Actor** GetItem_Class_006815c0();
+    ProcessLists_Node* BSstrcat_00726070();
 };
-struct Extra_973590
+struct ProcessLists_Extra
 {
     int unk00;
     int unk04;
     int unk08;
-    Node_973590* followers;
+    ProcessLists_Node* followers;
 };
-struct ExtraList_973590
+struct ExtraDataList_ExtraList
 {
-    Extra_973590* ExtraDataList_GetFollowerExtra();
+    ProcessLists_Extra* ExtraDataList_GetFollowerExtra();
 };
 
-struct FUN_00973590_shell
+struct BuildFollowerListRecursive_Class
 {
     int unk00;
     ::MobileObjectProcessArray processes;
-    void ProcessLists_BuildFollowerListRecursive(Actor* apActor, List_973590* aReturnList);
+    void ProcessLists_BuildFollowerListRecursive(Actor* apActor, ProcessLists_List* aReturnList);
 };
 // Recursively collects followers and actors whose package targets the given actor into output, skipping already-listed ones.
 // @fnv 0x00973590
-// src: COMMUNITY 0x00973590
+// src: XBOX_RETAIL_PDB 0x00973590
 // pdb: ProcessLists::BuildFollowerListRecursive | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apActor, aReturnList
 // pdb locals: pMob, pfollow, pfollowList, pactor, i
-void FUN_00973590_shell::ProcessLists_BuildFollowerListRecursive(Actor* apActor, List_973590* aReturnList)
+void BuildFollowerListRecursive_Class::ProcessLists_BuildFollowerListRecursive(Actor* apActor, ProcessLists_List* aReturnList)
 {
-    Extra_973590* extra = reinterpret_cast<ExtraList_973590*>(((::Actor*)apActor)->BSFile_GetDevice())->ExtraDataList_GetFollowerExtra();
+    ProcessLists_Extra* extra = reinterpret_cast<ExtraDataList_ExtraList*>(((::Actor*)apActor)->BSFile_GetDevice())->ExtraDataList_GetFollowerExtra();
     if (extra)
     {
-        Node_973590* node = extra->followers;
-        while (node && !node->FUN_008256d0())
+        ProcessLists_Node* node = extra->followers;
+        while (node && !node->IsEmpty_Class_008256d0())
         {
-            Actor* follower = *node->FUN_006815c0();
+            Actor* follower = *node->GetItem_Class_006815c0();
             if (!aReturnList->BSSimpleList_TESLevSpell_IsInList(follower))
             {
-                aReturnList->FUN_005ae3d0(follower);
+                aReturnList->AddHead_005ae3d0(follower);
                 ProcessLists_BuildFollowerListRecursive(follower, aReturnList);
             }
-            node = node->FUN_00726070();
+            node = node->BSstrcat_00726070();
         }
     }
     MobileObject* mobile = 0;
@@ -4888,12 +4907,12 @@ void FUN_00973590_shell::ProcessLists_BuildFollowerListRecursive(Actor* apActor,
         if (mobile && mobile->IsActor())
         {
             actor = (Actor*)mobile;
-            if (((::Actor*)actor)->FUN_009344a0() &&
-                (reinterpret_cast<TESPackage*>(((::Actor*)actor)->FUN_009344a0())->GetPackType() == 2 ||
-                 reinterpret_cast<TESPackage*>(((::Actor*)actor)->FUN_009344a0())->GetPackType() == 7) &&
+            if (((::Actor*)actor)->MobileObject_GetCurrentPackage() &&
+                (reinterpret_cast<TESPackage*>(((::Actor*)actor)->MobileObject_GetCurrentPackage())->GetPackType() == 2 ||
+                 reinterpret_cast<TESPackage*>(((::Actor*)actor)->MobileObject_GetCurrentPackage())->GetPackType() == 7) &&
                 ((::Actor*)actor)->GetCombatOpponent() == apActor && !aReturnList->BSSimpleList_TESLevSpell_IsInList(actor))
             {
-                aReturnList->FUN_005ae3d0(actor);
+                aReturnList->AddHead_005ae3d0(actor);
                 ProcessLists_BuildFollowerListRecursive(actor, aReturnList);
             }
         }
@@ -5044,7 +5063,7 @@ struct S973_Array
     S973_Actor* GetAt973(unsigned int auiIndex);
 };
 
-struct FUN_00973ab0_shell
+struct FindUsableActorInArray_Class
 {
     int unk00;
     S973_Array kArray;
@@ -5057,7 +5076,7 @@ struct FUN_00973ab0_shell
 // pdb note: debug build links it to ProcessLists::RemoveActorInCombatFollowerFleeTargetLists
 // pdb params: pRef
 // pdb locals: pMob, pSeller, pactor, i, ptemp
-S973_Actor* FUN_00973ab0_shell::FindUsableActorInArray(S973_Ref* apRef)
+S973_Actor* FindUsableActorInArray_Class::FindUsableActorInArray(S973_Ref* apRef)
 {
     S973_Actor* pResult5 = 0;
     S973_Actor* pActor2 = 0;
@@ -5099,16 +5118,16 @@ S973_Actor* FUN_00973ab0_shell::FindUsableActorInArray(S973_Ref* apRef)
     return pResult5;
 }
 
-struct FUN_00973cb0_cls : public ProcessLists
+struct RemoveActorInDetectionLists_Class : public ProcessLists
 {
     void ProcessLists_RemoveActorInDetectionLists(Actor* apActor);
 };
 // @fnv 0x00973cb0
-// src: COMMUNITY 0x00973cb0
+// src: XBOX_RETAIL_PDB 0x00973cb0
 // pdb: ProcessLists::RemoveActorInDetectionLists | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: pMob, i, pactor
-void FUN_00973cb0_cls::ProcessLists_RemoveActorInDetectionLists(Actor* apActor)
+void RemoveActorInDetectionLists_Class::ProcessLists_RemoveActorInDetectionLists(Actor* apActor)
 {
     MobileObject* object = 0;
     for (unsigned int i = 0; i < m_kMobileObjectProcessList.GetTail((PROCESS_TYPE)0); ++i)
@@ -5127,7 +5146,7 @@ void FUN_00973cb0_cls::ProcessLists_RemoveActorInDetectionLists(Actor* apActor)
     }
 }
 
-// FUN_00973fd0 candidate (b6121)
+// AddTempEffect candidate (b6121)
 class FnvArgObj
 {
   public:
@@ -5190,7 +5209,7 @@ class FnvSubObj
     void Process(FnvTemp* t);
 };
 
-class FUN_00973fd0_cls
+class AddTempEffect_Class
 {
   public:
     int unk00;
@@ -5223,10 +5242,10 @@ class FUN_00973fd0_cls
 
 // If arg is non-null, calls Unk_9C and dispatches to m_60.Process or m_58.Process with a temporary FnvTemp built from arg, depending on the returned case.
 // @fnv 0x00973fd0
-// src: XBOX_PDB 0x00973fd0
+// src: XBOX_RETAIL_PDB 0x00973fd0
 // pdb: ProcessLists::AddTempEffect | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apTempEffect
-void FUN_00973fd0_cls::ProcessLists_AddTempEffect(FnvArgObj* apTempEffect)
+void AddTempEffect_Class::ProcessLists_AddTempEffect(FnvArgObj* apTempEffect)
 {
     if (apTempEffect != 0)
     {
@@ -5364,54 +5383,54 @@ struct ObjV
     virtual void v48();
     virtual void v49();
     virtual void Fn();
-    int FUN_00441110();
+    int GetMinLevel_00441110();
     void SetByteAt24(bool);
 };
 struct Base9749
 {
-    void* FUN_006815c0();
+    void* GetItem_Class_006815c0();
 };
 struct BNode9749
 {
     bool BSSimpleList_NiRefObjectPtr_IsEmpty();
-    BNode9749* FUN_00726070();
-    void* FUN_006815c0();
+    BNode9749* BSstrcat_00726070();
+    void* GetItem_Class_006815c0();
 };
 struct Mid9749
 {
     ObjV* Modelloader_GetReferencedThis();
 };
-extern int DAT_011dc6b4;
+extern int MagicHitEffect_ms_RTTI;
 bool __cdecl NiObject_IsKindOf(const void*, ObjV*);
-struct FUN_009749b0_shell
+struct FinishMagicHitEffect_Class
 {
     char pad[0x60];
     BNode9749 list;
     void ProcessLists_FinishMagicHitEffect(int apEffectTarget);
 };
 // @fnv 0x009749b0
-// src: COMMUNITY 0x009749b0
+// src: XBOX_RETAIL_PDB 0x009749b0
 // pdb: ProcessLists::FinishMagicHitEffect | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apEffectTarget
 // pdb locals: pelist, peffect, phitEffect
-void FUN_009749b0_shell::ProcessLists_FinishMagicHitEffect(int apEffectTarget)
+void FinishMagicHitEffect_Class::ProcessLists_FinishMagicHitEffect(int apEffectTarget)
 {
     if (!list.BSSimpleList_NiRefObjectPtr_IsEmpty())
     {
         BNode9749* n = &list;
         while (n)
         {
-            ObjV* o = ((Mid9749*)n->FUN_006815c0())->Modelloader_GetReferencedThis();
-            if (o && NiObject_IsKindOf(&DAT_011dc6b4, o))
+            ObjV* o = ((Mid9749*)n->GetItem_Class_006815c0())->Modelloader_GetReferencedThis();
+            if (o && NiObject_IsKindOf(&MagicHitEffect_ms_RTTI, o))
             {
                 ObjV* r = o;
-                if (r->FUN_00441110() == apEffectTarget)
+                if (r->GetMinLevel_00441110() == apEffectTarget)
                 {
                     r->Fn();
                     r->SetByteAt24(true);
                 }
             }
-            n = n->FUN_00726070();
+            n = n->BSstrcat_00726070();
         }
     }
 }
@@ -5435,7 +5454,7 @@ struct EffectSelectionMethods : public ProcessLists
 };
 
 // @fnv 0x00974e90
-// src: COMMUNITY 0x00974e90
+// src: XBOX_RETAIL_PDB 0x00974e90
 // pdb: ProcessLists::FlareHitEffect | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apEffectTarget, aeFlareType
 // pdb locals: effectAge, pflareEffect, pelist, peffect, pshaderEffect, pae
@@ -5480,6 +5499,7 @@ struct PLTempEffectSaver : public ProcessLists
 };
 
 // @fnv 0x009756c0
+// src: XBOX_RETAIL_PDB 0x009756c0
 // pdb: ProcessLists::SaveGame | ProcessLists.obj | retail, object-file gap fill, medium
 // pdb note: debug build links it to ProcessLists::LoadTempEffectsList
 // pdb locals: i, icount, plist, pcount, pcrime
@@ -5519,7 +5539,7 @@ void PLTempEffectSaver::SaveTempEffects()
     *countPtr = count;
 }
 
-namespace fnv_00976680 {
+namespace fnv_ReferDestructorNullOut {
 struct Obj;
 struct Obj
 {
@@ -6067,34 +6087,34 @@ struct Obj
     Obj* BSFile_GetDevice();
     Obj* ExtraDataList_GetFollowerExtra();
     void RemoveMatchingItem(void* a);
-    Obj* FUN_008d8520();
+    Obj* BSShaderNoLightingProperty_GetBaseTexture();
     Obj* EffectSetting_GetLight();
     void EffectSetting_SetLight(int a);
     bool TESForm_IsStillLoading();
     Obj* Actor_GetPackageSetAsPcurrent();
-    bool FUN_00674d40();
-    int FUN_0041ca90();
-    Obj* FUN_00671d10();
-    Obj* FUN_00680020();
+    bool IsMustComplete_00674d40();
+    int GetPackType_Class();
+    Obj* GetData_00671d10();
+    Obj* GetTargReference();
     void SetPackageTarget(int a);
-    Obj* GetLocationReference_00676140(Obj* a);
+    Obj* GetLocationReference(Obj* a);
     void SetPackageLocation(int a);
     Obj* Actor_GetCurrentPackageTarget();
-    bool FUN_009336c0();
-    Obj* FUN_009344a0();
+    bool MobileObject_IsinDialogue();
+    Obj* MobileObject_GetCurrentPackage();
     void Actor_EndInterruptPackage(int a);
     void Actor_CheckDeletedCaster(int apMagicCaster);
     Obj* BaseExtraList_GetExtraData(unsigned char a);
     bool Actor_IsFleeing(int a);
-    Obj* FUN_005e3fc0();
-    void FUN_00994ef0(int a);
+    Obj* GetInterfaceAuxiliaryNode();
+    void SetFieldAtA4(int a);
     void Actor_RemoveFleeTarget(Obj* a);
     bool Actor_IsInCombat();
-    void RemoveTarget_0097f9c0(Obj* a);
+    void RemoveTarget(Obj* a);
     Obj* ExtraDataList_RemoveFollower(Obj* a);
     void Actor_SetCurrentTarget(int apRef);
     void Projectile_CheckRefDeleted(Obj* apDeletedRef);
-    bool FUN_00440da0();
+    bool GetDisabled_00440da0_2();
     void Explosion_CheckRefDeleted(Obj* apDeletedRef);
     void ProcessCombatTarget(Obj* a);
 };
@@ -6107,12 +6127,12 @@ struct ArrObj
 // Exe 0x00976680: unit-local ListNode view; declarations and layout are preserved.
 struct ProcesslistsListNodeView
 {
-    bool FUN_008256d0();
-    Obj** FUN_006815c0();
-    ProcesslistsListNodeView* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    Obj** GetItem_Class_006815c0();
+    ProcesslistsListNodeView* BSstrcat_00726070();
 };
-extern Obj* DAT_011f1958;
-extern Obj* DAT_011dea3c;
+extern Obj* BGSSaveLoadGlobalDataWorldspacePtr_011f1958_2;
+extern Obj* g_thePlayer_011dea3c_2;
 struct Host
 {
     int u00;
@@ -6137,7 +6157,7 @@ struct Host
 
 // Clears references to param across the array and node list, resetting owners, packages and base objects that point at it, then calls RemoveActor.
 // @fnv 0x00976680
-// src: XBOX_PDB 0x00976680
+// src: XBOX_RETAIL_PDB 0x00976680
 // pdb: ProcessLists::ReferDestructorNullOut | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: plist, pMob, i, pactor, pproc, pCurrentrunning, pcurrentpack, pextrapack, pcast, pflee, pbasepack, pcombat, pprojectile, pexplosion
@@ -6171,24 +6191,24 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
     Obj* objA6;
     int i8;
 
-    DAT_011f1958->ProcessCombatTarget(apActor);
+    BGSSaveLoadGlobalDataWorldspacePtr_011f1958_2->ProcessCombatTarget(apActor);
     if (apActor->v100())
     {
-        if (DAT_011dea3c->BSFile_GetDevice()->ExtraDataList_GetFollowerExtra() != 0)
+        if (g_thePlayer_011dea3c_2->BSFile_GetDevice()->ExtraDataList_GetFollowerExtra() != 0)
         {
-            if (DAT_011dea3c->BSFile_GetDevice()->ExtraDataList_GetFollowerExtra()->f0c != 0)
+            if (g_thePlayer_011dea3c_2->BSFile_GetDevice()->ExtraDataList_GetFollowerExtra()->f0c != 0)
             {
                 tmpParam3 = apActor;
-                DAT_011dea3c->BSFile_GetDevice()->ExtraDataList_GetFollowerExtra()->f0c->RemoveMatchingItem(&tmpParam3);
+                g_thePlayer_011dea3c_2->BSFile_GetDevice()->ExtraDataList_GetFollowerExtra()->f0c->RemoveMatchingItem(&tmpParam3);
             }
         }
-        if (DAT_011dea3c->FUN_008d8520() != 0)
+        if (g_thePlayer_011dea3c_2->BSShaderNoLightingProperty_GetBaseTexture() != 0)
         {
-            DAT_011dea3c->FUN_008d8520()->v2c4(apActor, 3);
+            g_thePlayer_011dea3c_2->BSShaderNoLightingProperty_GetBaseTexture()->v2c4(apActor, 3);
         }
-        if (DAT_011dea3c->EffectSetting_GetLight() == apActor)
+        if (g_thePlayer_011dea3c_2->EffectSetting_GetLight() == apActor)
         {
-            DAT_011dea3c->EffectSetting_SetLight(0);
+            g_thePlayer_011dea3c_2->EffectSetting_SetLight(0);
         }
     }
 
@@ -6204,7 +6224,7 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
                 objB4 = objA6;
             if (objB4 != 0)
             {
-                baseB = objB4->FUN_008d8520();
+                baseB = objB4->BSShaderNoLightingProperty_GetBaseTexture();
                 if (objB4->EffectSetting_GetLight() == apActor)
                 {
                     objB4->EffectSetting_SetLight(0);
@@ -6216,36 +6236,36 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
                 }
                 if (baseB != 0)
                 {
-                    objD4 = objB4->FUN_008d8520()->v27c();
+                    objD4 = objB4->BSShaderNoLightingProperty_GetBaseTexture()->v27c();
                     objC8 = objB4->Actor_GetPackageSetAsPcurrent();
                     if (objD4 != 0)
                     {
-                        if (objD4->FUN_00674d40())
+                        if (objD4->IsMustComplete_00674d40())
                         {
-                            if (objD4->FUN_0041ca90() != 0x12)
+                            if (objD4->GetPackType_Class() != 0x12)
                             {
-                                if (objD4->FUN_00671d10() != 0)
+                                if (objD4->GetData_00671d10() != 0)
                                 {
-                                    if (objD4->FUN_00671d10()->FUN_00680020() == apActor)
+                                    if (objD4->GetData_00671d10()->GetTargReference() == apActor)
                                         objD4->SetPackageTarget(0);
                                 }
-                                if (objD4->GetLocationReference_00676140(objB4) == apActor)
+                                if (objD4->GetLocationReference(objB4) == apActor)
                                     objD4->SetPackageLocation(0);
                             }
                         }
                     }
                     if (objC8 != 0)
                     {
-                        if (objC8->FUN_00674d40())
+                        if (objC8->IsMustComplete_00674d40())
                         {
-                            if (objC8->FUN_0041ca90() != 0x12)
+                            if (objC8->GetPackType_Class() != 0x12)
                             {
-                                if (objC8->FUN_00671d10() != 0)
+                                if (objC8->GetData_00671d10() != 0)
                                 {
-                                    if (objC8->FUN_00671d10()->FUN_00680020() == apActor)
+                                    if (objC8->GetData_00671d10()->GetTargReference() == apActor)
                                         objC8->SetPackageTarget(0);
                                 }
-                                if (objC8->GetLocationReference_00676140(objB4) == apActor)
+                                if (objC8->GetLocationReference(objB4) == apActor)
                                     objC8->SetPackageLocation(0);
                             }
                         }
@@ -6254,14 +6274,14 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
                     {
                         baseB->v2c4(apActor, 3);
                         if (objB4->Actor_GetCurrentPackageTarget() == apActor ||
-                            (baseB->v20c() != 0 && baseB->v20c()->FUN_00671d10() != 0 &&
-                             baseB->v20c()->FUN_00671d10()->FUN_00680020() == apActor))
+                            (baseB->v20c() != 0 && baseB->v20c()->GetData_00671d10() != 0 &&
+                             baseB->v20c()->GetData_00671d10()->GetTargReference() == apActor))
                         {
-                            if (objB4->FUN_009336c0())
+                            if (objB4->MobileObject_IsinDialogue())
                             {
                                 objB4->v288();
                             }
-                            else if (objB4->FUN_009344a0() != 0 && objB4->FUN_009344a0()->FUN_00674d40())
+                            else if (objB4->MobileObject_GetCurrentPackage() != 0 && objB4->MobileObject_GetCurrentPackage()->IsMustComplete_00674d40())
                             {
                                 objB4->Actor_EndInterruptPackage(0);
                             }
@@ -6291,17 +6311,17 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
                         objB4->fc0 = 0;
                     if (objB4->Actor_IsFleeing(0))
                     {
-                        pkgTmp8 = objB4->FUN_009344a0();
+                        pkgTmp8 = objB4->MobileObject_GetCurrentPackage();
                         pkgSel4 = 0;
                         if (pkgTmp8 != 0)
                         {
-                            if (pkgTmp8->FUN_0041ca90() == 0x16)
+                            if (pkgTmp8->GetPackType_Class() == 0x16)
                                 pkgSel4 = pkgTmp8;
                         }
                         if (pkgSel4 != 0)
                         {
-                            if (pkgSel4->FUN_005e3fc0() == apActor)
-                                pkgSel4->FUN_00994ef0(0);
+                            if (pkgSel4->GetInterfaceAuxiliaryNode() == apActor)
+                                pkgSel4->SetFieldAtA4(0);
                         }
                         objB4->Actor_RemoveFleeTarget(apActor);
                     }
@@ -6309,7 +6329,7 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
                     {
                         unk428 = objB4->v428();
                         if (unk428 != 0)
-                            unk428->RemoveTarget_0097f9c0(apActor);
+                            unk428->RemoveTarget(apActor);
                     }
                     objB4->BSFile_GetDevice()->ExtraDataList_RemoveFollower(apActor);
                     if (baseB->v128() == apActor)
@@ -6324,7 +6344,7 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
                 {
                     copy25 = objA6;
                     copy25->Projectile_CheckRefDeleted(apActor);
-                    if (copy25->FUN_00440da0())
+                    if (copy25->GetDisabled_00440da0_2())
                     {
                         if (arr.ProcessArray_GetItem((unsigned int)i8) != copy25)
                             i8 = i8 - 1;
@@ -6345,14 +6365,14 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
     }
 
     node7 = &node78;
-    while (node7 != 0 && !node7->FUN_008256d0())
+    while (node7 != 0 && !node7->IsEmpty_Class_008256d0())
     {
         item5 = 0;
-        if ((*node7->FUN_006815c0())->v100())
-            item5 = *node7->FUN_006815c0();
+        if ((*node7->GetItem_Class_006815c0())->v100())
+            item5 = *node7->GetItem_Class_006815c0();
         if (item5 != 0 && !item5->TESForm_IsStillLoading())
         {
-            base16 = item5->FUN_008d8520();
+            base16 = item5->BSShaderNoLightingProperty_GetBaseTexture();
             if (item5->EffectSetting_GetLight() == apActor)
             {
                 item5->EffectSetting_SetLight(0);
@@ -6364,36 +6384,36 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
             }
             if (base16 != 0)
             {
-                objD7 = item5->FUN_008d8520()->v27c();
+                objD7 = item5->BSShaderNoLightingProperty_GetBaseTexture()->v27c();
                 objC2 = item5->Actor_GetPackageSetAsPcurrent();
                 if (objD7 != 0)
                 {
-                    if (objD7->FUN_00674d40())
+                    if (objD7->IsMustComplete_00674d40())
                     {
-                        if (objD7->FUN_0041ca90() != 0x12)
+                        if (objD7->GetPackType_Class() != 0x12)
                         {
-                            if (objD7->FUN_00671d10() != 0)
+                            if (objD7->GetData_00671d10() != 0)
                             {
-                                if (objD7->FUN_00671d10()->FUN_00680020() == apActor)
+                                if (objD7->GetData_00671d10()->GetTargReference() == apActor)
                                     objD7->SetPackageTarget(0);
                             }
-                            if (objD7->GetLocationReference_00676140(item5) == apActor)
+                            if (objD7->GetLocationReference(item5) == apActor)
                                 objD7->SetPackageLocation(0);
                         }
                     }
                 }
                 if (objC2 != 0)
                 {
-                    if (objC2->FUN_00674d40())
+                    if (objC2->IsMustComplete_00674d40())
                     {
-                        if (objC2->FUN_0041ca90() != 0x12)
+                        if (objC2->GetPackType_Class() != 0x12)
                         {
-                            if (objC2->FUN_00671d10() != 0)
+                            if (objC2->GetData_00671d10() != 0)
                             {
-                                if (objC2->FUN_00671d10()->FUN_00680020() == apActor)
+                                if (objC2->GetData_00671d10()->GetTargReference() == apActor)
                                     objC2->SetPackageTarget(0);
                             }
-                            if (objC2->GetLocationReference_00676140(item5) == apActor)
+                            if (objC2->GetLocationReference(item5) == apActor)
                                 objC2->SetPackageLocation(0);
                         }
                     }
@@ -6402,14 +6422,14 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
                 {
                     base16->v2c4(apActor, 3);
                     if (item5->Actor_GetCurrentPackageTarget() == apActor ||
-                        (base16->v20c() != 0 && base16->v20c()->FUN_00671d10() != 0 &&
-                         base16->v20c()->FUN_00671d10()->FUN_00680020() == apActor))
+                        (base16->v20c() != 0 && base16->v20c()->GetData_00671d10() != 0 &&
+                         base16->v20c()->GetData_00671d10()->GetTargReference() == apActor))
                     {
-                        if (item5->FUN_009336c0())
+                        if (item5->MobileObject_IsinDialogue())
                         {
                             item5->v288();
                         }
-                        else if (item5->FUN_009344a0()->FUN_00674d40())
+                        else if (item5->MobileObject_GetCurrentPackage()->IsMustComplete_00674d40())
                         {
                             item5->Actor_EndInterruptPackage(0);
                         }
@@ -6438,17 +6458,17 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
                     item5->fc0 = 0;
                 if (item5->Actor_IsFleeing(0))
                 {
-                    pkgTmp2 = item5->FUN_009344a0();
+                    pkgTmp2 = item5->MobileObject_GetCurrentPackage();
                     pkgSel2 = 0;
                     if (pkgTmp2 != 0)
                     {
-                        if (pkgTmp2->FUN_0041ca90() == 0x16)
+                        if (pkgTmp2->GetPackType_Class() == 0x16)
                             pkgSel2 = pkgTmp2;
                     }
                     if (pkgSel2 != 0)
                     {
-                        if (pkgSel2->FUN_005e3fc0() == apActor)
-                            pkgSel2->FUN_00994ef0(0);
+                        if (pkgSel2->GetInterfaceAuxiliaryNode() == apActor)
+                            pkgSel2->SetFieldAtA4(0);
                     }
                     item5->Actor_RemoveFleeTarget(apActor);
                 }
@@ -6456,7 +6476,7 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
                 {
                     unk428b = item5->v428();
                     if (unk428b != 0)
-                        unk428b->RemoveTarget_0097f9c0(apActor);
+                        unk428b->RemoveTarget(apActor);
                 }
                 item5->BSFile_GetDevice()->ExtraDataList_RemoveFollower(apActor);
                 if (base16->v128() == apActor)
@@ -6478,11 +6498,11 @@ void Host::ProcessLists_ReferDestructorNullOut(Obj* apActor)
                 copy2b6->Explosion_CheckRefDeleted(apActor);
             }
         }
-        node7 = node7->FUN_00726070();
+        node7 = node7->BSstrcat_00726070();
     }
     this->RemoveActor(apActor);
 }
-}  // namespace fnv_00976680
+}  // namespace fnv_ReferDestructorNullOut
 
 struct ProcStub
 {
@@ -6811,12 +6831,12 @@ struct ProcStub
 struct BodyStub;
 struct FilterStub
 {
-    int F4a3a20();
+    int CFilter_GetGroup();
 };
 struct BodyStub
 {
-    void Fca2ad0(int apRoot);
-    void Fca1410();
+    void Initialize(int apRoot);
+    void bhkRagdollPenetrationUtil_Update();
 };
 struct ActStub
 {
@@ -7077,15 +7097,15 @@ struct ActStub
     int unkAC;
     BodyStub* unkB0;
     void Actor_HandlePostAnimationActions();
-    ProcStub* F8d8520();
-    bool F576d30();
-    FilterStub* F931ed0(int* out);
-    void F9b17a0(float dt);
+    ProcStub* GetBaseTexture();
+    bool TESForm_IsStillLoading();
+    FilterStub* DeleteCurrentProcess(int* out);
+    void UpdateNonRenderSafeMovement(float dt);
 };
 struct PlayerStub
 {
-    ProcStub* F8d8520();
-    bool F94df60();
+    ProcStub* GetBaseTexture();
+    bool IsSleepingOrResting();
 };
 extern PlayerStub* g_player;
 bool __fastcall GetField18Byte(BodyStub* b);
@@ -7093,8 +7113,8 @@ void __cdecl TESHavokUtilities_ConsolidateSimIslands(ActStub* pActor);
 struct PAStub
 {
     int unk00;
-    unsigned int F5be5c0(int lvl);
-    ActStub* F968670(unsigned int i);
+    unsigned int ProcessArray_GetProcessLevelTail(int lvl);
+    ActStub* GetItem(unsigned int i);
 };
 struct BodyHolder
 {
@@ -7104,12 +7124,12 @@ struct PLStub
 {
     int unk00;
     PAStub arr;
-    void F978890(float dt);
+    void UpdateMuzzleFlashes(float dt);
     void ProcessLists_UpdateNonRenderSafeStuff(float afDelta);
 };
 
 // @fnv 0x009781d0
-// src: XBOX_PDB 0x009781d0
+// src: XBOX_RETAIL_PDB 0x009781d0
 // pdb: ProcessLists::UpdateNonRenderSafeStuff | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: afDelta
 // pdb locals: pMob, pactor, i, pprocess, pexplosion
@@ -7118,27 +7138,27 @@ void PLStub::ProcessLists_UpdateNonRenderSafeStuff(float afDelta)
     ActStub* actor2 = 0;
     ActStub* pEntry = 0;
     unsigned int i;
-    for (i = 0; i < arr.F5be5c0(0); i++)
+    for (i = 0; i < arr.ProcessArray_GetProcessLevelTail(0); i++)
     {
         ActStub* arrow;
         ProcStub* proc7;
-        pEntry = arr.F968670(i);
+        pEntry = arr.GetItem(i);
         actor2 = 0;
-        if (pEntry && pEntry->Is100() && !pEntry->F576d30())
+        if (pEntry && pEntry->Is100() && !pEntry->TESForm_IsStillLoading())
         {
             actor2 = pEntry;
             actor2->Actor_HandlePostAnimationActions();
-            actor2->F8d8520()->Upd104();
+            actor2->GetBaseTexture()->Upd104();
             if (GetField18Byte(actor2->unkB0))
             {
                 int tmp2;
-                actor2->unkB0->Fca2ad0(actor2->Get1d0(actor2->F931ed0(&tmp2)->F4a3a20()));
+                actor2->unkB0->Initialize(actor2->Get1d0(actor2->DeleteCurrentProcess(&tmp2)->CFilter_GetGroup()));
             }
-            actor2->unkB0->Fca1410();
+            actor2->unkB0->bhkRagdollPenetrationUtil_Update();
             if (!actor2->Is22c(0))
                 TESHavokUtilities_ConsolidateSimIslands(actor2);
-            actor2->Upd34c(afDelta, g_player->F94df60());
-            proc7 = actor2->F8d8520();
+            actor2->Upd34c(afDelta, g_player->IsSleepingOrResting());
+            proc7 = actor2->GetBaseTexture();
             if (proc7)
             {
                 proc7->Add500(actor2, 0);
@@ -7151,16 +7171,16 @@ void PLStub::ProcessLists_UpdateNonRenderSafeStuff(float afDelta)
             if (pEntry && pEntry->Is220())
             {
                 arrow = pEntry;
-                arrow->F9b17a0(afDelta);
+                arrow->UpdateNonRenderSafeMovement(afDelta);
             }
         }
     }
-    F978890(afDelta);
-    if (g_player->F8d8520())
-        g_player->F8d8520()->Add170(g_player);
+    UpdateMuzzleFlashes(afDelta);
+    if (g_player->GetBaseTexture())
+        g_player->GetBaseTexture()->Add170(g_player);
 }
 
-namespace fnv_009eb500 {
+namespace fnv_Crime {
 
 struct DispatchMembers
 {
@@ -7185,18 +7205,18 @@ struct SingletonData
 };
 struct RandomData
 {
-    int FUN_00867d20();
-    signed char FUN_00867d60();
+    int GetMonth();
+    signed char GetDay();
     int Calendar_GetYear();
 };
-extern "C" SingletonData DAT_011e0e80;
+extern "C" SingletonData g_processLists_011e0e80_2;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" RandomData DAT_011de7b8 __asm__("_DAT_011de7b8");
+extern "C++" RandomData g_calendar_011de7b8_2 __asm__("_DAT_011de7b8");
 #else
-extern "C" RandomData DAT_011de7b8;
+extern "C" RandomData g_calendar_011de7b8_2;
 #endif
 float __cdecl CombatTimer_GetTimer();
-struct FUN_009eb500
+struct ProcessArray
 {
     int field00;
     unsigned int field04;
@@ -7208,13 +7228,14 @@ struct FUN_009eb500
     DispatchMembers members;
     FloatValue point;
     unsigned int field38;
-    FUN_009eb500(unsigned int, ::TESObjectREFR*, unsigned int, unsigned int, unsigned int, unsigned int);
+    ProcessArray(unsigned int, ::TESObjectREFR*, unsigned int, unsigned int, unsigned int, unsigned int);
 };
-// Initializes the object's fields from the arguments, sets up members with a singleton value and random bits, and stores a float from FUN_00435dd0.
+// Initializes the object's fields from the arguments, sets up members with a singleton value and random bits, and stores a float from CombatTimer_GetTimer.
 // @fnv 0x009eb500
+// src: XBOX_DEBUG_PDB 0x009eb500
 // pdb: Crime::Crime | AlarmPackage.obj | debug, call graph, high
 // pdb params: aeCrime, apTarget, apActor, apObject, ainumb, apownership
-FUN_009eb500::FUN_009eb500(unsigned int aeCrime, ::TESObjectREFR* apTarget, unsigned int apActor, unsigned int apObject,
+ProcessArray::ProcessArray(unsigned int aeCrime, ::TESObjectREFR* apTarget, unsigned int apActor, unsigned int apObject,
                            unsigned int ainumb, unsigned int apownership)
     : members(), point()
 {
@@ -7228,24 +7249,24 @@ FUN_009eb500::FUN_009eb500(unsigned int aeCrime, ::TESObjectREFR* apTarget, unsi
     field14 = apObject;
     field18 = ainumb;
     members.field08 = apownership;
-    members.field0c = DAT_011e0e80.ProcessLists_GetCrimeNumber();
+    members.field0c = g_processLists_011e0e80_2.ProcessLists_GetCrimeNumber();
     field38 = 0;
     members.field14 =
-        (DAT_011de7b8.FUN_00867d20() << 9) | DAT_011de7b8.FUN_00867d60() | (DAT_011de7b8.Calendar_GetYear() << 13);
+        (g_calendar_011de7b8_2.GetMonth() << 9) | g_calendar_011de7b8_2.GetDay() | (g_calendar_011de7b8_2.Calendar_GetYear() << 13);
     FloatValue fInitValue(CombatTimer_GetTimer());
     point = fInitValue;
 }
-}  // namespace fnv_009eb500
+}  // namespace fnv_Crime
 
-// FUN_00c44c90: TaskQueueParallelManager wrapper that forwards a callback
+// RunTask: TaskQueueParallelManager wrapper that forwards a callback
 // and one argument to the task queue base class.
-typedef void(__cdecl* FUN_00c44d90_t)(void);
+typedef void(__cdecl* RunWorkItems_t)(void);
 
 extern "C" void __cdecl RunWorkItems(void);
 
 struct TaskQueueBase
 {
-    void __thiscall BSParallelTaskManager_RunTask_0(FUN_00c44d90_t callback, int argument);
+    void __thiscall BSParallelTaskManager_RunTask_0(RunWorkItems_t callback, int argument);
 };
 
 struct TaskQueueShell : public TaskQueueBase
@@ -7254,7 +7275,7 @@ struct TaskQueueShell : public TaskQueueBase
 };
 
 // @fnv 0x00c44c90
-// src: COMMUNITY 0x00c44c90
+// src: XBOX_DEBUG_PDB 0x00c44c90
 // pdb: BSParallelTaskManager::RunTask | BSParallelTaskManager.obj | debug, object-file gap fill, medium
 // pdb params: apArrayTask
 void TaskQueueShell::BSParallelTaskManager_RunTask_1(int argument)
@@ -7346,6 +7367,7 @@ struct OwnerStub
 
 // Adjusts detection flags based on target validity, distance versus CalcLow/CalcHigh bounds, and the target's detect flags.
 // @fnv 0x008858c0
+// src: XBOX_DEBUG_PDB 0x008858c0
 // pdb: Actor::ModifyMoveModeForFollow | Actor.obj | debug, object-file gap fill, medium
 // pdb params: emovemode, afbaseRadius, afDistToTarget
 // pdb locals: ptarg, eresultMoveMode, pact, fwalkZone, etargMoveMode, frunToCatchUpZone
@@ -7392,6 +7414,7 @@ struct ActorSoundStub
 extern ActorSoundStub* _g_thePlayerStub;
 
 // @fnv 0x008aded0
+// src: XBOX_DEBUG_PDB 0x008aded0
 // pdb: Actor::PlayPickUpSound | Actor.obj | debug, call graph, high
 // pdb params: apobjREFR, abPickUp, abUse
 // pdb locals: soundHand, soundname
@@ -7419,7 +7442,7 @@ struct LowListArray
     unsigned int ProcessArray_GetProcessLevelHead(int);
     unsigned int ProcessArray_GetProcessLevelTail(int);
     MobileObject* ProcessArray_GetItem(unsigned int);
-    void ProcessArray_RemoveActor_0096aaf0(MobileObject*, int);
+    void RemoveActor(MobileObject*, int);
 };
 struct LowListObject : MobileObject
 {
@@ -7431,6 +7454,7 @@ struct LowListProcessLists : ProcessLists
     void UpdateLowListProcessLists(float afDelta, bool);
 };
 // @fnv 0x0096b470
+// src: XBOX_RETAIL_PDB 0x0096b470
 // pdb: ProcessLists::UpdateMiddleLowList | ProcessLists.obj | retail, call graph, high
 // pdb params: afDelta, abSleeping
 // pdb locals: itotal, TempList, ilow, plisttemp, ihigh, iamount, pmob, bfirst, i, pact, fhour, flastprocesstime
@@ -7452,11 +7476,11 @@ void LowListProcessLists::UpdateLowListProcessLists(float afDelta, bool)
         {
             if (tail->IsActor())
                 actor = (LowListObject*)tail;
-            if (tail->GetDisabled() || tail->IsDeleted() || ((ActorProcessProxy*)tail)->FUN_00931850() != 2)
+            if (tail->GetDisabled() || tail->IsDeleted() || ((ActorProcessProxy*)tail)->GetCurrentProcessLevel_00931850() != 2)
             {
                 nextLevel->AddHead(tail);
             }
-            else if (!DAT_011e0e34)
+            else if (!g_bClearingCellsForTransition)
             {
                 if (!MobileObject_GetRunsInLow(tail) && actor && !actor->Actor_IsInCombat())
                 {
@@ -7464,7 +7488,7 @@ void LowListProcessLists::UpdateLowListProcessLists(float afDelta, bool)
                 }
                 else
                 {
-                    float lastTime = ((ProcessListsLowProcessAccess*)tail->GetCurrentAIProcess())->FUN_007df1f0();
+                    float lastTime = ((ProcessListsLowProcessAccess*)tail->GetCurrentAIProcess())->GetDuration_007df1f0();
                     float currentTime = g_calendar.GetGameTime();
                     if (lastTime == -1.0)
                     {
@@ -7475,7 +7499,7 @@ void LowListProcessLists::UpdateLowListProcessLists(float afDelta, bool)
                         if (tail->GetCurrentAIProcess()->IsProcessConditionMet())
                         {
                             ((MobileObjectExt*)tail)->Update(afDelta);
-                            if (FUN_005ac740())
+                            if (IsConsolePlatform_Class())
                                 ((MobileObjectExt*)tail)->TESObjectREFR_RunScript();
                             LowListObject* updatedActor = 0;
                             if (tail && tail->IsActor())
@@ -7492,13 +7516,13 @@ void LowListProcessLists::UpdateLowListProcessLists(float afDelta, bool)
     while (head && head->GetItem())
     {
         tail = head->GetItem();
-        ((LowListArray*)&m_kMobileObjectProcessList)->ProcessArray_RemoveActor_0096aaf0(tail, 2);
+        ((LowListArray*)&m_kMobileObjectProcessList)->RemoveActor(tail, 2);
         if (tail->GetDisabled())
         {
-            DAT_011f11a0.Lock(0);
+            resetLock_011f11a0.Lock(0);
             delete tail->GetCurrentAIProcess();
             ((MobileObjectExt*)tail)->SetCurrentProcess(0);
-            DAT_011f11a0.BSSpinLock_Unlock();
+            resetLock_011f11a0.BSSpinLock_Unlock();
         }
         head = head->GetNext();
     }
@@ -7632,7 +7656,7 @@ struct Proc96
     virtual void p121();
     virtual void p122();
     virtual bool ready();
-    float FUN_007df1f0();
+    float GetDuration_007df1f0();
 };
 struct Obj96
 {
@@ -7825,21 +7849,21 @@ struct Obj96
     virtual void v186();
     virtual bool destroyed();
     bool TESForm_IsStillLoading();
-    bool FUN_00440da0();
-    bool FUN_00440d80();
-    int FUN_00931850();
-    Proc96* FUN_008d8520();
+    bool GetDisabled_00440da0_2();
+    bool IsDeleted_00440d80_2();
+    int GetCurrentProcessLevel_00931850();
+    Proc96* BSShaderNoLightingProperty_GetBaseTexture();
     void Actor_InitLastTimeProcessed();
     void TESObjectREFR_RunScript();
     int GameSettingCollection_File();
-    void FUN_00407800(int);
+    void SetLogDate(int);
 };
 struct Array96
 {
     unsigned int ProcessArray_GetProcessLevelHead(int);
     unsigned int ProcessArray_GetProcessLevelTail(int);
     MobileObject* ProcessArray_GetItem(unsigned int);
-    void ProcessArray_RemoveActor_0096aaf0(MobileObject*, int);
+    void RemoveActor(MobileObject*, int);
 };
 struct Shell96
 {
@@ -7848,7 +7872,7 @@ struct Shell96
     void ProcessLists_UpdateMiddleHighList(float, int);
 };
 // @fnv 0x0096b810
-// src: COMMUNITY 0x0096b810
+// src: XBOX_RETAIL_PDB 0x0096b810
 // pdb: ProcessLists::UpdateMiddleHighList | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: afDelta, abSleeping
 // pdb locals: TempList, ilow, plisttemp, ihigh, iamount, pmob, bfirst, i, pact, fhour, flastprocesstime
@@ -7865,11 +7889,11 @@ void Shell96::ProcessLists_UpdateMiddleHighList(float afDelta, int abSleeping)
         h = arr.ProcessArray_GetItem(uiIndex);
         if (h && !((Obj96*)h)->TESForm_IsStillLoading())
         {
-            if (((Obj96*)h)->FUN_00440da0() || ((Obj96*)h)->FUN_00440d80() || ((Obj96*)h)->FUN_00931850() != 1)
+            if (((Obj96*)h)->GetDisabled_00440da0_2() || ((Obj96*)h)->IsDeleted_00440d80_2() || ((Obj96*)h)->GetCurrentProcessLevel_00931850() != 1)
                 eb->AddHead(h);
-            else if (!DAT_011e0e34)
+            else if (!g_bClearingCellsForTransition)
             {
-                float last = ((Obj96*)h)->FUN_008d8520()->FUN_007df1f0();
+                float last = ((Obj96*)h)->BSShaderNoLightingProperty_GetBaseTexture()->GetDuration_007df1f0();
                 float actor = g_calendar.GetGameTime();
                 Obj96* now = 0;
                 if (((Obj96*)h)->isActor())
@@ -7878,10 +7902,10 @@ void Shell96::ProcessLists_UpdateMiddleHighList(float afDelta, int abSleeping)
                     ((Obj96*)h)->Actor_InitLastTimeProcessed();
                 else if (actor - last >= 0.15000000596046448 || last > actor || afDelta != 0.0)
                 {
-                    if (((Obj96*)h)->FUN_008d8520()->ready())
+                    if (((Obj96*)h)->BSShaderNoLightingProperty_GetBaseTexture()->ready())
                     {
                         ((Obj96*)h)->update(afDelta);
-                        if (FUN_005ac740())
+                        if (IsConsolePlatform_Class())
                             ((Obj96*)h)->TESObjectREFR_RunScript();
                         Obj96* pUpdatedActor = 0;
                         if (h && ((Obj96*)h)->isActor())
@@ -7897,19 +7921,19 @@ void Shell96::ProcessLists_UpdateMiddleHighList(float afDelta, int abSleeping)
     while (s && s->GetItem())
     {
         h = s->GetItem();
-        arr.ProcessArray_RemoveActor_0096aaf0(h, 1);
+        arr.RemoveActor(h, 1);
         if (((Obj96*)h)->destroyed())
         {
-            DAT_011f11a0.Lock(0);
+            resetLock_011f11a0.Lock(0);
             delete h;
-            DAT_011f11a0.BSSpinLock_Unlock();
+            resetLock_011f11a0.BSSpinLock_Unlock();
         }
-        else if (((Obj96*)h)->FUN_00440da0())
+        else if (((Obj96*)h)->GetDisabled_00440da0_2())
         {
-            DAT_011f11a0.Lock(0);
-            delete (BaseProcess*)((Obj96*)h)->FUN_008d8520();
-            ((Obj96*)h)->FUN_00407800(0);
-            DAT_011f11a0.BSSpinLock_Unlock();
+            resetLock_011f11a0.Lock(0);
+            delete (BaseProcess*)((Obj96*)h)->BSShaderNoLightingProperty_GetBaseTexture();
+            ((Obj96*)h)->SetLogDate(0);
+            resetLock_011f11a0.BSSpinLock_Unlock();
         }
         s = s->GetNext();
     }
@@ -7964,7 +7988,7 @@ struct DetectComponent
 };
 struct DetectMisc
 {
-    bool FUN_00705cf0();
+    bool IsDone_00705cf0();
 };
 struct DetectBase
 {
@@ -8239,7 +8263,7 @@ struct ActorEntity
     bool IsHostileTo(ActorEntity*, int, int*, int);
     bool Actor_IsInCombatWithActor(ActorEntity*);
     bool Actor_ShouldSkipFallOutBehavior(int);
-    void FUN_008c8bb0(int);
+    void SetUpdateFlag_008c8bb0(int);
     void PlayerCharacter_InsertPerceivedActor(ActorEntity*, bool, int);
     void PlayerCharacter_RemovePerceivedActor(ActorEntity*);
 };
@@ -8253,22 +8277,22 @@ struct DetectTime
 {
     float Delta();
 };
-extern DetectTime DAT_011f6394;
+extern DetectTime g_timeGlobal_011f6394_2;
 struct DetectLoad
 {
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
 };
-extern DetectLoad* DAT_011de45c;
+extern DetectLoad* g_TESSaveLoadGame_011de45c_2;
 struct DetectInterface
 {
-    float FUN_007014e0(int);
+    float GetFadeValue(int);
 };
-extern DetectInterface* DAT_011d8804;
+extern DetectInterface* reloadFade_011d8804;
 struct DetectSetting
 {
     float* Value();
 };
-extern DetectSetting DAT_011ccf94, DAT_011d13c8;
+extern DetectSetting fShaderShadowUpdateDistance, fPlayerDetectActorValue;
 float __cdecl BSMIN(float, float);
 float RandomFloat(float, float);
 struct DetectionLists
@@ -8279,9 +8303,9 @@ struct DetectionLists
     void ProcessLists_RunDetectionForAllActors();
 };
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C" DetectionLists DAT_011e0e80;
+extern "C" DetectionLists g_processLists_011e0e80_2;
 #else
-extern DetectionLists DAT_011e0e80;
+extern DetectionLists g_processLists_011e0e80_2;
 #endif
 // @fnv 0x0096c330
 // src: XBOX_RETAIL_PDB 0x0096c330
@@ -8293,10 +8317,10 @@ void DetectionLists::ProcessLists_RunDetectionForAllActors()
     ActorEntity* p = 0;
     float a;
     unsigned int i = actors.Count(0);
-    a = i * DAT_011f6394.Delta();
+    a = i * g_timeGlobal_011f6394_2.Delta();
     a = BSMIN(a, 5.0f);
     if (i == 0)
-        ((ActorEntity*)DAT_011dea3c)->FUN_008c8bb0(0);
+        ((ActorEntity*)g_thePlayer_011dea3c_2)->SetUpdateFlag_008c8bb0(0);
     for (unsigned int s = actors.Head(0); s < actors.Count(0); ++s)
     {
         p = actors.Item(s);
@@ -8306,15 +8330,15 @@ void DetectionLists::ProcessLists_RunDetectionForAllActors()
             ActorEntity* f = h;
             if (f->enabled && f->Active())
             {
-                float eb = f->TESObjectREFR_GetDistanceFromReference(((ActorEntity*)DAT_011dea3c), 0, 0);
-                if (f != ((ActorEntity*)DAT_011dea3c) && !DAT_011de45c->FUN_0047c850())
+                float eb = f->TESObjectREFR_GetDistanceFromReference(((ActorEntity*)g_thePlayer_011dea3c_2), 0, 0);
+                if (f != ((ActorEntity*)g_thePlayer_011dea3c_2) && !g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces())
                 {
                     float cf = h->Timer();
                     if (s == 0)
-                        ((ActorEntity*)DAT_011dea3c)->FUN_008c8bb0(0);
+                        ((ActorEntity*)g_thePlayer_011dea3c_2)->SetUpdateFlag_008c8bb0(0);
                     if (cf < 0.0 && !f->Actor_IsUnConscious() && !h->State(0))
                     {
-                        if (DAT_011d8804->FUN_007014e0(1) <= 0.0)
+                        if (reloadFade_011d8804->GetFadeValue(1) <= 0.0)
                         {
                             float q = RandomFloat(0.0f, a);
                             h->SetTimer(q);
@@ -8323,29 +8347,29 @@ void DetectionLists::ProcessLists_RunDetectionForAllActors()
                                 bool k = false;
                                 unsigned char e = h->Actor_IsInCombat();
                                 bool c = false;
-                                int b = ((ActorEntity*)DAT_011dea3c)->Actor_GetDetectionLevelAgainstActor(1, h, &k, e, 0, 0, &c);
+                                int b = ((ActorEntity*)g_thePlayer_011dea3c_2)->Actor_GetDetectionLevelAgainstActor(1, h, &k, e, 0, 0, &c);
                                 int l = 0;
                                 bool ba = false;
-                                if (h->IsHostileTo(((ActorEntity*)DAT_011dea3c), 0, &l, 0) ||
-                                    h->Actor_IsInCombatWithActor(((ActorEntity*)DAT_011dea3c)))
+                                if (h->IsHostileTo(((ActorEntity*)g_thePlayer_011dea3c_2), 0, &l, 0) ||
+                                    h->Actor_IsInCombatWithActor(((ActorEntity*)g_thePlayer_011dea3c_2)))
                                     ba = true;
-                                else if ((l == 0 || l == 1) && h->Base()->misc.FUN_00705cf0() && !h->Actor_ShouldSkipFallOutBehavior(6))
+                                else if ((l == 0 || l == 1) && h->Base()->misc.IsDone_00705cf0() && !h->Actor_ShouldSkipFallOutBehavior(6))
                                     ba = true;
-                                if (h && eb < *DAT_011ccf94.Value())
-                                    DAT_011e0e80.ProcessLists_InsertActorCloseToPlayer(f);
-                                if (b > *DAT_011d13c8.Value())
-                                    ((ActorEntity*)DAT_011dea3c)->PlayerCharacter_InsertPerceivedActor(h, ba, 0);
+                                if (h && eb < *fShaderShadowUpdateDistance.Value())
+                                    g_processLists_011e0e80_2.ProcessLists_InsertActorCloseToPlayer(f);
+                                if (b > *fPlayerDetectActorValue.Value())
+                                    ((ActorEntity*)g_thePlayer_011dea3c_2)->PlayerCharacter_InsertPerceivedActor(h, ba, 0);
                                 else if (c || k)
-                                    ((ActorEntity*)DAT_011dea3c)->PlayerCharacter_InsertPerceivedActor(h, ba, 1);
+                                    ((ActorEntity*)g_thePlayer_011dea3c_2)->PlayerCharacter_InsertPerceivedActor(h, ba, 1);
                                 else
-                                    ((ActorEntity*)DAT_011dea3c)->PlayerCharacter_RemovePerceivedActor(h);
+                                    ((ActorEntity*)g_thePlayer_011dea3c_2)->PlayerCharacter_RemovePerceivedActor(h);
                             }
                         }
                     }
                     else
                     {
                         if (cf < 0.0)
-                            ((ActorEntity*)DAT_011dea3c)->PlayerCharacter_RemovePerceivedActor(h);
+                            ((ActorEntity*)g_thePlayer_011dea3c_2)->PlayerCharacter_RemovePerceivedActor(h);
                         h->Reset();
                     }
                 }
@@ -8354,40 +8378,40 @@ void DetectionLists::ProcessLists_RunDetectionForAllActors()
     }
 }
 
-namespace fnv_0096d810 {
-extern const double DAT_01012060;
-extern const double DAT_01011590;
+namespace fnv_UpdateProcessLists {
+extern const double _gModifierZero_01012060;
+extern const double kDouble_2_01011590;
 
-struct FUN_0084d030_timer
+struct BSPerformanceTimer_timer
 {
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };
-extern FUN_0084d030_timer DAT_011f6394;
+extern BSPerformanceTimer_timer g_timeGlobal_011f6394_2;
 
-struct FUN_009640b0_player
+struct PlayerCharacter_player
 {
     int PlayerCharacter_GetRecentAction();
     int GetActionObjectItemId();
 };
 
-struct FUN_0040fbf0_lock
+struct BSSpinLock_lock
 {
     bool BSSpinLock_TryLock();
     void BSSpinLock_Lock(char* apName);
     void BSSpinLock_Unlock();
 };
 
-void __cdecl FUN_008d5bc0();
+void __cdecl ProcessFollowerBarks();
 void __cdecl BSDoorHavokController_ReenableDoors();
 void __cdecl UpdateDestructibleObjects();
 unsigned char __cdecl Main_GetSceneIsComplex();
 int& __fastcall Setting_Int(int* apValue);
-extern int DAT_011c3ea4;
+extern int iNumHWThreads_011c3ea4;
 
-struct FUN_0096d810_shell : public ProcessLists
+struct UpdateProcessLists_Class : public ProcessLists
 {
     float ProcessLists_GetSystemTimeClock();
-    void FUN_0096d4b0(float afvalue);
+    void SetSystemTimeClock(float afvalue);
     void StartActorDialogue(int a1, int a2, int a3);
     void UpdateLowProcesses(float afTime, bool abFlag);
     void UpdateLowListProcessLists(float afDelta, bool abSleeping);
@@ -8398,32 +8422,32 @@ struct FUN_0096d810_shell : public ProcessLists
 
 // Advances ProcessLists timers, updates globals, and throttles per-frame processing based on frame rate and pending flags.
 // @fnv 0x0096d810
-// src: XBOX_PDB 0x0096d810
+// src: XBOX_RETAIL_PDB 0x0096d810
 // pdb: ProcessLists::UpdateProcessLists | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: fSecondspassed, tempMemContext, bUpdateFlag, iFrameRate
-void FUN_0096d810_shell::ProcessLists_UpdateProcessLists()
+void UpdateProcessLists_Class::ProcessLists_UpdateProcessLists()
 {
     AutoMemContext kMemContext((MEM_CONTEXT)0x2a, true,
                                "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\ai\\ProcessLists.cpp", 0x521);
 
-    if (m_fProcessListValue2 >= DAT_01012060)
-        m_fProcessListValue2 -= DAT_011f6394.FUN_0084d030();
-    if (m_fProcessUpdateTimer >= DAT_01012060)
-        m_fProcessUpdateTimer -= DAT_011f6394.FUN_0084d030();
+    if (m_fProcessListValue2 >= _gModifierZero_01012060)
+        m_fProcessListValue2 -= g_timeGlobal_011f6394_2.BSPerformanceTimer_Start();
+    if (m_fProcessUpdateTimer >= _gModifierZero_01012060)
+        m_fProcessUpdateTimer -= g_timeGlobal_011f6394_2.BSPerformanceTimer_Start();
 
-    g_f5920GameTime = DAT_011de7b8.FUN_00867da0();
-    DAT_011e035c = DAT_011de7b8.Calendar_GetYear();
-    DAT_011a39c4 = DAT_011de7b8.FUN_00867d20();
-    DAT_011e0360 = DAT_011de7b8.FUN_00867d60();
-    FUN_008d5bc0();
-    StartActorDialogue(((FUN_009640b0_player*)DAT_011dea3c)->GetActionObjectItemId(),
-                       ((FUN_009640b0_player*)DAT_011dea3c)->PlayerCharacter_GetRecentAction(), 0);
+    g_f5920GameTime = g_calendar_011de7b8_2.GetHour();
+    g_u5920Day = g_calendar_011de7b8_2.Calendar_GetYear();
+    g_u5920Hour = g_calendar_011de7b8_2.GetMonth();
+    g_c5920Minute = g_calendar_011de7b8_2.GetDay();
+    ProcessFollowerBarks();
+    StartActorDialogue(((PlayerCharacter_player*)g_thePlayer_011dea3c_2)->GetActionObjectItemId(),
+                       ((PlayerCharacter_player*)g_thePlayer_011dea3c_2)->PlayerCharacter_GetRecentAction(), 0);
     BSDoorHavokController_ReenableDoors();
-    if (Setting_Int(&DAT_011c3ea4) == 1)
+    if (Setting_Int(&iNumHWThreads_011c3ea4) == 1)
         UpdateDestructibleObjects();
 
-    float fDiff = DAT_011f6394.FUN_0084d030();
-    FUN_0096d4b0(fDiff + ProcessLists_GetSystemTimeClock());
+    float fDiff = g_timeGlobal_011f6394_2.BSPerformanceTimer_Start();
+    SetSystemTimeClock(fDiff + ProcessLists_GetSystemTimeClock());
     int iFrameRate = 1.0f / fDiff;
     bool bProcess = true;
     m_iMobileObjectCount = ((::MobileObjectProcessArray*)&m_kMobileObjectProcessList)->ProcessArray_GetProcessLevelTail(0);
@@ -8444,7 +8468,7 @@ void FUN_0096d810_shell::ProcessLists_UpdateProcessLists()
         {
             if (m_fProcessListValue1 < 1.0)
             {
-                m_fProcessListValue1 += (1.0f - fDiff) / DAT_01011590;
+                m_fProcessListValue1 += (1.0f - fDiff) / kDouble_2_01011590;
                 bProcess = false;
             }
             else
@@ -8454,36 +8478,36 @@ void FUN_0096d810_shell::ProcessLists_UpdateProcessLists()
 
     if (bProcess)
     {
-        if (m_bUpdateLowProcesses && !Main_GetSceneIsComplex() && ((FUN_0040fbf0_lock*)&DAT_011f11a0)->BSSpinLock_TryLock())
+        if (m_bUpdateLowProcesses && !Main_GetSceneIsComplex() && ((BSSpinLock_lock*)&resetLock_011f11a0)->BSSpinLock_TryLock())
         {
             UpdateLowProcesses(0.0f, false);
-            ((FUN_0040fbf0_lock*)&DAT_011f11a0)->BSSpinLock_Unlock();
+            ((BSSpinLock_lock*)&resetLock_011f11a0)->BSSpinLock_Unlock();
         }
         if (m_bUpdateLowListProcessLists && !Main_GetSceneIsComplex())
         {
-            ((FUN_0040fbf0_lock*)&DAT_011f11a0)->BSSpinLock_Lock(0);
+            ((BSSpinLock_lock*)&resetLock_011f11a0)->BSSpinLock_Lock(0);
             UpdateLowListProcessLists(0.0f, false);
-            ((FUN_0040fbf0_lock*)&DAT_011f11a0)->BSSpinLock_Unlock();
+            ((BSSpinLock_lock*)&resetLock_011f11a0)->BSSpinLock_Unlock();
         }
         if (m_bRunSecondProcessUpdate)
         {
-            ((FUN_0040fbf0_lock*)&DAT_011f11a0)->BSSpinLock_Lock(0);
+            ((BSSpinLock_lock*)&resetLock_011f11a0)->BSSpinLock_Lock(0);
             ProcessLists_UpdateMiddleHighList(0.0f, false);
-            ((FUN_0040fbf0_lock*)&DAT_011f11a0)->BSSpinLock_Unlock();
+            ((BSSpinLock_lock*)&resetLock_011f11a0)->BSSpinLock_Unlock();
         }
-        if (m_fCrimeListUpdateTimer <= DAT_01012060)
+        if (m_fCrimeListUpdateTimer <= _gModifierZero_01012060)
             UpdateTheCrimeList();
         else
-            m_fCrimeListUpdateTimer -= DAT_011f6394.FUN_0084d030();
+            m_fCrimeListUpdateTimer -= g_timeGlobal_011f6394_2.BSPerformanceTimer_Start();
     }
 }
-}  // namespace fnv_0096d810
+}  // namespace fnv_UpdateProcessLists
 
-namespace fnv_0096db30 {
+namespace fnv_UpdateActorsMovement {
 struct Obj96;
 struct Proc96
 {
-    float FUN_007df1f0();
+    float GetDuration_007df1f0();
     void UpdateSelectionTimer(Obj96*);
 };
 struct Obj96
@@ -8700,7 +8724,7 @@ struct Obj96
     virtual void V209();
     virtual void V210(float, bool);
     bool TESForm_IsStillLoading();
-    Proc96* FUN_008d8520();
+    Proc96* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct Array96
 {
@@ -8710,15 +8734,15 @@ struct Array96
 };
 struct Global96
 {
-    Array96* FUN_00717e50();
+    Array96* GetPosition_00717e50();
 };
-extern Global96 DAT_011e0e80;
+extern Global96 g_processLists_011e0e80_2;
 struct TimeGlobal
 {
     unsigned int GetTimeStamp();
 };
 extern TimeGlobal g_timeGlobal;
-struct FUN_009bec10_shell
+struct Projectile_View
 {
     void Projectile_ProcessMovement(float);
 };
@@ -8728,7 +8752,7 @@ struct Target96
     void ProcessLists_UpdateActorsMovement(float afDelta, bool abSleeping, int apLevel);
 };
 // @fnv 0x0096db30
-// src: XBOX_PDB 0x0096db30
+// src: XBOX_RETAIL_PDB 0x0096db30
 // pdb: ProcessLists::UpdateActorsMovement | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: afDelta, abSleeping, apLevel
 // pdb locals: pact, pmob, parray, i, phigh, pprojectile, pexplosion
@@ -8736,7 +8760,7 @@ void Target96::ProcessLists_UpdateActorsMovement(float afDelta, bool abSleeping,
 {
     Obj96* unused = 0;
     Obj96* array = 0;
-    Array96* actor = DAT_011e0e80.FUN_00717e50();
+    Array96* actor = g_processLists_011e0e80_2.GetPosition_00717e50();
     for (unsigned int i = actor->ProcessArray_GetProcessLevelHead(apLevel); i < actor->ProcessArray_GetProcessLevelTail(apLevel); i++)
     {
         Obj96* object = actor->ProcessArray_GetItem(i);
@@ -8746,17 +8770,17 @@ void Target96::ProcessLists_UpdateActorsMovement(float afDelta, bool abSleeping,
         {
             array = object;
             if (apLevel)
-                afDelta = g_timeGlobal.GetTimeStamp() / 1000.0 - array->FUN_008d8520()->FUN_007df1f0();
+                afDelta = g_timeGlobal.GetTimeStamp() / 1000.0 - array->BSShaderNoLightingProperty_GetBaseTexture()->GetDuration_007df1f0();
             array->V210(afDelta, abSleeping);
             if (!apLevel)
             {
-                Proc96* process = array->FUN_008d8520();
+                Proc96* process = array->BSShaderNoLightingProperty_GetBaseTexture();
                 process->UpdateSelectionTimer(array);
             }
         }
         else if (object->V137())
         {
-            FUN_009bec10_shell* projectile = (FUN_009bec10_shell*)object;
+            Projectile_View* projectile = (Projectile_View*)object;
             projectile->Projectile_ProcessMovement(0.0f);
         }
         else if (object->V136())
@@ -8766,11 +8790,11 @@ void Target96::ProcessLists_UpdateActorsMovement(float afDelta, bool abSleeping,
         }
     }
 }
-}  // namespace fnv_0096db30
+}  // namespace fnv_UpdateActorsMovement
 
 struct Controller96
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct Actor96
 {
@@ -8953,39 +8977,39 @@ struct Actor96
     virtual void v176();
     virtual void v177();
     virtual Controller96* GetController();
-    BaseProcess* FUN_008d8520();
+    BaseProcess* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct EntryArray96
 {
-    unsigned int FUN_0055b980();
+    unsigned int GetText_0055b980();
     Actor96* ProcessArray_GetItem(unsigned int);
 };
-struct FUN_0096a2d0
+struct BSSimpleList_VATS_COMMAND_View
 {
     Actor96* data;
-    FUN_0096a2d0* next;
-    FUN_0096a2d0();
-    void FUN_005ae3d0(Actor* const&);
+    BSSimpleList_VATS_COMMAND_View* next;
+    BSSimpleList_VATS_COMMAND_View();
+    void AddHead_005ae3d0(Actor* const&);
 };
 TESObjectREFR* __cdecl TESForm_GetFormByNumericID(unsigned int);
 struct Target96
 {
     int unk00;
     EntryArray96 entries;
-    FUN_0096a2d0* ProcessLists_GetActorTargetinganObject(unsigned int, Actor96*);
+    BSSimpleList_VATS_COMMAND_View* ProcessLists_GetActorTargetinganObject(unsigned int, Actor96*);
 };
 // @fnv 0x0096f450
-// src: COMMUNITY 0x0096f450
+// src: XBOX_RETAIL_PDB 0x0096f450
 // pdb: ProcessLists::GetActorTargetinganObject | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: aId, apActorPickup
 // pdb locals: pMob, preflist, pactor, pref, i, pproc
-FUN_0096a2d0* Target96::ProcessLists_GetActorTargetinganObject(unsigned int aId, Actor96* apActorPickup)
+BSSimpleList_VATS_COMMAND_View* Target96::ProcessLists_GetActorTargetinganObject(unsigned int aId, Actor96* apActorPickup)
 {
-    FUN_0096a2d0* reference = 0;
+    BSSimpleList_VATS_COMMAND_View* reference = 0;
     Actor96* actor = 0;
     Actor96* result = 0;
     TESObjectREFR* mobile = TESForm_GetFormByNumericID(aId);
-    for (unsigned int i = 0; i < entries.FUN_0055b980(); ++i)
+    for (unsigned int i = 0; i < entries.GetText_0055b980(); ++i)
     {
         result = entries.ProcessArray_GetItem(i);
         actor = 0;
@@ -8993,32 +9017,32 @@ FUN_0096a2d0* Target96::ProcessLists_GetActorTargetinganObject(unsigned int aId,
             actor = result;
         if (actor)
         {
-            BaseProcess* process = actor->FUN_008d8520();
+            BaseProcess* process = actor->BSShaderNoLightingProperty_GetBaseTexture();
             if (process)
             {
                 process->ClearObjectFromAcquireListAlt(aId);
                 if (mobile)
                     process->SetCurrentTargetReference(mobile);
             }
-            if (actor->GetController() && actor->GetController()->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == aId &&
+            if (actor->GetController() && actor->GetController()->GetFormID_0084e3a0_2() == aId &&
                 apActorPickup != actor)
             {
                 if (!reference)
-                    reference = new FUN_0096a2d0;
-                reference->FUN_005ae3d0((Actor*)actor);
+                    reference = new BSSimpleList_VATS_COMMAND_View;
+                reference->AddHead_005ae3d0((Actor*)actor);
             }
         }
     }
     return reference;
 }
 
-namespace fnv_0096f600 {
+namespace fnv_NullOutTargetRef {
 
-struct FUN_00422700_shell
+struct GetFollowerExtra_Class
 {
     ExtraFollower* ExtraDataList_GetFollowerExtra();
 };
-struct FUN_00422690_shell
+struct RemoveFollower_Class
 {
     void ExtraDataList_RemoveFollower(Actor*);
 };
@@ -9029,15 +9053,15 @@ struct DetEv18
     Actor* p18;
 };
 
-struct FUN_008b3200_shell
+struct Actor_View
 {
     void Actor_HandleDeletedReferenceForActorMover(Actor*);
 };
-struct FUN_00419ea0_shell
+struct GetHeadTrackTargetExtra_Class
 {
     Actor* ExtraDataList_GetHeadTrackTargetExtra();
 };
-struct FUN_00419dc0_shell
+struct ExtraDataList_View
 {
     void ExtraDataList_SetHeadTrackTargetExtra(int);
 };
@@ -9053,7 +9077,7 @@ struct Extra19
     char pad[0x14];
     Actor* p14;
 };
-struct Holder00420dd0
+struct BaseExtraList_Holder
 {
     Extra19* GetExtraData(unsigned char);
 };
@@ -9063,23 +9087,23 @@ struct ActorTargetSource
 {
     SandboxTargetInfo* GetProcessTarget();
 };
-struct FUN_005e3fc0_shell
+struct GetInterfaceAuxiliaryNode_Class
 {
-    Actor* FUN_005e3fc0();
+    Actor* GetInterfaceAuxiliaryNode();
 };
-struct FUN_00994ef0_Class
+struct SetFieldAtA4_Class
 {
     void Set(int);
 };
 struct FUN_0098420_shell
 {
-    void ProcessEntries_009f8420(Actor*);
+    void HandleDeletedActor(Actor*);
 };
 
 bool __fastcall Actor_IsinSpectator(Actor*);
 struct IdleForm67
 {
-    Actor* FUN_0067f390();
+    Actor* GetLocationReference();
     void PackageLocation_SetLocReference(int);
 };
 struct ScriptGetText
@@ -9087,48 +9111,48 @@ struct ScriptGetText
     IdleForm67* GetText();
     char* GetData();
 };
-struct FUN_00680020_shell
+struct PackageTarget
 {
-    Actor* FUN_00680020();
+    Actor* GetTargReference();
 };
-struct FUN_00674d40_shell
+struct IsMustComplete_Class
 {
-    bool FUN_00674d40();
+    bool IsMustComplete_00674d40();
 };
 
-struct Host00881620
+struct SetCurrentTarget_Class
 {
     void Actor_SetCurrentTarget(int);
 };
 
-struct FUN_0097f9c0_shell
+struct CombatController_View
 {
-    void RemoveTarget_0097f9c0(Actor*);
+    void RemoveTarget(Actor*);
 };
 struct PkgDataVirt
 {
     virtual void v0();
     virtual void v1(Actor*);
 };
-struct FUN_004212b0_shell
+struct GetActorPackageData_Class
 {
     PkgDataVirt* ExtraDataList_GetActorPackageData();
 };
-struct FUN_0041cb70_shell
+struct GetPackageExtraTarget_Class
 {
     Actor* ExtraDataList_GetPackageExtraTarget();
 };
-struct FUN_0041cab0_shell
+struct SetPackageExtraTarget_Class
 {
     void ExtraDataList_SetPackageExtraTarget(int);
 };
 struct FurnMarkShell
 {
     void FurnitureMark_SetHeading(float);
-    void FUN_00568ab0(int);
-    void FUN_0098ddd0(void*);
+    void Kind_00568ab0(int);
+    void ClearClusters(void*);
 };
-extern int DAT_011f426c;
+extern int ZERO_011f426c;
 struct PlayerView : public MobileObject
 {
     virtual void c193();
@@ -9223,19 +9247,19 @@ struct PlayerView : public MobileObject
     virtual void v282(Actor*);
 };
 
-struct FUN_0096f600_shell : public ProcessLists
+struct NullOutTargetRef_Class : public ProcessLists
 {
     void ProcessLists_NullOutTargetRef(Actor* apRef, bool abDeleted);
-    void FUN_0096e2f0(Actor*);
+    void RemoveActorFromAliveList_0096e2f0(Actor*);
 };
 
 // Clears references to arg1 from the player and all loaded actors, processes, packages and lists, optionally clearing package targets.
 // @fnv 0x0096f600
-// src: XBOX_PDB 0x0096f600
+// src: XBOX_RETAIL_PDB 0x0096f600
 // pdb: ProcessLists::NullOutTargetRef | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apRef, abDeleted
 // pdb locals: pMob, plist, pevent, i, pact, pprojectile, pactor, pfollow, ptemp, pproc, prunoncepack, pextrapack, pextraData, pcomcont, ppack, pdata, pdia, pflee, pbasepack, pspec, prefAsActor, pactorPackageData, pextraTarget, pprocpack ...
-void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDeleted)
+void NullOutTargetRef_Class::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDeleted)
 {
     Actor* bed1;
     Actor* argCopy0;
@@ -9246,18 +9270,18 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
     int n;
     if (apRef->IsActor())
     {
-        if (((FUN_00422700_shell*)pPlayer->GetExtraData())->ExtraDataList_GetFollowerExtra() != 0)
+        if (((GetFollowerExtra_Class*)pPlayer->GetExtraData())->ExtraDataList_GetFollowerExtra() != 0)
         {
-            if (((FUN_00422700_shell*)pPlayer->GetExtraData())->ExtraDataList_GetFollowerExtra()->list != 0)
+            if (((GetFollowerExtra_Class*)pPlayer->GetExtraData())->ExtraDataList_GetFollowerExtra()->list != 0)
             {
-                reinterpret_cast<BSSimpleList<TESObjectREFR*>*>(((FUN_00422700_shell*)pPlayer->GetExtraData())->ExtraDataList_GetFollowerExtra()->list)->Remove(apRef);
+                reinterpret_cast<BSSimpleList<TESObjectREFR*>*>(((GetFollowerExtra_Class*)pPlayer->GetExtraData())->ExtraDataList_GetFollowerExtra()->list)->Remove(apRef);
             }
         }
         if (0 != pPlayer->GetCurrentAIProcess())
         {
             pPlayer->GetCurrentAIProcess()->SetActorDetectionLevel(apRef, (BaseProcess::DetectionListType)3);
         }
-        FUN_0096e2f0(apRef);
+        RemoveActorFromAliveList_0096e2f0(apRef);
     }
     if (((EffectSetting*)pPlayer)->GetLight() == (TESObjectLIGH*)apRef)
     {
@@ -9312,7 +9336,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                 ExtraFollower* c = 0;
                 if (bed1 != 0)
                 {
-                    c = ((FUN_00422700_shell*)bed1->GetExtraData())->ExtraDataList_GetFollowerExtra();
+                    c = ((GetFollowerExtra_Class*)bed1->GetExtraData())->ExtraDataList_GetFollowerExtra();
                 }
                 if (c != 0)
                 {
@@ -9320,12 +9344,12 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                 }
                 if (bed1 != 0)
                 {
-                    if (((FUN_00422700_shell*)bed1->GetExtraData())->ExtraDataList_GetFollowerExtra() != 0)
+                    if (((GetFollowerExtra_Class*)bed1->GetExtraData())->ExtraDataList_GetFollowerExtra() != 0)
                     {
                         if (apRef->IsActor())
                         {
                             Actor* ev1 = apRef;
-                            ((FUN_00422690_shell*)bed1->GetExtraData())->ExtraDataList_RemoveFollower(ev1);
+                            ((RemoveFollower_Class*)bed1->GetExtraData())->ExtraDataList_RemoveFollower(ev1);
                         }
                     }
                 }
@@ -9333,7 +9357,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                 {
                     if (((InterfaceManager*)proc)->Projectile_GetShooter() == apRef)
                     {
-                        ((FUN_009707f0_shell*)proc)->Projectile_SetSourceRef(0);
+                        ((Projectile_SetSourceRef_Class*)proc)->Projectile_SetSourceRef(0);
                     }
                 }
                 if (kIter != 0 && bed1 == 0)
@@ -9350,12 +9374,12 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                 {
                     while (!!bed1)
                     {
-                        ((FUN_008b3200_shell*)bed1)->Actor_HandleDeletedReferenceForActorMover(apRef);
+                        ((Actor_View*)bed1)->Actor_HandleDeletedReferenceForActorMover(apRef);
                         if (bed1->GetExtraData() != 0)
                         {
-                            if (((FUN_00419ea0_shell*)bed1->GetExtraData())->ExtraDataList_GetHeadTrackTargetExtra() == apRef)
+                            if (((GetHeadTrackTargetExtra_Class*)bed1->GetExtraData())->ExtraDataList_GetHeadTrackTargetExtra() == apRef)
                             {
-                                ((FUN_00419dc0_shell*)bed1->GetExtraData())->ExtraDataList_SetHeadTrackTargetExtra(0);
+                                ((ExtraDataList_View*)bed1->GetExtraData())->ExtraDataList_SetHeadTrackTargetExtra(0);
                             }
                         }
                         BaseProcess* mainProc = bed1->GetCurrentAIProcess();
@@ -9416,7 +9440,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                             }
                         ti3:
                             mainProc->ClearReferenceRecords((TESObjectREFR*)apRef);
-                            Extra19* unit19 = ((Holder00420dd0*)bed1->GetExtraData())->GetExtraData(0x19);
+                            Extra19* unit19 = ((BaseExtraList_Holder*)bed1->GetExtraData())->GetExtraData(0x19);
                             if (unit19 != 0)
                             {
                                 if (unit19->p14 == apRef)
@@ -9428,19 +9452,19 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                             {
                                 SandboxTargetInfo* mainInfo;
                                 mainInfo = ((ActorTargetSource*)bed1)->GetProcessTarget();
-                                FUN_005e3fc0_shell* pkg2b = 0;
+                                GetInterfaceAuxiliaryNode_Class* pkg2b = 0;
                                 if (mainInfo != 0)
                                 {
                                     if (((::TESPackage*)mainInfo)->GetPackType() == 0x16)
                                     {
-                                        pkg2b = (FUN_005e3fc0_shell*)mainInfo;
+                                        pkg2b = (GetInterfaceAuxiliaryNode_Class*)mainInfo;
                                     }
                                 }
                                 if (pkg2b != 0)
                                 {
-                                    if (pkg2b->FUN_005e3fc0() == apRef)
+                                    if (pkg2b->GetInterfaceAuxiliaryNode() == apRef)
                                     {
-                                        ((FUN_00994ef0_Class*)pkg2b)->Set(0);
+                                        ((SetFieldAtA4_Class*)pkg2b)->Set(0);
                                     }
                                 }
                                 ((::Actor*)bed1)->Actor_RemoveFleeTarget(apRef);
@@ -9462,7 +9486,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                                     }
                                     if (0 != v428)
                                     {
-                                        v428->ProcessEntries_009f8420(val);
+                                        v428->HandleDeletedActor(val);
                                     }
                                 }
                             }
@@ -9470,16 +9494,16 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                             ExtraDataList* b = bed1->GetExtraData();
                             if (b != 0)
                             {
-                                PkgDataVirt* pd = ((FUN_004212b0_shell*)b)->ExtraDataList_GetActorPackageData();
+                                PkgDataVirt* pd = ((GetActorPackageData_Class*)b)->ExtraDataList_GetActorPackageData();
                                 if (pd != 0)
                                 {
                                     pd->v1(apRef);
                                 }
                                 Actor* ti5;
-                                ti5 = ((FUN_0041cb70_shell*)b)->ExtraDataList_GetPackageExtraTarget();
+                                ti5 = ((GetPackageExtraTarget_Class*)b)->ExtraDataList_GetPackageExtraTarget();
                                 if (ti5 == apRef)
                                 {
-                                    ((FUN_0041cab0_shell*)b)->ExtraDataList_SetPackageExtraTarget(0);
+                                    ((SetPackageExtraTarget_Class*)b)->ExtraDataList_SetPackageExtraTarget(0);
                                 }
                             }
                             if (apRef->IsActor())
@@ -9507,7 +9531,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                                 {
                                     if (((ScriptGetText*)pkg)->GetText() != 0)
                                     {
-                                        if (((ScriptGetText*)pkg)->GetText()->FUN_0067f390() == apRef)
+                                        if (((ScriptGetText*)pkg)->GetText()->GetLocationReference() == apRef)
                                         {
                                             ((ScriptGetText*)pkg)->GetText()->PackageLocation_SetLocReference(0);
                                         }
@@ -9518,7 +9542,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                                 {
                                     if (((ScriptGetText*)pkg2)->GetText() != 0)
                                     {
-                                        if (((ScriptGetText*)pkg2)->GetText()->FUN_0067f390() == apRef)
+                                        if (((ScriptGetText*)pkg2)->GetText()->GetLocationReference() == apRef)
                                         {
                                             ((ScriptGetText*)pkg2)->GetText()->PackageLocation_SetLocReference(0);
                                         }
@@ -9529,7 +9553,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                             i = ((Actor*)bed1)->GetCombatController();
                             if (i != 0)
                             {
-                                ((FUN_0097f9c0_shell*)i)->RemoveTarget_0097f9c0(apRef);
+                                ((CombatController_View*)i)->RemoveTarget(apRef);
                             }
                             if (mainProc->GetTarget() == (TESObjectREFR*)apRef)
                             {
@@ -9537,22 +9561,22 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                             }
                             if (((Actor*)bed1)->GetPackageTargetRef() == apRef)
                             {
-                                ((Host00881620*)bed1)->Actor_SetCurrentTarget(0);
+                                ((SetCurrentTarget_Class*)bed1)->Actor_SetCurrentTarget(0);
                             }
                             TESPackage* ac;
                             ac = mainProc->GetRunOncePackage();
                             if (((::Actor*)bed1)->GetCombatOpponent() == apRef ||
                                 (ac != 0 && ((ScriptGetText*)ac)->GetData() != 0 &&
-                                 ((FUN_00680020_shell*)((ScriptGetText*)ac)->GetData())->FUN_00680020() == apRef))
+                                 ((PackageTarget*)((ScriptGetText*)ac)->GetData())->GetTargReference() == apRef))
                             {
-                                if (((::MobileObject*)bed1)->FUN_009336c0())
+                                if (((::MobileObject*)bed1)->MobileObject_IsinDialogue())
                                 {
                                     bed1->Unk_A2();
                                 }
                                 else
                                 {
-                                    if (((FUN_00674d40_shell*)((ActorTargetSource*)bed1)->GetProcessTarget())
-                                            ->FUN_00674d40())
+                                    if (((IsMustComplete_Class*)((ActorTargetSource*)bed1)->GetProcessTarget())
+                                            ->IsMustComplete_00674d40())
                                     {
                                         ((::Actor*)bed1)->Actor_EndInterruptPackage(0);
                                     }
@@ -9567,8 +9591,8 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                             if (mainProc->GetFurnitureReference() == (TESObjectREFR*)apRef)
                             {
                                 ((FurnMarkShell*)mainProc->GetFurnitureMarkerData())->FurnitureMark_SetHeading(0.0f);
-                                ((FurnMarkShell*)mainProc->GetFurnitureMarkerData())->FUN_00568ab0(0);
-                                ((FurnMarkShell*)mainProc->GetFurnitureMarkerData())->FUN_0098ddd0(&DAT_011f426c);
+                                ((FurnMarkShell*)mainProc->GetFurnitureMarkerData())->Kind_00568ab0(0);
+                                ((FurnMarkShell*)mainProc->GetFurnitureMarkerData())->ClearClusters(&ZERO_011f426c);
                                 mainProc->SetFurnitureMarkerData(0, 0x7f,
                                                                  bed1->GetCurrentAIProcess()->GetFurnitureMarkerData());
                             }
@@ -9619,7 +9643,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                 ExtraFollower* blkE = 0;
                 if (ti6 != 0)
                 {
-                    blkE = ((FUN_00422700_shell*)ti6->GetExtraData())->ExtraDataList_GetFollowerExtra();
+                    blkE = ((GetFollowerExtra_Class*)ti6->GetExtraData())->ExtraDataList_GetFollowerExtra();
                 }
                 if (!!blkE)
                 {
@@ -9629,7 +9653,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                 {
                     if (((InterfaceManager*)gren)->Projectile_GetShooter() == apRef)
                     {
-                        ((FUN_009707f0_shell*)gren)->Projectile_SetSourceRef(0);
+                        ((Projectile_SetSourceRef_Class*)gren)->Projectile_SetSourceRef(0);
                     }
                 }
                 while (0 != ti6)
@@ -9653,7 +9677,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                         }
                         s->ClearReferenceRecords((TESObjectREFR*)apRef);
                         Extra19* argCopy;
-                        argCopy = ((Holder00420dd0*)ti6->GetExtraData())->GetExtraData(0x19);
+                        argCopy = ((BaseExtraList_Holder*)ti6->GetExtraData())->GetExtraData(0x19);
                         if (0 != argCopy)
                         {
                             if (argCopy->p14 == apRef)
@@ -9665,20 +9689,20 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                         {
                             SandboxTargetInfo* copy2;
                             copy2 = ((ActorTargetSource*)ti6)->GetProcessTarget();
-                            FUN_005e3fc0_shell* rr;
+                            GetInterfaceAuxiliaryNode_Class* rr;
                             rr = 0;
                             if (copy2 != 0)
                             {
                                 if (((::TESPackage*)copy2)->GetPackType() == 0x16)
                                 {
-                                    rr = (FUN_005e3fc0_shell*)copy2;
+                                    rr = (GetInterfaceAuxiliaryNode_Class*)copy2;
                                 }
                             }
                             if (rr != 0)
                             {
-                                if (rr->FUN_005e3fc0() == apRef)
+                                if (rr->GetInterfaceAuxiliaryNode() == apRef)
                                 {
-                                    ((FUN_00994ef0_Class*)rr)->Set(0);
+                                    ((SetFieldAtA4_Class*)rr)->Set(0);
                                 }
                             }
                             ((::Actor*)ti6)->Actor_RemoveFleeTarget(apRef);
@@ -9707,7 +9731,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                         {
                             if (((ScriptGetText*)idx)->GetText() != 0)
                             {
-                                if (((ScriptGetText*)idx)->GetText()->FUN_0067f390() == apRef)
+                                if (((ScriptGetText*)idx)->GetText()->GetLocationReference() == apRef)
                                 {
                                     ((ScriptGetText*)idx)->GetText()->PackageLocation_SetLocReference(0);
                                 }
@@ -9719,7 +9743,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                         {
                             if (((ScriptGetText*)sel)->GetText() != 0)
                             {
-                                if (((ScriptGetText*)sel)->GetText()->FUN_0067f390() == apRef)
+                                if (((ScriptGetText*)sel)->GetText()->GetLocationReference() == apRef)
                                 {
                                     ((ScriptGetText*)sel)->GetText()->PackageLocation_SetLocReference(0);
                                 }
@@ -9728,7 +9752,7 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                         void* B2 = ((Actor*)ti6)->GetCombatController();
                         if (!!B2)
                         {
-                            ((FUN_0097f9c0_shell*)B2)->RemoveTarget_0097f9c0(apRef);
+                            ((CombatController_View*)B2)->RemoveTarget(apRef);
                         }
                         if (s->GetTarget() == (TESObjectREFR*)apRef)
                         {
@@ -9736,21 +9760,21 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                         }
                         if (((Actor*)ti6)->GetPackageTargetRef() == apRef)
                         {
-                            ((Host00881620*)ti6)->Actor_SetCurrentTarget(0);
+                            ((SetCurrentTarget_Class*)ti6)->Actor_SetCurrentTarget(0);
                         }
                         TESPackage* pkgOnce = s->GetRunOncePackage();
                         if (((::Actor*)ti6)->GetCombatOpponent() == apRef ||
                             (pkgOnce != 0 && ((ScriptGetText*)pkgOnce)->GetData() != 0 &&
-                             ((FUN_00680020_shell*)((ScriptGetText*)pkgOnce)->GetData())->FUN_00680020() == apRef))
+                             ((PackageTarget*)((ScriptGetText*)pkgOnce)->GetData())->GetTargReference() == apRef))
                         {
-                            if (((::MobileObject*)ti6)->FUN_009336c0())
+                            if (((::MobileObject*)ti6)->MobileObject_IsinDialogue())
                             {
                                 ti6->Unk_A2();
                             }
                             else
                             {
-                                if (((FUN_00674d40_shell*)((ActorTargetSource*)ti6)->GetProcessTarget())
-                                        ->FUN_00674d40())
+                                if (((IsMustComplete_Class*)((ActorTargetSource*)ti6)->GetProcessTarget())
+                                        ->IsMustComplete_00674d40())
                                 {
                                     ((::Actor*)ti6)->Actor_EndInterruptPackage(0);
                                 }
@@ -9765,8 +9789,8 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
                         if (s->GetFurnitureReference() == (TESObjectREFR*)apRef)
                         {
                             ((FurnMarkShell*)s->GetFurnitureMarkerData())->FurnitureMark_SetHeading(0.0f);
-                            ((FurnMarkShell*)s->GetFurnitureMarkerData())->FUN_00568ab0(0);
-                            ((FurnMarkShell*)s->GetFurnitureMarkerData())->FUN_0098ddd0(&DAT_011f426c);
+                            ((FurnMarkShell*)s->GetFurnitureMarkerData())->Kind_00568ab0(0);
+                            ((FurnMarkShell*)s->GetFurnitureMarkerData())->ClearClusters(&ZERO_011f426c);
                             s->SetFurnitureMarkerData(0, 0x7f, ti6->GetCurrentAIProcess()->GetFurnitureMarkerData());
                         }
                         if (linkX != 0 && linkX->GetItem() != 0)
@@ -9793,9 +9817,9 @@ void FUN_0096f600_shell::ProcessLists_NullOutTargetRef(Actor* apRef, bool abDele
         cell0 = cell0->GetNext();
     }
 }
-}  // namespace fnv_0096f600
+}  // namespace fnv_NullOutTargetRef
 
-namespace fnv_009715c0 {
+namespace fnv_SendResistArresttoGuards {
 struct Mob9715
 {
     virtual void m0();
@@ -9803,11 +9827,11 @@ struct Mob9715
 struct Obj9715;
 struct X9715
 {
-    bool FUN_00425fd0();
+    bool GetSeenData();
 };
 struct W9715
 {
-    X9715* FUN_008d6f30();
+    X9715* GetParentCell_008d6f30_2();
     int TESObjectREFR_GetWorldSpace();
 };
 struct Z9715
@@ -10010,27 +10034,27 @@ struct Obj9715 : Mob9715
     virtual void v191();
     virtual void v192();
     virtual bool V193();
-    X9715* FUN_008d6f30();
+    X9715* GetParentCell_008d6f30_2();
     int TESObjectREFR_GetWorldSpace();
     bool Actor_IsInCombat();
     float TESObjectREFR_GetDistanceFromReference(void*, int, int);
-    ::BaseProcess* FUN_008d8520();
-    Z9715* FUN_00568e50();
+    ::BaseProcess* BSShaderNoLightingProperty_GetBaseTexture();
+    Z9715* TESObjectREFR_GetTeleport();
 };
 struct Node9715
 {
-    Obj9715** FUN_006815c0();
-    Node9715* FUN_00726070();
+    Obj9715** GetItem_Class_006815c0();
+    Node9715* BSstrcat_00726070();
 };
-extern Setting g_011cdbec;
-extern Obj9715* DAT_011dea3c;
-extern float DAT_01016970;
+extern Setting iCrimeAlarmRecDistance;
+extern Obj9715* g_thePlayer_011dea3c_2;
+extern float g_fPrjMaxDistance_01016970;
 struct RetCls
 {
     RetCls();
     int m_00;
     int m_04;
-    void FUN_005ae3d0(Mob9715* const&);
+    void AddHead_005ae3d0(Mob9715* const&);
 };
 struct Cont9715
 {
@@ -10044,6 +10068,7 @@ struct Cls9715
     RetCls* CollectCombatTargets(Obj9715*, Node9715*);
 };
 // @fnv 0x009715c0
+// src: XBOX_DEBUG_PDB 0x009715c0
 // pdb: ProcessLists::SendResistArresttoGuards | ProcessLists.obj | debug, object-file gap fill, medium
 // pdb params: apActor, apDoorList
 // pdb locals: apCriminal, pMob, preflist, iamount, pcrimworld, pcrimcell, i, fdistance, pactor, ptemp, pactorcell, pactorworld, pitem, pref, pDoorRef, pTel
@@ -10051,12 +10076,12 @@ RetCls* Cls9715::CollectCombatTargets(Obj9715* arg1, Node9715* apNodeList)
 {
     RetCls* acc = new RetCls();
     Obj9715* q = arg1;
-    X9715* e2 = q->FUN_008d6f30();
+    X9715* e2 = q->GetParentCell_008d6f30_2();
     int num = q->TESObjectREFR_GetWorldSpace();
     if (!q)
         return acc;
-    int cnt = DAT_011dea3c->FUN_008d8520()->GetProcessIndex();
-    DAT_011dea3c->FUN_008d8520()->SetProcessIndex((cnt - 1) * -1);
+    int cnt = g_thePlayer_011dea3c_2->BSShaderNoLightingProperty_GetBaseTexture()->GetProcessIndex();
+    g_thePlayer_011dea3c_2->BSShaderNoLightingProperty_GetBaseTexture()->SetProcessIndex((cnt - 1) * -1);
     Obj9715* sel = 0;
     unsigned int z = 0;
     for (; z < m_04.ProcessArray_GetProcessLevelTail(3); z++)
@@ -10071,58 +10096,58 @@ RetCls* Cls9715::CollectCombatTargets(Obj9715* arg1, Node9715* apNodeList)
             Node9715* index = 0;
             while (ptr)
             {
-                X9715* cId = ptr->FUN_008d6f30();
+                X9715* cId = ptr->GetParentCell_008d6f30_2();
                 int cSec = ptr->TESObjectREFR_GetWorldSpace();
                 if (!ptr->Actor_IsInCombat() && ptr->V193())
                 {
-                    if ((cId && cId->FUN_00425fd0() && cId == e2) ||
-                        (num == cSec && ((cId && !cId->FUN_00425fd0()) || (e2 && !e2->FUN_00425fd0()))))
+                    if ((cId && cId->GetSeenData() && cId == e2) ||
+                        (num == cSec && ((cId && !cId->GetSeenData()) || (e2 && !e2->GetSeenData()))))
                     {
                         val = ptr->TESObjectREFR_GetDistanceFromReference(q, 0, 0);
-                        if (val <= *g_011cdbec.Setting_Int())
+                        if (val <= *iCrimeAlarmRecDistance.Setting_Int())
                         {
-                            ptr->FUN_008d8520()->ShouldAttackTarget(reinterpret_cast<Actor*>(ptr), reinterpret_cast<Actor*>(q), false, false, 0, false, false, false, false,
+                            ptr->BSShaderNoLightingProperty_GetBaseTexture()->ShouldAttackTarget(reinterpret_cast<Actor*>(ptr), reinterpret_cast<Actor*>(q), false, false, 0, false, false, false, false,
                                                               false, false, true, 0);
-                            acc->FUN_005ae3d0(ptr);
+                            acc->AddHead_005ae3d0(ptr);
                         }
                     }
                     else
                     {
                         Node9715* node = apNodeList;
-                        while (node && *node->FUN_006815c0())
+                        while (node && *node->GetItem_Class_006815c0())
                         {
-                            Obj9715* nodeVal = *node->FUN_006815c0();
+                            Obj9715* nodeVal = *node->GetItem_Class_006815c0();
                             if (nodeVal)
                             {
-                                Z9715* obj48 = nodeVal->FUN_00568e50();
+                                Z9715* obj48 = nodeVal->TESObjectREFR_GetTeleport();
                                 W9715* obj4c = 0;
                                 if (obj48)
                                 {
                                     obj4c = obj48->Modelloader_GetReferencedThis();
-                                    if (obj4c->FUN_008d6f30() == cId ||
-                                        (obj4c->FUN_008d6f30() == 0 && obj4c->TESObjectREFR_GetWorldSpace() == ptr->TESObjectREFR_GetWorldSpace()))
+                                    if (obj4c->GetParentCell_008d6f30_2() == cId ||
+                                        (obj4c->GetParentCell_008d6f30_2() == 0 && obj4c->TESObjectREFR_GetWorldSpace() == ptr->TESObjectREFR_GetWorldSpace()))
                                     {
                                         val = ptr->TESObjectREFR_GetDistanceFromReference(obj4c, 0, 0);
-                                        if (val <= *g_011cdbec.Setting_Int())
+                                        if (val <= *iCrimeAlarmRecDistance.Setting_Int())
                                         {
-                                            ptr->FUN_008d8520()->ShouldAttackTarget(reinterpret_cast<Actor*>(ptr), reinterpret_cast<Actor*>(q), false, false, 0, false, false,
+                                            ptr->BSShaderNoLightingProperty_GetBaseTexture()->ShouldAttackTarget(reinterpret_cast<Actor*>(ptr), reinterpret_cast<Actor*>(q), false, false, 0, false, false,
                                                                               false, false, false, false, true, 0);
-                                            acc->FUN_005ae3d0(ptr);
+                                            acc->AddHead_005ae3d0(ptr);
                                             break;
                                         }
                                     }
                                 }
                             }
-                            node = node->FUN_00726070();
+                            node = node->BSstrcat_00726070();
                         }
                     }
                 }
-                if (index && *index->FUN_006815c0())
+                if (index && *index->GetItem_Class_006815c0())
                 {
                     ptr = 0;
-                    if ((*index->FUN_006815c0())->IsActorV())
-                        ptr = *index->FUN_006815c0();
-                    index = index->FUN_00726070();
+                    if ((*index->GetItem_Class_006815c0())->IsActorV())
+                        ptr = *index->GetItem_Class_006815c0();
+                    index = index->BSstrcat_00726070();
                 }
                 else
                 {
@@ -10133,7 +10158,7 @@ RetCls* Cls9715::CollectCombatTargets(Obj9715* arg1, Node9715* apNodeList)
     }
     return acc;
 }
-}  // namespace fnv_009715c0
+}  // namespace fnv_SendResistArresttoGuards
 
 class Actor_ext : public Actor
 {
@@ -10167,6 +10192,7 @@ class ActorQueryOwner
 
 // Scans actors for a dialogue package whose speaker target matches apTarget; optionally adds them as speakers or collects them into a list.
 // @fnv 0x009719e0
+// src: XBOX_DEBUG_PDB 0x009719e0
 // pdb: ProcessLists::GetActorsProcessCrimeAlarm | ProcessLists.obj | debug, object-file gap fill, medium
 // pdb params: apCrime, bdelete
 // pdb locals: pMob, preflist, i, pactor, palarm, pbasepack
@@ -10208,12 +10234,12 @@ BSSimpleList<Actor*>* ActorQueryOwner::FindDialogueSpeakers(TESObjectREFR* apTar
     return pList;
 }
 
-struct FUN_009722e0_member
+struct ProcessLists_member
 {
     BSSimpleList<Actor*>* GetActorList();
 };
 
-struct FUN_009722e0_shell
+struct IsEnemyFactionofOtherCrime_Class
 {
     int unk00;
     int unk04;
@@ -10235,33 +10261,34 @@ struct FUN_009722e0_shell
     int unk44;
     int unk48;
     int unk4C;
-    BSSimpleList<FUN_009722e0_member*>* pList50;
-    BSSimpleList<FUN_009722e0_member*>* pList54;
-    bool IsActorInOtherList(Actor* pActor, FUN_009722e0_member* apBoundObject);
+    BSSimpleList<ProcessLists_member*>* pList50;
+    BSSimpleList<ProcessLists_member*>* pList54;
+    bool IsActorInOtherList(Actor* pActor, ProcessLists_member* apBoundObject);
 };
 
 // @fnv 0x009722e0
+// src: XBOX_DEBUG_PDB 0x009722e0
 // pdb: ProcessLists::IsEnemyFactionofOtherCrime | ProcessLists.obj | debug, object-file gap fill, medium
 // pdb params: apFaction, apCrime
 // pdb locals: plist, bflag, pcrime
-bool FUN_009722e0_shell::IsActorInOtherList(Actor* pActor, FUN_009722e0_member* pExcludeMember)
+bool IsEnemyFactionofOtherCrime_Class::IsActorInOtherList(Actor* pActor, ProcessLists_member* pExcludeMember)
 {
-    BSSimpleList<FUN_009722e0_member*>* pIter = pList50;
+    BSSimpleList<ProcessLists_member*>* pIter = pList50;
     bool bFound = false;
     while (pIter && !pIter->IsEmpty() && !bFound)
     {
-        FUN_009722e0_member* pMember = pIter->GetItem();
+        ProcessLists_member* pMember = pIter->GetItem();
         if (pMember != pExcludeMember && pMember->GetActorList() && pMember->GetActorList()->IsInList(pActor))
             bFound = true;
         pIter = pIter->GetNext();
     }
     if (!bFound)
     {
-        BSSimpleList<FUN_009722e0_member*>* pIter2 = pList54;
+        BSSimpleList<ProcessLists_member*>* pIter2 = pList54;
         bool bFound2 = false;
         while (pIter2 && !pIter2->IsEmpty() && !bFound2)
         {
-            FUN_009722e0_member* pMember2 = pIter2->GetItem();
+            ProcessLists_member* pMember2 = pIter2->GetItem();
             if (pMember2 != pExcludeMember && pMember2->GetActorList() && pMember2->GetActorList()->IsInList(pActor))
                 bFound2 = true;
             pIter2 = pIter2->GetNext();
@@ -10270,38 +10297,38 @@ bool FUN_009722e0_shell::IsActorInOtherList(Actor* pActor, FUN_009722e0_member* 
     return bFound;
 }
 
-namespace fnv_00972aa0 {
-struct S_972aa0_Actor
+namespace fnv_RemoveCrimeById {
+struct TESFaction_Actor
 {
-    void ForwardCall_0047eb90(int a);
+    void SetPCAnEnemy(int a);
 };
-struct S_972aa0_ActorNode
+struct RemoveCrimeById_ActorNode
 {
-    bool FUN_008256d0();
-    S_972aa0_Actor** FUN_006815c0();
-    S_972aa0_ActorNode* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    TESFaction_Actor** GetItem_Class_006815c0();
+    RemoveCrimeById_ActorNode* BSstrcat_00726070();
 };
-struct S_972aa0_Crime
+struct RemoveCrimeById_Crime
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    S_972aa0_ActorNode* GetField38();
+    unsigned int GetFormID_0084e3a0_2();
+    RemoveCrimeById_ActorNode* GetField38();
 };
-struct S_972aa0_Node
+struct RemoveCrimeById_Node
 {
-    S_972aa0_Crime** FUN_006815c0();
-    S_972aa0_Node* FUN_00726070();
+    RemoveCrimeById_Crime** GetItem_Class_006815c0();
+    RemoveCrimeById_Node* BSstrcat_00726070();
 };
-struct S_972aa0_List
+struct BSSimpleList_VATS_COMMAND_List
 {
-    void RemoveMatchingItem(S_972aa0_Crime* const& crime);
+    void RemoveMatchingItem(RemoveCrimeById_Crime* const& crime);
 };
-struct S_972aa0_Lists
+struct RemoveCrimeById_Lists
 {
-    bool IsActorInOtherList(S_972aa0_Actor* actor, S_972aa0_Crime* crime);
+    bool IsActorInOtherList(TESFaction_Actor* actor, RemoveCrimeById_Crime* crime);
 };
-extern S_972aa0_Lists DAT_011e0e80;
+extern RemoveCrimeById_Lists g_processLists_011e0e80_2;
 
-struct S_972aa0_Owner
+struct RemoveCrimeById_Owner
 {
     int unk00;
     int unk04;
@@ -10320,43 +10347,43 @@ struct S_972aa0_Owner
     int unk38;
     int unk3C;
     int unk40;
-    S_972aa0_List* crimeLists[5];
+    BSSimpleList_VATS_COMMAND_List* crimeLists[5];
     void RemoveCrimeById(unsigned int id);
 };
 
 // @fnv 0x00972aa0
-void S_972aa0_Owner::RemoveCrimeById(unsigned int uiCrimeId)
+void RemoveCrimeById_Owner::RemoveCrimeById(unsigned int uiCrimeId)
 {
-    S_972aa0_List* list = 0;
-    S_972aa0_Node* node = 0;
+    BSSimpleList_VATS_COMMAND_List* list = 0;
+    RemoveCrimeById_Node* node = 0;
     for (int i = 0; i < 5; i++)
     {
         list = crimeLists[i];
-        node = (S_972aa0_Node*)list;
-        while (node && *node->FUN_006815c0())
+        node = (RemoveCrimeById_Node*)list;
+        while (node && *node->GetItem_Class_006815c0())
         {
-            S_972aa0_Crime* crime = *node->FUN_006815c0();
-            if (crime->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == uiCrimeId)
+            RemoveCrimeById_Crime* crime = *node->GetItem_Class_006815c0();
+            if (crime->GetFormID_0084e3a0_2() == uiCrimeId)
             {
-                S_972aa0_ActorNode* actors = crime->GetField38();
-                while (actors && !actors->FUN_008256d0())
+                RemoveCrimeById_ActorNode* actors = crime->GetField38();
+                while (actors && !actors->IsEmpty_Class_008256d0())
                 {
-                    S_972aa0_Actor* actor = *actors->FUN_006815c0();
-                    if (!DAT_011e0e80.IsActorInOtherList(actor, crime))
-                        actor->ForwardCall_0047eb90(0);
-                    actors = actors->FUN_00726070();
+                    TESFaction_Actor* actor = *actors->GetItem_Class_006815c0();
+                    if (!g_processLists_011e0e80_2.IsActorInOtherList(actor, crime))
+                        actor->SetPCAnEnemy(0);
+                    actors = actors->BSstrcat_00726070();
                 }
                 list->RemoveMatchingItem(crime);
-                node = (S_972aa0_Node*)list;
+                node = (RemoveCrimeById_Node*)list;
             }
             else
             {
-                node = node->FUN_00726070();
+                node = node->BSstrcat_00726070();
             }
         }
     }
 }
-}  // namespace fnv_00972aa0
+}  // namespace fnv_RemoveCrimeById
 
 struct TempEffectCellAccess : public BSTempEffect
 {
@@ -10372,7 +10399,7 @@ struct ProcessListsCellAccess : public ProcessLists
 // Drops every temp effect / magic effect that belongs to apCell.
 // Removes temp effects whose parent cell matches apCell from both lists, clears their parent cell and adds them to the garbage collector.
 // @fnv 0x009740a0
-// src: XBOX_PDB 0x009740a0
+// src: XBOX_RETAIL_PDB 0x009740a0
 // pdb: ProcessLists::RemoveTempEffectsForCell | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apCell
 // pdb locals: plastlist, pelist, peffect
@@ -10436,7 +10463,7 @@ void ProcessListsCellAccess::ProcessLists_RemoveTempEffectsForCell(TESObjectCELL
     }
 }
 
-extern Setting g_011f127c;
+extern Setting bTaskletTempEffectsUpdate;
 struct EffectListCount
 {
     unsigned int CountReferencedNodes();
@@ -10448,17 +10475,17 @@ struct EffectUpdate
     unsigned char global;
     unsigned char finished;
 };
-struct FUN_00978c50
+struct BSSimpleArray_NiPoint3_1024
 {
     void* vtable;
     EffectUpdate* buffer;
     unsigned int size;
     unsigned int capacity;
     void* allocator;
-    FUN_00978c50();
-    ~FUN_00978c50();
+    BSSimpleArray_NiPoint3_1024();
+    ~BSSimpleArray_NiPoint3_1024();
     unsigned int BSSimpleArray_NiPoint3_1024_AddUninitialized();
-    EffectUpdate& Object_GetIndexedValue_006a1440(unsigned int);
+    EffectUpdate& GetAt_006a1440(unsigned int);
     unsigned int GetSize();
     EffectUpdate& BSSimpleArray_NiPoint3_1024_GetAt(int);
 };
@@ -10472,26 +10499,26 @@ struct EffectParallelTask
 };
 struct EffectProcessLists : ProcessLists
 {
-    void FUN_00974420(float);
+    void UpdateTempEffects(float);
     void ProcessLists_UpdateTempEffectsParallel(float);
 };
 // @fnv 0x009746c0
-// src: XBOX_PDB 0x009746c0
+// src: XBOX_RETAIL_PDB 0x009746c0
 // pdb: ProcessLists::UpdateTempEffectsParallel | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: afDeltaTime
 // pdb locals: imaxItems, plist, effectArray, peffect, iindex, effectArrayTask, i, effectTaskData
 void EffectProcessLists::ProcessLists_UpdateTempEffectsParallel(float afDeltaTime)
 {
-    if (!*g_011f127c.Bool())
+    if (!*bTaskletTempEffectsUpdate.Bool())
     {
-        FUN_00974420(afDeltaTime);
+        UpdateTempEffects(afDeltaTime);
         return;
     }
     unsigned int count = ((EffectListCount*)&m_kTemporaryEffectList)->CountReferencedNodes() +
                          ((EffectListCount*)&m_kTemporaryEffectList2)->CountReferencedNodes();
     if (count)
     {
-        FUN_00978c50 updateBuffer;
+        BSSimpleArray_NiPoint3_1024 updateBuffer;
         BSSimpleList<NiPointer<BSTempEffect> >* node = &m_kTemporaryEffectList;
         while (node)
         {
@@ -10499,10 +10526,10 @@ void EffectProcessLists::ProcessLists_UpdateTempEffectsParallel(float afDeltaTim
             if (effect)
             {
                 unsigned int slot = updateBuffer.BSSimpleArray_NiPoint3_1024_AddUninitialized();
-                updateBuffer.Object_GetIndexedValue_006a1440(slot).effect = effect;
-                updateBuffer.Object_GetIndexedValue_006a1440(slot).delta = afDeltaTime;
-                updateBuffer.Object_GetIndexedValue_006a1440(slot).global = 1;
-                updateBuffer.Object_GetIndexedValue_006a1440(slot).finished = 0;
+                updateBuffer.GetAt_006a1440(slot).effect = effect;
+                updateBuffer.GetAt_006a1440(slot).delta = afDeltaTime;
+                updateBuffer.GetAt_006a1440(slot).global = 1;
+                updateBuffer.GetAt_006a1440(slot).finished = 0;
             }
             node = node->GetNext();
         }
@@ -10513,17 +10540,17 @@ void EffectProcessLists::ProcessLists_UpdateTempEffectsParallel(float afDeltaTim
             if (effect)
             {
                 unsigned int slot = updateBuffer.BSSimpleArray_NiPoint3_1024_AddUninitialized();
-                updateBuffer.Object_GetIndexedValue_006a1440(slot).effect = effect;
-                updateBuffer.Object_GetIndexedValue_006a1440(slot).delta = afDeltaTime;
-                updateBuffer.Object_GetIndexedValue_006a1440(slot).global = 0;
-                updateBuffer.Object_GetIndexedValue_006a1440(slot).finished = 0;
+                updateBuffer.GetAt_006a1440(slot).effect = effect;
+                updateBuffer.GetAt_006a1440(slot).delta = afDeltaTime;
+                updateBuffer.GetAt_006a1440(slot).global = 0;
+                updateBuffer.GetAt_006a1440(slot).finished = 0;
             }
             node = node->GetNext();
         }
         if (updateBuffer.GetSize())
         {
             EffectParallelTask parallelTask(MarkNodeIfCheckFails, &updateBuffer, updateBuffer.GetSize());
-            DAT_01202df4->BSParallelTaskManager_RunTask_1(&parallelTask);
+            g_pTaskQueueParallelManager->BSParallelTaskManager_RunTask_1(&parallelTask);
             for (unsigned int i = 0; i < updateBuffer.GetSize(); i++)
             {
                 EffectUpdate& update = updateBuffer.BSSimpleArray_NiPoint3_1024_GetAt(i);
@@ -10559,7 +10586,7 @@ struct ProcessListsShell : public ProcessLists
 };
 
 // @fnv 0x00975160
-// src: XBOX_PDB 0x00975160
+// src: XBOX_RETAIL_PDB 0x00975160
 // pdb: ProcessLists::KillAllProjectiles | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: pmob, i, pmagicprojectile, parrow, pprojectile
 void ProcessListsShell::ProcessLists_KillAllProjectiles()
@@ -10607,27 +10634,27 @@ void ProcessListsShell::ProcessLists_KillAllProjectiles()
     }
 }
 
-struct FUN_008f25e0
+struct Crime_View
 {
-    ~FUN_008f25e0();
-    TESForm* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    TESForm* FUN_0044ddc0();
+    ~Crime_View();
+    TESForm* GetFormID_0084e3a0_2();
+    TESForm* GetFlags_0044ddc0_2();
     void Crime_RemoveActorKnowList(Actor*);
 };
 struct CrimeListView
 {
-    bool FUN_008256d0();
-    FUN_008f25e0** FUN_006815c0();
-    CrimeListView* FUN_00726070();
-    void RemoveMatchingItem(FUN_008f25e0* const&);
-    void FUN_0063f7b0();
+    bool IsEmpty_Class_008256d0();
+    Crime_View** GetItem_Class_006815c0();
+    CrimeListView* BSstrcat_00726070();
+    void RemoveMatchingItem(Crime_View* const&);
+    void RemoveHead();
 };
 struct CrimeProcess : ProcessLists
 {
     void ProcessLists_NullOutActorInCrimeList(TESForm*);
 };
 // @fnv 0x00975320
-// src: COMMUNITY 0x00975320
+// src: XBOX_RETAIL_PDB 0x00975320
 // pdb: ProcessLists::NullOutActorInCrimeList | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: i, plist, plastlist, badvanced, pcrime, pactor
@@ -10637,19 +10664,19 @@ void CrimeProcess::ProcessLists_NullOutActorInCrimeList(TESForm* apRef)
     {
         CrimeListView* current = reinterpret_cast<CrimeListView*>(m_pkCrimeLists[i]);
         CrimeListView* previous = 0;
-        while (current && !current->FUN_008256d0())
+        while (current && !current->IsEmpty_Class_008256d0())
         {
-            FUN_008f25e0* removed = *current->FUN_006815c0();
+            Crime_View* removed = *current->GetItem_Class_006815c0();
             bool crime = false;
-            if (removed->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == apRef || removed->FUN_0044ddc0() == apRef)
+            if (removed->GetFormID_0084e3a0_2() == apRef || removed->GetFlags_0044ddc0_2() == apRef)
             {
                 if (previous)
                 {
                     previous->RemoveMatchingItem(removed);
-                    current = previous->FUN_00726070();
+                    current = previous->BSstrcat_00726070();
                 }
                 else
-                    current->FUN_0063f7b0();
+                    current->RemoveHead();
                 delete removed;
                 crime = true;
             }
@@ -10661,7 +10688,7 @@ void CrimeProcess::ProcessLists_NullOutActorInCrimeList(TESForm* apRef)
             if (!crime)
             {
                 previous = current;
-                current = current->FUN_00726070();
+                current = current->BSstrcat_00726070();
             }
         }
     }
@@ -10672,7 +10699,7 @@ struct SaveProcessLists : ProcessLists
     unsigned int ProcessLists_GetSaveSize();
 };
 // @fnv 0x009755b0
-// src: COMMUNITY 0x009755b0
+// src: XBOX_RETAIL_PDB 0x009755b0
 // pdb: ProcessLists::GetSaveSize | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: isize, i, plist, pcrime
 unsigned int SaveProcessLists::ProcessLists_GetSaveSize()
@@ -10752,14 +10779,14 @@ void ProcessListsSub::ProcessLists_Update3DAfterResting()
         if (pActor)
         {
             if (pActor->GetNiNode() &&
-                (!pActor->GetParentCell() || !g_TES->FUN_004511e0(pActor->GetParentCell(), false)))
+                (!pActor->GetParentCell() || !g_TES->IsCellLoaded(pActor->GetParentCell(), false)))
             {
                 pActor->Set3D(NULL, false);
             }
             else if (!pActor->GetNiNode() && !g_modelLoader->ModelLoader_IsReferenceQueued(pActor) && !pActor->GetDisabled() &&
                      !pActor->GetDeleted())
             {
-                if (pActor->GetParentCell() && g_TES->FUN_004511e0(pActor->GetParentCell(), true))
+                if (pActor->GetParentCell() && g_TES->IsCellLoaded(pActor->GetParentCell(), true))
                 {
                     ((TESObjectCELLSub*)pActor->GetParentCell())->AddReference(pActor, false);
                     i = 0;
@@ -10773,18 +10800,18 @@ void ProcessListsSub::ProcessLists_Update3DAfterResting()
 }
 
 int __cdecl BSstricmp(const char*, const char*);
-struct Lists976030
+struct FlushNonPersistentActors_Lists
 {
     int unk00;
     ::MobileObjectProcessArray processes;
     void ProcessLists_FlushNonPersistentActors(int aiSeverity);
 };
 // @fnv 0x00976030
-// src: XBOX_PDB 0x00976030
+// src: XBOX_RETAIL_PDB 0x00976030
 // pdb: ProcessLists::FlushNonPersistentActors | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: aiSeverity
 // pdb locals: pMob, pNearList, pcreature, pFarList, pactor, i, bNearlist, pRemoveList, ptemplist
-void Lists976030::ProcessLists_FlushNonPersistentActors(int aiSeverity)
+void FlushNonPersistentActors_Lists::ProcessLists_FlushNonPersistentActors(int aiSeverity)
 {
     BSSimpleList<Actor*>* i = new BSSimpleList<Actor*>;  // Nearby actors.
     BSSimpleList<Actor*>* h = new BSSimpleList<Actor*>;  // Distant actors.
@@ -10802,16 +10829,16 @@ void Lists976030::ProcessLists_FlushNonPersistentActors(int aiSeverity)
             if (aiSeverity != 2)
             {
                 // Pass pointer values to the const-reference list overloads, as the original base conversions did.
-                if (((::TESObjectREFR*)p)->TESObjectREFR_GetDistanceFromReference(static_cast<TESObjectREFR*>(DAT_011dea3c), 0, 0) > 3000.0)
+                if (((::TESObjectREFR*)p)->TESObjectREFR_GetDistanceFromReference(static_cast<TESObjectREFR*>(g_thePlayer_011dea3c_2), 0, 0) > 3000.0)
                     h->AddHead(static_cast<Actor*>(p + 0));
                 else
                     i->AddHead(static_cast<Actor*>(p + 0));
             }
             else
             {
-                DAT_011f11a0.Lock(0);
+                resetLock_011f11a0.Lock(0);
                 delete p;
-                DAT_011f11a0.BSSpinLock_Unlock();
+                resetLock_011f11a0.BSSpinLock_Unlock();
                 f = 0;
             }
         }
@@ -10842,18 +10869,18 @@ void Lists976030::ProcessLists_FlushNonPersistentActors(int aiSeverity)
                         i->Remove(static_cast<Actor*>(a + 0));
                         q->Remove(static_cast<Actor*>(a + 0));
                         q = i;
-                        DAT_011f11a0.Lock(0);
+                        resetLock_011f11a0.Lock(0);
                         delete a;
-                        DAT_011f11a0.BSSpinLock_Unlock();
+                        resetLock_011f11a0.BSSpinLock_Unlock();
                     }
                     else
                         q = q->GetNext();
                 }
             }
             b->RemoveHead();
-            DAT_011f11a0.Lock(0);
+            resetLock_011f11a0.Lock(0);
             delete p;
-            DAT_011f11a0.BSSpinLock_Unlock();
+            resetLock_011f11a0.BSSpinLock_Unlock();
         }
     }
     else if (aiSeverity == 0)
@@ -10862,9 +10889,9 @@ void Lists976030::ProcessLists_FlushNonPersistentActors(int aiSeverity)
         {
             p = (Actor*)h->GetItem();
             h->RemoveHead();
-            DAT_011f11a0.Lock(0);
+            resetLock_011f11a0.Lock(0);
             delete p;
-            DAT_011f11a0.BSSpinLock_Unlock();
+            resetLock_011f11a0.BSSpinLock_Unlock();
         }
     }
     h->RemoveAll();
@@ -10872,8 +10899,8 @@ void Lists976030::ProcessLists_FlushNonPersistentActors(int aiSeverity)
     i->RemoveAll();
 }
 
-extern Setting g_011d0bb4;
-extern Setting g_011d04b4;
+extern Setting fHostileActorExteriorDistance;
+extern Setting fHostileActorInteriorDistance;
 struct DetectionActor : public MobileObject
 {
     virtual void Unk_C1();
@@ -10893,8 +10920,8 @@ struct DetectionActor : public MobileObject
     virtual void Unk_CF();
     virtual void Unk_D0();
     virtual int FUN_D1(PlayerCharacter*, bool);
-    bool FUN_00440da0();
-    BaseProcess* FUN_008d8520();
+    bool GetDisabled_00440da0_2();
+    BaseProcess* BSShaderNoLightingProperty_GetBaseTexture();
     bool Actor_IsInCombatWithActor(PlayerCharacter*);
     bool IsHostileTo(PlayerCharacter*, bool, unsigned int*, bool);
 };
@@ -10913,11 +10940,11 @@ struct DetectionList : public ProcessLists
 // pdb locals: pMob, bflag, fdist, fdistance, i, pactor, aidisp, ereaction
 bool DetectionList::ProcessLists_AreHostilActorsNear(bool abInterior)
 {
-    float threshold3 = *g_011d0bb4.Setting_Float_00403e20();
+    float threshold3 = *fHostileActorExteriorDistance.Float_00403e20();
     bool found7 = false;
     if (abInterior)
     {
-        threshold3 = *g_011d04b4.Setting_Float_00403e20();
+        threshold3 = *fHostileActorInteriorDistance.Float_00403e20();
     }
     float distance8 = 0.0f;
     DetectionActor* actor = 0;
@@ -10932,11 +10959,11 @@ bool DetectionList::ProcessLists_AreHostilActorsNear(bool abInterior)
             current = actor;
         }
         if (current && current != reinterpret_cast<DetectionActor*>(pPlayer) && !current->HasHealth(false) &&
-            !current->FUN_00440da0())
+            !current->GetDisabled_00440da0_2())
         {
-            if (current->FUN_008d8520() && current->FUN_008d8520()->GetCurrentTalkTarget())
+            if (current->BSShaderNoLightingProperty_GetBaseTexture() && current->BSShaderNoLightingProperty_GetBaseTexture()->GetCurrentTalkTarget())
             {
-                current = reinterpret_cast<DetectionActor*>(current->FUN_008d8520()->GetCurrentTalkTarget());
+                current = reinterpret_cast<DetectionActor*>(current->BSShaderNoLightingProperty_GetBaseTexture()->GetCurrentTalkTarget());
             }
             distance8 = reinterpret_cast<ProcessListsPlayerDialogueAccess*>(pPlayer)->GetDistanceToReference(current, false, false);
             if (distance8 <= threshold3)
@@ -11016,7 +11043,7 @@ class F8660Owner
 
 // Walks m_kEntries and removes and deletes every entry whose GetLevel() equals the given level.
 // @fnv 0x00978660
-// src: COMMUNITY 0x00978660
+// src: XBOX_RETAIL_PDB 0x00978660
 // pdb: ProcessLists::RemoveReferenceMuzzleFlash | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apParentRef
 // pdb locals: plist, bfirst, pflash, bremove
@@ -11059,7 +11086,7 @@ struct MuzzleProjectileRef
     void SetMuzzleFlashSpawned(bool);
 };
 
-struct FUN_00978740_shell : public ProcessLists
+struct SpawnReferenceMuzzleFlash_Class : public ProcessLists
 {
     void ProcessLists_SpawnReferenceMuzzleFlash(MuzzleOwnerRef* apProjectile, MuzzleProjectileRef* apParentRef);
 };
@@ -11070,7 +11097,7 @@ struct FUN_00978740_shell : public ProcessLists
 // pdb: ProcessLists::SpawnReferenceMuzzleFlash | ProcessLists.obj | retail, object-file run extension, high
 // pdb params: apProjectile, apParentRef
 // pdb locals: plist, pcurrentFlash, pflash
-void FUN_00978740_shell::ProcessLists_SpawnReferenceMuzzleFlash(MuzzleOwnerRef* apProjectile, MuzzleProjectileRef* apParentRef)
+void SpawnReferenceMuzzleFlash_Class::ProcessLists_SpawnReferenceMuzzleFlash(MuzzleOwnerRef* apProjectile, MuzzleProjectileRef* apParentRef)
 {
     if (apParentRef && apProjectile)
     {
@@ -11100,7 +11127,7 @@ void FUN_00978740_shell::ProcessLists_SpawnReferenceMuzzleFlash(MuzzleOwnerRef* 
     }
 }
 
-namespace fnv_009723f0 {
+namespace fnv_UpdateTheCrimeList {
 class CrimeFull
 {
   public:
@@ -11109,7 +11136,7 @@ class CrimeFull
     void Crime_ClearActorKnowList();
 };
 
-}  // namespace fnv_009723f0
+}  // namespace fnv_UpdateTheCrimeList
 
 // @fnv 0x009723f0
 // src: XBOX_RETAIL_PDB 0x009723f0
@@ -11117,7 +11144,7 @@ class CrimeFull
 // pdb locals: pitem, pGlobalCrimeList, i, pcrime
 void ProcessLists::UpdateTheCrimeList()
 {
-    using namespace fnv_009723f0;
+    using namespace fnv_UpdateTheCrimeList;
     BSSimpleList<CrimeFull*>* p = 0;
     BSSimpleList<CrimeFull*>* t = 0;
     for (int i = 0; i < 5; i++)
@@ -11143,20 +11170,20 @@ void ProcessLists::UpdateTheCrimeList()
     m_fCrimeListUpdateTimer = (float)m_iMobileObjectCount + 10.0;
 }
 
-namespace fnv_0096dcb0 {
+namespace fnv_UpdateActorsFromList {
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" char DAT_011dea3c __asm__("_DAT_011dea3c");
+extern "C++" char g_thePlayer_011dea3c_2 __asm__("_DAT_011dea3c");
 #else
-extern "C" char DAT_011dea3c;
+extern "C" char g_thePlayer_011dea3c_2;
 #endif
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" char DAT_011de7b8 __asm__("_DAT_011de7b8");
+extern "C++" char g_calendar_011de7b8_2 __asm__("_DAT_011de7b8");
 #else
-extern "C" char DAT_011de7b8;
+extern "C" char g_calendar_011de7b8_2;
 #endif
 struct State96
 {
-    int FUN_0041ca90();
+    int GetPackType_Class();
 };
 struct Actor96;
 struct Slots64
@@ -11307,7 +11334,7 @@ struct Proc96 : ProcOwner96
     virtual void c62();
     virtual void c63();
     virtual State96* state();
-    float FUN_007df1f0();
+    float GetDuration_007df1f0();
 };
 struct ActorValid96 : Slots64
 {
@@ -11402,79 +11429,79 @@ struct Actor96 : ActorValid96
     virtual void b84();
     virtual void b85();
     virtual void update(float);
-    Proc96* FUN_008d8520();
-    bool FUN_00440d80();
-    bool FUN_00440da0();
+    Proc96* BSShaderNoLightingProperty_GetBaseTexture();
+    bool IsDeleted_00440d80_2();
+    bool GetDisabled_00440da0_2();
     bool Actor_IsInCombat();
     bool Actor_IsFollowing();
 };
 struct Clock96
 {
-    float FUN_00867da0();
+    float GetHour();
 };
-struct FUN_0096a2d0
+struct BSSimpleList_VATS_COMMAND_View
 {
     char data[8];
-    FUN_0096a2d0();
-    ~FUN_0096a2d0();
-    Actor96** FUN_006815c0();
-    FUN_0096a2d0* FUN_00726070();
-    void FUN_005ae3d0(Actor96**);
-    void FUN_0063f7b0();
-    void FUN_00470470();
-    void* FUN_004702f0(unsigned);
+    BSSimpleList_VATS_COMMAND_View();
+    ~BSSimpleList_VATS_COMMAND_View();
+    Actor96** GetItem_Class_006815c0();
+    BSSimpleList_VATS_COMMAND_View* BSstrcat_00726070();
+    void AddHead_005ae3d0(Actor96**);
+    void RemoveHead();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
+    void* scalar_deleting_dtor_Class(unsigned);
 };
 struct Owner96
 {
-    void UpdateActorsFromList(FUN_0096a2d0*);
+    void UpdateActorsFromList(BSSimpleList_VATS_COMMAND_View*);
 };
 // Collects valid actors from a linked list, then updates each eligible actor with its elapsed time since the last update.
 // @fnv 0x0096dcb0
-void Owner96::UpdateActorsFromList(FUN_0096a2d0* pInputList)
+void Owner96::UpdateActorsFromList(BSSimpleList_VATS_COMMAND_View* pInputList)
 {
-    FUN_0096a2d0* list3 = new FUN_0096a2d0;
-    while (pInputList && *pInputList->FUN_006815c0())
+    BSSimpleList_VATS_COMMAND_View* list3 = new BSSimpleList_VATS_COMMAND_View;
+    while (pInputList && *pInputList->GetItem_Class_006815c0())
     {
-        if ((*pInputList->FUN_006815c0())->valid())
-            list3->FUN_005ae3d0(pInputList->FUN_006815c0());
-        pInputList = pInputList->FUN_00726070();
+        if ((*pInputList->GetItem_Class_006815c0())->valid())
+            list3->AddHead_005ae3d0(pInputList->GetItem_Class_006815c0());
+        pInputList = pInputList->BSstrcat_00726070();
     }
-    while (list3 && *list3->FUN_006815c0())
+    while (list3 && *list3->GetItem_Class_006815c0())
     {
-        Actor96* actor2 = *list3->FUN_006815c0();
-        if (actor2 && actor2 != *(Actor96**)&DAT_011dea3c && actor2->FUN_008d8520() && !actor2->FUN_00440d80() &&
-            !actor2->FUN_00440da0() && !actor2->Actor_IsInCombat())
+        Actor96* actor2 = *list3->GetItem_Class_006815c0();
+        if (actor2 && actor2 != *(Actor96**)&g_thePlayer_011dea3c_2 && actor2->BSShaderNoLightingProperty_GetBaseTexture() && !actor2->IsDeleted_00440d80_2() &&
+            !actor2->GetDisabled_00440da0_2() && !actor2->Actor_IsInCombat())
         {
-            float last = actor2->FUN_008d8520()->FUN_007df1f0();
-            float now = ((Clock96*)&DAT_011de7b8)->FUN_00867da0();
+            float last = actor2->BSShaderNoLightingProperty_GetBaseTexture()->GetDuration_007df1f0();
+            float now = ((Clock96*)&g_calendar_011de7b8_2)->GetHour();
             float elapsed3 = now - last;
             if (now < last)
                 elapsed3 = now + 24.0 - last;
             bool special2 = false;
             if (elapsed3 < 0.05)
                 elapsed3 = 0.0f;
-            if (actor2->FUN_008d8520()->state() && actor2->FUN_008d8520()->state()->FUN_0041ca90() == 2)
+            if (actor2->BSShaderNoLightingProperty_GetBaseTexture()->state() && actor2->BSShaderNoLightingProperty_GetBaseTexture()->state()->GetPackType_Class() == 2)
                 special2 = true;
-            if ((!special2 && !actor2->Actor_IsFollowing()) || actor2->FUN_008d8520()->owner() != *(Actor96**)&DAT_011dea3c)
+            if ((!special2 && !actor2->Actor_IsFollowing()) || actor2->BSShaderNoLightingProperty_GetBaseTexture()->owner() != *(Actor96**)&g_thePlayer_011dea3c_2)
                 actor2->update(elapsed3);
         }
-        list3->FUN_0063f7b0();
+        list3->RemoveHead();
     }
-    list3->FUN_00470470();
+    list3->BSSimpleList_VATS_COMMAND_RemoveAll();
     delete list3;
 }
-}  // namespace fnv_0096dcb0
+}  // namespace fnv_UpdateActorsFromList
 
 struct Input970
 {
-    Actor* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    Actor* GetFormID_0084e3a0_2();
 };
 struct List970
 {
     int x[2];
     List970();
-    unsigned FUN_005ae380();
-    void FUN_005ae3d0(Actor**);
+    unsigned srand_005ae380();
+    void AddHead_005ae3d0(Actor**);
     void SortItems(void*);
 };
 struct Array970
@@ -11482,7 +11509,7 @@ struct Array970
     unsigned ProcessArray_GetProcessLevelTail(int);
     Actor* ProcessArray_GetItem(unsigned);
 };
-extern "C" char DAT_00970ee0;
+extern "C" char DistanceListCompareFn;
 struct C970
 {
     int unused;
@@ -11491,15 +11518,15 @@ struct C970
     List970* ProcessLists_SendCrimetoHighList(Input970* apCrime);
 };
 // @fnv 0x00970f60
-// src: XBOX_PDB 0x00970f60
+// src: XBOX_RETAIL_PDB 0x00970f60
 // pdb: ProcessLists::SendCrimetoHighList | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apCrime
 // pdb locals: pMob, preflist, iguards, pcriminal, pPersuelist, i, pactor, blinesight
 List970* C970::ProcessLists_SendCrimetoHighList(Input970* apCrime)
 {
     List970* result9 = 0;
-    Actor* actor = apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    if (actor && (actor->FUN_00440da0() || actor->FUN_00440d80() || actor->HasHealth(1)))
+    Actor* actor = apCrime->GetFormID_0084e3a0_2();
+    if (actor && (actor->GetDisabled_00440da0_2() || actor->IsDeleted_00440d80_2() || actor->HasHealth(1)))
         return 0;
     int count4 = 0;
     if (actor)
@@ -11508,7 +11535,7 @@ List970* C970::ProcessLists_SendCrimetoHighList(Input970* apCrime)
     {
         List970* list = CollectActorsByPackage(actor, 21, 0);
         if (list)
-            count4 = list->FUN_005ae380();
+            count4 = list->srand_005ae380();
         else
             count4 = 0;
         actor->GetCurrentAIProcess()->SetCrimeCategory(count4);
@@ -11522,24 +11549,24 @@ List970* C970::ProcessLists_SendCrimetoHighList(Input970* apCrime)
             other5 = entry3;
         bool flag;
         if (other5 && !(unsigned char)other5->Actor_IsUnConscious() && !other5->GetIsParalyzed() && other5 != actor &&
-            !other5->HasHealth(0) && !other5->FUN_00440da0())
+            !other5->HasHealth(0) && !other5->GetDisabled_00440da0_2())
         {
             if (other5->CalculateDetectionLevel(0, actor, &flag, false, 0, false, 0) > 0)
             {
                 if (!result9)
                     result9 = new List970;
-                result9->FUN_005ae3d0((Actor**)&(Actor* const&)(other5 + 0));
+                result9->AddHead_005ae3d0((Actor**)&(Actor* const&)(other5 + 0));
             }
         }
     }
     if (result9)
-        result9->SortItems(&DAT_00970ee0);
+        result9->SortItems(&DistanceListCompareFn);
     return result9;
 }
 
 struct ZPack
 {
-    int FUN_0041ca90();
+    int GetPackType_Class();
     int CombatController_GetTarget();
     bool CombatController_IsActoraCombatTarget(int);
 };
@@ -11895,9 +11922,9 @@ struct ZAct
     virtual void Disable(int);
     bool Actor_IsInCombat();
     ZPack* Actor_GetPackageSetAsPcurrent();
-    ZPack* FUN_009344a0();
-    ZProc* FUN_008d8520();
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    ZPack* MobileObject_GetCurrentPackage();
+    ZProc* BSShaderNoLightingProperty_GetBaseTexture();
+    bool GetRefPersists_005653d0();
 };
 struct ZArray
 {
@@ -11912,6 +11939,7 @@ struct ZOwner
     BSSimpleList<Actor*>* CollectActorsByPackage(int, int, bool);
 };
 // @fnv 0x00971c30
+// src: XBOX_RETAIL_PDB 0x00971c30
 // pdb: ProcessLists::IsActorTargetingREFinPackage | ProcessLists.obj | retail, call graph (shared callers), high
 // pdb params: apActor, apType, bOnlyHigh
 // pdb locals: pMob, preflist, bInMiddleLow, i, pactor, pbasepack, ppack
@@ -11938,7 +11966,7 @@ BSSimpleList<Actor*>* ZOwner::CollectActorsByPackage(int apActor, int apType, bo
                 {
                     ZPack* package4 = actor->Actor_GetPackageSetAsPcurrent();
                     ZPack* valid = 0;
-                    if (package4 && package4->FUN_0041ca90() == 18)
+                    if (package4 && package4->GetPackType_Class() == 18)
                         valid = package4;
                     if (bOnlyHigh && valid)
                     {
@@ -11946,7 +11974,7 @@ BSSimpleList<Actor*>* ZOwner::CollectActorsByPackage(int apActor, int apType, bo
                         {
                             if (!result2)
                                 result2 = new BSSimpleList<Actor*>;
-                            if (special5 && (actor->Check() || !actor->TESObjectREFR_GetRefPersists_005653d0()))
+                            if (special5 && (actor->Check() || !actor->GetRefPersists_005653d0()))
                                 actor->Disable(0);
                             else
                             {
@@ -11958,7 +11986,7 @@ BSSimpleList<Actor*>* ZOwner::CollectActorsByPackage(int apActor, int apType, bo
                     {
                         if (!result2)
                             result2 = new BSSimpleList<Actor*>;
-                        if (special5 && (actor->Check() || !actor->TESObjectREFR_GetRefPersists_005653d0()))
+                        if (special5 && (actor->Check() || !actor->GetRefPersists_005653d0()))
                             actor->Disable(0);
                         else
                         {
@@ -11968,10 +11996,10 @@ BSSimpleList<Actor*>* ZOwner::CollectActorsByPackage(int apActor, int apType, bo
                 }
                 else
                 {
-                    ZPack* _current = actor->FUN_009344a0();
+                    ZPack* _current = actor->MobileObject_GetCurrentPackage();
                     if (_current && (actor->Check2() || apType != 21))
                     {
-                        if (actor->FUN_008d8520()->Pack() == apActor && _current->FUN_0041ca90() == apType)
+                        if (actor->BSShaderNoLightingProperty_GetBaseTexture()->Pack() == apActor && _current->GetPackType_Class() == apType)
                         {
                             if (!result2)
                                 result2 = new BSSimpleList<Actor*>;
@@ -12451,7 +12479,7 @@ struct ListsView
 extern ListsView combatLists;
 extern CombatActor* playerActor;
 // @fnv 0x00972840
-// src: XBOX_PDB 0x00972840
+// src: XBOX_RETAIL_PDB 0x00972840
 // pdb: ProcessLists::StopCombatandAlarmonActor | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apActor, bNotAlarm
 // pdb locals: parray, i, pmob, pactor, pmyFactionArray, imyCount, pmyFactionList, pmyFactionChanges
@@ -12516,7 +12544,7 @@ struct ActorGroup9734
 
 // Scans the group's actors and returns true if a character actor targeting pkTarget is not engaged in combat with it.
 // @fnv 0x00973460
-// src: XBOX_PDB 0x00973460
+// src: XBOX_RETAIL_PDB 0x00973460
 // pdb: ProcessLists::IsActorDetected | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: pMob, abflag, pactor, i
@@ -12541,7 +12569,7 @@ bool ActorGroup9734::ProcessLists_IsActorDetected(Actor* apActor)
     return bFound;
 }
 
-namespace fnv_00973710 {
+namespace fnv_GetHighestDetectionLevelForActor {
 // PlayerCharacter owns the detection flag; these two method declarations are absent from its shared header.
 struct DetectionPlayerMethods : PlayerCharacter
 {
@@ -12555,7 +12583,7 @@ struct MyArray
     Actor* ProcessArray_GetItem(unsigned int);
 };
 
-extern Setting DAT_011cd850;
+extern Setting iSneakSkillUseDistance;
 extern PlayerCharacter* _g_thePlayer;
 struct Shell
 {
@@ -12598,7 +12626,7 @@ int Shell::ProcessLists_GetHighestDetectionLevelForActor(Actor* apActor, bool ab
                 if (apActor == _g_thePlayer && !((DetectionPlayerMethods*)_g_thePlayer)->GetByteAtOffset())
                 {
                     float f = apActor->TESObjectREFR_GetDistanceFromReference(actor, 0, 0);
-                    if (f <= (float)*DAT_011cd850.Setting_Int())
+                    if (f <= (float)*iSneakSkillUseDistance.Setting_Int())
                         ((DetectionPlayerMethods*)_g_thePlayer)->SetByteAt66c(1);
                 }
                 if (actor->Actor_IsInCombat() || actor->IsInDeadState())
@@ -12618,7 +12646,7 @@ int Shell::ProcessLists_GetHighestDetectionLevelForActor(Actor* apActor, bool ab
                     value = -100;
                 float distance;
                 if (value > 0 && actor->IsHostileToActor(_g_thePlayer, 0, (int*)&distance, false))
-                    _g_thePlayer->FUN_008c8bb0(1);
+                    _g_thePlayer->SetUpdateFlag_008c8bb0(1);
             }
         }
         if (best2 == 0x7fffffff || best2 < value)
@@ -12628,10 +12656,10 @@ int Shell::ProcessLists_GetHighestDetectionLevelForActor(Actor* apActor, bool ab
         best2 = 0;
     return best2;
 }
-}  // namespace fnv_00973710
+}  // namespace fnv_GetHighestDetectionLevelForActor
 
-namespace fnv_00970810 {
-// Menu75x::FUN_00970810
+namespace fnv_NullOutActorsPackage {
+// Menu75x::NullOutActorsPackage
 struct Vt75
 {
     virtual void d000();
@@ -12796,31 +12824,31 @@ struct Vt75
     virtual int v9f();
 };
 
-struct Sh008d8520
+struct BSShaderNoLightingProperty_Sh
 {
-    void* FUN_008d8520();
+    void* BSShaderNoLightingProperty_GetBaseTexture();
 };
 
-struct Sh0041cb10
+struct GetPackageExtra_Sh
 {
     void* ExtraDataList_GetPackageExtra();
 };
-struct Sh0041c930
+struct ExtraDataList_Sh
 {
-    void AllocateStorage_0041c930(int apPack, int aiIndex, int apRef, int abcomplete, int abactivated, int abDoneOnce);
+    void SetPackageExtra(int apPack, int aiIndex, int apRef, int abcomplete, int abactivated, int abDoneOnce);
 };
-struct Sh0042ce10
+struct BGSSaveLoadGame_GetSaveGameLoading_Sh
 {
     bool BGSSaveLoadGame_GetSaveGameLoading();
 };
 
-struct Sh00717e50
+struct GetPosition_Sh
 {
-    void* FUN_00717e50();
+    void* GetPosition_00717e50();
 };
 
-extern "C" char DAT_011e0e80;
-extern "C" void* DAT_011ddf38;
+extern "C" char g_processLists_011e0e80_2;
+extern "C" void* g_BGSSaveLoadGame_011ddf38;
 
 struct Menu75x
 {
@@ -12828,13 +12856,13 @@ struct Menu75x
 };
 
 // @fnv 0x00970810
-// src: COMMUNITY 0x00970810
+// src: XBOX_RETAIL_PDB 0x00970810
 // pdb: ProcessLists::NullOutActorsPackage | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apPackage
 // pdb locals: parray, i, pmob, pactor, pPackageRunning, pProcess
 void Menu75x::ProcessLists_NullOutActorsPackage(int apPackage)
 {
-    void* list = ((Sh00717e50*)&DAT_011e0e80)->FUN_00717e50();
+    void* list = ((GetPosition_Sh*)&g_processLists_011e0e80_2)->GetPosition_00717e50();
     for (unsigned int i = ((::MobileObjectProcessArray*)list)->ProcessArray_GetProcessLevelHead(0); i < ((::MobileObjectProcessArray*)list)->ProcessArray_GetProcessLevelTail(3); ++i)
     {
         void* a = ((::MobileObjectProcessArray*)list)->ProcessArray_GetItem(i);
@@ -12852,22 +12880,22 @@ void Menu75x::ProcessLists_NullOutActorsPackage(int apPackage)
         while (p)
         {
             int v = 0;
-            if (((Sh008d8520*)p)->FUN_008d8520() != 0)
+            if (((BSShaderNoLightingProperty_Sh*)p)->BSShaderNoLightingProperty_GetBaseTexture() != 0)
             {
-                v = ((Vt75*)((Sh008d8520*)p)->FUN_008d8520())->v9f();
+                v = ((Vt75*)((BSShaderNoLightingProperty_Sh*)p)->BSShaderNoLightingProperty_GetBaseTexture())->v9f();
             }
-            if (((Sh008d8520*)p)->FUN_008d8520() != 0)
+            if (((BSShaderNoLightingProperty_Sh*)p)->BSShaderNoLightingProperty_GetBaseTexture() != 0)
             {
-                if (v != ((Vt75*)((Sh008d8520*)p)->FUN_008d8520())->v8b())
+                if (v != ((Vt75*)((BSShaderNoLightingProperty_Sh*)p)->BSShaderNoLightingProperty_GetBaseTexture())->v8b())
                 {
                     void* q = 0;
-                    if (((Sh008d8520*)p)->FUN_008d8520() != 0)
+                    if (((BSShaderNoLightingProperty_Sh*)p)->BSShaderNoLightingProperty_GetBaseTexture() != 0)
                     {
-                        switch (((::BaseProcess*)((Sh008d8520*)p)->FUN_008d8520())->FUN_0045cd60())
+                        switch (((::BaseProcess*)((BSShaderNoLightingProperty_Sh*)p)->BSShaderNoLightingProperty_GetBaseTexture())->GetNext_0045cd60())
                         {
                         case 0:
                         case 1:
-                            q = ((Sh008d8520*)p)->FUN_008d8520();
+                            q = ((BSShaderNoLightingProperty_Sh*)p)->BSShaderNoLightingProperty_GetBaseTexture();
                         }
                     }
                     if (v == apPackage && q)
@@ -12876,26 +12904,26 @@ void Menu75x::ProcessLists_NullOutActorsPackage(int apPackage)
                     }
                 }
             }
-            if (((Sh008d8520*)p)->FUN_008d8520() != 0)
+            if (((BSShaderNoLightingProperty_Sh*)p)->BSShaderNoLightingProperty_GetBaseTexture() != 0)
             {
-                if (((Vt75*)((Sh008d8520*)p)->FUN_008d8520())->v8b() == apPackage)
+                if (((Vt75*)((BSShaderNoLightingProperty_Sh*)p)->BSShaderNoLightingProperty_GetBaseTexture())->v8b() == apPackage)
                 {
-                    ((Vt75*)((Sh008d8520*)p)->FUN_008d8520())->v8d();
-                    if (!((Sh0042ce10*)DAT_011ddf38)->BGSSaveLoadGame_GetSaveGameLoading())
+                    ((Vt75*)((BSShaderNoLightingProperty_Sh*)p)->BSShaderNoLightingProperty_GetBaseTexture())->v8d();
+                    if (!((BGSSaveLoadGame_GetSaveGameLoading_Sh*)g_BGSSaveLoadGame_011ddf38)->BGSSaveLoadGame_GetSaveGameLoading())
                     {
-                        ((Vt75*)((Sh008d8520*)p)->FUN_008d8520())->v09(p, 1);
+                        ((Vt75*)((BSShaderNoLightingProperty_Sh*)p)->BSShaderNoLightingProperty_GetBaseTexture())->v09(p, 1);
                     }
                 }
             }
-            if (((Sh0041cb10*)((::TESObjectREFR*)p)->BSFile_GetDevice())->ExtraDataList_GetPackageExtra() == (void*)apPackage)
+            if (((GetPackageExtra_Sh*)((::TESObjectREFR*)p)->BSFile_GetDevice())->ExtraDataList_GetPackageExtra() == (void*)apPackage)
             {
-                ((Sh0041c930*)((::TESObjectREFR*)p)->BSFile_GetDevice())->AllocateStorage_0041c930(0, 0, 0, 0, 0, 0);
+                ((ExtraDataList_Sh*)((::TESObjectREFR*)p)->BSFile_GetDevice())->SetPackageExtra(0, 0, 0, 0, 0, 0);
             }
             p = 0;
         }
     }
 }
-}  // namespace fnv_00970810
+}  // namespace fnv_NullOutActorsPackage
 
 struct R9711
 {
@@ -13044,18 +13072,18 @@ struct R9711
     R9711* GetWorld();
     void SetFlag(int a);
     bool IsInterior();
-    bool Is440da0();
-    bool Is440d80();
+    bool GetDisabled();
+    bool IsDeleted();
     R9711* GetExtra();
     unsigned int GetType();
-    bool Is9ec810(R9711* a);
+    bool IsCrimeInList(R9711* a);
     float GetDist(R9711* a, int abDisabled, int bSameSpace);
     int* GetSetting();
     void AddItem(R9711* const& p);
     R9711** GetItem();
     R9711* Next();
-    R9711* Get568e50();
-    R9711* Get559450();
+    R9711* GetTeleport();
+    R9711* ImageSpaceManager_RenderEffect();
     void SetCallback(void (*f)());
     unsigned int Count(int a);
     R9711* At(unsigned int a);
@@ -13071,8 +13099,8 @@ struct Res9711 : R9711
     int unk04;
 };
 
-extern R9711 DAT_011cdbec;
-extern float DAT_01016970;
+extern R9711 iCrimeAlarmRecDistance_011cdbec;
+extern float g_fPrjMaxDistance_01016970;
 void ProcessLists_DistanceListCompareFn();
 
 struct Lst9711
@@ -13112,8 +13140,8 @@ R9711* Lst9711::ProcessLists_SendActorsYellAlarm(R9711* apCrime, R9711* apDoorLi
         R9711* iter = 0;
         while (ref)
         {
-            float dist = DAT_01016970;
-            if (ref && !ref->Check8B(0) && !ref->Is440da0() && !ref->Is440d80() && !ref->Check8B(0))
+            float dist = g_fPrjMaxDistance_01016970;
+            if (ref && !ref->Check8B(0) && !ref->GetDisabled() && !ref->IsDeleted() && !ref->Check8B(0))
             {
                 R9711* pRefCell = ref->GetParentCell();
                 R9711* pRefWorld = ref->GetWorld();
@@ -13123,14 +13151,14 @@ R9711* Lst9711::ProcessLists_SendActorsYellAlarm(R9711* apCrime, R9711* apDoorLi
                 {
                     pLinked = pExtraData;
                 }
-                if (!pLinked || !pLinked->Is9ec810(apCrime))
+                if (!pLinked || !pLinked->IsCrimeInList(apCrime))
                 {
                     if ((pRefCell && pRefCell == pCell) ||
                         (world == pRefWorld &&
                          ((pRefCell && !pRefCell->IsInterior()) || (pCell && !pCell->IsInterior()))))
                     {
                         dist = ref->GetDist(pObj, 0, 0);
-                        if (dist <= (float)*DAT_011cdbec.GetSetting())
+                        if (dist <= (float)*iCrimeAlarmRecDistance_011cdbec.GetSetting())
                         {
                             pResultList->AddItem(static_cast<R9711*>(ref));
                         }
@@ -13143,16 +13171,16 @@ R9711* Lst9711::ProcessLists_SendActorsYellAlarm(R9711* apCrime, R9711* apDoorLi
                             R9711* other = *node->GetItem();
                             if (other)
                             {
-                                R9711* pBase = other->Get568e50();
+                                R9711* pBase = other->GetTeleport();
                                 R9711* pParent = 0;
                                 if (pBase)
                                 {
-                                    pParent = pBase->Get559450();
+                                    pParent = pBase->ImageSpaceManager_RenderEffect();
                                     if (pParent->GetParentCell() == pRefCell ||
                                         (!pParent->GetParentCell() && pParent->GetWorld() == ref->GetWorld()))
                                     {
                                         dist = ref->GetDist(pParent, 0, 0);
-                                        if (dist <= (float)*DAT_011cdbec.GetSetting())
+                                        if (dist <= (float)*iCrimeAlarmRecDistance_011cdbec.GetSetting())
                                         {
                                             pResultList->AddItem(static_cast<R9711*>(ref));
                                             break;
@@ -13193,9 +13221,9 @@ struct ItmQ
 };
 struct LstQ
 {
-    bool FUN_008256d0();
-    ItmQ** FUN_006815c0();
-    LstQ* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    ItmQ** GetItem_Class_006815c0();
+    LstQ* BSstrcat_00726070();
 };
 struct OwnQ
 {
@@ -13217,11 +13245,11 @@ unsigned short OwnQ::GetTotalSize()
     {
         LstQ* pIter = apLists[i];
         usTotalSize += 2;
-        while (pIter && !pIter->FUN_008256d0())
+        while (pIter && !pIter->IsEmpty_Class_008256d0())
         {
-            ItmQ* pItem = *pIter->FUN_006815c0();
+            ItmQ* pItem = *pIter->GetItem_Class_006815c0();
             usTotalSize += pItem->Crime_GetSaveSize();
-            pIter = pIter->FUN_00726070();
+            pIter = pIter->BSstrcat_00726070();
         }
     }
     return usTotalSize;
@@ -13232,14 +13260,14 @@ struct CrimeCleanup
     ~CrimeCleanup();
 };
 
-struct FUN_00975b60_shell : ProcessLists
+struct CleanupCrimeLists_Class : ProcessLists
 {
     void CleanupCrimeLists(BGSLoadGameBuffer* buffer);
 };
 
 // Resets process timers and crime counter, then deletes all Crime entries and the five CrimeLists, nulling the pointers.
 // @fnv 0x00975b60
-void FUN_00975b60_shell::CleanupCrimeLists(BGSLoadGameBuffer* buffer)
+void CleanupCrimeLists_Class::CleanupCrimeLists(BGSLoadGameBuffer* buffer)
 {
     m_fProcessListValue2 = 0.0f;
     m_fProcessUpdateTimer = 0.0f;
@@ -13262,8 +13290,8 @@ void FUN_00975b60_shell::CleanupCrimeLists(BGSLoadGameBuffer* buffer)
 struct Buffer652
 {
     void LoadData(void*, unsigned int);
-    unsigned int FUN_00864a60();
-    void FUN_008648e0(TESObjectREFR**);
+    unsigned int LoadVariableSizedValue();
+    void BGSLoadGameBuffer_LoadFormID(TESObjectREFR**);
 };
 struct Receiver652;
 Receiver652* __cdecl FalloutRadio_GetActiveReceiver(TESObjectREFR*);
@@ -13271,19 +13299,19 @@ struct ReceiverList652
 {
     Receiver652* item;
     ReceiverList652* next;
-    void FUN_005ae3d0(Receiver652*&);
+    void AddHead_005ae3d0(Receiver652*&);
 };
-struct FUN_0083b830
+struct Conversation_View
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_0083b830();
-    void LoadGameBGS_0083c330(Buffer652*);
+    Conversation_View();
+    void LoadGameBGS(Buffer652*);
 };
 struct Radio652
 {
-    FUN_0083b830* conversation;
+    Conversation_View* conversation;
     int unk04;
     int unk08;
     int unk0c;
@@ -13295,7 +13323,7 @@ struct Radio652
 };
 // Reads radio fields, receiver list, and optional conversation from a Buffer652 stream.
 // @fnv 0x00836240
-// src: GUESS 0x00836240 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00836240
 // pdb: FalloutRadio::StationState::LoadGame | FalloutRadio.obj | debug, call graph, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: bhasConvo, isaveGameCount, iloop, pradio, preceiver
@@ -13306,27 +13334,27 @@ void Radio652::LoadRadioFields(Buffer652* buffer)
     buffer->LoadData(&unk10, 1);
     buffer->LoadData(&unk11, 1);
     buffer->LoadData(&unk14, 4);
-    unsigned int count = buffer->FUN_00864a60();
+    unsigned int count = buffer->LoadVariableSizedValue();
     for (unsigned int i = 0; i < count; i++)
     {
         TESObjectREFR* ref = 0;
-        buffer->FUN_008648e0(&ref);
+        buffer->BGSLoadGameBuffer_LoadFormID(&ref);
         Receiver652* radio = FalloutRadio_GetActiveReceiver(ref);
         if (radio)
-            receivers.FUN_005ae3d0(radio);
+            receivers.AddHead_005ae3d0(radio);
     }
     bool has3 = false;
     buffer->LoadData(&has3, 1);
     if (has3)
     {
-        conversation = new FUN_0083b830;
-        conversation->LoadGameBGS_0083c330(buffer);
+        conversation = new Conversation_View;
+        conversation->LoadGameBGS(buffer);
     }
 }
 
 struct ListA
 {
-    unsigned int FUN_0055b980();
+    unsigned int GetText_0055b980();
     void* ProcessArray_GetItem(unsigned int i);
 };
 struct ObjA
@@ -13397,8 +13425,8 @@ struct ObjA
     virtual void v3f();
     virtual bool IsActor();
     void Actor_EndInterruptPackage(int);
-    bool FUN_00566950();
-    void Actor_MoveActorAndFollowers_008ad910(int, int, int);
+    bool IsPlayerTeammate();
+    void MoveActorAndFollowers_008ad910(int, int, int);
 };
 struct ActorA : ObjA
 {
@@ -13489,9 +13517,9 @@ struct StubX
     ListA list;
     void ProcessLists_MoveActorsToReference(int apMarker);
 };
-// Iterates over list, and for each live actor that is player-targeted or matches FUN_00566950, calls FUN_00881680 and FUN_008ad910 with a.
+// Iterates over list, and for each live actor that is player-targeted or matches IsPlayerTeammate, calls EndInterruptPackage and MoveActorAndFollowers with a.
 // @fnv 0x00973ee0
-// src: XBOX_PDB 0x00973ee0
+// src: XBOX_RETAIL_PDB 0x00973ee0
 // pdb: ProcessLists::MoveActorsToReference | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apMarker
 // pdb locals: pMob, i, pactor
@@ -13500,7 +13528,7 @@ void StubX::ProcessLists_MoveActorsToReference(int apMarker)
     if (!apMarker)
         return;
     ObjA* item = 0;
-    for (unsigned int i = 0; i < list.FUN_0055b980(); i++)
+    for (unsigned int i = 0; i < list.GetText_0055b980(); i++)
     {
         item = (ObjA*)list.ProcessArray_GetItem(i);
         ActorA* actor = 0;
@@ -13508,16 +13536,16 @@ void StubX::ProcessLists_MoveActorsToReference(int apMarker)
             actor = (ActorA*)item;
         if (actor && !actor->IsDead(0))
         {
-            if (g_mgrA->PlayerCharacter_IsActorFollowingEscortingPlayer(actor, 0) || actor->FUN_00566950())
+            if (g_mgrA->PlayerCharacter_IsActorFollowingEscortingPlayer(actor, 0) || actor->IsPlayerTeammate())
             {
                 actor->Actor_EndInterruptPackage(0);
-                actor->Actor_MoveActorAndFollowers_008ad910(apMarker, 0, 0);
+                actor->MoveActorAndFollowers_008ad910(apMarker, 0, 0);
             }
         }
     }
 }
 
-namespace fnv_0096eb40 {
+namespace fnv_ChangeProcessLevelTempList {
 struct Pkg;
 struct Ref;
 struct Proc;
@@ -13947,7 +13975,7 @@ struct Proc
     virtual void v694();
     virtual void v698();
     virtual float Get69c();
-    int f45cd60();
+    int GetNext();
 };
 struct Ref
 {
@@ -14157,59 +14185,59 @@ struct Ref
 
 struct Pkg
 {
-    int f41ca90();
+    int GetPackType();
 };
 struct Inv;
 struct Node;
 struct Inv
 {
-    Node* f41df90();
-    void f41de40(int);
-    void f41dfd0();
+    Node* GetDroppedItemList();
+    void SetItemDropper(int);
+    void RemoveDroppedItemList();
 };
 struct Node
 {
     Ref** Item();
     Node* Next();
-    bool f8256d0();
-    void f63f7b0();
+    bool IsEmpty();
+    void RemoveHead();
 };
 struct X567
 {
-    bool f526320();
+    bool QNeverReset();
 };
 struct RefEx : Ref
 {
     char pad[0x7e];
     bool b82;
-    bool f576d30();
+    bool TESForm_IsStillLoading();
     Proc* GetProc();
-    bool f574900();
-    bool f92f160();
-    bool f440d80();
-    int f484e60(int);
-    bool f440da0();
-    int f931850();
-    void f931e80();
-    int f44ddc0();
-    bool f87f3d0();
-    bool f87f4a0();
-    int f8d6f30(int);
-    X567* f567d20();
-    Inv* f5d43c0();
-    void f572270();
+    bool MobileObject_IsTalkingActivator_00574900();
+    bool IsTalking();
+    bool IsDeleted_00440d80();
+    int TESForm_GetFile(int);
+    bool GetDisabled_00440da0();
+    int GetCurrentProcessLevel();
+    void DeleteAndClear();
+    int GetFlags_0044ddc0();
+    bool GetEssential();
+    bool GetRespawn();
+    int GetParentCell_008d6f30(int);
+    X567* GetEncounterZone();
+    Inv* GetDevice();
+    void MarkAsDeleted();
 };
 struct Mgr94
 {
-    bool f94df60();
+    bool IsSleepingOrResting();
 };
 struct Mgr10
 {
-    bool f4511e0(int);
+    bool IsCellLoaded(int);
 };
 struct MgrB8
 {
-    unsigned int f867e30();
+    unsigned int GetHoursPassed();
 };
 struct Lock
 {
@@ -14219,12 +14247,12 @@ struct Lock
 };
 struct Q80
 {
-    void f96d450(RefEx*, int, int, int, int);
+    void ProcessLists_AddReference(RefEx*, int, int, int, int);
 };
 struct Sub4
 {
-    void f96aaf0(RefEx*, int);
-    void f96a970(RefEx*, int);
+    void RemoveActor(RefEx*, int);
+    void InsertAt(RefEx*, int);
 };
 struct List78
 {
@@ -14236,11 +14264,11 @@ extern MgrB8 g_11de7b8;
 extern RefEx* g_ref;
 extern Q80 g_11e0e80;
 extern Lock g_lock;
-unsigned int f526100();
+unsigned int GetHoursToRespawnCell();
 RefEx* Interface_InDialogWith();
-int f702640();
+int Interface_GetMenuModeType();
 
-struct FUN_0096eb40_cls
+struct ChangeProcessLevelTempList_Class
 {
     int unk00;
     Sub4 sub4;
@@ -14251,12 +14279,12 @@ struct FUN_0096eb40_cls
 
 // Processes refs in the list, removes or updates some entries, then calls HandleInteger(1) on each remaining ref.
 // @fnv 0x0096eb40
-// src: XBOX_PDB 0x0096eb40
+// src: XBOX_RETAIL_PDB 0x0096eb40
 // pdb: ProcessLists::ChangeProcessLevelTempList | ProcessLists.obj | retail, upstream name already matches, high
 // pdb locals: apList, pHead, pactor, pzone, pdroplist, pdropref, pprojectile, ppack, pref
-void FUN_0096eb40_cls::ProcessLists_ChangeProcessLevelTempList()
+void ChangeProcessLevelTempList_Class::ProcessLists_ChangeProcessLevelTempList()
 {
-    if (!g_11dea3c->f94df60())
+    if (!g_11dea3c->IsSleepingOrResting())
     {
         Node* pListHead = (Node*)&list;
         Node* pNode = pListHead;
@@ -14271,26 +14299,26 @@ void FUN_0096eb40_cls::ProcessLists_ChangeProcessLevelTempList()
                 if (g_ref->IsActor())
                     pActor = g_ref;
                 pNode = pNode->Next();
-                if (!g_ref->f576d30())
+                if (!g_ref->TESForm_IsStillLoading())
                 {
-                    if ((g_ref->IsActor() && !g_ref->GetProc()) || (g_ref->f574900() && Interface_InDialogWith() != g_ref))
+                    if ((g_ref->IsActor() && !g_ref->GetProc()) || (g_ref->MobileObject_IsTalkingActivator_00574900() && Interface_InDialogWith() != g_ref))
                     {
-                        if (g_ref->f574900() && g_ref->f92f160())
+                        if (g_ref->MobileObject_IsTalkingActivator_00574900() && g_ref->IsTalking())
                         {
-                            g_11e0e80.f96d450(g_ref, 0, 0, 0, 0);
+                            g_11e0e80.ProcessLists_AddReference(g_ref, 0, 0, 0, 0);
                         }
-                        else if ((g_ref->f440d80() && !g_ref->f484e60(-1)) || (g_ref->f574900() && !g_ref->f92f160()))
+                        else if ((g_ref->IsDeleted_00440d80() && !g_ref->TESForm_GetFile(-1)) || (g_ref->MobileObject_IsTalkingActivator_00574900() && !g_ref->IsTalking()))
                         {
                             if (g_ref->GetProc())
-                                sub4.f96aaf0(g_ref, g_ref->f931850());
+                                sub4.RemoveActor(g_ref, g_ref->GetCurrentProcessLevel());
                             g_lock.Enter(0);
                             delete g_ref;
                             g_lock.Leave();
                         }
-                        else if ((g_ref->f440d80() || g_ref->f440da0()) && g_ref->GetProc() && g_lock.TryEnter())
+                        else if ((g_ref->IsDeleted_00440d80() || g_ref->GetDisabled_00440da0()) && g_ref->GetProc() && g_lock.TryEnter())
                         {
-                            sub4.f96aaf0(g_ref, g_ref->f931850());
-                            g_ref->f931e80();
+                            sub4.RemoveActor(g_ref, g_ref->GetCurrentProcessLevel());
+                            g_ref->DeleteAndClear();
                             g_lock.Leave();
                         }
                         list.Remove(g_ref);
@@ -14298,26 +14326,26 @@ void FUN_0096eb40_cls::ProcessLists_ChangeProcessLevelTempList()
                             g_ref->b82 = 0;
                         pNode = pListHead;
                     }
-                    else if (pActor && pActor->Is22c(0) && !pActor->f87f3d0() && pActor->f87f4a0() &&
-                             !g_11dea10->f4511e0(pActor->f8d6f30(0)) && pActor->GetProc()->Get69c() != 0.0 &&
-                             pActor->GetProc()->Get69c() + f526100() < g_11de7b8.f867e30())
+                    else if (pActor && pActor->Is22c(0) && !pActor->GetEssential() && pActor->GetRespawn() &&
+                             !g_11dea10->IsCellLoaded(pActor->GetParentCell_008d6f30(0)) && pActor->GetProc()->Get69c() != 0.0 &&
+                             pActor->GetProc()->Get69c() + GetHoursToRespawnCell() < g_11de7b8.GetHoursPassed())
                     {
-                        X567* pX567 = pActor->f567d20();
-                        if (!pX567 || !pX567->f526320())
+                        X567* pX567 = pActor->GetEncounterZone();
+                        if (!pX567 || !pX567->QNeverReset())
                         {
                             pActor->Do324(1, 0, 0);
-                            Node* pInvNode = pActor->f5d43c0()->f41df90();
+                            Node* pInvNode = pActor->GetDevice()->GetDroppedItemList();
                             if (pInvNode)
                             {
-                                while (pInvNode && !pInvNode->f8256d0())
+                                while (pInvNode && !pInvNode->IsEmpty())
                                 {
                                     RefEx* pRef = (RefEx*)*pInvNode->Item();
-                                    pRef->f5d43c0()->f41de40(0);
+                                    pRef->GetDevice()->SetItemDropper(0);
                                     if (!pRef->Is160())
-                                        pRef->f572270();
-                                    pInvNode->f63f7b0();
+                                        pRef->MarkAsDeleted();
+                                    pInvNode->RemoveHead();
                                 }
-                                pActor->f5d43c0()->f41dfd0();
+                                pActor->GetDevice()->RemoveDroppedItemList();
                             }
                             list.Remove(g_ref);
                             if (g_ref)
@@ -14325,19 +14353,19 @@ void FUN_0096eb40_cls::ProcessLists_ChangeProcessLevelTempList()
                             pNode = pListHead;
                         }
                     }
-                    else if (g_ref->f440da0() && g_lock.TryEnter())
+                    else if (g_ref->GetDisabled_00440da0() && g_lock.TryEnter())
                     {
                         if (g_ref->GetProc())
-                            sub4.f96aaf0(g_ref, g_ref->f931850());
-                        g_ref->f931e80();
+                            sub4.RemoveActor(g_ref, g_ref->GetCurrentProcessLevel());
+                        g_ref->DeleteAndClear();
                         list.Remove(g_ref);
                         if (g_ref)
                             g_ref->b82 = 0;
                         pNode = pListHead;
                         g_lock.Leave();
                     }
-                    else if ((g_ref->f574900() && f702640() != 0x3f1) ||
-                             ((g_ref->f44ddc0() & 0x20000) && !g_ref->f574900()))
+                    else if ((g_ref->MobileObject_IsTalkingActivator_00574900() && Interface_GetMenuModeType() != 0x3f1) ||
+                             ((g_ref->GetFlags_0044ddc0() & 0x20000) && !g_ref->MobileObject_IsTalkingActivator_00574900()))
                     {
                         g_ref->HandleInteger(0);
                         list.Remove(g_ref);
@@ -14346,36 +14374,36 @@ void FUN_0096eb40_cls::ProcessLists_ChangeProcessLevelTempList()
                         RefEx* r = 0;
                         if (g_ref->Is224())
                             r = g_ref;
-                        if (g_ref->f440d80() && !g_ref->f484e60(-1))
+                        if (g_ref->IsDeleted_00440d80() && !g_ref->TESForm_GetFile(-1))
                         {
                             if (g_ref->GetProc())
-                                sub4.f96aaf0(g_ref, g_ref->f931850());
+                                sub4.RemoveActor(g_ref, g_ref->GetCurrentProcessLevel());
                             g_lock.Enter(0);
                             delete g_ref;
                             g_lock.Leave();
                         }
-                        else if (g_ref->f440d80() || g_ref->f440da0())
+                        else if (g_ref->IsDeleted_00440d80() || g_ref->GetDisabled_00440da0())
                         {
                             if (g_ref->GetProc() && g_lock.TryEnter())
                             {
-                                sub4.f96aaf0(g_ref, g_ref->f931850());
-                                g_ref->f931e80();
+                                sub4.RemoveActor(g_ref, g_ref->GetCurrentProcessLevel());
+                                g_ref->DeleteAndClear();
                                 g_lock.Leave();
                             }
                         }
                         else if (g_ref->GetProc() && g_ref->GetProc()->Is360())
                         {
                             Pkg* pPkg = g_ref->GetProc()->GetPkg();
-                            if (!pPkg || (pPkg->f41ca90() != 1 && pPkg->f41ca90() != 2))
+                            if (!pPkg || (pPkg->GetPackType() != 1 && pPkg->GetPackType() != 2))
                             {
                                 g_ref->GetProc()->Set364(0);
-                                sub4.f96a970(g_ref, g_ref->GetProc()->f45cd60());
+                                sub4.InsertAt(g_ref, g_ref->GetProc()->GetNext());
                             }
                         }
                         else
                         {
                             g_ref->Do260();
-                            if (g_ref && (g_ref->f44ddc0() & 0x20000))
+                            if (g_ref && (g_ref->GetFlags_0044ddc0() & 0x20000))
                                 g_ref->HandleInteger(0);
                         }
                         pNode = pListHead;
@@ -14392,12 +14420,12 @@ void FUN_0096eb40_cls::ProcessLists_ChangeProcessLevelTempList()
         }
     }
 }
-}  // namespace fnv_0096eb40
+}  // namespace fnv_ChangeProcessLevelTempList
 
 struct WeaponShaderEffectAccess : public ::MagicShaderHitEffect
 {
     char* GetData();
-    unsigned int FUN_00441110();
+    unsigned int GetMinLevel_00441110();
     bool IsUnk28Set();
     unsigned char GetField24();
 };
@@ -14405,9 +14433,9 @@ struct WeaponShaderCleanup : public ::ProcessLists
 {
     ::MagicShaderHitEffect* ProcessLists_FindAndCleanupWeaponShaderHitEffect(::TESObjectREFR*, ::TESEffectShader*);
 };
-// Searches the temporary effect list, returns the first match, and calls FUN_00461310(1) on later matches.
+// Searches the temporary effect list, returns the first match, and calls SetByteAt24(1) on later matches.
 // @fnv 0x00974db0
-// src: COMMUNITY 0x00974db0
+// src: XBOX_RETAIL_PDB 0x00974db0
 // pdb: ProcessLists::FindAndCleanupWeaponShaderHitEffect | ProcessLists.obj | retail, upstream name already matches, high
 // pdb params: apEffectTarget, apShader
 // pdb locals: pactiveEffect, pelist, peffect, pshaderEffect
@@ -14420,11 +14448,11 @@ struct WeaponShaderCleanup : public ::ProcessLists
         while (node)
         {
             ::BSTempEffect* effect = node->GetItem();
-            if (effect && ::NiObject_IsKindOf(reinterpret_cast<const ::NiRTTI*>(&::g_011dc804),
+            if (effect && ::NiObject_IsKindOf(reinterpret_cast<const ::NiRTTI*>(&::MagicShaderHitEffect_ms_RTTI),
                                          reinterpret_cast< ::NiAVObject*>(effect)))
             {
                 WeaponShaderEffectAccess* current = reinterpret_cast<WeaponShaderEffectAccess*>(effect);
-                if (current->FUN_00441110() == reinterpret_cast<unsigned int>(apEffectTarget) && current->IsUnk28Set() &&
+                if (current->GetMinLevel_00441110() == reinterpret_cast<unsigned int>(apEffectTarget) && current->IsUnk28Set() &&
                     !current->GetField24())
                 {
                     if (current->GetData() == reinterpret_cast<char*>(apShader) && !result)

@@ -20,42 +20,42 @@ typedef ::__m128 LocalM128;
 #define FNV_VECTOR_USE_LOCAL_SSE
 #include "../../../../../../../../include/hkVector4.h"
 
-struct FUN_00d1bb40_Class
+struct GetElementAddress_Class
 {
-    int* GetElementAddress_00d1bb40(unsigned short index);
+    int* GetElementAddress(unsigned short index);
 };
 inline void* __cdecl operator new(unsigned int, void* where) throw()
 {
     return where;
 }
-struct S_00d1bcb0_Allocator
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator
 {
     int unk00;
 };
-struct S_00d1bcb0_Router
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d1bcb0_Allocator* m_pStreamAllocator;
-    S_00d1bcb0_Allocator& heap()
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator* m_pStreamAllocator;
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
-S_00d1bcb0_Router* hkMemoryRouter_getInstance();
-void ResizeAudioStream(S_00d1bcb0_Allocator& mem, void* array, int sizeElem);
-struct S_00d1bcb0_Entry
+hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Router* hkMemoryRouter_getInstance();
+void ResizeAudioStream(hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator& mem, void* array, int sizeElem);
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Entry
 {
     int m_kPointA;
     int m_kPointB;
 };
-typedef hkArray<S_00d1bcb0_Entry> S_00d1bcb0_Array;
-struct S_00d1bcb0
+typedef hkArray<hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Entry> hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Array;
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector
 {
     int unk00;
-    S_00d1bcb0_Array* m_ppData;
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Array* m_ppData;
     bool AppendPointPairAndReturnFalse(int leafA, int leafB);
 };
 extern int __cdecl Object_CollectAABBTreeHits(void*, int, int, int, int, int);
@@ -63,7 +63,7 @@ int __cdecl CallWithDefaults(void* arg0, int arg1, int arg2);
 int __cdecl Object_CollectAABBTreeHits(void* a, void* b, int c, int d, void* e, void* f);
 int __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_queryAabb(void* a, void* b, void* e, void* f);
 extern int __cdecl Object_CollectAABBTreeHits(void*, int, int, int, int, int);
-int __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_queryAabb_00d1d500(void* arg0, int arg1, int arg2);
+int __cdecl GetAabbHits_00d1d500(void* arg0, int arg1, int arg2);
 extern "C" void* __cdecl hkAabb_QueryAllIfTreePresent(void* p, int a, int b, int c, int d, int e);
 // @fnv 0x00d1d540
 // src: XBOX_PDB 0x00d1d540
@@ -77,25 +77,25 @@ extern "C" void* __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsi
 extern "C" void* __cdecl Object_CollectOverlappingTreeLeaves(void* p, int a, int b, int c, int d, int e);
 // @fnv 0x00d1d570
 // src: GUESS 0x00d1d570 (confidence: low)
-extern "C" void* __cdecl AabbTree_ProcessIfPresent_00d1d570(void* p, int a, int b)
+extern "C" void* __cdecl QueryAabbE15_00d1d570(void* p, int a, int b)
 {
     if (!p)
         return p;
     return Object_CollectOverlappingTreeLeaves(p, a, b, 0, 0, 0);
 }
 
-extern "C" void __cdecl Object_ProcessEntries_00d1ca00();
+extern "C" void __cdecl CastRayBundle();
 // @fnv 0x00d1d530
 // src: GUESS 0x00d1d530 (confidence: low)
-extern "C" void __cdecl AabbTree_ForwardCall_00d1d530()
+extern "C" void __cdecl ForwardAabbTreeCastQuery()
 {
-    Object_ProcessEntries_00d1ca00();
+    CastRayBundle();
 }
 
 extern int __cdecl Object_CollectRayTreeHits();
-int __cdecl hkAabbTreeQueryUtils_ForwardCall_00d1d490();
+int __cdecl ForwardCollectRayTreeHits();
 
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 
 struct AabbQ
 {
@@ -123,7 +123,7 @@ struct TreeNode
 
 struct TreeNodeArray
 {
-    TreeNode* ComputeValue_00d9a4c0(int index);
+    TreeNode* GetElementWithStride48(int index);
 };
 
 struct AabbTree
@@ -161,7 +161,7 @@ template <class T> __forceinline void hkConstructWithCopy(T* p, int n, const T& 
 
 extern "C" void _ReadWriteBarrier(void);
 
-float __cdecl Runtime_ComputeValues_00d1bad0(const AabbQ* aabb, const hkVector4* point);
+float __cdecl GetPointAabbDistanceSquared(const AabbQ* aabb, const hkVector4* point);
 
 struct NodeStack
 {
@@ -185,7 +185,7 @@ struct NodeStack
     {
         return m_iCapacityState & 0x3fffffff;
     }
-    __forceinline void _clearAndDeallocate(S_00d1bcb0_Allocator& alloc)
+    __forceinline void _clearAndDeallocate(hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator& alloc)
     {
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
@@ -193,7 +193,7 @@ struct NodeStack
         m_data = 0;
         m_iCapacityState = 0x80000000;
     }
-    __forceinline void _pushBack(S_00d1bcb0_Allocator& alloc, TreeNode* const& t)
+    __forceinline void _pushBack(hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator& alloc, TreeNode* const& t)
     {
         if (m_iElementCount == getCapacity())
             ResizeAudioStream(alloc, this, sizeof(TreeNode*));
@@ -207,16 +207,16 @@ struct NodeStack
 };
 
 // @fnv 0x00d1dbb0
-// src: GUESS 0x00d1dbb0 (confidence: low)
+// src: GUESS 0x00d1dbb0 (confidence: high)
 // pdb: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::queryClosestPoint | hkAabbTreeQueryUtils.obj | retail, object-file run extension, low
 // pdb params: tree, point, collector
 // pdb locals: rootNode, stack, c1, c0
-void __cdecl hkVector4_ProcessEntries_00d1dbb0(AabbTree* tree, const hkVector4& point, ClosestCollector* collector)
+void __cdecl QueryClosestTreeLeaf(AabbTree* tree, const hkVector4& point, ClosestCollector* collector)
 {
     TreeNode* root = tree->m_pTreeNode;
     if (root)
     {
-        float maxDist = DAT_0104da48;
+        float maxDist = g_D2E9B0MaxDistance_0104da48;
         NodeStack stack;
         if (!root->isLeaf())
         {
@@ -228,14 +228,14 @@ void __cdecl hkVector4_ProcessEntries_00d1dbb0(AabbTree* tree, const hkVector4& 
                 stack.m_iElementCount--;
                 if (!node->isLeaf())
                 {
-                    TreeNode* c0 = tree->m_kNodeCollection.ComputeValue_00d9a4c0(node->m_children[0]);
-                    TreeNode* c1 = tree->m_kNodeCollection.ComputeValue_00d9a4c0(node->m_children[1]);
+                    TreeNode* c0 = tree->m_kNodeCollection.GetElementWithStride48(node->m_children[0]);
+                    TreeNode* c1 = tree->m_kNodeCollection.GetElementWithStride48(node->m_children[1]);
                     AabbQ a0;
                     a0 = c0->m_kBounds;
                     AabbQ a1;
                     a1 = c1->m_kBounds;
-                    float d0 = Runtime_ComputeValues_00d1bad0(&a0, &point);
-                    float d1 = Runtime_ComputeValues_00d1bad0(&a1, &point);
+                    float d0 = GetPointAabbDistanceSquared(&a0, &point);
+                    float d1 = GetPointAabbDistanceSquared(&a1, &point);
                     int mask = ((d0 < maxDist) ? 1 : 0) + ((maxDist > d1) ? 2 : 0);
                     switch (mask & 3)
                     {

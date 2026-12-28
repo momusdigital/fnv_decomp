@@ -24,7 +24,7 @@ public:
     void BaseFormRecord(BaseFormComponent* component);
     bool IsEqualToBase(BaseFormComponent* component);
     void Initialize(unsigned int value);
-    void FUN_00483170(unsigned short value);
+    void SetFormEnchantmentAmount_00483170(unsigned short value);
     static MagicItemForm* GetFormTouchSpell(TESForm* form);
     MagicItemForm* GetFormTouchSpell();
     void SetFormTouchSpell(MagicItemForm* magicItem);

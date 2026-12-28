@@ -9,7 +9,7 @@ typedef unsigned short hkUint16;
 // Retain this unit's intrinsic storage without the SDK's character aliases.
 #ifndef _INCLUDED_MM2
 #define _INCLUDED_MM2
-// Exe 0x00d4e1e0 FUN_00d4e1e0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d4e1e0 buildJacobianCallback: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -86,11 +86,11 @@ public:
     void SetConstraintData(hkpConstraintData* data);
     virtual ~hkpBreakableConstraintData() throw();
     // The deleting wrapper at 0x00cc48b0 calls this destructor body out of line.
-    __declspec(noinline) void UpdateFields_00d4e000();
+    __declspec(noinline) void DestroyBreakableConstraintData();
     hkpBreakableConstraintData* Destroy(unsigned int flags);
     void getRuntimeInfo(int, void* out);
     void PopulateInfo(hkpConstraintDataInfo& info) const;
-    void* isValid_00d4dea0(void* value);
+    void* isValid(void* value);
     void buildJacobian(const hkpConstraintQueryIn& in, int out);
     void buildJacobianCallback(const hkpConstraintQueryIn* in);
     void setBroken(hkpConstraintInstance* instance, hkBool broken, hkReal currentForce);
@@ -105,6 +105,7 @@ void hkpBreakableConstraintData::getRuntimeInfo(int, void* out)
 }
 
 // @fnv 0x00d4de50
+// src: XBOX_RETAIL_PDB 0x00d4de50
 // pdb: hkpBreakableConstraintData::getConstraintInfo | hkpBreakableConstraintData.obj | retail, vtable slot, high
 // pdb params: info
 void hkpBreakableConstraintData::PopulateInfo(hkpConstraintDataInfo& info) const
@@ -115,9 +116,9 @@ void hkpBreakableConstraintData::PopulateInfo(hkpConstraintDataInfo& info) const
 }
 
 // @fnv 0x00d4dea0
-// src: HAVOK_LIB 0x00d4dea0
+// src: XBOX_RETAIL_PDB 0x00d4dea0
 // pdb: hkpBreakableConstraintData::isValid | hkpBreakableConstraintData.obj | retail, vtable slot, high
-void* hkpBreakableConstraintData::isValid_00d4dea0(void* value)
+void* hkpBreakableConstraintData::isValid(void* value)
 {
     // The shared v07 declaration omits this slot's output parameter.
     reinterpret_cast<void (__thiscall*)(hkpConstraintData*, void*)>(
@@ -125,17 +126,17 @@ void* hkpBreakableConstraintData::isValid_00d4dea0(void* value)
     return value;
 }
 
-extern void* DAT_010d0a1c;
-extern void* _DAT_0102e388;
+extern void* hkpBreakableConstraintData_vtable;
+extern void* hkBaseObject_vtable;
 
 // @fnv 0x00d4e000
-// src: GUESS 0x00d4e000 (confidence: low)
-void hkpBreakableConstraintData::UpdateFields_00d4e000()
+// src: GUESS 0x00d4e000 (confidence: high)
+void hkpBreakableConstraintData::DestroyBreakableConstraintData()
 {
     hkpConstraintData* oldData = m_constraintData;
-    *reinterpret_cast<void**>(this) = &DAT_010d0a1c;
+    *reinterpret_cast<void**>(this) = &hkpBreakableConstraintData_vtable;
     oldData->removeReference();
-    *reinterpret_cast<void**>(this) = &_DAT_0102e388;
+    *reinterpret_cast<void**>(this) = &hkBaseObject_vtable;
 }
 
 // @fnv 0x00d4dec0
@@ -145,31 +146,31 @@ int __cdecl Object_Return0xc()
     return 0xc;
 }
 
-struct FnvCpu_FUN_00cc48b0_CpuAllocator
+struct Destroy_FnvCpu_FUN_CpuAllocator
 {
     virtual void slot00();
     virtual void slot04();
     virtual void Invoke(void* block, unsigned int size);
 };
-struct FnvCpu_FUN_00cc48b0_CpuAllocatorHolder
+struct Destroy_FnvCpu_FUN_CpuAllocatorHolder
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    FnvCpu_FUN_00cc48b0_CpuAllocator* allocator;
+    Destroy_FnvCpu_FUN_CpuAllocator* allocator;
 };
-FnvCpu_FUN_00cc48b0_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
+Destroy_FnvCpu_FUN_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
 
-// Calls FUN_00d4e000, then if flags has bit 0 set, frees this object through the allocator from FUN_00c85750, and returns this.
+// Calls DestroyBreakableConstraintData, then if flags has bit 0 set, frees this object through the allocator from hkMemoryRouter_getInstance, and returns this.
 // @fnv 0x00cc48b0
 // pdb: hkpBreakableConstraintData::`scalar deleting destructor' | hkpBreakableConstraintData.obj | retail, vtable slot, high
 hkpBreakableConstraintData* hkpBreakableConstraintData::Destroy(unsigned int flags)
 {
-    UpdateFields_00d4e000();
+    DestroyBreakableConstraintData();
     if (flags & 1)
     {
-        FnvCpu_FUN_00cc48b0_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
+        Destroy_FnvCpu_FUN_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
         holder->allocator->Invoke(this, m_memSizeAndFlags);
     }
     return this;
@@ -177,18 +178,20 @@ hkpBreakableConstraintData* hkpBreakableConstraintData::Destroy(unsigned int fla
 
 // Constructs the constraint data and bridge atoms, then, when the finish-loaded flag is set, calls the bridge atoms' finish routine on this object.
 // @fnv 0x00d4dfc0
+// src: GUESS 0x00d4dfc0 (confidence: high)
 hkpBreakableConstraintData::hkpBreakableConstraintData(FinishingFlag flag) : hkpConstraintData(flag), m_atoms(flag)
 {
     if (flag.m_bFinishing)
         m_atoms.m_bridgeAtom.hkpBridgeConstraintAtom_init(this);
 }
 
-// Stores ref, calls FUN_00c90510 on it if non-null, sets m_fSpringStrength to 0.01, and calls FUN_00d21ce0(this) on m_kBridgeAtoms.m_kBridgeAtom.
+// Stores ref, calls hkReferencedObject_addReference on it if non-null, sets m_fSpringStrength to 0.01, and calls hkpBridgeConstraintAtom_init(this) on m_kBridgeAtoms.m_kBridgeAtom.
 // @fnv 0x00cdf710
+// src: GUESS 0x00cdf710 (confidence: high)
 hkpMalleableConstraintData::hkpMalleableConstraintData(hkpConstraintData* ref) throw() : m_constraintData(ref), m_strength(0.01f)
 {
     if (m_constraintData)
-        m_constraintData->FUN_00c90510();
+        m_constraintData->hkReferencedObject_addReference();
     m_atoms.m_bridgeAtom.hkpBridgeConstraintAtom_init(this);
 }
 
@@ -252,9 +255,9 @@ __forceinline void store3(const hkVector4& v, hkReal* p)
     p[2] = v.z;
 }
 
-// If the runtime flag is clear, saves body velocities and calls FUN_00d72190 or FUN_00d6f460; else calls FUN_00d4de30 and optionally removes the constraint.
+// If the runtime flag is clear, saves body velocities and calls hkSimpleContactConstraintDataBuildJacobian or hkSolverBuildJacobianFromAtomsNotContact; else calls hkpBreakableConstraintData_buildNopJacobian and optionally removes the constraint.
 // @fnv 0x00d4e0f0
-// src: XBOX_PDB 0x00d4e0f0
+// src: XBOX_RETAIL_PDB 0x00d4e0f0
 // pdb: hkpBreakableConstraintData::buildJacobian | hkpBreakableConstraintData.obj | retail, upstream name already matches, high
 // pdb params: in, out
 // pdb locals: assertBuf, ostr, info
@@ -301,11 +304,11 @@ void hkpBreakableConstraintData::buildJacobian(const hkpConstraintQueryIn& in, i
 
 extern "C" double __cdecl sqrt(double);
 
-extern const LocalM128 DAT_010ec7f0;
+extern const LocalM128 ones_010ec7f0;
 
 __forceinline void hkVector4q::setInterpolate4(const hkVector4q& v0, const hkVector4q& v1, const hkVector4q& t)
 {
-    LocalM128 s = _mm_sub_ps(DAT_010ec7f0, t.m_vComponents);
+    LocalM128 s = _mm_sub_ps(ones_010ec7f0, t.m_vComponents);
     m_vComponents = _mm_add_ps(_mm_mul_ps(v0.m_vComponents, s), _mm_mul_ps(v1.m_vComponents, t.m_vComponents));
 }
 
@@ -337,9 +340,9 @@ struct ContactImpulseInfo
     }
 };
 
-// If the squared impulse sum exceeds breaking strength squared, calls FUN_00d4e020 and optionally blends body velocities back; always zeroes the impulses.
+// If the squared impulse sum exceeds breaking strength squared, calls setBroken and optionally blends body velocities back; always zeroes the impulses.
 // @fnv 0x00d4e1e0
-// src: XBOX_PDB 0x00d4e1e0
+// src: XBOX_RETAIL_PDB 0x00d4e1e0
 // pdb: hkpBreakableConstraintData::buildJacobianCallback | hkpBreakableConstraintData.obj | retail, upstream name already matches, high
 // pdb params: in
 // pdb locals: assertBuf, ostr
@@ -407,6 +410,7 @@ static __forceinline void getConstraintRuntimeInfo(hkpConstraintData* const& dat
 }
 
 // @fnv 0x00d4df30
+// src: GUESS 0x00d4df30 (confidence: high)
 hkpBreakableConstraintData::hkpBreakableConstraintData(hkpConstraintData* constraintData) throw() : m_constraintData(constraintData)
 {
     m_solverResultLimit = 10.0f;
@@ -414,7 +418,7 @@ hkpBreakableConstraintData::hkpBreakableConstraintData(hkpConstraintData* constr
     m_revertBackVelocityOnBreak = false;
     if (m_constraintData)
     {
-        m_constraintData->FUN_00c90510();
+        m_constraintData->hkReferencedObject_addReference();
         RuntimeInfoD4D info;
         getConstraintRuntimeInfo(m_constraintData, info);
         m_childRuntimeSize = (unsigned short)info.m_iSolverIterationCount;
@@ -427,7 +431,7 @@ hkpBreakableConstraintData::hkpBreakableConstraintData(hkpConstraintData* constr
 void hkpBreakableConstraintData::SetConstraintData(hkpConstraintData* shape)
 {
     if (shape)
-        shape->FUN_00c90510();
+        shape->hkReferencedObject_addReference();
     if (m_constraintData)
         m_constraintData->removeReference();
     m_constraintData = shape;
@@ -440,7 +444,7 @@ void hkpBreakableConstraintData::SetConstraintData(hkpConstraintData* shape)
     }
 }
 
-class GlobalObjectO2_00d472a0;
+class hkClass_GlobalObjectO2;
 
 struct ConstraintRuntimeInfo
 {
@@ -466,12 +470,12 @@ struct BrkInfo
 {
     hkpSimulationIsland* m_pCurrentSimulationIsland;
     hkpConstraintInstance* m_pHavokConstraint;
-    const GlobalObjectO2_00d472a0* m_type;
+    const hkClass_GlobalObjectO2* m_type;
     int m_0c;
     float m_uiFilterValue;
     float m_threshold;
 
-    BrkInfo(hkpSimulationIsland* island, hkpConstraintInstance* constraint, const GlobalObjectO2_00d472a0* type)
+    BrkInfo(hkpSimulationIsland* island, hkpConstraintInstance* constraint, const hkClass_GlobalObjectO2* type)
         : m_pCurrentSimulationIsland(island), m_pHavokConstraint(constraint), m_type(type), m_0c(0)
     {}
 };
@@ -485,7 +489,7 @@ extern char hkpBreakableConstraintDataClass; // src: XBOX_RETAIL_PDB 0x01269c44 
 
 // Sets the broken flag on the breakable runtime, updates the constraint flags, and dispatches a BrkInfo event to listeners and the simulation island.
 // @fnv 0x00d4e020
-// src: HAVOK_LIB 0x00d4e020
+// src: XBOX_RETAIL_PDB 0x00d4e020
 // pdb: hkpBreakableConstraintData::setBroken | hkpBreakableConstraintData.obj | retail, upstream name already matches, high
 // pdb params: instance, broken, currentForce
 // pdb locals: assertBuf, ostr, be
@@ -510,7 +514,7 @@ void hkpBreakableConstraintData::setBroken(hkpConstraintInstance* apInstance, hk
     }
 
     hkpSimulationIsland* world = reinterpret_cast<ConstraintOwnerEventContext*>(instance->m_owner)->m_pSimulationIsland;
-    BrkInfo event(world, instance, reinterpret_cast<const GlobalObjectO2_00d472a0*>(&hkpBreakableConstraintDataClass));
+    BrkInfo event(world, instance, reinterpret_cast<const hkClass_GlobalObjectO2*>(&hkpBreakableConstraintDataClass));
     if (broken)
     {
         event.m_0c = 0;

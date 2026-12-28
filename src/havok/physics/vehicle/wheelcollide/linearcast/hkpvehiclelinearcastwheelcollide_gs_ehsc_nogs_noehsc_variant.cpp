@@ -176,7 +176,7 @@ inline float dot3(__m128 a, __m128 b)
 }
 
 // @fnv 0x00e36510
-// src: HAVOK_SRC 0x00e36510
+// src: XBOX_RETAIL_PDB 0x00e36510
 // pdb: hkpVehicleLinearCastWheelCollide::getCollisionOutputFromCastResult | hkpVehicleLinearCastWheelCollide.obj | retail, upstream name already matches, high
 // pdb params: vehicle, wheelNum, linearCastOutput, output
 // pdb locals: assertBuf, ostr, groundVelocityAtContactPoint, chassis_velocity_at_contactPoint

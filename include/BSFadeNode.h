@@ -54,7 +54,7 @@ class BSFadeNode : public NiNode
     static NiPointer<NiAlphaProperty> ms_pAlphaProperty;
     static NiFixedString* ms_pFadeNodeAnimationName;
 
-    void __thiscall _Call_a5d3a0();
+    void __thiscall NiObject_Call();
     void SetRange(float, float);
     void* GetLODMultType();
     LOD_MULT_TYPE GetLODMultType() const;
@@ -69,17 +69,17 @@ class BSFadeNode : public NiNode
     void NiAVObject_SetTranslate(const NiPoint3& position);
     using NiNode::NiAVObject_Update;
     void NiAVObject_Update(UpdData* data);
-    void* FUN_0043b1b0();
-    void FUN_004381b0();
+    void* BSstrnicmp();
+    void NiFixedString_Destruct();
     bool NiNode_QNotVisible() const;
     unsigned int QUserData();
-    int FUN_004b9900(int flags);
-    void* FUN_00a4bcf0(unsigned int a, unsigned int b, unsigned int c);
-    void FUN_00c31af0();
-    BSFadeNode* NiParticleSystem_00c1b5c0();
-    void* FUN_00a94ce0();
-    void* FUN_00c32d80();
-    void FUN_00a744a0();
-    void* FUN_00a981d0();
-    void* FUN_00a2eed0();
+    int NiFixedString_ScalarDtor_004b9900(int flags);
+    void* NiLookAtInterpolator_Construct(unsigned int a, unsigned int b, unsigned int c);
+    void NiPSysVolumeEmitter_Construct();
+    BSFadeNode* NiParticleSystem_Construct();
+    void* NiSpotLight_Class();
+    void* NiPSysModifierFloatCtlr_View();
+    void NiTriShape_View();
+    void* NiPersistentSrcTextureRendererData_View();
+    void* NiControllerManager_Construct();
 };

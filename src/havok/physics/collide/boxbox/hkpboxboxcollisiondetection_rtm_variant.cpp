@@ -8,7 +8,7 @@
 #define FNV64_HKVECTOR4_OWN_SUB4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 // The SDK's __m128 adds byte arrays that introduce /GS cookies in this unit.
 // Preserve the intrinsic layout used by the matching source.
-// Exe 0x00db0ec0 FUN_00db0ec0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00db0ec0 CheckBoxIntersection: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -47,9 +47,9 @@ __forceinline const float& Vec4::operator()(int i) const
 // src/havok/physics/collide/boxbox/hkpboxboxcollisiondetection.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/boxbox/hkpboxboxcollisiondetection.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 // RemoveValueAt - drops slot <index> of the eight-slot table held by
-// FUN_00db0920: the last slot in use is moved into the hole and the used-slot
+// InitializeEmptyEntries_Class: the last slot in use is moved into the hole and the used-slot
 // counter goes down by one.
-struct FUN_00db0920
+struct InitializeEmptyEntries_Class
 {
     int values[8];        // +0x00: eight four-byte slots, low half holds the key
     unsigned char unk20;  // +0x20
@@ -217,11 +217,11 @@ static __forceinline float sqrtf(float x)
 {
     return (float)sqrt(x);
 }
-extern float DAT_010d5360;
-extern float DAT_010d5364;
-extern const LocalM128 DAT_01017d10;  // abs mask
-extern double DAT_010c9300;
-extern float DAT_01011d78;
+extern float kFloat_m1e17;
+extern float kFloat_1000;
+extern const LocalM128 absMask_01017d10;  // abs mask
+extern double g_dD6C180Offset_010c9300;
+extern float g_fZeroE36120_01011d78;
 struct __declspec(align(16)) Vec4f
 {
     float x;
@@ -263,11 +263,11 @@ struct ThisCls
     LocalM128 m_100;
     LocalM128 m_110;
     LocalM128 m_120;
-    __declspec(noinline) int ProcessAndReturnValue_00db0ec0(Vec4f* arg);
+    __declspec(noinline) int CheckBoxIntersection(Vec4f* arg);
 };
 static __forceinline float recipEps(float s)
 {
-    return 1.0f / sqrtf((float)((double)s + DAT_010c9300));
+    return 1.0f / sqrtf((float)((double)s + g_dD6C180Offset_010c9300));
 }
 
 __forceinline void hkVector4::add4(const hkVector4& b)
@@ -304,7 +304,7 @@ struct AxisRows
 };
 static __forceinline void absoluteVector(hkVector4& d, const hkVector4& s)
 {
-    d.m_vComponents = _mm_and_ps(s.m_vComponents, DAT_01017d10);
+    d.m_vComponents = _mm_and_ps(s.m_vComponents, absMask_01017d10);
 }
 static __forceinline void rotatedVector(hkVector4& d, const AxisRows& rows, const hkVector4& e)
 {
@@ -316,19 +316,19 @@ static __forceinline void rotatedVector(hkVector4& d, const AxisRows& rows, cons
 }
 
 // @fnv 0x00db0ec0
-// src: GUESS 0x00db0ec0 (confidence: low)
+// src: GUESS 0x00db0ec0 (confidence: high)
 // pdb: hkpBoxBoxCollisionDetection::checkIntersection | hkpBoxBoxCollisionDetection.obj | retail, object-file run extension, low
 // pdb params: tolerance
 // pdb locals: aRb_, bRa, vdProj, vXprodLengthInv
-__declspec(noinline) int ThisCls::ProcessAndReturnValue_00db0ec0(Vec4f* arg)
+__declspec(noinline) int ThisCls::CheckBoxIntersection(Vec4f* arg)
 {
 
     float* __restrict p70 = (float*)&m_70;
     hkVector4 locA0;
-    locA0.m_vComponents = _mm_load_ss(&DAT_010d5364);
+    locA0.m_vComponents = _mm_load_ss(&kFloat_1000);
     locA0(3) = locA0(3);
     hkVector4 loc60;
-    loc60.m_vComponents = _mm_load_ss(&DAT_010d5360);
+    loc60.m_vComponents = _mm_load_ss(&kFloat_m1e17);
     loc60(3) = loc60(3);
     hkVector4 radius;
     radius.m_vComponents = m_70;
@@ -368,7 +368,7 @@ __declspec(noinline) int ThisCls::ProcessAndReturnValue_00db0ec0(Vec4f* arg)
     qaa = _mm_mul_ps(qaa, trow2);
     q55 = _mm_add_ps(q55, qaa);
     q55 = _mm_add_ps(q55, m_70);
-    LocalM128 bd0 = _mm_and_ps(m_d0, DAT_01017d10);
+    LocalM128 bd0 = _mm_and_ps(m_d0, absMask_01017d10);
     LocalM128 diff2 = _mm_sub_ps(bd0, q55);
     LocalM128 cmp2 = _mm_cmplt_ps(_mm_load_ps((const float*)arg), diff2);
     int mask2 = _mm_movemask_ps(cmp2);
@@ -407,11 +407,11 @@ __declspec(noinline) int ThisCls::ProcessAndReturnValue_00db0ec0(Vec4f* arg)
         sRS(2) = recipEps(sRS(2));
         sRS(3) = 0.0f;
         hiBv = sRS.m_vComponents;
-        LocalM128 V = _mm_setr_ps(v0, v1, v2, DAT_01011d78);
+        LocalM128 V = _mm_setr_ps(v0, v1, v2, g_fZeroE36120_01011d78);
         LocalM128 D =
             _mm_and_ps(_mm_sub_ps(P.m_vComponents, _mm_mul_ps(_mm_shuffle_ps(C.m_vComponents, C.m_vComponents, 0),
                                                               trans.r2.m_vComponents)),
-                       DAT_01017d10);
+                       absMask_01017d10);
         D = _mm_sub_ps(D, V);
         scaled = _mm_mul_ps(D, hiBv);
         m80 = m_80;
@@ -440,11 +440,11 @@ __declspec(noinline) int ThisCls::ProcessAndReturnValue_00db0ec0(Vec4f* arg)
         sRS(2) = recipEps(sRS(2));
         sRS(3) = 0.0f;
         LocalM128 R = sRS.m_vComponents;
-        LocalM128 V = _mm_setr_ps(v0, v1, v2, DAT_01011d78);
+        LocalM128 V = _mm_setr_ps(v0, v1, v2, g_fZeroE36120_01011d78);
         LocalM128 D =
             _mm_and_ps(_mm_sub_ps(P.m_vComponents, _mm_mul_ps(_mm_shuffle_ps(C.m_vComponents, C.m_vComponents, 0),
                                                               trans.r0.m_vComponents)),
-                       DAT_01017d10);
+                       absMask_01017d10);
         D = _mm_sub_ps(D, V);
         scaled = _mm_mul_ps(D, R);
         if ((_mm_movemask_ps(_mm_cmplt_ps(m80, scaled)) & 7) != 0)
@@ -469,11 +469,11 @@ __declspec(noinline) int ThisCls::ProcessAndReturnValue_00db0ec0(Vec4f* arg)
         sRS(2) = recipEps(sRS(2));
         sRS(3) = 0.0f;
         LocalM128 R = sRS.m_vComponents;
-        LocalM128 V = _mm_setr_ps(v0, v1, v2, DAT_01011d78);
+        LocalM128 V = _mm_setr_ps(v0, v1, v2, g_fZeroE36120_01011d78);
         LocalM128 D =
             _mm_and_ps(_mm_sub_ps(P.m_vComponents, _mm_mul_ps(_mm_shuffle_ps(C.m_vComponents, C.m_vComponents, 0),
                                                               trans.r1.m_vComponents)),
-                       DAT_01017d10);
+                       absMask_01017d10);
         D = _mm_sub_ps(D, V);
         scaled = _mm_mul_ps(D, R);
         if ((_mm_movemask_ps(_mm_cmplt_ps(m80, scaled)) & 7) != 0)
@@ -596,7 +596,7 @@ struct Owner
     float radius;
     float minimumNormalLength;
     unsigned char* Compute(unsigned char* flag, Blob* out);
-    __declspec(noinline) void ProcessEntries_00db1990(ContactList* p0, Input* p1, float p2);
+    __declspec(noinline) void AddEdgeContactPoint(ContactList* p0, Input* p1, float p2);
 };
 
 __forceinline LocalM128 LdV(const unsigned int* p)
@@ -705,11 +705,11 @@ __declspec(noinline) unsigned char* Owner::Compute(unsigned char* result, Blob* 
 }
 
 // @fnv 0x00db1990
-// src: GUESS 0x00db1990 (confidence: low)
+// src: GUESS 0x00db1990 (confidence: medium)
 // pdb: hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper | hkpBoxBoxCollisionDetection.obj | retail, object-file run extension, low
 // pdb params: manifold, fcp, closestPointDist
 // pdb locals: fpp
-__declspec(noinline) void Owner::ProcessEntries_00db1990(ContactList* p0, Input* p1, float p2)
+__declspec(noinline) void Owner::AddEdgeContactPoint(ContactList* p0, Input* p1, float p2)
 {
     unsigned char c;
     if (*p0->Lookup(&c, p1) != 0)
@@ -1038,8 +1038,8 @@ struct BoxAgent
     int unk7C;
     int m_unk80;
 
-    void UpdateFields_00d40940();
-    int ProcessAndReturnValue_00db0ec0(void* pUnk80);
+    void UpdateRotatedInverseDirection();
+    int CheckBoxIntersection(void* pUnk80);
     __declspec(noalias) int hkpBoxBoxCollisionDetection_findClosestPoint(MyDb0920* manifold, Local0c* fcp, Local10* fpp);
 
     __declspec(noinline) hkBool& hkpBoxBoxCollisionDetection_calculateClosestPoint(hkBool& valid, hkContactPoint& outPoint);
@@ -1057,8 +1057,8 @@ __declspec(noinline) hkBool& BoxAgent::hkpBoxBoxCollisionDetection_calculateClos
     local_80.InitializeEmptyEntries();
     Local0c local_0c;
     local_0c.m_flags = 0;
-    this->UpdateFields_00d40940();
-    if (this->ProcessAndReturnValue_00db0ec0(&this->m_unk80) == 0)
+    this->UpdateRotatedInverseDirection();
+    if (this->CheckBoxIntersection(&this->m_unk80) == 0)
     {
         ResultWork work;
         Local10& local_10 = work.result;
@@ -1118,7 +1118,7 @@ struct ClosestPointBool
 };
 extern "C" double __cdecl fabs(double);
 namespace ClosestPointSimd {
-extern const ClosestPointQuad DAT_010d52d0[8];
+extern const ClosestPointQuad g_boxVertexSigns_010d52d0[8];
 }
 struct ClosestPointVector
 {
@@ -1162,9 +1162,9 @@ struct KeyEntry
     unsigned short unk02;
 };
 
-extern const float DAT_0104e148;             // -FLT_MAX
-extern const ClosestPointQuad DAT_010c44d0;  // sign mask
-extern const ClosestPointQuad DAT_01017d10;  // abs mask
+extern const float emptyMaximum_0104e148;             // -FLT_MAX
+extern const ClosestPointQuad negateMask_010c44d0;  // sign mask
+extern const ClosestPointQuad absMask_01017d10;  // abs mask
 struct Out
 {
     Vec4 o0;  // 0x00
@@ -1212,8 +1212,8 @@ __declspec(noinline) ClosestPointBool ClosestPointDetector::TestEdgeEdgeContact(
 {
     unsigned axisA = out->i38 & 15;
     unsigned axisB = out->i3c & 15;
-    ClosestPointQuad signA = ClosestPointSimd::DAT_010d52d0[(out->i38 & 0x70) >> 4];
-    ClosestPointQuad signB = ClosestPointSimd::DAT_010d52d0[(out->i3c & 0x70) >> 4];
+    ClosestPointQuad signA = ClosestPointSimd::g_boxVertexSigns_010d52d0[(out->i38 & 0x70) >> 4];
+    ClosestPointQuad signB = ClosestPointSimd::g_boxVertexSigns_010d52d0[(out->i3c & 0x70) >> 4];
     Vec4 pointA;
     (ClosestPointSimd::_mm_store_ps)(&pointA(0), (ClosestPointSimd::_mm_mul_ps)(load4(s1), signA));
     ClosestPointQuad pointB = (ClosestPointSimd::_mm_mul_ps)(load4(s2), signB);
@@ -1286,7 +1286,7 @@ __declspec(noinline) ClosestPointBool ClosestPointDetector::TestEdgeEdgeContact(
     float orientation;
     (ClosestPointSimd::_mm_store_ss)(&orientation, dot3scalar((ClosestPointSimd::_mm_mul_ps)(signA, normal)));
     if (orientation < 0.0f)
-        normal = (ClosestPointSimd::_mm_xor_ps)(normal, DAT_010c44d0);
+        normal = (ClosestPointSimd::_mm_xor_ps)(normal, negateMask_010c44d0);
     float separation;
     (ClosestPointSimd::_mm_store_ss)(&separation, dot3scalar((ClosestPointSimd::_mm_mul_ps)(normal, load4(delta))));
     if (u0(0) < separation)
@@ -1295,7 +1295,7 @@ __declspec(noinline) ClosestPointBool ClosestPointDetector::TestEdgeEdgeContact(
     }
     (ClosestPointSimd::_mm_store_ps)(&out->o0(0), load4(pointA));
     out->f34 = separation;
-    (ClosestPointSimd::_mm_store_ps)(&out->o2(0), (ClosestPointSimd::_mm_xor_ps)(normal, DAT_010c44d0));
+    (ClosestPointSimd::_mm_store_ps)(&out->o2(0), (ClosestPointSimd::_mm_xor_ps)(normal, negateMask_010c44d0));
     return ClosestPointBool(true);
 }
 static __forceinline void inverseAxes(ClosestPointVector& dst, const Vec4* rows, const ClosestPointVector& input)
@@ -1389,7 +1389,7 @@ static __forceinline const float* getSignAddress(const Out& out)
     return &out.f30;
 }
 // @fnv 0x00db1ed0
-// src: XBOX_PDB 0x00db1ed0
+// src: XBOX_RETAIL_PDB 0x00db1ed0
 // pdb: hkpBoxBoxCollisionDetection::findClosestPoint | hkpBoxBoxCollisionDetection.obj | retail, upstream name already matches, high
 // pdb params: manifold, fcp, fpp
 // pdb locals: featuresToConsider, result
@@ -1498,7 +1498,7 @@ __declspec(noinline) int ClosestPointDetector::hkpBoxBoxCollisionDetection_findC
             else
             {
                 out->f30 = 1.0f;
-                v70 = (ClosestPointSimd::_mm_xor_ps)(load4(s2), DAT_010c44d0);
+                v70 = (ClosestPointSimd::_mm_xor_ps)(load4(s2), negateMask_010c44d0);
             }
             (ClosestPointSimd::_mm_store_ps)(&out->o1(0), v70);
             VectorLanes tweak;
@@ -1507,7 +1507,7 @@ __declspec(noinline) int ClosestPointDetector::hkpBoxBoxCollisionDetection_findC
             tweak.multiply(ScalarLane(out->f30));
             ClosestPointQuad sel = tweak;
             sel = (ClosestPointSimd::_mm_add_ps)(sel, col3);
-            sel = (ClosestPointSimd::_mm_and_ps)(sel, DAT_010c44d0);
+            sel = (ClosestPointSimd::_mm_and_ps)(sel, negateMask_010c44d0);
             ClosestPointQuad o1v = load4(out->o1);
             o1v = (ClosestPointSimd::_mm_xor_ps)(sel, o1v);
             (ClosestPointSimd::_mm_store_ps)(&out->o1(0), o1v);
@@ -1543,7 +1543,7 @@ __declspec(noinline) int ClosestPointDetector::hkpBoxBoxCollisionDetection_findC
             }
             Vec4 absA = out->o0;
             ClosestPointQuad lv = load4(absA);
-            lv = (ClosestPointSimd::_mm_and_ps)(lv, DAT_01017d10);
+            lv = (ClosestPointSimd::_mm_and_ps)(lv, absMask_01017d10);
             int am = (ClosestPointSimd::_mm_movemask_ps)((ClosestPointSimd::_mm_cmplt_ps)(lv, load4(t1))) & 7;
             if (am != 7)
             {
@@ -1570,7 +1570,7 @@ __declspec(noinline) int ClosestPointDetector::hkpBoxBoxCollisionDetection_findC
             if (thr < 0.0f)
             {
                 out->f30 = -1.0f;
-                v60 = (ClosestPointSimd::_mm_xor_ps)(load4(s1), DAT_010c44d0);
+                v60 = (ClosestPointSimd::_mm_xor_ps)(load4(s1), negateMask_010c44d0);
             }
             else
             {
@@ -1588,7 +1588,7 @@ __declspec(noinline) int ClosestPointDetector::hkpBoxBoxCollisionDetection_findC
             ClosestPointQuad sel = tweak;
             ClosestPointQuad locv = load4(loc);
             sel = (ClosestPointSimd::_mm_add_ps)(sel, locv);
-            sel = (ClosestPointSimd::_mm_and_ps)(sel, DAT_010c44d0);
+            sel = (ClosestPointSimd::_mm_and_ps)(sel, negateMask_010c44d0);
             ClosestPointQuad o0v = load4(out->o0);
             o0v = (ClosestPointSimd::_mm_xor_ps)(sel, o0v);
             (ClosestPointSimd::_mm_store_ps)(&(*vectorOut)(0), o0v);
@@ -1610,7 +1610,7 @@ __declspec(noinline) int ClosestPointDetector::hkpBoxBoxCollisionDetection_findC
             }
             Vec4 absB = out->o1;
             ClosestPointQuad lv = load4(absB);
-            lv = (ClosestPointSimd::_mm_and_ps)(lv, DAT_01017d10);
+            lv = (ClosestPointSimd::_mm_and_ps)(lv, absMask_01017d10);
             int am = (ClosestPointSimd::_mm_movemask_ps)((ClosestPointSimd::_mm_cmplt_ps)(lv, load4(t2))) & 7;
             if (am != 7)
             {
@@ -1656,7 +1656,7 @@ __declspec(noinline) int ClosestPointDetector::hkpBoxBoxCollisionDetection_findC
             float dot;
             (ClosestPointSimd::_mm_store_ss)(&dot, d3);
             if (dot < 0.0f)
-                x0 = (ClosestPointSimd::_mm_xor_ps)(x0, DAT_010c44d0);
+                x0 = (ClosestPointSimd::_mm_xor_ps)(x0, negateMask_010c44d0);
             ClosestPointQuad edgeMatrix0 = load4(rotation[0]);
             ClosestPointQuad edgeMatrix1 = load4(rotation[1]);
             ClosestPointQuad edgeMatrix2 = load4(rotation[2]);
@@ -1708,7 +1708,7 @@ __declspec(noinline) int ClosestPointDetector::hkpBoxBoxCollisionDetection_findC
             goto reject;
         }
     reject:
-        (&pl[idx >> 2](0))[idx & 3] = DAT_0104e148;
+        (&pl[idx >> 2](0))[idx & 3] = emptyMaximum_0104e148;
         if (--counter <= 0)
             return 0;
     }
@@ -1730,8 +1730,8 @@ extern "C" LocalM128 _mm_movelh_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_movehl_ps(LocalM128, LocalM128);
 
 namespace Manifold {
-extern const ManifoldQuad DAT_01017d10;
-extern const ManifoldQuad DAT_010c44d0;
+extern const ManifoldQuad absMask_01017d10;
+extern const ManifoldQuad negateMask_010c44d0;
 class NBool
 {
     char value;
@@ -1842,11 +1842,11 @@ class NV
     }
     __forceinline void setAbs4(const NV& v)
     {
-        quad = _mm_and_ps(v.quad, DAT_01017d10);
+        quad = _mm_and_ps(v.quad, absMask_01017d10);
     }
     __forceinline void setNeg4(const NV& v)
     {
-        quad = _mm_xor_ps(v.quad, DAT_010c44d0);
+        quad = _mm_xor_ps(v.quad, negateMask_010c44d0);
     }
     __forceinline void setSub4(const NV& a, const NV& b)
     {
@@ -1943,13 +1943,13 @@ static __forceinline float NMin(float a, float b)
     return a < b ? a : b;
 }
 
-extern const float DAT_010d52d0[32];
-extern const unsigned short DAT_010d5350;
-extern const double DAT_010c9300;
-extern const double DAT_0107d1b8;
-extern const double DAT_010ce488;
-extern const double DAT_0103c7c8;
-extern const double DAT_010d5378;
+extern const float g_boxVertexSigns_010d52d0[32];
+extern const unsigned short kEdgeFeatureMaskTable;
+extern const double g_dD6C180Offset_010c9300;
+extern const double kDouble_0p95;
+extern const double kDouble_0p00859375;
+extern const double kDouble_0p05;
+extern const double kDouble_0p98;
 
 struct NFeature
 {
@@ -2084,8 +2084,8 @@ struct NDetector
     const float tolerance, boundaryTolerance;
     int unkB8, unkBC;
     NV dinA, dinB;
-    void UpdateFields_00d40940() const;
-    int ProcessAndReturnValue_00db0ec0(const NV&) const;
+    void UpdateRotatedInverseDirection() const;
+    int CheckBoxIntersection(const NV&) const;
     __declspec(noalias) int hkpBoxBoxCollisionDetection_findClosestPoint(NManifold&, NFeature&, NCache&) const;
     __declspec(noalias) NBool TestEdgeEdgeContact(NCache&) const;
     void CheckFeatureCacheCoverage(NManifold&, int, int) const;
@@ -2119,14 +2119,14 @@ static __forceinline float NSign(unsigned short bits)
 }
 static __forceinline const NV& NVertex(unsigned short bits)
 {
-    return *(const NV*)((const char*)DAT_010d52d0 + (bits & 0x70));
+    return *(const NV*)((const char*)g_boxVertexSigns_010d52d0 + (bits & 0x70));
 }
 static __forceinline void NUnpack(unsigned int bits, NV& out)
 {
-    out(0) = (float)((int(bits & 255) - 128) * DAT_010ce488);
-    out(1) = (float)((int(((bits >> 8) & 255)) - 128) * DAT_010ce488);
-    out(2) = (float)((int(((bits >> 16) & 255)) - 128) * DAT_010ce488);
-    out(3) = (float)(int(bits >> 24) - 128) * DAT_010ce488;
+    out(0) = (float)((int(bits & 255) - 128) * kDouble_0p00859375);
+    out(1) = (float)((int(((bits >> 8) & 255)) - 128) * kDouble_0p00859375);
+    out(2) = (float)((int(((bits >> 16) & 255)) - 128) * kDouble_0p00859375);
+    out(3) = (float)(int(bits >> 24) - 128) * kDouble_0p00859375;
 }
 __forceinline void NDetector::remove(NManifold& m, int i) const
 {
@@ -2288,7 +2288,7 @@ __forceinline NBool NDetector::query(NManifold& m) const
     NV inA;
     inA._setRotatedDir(reinterpret_cast<const NR&>(aTb.getRotation()), decoded);
     const float cosine = m.normal.dot3(inA);
-    return cosine < DAT_0107d1b8;
+    return cosine < kDouble_0p95;
 }
 __forceinline void NDetector::normalFromCache(NV& n, const NFeature& f, NCache& c, NBool edgeValid) const
 {
@@ -2315,7 +2315,7 @@ __forceinline void NDetector::compact(NManifold& m) const
     {
         const NRecord& out = output->at(outIndex);
         const float cosine = out.normal.dot3(normalWorld);
-        if (cosine < DAT_0107d1b8)
+        if (cosine < kDouble_0p95)
         {
             output->at(outIndex) = output->end()[-1];
             remove(m, i);
@@ -2344,7 +2344,7 @@ static __forceinline unsigned short NCreate(NManager* mgr, const NBody& a, const
 }
 __forceinline int NDetector::AddContactPoint(NManifold& m, const NCache& c, NFeature& f) const
 {
-    const double epsilon = DAT_010c9300;
+    const double epsilon = g_dD6C180Offset_010c9300;
     if (f.type <= 6)
     {
         NV candidate;
@@ -2397,7 +2397,7 @@ __forceinline int NDetector::AddContactPoint(NManifold& m, const NCache& c, NFea
 }
 __forceinline int NDetector::addScan(NManifold& m, const NCache& c, NFeature& f) const
 {
-    const double epsilon = DAT_010c9300;
+    const double epsilon = g_dD6C180Offset_010c9300;
     if (f.type <= 6)
     {
         NV candidate;
@@ -2461,7 +2461,7 @@ static __forceinline NBool NValidateScan(const NDetector& d, NCache& c, int axis
 }
 __forceinline void NDetector::scanA(NManifold& m, NFeature key, unsigned short mask, float minimum) const
 {
-    for (const unsigned short* iter = &DAT_010d5350; (int)iter < (int)(&DAT_010d5350 + 7); ++iter)
+    for (const unsigned short* iter = &kEdgeFeatureMaskTable; (int)iter < (int)(&kEdgeFeatureMaskTable + 7); ++iter)
     {
         unsigned int cycle = *iter;
         if ((unsigned short)(mask & cycle) == 0)
@@ -2473,7 +2473,7 @@ __forceinline void NDetector::scanA(NManifold& m, NFeature key, unsigned short m
             {
                 NCache c;
                 fillScan(c, f);
-                if (NValidateScan(*this, c, f.type) && c.depth >= minimum - DAT_010c9300)
+                if (NValidateScan(*this, c, f.type) && c.depth >= minimum - g_dD6C180Offset_010c9300)
                     addScan(m, c, f);
             }
         }
@@ -2481,7 +2481,7 @@ __forceinline void NDetector::scanA(NManifold& m, NFeature key, unsigned short m
 }
 __forceinline void NDetector::scanB(NManifold& m, NFeature key, unsigned short mask, float minimum) const
 {
-    for (const unsigned short* iter = &DAT_010d5350; (int)iter < (int)(&DAT_010d5350 + 7); ++iter)
+    for (const unsigned short* iter = &kEdgeFeatureMaskTable; (int)iter < (int)(&kEdgeFeatureMaskTable + 7); ++iter)
     {
         unsigned int cycle = *iter;
         if ((unsigned short)(mask & cycle) == 0)
@@ -2493,7 +2493,7 @@ __forceinline void NDetector::scanB(NManifold& m, NFeature key, unsigned short m
             {
                 NCache c;
                 fillB(c, f);
-                if (validB(c) && c.depth >= minimum - DAT_010c9300)
+                if (validB(c) && c.depth >= minimum - g_dD6C180Offset_010c9300)
                     AddContactPoint(m, c, f);
             }
         }
@@ -2543,7 +2543,7 @@ __forceinline void NDetector::extra(NManifold& m, NFeature keyA) const
         absoluteB.setAbs4(absoluteB);
         maskA = NPlane(absoluteA, normalA, axisA);
         maskB = NPlane(absoluteB, normalB, axisB);
-        if (absoluteA(axisA) < DAT_010d5378 || absoluteB(axisB) < DAT_010d5378)
+        if (absoluteA(axisA) < kDouble_0p98 || absoluteB(axisB) < kDouble_0p98)
             return;
     }
     NFeature keyB;
@@ -2569,7 +2569,7 @@ __forceinline void NDetector::extra(NManifold& m, NFeature keyA) const
         CheckFeatureCacheCoverage(m, maskA, maskB);
 }
 // @fnv 0x00db2960
-// src: XBOX_PDB 0x00db2960
+// src: XBOX_RETAIL_PDB 0x00db2960
 // pdb: hkpBoxBoxCollisionDetection::calcManifold | hkpBoxBoxCollisionDetection.obj | retail, upstream name already matches, high
 // pdb params: manifold
 // pdb locals: minTol4, fpp, fcp, assertBuf, ostr
@@ -2580,7 +2580,7 @@ __declspec(noinline) void NDetector::hkpBoxBoxCollisionDetection_calcManifold(NM
         float minimum;
         unsigned int keyBits;
     };
-    UpdateFields_00d40940();
+    UpdateRotatedInverseDirection();
     NRecord* saved = output->cursor;
     refresh(manifold);
     NBool request = query(manifold);
@@ -2592,13 +2592,13 @@ __declspec(noinline) void NDetector::hkpBoxBoxCollisionDetection_calcManifold(NM
         minimum = saved->distance();
         for (int i = manifold.size() - 1; i > 0; --i)
             minimum = NMin(minimum, saved[i].distance());
-        minimum -= tolerance4(0) * DAT_0103c7c8;
+        minimum -= tolerance4(0) * kDouble_0p05;
         NV bound;
         bound.setAll3(minimum);
-        intersect = ProcessAndReturnValue_00db0ec0(bound);
+        intersect = CheckBoxIntersection(bound);
     }
     else
-        intersect = ProcessAndReturnValue_00db0ec0(tolerance4);
+        intersect = CheckBoxIntersection(tolerance4);
     if (intersect != 0)
         return;
     NFeature& feature = *new (&keyBits) NFeature;

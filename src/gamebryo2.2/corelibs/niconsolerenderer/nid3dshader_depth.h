@@ -74,8 +74,8 @@ class NiD3DTextureData
 };
 NiPixelFormat* CreatePixelFormat(unsigned int);
 char* GetHRESULTText(unsigned int);
-extern DepthDevice* DAT_0126f0d8;
-extern int DAT_011bf400;
-extern char DAT_010ef1f0;
+extern DepthDevice* g_pkE6EC20Device_0126f0d8;
+extern int g_iTextureDiscardMode;
+extern char str_NiDX9AdditionalDepthStencilBufferDat;
 
 #endif

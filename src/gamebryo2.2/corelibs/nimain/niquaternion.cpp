@@ -28,6 +28,7 @@ void NiQuaternion::MakeUnitLength()
 
 // Reads four 4-byte values (r, g, b, a) from the stream's binary reader, advancing the stream position by the bytes read.
 // @fnv 0x00a69800
+// src: XBOX_RETAIL_PDB 0x00a69800
 // pdb: NiColorA::LoadBinary | NiColor.obj | retail, upstream name already matches, high
 // pdb params: stream
 void NiColorA::LoadBinary(NiStream& stream)
@@ -56,6 +57,7 @@ void NiColorA::LoadBinary(NiStream& stream)
 
 // Spherical interpolation between quaternions a and b by t, using a cosine-based warp, then normalizes the result.
 // @fnv 0x00a6e330
+// src: XBOX_DEBUG_PDB 0x00a6e330
 // pdb: NiQuaternion::Slerp | NiQuaternion.obj | debug, upstream name already matches, high
 // pdb params: t, p, q
 // pdb locals: fTPrime, fCos
@@ -84,11 +86,12 @@ inline float QuaternionSqrt(float value)
     volatile float result = (float)sqrt(value);
     return result;
 }
-extern const unsigned int DAT_011a9e98[3];
+extern const unsigned int g_auiNextAxisTable[3];
 __forceinline NiQuaternion::NiQuaternion()
 {}
 // Builds the quaternion components from a rotation matrix, using the trace branch or the largest-diagonal branch.
 // @fnv 0x00a6df40
+// src: XBOX_RETAIL_PDB 0x00a6df40
 // pdb: NiQuaternion::FromRotation | NiQuaternion.obj | retail, call graph, high
 // pdb params: rot
 // pdb locals: fRoot, fTrace, j, k, quat, i
@@ -112,8 +115,8 @@ void NiQuaternion::FromRotationMatrix(const NiMatrix3& rot)
             uiAxis = 1;
         if (matrix[2][2] > matrix[uiAxis][uiAxis])
             uiAxis = 2;
-        unsigned int uiNextAxis = DAT_011a9e98[uiAxis];
-        unsigned int uiLastAxis = DAT_011a9e98[uiNextAxis];
+        unsigned int uiNextAxis = g_auiNextAxisTable[uiAxis];
+        unsigned int uiLastAxis = g_auiNextAxisTable[uiNextAxis];
         root = QuaternionSqrt(matrix[uiAxis][uiAxis] - matrix[uiNextAxis][uiNextAxis] -
                               matrix[uiLastAxis][uiLastAxis] + 1.0f);
         float* apComponents[3] = {&m_fX, &m_fY, &m_fZ};
@@ -125,22 +128,22 @@ void NiQuaternion::FromRotationMatrix(const NiMatrix3& rot)
     }
 }
 
-extern double DAT_0109c9d0;
-extern double DAT_0109c9d8;
+extern double kDouble_0p585492;
+extern double kDouble_0p822797;
 
 // @fnv 0x00a6dc30
 // src: GAMEBRYO_LIB 0x00a6dc30
 float NiQuaternion_CounterWarp(float t, float fCos)
 {
-    float fFactor = 1.0f - DAT_0109c9d8 * fCos;
+    float fFactor = 1.0f - kDouble_0p822797 * fCos;
     fFactor *= fFactor;
-    float fK = DAT_0109c9d0 * fFactor;
+    float fK = kDouble_0p585492 * fFactor;
     return t * (fK * t * (2.0f * t - 3.0) + 1.0f + fK);
 }
 
 // Interpolates p to q and a to b by t, then slerps between those two results by 2*t*(1-t) into self.
 // @fnv 0x00a6e430
-// src: COMMUNITY 0x00a6e430
+// src: XBOX_RETAIL_PDB 0x00a6e430
 // pdb: NiQuaternion::Squad | NiQuaternion.obj | retail, upstream name already matches, high
 // pdb params: t, p, a, b, q
 // pdb locals: q1, q2
@@ -154,21 +157,21 @@ void __fastcall NiQuaternion_Squad(NiQuaternion* self, int edx, float afTime, co
     self->Slerp(2.0f * afTime * (1.0f - afTime), q1, q2);
 }
 
-extern unsigned char DAT_011F3FE4;
+extern unsigned char g_kNiBSplineInterpolatorRTTI;
 
 // @fnv 0x00a4ffe0
 // src: COMMUNITY 0x00a4ffe0
 unsigned char* __cdecl NiBSplineTransformInterpolator_GetRTTI()
 {
-    return &DAT_011F3FE4;
+    return &g_kNiBSplineInterpolatorRTTI;
 }
 
-extern float DAT_011F3FEC;
-extern float DAT_011F3FF0;
+extern float ISQRT_FACTOR_011f3fec;
+extern float ISQRT_ADDITIVE_CONSTANT_011f3ff0;
 
 static inline float isqrt_approx_in_neighborhood(float s)
 {
-    return DAT_011F3FF0 + DAT_011F3FEC * (s - 0.9590659737586975);
+    return ISQRT_ADDITIVE_CONSTANT_011f3ff0 + ISQRT_FACTOR_011f3fec * (s - 0.9590659737586975);
 }
 
 // @fnv 0x00a4ff00
@@ -209,6 +212,7 @@ template <class T> inline void SerializeValue(NiStream& kStream, const T& value)
 }
 
 // @fnv 0x00a6e4a0
+// src: XBOX_RETAIL_PDB 0x00a6e4a0
 // pdb: NiQuaternion::SaveBinary | NiQuaternion.obj | retail, upstream name already matches, high
 // pdb params: stream
 void NiQuaternion::SaveBinary(NiStream* stream)
@@ -224,8 +228,8 @@ void NiQuaternion::SaveBinary(NiStream* stream)
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl acos(double);
 
-extern double DAT_0101a6b0;
-extern float DAT_0109c9c4;
+extern double b4225_kCompareConst;
+extern float g_fQuatPi_0109c9c4;
 static const float epsilon = 0.001f;
 
 // Computes the rotation angle from the quaternion's w component and normalizes the xyz vector into an axis, zeroing both when the vector length is below epsilon.
@@ -251,7 +255,7 @@ void NiQuaternion::GetAngleAxis(float* angle, NiPoint3* axisPoint)
 
     float w = m_fW;
     float fHalfAngle;
-    if (w > DAT_0101a6b0)
+    if (w > b4225_kCompareConst)
     {
         if (w < 1.0f)
         {
@@ -265,7 +269,7 @@ void NiQuaternion::GetAngleAxis(float* angle, NiPoint3* axisPoint)
     }
     else
     {
-        fHalfAngle = DAT_0109c9c4;
+        fHalfAngle = g_fQuatPi_0109c9c4;
     }
 
     *angle = fHalfAngle + fHalfAngle;
@@ -286,6 +290,7 @@ static const float g_fSnapEpsilonA6E = 1e-08f;
 
 // Sets each quaternion component to zero when its absolute value is at most g_fSnapEpsilonA6E but not already zero.
 // @fnv 0x00a6e0f0
+// src: XBOX_DEBUG_PDB 0x00a6e0f0
 // pdb: NiQuaternion::Snap | NiQuaternion.obj | debug, upstream name already matches, high
 // pdb locals: epsilon
 void NiQuaternion::Snap()
@@ -307,11 +312,11 @@ struct Quaternion
 };
 Quaternion* __cdecl NiQuaternion_Log(Quaternion* out, const Quaternion* in);
 void __cdecl NiQuaternion_Exp(Quaternion* out, const Quaternion* in);
-extern const double DAT_0109c9e0;
+extern const double kDouble_m0p25;
 
-// Combines two results from FUN_00a6dc90, scales their sum, passes it to FUN_00a88970, then multiplies by current.
+// Combines two results from Log, scales their sum, passes it to Exp, then multiplies by current.
 // @fnv 0x00a6dd50
-// src: COMMUNITY 0x00a6dd50
+// src: XBOX_RETAIL_PDB 0x00a6dd50
 // pdb: NiQuaternion::Intermediate | NiQuaternion.obj | retail, upstream name already matches, high
 // pdb params: q0, q1, q2
 // pdb locals: inv, exp
@@ -338,10 +343,10 @@ Quaternion* __cdecl NiQuaternion_Intermediate(Quaternion* output, const Quaterni
     inverse.z = pLogNext->z + pLogPrev->z;
 
     Quaternion qScaled;
-    qScaled.w = (float)(DAT_0109c9e0 * inverse.w);
-    qScaled.x = (float)(DAT_0109c9e0 * inverse.x);
-    qScaled.y = (float)(DAT_0109c9e0 * inverse.y);
-    qScaled.z = (float)(DAT_0109c9e0 * inverse.z);
+    qScaled.w = (float)(kDouble_m0p25 * inverse.w);
+    qScaled.x = (float)(kDouble_m0p25 * inverse.x);
+    qScaled.y = (float)(kDouble_m0p25 * inverse.y);
+    qScaled.z = (float)(kDouble_m0p25 * inverse.z);
 
     Quaternion qExponential;
     NiQuaternion_Exp(&qExponential, &qScaled);
@@ -379,7 +384,7 @@ inline float NiAbs(float fValue)
 
 // Sets vector x to zero and scales the other vector components and scalar part by a coefficient derived from arccosine of vector x.
 // @fnv 0x00a6dc90
-// src: GAMEBRYO_LIB 0x00a6dc90
+// src: XBOX_RETAIL_PDB 0x00a6dc90
 // pdb: NiQuaternion::Log | NiQuaternion.obj | retail, upstream name already matches, high
 // pdb params: q
 // pdb locals: angle, coeff, sn
@@ -404,6 +409,7 @@ NiQuaternion __cdecl NiQuaternion_Log(const NiQuaternion& q)
 
 // Computes a quaternion from three Euler angles (afXAngle, afYAngle, afZAngle) and stores the result in the vector and scalar parts.
 // @fnv 0x00a6e1f0
+// src: XBOX_DEBUG_PDB 0x00a6e1f0
 // pdb: NiQuaternion::FromEulerAnglesXYZ | NiQuaternion.obj | debug, object-file gap fill, medium
 // pdb params: afXAngle, afYAngle, afZAngle
 // pdb locals: sz, cz, cy, cycz, sysz, cx, sx, sy

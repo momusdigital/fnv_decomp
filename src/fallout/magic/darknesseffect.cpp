@@ -6,8 +6,9 @@
 // src/fallout/magic/darknesseffect.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/magic/darknesseffect.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Constructs a ValueModifierEffect subobject and sets its vtable pointer to DAT_01079d2c.
+// Constructs a ValueModifierEffect subobject and sets its vtable pointer to DarknessEffect_vtable.
 // @fnv 0x0080c460
+// src: XBOX_DEBUG_PDB 0x0080c460
 // pdb: DarknessEffect::DarknessEffect | DarknessEffect.obj | debug, upstream name already matches, high
 // pdb params: apCaster, apSpell, apEffect
 DarknessEffect::DarknessEffect(void* apCaster, void* apSpell, void* apEffect)
@@ -17,6 +18,7 @@ DarknessEffect::DarknessEffect(void* apCaster, void* apSpell, void* apEffect)
 
 void __cdecl BSShaderManager_RecursiveSetForcedDarkness(int, float);
 // @fnv 0x0080c850
+// src: XBOX_RETAIL_PDB 0x0080c850
 // pdb: DarknessEffect::Revert | DarknessEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 void DarknessEffect::Revert(Actor* apActor)
@@ -37,6 +39,7 @@ DarknessEffect* __cdecl DarknessEffect_Create(void* a, void* b, void* c)
 }
 
 // @fnv 0x0080c4c0
+// src: XBOX_RETAIL_PDB 0x0080c4c0
 // pdb: DarknessEffect::Copy | DarknessEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
 ActiveEffect* DarknessEffect::Copy()
@@ -46,10 +49,11 @@ ActiveEffect* DarknessEffect::Copy()
     return presult;
 }
 
-double _DAT_01012060;
+double _gModifierZero_01012060_2;
 double g_d100;
 
 // @fnv 0x0080c570
+// src: XBOX_RETAIL_PDB 0x0080c570
 // pdb: DarknessEffect::Start | DarknessEffect.obj | retail, upstream name already matches, high
 // pdb locals: ptargetActor, fnewDarkness
 void DarknessEffect::Start()
@@ -57,7 +61,7 @@ void DarknessEffect::Start()
     Actor* ptargetActor;
     float fnewDarkness;
 
-    ptargetActor = ActiveEffect::FUN_0059bb30() ? ActiveEffect::FUN_0059bb30()->GetOwnerActor() : 0;
+    ptargetActor = ActiveEffect::GetThreadID_0059bb30() ? ActiveEffect::GetThreadID_0059bb30()->GetOwnerActor() : 0;
 
     ValueModifierEffect::Start();
 
@@ -66,7 +70,7 @@ void DarknessEffect::Start()
         fnewDarkness = static_cast<float>(
             1.0 - ptargetActor->GetCurrentActorValue(eWhichActorValue) / g_d100);
 
-        if (fnewDarkness < _DAT_01012060)
+        if (fnewDarkness < _gModifierZero_01012060_2)
             fnewDarkness = 0.0f;
 
         if (fnewDarkness > 1.0)
@@ -77,20 +81,21 @@ void DarknessEffect::Start()
 }
 
 // @fnv 0x0080c650
+// src: XBOX_RETAIL_PDB 0x0080c650
 // pdb: DarknessEffect::Finish | DarknessEffect.obj | retail, upstream name already matches, high
 // pdb locals: ptargetActor, fnewDarkness
 void DarknessEffect::Finish()
 {
     ValueModifierEffect::ApplyEffect();
 
-    Actor* ptargetActor = ActiveEffect::FUN_0059bb30() ? ActiveEffect::FUN_0059bb30()->GetOwnerActor() : 0;
+    Actor* ptargetActor = ActiveEffect::GetThreadID_0059bb30() ? ActiveEffect::GetThreadID_0059bb30()->GetOwnerActor() : 0;
     float fnewDarkness;
 
     if (ptargetActor && ptargetActor->GetNiNode())
     {
         fnewDarkness = 1.0 - ptargetActor->GetCurrentActorValue(eWhichActorValue) / g_d100;
 
-        if (fnewDarkness < _DAT_01012060)
+        if (fnewDarkness < _gModifierZero_01012060_2)
             fnewDarkness = 0.0f;
         if (fnewDarkness > 1.0)
             fnewDarkness = 1.0f;
@@ -100,6 +105,7 @@ void DarknessEffect::Finish()
 }
 
 // @fnv 0x0080c7b0
+// src: XBOX_RETAIL_PDB 0x0080c7b0
 // pdb: DarknessEffect::FinishInitLoadGame | DarknessEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: fnewDarkness

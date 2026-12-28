@@ -8,7 +8,7 @@ class ExtraHealthPerc : public BSExtraData
 public:
     ExtraHealthPerc();
     bool Compare(BSExtraData* extra) override;
-    bool Compare_00431db0(BSExtraData* extra);
+    bool ExtraHealthPerc_Compare(BSExtraData* extra);
 
     float m_fHealthPercentage;
 };

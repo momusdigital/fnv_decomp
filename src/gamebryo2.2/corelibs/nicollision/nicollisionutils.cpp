@@ -21,6 +21,7 @@ inline NiPoint3 NiPoint3::Cross(const NiPoint3& pt) const
 }
 
 // @fnv 0x00eadb90
+// src: XBOX_RETAIL_PDB 0x00eadb90
 // pdb: NiCollisionUtils::IntersectTriangle | NiCollisionUtils.obj | retail, call graph, medium
 // pdb params: kOrigin, kDir, kV1, kV2, kV3, bCull, kIntersect, r, s, t
 // pdb locals: kEdge2, fTolerance, fDet, kPt, kEdge1, inv_det, q, kS

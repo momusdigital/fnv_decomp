@@ -46,6 +46,7 @@ extern TESTopic* g_loadingTopic;
 extern const char g_topicInfoLoadWarning[];
 
 // @fnv 0x0061dbd0
+// src: XBOX_RETAIL_PDB 0x0061dbd0
 // pdb: TESTopicInfo::Load | TESTopicInfo.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: chunkid, questID, formid, iscript, iPrevInfoID, topicID, topicInfoID, szBuf, skillID, iid, itemp
@@ -165,6 +166,7 @@ bool TESTopicInfo::LoadForm(TESFile* apFile)
 }
 
 // @fnv 0x0061ccd0
+// src: XBOX_RETAIL_PDB 0x0061ccd0
 // pdb: TESTopicInfo::TESTopicInfo | TESTopicInfo.obj | retail, upstream name already matches, high
 // pdb params: aeType
 TESTopicInfo::TESTopicInfo(DIALOGUE_TYPE aeType)
@@ -203,6 +205,7 @@ void TESTopicInfo::SetConversationData(TESTopicInfoData* apConversationData)
 
 // Clears m_Data and the topic-info fields, sets the form type, prompt, speaker, actor value, perk and difficulty level to defaults.
 // @fnv 0x0061cf40
+// src: XBOX_RETAIL_PDB 0x0061cf40
 // pdb: TESTopicInfo::InitializeData | TESTopicInfo.obj | retail, vtable slot, high
 void TESTopicInfo::InitializeComponent()
 {
@@ -241,6 +244,7 @@ void TESTopicInfo::ClearResponseList()
 }
 
 // @fnv 0x0061cff0
+// src: XBOX_RETAIL_PDB 0x0061cff0
 // pdb: TESTopicInfo::ClearData | TESTopicInfo.obj | retail, upstream name already matches, high
 // pdb locals: tempScript, ptopic
 void TESTopicInfo::ClearData()
@@ -267,6 +271,7 @@ void TESTopicInfo::ClearData()
 }
 
 // @fnv 0x0061d140
+// src: XBOX_DEBUG_PDB 0x0061d140
 // pdb: TESTopicInfo::RemoveInfoFromTopic | TESTopicInfo.obj | debug, object-file gap fill, medium
 // pdb params: apTopic
 // pdb locals: pQuestInfo, pInfoArray, bfound, isize, i
@@ -302,6 +307,7 @@ void TESTopicInfo::SetOwnerTopic(TESTopic* owner)
 }
 
 // @fnv 0x0061db30
+// src: XBOX_RETAIL_PDB 0x0061db30
 // pdb: TESTopicInfo::LoadGame | TESTopicInfo.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void TESTopicInfo::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -312,6 +318,7 @@ void TESTopicInfo::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x0061db80
+// src: XBOX_RETAIL_PDB 0x0061db80
 // pdb: TESTopicInfo::Revert | TESTopicInfo.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void TESTopicInfo::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -322,6 +329,7 @@ void TESTopicInfo::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x0061f150
+// src: XBOX_DEBUG_PDB 0x0061f150
 // pdb: TESTopicInfo::AddTopicList | TESTopicInfo.obj | debug, upstream name already matches, high
 void TESTopicInfo::AddTopicList()
 {
@@ -440,6 +448,7 @@ TESResponseList* TESTopicInfo::GetResponseList(TESResponseList* apList)
 }
 
 // @fnv 0x0061d290
+// src: XBOX_RETAIL_PDB 0x0061d290
 // pdb: TESTopicInfo::InitItem | TESTopicInfo.obj | retail, string-set bridge, high
 // pdb locals: itempInt, pList, presp, pLastList, pownerFile, pTopic, tempint, formstring, infotext, ptopic, pquest, tempID, passocform, pPerk, pSkillStat
 void TESTopicInfo::InitItem()
@@ -779,6 +788,7 @@ TESTopicInfoData::TESTopicInfoData()
 {}
 
 // @fnv 0x0061cfd0
+// src: XBOX_DEBUG_PDB 0x0061cfd0
 // pdb: TESTopicInfo::SetPrompt | TESTopicInfo.obj | debug, upstream name already matches, high
 // pdb params: apPrompt
 void TESTopicInfo::SetPrompt(char* apPrompt)
@@ -804,6 +814,7 @@ void TESTopicInfo::CloneResponseList(TESResponseList* list)
 }
 
 // @fnv 0x0061eb40
+// src: XBOX_DEBUG_PDB 0x0061eb40
 // pdb: TESResponse::SetResponseText | TESTopicInfo.obj | debug, upstream name already matches, high
 // pdb params: apResponseText
 void TESResponse::SetResponseText(const char* apResponseText)
@@ -877,6 +888,7 @@ TopicInfoData* TESTopicInfo::GetData()
 }
 
 // @fnv 0x0061dad0
+// src: XBOX_RETAIL_PDB 0x0061dad0
 // pdb: TESTopicInfo::LoadGame | TESTopicInfo.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void TESTopicInfo::LoadGameLegacy(unsigned int aiFlags, unsigned int aiCurrentFlags)
@@ -888,6 +900,7 @@ void TESTopicInfo::LoadGameLegacy(unsigned int aiFlags, unsigned int aiCurrentFl
 
 // Calls TESForm::Revert with the given buffer and, if the high bit of aiFlags is set, clears byte at offset 0x22.
 // @fnv 0x0061db00
+// src: XBOX_RETAIL_PDB 0x0061db00
 // pdb: TESTopicInfo::Revert | TESTopicInfo.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void TESTopicInfo::RevertLegacy(unsigned int aiFlags)
@@ -919,6 +932,7 @@ void TESResponseList::SetResponseList(TESResponse* head)
 }
 
 // @fnv 0x0061d6a0
+// src: XBOX_RETAIL_PDB 0x0061d6a0
 // pdb: TESTopicInfo::SetAltered | TESTopicInfo.obj | retail, upstream name already matches, high
 // pdb params: abVal
 // pdb locals: powner
@@ -933,10 +947,11 @@ void TESTopicInfo::SetAltered(bool abVal)
     TESForm::SetAltered(abVal);
 }
 
-extern "C" void* _data_011c16bc;
+extern "C" void* g_uiSharedDword;
 
 
 // @fnv 0x0061e0f0
+// src: XBOX_DEBUG_PDB 0x0061e0f0
 // pdb: TESTopicInfo::SetInfoConditions | TESTopicInfo.obj | debug, object-file gap fill, medium
 // pdb params: apCond
 // pdb locals: temp
@@ -982,6 +997,7 @@ void TESTopicInfo::SetRandom(bool abSet)
 
 
 // @fnv 0x0061f280
+// src: XBOX_DEBUG_PDB 0x0061f280
 // pdb: TESTopicInfo::ResetSaidOnceFlags | TESTopicInfo.obj | debug, upstream name already matches, high
 void TESTopicInfo::ResetSaidOnceFlags()
 {
@@ -989,11 +1005,11 @@ void TESTopicInfo::ResetSaidOnceFlags()
     MarkAsUnmodified(0x80000000);
 }
 
-struct GlobalObject2_0040c150
+struct SettingT_GameSettingCollection_GlobalObject2
 {
     int* Int();
 };
-extern GlobalObject2_0040c150 g_011d0dc8;
+extern SettingT_GameSettingCollection_GlobalObject2 iDialogueDummySpeakThisIntOrBelow;
 int __fastcall TESTopicInfo_GetDummyNodeState(const char*);
 
 
@@ -1014,7 +1030,7 @@ bool TESTopicInfo::IsInfoValidForDialogue(bool& rbDeferred, TESQuest* apQuest, T
         pActor = 0;
         if (apListener && ((TESForm*)apListener)->IsActor())
             pActor = (Actor*)apListener;
-        if (pActor && pActor->GetActorValue(static_cast<ActorValue::Index>(9)) <= *g_011d0dc8.Int())
+        if (pActor && pActor->GetActorValue(static_cast<ActorValue::Index>(9)) <= *iDialogueDummySpeakThisIntOrBelow.Int())
         {
             if (iType == 3)
                 return false;
@@ -1131,6 +1147,7 @@ struct TopicInfoGroupCheck
 };
 
 // @fnv 0x0061d820
+// src: XBOX_RETAIL_PDB 0x0061d820
 // pdb: TESTopicInfo::BelongsInGroup | TESTopicInfo.obj | retail, vtable slot, high
 // pdb params: apGroupFORM, abAllowParentGroups, abCurrentOnly
 // pdb locals: bretval, pparenttopic
@@ -1169,6 +1186,7 @@ bool TopicInfoGroupCheck::CheckGroupForm(FormRecordHeader* apGroupFORM, bool abA
 
 // Copies link-to, link-from and follow-up entries after clearing the destination lists.
 // @fnv 0x0061c210
+// src: XBOX_DEBUG_PDB 0x0061c210
 // pdb: TESConversationData::Copy | TESTopicInfo.obj | debug, call graph, medium
 // pdb params: apOwner, apDataToCopy
 // pdb locals: pTopicList, pTopicInfoList, pTopicInfo, pTopic
@@ -1207,7 +1225,7 @@ void TESTopicInfoData::Copy(TESTopicInfo* unused, TESTopicInfoData* source)
 
 struct DialogueFormType : TESForm
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct DialogueTopicCompare
 {
@@ -1235,13 +1253,14 @@ struct TopicInfoCompare : TESTopicInfo
     bool CompareTopicForm(TESForm*);
 };
 // @fnv 0x0061d710
+// src: XBOX_RETAIL_PDB 0x0061d710
 // pdb: TESTopicInfo::SavesBefore | TESTopicInfo.obj | retail, vtable slot, high
 // pdb params: apForm
 // pdb locals: bretval, pinfo, pothertopic, pourtopic
 bool TopicInfoCompare::CompareTopicForm(TESForm* apForm)
 {
     bool bResult = false;
-    switch (static_cast<DialogueFormType*>(apForm)->FUN_00401170())
+    switch (static_cast<DialogueFormType*>(apForm)->GetFormType_00401170())
     {
     case 0x46: {
         TESTopicInfo* pOtherInfo = dynamic_cast<TESTopicInfo*>(apForm);
@@ -1289,8 +1308,8 @@ struct TopicInfoGroupOutput
     unsigned int unk10;
 };
 
-extern TESTopicInfo* DAT_01187344;
-extern TESResponse* DAT_01187020;
+extern TESTopicInfo* g_pDefaultTopicInfoParent;
+extern TESResponse* kGroupFormType_01187020;
 int __cdecl FindTopicByInfo(void* object);
 
 struct TopicInfoGroupData
@@ -1299,6 +1318,7 @@ struct TopicInfoGroupData
 };
 
 // @fnv 0x0061d8c0
+// src: XBOX_RETAIL_PDB 0x0061d8c0
 // pdb: TESTopicInfo::CreateGroupData | TESTopicInfo.obj | retail, vtable slot, high
 // pdb params: apOutGroupFORM, apParentGroup
 // pdb locals: pparenttopic
@@ -1314,12 +1334,12 @@ void TopicInfoGroupData::GetResponseForTopicInfo(TopicInfoGroupOutput* apOutGrou
             switch (apParentGroup->unk0C)
             {
             case 0:
-                if (apParentGroup->unk08 == DAT_01187344)
+                if (apParentGroup->unk08 == g_pDefaultTopicInfoParent)
                 {
                     iVar1 = FindTopicByInfo(this);
                     if (iVar1 != 0)
                     {
-                        apOutGroupFORM->pResponse = DAT_01187020;
+                        apOutGroupFORM->pResponse = kGroupFormType_01187020;
                         apOutGroupFORM->unk0C = 7;
                         apOutGroupFORM->formID = ((TESForm*)iVar1)->GetFormID();
                         apOutGroupFORM->unk04 = 0;
@@ -1346,6 +1366,7 @@ struct TopicInfoDebug : TESTopicInfo
 
 // Builds topic, quest and response text fragments and prints the form type, editor ID, form ID and those fragments via DebugTextPrintf.
 // @fnv 0x0061d950
+// src: XBOX_RETAIL_PDB 0x0061d950
 // pdb: TESTopicInfo::GetFormDetailedString | TESTopicInfo.obj | retail, unique string literal, high
 // pdb params: aString
 // pdb locals: pqueststring, ptopicstring, ptextstring, ptopic, presponse, pquest
@@ -1387,6 +1408,7 @@ struct TopicInfoDifficulty : TESTopicInfo
 };
 // Copies topic info data from another TESTopicInfo: add-topic list, responses, prompt, perk/actor value, difficulty, speaker, result scripts and quest.
 // @fnv 0x0061e330
+// src: XBOX_RETAIL_PDB 0x0061e330
 // pdb: TESTopicInfo::Copy | TESTopicInfo.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pTopicList, pTopic, pInfoToCopy, presponse, pNewResponse
@@ -1456,6 +1478,7 @@ struct FileOps : TESFile
 
 // Returns one of two cached result Script objects for this topic info, resetting and reloading them from the file's SC* chunks when the cache misses.
 // @fnv 0x0061eb60
+// src: XBOX_RETAIL_PDB 0x0061eb60
 // pdb: TESTopicInfo::GetResultScript | TESTopicInfo.obj | retail, upstream name already matches, high
 // pdb params: aeScript
 // pdb locals: chunkid, scriptName, iloadscript, tempScript, pFile, iscript, formid, pMessage, tmpdata, n, pNewItem, tempID
@@ -1547,28 +1570,29 @@ Script* TESTopicInfo::GetResultScript(unsigned int aeScript)
     return &g_resultScripts[h];
 }
 
-extern GlobalObject2_0040c150 g_011cc06c;
-extern GlobalObject2_0040c150 g_011cc03c;
-extern GlobalObject2_0040c150 g_011cc058;
-extern GlobalObject2_0040c150 g_011cc024;
-extern GlobalObject2_0040c150 g_011cbf54;
+extern SettingT_GameSettingCollection_GlobalObject2 iSpeechChallengeDifficultyVeryEasy;
+extern SettingT_GameSettingCollection_GlobalObject2 iSpeechChallengeDifficultyEasy;
+extern SettingT_GameSettingCollection_GlobalObject2 iSpeechChallengeDifficultyAverage;
+extern SettingT_GameSettingCollection_GlobalObject2 iSpeechChallengeDifficultyHard;
+extern SettingT_GameSettingCollection_GlobalObject2 iSpeechChallengeDifficultyVeryHard;
 
 // @fnv 0x0061f2b0
+// src: XBOX_DEBUG_PDB 0x0061f2b0
 // pdb: TESTopicInfo::GetDifficulty | TESTopicInfo.obj | debug, call graph (shared callers), high
 int TESTopicInfo::GetDifficultyLevel()
 {
     switch (eDifficulty)
     {
     case 1:
-        return *g_011cc06c.Int();
+        return *iSpeechChallengeDifficultyVeryEasy.Int();
     case 2:
-        return *g_011cc03c.Int();
+        return *iSpeechChallengeDifficultyEasy.Int();
     case 3:
-        return *g_011cc058.Int();
+        return *iSpeechChallengeDifficultyAverage.Int();
     case 4:
-        return *g_011cc024.Int();
+        return *iSpeechChallengeDifficultyHard.Int();
     case 5:
-        return *g_011cbf54.Int();
+        return *iSpeechChallengeDifficultyVeryHard.Int();
     }
     return -1;
 }
@@ -1588,6 +1612,7 @@ struct TopicGroupCheck : TESTopic
     bool IsFormInGroup(TopicGroupRecord* arg);
 };
 // @fnv 0x00619510
+// src: XBOX_RETAIL_PDB 0x00619510
 // pdb: TESTopicInfo::SavesBefore | TESTopicInfo.obj | retail, vtable slot, medium
 // pdb note: debug build links it to TESTopic::SavesBefore
 // pdb params: apForm

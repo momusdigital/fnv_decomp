@@ -10,6 +10,7 @@ extern "C" void __cdecl _Deallocate(void*);
 
 // Calls InitPtr, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006241e0
+// src: EXE 0x006241e0
 // pdb: hkpIslandActivationListener::`scalar deleting destructor' | FOIslandActivationListener.obj | retail, vtable slot, high
 void* hkpIslandActivationListener::vf00(unsigned int flags)
 {
@@ -19,21 +20,21 @@ void* hkpIslandActivationListener::vf00(unsigned int flags)
     return this;
 }
 
-extern int DAT_0104de10;
+extern int MyBase4_vtable;
 
 // @fnv 0x00624210
 void hkpIslandActivationListener::InitPtr()
 {
-    *reinterpret_cast<int**>(this) = &DAT_0104de10;
+    *reinterpret_cast<int**>(this) = &MyBase4_vtable;
 }
 
-extern int DAT_011f942c;
+extern int g_iMotionBlurredObjectCount;
 
 // @fnv 0x00624bd0
 // src: COMMUNITY 0x00624bd0
 void BSShaderManager_ResetMotionBluredObject()
 {
-    DAT_011f942c = 0;
+    g_iMotionBlurredObjectCount = 0;
 }
 
 struct hkVector4;
@@ -41,28 +42,28 @@ struct NiTransform;
 struct TopicH
 {
     NiPoint3* GetAddTopicList();
-    NiPoint3& _ref_006815c0();
+    NiPoint3& GetItem_ref_006815c0();
 };
-void HK2NI_00624b10(NiTransform*, NiPoint3*);
+void GethkTransform(NiTransform*, NiPoint3*);
 NiPoint3& SetNiPoint3FromHkVector4(NiPoint3&, const hkVector4&);
 
 // @fnv 0x00624ad0
-// src: COMMUNITY 0x00624ad0
+// src: XBOX_RETAIL_PDB 0x00624ad0
 // pdb: HK2NI | FOIslandActivationListener.obj | retail, call graph, high
 // pdb params: arNiTran, arhkTran
 NiTransform* HK2NI_00624ad0(NiTransform* arNiTran, TopicH* arhkTran)
 {
-    HK2NI_00624b10(arNiTran, &arhkTran->_ref_006815c0());
+    GethkTransform(arNiTran, &arhkTran->GetItem_ref_006815c0());
     SetNiPoint3FromHkVector4(*(NiPoint3*)((char*)arNiTran + 0x24), *(const hkVector4*)arhkTran->GetAddTopicList());
     return arNiTran;
 }
 
-// FUN_006228e0 is an NiTArray<T>::SetAtGrow of an unknown element type: this local view holds its SetSize call
-struct FUN_006228e0_ArrayView
+// NiTObjectArray_NiPointer_bhkRigidBody_SetAtGrow is an NiTArray<T>::SetAtGrow of an unknown element type: this local view holds its SetSize call
+struct NiTArray_NiPointer_BSTempEffect_NiTNewInterface_NiPointer_BSTempEffect_ArrayView
 {
     void SetSize(unsigned int);
 };
-struct FUN_006228e0_shell
+struct NiTObjectArray_NiPointer_bhkRigidBody_SetAtGrow_Class
 {
     unsigned int SetAt(unsigned int, void*);
     unsigned short m_iElementCount;
@@ -71,26 +72,27 @@ struct FUN_006228e0_shell
 };
 // @fnv 0x006228e0
 // src: COMMUNITY 0x006228e0
-unsigned int FUN_006228e0_shell::NiTObjectArray_NiPointer_bhkRigidBody_SetAtGrow(unsigned int n, void* p)
+unsigned int NiTObjectArray_NiPointer_bhkRigidBody_SetAtGrow_Class::NiTObjectArray_NiPointer_bhkRigidBody_SetAtGrow(unsigned int n, void* p)
 {
     if (n >= *(unsigned short*)((char*)this + 8))
-        ((FUN_006228e0_ArrayView*)this)->SetSize(*(unsigned short*)((char*)this + 0xe) + n);
+        ((NiTArray_NiPointer_BSTempEffect_NiTNewInterface_NiPointer_BSTempEffect_ArrayView*)this)->SetSize(*(unsigned short*)((char*)this + 0xe) + n);
     SetAt(n, p);
     return n;
 }
 
 extern "C" void __cdecl _Deallocate(void*);
-struct FUN_00624190_shell
+struct hkpIslandActivationListener_View
 {
-    void FUN_00624230();
-    void* FUN_00624190(unsigned int flags);
+    void FOIslandActivationListener();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00624230, then deallocates this when flags has bit 0 set, and returns this.
+// Calls FOIslandActivationListener, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00624190
+// src: EXE 0x00624190
 // pdb: FOIslandActivationListener::`scalar deleting destructor' | FOIslandActivationListener.obj | retail, vtable slot, high
-void* FUN_00624190_shell::FUN_00624190(unsigned int flags)
+void* hkpIslandActivationListener_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00624230();
+    FOIslandActivationListener();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -99,22 +101,22 @@ void* FUN_00624190_shell::FUN_00624190(unsigned int flags)
 // @fnv 0x006241c0
 hkpIslandActivationListener* __fastcall InitializeIslandActivationListener(hkpIslandActivationListener* listener)
 {
-    *reinterpret_cast<int**>(listener) = &DAT_0104de10;
+    *reinterpret_cast<int**>(listener) = &MyBase4_vtable;
     return listener;
 }
 
 extern "C" int __cdecl bhkUtilFunctions_GetNiAVObject(int);
-struct FUN_00807730_shell
+struct bhkCharacterListenerSpell
 {
     TESObjectREFR* bhkCharacterListenerSpell_GetObjectREFR(void* apCollidable);
 };
-// Calls FUN_00c7fa90 on p; if it returns non-zero, resolves that value to a TESObjectREFR and returns it, otherwise returns null.
+// Calls GetNiAVObject on p; if it returns non-zero, resolves that value to a TESObjectREFR and returns it, otherwise returns null.
 // @fnv 0x00807730
-// src: XBOX_PDB 0x00807730
+// src: XBOX_DEBUG_PDB 0x00807730
 // pdb: bhkCharacterListenerSpell::GetObjectREFR | bhkCharacterListenerSpell.obj | debug, upstream name already matches, high
 // pdb params: apCollidable
 // pdb locals: pav, pref
-TESObjectREFR* FUN_00807730_shell::bhkCharacterListenerSpell_GetObjectREFR(void* apCollidable)
+TESObjectREFR* bhkCharacterListenerSpell::bhkCharacterListenerSpell_GetObjectREFR(void* apCollidable)
 {
     TESObjectREFR* result = 0;
     int blood = bhkUtilFunctions_GetNiAVObject((int)apCollidable);
@@ -123,31 +125,31 @@ TESObjectREFR* FUN_00807730_shell::bhkCharacterListenerSpell_GetObjectREFR(void*
     return result;
 }
 
-extern int DAT_011f942c;
+extern int g_iMotionBlurredObjectCount;
 
 // @fnv 0x00624560
 // src: COMMUNITY 0x00624560
 void __cdecl BSShaderManager_AddMotionBluredObject()
 {
-    DAT_011f942c = DAT_011f942c + 1;
+    g_iMotionBlurredObjectCount = g_iMotionBlurredObjectCount + 1;
 }
 
-struct FUN_00573eb0_Class
+struct bhkNiCollisionObject_View
 {
     int NiPathInterpolator_GetBit(int);
     int bhkNiCollisionObject_GSetLocal();
 };
 
 // src: XBOX_PDB 0x0047b4d0
-int FUN_00573eb0_Class::NiPathInterpolator_GetBit(int)
+int bhkNiCollisionObject_View::NiPathInterpolator_GetBit(int)
 {
     return NiPathInterpolator_GetBit(8);
 }
 
 // @fnv 0x00624bb0
-// src: COMMUNITY 0x00624bb0
+// src: XBOX_DEBUG_PDB 0x00624bb0
 // pdb: bhkNiCollisionObject::QSetLocal | FOIslandActivationListener.obj | debug, call graph, medium
-int FUN_00573eb0_Class::bhkNiCollisionObject_GSetLocal()
+int bhkNiCollisionObject_View::bhkNiCollisionObject_GSetLocal()
 {
     return NiPathInterpolator_GetBit(8);
 }
@@ -160,28 +162,29 @@ unsigned int GetBSXFlags(unsigned int a, unsigned int uiFlags)
     return p ? p->GetFlags(uiFlags) : 0;
 }
 
-struct FUN_00c91840_shell
+struct RemovePointer_Class
 {
     void RemovePointer(void*);
 };
-struct FUN_00c917a0_shell
+struct hkpWorld
 {
     void hkpWorld_removeEntityListener(void*);
 };
-struct FUN_006242f0_shell
+struct RemoveFromWorld_Class
 {
     void NotifyListener(void*);
 };
-// If listener is non-null, calls its RemovePointer with this and its FUN_00c917a0 with this+4.
+// If listener is non-null, calls its RemovePointer with this and its removeEntityListener with this+4.
 // @fnv 0x006242f0
+// src: XBOX_RETAIL_PDB 0x006242f0
 // pdb: FOIslandActivationListener::RemoveFromWorld | FOIslandActivationListener.obj | retail, call graph (shared callers), high
 // pdb params: apWorld
-void FUN_006242f0_shell::NotifyListener(void* apWorld)
+void RemoveFromWorld_Class::NotifyListener(void* apWorld)
 {
     if (apWorld)
     {
-        ((FUN_00c91840_shell*)apWorld)->RemovePointer(this);
-        ((FUN_00c917a0_shell*)apWorld)->hkpWorld_removeEntityListener(this ? (char*)this + 4 : 0);
+        ((RemovePointer_Class*)apWorld)->RemovePointer(this);
+        ((hkpWorld*)apWorld)->hkpWorld_removeEntityListener(this ? (char*)this + 4 : 0);
     }
 }
 
@@ -197,41 +200,42 @@ struct MemberDtor_b4091
     ~MemberDtor_b4091();
 };
 
-struct FUN_00624230 : BaseDtor_b4091, MemberDtor_b4091
+struct FOIslandActivationListener : BaseDtor_b4091, MemberDtor_b4091
 {
     virtual void unk08();
-    ~FUN_00624230();
+    ~FOIslandActivationListener();
 };
 
 // @fnv 0x00624230
+// src: GUESS 0x00624230 (confidence: medium)
 // pdb: FOIslandActivationListener::~FOIslandActivationListener | FOIslandActivationListener.obj | debug, object-file run extension, low
-FUN_00624230::~FUN_00624230()
+FOIslandActivationListener::~FOIslandActivationListener()
 {}
 
-NiPoint3& SetNiPoint3FromHkVector4_004a3970(NiPoint3& arNiP, const hkVector4& arhkV);
+NiPoint3& HK2NINS(NiPoint3& arNiP, const hkVector4& arhkV);
 
-struct FUN_004b4cf0_shell
+struct GetPlaneS_Class
 {
-    hkVector4* FUN_004b4cf0(unsigned int i);
+    hkVector4* GetPlaneS(unsigned int i);
 };
 
-struct FUN_004769c0_shell
+struct NiMatrix3_View
 {
-    void FUN_004769c0(unsigned int i, float* p);
+    void SetCol(unsigned int i, float* p);
 };
 
 // @fnv 0x00624b10
-// src: COMMUNITY 0x00624b10
+// src: XBOX_DEBUG_PDB 0x00624b10
 // pdb: bhkTransformShape::GethkTransform | bhkTransformShape.obj | debug, call graph, medium
 // pdb locals: ps
-FUN_004769c0_shell* HK2NI_00624b10(FUN_004769c0_shell* dest, FUN_004b4cf0_shell* src)
+NiMatrix3_View* GethkTransform(NiMatrix3_View* dest, GetPlaneS_Class* src)
 {
     NiPoint3 vec;
 
     for (unsigned int i = 0; i < 3; i++)
     {
-        SetNiPoint3FromHkVector4_004a3970(vec, *src->FUN_004b4cf0(i));
-        dest->FUN_004769c0(i, (float*)&vec);
+        HK2NINS(vec, *src->GetPlaneS(i));
+        dest->SetCol(i, (float*)&vec);
     }
 
     return dest;
@@ -250,15 +254,16 @@ struct ActivationListener
     void hkpWorld_addIslandActivationListener(void* worldListener);
     void hkpWorld_addEntityListener(ActivationBaseB* worldListener);
 };
-struct FUN_006242a0_cls : ActivationBaseA, ActivationBaseB
+struct FOIslandActivationListener_View : ActivationBaseA, ActivationBaseB
 {
     void NotifyActivation(ActivationListener* apWorld);
 };
-// If listener is non-null, calls its FUN_00c938a0 with this and its FUN_00c93820 with this cast to ActivationBaseB.
+// If listener is non-null, calls its addIslandActivationListener with this and its addEntityListener with this cast to ActivationBaseB.
 // @fnv 0x006242a0
+// src: XBOX_RETAIL_PDB 0x006242a0
 // pdb: FOIslandActivationListener::AddToWorld | FOIslandActivationListener.obj | retail, object-file run extension, high
 // pdb params: apWorld
-void FUN_006242a0_cls::NotifyActivation(ActivationListener* apWorld)
+void FOIslandActivationListener_View::NotifyActivation(ActivationListener* apWorld)
 {
     if (apWorld)
     {
@@ -267,11 +272,11 @@ void FUN_006242a0_cls::NotifyActivation(ActivationListener* apWorld)
     }
 }
 
-struct FUN_005609f0_shell
+struct IsHit_Class
 {
     char m_val;
-    FUN_005609f0_shell(const FUN_005609f0_shell&);
-    bool FUN_005609f0();
+    IsHit_Class(const IsHit_Class&);
+    bool IsHit();
 };
 
 struct Type8
@@ -281,7 +286,7 @@ struct Type8
 
 struct ArgType
 {
-    FUN_005609f0_shell isActive_00c9bff0();
+    IsHit_Class bhkRigidBody_IsActive();
     Type8* TESDataHandler_GetWorldSpaceList();
 };
 
@@ -293,14 +298,14 @@ struct CF845
 };
 
 class NiRTTI;
-extern NiRTTI DAT_012681c0;
+extern NiRTTI g_kPSRTTI_RigidBody_012681c0;
 
 struct Type2;
 struct Type5;
 
 struct Type4
 {
-    Type5* FUN_005497a0();
+    Type5* TESObjectCELL_DynamicNode();
 };
 
 struct Type3
@@ -423,7 +428,7 @@ struct Type3
     virtual void v73();
     virtual void* vfunc_1d0(int);
 
-    Type4* FUN_008d6f30();
+    Type4* GetParentCell_008d6f30_2();
 };
 
 struct Type5
@@ -550,26 +555,27 @@ struct Type7
 
 struct Type1
 {
-    Type2* FUN_0044ddc0();
+    Type2* GetFlags_0044ddc0_2();
 };
 
-Type1* __cdecl FUN_004b5a50(void*);
+Type1* __cdecl Getbhk(void*);
 Type3* __cdecl TESObjectREFR_FindReferenceFor3D(Type2*);
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
 void __cdecl TESObjectCELL_QueueAttachChild(Type3*, Type5*);
 void* __cdecl bhkEntity_Getbhk(void*);
 bool __cdecl NiObject_IsKindOf(const NiRTTI*, void*);
 
-struct FUN_00624340_shell
+struct entityAddedCallback_Class
 {
     void ProcessArgType(ArgType* apEntity);
 };
 
 // @fnv 0x00624340
+// src: XBOX_RETAIL_PDB 0x00624340
 // pdb: FOIslandActivationListener::entityAddedCallback | FOIslandActivationListener.obj | retail, vtable slot, high
 // pdb params: apEntity
 // pdb locals: pniColObject, pavObject, pobjectRef, pdynamicnode, pcell, pbhkentity, pbody
-void FUN_00624340_shell::ProcessArgType(ArgType* apEntity)
+void entityAddedCallback_Class::ProcessArgType(ArgType* apEntity)
 {
     if (apEntity)
     {
@@ -584,15 +590,15 @@ void FUN_00624340_shell::ProcessArgType(ArgType* apEntity)
         void* varVal;
         Type7* var3;
 
-        if (apEntity->isActive_00c9bff0().FUN_005609f0())
+        if (apEntity->bhkRigidBody_IsActive().IsHit())
         {
-            varC6 = FUN_004b5a50(apEntity);
-            _var8 = varC6 ? varC6->FUN_0044ddc0() : 0;
+            varC6 = Getbhk(apEntity);
+            _var8 = varC6 ? varC6->GetFlags_0044ddc0_2() : 0;
             kVar4 = _var8 ? TESObjectREFR_FindReferenceFor3D(_var8) : 0;
             if (kVar4 && !kVar4->vfunc_100())
             {
-                varX = kVar4->FUN_008d6f30();
-                var5 = varX ? varX->FUN_005497a0() : 0;
+                varX = kVar4->GetParentCell_008d6f30_2();
+                var5 = varX ? varX->TESObjectCELL_DynamicNode() : 0;
                 if (var5)
                 {
                     if (AILinearTaskThreadManager_ShouldQueue3DTask())
@@ -614,13 +620,13 @@ void FUN_00624340_shell::ProcessArgType(ArgType* apEntity)
         {
             if (CF845(apEntity->TESDataHandler_GetWorldSpaceList()->hkpCollidable_getCollisionFilterInfo()).CFilter_GetLayer() == 0x14)
             {
-                var2 = FUN_004b5a50(apEntity);
-                var1C8 = var2 ? var2->FUN_0044ddc0() : 0;
+                var2 = Getbhk(apEntity);
+                var1C8 = var2 ? var2->GetFlags_0044ddc0_2() : 0;
                 var18 = var1C8 ? TESObjectREFR_FindReferenceFor3D(var1C8) : 0;
                 if (var18 && !var18->vfunc_100())
                 {
                     varVal = bhkEntity_Getbhk(apEntity);
-                    if (varVal && NiObject_IsKindOf(&DAT_012681c0, varVal))
+                    if (varVal && NiObject_IsKindOf(&g_kPSRTTI_RigidBody_012681c0, varVal))
                     {
                         var3 = (Type7*)varVal;
                         var3->vfunc_e4(4);
@@ -631,48 +637,48 @@ void FUN_00624340_shell::ProcessArgType(ArgType* apEntity)
     }
 }
 
-namespace fnv_00624580 {
+namespace fnv_islandActivatedCallback {
 struct SceneList
 {
     SceneList* GetExtraPartList();
-    int FUN_00726070();
+    int BSstrcat_00726070();
     void** NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(int offset);
 };
 struct Geometry
 {
-    Geometry* FUN_0044ddc0();
-    Geometry* FUN_005497a0();
+    Geometry* GetFlags_0044ddc0_2();
+    Geometry* TESObjectCELL_DynamicNode();
 };
 struct SceneObject
 {
-    Geometry* FUN_008d6f30();
+    Geometry* GetParentCell_008d6f30_2();
 };
-Geometry* __cdecl FUN_004b5a50(void* object);
+Geometry* __cdecl Getbhk(void* object);
 SceneObject* __cdecl TESObjectREFR_FindReferenceFor3D(Geometry* object);
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
 void __cdecl TESObjectCELL_QueueAttachChild(SceneObject* object, Geometry* geometry);
 void __cdecl BSShaderManager_AddMotionBluredObject();
-struct FUN_00624580_Class
+struct islandActivatedCallback_Class
 {
     void __thiscall FOIslandActivationListener_islandActivatedCallback(SceneList* apIsland);
 };
 // @fnv 0x00624580
-// src: COMMUNITY 0x00624580
+// src: XBOX_RETAIL_PDB 0x00624580
 // pdb: FOIslandActivationListener::islandActivatedCallback | FOIslandActivationListener.obj | retail, upstream name already matches, high
 // pdb params: apIsland
 // pdb locals: iarraySize, pentity, pentityArray, ientityIdx, pniColObject, pavObject, pobjectRef, pdynamicnode, pcell
-void FUN_00624580_Class::FOIslandActivationListener_islandActivatedCallback(SceneList* apIsland)
+void islandActivatedCallback_Class::FOIslandActivationListener_islandActivatedCallback(SceneList* apIsland)
 {
     if (!apIsland)
         return;
     SceneList* count = apIsland->GetExtraPartList();
-    int iItemCount = count->FUN_00726070();
+    int iItemCount = count->BSstrcat_00726070();
     void* pEntry;
     for (int sceneObject = 0; sceneObject < iItemCount; ++sceneObject)
     {
         pEntry = *count->NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(sceneObject);
-        Geometry* handle = FUN_004b5a50(pEntry);
-        Geometry* geometry = handle ? handle->FUN_0044ddc0() : 0;
+        Geometry* handle = Getbhk(pEntry);
+        Geometry* geometry = handle ? handle->GetFlags_0044ddc0_2() : 0;
         SceneObject* parent = geometry ? TESObjectREFR_FindReferenceFor3D(geometry) : 0;
         if (parent)
         {
@@ -683,8 +689,8 @@ void FUN_00624580_Class::FOIslandActivationListener_islandActivatedCallback(Scen
             {
                 reinterpret_cast<Dispatch>((*reinterpret_cast<void***>(parent))[18])(parent, 4);
                 Geometry* target;
-                Geometry* owner = parent->FUN_008d6f30();
-                target = owner ? owner->FUN_005497a0() : 0;
+                Geometry* owner = parent->GetParentCell_008d6f30_2();
+                target = owner ? owner->TESObjectCELL_DynamicNode() : 0;
                 if (target)
                 {
                     if (AILinearTaskThreadManager_ShouldQueue3DTask())
@@ -700,4 +706,4 @@ void FUN_00624580_Class::FOIslandActivationListener_islandActivatedCallback(Scen
         }
     }
 }
-}  // namespace fnv_00624580
+}  // namespace fnv_islandActivatedCallback

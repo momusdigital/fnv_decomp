@@ -30,14 +30,14 @@ extern "C" LocalM128 _mm_rcp_ps(LocalM128 a);
 #include "../../../../../include/hkpShape.h"
 
 // @fnv 0x00c9e3f0
-// src: HAVOK_SRC 0x00c9e3f0
+// src: XBOX_RETAIL_PDB 0x00c9e3f0
 int __stdcall hkpConvexTransformShapeBase_calcSizeForSpu(void* p, int size)
 {
     return -1;
 }
 
-extern const LocalM128 DAT_010c71d0;
-extern const LocalM128 DAT_010c44d0;
+extern const LocalM128 kVectorHalf;
+extern const LocalM128 negateMask_010c44d0;
 
 inline hkTransform::hkTransform()
 {}
@@ -56,6 +56,7 @@ inline void hkTransform::setIdentity()
 
 // Computes the support point of the shape's AABB along kDirection and returns its dot product with kDirection.
 // @fnv 0x00c9e560
+// src: XBOX_RETAIL_PDB 0x00c9e560
 // pdb: hkpShape::getMaximumProjection | hkpShape.obj | retail, upstream name already matches, high
 // pdb params: direction
 // pdb locals: localToWorld, aabb
@@ -71,11 +72,11 @@ float hkpShape::getMaximumProjection(const hkVector4& direction) const
     CalculateAabb(kLocalToWorld, fTolerance, kAabb);
 
     LocalM128 kTargetCenter = _mm_add_ps(kAabb.m_kMinimumCorner.m_vComponents, kAabb.m_kMaximumCorner.m_vComponents);
-    kTargetCenter = _mm_mul_ps(kTargetCenter, DAT_010c71d0);
+    kTargetCenter = _mm_mul_ps(kTargetCenter, kVectorHalf);
     LocalM128 kHalfExtent = _mm_sub_ps(kAabb.m_kMaximumCorner.m_vComponents, kAabb.m_kMinimumCorner.m_vComponents);
-    kHalfExtent = _mm_mul_ps(kHalfExtent, DAT_010c71d0);
+    kHalfExtent = _mm_mul_ps(kHalfExtent, kVectorHalf);
 
-    LocalM128 kSupport = _mm_xor_ps(kHalfExtent, _mm_and_ps(direction.m_vComponents, DAT_010c44d0));
+    LocalM128 kSupport = _mm_xor_ps(kHalfExtent, _mm_and_ps(direction.m_vComponents, negateMask_010c44d0));
     kSupport = _mm_add_ps(kSupport, kTargetCenter);
     const LocalM128 x2 = _mm_mul_ps(kSupport, direction.m_vComponents);
     const LocalM128 xySum = _mm_add_ss(_mm_shuffle_ps(x2, x2, 0x55), x2);

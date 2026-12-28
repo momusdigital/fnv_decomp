@@ -25,9 +25,9 @@ public:
     virtual const NiRTTI* GetRTTI() const;
     virtual void LinkObject(NiStream& stream);
 
-    void* __thiscall FUN_006885e0(unsigned int);
-    void __thiscall SetVtableAndProcessState_00688610();
-    void* __thiscall FUN_006884c0(int, int, int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
+    void __thiscall BSDismemberSkinInstance_Destruct();
+    void* __thiscall NiSkinInstance_View(int, int, int);
     void* __thiscall ConstructShell(int, int, int, int, int);
     Partition* GetField38();
 

@@ -16,5 +16,5 @@ public:
     void EditableTextField_SetMaxSize(int maxLength);
     void SetBothStrings(const char* text);
     void TextEditMenu_Data_SetIsActive(bool enabled);
-    void FUN_007e6580(bool foreground);
+    void SetIsForegroundEffect(bool foreground);
 };

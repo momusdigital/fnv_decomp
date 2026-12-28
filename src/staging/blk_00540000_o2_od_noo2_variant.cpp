@@ -11,24 +11,24 @@
 
 #include "../../include/hkVector4.h"
 typedef unsigned int U32;
-struct FUN_006815c0
+struct GetItem_Class_006815c0
 {
     float x, y, z;
-    FUN_006815c0();
+    GetItem_Class_006815c0();
 
-    float* FUN_00560d30(int);
+    float* GetVectorElement(int);
 };
-struct FUN_00404eb0
+struct AutoMemContext_View
 {
     U32 flags;
-    FUN_00404eb0(int memContext, int overridable, const char* filename, int aiLine);
-    ~FUN_00404eb0()
+    AutoMemContext_View(int memContext, int overridable, const char* filename, int aiLine);
+    ~AutoMemContext_View()
     {
-        FUN_00404ee0();
+        AutoMemContext_Destruct();
     }
-    void FUN_00404ee0();
+    void AutoMemContext_Destruct();
 };
-struct __declspec(align(16)) FUN_00c681c0
+struct __declspec(align(16)) ConstructBhkWorldCinfo_Class
 {
     U32 header0, header1, header2, header3;
     hkVector4 orientation;
@@ -84,17 +84,17 @@ struct __declspec(align(16)) FUN_00c681c0
     U32 unke4;
     U32 unke8;
     U32 unkec;
-    FUN_00c681c0();
-    ~FUN_00c681c0()
+    ConstructBhkWorldCinfo_Class();
+    ~ConstructBhkWorldCinfo_Class()
     {
-        Object_ForwardCall_00553520();
+        bhkWorldCinfo_Destruct();
     }
-    void Object_ForwardCall_00553520();
+    void bhkWorldCinfo_Destruct();
     void hkpWorldCinfo_setBroadPhaseWorldSize(float);
 };
 struct Component
 {
-    void FUN_00483710();
+    void DoIdle_Class();
 };
 void* __cdecl Object_OurMemalign_Thunk(unsigned int);
 struct CurveBase
@@ -212,35 +212,35 @@ struct ParticleSystem
     {
         return Object_OurMemalign_Thunk(n);
     }
-    Component* FUN_00541c80();
+    Component* GetLocalData();
     void bhkWorld_AddEntityListener(void*);
     void bhkWorld_AddTrapListener(CurveBase*);
     void SetField(void*);
     void bhkWorld_AddAcousticSpaceListener(void*);
     void bhkWorld_AddContactListener(void*);
-    void bhkWorld_SetOrigin(FUN_006815c0*);
+    void bhkWorld_SetOrigin(GetItem_Class_006815c0*);
     void bhkWorld_SetEnabled(bool);
     void SetProcessEnabled(int);
 };
-struct FUN_00c99ff0 : ParticleSystem
+struct ConstructWorldM_Class : ParticleSystem
 {
     static void operator delete(void*);
-    FUN_00c99ff0(FUN_00c681c0*, FUN_006815c0*, FUN_006815c0*);
+    ConstructWorldM_Class(ConstructBhkWorldCinfo_Class*, GetItem_Class_006815c0*, GetItem_Class_006815c0*);
 };
-struct FUN_00554590
+struct ConstructWindListener_Class
 {
     unsigned int field00;
     unsigned int field04;
     unsigned int field08;
     unsigned int field0c;
     unsigned int field10;
-    FUN_00554590();
+    ConstructWindListener_Class();
 };
-struct FUN_0062d5c0 : CurveOwner, CurveBase
+struct TESTrapListener : CurveOwner, CurveBase
 {
-    FUN_0062d5c0();
+    TESTrapListener();
 };
-struct FUN_0061f460
+struct BGSAcousticSpaceListener
 {
     unsigned int field00;
     unsigned int field04;
@@ -252,70 +252,70 @@ struct FUN_0061f460
     unsigned int field1c;
     unsigned int field20;
     unsigned int field24;
-    FUN_0061f460();
+    BGSAcousticSpaceListener();
 };
-struct FUN_0062a460
+struct TESArrowTargetListener
 {
     unsigned int field00;
     unsigned int field04;
     unsigned int field08;
     unsigned int field0c;
     unsigned int field10;
-    FUN_0062a460();
+    TESArrowTargetListener();
 };
-struct FUN_00624150
+struct FOIslandActivationListener
 {
     U32 header, body;
-    FUN_00624150();
+    FOIslandActivationListener();
     void NotifyActivation(Component*);
 };
 extern "C"
 {
-    extern float DAT_011ca158, DAT_0102f104, DAT_0102f100, DAT_0102f0fc;
-    extern const char str_0102ed68[];
-    extern FUN_00624150* DAT_011ca088;
+    extern float HAVOK_GRAVITY_011ca158, kFloat_147456, kFloat_262144, kFloat_63488;
+    extern const char str_DFallout3PlatformsCommonCodeFallout_0102ed68_2[];
+    extern FOIslandActivationListener* g_pIslandActivationListener;
 }
-extern float __cdecl NI2HK_004a3e90(float);
+extern float __cdecl xClampHeight_004a3e90(float);
 extern void* __cdecl TESWaterListener_GetExteriorListener();
 extern void* __cdecl FOCollisionListener_GetSingleton();
 extern bool __cdecl TES_QCollisionDisableFlag();
 // @fnv 0x00554010
-// src: XBOX_PDB 0x00554010
+// src: XBOX_RETAIL_PDB 0x00554010
 // pdb: TESObjectCELL::CreateWorld | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb params: arCenter
 // pdb locals: worldSize, hkwInfo, tempMemContext, org, pworld, borderSize
-ParticleSystem* __cdecl TESObjectCELL_CreateWorld(const FUN_006815c0* arCenter)
+ParticleSystem* __cdecl TESObjectCELL_CreateWorld(const GetItem_Class_006815c0* arCenter)
 {
-    FUN_00404eb0 context(16, 1, str_0102ed68, 0x3c1b);
-    FUN_00c681c0 source;
+    AutoMemContext_View context(16, 1, str_DFallout3PlatformsCommonCodeFallout_0102ed68_2, 0x3c1b);
+    ConstructBhkWorldCinfo_Class source;
     __declspec(align(16)) unsigned char rotation[sizeof(hkVector4)];
-    source.orientation.SetValue(reinterpret_cast<hkVector4*>(rotation)->hkVector4_hkVector4(0.0f, 0.0f, DAT_011ca158, 0.0f));
-    source.hkpWorldCinfo_setBroadPhaseWorldSize(NI2HK_004a3e90(DAT_0102f104));
-    FUN_006815c0 direction;
+    source.orientation.SetValue(reinterpret_cast<hkVector4*>(rotation)->hkVector4_hkVector4(0.0f, 0.0f, HAVOK_GRAVITY_011ca158, 0.0f));
+    source.hkpWorldCinfo_setBroadPhaseWorldSize(xClampHeight_004a3e90(kFloat_147456));
+    GetItem_Class_006815c0 direction;
     direction = *arCenter;
     direction.z = 0.0f;
     source.alpha = 1.0f;
-    __declspec(align(16)) FUN_006815c0 velocity;
-    *velocity.FUN_00560d30(0) = NI2HK_004a3e90(DAT_0102f100);
-    *velocity.FUN_00560d30(1) = NI2HK_004a3e90(DAT_0102f100);
-    *velocity.FUN_00560d30(2) = NI2HK_004a3e90(DAT_0102f100);
-    __declspec(align(16)) FUN_006815c0 acceleration;
-    *acceleration.FUN_00560d30(0) = NI2HK_004a3e90(DAT_0102f0fc);
-    *acceleration.FUN_00560d30(1) = NI2HK_004a3e90(DAT_0102f0fc);
-    *acceleration.FUN_00560d30(2) = NI2HK_004a3e90(DAT_0102f0fc);
-    ParticleSystem* system = new FUN_00c99ff0(&source, &velocity, &acceleration);
-    system->FUN_00541c80()->FUN_00483710();
-    system->bhkWorld_AddEntityListener(new FUN_00554590());
-    system->bhkWorld_AddTrapListener(new FUN_0062d5c0());
+    __declspec(align(16)) GetItem_Class_006815c0 velocity;
+    *velocity.GetVectorElement(0) = xClampHeight_004a3e90(kFloat_262144);
+    *velocity.GetVectorElement(1) = xClampHeight_004a3e90(kFloat_262144);
+    *velocity.GetVectorElement(2) = xClampHeight_004a3e90(kFloat_262144);
+    __declspec(align(16)) GetItem_Class_006815c0 acceleration;
+    *acceleration.GetVectorElement(0) = xClampHeight_004a3e90(kFloat_63488);
+    *acceleration.GetVectorElement(1) = xClampHeight_004a3e90(kFloat_63488);
+    *acceleration.GetVectorElement(2) = xClampHeight_004a3e90(kFloat_63488);
+    ParticleSystem* system = new ConstructWorldM_Class(&source, &velocity, &acceleration);
+    system->GetLocalData()->DoIdle_Class();
+    system->bhkWorld_AddEntityListener(new ConstructWindListener_Class());
+    system->bhkWorld_AddTrapListener(new TESTrapListener());
     system->SetField(TESWaterListener_GetExteriorListener());
-    system->bhkWorld_AddAcousticSpaceListener(new FUN_0061f460());
+    system->bhkWorld_AddAcousticSpaceListener(new BGSAcousticSpaceListener());
     system->bhkWorld_AddContactListener(FOCollisionListener_GetSingleton());
-    system->bhkWorld_AddEntityListener(new FUN_0062a460());
-    if (!DAT_011ca088)
-        DAT_011ca088 = new FUN_00624150();
-    DAT_011ca088->NotifyActivation(system->FUN_00541c80());
+    system->bhkWorld_AddEntityListener(new TESArrowTargetListener());
+    if (!g_pIslandActivationListener)
+        g_pIslandActivationListener = new FOIslandActivationListener();
+    g_pIslandActivationListener->NotifyActivation(system->GetLocalData());
     system->bhkWorld_SetOrigin(&direction);
-    system->FUN_00541c80()->FUN_00483710();
+    system->GetLocalData()->DoIdle_Class();
     system->Update();
     system->bhkWorld_SetEnabled(!TES_QCollisionDisableFlag());
     system->SetProcessEnabled(0);

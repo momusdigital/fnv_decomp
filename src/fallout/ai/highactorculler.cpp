@@ -25,6 +25,7 @@ extern TES* g_TES;
 #pragma intrinsic(memcpy)
 
 // @fnv 0x008d6d40
+// src: XBOX_RETAIL_PDB 0x008d6d40
 // pdb: HighActorCuller::Operate | HighActorCuller.obj | retail, upstream name already matches, high
 // pdb params: apMob
 // pdb locals: pobj, pn, pgraph, kbound, kiter, poccluders, poccluder
@@ -41,7 +42,7 @@ void HighActorCuller::Operate(MobileObject* apMob)
             unsigned __int64 bound[sizeof(NiBound) / sizeof(unsigned __int64)];
             memcpy(bound, &static_cast<const NiAVObject*>(fade)->GetBoundingVolume(), sizeof(bound));
             m_spMultiBoundSphere->SetGridPosition(reinterpret_cast<const NiBound*>(bound)->GetNavMeshData());
-            m_spMultiBoundSphere->CombatLocation_SetRadius(reinterpret_cast<const NiBound*>(bound)->FUN_0084d030());
+            m_spMultiBoundSphere->CombatLocation_SetRadius(reinterpret_cast<const NiBound*>(bound)->BSPerformanceTimer_Start());
             BSPortalGraph* graph = 0;
             if (g_TES->GetInteriorCell())
                 graph = g_TES->GetInteriorCell()->GetPortalGraph_009d9f20();

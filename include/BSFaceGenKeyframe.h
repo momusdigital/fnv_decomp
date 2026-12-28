@@ -30,7 +30,7 @@ public:
     float GetTime();
     bool SetTime(float time);
     double ActorPackage_GetPackageStartTime();
-    bool FUN_006828a0(float fArg);
+    bool Update_006828a0(float fArg);
     bool BSTempEffectDebris_Update(float afTimeDelta);
 
     BS_FACEGEN_MORPH_TYPE eType;

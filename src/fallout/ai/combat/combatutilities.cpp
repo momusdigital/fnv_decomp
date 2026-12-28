@@ -85,9 +85,9 @@ struct CombatPoint3
 
 extern "C" float __cdecl NiCos(float);
 
-// Returns a divided by the product of FUN_005b9e80(b) and c.
+// Returns a divided by the product of NiCos(b) and c.
 // @fnv 0x009a7dd0
-// src: XBOX_PDB 0x009a7dd0
+// src: XBOX_RETAIL_PDB 0x009a7dd0
 // pdb: CombatUtilities::ComputeProjectileTime | CombatUtilities.obj | retail, upstream name already matches, high
 // pdb params: afDeltaXY, afAngle, afSpeed
 float __cdecl CombatUtilities_ComputeProjectileTime(float afNumerator, float afInput, float c)
@@ -95,35 +95,35 @@ float __cdecl CombatUtilities_ComputeProjectileTime(float afNumerator, float afI
     return afNumerator / (NiCos(afInput) * c);
 }
 
-extern int DAT_011a558c;
+extern int g_iRotationSlotCount;
 
 // @fnv 0x009a97b0
-// src: COMMUNITY 0x009a97b0
+// src: XBOX_DEBUG_PDB 0x009a97b0
 // pdb: RotateSlot | CombatUtilities.obj | debug, upstream name already matches, high
 // pdb params: acSlot, acAmount
 char RotateSlot(char acSlot, char acAmount)
 {
     acSlot += acAmount;
     if (acSlot < 0)
-        acSlot += DAT_011a558c;
-    if (acSlot >= DAT_011a558c)
-        acSlot -= DAT_011a558c;
+        acSlot += g_iRotationSlotCount;
+    if (acSlot >= g_iRotationSlotCount)
+        acSlot -= g_iRotationSlotCount;
     return acSlot;
 }
 
-extern "C" double DAT_0103c348;
+extern "C" double kDouble_360;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" int DAT_011a558c;
+extern "C++" int g_iRotationSlotCount;
 #else
-extern "C" int DAT_011a558c;
+extern "C" int g_iRotationSlotCount;
 #endif
 
-// Converts arg to int, multiplies by DAT_0103c348, divides by DAT_011a558c, and returns the result as float.
+// Converts arg to int, multiplies by kDouble_360, divides by g_iRotationSlotCount, and returns the result as float.
 // @fnv 0x009a99f0
 float ScaleCharToFloat(char acValue)
 {
     int v = acValue;
-    float result = static_cast<float>(v) * DAT_0103c348 / DAT_011a558c;
+    float result = static_cast<float>(v) * kDouble_360 / g_iRotationSlotCount;
     return result;
 }
 
@@ -134,25 +134,25 @@ void __thiscall CombatPlan::SetFieldE0(float value)
 }
 
 // @fnv 0x009a7f80
-// src: XBOX_PDB 0x009a7f80
+// src: XBOX_DEBUG_PDB 0x009a7f80
 // pdb: BGSProjectile::GetHitScan | CombatUtilities.obj | debug, upstream name already matches, high
 bool BGSProjectile::GetHitScan() const
 {
     return GetFlag(1);
 }
 
-extern "C" double _DAT_0103c348;
+extern "C" double kDouble_360_0103c348;
 
 // @fnv 0x009a99d0
 long __cdecl ScaleByRatio(float afValue)
 {
-    return (long)(afValue / _DAT_0103c348 * DAT_011a558c);
+    return (long)(afValue / kDouble_360_0103c348 * g_iRotationSlotCount);
 }
 
 float __cdecl CombatUtilities_GetAttackerFiringZOffset(TESObjectREFR* apAttacker, int abIgnoreCrouch);
 // Returns the attacker's position with its z raised by the value from GetScaleOrHeightDelta(apAttacker, 0).
 // @fnv 0x009a8250
-// src: XBOX_PDB 0x009a8250
+// src: XBOX_RETAIL_PDB 0x009a8250
 // pdb: CombatUtilities::GetAttackerFiringLocationSimple | CombatUtilities.obj | retail, upstream name already matches, high
 // pdb params: apAttacker
 // pdb locals: shooterLocation
@@ -164,10 +164,10 @@ CombatPoint3 CombatUtilities_GetAttackerFiringLocationSimple(TESObjectREFR* apAt
     return shooterLocation;
 }
 
-namespace fnv_009a8600 {
+namespace fnv_GetTargetFiringLocation {
 typedef int ACTOR_SEGMENT_INVIEW;
 float __cdecl CombatUtilities_GetTargetFiringZOffset(TESObjectREFR*, ACTOR_SEGMENT_INVIEW, int);
-// Returns the target position with its z raised by FUN_009a8460 for the given segment.
+// Returns the target position with its z raised by GetTargetFiringZOffset for the given segment.
 // @fnv 0x009a8600
 // src: XBOX_RETAIL_PDB 0x009a8600
 // pdb: CombatUtilities::GetTargetFiringLocation | CombatUtilities.obj | retail, call graph, high
@@ -180,31 +180,32 @@ CombatPoint3 __cdecl CombatUtilities_GetTargetFiringLocation(TESObjectREFR* apTa
     targetLocation.z += CombatUtilities_GetTargetFiringZOffset(apTarget, aeTargetSegmentInView, 0);
     return targetLocation;
 }
-}  // namespace fnv_009a8600
+}  // namespace fnv_GetTargetFiringLocation
 
-namespace fnv_009a9370 {
-void __cdecl CombatUtilities_CalculateCoverPositions_009a93a0(CombatController*, CombatPoint3*, CombatPoint3*, CombatPoint3*, CombatPoint3*);
-// Calls FUN_009a93a0 with the combat controller and the two CombatPoint3 members at offsets 0x14 and 0x70 of the given object, plus the two passed points.
+namespace fnv_CombatUtilities_CalculateCoverPositions {
+void __cdecl AllowedC(CombatController*, CombatPoint3*, CombatPoint3*, CombatPoint3*, CombatPoint3*);
+// Calls AllowedC with the combat controller and the two CombatPoint3 members at offsets 0x14 and 0x70 of the given object, plus the two passed points.
 // @fnv 0x009a9370
 // src: XBOX_PDB 0x009a9370
 void __cdecl CombatUtilities_CalculateCoverPositions(CombatController* apCombatController, CombatCoverPointData_combatutilities* b, CombatPoint3* apPoint1,
                           CombatPoint3* apPoint2)
 {
-    CombatUtilities_CalculateCoverPositions_009a93a0(apCombatController, reinterpret_cast<CombatPoint3*>(&b->unk14),
+    AllowedC(apCombatController, reinterpret_cast<CombatPoint3*>(&b->unk14),
                  reinterpret_cast<CombatPoint3*>(&b->unk70), apPoint1, apPoint2);
 }
-}  // namespace fnv_009a9370
+}  // namespace fnv_CombatUtilities_CalculateCoverPositions
 
 struct GameSettingCollection;
 using ::SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting353;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting354;
+extern SettingT<GameSettingCollection> fDangerousProjectileExplosionDamage;
+extern SettingT<GameSettingCollection> fDangerousProjectileExplosionRadius;
 struct Standin77900
 {
-    float FUN_00477900();
+    float GetRadiusBSUnits();
 };
 float __cdecl CombatFormulas_CalcExplosionDamageDistance(float, float, float);
 // @fnv 0x009a9720
+// src: XBOX_DEBUG_PDB 0x009a9720
 // pdb: CombatUtilities::IsDangerousExplosion | CombatUtilities.obj | debug, call graph, high
 // pdb params: apExplosion
 // pdb locals: fdamage, fradius
@@ -213,24 +214,24 @@ bool __cdecl IsExplosionRadiusValid(PathingRequest* apExplosion)
     if (!apExplosion)
         return false;
     float fdamage = apExplosion->GetTargetRadius();
-    if (fdamage < *originalRuntimeFloatSetting353.Float())
+    if (fdamage < *fDangerousProjectileExplosionDamage.Float())
         return false;
-    float fradius = ((Standin77900*)apExplosion)->FUN_00477900();
-    fradius = CombatFormulas_CalcExplosionDamageDistance(fradius, fdamage, *originalRuntimeFloatSetting353.Float());
-    if (fradius < *originalRuntimeFloatSetting354.Float())
+    float fradius = ((Standin77900*)apExplosion)->GetRadiusBSUnits();
+    fradius = CombatFormulas_CalcExplosionDamageDistance(fradius, fdamage, *fDangerousProjectileExplosionDamage.Float());
+    if (fradius < *fDangerousProjectileExplosionRadius.Float())
         return false;
     return true;
 }
 
-extern int DAT_011a5590;
+extern int g_iNeighborBitRange;
 
-// Checks whether bit b of a is set, or whether any bit at offsets -i..i from b (via FUN_009a97b0) is set, for i up to DAT_011a5590.
+// Checks whether bit b of a is set, or whether any bit at offsets -i..i from b (via RotateSlot) is set, for i up to g_iNeighborBitRange.
 // @fnv 0x009a9800
 char __cdecl IsBitSetOrNeighbor(unsigned int auiMask, char aiBit)
 {
     if (auiMask & (1 << aiBit))
         return 1;
-    for (int i = 1; i <= DAT_011a5590; ++i)
+    for (int i = 1; i <= g_iNeighborBitRange; ++i)
     {
         char r0 = RotateSlot(aiBit, -i);
         if (auiMask & (1 << r0))
@@ -242,15 +243,15 @@ char __cdecl IsBitSetOrNeighbor(unsigned int auiMask, char aiBit)
     return 0;
 }
 
-extern int DAT_011a5590;
+extern int g_iNeighborBitRange;
 char RotateSlot(char acSlot, char acAmount);
 
-// Sets bit index in flags, then for i from 1 to DAT_011a5590 sets the bits returned by FUN_009a97b0(index, -i) and FUN_009a97b0(index, i), returning flags.
+// Sets bit index in flags, then for i from 1 to g_iNeighborBitRange sets the bits returned by RotateSlot(index, -i) and RotateSlot(index, i), returning flags.
 // @fnv 0x009a9940
 int ExpandFlagBits(int flags, char index)
 {
     flags |= 1 << index;
-    for (int i = 1; i <= DAT_011a5590; ++i)
+    for (int i = 1; i <= g_iNeighborBitRange; ++i)
     {
         char r2 = RotateSlot(index, -i);
         flags |= 1 << r2;
@@ -261,9 +262,9 @@ int ExpandFlagBits(int flags, char index)
 }
 
 // @fnv 0x00966980
-// src: XBOX_PDB 0x00966980
+// src: XBOX_DEBUG_PDB 0x00966980
 // pdb: BGSProjectile::GetGravity | PlayerCharacter.obj | debug, call graph, high
-float __thiscall BGSProjectile::GetGravity_00966980()
+float __thiscall BGSProjectile::BGSProjectile_GetGravity()
 {
     return ((BGSProjectile*)this)->GetFlag(0x20000) ? 1.0f : this->Data.afGravity;
 }
@@ -283,7 +284,7 @@ float __cdecl CombatFormulas_CalcWeaponReach(float afReachMultiplier);
 // pdb locals: fscale
 float __cdecl CombatUtilities_GetWeaponReach(Actor* apAttacker, A69C0Weapon* apWeapon)
 {
-    float fScale = apAttacker->TESObjectREFR_GetScale_00567400();
+    float fScale = apAttacker->GetScale_00567400();
     if (!apWeapon)
         return apAttacker->GetUnarmedReach() * fScale;
     if (!A69C0IsMeleeWeapon(apWeapon))
@@ -291,13 +292,14 @@ float __cdecl CombatUtilities_GetWeaponReach(Actor* apAttacker, A69C0Weapon* apW
     return CombatFormulas_CalcWeaponReach(apWeapon->GetReachValue()) * fScale;
 }
 
-float NiSqrt_004579e0(float);
-float BSMAX_00404010(float, float);
+float ComputeSquareRoot(float);
+float PrjMax_00404010(float, float);
 float BSMIN(float, float);
 float NiATan(float);
-extern float runtimeInitializationFloat1935;
+extern float NI_PI_0108e374;
 // Solves the ballistic trajectory for a launch angle from distance, height, speed and gravity, returning a fallback value when the discriminant is not positive.
 // @fnv 0x009a7c60
+// src: XBOX_DEBUG_PDB 0x009a7c60
 // pdb: CombatUtilities::FindAngleOfProjectile | CombatUtilities.obj | debug, call graph, high
 // pdb params: afDeltaXY, afDeltaZ, afSpeed, afGravity, abLargeRoot
 // pdb locals: frootInterior, fspeedSquared, froot2, froot, froot1, fchosenRoot, fangle
@@ -308,38 +310,38 @@ float ComputeLaunchAngle(float afDeltaXY, float afDeltaZ, float afSpeed, float a
     if (discriminant > 0.0)
     {
         float lower;
-        float selected = NiSqrt_004579e0(discriminant);
+        float selected = ComputeSquareRoot(discriminant);
         float angle = (squared - selected) / (afDeltaXY * afGravity);
         lower = (squared + selected) / (afDeltaXY * afGravity);
         float root;
         if (abLargeRoot)
-            root = BSMAX_00404010(angle, lower);
+            root = PrjMax_00404010(angle, lower);
         else
             root = BSMIN(angle, lower);
         float upper = NiATan(root);
         return upper;
     }
-    return runtimeInitializationFloat1935 * 0.25;
+    return NI_PI_0108e374 * 0.25;
 }
 
-extern "C" double DAT_01012060;
-extern "C" float DAT_011f1c00;
+extern "C" double _gModifierZero_01012060;
+extern "C" float g_fWorldGravity;
 // Reads a base value; if not flagged, scales arg (or a queried value) squared by a queried value times a constant when above a threshold.
 // @fnv 0x009a7f00
-// src: XBOX_PDB 0x009a7f00
+// src: XBOX_DEBUG_PDB 0x009a7f00
 // pdb: CombatUtilities::GetProjectileMaximumRange | CombatUtilities.obj | debug, upstream name already matches, high
 // pdb params: apProjectile, afProjectileSpeed
 // pdb locals: fprojectileRange, fgravity
 float __cdecl CombatUtilities_GetProjectileMaximumRange(BGSProjectile* apProjectile, float afProjectileSpeed)
 {
-    float a = apProjectile->FUN_009a7c40();
+    float a = apProjectile->GetActorRadius();
     if (apProjectile->GetHitScan())
         return a;
-    float value = apProjectile->GetGravity_00966980();
-    if (value <= DAT_01012060)
+    float value = apProjectile->BGSProjectile_GetGravity();
+    if (value <= _gModifierZero_01012060)
         return a;
-    value *= DAT_011f1c00;
-    if (afProjectileSpeed == DAT_01012060)
+    value *= g_fWorldGravity;
+    if (afProjectileSpeed == _gModifierZero_01012060)
         afProjectileSpeed = apProjectile->GetFloatAtOffset68();
     return afProjectileSpeed * afProjectileSpeed / value;
 }
@@ -349,9 +351,9 @@ bool __cdecl IsBitSetOrNeighbor(unsigned int a, unsigned char b);
 
 // @fnv 0x009a98a0
 // src: COMMUNITY 0x009a98a0
-unsigned char FindSlot_009a98a0(unsigned int a, unsigned char b)
+unsigned char FindSlot(unsigned int a, unsigned char b)
 {
-    for (int i = 0; i < DAT_011a558c / 2; i++)
+    for (int i = 0; i < g_iRotationSlotCount / 2; i++)
     {
         unsigned char x = RotateSlot(b, i);
         if (!IsBitSetOrNeighbor(a, x))
@@ -365,11 +367,11 @@ unsigned char FindSlot_009a98a0(unsigned int a, unsigned char b)
 
 struct FollowerNode
 {
-    Actor** FUN_006815c0();
-    FollowerNode* FUN_00726070();
+    Actor** GetItem_Class_006815c0();
+    FollowerNode* BSstrcat_00726070();
 };
 
-struct FUN_00422700_shell
+struct GetFollowerExtra_Class
 {
     ExtraFollower* ExtraDataList_GetFollowerExtra();
 };
@@ -378,19 +380,19 @@ struct ExtraDataList;
 ExtraDataList* __fastcall BSFile_GetDevice(TESObjectREFR* ref);
 
 struct ContNode;
-ContNode* __fastcall FUN_00717e50(void* p);
-unsigned int __fastcall FUN_0044ddc0(TESObjectREFR* ref);
+ContNode* __fastcall GetPosition_00717e50(void* p);
+unsigned int __fastcall GetFlags_0044ddc0_2(TESObjectREFR* ref);
 
 float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(Actor* apAttacker, Actor* apTarget, int abMeleeCombat);
 bool CombatUtilities_IsTargetWithinStrikeAngle(Actor* apAttacker, Actor* apTarget, float* afDelta);
 
-extern int DAT_011e0e80;
-extern int DAT_011f2250;
-extern float DAT_01016970;
+extern int g_processLists_011e0e80_2;
+extern int actorVats_011f2250;
+extern float g_fPrjMaxDistance_01016970;
 extern Actor* g_thePlayer;
 
 // @fnv 0x009a60e0
-// src: XBOX_PDB 0x009a60e0
+// src: XBOX_RETAIL_PDB 0x009a60e0
 // pdb: CombatUtilities::GetFacingTarget | CombatUtilities.obj | retail, upstream name already matches, high
 // pdb params: apAttacker, afRadius
 // pdb locals: ptarget, pclosestTarget, fclosestDelta, pmob, pactor, i, fdelta, binStrikeAngle, pfollow, ptemp, pact, fplayerDistance
@@ -407,12 +409,12 @@ Actor* CombatUtilities_GetFacingTarget(Actor* apAttacker, float afRadius)
     }
 
     Actor* best3 = 0;
-    float bestDist3 = DAT_01016970;
+    float bestDist3 = g_fPrjMaxDistance_01016970;
     Actor* actorAt4 = 0;
     Actor* cand7 = 0;
-    for (unsigned int i = 0; i < ((TopicInfoArray*)FUN_00717e50(&DAT_011e0e80))->ProcessArray_GetProcessLevelTail(0); i++)
+    for (unsigned int i = 0; i < ((TopicInfoArray*)GetPosition_00717e50(&g_processLists_011e0e80_2))->ProcessArray_GetProcessLevelTail(0); i++)
     {
-        actorAt4 = ((TopicInfoArray*)FUN_00717e50(&DAT_011e0e80))->ProcessArray_GetItem(i);
+        actorAt4 = ((TopicInfoArray*)GetPosition_00717e50(&g_processLists_011e0e80_2))->ProcessArray_GetItem(i);
         if (actorAt4 && actorAt4->IsActor())
         {
             cand7 = actorAt4;
@@ -421,14 +423,14 @@ Actor* CombatUtilities_GetFacingTarget(Actor* apAttacker, float afRadius)
         {
             cand7 = 0;
         }
-        if (FUN_0044ddc0((TESObjectREFR*)&DAT_011f2250) == 4 && cand7 && cand7->HasHealth(false))
+        if (GetFlags_0044ddc0_2((TESObjectREFR*)&actorVats_011f2250) == 4 && cand7 && cand7->HasHealth(false))
         {
             continue;
         }
         if (cand7 && cand7 != apAttacker && (!cand7->HasHealth(false) || apAttacker == g_thePlayer) && cand7->GetNiNode() &&
             CombatUtilities_GetDistanceBetweenFacingActors(apAttacker, cand7, 0) <= afRadius)
         {
-            float _dist = DAT_01016970;
+            float _dist = g_fPrjMaxDistance_01016970;
             bool aOk = CombatUtilities_IsTargetWithinStrikeAngle(apAttacker, cand7, &_dist);
             if (aOk && _dist <= bestDist3)
             {
@@ -438,18 +440,18 @@ Actor* CombatUtilities_GetFacingTarget(Actor* apAttacker, float afRadius)
         }
         if (cand7)
         {
-            ExtraFollower* extra_2 = ((FUN_00422700_shell*)BSFile_GetDevice((TESObjectREFR*)cand7))->ExtraDataList_GetFollowerExtra();
+            ExtraFollower* extra_2 = ((GetFollowerExtra_Class*)BSFile_GetDevice((TESObjectREFR*)cand7))->ExtraDataList_GetFollowerExtra();
             if (extra_2)
             {
                 FollowerNode* nodeB = (FollowerNode*)extra_2->list;
-                while (nodeB && *nodeB->FUN_006815c0())
+                while (nodeB && *nodeB->GetItem_Class_006815c0())
                 {
-                    Actor* follower = *nodeB->FUN_006815c0();
-                    if (follower && !follower->FUN_00931850() && follower != apAttacker &&
+                    Actor* follower = *nodeB->GetItem_Class_006815c0();
+                    if (follower && !follower->GetCurrentProcessLevel_00931850() && follower != apAttacker &&
                         (!cand7->HasHealth(false) || apAttacker == g_thePlayer) && follower->GetNiNode() &&
                         CombatUtilities_GetDistanceBetweenFacingActors(apAttacker, follower, 0) <= afRadius)
                     {
-                        float followerDist3 = DAT_01016970;
+                        float followerDist3 = g_fPrjMaxDistance_01016970;
                         bool followerOk3 = CombatUtilities_IsTargetWithinStrikeAngle(apAttacker, follower, &followerDist3);
                         if (followerOk3 && followerDist3 <= bestDist3)
                         {
@@ -457,7 +459,7 @@ Actor* CombatUtilities_GetFacingTarget(Actor* apAttacker, float afRadius)
                             bestDist3 = followerDist3;
                         }
                     }
-                    nodeB = nodeB->FUN_00726070();
+                    nodeB = nodeB->BSstrcat_00726070();
                 }
             }
         }
@@ -466,7 +468,7 @@ Actor* CombatUtilities_GetFacingTarget(Actor* apAttacker, float afRadius)
     if (apAttacker != g_thePlayer)
     {
         float playerDist2 = CombatUtilities_GetDistanceBetweenFacingActors(apAttacker, g_thePlayer, 0);
-        float playerLosTmp = DAT_01016970;
+        float playerLosTmp = g_fPrjMaxDistance_01016970;
         bool playerOk4 = CombatUtilities_IsTargetWithinStrikeAngle(apAttacker, g_thePlayer, &playerLosTmp);
         if (playerDist2 <= afRadius && playerOk4 && playerLosTmp <= bestDist3)
         {
@@ -481,26 +483,26 @@ Actor* CombatUtilities_GetFacingTarget(Actor* apAttacker, float afRadius)
     return best3;
 }
 
-struct S_9a64d0_Pt
+struct GetDistanceBetweenFacingActors_Pt
 {
     float x;
     float y;
     float z;
-    S_9a64d0_Pt operator-(const S_9a64d0_Pt& rhs) const;
+    GetDistanceBetweenFacingActors_Pt operator-(const GetDistanceBetweenFacingActors_Pt& rhs) const;
     float Length() const;
 };
 
-struct S_9a64d0_Setting
+struct GetDistanceBetweenFacingActors_Setting
 {
     float* Float();
 };
-extern S_9a64d0_Setting DAT_011ce4a0;
+extern GetDistanceBetweenFacingActors_Setting fAICombatSlopeDifference;
 
 float fabsf_00408860(float f);
 float CombatUtilities_GetAttackerTargetExtentSum(Actor* apAttacker, Actor* apTarget);
 
 // @fnv 0x009a64d0
-// src: XBOX_PDB 0x009a64d0
+// src: XBOX_RETAIL_PDB 0x009a64d0
 // pdb: CombatUtilities::GetDistanceBetweenFacingActors | CombatUtilities.obj | retail, upstream name already matches, high
 // pdb params: apAttacker, apTarget, abMeleeCombat
 // pdb locals: factorDistance, factorExtentSum, ptarget, pattacker, targetLoc, attackerPoint, attackerLoc, targetPoint, bbothSwimming, fattackerMaxZ, ftargetMaxZ, fattackerMinZ, ftargetMinZ, fflatDistance, distancePoint
@@ -519,12 +521,12 @@ float CombatUtilities_GetDistanceBetweenFacingActors(Actor* apAttacker, Actor* a
         Actor* pB6 = (Actor*)apTarget;
         if (pA3 && pB6)
         {
-            bool kBoth = pA3->IsSwimming_005a2030() && pB6->IsSwimming_005a2030();
-            S_9a64d0_Pt posA9 = *(S_9a64d0_Pt*)static_cast<const TESObjectREFR*>(pA3)->GetPos();
-            S_9a64d0_Pt posB_2 = *(S_9a64d0_Pt*)static_cast<const TESObjectREFR*>(pB6)->GetPos();
-            S_9a64d0_Pt ptA = posA9;
-            S_9a64d0_Pt aPtB = posB_2;
-            if (kBoth || (abMeleeCombat && fabsf_00408860(ptA.z - aPtB.z) >= *DAT_011ce4a0.Float()))
+            bool kBoth = pA3->IsMovingAtRunSpeed_005a2030() && pB6->IsMovingAtRunSpeed_005a2030();
+            GetDistanceBetweenFacingActors_Pt posA9 = *(GetDistanceBetweenFacingActors_Pt*)static_cast<const TESObjectREFR*>(pA3)->GetPos();
+            GetDistanceBetweenFacingActors_Pt posB_2 = *(GetDistanceBetweenFacingActors_Pt*)static_cast<const TESObjectREFR*>(pB6)->GetPos();
+            GetDistanceBetweenFacingActors_Pt ptA = posA9;
+            GetDistanceBetweenFacingActors_Pt aPtB = posB_2;
+            if (kBoth || (abMeleeCombat && fabsf_00408860(ptA.z - aPtB.z) >= *fAICombatSlopeDifference.Float()))
             {
                 ptA.z = 0.0f;
                 aPtB.z = 0.0f;
@@ -534,7 +536,7 @@ float CombatUtilities_GetDistanceBetweenFacingActors(Actor* apAttacker, Actor* a
                 float maxB3 = pB6->GetMinimum().z + posB_2.z;
                 if ((minATmp <= _minB && minATmp >= maxB3) || (maxA4 <= _minB && maxA4 >= maxB3))
                 {
-                    S_9a64d0_Pt diff6 = ptA - aPtB;
+                    GetDistanceBetweenFacingActors_Pt diff6 = ptA - aPtB;
                     float len3 = diff6.Length();
                     dist3 = len3;
                 }
@@ -545,7 +547,7 @@ float CombatUtilities_GetDistanceBetweenFacingActors(Actor* apAttacker, Actor* a
     return dist3 - adjust8;
 }
 
-struct S_009a6770_Pt
+struct CombatUtilities_Pt
 {
     float x;
     float y;
@@ -554,9 +556,9 @@ struct S_009a6770_Pt
 // The shared Actor header does not yet declare this entry point.
 extern "C" void Actor_GetForwardLength();
 
-// Sums a's Y position times its scale (or FUN_008be420 if IsX) with b's same value when b is non-null, returning the total.
+// Sums a's Y position times its scale (or GetForwardLength if IsX) with b's same value when b is non-null, returning the total.
 // @fnv 0x009a6770
-// src: XBOX_PDB 0x009a6770
+// src: XBOX_RETAIL_PDB 0x009a6770
 // pdb: CombatUtilities::GetAttackerTargetExtentSum | CombatUtilities.obj | retail, upstream name already matches, high
 // pdb params: apAttacker, apTarget
 // pdb locals: fextentSum, pattacker, ptarget
@@ -565,8 +567,8 @@ float __cdecl CombatUtilities_GetAttackerTargetExtentSum(Actor* apAttacker, Acto
     float total2 = 0.0f;
     Actor* r1;
     Actor* r2;
-    S_009a6770_Pt pt5;
-    S_009a6770_Pt pt3;
+    CombatUtilities_Pt pt5;
+    CombatUtilities_Pt pt3;
     if (apAttacker->IsActor())
     {
         r1 = apAttacker;
@@ -574,7 +576,7 @@ float __cdecl CombatUtilities_GetAttackerTargetExtentSum(Actor* apAttacker, Acto
     }
     else
     {
-        total2 = reinterpret_cast<S_009a6770_Pt* (__thiscall*)(Actor*, S_009a6770_Pt*)>((*reinterpret_cast<void***>(apAttacker))[0x1dc / 4])(apAttacker, &pt5)->y * apAttacker->TESObjectREFR_GetScale_00567400();
+        total2 = reinterpret_cast<CombatUtilities_Pt* (__thiscall*)(Actor*, CombatUtilities_Pt*)>((*reinterpret_cast<void***>(apAttacker))[0x1dc / 4])(apAttacker, &pt5)->y * apAttacker->GetScale_00567400();
     }
     if (apTarget)
     {
@@ -585,7 +587,7 @@ float __cdecl CombatUtilities_GetAttackerTargetExtentSum(Actor* apAttacker, Acto
         }
         else
         {
-            total2 = reinterpret_cast<S_009a6770_Pt* (__thiscall*)(Actor*, S_009a6770_Pt*)>((*reinterpret_cast<void***>(apTarget))[0x1dc / 4])(apTarget, &pt3)->y * apTarget->TESObjectREFR_GetScale_00567400() + total2;
+            total2 = reinterpret_cast<CombatUtilities_Pt* (__thiscall*)(Actor*, CombatUtilities_Pt*)>((*reinterpret_cast<void***>(apTarget))[0x1dc / 4])(apTarget, &pt3)->y * apTarget->GetScale_00567400() + total2;
         }
     }
     return total2;
@@ -594,7 +596,7 @@ float __cdecl CombatUtilities_GetAttackerTargetExtentSum(Actor* apAttacker, Acto
 float __cdecl CombatUtilities_GetAttackerTargetExtentSum(Actor* apAttacker, int apTarget);
 
 // @fnv 0x009a6830
-// src: XBOX_PDB 0x009a6830
+// src: XBOX_RETAIL_PDB 0x009a6830
 // pdb: CombatUtilities::ComputeFaceTargetDistance | CombatUtilities.obj | retail, upstream name already matches, high
 // pdb params: apAttacker, apTarget, afAttackerReach
 // pdb locals: factorExtentSum, fmodifiedReach
@@ -605,72 +607,72 @@ float __cdecl CombatUtilities_ComputeFaceTargetDistance(Actor* apAttacker, int a
         afAttackerReach = CombatUtilities_GetWeaponReach(apAttacker, (A69C0Weapon*)apAttacker->GetEquippedWeapon());
     float fResult = afAttackerReach * 0.5;
     fResult = fResult + fBase2;
-    fResult = BSMAX_00404010(fResult, 0.0f);
+    fResult = PrjMax_00404010(fResult, 0.0f);
     return fResult;
 }
 
-struct S_009a68b0_Pt
+struct ComputeFaceTargetLocation_Pt
 {
     float x, y, z;
-    S_009a68b0_Pt()
+    ComputeFaceTargetLocation_Pt()
     {}
-    S_009a68b0_Pt(float a, float b, float c) : x(a), y(b), z(c)
+    ComputeFaceTargetLocation_Pt(float a, float b, float c) : x(a), y(b), z(c)
     {}
-    S_009a68b0_Pt SubtractIntoVector(S_009a68b0_Pt* other);
-    S_009a68b0_Pt FUN_00439e90(S_009a68b0_Pt* other);
-    S_009a68b0_Pt* ScaleComponents(float f);
+    ComputeFaceTargetLocation_Pt SubtractIntoVector(ComputeFaceTargetLocation_Pt* other);
+    ComputeFaceTargetLocation_Pt ProjectileLaunched_00439e90(ComputeFaceTargetLocation_Pt* other);
+    ComputeFaceTargetLocation_Pt* ScaleComponents(float f);
     void Unitize_004a0c10();
 };
 
-struct S_009a68b0_Z
+struct CombatUtilities_Z
 {
     float CombatController_GetCombatPosition();
 };
 
-extern S_009a68b0_Pt DAT_011f426c;
-extern double DAT_01023128;
+extern ComputeFaceTargetLocation_Pt ZERO_011f426c;
+extern double kDouble_0p0174533;
 bool __cdecl AssignCombatPlanAngles(Actor* a, Actor* b);
 float __cdecl CombatUtilities_ComputeFaceTargetDistance(Actor* apAttacker, Actor* apTarget, float afAttackerReach);
-void __cdecl NiSinCos_004169a0(float a, float* s, float* c);
+void __cdecl NiSinCos(float a, float* s, float* c);
 
 // @fnv 0x009a68b0
-// src: XBOX_PDB 0x009a68b0
+// src: XBOX_RETAIL_PDB 0x009a68b0
 // pdb: CombatUtilities::ComputeFaceTargetLocation | CombatUtilities.obj | retail, upstream name already matches, high
 // pdb params: apAttacker, apTarget, arTargetLocation, afAttackerReach
 // pdb locals: pcombatController, ptargetActor, targetVector, fcombatPosition
-S_009a68b0_Pt CombatUtilities_ComputeFaceTargetLocation(Actor* apAttacker, Actor* apTarget, S_009a68b0_Pt* arTargetLocation, float afAttackerReach)
+ComputeFaceTargetLocation_Pt CombatUtilities_ComputeFaceTargetLocation(Actor* apAttacker, Actor* apTarget, ComputeFaceTargetLocation_Pt* arTargetLocation, float afAttackerReach)
 {
-    S_009a68b0_Pt dir3 = DAT_011f426c;
+    ComputeFaceTargetLocation_Pt dir3 = ZERO_011f426c;
     Actor* target2 = apTarget->IsActor() ? apTarget : 0;
-    S_009a68b0_Z* z2 = (S_009a68b0_Z*)apAttacker->GetCombatController();
+    CombatUtilities_Z* z2 = (CombatUtilities_Z*)apAttacker->GetCombatController();
     if (z2 && target2 && AssignCombatPlanAngles(target2, apAttacker))
     {
         float angle = z2->CombatController_GetCombatPosition();
-        NiSinCos_004169a0(angle * DAT_01023128, &dir3.x, &dir3.y);
+        NiSinCos(angle * kDouble_0p0174533, &dir3.x, &dir3.y);
     }
     else
     {
-        S_009a68b0_Pt diff = ((S_009a68b0_Pt*)static_cast<const TESObjectREFR*>((TESObjectREFR*)apAttacker)->GetPos())->SubtractIntoVector(arTargetLocation);
+        ComputeFaceTargetLocation_Pt diff = ((ComputeFaceTargetLocation_Pt*)static_cast<const TESObjectREFR*>((TESObjectREFR*)apAttacker)->GetPos())->SubtractIntoVector(arTargetLocation);
         diff.Unitize_004a0c10();
     }
     dir3.ScaleComponents(CombatUtilities_ComputeFaceTargetDistance(apAttacker, apTarget, afAttackerReach));
-    return arTargetLocation->FUN_00439e90(&dir3);
+    return arTargetLocation->ProjectileLaunched_00439e90(&dir3);
 }
 
 struct ConePoint
 {
     float x, y, z;
     ConePoint SubtractIntoVector(const ConePoint& kOther) const;
-    float FUN_00457990() const;
+    float Length_00457990() const;
 };
 
 struct ConeWeaponSkill
 {
-    int FUN_005f2420();
+    int GetType();
 };
 struct ConeWeapon
 {
-    ConeWeaponSkill* FUN_0048f7f0();
+    ConeWeaponSkill* BSAnimGroupSequence_GetAnimGroup();
 };
 struct ConeProcess
 {
@@ -927,19 +929,19 @@ struct ConeProcess
     virtual ConeWeapon* GetLoadedForm();
 };
 
-extern PlayerCharacter* g_thePlayer_011dea3c;
+extern PlayerCharacter* g_thePlayer_g_thePlayer;
 
 struct ConeSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern ConeSetting g_s_011cfa58;
-extern ConeSetting g_s_011cfda4;
+extern ConeSetting fCombatHitConeAngle;
+extern ConeSetting fCombatDeadActorHitConeMult;
 
-float __cdecl FUN_004b1550(ConePoint* pkDir);
+float __cdecl GetUnclampedZAngleFromVector(ConePoint* pkDir);
 void* __cdecl BSUtilities_GetObjectByName(void* pkRoot, const char* pcName);
 float __cdecl fabsf_00408860(float f);
-float __cdecl FUN_00408840(float f);
+float __cdecl FloatAbs_00408840(float f);
 float __cdecl GetCombatHitConesAngles(int iSkill);
 
 static const char s_szProjectileNode[] = "ProjectileNode";
@@ -955,31 +957,31 @@ bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Actor* apAttacker, Actor*
 {
     bool bInConeX = false;
     int iSkillOut = 0x1a;
-    if (apAttacker == (Actor*)g_thePlayer_011dea3c && apAttacker->FUN_008d8520() && ((ConeProcess*)apAttacker->FUN_008d8520())->GetLoadedForm() &&
-        ((ConeProcess*)apAttacker->FUN_008d8520())->GetLoadedForm()->FUN_0048f7f0())
-        iSkillOut = ((ConeProcess*)apAttacker->FUN_008d8520())->GetLoadedForm()->FUN_0048f7f0()->FUN_005f2420();
+    if (apAttacker == (Actor*)g_thePlayer_g_thePlayer && apAttacker->BSShaderNoLightingProperty_GetBaseTexture() && ((ConeProcess*)apAttacker->BSShaderNoLightingProperty_GetBaseTexture())->GetLoadedForm() &&
+        ((ConeProcess*)apAttacker->BSShaderNoLightingProperty_GetBaseTexture())->GetLoadedForm()->BSAnimGroupSequence_GetAnimGroup())
+        iSkillOut = ((ConeProcess*)apAttacker->BSShaderNoLightingProperty_GetBaseTexture())->GetLoadedForm()->BSAnimGroupSequence_GetAnimGroup()->GetType();
     ConePoint kDeltaA = ((ConePoint*)static_cast<const TESObjectREFR*>(apTarget)->GetPos())->SubtractIntoVector(*(ConePoint*)static_cast<const TESObjectREFR*>(apAttacker)->GetPos());
-    float fHeadingLoc = FUN_004b1550(&kDeltaA);
+    float fHeadingLoc = GetUnclampedZAngleFromVector(&kDeltaA);
     float fAimDirectionOffset = 0.0f;
-    if (apAttacker == (Actor*)g_thePlayer_011dea3c)
+    if (apAttacker == (Actor*)g_thePlayer_g_thePlayer)
     {
         float fX_2 = 0.0f;
         float fYA = 0.0f;
-        void* pkNodeRes = BSUtilities_GetObjectByName(g_thePlayer_011dea3c->PlayerCharacter_Get3D_00950bb0(0), s_szProjectileNode);
-        g_thePlayer_011dea3c->ApplyAutoAimActor(0, pkNodeRes, &fX_2, &fYA, 0, 1.175494351e-38F, 1.175494351e-38F);
-        if (g_thePlayer_011dea3c->PlayerCharacter_GetAutoAimActor())
+        void* pkNodeRes = BSUtilities_GetObjectByName(g_thePlayer_g_thePlayer->PlayerCharacter_Get3D(0), s_szProjectileNode);
+        g_thePlayer_g_thePlayer->ApplyAutoAimActor(0, pkNodeRes, &fX_2, &fYA, 0, 1.175494351e-38F, 1.175494351e-38F);
+        if (g_thePlayer_g_thePlayer->PlayerCharacter_GetAutoAimActor())
             fAimDirectionOffset = fX_2;
     }
     float fAngleA =
         fabsf_00408860(apAttacker->GetCurrentTargetDistance(0) + fAimDirectionOffset - fHeadingLoc) * 57.2957763671875f;
     if (fAngleA > 180.0)
-        fAngleA = FUN_00408840(fAngleA - 360.0);
+        fAngleA = FloatAbs_00408840(fAngleA - 360.0);
     float fConeTmp = 0.0f;
-    if (apAttacker == (Actor*)g_thePlayer_011dea3c)
+    if (apAttacker == (Actor*)g_thePlayer_g_thePlayer)
         fConeTmp = GetCombatHitConesAngles(iSkillOut);
     else
-        fConeTmp = *g_s_011cfa58.Setting_Float_00403e20();
-    if (kDeltaA.FUN_00457990() < 128.0)
+        fConeTmp = *fCombatHitConeAngle.Float_00403e20();
+    if (kDeltaA.Length_00457990() < 128.0)
         fConeTmp = fConeTmp * 3.0;
     if (fAngleA <= fConeTmp)
     {
@@ -990,7 +992,7 @@ bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Actor* apAttacker, Actor*
         Actor* pkActor = apTarget;
         if (pkActor->HasHealth(false))
         {
-            fConeTmp = fConeTmp * *g_s_011cfda4.Setting_Float_00403e20();
+            fConeTmp = fConeTmp * *fCombatDeadActorHitConeMult.Float_00403e20();
             if (fAngleA <= fConeTmp)
                 bInConeX = true;
         }
@@ -1000,84 +1002,85 @@ bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Actor* apAttacker, Actor*
     return bInConeX;
 }
 
-struct S_009a6d70_Point
+struct CombatUtilities_Point
 {
     float x, y, z;
-    S_009a6d70_Point()
+    CombatUtilities_Point()
     {}
-    S_009a6d70_Point(const S_009a6d70_Point& o) : x(o.x), y(o.y), z(o.z)
+    CombatUtilities_Point(const CombatUtilities_Point& o) : x(o.x), y(o.y), z(o.z)
     {}
 };
-S_009a6d70_Point CombatUtilities_GetAngleToProjectedPoint(Actor* apAttacker, CombatPoint3 aProjectedPoint);
-float FUN_004b1480(float afAngle);
+CombatUtilities_Point CombatUtilities_GetAngleToProjectedPoint(Actor* apAttacker, CombatPoint3 aProjectedPoint);
+float ClampAngle(float afAngle);
 float GetAngleDelta(float from, float to, float* out);
-float FUN_00408840(float value);
-extern "C" double DAT_0101ff48;
-extern "C" double DAT_01011588;
+float FloatAbs_00408840(float value);
+extern "C" double kDouble_6p28319;
+extern "C" double kDouble_0p5_01011588;
 
 // @fnv 0x009a6d70
+// src: XBOX_RETAIL_PDB 0x009a6d70
 // pdb: CombatUtilities::IsTargetWithinFiringArc | CombatUtilities.obj | retail, call graph (shared callers), high
 // pdb params: apAttacker, arTargetLocation, afArcAngle, afLookingAngle
 // pdb locals: rot, fheading, fdelta, fdir, flooking
 bool IsWithinAimLimits(Actor* apAttacker, CombatPoint3* arTargetLocation, float afArcAngle, float afLookingAngle)
 {
-    S_009a6d70_Point angles4 = CombatUtilities_GetAngleToProjectedPoint(apAttacker, *arTargetLocation);
-    if (afArcAngle < DAT_0101ff48)
+    CombatUtilities_Point angles4 = CombatUtilities_GetAngleToProjectedPoint(apAttacker, *arTargetLocation);
+    if (afArcAngle < kDouble_6p28319)
     {
         float heading5 = apAttacker->GetAdjustedAngle();
-        angles4.z = FUN_004b1480(angles4.z);
+        angles4.z = ClampAngle(angles4.z);
         float signZ5 = 0.0f;
-        float diffZ = FUN_00408840(GetAngleDelta(heading5, angles4.z, &signZ5));
-        if (afArcAngle * DAT_01011588 < diffZ)
+        float diffZ = FloatAbs_00408840(GetAngleDelta(heading5, angles4.z, &signZ5));
+        if (afArcAngle * kDouble_0p5_01011588 < diffZ)
             return false;
     }
-    if (afLookingAngle < DAT_0101ff48)
+    if (afLookingAngle < kDouble_6p28319)
     {
-        float pitch4 = apAttacker->FUN_00931d70();
-        angles4.x = FUN_004b1480(angles4.x);
+        float pitch4 = apAttacker->MobileObject_GetLooking();
+        angles4.x = ClampAngle(angles4.x);
         float signX3 = 0.0f;
-        float diffX = FUN_00408840(GetAngleDelta(pitch4, angles4.x, &signX3));
-        if (afLookingAngle * DAT_01011588 < diffX)
+        float diffX = FloatAbs_00408840(GetAngleDelta(pitch4, angles4.x, &signX3));
+        if (afLookingAngle * kDouble_0p5_01011588 < diffX)
             return false;
     }
     return true;
 }
 
-struct S_009a7670_P3
+struct CombatUtilities_P3
 {
     float x, y, z;
-    S_009a7670_P3()
+    CombatUtilities_P3()
     {}
 };
-struct S_009a7670_Setting
+struct CombatUtilities_Setting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern S_009a7670_Setting DAT_011cf95c;
-extern S_009a7670_Setting DAT_011cfb78;
-extern "C" double DAT_0101a6b0;
-S_009a7670_P3 CombatUtilities_GetProjectedPointForTarget(S_009a7670_P3 aStartLocation, S_009a7670_P3 aTargetLocation, S_009a7670_P3 aTargetVelocity, float afProjectileSpeed, float afProjectileGravity, unsigned char abHighArc);
-bool CombatUtilities_CalculateProjectileLOS(void* a, BGSProjectile* obj, float f, S_009a7670_P3 p, S_009a7670_P3 q, int zero, int* found,
+extern CombatUtilities_Setting fGrenadeThrowHitFractionThreshold;
+extern CombatUtilities_Setting fGrenadeHighArcSpeedPercentage_011cfb78;
+extern "C" double b4225_kCompareConst;
+CombatUtilities_P3 CombatUtilities_GetProjectedPointForTarget(CombatUtilities_P3 aStartLocation, CombatUtilities_P3 aTargetLocation, CombatUtilities_P3 aTargetVelocity, float afProjectileSpeed, float afProjectileGravity, unsigned char abHighArc);
+bool CombatUtilities_CalculateProjectileLOS(void* a, BGSProjectile* obj, float f, CombatUtilities_P3 p, CombatUtilities_P3 q, int zero, int* found,
                   float* dist);
 
 // @fnv 0x009a7670
-// src: XBOX_PDB 0x009a7670
+// src: XBOX_RETAIL_PDB 0x009a7670
 // pdb: CombatUtilities::CheckProjectileArc | CombatUtilities.obj | retail, call graph (shared callers), high
 // pdb params: apAttacker, apTarget, apProjectile, apReleasePoint, arbHighArc, arTargetedPoint, afMinHitFraction
 // pdb locals: targetLoc, attackerLoc, targetVelocity
-bool CombatUtilities_CheckProjectileArc_009a7670(void* apAttacker, int apTarget, BGSProjectile* apProjectile, S_009a7670_P3 aStartLocation, S_009a7670_P3 aTargetLocation, S_009a7670_P3 aTargetVelocity,
-                  unsigned char* arbHighArc, S_009a7670_P3* arTargetedPoint, float afMinHitFraction)
+bool CheckProjectileArc(void* apAttacker, int apTarget, BGSProjectile* apProjectile, CombatUtilities_P3 aStartLocation, CombatUtilities_P3 aTargetLocation, CombatUtilities_P3 aTargetVelocity,
+                  unsigned char* arbHighArc, CombatUtilities_P3* arTargetedPoint, float afMinHitFraction)
 {
     if (!apAttacker || !apTarget)
         return false;
-    if (afMinHitFraction == DAT_0101a6b0)
-        afMinHitFraction = *DAT_011cf95c.Setting_Float_00403e20();
+    if (afMinHitFraction == b4225_kCompareConst)
+        afMinHitFraction = *fGrenadeThrowHitFractionThreshold.Float_00403e20();
     float dist8 = 0.0f;
     int found = 0;
-    float v = apProjectile->GetGravity_00966980() * DAT_011f1c00;
-    if (v == DAT_01012060)
+    float v = apProjectile->BGSProjectile_GetGravity() * g_fWorldGravity;
+    if (v == _gModifierZero_01012060)
     {
-        S_009a7670_P3 hit = CombatUtilities_GetProjectedPointForTarget(aStartLocation, aTargetLocation, aTargetVelocity, apProjectile->GetFloatAtOffset68(), v, *arbHighArc);
+        CombatUtilities_P3 hit = CombatUtilities_GetProjectedPointForTarget(aStartLocation, aTargetLocation, aTargetVelocity, apProjectile->GetFloatAtOffset68(), v, *arbHighArc);
         bool ok = CombatUtilities_CalculateProjectileLOS(apAttacker, apProjectile, 0, aStartLocation, hit, 0, &found, &dist8);
         if (ok && found != apTarget && dist8 < afMinHitFraction)
             return false;
@@ -1091,12 +1094,12 @@ bool CombatUtilities_CheckProjectileArc_009a7670(void* apAttacker, int apTarget,
             *arbHighArc = *arbHighArc ? 0 : 1;
         float k;
         if (*arbHighArc)
-            k = *DAT_011cfb78.Setting_Float_00403e20();
+            k = *fGrenadeHighArcSpeedPercentage_011cfb78.Float_00403e20();
         else
             k = 1.0f;
         float r2 = apProjectile->GetFloatAtOffset68() * k;
         bool ok;
-        S_009a7670_P3 point = CombatUtilities_GetProjectedPointForTarget(aStartLocation, aTargetLocation, aTargetVelocity, r2, v, *arbHighArc);
+        CombatUtilities_P3 point = CombatUtilities_GetProjectedPointForTarget(aStartLocation, aTargetLocation, aTargetVelocity, r2, v, *arbHighArc);
         ok = CombatUtilities_CalculateProjectileLOS(apAttacker, apProjectile, r2, aStartLocation, point, 0, &found, &dist8);
         if (!ok || found == apTarget || dist8 > afMinHitFraction)
         {
@@ -1110,9 +1113,9 @@ bool CombatUtilities_CheckProjectileArc_009a7670(void* apAttacker, int apTarget,
 
 struct GlobalSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern GlobalSetting g_011cfb78;
+extern GlobalSetting fGrenadeHighArcSpeedPercentage;
 
 // @fnv 0x009a7e00
 // pdb: CombatUtilities::GetAngleToProjectedTarget | CombatUtilities.obj | retail, object-file run extension, low
@@ -1123,29 +1126,29 @@ float __cdecl ComputeProjectileFlightTime(BGSProjectile* actor, NiPoint3 from, N
 {
     NiPoint3 vDelta = from.SubtractIntoVector(to);
     float fVel = speed;
-    if (speed == DAT_01012060)
+    if (speed == _gModifierZero_01012060)
     {
         fVel = actor->GetFloatAtOffset68();
     }
-    if (actor->GetGravity_00966980() != DAT_01012060)
+    if (actor->BGSProjectile_GetGravity() != _gModifierZero_01012060)
     {
-        if (flag && speed == DAT_01012060)
+        if (flag && speed == _gModifierZero_01012060)
         {
-            speed = speed * *g_011cfb78.Setting_Float_00403e20();
+            speed = speed * *fGrenadeHighArcSpeedPercentage.Float_00403e20();
         }
         float fAngleDifference = vDelta.z;
         float afGravity = vDelta.NiPoint3_XYLength();
         float m_fGlyphExtent =
-            ComputeLaunchAngle(afGravity, fAngleDifference, speed, actor->GetGravity_00966980() * DAT_011f1c00, false);
+            ComputeLaunchAngle(afGravity, fAngleDifference, speed, actor->BGSProjectile_GetGravity() * g_fWorldGravity, false);
         return CombatUtilities_ComputeProjectileTime(afGravity, m_fGlyphExtent, fVel);
     }
-    return vDelta.FUN_00457990() / speed;
+    return vDelta.Length_00457990() / speed;
 }
 
-extern "C" double DAT_0101de30;
-extern "C" double DAT_01011588;
+extern "C" double kDouble_0p75;
+extern "C" double kDouble_0p5_01011588;
 
-// Returns the scaled actor height, or the reference bounds height times DAT_01011588.
+// Returns the scaled actor height, or the reference bounds height times kDouble_0p5_01011588.
 // @fnv 0x009a7fa0
 // src: XBOX_RETAIL_PDB 0x009a7fa0
 // pdb: CombatUtilities::GetAttackerFiringZOffset | CombatUtilities.obj | retail, call graph (shared callers), high
@@ -1164,7 +1167,7 @@ float __cdecl CombatUtilities_GetAttackerFiringZOffset(TESObjectREFR* apAttacker
     if (reinterpret_cast<Actor*>(apAttacker)->IsActor())
     {
         selfX = reinterpret_cast<Actor*>(apAttacker);
-        if (selfX->FUN_004997b0() && (unsigned char)abIgnoreCrouch == 0)
+        if (selfX->Actor_IsSneaking() && (unsigned char)abIgnoreCrouch == 0)
         {
             fValue8 = selfX->Actor_GetSneakHeight(0);
         }
@@ -1173,63 +1176,63 @@ float __cdecl CombatUtilities_GetAttackerFiringZOffset(TESObjectREFR* apAttacker
             fValue8 = selfX->GetActorHeight();
         }
         fBase = fValue8;
-        fScaled5 = fBase * DAT_0101de30;
+        fScaled5 = fBase * kDouble_0p75;
         return fScaled5;
     }
 
     // Preserve the explicit result-buffer ABI of the original bounds calls.
     fDeltaA = (reinterpret_cast<CombatPoint3* (__thiscall*)(Actor*, CombatPoint3*)>((*reinterpret_cast<void***>(reinterpret_cast<Actor*>(apAttacker)))[0x1dc / 4])(reinterpret_cast<Actor*>(apAttacker), &vAbove)->z -
                reinterpret_cast<CombatPoint3* (__thiscall*)(Actor*, CombatPoint3*)>((*reinterpret_cast<void***>(reinterpret_cast<Actor*>(apAttacker)))[0x1d8 / 4])(reinterpret_cast<Actor*>(apAttacker), &kVBelow)->z) *
-              DAT_01011588;
+              kDouble_0p5_01011588;
     return fDeltaA;
 }
 
-struct S_009a82b0_Point3
+struct GetAdjustedPosition_Point3
 {
     float x;
     float y;
     float z;
-    S_009a82b0_Point3();
+    GetAdjustedPosition_Point3();
 };
 
-struct S_009a82b0_Point2
+struct GetAdjustedPosition_Point2
 {
     float x;
     float y;
-    S_009a82b0_Point2();
-    S_009a82b0_Point2(float ax, float ay);
-    float Dot(const S_009a82b0_Point2& o) const;
+    GetAdjustedPosition_Point2();
+    GetAdjustedPosition_Point2(float ax, float ay);
+    float Dot(const GetAdjustedPosition_Point2& o) const;
     float Length() const;
 };
 
-void NiSinCos_004169a0(float angle, float& s, float& c);
-S_009a82b0_Point3 CombatUtilities_GetAttackerFiringLocation(Actor* apAttacker);
-extern "C" double DAT_01030f38;
+void NiSinCos(float angle, float& s, float& c);
+GetAdjustedPosition_Point3 CombatUtilities_GetAttackerFiringLocation(Actor* apAttacker);
+extern "C" double kDouble_1p5708;
 
 // Local names were chosen so the /Od stack slots land where the original has them.
 // @fnv 0x009a82b0
-S_009a82b0_Point3 GetAdjustedPosition(Actor* apRef)
+GetAdjustedPosition_Point3 GetAdjustedPosition(Actor* apRef)
 {
-    S_009a82b0_Point3 kPos = CombatUtilities_GetAttackerFiringLocation(apRef);
+    GetAdjustedPosition_Point3 kPos = CombatUtilities_GetAttackerFiringLocation(apRef);
     if (apRef->IsActor())
     {
         Actor* pWho = apRef;
-        S_009a82b0_Point3 kStart = *(S_009a82b0_Point3*)static_cast<const TESObjectREFR*>(pWho)->GetPos();
+        GetAdjustedPosition_Point3 kStart = *(GetAdjustedPosition_Point3*)static_cast<const TESObjectREFR*>(pWho)->GetPos();
         float fFacing = pWho->GetCurrentTargetDistance(0);
         float fSinYaw = 0.0f;
         float fYawCos = 0.0f;
-        NiSinCos_004169a0(fFacing + DAT_01030f38, fSinYaw, fYawCos);
-        S_009a82b0_Point2 kAim(fSinYaw, fYawCos);
-        S_009a82b0_Point2 kDelta(kPos.x - kStart.x, kPos.y - kStart.y);
+        NiSinCos(fFacing + kDouble_1p5708, fSinYaw, fYawCos);
+        GetAdjustedPosition_Point2 kAim(fSinYaw, fYawCos);
+        GetAdjustedPosition_Point2 kDelta(kPos.x - kStart.x, kPos.y - kStart.y);
         float fProjectionAlongAim = kDelta.Dot(kAim);
-        S_009a82b0_Point2 kProjected;
+        GetAdjustedPosition_Point2 kProjected;
         kProjected.x = kAim.x * fProjectionAlongAim + kStart.x;
         kProjected.y = kAim.y * fProjectionAlongAim + kStart.y;
-        float fLook = pWho->FUN_00931d70();
+        float fLook = pWho->MobileObject_GetLooking();
         float fLookSin = 0.0f;
         float fB = 0.0f;
-        NiSinCos_004169a0(fLook, fLookSin, fB);
-        S_009a82b0_Point2 kToPoint(kPos.x - kProjected.x, kPos.y - kProjected.y);
+        NiSinCos(fLook, fLookSin, fB);
+        GetAdjustedPosition_Point2 kToPoint(kPos.x - kProjected.x, kPos.y - kProjected.y);
         float fHoriz = kToPoint.Length();
         float fDZ = fHoriz * fLookSin / fB;
         kPos.x = kProjected.x;
@@ -1240,7 +1243,7 @@ S_009a82b0_Point3 GetAdjustedPosition(Actor* apRef)
 }
 
 // @fnv 0x009a8460
-// src: XBOX_PDB 0x009a8460
+// src: XBOX_RETAIL_PDB 0x009a8460
 // pdb: CombatUtilities::GetTargetFiringZOffset | CombatUtilities.obj | retail, upstream name already matches, high
 // pdb params: apTarget, aeTargetSegmentInView, abIgnoreCrouch
 // pdb locals: bsneaking, ptargetActor, fheight
@@ -1253,7 +1256,7 @@ float __cdecl CombatUtilities_GetTargetFiringZOffset(Actor* apTarget, int aeTarg
     if (apTarget->IsActor())
     {
         act = apTarget;
-        b = act->FUN_004997b0() && !abIgnoreCrouch;
+        b = act->Actor_IsSneaking() && !abIgnoreCrouch;
         f = b ? act->Actor_GetSneakHeight(0) : act->GetActorHeight();
 
         if (act->GetHasKnockedState() || act->Actor_IsSleeping() || act->HasHealth(false))
@@ -1281,30 +1284,30 @@ float __cdecl CombatUtilities_GetTargetFiringZOffset(Actor* apTarget, int aeTarg
     {
         CombatPoint3 p2;
         CombatPoint3 p1;
-        return (reinterpret_cast<CombatPoint3* (__thiscall*)(Actor*, CombatPoint3*)>((*reinterpret_cast<void***>(apTarget))[0x1dc / 4])(apTarget, &p2)->z - reinterpret_cast<CombatPoint3* (__thiscall*)(Actor*, CombatPoint3*)>((*reinterpret_cast<void***>(apTarget))[0x1d8 / 4])(apTarget, &p1)->z) * apTarget->TESObjectREFR_GetScale_00567400() * 0.5f;
+        return (reinterpret_cast<CombatPoint3* (__thiscall*)(Actor*, CombatPoint3*)>((*reinterpret_cast<void***>(apTarget))[0x1dc / 4])(apTarget, &p2)->z - reinterpret_cast<CombatPoint3* (__thiscall*)(Actor*, CombatPoint3*)>((*reinterpret_cast<void***>(apTarget))[0x1d8 / 4])(apTarget, &p1)->z) * apTarget->GetScale_00567400() * 0.5f;
     }
 
     return 0.0f;
 }
 
-extern float DAT_011a5594;
+extern float g_fProjectedPointDistance;
 
 struct NiVecOps
 {
     void __thiscall SubtractIntoVector(CombatPoint3* tmp, CombatPoint3* src);
-    float __thiscall FUN_004a7290();
+    float __thiscall BSMultiBound_QShape();
     CombatPoint3* __thiscall ApplyScaled(CombatPoint3* out, float scale);
-    CombatPoint3* __thiscall FUN_00439e90(CombatPoint3* tmp, CombatPoint3* ret);
+    CombatPoint3* __thiscall ProjectileLaunched_00439e90(CombatPoint3* tmp, CombatPoint3* ret);
 };
 
 void __cdecl GetPitchYaw(CombatPoint3* aStartLocation, CombatPoint3 aProjectedPoint, CombatPoint3 b);
 
 // @fnv 0x009a8970
-// src: XBOX_PDB 0x009a8970
+// src: XBOX_RETAIL_PDB 0x009a8970
 // pdb: CombatUtilities::GetAngleToProjectedPoint | CombatUtilities.obj | retail, call graph, high
 // pdb params: apAttacker, aProjectedPoint
 // pdb locals: fheading, attackerFiringLocation
-CombatPoint3* __cdecl CombatUtilities_GetAngleToProjectedPoint_009a8970(CombatPoint3* out, CombatPoint3 a, CombatPoint3 b, float afUnused, CombatPoint3 c)
+CombatPoint3* __cdecl GetAngleToProjectedPoint(CombatPoint3* out, CombatPoint3 a, CombatPoint3 b, float afUnused, CombatPoint3 c)
 {
     CombatPoint3 tmp;
     float t3;
@@ -1319,19 +1322,19 @@ CombatPoint3* __cdecl CombatUtilities_GetAngleToProjectedPoint_009a8970(CombatPo
     }
 
     reinterpret_cast<NiVecOps*>(&c)->SubtractIntoVector(&tmp, &b);
-    t3 = reinterpret_cast<NiVecOps*>(&tmp)->FUN_004a7290();
+    t3 = reinterpret_cast<NiVecOps*>(&tmp)->BSMultiBound_QShape();
 
-    if ((double)t3 == DAT_01012060)
+    if ((double)t3 == _gModifierZero_01012060)
     {
         GetPitchYaw(out, a, c);
         return out;
     }
 
-    if (t3 < DAT_011a5594 * DAT_011a5594)
+    if (t3 < g_fProjectedPointDistance * g_fProjectedPointDistance)
     {
-        s2 = NiSqrt_004579e0(t3);
-        c = *reinterpret_cast<NiVecOps*>(&b)->FUN_00439e90(
-            &r3, reinterpret_cast<NiVecOps*>(&tmp)->ApplyScaled(&r8, DAT_011a5594 / s2));
+        s2 = ComputeSquareRoot(t3);
+        c = *reinterpret_cast<NiVecOps*>(&b)->ProjectileLaunched_00439e90(
+            &r3, reinterpret_cast<NiVecOps*>(&tmp)->ApplyScaled(&r8, g_fProjectedPointDistance / s2));
     }
 
     GetPitchYaw(out, a, c);
@@ -1355,22 +1358,23 @@ extern "C" void BGSProjectile_GetExplosion();
 
 struct TrajWeapon
 {
-    float FUN_00477900();
-    float FUN_006a78f0();
+    float GetRadiusBSUnits();
+    float GetTargetRadius_006a78f0();
 };
 
 void __cdecl CombatUtilities_GetTargetFiringLocation(TrajVec* out, void* a3, int mode);
 void __cdecl CombatUtilities_GetTargetVelocity(TrajVec* out, void* a3);
-void __cdecl BGSProjectile_UpdateState_009a8df0(TrajOut* out, Actor* target, TrajVec p, TrajVec q, void* a4, BGSProjectile* actor, float speed,
+void __cdecl GetProjectedPointForTarget(TrajOut* out, Actor* target, TrajVec p, TrajVec q, void* a4, BGSProjectile* actor, float speed,
                           bool flag);
 
-extern "C" double DAT_01012060;
-extern "C" int DAT_011cebd4;
-extern "C" int DAT_011cf270;
-extern "C" int DAT_011ceb5c;
+extern "C" double _gModifierZero_01012060;
+extern "C" int fCombatSplashDamageMaxSpeed;
+extern "C" int fCombatSplashDamageMinRadius;
+extern "C" int fCombatSplashDamageMinDamage;
 
-// Selects a trajectory mode from the target's auxiliary data and the actor's weapon/state, computes two vectors from a3, and delegates to FUN_009a8df0.
+// Selects a trajectory mode from the target's auxiliary data and the actor's weapon/state, computes two vectors from a3, and delegates to GetProjectedPointForTarget.
 // @fnv 0x009a8bf0
+// src: XBOX_DEBUG_PDB 0x009a8bf0
 // pdb: CombatUtilities::GetProjectedPointForTarget | CombatUtilities.obj | debug, call graph, high
 // pdb params: apAttacker, apTarget, apReleasePoint, apProjectile, afProjectileSpeed, abHighArc
 // pdb locals: targetLoc, targetVelocity, etargetSegmentInView, pcombatController, pactor, pexplosion, bfastProjectile
@@ -1388,7 +1392,7 @@ TrajOut* __cdecl ComputeTrajectory(TrajOut* apAttacker, Actor* aTargetLocation, 
         }
     }
 
-    if (abHighArc && apProjectile->GetGravity_00966980() != DAT_01012060)
+    if (abHighArc && apProjectile->BGSProjectile_GetGravity() != _gModifierZero_01012060)
     {
         mode = 2;
     }
@@ -1398,19 +1402,19 @@ TrajOut* __cdecl ComputeTrajectory(TrajOut* apAttacker, Actor* aTargetLocation, 
         TrajWeapon* w2 = reinterpret_cast<TrajWeapon* (__thiscall*)(BGSProjectile*)>(BGSProjectile_GetExplosion)(apProjectile);
         f5 = false;
         if (apProjectile->GetHitScan() || (double)apProjectile->GetFloatAtOffset68() >
-                                         *reinterpret_cast<SettingT<GameSettingCollection>*>(&DAT_011cebd4)->Float())
+                                         *reinterpret_cast<SettingT<GameSettingCollection>*>(&fCombatSplashDamageMaxSpeed)->Float())
         {
             f5 = true;
         }
         if (w2 != 0)
         {
-            if ((double)w2->FUN_00477900() >=
-                *reinterpret_cast<SettingT<GameSettingCollection>*>(&DAT_011cf270)->Float())
+            if ((double)w2->GetRadiusBSUnits() >=
+                *reinterpret_cast<SettingT<GameSettingCollection>*>(&fCombatSplashDamageMinRadius)->Float())
             {
                 if (!f5)
                 {
-                    if ((double)w2->FUN_006a78f0() >
-                        *reinterpret_cast<SettingT<GameSettingCollection>*>(&DAT_011ceb5c)->Float())
+                    if ((double)w2->GetTargetRadius_006a78f0() >
+                        *reinterpret_cast<SettingT<GameSettingCollection>*>(&fCombatSplashDamageMinDamage)->Float())
                     {
                         mode = 4;
                     }
@@ -1423,81 +1427,81 @@ TrajOut* __cdecl ComputeTrajectory(TrajOut* apAttacker, Actor* aTargetLocation, 
     CombatUtilities_GetTargetFiringLocation(&t3, aTargetVelocity, mode);
     TrajVec t2;
     CombatUtilities_GetTargetVelocity(&t2, aTargetVelocity);
-    BGSProjectile_UpdateState_009a8df0(apAttacker, aTargetLocation, t3, t2, apReleasePoint, apProjectile, afProjectileSpeed, abHighArc);
+    GetProjectedPointForTarget(apAttacker, aTargetLocation, t3, t2, apReleasePoint, apProjectile, afProjectileSpeed, abHighArc);
     return apAttacker;
 }
 
-namespace fnv_009a8d80 {
-struct S_009a8d80_P3
+namespace fnv_GetProjectedPointForTarget {
+struct GetProjectedPointForTarget_P3
 {
     float x;
     float y;
     float z;
-    S_009a8d80_P3()
+    GetProjectedPointForTarget_P3()
     {}
-    S_009a8d80_P3(float ax, float ay, float az)
+    GetProjectedPointForTarget_P3(float ax, float ay, float az)
     {
         x = ax;
         y = ay;
         z = az;
     }
 };
-extern S_009a8d80_P3 DAT_011f426c;
-struct S_009a8d80_Obj;
-S_009a8d80_P3 __cdecl BGSProjectile_UpdateState_009a8df0(TESObjectREFR* a1, S_009a8d80_P3 a2, S_009a8d80_P3 a3, S_009a8d80_Obj* a4,
+extern GetProjectedPointForTarget_P3 ZERO_011f426c;
+struct CombatUtilities_View;
+GetProjectedPointForTarget_P3 __cdecl GetProjectedPointForTarget(TESObjectREFR* a1, GetProjectedPointForTarget_P3 a2, GetProjectedPointForTarget_P3 a3, CombatUtilities_View* a4,
                                    BGSProjectile* a5, float a6, bool a7);
-// Forwards the reference, the point dereferenced from a2, DAT_011f426c, a3, a4, a5 and a6 to FUN_009a8df0 and returns its result.
+// Forwards the reference, the point dereferenced from a2, ZERO_011f426c, a3, a4, a5 and a6 to GetProjectedPointForTarget and returns its result.
 // @fnv 0x009a8d80
-// src: GUESS 0x009a8d80 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x009a8d80
 // pdb: CombatUtilities::GetProjectedPointForTarget | CombatUtilities.obj | debug, call graph, high
 // pdb params: apAttacker, aTargetLocation, apReleasePoint, apProjectile, afProjectileSpeed, abHighArc
-S_009a8d80_P3 __cdecl TESObjectREFR_ForwardCall_009a8d80(TESObjectREFR* apAttacker, const S_009a8d80_P3* aTargetLocation, S_009a8d80_Obj* apReleasePoint,
+GetProjectedPointForTarget_P3 __cdecl GetProjectedPointForTarget_009a8d80(TESObjectREFR* apAttacker, const GetProjectedPointForTarget_P3* aTargetLocation, CombatUtilities_View* apReleasePoint,
                                    BGSProjectile* apProjectile, float afProjectileSpeed, bool abHighArc)
 {
-    return BGSProjectile_UpdateState_009a8df0(apAttacker, *aTargetLocation, DAT_011f426c, apReleasePoint, apProjectile, afProjectileSpeed, abHighArc);
+    return GetProjectedPointForTarget(apAttacker, *aTargetLocation, ZERO_011f426c, apReleasePoint, apProjectile, afProjectileSpeed, abHighArc);
 }
-}  // namespace fnv_009a8d80
+}  // namespace fnv_GetProjectedPointForTarget
 
-struct FUN_009a8df0_vec
+struct CombatUtilities_vec
 {
-    void FUN_006815c0();
+    void GetItem_Class_006815c0();
     float x;
     float y;
     float z;
 };
 
-FUN_009a8df0_vec* __cdecl CombatUtilities_GetAttackerFiringLocation(FUN_009a8df0_vec* apAttacker, int a);
-void __cdecl CombatUtilities_GetProjectedPointForTarget(FUN_009a8df0_vec* aStartLocation, FUN_009a8df0_vec aTargetLocation, FUN_009a8df0_vec aTargetVelocity, FUN_009a8df0_vec afProjectileSpeed, float afProjectileGravity,
+CombatUtilities_vec* __cdecl CombatUtilities_GetAttackerFiringLocation(CombatUtilities_vec* apAttacker, int a);
+void __cdecl CombatUtilities_GetProjectedPointForTarget(CombatUtilities_vec* aStartLocation, CombatUtilities_vec aTargetLocation, CombatUtilities_vec aTargetVelocity, CombatUtilities_vec afProjectileSpeed, float afProjectileGravity,
                           float abHighArc, unsigned char flag);
 
 // @fnv 0x009a8df0
-// src: GUESS 0x009a8df0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x009a8df0
 // pdb: CombatUtilities::GetProjectedPointForTarget | CombatUtilities.obj | debug, call graph, high
 // pdb params: apAttacker, aTargetLocation, aTargetVelocity, apReleasePoint, apProjectile, afProjectileSpeed, abHighArc
 // pdb locals: releasePoint, fgravity
-FUN_009a8df0_vec* __cdecl BGSProjectile_UpdateState_009a8df0(FUN_009a8df0_vec* out, int a2, FUN_009a8df0_vec vecB, FUN_009a8df0_vec vecA,
-                                       FUN_009a8df0_vec* p28, BGSProjectile* obj, float a30, unsigned char a34)
+CombatUtilities_vec* __cdecl GetProjectedPointForTarget(CombatUtilities_vec* out, int a2, CombatUtilities_vec vecB, CombatUtilities_vec vecA,
+                                       CombatUtilities_vec* p28, BGSProjectile* obj, float a30, unsigned char a34)
 {
     float f;
-    FUN_009a8df0_vec L;
+    CombatUtilities_vec L;
 
     if (obj->GetHitScan())
     {
         *out = vecB;
         return out;
     }
-    L.FUN_006815c0();
+    L.GetItem_Class_006815c0();
     if (p28 != 0)
     {
         L = *p28;
     }
     else
     {
-        FUN_009a8df0_vec T;
+        CombatUtilities_vec T;
         L = *CombatUtilities_GetAttackerFiringLocation(&T, a2);
     }
-    f = obj->GetGravity_00966980() * DAT_011f1c00;
-    if ((double)a30 == DAT_01012060)
+    f = obj->BGSProjectile_GetGravity() * g_fWorldGravity;
+    if ((double)a30 == _gModifierZero_01012060)
     {
         a30 = obj->GetFloatAtOffset68();
     }
@@ -1509,30 +1513,30 @@ struct AimPoint
 {
     float x, y, z;
     AimPoint SubtractIntoVector(const AimPoint& kOther) const;
-    AimPoint FUN_00439e90(const AimPoint& kOther) const;
+    AimPoint ProjectileLaunched_00439e90(const AimPoint& kOther) const;
     AimPoint ApplyScaled(float fScale) const;
-    float FUN_00457990() const;
+    float Length_00457990() const;
 };
 
 struct AimIntSetting
 {
     int* Setting_Int();
 };
-extern AimIntSetting g_s_011cfc08;
+extern AimIntSetting iAimingNumIterations;
 
 float __cdecl ComputeLaunchAngle(float afDeltaXY, float afDeltaZ, float afSpeed, float afGravity, bool abLargeRoot);
 float __cdecl CombatUtilities_ComputeProjectileTime(float fDist, float fAngleDifference, float fSpeed);
 float __cdecl tan_0057dd70(float _X);
 
 // @fnv 0x009a8f00
-// src: XBOX_PDB 0x009a8f00
+// src: XBOX_DEBUG_PDB 0x009a8f00
 // pdb: CombatUtilities::GetProjectedPointForTarget | CombatUtilities.obj | debug, call graph, high
 // pdb params: aStartLocation, aTargetLocation, aTargetVelocity, afProjectileSpeed, afProjectileGravity, abHighArc
 // pdb locals: projLocation, ftime, inumIterations, fprojectedDistance, i, projectedVector, fprojectedVDistance, fangleX, fprojectedHDistance
 AimPoint __cdecl CombatUtilities_GetProjectedPointForTarget(AimPoint aStartLocation, AimPoint aTargetLocation, AimPoint aTargetVelocity, float afProjectileSpeed,
                               float afProjectileGravity, bool abHighArc)
 {
-    int iIterationsVal2 = *g_s_011cfc08.Setting_Int();
+    int iIterationsVal2 = *iAimingNumIterations.Setting_Int();
     if (aTargetVelocity.x == 0.0 && aTargetVelocity.y == 0.0 && aTargetVelocity.z == 0.0)
         iIterationsVal2 = 1;
     float kFTime = 0.0f;
@@ -1543,11 +1547,11 @@ AimPoint __cdecl CombatUtilities_GetProjectedPointForTarget(AimPoint aStartLocat
         for (int i = 0; i < iIterationsVal2; i++)
         {
             AimPoint kDiff = kPos4.SubtractIntoVector(aStartLocation);
-            fDist = kDiff.FUN_00457990();
+            fDist = kDiff.Length_00457990();
             if (fDist < 1.0 || fDist > 8192.0)
                 break;
             kFTime = fDist / afProjectileSpeed;
-            kPos4 = aTargetLocation.FUN_00439e90(aTargetVelocity.ApplyScaled(kFTime));
+            kPos4 = aTargetLocation.ProjectileLaunched_00439e90(aTargetVelocity.ApplyScaled(kFTime));
         }
     }
     else
@@ -1560,28 +1564,28 @@ AimPoint __cdecl CombatUtilities_GetProjectedPointForTarget(AimPoint aStartLocat
             AimPoint kDelta = kPos4.SubtractIntoVector(aStartLocation);
             kFHeight = kDelta.z;
             kDelta.z = 0.0f;
-            fHorizDistX = kDelta.FUN_00457990();
+            fHorizDistX = kDelta.Length_00457990();
             if (kFHeight > 8192.0 || fHorizDistX < 1.0 || fHorizDistX > 8192.0)
                 break;
             fAngleTmp = ComputeLaunchAngle(fHorizDistX, kFHeight, afProjectileSpeed, afProjectileGravity, abHighArc);
             kFTime = CombatUtilities_ComputeProjectileTime(fHorizDistX, fAngleTmp, afProjectileSpeed);
-            kPos4 = aTargetLocation.FUN_00439e90(aTargetVelocity.ApplyScaled(kFTime));
+            kPos4 = aTargetLocation.ProjectileLaunched_00439e90(aTargetVelocity.ApplyScaled(kFTime));
         }
         AimPoint kFlatVal2 = kPos4.SubtractIntoVector(aStartLocation);
         kFlatVal2.z = 0.0f;
-        fHorizDistX = kFlatVal2.FUN_00457990();
+        fHorizDistX = kFlatVal2.Length_00457990();
         kPos4.z = tan_0057dd70(fAngleTmp) * fHorizDistX + aStartLocation.z;
     }
     return kPos4;
 }
 
-struct S_009a9180_Weapon
+struct CombatUtilities_Weapon
 {
     float TESCombatStyle_GetWeaponMinRangeMult();
     float GetFieldAtOffset44();
 };
 
-struct S_009a9180_Data
+struct TESObjectWEAP_Data
 {
     float GetFloatAt120();
     float GetField124Float();
@@ -1589,24 +1593,24 @@ struct S_009a9180_Data
     BGSProjectile* GetOrFallback(int apWeaponHolder);
 };
 
-struct S_009a9180_Setting
+struct ComputeOptimalWeaponRanges_Setting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 
-extern S_009a9180_Setting DAT_011ce87c;
-extern S_009a9180_Setting DAT_011ceab0;
+extern ComputeOptimalWeaponRanges_Setting fCombatAbsoluteMaxRangeMult;
+extern ComputeOptimalWeaponRanges_Setting fCombatProjectileMaxRangeOptimalMult;
 
 // @fnv 0x009a9180
-// src: XBOX_PDB 0x009a9180
+// src: XBOX_RETAIL_PDB 0x009a9180
 // pdb: CombatUtilities::ComputeOptimalWeaponRanges | CombatUtilities.obj | retail, upstream name already matches, high
 // pdb params: apCombatController, apEquippedWeapon, arfMinRange, arfMaxRange, arfAbsoluteMaxRange
 // pdb locals: pcombatStyle, pprojectile, pexplosion, fmaxRange
-void CombatUtilities_ComputeOptimalWeaponRanges(Actor* apCombatController, S_009a9180_Data* apEquippedWeapon, float* arfMinRange, float* arfMaxRange, float* arfAbsoluteMaxRange)
+void CombatUtilities_ComputeOptimalWeaponRanges(Actor* apCombatController, TESObjectWEAP_Data* apEquippedWeapon, float* arfMinRange, float* arfMaxRange, float* arfAbsoluteMaxRange)
 {
     *arfMinRange = 512.0f;
     *arfMaxRange = 1024.0f;
-    S_009a9180_Weapon* pWeapon = (S_009a9180_Weapon*)apCombatController->GetCurrentCombatStyle();
+    CombatUtilities_Weapon* pWeapon = (CombatUtilities_Weapon*)apCombatController->GetCurrentCombatStyle();
     if (apEquippedWeapon)
     {
         *arfMinRange = apEquippedWeapon->GetFloatAt120();
@@ -1616,25 +1620,25 @@ void CombatUtilities_ComputeOptimalWeaponRanges(Actor* apCombatController, S_009
             *arfMinRange = pWeapon->TESCombatStyle_GetWeaponMinRangeMult() * *arfMinRange;
             *arfMaxRange = pWeapon->GetFieldAtOffset44() * *arfMaxRange;
         }
-        *arfAbsoluteMaxRange = *arfMaxRange * *DAT_011ce87c.Setting_Float_00403e20();
+        *arfAbsoluteMaxRange = *arfMaxRange * *fCombatAbsoluteMaxRangeMult.Float_00403e20();
         BGSProjectile* pObj = apEquippedWeapon->GetOrFallback(apCombatController->GetFieldBC());
         if (pObj)
         {
             float fValue = CombatUtilities_GetProjectileMaximumRange(pObj, 0.0f);
-            *arfMaxRange = BSMIN(*arfMaxRange, fValue * *DAT_011ceab0.Setting_Float_00403e20());
+            *arfMaxRange = BSMIN(*arfMaxRange, fValue * *fCombatProjectileMaxRangeOptimalMult.Float_00403e20());
             *arfAbsoluteMaxRange = BSMIN(*arfAbsoluteMaxRange, fValue);
             Standin77900* pProjectile = reinterpret_cast<Standin77900* (__thiscall*)(BGSProjectile*)>(BGSProjectile_GetExplosion)(pObj);
             if (pProjectile)
-                *arfMinRange = BSMAX_00404010(*arfMinRange, pProjectile->FUN_00477900());
+                *arfMinRange = PrjMax_00404010(*arfMinRange, pProjectile->GetRadiusBSUnits());
             *arfMinRange = BSMIN(*arfMinRange, *arfMaxRange - 256.0);
-            *arfMinRange = BSMAX_00404010(*arfMinRange, 0.0f);
+            *arfMinRange = PrjMax_00404010(*arfMinRange, 0.0f);
         }
     }
     else
     {
         *arfMinRange = pWeapon->TESCombatStyle_GetWeaponMinRangeMult() * *arfMinRange;
         *arfMaxRange = pWeapon->GetFieldAtOffset44() * *arfMaxRange;
-        *arfAbsoluteMaxRange = *arfMaxRange * *DAT_011ce87c.Setting_Float_00403e20();
+        *arfAbsoluteMaxRange = *arfMaxRange * *fCombatAbsoluteMaxRangeMult.Float_00403e20();
     }
 }
 
@@ -1645,17 +1649,17 @@ struct DebugPoint
     float z;
     DebugPoint SubtractIntoVector(const DebugPoint& kPt) const;
     DebugPoint ApplyScaled(float fScale) const;
-    DebugPoint FUN_00439e90(const DebugPoint& kPt) const;
+    DebugPoint ProjectileLaunched_00439e90(const DebugPoint& kPt) const;
 };
 
 extern TES* g_TES;
 
-class GlobalObject_0044f440
+class ConstructRegisteredFloatSetting_GlobalObject
 {
   public:
     float* Float();
 };
-extern GlobalObject_0044f440 g_011f1c24;
+extern ConstructRegisteredFloatSetting_GlobalObject fDebugCombatProjectileLOSTime;
 
 NiAVObject* __cdecl MakeLine(const DebugPoint& aStart, const NiColorA& aStartColor, const DebugPoint& aEnd,
                                  const NiColorA& aEndColor, bool abWithNoLightingProp);
@@ -1667,24 +1671,24 @@ void __cdecl DrawDebugLine(const DebugPoint& kStart, const DebugPoint& kEnd, int
 {
     NiColorA aKTipColor = pkTipColor ? *pkTipColor : NiColorA(1.0f, 0.0f, 0.0f, 1.0f);
     NiColorA kLineColor6 = pkLineColor ? *pkLineColor : NiColorA(1.0f, 1.0f, 0.0f, 1.0f);
-    DebugPoint kMid = bScaled ? (kEnd.SubtractIntoVector(kStart)).ApplyScaled(fScale).FUN_00439e90(kStart) : kEnd;
+    DebugPoint kMid = bScaled ? (kEnd.SubtractIntoVector(kStart)).ApplyScaled(fScale).ProjectileLaunched_00439e90(kStart) : kEnd;
     NiAVObject* pkLine_ = MakeLine(kStart, kLineColor6, kMid, kLineColor6, true);
-    g_TES->FUN_00458e20(pkLine_, *g_011f1c24.Float());
+    g_TES->AddTempDebugObject(pkLine_, *fDebugCombatProjectileLOSTime.Float());
     if (bScaled)
     {
         NiAVObject* pkSphere4 = CreateOctahedron(5.0f, aKTipColor, true);
         pkSphere4->UpdateProperties();
         pkSphere4->NiAVObject_SetTranslate(kMid);
-        g_TES->FUN_00458e20(pkSphere4, *g_011f1c24.Float());
+        g_TES->AddTempDebugObject(pkSphere4, *fDebugCombatProjectileLOSTime.Float());
         NiAVObject* pkTipLine = MakeLine(kMid, aKTipColor, kEnd, aKTipColor, true);
-        g_TES->FUN_00458e20(pkTipLine, *g_011f1c24.Float());
+        g_TES->AddTempDebugObject(pkTipLine, *fDebugCombatProjectileLOSTime.Float());
     }
 }
 
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting595;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting604;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting605;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting606;
+extern SettingT<GameSettingCollection> fCombatHitConeAngle_011cfa58;
+extern SettingT<GameSettingCollection> fCombatSweepHitConeAngle;
+extern SettingT<GameSettingCollection> fCombatOverheadHitConeAngle;
+extern SettingT<GameSettingCollection> fCombatUppercutHitConeAngle;
 
 // Returns the float value of one of four runtime float settings, chosen by id in the range 0x5c-0x66; ids outside that range use the default setting.
 // @fnv 0x009a6a40
@@ -1701,23 +1705,23 @@ float __cdecl GetCombatHitConesAngles(int aiSettingId)
         {
         case 0x5c:
         case 0x5d:
-            return *originalRuntimeFloatSetting605.Float();
+            return *fCombatOverheadHitConeAngle.Float();
             break;
         case 0x5e:
         case 0x5f:
         case 0x60:
-            return *originalRuntimeFloatSetting604.Float();
+            return *fCombatSweepHitConeAngle.Float();
             break;
         case 0x61:
-            return *originalRuntimeFloatSetting606.Float();
+            return *fCombatUppercutHitConeAngle.Float();
             break;
         default:
-            return *originalRuntimeFloatSetting595.Float();
+            return *fCombatHitConeAngle_011cfa58.Float();
         }
     }
     else
     {
-        return *originalRuntimeFloatSetting595.Float();
+        return *fCombatHitConeAngle_011cfa58.Float();
     }
 }
 
@@ -1748,36 +1752,36 @@ struct Effect
 struct Holder
 {
     Actor** __thiscall BSSimpleArray_NiAVObject_1024_GetAt(int i);
-    unsigned int __thiscall FUN_0044ddc0();
+    unsigned int __thiscall GetFlags_0044ddc0_2();
 };
 
 struct Mgr
 {
-    Holder* __thiscall FUN_009a4250(Actor* a);
+    Holder* __thiscall BGSSaveLoadChangesMap_GetChanges(Actor* a);
 };
 
 struct Glob
 {
-    Mgr* __thiscall FUN_00441110();
+    Mgr* __thiscall GetMinLevel_00441110();
 };
 
-struct FUN_006d5320
+struct WORLD_LOCATION
 {
     CombatPlan* obj;
     NiPoint3 pos;
     float angle;
     char dir;
     unsigned char flag;
-    FUN_006d5320();
+    WORLD_LOCATION();
 };
 
 void __cdecl ourMemset(void* p, int v, unsigned int n);
-extern Glob* DAT_011f1958;
-unsigned int __cdecl FUN_0042f5a0(unsigned int a, unsigned int b);
+extern Glob* BGSSaveLoadGlobalDataWorldspacePtr_011f1958_2;
+unsigned int __cdecl SpanIndex_0042f5a0(unsigned int a, unsigned int b);
 float __cdecl GetDirectionAngle(const NiPoint3& p);
 long __cdecl ScaleByRatio(float a);
 float __cdecl ScaleCharToFloat(char a);
-unsigned char FindSlot_009a98a0(unsigned int a, unsigned char b);
+unsigned char FindSlot(unsigned int a, unsigned char b);
 int ExpandFlagBits(int flags, char index);
 
 // @fnv 0x009a9a20
@@ -1787,12 +1791,12 @@ bool AssignCombatPlanAngles(Actor* apRef, Actor* apTargetRef)
     result = false;
     if (apRef == 0)
         return result;
-    Holder* ptr = DAT_011f1958->FUN_00441110()->FUN_009a4250(apRef);
+    Holder* ptr = BGSSaveLoadGlobalDataWorldspacePtr_011f1958_2->GetMinLevel_00441110()->BGSSaveLoadChangesMap_GetChanges(apRef);
     if (!!ptr)
     {
         CombatPlanningPosition layout;
-        layout.origin = *(CombatPoint3*)apRef->FUN_00436aa0();
-        FUN_006d5320 holder[64];
+        layout.origin = *(CombatPoint3*)apRef->GetAddTopicList_00436aa0();
+        WORLD_LOCATION holder[64];
         ourMemset(holder, 0, 0x600);
         {
             layout.count = 0;
@@ -1800,8 +1804,8 @@ bool AssignCombatPlanAngles(Actor* apRef, Actor* apTargetRef)
                 int kIter = 0;
                 unsigned int flags = 0;
                 unsigned int value;
-                value = ptr->FUN_0044ddc0();
-                value = FUN_0042f5a0(value, 0x40);
+                value = ptr->GetFlags_0044ddc0_2();
+                value = SpanIndex_0042f5a0(value, 0x40);
                 for (unsigned int e = 0; e < value; e++)
                 {
                     Actor* slot = *ptr->BSSimpleArray_NiAVObject_1024_GetAt(e);
@@ -1813,12 +1817,12 @@ bool AssignCombatPlanAngles(Actor* apRef, Actor* apTargetRef)
                             if ((m->CombatController_CombatPlanContainsAction(7) || m->CombatController_CombatPlanContainsAction(8)))
                             {
                                 holder[layout.count].obj = m;
-                                holder[layout.count].pos = *(NiPoint3*)slot->FUN_00436aa0();
+                                holder[layout.count].pos = *(NiPoint3*)slot->GetAddTopicList_00436aa0();
                                 holder[layout.count].angle =
                                     57.2957763671875f *
                                     GetDirectionAngle(holder[layout.count].pos.SubtractIntoVector(*(const NiPoint3*)&layout.origin));
                                 holder[layout.count].dir = (char)ScaleByRatio(holder[layout.count].angle);
-                                if ((m->FUN_004fd3e0() != 0) && (1 == m->FUN_004fd3e0()->GetType()))
+                                if ((m->GetHitSound_004fd3e0() != 0) && (1 == m->GetHitSound_004fd3e0()->GetType()))
                                 {
                                     holder[layout.count].flag = 1;
                                     kIter += 1;
@@ -1838,7 +1842,7 @@ bool AssignCombatPlanAngles(Actor* apRef, Actor* apTargetRef)
                         {
                             if (holder[j].flag)
                             {
-                                char val = FindSlot_009a98a0(flags, holder[j].dir);
+                                char val = FindSlot(flags, holder[j].dir);
                                 if (val != -1)
                                 {
                                     flags = ExpandFlagBits(flags, val);
@@ -1855,7 +1859,7 @@ bool AssignCombatPlanAngles(Actor* apRef, Actor* apTargetRef)
                     {
                         if (0 == holder[k].flag)
                         {
-                            char val = FindSlot_009a98a0(flags, holder[k].dir);
+                            char val = FindSlot(flags, holder[k].dir);
                             if (val != -1)
                             {
                                 flags = ExpandFlagBits(flags, val);
@@ -1874,28 +1878,29 @@ bool AssignCombatPlanAngles(Actor* apRef, Actor* apTargetRef)
     return result;
 }
 
-S_009a82b0_Point3 CombatUtilities_GetAttackerFiringLocationSimple(Actor* actor);
-S_009a6d70_Point CombatUtilities_GetAngleToProjectedPoint_009a8970(FUN_009a8df0_vec a, S_009a82b0_Point3 b, float time, CombatPoint3 target);
-// Calls FUN_009a8970 with FUN_009a8050's output, FUN_009a8250(actor), zero time, and target.
+GetAdjustedPosition_Point3 CombatUtilities_GetAttackerFiringLocationSimple(Actor* actor);
+CombatUtilities_Point GetAngleToProjectedPoint(CombatUtilities_vec a, GetAdjustedPosition_Point3 b, float time, CombatPoint3 target);
+// Calls GetAngleToProjectedPoint with GetAttackerFiringLocation's output, GetAttackerFiringLocationSimple(actor), zero time, and target.
 // @fnv 0x009a88e0
-// src: XBOX_PDB 0x009a88e0
+// src: XBOX_RETAIL_PDB 0x009a88e0
 // pdb: CombatUtilities::GetAngleToProjectedPoint | CombatUtilities.obj | retail, call graph (shared callers), high
 // pdb params: apAttacker, aProjectedPoint
 // pdb locals: fheading, attackerFiringLocation
-S_009a6d70_Point CombatUtilities_GetAngleToProjectedPoint(Actor* apAttacker, CombatPoint3 aProjectedPoint)
+CombatUtilities_Point CombatUtilities_GetAngleToProjectedPoint(Actor* apAttacker, CombatPoint3 aProjectedPoint)
 {
-    FUN_009a8df0_vec direction;
+    CombatUtilities_vec direction;
     CombatUtilities_GetAttackerFiringLocation(&direction, (int)apAttacker);
     float time = 0.0f;
-    return CombatUtilities_GetAngleToProjectedPoint_009a8970(direction, CombatUtilities_GetAttackerFiringLocationSimple(apAttacker), time, aProjectedPoint);
+    return GetAngleToProjectedPoint(direction, CombatUtilities_GetAttackerFiringLocationSimple(apAttacker), time, aProjectedPoint);
 }
 
-extern double DAT_0101ff58;
-float __cdecl NiASin_004b54c0(float fValue);
-float __cdecl FUN_004b1550(NiPoint3* pkPt);
+extern double kDouble_m3p14159;
+float __cdecl NiASin(float fValue);
+float __cdecl GetUnclampedZAngleFromVector(NiPoint3* pkPt);
 
 // Computes two angles from the point difference, adjusts each using the shown 2π bounds, and returns them in x and z.
 // @fnv 0x009a8af0
+// src: XBOX_RETAIL_PDB 0x009a8af0
 // pdb: CombatUtilities::GetAngleToProjectedPoint | CombatUtilities.obj | retail, call graph (shared callers), high
 // pdb params: apAttacker, aProjectedPoint
 // pdb locals: fheading, attackerFiringLocation
@@ -1905,28 +1910,28 @@ NiPoint3 GetPitchYaw(NiPoint3 aStartLocation, NiPoint3 aProjectedPoint)
     float fClampedPitch;
     NiPoint3 kPt = aProjectedPoint - aStartLocation;
     float m_fGlyphExtent = kPt.z;
-    float fLen = kPt.FUN_00457910();
-    float fAsin = NiASin_004b54c0(m_fGlyphExtent / fLen);
+    float fLen = kPt.NiPoint3_UnitizeGetLength();
+    float fAsin = NiASin(m_fGlyphExtent / fLen);
     fClampedPitch = -fAsin;
-    if (fClampedPitch <= DAT_0101ff58)
+    if (fClampedPitch <= kDouble_m3p14159)
         fClampedPitch += 6.2831854820251465;
     else if (fClampedPitch > 3.1415927410125732)
         fClampedPitch -= 6.2831854820251465;
-    fHeadingAngle = FUN_004b1550(&kPt);
+    fHeadingAngle = GetUnclampedZAngleFromVector(&kPt);
     float fResultYaw = fHeadingAngle;
-    if (fResultYaw <= DAT_0101ff58)
+    if (fResultYaw <= kDouble_m3p14159)
         fResultYaw += 6.2831854820251465;
     else if (fResultYaw > 3.1415927410125732)
         fResultYaw -= 6.2831854820251465;
     return NiPoint3(fClampedPitch, 0.0f, fResultYaw);
 }
 
-namespace s9a8050 {
+namespace CombatUtilities {
 
 struct Weapon
 {
     bool TESObjectWEAP_IsRangedWeapon();
-    int FUN_00446390();
+    int GetWeaponType_00446390();
 };
 
 struct Process
@@ -1934,13 +1939,13 @@ struct Process
     Weapon* GetCurrentWeapon();
 };
 
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* g_thePlayer_011dea3c_2;
 
 float CombatUtilities_GetAttackerFiringZOffset(Actor* apAttacker, int abIgnoreCrouch);
 
 // Returns a head or bone position when available; otherwise adds a height delta to the reference position.
 // @fnv 0x009a8050
-// src: XBOX_PDB 0x009a8050
+// src: XBOX_RETAIL_PDB 0x009a8050
 // pdb: CombatUtilities::GetAttackerFiringLocation | CombatUtilities.obj | retail, upstream name already matches, high
 // pdb params: apAttacker
 // pdb locals: shooterLocation, pcombatController, pweapon, bisPlayer, pactor, pactorAIProcess, pweaponNode, pbiped, pfireObject
@@ -1950,7 +1955,7 @@ CombatPoint3 CombatUtilities_GetAttackerFiringLocation(Actor* apAttacker)
     if (apAttacker->IsActor())
     {
         Actor* pkActor = apAttacker;
-        bool bIsPC = pkActor == DAT_011dea3c;
+        bool bIsPC = pkActor == g_thePlayer_011dea3c_2;
         Weapon* pkWeap = 0;
         // The shared process accessor is nonvirtual; the original dispatches through slot 0x428.
         Process* pkProc = reinterpret_cast<Process* (__thiscall*)(Actor*)>((*reinterpret_cast<void***>(pkActor))[0x428 / 4])(pkActor);
@@ -1960,12 +1965,12 @@ CombatPoint3 CombatUtilities_GetAttackerFiringLocation(Actor* apAttacker)
             pkWeap = (Weapon*)pkActor->Actor_GetCurrentWeapon();
         if (!pkWeap || pkWeap->TESObjectWEAP_IsRangedWeapon())
         {
-            NiNode* pkRoot = (NiNode*)pkActor->FUN_008d8520();
+            NiNode* pkRoot = (NiNode*)pkActor->BSShaderNoLightingProperty_GetBaseTexture();
             if (pkActor && pkRoot &&
-                (!pkWeap || pkWeap->FUN_00446390() == 0xa || pkWeap->FUN_00446390() == 0xb ||
-                 pkWeap->FUN_00446390() == 0xd || pkWeap->FUN_00446390() == 0xc))
+                (!pkWeap || pkWeap->GetWeaponType_00446390() == 0xa || pkWeap->GetWeaponType_00446390() == 0xb ||
+                 pkWeap->GetWeaponType_00446390() == 0xd || pkWeap->GetWeaponType_00446390() == 0xc))
             {
-                int iBone = bIsPC ? DAT_011dea3c->GetBiped(DAT_011dea3c->PlayerCharacter_Is3rdPerson()) : reinterpret_cast<int (__thiscall*)(Actor*)>((*reinterpret_cast<void***>(pkActor))[0x1EC / 4])(pkActor);
+                int iBone = bIsPC ? g_thePlayer_011dea3c_2->GetBiped(g_thePlayer_011dea3c_2->PlayerCharacter_Is3rdPerson()) : reinterpret_cast<int (__thiscall*)(Actor*)>((*reinterpret_cast<void***>(pkActor))[0x1EC / 4])(pkActor);
                 // The shared bone lookup is nonvirtual; this call uses the original slot 0x190.
                 NiAVObject* pkBone = reinterpret_cast<NiAVObject* (__thiscall*)(NiNode*, int)>(
                     (*reinterpret_cast<void***>(pkRoot))[100])(pkRoot, iBone);

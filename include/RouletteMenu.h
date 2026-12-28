@@ -17,9 +17,9 @@ public:
         void* pItem;
         ListNode* pNext;
 
-        int* FUN_006815c0();
-        ListNode* FUN_00726070();
-        void FUN_0063f7b0();
+        int* GetItem_Class_006815c0();
+        ListNode* BSstrcat_00726070();
+        void RemoveHead();
     };
 
     struct BetSlot
@@ -116,7 +116,7 @@ public:
 
     RouletteMenu();
     void SetTile(int id, Tile* tile);
-    void __thiscall FUN_007b9020();
+    void __thiscall RouletteMenu_View();
     void* __thiscall Destroy(unsigned int flags);
     bool SetBet(int);
     bool IsEyesListBelowThreshold(int);
@@ -134,12 +134,12 @@ public:
     void SpinWheel();
     void ResetBetChips();
     void SetBetChip();
-    void DoEnter_007bed00(int, Tile*);
-    void DoIdle_007bd2a0();
-    int GetMenuID_007b8f30();
-    void DestroyFields_007b9000();
+    void DoEnter(int, Tile*);
+    void DoIdle();
+    int ScalarDeletingDestructor();
+    void DestroyFields();
     NiNode* BlackJackMenu_SetupCamera();
-    int FUN_0059bb30();
-    Tile* FUN_00726070();
-    void FUN_00a1d910();
+    int GetThreadID_0059bb30();
+    Tile* BSstrcat_00726070();
+    void StartFadeOut();
 };

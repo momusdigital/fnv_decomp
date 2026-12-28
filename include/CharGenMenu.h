@@ -49,7 +49,7 @@ public:
     CharGenMenu();
     void SetTile(int id, Tile* tile);
     int __thiscall vf13();
-    int __thiscall GetMenuID_00753340();
+    int __thiscall ScalarDeletingDestructor();
     void SetDisplayString(Tile*);
     void UpdatePointCounter();
     bool HasAllSlotsSet();
@@ -57,6 +57,6 @@ public:
     void InitAttributeList();
     void InitSkillList();
     void HandleSkillMenuCommand(int, Tile*);
-    bool __thiscall UpdateState_00754150(int, float);
+    bool __thiscall DoGamepad(int, float);
     bool __thiscall HandleButton(int, float);
 };

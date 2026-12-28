@@ -25,7 +25,7 @@ public:
     BSFile* GetFile(int archive, int flags);
     void GetLookupFileName(int aeArchiveTypeIndex, char* apLookupFileName);
     bool GetDescription(char* apDescription, unsigned int aiBufferSize, char* apFileEntryTypeDescription);
-    void SetFileName_00c3cee0(const char* apFileName);
+    void QueuedFileEntry_SetFileName(const char* apFileName);
 
     char* pFileName;
     BSFileEntry* pFileEntry; // src: XBOX_RETAIL_PDB +0x2c (old: m_pFileEntry)

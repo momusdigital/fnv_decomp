@@ -9,7 +9,7 @@
 
 // Calls FindEntryIndex on the viewer at this-0x20 with a; if the returned index is non-negative, calls RemoveWorldData with it.
 // @fnv 0x00d64950
-// src: GUESS 0x00d64950 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x00d64950
 // pdb: hkpSweptTransformDisplayViewer::worldRemovedCallback | hkpSweptTransformDisplayViewer.obj | debug, vtable slot, medium
 // pdb params: world
 void hkpSweptTransformDisplayViewer::RemoveWorldDataIfFound(int a)
@@ -22,8 +22,8 @@ void hkpSweptTransformDisplayViewer::RemoveWorldDataIfFound(int a)
 
 extern "C" void hkpSweptTransformDisplayViewer_addWorld();
 // @fnv 0x00d647f0
-// src: GUESS 0x00d647f0 (confidence: low)
-void __fastcall hkpSweptTransformDisplayViewer_addWorld_Helper_00d647f0(void* self)
+// src: XBOX_RETAIL_PDB 0x00d647f0
+void __fastcall worldAddedCallback(void* self)
 {
     ((void(__thiscall*)(void*))hkpSweptTransformDisplayViewer_addWorld)((char*)self - 0x20);
 }
@@ -86,6 +86,7 @@ struct SweptVObj
 extern "C" int g_ptr_0x1268fd0;
 
 // @fnv 0x00d64120
+// src: XBOX_RETAIL_PDB 0x00d64120
 // pdb: hkpSweptTransformDisplayViewer::entityRemovedCallback | hkpSweptTransformDisplayViewer.obj | retail, upstream name already matches, high
 // pdb params: entity
 // This callback receives the entity-listener subobject.
@@ -163,7 +164,7 @@ void __fastcall hkpSweptTransformDisplayViewer_entityRemovedCallback(hkpEntityLi
     }
 }
 
-struct FUN_00d647b0_Pool
+struct hkpSweptTransformDisplayViewer_Pool
 {
     int unk00;
     int unk04;
@@ -196,24 +197,25 @@ struct FUN_00d647b0_Pool
     int m_uiItemCount;
 };
 
-typedef void(__thiscall* FUN_00d647b0_Handler)(hkpSweptTransformDisplayViewer* self, int item);
+typedef void(__thiscall* init_Handler)(hkpSweptTransformDisplayViewer* self, int item);
 
 // @fnv 0x00d647b0
+// src: XBOX_RETAIL_PDB 0x00d647b0
 // pdb: hkpSweptTransformDisplayViewer::init | hkpSweptTransformDisplayViewer.obj | retail, vtable slot, high
 void hkpSweptTransformDisplayViewer::NotifyItems()
 {
     // init receives the hkProcess subobject, eight bytes into the viewer.
-    if ((*(FUN_00d647b0_Pool**)((char*)this + 0x1c)) != 0)
+    if ((*(hkpSweptTransformDisplayViewer_Pool**)((char*)this + 0x1c)) != 0)
     {
         int i = 0;
-        if ((*(FUN_00d647b0_Pool**)((char*)this + 0x1c))->m_uiItemCount > i)
+        if ((*(hkpSweptTransformDisplayViewer_Pool**)((char*)this + 0x1c))->m_uiItemCount > i)
         {
             hkpSweptTransformDisplayViewer* listener = (hkpSweptTransformDisplayViewer*)((char*)this - 8);
             do
             {
-                ((FUN_00d647b0_Handler)hkpSweptTransformDisplayViewer_addWorld)(listener, (*(FUN_00d647b0_Pool**)((char*)this + 0x1c))->m_items[i]);
+                ((init_Handler)hkpSweptTransformDisplayViewer_addWorld)(listener, (*(hkpSweptTransformDisplayViewer_Pool**)((char*)this + 0x1c))->m_items[i]);
                 i++;
-            } while (i < (*(FUN_00d647b0_Pool**)((char*)this + 0x1c))->m_uiItemCount);
+            } while (i < (*(hkpSweptTransformDisplayViewer_Pool**)((char*)this + 0x1c))->m_uiItemCount);
         }
     }
 }
@@ -300,9 +302,9 @@ void hkpSweptTransformDisplayViewer::RemoveWorldData(int index)
 }
 
 class BSAudio;
-namespace fnv_00d648c0 {
+namespace fnv_Destroy {
 BSAudio* __cdecl hkMemoryRouter_getInstance();
-extern int DAT_010d1918, DAT_010d18f8, DAT_010d18e8, DAT_010d18cc, DAT_010d18bc, DAT_010ccf7c;
+extern int hkpSweptTransformDisplayViewer_vtable_010d1918, hkpSweptTransformDisplayViewer_vtable_010d18f8, hkpSweptTransformDisplayViewer_vtable_010d18e8, hkpSweptTransformDisplayViewer_vtable_010d18cc, hkpSweptTransformDisplayViewer_vtable, hkpWorldPostSimulationListener_vtable;
 __forceinline void ResetWorldData(hkpSweptTransformDisplayViewer::WorldDataList& data)
 {
     data.m_data = 0;
@@ -314,11 +316,11 @@ __forceinline void ResetWorldData(hkpSweptTransformDisplayViewer::WorldDataList&
 void __fastcall Destroy(hkpSweptTransformDisplayViewer* self)
 {
     int i = self->m_kWorldDataList.m_iElementCount - 1;
-    *(int*)(self) = (int)&DAT_010d1918;
-    *(int*)((char*)self + 0x08) = (int)&DAT_010d18f8;
-    *(int*)((char*)self + 0x20) = (int)&DAT_010d18e8;
-    *(int*)((char*)self + 0x28) = (int)&DAT_010d18cc;
-    *(int*)((char*)self + 0x2c) = (int)&DAT_010d18bc;
+    *(int*)(self) = (int)&hkpSweptTransformDisplayViewer_vtable_010d1918;
+    *(int*)((char*)self + 0x08) = (int)&hkpSweptTransformDisplayViewer_vtable_010d18f8;
+    *(int*)((char*)self + 0x20) = (int)&hkpSweptTransformDisplayViewer_vtable_010d18e8;
+    *(int*)((char*)self + 0x28) = (int)&hkpSweptTransformDisplayViewer_vtable_010d18cc;
+    *(int*)((char*)self + 0x2c) = (int)&hkpSweptTransformDisplayViewer_vtable;
     if (i >= 0)
     {
         do
@@ -336,11 +338,11 @@ void __fastcall Destroy(hkpSweptTransformDisplayViewer* self)
         ((void(__thiscall*)(hkMemoryAllocator*, void*, unsigned int))(*(void***)a)[4])(
             a, self->m_kWorldDataList.m_data, (uiCapBits & 0x3fffffffu) * 4);
     ResetWorldData(self->m_kWorldDataList);
-    *(int*)((char*)self + 0x2c) = (int)&DAT_010ccf7c;
+    *(int*)((char*)self + 0x2c) = (int)&hkpWorldPostSimulationListener_vtable;
     *(int*)((char*)self + 0x28) = (int)"pFU";
-    return self->FUN_00ddcc60();
+    return self->hkpWorldViewerBase_View();
 }
-}  // namespace fnv_00d648c0
+}  // namespace fnv_Destroy
 
 #include <xmmintrin.h>
 struct __declspec(align(16)) D64020Vector4
@@ -474,6 +476,7 @@ struct D64020Constraint
 
 // Builds two D64020Transforms from the constraint's rotation and pivot pairs and submits them to the display handler for rendering.
 // @fnv 0x00d64020
+// src: XBOX_RETAIL_PDB 0x00d64020
 // pdb: hkpSweptTransformDisplayViewer::inactiveEntityMovedCallback | hkpSweptTransformDisplayViewer.obj | retail, vtable slot, high
 // pdb params: entity
 // pdb locals: t0, t1
@@ -500,37 +503,39 @@ void __fastcall DisplayConstraintPivots(hkpWorldPostSimulationListener* self, vo
 // pdb: hkpSweptTransformDisplayViewer::`scalar deleting destructor' | hkpSweptTransformDisplayViewer.obj | retail, vtable slot, high
 void* __fastcall DeleteSweptTransformViewer(hkpSweptTransformDisplayViewer* self, void*, unsigned int flags)
 {
-    fnv_00d648c0::Destroy(self);
+    fnv_Destroy::Destroy(self);
     if (flags & 1)
         hkMemoryRouter_getInstance().heap().ReleaseBlock(self, self->m_memSizeAndFlags);
     return self;
 }
 
 // @fnv 0x00d64980
-// src: GUESS 0x00d64980 (confidence: low)
-__declspec(naked) void Object_ProcessState_00d64980()
+// src: EXE 0x00d64980
+__declspec(naked) void hkProcess_ScalarDeletingDestructor()
 {
     __asm { sub ecx, 8 }
     __asm { jmp DeleteSweptTransformViewer }
 }
 
 // @fnv 0x00d64990
-__declspec(naked) void FUN_00d64990()
+// src: EXE 0x00d64990
+__declspec(naked) void ScalarDeletingDestructor()
 {
     __asm { sub ecx, 28h }
     __asm { jmp DeleteSweptTransformViewer }
 }
 
 // @fnv 0x00d649a0
-// src: GUESS 0x00d649a0 (confidence: low)
-__declspec(naked) void Object_ProcessState_00d649a0()
+// src: EXE 0x00d649a0
+__declspec(naked) void hkpWorldPostSimulationListener_ScalarDeletingDestructor()
 {
     __asm { sub ecx, 2ch }
     __asm { jmp DeleteSweptTransformViewer }
 }
 
 // @fnv 0x00d649b0
-__declspec(naked) void FUN_00d649b0()
+// src: EXE 0x00d649b0
+__declspec(naked) void hkpPhysicsContextWorldListener_ScalarDeletingDestructor()
 {
     __asm { sub ecx, 20h }
     __asm { jmp DeleteSweptTransformViewer }

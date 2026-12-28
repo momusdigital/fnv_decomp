@@ -21,6 +21,6 @@ public:
     int GetCullResult();
     int Explosion_IsDistant();
     void TESObjectCELL_ClearLocationMarkers();
-    void* FUN_004a6110(unsigned int);
-    CellPoint3* FUN_00413f40();
+    void* ScalarDeletingDestructor(unsigned int);
+    CellPoint3* GetName_Class();
 };

@@ -4,23 +4,23 @@
 
 // src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern int g_01202500;
+extern int g_kPrecipitationParticleRTTI_0;
 int* __cdecl NiPSysMeshEmitter_GetRTTI();
 struct NiAVObject;
-extern void* g_01202508;
+extern void* g_kPrecipitationGeometryRTTI;
 void* __cdecl NiPSysCylinderEmitter_GetRTTI();
 
 extern "C" int __cdecl Runtime_GetRandomNumber_Thunk();
-extern double DAT_01029790;
+extern double g_C273D0RandMax_01029790;
 
 // @fnv 0x00639780
-// src: GUESS 0x00639780 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00639780
 // pdb: NiUnitRandom | Precipitation.obj | debug, call graph, medium
-float __cdecl Object_ProcessAndReturnValue_00639780()
+float __cdecl NiUnitRandom_00639780()
 {
     int v;
     float result;
     v = Runtime_GetRandomNumber_Thunk();
-    result = (float)v / DAT_01029790;
+    result = (float)v / g_C273D0RandMax_01029790;
     return result;
 }

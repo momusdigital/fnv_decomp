@@ -20,7 +20,7 @@ struct NiPSysInitialRotSpeedCtlr
     void __thiscall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr*);
     void __thiscall AppendString(StrArr* pkStrings);
 };
-// Appends a string obtained from FUN_00a7d330(g_012026e0) to pkStrings, growing the array by its growth step when full.
+// Appends a string obtained from NiGetViewerString(g_012026e0) to pkStrings, growing the array by its growth step when full.
 // @fnv 0x00c2a000
 // pdb: NiPSysInitialRotSpeedCtlr::GetViewerStrings | NiPSysInitialRotSpeedCtlr.obj | retail, object-file run extension, low
 // pdb params: pkStrings
@@ -36,40 +36,40 @@ void __thiscall NiPSysInitialRotSpeedCtlr::AppendString(StrArr* pkStrings)
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
-extern char DAT_010bedbc[];
+extern char NiPSysInitialRotSpeedCtlr_vtable[];
 
 struct CtorBase_cls
 {
     void ctorBase();
 };
 
-struct FUN_00c29fb0_cls
+struct NiPSysInitialRotSpeedCtlr_View
 {
     void* m_vtbl;
     unsigned int unk04;
     unsigned int unk08;
-    void FUN_00c32de0(void* obj, unsigned int a1);
+    void CopyMemberData_00c32de0(void* obj, unsigned int a1);
     void* NiPSysInitialRotSpeedCtlr_CreateClone(unsigned int kCloning);
 };
 
-// Allocates a 0x40-byte object, runs its base constructor, sets its vtable, passes it to FUN_00c32de0 with a1, and returns it.
+// Allocates a 0x40-byte object, runs its base constructor, sets its vtable, passes it to CopyMemberData_00c32de0 with a1, and returns it.
 // @fnv 0x00c29fb0
-// src: XBOX_PDB 0x00c29fb0
+// src: XBOX_RETAIL_PDB 0x00c29fb0
 // pdb: NiPSysInitialRotSpeedCtlr::CreateClone | NiPSysInitialRotSpeedCtlr.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-void* FUN_00c29fb0_cls::NiPSysInitialRotSpeedCtlr_CreateClone(unsigned int kCloning)
+void* NiPSysInitialRotSpeedCtlr_View::NiPSysInitialRotSpeedCtlr_CreateClone(unsigned int kCloning)
 {
-    FUN_00c29fb0_cls* p = (FUN_00c29fb0_cls*)Object_DispatchCommandFour(0x40);
+    NiPSysInitialRotSpeedCtlr_View* p = (NiPSysInitialRotSpeedCtlr_View*)Object_DispatchCommandFour(0x40);
     if (p != 0)
     {
         ((CtorBase_cls*)p)->ctorBase();
-        p->m_vtbl = (void*)&DAT_010bedbc;
+        p->m_vtbl = (void*)&NiPSysInitialRotSpeedCtlr_vtable;
     }
     else
     {
         p = 0;
     }
-    this->FUN_00c32de0(p, kCloning);
+    this->CopyMemberData_00c32de0(p, kCloning);
     return p;
 }

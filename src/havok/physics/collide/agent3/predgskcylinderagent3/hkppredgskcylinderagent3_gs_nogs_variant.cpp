@@ -51,7 +51,7 @@ struct Manager
 };
 extern "C" Manager* __cdecl hkMemoryRouter_getInstance();
 extern "C" void __cdecl hkPredGskAgent3_sepNormal(void*, void*, void*, void*);
-extern double DAT_010cf218;
+extern double kDouble_0p002;
 struct Node
 {
     int unk00;
@@ -139,10 +139,10 @@ struct D40AF0Mask
 };
 static void convertCylinderCacheToCapsuleCache(D40AF0State* s, D40AF0Mask* m);
 void D40AF0Caller(D40AF0State* s, D40AF0Mask* m);
-void __fastcall FUN_00c905b0(void* selfVal);
+void __fastcall hkReferencedObject_removeReference(void* selfVal);
 static void restoreOriginalShapesInCdBodies(void** cdBodies, void** originalCdBodies);
-extern void** volatile g_d409d0_vals;
-extern void** volatile g_d409d0_slots;
+extern void** volatile restoreOriginalShapesInCdBodies_vals;
+extern void** volatile restoreOriginalShapesInCdBodies_slots;
 void d409d0_probe_caller(void);
 inline void* operator new(unsigned int, void* p) throw()
 {
@@ -178,7 +178,7 @@ struct D40A10Shape
     float unk34;
     float unk38;
     float unk3c;
-    float FUN_00d571a0();
+    float GetVal();
 };
 struct D40A10Node
 {
@@ -187,7 +187,7 @@ struct D40A10Node
     short unk06;
     int unk08;
     int unk0c;
-    D40A10Node* FUN_00d22590(float* vertexA, float* vertexB, float val);
+    D40A10Node* hkpCapsuleShape_Class(float* vertexA, float* vertexB, float val);
 };
 struct D40A10Entry
 {
@@ -268,9 +268,9 @@ struct Shape : ShapeHeader
 {
     CylAgentVector4 minBound, maxBound;
 
-    float FUN_00d571a0();
-    void FUN_00c905b0();
-    Shape* FUN_00d22590(CylAgentVector4*, CylAgentVector4*, float);
+    float GetVal();
+    void hkReferencedObject_removeReference();
+    Shape* hkpCapsuleShape_Class(CylAgentVector4*, CylAgentVector4*, float);
 };
 
 struct Body
@@ -347,12 +347,12 @@ struct Trace
     unsigned int* end;
 };
 
-extern unsigned long DAT_0126835c;
-extern const char str_010cf220[], str_010c41f8[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern const char str_TtPredGskf3[], g_CFFCF0TimerEnd_010c41f8_2[];
 
 void profile(const char* label)
 {
-    Trace* t = (Trace*)TlsGetValue(DAT_0126835c);
+    Trace* t = (Trace*)TlsGetValue(g_pMonitorStream_0126835c);
     volatile unsigned int* cursor = t->current;
     if (cursor < t->end)
     {
@@ -3501,8 +3501,8 @@ __forceinline Shape* makeShape(Shape* shape)
     Shape* p = (Shape*)hkMemoryRouter_getInstance()->allocator->allocate(64);
     p->allocationSize = 64;
     float radius = shape->radius;
-    float inflated = (float)(shape->FUN_00d571a0() + radius + 0.0020000000949949026);
-    return p->FUN_00d22590(&shape->minBound, &shape->maxBound, inflated);
+    float inflated = (float)(shape->GetVal() + radius + 0.0020000000949949026);
+    return p->hkpCapsuleShape_Class(&shape->minBound, &shape->maxBound, inflated);
 }
 
 struct Frame
@@ -3582,7 +3582,7 @@ struct VecArg
     }
 };
 // @fnv 0x00d40d80
-// src: COMMUNITY 0x00d40d80
+// src: XBOX_RETAIL_PDB 0x00d40d80
 // pdb: hkPredGskCylinderAgent3::process | hkpPredGskCylinderAgent3.obj | retail, upstream name already matches, high
 // pdb params: input, entry, agentData, separatingNormal, output
 // pdb locals: cdBodies, isCylinder, temporaryCdBodies, isReplacedWithCapsule, originalCdBodies, checkForCylinderSeparatingNormal, axis, assertBuf, ostr, work, tmpGskCache
@@ -3592,11 +3592,11 @@ Cache* __cdecl hkPredGskCylinderAgent3_process(Agent3ProcessInput* input, State*
     volatile unsigned int* stampCursor;
     volatile unsigned int stampTicks;
 
-    stampTrace = (Trace*)TlsGetValue(DAT_0126835c);
+    stampTrace = (Trace*)TlsGetValue(g_pMonitorStream_0126835c);
     stampCursor = stampTrace->current;
     if (stampCursor < stampTrace->end)
     {
-        stampCursor[0] = (unsigned int)str_010cf220;
+        stampCursor[0] = (unsigned int)str_TtPredGskf3;
         _ReadWriteBarrier();
         stampTicks = (unsigned int)__rdtsc();
         stampCursor[1] = stampTicks;
@@ -3780,7 +3780,7 @@ Cache* __cdecl hkPredGskCylinderAgent3_process(Agent3ProcessInput* input, State*
                 scalarScratch.node = mgr->allocator->allocate(0x40);
                 scalarScratch.node->unk04 = 0x40;
                 float v = record->unk10;
-                float val = (v + record->GetVal()) + DAT_010cf218;
+                float val = (v + record->GetVal()) + kDouble_0p002;
                 scalarScratch.node =
                     scalarScratch.node->Init(&((Shape*)record)->minBound, &((Shape*)record)->maxBound, val);
                 Shape* shape = (Shape*)scalarScratch.node;
@@ -3910,7 +3910,7 @@ distant:
                 Node* node = mgr->allocator->allocate(64);
                 node->unk04 = 64;
                 lateScratch.radius = record->unk10;
-                lateScratch.inflated = (float)(record->GetVal() + lateScratch.radius + DAT_010cf218);
+                lateScratch.inflated = (float)(record->GetVal() + lateScratch.radius + kDouble_0p002);
                 Shape* shape =
                     (Shape*)node->Init(&((Shape*)record)->minBound, &((Shape*)record)->maxBound, lateScratch.inflated);
                 if (&frames[k])
@@ -3977,17 +3977,17 @@ cleanup:
     for (int m = 0; m < 2; ++m)
         if (saved[m])
         {
-            (*bodies[m])->shape->FUN_00c905b0();
+            (*bodies[m])->shape->hkReferencedObject_removeReference();
             *bodies[m] = saved[m];
         }
 
     entry->numContacts = contact->numContacts;
 
-    stampTrace = (Trace*)TlsGetValue(DAT_0126835c);
+    stampTrace = (Trace*)TlsGetValue(g_pMonitorStream_0126835c);
     stampCursor = stampTrace->current;
     if (stampCursor < stampTrace->end)
     {
-        stampCursor[0] = (unsigned int)str_010c41f8;
+        stampCursor[0] = (unsigned int)g_CFFCF0TimerEnd_010c41f8_2;
         _ReadWriteBarrier();
         stampTicks = (unsigned int)__rdtsc();
         stampCursor[1] = stampTicks;

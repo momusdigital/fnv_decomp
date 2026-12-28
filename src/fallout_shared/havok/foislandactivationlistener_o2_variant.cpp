@@ -8,22 +8,22 @@
 #include "../../../include/NiPoint3.h"
 
 extern "C" void __cdecl _Deallocate(void*);
-extern int DAT_0104de10;
-extern int DAT_011f942c;
+extern int MyBase4_vtable;
+extern int g_iMotionBlurredObjectCount;
 void BSShaderManager_ResetMotionBluredObject();
 struct hkVector4;
 struct NiTransform;
 struct TopicH
 {
     NiPoint3* GetAddTopicList();
-    NiPoint3& _ref_006815c0();
+    NiPoint3& GetItem_ref_006815c0();
 };
-void HK2NI_00624b10(NiTransform*, NiPoint3*);
+void GethkTransform(NiTransform*, NiPoint3*);
 NiPoint3& SetNiPoint3FromHkVector4(NiPoint3&, const hkVector4&);
 NiTransform* HK2NI_00624ad0(NiTransform* arNiTran, TopicH* arhkTran);
 
-// FUN_00624be0 : 8-byte MSVC this-adjusting (virtual) thunk.
-//     sub ecx, 0x4 ; jmp FUN_00624190
+// ForwardIslandEntityListenerSlot0 : 8-byte MSVC this-adjusting (virtual) thunk.
+//     sub ecx, 0x4 ; jmp ScalarDeletingDestructor
 //
 // MSVC emits such a stub in the vtable of a class that inherits the same
 // virtual slot through two bases: the slot of the second base holds a tiny
@@ -37,12 +37,12 @@ NiTransform* HK2NI_00624ad0(NiTransform* arNiTran, TopicH* arhkTran);
 // adjusting thunk.
 struct IslandPrimaryBase
 {
-    virtual void AdjustThisAndForward_00624be0();
+    virtual void ForwardIslandEntityListenerSlot0();
 };
 
 struct IslandSecondaryBase
 {
-    virtual void AdjustThisAndForward_00624be0();
+    virtual void ForwardIslandEntityListenerSlot0();
 };
 
 struct IslandDerived : IslandPrimaryBase, IslandSecondaryBase
@@ -50,7 +50,7 @@ struct IslandDerived : IslandPrimaryBase, IslandSecondaryBase
     IslandDerived();
 // @fnv 0x00624be0
 // src: GUESS 0x00624be0 (confidence: low)
-    virtual void AdjustThisAndForward_00624be0();
+    virtual void ForwardIslandEntityListenerSlot0();
 };
 
 IslandDerived::IslandDerived()

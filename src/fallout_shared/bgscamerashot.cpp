@@ -1,6 +1,6 @@
-extern "C" const double DAT_01032980;
-extern "C" const char DAT_01032930[];
-extern "C" const float DAT_0101e2bc;
+extern "C" const double kDouble_0p0001;
+extern "C" const char str_BadVATSCameraShotDataHasAGlobalTime[];
+extern "C" const float kFloat_0p1_0101e2bc;
 
 // fallout_shared/bgscamerashot.cpp: BGSCameraShot (16 functions)
 
@@ -38,16 +38,17 @@ void BGSCameraShot::ResetFormData()
 }
 
 // @fnv 0x0058c550
+// src: XBOX_RETAIL_PDB 0x0058c550
 // pdb: BGSCameraShot::InitItem | BGSCameraShot.obj | retail, string-set bridge, high
 void BGSCameraShot::InitItem()
 {
     if (GetInitialized())
         return;
     TESImageSpaceModifiableForm::InitItem(this);
-    if (Data.m_fTimeMultiplier < DAT_01032980)
+    if (Data.m_fTimeMultiplier < kDouble_0p0001)
     {
-        Warning(DAT_01032930, GetName());
-        Data.m_fTimeMultiplier = DAT_0101e2bc;
+        Warning(str_BadVATSCameraShotDataHasAGlobalTime, GetName());
+        Data.m_fTimeMultiplier = kFloat_0p1_0101e2bc;
     }
     SetInitializationState(true);
 }
@@ -78,6 +79,7 @@ void BGSCameraShot::ResetCameraShot()
 
 // Reads a BGSCameraShot record from a TESFile: validates the form type, then parses EDID, OBND, MODL/MODT, MNAM and DATA chunks into the shot's data.
 // @fnv 0x0058c090
+// src: XBOX_RETAIL_PDB 0x0058c090
 // pdb: BGSCameraShot::Load | BGSCameraShot.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage, uitemp, tempdata
@@ -117,7 +119,7 @@ bool BGSCameraShot::Load(TESFile* apFile)
                 memset(&legacyData, 0, 32);
                 ((BGSImpactData*)this)->ReadTypedData(apFile, &legacyData, 32);
                 if (apFile->IsEndianConversionRequired())
-                    legacyData.ProcessState_0058c2e0();
+                    legacyData.Endian();
                 Data.m_eAction = (BGSCameraShot__CAM_ACTION)legacyData.action;
                 Data.pInputFile = (BGSCameraShot__CAM_OBJECT)legacyData.location;
                 Data.m_eAttacker = (BGSCameraShot__CAM_OBJECT)legacyData.target;
@@ -147,7 +149,7 @@ template <int N> struct EndianSizeTag
 };
 void __cdecl BSEndian(int*, EndianSizeTag<3>);
 
-struct FUN_0058c2e0_shell
+struct BGSCameraShot_OLD_CAMERA_SHOT_DATA
 {
     int field_0x00;
     int field_0x04;
@@ -157,14 +159,14 @@ struct FUN_0058c2e0_shell
     int field_0x14;
     int field_0x18;
     int field_0x1c;
-    void ProcessState_0058c2e0();
+    void Endian();
 };
 
 // Byte-swaps all eight 32-bit fields of the object via BSEndian, in the order 0x10, 0x14, 0x00, 0x04, 0x08, 0x0c, 0x18, 0x1c.
 // @fnv 0x0058c2e0
-// src: GUESS 0x0058c2e0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0058c2e0
 // pdb: BGSCameraShot::OLD_CAMERA_SHOT_DATA::Endian | BGSCameraShot.obj | debug, object-file gap fill, medium
-void FUN_0058c2e0_shell::ProcessState_0058c2e0()
+void BGSCameraShot_OLD_CAMERA_SHOT_DATA::Endian()
 {
     BSEndian(&field_0x10, EndianSizeTag<3>());
     BSEndian(&field_0x14, EndianSizeTag<3>());
@@ -177,12 +179,13 @@ void FUN_0058c2e0_shell::ProcessState_0058c2e0()
 }
 
 void* __memcpy(void*, const void*, unsigned int);
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
 // Casts apCopy to BGSCameraShot, returns if it fails, then copies the base form and 0x28 bytes from offset 0x38 into this.
 // @fnv 0x0058bfc0
+// src: XBOX_RETAIL_PDB 0x0058bfc0
 // pdb: BGSCameraShot::Copy | BGSCameraShot.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -192,12 +195,12 @@ void BGSCameraShot::CopyFrom(const TESForm* apCopy)
     pcopy = dynamic_cast<BGSCameraShot*>(const_cast<TESForm*>(apCopy));
     if (!pcopy)
         return;
-    ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents((TESForm*)pcopy);
+    ((Copy_Class_005e78f0*)this)->TESForm_CopyAllComponents((TESForm*)pcopy);
     __memcpy(&Data, &pcopy->Data, 0x28);
 }
 
 // @fnv 0x0058d630
-// src: XBOX_PDB 0x0058d630
+// src: XBOX_DEBUG_PDB 0x0058d630
 // pdb: BGSCameraShot::IsInitialized | BGSCameraShot.obj | debug, upstream name already matches, high
 bool BGSCameraShot::IsInitialized()
 {
@@ -210,12 +213,13 @@ bool BGSCameraShot::IsInitialized()
     return false;
 }
 
-struct FUN_005e79a0_t
+struct Compare_Class
 {
     bool TESForm_CompareAllComponents(TESForm*);
 };
 int _memcmp(const void*, const void*, unsigned int);
 // @fnv 0x0058c020
+// src: XBOX_RETAIL_PDB 0x0058c020
 // pdb: BGSCameraShot::Compare | BGSCameraShot.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -224,18 +228,18 @@ bool BGSCameraShot::Compare(TESForm* apCompare)
     BGSCameraShot* pCameraShot = dynamic_cast<BGSCameraShot*>(apCompare);
     if (!pCameraShot)
         return true;
-    if (reinterpret_cast<FUN_005e79a0_t*>(this)->TESForm_CompareAllComponents(pCameraShot))
+    if (reinterpret_cast<Compare_Class*>(this)->TESForm_CompareAllComponents(pCameraShot))
         return true;
     if (_memcmp(&Data, &pCameraShot->Data, 0x28))
         return true;
     return false;
 }
 
-struct FUN_00487450_shell
+struct TESImageSpaceModifiableForm_View
 {
-    void FUN_00487450();
+    void TESImageSpaceModifiableForm_Save();
 };
-struct FUN_00485e00_shell
+struct SaveData_Class
 {
     void TESForm___SaveData(int, int);
 };
@@ -249,6 +253,7 @@ public:
 };
 
 // @fnv 0x0058c4d0
+// src: XBOX_RETAIL_PDB 0x0058c4d0
 // pdb: BGSCameraShot::Save | BGSCameraShot.obj | retail, vtable slot, high
 void BGSCameraShotRecordWriter::SaveForm()
 {
@@ -256,10 +261,10 @@ void BGSCameraShotRecordWriter::SaveForm()
     ((TESModel*)((char*)this + 0x18))->WriteToBuffer(0x4C444F4D, 0x54444F4D);
     if (TESForm_QEndianSwapOnSave())
         Data.BGSCameraShot_CAMERA_SHOT_DATA_Endian();
-    ((FUN_00485e00_shell*)this)->TESForm___SaveData((int)((char*)this + 0x38), 0x28);
+    ((SaveData_Class*)this)->TESForm___SaveData((int)((char*)this + 0x38), 0x28);
     if (TESForm_QEndianSwapOnSave())
         Data.BGSCameraShot_CAMERA_SHOT_DATA_Endian();
-    ((FUN_00487450_shell*)((char*)this + 0x30))->FUN_00487450();
+    ((TESImageSpaceModifiableForm_View*)((char*)this + 0x30))->TESImageSpaceModifiableForm_Save();
     TESForm::FinishFormRecord();
 }
 
@@ -282,6 +287,7 @@ void BGSCameraShot__CAMERA_SHOT_DATA::BGSCameraShot_CAMERA_SHOT_DATA_Endian()
 }
 
 // @fnv 0x0058be90
+// src: XBOX_RETAIL_PDB 0x0058be90
 // pdb: BGSCameraShot::~BGSCameraShot | BGSCameraShot.obj | retail, upstream name already matches, high
 BGSCameraShot::~BGSCameraShot()
 {
@@ -304,7 +310,7 @@ struct CameraShotAccess
 
 // Camera position helpers.
 extern NiPoint3 NiPoint3_ZERO;
-extern float DAT_011ca738, DAT_011ca73c, DAT_011ca740;
+extern float g_fCameraTargetEulerX, g_fCameraTargetEulerY, g_fCameraTargetEulerZ;
 struct Rotation
 {
     void DecomposeToEulerAngles(float*, float*, float*);
@@ -312,7 +318,7 @@ struct Rotation
 struct CameraNode
 {
     const NiPoint3& NiAVObject_GetWorldTranslate();
-    Rotation* NiAVObject_GetRotate_006a9540();
+    Rotation* NiAVObject_GetLocalTransform();
 };
 struct NodePointer
 {
@@ -322,7 +328,7 @@ struct VATSLocation
 {
     NiPoint3 VATS_GetTargetPercentagePos(float);
 };
-extern VATSLocation DAT_011f2250;
+extern VATSLocation actorVats_011f2250;
 // @fnv 0x0058d510
 // src: XBOX_DEBUG_PDB 0x0058d510
 // pdb: BGSCameraShot::GetTargetPos | BGSCameraShot.obj | debug, call graph (shared callers), high
@@ -332,7 +338,7 @@ NiPoint3 BGSCameraShot::GetTargetPos()
     NiPoint3 position = NiPoint3_ZERO;
     if (((CameraShotAccess*)this)->GetPositionTime() > 0.0)
     {
-        position = DAT_011f2250.VATS_GetTargetPercentagePos(((CameraShotAccess*)this)->GetPositionTime());
+        position = actorVats_011f2250.VATS_GetTargetPercentagePos(((CameraShotAccess*)this)->GetPositionTime());
     }
     else if (((NodePointer*)&spTargetNode)->Modelloader_GetReferencedThis())
     {
@@ -342,14 +348,14 @@ NiPoint3 BGSCameraShot::GetTargetPos()
     {
         ((NodePointer*)&spCameraNode)
             ->Modelloader_GetReferencedThis()
-            ->NiAVObject_GetRotate_006a9540()
-            ->DecomposeToEulerAngles(&DAT_011ca738, &DAT_011ca73c, &DAT_011ca740);
+            ->NiAVObject_GetLocalTransform()
+            ->DecomposeToEulerAngles(&g_fCameraTargetEulerX, &g_fCameraTargetEulerY, &g_fCameraTargetEulerZ);
     }
     else
     {
-        DAT_011ca738 = 0.0f;
-        DAT_011ca73c = 0.0f;
-        DAT_011ca740 = 0.0f;
+        g_fCameraTargetEulerX = 0.0f;
+        g_fCameraTargetEulerY = 0.0f;
+        g_fCameraTargetEulerZ = 0.0f;
     }
     return position;
 }
@@ -357,18 +363,18 @@ NiPoint3 BGSCameraShot::GetTargetPos()
 // SetupCamera v01 - worker10 one-pass transcription (history draw, fnvrec v1.1)
 extern NiPoint3 NiPoint3_ZERO;
 extern float xfTotalTime;
-extern unsigned char DAT_011ca728;
-extern unsigned char DAT_011ca729;
-extern unsigned char DAT_011e07c3;
+extern unsigned char xbSlowMo;
+extern unsigned char g_bCameraShotSlowMoActive;
+extern unsigned char g_bSnapCameraPending;
 extern float xfSlowMoStart;
 extern float xfSlowMoAmount;
-extern float DAT_011ca734;
-extern NiPoint3 DAT_011ca7a8;
-extern NiPoint3 DAT_011ca75c;
-extern int DAT_011f4a18;
-extern int DAT_011f3714;
-extern int DAT_011f3e50;
-extern int DAT_011f3e48;
+extern float g_fCameraShotDollyTime;
+extern NiPoint3 g_kCameraDollyOffset;
+extern NiPoint3 g_kCameraDollyStartPos;
+extern int g_CameraNodeChildRTTI;
+extern int NiSingleInterpController_ms_RTTI;
+extern int g_kA36590NodeRTTI;
+extern int g_kCameraShotTargetRTTI;
 
 int __cdecl Warning_005b5e40(const char*, const char*);
 void* __cdecl NiObject_DynamicCast(void*, void*);
@@ -378,14 +384,14 @@ struct CamNodeX
 {
     void* NiObjectNET_GetController(void*);
     void NiAVObject_Update(void*);
-    NiPoint3* GetTranslate_0043c490();
+    NiPoint3* NiAVObject_GetTranslate();
     int NiNode_GetAtChecked(int);
 };
 struct NodePtrObj
 {
     void* m_pObject;
     CamNodeX* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(void*);
+    void Reset_Class_0066b0d0(void*);
 };
 // pdb: class ModelLoader, size 0x30 (here 0x1), 12 members
 struct ModelLoader
@@ -464,13 +470,13 @@ struct St28
 };
 struct FoundObj
 {
-    St28* FUN_0045bbe0();
+    St28* GetViewFrustum();
 };
 struct Glob79c
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern Glob79c DAT_011ca79c;
+extern Glob79c fVATSCameraDollyTime;
 struct VatsSub
 {
     bool EffectSetting_IsFlagSetAny(int);
@@ -497,11 +503,11 @@ public:
     void ShowStartMenuMessageOnce();
     void PlayerCharacter_SetIsAMurderer();
     void PlayerCharacter_RewardKarma(int);
-    float TESObjectREFR_GetScale_00567400();
+    float GetScale_00567400();
     void PlayActorSound(TESBoundObject* o, int a1, int a2);
     void PlayerCharacter_Setup3rdPersonCameraCaster();
 };
-extern PlayerObj_bgscamerashot* DAT_011dea3c;
+extern PlayerObj_bgscamerashot* g_thePlayer_011dea3c_2;
 
 // Loads the VATS camera model, validates its NiCamera child and FOV, stores param1, and updates camera globals and sounds based on param2 and Data.m_eAction.
 // @fnv 0x0058c5d0
@@ -514,17 +520,17 @@ void BGSCameraShot::InitCamera(void* apTargetRef, int aeZoom)
     void* myFoundPtr;
     if (TESModel::GetModelLength())
     {
-        ((NodePtrObj*)&spCameraNode)->FUN_0066b0d0((void*)g_modelLoader->ModelLoader_LoadFile(GetModelFilePath(), 0, 1, 1, 0, 0));
+        ((NodePtrObj*)&spCameraNode)->Reset_Class_0066b0d0((void*)g_modelLoader->ModelLoader_LoadFile(GetModelFilePath(), 0, 1, 1, 0, 0));
     }
     myFoundPtr = ((NodePtrObj*)&spCameraNode)->Modelloader_GetReferencedThis()
-                     ? NiObject_DynamicCast(&DAT_011f4a18, (void*)((NodePtrObj*)&spCameraNode)->Modelloader_GetReferencedThis()->NiNode_GetAtChecked(0))
+                     ? NiObject_DynamicCast(&g_CameraNodeChildRTTI, (void*)((NodePtrObj*)&spCameraNode)->Modelloader_GetReferencedThis()->NiNode_GetAtChecked(0))
                      : 0;
     if (!myFoundPtr)
     {
         Warning_005b5e40(
             "DEFAULT: VATS Camera '%s' doesn't have an NiCamera as the first child. This camera will not be used.",
             GetModelFilePath());
-        ((NodePtrObj*)&spCameraNode)->FUN_0066b0d0(0);
+        ((NodePtrObj*)&spCameraNode)->Reset_Class_0066b0d0(0);
         g_modelLoader->ModelLoader_ReleaseFile(GetModelFilePath());
     }
     if (((NodePtrObj*)&spCameraNode)->Modelloader_GetReferencedThis())
@@ -537,12 +543,12 @@ void BGSCameraShot::InitCamera(void* apTargetRef, int aeZoom)
         ((NodePtrObj*)&spCameraNode)->Modelloader_GetReferencedThis()->NiAVObject_Update(&auxPtr);
         if ((signed char)cCameraHasRotation == -1 && !bCameraIsKillCam)
         {
-            void* queriedVal = ((NodePtrObj*)&spCameraNode)->Modelloader_GetReferencedThis()->NiObjectNET_GetController(&DAT_011f3714);
+            void* queriedVal = ((NodePtrObj*)&spCameraNode)->Modelloader_GetReferencedThis()->NiObjectNET_GetController(&NiSingleInterpController_ms_RTTI);
             if (queriedVal)
             {
                 void* clonePtr = queriedVal;
                 int held2 = ((LookupObj*)clonePtr)->vfn_c4(0);
-                void* altObj2Val = NiObject_DynamicCast(&DAT_011f3e50, (void*)held2);
+                void* altObj2Val = NiObject_DynamicCast(&g_kA36590NodeRTTI, (void*)held2);
                 void* myAltPtr = 0;
                 if (altObj2Val)
                 {
@@ -558,7 +564,7 @@ void BGSCameraShot::InitCamera(void* apTargetRef, int aeZoom)
                 }
                 else
                 {
-                    myAltPtr = NiObject_DynamicCast(&DAT_011f3e48, (void*)held2);
+                    myAltPtr = NiObject_DynamicCast(&g_kCameraShotTargetRTTI, (void*)held2);
                 }
                 if (myAltPtr && ((Lookup2*)myAltPtr)->NiPathInterpolator_GetFollow())
                 {
@@ -570,12 +576,12 @@ void BGSCameraShot::InitCamera(void* apTargetRef, int aeZoom)
                 }
             }
         }
-        if (((NodePtrObj*)&spCameraNode)->Modelloader_GetReferencedThis()->GetTranslate_0043c490()->HasEqualComponents(NiPoint3_ZERO))
+        if (((NodePtrObj*)&spCameraNode)->Modelloader_GetReferencedThis()->NiAVObject_GetTranslate()->HasEqualComponents(NiPoint3_ZERO))
         {
             Warning_005b5e40("DEFAULT: VATS Camera '%s' doesn't have any position data.", GetModelFilePath());
         }
         St28 attrs2;
-        attrs2 = *((FoundObj*)myFoundPtr)->FUN_0045bbe0();
+        attrs2 = *((FoundObj*)myFoundPtr)->GetViewFrustum();
         if (attrs2.f08 / attrs2.f04 < (double)0.74f)
         {
             Warning_005b5e40("DEFAULT: VATS Camera '%s' has a bad FOV that was not created for a 4x3 aspect ratio.",
@@ -583,56 +589,56 @@ void BGSCameraShot::InitCamera(void* apTargetRef, int aeZoom)
         }
     }
     pTargetRef = (TESObjectREFR*)apTargetRef;
-    DAT_011e07c3 = 1;
+    g_bSnapCameraPending = 1;
     switch (aeZoom)
     {
     case 0:
-        DAT_011ca728 = 1;
-        DAT_011ca734 = *DAT_011ca79c.Setting_Float_00403e20();
+        xbSlowMo = 1;
+        g_fCameraShotDollyTime = *fVATSCameraDollyTime.Float_00403e20();
         break;
     case 1:
-        DAT_011ca728 = 0;
+        xbSlowMo = 0;
         break;
     case 2:
         if (Data.m_eAction == 3)
         {
-            DAT_011ca728 = 1;
+            xbSlowMo = 1;
             if (Data.m_fCameraValue1 > 0.0f)
             {
-                DAT_011ca734 = Data.m_fCameraValue1;
+                g_fCameraShotDollyTime = Data.m_fCameraValue1;
             }
             else
             {
-                DAT_011ca734 = *DAT_011ca79c.Setting_Float_00403e20();
+                g_fCameraShotDollyTime = *fVATSCameraDollyTime.Float_00403e20();
             }
         }
         break;
     }
     xfSlowMoStart = 0.0f;
     xfSlowMoAmount = 0.0f;
-    DAT_011ca7a8 = NiPoint3_ZERO;
-    DAT_011ca75c = NiPoint3_ZERO;
-    VatsState* vatsPtr2 = ((VATSObj*)&DAT_011f2250)->VATS_GetCurrentAction();
-    if (vatsPtr2 && !DAT_011ca729 &&
+    g_kCameraDollyOffset = NiPoint3_ZERO;
+    g_kCameraDollyStartPos = NiPoint3_ZERO;
+    VatsState* vatsPtr2 = ((VATSObj*)&actorVats_011f2250)->VATS_GetCurrentAction();
+    if (vatsPtr2 && !g_bCameraShotSlowMoActive &&
         (vatsPtr2->sub14->EffectSetting_IsFlagSetAny(4) || vatsPtr2->sub14->EffectSetting_IsFlagSetAny(8) || vatsPtr2->sub14->EffectSetting_IsFlagSetAny(0x10)))
     {
         if (Data.m_eAction == 2)
         {
-            DAT_011ca729 = 1;
+            g_bCameraShotSlowMoActive = 1;
             BSSoundHandle camIn2 = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("UIVATSCameraIn", 0x121);
             camIn2.Play(false);
         }
     }
     else
     {
-        if (DAT_011ca729 && Data.m_eAction != 2)
+        if (g_bCameraShotSlowMoActive && Data.m_eAction != 2)
         {
-            DAT_011ca729 = 0;
+            g_bCameraShotSlowMoActive = 0;
             BSSoundHandle bannerOutPtr = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("UIVATSCameraOut", 0x121);
             bannerOutPtr.Play(false);
         }
     }
-    DAT_011dea3c->PlayerCharacter_Setup3rdPersonCameraCaster();
+    g_thePlayer_011dea3c_2->PlayerCharacter_Setup3rdPersonCameraCaster();
 }
 
 struct M3
@@ -659,25 +665,25 @@ struct Rot56
 struct Node60
 {
     const NiPoint3& NiAVObject_GetWorldTranslate();
-    Host56* NiAVObject_GetRotate_006a9540();
+    Host56* NiAVObject_GetLocalTransform();
 };
 struct Prop
 {
-    const Frus& FUN_0045bbe0();
+    const Frus& GetViewFrustum();
 };
 struct Anim
 {
-    const Frus& FUN_0045bbe0();
-    void FUN_00a6faf0(Frus*);
+    const Frus& GetViewFrustum();
+    void UpdateViewFrustum_00a6faf0(Frus*);
 };
 struct MidX
 {
-    Anim* FUN_006629f0();
+    Anim* GetAnimationData();
 };
 struct Node6c
 {
     void NiAVObject_Update(const NiUpdateData&);
-    const NiPoint3& GetTranslate_0043c490();
+    const NiPoint3& NiAVObject_GetTranslate();
     Prop* NiNode_GetAtChecked(int);
 };
 struct NiPtr60
@@ -692,8 +698,8 @@ struct NiPtr6c
 };
 struct Rend
 {
-    unsigned int FUN_004dee10();
-    unsigned int FUN_004dee70();
+    unsigned int GetBackbufferWidth();
+    unsigned int GetBackbufferHeight();
 };
 Rend* __cdecl NiXenonRenderer_GetRenderer();
 MidX* __cdecl Main_GetWorldSceneGraph();
@@ -842,22 +848,22 @@ struct GObj
     void PlayerCharacter_SetFirstPerson(int);
     void PlayerCharacter_UpdateChaseCamera(NiPoint3*, NiPoint3*, int);
 };
-float* __fastcall Setting_Float_00403e20(void*);
+float* __fastcall Float_00403e20(void*);
 void __cdecl NiMatrix3_TransformVertices(const M3&, void*, int, NiPoint3&, NiPoint3&);
 void __cdecl NiMatrix3_TransformVertices(Host56*, void*, int, NiPoint3&, NiPoint3&);
-extern NiPoint3 DAT_011ca77c;
-extern NiPoint3 DAT_011ca75c;
-extern NiPoint3 DAT_011e0808;
-extern NiPoint3 DAT_011ca7a8;
-extern NiPoint3 DAT_011f426c;
+extern NiPoint3 g_kCameraNodeTranslate;
+extern NiPoint3 g_kCameraDollyStartPos;
+extern NiPoint3 g_kCameraShotTargetPos;
+extern NiPoint3 g_kCameraDollyOffset;
+extern NiPoint3 ZERO_011f426c;
 extern float xfSlowMoStart;
 extern float xfSlowMoAmount;
-extern float DAT_011ca734;
-extern unsigned char DAT_011ca728;
-extern unsigned char DAT_011ca729;
-extern Host56* DAT_011f21f0;
-extern float DAT_011ca76c;
-extern float DAT_011ca7d0;
+extern float g_fCameraShotDollyTime;
+extern unsigned char xbSlowMo;
+extern unsigned char g_bCameraShotSlowMoActive;
+extern Host56* g_pkPlayer9c9_011f21f0;
+extern float fVATSCameraDollyMin;
+extern float fVATSCameraCutAwayDistance;
 // Updates the camera node with NiUpdateData, adjusts its position and frustum, and tracks camera-in transition progress.
 // @fnv 0x0058cf60
 // src: XBOX_RETAIL_PDB 0x0058cf60
@@ -870,10 +876,10 @@ void BGSCameraShot::Update(float afTime)
         return;
     NiUpdateData upd(afTime, true, false);
     ((NiPtr6c*)&spCameraNode)->Modelloader_GetReferencedThis()->NiAVObject_Update(upd);
-    DAT_011ca77c = ((NiPtr6c*)&spCameraNode)->Modelloader_GetReferencedThis()->GetTranslate_0043c490();
-    NiPoint3 pt = DAT_011ca77c;
-    if (bCameraTooClose && !reinterpret_cast<GObj*>(DAT_011dea3c)->Check22c(0))
-        reinterpret_cast<GObj*>(DAT_011dea3c)->PlayerCharacter_SetFirstPerson(1);
+    g_kCameraNodeTranslate = ((NiPtr6c*)&spCameraNode)->Modelloader_GetReferencedThis()->NiAVObject_GetTranslate();
+    NiPoint3 pt = g_kCameraNodeTranslate;
+    if (bCameraTooClose && !reinterpret_cast<GObj*>(g_thePlayer_011dea3c_2)->Check22c(0))
+        reinterpret_cast<GObj*>(g_thePlayer_011dea3c_2)->PlayerCharacter_SetFirstPerson(1);
     else
     {
         if (((CameraShotAccess*)this)->IsFlagSet())
@@ -881,77 +887,77 @@ void BGSCameraShot::Update(float afTime)
             if (!IsNotFlag4Set() || ((Host56*)pTargetRef) == 0 || Data.pInputFile != 2)
             {
                 NiPoint3 tmpA = pt;
-                NiMatrix3_TransformVertices(DAT_011f21f0->TESObjectREFR_GetOrientation(), &DAT_011f426c, 1, tmpA, pt);
+                NiMatrix3_TransformVertices(g_pkPlayer9c9_011f21f0->TESObjectREFR_GetOrientation(), &ZERO_011f426c, 1, tmpA, pt);
             }
             else
             {
                 NiPoint3 tmpB = pt;
-                NiMatrix3_TransformVertices(((Host56*)pTargetRef)->TESObjectREFR_GetOrientation(), &DAT_011f426c, 1, tmpB, pt);
+                NiMatrix3_TransformVertices(((Host56*)pTargetRef)->TESObjectREFR_GetOrientation(), &ZERO_011f426c, 1, tmpB, pt);
             }
         }
         else if (((NiPtr60*)&spLocationNode)->Modelloader_GetReferencedThis())
         {
             NiPoint3 tmpC = pt;
-            NiMatrix3_TransformVertices(((NiPtr60*)&spLocationNode)->Modelloader_GetReferencedThis()->NiAVObject_GetRotate_006a9540(), &DAT_011f426c, 1, tmpC, pt);
+            NiMatrix3_TransformVertices(((NiPtr60*)&spLocationNode)->Modelloader_GetReferencedThis()->NiAVObject_GetLocalTransform(), &ZERO_011f426c, 1, tmpC, pt);
         }
         if (((NiPtr60*)&spLocationNode)->Modelloader_GetReferencedThis())
         {
             bool bReset = false;
-            if (DAT_011ca75c.HasEqualComponents(DAT_011f426c))
+            if (g_kCameraDollyStartPos.HasEqualComponents(ZERO_011f426c))
             {
-                DAT_011ca75c = DAT_011e0808;
+                g_kCameraDollyStartPos = g_kCameraShotTargetPos;
                 bReset = true;
             }
             NiPoint3 kPos = ((NiPtr60*)&spLocationNode)->Modelloader_GetReferencedThis()->NiAVObject_GetWorldTranslate();
-            pt.ComputeValue_0063c8a0(kPos);
-            reinterpret_cast<GObj*>(DAT_011dea3c)->PlayerCharacter_UpdateChaseCamera(&pt, &kPos, 0);
-            DAT_011e0808 = pt;
-            if (DAT_011ca728)
+            pt.AddTo_0063c8a0(kPos);
+            reinterpret_cast<GObj*>(g_thePlayer_011dea3c_2)->PlayerCharacter_UpdateChaseCamera(&pt, &kPos, 0);
+            g_kCameraShotTargetPos = pt;
+            if (xbSlowMo)
             {
-                DAT_011ca7a8 = DAT_011e0808 - DAT_011ca75c;
-                if (static_cast<const NiPoint3&>(DAT_011ca7a8).Length() <= *Setting_Float_00403e20(&DAT_011ca76c))
+                g_kCameraDollyOffset = g_kCameraShotTargetPos - g_kCameraDollyStartPos;
+                if (static_cast<const NiPoint3&>(g_kCameraDollyOffset).Length() <= *Float_00403e20(&fVATSCameraDollyMin))
                 {
-                    DAT_011ca728 = 0;
+                    xbSlowMo = 0;
                     xfSlowMoStart = 0.0f;
                 }
                 else if (Data.m_eAction == 0)
                 {
-                    DAT_011ca728 = 0;
+                    xbSlowMo = 0;
                     xfSlowMoStart = 0.0f;
                 }
                 else
                 {
-                    if (bReset && !DAT_011ca729)
+                    if (bReset && !g_bCameraShotSlowMoActive)
                     {
                         BSSoundHandle snd = BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("UIVATSCameraIn", 0x121);
                         snd.Play(false);
                     }
-                    xfSlowMoAmount = (1.0f / DAT_011ca734) * (afTime - xfSlowMoStart);
+                    xfSlowMoAmount = (1.0f / g_fCameraShotDollyTime) * (afTime - xfSlowMoStart);
                     if (xfSlowMoAmount >= 1.0)
                     {
-                        DAT_011ca728 = 0;
+                        xbSlowMo = 0;
                         xfSlowMoStart = 0.0f;
                     }
                     else
-                        DAT_011e0808 = DAT_011ca75c + DAT_011ca7a8 * xfSlowMoAmount;
+                        g_kCameraShotTargetPos = g_kCameraDollyStartPos + g_kCameraDollyOffset * xfSlowMoAmount;
                 }
             }
             Prop* pCam = ((NiPtr6c*)&spCameraNode)->Modelloader_GetReferencedThis()->NiNode_GetAtChecked(0);
             if (pCam)
             {
-                Frus kOrigFrustum = pCam->FUN_0045bbe0();
-                Anim* pMainCamera = Main_GetWorldSceneGraph()->FUN_006629f0();
-                Frus kFrustum = pMainCamera->FUN_0045bbe0();
+                Frus kOrigFrustum = pCam->GetViewFrustum();
+                Anim* pMainCamera = Main_GetWorldSceneGraph()->GetAnimationData();
+                Frus kFrustum = pMainCamera->GetViewFrustum();
                 float scale =
-                    (double)NiXenonRenderer_GetRenderer()->FUN_004dee10() / (double)NiXenonRenderer_GetRenderer()->FUN_004dee70() / 1.3333334f;
+                    (double)NiXenonRenderer_GetRenderer()->GetBackbufferWidth() / (double)NiXenonRenderer_GetRenderer()->GetBackbufferHeight() / 1.3333334f;
                 kFrustum.left = kOrigFrustum.left * scale;
                 kFrustum.right = kOrigFrustum.right * scale;
                 kFrustum.top = kOrigFrustum.top;
                 kFrustum.bottom = kOrigFrustum.bottom;
-                pMainCamera->FUN_00a6faf0(&kFrustum);
+                pMainCamera->UpdateViewFrustum_00a6faf0(&kFrustum);
             }
         }
     }
-    if ((GetTargetPos() - pt).Length() <= *Setting_Float_00403e20(&DAT_011ca7d0))
+    if ((GetTargetPos() - pt).Length() <= *Float_00403e20(&fVATSCameraCutAwayDistance))
         bCameraTooClose = 1;
 }

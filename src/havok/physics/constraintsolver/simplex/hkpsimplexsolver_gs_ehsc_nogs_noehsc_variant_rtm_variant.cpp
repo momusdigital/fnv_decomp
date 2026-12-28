@@ -145,14 +145,14 @@ struct SolverMotionState
 extern void SolverMotionReport();
 
 // src: GUESS 0x00d23f50 (confidence: low)
-static __declspec(noinline) void hkVector4_ProcessEntries_00d23f50(SolverMotionState& info)
+static __declspec(noinline) void ExamineActivePlanes(SolverMotionState& info)
 {
     info.m_iActivePlaneCount--;
     SolverMotionReport();
 }
 
 // @fnv 0x00d24360
-// src: COMMUNITY 0x00d24360
+// src: XBOX_RETAIL_PDB 0x00d24360
 // pdb: hkSimplexSolverSolve | hkpSimplexSolver.obj | retail, upstream name already matches, high
 // pdb params: input, output
 // pdb locals: info, minCollisionTime
@@ -251,7 +251,7 @@ extern "C" void __cdecl hkSimplexSolverSolve(const SolverMotionInput& input, Sol
         plane.m_pPlaneStatus->m_fValue1 = (plane.m_pPlaneStatus->m_fValue1 + 1.192092896e-07f) * 2.0f;
         plane.m_uiEdgeIndex = hitIndex;
 
-        hkVector4_ProcessEntries_00d23f50(info);
+        ExamineActivePlanes(info);
     }
 }
 }

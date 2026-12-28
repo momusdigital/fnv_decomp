@@ -12,7 +12,7 @@
 
 // Keep the original intrinsic layout; VC9 uses its array members when arranging stack slots.
 #define _INCLUDED_MM2
-// Exe 0x00d1fb00 FUN_00d1fb00: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d1fb00 detectPenetration: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -94,7 +94,7 @@ struct Desc
     int unk08;
 };
 
-extern "C" char DAT_010ce1a8[];
+extern "C" char hkaDetectRagdollPenetration_vtable[];
 
 struct RefObj
 {
@@ -103,22 +103,23 @@ struct RefObj
     short m_sReferenceCount;
 };
 
-struct FUN_00d1fa50 : RefObj
+struct ConstructRagdollPenetrationDetector_Class : RefObj
 {
     Desc m_kCreateDesc;
     int m_uiItemCount;
     hkIntArrayLocalForm m_aiIndexedValues;
     bool m_flag;
-    FUN_00d1fa50(const Desc& d);
+    ConstructRagdollPenetrationDetector_Class(const Desc& d);
 };
 
 // @fnv 0x00d1fa50
+// src: GUESS 0x00d1fa50 (confidence: high)
 // pdb: hkaDetectRagdollPenetration::hkaDetectRagdollPenetration | hkaDetectRagdollPenetration.obj | retail, object-file run extension, low
 // pdb params: setup
 // pdb locals: assertBuf, ostr
-FUN_00d1fa50::FUN_00d1fa50(const Desc& d)
+ConstructRagdollPenetrationDetector_Class::ConstructRagdollPenetrationDetector_Class(const Desc& d)
 {
-    m_vtbl = DAT_010ce1a8;
+    m_vtbl = hkaDetectRagdollPenetration_vtable;
     m_sReferenceCount = 1;
     m_kCreateDesc = d;
     m_aiIndexedValues.init();
@@ -128,8 +129,8 @@ FUN_00d1fa50::FUN_00d1fa50(const Desc& d)
     m_flag = false;
 }
 
-extern float DAT_0104da48;
-extern float DAT_0104e148;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern float emptyMaximum_0104e148;
 
 
 
@@ -257,7 +258,7 @@ struct PairFinder : RefObj
 
 // Tests box pairs against m_tester, collects matching PairRecords into out, and marks reachable nodes in m_aiIndexedValues.
 // @fnv 0x00d1fb00
-// src: COMMUNITY 0x00d1fb00
+// src: XBOX_RETAIL_PDB 0x00d1fb00
 // pdb: hkaDetectRagdollPenetration::detectPenetration | hkaDetectRagdollPenetration.obj | retail, upstream name already matches, high
 // pdb params: ragdollPoseIn, output
 // pdb locals: bonePointFrom, bonePointTo, hitNormal, hitPoint, aabb, properHit, bp, descendantBones
@@ -268,8 +269,8 @@ hkBool PairFinder::hkaDetectRagdollPenetration_detectPenetration(BoxSet* ragdoll
     {
         {
             hkAabb aabb;
-            aabb.m_kMinimumCorner.SetAllComponents(DAT_0104da48);
-            aabb.m_kMaximumCorner.SetAllComponents(DAT_0104e148);
+            aabb.m_kMinimumCorner.SetAllComponents(g_D2E9B0MaxDistance_0104da48);
+            aabb.m_kMaximumCorner.SetAllComponents(emptyMaximum_0104e148);
             for (short i = 1; i < m_uiItemCount; i++)
             {
                 short idx = m_info->m_idx[i];
@@ -332,12 +333,12 @@ hkBool PairFinder::hkaDetectRagdollPenetration_detectPenetration(BoxSet* ragdoll
 }
 
 
-namespace fnv_00d1fe70 {
-extern int DAT_0102e388;
+namespace fnv_ScalarDeletingDestructor {
+extern int hkBaseObject_vtable;
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00d1fe70_cls
+struct hkBaseObject
 {
     int m_vptr;
     unsigned short m_uSize;
@@ -350,14 +351,15 @@ struct FUN_00d1fe70_cls
     int m_1c;
     int m_20;
 
-    FUN_00d1fe70_cls* FUN_00d1fe70(unsigned char acFlags);
+    hkBaseObject* ScalarDeletingDestructor(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
 // Frees the m_p18 array, resets its state, restores the vtable, and optionally frees this when acFlags bit 0 is set.
 // @fnv 0x00d1fe70
+// src: EXE 0x00d1fe70
 // pdb: hkaDetectRagdollPenetration::`scalar deleting destructor' | hkaDetectRagdollPenetration.obj | retail, vtable slot, high
-FUN_00d1fe70_cls* FUN_00d1fe70_cls::FUN_00d1fe70(unsigned char acFlags)
+hkBaseObject* hkBaseObject::ScalarDeletingDestructor(unsigned char acFlags)
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -369,7 +371,7 @@ FUN_00d1fe70_cls* FUN_00d1fe70_cls::FUN_00d1fe70(unsigned char acFlags)
     }
     m_p18 = 0;
     m_20 = 0x80000000;
-    m_vptr = (int)&DAT_0102e388;
+    m_vptr = (int)&hkBaseObject_vtable;
     if (acFlags & 1)
     {
         hkMemoryRouter* pHolder2 = hkMemoryRouter_getInstance();
@@ -378,4 +380,4 @@ FUN_00d1fe70_cls* FUN_00d1fe70_cls::FUN_00d1fe70(unsigned char acFlags)
     }
     return this;
 }
-}  // namespace fnv_00d1fe70
+}  // namespace fnv_ScalarDeletingDestructor

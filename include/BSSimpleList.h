@@ -9,7 +9,7 @@ public:
     BSSimpleList();
     BSSimpleList(T& item);
     BSSimpleList(T item, BSSimpleList<T>* next); // exe 0x004b0680
-    void FUN_004019f0(); // exe 0x004019f0, BGSListForm initialization
+    void Initialize_004019f0(); // exe 0x004019f0, BGSListForm initialization
     ~BSSimpleList();
     T& GetItem();
     BSSimpleList<T>* GetNext();

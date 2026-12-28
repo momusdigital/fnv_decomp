@@ -1,6 +1,6 @@
 #pragma once
 
-class BSSemaphore_adf080
+class BSAudioManager_BSSemaphore
 {
 public:
     long count;

@@ -22,7 +22,7 @@
 #include "../../include/Setting.h"
 #include "../../include/bhkWorldObject.h"
 
-struct FUN_008009d0_cls
+struct FOVATSEffectManager_DisableScan_Class
 {
     void FOVATSEffectManager_DisableScan();
 };
@@ -30,7 +30,7 @@ struct FUN_008009d0_cls
 // If the byte at offset 0x2b4 is set, writes 1 to the byte at offset 0x2b5.
 // @fnv 0x008009d0
 // src: XBOX_PDB 0x008009d0
-void FUN_008009d0_cls::FOVATSEffectManager_DisableScan()
+void FOVATSEffectManager_DisableScan_Class::FOVATSEffectManager_DisableScan()
 {
     if (*(unsigned char*)((char*)this + 0x2b4))
         *(char*)((char*)this + 0x2b5) = 1;
@@ -42,196 +42,197 @@ struct BlkInterfaceView
     static void __cdecl PrintDebugMessage(const char*);
 };
 
-struct FUN_00800a90
+struct SetOcclusionDisabled_Class
 {
     void __thiscall SetOcclusionDisabled();
 };
 
 // Prints an occlusion-disabled message and clears the byte at offset 0x118 of this object.
 // @fnv 0x00800a90
-void __thiscall FUN_00800a90::SetOcclusionDisabled()
+void __thiscall SetOcclusionDisabled_Class::SetOcclusionDisabled()
 {
     BlkInterfaceView::PrintDebugMessage("--==OCCLUSION DISABLED==--\n");
     ((char*)this)[0x118] = 0;
 }
 
-extern int DAT_01079170;
-struct FUN_00802b20_class
+extern int _NiTMap_IPAVIDebugTextPage_vtable;
+struct NiTMap_unsigned_int_IDebugTextPage_NiTMap_Class
 {
     int* p;
     void __thiscall InitBuffer(int);
     int __thiscall NiTMap_unsigned_int_IDebugTextPage_NiTMap(int a);
 };
-// Calls InitBuffer with a, sets p to point at DAT_01079170, and returns this.
+// Calls InitBuffer with a, sets p to point at _NiTMap_IPAVIDebugTextPage_vtable, and returns this.
 // @fnv 0x00802b20
 // src: EXE 0x00802b20
 // pdb: NiTMap<unsigned int,IDebugTextPage *>::NiTMap<unsigned int,IDebugTextPage *> | DebugTextManager.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
-int __thiscall FUN_00802b20_class::NiTMap_unsigned_int_IDebugTextPage_NiTMap(int a)
+int __thiscall NiTMap_unsigned_int_IDebugTextPage_NiTMap_Class::NiTMap_unsigned_int_IDebugTextPage_NiTMap(int a)
 {
     InitBuffer(a);
-    p = &DAT_01079170;
+    p = &_NiTMap_IPAVIDebugTextPage_vtable;
     return (int)this;
 }
 
-struct FUN_00807770_Class
+struct GetEntryAt_Class
 {
-    int __thiscall EvaluateValue_00807770(int);
+    int __thiscall GetEntryAt(int);
 };
 
 // @fnv 0x00807770
 // src: GUESS 0x00807770 (confidence: low)
-int __thiscall FUN_00807770_Class::EvaluateValue_00807770(int aiIndex)
+int __thiscall GetEntryAt_Class::GetEntryAt(int aiIndex)
 {
     return aiIndex * 0x70 + *(int*)this;
 }
 
-extern float DAT_011dc778;
+extern float g_fTrackedProjectileTotal;
 
 // @fnv 0x0080fae0
-// src: XBOX_PDB 0x0080fae0
+// src: XBOX_DEBUG_PDB 0x0080fae0
 // pdb: bhkCharacterProxy::SetLinearVelocity | MagicBallProjectile.obj | debug, object-file gap fill, medium
 // pdb params: arVel
 // pdb locals: pp
 void MagicProjectile_AddTrackedProjectile(float value)
 {
-    DAT_011dc778 += value;
+    g_fTrackedProjectileTotal += value;
 }
 
 hkVector4& __cdecl NI2HK(hkVector4&, NiPoint3 const&);
 
-struct FUN_00810510_Class
+struct bhkCharacterControllerCinfo
 {
     void __thiscall bhkCharacterControllerCinfo_SetPosition(NiPoint3 const&);
 };
 
 // @fnv 0x00810510
-// src: XBOX_PDB 0x00810510
+// src: XBOX_DEBUG_PDB 0x00810510
 // pdb: bhkCharacterControllerCinfo::SetPosition | MagicBallProjectile.obj | debug, upstream name already matches, high
 // pdb params: arPos
-void __thiscall FUN_00810510_Class::bhkCharacterControllerCinfo_SetPosition(NiPoint3 const& arPos)
+void __thiscall bhkCharacterControllerCinfo::bhkCharacterControllerCinfo_SetPosition(NiPoint3 const& arPos)
 {
     NI2HK(*(hkVector4*)this, arPos);
 }
 
-struct FUN_00810550_class
+struct bhkCharacterControllerCinfo_SetAcrobatics_Class
 {
     void bhkCharacterControllerCinfo_SetAcrobatics(float value);
 };
 
 // @fnv 0x00810550
 // src: XBOX_PDB 0x00810550
-void FUN_00810550_class::bhkCharacterControllerCinfo_SetAcrobatics(float value)
+void bhkCharacterControllerCinfo_SetAcrobatics_Class::bhkCharacterControllerCinfo_SetAcrobatics(float value)
 {
     *(float*)((char*)this + 0x8c) = value;
 }
 
-struct FUN_008105c0_Class
+struct ExtraDataList_View
 {
     void SetPointer(void* p);
 };
 // @fnv 0x008105c0
+// src: XBOX_DEBUG_PDB 0x008105c0
 // pdb: ExtraDataList::SetPointer | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb params: apData, aeType
 // pdb locals: pextra
-void FUN_008105c0_Class::SetPointer(void* apValue)
+void ExtraDataList_View::SetPointer(void* apValue)
 {
     ((GO*)((char*)this + 0xa0))->operator=(apValue);
 }
 
-struct Dummy629670
+struct bhkCharacterListener_Dummy
 {
     void bhkCharacterListener_SetFlag(int, bool);
 };
-struct FUN_008105e0_Class
+struct bhkCharacterController
 {
     char pad[0x410];
-    Dummy629670 d;
+    bhkCharacterListener_Dummy d;
     void bhkCharacterController_SetProjectile(bool abTF);
 };
 // @fnv 0x008105e0
-// src: XBOX_PDB 0x008105e0
+// src: XBOX_DEBUG_PDB 0x008105e0
 // pdb: bhkCharacterController::SetProjectile | MagicBallProjectile.obj | debug, upstream name already matches, high
 // pdb params: abTF
-void FUN_008105e0_Class::bhkCharacterController_SetProjectile(bool abTF)
+void bhkCharacterController::bhkCharacterController_SetProjectile(bool abTF)
 {
     d.bhkCharacterListener_SetFlag(0x80000, abTF);
 }
 
-namespace fnv_00810610 {
-struct Dummy629670
+namespace fnv_SetQuickSimulate {
+struct bhkCharacterListener_Dummy
 {
     void bhkCharacterListener_SetFlag(int aiFlags, bool abTF);
 };
 
-struct FUN_00810610_Class
+struct bhkCharacterController_View
 {
     void bhkCharacterController_SetQuickSimulate(bool abTF);
 };
 
 // @fnv 0x00810610
-// src: XBOX_PDB 0x00810610
+// src: XBOX_DEBUG_PDB 0x00810610
 // pdb: bhkCharacterController::SetQuickSimulate | MagicBallProjectile.obj | debug, upstream name already matches, high
 // pdb params: abTF
-void FUN_00810610_Class::bhkCharacterController_SetQuickSimulate(bool abTF)
+void bhkCharacterController_View::bhkCharacterController_SetQuickSimulate(bool abTF)
 {
-    ((Dummy629670*)((char*)this + 0x410))->bhkCharacterListener_SetFlag(0x100000, abTF);
+    ((bhkCharacterListener_Dummy*)((char*)this + 0x410))->bhkCharacterListener_SetFlag(0x100000, abTF);
 }
-}  // namespace fnv_00810610
+}  // namespace fnv_SetQuickSimulate
 
-struct FUN_00810640_class
+struct SetMOBObject_Class
 {
     void __thiscall bhkCharacterController_SetBSReference(int, int);
     void __thiscall bhkCharacterController_SetMOBObject(int apObject);
 };
 // @fnv 0x00810640
-// src: XBOX_PDB 0x00810640
+// src: XBOX_DEBUG_PDB 0x00810640
 // pdb: bhkCharacterController::SetMOBObject | MagicBallProjectile.obj | debug, upstream name already matches, high
 // pdb params: apObject
-void __thiscall FUN_00810640_class::bhkCharacterController_SetMOBObject(int apObject)
+void __thiscall SetMOBObject_Class::bhkCharacterController_SetMOBObject(int apObject)
 {
     bhkCharacterController_SetBSReference(1000, apObject);
 }
 
-struct FUN_008106b0_Class
+struct bhkCharacterController_SetFallTime_Class
 {
     void bhkCharacterController_SetFallTime(float value);
 };
 
 // @fnv 0x008106b0
 // src: COMMUNITY 0x008106b0
-void FUN_008106b0_Class::bhkCharacterController_SetFallTime(float value)
+void bhkCharacterController_SetFallTime_Class::bhkCharacterController_SetFallTime(float value)
 {
     *(float*)((char*)this + 0x548) = value;
 }
 
-struct FUN_008133b0_class
+struct GetFloatAt144_Class
 {
     float GetFloatAt144();
 };
 
 // @fnv 0x008133b0
-float FUN_008133b0_class::GetFloatAt144()
+float GetFloatAt144_Class::GetFloatAt144()
 {
     return *(float*)((char*)this + 0x144);
 }
 
-struct FUN_00819a70_class
+struct NiPSysSpawnModifier_SetLifeSpan_Class
 {
     void NiPSysSpawnModifier_SetLifeSpan(float value);
 };
 
 // @fnv 0x00819a70
 // src: XBOX_PDB 0x00819a70
-void FUN_00819a70_class::NiPSysSpawnModifier_SetLifeSpan(float value)
+void NiPSysSpawnModifier_SetLifeSpan_Class::NiPSysSpawnModifier_SetLifeSpan(float value)
 {
     *(float*)((char*)this + 0x2c) = value;
 }
 
-extern int DAT_01079190;
+extern int NiTMapBase_V_DFALL_V_NiTMapItem_IPAVIDebugTextPage_vtable;
 extern "C" void* __cdecl NiFreeAlias(void*);
 
-struct FUN_00802c50
+struct Init_Class
 {
     void* vft;
     int a;
@@ -243,21 +244,21 @@ struct FUN_00802c50
 // @fnv 0x00802c50
 // pdb: NiTMap<unsigned int,IDebugTextPage *>::DeleteItem | DebugTextManager.obj | debug, object-file run extension, low
 // pdb params: pkItem
-void FUN_00802c50::Init()
+void Init_Class::Init()
 {
-    vft = &DAT_01079190;
+    vft = &NiTMapBase_V_DFALL_V_NiTMapItem_IPAVIDebugTextPage_vtable;
     ((NiTPointerMap<int, int>*)this)->RemoveAll();
     NiFreeAlias((void*)b);
 }
 
-struct FUN_00800700_Class
+struct FOVATSEffectManager_TriggerScan_Class
 {
     void __thiscall FOVATSEffectManager_TriggerScan();
 };
 // If the byte at offset 0x2b4 is clear, sets it to 1 and initializes the floats at 0x2b8 to -1.0 and 0x2bc to 0.0.
 // @fnv 0x00800700
 // src: COMMUNITY 0x00800700
-void __thiscall FUN_00800700_Class::FOVATSEffectManager_TriggerScan()
+void __thiscall FOVATSEffectManager_TriggerScan_Class::FOVATSEffectManager_TriggerScan()
 {
     if (!((unsigned char*)this)[0x2b4])
     {
@@ -267,13 +268,13 @@ void __thiscall FUN_00800700_Class::FOVATSEffectManager_TriggerScan()
     }
 }
 
-struct FUN_00800740_Class
+struct FOVATSEffectManager_UpdateBurst_Class
 {
     void FOVATSEffectManager_UpdateBurst(float f);
 };
 // @fnv 0x00800740
 // src: COMMUNITY 0x00800740
-void FUN_00800740_Class::FOVATSEffectManager_UpdateBurst(float f)
+void FOVATSEffectManager_UpdateBurst_Class::FOVATSEffectManager_UpdateBurst(float f)
 {
     float v = f - *(float*)((char*)this + 0x29c);
     float r;
@@ -286,16 +287,16 @@ void FUN_00800740_Class::FOVATSEffectManager_UpdateBurst(float f)
     }
 }
 
-struct GlobalObject_0044f440
+struct ConstructRegisteredFloatSetting_GlobalObject
 {
     float* Float();
 };
-extern GlobalObject_0044f440 g_011db6c8;
-extern GlobalObject_0044f440 g_011db7c4;
-extern GlobalObject_0044f440 g_011db7d8;
+extern ConstructRegisteredFloatSetting_GlobalObject fPulseRadius;
+extern ConstructRegisteredFloatSetting_GlobalObject fPulseIntensity;
+extern ConstructRegisteredFloatSetting_GlobalObject fPulseRate_011db7d8;
 float __cdecl ApplyNoise(float);
 
-struct FUN_008007b0_Class
+struct UpdatePulse_Class
 {
     void __thiscall FOVATSEffectManager_UpdatePulse(float afTime);
 };
@@ -305,22 +306,23 @@ struct FUN_008007b0_Class
 // pdb: FOVATSEffectManager::UpdatePulse | FOVATSEffectManager.obj | retail, object-file run extension, high
 // pdb params: afTime
 // pdb locals: fintensityValue
-void __thiscall FUN_008007b0_Class::FOVATSEffectManager_UpdatePulse(float afTime)
+void __thiscall UpdatePulse_Class::FOVATSEffectManager_UpdatePulse(float afTime)
 {
-    float result = ApplyNoise(afTime * *g_011db7d8.Float()) * 2.0f;
-    *(float*)((char*)this + 0x2ac) = result * *g_011db7c4.Float();
-    *(float*)((char*)this + 0x2b0) = result * *g_011db6c8.Float();
+    float result = ApplyNoise(afTime * *fPulseRate_011db7d8.Float()) * 2.0f;
+    *(float*)((char*)this + 0x2ac) = result * *fPulseIntensity.Float();
+    *(float*)((char*)this + 0x2b0) = result * *fPulseRadius.Float();
 }
 
-struct FUN_00800d10_class
+struct TargetAdditionalLimb_Class
 {
     void __thiscall AppendValue(int value);
 };
 // Stores value into the int array at offset 0x244 using the count at offset 0x240 as index, then increments that count.
 // @fnv 0x00800d10
+// src: XBOX_DEBUG_PDB 0x00800d10
 // pdb: FOVATSEffectManager::TargetAdditionalLimb | FOVATSEffectManager.obj | debug, object-file gap fill, medium
 // pdb params: aeLimb
-void FUN_00800d10_class::AppendValue(int value)
+void TargetAdditionalLimb_Class::AppendValue(int value)
 {
     ((int*)((char*)this + 0x244))[*(int*)((char*)this + 0x240)] = value;
     *(int*)((char*)this + 0x240) += 1;
@@ -328,22 +330,22 @@ void FUN_00800d10_class::AppendValue(int value)
 
 void __cdecl operator delete(void*);
 
-struct FUN_00802bf0_Class
+struct DestroyDebugTextList_Class_00802bf0
 {
-    void __thiscall FUN_00802bf0();
+    void __thiscall DestroyDebugTextList_Class();
 };
 
-struct FUN_00802b50_Class
+struct Destroy_Class
 {
     void* __thiscall Destroy(unsigned int flags);
 };
 
-// Calls FUN_00802bf0 on this, then deletes this when flags has bit 0 set, and returns this.
+// Calls DestroyDebugTextList_Class on this, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x00802b50
 // pdb: NiTMap<unsigned int,IDebugTextPage *>::`scalar deleting destructor' | DebugTextManager.obj | retail, vtable slot, high
-void* __thiscall FUN_00802b50_Class::Destroy(unsigned int flags)
+void* __thiscall Destroy_Class::Destroy(unsigned int flags)
 {
-    ((FUN_00802bf0_Class*)this)->FUN_00802bf0();
+    ((DestroyDebugTextList_Class_00802bf0*)this)->DestroyDebugTextList_Class();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -351,7 +353,7 @@ void* __thiscall FUN_00802b50_Class::Destroy(unsigned int flags)
 
 void* __cdecl NiMalloc(unsigned int);
 void* __cdecl memset(void*, int, unsigned int);
-struct FUN_00802b80_t
+struct InitBuffer_Class
 {
     void* __thiscall InitBuffer(int a);
 };
@@ -359,9 +361,9 @@ struct FUN_00802b80_t
 // @fnv 0x00802b80
 // pdb: DebugTextManager::DebugTextManager | DebugTextManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiTMapBase<DFALL<NiTMapItem<unsigned int,IDebugTextPage *> >,unsigned int,IDebugTextPage *>::NiTMapBase<DFALL<NiTMapItem<unsigned int,IDebugTextPage *> >,unsigned int,IDebugTextPage *>
-void* __thiscall FUN_00802b80_t::InitBuffer(int aiCount)
+void* __thiscall InitBuffer_Class::InitBuffer(int aiCount)
 {
-    *(int*)this = (int)&DAT_01079190;
+    *(int*)this = (int)&NiTMapBase_V_DFALL_V_NiTMapItem_IPAVIDebugTextPage_vtable;
     *(int*)((char*)this + 4) = aiCount;
     *(int*)((char*)this + 12) = 0;
     int s = *(int*)((char*)this + 4) * 4;
@@ -371,16 +373,16 @@ void* __thiscall FUN_00802b80_t::InitBuffer(int aiCount)
 }
 
 // These physics wrappers call bhkWorldObject's Havok-object accessor at 0x004ae750.
-struct FUN_008078b0_Class
+struct bhkEntity
 {
     void __thiscall bhkEntity_AddContactListener(void* apList);
 };
 // @fnv 0x008078b0
-// src: XBOX_PDB 0x008078b0
+// src: XBOX_DEBUG_PDB 0x008078b0
 // pdb: bhkEntity::AddContactListener | bhkTelekinesisListener.obj | debug, upstream name already matches, high
 // pdb params: apList
 // pdb locals: pe
-void __thiscall FUN_008078b0_Class::bhkEntity_AddContactListener(void* apList)
+void __thiscall bhkEntity::bhkEntity_AddContactListener(void* apList)
 {
     void* entity = ((bhkWorldObject*)this)->Bipedanim_GetReferenceFlagsOrZero();
     if (entity)
@@ -388,63 +390,64 @@ void __thiscall FUN_008078b0_Class::bhkEntity_AddContactListener(void* apList)
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_00825740_Class
+struct DestroyNightEyeEffect_Class_00825740
 {
-    void __thiscall FUN_00825740();
+    void __thiscall DestroyNightEyeEffect_Class();
 };
-struct FUN_0080c490_Class
+struct ScalarDeletingDestructor_Class
 {
-    void* __thiscall FUN_0080c490(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00825740 on this, then deallocates this when flags has bit 0 set, and returns this.
+// Calls DestroyNightEyeEffect_Class on this, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0080c490
-void* __thiscall FUN_0080c490_Class::FUN_0080c490(unsigned int flags)
+// src: EXE 0x0080c490
+void* __thiscall ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00825740_Class*)this)->FUN_00825740();
+    ((DestroyNightEyeEffect_Class_00825740*)this)->DestroyNightEyeEffect_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-namespace fnv_0080fb00 {
-struct FUN_00cac960_class
+namespace fnv_SetLinearVelocity {
+struct hkpCharacterProxy_setLinearVelocity_Class
 {
     void __thiscall hkpCharacterProxy_setLinearVelocity(int a);
 };
-struct FUN_0080fb00_Class
+struct bhkCharacterProxy
 {
     void __thiscall bhkCharacterProxy_SetLinearVelocity(int a);
 };
 // @fnv 0x0080fb00
-// src: XBOX_PDB 0x0080fb00
+// src: XBOX_RETAIL_PDB 0x0080fb00
 // pdb: bhkCharacterProxy::SetLinearVelocity | MiddleHighProcess.obj | retail, upstream name already matches, medium
 // pdb note: debug build links it to bhkCharacterProxy::operator*
 // pdb params: arVel
 // pdb locals: hkv, pp
-void __thiscall FUN_0080fb00_Class::bhkCharacterProxy_SetLinearVelocity(int a)
+void __thiscall bhkCharacterProxy::bhkCharacterProxy_SetLinearVelocity(int a)
 {
     void* r = ((bhkWorldObject*)this)->Bipedanim_GetReferenceFlagsOrZero();
     if (r)
-        ((FUN_00cac960_class*)r)->hkpCharacterProxy_setLinearVelocity(a);
+        ((hkpCharacterProxy_setLinearVelocity_Class*)r)->hkpCharacterProxy_setLinearVelocity(a);
 }
-}  // namespace fnv_0080fb00
+}  // namespace fnv_SetLinearVelocity
 
 void __cdecl Deallocate(void*);
-struct FUN_0081c240_class
+struct DestroyMagicLight_Class_0081c240
 {
-    void __thiscall FUN_0081c240();
+    void __thiscall DestroyMagicLight_Class();
 };
-struct FUN_0080fcc0_class
+struct MagicLight_ScalarDtor_Class
 {
     void* __thiscall MagicLight_ScalarDtor(unsigned int flags);
 };
-// Calls FUN_0081c240 on this, then frees this via Deallocate when flags has bit 1 set, and returns this.
+// Calls DestroyMagicLight_Class on this, then frees this via Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x0080fcc0
 // src: XBOX_DEBUG_PDB 0x0080fcc0
 // pdb: MagicLight::`scalar deleting destructor' | MagicBallProjectile.obj | debug, call graph, high
-void* __thiscall FUN_0080fcc0_class::MagicLight_ScalarDtor(unsigned int flags)
+void* __thiscall MagicLight_ScalarDtor_Class::MagicLight_ScalarDtor(unsigned int flags)
 {
-    ((FUN_0081c240_class*)this)->FUN_0081c240();
+    ((DestroyMagicLight_Class_0081c240*)this)->DestroyMagicLight_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -454,25 +457,25 @@ struct Flt
 {
     operator unsigned int();
 };
-struct FUN_00c85c80_Class
+struct GetAVObject_Class
 {
     unsigned int bhkWorldObject_GetAVObject(int);
 };
-struct FUN_00810660_Class
+struct GetNiObject_Class
 {
     char pad[0x594];
     Flt f;
     unsigned int __thiscall bhkCharacterController_GetNiObject();
 };
 // @fnv 0x00810660
-// src: XBOX_PDB 0x00810660
+// src: XBOX_DEBUG_PDB 0x00810660
 // pdb: bhkCharacterController::GetNiObject | MagicBallProjectile.obj | debug, upstream name already matches, high
-unsigned int FUN_00810660_Class::bhkCharacterController_GetNiObject()
+unsigned int GetNiObject_Class::bhkCharacterController_GetNiObject()
 {
-    return f ? reinterpret_cast<FUN_00c85c80_Class*>(f.operator unsigned int())->bhkWorldObject_GetAVObject(0) : 0;
+    return f ? reinterpret_cast<GetAVObject_Class*>(f.operator unsigned int())->bhkWorldObject_GetAVObject(0) : 0;
 }
 
-struct FUN_00813370_class
+struct TestFlagAndFloatRange_Class
 {
     char pad[0x78];
     int f78;
@@ -484,33 +487,34 @@ struct FUN_00813370_class
 // Returns 1 when f174 is zero and f78 is greater than or equal to f7c, otherwise 0.
 // @fnv 0x00813370
 // src: GUESS 0x00813370 (confidence: medium)
-char FUN_00813370_class::TestFlagAndFloatRange()
+char TestFlagAndFloatRange_Class::TestFlagAndFloatRange()
 {
     return !f174 && f78 >= f7c ? 1 : 0;
 }
 
-namespace fnv_0081dcd0 {
+namespace fnv_ScalarDeletingDestructor {
 extern "C" void __cdecl Deallocate(void*);
 
-struct FUN_0081de70_shell
+struct MagicProjectile_Class_0081de70
 {
-    void __thiscall FUN_0081de70();
-    void* __thiscall FUN_0081dcd0(unsigned int flags);
+    void __thiscall MagicProjectile_Class();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_0081de70, then frees this via Deallocate when flags has bit 1 set, and returns this.
+// Calls MagicProjectile_Class, then frees this via Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x0081dcd0
+// src: EXE 0x0081dcd0
 // pdb: MagicProjectile::`scalar deleting destructor' | MagicProjectile.obj | debug, object-file run extension, low
-void* __thiscall FUN_0081de70_shell::FUN_0081dcd0(unsigned int flags)
+void* __thiscall MagicProjectile_Class_0081de70::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0081de70();
+    MagicProjectile_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
-}  // namespace fnv_0081dcd0
+}  // namespace fnv_ScalarDeletingDestructor
 
-struct FUN_00800e50_Class
+struct SetSelectedMultiTarget_Class
 {
     void* vft;
     int f04;
@@ -521,11 +525,11 @@ struct FUN_00800e50_Class
     void __thiscall FOVATSEffectManager_SetSelectedMultiTarget(int apTarget);
 };
 // @fnv 0x00800e50
-// src: COMMUNITY 0x00800e50
+// src: XBOX_RETAIL_PDB 0x00800e50
 // pdb: FOVATSEffectManager::SetSelectedMultiTarget | FOVATSEffectManager.obj | retail, upstream name already matches, high
 // pdb params: apTarget
 // pdb locals: itarget, i
-void __thiscall FUN_00800e50_Class::FOVATSEffectManager_SetSelectedMultiTarget(int apTarget)
+void __thiscall SetSelectedMultiTarget_Class::FOVATSEffectManager_SetSelectedMultiTarget(int apTarget)
 {
     int result = -1;
     for (int i = 0; i < f0c; i++)
@@ -554,43 +558,43 @@ ConcussionEffect* CreateConcussionEffect(MagicCaster* a, MagicItem* pItem, Effec
 
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
-struct FUN_0080d6b0_t
+struct ConstructDisintegrateWeaponEffect_Class
 {
     char pad[0x48];
-    FUN_0080d6b0_t(int a, int b, int c);
-    ~FUN_0080d6b0_t();
+    ConstructDisintegrateWeaponEffect_Class(int a, int b, int c);
+    ~ConstructDisintegrateWeaponEffect_Class();
 };
-// Allocates a new FUN_0080d6b0_t object, forwarding the three arguments to its constructor, and returns the pointer.
+// Allocates a new ConstructDisintegrateWeaponEffect_Class object, forwarding the three arguments to its constructor, and returns the pointer.
 // @fnv 0x0080d880
-// src: GUESS 0x0080d880 (confidence: low)
+// src: GUESS 0x0080d880 (confidence: medium)
 // pdb: DisintegrateWeaponEffect::Instantiate | DisintegrateWeaponEffect.obj | retail, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-FUN_0080d6b0_t* __cdecl Object_ForwardCall_0080d880(int a, int b, int c)
+ConstructDisintegrateWeaponEffect_Class* __cdecl CreateDisintegrateWeaponEffect(int a, int b, int c)
 {
-    return new FUN_0080d6b0_t(a, b, c);
+    return new ConstructDisintegrateWeaponEffect_Class(a, b, c);
 }
 
 class AnimIdle;
 template <> NiPointer<AnimIdle>::NiPointer(AnimIdle* p);
 template <> NiPointer<AnimIdle>::~NiPointer();
 template <> NiPointer<AnimIdle>& NiPointer<AnimIdle>::operator=(AnimIdle* p);
-struct FUN_008133d0_shell
+struct MagicBoltProjectile_SetState_Class
 {
     void MagicBoltProjectile_SetState(int);
 };
-struct P0_0081dbb0
+struct ConstructMagicProjectile_P0
 {
     virtual void f0();
     unsigned int unk04, unk08, unk0C, unk10, unk14;
 };
-struct P1_0081dbb0
+struct ConstructMagicProjectile_P1
 {
     virtual void f1();
 };
-struct FUN_0081dbb0 : P0_0081dbb0, P1_0081dbb0
+struct MagicProjectile_View : ConstructMagicProjectile_P0, ConstructMagicProjectile_P1
 {
-    FUN_0081dbb0();
-    ~FUN_0081dbb0();
+    MagicProjectile_View();
+    ~MagicProjectile_View();
     unsigned int unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
     unsigned int unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C;
     unsigned int unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C;
@@ -598,7 +602,7 @@ struct FUN_0081dbb0 : P0_0081dbb0, P1_0081dbb0
     float f88;
     unsigned int unk8C, unk90, unk94, unk98, unk9C, unkA0, unkA4;
 };
-struct FUN_008117d0 : FUN_0081dbb0
+struct MagicBoltProjectile : MagicProjectile_View
 {
     NiPointer<AnimIdle> spA8;
     int iAC;
@@ -610,14 +614,15 @@ struct FUN_008117d0 : FUN_0081dbb0
     int iC4;
     BSSoundHandle kSound;
     float fD4;
-    FUN_008117d0();
+    MagicBoltProjectile();
 };
 
 // @fnv 0x008117d0
+// src: GUESS 0x008117d0 (confidence: medium)
 // pdb: MagicBoltProjectile::MagicBoltProjectile | MagicBoltProjectile.obj | debug, object-file run extension, low
-FUN_008117d0::FUN_008117d0() : spA8(0), spB4(0), spB8(0), spBC(0), spC0(0)
+MagicBoltProjectile::MagicBoltProjectile() : spA8(0), spB4(0), spB8(0), spBC(0), spC0(0)
 {
-    ((FUN_008133d0_shell*)this)->MagicBoltProjectile_SetState(0);
+    ((MagicBoltProjectile_SetState_Class*)this)->MagicBoltProjectile_SetState(0);
     f88 = 4096.0f;
     iB0 = 0;
     iC4 = 0;
@@ -629,7 +634,7 @@ FUN_008117d0::FUN_008117d0() : spA8(0), spB4(0), spB8(0), spBC(0), spC0(0)
 }
 
 extern GameTimerRecord g_timeGlobal;
-struct FUN_00800650_Class
+struct TriggerBurst_Class
 {
     char pad[0x298];
     bool bFlag;
@@ -641,10 +646,10 @@ struct FUN_00800650_Class
     void __thiscall FOVATSEffectManager_TriggerBurst(float afBurstDuration, float afBurstIntensity, float abPlaySound);
 };
 // @fnv 0x00800650
-// src: XBOX_PDB 0x00800650
+// src: XBOX_DEBUG_PDB 0x00800650
 // pdb: FOVATSEffectManager::TriggerBurst | FOVATSEffectManager.obj | debug, upstream name already matches, high
 // pdb params: afBurstDuration, afBurstIntensity, abPlaySound
-void __thiscall FUN_00800650_Class::FOVATSEffectManager_TriggerBurst(float afBurstDuration, float afBurstIntensity, float abPlaySound)
+void __thiscall TriggerBurst_Class::FOVATSEffectManager_TriggerBurst(float afBurstDuration, float afBurstIntensity, float abPlaySound)
 {
     bFlag = true;
     fA = afBurstDuration;
@@ -653,9 +658,9 @@ void __thiscall FUN_00800650_Class::FOVATSEffectManager_TriggerBurst(float afBur
     fTime = g_timeGlobal.GetTime();
 }
 
-namespace fnv_008006b0 {
+namespace fnv_TriggerDistort {
 extern GameTimerRecord g_timeGlobal;
-struct FUN_008006b0_Class
+struct TriggerDistort_Class
 {
     char pad[0x284];
     unsigned char f284;
@@ -665,154 +670,159 @@ struct FUN_008006b0_Class
 };
 // Sets f284 to 1, stores the current time from g_timeGlobal into f288, and resets f28c to 0.0f.
 // @fnv 0x008006b0
-// src: COMMUNITY 0x008006b0
+// src: XBOX_DEBUG_PDB 0x008006b0
 // pdb: FOVATSEffectManager::TriggerDistort | FOVATSEffectManager.obj | debug, upstream name already matches, high
-void FUN_008006b0_Class::FOVATSEffectManager_TriggerDistort()
+void TriggerDistort_Class::FOVATSEffectManager_TriggerDistort()
 {
     f284 = 1;
     f288 = g_timeGlobal.GetTime();
     f28c = 0.0f;
 }
-}  // namespace fnv_008006b0
+}  // namespace fnv_TriggerDistort
 
-extern Setting g_011db78c;
-extern double DAT_01011588;
-float __cdecl FUN_004e44d0(float);
-struct FUN_00800820_Class
+extern Setting fVATSTargetPulseRate;
+extern double kDouble_0p5_01011588;
+float __cdecl SinFloat(float);
+struct UpdateTargetPulse_Class
 {
     void __thiscall FOVATSEffectManager_UpdateTargetPulse(float afTime);
 };
-// Computes (FUN_004e44d0(a * g_011db78c.Float()[0]) + 1.0) * DAT_01011588 and stores the result at this+0x2c0.
+// Computes (SinFloat(a * fVATSTargetPulseRate.Float()[0]) + 1.0) * kDouble_0p5_01011588 and stores the result at this+0x2c0.
 // @fnv 0x00800820
-// src: COMMUNITY 0x00800820
+// src: XBOX_RETAIL_PDB 0x00800820
 // pdb: FOVATSEffectManager::UpdateTargetPulse | FOVATSEffectManager.obj | retail, upstream name already matches, high
 // pdb params: afTime
 // pdb locals: fintensityValue
-void __thiscall FUN_00800820_Class::FOVATSEffectManager_UpdateTargetPulse(float afTime)
+void __thiscall UpdateTargetPulse_Class::FOVATSEffectManager_UpdateTargetPulse(float afTime)
 {
-    float f = (FUN_004e44d0(afTime * g_011db78c.Float()[0]) + 1.0) * DAT_01011588;
+    float f = (SinFloat(afTime * fVATSTargetPulseRate.Float()[0]) + 1.0) * kDouble_0p5_01011588;
     *(float*)((char*)this + 0x2c0) = f;
 }
 
-struct FUN_0080a900
+struct LimbConditionEffect
 {
     char pad[0x4c];
-    FUN_0080a900(void*, void*, void*);
+    LimbConditionEffect(void*, void*, void*);
 };
-// Allocates and constructs a new FUN_0080a900 object from the three arguments and returns it.
+// Allocates and constructs a new LimbConditionEffect object from the three arguments and returns it.
 // @fnv 0x0080ac70
 // src: COMMUNITY 0x0080ac70
 // pdb: CalmEffect::CheckDeletedCaster | CalmEffect.obj | debug, object-file run extension, low
 // pdb params: apCaster
 // pdb locals: bresult
-FUN_0080a900* CalmEffect_Create(void* apArg1, void* apArg2, void* apArg3)
+LimbConditionEffect* CalmEffect_Create(void* apArg1, void* apArg2, void* apArg3)
 {
-    return new FUN_0080a900(apArg1, apArg2, apArg3);
+    return new LimbConditionEffect(apArg1, apArg2, apArg3);
 }
 
 
-struct FUN_0080c070 : ActiveEffect
+struct CureEffect : ActiveEffect
 {
     int f48;
     int f4c;
-    FUN_0080c070(MagicCaster* a, MagicItem* b, EffectItem* c, int d);
+    CureEffect(MagicCaster* a, MagicItem* b, EffectItem* c, int d);
 };
 // @fnv 0x0080c070
+// src: XBOX_DEBUG_PDB 0x0080c070
 // pdb: CureEffect::CureEffect | CureEffect.obj | debug, call graph, medium
 // pdb params: apCaster, apSpell, apEffect, aeSpellType
-FUN_0080c070::FUN_0080c070(MagicCaster* a, MagicItem* pItem, EffectItem* pEffect, int d)
+CureEffect::CureEffect(MagicCaster* a, MagicItem* pItem, EffectItem* pEffect, int d)
     : ActiveEffect(a, pItem, pEffect)
 {
     f48 = d;
     f4c = -1;
 }
 
-struct FUN_0080cd30_t
+struct ConstructDetectLifeEffect_Class
 {
     char pad[0x4c];
-    FUN_0080cd30_t(int a, int b, int c);
-    ~FUN_0080cd30_t();
+    ConstructDetectLifeEffect_Class(int a, int b, int c);
+    ~ConstructDetectLifeEffect_Class();
 };
-// Allocates and constructs a FUN_0080cd30_t from three int arguments, returning the new object.
+// Allocates and constructs a ConstructDetectLifeEffect_Class from three int arguments, returning the new object.
 // @fnv 0x0080d120
 // src: COMMUNITY 0x0080d120
 // pdb: DetectLifeEffect::Instantiate | DetectLifeEffect.obj | debug, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-FUN_0080cd30_t* __cdecl DetectLifeEffect_Create(int aiArg1, int aiArg2, int aiArg3)
+ConstructDetectLifeEffect_Class* __cdecl DetectLifeEffect_Create(int aiArg1, int aiArg2, int aiArg3)
 {
-    return new FUN_0080cd30_t(aiArg1, aiArg2, aiArg3);
+    return new ConstructDetectLifeEffect_Class(aiArg1, aiArg2, aiArg3);
 }
 
-struct FUN_0080d1a0 : ActiveEffect
+struct ConstructDisintegrateArmorEffect_Class : ActiveEffect
 {
     int f48;
-    FUN_0080d1a0(MagicCaster*, MagicItem*, EffectItem*);
-    ~FUN_0080d1a0();
+    ConstructDisintegrateArmorEffect_Class(MagicCaster*, MagicItem*, EffectItem*);
+    ~ConstructDisintegrateArmorEffect_Class();
 };
 
-// Allocates and constructs a FUN_0080d1a0 object from the three arguments and returns the new pointer.
+// Allocates and constructs a ConstructDisintegrateArmorEffect_Class object from the three arguments and returns the new pointer.
 // @fnv 0x0080d430
+// src: GUESS 0x0080d430 (confidence: medium)
 // pdb: DisintegrateArmorEffect::Instantiate | DisintegrateArmorEffect.obj | retail, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-FUN_0080d1a0* CreateFUN_0080d1a0(MagicCaster* aiArg1, MagicItem* aiArg2, EffectItem* aiArg3)
+ConstructDisintegrateArmorEffect_Class* ConstructDisintegrateArmorEffect(MagicCaster* aiArg1, MagicItem* aiArg2, EffectItem* aiArg3)
 {
-    return new FUN_0080d1a0(aiArg1, aiArg2, aiArg3);
+    return new ConstructDisintegrateArmorEffect_Class(aiArg1, aiArg2, aiArg3);
 }
 
-struct FUN_0080d900
+struct ConstructDispelEffect_Class
 {
     char data[0x44];
-    FUN_0080d900(int, int, int);
-    virtual ~FUN_0080d900();
+    ConstructDispelEffect_Class(int, int, int);
+    virtual ~ConstructDispelEffect_Class();
 };
-// Allocates and constructs a FUN_0080d900 object from the three arguments and returns it.
+// Allocates and constructs a ConstructDispelEffect_Class object from the three arguments and returns it.
 // @fnv 0x0080db30
+// src: GUESS 0x0080db30 (confidence: medium)
 // pdb: DispelEffect::Instantiate | DispelEffect.obj | debug, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-FUN_0080d900* CreateFUN_0080d900(int aiArg1, int aiArg2, int aiArg3)
+ConstructDispelEffect_Class* ConstructDispelEffect(int aiArg1, int aiArg2, int aiArg3)
 {
-    return new FUN_0080d900(aiArg1, aiArg2, aiArg3);
+    return new ConstructDispelEffect_Class(aiArg1, aiArg2, aiArg3);
 }
 
-struct FUN_0080f390
+struct ConstructOpenEffect_Class
 {
     int m0, m4, m8, mc, m10, m14, m18, m1c, m20, m24, m28, m2c, m30, m34, m38, m3c, m40, m44;
-    FUN_0080f390(int a, int b, int c);
+    ConstructOpenEffect_Class(int a, int b, int c);
 };
-// Allocates and constructs a FUN_0080f390 object from the three arguments, returning the new instance.
+// Allocates and constructs a ConstructOpenEffect_Class object from the three arguments, returning the new instance.
 // @fnv 0x0080f660
+// src: GUESS 0x0080f660 (confidence: medium)
 // pdb: OpenEffect::Instantiate | OpenEffect.obj | debug, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-FUN_0080f390* CreateFUN0080f390(int aiFirst, int aiSecond, int aiThird)
+ConstructOpenEffect_Class* ConstructOpenEffect(int aiFirst, int aiSecond, int aiThird)
 {
-    return new FUN_0080f390(aiFirst, aiSecond, aiThird);
+    return new ConstructOpenEffect_Class(aiFirst, aiSecond, aiThird);
 }
 
-struct FUN_0080c0b0 : ActiveEffect
+struct CureEffect_View : ActiveEffect
 {
     int f48;
     int f4c;
-    FUN_0080c0b0(MagicCaster* a, MagicItem* b, EffectItem* c, int d);
+    CureEffect_View(MagicCaster* a, MagicItem* b, EffectItem* c, int d);
 };
 
 // @fnv 0x0080c0b0
+// src: XBOX_DEBUG_PDB 0x0080c0b0
 // pdb: CureEffect::CureEffect | CureEffect.obj | debug, call graph, medium
 // pdb params: apCaster, apSpell, apEffect, aeArchetype
-FUN_0080c0b0::FUN_0080c0b0(MagicCaster* apCaster, MagicItem* apItem, EffectItem* apEffect, int d)
+CureEffect_View::CureEffect_View(MagicCaster* apCaster, MagicItem* apItem, EffectItem* apEffect, int d)
     : ActiveEffect(apCaster, apItem, apEffect)
 {
     f48 = 0;
     f4c = d;
 }
 
-struct FUN_00802c80 : FUN_00802c50
+struct DeleteThis_Class : Init_Class
 {
     void* __thiscall DeleteThis(unsigned int flags);
 };
 // Calls Init, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00802c80
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,IDebugTextPage *> >,unsigned int,IDebugTextPage *>::`scalar deleting destructor' | DebugTextManager.obj | retail, vtable slot, high
-void* FUN_00802c80::DeleteThis(unsigned int flags)
+void* DeleteThis_Class::DeleteThis(unsigned int flags)
 {
     Init();
     if (flags & 1)
@@ -820,56 +830,57 @@ void* FUN_00802c80::DeleteThis(unsigned int flags)
     return this;
 }
 
-struct S_0080b3a0_Obj
+struct CommandCreatureEffect_View
 {
     char pad[0x48];
-    S_0080b3a0_Obj(int, int, int);
+    CommandCreatureEffect_View(int, int, int);
 };
 
-// Allocates a new S_0080b3a0_Obj, forwarding the three integer arguments to its constructor, and returns the pointer.
+// Allocates a new CommandCreatureEffect_View, forwarding the three integer arguments to its constructor, and returns the pointer.
 // @fnv 0x0080b4e0
 // src: COMMUNITY 0x0080b4e0
 // pdb: CommandCreatureEffect::Instantiate | CommandCreatureEffect.obj | debug, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-S_0080b3a0_Obj* CommandCreatureEffect_Create(int aiArg1, int aiArg2, int aiArg3)
+CommandCreatureEffect_View* CommandCreatureEffect_Create(int aiArg1, int aiArg2, int aiArg3)
 {
-    return new S_0080b3a0_Obj(aiArg1, aiArg2, aiArg3);
+    return new CommandCreatureEffect_View(aiArg1, aiArg2, aiArg3);
 }
 
 struct EffectStorage
 {
     EffectStorage(MagicCaster*, MagicItem*, EffectItem*);
 };
-extern int DAT_01079b3c;
-struct FUN_0080ba90 : EffectStorage
+extern int CommandHumanoidEffect_vtable;
+struct ConstructCommandHumanoidEffect_Class : EffectStorage
 {
-    FUN_0080ba90(MagicCaster* a, MagicItem* b, EffectItem* c);
+    ConstructCommandHumanoidEffect_Class(MagicCaster* a, MagicItem* b, EffectItem* c);
 };
-// Constructs the EffectStorage base from the caster, item and effect item, then sets the object's vtable pointer to DAT_01079b3c.
+// Constructs the EffectStorage base from the caster, item and effect item, then sets the object's vtable pointer to CommandHumanoidEffect_vtable.
 // @fnv 0x0080ba90
+// src: GUESS 0x0080ba90 (confidence: high)
 // pdb: CommandHumanoidEffect::~CommandHumanoidEffect | CommandHumanoidEffect.obj | debug, object-file run extension, low
-FUN_0080ba90::FUN_0080ba90(MagicCaster* a, MagicItem* pItem, EffectItem* pEffectItem)
+ConstructCommandHumanoidEffect_Class::ConstructCommandHumanoidEffect_Class(MagicCaster* a, MagicItem* pItem, EffectItem* pEffectItem)
     : EffectStorage(a, pItem, pEffectItem)
 {
-    *(int*)this = (int)&DAT_01079b3c;
+    *(int*)this = (int)&CommandHumanoidEffect_vtable;
 }
 
-struct S_0080bac0_Obj
+struct CommandHumanoidEffect_View
 {
     char pad[0x48];
-    S_0080bac0_Obj(int, int, int);
+    CommandHumanoidEffect_View(int, int, int);
 };
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
-// Allocates and constructs an S_0080bac0_Obj with the three given int arguments, returning the new object.
+// Allocates and constructs an CommandHumanoidEffect_View with the three given int arguments, returning the new object.
 // @fnv 0x0080bbf0
 // src: COMMUNITY 0x0080bbf0
 // pdb: CommandHumanoidEffect::Instantiate | CommandHumanoidEffect.obj | debug, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-S_0080bac0_Obj* __cdecl CommandHumanoidEffect_Create(int aiArg1, int aiArg2, int aiArg3)
+CommandHumanoidEffect_View* __cdecl CommandHumanoidEffect_Create(int aiArg1, int aiArg2, int aiArg3)
 {
-    return new S_0080bac0_Obj(aiArg1, aiArg2, aiArg3);
+    return new CommandHumanoidEffect_View(aiArg1, aiArg2, aiArg3);
 }
 
 // @fnv 0x0080c260
@@ -877,9 +888,9 @@ S_0080bac0_Obj* __cdecl CommandHumanoidEffect_Create(int aiArg1, int aiArg2, int
 // pdb: CureEffect::InstantiateCureParalysis | CureEffect.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CureEffect::CheckTarget
 // pdb params: apCaster, apSpell, apEffect
-FUN_0080c070* __cdecl CureEffect_Create(MagicCaster* apCaster, MagicItem* apMagicItem, EffectItem* apEffectItem)
+CureEffect* __cdecl CureEffect_Create(MagicCaster* apCaster, MagicItem* apMagicItem, EffectItem* apEffectItem)
 {
-    return new FUN_0080c070(apCaster, apMagicItem, apEffectItem, 1);
+    return new CureEffect(apCaster, apMagicItem, apEffectItem, 1);
 }
 
 // @fnv 0x0080c2e0
@@ -887,9 +898,9 @@ FUN_0080c070* __cdecl CureEffect_Create(MagicCaster* apCaster, MagicItem* apMagi
 // pdb: CureEffect::InstantiateCureAddiction | CureEffect.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CureEffect::InstantiateCureDisease
 // pdb params: apCaster, apSpell, apEffect
-FUN_0080c0b0* CureParalysis_Create(MagicCaster* apCaster, MagicItem* apMagicItem, EffectItem* apEffectItem)
+CureEffect_View* CureParalysis_Create(MagicCaster* apCaster, MagicItem* apMagicItem, EffectItem* apEffectItem)
 {
-    return new FUN_0080c0b0(apCaster, apMagicItem, apEffectItem, 0x18);
+    return new CureEffect_View(apCaster, apMagicItem, apEffectItem, 0x18);
 }
 
 // @fnv 0x0080c360
@@ -897,68 +908,70 @@ FUN_0080c0b0* CureParalysis_Create(MagicCaster* apCaster, MagicItem* apMagicItem
 // pdb: CureEffect::InstantiateCurePoison | CureEffect.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CureEffect::InstantiateCureParalysis
 // pdb params: apCaster, apSpell, apEffect
-FUN_0080c070* __cdecl CureAddition_Create(MagicCaster* apCaster, MagicItem* apMagicItem, EffectItem* apEffectItem)
+CureEffect* __cdecl CureAddition_Create(MagicCaster* apCaster, MagicItem* apMagicItem, EffectItem* apEffectItem)
 {
-    return new FUN_0080c070(apCaster, apMagicItem, apEffectItem, 10);
+    return new CureEffect(apCaster, apMagicItem, apEffectItem, 10);
 }
 
-// Allocates and returns a new FUN_0080c070 constructed from the caster, magic item and effect item with a value of 5.
+// Allocates and returns a new CureEffect constructed from the caster, magic item and effect item with a value of 5.
 // @fnv 0x0080c3e0
 // src: COMMUNITY 0x0080c3e0
 // pdb: CureEffect::InstantiateCureAddiction | CureEffect.obj | debug, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-FUN_0080c070* __cdecl CurePoision_CurePoision(MagicCaster* apCaster, MagicItem* apMagicItem, EffectItem* apEffectItem)
+CureEffect* __cdecl CurePoision_CurePoision(MagicCaster* apCaster, MagicItem* apMagicItem, EffectItem* apEffectItem)
 {
-    return new FUN_0080c070(apCaster, apMagicItem, apEffectItem, 5);
+    return new CureEffect(apCaster, apMagicItem, apEffectItem, 5);
 }
 
-struct FUN_00803ed0
+struct ActiveEffect_View
 {
-    ~FUN_00803ed0();
+    ~ActiveEffect_View();
 };
-struct FUN_0080d930 : FUN_00803ed0
+struct AssociatedItemEffect : ActiveEffect_View
 {
-    ~FUN_0080d930();
+    ~AssociatedItemEffect();
 };
 // @fnv 0x0080d930
+// src: XBOX_DEBUG_PDB 0x0080d930
 // pdb: AssociatedItemEffect::~AssociatedItemEffect | AssociatedItemEffect.obj | debug, call graph, high
-FUN_0080d930::~FUN_0080d930()
+AssociatedItemEffect::~AssociatedItemEffect()
 {}
 
-struct FUN_00622290_cls
+struct CFilter
 {
     void __thiscall SetPackedValue(int a, int b, int c);
 };
-struct FUN_00810590_Class
+struct bhkCharacterControllerCinfo_View
 {
     char pad[0x84];
-    FUN_00622290_cls sub;
+    CFilter sub;
     void bhkCharacterControllerCinfo_SetColFilter(int aeLayer, int aiGroup);
 };
 // Calls the sub-object's method with the two arguments and a zero third argument.
 // @fnv 0x00810590
-// src: XBOX_PDB 0x00810590
+// src: XBOX_DEBUG_PDB 0x00810590
 // pdb: bhkCharacterControllerCinfo::SetColFilter | MagicBallProjectile.obj | debug, upstream name already matches, high
 // pdb params: aeLayer, aiGroup
-void FUN_00810590_Class::bhkCharacterControllerCinfo_SetColFilter(int aeLayer, int aiGroup)
+void bhkCharacterControllerCinfo_View::bhkCharacterControllerCinfo_SetColFilter(int aeLayer, int aiGroup)
 {
     sub.SetPackedValue(aeLayer, aiGroup, 0);
 }
 
-struct FUN_008192a0 : FUN_0081dbb0
+struct MagicFogProjectile : MagicProjectile_View
 {
     char pad[0x14];
     BSSoundHandle sound;
     unsigned int fC8;
     unsigned int fCC;
 
-    FUN_008192a0();
+    MagicFogProjectile();
 };
 
 // Initializes fCC and fC8 to zero.
 // @fnv 0x008192a0
+// src: GUESS 0x008192a0 (confidence: medium)
 // pdb: MagicFogProjectile::MagicFogProjectile | MagicFogProjectile.obj | debug, object-file run extension, low
-FUN_008192a0::FUN_008192a0()
+MagicFogProjectile::MagicFogProjectile()
 {
     fCC = 0;
     fC8 = 0;
@@ -993,15 +1006,16 @@ struct Calendar
     int GetDaysPassed();
 };
 
-struct FUN_0050f5a0_struct
+struct NiAVObject_DetachParent_struct
 {
     void NiAVObject_DetachParent();
 };
 
-extern char DAT_011a9448;
+extern char IDENTITY_011a9448_2;
 extern NiPoint3 _NiPoint3_ZERO;
 
 // @fnv 0x0081e460
+// src: XBOX_DEBUG_PDB 0x0081e460
 // pdb: MagicProjectile::Clone3D | MagicProjectile.obj | debug, call graph, high
 // pdb params: apFilename
 // pdb locals: pData3D, pClone, cloneData, fscale
@@ -1024,11 +1038,11 @@ NiAVObject* LoadAndCloneModel(char const* apFilename)
         {
             scale->NiAVObject_SetScale(1.0f);
             scale->SetAppCulled(false);
-            scale->SetLocalRotation(reinterpret_cast<NiMatrix3 const&>(DAT_011a9448));
+            scale->SetLocalRotation(reinterpret_cast<NiMatrix3 const&>(IDENTITY_011a9448_2));
             scale->NiAVObject_SetTranslate(_NiPoint3_ZERO);
 
             if (reinterpret_cast<Calendar*>(scale)->GetDaysPassed())
-                reinterpret_cast<FUN_0050f5a0_struct*>(scale)->NiAVObject_DetachParent();
+                reinterpret_cast<NiAVObject_DetachParent_struct*>(scale)->NiAVObject_DetachParent();
 
             scale->UpdateSceneObject();
         }
@@ -1037,56 +1051,56 @@ NiAVObject* LoadAndCloneModel(char const* apFilename)
     return scale;
 }
 
-struct FUN_00800170_sub
+struct VATSEffectTarget_VATSEffectTarget_sub
 {
     int unk00;
     void Init(int flag);
 };
 
-class FUN_00800170_cls
+class VATSEffectTarget_VATSEffectTarget_Class
 {
   public:
     int unk00;
-    FUN_00800170_sub m_04;
-    FUN_00800170_cls* VATSEffectTarget_VATSEffectTarget();
+    VATSEffectTarget_VATSEffectTarget_sub m_04;
+    VATSEffectTarget_VATSEffectTarget_Class* VATSEffectTarget_VATSEffectTarget();
 };
 
 // @fnv 0x00800170
 // src: COMMUNITY 0x00800170
-FUN_00800170_cls* FUN_00800170_cls::VATSEffectTarget_VATSEffectTarget()
+VATSEffectTarget_VATSEffectTarget_Class* VATSEffectTarget_VATSEffectTarget_Class::VATSEffectTarget_VATSEffectTarget()
 {
     m_04.Init(0);
     return this;
 }
 
-struct Owned_8001b0
+struct DestroyFOVATSEffectManager_Owned
 {
-    ~Owned_8001b0();
+    ~DestroyFOVATSEffectManager_Owned();
 };
 
-struct Slot_8001b0
+struct DestroyFOVATSEffectManager_Slot
 {
     int unk00;
     NiPointer<AnimIdle> spRetainedObject;
-    ~Slot_8001b0();
+    ~DestroyFOVATSEffectManager_Slot();
 };
 
-class FUN_008001b0
+class FOVATSEffectManager
 {
   public:
     int unk00;
-    Slot_8001b0 kSlot;
+    DestroyFOVATSEffectManager_Slot kSlot;
     int unk0C;
     int unk10;
-    Slot_8001b0 kSlots[32];
+    DestroyFOVATSEffectManager_Slot kSlots[32];
     NiPointer<AnimIdle> sp114;
     int unk118;
     int unk11C;
     int unk120;
     int unk124;
     int unk128;
-    Owned_8001b0* pOwnedA[16];
-    Owned_8001b0* pOwnedB[16];
+    DestroyFOVATSEffectManager_Owned* pOwnedA[16];
+    DestroyFOVATSEffectManager_Owned* pOwnedB[16];
     int unk1AC;
     int unk1B0;
     int unk1B4;
@@ -1131,13 +1145,14 @@ class FUN_008001b0
     int unk2C8;
     NiPointer<AnimIdle> sp2CC;
     void Cleanup();
-    ~FUN_008001b0();
+    ~FOVATSEffectManager();
 };
 
 // Clears the slot, zeroes both 16-entry value arrays, deletes and nulls the owned pointers, releases sp2C4, then calls Cleanup.
 // @fnv 0x008001b0
+// src: GUESS 0x008001b0 (confidence: medium)
 // pdb: FOVATSEffectManager::~FOVATSEffectManager | FOVATSEffectManager.obj | retail, object-file run extension, low
-FUN_008001b0::~FUN_008001b0()
+FOVATSEffectManager::~FOVATSEffectManager()
 {
     kSlot.unk00 = 0;
     kSlot.spRetainedObject = 0;
@@ -1161,17 +1176,17 @@ FUN_008001b0::~FUN_008001b0()
 }
 
 // Stand-in for the settings object that owns the float used as a divisor.
-extern GlobalObject_0044f440 b4225_g_011db730;
-extern GlobalObject_0044f440 b4225_g_011db7b4;
-extern GlobalObject_0044f440 b4225_g_011db750;
-extern GlobalObject_0044f440 b4225_g_011db6d8;
+extern ConstructRegisteredFloatSetting_GlobalObject b4225_g_fScanModeDuration;
+extern ConstructRegisteredFloatSetting_GlobalObject b4225_g_fScanModeVerticalScale;
+extern ConstructRegisteredFloatSetting_GlobalObject b4225_g_fBurstIntensity;
+extern ConstructRegisteredFloatSetting_GlobalObject b4225_g_fBurstDuration;
 
 // Constant the current value is compared against, and the delta added to the
 // second setting before the final comparison.
 extern double b4225_kCompareConst;
 extern double b4225_kDelta;
 
-struct FUN_00800900_cls
+struct FOVATSEffectManager_View
 {
     int unk000;
     int unk004;
@@ -1356,39 +1371,39 @@ struct FUN_00800900_cls
 };
 
 // @fnv 0x00800900
-// src: COMMUNITY 0x00800900
+// src: XBOX_DEBUG_PDB 0x00800900
 // pdb: FOVATSEffectManager::UpdateScan | FOVATSEffectManager.obj | debug, upstream name already matches, high
 // pdb params: afTime
 // pdb locals: fdelta
-void FUN_00800900_cls::FOVATSEffectManager_UpdateScan(float afTime)
+void FOVATSEffectManager_View::FOVATSEffectManager_UpdateScan(float afTime)
 {
     if (this->m_f2B8 == b4225_kCompareConst)
         this->m_f2B8 = afTime;
 
     float delta = afTime - this->m_f2B8;
-    this->m_f2BC = delta / *b4225_g_011db730.Float();
+    this->m_f2BC = delta / *b4225_g_fScanModeDuration.Float();
 
     if (this->m_b2B5)
     {
-        if (*b4225_g_011db7b4.Float() + b4225_kDelta < this->m_f2BC)
+        if (*b4225_g_fScanModeVerticalScale.Float() + b4225_kDelta < this->m_f2BC)
         {
             this->m_b2B4 = 0;
             this->m_b2B5 = 0;
-            this->Notify(*b4225_g_011db6d8.Float(), *b4225_g_011db750.Float(), 1);
+            this->Notify(*b4225_g_fBurstDuration.Float(), *b4225_g_fBurstIntensity.Float(), 1);
         }
     }
 }
 
-extern float DAT_01012054;
+extern float kFloat_m1_01012054;
 
-class FUN_00800a00_cls
+class GetRatioByIndex_Class
 {
   public:
     bool GetRatioByIndex(unsigned int idx, float* out);
 };
 
 // @fnv 0x00800a00
-bool FUN_00800a00_cls::GetRatioByIndex(unsigned int uiIndex, float* pfOut)
+bool GetRatioByIndex_Class::GetRatioByIndex(unsigned int uiIndex, float* pfOut)
 {
     if (*((unsigned char*)this + uiIndex + 0x1ac) != 0)
     {
@@ -1400,23 +1415,23 @@ bool FUN_00800a00_cls::GetRatioByIndex(unsigned int uiIndex, float* pfOut)
     }
     else
     {
-        *pfOut = DAT_01012054;
+        *pfOut = kFloat_m1_01012054;
         return false;
     }
 }
 
 void __cdecl Warning_005b5e40(const char* value);
 void __cdecl BSShaderProperty_SetFlagRecurse(void* apObject, int aeFlag, const void* abEnable);
-typedef NiNode*(__thiscall* FUN_00800d50_getter)(NiNode*);
-extern char DAT_01078e78;
+typedef NiNode*(__thiscall* SetMultiTarget_getter)(NiNode*);
+extern char str_TooManyVATSTargets;
 
-// Clears a flag, returns if a is already in the list, else appends a and its getter result, sets f04 if empty, and calls FUN_00ba91a0.
+// Clears a flag, returns if a is already in the list, else appends a and its getter result, sets f04 if empty, and calls SetFlagRecurse.
 // @fnv 0x00800d50
-// src: XBOX_PDB 0x00800d50
+// src: XBOX_RETAIL_PDB 0x00800d50
 // pdb: FOVATSEffectManager::SetMultiTarget | FOVATSEffectManager.obj | retail, upstream name already matches, high
 // pdb params: apTarget
 // pdb locals: i
-void FUN_00800e50_Class::FOVATSEffectManager_SetMultiTarget(int apTarget)
+void SetSelectedMultiTarget_Class::FOVATSEffectManager_SetMultiTarget(int apTarget)
 {
     ((char*)this)[0x2b4] = 0;
     for (int i = 0; i < this->f0c; ++i)
@@ -1428,18 +1443,18 @@ void FUN_00800e50_Class::FOVATSEffectManager_SetMultiTarget(int apTarget)
     }
     if (this->f0c + 1 >= 0x20)
     {
-        Warning_005b5e40(&DAT_01078e78);
+        Warning_005b5e40(&str_TooManyVATSTargets);
         return;
     }
     *(int*)((char*)this + this->f0c * 8 + 0x14) = apTarget;
     ((NiPointer<NiNode>*)((char*)this + this->f0c * 8 + 0x18))
-        ->operator=(((FUN_00800d50_getter)(*(unsigned int*)(*(unsigned int*)apTarget + 0x1d0)))((NiNode*)apTarget));
+        ->operator=(((SetMultiTarget_getter)(*(unsigned int*)(*(unsigned int*)apTarget + 0x1d0)))((NiNode*)apTarget));
     this->f0c++;
     if (this->f04 == 0)
     {
         this->f04 = apTarget;
         ((NiPointer<NiNode>*)((char*)this + 8))
-            ->operator=(((FUN_00800d50_getter)(*(unsigned int*)(*(unsigned int*)apTarget + 0x1d0)))((NiNode*)apTarget));
+            ->operator=(((SetMultiTarget_getter)(*(unsigned int*)(*(unsigned int*)apTarget + 0x1d0)))((NiNode*)apTarget));
     }
     BSShaderProperty_SetFlagRecurse((NiNode*)*((NiPointer<NiNode>*)((char*)this + this->f0c * 8 + 0x18)), 0x31, 0);
 }
@@ -1448,17 +1463,18 @@ struct FnvBase
 {
     virtual ~FnvBase();
 };
-struct FUN_00802bf0 : FnvBase
+struct DestroyDebugTextList_Class : FnvBase
 {
-    virtual ~FUN_00802bf0();
-    void __thiscall FUN_00438af0();
+    virtual ~DestroyDebugTextList_Class();
+    void __thiscall RemoveAll_00438af0();
 };
-// Destructor that calls FUN_00438af0 before the object is destroyed.
+// Destructor that calls RemoveAll_00438af0 before the object is destroyed.
 // @fnv 0x00802bf0
+// src: GUESS 0x00802bf0 (confidence: low)
 // pdb: DebugTextManager::Initialize | DebugTextManager.obj | retail, object-file run extension, low
-FUN_00802bf0::~FUN_00802bf0()
+DestroyDebugTextList_Class::~DestroyDebugTextList_Class()
 {
-    FUN_00438af0();
+    RemoveAll_00438af0();
 }
 
 class B9277Node;
@@ -1486,14 +1502,14 @@ class B9277Node
     virtual void v2C();
     virtual void v30(void* a);
 
-    B9277Holder* FUN_006815c0();
-    B9277Node* FUN_00726070();
-    void FUN_00470470();
+    B9277Holder* GetItem_Class_006815c0();
+    B9277Node* BSstrcat_00726070();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 
-// Walks the node chain from a2, calls v30(a1) on each node's holder node, then calls FUN_00470470 on a2.
+// Walks the node chain from a2, calls v30(a1) on each node's holder node, then calls BSSimpleList_VATS_COMMAND_RemoveAll on a2.
 // @fnv 0x00806ba0
-// src: XBOX_PDB 0x00806ba0
+// src: XBOX_DEBUG_PDB 0x00806ba0
 // pdb: ActiveEffect::RevertActiveEffectList | ActiveEffect.obj | debug, call graph (shared callers), high
 // pdb params: apLoadGameBuffer, apActiveEffectList
 // pdb locals: plist, pactiveEffect
@@ -1502,7 +1518,7 @@ void ActiveEffect_RevertActiveEffectList(void* apLoadGameBuffer, B9277Node* apAc
     B9277Node* cur = apActiveEffectList;
     while (cur != 0)
     {
-        B9277Node* obj5 = cur->FUN_006815c0()->m_node;
+        B9277Node* obj5 = cur->GetItem_Class_006815c0()->m_node;
         if (obj5 != 0)
         {
             obj5->v30(apLoadGameBuffer);
@@ -1518,29 +1534,30 @@ void ActiveEffect_RevertActiveEffectList(void* apLoadGameBuffer, B9277Node* apAc
                 res5 = 0;
             }
         }
-        cur = cur->FUN_00726070();
+        cur = cur->BSstrcat_00726070();
     }
-    apActiveEffectList->FUN_00470470();
+    apActiveEffectList->BSSimpleList_VATS_COMMAND_RemoveAll();
 }
 
-struct FUN_0080f6e0_sub
+struct ConstructMagicBallProjectile_sub
 {
     char pad[0xc];
-    FUN_0080f6e0_sub();
+    ConstructMagicBallProjectile_sub();
 };
-struct FUN_0080f6e0 : FUN_0081dbb0
+struct MagicBallProjectile : MagicProjectile_View
 {
     char pad[0xc];
-    FUN_0080f6e0_sub m_b4;
+    ConstructMagicBallProjectile_sub m_b4;
     unsigned int m_c0;
-    FUN_0080f6e0();
-    virtual ~FUN_0080f6e0();
+    MagicBallProjectile();
+    virtual ~MagicBallProjectile();
 };
 
 // Initializes the object: constructs the m_b4 sub-object and sets m_c0 to 0.
 // @fnv 0x0080f6e0
+// src: GUESS 0x0080f6e0 (confidence: medium)
 // pdb: MagicBallProjectile::MagicBallProjectile | MagicBallProjectile.obj | debug, call graph, low
-FUN_0080f6e0::FUN_0080f6e0() : m_b4()
+MagicBallProjectile::MagicBallProjectile() : m_b4()
 {
     m_c0 = 0;
 }
@@ -1563,9 +1580,9 @@ struct EffectActor
 struct SoundLocal
 {
     unsigned int unk0, unk4, unk8;
-    bool FUN_00ad8ce0();
-    void FUN_00ad88f0();
-    void FUN_00ad8d10();
+    bool IsValid();
+    void Stop();
+    void Release();
     ~SoundLocal();
 };
 struct DBase1
@@ -1619,36 +1636,37 @@ struct DestructorBase : DBase1, DBase2
     unsigned int unkB0;
     ~DestructorBase();
 };
-struct FUN_0080fb30 : DestructorBase
+struct DestroyMagicBallProjectile_Class : DestructorBase
 {
     SoundLocal sound;
-    FUN_0080fcc0_class* controller;
-    EffectActor* FUN_009185e0();
-    ~FUN_0080fb30();
+    MagicLight_ScalarDtor_Class* controller;
+    EffectActor* GetActorStateFlags_009185e0();
+    ~DestroyMagicBallProjectile_Class();
 };
 extern Actor* g_thePlayer;
-extern GlobalObject_0044f440 g_011d1c28;
+extern ConstructRegisteredFloatSetting_GlobalObject fMagicTrackingMultBall;
 void _11DC778_Subtract(float);
 // @fnv 0x0080fb30
+// src: GUESS 0x0080fb30 (confidence: medium)
 // pdb: QueuedItem::SaveGame | MiddleHighProcess.obj | retail, object-file run extension, low
 // pdb note: debug build links it to MagicBallProjectile::~MagicBallProjectile
 // pdb params: apSaveGameBuffer
 // pdb locals: iextraIndex, pactor, pinventory
-FUN_0080fb30::~FUN_0080fb30()
+DestroyMagicBallProjectile_Class::~DestroyMagicBallProjectile_Class()
 {
-    Actor* actor = FUN_009185e0() ? FUN_009185e0()->f11() : 0;
+    Actor* actor = GetActorStateFlags_009185e0() ? GetActorStateFlags_009185e0()->f11() : 0;
     if (actor != g_thePlayer)
-        _11DC778_Subtract(*g_011d1c28.Float());
-    if (sound.FUN_00ad8ce0())
+        _11DC778_Subtract(*fMagicTrackingMultBall.Float());
+    if (sound.IsValid())
     {
-        sound.FUN_00ad88f0();
-        if (sound.FUN_00ad8ce0())
-            sound.FUN_00ad8d10();
+        sound.Stop();
+        if (sound.IsValid())
+            sound.Release();
     }
     if (controller)
     {
-        FUN_0080fcc0_class* previous = controller;
-        FUN_0080fcc0_class* old = previous;
+        MagicLight_ScalarDtor_Class* previous = controller;
+        MagicLight_ScalarDtor_Class* old = previous;
         old ? old->MagicLight_ScalarDtor(1) : 0;
     }
     controller = 0;
@@ -1668,7 +1686,7 @@ struct Emitter
     void Fire(float a, float len, float f, bool b);
 };
 
-extern Setting g_011d1b14;
+extern Setting fShockBranchLifetime;
 
 float NiATan2(float, float);
 
@@ -1699,7 +1717,7 @@ struct EffectBase
 };
 
 // @fnv 0x00812700
-// src: COMMUNITY 0x00812700
+// src: XBOX_RETAIL_PDB 0x00812700
 // pdb: MagicBoltProjectile::UpdateBranch | MagicBoltProjectile.obj | retail, upstream name already matches, high
 // pdb params: afDelta, apBranch
 // pdb locals: fz, toTarget, rot, pnode, fxy, bfinish
@@ -1712,7 +1730,7 @@ void EffectBase::MagicBoltProjectile_UpdateBranch(float afDelta, EffectParams* a
     }
     node5->GetTransformScale(apBranch->pos);
     NiPoint3 dir = *apBranch->m_spTargetObject->GetPos() - apBranch->pos;
-    bool bFar = GetTime() - fD4 > *g_011d1b14.Float();
+    bool bFar = GetTime() - fD4 > *fShockBranchLifetime.Float();
     apBranch->spEmitter->Fire(afDelta, dir.Length(), f88, bFar);
     Mat3 rot2;
     float z4 = dir.z;
@@ -1722,48 +1740,49 @@ void EffectBase::MagicBoltProjectile_UpdateBranch(float afDelta, EffectParams* a
     node5->SetLocalRotation(rot2);
 }
 
-struct FUN_00813ea0_Sub
+struct MagicBoltProjectile_AreaBolt_Sub
 {
     int unk00;
 
-    FUN_00813ea0_Sub(int a);
-    ~FUN_00813ea0_Sub();
+    MagicBoltProjectile_AreaBolt_Sub(int a);
+    ~MagicBoltProjectile_AreaBolt_Sub();
 };
 
-struct FUN_00813ea0_Mid
+struct MagicBoltProjectile_AreaBolt_Mid
 {
     int unk00;
     int unk04;
     int unk08;
 
-    FUN_00813ea0_Mid();
+    MagicBoltProjectile_AreaBolt_Mid();
 };
 
-struct FUN_00813ea0_Leaf
+struct MagicBoltProjectile_AreaBolt_Leaf
 {
     int unk00;
 
-    FUN_00813ea0_Leaf(int a);
+    MagicBoltProjectile_AreaBolt_Leaf(int a);
 };
 
-struct FUN_00813ea0_cls
+struct MagicBoltProjectile_AreaBolt
 {
-    FUN_00813ea0_Sub m_00;
-    FUN_00813ea0_Sub m_04;
-    FUN_00813ea0_Mid m_08;
-    FUN_00813ea0_Sub m_14;
-    FUN_00813ea0_Leaf m_18;
+    MagicBoltProjectile_AreaBolt_Sub m_00;
+    MagicBoltProjectile_AreaBolt_Sub m_04;
+    MagicBoltProjectile_AreaBolt_Mid m_08;
+    MagicBoltProjectile_AreaBolt_Sub m_14;
+    MagicBoltProjectile_AreaBolt_Leaf m_18;
 
-    FUN_00813ea0_cls();
+    MagicBoltProjectile_AreaBolt();
 };
 
 // Initializes the members m_00, m_04, m_08, m_14 and m_18 with zero or default values.
 // @fnv 0x00813ea0
+// src: XBOX_DEBUG_PDB 0x00813ea0
 // pdb: MagicBoltProjectile::AreaBolt::AreaBolt | MagicBoltProjectile.obj | debug, call graph, high
-FUN_00813ea0_cls::FUN_00813ea0_cls() : m_00(0), m_04(0), m_08(), m_14(0), m_18(0)
+MagicBoltProjectile_AreaBolt::MagicBoltProjectile_AreaBolt() : m_00(0), m_04(0), m_08(), m_14(0), m_18(0)
 {}
 
-class FUN_00815360_cls
+class MagicCaster_View
 {
   public:
     virtual void vSlot00();
@@ -1779,8 +1798,9 @@ class FUN_00815360_cls
 };
 
 // @fnv 0x00815360
+// src: XBOX_DEBUG_PDB 0x00815360
 // pdb: MagicCaster::EndAim | MagicCaster.obj | debug, object-file gap fill, medium
-void FUN_00815360_cls::CallSlot08()
+void MagicCaster_View::CallSlot08()
 {
     this->vSlot08();
 }
@@ -1907,23 +1927,23 @@ struct VTableTarget116
     virtual int v116() = 0;
 };
 
-struct FUN_0081c4a0_cls
+struct MagicLight
 {
     void MagicLight_Transfer_0081c4e0(int a);
     void MagicLight_Transfer(VTableTarget116* apRef);
 };
 
 // @fnv 0x0081c4a0
-// src: XBOX_PDB 0x0081c4a0
+// src: XBOX_RETAIL_PDB 0x0081c4a0
 // pdb: MagicLight::Transfer | MagicLight.obj | retail, upstream name already matches, high
 // pdb params: apRef
-void FUN_0081c4a0_cls::MagicLight_Transfer(VTableTarget116* apRef)
+void MagicLight::MagicLight_Transfer(VTableTarget116* apRef)
 {
     if (apRef->v116() != 0)
         this->MagicLight_Transfer_0081c4e0(apRef->v116());
 }
 
-struct FUN_0081c4e0_Helper
+struct MagicLight_Transfer_Helper
 {
     virtual void v00();
     virtual void v01();
@@ -1983,39 +2003,39 @@ struct FUN_0081c4e0_Helper
     virtual void v55(void* a, int b);
 };
 
-struct FUN_0081c4e0_Sub
+struct ImageSpaceManager_Sub
 {
     int m_00;
-    FUN_0081c4e0_Helper* __thiscall GetHelper();
+    MagicLight_Transfer_Helper* __thiscall GetHelper();
 };
 
-struct FUN_0081c4e0_cls
+struct ImageSpaceManager
 {
     int m_00;
     int m_04;
-    FUN_0081c4e0_Sub m_08;
-    void __thiscall FUN_0066b0d0(int a);
-    FUN_0081c4e0_Helper* __thiscall GetHelper();
+    ImageSpaceManager_Sub m_08;
+    void __thiscall Reset_Class_0066b0d0(int a);
+    MagicLight_Transfer_Helper* __thiscall GetHelper();
     void __thiscall MagicLight_Transfer_0081c4e0(int a1);
 };
 
-// If m_04 is nonzero, calls FUN_0066b0d0 with a1 and then invokes v55 on the helper with the sub-helper and 1.
+// If m_04 is nonzero, calls Reset_Class_0066b0d0 with a1 and then invokes v55 on the helper with the sub-helper and 1.
 // @fnv 0x0081c4e0
 // src: XBOX_PDB 0x0081c4e0
 // pdb: MagicLight::Transfer | MagicLight.obj | debug, object-file run extension, low
 // pdb params: apObj
-void __thiscall FUN_0081c4e0_cls::MagicLight_Transfer_0081c4e0(int a1)
+void __thiscall ImageSpaceManager::MagicLight_Transfer_0081c4e0(int a1)
 {
     if (m_04 != 0)
     {
-        FUN_0066b0d0(a1);
+        Reset_Class_0066b0d0(a1);
         GetHelper()->v55(m_08.GetHelper(), 1);
     }
 }
 
 NiAVObject* __cdecl LoadAndCloneModel(const char* apFilename);
 
-struct FUN_0081e440_Embedded
+struct MagicProjectile_Embedded
 {
     virtual void vf00()
     {}
@@ -2033,7 +2053,7 @@ struct FUN_0081e440_Embedded
     }
 };
 
-struct FUN_0081e440_Object
+struct Clone3D_Class
 {
     int unk00;
     int unk04;
@@ -2041,19 +2061,19 @@ struct FUN_0081e440_Object
     int unk0C;
     int unk10;
     int unk14;
-    FUN_0081e440_Embedded embedded;
+    MagicProjectile_Embedded embedded;
 };
 
 // @fnv 0x0081e440
-// src: XBOX_PDB 0x0081e440
+// src: XBOX_DEBUG_PDB 0x0081e440
 // pdb: MagicProjectile::Clone3D | MagicProjectile.obj | debug, call graph, high
 // pdb params: apAVEffect
-void __cdecl MagicProjectile_Clone3D(FUN_0081e440_Object* apAVEffect)
+void __cdecl MagicProjectile_Clone3D(Clone3D_Class* apAVEffect)
 {
     LoadAndCloneModel(reinterpret_cast<const char*>(apAVEffect->embedded.vf14()));
 }
 
-struct FUN_0081f1e0_Virtual
+struct ApplyVirtualCall_Virtual
 {
     virtual void vf00();
     virtual void vf04();
@@ -2078,18 +2098,18 @@ struct FUN_0081f1e0_Virtual
     virtual void vf50(int, int);
 };
 
-struct FUN_0081f1e0_Class
+struct ApplyVirtualCall_Class
 {
-    void __thiscall activate_00c9c1d0();
-    FUN_0081f1e0_Virtual* __thiscall CombatGroup_GetLastSearchAreaUpdateTimer();
+    void __thiscall Update_00c9c1d0();
+    ApplyVirtualCall_Virtual* __thiscall CombatGroup_GetLastSearchAreaUpdateTimer();
     void __thiscall ApplyVirtualCall(int, int);
 };
 
-// Calls FUN_00c9c1d0 on this, then forwards arg1 and arg2 to vf50 on the object returned by FUN_009d9f40.
+// Calls Update on this, then forwards arg1 and arg2 to vf50 on the object returned by GetBGSRagdollList.
 // @fnv 0x0081f1e0
-void FUN_0081f1e0_Class::ApplyVirtualCall(int arg1, int arg2)
+void ApplyVirtualCall_Class::ApplyVirtualCall(int arg1, int arg2)
 {
-    this->activate_00c9c1d0();
+    this->Update_00c9c1d0();
     this->CombatGroup_GetLastSearchAreaUpdateTimer()->vf50(arg1, arg2);
 }
 
@@ -2227,8 +2247,8 @@ struct EquipObject
     virtual void V114();
     virtual void V115();
     virtual EquipObject* GetRoot();
-    EquipBase* FUN_004181e0();
-    void FUN_00450f90(int);
+    EquipBase* Actor_GetActorBase();
+    void NiAVObject_SetAppCulled(int);
 };
 struct EquipBase
 {
@@ -2332,10 +2352,10 @@ struct EquipBase
 };
 struct EquipNode
 {
-    unsigned int FUN_0043b480();
-    EquipObject* FUN_0043b4a0(unsigned int);
+    unsigned int GetArrayCount();
+    EquipObject* NiNode_GetAt(unsigned int);
 };
-extern char DAT_011f49d8;
+extern char ms_kRTTI_011f49d8;
 bool __cdecl Animation_FindSkinnedNode(EquipObject*);
 void* __cdecl NiObject_DynamicCast(const void*, const void*);
 struct EquipVisibility
@@ -2504,9 +2524,9 @@ void EquipVisibility::FOVATSEffectManager_IsolateBodyPart()
     EquipObject* actor = owner;
     int selected = current;
     EquipNode* root = (EquipNode*)owner->GetRoot();
-    for (unsigned int i = 0; i < root->FUN_0043b480(); i++)
+    for (unsigned int i = 0; i < root->GetArrayCount(); i++)
     {
-        EquipObject* object = root->FUN_0043b4a0(i);
+        EquipObject* object = root->NiNode_GetAt(i);
         if (object)
         {
             if (Animation_FindSkinnedNode(object))
@@ -2514,15 +2534,15 @@ void EquipVisibility::FOVATSEffectManager_IsolateBodyPart()
                 EquipNode* node9 = object->AsNode();
                 EquipGeometry* geometry = object->AsGeometry();
                 unsigned int child = 0;
-                while (geometry || (node9 && child < node9->FUN_0043b480()))
+                while (geometry || (node9 && child < node9->GetArrayCount()))
                 {
                     if (node9)
                     {
-                        geometry = node9->FUN_0043b4a0(child) ? node9->FUN_0043b4a0(child)->AsGeometry() : 0;
+                        geometry = node9->NiNode_GetAt(child) ? node9->NiNode_GetAt(child)->AsGeometry() : 0;
                         child++;
                     }
                     void* property = geometry ? geometry->NiGeometry_GetSkinInstance() : 0;
-                    void* shader1 = NiObject_DynamicCast(&DAT_011f49d8, property);
+                    void* shader1 = NiObject_DynamicCast(&ms_kRTTI_011f49d8, property);
                     if (shader1)
                     {
                         for (int slot = 0; slot < 15; slot++)
@@ -2540,7 +2560,7 @@ void EquipVisibility::FOVATSEffectManager_IsolateBodyPart()
             }
             else
             {
-                object->FUN_00450f90(1);
+                object->NiAVObject_SetAppCulled(1);
             }
         }
     }
@@ -2548,15 +2568,15 @@ void EquipVisibility::FOVATSEffectManager_IsolateBodyPart()
     {
         for (int slotIndex = 0; slotIndex < 15; slotIndex++)
         {
-            EquipTable* table = actor->FUN_004181e0()->GetEquipment();
+            EquipTable* table = actor->Actor_GetActorBase()->GetEquipment();
             EquipSlot* entry3 = table->GetValueByIndex(current);
             if (entry3)
             {
                 EquipObject* node9 = actor->GetRoot()->Find(NiFixedString(entry3->SkyObject_GetNiNode()));
                 if (node9 && slotIndex == current)
-                    node9->FUN_00450f90(0);
+                    node9->NiAVObject_SetAppCulled(0);
                 else if (node9)
-                    node9->FUN_00450f90(1);
+                    node9->NiAVObject_SetAppCulled(1);
             }
         }
     }
@@ -2581,14 +2601,14 @@ void EquipVisibility::FOVATSEffectManager_IsolateBodyPart()
 
 struct FloatSetting;
 struct IntegerSetting;
-extern FloatSetting DAT_011db6e4;
-extern IntegerSetting DAT_011db75c;
-extern double DAT_01012070;
-extern "C" float* __fastcall Setting_Float_00403e20(FloatSetting* setting);
+extern FloatSetting fDistortVerticalScale;
+extern IntegerSetting iDistortMaxInterval;
+extern double g_maxLen_01012070;
+extern "C" float* __fastcall Float_00403e20(FloatSetting* setting);
 extern "C" int* __fastcall Setting_Int(IntegerSetting* setting);
-extern "C" int __cdecl FUN_00ecadb8();
+extern "C" int __cdecl GetRandomNumber_00ecadb8();
 
-struct FUN_00800870_Class
+struct UpdateDistort_Class
 {
     unsigned int unk000;
     unsigned int unk004;
@@ -2762,85 +2782,90 @@ struct FUN_00800870_Class
 // pdb: FOVATSEffectManager::UpdateDistort | FOVATSEffectManager.obj | retail, object-file run extension, high
 // pdb params: afTime
 // pdb locals: fdelta
-void __thiscall FUN_00800870_Class::FOVATSEffectManager_UpdateDistort(float afTime)
+void __thiscall UpdateDistort_Class::FOVATSEffectManager_UpdateDistort(float afTime)
 {
     float delta = afTime - previous;
     progress = delta / duration;
-    if (*Setting_Float_00403e20(&DAT_011db6e4) + DAT_01012070 < progress)
+    if (*Float_00403e20(&fDistortVerticalScale) + g_maxLen_01012070 < progress)
     {
         active = 0;
-        next = (float)(FUN_00ecadb8() % *Setting_Int(&DAT_011db75c)) + afTime;
+        next = (float)(GetRandomNumber_00ecadb8() % *Setting_Int(&iDistortMaxInterval)) + afTime;
     }
 }
 
 
-struct FUN_0080cd30_Class : ValueModifierEffect
+struct ConstructDetectLifeEffect_Class_0080cd30 : ValueModifierEffect
 {
-    FUN_0080cd30_Class(MagicCaster*, MagicItem*, EffectItem*);
+    ConstructDetectLifeEffect_Class_0080cd30(MagicCaster*, MagicItem*, EffectItem*);
 };
 
 // Constructs the ValueModifierEffect base and installs the derived vtable.
 // @fnv 0x0080cd30
-FUN_0080cd30_Class::FUN_0080cd30_Class(MagicCaster* apCaster, MagicItem* apMagicItem,
+// src: GUESS 0x0080cd30 (confidence: medium)
+ConstructDetectLifeEffect_Class_0080cd30::ConstructDetectLifeEffect_Class_0080cd30(MagicCaster* apCaster, MagicItem* apMagicItem,
                                                    EffectItem* apEffectItem)
     : ValueModifierEffect(apCaster, apMagicItem, apEffectItem)
 {
 }
 
 // @fnv 0x0080d1a0
+// src: GUESS 0x0080d1a0 (confidence: medium)
 // pdb: DisintegrateArmorEffect::DisintegrateArmorEffect | DisintegrateArmorEffect.obj | debug, object-file run extension, low
 // pdb params: apCaster, apSpell, apEffect
-FUN_0080d1a0::FUN_0080d1a0(MagicCaster* a, MagicItem* b, EffectItem* c)
+ConstructDisintegrateArmorEffect_Class::ConstructDisintegrateArmorEffect_Class(MagicCaster* a, MagicItem* b, EffectItem* c)
     : ActiveEffect(a, b, c)
 {
     f48 = 0;
 }
 
-// FUN_0080d6b0: constructor-like member that forwards its three arguments to
+// ConstructDisintegrateWeaponEffect: constructor-like member that forwards its three arguments to
 // the base routine using `this`, installs the class vtable pointer into the
 // object and returns itself.
 
-struct FUN_0080d6b0_cls : ActiveEffect
+struct ConstructDisintegrateWeaponEffect_Class_0080d6b0 : ActiveEffect
 {
-    FUN_0080d6b0_cls(MagicCaster*, MagicItem*, EffectItem*);
+    ConstructDisintegrateWeaponEffect_Class_0080d6b0(MagicCaster*, MagicItem*, EffectItem*);
 };
 
 // Constructs the ActiveEffect base and installs the derived vtable.
 // @fnv 0x0080d6b0
+// src: GUESS 0x0080d6b0 (confidence: medium)
 // pdb: DisintegrateWeaponEffect::`scalar deleting destructor' | DisintegrateWeaponEffect.obj | debug, object-file run extension, low
-FUN_0080d6b0_cls::FUN_0080d6b0_cls(MagicCaster* a, MagicItem* b, EffectItem* c)
+ConstructDisintegrateWeaponEffect_Class_0080d6b0::ConstructDisintegrateWeaponEffect_Class_0080d6b0(MagicCaster* a, MagicItem* b, EffectItem* c)
     : ActiveEffect(a, b, c)
 {
 }
 
-struct FUN_0080d900_cls : ActiveEffect
+struct ConstructDispelEffect_Class_0080d900 : ActiveEffect
 {
-    FUN_0080d900_cls(MagicCaster*, MagicItem*, EffectItem*);
+    ConstructDispelEffect_Class_0080d900(MagicCaster*, MagicItem*, EffectItem*);
 };
 
 // Constructs the ActiveEffect base and installs the derived vtable.
 // @fnv 0x0080d900
+// src: GUESS 0x0080d900 (confidence: medium)
 // pdb: AssociatedItemEffect::`scalar deleting destructor' | AssociatedItemEffect.obj | debug, object-file run extension, low
-FUN_0080d900_cls::FUN_0080d900_cls(MagicCaster* a1, MagicItem* a2, EffectItem* a3)
+ConstructDispelEffect_Class_0080d900::ConstructDispelEffect_Class_0080d900(MagicCaster* a1, MagicItem* a2, EffectItem* a3)
     : ActiveEffect(a1, a2, a3)
 {
 }
 
 // pdb: class LockEffect, size 0x48, bases: ActiveEffect, 0 members
-struct LockEffect : ActiveEffect // src: EXE 0x0107a4ac (vtable; old: FUN_0080f390_shell)
+struct LockEffect : ActiveEffect // src: EXE 0x0107a4ac (vtable; old: ConstructOpenEffect)
 {
     LockEffect(MagicCaster* a, MagicItem* b, EffectItem* c);
 };
-// Constructs a FUN_0080f390_shell ActiveEffect, passing a, b, c to the base and setting the vtable to DAT_0107a4ac.
+// Constructs a ConstructOpenEffect ActiveEffect, passing a, b, c to the base and setting the vtable to LockEffect_vtable.
 // @fnv 0x0080f390
+// src: GUESS 0x0080f390 (confidence: medium)
 // pdb: LockEffect::~LockEffect | LockEffect.obj | debug, object-file run extension, low
 LockEffect::LockEffect(MagicCaster* apCaster, MagicItem* apItem, EffectItem* apEffect)
     : ActiveEffect(apCaster, apItem, apEffect)
 {
 }
 
-namespace fnv_0081de70 {
-class FUN_0081de70_cls;
+namespace fnv_MagicProjectile {
+class MagicProjectile;
 
 struct Obj68
 {
@@ -2849,7 +2874,7 @@ struct Obj68
 
 struct GlobalGate
 {
-    void Enter(FUN_0081de70_cls* apActor, int aWhichList);
+    void Enter(MagicProjectile* apActor, int aWhichList);
 };
 
 struct GlobalMgr
@@ -2889,7 +2914,7 @@ class PrimaryBase
     int unk14;
 };
 
-class FUN_0081de70_cls : public PrimaryBase, public SecondaryBase
+class MagicProjectile : public PrimaryBase, public SecondaryBase
 {
   public:
     int unk1c;
@@ -2928,13 +2953,14 @@ class FUN_0081de70_cls : public PrimaryBase, public SecondaryBase
     char* m_a0;
 
     void Flush(int abMagicCaster);
-    virtual ~FUN_0081de70_cls();
+    virtual ~MagicProjectile();
 };
 
 // If m_68 is set calls g_gate.Enter(this, m_68->Get()); logs v5(0, 1) of m_a0+0x18 if its Check() > 0; calls Flush(0) when g_mgr->Query() is false.
 // @fnv 0x0081de70
+// src: XBOX_DEBUG_PDB 0x0081de70
 // pdb: MagicProjectile::~MagicProjectile | MagicProjectile.obj | debug, object-file gap fill, medium
-FUN_0081de70_cls::~FUN_0081de70_cls()
+MagicProjectile::~MagicProjectile()
 {
     if (m_68 != 0)
     {
@@ -2952,17 +2978,18 @@ FUN_0081de70_cls::~FUN_0081de70_cls()
         Flush(0);
     }
 }
-}  // namespace fnv_0081de70
+}  // namespace fnv_MagicProjectile
 
-struct WeaponEffectDeletion : public FUN_0080d930
+struct WeaponEffectDeletion : public AssociatedItemEffect
 {
-    void* __thiscall FUN_0080d6e0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Destroys the WeaponEffectDeletion object and frees its memory if the flags argument has bit 0 set.
 // @fnv 0x0080d6e0
-void* WeaponEffectDeletion::FUN_0080d6e0(unsigned int flags)
+// src: EXE 0x0080d6e0
+void* WeaponEffectDeletion::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0080d930::~FUN_0080d930();
+    AssociatedItemEffect::~AssociatedItemEffect();
     if (flags & 1)
         operator delete(this);
     return this;

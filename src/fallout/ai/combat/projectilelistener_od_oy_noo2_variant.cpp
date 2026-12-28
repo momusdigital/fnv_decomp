@@ -523,7 +523,7 @@ class Event9C64
 extern NiRTTI bhkCollisionBox_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268444 (old: DAT_01268444/g_01268444/g_kRTTI9C64/g_pcCBEA40Name)
 
 Ref9C64* __cdecl GetReferenceFromObject(void* pvObject);
-NiPoint3& __cdecl FUN_00458620(NiPoint3& kOut, const hkVector4& kIn);
+NiPoint3& __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3& kOut, const hkVector4& kIn);
 NiPoint3& __cdecl HK2NINS(NiPoint3& arNiP, const hkVector4& arhkV);
 void* __cdecl hkpGetPhantom(const void* pvObject);
 WorldObject9C64* __cdecl bhkEntity_Getbhk(void* apEnt);
@@ -686,7 +686,7 @@ class Listener9C64
 // Preserve the original /GS stack protection with the shared vector union.
 #pragma strict_gs_check(push, on)
 // @fnv 0x009c6490
-// src: COMMUNITY 0x009c6490
+// src: XBOX_RETAIL_PDB 0x009c6490
 // pdb: ProjectileListener::contactPointAddedCallback | ProjectileListener.obj | retail, upstream name already matches, high
 // pdb params: apProxy, point
 // pdb locals: pprojectile, pphantom, normal, ptarget, pcollidable, bignoreThisImpact, pbp, outputShapeKey, contact, pcol, pav, pfirstbody, collector, bhit, origin, rot2, rot, direction, length, pd, castHit, hitVector, i
@@ -697,7 +697,7 @@ void Listener9C64::ProjectileListener_contactPointAddedCallback(void* apProxy, E
         return;
     Ref9C64* pkRef = GetReferenceFromObject(point->m_pvObject);
     NiPoint3 kPoint;
-    FUN_00458620(kPoint, point->GetPosition());
+    SetNiPoint3FromHkVector4_00458620(kPoint, point->GetPosition());
     NiPoint3 kNormal;
     HK2NINS(kNormal, point->GetPlaneNormal());
     void* pvObject = point->m_pvObject;

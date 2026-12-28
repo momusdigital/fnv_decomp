@@ -14,7 +14,7 @@ NiAVObject* TESMain_GetWeatherRoot();
 #include "../../include/NavMeshCollection.h"
 int __fastcall GetReferenceFlags(void*);
 NavMeshPtr __cdecl MakeNavMeshPointer(NavMesh*);
-struct S004867a0
+struct TESForm_View
 {
     TESForm* TESForm_CreateDuplicateForm(bool, void*);
 };
@@ -47,22 +47,22 @@ struct G2
 };
 struct LNode
 {
-    bool FUN_008256d0();
-    void** FUN_006815c0();
+    bool IsEmpty_Class_008256d0();
+    void** GetItem_Class_006815c0();
     LNode* GetNext();
 };
 
-struct FUN_005436e0_shell : TESObjectCELL
+struct TESObjectCELL_View : TESObjectCELL
 {
     TESForm* TESObjectCELL_CreateDuplicateForm(bool abCreateEditorID, void* apCopyMap);
 };
 
 // @fnv 0x005436e0
-// src: XBOX_PDB 0x005436e0
+// src: XBOX_RETAIL_PDB 0x005436e0
 // pdb: TESObjectCELL::CreateDuplicateForm | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb params: abCreateEditorID, apCopyMap
 // pdb locals: pdupcell, plist, templist, pland, pdupland, spmesh, i, pmesh, pdupMesh, pref, pdupref
-TESForm* FUN_005436e0_shell::TESObjectCELL_CreateDuplicateForm(bool abCreateEditorID, void* apCopyMap)
+TESForm* TESObjectCELL_View::TESObjectCELL_CreateDuplicateForm(bool abCreateEditorID, void* apCopyMap)
 {
     TESObjectCELL* pdupcell = 0;
     if (IsCellInterior())
@@ -71,7 +71,7 @@ TESForm* FUN_005436e0_shell::TESObjectCELL_CreateDuplicateForm(bool abCreateEdit
     else
     {
         BSSimpleList<TESObjectREFR*>* pCurrentElementNext;
-        pdupcell = dynamic_cast<TESObjectCELL*>(((S004867a0*)this)->TESForm_CreateDuplicateForm(false, apCopyMap));
+        pdupcell = dynamic_cast<TESObjectCELL*>(((TESForm_View*)this)->TESForm_CreateDuplicateForm(false, apCopyMap));
         TESObjectLAND* pland;
         pland = *(TESObjectLAND**)((char*)this + 0x4c);
         if (pland)
@@ -105,10 +105,10 @@ TESForm* FUN_005436e0_shell::TESObjectCELL_CreateDuplicateForm(bool abCreateEdit
         }
         CellRefLockEnter();
         ListX templist;
-        pCurrentElementNext = (BSSimpleList<TESObjectREFR*>*)GetRefList_009604f0();
-        while (pCurrentElementNext && !((LNode*)pCurrentElementNext)->FUN_008256d0())
+        pCurrentElementNext = (BSSimpleList<TESObjectREFR*>*)GetRefs_009604f0();
+        while (pCurrentElementNext && !((LNode*)pCurrentElementNext)->IsEmpty_Class_008256d0())
         {
-            TESObjectREFR* pref = (TESObjectREFR*)*((LNode*)pCurrentElementNext)->FUN_006815c0();
+            TESObjectREFR* pref = (TESObjectREFR*)*((LNode*)pCurrentElementNext)->GetItem_Class_006815c0();
             if (!((TempIsTemp*)pref)->IsTemporary())
             {
                 if (IsCellInterior() || ((CellH*)this)->IsCellPersistent() || !((RefX*)pref)->GetReferencePersistence())
@@ -118,9 +118,9 @@ TESForm* FUN_005436e0_shell::TESObjectCELL_CreateDuplicateForm(bool abCreateEdit
         }
         CellRefLockLeave();
         pCurrentElementNext = (BSSimpleList<TESObjectREFR*>*)&templist;
-        while (pCurrentElementNext && !((LNode*)pCurrentElementNext)->FUN_008256d0())
+        while (pCurrentElementNext && !((LNode*)pCurrentElementNext)->IsEmpty_Class_008256d0())
         {
-            TESObjectREFR* pref = (TESObjectREFR*)*((LNode*)pCurrentElementNext)->FUN_006815c0();
+            TESObjectREFR* pref = (TESObjectREFR*)*((LNode*)pCurrentElementNext)->GetItem_Class_006815c0();
             TESObjectREFR* pdupref = dynamic_cast<TESObjectREFR*>(((TESForm*)pref)->CreateForm(0, apCopyMap));
             if (pdupref)
             {

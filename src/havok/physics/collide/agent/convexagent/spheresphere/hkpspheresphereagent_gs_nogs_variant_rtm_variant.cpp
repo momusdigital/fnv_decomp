@@ -11,7 +11,7 @@
 
 extern "C" void __cdecl hkpSphereSphereAgent_staticGetPenetrations(void* bodyA, void* bodyB, void* input, void* collector);
 void __stdcall hkpSphereSphereAgent_getPenetrations(void* a, void* c, void* b, void* d);
-struct S_00d3f660_Owner
+struct hkpSphereSphereAgent_Owner
 {
     virtual void v0();
     virtual void v1();
@@ -20,11 +20,11 @@ struct S_00d3f660_Owner
     virtual void v4();
     virtual void Release(unsigned short id, void* arg);
 };
-struct S_00d3f660
+struct hkpSphereSphereAgent
 {
-    virtual ~S_00d3f660();
+    virtual ~hkpSphereSphereAgent();
     int unk4;
-    S_00d3f660_Owner* unk8;
+    hkpSphereSphereAgent_Owner* unk8;
     unsigned short unkC;
     void ReleaseAndDelete(void* constraintOwner);
 };
@@ -38,7 +38,7 @@ extern "C" void _ReadWriteBarrier(void);
 // stand-ins for the game's types
 // ---------------------------------------------------------------------------
 
-struct S_00d3f780_Node
+struct hkpSphereSphereAgent_Node
 {  // the shape/node referenced by the bodies
     int unk00;
     int unk04;
@@ -51,35 +51,35 @@ struct S_00d3f780_Node
     }  // radius
 };
 
-struct S_00d3f780_In
+struct hkpSphereSphereAgent_In
 {
-    S_00d3f780_Node* unk00;
+    hkpSphereSphereAgent_Node* unk00;
     int unk04;
     Transform* unk08;
 };
 
-struct S_00d3f780_C
+struct hkpSphereSphereAgent_View
 {
     int unk00;
     int unk04;
     float unk08;
 };
 
-struct S_00d3f780_Out
+struct hkpSphereSphereAgent_Out
 {                  // one contact record (0x30 bytes)
     __m128 unk00;  // contact point
     __m128 unk10;
     unsigned int unk20;  // owner id
 };
 
-struct S_00d3f780_D
+struct hkpSphereSphereAgent_D
 {
-    S_00d3f780_Out* unk00;
+    hkpSphereSphereAgent_Out* unk00;
     void* unk04;
 };
 
 // the profiling scope the game pushes around every measured block
-struct S_00d3f780_Scope
+struct hkpSphereSphereAgent_Scope
 {
     int unk00;
     char* unk04;
@@ -87,40 +87,40 @@ struct S_00d3f780_Scope
     char* unk0C;
 };
 
-struct S_00d3f780_Rec
+struct hkpSphereSphereAgent_Rec
 {
     const void* vtbl;
     unsigned int time;
     unsigned int unk08;
 };
 
-struct S_00d3f780_Owner
+struct processCollision_Owner
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual unsigned short v3(S_00d3f780_In* a, S_00d3f780_In* b, S_00d3f780_C* c, S_00d3f780_D* d, int e,
-                              S_00d3f780_Out* f);
+    virtual unsigned short v3(hkpSphereSphereAgent_In* a, hkpSphereSphereAgent_In* b, hkpSphereSphereAgent_View* c, hkpSphereSphereAgent_D* d, int e,
+                              hkpSphereSphereAgent_Out* f);
     virtual void v4();
     virtual void Release(unsigned short id, void* arg);
 };
 
-struct S_00d3f780_Obj
+struct processCollision_Class
 {
     void* vptr;
     int unk4;
-    S_00d3f780_Owner* unk8;
+    processCollision_Owner* unk8;
     unsigned short unkC;
-    void hkpSphereSphereAgent_processCollision(S_00d3f780_In* bodyA, S_00d3f780_In* bodyB, S_00d3f780_C* input, S_00d3f780_D* result);
+    void hkpSphereSphereAgent_processCollision(hkpSphereSphereAgent_In* bodyA, hkpSphereSphereAgent_In* bodyB, hkpSphereSphereAgent_View* input, hkpSphereSphereAgent_D* result);
 };
 
 // ---------------------------------------------------------------------------
 // the game's globals
 // ---------------------------------------------------------------------------
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern const __m128 DAT_01268370;
+extern const __m128 g_kIdentityTransformC8C;
 extern "C" double __cdecl sqrt(double);
 
 // ---------------------------------------------------------------------------
@@ -129,11 +129,11 @@ extern "C" double __cdecl sqrt(double);
 // ---------------------------------------------------------------------------
 
 // @fnv 0x00d3f780
-// src: HAVOK_SRC 0x00d3f780
+// src: XBOX_RETAIL_PDB 0x00d3f780
 // pdb: hkpSphereSphereAgent::processCollision | hkpSphereSphereAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: assertBuf, ostr, invDist
-void S_00d3f780_Obj::hkpSphereSphereAgent_processCollision(S_00d3f780_In* bodyA, S_00d3f780_In* bodyB, S_00d3f780_C* input, S_00d3f780_D* result)
+void processCollision_Class::hkpSphereSphereAgent_processCollision(hkpSphereSphereAgent_In* bodyA, hkpSphereSphereAgent_In* bodyB, hkpSphereSphereAgent_View* input, hkpSphereSphereAgent_D* result)
 {
     float inv = 1.0f;
     union
@@ -142,11 +142,11 @@ void S_00d3f780_Obj::hkpSphereSphereAgent_processCollision(S_00d3f780_In* bodyA,
         float distance;
     } scratch;
     {
-        S_00d3f780_Scope* scope = (S_00d3f780_Scope*)TlsGetValue(DAT_0126835c);
+        hkpSphereSphereAgent_Scope* scope = (hkpSphereSphereAgent_Scope*)TlsGetValue(g_pMonitorStream_0126835c);
         char* cur = scope->unk04;
         if (cur < scope->unk0C)
         {
-            S_00d3f780_Rec* rec = (S_00d3f780_Rec*)cur;
+            hkpSphereSphereAgent_Rec* rec = (hkpSphereSphereAgent_Rec*)cur;
             rec->vtbl = "TtSphereSphere";
             _ReadWriteBarrier();
             scratch.tick = (unsigned int)__rdtsc();
@@ -156,8 +156,8 @@ void S_00d3f780_Obj::hkpSphereSphereAgent_processCollision(S_00d3f780_In* bodyA,
     }
 
     // the sum of the two radii and the extra offset
-    S_00d3f780_Node* shapeA = bodyA->unk00;
-    S_00d3f780_Node* shapeB = bodyB->unk00;
+    hkpSphereSphereAgent_Node* shapeA = bodyA->unk00;
+    hkpSphereSphereAgent_Node* shapeB = bodyB->unk00;
     const __m128* posB = &bodyB->unk08->r[3];
 
     // the vector between the two placements and its squared length
@@ -170,7 +170,7 @@ void S_00d3f780_Obj::hkpSphereSphereAgent_processCollision(S_00d3f780_In* bodyA,
 
     if (scratch.distance < rad * rad)
     {  // the spheres overlap
-        S_00d3f780_Out* out = result->unk00;
+        hkpSphereSphereAgent_Out* out = result->unk00;
         float depth;
         if (scratch.distance > 0.0f)
         {
@@ -183,7 +183,7 @@ void S_00d3f780_Obj::hkpSphereSphereAgent_processCollision(S_00d3f780_In* bodyA,
         }
         else
         {  // degenerate: the centres coincide
-            out->unk10 = DAT_01268370;
+            out->unk10 = g_kIdentityTransformC8C;
             depth = -(shapeA->radius() + shapeB->radius());
         }
         // the point of contact on the second sphere
@@ -215,11 +215,11 @@ void S_00d3f780_Obj::hkpSphereSphereAgent_processCollision(S_00d3f780_In* bodyA,
     }
 
     {
-        S_00d3f780_Scope* scope = (S_00d3f780_Scope*)TlsGetValue(DAT_0126835c);
+        hkpSphereSphereAgent_Scope* scope = (hkpSphereSphereAgent_Scope*)TlsGetValue(g_pMonitorStream_0126835c);
         char* cur = scope->unk04;
         if (cur < scope->unk0C)
         {
-            S_00d3f780_Rec* rec = (S_00d3f780_Rec*)cur;
+            hkpSphereSphereAgent_Rec* rec = (hkpSphereSphereAgent_Rec*)cur;
             rec->vtbl = "Et";
             _ReadWriteBarrier();
             volatile unsigned int stamp = (unsigned int)__rdtsc();
@@ -231,16 +231,16 @@ void S_00d3f780_Obj::hkpSphereSphereAgent_processCollision(S_00d3f780_In* bodyA,
 
 #include <xmmintrin.h>
 #include <math.h>
-namespace fnv_00d3f980 {
+namespace fnv_getClosestPoints {
 #include <xmmintrin.h>
 #include <math.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
-extern unsigned int DAT_0126835c;
-extern char DAT_010cf1a4[];
-extern char DAT_010c41f8[];
-extern __m128 DAT_01268370;
+extern unsigned int g_pMonitorStream_0126835c;
+extern char str_TtSphereSphere[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
+extern __m128 g_kIdentityTransformC8C;
 struct Shape
 {
     void* vtable;
@@ -305,7 +305,7 @@ struct Monitor
     Event* end;
 };
 // @fnv 0x00d3f980
-// src: HAVOK_SRC 0x00d3f980
+// src: XBOX_RETAIL_PDB 0x00d3f980
 // pdb: hkpSphereSphereAgent::getClosestPoints | hkpSphereSphereAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: event
@@ -313,11 +313,11 @@ void __stdcall hkpSphereSphereAgent_getClosestPoints(const Body* bodyA, const Bo
 {
     ScalarScratch scratch;
     {
-        Monitor* stream = (Monitor*)TlsGetValue(DAT_0126835c);
+        Monitor* stream = (Monitor*)TlsGetValue(g_pMonitorStream_0126835c);
         Event* p = stream->current;
         if (p < stream->end)
         {
-            p->tag = DAT_010cf1a4;
+            p->tag = str_TtSphereSphere;
             _ReadWriteBarrier();
             scratch.profiling.beginStamp = (unsigned int)__rdtsc();
             p->time = scratch.profiling.beginStamp;
@@ -351,7 +351,7 @@ void __stdcall hkpSphereSphereAgent_getClosestPoints(const Body* bodyA, const Bo
         else
         {
             scratch.collision.distance = 0.0f;
-            normal = _mm_shuffle_ps(DAT_01268370, _mm_unpackhi_ps(DAT_01268370, point.normal), 0xc4);
+            normal = _mm_shuffle_ps(g_kIdentityTransformC8C, _mm_unpackhi_ps(g_kIdentityTransformC8C, point.normal), 0xc4);
         }
         point.normal = normal;
         scratch.collision.radiusA = shapeA->radius;
@@ -365,11 +365,11 @@ void __stdcall hkpSphereSphereAgent_getClosestPoints(const Body* bodyA, const Bo
         collector->AddContactPoint(point);
     }
     {
-        Monitor* stream = (Monitor*)TlsGetValue(DAT_0126835c);
+        Monitor* stream = (Monitor*)TlsGetValue(g_pMonitorStream_0126835c);
         Event* p = stream->current;
         if (p < stream->end)
         {
-            p->tag = DAT_010c41f8;
+            p->tag = g_CFFCF0TimerEnd_010c41f8;
             _ReadWriteBarrier();
             scratch.profiling.endStamp = (unsigned int)__rdtsc();
             p->time = scratch.profiling.endStamp;
@@ -377,4 +377,4 @@ void __stdcall hkpSphereSphereAgent_getClosestPoints(const Body* bodyA, const Bo
         }
     }
 }
-}  // namespace fnv_00d3f980
+}  // namespace fnv_getClosestPoints

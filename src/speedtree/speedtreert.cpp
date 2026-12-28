@@ -5,35 +5,35 @@
 #include "../../include/MemoryManager.h"
 #include "../../include/CVec3.h"
 
-struct FUN_00b02e00_class
+struct ClearFieldsAt4And8_Class
 {
-    void UpdateFields_00b02e00();
+    void ClearFieldsAt4And8();
 };
 
 // @fnv 0x00b02e00
 // src: GUESS 0x00b02e00 (confidence: low)
-void FUN_00b02e00_class::UpdateFields_00b02e00()
+void ClearFieldsAt4And8_Class::ClearFieldsAt4And8()
 {
     *(int*)((char*)this + 4) = 0;
     *(int*)((char*)this + 8) = 0;
 }
 
-struct FUN_00b2bcf0_shell
+struct CTreeEngine_GetSize_Class
 {
     void CTreeEngine_GetSize(float*, float*);
     void CSpeedTreeRT_GetTreeSize(float* fSize, float* fVariance);
 };
 
 // @fnv 0x00b06260
-// src: COMMUNITY 0x00b06260
+// src: XBOX_DEBUG_PDB 0x00b06260
 // pdb: CSpeedTreeRT::GetTreeSize | SpeedTreeRT.obj | debug, upstream name already matches, high
 // pdb params: fSize, fVariance
-void FUN_00b2bcf0_shell::CSpeedTreeRT_GetTreeSize(float* fSize, float* fVariance)
+void CTreeEngine_GetSize_Class::CSpeedTreeRT_GetTreeSize(float* fSize, float* fVariance)
 {
-    ((FUN_00b2bcf0_shell*)*(int*)this)->CTreeEngine_GetSize(fSize, fVariance);
+    ((CTreeEngine_GetSize_Class*)*(int*)this)->CTreeEngine_GetSize(fSize, fVariance);
 }
 
-struct FUN_00b071c0_Class
+struct SetLeafRockingState_Class
 {
     void __thiscall CSpeedTreeRT_SetLeafRockingState(int bFlag);
 };
@@ -43,13 +43,13 @@ struct FUN_00b071c0_Class
 // src: XBOX_DEBUG_PDB 0x00b071c0
 // pdb: CSpeedTreeRT::SetLeafRockingState | SpeedTreeRT.obj | debug, call graph, high
 // pdb params: bFlag
-void __thiscall FUN_00b071c0_Class::CSpeedTreeRT_SetLeafRockingState(int bFlag)
+void __thiscall SetLeafRockingState_Class::CSpeedTreeRT_SetLeafRockingState(int bFlag)
 {
     int* p = *(int**)((char*)this + 0x10);
     *(char*)((char*)p + 0x14) = (char)bFlag;
 }
 
-struct FUN_00b07390_class
+struct SetField9C_Class
 {
     void* m_p;
     void SetField9C(float f);
@@ -58,14 +58,14 @@ struct FUN_00b07390_class
 // If m_p is non-null, writes the float f to the field at offset 0x9c of the object pointed to by m_p.
 // @fnv 0x00b07390
 // pdb: CSpeedTreeRT::GetLeafDimmingScalar | SpeedTreeRT.obj | debug, object-file run extension, low
-void FUN_00b07390_class::SetField9C(float afValue)
+void SetField9C_Class::SetField9C(float afValue)
 {
     if (!m_p)
         return;
     *(float*)((char*)m_p + 0x9c) = afValue;
 }
 
-struct FUN_00b073c0_class
+struct SetField98_Class
 {
     void* m_p;
     void SetField98(float f);
@@ -75,28 +75,29 @@ struct FUN_00b073c0_class
 // @fnv 0x00b073c0
 // pdb: CSpeedTreeRT::SetLeafDimmingScalar | SpeedTreeRT.obj | debug, object-file run extension, low
 // pdb params: afLeafDimmingScalar
-void FUN_00b073c0_class::SetField98(float afValue)
+void SetField98_Class::SetField98(float afValue)
 {
     if (!m_p)
         return;
     *(float*)((char*)m_p + 0x98) = afValue;
 }
 
-struct FUN_00b07490
+struct SetTargetFloatAtCC_Class
 {
     void* m_p;
     void Set(float f);
 };
 // If m_p is non-null, writes f to the float at offset 0xcc of m_p.
 // @fnv 0x00b07490
-void FUN_00b07490::Set(float afValue)
+// src: GUESS 0x00b07490 (confidence: low)
+void SetTargetFloatAtCC_Class::Set(float afValue)
 {
     if (!m_p)
         return;
     *(float*)((char*)m_p + 0xcc) = afValue;
 }
 
-struct FUN_00b074c0_class
+struct SetFieldD0_Class
 {
     void* m_p;  // +0x0
     void SetFieldD0(float f);
@@ -104,27 +105,27 @@ struct FUN_00b074c0_class
 
 // If m_p is non-null, stores f at offset 0xd0 of the object pointed to by m_p.
 // @fnv 0x00b074c0
-void FUN_00b074c0_class::SetFieldD0(float afValue)
+void SetFieldD0_Class::SetFieldD0(float afValue)
 {
     if (!m_p)
         return;
     *(float*)((char*)m_p + 0xd0) = afValue;
 }
 
-struct FUN_00b074f0_obj
+struct GetLeafWindMethod_Class
 {
     void* CSpeedTreeRT_GetLeafWindMethod();
 };
 // @fnv 0x00b074f0
 // src: XBOX_DEBUG_PDB 0x00b074f0
 // pdb: CSpeedTreeRT::GetLeafWindMethod | SpeedTreeRT.obj | debug, call graph, high
-void* FUN_00b074f0_obj::CSpeedTreeRT_GetLeafWindMethod()
+void* GetLeafWindMethod_Class::CSpeedTreeRT_GetLeafWindMethod()
 {
     void* p = *(void**)((char*)*(void**)((char*)this + 0x10) + 0x10);
     return p;
 }
 
-struct FUN_00b076c0_Class
+struct GetBranchWindMethod_Class
 {
     void* m00;
     void* m04;
@@ -190,18 +191,19 @@ struct FUN_00b076c0_Class
     void* mf4;
     void* mf8;
     void* mfc;
-    void* fun_00b076c0();
+    void* GetBranchWindMethod();
 };
 
 // @fnv 0x00b076c0
+// src: XBOX_DEBUG_PDB 0x00b076c0
 // pdb: CSpeedTreeRT::GetBranchWindMethod | SpeedTreeRT.obj | debug, call graph, high
-void* FUN_00b076c0_Class::fun_00b076c0()
+void* GetBranchWindMethod_Class::GetBranchWindMethod()
 {
     void* result = *(void**)((char*)m10 + 8);
     return result;
 }
 
-struct FUN_00b078e0_Class
+struct GetFrondWindMethod_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -218,40 +220,40 @@ struct FUN_00b078e0_Class
 // @fnv 0x00b078e0
 // src: XBOX_DEBUG_PDB 0x00b078e0
 // pdb: CSpeedTreeRT::GetFrondWindMethod | SpeedTreeRT.obj | debug, call graph, high
-void* FUN_00b078e0_Class::CSpeedTreeRT_GetFrondWindMethod()
+void* GetFrondWindMethod_Class::CSpeedTreeRT_GetFrondWindMethod()
 {
     void* result = *(void**)((char*)m_10 + 0xc);
     return result;
 }
 
-struct FUN_00b2bdc0_shell
+struct SetNearAndFarRange_Class
 {
-    void UpdateFields_00b2bdc0(float, float);
+    void SetNearAndFarRange(float, float);
 };
 
-struct FUN_00b08500_shell
+struct SetLodLimits_Class
 {
     void CSpeedTreeRT_SetLodLimits(float fNear, float fFar);
 };
 
 // Forwards the two float arguments to the object pointed to by the first member of this object.
 // @fnv 0x00b08500
-// src: XBOX_DEBUG_PDB 0x00b08500 (was COMMUNITY)
+// src: XBOX_DEBUG_PDB 0x00b08500
 // pdb: CSpeedTreeRT::SetLodLimits | SpeedTreeRT.obj | debug, call graph, high
 // pdb params: fNear, fFar
-void __thiscall FUN_00b08500_shell::CSpeedTreeRT_SetLodLimits(float fNear, float fFar)
+void __thiscall SetLodLimits_Class::CSpeedTreeRT_SetLodLimits(float fNear, float fFar)
 {
-    ((FUN_00b2bdc0_shell*)*reinterpret_cast<int*>(this))->UpdateFields_00b2bdc0(fNear, fFar);
+    ((SetNearAndFarRange_Class*)*reinterpret_cast<int*>(this))->SetNearAndFarRange(fNear, fFar);
 }
 
-struct FUN_00b086f0_class
+struct GetNumBranchLodLevels_Class
 {
     unsigned short __thiscall CSpeedTreeRT_GetNumBranchLodLevels();
 };
 // @fnv 0x00b086f0
 // src: XBOX_DEBUG_PDB 0x00b086f0
 // pdb: CSpeedTreeRT::GetNumBranchLodLevels | SpeedTreeRT.obj | debug, call graph (shared callers), high
-unsigned short __thiscall FUN_00b086f0_class::CSpeedTreeRT_GetNumBranchLodLevels()
+unsigned short __thiscall GetNumBranchLodLevels_Class::CSpeedTreeRT_GetNumBranchLodLevels()
 {
     int v;
     v = *reinterpret_cast<int*>(reinterpret_cast<char*>(*reinterpret_cast<int*>(this)) + 0x78);
@@ -265,7 +267,7 @@ struct CSpeedTreeRT
     unsigned short GetNumLeafLodLevels();
 };
 // @fnv 0x00b08710
-// src: XBOX_PDB 0x00b08710
+// src: XBOX_DEBUG_PDB 0x00b08710
 // pdb: CSpeedTreeRT::GetNumLeafLodLevels | SpeedTreeRT.obj | debug, upstream name already matches, high
 unsigned short CSpeedTreeRT::GetNumLeafLodLevels()
 {
@@ -273,7 +275,7 @@ unsigned short CSpeedTreeRT::GetNumLeafLodLevels()
     return (unsigned short)v;
 }
 
-namespace fnv_00b08730 {
+namespace fnv_GetId {
 struct CSpeedTreeRT
 {
     unsigned short m_usId;
@@ -285,9 +287,9 @@ unsigned short CSpeedTreeRT::GetId()
 {
     return ((unsigned short*)((char*)this + 0x64))[0];
 }
-}  // namespace fnv_00b08730
+}  // namespace fnv_GetId
 
-namespace fnv_00b088b0 {
+namespace fnv_FreeLeafLODDataArrays {
 struct SpeedTreeLodData
 {
     void __thiscall CLeafGeometry_FreeLODDataArrays();
@@ -300,16 +302,16 @@ struct CSpeedTreeRT
     void __thiscall FreeLeafLODDataArrays();
 };
 // @fnv 0x00b088b0
-// src: COMMUNITY 0x00b088b0
+// src: XBOX_DEBUG_PDB 0x00b088b0
 // pdb: CSpeedTreeRT::FreeLeafLODDataArrays | SpeedTreeRT.obj | debug, upstream name already matches, high
 void __thiscall CSpeedTreeRT::FreeLeafLODDataArrays()
 {
     if (m_pLodData)
         m_pLodData->CLeafGeometry_FreeLODDataArrays();
 }
-}  // namespace fnv_00b088b0
+}  // namespace fnv_FreeLeafLODDataArrays
 
-struct FUN_00b0d5d0_Class
+struct GetUnk68_Class
 {
     int m_unk_00;
     int m_unk_04;
@@ -342,12 +344,12 @@ struct FUN_00b0d5d0_Class
 };
 
 // @fnv 0x00b0d5d0
-int FUN_00b0d5d0_Class::GetUnk68()
+int GetUnk68_Class::GetUnk68()
 {
     return m_unk_68;
 }
 
-struct FUN_00b051e0_class
+struct CSpeedTreeRT_InstanceOf_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -371,7 +373,7 @@ struct FUN_00b051e0_class
 // src: COMMUNITY 0x00b051e0
 // pdb: SCollisionObjects::operator= | SpeedTreeRT.obj | debug, object-file run extension, low
 // pdb params: __that
-void* FUN_00b051e0_class::CSpeedTreeRT_InstanceOf()
+void* CSpeedTreeRT_InstanceOf_Class::CSpeedTreeRT_InstanceOf()
 {
     void* result = 0;
     if (m_34)
@@ -379,15 +381,15 @@ void* FUN_00b051e0_class::CSpeedTreeRT_InstanceOf()
     return result;
 }
 
-struct FUN_0065f2b0_class
+struct std_vector_float_std_allocator_float_Destroy_Class
 {
     void std_vector_float_std_allocator_float_Destroy(int, int);
 };
-struct FUN_0064df10_helper
+struct deallocate_helper
 {
     void deallocate(void*, unsigned int);
 };
-struct FUN_00657f60_class
+struct Tidy_Class
 {
     int a;
     int b;
@@ -395,25 +397,25 @@ struct FUN_00657f60_class
     void* d;
     void* e;
     void* f;
-    void ReleaseStorage_00657f60();
+    void Tidy();
 };
-// Frees the buffer at d via FUN_0065f2b0 and deallocate, then clears d, e and f.
+// Frees the buffer at d via std_vector_float_std_allocator_float_Destroy and deallocate, then clears d, e and f.
 // @fnv 0x00657f60
 // src: GUESS 0x00657f60 (confidence: medium)
 // pdb: std::vector<unsigned char,std::allocator<unsigned char> >::_Tidy | BSFaceGenManager.obj | debug, object-file run extension, low
-void FUN_00657f60_class::ReleaseStorage_00657f60()
+void Tidy_Class::Tidy()
 {
     if (d)
     {
-        ((FUN_0065f2b0_class*)this)->std_vector_float_std_allocator_float_Destroy((int)d, (int)e);
-        ((FUN_0064df10_helper*)((char*)this + 8))->deallocate(d, (unsigned int)((char*)f - (char*)d));
+        ((std_vector_float_std_allocator_float_Destroy_Class*)this)->std_vector_float_std_allocator_float_Destroy((int)d, (int)e);
+        ((deallocate_helper*)((char*)this + 8))->deallocate(d, (unsigned int)((char*)f - (char*)d));
     }
     d = 0;
     e = 0;
     f = 0;
 }
 
-struct FUN_00b02e20
+struct ConstructTextures_Class
 {
     void* p0;
     void* p4;
@@ -422,11 +424,12 @@ struct FUN_00b02e20
     void* p10;
     void* p14;
     void* p18;
-    FUN_00b02e20();
+    ConstructTextures_Class();
 };
 // Initializes all seven pointer fields of the object to null.
 // @fnv 0x00b02e20
-FUN_00b02e20::FUN_00b02e20()
+// src: GUESS 0x00b02e20 (confidence: medium)
+ConstructTextures_Class::ConstructTextures_Class()
 {
     p0 = 0;
     p4 = 0;
@@ -437,25 +440,26 @@ FUN_00b02e20::FUN_00b02e20()
     p18 = 0;
 }
 
-struct GlobalObject_00b3f100
+struct CIdvRandom_GlobalObject
 {
     char data[0x18];
-    ~GlobalObject_00b3f100();
+    ~CIdvRandom_GlobalObject();
 };
 
-struct FUN_00b050d0_class
+struct DestroyEmptyObject_Class
 {
-    GlobalObject_00b3f100 a;
-    GlobalObject_00b3f100 b;
-    ~FUN_00b050d0_class();
+    CIdvRandom_GlobalObject a;
+    CIdvRandom_GlobalObject b;
+    ~DestroyEmptyObject_Class();
 };
 
-// Destructor for a class holding two GlobalObject_00b3f100 members; the body is empty.
+// Destructor for a class holding two CIdvRandom_GlobalObject members; the body is empty.
 // @fnv 0x00b050d0
-FUN_00b050d0_class::~FUN_00b050d0_class()
+// src: GUESS 0x00b050d0 (confidence: low)
+DestroyEmptyObject_Class::~DestroyEmptyObject_Class()
 {}
 
-struct FUN_00b08440_shell
+struct GetLodLevel_Class
 {
     void* m_00;
     void* m_04;
@@ -475,10 +479,10 @@ struct FUN_00b08440_shell
 };
 
 // @fnv 0x00b08440
-// src: XBOX_PDB 0x00b08440
+// src: XBOX_DEBUG_PDB 0x00b08440
 // pdb: CSpeedTreeRT::GetLodLevel | SpeedTreeRT.obj | debug, upstream name already matches, high
 // pdb locals: fLevel
-float FUN_00b08440_shell::CSpeedTreeRT_GetLodLevel()
+float GetLodLevel_Class::CSpeedTreeRT_GetLodLevel()
 {
     float fLevel = -1.0f;
     if (m_34)
@@ -492,13 +496,13 @@ float FUN_00b08440_shell::CSpeedTreeRT_GetLodLevel()
     return fLevel;
 }
 
-extern unsigned char DAT_011f8b78;
+extern unsigned char g_bDropToBillboard;
 
 // @fnv 0x00b084f0
 // src: COMMUNITY 0x00b084f0
 void CSpeedTreeRT_SetDropToBillboard(unsigned char param_1)
 {
-    DAT_011f8b78 = param_1;
+    g_bDropToBillboard = param_1;
 }
 
 void __cdecl _memmove(void* dst, const void* src, unsigned int size);
@@ -506,14 +510,14 @@ void __cdecl CSpeedTreeRT_SetError(const char* pError);
 
 struct CSpeedTreeRT_GetBoundingBox
 {
-    void __thiscall CSpeedTreeRT_GetBoundingBox_00b08c80(float* pBounds);
+    void __thiscall GetBoundingBox(float* pBounds);
 };
 
 // @fnv 0x00b08c80
-// src: XBOX_PDB 0x00b08c80
+// src: XBOX_DEBUG_PDB 0x00b08c80
 // pdb: CSpeedTreeRT::GetBoundingBox | SpeedTreeRT.obj | debug, unique string literal, high
 // pdb params: pBounds
-void __thiscall CSpeedTreeRT_GetBoundingBox::CSpeedTreeRT_GetBoundingBox_00b08c80(float* pBounds)
+void __thiscall CSpeedTreeRT_GetBoundingBox::GetBoundingBox(float* pBounds)
 {
     if (pBounds)
     {
@@ -526,7 +530,7 @@ void __thiscall CSpeedTreeRT_GetBoundingBox::CSpeedTreeRT_GetBoundingBox_00b08c8
     }
 }
 
-struct FUN_00b0a260_Class
+struct GetCollisionObjectCount_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -557,7 +561,7 @@ struct FUN_00b0a260_Class
 // src: XBOX_DEBUG_PDB 0x00b0a260
 // pdb: CSpeedTreeRT::GetCollisionObjectCount | SpeedTreeRT.obj | debug, call graph, high
 // pdb locals: nCount
-int __thiscall FUN_00b0a260_Class::CSpeedTreeRT_GetCollisionObjectCount()
+int __thiscall GetCollisionObjectCount_Class::CSpeedTreeRT_GetCollisionObjectCount()
 {
     int result = 0;
     if (m_58)
@@ -568,16 +572,16 @@ int __thiscall FUN_00b0a260_Class::CSpeedTreeRT_GetCollisionObjectCount()
     return result;
 }
 
-extern unsigned char DAT_011f8b79;
+extern unsigned char g_bFlipTextures;
 
 // @fnv 0x00b0d7b0
 // src: COMMUNITY 0x00b0d7b0
 void CSpeedTreeRT_SetFlipTextures(unsigned char param_1)
 {
-    DAT_011f8b79 = param_1;
+    g_bFlipTextures = param_1;
 }
 
-struct FUN_00b02b70_shell
+struct ConstructGeometryIndexRecord_Class
 {
     int m_iWordAt00;
     unsigned short m_iWordAt04;
@@ -593,11 +597,12 @@ struct FUN_00b02b70_shell
     int m_2c;
     int m_30;
     int m_34;
-    FUN_00b02b70_shell();
+    ConstructGeometryIndexRecord_Class();
 };
 // Initializes all fields of the object: sets the first int to -1 and every other field to 0.
 // @fnv 0x00b02b70
-FUN_00b02b70_shell::FUN_00b02b70_shell()
+// src: GUESS 0x00b02b70 (confidence: low)
+ConstructGeometryIndexRecord_Class::ConstructGeometryIndexRecord_Class()
 {
     m_iWordAt00 = -1;
     m_iWordAt04 = 0;
@@ -615,7 +620,7 @@ FUN_00b02b70_shell::FUN_00b02b70_shell()
     m_34 = 0;
 }
 
-struct FUN_00b02c10_class
+struct ClearPointers_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -634,7 +639,7 @@ struct FUN_00b02c10_class
     void ClearPointers();
 };
 // @fnv 0x00b02c10
-void FUN_00b02c10_class::ClearPointers()
+void ClearPointers_Class::ClearPointers()
 {
     m_14 = 0;
     m_18 = 0;
@@ -649,7 +654,7 @@ void FUN_00b02c10_class::ClearPointers()
     m_iThirdValue = 0;
 }
 
-struct FUN_00b02c90_class
+struct ConstructGeometryRotationRecord_Class
 {
     char m_iWordAt00;
     float m_iWordAt04;
@@ -666,11 +671,12 @@ struct FUN_00b02c90_class
     int m_30;
     int m_34;
     int m_38;
-    FUN_00b02c90_class();
+    ConstructGeometryRotationRecord_Class();
 };
 // Initializes all members: sets the char and short to 0, the float to -1.0f, and the remaining int fields to 0 or -1.
 // @fnv 0x00b02c90
-FUN_00b02c90_class::FUN_00b02c90_class()
+// src: GUESS 0x00b02c90 (confidence: low)
+ConstructGeometryRotationRecord_Class::ConstructGeometryRotationRecord_Class()
 {
     m_iWordAt00 = 0;
     m_iWordAt04 = -1.0f;
@@ -689,7 +695,7 @@ FUN_00b02c90_class::FUN_00b02c90_class()
     m_38 = 0;
 }
 
-struct FUN_00b02d40_class
+struct ClearFields_Class
 {
     void* m_00;
     void* m_04;
@@ -711,7 +717,7 @@ struct FUN_00b02d40_class
 
 // Sets eleven pointer fields of the object (m_10 through m_38) to null.
 // @fnv 0x00b02d40
-void __thiscall FUN_00b02d40_class::ClearFields()
+void __thiscall ClearFields_Class::ClearFields()
 {
     m_10 = 0;
     m_14 = 0;
@@ -727,7 +733,7 @@ void __thiscall FUN_00b02d40_class::ClearFields()
 }
 
 extern MemoryManager g_memoryManager;
-struct FUN_00b02e80
+struct CSpeedTreeRT_STextures
 {
     void* m00;
     void* m04;
@@ -736,12 +742,13 @@ struct FUN_00b02e80
     void* m10;
     int m14;
     int m18;
-    ~FUN_00b02e80();
+    ~CSpeedTreeRT_STextures();
 };
 // Frees the buffers at m08 and m10 via g_memoryManager and clears m00, m08, m10, m14 and m18.
 // @fnv 0x00b02e80
+// src: XBOX_DEBUG_PDB 0x00b02e80
 // pdb: CSpeedTreeRT::STextures::~STextures | SpeedTreeRT.obj | debug, call graph, high
-FUN_00b02e80::~FUN_00b02e80()
+CSpeedTreeRT_STextures::~CSpeedTreeRT_STextures()
 {
     void* p4 = m08;
     g_memoryManager.Deallocate(p4);
@@ -754,15 +761,15 @@ FUN_00b02e80::~FUN_00b02e80()
     m18 = 0;
 }
 
-extern int DAT_011f8e9c;
-extern int DAT_011f8ea0;
-extern int DAT_011f8ea4;
-extern int DAT_011f8eac;
-extern int DAT_011f8eb0;
-extern int DAT_011f8eb4;
+extern int g_fCameraPositionX;
+extern int g_fCameraPositionY;
+extern int g_fCameraPositionZ;
+extern int g_fCameraDirectionX;
+extern int g_fCameraDirectionY;
+extern int g_fCameraDirectionZ;
 // Copies the global camera position and direction into the two output vectors, or reports an error if either pointer is NULL.
 // @fnv 0x00b06b70
-// src: XBOX_PDB 0x00b06b70
+// src: XBOX_RETAIL_PDB 0x00b06b70
 // pdb: CSpeedTreeRT::GetCamera | SpeedTreeRT.obj | retail, string-set bridge, high
 // pdb params: pPosition, pDirection
 // pdb locals: cCameraPos, cCameraDirection
@@ -779,12 +786,12 @@ void __cdecl CSpeedTreeRT_GetCamera(float* pPosition, float* pDirection)
         reinterpret_cast<CVec3*>(cCameraDirection)->z = 0.0f;
         reinterpret_cast<CVec3*>(cCameraDirection)->y = 0.0f;
         reinterpret_cast<CVec3*>(cCameraDirection)->x = 0.0f;
-        *(int*)&reinterpret_cast<CVec3*>(cCameraPos)->x = DAT_011f8e9c;
-        *(int*)&reinterpret_cast<CVec3*>(cCameraPos)->y = DAT_011f8ea0;
-        *(int*)&reinterpret_cast<CVec3*>(cCameraPos)->z = DAT_011f8ea4;
-        *(int*)&reinterpret_cast<CVec3*>(cCameraDirection)->x = DAT_011f8eac;
-        *(int*)&reinterpret_cast<CVec3*>(cCameraDirection)->y = DAT_011f8eb0;
-        *(int*)&reinterpret_cast<CVec3*>(cCameraDirection)->z = DAT_011f8eb4;
+        *(int*)&reinterpret_cast<CVec3*>(cCameraPos)->x = g_fCameraPositionX;
+        *(int*)&reinterpret_cast<CVec3*>(cCameraPos)->y = g_fCameraPositionY;
+        *(int*)&reinterpret_cast<CVec3*>(cCameraPos)->z = g_fCameraPositionZ;
+        *(int*)&reinterpret_cast<CVec3*>(cCameraDirection)->x = g_fCameraDirectionX;
+        *(int*)&reinterpret_cast<CVec3*>(cCameraDirection)->y = g_fCameraDirectionY;
+        *(int*)&reinterpret_cast<CVec3*>(cCameraDirection)->z = g_fCameraDirectionZ;
         _memmove(pPosition, &cCameraPos, 0xc);
         _memmove(pDirection, &cCameraDirection, 0xc);
     }
@@ -794,7 +801,7 @@ void __cdecl CSpeedTreeRT_GetCamera(float* pPosition, float* pDirection)
     }
 }
 
-struct FUN_00b08480_shell
+struct SetLodLevel_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -813,10 +820,10 @@ struct FUN_00b08480_shell
     void CSpeedTreeRT_SetLodLevel(float fLevel);
 };
 // @fnv 0x00b08480
-// src: XBOX_PDB 0x00b08480
+// src: XBOX_DEBUG_PDB 0x00b08480
 // pdb: CSpeedTreeRT::SetLodLevel | SpeedTreeRT.obj | debug, upstream name already matches, high
 // pdb params: fLevel
-void FUN_00b08480_shell::CSpeedTreeRT_SetLodLevel(float fLevel)
+void SetLodLevel_Class::CSpeedTreeRT_SetLodLevel(float fLevel)
 {
     if (fLevel >= 0.0 && fLevel <= 1.0)
     {
@@ -836,18 +843,19 @@ void FUN_00b08480_shell::CSpeedTreeRT_SetLodLevel(float fLevel)
     }
 }
 
-struct FUN_00b02dc0_class
+struct ConstructGeometryDataPart_Class
 {
     char m_iWordAt00;
     int m_iWordAt04;
     int m_8;
     float m_iThirdValue;
     unsigned short m_10;
-    FUN_00b02dc0_class();
+    ConstructGeometryDataPart_Class();
 };
 // Initializes the object's fields to zero, with the float field set to -1.0f.
 // @fnv 0x00b02dc0
-FUN_00b02dc0_class::FUN_00b02dc0_class()
+// src: GUESS 0x00b02dc0 (confidence: low)
+ConstructGeometryDataPart_Class::ConstructGeometryDataPart_Class()
 {
     m_iWordAt00 = 0;
     m_iWordAt04 = 0;
@@ -856,12 +864,12 @@ FUN_00b02dc0_class::FUN_00b02dc0_class()
     m_10 = 0;
 }
 
-struct FUN_00b2b940_class
+struct ClearTreeGeometry_Class
 {
     unsigned char m_bFlag;  // +0x21
-    void FUN_00b2b940();
+    void ClearTreeGeometry();
 };
-struct FUN_00b053e0_shell
+struct CSpeedTreeRT_DeleteTransientData_Class
 {
     void CSpeedTreeRT_DeleteTransientData();
 };
@@ -870,16 +878,16 @@ struct FUN_00b053e0_shell
 // src: XBOX_PDB 0x00b053e0
 // pdb: CSpeedTreeRT::~CSpeedTreeRT | SpeedTreeRT.obj | retail, string-set bridge, disputed (was high), not renamed: the public Xbox 360 symbol already names it; the code is probably folded with another original; the Xbox debug build loads this function's message in CSpeedTreeRT::DeleteTransientData, which supports the existing name
 // pdb locals (of the disputed candidate, unverified): iFind
-void FUN_00b053e0_shell::CSpeedTreeRT_DeleteTransientData()
+void CSpeedTreeRT_DeleteTransientData_Class::CSpeedTreeRT_DeleteTransientData()
 {
     unsigned char bFlag = ((unsigned char*)*(void**)((char*)this))[0x21];
     if (bFlag)
-        ((FUN_00b2b940_class*)*(void**)((char*)this))->FUN_00b2b940();
+        ((ClearTreeGeometry_Class*)*(void**)((char*)this))->ClearTreeGeometry();
     else
         CSpeedTreeRT_SetError("DeleteTransientData() called with no intact transient data");
 }
 
-struct FUN_00b073f0_class
+struct GetTrunkWidth_Class
 {
     void* m_p;  // +0x0
     float CSpeedTreeRT_GetTrunkWidth();
@@ -889,7 +897,7 @@ struct FUN_00b073f0_class
 // @fnv 0x00b073f0
 // src: XBOX_DEBUG_PDB 0x00b073f0
 // pdb: CSpeedTreeRT::GetTrunkWidth | SpeedTreeRT.obj | debug, call graph, high
-float FUN_00b073f0_class::CSpeedTreeRT_GetTrunkWidth()
+float GetTrunkWidth_Class::CSpeedTreeRT_GetTrunkWidth()
 {
     if (m_p != 0)
     {
@@ -904,7 +912,7 @@ float FUN_00b073f0_class::CSpeedTreeRT_GetTrunkWidth()
     return 0.0f;
 }
 
-struct FUN_00b07440_Class
+struct GetTrunkLength_Class
 {
     void* m_p;
     float __thiscall CSpeedTreeRT_GetTrunkLength();
@@ -914,7 +922,7 @@ struct FUN_00b07440_Class
 // @fnv 0x00b07440
 // src: XBOX_DEBUG_PDB 0x00b07440
 // pdb: CSpeedTreeRT::GetTrunkLength | SpeedTreeRT.obj | debug, call graph, high
-float __thiscall FUN_00b07440_Class::CSpeedTreeRT_GetTrunkLength()
+float __thiscall GetTrunkLength_Class::CSpeedTreeRT_GetTrunkLength()
 {
     if (m_p)
     {
@@ -945,69 +953,69 @@ template <class _CharT, class _Traits, class _Alloc> class basic_string
 };
 }
 
-struct FUN_0044d6f0_This
+struct InitVtblAndCall_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
-    void __thiscall FUN_00ec79a1();
+    void __thiscall DestroyExceptionBase();
 };
 
-extern int DAT_010a307c;
+extern int runtime_error_std_vtable;
 
-struct FUN_00b09780_class : FUN_0044d6f0_This
+struct DestroyRuntimeError_Class : InitVtblAndCall_Class
 {
     std::basic_string<char, std::char_traits<char>, std::allocator<char> > m_iThirdValue;
 
-    void __thiscall UpdateFields_00b09780();
+    void __thiscall DestroyRuntimeError();
 };
 
 // @fnv 0x00b09780
-// src: GUESS 0x00b09780 (confidence: low)
+// src: GUESS 0x00b09780 (confidence: high)
 // pdb: IdvFileError::IdvFileError | SpeedTreeRT.obj | debug, object-file run extension, low
 // pdb params: __that
-void FUN_00b09780_class::UpdateFields_00b09780()
+void DestroyRuntimeError_Class::DestroyRuntimeError()
 {
     char local[16];
 
-    m_iWordAt00 = &DAT_010a307c;
+    m_iWordAt00 = &runtime_error_std_vtable;
     m_iThirdValue._Tidy(true, 0);
-    FUN_0044d6f0_This::FUN_00ec79a1();
+    InitVtblAndCall_Class::DestroyExceptionBase();
 }
 
-extern int DAT_010a51e0;
+extern int IdvFileError_vtable;
 
-struct FUN_00b097b0_class
+struct IdvFileError
 {
     void* m_p;
     char pad[0x60];
-    void FUN_00aca270(int a);
+    void ThisMember_Class(int a);
     int* IdvFileError_IdvFileError(int a);
 };
 
-// Calls FUN_00aca270 with a, sets m_p to the address of DAT_010a51e0, and returns this as an int pointer.
+// Calls ThisMember_Class with a, sets m_p to the address of IdvFileError_vtable, and returns this as an int pointer.
 // @fnv 0x00b097b0
-// src: EXE 0x00b097b0
+// src: XBOX_RETAIL_PDB 0x00b097b0
 // pdb: IdvFileError::IdvFileError | SpeedTreeRT.obj | retail, upstream name already matches, medium
 // pdb note: debug build links it to std::runtime_error::runtime_error
 // pdb params: strDetails, bAppendSystemError
-int* FUN_00b097b0_class::IdvFileError_IdvFileError(int a)
+int* IdvFileError::IdvFileError_IdvFileError(int a)
 {
     char pad[0x58];
-    FUN_00aca270(a);
-    m_p = &DAT_010a51e0;
+    ThisMember_Class(a);
+    m_p = &IdvFileError_vtable;
     return (int*)this;
 }
 
-struct FUN_00b09f70_Class
+struct CIdvFilename_Class_00b09f70
 {
-    void ProcessState_00b09f70();
+    void CIdvFilename_Destruct();
     void _Tidy(bool, unsigned int);
 };
 // @fnv 0x00b09f70
-// src: GUESS 0x00b09f70 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00b09f70
 // pdb: CIdvFilename::~CIdvFilename | SpeedTreeRT.obj | debug, object-file gap fill, medium
-void FUN_00b09f70_Class::ProcessState_00b09f70()
+void CIdvFilename_Class_00b09f70::CIdvFilename_Destruct()
 {
     int a;
     int b;
@@ -1031,18 +1039,18 @@ char* DuplicateString(const char* pOrig)
     return pCopy;
 }
 
-extern unsigned char DAT_011f8b79;
+extern unsigned char g_bFlipTextures;
 
 // @fnv 0x00b0d7a0
 // src: COMMUNITY 0x00b0d7a0
 unsigned char __cdecl CSpeedTreeRT_GetTextureFlip()
 {
-    return DAT_011f8b79;
+    return g_bFlipTextures;
 }
 
 struct BoundingBlock
 {
-    FUN_00b02c10_class contained;
+    ClearPointers_Class contained;
     int extra38;
     __forceinline ~BoundingBlock()
     {
@@ -1051,7 +1059,7 @@ struct BoundingBlock
 };
 struct BranchBlock
 {
-    FUN_00b02d40_class contained;
+    ClearFields_Class contained;
     __forceinline ~BranchBlock()
     {
         contained.ClearFields();
@@ -1059,14 +1067,14 @@ struct BranchBlock
 };
 struct LeafBlock
 {
-    FUN_00b02e00_class contained;
+    ClearFieldsAt4And8_Class contained;
     int extra04, extra08, extra0c, extra10;
     __forceinline ~LeafBlock()
     {
-        contained.UpdateFields_00b02e00();
+        contained.ClearFieldsAt4And8();
     }
 };
-struct FUN_00b02ac0
+struct CSpeedTreeRT_SGeometry_View
 {
     BoundingBlock root;
     BoundingBlock bounds;
@@ -1075,32 +1083,33 @@ struct FUN_00b02ac0
     LeafBlock leafA;
     LeafBlock leafB;
     LeafBlock leafC;
-    ~FUN_00b02ac0();
+    ~CSpeedTreeRT_SGeometry_View();
 };
 // @fnv 0x00b02ac0
+// src: XBOX_DEBUG_PDB 0x00b02ac0
 // pdb: CSpeedTreeRT::SGeometry::~SGeometry | SpeedTreeRT.obj | debug, call graph, high
-FUN_00b02ac0::~FUN_00b02ac0()
+CSpeedTreeRT_SGeometry_View::~CSpeedTreeRT_SGeometry_View()
 {}
 
-extern double _DAT_0101a6b0;
-struct FUN_00b08610_shell
+extern double b4225_kCompareConst;
+struct GetDiscreteLeafLodLevel_Class
 {
     unsigned short __thiscall CSpeedTreeRT_GetDiscreteLeafLodLevel(float fLodLevel);
 };
 // Maps a LOD fraction to a discrete level index using the LOD level count, clamping the top value down by one.
 // @fnv 0x00b08610
-// src: COMMUNITY 0x00b08610
+// src: XBOX_DEBUG_PDB 0x00b08610
 // pdb: CSpeedTreeRT::GetDiscreteLeafLodLevel | SpeedTreeRT.obj | debug, upstream name already matches, high
 // pdb params: fLodLevel
 // pdb locals: nLevel, nNumLodLevels
-unsigned short FUN_00b08610_shell::CSpeedTreeRT_GetDiscreteLeafLodLevel(float fLodLevel)
+unsigned short GetDiscreteLeafLodLevel_Class::CSpeedTreeRT_GetDiscreteLeafLodLevel(float fLodLevel)
 {
     unsigned short nLevel = 0;
-    if (fLodLevel == _DAT_0101a6b0)
+    if (fLodLevel == b4225_kCompareConst)
     {
-        fLodLevel = ((FUN_00b08440_shell*)this)->CSpeedTreeRT_GetLodLevel();
+        fLodLevel = ((GetLodLevel_Class*)this)->CSpeedTreeRT_GetLodLevel();
     }
-    if (DAT_011f8b78)
+    if (g_bDropToBillboard)
     {
         int nNumLodLevels = ((CSpeedTreeRT*)this)->GetNumLeafLodLevels() + 1;
         nLevel = (unsigned short)((1.0f - fLodLevel) * nNumLodLevels);
@@ -1125,10 +1134,10 @@ struct std_string
 {
     void assign(const char*, unsigned int);
 };
-extern std_string DAT_011f8ba4;
+extern std_string g_strSpeedTreeError;
 unsigned int _strlen(const char*);
 
-// Computes the length of s and assigns that many characters from s into DAT_011f8ba4.
+// Computes the length of s and assigns that many characters from s into g_strSpeedTreeError.
 // @fnv 0x00b09270
 // src: XBOX_DEBUG_PDB 0x00b09270
 // pdb: CSpeedTreeRT::SetError | SpeedTreeRT.obj | debug, call graph, high
@@ -1137,47 +1146,47 @@ void __cdecl CSpeedTreeRT_SetError(const char* pError)
 {
     char buf[0x40];
     unsigned int len = _strlen(pError);
-    DAT_011f8ba4.assign(pError, len);
+    g_strSpeedTreeError.assign(pError, len);
 }
 
-extern unsigned char DAT_011f8b78;
+extern unsigned char g_bDropToBillboard;
 void __cdecl CSpeedTreeRT_SetError(const char* pError);
 void __cdecl CSpeedTreeRT_GetTransitionValues(float fLodLevel, unsigned short usLodCount, float fOverlapRadius, float fTransitionFactor, float fCurveExponent, float fTargetAlphaValue, float* fHighValue, float* fLowValue,
                           short* sHighLod, short* sLowLod);
 
-struct FUN_00b0b920_geo
+struct CSpeedTreeRT_geo
 {
     char m_00[0xc];
     float* m_0c;
     float* m_10;
 };
 
-struct FUN_00b0b920_engine
+struct CIndexedGeometry_engine
 {
     char m_00[0x88];
-    FUN_00b0b920_geo m_geo;
-    int FUN_00b4b0();
-    int FUN_00b530();
-    int FUN_00b5b0();
-    int FUN_00b630();
-    int FUN_00b6b0();
-    int FUN_00b730();
-    int FUN_00b7b0();
-    int FUN_00b830();
-    int FUN_00b8b0();
+    CSpeedTreeRT_geo m_geo;
+    int GetVertexColors();
+    int GetVertexCoords();
+    int GetVertexNormals();
+    int GetVertexBinormals();
+    int GetVertexTangents();
+    int GetVertexTexCoords0();
+    int GetVertexTexCoords1();
+    int GetVertexWindWeights();
+    int GetVertexWindMatrixIndices();
     unsigned short CIndexedGeometry_GetNumStrips(unsigned short sLodLevel);
     int CIndexedGeometry_GetStripLengthsPointer(unsigned short sLodLevel);
     int CIndexedGeometry_GetStripsPointer(unsigned short nLodLevel);
 };
 
-struct FUN_00b0b920_arg
+struct CSpeedTreeRT_arg
 {
     char m_00[0x3c];
-    FUN_00b02b70_shell m_sub;
+    ConstructGeometryIndexRecord_Class m_sub;
     float m_74;
 };
 
-struct FUN_00b0b920_self
+struct GetFrondGeometry_Class
 {
     char m_00[0x1c];
     float m_1c;
@@ -1187,25 +1196,25 @@ struct FUN_00b0b920_self
     char m_2c[0x18];
     unsigned char m_44;
     char m_45[0x1b];
-    FUN_00b0b920_engine* m_60;
+    CIndexedGeometry_engine* m_60;
     unsigned short GetNumLeafLodLevels();
     short CSpeedTreeRT_GetDiscreteFrondLodLevel(float f);
     float CSpeedTreeRT_GetLodLevel();
-    void CSpeedTreeRT_GetFrondGeometry(FUN_00b0b920_arg* sGeometry, short sOverrideLodValue);
+    void CSpeedTreeRT_GetFrondGeometry(CSpeedTreeRT_arg* sGeometry, short sOverrideLodValue);
 };
 
-// Copies frond geometry counts and indices from m_60 into arg->m_sub, resolves the type, and computes arg->m_74 from FUN_00b0c8d0 when DAT_011f8b78 is set.
+// Copies frond geometry counts and indices from m_60 into arg->m_sub, resolves the type, and computes arg->m_74 from GetTransitionValues when g_bDropToBillboard is set.
 // @fnv 0x00b0b920
 // src: XBOX_RETAIL_PDB 0x00b0b920
 // pdb: CSpeedTreeRT::GetFrondGeometry | SpeedTreeRT.obj | retail, string-set bridge, high
 // pdb params: sGeometry, sOverrideLodValue
 // pdb locals: sFronds, sLodLevel, fHighLodAlphaValue, fLowLodAlphaValue, sLowLod, sHighLod, usLodStageCount
-void FUN_00b0b920_self::CSpeedTreeRT_GetFrondGeometry(FUN_00b0b920_arg* sGeometry, short sOverrideLodValue)
+void GetFrondGeometry_Class::CSpeedTreeRT_GetFrondGeometry(CSpeedTreeRT_arg* sGeometry, short sOverrideLodValue)
 {
     if (m_60)
     {
-        FUN_00b02b70_shell* beg = &sGeometry->m_sub;
-        FUN_00b0b920_geo* q = &m_60->m_geo;
+        ConstructGeometryIndexRecord_Class* beg = &sGeometry->m_sub;
+        CSpeedTreeRT_geo* q = &m_60->m_geo;
         unsigned short n;
         float aj;
         float idx;
@@ -1213,21 +1222,21 @@ void FUN_00b0b920_self::CSpeedTreeRT_GetFrondGeometry(FUN_00b0b920_arg* sGeometr
         short cnt;
         int ae, av, bg, ak, au, ba, bl, ac, bd, bv, cu, bq, ce, co, cy, bi, bj, bm, ap, at, by, ai, al, bs, bu, cb, cl;
         beg->m_10 = (unsigned short)((unsigned int)(q->m_10 - q->m_0c) / 3);
-        beg->m_14 = m_60->FUN_00b4b0();
-        beg->m_24 = m_60->FUN_00b530();
-        beg->m_18 = m_60->FUN_00b5b0();
-        beg->m_1c = m_60->FUN_00b630();
-        beg->m_20 = m_60->FUN_00b6b0();
-        beg->m_28 = m_60->FUN_00b730();
-        beg->m_2c = m_60->FUN_00b7b0();
-        beg->m_30 = m_60->FUN_00b830();
-        beg->m_34 = m_60->FUN_00b8b0();
+        beg->m_14 = m_60->GetVertexColors();
+        beg->m_24 = m_60->GetVertexCoords();
+        beg->m_18 = m_60->GetVertexNormals();
+        beg->m_1c = m_60->GetVertexBinormals();
+        beg->m_20 = m_60->GetVertexTangents();
+        beg->m_28 = m_60->GetVertexTexCoords0();
+        beg->m_2c = m_60->GetVertexTexCoords1();
+        beg->m_30 = m_60->GetVertexWindWeights();
+        beg->m_34 = m_60->GetVertexWindMatrixIndices();
         short w = (sOverrideLodValue == -1) ? CSpeedTreeRT_GetDiscreteFrondLodLevel(-1.0f) : sOverrideLodValue;
         beg->m_iWordAt00 = w;
         beg->m_iWordAt04 = m_60->CIndexedGeometry_GetNumStrips((unsigned short)w);
         beg->m_8 = m_60->CIndexedGeometry_GetStripLengthsPointer((unsigned short)w);
         beg->m_iThirdValue = m_60->CIndexedGeometry_GetStripsPointer((unsigned short)w);
-        if (DAT_011f8b78)
+        if (g_bDropToBillboard)
         {
             n = GetNumLeafLodLevels() + 1;
             aj = -1.0f;
@@ -1257,7 +1266,7 @@ struct HelperC780
     void* CSimpleBillboard_GetBillboardCoords(float, float);
 };
 void __cdecl CSpeedTreeRT_GetTransitionValues(float, unsigned short, float, float, float, float, float*, float*, short*, short*);
-extern "C" char DAT_011ad124;
+extern "C" char g_fBillboardAlphaTestValue;
 struct BlockC4
 {
     char pad[20];
@@ -1311,7 +1320,7 @@ struct TreeC4
     int data;
     void CSpeedTreeRT_GetSimpleBillboardGeometry(OutC4* sGeometry);
 };
-// Fills OutC4 from the speed tree: computes weight from FUN_00b0c8d0, sets active flags, data/value pointers and list endpoints.
+// Fills OutC4 from the speed tree: computes weight from GetTransitionValues, sets active flags, data/value pointers and list endpoints.
 // @fnv 0x00b0c4f0
 // src: XBOX_RETAIL_PDB 0x00b0c4f0
 // pdb: CSpeedTreeRT::GetSimpleBillboardGeometry | SpeedTreeRT.obj | retail, call graph (shared callers), high
@@ -1319,7 +1328,7 @@ struct TreeC4
 // pdb locals: fHighLodAlphaValue, fLowLodAlphaValue, sLowLod, sHighLod, usLodStageCount
 void TreeC4::CSpeedTreeRT_GetSimpleBillboardGeometry(OutC4* sGeometry)
 {
-    if (DAT_011f8b78)
+    if (g_bDropToBillboard)
     {
         unsigned short p = ((CSpeedTreeRT*)this)->GetNumLeafLodLevels() + 1;
         float s = -1.0f;
@@ -1327,7 +1336,7 @@ void TreeC4::CSpeedTreeRT_GetSimpleBillboardGeometry(OutC4* sGeometry)
         short h = -1;
         short a = -1;
         float f, eb, cf, q;
-        CSpeedTreeRT_GetTransitionValues(((FUN_00b08440_shell*)this)->CSpeedTreeRT_GetLodLevel(), p, x, z, y, (float)mode, &s, &i, &h, &a);
+        CSpeedTreeRT_GetTransitionValues(((GetLodLevel_Class*)this)->CSpeedTreeRT_GetLodLevel(), p, x, z, y, (float)mode, &s, &i, &h, &a);
         sGeometry->weight = -1.0f;
         if (h == p - 1)
             sGeometry->weight = s;
@@ -1354,7 +1363,7 @@ void TreeC4::CSpeedTreeRT_GetSimpleBillboardGeometry(OutC4* sGeometry)
                 sGeometry->last = 0;
             sGeometry->weight2 = sGeometry->weight;
             sGeometry->active3 = sGeometry->weight2 >= 0.0 ? 1 : 0;
-            sGeometry->weight2 = *(float*)&DAT_011ad124;
+            sGeometry->weight2 = *(float*)&g_fBillboardAlphaTestValue;
         }
         else
             sGeometry->active3 = 0;
@@ -1394,7 +1403,7 @@ struct B0cdd0
     char pad[0x34];
     int v;
 };
-struct FUN_00b0cdd0_cls
+struct ComputeSelfShadowTexCoords_Class
 {
     int m0;
     void* m4;
@@ -1408,10 +1417,10 @@ struct FUN_00b0cdd0_cls
     void CSpeedTreeRT_ComputeSelfShadowTexCoords();
 };
 // @fnv 0x00b0cdd0
-// src: COMMUNITY 0x00b0cdd0
+// src: XBOX_RETAIL_PDB 0x00b0cdd0
 // pdb: CSpeedTreeRT::ComputeSelfShadowTexCoords | SpeedTreeRT.obj | retail, upstream name already matches, high
 // pdb locals: cCenter, cMax, cMin, fRadius
-void FUN_00b0cdd0_cls::CSpeedTreeRT_ComputeSelfShadowTexCoords()
+void ComputeSelfShadowTexCoords_Class::CSpeedTreeRT_ComputeSelfShadowTexCoords()
 {
     float b0;
     V3cdd0 c0, dst, fB, fDist, s1, t1;
@@ -1463,8 +1472,8 @@ struct RecordVector
     int metadata0, metadata4, metadata8;
     StringRecord *first, *last;
 };
-void __cdecl FUN_00ec7c56();
-struct FUN_00b0d490_Class
+void __cdecl InvalidParameterNoInfoS_00ec7c56();
+struct GetRecordStringDataChecked_Class
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
@@ -1477,12 +1486,12 @@ struct FUN_00b0d490_Class
 // src: GUESS 0x00b0d490 (confidence: medium)
 // pdb: SEmbeddedTexCoords::~SEmbeddedTexCoords | SpeedTreeRT.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CSpeedTreeRT::SaveUserData
-char* FUN_00b0d490_Class::GetRecordStringDataChecked(unsigned int index)
+char* GetRecordStringDataChecked_Class::GetRecordStringDataChecked(unsigned int index)
 {
     RecordVector* data = &records;
     if (index >= static_cast<unsigned int>(data->last - data->first))
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     do
     {
@@ -1497,7 +1506,7 @@ struct Vec2
     float y;
 };
 
-struct FUN_00b0d5f0_Class
+struct InitBoundingBoxCorners_Class
 {
     int m_unk_00;
     int m_unk_04;
@@ -1548,7 +1557,7 @@ struct FUN_00b0d5f0_Class
 
 // If m_bFlag is set, computes the mid-Z plane of the bounding box and writes four corner points into m_point00..m_point11.
 // @fnv 0x00b0d5f0
-void FUN_00b0d5f0_Class::InitBoundingBoxCorners()
+void InitBoundingBoxCorners_Class::InitBoundingBoxCorners()
 {
     if (m_bFlag)
     {
@@ -1625,23 +1634,23 @@ void FUN_00b0d5f0_Class::InitBoundingBoxCorners()
     }
 }
 
-void __cdecl FUN_00ec7c56();
+void __cdecl InvalidParameterNoInfoS_00ec7c56();
 
-struct FUN_00b0eca0_t
+struct IsSameIteratorPosition_Class
 {
     int a;
     int b;
-    bool ProcessEntries_00b0eca0(FUN_00b0eca0_t* p);
+    bool IsSameIteratorPosition(IsSameIteratorPosition_Class* p);
 };
 
-// Calls FUN_00ec7c56 if a is zero or differs from p->a, then returns whether b equals p->b.
+// Calls InvalidParameterNoInfoS_00ec7c56 if a is zero or differs from p->a, then returns whether b equals p->b.
 // @fnv 0x00b0eca0
-// src: GUESS 0x00b0eca0 (confidence: low)
-bool FUN_00b0eca0_t::ProcessEntries_00b0eca0(FUN_00b0eca0_t* apOther)
+// src: GUESS 0x00b0eca0 (confidence: high)
+bool IsSameIteratorPosition_Class::IsSameIteratorPosition(IsSameIteratorPosition_Class* apOther)
 {
     if (!static_cast<bool>(static_cast<int>(a != 0)) || !static_cast<bool>(static_cast<int>(a == apOther->a)))
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     do
     {
@@ -1649,9 +1658,9 @@ bool FUN_00b0eca0_t::ProcessEntries_00b0eca0(FUN_00b0eca0_t* apOther)
     return b == apOther->b;
 }
 
-void __cdecl FUN_00ec7c56(void);
+void __cdecl InvalidParameterNoInfoS_00ec7c56(void);
 
-struct FUN_00b10430_Arg
+struct SetCheckedRangeIndex_Arg
 {
     int unk00;
     int unk04;
@@ -1660,24 +1669,24 @@ struct FUN_00b10430_Arg
     unsigned int unk10;
 };
 
-struct FUN_00b10430_Class
+struct SetCheckedRangeIndex_Class_00b10430
 {
     int unk00;
     int unk04;
 
-    FUN_00b10430_Class* __thiscall SetCheckedRangeIndex(unsigned int index, FUN_00b10430_Arg* range);
+    SetCheckedRangeIndex_Class_00b10430* __thiscall SetCheckedRangeIndex(unsigned int index, SetCheckedRangeIndex_Arg* range);
 };
 
-// Resets unk00, validates index against range bounds via FUN_00ec7c56, then stores range->unk00 and index into the object.
+// Resets unk00, validates index against range bounds via InvalidParameterNoInfoS_00ec7c56, then stores range->unk00 and index into the object.
 // @fnv 0x00b10430
 // src: GUESS 0x00b10430 (confidence: medium)
-FUN_00b10430_Class* FUN_00b10430_Class::SetCheckedRangeIndex(unsigned int index, FUN_00b10430_Arg* range)
+SetCheckedRangeIndex_Class_00b10430* SetCheckedRangeIndex_Class_00b10430::SetCheckedRangeIndex(unsigned int index, SetCheckedRangeIndex_Arg* range)
 {
     unk00 = 0;
 
     if (range == 0 || range->unk0C > index || index > range->unk10)
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
 
     do
@@ -1690,19 +1699,19 @@ FUN_00b10430_Class* FUN_00b10430_Class::SetCheckedRangeIndex(unsigned int index,
     return this;
 }
 
-struct BasePart : FUN_00b02b70_shell
+struct BasePart : ConstructGeometryIndexRecord_Class
 {
     ~BasePart();
 };
-struct RotationPart : FUN_00b02c90_class
+struct RotationPart : ConstructGeometryRotationRecord_Class
 {
     ~RotationPart();
 };
-struct DataPart : FUN_00b02dc0_class
+struct DataPart : ConstructGeometryDataPart_Class
 {
     ~DataPart();
 };
-struct FUN_00b029f0 : BasePart
+struct CSpeedTreeRT_SGeometry : BasePart
 {
     float m_38;
     BasePart m_3c;
@@ -1712,22 +1721,23 @@ struct FUN_00b029f0 : BasePart
     DataPart m_f0;
     DataPart m_104;
     DataPart m_118;
-    FUN_00b029f0();
+    CSpeedTreeRT_SGeometry();
 };
-// Default constructor for FUN_00b029f0 that initializes m_38 and m_74 to -1.0f.
+// Default constructor for CSpeedTreeRT_SGeometry that initializes m_38 and m_74 to -1.0f.
 // @fnv 0x00b029f0
+// src: XBOX_DEBUG_PDB 0x00b029f0
 // pdb: CSpeedTreeRT::SGeometry::SGeometry | SpeedTreeRT.obj | debug, call graph (shared callers), high
-FUN_00b029f0::FUN_00b029f0() : m_38(-1.0f), m_74(-1.0f)
+CSpeedTreeRT_SGeometry::CSpeedTreeRT_SGeometry() : m_38(-1.0f), m_74(-1.0f)
 {}
 
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 
-struct FUN_0044a730_shell
+struct _Tidy_Class
 {
-    void __thiscall fopen_0044a730(bool first, unsigned int second);
+    void __thiscall _Tidy_0044a730(bool first, unsigned int second);
 };
 
-struct FUN_00b04420_pad
+struct ReleaseBuffersAndString_pad
 {
     int unk00;
     int unk04;
@@ -1736,7 +1746,7 @@ struct FUN_00b04420_pad
     int unk10;
 };
 
-class FUN_00b04420_class
+class ReleaseBuffersAndString_Class
 {
   public:
     void* m00;
@@ -1745,40 +1755,40 @@ class FUN_00b04420_class
     void* m0c;
     void* m10;
     void* m14;
-    FUN_0044a730_shell m18;
+    _Tidy_Class m18;
 
-    void ReleaseStorage_00b04420();
+    void ReleaseBuffersAndString();
 };
 
-// Releases m04, m0c, and m14 via DAT_011f6238.Deallocate, nulls them, and calls m18.FUN_0044a730(true, 0).
+// Releases m04, m0c, and m14 via g_memoryManager_011f6238_2.Deallocate, nulls them, and calls m18._Tidy(true, 0).
 // @fnv 0x00b04420
-// src: GUESS 0x00b04420 (confidence: medium)
-void FUN_00b04420_class::ReleaseStorage_00b04420()
+// src: GUESS 0x00b04420 (confidence: high)
+void ReleaseBuffersAndString_Class::ReleaseBuffersAndString()
 {
     void* n;
-    FUN_00b04420_pad v_;
+    ReleaseBuffersAndString_pad v_;
     n = m04;
-    DAT_011f6238.Deallocate(n);
+    g_memoryManager_011f6238_2.Deallocate(n);
     m04 = 0;
     void* c;
     c = m0c;
-    DAT_011f6238.Deallocate(c);
+    g_memoryManager_011f6238_2.Deallocate(c);
     m0c = 0;
     void* v0c;
     v0c = m14;
-    DAT_011f6238.Deallocate(v0c);
+    g_memoryManager_011f6238_2.Deallocate(v0c);
     m14 = 0;
-    m18.fopen_0044a730(true, 0);
+    m18._Tidy_0044a730(true, 0);
 }
 
-struct S00b065e0_Vec
+struct CSpeedTreeRT_Vec
 {
     float x;
     float y;
     float z;
 };
 
-struct S00b065e0_Cls
+struct CSpeedTreeRT_View
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -1797,10 +1807,10 @@ struct S00b065e0_Cls
     void CSpeedTreeRT_SetTreePosition(float a, float b, float z);
 };
 // @fnv 0x00b065e0
-// src: XBOX_PDB 0x00b065e0
+// src: XBOX_DEBUG_PDB 0x00b065e0
 // pdb: CSpeedTreeRT::SetTreePosition | SpeedTreeRT.obj | debug, upstream name already matches, high
 // pdb params: x, y, z
-void S00b065e0_Cls::CSpeedTreeRT_SetTreePosition(float a, float b, float z)
+void CSpeedTreeRT_View::CSpeedTreeRT_SetTreePosition(float a, float b, float z)
 {
     void* base;
     float* n;
@@ -1820,56 +1830,56 @@ void S00b065e0_Cls::CSpeedTreeRT_SetTreePosition(float a, float b, float z)
         y = b;
         v = z;
         base = m_iWordAt00;
-        *(S00b065e0_Vec*)((char*)base + 4) = *(S00b065e0_Vec*)&x;
+        *(CSpeedTreeRT_Vec*)((char*)base + 4) = *(CSpeedTreeRT_Vec*)&x;
     }
 }
 
-extern double _DAT_0101a6b0;
-struct FUN_00b08530_class
+extern double b4225_kCompareConst;
+struct GetDiscreteBranchLodLevel_Class
 {
     short CSpeedTreeRT_GetDiscreteBranchLodLevel(float fLodLevel);
 };
 
-// Returns (short)((1.0 - level) * count) with count from offset 0x78; level comes from FUN_00b08440 if it equals a constant, and index == count is decremented.
+// Returns (short)((1.0 - level) * count) with count from offset 0x78; level comes from GetLodLevel if it equals a constant, and index == count is decremented.
 // @fnv 0x00b08530
 // src: XBOX_DEBUG_PDB 0x00b08530
 // pdb: CSpeedTreeRT::GetDiscreteBranchLodLevel | SpeedTreeRT.obj | debug, call graph, high
 // pdb params: fLodLevel
 // pdb locals: sLevel, nNumLodLevels
-short FUN_00b08530_class::CSpeedTreeRT_GetDiscreteBranchLodLevel(float fLodLevel)
+short GetDiscreteBranchLodLevel_Class::CSpeedTreeRT_GetDiscreteBranchLodLevel(float fLodLevel)
 {
     short index = 0;
-    if (fLodLevel == _DAT_0101a6b0)
-        fLodLevel = ((FUN_00b08440_shell*)this)->CSpeedTreeRT_GetLodLevel();
+    if (fLodLevel == b4225_kCompareConst)
+        fLodLevel = ((GetLodLevel_Class*)this)->CSpeedTreeRT_GetLodLevel();
 
-    int count = ((FUN_00b086f0_class*)this)->CSpeedTreeRT_GetNumBranchLodLevels();
+    int count = ((GetNumBranchLodLevels_Class*)this)->CSpeedTreeRT_GetNumBranchLodLevels();
     index = (short)((1.0 - fLodLevel) * count);
     if (index == count)
         --index;
     return index;
 }
 
-struct FUN_00b085a0_local_shell
+struct CSpeedTreeRT_local_shell
 {
     float CSpeedTreeRT_GetLodLevel();
     unsigned short GetId();
     short CSpeedTreeRT_GetDiscreteFrondLodLevel(float fLodLevel);
 };
 
-extern double _DAT_0101a6b0;
-unsigned short __cdecl FUN_00ec62c0();
+extern double b4225_kCompareConst;
+unsigned short __cdecl Stamp_00ec62c0();
 
 // Converts a float LOD level to a clamped integer LOD index using the object's LOD count and a fallback value.
 // @fnv 0x00b085a0
-// src: COMMUNITY 0x00b085a0
+// src: XBOX_DEBUG_PDB 0x00b085a0
 // pdb: CSpeedTreeRT::GetDiscreteFrondLodLevel | SpeedTreeRT.obj | debug, upstream name already matches, high
 // pdb params: fLodLevel
 // pdb locals: sLevel, nNumLodLevels
-short FUN_00b085a0_local_shell::CSpeedTreeRT_GetDiscreteFrondLodLevel(float fLodLevel)
+short CSpeedTreeRT_local_shell::CSpeedTreeRT_GetDiscreteFrondLodLevel(float fLodLevel)
 {
     short sLevel = 0;
 
-    if (fLodLevel == _DAT_0101a6b0)
+    if (fLodLevel == b4225_kCompareConst)
     {
         fLodLevel = CSpeedTreeRT_GetLodLevel();
     }
@@ -1885,20 +1895,20 @@ short FUN_00b085a0_local_shell::CSpeedTreeRT_GetDiscreteFrondLodLevel(float fLod
     return sLevel;
 }
 
-struct FUN_00ac2f70_shell
+struct ClearAllElements_Class
 {
     void ClearAllElements();
 };
-struct FUN_00b08750_class
+struct FreeBranchColors_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
-    void UpdateState_00b08750();
+    void FreeBranchColors();
 };
 // @fnv 0x00b08750
-// src: GUESS 0x00b08750 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00b08750
 // pdb: CSpeedTreeRT::FreeBranchColors | SpeedTreeRT.obj | debug, call graph, medium
-void FUN_00b08750_class::UpdateState_00b08750()
+void FreeBranchColors_Class::FreeBranchColors()
 {
     unsigned int ctx00;
     unsigned int ctx04;
@@ -1930,46 +1940,47 @@ void FUN_00b08750_class::UpdateState_00b08750()
     unsigned int ctx6c;
     unsigned int ctx70;
     {
-        FUN_00ac2f70_shell* p;
+        ClearAllElements_Class* p;
         if (m_iWordAt04)
         {
-            p = (FUN_00ac2f70_shell*)m_iWordAt04;
-            ((FUN_00ac2f70_shell*)((char*)p + 0x70))->ClearAllElements();
+            p = (ClearAllElements_Class*)m_iWordAt04;
+            ((ClearAllElements_Class*)((char*)p + 0x70))->ClearAllElements();
         }
     }
 }
 
-extern unsigned int DAT_010173f0;
-extern int DAT_010a307c;
+extern unsigned int npos_010173f0_2;
+extern int runtime_error_std_vtable;
 
-struct FUN_00ec78e0
+struct ConstructExceptionBase_Class_00ec78e0
 {
     void* vtbl;
     int unk04;
     int unk08;
 
-    FUN_00ec78e0();
+    ConstructExceptionBase_Class_00ec78e0();
 };
 
-struct FUN_00b096a0_Str
+struct ConstructRuntimeError_Str
 {
-    void fopen_0044a730(bool, unsigned int);
-    void AssignSubstring(const FUN_00b096a0_Str&, unsigned int, unsigned int);
+    void _Tidy_0044a730(bool, unsigned int);
+    void AssignSubstring(const ConstructRuntimeError_Str&, unsigned int, unsigned int);
 
-    ~FUN_00b096a0_Str();
+    ~ConstructRuntimeError_Str();
 };
 
-struct FUN_00b096a0 : FUN_00ec78e0
+struct ConstructRuntimeError_Class : ConstructExceptionBase_Class_00ec78e0
 {
-    FUN_00b096a0_Str m_str;
+    ConstructRuntimeError_Str m_str;
 
-    FUN_00b096a0(const FUN_00b096a0_Str& pName);
+    ConstructRuntimeError_Class(const ConstructRuntimeError_Str& pName);
 };
 
 // @fnv 0x00b096a0
+// src: GUESS 0x00b096a0 (confidence: high)
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string<char,std::char_traits<char>,std::allocator<char> > | TESObject.obj | retail, object-file run extension, low
 // pdb params: _Right, _Roff, _Count, _Al
-FUN_00b096a0::FUN_00b096a0(const FUN_00b096a0_Str& pName)
+ConstructRuntimeError_Class::ConstructRuntimeError_Class(const ConstructRuntimeError_Str& pName)
 {
     int v00;
     int v01;
@@ -1998,17 +2009,17 @@ FUN_00b096a0::FUN_00b096a0(const FUN_00b096a0_Str& pName)
     int v24;
     int v25;
 
-    *(void**)this = (void*)&DAT_010a307c;
+    *(void**)this = (void*)&runtime_error_std_vtable;
 
     {
-        FUN_00b096a0_Str& s = m_str;
-        s.fopen_0044a730(false, 0);
-        s.AssignSubstring(pName, 0, DAT_010173f0);
+        ConstructRuntimeError_Str& s = m_str;
+        s._Tidy_0044a730(false, 0);
+        s.AssignSubstring(pName, 0, npos_010173f0_2);
     }
 }
 
-namespace fnv_00b09730 {
-struct FUN_00b09730_Local
+namespace fnv_DeleteRuntimeError {
+struct DeleteRuntimeError_Local
 {
     int unk00;
     int unk04;
@@ -2017,36 +2028,37 @@ struct FUN_00b09730_Local
     int unk10;
 };
 
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 
-struct FUN_00b09730_Class : FUN_0044d6f0_This
+struct DeleteRuntimeError_Class : InitVtblAndCall_Class
 {
     std::basic_string<char, std::char_traits<char>, std::allocator<char> > m_iThirdValue;
 
-    void* __thiscall FUN_00b09730(unsigned int flags);
+    void* __thiscall DeleteRuntimeError(unsigned int flags);
 };
 
 // @fnv 0x00b09730
-void* __thiscall FUN_00b09730_Class::FUN_00b09730(unsigned int flags)
+// src: GUESS 0x00b09730 (confidence: high)
+void* __thiscall DeleteRuntimeError_Class::DeleteRuntimeError(unsigned int flags)
 {
-    FUN_00b09730_Local local;
+    DeleteRuntimeError_Local local;
 
-    *(void**)this = &DAT_010a307c;
+    *(void**)this = &runtime_error_std_vtable;
     m_iThirdValue._Tidy(true, 0);
-    FUN_0044d6f0_This::FUN_00ec79a1();
+    InitVtblAndCall_Class::DestroyExceptionBase();
 
     if ((flags & 1) != 0)
     {
-        DAT_011f6238.Deallocate(this);
+        g_memoryManager_011f6238_2.Deallocate(this);
     }
 
     return this;
 }
-}  // namespace fnv_00b09730
+}  // namespace fnv_DeleteRuntimeError
 
 // Returns an approximate distance to other, estimating the square root of the squared component differences with an integer bit trick.
 // @fnv 0x00b04d40
-// src: COMMUNITY 0x00b04d40
+// src: XBOX_DEBUG_PDB 0x00b04d40
 // pdb: CVec3::Distance | SpeedTreeRT.obj | debug, upstream name already matches, high
 // pdb params: cVec
 float V3cdd0::CVec3_Distance(const V3cdd0* cVec)

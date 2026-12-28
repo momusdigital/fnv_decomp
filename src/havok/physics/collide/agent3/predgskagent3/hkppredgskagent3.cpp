@@ -2,11 +2,11 @@
 // src/havok/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern "C" void __cdecl FUN_00d41860(int a, int b, int c, int d);
+extern "C" void __cdecl CleanupGskAgent(int a, int b, int c, int d);
 // @fnv 0x00d418b0
 void __cdecl ForwardToTarget(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int unused)
 {
-    FUN_00d41860(aiArg1, aiArg2, aiArg3, aiArg4);
+    CleanupGskAgent(aiArg1, aiArg2, aiArg3, aiArg4);
 }
 
 struct InputObject
@@ -125,7 +125,7 @@ void __cdecl hkPredGskCylinderAgent3_registerAgent3(void* dispatcher)
     tab.p0 = ConvertPairFlags;
     tab.p7 = hkPredGskCylinderAgent3_process;
     tab.p6 = hkPredGskAgent3_sepNormal;
-    tab.p2 = FUN_00d41860;
+    tab.p2 = CleanupGskAgent;
     tab.p3 = RemoveEntryById;
     tab.p4 = InsertSlotId;
     tab.p5 = FindEntryByKey;
@@ -145,35 +145,35 @@ void __cdecl hkPredGskCylinderAgent3_registerAgent3(void* dispatcher)
     ((CScript*)dispatcher)->hkpCollisionDispatcher_registerAgent3(&tab, 0x12, 2);
 }
 
-struct S_00d417b0_Entry
+struct RemoveEntryById_Entry
 {
     short unk00;
     short m_iOwnerObjectOffset;
     int unk04;
 };
 
-struct S_00d417b0_Sub
+struct RemoveEntryById_Sub
 {
     short unk00;
     unsigned char m_uiItemCount;
     char unk03;
-    S_00d417b0_Entry m_entries[1];
+    RemoveEntryById_Entry m_entries[1];
 };
 
-struct S_00d417b0_Obj
+struct RemoveEntryById_Class
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00d417b0_Sub m_sub;
+    RemoveEntryById_Sub m_sub;
 };
 
-void __cdecl _hkGskManifold_removePoint(S_00d417b0_Sub* sub, int index);
+void __cdecl _hkGskManifold_removePoint(RemoveEntryById_Sub* sub, int index);
 
 // @fnv 0x00d417b0
-void __cdecl RemoveEntryById(int aiUnused, S_00d417b0_Obj* obj, short sId)
+void __cdecl RemoveEntryById(int aiUnused, RemoveEntryById_Class* obj, short sId)
 {
-    S_00d417b0_Sub* sub = &obj->m_sub;
+    RemoveEntryById_Sub* sub = &obj->m_sub;
     for (int i = 0; i < sub->m_uiItemCount; i++)
     {
         if (sub->m_entries[i].m_iOwnerObjectOffset == sId)
@@ -219,7 +219,7 @@ void __cdecl InsertSlotId(int aiUnused, Table* table, unsigned short ausId)
     }
 }
 
-struct FUN_00d41830_entry
+struct FindEntryByKey_entry
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -227,7 +227,7 @@ struct FUN_00d41830_entry
     unsigned int unk04;
 };
 
-struct FUN_00d41830_table
+struct FindEntryByKey_table
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -235,18 +235,18 @@ struct FUN_00d41830_table
     unsigned short unk0C;
     unsigned char count;
     unsigned char unk0F;
-    FUN_00d41830_entry entries[8];
+    FindEntryByKey_entry entries[8];
 };
 
 // Scans the table's entries for one whose key02 matches key, clears its unk00 and unk01 bytes, and returns the matching index (or count if none).
 // @fnv 0x00d41830
-int __cdecl FindEntryByKey(int unused, FUN_00d41830_table* table, unsigned short key)
+int __cdecl FindEntryByKey(int unused, FindEntryByKey_table* table, unsigned short key)
 {
     int i = 0;
     int iCount = table->count;
     if (iCount > 0)
     {
-        FUN_00d41830_entry* pEntry = &table->entries[0];
+        FindEntryByKey_entry* pEntry = &table->entries[0];
         do
         {
             if (pEntry->key02 == key)
@@ -263,7 +263,7 @@ found:
     return i;
 }
 
-// FUN_00d41860 (0x00d41860, 67 bytes)
+// CleanupGskAgent (0x00d41860, 67 bytes)
 //
 // The original routine
 //   * hands the record block at b+0x0C to ReleaseAllEntries,
@@ -273,17 +273,17 @@ found:
 //   * returns b + that size,
 //   * and finally clears the byte at a+2.
 //
-// The unit file of the pack declares FUN_00d41860 as returning void; with a
+// The unit file of the pack declares CleanupGskAgent as returning void; with a
 // void return the whole size computation is dead code and MSVC 2008 deletes
 // it, so the value is handed back to the caller from a symbol whose name
-// still contains the required tag "FUN_00d41860".
+// still contains the required tag "CleanupGskAgent".
 
 extern "C" void __cdecl hkGskManifold_cleanup(void* manifold, int mgr, int constraintOwner);
 
 // Calls ReleaseAllEntries on the record at b+0x0C, computes an aligned size from three bytes, clears byte 2 of a, and returns b plus that size.
 // @fnv 0x00d41860
-// src: GUESS 0x00d41860 (confidence: low)
-extern "C" int __cdecl Object_ProcessAndReturnValue_00d41860(int apOut, int apRecord, int aObj, int aData)
+// src: GUESS 0x00d41860 (confidence: medium)
+extern "C" int __cdecl CleanupGskAgent_00d41860(int apOut, int apRecord, int aObj, int aData)
 {
     unsigned char* rec = (unsigned char*)apRecord + 0x0C;
 
@@ -306,7 +306,7 @@ typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD);
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
-// Exe 0x00d41a30 FUN_00d41a30: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d41a30 process: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -317,9 +317,9 @@ extern "C" void _mm_store_ps(float*, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
-extern volatile DWORD DAT_0126835c;
-extern char DAT_010cf220[];
-extern char DAT_010c41f8[];
+extern volatile DWORD g_pMonitorStream_0126835c;
+extern char str_TtPredGskf3[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 struct ProfileEvent
 {
     const char* name;
@@ -454,7 +454,7 @@ void __cdecl hk4dGskCollideCalcToi(Request*, float, float, float, ResultData*, A
 void __cdecl ProcessCollision(Request*, unsigned char*, ResultData*, ResultData*, Cache*, AlignedVec*, Output*);
 void __cdecl hkGskManifold_verifyAndGetPoints(Cache*, AlignedVec*, int, Output*, void*);
 // @fnv 0x00d41a30
-// src: COMMUNITY 0x00d41a30
+// src: XBOX_RETAIL_PDB 0x00d41a30
 // pdb: hkPredGskAgent3::process | hkpPredGskAgent3.obj | retail, upstream name already matches, high
 // pdb params: input, entry, agentData, separatingNormal, output
 // pdb locals: assertBuf, ostr, work
@@ -463,11 +463,11 @@ void* __cdecl hkPredGskAgent3_process(Request* input, unsigned char* entry, Resu
 {
     volatile unsigned uiTimestamp;
     {
-        ProfileBuffer* p = (ProfileBuffer*)TlsGetValue(DAT_0126835c);
+        ProfileBuffer* p = (ProfileBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
         ProfileEvent* event = p->current;
         if (event < p->end)
         {
-            event->name = DAT_010cf220;
+            event->name = str_TtPredGskf3;
             _ReadWriteBarrier();
             uiTimestamp = (unsigned)__rdtsc();
             _ReadWriteBarrier();
@@ -575,11 +575,11 @@ complete:
     unsigned size = (cache->countB + contacts * 4 + cache->countA) * 2 + 31;
     void* next = (char*)agentData + (size & ~15);
     {
-        ProfileBuffer* p = (ProfileBuffer*)TlsGetValue(DAT_0126835c);
+        ProfileBuffer* p = (ProfileBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
         ProfileEvent* event = p->current;
         if (event < p->end)
         {
-            event->name = DAT_010c41f8;
+            event->name = g_CFFCF0TimerEnd_010c41f8;
             _ReadWriteBarrier();
             uiTimestamp = (unsigned)__rdtsc();
             _ReadWriteBarrier();

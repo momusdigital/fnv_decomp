@@ -52,7 +52,7 @@ template <typename T, typename A> __forceinline hkArray<T, A>::~hkArray()
     this->_clearAndDeallocate(hkMemoryRouter::getInstance().heap());
 }
 
-struct FUN_00e463b0_cls
+struct hkpFirstPersonGun_getName_Class
 {
     int unk00;
     int unk04;
@@ -64,12 +64,12 @@ struct FUN_00e463b0_cls
 
 // @fnv 0x00e463b0
 // src: HAVOK_SRC 0x00e463b0
-unsigned int FUN_00e463b0_cls::hkpFirstPersonGun_getName()
+unsigned int hkpFirstPersonGun_getName_Class::hkpFirstPersonGun_getName()
 {
     return m_0C & 0xfffffffeu;
 }
 
-struct FUN_00e463c0_cls
+struct hkpFirstPersonGun_quitGun_Class
 {
     virtual void v00();
     virtual void v04();
@@ -85,120 +85,124 @@ struct FUN_00e463c0_cls
 
 // @fnv 0x00e463c0
 // src: HAVOK_SRC 0x00e463c0
-void FUN_00e463c0_cls::hkpFirstPersonGun_quitGun(int a)
+void hkpFirstPersonGun_quitGun_Class::hkpFirstPersonGun_quitGun(int a)
 {
     this->Tail(a);
 }
 
-struct FUN_00cb0b80
+struct hkStringPtr_View
 {
     char* m_kStringBuffer;
-    FUN_00cb0b80(const char* string) throw();
+    hkStringPtr_View(const char* string) throw();
 };
-class FUN_00e46660 : public hkReferencedObject
+class hkpFirstPersonGun_View : public hkReferencedObject
 {
   public:
     volatile unsigned char m_type;
     char unk09, unk0A, unk0B;
-    FUN_00cb0b80 m_name;
+    hkStringPtr_View m_name;
     unsigned char m_uiKeyboardKey;
     char unk11, unk12, unk13;
     hkArray<void*> m_kListeners;
-    FUN_00e46660();
-    virtual ~FUN_00e46660();
+    hkpFirstPersonGun_View();
+    virtual ~hkpFirstPersonGun_View();
 };
 // @fnv 0x00e46660
+// src: XBOX_RETAIL_PDB 0x00e46660
 // pdb: hkpFirstPersonGun::hkpFirstPersonGun | hkpFirstPersonGun.obj | retail, call graph (shared callers), high
-FUN_00e46660::FUN_00e46660() : m_type(0), m_name(""), m_uiKeyboardKey(0x71)
+hkpFirstPersonGun_View::hkpFirstPersonGun_View() : m_type(0), m_name(""), m_uiKeyboardKey(0x71)
 {}
 
-namespace fnv_00e466a0 {
-struct FUN_00cb0a70
+namespace fnv_hkpFirstPersonGun {
+struct ReturnSelf_Class
 {
     char* m_kStringBuffer;
-    FUN_00cb0a70(FinishingFlag flag) throw();
+    ReturnSelf_Class(FinishingFlag flag) throw();
 };
 
-class FUN_00e466a0 : public hkReferencedObject
+class hkpFirstPersonGun_Class : public hkReferencedObject
 {
   public:
     unsigned char m_type;
     char unk09;
     char unk0A;
     char unk0B;
-    FUN_00cb0a70 m_name;
+    ReturnSelf_Class m_name;
     unsigned char m_uiKeyboardKey;
     char unk11;
     char unk12;
     char unk13;
     hkArray<void*> m_kListeners;
 
-    FUN_00e466a0(FinishingFlag flag);
-    virtual ~FUN_00e466a0();
+    hkpFirstPersonGun_Class(FinishingFlag flag);
+    virtual ~hkpFirstPersonGun_Class();
 };
 
 // @fnv 0x00e466a0
+// src: XBOX_RETAIL_PDB 0x00e466a0
 // pdb: hkpFirstPersonGun::hkpFirstPersonGun | hkpFirstPersonGun.obj | retail, object-file gap fill, high
-FUN_00e466a0::FUN_00e466a0(FinishingFlag flag) : hkReferencedObject(flag), m_name(flag)
+hkpFirstPersonGun_Class::hkpFirstPersonGun_Class(FinishingFlag flag) : hkReferencedObject(flag), m_name(flag)
 {
     if (flag.m_bFinishing)
         m_type = 0;
 }
-}  // namespace fnv_00e466a0
+}  // namespace fnv_hkpFirstPersonGun
 
-namespace fnv_00e466e0 {
-class FUN_00cb0c00_class
+namespace fnv_hkpFirstPersonGun_00e466e0 {
+class release_Class
 {
   public:
     const char* m_pcText;
 
-    void Object_UpdateFields_00cb0c00() throw();
-    ~FUN_00cb0c00_class()
+    void release_00cb0c00() throw();
+    ~release_Class()
     {
-        Object_UpdateFields_00cb0c00();
+        release_00cb0c00();
     }
 };
 
-class FUN_00e466e0_class : public hkReferencedObject
+class hkpFirstPersonGun_Class_00e466e0_2 : public hkReferencedObject
 {
   public:
     int m_08;
-    FUN_00cb0c00_class m_name;
+    release_Class m_name;
     int m_10;
     hkArray<hkReferencedObject*> m_children;
 
-    virtual ~FUN_00e466e0_class() throw();
+    virtual ~hkpFirstPersonGun_Class_00e466e0_2() throw();
 };
 
 // Destructor releases every child in m_children by calling removeReference on each element.
 // @fnv 0x00e466e0
+// src: XBOX_RETAIL_PDB 0x00e466e0
 // pdb: hkpFirstPersonGun::~hkpFirstPersonGun | hkpFirstPersonGun.obj | retail, call graph (shared callers), high
-FUN_00e466e0_class::~FUN_00e466e0_class() throw()
+hkpFirstPersonGun_Class_00e466e0_2::~hkpFirstPersonGun_Class_00e466e0_2() throw()
 {
     for (int i = 0; i < m_children.m_iElementCount; i++)
         m_children.m_data[i]->removeReference();
 }
-}  // namespace fnv_00e466e0
+}  // namespace fnv_hkpFirstPersonGun_00e466e0
 
-struct FUN_00e466e0_Obj
+struct hkpFirstPersonGun_Class_00e466e0
 {
-    void FUN_00e466e0();
+    void hkpFirstPersonGun_Destruct();
 };
 
-class FUN_00e46750_Obj;
+class ScalarDeletingDestructor_Class;
 
-class FUN_00e46750_Obj : public hkpFirstPersonGun
+class ScalarDeletingDestructor_Class : public hkpFirstPersonGun
 {
   public:
-    void FUN_00e466e0();
-    int FUN_00e46750(unsigned char flag);
+    void hkpFirstPersonGun_Destruct();
+    int ScalarDeletingDestructor(unsigned char flag);
 };
 
 // @fnv 0x00e46750
+// src: EXE 0x00e46750
 // pdb: hkpFirstPersonGun::`scalar deleting destructor' | hkpFirstPersonGun.obj | retail, vtable slot, high
-int FUN_00e46750_Obj::FUN_00e46750(unsigned char flag)
+int ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned char flag)
 {
-    FUN_00e466e0();
+    hkpFirstPersonGun_Destruct();
 
     if (flag & 1)
     {
@@ -210,43 +214,43 @@ int FUN_00e46750_Obj::FUN_00e46750(unsigned char flag)
 }
 
 
-namespace fnv_00e464e0 {
+namespace fnv_hkpWorldq_CastSphereAndStoreHit {
 using ::__m128;
 using ::LocalM128;
-// Exe 0x00e464e0 FUN_00e464e0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e464e0 hkpWorldq_CastSphereAndStoreHit: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 
 extern "C" LocalM128 _mm_setzero_ps(void);
 extern "C" LocalM128 _mm_unpackhi_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
 
-}  // namespace fnv_00e464e0
+}  // namespace fnv_hkpWorldq_CastSphereAndStoreHit
 
 // Use the original intrinsic view so SIMD stores retain their original aliasing.
 __forceinline void hkVector4q::operator=(const hkVector4q& v)
 {
-    typedef fnv_00e464e0::LocalM128 Quad;
+    typedef fnv_hkpWorldq_CastSphereAndStoreHit::LocalM128 Quad;
     *reinterpret_cast<Quad*>(this) = *reinterpret_cast<const Quad*>(&v);
 }
 
 __forceinline void hkVector4q::setZero4()
 {
-    typedef fnv_00e464e0::LocalM128 Quad;
-    *reinterpret_cast<Quad*>(this) = fnv_00e464e0::_mm_setzero_ps();
+    typedef fnv_hkpWorldq_CastSphereAndStoreHit::LocalM128 Quad;
+    *reinterpret_cast<Quad*>(this) = fnv_hkpWorldq_CastSphereAndStoreHit::_mm_setzero_ps();
 }
 
 __forceinline void hkVector4q::setXYZ(const hkVector4q& v)
 {
-    typedef fnv_00e464e0::LocalM128 Quad;
+    typedef fnv_hkpWorldq_CastSphereAndStoreHit::LocalM128 Quad;
     Quad& dest = *reinterpret_cast<Quad*>(this);
     const Quad& src = *reinterpret_cast<const Quad*>(&v);
-    dest = fnv_00e464e0::_mm_shuffle_ps(src, fnv_00e464e0::_mm_unpackhi_ps(src, dest), 0xc4);
+    dest = fnv_hkpWorldq_CastSphereAndStoreHit::_mm_shuffle_ps(src, fnv_hkpWorldq_CastSphereAndStoreHit::_mm_unpackhi_ps(src, dest), 0xc4);
 }
 
-namespace fnv_00e464e0 {
-extern hkVector4q DAT_01267e30;
-extern float DAT_0104da48;
-extern float DAT_0104da4c;
+namespace fnv_hkpWorldq_CastSphereAndStoreHit {
+extern hkVector4q g_vZero_01267e30;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern float LC_EPS;
 
 struct hkTransformq
 {
@@ -287,7 +291,7 @@ struct hkpSphereShapeq
     static void operator delete(void* p, unsigned int nbytes);
 
     hkpSphereShapeq(float radius) throw();
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct hkpCollidableq
@@ -375,13 +379,13 @@ struct hkpClosestCdPointCollectorq
 
     hkpClosestCdPointCollectorq()
     {
-        m_ppVirtualMethodTable = &DAT_010c476c;
+        m_ppVirtualMethodTable = &hkpClosestCdPointCollector_vtable;
         reset();
     }
     void reset()
     {
-        m_kPoint.setDistance(DAT_0104da48);
-        m_fEarlyOutDistance = DAT_0104da48;
+        m_kPoint.setDistance(g_D2E9B0MaxDistance_0104da48);
+        m_fEarlyOutDistance = g_D2E9B0MaxDistance_0104da48;
         m_pRootCollidableA = 0;
     }
     bool DidHit() const
@@ -389,7 +393,7 @@ struct hkpClosestCdPointCollectorq
         return m_pRootCollidableA != 0;
     }
 
-    static int DAT_010c476c;
+    static int hkpClosestCdPointCollector_vtable;
 };
 
 struct hkpWorldq
@@ -428,12 +432,12 @@ hkResult hkpWorldq_CastSphereAndStoreHit(hkpWorldq* world, const hkVector4q& fro
 
     hkpLinearCastInputq input;
     input.m_vTo = to;
-    input.m_fMaxExtraPenetration = DAT_0104da4c;
-    input.m_fMaxExtraPenetrationAgainstFixed = DAT_0104da4c;
+    input.m_fMaxExtraPenetration = LC_EPS;
+    input.m_fMaxExtraPenetrationAgainstFixed = LC_EPS;
 
     world->hkpWorld_linearCast(&collidable, input, collector, 0);
 
-    sphere->FUN_00c905b0();
+    sphere->hkReferencedObject_removeReference();
 
     if (collector.DidHit())
     {
@@ -447,8 +451,8 @@ hkResult hkpWorldq_CastSphereAndStoreHit(hkpWorldq* world, const hkVector4q& fro
 
     result->m_pRigidBody = 0;
     result->m_vContactPosition = to;
-    result->m_vHitNormal.setXYZ(DAT_01267e30);
+    result->m_vHitNormal.setXYZ(g_vZero_01267e30);
     result->m_uiCollisionShapeKey = 0xffffffff;
     return HK_FAILURE;
 }
-}  // namespace fnv_00e464e0
+}  // namespace fnv_hkpWorldq_CastSphereAndStoreHit

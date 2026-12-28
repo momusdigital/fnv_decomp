@@ -13,26 +13,27 @@
 // src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern char const* const g_0126f9f8_arg1;
+extern char const* const NiDX9PersistentSrcTextureRendererData_ms_RTTI_base;
 
 // @fnv 0x00e91780
 // src: COMMUNITY 0x00e91780
 char const* const* __cdecl NiPersistentSrcTextureRendererData_GetRTTI()
 {
-    return &g_0126f9f8_arg1;
+    return &NiDX9PersistentSrcTextureRendererData_ms_RTTI_base;
 }
 
 
-extern char const* const DAT_0109f0a0;
+extern char const* const str_NiPersistentSrcTextureRendererData;
 NiObject* __cdecl NiPersistentSrcTextureRendererData_CreateObject();
 
 // @fnv 0x00a98460
+// src: XBOX_DEBUG_PDB 0x00a98460
 // pdb: NiPersistentSrcTextureRendererData::LinkObject | NiPersistentSrcTextureRendererData.obj | debug, object-file gap fill, medium
 // pdb params: kStream
 void __cdecl RegisterNiStreamFactory()
 {
-    NiStream::UnregisterObjectLoader((char const*)&DAT_0109f0a0);
-    NiStream::RegisterObjectLoader((char const*)&DAT_0109f0a0, NiPersistentSrcTextureRendererData_CreateObject);
+    NiStream::UnregisterObjectLoader((char const*)&str_NiPersistentSrcTextureRendererData);
+    NiStream::RegisterObjectLoader((char const*)&str_NiPersistentSrcTextureRendererData, NiPersistentSrcTextureRendererData_CreateObject);
 }
 
 extern "C" void __cdecl _NiFreeAlias(void*);
@@ -76,8 +77,8 @@ void NiPersistentSrcTextureRendererData::LinkPalette(NiStream& kStream)
 
 // Registers the object's streamables with kStream, then registers m_spPalette's streamables if it is set; returns false on failure.
 // @fnv 0x00a98170
-// src: XBOX_PDB 0x00a98170
-bool NiPersistentSrcTextureRendererData::RegisterStreamables_00a98170(NiStream& kStream)
+// src: EXE 0x00a98170
+bool NiPersistentSrcTextureRendererData::NiObject_ScalarDeletingDestructor(NiStream& kStream)
 {
     if (!NiObject::RegisterStreamables(kStream))
         return false;
@@ -88,22 +89,23 @@ bool NiPersistentSrcTextureRendererData::RegisterStreamables_00a98170(NiStream& 
 }
 
 
-void __cdecl UpdateFields_00a98240();
+void __cdecl NiPersistentSrcTextureRendererData_Destruct();
 void __cdecl _delete(void*, unsigned int);
 
-// Calls FUN_00a98240, then deletes this with size 0x94 when f has bit 0 set, and returns this.
+// Calls NiPersistentSrcTextureRendererData::~NiPersistentSrcTextureRendererData, then deletes this with size 0x94 when f has bit 0 set, and returns this.
 // @fnv 0x00a98480
+// src: XBOX_DEBUG_PDB 0x00a98480
 // pdb: NiPersistentSrcTextureRendererData::RegisterStreamables | NiPersistentSrcTextureRendererData.obj | debug, object-file gap fill, medium
 // pdb params: kStream
 void* __fastcall DestroyIfFlagged(NiPersistentSrcTextureRendererData* self, void*, unsigned int auiFlags)
 {
-    UpdateFields_00a98240();
+    NiPersistentSrcTextureRendererData_Destruct();
     if (auiFlags & 1)
         _delete(self, 0x94);
     return self;
 }
 
-extern bool DAT_011f5f00;
+extern bool g_bToolModeStreamingEnabled;
 struct NiBinaryStream_s
 {
     void* m_vtbl;
@@ -147,6 +149,7 @@ template <class T> inline void NiStreamSaveBinary_s(NiStream& kStream, const T* 
 
 // Writes the renderer data to the stream: pixel format, palette link ID, mipmap levels, per-level dimensions and offsets, faces, and pixel data.
 // @fnv 0x00a984b0
+// src: XBOX_RETAIL_PDB 0x00a984b0
 // pdb: NiPersistentSrcTextureRendererData::SaveBinary | NiPersistentSrcTextureRendererData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bToolModeStreamingValid, i
@@ -155,7 +158,7 @@ void NiPersistentSrcTextureRendererData::SaveBinary(NiStream& kStream)
     // The original calls the empty base hook at 0x00a89af0.
     NiObject::LinkObject(kStream);
 
-    bool bToolModeStreamingValid = DAT_011f5f00 && m_uiPristineMaxOffsetInBytes && m_uiPristinePadOffsetInBytes && m_pucPristinePixels;
+    bool bToolModeStreamingValid = g_bToolModeStreamingEnabled && m_uiPristineMaxOffsetInBytes && m_uiPristinePadOffsetInBytes && m_pucPristinePixels;
 
     m_kPixelFormat.SaveBinary(&kStream);
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_spPalette));
@@ -212,11 +215,11 @@ inline NiObject* PaletteObject(NiPalette* const& palette)
 }
 
 // @fnv 0x00a982f0
-// src: XBOX_PDB 0x00a982f0
+// src: XBOX_RETAIL_PDB 0x00a982f0
 // pdb: NiPersistentSrcTextureRendererData::IsEqual | NiPersistentSrcTextureRendererData.obj | retail, object-file run extension, low
 // pdb params: pkObject
 // pdb locals: pkPersistentSrcTextureRendererData, i
-bool NiPersistentSrcTextureRendererData::IsEqual_00a982f0(NiObject* pkObject)
+bool NiPersistentSrcTextureRendererData::NiObject_IsEqual(NiObject* pkObject)
 {
     if (!IsKindOf_s(&ms_kRTTI, pkObject))
         return false;
@@ -269,14 +272,14 @@ struct ViewerArray
     unsigned short size;
     unsigned short used;
     unsigned short grow;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char* const*);
-    void FUN_0096a610(char* const*);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int);
+    void SetAt_0096ae90(unsigned int, char* const*);
+    void AddFirstEmpty(char* const*);
     void SetAtGrow(unsigned int index, char* const& value)
     {
         if (index >= capacity)
-            FUN_0096ad30(index + grow);
-        FUN_0096ae90(index, &value);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(index + grow);
+        SetAt_0096ae90(index, &value);
     }
     unsigned int Add(char* const& value)
     {
@@ -289,7 +292,7 @@ struct ViewerArray
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 char* __cdecl NiGetViewerString_00a7d510(const char*, unsigned int);
 char* __cdecl NiGetViewerString_00a7d5e0(const char*, const char*);
-extern const char* DAT_011f5f04;
+extern const char* ms_kRTTI_011f5f04;
 
 inline unsigned int NiPersistentSrcTextureRendererData::GetWidth(unsigned int level) const
 {
@@ -318,12 +321,13 @@ inline unsigned int NiPersistentSrcTextureRendererData::GetFaceSizeInBytes() con
 
 // Appends the texture's width, height, mipmap levels, faces, sizes and a target-platform string to the given string array.
 // @fnv 0x00a98740
+// src: XBOX_RETAIL_PDB 0x00a98740
 // pdb: NiPersistentSrcTextureRendererData::GetViewerStrings | NiPersistentSrcTextureRendererData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiPersistentSrcTextureRendererData::AppendToStrings(ViewerArray* pkStrings)
 {
     NiObject::AddViewerStrings((NiViewerStringsArray*)pkStrings);
-    char* value = NiViewerStrings_NiGetViewerString_Title(DAT_011f5f04);
+    char* value = NiViewerStrings_NiGetViewerString_Title(ms_kRTTI_011f5f04);
     pkStrings->Add(value);
     value = NiGetViewerString_00a7d510("Width", GetWidth());
     pkStrings->Add(value);
@@ -341,22 +345,22 @@ void NiPersistentSrcTextureRendererData::AppendToStrings(ViewerArray* pkStrings)
     {
     case 0: {
         value = NiGetViewerString_00a7d5e0("TargetPlatform", "NI_ANY - Generic (default)");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     }
     case 3: {
         value = NiGetViewerString_00a7d5e0("TargetPlatform", "NI_DX9");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     }
     case 1: {
         value = NiGetViewerString_00a7d5e0("TargetPlatform", "NI_XENON");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     }
     case 2: {
         value = NiGetViewerString_00a7d5e0("TargetPlatform", "NI_PS3");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     }
     default:
@@ -548,10 +552,11 @@ template <class T> inline void Load(LoadStream& stream, T& value)
 }
 
 
-extern bool DAT_011f5f00;
+extern bool g_bToolModeStreamingEnabled;
 void* __cdecl NiMalloc(unsigned int);
 void* __cdecl memcpy(void*, const void*, unsigned int);
 // @fnv 0x00e917e0
+// src: XBOX_DEBUG_PDB 0x00e917e0
 // pdb: NiPersistentSrcTextureRendererData::LoadBinary | NiPersistentSrcTextureRendererData.obj | debug, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: auiOffsetInBytes, auiHeight, auiWidth, uiDestSize, i, uiTotalPixelMemory
@@ -590,7 +595,7 @@ void NiPersistentSrcTextureRendererData::LoadBinary(NiStream& kStream)
     memcpy(m_puiHeight, heights, bytesPerLevel);
     memcpy(m_puiOffsetInBytes, mipOffsets, (m_uiMipmapLevels + 1) * 4);
     stream.input->ReadBytes(m_pucPixels, m_puiOffsetInBytes[m_uiMipmapLevels] * m_uiFaces);
-    if (DAT_011f5f00)
+    if (g_bToolModeStreamingEnabled)
     {
         m_uiPristineMaxOffsetInBytes = m_puiOffsetInBytes[m_uiMipmapLevels];
         m_uiPristinePadOffsetInBytes = m_uiPadOffsetInBytes;
@@ -600,7 +605,7 @@ void NiPersistentSrcTextureRendererData::LoadBinary(NiStream& kStream)
     }
 }
 
-namespace fnv_00e75a70 {
+namespace fnv_DestroyPersistentSrcRendererData {
 extern "C" long __declspec(dllimport) __stdcall InterlockedDecrement(volatile long*) throw();
 extern "C" void __cdecl _NiFreeAlias(void*) throw();
 inline void NiFree(void* p) throw()
@@ -608,7 +613,7 @@ inline void NiFree(void* p) throw()
     _NiFreeAlias(p);
 }
 
-extern "C" void __cdecl FUN_00aa1460(void*, unsigned int) throw();
+extern "C" void __cdecl _delete_00aa1460(void*, unsigned int) throw();
 extern "C" void __cdecl RunRegistryHandlers() throw();
 extern "C" int __cdecl NiD3DShaderInterface_ShutdownShaderSystem() throw();
 extern "C" void __cdecl NiDX9AdditionalDepthStencilBufferData_ShutdownAll() throw();
@@ -616,11 +621,11 @@ extern "C" void __cdecl ReleaseShaderNodes(void*) throw();
 extern "C" void __cdecl NiStream_UnregisterLoader(const char*) throw();
 void __cdecl RegisterNiStreamFactory() throw();
 
-extern int DAT_011bf558;
-extern int DAT_0126f0ec;
-extern void* DAT_0126f108[256];
+extern int g_uiTextureStageSlotCount;
+extern int g_pkTextureNodeFreeList;
+extern void* g_apkPacketSlotObjects[256];
 
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 
 
 template <class T> struct NiPointerArray4
@@ -705,7 +710,7 @@ struct GeometryCacheEntry : public NiRefObject
     virtual CachedGeometrySub* GetExtra() throw();
 };
 
-}  // namespace fnv_00e75a70
+}  // namespace fnv_DestroyPersistentSrcRendererData
 
 template <class T> inline NiPointer<T>::NiPointer() : m_pObject(0)
 {}
@@ -730,7 +735,7 @@ template <class T> inline T* NiPointer<T>::operator->() const
 template <class Alloc, class Key, class Val> inline NiTMapBase<Alloc, Key, Val>::~NiTMapBase()
 {
     RemoveAll();
-    fnv_00e75a70::NiFree(m_ppkHashTable);
+    fnv_DestroyPersistentSrcRendererData::NiFree(m_ppkHashTable);
 }
 template <class Alloc, class Key, class Val> inline void* NiTMapBase<Alloc, Key, Val>::GetFirstPos() const
 {
@@ -769,8 +774,8 @@ inline void NiTMapBase<Alloc, Key, Val>::GetNext(void*& pos, Key& key, Val& val)
 // Renderer cache map: vftable 0x010edb1c; GetNext 0x00e6e630 copies a NiPointer value (also used by TallGrassShaderProperty).
 template <>
 __declspec(noalias) void NiTMapBase<NiTPointerAllocator<unsigned int>, const char*,
-    NiPointer<fnv_00e75a70::GeometryCacheEntry> >::GetNext(void*& pos, const char*& key,
-    NiPointer<fnv_00e75a70::GeometryCacheEntry>& val) const;
+    NiPointer<fnv_DestroyPersistentSrcRendererData::GeometryCacheEntry> >::GetNext(void*& pos, const char*& key,
+    NiPointer<fnv_DestroyPersistentSrcRendererData::GeometryCacheEntry>& val) const;
 
 template <class Key, class Val> inline NiTPointerMap<Key, Val>::~NiTPointerMap()
 {
@@ -786,13 +791,13 @@ template <class Key, class Val> inline NiTMap<Key, Val>::~NiTMap()
 // Gamebryo NiTArray.inl / NiTCollection.h bodies the original inlines into Member_900's destructor
 template <class T> inline void NiTMallocInterface<T>::Deallocate(T* pArray)
 {
-    fnv_00e75a70::NiFree(pArray);
+    fnv_DestroyPersistentSrcRendererData::NiFree(pArray);
 }
 template <class T, class TAlloc> inline NiTArray<T, TAlloc>::~NiTArray()
 {
     TAlloc::Deallocate(m_pBase);
 }
-namespace fnv_00e75a70 {
+namespace fnv_DestroyPersistentSrcRendererData {
 
 struct Member_900
 {
@@ -988,7 +993,7 @@ struct IDirect3DInterface_Custom
 
 struct E8B630_Obj
 {
-    void ProcessEntries_00e8b630() throw();
+    void DestroyLightManager() throw();
 };
 
 struct PrePackObject
@@ -1012,16 +1017,16 @@ struct FreeListNode
     FreeListNode* next;
 };
 
-class Base_00a62b60
+class DestroyRenderer_Base
 {
   public:
-    virtual ~Base_00a62b60() throw();
+    virtual ~DestroyRenderer_Base() throw();
 };
 
-class FUN_00e75a70 : public Base_00a62b60
+class DestroyPersistentSrcRendererData_Class : public DestroyRenderer_Base
 {
   public:
-    virtual ~FUN_00e75a70() throw();
+    virtual ~DestroyPersistentSrcRendererData_Class() throw();
 
     void NiDX9Renderer_PurgeAllD3DShaders() throw();
     void ClearArrays() throw();
@@ -1642,13 +1647,14 @@ class FUN_00e75a70 : public Base_00a62b60
 };
 
 // @fnv 0x00e75a70
-FUN_00e75a70::~FUN_00e75a70() throw()
+// src: GUESS 0x00e75a70 (confidence: medium)
+DestroyPersistentSrcRendererData_Class::~DestroyPersistentSrcRendererData_Class() throw()
 {
     if (m_pDirect3DDevice)
     {
         if (m_p8b8)
         {
-            for (unsigned int i = 0; i < (unsigned int)DAT_011bf558; i++)
+            for (unsigned int i = 0; i < (unsigned int)g_uiTextureStageSlotCount; i++)
             {
                 m_p8b8->Method55(i, 0);
             }
@@ -1668,7 +1674,7 @@ FUN_00e75a70::~FUN_00e75a70() throw()
         unsigned int count = 22;
         do
         {
-            DAT_011f6238.Deallocate(*p700);
+            g_memoryManager_011f6238_2.Deallocate(*p700);
             ++p700;
         } while (--count);
         NiRefObject* obj = *p870;
@@ -1687,8 +1693,8 @@ FUN_00e75a70::~FUN_00e75a70() throw()
         do
         {
             FreeListNode* next = item->next;
-            FreeListNode* old = (FreeListNode*)DAT_0126f0ec;
-            DAT_0126f0ec = (int)item;
+            FreeListNode* old = (FreeListNode*)g_pkTextureNodeFreeList;
+            g_pkTextureNodeFreeList = (int)item;
             item->next = old;
             item = next;
         } while (item);
@@ -1696,13 +1702,13 @@ FUN_00e75a70::~FUN_00e75a70() throw()
     m_pkFreeList = 0;
     m_uiFreeListCount = 0;
 
-    for (FreeListNode* p = (FreeListNode*)DAT_0126f0ec; p;)
+    for (FreeListNode* p = (FreeListNode*)g_pkTextureNodeFreeList; p;)
     {
         FreeListNode* next = p->next;
-        FUN_00aa1460(p, 0x10);
+        _delete_00aa1460(p, 0x10);
         p = next;
     }
-    DAT_0126f0ec = 0;
+    g_pkTextureNodeFreeList = 0;
 
     // Map 610
     void* pos610 = m_kMap610.GetFirstPos();
@@ -1724,7 +1730,7 @@ FUN_00e75a70::~FUN_00e75a70() throw()
                 {
                     m_kMap610.RemoveAt(key);
                 }
-                FUN_00aa1460(val, 0x24);
+                _delete_00aa1460(val, 0x24);
                 val = nextVal;
             }
         } while (pos610);
@@ -1789,7 +1795,7 @@ FUN_00e75a70::~FUN_00e75a70() throw()
         unsigned int keyB14;
         void* valB14;
         pMapB14->GetNext(posB14, keyB14, valB14);
-        DAT_011f6238.Deallocate(valB14);
+        g_memoryManager_011f6238_2.Deallocate(valB14);
     }
 
     m_p8a8 = 0;
@@ -1825,19 +1831,19 @@ FUN_00e75a70::~FUN_00e75a70() throw()
     E8B630_Obj* object8c8 = m_p8c8;
     if (object8c8)
     {
-        object8c8->ProcessEntries_00e8b630();
-        FUN_00aa1460(object8c8, 0x23c);
+        object8c8->DestroyLightManager();
+        _delete_00aa1460(object8c8, 0x23c);
     }
     m_p8c8 = 0;
 
     for (unsigned int i = 0; i < 256; i++)
     {
-        NiRefObject* obj = (NiRefObject*)DAT_0126f108[i];
+        NiRefObject* obj = (NiRefObject*)g_apkPacketSlotObjects[i];
         if (obj)
         {
             if (InterlockedDecrement((volatile long*)&obj->m_uiRefCount) == 0)
                 obj->DeleteThis();
-            DAT_0126f108[i] = 0;
+            g_apkPacketSlotObjects[i] = 0;
         }
     }
 
@@ -1847,9 +1853,9 @@ FUN_00e75a70::~FUN_00e75a70() throw()
         m_pDirect3DDevice = 0;
     }
 
-    DAT_011f6238.Deallocate(m_pa80);
-    DAT_011f6238.Deallocate(m_pa84);
-    DAT_011f6238.Deallocate(m_pa88);
+    g_memoryManager_011f6238_2.Deallocate(m_pa80);
+    g_memoryManager_011f6238_2.Deallocate(m_pa84);
+    g_memoryManager_011f6238_2.Deallocate(m_pa88);
     NiFree(m_pa90);
 
     ClearArrays();
@@ -1857,9 +1863,9 @@ FUN_00e75a70::~FUN_00e75a70() throw()
     NiStream_UnregisterLoader("NiPersistentSrcTextureRendererData");
     RegisterNiStreamFactory();
 }
-}  // namespace fnv_00e75a70
+}  // namespace fnv_DestroyPersistentSrcRendererData
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+void* __cdecl NiMalloc_00aa1070(unsigned int size);
 
 
 // Allocates a pixel buffer and sets m_puiWidth, m_puiHeight, and m_puiOffsetInBytes for a mip map with uiLevels and uiFaces.
@@ -1869,7 +1875,7 @@ void NiPersistentSrcTextureRendererData::AllocateMipMap(unsigned int uiLevels, u
 {
     unsigned int uiStride = (uiBytes + 3) & ~3;
     unsigned int uiTotal = *(volatile unsigned int*)&uiFaces * uiStride;
-    m_pucPixels = (unsigned char*)_NiMalloc_00aa1070(uiTotal + uiLevels * 12 + 4);
+    m_pucPixels = (unsigned char*)NiMalloc_00aa1070(uiTotal + uiLevels * 12 + 4);
     m_puiWidth = (unsigned int*)(m_pucPixels + uiTotal);
     m_puiHeight = m_puiWidth + uiLevels;
     m_puiOffsetInBytes = m_puiHeight + uiLevels;

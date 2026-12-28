@@ -5,32 +5,32 @@
 #include "../../../../include/Menu.h"
 #include "../../../../include/CompanionWheelMenu.h"
 // ListBox<int> at MessageMenu +0x40: ctor 0x007642f0, destroyed on unwind.
-class FUN_007642f0
+class ListBox_int
 {
   public:
-    FUN_007642f0();
-    ~FUN_007642f0();
+    ListBox_int();
+    ~ListBox_int();
     char storage[48];
 };
 // GameTimerRecord at MessageMenu +0x70: ctor 0x0076bda0 (GetTime, Init), no dtor.
-class FUN_0076bda0
+class BSTimer
 {
   public:
-    FUN_0076bda0();
+    BSTimer();
     char storage[32];
 };
 
 InterfaceManager* InterfaceManager_GetSingleton();
 // MessageMenu (menu class 1001): ctor 0x007a8a10 installs vftable 0x0107566c; GetMenuById allocates 0x94. Named apart from
 // include/MessageMenu.h, whose ListBox_int_ and GameTimerRecord declare none of the ctors/dtor this ctor calls.
-class MessageMenu_007a8a10 : public Menu
+class MessageMenu_MessageMenu : public Menu
 {
   public:
-    MessageMenu_007a8a10();
-    virtual ~MessageMenu_007a8a10();
+    MessageMenu_MessageMenu();
+    virtual ~MessageMenu_MessageMenu();
     Tile* tiles[6];             // +0x28
-    FUN_007642f0 choiceList;    // +0x40
-    FUN_0076bda0 timer;         // +0x70
+    ListBox_int choiceList;    // +0x40
+    BSTimer timer;         // +0x70
     unsigned int messageCount;  // +0x90
 };
 #endif

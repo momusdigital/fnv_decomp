@@ -37,7 +37,7 @@ class BGSProjectileFloatNode
 
 
 
-struct S_004fdfb0_Obj;
+struct BGSProjectile_View;
 struct ProjResult;
 struct ProjRef;
 
@@ -53,7 +53,7 @@ public:
     int BGSProjectile_GetPreCloneCount(TESObjectWEAP* sourceWeapon);
     int GetKind();
     int GetKindCode();
-    S_004fdfb0_Obj* GetPreloadObject();
+    BGSProjectile_View* GetPreloadObject();
     ProjResult* CreateOrClone(ProjRef* pRequester, bool deepCopy);
     ProjResult* Create(ProjRef* pRequester, bool deepCopy);
     void Release(ProjRef* apRequester);
@@ -86,6 +86,7 @@ class Tile;
 
 
 // @fnv 0x004fd090
+// src: XBOX_DEBUG_PDB 0x004fd090
 // pdb: BGSProjectile::ClearData | BGSProjectile.obj | debug, upstream name already matches, high
 void BGSProjectile::ClearData()
 {
@@ -93,6 +94,7 @@ void BGSProjectile::ClearData()
 }
 
 // @fnv 0x004fd050
+// src: XBOX_RETAIL_PDB 0x004fd050
 // pdb: BGSProjectile::InitializeData | BGSProjectile.obj | retail, vtable slot, high
 void BGSProjectile::ResetFormData()
 {
@@ -123,6 +125,7 @@ void BGSProjectileFloatNode::AddHead(const float& newValue)
     }
 }
 // @fnv 0x004fce60
+// src: XBOX_RETAIL_PDB 0x004fce60
 // pdb: BGSProjectile::BGSProjectile | BGSProjectile.obj | retail, upstream name already matches, high
 BGSProjectile::BGSProjectile()
 {
@@ -130,6 +133,7 @@ BGSProjectile::BGSProjectile()
     ResetFormData();
 }
 // @fnv 0x004fd0c0
+// src: XBOX_RETAIL_PDB 0x004fd0c0
 // pdb: BGSProjectile::InitItem | BGSProjectile.obj | retail, upstream name already matches, high
 // pdb locals: itempInt
 void BGSProjectile::InitItem()
@@ -192,6 +196,7 @@ void BGSProjectile::InitItem()
     SetInitializationState(true);
 }
 // @fnv 0x004fd6f0
+// src: XBOX_RETAIL_PDB 0x004fd6f0
 // pdb: BGSProjectile::Load | BGSProjectile.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: echunkid, formid, pMessage, pfilename, itemp
@@ -270,26 +275,27 @@ bool BGSProjectile::Load(TESFile* apFile)
 }
 
 // @fnv 0x004fcc00
+// src: XBOX_DEBUG_PDB 0x004fcc00
 // pdb: BGSProjectileData::BGSProjectileData | BGSProjectile.obj | debug, call graph, medium
 BGSProjectile::Properties::Properties()
 {
     InitializeDefaults();
 }
 
-struct FUN_004fcc20_shell : public ProjectileProperties
+struct InitializeDefaults_Class : public ProjectileProperties
 {
     void InitializeDefaults();
 };
 
-extern float DAT_01022958;
+extern float kFloat_10000_01022958;
 
 // @fnv 0x004fcc20
-void FUN_004fcc20_shell::InitializeDefaults()
+void InitializeDefaults_Class::InitializeDefaults()
 {
     *(int*)((char*)this + 0x00) = 0x10000;
     *(float*)((char*)this + 0x04) = 0.0f;
     *(float*)((char*)this + 0x08) = 1000.0f;
-    *(float*)((char*)this + 0x0c) = DAT_01022958;
+    *(float*)((char*)this + 0x0c) = kFloat_10000_01022958;
     *(float*)((char*)this + 0x18) = 0.0f;
     *(float*)((char*)this + 0x1c) = 0.0f;
     *(float*)((char*)this + 0x20) = 0.0f;
@@ -310,7 +316,7 @@ void FUN_004fcc20_shell::InitializeDefaults()
 }
 
 // @fnv 0x004fd360
-// src: XBOX_PDB 0x004fd360
+// src: XBOX_DEBUG_PDB 0x004fd360
 // pdb: BGSProjectile::GetHasExplosion | BGSProjectile.obj | debug, upstream name already matches, high
 bool BGSProjectile::GetHasExplosion()
 {
@@ -318,6 +324,7 @@ bool BGSProjectile::GetHasExplosion()
 }
 
 // @fnv 0x004fd420
+// src: XBOX_DEBUG_PDB 0x004fd420
 // pdb: BGSProjectile::IsFlagSet | BGSProjectile.obj | debug, call graph (shared callers), high
 // pdb params: aeFlag
 bool BGSProjectile::GetFlag(unsigned int aeFlag) const
@@ -333,7 +340,7 @@ float TESCreature::TESObjectWEAP_GetShotsPerSecond()
 }
 
 void _Deallocate(void*);
-// Calls FUN_004fcf80, then deallocates this when bit 0 of flags is set, and returns this.
+// Calls BGSProjectile::~BGSProjectile, then deallocates this when bit 0 of flags is set, and returns this.
 // @fnv 0x004fcf50
 // pdb: BGSProjectile::`scalar deleting destructor' | BGSProjectile.obj | retail, vtable slot, high
 void* BGSProjectileMethods::DestroyIfFlagged(unsigned int flags)
@@ -381,14 +388,15 @@ template <int N> struct EndianSizeTag
 
 void BSEndian(unsigned char*, EndianSizeTag<0>);
 
-struct FUN_004fccf0_shell
+struct BGSProjectileData
 {
     void SwapEndianFields();
 };
 
 // @fnv 0x004fccf0
+// src: XBOX_RETAIL_PDB 0x004fccf0
 // pdb: BGSProjectileData::Endian | BGSProjectile.obj | retail, call graph (shared callers), high
-void FUN_004fccf0_shell::SwapEndianFields()
+void BGSProjectileData::SwapEndianFields()
 {
     BSEndian(reinterpret_cast<unsigned char*>(this), EndianSizeTag<0>());
     BSEndian(reinterpret_cast<unsigned char*>(this) + 4, EndianSizeTag<0>());
@@ -408,19 +416,20 @@ void FUN_004fccf0_shell::SwapEndianFields()
 
 void* __memcpy(void*, const void*, unsigned int);
 
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
 
-struct FUN_004fdcf0_subobject
+struct BGSProjectile_subobject
 {
-    virtual void FUN_004fdcf0_dummy1();
-    virtual void FUN_004fdcf0_dummy2();
-    virtual void FUN_004fdcf0_copy(FUN_004fdcf0_subobject*);
+    virtual void Copy_dummy1();
+    virtual void Copy_dummy2();
+    virtual void Copy_copy(BGSProjectile_subobject*);
 };
 
 // @fnv 0x004fdcf0
+// src: XBOX_RETAIL_PDB 0x004fdcf0
 // pdb: BGSProjectile::Copy | BGSProjectile.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -432,34 +441,35 @@ void BGSProjectileMethods::CopyFromProjectile(TESForm* apCopy)
     if (!pcopy)
         return;
 
-    ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents(pcopy);
+    ((Copy_Class_005e78f0*)this)->TESForm_CopyAllComponents(pcopy);
 
-    ((FUN_004fdcf0_subobject*)((char*)this + 0xB4))->FUN_004fdcf0_copy((FUN_004fdcf0_subobject*)((char*)pcopy + 0xB4));
+    ((BGSProjectile_subobject*)((char*)this + 0xB4))->Copy_copy((BGSProjectile_subobject*)((char*)pcopy + 0xB4));
 
     *(unsigned int*)((char*)this + 0xCC) = *(unsigned int*)((char*)pcopy + 0xCC);
 
     __memcpy(((TESDataHandler*)this)->GetTESRaceList(), ((TESDataHandler*)pcopy)->GetTESRaceList(), 0x54);
 }
 
-struct FUN_005e79a0_t
+struct Compare_Class
 {
   public:
     bool TESForm_CompareAllComponents(TESForm* apCompare);
 };
 
-struct FUN_004fdd80_field
+struct BGSProjectile_field
 {
   public:
-    virtual void FUN_004fdd80_v1();
-    virtual void FUN_004fdd80_v2();
-    virtual void FUN_004fdd80_v3();
-    virtual bool FUN_004fdd80_v4(void* pObject);
+    virtual void Compare_v1();
+    virtual void Compare_v2();
+    virtual void Compare_v3();
+    virtual bool Compare_v4(void* pObject);
 };
 
 int _memcmp(const void* pLeft, const void* pRight, unsigned int nCount);
 
 // Compares this projectile against apCompare: returns true if the cast fails or any of several fields differ, false if all match.
 // @fnv 0x004fdd80
+// src: XBOX_RETAIL_PDB 0x004fdd80
 // pdb: BGSProjectile::Compare | BGSProjectile.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -470,15 +480,15 @@ bool BGSProjectileMethods::IsNotEqual(TESForm* apCompare)
     if (!pcomp)
         return true;
 
-    if (reinterpret_cast<FUN_005e79a0_t*>(this)->TESForm_CompareAllComponents(pcomp))
+    if (reinterpret_cast<Compare_Class*>(this)->TESForm_CompareAllComponents(pcomp))
         return true;
 
     if (_memcmp(reinterpret_cast<const void*>(reinterpret_cast<char*>(this) + 0x60),
                 reinterpret_cast<TESDataHandler*>(pcomp)->GetTESRaceList(), 0x54) != 0)
         return true;
 
-    if (reinterpret_cast<FUN_004fdd80_field*>(reinterpret_cast<char*>(this) + 0xb4)
-            ->FUN_004fdd80_v4(reinterpret_cast<char*>(pcomp) + 0xb4))
+    if (reinterpret_cast<BGSProjectile_field*>(reinterpret_cast<char*>(this) + 0xb4)
+            ->Compare_v4(reinterpret_cast<char*>(pcomp) + 0xb4))
         return true;
 
     if (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0xcc) !=
@@ -489,6 +499,7 @@ bool BGSProjectileMethods::IsNotEqual(TESForm* apCompare)
 }
 
 // @fnv 0x004fcf80
+// src: XBOX_RETAIL_PDB 0x004fcf80
 // pdb: BGSProjectile::~BGSProjectile | BGSProjectile.obj | retail, upstream name already matches, high
 BGSProjectile::~BGSProjectile()
 {
@@ -658,6 +669,7 @@ ProjCache* GetProjCache(bool abCreate);
 
 // Creates or clones a ProjResult for apRef depending on the object type and reference state, then sets a flag on the result if present.
 // @fnv 0x004fd510
+// src: XBOX_RETAIL_PDB 0x004fd510
 // pdb: BGSProjectile::Clone3D | BGSProjectile.obj | retail, vtable slot, high
 // pdb params: pRequester, deepCopy
 // pdb locals: pav, pprojectile, cloneData, ploadedArt
@@ -703,7 +715,7 @@ ProjResult* BGSProjectileMethods::CreateOrClone(ProjRef* pRequester, bool deepCo
     return pResult4;
 }
 
-struct S_004fdfb0_Sub
+struct BGSProjectile_Sub
 {
     virtual void v0();
     virtual void v1();
@@ -711,7 +723,7 @@ struct S_004fdfb0_Sub
     virtual void v3();
     virtual void v4(int a, int b);
 };
-struct S_004fdfb0_Obj
+struct BGSProjectile_View
 {
     int unk00;
     int unk04;
@@ -738,27 +750,28 @@ struct S_004fdfb0_Obj
     int unk58;
     int unk5C;
     int unk60;
-    S_004fdfb0_Sub sub64;
+    BGSProjectile_Sub sub64;
 };
-struct S_004fdfb0_Mgr
+struct ModelLoader_Mgr
 {
     void ModelLoader_QueueModel(TESModel* model, int aePriority, int apParent, int aeLODFadeMult, int abPrepareAfterLoad, int abAddRefCount, int abFaceGenModel);
 };
-extern S_004fdfb0_Mgr* DAT_011c3b3c;
+extern ModelLoader_Mgr* g_modelLoader_011c3b3c;
 int __cdecl TES_GetLODMult(BGSProjectile* proj);
 
 // @fnv 0x004fdfb0
+// src: XBOX_RETAIL_PDB 0x004fdfb0
 // pdb: BGSProjectile::QueueFiles | BGSProjectile.obj | retail, vtable slot, high
 // pdb params: aePriority, apParent
 void BGSProjectileMethods::QueueResourceLoad(IO_TASK_PRIORITY aePriority, QueuedFile* apParent)
 {
     if (TESModel::GetModelLength())
     {
-        DAT_011c3b3c->ModelLoader_QueueModel(static_cast<TESModel*>(this), aePriority, reinterpret_cast<int>(apParent), TES_GetLODMult(this), 1, 0, 0);
+        g_modelLoader_011c3b3c->ModelLoader_QueueModel(static_cast<TESModel*>(this), aePriority, reinterpret_cast<int>(apParent), TES_GetLODMult(this), 1, 0, 0);
     }
     if (m_kProjectileModel.GetModelLength())
     {
-        DAT_011c3b3c->ModelLoader_QueueModel(&this->m_kProjectileModel, aePriority, reinterpret_cast<int>(apParent), 3, 1, 0, 0);
+        g_modelLoader_011c3b3c->ModelLoader_QueueModel(&this->m_kProjectileModel, aePriority, reinterpret_cast<int>(apParent), 3, 1, 0, 0);
     }
     if (GetPreloadObject())
     {
@@ -768,6 +781,7 @@ void BGSProjectileMethods::QueueResourceLoad(IO_TASK_PRIORITY aePriority, Queued
 
 // Returns the clip rounds, adding the weapon modifier when requested.
 // @fnv 0x004fe160
+// src: XBOX_DEBUG_PDB 0x004fe160
 // pdb: TESObjectWEAP::GetFormClipRounds | BGSProjectile.obj | debug, call graph, high
 // pdb params: bModValue
 int TESObjectWEAP::GetClipRounds(bool bModValue)
@@ -814,12 +828,13 @@ bool IsEndian();
 void WriteChunk(unsigned int, void*, unsigned int);
 void WriteValue(unsigned int, int);
 // @fnv 0x004fda00
+// src: XBOX_RETAIL_PDB 0x004fda00
 // pdb: BGSProjectile::Save | BGSProjectile.obj | retail, vtable slot, high
 // pdb locals: psaveActiveSound, psaveDeactivateSound, psaveLight, psaveCountdownSound, psaveMuzzleLight, psaveDefaultWeaponSource, psaveExplosion
 void BGSProjectileMethods::WriteProjectileSave()
 {
     BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::SaveName_00487010();
     TESModel::WriteToBuffer(0x4c444f4d, 0x54444f4d);
     BGSDestructibleObjectForm::Save();
     SaveRef* saved70 = reinterpret_cast<SaveRef*>(Data.apTargetLight);

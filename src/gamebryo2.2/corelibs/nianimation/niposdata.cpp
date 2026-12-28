@@ -6,8 +6,8 @@
 #include "../../../../include/NiStream.h"
 #include <windows.h>
 
-extern unsigned char DAT_011f375e[];
-extern void (*DAT_011f38b8[])(PositionKeyInterpolator*);
+extern unsigned char g_aucPosKeySizeTable[];
+extern void (*g_apfnDeletePosKeys[])(PositionKeyInterpolator*);
 // The shared stream declaration does not yet name its transfer storage.
 inline unsigned int NiBinaryStream::Read(void* data, unsigned int bytes)
 {
@@ -49,24 +49,24 @@ inline unsigned int NiStream::ReadUnsignedInteger()
     Istr().Read(&raw, 4);
     return raw;
 }
-extern PositionKeyInterpolator* (*DAT_011f3dc8[])(NiStream&, unsigned int);
-extern void (*DAT_011f3798[])(PositionKeyInterpolator*, unsigned int, unsigned char);
+extern PositionKeyInterpolator* (*g_apfnCreatePosKeys[])(NiStream&, unsigned int);
+extern void (*g_apfnFillPosKeyDerivedValues[])(PositionKeyInterpolator*, unsigned int, unsigned char);
 inline unsigned char GetPosKeySize(NiAnimationKey::KeyType type)
 {
-    return DAT_011f375e[type];
+    return g_aucPosKeySizeTable[type];
 }
 typedef PositionKeyInterpolator* (*CreatePosKeys)(NiStream&, unsigned int);
 typedef void (*FillPosKeys)(PositionKeyInterpolator*, unsigned int, unsigned char);
 inline CreatePosKeys GetCreatePosKeys(NiAnimationKey::KeyType type)
 {
-    return DAT_011f3dc8[type];
+    return g_apfnCreatePosKeys[type];
 }
 inline FillPosKeys GetFillPosKeys(NiAnimationKey::KeyType type)
 {
-    return DAT_011f3798[type];
+    return g_apfnFillPosKeyDerivedValues[type];
 }
 
-struct FUN_0096ad30_param;
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_param;
 
 // Methods not yet declared by NiPosData; all storage comes from the shared class.
 class NiPosDataOperations : public NiPosData
@@ -78,9 +78,9 @@ class NiPosDataOperations : public NiPosData
     bool Equals(const NiPosDataOperations*);
     void SaveToStream(NiStream&);
     void nullsub_3(NiStream&);
-    void AppendCameraPathEntries(FUN_0096ad30_param*);
-    void AddViewerEntries(FUN_0096ad30_param*);
-    void FUN_00a5d510(NiPosDataOperations**);
+    void AppendCameraPathEntries(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_param*);
+    void AddViewerEntries(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_param*);
+    void CreateDeepCopy(NiPosDataOperations**);
     void NiPosData_GetSequenceData(float, float, NiPosDataOperations**);
 
     void IncRefCount()
@@ -102,7 +102,7 @@ class NiPosDataOperations : public NiPosData
 void NiPosData::ReplaceAnim(PositionKeyInterpolator* pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType)
 {
     if (m_pkKeys)
-        DAT_011f38b8[m_eType](m_pkKeys);
+        g_apfnDeletePosKeys[m_eType](m_pkKeys);
     if (pkKeys && uiNumKeys)
     {
         m_ucKeySize = GetPosKeySize(eType);
@@ -120,6 +120,7 @@ void NiPosData::ReplaceAnim(PositionKeyInterpolator* pkKeys, unsigned int uiNumK
 }
 
 // @fnv 0x00a49240
+// src: XBOX_RETAIL_PDB 0x00a49240
 // pdb: NiPosData::LoadBinary | NiPosData.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: uiNumKeys, pkPosKeys, ePosType, cf, derived
@@ -138,15 +139,15 @@ void NiPosData::LoadBinary(NiStream& stream)
     }
 }
 
-extern int DAT_0109717c;
+extern int NiPosData_vtable;
 struct BaseUnk
 {
-    void _Call_a5d3a0();
+    void NiObject_Call();
     void* vtable;
     int _04;
 };
 // @fnv 0x00a49020
-// src: EXE 0x00a49020
+// src: XBOX_RETAIL_PDB 0x00a49020
 // pdb: NiPosData::CreateObject | NiPosData.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiPosData* NiPosData_CreateObject()
@@ -154,12 +155,12 @@ NiPosData* NiPosData_CreateObject()
     NiPosData* p = (NiPosData*)BSFadeNode::operator new(sizeof(NiPosData));
     if (p)
     {
-        reinterpret_cast<BaseUnk*>(p)->_Call_a5d3a0();
+        reinterpret_cast<BaseUnk*>(p)->NiObject_Call();
         p->m_uiNumKeys = 0;
         p->m_pkKeys = 0;
         p->m_eType = NiAnimationKey::NOINTERP;
         p->m_ucKeySize = 0;
-        *(void**)p = (void*)&DAT_0109717c;
+        *(void**)p = (void*)&NiPosData_vtable;
         return p;
     }
     return 0;
@@ -182,13 +183,13 @@ void NiPosDataOperations::UpdateKeyRange(float afArg1, float afArg2)
 void NiPosDataOperations::DestroyPosData()
 {
     PositionKeyInterpolator* p = m_pkKeys;
-    *(int*)this = (int)&DAT_0109717c;
+    *(int*)this = (int)&NiPosData_vtable;
     if (p)
-        DAT_011f38b8[m_eType](p);
+        g_apfnDeletePosKeys[m_eType](p);
     this->NiRefObject::~NiRefObject();
 }
 
-// Stores the key array, key count and type, setting a byte from DAT_011f375e indexed by type; clears all fields when keys or numKeys is null/zero.
+// Stores the key array, key count and type, setting a byte from g_aucPosKeySizeTable indexed by type; clears all fields when keys or numKeys is null/zero.
 // @fnv 0x00a48fe0
 // pdb: NiPosData::~NiPosData | NiPosData.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiQuaternionInterpolator::SetQuaternionData
@@ -197,7 +198,7 @@ void NiPosDataOperations::SetKeys(void* keys, unsigned int numKeys, int type)
 {
     if (keys && numKeys)
     {
-        m_ucKeySize = DAT_011f375e[type];
+        m_ucKeySize = g_aucPosKeySizeTable[type];
         m_pkKeys = (PositionKeyInterpolator*)keys;
         m_uiNumKeys = numKeys;
         m_eType = (NiAnimationKey::KeyType)type;
@@ -212,9 +213,10 @@ void NiPosDataOperations::SetKeys(void* keys, unsigned int numKeys, int type)
 }
 
 typedef bool(__cdecl* KeyEqual)(const void*, const void*);
-extern KeyEqual DAT_011f3af8[];
+extern KeyEqual g_apfnPosKeyEqual[];
 
 // @fnv 0x00a49060
+// src: XBOX_RETAIL_PDB 0x00a49060
 // pdb: NiPosData::IsEqual | NiPosData.obj | retail, object-file gap fill, high
 // pdb params: pkObject
 // pdb locals: equal, pkData, uiI
@@ -227,7 +229,7 @@ bool NiPosDataOperations::Equals(const NiPosDataOperations* pkObject)
         m_ucKeySize != pkObject->m_ucKeySize)
         return false;
 
-    KeyEqual pfnEqualKeys = DAT_011f3af8[m_eType];
+    KeyEqual pfnEqualKeys = g_apfnPosKeyEqual[m_eType];
     for (unsigned int i = 0; i < m_uiNumKeys; ++i)
     {
         unsigned int offset = i * m_ucKeySize;
@@ -260,12 +262,12 @@ void NiPosDataOperations::SaveToStream(NiStream& kStream)
     }
 }
 
-extern char str_01097164[];
-extern int DAT_011f3f68;
+extern char str_MUiNumKeys[];
+extern int g_kPosDataRTTI;
 extern int __cdecl NiViewerStrings_NiGetViewerString_Title(int);
 extern int __cdecl NiGetViewerString_00a7d510(char*, int);
 
-struct FUN_0096ad30_param
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_param
 {
     void* vtable;
     int unk04;
@@ -273,8 +275,8 @@ struct FUN_0096ad30_param
     unsigned short unk0A;
     unsigned short unk0C;
     unsigned short unk0E;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, unsigned int*);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int);
+    void SetAt_0096ae90(unsigned int, unsigned int*);
 };
 
 
@@ -282,26 +284,26 @@ struct FUN_0096ad30_param
 // pdb: NiPosData::GetViewerStrings | NiPosData.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPoint3Interpolator::NiPoint3Interpolator
 // pdb params: pStrings
-void NiPosDataOperations::AddViewerEntries(FUN_0096ad30_param* param)
+void NiPosDataOperations::AddViewerEntries(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_param* param)
 {
     unsigned int value;
     unsigned int index;
 
     AppendCameraPathEntries(param);
-    value = NiViewerStrings_NiGetViewerString_Title(DAT_011f3f68);
+    value = NiViewerStrings_NiGetViewerString_Title(g_kPosDataRTTI);
     index = param->unk0A;
     if (index >= (unsigned int)param->unk08)
     {
-        param->FUN_0096ad30((unsigned int)param->unk0E + index);
+        param->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize((unsigned int)param->unk0E + index);
     }
-    param->FUN_0096ae90(index, &value);
-    value = NiGetViewerString_00a7d510(str_01097164, m_uiNumKeys);
+    param->SetAt_0096ae90(index, &value);
+    value = NiGetViewerString_00a7d510(str_MUiNumKeys, m_uiNumKeys);
     index = param->unk0A;
     if (index >= (unsigned int)param->unk08)
     {
-        param->FUN_0096ad30((unsigned int)param->unk0E + index);
+        param->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize((unsigned int)param->unk0E + index);
     }
-    param->FUN_0096ae90(index, &value);
+    param->SetAt_0096ae90(index, &value);
 }
 
 
@@ -319,7 +321,7 @@ void NiPosDataOperations::NiPosData_GetSequenceData(float fStartTime, float fEnd
     unsigned int uiOut2;
     unsigned int uiOut1;
     tmp = 0;
-    FUN_00a5d510(&tmp);
+    CreateDeepCopy(&tmp);
     NiPosDataOperations* p = tmp;
     if (p != 0)
     {

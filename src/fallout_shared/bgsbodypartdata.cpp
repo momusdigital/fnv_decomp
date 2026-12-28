@@ -33,6 +33,7 @@ static const char s_defaultBodyPartData[] = "DefaultBodyPartData";
 static const char s_playerBodyPartData[] = "PlayerBodyPartData";
 
 // @fnv 0x005e4af0
+// src: XBOX_RETAIL_PDB 0x005e4af0
 // pdb: BGSBodyPartData::BGSBodyPartData | BGSBodyPartData.obj | retail, upstream name already matches, high
 BGSBodyPartData::BGSBodyPartData()
 {
@@ -41,6 +42,7 @@ BGSBodyPartData::BGSBodyPartData()
 }
 
 // @fnv 0x005e4c40
+// src: XBOX_RETAIL_PDB 0x005e4c40
 // pdb: BGSBodyPartData::InitializeData | BGSBodyPartData.obj | retail, vtable slot, high
 void BGSBodyPartData::ResetFormData()
 {
@@ -49,6 +51,7 @@ void BGSBodyPartData::ResetFormData()
 }
 
 // @fnv 0x005e4c70
+// src: XBOX_DEBUG_PDB 0x005e4c70
 // pdb: BGSBodyPartData::ClearData | BGSBodyPartData.obj | debug, upstream name already matches, high
 void BGSBodyPartData::ClearData()
 {
@@ -69,6 +72,7 @@ void BGSBodyPartData::ClearBodyParts()
 }
 
 // @fnv 0x005e4c90
+// src: XBOX_RETAIL_PDB 0x005e4c90
 // pdb: BGSBodyPartData::InitItem | BGSBodyPartData.obj | retail, string-set bridge, high
 // pdb locals: uitemp, i, ppart
 void BGSBodyPartData::InitItem()
@@ -94,6 +98,7 @@ void BGSBodyPartData::InitItem()
 
 // Loads a BGSBodyPartData from a TESFile: validates the BPTD form ID, reads the record header and dispatches EDID/OBND/MODL/MODT/PNAM/BPNN/BPTN/NAM0/RAGA chunks.
 // @fnv 0x005e4d80
+// src: XBOX_RETAIL_PDB 0x005e4d80
 // pdb: BGSBodyPartData::Load | BGSBodyPartData.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: chunkid, badvanced, pMessage, iwarncount, ppart, itempint
@@ -172,6 +177,7 @@ done:
 
 // Stores a body part in the slot given by its limb index, warning and deleting any existing part if the slot is occupied or the index is out of range.
 // @fnv 0x005e5220
+// src: XBOX_RETAIL_PDB 0x005e5220
 // pdb: BGSBodyPartData::AddBodyPart | BGSBodyPartData.obj | retail, string-set bridge, high
 // pdb params: apPart
 // pdb locals: iindex
@@ -195,6 +201,7 @@ void BGSBodyPartData::AddBodyPart(BGSBodyPart* apPart)
 }
 
 // @fnv 0x005e5590
+// src: XBOX_RETAIL_PDB 0x005e5590
 // pdb: BGSBodyPartData::QueueFiles | BGSBodyPartData.obj | retail, vtable slot, high
 // pdb params: aePriority, apParent
 // pdb locals: i, ppart
@@ -237,6 +244,7 @@ void BGSBodyPartData::GenerateDefaultBodyPartData()
 
 // Searches the entries array for an element whose GetByte63 matches value and returns it, or null if none found.
 // @fnv 0x005e5130
+// src: XBOX_DEBUG_PDB 0x005e5130
 // pdb: BGSBodyPartData::GetBodyPart | BGSBodyPartData.obj | debug, call graph, high
 // pdb params: aeIndex
 // pdb locals: pretpart, i, ppart

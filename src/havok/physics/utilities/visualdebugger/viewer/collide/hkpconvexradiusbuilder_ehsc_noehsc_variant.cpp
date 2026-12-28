@@ -119,7 +119,7 @@ void __cdecl hkGeometryUtility_createVerticesFromPlaneEquations(const VertexSour
 void __cdecl InitAndSetB(const FloatArrayDescriptor& vertices, hkGeometry& geometryOut);
 
 // @fnv 0x00de3360
-// src: HAVOK_LIB 0x00de3360
+// src: XBOX_RETAIL_PDB 0x00de3360
 // pdb: _createConvexDisplayFromPlanes | hkpConvexRadiusBuilder.obj | retail, upstream name already matches, high
 // pdb params: planeEqs, transform
 // pdb locals: transformedVerts, stridedVerts, verts
@@ -137,7 +137,7 @@ static __declspec(noinline) hkpShape* _createConvexDisplayFromPlanes(const Verte
     VertexArray_SetSizeAndGrow(vertices, numVertices);
     for (int i = 0; i < numVertices; i++)
     {
-        vertices[i].setTransformedPos_00c7f640(transform, localVertices[i]);
+        vertices[i].SetTransformedPoint_00c7f640(transform, localVertices[i]);
     }
 
     hkGeometry* geom = new hkGeometry;

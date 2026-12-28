@@ -2,17 +2,17 @@
 // src/havok/physics/dynamics/constraint/bilateral/ballandsocket/hkpballandsocketconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/ballandsocket/hkpballandsocketconstraintdata.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00d541f0_class
+struct hkpBallAndSocketConstraintData_View
 {
     void __thiscall hkpBallAndSocketConstraintData_setBodyToNotify(int bodyIdx);
 };
 
 // @fnv 0x00d541f0
-// src: HAVOK_LIB 0x00d541f0
+// src: XBOX_DEBUG_PDB 0x00d541f0
 // pdb: hkpBallAndSocketConstraintData::setBodyToNotify | hkpBallAndSocketConstraintData.obj | debug, upstream name already matches, high
 // pdb params: bodyIdx
 // pdb locals: assertBuf, ostr
-void __thiscall FUN_00d541f0_class::hkpBallAndSocketConstraintData_setBodyToNotify(int bodyIdx)
+void __thiscall hkpBallAndSocketConstraintData_View::hkpBallAndSocketConstraintData_setBodyToNotify(int bodyIdx)
 {
     *(reinterpret_cast<char*>(this) + 0x42) = 1 << bodyIdx;
 }
@@ -21,26 +21,26 @@ extern void* __cdecl hkpConstraintData_getConstraintInfoUtil(void* a, int b, int
 // pdb: class hkpBallAndSocketConstraintData, size 0x50 (here 0x1), bases: hkpConstraintData, 1 members
 struct hkpBallAndSocketConstraintData
 {
-    void* hkpStiffSpringConstraintData_getConstraintInfo_00d54210(int a);
+    void* getConstraintInfo(int a);
 };
 // @fnv 0x00d54210
-// src: HAVOK_LIB 0x00d54210
-void* hkpBallAndSocketConstraintData::hkpStiffSpringConstraintData_getConstraintInfo_00d54210(int a)
+// src: XBOX_RETAIL_PDB 0x00d54210
+void* hkpBallAndSocketConstraintData::getConstraintInfo(int a)
 {
     return hkpConstraintData_getConstraintInfoUtil((void*)((char*)this + 0x10), 0x38, a);
 }
 
-extern double DAT_0104e138;
-struct FUN_00d54230_class
+extern double kDouble_3p40282e38;
+struct hkpBallAndSocketConstraintData_getRuntimeInfo_Class
 {
     void __thiscall hkpBallAndSocketConstraintData_getRuntimeInfo(char a, int* b);
 };
-// If a is zero and the float at offset 0x44 equals DAT_0104e138, writes 0 and 0 to b; otherwise writes 3 and 0x18.
+// If a is zero and the float at offset 0x44 equals kDouble_3p40282e38, writes 0 and 0 to b; otherwise writes 3 and 0x18.
 // @fnv 0x00d54230
 // src: HAVOK_LIB 0x00d54230
-void __thiscall FUN_00d54230_class::hkpBallAndSocketConstraintData_getRuntimeInfo(char abCondition, int* pOut)
+void __thiscall hkpBallAndSocketConstraintData_getRuntimeInfo_Class::hkpBallAndSocketConstraintData_getRuntimeInfo(char abCondition, int* pOut)
 {
-    if (!abCondition && *(float*)((char*)this + 0x44) == DAT_0104e138)
+    if (!abCondition && *(float*)((char*)this + 0x44) == kDouble_3p40282e38)
     {
         pOut[1] = 0;
         pOut[0] = 0;
@@ -52,7 +52,7 @@ void __thiscall FUN_00d54230_class::hkpBallAndSocketConstraintData_getRuntimeInf
     }
 }
 
-struct FUN_00d541d0_class
+struct hkpBallAndSocketConstraintData_setMaxLinearImpulse_Class
 {
     int unk00;
     int unk04;
@@ -77,20 +77,20 @@ struct FUN_00d541d0_class
 
 // @fnv 0x00d541d0
 // src: HAVOK_LIB 0x00d541d0
-void FUN_00d541d0_class::hkpBallAndSocketConstraintData_setMaxLinearImpulse(float value)
+void hkpBallAndSocketConstraintData_setMaxLinearImpulse_Class::hkpBallAndSocketConstraintData_setMaxLinearImpulse(float value)
 {
     unk44 = value;
 }
 
-struct FUN_00d54200_class
+struct getNotifiedBodyIndex_Class
 {
     unsigned char __thiscall hkpBallAndSocketConstraintData_getNotifiedBodyIndex();
 };
 // @fnv 0x00d54200
-// src: XBOX_PDB 0x00d54200
+// src: XBOX_DEBUG_PDB 0x00d54200
 // pdb: hkpBallAndSocketConstraintData::getNotifiedBodyIndex | hkpBallAndSocketConstraintData.obj | debug, upstream name already matches, high
 // pdb locals: assertBuf, ostr
-unsigned char FUN_00d54200_class::hkpBallAndSocketConstraintData_getNotifiedBodyIndex()
+unsigned char getNotifiedBodyIndex_Class::hkpBallAndSocketConstraintData_getNotifiedBodyIndex()
 {
     return *(unsigned char*)((char*)this + 0x42) >> 1;
 }
@@ -117,7 +117,7 @@ D54270Bool D54270Object::hkpBallAndSocketConstraintData_isValid() const
     return true;
 }
 
-struct FUN_00d541e0_class
+struct hkpBallAndSocketConstraintData_getMaxLinearImpulse_Class
 {
     int unk00;
     int unk04;
@@ -143,14 +143,14 @@ struct FUN_00d541e0_class
 
 // @fnv 0x00d541e0
 // src: XBOX_PDB 0x00d541e0
-float __thiscall FUN_00d541e0_class::hkpBallAndSocketConstraintData_getMaxLinearImpulse()
+float __thiscall hkpBallAndSocketConstraintData_getMaxLinearImpulse_Class::hkpBallAndSocketConstraintData_getMaxLinearImpulse()
 {
     return unk44;
 }
 
 // @fnv 0x00d54280
-// src: GUESS 0x00d54280 (confidence: high)
-int __cdecl Object_ReturnZero_00d54280()
+// src: GUESS 0x00d54280 (confidence: medium)
+int __cdecl GetBallAndSocketDataType()
 {
     return 0;
 }

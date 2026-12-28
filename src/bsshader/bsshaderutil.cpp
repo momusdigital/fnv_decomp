@@ -41,9 +41,9 @@ public:
 #include "../../include/BSCullingProcess.h"
 #include "../../include/NiDX9TextureData.h"
 
-extern NiCamera* DAT_011f917c;
-extern void* DAT_011fa050;
-extern void* DAT_011fa054;
+extern NiCamera* g_pShaderManagerCamera;
+extern void* g_pkConvertedTextureName;
+extern void* g_pBackgroundConvertedTextureName;
 extern MemoryManager g_memoryManager;
 void BSShaderManager_SetCurrentAccumulator(BSShaderAccumulator* apAccum);
 
@@ -65,17 +65,18 @@ bool BSShaderUtil::IsRenderTargetId(unsigned int value)
 
 #pragma optimize("", on)
 
-// Allocates two NiFixedString objects and stores them in DAT_011fa050 and DAT_011fa054.
+// Allocates two NiFixedString objects and stores them in g_pkConvertedTextureName and g_pBackgroundConvertedTextureName.
 // @fnv 0x00b6ba70
 // src: XBOX_RETAIL_PDB 0x00b6ba70
 // pdb: BSShaderUtil::InitSDM | BSShaderUtil.obj | retail, string-set bridge, high
 void BSShaderUtil::InitSDM()
 {
-    DAT_011fa050 = new NiFixedString("ConvertedTexture");
-    DAT_011fa054 = new NiFixedString("BackgroundConvertedTexture");
+    g_pkConvertedTextureName = new NiFixedString("ConvertedTexture");
+    g_pBackgroundConvertedTextureName = new NiFixedString("BackgroundConvertedTexture");
 }
 
 // @fnv 0x00b6c0d0
+// src: XBOX_RETAIL_PDB 0x00b6c0d0
 // pdb: BSShaderUtil::RenderScene | BSShaderUtil.obj | retail, call graph, high
 // pdb params: apCamera, apAccumulator, abUseSPU
 void BSShaderUtil::SetRenderCamera(NiCamera* apCamera, BSShaderAccumulator* apAccumulator, bool)
@@ -84,7 +85,7 @@ void BSShaderUtil::SetRenderCamera(NiCamera* apCamera, BSShaderAccumulator* apAc
     if (NiRenderer::ms_pRenderer && apCamera)
     {
         NiRenderer::ms_pRenderer->SetCurrentCamera(apCamera);
-        DAT_011f917c = apCamera;
+        g_pShaderManagerCamera = apCamera;
         BSShaderManager_SetCurrentAccumulator(apAccumulator);
         apAccumulator->StartAccumulating(apCamera);
         // The shared accumulator does not yet declare the callbacks at 0xa8 and 0xac.
@@ -173,7 +174,7 @@ extern NiPointer<NiRefObject> g_spCurrentAccumulator;
 
 // Stores the given BSShaderAccumulator into the global g_spCurrentAccumulator smart pointer.
 // @fnv 0x00b54b10
-// src: COMMUNITY 0x00b54b10
+// src: XBOX_DEBUG_PDB 0x00b54b10
 // pdb: BSShaderManager::SetCurrentAccumulator | BSShaderManager.obj | debug, upstream name already matches, high
 // pdb params: apAccum
 void BSShaderManager_SetCurrentAccumulator(BSShaderAccumulator* apAccum)
@@ -186,7 +187,7 @@ struct RendererAccumulatorCall
 {
     void NiTexturingProperty_Map_SetTexture(NiRefObject* pkTexture);
 };
-extern NiRenderer* DAT_011f4748;
+extern NiRenderer* ms_pRenderer_011f4748;
 void __cdecl BSShaderManager_SetAccumulator(NiRefObject* apAccum);
 
 // Slot18 has not yet acquired its camera/object signature in the shared header.
@@ -214,17 +215,17 @@ inline void* NextObject(void*& position)
 
 // Sets the sorting camera from the first list item, then registers later items when the manager and camera are non-null.
 // @fnv 0x00b6bfc0
-// src: COMMUNITY 0x00b6bfc0
+// src: XBOX_RETAIL_PDB 0x00b6bfc0
 // pdb: BSShaderUtil::AccumulateSceneList | BSShaderUtil.obj | retail, upstream name already matches, high
 // pdb params: apCamera, aSceneList, aCuller
 // pdb locals: spaccum, prenderer, iter, pscene, pnextscene
 void __cdecl BSShaderUtil_AccumulateSceneList(void* apCamera, NiTPointerList<void*>& aSceneList, BSCullingProcess* aCuller)
 {
-    if (!DAT_011f4748 || !apCamera)
+    if (!ms_pRenderer_011f4748 || !apCamera)
         return;
 
-    NiPointer<NiRefObject> spRetainedObject = *reinterpret_cast<NiPointer<NiRefObject>*>(&DAT_011f4748->m_spAccum);
-    reinterpret_cast<RendererAccumulatorCall*>(DAT_011f4748)->NiTexturingProperty_Map_SetTexture(
+    NiPointer<NiRefObject> spRetainedObject = *reinterpret_cast<NiPointer<NiRefObject>*>(&ms_pRenderer_011f4748->m_spAccum);
+    reinterpret_cast<RendererAccumulatorCall*>(ms_pRenderer_011f4748)->NiTexturingProperty_Map_SetTexture(
         reinterpret_cast<NiPointer<NiRefObject>&>(aCuller->m_acRendererDataA));
     BSShaderManager_SetAccumulator(reinterpret_cast<NiPointer<NiRefObject>&>(aCuller->m_acRendererDataA));
 
@@ -248,32 +249,32 @@ void __cdecl BSShaderUtil_AccumulateSceneList(void* apCamera, NiTPointerList<voi
 // Preserve the original NiMemObject allocation and exception cleanup calls.
 
 
-namespace fnv_00b6bbd0 {
+namespace fnv_ConvertTexture {
 
 void _memmove(void* destination, const void* source, unsigned int size);
 
-extern NiDX9Renderer* DAT_011f4748;
-extern unsigned char DAT_011f4448;
-extern bool DAT_011a9595;
-extern NiTexture::TextureFormatPreferences DAT_011a9598;
-int FUN_00e7bd20(const NiPixelFormat*);
+extern NiDX9Renderer* ms_pRenderer_011f4748;
+extern unsigned char g_bTextureConvertSuppressFlag;
+extern bool g_bConvertTextureHasMips;
+extern NiTexture::TextureFormatPreferences g_kTexturePrefs;
+int DetermineD3DFormat(const NiPixelFormat*);
 HRESULT __stdcall D3DXLoadSurfaceFromSurface_00ee6de6(IDirect3DSurface9*, const PALETTEENTRY*, const RECT*, IDirect3DSurface9*,
                                const PALETTEENTRY*, const RECT*, DWORD, D3DCOLOR);
 NiTexture* NiSourceTexture_Create(NiPixelData*, void*, NiTexture::TextureFormatPreferences*);
 
 // Converts a NiTexture to a supported D3D format by copying each mip level and swapping RGB bytes when needed, then builds a new NiTexture from the result.
 // @fnv 0x00b6bbd0
-// src: COMMUNITY 0x00b6bbd0
+// src: XBOX_RETAIL_PDB 0x00b6bbd0
 // pdb: BSShaderUtil::ConvertTexture | BSShaderUtil.obj | retail, upstream name already matches, high
 // pdb params: apTex, arFormat
 // pdb locals: pd3ddestSurface, iwidth, uimipSize, pd3dsourceSurface, dwalloc, ptexdataSource, fmt, ptexMem, apRenderer, efmt, pd3dtexSource, prd, pd3dtexDest, ptexReturn, iheight, inumMipMaps, allocAttribs, pdx9device, uibaseSize, imipmap
 NiTexture* BSShaderUtil_ConvertTexture(NiTexture* apTex, const NiPixelFormat* arFormat)
 {
-    NiDX9Renderer* renderer = DAT_011f4748;
+    NiDX9Renderer* renderer = ms_pRenderer_011f4748;
     NiPixelFormat format = *arFormat;
     if (!apTex || !renderer)
         return 0;
-    int d3dFormat = FUN_00e7bd20(&format);
+    int d3dFormat = DetermineD3DFormat(&format);
     switch (d3dFormat)
     {
     case 32:
@@ -340,12 +341,12 @@ NiTexture* BSShaderUtil_ConvertTexture(NiTexture* apTex, const NiPixelFormat* ar
         sourceSurface->Release();
     }
     destination->Release();
-    unsigned char oldFlag = DAT_011f4448;
-    DAT_011f4448 = 0;
-    void* pvGlobalData = *(void**)DAT_011fa050;
-    NiTexture* pResultTexture = NiSourceTexture_Create(pixels, pvGlobalData, &DAT_011a9598);
-    DAT_011a9595 = levels > 1;
-    DAT_011f4448 = oldFlag;
+    unsigned char oldFlag = g_bTextureConvertSuppressFlag;
+    g_bTextureConvertSuppressFlag = 0;
+    void* pvGlobalData = *(void**)g_pkConvertedTextureName;
+    NiTexture* pResultTexture = NiSourceTexture_Create(pixels, pvGlobalData, &g_kTexturePrefs);
+    g_bConvertTextureHasMips = levels > 1;
+    g_bTextureConvertSuppressFlag = oldFlag;
     return pResultTexture;
 }
-}  // namespace fnv_00b6bbd0
+}  // namespace fnv_ConvertTexture

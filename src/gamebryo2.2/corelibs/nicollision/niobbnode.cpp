@@ -38,6 +38,7 @@ struct QueryContext
 };
 // Updates the context when a6 differs from m_0x88, rejects via context.IntersectRay, then returns the first child Test result >= 1, else 0.
 // @fnv 0x00eb9430
+// src: XBOX_RETAIL_PDB 0x00eb9430
 // pdb: NiOBBNode::FindIntersections | NiOBBNode.obj | retail, object-file gap fill, high
 // pdb params: origin, dir, pick, bIntersects, pObj, uiChangeStamp
 // pdb locals: ret
@@ -262,7 +263,7 @@ struct LocalObj
     int m_28;
     int m_2c;
     int m_30;
-    void FUN_00a86bf0();
+    void MakeIdentity();
 };
 struct SubObj
 {
@@ -398,7 +399,7 @@ void RayNodeW7::NiOBBNode_ComputeCovarianceAndMean(int a0, unsigned short* ausIn
     extent = (vUpper - vLower) * 0.5;
     V3 vMidpoint = (vUpper + vLower) * 0.5;
     origin += mat.row0 * vMidpoint.x + mat.row1 * vMidpoint.y + mat.row2 * vMidpoint.z;
-    detail.FUN_00a86bf0();
+    detail.MakeIdentity();
     ((QueryContext*)&origin)->NiOBBox_Transform(&detail);
     unk7c = a0;
 }
@@ -507,6 +508,7 @@ struct MyContext
 
 // Recursively compares this node's context with another node's, refreshing cached ids, and descends into child nodes up to the given depths.
 // @fnv 0x00eb9180
+// src: XBOX_RETAIL_PDB 0x00eb9180
 // pdb: NiOBBNode::TestCollision | NiOBBNode.obj | retail, object-file gap fill, high
 // pdb params: pTestNode, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1
 // pdb locals: iTMDm1, iMDm1
@@ -639,7 +641,7 @@ struct OBBLeaf
 
 // On a collision, sets pbHit, projects the contact point onto both contexts' axes, and runs swap tests.
 // @fnv 0x00eb9b00
-// src: GAMEBRYO_LIB 0x00eb9b00
+// src: XBOX_RETAIL_PDB 0x00eb9b00
 // pdb: NiOBBNode::BoxBoxCollision | NiOBBNode.obj | retail, upstream name already matches, high
 // pdb params: pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, bCollision
 // pdb locals: velocity0, intr, velocity1, iIntersects, center1, center0
@@ -705,7 +707,7 @@ struct RayTree
     RayTree* m_0x80;
     RayTree* m_0x84;
     int m_0x88;
-    bool FUN_00eb6b70();
+    bool HasChildren();
     int NiOBBNode_BoxBoxCollision(RayTree* pTestNode, void* pkRoot0, void* pkRoot1, void* pkObj0, void* pkObj1, void* bCollision);
 };
 
@@ -738,7 +740,7 @@ int RayTree::Intersect(RayTree* pOther, void* a2, void* a3, void* a4, void* a5, 
 
     if (Slot04())
     {
-        if (!pOther->Slot04() && pOther->FUN_00eb6b70())
+        if (!pOther->Slot04() && pOther->HasChildren())
         {
             --adDepthB;
             int b = Intersect(pOther->m_0x80, a2, a3, a4, a5, aiDepthA, adDepthB, aiBoundsIdA, aiBoundsIdB, a10);
@@ -806,7 +808,7 @@ struct RayNodeW7_Derived : RayNodeW7
 };
 
 // @fnv 0x00eb8dc0
-// src: GAMEBRYO_LIB 0x00eb8dc0
+// src: XBOX_RETAIL_PDB 0x00eb8dc0
 // pdb: NiOBBNode::DivideTriangles | NiOBBNode.obj | retail, upstream name already matches, high
 // pdb params: pCentroid, i0, i1, pISplit, j0, j1, pOSplit
 // pdb locals: usHalf, basis, i, iAxis, center, d, k
@@ -870,11 +872,11 @@ void RayNodeW7_Derived::NiOBBNode_DivideTriangles(const V3* pCentroid, int i0, i
     }
 }
 
-struct S00eb9fa0_Pool
+struct MemoryManager_Pool
 {
     void* Game_DoHeapAlloc(unsigned int s);
 };
-extern S00eb9fa0_Pool DAT_011f6238;
+extern MemoryManager_Pool g_memoryManager_011f6238_2;
 struct BuildBox
 {
     MyContext context;
@@ -883,18 +885,18 @@ struct BuildBox
         context.unk78 = 0;
     }
 };
-struct S00eb9fa0_Node
+struct NiOBBNode_Node
 {
     BuildBox box;
-    S00eb9fa0_Node* m_0x80;
-    S00eb9fa0_Node* m_0x84;
+    NiOBBNode_Node* m_0x80;
+    NiOBBNode_Node* m_0x84;
     int m_0x88;
-    virtual ~S00eb9fa0_Node();
+    virtual ~NiOBBNode_Node();
     static void* operator new(unsigned int s)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(s);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(s);
     }
-    S00eb9fa0_Node()
+    NiOBBNode_Node()
     {
         m_0x80 = 0;
         m_0x84 = 0;
@@ -906,19 +908,19 @@ struct S00eb9fa0_Node
     void BuildNode(void* a0, const unsigned short* a1, const V3* a2, const V3* a3, float* a4, V3* a5, int iStart,
                    int iEnd, int* a7, int* a8, int iMin);
 };
-struct S00eb9fa0_Leaf : S00eb9fa0_Node
+struct BuildNode_Leaf : NiOBBNode_Node
 {
     int unk8c;
     int unk90;
     int unk94;
-    S00eb9fa0_Leaf(void* a0, const unsigned short* a1, const V3* a2, const V3* a3, unsigned short tri) throw();
+    BuildNode_Leaf(void* a0, const unsigned short* a1, const V3* a2, const V3* a3, unsigned short tri) throw();
 };
 // Recursively partitions the inclusive range [iStart, iEnd] into child nodes or leaves stored in m_0x80 and m_0x84.
 // @fnv 0x00eb9fa0
 // pdb: NiOBBNode::ComputeOBB | NiOBBNode.obj | retail, object-file run extension, low
 // pdb params: pRoot, pTriList, pVertex, pArea, pCentroid, i0, i1, pISplit
 // pdb locals: eigenvalue, lower, I, delta, C, radius, basis, upper, extent, center, i, j, r, z, b, q, x, y, usTriangle, p
-void S00eb9fa0_Node::BuildNode(void* a0, const unsigned short* apIndices, const V3* apVertices, const V3* a3, float* a4,
+void NiOBBNode_Node::BuildNode(void* a0, const unsigned short* apIndices, const V3* apVertices, const V3* a3, float* a4,
                                V3* a5, int iStart, int iEnd, int* a7, int* apOrder, int iMin)
 {
     NiOBBNode_ComputeCovarianceAndMean(a0, apIndices, apVertices, a4, a5, iStart, iEnd, a7);
@@ -938,32 +940,32 @@ void S00eb9fa0_Node::BuildNode(void* a0, const unsigned short* apIndices, const 
         }
         if (iStart < iSplit)
         {
-            S00eb9fa0_Node* pLeft = new S00eb9fa0_Node;
+            NiOBBNode_Node* pLeft = new NiOBBNode_Node;
             m_0x80 = pLeft;
             pLeft->BuildNode(a0, apIndices, apVertices, a3, a4, a5, iStart, iSplit, apOrder, a7, iMin);
         }
         else if (iStart == iSplit)
         {
-            m_0x80 = new S00eb9fa0_Leaf(a0, apIndices, apVertices, a3, (unsigned short)apOrder[iStart]);
+            m_0x80 = new BuildNode_Leaf(a0, apIndices, apVertices, a3, (unsigned short)apOrder[iStart]);
         }
         if (iNext < iEnd)
         {
             if (m_0x80)
             {
-                S00eb9fa0_Node* child = new S00eb9fa0_Node;
+                NiOBBNode_Node* child = new NiOBBNode_Node;
                 m_0x84 = child;
                 child->BuildNode(a0, apIndices, apVertices, a3, a4, a5, iNext, iEnd, apOrder, a7, iMin);
             }
             else
             {
-                S00eb9fa0_Node* child = new S00eb9fa0_Node;
+                NiOBBNode_Node* child = new NiOBBNode_Node;
                 m_0x84 = child;
                 child->BuildNode(a0, apIndices, apVertices, a3, a4, a5, iNext, iEnd, apOrder, a7, iMin);
             }
         }
         else if (iNext == iEnd)
         {
-            m_0x84 = new S00eb9fa0_Leaf(a0, apIndices, apVertices, a3, (unsigned short)apOrder[iEnd]);
+            m_0x84 = new BuildNode_Leaf(a0, apIndices, apVertices, a3, (unsigned short)apOrder[iEnd]);
         }
     }
 }

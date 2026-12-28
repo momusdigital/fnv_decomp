@@ -31,13 +31,13 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern int DAT_010eb4d4[];
-extern int DAT_010eb73c[];
-extern double DAT_0101e568;
-extern double DAT_010217d0;
+extern int g_aiScalarQuantizationStrideTable[];
+extern int g_aiQuantizationScaleTable[];
+extern double g_d255;
+extern double kDouble_65535;
 
-typedef void(__cdecl* S00e33a30_Fn)(float, int, float*, float*, int);
-extern S00e33a30_Fn DAT_011be4d0[];
+typedef void(__cdecl* readNURBSCurve_Fn)(float, int, float*, float*, int);
+extern readNURBSCurve_Fn g_apfnSplineEvalByDegreeTable[];
 
 static __forceinline float readScalar(const u8*& stream)
 {
@@ -96,7 +96,7 @@ static __forceinline void fillPoint(u8 bits, const Point4& fixedValues, const Po
 }
 
 // @fnv 0x00e33a30
-// src: HAVOK_LIB 0x00e33a30
+// src: XBOX_RETAIL_PDB 0x00e33a30
 // pdb: hkaSplineCompressedAnimation::readNURBSCurve | hkaSplineCompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: dataInOut, quantizedTime, frameDuration, u, mask, scalarQuantizationType, I, out
 // pdb locals: U, maxp, minp, stat, n, P, p, assertBuf, ostr
@@ -146,9 +146,9 @@ void __cdecl hkaSplineCompressedAnimation_readNURBSCurve(const u8*& dataInOut, i
         return;
     }
 
-    stride = DAT_010eb4d4[scalarQuantizationType];
+    stride = g_aiScalarQuantizationStrideTable[scalarQuantizationType];
     dataInOut = (const u8*)(((u32)dataInOut + 1) & ~1u);
-    scale = DAT_010eb73c[((u32)fb >> 4) & 7];
+    scale = g_aiQuantizationScaleTable[((u32)fb >> 4) & 7];
     const u8* pSample = (const u8*)(dataInOut + (iSpan - iDegree) * stride * scale);
 
     if (iDegree >= 0)
@@ -169,6 +169,6 @@ void __cdecl hkaSplineCompressedAnimation_readNURBSCurve(const u8*& dataInOut, i
             fillPoint(fb, val, *I, ob[j]);
         }
     }
-    DAT_011be4d0[iDegree](u, iDegree, buf, &ob[0].x, out);
+    g_apfnSplineEvalByDegreeTable[iDegree](u, iDegree, buf, &ob[0].x, out);
     dataInOut += (iCount + 1) * stride * scale;
 }

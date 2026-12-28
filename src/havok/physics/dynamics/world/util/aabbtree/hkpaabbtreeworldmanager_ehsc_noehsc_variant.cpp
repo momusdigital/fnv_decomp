@@ -9,17 +9,17 @@
 
 // This /EHs-c- variant owns the update routine at 0x00d099d0.
 // Declarations for the other original-unit functions are kept only where called here.
-struct FUN_00d08ff0_t {
+struct gatherCollidablesFromWorld_Class {
     int a;
     int b;
     int c;
     int d;
 };
-void hkpAabbTreeWorldManager_gatherCollidablesFromWorld(FUN_00d08ff0_t* collidables, int arg);
-struct FUN_00d08550_Class {
+void hkpAabbTreeWorldManager_gatherCollidablesFromWorld(gatherCollidablesFromWorld_Class* collidables, int arg);
+struct hkpAabbTreeWorldManager_setTreeIsClean_Class {
     void __thiscall hkpAabbTreeWorldManager_setTreeIsClean();
 };
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 inline hkAabb::hkAabb() {}
 
@@ -98,7 +98,7 @@ void __cdecl DispatchToOffsetTarget(hkpCollidable*, unsigned short);
 // pdb: class hkpAabbTreeWorldManager, size 0x70 (here 0x6c), bases: hkpTreeWorldManager, hkpEntityListener, hkpPhantomListener, hkpIslandActivationListener, hkpWorldPostSimulationListener, 15 members
 struct hkpAabbTreeWorldManager { // src: XBOX_RETAIL_PDB 0x00d08800 (first retail link of 3 high-tier links to its methods; old: UpdateState)
     int unk00; int unk04; int unk08; Tree* tree;
-    FUN_00d08ff0_t gather;
+    gatherCollidablesFromWorld_Class gather;
     int unk20;
     unsigned char incremental;
     int gatherMode;
@@ -112,7 +112,7 @@ struct hkpAabbTreeWorldManager { // src: XBOX_RETAIL_PDB 0x00d08800 (first retai
     bool isActive(int& value, hkpCollidable* node) { unsigned short id = hkpAabbTreeWorldManager_getNodeIdx(node); return value == 1 && id != 0xffff; }
     void hkpAabbTreeWorldManager_pushBackToActiveList(hkpCollidable*);
     void hkpAabbTreeWorldManager_buildActiveTree(hkArrayBase<hkpCollidable*>&, int, int);
-    void hkpAabbTreeWorldManager_buildKdTree(FUN_00d08ff0_t*, hkArrayBase<hkpCollidable*>&, int, int, int);
+    void hkpAabbTreeWorldManager_buildKdTree(gatherCollidablesFromWorld_Class*, hkArrayBase<hkpCollidable*>&, int, int, int);
     void incrementalBuild(int, int);
 };
 __forceinline void hkMonitorStream::TimerCommand::setTime() {
@@ -128,7 +128,7 @@ struct hkMonitorStream_hkpaabbtreeworldmanager_ehsc_noehsc_variant : hkMonitorSt
 inline bool hkMonitorStream_hkpaabbtreeworldmanager_ehsc_noehsc_variant::memoryAvailable() const { return m_end.m_storage < m_capacityMinus16.m_storage; }
 inline char* __cdecl hkMonitorStream::getEnd() { return m_end.m_storage; }
 inline void __cdecl hkMonitorStream::setEnd(char* e) { m_end.m_storage = e; }
-inline hkMonitorStream& hkMonitorStream::getInstance() { return *(hkMonitorStream*)TlsGetValue(DAT_0126835c); }
+inline hkMonitorStream& hkMonitorStream::getInstance() { return *(hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c); }
 static __forceinline void hkTimerBeginList(const char* name, const char* first) {
     hkMonitorStream& mStream = hkMonitorStream::getInstance();
     if (static_cast<const hkMonitorStream_hkpaabbtreeworldmanager_ehsc_noehsc_variant&>(mStream).memoryAvailable()) {
@@ -158,7 +158,7 @@ static __forceinline void hkAddValue(const char* name, float value) {
     }
 }
 // @fnv 0x00d099d0
-// src: XBOX_RETAIL_PDB 0x00d099d0 (was HAVOK_LIB)
+// src: XBOX_RETAIL_PDB 0x00d099d0
 // pdb: hkpAabbTreeWorldManager::incrementalBuild | hkpAabbTreeWorldManager.obj | retail, string-set bridge, high
 // pdb params: jobQueue, jobThreadPool
 // pdb locals: inactivated, deferUpdate, aabb
@@ -198,13 +198,13 @@ void hkpAabbTreeWorldManager::incrementalBuild(int jobQueue, int jobThreadPool) 
     } else {
         hkTimerBeginList("LtDynamicBuild", "StGather");
         nodes.clear();
-        hkpAabbTreeWorldManager_gatherCollidablesFromWorld((FUN_00d08ff0_t*)&nodes, gatherMode);
+        hkpAabbTreeWorldManager_gatherCollidablesFromWorld((gatherCollidablesFromWorld_Class*)&nodes, gatherMode);
         hkTimerSplit("StClear");
         hkTimerSplit("StRebuild");
         hkpAabbTreeWorldManager_buildKdTree(&gather, nodes, gatherMode, jobQueue, jobThreadPool);
         hkTimerSplit("lt");
     }
-    ((FUN_00d08550_Class*)this)->hkpAabbTreeWorldManager_setTreeIsClean();
+    ((hkpAabbTreeWorldManager_setTreeIsClean_Class*)this)->hkpAabbTreeWorldManager_setTreeIsClean();
     if (changed) dirty = true;
 }
 
@@ -218,7 +218,7 @@ __declspec(noinline) bool hkpAabbTreeWorldManager::scanActiveListAndGetInactivat
             hkpEntity* owner=getEntityOwner(nodes[index]);
             if (owner) {
                 unsigned char activeValue;
-                owner->isActive_00c9bff0(&activeValue);
+                owner->bhkRigidBody_IsActive(&activeValue);
                 bool active=activeValue!=0;
                 if (!active) {
                     inactivatedOut.pushBackUnchecked(nodes[index]);
@@ -237,7 +237,7 @@ __declspec(noinline) bool hkpAabbTreeWorldManager::scanActiveListAndGetInactivat
             hkpEntity* owner=getEntityOwner(nodes[index]);
             if (owner) {
                 unsigned char activeValue;
-                owner->isActive_00c9bff0(&activeValue);
+                owner->bhkRigidBody_IsActive(&activeValue);
                 bool active=activeValue!=0;
                 if (!active) {
                     inactivatedOut.pushBackUnchecked(nodes[index]);

@@ -39,6 +39,7 @@ template <class T> __forceinline void ReadBinaryValue(NiStream& stream, T& value
 
 // Calls the base NiPSysModifier::LoadBinary, then loads eight values from kStream via a helper.
 // @fnv 0x00c247f0
+// src: XBOX_RETAIL_PDB 0x00c247f0
 // pdb: NiPSysSpawnModifier::LoadBinary | NiPSysSpawnModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysSpawnModifier::LoadBinary(NiStream& kStream)
@@ -55,6 +56,7 @@ void NiPSysSpawnModifier::LoadBinary(NiStream& kStream)
 }
 
 // @fnv 0x00c2d6d0
+// src: XBOX_DEBUG_PDB 0x00c2d6d0
 // pdb: NiPSysBoundUpdateModifier::LinkObject | NiPSysBoundUpdateModifier.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiPSysBoundUpdateModifier::LinkObject(NiStream& kStream)
@@ -63,6 +65,7 @@ void NiPSysBoundUpdateModifier::LinkObject(NiStream& kStream)
 }
 
 // @fnv 0x00c2d6e0
+// src: XBOX_RETAIL_PDB 0x00c2d6e0
 // pdb: NiPSysBoundUpdateModifier::IsEqual | NiPSysBoundUpdateModifier.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -90,17 +93,18 @@ const NiRTTI* __cdecl NiPSysSpawnModifier_GetRTTI()
     return &NiPSysSpawnModifier_ms_RTTI;
 }
 
-extern "C" void __cdecl __Dummy_00b6fef0(void*, int);
-void __cdecl FUN_00c31750();
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, int);
+void __cdecl DestroyPSysModifier();
 
 // The shared spawn header does not declare these entry points yet. The unused
 // second register argument keeps the original thiscall ABI without a stand-in class.
 // @fnv 0x00c23cf0
+// src: EXE 0x00c23cf0
 NiPSysSpawnModifier* __fastcall DestroySpawnModifier(NiPSysSpawnModifier* modifier, void*, int param)
 {
-    FUN_00c31750();
+    DestroyPSysModifier();
     if (param & 1)
-        __Dummy_00b6fef0(modifier, 0x34);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(modifier, 0x34);
     return modifier;
 }
 
@@ -124,23 +128,24 @@ bool __fastcall SpawnModifiersEqual(const NiPSysSpawnModifier* modifier, void*, 
 }
 
 // NiPSysModifier's viewer-string entry point is not declared by its shared header.
-void __cdecl FUN_00c319e0();
+void __cdecl NiPSysModifier_GetViewerStrings();
 
-char* __cdecl _FUN_00a7d330(void* value);
+char* __cdecl NiGetViewerString_00a7d330(void* value);
 char* __cdecl NiGetViewerString_00a7d490(char const* pcPrefix, unsigned short usValue);
 char* __cdecl NiGetViewerString_00a7d550(char const* name, float value);
 
 // Appends formatted spawn-setting name/value strings to the StrArr, growing it when full.
 // @fnv 0x00c24a50
+// src: XBOX_RETAIL_PDB 0x00c24a50
 // pdb: NiPSysSpawnModifier::GetViewerStrings | NiPSysSpawnModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall AppendSpawnSettingsStrings(NiPSysSpawnModifier* modifier, void*, StrArr* strings)
 {
     typedef void (__thiscall* ViewerStrings)(NiPSysModifier*, StrArr*);
-    reinterpret_cast<ViewerStrings>(&FUN_00c319e0)(modifier, strings);
+    reinterpret_cast<ViewerStrings>(&NiPSysModifier_GetViewerStrings)(modifier, strings);
 
     {
-        char* value = _FUN_00a7d330(*reinterpret_cast<void* const*>(&NiPSysSpawnModifier_ms_RTTI));
+        char* value = NiGetViewerString_00a7d330(*reinterpret_cast<void* const*>(&NiPSysSpawnModifier_ms_RTTI));
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usMaxSize)
             strings->SetSize(index + strings->m_usGrowBy);
@@ -213,7 +218,7 @@ void __fastcall AppendSpawnSettingsStrings(NiPSysSpawnModifier* modifier, void*,
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_010be124;
+extern int NiPSysSpawnModifier_vtable;
 
 // @fnv 0x00c23d10
 // pdb: NiMatrix3::operator- | NiPSysSpawnModifier.obj | retail, object-file run extension, low
@@ -229,7 +234,7 @@ NiPSysSpawnModifier* __fastcall CloneSpawnModifier(NiPSysSpawnModifier* modifier
         pkNew->m_fPercentageSpawned = 1.0f;
         pkNew->m_fSpawnSpeedChaos = 0.0f;
         pkNew->m_fSpawnDirChaos = 0.0f;
-        *(int*)pkNew = (int)&DAT_010be124;
+        *(int*)pkNew = (int)&NiPSysSpawnModifier_vtable;
         pkNew->m_fLifeSpan = 0.0f;
         pkNew->m_usNumSpawnGenerations = 1;
         pkNew->m_fLifeSpanVar = 0.0f;
@@ -265,6 +270,7 @@ template <class T> __forceinline void StreamSaveBinary(NiStream& stream, const T
 
 // Saves the spawn modifier fields after calling the base class save routine.
 // @fnv 0x00c24920
+// src: XBOX_RETAIL_PDB 0x00c24920
 // pdb: NiPSysSpawnModifier::SaveBinary | NiPSysSpawnModifier.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void __fastcall SaveSpawnModifier(NiPSysSpawnModifier* modifier, void*, NiStream& stream)
@@ -425,6 +431,7 @@ inline float RandomFloat0To1()
 }
 
 // @fnv 0x00c23db0
+// src: XBOX_RETAIL_PDB 0x00c23db0
 // pdb: NiPSysSpawnModifier::SpawnParticles | NiPSysSpawnModifier.obj | retail, upstream name already matches, high
 // pdb params: fCurrentTime, fSpawnTime, usOldIndex, pkOldPSystem
 // pdb locals: pkOldParticle, fVariation, usVariation, pkOldData, usNumToSpawn, us
@@ -448,18 +455,18 @@ void __fastcall SpawnParticles(NiPSysSpawnModifier* modifier, void*, float afTim
 }
 
 extern "C" int __cdecl rand();
-extern "C" const double DAT_01029790;
-extern "C" const double DAT_01012070;
-extern "C" const double DAT_0101ff40;
-extern "C" const double DAT_01028338;
-extern "C" const double DAT_01012060;
-extern "C" const double DAT_01011588;
-extern "C" const float DAT_011aeb34;
-extern "C" const float DAT_010c09c0;
-extern "C" const float DAT_01012054;
-extern "C" const float DAT_011f52e0[];
-extern "C" const float DAT_011f4ae0[];
-extern "C" const unsigned short DAT_010be248;
+extern "C" const double g_C273D0RandMax_01029790;
+extern "C" const double g_maxLen_01012070;
+extern "C" const double kDouble_3p14159;
+extern "C" const double kFastTrigTableSize;
+extern "C" const double _gModifierZero_01012060;
+extern "C" const double kDouble_0p5_01011588;
+extern "C" const float kParticleTwoPi;
+extern "C" const float kFloat_0p0001;
+extern "C" const float kFloat_m1_01012054;
+extern "C" const float g_fSinTable[];
+extern "C" const float g_fCosTable[];
+extern "C" const unsigned short kInvalidParticleIndex;
 
 
 inline NiPoint3::NiPoint3(float fX, float fY, float fZ)
@@ -615,14 +622,14 @@ struct PSys
 
 static inline float UnitRandom()
 {
-    return (float)(rand() / DAT_01029790);
+    return (float)(rand() / g_C273D0RandMax_01029790);
 }
 
 static inline void FastSinCos(float f, float& sine, float& cosine)
 {
-    int index = (int)(f * (DAT_01028338 / DAT_011aeb34)) & 0x1ff;
-    sine = DAT_011f52e0[index];
-    cosine = DAT_011f4ae0[index];
+    int index = (int)(f * (kFastTrigTableSize / kParticleTwoPi)) & 0x1ff;
+    sine = g_fSinTable[index];
+    cosine = g_fCosTable[index];
 }
 
 static inline NiPoint3 MulMV(Mat3 m, const NiPoint3& p)
@@ -674,6 +681,7 @@ struct LocalPoint
 };
 
 // @fnv 0x00c23ee0
+// src: XBOX_RETAIL_PDB 0x00c23ee0
 // pdb: NiPSysSpawnModifier::SpawnParticle | NiPSysSpawnModifier.obj | retail, object-file gap fill, high
 // pdb params: fCurrentTime, fSpawnTime, usOldIndex, pkOldPSystem
 // pdb locals: pkOldColors, pkNewVertices, fAge, pfOldRadii, pfNewSizes, fTestVal, pkOldParticle, kTempMat, pfNewRadii, pfOldSizes, fPlanChaos, fpcSin, fY, pkNewData, pfNewRotationAngles, pfNewRotationSpeeds, fX, usNewIndex, pkOldRotationAxes, kOldVelocity, pfOldRotationSpeeds, pkNewParticle, fDeltaSpeedFactor, kS ...
@@ -711,7 +719,7 @@ void NiPSysSpawnModifier::UpdateSpawning(float fCurrentTime, float fSpawnTime, u
 
     PSysData* pkData = ((PSys*)m_pkTarget)->m_spGeometryData;
     unsigned short usNewIndex = pkData->GetParticleVertexCount();
-    if (usNewIndex == DAT_010be248)
+    if (usNewIndex == kInvalidParticleIndex)
         return;
 
     float fPreviousTime = fCurrentTime - fSpawnTime;
@@ -729,13 +737,13 @@ void NiPSysSpawnModifier::UpdateSpawning(float fCurrentTime, float fSpawnTime, u
     float fLen = sqrtf(fLenSq);
 
     float fSpeedVar = m_fSpawnSpeedChaos * UnitRandom();
-    float fSpeed = (fSpeedVar + DAT_01012070) * fLen;
+    float fSpeed = (fSpeedVar + g_maxLen_01012070) * fLen;
 
-    float fDecl = (float)(m_fSpawnDirChaos * UnitRandom() * DAT_0101ff40);
+    float fDecl = (float)(m_fSpawnDirChaos * UnitRandom() * kDouble_3p14159);
     float fRand = UnitRandom();
     float fSinDecl, fCosDecl;
     FastSinCos(fDecl, fSinDecl, fCosDecl);
-    float fPlanar = fRand * DAT_011aeb34;
+    float fPlanar = fRand * kParticleTwoPi;
     float fSinPlanar, fCosPlanar;
     FastSinCos(fPlanar, fSinPlanar, fCosPlanar);
     NiPoint3 kWorldPosition;
@@ -763,16 +771,16 @@ void NiPSysSpawnModifier::UpdateSpawning(float fCurrentTime, float fSpawnTime, u
         kCross.x = kWorldPosition.y * kMotionVelocity.z - kWorldPosition.z * kMotionVelocity.y;
         kCross.y = kWorldPosition.z * kMotionVelocity.x - kWorldPosition.x * kMotionVelocity.z;
         kCross.z = kWorldPosition.x * kMotionVelocity.y - kWorldPosition.y * kMotionVelocity.x;
-        float fDot = (float)((double)(kCross.x * kAxis.x) + kAxis.y * kCross.y + kCross.z * DAT_01012060);
+        float fDot = (float)((double)(kCross.x * kAxis.x) + kAxis.y * kCross.y + kCross.z * _gModifierZero_01012060);
 
-        if (fDot > DAT_010c09c0)
+        if (fDot > kFloat_0p0001)
         {
             kRot = kRot + kSkew *
                               (kRot + kSkew * ((fLen - kMotionVelocity.z) / (kMotionVelocity.x * kMotionVelocity.x +
                                                                              kMotionVelocity.y * kMotionVelocity.y))) *
                               (1.0f / fLen);
         }
-        else if (-fDot > DAT_010c09c0)
+        else if (-fDot > kFloat_0p0001)
         {
             kRot = kRot - kSkew *
                               (kRot - kSkew * ((fLen - kMotionVelocity.z) / (kMotionVelocity.x * kMotionVelocity.x +
@@ -781,7 +789,7 @@ void NiPSysSpawnModifier::UpdateSpawning(float fCurrentTime, float fSpawnTime, u
         }
         else if (kMotionVelocity.z < kAxis.z)
         {
-            kRot = Mat3(NiPoint3(DAT_01012054, 0.0f, 0.0f), NiPoint3(0.0f, DAT_01012054, 0.0f), NiPoint3(0.0f, 0.0f, DAT_01012054));
+            kRot = Mat3(NiPoint3(kFloat_m1_01012054, 0.0f, 0.0f), NiPoint3(0.0f, kFloat_m1_01012054, 0.0f), NiPoint3(0.0f, 0.0f, kFloat_m1_01012054));
         }
     }
 
@@ -798,7 +806,7 @@ void NiPSysSpawnModifier::UpdateSpawning(float fCurrentTime, float fSpawnTime, u
     kWorldPosition = MulMV(kScaled, kWorldPosition);
     pkNewInfo->m_kValue = kWorldPosition;
     pkNewInfo->m_fXValue = fPreviousTime;
-    pkNewInfo->m_fYValue = (float)((UnitRandom() - DAT_01011588) * m_fLifeSpanVar + m_fLifeSpan);
+    pkNewInfo->m_fYValue = (float)((UnitRandom() - kDouble_0p5_01011588) * m_fLifeSpanVar + m_fLifeSpan);
     pkNewInfo->m_usFirstValue = pkOldInfo->m_usFirstValue + 1;
 
     pkNewVerts[usNewIndex] = kPosition;

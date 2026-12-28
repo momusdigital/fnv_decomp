@@ -30,8 +30,8 @@ public:
 };
 #include "../../include/BSSimpleList.h"
 extern TES* g_TES;
-extern float DAT_0102d270;
-extern float DAT_011c96fc;
+extern float kFloat_m10001;
+extern float g_fImageSpaceModifierTime;
 
 // These callers use the original sound-handle return ABI and omit Play's flag.
 // Cast the shared declarations to the call signatures emitted by this unit.
@@ -40,6 +40,7 @@ typedef bool (BSSoundHandle::*SoundHandlePlay)();
 
 // Returns whether the referenced image space modifier is expired, or false when no modifier is set.
 // @fnv 0x005297b0
+// src: XBOX_DEBUG_PDB 0x005297b0
 // pdb: ImageSpaceModifierInstanceForm::IsExpired | ImageSpaceModifierInstance.obj | debug, upstream name already matches, high
 bool ImageSpaceModifierInstanceForm::IsExpired()
 {
@@ -50,6 +51,7 @@ bool ImageSpaceModifierInstanceForm::IsExpired()
 }
 
 // @fnv 0x005297e0
+// src: XBOX_DEBUG_PDB 0x005297e0
 // pdb: ImageSpaceModifierInstanceForm::Apply | ImageSpaceModifierInstance.obj | debug, upstream name already matches, high
 // pdb locals: fcurrentTime, fpercent
 void ImageSpaceModifierInstanceForm::Apply()
@@ -92,6 +94,7 @@ void ImageSpaceModifierInstanceForm::Apply()
 }
 
 // @fnv 0x0052a920
+// src: XBOX_DEBUG_PDB 0x0052a920
 // pdb: ImageSpaceModifierInstanceTemp::IsExpired | ImageSpaceModifierInstance.obj | debug, upstream name already matches, high
 // pdb locals: bexpired
 bool ImageSpaceModifierInstanceTemp::IsExpired()
@@ -104,6 +107,7 @@ bool ImageSpaceModifierInstanceTemp::IsExpired()
 
 // Creates an ImageSpaceModifierInstanceForm for the given modifier, appends it to a list, plays its intro sound, and returns the instance.
 // @fnv 0x005299a0
+// src: XBOX_RETAIL_PDB 0x005299a0
 // pdb: ImageSpaceModifierInstanceForm::Trigger | ImageSpaceModifierInstance.obj | retail, upstream name already matches, high
 // pdb params: apMod, afStrength, apTarget
 // pdb locals: pmod
@@ -113,8 +117,8 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Trigger(TESImage
     ImageSpaceModifierInstanceForm* instance = NULL;
     if (apMod)
     {
-        instance = new ImageSpaceModifierInstanceForm(apMod, DAT_0102d270, afStrength, apTarget);
-        reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->FUN_0043b5d0())->AddTail(instance);
+        instance = new ImageSpaceModifierInstanceForm(apMod, kFloat_m10001, afStrength, apTarget);
+        reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->GetData())->AddTail(instance);
         if (apMod->GetIntroSound())
             ((BSAudio::GetSingleton()->*reinterpret_cast<SoundHandleByFormID>(static_cast<BSSoundHandle (BSAudio::*)(unsigned int, unsigned int, bool)>(&BSAudio::GetSoundHandleByFormID)))(
                 apMod->GetIntroSound()->GetFormID(), 0x200000, false).*reinterpret_cast<SoundHandlePlay>(&BSSoundHandle::Play))();
@@ -147,6 +151,7 @@ FNV_STATIC_ASSERT(offsetof(ImageSpaceModifierInstanceDOF, m_fMaskConstant) == 40
 FNV_STATIC_ASSERT(offsetof(ImageSpaceModifierInstanceDOF, Mode) == 44);
 
 // @fnv 0x0052a670
+// src: XBOX_RETAIL_PDB 0x0052a670
 // pdb: ImageSpaceModifierInstanceDRB::Apply | ImageSpaceModifierInstance.obj | retail, upstream name already matches, high
 // pdb locals: pmanager
 void ImageSpaceModifierInstanceDRB::Apply()
@@ -168,6 +173,7 @@ void ImageSpaceModifierInstanceDRB::Apply()
 }
 
 // @fnv 0x0052a060
+// src: XBOX_RETAIL_PDB 0x0052a060
 // pdb: ImageSpaceModifierInstanceDOF::Apply | ImageSpaceModifierInstance.obj | retail, upstream name already matches, high
 // pdb locals: pmanager
 void ImageSpaceModifierInstanceDOF::Apply()
@@ -198,6 +204,7 @@ inline void NiRefObject::IncRefCount()
     NiAtomicIncrement(m_uiRefCount);
 }
 // @fnv 0x00529c90
+// src: XBOX_RETAIL_PDB 0x00529c90
 // pdb: ImageSpaceModifierInstanceForm::Stop | ImageSpaceModifierInstance.obj | retail, upstream name already matches, high
 // pdb params: apMod
 // pdb locals: pkList, bHasPlayed, pinstance
@@ -206,7 +213,7 @@ void ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier* apMod)
     if (!apMod)
         return;
     bool playedSound = false;
-    BSSimpleList<NiPointer<ImageSpaceModifierInstance> >* node = reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->FUN_0043b5d0());
+    BSSimpleList<NiPointer<ImageSpaceModifierInstance> >* node = reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->GetData());
     while (node)
     {
         ImageSpaceModifierInstance* instance = node->GetItem();
@@ -227,6 +234,7 @@ void ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier* apMod)
 
 // Creates a new ImageSpaceModifierInstanceDRB with the given parameters, appends it to the image space modifier list, and returns it.
 // @fnv 0x0052a780
+// src: XBOX_RETAIL_PDB 0x0052a780
 // pdb: ImageSpaceModifierInstanceDRB::Trigger | ImageSpaceModifierInstance.obj | retail, upstream name already matches, high
 // pdb params: afDistance, afRange, aMode, afStrength, afRampup, afStart, afRampdown, afDownStart, aCenter, afDuration
 // pdb locals: pinstance
@@ -237,8 +245,8 @@ ImageSpaceModifierInstanceDRB* ImageSpaceModifierInstanceDRB::Trigger(float afDi
                                                                       float afDuration)
 {
     ImageSpaceModifierInstanceDRB* instance = new ImageSpaceModifierInstanceDRB(
-        afStrength, DAT_0102d270, NULL, afDuration, aMode, afDistance, afRange, afRampup, afStart, afRampdown, afDownStart, aCenter);
-    reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->FUN_0043b5d0())->AddTail(instance);
+        afStrength, kFloat_m10001, NULL, afDuration, aMode, afDistance, afRange, afRampup, afStart, afRampdown, afDownStart, aCenter);
+    reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->GetData())->AddTail(instance);
     return instance;
 }
 
@@ -249,13 +257,14 @@ ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF::CreateAndRegister(
                                                                                 float mask, float duration)
 {
     ImageSpaceModifierInstanceDOF* instance =
-        new ImageSpaceModifierInstanceDOF(strength, DAT_0102d270, mode, distance, range, mask, NULL, duration);
-    reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->FUN_0043b5d0())->AddTail(instance);
+        new ImageSpaceModifierInstanceDOF(strength, kFloat_m10001, mode, distance, range, mask, NULL, duration);
+    reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->GetData())->AddTail(instance);
     return instance;
 }
 
 // Constructs a depth-of-field modifier instance, initializing the base temp instance and storing ramp, center, distance, range and mode values.
 // @fnv 0x0052a590
+// src: XBOX_RETAIL_PDB 0x0052a590
 // pdb: ImageSpaceModifierInstanceDRB::ImageSpaceModifierInstanceDRB | ImageSpaceModifierInstance.obj | retail, upstream name already matches, high
 // pdb params: afStrength, afStartTime, apTarget, afDuration, aMode, afDistance, afRange, afRampup, afStart, afRampdown, afDownStart, aCenter
 ImageSpaceModifierInstanceDRB::ImageSpaceModifierInstanceDRB(float afStrength, float afStartTime, NiAVObject* apTarget,
@@ -272,6 +281,7 @@ ImageSpaceModifierInstanceDRB::ImageSpaceModifierInstanceDRB(float afStrength, f
 
 // Constructs a DOF modifier instance: forwards startTime, strength, target and duration to the temp base, then stores distance, range, mask and mode.
 // @fnv 0x00529fb0
+// src: XBOX_RETAIL_PDB 0x00529fb0
 // pdb: ImageSpaceModifierInstanceDOF::ImageSpaceModifierInstanceDOF | ImageSpaceModifierInstance.obj | retail, upstream name already matches, high
 // pdb params: afStrength, afStartTime, aMode, afDistance, afRange, afMaskConst, apTarget, afDuration
 ImageSpaceModifierInstanceDOF::ImageSpaceModifierInstanceDOF(float afStrength, float afStartTime, DepthOfFieldMode aMode,
@@ -287,6 +297,7 @@ ImageSpaceModifierInstanceDOF::ImageSpaceModifierInstanceDOF(float afStrength, f
 
 // Constructs a temporary image space modifier instance, forwarding strength, start time and target to the base and storing the duration.
 // @fnv 0x0052a8b0
+// src: XBOX_DEBUG_PDB 0x0052a8b0
 // pdb: ImageSpaceModifierInstanceTemp::ImageSpaceModifierInstanceTemp | ImageSpaceModifierInstance.obj | debug, upstream name already matches, high
 // pdb params: afStartTime, afStrength, apTarget, afDuration
 ImageSpaceModifierInstanceTemp::ImageSpaceModifierInstanceTemp(float afStartTime, float afStrength, NiAVObject* apTarget,
@@ -303,6 +314,7 @@ void ImageSpaceModifierInstanceDOF::DestroyMembers()
 }
 
 // @fnv 0x0052a040
+// src: XBOX_DEBUG_PDB 0x0052a040
 // pdb: ImageSpaceModifierInstanceTemp::~ImageSpaceModifierInstanceTemp | ImageSpaceModifierInstance.obj | debug, call graph, medium
 void ImageSpaceModifierInstanceTemp::DestroyMembers()
 {
@@ -312,7 +324,7 @@ void ImageSpaceModifierInstanceTemp::DestroyMembers()
 // @fnv 0x00529990
 float ImageSpaceModifierInstance::GetTime()
 {
-    return DAT_011c96fc;
+    return g_fImageSpaceModifierTime;
 }
 
 // Explicit readable equivalent of the compiler's scalar deleting destructor.
@@ -329,13 +341,13 @@ void* ImageSpaceModifierInstanceDOF::ScalarDeletingDestructor(unsigned int flags
 
 // Walks the image space modifier instance list from g_TES and removes every entry matching apInstance.
 // @fnv 0x005293f0
-// src: XBOX_PDB 0x005293f0
+// src: XBOX_RETAIL_PDB 0x005293f0
 // pdb: ImageSpaceModifierInstance::Stop | ImageSpaceModifierInstance.obj | retail, upstream name already matches, high
 // pdb params: apInstance
 // pdb locals: pkList, pinstance
 void __cdecl ImageSpaceModifierInstance_Stop(ImageSpaceModifierInstance* apInstance)
 {
-    BSSimpleList<NiPointer<ImageSpaceModifierInstance> >* pkList = reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->FUN_0043b5d0());
+    BSSimpleList<NiPointer<ImageSpaceModifierInstance> >* pkList = reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->GetData());
     while (pkList)
     {
         ImageSpaceModifierInstance* pinstance = pkList->GetItem();
@@ -364,6 +376,7 @@ void* ImageSpaceModifierInstanceForm::Destroy(unsigned int flags)
 
 // Destructor that clears the NiPointer member by assigning null to it.
 // @fnv 0x00529690
+// src: XBOX_RETAIL_PDB 0x00529690
 // pdb: ImageSpaceModifierInstanceForm::~ImageSpaceModifierInstanceForm | ImageSpaceModifierInstance.obj | retail, upstream name already matches, high
 ImageSpaceModifierInstanceForm::~ImageSpaceModifierInstanceForm()
 {
@@ -371,6 +384,7 @@ ImageSpaceModifierInstanceForm::~ImageSpaceModifierInstanceForm()
 }
 
 // @fnv 0x00529540
+// src: XBOX_RETAIL_PDB 0x00529540
 // pdb: ImageSpaceModifierInstance::ImageSpaceModifierInstance | ImageSpaceModifierInstance.obj | retail, upstream name already matches, high
 // pdb params: afStrength, afStartTime, apTarget
 ImageSpaceModifierInstance::ImageSpaceModifierInstance(float afStrength, float afStartTime, NiAVObject* apTarget)
@@ -389,40 +403,43 @@ struct NiPtrNode
     ~NiPtrNode();
     NiNode* m_pObject;
 };
-struct FUN_00a5d3d0
+struct NiRefObject_Class_00a5d3d0
 {
     virtual void vfn_0();
-    ~FUN_00a5d3d0();
+    ~NiRefObject_Class_00a5d3d0();
     unsigned int m_uiRefCount;
 };
-struct FUN_005295c0 : public FUN_00a5d3d0
+struct ImageSpaceModifierInstance_View : public NiRefObject_Class_00a5d3d0
 {
     bool m_bHasBeenApplied;
     float fWaterLevelItem;
     NiPtrNode m_spTargetObject;
-    ~FUN_005295c0();
+    ~ImageSpaceModifierInstance_View();
 };
 // @fnv 0x005295c0
+// src: XBOX_RETAIL_PDB 0x005295c0
 // pdb: ImageSpaceModifierInstance::~ImageSpaceModifierInstance | ImageSpaceModifierInstance.obj | retail, call graph (shared callers), high
-FUN_005295c0::~FUN_005295c0()
+ImageSpaceModifierInstance_View::~ImageSpaceModifierInstance_View()
 {
     m_spTargetObject = 0;
 }
 
 struct InstanceDeleteFlags { unsigned int value; };
 
-extern "C" const char* const g_011f36dc_arg1;
+extern "C" const char* const g_kControllerSequenceRTTI_arg1;
 
 // @fnv 0x00529530
+// src: GUESS 0x00529530 (confidence: medium)
 const char* const* __fastcall GetInstanceArg1Ptr(ImageSpaceModifierInstance*)
 {
-    return &g_011f36dc_arg1;
+    return &g_kControllerSequenceRTTI_arg1;
 }
 
 void* _delete(void*, unsigned int);
 
 // Calls Destruct on this instance and, when flags has bit 0 set, frees it with _delete; returns this.
 // @fnv 0x00529630
+// src: EXE 0x00529630
 // pdb: ImageSpaceModifierInstance::`scalar deleting destructor' | ImageSpaceModifierInstance.obj | retail, vtable slot, high
 ImageSpaceModifierInstance* __fastcall DeleteImageSpaceModifierInstance(ImageSpaceModifierInstance* self, InstanceDeleteFlags flags)
 {
@@ -432,7 +449,7 @@ ImageSpaceModifierInstance* __fastcall DeleteImageSpaceModifierInstance(ImageSpa
     return self;
 }
 
-namespace fnv_0052a620 {
+namespace fnv_DeleteImageSpaceModifierInstanceDRB {
 extern "C" void _delete(void* p, unsigned int size);
 
 // Destroys the object's members and, when flags has bit 0 set, frees the 0x44-byte object; returns this.
@@ -442,12 +459,12 @@ void* __fastcall DeleteImageSpaceModifierInstanceDRB(ImageSpaceModifierInstanceD
 {
     reinterpret_cast<ImageSpaceModifierInstanceDOF*>(self)->DestroyMembers();
     if (flags.value & 1)
-        fnv_0052a620::_delete(self, 0x44);
+        fnv_DeleteImageSpaceModifierInstanceDRB::_delete(self, 0x44);
     return self;
 }
-}  // namespace fnv_0052a620
+}  // namespace fnv_DeleteImageSpaceModifierInstanceDRB
 
-namespace fnv_0052a8f0 {
+namespace fnv_DestroyImageSpaceModifierInstanceTemp {
 extern "C" void* __cdecl _delete(void* ptr, unsigned int size);
 
 
@@ -458,16 +475,17 @@ void* __fastcall DeleteImageSpaceModifierInstanceTemp(ImageSpaceModifierInstance
 {
     self->ImageSpaceModifierInstanceTemp::~ImageSpaceModifierInstanceTemp();
     if (flags.value & 1)
-        fnv_0052a8f0::_delete(self, 0x20);
+        fnv_DestroyImageSpaceModifierInstanceTemp::_delete(self, 0x20);
     return self;
 }
-}  // namespace fnv_0052a8f0
+}  // namespace fnv_DestroyImageSpaceModifierInstanceTemp
 
 struct DebugStringBuffer { char* value; };
 
 int _sprintf_s(char*, unsigned int, const char*, ...);
 // Writes the DOF distance, range and strength values into apBuffer with _sprintf_s.
 // @fnv 0x0052a240
+// src: XBOX_RETAIL_PDB 0x0052a240
 // pdb: ImageSpaceModifierInstanceDOF::PrintInfo | ImageSpaceModifierInstance.obj | retail, string-set bridge, high
 // pdb params: apBuffer
 void __fastcall FormatDofParams(ImageSpaceModifierInstanceDOF* self, DebugStringBuffer apBuffer)
@@ -477,6 +495,7 @@ void __fastcall FormatDofParams(ImageSpaceModifierInstanceDOF* self, DebugString
 
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 // @fnv 0x0052a880
+// src: XBOX_DEBUG_PDB 0x0052a880
 // pdb: ImageSpaceModifierInstanceDRB::PrintInfo | ImageSpaceModifierInstance.obj | debug, unique string literal, high
 // pdb params: apBuffer
 void __fastcall WriteDepthRadialBlurLabel(ImageSpaceModifierInstanceDRB* self, DebugStringBuffer apBuffer)
@@ -491,16 +510,18 @@ bool TESImageSpaceModifier::GetAnimatable()
 }
 
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
-extern const char str_0102d408[];
+extern const char str_RBRampupStartRampdownDownStartStr[];
 // @fnv 0x0052a530
+// src: XBOX_RETAIL_PDB 0x0052a530
 // pdb: ImageSpaceModifierInstanceRB::PrintInfo | ImageSpaceModifierInstance.obj | retail, string-set bridge, high
 // pdb params: apBuffer
 void ImageSpaceModifierInstanceRB::vf38(char* apBuffer)
 {
-    _sprintf_s(apBuffer, 0x800, str_0102d408, m_fRampUp, fStart, m_fRampDown, m_fRampDownStart, fStrength);
+    _sprintf_s(apBuffer, 0x800, str_RBRampupStartRampdownDownStartStr, m_fRampUp, fStart, m_fRampDown, m_fRampDownStart, fStrength);
 }
 
 // @fnv 0x00529490
+// src: XBOX_RETAIL_PDB 0x00529490
 // pdb: ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm | ImageSpaceModifierInstance.obj | retail, call graph, medium
 ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm()
     : ImageSpaceModifierInstance(0.0f, 0.0f, 0), pImageSpaceMod(0), pLastImageSpaceMod(0),
@@ -511,6 +532,7 @@ ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm()
 
 // Constructs an ImageSpaceModifierInstance from a modifier, start, strength and target, initializing the modifier pointer and clearing the remaining fields.
 // @fnv 0x00529700
+// src: XBOX_RETAIL_PDB 0x00529700
 // pdb: ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm | ImageSpaceModifierInstance.obj | retail, call graph (shared callers), high
 ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm(TESImageSpaceModifier* apMod, float afStartTime, float afStrength, NiAVObject* apTarget)
     : ImageSpaceModifierInstance(afStrength, afStartTime, apTarget), pImageSpaceMod(apMod),
@@ -550,6 +572,7 @@ bool ImageSpaceModifierInstanceForm::Blend(TESImageSpaceModifier* pModifier, flo
 ImageSpaceManager* BSShaderManager_GetImageSpaceManager(void);
 
 // @fnv 0x0052a330
+// src: XBOX_RETAIL_PDB 0x0052a330
 // pdb: ImageSpaceModifierInstanceRB::Apply | ImageSpaceModifierInstance.obj | retail, vtable slot, high
 // pdb locals: pmanager
 void ImageSpaceModifierInstanceRB::vf36()
@@ -590,7 +613,7 @@ ImageSpaceModifierInstanceForm* __cdecl ImageSpaceModifierInstanceForm_TriggerIf
     ImageSpaceModifierInstanceForm* pInstance = 0;
     if (apMod)
     {
-        BSSimpleList<NiPointer<ImageSpaceModifierInstance> >* pIter = reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->FUN_0043b5d0());
+        BSSimpleList<NiPointer<ImageSpaceModifierInstance> >* pIter = reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->GetData());
         while (pIter)
         {
             ImageSpaceModifierInstance* pCurrent = pIter->GetItem();
@@ -604,8 +627,8 @@ ImageSpaceModifierInstanceForm* __cdecl ImageSpaceModifierInstanceForm_TriggerIf
         }
         if (!bFound)
         {
-            pInstance = new ImageSpaceModifierInstanceForm(apMod, DAT_0102d270, afStrength, apTarget);
-            reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->FUN_0043b5d0())->AddTail(pInstance);
+            pInstance = new ImageSpaceModifierInstanceForm(apMod, kFloat_m10001, afStrength, apTarget);
+            reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->GetData())->AddTail(pInstance);
             if (apMod->GetIntroSound())
             {
                 ((BSAudio::GetSingleton()->*reinterpret_cast<SoundHandleByFormID>(static_cast<BSSoundHandle (BSAudio::*)(unsigned int, unsigned int, bool)>(&BSAudio::GetSoundHandleByFormID)))(
@@ -616,13 +639,14 @@ ImageSpaceModifierInstanceForm* __cdecl ImageSpaceModifierInstanceForm_TriggerIf
     return pInstance;
 }
 
-extern const char DAT_0102d288[];
-extern const char DAT_01020770[];
-extern const char str_0102d294[];
-extern const char str_0102d28c[];
-extern const char str_0102d274[];
+extern const char g_szWeatherModifierTag[];
+extern const char xszSpace[];
+extern const char str_NULL[];
+extern const char str_B[];
+extern const char str_Str[];
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 // @fnv 0x00529ec0
+// src: XBOX_RETAIL_PDB 0x00529ec0
 // pdb: ImageSpaceModifierInstanceForm::PrintInfo | ImageSpaceModifierInstance.obj | retail, string-set bridge, high
 // pdb params: apBuffer
 void ImageSpaceModifierInstanceForm::FormatDebugString(char* apBuffer)
@@ -633,13 +657,14 @@ void ImageSpaceModifierInstanceForm::FormatDebugString(char* apBuffer)
     }
     else
     {
-        _sprintf_s(apBuffer, 0x800, "%s %s Str: %1.3f ", (bIsWeather != 0) ? DAT_0102d288 : DAT_01020770,
+        _sprintf_s(apBuffer, 0x800, "%s %s Str: %1.3f ", (bIsWeather != 0) ? g_szWeatherModifierTag : xszSpace,
                    (pImageSpaceMod != 0) ? pImageSpaceMod->GetName() : "(NULL)", (double)fStrength);
     }
 }
 
 // Initializes an ImageSpaceModifierInstanceTemp from the given parameters and stores the ramp-up, ramp-down, down-start and center values.
 // @fnv 0x0052a290
+// src: XBOX_RETAIL_PDB 0x0052a290
 // pdb: ImageSpaceModifierInstanceRB::ImageSpaceModifierInstanceRB | ImageSpaceModifierInstance.obj | retail, upstream name already matches, high
 // pdb params: afStrength, afStartTime, apTarget, afDuration, afRampup, afStart, afRampdown, afDownStart, aCenter
 ImageSpaceModifierInstanceRB::ImageSpaceModifierInstanceRB(float afStrength, float afStartTime, NiAVObject* apTarget, float afDuration, float afRampup, float afStart, float afRampdown,
@@ -649,11 +674,11 @@ ImageSpaceModifierInstanceRB::ImageSpaceModifierInstanceRB(float afStrength, flo
 {
 }
 
-namespace fnv_0052a440 {
+namespace fnv_Trigger {
 
 // Allocates an ImageSpaceModifierInstanceRB with the given parameters, appends it to the modifier list, and returns it.
 // @fnv 0x0052a440
-// src: XBOX_PDB 0x0052a440
+// src: XBOX_RETAIL_PDB 0x0052a440
 // pdb: ImageSpaceModifierInstanceRB::Trigger | ImageSpaceModifierInstance.obj | retail, upstream name already matches, high
 // pdb params: afStrength, afRampup, afStart, afRampdown, afDownStart, apTarget, afDuration
 // pdb locals: pinstance
@@ -661,11 +686,11 @@ ImageSpaceModifierInstance* __cdecl ImageSpaceModifierInstanceRB_Trigger(float a
                                                  float afDownStart, const NiPoint2& aCenter, float afDuration)
 {
     ImageSpaceModifierInstanceRB* p = new ImageSpaceModifierInstanceRB(
-        afStrength, DAT_0102d270, 0, afDuration, afRampup, afStart, afRampdown, afDownStart, aCenter);
-    reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->FUN_0043b5d0())->AddTail(p);
+        afStrength, kFloat_m10001, 0, afDuration, afRampup, afStart, afRampdown, afDownStart, aCenter);
+    reinterpret_cast<BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*>(g_TES->GetData())->AddTail(p);
     return p;
 }
-}  // namespace fnv_0052a440
+}  // namespace fnv_Trigger
 
 extern "C" void _operator_delete_sized(void* apMemory, unsigned int aSize);
 
@@ -707,7 +732,7 @@ typedef void (BSAudioManager::*AudioMessageSender)(SOUND_MSG, unsigned int, int,
 
 // Sends SOUND_MSG_ENTER_DIALOGUE to the audio manager with no target object or position.
 // @fnv 0x00ad85a0
-// src: XBOX_PDB 0x00ad85a0
+// src: XBOX_RETAIL_PDB 0x00ad85a0
 // pdb: BSAudio::EnterDialogue | BSAudio.obj | retail, upstream name already matches, high
 void BSAudio::EnterDialogue()
 {

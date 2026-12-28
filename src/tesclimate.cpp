@@ -13,6 +13,7 @@
 #include <new>
 
 // @fnv 0x0052aaa0
+// src: XBOX_RETAIL_PDB 0x0052aaa0
 // pdb: TESClimate::TESClimate | TESClimate.obj | retail, upstream name already matches, high
 TESClimate::TESClimate()
 {
@@ -21,6 +22,7 @@ TESClimate::TESClimate()
 }
 
 // @fnv 0x0052ac20
+// src: XBOX_RETAIL_PDB 0x0052ac20
 // pdb: TESClimate::InitializeData | TESClimate.obj | retail, vtable slot, high
 void TESClimate::ResetFormData()
 {
@@ -29,6 +31,7 @@ void TESClimate::ResetFormData()
 }
 
 // @fnv 0x0052b0f0
+// src: XBOX_RETAIL_PDB 0x0052b0f0
 // pdb: TESClimate::MakeDefault | TESClimate.obj | retail, string-set bridge, high
 // pdb locals: pEntry
 void TESClimate::MakeDefault()
@@ -59,6 +62,7 @@ void TESClimate::MakeDefault()
 
 #include <malloc.h>
 // @fnv 0x0052ac90
+// src: XBOX_RETAIL_PDB 0x0052ac90
 // pdb: TESClimate::Load | TESClimate.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, icount
@@ -135,6 +139,7 @@ void TESClimate::SetUsesSecunda(bool abUses)
 int __cdecl MinInt(int, int);
 
 // @fnv 0x0052ac50
+// src: XBOX_DEBUG_PDB 0x0052ac50
 // pdb: TESClimate::SetMoonPhaseDays | TESClimate.obj | debug, upstream name already matches, high
 // pdb params: auiDays
 void TESClimate::SetMoonPhaseDays(unsigned int auiDays)
@@ -145,6 +150,7 @@ void TESClimate::SetMoonPhaseDays(unsigned int auiDays)
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 
 // @fnv 0x0052ae80
+// src: XBOX_RETAIL_PDB 0x0052ae80
 // pdb: TESClimate::Save | TESClimate.obj | retail, vtable slot, high
 // pdb locals: i
 void TESClimate::SaveForm()
@@ -160,6 +166,7 @@ void TESClimate::SaveForm()
 }
 
 // @fnv 0x0052afe0
+// src: XBOX_RETAIL_PDB 0x0052afe0
 // pdb: TESClimate::Compare | TESClimate.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp, i
@@ -193,6 +200,7 @@ bool TESClimate::Compare(TESForm* apCompare)
 }
 
 // @fnv 0x0052ab80
+// src: XBOX_RETAIL_PDB 0x0052ab80
 // pdb: TESClimate::~TESClimate | TESClimate.obj | retail, upstream name already matches, high
 TESClimate::~TESClimate()
 {
@@ -200,6 +208,7 @@ TESClimate::~TESClimate()
 }
 
 // @fnv 0x0052af10
+// src: XBOX_RETAIL_PDB 0x0052af10
 // pdb: TESClimate::Copy | TESClimate.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy, i

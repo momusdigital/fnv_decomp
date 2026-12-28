@@ -121,6 +121,7 @@ struct RagdollOperations : BGSRagdoll
 };
 
 // @fnv 0x005edd00
+// src: XBOX_RETAIL_PDB 0x005edd00
 // pdb: BGSRagdoll::InitializeData | BGSRagdoll.obj | retail, vtable slot, high
 // pdb locals: ui
 void BGSRagdoll::ResetFormData()
@@ -210,6 +211,7 @@ void BGSRagdoll::ResetFormData()
 }
 
 // @fnv 0x005ed680
+// src: XBOX_RETAIL_PDB 0x005ed680
 // pdb: BGSRagdoll::BGSRagdoll | BGSRagdoll.obj | retail, upstream name already matches, high
 BGSRagdoll::BGSRagdoll()
 {
@@ -218,6 +220,7 @@ BGSRagdoll::BGSRagdoll()
 }
 
 // @fnv 0x005eea20
+// src: XBOX_RETAIL_PDB 0x005eea20
 // pdb: BGSRagdoll::InitItem | BGSRagdoll.obj | retail, string-set bridge, high
 // pdb locals: uitemp
 void BGSRagdoll::InitItem()
@@ -252,6 +255,7 @@ void BGSRagdoll::InitItem()
 
 // Reads a BGSRagdoll record from a TESFile, handling EDID, OBND, MODL/MODT, DATA, XNAM, TNAM, RAFD, RAFB, RAPS and ANAM chunks.
 // @fnv 0x005ee640
+// src: XBOX_RETAIL_PDB 0x005ee640
 // pdb: BGSRagdoll::Load | BGSRagdoll.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage, saveStruct, itempint, isize, i, ptemp
@@ -365,7 +369,7 @@ void __fastcall RagdollFeedbackData_RagdollFeedbackSystemData_RagdollFeedbackSys
 void __fastcall BSSimpleArray_short_1024_BSSimpleArray_short_1024(void*);
 
 // @fnv 0x005ed760
-// src: XBOX_DEBUG_PDB 0x005ed760 (was COMMUNITY)
+// src: XBOX_DEBUG_PDB 0x005ed760
 // pdb: RagdollFeedbackData::RagdollFeedbackData | BGSRagdoll.obj | debug, call graph, high
 void* __fastcall RagdollFeedbackData_ctor(char* pThis)
 {
@@ -375,26 +379,26 @@ void* __fastcall RagdollFeedbackData_ctor(char* pThis)
     return pThis;
 }
 
-extern float const g_011c3bb8_arg1;
-extern float const g_011d8aa4_arg1;
-extern float DAT_010231a8;
+extern float const fLODFadeOutPercent_default;
+extern float const fXenonMenuDpadRepeatSpeed_default;
+extern float kFloat_0p4_010231a8;
 
 // Fills the 15-element float/int block at pThis with constant values and returns pThis.
 // @fnv 0x005ed790
 // src: XBOX_PDB 0x005ed790
 void* __fastcall RagdollFeedbackData_RagdollFeedbackSystemData_RagdollFeedbackSystemData(float* pThis)
 {
-    pThis[0] = g_011c3bb8_arg1;
+    pThis[0] = fLODFadeOutPercent_default;
     pThis[1] = 0.8f;
-    pThis[2] = DAT_010231a8;
+    pThis[2] = kFloat_0p4_010231a8;
     pThis[3] = 0.2f;
     pThis[4] = 0.1f;
     pThis[5] = 0.3f;
     pThis[6] = 0.0f;
     pThis[7] = 50.0f;
     pThis[8] = 50.0f;
-    pThis[9] = g_011d8aa4_arg1;
-    pThis[10] = g_011d8aa4_arg1;
+    pThis[9] = fXenonMenuDpadRepeatSpeed_default;
+    pThis[10] = fXenonMenuDpadRepeatSpeed_default;
     pThis[11] = 50.0f;
     pThis[12] = 50.0f;
     ((int*)pThis)[13] = 10000;
@@ -417,14 +421,15 @@ struct FootIKConstruction
 };
 
 // @fnv 0x005ed850
+// src: XBOX_DEBUG_PDB 0x005ed850
 // pdb: FootIK_DATA::FootIK_DATA | BGSRagdoll.obj | debug, call graph, medium
 FootIKConstruction::FootIKConstruction() : bEnabled(false)
 {}
 
 // Sets the first seven floats of pThis to 0.0f and returns pThis.
 // @fnv 0x005ed8c0
-// src: GUESS 0x005ed8c0 (confidence: low)
-float* __fastcall Object_ComputeValue_005ed8c0(float* pThis)
+// src: GUESS 0x005ed8c0 (confidence: high)
+float* __fastcall ZeroSevenFloats(float* pThis)
 {
     pThis[0] = 0.0f;
     pThis[1] = 0.0f;
@@ -437,11 +442,13 @@ float* __fastcall Object_ComputeValue_005ed8c0(float* pThis)
 }
 
 // @fnv 0x005ed910
+// src: XBOX_DEBUG_PDB 0x005ed910
 // pdb: LookIK_DATA::LookIK_DATA | BGSRagdoll.obj | debug, upstream name already matches, high
 LookIK_DATA::LookIK_DATA() : bEnabled(false)
 {}
 
 // @fnv 0x005ed980
+// src: XBOX_DEBUG_PDB 0x005ed980
 // pdb: GrabIK_DATA::GrabIK_DATA | BGSRagdoll.obj | debug, upstream name already matches, high
 GrabIK_DATA::GrabIK_DATA() : bEnabled(false)
 {}
@@ -471,6 +478,7 @@ void* __fastcall InitDefaults(char* pThis)
 
 // Byte-swaps four consecutive 16-bit values starting at thisPtr via BSEndian.
 // @fnv 0x005ee510
+// src: XBOX_DEBUG_PDB 0x005ee510
 // pdb: RagdollSaveStruct::Endian | BGSRagdoll.obj | debug, object-file gap fill, medium
 void SaveMetadata::SwapEndianFourShorts()
 {
@@ -564,10 +572,11 @@ void PoseMatching_DATA::Copy(const RagdollFeedbackProfile& arData)
     *(float*)((char*)this + 0x20) = *(const float*)((const char*)&arData + 0x20);
 }
 
-namespace fnv_005edfb0 {
+namespace fnv_ClearData {
 
 // Frees each element of three arrays at offsets 0xb0, 0xd4 and 0xf8, then clears those arrays and the objects at 0x80, 0xc0, 0xe4 and 0x108.
 // @fnv 0x005edfb0
+// src: XBOX_RETAIL_PDB 0x005edfb0
 // pdb: BGSRagdoll::ClearData | BGSRagdoll.obj | retail, vtable slot, high
 // pdb locals: ui
 void __fastcall ClearRagdollData(BGSRagdoll* ragdoll)
@@ -589,12 +598,13 @@ void __fastcall ClearRagdollData(BGSRagdoll* ragdoll)
     ((BSSimpleArray<SandboxProcedureData, 1024>*)((char*)ragdoll + 0x108))->Clear(true);
     ((BSSimpleArray<SandboxProcedureData, 1024>*)((char*)ragdoll + 0xf8))->Clear(true);
 }
-}  // namespace fnv_005edfb0
+}  // namespace fnv_ClearData
 
 void __cdecl BSEndian(unsigned int*, EndianSizeTag<4>);
 
 // Byte-swaps each of the 15 unsigned int fields of this struct via BSEndian.
 // @fnv 0x005ee380
+// src: XBOX_DEBUG_PDB 0x005ee380
 // pdb: RagdollFeedbackData::RagdollFeedbackSystemData::Endian | BGSRagdoll.obj | debug, object-file gap fill, medium
 void __fastcall SwapRagdollFeedbackEndian(RagdollFeedbackData__RagdollFeedbackSystemData* data)
 {
@@ -619,6 +629,7 @@ void __cdecl BSEndian(unsigned int*, EndianSizeTag<4>);
 
 // Byte-swaps the three 16-bit and four 32-bit fields of the struct via BSEndian.
 // @fnv 0x005ee580
+// src: XBOX_DEBUG_PDB 0x005ee580
 // pdb: PoseMatching_DATA::PoseMatching_System_DATA::Endian | BGSRagdoll.obj | debug, object-file gap fill, medium
 void __fastcall SwapPoseMatchingEndian(PoseMatching_DATA__PoseMatching_System_DATA* data)
 {
@@ -634,6 +645,7 @@ void __fastcall SwapPoseMatchingEndian(PoseMatching_DATA__PoseMatching_System_DA
 
 // Casts apCopy to BGSRagdoll, then copies its fields and embedded sub-objects into this ragdoll.
 // @fnv 0x005eeb70
+// src: XBOX_RETAIL_PDB 0x005eeb70
 // pdb: BGSRagdoll::Copy | BGSRagdoll.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -656,6 +668,7 @@ void RagdollOperations::CopyData(TESForm* apCopy)
 
 // Compares this BGSRagdoll with apCompare field by field, returning true if any compared member differs or the cast fails.
 // @fnv 0x005eec60
+// src: XBOX_RETAIL_PDB 0x005eec60
 // pdb: BGSRagdoll::Compare | BGSRagdoll.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -684,10 +697,11 @@ bool RagdollOperations::Differs(TESForm* apCompare)
 }
 
 
-extern int DAT_010472d0;
+extern int BSSimpleArray_PBD_0EAA_vtable;
 
 // The constructor and destructor store the BSSimpleArray<char const *,1024> vftable 0x010472d0.
 // @fnv 0x005eede0
+// src: XBOX_DEBUG_PDB 0x005eede0
 // pdb: BSSimpleArray<char const *,1024>::BSSimpleArray<char const *,1024> | BGSRagdoll.obj | debug, call graph (shared callers), high
 template <>
 BSSimpleArray<const char*, 1024>::BSSimpleArray()
@@ -696,6 +710,7 @@ BSSimpleArray<const char*, 1024>::BSSimpleArray()
 }
 
 // @fnv 0x005eee10
+// src: XBOX_DEBUG_PDB 0x005eee10
 // pdb: BSSimpleArray<char const *,1024>::~BSSimpleArray<char const *,1024> | BGSRagdoll.obj | debug, call graph (shared callers), high
 template <>
 BSSimpleArray<const char*, 1024>::~BSSimpleArray()
@@ -704,21 +719,24 @@ BSSimpleArray<const char*, 1024>::~BSSimpleArray()
 }
 
 // @fnv 0x005edb10
+// src: XBOX_DEBUG_PDB 0x005edb10
 // pdb: FootIK_DATA::~FootIK_DATA | BGSRagdoll.obj | debug, upstream name already matches, high
 FootIK_DATA::~FootIK_DATA()
 {}
 
 // @fnv 0x005edb70
+// src: XBOX_DEBUG_PDB 0x005edb70
 // pdb: LookIK_DATA::~LookIK_DATA | BGSRagdoll.obj | debug, upstream name already matches, high
 LookIK_DATA::~LookIK_DATA()
 {}
 
 // @fnv 0x005edbd0
+// src: XBOX_DEBUG_PDB 0x005edbd0
 // pdb: GrabIK_DATA::~GrabIK_DATA | BGSRagdoll.obj | debug, upstream name already matches, high
 GrabIK_DATA::~GrabIK_DATA()
 {}
 
-namespace fnv_005ef010 {
+namespace fnv_SetSize {
 
 // Shared array specialization lacks the virtual allocator and resize helpers.
 struct FootIKArrayResize
@@ -729,12 +747,12 @@ struct FootIKArrayResize
     unsigned int uiSize;
     unsigned int uiAllocSize;
     void ConstructSpawnItems(FootIK_DATA__FootIK_Leg_DATA* p, unsigned int n);
-    void FUN_005ef860(unsigned int newAlloc, unsigned int copy);
+    void ReallocateStorage(unsigned int newAlloc, unsigned int copy);
     void BSSimpleArray_FootIK_DATA_FootIK_Leg_DATA_1024_SetLength(unsigned int aiNewSize, bool abFreeMemory);
 };
 
 // @fnv 0x005ef010
-// src: COMMUNITY 0x005ef010
+// src: XBOX_RETAIL_PDB 0x005ef010
 // pdb: BSSimpleArray<FootIK_DATA::FootIK_Leg_DATA,1024>::SetSize | BGSRagdoll.obj | retail, call graph (shared callers), high
 // pdb params: aiNewSize, abFreeMemory
 void FootIKArrayResize::BSSimpleArray_FootIK_DATA_FootIK_Leg_DATA_1024_SetLength(unsigned int aiNewSize, bool abFreeMemory)
@@ -752,7 +770,7 @@ void FootIKArrayResize::BSSimpleArray_FootIK_DATA_FootIK_Leg_DATA_1024_SetLength
         }
         else
         {
-            FUN_005ef860(aiNewSize, uiSize);
+            ReallocateStorage(aiNewSize, uiSize);
             uiAllocSize = aiNewSize;
         }
         ConstructSpawnItems(pBuffer + uiSize, aiNewSize - uiSize);
@@ -764,7 +782,7 @@ void FootIKArrayResize::BSSimpleArray_FootIK_DATA_FootIK_Leg_DATA_1024_SetLength
         uiSize = aiNewSize;
         if (abFreeMemory && aiNewSize <= uiAllocSize >> 2)
         {
-            FUN_005ef860(aiNewSize, aiNewSize);
+            ReallocateStorage(aiNewSize, aiNewSize);
             uiAllocSize = aiNewSize;
         }
     }
@@ -774,9 +792,9 @@ void FootIKArrayResize::BSSimpleArray_FootIK_DATA_FootIK_Leg_DATA_1024_SetLength
         uiSize = aiNewSize;
     }
 }
-}  // namespace fnv_005ef010
+}  // namespace fnv_SetSize
 
-namespace fnv_005ef1f0 {
+namespace fnv_SetSize_005ef1f0 {
 
 // Shared array specialization lacks the virtual allocator and resize helpers.
 struct LookIKArrayResize
@@ -792,7 +810,7 @@ struct LookIKArrayResize
 };
 
 // @fnv 0x005ef1f0
-// src: COMMUNITY 0x005ef1f0
+// src: XBOX_RETAIL_PDB 0x005ef1f0
 // pdb: BSSimpleArray<LookIK_DATA::LookIK_Head_DATA,1024>::SetSize | BGSRagdoll.obj | retail, call graph (shared callers), high
 // pdb params: aiNewSize, abFreeMemory
 void LookIKArrayResize::BSSimpleArray_LookIK_DATA_LookIK_Head_DATA_1024_SetLength(unsigned int aiNewSize, bool abFreeMemory)
@@ -832,9 +850,9 @@ void LookIKArrayResize::BSSimpleArray_LookIK_DATA_LookIK_Head_DATA_1024_SetLengt
         uiSize = aiNewSize;
     }
 }
-}  // namespace fnv_005ef1f0
+}  // namespace fnv_SetSize_005ef1f0
 
-namespace fnv_005ef3d0 {
+namespace fnv_SetSize_005ef3d0 {
 
 // Shared array specialization lacks the virtual allocator and resize helpers.
 struct GrabIKArrayResize
@@ -844,13 +862,13 @@ struct GrabIKArrayResize
     GrabIK_DATA__GrabIK_Arm_DATA* pBuffer;
     unsigned int uiSize;
     unsigned int uiAllocSize;
-    void FUN_005efc90(unsigned int, unsigned int);
+    void ReallocateStorage(unsigned int, unsigned int);
     void ConstructItems(GrabIK_DATA__GrabIK_Arm_DATA*, unsigned int);
     void BSSimpleArray_GrabIK_DATA_GrabIK_Arm_DATA_1024_SetLength(unsigned int aiNewSize, bool abFreeMemory);
 };
 
 // @fnv 0x005ef3d0
-// src: COMMUNITY 0x005ef3d0
+// src: XBOX_RETAIL_PDB 0x005ef3d0
 // pdb: BSSimpleArray<GrabIK_DATA::GrabIK_Arm_DATA,1024>::SetSize | BGSRagdoll.obj | retail, call graph (shared callers), high
 // pdb params: aiNewSize, abFreeMemory
 void GrabIKArrayResize::BSSimpleArray_GrabIK_DATA_GrabIK_Arm_DATA_1024_SetLength(unsigned int aiNewSize, bool abFreeMemory)
@@ -868,7 +886,7 @@ void GrabIKArrayResize::BSSimpleArray_GrabIK_DATA_GrabIK_Arm_DATA_1024_SetLength
         }
         else
         {
-            FUN_005efc90(aiNewSize, uiSize);
+            ReallocateStorage(aiNewSize, uiSize);
             uiAllocSize = aiNewSize;
         }
         ConstructItems(pBuffer + uiSize, aiNewSize - uiSize);
@@ -880,7 +898,7 @@ void GrabIKArrayResize::BSSimpleArray_GrabIK_DATA_GrabIK_Arm_DATA_1024_SetLength
         uiSize = aiNewSize;
         if (abFreeMemory && aiNewSize <= uiAllocSize >> 2)
         {
-            FUN_005efc90(aiNewSize, aiNewSize);
+            ReallocateStorage(aiNewSize, aiNewSize);
             uiAllocSize = aiNewSize;
         }
     }
@@ -890,18 +908,19 @@ void GrabIKArrayResize::BSSimpleArray_GrabIK_DATA_GrabIK_Arm_DATA_1024_SetLength
         uiSize = aiNewSize;
     }
 }
-}  // namespace fnv_005ef3d0
+}  // namespace fnv_SetSize_005ef3d0
 
-namespace fnv_005ee110 {
+namespace fnv_Save {
 
 
-bool __cdecl _FUN_00401500();
-void __cdecl _FUN_00485910(unsigned int, unsigned int);
-void __cdecl _FUN_00485990(unsigned int, void*, unsigned int);
-void __cdecl TESForm_AddChunkArray16_ForwardCall_00485730(void*, void*, void*);
+bool __cdecl TESForm_QEndianSwapOnSave_00401500();
+void __cdecl AddChunk(unsigned int, unsigned int);
+void __cdecl AddChunkData(unsigned int, void*, unsigned int);
+void __cdecl ForwardAddChunkArray16(void*, void*, void*);
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 
 // @fnv 0x005ee110
+// src: XBOX_RETAIL_PDB 0x005ee110
 // pdb: BGSRagdoll::Save | BGSRagdoll.obj | retail, vtable slot, high
 // pdb locals: saveStruct, itempint
 void __fastcall SaveRagdoll(BGSRagdoll* ragdoll)
@@ -913,7 +932,7 @@ void __fastcall SaveRagdoll(BGSRagdoll* ragdoll)
     reinterpret_cast<TESModel*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x18)
         ->WriteToBuffer(0x4c444f4d, 0x54444f4d);
 
-    _FUN_00485910(0x5245564e, 1);
+    AddChunk(0x5245564e, 1);
 
     *reinterpret_cast<unsigned short*>(reinterpret_cast<unsigned char*>(&saveData) + 0x00) =
         reinterpret_cast<BSSimpleArray<SandboxProcedureData, 1024>*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x80)->GetSize();
@@ -942,50 +961,50 @@ void __fastcall SaveRagdoll(BGSRagdoll* ragdoll)
     *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(&saveData) + 0x0c) =
         *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x118);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         saveData.SwapEndianFourShorts();
 
-    _FUN_00485990(0x41544144, &saveData, 0x0e);
+    AddChunkData(0x41544144, &saveData, 0x0e);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         saveData.SwapEndianFourShorts();
 
     if (*reinterpret_cast<TESActorBase**>(reinterpret_cast<unsigned char*>(ragdoll) + 0x144))
     {
         unsigned int itempint;
         itempint = (*reinterpret_cast<TESActorBase**>(reinterpret_cast<unsigned char*>(ragdoll) + 0x144))->GetFormID();
-        _FUN_00485910(0x4d414e58, itempint);
+        AddChunk(0x4d414e58, itempint);
     }
 
     if (*reinterpret_cast<BGSBodyPartData**>(reinterpret_cast<unsigned char*>(ragdoll) + 0x140))
     {
         unsigned int itempint;
         itempint = (*reinterpret_cast<BGSBodyPartData**>(reinterpret_cast<unsigned char*>(ragdoll) + 0x140))->GetFormID();
-        _FUN_00485910(0x4d414e54, itempint);
+        AddChunk(0x4d414e54, itempint);
     }
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         SwapRagdollFeedbackEndian(reinterpret_cast<RagdollFeedbackData__RagdollFeedbackSystemData*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x44));
 
-    _FUN_00485990(0x44464152, reinterpret_cast<unsigned char*>(ragdoll) + 0x44, 0x3c);
+    AddChunkData(0x44464152, reinterpret_cast<unsigned char*>(ragdoll) + 0x44, 0x3c);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         SwapRagdollFeedbackEndian(reinterpret_cast<RagdollFeedbackData__RagdollFeedbackSystemData*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x44));
 
     if (reinterpret_cast<BSSimpleArray<SandboxProcedureData, 1024>*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x80)->GetSize() > 0)
     {
-        TESForm_AddChunkArray16_ForwardCall_00485730(reinterpret_cast<void*>(0x42464152),
+        ForwardAddChunkArray16(reinterpret_cast<void*>(0x42464152),
                      &reinterpret_cast<BSSimpleArray<unsigned short, 1024>*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x80)->GetAt(0),
                      reinterpret_cast<void*>(
                          reinterpret_cast<BSSimpleArray<SandboxProcedureData, 1024>*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x80)->GetSize()));
     }
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         SwapPoseMatchingEndian(reinterpret_cast<PoseMatching_DATA__PoseMatching_System_DATA*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x124));
 
-    _FUN_00485990(0x53504152, reinterpret_cast<unsigned char*>(ragdoll) + 0x124, 0x18);
+    AddChunkData(0x53504152, reinterpret_cast<unsigned char*>(ragdoll) + 0x124, 0x18);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         SwapPoseMatchingEndian(reinterpret_cast<PoseMatching_DATA__PoseMatching_System_DATA*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x124));
 
     if (reinterpret_cast<BSStringT<char>*>(reinterpret_cast<unsigned char*>(ragdoll) + 0x11c)->Length())
@@ -1000,16 +1019,18 @@ void __fastcall SaveRagdoll(BGSRagdoll* ragdoll)
 
     reinterpret_cast<TESForm*>(ragdoll)->FinishFormRecord();
 }
-}  // namespace fnv_005ee110
+}  // namespace fnv_Save
 
 // @fnv 0x005edaf0
+// src: XBOX_DEBUG_PDB 0x005edaf0
 // pdb: RagdollFeedbackData::~RagdollFeedbackData | BGSRagdoll.obj | debug, call graph, medium
 RagdollAnimationData::~RagdollAnimationData()
 {}
 
 // @fnv 0x005edc30
+// src: XBOX_RETAIL_PDB 0x005edc30
 // pdb: BGSRagdoll::~BGSRagdoll | BGSRagdoll.obj | retail, upstream name already matches, high
 BGSRagdoll::~BGSRagdoll()
 {
-    fnv_005edfb0::ClearRagdollData(this);
+    fnv_ClearData::ClearRagdollData(this);
 }

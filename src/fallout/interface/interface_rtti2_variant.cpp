@@ -26,7 +26,7 @@ struct InterfaceGate704
 bool __cdecl Interface_IsMenuIDVisible(int, int);
 
 // @fnv 0x00704e10
-// src: XBOX_PDB 0x00704e10
+// src: XBOX_RETAIL_PDB 0x00704e10
 // pdb: Interface::UpdateActorValue | Interface.obj | retail, upstream name already matches, high
 // pdb params: aeWhich
 // pdb locals: bStatsMenuVisible, pstat, ptile

@@ -43,6 +43,7 @@ class PickupPutdownSoundRecordWriter : public BGSPickupPutdownSounds
 };
 
 // @fnv 0x00519fc0
+// src: XBOX_RETAIL_PDB 0x00519fc0
 // pdb: TESObjectIMOD::InitItem | TESObjectIMOD.obj | retail, upstream name already matches, high
 void TESObjectIMOD::InitItem()
 {
@@ -57,6 +58,7 @@ void TESObjectIMOD::InitItem()
 
 // Loads a TESObjectIMOD record: reads the header, then dispatches each chunk to its loader until no chunks remain, returning true.
 // @fnv 0x0051a030
+// src: XBOX_RETAIL_PDB 0x0051a030
 // pdb: TESObjectIMOD::Load | TESObjectIMOD.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage, isize, pdata, tempint, itempint
@@ -142,6 +144,7 @@ bool TESObjectIMOD::Load(TESFile* apFile)
 }
 
 // @fnv 0x00519cc0
+// src: XBOX_RETAIL_PDB 0x00519cc0
 // pdb: TESObjectIMOD::TESObjectIMOD | TESObjectIMOD.obj | retail, upstream name already matches, high
 TESObjectIMOD::TESObjectIMOD()
 {
@@ -150,15 +153,17 @@ TESObjectIMOD::TESObjectIMOD()
 }
 
 // @fnv 0x0051a5d0
+// src: XBOX_RETAIL_PDB 0x0051a5d0
 // pdb: TESObjectIMOD::LoadGame | TESObjectIMOD.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void TESObjectIMOD::LoadGameLegacy(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     TESForm::LoadGameLegacy(aiFlags, aiCurrentFlags);
-    TESValueForm::LoadGame_0048ea10(aiFlags, aiCurrentFlags);
+    TESValueForm::TESValueForm_LoadGame(aiFlags, aiCurrentFlags);
 }
 
 // @fnv 0x0051a630
+// src: XBOX_RETAIL_PDB 0x0051a630
 // pdb: TESObjectIMOD::LoadGame | TESObjectIMOD.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void TESObjectIMOD::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -170,6 +175,7 @@ void TESObjectIMOD::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 extern "C" void __cdecl _Deallocate(void*);
 
 // @fnv 0x00519e40
+// src: EXE 0x00519e40
 // pdb: TESObjectIMOD::`scalar deleting destructor' | TESObjectIMOD.obj | retail, vtable slot, high
 void* TESObjectIMOD::Destroy(unsigned int flags)
 {
@@ -180,6 +186,7 @@ void* TESObjectIMOD::Destroy(unsigned int flags)
 }
 
 // @fnv 0x0051a550
+// src: XBOX_RETAIL_PDB 0x0051a550
 // pdb: TESObjectIMOD::GetSaveSize | TESObjectIMOD.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: isize
@@ -192,29 +199,32 @@ unsigned short TESObjectIMOD::GetSaveSizeLegacy(unsigned int aiFlags)
 }
 
 // @fnv 0x0051a5a0
+// src: XBOX_RETAIL_PDB 0x0051a5a0
 // pdb: TESObjectIMOD::SaveGame | TESObjectIMOD.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void TESObjectIMOD::SaveGameLegacy(unsigned int aiFlags)
 {
     TESForm::SaveGameLegacy(aiFlags);
-    TESValueForm::SaveGame_0048e9e0(aiFlags);
+    TESValueForm::TESValueForm_SaveGame(aiFlags);
 }
 
 // @fnv 0x0051a600
+// src: XBOX_RETAIL_PDB 0x0051a600
 // pdb: TESObjectIMOD::SaveGame | TESObjectIMOD.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void TESObjectIMOD::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     TESForm::SaveGame(apSaveGameBuffer);
-    TESValueForm::SaveGameBGS_0048ea40(apSaveGameBuffer);
+    TESValueForm::SaveGame_0048ea40(apSaveGameBuffer);
 }
 
 // @fnv 0x0051a420
+// src: XBOX_RETAIL_PDB 0x0051a420
 // pdb: TESObjectIMOD::Save | TESObjectIMOD.obj | retail, vtable slot, high
 void TESObjectIMOD::SaveRecord()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::SaveName_00487010();
     reinterpret_cast<TESModelRecordWriter*>(reinterpret_cast<char*>(this) + 0x3c)->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
     TESIcon::Save(0x4e4f4349);
     BGSMessageIcon::Save(0x4f43494d);
@@ -227,6 +237,7 @@ void TESObjectIMOD::SaveRecord()
 }
 
 // @fnv 0x0051a4c0
+// src: XBOX_RETAIL_PDB 0x0051a4c0
 // pdb: TESObjectIMOD::Copy | TESObjectIMOD.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pmisc
@@ -239,6 +250,7 @@ void TESObjectIMOD::CopyFrom(const TESForm* apCopy)
 }
 
 // @fnv 0x0051a500
+// src: XBOX_RETAIL_PDB 0x0051a500
 // pdb: TESObjectIMOD::Compare | TESObjectIMOD.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -254,13 +266,14 @@ bool TESObjectIMOD::Compare(TESForm* apCompare)
 }
 
 // @fnv 0x00519e70
+// src: XBOX_RETAIL_PDB 0x00519e70
 // pdb: TESObjectIMOD::~TESObjectIMOD | TESObjectIMOD.obj | retail, upstream name already matches, high
 TESObjectIMOD::~TESObjectIMOD()
 {
     Shutdown();
 }
 
-struct FUN_0051a840 : TESBoundObject,
+struct TESObjectMISC_View : TESBoundObject,
                       TESFullName,
                       TESModelTextureSwap,
                       TESIcon,
@@ -271,12 +284,13 @@ struct FUN_0051a840 : TESBoundObject,
                       BGSMessageIcon,
                       BGSPickupPutdownSounds
 {
-    virtual ~FUN_0051a840();
-    void FUN_00483710();
+    virtual ~TESObjectMISC_View();
+    void DoIdle_Class();
 };
 // @fnv 0x0051a840
+// src: XBOX_RETAIL_PDB 0x0051a840
 // pdb: TESObjectMISC::~TESObjectMISC | TESObjectMISC.obj | retail, call graph (shared callers), high
-FUN_0051a840::~FUN_0051a840()
+TESObjectMISC_View::~TESObjectMISC_View()
 {
-    FUN_00483710();
+    DoIdle_Class();
 }

@@ -11,7 +11,7 @@
 struct Child { unsigned int unk00; unsigned int unk04; };
 struct Owner { unsigned int unk00; unsigned int unk04; Child* child; unsigned int hkpCollidableMediator_getNumPrimitives(); };
 // InitWalker: thiscall (2 stack args). Stores vptr, flag word and list, walks the item list when ctx != 0, returns this.
-extern int DAT_010d40b4;
+extern int hkpCollidableMediator_vtable;
 struct __declspec(align(16)) OutSlot {
     void* m_ptr;
     unsigned int unk04;
@@ -94,7 +94,7 @@ public:
     ItemListRec* m_08;
     ListWalker* InitWalker(ItemListRec* list, CtxRec* ctx);
 };
-struct FUN_00d9e010_cls {
+struct hkpCollidableMediator {
     unsigned int unk00;
     unsigned int unk04;
     Child* child;
@@ -104,12 +104,12 @@ struct FUN_00d9e010_cls {
 
 #include <emmintrin.h>
 
-extern const __m128 DAT_011b6d70;
-extern const __m128 DAT_01267e30;
+extern const __m128 g_aabbQuantMax;
+extern const __m128 g_vZero_01267e30;
 
 __forceinline hkAabb::hkAabb() {}
 
-__declspec(noalias) void __cdecl FUN_00cf8690(hkAabbUint32* dst, const hkAabbUint32* src);
+__declspec(noalias) void __cdecl CopyBounds(hkAabbUint32* dst, const hkAabbUint32* src);
 
 class ShapeQ
 {
@@ -221,7 +221,7 @@ static __forceinline void convertToUint32WithClip(const __m128& in, const __m128
 }
 
 // @fnv 0x00d9e020
-// src: XBOX_PDB 0x00d9e020
+// src: XBOX_RETAIL_PDB 0x00d9e020
 // pdb: hkpCollidableMediator::projectPrimitive | hkpCollidableMediator.obj | retail, upstream name already matches, high
 // pdb params: primitiveId, bounds
 // pdb locals: aabb, tempAabb
@@ -231,7 +231,7 @@ void __stdcall hkpCollidableMediator_projectPrimitive(const CollidableQ* primiti
     const hkAabbUint32& bv = primitiveId->m_kBoundingVolumeData;
     if (bv.m_kMinimumCorner[0] <= bv.m_kMaximumCorner[0])
     {
-        FUN_00cf8690(&aabb32, &primitiveId->m_kBoundingVolumeData);
+        CopyBounds(&aabb32, &primitiveId->m_kBoundingVolumeData);
     }
     else
     {
@@ -239,9 +239,9 @@ void __stdcall hkpCollidableMediator_projectPrimitive(const CollidableQ* primiti
         WorldQ* world = primitiveId->getOwner()->m_pOwningWorld;
         primitiveId->m_pCollisionShape->getAabb(primitiveId->m_pMotionState, 0.0f, aabb);
         BroadPhaseQ* bp = world->m_pJobSemaphore;
-        __m128 maxVal = DAT_011b6d70;
-        convertToUint32WithClip(aabb.m_kMinimumCorner.m_vComponents, bp->m_kVectorAt40, bp->m_vScale, maxVal, DAT_01267e30, aabb32.m_kMinimumCorner);
-        convertToUint32WithClip(aabb.m_kMaximumCorner.m_vComponents, bp->m_kVectorAt50, bp->m_vScale, maxVal, DAT_01267e30, aabb32.m_kMaximumCorner);
+        __m128 maxVal = g_aabbQuantMax;
+        convertToUint32WithClip(aabb.m_kMinimumCorner.m_vComponents, bp->m_kVectorAt40, bp->m_vScale, maxVal, g_vZero_01267e30, aabb32.m_kMinimumCorner);
+        convertToUint32WithClip(aabb.m_kMaximumCorner.m_vComponents, bp->m_kVectorAt50, bp->m_vScale, maxVal, g_vZero_01267e30, aabb32.m_kMaximumCorner);
         aabb32.m_ucExpansionShift = 0;
         aabb32.m_ucExpansionMin[0] = 0;
         aabb32.m_ucExpansionMin[1] = 0;

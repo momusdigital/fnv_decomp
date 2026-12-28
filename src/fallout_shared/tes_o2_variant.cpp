@@ -16,26 +16,26 @@
 
 // src/fallout_shared/tes.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/tes.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct GlobalObject_00a7b610
+struct NiObject_GlobalObject
 {
 };
-extern GlobalObject_00a7b610 g_01202df8;
-struct FUN_00450620_shell
+extern NiObject_GlobalObject BSTempNodeManager_ms_RTTI;
+struct GetNiRTTI_Class
 {
     const NiRTTI* GetNiRTTI() const;
 };
-extern "C" void __cdecl FUN_00c44e20(BSTempNodeManager*);
-extern void __cdecl __Dummy_00b6fef0(void*, unsigned int);
-struct FUN_004512a0_shell
+extern "C" void __cdecl BSTempNodeManager_Class(BSTempNodeManager*);
+extern void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
+struct SetState_Class
 {
     unsigned char m_ucState;
     void SetState(unsigned char ucState);
 };
-extern char DAT_01189184;
+extern char g_bCanopyShadowMaskCleared;
 void GridCellArray_SetRecreateCanopyShadowMaskTexture(unsigned char value);
-extern NP DAT_011f95e8;
+extern NP g_pGrassPassTexture_1;
 void BSShaderManager_SetProjectedShadowMaskTexture(void* apTexture);
-extern unsigned char DAT_011ad86c;
+extern unsigned char g_bGrassBackgroundLoading;
 void TallGrassShaderProperty_SetUseBackgroundLoading(unsigned char value);
 struct AlchemyItem;
 struct BGSAddonNode;
@@ -93,9 +93,9 @@ struct blob12
 typedef char _sizecheck_TESDataHandler[sizeof(TESDataHandler) == 1596 ? 1 : -1];
 #endif
 #line 92
-struct FUN_004516b0_shell : public TESDataHandler
+struct GetSaveLoad_Class : public TESDataHandler
 {
-    bool FUN_004516b0();
+    bool GetSaveLoad_004516b0();
 };
 struct Actor;
 struct BGSLoadFormBuffer;
@@ -119,12 +119,12 @@ struct blob4
 typedef char _sizecheck_BGSSaveLoadGame[sizeof(BGSSaveLoadGame) == 588 ? 1 : -1];
 #endif
 #line 114
-struct FUN_004523c0_shell : public BGSSaveLoadGame
+struct GetAttaching_Class : public BGSSaveLoadGame
 {
     bool TESObjectCELL_GetAttaching();
 };
 int __fastcall GetByteAtOffset38(void*);
-struct FUN_00452420_shell
+struct GetFlag_Class
 {
     unsigned int pad0;   // +0x00
     unsigned int pad1;   // +0x04
@@ -133,39 +133,39 @@ struct FUN_00452420_shell
     unsigned int flags;  // +0x10
     bool GetFlag(unsigned int aiFlags) const;
 };
-struct FUN_00452440_shell
+struct BGSPlaceableWater_View
 {
     bool __thiscall BGSPlaceableWater_IsAutomaticWater();
 };
-struct FUN_004e32c0_shell
+struct IsLODWater_Class
 {
     bool __thiscall IsFlagSet(int aeFlag);
 };
-extern unsigned char DAT_0119b8c8;
+extern unsigned char g_bUseCanopyShadows;
 unsigned char BSTreeManager_GetUseCanopyShadows();
 int __fastcall NiTArray_char_NiTMallocInterface_char_GetEffectiveSize(void*);
-struct FUN_00453470_shell
+struct NiNode_View
 {
     int __thiscall NiNode_GetChildCount(void);
 };
-struct FUN_004534f0_shell
+struct Revert_Class
 {
-    void __thiscall FUN_004534f0(unsigned int);
+    void __thiscall Revert_004534f0(unsigned int);
 };
-struct FUN_00453500_shell
+struct BGSSaveLoadGame_SetDeferInitForms_Class
 {
     void BGSSaveLoadGame_SetDeferInitForms(bool set);
 };
 struct BSAudio;
-BSAudio* DAT_011f6d98;
+BSAudio* audioInstance_011f6d98;
 BSAudio* BSAudio_QInstance();
-extern unsigned char DAT_011f9427;
+extern unsigned char g_bSuppressShaderEffects;
 void BSShaderManager_SetInterior(unsigned char value);
 struct FNStub
 {
     char const* GetFullName() const;
 };
-struct FUN_00454b50_shell
+struct TESWorldSpace_View
 {
     char const* TESWorldSpace_GetWaterNoiseTextureName() const;
 };
@@ -174,23 +174,23 @@ struct TESFaction_RankDataView
     unsigned char* GetRankDataList(void);
     bool TESQuest_GetEnabled(void);
 };
-extern int DAT_011c56e8;
+extern int g_iAnimationCloneCountThisLoop;
 void ClearAnimationCloneCount();
-struct FUN_004565f0_shell
+struct GetMinX_Class
 {
     float m_f;
     float GetFloat();
 };
-extern const void* const g_01202e00;
-struct FUN_00458f20_shell
+extern const void* const BSTempNode_ms_RTTI;
+struct BSTempNode_GetRTTI_Class
 {
     const void* const* BSTempNode_GetRTTI() const;
 };
-extern "C" void __fastcall UpdateFields_00c5faa0(void*);
-extern int DAT_01017d24;
-struct FUN_00458f70_shell
+extern "C" void __fastcall DestroyDerivedSceneNode(void*);
+extern int BSTempNode_vtable;
+struct BSTempNode_Class
 {
-    void __thiscall SetVtableAndProcessState_00458f70();
+    void __thiscall BSTempNode_Destruct();
 };
 struct AnimIdle;
 struct Animation;
@@ -340,7 +340,7 @@ struct ModelLoader
 typedef char _sizecheck_ModelLoader[sizeof(ModelLoader) == 48 ? 1 : -1];
 #endif
 #line 331
-struct FUN_0045a5e0_shell : public ModelLoader
+struct ModelLoader_View : public ModelLoader
 {
     void ModelLoader_ReleaseFile(char*);
 };
@@ -351,7 +351,7 @@ void __cdecl BSFaceGenAnimationData_InitSDM(void);
 void __cdecl BSFaceGenModelExtraData_InitSDM(void);
 void __cdecl BSFaceGenBaseMorphExtraData_InitSDM(void);
 void __cdecl TES_InitSDM(void);
-struct FUN_0045c650_shell
+struct hkpMotion_getLinearVelocity_Class
 {
     void* hkpMotion_getLinearVelocity();
 };
@@ -359,14 +359,14 @@ struct Flt
 {
     operator unsigned int(void) const;
 };
-extern Flt g_011deb7c;
+extern Flt g_spWorldSceneGraph;
 unsigned int Main_GetWorldSceneGraph();
 struct TESObjectREFR;
 void TESObjectREFR_AddMasterParticleAddonNodes(TESObjectREFR* apNode);
 void TESObjectREFR_RemoveMasterParticleAddonNodes(TESObjectREFR* apNode);
 void TES_RangedNodeVisibilityChangedCB(TESObjectREFR* apNode, bool abVisible);
 extern "C" double _gModifierZero;
-struct FUN_00451cd0_shell
+struct TESClimate_GetVolatilityIndex_Class_00451cd0
 {
     unsigned char TESClimate_GetVolatilityIndex();
 };
@@ -378,30 +378,30 @@ struct TESObjectCELL_AddToExteriorBuffer
 {
     void AddCellToExteriorBuffer(TESObjectCELL* cell);
 };
-struct FUN_00454b90_shell
+struct AddToBuffer_Class
 {
     void AddCellToBuffer(TESObjectCELL* cell);
 };
-struct FUN_00458f30_shell
+struct BSTempNode_View
 {
-    void SetVtableAndProcessState_00458f70();
+    void BSTempNode_Destruct();
     void* DestroyIfFlagged(unsigned int flags);
 };
 void _delete(void* obj, unsigned int size);
-struct FUN_00459840_shell
+struct Revert_Class_00459840
 {
     void TES_ClearDeadCountList();
     void TES_Revert(unsigned int a);
 };
-struct FUN_0045a730_shell
+struct GetTESWaterFormList_Class
 {
     char* TESDataHandler_GetWaterForms();
 };
 extern "C" void __cdecl _Deallocate(void*);
-struct FUN_0045ae20_shell
+struct DeleteParticleObjectCache_Class_0045ae20
 {
-    void FUN_0045ae50();
-    void* FUN_0045ae20(unsigned int flags);
+    void DestroyParticleObjectCache_Class();
+    void* DeleteParticleObjectCache_Class(unsigned int flags);
 };
 
 struct ShaderBufferRecord;
@@ -418,7 +418,7 @@ struct TallGrassShaderProperty
     static GrassCacheMap* __cdecl GetCacheDataMap();
 };
 // @fnv 0x00b617b0
-// src: COMMUNITY 0x00b617b0
+// src: XBOX_DEBUG_PDB 0x00b617b0
 // pdb: TallGrassShaderProperty::ContainsChunk | TallGrassShaderProperty.obj | debug, call graph, medium
 // pdb params: aiGrassID, alTerrainChunkSeed
 // pdb locals: pgrass
@@ -464,7 +464,7 @@ class C6B540Manager
 };
 
 // @fnv 0x00c6b540
-// src: XBOX_PDB 0x00c6b540
+// src: XBOX_DEBUG_PDB 0x00c6b540
 // pdb: bhkWorld::StopBatchingAdds | bhkWorld.obj | debug, upstream name already matches, high
 // pdb params: abAllowPartial
 void C6B540Manager::bhkWorld_StopBatchingAdds(bool abAllowPartial)
@@ -507,10 +507,10 @@ struct QueryStub
     unsigned char BSOcclusionQuery_GetResult(unsigned int* state, int flags);
 };
 
-void __fastcall ProcessState_00c4ed40(void* p);
+void __fastcall ReleaseOcclusionQuery(void* p);
 
 
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 
 struct SlotEntry
 {
@@ -548,7 +548,7 @@ inline void* const& NextHolder(HolderNode*& pos)
     return element;
 }
 
-struct FUN_00b631d0_cls
+struct BSShaderAccumulator
 {
     int unk00;
     int unk04;
@@ -630,10 +630,10 @@ struct FUN_00b631d0_cls
 };
 
 // @fnv 0x00b631d0
-// src: XBOX_PDB 0x00b631d0
+// src: XBOX_RETAIL_PDB 0x00b631d0
 // pdb: BSShaderAccumulator::ClearAllQueries | BSShaderAccumulator.obj | retail, upstream name already matches, high
 // pdb locals: ddata, iter, i, pvolume
-void FUN_00b631d0_cls::BSShaderAccumulator_ClearAllQueries()
+void BSShaderAccumulator::BSShaderAccumulator_ClearAllQueries()
 {
     unsigned int state;
     int i = 0;
@@ -646,8 +646,8 @@ void FUN_00b631d0_cls::BSShaderAccumulator_ClearAllQueries()
             void* item = m_ppData[i];
             if (item != 0)
             {
-                ProcessState_00c4ed40(item);
-                DAT_011f6238.Deallocate(item);
+                ReleaseOcclusionQuery(item);
+                g_memoryManager_011f6238_2.Deallocate(item);
             }
 
             m_ppData[i] = 0;
@@ -665,8 +665,8 @@ void FUN_00b631d0_cls::BSShaderAccumulator_ClearAllQueries()
             void* item = entry->item;
             if (item != 0)
             {
-                ProcessState_00c4ed40(item);
-                DAT_011f6238.Deallocate(item);
+                ReleaseOcclusionQuery(item);
+                g_memoryManager_011f6238_2.Deallocate(item);
             }
             entry->item = 0;
             entry->flag = 0;
@@ -686,8 +686,8 @@ void FUN_00b631d0_cls::BSShaderAccumulator_ClearAllQueries()
             void* item = holder->item;
             if (item != 0)
             {
-                ProcessState_00c4ed40(item);
-                DAT_011f6238.Deallocate(item);
+                ReleaseOcclusionQuery(item);
+                g_memoryManager_011f6238_2.Deallocate(item);
             }
             holder->item = 0;
         }
@@ -696,7 +696,7 @@ void FUN_00b631d0_cls::BSShaderAccumulator_ClearAllQueries()
     void** array = m_ppData;
     m_88 = 0;
     m_uiItemCount = 0;
-    DAT_011f6238.Deallocate(array);
+    g_memoryManager_011f6238_2.Deallocate(array);
     m_ppData = 0;
 }
 
@@ -726,8 +726,8 @@ struct List
     int head;
     int tail;
     int count;
-    void FUN_00c1b4a0(const Ref&);
-    Ref FUN_00b9fcc0(const Ref&);
+    void AddHead(const Ref&);
+    Ref Remove(const Ref&);
 };
 struct Node
 {
@@ -735,7 +735,7 @@ struct Node
     Node* prev;
     Item** data;
 };
-struct S00b6da10_Other
+struct BSTextureManager_Other
 {
     __declspec(noalias) void* NiTPointerListBase_AddTail(Item** const&);
 };
@@ -744,7 +744,7 @@ struct Pending
     Node* head;
     Node* tail;
     int count;
-    __declspec(noalias) void FUN_00e7d7f0(Node* const&);
+    __declspec(noalias) void RemovePos(Node* const&);
     __forceinline void Find(Item* item, Node*& pos, Item**& found)
     {
         while (pos)
@@ -770,7 +770,7 @@ struct Manager
     List dest2;
     List dest3;
     List dest4;
-    S00b6da10_Other other;
+    BSTextureManager_Other other;
     int o4;
     int o8;
     Pending pending;
@@ -779,11 +779,11 @@ struct Manager
     {
         {
             Ref tmp(p);
-            l.FUN_00c1b4a0(tmp);
+            l.AddHead(tmp);
         }
         {
             Ref tmp(p);
-            d.FUN_00b9fcc0(tmp);
+            d.Remove(tmp);
         }
     }
     __forceinline void Purge(Item* item, Node* pos, Item** found)
@@ -792,23 +792,23 @@ struct Manager
         if (found)
         {
             other.NiTPointerListBase_AddTail(found);
-            pending.FUN_00e7d7f0(pos);
+            pending.RemovePos(pos);
         }
     }
     static __forceinline void Proc(List& l, List& d, Item* p)
     {
         {
             Ref tmp(p);
-            l.FUN_00c1b4a0(tmp);
+            l.AddHead(tmp);
         }
         {
             Ref tmp(p);
-            d.FUN_00b9fcc0(tmp);
+            d.Remove(tmp);
         }
     }
 };
 // @fnv 0x00b6da10
-// src: XBOX_PDB 0x00b6da10
+// src: XBOX_RETAIL_PDB 0x00b6da10
 // pdb: BSTextureManager::ReturnRenderedTexture | BSTextureManager.obj | retail, upstream name already matches, high
 // pdb params: apTexToReturn
 // pdb locals: pfoundTexData, it, ptexData
@@ -823,55 +823,55 @@ void Manager::BSTextureManager_ReturnRenderedTexture(Item* apTexToReturn)
             case 43: {
                 {
                     Ref tmp(apTexToReturn);
-                    list0.FUN_00c1b4a0(tmp);
+                    list0.AddHead(tmp);
                 }
                 {
                     Ref tmp(apTexToReturn);
-                    dest0.FUN_00b9fcc0(tmp);
+                    dest0.Remove(tmp);
                 }
                 break;
             }
             case 17: {
                 {
                     Ref tmp(apTexToReturn);
-                    list1.FUN_00c1b4a0(tmp);
+                    list1.AddHead(tmp);
                 }
                 {
                     Ref tmp(apTexToReturn);
-                    dest1.FUN_00b9fcc0(tmp);
+                    dest1.Remove(tmp);
                 }
                 break;
             }
             case 9: {
                 {
                     Ref tmp(apTexToReturn);
-                    list2.FUN_00c1b4a0(tmp);
+                    list2.AddHead(tmp);
                 }
                 {
                     Ref tmp(apTexToReturn);
-                    dest2.FUN_00b9fcc0(tmp);
+                    dest2.Remove(tmp);
                 }
                 break;
             }
             case 22: {
                 {
                     Ref tmp(apTexToReturn);
-                    list3.FUN_00c1b4a0(tmp);
+                    list3.AddHead(tmp);
                 }
                 {
                     Ref tmp(apTexToReturn);
-                    dest3.FUN_00b9fcc0(tmp);
+                    dest3.Remove(tmp);
                 }
                 break;
             }
             case 19: {
                 {
                     Ref tmp(apTexToReturn);
-                    list4.FUN_00c1b4a0(tmp);
+                    list4.AddHead(tmp);
                 }
                 {
                     Ref tmp(apTexToReturn);
-                    dest4.FUN_00b9fcc0(tmp);
+                    dest4.Remove(tmp);
                 }
                 break;
             }
@@ -885,7 +885,7 @@ void Manager::BSTextureManager_ReturnRenderedTexture(Item* apTexToReturn)
             if (found)
             {
                 other.NiTPointerListBase_AddTail(found);
-                pending.FUN_00e7d7f0(pos);
+                pending.RemovePos(pos);
             }
         }
     }

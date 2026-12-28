@@ -91,6 +91,7 @@ class bhkCharacterController;
 #include "mobileobject_private/mobileobject_interface.h"
 
 // @fnv 0x00931d30
+// src: XBOX_DEBUG_PDB 0x00931d30
 // pdb: MobileObject::ModHeading | MobileObject.obj | debug, call graph, high
 // pdb params: afModAngle
 void MobileObject::AdvanceMovement(float afModAngle)
@@ -99,6 +100,7 @@ void MobileObject::AdvanceMovement(float afModAngle)
 }
 
 // @fnv 0x00931d70
+// src: XBOX_DEBUG_PDB 0x00931d70
 // pdb: MobileObject::GetLooking | MobileObject.obj | debug, upstream name already matches, high
 float MobileObject::GetLooking() const
 {
@@ -107,6 +109,7 @@ float MobileObject::GetLooking() const
 
 // Returns true if the interface is in dialogue and the stored object pointer is non-null and its check returns true.
 // @fnv 0x00933840
+// src: XBOX_RETAIL_PDB 0x00933840
 // pdb: MobileObject::IsInDialoguewithPlayer | MobileObject.obj | retail, call graph (shared callers), high
 bool MobileObject::IsInDialogueWithPlayer() const
 {
@@ -116,6 +119,7 @@ bool MobileObject::IsInDialogueWithPlayer() const
 }
 
 // @fnv 0x009316c0
+// src: XBOX_RETAIL_PDB 0x009316c0
 // pdb: MobileObject::SetPackageStartLocationFromCurrentLocation | MobileObject.obj | retail, call graph, high
 void MobileObject::ProcessAnimation()
 {
@@ -124,6 +128,7 @@ void MobileObject::ProcessAnimation()
 
 // Returns true if the current package exists and its pack type is IN_GAME_DIALOGUE, otherwise false.
 // @fnv 0x009336c0
+// src: XBOX_DEBUG_PDB 0x009336c0
 // pdb: MobileObject::IsinDialogue | MobileObject.obj | debug, call graph, high
 // pdb locals: pbasepack
 bool MobileObject::IsCombatStateActive() const
@@ -150,6 +155,7 @@ void Actor::SetActorEssentialState(int value)
 
 // Calls TESObjectREFR::Revert, reverts the stored reference if present, then resets the object's state flags and values to defaults.
 // @fnv 0x00932f60
+// src: XBOX_RETAIL_PDB 0x00932f60
 // pdb: MobileObject::Revert | MobileObject.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void MobileObject::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -176,6 +182,7 @@ extern TESDataHandler* g_dataHandler;
 
 // Looks up a sound form by editor name, gets a sound handle by form ID, optionally positions and attaches it to the node, sets volume to 1.0 and plays it.
 // @fnv 0x00933270
+// src: XBOX_RETAIL_PDB 0x00933270
 // pdb: MobileObject::PlaySoundByEditorName | MobileObject.obj | retail, upstream name already matches, high
 // pdb params: apEditorName, abLoop, aiSoundType, abAllowCopy
 // pdb locals: soundHand, psnd, loc
@@ -246,6 +253,7 @@ bool TESObjectREFR::GetDismembered(int aeLimb)
     return extra->IsBitSet(aeLimb);
 }
 // @fnv 0x009307d0
+// src: XBOX_RETAIL_PDB 0x009307d0
 // pdb: MobileObject::DetachCharController | MobileObject.obj | retail, vtable slot, high
 // pdb locals: bres, pcon
 bool MobileObject::IsActorDead()
@@ -263,6 +271,7 @@ bool MobileObject::IsActorDead()
 }
 // Copies the x, y and z components of point into the first three elements of output and sets the fourth element to 0.0f, then returns output.
 // @fnv 0x00553fc0
+// src: XBOX_DEBUG_PDB 0x00553fc0
 // pdb: NI2HKNS | TESObjectCELL.obj | debug, call graph (shared callers), high
 // pdb params: arhkV, arNiP
 bhkCharacterController* CopyCharacterControllerVector(bhkCharacterController* arhkV, const NiPoint3& arNiP)
@@ -276,7 +285,7 @@ bhkCharacterController* CopyCharacterControllerVector(bhkCharacterController* ar
 
 struct NiAVObject;
 struct FourComponentNumericValue;
-struct MobileVectorLocal_0092f260;
+struct MobileObject_MobileVectorLocal;
 struct hkpAllRayHitCollector;
 struct hkpClosestRayHitCollector;
 struct hkpPhantom;
@@ -340,7 +349,7 @@ struct BhkPickData : public WorldRayCastInput, public WorldRayCastOutput
 {
     hkpRigidBody* GethkRigidBody();
     hkpPhantom* GethkPhantom();
-    void CalcHitPoint(MobileVectorLocal_0092f260*);
+    void CalcHitPoint(MobileObject_MobileVectorLocal*);
     void CalcHitPoint(NiPoint3*);
     NiAVObject* GetNiAVObject();
     void GetFrom(NiPoint3*);
@@ -375,38 +384,38 @@ struct BhkPickData : public WorldRayCastInput, public WorldRayCastOutput
 typedef char _sizecheck_bhkPickData[sizeof(BhkPickData) == 176 ? 1 : -1];
 #endif
 #line 370
-struct FUN_004a3eb0_shell : public BhkPickData
+struct SetTo_Class : public BhkPickData
 {
     void bhkPickData_SetTo(void*);
 };
 
 // local form of hkVector4: 0x004a3eb0/0x0092f260 need the original scalar-array packet alignment and construction form (shared extents 61/4690 vs exe 81/4668).
-struct __declspec(align(16)) MobileVectorLocal_0092f260
+struct __declspec(align(16)) MobileObject_MobileVectorLocal
 {
     char m_vComponents[16];
-    MobileVectorLocal_0092f260();
+    MobileObject_MobileVectorLocal();
 };
 
-MobileVectorLocal_0092f260& __cdecl NI2HK(MobileVectorLocal_0092f260&, const NiPoint3&);
+MobileObject_MobileVectorLocal& __cdecl NI2HK(MobileObject_MobileVectorLocal&, const NiPoint3&);
 
-struct FUN_004a3f40_helper
+struct bhkPickData_helper
 {
-    void bhkPickData_SetTo_004a3f40(const MobileVectorLocal_0092f260&);
+    void SetTo(const MobileObject_MobileVectorLocal&);
 };
 
 // @fnv 0x004a3eb0
-// src: XBOX_PDB 0x004a3eb0
+// src: XBOX_DEBUG_PDB 0x004a3eb0
 // pdb: bhkPickData::SetTo | BGSDecalManager.obj | debug, call graph, medium
 // pdb params: arTo
 // pdb locals: hkv
-void FUN_004a3eb0_shell::bhkPickData_SetTo(void* arTo)
+void SetTo_Class::bhkPickData_SetTo(void* arTo)
 {
-    MobileVectorLocal_0092f260 hkv;
-    ((FUN_004a3f40_helper*)this)->bhkPickData_SetTo_004a3f40(NI2HK(hkv, *(const NiPoint3*)arTo));
+    MobileObject_MobileVectorLocal hkv;
+    ((bhkPickData_helper*)this)->SetTo(NI2HK(hkv, *(const NiPoint3*)arTo));
 }
 
-extern int DAT_0108a490;
-extern int DAT_0108a49c;
+extern int MobileObject_vtable;
+extern int MobileObject_vtable_0108a49c;
 
 // @fnv 0x0092eb50
 // src: XBOX_RETAIL_PDB 0x0092eb50
@@ -414,8 +423,8 @@ extern int DAT_0108a49c;
 void* __fastcall MobileObject_ctor(char* this_ptr)
 {
     ((TESObjectREFR*)this_ptr)->TESObjectREFR::TESObjectREFR();
-    *(int**)(this_ptr + 0x00) = &DAT_0108a49c;
-    *(int**)(this_ptr + 0x18) = &DAT_0108a490;
+    *(int**)(this_ptr + 0x00) = &MobileObject_vtable_0108a49c;
+    *(int**)(this_ptr + 0x18) = &MobileObject_vtable;
     *(int*)(this_ptr + 0x6c) = 0;
     *(int*)(this_ptr + 0x68) = 0;
     *(int*)(this_ptr + 0x70) = 0;
@@ -436,7 +445,7 @@ void* __fastcall MobileObject_ctor(char* this_ptr)
 }
 
 float __cdecl WrapAngle(float);
-extern double DAT_0101ff58;
+extern double kDouble_m3p14159;
 
 struct VTableHelper
 {
@@ -796,7 +805,7 @@ struct VTableHelper
 };
 
 // @fnv 0x00931b60
-// src: COMMUNITY 0x00931b60
+// src: XBOX_RETAIL_PDB 0x00931b60
 // pdb: MobileObject::SetHeading | MobileObject.obj | retail, vtable slot, medium
 // pdb note: debug build links it to MobileObject::SetRotation
 // pdb params: afAngle
@@ -823,7 +832,7 @@ void VTableHelper::MobileObject_SetRotation(float afAngle)
     if (this->v100() && this->GetTurretBehavior())
     {
         afAngle = afAngle - *(float*)((char*)this + 0x2c);
-        while (afAngle < DAT_0101ff58)
+        while (afAngle < kDouble_m3p14159)
             afAngle = afAngle + 6.2831854820251465;
         while (afAngle >= 3.1415927410125732)
             afAngle = afAngle - 6.2831854820251465;
@@ -835,29 +844,29 @@ void VTableHelper::MobileObject_SetRotation(float afAngle)
     }
 }
 
-struct FUN_00931d90_shell : public MobileObject
+struct SetLooking_Class_00931d90 : public MobileObject
 {
     void MobileObject_SetLooking(float);
 };
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting231;
-extern const float DAT_0108a7f8;
-extern const double DAT_0108a7f0;
-extern const float DAT_0108a7ec;
-extern const double DAT_01023128;
-struct ST_00931d90
+extern SettingT_GameSettingCollection_ fSittingMaxLookingDown;
+extern const float kFloat_1p55334;
+extern const double kDouble_m1p55334;
+extern const float kFloat_m1p55334;
+extern const double kDouble_0p0174533;
+struct SetLooking_Class
 {
     void TESObjectREFR_SetAngleOnReferenceX(float);
 };
-// Clamps afAngle between a lower limit and a per-actor-type maximum derived from a game setting, then applies it via FUN_00575770.
+// Clamps afAngle between a lower limit and a per-actor-type maximum derived from a game setting, then applies it via SetAngleOnReferenceX.
 // @fnv 0x00931d90
 // src: XBOX_RETAIL_PDB 0x00931d90
 // pdb: MobileObject::SetLooking | MobileObject.obj | retail, call graph, high
 // pdb params: afAngle
 // pdb locals: fmaxLookingDown, pactor
-void FUN_00931d90_shell::MobileObject_SetLooking(float afAngle)
+void SetLooking_Class_00931d90::MobileObject_SetLooking(float afAngle)
 {
-    float fMaxAngle = DAT_0108a7f8;
+    float fMaxAngle = kFloat_1p55334;
     if (IsActor())
     {
         TESObjectREFR* pactor = this;
@@ -868,24 +877,24 @@ void FUN_00931d90_shell::MobileObject_SetLooking(float afAngle)
         case 3:
         case 4:
         case 5:
-            fMaxAngle = *(float*)originalRuntimeFloatSetting231.Float() * DAT_01023128;
+            fMaxAngle = *(float*)fSittingMaxLookingDown.Float() * kDouble_0p0174533;
             break;
         }
     }
-    if (afAngle < DAT_0108a7f0)
-        ((ST_00931d90*)this)->TESObjectREFR_SetAngleOnReferenceX(DAT_0108a7ec);
+    if (afAngle < kDouble_m1p55334)
+        ((SetLooking_Class*)this)->TESObjectREFR_SetAngleOnReferenceX(kFloat_m1p55334);
     else if (afAngle > fMaxAngle)
-        ((ST_00931d90*)this)->TESObjectREFR_SetAngleOnReferenceX(fMaxAngle);
+        ((SetLooking_Class*)this)->TESObjectREFR_SetAngleOnReferenceX(fMaxAngle);
     else
-        ((ST_00931d90*)this)->TESObjectREFR_SetAngleOnReferenceX(afAngle);
+        ((SetLooking_Class*)this)->TESObjectREFR_SetAngleOnReferenceX(afAngle);
 }
 
-struct FUN_00931e50_shell : public MobileObject
+struct AddModAngle_Class_00931e50 : public MobileObject
 {
     void AddModAngle(float);
 };
 
-struct ST_00931e50
+struct AddModAngle_Class
 {
     void MobileObject_SetLooking(float);
 };
@@ -894,45 +903,45 @@ struct ST_00931e50
 // pdb: MobileObject::ModHeading | MobileObject.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to MobileObject::ModLooking
 // pdb params: afModAngle
-void FUN_00931e50_shell::AddModAngle(float afModAngle)
+void AddModAngle_Class_00931e50::AddModAngle(float afModAngle)
 {
-    ((ST_00931e50*)this)->MobileObject_SetLooking(GetLooking() + afModAngle);
+    ((AddModAngle_Class*)this)->MobileObject_SetLooking(GetLooking() + afModAngle);
 }
 
-struct FUN_00931e80_shell : public MobileObject
+struct DeleteAndClear_Class : public MobileObject
 {
     void DeleteAndClear();
 };
 
 // @fnv 0x00931e80
 // pdb: MobileObject::GetCurrentProcessType | MobileObject.obj | debug, call graph (shared callers), low
-void FUN_00931e80_shell::DeleteAndClear()
+void DeleteAndClear_Class::DeleteAndClear()
 {
     delete pCurrentProcess;
     pCurrentProcess = 0;
 }
 
-struct FUN_00931fb0_shell : public MobileObject
+struct SetChaseBip_Class : public MobileObject
 {
     void MobileObject_SetChaseBip(bool);
 };
 
-struct Helper_00629670
+struct bhkCharacterListener_Helper
 {
     void bhkCharacterListener_SetFlag(int, bool);
 };
 
 // @fnv 0x00931fb0
-// src: XBOX_PDB 0x00931fb0
+// src: XBOX_RETAIL_PDB 0x00931fb0
 // pdb: MobileObject::SetChaseBip | MobileObject.obj | retail, upstream name already matches, high
 // pdb params: abTF
 // pdb locals: pcon
-void FUN_00931fb0_shell::MobileObject_SetChaseBip(bool abTF)
+void SetChaseBip_Class::MobileObject_SetChaseBip(bool abTF)
 {
     bhkCharacterController* pcon = GetPhysicsCharacterController();
     if (pcon)
     {
-        reinterpret_cast<Helper_00629670*>(reinterpret_cast<char*>(pcon) + 0x410)->bhkCharacterListener_SetFlag(0x800, abTF);
+        reinterpret_cast<bhkCharacterListener_Helper*>(reinterpret_cast<char*>(pcon) + 0x410)->bhkCharacterListener_SetFlag(0x800, abTF);
     }
 }
 
@@ -949,8 +958,8 @@ class TESFaction;
 class TESFile;
 class TESObjectWEAP;
 class bhkRigidBody;
-class MobileVectorLocal_0092f260;
-namespace fnv_00932d60 {
+class MobileObject_MobileVectorLocal;
+namespace fnv_FinishLoadGame {
 struct SaveLoadFile;
 struct ProjectileAuxiliaryData;
 struct ProjectileSupportData;
@@ -969,7 +978,7 @@ typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : 
 typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
 #endif
 #line 960
-struct FUN_00932d60_shell : public MobileObject
+struct FinishLoadGame_Class : public MobileObject
 {
     void MobileObject_FinishLoadGame(BGSLoadFormBuffer*);
 };
@@ -1007,18 +1016,18 @@ struct TESObjectREFR_Accessor : public TESObjectREFR
 int __fastcall ExtraDataList_GetSayToExtra(const void* this_ptr);
 void __cdecl MobileObject_DialogueConversationCallBack(unsigned int apContext, int abSucceeded);
 
-extern RecursiveSpinLock DAT_011f11a0;
-extern ProcessLists DAT_011e0e80;
+extern RecursiveSpinLock resetLock_011f11a0;
+extern ProcessLists g_processLists_011e0e80_2;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 extern Calendar g_calendar;
 extern PlayerCharacter* pPlayer;
 
 // @fnv 0x00932d60
-// src: XBOX_PDB 0x00932d60
+// src: XBOX_RETAIL_PDB 0x00932d60
 // pdb: MobileObject::FinishLoadGame | MobileObject.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: bshouldHaveNo3D, edesiredProcessLevel, pprojectile
-void FUN_00932d60_shell::MobileObject_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void FinishLoadGame_Class::MobileObject_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ((TESObjectREFR_Accessor*)this)->TESObjectREFR_FinishLoadGame(apLoadGameBuffer);
     if (pCurrentProcess != 0)
@@ -1026,10 +1035,10 @@ void FUN_00932d60_shell::MobileObject_FinishLoadGame(BGSLoadFormBuffer* apLoadGa
         reinterpret_cast<VTableHelper*>(pCurrentProcess)->ApplyLoadBuffer(apLoadGameBuffer);
         if (((Actor_Accessor*)this)->TESForm_GetDisabledOrDeleted())
         {
-            DAT_011f11a0.Lock(0);
-            ((ProcessLists*)&DAT_011e0e80)->ProcessLists_RemoveReference(this, (int)((Getter28View*)pCurrentProcess)->GetNext());
+            resetLock_011f11a0.Lock(0);
+            ((ProcessLists*)&g_processLists_011e0e80_2)->ProcessLists_RemoveReference(this, (int)((Getter28View*)pCurrentProcess)->GetNext());
             delete pCurrentProcess;
-            DAT_011f11a0.Unlock();
+            resetLock_011f11a0.Unlock();
             pCurrentProcess = 0;
         }
         else if (((TESObjectREFR_Accessor*)this)->GetReferenceType() == 0 && (PlayerCharacter*)this != pPlayer &&
@@ -1047,11 +1056,11 @@ void FUN_00932d60_shell::MobileObject_FinishLoadGame(BGSLoadFormBuffer* apLoadGa
                     else
                         Unk_91();
                     ((ActiveEffect*)pCurrentProcess)->BaseProcess_SetLastTimeProcessed(g_calendar.GetGameTime() - 0.5);
-                    DAT_011e0e80.RemoveActorFromTempChangeList(this);
+                    g_processLists_011e0e80_2.RemoveActorFromTempChangeList(this);
                 }
                 else
                 {
-                    DAT_011e0e80.AddMobileObjectToList(this);
+                    g_processLists_011e0e80_2.AddMobileObjectToList(this);
                 }
             }
         }
@@ -1065,39 +1074,39 @@ void FUN_00932d60_shell::MobileObject_FinishLoadGame(BGSLoadFormBuffer* apLoadGa
         ((TESObjectREFR_Accessor*)this)->MobileObject_ChangeProcessLevel(GetProcessTier());
     }
 }
-}  // namespace fnv_00932d60
+}  // namespace fnv_FinishLoadGame
 
-struct FUN_009333e0_shell : public MobileObject
+struct SetDelete_Class_009333e0 : public MobileObject
 {
     void MobileObject_SetDelete(bool);
 };
 
 class MagicCaster;
-extern ProcessLists DAT_011e0e80;
-struct ST_009333e0
+extern ProcessLists g_processLists_011e0e80_2;
+struct SetDelete_Class
 {
     void TESObjectREFR_SetDelete(bool);
     void MobileObject_CleanUpOtherMobileObjects(bool);
 };
 bool __cdecl TESMagicCasterForm_CanBeMagicCaster(MobileObject*);
 // @fnv 0x009333e0
-// src: XBOX_PDB 0x009333e0
+// src: XBOX_RETAIL_PDB 0x009333e0
 // pdb: MobileObject::SetDelete | MobileObject.obj | retail, upstream name already matches, high
 // pdb params: abDeleted
 // pdb locals: bcaster
-void FUN_009333e0_shell::MobileObject_SetDelete(bool abDeleted)
+void SetDelete_Class_009333e0::MobileObject_SetDelete(bool abDeleted)
 {
-    ((ST_009333e0*)this)->TESObjectREFR_SetDelete(abDeleted);
-    DAT_011e0e80.AddMobileObjectToList(this);
+    ((SetDelete_Class*)this)->TESObjectREFR_SetDelete(abDeleted);
+    g_processLists_011e0e80_2.AddMobileObjectToList(this);
     if (abDeleted)
     {
         bool bcaster = dynamic_cast<MagicCaster*>((MobileObject*)this) || TESMagicCasterForm_CanBeMagicCaster(this);
-        ((ST_009333e0*)this)->MobileObject_CleanUpOtherMobileObjects(bcaster);
+        ((SetDelete_Class*)this)->MobileObject_CleanUpOtherMobileObjects(bcaster);
         (*(void(__thiscall**)(void*))(*(int*)this + 0x2fc))(this);
     }
 }
 
-TESForm* __cdecl _ref_004839c0(unsigned int);
+TESForm* __cdecl GetFormByNumericID_004839c0(unsigned int);
 
 struct MobileObject_Helper : public MobileObject
 {
@@ -1108,7 +1117,7 @@ struct MobileObject_Helper : public MobileObject
 void __fastcall SetAccumulate(MobileObject_Helper*, int, int);
 void __fastcall MobileObject_SetSoundCallBackSuccess(MobileObject_Helper*, int, bool);
 
-// Looks up the form for the given id; if it is a mobile object, either clears its flag or calls SetAccumulate and FUN_00936aa0 with abSucceeded.
+// Looks up the form for the given id; if it is a mobile object, either clears its flag or calls SetAccumulate and MobileObject_SetSoundCallBackSuccess with abSucceeded.
 // @fnv 0x00936a20
 // src: XBOX_RETAIL_PDB 0x00936a20
 // pdb: MobileObject::SayToCallBack | MobileObject.obj | retail, call graph (shared callers), high
@@ -1118,7 +1127,7 @@ void __cdecl MobileObject_SayToCallBack(void* apContext, bool abSucceeded)
 {
     MobileObject* pactor;
     unsigned int iactorid = (unsigned int)apContext;
-    TESForm* pform = _ref_004839c0(iactorid);
+    TESForm* pform = GetFormByNumericID_004839c0(iactorid);
     if (pform && pform->IsMobileObject())
     {
         pactor = (MobileObject*)pform;
@@ -1138,12 +1147,12 @@ void __cdecl MobileObject_SayToCallBack(void* apContext, bool abSucceeded)
     }
 }
 
-struct FUN_00931620_shell : public MobileObject
+struct SetPosition_Class : public MobileObject
 {
     void MobileObject_SetPos(NiPoint3*);
 };
 
-struct FUN_00440460_S
+struct NiAVObject_View
 {
     void NiAVObject_SetTranslate(const NiPoint3*);
 };
@@ -1151,7 +1160,7 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct FUN_0087cee0_shell
+struct QHitDamage_Class
 {
     bool bhkCharacterController_QHitDamage();
 };
@@ -1161,7 +1170,7 @@ struct SetLoc_S
 };
 struct CharCtl_S
 {
-    void SetPosition_005620e0(void*);
+    void SetPosition(void*);
     void bhkCharacterProxy_SetLinearVelocity(void*);
     void bhkCharacterController_ClearManifold();
 };
@@ -1170,31 +1179,31 @@ float __fastcall bhkCharacterController_GetFallStartHeight(const char*);
 
 // Sets the reference location from arVel, then forwards arVel to the character controller and to the object at offset 0x64 when its float at 0x14 is non-zero.
 // @fnv 0x00931620
-// src: COMMUNITY 0x00931620
+// src: XBOX_RETAIL_PDB 0x00931620
 // pdb: MobileObject::SetPosition | MobileObject.obj | retail, vtable slot, high
 // pdb params: arPos
 // pdb locals: pcon
-void FUN_00931620_shell::MobileObject_SetPos(NiPoint3* arPos)
+void SetPosition_Class::MobileObject_SetPos(NiPoint3* arPos)
 {
     reinterpret_cast<SetLoc_S*>(this)->SetLocationOnReference(*arPos);
     bhkCharacterController* pcon = GetPhysicsCharacterController();
     if (pcon)
     {
-        reinterpret_cast<CharCtl_S*>(pcon)->SetPosition_005620e0(arPos);
+        reinterpret_cast<CharCtl_S*>(pcon)->SetPosition(arPos);
         reinterpret_cast<CharCtl_S*>(pcon)->bhkCharacterProxy_SetLinearVelocity(hkVector4_getZero());
         bhkCharacterController_GetFallStartHeight(reinterpret_cast<const char*>(pcon));
-        reinterpret_cast<FUN_0087cee0_shell*>(pcon)->bhkCharacterController_QHitDamage();
+        reinterpret_cast<QHitDamage_Class*>(pcon)->bhkCharacterController_QHitDamage();
         reinterpret_cast<CharCtl_S*>(pcon)->bhkCharacterController_ClearManifold();
     }
     if (*(int*)((char*)this + 0x64) && (unsigned int)*(Flt*)(*(char**)((char*)this + 0x64) + 0x14))
     {
-        reinterpret_cast<FUN_00440460_S*>((unsigned int)*(Flt*)(*(char**)((char*)this + 0x64) + 0x14))
+        reinterpret_cast<NiAVObject_View*>((unsigned int)*(Flt*)(*(char**)((char*)this + 0x64) + 0x14))
             ->NiAVObject_SetTranslate(arPos);
     }
 }
 
-namespace fnv_009334b0 {
-struct FUN_009334b0_shell : public MobileObject
+namespace fnv_GetDesiredProcessLevel {
+struct GetDesiredProcessLevel_Class : public MobileObject
 {
     int GetCellLoadState();
 };
@@ -1220,9 +1229,10 @@ extern TES* g_TES;
 extern ModelLoader* g_modelLoader;
 // Returns a state code based on save-loading, sleeping/resting, the target cell, model loading and cell checks.
 // @fnv 0x009334b0
+// src: XBOX_RETAIL_PDB 0x009334b0
 // pdb: MobileObject::GetDesiredProcessLevel | MobileObject.obj | retail, call graph (shared callers), high
 // pdb locals: pparentCell
-int FUN_009334b0_shell::GetCellLoadState()
+int GetDesiredProcessLevel_Class::GetCellLoadState()
 {
     TESObjectCELL* pTargetCell;
     if (!g_TESSaveLoadGame->GetLoading() && g_thePlayer->IsSleepingOrResting())
@@ -1240,7 +1250,7 @@ int FUN_009334b0_shell::GetCellLoadState()
         return 2;
     return 3;
 }
-}  // namespace fnv_009334b0
+}  // namespace fnv_GetDesiredProcessLevel
 
 class MobileObjectPlayerAccess : public PlayerCharacter
 {
@@ -1255,18 +1265,18 @@ TESObjectREFR* __thiscall MobileObjectPlayerAccess::GetFieldD2C()
     return *(TESObjectREFR**)((unsigned char*)this + 0xd2c);
 }
 
-extern int DAT_011a2fe0;
+extern int g_iFrameCount;
 
 // @fnv 0x009304a0
 // src: XBOX_PDB 0x009304a0
 int __cdecl Main_QFrameCount()
 {
-    return DAT_011a2fe0;
+    return g_iFrameCount;
 }
 
 struct DummyFlags
 {
-    int __thiscall FUN_00621270(int);
+    int __thiscall GetFlags(int);
 };
 
 // @fnv 0x00930570
@@ -1274,7 +1284,7 @@ struct DummyFlags
 // pdb: bhkCharacterController::QFarAway | MobileObject.obj | debug, call graph, high
 int __fastcall bhkCharacterController_QFarAway(DummyFlags* this_)
 {
-    return ((DummyFlags*)((char*)this_ + 0x410))->FUN_00621270(0x40000) != 0;
+    return ((DummyFlags*)((char*)this_ + 0x410))->GetFlags(0x40000) != 0;
 }
 
 // @fnv 0x00930600
@@ -1291,6 +1301,7 @@ struct TaskQueueInterface
 char* __cdecl strrchr_0040ab30(char*, int);
 
 // @fnv 0x004d5ad0
+// src: XBOX_RETAIL_PDB 0x004d5ad0
 // pdb: LipSynchAnim::ChangeFilenameToLipSynch | LipSynchAnim.obj | retail, string-set bridge, high
 // pdb params: aFilename
 // pdb locals: pext, pnewname
@@ -1308,14 +1319,14 @@ bool BuildLipPath(BSStringT<char>& aFilename)
     return true;
 }
 
-struct FUN_00810f90_shell
+struct SetFlag4000_Class
 {
     void SetFlag4000(bool flag);
 };
 
 // Sets or clears bit 0x4000 in the first int of this object based on flag.
 // @fnv 0x00810f90
-void FUN_00810f90_shell::SetFlag4000(bool abSet)
+void SetFlag4000_Class::SetFlag4000(bool abSet)
 {
     if (abSet)
         ((int*)this)[0] |= 0x4000;
@@ -1323,20 +1334,20 @@ void FUN_00810f90_shell::SetFlag4000(bool abSet)
         ((int*)this)[0] &= ~0x4000;
 }
 
-struct FUN_0092ec10_shell
+struct DestroyIfFlagged_Class
 {
-    void* __thiscall FUN_0092ec40();
+    void* __thiscall MobileObject_Class();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
 };
 
 void* __cdecl Deallocate(void* p);
 
-// Calls FUN_0092ec40, then deallocates this when bit 0 of flags is set, and returns this.
+// Calls MobileObject_Class, then deallocates this when bit 0 of flags is set, and returns this.
 // @fnv 0x0092ec10
 // pdb: MobileObject::`scalar deleting destructor' | MobileObject.obj | retail, vtable slot, high
-void* __thiscall FUN_0092ec10_shell::DestroyIfFlagged(unsigned int flags)
+void* __thiscall DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_0092ec40();
+    MobileObject_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -1344,33 +1355,33 @@ void* __thiscall FUN_0092ec10_shell::DestroyIfFlagged(unsigned int flags)
 
 extern "C"
 {
-    extern float DAT_011b014c;
+    extern float g_fCalculatePitchTimerReset;
 }
 
-struct FUN_00930620_shell
+struct bhkCharacterController_ResetCalculatePitchTimer_Class
 {
     void __thiscall bhkCharacterController_ResetCalculatePitchTimer();
 };
 
 // @fnv 0x00930620
 // src: COMMUNITY 0x00930620
-void __thiscall FUN_00930620_shell::bhkCharacterController_ResetCalculatePitchTimer()
+void __thiscall bhkCharacterController_ResetCalculatePitchTimer_Class::bhkCharacterController_ResetCalculatePitchTimer()
 {
-    *(float*)((char*)this + 0x530) = DAT_011b014c;
+    *(float*)((char*)this + 0x530) = g_fCalculatePitchTimerReset;
 }
 
-struct FUN_0083b9a0_shell
+struct Conversation_View
 {
     void Conversation_FirstItem();
 };
-struct FUN_009edd80;
+struct DialoguePackage_View;
 extern PlayerCharacter* g_thePlayer;
-struct FUN_00967730_shell
+struct PlayerCharacter_View
 {
-    void PlayerCharacter_CheckForClosestConversation(Actor* apActor, Actor* apTarget, FUN_009edd80* apPackage);
+    void PlayerCharacter_CheckForClosestConversation(Actor* apActor, Actor* apTarget, DialoguePackage_View* apPackage);
 };
 
-struct FUN_009edd80 : public TESPackage
+struct DialoguePackage_View : public TESPackage
 {
     BSSoundHandle kSound;
     int iUnk8C;
@@ -1379,7 +1390,7 @@ struct FUN_009edd80 : public TESPackage
     bool bUnk98;
     int iUnk9C;
     bool bUnkA0;
-    FUN_0083b9a0_shell* pTopic;
+    Conversation_View* pTopic;
     int iUnkA8;
     int iUnkAC;
     Actor* m_pDialogueSpeaker;
@@ -1395,14 +1406,15 @@ struct FUN_009edd80 : public TESPackage
     int iUnkC4;
     int iUnkC8;
     bool bUnkCC;
-    FUN_009edd80(FUN_0083b9a0_shell* apTopic, Actor* apSpeaker, Actor* apTarget, int aiUnk, bool abUnkBD, bool abUnkA0);
-    virtual ~FUN_009edd80();
+    DialoguePackage_View(Conversation_View* apTopic, Actor* apSpeaker, Actor* apTarget, int aiUnk, bool abUnkBD, bool abUnkA0);
+    virtual ~DialoguePackage_View();
 };
 
 // @fnv 0x009edd80
+// src: GUESS 0x009edd80 (confidence: high)
 // pdb: DialoguePackage::DialoguePackage | DialoguePackage.obj | debug, object-file run extension, low
 // pdb params: apConversation, apAct, apTarg, apTalkActivator, abCreated, abUseIdleManager
-FUN_009edd80::FUN_009edd80(FUN_0083b9a0_shell* apTopic, Actor* apSpeaker, Actor* apTarget, int aiUnk, bool abUnkBD,
+DialoguePackage_View::DialoguePackage_View(Conversation_View* apTopic, Actor* apSpeaker, Actor* apTarget, int aiUnk, bool abUnkBD,
                            bool abUnkA0)
 {
     pTopic = apTopic;
@@ -1424,7 +1436,7 @@ FUN_009edd80::FUN_009edd80(FUN_0083b9a0_shell* apTopic, Actor* apSpeaker, Actor*
     bUnkBC = true;
     bUnkC1 = false;
     iUnk9C = 0;
-    ((FUN_00967730_shell*)g_thePlayer)->PlayerCharacter_CheckForClosestConversation(apSpeaker, apTarget, this);
+    ((PlayerCharacter_View*)g_thePlayer)->PlayerCharacter_CheckForClosestConversation(apSpeaker, apTarget, this);
     iUnkC4 = 0;
     iUnkC8 = 50;
     iUnkB8 = aiUnk;
@@ -1433,14 +1445,14 @@ FUN_009edd80::FUN_009edd80(FUN_0083b9a0_shell* apTopic, Actor* apSpeaker, Actor*
     bUnkCC = true;
 }
 
-struct FUN_00672850_shell : TESPackage
+struct GetPackageFloatValue_Class : TESPackage
 {
     float GetPackageFloatValue();
 };
 
 // Returns 1.0f unless the pack type is 0xf or 0x1c, in which case it returns the float at offset 4 of the package stored at this+0x28.
 // @fnv 0x00672850
-float FUN_00672850_shell::GetPackageFloatValue()
+float GetPackageFloatValue_Class::GetPackageFloatValue()
 {
     float result = 1.0f;
     if (GetPackType() == 0xf || GetPackType() == 0x1c)
@@ -1452,42 +1464,43 @@ float FUN_00672850_shell::GetPackageFloatValue()
     return result;
 }
 
-namespace fnv_009304b0 {
+namespace fnv_HasFlag20 {
 struct DummyFlags
 {
-    int FUN_00621270(int);
+    int GetFlags(int);
     int HasFlag20();
 };
 
 // @fnv 0x009304b0
 int DummyFlags::HasFlag20()
 {
-    return FUN_00621270(0x20) != 0;
+    return GetFlags(0x20) != 0;
 }
-}  // namespace fnv_009304b0
+}  // namespace fnv_HasFlag20
 
-struct FUN_0056f6b0_t
+struct GetRandomAnim_Class
 {
     bool HasNextWithAtA0();
 };
 // Returns true if GetNext() is non-null and the next object's AtA0() is also true.
 // @fnv 0x0056f6b0
+// src: XBOX_RETAIL_PDB 0x0056f6b0
 // pdb: TESObjectREFR::GetRandomAnim | TESObjectREFR.obj | retail, vtable slot, high
-bool FUN_0056f6b0_t::HasNextWithAtA0()
+bool GetRandomAnim_Class::HasNextWithAtA0()
 {
     return ((TESObject*)this)->GetNext() && ((TESObject*)this)->GetNext()->Unk_28();
 }
 
-struct StandIn_00672760 : public TESPackage
+struct TESPackage_View : public TESPackage
 {
     TESPackage* TESPackage_GetDialogueTopic();
 };
 // If the package type is 0xF or 0x1C, returns the TESPackage stored at offset 8 of the object at this+0x28; otherwise returns null.
 // @fnv 0x00672760
-// src: XBOX_PDB 0x00672760
+// src: XBOX_DEBUG_PDB 0x00672760
 // pdb: TESPackage::GetDialogueTopic | Package.obj | debug, upstream name already matches, high
 // pdb locals: ptopic, pdata
-TESPackage* StandIn_00672760::TESPackage_GetDialogueTopic()
+TESPackage* TESPackage_View::TESPackage_GetDialogueTopic()
 {
     TESPackage* result = 0;
     if (GetPackType() == 0xF || GetPackType() == 0x1C)
@@ -1501,19 +1514,19 @@ TESPackage* StandIn_00672760::TESPackage_GetDialogueTopic()
     return result;
 }
 
-struct Unk80f760
+struct GetZeroPoint_Unk
 {
     NiPoint3* GetZeroPoint(NiPoint3* p);
 };
 // Writes NiPoint3::ZERO into the output NiPoint3 and returns it.
 // @fnv 0x0080f760
-NiPoint3* Unk80f760::GetZeroPoint(NiPoint3* apPoint)
+NiPoint3* GetZeroPoint_Unk::GetZeroPoint(NiPoint3* apPoint)
 {
     *apPoint = NiPoint3::ZERO;
     return apPoint;
 }
 
-namespace fnv_00810ff0 {
+namespace fnv_SetCollisionFilter {
 struct Flt
 {
     operator unsigned int() const;
@@ -1528,9 +1541,9 @@ struct Ths810
     Flt f;
     void bhkCharacterController_SetCollisionFilter(int);
 };
-// If the stored Flt value is non-zero, treats it as an Unk626 and calls FUN_00626cb0 with a.
+// If the stored Flt value is non-zero, treats it as an Unk626 and calls SetCollisionFilter with a.
 // @fnv 0x00810ff0
-// src: XBOX_PDB 0x00810ff0
+// src: XBOX_RETAIL_PDB 0x00810ff0
 // pdb: bhkCharacterController::SetCollisionFilter | MagicBallProjectile.obj | retail, upstream name already matches, high
 // pdb params: aiFilter
 void Ths810::bhkCharacterController_SetCollisionFilter(int aiFilter)
@@ -1538,20 +1551,20 @@ void Ths810::bhkCharacterController_SetCollisionFilter(int aiFilter)
     if ((unsigned int)f)
         ((Unk626*)(unsigned int)f)->bhkWorldObject_SetCollisionFilter(aiFilter);
 }
-}  // namespace fnv_00810ff0
+}  // namespace fnv_SetCollisionFilter
 
-struct Holder_00884aa0
+struct MobileObject_Holder
 {
     int UpdateControllerScale();
     int Actor_Jump();
 };
-void __cdecl ImpactMixer_PlayJump(Holder_00884aa0*, int);
-// Calls UpdateControllerScale; if it returns nonzero, calls FUN_00838780 with this and 0, then returns that result.
+void __cdecl ImpactMixer_PlayJump(MobileObject_Holder*, int);
+// Calls UpdateControllerScale; if it returns nonzero, calls PlayJump with this and 0, then returns that result.
 // @fnv 0x00884aa0
-// src: COMMUNITY 0x00884aa0
+// src: XBOX_RETAIL_PDB 0x00884aa0
 // pdb: Actor::Jump | Actor.obj | retail, upstream name already matches, high
 // pdb locals: presult
-int Holder_00884aa0::Actor_Jump()
+int MobileObject_Holder::Actor_Jump()
 {
     int result = 0;
     result = UpdateControllerScale();
@@ -1562,17 +1575,17 @@ int Holder_00884aa0::Actor_Jump()
     return result;
 }
 
-namespace fnv_008a0270 {
+namespace fnv_IsNPCInCombat {
 struct PC7d;
 extern PC7d* g_thePlayer;
-struct FUN_008a0270_t
+struct IsNPCInCombat_Class
 {
     bool Actor_IsNPCInCombat(bool);
 };
 // Returns false for the player; otherwise returns the flag at offset 0x104 when offset 0x68 is nonzero, unless 0x104, abFlag and 0x127 are all set.
 // @fnv 0x008a0270
-// src: COMMUNITY 0x008a0270
-bool FUN_008a0270_t::Actor_IsNPCInCombat(bool abFlag)
+// src: GUESS 0x008a0270 (confidence: medium)
+bool IsNPCInCombat_Class::Actor_IsNPCInCombat(bool abFlag)
 {
     if ((PC7d*)this == g_thePlayer)
         return false;
@@ -1584,9 +1597,9 @@ bool FUN_008a0270_t::Actor_IsNPCInCombat(bool abFlag)
     }
     return false;
 }
-}  // namespace fnv_008a0270
+}  // namespace fnv_IsNPCInCombat
 
-namespace fnv_0092f1c0 {
+namespace fnv_Process {
 struct Process_Shell_0x10
 {
     virtual void v0();
@@ -1604,19 +1617,19 @@ struct ExtraDataList_Shell
 
 
 
-extern int DAT_011e0e80;
+extern int g_processLists_011e0e80_2;
 
-struct FUN_0092f1c0_shell : MobileObject
+struct Process_Class : MobileObject
 {
     void MobileObject_Process(bool afDelta);
 };
 
 // @fnv 0x0092f1c0
-// src: XBOX_PDB 0x0092f1c0
+// src: XBOX_RETAIL_PDB 0x0092f1c0
 // pdb: MobileObject::Process | MobileObject.obj | retail, upstream name already matches, high
 // pdb params: afDelta
 // pdb locals: ptalkingactivator
-void FUN_0092f1c0_shell::MobileObject_Process(bool afDelta)
+void Process_Class::MobileObject_Process(bool afDelta)
 {
     vfn_140();
 
@@ -1633,35 +1646,35 @@ void FUN_0092f1c0_shell::MobileObject_Process(bool afDelta)
             ((ExtraDataList_Shell*)refr->GetExtraData())->ExtraDataList_RemoveTalkingActor();
         }
 
-        ((ProcessLists*)&DAT_011e0e80)->ProcessLists_RemoveReference(this, 0);
-        ((ProcessLists*)&DAT_011e0e80)->AddMobileObjectToList(this);
+        ((ProcessLists*)&g_processLists_011e0e80_2)->ProcessLists_RemoveReference(this, 0);
+        ((ProcessLists*)&g_processLists_011e0e80_2)->AddMobileObjectToList(this);
     }
 }
-}  // namespace fnv_0092f1c0
+}  // namespace fnv_Process
 
-namespace fnv_009305a0 {
+namespace fnv_QCanPitch {
 struct DummyFlags
 {
-    int FUN_00621270(int);
+    int GetFlags(int);
 };
-struct FUN_009305a0_Holder
+struct bhkCharacterController_Holder
 {
     char _pad[0x410];
     DummyFlags m410;
     bool bhkCharacterController_QCanPitch();
 };
 // @fnv 0x009305a0
-// src: XBOX_PDB 0x009305a0
+// src: XBOX_DEBUG_PDB 0x009305a0
 // pdb: bhkCharacterController::QCanPitch | MobileObject.obj | debug, upstream name already matches, high
-bool FUN_009305a0_Holder::bhkCharacterController_QCanPitch()
+bool bhkCharacterController_Holder::bhkCharacterController_QCanPitch()
 {
-    return m410.FUN_00621270(0x2000000) != 0;
+    return m410.GetFlags(0x2000000) != 0;
 }
-}  // namespace fnv_009305a0
+}  // namespace fnv_QCanPitch
 
 class TESObjectREFR;
-namespace fnv_00934f90 {
-struct FUN_00934f90_shell
+namespace fnv_SetUpTalkingActivatorActor {
+struct SetUpTalkingActivatorActor_Class
 {
     char _pad[0x6c];
     TESObject* _ptr;
@@ -1669,10 +1682,11 @@ struct FUN_00934f90_shell
 };
 // Stores this into out, then returns the temp ref of the next TESObject if it has one, otherwise returns this.
 // @fnv 0x00934f90
+// src: XBOX_RETAIL_PDB 0x00934f90
 // pdb: MobileObject::SetUpTalkingActivatorActor | MobileObject.obj | retail, vtable slot, high
 // pdb params: apTarget, aptalkingactivator
 // pdb locals: pactitalk
-void* FUN_00934f90_shell::GetTempRefOrSelf(unsigned int, void** aptalkingactivator)
+void* SetUpTalkingActivatorActor_Class::GetTempRefOrSelf(unsigned int, void** aptalkingactivator)
 {
     *aptalkingactivator = this;
     BGSTalkingActivator* tmp = (BGSTalkingActivator*)_ptr->GetNext();
@@ -1684,16 +1698,16 @@ void* FUN_00934f90_shell::GetTempRefOrSelf(unsigned int, void** aptalkingactivat
     return this;
 done:;
 }
-}  // namespace fnv_00934f90
+}  // namespace fnv_SetUpTalkingActivatorActor
 
-struct FUN_009bc8c0_shell
+struct IsTransient_Class
 {
     bool Projectile_IsTransient();
 };
 // @fnv 0x009bc8c0
-// src: COMMUNITY 0x009bc8c0
+// src: XBOX_RETAIL_PDB 0x009bc8c0
 // pdb: Projectile::IsTransient | Projectile.obj | retail, upstream name already matches, high
-bool FUN_009bc8c0_shell::Projectile_IsTransient()
+bool IsTransient_Class::Projectile_IsTransient()
 {
     if (g_dataHandler->FormIDExists(reinterpret_cast<TESForm*>(this)->GetFormID()))
         return true;
@@ -1701,21 +1715,22 @@ bool FUN_009bc8c0_shell::Projectile_IsTransient()
         return false;
 }
 
-struct FUN_0080f790_shell : public TESObjectREFR
+struct GetHeading_Class_0080f790 : public TESObjectREFR
 {
     float __thiscall GetAngleZOnReference(int dummy);
 };
 
 // @fnv 0x0080f790
+// src: XBOX_DEBUG_PDB 0x0080f790
 // pdb: MobileObject::GetHeading | MagicBallProjectile.obj | debug, call graph, medium
 // pdb params: abIgnoreImmobile
-float __thiscall FUN_0080f790_shell::GetAngleZOnReference(int dummy)
+float __thiscall GetHeading_Class_0080f790::GetAngleZOnReference(int dummy)
 {
     return GetAngleOnReference().z;
 }
 
-struct S0092f160;
-struct P0092f160
+struct MobileObject_View;
+struct MobileObject_P
 {
     virtual void f0();
     virtual void f1();
@@ -2019,19 +2034,19 @@ struct P0092f160
     virtual void f299();
     virtual void f300();
     virtual void f301();
-    virtual bool Talk(S0092f160*);
+    virtual bool Talk(MobileObject_View*);
 };
-struct S0092f160
+struct MobileObject_View
 {
     char _pad[0x68];
-    P0092f160* proc;
+    MobileObject_P* proc;
     bool MobileObject_IsTalking();
 };
 // Calls Talk on the proc object, passing this, and returns its result.
 // @fnv 0x0092f160
-// src: XBOX_PDB 0x0092f160
+// src: XBOX_DEBUG_PDB 0x0092f160
 // pdb: MobileObject::IsTalking | MobileObject.obj | debug, upstream name already matches, high
-bool S0092f160::MobileObject_IsTalking()
+bool MobileObject_View::MobileObject_IsTalking()
 {
     return proc->Talk(this);
 }
@@ -2050,7 +2065,7 @@ struct Unk68
     virtual void v9();
     virtual void v10();
 };
-struct FUN_0092f190_shell
+struct Actor_InitLastTimeProcessed_Class
 {
     char pad[0x68];
     Unk68* ptr;
@@ -2059,42 +2074,42 @@ struct FUN_0092f190_shell
 // If ptr is non-null, calls its v10 method.
 // @fnv 0x0092f190
 // src: COMMUNITY 0x0092f190
-void FUN_0092f190_shell::Actor_InitLastTimeProcessed()
+void Actor_InitLastTimeProcessed_Class::Actor_InitLastTimeProcessed()
 {
     if (ptr != 0)
         ptr->v10();
 }
 
-struct FUN_00629670_T
+struct bhkCharacterListener_View
 {
     void __thiscall bhkCharacterListener_SetFlag(unsigned int, unsigned char);
 };
 
-struct FUN_00930540_shell
+struct SetSupported_Class
 {
     char pad[0x410];
-    FUN_00629670_T m_410;
+    bhkCharacterListener_View m_410;
     void __thiscall bhkCharacterController_SetSupported(unsigned char abTF);
 };
 
-// Forwards the given byte and the constant 0x100 to the member's FUN_00629670.
+// Forwards the given byte and the constant 0x100 to the member's SetFlag.
 // @fnv 0x00930540
-// src: XBOX_PDB 0x00930540
+// src: XBOX_DEBUG_PDB 0x00930540
 // pdb: bhkCharacterController::SetSupported | MobileObject.obj | debug, upstream name already matches, high
 // pdb params: abTF
-void __thiscall FUN_00930540_shell::bhkCharacterController_SetSupported(unsigned char abTF)
+void __thiscall SetSupported_Class::bhkCharacterController_SetSupported(unsigned char abTF)
 {
     m_410.bhkCharacterListener_SetFlag(0x100, abTF);
 }
 
-namespace fnv_009305d0 {
+namespace fnv_QCanRoll {
 class DummyFlags
 {
   public:
-    int FUN_00621270(int);
+    int GetFlags(int);
 };
 
-class FUN_009305d0_shell
+class QCanRoll_Class
 {
     char pad[0x410];
     DummyFlags m_flags;
@@ -2104,13 +2119,13 @@ class FUN_009305d0_shell
 };
 
 // @fnv 0x009305d0
-// src: XBOX_PDB 0x009305d0
+// src: XBOX_DEBUG_PDB 0x009305d0
 // pdb: bhkCharacterController::QCanRoll | MobileObject.obj | debug, upstream name already matches, high
-bool FUN_009305d0_shell::bhkCharacterController_QCanRoll()
+bool QCanRoll_Class::bhkCharacterController_QCanRoll()
 {
-    return m_flags.FUN_00621270(0x4000000) != 0;
+    return m_flags.GetFlags(0x4000000) != 0;
 }
-}  // namespace fnv_009305d0
+}  // namespace fnv_QCanRoll
 
 struct TESObjectCELL;
 
@@ -2269,16 +2284,16 @@ struct Vtable_Shell
     virtual void VirtualMethod_240();
 };
 
-struct FUN_00931880_shell : MobileObject
+struct ChangeProcessLevel_Class_00931880 : MobileObject
 {
     bool MobileObject_UpdateProcessLevel();
 };
 
 // @fnv 0x00931880
-// src: COMMUNITY 0x00931880
+// src: XBOX_RETAIL_PDB 0x00931880
 // pdb: MobileObject::ChangeProcessLevel | MobileObject.obj | retail, vtable slot, high
 // pdb locals: bChange
-bool FUN_00931880_shell::MobileObject_UpdateProcessLevel()
+bool ChangeProcessLevel_Class_00931880::MobileObject_UpdateProcessLevel()
 {
     bool result = true;
 
@@ -2302,7 +2317,7 @@ bool FUN_00931880_shell::MobileObject_UpdateProcessLevel()
 }
 
 class TESObjectCELL;
-namespace fnv_00931920 {
+namespace fnv_ChangeProcessLevel {
 
 extern TES* g_TES;
 
@@ -2464,7 +2479,7 @@ struct Vtable_Shell
     virtual void VirtualMethod_240();
 };
 
-struct FUN_00931920_shell : MobileObject
+struct ChangeProcessLevel_Class_00931920 : MobileObject
 {
     bool MobileObject_ChangeProcessLevel(bool bIgnoreBuffer);
 };
@@ -2473,7 +2488,7 @@ struct FUN_00931920_shell : MobileObject
 // src: XBOX_RETAIL_PDB 0x00931920
 // pdb: MobileObject::ChangeProcessLevel | MobileObject.obj | retail, object-file gap fill, high
 // pdb locals: bChange
-bool FUN_00931920_shell::MobileObject_ChangeProcessLevel(bool bIgnoreBuffer)
+bool ChangeProcessLevel_Class_00931920::MobileObject_ChangeProcessLevel(bool bIgnoreBuffer)
 {
     bool result = true;
 
@@ -2495,7 +2510,7 @@ bool FUN_00931920_shell::MobileObject_ChangeProcessLevel(bool bIgnoreBuffer)
 
     return result;
 }
-}  // namespace fnv_00931920
+}  // namespace fnv_ChangeProcessLevel
 
 struct Process_Shell
 {
@@ -2968,16 +2983,17 @@ struct Refr_Vtable_Shell
     virtual void VirtualMethod_1cc(int, int);
 };
 
-struct FUN_00932490_shell : MobileObject
+struct InitLoadGame_Class_00932490 : MobileObject
 {
     void TESObjectREFR_InitLoadGame(unsigned int, unsigned int);
     void SetProcessFlags(unsigned int aiFlags, unsigned int aiOldFlags);
 };
 
 // @fnv 0x00932490
+// src: XBOX_RETAIL_PDB 0x00932490
 // pdb: MobileObject::InitLoadGame | MobileObject.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiOldFlags
-void FUN_00932490_shell::SetProcessFlags(unsigned int aiFlags, unsigned int aiOldFlags)
+void InitLoadGame_Class_00932490::SetProcessFlags(unsigned int aiFlags, unsigned int aiOldFlags)
 {
     TESObjectREFR_InitLoadGame(aiFlags, aiOldFlags);
 
@@ -2995,7 +3011,7 @@ void FUN_00932490_shell::SetProcessFlags(unsigned int aiFlags, unsigned int aiOl
     }
 }
 
-struct Vt_009358f0
+struct InvokeTarget_Vt
 {
     virtual void v00();
     virtual void v01();
@@ -3073,40 +3089,40 @@ struct Vt_009358f0
     virtual void v73();
     virtual void Target();
 };
-struct FUN_009358f0_Host
+struct InvokeTarget_Class
 {
     char _pad[0x68];
-    Vt_009358f0* p;
+    InvokeTarget_Vt* p;
     void InvokeTarget();
 };
 // Calls the Target virtual method on the object pointed to by p.
 // @fnv 0x009358f0
 // pdb: MobileObject::GetCurrentTarget | MobileObject.obj | debug, object-file run extension, low
-void FUN_009358f0_Host::InvokeTarget()
+void InvokeTarget_Class::InvokeTarget()
 {
     p->Target();
 }
 
-namespace fnv_009319c0 {
-struct FUN_009319c0_shell : public MobileObject
+namespace fnv_ChangeProcessLevel_009319c0 {
+struct ChangeProcessLevel_Class_009319c0 : public MobileObject
 {
     bool MobileObject_ChangeProcessLevel(int);
 };
 
-extern RecursiveSpinLock DAT_011f11a0;
-extern ProcessLists DAT_011e0e80;
+extern RecursiveSpinLock resetLock_011f11a0;
+extern ProcessLists g_processLists_011e0e80_2;
 // 0x0045cd60 is a folded +0x28 getter (also TESResponse::GetNext); the object read here is not a TESResponse
 struct Getter28View
 {
     int GetNext();
 };
-struct Base_0092c950
+struct MiddleLowProcess_Base
 {
-    Base_0092c950();
-    virtual ~Base_0092c950();
+    MiddleLowProcess_Base();
+    virtual ~MiddleLowProcess_Base();
     char pad[0xb0];
 };
-struct FUN_009319c0_vt
+struct MobileObject_vt
 {
     virtual void v0();
     virtual void v1();
@@ -3260,63 +3276,63 @@ struct FUN_009319c0_vt
 
 // Locks, deletes the queued object at offset 0x68 and enqueues its response when level is -1; otherwise allocates it and dispatches a start method by level.
 // @fnv 0x009319c0
-// src: XBOX_RETAIL_PDB 0x009319c0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x009319c0
 // pdb: MobileObject::ChangeProcessLevel | MobileObject.obj | retail, call graph (shared callers), high
 // pdb locals: bChange
-bool FUN_009319c0_shell::MobileObject_ChangeProcessLevel(int aeProcessLevel)
+bool ChangeProcessLevel_Class_009319c0::MobileObject_ChangeProcessLevel(int aeProcessLevel)
 {
     bool bresult = false;
     if (aeProcessLevel == -1)
     {
-        DAT_011f11a0.Lock(0);
-        if (*(Base_0092c950**)((char*)this + 0x68))
+        resetLock_011f11a0.Lock(0);
+        if (*(MiddleLowProcess_Base**)((char*)this + 0x68))
         {
             bresult = true;
-            ((ProcessLists*)&DAT_011e0e80)->ProcessLists_RemoveReference(this, ((Getter28View*)*(Base_0092c950**)((char*)this + 0x68))->GetNext());
-            delete *(Base_0092c950**)((char*)this + 0x68);
-            *(Base_0092c950**)((char*)this + 0x68) = 0;
+            ((ProcessLists*)&g_processLists_011e0e80_2)->ProcessLists_RemoveReference(this, ((Getter28View*)*(MiddleLowProcess_Base**)((char*)this + 0x68))->GetNext());
+            delete *(MiddleLowProcess_Base**)((char*)this + 0x68);
+            *(MiddleLowProcess_Base**)((char*)this + 0x68) = 0;
         }
-        DAT_011f11a0.Unlock();
+        resetLock_011f11a0.Unlock();
     }
     else
     {
-        if (!*(Base_0092c950**)((char*)this + 0x68))
-            *(Base_0092c950**)((char*)this + 0x68) = new Base_0092c950();
+        if (!*(MiddleLowProcess_Base**)((char*)this + 0x68))
+            *(MiddleLowProcess_Base**)((char*)this + 0x68) = new MiddleLowProcess_Base();
         if (GetCurrentProcessLevel() != aeProcessLevel)
         {
             switch (aeProcessLevel)
             {
             case 0:
-                bresult = ((FUN_009319c0_vt*)this)->StartHigh();
+                bresult = ((MobileObject_vt*)this)->StartHigh();
                 break;
             case 1:
-                bresult = ((FUN_009319c0_vt*)this)->StartMiddleHigh();
+                bresult = ((MobileObject_vt*)this)->StartMiddleHigh();
                 break;
             case 2:
-                bresult = ((FUN_009319c0_vt*)this)->StartMiddleLow();
+                bresult = ((MobileObject_vt*)this)->StartMiddleLow();
                 break;
             case 3:
-                bresult = ((FUN_009319c0_vt*)this)->StartLow();
+                bresult = ((MobileObject_vt*)this)->StartLow();
                 break;
             }
         }
     }
     return bresult;
 }
-}  // namespace fnv_009319c0
+}  // namespace fnv_ChangeProcessLevel_009319c0
 
 class TESSound;
 class TESObjectCELL;
 class bhkWorld;
-namespace fnv_00932520 {
+namespace fnv_FinishInitLoadGame {
 
-struct FUN_0055f780_cls
+struct FinishInitLoadGame_Class
 {
     void TESObjectREFR_FinishInitLoadGame(unsigned int, unsigned int);
 };
 int __fastcall GameSettingCollection_File(void*);
 bhkWorld* __fastcall TESObjectCELL_GetbhkWorld(TESObjectCELL*);
-struct FUN_005c0860Class
+struct bhkCharacterController_View
 {
     bool bhkCharacterController_QIsFlying();
 };
@@ -3326,7 +3342,7 @@ struct TopicH
 };
 struct CharCtl_S
 {
-    void SetPosition_005620e0(void*);
+    void SetPosition(void*);
 };
 // 0x0045cd60 is a folded +0x28 getter (also TESResponse::GetNext); the object read here is not a TESResponse
 struct Getter28View
@@ -3337,18 +3353,18 @@ struct Calendar
 {
     float GetGameTime();
 };
-struct FUN_00577330_cls
+struct RestoreRagDollData_Class
 {
     int GetReferenceType();
 };
-extern RecursiveSpinLock DAT_011f11a0;
-extern ProcessLists DAT_011e0e80;
+extern RecursiveSpinLock resetLock_011f11a0;
+extern ProcessLists g_processLists_011e0e80_2;
 extern Calendar g_calendar;
 extern MobileObject* g_thePlayer;
 
-struct Proc_00932520
+struct MobileObject_Proc
 {
-    virtual ~Proc_00932520();
+    virtual ~MobileObject_Proc();
     virtual void v004();
     virtual void v008();
     virtual void v00c();
@@ -3696,19 +3712,20 @@ struct Proc_00932520
     virtual void v564(unsigned int aiFlags, unsigned int aiOldFlags, MobileObject* obj);
 };
 
-struct FUN_00932520_shell : MobileObject
+struct FinishInitLoadGame_Class_00932520 : MobileObject
 {
     void UpdateFlags(unsigned int aiFlags, unsigned int aiOldFlags);
 };
 
 // Calls the base flag update, then updates the character controller or actor deletion queue depending on the actor state and flags.
 // @fnv 0x00932520
+// src: XBOX_RETAIL_PDB 0x00932520
 // pdb: MobileObject::FinishInitLoadGame | MobileObject.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiOldFlags
 // pdb locals: pactor, pcon, pos
-void FUN_00932520_shell::UpdateFlags(unsigned int aiFlags, unsigned int aiOldFlags)
+void FinishInitLoadGame_Class_00932520::UpdateFlags(unsigned int aiFlags, unsigned int aiOldFlags)
 {
-    ((FUN_0055f780_cls*)this)->TESObjectREFR_FinishInitLoadGame(aiFlags, aiOldFlags);
+    ((FinishInitLoadGame_Class*)this)->TESObjectREFR_FinishInitLoadGame(aiFlags, aiOldFlags);
     Actor* pactor = dynamic_cast<Actor*>(static_cast<MobileObject*>(this));
     if (pactor && (GameSettingCollection_File(pactor) == 2 || GameSettingCollection_File(pactor) == 1))
     {
@@ -3719,36 +3736,36 @@ void FUN_00932520_shell::UpdateFlags(unsigned int aiFlags, unsigned int aiOldFla
         bhkCharacterController* pcon = GetPhysicsCharacterController();
         if (pcon && ((LowProcess*)this)->LowProcess::GetTarget())
             pcon->bhkCharacterController_SetWorld((int)TESObjectCELL_GetbhkWorld((TESObjectCELL*)((LowProcess*)this)->LowProcess::GetTarget()));
-        if (pcon && !((FUN_005c0860Class*)pcon)->bhkCharacterController_QIsFlying())
+        if (pcon && !((bhkCharacterController_View*)pcon)->bhkCharacterController_QIsFlying())
         {
             NiPoint3 pos = *((TopicH*)this)->GetAddTopicList();
-            ((CharCtl_S*)pcon)->SetPosition_005620e0(&pos);
+            ((CharCtl_S*)pcon)->SetPosition(&pos);
         }
     }
-    if (*(Proc_00932520**)((char*)this + 0x68))
+    if (*(MobileObject_Proc**)((char*)this + 0x68))
     {
-        DAT_011f11a0.Lock(0);
+        resetLock_011f11a0.Lock(0);
         if (IsDeleted() || GetDisabled())
         {
-            ((ProcessLists*)&DAT_011e0e80)
-                ->ProcessLists_RemoveReference(this, ((Getter28View*)*(Proc_00932520**)((char*)this + 0x68))->GetNext());
-            delete *(Proc_00932520**)((char*)this + 0x68);
-            *(Proc_00932520**)((char*)this + 0x68) = 0;
+            ((ProcessLists*)&g_processLists_011e0e80_2)
+                ->ProcessLists_RemoveReference(this, ((Getter28View*)*(MobileObject_Proc**)((char*)this + 0x68))->GetNext());
+            delete *(MobileObject_Proc**)((char*)this + 0x68);
+            *(MobileObject_Proc**)((char*)this + 0x68) = 0;
         }
-        else if (!((FUN_00577330_cls*)this)->GetReferenceType() && this != g_thePlayer &&
-                 (!((Getter28View*)*(Proc_00932520**)((char*)this + 0x68))->GetNext() ||
-                  ((Getter28View*)*(Proc_00932520**)((char*)this + 0x68))->GetNext() == 1))
+        else if (!((RestoreRagDollData_Class*)this)->GetReferenceType() && this != g_thePlayer &&
+                 (!((Getter28View*)*(MobileObject_Proc**)((char*)this + 0x68))->GetNext() ||
+                  ((Getter28View*)*(MobileObject_Proc**)((char*)this + 0x68))->GetNext() == 1))
         {
             Unk_92();
-            ((ActiveEffect*)*(Proc_00932520**)((char*)this + 0x68))->BaseProcess_SetLastTimeProcessed(g_calendar.GetGameTime() - 0.5);
-            DAT_011e0e80.RemoveActorFromTempChangeList(this);
+            ((ActiveEffect*)*(MobileObject_Proc**)((char*)this + 0x68))->BaseProcess_SetLastTimeProcessed(g_calendar.GetGameTime() - 0.5);
+            g_processLists_011e0e80_2.RemoveActorFromTempChangeList(this);
         }
-        DAT_011f11a0.Unlock();
-        if (*(Proc_00932520**)((char*)this + 0x68))
-            (*(Proc_00932520**)((char*)this + 0x68))->v564(aiFlags, aiOldFlags, this);
+        resetLock_011f11a0.Unlock();
+        if (*(MobileObject_Proc**)((char*)this + 0x68))
+            (*(MobileObject_Proc**)((char*)this + 0x68))->v564(aiFlags, aiOldFlags, this);
     }
 }
-}  // namespace fnv_00932520
+}  // namespace fnv_FinishInitLoadGame
 
 class AlchemyItem;
 class EnchantmentItem;
@@ -3756,8 +3773,8 @@ class NiAVObject;
 class NiQuaternion;
 class TESBoundObject;
 class bhkRigidBody;
-class MobileVectorLocal_0092f260;
-namespace fnv_00932a00 {
+class MobileObject_MobileVectorLocal;
+namespace fnv_LoadGame_00932a00 {
 struct SaveLoadFile;
 struct blob4
 {
@@ -3773,12 +3790,12 @@ typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : 
 typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
 #endif
 #line 3760
-struct FUN_00932a00_shell : public MobileObject
+struct LoadGame_Class_00932a00 : public MobileObject
 {
     void MobileObject_LoadGame(BGSLoadFormBuffer*);
 };
 
-struct ProcLoad_00932a00
+struct MobileObject_ProcLoad
 {
     virtual void pv000();
     virtual void pv001();
@@ -4123,18 +4140,18 @@ struct ProcLoad_00932a00
     virtual void pv340();
     virtual void LoadGame(BGSLoadFormBuffer*);
 };
-struct FUN_00932a00_t : public MobileObject
+struct LoadGame_Class : public MobileObject
 {
     void MobileObject_ChangeProcessLevel(int);
     void ApplyChanges(BGSLoadFormBuffer*);
     void MobileObject_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 // @fnv 0x00932a00
-// src: XBOX_PDB 0x00932a00
+// src: XBOX_RETAIL_PDB 0x00932a00
 // pdb: MobileObject::LoadGame | MobileObject.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: cprocesslevel
-void FUN_00932a00_t::MobileObject_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void LoadGame_Class::MobileObject_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     char cprocessLevel = -1;
     apLoadGameBuffer->ReadTypedData((void*)&cprocessLevel, 1);
@@ -4155,10 +4172,10 @@ void FUN_00932a00_t::MobileObject_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         apLoadGameBuffer->ReadTypedData((void*)((char*)this + 0x83), 1);
     apLoadGameBuffer->ReadFormIdentifier((unsigned int*)((char*)this + 0x6c));
     apLoadGameBuffer->ReadFormIdentifier((unsigned int*)((char*)this + 0x70));
-    if (*(ProcLoad_00932a00**)((char*)this + 0x68))
-        (*(ProcLoad_00932a00**)((char*)this + 0x68))->LoadGame(apLoadGameBuffer);
+    if (*(MobileObject_ProcLoad**)((char*)this + 0x68))
+        (*(MobileObject_ProcLoad**)((char*)this + 0x68))->LoadGame(apLoadGameBuffer);
 }
-}  // namespace fnv_00932a00
+}  // namespace fnv_LoadGame_00932a00
 
 class AlchemyItem;
 class EnchantmentItem;
@@ -4166,8 +4183,8 @@ class NiAVObject;
 class NiQuaternion;
 class TESBoundObject;
 class bhkRigidBody;
-class MobileVectorLocal_0092f260;
-namespace fnv_00932b70 {
+class MobileObject_MobileVectorLocal;
+namespace fnv_InitLoadGame {
 struct SaveLoadFile;
 struct blob4
 {
@@ -4183,16 +4200,16 @@ typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : 
 typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
 #endif
 #line 4166
-struct FUN_00932b70_shell : public MobileObject
+struct InitLoadGame_Class : public MobileObject
 {
     void MobileObject_InitLoadGame(BGSLoadFormBuffer*);
 };
 
-struct S_00562660
+struct TESObjectREFR_View
 {
     void TESObjectREFR_InitLoadGameBGS(BGSLoadFormBuffer*);
 };
-struct S_009319c0
+struct ChangeProcessLevel_Class
 {
     void MobileObject_ChangeProcessLevel(int);
 };
@@ -4209,13 +4226,13 @@ struct Getter28View
 {
     int GetNext();
 };
-struct Base_0092c950
+struct MiddleLowProcess_Base
 {
-    Base_0092c950();
+    MiddleLowProcess_Base();
     char pad[0xb4];
 };
 TESForm* GetFormByID(unsigned int);
-struct Proc_00932b70
+struct InitLoadGame_Proc
 {
     virtual void v0();
     virtual void v1();
@@ -4562,7 +4579,7 @@ struct Proc_00932b70
     virtual void v342();
     virtual void InitLoadGame(BGSLoadFormBuffer*);
 };
-struct Ref_00932b70
+struct MobileObject_Ref
 {
     virtual void r0();
     virtual void r1();
@@ -4705,12 +4722,12 @@ struct Ref_00932b70
 };
 
 // @fnv 0x00932b70
-// src: XBOX_PDB 0x00932b70
+// src: XBOX_RETAIL_PDB 0x00932b70
 // pdb: MobileObject::InitLoadGame | MobileObject.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiOldFlags
-void FUN_00932b70_shell::MobileObject_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void InitLoadGame_Class::MobileObject_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    ((S_00562660*)this)->TESObjectREFR_InitLoadGameBGS(apLoadGameBuffer);
+    ((TESObjectREFR_View*)this)->TESObjectREFR_InitLoadGameBGS(apLoadGameBuffer);
     *(TESObjectREFR**)((char*)this + 0x6c) =
         *(TESObjectREFR**)((char*)this + 0x6c)
             ? dynamic_cast<TESObjectREFR*>(GetFormByID(*(unsigned int*)((char*)this + 0x6c)))
@@ -4719,25 +4736,25 @@ void FUN_00932b70_shell::MobileObject_InitLoadGame(BGSLoadFormBuffer* apLoadGame
         *(MobileObject**)((char*)this + 0x70)
             ? dynamic_cast<MobileObject*>(GetFormByID(*(unsigned int*)((char*)this + 0x70)))
             : 0;
-    if (*(Proc_00932b70**)((char*)this + 0x68))
-        (*(Proc_00932b70**)((char*)this + 0x68))->InitLoadGame(apLoadGameBuffer);
-    if (((Ref_00932b70*)this)->GetNiNode() && !((Ref_00932b70*)this)->Unk_89() && !GetPhysicsCharacterController())
-        ((Ref_00932b70*)this)->AnimateNiNode();
+    if (*(InitLoadGame_Proc**)((char*)this + 0x68))
+        (*(InitLoadGame_Proc**)((char*)this + 0x68))->InitLoadGame(apLoadGameBuffer);
+    if (((MobileObject_Ref*)this)->GetNiNode() && !((MobileObject_Ref*)this)->Unk_89() && !GetPhysicsCharacterController())
+        ((MobileObject_Ref*)this)->AnimateNiNode();
     if (!*(void**)((char*)this + 0x68) && !((RefX*)this)->TESForm_GetDisabledOrDeleted())
     {
-        *(Base_0092c950**)((char*)this + 0x68) = new Base_0092c950;
-        ((S_009319c0*)this)->MobileObject_ChangeProcessLevel(GetProcessTier());
+        *(MiddleLowProcess_Base**)((char*)this + 0x68) = new MiddleLowProcess_Base;
+        ((ChangeProcessLevel_Class*)this)->MobileObject_ChangeProcessLevel(GetProcessTier());
     }
     if (((RefA*)this)->GetReferenceType())
     {
         if (!*(void**)((char*)this + 0x68) || (*(Getter28View**)((char*)this + 0x68))->GetNext() == 3 ||
             (*(Getter28View**)((char*)this + 0x68))->GetNext() == 2)
-            ((Ref_00932b70*)this)->Set3D(0, true);
+            ((MobileObject_Ref*)this)->Set3D(0, true);
     }
 }
-}  // namespace fnv_00932b70
+}  // namespace fnv_InitLoadGame
 
-struct FUN_00933150_shell : TESObjectREFR
+struct PlaySound_Class : TESObjectREFR
 {
     int GetReferenceType();
     BSSoundHandle PlaySoundByFormID(unsigned int aiSoundFormID, bool abLoop, unsigned int aiSoundType, bool abAllowCopy);
@@ -4745,10 +4762,11 @@ struct FUN_00933150_shell : TESObjectREFR
 
 // Looks up a sound handle by form ID, positions it at this reference's position when flags has bit 2 and a node exists, then plays it and returns the handle.
 // @fnv 0x00933150
+// src: XBOX_RETAIL_PDB 0x00933150
 // pdb: MobileObject::PlaySound | MobileObject.obj | retail, call graph (shared callers), high
 // pdb params: apSoundFileName, abLoop, aiSoundType
 // pdb locals: soundHand, loc
-BSSoundHandle FUN_00933150_shell::PlaySoundByFormID(unsigned int aiSoundFormID, bool abLoop, unsigned int aiSoundType, bool abAllowCopy)
+BSSoundHandle PlaySound_Class::PlaySoundByFormID(unsigned int aiSoundFormID, bool abLoop, unsigned int aiSoundType, bool abAllowCopy)
 {
     BSSoundHandle sound;
     sound = BSAudio::GetSingleton()->GetSoundHandleByFormID(aiSoundFormID, aiSoundType);
@@ -4778,24 +4796,24 @@ struct TopicInfoData;
 typedef char _sizecheck_TESTopicInfo[sizeof(TESTopicInfo) == 80 ? 1 : -1];
 #endif
 #line 4757
-struct FUN_00934250_shell : public MobileObject
+struct StopCurrentDialogue_Class : public MobileObject
 {
     void MobileObject_StopCurrentDialogue();
 };
 
-struct FUN_0042edb0_shell
+struct RemoveSayToInfoExtra_Class
 {
     void ExtraDataList_RemoveSayToInfoExtra();
 };
-struct FUN_0057bd40_shell
+struct GetSayToTopic_Class
 {
-    TESTopic* ProcessAndReturnValue_0057bd40();
+    TESTopic* GetSayToTopic();
 };
-struct SC_008c48d0
+struct Script_SC
 {
     static bool __cdecl GetLocalData(void*, ExtraDataList*, unsigned int);
 };
-struct FUN_008a5530_shell
+struct ResetFaceData_Class_008a5530
 {
     void Actor_ResetFaceData();
 };
@@ -4815,23 +4833,23 @@ struct SetSayToTopic_helper
 extern PlayerCharacter* _g_thePlayer;
 bool __fastcall TESTopicInfo_IsRunImmediately(char const*);
 // @fnv 0x00934250
-// src: XBOX_PDB 0x00934250
+// src: XBOX_RETAIL_PDB 0x00934250
 // pdb: MobileObject::StopCurrentDialogue | MobileObject.obj | retail, upstream name already matches, high
 // pdb locals: pproc, pinfo, ptopic, pactor
-void FUN_00934250_shell::MobileObject_StopCurrentDialogue()
+void StopCurrentDialogue_Class::MobileObject_StopCurrentDialogue()
 {
     BaseProcess* pProcess = ((Actor*)this)->GetProcess();
     if (pProcess && pProcess->GetActorSoundHandle(0).IsValid())
     {
         TESTopicInfo* pTopicInfo = ((XActor*)this)->TESObjectREFR_GetSayToTopicInfo();
-        TESTopic* pMenuTopicEntry = ((FUN_0057bd40_shell*)this)->ProcessAndReturnValue_0057bd40();
+        TESTopic* pMenuTopicEntry = ((GetSayToTopic_Class*)this)->GetSayToTopic();
         ((SetSayToTopic_helper*)this)->SetDialogueTopic(0);
-        ((FUN_0042edb0_shell*)GetExtraData())->ExtraDataList_RemoveSayToInfoExtra();
+        ((RemoveSayToInfoExtra_Class*)GetExtraData())->ExtraDataList_RemoveSayToInfoExtra();
         if (pTopicInfo)
         {
             if (!TESTopicInfo_IsRunImmediately((char const*)pTopicInfo))
                 ((RunResultScript_helper*)pTopicInfo)->RunResultScript(1, (Character*)this);
-            SC_008c48d0::GetLocalData(pMenuTopicEntry, GetExtraData(), 0x40000);
+            Script_SC::GetLocalData(pMenuTopicEntry, GetExtraData(), 0x40000);
             *((unsigned char*)this + 0x83) = 1;
             ((Actor*)this)->GetProcess()->SetCombatEnabled(false);
         }
@@ -4845,11 +4863,11 @@ void FUN_00934250_shell::MobileObject_StopCurrentDialogue()
     if (!IsTalkingActivator() && GetNiNode())
     {
         Actor* pactor = (Actor*)this;
-        ((FUN_008a5530_shell*)pactor)->Actor_ResetFaceData();
+        ((ResetFaceData_Class_008a5530*)pactor)->Actor_ResetFaceData();
     }
 }
 
-namespace fnv_009c45d0 {
+namespace fnv_ChangeProcessLevel_009c45d0 {
 // 0x0045cd60 is a folded +0x28 getter (also TESResponse::GetNext); the object read here is not a TESResponse
 struct Getter28View
 {
@@ -4866,9 +4884,9 @@ struct ProcessDel
 extern Loader_S* g_modelLoader;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 extern TES* g_TES;
-extern ProcessLists DAT_011e0e80;
-extern RecursiveSpinLock DAT_011f11a0;
-struct FUN_009c45d0_t : public MobileObject
+extern ProcessLists g_processLists_011e0e80_2;
+extern RecursiveSpinLock resetLock_011f11a0;
+struct Projectile_View : public MobileObject
 {
     bool Projectile_ChangeProcessLevel();
 };
@@ -5080,10 +5098,10 @@ struct MobileVtbl
 
 // Compares the current level with a level derived from cell load state and switches, queues for deletion, or resets the object accordingly.
 // @fnv 0x009c45d0
-// src: XBOX_PDB 0x009c45d0
+// src: XBOX_RETAIL_PDB 0x009c45d0
 // pdb: Projectile::ChangeProcessLevel | Projectile.obj | retail, upstream name already matches, high
 // pdb locals: pcell, bchange, enewLevel, bisPermanent, eoldLevel, aeCurrentList
-bool FUN_009c45d0_t::Projectile_ChangeProcessLevel()
+bool Projectile_View::Projectile_ChangeProcessLevel()
 {
     bool result2 = true;
     int curLevel3 = *(Getter28View**)((char*)this + 0x68) ? (*(Getter28View**)((char*)this + 0x68))->GetNext() : 3;
@@ -5123,18 +5141,18 @@ bool FUN_009c45d0_t::Projectile_ChangeProcessLevel()
         else
         {
             int lvl = (*(Getter28View**)((char*)this + 0x68))->GetNext();
-            DAT_011f11a0.Lock(0);
-            ((ProcessLists*)&DAT_011e0e80)->ProcessLists_RemoveReference(this, lvl);
+            resetLock_011f11a0.Lock(0);
+            ((ProcessLists*)&g_processLists_011e0e80_2)->ProcessLists_RemoveReference(this, lvl);
             delete *(ProcessDel**)((char*)this + 0x68);
             *(ProcessDel**)((char*)this + 0x68) = 0;
-            DAT_011f11a0.Unlock();
+            resetLock_011f11a0.Unlock();
             ((MobileVtbl*)this)->V2A0();
             ((MobileVtbl*)this)->V2FC();
         }
     }
     return result2;
 }
-}  // namespace fnv_009c45d0
+}  // namespace fnv_ChangeProcessLevel_009c45d0
 
 class AlchemyItem;
 class EnchantmentItem;
@@ -5143,7 +5161,7 @@ struct NiStream;
 class TESBoundObject;
 class bhkRigidBody;
 class BSFadeNode;
-namespace fnv_0092f260 {
+namespace fnv_Move {
 struct blob12
 {
     char b[12];
@@ -5157,14 +5175,14 @@ struct blob64
     char b[64];
 };
 typedef char _sizecheck_NiMatrix3[sizeof(NiMatrix3) == 36 ? 1 : -1];
-struct FUN_0092f260_shell : public MobileObject
+struct Move_Class : public MobileObject
 {
     bhkCharacterController* MobileObject_Move(float, NiPoint3*, unsigned int);
 };
 
 extern TES* g_TES;
 void* __cdecl hkVector4_getZero();
-struct FUN_00440460_S
+struct NiAVObject_View
 {
     void NiAVObject_SetTranslate(const NiPoint3*);
 };
@@ -5176,23 +5194,23 @@ extern PlayerCharacter* g_thePlayer;
 int _FNV_IsNaN(double);
 int _FNV_Finite(double);
 int _FNV_Warning(const char*, ...);
-extern double _DAT_010231b0;
-extern double _DAT_010241b0;
-extern double DAT_0108a7a0;
-extern double DAT_0101db88;
-extern unsigned int DAT_011e054c;
-extern bool DAT_011e0550;
+extern double kDouble_3p40282e38;
+extern double kDouble_m3p40282e38;
+extern double kDouble_6p71089e07;
+extern double kDouble_30;
+extern unsigned int g_uiLastUpdatedFrame;
+extern bool skipPosition88;
 
 
 
-struct Twin_0084d030
+struct BSPerformanceTimer_Twin
 {
     float GetStoredFloatValue();
 };
-extern Setting DAT_01267bd4;
-extern Setting g_011e0574;
-extern Setting g_011e05b4;
-extern Twin_0084d030 g_timeGlobal;
+extern Setting g_kDynamicMotionDistanceSqrSetting;
+extern Setting fQuadrupedPitchMult;
+extern Setting iHavokSkipFrameCountTEST;
+extern BSPerformanceTimer_Twin g_timeGlobal;
 
 struct TopicH
 {
@@ -5203,32 +5221,32 @@ struct MobileObject_Helper
     float GetRelevantWaterHeight() const;
 };
 
-struct FUN_0080f790_S
+struct GetHeading_Class
 {
     float GetAngleZOnReference(bool);
 };
-struct FUN_008846e0_shell
+struct GetMoveMode_Class
 {
     unsigned int GetVtbl20Result();
 };
-struct Act_009e3520
+struct Actor_Act
 {
     float GetCurrentMovementSpeed();
 };
-struct FUN_008b8f90_S
+struct Explosion
 {
     void ProcessTargets();
 };
 
-float __fastcall FUN_004a7290(const NiPoint3&);
+float __fastcall BSMultiBound_QShape(const NiPoint3&);
 struct TESAngleHelper
 {
     void SetReferencePosition(NiPoint3);
 };
 
 
-void* __fastcall FUN_006815c0(void*);
-void* __fastcall BGSPrimitive_EvaluateValue_006240d0(void*);
+void* __fastcall GetItem_Class_006815c0(void*);
+void* __fastcall BGSDistantTreeBlock_InstanceData_InstanceData(void*);
 
 struct NiAVObjectVT
 {
@@ -5237,21 +5255,21 @@ struct NiAVObjectVT
     virtual void v08();
     virtual void v0C();
     virtual BSFadeNode* vfn_10();
-    NiPoint3& GetTranslate_0043c490();
+    NiPoint3& NiAVObject_GetTranslate();
 };
-struct FUN_00b4e030_S
+struct BSFadeNode_View
 {
     bool IsWithinFadeDistance(void*, float);
 };
 void* __cdecl Main_WorldRootCamera();
 const NiPoint3& __fastcall NiAVObject_GetWorldTranslate(void*);
-struct FUN_00561730_S
+struct hkVector4_View
 {
     int hkVector4_equals4(void*, float);
 };
-FUN_00561730_S* __fastcall bhkCharacterController_GetSupportNormal(bhkCharacterController*);
+hkVector4_View* __fastcall bhkCharacterController_GetSupportNormal(bhkCharacterController*);
 bool __fastcall Actor_IsUnConscious(Actor*);
-bool __fastcall DoesFly_0087f390(MobileObject*);
+bool __fastcall Actor_DoesFly(MobileObject*);
 int __fastcall bhkCharacterController_GetState(bhkCharacterController*);
 float __fastcall GetSettingFloat(bhkCharacterController*);
 float __cdecl HK2NI(float);
@@ -5261,13 +5279,13 @@ bool __cdecl Pathing_GetNavMeshZForLocation(NiPoint3*, TESObjectCELL*, TESWorldS
 void __cdecl GetPathingLocationNormal(PathingLocation*, NiPoint3*);
 
 // local form of hkQuaternion: 0x004a3eb0/0x0092f260 need the original scalar-array packet alignment and construction form (shared extents 61/4690 vs exe 81/4668).
-struct __declspec(align(16)) MobileQuaternionLocal_0092f260
+struct __declspec(align(16)) hkQuaternion_MobileQuaternionLocal
 {
     float m_vec[4];
     void hkQuaternion_setAxisAngle(void*, float);
 };
 // local form of hkVector4: 0x004a3eb0/0x0092f260 need the original scalar-array packet alignment and construction form (shared extents 61/4690 vs exe 81/4668).
-struct __declspec(align(16)) MobileVectorLocal_0092f260
+struct __declspec(align(16)) MobileObject_MobileVectorLocal
 {
     float m_vComponents[4];
 };
@@ -5282,9 +5300,9 @@ struct MovementPose
     bool bFlag;
 };
 void* __fastcall MoveData_MoveData(MovementPose*);
-MobileVectorLocal_0092f260& __cdecl NI2HK(MobileVectorLocal_0092f260&, const NiPoint3&);
+MobileObject_MobileVectorLocal& __cdecl NI2HK(MobileObject_MobileVectorLocal&, const NiPoint3&);
 
-struct FUN_0088b0a0_c
+struct SetState_Class
 {
     void set(int);
 };
@@ -5358,7 +5376,7 @@ struct bhkCharControllerVT
     void bhkCharacterController_ResetCalculatePitchTimer();
     void bhkCharacterController_InitFrontBack();
     void bhkCharacterController_CalculatePitchAndRoll();
-    void bhkCharacterController_ApplyPitchAndRoll(MobileQuaternionLocal_0092f260*);
+    void bhkCharacterController_ApplyPitchAndRoll(hkQuaternion_MobileQuaternionLocal*);
     void bhkCharacterController_GetPosition(NiPoint3*);
     void SetField558(float);
     void bhkCharacterController_MoveImmobile(MovementPose*, bool);
@@ -5673,11 +5691,11 @@ struct MobileObjectVT
 
 #pragma strict_gs_check(push, on)
 // @fnv 0x0092f260
-// src: XBOX_PDB 0x0092f260
+// src: XBOX_RETAIL_PDB 0x0092f260
 // pdb: MobileObject::Move | MobileObject.obj | retail, string-set bridge, high
 // pdb params: afDeltaTime, arDeltaMove, aiMoveDir
 // pdb locals: pos, diff, esitState, flengthSqr, bisImmobile, bisProjectile, fanglex, fanglez, pactor, bsittingCheckSupport, bdynamicMotionActor, pcon, fangley, bshouldSitStateUpdate, iFrameCounter, rot, largeDelta, pws, tmpMove, pc, tmpLoc, fheightNavMesh, fheightWater, loc ...
-bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime, NiPoint3* arDeltaMove,
+bhkCharacterController* Move_Class::MobileObject_Move(float afDeltaTime, NiPoint3* arDeltaMove,
                                                          unsigned int aiMoveDir)
 {
     Actor* pactor = ((MobileObject*)this)->IsActor() ? (Actor*)this : 0;
@@ -5692,8 +5710,8 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
     float fanglex = ((MobileObject*)this)->GetAngleOnReference().x;
     float fangley = ((MobileObject*)this)->GetAngleOnReference().y;
     float fanglez = ((MobileObject*)this)->GetAngleOnReference().z;
-    if (fanglex == _DAT_010231b0 || _FNV_IsNaN(fanglex) || !_FNV_Finite(fanglex) || fangley == _DAT_010231b0 ||
-        _FNV_IsNaN(fangley) || !_FNV_Finite(fangley) || fanglez == _DAT_010231b0 || _FNV_IsNaN(fanglez) ||
+    if (fanglex == kDouble_3p40282e38 || _FNV_IsNaN(fanglex) || !_FNV_Finite(fanglex) || fangley == kDouble_3p40282e38 ||
+        _FNV_IsNaN(fangley) || !_FNV_Finite(fangley) || fanglez == kDouble_3p40282e38 || _FNV_IsNaN(fanglez) ||
         !_FNV_Finite(fanglez))
     {
         _FNV_Warning("AI: MobileObject::Move called on '%s' (%08X) with invalid angle.",
@@ -5701,39 +5719,39 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
         ((TESAngleHelper*)this)->SetReferencePosition(NiPoint3(0, 0, 0));
     }
 
-    if (*g_011e05b4.Int())
+    if (*iHavokSkipFrameCountTEST.Int())
     {
         unsigned int iFrameCounter = Main_QFrameCount();
-        if (DAT_011e054c != iFrameCounter)
+        if (g_uiLastUpdatedFrame != iFrameCounter)
         {
-            if (iFrameCounter % (*g_011e05b4.Int() + 1))
-                DAT_011e0550 = true;
+            if (iFrameCounter % (*iHavokSkipFrameCountTEST.Int() + 1))
+                skipPosition88 = true;
             else
-                DAT_011e0550 = false;
-            DAT_011e054c = iFrameCounter;
+                skipPosition88 = false;
+            g_uiLastUpdatedFrame = iFrameCounter;
         }
-        if (DAT_011e0550 && ((bhkCharControllerVT*)pcon)->bhkCharacterController_QSupported())
+        if (skipPosition88 && ((bhkCharControllerVT*)pcon)->bhkCharacterController_QSupported())
         {
             float rot[3][3];
-            FUN_006815c0(&rot);
+            GetItem_Class_006815c0(&rot);
             if ((MobileObject*)this == (MobileObject*)g_thePlayer)
-                reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
+                reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((GetHeading_Class*)this)->GetAngleZOnReference(false));
             else
                 reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
             *arDeltaMove = (*reinterpret_cast<const NiMatrix3*>(&rot)) * *arDeltaMove;
-            pos = (const NiPoint3&)((NiAVObjectVT*)((MobileObject*)this)->GetNiNode())->GetTranslate_0043c490() + *arDeltaMove;
-            ((FUN_00440460_S*)((MobileObject*)this)->GetNiNode())->NiAVObject_SetTranslate(&pos);
+            pos = (const NiPoint3&)((NiAVObjectVT*)((MobileObject*)this)->GetNiNode())->NiAVObject_GetTranslate() + *arDeltaMove;
+            ((NiAVObject_View*)((MobileObject*)this)->GetNiNode())->NiAVObject_SetTranslate(&pos);
             return pcon;
         }
         else
         {
             NiPoint3 largeDelta =
-                (const NiPoint3&)((NiAVObjectVT*)((MobileObject*)this)->GetNiNode())->GetTranslate_0043c490() -
+                (const NiPoint3&)((NiAVObjectVT*)((MobileObject*)this)->GetNiNode())->NiAVObject_GetTranslate() -
                 *((const MobileObject*)this)->GetPos();
             float rot[3][3];
-            FUN_006815c0(&rot);
+            GetItem_Class_006815c0(&rot);
             if ((MobileObject*)this == (MobileObject*)g_thePlayer)
-                reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
+                reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((GetHeading_Class*)this)->GetAngleZOnReference(false));
             else
                 reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
             *(NiPoint3*)arDeltaMove += (*reinterpret_cast<const NiMatrix3*>(&rot)).Inverse() * largeDelta;
@@ -5745,20 +5763,20 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
     bool bsittingCheckSupport = uiSitState && pcon && bhkCharacterController_GetSupportNormal(pcon)->hkVector4_equals4(hkVector4_getZero(), 0.001f);
     bool bshouldSitStateUpdate = !uiSitState || bsittingCheckSupport;
     NiPoint3 diff = (const NiPoint3&)*((const MobileObject*)this)->GetPos() - NiAVObject_GetWorldTranslate(Main_WorldRootCamera());
-    float flengthSqr = FUN_004a7290(diff);
+    float flengthSqr = BSMultiBound_QShape(diff);
     bool bisImmobile = pactor ? (Actor_IsUnConscious(pactor) || pactor->HasHealth(false) ||
                                  ((MobileObjectVT*)pactor)->vfn_2E8() || pactor->GetHasKnockedState())
                               : false;
 
-    if (flengthSqr > *DAT_01267bd4.Float() && !((MobileObjectVT*)this)->vfn_224() && !bdynamicMotionActor &&
+    if (flengthSqr > *g_kDynamicMotionDistanceSqrSetting.Float() && !((MobileObjectVT*)this)->vfn_224() && !bdynamicMotionActor &&
         !bisImmobile && (MobileObject*)this != (MobileObject*)g_thePlayer)
     {
         NiPoint3 tmpLoc = pos;
         NiPoint3 tmpMove = *arDeltaMove;
         float rot[3][3];
-        FUN_006815c0(&rot);
+        GetItem_Class_006815c0(&rot);
         if ((MobileObject*)this == (MobileObject*)g_thePlayer)
-            reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
+            reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((GetHeading_Class*)this)->GetAngleZOnReference(false));
         else
             reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
         tmpMove = (*reinterpret_cast<const NiMatrix3*>(&rot)) * tmpMove;
@@ -5770,18 +5788,18 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
         {
             if (pcon && bhkCharacterController_GetState(pcon) == 5)
             {
-                if (*(float*)(*(char**)((char*)this + 0x64) + 8) == _DAT_010241b0)
+                if (*(float*)(*(char**)((char*)this + 0x64) + 8) == kDouble_m3p40282e38)
                     *(float*)(*(char**)((char*)this + 0x64) + 8) =
                         g_TES->UpdateTESState(*((const MobileObject*)this)->GetPos(), 0);
                 float fheightWater = ((MobileObject_Helper*)this)->GetRelevantWaterHeight();
-                if (fheightWater == _DAT_010241b0)
+                if (fheightWater == kDouble_m3p40282e38)
                 {
                     if (pcon)
                     {
-                        if (DoesFly_0087f390((MobileObject*)this))
-                            ((FUN_0088b0a0_c*)pcon)->set(2);
+                        if (Actor_DoesFly((MobileObject*)this))
+                            ((SetState_Class*)pcon)->set(2);
                         else
-                            ((FUN_0088b0a0_c*)pcon)->set(0);
+                            ((SetState_Class*)pcon)->set(0);
                         tmpLoc.z = fheightNavMesh;
                     }
                 }
@@ -5805,16 +5823,16 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
                 NiPoint3 hitNormal;
                 PathingLocation kPathingLocation((TESObjectREFR*)this);
                 GetPathingLocationNormal(&kPathingLocation, &hitNormal);
-                MobileVectorLocal_0092f260 kSupportNormal;
-                FUN_006815c0(&kSupportNormal);
+                MobileObject_MobileVectorLocal kSupportNormal;
+                GetItem_Class_006815c0(&kSupportNormal);
                 NI2HK(kSupportNormal, hitNormal);
                 ((bhkCharControllerVT*)pcon)->ForwardToMember(&kSupportNormal);
                 ((bhkCharControllerVT*)pcon)->bhkCharacterController_ResetCalculatePitchTimer();
                 ((bhkCharControllerVT*)pcon)->bhkCharacterController_InitFrontBack();
                 ((bhkCharControllerVT*)pcon)->bhkCharacterController_CalculatePitchAndRoll();
                 float fzAngle = ((MobileObject*)this)->GetAngleOnReference().z;
-                MobileQuaternionLocal_0092f260 kQuat;
-                BGSPrimitive_EvaluateValue_006240d0(&kQuat);
+                hkQuaternion_MobileQuaternionLocal kQuat;
+                BGSDistantTreeBlock_InstanceData_InstanceData(&kQuat);
                 kQuat.hkQuaternion_setAxisAngle((char*)pcon + 0x4c0, -fzAngle);
                 ((bhkCharControllerVT*)pcon)->bhkCharacterController_ApplyPitchAndRoll(&kQuat);
             }
@@ -5843,15 +5861,15 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
                 NiAVObject* pNode = (NiAVObject*)((MobileObject*)this)->GetNiNode();
                 BSFadeNode* pfadeNode = pNode ? ((NiAVObjectVT*)pNode)->vfn_10() : 0;
                 kMoveData.bFlag =
-                    pfadeNode ? ((FUN_00b4e030_S*)pfadeNode)->IsWithinFadeDistance(Main_WorldRootCamera(), 0.8f) : true;
+                    pfadeNode ? ((BSFadeNode_View*)pfadeNode)->IsWithinFadeDistance(Main_WorldRootCamera(), 0.8f) : true;
             }
             if (((bhkCharControllerVT*)pcon)->bhkCharacterController_QChaseBip() && !bsittingCheckSupport)
             {
                 NiPoint3 oldPos;
                 float rot[3][3];
-                FUN_006815c0(&rot);
+                GetItem_Class_006815c0(&rot);
                 if ((MobileObject*)this == (MobileObject*)g_thePlayer)
-                    reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
+                    reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((GetHeading_Class*)this)->GetAngleZOnReference(false));
                 else
                     reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
                 *arDeltaMove = (*reinterpret_cast<const NiMatrix3*>(&rot)) * *arDeltaMove;
@@ -5863,10 +5881,10 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
             if (((bhkCharControllerVT*)pcon)->bhkCharacterController_QCanPitch() || ((bhkCharControllerVT*)pcon)->bhkCharacterController_QCanRoll())
             {
                 ((CharFlags*)((char*)pcon + 0x410))->bhkCharacterListener_SetStuckQuadruped(0);
-                ((bhkCharControllerVT*)pcon)->SetField558(*g_011e0574.Float() * g_timeGlobal.GetStoredFloatValue());
+                ((bhkCharControllerVT*)pcon)->SetField558(*fQuadrupedPitchMult.Float() * g_timeGlobal.GetStoredFloatValue());
             }
-            if (pactor && (((FUN_008846e0_shell*)pactor)->GetVtbl20Result() & 0x3f))
-                kMoveData.fSpeed = ((Act_009e3520*)pactor)->GetCurrentMovementSpeed();
+            if (pactor && (((GetMoveMode_Class*)pactor)->GetVtbl20Result() & 0x3f))
+                kMoveData.fSpeed = ((Actor_Act*)pactor)->GetCurrentMovementSpeed();
             else
                 kMoveData.fSpeed = 0;
             if (bdynamicMotionActor &&
@@ -5888,7 +5906,7 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
                 ((bhkCharControllerVT*)pcon)->bhkCharacterController_GetPosition(&pos);
                 if (bhkCharacterListener_QQuadruped((CharFlags*)((char*)pcon + 0x410)) && !bdynamicMotionActor)
                     ((MobileObjectVT*)this)->vfn_2C4(kMoveData.Angle.z);
-                if (FUN_004a7290((const NiPoint3&)pos - *((const MobileObject*)this)->GetPos()) > DAT_0108a7a0)
+                if (BSMultiBound_QShape((const NiPoint3&)pos - *((const MobileObject*)this)->GetPos()) > kDouble_6p71089e07)
                 {
                     pos = *((const MobileObject*)this)->GetPos();
                     ((MobileObjectVT*)this)->vfn_2A8(&pos);
@@ -5897,7 +5915,7 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
                 if (!g_TES->GetInteriorCell())
                 {
                     g_TES->GetLandHeightAtPosition(&pos, &fheight);
-                    if (fheight - pos.z > DAT_0101db88)
+                    if (fheight - pos.z > kDouble_30)
                     {
                         pos.z = fheight;
                         ((MobileObjectVT*)this)->vfn_2A8(&pos);
@@ -5905,19 +5923,19 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
                 }
             }
             if (pactor)
-                ((FUN_008b8f90_S*)pactor)->ProcessTargets();
+                ((Explosion*)pactor)->ProcessTargets();
         }
         else
         {
             float rot[3][3];
-            FUN_006815c0(&rot);
+            GetItem_Class_006815c0(&rot);
             if (((MobileObjectVT*)this)->vfn_224())
             {
                 reinterpret_cast<NiMatrix3*>(&rot)->MakeXRotation(((MobileObject*)this)->GetLooking());
                 *arDeltaMove = (*reinterpret_cast<const NiMatrix3*>(&rot)) * *arDeltaMove;
             }
             if ((MobileObject*)this == (MobileObject*)g_thePlayer)
-                reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
+                reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((GetHeading_Class*)this)->GetAngleZOnReference(false));
             else
                 reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
             *arDeltaMove = (*reinterpret_cast<const NiMatrix3*>(&rot)) * *arDeltaMove;
@@ -5927,9 +5945,9 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
     else if (((MobileObject*)this)->HasHealth(false) && !bdynamicMotionActor)
     {
         float rot[3][3];
-        FUN_006815c0(&rot);
+        GetItem_Class_006815c0(&rot);
         if ((MobileObject*)this == (MobileObject*)g_thePlayer)
-            reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
+            reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((GetHeading_Class*)this)->GetAngleZOnReference(false));
         else
             reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
         *arDeltaMove = (*reinterpret_cast<const NiMatrix3*>(&rot)) * *arDeltaMove;
@@ -5953,9 +5971,9 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
             ((bhkCharControllerVT*)pcon)->bhkCharacterController_SetTrueState(false);
         }
         float rot[3][3];
-        FUN_006815c0(&rot);
+        GetItem_Class_006815c0(&rot);
         if ((MobileObject*)this == (MobileObject*)g_thePlayer)
-            reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
+            reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((GetHeading_Class*)this)->GetAngleZOnReference(false));
         else
             reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
         *arDeltaMove = (*reinterpret_cast<const NiMatrix3*>(&rot)) * *arDeltaMove;
@@ -5966,7 +5984,7 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
     return pcon;
 }
 #pragma strict_gs_check(pop)
-}  // namespace fnv_0092f260
+}  // namespace fnv_Move
 
 struct TopicInfoVisitRecord
 {
@@ -5975,23 +5993,23 @@ struct TopicInfoVisitRecord
     float fHour;
 };
 ExtraSayTopicInfoOnceADay* __fastcall ExtraDataList_GetExtraSayTopicInfoOnceADayExtra(const ExtraDataList* apList);
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting1061;
-extern unsigned int DAT_011a39c4;
+extern SettingT_GameSettingCollection_ fSayOncePerDayInfoTimer;
+extern unsigned int g_u5920Hour;
 extern float g_f5920GameTime;
-extern unsigned int DAT_011e035c;
-extern signed char DAT_011e0360;
+extern unsigned int g_u5920Day;
+extern signed char g_c5920Minute;
 
-struct FUN_00935ae0_t : public MobileObject
+struct UpdateTopicInfoSayOnce_Class : public MobileObject
 {
     void MobileObject_UpdateTopicInfoSayOnce();
 };
 
 // Removes and deletes each stored say-once topic info whose date and hour have already passed relative to the current game date and time.
 // @fnv 0x00935ae0
-// src: XBOX_PDB 0x00935ae0
+// src: XBOX_RETAIL_PDB 0x00935ae0
 // pdb: MobileObject::UpdateTopicInfoSayOnce | MobileObject.obj | retail, upstream name already matches, high
 // pdb locals: pextra, pList, icurrentyear, fhour, psayonceinfo, icurrentmonth, iday, fcurrenthour, imonth, iyear, bremove, icurrentday
-void FUN_00935ae0_t::MobileObject_UpdateTopicInfoSayOnce()
+void UpdateTopicInfoSayOnce_Class::MobileObject_UpdateTopicInfoSayOnce()
 {
     ExtraSayTopicInfoOnceADay* pextra9 = 0;
     BSSimpleList<TopicInfoVisitRecord*>* pList;
@@ -6015,13 +6033,13 @@ void FUN_00935ae0_t::MobileObject_UpdateTopicInfoSayOnce()
             int iyear7;
             bool aBremove = false;
             int icurrentday5;
-            fhour2 = psayonceinfo6->fHour + originalRuntimeFloatSetting1061.Float()->f;
+            fhour2 = psayonceinfo6->fHour + fSayOncePerDayInfoTimer.Float()->f;
             iday_ = psayonceinfo6->iDate & 0x1ff;
             imonth2 = (psayonceinfo6->iDate & 0x1e00) >> 9;
             iyear7 = (psayonceinfo6->iDate & 0x7ffe000) >> 13;
-            icurrentmonth3 = DAT_011a39c4;
-            icurrentday5 = DAT_011e0360;
-            icurrentyear = DAT_011e035c;
+            icurrentmonth3 = g_u5920Hour;
+            icurrentday5 = g_c5920Minute;
+            icurrentyear = g_u5920Day;
             fcurrenthourB = g_f5920GameTime;
             if (fhour2 > 23.0 || icurrentday5 > iday_ || icurrentmonth3 > imonth2 || icurrentyear > iyear7)
             {
@@ -6059,19 +6077,19 @@ void FUN_00935ae0_t::MobileObject_UpdateTopicInfoSayOnce()
 
 struct TESCombatStyle;
 
-struct FUN_009b3490_shell
+struct DeleteImpactData_Class
 {
-    ~FUN_009b3490_shell();
+    ~DeleteImpactData_Class();
 };
 
 struct BSSimpleList_standin
 {
-    bool _ref_008256d0();
-    FUN_009b3490_shell** _ref_006815c0();
-    void _ref_0063f7b0();
+    bool IsEmpty_008256d0();
+    DeleteImpactData_Class** GetItem_ref_006815c0();
+    void RemoveHead_0063f7b0();
 };
 
-struct FUN_008d8b80Class
+struct MiddleHighProcess_GetCurrentFurniture_Class
 {
     TESObjectREFR* MiddleHighProcess_GetCurrentFurniture();
 };
@@ -6084,56 +6102,57 @@ struct DelStandIn
 }
 
 
-struct FUN_009c4da0_shell
+struct CleanUpPointersOnDisable_Class
 {
     void ClearCombatStyleAndActorCause();
 };
 
 // @fnv 0x009c4da0
+// src: XBOX_RETAIL_PDB 0x009c4da0
 // pdb: Projectile::CleanUpPointersOnDisable | Projectile.obj | retail, vtable slot, high
-void FUN_009c4da0_shell::ClearCombatStyleAndActorCause()
+void CleanUpPointersOnDisable_Class::ClearCombatStyleAndActorCause()
 {
-    while (!((BSSimpleList_standin*)((char*)this + 0x88))->_ref_008256d0())
+    while (!((BSSimpleList_standin*)((char*)this + 0x88))->IsEmpty_008256d0())
     {
-        delete *((BSSimpleList_standin*)((char*)this + 0x88))->_ref_006815c0();
-        ((BSSimpleList_standin*)((char*)this + 0x88))->_ref_0063f7b0();
+        delete *((BSSimpleList_standin*)((char*)this + 0x88))->GetItem_ref_006815c0();
+        ((BSSimpleList_standin*)((char*)this + 0x88))->RemoveHead_0063f7b0();
     }
 
     ((NiPointer<ActorCause>*)((char*)this + 0x120))->operator=(0);
 
-    if (((FUN_008d8b80Class*)this)->MiddleHighProcess_GetCurrentFurniture())
+    if (((MiddleHighProcess_GetCurrentFurniture_Class*)this)->MiddleHighProcess_GetCurrentFurniture())
     {
-        delete (p07::DelStandIn*)((FUN_008d8b80Class*)this)->MiddleHighProcess_GetCurrentFurniture();
+        delete (p07::DelStandIn*)((MiddleHighProcess_GetCurrentFurniture_Class*)this)->MiddleHighProcess_GetCurrentFurniture();
         ((TESCreature*)this)->TESCreature::SetCombatStyle(0);
     }
 }
 
-struct FUN_0055e730_shell
+struct GetSaveSize_Class
 {
     unsigned short __thiscall TESObjectREFR_GetSaveSize(unsigned int aiFlags);
 };
 
-struct FUN_00931ff0_shell : public MobileObject
+struct GetSaveSize_Class_00931ff0 : public MobileObject
 {
     unsigned short __thiscall MobileObject_GetSaveSize(unsigned int aiFlags);
 };
 
 // @fnv 0x00931ff0
-// src: XBOX_PDB 0x00931ff0
+// src: XBOX_RETAIL_PDB 0x00931ff0
 // pdb: MobileObject::GetSaveSize | MobileObject.obj | retail, upstream name already matches, high
 // pdb params: aiFlags
 // pdb locals: isize
-unsigned short __thiscall FUN_00931ff0_shell::MobileObject_GetSaveSize(unsigned int aiFlags)
+unsigned short __thiscall GetSaveSize_Class_00931ff0::MobileObject_GetSaveSize(unsigned int aiFlags)
 {
     unsigned short isize = 0;
     isize += 1;
-    isize += ((FUN_0055e730_shell*)this)->TESObjectREFR_GetSaveSize(aiFlags);
+    isize += ((GetSaveSize_Class*)this)->TESObjectREFR_GetSaveSize(aiFlags);
     if (pCurrentProcess)
         isize += pCurrentProcess->GetSaveSize(aiFlags, this);
     return isize;
 }
 
-namespace fnv_00932880 {
+namespace fnv_SaveGame {
 
 // 0x0045cd60 is a folded +0x28 getter (also TESResponse::GetNext); the object read here is not a TESResponse
 class Getter28View
@@ -6954,7 +6973,7 @@ struct V330 : public V32
     virtual void SaveGame(BGSSaveFormBuffer*);
 };
 
-struct FUN_00932880_shell
+struct SaveGame_Class
 {
     unsigned char pad00[0x68];
     Getter28View* m_pBaseProcess;
@@ -6974,16 +6993,16 @@ struct FUN_00932880_shell
     unsigned char field85;
     unsigned char field86;
 
-    void TESObjectREFR_SaveGame_00562230(BGSSaveFormBuffer*);
+    void TESObjectREFR_SaveGame(BGSSaveFormBuffer*);
     void MobileObject_SaveGame(BGSSaveFormBuffer*);
 };
 
 // @fnv 0x00932880
-// src: XBOX_PDB 0x00932880
+// src: XBOX_RETAIL_PDB 0x00932880
 // pdb: MobileObject::SaveGame | MobileObject.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: cprocesslevel
-void FUN_00932880_shell::MobileObject_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+void SaveGame_Class::MobileObject_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     char cprocessLevel = -1;
 
@@ -6991,7 +7010,7 @@ void FUN_00932880_shell::MobileObject_SaveGame(BGSSaveFormBuffer* apSaveGameBuff
         cprocessLevel = m_pBaseProcess->GetNext();
 
     apSaveGameBuffer->SaveData(&cprocessLevel, 1, 0);
-    this->TESObjectREFR_SaveGame_00562230(apSaveGameBuffer);
+    this->TESObjectREFR_SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData(&field84, 1, 0);
     apSaveGameBuffer->SaveData(&field85, 1, 0);
     apSaveGameBuffer->SaveData(&field7c, 1, 0);
@@ -7010,7 +7029,7 @@ void FUN_00932880_shell::MobileObject_SaveGame(BGSSaveFormBuffer* apSaveGameBuff
     if (m_pBaseProcess)
         reinterpret_cast<V330*>(m_pBaseProcess)->SaveGame(apSaveGameBuffer);
 }
-}  // namespace fnv_00932880
+}  // namespace fnv_SaveGame
 
 class B5725B0Form
 {
@@ -7022,7 +7041,7 @@ class B5725B0Form
 
 // Returns true when GetFormType() is one of 0x3d, 0x3e, 0x3f, 0x40 or 0x69, otherwise false.
 // @fnv 0x005725b0
-// src: COMMUNITY 0x005725b0
+// src: XBOX_DEBUG_PDB 0x005725b0
 // pdb: TESObjectREFR::IsProjectile | TESObjectREFR.obj | debug, upstream name already matches, high
 bool B5725B0Form::TESObjectREFR_IsProjectile()
 {
@@ -7050,7 +7069,7 @@ struct Gen_probe_target
     bool TESObjectCELL_GetLandHeight(Gen_vec3_local* arPos, float* arHeight);
 };
 
-class FUN_00576470_cls
+class ClampToGround_Class
 {
   public:
     virtual void v000();
@@ -7179,19 +7198,20 @@ class FUN_00576470_cls
     virtual void v1ec();
     virtual void v1f0();
     virtual Gen_vec3_local* v1f4();
-    Gen_probe_target* FUN_008d6f30();
+    Gen_probe_target* GetParentCell_008d6f30_2();
     void TESObjectREFR_SetLocationOnReference(Gen_vec3_local* v);
     bool ProbeAndApplyHeight();
 };
 
 // Gets a probe target, tests the object's position against it, and if it hits, stores the returned height in z and applies the position.
 // @fnv 0x00576470
+// src: XBOX_RETAIL_PDB 0x00576470
 // pdb: TESObjectREFR::ClampToGround | TESObjectREFR.obj | retail, vtable slot, high
 // pdb locals: pcell, bres, pos, fheight
-bool FUN_00576470_cls::ProbeAndApplyHeight()
+bool ClampToGround_Class::ProbeAndApplyHeight()
 {
     bool result2 = false;
-    Gen_probe_target* pProbeTarget = this->FUN_008d6f30();
+    Gen_probe_target* pProbeTarget = this->GetParentCell_008d6f30_2();
     if (pProbeTarget != 0)
     {
         Gen_vec3_local v2 = *this->v1f4();
@@ -7475,8 +7495,9 @@ class E6C0Owner
     void SetShown(bool abTF);
 };
 
-// Gets the node; if showing, makes it visible, sets its data to 1 and refreshes, otherwise calls FUN_00c6ffc0 on it and hides.
+// Gets the node; if showing, makes it visible, sets its data to 1 and refreshes, otherwise calls KillDisplayGeometry on it and hides.
 // @fnv 0x0081e6c0
+// src: XBOX_RETAIL_PDB 0x0081e6c0
 // pdb: MagicProjectile::SetDisplayGeometry | MagicProjectile.obj | retail, vtable slot, high
 // pdb params: abTF
 // pdb locals: pcon
@@ -7561,7 +7582,7 @@ struct RefStub : FormStub, ChildCellStub
     void ClearRef();
 };
 
-struct FUN_0092ec40 : RefStub
+struct MobileObject_Class : RefStub
 {
     ProcessStub* m_pBaseProcess;
     int unk6C;
@@ -7580,12 +7601,13 @@ struct FUN_0092ec40 : RefStub
     bool m_bNinthFlag;
     bool m_bTenthFlag;
     bool m_bThirdActorFlag;
-    virtual ~FUN_0092ec40();
+    virtual ~MobileObject_Class();
 };
 
 // @fnv 0x0092ec40
+// src: XBOX_RETAIL_PDB 0x0092ec40
 // pdb: MobileObject::~MobileObject | MobileObject.obj | retail, call graph (shared callers), high
-FUN_0092ec40::~FUN_0092ec40()
+MobileObject_Class::~MobileObject_Class()
 {
     g_refLock.Lock(0);
     if (!IsTemporary())
@@ -7609,9 +7631,9 @@ FUN_0092ec40::~FUN_0092ec40()
     }
 }
 
-extern NiPoint3 DAT_011f426c;
+extern NiPoint3 ZERO_011f426c;
 
-struct FUN_009304d0_shell
+struct MoveData_MoveData_Class
 {
     float unk00;
     NiPoint3 unk04;
@@ -7623,21 +7645,21 @@ struct FUN_009304d0_shell
     void* __thiscall MoveData_MoveData();
 };
 
-// Initialises the object's fields: zeroes unk00 and unk20, copies DAT_011f426c into unk04 and unk10, sets unk24 to true, and returns this.
+// Initialises the object's fields: zeroes unk00 and unk20, copies ZERO_011f426c into unk04 and unk10, sets unk24 to true, and returns this.
 // @fnv 0x009304d0
 // src: XBOX_PDB 0x009304d0
 // pdb: bhkCharacterListener::QStuckQuadruped | MobileObject.obj | debug, object-file run extension, low
-void* __thiscall FUN_009304d0_shell::MoveData_MoveData()
+void* __thiscall MoveData_MoveData_Class::MoveData_MoveData()
 {
     unk00 = 0.0f;
-    unk04 = DAT_011f426c;
-    unk10 = DAT_011f426c;
+    unk04 = ZERO_011f426c;
+    unk10 = ZERO_011f426c;
     unk20 = 0.0f;
     unk24 = true;
     return this;
 }
 
-struct FUN_00931cc0_obj
+struct SetHeading_Class
 {
     virtual void v000();
     virtual void v004();
@@ -7817,16 +7839,16 @@ struct FUN_00931cc0_obj
     virtual void v2BC();
     virtual void v2C0();
     virtual void v2C4(float f);
-    void MobileObject_SetHeadingToRef(FUN_00931cc0_obj* apTargetReference);
+    void MobileObject_SetHeadingToRef(SetHeading_Class* apTargetReference);
 };
 float __cdecl GetDirectionAngle(const NiPoint3* p);
 
 // Computes the distance between this object's and other's v1F4 points and passes it to v2C4.
 // @fnv 0x00931cc0
-// src: COMMUNITY 0x00931cc0
+// src: XBOX_RETAIL_PDB 0x00931cc0
 // pdb: MobileObject::SetHeading | MobileObject.obj | retail, vtable slot, high
 // pdb params: afAngle
-void FUN_00931cc0_obj::MobileObject_SetHeadingToRef(FUN_00931cc0_obj* apTargetReference)
+void SetHeading_Class::MobileObject_SetHeadingToRef(SetHeading_Class* apTargetReference)
 {
     NiPoint3 offset = *apTargetReference->v1F4() - *v1F4();
     float dist = GetDirectionAngle(&offset);
@@ -7875,16 +7897,16 @@ struct PointerView
 };
 struct NodeList
 {
-    PointerView* FUN_006815c0();
-    NodeList* FUN_00726070();
+    PointerView* GetItem_Class_006815c0();
+    NodeList* BSstrcat_00726070();
 };
 struct World
 {
-    NodeList* FUN_007d6bb0();
+    NodeList* GetTargetList();
 };
 CastObject* NiObject_DynamicCast(const CastType*, BaseCast*);
-extern CastType DAT_01267e64;
-extern CastType DAT_012683ec;
+extern CastType g_kBlendCollisionRTTI9C_01267e64;
+extern CastType g_kOrientHingedBodyActionRTTI_012683ec;
 struct SubObject
 {
     BaseCast* NiAVObject_GetCollisionObject();
@@ -8117,6 +8139,7 @@ struct AngleView
 };
 float WrapAngle(float);
 // @fnv 0x00936da0
+// src: XBOX_RETAIL_PDB 0x00936da0
 // pdb: MobileObject::GetActualHeading | MobileObject.obj | retail, call graph, high
 // pdb locals: fheading, p3d, pyawBone, pblendCol, pcol, prigid, pactCon, porientAction
 float AngleView::GetAdjustedAngle()
@@ -8132,15 +8155,15 @@ float AngleView::GetAdjustedAngle()
             {
                 CastObject* base;
                 BaseCast* collision = sub->NiAVObject_GetCollisionObject();
-                base = NiObject_DynamicCast(&DAT_01267e64, collision);
+                base = NiObject_DynamicCast(&g_kBlendCollisionRTTI9C_01267e64, collision);
                 if (base)
                 {
                     World* list = base->bhkNiCollisionObject_GetWorldObject();
-                    NodeList* world = list->FUN_007d6bb0();
-                    while (world && world->FUN_006815c0()->Modelloader_GetReferencedThis())
+                    NodeList* world = list->GetTargetList();
+                    while (world && world->GetItem_Class_006815c0()->Modelloader_GetReferencedThis())
                     {
-                        CastObject* body = NiObject_DynamicCast(&DAT_012683ec, world->FUN_006815c0()->Modelloader_GetReferencedThis());
-                        world = world->FUN_00726070();
+                        CastObject* body = NiObject_DynamicCast(&g_kOrientHingedBodyActionRTTI_012683ec, world->GetItem_Class_006815c0()->Modelloader_GetReferencedThis());
+                        world = world->BSstrcat_00726070();
                         if (body)
                         {
                             angle -= body->GetReferenceFlags()->angle;
@@ -8162,18 +8185,18 @@ struct VoiceString
 struct VoiceResponse
 {
     VoiceString* TESDataHandler_GetWorldSpaceList();
-    VoiceString* FUN_006815c0();
+    VoiceString* GetItem_Class_006815c0();
 };
 struct VoiceInfo
 {
     void TESTopicInfo_RunResult(int, void*);
-    void FUN_0061f150();
+    void AddTopicList();
 };
 struct VoiceItem
 {
-    VoiceInfo* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    void FUN_0083c7b0();
-    VoiceResponse* FUN_0083c820();
+    VoiceInfo* GetFormID_0084e3a0_2();
+    void FirstResponse();
+    VoiceResponse* GetCurrentResponse();
 };
 struct VoiceTopic
 {
@@ -8181,7 +8204,7 @@ struct VoiceTopic
 };
 struct VoiceForm
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct VoiceNode
 {
@@ -8198,16 +8221,16 @@ struct VoiceAudio
 };
 VoiceAudio* __cdecl BSAudio_QInstance();
 int __cdecl CopyVoicePath(char*, unsigned int, const char*);
-VoiceFile* __cdecl FUN_004d52d0(BSStringT<char>&);
+VoiceFile* __cdecl LoadFromFile(BSStringT<char>&);
 void __cdecl TESObjectREFR_SayToCallBack(void*, unsigned int);
 float __cdecl BSAudio_GetMinDialogDist();
 float __cdecl BSAudio_GetMaxDialogDist();
 void __cdecl Interface_ShowSubtitle(const char*, BSSoundHandle, NiPoint3, void*, bool);
 struct VoiceSetting
 {
-    bool* FUN_00408d60();
+    bool* Bool_00408d60();
 };
-extern VoiceSetting DAT_011d8928;
+extern VoiceSetting bGeneralSubtitles;
 struct VoiceHost
 {
     virtual void slot0();
@@ -8339,11 +8362,12 @@ struct VoiceHost
     void TESObjectREFR_SetSayToTopic(VoiceTopic*);
     void TESObjectREFR_SetSayToTopicInfo(VoiceInfo*);
     VoiceForm* BGSSaveFormBuffer_GetForm();
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    bool BSSoundHandle_BSSoundHandle_008c1bc0();
+    void* GetFormID_0084e3a0_2();
+    bool Check_008c1bc0();
     BSSoundHandle PlayVoiceTopic(VoiceTopic*, void*, bool, bool, bool, void*, bool);
 };
 // @fnv 0x00578a80
+// src: XBOX_RETAIL_PDB 0x00578a80
 // pdb: TESObjectREFR::VoiceSoundFunction | TESObjectREFR.obj | retail, vtable slot, high
 // pdb params: apTopic, apTarget, abPlayerhead, abAlwaysPlay, abForceCorrectDuration, abSayTo
 // pdb locals: aSoundHand, pVoice, ivoiceEffectFlag, ftime, fSoundDuration, ptalker, pResponse, ptopicinfo, wavFileName, filename, panim, loc
@@ -8357,19 +8381,19 @@ BSSoundHandle VoiceHost::PlayVoiceTopic(VoiceTopic* topic, void* listener, bool 
     TESObjectREFR_SetSayToTopic(topic);
     unsigned int kSound = 0;
     VoiceForm* pForm;
-    if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x16)
+    if (BGSSaveFormBuffer_GetForm() && BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x16)
         pForm = BGSSaveFormBuffer_GetForm();
     if (time)
     {
-        VoiceInfo* pInfo = time->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        VoiceInfo* pInfo = time->GetFormID_0084e3a0_2();
         TESObjectREFR_SetSayToTopicInfo(pInfo);
         if (pInfo)
         {
             pInfo->TESTopicInfo_RunResult(0, this);
-            pInfo->FUN_0061f150();
+            pInfo->AddTopicList();
         }
-        time->FUN_0083c7b0();
-        VoiceResponse* pResponse = time->FUN_0083c820();
+        time->FirstResponse();
+        VoiceResponse* pResponse = time->GetCurrentResponse();
         if (pResponse)
         {
             if (pResponse->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis())
@@ -8383,7 +8407,7 @@ BSSoundHandle VoiceHost::PlayVoiceTopic(VoiceTopic* topic, void* listener, bool 
                     name.Set(path, 512);
                     if (BuildLipPath(name))
                     {
-                        file = FUN_004d52d0(name);
+                        file = LoadFromFile(name);
                         if (file)
                         {
                             flags = file->Modelloader_GetReferencedThis() / 30.0;
@@ -8413,15 +8437,15 @@ BSSoundHandle VoiceHost::PlayVoiceTopic(VoiceTopic* topic, void* listener, bool 
                     pItem.SetObjectToFollow((NiAVObject*)GetNode());
                 }
                 pItem.Play(false);
-                pItem.SetCompletionCallback(reinterpret_cast<BSSoundHandle::CompletionCallback>(TESObjectREFR_SayToCallBack), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                pItem.SetCompletionCallback(reinterpret_cast<BSSoundHandle::CompletionCallback>(TESObjectREFR_SayToCallBack), GetFormID_0084e3a0_2());
             }
             else if (pInfo)
-                TESObjectREFR_SayToCallBack(GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0);
-            if (*DAT_011d8928.FUN_00408d60() || (IsActor() && BSSoundHandle_BSSoundHandle_008c1bc0()))
+                TESObjectREFR_SayToCallBack(GetFormID_0084e3a0_2(), 0);
+            if (*bGeneralSubtitles.Bool_00408d60() || (IsActor() && Check_008c1bc0()))
             {
                 if (flags <= 0.0)
                     flags = 2.0f;
-                Interface_ShowSubtitle(pResponse->FUN_006815c0()->Modelloader_GetReferencedThis(), pItem, GetPosition(), listener, finalFlag);
+                Interface_ShowSubtitle(pResponse->GetItem_Class_006815c0()->Modelloader_GetReferencedThis(), pItem, GetPosition(), listener, finalFlag);
             }
         }
     }
@@ -8846,60 +8870,62 @@ struct MobileObjectVT
     virtual void v126();
     virtual void v127(int value);
 };
-struct FUN_008cf8f0_shell : MobileObject
+struct ArrowProjectile_View : MobileObject
 {
     bool SwitchProcess();
 };
 // @fnv 0x008cf8f0
+// src: XBOX_DEBUG_PDB 0x008cf8f0
 // pdb: ArrowProjectile::MovetoMiddleHigh | ArrowProjectile.obj | debug, object-file gap fill, medium
 // pdb locals: pNewProcess, aeCurrentList
-bool FUN_008cf8f0_shell::SwitchProcess()
+bool ArrowProjectile_View::SwitchProcess()
 {
     if (pCurrentProcess && pCurrentProcess->GetProcessLevel() == 1)
         return true;
     int type = pCurrentProcess->GetProcessLevel();
-    ((ProcessLists*)&DAT_011e0e80)->ProcessLists_RemoveReference(this, type);
+    ((ProcessLists*)&g_processLists_011e0e80_2)->ProcessLists_RemoveReference(this, type);
     MiddleHighProcess* process = new MiddleHighProcess();
     process->Copy(pCurrentProcess);
     delete pCurrentProcess;
     pCurrentProcess = (BaseProcess*)process;
-    ((ProcessLists*)&DAT_011e0e80)->ProcessLists_AddReference(this, 1, 0, 0, 0);
+    ((ProcessLists*)&g_processLists_011e0e80_2)->ProcessLists_AddReference(this, 1, 0, 0, 0);
     ((MobileObjectVT*)this)->v127(0);
     pCurrentProcess->ClearIdleAnimation();
     return true;
 }
 
-float& __fastcall Setting_Float_00403e20(float* pThis);
+float& __fastcall Float_00403e20(float* pThis);
 struct Obj930A
 {
-    bhkCharacterController* FUN_009306d0();
+    bhkCharacterController* GetCharController_009306d0();
 };
 struct ActorV_S
 {
     float GetScale();
 };
-struct FUN_00c6d4b0_Class
+struct Jump_Class
 {
     void bhkCharacterController_Jump(float);
 };
 bool __fastcall bhkCharacterController_QIsSwimming(bhkCharacterController* pController);
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting847;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting848;
+extern SettingT_GameSettingCollection_ fJumpHeightMin;
+extern SettingT_GameSettingCollection_ fJumpSwimmingMult;
 // @fnv 0x00930640
+// src: XBOX_RETAIL_PDB 0x00930640
 // pdb: MobileObject::Jump | MobileObject.obj | retail, vtable slot, high
 // pdb locals: pcon, fjumpHeight
-int Holder_00884aa0::UpdateControllerScale()
+int MobileObject_Holder::UpdateControllerScale()
 {
-    bhkCharacterController* controller = reinterpret_cast<Obj930A*>(this)->FUN_009306d0();
+    bhkCharacterController* controller = reinterpret_cast<Obj930A*>(this)->GetCharController_009306d0();
     if (controller)
     {
         float scale =
-            Setting_Float_00403e20((float*)&originalRuntimeFloatSetting847) * reinterpret_cast<ActorV_S*>(this)->GetScale();
+            Float_00403e20((float*)&fJumpHeightMin) * reinterpret_cast<ActorV_S*>(this)->GetScale();
         if (bhkCharacterController_QIsSwimming(controller))
         {
-            scale = scale * Setting_Float_00403e20((float*)&originalRuntimeFloatSetting848);
+            scale = scale * Float_00403e20((float*)&fJumpSwimmingMult);
         }
-        reinterpret_cast<FUN_00c6d4b0_Class*>(controller)->bhkCharacterController_Jump(scale);
+        reinterpret_cast<Jump_Class*>(controller)->bhkCharacterController_Jump(scale);
     }
     return (int)controller;
 }
@@ -8907,51 +8933,51 @@ int Holder_00884aa0::UpdateControllerScale()
 struct WorkerSaveLoad
 {
     bool TESSaveLoadGame_GetRevertBefore();
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
 };
-extern WorkerSaveLoad* DAT_011de45c;
+extern WorkerSaveLoad* g_TESSaveLoadGame_011de45c_2;
 struct WorkerSpinLock
 {
     void BSSpinLock_Lock(const char*);
     void Unlock();
 };
-extern WorkerSpinLock DAT_011f11a0;
+extern WorkerSpinLock resetLock_011f11a0;
 
 struct WorkerMobile : MobileObject
 {
-    void FUN_00571b50();
-    void FUN_00483710();
-    void FUN_004534f0(unsigned int);
+    void TESObjectREFR_RemoveWeapon();
+    void DoIdle_Class();
+    void Revert_004534f0(unsigned int);
     void TESObjectREFR_Revert(unsigned int);
-    bool FUN_00440da0();
-    bool FUN_00440d80();
-    int FUN_00931850();
+    bool GetDisabled_00440da0_2();
+    bool IsDeleted_00440d80_2();
+    int GetCurrentProcessLevel_00931850();
     void MobileObject_RevertTES(unsigned int);
 };
 // @fnv 0x00932750
-// src: COMMUNITY 0x00932750
+// src: XBOX_RETAIL_PDB 0x00932750
 // pdb: MobileObject::Revert | MobileObject.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void WorkerMobile::MobileObject_RevertTES(unsigned int aiFlags)
 {
     if (aiFlags & 0x20)
     {
-        FUN_00571b50();
-        FUN_00483710();
-        FUN_004534f0(0);
-        FUN_00483710();
+        TESObjectREFR_RemoveWeapon();
+        DoIdle_Class();
+        Revert_004534f0(0);
+        DoIdle_Class();
     }
     TESObjectREFR_Revert(aiFlags);
     if (pCurrentProcess)
         pCurrentProcess->RevertTES(aiFlags, this);
-    if (DAT_011de45c->TESSaveLoadGame_GetRevertBefore() && DAT_011de45c->FUN_0047c850() && pCurrentProcess &&
-        (FUN_00440da0() || FUN_00440d80()))
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_GetRevertBefore() && g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces() && pCurrentProcess &&
+        (GetDisabled_00440da0_2() || IsDeleted_00440d80_2()))
     {
-        DAT_011f11a0.BSSpinLock_Lock(0);
-        ((ProcessLists*)&DAT_011e0e80)->ProcessLists_RemoveReference(this, FUN_00931850());
+        resetLock_011f11a0.BSSpinLock_Lock(0);
+        ((ProcessLists*)&g_processLists_011e0e80_2)->ProcessLists_RemoveReference(this, GetCurrentProcessLevel_00931850());
         delete pCurrentProcess;
         pCurrentProcess = 0;
-        DAT_011f11a0.Unlock();
+        resetLock_011f11a0.Unlock();
     }
 }
 
@@ -8965,25 +8991,25 @@ class Conversation
     Conversation(Character*, PlayerCharacter*, TESTopic*);
     bool Conversation_FirstItem();
 };
-struct FUN_00670b30
+struct Release_Class
 {
     int type;
     TESObjectREFR* reference;
     float radius;
-    FUN_00670b30();
-    ~FUN_00670b30();
+    Release_Class();
+    ~Release_Class();
     void PackageLocation_SetLocReference(TESObjectREFR*);
 };
 struct PackageMethods
 {
     void CopyAllFlags(TESPackage*);
     void SetPackageType(int);
-    void FUN_00826b40(bool);
-    void FUN_00826b90(bool);
-    void SetPackageLocation(FUN_00670b30*);
+    void SetMustReachLocation_00826b40(bool);
+    void SetMustComplete_00826b90(bool);
+    void SetPackageLocation(Release_Class*);
     void SetPackageTarget(PackageTargetRecord*);
-    void FUN_00984f60(int);
-    PackageTargetRecord* FUN_00671d10();
+    void FORenderedTerminal_Construct_00984f60(int);
+    PackageTargetRecord* GetData_00671d10();
 };
 struct DialogueHost : TESObjectREFR
 {
@@ -9033,34 +9059,34 @@ struct DialogueHost : TESObjectREFR
     virtual void slot_ba();
     virtual void slot_bb();
     virtual void slot_bc();
-    virtual void SetDialoguePackage(FUN_009edd80*, bool, bool);
+    virtual void SetDialoguePackage(DialoguePackage_View*, bool, bool);
     virtual void slot_be();
     virtual void slot_bf();
     virtual MobileObject* GetDialogueSpeaker(MobileObject*, int*);
-    int FUN_00931850();
+    int GetCurrentProcessLevel_00931850();
     void MobileObject_StopCurrentDialogue();
     bool MobileObject_StartConversation(MobileObject* apTarget, int pPackLoc, int pPackSecondLoc, int bHeadTrack, int bMove, bool bflag, TESTopic* pTopic, int abTargetContinueMoving,
                       int abTargetMoveTowardStarter);
 };
-struct DialogueLocation : FUN_00670b30
+struct DialogueLocation : Release_Class
 {
 };
-struct FUN_0067f030
+struct PackageLocation
 {
     int type;
     TESObjectREFR* reference;
     float radius;
-    FUN_0067f030();
+    PackageLocation();
 };
 // @fnv 0x00934fd0
-// src: COMMUNITY 0x00934fd0
+// src: XBOX_RETAIL_PDB 0x00934fd0
 // pdb: MobileObject::InitiateDialogue | MobileObject.obj | retail, vtable slot, high
 // pdb params: apTarget, pPackLoc, pPackSecondLoc, bHeadTrack, bMove, bflag, pTopic, abTargetContinueMoving, abTargetMoveTowardStarter
 // pdb locals: pTempPack, pConversation, pSpeakAs, ptalkactivator, pnew, ploc, ppack
 bool DialogueHost::MobileObject_StartConversation(MobileObject* apTarget, int pPackLoc, int pPackSecondLoc, int bHeadTrack, int bMove,
                                 bool bflag, TESTopic* pTopic, int abTargetContinueMoving, int abTargetMoveTowardStarter)
 {
-    if (FUN_00931850() || ((DialogueHost*)apTarget)->FUN_00931850())
+    if (GetCurrentProcessLevel_00931850() || ((DialogueHost*)apTarget)->GetCurrentProcessLevel_00931850())
         return false;
     TESPackage* context = ((MobileObject*)this)->GetCurrentAIProcess()->GetCurrentPackage();
     Conversation* speaker = 0;
@@ -9081,28 +9107,28 @@ bool DialogueHost::MobileObject_StartConversation(MobileObject* apTarget, int pP
         ((MobileObject*)this)->GetCurrentAIProcess()->ClearHighProcessState(apTarget);
         apTarget->GetCurrentAIProcess()->ClearCachedTargetReferences(true);
         apTarget->GetCurrentAIProcess()->ClearHighProcessState(this);
-        FUN_009edd80* location =
-            new FUN_009edd80((FUN_0083b9a0_shell*)speaker, (Actor*)this, (Actor*)apTarget, previous, true, true);
+        DialoguePackage_View* location =
+            new DialoguePackage_View((Conversation_View*)speaker, (Actor*)this, (Actor*)apTarget, previous, true, true);
         location->iUnk8C = (int)pTopic;
         if (context)
             ((PackageMethods*)location)->CopyAllFlags(context);
         ((PackageMethods*)location)->SetPackageType(28);
-        ((PackageMethods*)location)->FUN_00826b40(true);
-        ((PackageMethods*)location)->FUN_00826b90(true);
-        FUN_00670b30* package = (FUN_00670b30*)new FUN_0067f030;
+        ((PackageMethods*)location)->SetMustReachLocation_00826b40(true);
+        ((PackageMethods*)location)->SetMustComplete_00826b90(true);
+        Release_Class* package = (Release_Class*)new PackageLocation;
         package->PackageLocation_SetLocReference(apTarget);
         ((PackageMethods*)location)->SetPackageLocation(package);
         delete package;
         PackageTargetRecord* destination = new PackageTargetRecord;
         ((PackageMethods*)location)->SetPackageTarget(destination);
         delete destination;
-        ((PackageMethods*)location)->FUN_00984f60(10);
-        ((PackageMethods*)location)->FUN_00671d10()->SetTargetKind(0);
-        ((PackageMethods*)location)->FUN_00671d10()->SetTargetObjectReference(reinterpret_cast<TESObjectREFR*>(apTarget));
+        ((PackageMethods*)location)->FORenderedTerminal_Construct_00984f60(10);
+        ((PackageMethods*)location)->GetData_00671d10()->SetTargetKind(0);
+        ((PackageMethods*)location)->GetData_00671d10()->SetTargetObjectReference(reinterpret_cast<TESObjectREFR*>(apTarget));
         if (GetSitSleepState() == 4)
-            ((PackageMethods*)location)->FUN_00671d10()->SetTargValue(200);
+            ((PackageMethods*)location)->GetData_00671d10()->SetTargValue(200);
         else
-            ((PackageMethods*)location)->FUN_00671d10()->SetTargValue(90);
+            ((PackageMethods*)location)->GetData_00671d10()->SetTargValue(90);
         ((MobileObject*)this)->GetCurrentAIProcess()->ResetPackageState();
         SetDialoguePackage(location, false, true);
         if (bflag)
@@ -9118,17 +9144,17 @@ struct B9B1450ModelLoader
 };
 extern B9B1450ModelLoader* g_pModelLoader;
 
-class FUN_009b1450_Mobile : public MobileObject
+class Explosion_Mobile : public MobileObject
 {
   public:
     bool Explosion_ChangeProcessLevel();
 };
 
 // @fnv 0x009b1450
-// src: COMMUNITY 0x009b1450
+// src: XBOX_RETAIL_PDB 0x009b1450
 // pdb: Explosion::ChangeProcessLevel | Explosion.obj | retail, upstream name already matches, high
 // pdb locals: pcell, bchange, enewLevel, eoldLevel
-bool FUN_009b1450_Mobile::Explosion_ChangeProcessLevel()
+bool Explosion_Mobile::Explosion_ChangeProcessLevel()
 {
     bool bResult = true;
     int eCurrent = pCurrentProcess->GetProcessLevel();
@@ -9156,28 +9182,29 @@ struct ProcessLock
     void __thiscall Lock(const char*);
     void __thiscall Unlock();
 };
-extern ProcessLock g_011f11a0;
-struct FUN_009c4920_shell : public MobileObject
+extern ProcessLock resetLock;
+struct MovetoMiddleHigh_Class : public MobileObject
 {
     bool __thiscall ReplaceProcessWithMiddleHigh();
 };
 // @fnv 0x009c4920
+// src: XBOX_RETAIL_PDB 0x009c4920
 // pdb: Projectile::MovetoMiddleHigh | Projectile.obj | retail, vtable slot, high
 // pdb locals: pNewProcess, aeCurrentList
-bool FUN_009c4920_shell::ReplaceProcessWithMiddleHigh()
+bool MovetoMiddleHigh_Class::ReplaceProcessWithMiddleHigh()
 {
-    g_011f11a0.Lock(0);
+    resetLock.Lock(0);
     if (pCurrentProcess)
     {
         PROCESS_TYPE level = pCurrentProcess->GetProcessLevel();
-        ((ProcessLists*)&DAT_011e0e80)->ProcessLists_RemoveReference(this, level);
+        ((ProcessLists*)&g_processLists_011e0e80_2)->ProcessLists_RemoveReference(this, level);
     }
     BaseProcess* process = new MiddleHighProcess;
     process->Copy(pCurrentProcess);
     delete pCurrentProcess;
     pCurrentProcess = process;
-    ((ProcessLists*)&DAT_011e0e80)->ProcessLists_AddReference(this, 1, false, false, 0);
-    g_011f11a0.Unlock();
+    ((ProcessLists*)&g_processLists_011e0e80_2)->ProcessLists_AddReference(this, 1, false, false, 0);
+    resetLock.Unlock();
     return true;
 }
 
@@ -9322,6 +9349,7 @@ struct Owner277
 };
 
 // @fnv 0x00933010
+// src: XBOX_DEBUG_PDB 0x00933010
 // pdb: MobileObject::PlaySound | MobileObject.obj | debug, object-file gap fill, medium
 // pdb params: apSoundFileName, abLoop, aiSoundType
 // pdb locals: soundHand, loc
@@ -9339,7 +9367,7 @@ BSSoundHandle Owner277::PlaySoundAtOwner(int aiID, bool abFlag, unsigned int aui
     return kHandle;
 }
 
-namespace fnv_009320e0 {
+namespace fnv_LoadGame {
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 9319
 FNV_STATIC_ASSERT(sizeof(HighProcess) == 0x46c);
@@ -9352,10 +9380,10 @@ FNV_STATIC_ASSERT(sizeof(MiddleHighProcess) == 0x25c);
 #endif
 #line 9322
 
-class FUN_0092c950 : public BaseProcess
+class MiddleLowProcess_Class : public BaseProcess
 {
   public:
-    FUN_0092c950();
+    MiddleLowProcess_Class();
     int unk_mlp_000;
     int unk_mlp_001;
     int unk_mlp_002;
@@ -9397,7 +9425,7 @@ class FUN_0092c950 : public BaseProcess
 };
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 9366
-FNV_STATIC_ASSERT(sizeof(FUN_0092c950) == 0xc8);
+FNV_STATIC_ASSERT(sizeof(MiddleLowProcess_Class) == 0xc8);
 #endif
 #line 9367
 
@@ -9759,26 +9787,26 @@ class ProcessVTableFix
 
 
 
-struct GlobalLock_011f11a0
+struct BSSpinLock_GlobalLock
 {
     void Lock(const char*);
     void Unlock();
 };
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" GlobalLock_011f11a0 DAT_011f11a0 __asm__("_DAT_011f11a0");
+extern "C++" BSSpinLock_GlobalLock resetLock_011f11a0 __asm__("_DAT_011f11a0");
 #else
-extern "C" GlobalLock_011f11a0 DAT_011f11a0;
+extern "C" BSSpinLock_GlobalLock resetLock_011f11a0;
 #endif
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" void* DAT_011e0e80 __asm__("_DAT_011e0e80");
+extern "C++" void* g_processLists_011e0e80_2 __asm__("_DAT_011e0e80");
 #else
-extern "C" void* DAT_011e0e80;
+extern "C" void* g_processLists_011e0e80_2;
 #endif
 
 extern TES* g_TES;
 
-class FUN_009320e0_class : public Actor
+class LoadGame_Class_009320e0 : public Actor
 {
   public:
     void TESForm_LoadGameDataOLD(void* pData, int size);
@@ -9787,10 +9815,11 @@ class FUN_009320e0_class : public Actor
 };
 
 // @fnv 0x009320e0
+// src: XBOX_RETAIL_PDB 0x009320e0
 // pdb: MobileObject::LoadGame | MobileObject.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: cprocesslevel
-void FUN_009320e0_class::SetProcessLevel(void* aiFlags, void* aiCurrentFlags)
+void LoadGame_Class_009320e0::SetProcessLevel(void* aiFlags, void* aiCurrentFlags)
 {
     char processType;
     TESForm_LoadGameDataOLD(&processType, 1);
@@ -9799,10 +9828,10 @@ void FUN_009320e0_class::SetProcessLevel(void* aiFlags, void* aiCurrentFlags)
     case PROCESS_TYPE_PROCESS_TYPE_NONE:
         if (pCurrentProcess)
         {
-            DAT_011f11a0.Lock(0);
-            ((ProcessLists*)&DAT_011e0e80)->ProcessLists_RemoveReference(this, pCurrentProcess->GetProcessLevel());
+            resetLock_011f11a0.Lock(0);
+            ((ProcessLists*)&g_processLists_011e0e80_2)->ProcessLists_RemoveReference(this, pCurrentProcess->GetProcessLevel());
             delete pCurrentProcess;
-            DAT_011f11a0.Unlock();
+            resetLock_011f11a0.Unlock();
             pCurrentProcess = 0;
         }
         break;
@@ -9817,7 +9846,7 @@ void FUN_009320e0_class::SetProcessLevel(void* aiFlags, void* aiCurrentFlags)
         else
         {
             pCurrentProcess = new HighProcess();
-            ((ProcessLists*)&DAT_011e0e80)->ProcessLists_AddReference(this, PROCESS_TYPE_PROCESS_TYPE_HIGH, false, false, false);
+            ((ProcessLists*)&g_processLists_011e0e80_2)->ProcessLists_AddReference(this, PROCESS_TYPE_PROCESS_TYPE_HIGH, false, false, false);
         }
         break;
     case PROCESS_TYPE_PROCESS_TYPE_MIDDLE_HIGH:
@@ -9831,7 +9860,7 @@ void FUN_009320e0_class::SetProcessLevel(void* aiFlags, void* aiCurrentFlags)
         else
         {
             pCurrentProcess = new MiddleHighProcess();
-            ((ProcessLists*)&DAT_011e0e80)
+            ((ProcessLists*)&g_processLists_011e0e80_2)
                 ->ProcessLists_AddReference(this, PROCESS_TYPE_PROCESS_TYPE_MIDDLE_HIGH, false, false, false);
         }
         break;
@@ -9845,8 +9874,8 @@ void FUN_009320e0_class::SetProcessLevel(void* aiFlags, void* aiCurrentFlags)
         }
         else
         {
-            pCurrentProcess = new FUN_0092c950();
-            ((ProcessLists*)&DAT_011e0e80)
+            pCurrentProcess = new MiddleLowProcess_Class();
+            ((ProcessLists*)&g_processLists_011e0e80_2)
                 ->ProcessLists_AddReference(this, PROCESS_TYPE_PROCESS_TYPE_MIDDLE_LOW, false, false, false);
         }
         break;
@@ -9861,14 +9890,14 @@ void FUN_009320e0_class::SetProcessLevel(void* aiFlags, void* aiCurrentFlags)
         else
         {
             pCurrentProcess = new MobileObjectLowProcess();
-            ((ProcessLists*)&DAT_011e0e80)->ProcessLists_AddReference(this, PROCESS_TYPE_PROCESS_TYPE_LOW, false, false, false);
+            ((ProcessLists*)&g_processLists_011e0e80_2)->ProcessLists_AddReference(this, PROCESS_TYPE_PROCESS_TYPE_LOW, false, false, false);
         }
         break;
     }
 
     if (GetNiNode())
     {
-        if (!g_TES->FUN_004511e0(GetParentCell(), 0) || processType != 0)
+        if (!g_TES->IsCellLoaded(GetParentCell(), 0) || processType != 0)
         {
             Set3D(0, true);
         }
@@ -9881,30 +9910,30 @@ void FUN_009320e0_class::SetProcessLevel(void* aiFlags, void* aiCurrentFlags)
         ((ProcessVTableFix*)pCurrentProcess)->Method_0x558(aiFlags, aiCurrentFlags, this);
     }
 }
-}  // namespace fnv_009320e0
+}  // namespace fnv_LoadGame
 
-namespace fnv_009339a0 {
-struct GlobalObject_0041a250
+namespace fnv_UpdateInDialogue {
+struct BSSoundHandle_GlobalObject
 {
     int unk00, unk04, unk08;
-    GlobalObject_0041a250();
-    ~GlobalObject_0041a250();
-    void FUN_00418900(const GlobalObject_0041a250&);
-    bool FUN_00ad8830(bool);
+    BSSoundHandle_GlobalObject();
+    ~BSSoundHandle_GlobalObject();
+    void FUN_copy(const BSSoundHandle_GlobalObject&);
+    bool Play(bool);
     void* Modelloader_GetReferencedThis(void*, unsigned);
 };
 struct Audio
 {
-    GlobalObject_0041a250 GetSoundHandleByFormID_00ad73b0(unsigned, unsigned);
+    BSSoundHandle_GlobalObject BSAudio_GetSoundHandleByNumericID(unsigned, unsigned);
     void BSAudioManager_SetCompletionCallback(void*);
 };
 Audio* BSAudio_QInstance();
-Audio* BSAudioManager_QInstance_00ad9060();
+Audio* QInstance();
 void MobileObject_SoundFileCallBack();
 void MobileObject_ChangeDialogueAnimation();
 struct Obj;
-extern Obj* DAT_011e0548;
-extern Obj* DAT_011dea3c;
+extern Obj* g_pActiveDialogueAnimState;
+extern Obj* g_thePlayer_011dea3c_2;
 struct Obj
 {
     virtual void v000();
@@ -10149,25 +10178,25 @@ struct Obj
     int unk8C;
     int unk90;
     int unk94;
-    Obj* FUN_008d8520();
-    int FUN_0041ca90();
+    Obj* BSShaderNoLightingProperty_GetBaseTexture();
+    int GetPackType_Class();
     Obj* BGSSaveFormBuffer_GetForm();
-    unsigned GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    int FUN_005e3fa0();
-    GlobalObject_0041a250 PlaySoundByFormID(unsigned, int, unsigned, int);
-    int FUN_00441110(Obj*);
+    unsigned GetFormID_0084e3a0_2();
+    int GetProgressValue_005e3fa0();
+    BSSoundHandle_GlobalObject PlaySoundByFormID(unsigned, int, unsigned, int);
+    int GetMinLevel_00441110(Obj*);
     int NiAVObject_GetParent();
-    Obj* FUN_006815c0();
+    Obj* GetItem_Class_006815c0();
     int BSStringT_char_Length();
-    int FUN_0044ddc0();
+    int GetFlags_0044ddc0_2();
     Obj* TESDataHandler_GetWorldSpaceList();
-    void* Modelloader_GetReferencedThis(GlobalObject_0041a250*, int, int, int, int, int, int, int, int, int, int);
-    Obj* FUN_008d6f30();
+    void* Modelloader_GetReferencedThis(BSSoundHandle_GlobalObject*, int, int, int, int, int, int, int, int, int, int);
+    Obj* GetParentCell_008d6f30_2();
     void TESObjectCELL_UpdateLights();
     void MobileObject_UpdateInDialogue(float, Obj*, bool);
 };
 // @fnv 0x009339a0
-// src: XBOX_PDB 0x009339a0
+// src: XBOX_RETAIL_PDB 0x009339a0
 // pdb: MobileObject::UpdateInDialogue | MobileObject.obj | retail, upstream name already matches, high
 // pdb params: afDelta, pResponse, abChangeAnimationEndVoice
 // pdb locals: pcell, btalkflag, panim, pdia, pbasepack, bPlayIdle, phan, bnosound, handle, isoundFileID, mgr, pref, fdelay
@@ -10175,34 +10204,34 @@ void Obj::MobileObject_UpdateInDialogue(float afDelta, Obj* pResponse, bool abCh
 {
     Obj* data7 = v1e4();
     Obj* actor_ = 0;
-    Obj* form4 = FUN_008d8520()->v22c();
-    if (form4 && form4->FUN_0041ca90() == 28)
+    Obj* form4 = BSShaderNoLightingProperty_GetBaseTexture()->v22c();
+    if (form4 && form4->GetPackType_Class() == 28)
         actor_ = form4;
     bool aUnused4 = false;
     bool changedVal = false;
-    if (pResponse && FUN_008d8520() && unk7C)
+    if (pResponse && BSShaderNoLightingProperty_GetBaseTexture() && unk7C)
     {
-        GlobalObject_0041a250 sound;
+        BSSoundHandle_GlobalObject sound;
         changedVal = true;
-        DAT_011e0548 = this;
+        g_pActiveDialogueAnimState = this;
         unk7D = 1;
         bool pending = true;
         if (pResponse->BGSSaveFormBuffer_GetForm())
         {
-            unsigned id2 = pResponse->BGSSaveFormBuffer_GetForm()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            GlobalObject_0041a250 _other;
-            if (FUN_005e3fa0())
+            unsigned id2 = pResponse->BGSSaveFormBuffer_GetForm()->GetFormID_0084e3a0_2();
+            BSSoundHandle_GlobalObject _other;
+            if (GetProgressValue_005e3fa0())
             {
-                int progressA = FUN_005e3fa0();
-                _other.FUN_00418900(BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(id2, 0x105));
-                _other.FUN_00ad8830(false);
+                int progressA = GetProgressValue_005e3fa0();
+                _other.FUN_copy(BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID(id2, 0x105));
+                _other.Play(false);
             }
             else
             {
-                _other.FUN_00418900(PlaySoundByFormID(id2, 0, 0x40000102, 1));
+                _other.FUN_copy(PlaySoundByFormID(id2, 0, 0x40000102, 1));
             }
-            Audio* manager4 = BSAudioManager_QInstance_00ad9060();
-            manager4->BSAudioManager_SetCompletionCallback(_other.Modelloader_GetReferencedThis((void*)MobileObject_SoundFileCallBack, GetHavokWorldObjectCountInSceneGraph_0084e3a0()));
+            Audio* manager4 = QInstance();
+            manager4->BSAudioManager_SetCompletionCallback(_other.Modelloader_GetReferencedThis((void*)MobileObject_SoundFileCallBack, GetFormID_0084e3a0_2()));
             pending = false;
             unk7F = 0;
             unk7C = 0;
@@ -10210,12 +10239,12 @@ void Obj::MobileObject_UpdateInDialogue(float afDelta, Obj* pResponse, bool abCh
         if (pending & unk7F)
         {
             float volumeA = v284(pResponse->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis(
-                &sound, pResponse->FUN_0044ddc0(), pResponse->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), pResponse->FUN_006815c0()->BSStringT_char_Length(),
-                pResponse->NiAVObject_GetParent(), pResponse->FUN_00441110(DAT_011dea3c), 1, 1, 0, 1, 1));
-            Audio* manager3 = BSAudioManager_QInstance_00ad9060();
-            manager3->BSAudioManager_SetCompletionCallback(sound.Modelloader_GetReferencedThis((void*)MobileObject_ChangeDialogueAnimation, GetHavokWorldObjectCountInSceneGraph_0084e3a0()));
+                &sound, pResponse->GetFlags_0044ddc0_2(), pResponse->GetFormID_0084e3a0_2(), pResponse->GetItem_Class_006815c0()->BSStringT_char_Length(),
+                pResponse->NiAVObject_GetParent(), pResponse->GetMinLevel_00441110(g_thePlayer_011dea3c_2), 1, 1, 0, 1, 1));
+            Audio* manager3 = QInstance();
+            manager3->BSAudioManager_SetCompletionCallback(sound.Modelloader_GetReferencedThis((void*)MobileObject_ChangeDialogueAnimation, GetFormID_0084e3a0_2()));
             unk80 = 0;
-            FUN_008d8520()->v318(volumeA);
+            BSShaderNoLightingProperty_GetBaseTexture()->v318(volumeA);
         }
     }
     if (!abChangeAnimationEndVoice)
@@ -10225,43 +10254,43 @@ void Obj::MobileObject_UpdateInDialogue(float afDelta, Obj* pResponse, bool abCh
         v2f8(afDelta);
     if (changedVal && actor_)
         actor_->unk94 = (int)this;
-    Obj* item_ = FUN_008d6f30();
+    Obj* item_ = GetParentCell_008d6f30_2();
     if (item_)
         item_->TESObjectCELL_UpdateLights();
     v178();
 }
-}  // namespace fnv_009339a0
+}  // namespace fnv_UpdateInDialogue
 
 class TESObjectCELL;
 
 
 
 namespace GlobalsE3D0 {
-extern TES* DAT_011dea10;
+extern TES* g_TES_011dea10;
 }
-using GlobalsE3D0::DAT_011dea10;
+using GlobalsE3D0::g_TES_011dea10;
 
-class FUN_0081e3d0_C
+class MagicProjectile_View
 {
   public:
     virtual void vf00();
     virtual void vf04();
     virtual void vf08();
     virtual void vf0C();
-    virtual ~FUN_0081e3d0_C();
+    virtual ~MagicProjectile_View();
 
-    TESObjectCELL* FUN_008d6f30();
+    TESObjectCELL* GetParentCell_008d6f30_2();
     bool MagicProjectile_UpdateProcessLevel();
 };
 
 // @fnv 0x0081e3d0
-// src: COMMUNITY 0x0081e3d0
+// src: XBOX_RETAIL_PDB 0x0081e3d0
 // pdb: MagicProjectile::ChangeProcessLevel | MagicProjectile.obj | retail, vtable slot, high
 // pdb locals: bchange
-bool FUN_0081e3d0_C::MagicProjectile_UpdateProcessLevel()
+bool MagicProjectile_View::MagicProjectile_UpdateProcessLevel()
 {
     bool bResult = true;
-    if (!DAT_011dea10->FUN_004511e0(FUN_008d6f30(), 1))
+    if (!g_TES_011dea10->IsCellLoaded(GetParentCell_008d6f30_2(), 1))
     {
         delete this;
         bResult = false;
@@ -10476,6 +10505,7 @@ struct Owner : OwnerBase
 };
 // Calls v2a0, then if m_pBaseProcess is set, assigns a null bhkCharacterController to it and returns the result of v2a0.
 // @fnv 0x00930810
+// src: XBOX_RETAIL_PDB 0x00930810
 // pdb: MobileObject::RemoveCharController | MobileObject.obj | retail, vtable slot, high
 // pdb locals: bres
 bool Owner::ReleaseCharacterController()
@@ -11180,6 +11210,7 @@ extern xActorD* xThePlayer;
 
 // On success, builds a package from pInfo, updates process state, and adds packages for the actors when applicable.
 // @fnv 0x00935480
+// src: XBOX_RETAIL_PDB 0x00935480
 // pdb: MobileObject::InitiateDialogue | MobileObject.obj | retail, vtable slot, high
 // pdb params: apTarget, pPackLoc, pPackSecondLoc, bHeadTrack, bMove, bflag, pTopic, abTargetContinueMoving, abTargetMoveTowardStarter
 // pdb locals: pTempPack, pConversation, pSpeakAs, ptalkactivator, pnew, ploc, ppack
@@ -11231,7 +11262,7 @@ bool xActorD::StartConversation(xInfo* pDialoguePackage)
     return false;
 }
 
-class FUN_00932070_MobileObject : public MobileObject
+class MobileObject_MobileObject : public MobileObject
 {
   public:
     void TESForm_SaveGameDataOLD(char* data, unsigned int size);
@@ -11241,10 +11272,11 @@ class FUN_00932070_MobileObject : public MobileObject
 
 // Saves the base process level and calls SaveGame on m_pBaseProcess with the given saveID.
 // @fnv 0x00932070
+// src: XBOX_RETAIL_PDB 0x00932070
 // pdb: MobileObject::SaveGame | MobileObject.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: cprocesslevel
-void FUN_00932070_MobileObject::SaveProcess(unsigned int aiFlags)
+void MobileObject_MobileObject::SaveProcess(unsigned int aiFlags)
 {
     char level = -1;
     if (pCurrentProcess)
@@ -11259,7 +11291,7 @@ void FUN_00932070_MobileObject::SaveProcess(unsigned int aiFlags)
     }
 }
 
-extern NiPoint3 DAT_011e05d0;
+extern NiPoint3 g_kMagicProjectileBoundMin;
 
 class MagicProjectileTarget
 {
@@ -11689,7 +11721,7 @@ class MagicProjectileObject
 };
 
 // @fnv 0x00933630
-// src: COMMUNITY 0x00933630
+// src: XBOX_RETAIL_PDB 0x00933630
 // pdb: MobileObject::GetBoundMin | MobileObject.obj | retail, upstream name already matches, high
 // pdb locals: pbsBound
 NiPoint3 __thiscall MagicProjectileObject::MobileObject_GetBoundMin()
@@ -11697,30 +11729,30 @@ NiPoint3 __thiscall MagicProjectileObject::MobileObject_GetBoundMin()
     if (unk68 && unk68->vf5f0())
     {
         MagicProjectileTarget* target = unk68->vf5f0();
-        target->BSBound_GetBoundMin(DAT_011e05d0);
-        return DAT_011e05d0;
+        target->BSBound_GetBoundMin(g_kMagicProjectileBoundMin);
+        return g_kMagicProjectileBoundMin;
     }
     return TESObjectREFR_GetMinBounds();
 }
 
-struct Mid83b9a0
+struct Conversation_Mid
 {
     int _pad[2];
-    Mid83b9a0* _p8;
-    int* _ref_006815c0();
+    Conversation_Mid* _p8;
+    int* GetItem_ref_006815c0();
     bool Conversation_FirstItem();
 };
-// Sets _p8 to this, then returns whether the value pointed to by _ref_006815c0() is non-zero.
+// Sets _p8 to this, then returns whether the value pointed to by GetItem_ref_006815c0() is non-zero.
 // @fnv 0x0083b9a0
-// src: XBOX_PDB 0x0083b9a0
+// src: XBOX_DEBUG_PDB 0x0083b9a0
 // pdb: Conversation::FirstItem | Conversation.obj | debug, upstream name already matches, high
-bool Mid83b9a0::Conversation_FirstItem()
+bool Conversation_Mid::Conversation_FirstItem()
 {
     _p8 = this;
-    return _p8 && *_p8->_ref_006815c0() ? 1 : 0;
+    return _p8 && *_p8->GetItem_ref_006815c0() ? 1 : 0;
 }
 
-namespace fnv_009344d0 {
+namespace fnv_SpeakSoundFunction {
 // Based on the earlier contributor's candidate; call contracts reconstructed from the target.
 struct SoundRef
 {
@@ -11730,35 +11762,35 @@ struct SoundRef
     SoundRef(const SoundRef&);
     ~SoundRef();
     SoundRef& operator=(const SoundRef&);
-    SoundRef& FUN_00418900(const SoundRef&);
+    SoundRef& FUN_copy(const SoundRef&);
     unsigned int Modelloader_GetReferencedThis();
-    void FUN_00ad8be0(float, float);
-    bool FUN_00ad8b60(float, float, float);
-    void FUN_00ad8f20(void*);
+    void SetMinMax(float, float);
+    bool SetPosition(float, float, float);
+    void SetObjectToFollow(void*);
     bool SetStaticAttenuation(int);
-    void FUN_00ad8870(int, int);
-    int FUN_00ad8b30();
+    void PlayAfter(int, int);
+    int GetDuration();
 };
-struct FUN_0040c0e0
+struct ImageSpaceManager
 {
     char* data;
     unsigned short length;
     unsigned short capacity;
-    FUN_0040c0e0(const char*);
-    ~FUN_0040c0e0();
+    ImageSpaceManager(const char*);
+    ~ImageSpaceManager();
     const char* Modelloader_GetReferencedThis();
 };
 struct Package
 {
-    int FUN_005f36f0();
+    int GetPrevPath_005f36f0();
 };
 struct Item
 {
     ~Item();
     unsigned int Modelloader_GetReferencedThis();
-    void FUN_004d5930(void*, float);
+    void LipSynchAnim_LoadFromFile(void*, float);
     double GetNegativeMagnitude();
-    int FUN_004d5850(int);
+    int DeleteThis_004d5850(int);
 };
 struct ActorObject;
 struct Process
@@ -12457,9 +12489,9 @@ struct ActorObject
     }
     void MobileObject_StopCurrentDialogue();
     double TESObjectREFR_GetDistanceFromReference(void*, int, int);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    Package* FUN_009344a0();
-    void* FUN_005e3fa0();
+    unsigned int GetFormID_0084e3a0_2();
+    Package* MobileObject_GetCurrentPackage();
+    void* GetProgressValue_005e3fa0();
     float MobileObject_DoSpeechLoadLipFiles(const char*, SoundRef*, unsigned int, unsigned int, int, int, int, ActorObject*, unsigned char,
                        unsigned char, unsigned char, unsigned char, unsigned char);
 };
@@ -12482,27 +12514,27 @@ struct AudioManager
 };
 struct Clock
 {
-    int FUN_00825c00();
+    int GetSection_00825c00();
 };
-extern float DAT_011d951c;
-extern Setting g_011cd378, originalRuntimeFloatSetting1221, g_011e060c, originalRuntimeFloatSetting184;
-extern EventManager g_011f11e0;
+extern float g_fDialogueAnimChangeTimer;
+extern Setting iSpeakSoundLipDistance, fDialogSpeechDelaySeconds, fDBVoiceAttenuationIn2D, fAIDefaultSpeechMult;
+extern EventManager matchManager_011f11e0;
 extern Clock g_timeGlobal;
-extern double DAT_0101db88, DAT_01017b70, DAT_01012060, DAT_01017a40;
-extern float g_011c56fc_arg1;
-extern char str_01084d70;
-int __cdecl FUN_00406d30(char*, unsigned int, const char*);
-bool __cdecl BuildLipPath(FUN_0040c0e0&);
-Item* __cdecl FUN_004d52d0(const FUN_0040c0e0&);
+extern double kDouble_30, kDouble_1000, _gModifierZero_01012060, g_d100_01017a40;
+extern float fAnimationDefaultBlend_default;
+extern char str_BigAah09020102;
+int __cdecl BSstrcpy(char*, unsigned int, const char*);
+bool __cdecl BuildLipPath(ImageSpaceManager&);
+Item* __cdecl LoadFromFile(const ImageSpaceManager&);
 void __cdecl SetFormAccumulate(void*, unsigned int);
 Audio* __cdecl BSAudio_QInstance();
-AudioManager* __cdecl BSAudioManager_QInstance_00ad9060();
+AudioManager* __cdecl QInstance();
 float __cdecl BSAudio_GetMaxDialogDist();
 float __cdecl BSAudio_GetMinDialogDist();
 double __cdecl BSFaceGenAnimationData_GetSpeechDelay();
 // Creates and queues a named sound, configures playback parameters, and returns a computed float.
 // @fnv 0x009344d0
-// src: COMMUNITY 0x009344d0
+// src: XBOX_RETAIL_PDB 0x009344d0
 // pdb: MobileObject::SpeakSoundFunction | MobileObject.obj | retail, vtable slot, high
 // pdb params: apSoundFile, aSoundHand, aeEmotiontype, aiEmotionValue, aiStringLength, apResponseSpeakerIdle, apResponseListenerIdle, apTarget, abSetEmotion, ab2D, abQueue, abLip, abUseIdleManager
 // pdb locals: fplaydelay, isoundFlags, pact, panimdata, tempstring, fSoundDuration, bisPlayer, fdelay, ptalkingactivator, wavFileName, panim, b2D, panimation, mgr, pidle, buseidleman, pmobil, ptargact, ptargpack, ptalker, loc
@@ -12522,20 +12554,20 @@ float ActorObject::MobileObject_DoSpeechLoadLipFiles(const char* apSoundFile, So
         {
             char text[512];
             float elapsed = 0.0f;
-            FUN_0040c0e0 callState2(apSoundFile);
+            ImageSpaceManager callState2(apSoundFile);
             curItem = GetProcess()->v223();
             ActorObject* isPlayer = 0;
             v181(aeEmotiontype);
             v183(aiEmotionValue);
             if (apSoundFile == 0)
                 return 0.0f;
-            FUN_00406d30(text, 512, apSoundFile);
+            BSstrcpy(text, 512, apSoundFile);
             MobileObject_StopCurrentDialogue();
             unsigned char child = (unsigned char)(int)(this == (void*)_g_thePlayer);
             float active = 0.0f;
             float timeMs;
             playFlag = child ? (unsigned char)1 : ab2D;
-            if (TESObjectREFR_GetDistanceFromReference(_g_thePlayer, 0, 0) < *g_011cd378.Setting_Int() &&
+            if (TESObjectREFR_GetDistanceFromReference(_g_thePlayer, 0, 0) < *iSpeakSoundLipDistance.Setting_Int() &&
                 (!child || (child && ((PlayerCharacter*)_g_thePlayer)->PlayerCharacter_Is3rdPerson())))
                 isPlayer = v110(0);
             if (!curItem)
@@ -12548,14 +12580,14 @@ float ActorObject::MobileObject_DoSpeechLoadLipFiles(const char* apSoundFile, So
                         {
                             GetProcess()->v220(1);
                             GetProcess()->v85(1);
-                            g_011f11e0.StartLipSyncTask(this, callState2.Modelloader_GetReferencedThis());
+                            matchManager_011f11e0.StartLipSyncTask(this, callState2.Modelloader_GetReferencedThis());
                             return 0.0f;
                         }
                         else
                         {
-                            curItem = FUN_004d52d0(callState2);
+                            curItem = LoadFromFile(callState2);
                             if (!curItem)
-                                DAT_011d951c = *originalRuntimeFloatSetting1221.Setting_Float_00403e20();
+                                g_fDialogueAnimChangeTimer = *fDialogSpeechDelaySeconds.Float_00403e20();
                             GetProcess()->v220(0);
                         }
                     }
@@ -12565,10 +12597,10 @@ float ActorObject::MobileObject_DoSpeechLoadLipFiles(const char* apSoundFile, So
                     ActorObject* found;
                     found = v110(0);
                     if (found)
-                        found->v73(&str_01084d70);
+                        found->v73(&str_BigAah09020102);
                     if (GetProcess()->v222())
                     {
-                        SetFormAccumulate((void*)GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0);
+                        SetFormAccumulate((void*)GetFormID_0084e3a0_2(), 0);
                         GetProcess()->v221(0);
                     }
                 }
@@ -12589,8 +12621,8 @@ float ActorObject::MobileObject_DoSpeechLoadLipFiles(const char* apSoundFile, So
                     if (tmp->v64())
                     {
                         ActorObject* c = tmp;
-                        Package* kIter = c->FUN_009344a0();
-                        if (kIter && kIter->FUN_005f36f0())
+                        Package* kIter = c->MobileObject_GetCurrentPackage();
+                        if (kIter && kIter->GetPrevPath_005f36f0())
                             next = 0;
                     }
                     if (apResponseListenerIdle || next)
@@ -12599,13 +12631,13 @@ float ActorObject::MobileObject_DoSpeechLoadLipFiles(const char* apSoundFile, So
             }
             if (curItem)
             {
-                active = (float)((double)curItem->Modelloader_GetReferencedThis() / DAT_0101db88);
-                curItem->FUN_004d5930(isPlayer, g_011c56fc_arg1);
+                active = (float)((double)curItem->Modelloader_GetReferencedThis() / kDouble_30);
+                curItem->LipSynchAnim_LoadFromFile(isPlayer, fAnimationDefaultBlend_default);
             }
             if (abSetEmotion && GetProcess())
                 GetProcess()->v187(aeEmotiontype);
             unsigned int flagsZ = 0x104;
-            Node* node2 = (Node*)FUN_005e3fa0();
+            Node* node2 = (Node*)GetProgressValue_005e3fa0();
             if (node2 && node2->BGSSaveFormBuffer_GetForm())
             {
                 void* space1 = node2->BGSSaveFormBuffer_GetForm();
@@ -12615,39 +12647,39 @@ float ActorObject::MobileObject_DoSpeechLoadLipFiles(const char* apSoundFile, So
             else
                 flagsZ |= 1;
             *aSoundHand = BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(text, flagsZ, 0);
-            mgr = BSAudioManager_QInstance_00ad9060();
+            mgr = QInstance();
             ActorObject* kSource;
             kSource = this;
             if (apTarget && apTarget->v64())
                 kSource = apTarget;
-            mgr->BSAudioManager_SetPlayCallback(aSoundHand->Modelloader_GetReferencedThis(), SetFormAccumulate, kSource->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            mgr->BSAudioManager_SetPlayCallback(aSoundHand->Modelloader_GetReferencedThis(), SetFormAccumulate, kSource->GetFormID_0084e3a0_2());
             if (!playFlag)
             {
                 NiPoint3 pos = *v125();
-                aSoundHand->FUN_00ad8be0(BSAudio_GetMinDialogDist(), BSAudio_GetMaxDialogDist());
-                aSoundHand->FUN_00ad8b60(pos.x, pos.y, pos.z);
-                aSoundHand->FUN_00ad8f20(v116());
+                aSoundHand->SetMinMax(BSAudio_GetMinDialogDist(), BSAudio_GetMaxDialogDist());
+                aSoundHand->SetPosition(pos.x, pos.y, pos.z);
+                aSoundHand->SetObjectToFollow(v116());
             }
             else
-                aSoundHand->SetStaticAttenuation((int)(*g_011e060c.Setting_Float_00403e20() * DAT_01017a40));
+                aSoundHand->SetStaticAttenuation((int)(*fDBVoiceAttenuationIn2D.Float_00403e20() * g_d100_01017a40));
             if (curItem)
             {
-                timeMs = (float)((curItem->GetNegativeMagnitude() + BSFaceGenAnimationData_GetSpeechDelay()) * DAT_01017b70);
-                aSoundHand->FUN_00ad8870((int)timeMs, 0);
+                timeMs = (float)((curItem->GetNegativeMagnitude() + BSFaceGenAnimationData_GetSpeechDelay()) * kDouble_1000);
+                aSoundHand->PlayAfter((int)timeMs, 0);
                 elapsed = (float)(curItem->GetNegativeMagnitude() + BSFaceGenAnimationData_GetSpeechDelay());
-                if (active > DAT_01012060)
+                if (active > _gModifierZero_01012060)
                     elapsed += active;
-                else if (aSoundHand->FUN_00ad8b30())
-                    elapsed = (float)(aSoundHand->FUN_00ad8b30() / DAT_01017b70 + elapsed);
+                else if (aSoundHand->GetDuration())
+                    elapsed = (float)(aSoundHand->GetDuration() / kDouble_1000 + elapsed);
                 else
-                    elapsed = (float)((double)aiStringLength * *originalRuntimeFloatSetting184.Setting_Float_00403e20() + elapsed);
-                GetProcess()->v467(g_timeGlobal.FUN_00825c00() + (int)timeMs);
+                    elapsed = (float)((double)aiStringLength * *fAIDefaultSpeechMult.Float_00403e20() + elapsed);
+                GetProcess()->v467(g_timeGlobal.GetSection_00825c00() + (int)timeMs);
                 GetProcess()->v465(curItem);
             }
             else
             {
-                aSoundHand->FUN_00ad8870(1, 0);
-                elapsed = (float)((double)aiStringLength * *originalRuntimeFloatSetting184.Setting_Float_00403e20());
+                aSoundHand->PlayAfter(1, 0);
+                elapsed = (float)((double)aiStringLength * *fAIDefaultSpeechMult.Float_00403e20());
             }
             if (flag7d)
                 flag7c = 0;
@@ -12665,11 +12697,11 @@ float ActorObject::MobileObject_DoSpeechLoadLipFiles(const char* apSoundFile, So
         }
     }
 }
-}  // namespace fnv_009344d0
+}  // namespace fnv_SpeakSoundFunction
 
-namespace fnv_0092ed60 {
-extern int DAT_01184920;
-extern int DAT_011a0e88;
+namespace fnv_CleanUpOtherMobileObjects {
+extern int RTTI_MobileObject;
+extern int RTTI_MagicProjectile;
 extern "C" void* __cdecl FNV_DynamicCast(void*, long, void*, void*, int);
 
 class FNVPoly
@@ -13090,9 +13122,9 @@ class FNVTreeRoot;
 class FNVTreeRoot
 {
   public:
-    TopicInfoArray* FUN_00717e50();
+    TopicInfoArray* GetPosition_00717e50();
 };
-extern int DAT_011e0e80;
+extern int g_processLists_011e0e80_2;
 extern Actor* _g_thePlayer;
 
 class FNVReferenceActions
@@ -13101,7 +13133,7 @@ class FNVReferenceActions
     void Actor_CheckDeletedCaster(void*);
     void Projectile_CheckRefDeleted(void*);
 };
-class FUN_009b28a0_t
+class Explosion_View
 {
   public:
     void Explosion_CheckRefDeleted(void*);
@@ -13113,13 +13145,13 @@ class FNVCurrent : public TESObjectREFR
 };
 // Iterates topic arrays and the player, calling refresh actions and clearing matching flags on other references.
 // @fnv 0x0092ed60
-// src: XBOX_PDB 0x0092ed60
+// src: XBOX_RETAIL_PDB 0x0092ed60
 // pdb: MobileObject::CleanUpOtherMobileObjects | MobileObject.obj | retail, upstream name already matches, high
 // pdb params: abMagicCaster
 // pdb locals: pMobArray, pmob, i, pactor, pprojectile, pexplosion
 void FNVCurrent::MobileObject_CleanUpOtherMobileObjects(bool abMagicCaster)
 {
-    TopicInfoArray* topicInfoArray = reinterpret_cast<FNVTreeRoot*>(&DAT_011e0e80)->FUN_00717e50();
+    TopicInfoArray* topicInfoArray = reinterpret_cast<FNVTreeRoot*>(&g_processLists_011e0e80_2)->GetPosition_00717e50();
     TESObjectREFR* index = 0;
     unsigned int array = 0;
     for (; array < topicInfoArray->ProcessArray_GetProcessLevelTail(0); ++array)
@@ -13153,11 +13185,11 @@ void FNVCurrent::MobileObject_CleanUpOtherMobileObjects(bool abMagicCaster)
             else if (reinterpret_cast<FNVPoly*>(index)->v220())
             {
                 TESObjectREFR* other = index;
-                reinterpret_cast<FUN_009b28a0_t*>(other)->Explosion_CheckRefDeleted(this);
+                reinterpret_cast<Explosion_View*>(other)->Explosion_CheckRefDeleted(this);
             }
             else if (abMagicCaster)
             {
-                void* mobile = FNV_DynamicCast(index, 0, &DAT_01184920, &DAT_011a0e88, 0);
+                void* mobile = FNV_DynamicCast(index, 0, &RTTI_MobileObject, &RTTI_MagicProjectile, 0);
                 if (mobile)
                 {
 
@@ -13192,7 +13224,7 @@ void FNVCurrent::MobileObject_CleanUpOtherMobileObjects(bool abMagicCaster)
                 }
                 else if (abMagicCaster)
                 {
-                    void* mobile2 = FNV_DynamicCast(index, 0, &DAT_01184920, &DAT_011a0e88, 0);
+                    void* mobile2 = FNV_DynamicCast(index, 0, &RTTI_MobileObject, &RTTI_MagicProjectile, 0);
                     if (mobile2)
                     {
 
@@ -13231,16 +13263,16 @@ void FNVCurrent::MobileObject_CleanUpOtherMobileObjects(bool abMagicCaster)
         }
     }
 }
-}  // namespace fnv_0092ed60
+}  // namespace fnv_CleanUpOtherMobileObjects
 
-extern int DAT_0118a690;
-extern int _DAT_01183028;
+extern int RTTI_TESMagicCasterForm;
+extern int FNV_RTTI_TESForm;
 void* __cdecl FNV_DynamicCast(void*, int, void*, void*, int);
 // @fnv 0x00933480
-// src: COMMUNITY 0x00933480
+// src: XBOX_DEBUG_PDB 0x00933480
 // pdb: TESMagicCasterForm::CanBeMagicCaster | MobileObject.obj | debug, upstream name already matches, high
 // pdb params: apForm
 int TESMagicCasterForm_CanBeMagicCaster(void* apForm)
 {
-    return FNV_DynamicCast(apForm, 0, &_DAT_01183028, &DAT_0118a690, 0) != 0;
+    return FNV_DynamicCast(apForm, 0, &FNV_RTTI_TESForm, &RTTI_TESMagicCasterForm, 0) != 0;
 }

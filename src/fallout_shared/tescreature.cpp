@@ -62,7 +62,7 @@ extern "C" void FnvActorBaseDtorAlias();
 extern "C" unsigned int __security_cookie;
 
 #include "../../include/ENUM_FORM_ID.h"
-extern TESDataHandlerTypes::TESFaction* DAT_011cb550;
+extern TESDataHandlerTypes::TESFaction* g_pDefaultCreatureFaction;
 
 extern TESDataHandler* g_dataHandler;
 
@@ -194,8 +194,8 @@ TESCreature::TESCreature()
     ((TESAIForm*)((char*)this + 0x90))->SetAggression(1, false);
     ((TESAIForm*)((char*)this + 0x90))->SetConfidence(2, false);
     ((TESAIForm*)((char*)this + 0x90))->SetEnergy(2, false);
-    if (!g_dataHandler->FUN_004516b0())
-        ((TESActorBaseData*)((char*)this + 0x30))->SetFactionRank(DAT_011cb550, 0);
+    if (!g_dataHandler->GetSaveLoad_004516b0())
+        ((TESActorBaseData*)((char*)this + 0x30))->SetFactionRank(g_pDefaultCreatureFaction, 0);
 }
 
 struct BGSImpactDataSet;
@@ -215,6 +215,7 @@ void TESCreature::SetImpactDataSet(BGSImpactDataSet* apSet)
 
 // Returns the TESCreature at offset 0x128 unless the actor base data has flag 0x100 set, in which case it returns 0.
 // @fnv 0x005f9100
+// src: XBOX_DEBUG_PDB 0x005f9100
 // pdb: TESCreature::GetSoundCreature | TESCreature.obj | debug, upstream name already matches, high
 TESCreature* TESCreature::GetSoundCreature()
 {
@@ -229,6 +230,7 @@ TESCreature* TESCreature::GetSoundCreature()
 }
 
 // @fnv 0x005f91d0
+// src: XBOX_DEBUG_PDB 0x005f91d0
 // pdb: TESCreature::GetCreatureSounds | TESCreature.obj | debug, upstream name already matches, high
 CreatureSounds* TESCreature::GetCreatureSounds()
 {
@@ -313,14 +315,14 @@ struct IdleAnimationManager
     char m_acIdleName[16];
 };
 typedef char _sizecheck_TESIdleManager[sizeof(IdleAnimationManager) == 40 ? 1 : -1];
-struct FUN_00843150_shell : public IdleAnimationManager
+struct InterfaceManager_GetMagicPageNumber_Class : public IdleAnimationManager
 {
     bool InterfaceManager_GetMagicPageNumber();
 };
 
 // @fnv 0x00843150
 // src: COMMUNITY 0x00843150
-bool FUN_00843150_shell::InterfaceManager_GetMagicPageNumber()
+bool InterfaceManager_GetMagicPageNumber_Class::InterfaceManager_GetMagicPageNumber()
 {
     return bInitialized;
 }
@@ -329,140 +331,142 @@ void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_005f75b0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the destructor on this object, then frees it with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x005f75b0
+// src: EXE 0x005f75b0
 // pdb: TESCreature::`scalar deleting destructor' | TESCreature.obj | retail, vtable slot, high
-void* DelStandIn::FUN_005f75b0(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
 
-struct FUN_0050f760_shell
+struct TESBoundObject_View
 {
-    int TESBoundObject_ReplaceModel_0050f600(int);
+    int ReplaceModel(int);
     int TESBoundAnimObject_ReplaceModel(int);
 };
 // @fnv 0x0050f760
-// src: XBOX_PDB 0x0050f760
+// src: XBOX_DEBUG_PDB 0x0050f760
 // pdb: TESBoundAnimObject::ReplaceModel | TESObject.obj | debug, upstream name already matches, high
 // pdb params: pfilename
-int FUN_0050f760_shell::TESBoundAnimObject_ReplaceModel(int pfilename)
+int TESBoundObject_View::TESBoundAnimObject_ReplaceModel(int pfilename)
 {
-    return TESBoundObject_ReplaceModel_0050f600(pfilename);
+    return ReplaceModel(pfilename);
 }
 
-struct FUN_0051f4b0_shell
+struct TESCreature_SetMaterialType_Class
 {
     void TESCreature_SetMaterialType(int value);
 };
 
 // @fnv 0x0051f4b0
 // src: COMMUNITY 0x0051f4b0
-void FUN_0051f4b0_shell::TESCreature_SetMaterialType(int value)
+void TESCreature_SetMaterialType_Class::TESCreature_SetMaterialType(int value)
 {
     *(int*)((char*)this + 0x118) = value;
 }
 
-struct FUN_005f7460_shell
+struct GetActorLevel_Class
 {
     void TESActorBase_GetLevel();
 };
 
 // @fnv 0x005f7460
-// src: COMMUNITY 0x005f7460
+// src: XBOX_DEBUG_PDB 0x005f7460
 // pdb: TESActorBase::GetActorLevel | TESCreature.obj | debug, object-file gap fill, medium
-void FUN_005f7460_shell::TESActorBase_GetLevel()
+void GetActorLevel_Class::TESActorBase_GetLevel()
 {
     ((TESActorBaseData*)((char*)this - 0xd0))->TESActorBaseData_GetLevel();
 }
 
-struct FUN_005f7570_shell
+struct ScalarDeletingDestructor_Class
 {
     void* TESActorBase_GetActor();
 };
 // @fnv 0x005f7570
-// src: COMMUNITY 0x005f7570
-void* FUN_005f7570_shell::TESActorBase_GetActor()
+// src: EXE 0x005f7570
+void* ScalarDeletingDestructor_Class::TESActorBase_GetActor()
 {
     return (char*)this - 0x100;
 }
 
-struct FUN_005f9040_shell : public TESActorBaseData
+struct GetNoLeftArm_Class : public TESActorBaseData
 {
     bool TESCreature_GetNoLeftArm();
 };
 // @fnv 0x005f9040
-// src: COMMUNITY 0x005f9040
+// src: XBOX_DEBUG_PDB 0x005f9040
 // pdb: TESCreature::GetNoLeftArm | TESCreature.obj | debug, upstream name already matches, high
-bool FUN_005f9040_shell::TESCreature_GetNoLeftArm()
+bool GetNoLeftArm_Class::TESCreature_GetNoLeftArm()
 {
     return GetFlag(0x20000);
 }
 
-struct FUN_005f9060_shell : public TESActorBaseData
+struct GetNoRightArm_Class : public TESActorBaseData
 {
     bool TESCreature_GetNoRightArn();
 };
 // @fnv 0x005f9060
-// src: COMMUNITY 0x005f9060
+// src: XBOX_DEBUG_PDB 0x005f9060
 // pdb: TESCreature::GetNoRightArm | TESCreature.obj | debug, object-file gap fill, medium
-bool FUN_005f9060_shell::TESCreature_GetNoRightArn()
+bool GetNoRightArm_Class::TESCreature_GetNoRightArn()
 {
     return GetFlag(0x10000);
 }
 
-struct FUN_005f9080_shell : public TESActorBaseData
+struct GetNoHead_Class : public TESActorBaseData
 {
     bool TESNPC_GetNoHead();
 };
 // @fnv 0x005f9080
-// src: COMMUNITY 0x005f9080
+// src: XBOX_DEBUG_PDB 0x005f9080
 // pdb: TESCreature::GetNoHead | TESCreature.obj | debug, object-file gap fill, medium
-bool FUN_005f9080_shell::TESNPC_GetNoHead()
+bool GetNoHead_Class::TESNPC_GetNoHead()
 {
     return GetFlag(0x8000);
 }
 
-struct FUN_005f90a0_shell : public TESActorBaseData
+struct GetNoShadow_Class : public TESActorBaseData
 {
     bool TESCreature_GetNoShadow();
 };
 // @fnv 0x005f90a0
-// src: COMMUNITY 0x005f90a0
+// src: XBOX_DEBUG_PDB 0x005f90a0
 // pdb: TESCreature::GetNoShadow | TESCreature.obj | debug, upstream name already matches, high
-bool FUN_005f90a0_shell::TESCreature_GetNoShadow()
+bool GetNoShadow_Class::TESCreature_GetNoShadow()
 {
     return GetFlag(0x80000);
 }
 
-extern int DAT_01000000;
 
 struct CreatureFlagQueries
 {
-    bool HasFlag01000000();
-    bool HasFlag02000000();
+    bool HasCreatureFlagBit24();
+    bool HasCreatureFlagBit25();
 };
 
 // @fnv 0x005f90c0
+// src: XBOX_DEBUG_PDB 0x005f90c0
 // pdb: TESCreature::GetTiltFrontBack | TESCreature.obj | debug, object-file gap fill, medium
-bool CreatureFlagQueries::HasFlag01000000()
+bool CreatureFlagQueries::HasCreatureFlagBit24()
 {
-    return ((TESActorBaseData*)((char*)this + 0x30))->GetFlag((unsigned int)&DAT_01000000);
+    return ((TESActorBaseData*)((char*)this + 0x30))->GetFlag(0x1000000u);
 }
 
 // @fnv 0x005f90e0
+// src: XBOX_DEBUG_PDB 0x005f90e0
 // pdb: TESCreature::GetTiltLeftRight | TESCreature.obj | debug, object-file gap fill, medium
-bool CreatureFlagQueries::HasFlag02000000()
+bool CreatureFlagQueries::HasCreatureFlagBit25()
 {
     return ((TESActorBaseData*)((char*)this + 0x30))->GetFlag(0x2000000);
 }
@@ -484,7 +488,7 @@ namespace ActorValue
     bool IsSkill(Index);
     unsigned char ToArrayIndex(int, Index);
 };
-struct FUN_006078e0_s
+struct SetActorValue_Class
 {
     virtual void v0();
     virtual void v1();
@@ -510,10 +514,10 @@ struct FUN_006078e0_s
 };
 // Stores a skill actor value as a byte at offset 0x114 and sets flag 0x200, otherwise forwards to ApplyCommand.
 // @fnv 0x006078e0
-// src: COMMUNITY 0x006078e0
+// src: XBOX_RETAIL_PDB 0x006078e0
 // pdb: TESNPC::SetActorValue | TESNPC.obj | retail, vtable slot, high
 // pdb params: aiWhich, aiValue
-void FUN_006078e0_s::TESNPC_SetActorValueI(ActorValue::Index aiWhich, int aiValue)
+void SetActorValue_Class::TESNPC_SetActorValueI(ActorValue::Index aiWhich, int aiValue)
 {
     if (ActorValue::IsSkill(aiWhich))
     {
@@ -527,18 +531,18 @@ void FUN_006078e0_s::TESNPC_SetActorValueI(ActorValue::Index aiWhich, int aiValu
     }
 }
 
-struct FUN_008126e0_shell
+struct SetWhich_Class
 {
     void SetWhich(int aiWhich);
 };
 
 // @fnv 0x008126e0
-void FUN_008126e0_shell::SetWhich(int aiWhich)
+void SetWhich_Class::SetWhich(int aiWhich)
 {
     *(int*)((char*)this + 0x140) = aiWhich;
 }
 
-struct FUN_005f8f10_shell : TESActorBaseData
+struct TESCreature_View : TESActorBaseData
 {
     unsigned short GetFatigue();
     bool GetMatchesPCLevel();
@@ -546,11 +550,12 @@ struct FUN_005f8f10_shell : TESActorBaseData
     unsigned short GetScaledFatigue();
 };
 
-// Returns fatigue, multiplied by FUN_0047ded0 (clamped to at least 1) when GetMatchesPCLevel is true.
+// Returns fatigue, multiplied by GetLevel (clamped to at least 1) when GetMatchesPCLevel is true.
 // @fnv 0x005f8f10
+// src: XBOX_RETAIL_PDB 0x005f8f10
 // pdb: TESCreature::GetFatigue | TESCreature.obj | retail, vtable slot, high
 // pdb locals: sretval, slevel
-unsigned short FUN_005f8f10_shell::GetScaledFatigue()
+unsigned short TESCreature_View::GetScaledFatigue()
 {
     unsigned short fatigue = GetFatigue();
     if (GetMatchesPCLevel())
@@ -563,7 +568,7 @@ unsigned short FUN_005f8f10_shell::GetScaledFatigue()
     return fatigue;
 }
 
-struct FUN_005f7420_shell
+struct ActorValueOwner_View
 {
     virtual void _v0();
     virtual double _v1(int);
@@ -576,21 +581,22 @@ struct FUN_005f7420_shell
 };
 // Returns the sum of the two virtual calls _v1 and _v6 for the given index, cast to float.
 // @fnv 0x005f7420
+// src: XBOX_RETAIL_PDB 0x005f7420
 // pdb: ActorValueOwner::GetPermanentActorFloatValue | TESCreature.obj | retail, vtable slot, high
 // pdb params: aiWhich
-float FUN_005f7420_shell::GetSumOfVirtualValues(int aiWhich)
+float ActorValueOwner_View::GetSumOfVirtualValues(int aiWhich)
 {
     return (float)(_v1(aiWhich) + _v6(aiWhich));
 }
 
-struct FUN_005f78b0_shell
+struct DestroyActorBase_Class
 {
     void* DestroyActorBase(unsigned int);
 };
 // Destructs the TESActorBase and, if flags has bit 0 set, frees the object with operator delete; returns this.
 // @fnv 0x005f78b0
 // pdb: TESActorBase::`scalar deleting destructor' | TESCreature.obj | retail, vtable slot, high
-void* FUN_005f78b0_shell::DestroyActorBase(unsigned int flags)
+void* DestroyActorBase_Class::DestroyActorBase(unsigned int flags)
 {
     ((TESActorBase*)this)->TESActorBase::~TESActorBase();
     if (flags & 1)
@@ -598,51 +604,52 @@ void* FUN_005f78b0_shell::DestroyActorBase(unsigned int flags)
     return this;
 }
 
-struct FUN_005f8e90_shell : public TESActorBaseData
+struct TESActorBaseData_View : public TESActorBaseData
 {
     int TESCreature_TESHealthForm_getNext_get004();
-    int _ref_00726070();
+    int BSstrcat_00726070_2();
     bool GetMatchesPCLevel();
     short TESActorBaseData_GetLevel();
 };
 
 // @fnv 0x005f8e90
-// src: COMMUNITY 0x005f8e90
+// src: XBOX_RETAIL_PDB 0x005f8e90
 // pdb: TESCreature::GetFormHealth | TESCreature.obj | retail, vtable slot, high
 // pdb locals: iretval, slevel
-int FUN_005f8e90_shell::TESCreature_TESHealthForm_getNext_get004()
+int TESActorBaseData_View::TESCreature_TESHealthForm_getNext_get004()
 {
     unsigned short result = 0;
-    if (reinterpret_cast<FUN_005f8e90_shell*>(reinterpret_cast<char*>(this) - 0x80)->GetMatchesPCLevel())
+    if (reinterpret_cast<TESActorBaseData_View*>(reinterpret_cast<char*>(this) - 0x80)->GetMatchesPCLevel())
     {
-        short factor = reinterpret_cast<FUN_005f8e90_shell*>(reinterpret_cast<char*>(this) - 0x80)->TESActorBaseData_GetLevel();
+        short factor = reinterpret_cast<TESActorBaseData_View*>(reinterpret_cast<char*>(this) - 0x80)->TESActorBaseData_GetLevel();
         if (factor < 1)
             factor = 1;
-        result = factor * _ref_00726070();
+        result = factor * BSstrcat_00726070_2();
     }
     else
     {
-        result = _ref_00726070();
+        result = BSstrcat_00726070_2();
     }
     return result;
 }
 
-struct FUN_005f16f0_shell
+struct GetSaveSize_Class
 {
-    unsigned short GetSaveSize_005f16f0(unsigned int);
+    unsigned short TESActorBase_GetSaveSize(unsigned int);
 };
-struct CreatureSaveSize : FUN_005f16f0_shell
+struct CreatureSaveSize : GetSaveSize_Class
 {
     unsigned short GetSaveSize(unsigned int);
 };
 // @fnv 0x005fb180
+// src: XBOX_RETAIL_PDB 0x005fb180
 // pdb: TESCreature::GetSaveSize | TESCreature.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: isize
 unsigned short CreatureSaveSize::GetSaveSize(unsigned int aiFlags)
 {
     unsigned short isize = 0;
-    isize += GetSaveSize_005f16f0(aiFlags);
+    isize += TESActorBase_GetSaveSize(aiFlags);
     if (aiFlags & 0x200)
         isize += 3;
     if (aiFlags & 0)
@@ -650,18 +657,19 @@ unsigned short CreatureSaveSize::GetSaveSize(unsigned int aiFlags)
     return isize;
 }
 
-struct FUN_005f1f30_shell
+struct SaveGame_Class
 {
     void __thiscall SaveGame_005f1f30(BGSSaveFormBuffer*);
 };
-// Calls FUN_005f1f30, then if change flag 0x200 is set saves three bytes at offsets 0x12d, 0x12e and 0x12f into the buffer.
+// Calls SaveGame, then if change flag 0x200 is set saves three bytes at offsets 0x12d, 0x12e and 0x12f into the buffer.
 // @fnv 0x005fb330
+// src: XBOX_RETAIL_PDB 0x005fb330
 // pdb: TESCreature::SaveGame | TESCreature.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: icombatstyleID
 void TESCreature::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    ((FUN_005f1f30_shell*)this)->SaveGame_005f1f30(apSaveGameBuffer);
+    ((SaveGame_Class*)this)->SaveGame_005f1f30(apSaveGameBuffer);
     if (apSaveGameBuffer->GetChangeFlags(0x200u).operator bool())
     {
         apSaveGameBuffer->SaveData((char*)this + 0x12d, 1, 0);
@@ -671,7 +679,7 @@ void TESCreature::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 
 float __cdecl floorf(float);
-struct FUN_005f73f0_Holder
+struct ActorValueOwner_Holder
 {
     virtual void v0();
     virtual void v1();
@@ -684,11 +692,12 @@ struct FUN_005f73f0_Holder
     virtual float v8(int);
     int ConvertVirtualResultToInt(int);
 };
-// Calls the virtual v8 with a and converts the returned float to int via FUN_00406ce0.
+// Calls the virtual v8 with a and converts the returned float to int via floorf_00406ce0.
 // @fnv 0x005f73f0
+// src: XBOX_DEBUG_PDB 0x005f73f0
 // pdb: ActorValueOwner::GetPermanentActorValue | TESCreature.obj | debug, vtable slot, medium
 // pdb params: aiWhich
-int FUN_005f73f0_Holder::ConvertVirtualResultToInt(int a)
+int ActorValueOwner_Holder::ConvertVirtualResultToInt(int a)
 {
     return (int)floorf(v8(a));
 }
@@ -811,7 +820,7 @@ struct StandIn : FakePrimary, FakeAVOwner
 };
 // Adds aiValue to the actor value aiWhich by reading GetAV and writing the sum back with SetAV.
 // @fnv 0x005f7520
-// src: COMMUNITY 0x005f7520
+// src: XBOX_RETAIL_PDB 0x005f7520
 // pdb: TESActorBase::ModActorValue | TESCreature.obj | retail, vtable slot, high
 // pdb params: aiWhich, aiValue
 void StandIn::TESActorBase_ModActorValue(int aiWhich, float afValue)
@@ -829,7 +838,7 @@ public:
     unsigned char componentLayout[8];
 };
 
-struct FUN_005f75e0 : public TESBoundAnimObject,
+struct TESActorBase_View : public TESBoundAnimObject,
                       public TESActorBaseData,
                       public TESContainer,
                       public ActorBaseTouchSpellComponent,
@@ -844,30 +853,32 @@ struct FUN_005f75e0 : public TESBoundAnimObject,
                       public ActorValueOwner,
                       public BGSDestructibleObjectForm
 {
-    FUN_005f75e0();
+    TESActorBase_View();
 };
 
 // Empty constructor that initializes the object's base subobjects.
 // @fnv 0x005f75e0
+// src: XBOX_RETAIL_PDB 0x005f75e0
 // pdb: TESActorBase::TESActorBase | TESCreature.obj | retail, call graph (shared callers), high
-FUN_005f75e0::FUN_005f75e0()
+TESActorBase_View::TESActorBase_View()
 {}
 
-struct FUN_005f0b30_shell
+struct SetHealth_Class
 {
-    void SetHealth_005f0b30(int);
+    void SetHealth(int);
 };
 
-struct FUN_005f12d0_shell : public FUN_005f0b30_shell
+struct SetActorValue_Class_005f12d0 : public SetHealth_Class
 {
     void ApplyCommand(int, int);
 };
 
 // Dispatches a command code to the matching setter on the AI form, mood form, actor base or base shell, passing value as the argument.
 // @fnv 0x005f12d0
+// src: XBOX_RETAIL_PDB 0x005f12d0
 // pdb: TESActorBase::SetActorValue | TESActorBase.obj | retail, vtable slot, high
 // pdb params: aiWhich, afValue
-void FUN_005f12d0_shell::ApplyCommand(int aiWhich, int aiValue)
+void SetActorValue_Class_005f12d0::ApplyCommand(int aiWhich, int aiValue)
 {
     switch (aiWhich)
     {
@@ -893,7 +904,7 @@ void FUN_005f12d0_shell::ApplyCommand(int aiWhich, int aiValue)
         ((TESAttributes*)((char*)this + 0xb8))->SetLuck((unsigned char)aiValue);
         break;
     case 16:
-        this->SetHealth_005f0b30(aiValue);
+        this->SetHealth(aiValue);
         break;
     case 0:
         ((TESAIForm*)((char*)this + 0x90))->SetAggression((unsigned char)aiValue, true);
@@ -921,14 +932,14 @@ void FUN_005f12d0_shell::ApplyCommand(int aiWhich, int aiValue)
     }
 }
 
-namespace fnv_005fa200 {
+namespace fnv_SetActorValueI {
 
 struct P09AV
 {
     static bool __cdecl GetFlag(int flag, unsigned int value);
 };
 
-struct FUN_006078e0_s
+struct SetActorValue_Class
 {
     void ApplyCommand(ActorValue::Index aiWhich, int aiValue);
 };
@@ -936,11 +947,11 @@ struct FUN_006078e0_s
 // @fnv 0x005fa200
 // pdb: TESCreature::SetActorValue | TESCreature.obj | debug, object-file run extension, low
 // pdb params: aiWhich, aiValue
-}  // namespace fnv_005fa200
+}  // namespace fnv_SetActorValueI
 
 void TESCreature::SetActorValueI(ActorValue::Index index, int value)
 {
-    if (fnv_005fa200::P09AV::GetFlag(index, 0x400))
+    if (fnv_SetActorValueI::P09AV::GetFlag(index, 0x400))
     {
         SetByteAt12D(static_cast<unsigned char>(value));
         MarkAsModified(0x200);
@@ -966,15 +977,15 @@ void TESCreature::SetActorValueI(ActorValue::Index index, int value)
             break;
 
         default:
-            reinterpret_cast<fnv_005fa200::FUN_006078e0_s*>(this)->ApplyCommand((ActorValue::Index)index, value);
+            reinterpret_cast<fnv_SetActorValueI::SetActorValue_Class*>(this)->ApplyCommand((ActorValue::Index)index, value);
             break;
         }
     }
 }
 
-struct FUN_00608e00_shell
+struct SaveGame_Class_00608e00
 {
-    void SaveGame_005f18c0(unsigned int);
+    void TESActorBase_SaveGame(unsigned int);
 };
 
 struct PC7d
@@ -982,20 +993,21 @@ struct PC7d
     void TESForm_SaveGameDataOLD(unsigned int, int);
 };
 
-struct FUN_00484d20_Class
+struct TESForm_View
 {
     void ForwardToSaveLoadGame(int, int);
 };
 
-unsigned int __fastcall _ref_0084e3a0(unsigned int);
+unsigned int __fastcall GetFormID_0084e3a0(unsigned int);
 
 // @fnv 0x005fb1e0
+// src: XBOX_RETAIL_PDB 0x005fb1e0
 // pdb: TESCreature::SaveGame | TESCreature.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: icombatstyleID
 void TESCreature::SaveGameLegacy(unsigned int aiFlags)
 {
-    reinterpret_cast<FUN_00608e00_shell*>(this)->SaveGame_005f18c0(aiFlags);
+    reinterpret_cast<SaveGame_Class_00608e00*>(this)->TESActorBase_SaveGame(aiFlags);
 
     if (aiFlags & 0x200)
     {
@@ -1010,13 +1022,13 @@ void TESCreature::SaveGameLegacy(unsigned int aiFlags)
     if (aiFlags & 0)
     {
         unsigned int result =
-            _ref_0084e3a0(*reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(this) + 0x140));
-        reinterpret_cast<FUN_00484d20_Class*>(this)->ForwardToSaveLoadGame(reinterpret_cast<int>(&result), 4);
+            GetFormID_0084e3a0(*reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(this) + 0x140));
+        reinterpret_cast<TESForm_View*>(this)->ForwardToSaveLoadGame(reinterpret_cast<int>(&result), 4);
     }
 }
 
 
-class FUN_005f77b0
+class TESActorBase_Class
 {
   public:
     TESBoundAnimObject m_0;
@@ -1032,17 +1044,18 @@ class FUN_005f77b0
     TESModel m_dc;
     unsigned char scriptableAndActorValueLayout[16];
     BGSDestructibleObjectForm m_104;
-    ~FUN_005f77b0();
+    ~TESActorBase_Class();
 };
 
 // @fnv 0x005f77b0
+// src: XBOX_RETAIL_PDB 0x005f77b0
 // pdb: TESActorBase::~TESActorBase | TESCreature.obj | retail, call graph (shared callers), high
-FUN_005f77b0::~FUN_005f77b0()
+TESActorBase_Class::~TESActorBase_Class()
 {}
 
-struct FormObj_5f7c20
+struct TESCreature_FormObj
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 
 // Save is not yet declared by the shared CreatureSounds header.
@@ -1050,66 +1063,67 @@ extern "C" void SaveCreatureSounds();
 
 
 
-struct Sub70_5f7c20
+struct TESEnchantableForm_Sub70
 {
     int u00, u04, u08;
-    void FUN_0047bd70();
+    void TESEnchantableForm_Save();
 };
 
-struct Subd0_5f7c20
+struct TESCreature_Subd0
 {
     int u00, u04, u08;
-    void Save_00487010();
+    void SaveName_00487010();
 };
 
-struct Sub12c_5f7c20
+struct TutorialMenu_Sub12c
 {
     int u00;
-    void FUN_00483710();
+    void DoIdle_Class();
 };
 
 bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, float);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, int);
+void __cdecl AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl AddChunk_00485910(unsigned int, float);
+void __cdecl AddChunk_00485910(unsigned int, int);
 
 // @fnv 0x005f7c20
+// src: XBOX_RETAIL_PDB 0x005f7c20
 // pdb: TESCreature::Save | TESCreature.obj | retail, vtable slot, high
 // pdb locals: psounds, pcrea, tempint, itempint
 void TESCreature::SaveForm()
 {
     BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::SaveName_00487010();
     TESModel::WriteToBuffer(0x4c444f4d, 0x54444f4d);
     TESSpellList::TESSpellList_SaveSubRecord();
-    ((Sub70_5f7c20*)((char*)this + 0x70))->FUN_0047bd70();
+    ((TESEnchantableForm_Sub70*)((char*)this + 0x70))->TESEnchantableForm_Save();
     TESModelList::CopyModelListToBuffer(0x5a46494e, 0x5446494e);
     TESActorBaseData::Save();
     BGSDestructibleObjectForm::Save();
     if (TESForm_QEndianSwapOnSave())
     {
-        ((Sub12c_5f7c20*)&Data)->FUN_00483710();
+        ((TutorialMenu_Sub12c*)&Data)->DoIdle_Class();
     }
     TESForm___SaveData(&Data, 4);
     if (TESForm_QEndianSwapOnSave())
     {
-        ((Sub12c_5f7c20*)&Data)->FUN_00483710();
+        ((TutorialMenu_Sub12c*)&Data)->DoIdle_Class();
     }
     TESForm_AddChunk_3(0x4d414e52, cHandReach);
     if (((const TESActorBase*)this)->GetCombatStyle())
     {
-        TESForm_AddChunk_00485910(0x4d414e5a, ((TESForm*)((const TESActorBase*)this)->GetCombatStyle())->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        AddChunk_00485910(0x4d414e5a, ((TESForm*)((const TESActorBase*)this)->GetCombatStyle())->GetFormID_0084e3a0_2());
     }
     if (((const TESActorBase*)this)->GetBodyPartData())
     {
-        TESForm_AddChunk_00485910(0x4d414e50, ((const TESActorBase*)this)->GetBodyPartData()->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        AddChunk_00485910(0x4d414e50, ((const TESActorBase*)this)->GetBodyPartData()->GetFormID_0084e3a0_2());
     }
-    TESForm_AddChunk_00485910(0x4d414e54, fTurnSpeed);
-    TESForm_AddChunk_00485910(0x4d414e42, fBaseScale);
-    TESForm_AddChunk_00485910(0x4d414e57, fFootWeight);
-    TESForm_AddChunk_00485910(0x344d414e, (int)eBloodImpactMaterial);
-    TESForm_AddChunk_00485910(0x354d414e, (int)eSoundLevel);
+    AddChunk_00485910(0x4d414e54, fTurnSpeed);
+    AddChunk_00485910(0x4d414e42, fBaseScale);
+    AddChunk_00485910(0x4d414e57, fFootWeight);
+    AddChunk_00485910(0x344d414e, (int)eBloodImpactMaterial);
+    AddChunk_00485910(0x354d414e, (int)eSoundLevel);
     if (TESActorBaseData::GetFlag(0x100))
     {
         CreatureSounds* sounds = GetCreatureSounds();
@@ -1127,19 +1141,19 @@ void TESCreature::SaveForm()
         TESCreature* soundCreature = GetSoundCreature();
         if (soundCreature)
         {
-            unsigned int soundId = soundCreature->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910(0x52435343, soundId);
+            unsigned int soundId = soundCreature->GetFormID_0084e3a0_2();
+            AddChunk_00485910(0x52435343, soundId);
         }
     }
     if (pImpactDataSet)
     {
-        unsigned int impactId = ((TESForm*)pImpactDataSet)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e43, impactId);
+        unsigned int impactId = ((TESForm*)pImpactDataSet)->GetFormID_0084e3a0_2();
+        AddChunk_00485910(0x4d414e43, impactId);
     }
     if (pWeaponList)
     {
-        unsigned int weaponId = ((TESForm*)pWeaponList)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e4c, weaponId);
+        unsigned int weaponId = ((TESForm*)pWeaponList)->GetFormID_0084e3a0_2();
+        AddChunk_00485910(0x4d414e4c, weaponId);
     }
     FinishFormRecord();
 }
@@ -1150,13 +1164,13 @@ void operator delete(void*);
 void* ourMemset(void*, int, unsigned int);
 struct CreatureRecordFile
 {
-    unsigned char FUN_00472660();
+    unsigned char GetTESForm();
     int TESFile_GetTESChunk();
-    bool FUN_004726f0();
+    bool TESFile_NextChunk();
     unsigned int GetField25C();
-    bool FUN_00401680();
-    unsigned short FUN_00403570();
-    void FUN_00472890(void*, unsigned int);
+    bool IsEndianConversionRequired();
+    unsigned short GetFormVersion();
+    void TESFile_GetChunkData(void*, unsigned int);
     void ReadChunkInt(void*);
     void ReadChunkData(void*);
 };
@@ -1184,36 +1198,37 @@ struct CreatureAIData
     unsigned int unk10;
     void SwapEndianFields();
 };
-struct FUN_0040e690
+struct ContainerItemExtra_View
 {
     unsigned int owner, global, condition;
-    FUN_0040e690();
-    void FUN_0040e780(CreatureRecordFile*);
+    ContainerItemExtra_View();
+    void Load(CreatureRecordFile*);
 };
 struct LastContainerItem
 {
     unsigned int object;
     unsigned int count;
-    FUN_0040e690* extra;
+    ContainerItemExtra_View* extra;
 };
-extern LastContainerItem* DAT_011cb5f8;
+extern LastContainerItem* g_pLastContainerItem;
 struct CreatureTypedDataReader
 {
     void Read(TESFile*, void*, unsigned int);
 };
-extern const char DAT_0104947c[];
+extern const char str_MASTERFILESpeedMultiplierIsZeroOn[];
 void Warning_005b5e40(const char*, ...);
 // Reads a creature record from the file, dispatching each chunk to the matching component loader, and returns true when the record type is 43.
 // @fnv 0x005f7ec0
+// src: XBOX_RETAIL_PDB 0x005f7ec0
 // pdb: TESCreature::Load | TESCreature.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: esoundtype, skipnext, chunkid, goodchunk, formid, pMessage, tempint, cfile, stempval, kAIData, temp, itempint, pfilename, idata, itemp, ival, psounds, iid
 bool TESCreature::LoadForm(TESFile* apFile)
 {
-    unsigned char formType = ((CreatureRecordFile*)apFile)->FUN_00472660();
+    unsigned char formType = ((CreatureRecordFile*)apFile)->GetTESForm();
     if (formType != 43)
         return false;
-    TESForm::FUN_00485110(apFile);
+    TESForm::TESForm_LoadForm(apFile);
     SetInitializationState(false);
     int soundType = -1;
     int chunk;
@@ -1227,7 +1242,7 @@ bool TESCreature::LoadForm(TESFile* apFile)
         {
         case 0x44494445: {  // EDID
             char* editorID = (char*)_alloca(((CreatureRecordFile*)apFile)->GetField25C());
-            ((CreatureRecordFile*)apFile)->FUN_00472890(editorID, 512);
+            ((CreatureRecordFile*)apFile)->TESFile_GetChunkData(editorID, 512);
             SetEditorID_AtRuntime(editorID);
             break;
         }
@@ -1255,18 +1270,18 @@ bool TESCreature::LoadForm(TESFile* apFile)
             case 0x4f544e43: {
                 CreatureContainerEntry item;
                 ourMemset(&item, 0, 8);
-                ((CreatureRecordFile*)apFile)->FUN_00472890(&item, 8);
-                if (((CreatureRecordFile*)apFile)->FUN_00401680())
+                ((CreatureRecordFile*)apFile)->TESFile_GetChunkData(&item, 8);
+                if (((CreatureRecordFile*)apFile)->IsEndianConversionRequired())
                     item.TwoValues_Endian();
-                DAT_011cb5f8 = (LastContainerItem*)TESContainer::AddContainerObject((void*)&item);
+                g_pLastContainerItem = (LastContainerItem*)TESContainer::AddContainerObject((void*)&item);
                 break;
             }
             case 0x44454f43:
-                if (DAT_011cb5f8)
+                if (g_pLastContainerItem)
                 {
-                    DAT_011cb5f8->extra = new FUN_0040e690;
-                    DAT_011cb5f8->extra->FUN_0040e780((CreatureRecordFile*)apFile);
-                    DAT_011cb5f8 = 0;
+                    g_pLastContainerItem->extra = new ContainerItemExtra_View;
+                    g_pLastContainerItem->extra->Load((CreatureRecordFile*)apFile);
+                    g_pLastContainerItem = 0;
                 }
                 break;
             }
@@ -1274,7 +1289,7 @@ bool TESCreature::LoadForm(TESFile* apFile)
         case 0x4f4c5053: {
             unsigned int spellID = 0;
             ((CreatureRecordFile*)apFile)->ReadChunkInt(&spellID);
-            TESSpellList::TESSpellList_AddSpell_0048d290(spellID);
+            TESSpellList::TESSpellList_AddSpell(spellID);
             break;
         }
         case 0x4d544945: {
@@ -1286,18 +1301,18 @@ bool TESCreature::LoadForm(TESFile* apFile)
         case 0x544d4145: {
             unsigned short touchAmount = 0;
             ((CreatureRecordFile*)apFile)->ReadChunkData(&touchAmount);
-            BGSTouchSpellForm::FUN_00483170(touchAmount);
+            BGSTouchSpellForm::SetFormEnchantmentAmount_00483170(touchAmount);
             break;
         }
         case 0x54444941: {
             CreatureAIData ai;
             ourMemset(&ai, 0, 20);
-            ((CreatureRecordFile*)apFile)->FUN_00472890(&ai, 20);
-            if (((CreatureRecordFile*)apFile)->FUN_00401680())
+            ((CreatureRecordFile*)apFile)->TESFile_GetChunkData(&ai, 20);
+            if (((CreatureRecordFile*)apFile)->IsEndianConversionRequired())
                 ai.SwapEndianFields();
-            if (((CreatureRecordFile*)apFile)->FUN_00403570() < 4 && ai.aggression > 1)
+            if (((CreatureRecordFile*)apFile)->GetFormVersion() < 4 && ai.aggression > 1)
                 ++ai.aggression;
-            if (((CreatureRecordFile*)apFile)->FUN_00403570() < 6)
+            if (((CreatureRecordFile*)apFile)->GetFormVersion() < 6)
             {
                 switch (ai.aggression)
                 {
@@ -1326,7 +1341,7 @@ bool TESCreature::LoadForm(TESFile* apFile)
                     break;
                 }
             }
-            if (((CreatureRecordFile*)apFile)->FUN_00403570() < 7)
+            if (((CreatureRecordFile*)apFile)->GetFormVersion() < 7)
                 ai.confidence = 4 - ai.confidence;
             TESAIForm::SetAIData((PackedRecordData*)&ai);
             break;
@@ -1340,8 +1355,8 @@ bool TESCreature::LoadForm(TESFile* apFile)
         case 0x4d414e53: {
             CreatureFactionEntry faction;
             ourMemset(&faction, 0, 8);
-            ((CreatureRecordFile*)apFile)->FUN_00472890(&faction, 8);
-            if (((CreatureRecordFile*)apFile)->FUN_00401680())
+            ((CreatureRecordFile*)apFile)->TESFile_GetChunkData(&faction, 8);
+            if (((CreatureRecordFile*)apFile)->IsEndianConversionRequired())
                 faction.QuestPerkEntryData_Endian();
             TESActorBaseData::SetFactionRank((TESFaction*)faction.faction, (char)faction.rank);
             break;
@@ -1365,10 +1380,10 @@ bool TESCreature::LoadForm(TESFile* apFile)
             break;
         }
         case 0x53424341:
-            ((CreatureRecordFile*)apFile)->FUN_00472890(&actorData, 24);
-            if (((CreatureRecordFile*)apFile)->FUN_00401680())
+            ((CreatureRecordFile*)apFile)->TESFile_GetChunkData(&actorData, 24);
+            if (((CreatureRecordFile*)apFile)->IsEndianConversionRequired())
                 actorData.ACTOR_BASE_DATA_Endian();
-            if (((CreatureRecordFile*)apFile)->FUN_00403570() < 8)
+            if (((CreatureRecordFile*)apFile)->GetFormVersion() < 8)
                 actorData.m_usField16 = 0;
             actorData.m_usField06 = 0;
             break;
@@ -1390,7 +1405,7 @@ bool TESCreature::LoadForm(TESFile* apFile)
             if (((CreatureRecordFile*)apFile)->GetField25C())
             {
                 char* model = (char*)_alloca(((CreatureRecordFile*)apFile)->GetField25C());
-                ((CreatureRecordFile*)apFile)->FUN_00472890(model, 0);
+                ((CreatureRecordFile*)apFile)->TESFile_GetChunkData(model, 0);
             }
             break;
         }
@@ -1398,7 +1413,7 @@ bool TESCreature::LoadForm(TESFile* apFile)
             if (((CreatureRecordFile*)apFile)->GetField25C())
             {
                 char* model2 = (char*)_alloca(((CreatureRecordFile*)apFile)->GetField25C());
-                ((CreatureRecordFile*)apFile)->FUN_00472890(model2, 0);
+                ((CreatureRecordFile*)apFile)->TESFile_GetChunkData(model2, 0);
             }
             break;
         }
@@ -1434,7 +1449,7 @@ bool TESCreature::LoadForm(TESFile* apFile)
                 cHandReach = (unsigned char)oldReach;
             }
             else
-                ((CreatureRecordFile*)apFile)->FUN_00472890(&cHandReach, 1);
+                ((CreatureRecordFile*)apFile)->TESFile_GetChunkData(&cHandReach, 1);
             break;
         }
         case 0x52435343: {
@@ -1477,26 +1492,26 @@ bool TESCreature::LoadForm(TESFile* apFile)
         case 0x4d414e4c: {
             unsigned int weapons = 0;
             ((CreatureRecordFile*)apFile)->ReadChunkInt(&weapons);
-            FUN_005f8bd0((BGSListForm*)weapons);
+            SetWeaponList((BGSListForm*)weapons);
             break;
         }
         }
         if (!valid4)
             break;
-        if (!consumed5 && !((CreatureRecordFile*)apFile)->FUN_004726f0())
+        if (!consumed5 && !((CreatureRecordFile*)apFile)->TESFile_NextChunk())
             break;
     }
     if (!TESActorBaseData::GetShortAtOffset12())
-        Warning_005b5e40(DAT_0104947c, GetName(), GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        Warning_005b5e40(str_MASTERFILESpeedMultiplierIsZeroOn, GetName(), GetFormID_0084e3a0_2());
     return true;
 }
 
-struct FUN_005f8d70_runtime : FUN_00843150_shell
+struct TESIdleManager_runtime : InterfaceManager_GetMagicPageNumber_Class
 {
-    void* FUN_00600700(void*);
+    void* GetRootFilenameList(void*);
 };
-extern FUN_005f8d70_runtime* DAT_011cb6a0;
-struct FUN_005f8d70_virtual
+extern TESIdleManager_runtime* g_pSvc_011cb6a0;
+struct TESCreature_virtual
 {
     virtual void v0();
     virtual void v1();
@@ -1505,54 +1520,54 @@ struct FUN_005f8d70_virtual
     virtual void v4();
     virtual void* v5(unsigned int);
 };
-struct FUN_005f8d70_record
+struct TESCreature_record
 {
-    int* FUN_006815c0();
+    int* GetItem_Class_006815c0();
 };
-struct FUN_005f8d70_actor : TESActorBaseData
+struct TESActorBaseData_actor : TESActorBaseData
 {
-    bool FUN_00461560();
+    bool TESActorBaseData_GetMatchesPCLevel();
 };
-struct FUN_005f8d70_settings
+struct TESCreature_settings
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern FUN_005f8d70_settings DAT_011cb58c;
-struct FUN_005f8d70_shell
+extern TESCreature_settings fCreatureCalcDamage;
+struct TESAttackDamageForm_View
 {
-    unsigned short FUN_0047ff30();
+    unsigned short GetAttackDamage();
     unsigned short TESCreature_GetAttackDamage();
 };
 // @fnv 0x005f8d70
-// src: COMMUNITY 0x005f8d70
+// src: XBOX_RETAIL_PDB 0x005f8d70
 // pdb: TESCreature::GetAttackDamage | TESCreature.obj | retail, upstream name already matches, high
 // pdb locals: iretval, plist, slevel
-unsigned short FUN_005f8d70_shell::TESCreature_GetAttackDamage()
+unsigned short TESAttackDamageForm_View::TESCreature_GetAttackDamage()
 {
     unsigned short result = 0;
-    if (DAT_011cb6a0->InterfaceManager_GetMagicPageNumber() && !g_dataHandler->FUN_004516b0() &&
+    if (g_pSvc_011cb6a0->InterfaceManager_GetMagicPageNumber() && !g_dataHandler->GetSaveLoad_004516b0() &&
         reinterpret_cast<signed char*>(this)[0x50] == -1)
     {
-        FUN_005f8d70_record* record = static_cast<FUN_005f8d70_record*>(DAT_011cb6a0->FUN_00600700(
-            reinterpret_cast<FUN_005f8d70_virtual*>(reinterpret_cast<char*>(this) - 0x30)->v5(1)));
-        if (record == 0 || *record->FUN_006815c0() == 0)
+        TESCreature_record* record = static_cast<TESCreature_record*>(g_pSvc_011cb6a0->GetRootFilenameList(
+            reinterpret_cast<TESCreature_virtual*>(reinterpret_cast<char*>(this) - 0x30)->v5(1)));
+        if (record == 0 || *record->GetItem_Class_006815c0() == 0)
             reinterpret_cast<signed char*>(this)[0x50] = 0;
         else
             reinterpret_cast<signed char*>(this)[0x50] = 1;
     }
     if (reinterpret_cast<signed char*>(this)[0x50] == 0)
         return 0;
-    if (reinterpret_cast<FUN_005f8d70_actor*>(reinterpret_cast<char*>(this) - 0xdc)->FUN_00461560())
+    if (reinterpret_cast<TESActorBaseData_actor*>(reinterpret_cast<char*>(this) - 0xdc)->TESActorBaseData_GetMatchesPCLevel())
     {
-        short level = reinterpret_cast<FUN_005f8d70_actor*>(reinterpret_cast<char*>(this) - 0xdc)->TESActorBaseData_GetLevel();
+        short level = reinterpret_cast<TESActorBaseData_actor*>(reinterpret_cast<char*>(this) - 0xdc)->TESActorBaseData_GetLevel();
         if (level < 1)
             level = 1;
-        result = FUN_0047ff30();
-        result += static_cast<int>(static_cast<double>(level) * *DAT_011cb58c.Setting_Float_00403e20());
+        result = GetAttackDamage();
+        result += static_cast<int>(static_cast<double>(level) * *fCreatureCalcDamage.Float_00403e20());
     }
     else
     {
-        result = FUN_0047ff30();
+        result = GetAttackDamage();
     }
     return result;
 }
@@ -1561,13 +1576,13 @@ class TESBoundObject;
 struct ExtraDataList;
 struct ExtraDataNode
 {
-    ExtraDataList*& FUN_006815c0();
+    ExtraDataList*& GetItem_Class_006815c0();
 };
 struct InventoryEntryData
 {
-    TESBoundObject* FUN_0044ddc0();
+    TESBoundObject* GetFlags_0044ddc0_2();
     ExtraDataNode* Modelloader_GetReferencedThis();
-    int FUN_00726070();
+    int BSstrcat_00726070();
     ~InventoryEntryData();
 };
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
@@ -1578,6 +1593,7 @@ struct CreatureWeaponEligibility
 };
 
 // @fnv 0x005f9e00
+// src: XBOX_RETAIL_PDB 0x005f9e00
 // pdb: TESCreature::InitDefaultWorn | TESCreature.obj | retail, call graph, high
 // pdb params: apRef, abArmor, abWeapon, abAllowChanges
 // pdb locals: brestoreAllowChanges, inv, pweapon, pammo, pactor, fval, pextra
@@ -1587,7 +1603,7 @@ void TESCreature::UpdateModel3D(TESObjectREFR* reference, bool unused, bool equi
     if (!allowChanges)
         savedVal = g_BGSSaveLoadGame->SetThreadAllowChanges(false);
     if (reference->IsActor())
-        reference->FUN_00571b50();
+        reference->TESObjectREFR_RemoveWeapon();
     InventoryChanges* entry = InventoryChanges::GetOrAddInventoryChanges(reference);
     entry->RemoveWornItems(true, reference);
     Actor* actor = dynamic_cast<Actor*>(reference);
@@ -1603,15 +1619,15 @@ void TESCreature::UpdateModel3D(TESObjectREFR* reference, bool unused, bool equi
     float value = 0.0f;
     if (equip && entry)
         weapon = entry->SelectBestWeapon(this, &value, 6, true);
-    if (weapon && ((CreatureWeaponEligibility*)this)->CanEquipWeapon(weapon->FUN_0044ddc0()) && !reference->TESObjectREFR_WearingObject(weapon->FUN_0044ddc0()))
+    if (weapon && ((CreatureWeaponEligibility*)this)->CanEquipWeapon(weapon->GetFlags_0044ddc0_2()) && !reference->TESObjectREFR_WearingObject(weapon->GetFlags_0044ddc0_2()))
     {
-        reference->EquipItem(weapon->FUN_0044ddc0(), 1, 0, false);
-        if (aWeapon && !reference->TESObjectREFR_WearingObject(aWeapon->FUN_0044ddc0()))
+        reference->EquipItem(weapon->GetFlags_0044ddc0_2(), 1, 0, false);
+        if (aWeapon && !reference->TESObjectREFR_WearingObject(aWeapon->GetFlags_0044ddc0_2()))
         {
             ExtraDataList* extra = 0;
             if (aWeapon->Modelloader_GetReferencedThis())
-                extra = aWeapon->Modelloader_GetReferencedThis()->FUN_006815c0();
-            reference->EquipItem(aWeapon->FUN_0044ddc0(), aWeapon->FUN_00726070(), extra, false);
+                extra = aWeapon->Modelloader_GetReferencedThis()->GetItem_Class_006815c0();
+            reference->EquipItem(aWeapon->GetFlags_0044ddc0_2(), aWeapon->BSstrcat_00726070(), extra, false);
         }
     }
     delete weapon;
@@ -1640,7 +1656,7 @@ struct Effect
     bool EffectSetting_IsFlagSetAny(unsigned int);
 };
 
-namespace fnv_008b4d10 {
+namespace fnv_ApplyEffectToBodyParts {
 struct Part
 {
     bool IsFlag40Set();
@@ -1751,28 +1767,28 @@ struct BaseView
 };
 struct Node
 {
-    bool GetAppCulled_00456610();
+    bool NiAVObject_GetAppCulled();
 };
 struct Weapon
 {
-    unsigned int FUN_00401170();
+    unsigned int GetFormType_00401170();
 };
-extern Weapon* DAT_011ca278;
-struct GlobalObject_0045cf30
+extern Weapon* g_uiConditionFunctionState_011ca278;
+struct ConstructBoolSetting_GlobalObject
 {
     bool* Bool();
 };
-extern GlobalObject_0045cf30 g_011df7f8, g_011df858;
+extern ConstructBoolSetting_GlobalObject bDisableAllGore, bDismemberOneLimb;
 struct Queue
 {
     void TaskQueueInterface_QueueDismemberLimb(void*, int, int, bool, bool);
 };
-Queue* FUN_004537b0();
+Queue* GetInstance_004537b0();
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 void RollChanceOutcome(ActorValueOwner*, Weapon*, int, int, int, bool, bool*, bool*);
-}  // namespace fnv_008b4d10
+}  // namespace fnv_ApplyEffectToBodyParts
 
-// Checks the actor's creature/special state, then applies the effect to matching body parts, calling FUN_00572fc0 and FUN_008b52a0 or queueing via FUN_0087b440.
+// Checks the actor's creature/special state, then applies the effect to matching body parts, calling SetDismembered and DismemberLimb or queueing via QueueDismemberLimb.
 // @fnv 0x008b4d10
 // pdb: Actor::Dismember | Actor.obj | debug, call graph (shared callers), low
 // pdb params: apData, aeDismemberLocation, aeLimb, apDeathObject, aeDeath, aiDismemberBonus, aiExplodeBonus, abTorsoExplodes
@@ -1780,9 +1796,9 @@ void RollChanceOutcome(ActorValueOwner*, Weapon*, int, int, int, bool, bool*, bo
 void Actor::ApplyEffectToBodyParts(Effect* effect, int type, int part, void* source, void* target, int intA, int intB,
                                    bool flag)
 {
-    using namespace fnv_008b4d10;
+    using namespace fnv_ApplyEffectToBodyParts;
     TESCreature* eb = dynamic_cast<TESCreature*>(GetActorBase());
-    if (((eb && eb->IsHumanoidCreature()) || IsCharacter()) && *g_011df7f8.Bool())
+    if (((eb && eb->IsHumanoidCreature()) || IsCharacter()) && *bDisableAllGore.Bool())
         return;
     switch (type)
     {
@@ -1803,7 +1819,7 @@ void Actor::ApplyEffectToBodyParts(Effect* effect, int type, int part, void* sou
     if (GetEssential() || GetIsChildSize(false))
         return;
     Part* q;
-    fnv_008b4d10::Weapon* b;
+    fnv_ApplyEffectToBodyParts::Weapon* b;
     int ba;
     Node* k;
     BGSBodyPartData* l;
@@ -1837,24 +1853,24 @@ void Actor::ApplyEffectToBodyParts(Effect* effect, int type, int part, void* sou
     if (!p && !a)
     {
         b = s ? 0
-              : (source && reinterpret_cast<fnv_008b4d10::Weapon*>(source)->FUN_00401170() == 40
-                     ? reinterpret_cast<fnv_008b4d10::Weapon*>(source)
-                     : (effect && effect->weapon ? reinterpret_cast<fnv_008b4d10::Weapon*>(effect->weapon)
-                                                 : (effect && effect->type == 45 ? DAT_011ca278 : 0)));
+              : (source && reinterpret_cast<fnv_ApplyEffectToBodyParts::Weapon*>(source)->GetFormType_00401170() == 40
+                     ? reinterpret_cast<fnv_ApplyEffectToBodyParts::Weapon*>(source)
+                     : (effect && effect->weapon ? reinterpret_cast<fnv_ApplyEffectToBodyParts::Weapon*>(effect->weapon)
+                                                 : (effect && effect->type == 45 ? g_uiConditionFunctionState_011ca278 : 0)));
         RollChanceOutcome(this, b, h, intA, intB, cf, &p, &a);
     }
     if (!p && !a)
         return;
     for (ba = 0; ba < 15; ba++)
     {
-        if (*g_011df858.Bool() && ba != -1)
+        if (*bDismemberOneLimb.Bool() && ba != -1)
             ba = part;
         l = reinterpret_cast<BaseView*>(GetActorBase())->GetBody();
         c = l ? reinterpret_cast<Part*>(l->GetValueByIndex(ba)) : 0;
         if (!c || c->GetByte63() != type)
             continue;
         k = reinterpret_cast<Node*>(pCurrentProcess->GetNodeByType(static_cast<LIMB_TYPE>(ba)));
-        if (!k || k->GetAppCulled_00456610())
+        if (!k || k->NiAVObject_GetAppCulled())
             continue;
         if (a && !c->BGSBodyPart_IsExplodablePart())
             a = false;
@@ -1864,22 +1880,22 @@ void Actor::ApplyEffectToBodyParts(Effect* effect, int type, int part, void* sou
         if (!AILinearTaskThreadManager_ShouldQueue3DTask())
             Actor_DismemberLimb(type, ba, a, !flag, true, false);
         else
-            FUN_004537b0()->TaskQueueInterface_QueueDismemberLimb(this, type, ba, a, !flag);
-        if (*g_011df858.Bool() && ba != -1)
+            GetInstance_004537b0()->TaskQueueInterface_QueueDismemberLimb(this, type, ba, a, !flag);
+        if (*bDismemberOneLimb.Bool() && ba != -1)
             break;
     }
 }
 
-extern "C" char DAT_01183a00;
-extern "C" char DAT_01183028;
-extern "C" void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
+extern "C" char RTTI_TESCreature;
+extern "C" char FNV_RTTI_TESForm;
+extern "C" void* __cdecl FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
 extern "C" void* __cdecl memcpy(void*, const void*, size_t);
-struct S47bdd0
+struct BGSTouchSpellForm_View
 {
-    void FUN_0047bdd0(void*);
+    void CopyComponent(void*);
 };
 
-struct S4870f0
+struct TESFullName_View
 {
     void CopyFullNameFrom(void*);
 };
@@ -1909,16 +1925,17 @@ struct Spells
     virtual void v21();
     virtual int v22();
     virtual void v23(int);
-    int* FUN_00717e50();
+    int* GetPosition_00717e50();
 };
 // @fnv 0x005f9820
+// src: XBOX_RETAIL_PDB 0x005f9820
 // pdb: TESCreature::Copy | TESCreature.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: creature, psounds
 void TESCreature::CopyFrom(const TESForm* apCopy)
 {
     CreatureSounds* ptr;
-    TESCreature* src2 = (TESCreature*)FUN_00ec43fb((void*)apCopy, 0, &DAT_01183028, &DAT_01183a00, 0);
+    TESCreature* src2 = (TESCreature*)FNV_DynamicCast_00ec43fb((void*)apCopy, 0, &FNV_RTTI_TESForm, &RTTI_TESCreature, 0);
     if (!src2)
         return;
     if (GetCreatureSounds())
@@ -1930,21 +1947,21 @@ void TESCreature::CopyFrom(const TESForm* apCopy)
     m_pCreatureSounds = 0;
     ((TESAIForm*)((char*)this + 0x90))->BaseFormRecord((BaseFormComponent*)apCopy);
     ((TESSpellList*)((char*)this + 0x7c))->BaseFormRecord((BaseFormComponent*)apCopy);
-    ((S47bdd0*)((char*)this + 0x70))->FUN_0047bdd0((void*)apCopy);
+    ((BGSTouchSpellForm_View*)((char*)this + 0x70))->CopyComponent((void*)apCopy);
     ((TESActorBaseData*)((char*)this + 0x30))->BaseFormRecord((BaseFormComponent*)apCopy);
     ((TESHealthForm*)((char*)this + 0xb0))->BaseFormRecord((BaseFormComponent*)apCopy);
     ((TESAttributes*)((char*)this + 0xb8))->BaseFormRecord((BaseFormComponent*)apCopy);
-    ((S4870f0*)((char*)this + 0xd0))->CopyFullNameFrom((void*)apCopy);
+    ((TESFullName_View*)((char*)this + 0xd0))->CopyFullNameFrom((void*)apCopy);
     ((TESModel*)((char*)this + 0xdc))->BaseFormRecord((BaseFormComponent*)apCopy);
     TESModelList::BaseFormRecord((BaseFormComponent*)apCopy);
     ((TESScriptableForm*)((char*)this + 0xf4))->BaseFormRecord((BaseFormComponent*)apCopy);
     ((TESContainer*)((char*)this + 0x64))->BaseFormRecord((BaseFormComponent*)apCopy);
     ((TESAnimation*)((char*)this + 0xc4))->BaseFormRecord((BaseFormComponent*)apCopy);
-    ((BGSDestructibleObjectForm*)((char*)this + 0x104))->FUN_004786e0((BaseFormComponent*)apCopy);
+    ((BGSDestructibleObjectForm*)((char*)this + 0x104))->BGSDestructibleObjectForm_CopyComponent((BaseFormComponent*)apCopy);
     memcpy((char*)this + 0x12c, src2->GetOffset12C(), 4);
-    *(int*)((char*)this + 0x34) = *((Spells*)((char*)src2 + 0x30))->FUN_00717e50();
+    *(int*)((char*)this + 0x34) = *((Spells*)((char*)src2 + 0x30))->GetPosition_00717e50();
     SetCreatureType(src2->ShadowSceneNode_GetDisableLightUpdate());
-    FUN_00507780(src2->TESObjectWEAP_GetShotsPerSecond());
+    SetBoltsRadiusStrength_Class(src2->TESObjectWEAP_GetShotsPerSecond());
     SetBoltGrowWidth(src2->TESEffectShader_GetAddOnScaleStart());
     SetBoltSmallWidth(src2->GetFootWeight());
     ((Spells*)((char*)this + 0x30))->v23(((Spells*)((char*)src2 + 0x30))->v22());
@@ -1957,9 +1974,9 @@ void TESCreature::CopyFrom(const TESForm* apCopy)
     {
         SetSoundCreature(src2->GetSoundCreature());
     }
-    *(unsigned int*)((char*)this + 0x154) = src2->FUN_009c0070();
+    *(unsigned int*)((char*)this + 0x154) = src2->GetFilePosition();
     SetImpactDataSet(src2->GetImpactDataSet());
-    FUN_005f8bd0(src2->GetField158());
+    SetWeaponList(src2->GetField158());
     SetCombatStyle(((const TESCreature*)src2)->GetCombatStyle());
     SetBodyPartData(((const TESCreature*)src2)->GetBodyPartData());
 }
@@ -1977,9 +1994,9 @@ struct CreatureProcessUpdater
 void CreatureProcessUpdater::TESCreature_InitWorn(TESObjectREFR* apRef)
 {
     MobileObject* mobile = dynamic_cast<MobileObject*>(apRef);
-    if (mobile && mobile->FUN_008d8520())
+    if (mobile && mobile->BSShaderNoLightingProperty_GetBaseTexture())
     {
-        MiddleHighProcess* process = dynamic_cast<MiddleHighProcess*>(mobile->FUN_008d8520());
+        MiddleHighProcess* process = dynamic_cast<MiddleHighProcess*>(mobile->BSShaderNoLightingProperty_GetBaseTexture());
         if (process)
         {
             process->ApplyProcessLevelChange(mobile);

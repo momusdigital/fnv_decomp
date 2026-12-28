@@ -19,12 +19,12 @@ extern PlayerCharacter* g_thePlayer;
 struct BSSimpleListTESRaceSize
 {
     int GetSize();
-    PlayerCharacter** _ref_006815c0();
+    PlayerCharacter** GetItem_ref_006815c0();
 };
 
-// Returns true if the list at offset 0x98 has one entry that is the player and FUN_00953c50 fails; otherwise false.
+// Returns true if the list at offset 0x98 has one entry that is the player and PlayerCharacter_IsPlayerCharacterInCombat fails; otherwise false.
 // @fnv 0x009f1990
-// src: COMMUNITY 0x009f1990
+// src: XBOX_RETAIL_PDB 0x009f1990
 // pdb: FleePackage::ShouldShutDown | FleePackage.obj | retail, upstream name already matches, high
 // pdb locals: pref, bsearch
 bool FleePackage::ShouldShutDown()
@@ -33,7 +33,7 @@ bool FleePackage::ShouldShutDown()
     {
         bool flag = false;
         {
-            PlayerCharacter* item = *((BSSimpleListTESRaceSize*)((char*)&pAvoidRefList))->_ref_006815c0();
+            PlayerCharacter* item = *((BSSimpleListTESRaceSize*)((char*)&pAvoidRefList))->GetItem_ref_006815c0();
             if (item == g_thePlayer)
             {
                 if (!g_thePlayer->PlayerCharacter_IsPlayerCharacterInCombat(&flag))
@@ -46,7 +46,7 @@ bool FleePackage::ShouldShutDown()
 
 // Adds apRef to AvoidedRefList if it is not already present.
 // @fnv 0x009f1310
-// src: XBOX_PDB 0x009f1310
+// src: XBOX_RETAIL_PDB 0x009f1310
 // pdb: FleePackage::AddAvoidedRef | FleePackage.obj | retail, upstream name already matches, high
 // pdb params: apRef
 void FleePackage::AddAvoidedRef(TESObjectREFR* apRef)
@@ -77,7 +77,7 @@ struct TESObjectREFR_Flags
     void SetFlags(unsigned int);
 };
 
-struct FUN_009f9250 : public TESPackage
+struct ConstructTrespassPackage_Class : public TESPackage
 {
     float m_fPackageValue;
     int iUnk84;
@@ -86,14 +86,15 @@ struct FUN_009f9250 : public TESPackage
     int iUnk90;
     int iUnk94;
     int iUnk98;
-    FUN_009f9250(TESObjectREFR* apRef, int a2, int a3, int a4);
-    virtual ~FUN_009f9250();
+    ConstructTrespassPackage_Class(TESObjectREFR* apRef, int a2, int a3, int a4);
+    virtual ~ConstructTrespassPackage_Class();
 };
 
 // Initializes the package fields, sets reach/complete flags and procedure type, and configures the target from apRef.
 // @fnv 0x009f9250
+// src: GUESS 0x009f9250 (confidence: medium)
 // pdb: TrespassPackage::TrespassPackage | TrespassPackage.obj | retail, object-file run extension, low
-FUN_009f9250::FUN_009f9250(TESObjectREFR* apRef, int aiUnk88, int aiUnk8c, int aiUnk94)
+ConstructTrespassPackage_Class::ConstructTrespassPackage_Class(TESObjectREFR* apRef, int aiUnk88, int aiUnk8c, int aiUnk94)
 {
     m_fPackageValue = 0.0f;
     iUnk84 = 0;
@@ -127,8 +128,8 @@ struct PTHelper
 };
 struct BSSimpleList_TESObjectREFR_Helper
 {
-    bool FUN_008256d0();
-    TESObjectREFR** _ref_006815c0();
+    bool IsEmpty_Class_008256d0();
+    TESObjectREFR** GetItem_ref_006815c0();
     void Remove(TESObjectREFR*&);
 };
 
@@ -145,12 +146,12 @@ void FleePackage::RemoveAvoidedRef(TESObjectREFR* apRef)
         pref = ((PTHelper*)((Script*)this)->GetData())->GetReferenceTarget();
     if (pref && pref == apRef)
     {
-        if (!((BSSimpleList_TESObjectREFR_Helper*)((char*)&pAvoidRefList))->FUN_008256d0())
+        if (!((BSSimpleList_TESObjectREFR_Helper*)((char*)&pAvoidRefList))->IsEmpty_Class_008256d0())
         {
             ((PTHelper*)((Script*)this)->GetData())
-                ->SetTargetObjectReference(*(((BSSimpleList_TESObjectREFR_Helper*)((char*)&pAvoidRefList))->_ref_006815c0()));
+                ->SetTargetObjectReference(*(((BSSimpleList_TESObjectREFR_Helper*)((char*)&pAvoidRefList))->GetItem_ref_006815c0()));
             ((LocationDescriptor*)((Script*)this)->GetText())
-                ->PackageLocation_SetLocReference(*(((BSSimpleList_TESObjectREFR_Helper*)((char*)&pAvoidRefList))->_ref_006815c0()));
+                ->PackageLocation_SetLocReference(*(((BSSimpleList_TESObjectREFR_Helper*)((char*)&pAvoidRefList))->GetItem_ref_006815c0()));
         }
         else
         {
@@ -162,9 +163,9 @@ void FleePackage::RemoveAvoidedRef(TESObjectREFR* apRef)
         pRefFleeTo = 0;
 }
 
-extern const float runtimeFloatSettingDefault132;
-extern int DAT_011f2f10;
-extern TESObjectREFR* DAT_011f2f1c;
+extern const float kFloat_4000_0104fabc;
+extern int g_pFleeTeleportDoor;
+extern TESObjectREFR* g_pFleeThreatRef;
 
 extern bool __cdecl CanActorReachReference(TESObjectREFR*, long);
 
@@ -175,7 +176,7 @@ struct TESObjectREFR_GetRefPersists
 
 extern TESDataHandler* g_dataHandler;
 
-struct FUN_009f1140_VirtualTarget
+struct FleePackage_VirtualTarget
 {
     virtual int M000()
     {
@@ -684,7 +685,7 @@ struct FUN_009f1140_VirtualTarget
 };
 
 // @fnv 0x009f1140
-// src: XBOX_PDB 0x009f1140
+// src: XBOX_RETAIL_PDB 0x009f1140
 // pdb: FleePackage::FindTeleportDoor | FleePackage.obj | retail, upstream name already matches, high
 // pdb params: apActor, apThreat
 bool FleePackage::FindTeleportDoor(TESObjectREFR* apActor, TESObjectREFR* apThreat)
@@ -695,20 +696,20 @@ bool FleePackage::FindTeleportDoor(TESObjectREFR* apActor, TESObjectREFR* apThre
     if (!apThreat)
         return false;
 
-    DAT_011f2f1c = apThreat;
+    g_pFleeThreatRef = apThreat;
 
     if (reinterpret_cast<TESObjectREFR_GetRefPersists*>(apActor)->GetReferencePersistence())
     {
         g_dataHandler->GetReferencesInArea(
             reinterpret_cast<TESObjectCELL*>(reinterpret_cast<BSOcclusionPlane*>(apActor)->GetCullResult()),
-            *reinterpret_cast<FUN_009f1140_VirtualTarget*>(apActor)->Target(), runtimeFloatSettingDefault132,
-            *reinterpret_cast<FUN_009f1140_VirtualTarget*>(apActor)->Target(), runtimeFloatSettingDefault132,
+            *reinterpret_cast<FleePackage_VirtualTarget*>(apActor)->Target(), kFloat_4000_0104fabc,
+            *reinterpret_cast<FleePackage_VirtualTarget*>(apActor)->Target(), kFloat_4000_0104fabc,
             CanActorReachReference, reinterpret_cast<long>(apActor));
     }
 
-    pTeleportDoor = reinterpret_cast<TESObjectREFR*>(DAT_011f2f10);
-    DAT_011f2f1c = 0;
-    DAT_011f2f10 = 0;
+    pTeleportDoor = reinterpret_cast<TESObjectREFR*>(g_pFleeTeleportDoor);
+    g_pFleeThreatRef = 0;
+    g_pFleeTeleportDoor = 0;
 
     return pTeleportDoor != 0;
 }
@@ -720,15 +721,15 @@ struct Saver
 
 
 struct SaveManager;
-extern SaveManager* DAT_011de45c;
+extern SaveManager* g_TESSaveLoadGame_011de45c_2;
 
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
+extern ConstructBoolSetting_GlobalObject bDebugSaveBuffer;
 
-TESForm* _ref_004839c0(unsigned int formID);
+TESForm* GetFormByNumericID_004839c0(unsigned int formID);
 
 // Exe 0x009f19f0: unit-local FleepackageInterfaceView view used by this matched implementation.
 struct FleepackageInterfaceView
@@ -736,7 +737,7 @@ struct FleepackageInterfaceView
     static void __cdecl PrintDebugMessage(const char* format, ...);
 };
 
-extern const char str_01093344[];
+extern const char str_DFallout3PlatformsCommonCodeFallout[];
 extern const char $SG7035[];
 extern const char $SG7038[];
 
@@ -748,6 +749,7 @@ struct HitSound
 };
 
 // @fnv 0x009f19f0
+// src: XBOX_RETAIL_PDB 0x009f19f0
 // pdb: FleePackage::GetSaveSize | FleePackage.obj | retail, upstream name already matches, high
 // pdb locals: isize, itempStartSize, pheader, pform
 unsigned short FleePackage::GetSaveSize()
@@ -758,7 +760,7 @@ unsigned short FleePackage::GetSaveSize()
     usSize += reinterpret_cast<Saver*>(this)->TESPackage_GetSaveSize();
     usOldSize = usSize;
 
-    if (reinterpret_cast<TESSaveLoadGame*>(DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    if (reinterpret_cast<TESSaveLoadGame*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_UseSaveGameBlocks())
     {
         usSize += 4;
         usSize += 2;
@@ -775,42 +777,43 @@ unsigned short FleePackage::GetSaveSize()
     usSize += 1;
     usSize += 1;
 
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
         HitSound* m_pContactSound =
-            reinterpret_cast<HitSound*>(reinterpret_cast<TESSaveLoadGame*>(DAT_011de45c)->GetHitSound());
+            reinterpret_cast<HitSound*>(reinterpret_cast<TESSaveLoadGame*>(g_TESSaveLoadGame_011de45c_2)->GetHitSound());
 
         if (m_pContactSound)
         {
-            TESForm* pForm = _ref_004839c0(m_pContactSound->formID);
+            TESForm* pForm = GetFormByNumericID_004839c0(m_pContactSound->formID);
 
             FleepackageInterfaceView::PrintDebugMessage(
                 $SG7035, usSize - usOldSize, m_pContactSound->formID, pForm->GetName(),
                 *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(m_pContactSound) + 5), 0x237,
-                str_01093344);
+                str_DFallout3PlatformsCommonCodeFallout);
         }
         else
         {
-            FleepackageInterfaceView::PrintDebugMessage($SG7038, usSize - usOldSize, 0x237, str_01093344);
+            FleepackageInterfaceView::PrintDebugMessage($SG7038, usSize - usOldSize, 0x237, str_DFallout3PlatformsCommonCodeFallout);
         }
     }
 
     return usSize;
 }
 
-struct FUN_006797c0_shell
+struct SaveGame_Class
 {
     void TESPackage_SaveGame(void*);
 };
 
 struct FleeSaveReferenceList
 {
-    TESObjectREFR** _ref_006815c0();
-    FleeSaveReferenceList* _ref_00726070();
+    TESObjectREFR** GetItem_ref_006815c0();
+    FleeSaveReferenceList* BSstrcat_00726070_2();
 };
 
 // Serializes the object's extra fields and its reference list into the save buffer, then writes the reference count and a form value.
 // @fnv 0x009f2380
+// src: XBOX_RETAIL_PDB 0x009f2380
 // pdb: FleePackage::SaveGame | FleePackage.obj | retail, vtable slot, high
 // pdb locals: icount, plist, iteleportDoorID, iactorRunToID, itempStartPosition, iblockSize, pcount, pblockSize, iblockHeader, pref, irefID, icurrentBufferPosition, pheader, pform, istartBufferPosition
 void FleePackage::SaveExtraData(BGSSaveFormBuffer* apSaveGameBuffer)
@@ -820,7 +823,7 @@ void FleePackage::SaveExtraData(BGSSaveFormBuffer* apSaveGameBuffer)
     unsigned int isaveGameCount;
     TESObjectREFR* pCurrentElementNext;
 
-    reinterpret_cast<FUN_006797c0_shell*>(this)->TESPackage_SaveGame(apSaveGameBuffer);
+    reinterpret_cast<SaveGame_Class*>(this)->TESPackage_SaveGame(apSaveGameBuffer);
 
     apSaveGameBuffer->SaveData((void*)((char*)&bEvaluatePoint), 1, 0);
     apSaveGameBuffer->SaveData((void*)((char*)&bCombatMode), 1, 0);
@@ -839,16 +842,16 @@ void FleePackage::SaveExtraData(BGSSaveFormBuffer* apSaveGameBuffer)
 
     while (isaveGameBufferPos != 0)
     {
-        pCurrentElementNext = *isaveGameBufferPos->_ref_006815c0();
+        pCurrentElementNext = *isaveGameBufferPos->GetItem_ref_006815c0();
         if (pCurrentElementNext != 0)
         {
             apSaveGameBuffer->SerializeFormData(pCurrentElementNext, 0);
             ++isaveGameCount;
         }
-        isaveGameBufferPos = isaveGameBufferPos->_ref_00726070();
+        isaveGameBufferPos = isaveGameBufferPos->BSstrcat_00726070_2();
     }
 
-    apSaveGameBuffer->SaveVariableSizedValue_00865ff0(isaveGameCount, pForm);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(isaveGameCount, pForm);
 }
 
 struct G2
@@ -858,7 +861,7 @@ struct G2
 
 // Calls LoadGame, reads several fields from the buffer, then reads a count and loads that many TESObjectREFR forms into the list at offset 0x98.
 // @fnv 0x009f24d0
-// src: XBOX_PDB 0x009f24d0
+// src: XBOX_RETAIL_PDB 0x009f24d0
 // pdb: FleePackage::LoadGame | FleePackage.obj | retail, vtable slot, high
 // pdb locals: icount, iteleportDoorID, iactorRunToID, istartBufferPosition, iblockSize, i, iblockHeader, pheader, pform, iactorID, pactor, icurrentBufferPosition
 void FleePackage::LoadGame_009f24d0(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -889,13 +892,13 @@ void FleePackage::LoadGame_009f24d0(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // FindNearestRef: flee-package helper: scan avoided-ref list, pick nearest candidate.
-struct FUN_009f1210_ref;
-struct FUN_009f1210_node
+struct TESObjectREFR_ref;
+struct FindNearestRef_node
 {
-    FUN_009f1210_ref** _ref_006815c0();
-    FUN_009f1210_node* FUN_00726070();
+    TESObjectREFR_ref** GetItem_ref_006815c0();
+    FindNearestRef_node* BSstrcat_00726070();
 };
-struct FUN_009f1210_ref
+struct TESObjectREFR_ref
 {
     virtual void M000();
     virtual void M001();
@@ -1037,11 +1040,11 @@ struct FUN_009f1210_ref
     virtual void M137();
     virtual void M138();
     virtual bool M139(int a);
-    bool TESObjectREFR_GetRefPersists_005653d0();
-    float TESObjectREFR_GetDistanceFromReference(FUN_009f1210_ref* apRef, int abDisabled, int bSameSpace);
-    bool FUN_00440da0();
+    bool GetRefPersists_005653d0();
+    float TESObjectREFR_GetDistanceFromReference(TESObjectREFR_ref* apRef, int abDisabled, int bSameSpace);
+    bool GetDisabled_00440da0_2();
 };
-extern const float DAT_01016970;
+extern const float g_fPrjMaxDistance_01016970;
 
 // @fnv 0x009f1210
 // pdb: FleePackage::FleePackage | FleePackage.obj | retail, object-file run extension, low
@@ -1050,24 +1053,24 @@ extern const float DAT_01016970;
 // pdb locals: pnew, ploc
 TESObjectREFR* FleePackage::FindNearestRef(TESObjectREFR* apRef)
 {
-    if (bEvaluatePoint == 0 || !reinterpret_cast<FUN_009f1210_ref*>(apRef)->TESObjectREFR_GetRefPersists_005653d0())
+    if (bEvaluatePoint == 0 || !reinterpret_cast<TESObjectREFR_ref*>(apRef)->GetRefPersists_005653d0())
     {
         return 0;
     }
-    FUN_009f1210_node* nodeB = reinterpret_cast<FUN_009f1210_node*>(&pAvoidRefList);
-    float best = DAT_01016970;
-    FUN_009f1210_ref* result2 = 0;
+    FindNearestRef_node* nodeB = reinterpret_cast<FindNearestRef_node*>(&pAvoidRefList);
+    float best = g_fPrjMaxDistance_01016970;
+    TESObjectREFR_ref* result2 = 0;
     float d2;
-    FUN_009f1210_ref* cand;
-    while (nodeB != 0 && *nodeB->_ref_006815c0() != 0)
+    TESObjectREFR_ref* cand;
+    while (nodeB != 0 && *nodeB->GetItem_ref_006815c0() != 0)
     {
-        cand = *nodeB->_ref_006815c0();
-        nodeB = nodeB->FUN_00726070();
-        d2 = cand->TESObjectREFR_GetDistanceFromReference(reinterpret_cast<FUN_009f1210_ref*>(apRef), 0, 0);
-        if (cand->FUN_00440da0() || cand->M139(0))
+        cand = *nodeB->GetItem_ref_006815c0();
+        nodeB = nodeB->BSstrcat_00726070();
+        d2 = cand->TESObjectREFR_GetDistanceFromReference(reinterpret_cast<TESObjectREFR_ref*>(apRef), 0, 0);
+        if (cand->GetDisabled_00440da0_2() || cand->M139(0))
         {
             RemoveAvoidedRef(reinterpret_cast<TESObjectREFR*>(cand));
-            nodeB = reinterpret_cast<FUN_009f1210_node*>(&pAvoidRefList);
+            nodeB = reinterpret_cast<FindNearestRef_node*>(&pAvoidRefList);
         }
         else if (best > d2)
         {
@@ -1220,23 +1223,23 @@ struct AvoidedReference
     virtual void slot137();
     virtual void slot138();
     virtual bool IsDead(int);
-    bool FUN_00440d80();
+    bool IsDeleted_00440d80_2();
     bool Actor_IsInCombat();
 };
-extern AvoidedReference* DAT_011dea3c;
+extern AvoidedReference* g_thePlayer_011dea3c_2;
 struct AvoidedList
 {
     AvoidedReference* value;
     AvoidedList* next;
-    AvoidedReference*& FUN_006815c0();
-    void FUN_0063f7b0();
-    AvoidedList* FUN_00726070();
+    AvoidedReference*& GetItem_Class_006815c0();
+    void RemoveHead();
+    AvoidedList* BSstrcat_00726070();
 };
 struct AvoidanceSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern AvoidanceSetting DAT_011cd348;
+extern AvoidanceSetting fFleeIsSafeTimer;
 double CombatTimer_GetTimer();
 struct AvoidanceContext
 {
@@ -1255,24 +1258,24 @@ struct AvoidanceContext
 void FleePackage::RemoveInvalidAvoidedReferences(AvoidanceContext* context)
 {
     AvoidedList* current = reinterpret_cast<AvoidedList*>(&pAvoidRefList);
-    float limit2 = *DAT_011cd348.Setting_Float_00403e20();
-    while (current && current->FUN_006815c0())
+    float limit2 = *fFleeIsSafeTimer.Float_00403e20();
+    while (current && current->GetItem_Class_006815c0())
     {
-        AvoidedReference* reference6 = current->FUN_006815c0();
+        AvoidedReference* reference6 = current->GetItem_Class_006815c0();
         AvoidedReference* actor = reference6->IsActor() ? reference6 : 0;
-        bool remove4 = reference6->IsDead(0) || reference6->FUN_00440d80();
+        bool remove4 = reference6->IsDead(0) || reference6->IsDeleted_00440d80_2();
         if (!remove4 && actor && bCombatMode)
         {
-            remove4 = (!actor->Actor_IsInCombat() && actor != DAT_011dea3c) ||
+            remove4 = (!actor->Actor_IsInCombat() && actor != g_thePlayer_011dea3c_2) ||
                       (context && CombatTimer_GetTimer() - context->GetLastTime(actor, 0) > limit2);
         }
         if (remove4)
         {
-            current->FUN_0063f7b0();
+            current->RemoveHead();
             current = reinterpret_cast<AvoidedList*>(&pAvoidRefList);
             continue;
         }
-        current = current->FUN_00726070();
+        current = current->BSstrcat_00726070();
     }
 }
 
@@ -1280,13 +1283,14 @@ void FleePackage::RemoveInvalidAvoidedReferences(AvoidanceContext* context)
 
 // Destructor that removes all avoided references.
 // @fnv 0x009f10c0
+// src: XBOX_DEBUG_PDB 0x009f10c0
 // pdb: FleePackage::~FleePackage | FleePackage.obj | debug, upstream name already matches, high
 FleePackage::~FleePackage()
 {
     pAvoidRefList.RemoveAll();
 }
 
-struct FUN_00672930_flags
+struct TESPackage_flags
 {
     int GetFlags();
 };
@@ -1421,11 +1425,11 @@ struct AvoidedRefTarget
     virtual NiPoint3* GetPos();
 };
 
-extern const float runtimeFloatSettingDefault38;
-extern const float runtimeFloatSettingDefault1232;
-extern const float runtimeFloatSettingDefault1018;
+extern const float kFloat_256_01032adc;
+extern const float kFloat_512_010231a0_2_16;
+extern const float kFloat_100_01016410_2_15;
 
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl PrjMax_00404010(float, float);
 
 // @fnv 0x009f1440
 // pdb: FleePackage::UpdateAvoidedRefList | FleePackage.obj | retail, object-file run extension, low
@@ -1436,22 +1440,22 @@ PathingAvoidNodeArray* FleePackage::BuildAvoidNodeArray()
 {
     PathingAvoidNodeArray* pNodes_ = new PathingAvoidNodeArray;
     float fRadius3 = ((TESPackage*)this)->GetTarget()
-                         ? (float)((FUN_00672930_flags*)((TESPackage*)this)->GetTarget())->GetFlags()
-                         : runtimeFloatSettingDefault1232;
-    fRadius3 = BSMAX_00404010(fRadius3, runtimeFloatSettingDefault38);
+                         ? (float)((TESPackage_flags*)((TESPackage*)this)->GetTarget())->GetFlags()
+                         : kFloat_512_010231a0_2_16;
+    fRadius3 = PrjMax_00404010(fRadius3, kFloat_256_01032adc);
     AvoidedList* pNode;
     float fRadius4;
     AvoidedReference* pRef;
     unsigned int iSize;
-    for (pNode = reinterpret_cast<AvoidedList*>(&pAvoidRefList); pNode != 0; pNode = pNode->FUN_00726070())
+    for (pNode = reinterpret_cast<AvoidedList*>(&pAvoidRefList); pNode != 0; pNode = pNode->BSstrcat_00726070())
     {
-        pRef = pNode->FUN_006815c0();
+        pRef = pNode->GetItem_Class_006815c0();
         if (!pRef || ((Actor*)pRef)->GetDisabled() || pRef->IsDead(0))
             continue;
 
-        iSize = ((FUN_00672930_flags*)pNodes_)->GetFlags();
+        iSize = ((TESPackage_flags*)pNodes_)->GetFlags();
         pNodes_->BSSimpleArray_PathingAvoidNode_1024_SetSize(iSize + 1, true);
-        fRadius4 = BSMAX_00404010(fRadius3 * fRadius3, runtimeFloatSettingDefault1018);
+        fRadius4 = PrjMax_00404010(fRadius3 * fRadius3, kFloat_100_01016410_2_15);
         *pNodes_->BSSimpleArray_PathingAvoidNode_1024_GetAt(iSize) = PathingAvoidNode(*((AvoidedRefTarget*)pRef)->GetPos(), fRadius3, fRadius4);
     }
     return pNodes_;
@@ -1461,15 +1465,15 @@ struct DoorAccess
 {
     unsigned int flags;
     TESObjectREFR* destination;
-    bool FUN_005021a0();
+    bool IsLocked();
 };
 struct ReferenceAccess
 {
-    bool FUN_00440d80();
+    bool IsDeleted_00440d80_2();
     bool TESForm_GetTemporary();
-    bool FUN_00440da0();
+    bool GetDisabled_00440da0_2();
     void* BGSSaveFormBuffer_GetForm();
-    void* FUN_00568e50();
+    void* TESObjectREFR_GetTeleport();
     bool TESObjectREFR_GetInterior();
     float TESObjectREFR_GetDistanceFromReference(ReferenceAccess*, int, int);
     DoorAccess* TESObjectREFR_GetLock();
@@ -1477,9 +1481,9 @@ struct ReferenceAccess
     bool Actor_HasObjects(TESObjectREFR*, int, int, int, int*);
     NiPoint3 const& TESObjectREFR_GetLinkedDoorTeleportPosition();
 };
-extern void* DAT_011ca258;
-extern const float runtimeFloatSettingDefault1070;
-extern const float runtimeFloatSettingDefault142;
+extern void* g_pkDoorMarker54D_011ca258;
+extern const float kFloat_128_0101e704_2_6;
+extern const float kFloat_800_01022454;
 bool __cdecl CallWithNullArgs(PathingLocation*, PathingLocation*, int);
 
 // @fnv 0x009f1600
@@ -1497,26 +1501,26 @@ bool __cdecl CanActorReachReference(TESObjectREFR* reference, long context)
                 float fTargetDistance;
                 {
                     int iAccessResult;
-                    if (!reference || ((ReferenceAccess*)reference)->FUN_00440d80() ||
-                        ((ReferenceAccess*)reference)->TESForm_GetTemporary() || ((ReferenceAccess*)reference)->FUN_00440da0())
+                    if (!reference || ((ReferenceAccess*)reference)->IsDeleted_00440d80_2() ||
+                        ((ReferenceAccess*)reference)->TESForm_GetTemporary() || ((ReferenceAccess*)reference)->GetDisabled_00440da0_2())
                         return false;
                     iAccessResult = 0;
                     pActor = (ReferenceAccess*)context;
                     if (!pActor)
                         return false;
-                    if (((ReferenceAccess*)reference)->BGSSaveFormBuffer_GetForm() == DAT_011ca258)
+                    if (((ReferenceAccess*)reference)->BGSSaveFormBuffer_GetForm() == g_pkDoorMarker54D_011ca258)
                         return false;
-                    if (!((ReferenceAccess*)reference)->FUN_00568e50())
+                    if (!((ReferenceAccess*)reference)->TESObjectREFR_GetTeleport())
                         return false;
-                    m_fUnknownValue2 = DAT_011f2f1c && ((ReferenceAccess*)DAT_011f2f1c)->TESObjectREFR_GetInterior()
-                                           ? runtimeFloatSettingDefault1070
-                                           : runtimeFloatSettingDefault142;
+                    m_fUnknownValue2 = g_pFleeThreatRef && ((ReferenceAccess*)g_pFleeThreatRef)->TESObjectREFR_GetInterior()
+                                           ? kFloat_128_0101e704_2_6
+                                           : kFloat_800_01022454;
                     fDistance = ((ReferenceAccess*)reference)->TESObjectREFR_GetDistanceFromReference(pActor, 0, 0);
-                    fTargetDistance = ((ReferenceAccess*)reference)->TESObjectREFR_GetDistanceFromReference((ReferenceAccess*)DAT_011f2f1c, 0, 0);
+                    fTargetDistance = ((ReferenceAccess*)reference)->TESObjectREFR_GetDistanceFromReference((ReferenceAccess*)g_pFleeThreatRef, 0, 0);
                     if (fTargetDistance > m_fUnknownValue2 || fTargetDistance > fDistance)
                     {
                         DoorAccess* door = ((ReferenceAccess*)reference)->TESObjectREFR_GetLock();
-                        if (door && door->FUN_005021a0() && !((ReferenceAccess*)reference)->TESObjectREFR_IsAnOwner(pActor, true))
+                        if (door && door->IsLocked() && !((ReferenceAccess*)reference)->TESObjectREFR_IsAnOwner(pActor, true))
                         {
                             if (!door->destination || !pActor->Actor_HasObjects(door->destination, 0, 1, 0, &iAccessResult))
                                 return false;
@@ -1525,7 +1529,7 @@ bool __cdecl CanActorReachReference(TESObjectREFR* reference, long context)
                         PathingLocation referenceLocation(((ReferenceAccess*)reference)->TESObjectREFR_GetLinkedDoorTeleportPosition(), reference);
                         if (!CallWithNullArgs(&actorLocation, &referenceLocation, 0))
                             return false;
-                        DAT_011f2f10 = (int)reference;
+                        g_pFleeTeleportDoor = (int)reference;
                         return true;
                     }
                     return false;
@@ -1543,9 +1547,9 @@ struct SavedReferenceList
 {
     SavedReference* value;
     SavedReferenceList* next;
-    bool FUN_008256d0();
-    SavedReference*& _ref_006815c0();
-    SavedReferenceList* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    SavedReference*& GetItem_ref_006815c0();
+    SavedReferenceList* BSstrcat_00726070();
 };
 struct SaveDebugRecord
 {
@@ -1555,7 +1559,7 @@ struct SaveDebugRecord
 };
 struct SaveStream
 {
-    unsigned char* FUN_00825c00();
+    unsigned char* GetSection_00825c00();
     bool TESSaveLoadGame_UseSaveGameBlocks();
     void TESSaveLoadGame_SaveGameDataOLD(void*, int);
     SaveDebugRecord* GetHitSound();
@@ -1569,6 +1573,7 @@ struct PackageSaveAccess
 };
 void __cdecl FNV_Warning(const char*, ...);
 // @fnv 0x009f1b70
+// src: XBOX_RETAIL_PDB 0x009f1b70
 // pdb: FleePackage::SaveGame | FleePackage.obj | retail, vtable slot, high
 // pdb locals: icount, plist, iteleportDoorID, iactorRunToID, itempStartPosition, iblockSize, pcount, pblockSize, iblockHeader, pref, irefID, icurrentBufferPosition, pheader, pform, istartBufferPosition
 void FleePackage::SaveFleePackage()
@@ -1576,27 +1581,27 @@ void FleePackage::SaveFleePackage()
     reinterpret_cast<PackageSaveAccess*>(this)->SavePackage();
     unsigned short sizeVal = 0;   // Serialized block length.
     unsigned char* position = 0;  // Address of the block length field.
-    unsigned char* aPosition = reinterpret_cast<SaveStream*>(DAT_011de45c)->FUN_00825c00();
-    if (*g_011de4e8.Bool())
-        aPosition = reinterpret_cast<SaveStream*>(DAT_011de45c)->FUN_00825c00();
-    if (reinterpret_cast<SaveStream*>(DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    unsigned char* aPosition = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+    if (*bDebugSaveBuffer.Bool())
+        aPosition = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+    if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int tag = 0x424c4f4b;
-        reinterpret_cast<SaveStream*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&tag, 4);
-        position = reinterpret_cast<SaveStream*>(DAT_011de45c)->FUN_00825c00();
-        reinterpret_cast<SaveStream*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&sizeVal, 2);
+        reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&tag, 4);
+        position = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&sizeVal, 2);
     }
     unsigned short kCount = 0;  // Number of avoided references.
-    unsigned char* _position = reinterpret_cast<SaveStream*>(DAT_011de45c)->FUN_00825c00();
-    reinterpret_cast<SaveStream*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&kCount, 2);
+    unsigned char* _position = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+    reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&kCount, 2);
     SavedReferenceList* node = reinterpret_cast<SavedReferenceList*>(&pAvoidRefList);
-    while (node && !node->FUN_008256d0())
+    while (node && !node->IsEmpty_Class_008256d0())
     {
-        SavedReference* reference = node->_ref_006815c0();
+        SavedReference* reference = node->GetItem_ref_006815c0();
         unsigned int formID = reference->GetFormID();
         reinterpret_cast<PackageSaveAccess*>(this)->ForwardToSaveLoadGame(&formID, 4);
         ++kCount;
-        node = node->FUN_00726070();
+        node = node->BSstrcat_00726070();
     }
     *reinterpret_cast<unsigned short*>(_position) = kCount;
     unsigned int formB = 0;
@@ -1614,31 +1619,31 @@ void FleePackage::SaveFleePackage()
     reinterpret_cast<PackageSaveAccess*>(this)->TESForm_SaveGameDataOLD(&this->pFleePoint, 12);
     reinterpret_cast<PackageSaveAccess*>(this)->TESForm_SaveGameDataOLD(&bEvaluatePoint, 1);
     reinterpret_cast<PackageSaveAccess*>(this)->TESForm_SaveGameDataOLD(&busehorse, 1);
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
-        unsigned char* end = reinterpret_cast<SaveStream*>(DAT_011de45c)->FUN_00825c00();
-        SaveDebugRecord* reference = reinterpret_cast<SaveStream*>(DAT_011de45c)->GetHitSound();
+        unsigned char* end = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        SaveDebugRecord* reference = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetHitSound();
         if (reference)
         {
-            TESForm* form = _ref_004839c0(reference->formID);
+            TESForm* form = GetFormByNumericID_004839c0(reference->formID);
             FleepackageInterfaceView::PrintDebugMessage(
                 "SaveGame(): %-5i for form %08X %s with flags %08X ending at line %i in file %s", end - aPosition,
                 reference->formID, form->GetName(), *reinterpret_cast<unsigned int*>(&reference->flags), 618,
-                str_01093344);
+                str_DFallout3PlatformsCommonCodeFallout);
         }
         else
         {
             FleepackageInterfaceView::PrintDebugMessage("SaveGame(): %-5i ending at line %i in file %s", end - aPosition, 618,
-                                         str_01093344);
+                                         str_DFallout3PlatformsCommonCodeFallout);
         }
     }
-    if (reinterpret_cast<SaveStream*>(DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned char* end = reinterpret_cast<SaveStream*>(DAT_011de45c)->FUN_00825c00();
+        unsigned char* end = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
         unsigned char* data = position;
         if (end > data + 65535)
             FNV_Warning("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
-                        str_01093344, 618);
+                        str_DFallout3PlatformsCommonCodeFallout, 618);
         *reinterpret_cast<unsigned short*>(position) = static_cast<unsigned short>(end - data);
     }
 }
@@ -1679,10 +1684,10 @@ struct PackageLoadAccess
 
 // Loads the package's avoided-ref list, targets, flags, value and position from the save buffer, validating the BLOK header and block size.
 // @fnv 0x009f1e80
-// src: XBOX_PDB 0x009f1e80
+// src: XBOX_RETAIL_PDB 0x009f1e80
 // pdb: FleePackage::LoadGame | FleePackage.obj | retail, string-set bridge, high
 // pdb locals: icount, iteleportDoorID, iactorRunToID, istartBufferPosition, iblockSize, i, iblockHeader, pheader, pform, iactorID, pactor, icurrentBufferPosition
-void FleePackage::LoadGame_009f1e80()
+void FleePackage::FleePackage_LoadGame()
 {
     unsigned short usCount4;
     unsigned int uiRefA7;
@@ -1784,7 +1789,7 @@ void FleePackage::LoadGame_009f1e80()
     }
 }
 
-TESForm* _ref_004839c0(unsigned int formID);
+TESForm* GetFormByNumericID_004839c0(unsigned int formID);
 
 struct RefListNode
 {
@@ -1803,16 +1808,16 @@ struct TESPackageInitLoadAccess
     void InitLoadGame(void* apLoadGameBuffer);
 };
 
-// Calls the base InitLoadGame, re-resolves pRefA0/pRefA4 and the AvoidedRefList entries via _ref_004839c0, removing entries that no longer resolve.
+// Calls the base InitLoadGame, re-resolves pRefA0/pRefA4 and the AvoidedRefList entries via GetFormByNumericID_004839c0, removing entries that no longer resolve.
 // @fnv 0x009f25f0
-// src: XBOX_PDB 0x009f25f0
+// src: XBOX_RETAIL_PDB 0x009f25f0
 // pdb: FleePackage::InitLoadGame | FleePackage.obj | retail, vtable slot, high
 // pdb locals: plist, iteleportDoorID, plastList, iactorRunToID, iactorID, pactor
-void FleePackage::InitLoadGame_009f25f0(void* apLoadGameBuffer)
+void FleePackage::InitLoadGame(void* apLoadGameBuffer)
 {
     reinterpret_cast<TESPackageInitLoadAccess*>(this)->InitLoadGame(apLoadGameBuffer);
-    pTeleportDoor = pTeleportDoor ? dynamic_cast<TESObjectREFR*>(_ref_004839c0((unsigned int)pTeleportDoor)) : 0;
-    pRefFleeTo = pRefFleeTo ? dynamic_cast<TESObjectREFR*>(_ref_004839c0((unsigned int)pRefFleeTo)) : 0;
+    pTeleportDoor = pTeleportDoor ? dynamic_cast<TESObjectREFR*>(GetFormByNumericID_004839c0((unsigned int)pTeleportDoor)) : 0;
+    pRefFleeTo = pRefFleeTo ? dynamic_cast<TESObjectREFR*>(GetFormByNumericID_004839c0((unsigned int)pRefFleeTo)) : 0;
 
     RefListNode* pNode = reinterpret_cast<RefListNode*>(&pAvoidRefList);
     RefListNode* pPrev = 0;
@@ -1822,7 +1827,7 @@ void FleePackage::InitLoadGame_009f25f0(void* apLoadGameBuffer)
         bool bRemove = false;
         if (pRef)
         {
-            pRef = pRef ? dynamic_cast<TESObjectREFR*>(_ref_004839c0((unsigned int)pRef)) : 0;
+            pRef = pRef ? dynamic_cast<TESObjectREFR*>(GetFormByNumericID_004839c0((unsigned int)pRef)) : 0;
             if (pRef)
                 pNode->SetItem(pRef);
             else

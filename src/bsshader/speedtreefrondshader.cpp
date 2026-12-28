@@ -69,21 +69,21 @@ struct SpeedTreeLeafShaderConstantMapSetup
     static void __cdecl SpeedTreeShader_SetShaderConstants(NiD3DShaderConstantMap*, int);
 };
 
-extern const char _DAT_010A1E50[];
-extern const char _DAT_010AF568[];
-extern const char _DAT_010B92F8[];
-extern const char _DAT_010B92E8[];
-extern const char _DAT_010AF60C[];
-extern const char _DAT_010AF5E4[];
-extern const char _DAT_010B92DC[];
-extern float _DAT_011FA0C0[4];
-extern float _DAT_011FA0D0[4];
-extern float _DAT_011FA0E0[4];
-extern float DAT_011fa1f0[4];
-extern float _DAT_011FA280[4];
-extern float _DAT_011FA290[4];
-extern float _DAT_011F918C;
-extern bool _DAT_011F941E;
+extern const char kDistantLODConstantName[];
+extern const char kShadowLightConstantNameRegister1[];
+extern const char kSpeedTreeConstantNameRegister6[];
+extern const char kSpeedTreeConstantNameRegister7[];
+extern const char kShadowLightConstantNameRegister14[];
+extern const char kShadowLightConstantNameRegister15[];
+extern const char kSpeedTreeDimmerConstantName[];
+extern float g_akTintColorConstants_011fa0c0_2[4];
+extern float g_akShaderTintColors[4];
+extern float g_kSpeedTreeColorRegister7[4];
+extern float g_akWaterTintColors[4];
+extern float g_kFogParamConstant[4];
+extern float g_kFogColorConstant[4];
+extern float g_fTreeDimmer;
+extern bool g_bNoSky_011f941e;
 
 struct SpeedTreeFrondShader_s
 {
@@ -111,24 +111,24 @@ void SpeedTreeFrondShader_s::SpeedTreeFrondShader_CreateConstantMaps()
     unsigned int uiPoint1Flags = 0x10000004;
 
     m_spConstantMap = new NiD3DShaderConstantMap(m_pOwnerShader, 0);
-    m_spConstantMap->SetConstant(_DAT_010A1E50, idefinedMatrix4Flags, 0, 0, 4, 0, 0, 0, 0, false);
-    m_spConstantMap->SetConstant(_DAT_010AF568, uiPoint4Flags, 0, 5, 1, "", 0x10, 4, _DAT_011FA0C0, false);
-    m_spConstantMap->SetConstant(_DAT_010B92F8, uiPoint4Flags, 0, 6, 1, "", 0x10, 4, _DAT_011FA0D0, false);
-    m_spConstantMap->SetConstant(_DAT_010B92E8, uiPoint4Flags, 0, 7, 1, "", 0x10, 4, _DAT_011FA0E0, false);
+    m_spConstantMap->SetConstant(kDistantLODConstantName, idefinedMatrix4Flags, 0, 0, 4, 0, 0, 0, 0, false);
+    m_spConstantMap->SetConstant(kShadowLightConstantNameRegister1, uiPoint4Flags, 0, 5, 1, "", 0x10, 4, g_akTintColorConstants_011fa0c0_2, false);
+    m_spConstantMap->SetConstant(kSpeedTreeConstantNameRegister6, uiPoint4Flags, 0, 6, 1, "", 0x10, 4, g_akShaderTintColors, false);
+    m_spConstantMap->SetConstant(kSpeedTreeConstantNameRegister7, uiPoint4Flags, 0, 7, 1, "", 0x10, 4, g_kSpeedTreeColorRegister7, false);
     m_spConstantMap->SetConstant("DirectronalLightDir", uiPoint4Flags, 0, 8, 1, "", 0x10, 4, m_kDirectionalLightDir,
                               false);
     m_spConstantMap->SetConstant("PointLightPos", uiPoint4Flags, 0, 9, 1, "", 0x10, 4, m_kPointLightPos, false);
-    m_spConstantMap->SetConstant("LightRadius", uiPoint4Flags, 0, 10, 1, "", 0x10, 4, DAT_011fa1f0, false);
-    m_spConstantMap->SetConstant(_DAT_010AF60C, uiPoint4Flags, 0, 14, 1, "", 0x10, 4, _DAT_011FA280, false);
-    m_spConstantMap->SetConstant(_DAT_010AF5E4, uiPoint4Flags, 0, 15, 1, "", 0x10, 4, _DAT_011FA290, false);
-    if (_DAT_011F941E)
-        m_spConstantMap->SetConstant(_DAT_010B92DC, uiPoint1Flags, 0, 16, 1, "", 4, 4, &_DAT_011F918C, false);
+    m_spConstantMap->SetConstant("LightRadius", uiPoint4Flags, 0, 10, 1, "", 0x10, 4, g_akWaterTintColors, false);
+    m_spConstantMap->SetConstant(kShadowLightConstantNameRegister14, uiPoint4Flags, 0, 14, 1, "", 0x10, 4, g_kFogParamConstant, false);
+    m_spConstantMap->SetConstant(kShadowLightConstantNameRegister15, uiPoint4Flags, 0, 15, 1, "", 0x10, 4, g_kFogColorConstant, false);
+    if (g_bNoSky_011f941e)
+        m_spConstantMap->SetConstant(kSpeedTreeDimmerConstantName, uiPoint1Flags, 0, 16, 1, "", 4, 4, &g_fTreeDimmer, false);
     SpeedTreeLeafShaderConstantMapSetup::SpeedTreeShader_SetShaderConstants(m_spConstantMap, 0x11);
 }
 
 extern "C" void __cdecl ShadowLightShader_SetupPassConstants();
 // @fnv 0x00bd3270
-// src: COMMUNITY 0x00bd3270
+// src: XBOX_DEBUG_PDB 0x00bd3270
 // pdb: SpeedTreeBranchShader::SetupPassConstants | SpeedTreeBranchShader.obj | debug, upstream name already matches, high
 // pdb params: auiCurrentPass
 void SpeedTreeBranchShader_SetupPassConstants()
@@ -141,9 +141,9 @@ struct ShaderProgram
     const char* file;
     const char* defines[18];
 };
-void __cdecl FUN_00be0c00(const char*, char*);
+void __cdecl MakePath(const char*, char*);
 int __cdecl BSsprintf(char*, int, const char*, ...);
-extern int DAT_011f91c0;
+extern int _fnv_particle_shader_renderer_level_011f91c0;
 struct BranchShader
 {
     unsigned int unk00, unk04, unk08, unk0c;
@@ -157,11 +157,11 @@ struct BranchShader
     unsigned int unk80, unk84, unk88;
     NiPointer_s<NiRefObject_s> vertexShaders1[10];
     NiPointer_s<NiRefObject_s> vertexShaders2[20];
-    NiRefObject_s* FUN_00be0fe0(const char*, const char* const*, const char*, const char*);
+    NiRefObject_s* CompileVertexShaderHLSL(const char*, const char* const*, const char*, const char*);
     void SpeedTreeBranchShader_LoadVertexShaders();
 };
 // @fnv 0x00bd3280
-// src: COMMUNITY 0x00bd3280
+// src: XBOX_RETAIL_PDB 0x00bd3280
 // pdb: SpeedTreeBranchShader::LoadVertexShaders | SpeedTreeBranchShader.obj | retail, upstream name already matches, high
 // pdb locals: pvs1Shader, ptempFName, pcacheFName, i, pvs2Filename
 void BranchShader::SpeedTreeBranchShader_LoadVertexShaders()
@@ -203,30 +203,30 @@ void BranchShader::SpeedTreeBranchShader_LoadVertexShaders()
     {
         if (shaderPrograms1x[i].file)
         {
-            FUN_00be0c00(shaderPrograms1x[i].file, shaderPath);
+            MakePath(shaderPrograms1x[i].file, shaderPath);
             BSsprintf(name, 260, "STB1%03i.vso", i);
-            vertexShaders1[i] = FUN_00be0fe0(shaderPath, shaderPrograms1x[i].defines, "vs_1_1", name);
+            vertexShaders1[i] = CompileVertexShaderHLSL(shaderPath, shaderPrograms1x[i].defines, "vs_1_1", name);
         }
         else
         {
             vertexShaders1[i] = 0;
         }
     }
-    if (DAT_011f91c0 >= 2)
+    if (_fnv_particle_shader_renderer_level_011f91c0 >= 2)
     {
         for (int i = 0; i < 20; ++i)
         {
-            FUN_00be0c00(shaderPrograms2x[i].file, shaderPath);
+            MakePath(shaderPrograms2x[i].file, shaderPath);
             BSsprintf(name, 260, "STB2%03i.vso", i);
-            vertexShaders2[i] = FUN_00be0fe0(shaderPath, shaderPrograms2x[i].defines, "vs_2_0", name);
+            vertexShaders2[i] = CompileVertexShaderHLSL(shaderPath, shaderPrograms2x[i].defines, "vs_2_0", name);
         }
     }
 }
 
-extern "C" float DAT_01011584[];
-char* __cdecl FUN_00ecdd16(double value, int digits, char* buffer);
-extern float DAT_011adbcc;
-void __cdecl FUN_00be0c00(const char* name, char* outBuf);
+extern "C" float g_emptyTopicInfoPrompt_01011584[];
+char* __cdecl FormatDoubleToString(double value, int digits, char* buffer);
+extern float shaderToneA;
+void __cdecl MakePath(const char* name, char* outBuf);
 extern "C" void* __cdecl _fnv_zlib_memset(void* dst, int val, unsigned int size);
 int _sprintf_s(char* buf, unsigned int size, const char* fmt, ...);
 struct Entry
@@ -262,7 +262,7 @@ struct Frond
     float m_kDirectionalLightDir[4];
     char pad3[0x104 - 0xa8];
     NiPointer_s<NiD3DShaderConstantMap> m_slots[10];
-    NiD3DShaderConstantMap* FUN_00be1750(char* buf, void* entryPart, const char* profile, char* psoName);
+    NiD3DShaderConstantMap* CompilePixelShaderHLSL(char* buf, void* entryPart, const char* profile, char* psoName);
     void SpeedTreeBranchShader_LoadPixelShaders();
 };
 // Builds ten shader entry descriptors, then for each one formats its name and creates a shader constant map stored in m_slots.
@@ -274,18 +274,18 @@ void Frond::SpeedTreeBranchShader_LoadPixelShaders()
 {
     char specMultBuf[0x160];
     Entry shaderEntries[10];
-    FUN_00ecdd16((double)DAT_011adbcc, 12, specMultBuf);
+    FormatDoubleToString((double)shaderToneA, 12, specMultBuf);
     shaderEntries[0].f00 = "lighting\\1x\\p\\base.p.hlsl";
     shaderEntries[0].f04 = 0;
     _fnv_zlib_memset(&shaderEntries[0].f08, 0, 0x44);
     shaderEntries[1].f00 = "lighting\\1x\\p\\ambDiffDirTexture.p.hlsl";
     shaderEntries[1].f04 = "VC";
-    shaderEntries[1].f08 = DAT_01011584;
+    shaderEntries[1].f08 = g_emptyTopicInfoPrompt_01011584;
     shaderEntries[1].f0c = 0;
     _fnv_zlib_memset(&shaderEntries[1].t10, 0, 0x3c);
     shaderEntries[2].f00 = "lighting\\1x\\p\\ambDiffDirTexture.p.hlsl";
     shaderEntries[2].f04 = "VC";
-    shaderEntries[2].f08 = DAT_01011584;
+    shaderEntries[2].f08 = g_emptyTopicInfoPrompt_01011584;
     shaderEntries[2].f0c = 0;
     _fnv_zlib_memset(&shaderEntries[2].t10, 0, 0x3c);
     shaderEntries[3].f00 = "lighting\\1x\\p\\ambDiffDirAndPt.p.hlsl";
@@ -299,9 +299,9 @@ void Frond::SpeedTreeBranchShader_LoadPixelShaders()
     _fnv_zlib_memset(&shaderEntries[5].f08, 0, 0x44);
     shaderEntries[6].f00 = "lighting\\1x\\p\\base.p.hlsl";
     shaderEntries[6].f04 = "TEX";
-    shaderEntries[6].f08 = DAT_01011584;
+    shaderEntries[6].f08 = g_emptyTopicInfoPrompt_01011584;
     shaderEntries[6].f0c = (int)"VC";
-    shaderEntries[6].t10 = (int)DAT_01011584;
+    shaderEntries[6].t10 = (int)g_emptyTopicInfoPrompt_01011584;
     shaderEntries[6].t14 = 0;
     _fnv_zlib_memset(&shaderEntries[6].t18, 0, 0x34);
     shaderEntries[7].f00 = "lighting\\1x\\p\\specularDir.p.hlsl";
@@ -316,7 +316,7 @@ void Frond::SpeedTreeBranchShader_LoadPixelShaders()
     _fnv_zlib_memset(&shaderEntries[8].t10, 0, 0x3c);
     shaderEntries[9].f00 = "lighting\\1x\\p\\base.p.hlsl";
     shaderEntries[9].f04 = "FOG";
-    shaderEntries[9].f08 = DAT_01011584;
+    shaderEntries[9].f08 = g_emptyTopicInfoPrompt_01011584;
     shaderEntries[9].f0c = 0;
     _fnv_zlib_memset(&shaderEntries[9].t10, 0, 0x3c);
     const char* profile = NiD3DGPUProgramCache::GetPixelShaderProfile(true);
@@ -329,9 +329,9 @@ void Frond::SpeedTreeBranchShader_LoadPixelShaders()
     {
         if (pEntry->f00)
         {
-            FUN_00be0c00(pEntry->f00, shaderPathBuf);
+            MakePath(pEntry->f00, shaderPathBuf);
             _sprintf_s(psoNameBuf, 0x104, "STB1%03i.pso", i);
-            NiD3DShaderConstantMap* pConstantMap = FUN_00be1750(shaderPathBuf, &pEntry->f04, profile, psoNameBuf);
+            NiD3DShaderConstantMap* pConstantMap = CompilePixelShaderHLSL(shaderPathBuf, &pEntry->f04, profile, psoNameBuf);
             *slot = pConstantMap;
         }
         else

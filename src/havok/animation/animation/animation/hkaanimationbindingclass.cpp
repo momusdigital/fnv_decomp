@@ -23,12 +23,13 @@ struct Record
     int unk00;
     unsigned short value;
     void hkaAnimationBinding_dtor();
-    Record* FUN_00dfea70(unsigned int flags);
+    Record* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls ClearReferences, and if flags has bit 1 set, notifies the manager from FUN_00c85750 with this record and its value; returns this.
+// Calls ClearReferences, and if flags has bit 1 set, notifies the manager from hkMemoryRouter_getInstance with this record and its value; returns this.
 // @fnv 0x00dfea70
+// src: EXE 0x00dfea70
 // pdb: hkaAnimationBinding::`scalar deleting destructor' | hkaAnimationBindingClass.obj | retail, vtable slot, high
-Record* Record::FUN_00dfea70(unsigned int flags)
+Record* Record::ScalarDeletingDestructor(unsigned int flags)
 {
     hkaAnimationBinding_dtor();
     if (flags & 1)
@@ -52,7 +53,7 @@ struct ReclaimState
 {
     void* vptr;         // 0x00
     int unk04;          // 0x04
-    int unk08;          // 0x08 (sub-object head, passed as this to FUN_00cb0c00)
+    int unk08;          // 0x08 (sub-object head, passed as this to release)
     void* unk0c;        // 0x0c
     int unk10;          // 0x10
     int unk14;          // 0x14
@@ -62,14 +63,14 @@ struct ReclaimState
     unsigned int m_24;  // 0x24
 };
 
-extern char DAT_0102e388;
+extern char hkBaseObject_vtable;
 struct CalleeA
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct CalleeB
 {
-    void Object_UpdateFields_00cb0c00();
+    void release_00cb0c00();
 };
 
 // @fnv 0x00dfe9e0
@@ -101,9 +102,9 @@ void Record::hkaAnimationBinding_dtor()
     void* p = *(void* volatile*)&pState->unk0c;
     if (p != 0)
     {
-        reinterpret_cast<CalleeA*>(p)->FUN_00c905b0();
+        reinterpret_cast<CalleeA*>(p)->hkReferencedObject_removeReference();
     }
     pState->unk0c = 0;
-    reinterpret_cast<CalleeB*>(&pState->unk08)->Object_UpdateFields_00cb0c00();
-    pState->vptr = (void*)&DAT_0102e388;
+    reinterpret_cast<CalleeB*>(&pState->unk08)->release_00cb0c00();
+    pState->vptr = (void*)&hkBaseObject_vtable;
 }

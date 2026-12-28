@@ -24,6 +24,7 @@ public:
 };
 
 // @fnv 0x00c36040
+// src: XBOX_RETAIL_PDB 0x00c36040
 // pdb: BSMultiBound::LoadBinary | BSMultiBound.obj | retail, vtable slot, high
 // pdb params: arStream
 void BSMultiBoundStreamOperations::LoadBinary(NiStream* arStream)
@@ -33,6 +34,7 @@ void BSMultiBoundStreamOperations::LoadBinary(NiStream* arStream)
 }
 
 // @fnv 0x00c36070
+// src: XBOX_RETAIL_PDB 0x00c36070
 // pdb: BSMultiBound::LinkObject | BSMultiBound.obj | retail, vtable slot, high
 // pdb params: arStream
 void BSMultiBoundStreamOperations::LinkObject(NiStream& arStream)
@@ -44,6 +46,7 @@ void BSMultiBoundStreamOperations::LinkObject(NiStream& arStream)
 }
 
 // @fnv 0x00c36220
+// src: XBOX_DEBUG_PDB 0x00c36220
 // pdb: BSMultiBound::GetViewerStrings | BSMultiBound.obj | debug, vtable slot, medium
 // pdb params: apStrings
 void* BSMultiBoundStreamOperations::GetViewerEntries(int arg)
@@ -63,16 +66,16 @@ void* BSMultiBoundStreamOperations::Delete(unsigned int flags)
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct S_00c362c0
+struct ReleaseRefObjectPointer_Class
 {
     NiObject* ptr;
-    void UpdateFields_00c362c0();
+    void ReleaseRefObjectPointer();
 };
 // @fnv 0x00c362c0
-// src: GUESS 0x00c362c0 (confidence: low)
+// src: GUESS 0x00c362c0 (confidence: high)
 // pdb: NiPointer<BSMultiBoundShape>::NiPointer<BSMultiBoundShape> | BSMultiBound.obj | debug, object-file run extension, low
 // pdb params: pObject
-void S_00c362c0::UpdateFields_00c362c0()
+void ReleaseRefObjectPointer_Class::ReleaseRefObjectPointer()
 {
     NiObject* p;
     if (ptr)
@@ -83,15 +86,16 @@ void S_00c362c0::UpdateFields_00c362c0()
     }
 }
 
-extern "C" void* g_01202810;
+extern "C" void* BSMultiBound_ms_RTTI;
 
 // @fnv 0x00c36300
 const NiRTTI* BSMultiBoundStreamOperations::GetRTTI() const
 {
-    return reinterpret_cast<const NiRTTI*>(&g_01202810);
+    return reinterpret_cast<const NiRTTI*>(&BSMultiBound_ms_RTTI);
 }
 
 // @fnv 0x00c35f50
+// src: XBOX_RETAIL_PDB 0x00c35f50
 // pdb: BSMultiBound::CreateClone | BSMultiBound.obj | retail, vtable slot, high
 // pdb params: arCloneData
 // pdb locals: pobj
@@ -102,10 +106,10 @@ BSMultiBound* BSMultiBoundStreamOperations::CloneBound(int arCloneData)
     return t;
 }
 
-extern int _data_011c16bc;
+extern int g_uiSharedDword;
 
 // @fnv 0x00c361a0
-// src: EXE 0x00c361a0
+// src: XBOX_RETAIL_PDB 0x00c361a0
 // pdb: BSMultiBound::CreateObject | BSMultiBound.obj | retail, upstream name already matches, high
 BSMultiBound* BSMultiBound_CreateObject()
 {
@@ -113,6 +117,7 @@ BSMultiBound* BSMultiBound_CreateObject()
 }
 
 // @fnv 0x00c36130
+// src: XBOX_RETAIL_PDB 0x00c36130
 // pdb: BSMultiBound::IsEqual | BSMultiBound.obj | retail, vtable slot, high
 // pdb params: apObject
 // pdb locals: bres, pkDest
@@ -137,6 +142,7 @@ bool BSMultiBoundStreamOperations::IsSameBound(BSMultiBound* apObject)
 }
 
 // @fnv 0x00c360f0
+// src: XBOX_RETAIL_PDB 0x00c360f0
 // pdb: BSMultiBound::SaveBinary | BSMultiBound.obj | retail, vtable slot, high
 // pdb params: arStream
 void BSMultiBoundStreamOperations::RegisterShape(NiStream& arStream)

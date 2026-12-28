@@ -13,7 +13,7 @@
 // (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
 #include "../../include/layout_support.h"
 
-// Exe 0x00e2b510 FUN_00e2b510: retain this LocalM128 view; the CRT type changes the matched code.
+// Exe 0x00e2b510 CastRayBundleAgainstAabbTree: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; } __m128, LocalM128;
 extern "C" {
@@ -47,9 +47,9 @@ struct Face {
     int unk4c;
     __declspec(noinline) Vertex* ComputePlane();
 };
-extern float DAT_01011d78;
-extern float DAT_01017718;
-extern float DAT_01016248;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
 static __forceinline LocalM128 dot3(LocalM128 a, LocalM128 b) {
     LocalM128 v = _mm_mul_ps(a,b);
     return _mm_add_ss(_mm_shuffle_ps(v,v,0xaa), _mm_add_ss(_mm_shuffle_ps(v,v,0x55),v));
@@ -61,8 +61,8 @@ Vertex* Face::ComputePlane() {
     LocalM128 n = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(a,a,0xc9),_mm_shuffle_ps(b,b,0xd2)),_mm_mul_ps(_mm_shuffle_ps(a,a,0xd2),_mm_shuffle_ps(b,b,0xc9)));
     LocalM128 len = dot3(n,n);
     LocalM128 inv = _mm_rsqrt_ss(len);
-    LocalM128 scale = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248),inv), _mm_sub_ss(_mm_set_ss(DAT_01017718), _mm_mul_ss(_mm_mul_ss(len,inv),inv)));
-    scale = _mm_andnot_ps(_mm_cmpeq_ss(len,_mm_set_ss(DAT_01011d78)), scale);
+    LocalM128 scale = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248),inv), _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), _mm_mul_ss(_mm_mul_ss(len,inv),inv)));
+    scale = _mm_andnot_ps(_mm_cmpeq_ss(len,_mm_set_ss(g_fZeroE36120_01011d78)), scale);
     normal = n;
     _ReadWriteBarrier();
     normal = _mm_mul_ps(n,_mm_shuffle_ps(scale,scale,0));
@@ -72,20 +72,20 @@ Vertex* Face::ComputePlane() {
     return first;
 }
 struct InitEntry { int vertexOffset; int faceOffset; int edgeOffset; };
-extern InitEntry DAT_010ed0f0[];
+extern InitEntry g_aTetrahedronEdgeInitTable[];
 struct Hull {
     int unk00; int unk04; int unk08; int unk0c;
     int faceCount; int unk14; int unk18; int unk1c;
     Vertex vertices[55];
     Face* freeFaces[100];
     Face faces[4];
-    void ProcessEntries_00e2d440();
+    void InitializeTetrahedronHull();
 };
 // @fnv 0x00e2d440
-// src: GUESS 0x00e2d440 (confidence: low)
-void Hull::ProcessEntries_00e2d440() {
+// src: GUESS 0x00e2d440 (confidence: high)
+void Hull::InitializeTetrahedronHull() {
     faceCount = 4;
-    InitEntry* init = DAT_010ed0f0;
+    InitEntry* init = g_aTetrahedronEdgeInitTable;
     Face* end = faces + 4;
     for (Face* face = faces; face != end; ++face) {
         face->edges[0].next = &face->edges[1];
@@ -124,11 +124,11 @@ struct E29Out1 { E29Item item; void* ptr30; int one34; int zero38; char unk3c; c
 struct E29Out2 { E29Item items[4]; int count; char flagC4; void* ptrs[4]; int unkD8; int unkDC; int zeros[4]; int unkF0; };
 
 // @fnv 0x00e29a10
-// src: GUESS 0x00e29a10 (confidence: low)
+// src: GUESS 0x00e29a10 (confidence: medium)
 // pdb: writeCommands | hkTreeBundleRaycastUtil.obj | retail, object-file run extension, low
 // pdb params: clusters, rayFrom, rayTo, resultBuffer, singleCommandsOut, numSingleCommandsOut, bundledCommandsOut, numBundledCommandsOut
 // pdb locals: nBundledCommands, sizeofClusters, ic
-void Runtime_ProcessEntries_00e29a10(E29SrcList* src, const LocalM128* posA, const LocalM128* posB, char* base, E29Out1* out1, int* outCount1, E29Out2* out2, int* outCount2)
+void BuildRaycastCommandClusters(E29SrcList* src, const LocalM128* posA, const LocalM128* posB, char* base, E29Out1* out1, int* outCount1, E29Out2* out2, int* outCount2)
 {
     int n1 = 0;
     int n2 = 0;
@@ -170,8 +170,8 @@ void Runtime_ProcessEntries_00e29a10(E29SrcList* src, const LocalM128* posA, con
     *outCount2 = n2;
 }
 
-namespace fnv_00e2ab00 {
-// Exe 0x00e2b510 FUN_00e2b510: retain this LocalM128 view; the CRT type changes the matched code.
+namespace fnv_TransposeRayBundleInputs {
+// Exe 0x00e2b510 CastRayBundleAgainstAabbTree: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; } __m128, LocalM128;
 #ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
@@ -181,10 +181,10 @@ extern "C" { LocalM128 _mm_load_ps(const LocalM128*); void _mm_store_ps(LocalM12
 #endif
 
 // @fnv 0x00e2ab00
-// src: GUESS 0x00e2ab00 (confidence: low)
+// src: GUESS 0x00e2ab00 (confidence: medium)
 // pdb: hkKdTreeRayCastJobUtil::makeBundleFromInputs | hkpRayCastQueryJobUtils.obj | retail, object-file run extension, low
 // pdb params: inputs, fromBundle, toBundle
-LocalM128* Object_ProcessAndReturnValue_00e2ab00(LocalM128* src, LocalM128* out1, LocalM128* out2) {
+LocalM128* TransposeRayBundleInputs(LocalM128* src, LocalM128* out1, LocalM128* out2) {
     out1[0] = src[0];
     out2[0] = src[1];
     out1[1] = src[3];
@@ -218,14 +218,14 @@ LocalM128* Object_ProcessAndReturnValue_00e2ab00(LocalM128* src, LocalM128* out1
     out2[2] = _mm_shuffle_ps(u1, u3, 0x88);
     return out1;
 }
-}  // namespace fnv_00e2ab00
+}  // namespace fnv_TransposeRayBundleInputs
 
 inline void* operator new(unsigned int, void* p) { return p; }
 
 struct __declspec(align(16)) Key_e3a1 {
     float m_ax, m_ay, m_az, m_aw;
     float m_bx, m_by, m_bz, m_bw;
-    Key_e3a1* InitializeFields_00e39e50();
+    Key_e3a1* ZeroTwoVectors();
 };
 
 // This instantiation fetches the router before the capacity check and its heap only when growing.
@@ -248,7 +248,7 @@ struct Track_e3a1 {
 };
 
 // @fnv 0x00e3a1e0
-// src: HAVOK_LIB 0x00e3a1e0
+// src: XBOX_RETAIL_PDB 0x00e3a1e0
 // pdb: hkpTyremarksWheel::setNumPoints | hkpTyremarksInfo.obj | retail, upstream name already matches, high
 // pdb params: num_points
 // pdb locals: tyrePoint
@@ -258,7 +258,7 @@ void Track_e3a1::hkpTyremarksWheel_setNumPoints(int num_points)
     m_numKeys = 0;
     for (int i = 0; i < m_pRayCursor; i++) {
         Key_e3a1 key;
-        key.InitializeFields_00e39e50();
+        key.ZeroTwoVectors();
         m_keys.pushBack(key);
     }
 }
@@ -272,11 +272,11 @@ extern "C" void _mm_store_ps(float*, LocalM128);
 #endif
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
 
-extern int DAT_010dbacc, DAT_010dbad8, DAT_010dbae4, DAT_010dbaf8;
-extern int DAT_010ccfac, DAT_010ccfa0, DAT_010ccf8c, DAT_010c3bb8;
-extern void* DAT_011b3830[];
-void __cdecl Runtime_UpdateState_00d1bb50(void*, void*, void*, void*, void*, void*, void*, void*, void*, int) throw();
-void __cdecl hkAabbTreeQueryUtils_ForwardCall_00d1d490(void*, void*, int, void*, void*, void*) throw();
+extern int hkCpuWorldRayCastCollector_vtable, hkCpuWorldRayCastCollector_vtable_010dbad8, hkCpuWorldRayCastCollector_vtable_010dbae4, hkCpuWorldRayCastCollector_vtable_010dbaf8;
+extern int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_v0_vtable, Collector_hkAabbTreeQueryUtils_UhkAabbTreeAabb_hkAabbTreeData_vtable, hkKdTreeCastCollector_vtable, hkpBroadPhaseCastCollector_vtable;
+extern void* g_aiActiveRayMaskTable[];
+void __cdecl BundleRays(void*, void*, void*, void*, void*, void*, void*, void*, void*, int) throw();
+void __cdecl ForwardCollectRayTreeHits(void*, void*, int, void*, void*, void*) throw();
 typedef LocalM128 FourFloatVector;
 __forceinline FourFloatVector packFractions(float x,float y,float z,float w) { FourFloatVector v; v.m128_f32[0]=x; v.m128_f32[1]=y; v.m128_f32[2]=z; v.m128_f32[3]=w; return v; }
 struct RaySource {
@@ -328,7 +328,7 @@ struct Collector {
 ray.mode=m;         return r;
     }
     __forceinline void init() {
-        ray.fraction = 1.0f; vt0 = &DAT_010dbaf8; vt1 = &DAT_010dbae4; vt2 = &DAT_010dbad8; ray.vtable = &DAT_010dbacc;
+        ray.fraction = 1.0f; vt0 = &hkCpuWorldRayCastCollector_vtable_010dbaf8; vt1 = &hkCpuWorldRayCastCollector_vtable_010dbae4; vt2 = &hkCpuWorldRayCastCollector_vtable_010dbad8; ray.vtable = &hkCpuWorldRayCastCollector_vtable;
         unk50 = 0; unk54 = 0; unk60 = 0; ray.hit = 0;
     }
 };
@@ -340,14 +340,14 @@ struct FractionValues { float x,y,z,w; };
 struct FractionArg { FourFloatVector* ptr; };
 struct Owner { unsigned unk00, unk04, unk08, unk0c; void* context; };
 // @fnv 0x00e2b510
-// src: GUESS 0x00e2b510 (confidence: low)
+// src: GUESS 0x00e2b510 (confidence: medium)
 // pdb: hkTreeRayCastJobUtil::castRayBundleAabbTree<hkAabbTreeData::hkAabbTreeAabb16> | hkpRayCastQueryJobUtils.obj | retail, object-file run extension, low
 // pdb params: aabbTree, command, filter, earlyHitFractionInOut, collidableCache, shapeCache, transformCache, resultLocalArray, numResultsOut
 // pdb locals: bundleInput, collector, earlyHitFractions, treeCollectors, singleCommands
-void __cdecl Runtime_ProcessEntries_00e2b510(Owner* owner, RayBatch* input, int mode, FourFloatVector& fractions) {
+void __cdecl CastRayBundleAgainstAabbTree(Owner* owner, RayBatch* input, int mode, FourFloatVector& fractions) {
     if (!owner) return;
     Bundle bundle;
-    Runtime_UpdateState_00d1bb50(&bundle, &input->rays[0].from, &input->rays[0].to,
+    BundleRays(&bundle, &input->rays[0].from, &input->rays[0].to,
         &input->rays[1].from, &input->rays[1].to, &input->rays[2].from,
         &input->rays[2].to, &input->rays[3].from, &input->rays[3].to, 15);
     LocalRay rays[4];
@@ -370,22 +370,22 @@ void __cdecl Runtime_ProcessEntries_00e2b510(Owner* owner, RayBatch* input, int 
         values[i] = fractions.m128_f32[i];
         pointers[i] = &collectors[i].ray;
     }
-    bundle.dispatch = DAT_011b3830[input->type];
-    hkAabbTreeQueryUtils_ForwardCall_00d1d490(owner, owner->context, 0, &bundle, pointers, values);
+    bundle.dispatch = g_aiActiveRayMaskTable[input->type];
+    ForwardCollectRayTreeHits(owner, owner->context, 0, &bundle, pointers, values);
     for (int i = 0; i < 4; i++) input->hits[i] = rays[i].zero;
     fractions = _mm_setr_ps(values[0], values[1], values[2], values[3]);
     volatile Collector* p = collectors + 4;
     int n = 3;
     do {
         --p;
-        p->ray.vtable = &DAT_010ccfac; p->vt2 = &DAT_010ccfa0;
-        p->vt1 = &DAT_010ccf8c; p->vt0 = &DAT_010c3bb8;
+        p->ray.vtable = &hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_v0_vtable; p->vt2 = &Collector_hkAabbTreeQueryUtils_UhkAabbTreeAabb_hkAabbTreeData_vtable;
+        p->vt1 = &hkKdTreeCastCollector_vtable; p->vt0 = &hkpBroadPhaseCastCollector_vtable;
     } while (--n >= 0);
 }
 
 extern "C" void _ReadWriteBarrier(void);
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
 unsigned __int64 __cdecl __rdtsc(void);
 
@@ -504,11 +504,11 @@ struct SplitResult
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
 };
 
-void __cdecl Object_ProcessEntries_00e29b80(int a, int b, int n, void* p1, void* p2, void* p3, SplitResult* pOut);
+void __cdecl S_Comparison(int a, int b, int n, void* p1, void* p2, void* p3, SplitResult* pOut);
 
 __forceinline void ProfMark(const char* pName)
 {
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -525,7 +525,7 @@ pRec->m_time0 = ticks; }
 
 __forceinline void ProfMark2(const char* pName, const char* pName2)
 {
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -579,7 +579,7 @@ template <class T> __forceinline void ArrClearFree(hkArrayBase<T>& arr)
 }
 
 // @fnv 0x00e2a390
-// src: XBOX_PDB 0x00e2a390
+// src: XBOX_RETAIL_PDB 0x00e2a390
 // pdb: hkTreeBundleRayCastUtil::startWorldRayCastWithAutoBundleJobs | hkTreeBundleRaycastUtil.obj | retail, string-set bridge, high
 // pdb params: rayFrom, rayTo, numRays, angleVariance, distanceVariance2, worldRayCastJob, jobQueue, jobThreadPool, resultBuffer, scanAllInJobs
 // pdb locals: counter, autoBundleJob
@@ -665,7 +665,7 @@ void __cdecl hkTreeBundleRayCastUtil_startWorldRayCastWithAutoBundleJobs(int ray
         }
     }
     SplitResult out;
-    Object_ProcessEntries_00e29b80(rayFrom, rayTo, numRays, pData1, pData2, pData3, &out);
+    S_Comparison(rayFrom, rayTo, numRays, pData1, pData2, pData3, &out);
     ArrInit(pData4, uiCap4, 8);
     ArrInit(pData5, uiCap5, 8);
 
@@ -723,12 +723,12 @@ void __cdecl hkTreeBundleRayCastUtil_startWorldRayCastWithAutoBundleJobs(int ray
 
 extern "C" LocalM128 _mm_max_ps(LocalM128, LocalM128);
 namespace SplineMax {
-// Keep the vector POD: FUN_00e314c0 returns it by value through the hidden pointer.
+// Keep the vector POD: ComputeArrayMaximum returns it by value through the hidden pointer.
 struct MaxVec4 { LocalM128 value; };
 }
 // @fnv 0x00e314c0
-// src: GUESS 0x00e314c0 (confidence: low)
-SplineMax::MaxVec4 __cdecl hkArrayBase_ProcessEntries_00e314c0(const hkArrayBase<SplineMax::MaxVec4>& input)
+// src: GUESS 0x00e314c0 (confidence: high)
+SplineMax::MaxVec4 __cdecl ComputeArrayMaximum(const hkArrayBase<SplineMax::MaxVec4>& input)
 {
     SplineMax::MaxVec4 result = input.m_data[0];
     const int count = input.m_iElementCount;
@@ -746,8 +746,8 @@ struct MinVec4 {
     void setMin4(const MinVec4& a, const MinVec4& b) { m_vComponents = (S31470_Intrinsics::_mm_min_ps)(a.m_vComponents, b.m_vComponents); }
 };
 // @fnv 0x00e31470
-// src: GUESS 0x00e31470 (confidence: low)
-MinVec4 __cdecl hkArrayBase_ProcessEntries_00e31470(const hkArrayBase<MinVec4>& arr)
+// src: GUESS 0x00e31470 (confidence: high)
+MinVec4 __cdecl ComputeArrayMinimum(const hkArrayBase<MinVec4>& arr)
 {
     MinVec4 r = arr.m_data[0];
     for (int i = 1; i < arr.m_iElementCount; i++)

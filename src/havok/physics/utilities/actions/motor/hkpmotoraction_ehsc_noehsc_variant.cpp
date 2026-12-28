@@ -52,7 +52,7 @@ class hkpMotorActionMA : public hkpMotorAction
 };
 
 // @fnv 0x00d4d7f0
-// src: HAVOK_LIB 0x00d4d7f0
+// src: XBOX_RETAIL_PDB 0x00d4d7f0
 // pdb: hkpMotorAction::clone | hkpMotorAction.obj | retail, upstream name already matches, high
 // pdb params: newEntities, newPhantoms
 // pdb locals: assertBuf, ostr

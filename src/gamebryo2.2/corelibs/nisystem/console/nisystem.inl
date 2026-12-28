@@ -1,6 +1,7 @@
 #include "nisystem_decls.h"
 
 // @fnv 0x00a305b0
+// src: XBOX_RETAIL_PDB 0x00a305b0
 // pdb: NiSprintf | NiD3DGPUProgramCache.obj | retail, upstream name already matches, high
 // pdb params: pcDest, stDestSize, pcFormat, iRet
 // pdb locals: kArgs

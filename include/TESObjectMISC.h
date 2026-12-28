@@ -34,7 +34,7 @@ public:
     bool Load(TESFile* apFile);
     void SetFormType(int type);
     void SetLoopingSound(TESSound* sound);
-    void FUN_009db930(unsigned int value);
+    void SetLoopingSound_009db930(unsigned int value);
     void InitializeData();
 
     TESSound* pLoopingSound;

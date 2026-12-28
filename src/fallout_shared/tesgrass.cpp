@@ -6,6 +6,7 @@
 
 // Checks the form type is 0x24, clears Data, loads the record header and iterates chunks (EDID, OBND, MODL/MODT, DATA) until none remain, returning true.
 // @fnv 0x00509f80
+// src: XBOX_RETAIL_PDB 0x00509f80
 // pdb: TESGrass::Load | TESGrass.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage
@@ -77,6 +78,7 @@ float TESGrass::GetLowestAllowedSlope()
 }
 
 // @fnv 0x00509f50
+// src: XBOX_DEBUG_PDB 0x00509f50
 // pdb: TESGrass::InitItem | TESGrass.obj | debug, upstream name already matches, high
 void TESGrass::InitItem()
 {
@@ -85,24 +87,24 @@ void TESGrass::InitItem()
     SetInitializationState(true);
 }
 
-struct FUN_005081b0_shell
+struct GetFloatAtOffset58_Class
 {
     float GetFloatAtOffset58();
 };
 // @fnv 0x005081b0
-float FUN_005081b0_shell::GetFloatAtOffset58()
+float GetFloatAtOffset58_Class::GetFloatAtOffset58()
 {
     return *(float*)((char*)this + 0x58);
 }
 
-struct FUN_00509aa0_shell : TESGrass
+struct TESGrass_GetMaxSlopeDegrees_Class : TESGrass
 {
     unsigned char TESGrass_GetMaxSlopeDegrees();
 };
 
 // @fnv 0x00509aa0
 // src: COMMUNITY 0x00509aa0
-unsigned char FUN_00509aa0_shell::TESGrass_GetMaxSlopeDegrees()
+unsigned char TESGrass_GetMaxSlopeDegrees_Class::TESGrass_GetMaxSlopeDegrees()
 {
     return ((unsigned char*)this)[0x4a];
 }
@@ -121,7 +123,7 @@ void TESGrass_shell::TESGrass_SetDistanceFromWaterLevel(unsigned short state)
     m_4c = state;
 }
 
-struct FUN_00509bb0_shell
+struct IsFlag2Set_Class
 {
     char _pad[0x64];
     char m_flags;
@@ -129,12 +131,12 @@ struct FUN_00509bb0_shell
 };
 
 // @fnv 0x00509bb0
-bool FUN_00509bb0_shell::IsFlag2Set()
+bool IsFlag2Set_Class::IsFlag2Set()
 {
     return (m_flags & 2) ? true : false;
 }
 
-struct FUN_00509bd0_shell
+struct SetFlag2_Class
 {
     char pad[0x64];
     char m_64;  // +0x64
@@ -143,40 +145,40 @@ struct FUN_00509bd0_shell
 
 // Sets or clears bit 2 of the byte at offset 0x64 according to value.
 // @fnv 0x00509bd0
-void __thiscall FUN_00509bd0_shell::SetFlag2(bool abSet)
+void __thiscall SetFlag2_Class::SetFlag2(bool abSet)
 {
     abSet ? m_64 |= 2 : m_64 &= ~2;
 }
 
-struct FUN_00509c20_shell
+struct IsFlag4Set_Class
 {
     bool IsFlag4Set();
 };
 
 // @fnv 0x00509c20
-bool FUN_00509c20_shell::IsFlag4Set()
+bool IsFlag4Set_Class::IsFlag4Set()
 {
     return (((char*)this)[0x64] & 4) ? true : false;
 }
 
-struct FUN_00509c90_shell
+struct DestroyIfFlagged_Class
 {
-    void FUN_00509cc0();
+    void TESGrass_View();
     void* DestroyIfFlagged(unsigned int flags);
 };
 
-// Calls FUN_00509cc0, then deletes this if flags has bit 1 set, and returns this.
+// Calls TESGrass_View, then deletes this if flags has bit 1 set, and returns this.
 // @fnv 0x00509c90
 // pdb: TESGrass::`scalar deleting destructor' | TESGrass.obj | retail, vtable slot, high
-void* FUN_00509c90_shell::DestroyIfFlagged(unsigned int flags)
+void* DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00509cc0();
+    TESGrass_View();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_00509d30_shell
+struct TESGrass_SetDensity_Class
 {
     char field_48;
     bool TESGrass_SetDensity(unsigned char a);
@@ -185,7 +187,7 @@ struct FUN_00509d30_shell
 // Stores the byte argument into the field at offset 0x48 and returns true if it is at most 0x64, otherwise returns false.
 // @fnv 0x00509d30
 // src: COMMUNITY 0x00509d30
-bool FUN_00509d30_shell::TESGrass_SetDensity(unsigned char aucValue)
+bool TESGrass_SetDensity_Class::TESGrass_SetDensity(unsigned char aucValue)
 {
     if (aucValue <= 0x64)
     {
@@ -195,7 +197,7 @@ bool FUN_00509d30_shell::TESGrass_SetDensity(unsigned char aucValue)
     return false;
 }
 
-struct FUN_00509d60_class
+struct TESGrass_SetMinSlopeDegrees_Class
 {
     bool TESGrass_SetMinSlopeDegrees(unsigned char value);
 };
@@ -203,7 +205,7 @@ struct FUN_00509d60_class
 // Stores value at offset 0x49 and returns true when value is <= 0x5a and <= the byte at offset 0x4a; otherwise returns false.
 // @fnv 0x00509d60
 // src: COMMUNITY 0x00509d60
-bool FUN_00509d60_class::TESGrass_SetMinSlopeDegrees(unsigned char value)
+bool TESGrass_SetMinSlopeDegrees_Class::TESGrass_SetMinSlopeDegrees(unsigned char value)
 {
     if (value <= 0x5a && value <= ((unsigned char*)this)[0x4a])
     {
@@ -213,7 +215,7 @@ bool FUN_00509d60_class::TESGrass_SetMinSlopeDegrees(unsigned char value)
     return false;
 }
 
-struct FUN_00509da0_shell
+struct SetSlope_Class
 {
     char pad_49[0x49];
     unsigned char byte_49;
@@ -223,7 +225,7 @@ struct FUN_00509da0_shell
 
 // Stores slope in byte_4a and returns true when slope is at most 0x5a and at least byte_49; otherwise returns false.
 // @fnv 0x00509da0
-bool FUN_00509da0_shell::SetSlope(unsigned char slope)
+bool SetSlope_Class::SetSlope(unsigned char slope)
 {
     if (slope <= 0x5a && slope >= byte_49)
     {
@@ -233,156 +235,157 @@ bool FUN_00509da0_shell::SetSlope(unsigned char slope)
     return false;
 }
 
-struct FUN_0068a830_shell
+struct GetGrass_Class
 {
     TESGrass* GetGrass();
 };
 
 // @fnv 0x0068a830
-TESGrass* FUN_0068a830_shell::GetGrass()
+TESGrass* GetGrass_Class::GetGrass()
 {
     return *(TESGrass**)((char*)this + 0x50);
 }
 
-struct FUN_006fe520_shell
+struct GetByteAtOffset48_Class
 {
     char GetByteAtOffset48();
 };
 
 // @fnv 0x006fe520
-char FUN_006fe520_shell::GetByteAtOffset48()
+char GetByteAtOffset48_Class::GetByteAtOffset48()
 {
     return *(char*)(((char*)this) + 0x48);
 }
 
-struct FUN_009cdac0_shell
+struct GetField60Float_Class
 {
     float GetField60Float();
 };
 
 // @fnv 0x009cdac0
-float FUN_009cdac0_shell::GetField60Float()
+float GetField60Float_Class::GetField60Float()
 {
     return *(float*)((char*)this + 0x60);
 }
 
-struct FUN_009d1b50_shell
+struct GetField54Float_Class
 {
     float GetField54Float();
 };
 
 // @fnv 0x009d1b50
-float FUN_009d1b50_shell::GetField54Float()
+float GetField54Float_Class::GetField54Float()
 {
     return *(float*)((char*)this + 0x54);
 }
 
-struct FUN_00508140_shell
+struct TESEffectShader_View
 {
     void __thiscall TESEffectShader_AnimateEdgeEffectAlpha(float afCurrentAlpha, float afTimeDelta, float afTime, unsigned char abFade);
 };
-struct FUN_005082b0_shell
+struct AnimateValue_Class
 {
     void __thiscall TESEffectShader_AnimateValue(float afCurrentValue, float afTimeDelta, float afTime, unsigned char abFade, float afFadeIn, float afFadeOut, float afFullTime, float afFullValue,
                                    float afPersistentValue);
 };
 // @fnv 0x00508140
-// src: COMMUNITY 0x00508140
+// src: XBOX_DEBUG_PDB 0x00508140
 // pdb: TESEffectShader::AnimateEdgeEffectAlpha | TESEffectShader.obj | debug, upstream name already matches, high
 // pdb params: afCurrentAlpha, afTimeDelta, afTime, abFade
-void __thiscall FUN_00508140_shell::TESEffectShader_AnimateEdgeEffectAlpha(float afCurrentAlpha, float afTimeDelta, float afTime, unsigned char abFade)
+void __thiscall TESEffectShader_View::TESEffectShader_AnimateEdgeEffectAlpha(float afCurrentAlpha, float afTimeDelta, float afTime, unsigned char abFade)
 {
-    reinterpret_cast<FUN_005082b0_shell*>(this)->TESEffectShader_AnimateValue(
-        afCurrentAlpha, afTimeDelta, afTime, abFade, reinterpret_cast<FUN_009d1b50_shell*>(this)->GetField54Float(),
+    reinterpret_cast<AnimateValue_Class*>(this)->TESEffectShader_AnimateValue(
+        afCurrentAlpha, afTimeDelta, afTime, abFade, reinterpret_cast<GetField54Float_Class*>(this)->GetField54Float(),
         reinterpret_cast<TESGrass*>(this)->TESGrass::GetLowestAllowedSlope(),
-        reinterpret_cast<FUN_005081b0_shell*>(this)->GetFloatAtOffset58(),
+        reinterpret_cast<GetFloatAtOffset58_Class*>(this)->GetFloatAtOffset58(),
         reinterpret_cast<PathingRequest*>(this)->GetSmoothingRandomness(),
-        reinterpret_cast<FUN_009cdac0_shell*>(this)->GetField60Float());
+        reinterpret_cast<GetField60Float_Class*>(this)->GetField60Float());
 }
 
-extern const double DAT_01023128;
-struct Grass00509ac0
+extern const double kDouble_0p0174533;
+struct TESGrass_GetMinSlope_Grass
 {
     char _pad[0x49];
     unsigned char m49;
     float TESGrass_GetMinSlope();
 };
-// Returns the product of m49 and DAT_01023128.
+// Returns the product of m49 and kDouble_0p0174533.
 // @fnv 0x00509ac0
 // src: COMMUNITY 0x00509ac0
-float Grass00509ac0::TESGrass_GetMinSlope()
+float TESGrass_GetMinSlope_Grass::TESGrass_GetMinSlope()
 {
-    return m49 * DAT_01023128;
+    return m49 * kDouble_0p0174533;
 }
 
-struct FUN_004855a0
+struct StartForm_Class
 {
     void M();
 };
-struct FUN_00485680
+struct CloseForm_Class
 {
     void M();
 };
-struct FUN_00485e00_shell
+struct SaveData_Class
 {
     void TESForm___SaveData(int, int);
 };
 extern "C" unsigned char __cdecl TESForm_QEndianSwapOnSave();
-struct FUN_004891d0_shell
+struct BSSendSceneGraphCommand
 {
     void __thiscall WriteToBuffer(unsigned int a, unsigned int b);
 };
-struct FUN_0050a1d0_shell
+struct Save_Class
 {
     void TESGrass_Save();
 };
 // @fnv 0x0050a1d0
-// src: XBOX_PDB 0x0050a1d0
+// src: XBOX_RETAIL_PDB 0x0050a1d0
 // pdb: TESGrass::Save | TESGrass.obj | retail, upstream name already matches, high
-void FUN_0050a1d0_shell::TESGrass_Save()
+void Save_Class::TESGrass_Save()
 {
-    ((FUN_004855a0*)this)->M();
-    ((FUN_004891d0_shell*)((char*)this + 0x30))->WriteToBuffer(0x4c444f4d, 0x54444f4d);
+    ((StartForm_Class*)this)->M();
+    ((BSSendSceneGraphCommand*)((char*)this + 0x30))->WriteToBuffer(0x4c444f4d, 0x54444f4d);
     if (TESForm_QEndianSwapOnSave())
         ((TESGrass__GRASS_DATA*)((char*)this + 0x48))->TESGrass_GRASS_DATA_Endian();
-    ((FUN_00485e00_shell*)this)->TESForm___SaveData((int)((char*)this + 0x48), 0x20);
+    ((SaveData_Class*)this)->TESForm___SaveData((int)((char*)this + 0x48), 0x20);
     if (TESForm_QEndianSwapOnSave())
         ((TESGrass__GRASS_DATA*)((char*)this + 0x48))->TESGrass_GRASS_DATA_Endian();
-    ((FUN_00485680*)this)->M();
+    ((CloseForm_Class*)this)->M();
 }
 
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
-struct R00624700
+struct GetExtraPartList_R
 {
-    void* _ref_00624700();
+    void* GetExtraPartList();
 };
 void* __cdecl __memcpy(void*, const void*, unsigned int);
-struct FUN_0050a240_shell
+struct Copy_Class
 {
     void CopyGrassData(TESForm* apCopy);
 };
 // @fnv 0x0050a240
+// src: XBOX_RETAIL_PDB 0x0050a240
 // pdb: TESGrass::Copy | TESGrass.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void FUN_0050a240_shell::CopyGrassData(TESForm* apCopy)
+void Copy_Class::CopyGrassData(TESForm* apCopy)
 {
     TESGrass* pcopy;
     pcopy = dynamic_cast<TESGrass*>(apCopy);
     if (!pcopy)
         return;
-    ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents(pcopy);
-    __memcpy(((R00624700*)this)->_ref_00624700(), ((R00624700*)pcopy)->_ref_00624700(), 0x20);
+    ((Copy_Class_005e78f0*)this)->TESForm_CopyAllComponents(pcopy);
+    __memcpy(((GetExtraPartList_R*)this)->GetExtraPartList(), ((GetExtraPartList_R*)pcopy)->GetExtraPartList(), 0x20);
 }
 
 struct Flt
 {
     operator unsigned int();
 };
-struct FUN_0050a550_shell
+struct TESGrass_GetModelPath_Class
 {
     char _pad[0x34];
     Flt _34;
@@ -392,38 +395,38 @@ struct FUN_0050a550_shell
 // @fnv 0x0050a550
 // src: COMMUNITY 0x0050a550
 // pdb: TESGrass::GetModel | TESGrass.obj | debug, object-file run extension, low
-const char* FUN_0050a550_shell::TESGrass_GetModelPath()
+const char* TESGrass_GetModelPath_Class::TESGrass_GetModelPath()
 {
     return _34 ? (const char*)(unsigned int)_34 : "";
 }
 
-extern const double DAT_01023128;
-struct FUN_00509af0_shell
+extern const double kDouble_0p0174533;
+struct GetFloatValue_Class
 {
     char _pad[0x4A];
     unsigned char m_4A;
     float GetFloatValue();
 };
-// Returns m_4A multiplied by DAT_01023128 as a float.
+// Returns m_4A multiplied by kDouble_0p0174533 as a float.
 // @fnv 0x00509af0
-float FUN_00509af0_shell::GetFloatValue()
+float GetFloatValue_Class::GetFloatValue()
 {
-    return (float)(m_4A * DAT_01023128);
+    return (float)(m_4A * kDouble_0p0174533);
 }
 
-struct FUN_00509b40_shell
+struct IsFlagSet_Class
 {
     char _pad[0x64];
     char m_flags;
     bool IsFlagSet();
 };
 // @fnv 0x00509b40
-bool FUN_00509b40_shell::IsFlagSet()
+bool IsFlagSet_Class::IsFlagSet()
 {
     return (m_flags & 1) ? true : false;
 }
 
-struct FUN_00509b60_Struct
+struct SetFlag_Struct
 {
     char _pad[0x64];
     char m_64;
@@ -431,12 +434,12 @@ struct FUN_00509b60_Struct
 };
 // Sets or clears bit 0 of m_64 according to value.
 // @fnv 0x00509b60
-void FUN_00509b60_Struct::SetFlag(bool abSet)
+void SetFlag_Struct::SetFlag(bool abSet)
 {
     abSet ? m_64 |= 1 : m_64 &= ~1;
 }
 
-struct FUN_00509c40_shell
+struct TESGrass_SetFitToSlope_Class
 {
     char _pad[0x64];
     char m_64;
@@ -444,13 +447,13 @@ struct FUN_00509c40_shell
 };
 // @fnv 0x00509c40
 // src: COMMUNITY 0x00509c40
-void FUN_00509c40_shell::TESGrass_SetFitToSlope(bool abSet)
+void TESGrass_SetFitToSlope_Class::TESGrass_SetFitToSlope(bool abSet)
 {
     abSet ? m_64 |= 4 : m_64 &= ~4;
 }
 
 extern double _gModifierZero;
-struct FUN_00509de0_class
+struct TESGrass_SetPositionRange_Class
 {
     char _pad[0x54];
     float m_54;
@@ -459,7 +462,7 @@ struct FUN_00509de0_class
 // Stores v in m_54 and returns true when v is between _gModifierZero and 512.0, otherwise returns false.
 // @fnv 0x00509de0
 // src: COMMUNITY 0x00509de0
-bool FUN_00509de0_class::TESGrass_SetPositionRange(float afValue)
+bool TESGrass_SetPositionRange_Class::TESGrass_SetPositionRange(float afValue)
 {
     if (afValue >= _gModifierZero && afValue <= 512.0)
     {
@@ -471,7 +474,7 @@ bool FUN_00509de0_class::TESGrass_SetPositionRange(float afValue)
 
 extern double _gModifierZero;
 
-struct FUN_00509e20_shell
+struct TESGrass_SetHeightRange_Class
 {
     char pad_58[0x58];
     float m_58;
@@ -481,7 +484,7 @@ struct FUN_00509e20_shell
 // Stores value in m_58 and returns true when value is between _gModifierZero and 1.0; otherwise returns false.
 // @fnv 0x00509e20
 // src: COMMUNITY 0x00509e20
-bool FUN_00509e20_shell::TESGrass_SetHeightRange(float value)
+bool TESGrass_SetHeightRange_Class::TESGrass_SetHeightRange(float value)
 {
     if (value >= _gModifierZero && value <= 1.0)
     {
@@ -492,7 +495,7 @@ bool FUN_00509e20_shell::TESGrass_SetHeightRange(float value)
 }
 
 extern double _gModifierZero;
-struct FUN_00509e60_Holder
+struct TESGrass_SetColorRange_Holder
 {
     char _pad[0x5c];
     float m_5c;
@@ -501,7 +504,7 @@ struct FUN_00509e60_Holder
 // Stores v in m_5c and returns true when v is between _gModifierZero and 1.0; otherwise returns false.
 // @fnv 0x00509e60
 // src: COMMUNITY 0x00509e60
-bool FUN_00509e60_Holder::TESGrass_SetColorRange(float afValue)
+bool TESGrass_SetColorRange_Holder::TESGrass_SetColorRange(float afValue)
 {
     if (afValue >= _gModifierZero && afValue <= 1.0)
     {
@@ -513,7 +516,7 @@ bool FUN_00509e60_Holder::TESGrass_SetColorRange(float afValue)
 
 extern double _gModifierZero;
 extern double g_d100;
-struct FUN_00509ea0_Class
+struct TESGrass_SetWavePeriod_Class
 {
     char _pad[0x60];
     float m_60;
@@ -522,7 +525,7 @@ struct FUN_00509ea0_Class
 // Stores value in m_60 and returns true when value is greater than _gModifierZero and at most g_d100; otherwise returns false.
 // @fnv 0x00509ea0
 // src: COMMUNITY 0x00509ea0
-bool FUN_00509ea0_Class::TESGrass_SetWavePeriod(float value)
+bool TESGrass_SetWavePeriod_Class::TESGrass_SetWavePeriod(float value)
 {
     if (value > _gModifierZero && value <= g_d100)
     {
@@ -553,14 +556,15 @@ struct CcBase
     unsigned int unk2c;
 };
 
-struct FUN_00509cc0 : CcBase, CcSub
+struct TESGrass_View : CcBase, CcSub
 {
-    virtual ~FUN_00509cc0();
+    virtual ~TESGrass_View();
 };
 
 // Empty destructor for a class deriving from CcBase and CcSub.
 // @fnv 0x00509cc0
-FUN_00509cc0::~FUN_00509cc0()
+// src: GUESS 0x00509cc0 (confidence: medium)
+TESGrass_View::~TESGrass_View()
 {}
 
 struct ResetState
@@ -569,7 +573,7 @@ struct ResetState
 };
 void __cdecl BSEndian_00407a90(void* destination, unsigned char reset);
 void __cdecl BSEndian_00401080(void* destination, unsigned char reset);
-// Resets the grass data members by calling FUN_00407a90 on one field and FUN_00401080 on five others with zero-initialized ResetState values.
+// Resets the grass data members by calling BSEndian on one field and BSEndian on five others with zero-initialized ResetState values.
 // @fnv 0x0050a120
 // src: XBOX_DEBUG_PDB 0x0050a120
 // pdb: TESGrass::GRASS_DATA::Endian | TESGrass.obj | debug, call graph (shared callers), high
@@ -617,7 +621,7 @@ class B50F600ModelLoader
 extern B50F600ModelLoader* g_pkB50F600ModelLoader;
 
 class B50F600Ref;
-const char* __cdecl TESModel_GetModel_004895b0(B50F600Ref* pkRef);
+const char* __cdecl GetModel(B50F600Ref* pkRef);
 
 class B50F600Ref
 {
@@ -717,15 +721,15 @@ class B50F600Ref
     virtual void VFunc170();
     virtual B50F600Node* Get3D(int iIndex);
 
-    bool TESBoundObject_ReplaceModel_0050f600(int pfilename);
+    bool ReplaceModel(int pfilename);
 };
 
 // @fnv 0x0050f600
-// src: XBOX_PDB 0x0050f600
+// src: XBOX_RETAIL_PDB 0x0050f600
 // pdb: TESBoundObject::ReplaceModel | TESObject.obj | retail, vtable slot, high
-bool B50F600Ref::TESBoundObject_ReplaceModel_0050f600(int pfilename)
+bool B50F600Ref::ReplaceModel(int pfilename)
 {
-    g_pkB50F600ModelLoader->ModelLoader_ReleaseFile(TESModel_GetModel_004895b0(this));
+    g_pkB50F600ModelLoader->ModelLoader_ReleaseFile(GetModel(this));
     B50F600Node* pkNode2 = Get3D(0);
     pkNode2->UpdateProperties();
     B50F600UpdateData kUpdateData(0.0f, false, false);
@@ -796,7 +800,7 @@ struct Argument
 
 // Returns true if the form is not TESGrass, base comparison reports a difference, or any compared accessor differs.
 // @fnv 0x0050a2a0
-// src: XBOX_PDB 0x0050a2a0
+// src: XBOX_RETAIL_PDB 0x0050a2a0
 // pdb: TESGrass::Compare | TESGrass.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp

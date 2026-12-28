@@ -13,6 +13,7 @@ struct VersionedDataBlock
 };
 // Reads up to size bytes in chunks of at most 512 into a local buffer, stopping on a zero-length read, and returns the number of bytes read.
 // @fnv 0x00cb14f0
+// src: XBOX_RETAIL_PDB 0x00cb14f0
 // pdb: hkStreamReader::skip | hkStreamReader.obj | retail, vtable slot, high
 // pdb params: nbytes
 // pdb locals: buf
@@ -42,6 +43,7 @@ class Stream
 };
 
 // @fnv 0x00cb1550
+// src: XBOX_DEBUG_PDB 0x00cb1550
 // pdb: hkStreamReader::readChar | hkStreamReader.obj | debug, object-file gap fill, medium
 // pdb locals: c
 int Stream::ReadChar()
@@ -52,21 +54,21 @@ int Stream::ReadChar()
     return -1;
 }
 
-struct S_00cb1570
+struct hkStreamReader
 {
     int ReturnOne(void* pArg);
 };
 // @fnv 0x00cb1570
-// src: GUESS 0x00cb1570 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x00cb1570
 // pdb: hkStreamReader::setMark | hkStreamReader.obj | debug, vtable slot, medium
 // pdb params: markLimit
-int S_00cb1570::ReturnOne(void* pArg)
+int hkStreamReader::ReturnOne(void* pArg)
 {
     return 1;
 }
 
 // @fnv 0x00cb1580
-// src: GUESS 0x00cb1580 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x00cb1580
 // pdb: hkStreamReader::rewindToMark | hkStreamReader.obj | debug, vtable slot, medium
 int __cdecl Object_ReturnOne()
 {
@@ -86,7 +88,7 @@ struct CB1590Object
 };
 
 // @fnv 0x00cb1590
-// src: GUESS 0x00cb1590 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x00cb1590
 // pdb: hkStreamReader::seek | hkStreamReader.obj | debug, vtable slot, medium
 // pdb params: offset, whence
 int CB1590Object::ReturnOne(const void* a, const void* b) const
@@ -117,7 +119,7 @@ CB15B0Bool CB15B0Object::hkStreamReader_markSupported() const
 }
 
 // @fnv 0x00cb15a0
-// src: HAVOK_SRC 0x00cb15a0
+// src: XBOX_DEBUG_PDB 0x00cb15a0
 // pdb: hkStreamReader::tell | hkStreamReader.obj | debug, upstream name already matches, high
 int hkStreamReader_tell()
 {

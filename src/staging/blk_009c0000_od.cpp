@@ -16,37 +16,37 @@
 
 struct hkVector4;
 void __cdecl SetNiPoint3FromHkVector4(hkVector4 const&, void*);
-struct FUN_009c1a50_shell
+struct GetTESReputationList_Class
 {
-    void* FUN_009c1a50();
+    void* GetTESReputationList();
     void __thiscall bhkPickData_NiGetLength(hkVector4 const& v);
 };
 // @fnv 0x009c1a20
 // src: COMMUNITY 0x009c1a20
-void __thiscall FUN_009c1a50_shell::bhkPickData_NiGetLength(hkVector4 const& aVector)
+void __thiscall GetTESReputationList_Class::bhkPickData_NiGetLength(hkVector4 const& aVector)
 {
-    SetNiPoint3FromHkVector4(aVector, FUN_009c1a50());
+    SetNiPoint3FromHkVector4(aVector, GetTESReputationList());
 }
 
-struct FUN_009c8600_Class
+struct BGSCameraShot_IsFirstPerson_Class
 {
     bool __thiscall BGSCameraShot_IsFirstPerson();
 };
 
 // @fnv 0x009c8600
 // src: COMMUNITY 0x009c8600
-bool __thiscall FUN_009c8600_Class::BGSCameraShot_IsFirstPerson()
+bool __thiscall BGSCameraShot_IsFirstPerson_Class::BGSCameraShot_IsFirstPerson()
 {
     return (reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x44)[0] & 8) ? true : false;
 }
 
-struct FUN_009c8620_class
+struct IsFlagSet_Class
 {
     bool IsFlagSet() const;
 };
 
 // @fnv 0x009c8620
-bool FUN_009c8620_class::IsFlagSet() const
+bool IsFlagSet_Class::IsFlagSet() const
 {
     return (*(const int*)((const char*)this + 0x44) & 0x10) ? true : false;
 }
@@ -55,62 +55,62 @@ struct Flt
 {
     operator unsigned int();
 };
-struct FUN_009c8660_Class
+struct BGSCameraShot_View
 {
     void BGSCameraShot_GetTargetNode();
 };
 // @fnv 0x009c8660
-// src: XBOX_PDB 0x009c8660
+// src: XBOX_DEBUG_PDB 0x009c8660
 // pdb: BGSCameraShot::GetTargetNode | DebugTextVATS.obj | debug, upstream name already matches, high
-void FUN_009c8660_Class::BGSCameraShot_GetTargetNode()
+void BGSCameraShot_View::BGSCameraShot_GetTargetNode()
 {
     ((Flt*)((char*)this + 0x64))->operator unsigned int();
 }
 
-extern int DAT_01090874;
+extern int CombatProcedure_vtable;
 
-struct FUN_009ca6c0_class
+struct DestroyRangedBase_Class
 {
-    void SetVirtualTable_009ca6c0();
+    void DestroyRangedBase();
 };
 
 // @fnv 0x009ca6c0
 // src: GUESS 0x009ca6c0 (confidence: low)
-void FUN_009ca6c0_class::SetVirtualTable_009ca6c0()
+void DestroyRangedBase_Class::DestroyRangedBase()
 {
-    *(int*)this = (int)&DAT_01090874;
+    *(int*)this = (int)&CombatProcedure_vtable;
 }
 
-struct FUN_009d1b30_class
+struct GetFloatAtOffset50_Class
 {
     float GetFloatAtOffset50() const;
 };
 
 // @fnv 0x009d1b30
-float FUN_009d1b30_class::GetFloatAtOffset50() const
+float GetFloatAtOffset50_Class::GetFloatAtOffset50() const
 {
     return *(const float*)((const char*)this + 0x50);
 }
 
-struct FUN_006e4820_Class
+struct IsOther_Class
 {
-    void IsLedgeCover_006e4820();
+    void IsOther();
 };
 
-struct FUN_009d3370_Class
+struct CombatCoverLocation
 {
     void CombatCoverLocation_IsLedgeCover();
 };
 
 // @fnv 0x009d3370
-// src: XBOX_PDB 0x009d3370
+// src: XBOX_DEBUG_PDB 0x009d3370
 // pdb: CombatCoverLocation::IsLedgeCover | CombatCoverMap.obj | debug, upstream name already matches, high
-void FUN_009d3370_Class::CombatCoverLocation_IsLedgeCover()
+void CombatCoverLocation::CombatCoverLocation_IsLedgeCover()
 {
-    ((FUN_006e4820_Class*)((char*)this + 0x14))->IsLedgeCover_006e4820();
+    ((IsOther_Class*)((char*)this + 0x14))->IsOther();
 }
 
-struct FUN_009d7c40_Class
+struct CombatState_View
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -176,44 +176,44 @@ struct FUN_009d7c40_Class
 };
 
 // @fnv 0x009d7c40
-// src: XBOX_PDB 0x009d7c40
+// src: XBOX_DEBUG_PDB 0x009d7c40
 // pdb: CombatState::TryReserveSecondaryCoverLocation | CombatProcedureMove.obj | debug, upstream name already matches, high
-void FUN_009d7c40_Class::CombatState_TryReserveSecondaryCoverLocation()
+void CombatState_View::CombatState_TryReserveSecondaryCoverLocation()
 {
     CombatState_TryReserveCoverLocation(m_e8);
 }
 
-struct FUN_009d7c60_class
+struct GetByteAtOffsetE1_Class
 {
     char GetByteAtOffsetE1();
 };
 
 // @fnv 0x009d7c60
-char FUN_009d7c60_class::GetByteAtOffsetE1()
+char GetByteAtOffsetE1_Class::GetByteAtOffsetE1()
 {
     return reinterpret_cast<char*>(this)[0xe1];
 }
 
-struct FUN_009d9f00_Class
+struct Projectile_GetSecondaryItemChange_Class
 {
     unsigned int __thiscall Projectile_GetSecondaryItemChange();
 };
 
 // @fnv 0x009d9f00
 // src: XBOX_PDB 0x009d9f00
-unsigned int __thiscall FUN_009d9f00_Class::Projectile_GetSecondaryItemChange()
+unsigned int __thiscall Projectile_GetSecondaryItemChange_Class::Projectile_GetSecondaryItemChange()
 {
     return *(unsigned int*)((char*)this + 0x144);
 }
 
-struct FUN_009d9f40_Class
+struct GetBGSRagdollList_Class
 {
     void* CombatGroup_GetLastSearchAreaUpdateTimer();
 };
 
 // @fnv 0x009d9f40
 // src: XBOX_PDB 0x009d9f40
-void* FUN_009d9f40_Class::CombatGroup_GetLastSearchAreaUpdateTimer()
+void* GetBGSRagdollList_Class::CombatGroup_GetLastSearchAreaUpdateTimer()
 {
     return reinterpret_cast<char*>(this) + 0xE0;
 }
@@ -224,7 +224,7 @@ void* FUN_009d9f40_Class::CombatGroup_GetLastSearchAreaUpdateTimer()
 // src: XBOX_PDB 0x009dfd50
 void* PathBuilder::BSSimpleArray_VirtualPathingNode_1024_GetLast()
 {
-    return GetElementAddress30_006e8f40((char*)m_pAllocator - 1);
+    return GetB((char*)m_pAllocator - 1);
 }
 
 
@@ -238,6 +238,7 @@ struct VATS
 };
 
 // @fnv 0x009c8a90
+// src: XBOX_DEBUG_PDB 0x009c8a90
 // pdb: VATS::QuitVATSPlayback | VATS.obj | debug, object-file gap fill, medium
 // pdb params: apObject, apExtra
 void VATS::SetPointers(void* pFirst, void* pSecond)
@@ -247,7 +248,7 @@ void VATS::SetPointers(void* pFirst, void* pSecond)
     QuitVATSPlayback(true, true);
 }
 
-struct FUN_009c1aa0_Class
+struct CopyRayCastOutput_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -266,18 +267,18 @@ struct FUN_009c1aa0_Class
     int m_38;
     int m_3c;
     int m_40;
-    FUN_009c1aa0_Class& __thiscall ProcessEntries_009c1aa0(FUN_009c1aa0_Class const& src);
-    void __thiscall FUN_009c1b00(int);
+    CopyRayCastOutput_Class& __thiscall CopyRayCastOutput(CopyRayCastOutput_Class const& src);
+    void __thiscall CopyRayCastCollectorOutput_Class(int);
 };
-// Copies src into this: calls FUN_009c1b00 on src, copies 8 ints from offset 8 and m_40.
+// Copies src into this: calls CopyRayCastCollectorOutput_Class on src, copies 8 ints from offset 8 and m_40.
 // @fnv 0x009c1aa0
-// src: GUESS 0x009c1aa0 (confidence: low)
+// src: GUESS 0x009c1aa0 (confidence: medium)
 // pdb: hkpShapeRayCastOutput::operator= | Projectile.obj | debug, object-file run extension, low
 // pdb params: __that
 // pdb locals: S1
-FUN_009c1aa0_Class& __thiscall FUN_009c1aa0_Class::ProcessEntries_009c1aa0(FUN_009c1aa0_Class const& aSource)
+CopyRayCastOutput_Class& __thiscall CopyRayCastOutput_Class::CopyRayCastOutput(CopyRayCastOutput_Class const& aSource)
 {
-    FUN_009c1b00((int)&aSource);
+    CopyRayCastCollectorOutput_Class((int)&aSource);
     for (unsigned int i = 0; i < 8; ++i)
         ((int*)this)[i + 8] = ((int*)&aSource)[i + 8];
     m_40 = aSource.m_40;
@@ -288,7 +289,7 @@ struct T_
 {
     void __thiscall SetValue(void*);
 };
-struct FUN_009c1b00
+struct CopyRayCastCollectorOutput_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -298,13 +299,14 @@ struct FUN_009c1b00
     int m_14;
     int m_18;
     int m_1c;
-    FUN_009c1b00* __thiscall Set(FUN_009c1b00 const* s);
+    CopyRayCastCollectorOutput_Class* __thiscall Set(CopyRayCastCollectorOutput_Class const* s);
 };
 // @fnv 0x009c1b00
+// src: GUESS 0x009c1b00 (confidence: medium)
 // pdb: hkpShapeRayCastCollectorOutput::operator= | Projectile.obj | debug, object-file run extension, low
 // pdb params: __that
 // pdb locals: S2
-FUN_009c1b00* FUN_009c1b00::Set(FUN_009c1b00 const* apSource)
+CopyRayCastCollectorOutput_Class* CopyRayCastCollectorOutput_Class::Set(CopyRayCastCollectorOutput_Class const* apSource)
 {
     ((T_*)this)->SetValue((void*)apSource);
     m_10 = apSource->m_10;
@@ -314,34 +316,34 @@ FUN_009c1b00* FUN_009c1b00::Set(FUN_009c1b00 const* apSource)
     return this;
 }
 
-extern int DAT_01090568;
-extern int DAT_01090584;
-extern int DAT_01090594;
+extern int ProjectileListener_vtable;
+extern int ProjectileListener_vtable_01090584;
+extern int ProjectileListener_vtable_01090594;
 struct Call741e0
 {
-    void FUN_00c741e0(int);
+    void bhkCharacterController_Class(int);
 };
-struct FUN_009c6440_Class
+struct ProjectileListener
 {
     int ProjectileListener_ProjectileListener(int arInfo, int apProjectile);
 };
 // @fnv 0x009c6440
-// src: EXE 0x009c6440
+// src: XBOX_RETAIL_PDB 0x009c6440
 // pdb: ProjectileListener::ProjectileListener | ProjectileListener.obj | retail, upstream name already matches, high
 // pdb params: arInfo, apProjectile
-int FUN_009c6440_Class::ProjectileListener_ProjectileListener(int arInfo, int apProjectile)
+int ProjectileListener::ProjectileListener_ProjectileListener(int arInfo, int apProjectile)
 {
-    ((Call741e0*)this)->FUN_00c741e0(arInfo);
-    *(int*)this = (int)&DAT_01090594;
-    *(int*)((char*)this + 0x3e0) = (int)&DAT_01090584;
-    *(int*)((char*)this + 0x410) = (int)&DAT_01090568;
+    ((Call741e0*)this)->bhkCharacterController_Class(arInfo);
+    *(int*)this = (int)&ProjectileListener_vtable_01090594;
+    *(int*)((char*)this + 0x3e0) = (int)&ProjectileListener_vtable_01090584;
+    *(int*)((char*)this + 0x410) = (int)&ProjectileListener_vtable;
     *(int*)((char*)this + 0x650) = apProjectile;
     return (int)this;
 }
 
 extern "C" NiAVObject* __cdecl bhkUtilFunctions_GetNiAVObject(NiAVObject* apCollidable);
 
-// Converts object via FUN_00c7fa90 and, if the result is non-null, returns the TESObjectREFR obtained from it; otherwise returns null.
+// Converts object via GetNiAVObject and, if the result is non-null, returns the TESObjectREFR obtained from it; otherwise returns null.
 // @fnv 0x009c69e0
 // pdb: ProjectileListener::GetObjectREFR | ProjectileListener.obj | debug, object-file run extension, low
 // pdb params: apCollidable
@@ -355,32 +357,32 @@ TESObjectREFR* GetReferenceFromObject(NiAVObject* object)
     return reference;
 }
 
-extern unsigned char DAT_011f9424;
+extern unsigned char g_bFullScreenMotionBlurVATS;
 
 // @fnv 0x009c7190
 // src: XBOX_PDB 0x009c7190
 void BSShaderManager_SetFullScreenMotionBlurVATS(unsigned char value)
 {
-    DAT_011f9424 = value;
+    g_bFullScreenMotionBlurVATS = value;
 }
 
-extern unsigned char DAT_012677cc;
+extern unsigned char g_bVATSReplayActive;
 
 // @fnv 0x009c86a0
 // src: XBOX_PDB 0x009c86a0
 void bhkWorld_SetVatsReplay(unsigned char value)
 {
-    DAT_012677cc = value;
+    g_bVATSReplayActive = value;
 }
 
-struct FUN_009ca4c0_shell
+struct VATS_COMMAND
 {
     void VATS_COMMAND_dtor();
 };
 
 void __cdecl Deallocate(void*);
 
-struct FUN_009c8870_Class : FUN_009ca4c0_shell
+struct VATS_COMMAND_ScalarDtor_Class : VATS_COMMAND
 {
     void* VATS_COMMAND_ScalarDtor(unsigned int flags);
 };
@@ -389,7 +391,7 @@ struct FUN_009c8870_Class : FUN_009ca4c0_shell
 // @fnv 0x009c8870
 // src: XBOX_DEBUG_PDB 0x009c8870
 // pdb: VATS_COMMAND::`scalar deleting destructor' | VATS.obj | debug, call graph (shared callers), high
-void* FUN_009c8870_Class::VATS_COMMAND_ScalarDtor(unsigned int flags)
+void* VATS_COMMAND_ScalarDtor_Class::VATS_COMMAND_ScalarDtor(unsigned int flags)
 {
     VATS_COMMAND_dtor();
     if (flags & 1)
@@ -404,17 +406,17 @@ struct PathingRequestAvoidPointer
     PathingAvoidNodeArray* p;
     PathingRequestAvoidPointer& operator=(PathingRequestAvoidPointer const&);
 };
-struct FUN_009d7c80_Class
+struct CombatProcedureMove
 {
     bool CombatProcedureMove_CreatePath();
     void UpdateOutput(PathingRequestAvoidPointer*);
     bool CreatePath(PathingRequestAvoidPointer*);
 };
 // @fnv 0x009d7c80
-// src: XBOX_PDB 0x009d7c80
+// src: XBOX_DEBUG_PDB 0x009d7c80
 // pdb: CombatProcedureMove::CreatePath | CombatProcedureMove.obj | debug, call graph, high
 // pdb locals: spavoidNodeArray
-bool FUN_009d7c80_Class::CombatProcedureMove_CreatePath()
+bool CombatProcedureMove::CombatProcedureMove_CreatePath()
 {
     PathingRequestAvoidPointer t(0);
     UpdateOutput(&t);
@@ -423,7 +425,7 @@ bool FUN_009d7c80_Class::CombatProcedureMove_CreatePath()
 
 extern int xiShotIndex;
 
-struct FUN_009c6a30 : SL
+struct ConstructVatsState_Class : SL
 {
     int a_8;
     int a_c;
@@ -441,11 +443,12 @@ struct FUN_009c6a30 : SL
     int a_3c;
     int a_40;
     int a_44;
-    FUN_009c6a30();
+    ConstructVatsState_Class();
 };
 
 // @fnv 0x009c6a30
-FUN_009c6a30::FUN_009c6a30() : a_34(0)
+// src: GUESS 0x009c6a30 (confidence: medium)
+ConstructVatsState_Class::ConstructVatsState_Class() : a_34(0)
 {
     a_8 = 0;
     xiShotIndex = 0;
@@ -480,7 +483,7 @@ struct CF845
     CF845(int);
 };
 
-struct FUN_009c1a00_Class
+struct ConstructCF845_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -498,44 +501,44 @@ struct FUN_009c1a00_Class
 // @fnv 0x009c1a00
 // pdb: bhkPickData::GetLength | Projectile.obj | debug, object-file run extension, low
 // pdb params: arLength
-CF845* __thiscall FUN_009c1a00_Class::ConstructCF845(CF845* pObject)
+CF845* __thiscall ConstructCF845_Class::ConstructCF845(CF845* pObject)
 {
     pObject->CF845::CF845(m_24);
     return pObject;
 }
 
-struct FUN_0058d510_class
+struct BGSCameraShot
 {
     NiPoint3* GetTargetPos(NiPoint3*);
 };
 
 
-struct FUN_0070c3b0_Dummy
+struct PlayerCharacter_GetEyeHeight_Dummy
 {
 };
 
-extern FUN_0070c3b0_Dummy* _g_thePlayer;
-extern TESObjectREFR* DAT_011f21f0;
+extern PlayerCharacter_GetEyeHeight_Dummy* _g_thePlayer;
+extern TESObjectREFR* g_pkPlayer9c9_011f21f0;
 
 NiPoint3* __fastcall NiAVObject_GetWorldTranslate(int);
-float __fastcall PlayerCharacter_GetEyeHeight(FUN_0070c3b0_Dummy*);
+float __fastcall PlayerCharacter_GetEyeHeight(PlayerCharacter_GetEyeHeight_Dummy*);
 
-struct FUN_009c8ac0_class
+struct GetTargetPos_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
     int m_8;
     int m_iThirdValue;
-    FUN_0058d510_class* m_10;
+    BGSCameraShot* m_10;
 
     NiPoint3* VATS_GetCamshotTargetPos(NiPoint3*);
 };
 
 // @fnv 0x009c8ac0
-// src: COMMUNITY 0x009c8ac0
+// src: XBOX_DEBUG_PDB 0x009c8ac0
 // pdb: VATS::GetTargetPos | VATS.obj | debug, object-file gap fill, medium
 // pdb locals: pos
-NiPoint3* FUN_009c8ac0_class::VATS_GetCamshotTargetPos(NiPoint3* result)
+NiPoint3* GetTargetPos_Class::VATS_GetCamshotTargetPos(NiPoint3* result)
 {
     NiPoint3 point = NiPoint3::ZERO;
 
@@ -550,7 +553,7 @@ NiPoint3* FUN_009c8ac0_class::VATS_GetCamshotTargetPos(NiPoint3* result)
     {
         float offset[sizeof(NiPoint3) / sizeof(float)];
         // The original Set at 0x00416870 returns this in EAX; preserve that result here.
-        point = NiAVObject_GetWorldTranslate(DAT_011f21f0->GetReferenceType())
+        point = NiAVObject_GetWorldTranslate(g_pkPlayer9c9_011f21f0->GetReferenceType())
                     ->operator+(((*reinterpret_cast<NiPoint3*>(offset)).*reinterpret_cast<NiPoint3& (NiPoint3::*)(float, float, float)>(
                         &NiPoint3::Set))(0.0f, 0.0f, PlayerCharacter_GetEyeHeight(_g_thePlayer)));
     }
@@ -559,12 +562,12 @@ NiPoint3* FUN_009c8ac0_class::VATS_GetCamshotTargetPos(NiPoint3* result)
     return result;
 }
 
-extern int DAT_01090aec;
-struct FUN_009ca680
+extern int CombatProcedureAttackLow_vtable;
+struct CombatProcedure_View
 {
-    FUN_009ca680();
+    CombatProcedure_View();
 };
-struct FUN_009cbad0 : FUN_009ca680
+struct CombatProcedureAttackLow : CombatProcedure_View
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -574,14 +577,15 @@ struct FUN_009cbad0 : FUN_009ca680
     float m_14;
     int m_18;
     int m_1c;
-    FUN_009cbad0();
+    CombatProcedureAttackLow();
 };
-// Initializes the object: stores the address of DAT_01090aec and zeroes m_10, m_14 and m_1c.
+// Initializes the object: stores the address of CombatProcedureAttackLow_vtable and zeroes m_10, m_14 and m_1c.
 // @fnv 0x009cbad0
+// src: XBOX_DEBUG_PDB 0x009cbad0
 // pdb: CombatProcedureAttackLow::CombatProcedureAttackLow | CombatProcedureAttackLow.obj | debug, call graph, medium
-FUN_009cbad0::FUN_009cbad0()
+CombatProcedureAttackLow::CombatProcedureAttackLow()
 {
-    m_iWordAt00 = (int)&DAT_01090aec;
+    m_iWordAt00 = (int)&CombatProcedureAttackLow_vtable;
     m_10 = 0;
     m_14 = 0.0f;
     m_1c = 0;
@@ -589,7 +593,7 @@ FUN_009cbad0::FUN_009cbad0()
 
 extern float rangedMax;
 
-struct FUN_009d1b90_Class
+struct CombatState
 {
     char m_iWordAt00[0xa4];
     int m_a4;
@@ -598,49 +602,50 @@ struct FUN_009d1b90_Class
 };
 
 // @fnv 0x009d1b90
+// src: XBOX_DEBUG_PDB 0x009d1b90
 // pdb: CombatState::ClearFiringStartedTimeStamp | CombatProcedureAttackRanged.obj | debug, call graph, high
-void FUN_009d1b90_Class::SetNegatedTimestamp()
+void CombatState::SetNegatedTimestamp()
 {
     CombatTargetTimestamp timestampValue(-rangedMax);
     m_a4 = *reinterpret_cast<int*>(&timestampValue.fTimeStamp);
 }
 
-struct FUN_00997520_Class
+struct CombatCoverSearchInfo
 {
     void CoverSearch_Set(int);
 };
-struct FUN_009d7c00_Class
+struct ForwardToSub_Class
 {
     char pad[0x128];
-    FUN_00997520_Class sub;
+    CombatCoverSearchInfo sub;
     void __thiscall ForwardToSub(int);
 };
 // @fnv 0x009d7c00
-void FUN_009d7c00_Class::ForwardToSub(int aiValue)
+void ForwardToSub_Class::ForwardToSub(int aiValue)
 {
     sub.CoverSearch_Set(aiValue);
 }
 
-struct FUN_009c5ee0_sub
+struct ProjectileTarget_ProjectileTarget_sub
 {
     unsigned int unk00;
     void Init(int value);
 };
 
-class FUN_009c5ee0_cls
+class ProjectileTarget_ProjectileTarget_Class
 {
   public:
     unsigned int m_00;
-    FUN_009c5ee0_sub m_04;
+    ProjectileTarget_ProjectileTarget_sub m_04;
     NiPoint3 m_08;
-    FUN_009c5ee0_cls* ProjectileTarget_ProjectileTarget();
+    ProjectileTarget_ProjectileTarget_Class* ProjectileTarget_ProjectileTarget();
 };
 
 // Clears m_00, calls m_04.Init(0), copies NiPoint3::ZERO into m_08, and returns this.
 // @fnv 0x009c5ee0
 // src: XBOX_PDB 0x009c5ee0
 // pdb: ProjectileTarget::ProjectileTarget | Projectile.obj | debug, object-file run extension, low
-FUN_009c5ee0_cls* FUN_009c5ee0_cls::ProjectileTarget_ProjectileTarget()
+ProjectileTarget_ProjectileTarget_Class* ProjectileTarget_ProjectileTarget_Class::ProjectileTarget_ProjectileTarget()
 {
     m_00 = 0;
     m_04.Init(0);
@@ -650,21 +655,21 @@ FUN_009c5ee0_cls* FUN_009c5ee0_cls::ProjectileTarget_ProjectileTarget()
 
 struct OrientationSource
 {
-    float __thiscall GetGravity_00966980();
+    float __thiscall BGSProjectile_GetGravity();
 };
 struct OrientationObject
 {
     void** vtable;
-    float __thiscall FUN_00931d70();
+    float __thiscall MobileObject_GetLooking();
     void __thiscall MobileObject_SetLooking(float value);
-    OrientationSource* __thiscall FUN_004181e0();
+    OrientationSource* __thiscall Actor_GetActorBase();
     void __thiscall SetOrientationFromDirection(NiPoint3 input);
 };
 extern "C" float __cdecl atanf(float);
 extern "C" float __cdecl GetDirectionAngle(NiPoint3*);
-extern "C" float __cdecl FUN_00408840(float);
-extern const double DAT_01012060;
-extern const double DAT_01018c00;
+extern "C" float __cdecl FloatAbs_00408840(float);
+extern const double _gModifierZero_01012060;
+extern const double kDouble_2p5;
 typedef void*(__thiscall* GetContextFn)(OrientationObject*);
 typedef float(__thiscall* GetAngleFn)(OrientationObject*, int);
 typedef void(__thiscall* SetAngleFn)(OrientationObject*, float);
@@ -680,14 +685,14 @@ void OrientationObject::SetOrientationFromDirection(NiPoint3 aDirection)
     NiPoint3 b = *reinterpret_cast<NiPoint3*>(c);
     b.Unitize_004a0c10();
     float e = ((GetAngleFn*)vtable)[175](this, 0);
-    float d = FUN_00931d70();
-    float a = FUN_004181e0()->GetGravity_00966980();
-    if (a == DAT_01012060)
+    float d = MobileObject_GetLooking();
+    float a = Actor_GetActorBase()->BGSProjectile_GetGravity();
+    if (a == _gModifierZero_01012060)
     {
         d = -atanf(b.z / (1.0f - b.z * b.z));
     }
     e = GetDirectionAngle(&b);
-    if (a == DAT_01012060 || FUN_00408840(e - ((GetAngleFn*)vtable)[175](this, 0)) <= DAT_01018c00)
+    if (a == _gModifierZero_01012060 || FloatAbs_00408840(e - ((GetAngleFn*)vtable)[175](this, 0)) <= kDouble_2p5)
     {
         ((SetAngleFn*)vtable)[177](this, e);
     }
@@ -2193,7 +2198,7 @@ void DialogueCameraX::VATS_Update()
 }
 
 
-class FUN_009c8b90_sub
+class VATS_sub
 {
   public:
     int Q();
@@ -2202,14 +2207,14 @@ class FUN_009c8b90_sub
     void T(int v);
 };
 
-class FUN_009c8b90_cls
+class VATS_View
 {
   public:
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    FUN_009c8b90_sub* m_pEntryObject;
+    VATS_sub* m_pEntryObject;
     int unk14;
     int unk18;
     TESObjectREFR* m_1c;
@@ -2217,10 +2222,10 @@ class FUN_009c8b90_cls
 };
 
 // @fnv 0x009c8b90
-// src: XBOX_PDB 0x009c8b90
+// src: XBOX_RETAIL_PDB 0x009c8b90
 // pdb: VATS::SetFirstProjectile | VATS.obj | retail, upstream name already matches, high
 // pdb params: apProjectile
-void FUN_009c8b90_cls::VATS_SetFirstProjectile(TESObjectREFR* apProjectile)
+void VATS_View::VATS_SetFirstProjectile(TESObjectREFR* apProjectile)
 {
     if (m_pEntryObject != 0)
     {
@@ -2250,40 +2255,40 @@ void FUN_009c8b90_cls::VATS_SetFirstProjectile(TESObjectREFR* apProjectile)
     m_1c = apProjectile;
 }
 
-struct FUN_009d1b70_Class
+struct GetA4_Class
 {
     char pad_0[0xa4];
     CombatTargetTimestamp m_a4;
     CombatTargetTimestamp GetA4();
 };
 // @fnv 0x009d1b70
-CombatTargetTimestamp FUN_009d1b70_Class::GetA4()
+CombatTargetTimestamp GetA4_Class::GetA4()
 {
     return m_a4;
 }
 
-extern "C" double DAT_0108e058;
+extern "C" double kDouble_65536;
 
 
-struct FUN_009d4f50_obj
+struct CombatProcedureEngageTarget_View
 {
     bool CombatController_GetAttackerCanSneak();
     TESObjectREFR* CombatController_GetTarget();
     TESObjectREFR* GetFieldBC();
 };
 
-struct FUN_009d4f50_cls
+struct CombatProcedureEngageTarget
 {
     int unk00;
-    FUN_009d4f50_obj* m_04;
+    CombatProcedureEngageTarget_View* m_04;
     bool CombatProcedureEngageTarget_CanAttackerSneak();
 };
 
 // @fnv 0x009d4f50
-// src: XBOX_PDB 0x009d4f50
+// src: XBOX_RETAIL_PDB 0x009d4f50
 // pdb: CombatProcedureEngageTarget::CanAttackerSneak | CombatProcedureEngageTarget.obj | retail, upstream name already matches, high
 // pdb locals: targetVec, targetLoc, attackerLoc
-bool FUN_009d4f50_cls::CombatProcedureEngageTarget_CanAttackerSneak()
+bool CombatProcedureEngageTarget::CombatProcedureEngageTarget_CanAttackerSneak()
 {
     // Keep the original uninitialized vector buffers and explicit output-parameter call.
     float local24[sizeof(NiPoint3) / sizeof(float)];
@@ -2296,7 +2301,7 @@ bool FUN_009d4f50_cls::CombatProcedureEngageTarget_CanAttackerSneak()
     *reinterpret_cast<NiPoint3*>(local18) = *static_cast<const TESObjectREFR*>(m_04->CombatController_GetTarget())->GetPos();
     *reinterpret_cast<NiPoint3*>(local0c) = *static_cast<const TESObjectREFR*>(m_04->GetFieldBC())->GetPos();
     reinterpret_cast<NiPoint3*>(local18)->SubtractIntoVector(reinterpret_cast<NiPoint3*>(local24), local0c);
-    if (reinterpret_cast<NiPoint3*>(local24)->FUN_004a7290() < DAT_0108e058)
+    if (reinterpret_cast<NiPoint3*>(local24)->BSMultiBound_QShape() < kDouble_65536)
     {
         return false;
     }
@@ -2308,16 +2313,16 @@ struct LinkedObject
     void __thiscall CopyElementsTo(void* aDestArray);
 };
 
-struct FUN_009d9ee0_Class
+struct PathingRequestLOS
 {
     void __thiscall PathingRequestLOS_SetIgnoreLocations(LinkedObject* aLocations);
 };
 
 // @fnv 0x009d9ee0
-// src: XBOX_PDB 0x009d9ee0
+// src: XBOX_DEBUG_PDB 0x009d9ee0
 // pdb: PathingRequestLOS::SetIgnoreLocations | CombatProcedureSearch.obj | debug, upstream name already matches, high
 // pdb params: aLocations
-void FUN_009d9ee0_Class::PathingRequestLOS_SetIgnoreLocations(LinkedObject* aLocations)
+void PathingRequestLOS::PathingRequestLOS_SetIgnoreLocations(LinkedObject* aLocations)
 {
     aLocations->CopyElementsTo(reinterpret_cast<char*>(this) + 0xb4);
 }
@@ -2354,7 +2359,7 @@ struct PathLocStub
     ~PathLocStub();
 };
 
-class FUN_009dad00
+class ConstructActorMover_Class
 {
   public:
     NiPoint3 pos04;
@@ -2385,16 +2390,17 @@ class FUN_009dad00
     int unk80;
     int unk84;
 
-    FUN_009dad00(int param);
-    virtual ~FUN_009dad00();
+    ConstructActorMover_Class(int param);
+    virtual ~ConstructActorMover_Class();
     void Reset(int);
 };
 
 // Initializes the object's fields: zeroes pointers and positions, stores param in unk28, sets unk34 to 0x101, calls Reset(0), and sets unk40/unk42 to 0xffff.
 // @fnv 0x009dad00
+// src: GUESS 0x009dad00 (confidence: medium)
 // pdb: ActorMover::ActorMover | ActorMover.obj | debug, object-file run extension, low
 // pdb params: apActor
-FUN_009dad00::FUN_009dad00(int param)
+ConstructActorMover_Class::ConstructActorMover_Class(int param)
     : pos04(NiPoint3::ZERO), pos10(NiPoint3::ZERO), ptr1C(0), ptr20(0), queue30(0), unk6C(0)
 {
     unk28 = param;
@@ -2422,66 +2428,68 @@ FUN_009dad00::FUN_009dad00(int param)
     unk84 = 0;
 }
 
-extern void* DAT_0109231c;
+extern void* ActorPathHandler_vtable;
 
-struct FUN_009dfd70_Sub
+struct ConstructActorPathHandler_Sub
 {
     int unk00;
 
-    FUN_009dfd70_Sub(int aFlag);
-    ~FUN_009dfd70_Sub();
+    ConstructActorPathHandler_Sub(int aFlag);
+    ~ConstructActorPathHandler_Sub();
 };
 
-struct FUN_009dfd70_cls
+struct ConstructActorPathHandler_Class
 {
     void* m_vptr;
     int m_04;
     int m_08;
-    FUN_009dfd70_Sub m_0c;
-    FUN_009dfd70_Sub m_10;
+    ConstructActorPathHandler_Sub m_0c;
+    ConstructActorPathHandler_Sub m_10;
 
-    FUN_009dfd70_cls(int aA, int aB);
+    ConstructActorPathHandler_Class(int aA, int aB);
 };
 
 // Initializes the object: sets the vtable pointer, stores aA in m_04 and aB in m_08, and default-constructs m_0c and m_10 with 0.
 // @fnv 0x009dfd70
-FUN_009dfd70_cls::FUN_009dfd70_cls(int aA, int aB) : m_vptr(&DAT_0109231c), m_04(aA), m_08(aB), m_0c(0), m_10(0)
+// src: GUESS 0x009dfd70 (confidence: high)
+ConstructActorPathHandler_Class::ConstructActorPathHandler_Class(int aA, int aB) : m_vptr(&ActorPathHandler_vtable), m_04(aA), m_08(aB), m_0c(0), m_10(0)
 {}
 
-struct FUN_009dfe40_Sub
+struct ActorPathHandler_Sub
 {
     int unk00;
 
-    FUN_009dfe40_Sub(int aValue);
-    ~FUN_009dfe40_Sub();
+    ActorPathHandler_Sub(int aValue);
+    ~ActorPathHandler_Sub();
 };
 
-struct FUN_009dfe40_Tail
+struct ActorPathHandler_Tail
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
 
-    FUN_009dfe40_Tail(int aValue);
+    ActorPathHandler_Tail(int aValue);
 };
 
-struct FUN_009dfe40_cls
+struct ActorPathHandler
 {
-    virtual ~FUN_009dfe40_cls();
+    virtual ~ActorPathHandler();
     int m_04;
     int m_08;
-    FUN_009dfe40_Sub m_0c;
-    FUN_009dfe40_Tail m_10;
+    ActorPathHandler_Sub m_0c;
+    ActorPathHandler_Tail m_10;
 
-    FUN_009dfe40_cls(int a1, int a2, int a3, int a4);
+    ActorPathHandler(int a1, int a2, int a3, int a4);
 };
 
 // Initializes m_04, m_08, m_0c and m_10 from the four constructor arguments.
 // @fnv 0x009dfe40
+// src: XBOX_DEBUG_PDB 0x009dfe40
 // pdb: ActorPathHandler::ActorPathHandler | ActorPathHandler.obj | debug, object-file gap fill, medium
 // pdb params: apActor, apActorMover, apPath, apRequest
-FUN_009dfe40_cls::FUN_009dfe40_cls(int aiField04, int aiField08, int aiSubValue, int aiTailValue)
+ActorPathHandler::ActorPathHandler(int aiField04, int aiField08, int aiSubValue, int aiTailValue)
     : m_04(aiField04), m_08(aiField08), m_0c(aiSubValue), m_10(aiTailValue)
 {}
 
@@ -2492,7 +2500,7 @@ class SubObj_b4171
     ~SubObj_b4171();
 };
 
-class FUN_009dfed0_cls
+class ActorPathHandler_View
 {
   public:
     virtual void Update();
@@ -2500,46 +2508,49 @@ class FUN_009dfed0_cls
     unsigned int m_08;
     SubObj_b4171 m_0c;
     SubObj_b4171 m_10;
-    ~FUN_009dfed0_cls();
+    ~ActorPathHandler_View();
 };
 
 // @fnv 0x009dfed0
+// src: XBOX_RETAIL_PDB 0x009dfed0
 // pdb: ActorPathHandler::~ActorPathHandler | ActorPathHandler.obj | retail, call graph, high
-FUN_009dfed0_cls::~FUN_009dfed0_cls()
+ActorPathHandler_View::~ActorPathHandler_View()
 {}
 
-namespace fnv_009ca680 {
-extern int DAT_01090874;
-class FUN_009ca680
+namespace fnv_ConstructCombatProcedure {
+extern int CombatProcedure_vtable;
+class CombatProcedure_View
 {
   public:
     int* m_iWordAt00;
     int m_iWordAt04;
     int m_8;
     int m_iThirdValue;
-    FUN_009ca680();
+    CombatProcedure_View();
 };
 // @fnv 0x009ca680
-FUN_009ca680::FUN_009ca680()
+// src: GUESS 0x009ca680 (confidence: high)
+CombatProcedure_View::CombatProcedure_View()
 {
-    m_iWordAt00 = &DAT_01090874;
+    m_iWordAt00 = &CombatProcedure_vtable;
     m_iWordAt04 = 0;
     m_8 = 0;
     m_iThirdValue = 0;
 }
-}  // namespace fnv_009ca680
+}  // namespace fnv_ConstructCombatProcedure
 
-struct FUN_009c6b30 : BSSimpleList<int>
+struct DestroyCameraShotList_Class : BSSimpleList<int>
 {
     char pad[0x34 - 8];
     NiPointer<NiNode> m_spNode;
-    void FUN_009c6ba0();
-    ~FUN_009c6b30();
+    void ResetCameraShot();
+    ~DestroyCameraShotList_Class();
 };
 // @fnv 0x009c6b30
-FUN_009c6b30::~FUN_009c6b30()
+// src: GUESS 0x009c6b30 (confidence: medium)
+DestroyCameraShotList_Class::~DestroyCameraShotList_Class()
 {
-    FUN_009c6ba0();
+    ResetCameraShot();
 }
 
 namespace ProjectileImpact {
@@ -2550,7 +2561,7 @@ struct ImpPoint
     ImpPoint();
     ImpPoint(float afX, float afY, float afZ);
     ImpPoint SubtractIntoVector(const ImpPoint& arOther) const;
-    float FUN_00457990() const;
+    float Length_00457990() const;
     void Unitize_004a0c10();
     float DotProduct(const ImpPoint& arOther) const;
 };
@@ -2656,7 +2667,7 @@ struct ImpImpact
 {
     char pad00[0x18];
     ImpTexture kTexture;
-    void* FUN_006733e0();
+    void* GetParentQuest_006733e0();
     float BGSImpactData_GetDecalMinWidth();
     float BGSImpactData_GetDecalMaxWidth();
     float GetNestedValue();
@@ -2664,12 +2675,12 @@ struct ImpImpact
     unsigned char CallMemberAtOffset54();
     unsigned char BGSImpactData_GetIsParallax();
     unsigned char BGSImpactData_GetParallaxPasses();
-    float FUN_004a41c0();
-    float FUN_004a40e0();
+    float GetRadius_Class();
+    float GetHealthRegeneration_Class();
     float TESCombatStyle_GetWeaponMinRangeMult();
     unsigned int GetNextFromSubobject();
-    int FUN_005f36f0();
-    float GetEndKeyTime_00508100();
+    int GetPrevPath_005f36f0();
+    float GetEndTime();
     int GetGlobalValue();
     ImpSoundDesc* GetField4C();
     ImpSoundDesc* GetGrass();
@@ -2695,7 +2706,7 @@ struct ImpHit
 
 struct ImpHitList
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
     ImpHit* GetElementPointer16(int aiIndex);
 };
 
@@ -2704,7 +2715,7 @@ struct ImpResults
     int iData[70];
     ImpResults();
     ~ImpResults();
-    ImpHitList* FUN_00413f40();
+    ImpHitList* GetName_Class();
 };
 
 struct ImpDecal
@@ -2973,7 +2984,7 @@ struct ImpShooterProcess
 
 struct ImpShooter
 {
-    ImpShooterProcess* FUN_008d8520();
+    ImpShooterProcess* BSShaderNoLightingProperty_GetBaseTexture();
 };
 
 struct ImpOwnerRef
@@ -2985,8 +2996,8 @@ struct ImpSound
 {
     int iData[3];
     ~ImpSound();
-    void FUN_00ad8b60(float afX, float afY, float afZ);
-    void FUN_00ad8830(int abLoopPlayback);
+    void SetPosition(float afX, float afY, float afZ);
+    void Play(int abLoopPlayback);
 };
 
 struct ImpAudio
@@ -2994,24 +3005,24 @@ struct ImpAudio
     ImpSound BSAudio_GetSoundHandleByFilename(void* apFilename, int aiTypeFlags, ImpSoundDesc* apSettingsContext);
 };
 
-extern Setting DAT_011ce26c;
-extern ImpDecalSystem* DAT_011dea10;
-extern char DAT_011f4a20;
+extern Setting fGunParticleCameraDistance;
+extern ImpDecalSystem* g_TES_011dea10;
+extern char g_rtti;
 ImpCamera* Main_WorldRootCamera();
 bool Main_GetSceneIsComplex();
 bool __cdecl PointInFrustum(ImpPoint aTestLocation, ImpCamera* apCamera, float afDistance);
 void __cdecl Script_SetActionFlag(void* apOwner, ImpExtraList* apExtra, int aiFlags);
-float __cdecl FUN_00476b70(float afMin, float afMax);
-ImpDecal* __cdecl FUN_00622a70(float afSize, int aiFlags);
+float __cdecl RandomFloat_00476b70(float afMin, float afMax);
+ImpDecal* __cdecl DecalCaster_GetInstance(float afSize, int aiFlags);
 float __cdecl RandomFloatTwoPi();
-float __cdecl FUN_00406cc0(float afValue);
+float __cdecl floor_00406cc0(float afValue);
 ImpMaterial* __cdecl bhkShape_Getbhk(void* apShape);
 void* __cdecl hkpGetRigidBody(ImpSurface* apSurface);
 ImpAttachHandle __cdecl bhkWorldObject_GetProperty(void* apObject, void* apType);
 ImpAttach* __cdecl bhkUtilFunctions_GetNiAVObject(ImpSurface* apCollidable);
 void* __cdecl TESObjectREFR_FindReferenceFor3D(ImpAttach* apAttach);
 bool __cdecl BGSDecalManager_IsValidDecalImpact(void* apCollidee, int aeDecalType);
-ImpPoint __cdecl FUN_004a3760(float afScale, const ImpPoint& arPoint);
+ImpPoint __cdecl ComputePositionAtTime_004a3760(float afScale, const ImpPoint& arPoint);
 void __cdecl BSTempEffectParticle_Spawn(ImpCell* apCell, float afLifetime, const char* apParticleFilename, ImpPoint aVector, ImpPoint aPosition,
                           float afScale, int aiFlags, int apFollowObject);
 ImpAudio* BSAudio_QInstance();
@@ -3116,12 +3127,13 @@ struct ImpProjectile
     char pad105[0x1f];
     float m_fLifetime;
 
-    ImpCell* FUN_008d6f30();
+    ImpCell* GetParentCell_008d6f30_2();
     void ApplyImpact(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint* apNormal, int a4, int aiMaterial);
 };
 
 // Applies impact decals, splatter, and sounds to the target surface at apPos using pImpacts and aiMaterial.
 // @fnv 0x009c20e0
+// src: XBOX_DEBUG_PDB 0x009c20e0
 // pdb: Projectile::SpawnCollisionEffects | Projectile.obj | debug, object-file gap fill, medium
 // pdb params: apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aeMaterial
 // pdb locals: distance, bcreateParticles, emat, pimpactData, pcause, pimpactSound1, pset, pimpactSound2, pcell, pw, dir, pcaster, origin, collector, csubtex, ihits, frotation, plastCol, I, pcol, ekey, ematerialB, pshape, pshapeCol ...
@@ -3129,7 +3141,7 @@ void ImpProjectile::ApplyImpact(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint* 
 {
     bool bSplatterTmp = true;
     ImpPoint kDelta = apPos->SubtractIntoVector(*Main_WorldRootCamera()->NiAVObject_GetWorldTranslate());
-    if (Main_GetSceneIsComplex() || kDelta.FUN_00457990() > *DAT_011ce26c.Setting_Float_00403e20() ||
+    if (Main_GetSceneIsComplex() || kDelta.Length_00457990() > *fGunParticleCameraDistance.Float_00403e20() ||
         !PointInFrustum(*apPos, Main_WorldRootCamera(), 32.0f))
         bSplatterTmp = false;
     if (!apTarget || !apTarget->IsActor())
@@ -3144,36 +3156,36 @@ void ImpProjectile::ApplyImpact(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint* 
         ImpImpact* pImpactTmp = pImpacts ? pImpacts->TESObjectWEAP_GetImpactData(iMaterial) : 0;
         if (pImpactTmp)
         {
-            void* m_pDecalData = pImpactTmp->FUN_006733e0();
+            void* m_pDecalData = pImpactTmp->GetParentQuest_006733e0();
             if (m_pDecalData)
             {
                 ImpPoint kNormal = *apNormal;
                 kNormal.Unitize_004a0c10();
                 ImpPoint kPosOut = *apPos;
                 if (m_fLifetime == 0.0)
-                    m_fLifetime = FUN_00476b70(pImpactTmp->BGSImpactData_GetDecalMinWidth(), pImpactTmp->BGSImpactData_GetDecalMaxWidth());
-                ImpDecal* pNewDecal = FUN_00622a70(m_fLifetime, 1);
+                    m_fLifetime = RandomFloat_00476b70(pImpactTmp->BGSImpactData_GetDecalMinWidth(), pImpactTmp->BGSImpactData_GetDecalMaxWidth());
+                ImpDecal* pNewDecal = DecalCaster_GetInstance(m_fLifetime, 1);
                 pNewDecal->DecalCaster_SetCustomPickCollisions(0);
                 pNewDecal->DecalCaster_SetCollision(8, 0);
                 pNewDecal->DecalCaster_SetCollision(0x1d, 0);
-                ImpCell* pCellPtr = FUN_008d6f30();
+                ImpCell* pCellPtr = GetParentCell_008d6f30_2();
                 void* pCellNode = pCellPtr ? pCellPtr->TESObjectCELL_GetbhkWorld() : 0;
                 if (pCellNode)
                 {
                     pNewDecal->DecalCaster_Add(pCellNode);
                     ImpResults kResultsVal;
                     pNewDecal->DecalCaster_GetPenetrations(apPos, &kResultsVal);
-                    int iTheCount = kResultsVal.FUN_00413f40()->FUN_00726070();
+                    int iTheCount = kResultsVal.GetName_Class()->BSstrcat_00726070();
                     float fPathHeading = RandomFloatTwoPi();
-                    unsigned char m_ucClipIdentifier = (int)FUN_00406cc0(FUN_00476b70(0.0f, 4.0f));
+                    unsigned char m_ucClipIdentifier = (int)floor_00406cc0(RandomFloat_00476b70(0.0f, 4.0f));
                     ImpSurface* pLastSurface = 0;
                     for (int i = 0; i < iTheCount; i++)
                     {
-                        ImpSurface* pSurfaceInfo = kResultsVal.FUN_00413f40()->GetElementPointer16(i)->pSurfaceInfo;
+                        ImpSurface* pSurfaceInfo = kResultsVal.GetName_Class()->GetElementPointer16(i)->pSurfaceInfo;
                         if (pSurfaceInfo)
                         {
                             int iSurfaceMaterialCur = aiMaterial;
-                            int iMaterialIndex = kResultsVal.FUN_00413f40()->GetElementPointer16(i)->iMaterialIndex;
+                            int iMaterialIndex = kResultsVal.GetName_Class()->GetElementPointer16(i)->iMaterialIndex;
                             if (iMaterialIndex != -1)
                             {
                                 ImpMaterial* pMaterial = bhkShape_Getbhk(pSurfaceInfo->Modelloader_GetReferencedThis());
@@ -3200,7 +3212,7 @@ void ImpProjectile::ApplyImpact(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint* 
                                     void* pSkinRoot = hkpGetRigidBody(pSurfaceInfo);
                                     if (pSkinRoot)
                                     {
-                                        pAttach = bhkWorldObject_GetProperty(pSkinRoot, &DAT_011f4a20).Modelloader_GetReferencedThis();
+                                        pAttach = bhkWorldObject_GetProperty(pSkinRoot, &g_rtti).Modelloader_GetReferencedThis();
                                         if (pAttach && pAttach->NiAVObject_GetParent())
                                             pAttach = pAttach->NiAVObject_GetParent();
                                     }
@@ -3213,7 +3225,7 @@ void ImpProjectile::ApplyImpact(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint* 
                                 if (!bHasAnimation &&
                                     (!pGeometryRef || !BGSDecalManager_IsValidDecalImpact(pGeometryRef, 1)))
                                     continue;
-                                ImpDecalManager* pManager = DAT_011dea10->TES_GetCellForPoint(*apPos);
+                                ImpDecalManager* pManager = g_TES_011dea10->TES_GetCellForPoint(*apPos);
                                 ImpDecalParams kParamsCur;
                                 kParamsCur.kPosOut = kPosOut;
                                 kParamsCur.kNormal = kNormal;
@@ -3227,9 +3239,9 @@ void ImpProjectile::ApplyImpact(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint* 
                                 kParamsCur.ucFlagC = pImpactTmp->BGSImpactData_GetIsAlphaBlend();
                                 kParamsCur.ucFlagB = pImpactTmp->CallMemberAtOffset54();
                                 kParamsCur.ucFlagA = pImpactTmp->BGSImpactData_GetIsParallax();
-                                kParamsCur.fParallax = pImpactTmp->FUN_004a41c0();
+                                kParamsCur.fParallax = pImpactTmp->GetRadius_Class();
                                 kParamsCur.ucFlagD = pImpactTmp->BGSImpactData_GetParallaxPasses();
-                                kParamsCur.m_fShininess = pImpactTmp->FUN_004a40e0();
+                                kParamsCur.m_fShininess = pImpactTmp->GetHealthRegeneration_Class();
                                 kParamsCur.m_fSpecularStrength = pImpactTmp->TESCombatStyle_GetWeaponMinRangeMult();
                                 kParamsCur.kColor = ImpPoint(
                                     (unsigned char)(pImpactTmp->GetNextFromSubobject() & 0xff) / 255.0,
@@ -3253,7 +3265,7 @@ void ImpProjectile::ApplyImpact(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint* 
                 if (pTexture && *pTexture)
                 {
                     ImpPoint kWorldPosition;
-                    switch (pImpactTmp->FUN_005f36f0())
+                    switch (pImpactTmp->GetPrevPath_005f36f0())
                     {
                     case 0:
                         kWorldPosition = *apNormal;
@@ -3269,14 +3281,14 @@ void ImpProjectile::ApplyImpact(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint* 
                         ImpPoint kSurface = *apNormal;
                         kSurface.Unitize_004a0c10();
                         kWorldPosition =
-                            FUN_004a3760(2.0 * kSurface.DotProduct(kForward), kSurface).SubtractIntoVector(kForward);
+                            ComputePositionAtTime_004a3760(2.0 * kSurface.DotProduct(kForward), kSurface).SubtractIntoVector(kForward);
                         break;
                     }
                     default:
                         kWorldPosition = *apNormal;
                         kWorldPosition.Unitize_004a0c10();
                     }
-                    BSTempEffectParticle_Spawn(FUN_008d6f30(), pImpactTmp->GetEndKeyTime_00508100(), pTexture, kWorldPosition, *apPos, 1.0f, 7,
+                    BSTempEffectParticle_Spawn(GetParentCell_008d6f30_2(), pImpactTmp->GetEndTime(), pTexture, kWorldPosition, *apPos, 1.0f, 7,
                                  0);
                 }
             }
@@ -3284,22 +3296,22 @@ void ImpProjectile::ApplyImpact(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint* 
             if (pOwnerResult && pOwnerResult->Modelloader_GetReferencedThis())
             {
                 ImpShooter* WeaponHitData = pOwnerResult->Modelloader_GetReferencedThis();
-                if (WeaponHitData->FUN_008d8520())
-                    WeaponHitData->FUN_008d8520()->FUN_vtfc(WeaponHitData, *apPos, pImpactTmp->GetGlobalValue(), 0, 0);
+                if (WeaponHitData->BSShaderNoLightingProperty_GetBaseTexture())
+                    WeaponHitData->BSShaderNoLightingProperty_GetBaseTexture()->FUN_vtfc(WeaponHitData, *apPos, pImpactTmp->GetGlobalValue(), 0, 0);
             }
             ImpSoundDesc* SoundAssetTmp = pImpactTmp->GetField4C();
             if (SoundAssetTmp)
             {
                 ImpSound kSound = BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(SoundAssetTmp->TESSound_GetFilename(), 0x4102, SoundAssetTmp);
-                kSound.FUN_00ad8b60(apPos->x, apPos->y, apPos->z);
-                kSound.FUN_00ad8830(0);
+                kSound.SetPosition(apPos->x, apPos->y, apPos->z);
+                kSound.Play(0);
             }
             ImpSoundDesc* pSound2New = pImpactTmp->GetGrass();
             if (pSound2New)
             {
                 ImpSound kSound2 = BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(pSound2New->TESSound_GetFilename(), 0x4102, pSound2New);
-                kSound2.FUN_00ad8b60(apPos->x, apPos->y, apPos->z);
-                kSound2.FUN_00ad8830(0);
+                kSound2.SetPosition(apPos->x, apPos->y, apPos->z);
+                kSound2.Play(0);
             }
         }
     }

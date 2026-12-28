@@ -68,9 +68,9 @@ public:
     ConstraintPacketLocal_00d8* hkVector4_hkVector4(float x, float y, float z, float w);
     void SetValue(ConstraintPacketLocal_00d8* vector);
     void __thiscall SetQuaternionComponentsFromVector(const ConstraintPacketLocal_00d8* vector);
-    ConstraintPacketLocal_00d8& ComputeValue_00e531a0(int parameter);
-    ConstraintPacketLocal_00d8 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    ConstraintPacketLocal_00d8& AddVector4_00e531a0(int parameter);
+    ConstraintPacketLocal_00d8 ComputeVectorSum_00e53260(int parameter);
+    void hkQuaternion_normalize();
 
     void operator=(const ConstraintPacketLocal_00d8& vector);
     float& operator()(int index);
@@ -132,21 +132,21 @@ public:
 #include "../../include/hkStatisticsCollector.h"
 #include "../../include/hkpCdBody.h"
 #include "../../include/hkpCollisionDispatcher.h"
-// hkpTaskHeader_blk_00d80000_o2_rtm_variant: local type (was include/hkpTaskHeader.h, which had no evidence of one real class); no method of it is bound to a named game function
-class hkpTaskHeader_blk_00d80000_o2_rtm_variant {
+// ReadTimerCommandEntry_hkpTaskHeader_blk_o2_rtm_variant: local type (was include/hkpTaskHeader.h, which had no evidence of one real class); no method of it is bound to a named game function
+class ReadTimerCommandEntry_hkpTaskHeader_blk_o2_rtm_variant {
 public:
     int unk00;
     int m_iJobId;
 };
-extern int DAT_010cc4f4;
-void __cdecl Runtime_UpdateState_00d9f6d0(int* p);
-struct FUN_00d85300_Stub {
-    void ComputeValue_00d85300(int*);
+extern int hkpSimulation_vtable;
+void __cdecl finishLoadedObjecthkpSimulation(int* p);
+struct Assign_Class {
+    void Assign(int*);
 };
-struct FUN_00d85a20_Stub : FUN_00d85300_Stub {
+struct CopyStateFrom_Class : Assign_Class {
     int* CopyStateFrom(int* p);
 };
-extern char DAT_01267e30;
+extern char g_vZero_01267e30;
 class FNVDispatchNode {
 public:
     virtual void v00();
@@ -175,7 +175,7 @@ struct AllocIface {
 };
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 void __cdecl hkString_memCpy(void* dst, const void* src, unsigned int size);
-struct FUN_00d85360_cls {
+struct hkpBallAndSocketConstraintData_View {
     void* m_vptr;
     unsigned short m_w04;
     unsigned short m_w06;
@@ -198,10 +198,10 @@ struct FUN_00d85360_cls {
     int m_i48;
     int m_i4c;
 
-    FUN_00d85360_cls* FUN_00d54290();
+    hkpBallAndSocketConstraintData_View* hkpBallAndSocketConstraintData();
 };
-FUN_00d85360_cls* __cdecl hkpConstraintDataUtils_copyAtoms_hkpBallAndSocketConstraintData_(int constraintIn);
-struct S_00d85af0_Base {
+hkpBallAndSocketConstraintData_View* __cdecl hkpConstraintDataUtils_copyAtoms_hkpBallAndSocketConstraintData_(int constraintIn);
+struct AssignFrom_Base {
     int unk00;
     int unk04;
     int unk08;
@@ -238,10 +238,10 @@ struct S_00d85af0_Base {
     int unk84;
     int unk88;
     int unk8c;
-    void ComputeValue_00d85300(const S_00d85af0_Base* o);
+    void Assign(const AssignFrom_Base* o);
 };
-struct S_00d85af0_V3 { float x, y, z; };
-struct S_00d85af0_Cls : S_00d85af0_Base {
+struct AssignFrom_V3 { float x, y, z; };
+struct AssignFrom_Class : AssignFrom_Base {
     int unk90;
     int unk94;
     int unk98;
@@ -251,14 +251,14 @@ struct S_00d85af0_Cls : S_00d85af0_Base {
     int unka8;
     int unkac;
     int unkb0;
-    S_00d85af0_V3 unkb4;
-    S_00d85af0_Cls* AssignFrom(const S_00d85af0_Cls* o);
+    AssignFrom_V3 unkb4;
+    AssignFrom_Class* AssignFrom(const AssignFrom_Class* o);
 };
 struct CpuOpaque;
 extern CpuOpaque hkpSimulationClass; // src: XBOX_RETAIL_PDB 0x01269514 (old: DAT_01269514/g_01269514)
-CpuOpaque* __cdecl Object_GetGlobalObjectAddress_00d9f6c0();
-extern int DAT_010cc4f4;
-unsigned int __cdecl Object_ComputeValue_00d9f6e0();
+CpuOpaque* __cdecl GetSimulationClass();
+extern int hkpSimulation_vtable;
+unsigned int __cdecl getVtablehkpSimulation();
 // Havok object clone: allocate a default instance and copy the payload (everything after the header).
 struct D85660Allocator {
     virtual void unk00();
@@ -320,8 +320,8 @@ public:
     int m_iData09C;
 };
 D85660Object* __cdecl copyConstraintAtoms_class_hkpHingeLimitsData(const D85660Object* constraintIn);
-extern int DAT_010d3838;
-struct FUN_00d86260_Class {
+extern int getVtablehkpSpringDamperConstraintMotor;
+struct ConstructSpringDamperMotorWithParams_Class {
     unsigned int m_vptr;
     unsigned short m_word04;
     unsigned short m_word06;
@@ -330,7 +330,7 @@ struct FUN_00d86260_Class {
     float m_float10;
     float m_float14;
     float m_float18;
-    FUN_00d86260_Class(float a, float b, float c);
+    ConstructSpringDamperMotorWithParams_Class(float a, float b, float c);
 };
 struct Struct40 {
     int m_00, m_04, m_08, m_0c;
@@ -348,11 +348,11 @@ struct TargetData {
     Struct40 unk30;
     Struct40 unk70;
 };
-struct FUN_00d53200_class {
+struct LoadBinary_Class_00d53200 {
     int unk00;
     void hkConstraintCinfo_LoadBinary(NiStream&) throw();
 };
-struct Derived_00d53200 : public FUN_00d53200_class {
+struct hkConstraintChainCinfo_Derived : public LoadBinary_Class_00d53200 {
     TargetData* unk04;
     void ReadFromStream(NiStream& stream);
 };
@@ -575,8 +575,8 @@ struct TypeEntry {
     int unk04;
     int unk08;
 };
-extern TypeEntry DAT_011b6ab4[];
-extern TypeEntry DAT_011b6c4c[];
+extern TypeEntry g_aClassMemberTypeTable[];
+extern TypeEntry g_aClassMemberTypeTableEnd[];
 struct StringBuf {
     char* m_kStringBuffer;
     int m_fRestLength;
@@ -614,9 +614,9 @@ struct StringBuf {
     int unk84;
     int unk88;
 
-    void FUN_00d61a50(const char* s);
-    void FUN_00d61fc0(int startOffset, int length);
-    int Object_ForwardCall_00d616e0(const char* other);
+    void hkStringBuf(const char* s);
+    void slice(int startOffset, int length);
+    int IsEqualToString(const char* other);
     void Writer_MemberWriteFlags_dtor();
 };
 int __cdecl hkClassMember_getTypeOf(const char* typeName);
@@ -629,31 +629,31 @@ struct S {
 struct D871A0Buffer {
     void append(const void* p, int a, int b);
 };
-struct FUN_00d871c0_class {
-    FUN_00d871c0_class* Append(FUN_00d871c0_class* a, int b, const void* p);
+struct Append_Class {
+    Append_Class* Append(Append_Class* a, int b, const void* p);
 };
 struct TargetClass {
     void* Append(int a, int b, int c);
 };
 struct MemberClass {
-    int FUN_00d86910();
+    int GetClass();
 };
-struct FUN_00d87380_Class {
+struct AppendEntryToTarget_Class {
     int unk00;
     MemberClass* unk04;
 
     TargetClass* CallTargetMethod(TargetClass* target, int arg2);
 };
-struct FUN_00d86910_Obj {
-    int __thiscall FUN_00d86910();
+struct GetClass_Class {
+    int __thiscall GetClass();
 };
-struct FUN_00d873b0_Obj {
-    void __thiscall FUN_00d873b0(int a, int b);
+struct ConstructIntPair_Class {
+    void __thiscall ConstructIntPair(int a, int b);
 };
-struct FUN_00d873f0_Holder {
+struct hkClassMemberAccessor_Holder {
     int unk00;
-    FUN_00d86910_Obj* unk04;
-    FUN_00d873b0_Obj* __thiscall hkClassMemberAccessor_object(FUN_00d873b0_Obj* a);
+    GetClass_Class* unk04;
+    ConstructIntPair_Class* __thiscall hkClassMemberAccessor_object(ConstructIntPair_Class* a);
 };
 class hkSetD874 {
 public:
@@ -663,43 +663,43 @@ public:
 
     int hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator() const;
 };
-struct FUN_00d87910_cls {
+struct hkThread_hkThread_Class {
     int m_00;
 
-    FUN_00d87910_cls* hkThread_hkThread();
+    hkThread_hkThread_Class* hkThread_hkThread();
 };
-extern "C" unsigned int (__stdcall *DAT_00fdf1d0)();
-unsigned __int64 __cdecl Object_ForwardCall_00d87a40();
+extern "C" unsigned int (__stdcall *g_pfnGetImportedUInt)();
+unsigned __int64 __cdecl GetCurrentThreadIdValue();
 void __cdecl hkThread_stopThread();
-void __cdecl hkThread_stopThread_ForwardCall_00d87a70();
-struct FUN_00d87a80_Stub {
-    void* GetSelf_00d87a80(int);
+void __cdecl StopThread();
+struct GetSelf_Class {
+    void* GetSelf(int);
 };
-void __cdecl Runtime_DoNothing_00d87a90();
-extern int DAT_010d3cc0;
+void __cdecl EmptyStub_0();
+extern int getVtablehkTraceStream;
 D85660Object* __cdecl CreateD85660Object();
-class FUN_00d88050 {
+class ConstructModifierState_Class {
 public:
-    FUN_00d88050();
+    ConstructModifierState_Class();
 
     bool m_bModifierActive;
     int m_iValue;
     bool m_bValueAt0C;
 };
-void __cdecl Object_DoNothing_00d88060();
+void __cdecl EmptyStub_1();
 struct AllocIfaceFree : AllocIface
 {
     virtual void Free(void* block, unsigned int size);
 };
-extern void* DAT_012691fc;
+extern void* g_pFreeableGlobalBlock;
 void __cdecl FreeGlobalBlock();
-struct FUN_00d880d0 {
+struct IncrementCountAndClearPoint_Class {
     unsigned char m_kPointB;
     int m_i;
-    void M_00d880d0();
+    void IncrementCountAndClearPoint();
 };
-void __cdecl Object_DoNothing_00d880e0();
-struct FUN_00d880f0_Class {
+void __cdecl EmptyStub_2();
+struct SetUnk08_Class {
     int unk00;
     int unk04;
     unsigned char unk08;
@@ -735,7 +735,7 @@ struct Agent2PointerPayload {
     void* m_pCollisionAgent;
 };
 void __cdecl AddChildAgent2ToCollector(void* pvContext, const Agent2PointerPayload* pkEntry, void* pvUnused, hkStatisticsCollector* pkCollector);
-class FUN_00d92250_obj {
+class CallHeldObjectSlot9_Class {
 public:
     virtual void V0();
     virtual void V1();
@@ -748,11 +748,11 @@ public:
     virtual void V8();
     virtual void V9(int iValue);
 };
-struct FUN_00d92250_holder {
-    FUN_00d92250_obj* m_object;
+struct CallHeldObjectSlot9_holder {
+    CallHeldObjectSlot9_Class* m_object;
 };
-void __cdecl CallObjectVirtual(void* pvUnused, FUN_00d92250_holder* pkHolder, int iValue);
-struct FUN_00d92270_Dispatch
+void __cdecl CallObjectVirtual(void* pvUnused, CallHeldObjectSlot9_holder* pkHolder, int iValue);
+struct DispatchVirtualCall_Dispatch
 {
     virtual void v00() = 0;
     virtual void v01() = 0;
@@ -766,7 +766,7 @@ struct FUN_00d92270_Dispatch
     virtual void v09() = 0;
     virtual int v10(float a, float b, int c) = 0;
 };
-int DispatchVirtualCall(int aiUnused, FUN_00d92270_Dispatch** a2, float afArg1, float afArg2, int aiArg3);
+int DispatchVirtualCall(int aiUnused, DispatchVirtualCall_Dispatch** a2, float afArg1, float afArg2, int aiArg3);
 class hkTargetD92A {
 public:
     virtual void V0();
@@ -800,7 +800,7 @@ public:
     virtual void process(void* pvData);
 };
 void __cdecl hkAgent3Bridge_commitPotential(void* pvContext, hkTargetD922** ppkTarget, void* pvData);
-struct FUN_00d922e0_Iface {
+struct CallInterfaceSlot34_Iface {
     virtual void unk00();
     virtual void unk04();
     virtual void unk08();
@@ -816,8 +816,8 @@ struct FUN_00d922e0_Iface {
     virtual void unk30();
     virtual void* unk34(int arg);
 };
-void* __cdecl CallIfaceMethod(int unused, FUN_00d922e0_Iface** p, int arg);
-struct FUN_00d92380_obj {
+void* __cdecl CallIfaceMethod(int unused, CallInterfaceSlot34_Iface** p, int arg);
+struct ForwardVectorArgsToAgent_Class {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -826,32 +826,32 @@ struct FUN_00d92380_obj {
     virtual void v5();
     virtual void v6(int a, int b, int c, int d);
 };
-struct FUN_00d92380_vec {
+struct ForwardVectorArgsToAgent_vec {
     int a0;
     int a4;
     int a8;
     int ac;
 };
-struct FUN_00d92380_holder {
-    FUN_00d92380_obj* m0;
+struct ForwardVectorArgsToAgent_holder {
+    ForwardVectorArgsToAgent_Class* m0;
     int m4;
     int m8;
     int mc;
     int m10;
 };
-int* __cdecl CallVirtualWithVectorArgs(FUN_00d92380_vec* pVec, int u1, FUN_00d92380_holder* pHolder, int u2, int arg);
-struct FUN_00d93310_cls {
+int* __cdecl CallVirtualWithVectorArgs(ForwardVectorArgsToAgent_vec* pVec, int u1, ForwardVectorArgsToAgent_holder* pHolder, int u2, int arg);
+struct hkpFixedSizePhysicsCommandQueue_256_hkpFixedSizePhysicsCommandQueue_256_Class {
     int m_00;
     int m_04;
     int m_08;
 
-    FUN_00d93310_cls* hkpFixedSizePhysicsCommandQueue_256_hkpFixedSizePhysicsCommandQueue_256();
+    hkpFixedSizePhysicsCommandQueue_256_hkpFixedSizePhysicsCommandQueue_256_Class* hkpFixedSizePhysicsCommandQueue_256_hkpFixedSizePhysicsCommandQueue_256();
 };
 extern "C" {
     unsigned __int64 __rdtsc(void);
     void _ReadWriteBarrier(void);
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int dwTlsIndex);
-    extern unsigned int DAT_0126835c;
+    extern unsigned int g_pMonitorStream_0126835c;
     void __cdecl hkSolveIntegrateVelocitiesByTheSteps(void* p, int a2, int accumulators, int accumulatorsEnd, bool* outSolveFinished);
 }
 struct TargetObj {
@@ -890,18 +890,18 @@ struct Arg1 {
     void ProcessCallback(Arg2* oldJob, Arg2* jobOut, int waitStatus);
 };
 void hkCpuSolveIntegrateVelocitiesJob(Arg0* tl, Arg1* jobQueue, Arg2* jobInOut);
-extern "C" char str_010d4030[];
+extern "C" char kIntegrateVelocityPrintFormat[];
 void __cdecl hkStringBuf_printf(unsigned int* result, char* text, double d0,
                           int value0, double d1, int value1, double d2);
 unsigned int __cdecl hkVector4Util_toString3(float* x, unsigned int* s, signed char separator);
 void __cdecl hkStringBuf_printf(...);
-struct FUN_00d97680_Vec {
+struct hkVector4Util_Vec {
     float x;
     float y;
     float z;
     float w;
 };
-int __cdecl FormatVec4(FUN_00d97680_Vec* v, int* dst, char acSeparator);
+int __cdecl FormatVec4(hkVector4Util_Vec* v, int* dst, char acSeparator);
 struct hkRecordD983 {
     float m_00;
     int m_04;
@@ -932,26 +932,26 @@ struct hkRecordD983 {
         m_10 = -1;
     }
 };
-struct FUN_00d98390 {
+struct ConstructEmptyBundleOutput_Class {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
     hkRecordD983 m_records[4];
 
-    FUN_00d98390();
+    ConstructEmptyBundleOutput_Class();
 };
-void __cdecl Runtime_ProcessEntries_00d98630(void*, void*, void*, void*);
+void __cdecl CheckRowsHaveUniformSign(void*, void*, void*, void*);
 void* __cdecl hkKdTreeUtils_isValidRayBundle(void* a1, void* a2, void* a3, void* a4);
-struct FNV_00d99f50_Entry { void* value; void* payload; };
-struct FNV_00d99f50_Result {
+struct hkKdTreeUtils_FNV_Entry { void* value; void* payload; };
+struct hkKdTreeUtils_FNV_Result {
     unsigned char flag;
-    FNV_00d99f50_Result() {}
-    ~FNV_00d99f50_Result() {}
+    hkKdTreeUtils_FNV_Result() {}
+    ~hkKdTreeUtils_FNV_Result() {}
 };
-extern "C" void __cdecl hkKdTreeUtils_castRayIterative(unsigned char* scratch, const FNV_00d99f50_Entry* entry, void* context, void* left, void* right);
-FNV_00d99f50_Result __cdecl hkKdTreeUtils_castRayMultiTree(int numTrees, const FNV_00d99f50_Entry* const* trees, void* start, void* end, void* collector);
-struct FUN_00d9a4a0_Param {
+extern "C" void __cdecl hkKdTreeUtils_castRayIterative(unsigned char* scratch, const hkKdTreeUtils_FNV_Entry* entry, void* context, void* left, void* right);
+hkKdTreeUtils_FNV_Result __cdecl hkKdTreeUtils_castRayMultiTree(int numTrees, const hkKdTreeUtils_FNV_Entry* const* trees, void* start, void* end, void* collector);
+struct hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_Param {
     int unk00;
     int unk04;
     int unk08;
@@ -962,47 +962,47 @@ struct FUN_00d9a4a0_Param {
     int unk1C;
     int unk20;
 };
-struct FUN_00d9a4a0_Float {
+struct hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_Float {
     float unk00;
     float unk04;
 };
-struct FUN_00d9a4a0_Obj {
+struct hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    FUN_00d9a4a0_Float* unk10;
+    hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_Float* unk10;
 
     void __thiscall hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_testCollidable(int collB);
 };
-float __fastcall Object_ProcessAndReturnValue_00d9a4a0( FUN_00d9a4a0_Obj* self, int unused, FUN_00d9a4a0_Param* param);
+float __fastcall hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_addLeaf( hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16* self, int unused, hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_Param* param);
 struct IdxStand_ {
     char* m_iWordAt00;
-    void* ComputeValue_00d9a4c0(int idx);
+    void* GetElementWithStride48(int idx);
 };
-struct FUN_00d9a4d0_Class {
+struct GetEntryOffset_Class {
     int unk00;
 
     int __thiscall GetEntryOffset(unsigned short value);
 };
-struct FnvCpu_FUN_00d9f6b0_CpuInterface {
+struct cleanupLoadedObjecthkpSimulation_FnvCpu_FUN_CpuInterface {
     virtual void Invoke(int value);
 };
-void __cdecl Runtime_ForwardCall_00d9f6b0(FnvCpu_FUN_00d9f6b0_CpuInterface* object);
-extern char DAT_0102e388;
-struct FUN_00d9fb30_Stub {
-    void SetVtableAndProcessState_00d9fb30();
+void __cdecl cleanupLoadedObjecthkpSimulation(cleanupLoadedObjecthkpSimulation_FnvCpu_FUN_CpuInterface* object);
+extern char hkBaseObject_vtable;
+struct DestroyBaseObject_Class {
+    void DestroyBaseObject();
 };
-void __stdcall Object_UpdateFields_00d9fb40(unsigned char* output, int unused1);
+void __stdcall SetOutputFlagTrue(unsigned char* output, int unused1);
 void __stdcall nullsub_68(int);
 void __stdcall nullsub_69(int, int, int);
 void __stdcall nullsub_70(int);
 void __stdcall nullsub_71(int);
 void __stdcall nullsub_72(int);
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 typedef void* (__stdcall* D85TlsFn)(unsigned long);
-extern D85TlsFn DAT_00fdf044;
+extern D85TlsFn g_pfnTlsGetValue;
 struct D85Ctn {
     void** entries;
     unsigned short count;
@@ -1034,7 +1034,7 @@ struct D85Node5 {
     virtual void v05(D85Msg m);
 };
 // src: GUESS 0x00d85d40 (confidence: low)
-static __declspec(noinline) D85Ctn* Object_ProcessEntries_00d85d40(D85Ctn* c) {
+static __declspec(noinline) D85Ctn* RemoveNullEntries(D85Ctn* c) {
     for (int i = c->count - 1; i >= 0; --i) {
         if (c->entries[i] != 0) continue;
         c->count -= 1;
@@ -1067,8 +1067,8 @@ inline void NiStreamLoadBinaryD8616(NiBinaryStream& kStream, T& value)
     kStream.BinaryRead(&value, sizeof(T), &uiSize, 1);
 }
 void __cdecl bhkLimitedForceConstraintMotor_SaveBinary(NiStream& kStream, SerializedWordPairPayload* pkData);
-extern int DAT_010d3838;
-struct FUN_00d86220_Class {
+extern int getVtablehkpSpringDamperConstraintMotor;
+struct ConstructSpringDamperMotor_Class {
     unsigned int m_vptr;
     unsigned short m_word04;
     unsigned short m_word06;
@@ -1077,11 +1077,11 @@ struct FUN_00d86220_Class {
     float m_float10;
     float m_float14;
     float m_float18;
-    FUN_00d86220_Class();
+    ConstructSpringDamperMotor_Class();
 };
 extern __declspec(thread) unsigned int tlsArr[0xb0];
-void __cdecl Object_UpdateFields_00c9eae0(void* p);
-struct FUN_00dee750 {
+void __cdecl FreeToHavokHeap(void* p);
+struct hkpPointToPathConstraintData_View {
     void* m_vptr;
     unsigned short m_usMemorySizeAndFlags;
     short m_sReferenceCount;
@@ -1133,32 +1133,32 @@ struct FUN_00dee750 {
         hkMemoryRouter* holder = hkMemoryRouter_getInstance();
         AllocIface* alloc = reinterpret_cast<AllocIface*>(holder->m_heap);
         void* p = alloc->Alloc(sz);
-        ((FUN_00dee750*)p)->m_usMemorySizeAndFlags = (unsigned short)sz;
+        ((hkpPointToPathConstraintData_View*)p)->m_usMemorySizeAndFlags = (unsigned short)sz;
         return p;
     }
-    static void operator delete(void* p) { Object_UpdateFields_00c9eae0(p); }
+    static void operator delete(void* p) { FreeToHavokHeap(p); }
 
-    FUN_00dee750();
+    hkpPointToPathConstraintData_View();
 };
-struct FUN_00d86470_cls {
+struct hkPointToPathConstraintCinfo {
     int unk00;
-    FUN_00dee750* m_04;
+    hkpPointToPathConstraintData_View* m_04;
 
     unsigned int hkPointToPathConstraintCinfo_CreateData();
 };
-struct Cls00d86950 {
+struct GetUnk08_Class {
     int unk00;
     int unk04;
     int unk08;
     int GetUnk08();
 };
-struct S_00d87a60 {
+struct GetValue_Class {
     int m_uiFilterValue;
     int GetValue();
 };
-extern void* DAT_012691fc;
-void* __cdecl Object_GetDAT_012691fc_00d880a0();
-class FUN_00d88100_Class {
+extern void* g_pFreeableGlobalBlock;
+void* __cdecl Object_Getg_pFreeableGlobalBlock_00d880a0();
+class hkMemoryExceptionTestingUtil_isMemoryAvailableImpl_Class {
 public:
     bool m_bTriggered;
     char unk01;
@@ -1170,7 +1170,7 @@ public:
 
     bool hkMemoryExceptionTestingUtil_isMemoryAvailableImpl(int iIndex);
 };
-struct S00d881a0_Leaf {
+struct hkConstraintSolverSetup_integrate2_Leaf {
     int unk00;
     int unk04;
     int unk08;
@@ -1203,21 +1203,21 @@ struct S00d881a0_Leaf {
     int unk74;
     int m78;
 };
-struct S00d881a0_Mid {
+struct hkConstraintSolverSetup_integrate2_Mid {
     int unk00;
     int unk04;
-    S00d881a0_Leaf* m08;
+    hkConstraintSolverSetup_integrate2_Leaf* m08;
 };
-struct S00d881a0_Obj {
-    S00d881a0_Mid* m00;
+struct hkConstraintSolverSetup_integrate2_Class {
+    hkConstraintSolverSetup_integrate2_Mid* m00;
 };
 int __cdecl hkRigidMotionUtilApplyAccumulators(void* a0, void* a1, void* a2, void* a3, void* a4, int a5);
 void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(int collisionInput, void* entityBatch, void* numEntities);
-static int hkConstraintSolverSetup_integrate2(void* si, void* info, char* accumulators, S00d881a0_Obj* bodies, void* numBodies);
-int S00d881a0_Wrap(void* p);
-static unsigned char* S00d96870_outp;
+static int hkConstraintSolverSetup_integrate2(void* si, void* info, char* accumulators, hkConstraintSolverSetup_integrate2_Class* bodies, void* numBodies);
+int hkConstraintSolverSetup_integrate2_Wrap(void* p);
+static unsigned char* spawnBuildJacobiansJobs_outp;
 static void spawnBuildJacobiansJobs(unsigned char* self, int* src, unsigned char* out);
-void __fastcall S00d96870_Entry(unsigned char* self, int* src);
+void __fastcall spawnBuildJacobiansJobs_Entry(unsigned char* self, int* src);
 // Exe 0x00d84c50 SIMD helper: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 
@@ -1243,29 +1243,29 @@ struct D99FC0Object {
 void __cdecl IntersectTree(int a1, int a2, int a3, float* a4, int* a5,
                           int a6, int a7, float a8, float a9, float a10, int a11);
 void __cdecl ComputeAndDispatchDelta(D99FC0Object* obj, int a2, int a3, float a4, float a5, float a6, int a7);
-struct FUN_00d9a410_Target {
+struct hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_Target {
     virtual void v00();
     virtual char* v01(char* buffer, int* a, int* b);
 };
-struct FUN_00d9a410_Object {
+struct testCollidable_Class {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
 };
-typedef void (__cdecl *FUN_00d9a410_Callback)(int*, int*, void*, int, int);
-struct FUN_00d9a410_Entry {
-    FUN_00d9a410_Callback fn;
+typedef void (__cdecl *testCollidable_Callback)(int*, int*, void*, int, int);
+struct hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_Entry {
+    testCollidable_Callback fn;
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
 };
-struct FUN_00d9a410_Stub {
+struct hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_View {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00d9a410_Target* unk0c;
+    hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_Target* unk0c;
     int unk10;
     int unk14;
     int* unk18;
@@ -1287,7 +1287,7 @@ public:
 };
 class SecondaryD9A4 {
 public:
-    virtual float ProcessAndReturnValue_00d9a480(ArgD9A4* pkArg) = 0;
+    virtual float addLeaf(ArgD9A4* pkArg) = 0;
 };
 class ObjD9A4 : public PrimaryD9A4, public SecondaryD9A4 {
 public:
@@ -1296,17 +1296,17 @@ public:
     InnerD9A4* m_pkInner;
 
     void hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_testCollidable(int collB);
-    virtual float ProcessAndReturnValue_00d9a480(ArgD9A4* leaf);
+    virtual float addLeaf(ArgD9A4* leaf);
 };
-struct __declspec(align(16)) FUN_00d9a4e0_Obj {
+struct __declspec(align(16)) CopyFrom_Class {
     LocalM128 unk00;
     LocalM128 unk10;
     int unk20;
     unsigned short unk24;
     unsigned short unk26;
-    FUN_00d9a4e0_Obj* CopyFrom(const FUN_00d9a4e0_Obj* o);
+    CopyFrom_Class* CopyFrom(const CopyFrom_Class* o);
 };
-namespace sd84c50 {
+namespace hkpConstraintPivotsUtil {
 
 class Shape {
 public:
@@ -1328,7 +1328,7 @@ struct BoolResult {
 };
 
 // @fnv 0x00d84c50
-// src: HAVOK_LIB 0x00d84c50
+// src: XBOX_RETAIL_PDB 0x00d84c50
 // pdb: hkpConstraintPivotsUtil::constraintSupportsPivotGetSet | hkpConstraintPivotsUtil.obj | retail, upstream name already matches, high
 // pdb params: data
 BoolResult hkpConstraintPivotsUtil_constraintSupportsPivotGetSet(const Shape* data)
@@ -1353,7 +1353,7 @@ BoolResult hkpConstraintPivotsUtil_constraintSupportsPivotGetSet(const Shape* da
 }
 
 }
-extern char DAT_01267e30;
+extern char g_vZero_01267e30;
 class ShapeD84D {
 public:
     virtual void vfn00();
@@ -1437,9 +1437,9 @@ struct PivotCData {
     PivotCData* m_wrapped;
 };
 void __cdecl SetPivotAtom(PivotCData* data, const LocalM128* pivot, int pivotIndex);
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 typedef void* (__stdcall* D90TlsFn)(unsigned long);
-extern D90TlsFn DAT_00fdf044;
+extern D90TlsFn g_pfnTlsGetValue;
 struct D90Ctn {
     void** entries;
     unsigned short count;
@@ -1466,7 +1466,7 @@ struct D90Node {
     virtual void v03(D90Owner* pOwner);
 };
 // src: GUESS 0x00d85d40 (confidence: low)
-static __declspec(noinline) D90Ctn* Object_ProcessEntries_00d85d40(D90Ctn* c) {
+static __declspec(noinline) D90Ctn* RemoveNullEntries(D90Ctn* c) {
     for (int i = c->count - 1; i >= 0; --i) {
         if (c->entries[i] != 0) continue;
         c->count -= 1;
@@ -1481,7 +1481,7 @@ static __declspec(noinline) D90Ctn* Object_ProcessEntries_00d85d40(D90Ctn* c) {
 D90Ctn* __cdecl hkpConstraintCallbackUtil_fireConstraintAdded(D90Owner* pOwner);
 static __forceinline void hkTimer(const char* name, volatile unsigned int& t)
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (s->m_end.val() < s->m_capacityMinus16.val()) {
         hkMonitorStream::TimerCommand* c = (hkMonitorStream::TimerCommand*)s->m_end.val();
         c->m_commandAndMonitor = name;
@@ -1509,7 +1509,7 @@ struct ResizableArray {
 };
 struct hkpConstraintInstance;
 // src: GUESS 0x00d85d40 (confidence: low)
-static void Object_ProcessEntries_00d85d40(ResizableArray<hkpConstraintListener*>& cleanupArray)
+static void RemoveNullEntries(ResizableArray<hkpConstraintListener*>& cleanupArray)
 {
     for (int i = cleanupArray.GetLogicalSize() - 1; i >= 0; i--) {
         if (cleanupArray[i] == 0) {
@@ -1519,8 +1519,8 @@ static void Object_ProcessEntries_00d85d40(ResizableArray<hkpConstraintListener*
 }
 void __cdecl hkpConstraintCallbackUtil_fireConstraintRemoved(hkpConstraintInstance* constraint);
 void __cdecl hkArrayUtil__reserve(AllocIface& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
-extern const char DAT_010d3aa0[];
-extern const char DAT_010d3a90[];
+extern const char str_HkArray[];
+extern const char str_HkSimpleArray[];
 int __cdecl j_strncmp(const char*, const char*, int) throw();
 int __cdecl hkString_strLen(const char*) throw();
 const char* __cdecl hkString_strChr(const char*, int) throw();
@@ -1555,11 +1555,11 @@ struct HkInplaceChars {
     int m_iCapacityState;
     HkBytes128 m_kStorage;
 };
-struct FUN_00d61b10 {
+struct hkStringBuf_View {
     HkInplaceChars m_kStringBuffer;
 
-    FUN_00d61b10(const char*, int) throw();
-    ~FUN_00d61b10() throw() {
+    hkStringBuf_View(const char*, int) throw();
+    ~hkStringBuf_View() throw() {
         hkMemoryRouter* router = hkMemoryRouter_getInstance();
         int cap = m_kStringBuffer.m_iCapacityState;
         HkTempAllocator* allocator = reinterpret_cast<HkTempAllocator*>(router->m_temp);
@@ -1571,8 +1571,8 @@ struct FUN_00d61b10 {
     }
 };
 int __cdecl hkClassMember_getSubtypeOf(const char* name) throw();
-struct FUN_00d87180_cls : S {
-    FUN_00d87180_cls* hkClassMemberAccessor_hkClassMemberAccessor(unsigned int obj, B* mem);
+struct hkClassMemberAccessor : S {
+    hkClassMemberAccessor* hkClassMemberAccessor_hkClassMemberAccessor(unsigned int obj, B* mem);
 };
 class OwnerD87A {
 public:
@@ -1581,7 +1581,7 @@ public:
     int unk04;
     unsigned __int64 m_uiCurrentValue;
 };
-__declspec(noinline) extern "C" void* __cdecl FUN_00ec61c0(void* destination, int value, unsigned int size)
+__declspec(noinline) extern "C" void* __cdecl _fnv_zlib_memset_00ec61c0(void* destination, int value, unsigned int size)
 {
     unsigned char* p = (unsigned char*)destination;
     for (unsigned int i = 0; i < size; ++i)
@@ -1595,7 +1595,7 @@ struct MonitorBuffer {
     char m_buffer[50];
     void hkMemoryExceptionTestingUtil_startNewDemoImpl();
 };
-void __cdecl Object_DoNothing_00d892e0();
+void __cdecl EmptyStub_3();
 struct hkpAgent3Input;
 struct hkpAgentEntry;
 struct hkpAgentDataD923;
@@ -1660,29 +1660,29 @@ extern "C" {
     unsigned __int64 __rdtsc(void);
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int dwTlsIndex);
 }
-extern unsigned int DAT_0126835c;
-extern "C" char str_010cc5c4[];
-extern "C" char str_010d3e98[];
-extern "C" char str_01076f38[];
-void __cdecl Hkpsolver_ProcessEntries_00d89ed0(void* p, int a, int b);
-struct S00d944d0_Ent16 {
+extern unsigned int g_pMonitorStream_0126835c;
+extern "C" char str_LtIntegrate_010cc5c4[];
+extern "C" char str_StAppGrav[];
+extern "C" char str_Lt_01076f38[];
+void __cdecl hkSolveApplyGravityByTheSteps(void* p, int a, int b);
+struct hkCpuSolveApplyGravityJob_Ent16 {
     char* m_name;
     unsigned int m_ts;
     int unk08;
     char* m_ucOperationType;
 };
-struct S00d944d0_Ent12 {
+struct hkCpuSolveApplyGravityJob_Ent12 {
     char* m_name;
     unsigned int m_ts;
     int unk08;
 };
-struct S00d944d0_Sub {
+struct hkCpuSolveApplyGravityJob_Sub {
     int unk00;
 };
-struct S00d944d0_Obj {
-    S00d944d0_Sub* m_sub;
+struct hkCpuSolveApplyGravityJob_Class {
+    hkCpuSolveApplyGravityJob_Sub* m_sub;
 };
-struct S00d944d0_Arg2 {
+struct hkCpuSolveApplyGravityJob_Arg2 {
     int unk00;
     int unk04;
     int unk08;
@@ -1694,13 +1694,13 @@ struct S00d944d0_Arg2 {
     int m_20;
     int m_24;
 };
-struct S00d944d0_Arg1 {
-    void ProcessCallback(S00d944d0_Arg2* oldJob, S00d944d0_Arg2* jobOut, int waitStatus);
+struct hkJobQueue_Arg1 {
+    void ProcessCallback(hkCpuSolveApplyGravityJob_Arg2* oldJob, hkCpuSolveApplyGravityJob_Arg2* jobOut, int waitStatus);
 };
-void __cdecl hkCpuSolveApplyGravityJob(S00d944d0_Obj* tl, S00d944d0_Arg1* jobQueue, S00d944d0_Arg2* jobInOut);
-extern char DAT_010cc5c4[];
-extern char DAT_010d3eb8[];
-extern char DAT_01076f38[];
+void __cdecl hkCpuSolveApplyGravityJob(hkCpuSolveApplyGravityJob_Class* tl, hkJobQueue_Arg1* jobQueue, hkCpuSolveApplyGravityJob_Arg2* jobInOut);
+extern char str_LtIntegrate[];
+extern char str_StSolverExport[];
+extern char str_Lt[];
 struct ProfilerLongRecord {
     char* name;
     unsigned int time;
@@ -1759,7 +1759,7 @@ struct StructB {
     int unk70;
     int unk74;
 };
-extern double DAT_010c9300;
+extern double g_dD6C180Offset_010c9300;
 struct LocalFlag { unsigned char value; };
 void __cdecl hkSimpleContactConstraintDataBuildJacobian(short* a1, StructB* a2, LocalFlag writeHeaderSchemas, int** a4);
 void __cdecl hkSolverBuildJacobianFromAtomsNotContact(short* a1, unsigned short a2, StructB* tmpIn, int** a4);
@@ -1769,7 +1769,7 @@ extern "C" StructB* input_b();
 void invoke_match();
 struct d94eb0_cls { unsigned char b; };
 extern "C" d94eb0_cls* d94eb0_target(void);
-static void Runtime_UpdateState_00d94eb0(d94eb0_cls* dst);
+static void ClearFirstByte(d94eb0_cls* dst);
 void d94eb0_caller(void);
 struct JobDescriptor {
     unsigned char m_ucSubType;
@@ -1788,7 +1788,7 @@ struct DynamicsJob : public JobDescriptor {
     int m_taskHeader14;
     int m_mtThreadStructure18;
     int m_unk1c;
-    hkpTaskHeader_blk_00d80000_o2_rtm_variant* m_kHeader;
+    ReadTimerCommandEntry_hkpTaskHeader_blk_o2_rtm_variant* m_kHeader;
     __forceinline DynamicsJob(unsigned int subType, unsigned short size, const DynamicsJob& src)
         : JobDescriptor(HK_JOB_TYPE_DYNAMICS, subType, size, HK_JOB_SPU_TYPE_DISABLED)
     {
@@ -1815,7 +1815,7 @@ struct JobRecord {
     DynamicsJob m_kJob;
 };
 int __cdecl TryCreateSubtype14Job(void* queue, void* data, const DynamicsJob& job, JobRecord& newJobCreated);
-struct __declspec(align(16)) S00d96970_Local {
+struct __declspec(align(16)) spawnSplitSimulationIslandJob_Local {
     unsigned char unk00;
     unsigned char unk01;
     unsigned char unk02;
@@ -1830,10 +1830,10 @@ struct __declspec(align(16)) S00d96970_Local {
     unsigned int unk18;
     unsigned int unk1C;
 };
-struct S00d96970_Target {
-    void __thiscall hkJobQueue_addJobQueueLocked(int data, S00d96970_Local* job, int priority);
+struct spawnSplitSimulationIslandJob_Target {
+    void __thiscall hkJobQueue_addJobQueueLocked(int data, spawnSplitSimulationIslandJob_Local* job, int priority);
 };
-struct S00d96970_Obj {
+struct spawnSplitSimulationIslandJob_Class {
     int unk00;
     int unk04;
     int unk08;
@@ -1845,13 +1845,13 @@ struct S00d96970_Obj {
     unsigned char unk20;
     unsigned char unk21;
 };
-static void spawnSplitSimulationIslandJob(S00d96970_Obj* dynamicsJob, const S00d96970_Local* localTaskHeader, S00d96970_Target* queue, int data);
-void S00d96970_Entry(S00d96970_Obj* self, const S00d96970_Local* src, S00d96970_Target* target, int value);
-extern float DAT_01017b78;
-extern float DAT_01012068;
-extern float DAT_01050cb0;
-extern double DAT_01011588;
-extern double DAT_01035718;
+static void spawnSplitSimulationIslandJob(spawnSplitSimulationIslandJob_Class* dynamicsJob, const spawnSplitSimulationIslandJob_Local* localTaskHeader, spawnSplitSimulationIslandJob_Target* queue, int data);
+void spawnSplitSimulationIslandJob_Entry(spawnSplitSimulationIslandJob_Class* self, const spawnSplitSimulationIslandJob_Local* src, spawnSplitSimulationIslandJob_Target* target, int value);
+extern float kFloat_10_01017b78;
+extern float kFloat_1;
+extern float kFloat_11_01050cb0;
+extern double kDouble_0p5_01011588;
+extern double kDouble_11;
 extern "C" LocalM128 _mm_set_ps1(float);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
@@ -1860,21 +1860,21 @@ __forceinline unsigned int roundLane(const float& value)
     float copy = value;
     return fnv_FloatToInt(copy);
 }
-float Runtime_ProcessEntries_00d974f0();
-extern const LocalM128 DAT_011b6de0;
-LocalM128 __cdecl Object_GetDAT_011b6de0_00d98620();
+float FindRoundingThresholdByBisection();
+extern const LocalM128 kQuadDecodeUnitScale;
+LocalM128 __cdecl Object_GetkQuadDecodeUnitScale_00d98620();
 struct ListenerArray {
     void** m_ppItems;
     unsigned short m_wCount;
 };
-static void Object_ProcessEntries_00d85d40(ListenerArray* pArr);
+static void RemoveNullEntries(ListenerArray* pArr);
 struct ListenerOwner {
     int unk00;
     ListenerArray m_kNode;
 };
 void CallCompact(ListenerOwner* o);
 #include <stdarg.h>
-namespace sd85040 {
+namespace SetShapePivotTransform_Class {
 
 class Shape {
 public:
@@ -1925,11 +1925,11 @@ struct TransformShape : Shape {
 };
 
 // @fnv 0x00d85040
-// src: GUESS 0x00d85040 (confidence: low)
+// src: GUESS 0x00d85040 (confidence: medium)
 // pdb: hkpConstraintPivotsUtil::setPivotTransform | hkpConstraintPivotsUtil.obj | retail, object-file run extension, low
 // pdb params: data, pivot, index
 // pdb locals: assertBuf, ostr
-void Object_ProcessEntries_00d85040(Shape* pkShape, const Transform& kTransform, int iIndex)
+void SetShapePivotTransform(Shape* pkShape, const Transform& kTransform, int iIndex)
 {
     for (;;)
     {
@@ -1942,22 +1942,22 @@ void Object_ProcessEntries_00d85040(Shape* pkShape, const Transform& kTransform,
             pkShape = ((ListShape*)pkShape)->hkpMalleableConstraintData_getWrappedConstraintData();
             break;
         case 1:
-            ((TransformShape*)pkShape)->m_akTransforms[iIndex].FUN_00c6cd60(kTransform);
+            ((TransformShape*)pkShape)->m_akTransforms[iIndex].AssignMatrix(kTransform);
             return;
         case 2:
-            ((TransformShape*)pkShape)->m_akTransforms[iIndex].FUN_00c6cd60(kTransform);
+            ((TransformShape*)pkShape)->m_akTransforms[iIndex].AssignMatrix(kTransform);
             return;
         case 6:
-            ((TransformShape*)pkShape)->m_akTransforms[iIndex].FUN_00c6cd60(kTransform);
+            ((TransformShape*)pkShape)->m_akTransforms[iIndex].AssignMatrix(kTransform);
             return;
         case 7:
-            ((TransformShape*)pkShape)->m_akTransforms[iIndex].FUN_00c6cd60(kTransform);
+            ((TransformShape*)pkShape)->m_akTransforms[iIndex].AssignMatrix(kTransform);
             return;
         case 14:
-            ((TransformShape*)pkShape)->m_akTransforms[iIndex].FUN_00c6cd60(kTransform);
+            ((TransformShape*)pkShape)->m_akTransforms[iIndex].AssignMatrix(kTransform);
             return;
         case 9:
-            ((TransformShape*)pkShape)->m_akTransforms[iIndex].FUN_00c6cd60(kTransform);
+            ((TransformShape*)pkShape)->m_akTransforms[iIndex].AssignMatrix(kTransform);
             return;
         case 0:
             reinterpret_cast<LocalM128&>(((VertexShape*)pkShape)->m_akVertices[iIndex].m_vComponents) = kTransform.r[3];
@@ -1997,10 +1997,10 @@ struct D94Tls {
     int unk08;
     D94Rec16* pEnd;
 };
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 typedef void* (__stdcall *D94TlsGetFn)(unsigned long);
-extern D94TlsGetFn DAT_00fdf044;
-extern const char str_010d3ef4[];
+extern D94TlsGetFn g_pfnTlsGetValue;
+extern const char str_StBuildAccumulators[];
 void __cdecl hkRigidMotionUtilApplyForcesAndBuildAccumulators(char* info, unsigned int motions, unsigned int numMotions, unsigned int motionOffset, unsigned int accumulatorsOut);
 struct D94Sub {
     int u00;
@@ -2035,10 +2035,10 @@ struct D94Obj {
 };
 int __cdecl hkCpuBuildAccumulatorsJob(char* tl, D94Obj* jobQueue, D94Body* nextJobOut);
 #include <string.h>
-struct S00d967a0_Obj {
+struct SplitRecord_Class {
     void** vptr;
 };
-struct S00d967a0_Rec {
+struct SplitRecord_Rec {
     unsigned char m00;
     unsigned char unk01;
     unsigned short unk02;
@@ -2049,7 +2049,7 @@ struct S00d967a0_Rec {
     unsigned short unk12;
     int m14;
     unsigned int unk18;
-    S00d967a0_Obj* m1C;
+    SplitRecord_Class* m1C;
     unsigned int unk20;
     unsigned short m24;
     unsigned short unk26;
@@ -2072,7 +2072,7 @@ static __forceinline void memCpy16NonEmpty(void* dst, const void* src, int numQu
         s += 4; d += 4;
     } while (--numQuads > 0);
 }
-static __forceinline int split13(S00d967a0_Rec* src, S00d967a0_Rec* dst)
+static __forceinline int split13(SplitRecord_Rec* src, SplitRecord_Rec* dst)
 {
     unsigned short a = src->m28;
     unsigned short c = src->m2A;
@@ -2084,7 +2084,7 @@ static __forceinline int split13(S00d967a0_Rec* src, S00d967a0_Rec* dst)
     dst->m28 = c;
     return 1;
 }
-static __forceinline int split15(S00d967a0_Rec* src, S00d967a0_Rec* dst)
+static __forceinline int split15(SplitRecord_Rec* src, SplitRecord_Rec* dst)
 {
     unsigned short a = src->m28;
     unsigned short c = src->m2A;
@@ -2094,7 +2094,7 @@ static __forceinline int split15(S00d967a0_Rec* src, S00d967a0_Rec* dst)
     dst->m28 = c;
     return 1;
 }
-int SplitRecord(int a1, int a2, S00d967a0_Rec* src, S00d967a0_Rec* dst);
+int SplitRecord(int a1, int a2, SplitRecord_Rec* src, SplitRecord_Rec* dst);
 extern "C" LocalM128 _mm_setzero_ps();
 extern "C" LocalM128 _mm_cmplt_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_cmpeq_ps(LocalM128, LocalM128);
@@ -2104,7 +2104,7 @@ struct D986Result {
     D986Result(bool b) : value(b) {}
     operator bool() const { return value != 0; }
 };
-D986Result __cdecl Runtime_ProcessEntries_00d98630(const LocalM128* src, const LocalM128* dst, int mask);
+D986Result __cdecl CheckRowsHaveUniformSign(const LocalM128* src, const LocalM128* dst, int mask);
 // Real body is 0xd96600..0xd9679f (0x1A0). 0xd967a0 is a second function the claim swallowed.
 struct D96600Link {
     D96600Link* next;
@@ -2308,30 +2308,30 @@ struct TreeCollector {
     virtual void begin(unsigned char* state);
     virtual float earlyOut();
 };
-extern unsigned int DAT_010c92e0[4];
-extern const double DAT_010217d0;
-extern const LocalM128 DAT_011b6de0;
-extern LocalM128 DAT_010c7170;
-__declspec(selectany) extern const float DAT_010cd644 = 1.0000000272564224e16f;
-__declspec(selectany) extern const float DAT_0104e148 = -3.402820018375656e38f;
-__declspec(selectany) extern const float DAT_0104da48 = 3.402820018375656e38f;
+extern unsigned int kBitMasks[4];
+extern const double kDouble_65535;
+extern const LocalM128 kQuadDecodeUnitScale;
+extern LocalM128 g_rowMask_010c7170;
+__declspec(selectany) extern const float kFloat_1e16 = 1.0000000272564224e16f;
+__declspec(selectany) extern const float emptyMaximum_0104e148 = -3.402820018375656e38f;
+__declspec(selectany) extern const float g_D2E9B0MaxDistance_0104da48 = 3.402820018375656e38f;
 float __cdecl NiMax(float a, float b);
 float __cdecl NiMin(float a, float b);
 template<class T> struct TreeRef { T* p; TreeRef(T* q):p(q){} operator T*()const{return p;} T* operator->()const{return p;} };
 __forceinline const QuantizedBounds* projectAt(const TreeNode& node, const QuantizedBounds* leaves, unsigned int index) { return leaves + (node.flags & 0x7fffffff) + index; }
 struct BoundPair { LocalM128 minimum, maximum; void set(float a, float b) { minimum = _mm_set_ps1(a); maximum = _mm_set_ps1(b); } };
 void __cdecl IntersectTree(void* tree, const TreeNode* node, const QuantizedBounds* leaves, const TreeVector* scale, const TreeVector* offset, const TreeVector* origin, const TreeVector* direction, float intervalMin, float intervalMax, float fractionScale, TreeCollector* collector);
-extern char str_010cc5c4[];
-extern char str_010d3ec8[];
-extern char DAT_01076f38[];
-struct S00d94a80_Ctx {
+extern char str_LtIntegrate_010cc5c4[];
+extern char str_StBuildJacobians[];
+extern char str_Lt[];
+struct hkCpuBuildJacobiansJob_Ctx {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     unsigned int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     unsigned int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     unsigned int unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c;
 };
-struct __declspec(align(16)) S00d94a80_Local {
-    S00d94a80_Ctx head;
+struct __declspec(align(16)) hkCpuBuildJacobiansJob_Local {
+    hkCpuBuildJacobiansJob_Ctx head;
     unsigned int unk80;
     unsigned int unk84;
     unsigned int unk88;
@@ -2339,21 +2339,21 @@ struct __declspec(align(16)) S00d94a80_Local {
     unsigned int unk90;
     char* unk94;
 };
-void __cdecl hkSolverBuildJacobianFromAtomsNotContact(char* atom, int count, S00d94a80_Local* tmpIn, int** cursor);
-struct S00d94a80_Bool {
+void __cdecl hkSolverBuildJacobianFromAtomsNotContact(char* atom, int count, hkCpuBuildJacobiansJob_Local* tmpIn, int** cursor);
+struct hkCpuBuildJacobiansJob_Bool {
     bool m_cBooleanValue;
-    S00d94a80_Bool(bool v) { m_cBooleanValue = v; }
+    hkCpuBuildJacobiansJob_Bool(bool v) { m_cBooleanValue = v; }
 };
-void __cdecl hkSimpleContactConstraintDataBuildJacobian(char* atom, S00d94a80_Local* ctx, S00d94a80_Bool writeHeaderSchemas, int** cursor);
-inline S00d94a80_Bool S00d94a80_True() { S00d94a80_Bool r(true); return r; }
-struct S00d94a80_A0 {
+void __cdecl hkSimpleContactConstraintDataBuildJacobian(char* atom, hkCpuBuildJacobiansJob_Local* ctx, hkCpuBuildJacobiansJob_Bool writeHeaderSchemas, int** cursor);
+inline hkCpuBuildJacobiansJob_Bool hkCpuBuildJacobiansJob_True() { hkCpuBuildJacobiansJob_Bool r(true); return r; }
+struct hkCpuBuildJacobiansJob_A0 {
     SubObj* unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    S00d94a80_Ctx m_ctx;
+    hkCpuBuildJacobiansJob_Ctx m_ctx;
 };
-struct S00d94a80_Rec {
+struct hkCpuBuildJacobiansJob_Rec {
     char* unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -2364,19 +2364,19 @@ struct S00d94a80_Rec {
     unsigned short unk18;
     unsigned short unk1a;
 };
-struct S00d94a80_Desc {
+struct hkCpuBuildJacobiansJob_Desc {
     int unk00;
     int unk04;
     char* end;
     int* c0;
     char* mon;
     int count;
-    S00d94a80_Rec records[1];
+    hkCpuBuildJacobiansJob_Rec records[1];
 };
-struct S00d94a80_A2 {
+struct hkCpuBuildJacobiansJob_A2 {
     int unk00, unk04, unk08, unk0c;
     int unk10, unk14, unk18, unk1c;
-    S00d94a80_Desc* unk20;
+    hkCpuBuildJacobiansJob_Desc* unk20;
     int unk24;
     unsigned char unk28;
 };
@@ -2384,7 +2384,7 @@ struct ArgHandle {
     Arg2* p;
     ArgHandle(Arg2* q):p(q) {}
 };
-struct S00d94a80_TimerCmd {
+struct hkCpuBuildJacobiansJob_TimerCmd {
     const char* m_name;
     unsigned int m_uiStartTicks;
     __forceinline void setTime()
@@ -2397,18 +2397,18 @@ struct S00d94a80_TimerCmd {
         m_uiStartTicks = ticks;
     }
 };
-static __forceinline void S00d94a80_Process(Arg0* a1, Arg2* p)
+static __forceinline void hkCpuBuildJacobiansJob_Process(Arg0* a1, Arg2* p)
 {
-    S00d94a80_Desc* desc = ((S00d94a80_A2*)p)->unk20;
-    S00d94a80_Local base;
-    base.head = ((S00d94a80_A0*)a1)->m_ctx;
-    S00d94a80_Rec* rec = desc->records;
+    hkCpuBuildJacobiansJob_Desc* desc = ((hkCpuBuildJacobiansJob_A2*)p)->unk20;
+    hkCpuBuildJacobiansJob_Local base;
+    base.head = ((hkCpuBuildJacobiansJob_A0*)a1)->m_ctx;
+    hkCpuBuildJacobiansJob_Rec* rec = desc->records;
     char* mon = desc->mon;
     int count = desc->count;
     char* end = desc->end;
     int* c0 = desc->c0;
     base.unk94 = mon;
-    bool flag = ((S00d94a80_A2*)p)->unk28 != 0 && desc->unk00 != 0;
+    bool flag = ((hkCpuBuildJacobiansJob_A2*)p)->unk28 != 0 && desc->unk00 != 0;
     _ReadWriteBarrier();
 
     
@@ -2416,7 +2416,7 @@ static __forceinline void S00d94a80_Process(Arg0* a1, Arg2* p)
     if (count > 0) {
     int remaining = count;
     do {
-        S00d94a80_Rec* r = rec++;
+        hkCpuBuildJacobiansJob_Rec* r = rec++;
         base.head.unk38 = r->unk0c;
         base.head.unk3c = r->unk10;
         base.head.unk30 = (unsigned int)(end + r->unk18 * 128);
@@ -2429,7 +2429,7 @@ static __forceinline void S00d94a80_Process(Arg0* a1, Arg2* p)
         unsigned int w14 = r->unk14;
         char* atom = r->unk00;
         if (*(unsigned short*)atom == 0x16) {
-            S00d94a80_Bool b(true);
+            hkCpuBuildJacobiansJob_Bool b(true);
             hkSimpleContactConstraintDataBuildJacobian(atom, &base, b, &cursor);
         } else {
             hkSolverBuildJacobianFromAtomsNotContact(atom, w14, &base, &cursor);
@@ -2451,9 +2451,9 @@ static __forceinline void S00d94a80_Process(Arg0* a1, Arg2* p)
 
 }
 void __cdecl hkCpuBuildJacobiansJob(Arg0* tl, Arg1* jobQueue, Arg2* jobInOut);
-extern const float g_011c5874_arg1;
-extern const float runtimeFloatSettingDefault262;
-extern double DAT_01035718;
+extern const float fDecalLifetime_default;
+extern const float kFloat_11_01050cb0_2;
+extern double kDouble_11;
 union F128U
 {
     LocalM128 v;
@@ -2462,8 +2462,8 @@ union F128U
 static const F128U V4C = { { 196608.0f, 196608.0f, 196608.0f, 196608.0f } };
 float Object_ComputeBisectionMidpoint();
 extern "C" void _mm_store_ps(float* p, LocalM128 a);
-extern int DAT_010d37e4;
-struct FUN_00d84bd0
+extern int hkpPointToPlaneConstraintData_vtable;
+struct ConstructPointToPlaneConstraintData_Class
 {
     unsigned int m_00;
     unsigned short unk04;
@@ -2510,16 +2510,16 @@ struct FUN_00d84bd0
     volatile unsigned short m_a0;
     volatile unsigned char m_a2;
 
-    FUN_00d84bd0();
+    ConstructPointToPlaneConstraintData_Class();
 };
 
 struct TypeNameD86 {
-    const char* FUN_00d46d40();
+    const char* getName_00d46d40();
 };
-extern "C" char str_010d3b50[], str_010d3a88[], str_010d3b48[], str_010d3b40[], str_010d3b34[], str_010d3b28[], str_010d3b18[], str_010d3b10[], str_010d3b00[], str_010d3af0[], str_010d3ae0[], str_010d3ad0[], str_010d3abc[], str_010d3a74[];
+extern "C" char str_Struct_010d3b50[], str_Char[], str_Void[], str_Enum[], str_Flags_010d3b34[], str_Struct_010d3b28[], str_Struct[], str_HkArray_010d3b10[], str_HkSimpleArray_010d3b00[], str_LtGt_010d3af0[], str_LtGt[], str_LtVoidGt[], str_LtStructGt[], kTypeNameWithArgumentFormat[];
 struct TextD86 : StringBuf {
     void hkStringBuf_ctor() throw();
-    void FUN_00d61c10(const char*) throw();
+    void AssignString(const char*) throw();
 };
 extern "C" void __cdecl hkStringBuf_printf(TextD86*, const char*, ...);
 extern "C" void __cdecl CopyIfNonEmpty(char*, const char*, int);
@@ -2541,8 +2541,8 @@ static __declspec(noinline) unsigned char isSimpleType(int t) {
 }
 // src: HAVOK_LIB 0x00d868e0
 static __declspec(noinline) void getSimpleTypeName(int t, TextD86* nelem, int ret) {
-    if (!ret) nelem->FUN_00d61c10(DAT_011b6ab4[t].name);
-    else hkStringBuf_printf(nelem, str_010d3a74, DAT_011b6ab4[t].name, ret);
+    if (!ret) nelem->AssignString(g_aClassMemberTypeTable[t].name);
+    else hkStringBuf_printf(nelem, kTypeNameWithArgumentFormat, g_aClassMemberTypeTable[t].name, ret);
 }
 struct MemberD86 {
     int unk00;
@@ -2551,7 +2551,7 @@ struct MemberD86 {
     unsigned char type;
     unsigned char subType;
     short extent;
-    __declspec(noinline) int FUN_00d86b30() { return subType; }
+    __declspec(noinline) int GetMemberSubtype() { return subType; }
 };
 // @fnv 0x00d86ec0
 // src: XBOX_RETAIL_PDB 0x00d86ec0
@@ -2561,28 +2561,28 @@ struct MemberD86 {
 extern "C" int __fastcall hkClassMember_getTypeName(MemberD86* self, void*, char* output, int capacity) {
     TypeNameD86* cls = self->classType;
     int t = self->type;
-    const char* className = cls ? cls->FUN_00d46d40() : "unknown";
+    const char* className = cls ? cls->getName_00d46d40() : "unknown";
     const char* enumName = self->enumType ? *self->enumType : "unknown";
     TextD86 text;
     text.hkStringBuf_ctor();
     if (!((t >= 0 && (t < 20 || t == 28 || t == 30 || t == 29 || t == 32 || t == 33)) || t == 27)) {
     if (t == 20) {
-        if (self->classType) hkStringBuf_printf(&text, str_010d3b50, self->classType->FUN_00d46d40());
-        else if (self->subType == 2) text.FUN_00d61c10(str_010d3a88);
-        else text.FUN_00d61c10(str_010d3b48);
+        if (self->classType) hkStringBuf_printf(&text, str_Struct_010d3b50, self->classType->getName_00d46d40());
+        else if (self->subType == 2) text.AssignString(str_Char);
+        else text.AssignString(str_Void);
     } else if (t == 22 || t == 26) {
-        int st = self->FUN_00d86b30();
-        const char* container = t == 22 ? str_010d3b10 : str_010d3b00;
-        if (isSimpleType(st)) hkStringBuf_printf(&text, str_010d3af0, container, DAT_011b6ab4[st].name);
+        int st = self->GetMemberSubtype();
+        const char* container = t == 22 ? str_HkArray_010d3b10 : str_HkSimpleArray_010d3b00;
+        if (isSimpleType(st)) hkStringBuf_printf(&text, str_LtGt_010d3af0, container, g_aClassMemberTypeTable[st].name);
         else if (st == 20) {
-            if (self->classType) hkStringBuf_printf(&text, str_010d3ae0, container, className);
-            else hkStringBuf_printf(&text, str_010d3ad0, container);
-        } else if (st == 25) hkStringBuf_printf(&text, str_010d3abc, container, className);
-    } else if (t == 24) hkStringBuf_printf(&text, str_010d3b40, enumName);
-    else if (t == 31) hkStringBuf_printf(&text, str_010d3b34, enumName);
+            if (self->classType) hkStringBuf_printf(&text, str_LtGt, container, className);
+            else hkStringBuf_printf(&text, str_LtVoidGt, container);
+        } else if (st == 25) hkStringBuf_printf(&text, str_LtStructGt, container, className);
+    } else if (t == 24) hkStringBuf_printf(&text, str_Enum, enumName);
+    else if (t == 31) hkStringBuf_printf(&text, str_Flags_010d3b34, enumName);
     else if (t == 25) {
-        if (!self->extent) hkStringBuf_printf(&text, str_010d3b28, className);
-        else hkStringBuf_printf(&text, str_010d3b18, className, self->extent);
+        if (!self->extent) hkStringBuf_printf(&text, str_Struct_010d3b28, className);
+        else hkStringBuf_printf(&text, str_Struct, className, self->extent);
     }
     } else {
     getSimpleTypeName(t, &text, self->extent);

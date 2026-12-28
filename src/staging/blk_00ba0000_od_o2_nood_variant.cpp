@@ -134,10 +134,10 @@ struct Scene
     unsigned int unk008;
     Geometry** geometries;
 };
-extern Scene* DAT_011f91e0;
-extern NiPoint3 DAT_011f474c;
-extern hkVector4 DAT_01200510, DAT_01200520, DAT_01200540, DAT_01200570;
-void __cdecl FUN_00b71a40(AlignedMatrix*, const Transform*, const NiPoint3*, float);
+extern Scene* g_pkSh651Pass;
+extern NiPoint3 g_kWorldPositionOffset;
+extern hkVector4 g_kTallGrassLightDirection, g_kTallGrassDiffuseColor, g_kTallGrassViewPosition, g_kTallGrassColor;
+void __cdecl BuildTransformMatrix_00b71a40(AlignedMatrix*, const Transform*, const NiPoint3*, float);
 Matrix* __stdcall D3DXMatrixMultiply(Matrix*, const Matrix*, const Matrix*);
 Matrix* __stdcall D3DXMatrixTranspose(Matrix*, const Matrix*);
 struct Shader
@@ -255,7 +255,7 @@ struct Shader
     hkVector4 direction;
 };
 // @fnv 0x00baa850
-// src: XBOX_RETAIL_PDB 0x00baa850 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00baa850
 // pdb: TallGrassShader::UpdateShadowLights | TallGrassShader.obj | retail, object-file run extension, high
 // pdb params: apSkin, aWorld
 // pdb locals: kdiffuse, kobjtoworld, rposAdj, kposition, kshadowproj, plight, kobjtoshadow, kspecular
@@ -271,32 +271,32 @@ void Shader::TallGrassShader_UpdateShadowLights(int apSkin, const Transform* aWo
         result.m41 = result.m42 = result.m43 = 0.0f;
 
     if (!apSkin)
-        FUN_00b71a40(&world, aWorld, reinterpret_cast<const NiPoint3*>(&aWorld->position), aWorld->scale);
-    world.m41 += DAT_011f474c.x;
-    world.m42 += DAT_011f474c.y;
-    world.m43 += DAT_011f474c.z;
-    AlignedMatrix view = *static_cast<AlignedMatrix*>(&DAT_011f91e0->geometries[0]->view);
+        BuildTransformMatrix_00b71a40(&world, aWorld, reinterpret_cast<const NiPoint3*>(&aWorld->position), aWorld->scale);
+    world.m41 += g_kWorldPositionOffset.x;
+    world.m42 += g_kWorldPositionOffset.y;
+    world.m43 += g_kWorldPositionOffset.z;
+    AlignedMatrix view = *static_cast<AlignedMatrix*>(&g_pkSh651Pass->geometries[0]->view);
     AlignedMatrix product;
     D3DXMatrixMultiply(&product, &world, &view);
     result = product;
     D3DXMatrixTranspose(&result, &result);
     {
         float value[4] = {result.m11, result.m12, result.m13, result.m14};
-        memcpy(&DAT_01200510, value, sizeof(value));
+        memcpy(&g_kTallGrassLightDirection, value, sizeof(value));
     }
     {
         float value[4] = {result.m21, result.m22, result.m23, result.m24};
-        memcpy(&DAT_01200520, value, sizeof(value));
+        memcpy(&g_kTallGrassDiffuseColor, value, sizeof(value));
     }
     {
         float value[4] = {result.m31, result.m32, result.m33, result.m34};
-        memcpy(&DAT_01200540, value, sizeof(value));
+        memcpy(&g_kTallGrassViewPosition, value, sizeof(value));
     }
     {
         float value[4] = {result.m41, result.m42, result.m43, result.m44};
-        memcpy(&DAT_01200570, value, sizeof(value));
+        memcpy(&g_kTallGrassColor, value, sizeof(value));
     }
-    Camera* camera = DAT_011f91e0->geometries[0]->camera;
+    Camera* camera = g_pkSh651Pass->geometries[0]->camera;
     NiPoint3 eye = camera->position;
     NiPoint3 forward = camera->direction;
     NiPoint3 up = camera->up;

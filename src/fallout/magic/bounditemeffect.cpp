@@ -23,6 +23,7 @@
 
 // Returns true if apTarget is a Character, using a dynamic_cast to check the type.
 // @fnv 0x008099c0
+// src: XBOX_DEBUG_PDB 0x008099c0
 // pdb: BoundItemEffect::CheckTarget | BoundItemEffect.obj | debug, vtable slot, medium
 // pdb params: apTarget
 // pdb locals: pActor
@@ -37,6 +38,7 @@ bool __thiscall BoundItemEffect::IsTargetCharacter(MagicTarget* apTarget)
 
 // Calls the base AssociatedItemEffect constructor, installs the vtable, and zeroes the derived fields at offsets 0x4c through 0xa8.
 // @fnv 0x00807e10
+// src: XBOX_RETAIL_PDB 0x00807e10
 // pdb: BoundItemEffect::BoundItemEffect | BoundItemEffect.obj | retail, upstream name already matches, high
 // pdb params: apCaster, apSpell, apEffect
 // pdb locals: ebip
@@ -91,6 +93,7 @@ struct LoaderS
 extern LoaderS* g_modelLoader;
 
 // @fnv 0x00807ee0
+// src: XBOX_RETAIL_PDB 0x00807ee0
 // pdb: BoundItemEffect::~BoundItemEffect | BoundItemEffect.obj | retail, upstream name already matches, high
 // pdb locals: pobject, pweapon, esex, pnpc, i, pbipModel, pextra, ebip, pdominantEffect, pavEffect
 BoundItemEffect::~BoundItemEffect()
@@ -105,9 +108,9 @@ BoundItemEffect::~BoundItemEffect()
     if (bWornCached)
     {
         int iSex = 0;
-        if (FUN_0059bb30() && FUN_0059bb30()->GetMagicTargetReference())
+        if (GetThreadID_0059bb30() && GetThreadID_0059bb30()->GetMagicTargetReference())
         {
-            TESNPC* pNPC = dynamic_cast<TESNPC*>(((RefS*)FUN_0059bb30()->GetMagicTargetReference())->GetBaseObject());
+            TESNPC* pNPC = dynamic_cast<TESNPC*>(((RefS*)GetThreadID_0059bb30()->GetMagicTargetReference())->GetBaseObject());
             if (pNPC)
                 iSex = pNPC->GetSex();
         }
@@ -143,11 +146,11 @@ BoundItemEffect::~BoundItemEffect()
             delete (EntryS*)pDisplacedItems[j];
         }
     }
-    if (bSpellModelCached && FUN_0044ddc0() && ((EffItemS*)GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+    if (bSpellModelCached && GetFlags_0044ddc0_2() && ((EffItemS*)GetFormID_0084e3a0_2()))
     {
-        EffectSetting* pHolder = (EffectSetting*)FUN_0044ddc0()->FUN_0040a300(0);
-        EffItemS* pFound = (EffItemS*)FUN_0044ddc0()->GetCostliestEffect((int)((EffItemS*)GetHavokWorldObjectCountInSceneGraph_0084e3a0())->GetUnk0c(), 0);
-        if (((const TESModel*)((const char*)&pHolder->m_kModelFilePath - sizeof(void*)))->GetModelLength() > 0 && ((EffItemS*)GetHavokWorldObjectCountInSceneGraph_0084e3a0()) == pFound)
+        EffectSetting* pHolder = (EffectSetting*)GetFlags_0044ddc0_2()->MagicItem_GetAVEffect(0);
+        EffItemS* pFound = (EffItemS*)GetFlags_0044ddc0_2()->GetCostliestEffect((int)((EffItemS*)GetFormID_0084e3a0_2())->GetUnk0c(), 0);
+        if (((const TESModel*)((const char*)&pHolder->m_kModelFilePath - sizeof(void*)))->GetModelLength() > 0 && ((EffItemS*)GetFormID_0084e3a0_2()) == pFound)
             g_modelLoader->ProcessModelRequest(pHolder->GetModelFilePath(), false, 1);
         bSpellModelCached = false;
     }
@@ -158,7 +161,7 @@ void* operator new(unsigned int);
 
 // Allocates a BoundItemEffect from the caster, item and effect item.
 // @fnv 0x008085f0
-// src: XBOX_PDB 0x008085f0
+// src: XBOX_RETAIL_PDB 0x008085f0
 // pdb: BoundItemEffect::Instantiate | BoundItemEffect.obj | retail, upstream name already matches, high
 // pdb params: apCaster, apSpell, apEffect
 BoundItemEffect* __cdecl BoundItemEffect_Instantiate(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffect)
@@ -197,6 +200,7 @@ extern AEModelLoader* g_pAEModelLoader;
 
 // Copies the effect and its item entries, queues their models, and copies the modifier state.
 // @fnv 0x008082c0
+// src: XBOX_RETAIL_PDB 0x008082c0
 // pdb: BoundItemEffect::Copy | BoundItemEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult, ebip, pobject, pweapon, esex, pnpc, i, pbipModel
 ActiveEffect* BoundItemEffect::Copy()
@@ -225,9 +229,9 @@ ActiveEffect* BoundItemEffect::Copy()
     if (bWornCached)
     {
         int iSex = 0;
-        if (((AECaster*)FUN_0059bb30())->GetCasterRef())
+        if (((AECaster*)GetThreadID_0059bb30())->GetCasterRef())
         {
-            TESNPC* pNPC = dynamic_cast<TESNPC*>(((AECaster*)FUN_0059bb30())->GetCasterRef()->GetBaseObject());
+            TESNPC* pNPC = dynamic_cast<TESNPC*>(((AECaster*)GetThreadID_0059bb30())->GetCasterRef()->GetBaseObject());
             if (pNPC)
                 iSex = pNPC->GetSex();
         }
@@ -614,6 +618,7 @@ struct Changes
 };
 
 // @fnv 0x00808800
+// src: XBOX_RETAIL_PDB 0x00808800
 // pdb: BoundItemEffect::Update | BoundItemEffect.obj | retail, upstream name already matches, high
 // pdb params: afSecondsElapsed
 // pdb locals: pactor, pboundWeapon, pitem, pextra, pboundArmor, pinventory
@@ -629,8 +634,8 @@ void BoundItemEffect::Update(float afSecondsElapsed)
     }
     else
     {
-        ActorObj* actor = ((TargetObj*)FUN_0059bb30()) ? ((TargetObj*)FUN_0059bb30())->GetActor() : 0;
-        TESObjectWEAP* weaponA = dynamic_cast<TESObjectWEAP*>(((TESForm*)FUN_006733e0()));
+        ActorObj* actor = ((TargetObj*)GetThreadID_0059bb30()) ? ((TargetObj*)GetThreadID_0059bb30())->GetActor() : 0;
+        TESObjectWEAP* weaponA = dynamic_cast<TESObjectWEAP*>(((TESForm*)GetParentQuest_006733e0()));
         if (actor && actor->GetProcess() && weaponA)
         {
             actor->GetProcess()->Equip(weaponA);
@@ -649,7 +654,7 @@ void BoundItemEffect::Update(float afSecondsElapsed)
         }
         else if (bSetupItem)
         {
-            TESObjectARMO* armor = dynamic_cast<TESObjectARMO*>(((TESForm*)FUN_006733e0()));
+            TESObjectARMO* armor = dynamic_cast<TESObjectARMO*>(((TESForm*)GetParentQuest_006733e0()));
             if (armor)
             {
                 Changes* changes3 = Changes::GetChanges(actor);
@@ -664,7 +669,7 @@ void BoundItemEffect::Update(float afSecondsElapsed)
     }
 }
 
-namespace fnv_00809a00 {
+namespace fnv_GetSaveSize {
 
 struct FormIDEntry;
 
@@ -673,35 +678,36 @@ struct InventoryEntrySaveSizeView
 
 {
 
-    unsigned short __thiscall FUN_004be5a0();
+    unsigned short __thiscall GetSaveSize();
 };
 
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 
 {
 
     unsigned char* __thiscall Bool();
 };
 
-extern GlobalObject_0045cf30 g_011de4e8;
+extern ConstructBoolSetting_GlobalObject bDebugSaveBuffer;
 
 extern TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int formID);
 
 extern void __cdecl ProgramFlow(const char* format, ...);
 
-}  // namespace fnv_00809a00
+}  // namespace fnv_GetSaveSize
 
 // @fnv 0x00809a00
+// src: XBOX_RETAIL_PDB 0x00809a00
 // pdb: BoundItemEffect::GetSaveSize | BoundItemEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: isize, itempStartSize, i, pheader, pform
 unsigned short __thiscall BoundItemEffect::GetSaveSize(::Actor* apActor)
 
 {
-    using namespace fnv_00809a00;
+    using namespace fnv_GetSaveSize;
 
     unsigned short usSize9 = 0;
 
@@ -724,7 +730,7 @@ unsigned short __thiscall BoundItemEffect::GetSaveSize(::Actor* apActor)
 
     {
 
-        usSize9 += ((fnv_00809a00::InventoryEntrySaveSizeView*)pDisplacedWeapon)->FUN_004be5a0();
+        usSize9 += ((fnv_GetSaveSize::InventoryEntrySaveSizeView*)pDisplacedWeapon)->GetSaveSize();
     }
 
     int i6;
@@ -739,15 +745,15 @@ unsigned short __thiscall BoundItemEffect::GetSaveSize(::Actor* apActor)
 
         {
 
-            usSize9 += ((fnv_00809a00::InventoryEntrySaveSizeView*)pDisplacedItems[i6])->FUN_004be5a0();
+            usSize9 += ((fnv_GetSaveSize::InventoryEntrySaveSizeView*)pDisplacedItems[i6])->GetSaveSize();
         }
     }
 
-    if (g_011de4e8.Bool()[0] != 0)
+    if (bDebugSaveBuffer.Bool()[0] != 0)
 
     {
 
-        FormIDEntry* pHeader = (FormIDEntry*)g_TESSaveLoadGame->FUN_004fd3e0();
+        FormIDEntry* pHeader = (FormIDEntry*)g_TESSaveLoadGame->GetHitSound_004fd3e0();
 
         if (pHeader != 0)
 
@@ -784,7 +790,7 @@ unsigned short __thiscall BoundItemEffect::GetSaveSize(::Actor* apActor)
         }
     }
 
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x41)
+    if (g_TESSaveLoadGame->Version() >= 0x41)
 
     {
 
@@ -793,7 +799,7 @@ unsigned short __thiscall BoundItemEffect::GetSaveSize(::Actor* apActor)
         usSize9 += 1;
     }
 
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x6b)
+    if (g_TESSaveLoadGame->Version() >= 0x6b)
 
     {
 
@@ -816,7 +822,7 @@ struct Obj12
 
     void __thiscall ItemChange_LoadGame();
 
-    int __thiscall FUN_004459e0(int a);
+    int __thiscall ItemChange_View(int a);
 };
 
 struct Sound
@@ -977,13 +983,13 @@ struct Sound
     virtual int VCall130();
 };
 
-struct FUN_008579e0_shell
+struct LoadGameDataOLD_Class
 {
 
     void __thiscall TESSaveLoadGame_LoadGameDataOLD(void* apData, unsigned int aiSize);
 };
 
-struct TimeGlobal : FUN_008579e0_shell
+struct TimeGlobal : LoadGameDataOLD_Class
 {
 
     unsigned int __thiscall GetTimeStamp();
@@ -995,29 +1001,30 @@ struct FormHeader
     void* formID;
 };
 
-extern TESSaveLoadGame* DAT_011de45c;
+extern TESSaveLoadGame* g_TESSaveLoadGame_011de45c_2;
 
-extern "C" Sound* __cdecl _ref_004839c0(void* a);
+extern "C" Sound* __cdecl GetFormByNumericID_004839c0(void* a);
 
 void __cdecl Warning_005b5e40(const char* fmt, ...);
 
-int __fastcall FUN_0044ddc0(Obj12* p);
+int __fastcall GetFlags_0044ddc0_2(Obj12* p);
 
-extern char DAT_01015718;
+extern char str_SAVELOADLoadGameBufferErrorBlock_01015718;
 
-extern char DAT_010156a8;
+extern char str_SAVELOADLoadGameBufferErrorBlock;
 
-extern char DAT_01015588;
+extern char str_SAVELOADLoadGameBufferOverrunOfBytes_01015588;
 
-extern char DAT_01015500;
+extern char str_SAVELOADLoadGameBufferUnderrunOf_01015500;
 
-extern char DAT_010154a0;
+extern char str_SAVELOADLoadGameBufferOverrunOfBytes;
 
-extern char DAT_01015440;
+extern char str_SAVELOADLoadGameBufferUnderrunOf;
 
-extern char DAT_01079810;
+extern char str_DFallout3PlatformsCommonCodeFallout;
 
 // @fnv 0x00809e60
+// src: XBOX_RETAIL_PDB 0x00809e60
 // pdb: BoundItemEffect::LoadGame | BoundItemEffect.obj | retail, string-set bridge, high
 // pdb params: apActor
 // pdb locals: istartBufferPosition, iblockSize, i, bdisplaced, iblockHeader, pheader, pform, icurrentBufferPosition
@@ -1025,49 +1032,49 @@ void BoundItemEffect::LoadGame(Actor* apActor)
 
 {
 
-    ((AssociatedItemEffect*)this)->FUN_00806e30(apActor);
+    ((AssociatedItemEffect*)this)->AssociatedItemEffect_LoadGame(apActor);
 
     unsigned short w18 = 0;
 
     int flag = 0;
 
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
 
         unsigned int i;
 
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&i, 4);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&i, 4);
 
         if (i != 0x424c4f4b)
         {
 
-            FormHeader* rec = (FormHeader*)DAT_011de45c->BGSProjectile_GetExplosion();
+            FormHeader* rec = (FormHeader*)g_TESSaveLoadGame_011de45c_2->BGSProjectile_GetExplosion();
 
             if (rec != 0)
             {
 
                 Sound* pForm;
 
-                pForm = _ref_004839c0(rec->formID);
+                pForm = GetFormByNumericID_004839c0(rec->formID);
 
-                Warning_005b5e40(&DAT_01015718, &DAT_01079810, 0x2da, rec->formID, pForm->VCall130(),
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferErrorBlock_01015718, &str_DFallout3PlatformsCommonCodeFallout, 0x2da, rec->formID, pForm->VCall130(),
                              *(unsigned char*)((char*)rec + 9), *(int*)((char*)rec + 5));
             }
             else
             {
 
-                Warning_005b5e40(&DAT_010156a8, &DAT_01079810, 0x2da, DAT_011de45c->FUN_008df040());
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferErrorBlock, &str_DFallout3PlatformsCommonCodeFallout, 0x2da, g_TESSaveLoadGame_011de45c_2->Version());
             }
         }
 
-        flag = DAT_011de45c->GetTimeStamp();
+        flag = g_TESSaveLoadGame_011de45c_2->GetTimeStamp();
 
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&w18, 2);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&w18, 2);
     }
 
     unsigned char n1c;
 
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&n1c, 1);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&n1c, 1);
 
     if (n1c)
     {
@@ -1082,7 +1089,7 @@ void BoundItemEffect::LoadGame(Actor* apActor)
     for (; rec2 < 0x14; rec2++)
     {
 
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&n1c, 1);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&n1c, 1);
 
         if (n1c)
         {
@@ -1091,7 +1098,7 @@ void BoundItemEffect::LoadGame(Actor* apActor)
 
             ((Obj12*)pDisplacedItems[rec2])->ItemChange_LoadGame();
 
-            if (!::FUN_0044ddc0((Obj12*)pDisplacedItems[rec2]))
+            if (!::GetFlags_0044ddc0_2((Obj12*)pDisplacedItems[rec2]))
             {
                 delete (Obj12*)pDisplacedItems[rec2];
                 pDisplacedItems[rec2] = 0;
@@ -1101,46 +1108,46 @@ void BoundItemEffect::LoadGame(Actor* apActor)
 
     bItemSummoned = 1;
 
-    if ((int)DAT_011de45c->FUN_008df040() >= 0x41)
+    if ((int)g_TESSaveLoadGame_011de45c_2->Version() >= 0x41)
     {
 
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&fAppearTime, 4);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&fAppearTime, 4);
 
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&bItemSummoned, 1);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&bItemSummoned, 1);
     }
 
-    if ((int)DAT_011de45c->FUN_008df040() >= 0x6b)
+    if ((int)g_TESSaveLoadGame_011de45c_2->Version() >= 0x6b)
     {
 
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&bSetupItem, 1);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&bSetupItem, 1);
     }
 
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
 
         unsigned int ts;
 
-        ts = DAT_011de45c->GetTimeStamp();
+        ts = g_TESSaveLoadGame_011de45c_2->GetTimeStamp();
 
-        FormHeader* tag = (FormHeader*)DAT_011de45c->BGSProjectile_GetExplosion();
+        FormHeader* tag = (FormHeader*)g_TESSaveLoadGame_011de45c_2->BGSProjectile_GetExplosion();
 
         if (tag != 0)
         {
 
-            Sound* snd2 = _ref_004839c0(tag->formID);
+            Sound* snd2 = GetFormByNumericID_004839c0(tag->formID);
 
             if ((unsigned int)ts > (unsigned int)w18 + (unsigned int)flag)
             {
 
-                Warning_005b5e40(&DAT_01015588, (int)((unsigned int)ts - ((unsigned int)w18 + (unsigned int)flag)),
-                             &DAT_01079810, 0x302, tag->formID, snd2->VCall130(), *(unsigned char*)((char*)tag + 9),
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferOverrunOfBytes_01015588, (int)((unsigned int)ts - ((unsigned int)w18 + (unsigned int)flag)),
+                             &str_DFallout3PlatformsCommonCodeFallout, 0x302, tag->formID, snd2->VCall130(), *(unsigned char*)((char*)tag + 9),
                              *(int*)((char*)tag + 5));
             }
             else if ((unsigned int)ts < (unsigned int)w18 + (unsigned int)flag)
             {
 
-                Warning_005b5e40(&DAT_01015500, (int)(((unsigned int)w18 + (unsigned int)flag) - (unsigned int)ts),
-                             &DAT_01079810, 0x302, tag->formID, snd2->VCall130(), *(unsigned char*)((char*)tag + 9),
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferUnderrunOf_01015500, (int)(((unsigned int)w18 + (unsigned int)flag) - (unsigned int)ts),
+                             &str_DFallout3PlatformsCommonCodeFallout, 0x302, tag->formID, snd2->VCall130(), *(unsigned char*)((char*)tag + 9),
                              *(int*)((char*)tag + 5));
             }
         }
@@ -1150,20 +1157,20 @@ void BoundItemEffect::LoadGame(Actor* apActor)
             if ((unsigned int)ts > (unsigned int)w18 + (unsigned int)flag)
             {
 
-                Warning_005b5e40(&DAT_010154a0, (int)((unsigned int)ts - ((unsigned int)w18 + (unsigned int)flag)),
-                             &DAT_01079810, 0x302, DAT_011de45c->FUN_008df040());
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferOverrunOfBytes, (int)((unsigned int)ts - ((unsigned int)w18 + (unsigned int)flag)),
+                             &str_DFallout3PlatformsCommonCodeFallout, 0x302, g_TESSaveLoadGame_011de45c_2->Version());
             }
             else if ((unsigned int)ts < (unsigned int)w18 + (unsigned int)flag)
             {
 
-                Warning_005b5e40(&DAT_01015440, (int)(((unsigned int)w18 + (unsigned int)flag) - (unsigned int)ts),
-                             &DAT_01079810, 0x302, DAT_011de45c->FUN_008df040());
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferUnderrunOf, (int)(((unsigned int)w18 + (unsigned int)flag) - (unsigned int)ts),
+                             &str_DFallout3PlatformsCommonCodeFallout, 0x302, g_TESSaveLoadGame_011de45c_2->Version());
             }
         }
     }
 }
 
-namespace fnv_00809bd0 {
+namespace fnv_SaveGame {
 struct SaveHeader
 {
     unsigned int id;
@@ -1175,40 +1182,41 @@ TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void __cdecl ProgramFlow(const char*, ...);
 void __cdecl FNV_Warning(const char*, ...);
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
+extern ConstructBoolSetting_GlobalObject bDebugSaveBuffer;
 struct ValueReferencePair
 {
     void ItemChange_SaveGameTES();
 };
 
-}  // namespace fnv_00809bd0
+}  // namespace fnv_SaveGame
 
 // Writes the effect's bound-item references and version-gated fields to the save stream, with optional block header and debug logging.
 // @fnv 0x00809bd0
+// src: XBOX_RETAIL_PDB 0x00809bd0
 // pdb: BoundItemEffect::SaveGame | BoundItemEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: itempStartPosition, iblockSize, pblockSize, i, bdisplaced, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition
 void BoundItemEffect::SaveGame(Actor* apActor)
 {
-    using namespace fnv_00809bd0;
-    AssociatedItemEffect::FUN_00806de0((::Actor*)apActor);
+    using namespace fnv_SaveGame;
+    AssociatedItemEffect::AssociatedItemEffect_SaveGame((::Actor*)apActor);
     bool present;
     int iSlot;
     unsigned short blockSize = 0;
     unsigned int blockStart = 0;
     {
-        unsigned int uiTimestamp = g_TESSaveLoadGame->FUN_00825c00();
-        if (*g_011de4e8.Bool())
-            uiTimestamp = g_TESSaveLoadGame->FUN_00825c00();
+        unsigned int uiTimestamp = g_TESSaveLoadGame->GetSection_00825c00();
+        if (*bDebugSaveBuffer.Bool())
+            uiTimestamp = g_TESSaveLoadGame->GetSection_00825c00();
         if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
         {
             unsigned int tag = 0x424c4f4b;
             g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&tag, 4);
-            blockStart = g_TESSaveLoadGame->FUN_00825c00();
+            blockStart = g_TESSaveLoadGame->GetSection_00825c00();
             g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&blockSize, 2);
         }
         present = false;
@@ -1226,17 +1234,17 @@ void BoundItemEffect::SaveGame(Actor* apActor)
             if (present)
                 ((ValueReferencePair*)pDisplacedItems[iSlot])->ItemChange_SaveGameTES();
         }
-        if (g_TESSaveLoadGame->FUN_008df040() >= 65)
+        if (g_TESSaveLoadGame->Version() >= 65)
         {
             g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&fAppearTime, 4);
             g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&bItemSummoned, 1);
         }
-        if (g_TESSaveLoadGame->FUN_008df040() >= 107)
+        if (g_TESSaveLoadGame->Version() >= 107)
             g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&bSetupItem, 1);
-        if (*g_011de4e8.Bool())
+        if (*bDebugSaveBuffer.Bool())
         {
-            unsigned int uiHeaderPos = g_TESSaveLoadGame->FUN_00825c00();
-            SaveHeader* pSaveHeader = (SaveHeader*)g_TESSaveLoadGame->FUN_004fd3e0();
+            unsigned int uiHeaderPos = g_TESSaveLoadGame->GetSection_00825c00();
+            SaveHeader* pSaveHeader = (SaveHeader*)g_TESSaveLoadGame->GetHitSound_004fd3e0();
             if (pSaveHeader)
             {
                 TESForm* form = TESForm_GetFormByNumericID(pSaveHeader->id);
@@ -1253,7 +1261,7 @@ void BoundItemEffect::SaveGame(Actor* apActor)
         }
         if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
         {
-            unsigned int uiFinishPos = g_TESSaveLoadGame->FUN_00825c00();
+            unsigned int uiFinishPos = g_TESSaveLoadGame->GetSection_00825c00();
             unsigned int uiBeginPos = blockStart;
             if (uiFinishPos > uiBeginPos + 65535)
                 FNV_Warning("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
@@ -1270,20 +1278,20 @@ struct BIItemData
 };
 struct BIItemNode
 {
-    BIItemData** FUN_006815c0();
+    BIItemData** GetItem_Class_006815c0();
 };
 
 struct BIEntry
 {
     BIItemNode* Modelloader_GetReferencedThis();
-    TESBoundObject* FUN_0044ddc0();
+    TESBoundObject* GetFlags_0044ddc0_2();
     void ClearExtraDataList();
     ~BIEntry();
 };
 
 struct BIChanges
 {
-    BIItemData* FUN_004bfda0(void* pkForm, int iFlag);
+    BIItemData* WearingObject(void* pkForm, int iFlag);
 };
 struct BIWornList
 {
@@ -1291,7 +1299,7 @@ struct BIWornList
 };
 struct BIWornSlot
 {
-    BIWornList* FUN_00418520();
+    BIWornList* ExtraDataList_GetContainerChanges();
 };
 
 class BIProcess
@@ -1574,7 +1582,7 @@ class BIProcess
     virtual void v448();
     virtual void v44c();
     virtual void SetDirty(int iFlag);  // +0x450
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 };
 
 struct BISound
@@ -1707,17 +1715,17 @@ class BIActor
     virtual void v1cc();
     virtual int IsAlive();  // +0x1d0
     void QueueUnEquipObject(void* apObject, int aiNumber, int apExtra, int abForceUnequip, int abEquipCalling, int abPlayPickUpSounds);
-    int FUN_00575610(TESBoundObject* pkBase);
+    int GetInventoryItemCount_00575610(TESBoundObject* pkBase);
     void Actor_QueueEquipObject(TESBoundObject* pkBase, int iA, int iB, int iC, int iD, int iE);
     BIWornSlot* BSFile_GetDevice(int iSlot, int iFlag);
     TESBoundObject* BGSSaveFormBuffer_GetForm();
-    BIProcess* FUN_008d8520();
-    BISound FUN_00933270(const char* apEditorName, int abLoop, unsigned int aiSoundType, int abAllowCopy);
+    BIProcess* BSShaderNoLightingProperty_GetBaseTexture();
+    BISound PlaySoundByEditorName(const char* apEditorName, int abLoop, unsigned int aiSoundType, int abAllowCopy);
 };
 
 struct BINode
 {
-    BINode* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    BINode* GetFormID_0084e3a0_2();
 };
 
 class BIShader
@@ -1775,7 +1783,7 @@ class BIShader
     virtual void v0c0();
     virtual bool Init();  // +0xc4
     static void* operator new(unsigned int uiSize);
-    static void operator delete(void* pvMem);
+    static void operator delete(void* memory, unsigned int size);
     int unk04[14];
 };
 
@@ -1787,38 +1795,39 @@ struct BIShaderManager
 {
     void ProcessLists_AddTempEffect(BIShader* apTempEffect);
 };
-extern BIModelLoader* DAT_011c3b3c;
-extern BIShaderManager DAT_011e0e80;
+extern BIModelLoader* g_modelLoader_011c3b3c;
+extern BIShaderManager g_processLists_011e0e80_2;
 
 struct BITarget
 {
-    BIActor* FUN_00822b40();
+    BIActor* GetOwnerActor_00822b40();
 };
 
-BIChanges* FUN_004bf220(BIActor* pkActor);
+BIChanges* GetInventoryChanges(BIActor* pkActor);
 bool BoundItemEffect_FindConflictingBoundItems(BIActor* apTarget, BIEntry* apDisplacedItem, void* apSource);
 
 // The shared headers do not yet declare this state-setting helper.
 struct EffectStateSetter
 {
-    void FUN_007037c0(int iFlag);
+    void BGSMenuPacker_RecomputePacking(int iFlag);
 };
 
 // @fnv 0x008091a0
+// src: XBOX_RETAIL_PDB 0x008091a0
 // pdb: BoundItemEffect::Finish | BoundItemEffect.obj | retail, string-set bridge, high
 // pdb locals: pactor, pboundArmor, pboundWeapon, pextra, pchanges, bsuccess, pobject, pweapon, pnpc, esex, ebip, pitem, bmoved, pcurrentItem, pbipModel, pdominantEffect, pavEffect, peffect
 void BoundItemEffect::Finish()
 {
-    BIActor* pkActor = FUN_0059bb30() ? ((BITarget*)FUN_0059bb30())->FUN_00822b40() : 0;
+    BIActor* pkActor = GetThreadID_0059bb30() ? ((BITarget*)GetThreadID_0059bb30())->GetOwnerActor_00822b40() : 0;
     if (bItemSummoned && pkActor)
     {
-        TESObjectWEAP* pkWeapon = dynamic_cast<TESObjectWEAP*>((TESForm*)FUN_006733e0());
-        TESObjectARMO* pkArmorRes = dynamic_cast<TESObjectARMO*>((TESForm*)FUN_006733e0());
+        TESObjectWEAP* pkWeapon = dynamic_cast<TESObjectWEAP*>((TESForm*)GetParentQuest_006733e0());
+        TESObjectARMO* pkArmorRes = dynamic_cast<TESObjectARMO*>((TESForm*)GetParentQuest_006733e0());
         if (pkWeapon)
         {
             BIItemData* pkData = 0;
-            BIChanges* pkChanges = FUN_004bf220(pkActor);
-            pkData = pkChanges->FUN_004bfda0(pkWeapon, 0);
+            BIChanges* pkChanges = GetInventoryChanges(pkActor);
+            pkData = pkChanges->WearingObject(pkWeapon, 0);
             if (pkData)
                 pkData->ExtraDataList_RemoveCannotWearExtra();
             pkActor->QueueUnEquipObject(pkWeapon, 1, 0, 0, 0, 1);
@@ -1826,18 +1835,18 @@ void BoundItemEffect::Finish()
             if (pDisplacedWeapon)
             {
                 bool bEquipped = false;
-                pkData = ((BIEntry*)pDisplacedWeapon)->Modelloader_GetReferencedThis() ? *((BIEntry*)pDisplacedWeapon)->Modelloader_GetReferencedThis()->FUN_006815c0() : 0;
-                if (pkActor->FUN_00575610(((BIEntry*)pDisplacedWeapon)->FUN_0044ddc0()) >= 1)
+                pkData = ((BIEntry*)pDisplacedWeapon)->Modelloader_GetReferencedThis() ? *((BIEntry*)pDisplacedWeapon)->Modelloader_GetReferencedThis()->GetItem_Class_006815c0() : 0;
+                if (pkActor->GetInventoryItemCount_00575610(((BIEntry*)pDisplacedWeapon)->GetFlags_0044ddc0_2()) >= 1)
                 {
                     bEquipped = true;
-                    pkActor->Actor_QueueEquipObject(((BIEntry*)pDisplacedWeapon)->FUN_0044ddc0(), 1, 0, 1, 0, 1);
+                    pkActor->Actor_QueueEquipObject(((BIEntry*)pDisplacedWeapon)->GetFlags_0044ddc0_2(), 1, 0, 1, 0, 1);
                 }
                 if (bWeaponCached)
                 {
-                    TESBoundObject* pkBase = ((BIEntry*)pDisplacedWeapon)->FUN_0044ddc0();
+                    TESBoundObject* pkBase = ((BIEntry*)pDisplacedWeapon)->GetFlags_0044ddc0_2();
                     TESObjectWEAP* pkOldWeapon = dynamic_cast<TESObjectWEAP*>(pkBase);
                     if (pkOldWeapon && ((const TESModel*)((const char*)&pkOldWeapon->m_kModelFilePath - sizeof(void*)))->GetModelLength() > 0)
-                        DAT_011c3b3c->ModelLoader_ReleaseModel(pkOldWeapon->GetModelFilePath(), 0, 1);
+                        g_modelLoader_011c3b3c->ModelLoader_ReleaseModel(pkOldWeapon->GetModelFilePath(), 0, 1);
                     bWeaponCached = false;
                 }
                 if (pkData)
@@ -1845,7 +1854,7 @@ void BoundItemEffect::Finish()
                 ((BIEntry*)pDisplacedWeapon)->ClearExtraDataList();
                 delete (BIEntry*)pDisplacedWeapon;
                 pDisplacedWeapon = 0;
-                pkActor->FUN_008d8520()->SetDirty(1);
+                pkActor->BSShaderNoLightingProperty_GetBaseTexture()->SetDirty(1);
             }
         }
         else if (pkArmorRes)
@@ -1855,38 +1864,38 @@ void BoundItemEffect::Finish()
             if (pkNPC)
                 iSexCur = pkNPC->GetSex();
             BIItemData* pkArmorData = 0;
-            BIChanges* pkArmorChanges = FUN_004bf220(pkActor);
-            pkArmorData = pkArmorChanges->FUN_004bfda0(pkArmorRes, 0);
+            BIChanges* pkArmorChanges = GetInventoryChanges(pkActor);
+            pkArmorData = pkArmorChanges->WearingObject(pkArmorRes, 0);
             if (pkArmorData)
                 pkArmorData->ExtraDataList_RemoveCannotWearExtra();
             pkActor->QueueUnEquipObject(pkArmorRes, 1, 0, 0, 0, 1);
             pkActor->UnequipItem(pkArmorRes, 0, 1, 0, 0, 0, 0, 0, 1, 0);
             for (int i = 0; i < 0x14; i++)
             {
-                if (pkArmorRes->FUN_00480af0(i, 0, 0) && pDisplacedItems[i])
+                if (pkArmorRes->FillsBipedSlot(i, 0, 0) && pDisplacedItems[i])
                 {
                     BIEntry* pkEntry = (BIEntry*)pDisplacedItems[i];
                     BIItemData* pkEntryData = 0;
                     if (pkEntry->Modelloader_GetReferencedThis())
-                        pkEntryData = *pkEntry->Modelloader_GetReferencedThis()->FUN_006815c0();
+                        pkEntryData = *pkEntry->Modelloader_GetReferencedThis()->GetItem_Class_006815c0();
                     if (pkEntry)
                     {
                         bool bKeepModel = false;
                         bool bEquipped = false;
-                        if (pkActor->FUN_00575610(pkEntry->FUN_0044ddc0()) >= 1)
+                        if (pkActor->GetInventoryItemCount_00575610(pkEntry->GetFlags_0044ddc0_2()) >= 1)
                         {
-                            pkActor->Actor_QueueEquipObject(pkEntry->FUN_0044ddc0(), 1, 0, 1, 0, 1);
-                            BIEntry* pkWorn = pkActor->BSFile_GetDevice(i, 0)->FUN_00418520()->InventoryChanges_GetWornItem();
-                            if (!pkWorn || pkWorn->FUN_0044ddc0() != pkEntry->FUN_0044ddc0())
+                            pkActor->Actor_QueueEquipObject(pkEntry->GetFlags_0044ddc0_2(), 1, 0, 1, 0, 1);
+                            BIEntry* pkWorn = pkActor->BSFile_GetDevice(i, 0)->ExtraDataList_GetContainerChanges()->InventoryChanges_GetWornItem();
+                            if (!pkWorn || pkWorn->GetFlags_0044ddc0_2() != pkEntry->GetFlags_0044ddc0_2())
                                 bKeepModel = BoundItemEffect_FindConflictingBoundItems(pkActor, pkEntry, this);
                             delete pkWorn;
                             bEquipped = true;
                         }
-                        if (bWornCached && pkEntry->FUN_0044ddc0() && !bKeepModel)
+                        if (bWornCached && pkEntry->GetFlags_0044ddc0_2() && !bKeepModel)
                         {
-                            TESBipedModelForm* pkBiped = dynamic_cast<TESBipedModelForm*>(pkEntry->FUN_0044ddc0());
+                            TESBipedModelForm* pkBiped = dynamic_cast<TESBipedModelForm*>(pkEntry->GetFlags_0044ddc0_2());
                             if (pkBiped)
-                                DAT_011c3b3c->ModelLoader_ReleaseModel(pkBiped->GetBipedModel(iSexCur), 0, 1);
+                                g_modelLoader_011c3b3c->ModelLoader_ReleaseModel(pkBiped->GetBipedModel(iSexCur), 0, 1);
                         }
                         if (pkEntryData)
                             pkEntryData->ExtraDataList_ClearScriptLocals();
@@ -1899,37 +1908,37 @@ void BoundItemEffect::Finish()
             }
             bWornCached = false;
         }
-        if (pkActor->IsAlive() && pkActor->FUN_008d8520() && !pkActor->FUN_008d8520()->FUN_0045cd60() &&
-            FUN_0044ddc0() && GetHavokWorldObjectCountInSceneGraph_0084e3a0())
+        if (pkActor->IsAlive() && pkActor->BSShaderNoLightingProperty_GetBaseTexture() && !pkActor->BSShaderNoLightingProperty_GetBaseTexture()->GetNext_0045cd60() &&
+            GetFlags_0044ddc0_2() && GetFormID_0084e3a0_2())
         {
-            EffectSetting* pkModelOut = (EffectSetting*)FUN_0044ddc0()->FUN_0040a300(0);
-            void* pvFound = FUN_0044ddc0()->GetCostliestEffect((int)((BINode*)GetHavokWorldObjectCountInSceneGraph_0084e3a0())->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0);
-            if (GetHavokWorldObjectCountInSceneGraph_0084e3a0() == pvFound)
+            EffectSetting* pkModelOut = (EffectSetting*)GetFlags_0044ddc0_2()->MagicItem_GetAVEffect(0);
+            void* pvFound = GetFlags_0044ddc0_2()->GetCostliestEffect((int)((BINode*)GetFormID_0084e3a0_2())->GetFormID_0084e3a0_2(), 0);
+            if (GetFormID_0084e3a0_2() == pvFound)
             {
-                if (((const TESModel*)((const char*)FUN_007df1d0() + sizeof(TESForm)))->GetModelLength() > 0)
+                if (((const TESModel*)((const char*)ActiveEffect_GetEffectSetting() + sizeof(TESForm)))->GetModelLength() > 0)
                 {
                     BIShader* pkShader = 0;
                     pkShader = new BIShader(pkActor, pkModelOut->GetModelFilePath(), -1.0f);
                     if (pkShader->Init())
-                        DAT_011e0e80.ProcessLists_AddTempEffect(pkShader);
+                        g_processLists_011e0e80_2.ProcessLists_AddTempEffect(pkShader);
                     else
                         delete pkShader;
                     if (bSpellModelCached)
                     {
-                        DAT_011c3b3c->ModelLoader_ReleaseModel(pkModelOut->GetModelFilePath(), 0, 1);
+                        g_modelLoader_011c3b3c->ModelLoader_ReleaseModel(pkModelOut->GetModelFilePath(), 0, 1);
                         bSpellModelCached = false;
                     }
                 }
-                pkActor->FUN_00933270("ITMBoundDisappear", 0, 0x40000102, 1);
+                pkActor->PlaySoundByEditorName("ITMBoundDisappear", 0, 0x40000102, 1);
             }
         }
-        ((EffectStateSetter*)this)->FUN_007037c0(0);
+        ((EffectStateSetter*)this)->BGSMenuPacker_RecomputePacking(0);
         bItemSummoned = false;
     }
 }
 
 class NiNode;
-namespace fnv_00808680 {
+namespace fnv_Start {
 
 // Local ModelLoader declarations retained: include/ModelLoader.h is not available.
 class ModelLoader
@@ -1939,43 +1948,44 @@ class ModelLoader
     void ModelLoader_ReleaseModel(const char* pPath, bool bUnk, unsigned int uiUnk);
 };
 extern const char kMagicModelHitEffectName[];
-extern const char g_011d4c84_arg1[];
+extern const char sHitText_default[];
 float __cdecl FindTimeForNoteKey(NiNode* pObject, const char* pcSequenceName, const char* pcKeyName);
 
-// Loads the model, sets fHitEffectTime from FUN_004b6220 for non-type-4 items with a node, and calls FUN_00445300 when the selected range item differs.
-}  // namespace fnv_00808680
+// Loads the model, sets fHitEffectTime from FindTimeForNoteKey for non-type-4 items with a node, and calls ReleaseModel when the selected range item differs.
+}  // namespace fnv_Start
 
 // @fnv 0x00808680
+// src: XBOX_RETAIL_PDB 0x00808680
 // pdb: BoundItemEffect::Start | BoundItemEffect.obj | retail, upstream name already matches, high
 // pdb locals: pactor, pdominantEffect, pavEffect, peffectModel, bability
 void BoundItemEffect::Start()
 {
-    using namespace fnv_00808680;
-    void* pTarget = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
-    if (!FUN_006733e0() || !pTarget)
+    using namespace fnv_Start;
+    void* pTarget = GetThreadID_0059bb30() ? GetThreadID_0059bb30()->GetOwnerActor_00822b40() : 0;
+    if (!GetParentQuest_006733e0() || !pTarget)
     {
         Dispel(false);
         return;
     }
-    if (FUN_0044ddc0() && GetHavokWorldObjectCountInSceneGraph_0084e3a0())
+    if (GetFlags_0044ddc0_2() && GetFormID_0084e3a0_2())
     {
-        EffectSetting* pBaseEffect = (EffectSetting*)FUN_0044ddc0()->FUN_0040a300(0);
-        ::EffectItem* pRangeItem = FUN_0044ddc0()->GetCostliestEffect(((EffectItem*)GetHavokWorldObjectCountInSceneGraph_0084e3a0())->GetRange(), 0);
+        EffectSetting* pBaseEffect = (EffectSetting*)GetFlags_0044ddc0_2()->MagicItem_GetAVEffect(0);
+        ::EffectItem* pRangeItem = GetFlags_0044ddc0_2()->GetCostliestEffect(((EffectItem*)GetFormID_0084e3a0_2())->GetRange(), 0);
         if (((const TESModel*)((const char*)pBaseEffect + sizeof(TESForm)))->GetModelLength() > 0)
         {
             ::NiNode* pNode = ((ModelLoader*)g_modelLoader)
                                 ->LoadFile(pBaseEffect->GetModelFilePath(), 0, true, false, false, false);
-            bool bIsType4 = FUN_0044ddc0()->GetSpellType() == 4;
+            bool bIsType4 = GetFlags_0044ddc0_2()->GetSpellType() == 4;
             if (!bIsType4)
             {
                 if (pNode)
-                    fAppearTime = FindTimeForNoteKey(pNode, kMagicModelHitEffectName, g_011d4c84_arg1);
+                    fAppearTime = FindTimeForNoteKey(pNode, kMagicModelHitEffectName, sHitText_default);
             }
             else
             {
                 fAppearTime = 0.0f;
             }
-            if (GetHavokWorldObjectCountInSceneGraph_0084e3a0() != pRangeItem)
+            if (GetFormID_0084e3a0_2() != pRangeItem)
                 ((ModelLoader*)g_modelLoader)->ModelLoader_ReleaseModel(pBaseEffect->GetModelFilePath(), false, 1);
         }
     }
@@ -1984,8 +1994,8 @@ void BoundItemEffect::Start()
 struct ExtraP;
 struct ExtraListP
 {
-    ExtraP** FUN_006815c0();
-    void FUN_005ae3d0(ExtraP**);
+    ExtraP** GetItem_Class_006815c0();
+    void AddHead_005ae3d0(ExtraP**);
     void RemoveMatchingItem(ExtraP**);
 };
 struct ExtraP
@@ -1993,16 +2003,16 @@ struct ExtraP
     unsigned int BaseExtraList_ItemsInList();
     short ExtraDataList_GetCount();
     void ExtraDataList_SetCanNotWear(int);
-    void FUN_0041b010(int);
-    bool FUN_004bca60();
+    void RemoveWorn_Class(int);
+    bool IsEmpty();
 };
 struct EntryP
 {
     ExtraListP* list;
     ~EntryP();
-    TESBoundObject* FUN_0044ddc0();
+    TESBoundObject* GetFlags_0044ddc0_2();
     ExtraListP* Modelloader_GetReferencedThis();
-    void* FUN_004459e0(int);
+    void* ItemChange_View(int);
 };
 struct ProcessP
 {
@@ -2346,7 +2356,7 @@ struct InvP
 };
 struct InvHolderP
 {
-    InvP* FUN_00418520();
+    InvP* ExtraDataList_GetContainerChanges();
 };
 struct ActorP
 {
@@ -2451,7 +2461,7 @@ struct ActorP
     virtual void v188();
     virtual void v18c();
     virtual void AddItem(TESBoundObject*, ExtraP*, int);
-    ProcessP* FUN_008d8520();
+    ProcessP* BSShaderNoLightingProperty_GetBaseTexture();
     TESBoundObject* BGSSaveFormBuffer_GetForm();
     InvHolderP* BSFile_GetDevice();
     void QueueUnEquipObject(TESBoundObject*, int, ExtraP*, int, int, int);
@@ -2459,17 +2469,17 @@ struct ActorP
 };
 struct CasterP
 {
-    ActorP* FUN_00822b40();
+    ActorP* GetOwnerActor_00822b40();
 };
 struct ModelLoaderP
 {
     void ModelLoader_LoadFile(const char*, int, int, int, int, int);
 };
 
-struct FUN_00410360 : ExtraP
+struct ExtraDataList_Class : ExtraP
 {
     int u00, u04, u08, u0c, u10, u14, u18, u1c;
-    FUN_00410360();
+    ExtraDataList_Class();
     static void* operator new(unsigned int n)
     {
         return FormHeap_Allocate(n);
@@ -2477,20 +2487,20 @@ struct FUN_00410360 : ExtraP
     static void operator delete(void*);
     void ExtraDataList_DuplicateExtraListForContainer(ExtraP*);
 };
-struct FUN_004bc550 : EntryP
+struct ItemChange_Class : EntryP
 {
     int u04, u08;
-    FUN_004bc550(TESBoundObject*, int);
+    ItemChange_Class(TESBoundObject*, int);
     static void* operator new(unsigned int n)
     {
         return FormHeap_Allocate(n);
     }
     static void operator delete(void*);
 };
-struct FUN_004bc650 : EntryP
+struct ItemChange : EntryP
 {
     int u04, u08;
-    FUN_004bc650(EntryP*);
+    ItemChange(EntryP*);
     static void* operator new(unsigned int n)
     {
         return FormHeap_Allocate(n);
@@ -2500,108 +2510,108 @@ struct FUN_004bc650 : EntryP
 
 struct EquipManagerP
 {
-    ExtraP* FUN_004bfda0(TESObjectARMO*, int);
+    ExtraP* WearingObject(TESObjectARMO*, int);
 };
-EquipManagerP* __cdecl FUN_004bf220(ActorP*);
+EquipManagerP* __cdecl GetInventoryChanges(ActorP*);
 
 // Applies the effect by equipping the weapon or armor form on the caster actor, loading models and updating the equip manager.
 // @fnv 0x00808a30
-// src: XBOX_PDB 0x00808a30
+// src: XBOX_RETAIL_PDB 0x00808a30
 // pdb: BoundItemEffect::DoSummon | BoundItemEffect.obj | retail, upstream name already matches, high
 // pdb locals: pboundArmor, pactor, pboundWeapon, pextra, pobject, pweapon, pcopyExtra, pinventory, pnpc, balreadyCached, esex, ebip, pitem, pbipModel
 void BoundItemEffect::DoSummon()
 {
     TESObjectARMO* armor;
-    ActorP* weapon = FUN_0059bb30() ? ((CasterP*)FUN_0059bb30())->FUN_00822b40() : 0;
-    TESObjectWEAP* actor = dynamic_cast<TESObjectWEAP*>((TESForm*)FUN_006733e0());
-    armor = dynamic_cast<TESObjectARMO*>((TESForm*)FUN_006733e0());
+    ActorP* weapon = GetThreadID_0059bb30() ? ((CasterP*)GetThreadID_0059bb30())->GetOwnerActor_00822b40() : 0;
+    TESObjectWEAP* actor = dynamic_cast<TESObjectWEAP*>((TESForm*)GetParentQuest_006733e0());
+    armor = dynamic_cast<TESObjectARMO*>((TESForm*)GetParentQuest_006733e0());
     if (actor)
     {
-        if (weapon->FUN_008d8520()->Equipped())
+        if (weapon->BSShaderNoLightingProperty_GetBaseTexture()->Equipped())
         {
             ExtraP* old = 0;
-            old = *weapon->FUN_008d8520()->Equipped()->list->FUN_006815c0();
+            old = *weapon->BSShaderNoLightingProperty_GetBaseTexture()->Equipped()->list->GetItem_Class_006815c0();
             if (old->BaseExtraList_ItemsInList() < 2 || old->BaseExtraList_ItemsInList() == 2 && old->ExtraDataList_GetCount() > 1)
                 old = 0;
-            TESBoundObject* extra = weapon->FUN_008d8520()->Equipped()->FUN_0044ddc0();
+            TESBoundObject* extra = weapon->BSShaderNoLightingProperty_GetBaseTexture()->Equipped()->GetFlags_0044ddc0_2();
             if (extra && !bWeaponCached)
             {
                 TESObjectWEAP* oldWeapon = dynamic_cast<TESObjectWEAP*>(extra);
                 if (oldWeapon && ((const TESModel*)((const char*)&oldWeapon->m_kModelFilePath - sizeof(void*)))->GetModelLength() > 0)
                 {
-                    ((ModelLoaderP*)DAT_011c3b3c)->ModelLoader_LoadFile(oldWeapon->GetModelFilePath(), 0, 1, 0, 0, 0);
+                    ((ModelLoaderP*)g_modelLoader_011c3b3c)->ModelLoader_LoadFile(oldWeapon->GetModelFilePath(), 0, 1, 0, 0, 0);
                     bWeaponCached = true;
                 }
             }
-            weapon->QueueUnEquipObject(weapon->FUN_008d8520()->Equipped()->FUN_0044ddc0(), 1,
-                                 *weapon->FUN_008d8520()->Equipped()->list->FUN_006815c0(), 0, 0, 1);
-            pDisplacedWeapon = (InventoryStackRecord*)new FUN_004bc550(extra, 0);
+            weapon->QueueUnEquipObject(weapon->BSShaderNoLightingProperty_GetBaseTexture()->Equipped()->GetFlags_0044ddc0_2(), 1,
+                                 *weapon->BSShaderNoLightingProperty_GetBaseTexture()->Equipped()->list->GetItem_Class_006815c0(), 0, 0, 1);
+            pDisplacedWeapon = (InventoryStackRecord*)new ItemChange_Class(extra, 0);
             if (old)
             {
-                FUN_00410360* copied = new FUN_00410360;
+                ExtraDataList_Class* copied = new ExtraDataList_Class;
                 copied->ExtraDataList_DuplicateExtraListForContainer(old);
-                ((EntryP*)pDisplacedWeapon)->list->FUN_005ae3d0((ExtraP**)&copied);
+                ((EntryP*)pDisplacedWeapon)->list->AddHead_005ae3d0((ExtraP**)&copied);
             }
         }
         weapon->AddItem(actor, 0, 1);
-        if (!weapon->FUN_008d8520()->Equipped() || weapon->FUN_008d8520()->Equipped()->FUN_0044ddc0() != actor)
+        if (!weapon->BSShaderNoLightingProperty_GetBaseTexture()->Equipped() || weapon->BSShaderNoLightingProperty_GetBaseTexture()->Equipped()->GetFlags_0044ddc0_2() != actor)
             weapon->Actor_QueueEquipObject(actor, 1, 0, 1, 1, 1);
         ExtraP* newExtra = 0;
-        if (weapon->FUN_008d8520() && weapon->FUN_008d8520()->Equipped() &&
-            weapon->FUN_008d8520()->Equipped()->Modelloader_GetReferencedThis())
+        if (weapon->BSShaderNoLightingProperty_GetBaseTexture() && weapon->BSShaderNoLightingProperty_GetBaseTexture()->Equipped() &&
+            weapon->BSShaderNoLightingProperty_GetBaseTexture()->Equipped()->Modelloader_GetReferencedThis())
         {
-            newExtra = *weapon->FUN_008d8520()->Equipped()->Modelloader_GetReferencedThis()->FUN_006815c0();
+            newExtra = *weapon->BSShaderNoLightingProperty_GetBaseTexture()->Equipped()->Modelloader_GetReferencedThis()->GetItem_Class_006815c0();
             newExtra->ExtraDataList_SetCanNotWear(1);
         }
         else
             bSetupItem = true;
-        weapon->FUN_008d8520()->Update(1);
-        weapon->FUN_008d8520()->SetWeapon(actor);
+        weapon->BSShaderNoLightingProperty_GetBaseTexture()->Update(1);
+        weapon->BSShaderNoLightingProperty_GetBaseTexture()->SetWeapon(actor);
     }
     else if (armor)
     {
         int manager = 0;
         TESNPC* sex = dynamic_cast<TESNPC*>(weapon->BGSSaveFormBuffer_GetForm());
         if (sex)
-            manager = sex->FUN_005f0cc0();
+            manager = sex->TESActorBase_GetSex();
         bool worn = bWornCached;
         for (int slot = 0; slot < 20; slot++)
         {
             EntryP* entry = 0;
-            if (armor->FUN_00480af0(slot, 0, 0))
+            if (armor->FillsBipedSlot(slot, 0, 0))
             {
-                InvP* inventory = weapon->BSFile_GetDevice()->FUN_00418520();
+                InvP* inventory = weapon->BSFile_GetDevice()->ExtraDataList_GetContainerChanges();
                 if (inventory)
                     entry = inventory->InventoryChanges_GetWornItem(slot, 0);
             }
             if (entry)
             {
-                if (entry->FUN_0044ddc0() && !worn)
+                if (entry->GetFlags_0044ddc0_2() && !worn)
                 {
-                    TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(entry->FUN_0044ddc0());
+                    TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(entry->GetFlags_0044ddc0_2());
                     if (biped)
                     {
-                        ((ModelLoaderP*)DAT_011c3b3c)
+                        ((ModelLoaderP*)g_modelLoader_011c3b3c)
                             ->ModelLoader_LoadFile(biped->GetBipedModel(manager), 0, 1, 0, 0, 0);
                         bWornCached = true;
                     }
                 }
-                ExtraP* data = *entry->list->FUN_006815c0();
+                ExtraP* data = *entry->list->GetItem_Class_006815c0();
                 if (data)
                 {
-                    data->FUN_0041b010(0);
-                    if (data->FUN_004bca60())
+                    data->RemoveWorn_Class(0);
+                    if (data->IsEmpty())
                         entry->Modelloader_GetReferencedThis()->RemoveMatchingItem(&data);
                 }
-                pDisplacedItems[slot] = (InventoryStackRecord*)new FUN_004bc650(entry);
+                pDisplacedItems[slot] = (InventoryStackRecord*)new ItemChange(entry);
                 delete entry;
             }
         }
-        ExtraP* npc = new FUN_00410360;
+        ExtraP* npc = new ExtraDataList_Class;
         weapon->AddItem((TESBoundObject*)armor, npc, 1);
         weapon->Actor_QueueEquipObject((TESBoundObject*)armor, 1, 0, 1, 0, 1);
-        EquipManagerP* preload = FUN_004bf220(weapon);
-        npc = preload->FUN_004bfda0(armor, 1);
+        EquipManagerP* preload = GetInventoryChanges(weapon);
+        npc = preload->WearingObject(armor, 1);
         if (npc)
             npc->ExtraDataList_SetCanNotWear(1);
         else
@@ -2622,13 +2632,13 @@ struct BoundSlotItem
 
 // Finds a free armor slot shared by apRef and a bound-armor effect on apActor, storing a BoundSlotItem and returning true.
 // @fnv 0x0080a700
-// src: XBOX_PDB 0x0080a700
+// src: XBOX_RETAIL_PDB 0x0080a700
 // pdb: BoundItemEffect::FindConflictingBoundItems | BoundItemEffect.obj | retail, upstream name already matches, high
 // pdb params: apTarget, apDisplacedItem, apSource
 // pdb locals: plist, pmodel, pboundEffect, peffect, pboundArmor, ebip
 bool BoundItemEffect_FindConflictingBoundItems(BIActor* apTarget, BIEntry* apDisplacedItem, void* apSource)
 {
-    TESBipedModelForm* pBiped5 = apDisplacedItem ? dynamic_cast<TESBipedModelForm*>(apDisplacedItem->FUN_0044ddc0()) : 0;
+    TESBipedModelForm* pBiped5 = apDisplacedItem ? dynamic_cast<TESBipedModelForm*>(apDisplacedItem->GetFlags_0044ddc0_2()) : 0;
     if (!apTarget || !pBiped5)
     {
         return false;
@@ -2640,13 +2650,13 @@ bool BoundItemEffect_FindConflictingBoundItems(BIActor* apTarget, BIEntry* apDis
         BoundItemEffect* pBound6 = dynamic_cast<BoundItemEffect*>(pEffect);
         if (pBound6 && (void*)pBound6 != apSource)
         {
-            TESObjectARMO* aPArmor = dynamic_cast<TESObjectARMO*>((TESForm*)pBound6->FUN_006733e0());
+            TESObjectARMO* aPArmor = dynamic_cast<TESObjectARMO*>((TESForm*)pBound6->GetParentQuest_006733e0());
             if (aPArmor)
             {
                 for (int i4 = 0; i4 < 20; i4++)
                 {
-                    if (pBiped5->FUN_00480af0(i4, 0, 0) &&
-                        aPArmor->FUN_00480af0(i4, 0, 0) && !pBound6->pDisplacedItems[i4])
+                    if (pBiped5->FillsBipedSlot(i4, 0, 0) &&
+                        aPArmor->FillsBipedSlot(i4, 0, 0) && !pBound6->pDisplacedItems[i4])
                     {
                         pBound6->pDisplacedItems[i4] = (InventoryStackRecord*)new BoundSlotItem(apDisplacedItem);
                         return true;
@@ -2661,17 +2671,17 @@ bool BoundItemEffect_FindConflictingBoundItems(BIActor* apTarget, BIEntry* apDis
 
 struct EntryA
 {
-    TESBoundObject* FUN_0044ddc0();
-    void FUN_004bed00();
+    TESBoundObject* GetFlags_0044ddc0_2();
+    void FinishStackRecordLoad();
     ~EntryA();
 };
 struct InventoryA
 {
-    int FUN_004c8f30(TESBoundObject*);
+    int GetObjectCount(TESBoundObject*);
 };
 struct ExtraA
 {
-    InventoryA* FUN_00418520();
+    InventoryA* ExtraDataList_GetContainerChanges();
 };
 struct ActorA
 {
@@ -2783,33 +2793,34 @@ struct ActorA
 };
 struct TargetA
 {
-    ActorA* FUN_00822b40();
+    ActorA* GetOwnerActor_00822b40();
 };
 struct ModelLoaderA
 {
-    void ModelLoader_QueueModel_00444040(const char*, int, int, int, int, int, int);
+    void QueueModel(const char*, int, int, int, int, int, int);
 };
 
 // Loads saved weapon and armor models, upgrades older entries, and equips the bound object.
 // @fnv 0x0080a2d0
+// src: XBOX_RETAIL_PDB 0x0080a2d0
 // pdb: BoundItemEffect::InitLoadGame | BoundItemEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: pactor, i, esex, pobject, pweapon, pnpc, pbipModel, pcopy, pinventory, pbound
 void BoundItemEffect::InitLoadGame(Actor* apActor)
 {
     int actor;
-    AssociatedItemEffect::FUN_00806e70((::Actor*)apActor);
-    ActorA* j = FUN_0059bb30() ? ((TargetA*)FUN_0059bb30())->FUN_00822b40() : 0;
+    AssociatedItemEffect::AssociatedItemEffect_InitLoadGame((::Actor*)apActor);
+    ActorA* j = GetThreadID_0059bb30() ? ((TargetA*)GetThreadID_0059bb30())->GetOwnerActor_00822b40() : 0;
     if (bItemSummoned)
     {
         if (pDisplacedWeapon)
         {
-            TESBoundObject* object = ((EntryA*)pDisplacedWeapon)->FUN_0044ddc0();
+            TESBoundObject* object = ((EntryA*)pDisplacedWeapon)->GetFlags_0044ddc0_2();
             TESObjectWEAP* pWeapon = dynamic_cast<TESObjectWEAP*>(object);
             if (pWeapon && ((const TESModel*)((const char*)&pWeapon->m_kModelFilePath - sizeof(void*)))->GetModelLength() > 0)
             {
                 bWeaponCached = true;
-                ((ModelLoaderA*)DAT_011c3b3c)->ModelLoader_QueueModel_00444040(pWeapon->GetModelFilePath(), 0, 0, 0, 1, 0, 0);
+                ((ModelLoaderA*)g_modelLoader_011c3b3c)->QueueModel(pWeapon->GetModelFilePath(), 0, 0, 0, 1, 0, 0);
             }
         }
         int sex = 0;
@@ -2817,51 +2828,51 @@ void BoundItemEffect::InitLoadGame(Actor* apActor)
         {
             TESNPC* npc = dynamic_cast<TESNPC*>(j->BGSSaveFormBuffer_GetForm());
             if (npc)
-                sex = npc->FUN_005f0cc0();
+                sex = npc->TESActorBase_GetSex();
         }
         for (int i = 0; i < 20; i++)
         {
-            if (pDisplacedItems[i] && ((EntryA*)pDisplacedItems[i])->FUN_0044ddc0())
+            if (pDisplacedItems[i] && ((EntryA*)pDisplacedItems[i])->GetFlags_0044ddc0_2())
             {
-                TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(((EntryA*)pDisplacedItems[i])->FUN_0044ddc0());
+                TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(((EntryA*)pDisplacedItems[i])->GetFlags_0044ddc0_2());
                 if (biped)
                 {
                     bWornCached = true;
-                    ((ModelLoaderA*)DAT_011c3b3c)->ModelLoader_QueueModel_00444040(biped->GetBipedModel(sex), 0, 0, 0, 1, 1, 0);
+                    ((ModelLoaderA*)g_modelLoader_011c3b3c)->QueueModel(biped->GetBipedModel(sex), 0, 0, 0, 1, 1, 0);
                 }
             }
         }
     }
     if (pDisplacedWeapon)
     {
-        ((EntryA*)pDisplacedWeapon)->FUN_004bed00();
-        if (DAT_011de45c->FUN_008df040() < 0x61)
+        ((EntryA*)pDisplacedWeapon)->FinishStackRecordLoad();
+        if (g_TESSaveLoadGame_011de45c_2->Version() < 0x61)
         {
-            EntryA* pWeaponCopy = (EntryA*)new FUN_004bc650((EntryP*)pDisplacedWeapon);
+            EntryA* pWeaponCopy = (EntryA*)new ItemChange((EntryP*)pDisplacedWeapon);
             delete (EntryA*)pDisplacedWeapon;
             pDisplacedWeapon = (InventoryStackRecord*)pWeaponCopy;
         }
-        j->QueueUnEquipObject(((EntryA*)pDisplacedWeapon)->FUN_0044ddc0(), 1, 0, 0, 0, 1);
+        j->QueueUnEquipObject(((EntryA*)pDisplacedWeapon)->GetFlags_0044ddc0_2(), 1, 0, 0, 0, 1);
     }
     for (actor = 0; actor < 20; actor++)
     {
         if (pDisplacedItems[actor])
         {
-            ((EntryA*)pDisplacedItems[actor])->FUN_004bed00();
-            if (DAT_011de45c->FUN_008df040() < 0x61)
+            ((EntryA*)pDisplacedItems[actor])->FinishStackRecordLoad();
+            if (g_TESSaveLoadGame_011de45c_2->Version() < 0x61)
             {
-                EntryA* pArmorCopy = (EntryA*)new FUN_004bc650((EntryP*)pDisplacedItems[actor]);
+                EntryA* pArmorCopy = (EntryA*)new ItemChange((EntryP*)pDisplacedItems[actor]);
                 delete (EntryA*)pDisplacedItems[actor];
                 pDisplacedItems[actor] = (InventoryStackRecord*)pArmorCopy;
             }
-            j->QueueUnEquipObject(((EntryA*)pDisplacedItems[actor])->FUN_0044ddc0(), 1, 0, 0, 0, 1);
+            j->QueueUnEquipObject(((EntryA*)pDisplacedItems[actor])->GetFlags_0044ddc0_2(), 1, 0, 0, 0, 1);
         }
     }
     if (bItemSummoned)
     {
-        InventoryA* item = j->BSFile_GetDevice()->FUN_00418520();
-        TESBoundObject* pBoundForm = dynamic_cast<TESBoundObject*>((TESForm*)FUN_006733e0());
-        if (item && !item->FUN_004c8f30(pBoundForm))
+        InventoryA* item = j->BSFile_GetDevice()->ExtraDataList_GetContainerChanges();
+        TESBoundObject* pBoundForm = dynamic_cast<TESBoundObject*>((TESForm*)GetParentQuest_006733e0());
+        if (item && !item->GetObjectCount(pBoundForm))
         {
             j->Equip(pBoundForm, 0, 1);
             j->Actor_QueueEquipObject(pBoundForm, 1, 0, 1, 0, 1);

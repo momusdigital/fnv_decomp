@@ -209,14 +209,14 @@ public:
     void Disable360Controller(bool);
     void DumpMenuPackingInfo();
     static bool InterfaceManager_Has360Controller();
-    NiNode* FUN_004fb070();
+    NiNode* bhkWorld_UnMarkForRead();
     Tile* GetAVEffect();
     void BGSTerminal_SetPassword(Tile*);
     Tile* CombatController_GetCombatState();
     bool IsInMenuMode();
     TESObjectREFR* GetCurrentWeapon();
     bool GetIsEmergencyTextureRelease();
-    void FUN_00714d70(int);
+    void SetField_Class(int);
     void InterfaceManager_SetCurrentFocusTarget(Tile*, int, int);
     bool InterfaceManager_TutorialManager_HasBeenShown(int);
     TESImageSpaceModifier* InterfaceManager_GetCurrentImagespaceMod();  // 0x00718ab0 (defined in interfacemanager.cpp; called on the singleton by 0x00871dc0)
@@ -227,7 +227,7 @@ public:
     float QueuedModel_GetOverriddenVisualDistance();
     Actor* Projectile_GetShooter();
     bool TESTextureList_GetTextureCount();
-    void FUN_00984f60(unsigned int);
+    void FORenderedTerminal_Construct_00984f60(unsigned int);
     float TESCombatStyle_GetWeaponMinRangeMult();
     static void Free();
     void FreeTimerList();

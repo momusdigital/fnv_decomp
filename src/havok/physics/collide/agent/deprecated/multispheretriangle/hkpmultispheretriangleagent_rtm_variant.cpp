@@ -48,13 +48,13 @@ unsigned __int64 __rdtsc(void);
 struct VectorWords { unsigned int x, y, z, w; };
 struct FloatWords { float x, y, z, w; };
 // local form of hkVector4: 0x00d38b00 needs a trivial union with SphereTriangleProcessSimd packet and integer tag views.
-union SphereTrianglePacketLocal_00d38b00 { SphereTriangleProcessSimd::LocalM128 q; VectorWords bits; FloatWords values; };
+union hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal { SphereTriangleProcessSimd::LocalM128 q; VectorWords bits; FloatWords values; };
 struct TransformStorage { VectorWords x, y, z, translation; };
 struct CollisionInput { unsigned int flags, quality; float tolerance; };
 struct TriangleCache { float edge0, edge1, edge2, inverseArea; };
-struct ClosestPointUtilities { SphereTrianglePacketLocal_00d38b00 normal; float distance; };
+struct ClosestPointUtilities { hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal normal; float distance; };
 struct Contact {
-    SphereTrianglePacketLocal_00d38b00 position, normal;
+    hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal position, normal;
     const hkpCdBody* bodyA;
     const hkpCdBody* bodyB;
 };
@@ -64,8 +64,8 @@ struct ContactCollector {
 };
 struct TimerRecord { const char* name; unsigned int ticks; unsigned int extra; };
 struct Monitor { TimerRecord* start; TimerRecord* next; TimerRecord* capacity; TimerRecord* limit; };
-extern unsigned long DAT_0126835c;
-void __cdecl hkpCollideTriangleUtil_closestPointTriangle(const SphereTrianglePacketLocal_00d38b00*, const SphereTrianglePacketLocal_00d38b00*, TriangleCache*, ClosestPointUtilities*, unsigned char*);
+extern unsigned long g_pMonitorStream_0126835c;
+void __cdecl hkpCollideTriangleUtil_closestPointTriangle(const hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal*, const hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal*, TriangleCache*, ClosestPointUtilities*, unsigned char*);
 static __forceinline SphereTriangleProcessSimd::LocalM128 TransformPoint(const SphereTriangleProcessSimd::LocalM128& tx, const SphereTriangleProcessSimd::LocalM128& ty, const SphereTriangleProcessSimd::LocalM128& tz, const SphereTriangleProcessSimd::LocalM128& tt, const SphereTriangleProcessSimd::LocalM128& v)
 {
     return SphereTriangleProcessSimd::_mm_add_ps(
@@ -80,6 +80,7 @@ struct SphereTriangleClosestPointReceiver : hkpMultiSphereTriangleAgent {
     void closestPoints(const hkpCdBody*, const hkpCdBody*, const CollisionInput*, ContactCollector*);
 };
 // @fnv 0x00d38390
+// src: XBOX_RETAIL_PDB 0x00d38390
 // pdb: hkpMultiSphereTriangleAgent::getClosestPoints | hkpMultiSphereTriangleAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: event, triVertices, worldSpheres, cptr
@@ -88,7 +89,7 @@ void SphereTriangleClosestPointReceiver::closestPoints(const hkpCdBody* bodyA, c
     volatile unsigned int timerTicks;
     ClosestPointUtilities closest;
     {
-        Monitor* timerMonitor = static_cast<Monitor*>(TlsGetValue(DAT_0126835c));
+        Monitor* timerMonitor = static_cast<Monitor*>(TlsGetValue(g_pMonitorStream_0126835c));
         TimerRecord* timerRecord = timerMonitor->next;
         if (timerRecord < timerMonitor->limit) {
             timerRecord->name = "TtMultiSphereTriangle";
@@ -100,40 +101,40 @@ void SphereTriangleClosestPointReceiver::closestPoints(const hkpCdBody* bodyA, c
     }
     const hkpMultiSphereShape* __restrict spheres = static_cast<const hkpMultiSphereShape*>(bodyA->m_shape);
     const hkpTriangleShape* triangle = static_cast<const hkpTriangleShape*>(bodyB->m_shape);
-    SphereTrianglePacketLocal_00d38b00 triangleWorld[3];
+    hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal triangleWorld[3];
     {
     const TransformStorage* __restrict tb = static_cast<const TransformStorage*>(bodyB->m_motion);
-    SphereTrianglePacketLocal_00d38b00 bxv; bxv.bits = CopyOther(tb->x); SphereTriangleProcessSimd::LocalM128 bx = bxv.q;
-    SphereTrianglePacketLocal_00d38b00 byv; byv.bits = CopyWords(tb->y); SphereTriangleProcessSimd::LocalM128 by = byv.q;
-    SphereTrianglePacketLocal_00d38b00 bzv; bzv.bits = CopyOther(tb->z); SphereTriangleProcessSimd::LocalM128 bz = bzv.q;
+    hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal bxv; bxv.bits = CopyOther(tb->x); SphereTriangleProcessSimd::LocalM128 bx = bxv.q;
+    hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal byv; byv.bits = CopyWords(tb->y); SphereTriangleProcessSimd::LocalM128 by = byv.q;
+    hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal bzv; bzv.bits = CopyOther(tb->z); SphereTriangleProcessSimd::LocalM128 bz = bzv.q;
     closest.normal.bits = CopyWords(tb->translation); SphereTriangleProcessSimd::LocalM128 bt = closest.normal.q;
-    const SphereTrianglePacketLocal_00d38b00* triVerts = reinterpret_cast<const SphereTrianglePacketLocal_00d38b00*>(&triangle->m_kVertexA);
+    const hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal* triVerts = reinterpret_cast<const hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal*>(&triangle->m_kVertexA);
     for (int i = 2; i >= 0; --i) {
         triangleWorld[i].q = TransformPoint(bx, by, bz, bt, triVerts[i].q);
     }
     }
-    SphereTrianglePacketLocal_00d38b00 spheresWorld[8];
-    const SphereTrianglePacketLocal_00d38b00* sourceSphere = reinterpret_cast<const SphereTrianglePacketLocal_00d38b00*>(spheres->m_spheres);
+    hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal spheresWorld[8];
+    const hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal* sourceSphere = reinterpret_cast<const hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal*>(spheres->m_spheres);
     const int count = spheres->m_numSpheres;
     {
     const TransformStorage* __restrict ta = static_cast<const TransformStorage*>(bodyA->m_motion);
     closest.normal.bits = CopyWords(ta->x); SphereTriangleProcessSimd::LocalM128 ax = closest.normal.q;
-    SphereTrianglePacketLocal_00d38b00 ayv; ayv.bits = CopyWords(ta->y); SphereTriangleProcessSimd::LocalM128 ay = ayv.q;
-    SphereTrianglePacketLocal_00d38b00 azv; azv.bits = CopyWords(ta->z); SphereTriangleProcessSimd::LocalM128 az = azv.q;
-    SphereTrianglePacketLocal_00d38b00 atv; atv.bits = CopyWords(ta->translation); SphereTriangleProcessSimd::LocalM128 at = atv.q;
+    hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal ayv; ayv.bits = CopyWords(ta->y); SphereTriangleProcessSimd::LocalM128 ay = ayv.q;
+    hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal azv; azv.bits = CopyWords(ta->z); SphereTriangleProcessSimd::LocalM128 az = azv.q;
+    hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal atv; atv.bits = CopyWords(ta->translation); SphereTriangleProcessSimd::LocalM128 at = atv.q;
     int sphereIndex = count - 1;
     do {
         spheresWorld[sphereIndex].q = TransformPoint(ax, ay, az, at, sourceSphere[sphereIndex].q);
     } while (--sphereIndex >= 0);
     }
-    const SphereTrianglePacketLocal_00d38b00* originalSource=sourceSphere;
+    const hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal* originalSource=sourceSphere;
     Contact contact;
     contact.bodyA = bodyA;
     contact.bodyB = bodyB;
     {
         for (int index = 0; index < count; ++index) {
         TriangleCache* triPlane = reinterpret_cast<TriangleCache*>(&m_closestPointTriangleCache);
-            const SphereTrianglePacketLocal_00d38b00* current = &spheresWorld[index];
+            const hkpMultiSphereTriangleAgent_SphereTrianglePacketLocal* current = &spheresWorld[index];
             float radiusSum=*static_cast<const volatile float*>(&triangle->m_radius)+sourceSphere[index].values.w;
             hkpCollideTriangleUtil_closestPointTriangle(current, triangleWorld, triPlane, &closest, 0);
 const float& distance = closest.distance;
@@ -151,7 +152,7 @@ float threshold = input->tolerance + radiusSum;
         }
     }
     {
-        Monitor* timerMonitor = static_cast<Monitor*>(TlsGetValue(DAT_0126835c));
+        Monitor* timerMonitor = static_cast<Monitor*>(TlsGetValue(g_pMonitorStream_0126835c));
         TimerRecord* timerRecord = timerMonitor->next;
         if (timerRecord < timerMonitor->limit) {
             timerRecord->name = "Et";
@@ -245,7 +246,7 @@ struct ProcessTimerRecord {
 struct ProcessMonitor {
     ProcessValue<char*> start, end, capacity, limit;
     static __forceinline ProcessMonitor& instance() {
-        return *static_cast<ProcessMonitor*>(TlsGetValue(DAT_0126835c));
+        return *static_cast<ProcessMonitor*>(TlsGetValue(g_pMonitorStream_0126835c));
     }
     __forceinline bool available() { return end.val() < limit.val(); }
 };
@@ -305,7 +306,7 @@ struct SphereTriangleProcessReceiver : hkpMultiSphereTriangleAgent {
     void hkpMultiSphereTriangleAgent_processCollision(const ProcessBody&, const ProcessBody&, const ProcessInput&, ProcessOutput&);
 };
 // @fnv 0x00d38b00
-// src: HAVOK_SRC 0x00d38b00
+// src: XBOX_RETAIL_PDB 0x00d38b00
 // pdb: hkpMultiSphereTriangleAgent::processCollision | hkpMultiSphereTriangleAgent.obj | retail, string-set bridge, high
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: triVertices, worldSpheres, assertBuf, ostr, cptr

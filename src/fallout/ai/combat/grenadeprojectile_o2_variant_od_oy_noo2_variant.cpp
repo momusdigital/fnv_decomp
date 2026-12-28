@@ -43,7 +43,7 @@ class RigidBodyMotionAccess
     void SetLinearVelocity(ProjectileVelocityVector* arVel);
 };
 
-bhkCollisionObject* __cdecl FUN_0043b610(void* pvRoot);
+bhkCollisionObject* __cdecl GetbhkCollisionObject(void* pvRoot);
 bool __cdecl bhkRigidBody_IsMotionTypeDynamic(int* areMotion);
 bool __cdecl Projectile_IsValidImpact(TESObjectREFR* apCollidee, int apTargetCollidable, void* apProjectile, void* apProjectileBase);
 void __cdecl TESHavokUtilities_AddVelocity(void* pvRoot, const void* pvPos, int iFlag);
@@ -208,13 +208,13 @@ class GrenadeImpactState
 
     void* GetProjectileBase();
     bool ProcessCollision(TESObjectREFR* apCollidee, int aContactPoint, int aContactNormal, int apTargetCollidable, int aiKey, int aeForceMaterial);
-    float FUN_00885bd0();
+    float GetActorCombatMultiplier();
     void GrenadeProjectile_ProcessBounce();
     bool GrenadeProjectile_AddImpact(TESObjectREFR* apCollidee, int aContactPoint, int aContactNormal, int apTargetCollidable, int aiKey, int aeForceMaterial);
 };
 
 // @fnv 0x009b4460
-// src: XBOX_PDB 0x009b4460
+// src: XBOX_RETAIL_PDB 0x009b4460
 // pdb: GrenadeProjectile::AddImpact | GrenadeProjectile.obj | retail, upstream name already matches, high
 // pdb params: apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aiKey, aeForceMaterial
 // pdb locals: pcol, prb, velocity, fMult
@@ -222,7 +222,7 @@ bool GrenadeImpactState::GrenadeProjectile_AddImpact(TESObjectREFR* apCollidee, 
 {
     if (g_kGameMode9B4.GetMode() == 4)
     {
-        bhkCollisionObject* pkNode = FUN_0043b610(Get3D());
+        bhkCollisionObject* pkNode = GetbhkCollisionObject(Get3D());
         if (pkNode)
         {
             RigidBodyMotionAccess* pkObject = reinterpret_cast<RigidBodyMotionAccess*>(pkNode->bhkNiCollisionObject_GetWorldObject());
@@ -249,7 +249,7 @@ bool GrenadeImpactState::GrenadeProjectile_AddImpact(TESObjectREFR* apCollidee, 
         {
             TESHavokUtilities_AddVelocity(Get3D(), g_kZeroPoint9B4, 1);
         }
-        else if (FUN_00885bd0() == 0.0)
+        else if (GetActorCombatMultiplier() == 0.0)
         {
             GrenadeProjectile_ProcessBounce();
             m_bHasImpactData = true;

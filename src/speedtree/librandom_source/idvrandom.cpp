@@ -4,6 +4,7 @@
 #include "idvrandom_decls.h"
 
 // @fnv 0x00b3f100
+// src: XBOX_RETAIL_PDB 0x00b3f100
 // pdb: CIdvRandom::CIdvRandom | IdvRandom.obj | retail, call graph (shared callers), high
 CIdvRandom::CIdvRandom()
 {
@@ -47,6 +48,7 @@ int Random::vf06()
 extern Random SIdvRandomImpl_m_cUniform; // src: XBOX_RETAIL_PDB 0x011f8ebc (old: DAT_011f8ebc)
 // Linearly interpolates between fMin and afMax using a random sample.
 // @fnv 0x00b3f130
+// src: XBOX_RETAIL_PDB 0x00b3f130
 // pdb: CIdvRandom::GetUniform | IdvRandom.obj | retail, call graph, high
 // pdb params: fMin, fMax
 float CIdvRandom::GenerateRandomFloat(float fMin, float fMax)
@@ -68,13 +70,13 @@ FloatIntPair* Random::vf04(FloatIntPair* pValue)
     return pValue;
 }
 
-extern float DAT_010a58ec;
-// Sets p->i to 0 and p->f to DAT_010a58ec, then returns p.
+extern float kFloat_0p0833333;
+// Sets p->i to 0 and p->f to kFloat_0p0833333, then returns p.
 // @fnv 0x00b3f240
 FloatIntPair* Random::vf05(FloatIntPair* pValue)
 {
     pValue->i = 0;
-    pValue->f = DAT_010a58ec;
+    pValue->f = kFloat_0p0833333;
     return pValue;
 }
 extern double _gModifierZero;
@@ -82,10 +84,11 @@ extern double _gModifierZero;
 struct Uniform
 {
     float Next();
-    float Density_00b3f2a0(float x) const;
+    float ScalarDeletingDestructor(float x) const;
 };
 
 // @fnv 0x00b3f280
+// src: XBOX_DEBUG_PDB 0x00b3f280
 // pdb: Uniform::Next | IdvRandom.obj | debug, upstream name already matches, high
 float Uniform::Next()
 {
@@ -94,8 +97,8 @@ float Uniform::Next()
 
 // Returns 1.0f when x is within [_gModifierZero, 1.0], otherwise 0.0f.
 // @fnv 0x00b3f2a0
-// src: XBOX_PDB 0x00b3f2a0
-float Uniform::Density_00b3f2a0(float afValue) const
+// src: EXE 0x00b3f2a0
+float Uniform::ScalarDeletingDestructor(float afValue) const
 {
     return (afValue < _gModifierZero || afValue > 1.0) ? 0.0f : 1.0f;
 }

@@ -14,14 +14,15 @@ inline NiFogProperty::NiFogProperty()
 {
     m_uFlags = 0;
     m_fDepth = 1.0f;
-    m_kColor = DAT_011f4998;
+    m_kColor = g_kColorZero;
 }
 
 // @fnv 0x00bb8180
+// src: XBOX_RETAIL_PDB 0x00bb8180
 // pdb: BSFogProperty::BSFogProperty | BSFogProperty.obj | retail, call graph (shared callers), high
 FogPropertyWithBase::FogPropertyWithBase()
 {
-    m_fFogStartDistance = (1.0 - m_fDepth * DAT_010b9e30) * DAT_0103a480;
+    m_fFogStartDistance = (1.0 - m_fDepth * kDouble_0p83) * kDouble_163840;
     m_fFogEndDistance = 163840.0f;
     m_kFogPlane.m_kNormal = 0.0f;
     m_kFogPlane.y = 0.0f;
@@ -34,7 +35,7 @@ FogPropertyWithBase::FogPropertyWithBase()
 // @fnv 0x00bb8140
 void __fastcall SetDepthParams(FogPropertyWithBase* property, void*, float afDepth)
 {
-    property->m_fFogStartDistance = (1.0 - afDepth * DAT_010b9e30) * DAT_0103a480;
+    property->m_fFogStartDistance = (1.0 - afDepth * kDouble_0p83) * kDouble_163840;
     property->m_fFogEndDistance = 163840.0f;
 }
 
@@ -42,7 +43,7 @@ void __fastcall SetDepthParams(FogPropertyWithBase* property, void*, float afDep
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
-extern unsigned char* DAT_0109b244;
+extern unsigned char* NiObjectNET_vtable;
 extern int EmptyFS;
 
 inline void NiRefObject::DecRefCount()
@@ -58,7 +59,7 @@ inline void NiRefObject::DecRefCount()
 // pdb note: debug build links it to BSFogProperty::~BSFogProperty
 void __fastcall DestroyProperty(NiProperty* property)
 {
-    *(void**)property = (void*)&DAT_0109b244;
+    *(void**)property = (void*)&NiObjectNET_vtable;
     ((NiAVObject*)property)->UpdateModelBound();
 
     NiRefObject* pExtra = (NiRefObject*)property->m_spControllers;
@@ -83,13 +84,13 @@ int* __cdecl BSFogProperty_GetRTTI()
     return &BSFogProperty_ms_RTTI;
 }
 
-extern char const* const g_012007e0_arg1;
+extern char const* const BSFogProperty_ms_RTTI_arg1;
 
 // @fnv 0x00a99f20
 // src: COMMUNITY 0x00a99f20
 char const* const* __cdecl NiFogProperty_GetRTTI()
 {
-    return &g_012007e0_arg1;
+    return &BSFogProperty_ms_RTTI_arg1;
 }
 
 void __cdecl _delete(void*, unsigned int);
@@ -103,11 +104,12 @@ void* __fastcall DestroyFogProperty(NiFogProperty* property, void*, unsigned int
 }
 
 void __cdecl ReleaseObjectArray(void*);
-extern int DAT_010a1458;
+extern int ArrayA_vtable;
 extern MemoryManager g_memoryManager;
 // The original vftable's RTTI identifies this array specialization.
 class NiMetricsOutputModule;
 // @fnv 0x00a9bbc0
+// src: EXE 0x00a9bbc0
 // pdb: NiPointer<NiMetricsOutputModule>::NiPointer<NiMetricsOutputModule> | NiMetricsLayer.obj | debug, object-file run extension, low
 // pdb params: pObject
 void* __fastcall DestroyObjectArray(
@@ -115,7 +117,7 @@ void* __fastcall DestroyObjectArray(
     void*, unsigned int auiFlags)
 {
     void* p = array->m_pBase;
-    *(void**)array = (void*)&DAT_010a1458;
+    *(void**)array = (void*)&ArrayA_vtable;
     ReleaseObjectArray(p);
     if (auiFlags & 1)
         g_memoryManager._DeallocateAlias(array);

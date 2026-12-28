@@ -18,7 +18,7 @@ void* __cdecl NiBoolTimelineInterpolator_GetRTTI()
     return &NiBoolTimelineInterpolator_ms_RTTI;
 }
 
-extern int DAT_01099fb4;
+extern int NiBoolTimelineInterpolator_vtable;
 
 
 // Allocates a 0x20-byte NiBoolInterpolator, initialises its vtable, clears the field at offset 0x18 and the byte at 0x1c, and returns it (or null).
@@ -29,7 +29,7 @@ NiBoolInterpolator* __cdecl CreateBoolInterpolator()
     if (p)
     {
         p->LinkObject(0);
-        *reinterpret_cast<void**>(p) = reinterpret_cast<void*>(&DAT_01099fb4);
+        *reinterpret_cast<void**>(p) = reinterpret_cast<void*>(&NiBoolTimelineInterpolator_vtable);
         *reinterpret_cast<int*>(reinterpret_cast<char*>(p) + 0x18) = 0;
         *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(p) + 0x1c) = 0;
         return p;
@@ -44,10 +44,10 @@ inline NiBoolTimelineInterpolator::NiBoolTimelineInterpolator() throw() : NiBool
 }
 
 
-void __cdecl UpdateState_00a3ca30();
+void __cdecl BaseCleanup_00a3ca30();
 void __cdecl _delete(void*, unsigned int);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-// Decrements the reference count of m_ptr and calls DeleteThis when it reaches zero, then calls FUN_00a3ca30 and frees this if flag bit 0 is set.
+// Decrements the reference count of m_ptr and calls DeleteThis when it reaches zero, then calls BaseCleanup_Class and frees this if flag bit 0 is set.
 // @fnv 0x00a52f30
 // pdb: NiBoolTimelineInterpolator::`scalar deleting destructor' | NiBoolTimelineInterpolator.obj | retail, object-file run extension, low
 void* NiBoolTimelineInterpolator::ReleaseRef(unsigned int auiFlags)
@@ -59,29 +59,29 @@ void* NiBoolTimelineInterpolator::ReleaseRef(unsigned int auiFlags)
             p->DeleteThis();
     }
     typedef void (__thiscall* DestroyBase)(NiBoolInterpolator*);
-    reinterpret_cast<DestroyBase>(&UpdateState_00a3ca30)(this);
+    reinterpret_cast<DestroyBase>(&BaseCleanup_00a3ca30)(this);
     if (auiFlags & 1)
         _delete(this, 0x20);
     return this;
 }
 
-void __cdecl FUN_00a536d0();
-char* __cdecl _FUN_00a7d330(const char*);
-// Appends the string returned by _FUN_00a7d330(g_011f4044) to pkStrings, growing it via SetSize when full, after calling FUN_00a536d0.
+void __cdecl NiBoolInterpolator_GetViewerStrings();
+char* __cdecl NiGetViewerString_00a7d330(const char*);
+// Appends the string returned by NiGetViewerString_00a7d330(g_011f4044) to pkStrings, growing it via SetSize when full, after calling NiBoolInterpolator_GetViewerStrings.
 // @fnv 0x00a53020
 void NiBoolTimelineInterpolator::AppendString(StrArr* pkStrings)
 {
     typedef void (__thiscall* AppendBaseStrings)(NiBoolInterpolator*, StrArr*);
-    reinterpret_cast<AppendBaseStrings>(&FUN_00a536d0)(this, pkStrings);
-    char* pszStr = _FUN_00a7d330((const char*)NiBoolTimelineInterpolator_ms_RTTI);
+    reinterpret_cast<AppendBaseStrings>(&NiBoolInterpolator_GetViewerStrings)(this, pkStrings);
+    char* pszStr = NiGetViewerString_00a7d330((const char*)NiBoolTimelineInterpolator_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
     pkStrings->SetAt(uiSize, pszStr);
 }
 
-extern unsigned int DAT_0109a0b4;
-extern unsigned char DAT_0109a914;
+extern unsigned int NiBoolInterpA535_vtable;
+extern unsigned char kInvalidBoolValue;
 // Allocates a 0x18-byte NiKeyBasedInterpolator, constructs it, sets its vtable and fields, and returns the pointer or 0.
 // @fnv 0x00a53500
 // src: XBOX_RETAIL_PDB 0x00a53500
@@ -93,8 +93,8 @@ void* NiBoolInterpolator_CreateObject()
     if (p)
     {
         static_cast<NiKeyBasedInterpolator*>(p)->NiKeyBasedInterpolator::NiKeyBasedInterpolator();
-        *(unsigned int*)p = (unsigned int)&DAT_0109a0b4;
-        *(unsigned char*)((char*)p + 0xc) = DAT_0109a914;
+        *(unsigned int*)p = (unsigned int)&NiBoolInterpA535_vtable;
+        *(unsigned char*)((char*)p + 0xc) = kInvalidBoolValue;
         *(unsigned int*)((char*)p + 0x10) = 0;
         *(unsigned int*)((char*)p + 0x14) = 0;
         return p;
@@ -104,6 +104,7 @@ void* NiBoolInterpolator_CreateObject()
 
 // Constructs the object, links it to the given NiBoolData stream, zeroes two fields and sets the vtable.
 // @fnv 0x00a52f00
+// src: XBOX_RETAIL_PDB 0x00a52f00
 // pdb: NiBoolTimelineInterpolator::NiBoolTimelineInterpolator | NiBoolTimelineInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkBoolData
 NiBoolTimelineInterpolator::NiBoolTimelineInterpolator(NiBoolData* pkBoolData)
@@ -111,7 +112,7 @@ NiBoolTimelineInterpolator::NiBoolTimelineInterpolator(NiBoolData* pkBoolData)
 {
     m_uiPreviousIdx = 0;
     m_bPreviousValue = 0;
-    *(int**)this = &DAT_01099fb4;
+    *(int**)this = &NiBoolTimelineInterpolator_vtable;
 }
 
 struct BoolKey
@@ -130,7 +131,7 @@ bool NiBoolTimelineInterpolator::EvaluateBoolAtTime(float time, void*, bool& out
     unsigned char& cached = reinterpret_cast<unsigned char&>(NiBoolInterpolator::m_bBoolValue);
     if (m_fLastTime == time)
     {
-        if (cached == DAT_0109a914)
+        if (cached == kInvalidBoolValue)
         {
             out = false;
             return false;
@@ -193,7 +194,7 @@ bool NiBoolTimelineInterpolator::EvaluateBoolAtTime(float time, void*, bool& out
             reinterpret_cast<unsigned char&>(m_bPreviousValue) = opposite;
         }
     }
-    if (cached == DAT_0109a914)
+    if (cached == kInvalidBoolValue)
     {
         out = false;
         return false;
@@ -244,7 +245,7 @@ void NiBoolInterpolator::CopyMembers(NiBoolInterpolator* pkDest, CloningProcess&
 
 void __cdecl j_j_j_nullsub_3();
 // @fnv 0x00a514d0
-// src: COMMUNITY 0x00a514d0
+// src: XBOX_RETAIL_PDB 0x00a514d0
 void __cdecl j_j_j_j_nullsub_3()
 {
     j_j_j_nullsub_3();
@@ -253,7 +254,7 @@ void __cdecl j_j_j_j_nullsub_3()
 void __cdecl SaveToStream();
 
 // @fnv 0x00a52d00
-// src: XBOX_PDB 0x00a52d00
+// src: XBOX_DEBUG_PDB 0x00a52d00
 // pdb: NiBoolTimelineInterpolator::SaveBinary | NiBoolTimelineInterpolator.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl NiBoolTimelineInterpolator_SaveBinary()
@@ -261,21 +262,21 @@ void __cdecl NiBoolTimelineInterpolator_SaveBinary()
     SaveToStream();
 }
 
-extern void FUN_00a53600();
+extern void NiBoolInterpolator_LoadBinary();
 
 // @fnv 0x00a52ce0
-// src: XBOX_PDB 0x00a52ce0
+// src: XBOX_DEBUG_PDB 0x00a52ce0
 // pdb: NiBoolTimelineInterpolator::LoadBinary | NiBoolTimelineInterpolator.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiBoolTimelineInterpolator_LoadBinary()
 {
-    FUN_00a53600();
+    NiBoolInterpolator_LoadBinary();
 }
 
 extern void RegisterStreamables_00a3c5b0();
 
 // @fnv 0x00a52cf0
-// src: XBOX_PDB 0x00a52cf0
+// src: XBOX_DEBUG_PDB 0x00a52cf0
 // pdb: NiBoolTimelineInterpolator::RegisterStreamables | NiBoolTimelineInterpolator.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiBoolTimelineInterpolator_RegisterStreamables()
@@ -283,22 +284,22 @@ void NiBoolTimelineInterpolator_RegisterStreamables()
     RegisterStreamables_00a3c5b0();
 }
 
-bool __cdecl FUN_00a53220();
+bool __cdecl NiBoolInterpolator_IsEqual();
 // @fnv 0x00a52d10
-// src: XBOX_PDB 0x00a52d10
-bool NiBoolTimelineInterpolator::IsEqual_00a52d10()
+// src: XBOX_RETAIL_PDB 0x00a52d10
+bool NiBoolTimelineInterpolator::NiObject_IsEqual()
 {
     typedef bool (__thiscall* IsEqualBase)(NiBoolInterpolator*);
-    return reinterpret_cast<IsEqualBase>(&FUN_00a53220)(this);
+    return reinterpret_cast<IsEqualBase>(&NiBoolInterpolator_IsEqual)(this);
 }
 
 // Allocates a timeline interpolator and copies its base state into the clone.
 // @fnv 0x00a52f80
-// src: XBOX_PDB 0x00a52f80
+// src: XBOX_RETAIL_PDB 0x00a52f80
 // pdb: NiBoolTimelineInterpolator::CreateClone | NiBoolTimelineInterpolator.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::CreateClone_00a52f80(CloningProcess& cloning)
+NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::CreateClone(CloningProcess& cloning)
 {
     NiBoolTimelineInterpolator* p = new NiBoolTimelineInterpolator;
     NiBoolInterpolator::CopyMembers(p, cloning);

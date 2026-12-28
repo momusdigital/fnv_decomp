@@ -12,7 +12,7 @@ class NiPoint3;
 
 hkVector4& NI2HK(hkVector4& arhkTran, const NiPoint3& arNiTran);
 
-class Obj554720
+class bhkWorldM
 {
   public:
     void bhkWorldM_CheckForMove(const hkVector4& arPos);
@@ -22,11 +22,11 @@ class Obj554720
 // Preserve the original stack cookie with the shared vector's constructor.
 #pragma strict_gs_check(push, on)
 // @fnv 0x00554720
-// src: COMMUNITY 0x00554720
+// src: XBOX_DEBUG_PDB 0x00554720
 // pdb: bhkWorldM::CheckForMove | TESObjectCELL.obj | debug, object-file gap fill, medium
 // pdb params: arPos
 // pdb locals: pos
-void Obj554720::bhkWorldM_NiCheckForMove(const NiPoint3& pt)
+void bhkWorldM::bhkWorldM_NiCheckForMove(const NiPoint3& pt)
 {
     hkVector4 v;
     bhkWorldM_CheckForMove(NI2HK(v, pt));

@@ -10,16 +10,16 @@
 
 // src/fallout/ai/combat/missileprojectile.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/missileprojectile.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern int DAT_011c6278;
+extern int g_pPinnedLimbNodeName;
 int __cdecl FixedStrings_QPinnedLimb();
-extern char const* const g_01268310_arg1;
-struct FUN_009ba4d0_shell
+extern char const* const g_kShaderPropertyRTTI_arg1;
+struct GetArg1Ptr_Class
 {
     char const* const* GetArg1Ptr();
 };
-extern "C" void __cdecl FUN_00c89640(void*);
-extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
-struct FUN_009b7c90_shell : BGSProjectile
+extern "C" void __cdecl DestroyConstraint_Class(void*);
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
+struct GetPinsLimbs_Class : BGSProjectile
 {
     bool BGSProjectile_GetPinsLimbs();
 };
@@ -264,7 +264,7 @@ class SpawnedObject_t : public ChainA_t
     }
 };
 
-struct FUN_00cbdd60_cls
+struct CreateClone_Class
 {
     int unk00;
     int unk04;
@@ -273,11 +273,11 @@ struct FUN_00cbdd60_cls
 };
 
 // @fnv 0x00cbdd60
-// src: XBOX_PDB 0x00cbdd60
+// src: XBOX_RETAIL_PDB 0x00cbdd60
 // pdb: bhkHingeConstraint::CreateClone | bhkHingeConstraint.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-SpawnedObject_t* FUN_00cbdd60_cls::bhkHingeConstraint_CreateClone(unsigned int arCloneData)
+SpawnedObject_t* CreateClone_Class::bhkHingeConstraint_CreateClone(unsigned int arCloneData)
 {
     TlsGuard_t guard;
     SpawnedObject_t* result = 0;
@@ -288,7 +288,7 @@ SpawnedObject_t* FUN_00cbdd60_cls::bhkHingeConstraint_CreateClone(unsigned int a
     return result;
 }
 
-struct S_cbde40_Tls
+struct bhkHingeConstraint_Tls
 {
     int unk000;
     int unk004;
@@ -465,72 +465,72 @@ struct S_cbde40_Tls
     int unk2B0;
     int unk2B4;
 };
-__declspec(thread) S_cbde40_Tls g_tls_cbde40;
-struct S_cbde40_Guard
+__declspec(thread) bhkHingeConstraint_Tls CreateCinfo;
+struct bhkHingeConstraint_Guard
 {
     int saved;
-    S_cbde40_Guard()
+    bhkHingeConstraint_Guard()
     {
-        saved = g_tls_cbde40.unk2B4;
-        g_tls_cbde40.unk2B4 = 0x10;
+        saved = CreateCinfo.unk2B4;
+        CreateCinfo.unk2B4 = 0x10;
     }
-    ~S_cbde40_Guard()
+    ~bhkHingeConstraint_Guard()
     {
-        g_tls_cbde40.unk2B4 = saved;
+        CreateCinfo.unk2B4 = saved;
     }
 };
-struct S_cbde40_Pool
+struct MemoryManager_Pool
 {
     void* Game_DoHeapAlloc(unsigned int n);
 };
-extern S_cbde40_Pool DAT_011f6238;
-extern int DAT_0108ff98;
-struct S_cbde40_Base
+extern MemoryManager_Pool g_memoryManager_011f6238_2;
+extern int hkHingeConstraintCinfo_vtable;
+struct bhkHingeConstraint_Base
 {
     int unk00;
 };
-struct S_cbde40_Obj
+struct bhkHingeConstraint_View
 {
     int* unk00;
-    S_cbde40_Base base;
+    bhkHingeConstraint_Base base;
     int unk08;
     int unk0c;
     int unk10;
     static void* operator new(unsigned int n)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(n);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(n);
     }
 };
-struct S_cbde40
+struct bhkConstraint_View
 {
     int unk00;
     int unk04;
     int unk08;
-    S_cbde40_Base* unk0c;
-    void CopyFromSource(S_cbde40_Obj* arInfo);
-    S_cbde40_Base* bhkHingeConstraint_CreateCinfo(bool* arCreated);
+    bhkHingeConstraint_Base* unk0c;
+    void CopyFromSource(bhkHingeConstraint_View* arInfo);
+    bhkHingeConstraint_Base* bhkHingeConstraint_CreateCinfo(bool* arCreated);
 };
 // @fnv 0x00cbde40
-// src: XBOX_PDB 0x00cbde40
+// src: XBOX_RETAIL_PDB 0x00cbde40
 // pdb: bhkHingeConstraint::CreateCinfo | bhkHingeConstraint.obj | retail, upstream name already matches, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-S_cbde40_Base* S_cbde40::bhkHingeConstraint_CreateCinfo(bool* arCreated)
+bhkHingeConstraint_Base* bhkConstraint_View::bhkHingeConstraint_CreateCinfo(bool* arCreated)
 {
-    S_cbde40_Guard guard;
+    bhkHingeConstraint_Guard guard;
     bool b = (unk0c == 0);
     *arCreated = b;
     if (b)
     {
-        S_cbde40_Obj* c = new S_cbde40_Obj;
-        S_cbde40_Base* r;
+        bhkHingeConstraint_View* c = new bhkHingeConstraint_View;
+        bhkHingeConstraint_Base* r;
         if (c)
         {
-            S_cbde40_Base* bp = &c->base;
+            bhkHingeConstraint_Base* bp = &c->base;
             c->unk08 = 1;
             c->unk0c = 0;
             c->unk10 = 0;
-            c->unk00 = &DAT_0108ff98;
+            c->unk00 = &hkHingeConstraintCinfo_vtable;
             bp->unk00 = 0;
             r = bp;
         }
@@ -540,7 +540,7 @@ S_cbde40_Base* S_cbde40::bhkHingeConstraint_CreateCinfo(bool* arCreated)
         }
         unk0c = r;
         if (unk08)
-            CopyFromSource(unk0c ? (S_cbde40_Obj*)((char*)unk0c - 4) : 0);
+            CopyFromSource(unk0c ? (bhkHingeConstraint_View*)((char*)unk0c - 4) : 0);
     }
     return unk0c;
 }
@@ -562,7 +562,7 @@ struct CollisionObjectCountContext
 typedef void (*CollisionObjectCountCallback)(NiCollisionObject*, CollisionObjectCountContext*);
 void bhkWorld_DoObjectRec(NiAVObject* apObject, CollisionObjectCountContext* arData,
                   CollisionObjectCountCallback apFunc);
-extern CollisionObjectCountCallback DAT_011afec0;
+extern CollisionObjectCountCallback g_pfnEnableCollisionObjectCallback;
 
 struct C6A0B0Properties
 {
@@ -579,7 +579,7 @@ static inline unsigned int C6A0B0IsEnabled(NiAVObject* pkObject)
 }
 
 // @fnv 0x00c6a0b0
-// src: XBOX_PDB 0x00c6a0b0
+// src: XBOX_RETAIL_PDB 0x00c6a0b0
 // pdb: bhkWorld::EnableCollision | bhkWorld.obj | retail, upstream name already matches, high
 // pdb params: apObject, abEnable, abRecurse, abForce
 // pdb locals: bres, recData
@@ -594,8 +594,8 @@ bool bhkWorld_EnableCollision(NiAVObject* apObject, bool abEnable, bool abRecurs
         kContext.bRecurse = abRecurse;
         kContext.uiTraversalFlags = 0xe;
         kContext.uiValue = abEnable;
-        if (DAT_011afec0)
-            bhkWorld_DoObjectRec(apObject, &kContext, DAT_011afec0);
+        if (g_pfnEnableCollisionObjectCallback)
+            bhkWorld_DoObjectRec(apObject, &kContext, g_pfnEnableCollisionObjectCallback);
     }
     return bResult;
 }

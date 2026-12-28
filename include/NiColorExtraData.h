@@ -9,7 +9,7 @@ class NiColorExtraData : public NiExtraData
   public:
     virtual void SaveBinary(NiStream& kStream);
 
-    void SaveBinary_00a893d0(NiStream& kStream);
+    void NiObject_SaveBinary(NiStream& kStream);
     void SetColor(NiColorA kColor);
 
     NiColorA m_kColorA; // src: XBOX_RETAIL_PDB +0xc (old: m_kFogTint)

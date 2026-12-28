@@ -19,6 +19,7 @@
 #include <malloc.h>
 
 // @fnv 0x00aa4150
+// src: XBOX_RETAIL_PDB 0x00aa4150
 // pdb: MemoryManager::Reallocate | MemoryManager.obj | retail, upstream name already matches, medium
 // pdb note: debug build links it to ourMemalignRealloc
 // pdb params: apMem, aSize
@@ -46,6 +47,7 @@ void* MemoryManager::Reallocate(void* apBlock, unsigned int size)
 
 // Returns the allocation size of a pointer by checking the owning MemoryPool, then the heap for the pointer or its physical address, falling back to _msize.
 // @fnv 0x00aa44c0
+// src: XBOX_RETAIL_PDB 0x00aa44c0
 // pdb: MemoryManager::Size | MemoryManager.obj | retail, upstream name already matches, high
 // pdb params: apPtr
 // pdb locals: ppool, size, pheap
@@ -83,6 +85,7 @@ PerkEntryConditionSet* TESQuest::GetConditions()
 }
 
 // @fnv 0x00461580
+// src: XBOX_DEBUG_PDB 0x00461580
 // pdb: TESForm::LoadGameDataOLD | TESForm.obj | debug, call graph, medium
 // pdb params: apData, aiSize
 bool TESActorBaseData::GetFlag(unsigned int flag) const
@@ -91,6 +94,7 @@ bool TESActorBaseData::GetFlag(unsigned int flag) const
 }
 
 // @fnv 0x0087f4c0
+// src: XBOX_DEBUG_PDB 0x0087f4c0
 // pdb: Actor::GetSex | Actor.obj | debug, upstream name already matches, high
 SEX Actor::GetSex()
 {
@@ -99,6 +103,7 @@ SEX Actor::GetSex()
 
 // Sets the ExtraHealth extra data value to health, creating and adding a new ExtraHealth if none exists.
 // @fnv 0x00419970
+// src: XBOX_RETAIL_PDB 0x00419970
 // pdb: ExtraDataList::SetHealth | ExtraDataList.obj | retail, call graph, high
 // pdb params: afHealth
 // pdb locals: pHealth
@@ -116,6 +121,7 @@ void ExtraDataList::SetExtraHealth(float afHealth)
 
 MemoryManager* MemoryManager_Instance();
 // @fnv 0x0042f5d0
+// src: XBOX_DEBUG_PDB 0x0042f5d0
 // pdb: ourRealloc | ExtraDataList.obj | debug, call graph, medium
 // pdb params: apPtr, aSize
 void* Reallocate(void* pointer, unsigned int size)
@@ -125,6 +131,7 @@ void* Reallocate(void* pointer, unsigned int size)
 
 // Looks up the scrap heap for the current thread ID, creating and storing a new one if none exists, and returns it.
 // @fnv 0x00aa42e0
+// src: XBOX_RETAIL_PDB 0x00aa42e0
 // pdb: MemoryManager::GetThreadScrapHeap | MemoryManager.obj | retail, call graph, high
 // pdb locals: pscrapHeap, threadid
 ScrapHeapBuffer* MemoryManager::GetGeneralAllocator()
@@ -144,6 +151,7 @@ void __cdecl Deallocate(void*);
 
 // If the pointer at offset 0x420 is non-null, deallocates it and clears the pointer and the count at offset 0x424.
 // @fnv 0x00473960
+// src: XBOX_DEBUG_PDB 0x00473960
 // pdb: TESFile::FreeDecompressedBuffer | TESFile.obj | debug, call graph, high
 void TESFile::ClearDecompressedFormBuffer()
 {
@@ -179,6 +187,7 @@ struct MemCtxGuard
 };
 // Creates a MemoryPool with the given block and pool sizes and description, deleting it if it has no memory; returns early when aiBlockSize is below 8.
 // @fnv 0x00aa3cc0
+// src: XBOX_DEBUG_PDB 0x00aa3cc0
 // pdb: MemoryManager::AddPool | MemoryManager.obj | debug, object-file gap fill, medium
 // pdb params: aiBlockSize, aiPoolSize, apDesc
 // pdb locals: pnewPool, tempMemContext
@@ -196,16 +205,17 @@ void MemoryManager::CreateMemoryPool(unsigned int aiBlockSize, unsigned int aiPo
     m_bPoolAllocationEnabled = true;
 }
 
-struct FUN_00aa3a10_tls_struct
+struct MemoryManager_tls_struct
 {
     unsigned char pad[0x2b4];
     unsigned int flag;
 };
 
-__declspec(thread) FUN_00aa3a10_tls_struct g_fun_tls;
+__declspec(thread) MemoryManager_tls_struct g_fun_tls;
 
 // Clears the TLS flag and sets the first byte of this object to 1.
 // @fnv 0x00aa3a10
+// src: XBOX_DEBUG_PDB 0x00aa3a10
 // pdb: MemoryManager::InitializeStandard | MemoryManager.obj | debug, upstream name already matches, high
 void MemoryManager::InitializeStandard()
 {
@@ -218,58 +228,59 @@ namespace memorymanager_imports {
 __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);
 }
-extern _RTL_CRITICAL_SECTION DAT_011f6234;
+extern _RTL_CRITICAL_SECTION g_kDelayedFreeLock;
 // @fnv 0x00aa4460
-// src: COMMUNITY 0x00aa4460
+// src: XBOX_DEBUG_PDB 0x00aa4460
 // pdb: MemoryManager::EnableDelayedFree | MemoryManager.obj | debug, upstream name already matches, high
 void MemoryManager_EnableDelayedFree()
 {
-    memorymanager_imports::EnterCriticalSection(&DAT_011f6234);
+    memorymanager_imports::EnterCriticalSection(&g_kDelayedFreeLock);
 }
 
 // @fnv 0x00aa4470
-// src: COMMUNITY 0x00aa4470
+// src: XBOX_DEBUG_PDB 0x00aa4470
 // pdb: MemoryManager::DisableDelayedFree | MemoryManager.obj | debug, upstream name already matches, high
 void MemoryManager_DisableDelayedFree()
 {
-    memorymanager_imports::LeaveCriticalSection(&DAT_011f6234);
+    memorymanager_imports::LeaveCriticalSection(&g_kDelayedFreeLock);
 }
 
-extern char DAT_011f6230;
+extern char g_bCheckMemOnFree;
 
 // @fnv 0x00aa4480
-// src: COMMUNITY 0x00aa4480
+// src: XBOX_DEBUG_PDB 0x00aa4480
 // pdb: MemoryManager::SetCheckMemOnFree | MemoryManager.obj | debug, upstream name already matches, high
 // pdb params: abVal
 void MemoryManager_SetCheckMemOnFree(unsigned char abVal)
 {
-    DAT_011f6230 = abVal;
+    g_bCheckMemOnFree = abVal;
 }
 
-namespace fnv_00aa4490 {
-extern unsigned int DAT_011f6234;
+namespace fnv_MemoryManager_GetDelayedFreeEnabled {
+extern unsigned int g_kDelayedFreeLock;
 
 // @fnv 0x00aa4490
 // src: COMMUNITY 0x00aa4490
 bool MemoryManager_GetDelayedFreeEnabled()
 {
-    if (DAT_011f6234 > 0)
+    if (g_kDelayedFreeLock > 0)
         return true;
     return false;
 }
-}  // namespace fnv_00aa4490
+}  // namespace fnv_MemoryManager_GetDelayedFreeEnabled
 
-extern char DAT_011f6230;
+extern char g_bCheckMemOnFree;
 
 // @fnv 0x00aa44b0
 // src: COMMUNITY 0x00aa44b0
 char __cdecl MemoryManager_GetCheckMemOnFree()
 {
-    return DAT_011f6230;
+    return g_bCheckMemOnFree;
 }
 
 // Returns the entry at index from tableA if index < iNumHeaps, otherwise from tableB at index - countA when that offset is < countB; returns 0 otherwise.
 // @fnv 0x00aa46a0
+// src: XBOX_DEBUG_PDB 0x00aa46a0
 // pdb: MemoryManager::GetHeapByIndex | MemoryManager.obj | debug, object-file gap fill, medium
 // pdb params: aiIndex
 // pdb locals: pheap
@@ -288,17 +299,18 @@ void* MemoryManager::GetEntryAt(unsigned int index)
 }
 
 extern "C" int _tls_index;
-struct FUN_00aa39c0_tls
+struct MemoryManager_tls
 {
     unsigned char unk0000[0x2b4];
     unsigned int m_2b4;
 };
-extern __declspec(thread) FUN_00aa39c0_tls g_tls;
+extern __declspec(thread) MemoryManager_tls g_tls;
 
 void ClearMemoryPoolTables();
 
-// Calls ClearMemoryPoolTables, InitializeHeaps, FUN_00866770 and FUN_00483710, sets m_00 to 1 and clears g_tls.m_2b4.
+// Calls ClearMemoryPoolTables, InitializeHeaps, SpecifyPools and DoIdle_Class, sets m_00 to 1 and clears g_tls.m_2b4.
 // @fnv 0x00aa39c0
+// src: XBOX_DEBUG_PDB 0x00aa39c0
 // pdb: MemoryManager::Initialize | MemoryManager.obj | debug, upstream name already matches, high
 void MemoryManager::Initialize()
 {
@@ -306,14 +318,14 @@ void MemoryManager::Initialize()
     SpecifyMemoryLayout();
     bInitialized = true;
     SpecifyPools();
-    FUN_00483710();
+    DoIdle_Class();
     g_tls.m_2b4 = 0;
 }
 
-extern MemoryManager DAT_011f6238;
-extern unsigned short DAT_011f623a;
-extern unsigned short DAT_011f623c;
-struct S_00aa4400_Obj
+extern MemoryManager g_memoryManager_011f6238_2;
+extern unsigned short g_usElementCount_0;
+extern unsigned short g_usElementCount_1;
+struct MemoryManager_View
 {
     virtual void v00();
     virtual void v01();
@@ -336,17 +348,18 @@ inline int S_Sum(unsigned short a, unsigned short b)
 {
     return a + b;
 }
-// Sums DAT_011f623a and DAT_011f623c, then for each index up to that sum fetches an object from DAT_011f6238 and calls its v0b virtual method.
+// Sums g_usElementCount_0 and g_usElementCount_1, then for each index up to that sum fetches an object from g_memoryManager_011f6238_2 and calls its v0b virtual method.
 // @fnv 0x00aa4400
+// src: XBOX_DEBUG_PDB 0x00aa4400
 // pdb: MemoryManager::CheckDelayedFreeBlocks | MemoryManager.obj | debug, object-file gap fill, medium
 // pdb locals: pheap, inumHeaps, i
 void CallVirtualOnEachElement()
 {
-    int iTotal = S_Sum(DAT_011f623a, DAT_011f623c);
-    S_00aa4400_Obj* pElement;
+    int iTotal = S_Sum(g_usElementCount_0, g_usElementCount_1);
+    MemoryManager_View* pElement;
     for (int i = 0; i < iTotal; i++)
     {
-        pElement = (S_00aa4400_Obj*)DAT_011f6238.GetEntryAt(i);
+        pElement = (MemoryManager_View*)g_memoryManager_011f6238_2.GetEntryAt(i);
         pElement->v0b();
     }
 }
@@ -393,7 +406,7 @@ struct MapView
         }
         return 0;
     }
-    void FUN_00a0c850(WeightedMapNode*&, unsigned long&, ScrapView*&);
+    void NiTMapBase_NiTPointerAllocator_unsigned_int_char_const_XMLStorage_GetNext(WeightedMapNode*&, unsigned long&, ScrapView*&);
     inline void ClearAll()
     {
         for (unsigned int bucket = 0; bucket < unk04; ++bucket)
@@ -413,32 +426,33 @@ inline void FreeArray(void* p)
 {
     g_memoryManager.Deallocate(p);
 }
-struct FUN_00aa5950_s
+struct Shutdown_Class
 {
-    ~FUN_00aa5950_s();
+    ~Shutdown_Class();
     static __forceinline void operator delete(void* p)
     {
         g_memoryManager.Deallocate(p);
     }
 };
-extern FUN_00aa5950_s* DAT_011f63b4;
+extern Shutdown_Class* g_pScrapHeapManager;
 // src: COMMUNITY 0x00aa5950
 inline void ScrapHeapManager_Shutdown()
 {
-    delete DAT_011f63b4;
-    DAT_011f63b4 = 0;
+    delete g_pScrapHeapManager;
+    g_pScrapHeapManager = 0;
 }
-extern MemoryPool* DAT_011f67b8[256];
+extern MemoryPool* g_apMemoryPools[256];
 inline void DestroyMemoryPools()
 {
     for (unsigned int i = 0; i < 256; ++i)
     {
-        delete DAT_011f67b8[i];
-        DAT_011f67b8[i] = 0;
+        delete g_apMemoryPools[i];
+        g_apMemoryPools[i] = 0;
     }
 }
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 // @fnv 0x00aa3a40
+// src: XBOX_RETAIL_PDB 0x00aa3a40
 // pdb: MemoryManager::~MemoryManager | MemoryManager.obj | retail, upstream name already matches, high
 // pdb locals: pscrapHeap, threadId, itr, i
 MemoryManager::~MemoryManager()
@@ -448,12 +462,12 @@ MemoryManager::~MemoryManager()
     ScrapView* heap;
     while (position)
     {
-        reinterpret_cast<MapView*>(&kThreadScrapHeapMap)->FUN_00a0c850(position, key, heap);
+        reinterpret_cast<MapView*>(&kThreadScrapHeapMap)->NiTMapBase_NiTPointerAllocator_unsigned_int_char_const_XMLStorage_GetNext(position, key, heap);
         delete heap;
     }
     reinterpret_cast<MapView*>(&kThreadScrapHeapMap)->ClearAll();
     ScrapHeapManager_Shutdown();
-    FUN_00483710();
+    DoIdle_Class();
     DestroyMemoryPools();
     fnv_zlib_memset(pHeapsByContextA, 0, 0x108);
     bInitialized = false;
@@ -477,7 +491,7 @@ MemoryManager::~MemoryManager()
     }
 }
 
-namespace fnv_00aa43a0 {
+namespace fnv_CheckMemoryIntegrity {
 void __cdecl MemoryPool_CheckPools();
 
 class ItemAA43
@@ -491,22 +505,22 @@ class ItemAA43
     virtual void Update();
 };
 
-}  // namespace fnv_00aa43a0
+}  // namespace fnv_CheckMemoryIntegrity
 
-// Calls FUN_00aa7370, then iterates over all entries and calls Update on each ItemAA43.
+// Calls CheckPools, then iterates over all entries and calls Update on each ItemAA43.
 // @fnv 0x00aa43a0
-// src: COMMUNITY 0x00aa43a0
+// src: XBOX_DEBUG_PDB 0x00aa43a0
 // pdb: MemoryManager::CheckMemoryIntegrity | MemoryManager.obj | debug, object-file gap fill, medium
 // pdb params: abThreaded
 // pdb locals: pheap, inumHeaps, i
-void MemoryManager::CheckMemoryIntegrity_00aa43a0(int unused)
+void MemoryManager::MemoryManager_CheckMemoryIntegrity(int unused)
 {
-    fnv_00aa43a0::MemoryPool_CheckPools();
-    fnv_00aa43a0::ItemAA43* pkItem;
+    fnv_CheckMemoryIntegrity::MemoryPool_CheckPools();
+    fnv_CheckMemoryIntegrity::ItemAA43* pkItem;
     int ItemUpdateArray = GetCount();
     for (int i = 0; i < ItemUpdateArray; i++)
     {
-        pkItem = (fnv_00aa43a0::ItemAA43*)GetEntryAt(i);
+        pkItem = (fnv_CheckMemoryIntegrity::ItemAA43*)GetEntryAt(i);
         pkItem->Update();
     }
 }

@@ -11,7 +11,7 @@
    Only submit the TARGET definition and any genuinely missing declarations that are required
    for compilation. Do not write or repeat packet-declarations, nor any headers that might
    be present in the checker's context. */
-class FUN_005611c0_t
+class hkQuaternion_View
 {
   public:
     void hkQuaternion_normalize();
@@ -20,7 +20,7 @@ class FUN_005611c0_t
 static float g_sink2550;
 extern "C" double cb2550_clobber(double x);
 // src: COMMUNITY 0x00cb2550
-static __declspec(noinline) void quaternionFromRotatation(FUN_005611c0_t* quatOut, float* r)
+static __declspec(noinline) void quaternionFromRotatation(hkQuaternion_View* quatOut, float* r)
 {
     float s = r[0] * r[1];
     s = (float)cb2550_clobber(s);
@@ -31,7 +31,7 @@ static __declspec(noinline) void quaternionFromRotatation(FUN_005611c0_t* quatOu
 }
 #include <xmmintrin.h>
 #include <math.h>
-struct FUN_00cb24c0_cls
+struct isOk_Class
 {
     __m128 m_00;
     void hkVector4_isOk4(unsigned char* flag);
@@ -53,7 +53,7 @@ struct SubObj
 
     void CallSub(Block64* p);
 };
-__declspec(align(16)) struct FUN_00cf5950_cls
+__declspec(align(16)) struct CopyBlock_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -68,7 +68,7 @@ __declspec(align(16)) struct FUN_00cf5950_cls
 
     void CopyBlock(Block64* src);
 };
-struct S00cb2550_V4
+struct quaternionFromRotatation_V4
 {
     union
     {
@@ -76,7 +76,7 @@ struct S00cb2550_V4
         float v[4];
     };
 };
-struct S00cb2550_Rot
+struct quaternionFromRotatation_Rot
 {
     float m[3][4];
     float operator()(int r, int c) const
@@ -84,23 +84,23 @@ struct S00cb2550_Rot
         return m[c][r];
     }
 };
-struct S00cb2550_Quat
+struct quaternionFromRotatation_Quat
 {
-    S00cb2550_V4 q;
+    quaternionFromRotatation_V4 q;
 };
-static void quaternionFromRotatation(S00cb2550_Quat* quatOut, const S00cb2550_Rot& r);
-void S00cb2550_caller(S00cb2550_Quat* q, const S00cb2550_Rot& r);
+static void quaternionFromRotatation(quaternionFromRotatation_Quat* quatOut, const quaternionFromRotatation_Rot& r);
+void quaternionFromRotatation_caller(quaternionFromRotatation_Quat* q, const quaternionFromRotatation_Rot& r);
 #include <xmmintrin.h>
 #include <math.h>
 
 #include <xmmintrin.h>
 #include <math.h>
 float __cdecl ClampedAcos(float x);
-extern float DAT_01012054;
-extern double DAT_010c8758;
-extern float DAT_01011d78;
-extern float DAT_01017718;
-extern float DAT_01016248;
+extern float kFloat_m1_01012054;
+extern double kDouble_0p999;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
 inline __m128 scalar(float f)
 {
     return _mm_load_ss(&f);
@@ -112,7 +112,7 @@ class Rotation
     void D3D_ComputeClearColor(const __m128* a, const __m128* b, float t);
 };
 // @fnv 0x00cb2850
-// src: XBOX_PDB 0x00cb2850
+// src: XBOX_RETAIL_PDB 0x00cb2850
 // pdb: D3D::ComputeClearColor | resolve.obj | retail, upstream name already matches, high
 // pdb params: Format, ExpBias, Color, pColorClear, pColorClearLo
 // pdb locals: colorClear, signExtend, sc, scale, finalSC, SC, h
@@ -131,10 +131,10 @@ void Rotation::D3D_ComputeClearColor(const __m128* a, const __m128* b, float t)
     if (dot < 0.0f)
     {
         d = -dot;
-        sign = DAT_01012054;
+        sign = kFloat_m1_01012054;
     }
     __m128 result;
-    if (d < DAT_010c8758)
+    if (d < kDouble_0p999)
     {
         float angle = ClampedAcos(d);
         float inverse = 1.0f / sqrtf(1.0f - d * d);
@@ -152,9 +152,9 @@ void Rotation::D3D_ComputeClearColor(const __m128* a, const __m128* b, float t)
         result = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(second_vector, second_vector, 0), vb),
                             _mm_mul_ps(_mm_shuffle_ps(first_vector, first_vector, 0), va));
     }
-    __m128 half = _mm_set_ss(DAT_01016248);
-    __m128 three = _mm_set_ss(DAT_01017718);
-    __m128 zero = _mm_set_ss(DAT_01011d78);
+    __m128 half = _mm_set_ss(kFloat_0p5_01016248);
+    __m128 three = _mm_set_ss(kFloat_3_01017718);
+    __m128 zero = _mm_set_ss(g_fZeroE36120_01011d78);
     __m128 squares = _mm_mul_ps(result, result);
     __m128 sum0 = _mm_add_ps(_mm_shuffle_ps(squares, squares, 0x4e), squares);
     __m128 norm_sum = _mm_add_ps(sum0, _mm_shuffle_ps(sum0, sum0, 0xb1));

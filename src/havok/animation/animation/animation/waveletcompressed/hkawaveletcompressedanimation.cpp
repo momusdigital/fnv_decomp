@@ -16,7 +16,7 @@ public:
 
 // Computes an offset from a and the first two bytes of b: ((a - b[1]) * b[0] + 7) / 8 + b[1] * 4.
 // @fnv 0x00e51da0
-// src: XBOX_PDB 0x00e51da0
+// src: XBOX_DEBUG_PDB 0x00e51da0
 // pdb: hkCalcQuantizedSize | hkaQuantizeReal.obj | debug, upstream name already matches, high
 // pdb params: nValues, desc
 // pdb locals: assertBuf, ostr
@@ -34,7 +34,7 @@ unsigned int __fastcall hkaWaveletCompressedAnimation_getFullCacheKey(hkaWavelet
     return a / *(unsigned int*)((char*)self + 0x2c) + *(int*)((char*)self + 0x64);
 }
 
-struct FUN_00e2f8c0_Class
+struct hkaWaveletCompressedAnimation_getNumDataChunks_Class
 {
     unsigned char m_auiShapeKeys[0x2c];
     unsigned int m_divisor;
@@ -44,14 +44,14 @@ struct FUN_00e2f8c0_Class
 
 // @fnv 0x00e2f8c0
 // src: HAVOK_SRC 0x00e2f8c0
-int FUN_00e2f8c0_Class::hkaWaveletCompressedAnimation_getNumDataChunks(unsigned int value, int unused)
+int hkaWaveletCompressedAnimation_getNumDataChunks_Class::hkaWaveletCompressedAnimation_getNumDataChunks(unsigned int value, int unused)
 {
     return (value % m_divisor + 1 == m_divisor) ? 4 : 3;
 }
 
 // If count is greater than zero, writes count zero ints into dest.
 // @fnv 0x00e2f950
-// src: HAVOK_SRC 0x00e2f950
+// src: XBOX_DEBUG_PDB 0x00e2f950
 // pdb: hkaWaveletCompressedAnimation::sampleIndividualFloatTracks | hkaWaveletCompressedAnimation.obj | debug, upstream name already matches, high
 // pdb params: time, tracks, numTracks, floatTracksOut
 // pdb locals: assertBuf, ostr
@@ -65,7 +65,7 @@ void __stdcall hkaWaveletCompressedAnimation_sampleIndividualFloatTracks(int tim
     }
 }
 
-struct FUN_00e2f7c0_Class : hkaWaveletCompressedAnimation {
+struct hkaAnimation_View : hkaWaveletCompressedAnimation {
     virtual void v1();
     virtual void v2();
     virtual void v3();
@@ -78,10 +78,10 @@ struct FUN_00e2f7c0_Class : hkaWaveletCompressedAnimation {
 };
 
 // @fnv 0x00e2f7c0
-// src: HAVOK_LIB 0x00e2f7c0
+// src: XBOX_RETAIL_PDB 0x00e2f7c0
 // pdb: hkaAnimation::getFrameAndDelta | hkaWaveletCompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: time, frameOut, deltaOut
-void FUN_00e2f7c0_Class::hkaAnimation_getFrameAndDelta(float afTime, unsigned int* frameOut, float* deltaOut)
+void hkaAnimation_View::hkaAnimation_getFrameAndDelta(float afTime, unsigned int* frameOut, float* deltaOut)
 {
     unsigned int uiLastIndex = vf08() - 1;
     float x = afTime / m_duration * (float)uiLastIndex;
@@ -95,7 +95,7 @@ void FUN_00e2f7c0_Class::hkaAnimation_getFrameAndDelta(float afTime, unsigned in
     *deltaOut = x - (float)uiIndex;
 }
 
-struct FUN_00e2f8b0_Obj
+struct GetUnk28_Class
 {
     int unk00;
     int unk04;
@@ -113,12 +113,12 @@ struct FUN_00e2f8b0_Obj
 };
 // @fnv 0x00e2f8b0
 // src: GUESS 0x00e2f8b0 (confidence: low)
-int FUN_00e2f8b0_Obj::GetUnk28()
+int GetUnk28_Class::GetUnk28()
 {
     return unk28;
 }
 
-class FUN_00e2f860 {
+class ConstructDefaultToleranceParams_Class {
 public:
     hkUint16 m_maxIterations;
     hkUint16 m_firstFreeIndex;
@@ -132,14 +132,15 @@ public:
     hkReal m_linearLimit;
     hkReal m_fAngularLimit;
 
-    FUN_00e2f860();
+    ConstructDefaultToleranceParams_Class();
 };
 
 // Initializes solver parameters such as m_maxIterations, m_fScalar, and tolerance values to their default values.
 // @fnv 0x00e2f860
+// src: GUESS 0x00e2f860 (confidence: medium)
 // pdb: releaseToCache | hkaWaveletCompressedAnimation.obj | debug, object-file run extension, low
 // pdb params: animation, poseIdx, numD, cache
-FUN_00e2f860::FUN_00e2f860()
+ConstructDefaultToleranceParams_Class::ConstructDefaultToleranceParams_Class()
 {
     m_maxIterations = 8;
     m_firstFreeIndex = 0xffff;
@@ -214,12 +215,12 @@ struct e2f910_Stream
 
 extern "C" e2f910_Cls* e2f910_obj(void);
 
-volatile int g_e2f910_a2 = 0;
-volatile int g_e2f910_a4 = 0;
-e2f910_Stream* volatile g_e2f910_stream = 0;
+volatile int releaseToCache_a2 = 0;
+volatile int releaseToCache_a4 = 0;
+e2f910_Stream* volatile releaseToCache_stream = 0;
 
 // @fnv 0x00e2f910
-// src: XBOX_PDB 0x00e2f910
+// src: XBOX_RETAIL_PDB 0x00e2f910
 // pdb: releaseToCache | hkaWaveletCompressedAnimation.obj | retail, call graph, medium
 // pdb params: animation, poseIdx, numD, cache
 static __declspec(noinline) void releaseToCache(e2f910_Cls* anim, int arg1, e2f910_Stream* stream, int count)
@@ -235,7 +236,7 @@ static __declspec(noinline) void releaseToCache(e2f910_Cls* anim, int arg1, e2f9
 
 void e2f910_probe_caller(void)
 {
-    releaseToCache(e2f910_obj(), g_e2f910_a2, g_e2f910_stream, g_e2f910_a4);
+    releaseToCache(e2f910_obj(), releaseToCache_a2, releaseToCache_stream, releaseToCache_a4);
 }
 
 // Cache-key flush interface: 0x00e2fa00 flushes successive buffer keys through hkBool slot 0x14; hkStreamWriter::write uses int slot 0x10.
@@ -273,6 +274,7 @@ public:
 
 // Flushes each animation block cache key derived from m_data, using blockBytes as the chunk size.
 // @fnv 0x00e2fa00
+// src: XBOX_RETAIL_PDB 0x00e2fa00
 // pdb: hkaWaveletCompressedAnimation::clearAllCacheKeys | hkaWaveletCompressedAnimation.obj | retail, vtable slot, high
 // pdb params: cache
 void hkBufferE2FA::Write(WaveletCacheKeyFlusher* cache)
@@ -283,7 +285,7 @@ void hkBufferE2FA::Write(WaveletCacheKeyFlusher* cache)
         cache->flushKey(m_data + i, blockBytes);
 }
 
-namespace fnv_00e300b0 {
+namespace fnv_decompress {
 struct WBlk {
     unsigned int count;
     int blockSize;
@@ -316,7 +318,7 @@ void __cdecl hkInverseWaveletTransform(float* out, int nValues);
 
 // Processes each entry using its offsets, scales, and bit width, and writes float output.
 // @fnv 0x00e300b0
-// src: HAVOK_LIB 0x00e300b0
+// src: XBOX_RETAIL_PDB 0x00e300b0
 // pdb: _decompress | hkaWaveletCompressedAnimation.obj | retail, call graph, high
 // pdb params: params, outputData
 // pdb locals: qDesc, bDesc
@@ -378,13 +380,13 @@ void wblk_caller()
     blk.quantized = wblk_p(6);
     _decompress(wblk_dst(), blk);
 }
-}  // namespace fnv_00e300b0
+}  // namespace fnv_decompress
 
-extern unsigned char DAT_0126ef84;
+extern unsigned char g_bWaveletFlyingColorsChecked;
 void __cdecl hkaProcessFlyingColors(void*);
-extern const float DAT_010ec880[];
+extern const float kBitWidthScaleTable[];
 
-struct QParam_00e51660 {
+struct hkExpandReal_QParam {
     unsigned char m_uiFirstQuantizationParameter;
     unsigned char m_ucSecondQuantizationParameter;
     unsigned short unk02;
@@ -392,11 +394,11 @@ struct QParam_00e51660 {
     float m_offset;
 };
 
-static __forceinline void Decode_e51660(const unsigned char* __restrict& in, const QParam_00e51660* qParam, float* out, int totalCount) {
+static __forceinline void hkExpandReal(const unsigned char* __restrict& in, const hkExpandReal_QParam* qParam, float* out, int totalCount) {
     unsigned char bitWidth = qParam->m_uiFirstQuantizationParameter;
     int bw = bitWidth;
     unsigned int count = totalCount;
-    float scale = DAT_010ec880[bw] * qParam->m_vScale;
+    float scale = kBitWidthScaleTable[bw] * qParam->m_vScale;
 
     switch (bitWidth) {
     default: {
@@ -440,12 +442,13 @@ static __forceinline void Decode_e51660(const unsigned char* __restrict& in, con
     }
 }
 
-// Copies the leading m_ucSecondQuantizationParameter values as floats, then decodes the remaining values through Decode_e51660 into out.
+// Copies the leading m_ucSecondQuantizationParameter values as floats, then decodes the remaining values through hkExpandReal into out.
 // @fnv 0x00e51660
+// src: XBOX_RETAIL_PDB 0x00e51660
 // pdb: hkExpandReal | hkaExpandReal.obj | retail, call graph (shared callers), medium
 // pdb params: quantized, desc, data, nValues
 // pdb locals: fData, assertBuf, ostr
-void __cdecl DecodeQuantizedBlock(const unsigned char* __restrict in, const QParam_00e51660* qParam, float* out, int totalCount) {
+void __cdecl DecodeQuantizedBlock(const unsigned char* __restrict in, const hkExpandReal_QParam* qParam, float* out, int totalCount) {
     int preserved = qParam->m_ucSecondQuantizationParameter;
 
     for (int i = 0; i < preserved; ++i) {
@@ -460,14 +463,14 @@ void __cdecl DecodeQuantizedBlock(const unsigned char* __restrict in, const QPar
         out[i] = u.f;
     }
 
-    if (!DAT_0126ef84) {
-        hkaProcessFlyingColors(&DAT_0126ef84);
-        if (!DAT_0126ef84) {
+    if (!g_bWaveletFlyingColorsChecked) {
+        hkaProcessFlyingColors(&g_bWaveletFlyingColorsChecked);
+        if (!g_bWaveletFlyingColorsChecked) {
             return;
         }
     }
 
-    Decode_e51660(in, qParam, out += qParam->m_ucSecondQuantizationParameter, totalCount - qParam->m_ucSecondQuantizationParameter);
+    hkExpandReal(in, qParam, out += qParam->m_ucSecondQuantizationParameter, totalCount - qParam->m_ucSecondQuantizationParameter);
 }
 
 // Swaps the byte order of a float by reinterpreting its bits as a 32-bit integer and reversing the four bytes.
@@ -498,17 +501,17 @@ unsigned short volatile g_in; unsigned short g_out;
 void caller() { g_out = hkaWaveletCompressedAnimation_SwapUnsignedShortByteOrder(g_in); }
 
 #include <xmmintrin.h>
-extern float DAT_01012068;
-extern __m128 DAT_010c71b0;
+extern float kFloat_1;
+extern __m128 g_hkQuadZero_010c71b0;
 
 // Companion quad-writer variant (scalar-load broadcast form) that shares the
-// module with FUN_00e2fbc0; TU order matters for VC9's codegen state.
+// module with sampleIndividualTransformTracks; TU order matters for VC9's codegen state.
 struct DestWrapPre { float* p; DestWrapPre(float* q) : p(q) {} };
 void __stdcall sse_preload_quad(int, int, unsigned int count, DestWrapPre dest)
 {
     if (count > 0)
     {
-        __m128 one = _mm_set_ss(DAT_01012068);
+        __m128 one = _mm_set_ss(kFloat_1);
         __m128 zero = _mm_setzero_ps();
         one = _mm_shuffle_ps(one, one, 0);
         __m128* p = (__m128*)dest.p;
@@ -516,7 +519,7 @@ void __stdcall sse_preload_quad(int, int, unsigned int count, DestWrapPre dest)
         do
         {
             p[-2] = zero;
-            p[-1] = DAT_010c71b0;
+            p[-1] = g_hkQuadZero_010c71b0;
             p[0] = one;
             p += 3;
         } while (--count);
@@ -524,9 +527,9 @@ void __stdcall sse_preload_quad(int, int, unsigned int count, DestWrapPre dest)
 }
 
 struct DestWrap { float* p; DestWrap(float* q) : p(q) {} };
-// Writes a repeating pattern of zero, DAT_010c71b0, and one into the float array at dest.p for count iterations.
+// Writes a repeating pattern of zero, g_hkQuadZero_010c71b0, and one into the float array at dest.p for count iterations.
 // @fnv 0x00e2fbc0
-// src: HAVOK_SRC 0x00e2fbc0
+// src: XBOX_RETAIL_PDB 0x00e2fbc0
 // pdb: hkaWaveletCompressedAnimation::sampleIndividualTransformTracks | hkaWaveletCompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: time, tracks, numTracks, transformTracksOut
 // pdb locals: assertBuf, ostr
@@ -535,13 +538,13 @@ void __stdcall hkaWaveletCompressedAnimation_sampleIndividualTransformTracks(int
     if (numTracks > 0)
     {
         __m128 zero = _mm_setzero_ps();
-        __m128 one = _mm_set1_ps(DAT_01012068);
+        __m128 one = _mm_set1_ps(kFloat_1);
         __m128* p = (__m128*)transformTracksOut.p;
         p += 2;
         do
         {
             p[-2] = zero;
-            p[-1] = DAT_010c71b0;
+            p[-1] = g_hkQuadZero_010c71b0;
             p[0] = one;
             p += 3;
         } while (--numTracks);
@@ -582,7 +585,7 @@ inline unsigned int SwapIntE2(unsigned int u) {
 }
 // When frames-per-block is 4 and the first compressed-data byte is nonzero, swaps byte order in masks, static floats, offsets, scales, and indices.
 // @fnv 0x00e2fc10
-// src: HAVOK_LIB 0x00e2fc10
+// src: XBOX_RETAIL_PDB 0x00e2fc10
 // pdb: hkaWaveletCompressedAnimation::handleEndian | hkaWaveletCompressedAnimation.obj | retail, upstream name already matches, high
 // pdb locals: stats
 void __fastcall hkaWaveletCompressedAnimation_handleEndian(hkaWaveletCompressedAnimation* self) {
@@ -619,13 +622,13 @@ void __fastcall hkaWaveletCompressedAnimation_handleEndian(hkaWaveletCompressedA
 #include <string.h>
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern void* DAT_00fdf044;
-typedef void* (__stdcall* S00e306d0_TlsFn)(unsigned long);
-extern unsigned long DAT_0126835c;
-extern const char str_010eb358[];
-extern const char str_010c41f8[];
+extern void* g_pfnTlsGetValue;
+typedef void* (__stdcall* decompressBlockToCache_TlsFn)(unsigned long);
+extern unsigned long g_pMonitorStream_0126835c;
+extern const char str_TtdecompressBlockCacheW[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 
-struct S00e306d0_Args {
+struct decompressBlockToCache_Args {
     unsigned int f00;
     unsigned int f04;
     unsigned char b08;
@@ -638,14 +641,14 @@ struct S00e306d0_Args {
     unsigned int f18;
 };
 
-static volatile unsigned int s00e306d0_sink;
+static volatile unsigned int decompressBlockToCache_sink;
 // src: HAVOK_LIB 0x00e300b0
-static __declspec(noinline) void _decompress(unsigned int params, S00e306d0_Args outputData) { unsigned int* p = (unsigned int*)params; p[0] = outputData.f00; p[1] = outputData.f18; p[2] = outputData.f04; }
+static __declspec(noinline) void _decompress(unsigned int params, decompressBlockToCache_Args outputData) { unsigned int* p = (unsigned int*)params; p[0] = outputData.f00; p[1] = outputData.f18; p[2] = outputData.f04; }
 
-static inline void timerBeginS00e306d0(hkMonitorStream* stream) {
+static inline void decompressBlockToCache_00e306d0_2(hkMonitorStream* stream) {
         char* p = stream->m_end.val();
         if (p < stream->m_capacityMinus16.val()) {
-            *(const char**)p = str_010eb358;
+            *(const char**)p = str_TtdecompressBlockCacheW;
             _ReadWriteBarrier();
             unsigned int tb = (unsigned int)__rdtsc();
             _ReadWriteBarrier();
@@ -656,10 +659,10 @@ static inline void timerBeginS00e306d0(hkMonitorStream* stream) {
         }
     }
 
-static inline void timerEndS00e306d0(hkMonitorStream* stream) {
+static inline void decompressBlockToCache_00e306d0(hkMonitorStream* stream) {
         char* p = stream->m_end.val();
         if (p < stream->m_capacityMinus16.val()) {
-            *(const char**)p = str_010c41f8;
+            *(const char**)p = g_CFFCF0TimerEnd_010c41f8_2;
             _ReadWriteBarrier();
             unsigned int te = (unsigned int)__rdtsc();
             _ReadWriteBarrier();
@@ -670,7 +673,7 @@ static inline void timerEndS00e306d0(hkMonitorStream* stream) {
         }
     }
 
-struct S00e306d0_Obj {
+struct decompressBlockToCache_Class {
     int unk00;
     int unk04;
     int unk08;
@@ -704,19 +707,19 @@ struct S00e306d0_Obj {
 
 // Calls timerBegin and timerEnd around a 12-byte write to b containing c, a computed address, and the divisor.
 // @fnv 0x00e306d0
-// src: HAVOK_LIB 0x00e306d0
+// src: XBOX_RETAIL_PDB 0x00e306d0
 // pdb: decompressBlockToCache | hkaWaveletCompressedAnimation.obj | retail, unique string literal, high
 // pdb params: animation, pose, data, numD
 // pdb locals: params
-static __declspec(noinline) void decompressBlockToCache(S00e306d0_Obj* self, unsigned int pose, unsigned int data, unsigned int auiValue)
+static __declspec(noinline) void decompressBlockToCache(decompressBlockToCache_Class* self, unsigned int pose, unsigned int data, unsigned int auiValue)
 {
-    S00e306d0_TlsFn tls = (S00e306d0_TlsFn)DAT_00fdf044;
-    hkMonitorStream* s = (hkMonitorStream*)tls(DAT_0126835c);
-    timerBeginS00e306d0(s);
+    decompressBlockToCache_TlsFn tls = (decompressBlockToCache_TlsFn)g_pfnTlsGetValue;
+    hkMonitorStream* s = (hkMonitorStream*)tls(g_pMonitorStream_0126835c);
+    decompressBlockToCache_00e306d0_2(s);
 
     unsigned int base = self->m_ui64;
     unsigned int uiDivisor = self->m_ui2c;
-    S00e306d0_Args args;
+    decompressBlockToCache_Args args;
     args.f00 = auiValue;
     args.b08 = self->m_b31;
     args.b09 = self->m_b30;
@@ -728,24 +731,24 @@ static __declspec(noinline) void decompressBlockToCache(S00e306d0_Obj* self, uns
     args.f18 = *(unsigned int*)(base + self->m_ui54 + q * 4) + self->m_ui5c + base;
     _decompress(data, args);
 
-    s = (hkMonitorStream*)tls(DAT_0126835c);
-    timerEndS00e306d0(s);
+    s = (hkMonitorStream*)tls(g_pMonitorStream_0126835c);
+    decompressBlockToCache_00e306d0(s);
 }
 
-void S00e306d0_Wrap(S00e306d0_Obj* self, unsigned int a, unsigned int b, unsigned int c)
+void decompressBlockToCache_Wrap(decompressBlockToCache_Class* self, unsigned int a, unsigned int b, unsigned int c)
 {
     decompressBlockToCache(self, a, b, c);
 }
 
 #include <windows.h>
-namespace fnv_00e307b0 {
-extern DWORD DAT_0126835c;
+namespace fnv_retrieveFromCache {
+extern DWORD g_pMonitorStream_0126835c;
 extern unsigned int* g_escape;
 extern int g_never;
 
 __forceinline void hkTimer(const char* name)
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (s->m_end.m_storage < s->m_capacityMinus16.m_storage) {
         hkTimerCommand_hkawaveletcompressedanimation* c = (hkTimerCommand_hkawaveletcompressedanimation*)s->m_end.val();
         c->m_pCommandName = name;
@@ -795,7 +798,7 @@ static void decompressBlockToCache(const hkaWaveletCompressedAnimation* anim, in
 
 // Locks the chunk cache and retrieves or allocates a wavelet animation block, decoding new allocations; returns null on failure.
 // @fnv 0x00e307b0
-// src: XBOX_PDB 0x00e307b0
+// src: XBOX_RETAIL_PDB 0x00e307b0
 // pdb: retrieveFromCache | hkaWaveletCompressedAnimation.obj | retail, unique string literal, high
 // pdb params: animation, poseIdx, numD, cache
 // pdb locals: assertBuf, ostr
@@ -849,7 +852,7 @@ void* SampleCaller(const hkaWaveletCompressedAnimation* anim, int block, int num
     ref.m_pAccessManager = (ChunkAccessManager*)anim->m_extractedMotion;
     return retrieveFromCache(&ref, anim, block, numPoses);
 }
-}  // namespace fnv_00e307b0
+}  // namespace fnv_retrieveFromCache
 
 struct hkDmaRefE2FA {
     const void* m_ptr;
@@ -912,7 +915,7 @@ public:
 
 // Populates a job descriptor with queue, data, and slot references, optionally including the next slot when mode is 4.
 // @fnv 0x00e2fac0
-// src: HAVOK_LIB 0x00e2fac0
+// src: XBOX_RETAIL_PDB 0x00e2fac0
 // pdb: hkaWaveletCompressedAnimation::getDataChunks | hkaWaveletCompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: frame, delta, dataChunks, numDataChunks
 // pdb locals: assertBuf, ostr
@@ -963,9 +966,9 @@ __declspec(noinline) void HostE2FB::hkaWaveletCompressedAnimation_getBlockDataAn
     pkInfo->m_uiLogicalSize = (pkInfo->m_uiLogicalSize + static_cast<unsigned char>(address & 15) + 15) & ~15;
 }
 
-// Iterates over m_uiNumIndices, calling FUN_00e2fa60 to compute per-index sizes and returns the largest iSize found.
+// Iterates over m_uiNumIndices, calling hkaWaveletCompressedAnimation_getBlockDataAndSize to compute per-index sizes and returns the largest iSize found.
 // @fnv 0x00e2fb30
-// src: HAVOK_LIB 0x00e2fb30
+// src: XBOX_RETAIL_PDB 0x00e2fb30
 // pdb: hkaWaveletCompressedAnimation::getMaxSizeOfCombinedDataChunks | hkaWaveletCompressedAnimation.obj | retail, upstream name already matches, high
 int HostE2FB::hkaWaveletCompressedAnimation_getMaxSizeOfCombinedDataChunks()
 {
@@ -1026,20 +1029,20 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc();
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" unsigned long DAT_0126835c;
+extern "C++" unsigned long g_pMonitorStream_0126835c;
 #else
-extern "C" unsigned long DAT_0126835c;
+extern "C" unsigned long g_pMonitorStream_0126835c;
 #endif
 extern "C" void _ReadWriteBarrier();
 
 struct ObjectTimerRecord:hkTimerCommand_hkawaveletcompressedanimation {const char* object;};
 
 
-inline void monitorBegin(const char* name,const char* object,unsigned& stamp) {hkMonitorStream* stream=static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));if(stream->m_end.m_storage<stream->m_capacityMinus16.m_storage){ObjectTimerRecord* record=reinterpret_cast<ObjectTimerRecord*>(stream->m_end.val());record->m_pCommandName=name;record->object=object;_ReadWriteBarrier();stamp=(unsigned int)__rdtsc();record->m_ticks=static_cast<const volatile unsigned&>(stamp);stream->m_end=reinterpret_cast<char*>(record+1);}}
+inline void monitorBegin(const char* name,const char* object,unsigned& stamp) {hkMonitorStream* stream=static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));if(stream->m_end.m_storage<stream->m_capacityMinus16.m_storage){ObjectTimerRecord* record=reinterpret_cast<ObjectTimerRecord*>(stream->m_end.val());record->m_pCommandName=name;record->object=object;_ReadWriteBarrier();stamp=(unsigned int)__rdtsc();record->m_ticks=static_cast<const volatile unsigned&>(stamp);stream->m_end=reinterpret_cast<char*>(record+1);}}
 
-inline void monitorEarlySplit(const char* name,unsigned& stamp) {hkMonitorStream* stream=static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));if(stream->m_end.m_storage<stream->m_capacityMinus16.m_storage){hkTimerCommand_hkawaveletcompressedanimation* record=reinterpret_cast<hkTimerCommand_hkawaveletcompressedanimation*>(stream->m_end.val());record->m_pCommandName=name;_ReadWriteBarrier();stamp=(unsigned int)__rdtsc();record->m_ticks=static_cast<const volatile unsigned&>(stamp);stream->m_end=reinterpret_cast<char*>(record+1);}}
+inline void monitorEarlySplit(const char* name,unsigned& stamp) {hkMonitorStream* stream=static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));if(stream->m_end.m_storage<stream->m_capacityMinus16.m_storage){hkTimerCommand_hkawaveletcompressedanimation* record=reinterpret_cast<hkTimerCommand_hkawaveletcompressedanimation*>(stream->m_end.val());record->m_pCommandName=name;_ReadWriteBarrier();stamp=(unsigned int)__rdtsc();record->m_ticks=static_cast<const volatile unsigned&>(stamp);stream->m_end=reinterpret_cast<char*>(record+1);}}
 
-inline void monitorSplit(const char* name) {hkMonitorStream* stream=static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));if(stream->m_end.m_storage<stream->m_capacityMinus16.m_storage){hkTimerCommand_hkawaveletcompressedanimation* record=reinterpret_cast<hkTimerCommand_hkawaveletcompressedanimation*>(stream->m_end.val());record->m_pCommandName=name;_ReadWriteBarrier();unsigned int stamp=(unsigned int)__rdtsc();record->m_ticks=static_cast<const volatile unsigned&>(stamp);stream->m_end=reinterpret_cast<char*>(record+1);}}
+inline void monitorSplit(const char* name) {hkMonitorStream* stream=static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));if(stream->m_end.m_storage<stream->m_capacityMinus16.m_storage){hkTimerCommand_hkawaveletcompressedanimation* record=reinterpret_cast<hkTimerCommand_hkawaveletcompressedanimation*>(stream->m_end.val());record->m_pCommandName=name;_ReadWriteBarrier();unsigned int stamp=(unsigned int)__rdtsc();record->m_ticks=static_cast<const volatile unsigned&>(stamp);stream->m_end=reinterpret_cast<char*>(record+1);}}
 
 
 
@@ -1129,7 +1132,7 @@ struct RecomposeParameters {
 
 };
 
-void __cdecl FUN_00e4e610(const hkUint16*,const hkUint16*,unsigned int,unsigned int,TrackStatistics*);
+void __cdecl calcDynamicStats(const hkUint16*,const hkUint16*,unsigned int,unsigned int,TrackStatistics*);
 
 void __cdecl hkaTrackAnalysis_recompose(const RecomposeParameters*,hkQsTransform*,float*);
 
@@ -1166,7 +1169,7 @@ static void _decompress(WaveletParameters params,float* outputData) {
 
 // Decodes wavelet-compressed animation chunks, interpolates between frames by weight, and recomposes transform and float tracks.
 // @fnv 0x00e30200
-// src: HAVOK_LIB 0x00e30200
+// src: XBOX_RETAIL_PDB 0x00e30200
 // pdb: hkaWaveletCompressedAnimation::samplePartialWithDataChunks | hkaWaveletCompressedAnimation.obj | retail, string-set bridge, high
 // pdb params: frameIndex, delta, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut, dataChunks, numDataChunks
 // pdb locals: params, combiner, assertBuf, ostr, stats
@@ -1192,9 +1195,9 @@ void __cdecl hkaWaveletCompressedAnimation_samplePartialWithDataChunks(unsigned 
 
   TrackStatistics statistics;statistics.Reset();
 
-  if(maxNumFloatTracks==0){FUN_00e4e610(masks,masks+transformTracks,maxNumTransformTracks,0,&statistics);count=statistics.selectedTranslations+statistics.selectedRotations+statistics.selectedScales;}
+  if(maxNumFloatTracks==0){calcDynamicStats(masks,masks+transformTracks,maxNumTransformTracks,0,&statistics);count=statistics.selectedTranslations+statistics.selectedRotations+statistics.selectedScales;}
 
-  else {FUN_00e4e610(masks,masks+transformTracks,transformTracks,maxNumFloatTracks,&statistics);count=statistics.selectedScales+statistics.selectedFloats+statistics.selectedRotations+statistics.selectedTranslations;}
+  else {calcDynamicStats(masks,masks+transformTracks,transformTracks,maxNumFloatTracks,&statistics);count=statistics.selectedScales+statistics.selectedFloats+statistics.selectedRotations+statistics.selectedTranslations;}
 
  }
 
@@ -1239,18 +1242,18 @@ void __cdecl hkaWaveletCompressedAnimation_samplePartialWithDataChunks(unsigned 
 
 }
 
-extern char DAT_010eb3a8[];
-extern char DAT_010eb338[];
-extern char DAT_010eb398[];
-extern char DAT_010eb38c[];
-extern char DAT_010eb37c[];
-extern char DAT_01076f38[];
-extern char DAT_010eb370[];
-extern char DAT_010c41f8[];
+extern char str_LtSampleWave[];
+extern char str_StStaticW[];
+extern char str_StDecompressW[];
+extern char str_StInterpW[];
+extern char str_StRecomposeW[];
+extern char str_Lt[];
+extern char str_TtcacheW[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 
 static inline void MonBeginE30(const char* name, const char* sub)
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* p = s->m_end.val();
     if (p < s->m_capacityMinus16.val()) {
         ObjectTimerRecord* r = (ObjectTimerRecord*)p;
@@ -1267,7 +1270,7 @@ static inline void MonBeginE30(const char* name, const char* sub)
 }
 static inline void MonSplitE30(const char* name)
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* p = s->m_end.val();
     if (p < s->m_capacityMinus16.val()) {
         hkTimerCommand_hkawaveletcompressedanimation* r = (hkTimerCommand_hkawaveletcompressedanimation*)p;
@@ -1302,7 +1305,7 @@ public:
 // src: XBOX_PDB 0x00e307b0
 static __declspec(noinline) float* retrieveFromCache(CacheCtrlE30** cache, e2f910_Cls* poseIdx, unsigned int frame, unsigned int numD)
 {
-    MonSplitE30(DAT_010eb370);
+    MonSplitE30(str_TtcacheW);
     int key = poseIdx->vf40(frame);
     int size = poseIdx->m_iDofCount * numD;
     size *= 2;
@@ -1310,7 +1313,7 @@ static __declspec(noinline) float* retrieveFromCache(CacheCtrlE30** cache, e2f91
     (*cache)->lock();
     if ((*cache)->vf28(key, size).m_cBooleanValue) {
         (*cache)->unlock();
-        MonSplitE30(DAT_010c41f8);
+        MonSplitE30(g_CFFCF0TimerEnd_010c41f8);
         return 0;
     }
     float* data = (float*)(*cache)->vf0C(key, size);
@@ -1318,13 +1321,13 @@ static __declspec(noinline) float* retrieveFromCache(CacheCtrlE30** cache, e2f91
         data = (float*)(*cache)->vf10(key, size);
         if (data == 0) {
             (*cache)->unlock();
-            MonSplitE30(DAT_010c41f8);
+            MonSplitE30(g_CFFCF0TimerEnd_010c41f8);
             return 0;
         }
         (*cache)->vf18(key, size);
         (*cache)->vf20(key, size);
         (*cache)->unlock();
-        decompressBlockToCache((S00e306d0_Obj*)poseIdx, frame, (unsigned int)data, numD);
+        decompressBlockToCache((decompressBlockToCache_Class*)poseIdx, frame, (unsigned int)data, numD);
         (*cache)->lock();
         (*cache)->vf24(key, size);
         (*cache)->unlock();
@@ -1332,7 +1335,7 @@ static __declspec(noinline) float* retrieveFromCache(CacheCtrlE30** cache, e2f91
         (*cache)->vf18(key, size);
         (*cache)->unlock();
     }
-    MonSplitE30(DAT_010c41f8);
+    MonSplitE30(g_CFFCF0TimerEnd_010c41f8);
     return data;
 }
 
@@ -1368,23 +1371,23 @@ struct TrackAnalysisE30 {
         tolerance = 0.0f;
     }
 };
-void __cdecl FUN_00e4e610(const unsigned short*, const unsigned short*, int, int, TrackAnalysisE30*);
+void __cdecl calcDynamicStats(const unsigned short*, const unsigned short*, int, int, TrackAnalysisE30*);
 
 
-struct WaveletSamplerE30 : FUN_00e2f7c0_Class {
+struct WaveletSamplerE30 : hkaAnimation_View {
     void hkaWaveletCompressedAnimation_samplePartialTracks(float time, unsigned int transformCount, hkQsTransform* transformTracksOut,
                       unsigned int floatCount, float* floatTracksOut, CacheCtrlE30* cache);
 };
 
 // @fnv 0x00e30980
-// src: HAVOK_LIB 0x00e30980
+// src: XBOX_RETAIL_PDB 0x00e30980
 // pdb: hkaWaveletCompressedAnimation::samplePartialTracks | hkaWaveletCompressedAnimation.obj | retail, string-set bridge, high
 // pdb params: time, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut, cache
 // pdb locals: delta, poseIdx, numDfull, assertBuf, ostr, stats, combiner
 void WaveletSamplerE30::hkaWaveletCompressedAnimation_samplePartialTracks(float time, unsigned int transformCount, hkQsTransform* transformTracksOut,
                                      unsigned int floatCount, float* floatTracksOut, CacheCtrlE30* cache)
 {
-    MonBeginE30(DAT_010eb3a8, DAT_010eb338);
+    MonBeginE30(str_LtSampleWave, str_StStaticW);
     union { TrackAnalysisE30 analysis; RecomposeParameters params; } u;
     unsigned int quantizedDOFs = m_qFormat.m_uiDynamicDofCount;
     const unsigned short* masks = (const unsigned short*)(m_dataBuffer.m_data + m_staticMaskIdx);
@@ -1394,14 +1397,14 @@ void WaveletSamplerE30::hkaWaveletCompressedAnimation_samplePartialTracks(float 
         TrackAnalysisE30& analysis = u.analysis;
         analysis.clear();
         if (floatCount == 0) {
-            FUN_00e4e610(masks, masks + numTT, transformCount, 0, &analysis);
+            calcDynamicStats(masks, masks + numTT, transformCount, 0, &analysis);
             dynamicDOFs = analysis.rotationDOFs + analysis.scaleDOFs + analysis.translationDOFs;
         } else {
-            FUN_00e4e610(masks, masks + numTT, numTT, floatCount, &analysis);
+            calcDynamicStats(masks, masks + numTT, numTT, floatCount, &analysis);
             dynamicDOFs = analysis.scaleDOFs + analysis.floatDOFs + analysis.rotationDOFs + analysis.translationDOFs;
         }
     }
-    MonSplitE30(DAT_010eb398);
+    MonSplitE30(str_StDecompressW);
     unsigned int frame;
     float frac;
     hkaAnimation_getFrameAndDelta(time, &frame, &frac);
@@ -1415,10 +1418,10 @@ void WaveletSamplerE30::hkaWaveletCompressedAnimation_samplePartialTracks(float 
     reinterpret_cast<char*&>(a->m_stack.m_next.m_storage) = (char*)interpolated + ((dynamicDOFs * 4 + 127) & ~127);
     float* decompressed = block;
     if (!cache || !(decompressed = retrieveFromCache(&cache, (e2f910_Cls*)this, frame, quantizedDOFs))) {
-        decompressBlockToCache((S00e306d0_Obj*)this, frame, (unsigned int)block, dynamicDOFs);
+        decompressBlockToCache((decompressBlockToCache_Class*)this, frame, (unsigned int)block, dynamicDOFs);
         decompressed = block;
     }
-    MonSplitE30(DAT_010eb38c);
+    MonSplitE30(str_StInterpW);
     unsigned int offset = frame % m_blockSize;
     if (offset + 1 != m_blockSize) {
         float delta = frac;
@@ -1435,15 +1438,15 @@ void WaveletSamplerE30::hkaWaveletCompressedAnimation_samplePartialTracks(float 
         }
         if (decompressed != block)
             releaseToCache((e2f910_Cls*)this, frame, (e2f910_Stream*)&cache, quantizedDOFs);
-        MonSplitE30(DAT_010eb398);
+        MonSplitE30(str_StDecompressW);
         ++frame;
         offset = 0;
         decompressed = block;
         if (!cache || !(decompressed = retrieveFromCache(&cache, (e2f910_Cls*)this, frame, quantizedDOFs))) {
-            decompressBlockToCache((S00e306d0_Obj*)this, frame, (unsigned int)block, dynamicDOFs);
+            decompressBlockToCache((decompressBlockToCache_Class*)this, frame, (unsigned int)block, dynamicDOFs);
             decompressed = block;
         }
-        MonSplitE30(DAT_010eb38c);
+        MonSplitE30(str_StInterpW);
         float delta = frac;
         for (unsigned int i = 0; i < dynamicDOFs; ++i) {
             interpolated[i] += decompressed[offset] * delta;
@@ -1452,7 +1455,7 @@ void WaveletSamplerE30::hkaWaveletCompressedAnimation_samplePartialTracks(float 
         if (decompressed != block)
             releaseToCache((e2f910_Cls*)this, frame, (e2f910_Stream*)&cache, quantizedDOFs);
     }
-    MonSplitE30(DAT_010eb37c);
+    MonSplitE30(str_StRecomposeW);
     {
     RecomposeParameters& params = u.params;
     params.numTransformTracks = transformCount;
@@ -1465,7 +1468,7 @@ void WaveletSamplerE30::hkaWaveletCompressedAnimation_samplePartialTracks(float 
     params.floatMasks = masks + m_iNumTransformTracks;
     hkaTrackAnalysis_recompose(&params, transformTracksOut, floatTracksOut);
     }
-    MonSplitE30(DAT_01076f38);
+    MonSplitE30(str_Lt);
     reinterpret_cast<char*&>(hkMemoryRouter_getInstance()->m_stack.m_next.m_storage) = (char*)interpolated;
     reinterpret_cast<char*&>(hkMemoryRouter_getInstance()->m_stack.m_next.m_storage) = (char*)block;
 }

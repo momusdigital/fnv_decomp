@@ -14,29 +14,29 @@ class BSShaderAccumulatorAlloc : public NiMemObject
     BSShaderAccumulatorAlloc(BSShaderManager::BATCHRENDERER_CREATION_MODE, unsigned int, unsigned int);
     char storage[0x280];
 };
-class GlobalObject_0048f200
+class ConstructStringPointerList_GlobalObject
 {
   public:
-    GlobalObject_0048f200();
-    ~GlobalObject_0048f200();
+    ConstructStringPointerList_GlobalObject();
+    ~ConstructStringPointerList_GlobalObject();
     float xyz[3];
 };
-class GlobalObject_0048f200_d0049fe00 : public GlobalObject_0048f200
+class ConstructStringPointerList_GlobalObject_d0049fe00 : public ConstructStringPointerList_GlobalObject
 {
   public:
-    GlobalObject_0048f200_d0049fe00()
+    ConstructStringPointerList_GlobalObject_d0049fe00()
     {}
-    ~GlobalObject_0048f200_d0049fe00();
+    ~ConstructStringPointerList_GlobalObject_d0049fe00();
 };
-// FUN_0049fcd0_Object: unit-local; what 0x0049fcd0 constructs is not Precipitation (RTTI vftable 0x0104ed98, 0x18 bytes): no vftable store, NiPointers at +0/+0x20/+0x24 and two 12-byte values at +8/+0x14
-class FUN_0049fcd0_Object
+// ConstructRenderCameraSetup_Class: unit-local; what 0x0049fcd0 constructs is not Precipitation (RTTI vftable 0x0104ed98, 0x18 bytes): no vftable store, NiPointers at +0/+0x20/+0x24 and two 12-byte values at +8/+0x14
+class ConstructRenderCameraSetup_Class
 {
   public:
-    FUN_0049fcd0_Object();
+    ConstructRenderCameraSetup_Class();
     NiPointer<NiAVObject> node;
     int unused;
-    GlobalObject_0048f200_d0049fe00 a;
-    GlobalObject_0048f200 b;
+    ConstructStringPointerList_GlobalObject_d0049fe00 a;
+    ConstructStringPointerList_GlobalObject b;
     NiPointer<NiAVObject> accumulator, object;
 };
 #endif

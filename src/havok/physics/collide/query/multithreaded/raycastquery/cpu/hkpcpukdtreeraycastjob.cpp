@@ -4,14 +4,14 @@
 #include "../../../../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../../../../include/hkMemoryRouter.h"
 
-struct FUN_00e4dd90_shell
+struct hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions_Class
 {
     void __thiscall hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions(float* output);
 };
 // If the object at offset 0x0c is set, writes four floats from its nested structure at offsets 0x10, 0x70, 0xd0 and 0x130 into output.
 // @fnv 0x00e4dd90
 // src: HAVOK_LIB 0x00e4dd90
-void __thiscall FUN_00e4dd90_shell::hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions(float* output)
+void __thiscall hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions_Class::hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions(float* output)
 {
     if (*(int*)((unsigned char*)this + 0x0c) != 0)
     {
@@ -22,7 +22,7 @@ void __thiscall FUN_00e4dd90_shell::hkKdTreeCpuBroadphaseBundleCastCollector_get
     }
 }
 
-struct FUN_00e4dde0
+struct hkKdTreeCpuBroadphaseBundleCastCollector
 {
     virtual void Vfn0();
     int unk04;
@@ -60,11 +60,12 @@ struct FUN_00e4dde0
     int unk84;
     int unk88;
     int unk8C;
-    FUN_00e4dde0();
+    hkKdTreeCpuBroadphaseBundleCastCollector();
 };
 // Constructor that zeroes unk0C, unk70, unk74, unk80, unk84, unk88 and unk8C.
 // @fnv 0x00e4dde0
-FUN_00e4dde0::FUN_00e4dde0()
+// src: GUESS 0x00e4dde0 (confidence: medium)
+hkKdTreeCpuBroadphaseBundleCastCollector::hkKdTreeCpuBroadphaseBundleCastCollector()
 {
     unk0C = 0;
     unk70 = 0;
@@ -77,7 +78,7 @@ FUN_00e4dde0::FUN_00e4dde0()
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00e4e3c0
+struct hkKdTreeBundleCastCollector
 {
     int m_i04;
     int m_i08;
@@ -115,11 +116,12 @@ struct FUN_00e4e3c0
     int m_i88;
     int m_i8c;
 
-    FUN_00e4e3c0();
+    hkKdTreeBundleCastCollector();
 
 // @fnv 0x00e4e3c0
+// src: EXE 0x00e4e3c0
 // pdb: hkKdTreeCpuBroadphaseBundleCastCollector::`scalar deleting destructor' | hkpCpuKdTreeRayCastJob.obj | retail, vtable slot, high
-    virtual ~FUN_00e4e3c0()
+    virtual ~hkKdTreeBundleCastCollector()
     {}
 
     static void operator delete(void* apMemory)
@@ -128,11 +130,11 @@ struct FUN_00e4e3c0
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
         // Free occupies vtable slot 2 in this allocator interface.
         typedef void (__thiscall* FreeFunction)(hkMemoryAllocator*, void*, unsigned int);
-        (*reinterpret_cast<FreeFunction**>(pAllocator))[2](pAllocator, apMemory, sizeof(FUN_00e4e3c0));
+        (*reinterpret_cast<FreeFunction**>(pAllocator))[2](pAllocator, apMemory, sizeof(hkKdTreeBundleCastCollector));
     }
 };
 
-FUN_00e4e3c0::FUN_00e4e3c0()
+hkKdTreeBundleCastCollector::hkKdTreeBundleCastCollector()
 {
     m_i04 = 0;
 }

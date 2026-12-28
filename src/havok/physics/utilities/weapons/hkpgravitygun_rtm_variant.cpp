@@ -4,7 +4,7 @@
 
 // src/havok/physics/utilities/weapons/hkpgravitygun.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/weapons/hkpgravitygun.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-// Exe 0x00e46080 FUN_00e46080: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e46080 gravityGunPull: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -31,9 +31,9 @@ extern "C"
 
 class hkpWorld;
 
-// The shared hkpGravityGun lacks FUN_00e46000 and FUN_00e46080; retain this class until those methods are approved.
+// The shared hkpGravityGun lacks takeObject and gravityGunPull; retain this class until those methods are approved.
 
-extern double DAT_01012070;
+extern double g_maxLen_01012070;
 
 __forceinline void hkVector4::mul4(const float& factor)
 {
@@ -45,7 +45,7 @@ __forceinline void hkVector4::mul4(const float& factor)
 }
 
 // @fnv 0x00e46080
-// src: XBOX_PDB 0x00e46080
+// src: XBOX_RETAIL_PDB 0x00e46080
 // pdb: hkpGravityGun::gravityGunPull | hkpGravityGun.obj | retail, upstream name already matches, high
 // pdb params: viewTransform, characterBody, world
 // pdb locals: impulse
@@ -65,7 +65,7 @@ void hkpGravityGun::gravityGunPull(hkTransform* viewTransform, hkpRigidBody* cha
         float mass;
         _mm_store_ss(&mass, massVector);
 
-        if (!(gun->m_maxMassOfObjectPicked * mass < DAT_01012070))
+        if (!(gun->m_maxMassOfObjectPicked * mass < g_maxLen_01012070))
         {
             if (gun->m_grabbedBodies.m_iElementCount < gun->m_maxNumObjectsPicked)
             {
@@ -77,7 +77,7 @@ void hkpGravityGun::gravityGunPull(hkTransform* viewTransform, hkpRigidBody* cha
         hkVector4 impulse;
         _mm_store_ps((float*)&impulse, _mm_load_ps((const float*)direction));
         impulse.mul4(-gun->m_impulseAppliedWhenObjectNotPicked);
-        target->activate_00c9c1d0();
+        target->Update_00c9c1d0();
         target->m_motion.SetCollisionShape(impulse);
     }
 }

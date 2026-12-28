@@ -2,8 +2,8 @@
 // with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
 
 
-// This RTM unit owns only FUN_00d892f0; unused parent-unit scaffolding was removed.
-// Exe 0x00d892f0 FUN_00d892f0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// This RTM unit owns only UpdateDampedVectorHistory; unused parent-unit scaffolding was removed.
+// Exe 0x00d892f0 UpdateDampedVectorHistory: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -55,7 +55,7 @@ struct D892State
 // src: GUESS 0x00d892f0 (confidence: low)
 // pdb: hkSolver::applyAngularImpulse0 | hkpSolver.obj | debug, object-file run extension, low
 // pdb params: imp, jac, mA, mB, sr
-static __declspec(noinline) void hkVector4_UpdateState_00d892f0(const D892Params* params, bool update, D892State* state,
+static __declspec(noinline) void UpdateDampedVectorHistory(const D892Params* params, bool update, D892State* state,
                                               const hkVector4* vel, const hkVector4* damping)
 {
     LocalM128 dt = _mm_load_ss(&state->m_dt);
@@ -89,5 +89,5 @@ static __declspec(noinline) void hkVector4_UpdateState_00d892f0(const D892Params
 
 void D892_Entry(const D892Params* params, bool update, D892State* state, const hkVector4* vel, const hkVector4* damping)
 {
-    hkVector4_UpdateState_00d892f0(params, update, state, vel, damping);
+    UpdateDampedVectorHistory(params, update, state, vel, damping);
 }

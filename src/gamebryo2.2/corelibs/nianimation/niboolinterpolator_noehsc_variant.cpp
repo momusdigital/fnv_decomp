@@ -51,6 +51,7 @@ inline NiPointer<NiBoolData>& NiPointer<NiBoolData>::operator=(const NiPointer& 
 void __fastcall CloneBoolDataForTimeRange(NiBoolData*, void*, float, float, NiPointer<NiBoolData>&);
 
 // @fnv 0x00a53300
+// src: XBOX_RETAIL_PDB 0x00a53300
 // pdb: NiBoolInterpolator::GetSequenceInterpolator | NiBoolInterpolator.obj | retail, object-file gap fill, high
 // pdb params: fStartTime, fEndTime
 // pdb locals: pkSeqInterp, spNewBoolData

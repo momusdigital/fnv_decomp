@@ -17,6 +17,7 @@ NiFixedString NiTextureEffect::ms_kTextureEffectNames[4];
 
 // Initializes the four NiFixedString entries with the strings ProjectedLight, ProjectedShadow, EnvironmentMap and FogMap, releasing the previous handles.
 // @fnv 0x00a927e0
+// src: XBOX_RETAIL_PDB 0x00a927e0
 // pdb: NiTextureEffect::_SDMInit | NiTextureEffect.obj | retail, string-set bridge, high
 void NiTextureEffect::InitializePoint3()
 {
@@ -62,11 +63,11 @@ int* __cdecl NiTextureEffect_GetRTTI()
     return &NiTextureEffect_ms_RTTI;
 }
 
-extern long DAT_011f5ea0;
-extern long DAT_011f5ea4;
-extern long DAT_011f5ea8;
+extern long g_kTextureEffectName_0;
+extern long g_kTextureEffectName_1;
+extern long g_kTextureEffectName_2;
 
-struct FUN_00a928b0_shell : NiTextureEffect
+struct NiTextureEffect_View : NiTextureEffect
 {
     void NiTextureEffect__SDMShutdown();
 };
@@ -74,7 +75,7 @@ struct FUN_00a928b0_shell : NiTextureEffect
 // @fnv 0x00a928b0
 // src: XBOX_DEBUG_PDB 0x00a928b0
 // pdb: NiTextureEffect::_SDMShutdown | NiTextureEffect.obj | debug, call graph, high
-void FUN_00a928b0_shell::NiTextureEffect__SDMShutdown()
+void NiTextureEffect_View::NiTextureEffect__SDMShutdown()
 {
     NiFixedString* arr = ms_kTextureEffectNames;
     char* pOldHandle = arr[0].m_kHandle;
@@ -84,44 +85,44 @@ void FUN_00a928b0_shell::NiTextureEffect__SDMShutdown()
         if (pOldHandle != EmptyFS.m_kHandle)
             InterlockedDecrement((long*)(pOldHandle - 8));
     }
-    pOldHandle = (char*)DAT_011f5ea0;
+    pOldHandle = (char*)g_kTextureEffectName_0;
     if (pOldHandle != 0)
     {
-        DAT_011f5ea0 = (long)NiGlobalStringTable::AddString(0);
+        g_kTextureEffectName_0 = (long)NiGlobalStringTable::AddString(0);
         if (pOldHandle != EmptyFS.m_kHandle)
             InterlockedDecrement((long*)(pOldHandle - 8));
     }
-    pOldHandle = (char*)DAT_011f5ea4;
+    pOldHandle = (char*)g_kTextureEffectName_1;
     if (pOldHandle != 0)
     {
-        DAT_011f5ea4 = (long)NiGlobalStringTable::AddString(0);
+        g_kTextureEffectName_1 = (long)NiGlobalStringTable::AddString(0);
         if (pOldHandle != EmptyFS.m_kHandle)
             InterlockedDecrement((long*)(pOldHandle - 8));
     }
-    pOldHandle = (char*)DAT_011f5ea8;
+    pOldHandle = (char*)g_kTextureEffectName_2;
     if (pOldHandle != 0)
     {
-        DAT_011f5ea8 = (long)NiGlobalStringTable::AddString(0);
+        g_kTextureEffectName_2 = (long)NiGlobalStringTable::AddString(0);
         if (pOldHandle != EmptyFS.m_kHandle)
             InterlockedDecrement((long*)(pOldHandle - 8));
     }
 }
 
-struct FUN_00a6ff10_holder
+struct NiDynamicEffect_holder
 {
     bool NiDynamicEffect_RegisterStreamables(NiStream&);
 };
-struct FUN_00a92a30_shell : NiTextureEffect
+struct RegisterStreamables_Class : NiTextureEffect
 {
     bool NiTextureEffect_RegisterStreamables(NiStream&);
 };
 // @fnv 0x00a92a30
-// src: XBOX_PDB 0x00a92a30
+// src: XBOX_RETAIL_PDB 0x00a92a30
 // pdb: NiTextureEffect::RegisterStreamables | NiTextureEffect.obj | retail, upstream name already matches, high
 // pdb params: kStream
-bool FUN_00a92a30_shell::NiTextureEffect_RegisterStreamables(NiStream& kStream)
+bool RegisterStreamables_Class::NiTextureEffect_RegisterStreamables(NiStream& kStream)
 {
-    if (!((FUN_00a6ff10_holder*)this)->NiDynamicEffect_RegisterStreamables(kStream))
+    if (!((NiDynamicEffect_holder*)this)->NiDynamicEffect_RegisterStreamables(kStream))
         return false;
     NiObject* pkObj = *(NiObject**)((char*)this + 0x124);
     if (pkObj)
@@ -129,20 +130,20 @@ bool FUN_00a92a30_shell::NiTextureEffect_RegisterStreamables(NiStream& kStream)
     return true;
 }
 
-namespace fnv_00a929d0 {
+namespace fnv_LinkObject {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-struct FUN_00a929d0_Holder : NiDynamicEffect
+struct NiTextureEffect_Holder : NiDynamicEffect
 {
     char _pad[0x60];
     NiObject* m_pObject;
     void NiTextureEffect_LinkObject(NiStream&);
 };
-}  // namespace fnv_00a929d0
+}  // namespace fnv_LinkObject
 
-extern int DAT_0109fd0c;
-extern float DAT_011a9448[32];
-extern float DAT_011a946c;
+extern int NiTextureEffect_vtable;
+extern float IDENTITY_011a9448_2[32];
+extern float g_kOBUnitX_011a946c;
 
 // Invoke the shared base constructor in the storage being initialized here.
 inline void* operator new(size_t, NiDynamicEffect* object)
@@ -152,23 +153,24 @@ inline void* operator new(size_t, NiDynamicEffect* object)
 
 // Constructs the dynamic-effect base, sets the vtable pointer, copies the projection matrices, and initializes the texture settings and planes.
 // @fnv 0x00a92710
+// src: XBOX_RETAIL_PDB 0x00a92710
 // pdb: NiTextureEffect::NiTextureEffect | NiTextureEffect.obj | retail, call graph, medium
 void* NiTextureEffect::InitializeEffect()
 {
     __assume(this != 0);
     ::new (static_cast<NiDynamicEffect*>(this)) NiDynamicEffect;
-    *reinterpret_cast<int*>(this) = (int)&DAT_0109fd0c;
-    m_mat1 = *(NiMatrix3*)&DAT_011a9448[0];
+    *reinterpret_cast<int*>(this) = (int)&NiTextureEffect_vtable;
+    m_mat1 = *(NiMatrix3*)&IDENTITY_011a9448_2[0];
     m_e8 = 0.0f;
     m_ec = 0.0f;
     m_f0 = 0.0f;
-    m_mat2 = *(NiMatrix3*)&DAT_011a9448[0];
+    m_mat2 = *(NiMatrix3*)&IDENTITY_011a9448_2[0];
     m_118 = 0.0f;
     m_11c = 0.0f;
     m_120 = 0.0f;
     m_124 = 0;
-    m_sub1.Initialize(&DAT_011a946c, 0.0f);
-    m_sub2.Initialize(&DAT_011a946c, 0.0f);
+    m_sub1.Initialize(&g_kOBUnitX_011a946c, 0.0f);
+    m_sub2.Initialize(&g_kOBUnitX_011a946c, 0.0f);
     m_128 = 0;
     m_130 = 0;
     m_134 = 0;
@@ -178,7 +180,7 @@ void* NiTextureEffect::InitializeEffect()
     return this;
 }
 
-int __cdecl FUN_00aa1360(const char*, const char*);
+int __cdecl NiStricmp_00aa1360(const char*, const char*);
 
 struct TexTypeAccess : NiTextureEffect
 {
@@ -193,7 +195,7 @@ bool FixedSame(const char* pcTable, const char* pcKey)
     if (pcTable == pcKey)
         return true;
     if (pcKey != 0 && pcTable != 0)
-        return FUN_00aa1360(pcTable, pcKey) == 0;
+        return NiStricmp_00aa1360(pcTable, pcKey) == 0;
     return false;
 }
 
@@ -214,11 +216,11 @@ bool FindTexTypeIndex(const NiFixedString& kType, unsigned int& uiType)
     return false;
 }
 
-namespace fnv_00a92bd0 {
+namespace fnv_ScalarDeletingDestructor {
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" void* DAT_0109fd0c __asm__("_DAT_0109fd0c");
+extern "C++" void* NiTextureEffect_vtable __asm__("_DAT_0109fd0c");
 #else
-extern "C" void* DAT_0109fd0c;
+extern "C" void* NiTextureEffect_vtable;
 #endif
 
 struct RegistrationManager
@@ -231,7 +233,7 @@ struct RegistrationManager
         callback(this, object);
     }
 };
-extern RegistrationManager* DAT_011f4748;
+extern RegistrationManager* ms_pRenderer_011f4748;
 
 inline void ReleaseTextureResource(NiObject* object)
 {
@@ -239,36 +241,37 @@ inline void ReleaseTextureResource(NiObject* object)
         object->DeleteThis();
 }
 
-void __cdecl FUN_00aa1460(void* object, unsigned int size);
+void __cdecl _delete_00aa1460(void* object, unsigned int size);
 
 struct TextureEffectMatch
 {
     void** m_ppVirtualMethodTable;
-    TextureEffectMatch* FUN_00a92bd0(unsigned int flags);
+    TextureEffectMatch* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00a92bd0
+// src: EXE 0x00a92bd0
 // pdb: NiTextureEffect::`scalar deleting destructor' | NiTextureEffect.obj | retail, object-file run extension, low
-TextureEffectMatch* TextureEffectMatch::FUN_00a92bd0(unsigned int flags)
+TextureEffectMatch* TextureEffectMatch::ScalarDeletingDestructor(unsigned int flags)
 {
-    m_ppVirtualMethodTable = reinterpret_cast<void**>(&DAT_0109fd0c);
-    if (DAT_011f4748)
-        DAT_011f4748->Deregister(this);
+    m_ppVirtualMethodTable = reinterpret_cast<void**>(&NiTextureEffect_vtable);
+    if (ms_pRenderer_011f4748)
+        ms_pRenderer_011f4748->Deregister(this);
     NiObject* resource = *reinterpret_cast<NiObject**>(reinterpret_cast<char*>(this) + 0x124);
     if (resource)
         ReleaseTextureResource(resource);
     reinterpret_cast<NiDynamicEffect*>(this)->NiDynamicEffect::~NiDynamicEffect();
     if (flags & 1)
-        FUN_00aa1460(this, 0x15c);
+        _delete_00aa1460(this, 0x15c);
     return this;
 }
-}  // namespace fnv_00a92bd0
+}  // namespace fnv_ScalarDeletingDestructor
 
-struct CallTarget_00a68c60
+struct NiAVObject_CallTarget
 {
-    int FUN_00a68c60(int);
+    int UpdateWorldData(int);
 };
-struct CallTarget_00a92c40
+struct NiTextureEffect_CallTarget
 {
     int NiTextureEffect_UpdateProjection();
 };
@@ -277,13 +280,13 @@ struct SearchObject
     int NiTextureEffect_UpdateWorldData(unsigned int UpdateData);
 };
 // @fnv 0x00a92ef0
-// src: XBOX_PDB 0x00a92ef0
+// src: XBOX_RETAIL_PDB 0x00a92ef0
 // pdb: NiTextureEffect::UpdateWorldData | NiTextureEffect.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
 int SearchObject::NiTextureEffect_UpdateWorldData(unsigned int UpdateData)
 {
-    unsigned int callResult0 = (unsigned int)((CallTarget_00a68c60*)this)->FUN_00a68c60((int)UpdateData);
-    unsigned int callResult1 = (unsigned int)((CallTarget_00a92c40*)this)->NiTextureEffect_UpdateProjection();
+    unsigned int callResult0 = (unsigned int)((NiAVObject_CallTarget*)this)->UpdateWorldData((int)UpdateData);
+    unsigned int callResult1 = (unsigned int)((NiTextureEffect_CallTarget*)this)->NiTextureEffect_UpdateProjection();
     return (int)callResult1;
 }
 
@@ -302,11 +305,11 @@ class SubCmpC
   public:
     bool Equal(void* other);
 };
-class FUN_00a93040_cls
+class NiDynamicEffect_View
 {
   public:
-    bool FUN_00a68d80(FUN_00a93040_cls* pkObject);
-    bool NiTextureEffect_IsEqual(FUN_00a93040_cls* pObject);
+    bool IsEqual(NiDynamicEffect_View* pkObject);
+    bool NiTextureEffect_IsEqual(NiDynamicEffect_View* pObject);
     unsigned int unk_000;
     unsigned int unk_004;
     unsigned int unk_008;
@@ -390,15 +393,15 @@ class FUN_00a93040_cls
     unsigned short unk_13a;
     unsigned int unk_13c;
 };
-// Returns true when FUN_00a68d80 succeeds, the unk_0c4 subobjects match, the unk_0e8 and unk_13c subobjects differ, and m_128 through m_138 are equal.
+// Returns true when IsEqual succeeds, the unk_0c4 subobjects match, the unk_0e8 and unk_13c subobjects differ, and m_128 through m_138 are equal.
 // @fnv 0x00a93040
-// src: XBOX_PDB 0x00a93040
+// src: XBOX_RETAIL_PDB 0x00a93040
 // pdb: NiTextureEffect::IsEqual | NiTextureEffect.obj | retail, upstream name already matches, high
 // pdb params: pObject
 // pdb locals: pEffect
-bool FUN_00a93040_cls::NiTextureEffect_IsEqual(FUN_00a93040_cls* pObject)
+bool NiDynamicEffect_View::NiTextureEffect_IsEqual(NiDynamicEffect_View* pObject)
 {
-    if (FUN_00a68d80(pObject) != 0 && reinterpret_cast<SubCmpA*>(&pObject->unk_0c4)->Equal(&unk_0c4) != 0 &&
+    if (IsEqual(pObject) != 0 && reinterpret_cast<SubCmpA*>(&pObject->unk_0c4)->Equal(&unk_0c4) != 0 &&
         reinterpret_cast<SubCmpB*>(&pObject->unk_0e8)->Equal(&unk_0e8) == 0 && pObject->m_128 == m_128 &&
         pObject->m_12c == m_12c && pObject->m_130 == m_130 && pObject->m_134 == m_134 && pObject->m_138 == m_138 &&
         reinterpret_cast<SubCmpC*>(&pObject->unk_13c)->Equal(&unk_13c) == 0)
@@ -434,13 +437,13 @@ inline WriteStream* NiStream::GetWriter()
     return *reinterpret_cast<WriteStream**>(reinterpret_cast<char*>(this) + 0x250);
 }
 
-namespace fnv_00a929d0 {
+namespace fnv_LinkObject {
 // Links the stream's object to m_pObject, releasing the previous object and incrementing the new one's reference count.
 // @fnv 0x00a929d0
-// src: XBOX_PDB 0x00a929d0
+// src: XBOX_RETAIL_PDB 0x00a929d0
 // pdb: NiTextureEffect::LinkObject | NiTextureEffect.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void FUN_00a929d0_Holder::NiTextureEffect_LinkObject(NiStream& kStream)
+void NiTextureEffect_Holder::NiTextureEffect_LinkObject(NiStream& kStream)
 {
     NiDynamicEffect::LinkObject(kStream);
     NiObject* pkObj = kStream.GetLoadedObject();
@@ -454,7 +457,7 @@ void FUN_00a929d0_Holder::NiTextureEffect_LinkObject(NiStream& kStream)
             InterlockedIncrement(reinterpret_cast<volatile long*>(&pkObj->m_uiRefCount));
     }
 }
-}  // namespace fnv_00a929d0
+}  // namespace fnv_LinkObject
 
 // NiPlane lacks SaveBinary; this adds only the missing method, with no local layout.
 struct PlaneSaver : NiPlane
@@ -481,7 +484,7 @@ struct TexEffectSaver : NiDynamicEffect
 
 // Saves the dynamic effect base, model projection matrix and translation, texture settings, source texture link, clipping flag and model plane to the stream.
 // @fnv 0x00a932f0
-// src: XBOX_PDB 0x00a932f0
+// src: XBOX_RETAIL_PDB 0x00a932f0
 // pdb: NiTextureEffect::SaveBinary | NiTextureEffect.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bPlaneEnable
@@ -502,7 +505,7 @@ void TexEffectSaver::NiTextureEffect_SaveBinary(NiStream& kStream)
 
 #include "../../../../include/NiMemObject.h"
 // @fnv 0x00a929b0
-// src: EXE 0x00a929b0
+// src: XBOX_RETAIL_PDB 0x00a929b0
 // pdb: NiTextureEffect::CreateObject | NiTextureEffect.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiTextureEffect_CreateObject()
@@ -592,16 +595,16 @@ struct TextureEffectCandidate
     bool field_138;
     unsigned field_13c, field_140, field_144, field_148;
     NiPlane vector_14c;
-    void FUN_00a68d40(TextureEffectCandidate*, void*);
+    void CopyMemberData(TextureEffectCandidate*, void*);
     void CopyTo(TextureEffectCandidate*, void*);
 };
-// Copies this candidate into dest via FUN_00a68d40, then copies the texture reference (with refcount add/release), matrix, vectors and trailing fields.
+// Copies this candidate into dest via CopyMemberData, then copies the texture reference (with refcount add/release), matrix, vectors and trailing fields.
 // @fnv 0x00a92f10
 // pdb: NiTextureEffect::CopyMembers | NiTextureEffect.obj | retail, object-file run extension, low
 // pdb params: pDest, kCloning
 void TextureEffectCandidate::CopyTo(TextureEffectCandidate* dest, void* context)
 {
-    FUN_00a68d40(dest, context);
+    CopyMemberData(dest, context);
     TextureRef* oldTexture = dest->texture_124;
     if (oldTexture != texture_124)
     {
@@ -635,7 +638,7 @@ inline void StrArr::AppendInline(char* value)
 // The shared class does not yet declare the dynamic-effect viewer method.
 struct DynamicEffectViewer : NiDynamicEffect
 {
-    void FUN_00a69140(StrArr& strings);
+    void NiDynamicEffect_GetViewerStrings(StrArr& strings);
 };
 
 struct PlaneViewer : PlaneSaver
@@ -664,14 +667,15 @@ struct TextureEffectViewer : DynamicEffectViewer
     void AppendToStrings(StrArr& pStrings);
 };
 // @fnv 0x00a93400
+// src: XBOX_RETAIL_PDB 0x00a93400
 // pdb: NiTextureEffect::GetViewerStrings | NiTextureEffect.obj | retail, string-set bridge, high
 // pdb params: pStrings
 void TextureEffectViewer::AppendToStrings(StrArr& pStrings)
 {
-    FUN_00a69140(pStrings);
+    NiDynamicEffect_GetViewerStrings(pStrings);
     pStrings.AppendInline(NiViewerStrings_NiGetViewerString_Title(reinterpret_cast<const char*>(NiTextureEffect_ms_RTTI)));
     pStrings.AppendInline(modelProjMat.GetViewerString("m_kModelProjMat"));
-    pStrings.AppendInline(modelProjTrans.GetViewerString_00a59af0("m_kModelProjTrans"));
+    pStrings.AppendInline(modelProjTrans.NiPoint3_GetViewerString("m_kModelProjTrans"));
     pStrings.AppendInline(NiTextureEffect_GetViewerString("m_eTextureMode", textureMode));
     pStrings.AppendInline(BuildFilterModeString("m_eFilter", filter));
     pStrings.AppendInline(BuildTextureAddressModeString("m_eClamp", clamp));
@@ -826,7 +830,7 @@ struct TexEffectLoader : NiDynamicEffect
     void NiTextureEffect_LoadBinary(NiStream& kStream);
 };
 // @fnv 0x00a93140
-// src: XBOX_PDB 0x00a93140
+// src: XBOX_RETAIL_PDB 0x00a93140
 // pdb: NiTextureEffect::LoadBinary | NiTextureEffect.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bPlaneEnable, sLandK, abManual
@@ -874,7 +878,7 @@ extern "C" void* __cdecl _NiMalloc(unsigned int);
 int __cdecl NiSprintf(char*, unsigned int, const char*, ...);
 
 // @fnv 0x00a92a60
-// src: XBOX_PDB 0x00a92a60
+// src: XBOX_RETAIL_PDB 0x00a92a60
 // pdb: NiTextureEffect::GetViewerString | NiTextureEffect.obj | retail, string-set bridge, high
 // pdb params: pPrefix, eMode
 // pdb locals: pString, uiLen
@@ -900,7 +904,7 @@ char* __cdecl NiTextureEffect_GetViewerString(const char* pPrefix, unsigned int 
     return pString;
 }
 
-namespace fnv_00a92b00 {
+namespace fnv_GetViewerString {
 extern "C"
 {
     void* __cdecl NiMalloc(unsigned int);
@@ -908,6 +912,7 @@ extern "C"
 }
 // Allocates a buffer and formats pPrefix with a projection mode name selected by eMode into it.
 // @fnv 0x00a92b00
+// src: XBOX_RETAIL_PDB 0x00a92b00
 // pdb: NiTextureEffect::GetViewerString | NiTextureEffect.obj | retail, string-set bridge, high
 // pdb params: pPrefix, eMode
 // pdb locals: pString, uiLen
@@ -937,4 +942,4 @@ char* __cdecl BuildProjectionModeString(const char* pPrefix, int eMode)
         return pString;
     }
 }
-}  // namespace fnv_00a92b00
+}  // namespace fnv_GetViewerString

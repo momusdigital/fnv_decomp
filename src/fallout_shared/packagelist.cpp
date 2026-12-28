@@ -26,6 +26,7 @@ void PackageList::FreePackageList()
 
 // Copies the package list from src into this form's package list.
 // @fnv 0x0047f2d0
+// src: XBOX_DEBUG_PDB 0x0047f2d0
 // pdb: TESAIForm::CopyAIPackageList | TESAIForm.obj | debug, upstream name already matches, high
 // pdb params: apAIForm
 void TESAIForm::CopyAIPackageList(const TESAIForm* apAIForm)
@@ -73,7 +74,7 @@ TESPackage* PackageList::FindCurrentPackage(Actor* apActor)
                     bDayOfWeek = false;
                     bDayOfMonth = false;
                     bCalendarMonth = false;
-                    if (selection.schedule->FUN_0086a460() + selection.schedule->FUN_00726070() > 24)
+                    if (selection.schedule->GetGameHour_0086a460() + selection.schedule->BSstrcat_00726070() > 24)
                     {
                         bDayOfWeek = selection.package->IsScheduledForDay(true);
                         int yesterday = g_calendar.GetGameHour() - 1;
@@ -93,8 +94,8 @@ TESPackage* PackageList::FindCurrentPackage(Actor* apActor)
                          selection.schedule->Main_GameReset() == g_calendar.GetGameHour() || bDayOfMonth) &&
                         (selection.schedule->GetSecondByte() == -1 || selection.package->IsScheduledForDay(false) ||
                          bDayOfWeek) &&
-                        (selection.schedule->FUN_0086a460() == -1 ||
-                         IsHourInRange(selection.schedule->FUN_0086a460(), selection.schedule->FUN_00726070(),
+                        (selection.schedule->GetGameHour_0086a460() == -1 ||
+                         IsHourInRange(selection.schedule->GetGameHour_0086a460(), selection.schedule->BSstrcat_00726070(),
                                        g_calendar.GetGameTime())))
                     {
                         struct PackageTargetState
@@ -191,7 +192,7 @@ void PackageList::CollectEligiblePackages(Actor* actor, BSSimpleList<TESPackage*
                         (pSchedule->Main_GameReset() == 0 || pSchedule->Main_GameReset() <= scan.day) &&
                         (pSchedule->GetSecondByte() == -1 ||
                          pSchedule->GetSecondByte() <= g_calendar.GetGameDayOfWeek()) &&
-                        (pSchedule->FUN_0086a460() == -1 || pSchedule->FUN_0086a460() < scan.hour) &&
+                        (pSchedule->GetGameHour_0086a460() == -1 || pSchedule->GetGameHour_0086a460() < scan.hour) &&
                         pPackage != sortCtx.current && !pMissedList->IsInList(pPackage))
                     {
                         if (pPackage->GetProcedureType() == -1)
@@ -255,6 +256,7 @@ void PackageList::CollectEligiblePackages(Actor* actor, BSSimpleList<TESPackage*
 
 // Resolves each package form ID in the package list to a TESPackage, warning and removing entries that cannot be found.
 // @fnv 0x0067e560
+// src: XBOX_RETAIL_PDB 0x0067e560
 // pdb: PackageList::InitItem | PackageList.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: plist, plastlist, pownerFile, tempint, ppack, tempstring
@@ -333,6 +335,7 @@ bool IsHourInRange(int start, int duration, float hour)
 }
 
 // @fnv 0x0067e440
+// src: XBOX_RETAIL_PDB 0x0067e440
 // pdb: PackageList::Copy | PackageList.obj | retail, upstream name already matches, high
 // pdb params: apPackList
 // pdb locals: pList, pPack
@@ -358,6 +361,7 @@ void PackageList::Copy(const PackageList* apPackList)
 
 // Appends the given TESPackage to the list returned by GetListOfPackages().
 // @fnv 0x0067e420
+// src: XBOX_DEBUG_PDB 0x0067e420
 // pdb: PackageList::AddPackage | PackageList.obj | debug, upstream name already matches, high
 // pdb params: apPack
 void PackageList::AddPackage(TESPackage* apPack)

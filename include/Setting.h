@@ -33,18 +33,18 @@ public:
     unsigned int GetUInt();
     unsigned int GetFormatSize();
     bool GetBoolValue();
-    bool IsFlagSet_00403e60(unsigned int value);
+    bool EffectSetting_IsFlagSet(unsigned int value);
 
     unsigned int Setting_DataType();
     Setting& SetStringAndPromoteKeyOwnership(const char* value);
     Setting& AssignStringValue(const char* value);
-    void FUN_00404950();
-    void* FUN_004049a0(unsigned int flags);
+    void Setting_Class();
+    void* Setting_ScalarDeletingDestructor(unsigned int flags);
     void Setting_GetViewerStrings(NiTPrimitiveArray<char*>* apStringsA);
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
     int* Setting_Int();
-    const char* FUN_00403df0();
-    bool* FUN_00408d60();
-    const char* FUN_004c69f0();
-    void ProcessAndReturnValue_0045ce80(int value);
+    const char* String_00403df0();
+    bool* Bool_00408d60();
+    const char* GetString_004c69f0();
+    void SetValue_0045ce80(int value);
 };

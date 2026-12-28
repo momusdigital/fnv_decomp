@@ -11,13 +11,13 @@
 #include "../../../../../../include/Pair.h"
 #include "../../../../../../include/V4.h"
 
-struct CallTarget_00e5c370
+struct InsertAndDelete_CallTarget
 {
     int InsertAndDelete(int, int, int, int, int);
 };
 struct SearchObject
 {
-    int ProcessAndReturnValue_00e5c420(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+    int InsertRangeAt(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 struct DispatchTarget
@@ -26,9 +26,9 @@ struct DispatchTarget
 };
 struct OutObject
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
-struct FUN_00e5c460_cls
+struct hkpConstraintChainInstance_View
 {
     int unk00;
     int unk04;
@@ -56,7 +56,7 @@ __declspec(align(16)) struct XfOut_cls
     unsigned int m_08;
     unsigned int m_0c;
 };
-struct FUN_00c7f690_cls
+struct hkVector4_setTransformedInversePos_Class
 {
     void hkVector4_setTransformedInversePos(const __m128* m, const __m128* v);
 };
@@ -93,8 +93,8 @@ static char* XfSelectRec(char* rec)
     return 0;
 }
 void hkpConstraintChainUtil_addConstraintToBallSocketChain(XfScene_cls* instance, XfScene_cls* entityToAppend, const __m128* pivotWs);
-// FUN_00e5b8f0: __cdecl, 317 bytes
-// Two 16-byte keys are filled by FUN_00e5ad40; the sorted-list tail is compared against
+// addConstraintToChain: __cdecl, 317 bytes
+// Two 16-byte keys are filled by getConstraintPivots; the sorted-list tail is compared against
 // the owner's keys; the matching branch hands a 32-byte pair to a sub-object or holder.
 struct __declspec(align(16)) Tmp16
 {
@@ -124,7 +124,7 @@ struct KeyOwnerA
 };
 struct Sub18
 {
-    void ProcessAndReturnValue_00e5c440(hkMemoryAllocator* a, int b, Pair32* c);
+    void InsertOneAt(hkMemoryAllocator* a, int b, Pair32* c);
 };
 struct OwnerC
 {
@@ -166,11 +166,11 @@ inline void* operator new(unsigned int, void* p)
 }
 inline void operator delete(void*, void*)
 {}
-struct S_00e5c370_Elem
+struct InsertAndDelete_Elem
 {
     V4 a;
     V4 b;
-    S_00e5c370_Elem(const S_00e5c370_Elem& o)
+    InsertAndDelete_Elem(const InsertAndDelete_Elem& o)
     {
         reinterpret_cast<__m128&>(a) = reinterpret_cast<const __m128&>(o.a);
         reinterpret_cast<__m128&>(b) = reinterpret_cast<const __m128&>(o.b);
@@ -179,10 +179,10 @@ struct S_00e5c370_Elem
 void __cdecl hkArrayUtil__reserve(hkMemoryAllocator& mem, void* array, int numElem, int sizeElem);
 void __cdecl hkMemUtil_memMove(void* dst, const void* src, int nbytes);
 template <class T>
-static __forceinline void S_00e5c370_ArrayBase_GrowArrayCapacity(hkArrayBase<T>& self, hkMemoryAllocator& a, int n);
+static __forceinline void InsertAndDelete_ArrayBase_GrowArrayCapacity(hkArrayBase<T>& self, hkMemoryAllocator& a, int n);
 
 template <class T>
-static __forceinline void S_00e5c370_ArrayBase_GrowArrayCapacity(hkArrayBase<T>& self, hkMemoryAllocator& a, int n)
+static __forceinline void InsertAndDelete_ArrayBase_GrowArrayCapacity(hkArrayBase<T>& self, hkMemoryAllocator& a, int n)
 {
         const int cap = self.getCapacity();
         if (cap < n)
@@ -245,7 +245,7 @@ struct RefObject
     virtual void v04();
     virtual void v08();
     unsigned short sizeFlags, refs;
-    void FUN_00c905b0() const;
+    void hkReferencedObject_removeReference() const;
 };
 struct Node : RefObject
 {
@@ -308,26 +308,26 @@ inline void* allocateObject(unsigned int size)
     static_cast<RefObject*>(memory)->sizeFlags = (unsigned short)size;
     return memory;
 }
-struct FUN_00e3b8f0 : RefObject
+struct hkpPoweredChainData_View : RefObject
 {
     int unk08, unk0c, unk10, unk14;
     Record* records;
     int count;
     int capacity;
     int unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
-    FUN_00e3b8f0();
+    hkpPoweredChainData_View();
     static void* operator new(unsigned int size)
     {
         return allocateObject(size);
     }
     void addConstraintInfoInBodySpace(const V4*, const V4*, const V4*, Body*, Body*, Body*);
 };
-struct FUN_00dd0530 : Edge
+struct hkpConstraintChainInstance : Edge
 {
     int unk1c, unk20, unk24, unk28, unk2c, unk30, unk34;
     Array<Node*> nodes;
     void* action;
-    FUN_00dd0530(FUN_00e3b8f0*);
+    hkpConstraintChainInstance(hkpPoweredChainData_View*);
     static void* operator new(unsigned int size)
     {
         return allocateObject(size);
@@ -338,9 +338,9 @@ struct FUN_00dd0530 : Edge
 struct Stream
 {
     int unk00, unk04, unk08;
-    void FUN_00cb1600(void*, int);
-    void ProcessAndReturnValue_00cc01c0(const char*);
-    void FUN_00cc00e0();
+    void hkErrStream_View(void*, int);
+    void Append(const char*);
+    void hkOstream_View();
 };
 struct Reporter;
 struct ReporterVtable
@@ -354,7 +354,7 @@ struct Reporter
 {
     ReporterVtable* vtable;
 };
-extern Reporter* DAT_01268360;
+extern Reporter* s_instance_01268360;
 static const char unsupported[] = "Not supported types of constraints used to build a chain!";
 static const char* const filename = ".\\Constraint\\Chain\\hkpConstraintChainUtil.cpp";
 static const char unordered[] =
@@ -389,14 +389,14 @@ inline void __fastcall SetRelativeRotation(V4* result, void*, const V4* left, co
 }
 
 // @fnv 0x00e5b510
-// src: XBOX_PDB 0x00e5b510
+// src: XBOX_RETAIL_PDB 0x00e5b510
 // pdb: hkpConstraintChainUtil::buildPoweredChain | hkpConstraintChainUtil.obj | retail, upstream name already matches, high
 // pdb params: constraints, cloneMotors
 // pdb locals: pivotB, pivotA, assertBuf, ostr, motors, aTb
-FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& constraints, ByteFlag cloneMotors)
+hkpConstraintChainInstance* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& constraints, ByteFlag cloneMotors)
 {
-    FUN_00e3b8f0* chain = new FUN_00e3b8f0;
-    FUN_00dd0530* result = new FUN_00dd0530(chain);
+    hkpPoweredChainData_View* chain = new hkpPoweredChainData_View;
+    hkpConstraintChainInstance* result = new hkpConstraintChainInstance(chain);
     Node* start = constraints.data[0]->getA();
     if (constraints.size > 1 && (start == constraints.data[1]->getA() || start == constraints.data[1]->getB()))
         start = constraints.data[0]->getB();
@@ -418,12 +418,12 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& constraint
         V4 second;
         if (hkpConstraintUtils_getConstraintPivots(constraints[i], first, second) == 1)
         {
-            validationStream.FUN_00cb1600(buffer, 512);
-            validationStream.ProcessAndReturnValue_00cc01c0(unsupported);
-            DAT_01268360->vtable->report(DAT_01268360, 1, 0xabbad88d, buffer, filename, 183);
-            validationStream.FUN_00cc00e0();
-            chain->FUN_00c905b0();
-            result->FUN_00c905b0();
+            validationStream.hkErrStream_View(buffer, 512);
+            validationStream.Append(unsupported);
+            s_instance_01268360->vtable->report(s_instance_01268360, 1, 0xabbad88d, buffer, filename, 183);
+            validationStream.hkOstream_View();
+            chain->hkReferencedObject_removeReference();
+            result->hkReferencedObject_removeReference();
             return 0;
         }
         if (constraints[i]->getA() != result->nodes.back())
@@ -431,12 +431,12 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& constraint
             exchangeValues(first, second);
             if (constraints[i]->getB() != result->nodes.back())
             {
-                validationStream.FUN_00cb1600(buffer, 512);
-                validationStream.ProcessAndReturnValue_00cc01c0(unordered);
-                DAT_01268360->vtable->report(DAT_01268360, 1, 0xabbad88d, buffer, filename, 194);
-                validationStream.FUN_00cc00e0();
-                chain->FUN_00c905b0();
-                result->FUN_00c905b0();
+                validationStream.hkErrStream_View(buffer, 512);
+                validationStream.Append(unordered);
+                s_instance_01268360->vtable->report(s_instance_01268360, 1, 0xabbad88d, buffer, filename, 194);
+                validationStream.hkOstream_View();
+                chain->hkReferencedObject_removeReference();
+                result->hkReferencedObject_removeReference();
                 return 0;
             }
         }
@@ -447,12 +447,12 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& constraint
         if (!a)
         {
             Stream validationStream;
-            validationStream.FUN_00cb1600(buffer, 512);
-            validationStream.ProcessAndReturnValue_00cc01c0(nomotors);
-            DAT_01268360->vtable->report(DAT_01268360, 1, 0xabba88d3, buffer, filename, 207);
-            validationStream.FUN_00cc00e0();
-            chain->FUN_00c905b0();
-            result->FUN_00c905b0();
+            validationStream.hkErrStream_View(buffer, 512);
+            validationStream.Append(nomotors);
+            s_instance_01268360->vtable->report(s_instance_01268360, 1, 0xabba88d3, buffer, filename, 207);
+            validationStream.hkOstream_View();
+            chain->hkReferencedObject_removeReference();
+            result->hkReferencedObject_removeReference();
             return 0;
         }
         if (!b)
@@ -474,12 +474,12 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& constraint
         else
             result->addEntity(constraints[i]->getA());
     }
-    chain->FUN_00c905b0();
+    chain->hkReferencedObject_removeReference();
     return result;
 }
 
-namespace fnv_anon_00e5ba30 {}
-using namespace fnv_anon_00e5ba30;
+namespace hkpConstraintChainUtil_fnv_anon {}
+using namespace hkpConstraintChainUtil_fnv_anon;
 enum S5ba30_Result
 {
     S5ba30_SUCCESS = 0,
@@ -799,10 +799,10 @@ struct S5ba30_ErrStream
     void* m_pStreamWriter;
     S5ba30_ErrStream(void* buf, int bufSize);
     ~S5ba30_ErrStream();
-    S5ba30_ErrStream& ProcessAndReturnValue_00cc01c0(const char* str);
+    S5ba30_ErrStream& Append(const char* str);
     __forceinline S5ba30_ErrStream& operator<<(const char* str)
     {
-        return ProcessAndReturnValue_00cc01c0(str);
+        return Append(str);
     }
 };
 
@@ -816,10 +816,10 @@ struct S5ba30_Error
 };
 inline S5ba30_Error& S5ba30_Error::GetMonitorStream()
 {
-    return *reinterpret_cast<S5ba30_Error*>(DAT_01268360);
+    return *reinterpret_cast<S5ba30_Error*>(s_instance_01268360);
 }
 
-namespace fnv_anon_00e5ba30 {
+namespace hkpConstraintChainUtil_fnv_anon {
 struct S5ba30_EntityInfo
 {
     int m_iFirstValue;
@@ -830,7 +830,7 @@ struct S5ba30_EntityInfo
 }
 
 // @fnv 0x00e5ba30
-// src: XBOX_PDB 0x00e5ba30
+// src: XBOX_RETAIL_PDB 0x00e5ba30
 // pdb: hkpConstraintChainUtil::findConstraintLinkBetweenEntities | hkpConstraintChainUtil.obj | retail, string-set bridge, high
 // pdb params: allConstraints, entityA, entityB, entitiesOut, constraintsOut
 // pdb locals: m_adjointEntities, allEntities, infos, indexQueue, currQueueElem, m_entityIndexLookup, lastConstraint, endIdx, listSize, m_adjointConstraints, assertBuf, ostr, entityAidx, entityBidx, adIdx
@@ -983,15 +983,15 @@ S5ba30_Result __cdecl hkpConstraintChainUtil_findConstraintLinkBetweenEntities(c
 
 
 template <>
-void hkArrayBase<S_00e5c370_Elem>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, const S_00e5c370_Elem* p, int numtoinsert)
+void hkArrayBase<InsertAndDelete_Elem>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, const InsertAndDelete_Elem* p, int numtoinsert)
 {
         int newsize = m_iElementCount + numtoinsert - numdel;
         int numtomove = m_iElementCount - index - numdel;
         if (newsize > getCapacity())
-            S_00e5c370_ArrayBase_GrowArrayCapacity(*this, alloc, newsize);
-        hkMemUtil_memMove(m_data + index + numtoinsert, m_data + index + numdel, numtomove * sizeof(S_00e5c370_Elem));
-        S_00e5c370_Elem* dst = m_data + index;
+            InsertAndDelete_ArrayBase_GrowArrayCapacity(*this, alloc, newsize);
+        hkMemUtil_memMove(m_data + index + numtoinsert, m_data + index + numdel, numtomove * sizeof(InsertAndDelete_Elem));
+        InsertAndDelete_Elem* dst = m_data + index;
         for (int i = 0; i < numtoinsert; i++)
-            new (dst + i) S_00e5c370_Elem(p[i]);
+            new (dst + i) InsertAndDelete_Elem(p[i]);
         m_iElementCount = newsize;
     }

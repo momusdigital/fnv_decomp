@@ -11,15 +11,15 @@
 
 // src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00cad480_Class {
+struct fireContactAdded_Class {
     void __thiscall hkpCharacterProxy_fireContactAdded(void* point);
 };
-struct S_00cad440;
-struct S_00cad440_Listener {
+struct fireConstraintsProcessed_Class;
+struct hkpCharacterProxy_Listener {
     virtual void unk0();
-    virtual void Notify(S_00cad440* src, void* a, void* b);
+    virtual void Notify(fireConstraintsProcessed_Class* src, void* a, void* b);
 };
-struct S_00cad440 {
+struct fireConstraintsProcessed_Class {
     int unk0;
     int unk4;
     int unk8;
@@ -52,7 +52,7 @@ struct S_00cad440 {
     int unk74;
     int unk78;
     int unk7C;
-    S_00cad440_Listener** unk80;
+    hkpCharacterProxy_Listener** unk80;
     int unk84;
     void hkpCharacterProxy_fireConstraintsProcessed(void* manifold, void* input);
 };
@@ -101,7 +101,7 @@ struct CAD4C0Owner {
 
     void hkpCharacterProxy_fireContactRemoved(void* point);
 };
-struct FUN_00cad6f0_class
+struct RemoveItem_Class
 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
@@ -111,11 +111,11 @@ struct FUN_00cad6f0_class
     volatile int itemCount;
     void __thiscall RemoveItem(void* item);
 };
-struct FUN_00cade20_Class
+struct integrateImplementation_Class
 {
     void __thiscall hkpCharacterProxy_integrateImplementation(int, int, int, int, int, int);
 };
-struct FUN_00cafbd0_Class
+struct hkpCharacterProxy_integrateWithCollectors_Class
 {
     void __thiscall hkpCharacterProxy_integrateWithCollectors(int first, int second, int third, int fourth);
 };
@@ -150,23 +150,23 @@ struct FNVOwner {
     void hkpEntity_addEntityListener(int el);
 };
 extern __declspec(thread) int g_tlsMemContext;
-struct S_00cac150_Scope {
+struct ClearItems_Scope {
     int m_oldContext;
-    S_00cac150_Scope(int ctx) {
+    ClearItems_Scope(int ctx) {
         m_oldContext = g_tlsMemContext;
         g_tlsMemContext = ctx;
     }
-    ~S_00cac150_Scope() {
+    ~ClearItems_Scope() {
         g_tlsMemContext = m_oldContext;
     }
 };
-struct S_00cac150_Item1 {
-    void removeEntityListener_00c9c670(void* arg);
+struct hkpEntity_Item1 {
+    void hkpEntity_removeEntityListener(void* arg);
 };
-struct S_00cac150_Item2 {
+struct hkpPhantom_Item2 {
     void RemoveListener(void* arg);
 };
-struct S_00cac150 {
+struct ClearItems_Class {
     int unk00;
     int unk04;
     int m_arg1;
@@ -202,10 +202,10 @@ struct S_00cac150 {
     int unk80;
     int unk84;
     int unk88;
-    S_00cac150_Item1** m_items1;
+    hkpEntity_Item1** m_items1;
     int m_count1;
     int unk94;
-    S_00cac150_Item2** m_items2;
+    hkpPhantom_Item2** m_items2;
     int m_count2;
 
     void ClearItems();
@@ -235,8 +235,8 @@ struct CpuObject {
     CpuScalar* value;
     unsigned int hkpCharacterProxy_getPosition();
 };
-extern float DAT_0101e2bc;
-struct FUN_00cacf10_cls {
+extern float kFloat_0p1_0101e2bc;
+struct findSurface_Class {
     int unk00; int unk04; int unk08; int unk0C;
     int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C;
@@ -290,7 +290,7 @@ struct BhkElem {
     __int64 q68;
 };
 struct BhkTarget {
-    void removeEntityListener_00c9c670(void* v);
+    void hkpEntity_removeEntityListener(void* v);
 };
 struct BhkProxy {
     int unk00;
@@ -331,7 +331,7 @@ struct BhkProxy {
 
     void RemoveTarget(BhkTarget* entity);
 };
-struct FUN_00cad900_arg {
+struct hkpCharacterProxy_arg {
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -344,10 +344,10 @@ struct FUN_00cad900_arg {
     unsigned char flag10;
 };
 extern "C" int __cdecl hkStatisticsCollector_getAllocatedSize(int p, int size);
-extern "C" char str_010c8444[];
-extern "C" char str_010c8450[];
-extern "C" char str_010c8460[];
-struct FUN_00cad900_cls {
+extern "C" char str_ListnrPntr[];
+extern "C" char str_OverlapsPntr[];
+extern "C" char str_Manifold[];
+struct calcContentStatistics_Class {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -390,18 +390,18 @@ struct FUN_00cad900_cls {
     int m9c;
     int ma0;
 
-    void hkpCharacterProxy_calcContentStatistics(FUN_00cad900_arg* collector, int cls);
+    void hkpCharacterProxy_calcContentStatistics(hkpCharacterProxy_arg* collector, int cls);
 };
-extern char str_0102f13c[];
-extern char DAT_0104e3d0[];
-extern char DAT_010c84a4[];
-extern char DAT_010c8488[];
-extern char DAT_010c8470[];
-struct FUN_00cad500_Class
+extern char hkpEntityListener_vtable[];
+extern char hkpPhantomListener_vtable[];
+extern char hkpCharacterProxy_vtable_010c84a4[];
+extern char hkpCharacterProxy_vtable_010c8488[];
+extern char hkpCharacterProxy_vtable[];
+struct updateFromCinfo_Class_00cad500
 {
     void __thiscall hkpCharacterProxy_updateFromCinfo(void* info);
 };
-struct FUN_00cada70_cls
+struct hkpCharacterProxy_Class_00cada70
 {
     void* m_vtbl;
     unsigned char unk04[2];
@@ -446,14 +446,14 @@ struct FUN_00cada70_cls
     unsigned int m_9c;
     unsigned int m_a0;
 
-    FUN_00cada70_cls* hkpCharacterProxy_ctor(void* info);
+    hkpCharacterProxy_Class_00cada70* hkpCharacterProxy_ctor(void* info);
 };
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 struct Query289 {
  __declspec(nothrow) void hkpCharacterProxy_integrateImplementation(void*,void*,hkpCdPointCollector*,hkpCdPointCollector*,unsigned,unsigned) throw();
  void CollectAllContactPoints(void*,void*);
 };
-// Exe 0x00cade20 FUN_00cade20: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cade20 integrateImplementation: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; unsigned __int64 m128_u64[2]; } __m128, LocalM128;
 extern "C" LocalM128 _mm_mul_ps(LocalM128 a, LocalM128 b);
@@ -461,67 +461,67 @@ extern "C" LocalM128 _mm_add_ss(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
 extern "C" LocalM128 _mm_sqrt_ss(LocalM128 a);
 extern "C" void _mm_store_ss(float* p, LocalM128 a);
-extern float DAT_0104da4c;
-struct S00cacaa0_Vec {
+extern float LC_EPS;
+struct hkpCharacterProxy_Vec {
     LocalM128 m_vComponents;
 };
-struct S00cacaa0_Base {
+struct hkpCharacterProxy_Base {
     unsigned int f00, f04, f08, f0c, f10, f14;
-    S00cacaa0_Vec v20;
-    S00cacaa0_Vec v30;
-    S00cacaa0_Vec v40;
+    hkpCharacterProxy_Vec v20;
+    hkpCharacterProxy_Vec v30;
+    hkpCharacterProxy_Vec v40;
 };
-struct S00cacaa0_Src : S00cacaa0_Base {
+struct hkpCharacterProxy_Src : hkpCharacterProxy_Base {
     unsigned int unk50; unsigned int unk54; unsigned int unk58; unsigned int unk5c; unsigned int unk60; unsigned int unk64; unsigned int unk68; unsigned int unk6c;
     unsigned int f70;
 };
-struct S00cacaa0_Input : S00cacaa0_Base {
-    S00cacaa0_Vec v50;
+struct hkpCharacterProxy_Input : hkpCharacterProxy_Base {
+    hkpCharacterProxy_Vec v50;
     float f60;
     float f64;
     unsigned int f68;
-    S00cacaa0_Input() { f04 = 0; f60 = DAT_0104da4c; }
+    hkpCharacterProxy_Input() { f04 = 0; f60 = LC_EPS; }
 };
-struct S00cacaa0_Shape {
+struct hkpCharacterProxy_Shape {
     unsigned int unk00, unk04, unk08;
     unsigned int m_type;
 };
-struct S00cacaa0_Coll {
-    S00cacaa0_Shape* m_pCollisionShape;
+struct hkpCharacterProxy_Coll {
+    hkpCharacterProxy_Shape* m_pCollisionShape;
 };
-typedef void (__cdecl *S00cacaa0_Fn)(S00cacaa0_Coll* a, S00cacaa0_Coll* b, S00cacaa0_Input* in, void* c, void* d);
-struct S00cacaa0_Entry {
-    S00cacaa0_Fn m_fn;
+typedef void (__cdecl *linearCast_Fn)(hkpCharacterProxy_Coll* a, hkpCharacterProxy_Coll* b, hkpCharacterProxy_Input* in, void* c, void* d);
+struct hkpCharacterProxy_Entry {
+    linearCast_Fn m_fn;
     unsigned int unk04, unk08, unk0c, unk10;
 };
-struct S00cacaa0_Disp {
+struct hkpCharacterProxy_Disp {
     unsigned int unk000; unsigned int unk004; unsigned int unk008; unsigned int unk00c; unsigned int unk010; unsigned int unk014; unsigned int unk018; unsigned int unk01c; unsigned int unk020; unsigned int unk024; unsigned int unk028; unsigned int unk02c; unsigned int unk030; unsigned int unk034; unsigned int unk038; unsigned int unk03c; unsigned int unk040; unsigned int unk044; unsigned int unk048; unsigned int unk04c; unsigned int unk050; unsigned int unk054; unsigned int unk058; unsigned int unk05c; unsigned int unk060; unsigned int unk064; unsigned int unk068; unsigned int unk06c; unsigned int unk070; unsigned int unk074; unsigned int unk078; unsigned int unk07c; unsigned int unk080; unsigned int unk084; unsigned int unk088; unsigned int unk08c; unsigned int unk090; unsigned int unk094; unsigned int unk098; unsigned int unk09c; unsigned int unk0a0; unsigned int unk0a4; unsigned int unk0a8; unsigned int unk0ac; unsigned int unk0b0; unsigned int unk0b4; unsigned int unk0b8; unsigned int unk0bc; unsigned int unk0c0; unsigned int unk0c4; unsigned int unk0c8; unsigned int unk0cc; unsigned int unk0d0; unsigned int unk0d4; unsigned int unk0d8; unsigned int unk0dc; unsigned int unk0e0; unsigned int unk0e4; unsigned int unk0e8; unsigned int unk0ec; unsigned int unk0f0; unsigned int unk0f4; unsigned int unk0f8; unsigned int unk0fc; unsigned int unk100; unsigned int unk104; unsigned int unk108; unsigned int unk10c; unsigned int unk110; unsigned int unk114; unsigned int unk118; unsigned int unk11c; unsigned int unk120; unsigned int unk124; unsigned int unk128; unsigned int unk12c; unsigned int unk130; unsigned int unk134; unsigned int unk138; unsigned int unk13c; unsigned int unk140; unsigned int unk144; unsigned int unk148; unsigned int unk14c; unsigned int unk150; unsigned int unk154; unsigned int unk158; unsigned int unk15c; unsigned int unk160; unsigned int unk164; unsigned int unk168; unsigned int unk16c; unsigned int unk170; unsigned int unk174; unsigned int unk178; unsigned int unk17c; unsigned int unk180; unsigned int unk184; unsigned int unk188; unsigned int unk18c; unsigned int unk190; unsigned int unk194; unsigned int unk198; unsigned int unk19c;
     unsigned char m_table[64][32];
 };
-struct S00cacaa0_World {
+struct hkpWorld_World {
     unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1c; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2c; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3c; unsigned int unk40; unsigned int unk44; unsigned int unk48; unsigned int unk4c; unsigned int unk50; unsigned int unk54; unsigned int unk58; unsigned int unk5c; unsigned int unk60; unsigned int unk64; unsigned int unk68; unsigned int unk6c; unsigned int unk70; unsigned int unk74;
-    S00cacaa0_Src* m_src;
+    hkpCharacterProxy_Src* m_src;
     unsigned int unk7c;
-    S00cacaa0_Disp* m_disp;
-    void hkpWorld_linearCast(S00cacaa0_Coll* collA, float* b, void* castCollector, void* startPointCollector);
+    hkpCharacterProxy_Disp* m_disp;
+    void hkpWorld_linearCast(hkpCharacterProxy_Coll* collA, float* b, void* castCollector, void* startPointCollector);
 };
-struct S00cacaa0_Agent {
+struct hkpCharacterProxy_Agent {
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0c();
     virtual void v10();
-    virtual void v14(S00cacaa0_Coll* a, S00cacaa0_Coll* b, S00cacaa0_Input* in, void* c, void* d);
+    virtual void v14(hkpCharacterProxy_Coll* a, hkpCharacterProxy_Coll* b, hkpCharacterProxy_Input* in, void* c, void* d);
 };
-struct S00cacaa0_Pair {
-    S00cacaa0_Agent* m_pCollisionAgent;
-    S00cacaa0_Coll* m_coll;
+struct hkpCharacterProxy_Pair {
+    hkpCharacterProxy_Agent* m_pCollisionAgent;
+    hkpCharacterProxy_Coll* m_coll;
 };
-struct S00cacaa0_Arr {
+struct hkpCharacterProxy_Arr {
     void* m_data;
     int m_iElementCount;
 };
-struct S00cacaa0_Phantom {
+struct hkpCharacterProxy_Phantom {
     virtual void v00();
     virtual void v04();
     virtual void v08();
@@ -529,20 +529,20 @@ struct S00cacaa0_Phantom {
     virtual void v10();
     virtual int v14();
     unsigned int unk04;
-    S00cacaa0_World* m_pOwningWorld;
+    hkpWorld_World* m_pOwningWorld;
     unsigned int unk0c;
-    S00cacaa0_Coll m_coll;
+    hkpCharacterProxy_Coll m_coll;
     unsigned int unk014; unsigned int unk018; unsigned int unk01c; unsigned int unk020; unsigned int unk024; unsigned int unk028; unsigned int unk02c; unsigned int unk030; unsigned int unk034; unsigned int unk038; unsigned int unk03c; unsigned int unk040; unsigned int unk044; unsigned int unk048; unsigned int unk04c; unsigned int unk050; unsigned int unk054; unsigned int unk058; unsigned int unk05c; unsigned int unk060; unsigned int unk064; unsigned int unk068; unsigned int unk06c; unsigned int unk070; unsigned int unk074; unsigned int unk078; unsigned int unk07c; unsigned int unk080; unsigned int unk084; unsigned int unk088; unsigned int unk08c; unsigned int unk090; unsigned int unk094; unsigned int unk098; unsigned int unk09c; unsigned int unk0a0; unsigned int unk0a4; unsigned int unk0a8; unsigned int unk0ac; unsigned int unk0b0; unsigned int unk0b4; unsigned int unk0b8; unsigned int unk0bc; unsigned int unk0c0; unsigned int unk0c4; unsigned int unk0c8; unsigned int unk0cc; unsigned int unk0d0; unsigned int unk0d4; unsigned int unk0d8; unsigned int unk0dc; unsigned int unk0e0; unsigned int unk0e4; unsigned int unk0e8; unsigned int unk0ec; unsigned int unk0f0; unsigned int unk0f4; unsigned int unk0f8; unsigned int unk0fc; unsigned int unk100; unsigned int unk104; unsigned int unk108; unsigned int unk10c; unsigned int unk110; unsigned int unk114; unsigned int unk118; unsigned int unk11c; unsigned int unk120; unsigned int unk124; unsigned int unk128; unsigned int unk12c; unsigned int unk130; unsigned int unk134; unsigned int unk138; unsigned int unk13c; unsigned int unk140; unsigned int unk144; unsigned int unk148; unsigned int unk14c; unsigned int unk150; unsigned int unk154; unsigned int unk158; unsigned int unk15c;
-    S00cacaa0_Arr m_aiIndexedValues;
+    hkpCharacterProxy_Arr m_aiIndexedValues;
 };
-struct S00cacaa0_cls {
+struct linearCast_Class {
     unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1c;
-    S00cacaa0_Vec m_v20;
-    S00cacaa0_Phantom* m_pPhantom;
+    hkpCharacterProxy_Vec m_v20;
+    hkpCharacterProxy_Phantom* m_pPhantom;
     void hkpCharacterProxy_linearCast(bool doWorldCast, float* input, void* castCollector, void* startCollector);
 };
 struct HkEntity289 {
-    void removeEntityListener_00c9c670(void* listener) throw();
+    void hkpEntity_removeEntityListener(void* listener) throw();
 };
 struct HkPhantom289 {
     void RemoveListener(void* listener) throw();
@@ -553,7 +553,7 @@ struct HkWorldLock289 {
 };
 struct HkWorld289 {
     void hkpWorldObject_removeProperty(HkWorldLock289* key, unsigned int auiFlags) throw();
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 template <class T> struct HkArray289 {
     T* m_data;
@@ -583,7 +583,7 @@ struct HkEntityListener289 {
 struct HkPhantomListener289 {
     virtual ~HkPhantomListener289() {}
 };
-struct FUN_00cadb00 : HkReferencedObject289, HkEntityListener289, HkPhantomListener289 {
+struct hkpCharacterProxy_Class : HkReferencedObject289, HkEntityListener289, HkPhantomListener289 {
     int unk10;
     int unk14;
     int unk18;
@@ -614,22 +614,22 @@ struct FUN_00cadb00 : HkReferencedObject289, HkEntityListener289, HkPhantomListe
     HkArray289<HkEntity289*> m_kActorEntries;
     HkArray289<HkPhantom289*> m_kPhantoms;
 
-    virtual ~FUN_00cadb00();
+    virtual ~hkpCharacterProxy_Class();
 };
-extern float DAT_0104da48;
-struct S00cafbf0_Obj {
+extern float g_D2E9B0MaxDistance_0104da48;
+struct integrateMultithreaded_Class {
     void hkpCharacterProxy_integrateImplementation(int, int, hkpAllCdPointCollector*, hkpAllCdPointCollector*, int, int) throw();
     void hkpCharacterProxy_integrateMultithreaded(int stepInfo, int gravity, int command, int maxInteractions) throw();
 };
 // fires added/removed notifications and keeps entity/phantom listeners attached to the touched objects.
-struct S_00caf4d0_Heap {
+struct hkpCharacterProxy_Heap {
     virtual void unk00();
     virtual void unk04();
     virtual void unk08();
     virtual void unk0C();
     virtual void ReturnMemory(void* p, int nbytes) throw();
 };
-struct S_00caf4d0_Stack {
+struct updateManifold_Stack {
     char* m_next;
     void* allocateStack(int nbytes) throw()
     {
@@ -639,27 +639,27 @@ struct S_00caf4d0_Stack {
     }
     void deallocateStack(void* p) throw() { m_next = (char*)p; }
 };
-struct S_00caf4d0_Router {
-    S_00caf4d0_Stack m_aiEntries;
+struct hkpCharacterProxy_Router {
+    updateManifold_Stack m_aiEntries;
     int unk04;
     int unk08;
     int unk0C;
-    S_00caf4d0_Heap* m_pStreamAllocator;
-    S_00caf4d0_Stack& stack() throw() { return m_aiEntries; }
-    S_00caf4d0_Heap& heap() throw() { return *m_pStreamAllocator; }
+    hkpCharacterProxy_Heap* m_pStreamAllocator;
+    updateManifold_Stack& stack() throw() { return m_aiEntries; }
+    hkpCharacterProxy_Heap& heap() throw() { return *m_pStreamAllocator; }
 };
-static __forceinline S_00caf4d0_Router* GetRouter37() throw() { return reinterpret_cast<S_00caf4d0_Router*>(hkMemoryRouter_getInstance()); }
-void ResizeAudioStream(S_00caf4d0_Heap& mem, void* array, int sizeElem) throw();
+static __forceinline hkpCharacterProxy_Router* GetRouter37() throw() { return reinterpret_cast<hkpCharacterProxy_Router*>(hkMemoryRouter_getInstance()); }
+void ResizeAudioStream(hkpCharacterProxy_Heap& mem, void* array, int sizeElem) throw();
 inline void* __cdecl operator new(unsigned int, void* where) throw() { return where; }
-struct __declspec(align(16)) S_00caf4d0_Vector4 {
+struct __declspec(align(16)) hkpCharacterProxy_Vector4 {
     float x, y, z, w;
-    S_00caf4d0_Vector4() throw() {}
-    S_00caf4d0_Vector4(const S_00caf4d0_Vector4& v) throw()
+    hkpCharacterProxy_Vector4() throw() {}
+    hkpCharacterProxy_Vector4(const hkpCharacterProxy_Vector4& v) throw()
     {
         reinterpret_cast<LocalM128&>(*this) = reinterpret_cast<const LocalM128&>(v);
     }
 };
-struct S_00caf4d0_Collidable {
+struct updateManifold_Collidable {
     int unk00;
     int unk04;
     int unk08;
@@ -672,17 +672,17 @@ struct S_00caf4d0_Collidable {
     char m_type;               // 0x18
     void* getOwner() const throw() { return (void*)((char*)this + m_iOwnerOffset); }
 };
-struct S_00caf4d0_Point {
-    S_00caf4d0_Vector4 m_vContactPosition;            // 0x00
-    S_00caf4d0_Vector4 m_vSeparatingNormal;    // 0x10 (w = distance)
+struct hkpCharacterProxy_Point {
+    hkpCharacterProxy_Vector4 m_vContactPosition;            // 0x00
+    hkpCharacterProxy_Vector4 m_vSeparatingNormal;    // 0x10 (w = distance)
     int m_pCollidableA;                        // 0x20
     int m_uiShapeKeyA;                          // 0x24
     int m_kContactPointB[8];                      // 0x28
-    S_00caf4d0_Collidable* m_pCollidableB;     // 0x48
+    updateManifold_Collidable* m_pCollidableB;     // 0x48
     int m_uiShapeKeyB;                          // 0x4c
     int m_kContactPointC[8];                      // 0x50
 
-    S_00caf4d0_Point& operator=(const S_00caf4d0_Point& other) throw();
+    hkpCharacterProxy_Point& operator=(const hkpCharacterProxy_Point& other) throw();
     float getDistance() const throw() { return m_vSeparatingNormal.w; }
 };
 static __forceinline void memCpy8(void* dst, const void* src, int n) throw()
@@ -701,7 +701,7 @@ template <class T> __forceinline void constructWithCopy(T** p, T* const& t) thro
     for (int k = 0; k < 1; k++)
         p[k] = t;
 }
-template <class T> struct S_00caf4d0_Array {
+template <class T> struct updateManifold_Array {
     T* m_data;
     int m_iElementCount;
     int m_iCapacityState;
@@ -721,7 +721,7 @@ template <class T> struct S_00caf4d0_Array {
     }
     void AddBack(const T& t) throw()
     {
-        S_00caf4d0_Router* router = GetRouter37();
+        hkpCharacterProxy_Router* router = GetRouter37();
         if (m_iElementCount == (m_iCapacityState & 0x3fffffff))
             ResizeAudioStream(router->heap(), this, sizeof(T));
         constructWithCopy(m_data + m_iElementCount, t);
@@ -734,49 +734,49 @@ template <class T> struct S_00caf4d0_Array {
             memCpy8(m_data + index, m_data + m_iElementCount, sizeof(T) / 8);
     }
 };
-template <class T> struct S_00caf4d0_LocalArray : S_00caf4d0_Array<T> {
+template <class T> struct updateManifold_LocalArray : updateManifold_Array<T> {
     T* m_pStackAllocation;
-    __forceinline S_00caf4d0_LocalArray(int capacity) throw()
+    __forceinline updateManifold_LocalArray(int capacity) throw()
     {
         this->m_data = (T*)GetRouter37()->stack().allocateStack(capacity * sizeof(T));
         this->m_iElementCount = 0;
         this->m_iCapacityState = capacity | 0x80000000;
         m_pStackAllocation = this->m_data;
     }
-    __forceinline ~S_00caf4d0_LocalArray() throw()
+    __forceinline ~updateManifold_LocalArray() throw()
     {
         GetRouter37()->stack().deallocateStack(m_pStackAllocation);
-        S_00caf4d0_Heap& heap = GetRouter37()->heap();
+        hkpCharacterProxy_Heap& heap = GetRouter37()->heap();
         if ((this->m_iCapacityState & 0x80000000) == 0)
             heap.ReturnMemory(this->m_data, (this->m_iCapacityState & 0x3fffffff) * sizeof(T));
     }
 };
-struct S_00caf4d0_EntityListener { virtual void elUnk00(); };
-struct S_00caf4d0_PhantomListener { virtual void plUnk00(); };
-struct S_00caf4d0_TrackerBase { virtual void tbUnk00(); int unk04; };
-struct S_00caf4d0_Entity {
-    void hkpEntity_addEntityListener(S_00caf4d0_EntityListener* el) throw();
-    void removeEntityListener_00c9c670(S_00caf4d0_EntityListener* l) throw();
+struct hkpCharacterProxy_EntityListener { virtual void elUnk00(); };
+struct hkpCharacterProxy_PhantomListener { virtual void plUnk00(); };
+struct hkpCharacterProxy_TrackerBase { virtual void tbUnk00(); int unk04; };
+struct hkpEntity_Entity {
+    void hkpEntity_addEntityListener(hkpCharacterProxy_EntityListener* el) throw();
+    void hkpEntity_removeEntityListener(hkpCharacterProxy_EntityListener* l) throw();
 };
-struct S_00caf4d0_Phantom {
-    void hkpPhantom_addPhantomListener(S_00caf4d0_PhantomListener* el) throw();
-    void RemoveListener(S_00caf4d0_PhantomListener* l) throw();
+struct hkpPhantom_Phantom {
+    void hkpPhantom_addPhantomListener(hkpCharacterProxy_PhantomListener* el) throw();
+    void RemoveListener(hkpCharacterProxy_PhantomListener* l) throw();
 };
-extern float DAT_0104da48;
-extern const float g_011dd8bc_arg1;
-static inline S_00caf4d0_Entity* getRigidBody_caf(const S_00caf4d0_Collidable* c) throw()
+extern float g_D2E9B0MaxDistance_0104da48;
+extern const float fMediumWeaponSpeedMax_default;
+static inline hkpEntity_Entity* getRigidBody_caf(const updateManifold_Collidable* c) throw()
 {
     if (c->m_type == 1)
-        return (S_00caf4d0_Entity*)c->getOwner();
+        return (hkpEntity_Entity*)c->getOwner();
     return 0;
 }
-static inline S_00caf4d0_Phantom* getPhantom_caf(const S_00caf4d0_Collidable* c) throw()
+static inline hkpPhantom_Phantom* getPhantom_caf(const updateManifold_Collidable* c) throw()
 {
     if (c->m_type == 2)
-        return (S_00caf4d0_Phantom*)c->getOwner();
+        return (hkpPhantom_Phantom*)c->getOwner();
     return 0;
 }
-struct S_00caf4d0_Tracker : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, S_00caf4d0_PhantomListener {
+struct hkpCharacterProxy_Tracker : hkpCharacterProxy_TrackerBase, hkpCharacterProxy_EntityListener, hkpCharacterProxy_PhantomListener {
     int unk10;
     int unk14;
     int unk18;
@@ -802,15 +802,15 @@ struct S_00caf4d0_Tracker : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, S
     int unk68;
     int unk6C;
     int unk70;
-    S_00caf4d0_Array<S_00caf4d0_Point> m_kPoints;      // 0x74
-    S_00caf4d0_Array<void*> m_kListeners;              // 0x80
-    S_00caf4d0_Array<S_00caf4d0_Entity*> m_kActorEntries;  // 0x8c
-    S_00caf4d0_Array<S_00caf4d0_Phantom*> m_kPhantoms; // 0x98
+    updateManifold_Array<hkpCharacterProxy_Point> m_kPoints;      // 0x74
+    updateManifold_Array<void*> m_kListeners;              // 0x80
+    updateManifold_Array<hkpEntity_Entity*> m_kActorEntries;  // 0x8c
+    updateManifold_Array<hkpPhantom_Phantom*> m_kPhantoms; // 0x98
 
-    float hkpCharacterProxy_surfaceDistance(const S_00caf4d0_Point* p1, const S_00caf4d0_Point* p2) throw();
-    void hkpCharacterProxy_fireContactRemoved(const S_00caf4d0_Point* point) throw();
-    void hkpCharacterProxy_fireContactAdded(const S_00caf4d0_Point* point) throw();
-    int hkpCharacterProxy_findSurface(const S_00caf4d0_Point* info) throw();
+    float hkpCharacterProxy_surfaceDistance(const hkpCharacterProxy_Point* p1, const hkpCharacterProxy_Point* p2) throw();
+    void hkpCharacterProxy_fireContactRemoved(const hkpCharacterProxy_Point* point) throw();
+    void hkpCharacterProxy_fireContactAdded(const hkpCharacterProxy_Point* point) throw();
+    int hkpCharacterProxy_findSurface(const hkpCharacterProxy_Point* info) throw();
 
     void hkpCharacterProxy_updateManifold(const hkpAllCdPointCollector* input, const hkpAllCdPointCollector* extra, bool keepListeners) throw();
 };
@@ -831,15 +831,15 @@ struct CadColl {
     unsigned char m_type;
     void* getOwner() const throw() { return (void*)((char*)this + m_iOwnerOffset); }
 };
-static inline S_00caf4d0_Phantom* getPhantom_cad(const CadColl* c) throw()
+static inline hkpPhantom_Phantom* getPhantom_cad(const CadColl* c) throw()
 {
     if (c->m_type == 2)
-        return (S_00caf4d0_Phantom*)c->getOwner();
+        return (hkpPhantom_Phantom*)c->getOwner();
     return 0;
 }
 struct CadPoint {
-    S_00caf4d0_Vector4 m_vContactPosition;
-    S_00caf4d0_Vector4 m_vSeparatingNormal;
+    hkpCharacterProxy_Vector4 m_vContactPosition;
+    hkpCharacterProxy_Vector4 m_vSeparatingNormal;
     int m_pCollidableA;
     int m_uiShapeKeyA;
     int m_kContactPointB[8];
@@ -855,7 +855,7 @@ struct CadPhantom {
     void RemoveListener(CadPhantomListener* l) throw();
 };
 
-struct Cad820Cls : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, CadPhantomListener {
+struct Cad820Cls : hkpCharacterProxy_TrackerBase, hkpCharacterProxy_EntityListener, CadPhantomListener {
     int unk10;
     int unk14;
     int unk18;
@@ -881,19 +881,19 @@ struct Cad820Cls : S_00caf4d0_TrackerBase, S_00caf4d0_EntityListener, CadPhantom
     int unk68;
     int unk6C;
     int unk70;
-    S_00caf4d0_Array<CadPoint> m_kPoints;
-    S_00caf4d0_Array<void*> m_kListeners;
-    S_00caf4d0_Array<S_00caf4d0_Entity*> m_kActorEntries;
+    updateManifold_Array<CadPoint> m_kPoints;
+    updateManifold_Array<void*> m_kListeners;
+    updateManifold_Array<hkpEntity_Entity*> m_kActorEntries;
     hkArrayBase<CadPhantom*> m_kPhantoms;
 
     void hkpPhantomListener_phantomRemovedCallback(CadPhantom* phantom) throw();
 };
 extern "C" LocalM128 _mm_sub_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_setzero_ps(void);
-struct S00cafd90_Vec {
+struct surfaceDistance_Vec {
     LocalM128 m_vComponents;
 };
-struct S00cafd90_Info {
+struct hkpCharacterProxy_Info {
     int unk00;
     int unk04;
     int unk08;
@@ -905,16 +905,16 @@ struct S00cafd90_Info {
     int unk14;
     char unk18;
 };
-struct S00cafd90_Body;
-struct S00cafd90_Conv {
-    __declspec(noalias) void hkpRigidBody_getPointVelocity(S00cafd90_Body* p, LocalM128* vecOut);
+struct hkpCharacterProxy_Body;
+struct hkpRigidBody_Conv {
+    __declspec(noalias) void hkpRigidBody_getPointVelocity(hkpCharacterProxy_Body* p, LocalM128* vecOut);
 };
-struct S00cafd90_Body {
+struct hkpCharacterProxy_Body {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S00cafd90_Vec unk10;
+    surfaceDistance_Vec unk10;
     int unk20;
     int unk24;
     int unk28;
@@ -925,26 +925,26 @@ struct S00cafd90_Body {
     int unk3c;
     int unk40;
     int unk44;
-    S00cafd90_Info* unk48;
+    hkpCharacterProxy_Info* unk48;
 };
-extern double DAT_0101ffa0;
-extern double DAT_01020758;
-static __forceinline S00cafd90_Conv* S00cafd90_ConvOf(S00cafd90_Body* b)
+extern double g_thresholdA;
+extern double kDouble_10;
+static __forceinline hkpRigidBody_Conv* surfaceDistance_ConvOf(hkpCharacterProxy_Body* b)
 {
-    S00cafd90_Info* info = b->unk48;
+    hkpCharacterProxy_Info* info = b->unk48;
     if (info->unk18 != 1)
         return 0;
-    return (S00cafd90_Conv*)((char*)info + info->unk10);
+    return (hkpRigidBody_Conv*)((char*)info + info->unk10);
 }
-static __forceinline S00cafd90_Vec S00cafd90_Pos(S00cafd90_Body* b)
+static __forceinline surfaceDistance_Vec surfaceDistance_Pos(hkpCharacterProxy_Body* b)
 {
-    S00cafd90_Vec r;
+    surfaceDistance_Vec r;
     r.m_vComponents = _mm_setzero_ps();
-    if (S00cafd90_Conv* c = S00cafd90_ConvOf(b))
+    if (hkpRigidBody_Conv* c = surfaceDistance_ConvOf(b))
         c->hkpRigidBody_getPointVelocity(b, &r.m_vComponents);
     return r;
 }
-static __forceinline float S00cafd90_Dot3(LocalM128 a, LocalM128 b)
+static __forceinline float surfaceDistance_Dot3(LocalM128 a, LocalM128 b)
 {
     LocalM128 prod = _mm_mul_ps(a, b);
     LocalM128 s1 = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0x55), prod);
@@ -977,9 +977,9 @@ LocalM128 _mm_unpacklo_ps(LocalM128,LocalM128);
 LocalM128 _mm_movelh_ps(LocalM128,LocalM128);
 int _mm_movemask_ps(LocalM128);
 }
-extern unsigned DAT_0126835c;
-extern char str_010c8508[],str_010c8500[],str_010c84f0[],str_010c84dc[],str_010c84d0[],str_010c84c4[],str_010c84b8[],str_01076f38[];
-extern LocalM128 DAT_01017d10;
+extern unsigned g_pMonitorStream_0126835c;
+extern char str_LtupdateCharacter[],str_StCast[],str_StInitialCast[],str_StUpdateManifold[],str_StSlexMove[],str_StApplySurf[],str_StCastMove[],str_Lt_01076f38[];
+extern LocalM128 absMask_01017d10;
 __declspec(nothrow) FNVMemoryManager* __cdecl hkMemoryRouter_getInstance();
 template<class T> class PStorage {
     T value;
@@ -1025,7 +1025,7 @@ public:
     }
     __forceinline void normalize() throw(){q=_mm_mul_ps(inverse().broadcast(),q);}
     __forceinline int equal(const PVec& other,float epsilon) const throw(){
-        LocalM128 d=_mm_sub_ps(q,other.q);d=_mm_and_ps(d,DAT_01017d10);LocalM128 e=_mm_set_ps1(epsilon);
+        LocalM128 d=_mm_sub_ps(q,other.q);d=_mm_and_ps(d,absMask_01017d10);LocalM128 e=_mm_set_ps1(epsilon);
         int mask=_mm_movemask_ps(_mm_cmple_ps(d,e));return (mask&7)==7;
     }
 };
@@ -1126,8 +1126,8 @@ struct PStream {
     __forceinline PBool available() throw(){return GetStreamEnd()<getLimit();}
     __forceinline void end(char* p) throw(){current=p;}
 };
-__forceinline void timerPart(const char* tag) throw(){PStream& s=*static_cast<PStream*>(TlsGetValue(DAT_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=tag;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
-__forceinline void timerBegin() throw(){PStream& s=*static_cast<PStream*>(TlsGetValue(DAT_0126835c));if(s.available()){PTimerList* p=reinterpret_cast<PTimerList*>(s.GetStreamEnd());p->tag=str_010c8508;p->first=str_010c8500;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
+__forceinline void timerPart(const char* tag) throw(){PStream& s=*static_cast<PStream*>(TlsGetValue(g_pMonitorStream_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=tag;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
+__forceinline void timerBegin() throw(){PStream& s=*static_cast<PStream*>(TlsGetValue(g_pMonitorStream_0126835c));if(s.available()){PTimerList* p=reinterpret_cast<PTimerList*>(s.GetStreamEnd());p->tag=str_LtupdateCharacter;p->first=str_StCast;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
 // src: XBOX_PDB 0x00cadca0
 static __declspec(noinline) bool addMaxSlopePlane(int maxSlopeCos,PArray<PPlane>& up,float limit,const PVec& surfaceConstraintsInOut) throw(){float d=up[maxSlopeCos].normal.dot(surfaceConstraintsInOut);if(d>0.01f && d<limit){PPlane& out=up.expand();out=up[maxSlopeCos];PVec correction;correction.mul(-d,surfaceConstraintsInOut);out.normal.add(correction);out.normal.normalize();return true;}return false;}
 
@@ -1142,12 +1142,12 @@ __forceinline void removeFirst(hkpAllCdPointCollector& c) throw(){
     copyByteRange(c.m_hits.data,c.m_hits.data+1,c.m_hits.count*sizeof(RootContact289));
 }
 // @fnv 0x00cade20
-// src: XBOX_PDB 0x00cade20
+// src: XBOX_RETAIL_PDB 0x00cade20
 // pdb: hkpCharacterProxy::integrateImplementation | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: stepInfo, gravity, castCollector, startPointCollector, command, maxInteractions
 // pdb locals: castInput, isMultithreaded, output, position, iter, surfaceConstraints, input, body, phantom
 void POwner::hkpCharacterProxy_integrateImplementation(const PStep& stepInfo,const PVec& gravity,hkpAllCdPointCollector& castCollector,hkpAllCdPointCollector& startPointCollector,void* command,int maxInteractions) throw() {
-    {PStream& s=*static_cast<PStream*>(TlsGetValue(DAT_0126835c));if(s.available()){PTimerList* p=reinterpret_cast<PTimerList*>(s.GetStreamEnd());p->tag=str_010c8508;p->first=str_010c8500;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
+    {PStream& s=*static_cast<PStream*>(TlsGetValue(g_pMonitorStream_0126835c));if(s.available()){PTimerList* p=reinterpret_cast<PTimerList*>(s.GetStreamEnd());p->tag=str_LtupdateCharacter;p->first=str_StCast;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
     PBool threaded=command!=0;
     PVec position=hkpCharacterProxy_getPosition();
     float remaining=stepInfo.delta;
@@ -1156,7 +1156,7 @@ void POwner::hkpCharacterProxy_integrateImplementation(const PStep& stepInfo,con
     query.tolerance=keepTolerance+keepDistance;
     query.penetration=0.01f;
     for(int iter=0;remaining>1.1920928955078125e-7f && iter<maxIterations;++iter) {
-        {PStream& s=*static_cast<PStream*>(TlsGetValue(DAT_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=str_010c84f0;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
+        {PStream& s=*static_cast<PStream*>(TlsGetValue(g_pMonitorStream_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=str_StInitialCast;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
         query.target.sum(oldDisplacement,position);
         castCollector.reset();startPointCollector.reset();
         if(threaded) {
@@ -1167,7 +1167,7 @@ void POwner::hkpCharacterProxy_integrateImplementation(const PStep& stepInfo,con
             castCollector.sortHits();
             hkpCharacterProxy_convertFractionToDistance(collectorBegin(castCollector),collectorCount(castCollector),oldDisplacement);
         }
-        {PStream& s=*static_cast<PStream*>(TlsGetValue(DAT_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=str_010c84dc;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
+        {PStream& s=*static_cast<PStream*>(TlsGetValue(g_pMonitorStream_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=str_StUpdateManifold;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
         update(startPointCollector,castCollector,threaded);
         PLocal<PPlane> planes(manifold.count()+userPlanes+10);
         planes.resizeUnchecked(manifold.count());
@@ -1176,7 +1176,7 @@ void POwner::hkpCharacterProxy_integrateImplementation(const PStep& stepInfo,con
             addMaxSlopePlane(i,planes,slope,up);
         }
         int used=planes.count();int extra=userPlanes;if(planes.room()-used<extra) planes.reserve(used+extra);
-        {PStream& s=*static_cast<PStream*>(TlsGetValue(DAT_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=str_010c84d0;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
+        {PStream& s=*static_cast<PStream*>(TlsGetValue(g_pMonitorStream_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=str_StSlexMove;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
         PSolver input;
         PLocal<PInteraction> interactions(userPlanes+planes.count());
         interactions.resizeUnchecked(userPlanes+planes.count());
@@ -1192,9 +1192,9 @@ void POwner::hkpCharacterProxy_integrateImplementation(const PStep& stepInfo,con
         hkpCharacterProxy_fireConstraintsProcessed(manifold,input);
         solved.interactions=interactions.begin();
         hkSimplexSolverSolve(input,solved);
-        {PStream& s=*static_cast<PStream*>(TlsGetValue(DAT_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=str_010c84c4;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
+        {PStream& s=*static_cast<PStream*>(TlsGetValue(g_pMonitorStream_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=str_StApplySurf;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
         hkpCharacterProxy_applySurfaceInteractions(stepInfo,gravity,command,maxInteractions);
-        {PStream& s=*static_cast<PStream*>(TlsGetValue(DAT_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=str_010c84b8;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
+        {PStream& s=*static_cast<PStream*>(TlsGetValue(g_pMonitorStream_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=str_StCastMove;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
         int ok=oldDisplacement.equal(solved.position,0.001f);
         if(!ok) {
             query.target.sum(position,solved.position);
@@ -1238,7 +1238,7 @@ void POwner::hkpCharacterProxy_integrateImplementation(const PStep& stepInfo,con
     velocity=solved.velocity;
     if(threaded) phantom->pose()->SetWorldPosition(position);
     else phantom->hkpShapePhantom_setPosition(position,query.tolerance);
-    {PStream& s=*static_cast<PStream*>(TlsGetValue(DAT_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=str_01076f38;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
+    {PStream& s=*static_cast<PStream*>(TlsGetValue(g_pMonitorStream_0126835c));if(s.available()){PTimer* p=reinterpret_cast<PTimer*>(s.GetStreamEnd());p->tag=str_Lt_01076f38;p->stamp();s.end(reinterpret_cast<char*>(p+1));}}
 }
 
 

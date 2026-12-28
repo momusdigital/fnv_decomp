@@ -13,7 +13,7 @@ public:
     virtual void* Destroy(unsigned int auiFlags);           // 0x00 0x00aeabb0
     virtual void vfn_4() = 0;                               // 0x04
     virtual void vfn_8(NiPoint3* pos) = 0;                  // 0x08
-    virtual NiPoint3& GetPosition_00aeaad0();                       // 0x0C
+    virtual NiPoint3& GetListenerPosition();                       // 0x0C
     virtual void vfn_10();                                  // 0x10 0x00aa7830
     virtual void vfn_14(NiPoint3* front, NiPoint3* top) = 0; // 0x14
     virtual NiPoint3* GetFrontOrientation();                       // 0x18

@@ -5,19 +5,19 @@
 #include "../../../include/NiMatrix3.h"
 #include "../../../include/PathingLocation.h"
 
-extern NiPoint3 DAT_011a9478;
-extern const NiPoint3 DAT_011a9484;
-extern const NiPoint3 DAT_011f426c;
-extern const float DAT_01032adc;
-extern const float DAT_01018204;
-extern const double DAT_0106cbc8;
-extern const double DAT_01012060;
-extern const double DAT_010240c0;
-extern bool __cdecl FUN_006d7490(PathingLocation&, const NiPoint3&, PathingLocation*, void*);
+extern NiPoint3 xg_11a9478_011a9478;
+extern const NiPoint3 xkUp_011a9484;
+extern const NiPoint3 ZERO_011f426c;
+extern const float kFloat_256_01032adc;
+extern const float kFloat_1p2_01018204;
+extern const double kDouble_m0p7;
+extern const double _gModifierZero_01012060;
+extern const double lengthThreshold;
+extern bool __cdecl CheckLineOfSight(PathingLocation&, const NiPoint3&, PathingLocation*, void*);
 extern bool __cdecl Pathing_CheckLineOfSight(PathingLocation&, PathingLocation&, PathingLocation*, void*);
 
 // @fnv 0x006d99a0
-// src: COMMUNITY 0x006d99a0
+// src: XBOX_RETAIL_PDB 0x006d99a0
 // pdb: Pathing::ComputeInitialTangentForActor | Pathfind.obj | retail, upstream name already matches, high
 // pdb params: afHeading, aLocation, aNextLocation, afRadius
 // pdb locals: startLoc, startLeft, retIntersection, goalRight, delta, startRight, nextLeft, retIntersection2, nextRightVec, start, end, next, rot, rightVec, nextDelta, goalLeft, nextGoalRight, nextLoc, direction, fdot, deltaToNext, fdeltaToNextLength, nextRight, nextGoalLeft
@@ -25,57 +25,57 @@ NiPoint3 __cdecl Pathing_ComputeInitialTangentForActor(float afHeading, PathingL
 {
     NiMatrix3 rotation6;
     rotation6.MakeZRotation(afHeading);
-    NiPoint3 forwardAxis = rotation6.operator*(DAT_011a9478);
+    NiPoint3 forwardAxis = rotation6.operator*(xg_11a9478_011a9478);
     PathingLocation start0(*aLocation);
-    NiPoint3 origin20 = start0.FUN_005c3420();
-    NiPoint3 goalId_ = origin20.FUN_00439e90(forwardAxis.ApplyScaled(DAT_01032adc));
+    NiPoint3 origin20 = start0.GetLocation_005c3420();
+    NiPoint3 goalId_ = origin20.ProjectileLaunched_00439e90(forwardAxis.ApplyScaled(kFloat_256_01032adc));
     PathingLocation first2;
-    if (!FUN_006d7490(start0, goalId_, &first2, 0))
-        goalId_ = first2.FUN_005c3420();
+    if (!CheckLineOfSight(start0, goalId_, &first2, 0))
+        goalId_ = first2.GetLocation_005c3420();
     NiPoint3 initial = goalId_.SubtractIntoVector(origin20);
-    NiPoint3 sideShape7 = initial.FUN_0053d1a0(DAT_011a9484).ApplyScaled(afRadius);
+    NiPoint3 sideShape7 = initial.NiPoint3_UnitCross(xkUp_011a9484).ApplyScaled(afRadius);
     PathingLocation leftStartB(origin20.SubtractIntoVector(sideShape7), start0);
     PathingLocation leftEnd5(goalId_.SubtractIntoVector(sideShape7), start0);
     if (!Pathing_CheckLineOfSight(leftStartB, leftEnd5, &first2, 0))
     {
-        if (first2.FUN_005c3420().SubtractIntoVector(leftStartB.FUN_005c3420()).FUN_004a7290() <
-            initial.FUN_004a7290())
-            goalId_ = first2.FUN_005c3420();
+        if (first2.GetLocation_005c3420().SubtractIntoVector(leftStartB.GetLocation_005c3420()).BSMultiBound_QShape() <
+            initial.BSMultiBound_QShape())
+            goalId_ = first2.GetLocation_005c3420();
     }
-    PathingLocation rightStart2(origin20.FUN_00439e90(sideShape7), start0);
-    PathingLocation rightEnd2(goalId_.FUN_00439e90(sideShape7), start0);
+    PathingLocation rightStart2(origin20.ProjectileLaunched_00439e90(sideShape7), start0);
+    PathingLocation rightEnd2(goalId_.ProjectileLaunched_00439e90(sideShape7), start0);
     if (!Pathing_CheckLineOfSight(rightStart2, rightEnd2, &first2, 0))
     {
-        if (first2.FUN_005c3420().SubtractIntoVector(rightStart2.FUN_005c3420()).FUN_004a7290() <
-            initial.FUN_004a7290())
-            goalId_ = first2.FUN_005c3420();
+        if (first2.GetLocation_005c3420().SubtractIntoVector(rightStart2.GetLocation_005c3420()).BSMultiBound_QShape() <
+            initial.BSMultiBound_QShape())
+            goalId_ = first2.GetLocation_005c3420();
     }
-    goalId_.Subtract(forwardAxis.ApplyScaled(afRadius).ApplyScaled(DAT_01018204));
+    goalId_.Subtract(forwardAxis.ApplyScaled(afRadius).ApplyScaled(kFloat_1p2_01018204));
     PathingLocation end19(*aNextLocation);
-    NiPoint3 endOriginVal = end19.FUN_005c3420();
+    NiPoint3 endOriginVal = end19.GetLocation_005c3420();
     PathingLocation endHitX;
-    if (!FUN_006d7490(end19, goalId_, &endHitX, 0))
-        return DAT_011f426c;
+    if (!CheckLineOfSight(end19, goalId_, &endHitX, 0))
+        return ZERO_011f426c;
     NiPoint3 endDelta = goalId_.SubtractIntoVector(endOriginVal);
-    NiPoint3 endSide = endDelta.FUN_0053d1a0(DAT_011a9484).ApplyScaled(afRadius);
+    NiPoint3 endSide = endDelta.NiPoint3_UnitCross(xkUp_011a9484).ApplyScaled(afRadius);
     PathingLocation endLeftEndA(endOriginVal.SubtractIntoVector(sideShape7), end19);
     PathingLocation endLeftStart6(goalId_.SubtractIntoVector(sideShape7), end19);
     if (!Pathing_CheckLineOfSight(endLeftEndA, endLeftStart6, &endHitX, 0))
-        return DAT_011f426c;
-    PathingLocation endRightStart4(endOriginVal.FUN_00439e90(sideShape7), end19);
-    PathingLocation endRightEnd2(goalId_.FUN_00439e90(sideShape7), end19);
+        return ZERO_011f426c;
+    PathingLocation endRightStart4(endOriginVal.ProjectileLaunched_00439e90(sideShape7), end19);
+    PathingLocation endRightEnd2(goalId_.ProjectileLaunched_00439e90(sideShape7), end19);
     if (!Pathing_CheckLineOfSight(endRightStart4, endRightEnd2, &endHitX, 0))
-        return DAT_011f426c;
+        return ZERO_011f426c;
     NiPoint3 directionX = endOriginVal.SubtractIntoVector(origin20);
-    float distance29 = directionX.FUN_00457910();
+    float distance29 = directionX.NiPoint3_UnitizeGetLength();
     float i = directionX.DotProduct(forwardAxis);
-    if (i < DAT_0106cbc8)
+    if (i < kDouble_m0p7)
     {
-        return DAT_011f426c;
+        return ZERO_011f426c;
     }
-    else if (i < DAT_01012060 && distance29 < DAT_010240c0)
+    else if (i < _gModifierZero_01012060 && distance29 < lengthThreshold)
     {
-        return DAT_011f426c;
+        return ZERO_011f426c;
     }
     return goalId_.SubtractIntoVector(origin20);
 }

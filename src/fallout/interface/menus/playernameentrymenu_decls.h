@@ -3,4 +3,4 @@
 
 
 const char* __cdecl XVirtualKeyboard_IsActive();
-void __cdecl Object_GetGlobalValue_007ab7c0();
+void __cdecl ClearTaskQueuePointer();

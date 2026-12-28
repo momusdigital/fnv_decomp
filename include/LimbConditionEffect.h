@@ -18,7 +18,7 @@ public:
 
     LimbConditionEffect(void*, void*, void*);
     LimbConditionEffect* __thiscall LimbConditionEffect_0080f060(void*, void*, void*);
-    unsigned short __thiscall FUN_0080f2b0(Actor* apActor);
+    unsigned short __thiscall LimbConditionEffect_GetSaveSize(Actor* apActor);
 
     static ActiveEffect* Instantiate(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffect);
     void SetLimbIndex(int aiLimbIndex);

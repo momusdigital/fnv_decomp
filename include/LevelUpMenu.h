@@ -7,8 +7,8 @@ struct Member64
     Member64();
     ~Member64();
 
-    int fn_7e1110(Tile*);
-    void fn_7314c0(void (__cdecl* callback)(Tile*), int, int);
+    int FindItemData(Tile*);
+    void Traverse(void (__cdecl* callback)(Tile*), int, int);
 
     int unk00;
     int unk04;
@@ -29,12 +29,12 @@ struct Member94
     Member94();
     ~Member94();
 
-    bool fn_7877a0(Tile*);
-    void fn_787780(Tile*);
-    void fn_787850(bool);
-    void fn_787760(Tile*);
-    int fn_7878d0();
-    void fn_7314c0(void (__cdecl* callback)(Tile*), int, int);
+    bool ListBox_BGSPerk_IsSelected(Tile*);
+    void ToggleSelection(Tile*);
+    void DeselectAll(bool);
+    void Select(Tile*);
+    int ListBox_BGSPerk_NumSelected();
+    void Traverse(void (__cdecl* callback)(Tile*), int, int);
 
     int unk00;
     int unk04;
@@ -76,11 +76,11 @@ public:
     void RefreshNetworkState();
     void PlayLevelUpSuccessSound();
     void OnButtonPressed(int, Tile*);
-    void fn_7867a0(Tile*);
-    Tile* fn_726070();
-    void fn_785990();
-    void fn_7866e0(Tile*);
-    void fn_785830(int);
+    void ApplyPerkEffects(Tile*);
+    Tile* BSstrcat();
+    void UpdatePointCounter();
+    void SetDisplayString(Tile*);
+    void SetCurrentPage(int);
 
     union
     {

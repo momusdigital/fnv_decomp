@@ -3,16 +3,16 @@
 
 #include "../../include/BSFadeNode.h"
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
-    GlobalObjectO2_00a7b610();
+    ConstructRtti_GlobalObjectO2();
 };
-extern GlobalObjectO2_00a7b610 NiMaterialProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a5c (old: DAT_011f4a5c/g_011f4a5c)
+extern ConstructRtti_GlobalObjectO2 NiMaterialProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a5c (old: DAT_011f4a5c/g_011f4a5c)
 
 // Returns the address of the global object g_011f4a5c.
 // @fnv 0x00a756c0
 // src: COMMUNITY 0x00a756c0
-GlobalObjectO2_00a7b610* __cdecl NiMaterialProperty_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl NiMaterialProperty_GetRTTI()
 {
     return &NiMaterialProperty_ms_RTTI;
 }
@@ -20,7 +20,7 @@ GlobalObjectO2_00a7b610* __cdecl NiMaterialProperty_GetRTTI()
 void* __fastcall NiMaterialProperty_ctor(void*);
 
 // @fnv 0x00a756d0
-// src: EXE 0x00a756d0
+// src: XBOX_RETAIL_PDB 0x00a756d0
 // pdb: NiMaterialProperty::CreateObject | NiMaterialProperty.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiMaterialProperty_CreateObject()
@@ -33,11 +33,11 @@ void* __cdecl NiMaterialProperty_CreateObject()
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
 
-extern long DAT_011aa070;
-extern float DAT_0101e570;
-extern char DAT_0109d6c4;
+extern long g_lNextMaterialPropertyIndex;
+extern float kFloat_4_0101e570;
+extern char NiMaterialProperty_vtable;
 
-void __fastcall FUN_00a5c200(void* self);
+void __fastcall NiObjectNET_View(void* self);
 
 struct ObjectWithFloats
 {
@@ -68,8 +68,8 @@ struct ObjectWithFloats
 void* __fastcall NiMaterialProperty_ctor(void* self)
 {
     ObjectWithFloats* p = (ObjectWithFloats*)self;
-    FUN_00a5c200(self);
-    p->m_vptr = (void*)&DAT_0109d6c4;
+    NiObjectNET_View(self);
+    p->m_vptr = (void*)&NiMaterialProperty_vtable;
     p->m_1c = 0.0f;
     p->m_20 = 0.0f;
     p->m_24 = 0.0f;
@@ -83,10 +83,10 @@ void* __fastcall NiMaterialProperty_ctor(void* self)
     p->m_30 = 0.0f;
     p->m_2c = 0.0f;
     p->m_28 = 0.0f;
-    p->m_38 = DAT_0101e570;
+    p->m_38 = kFloat_4_0101e570;
     p->m_3c = 1.0f;
     p->m_40 = 1.0f;
-    p->m_18 = InterlockedIncrement(&DAT_011aa070);
+    p->m_18 = InterlockedIncrement(&g_lNextMaterialPropertyIndex);
     p->m_44 = 1;
     p->m_48 = 0;
     return self;

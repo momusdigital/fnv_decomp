@@ -23,6 +23,7 @@ public:
 };
 
 // @fnv 0x0080d4b0
+// src: XBOX_RETAIL_PDB 0x0080d4b0
 // pdb: SummonCreatureEffect::CheckTarget | SummonCreatureEffect.obj | retail, vtable slot, high
 // pdb params: apTarget
 // pdb locals: pActor
@@ -47,6 +48,7 @@ void CureEffect::Start()
 void* __cdecl operator new(unsigned int);
 
 // @fnv 0x0080c0f0
+// src: XBOX_RETAIL_PDB 0x0080c0f0
 // pdb: CureEffect::Copy | CureEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
 ActiveEffect* CureEffect::Copy()

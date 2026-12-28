@@ -12,6 +12,7 @@ static const char s_textureSetWarning[] = "MASTERFILE: Unable to find texture se
 static const char s_soundWarning[] = "MASTERFILE: Unable to find sound (%08X) on impact data %s (%08X).";
 
 // @fnv 0x0058db40
+// src: XBOX_RETAIL_PDB 0x0058db40
 // pdb: BGSImpactData::BGSImpactData | BGSImpactData.obj | retail, upstream name already matches, high
 BGSImpactData::BGSImpactData()
 {
@@ -20,6 +21,7 @@ BGSImpactData::BGSImpactData()
 }
 
 // @fnv 0x0058dc90
+// src: XBOX_RETAIL_PDB 0x0058dc90
 // pdb: BGSImpactData::InitializeData | BGSImpactData.obj | retail, vtable slot, high
 void BGSImpactData::ResetFormData()
 {
@@ -36,6 +38,7 @@ void BGSImpactData::ResetFormData()
 
 // Loads a BGSImpactData record from a TESFile, reading the DATA chunk (old or new layout), editor ID, OBND, model, decal texture set and sound references.
 // @fnv 0x0058dea0
+// src: XBOX_RETAIL_PDB 0x0058dea0
 // pdb: BGSImpactData::Load | BGSImpactData.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage, olddata, itempint
@@ -131,6 +134,7 @@ bool BGSImpactData::LoadForm(TESFile* apFile)
 
 // Resolves the texture set and two sound form IDs, warns on failed lookups, then copies decal data from the texture set and marks the form initialized.
 // @fnv 0x0058e560
+// src: XBOX_RETAIL_PDB 0x0058e560
 // pdb: BGSImpactData::InitItem | BGSImpactData.obj | retail, string-set bridge, high
 // pdb locals: itempint
 void BGSImpactData::InitItem()
@@ -183,54 +187,55 @@ void BGSImpactData::InitItem()
 BGSImpactData::~BGSImpactData()
 {}
 
-extern const char DAT_01183028[];
-extern const char DAT_011862fc[];
+extern const char FNV_RTTI_TESForm[];
+extern const char RTTI_BGSImpactData[];
 
-void* __cdecl FUN_00ec43fb(int arg, int zero, const void* data1, const void* data2, int zero2);
-void* __cdecl FUN_00401460(void* dst, const void* src, unsigned int size);
+void* __cdecl FNV_DynamicCast_00ec43fb(int arg, int zero, const void* data1, const void* data2, int zero2);
+void* __cdecl __memcpy_00401460(void* dst, const void* src, unsigned int size);
 
-struct FUN_005054b0_shell
+struct TESForm_View
 {
     void __thiscall TESForm_CopyAllComponents(TESForm* form);
 };
 
-struct FUN_005932b0_decal
+struct DecalData_decal
 {
-    void __thiscall FUN_005932b0(FUN_005932b0_decal* apCopy);
+    void __thiscall Copy(DecalData_decal* apCopy);
 };
 
 // @fnv 0x0058dd10
-// src: XBOX_PDB 0x0058dd10
+// src: XBOX_RETAIL_PDB 0x0058dd10
 // pdb: BGSImpactData::Copy | BGSImpactData.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void __thiscall BGSImpactData::Copy_0058dd10(int apCopy)
+void __thiscall BGSImpactData::Copy(int apCopy)
 {
     BGSImpactData* source =
-        reinterpret_cast<BGSImpactData*>(FUN_00ec43fb(apCopy, 0, DAT_01183028, DAT_011862fc, 0));
+        reinterpret_cast<BGSImpactData*>(FNV_DynamicCast_00ec43fb(apCopy, 0, FNV_RTTI_TESForm, RTTI_BGSImpactData, 0));
 
     if (source == 0)
         return;
 
-    reinterpret_cast<FUN_005054b0_shell*>(this)->TESForm_CopyAllComponents(source);
-    FUN_00401460(reinterpret_cast<char*>(this) + 0x30, reinterpret_cast<char*>(source) + 0x30, 0x18);
-    reinterpret_cast<FUN_005932b0_decal*>(reinterpret_cast<char*>(this) + 0x54)
-        ->FUN_005932b0(reinterpret_cast<FUN_005932b0_decal*>(reinterpret_cast<char*>(source) + 0x54));
+    reinterpret_cast<TESForm_View*>(this)->TESForm_CopyAllComponents(source);
+    __memcpy_00401460(reinterpret_cast<char*>(this) + 0x30, reinterpret_cast<char*>(source) + 0x30, 0x18);
+    reinterpret_cast<DecalData_decal*>(reinterpret_cast<char*>(this) + 0x54)
+        ->Copy(reinterpret_cast<DecalData_decal*>(reinterpret_cast<char*>(source) + 0x54));
     pDecalTextureSet = source->pDecalTextureSet;
     pSound1 = source->pSound1;
     pSound2 = source->pSound2;
 }
 
-struct FUN_005e79a0_t
+struct Compare_Class
 {
     bool TESForm_CompareAllComponents(TESForm*);
 };
-struct FUN_005932e0_shell
+struct DecalData_View
 {
     bool DecalData_Compare(void*);
 };
 // Returns true if apCompare is not BGSImpactData or a checked comparison reports a difference.
 // @fnv 0x0058dda0
+// src: XBOX_RETAIL_PDB 0x0058dda0
 // pdb: BGSImpactData::Compare | BGSImpactData.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -239,12 +244,12 @@ bool BGSImpactData::IsDifferentFrom(TESForm* apCompare)
     BGSImpactData* pOther = dynamic_cast<BGSImpactData*>(apCompare);
     if (!pOther)
         return true;
-    if (((FUN_005e79a0_t*)this)->TESForm_CompareAllComponents(pOther))
+    if (((Compare_Class*)this)->TESForm_CompareAllComponents(pOther))
         return true;
     if (memcmp((char*)this + 0x30, (char*)pOther + 0x30, 0x18) != 0)
         return true;
     if (!IsFlagSet() &&
-        ((FUN_005932e0_shell*)((char*)this + 0x54))->DecalData_Compare((char*)pOther + 0x54))
+        ((DecalData_View*)((char*)this + 0x54))->DecalData_Compare((char*)pOther + 0x54))
         return true;
     if (pDecalTextureSet != pOther->pDecalTextureSet)
         return true;
@@ -284,7 +289,7 @@ class SelfX
     int m34;
     void SwapMemberByteOrder();
 };
-// Calls FUN_00401080 with TagX() for each listed member.
+// Calls BSEndian with TagX() for each listed member.
 // @fnv 0x0058e250
 // src: GUESS 0x0058e250 (confidence: medium)
 // pdb: BGSImpactData::OLD_IMPACT_DATA_DATA::Endian | BGSImpactData.obj | debug, object-file run extension, low
@@ -322,47 +327,47 @@ void BGSImpactData__IMPACT_DATA_DATA::Endian()
     BSEndian((unsigned char*)this + 16, EndianSizeTag<1>());
 }
 
-struct FUN_00485e00_shell
+struct SaveData_Class
 {
     void TESForm___SaveData(int, int);
 };
 
-struct FUN_00593320_shell
+struct Save_Class_00593320
 {
     void DecalData_Save(void*);
 };
 
-bool _FUN_00401500();
-void _FUN_00485910(int, int);
+bool TESForm_QEndianSwapOnSave_00401500();
+void AddChunk(int, int);
 
-// Calls base helpers, processes bytes at offset 0x30, and passes non-null form IDs to _FUN_00485910.
+// Calls base helpers, processes bytes at offset 0x30, and passes non-null form IDs to AddChunk.
 // @fnv 0x0058e450
-// src: XBOX_PDB 0x0058e450
+// src: XBOX_RETAIL_PDB 0x0058e450
 // pdb: BGSImpactData::Save | BGSImpactData.obj | retail, vtable slot, high
 // pdb locals: itempint
-void BGSImpactData::Save_0058e450()
+void BGSImpactData::BGSImpactData_Save()
 {
     TESForm::BeginFormRecord();
 
     reinterpret_cast<TESModel*>(reinterpret_cast<unsigned char*>(this) + 0x18)
         ->WriteToBuffer(0x4c444f4d, 0x54444f4d);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
     {
         reinterpret_cast<BGSImpactData__IMPACT_DATA_DATA*>(reinterpret_cast<unsigned char*>(this) + 0x30)->Endian();
     }
 
-    reinterpret_cast<FUN_00485e00_shell*>(this)->TESForm___SaveData(
+    reinterpret_cast<SaveData_Class*>(this)->TESForm___SaveData(
         reinterpret_cast<int>(reinterpret_cast<unsigned char*>(this) + 0x30), 0x18);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
     {
         reinterpret_cast<BGSImpactData__IMPACT_DATA_DATA*>(reinterpret_cast<unsigned char*>(this) + 0x30)->Endian();
     }
 
     if (!IsFlagSet())
     {
-        reinterpret_cast<FUN_00593320_shell*>(reinterpret_cast<unsigned char*>(this) + 0x54)
+        reinterpret_cast<Save_Class_00593320*>(reinterpret_cast<unsigned char*>(this) + 0x54)
             ->DecalData_Save(reinterpret_cast<void*>(0x54444f44));
     }
 
@@ -372,7 +377,7 @@ void BGSImpactData::Save_0058e450()
         if (pDecalTextureSet)
         {
             itempint = pDecalTextureSet->GetFormID();
-            _FUN_00485910(0x4d414e44, itempint);
+            AddChunk(0x4d414e44, itempint);
         }
     }
 
@@ -382,7 +387,7 @@ void BGSImpactData::Save_0058e450()
         if (pSound1)
         {
             itempint = pSound1->GetFormID();
-            _FUN_00485910(0x4d414e53, itempint);
+            AddChunk(0x4d414e53, itempint);
         }
     }
 
@@ -392,7 +397,7 @@ void BGSImpactData::Save_0058e450()
         if (pSound2)
         {
             itempint = pSound2->GetFormID();
-            _FUN_00485910(0x314d414e, itempint);
+            AddChunk(0x314d414e, itempint);
         }
     }
 
@@ -428,13 +433,13 @@ void BGSImpactData::CopyDecalData()
     }
 }
 
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
     int* Int();
 };
-extern GlobalObject_0045cfe0 g_011cd3b4;
-extern GlobalObject_0045cfe0 g_011cd538;
-extern GlobalObject_0045cfe0 g_011cdde0;
+extern ConstructIntSetting_GlobalObject iSoundLevelSilent;
+extern ConstructIntSetting_GlobalObject iSoundLevelNormal;
+extern ConstructIntSetting_GlobalObject iSoundLevelLoud;
 
 // Returns the int value of one of three global objects selected by the member at offset 0x40.
 // @fnv 0x0058e790
@@ -446,13 +451,13 @@ int BGSImpactData::GetGlobalValue()
     switch (Data.m_eSoundLevel)
     {
     case 2:
-        result = *g_011cd3b4.Int();
+        result = *iSoundLevelSilent.Int();
         break;
     case 1:
-        result = *g_011cd538.Int();
+        result = *iSoundLevelNormal.Int();
         break;
     case 0:
-        result = *g_011cdde0.Int();
+        result = *iSoundLevelLoud.Int();
         break;
     }
     return result;

@@ -12,14 +12,14 @@ struct KFModel
 struct NiPointer_KFModel
 {
     KFModel* m_pObject;
-    NiPointer_KFModel& UpdateState_0044b070(KFModel* pObject);
+    NiPointer_KFModel& AssignKFModelPointer(KFModel* pObject);
 };
 
 // @fnv 0x0044b070
-// src: GUESS 0x0044b070 (confidence: low)
+// src: GUESS 0x0044b070 (confidence: high)
 // pdb: NiPointer<KFModel>::operator= | ModelLoader.obj | debug, call graph, high
 // pdb params: pObject
-NiPointer_KFModel& NiPointer_KFModel::UpdateState_0044b070(KFModel* pObject)
+NiPointer_KFModel& NiPointer_KFModel::AssignKFModelPointer(KFModel* pObject)
 {
     if (m_pObject != pObject)
     {
@@ -42,13 +42,13 @@ struct LoadedFile
 struct NiPointer_LoadedFile
 {
     LoadedFile* m_pObject;
-    NiPointer_LoadedFile& AssignRetainedObject_0044b220(LoadedFile* pObject);
+    NiPointer_LoadedFile& AssignRetainedObject(LoadedFile* pObject);
 };
 // @fnv 0x0044b220
 // src: GUESS 0x0044b220 (confidence: medium)
 // pdb: NiPointer<LoadedFile>::operator= | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: pObject
-NiPointer_LoadedFile& NiPointer_LoadedFile::AssignRetainedObject_0044b220(LoadedFile* pObject)
+NiPointer_LoadedFile& NiPointer_LoadedFile::AssignRetainedObject(LoadedFile* pObject)
 {
     if (m_pObject != pObject)
     {
@@ -266,7 +266,7 @@ struct BSBase
     BSBase(int aePriority);
 };
 
-struct FUN_00c3c590 : BSBase
+struct QueuedFile_View : BSBase
 {
     virtual void vfn_0();
     virtual void vfn_4();
@@ -274,13 +274,14 @@ struct FUN_00c3c590 : BSBase
     RefPtr m_1c;
     int m_20;
     int m_24;
-    FUN_00c3c590(int aePriority);
+    QueuedFile_View(int aePriority);
 };
 
 // @fnv 0x00c3c590
+// src: XBOX_DEBUG_PDB 0x00c3c590
 // pdb: QueuedFile::QueuedFile | QueuedFiles.obj | debug, call graph, high
 // pdb params: aePriority
-FUN_00c3c590::FUN_00c3c590(int aePriority) : BSBase(aePriority)
+QueuedFile_View::QueuedFile_View(int aePriority) : BSBase(aePriority)
 {
     RefPtr* p;
     RefObj* kObj;

@@ -22,6 +22,7 @@ bool __fastcall Character_GetTrespassing(Character* self)
 }
 
 // @fnv 0x008d34b0
+// src: XBOX_DEBUG_PDB 0x008d34b0
 // pdb: Character::InitLoadGame | Character.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
 void Character::InitLoadGame(BGSLoadFormBuffer* buffer)
@@ -30,6 +31,7 @@ void Character::InitLoadGame(BGSLoadFormBuffer* buffer)
 }
 
 // @fnv 0x008d34d0
+// src: XBOX_DEBUG_PDB 0x008d34d0
 // pdb: Character::FinishLoadGame | Character.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
 void Character::ApplyLoadBuffer(BGSLoadFormBuffer* buffer)
@@ -45,6 +47,7 @@ MagicTarget* Character::GetMagicTarget()
 }
 
 // @fnv 0x008d34f0
+// src: XBOX_DEBUG_PDB 0x008d34f0
 // pdb: Character::Revert | Character.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
 void Character::Revert(BGSLoadFormBuffer* buffer)
@@ -58,6 +61,7 @@ void Character::Revert(BGSLoadFormBuffer* buffer)
 }
 
 // @fnv 0x009698a0
+// src: XBOX_RETAIL_PDB 0x009698a0
 // pdb: PlayerCharacter::GetMediaLocationController | PlayerCharacter.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb locals: pMarker
 void* Character::GetCurrentMusicMarker()
@@ -79,6 +83,7 @@ return_zero:
 }
 
 // @fnv 0x008d33f0
+// src: XBOX_DEBUG_PDB 0x008d33f0
 // pdb: Character::LoadGame | Character.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: ptempData
@@ -126,41 +131,42 @@ void __fastcall Character_SetFlyInventoryWeight(Character* this_ptr, float value
 }
 
 extern double _gModifierZero;
-struct FUN_009dcc80_target
+struct GetVec_target
 {
     NiPoint3 GetVec(float);
 };
-struct FUN_008b3b30_shell
+struct GetAnticipatedLocation_Class
 {
     NiPoint3* GetAddTopicList();
     NiPoint3 Actor_GetAnticipatedLocation(float f);
 };
 // Returns the stored point when f is not above _gModifierZero, otherwise delegates to the object at offset 0x190 with f.
 // @fnv 0x008b3b30
-// src: COMMUNITY 0x008b3b30
+// src: GUESS 0x008b3b30 (confidence: medium)
 // pdb: Actor::RotateActor | Actor.obj | debug, object-file run extension, low
 // pdb params: afTargetAngle, abForceTurn
-NiPoint3 FUN_008b3b30_shell::Actor_GetAnticipatedLocation(float f)
+NiPoint3 GetAnticipatedLocation_Class::Actor_GetAnticipatedLocation(float f)
 {
     if (f <= _gModifierZero)
     {
         return *GetAddTopicList();
     }
-    return (*(FUN_009dcc80_target**)((char*)this + 0x190))->GetVec(f);
+    return (*(GetVec_target**)((char*)this + 0x190))->GetVec(f);
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_008d1f10_shell : public Character
+struct ScalarDeletingDestructor_Class : public Character
 {
-    void FUN_008d2060();
-    FUN_008d1f10_shell* FUN_008d1f10(unsigned int aiFlags);
+    void Character_Destruct();
+    ScalarDeletingDestructor_Class* ScalarDeletingDestructor(unsigned int aiFlags);
 };
-// Calls FUN_008d2060, then deallocates this if bit 0 of aiFlags is set, and returns this.
+// Calls Character_Destruct, then deallocates this if bit 0 of aiFlags is set, and returns this.
 // @fnv 0x008d1f10
+// src: EXE 0x008d1f10
 // pdb: Character::`scalar deleting destructor' | Character.obj | retail, object-file run extension, low
-FUN_008d1f10_shell* FUN_008d1f10_shell::FUN_008d1f10(unsigned int aiFlags)
+ScalarDeletingDestructor_Class* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int aiFlags)
 {
-    FUN_008d2060();
+    Character_Destruct();
     if (aiFlags & 1)
     {
         _Deallocate(this);
@@ -169,16 +175,16 @@ FUN_008d1f10_shell* FUN_008d1f10_shell::FUN_008d1f10(unsigned int aiFlags)
 }
 
 int __cdecl CombatFormulas_CalcHandToHandDamage(void*, int, float*, float*);
-struct FUN_008d24a0_shell : public Character
+struct GetAttackDamage_Class : public Character
 {
     int Character_GetAttackDamage();
 };
-// Calls FUN_00646310 on the object at offset 0xa4 to fill fx and fy, then returns fx as an int.
+// Calls CalcHandToHandDamage on the object at offset 0xa4 to fill fx and fy, then returns fx as an int.
 // @fnv 0x008d24a0
-// src: COMMUNITY 0x008d24a0
+// src: XBOX_RETAIL_PDB 0x008d24a0
 // pdb: Character::GetAttackDamage | Character.obj | retail, upstream name already matches, high
 // pdb locals: ffatigueDamage, fhealthDamage
-int FUN_008d24a0_shell::Character_GetAttackDamage()
+int GetAttackDamage_Class::Character_GetAttackDamage()
 {
     float fx = 0.0f;
     float fy = 0.0f;
@@ -186,7 +192,7 @@ int FUN_008d24a0_shell::Character_GetAttackDamage()
     return (int)fx;
 }
 
-struct FUN_008d32b0_shell : public Character
+struct Character_GetSaveSize_Class : public Character
 {
     unsigned short Actor_GetSaveSize(unsigned int);
     unsigned short Character_GetSaveSize(unsigned int aiFlags);
@@ -196,57 +202,57 @@ struct FUN_008d32b0_shell : public Character
 // pdb: Character::Revert | Character.obj | retail, object-file run extension, low
 // pdb note: debug build links it to Character::GetSaveSize
 // pdb params: aiFlags
-unsigned short FUN_008d32b0_shell::Character_GetSaveSize(unsigned int aiFlags)
+unsigned short Character_GetSaveSize_Class::Character_GetSaveSize(unsigned int aiFlags)
 {
     unsigned short isize = 0;
     isize += Actor_GetSaveSize(aiFlags);
     return isize;
 }
 
-struct FUN_008a9380_target
+struct Actor_target
 {
     void SaveActorData(unsigned int);
 };
-struct FUN_008d32f0_shell
+struct SaveGame_Class
 {
     void Character_SaveGame(unsigned int apSaveGameBuffer);
 };
 // @fnv 0x008d32f0
-// src: XBOX_PDB 0x008d32f0
+// src: XBOX_RETAIL_PDB 0x008d32f0
 // pdb: Character::SaveGame | Character.obj | retail, upstream name already matches, high
 // pdb params: aiFlags
-void FUN_008d32f0_shell::Character_SaveGame(unsigned int apSaveGameBuffer)
+void SaveGame_Class::Character_SaveGame(unsigned int apSaveGameBuffer)
 {
-    ((FUN_008a9380_target*)this)->SaveActorData(apSaveGameBuffer);
+    ((Actor_target*)this)->SaveActorData(apSaveGameBuffer);
 }
 
-struct FUN_008d3310_shell : public Character
+struct LoadGame_Class : public Character
 {
     void Actor_LoadGame(unsigned int, unsigned int);
     void Character_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags);
 };
 // @fnv 0x008d3310
-// src: XBOX_PDB 0x008d3310
+// src: XBOX_RETAIL_PDB 0x008d3310
 // pdb: Character::LoadGame | Character.obj | retail, upstream name already matches, high
 // pdb params: aiFlags, aiCurrentFlags
-void FUN_008d3310_shell::Character_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
+void LoadGame_Class::Character_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     Actor_LoadGame(aiFlags, aiCurrentFlags);
 }
 
 #include "../../../include/TESSaveLoadGame.h"
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-struct FUN_008d3330_shell : public Character
+struct Revert_Class : public Character
 {
     void Actor_RevertTES(unsigned int);
     void Character_RevertTES(unsigned int apLoadGameBuffer);
 };
-// Calls FUN_008aa210 with aiFlags, then if g_TESSaveLoadGame->FUN_0055f5b0() succeeds, sets two floats to -1.0f.
+// Calls Revert with aiFlags, then if g_TESSaveLoadGame->TESSaveLoadGame_GetRevertBefore() succeeds, sets two floats to -1.0f.
 // @fnv 0x008d3330
-// src: COMMUNITY 0x008d3330
+// src: XBOX_RETAIL_PDB 0x008d3330
 // pdb: Character::Revert | Character.obj | retail, object-file run extension, high
 // pdb params: aiFlags
-void FUN_008d3330_shell::Character_RevertTES(unsigned int apLoadGameBuffer)
+void Revert_Class::Character_RevertTES(unsigned int apLoadGameBuffer)
 {
     Actor_RevertTES(apLoadGameBuffer);
     if (g_TESSaveLoadGame->TESSaveLoadGame_GetRevertBefore())
@@ -256,57 +262,58 @@ void FUN_008d3330_shell::Character_RevertTES(unsigned int apLoadGameBuffer)
     }
 }
 
-struct FUN_008d3380_shell : public Character
+struct InitLoadGame_Class_008d3380 : public Character
 {
     void Actor_InitLoadGame(unsigned int, unsigned int);
     void Character_InitLoadGame(unsigned int, unsigned int);
 };
 // @fnv 0x008d3380
-// src: XBOX_PDB 0x008d3380
+// src: XBOX_DEBUG_PDB 0x008d3380
 // pdb: Character::InitLoadGame | Character.obj | debug, object-file gap fill, medium
 // pdb params: aiFlags, aiOldFlags
-void FUN_008d3380_shell::Character_InitLoadGame(unsigned int a, unsigned int b)
+void InitLoadGame_Class_008d3380::Character_InitLoadGame(unsigned int a, unsigned int b)
 {
     Actor_InitLoadGame(a, b);
 }
 
-struct FUN_008d33a0_shell : public Character
+struct SaveGame_Class_008d33a0 : public Character
 {
     void Actor_SaveGame(BGSSaveFormBuffer*);
     void SaveFormData(BGSSaveFormBuffer*);
 };
-// Calls FUN_008aaf40, then saves the two bytes at offsets 0x1c0 and 0x1c1 of this into the save buffer.
+// Calls SaveGame, then saves the two bytes at offsets 0x1c0 and 0x1c1 of this into the save buffer.
 // @fnv 0x008d33a0
+// src: XBOX_DEBUG_PDB 0x008d33a0
 // pdb: Character::SaveGame | Character.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
-void FUN_008d33a0_shell::SaveFormData(BGSSaveFormBuffer* apSaveGameBuffer)
+void SaveGame_Class_008d33a0::SaveFormData(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     Actor_SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData((char*)this + 0x1c0, 1, 0);
     apSaveGameBuffer->SaveData((char*)this + 0x1c1, 1, 0);
 }
 
-struct FUN_009396f0_shell
+struct SetFieldD64_Class
 {
     void SetFieldD64(int value);
 };
 // @fnv 0x009396f0
-void FUN_009396f0_shell::SetFieldD64(int value)
+void SetFieldD64_Class::SetFieldD64(int value)
 {
     *(int*)((char*)this + 0xd64) = value;
 }
 
 bool __fastcall PlayerCharacter_IsActually3rdPerson(bool*);
-struct FUN_00950ad0_shell : public PlayerCharacter
+struct GetCurrentBiped_Class : public PlayerCharacter
 {
     BipedAnim* GetBipedAnimation(bool);
     BipedAnim* PlayerCharacter_GetCurrentBiped();
 };
-// Returns the BipedAnim for the player, choosing the variant based on the result of FUN_00524d10(this).
+// Returns the BipedAnim for the player, choosing the variant based on the result of PlayerCharacter_IsActually3rdPerson(this).
 // @fnv 0x00950ad0
-// src: COMMUNITY 0x00950ad0
+// src: XBOX_DEBUG_PDB 0x00950ad0
 // pdb: PlayerCharacter::GetCurrentBiped | PlayerCharacter.obj | debug, upstream name already matches, high
-BipedAnim* FUN_00950ad0_shell::PlayerCharacter_GetCurrentBiped()
+BipedAnim* GetCurrentBiped_Class::PlayerCharacter_GetCurrentBiped()
 {
     return GetBipedAnimation(!PlayerCharacter_IsActually3rdPerson((bool*)this));
 }
@@ -323,15 +330,16 @@ struct MusicMarkerReference
 typedef char _sizecheck_AudioMarkerInfo[sizeof(MusicMarkerReference) == 8 ? 1 : -1];
 #endif
 #line 322
-struct FUN_009698a0_shell : public PlayerCharacter
+struct GetMediaLocationController_Class : public PlayerCharacter
 {
     MediaLocationController* GetMediaLocationController();
 };
 
 // @fnv 0x009698a0
+// src: XBOX_RETAIL_PDB 0x009698a0
 // pdb: PlayerCharacter::GetMediaLocationController | PlayerCharacter.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb locals: pMarker
-MediaLocationController* FUN_009698a0_shell::GetMediaLocationController()
+MediaLocationController* GetMediaLocationController_Class::GetMediaLocationController()
 {
     if (*(MusicMarkerReference**)((char*)this + 0x7dc) && *(AudioMarkerDataCalls**)(*(char**)((char*)this + 0x7dc) + 4))
     {
@@ -435,17 +443,17 @@ struct Slot12cHolder
     virtual void Method12c(TESObjectREFR*);
 };
 
-struct FUN_008b1910_shell
+struct Actor_View
 {
     TESObjectREFR* Actor_SetUpTalkingActivatorActor(TESObjectREFR* apTarget, TESObjectREFR*& aptalkingactivator);
 };
 
 // @fnv 0x008b1910
-// src: COMMUNITY 0x008b1910
+// src: XBOX_RETAIL_PDB 0x008b1910
 // pdb: Actor::SetUpTalkingActivatorActor | Actor.obj | retail, upstream name already matches, high
 // pdb params: apTarget, aptalkingactivator
 // pdb locals: pactitalk, pextratalk
-TESObjectREFR* FUN_008b1910_shell::Actor_SetUpTalkingActivatorActor(TESObjectREFR* apTarget, TESObjectREFR*& aptalkingactivator)
+TESObjectREFR* Actor_View::Actor_SetUpTalkingActivatorActor(TESObjectREFR* apTarget, TESObjectREFR*& aptalkingactivator)
 {
     BGSTalkingActivator* m_pLinkedReference = (BGSTalkingActivator*)((TESObject*)apTarget)->GetNext();
     ((ExtraDataList_Accessor*)apTarget->GetExtraData())->ExtraDataList_SetTalkingActorExtra(m_pLinkedReference, apTarget);
@@ -469,7 +477,7 @@ struct TopicH
     NiPoint3* GetAddTopicList();
 };
 
-struct FUN_00968690_shell : public Character
+struct PlayerCharacter_GetAnticipatedLocation_Class : public Character
 {
     NiPoint3 PlayerCharacter_GetAnticipatedLocation(float f);
 };
@@ -479,7 +487,7 @@ struct FUN_00968690_shell : public Character
 // pdb: PlayerCharacter::CalculateAnticipatedLocation | PlayerCharacter.obj | retail, object-file run extension, low
 // pdb params: afDeltaT
 // pdb locals: velocity, futureLocation
-NiPoint3 FUN_00968690_shell::PlayerCharacter_GetAnticipatedLocation(float f)
+NiPoint3 PlayerCharacter_GetAnticipatedLocation_Class::PlayerCharacter_GetAnticipatedLocation(float f)
 {
     NiPoint3 kPos = *(NiPoint3*)((TopicH*)this)->GetAddTopicList();
     NiPoint3 kMotionVelocity;
@@ -492,45 +500,46 @@ NiPoint3 FUN_00968690_shell::PlayerCharacter_GetAnticipatedLocation(float f)
 }
 
 
-struct FUN_0087d4a0
+struct Actor_Class
 {
-    FUN_0087d4a0(bool value);
-    ~FUN_0087d4a0();
+    Actor_Class(bool value);
+    ~Actor_Class();
 };
 
-struct FUN_008d1f40_t : public FUN_0087d4a0
+struct Character_View : public Actor_Class
 {
-    FUN_008d1f40_t(bool abadd);
+    Character_View(bool abadd);
 };
 
 struct CharacterCallStandin
 {
-    void FUN_008d4e80();
+    void InvalidateArmorValues();
 };
 
-extern int DAT_0108695c;
-extern int DAT_010869a4;
-extern int DAT_010869d4;
-extern int DAT_01086a0c;
-extern int DAT_01086a60;
-extern int DAT_01086a6c;
+extern int Character_vtable;
+extern int Character_vtable_010869a4;
+extern int Character_vtable_010869d4;
+extern int Character_vtable_01086a0c;
+extern int Character_vtable_01086a60;
+extern int Character_vtable_01086a6c;
 
 // @fnv 0x008d1f40
+// src: XBOX_RETAIL_PDB 0x008d1f40
 // pdb: Character::Character | Character.obj | retail, call graph (shared callers), high
-FUN_008d1f40_t::FUN_008d1f40_t(bool abadd) : FUN_0087d4a0(abadd)
+Character_View::Character_View(bool abadd) : Actor_Class(abadd)
 {
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_01086a6c);
-    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x18) = reinterpret_cast<int>(&DAT_01086a60);
-    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x88) = reinterpret_cast<int>(&DAT_01086a0c);
-    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x94) = reinterpret_cast<int>(&DAT_010869d4);
-    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xA4) = reinterpret_cast<int>(&DAT_010869a4);
-    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xA8) = reinterpret_cast<int>(&DAT_0108695c);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&Character_vtable_01086a6c);
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x18) = reinterpret_cast<int>(&Character_vtable_01086a60);
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x88) = reinterpret_cast<int>(&Character_vtable_01086a0c);
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x94) = reinterpret_cast<int>(&Character_vtable_010869d4);
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xA4) = reinterpret_cast<int>(&Character_vtable_010869a4);
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xA8) = reinterpret_cast<int>(&Character_vtable);
 
     reinterpret_cast<TESForm*>(this)->SetFormType(static_cast<ENUM_FORM_ID>(0x3B));
 
     *reinterpret_cast<BipedAnim**>(reinterpret_cast<char*>(this) + 0x1B4) = 0;
 
-    reinterpret_cast<CharacterCallStandin*>(this)->FUN_008d4e80();
+    reinterpret_cast<CharacterCallStandin*>(this)->InvalidateArmorValues();
 
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x1C1) = 0;
     *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x1C4) = -1.0f;
@@ -542,7 +551,7 @@ FUN_008d1f40_t::FUN_008d1f40_t(bool abadd) : FUN_0087d4a0(abadd)
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x144) = 0;
 }
 
-struct FUN_00573150_shell
+struct TESObjectREFR_View
 {
     virtual void v0()
     {}
@@ -795,8 +804,9 @@ struct FUN_00573150_shell
 };
 
 // @fnv 0x00573150
+// src: XBOX_DEBUG_PDB 0x00573150
 // pdb: TESObjectREFR::GetCurrentBiped | TESObjectREFR.obj | debug, object-file gap fill, medium
-void FUN_00573150_shell::CallLastVirtualMethod()
+void TESObjectREFR_View::CallLastVirtualMethod()
 {
     v122();
 }
@@ -843,9 +853,9 @@ struct Audio
     BSSoundHandle GetHandle(const char*, int, int);
 };
 Audio* GetAudio();
-extern Setting DAT_011e060c;
-extern Setting DAT_011d8928;
-extern const double DAT_01017a40;
+extern Setting fDBVoiceAttenuationIn2D;
+extern Setting bGeneralSubtitles;
+extern const double g_d100_01017a40;
 void Callback();
 
 void __cdecl MobileObject_SayToCallBack(unsigned int, int);
@@ -1291,6 +1301,7 @@ struct Self
 
 // Creates a Proc from arg, registers a callback or builds an audio handle from the sub-object's name, plays it, and optionally spawns it.
 // @fnv 0x008a1bd0
+// src: XBOX_DEBUG_PDB 0x008a1bd0
 // pdb: Actor::VoiceSoundFunction | Actor.obj | debug, object-file gap fill, medium
 // pdb params: apTopic, apTarget, abPlayerhead, abNeverSubtitle, abForceCorrectDuration, abSayTo
 // pdb locals: aSoundHand, pVoice, ftime, pResponse, ptopicinfo, bnosound, handle, isoundFileID, mgr, wavFileName, loc
@@ -1346,7 +1357,7 @@ BSSoundHandle Self::PlaySoundOnObject(Arg* arg, int p2, bool p3, bool abSkipSpaw
                     }
                     else
                     {
-                        result.SetStaticAttenuation(static_cast<unsigned short>((int)(*DAT_011e060c.GetFloat() * DAT_01017a40)));
+                        result.SetStaticAttenuation(static_cast<unsigned short>((int)(*fDBVoiceAttenuationIn2D.GetFloat() * g_d100_01017a40)));
                     }
                     result.Play(false);
                     if (abWithCallback)
@@ -1362,7 +1373,7 @@ BSSoundHandle Self::PlaySoundOnObject(Arg* arg, int p2, bool p3, bool abSkipSpaw
                     MobileObject_SayToCallBack(GetID(), 1);
                 }
             }
-            if (*DAT_011d8928.Bool() || Check())
+            if (*bGeneralSubtitles.Bool() || Check())
             {
                 if (!abSkipSpawn)
                 {
@@ -1376,12 +1387,12 @@ BSSoundHandle Self::PlaySoundOnObject(Arg* arg, int p2, bool p3, bool abSkipSpaw
     return result;
 }
 
-struct FUN_008ac850_object
+struct SetCombatGroup_Class
 {
     void __thiscall SetWaterForm(void* value);
 };
 
-struct FUN_008ac850_owner
+struct Actor_owner
 {
     virtual void* f0000();
     virtual void* f0001();
@@ -1649,20 +1660,20 @@ struct FUN_008ac850_owner
     virtual void* f0263();
     virtual void* f0264();
     virtual void* f0265();
-    virtual FUN_008ac850_object* f0266();
+    virtual SetCombatGroup_Class* f0266();
 
     void __thiscall Actor_SetCombatGroup(void* apGroup);
 };
 
 // Retrieves the object via f0266 and, if non-null, forwards value to its SetWaterForm method.
 // @fnv 0x008ac850
-// src: COMMUNITY 0x008ac850
+// src: XBOX_RETAIL_PDB 0x008ac850
 // pdb: Actor::SetCombatGroup | Actor.obj | retail, upstream name already matches, high
 // pdb params: apGroup
 // pdb locals: pcombatController
-void __thiscall FUN_008ac850_owner::Actor_SetCombatGroup(void* apGroup)
+void __thiscall Actor_owner::Actor_SetCombatGroup(void* apGroup)
 {
-    FUN_008ac850_object* object = f0266();
+    SetCombatGroup_Class* object = f0266();
     if (object != 0)
         object->SetWaterForm(apGroup);
 }
@@ -1687,19 +1698,20 @@ class PoolEntryArray
     void SetAt(unsigned int uiIndex, PoolEntry* const& rpEntry);
 };
 
-class FUN_0096a850 : public PoolEntryArray
+class ConstructPooledEntryMap_Class : public PoolEntryArray
 {
   public:
     void* m_apActive[4];
     void* m_apPending[4];
     void* m_apFree[4];
 
-    FUN_0096a850();
+    ConstructPooledEntryMap_Class();
 };
 
 // Constructs a PoolEntryArray with size 1000, nulls all 1000 entries, and clears the four active, pending and free slots.
 // @fnv 0x0096a850
-FUN_0096a850::FUN_0096a850() : PoolEntryArray(0, 1)
+// src: GUESS 0x0096a850 (confidence: low)
+ConstructPooledEntryMap_Class::ConstructPooledEntryMap_Class() : PoolEntryArray(0, 1)
 {
     SetSize(1000);
     for (unsigned int i = 0; i < 1000; i++)
@@ -2128,17 +2140,17 @@ struct ActorAVUpdater
     void UpdateAV(int aiAV, bool abFlag);
 };
 
-struct FUN_0093a8f0_shell : public Actor
+struct PlayerCharacter_View : public Actor
 {
     void PlayerCharacter_ModActorBaseValueI(int aiAV, int aiAmount);
 };
 
 // @fnv 0x0093a8f0
-// src: COMMUNITY 0x0093a8f0
+// src: XBOX_DEBUG_PDB 0x0093a8f0
 // pdb: PlayerCharacter::ModActorBaseValue | PlayerCharacter.obj | debug, object-file gap fill, medium
 // pdb params: aiWhich, aiValue
 // pdb locals: foldValue, foverride, boverride
-void FUN_0093a8f0_shell::PlayerCharacter_ModActorBaseValueI(int aiAV, int aiAmount)
+void PlayerCharacter_View::PlayerCharacter_ModActorBaseValueI(int aiAV, int aiAmount)
 {
     float fOld = IsAVModifiable(aiAV) ? GetCurrentActorValue((ActorValue::Index)aiAV) : 0.0f;
     bool bFound4 = false;
@@ -2164,11 +2176,11 @@ struct XA8a
 };
 struct XAObj
 {
-    void FUN_00826b40(int);
-    void FUN_00826b90(int);
+    void SetMustReachLocation_00826b40(int);
+    void SetMustComplete_00826b90(int);
     void SetPackageLocation(void*);
-    void FUN_00984f60(int);
-    void* FUN_00671d10(int);
+    void FORenderedTerminal_Construct_00984f60(int);
+    void* GetData_00671d10(int);
     void SetPackageTarget(void*);
 };
 struct XPObj
@@ -2192,9 +2204,9 @@ struct XVObj
 };
 struct XTmpObj
 {
-    void FUN_006800b0();
-    void FUN_00680110();
-    void FUN_00403550();
+    void SetTargetKind();
+    void SetTargReference();
+    void SetFlags();
 };
 struct XMember
 {
@@ -2810,13 +2822,13 @@ struct XObj
     void PlayerCharacter_InitiateCannibalPackage(void* apTarget);
     void PlayerCharacter_SetAIControlledPackage(int);
     void PlayerCharacter_ForceTemp3rdPerson(int);
-    XUpdatable* FUN_008d8520();
+    XUpdatable* BSShaderNoLightingProperty_GetBaseTexture();
     void* unk04[25];
     XMember* member68;
 };
 
 // @fnv 0x009694d0
-// src: COMMUNITY 0x009694d0
+// src: XBOX_RETAIL_PDB 0x009694d0
 // pdb: PlayerCharacter::InitiateCannibalPackage | PlayerCharacter.obj | retail, upstream name already matches, high
 // pdb params: apTarget
 // pdb locals: pnew, ploc, ppack
@@ -2829,8 +2841,8 @@ void XObj::PlayerCharacter_InitiateCannibalPackage(void* apTarget)
     member68->Attach(0, this);
     member68->Detach(0);
     XAObj* A5 = (XAObj*)CreatePackageByType(0x26);
-    A5->FUN_00826b40(1);
-    A5->FUN_00826b90(1);
+    A5->SetMustReachLocation_00826b40(1);
+    A5->SetMustComplete_00826b90(1);
     XPObj* P = new XPObj;
     P->PackageLocation_SetLocType(0);
     P->PackageLocation_SetLocReference(this);
@@ -2839,11 +2851,11 @@ void XObj::PlayerCharacter_InitiateCannibalPackage(void* apTarget)
     XVObj* X = new XVObj;
     A5->SetPackageTarget(X);
     delete X;
-    A5->FUN_00984f60(0x2F);
-    ((XTmpObj*)A5->FUN_00671d10(0))->FUN_006800b0();
-    ((XTmpObj*)A5->FUN_00671d10((int)apTarget))->FUN_00680110();
-    ((XTmpObj*)A5->FUN_00671d10(0))->FUN_00403550();
-    FUN_008d8520()->Update();
+    A5->FORenderedTerminal_Construct_00984f60(0x2F);
+    ((XTmpObj*)A5->GetData_00671d10(0))->SetTargetKind();
+    ((XTmpObj*)A5->GetData_00671d10((int)apTarget))->SetTargReference();
+    ((XTmpObj*)A5->GetData_00671d10(0))->SetFlags();
+    BSShaderNoLightingProperty_GetBaseTexture()->Update();
     Finish(A5, 0, 1);
 }
 
@@ -2882,7 +2894,7 @@ struct OtherBF : SlotsBF<133, EmptyBF>
 };
 struct TargetBF
 {
-    bool FUN_00678610();
+    bool IsInterruptPackage();
 };
 struct LocBF
 {
@@ -2896,33 +2908,33 @@ struct DataBF
     char data[16];
     DataBF();
     ~DataBF();
-    void FUN_006800b0(int);
-    void FUN_00680110(void*);
-    void FUN_00403550(int);
+    void SetTargetKind(int);
+    void SetTargReference(void*);
+    void SetFlags(int);
 };
 struct PackBF
 {
     void SetPackageType(int);
-    void FUN_00826b40(bool);
-    void FUN_00826b90(bool);
+    void SetMustReachLocation_00826b40(bool);
+    void SetMustComplete_00826b90(bool);
     void SetPackageLocation(LocBF*);
     void SetPackageTarget(DataBF*);
-    void FUN_00984f60(int);
-    DataBF* FUN_00671d10();
+    void FORenderedTerminal_Construct_00984f60(int);
+    DataBF* GetData_00671d10();
 };
 void* __cdecl CreatePackageByType(int);
 struct GlobalBF
 {
     void PlayerCharacter_IssueStealWarning();
 };
-extern "C" char DAT_011dea3c;
+extern "C" char g_thePlayer_011dea3c_2;
 // Actor.h lacks this package-assignment method; inherit its checked layout without duplicating it.
 struct PackageAssignment : Actor
 {
     void Actor_InitiateStealWarning(void*, int);
 };
 // @fnv 0x008bf7b0
-// src: XBOX_PDB 0x008bf7b0
+// src: XBOX_RETAIL_PDB 0x008bf7b0
 // pdb: Actor::InitiateStealWarning | Actor.obj | retail, upstream name already matches, high
 // pdb params: apActor, apOwner
 // pdb locals: pnew, pTempPack, ploc, ppack
@@ -2933,12 +2945,12 @@ void PackageAssignment::Actor_InitiateStealWarning(void* apActor, int apOwner)
     ((OtherBF*)pCurrentProcess)->reset();
     ((ProcBF*)GetProcess())->set(true);
     void* old3 = ((ProcBF*)GetProcess())->get();
-    if (FUN_009344a0() && ((TargetBF*)FUN_009344a0())->FUN_00678610())
+    if (MobileObject_GetCurrentPackage() && ((TargetBF*)MobileObject_GetCurrentPackage())->IsInterruptPackage())
         Unk_A2();
     PackBF* pack = (PackBF*)CreatePackageByType(0x22);
     pack->SetPackageType(0x22);
-    pack->FUN_00826b40(true);
-    pack->FUN_00826b90(true);
+    pack->SetMustReachLocation_00826b40(true);
+    pack->SetMustComplete_00826b90(true);
     LocBF* loc = new LocBF;
     loc->PackageLocation_SetLocReference(apActor);
     pack->SetPackageLocation(loc);
@@ -2946,15 +2958,15 @@ void PackageAssignment::Actor_InitiateStealWarning(void* apActor, int apOwner)
     DataBF* kDat = new DataBF;
     pack->SetPackageTarget(kDat);
     delete kDat;
-    pack->FUN_00984f60(0x2a);
-    pack->FUN_00671d10()->FUN_006800b0(0);
-    pack->FUN_00671d10()->FUN_00680110(apActor);
-    pack->FUN_00671d10()->FUN_00403550(0);
+    pack->FORenderedTerminal_Construct_00984f60(0x2a);
+    pack->GetData_00671d10()->SetTargetKind(0);
+    pack->GetData_00671d10()->SetTargReference(apActor);
+    pack->GetData_00671d10()->SetFlags(0);
     ((ProcBF*)GetProcess())->clear();
     ((ProcBF*)GetProcess())->update(this);
     // Slot 0x2f4 takes a package and two flags; the shared Unk_BD declaration lacks its arguments.
     ((XObj*)this)->Finish((XAObj*)pack, 0, 1);
-    (*(GlobalBF**)&DAT_011dea3c)->PlayerCharacter_IssueStealWarning();
+    (*(GlobalBF**)&g_thePlayer_011dea3c_2)->PlayerCharacter_IssueStealWarning();
 }
 
 struct AssignedProcess
@@ -3557,22 +3569,22 @@ struct AssignedActorView
 };
 struct AssignedPackageView
 {
-    bool FUN_00678610();
+    bool IsInterruptPackage();
 };
 struct AssignedTargetView;
 struct AssignedPackageDataView
 {
-    AssignedTargetView* FUN_00671d10();
+    AssignedTargetView* GetData_00671d10();
 };
 struct AssignedTargetView
 {
-    void FUN_006800b0(int);
-    void FUN_00680110(void*);
-    void FUN_00403550(unsigned int);
+    void SetTargetKind(int);
+    void SetTargReference(void*);
+    void SetFlags(unsigned int);
 };
 struct AssignedExtraView
 {
-    void AllocateStorage_0041c930(void*, unsigned int, unsigned int, bool, bool, bool);
+    void SetPackageExtra(void*, unsigned int, unsigned int, bool, bool, bool);
 };
 struct AssignedArgument
 {
@@ -3581,12 +3593,12 @@ struct AssignedArgument
 struct AssignedCharacter : Character
 {
     bool Actor_IsInCombat();
-    AssignedPackageView* FUN_009344a0();
+    AssignedPackageView* MobileObject_GetCurrentPackage();
     AssignedExtraView* BSFile_GetDevice();
     void Character_InitiateCannibalPackage(AssignedArgument* argument);
 };
 // @fnv 0x008d2a80
-// src: COMMUNITY 0x008d2a80
+// src: XBOX_DEBUG_PDB 0x008d2a80
 // pdb: Character::InitiateCannibal | Character.obj | debug, object-file gap fill, medium
 // pdb params: apTarget
 // pdb locals: pnew, pTempPack, ploc, ppack
@@ -3597,14 +3609,14 @@ void AssignedCharacter::Character_InitiateCannibalPackage(AssignedArgument* argu
     ((AssignedProcess*)pCurrentProcess)->Attach(0, this);
     ((AssignedProcess*)GetProcess())->Detach(0);
     void* previousTarget = ((AssignedProcess*)GetProcess())->GetTarget();
-    if (FUN_009344a0() && FUN_009344a0()->FUN_00678610())
+    if (MobileObject_GetCurrentPackage() && MobileObject_GetCurrentPackage()->IsInterruptPackage())
         ((AssignedActorView*)this)->Reset();
     // Location data installed into the travel package.
     XPObj* package;
     // AI package for travel to the supplied location.
     XAObj* location = (XAObj*)CreatePackageByType(38);
-    location->FUN_00826b40(1);
-    location->FUN_00826b90(1);
+    location->SetMustReachLocation_00826b40(1);
+    location->SetMustComplete_00826b90(1);
     package = new XPObj;
     package->PackageLocation_SetLocType(0);
     package->PackageLocation_SetLocReference(this);
@@ -3613,14 +3625,14 @@ void AssignedCharacter::Character_InitiateCannibalPackage(AssignedArgument* argu
     XVObj* target = new XVObj;
     location->SetPackageTarget(target);
     delete target;
-    location->FUN_00984f60(47);
-    ((AssignedPackageDataView*)location)->FUN_00671d10()->FUN_006800b0(0);
-    ((AssignedPackageDataView*)location)->FUN_00671d10()->FUN_00680110(argument);
-    ((AssignedPackageDataView*)location)->FUN_00671d10()->FUN_00403550(0);
+    location->FORenderedTerminal_Construct_00984f60(47);
+    ((AssignedPackageDataView*)location)->GetData_00671d10()->SetTargetKind(0);
+    ((AssignedPackageDataView*)location)->GetData_00671d10()->SetTargReference(argument);
+    ((AssignedPackageDataView*)location)->GetData_00671d10()->SetFlags(0);
     ((AssignedProcess*)GetProcess())->Update();
     if (((AssignedProcess*)pCurrentProcess)->GetTarget())
     {
-        BSFile_GetDevice()->AllocateStorage_0041c930(
+        BSFile_GetDevice()->SetPackageExtra(
             ((AssignedProcess*)pCurrentProcess)->GetTarget(), ((AssignedProcess*)pCurrentProcess)->State23c(),
             ((AssignedProcess*)pCurrentProcess)->State128(), ((AssignedProcess*)pCurrentProcess)->State11c(),
             ((AssignedProcess*)pCurrentProcess)->State4e8(), ((AssignedProcess*)pCurrentProcess)->State5a4());
@@ -3630,6 +3642,7 @@ void AssignedCharacter::Character_InitiateCannibalPackage(AssignedArgument* argu
 }
 
 // @fnv 0x008d2060
+// src: XBOX_RETAIL_PDB 0x008d2060
 // pdb: Character::~Character | Character.obj | retail, upstream name already matches, high
 Character::~Character()
 {

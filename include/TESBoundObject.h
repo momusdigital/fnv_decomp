@@ -19,8 +19,8 @@ public:
     float GetBoundSize();
     bool CannotSell();
     int GetSpellType();
-    int FUN_0044ddc0();
-    unsigned int FUN_00401170();
+    int GetFlags_0044ddc0_2();
+    unsigned int GetFormType_00401170();
     void TESBoundObject_GetBoundMax(NiPoint3* point);
     NiPoint3* TESBoundObject_GetBoundMin(NiPoint3* point);
     TESBoundObject* BGSSaveFormBuffer_GetForm();

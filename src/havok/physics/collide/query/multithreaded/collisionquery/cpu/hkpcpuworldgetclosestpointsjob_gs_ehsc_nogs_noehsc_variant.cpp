@@ -44,12 +44,12 @@
 
 // src/havok/physics/collide/query/multithreaded/collisionquery/cpu/hkpcpuworldgetclosestpointsjob.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/multithreaded/collisionquery/cpu/hkpcpuworldgetclosestpointsjob.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct S_00df6a30_Inner { int unk0; float unk4; };
-struct S_00df6a30 {
+struct GetEarlyOutDistance_Inner { int unk0; float unk4; };
+struct GetEarlyOutDistance_Class {
     int unk0;
     int unk4;
-    S_00df6a30_Inner* unk8;
-    float EvaluateValue_00df6a30();
+    GetEarlyOutDistance_Inner* unk8;
+    float GetEarlyOutDistance();
 };
 struct DF6B10Event {
     int unk00;
@@ -68,7 +68,7 @@ struct DF6B10Object : DF6B10Primary, DF6B10Listener {
 
     virtual int HandleEvent(DF6B10Event* event);
 };
-struct FUN_00df6a40_inner
+struct hkCpuWorldGetClosestPointsCollector_hasHit_inner
 {
     int m_00;
     int m_04;
@@ -77,12 +77,12 @@ struct FUN_00df6a40_inner
     int m_10;
     int m_14;
 };
-class FUN_00df6a40_cls
+class hkCpuWorldGetClosestPointsCollector_hasHit_Class
 {
 public:
     int m_00;
     int m_04;
-    FUN_00df6a40_inner* m_08;
+    hkCpuWorldGetClosestPointsCollector_hasHit_inner* m_08;
 
     bool* hkCpuWorldGetClosestPointsCollector_hasHit(bool* out);
 };
@@ -237,19 +237,19 @@ struct DF6A60CastCollector {
 // GetHelperResultForOffset: thiscall member that forwards a byte-adjusted pointer to a
 // sibling thiscall helper (the helper receives `this` in ecx and pops its
 // single stack argument).
-struct FUN_00df6af0_cls {
+struct hkCpuWorldGetClosestPointsCollector_View {
     float Helper(int value);
     float GetHelperResultForOffset(int a1, int a2);
 };
-struct SiblingCls_df6a60 {
+struct hkCpuWorldGetClosestPointsCollector_SiblingCls {
     float Call(int a);
 };
-struct FUN_00df6b30_cls {
+struct addMidPhaseHit_Class {
     unsigned char* hkCpuWorldGetClosestPointsCollector_addMidPhaseHit(unsigned char* out, int a);
 };
-extern float DAT_0104da48;
-extern int DAT_0108f288;
-extern "C" __declspec(dllimport) long __stdcall DAT_00fdf1ec(long volatile*, long);
+extern float g_D2E9B0MaxDistance_0104da48;
+extern int hkpFixedBufferCdPointCollector_vtable;
+extern "C" __declspec(dllimport) long __stdcall g_pfnInterlockedExchangeAdd(long volatile*, long);
 struct CopyQuad { int x; int y; int z; int w; };
 struct __declspec(align(16)) QueryPoint { CopyQuad parts[7]; };
 struct QueryInput {
@@ -269,7 +269,7 @@ struct QueryCollector {
     QueryPoint* next;
     int capacity;
     int count;
-    QueryCollector(QueryPoint* b, int c) : earlyOut(DAT_0104da48), base(b), next(b), capacity(c), count(0), table(&DAT_0108f288) {}
+    QueryCollector(QueryPoint* b, int c) : earlyOut(g_D2E9B0MaxDistance_0104da48), base(b), next(b), capacity(c), count(0), table(&hkpFixedBufferCdPointCollector_vtable) {}
 };
 struct QueryJob {
     int unk00; int unk04; int unk08; int unk0C;
@@ -290,15 +290,15 @@ inline QueryPoint* allocateResults(PairCommand* command, const QueryCollector& c
 {
     {
         int hits = collector.count;
-        int start = DAT_00fdf1ec(command->sharedIndex, hits);
+        int start = g_pfnInterlockedExchangeAdd(command->sharedIndex, hits);
         if (start + hits <= command->capacity)
             return command->results + start;
-        DAT_00fdf1ec(command->sharedIndex, -hits);
+        g_pfnInterlockedExchangeAdd(command->sharedIndex, -hits);
         return 0;
     }
 }
 void hkCpuPairGetClosestPointsImplementation(const QueryJob* pairGetClosestPointsJob, const QueryInput* collisionInput, PairCommand* commandsBase, int numCommands);
-// FUN_00df6db0 - base-class adjustment thunk (8 bytes):
+// hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_ScalarDeletingDestructor - base-class adjustment thunk (8 bytes):
 //
 //     sub ecx, 4
 //     jmp  <the derived class' implementation of the overridden virtual>
@@ -310,47 +310,48 @@ void hkCpuPairGetClosestPointsImplementation(const QueryJob* pairGetClosestPoint
 // translation unit, so it is only declared here.
 struct PrimaryBase {
     PrimaryBase();
-    virtual void FUN_00df6db0(int flag);
+    virtual void hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_ScalarDeletingDestructor(int flag);
 };
 struct SecondaryBase {
     SecondaryBase();
-    virtual void FUN_00df6db0(int flag);
+    virtual void hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_ScalarDeletingDestructor(int flag);
 };
 struct Derived : public PrimaryBase, public SecondaryBase {
     Derived();
 // @fnv 0x00df6db0
-    virtual void FUN_00df6db0(int flag);
+// src: EXE 0x00df6db0
+    virtual void hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_ScalarDeletingDestructor(int flag);
 };
 PrimaryBase::PrimaryBase() {}
 SecondaryBase::SecondaryBase() {}
 Derived::Derived() : PrimaryBase(), SecondaryBase() {}
 struct DF6DC0Primary {
     virtual void vfunc00();
-    virtual void AdjustThisAndForward_00df6dc0();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
 };
 struct DF6DC0Secondary {
-    virtual void AdjustThisAndForward_00df6dc0();
+    virtual void ScalarDeletingDestructor();
 };
 struct DF6DC0Object : DF6DC0Primary, DF6DC0Secondary {
     DF6DC0Object();
 
 // @fnv 0x00df6dc0
-// src: GUESS 0x00df6dc0 (confidence: low)
-    virtual void AdjustThisAndForward_00df6dc0();
+// src: EXE 0x00df6dc0
+    virtual void ScalarDeletingDestructor();
 };
 DF6DC0Object::DF6DC0Object()
 {
 }
-struct S_00df6dd0_A { virtual ~S_00df6dd0_A() {} };
-struct S_00df6dd0_B { virtual void Func(); ~S_00df6dd0_B() {} };
-struct S_00df6dd0_C { virtual void Func2(); ~S_00df6dd0_C() {} };
-struct FUN_00df6dd0 : S_00df6dd0_A, S_00df6dd0_B, S_00df6dd0_C {
-    FUN_00df6dd0();
-    virtual ~FUN_00df6dd0();
+struct hkpBroadPhaseCastCollector_A { virtual ~hkpBroadPhaseCastCollector_A() {} };
+struct hkpBroadPhaseCastCollector_B { virtual void Func(); ~hkpBroadPhaseCastCollector_B() {} };
+struct hkKdTreeCastCollector_View { virtual void Func2(); ~hkKdTreeCastCollector_View() {} };
+struct hkpBroadPhaseCastCollector_View : hkpBroadPhaseCastCollector_A, hkpBroadPhaseCastCollector_B, hkKdTreeCastCollector_View {
+    hkpBroadPhaseCastCollector_View();
+    virtual ~hkpBroadPhaseCastCollector_View();
 };
-FUN_00df6dd0::~FUN_00df6dd0() {}
+hkpBroadPhaseCastCollector_View::~hkpBroadPhaseCastCollector_View() {}
 
 typedef float hkReal;
 typedef signed char hkInt8;
@@ -936,7 +937,7 @@ static hkUint32 __cdecl CollectAabbHitsIntoBuffers(const KdTreeNode*root,const F
 hkArray<hkPrimitiveId>::Temp*hitArray,hkKdTreeCastCollector*collector,hkPrimitiveIdIterator*hitsOut,int maxHits);};
 
 // @fnv 0x00df6b50
-// src: XBOX_PDB 0x00df6b50
+// src: XBOX_RETAIL_PDB 0x00df6b50
 // pdb: hkCpuWorldGetClosestPointsJob | hkpCpuWorldGetClosestPointsJob.obj | retail, string-set bridge, high
 // pdb params: jobQueue, nextJobOut
 // pdb locals: broadPhaseCollector, castCollector, assertBuf, ostr, aabb

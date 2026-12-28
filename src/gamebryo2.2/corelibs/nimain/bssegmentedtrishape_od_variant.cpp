@@ -7,25 +7,25 @@
 extern "C" void* BSSegmentedTriShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5b40 (old: g_011f5b40)
 void* __cdecl BSSegmentedTriShape_GetRTTI();
 void __cdecl FinalizeEntries();
-void __cdecl FUN_00a745c0();
+void __cdecl NiTriShape_RenderImmediate();
 void __cdecl BSSegmentedTriShape_RenderImmediate();
-struct FUN_00a86ff0_shell
+struct SetEntryActive_Class
 {
     void SetEntryActive(unsigned int index);
 };
 
 struct PointerSource
 {
-    int FUN_0059bb30();
-    int FUN_0045cd60();
+    int GetThreadID_0059bb30();
+    int GetNext_0045cd60();
 };
-extern PointerSource* g_011dea10;
+extern PointerSource* g_TES;
 
 struct ScreenSize
 {
     int* Setting_Int();
 };
-extern ScreenSize g_011c63cc;
+extern ScreenSize uGridsToLoad;
 
 struct HitRect
 {
@@ -46,9 +46,9 @@ bool HitRect::BGSTerrainNode_CheckIntersectsLoadedRange()
 {
     int y;
     int x;
-    x = g_011dea10->FUN_0059bb30() - (int)((unsigned int)*g_011c63cc.Setting_Int() >> 1);
-    y = g_011dea10->FUN_0045cd60() - (int)((unsigned int)*g_011c63cc.Setting_Int() >> 1);
-    if (x + *g_011c63cc.Setting_Int() >= left && x <= left + extent && y + *g_011c63cc.Setting_Int() >= top &&
+    x = g_TES->GetThreadID_0059bb30() - (int)((unsigned int)*uGridsToLoad.Setting_Int() >> 1);
+    y = g_TES->GetNext_0045cd60() - (int)((unsigned int)*uGridsToLoad.Setting_Int() >> 1);
+    if (x + *uGridsToLoad.Setting_Int() >= left && x <= left + extent && y + *uGridsToLoad.Setting_Int() >= top &&
         y <= top + extent)
     {
         return true;

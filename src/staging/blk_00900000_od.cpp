@@ -1,14 +1,14 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define InitFromGlobal InitFromGlobal_fnv_00905910
+#define InitFromGlobal BSSimpleArray_TESIdleForm_1024_Destruct
 
 
 // src/staging/blk_00900000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
 // (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
 
 #include "../../include/layout_support.h"
-// BSSpinLockUnlock_blk_00900000_od: local type (was include/BSSpinLockUnlock.h, which had no evidence of one real class); its methods are 0x0040fba0 BSSpinLock::Unlock, 0x0040fbf0 BSSpinLock::Lock
-class BSSpinLockUnlock_blk_00900000_od
+// BSSpinLock_BSSpinLockUnlock_blk_od: local type (was include/BSSpinLockUnlock.h, which had no evidence of one real class); its methods are 0x0040fba0 BSSpinLock::Unlock, 0x0040fbf0 BSSpinLock::Lock
+class BSSpinLock_BSSpinLockUnlock_blk_od
 {
 public:
     void Lock(const char*);
@@ -16,73 +16,76 @@ public:
 };
 #include "../../include/PathingAvoidNode.h"
 
-extern int DAT_01088438;
+extern int BSTMessageQueue_VActorPathingMessage_vtable;
 
-struct FUN_00905670_Class
+struct SetVTable_Class
 {
     void __thiscall SetVTable();
 };
 
 // @fnv 0x00905670
-void __thiscall FUN_00905670_Class::SetVTable()
+void __thiscall SetVTable_Class::SetVTable()
 {
-    *(int*)this = (int)&DAT_01088438;
+    *(int*)this = (int)&BSTMessageQueue_VActorPathingMessage_vtable;
 }
 
-extern int DAT_010159d4;
+extern int BSSimpleArray_VNavMeshPtr_vtable;
 
-struct GlobalObject_00869f00
+struct ConstructNavMeshArray_GlobalObject
 {
     int* m_p;
     void Clear(bool);
     void InitFromGlobal();
 };
 
-void GlobalObject_00869f00::Clear(bool)
+void ConstructNavMeshArray_GlobalObject::Clear(bool)
 {}
 
 // @fnv 0x00905910
+// src: XBOX_DEBUG_PDB 0x00905910
 // pdb: BSSimpleArray<TESIdleForm *,1024>::~BSSimpleArray<TESIdleForm *,1024> | HighProcess.obj | debug, call graph (shared callers), medium
-void GlobalObject_00869f00::InitFromGlobal()
+void ConstructNavMeshArray_GlobalObject::InitFromGlobal()
 {
-    m_p = &DAT_010159d4;
+    m_p = &BSSimpleArray_VNavMeshPtr_vtable;
     Clear(true);
 }
 
-extern "C" void __cdecl FUN_009059f0();
-extern void* DAT_01088418;
+extern "C" void __cdecl BSSimpleList_ObjectstoAcquire_Destruct();
+extern void* BSTCommonMessageQueue_VActorPathingMessage_vtable;
 
-struct FUN_00905990_Class
+struct BSSimpleList_ObjectstoAcquire
 {
     void** vtbl;
     int field_4;
-    void FUN_009059f0();
-    FUN_00905990_Class();
+    void BSSimpleList_ObjectstoAcquire_Destruct();
+    BSSimpleList_ObjectstoAcquire();
 };
 
-// Calls FUN_009059f0, sets the vtable pointer to DAT_01088418 and initializes field_4 to 0.
+// Calls BSSimpleList_ObjectstoAcquire_Destruct, sets the vtable pointer to BSTCommonMessageQueue_VActorPathingMessage_vtable and initializes field_4 to 0.
 // @fnv 0x00905990
+// src: XBOX_DEBUG_PDB 0x00905990
 // pdb: BSTCommonMessageQueue<ActorPathingMessage>::BSTCommonMessageQueue<ActorPathingMessage> | HighProcess.obj | debug, object-file gap fill, medium
-FUN_00905990_Class::FUN_00905990_Class()
+BSSimpleList_ObjectstoAcquire::BSSimpleList_ObjectstoAcquire()
 {
-    FUN_009059f0();
-    vtbl = &DAT_01088418;
+    BSSimpleList_ObjectstoAcquire_Destruct();
+    vtbl = &BSTCommonMessageQueue_VActorPathingMessage_vtable;
     field_4 = 0;
 }
 
-extern int DAT_01088438;
+extern int BSTMessageQueue_VActorPathingMessage_vtable;
 
-struct FUN_009059f0_Class
+struct BSSimpleList_ObjectstoAcquire_View
 {
     int* pVftable;
-    FUN_009059f0_Class();
+    BSSimpleList_ObjectstoAcquire_View();
 };
 
 // @fnv 0x009059f0
+// src: XBOX_DEBUG_PDB 0x009059f0
 // pdb: BSSimpleList<ObjectstoAcquire *>::~BSSimpleList<ObjectstoAcquire *> | HighProcess.obj | debug, object-file gap fill, medium
-FUN_009059f0_Class::FUN_009059f0_Class()
+BSSimpleList_ObjectstoAcquire_View::BSSimpleList_ObjectstoAcquire_View()
 {
-    pVftable = (int*)&DAT_01088438;
+    pVftable = (int*)&BSTMessageQueue_VActorPathingMessage_vtable;
 }
 
 namespace p07 {
@@ -100,53 +103,54 @@ void* p07::DelStandIn::Destroy_Thunk()
     return ProjectileTarget_ScalarDtor(0);
 }
 
-extern "C" void __cdecl DAT_01088640();
+extern "C" void __cdecl LockFreeMapIterator_vtable();
 
-struct FUN_00906110_Class
+struct DestroyLockFreeMapIterator_Class
 {
-    void __thiscall SetVtableAndProcessState_00906110();
+    void __thiscall DestroyLockFreeMapIterator();
 };
 
 // @fnv 0x00906110
-// src: GUESS 0x00906110 (confidence: low)
-void __thiscall FUN_00906110_Class::SetVtableAndProcessState_00906110()
+// src: GUESS 0x00906110 (confidence: medium)
+void __thiscall DestroyLockFreeMapIterator_Class::DestroyLockFreeMapIterator()
 {
-    *reinterpret_cast<void**>(this) = &DAT_01088640;
+    *reinterpret_cast<void**>(this) = &LockFreeMapIterator_vtable;
 }
 
-extern int DAT_01088fd4;
-struct FUN_00913810_t
+extern int _NiTMap_PAVLowProcess_vtable;
+struct ConstructLowProcessLockMap_Class_00913810
 {
-    void FUN_00913810(int a);
+    void ConstructLowProcessLockMap_Class(int a);
 };
-struct FUN_009137b0_t
+struct Construct_Class
 {
     int* m;
-    FUN_009137b0_t* Construct(int a);
+    Construct_Class* Construct(int a);
 };
-// Calls FUN_00913810 with a, sets m to point at DAT_01088fd4, and returns this.
+// Calls ConstructLowProcessLockMap_Class with a, sets m to point at _NiTMap_PAVLowProcess_vtable, and returns this.
 // @fnv 0x009137b0
 // pdb: NiTMap<LowProcess *,LP_LOCK_DATA>::NiTMap<LowProcess *,LP_LOCK_DATA> | LowProcess.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
-FUN_009137b0_t* FUN_009137b0_t::Construct(int a)
+Construct_Class* Construct_Class::Construct(int a)
 {
-    ((FUN_00913810_t*)this)->FUN_00913810(a);
-    m = &DAT_01088fd4;
+    ((ConstructLowProcessLockMap_Class_00913810*)this)->ConstructLowProcessLockMap_Class(a);
+    m = &_NiTMap_PAVLowProcess_vtable;
     return this;
 }
 
-struct FUN_00913980_StandIn
+struct NiTMapBase_DFALL_NiTMapItem_LowProcess_LP_LOCK_DATA_LowProcess_LP_LOCK_DATA
 {
-    void UpdateFields_009138e0();
-    void* FUN_00913980(unsigned int flags);
+    void DestroyLowProcessLockMap();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_009138e0, then deletes this if bit 0 of flags is set, and returns this.
+// Calls DestroyLowProcessLockMap, then deletes this if bit 0 of flags is set, and returns this.
 // @fnv 0x00913980
+// src: EXE 0x00913980
 // pdb: NiTMapBase<DFALL<NiTMapItem<LowProcess *,LP_LOCK_DATA> >,LowProcess *,LP_LOCK_DATA>::`scalar deleting destructor' | LowProcess.obj | retail, vtable slot, high
-void* FUN_00913980_StandIn::FUN_00913980(unsigned int flags)
+void* NiTMapBase_DFALL_NiTMapItem_LowProcess_LP_LOCK_DATA_LowProcess_LP_LOCK_DATA::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateFields_009138e0();
+    DestroyLowProcessLockMap();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -156,19 +160,20 @@ struct QHeadPtr
 {
     void dtor();
 };
-struct FUN_009157c0
+struct DestroyQueuedHeadPointer_Class
 {
     QHeadPtr m;
     void Method();
 };
 // @fnv 0x009157c0
+// src: GUESS 0x009157c0 (confidence: low)
 // pdb: QueuedItem::~QueuedItem | MiddleHighProcess.obj | debug, object-file run extension, low
-void FUN_009157c0::Method()
+void DestroyQueuedHeadPointer_Class::Method()
 {
     ((QHeadPtr*)((char*)this + 0x14))->dtor();
 }
 
-struct FUN_00905a10_StandIn
+struct AddUninitialized_Class
 {
     unsigned int GetNextIndex();
 };
@@ -176,7 +181,7 @@ struct BSSimpleArray_PathingAvoidNode_1024
 {
     void InitializeItems(PathingAvoidNode* pDest, unsigned int count);
 };
-struct FUN_00905450_StandIn
+struct BSSimpleArray_PathingAvoidNode_1024_View
 {
     int m_iArrayLength;
     PathingAvoidNode* m_pData;
@@ -188,7 +193,7 @@ struct FUN_00905450_StandIn
 // pdb: BSTCommonLLMessageQueue<ActorPathingMessage>::~BSTCommonLLMessageQueue<ActorPathingMessage> | HighProcess.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSSimpleArray<PathingAvoidNode,1024>::Add
 // pdb locals: dummyMessage
-unsigned int FUN_00905450_StandIn::AppendNode(PathingAvoidNode* apNode)
+unsigned int BSSimpleArray_PathingAvoidNode_1024_View::AppendNode(PathingAvoidNode* apNode)
 {
     unsigned int count = GetNextIndex();
     ((BSSimpleArray_PathingAvoidNode_1024*)this)->InitializeItems(&m_pData[count], 1);
@@ -202,17 +207,18 @@ struct BlkInterfaceView
 {
     static void __cdecl PrintDebugMessage(void);
 };
-struct FUN_00905510_Class
+struct BSTCommonMessageQueue_ActorPathingMessage
 {
     void** vtbl;
     char LockAndCall(int aMessage);
 };
 // Spins until the lock at this+1 is acquired, calls the virtual method at vtbl[6] with a, then releases the lock and returns its result.
 // @fnv 0x00905510
+// src: XBOX_RETAIL_PDB 0x00905510
 // pdb: BSTCommonMessageQueue<ActorPathingMessage>::Pop | HighProcess.obj | retail, vtable slot, high
 // pdb params: aMessage
 // pdb locals: bResult
-char FUN_00905510_Class::LockAndCall(int aMessage)
+char BSTCommonMessageQueue_ActorPathingMessage::LockAndCall(int aMessage)
 {
     char r;
     while (true)
@@ -229,17 +235,18 @@ char FUN_00905510_Class::LockAndCall(int aMessage)
     return r;
 }
 
-struct FUN_00905690_Class
+struct BSTCommonMessageQueue_ActorPathingMessage_View
 {
-    void __thiscall SetVtableAndProcessState_00905650();
-    void* __thiscall FUN_00905690(unsigned int flags);
+    void __thiscall BSTCommonMessageQueue_ActorPathingMessage_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00905690
+// src: EXE 0x00905690
 // pdb: BSTCommonMessageQueue<ActorPathingMessage>::`scalar deleting destructor' | HighProcess.obj | debug, vtable slot, medium
-void* FUN_00905690_Class::FUN_00905690(unsigned int flags)
+void* BSTCommonMessageQueue_ActorPathingMessage_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_00905650();
+    BSTCommonMessageQueue_ActorPathingMessage_Destruct();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -247,15 +254,16 @@ void* FUN_00905690_Class::FUN_00905690(unsigned int flags)
 
 void __cdecl Deallocate(void*);
 
-struct FUN_009056c0_Class
+struct BSTMessageQueue_ActorPathingMessage
 {
     void __thiscall SetVTable();
-    void* __thiscall FUN_009056c0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x009056c0
+// src: EXE 0x009056c0
 // pdb: BSTMessageQueue<ActorPathingMessage>::`scalar deleting destructor' | HighProcess.obj | retail, vtable slot, high
-void* __thiscall FUN_009056c0_Class::FUN_009056c0(unsigned int flags)
+void* __thiscall BSTMessageQueue_ActorPathingMessage::ScalarDeletingDestructor(unsigned int flags)
 {
     SetVTable();
     if (flags & 1)
@@ -264,61 +272,64 @@ void* __thiscall FUN_009056c0_Class::FUN_009056c0(unsigned int flags)
 }
 
 extern "C" void __cdecl _Deallocate(void*);
-struct FUN_009055c0_Class
+struct BSTCommonLLMessageQueue_ActorPathingMessage_View
 {
-    void __thiscall FUN_009055c0();
-    void* __thiscall FUN_00905930(unsigned int flags);
+    void __thiscall BSTCommonLLMessageQueue_ActorPathingMessage();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00905930
+// src: EXE 0x00905930
 // pdb: BSTCommonLLMessageQueue<ActorPathingMessage>::`scalar deleting destructor' | HighProcess.obj | retail, vtable slot, high
-void* __thiscall FUN_009055c0_Class::FUN_00905930(unsigned int flags)
+void* __thiscall BSTCommonLLMessageQueue_ActorPathingMessage_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_009055c0();
+    BSTCommonLLMessageQueue_ActorPathingMessage();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_00905960_Class
+struct BSSimpleArray_TESIdleForm_1024
 {
-    void* FUN_00905960(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00905960
+// src: EXE 0x00905960
 // pdb: BSSimpleArray<TESIdleForm *,1024>::`scalar deleting destructor' | HighProcess.obj | retail, vtable slot, high
-void* FUN_00905960_Class::FUN_00905960(unsigned int flags)
+void* BSSimpleArray_TESIdleForm_1024::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((GlobalObject_00869f00*)this)->InitFromGlobal();
+    ((ConstructNavMeshArray_GlobalObject*)this)->InitFromGlobal();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
 extern void __cdecl Deallocate(void*);
-struct FUN_00906130_Class
+struct LockFreeMap_MobileObject_NiPointer_LipTask_LockFreeMapIterator
 {
-    void* __thiscall FUN_00906130(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00906110 on this, deallocates this when flags has bit 0 set, and returns this.
+// Calls DestroyLockFreeMapIterator on this, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00906130
+// src: EXE 0x00906130
 // pdb: LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapIterator::`scalar deleting destructor' | LipSyncBackgroundManager.obj | retail, vtable slot, high
-void* FUN_00906130_Class::FUN_00906130(unsigned int flags)
+void* LockFreeMap_MobileObject_NiPointer_LipTask_LockFreeMapIterator::ScalarDeletingDestructor(unsigned int flags)
 {
-    reinterpret_cast<FUN_00906110_Class*>(this)->SetVtableAndProcessState_00906110();
+    reinterpret_cast<DestroyLockFreeMapIterator_Class*>(this)->DestroyLockFreeMapIterator();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 #include "../../include/RecursiveSpinLock.h"
-struct FUN_00449f80_Class
+struct LockFreeMap_GetInterface_0_Class
 {
     void* LockFreeMap_GetInterface_0(void* a, void* b, void* c, bool d);
 };
-struct FUN_0044d070_Class
+struct InsertOrReplace_Class
 {
     bool InsertOrReplace();
 };
-struct FUN_009063b0_Class
+struct LockedCall_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -331,13 +342,13 @@ struct FUN_009063b0_Class
     RecursiveSpinLock m_20;
     bool LockedCall(void* a, void* b, void* c, bool d);
 };
-// Locks m_20, calls FUN_00449f80 with the arguments, calls InsertOrReplace on the result, unlocks m_20 and returns its bool.
+// Locks m_20, calls LockFreeMap_GetInterface_0 with the arguments, calls InsertOrReplace on the result, unlocks m_20 and returns its bool.
 // @fnv 0x009063b0
-bool FUN_009063b0_Class::LockedCall(void* apArg1, void* apArg2, void* apArg3, bool d)
+bool LockedCall_Class::LockedCall(void* apArg1, void* apArg2, void* apArg3, bool d)
 {
     m_20.Lock(0);
-    bool r = reinterpret_cast<FUN_0044d070_Class*>(
-                 reinterpret_cast<FUN_00449f80_Class*>(this)->LockFreeMap_GetInterface_0(apArg1, apArg2, apArg3, d))
+    bool r = reinterpret_cast<InsertOrReplace_Class*>(
+                 reinterpret_cast<LockFreeMap_GetInterface_0_Class*>(this)->LockFreeMap_GetInterface_0(apArg1, apArg2, apArg3, d))
                  ->InsertOrReplace();
     m_20.Unlock();
     return r;
@@ -359,6 +370,7 @@ struct S5460
     unsigned int GetNextIndex();
 };
 // @fnv 0x00905a10
+// src: XBOX_DEBUG_PDB 0x00905a10
 // pdb: BSSimpleArray<PathingAvoidNode,1024>::AddUninitialized | HighProcess.obj | debug, call graph, medium
 // pdb locals: inewSize
 unsigned int S5460::GetNextIndex()
@@ -382,112 +394,116 @@ unsigned int S5460::GetNextIndex()
     return m_8 - 1;
 }
 
-struct _Base_00441d20
+struct QueuedFileLoad_Base
 {
-    ~_Base_00441d20();
+    ~QueuedFileLoad_Base();
 };
-struct FUN_00905c30 : _Base_00441d20
+struct DestroyLipTask_Class : QueuedFileLoad_Base
 {
-    ~FUN_00905c30();
+    ~DestroyLipTask_Class();
 };
 // @fnv 0x00905c30
+// src: GUESS 0x00905c30 (confidence: medium)
 // pdb: LipTask::~LipTask | LipSyncBackgroundManager.obj | debug, object-file run extension, low
-FUN_00905c30::~FUN_00905c30()
+DestroyLipTask_Class::~DestroyLipTask_Class()
 {}
 
-struct FUN_00906690_t
+struct ConstructLockFreeMapIterator_Class
 {
     void* m_iWordAt00;
     int m_iWordAt04;
     int m_8;
     char m_iThirdValue;
-    FUN_00906690_t();
+    ConstructLockFreeMapIterator_Class();
 };
 // @fnv 0x00906690
+// src: GUESS 0x00906690 (confidence: medium)
 // pdb: NiPointer<LipTask>::NiPointer<LipTask> | LipSyncBackgroundManager.obj | debug, object-file run extension, low
 // pdb params: pObject
-FUN_00906690_t::FUN_00906690_t()
+ConstructLockFreeMapIterator_Class::ConstructLockFreeMapIterator_Class()
 {
-    m_iWordAt00 = (void*)&DAT_01088640;
+    m_iWordAt00 = (void*)&LockFreeMapIterator_vtable;
     m_iWordAt04 = 0;
     m_8 = 0;
     m_iThirdValue = 0;
 }
 
-struct FUN_009064e0_Class
+struct InterfacedClass
 {
-    void FUN_009064e0();
-    void* FUN_009067f0(unsigned int flags);
+    void DestroyThreadInterfaceManager_Class();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x009067f0
-void* FUN_009064e0_Class::FUN_009067f0(unsigned int flags)
+// src: EXE 0x009067f0
+void* InterfacedClass::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_009064e0();
+    DestroyThreadInterfaceManager_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct GlobalObject_009137b0
+struct NiTMapBase_DFALL_NiTMapItem_LowProcess_LP_LOCK_DATA_LowProcess_LP_LOCK_DATA_GlobalObject
 {
-    ~GlobalObject_009137b0();
-    void* FUN_009137e0(unsigned int flags);
+    ~NiTMapBase_DFALL_NiTMapItem_LowProcess_LP_LOCK_DATA_LowProcess_LP_LOCK_DATA_GlobalObject();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the destructor, then frees the object with _Deallocate when flags has bit 0 set, and returns the object pointer.
 // @fnv 0x009137e0
+// src: EXE 0x009137e0
 // pdb: NiTMap<LowProcess *,LP_LOCK_DATA>::`scalar deleting destructor' | LowProcess.obj | retail, vtable slot, high
-void* GlobalObject_009137b0::FUN_009137e0(unsigned int flags)
+void* NiTMapBase_DFALL_NiTMapItem_LowProcess_LP_LOCK_DATA_LowProcess_LP_LOCK_DATA_GlobalObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->GlobalObject_009137b0::~GlobalObject_009137b0();
+    this->NiTMapBase_DFALL_NiTMapItem_LowProcess_LP_LOCK_DATA_LowProcess_LP_LOCK_DATA_GlobalObject::~NiTMapBase_DFALL_NiTMapItem_LowProcess_LP_LOCK_DATA_LowProcess_LP_LOCK_DATA_GlobalObject();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 extern void __cdecl NiFree(void*);
-extern int DAT_01088ff4;
-struct FUN_009138e0_Class
+extern int _NiTMapBase_V_DFALL_V_NiTMapItem_PAVLowProcess_vtable;
+struct DestroyLowProcessLockMap_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
-    void UpdateFields_009138e0();
-    void FUN_008448e0();
+    void DestroyLowProcessLockMap();
+    void NiTMap_unsigned_int_BGSReconstructCellSubBlocksMap();
 };
 // @fnv 0x009138e0
-// src: GUESS 0x009138e0 (confidence: low)
+// src: GUESS 0x009138e0 (confidence: medium)
 // pdb: NiTMapBase<DFALL<NiTMapItem<LowProcess *,LP_LOCK_DATA> >,LowProcess *,LP_LOCK_DATA>::~NiTMapBase<DFALL<NiTMapItem<LowProcess *,LP_LOCK_DATA> >,LowProcess *,LP_LOCK_DATA> | LowProcess.obj | debug, object-file run extension, low
-void FUN_009138e0_Class::UpdateFields_009138e0()
+void DestroyLowProcessLockMap_Class::DestroyLowProcessLockMap()
 {
-    m_iWordAt00 = (void*)&DAT_01088ff4;
-    FUN_008448e0();
+    m_iWordAt00 = (void*)&_NiTMapBase_V_DFALL_V_NiTMapItem_PAVLowProcess_vtable;
+    NiTMap_unsigned_int_BGSReconstructCellSubBlocksMap();
     NiFree(m_8);
 }
 
-struct FUN_00913950_Class
+struct ClearTwoFields_Class
 {
-    void* __thiscall UpdateState_00913950(int a);
+    void* __thiscall ClearTwoFields(int a);
 };
 
 // @fnv 0x00913950
 // src: GUESS 0x00913950 (confidence: low)
-void* FUN_00913950_Class::UpdateState_00913950(int a)
+void* ClearTwoFields_Class::ClearTwoFields(int a)
 {
     ((int*)this)[0] = 0;
     ((int*)this)[1] = 0;
     return this;
 }
 
-extern void* DAT_01088418;
+extern void* BSTCommonMessageQueue_VActorPathingMessage_vtable;
 
 // @fnv 0x00905650
-// src: GUESS 0x00905650 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00905650
 // pdb: BSTCommonMessageQueue<ActorPathingMessage>::~BSTCommonMessageQueue<ActorPathingMessage> | HighProcess.obj | debug, call graph, medium
-void FUN_00905690_Class::SetVtableAndProcessState_00905650()
+void BSTCommonMessageQueue_ActorPathingMessage_View::BSTCommonMessageQueue_ActorPathingMessage_Destruct()
 {
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_01088418);
-    reinterpret_cast<FUN_00905670_Class*>(this)->SetVTable();
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&BSTCommonMessageQueue_VActorPathingMessage_vtable);
+    reinterpret_cast<SetVTable_Class*>(this)->SetVTable();
 }
 
 void* __cdecl Memory_ReturnPlacementAddress(unsigned int size, void* heap);
@@ -504,50 +520,50 @@ struct SpawnedObject_b9530
     {}
 };
 
-struct FUN_00905b00_cls
+struct TutorialMenu
 {
     char m00[0x14];
-    void FUN_00483710();
+    void DoIdle_Class();
     void ConstructSpawnedObject(int a);
 };
 
-// Calls FUN_00483710, then placement-constructs a SpawnedObject_b9530 at this from a.
+// Calls DoIdle_Class, then placement-constructs a SpawnedObject_b9530 at this from a.
 // @fnv 0x00905b00
-void FUN_00905b00_cls::ConstructSpawnedObject(int a)
+void TutorialMenu::ConstructSpawnedObject(int a)
 {
-    FUN_00483710();
+    DoIdle_Class();
     new (this) SpawnedObject_b9530(a);
 }
 
-struct FUN_00906400_Guard
+struct AllocateMapInterface_Guard
 {
     int m_iWordAt00;
-    FUN_00906400_Guard(int memContext, int overridable, const char* file, int aiLine);
-    ~FUN_00906400_Guard();
+    AllocateMapInterface_Guard(int memContext, int overridable, const char* file, int aiLine);
+    ~AllocateMapInterface_Guard();
 };
 
-struct FUN_00906400_Sub
+struct AllocateMapInterface_Sub
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20;
-    FUN_00906400_Sub(void* owner, int* p0, int* p1, int* p2);
+    AllocateMapInterface_Sub(void* owner, int* p0, int* p1, int* p2);
 };
 
-struct FUN_00906400_Owner
+struct AllocateMapInterface_Owner
 {
     int m_iWordAt00;
     int* m_iWordAt04;
-    FUN_00906400_Sub* LockFreeMap_AllocateInterface(int a);
+    AllocateMapInterface_Sub* LockFreeMap_AllocateInterface(int a);
 };
 
 // @fnv 0x00906400
-// src: COMMUNITY 0x00906400
+// src: GUESS 0x00906400 (confidence: high)
 // pdb: LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapInterface::GetNext | LipSyncBackgroundManager.obj | retail, object-file run extension, low
 // pdb params: aiBucket, arKey, arData
 // pdb locals: bresult
-FUN_00906400_Sub* FUN_00906400_Owner::LockFreeMap_AllocateInterface(int aiIndex)
+AllocateMapInterface_Sub* AllocateMapInterface_Owner::LockFreeMap_AllocateInterface(int aiIndex)
 {
-    FUN_00906400_Guard guard(6, 1, "d:\\_fallout3\\platforms\\common\\code\\bsmain\\ThreadSafeStructures.h", 0x18e);
-    return new FUN_00906400_Sub(this, &m_iWordAt04[aiIndex * 3], &m_iWordAt04[aiIndex * 3 + 1],
+    AllocateMapInterface_Guard guard(6, 1, "d:\\_fallout3\\platforms\\common\\code\\bsmain\\ThreadSafeStructures.h", 0x18e);
+    return new AllocateMapInterface_Sub(this, &m_iWordAt04[aiIndex * 3], &m_iWordAt04[aiIndex * 3 + 1],
                                 &m_iWordAt04[aiIndex * 3 + 2]);
 }
 
@@ -558,15 +574,15 @@ struct Request9065
     void* element;
     bool LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished();
     bool IsFlagSet();
-    void FUN_0044de40(bool);
-    void FUN_0044de80(bool);
+    void SetVisible(bool);
+    void SetTravelLocation(bool);
 };
 struct Iterator9065
 {
     bool ProcessEntry();
-    bool ProcessEntries_00906c10();
+    bool GetNextIteratorEntry();
 };
-struct FUN_00906570_Class
+struct LockFreeMap_MobileObject_NiPointer_LipTask
 {
     int unk00;
     int unk04;
@@ -578,14 +594,15 @@ struct FUN_00906570_Class
     int unk1C;
     RecursiveSpinLock lock;
     Iterator9065* LockFreeMap_GetInterface_0(unsigned int, void**, void*);
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     bool AdvanceRequest(Request9065*, void**, void*, bool);
 };
 // @fnv 0x00906570
+// src: XBOX_RETAIL_PDB 0x00906570
 // pdb: LockFreeMap<MobileObject *,NiPointer<LipTask> >::GetNext | LipSyncBackgroundManager.obj | retail, call graph (shared callers), high
 // pdb params: arIterator, arKey, arData, abSwitchBuckets
 // pdb locals: bresult
-bool FUN_00906570_Class::AdvanceRequest(Request9065* arIterator, void** arKey, void* arData, bool abSwitchBuckets)
+bool LockFreeMap_MobileObject_NiPointer_LipTask::AdvanceRequest(Request9065* arIterator, void** arKey, void* arData, bool abSwitchBuckets)
 {
     lock.Lock(0);
     bool success = false;
@@ -600,20 +617,20 @@ bool FUN_00906570_Class::AdvanceRequest(Request9065* arIterator, void** arKey, v
             if (!arIterator->IsFlagSet())
             {
                 success = LockFreeMap_GetInterface_0(arIterator->index, &arIterator->element, arData)->ProcessEntry();
-                arIterator->FUN_0044de40(true);
+                arIterator->SetVisible(true);
             }
             else
             {
-                success = LockFreeMap_GetInterface_0(arIterator->index, &arIterator->element, arData)->ProcessEntries_00906c10();
+                success = LockFreeMap_GetInterface_0(arIterator->index, &arIterator->element, arData)->GetNextIteratorEntry();
             }
             if (!success)
             {
                 arIterator->index = arIterator->index + 1;
-                if (arIterator->index >= FUN_0044ddc0())
-                    arIterator->FUN_0044de80(true);
+                if (arIterator->index >= GetFlags_0044ddc0_2())
+                    arIterator->SetTravelLocation(true);
                 else if (abSwitchBuckets)
                 {
-                    arIterator->FUN_0044de40(false);
+                    arIterator->SetVisible(false);
                     continue;
                 }
             }
@@ -633,11 +650,11 @@ void* NiMalloc(unsigned int uiSize);
 
 class NiTMapItem913;
 
-class FUN_00913810
+class ConstructLowProcessLockMap_Class
 {
   public:
-    FUN_00913810(unsigned int uiHashSize);
-    virtual ~FUN_00913810();
+    ConstructLowProcessLockMap_Class(unsigned int uiHashSize);
+    virtual ~ConstructLowProcessLockMap_Class();
 
     unsigned int m_uiHashSize;
     NiTMapItem913** m_ppkHashTable;
@@ -646,10 +663,11 @@ class FUN_00913810
 
 // Initializes the hash table: stores the hash size, zeroes the count, allocates the bucket array and clears it.
 // @fnv 0x00913810
+// src: GUESS 0x00913810 (confidence: high)
 // pdb: NiTMapBase<DFALL<NiTMapItem<LowProcess *,LP_LOCK_DATA> >,LowProcess *,LP_LOCK_DATA>::NiTMapBase<DFALL<NiTMapItem<LowProcess *,LP_LOCK_DATA> >,LowProcess *,LP_LOCK_DATA> | LowProcess.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
 // pdb locals: uiSize
-FUN_00913810::FUN_00913810(unsigned int uiHashSize)
+ConstructLowProcessLockMap_Class::ConstructLowProcessLockMap_Class(unsigned int uiHashSize)
 {
     m_uiHashSize = uiHashSize;
     m_uiCount = 0;
@@ -659,7 +677,7 @@ FUN_00913810::FUN_00913810(unsigned int uiHashSize)
     memset(m_ppkHashTable, 0, m_uiHashSize * sizeof(NiTMapItem913*));
 }
 
-// FUN_00913910 : thiscall, 1 stack argument (a pointer to an out-record).
+// DeleteItem : thiscall, 1 stack argument (a pointer to an out-record).
 // Builds a small two-dword local with an external constructor, copies it into
 // the record and then hands the record to a helper that lives in the
 // sub-object at offset 0x0c of this.
@@ -668,7 +686,7 @@ struct LocalPair
 {
     int m_kPointA;
     int m_kPointB;
-    void __thiscall UpdateState_00913950(int a);
+    void __thiscall ClearTwoFields(int a);
 };
 
 struct OutRecord
@@ -683,7 +701,7 @@ struct SubObject
     void __thiscall FreeMemory(OutRecord* pOut);
 };
 
-class FUN_00913910_cls
+class NiTMap_LowProcess_LP_LOCK_DATA
 {
   public:
     int unk00;
@@ -695,13 +713,13 @@ class FUN_00913910_cls
 
 // Initializes a LocalPair with 0, copies it into pOut->m_pair, then calls m_sub.FreeMemory(pOut).
 // @fnv 0x00913910
-// src: GUESS 0x00913910 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00913910
 // pdb: NiTMap<LowProcess *,LP_LOCK_DATA>::DeleteItem | LowProcess.obj | debug, vtable slot, medium
 // pdb params: pkItem
-void FUN_00913910_cls::ResetPairAndFreeEntry(OutRecord* pOut)
+void NiTMap_LowProcess_LP_LOCK_DATA::ResetPairAndFreeEntry(OutRecord* pOut)
 {
     LocalPair local;
-    local.UpdateState_00913950(0);
+    local.ClearTwoFields(0);
     pOut->m_pair = local;
     m_sub.FreeMemory(pOut);
 }
@@ -716,7 +734,7 @@ struct SubItem
 {
     void* unk0;
     QHeadPtr headPtr;
-    bool FUN_0044df20();
+    bool IsOccupied_Class();
 };
 
 struct Member14_18
@@ -758,12 +776,12 @@ struct TargetClass
     bool ProcessNode(int a, void* b);
     void LockFreeMap_LockFreeMapInterface_ClearReferencedNodes();
 
-    bool ProcessEntries_00906c10(int a, void** b, QHeadPtrDest* c);
+    bool GetNextIteratorEntry(int a, void** b, QHeadPtrDest* c);
 };
 
 // @fnv 0x00906c10
-// src: GUESS 0x00906c10 (confidence: low)
-bool TargetClass::ProcessEntries_00906c10(int a, void** b, QHeadPtrDest* apHeadDest)
+// src: GUESS 0x00906c10 (confidence: medium)
+bool TargetClass::GetNextIteratorEntry(int a, void** b, QHeadPtrDest* apHeadDest)
 {
     bool bResult = false;
     while (true)
@@ -773,7 +791,7 @@ bool TargetClass::ProcessEntries_00906c10(int a, void** b, QHeadPtrDest* apHeadD
         {
             if (this->m_18.ClearLowBit())
             {
-                if (this->m_18.ClearLowBit_Thunk()->FUN_0044df20())
+                if (this->m_18.ClearLowBit_Thunk()->IsOccupied_Class())
                 {
                     continue;
                 }
@@ -781,7 +799,7 @@ bool TargetClass::ProcessEntries_00906c10(int a, void** b, QHeadPtrDest* apHeadD
                 apHeadDest->Assign(this->m_18.ClearLowBit_Thunk()->headPtr);
                 bResult = true;
                 ProgramFlow();
-                if (this->m_18.ClearLowBit_Thunk()->FUN_0044df20())
+                if (this->m_18.ClearLowBit_Thunk()->IsOccupied_Class())
                 {
                     apHeadDest->AssignTaskReference(0);
                     continue;
@@ -798,7 +816,7 @@ bool TargetClass::ProcessEntries_00906c10(int a, void** b, QHeadPtrDest* apHeadD
         {
             if (this->m_14.ClearLowBit())
             {
-                if (this->m_14.ClearLowBit_Thunk()->FUN_0044df20())
+                if (this->m_14.ClearLowBit_Thunk()->IsOccupied_Class())
                 {
                     continue;
                 }
@@ -806,7 +824,7 @@ bool TargetClass::ProcessEntries_00906c10(int a, void** b, QHeadPtrDest* apHeadD
                 apHeadDest->Assign(this->m_14.ClearLowBit_Thunk()->headPtr);
                 bResult = true;
                 ProgramFlow();
-                if (this->m_14.ClearLowBit_Thunk()->FUN_0044df20())
+                if (this->m_14.ClearLowBit_Thunk()->IsOccupied_Class())
                 {
                     apHeadDest->AssignTaskReference(0);
                     continue;
@@ -824,12 +842,12 @@ bool TargetClass::ProcessEntries_00906c10(int a, void** b, QHeadPtrDest* apHeadD
     return bResult;
 }
 
-struct FUN_00528bb0_Class
+struct LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt_Class
 {
     bool LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt();
 };
 
-struct FUN_009062e0_Class
+struct LockFreeMap_T_Key_NiPointer_IOTask_RemoveAt_Class
 {
     int unk00;
     int unk04;
@@ -839,110 +857,112 @@ struct FUN_009062e0_Class
     int unk14;
     int unk18;
     int unk1C;
-    BSSpinLockUnlock_blk_00900000_od lock;
+    BSSpinLock_BSSpinLockUnlock_blk_od lock;
     void* LockFreeMap_GetInterface_0(void*);
     bool LockFreeMap_T_Key_NiPointer_IOTask_RemoveAt(void* a);
 };
 
-// Locks the spin lock, calls FUN_00528bb0 on the object returned by FUN_00449f80(a), unlocks, and returns the result.
+// Locks the spin lock, calls LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt on the object returned by LockFreeMap_GetInterface_0(a), unlocks, and returns the result.
 // @fnv 0x009062e0
 // src: COMMUNITY 0x009062e0
 // pdb: LockFreeMap<MobileObject *,NiPointer<LipTask> >::GetAt | LipSyncBackgroundManager.obj | debug, object-file run extension, low
 // pdb params: aKey, arData
 // pdb locals: bResult
-bool FUN_009062e0_Class::LockFreeMap_T_Key_NiPointer_IOTask_RemoveAt(void* a)
+bool LockFreeMap_T_Key_NiPointer_IOTask_RemoveAt_Class::LockFreeMap_T_Key_NiPointer_IOTask_RemoveAt(void* a)
 {
     lock.Lock(0);
-    bool r = ((FUN_00528bb0_Class*)LockFreeMap_GetInterface_0(a))->LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt();
+    bool r = ((LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt_Class*)LockFreeMap_GetInterface_0(a))->LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt();
     lock.Unlock();
     return r;
 }
 
-struct FUN_00528cb0_Guard
+struct ImageSpaceManager_Guard
 {
     int value;
-    FUN_00528cb0_Guard(int value);
-    ~FUN_00528cb0_Guard();
+    ImageSpaceManager_Guard(int value);
+    ~ImageSpaceManager_Guard();
     unsigned int Modelloader_GetReferencedThis(int flag);
 };
-struct FUN_0044ac40_Service
+struct BSTaskManager___int64_Service
 {
     void __thiscall BSTaskManager_CancelTask(unsigned int apTask);
 };
-extern FUN_0044ac40_Service* DAT_01202d98;
-struct FUN_00906050_Class
+extern BSTaskManager___int64_Service* reloadAudio_01202d98;
+struct LipSyncBackgroundManager
 {
     virtual void v0();
     virtual void v1();
-    virtual unsigned char v2(int value, FUN_00528cb0_Guard* guard);
+    virtual unsigned char v2(int value, ImageSpaceManager_Guard* guard);
     void __thiscall CallVirtual5(int value);
     void __thiscall LipSyncBackgroundManager_CancelLipFile(int apActor);
 };
-// Creates a guard, calls v2 with the value and guard; if it succeeds, calls CallVirtual5 and passes the guard's flag result to DAT_01202d98.
+// Creates a guard, calls v2 with the value and guard; if it succeeds, calls CallVirtual5 and passes the guard's flag result to reloadAudio_01202d98.
 // @fnv 0x00906050
-// src: COMMUNITY 0x00906050
+// src: XBOX_RETAIL_PDB 0x00906050
 // pdb: LipSyncBackgroundManager::CancelLipFile | LipSyncBackgroundManager.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: sptask
-void FUN_00906050_Class::LipSyncBackgroundManager_CancelLipFile(int apActor)
+void LipSyncBackgroundManager::LipSyncBackgroundManager_CancelLipFile(int apActor)
 {
-    FUN_00528cb0_Guard guard(0);
+    ImageSpaceManager_Guard guard(0);
     if (v2(apActor, &guard))
     {
         CallVirtual5(apActor);
-        DAT_01202d98->BSTaskManager_CancelTask(guard.Modelloader_GetReferencedThis(0));
+        reloadAudio_01202d98->BSTaskManager_CancelTask(guard.Modelloader_GetReferencedThis(0));
     }
 }
 
-class MapBase913880
+class DestroyLockDataMap_MapBase
 {
   public:
-    virtual ~MapBase913880();
+    virtual ~DestroyLockDataMap_MapBase();
     unsigned int m_uiHashSize;
     void** m_ppkHashTable;
     unsigned int m_uiCount;
     void RemoveAll();
 };
-class FUN_00913880 : public MapBase913880
+class DestroyLockDataMap_Class : public DestroyLockDataMap_MapBase
 {
   public:
-    virtual ~FUN_00913880();
+    virtual ~DestroyLockDataMap_Class();
 };
 
 // Removes all entries from the hash table before the object is destroyed.
 // @fnv 0x00913880
+// src: GUESS 0x00913880 (confidence: medium)
 // pdb: NiTMap<LowProcess *,LP_LOCK_DATA>::~NiTMap<LowProcess *,LP_LOCK_DATA> | LowProcess.obj | debug, object-file run extension, low
-FUN_00913880::~FUN_00913880()
+DestroyLockDataMap_Class::~DestroyLockDataMap_Class()
 {
     RemoveAll();
 }
 
-void __cdecl FormHeapFreeAndLog_00401030(void* p);
+void __cdecl TESFile_FreeDecompressedBuffer(void* p);
 
-struct _Base_009064e0
+struct InterfacedClass_Base
 {
     virtual void unk00();
-    ~_Base_009064e0();
+    ~InterfacedClass_Base();
 };
 
-struct FUN_009064e0 : _Base_009064e0
+struct DestroyThreadInterfaceManager_Class : InterfacedClass_Base
 {
     void unk04(int flag);
     void* m_iWordAt04;
     int m_8;
     void* m_iThirdValue;
-    ~FUN_009064e0();
+    ~DestroyThreadInterfaceManager_Class();
 };
 
 // @fnv 0x009064e0
+// src: GUESS 0x009064e0 (confidence: medium)
 // pdb: ThreadSpecificInterfaceManager<LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapInterface>::~ThreadSpecificInterfaceManager<LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapInterface> | LipSyncBackgroundManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to LockFreeMap<MobileObject *,NiPointer<LipTask> >::Remove
 // pdb locals: i
-FUN_009064e0::~FUN_009064e0()
+DestroyThreadInterfaceManager_Class::~DestroyThreadInterfaceManager_Class()
 {
     unk04(1);
     void* a = m_iThirdValue;
-    FormHeapFreeAndLog_00401030(a);
+    TESFile_FreeDecompressedBuffer(a);
     void* b = m_iWordAt04;
-    FormHeapFreeAndLog_00401030(b);
+    TESFile_FreeDecompressedBuffer(b);
 }

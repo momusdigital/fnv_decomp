@@ -84,6 +84,6 @@ class BSFileEntryMap
 };
 extern RecursiveSpinLock g_spinLock;
 extern TextureCacheMap* BSTexturePalette_pTexMapA; // src: XBOX_RETAIL_PDB 0x011f4464 (old: DAT_011f4464)
-extern BSFileEntryMap* DAT_011f4468;
+extern BSFileEntryMap* g_pTexturePaletteNodeMap;
 unsigned int __cdecl GetTextureSizeLevel(NiTexture*);
 #endif

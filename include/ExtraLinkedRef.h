@@ -11,7 +11,7 @@ public:
     virtual ~ExtraLinkedRef();
     virtual bool Compare(BSExtraData* apCompare);
 
-    bool __thiscall Compare_00433670(BSExtraData* apCompare);
+    bool __thiscall ExtraLinkedRef_Compare(BSExtraData* apCompare);
 
     TESObjectREFR* m_pLinkedReference;
 };

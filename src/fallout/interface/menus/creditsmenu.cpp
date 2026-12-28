@@ -46,37 +46,37 @@ struct CreditsModeOperations : StartMenu
 char __cdecl ConsumeByteAtE4(void);
 void __cdecl FalloutAudio_SetMainMenuMusic(bool);
 void __cdecl FalloutAudioMedia_MediaStop(void);
-struct FUN_008467b0_shell
+struct LoadGame_Class
 {
     bool __thiscall LoadSaveEntry(void);
 };
-extern int DAT_011d9474;
-extern StartMenu* DAT_011daac0;
+extern int g_menuGlobalState;
+extern StartMenu* g_pStartMenu_011daac0;
 
 // @fnv 0x00761410
 // src: COMMUNITY 0x00761410
 void __cdecl ContinuePlayingAfterCreditsCallback()
 {
     CreditsMenu_DoClose();
-    static_cast<CreditsModeOperations*>(DAT_011daac0)->StartMenu_SetFlag(0x40000000, 0);
+    static_cast<CreditsModeOperations*>(g_pStartMenu_011daac0)->StartMenu_SetFlag(0x40000000, 0);
     if (!ConsumeByteAtE4())
     {
-        if (DAT_011d9474 != 0)
+        if (g_menuGlobalState != 0)
         {
             FalloutAudio_SetMainMenuMusic(false);
             FalloutAudioMedia_MediaStop();
-            ((FUN_008467b0_shell*)DAT_011d9474)->LoadSaveEntry();
+            ((LoadGame_Class*)g_menuGlobalState)->LoadSaveEntry();
         }
     }
 }
 
-extern unsigned char DAT_011dcfa5;
+extern unsigned char g_bMainMenuMusic;
 
 // @fnv 0x00761460
 // src: COMMUNITY 0x00761460
 void FalloutAudio_SetMainMenuMusic(unsigned char value)
 {
-    DAT_011dcfa5 = value;
+    g_bMainMenuMusic = value;
 }
 
 // @fnv 0x0075f1d0: compiler-generated scalar deleting destructor.
@@ -84,34 +84,34 @@ void FalloutAudio_SetMainMenuMusic(unsigned char value)
 
 extern int EmptyFS;
 
-struct FUN_007613f0_shell
+struct StoreDefaultPointer_Class
 {
-    int* __thiscall UpdateState_007613f0();
+    int* __thiscall StoreDefaultPointer();
 };
 
 // @fnv 0x007613f0
 // src: GUESS 0x007613f0 (confidence: low)
-int* __thiscall FUN_007613f0_shell::UpdateState_007613f0()
+int* __thiscall StoreDefaultPointer_Class::StoreDefaultPointer()
 {
     *(int*)this = EmptyFS;
     return (int*)this;
 }
 
-extern int DAT_01072514;
-struct FUN_007616d0_shell
+extern int BSSimpleArray_VNiFixedString_vtable;
+struct InitializeBuffer_Class
 {
     void __thiscall InitializeBuffer(int, int);
 };
-struct FUN_00761470_shell
+struct Construct_Class
 {
-    FUN_00761470_shell* __thiscall Construct();
+    Construct_Class* __thiscall Construct();
 };
 // @fnv 0x00761470
 // pdb: BSSimpleArray<NiFixedString,1024>::BSSimpleArray<NiFixedString,1024> | CreditsMenu.obj | debug, object-file run extension, low
-FUN_00761470_shell* __thiscall FUN_00761470_shell::Construct()
+Construct_Class* __thiscall Construct_Class::Construct()
 {
-    *reinterpret_cast<int**>(this) = &DAT_01072514;
-    reinterpret_cast<FUN_007616d0_shell*>(this)->InitializeBuffer(0, 0);
+    *reinterpret_cast<int**>(this) = &BSSimpleArray_VNiFixedString_vtable;
+    reinterpret_cast<InitializeBuffer_Class*>(this)->InitializeBuffer(0, 0);
     return this;
 }
 
@@ -136,7 +136,7 @@ void CreditsMenu::SkipKey()
 
 // CreditsMenu.h does not yet model the owning member destructors at 0x30 and 0x60.
 // Keep this destructor view until the shared definition supports their cleanup.
-struct S_0075f200_M30
+struct CreditsMenu_M30
 {
     int unk00;
     int unk04;
@@ -150,31 +150,32 @@ struct S_0075f200_M30
     int unk24;
     int unk28;
     int unk2c;
-    ~S_0075f200_M30();
+    ~CreditsMenu_M30();
 };
-struct S_0075f200_M60
+struct CreditsMenu_M60
 {
     int unk00;
-    ~S_0075f200_M60();
+    ~CreditsMenu_M60();
 };
-extern TESGlobal* DAT_011c3f3c;
+extern TESGlobal* g_pkSMFadeGlobal_011c3f3c;
 
 struct CreditsMenuCleanup : Menu
 {
     int unk28;
     int unk2c;
-    S_0075f200_M30 unk30;
-    S_0075f200_M60 unk60;
+    CreditsMenu_M30 unk30;
+    CreditsMenu_M60 unk60;
     ~CreditsMenuCleanup();
 };
 
 // @fnv 0x0075f200
+// src: XBOX_DEBUG_PDB 0x0075f200
 // pdb: CreditsMenu::~CreditsMenu | CreditsMenu.obj | debug, object-file gap fill, medium
 CreditsMenuCleanup::~CreditsMenuCleanup()
 {
-    DAT_011c3f3c->SetValue(0.0f);
-    if (DAT_011daac0)
-        static_cast<CreditsModeOperations*>(DAT_011daac0)->StartMenu__EndCredits();
+    g_pkSMFadeGlobal_011c3f3c->SetValue(0.0f);
+    if (g_pStartMenu_011daac0)
+        static_cast<CreditsModeOperations*>(g_pStartMenu_011daac0)->StartMenu__EndCredits();
 }
 
 struct CallbackTarget
@@ -245,9 +246,9 @@ struct ValueSource
 };
 struct InputState
 {
-    bool FUN_0052aa80(int);
+    bool IsNotEqualTo(int);
     ValueSource* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(int);
+    void Reset_Class_0066b0d0(int);
 };
 struct Screen
 {
@@ -264,7 +265,7 @@ struct Screen
     int unk28;
     int unk2c;
     InputState input;
-    void FUN_00a1d910();
+    void StartFadeOut();
 };
 struct GlobalView
 {
@@ -286,7 +287,7 @@ void __cdecl CreditsMenu_DoClose()
         if (screen != 0)
         {
             Renderer_GetNIRenderer()->NiXenonRenderer_LockRenderer();
-            if (screen->input.FUN_0052aa80(0))
+            if (screen->input.IsNotEqualTo(0))
             {
                 if (screen->input.Modelloader_GetReferencedThis()->NiAVObject_GetParent() != 0)
                 {
@@ -294,12 +295,12 @@ void __cdecl CreditsMenu_DoClose()
                     pCallbackTarget->HandleValue(screen->input.Modelloader_GetReferencedThis());
                 }
             }
-            screen->input.FUN_0066b0d0(0);
-            menu->FUN_00700320(0x1772, 1);
-            screen->FUN_00a1d910();
+            screen->input.Reset_Class_0066b0d0(0);
+            menu->Set_00700320(0x1772, 1);
+            screen->StartFadeOut();
             Renderer_GetNIRenderer()->NiXenonRenderer_UnlockRenderer();
         }
-        static_cast<CreditsModeOperations*>(DAT_011daac0)->StartMenu_SetFlag(0x2000000, 1);
+        static_cast<CreditsModeOperations*>(g_pStartMenu_011daac0)->StartMenu_SetFlag(0x2000000, 1);
     }
 }
 
@@ -323,6 +324,7 @@ int __cdecl InterfaceManager_CheckMenuButton(int, int);
 void __cdecl CheckSaveNameConflict();
 
 // @fnv 0x0075f910
+// src: XBOX_RETAIL_PDB 0x0075f910
 // pdb: CreditsMenu::DoIdle | CreditsMenu.obj | retail, vtable slot, high
 // pdb locals: pos, UpdateData, fdoubleBound, pcontrols
 void CreditsMenu::UpdateDialog()
@@ -368,6 +370,7 @@ bool __cdecl B75FB30IsMenuVisible(int iMenu);
 void __cdecl CheckSaveNameConflict();
 
 // @fnv 0x0075fb30
+// src: XBOX_RETAIL_PDB 0x0075fb30
 // pdb: CreditsMenu::DoGamepad | CreditsMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 bool CreditsMenu::HandleMenuInput(int aiButton, float afValue)
@@ -393,7 +396,7 @@ bool CreditsMenu::HandleMenuInput(int aiButton, float afValue)
 
 struct OutputA
 {
-    void FUN_004037f0(const char*, bool);
+    void Set(const char*, bool);
 };
 // @fnv 0x00760bd0
 // pdb: CreditsMenu::GetString | CreditsMenu.obj | debug, object-file run extension, low
@@ -413,10 +416,10 @@ void CreditsMenu::WriteTextUntilDelimiter(OutputA* output)
             ch = text[index];
     }
     buffer[i] = 0;
-    output->FUN_004037f0(buffer, false);
+    output->Set(buffer, false);
 }
 
-namespace n75f750 {
+namespace CreditsMenu_View {
 
 struct StrHolder
 {
@@ -424,15 +427,15 @@ struct StrHolder
 };
 struct ValueReferencePair
 {
-    bool FUN_00846b10();
+    bool IsAutoSave_00846b10();
     char* BGSSaveLoadFileEntry_GetPlayerName();
     const char* Modelloader_GetReferencedThis();
 };
 struct SaveNode
 {
     SaveNode* Modelloader_GetReferencedThis();
-    ValueReferencePair** FUN_006815c0();
-    SaveNode* FUN_00726070();
+    ValueReferencePair** GetItem_Class_006815c0();
+    SaveNode* BSstrcat_00726070();
 };
 struct SaveMgr
 {
@@ -455,12 +458,12 @@ struct SaveMgr
 
 }
 
-using namespace n75f750;
+using namespace CreditsMenu_View;
 
-extern SaveMgr* DAT_011de134;
-extern Setting DAT_011d3684;
-extern Setting DAT_011d34f8;
-extern Setting DAT_011d39b4;
+extern SaveMgr* travelSave_011de134;
+extern Setting sNo_011d3684;
+extern Setting sYes_011d34f8;
+extern Setting sContinuePlayingAfterCredits;
 unsigned int __cdecl BSstrlen(const char* apString);
 int __cdecl BSstristr(const char* apA, const char* apB);
 void __cdecl Interface_CreateMessageMenu(const char* apMessage, int a2, int a3, void(__cdecl* apCallback)(), int a5, int a6, float a7,
@@ -468,34 +471,35 @@ void __cdecl Interface_CreateMessageMenu(const char* apMessage, int a2, int a3, 
 
 // Checks the save name against listed entries, shows a dialog on a match, and otherwise calls two follow-up functions.
 // @fnv 0x0075f750
+// src: XBOX_RETAIL_PDB 0x0075f750
 // pdb: CreditsMenu::Close | CreditsMenu.obj | retail, call graph (shared callers), medium
 // pdb locals: pme, ptile
 void __cdecl CheckSaveNameConflict()
 {
-    DAT_011c3f3c->SetValue(0.0f);
-    if (DAT_011daac0->IsFlagSet(static_cast<StartMenu::Flag>(0x40000000)) && BSstrlen(DAT_011de134->kName.Modelloader_GetReferencedThis()))
+    g_pkSMFadeGlobal_011c3f3c->SetValue(0.0f);
+    if (g_pStartMenu_011daac0->IsFlagSet(static_cast<StartMenu::Flag>(0x40000000)) && BSstrlen(travelSave_011de134->kName.Modelloader_GetReferencedThis()))
     {
-        DAT_011de134->BGSSaveLoadManager_SetupSavesList();
-        if (DAT_011de134 && DAT_011de134->Modelloader_GetReferencedThis())
+        travelSave_011de134->BGSSaveLoadManager_SetupSavesList();
+        if (travelSave_011de134 && travelSave_011de134->Modelloader_GetReferencedThis())
         {
-            SaveNode* pkNode = DAT_011de134->Modelloader_GetReferencedThis();
-            while (pkNode && *pkNode->FUN_006815c0())
+            SaveNode* pkNode = travelSave_011de134->Modelloader_GetReferencedThis();
+            while (pkNode && *pkNode->GetItem_Class_006815c0())
             {
-                DAT_011d9474 = (int)*pkNode->FUN_006815c0();
-                if (((ValueReferencePair*)DAT_011d9474)->FUN_00846b10() &&
-                    ((ValueReferencePair*)DAT_011d9474)->BGSSaveLoadFileEntry_GetPlayerName() &&
-                    BSstristr(DAT_011de134->kName.Modelloader_GetReferencedThis(),
-                                 ((ValueReferencePair*)DAT_011d9474)->Modelloader_GetReferencedThis()))
+                g_menuGlobalState = (int)*pkNode->GetItem_Class_006815c0();
+                if (((ValueReferencePair*)g_menuGlobalState)->IsAutoSave_00846b10() &&
+                    ((ValueReferencePair*)g_menuGlobalState)->BGSSaveLoadFileEntry_GetPlayerName() &&
+                    BSstristr(travelSave_011de134->kName.Modelloader_GetReferencedThis(),
+                                 ((ValueReferencePair*)g_menuGlobalState)->Modelloader_GetReferencedThis()))
                 {
-                    Interface_CreateMessageMenu(DAT_011d39b4.FUN_004c69f0(), 0, 0, ContinuePlayingAfterCreditsCallback, 0, 0x12, 0.0f, 0.0f,
-                                 DAT_011d34f8.FUN_00403df0(), DAT_011d3684.FUN_00403df0(), 0);
+                    Interface_CreateMessageMenu(sContinuePlayingAfterCredits.GetString_004c69f0(), 0, 0, ContinuePlayingAfterCreditsCallback, 0, 0x12, 0.0f, 0.0f,
+                                 sYes_011d34f8.String_00403df0(), sNo_011d3684.String_00403df0(), 0);
                     return;
                 }
-                pkNode = pkNode->FUN_00726070();
+                pkNode = pkNode->BSstrcat_00726070();
             }
         }
     }
-    static_cast<CreditsModeOperations*>(DAT_011daac0)->StartMenu_SetFlag(0x40000000, 0);
+    static_cast<CreditsModeOperations*>(g_pStartMenu_011daac0)->StartMenu_SetFlag(0x40000000, 0);
     CreditsMenu_DoClose();
 }
 
@@ -549,7 +553,7 @@ struct CreditAlphaProperty : CreditMemObject
     CreditAlphaProperty();
     char data[0x4c];
     void NiMaterialProperty_SetEmittance(void* apKey);
-    void FUN_004534f0(void* apKey);
+    void Revert_004534f0(void* apKey);
 };
 
 struct CreditGeometryData
@@ -628,7 +632,7 @@ struct CreditNode : CreditMemObject
     virtual void v36();
     virtual void AttachChildInAvailableSlot(CreditShape* apChild, bool abFirstAvail);
     char data[0xa8];
-    void NiAVObject_SetTranslate_004bc1f0(float afX, float afY, float afZ);
+    void SetTranslate_004bc1f0(float afX, float afY, float afZ);
     void NiAVObject_AttachProperty(void* pkProperty);
 };
 
@@ -637,16 +641,16 @@ struct CreditTextureSource
     const char* Modelloader_GetReferencedThis();
 };
 
-extern char DAT_011a9598;
-extern char DAT_011a9b7c;
-void* __cdecl _NiMalloc_00aa1070(unsigned int auiSize);
+extern char g_kTexturePrefs;
+extern char g_kBlackColor;
+void* __cdecl NiMalloc_00aa1070(unsigned int auiSize);
 int __cdecl BSsprintf(char* apBuffer, unsigned int auiSize, const char* apFormat, ...);
-CreditTexture* __cdecl FUN_00a5fd70(const CreditFixedString& arName, void* apPrefs, bool abLoadDirectly, int aiFlags);
-void __cdecl FUN_00b57e30(CreditNode* apObject, int abFaceGenModel, bool abSkipPreCache);
+CreditTexture* __cdecl NiSourceTexture_Create(const CreditFixedString& arName, void* apPrefs, bool abLoadDirectly, int aiFlags);
+void __cdecl PrepareObject(CreditNode* apObject, int abFaceGenModel, bool abSkipPreCache);
 
 // Builds a CreditNode with a textured quad shape, applies alignment, texture, scroll effect, and alpha properties, then returns the node.
 // @fnv 0x00760cf0
-// src: XBOX_PDB 0x00760cf0
+// src: XBOX_RETAIL_PDB 0x00760cf0
 // pdb: CreditsMenu::CreateImage | CreditsMenu.obj | retail, string-set bridge, high
 // pdb params: apImageFilename, aiWidth, aiHeight, afAlpha
 // pdb locals: ptexture, textureFilename, pvertOrder, ptri, palphaProp, pfilename, ptprop, pvertices, pnode, ix, ptextures, pmaterial
@@ -654,7 +658,7 @@ CreditNode* CreditsMenu::CreateImage(CreditTextureSource* apImageFilename, int a
 {
     CreditVertex* pVerticesTmp = new CreditVertex[4];
     CreditTexCoord* pTexCoordsRef = new CreditTexCoord[4];
-    unsigned short* pTriList = (unsigned short*)_NiMalloc_00aa1070(12);
+    unsigned short* pTriList = (unsigned short*)NiMalloc_00aa1070(12);
 
     pVerticesTmp[0] = CreditVertex(0.0f, 0.01f, 0.0f);
     pVerticesTmp[1] = CreditVertex(0.0f, 0.01f, (float)-aiHeight);
@@ -679,7 +683,7 @@ CreditNode* CreditsMenu::CreateImage(CreditTextureSource* apImageFilename, int a
         iX -= aiWidth / 2;
     else if (iAlignment == 4)
         iX -= aiWidth;
-    pNodeCur->NiAVObject_SetTranslate_004bc1f0((float)iX, 0.0f, (float)iY);
+    pNodeCur->SetTranslate_004bc1f0((float)iX, 0.0f, (float)iY);
 
     CreditProperty* pProperty = new CreditProperty();
     pProperty->NiAlphaProperty_SetAlphaBlending(1);
@@ -692,7 +696,7 @@ CreditNode* CreditsMenu::CreateImage(CreditTextureSource* apImageFilename, int a
     char acPathCur[260];
     BSsprintf(acPathCur, 260, "Textures\\Interface\\Credits\\%s", apImageFilename->Modelloader_GetReferencedThis());
     pShapeCur->AssignFixedString(CreditFixedString(acPathCur));
-    CreditTexture* pTextureOld = FUN_00a5fd70(CreditFixedString(acPathCur), &DAT_011a9598, true, 0);
+    CreditTexture* pTextureOld = NiSourceTexture_Create(CreditFixedString(acPathCur), &g_kTexturePrefs, true, 0);
 
     CreditTextureEffect* pEffectInfo = new CreditTextureEffect(0);
     pEffectInfo->SetTileTexture(pTextureOld);
@@ -700,16 +704,16 @@ CreditNode* CreditsMenu::CreateImage(CreditTextureSource* apImageFilename, int a
     pShapeCur->NiAVObject_AttachProperty(pEffectInfo);
 
     CreditAlphaProperty* pAlpha = new CreditAlphaProperty();
-    pAlpha->NiMaterialProperty_SetEmittance(&DAT_011a9b7c);
-    pAlpha->FUN_004534f0(&DAT_011a9b7c);
+    pAlpha->NiMaterialProperty_SetEmittance(&g_kBlackColor);
+    pAlpha->Revert_004534f0(&g_kBlackColor);
     pShapeCur->NiAVObject_AttachProperty(pAlpha);
 
     pShapeCur->NiGeometry_GetModelBound(4, pVerticesTmp)->ComputeBoundingSphere();
-    FUN_00b57e30(pNodeCur, 0, true);
+    PrepareObject(pNodeCur, 0, true);
     return pNodeCur;
 }
 
-void* FUN_00ec61c0(void*, int, unsigned int);
+void* _fnv_zlib_memset_00ec61c0(void*, int, unsigned int);
 struct CreditPathPrefix
 {
     char text[6];
@@ -1022,15 +1026,15 @@ struct CreditPlayer
     virtual void v295();
     virtual bool HasPerk(BGSPerk*, int);
 };
-extern CreditInputManager* DAT_011dea0c;
-extern CreditPlayer* DAT_011dea3c;
+extern CreditInputManager* g_osGlobals_011dea0c;
+extern CreditPlayer* g_thePlayer_011dea3c_2;
 TESForm* TESForm_GetFormByNumericID(unsigned int);
-int FUN_004b7220();
+int GetConfiguredLanguage();
 const char* GetLanguageStr(int);
-void FUN_00406d50(char*, unsigned int, const char*);
-void FUN_00406d30(char*, unsigned int, const char*);
-extern char DAT_01013444[], DAT_010724d4[], DAT_010724c8[], DAT_010724b0[], DAT_0107249c[], DAT_01072484[],
-    DAT_01072470[], DAT_01072454[], DAT_0107243c[], DAT_010724e8[], DAT_01072420[];
+void strcat_s_00406d50(char*, unsigned int, const char*);
+void BSstrcpy(char*, unsigned int, const char*);
+extern char kDebugStringDelimiter[], str_CREDITSWACKYTXT[], str_CREDITSTXT[], str_DATACREDITSWACKYTXT[], str_DATACREDITSTXT[], str_CREDITSWACKYPATCHTXT[],
+    str_CREDITSPATCHTXT[], str_DATACREDITSWACKYPATCHTXT[], str_DATACREDITSPATCHTXT[], str_DATA[], str_InterfaceCredits[];
 struct CreditFile
 {
     virtual void v0();
@@ -1137,7 +1141,7 @@ struct CreditFile
     int unk154;
     CreditFile(const char*, int, int, int);
     ~CreditFile();
-    bool FUN_00affc60();
+    bool Exist();
     unsigned int ReadBytes(char*, unsigned int);
 };
 struct CreditString
@@ -1285,19 +1289,19 @@ struct CreditSceneNode
     static void operator delete(void*, unsigned int);
     void NiAVObject_SetTranslate(const CreditPoint&);
     void NiAVObject_AttachProperty(CreditMaterial*);
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    void SetTranslate_004bc1f0(float, float, float);
     void Object_DoNothing();
     void NiAVObject_Update(const CreditUpdate&);
 };
 void* Object_DispatchCommandFour(unsigned int);
-void FUN_00aa13f0(void*);
+void ForwardPointerArgument(void*);
 __forceinline void* CreditSceneNode::operator new(unsigned int n)
 {
     return Object_DispatchCommandFour(n);
 }
 __forceinline void CreditSceneNode::operator delete(void* p, unsigned int)
 {
-    FUN_00aa13f0(p);
+    ForwardPointerArgument(p);
 }
 __forceinline void* CreditMaterial::operator new(unsigned int n)
 {
@@ -1305,7 +1309,7 @@ __forceinline void* CreditMaterial::operator new(unsigned int n)
 }
 __forceinline void CreditMaterial::operator delete(void* p, unsigned int)
 {
-    FUN_00aa13f0(p);
+    ForwardPointerArgument(p);
 }
 struct CreditFont
 {
@@ -1315,44 +1319,44 @@ struct CreditFont
 };
 struct CreditFontManager
 {
-    CreditFont* FUN_005bd5c0();
+    CreditFont* GetFont();
 };
-CreditFontManager* __stdcall FUN_005bd5b0(int);
-int FUN_00eca6d3(const char*);
+CreditFontManager* __stdcall Instance_005bd5b0(int);
+int SLStrToLong(const char*);
 void BSStringT_char_SPrintF(CreditString*, const char*, ...);
-void FUN_00b57e30(CreditSceneNode*, int, int);
+void PrepareObject(CreditSceneNode*, int, int);
 // Reads a credit text file, parses markup tags for position, font, color, images and backgrounds, and builds the credit scene node graph.
 // @fnv 0x0075fb90
-// src: COMMUNITY 0x0075fb90
+// src: XBOX_RETAIL_PDB 0x0075fb90
 // pdb: CreditsMenu::InitCreditsRoot | CreditsMenu.obj | retail, upstream name already matches, high
 // pdb locals: pfont, UpdateData, elang, string, LangSpecificFile, DefaultCreditsFile, pFileToUse, palpha, bUseWackyCredits, cfilename, fimageAlpha, iimageHeight, pimage, iimageWidth, strBuffer, iwidth, pobj
 void CreditsMenu::InitCreditsRoot()
 {
-    CreditInput* input9 = DAT_011dea0c->Main_GetControls();
+    CreditInput* input9 = g_osGlobals_011dea0c->Main_GetControls();
     BGSPerk* perk3 = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(0xed568));
-    bool wacky = input9->Controls_GetKeyboardButton(0x1d, 0) || input9->Controls_GetKeyboardButton(0x9d, 0) || DAT_011dea3c->HasPerk(perk3, 0);
-    if (DAT_011c3f3c && DAT_011c3f3c->GetValue() == 2.0)
+    bool wacky = input9->Controls_GetKeyboardButton(0x1d, 0) || input9->Controls_GetKeyboardButton(0x9d, 0) || g_thePlayer_011dea3c_2->HasPerk(perk3, 0);
+    if (g_pkSMFadeGlobal_011c3f3c && g_pkSMFadeGlobal_011c3f3c->GetValue() == 2.0)
         wacky = true;
     char path_40[260];
-    reinterpret_cast<CreditPathPrefix&>(path_40) = *reinterpret_cast<const CreditPathPrefix*>(DAT_010724e8);
-    FUN_00ec61c0(path_40 + 6, 0, 254);
-    int language6 = FUN_004b7220();
-    FUN_00406d50(path_40, 260, GetLanguageStr(language6));
-    FUN_00406d50(path_40, 260, DAT_01013444);
-    FUN_00406d50(path_40, 260, wacky ? DAT_010724d4 : DAT_010724c8);
+    reinterpret_cast<CreditPathPrefix&>(path_40) = *reinterpret_cast<const CreditPathPrefix*>(str_DATA);
+    _fnv_zlib_memset_00ec61c0(path_40 + 6, 0, 254);
+    int language6 = GetConfiguredLanguage();
+    strcat_s_00406d50(path_40, 260, GetLanguageStr(language6));
+    strcat_s_00406d50(path_40, 260, kDebugStringDelimiter);
+    strcat_s_00406d50(path_40, 260, wacky ? str_CREDITSWACKYTXT : str_CREDITSTXT);
     CreditFile local(path_40, 0, 0x4000, 0);
-    CreditFile fallback(wacky ? DAT_010724b0 : DAT_0107249c, 0, 0x4000, 0);
-    FUN_00406d30(path_40, 260, DAT_010724e8);
-    FUN_00406d50(path_40, 260, GetLanguageStr(language6));
-    FUN_00406d50(path_40, 260, DAT_01013444);
-    FUN_00406d50(path_40, 260, wacky ? DAT_01072484 : DAT_01072470);
+    CreditFile fallback(wacky ? str_DATACREDITSWACKYTXT : str_DATACREDITSTXT, 0, 0x4000, 0);
+    BSstrcpy(path_40, 260, str_DATA);
+    strcat_s_00406d50(path_40, 260, GetLanguageStr(language6));
+    strcat_s_00406d50(path_40, 260, kDebugStringDelimiter);
+    strcat_s_00406d50(path_40, 260, wacky ? str_CREDITSWACKYPATCHTXT : str_CREDITSPATCHTXT);
     CreditFile localExtra(path_40, 0, 0x4000, 0);
-    CreditFile fallbackExtraA(wacky ? DAT_01072454 : DAT_0107243c, 0, 0x4000, 0);
+    CreditFile fallbackExtraA(wacky ? str_DATACREDITSWACKYPATCHTXT : str_DATACREDITSPATCHTXT, 0, 0x4000, 0);
     CreditFile* selected_0;
-    if (local.FUN_00affc60())
-        selected_0 = localExtra.FUN_00affc60() ? &localExtra : &local;
+    if (local.Exist())
+        selected_0 = localExtra.Exist() ? &localExtra : &local;
     else
-        selected_0 = fallbackExtraA.FUN_00affc60() ? &fallbackExtraA : &fallback;
+        selected_0 = fallbackExtraA.Exist() ? &fallbackExtraA : &fallback;
     if (!selected_0 || !selected_0->Valid())
         return;
     length = selected_0->Length() + 1;
@@ -1364,14 +1368,14 @@ void CreditsMenu::InitCreditsRoot()
         buffer = 0;
         return;
     }
-    root.FUN_0066b0d0(new CreditSceneNode(0));
+    root.Reset_Class_0066b0d0(new CreditSceneNode(0));
     root.Modelloader_GetReferencedThis()->NiAVObject_SetTranslate(CreditPoint(0.0f, 0.0f, -1020.0f));
     Renderer_GetNIRenderer()->NiXenonRenderer_LockRenderer();
-    reinterpret_cast<CreditSceneNode*>(tile->GetModel_0056c7f0())->Attach(root.Modelloader_GetReferencedThis(), true);
+    reinterpret_cast<CreditSceneNode*>(tile->GetNode_0056c7f0())->Attach(root.Modelloader_GetReferencedThis(), true);
     CreditMaterial* material6 = new CreditMaterial;
     material6->NiAlphaProperty_SetAlphaBlending(true);
     root.Modelloader_GetReferencedThis()->NiAVObject_AttachProperty(material6);
-    CreditFont* face8 = FUN_005bd5b0(eFont)->FUN_005bd5c0();
+    CreditFont* face8 = Instance_005bd5b0(eFont)->GetFont();
     CreditString token_10;
     while (cursor < length)
     {
@@ -1393,24 +1397,24 @@ void CreditsMenu::InitCreditsRoot()
                 {
                 case 'X':
                     if (buffer[cursor + 2] == '+')
-                        x += FUN_00eca6d3(&buffer[cursor + 3]);
+                        x += SLStrToLong(&buffer[cursor + 3]);
                     else if (buffer[cursor + 2] == '-')
-                        x -= FUN_00eca6d3(&buffer[cursor + 3]);
+                        x -= SLStrToLong(&buffer[cursor + 3]);
                     else
-                        x = FUN_00eca6d3(&buffer[cursor + 2]);
+                        x = SLStrToLong(&buffer[cursor + 2]);
                     break;
                 case 'Y':
                     if (buffer[cursor + 2] == '+')
-                        y -= FUN_00eca6d3(&buffer[cursor + 3]);
+                        y -= SLStrToLong(&buffer[cursor + 3]);
                     else if (buffer[cursor + 2] == '-')
-                        y += FUN_00eca6d3(&buffer[cursor + 3]);
+                        y += SLStrToLong(&buffer[cursor + 3]);
                     else
-                        y = FUN_00eca6d3(&buffer[cursor + 2]);
+                        y = SLStrToLong(&buffer[cursor + 2]);
                     break;
                 case 'I': {
-                    int imageWidth7 = FUN_00eca6d3(&buffer[cursor + 2]);
-                    int imageHeight = FUN_00eca6d3(&buffer[cursor + 7]);
-                    float alpha_11 = FUN_00eca6d3(&buffer[cursor + 12]) / 255.0;
+                    int imageWidth7 = SLStrToLong(&buffer[cursor + 2]);
+                    int imageHeight = SLStrToLong(&buffer[cursor + 7]);
+                    float alpha_11 = SLStrToLong(&buffer[cursor + 12]) / 255.0;
                     cursor += 16;
                     WriteTextUntilDelimiter(token_10);
                     CreditSceneNode* image6 = CreateImage(token_10, imageWidth7, imageHeight, alpha_11);
@@ -1429,20 +1433,20 @@ void CreditsMenu::InitCreditsRoot()
                     break;
                 case 'F':
                     eFont = buffer[cursor + 2] - '1';
-                    face8 = FUN_005bd5b0(eFont)->FUN_005bd5c0();
+                    face8 = Instance_005bd5b0(eFont)->GetFont();
                     break;
                 case 'C':
-                    Color.r = FUN_00eca6d3(&buffer[cursor + 2]) / 255.0;
-                    Color.g = FUN_00eca6d3(&buffer[cursor + 6]) / 255.0;
-                    Color.b = FUN_00eca6d3(&buffer[cursor + 10]) / 255.0;
-                    Color.a = FUN_00eca6d3(&buffer[cursor + 14]) / 255.0;
+                    Color.r = SLStrToLong(&buffer[cursor + 2]) / 255.0;
+                    Color.g = SLStrToLong(&buffer[cursor + 6]) / 255.0;
+                    Color.b = SLStrToLong(&buffer[cursor + 10]) / 255.0;
+                    Color.a = SLStrToLong(&buffer[cursor + 14]) / 255.0;
                     break;
                 case 'B': {
                     cursor += 2;
                     WriteTextUntilDelimiter(token_10);
                     CreditString texture;
-                    BSStringT_char_SPrintF(&texture, DAT_01072420, token_10);
-                    backgrounds.FUN_007614c0(CreditTextureName(texture.Modelloader_GetReferencedThis()));
+                    BSStringT_char_SPrintF(&texture, str_InterfaceCredits, token_10);
+                    backgrounds.ReserveIndex(CreditTextureName(texture.Modelloader_GetReferencedThis()));
                     break;
                 }
                 }
@@ -1458,7 +1462,7 @@ void CreditsMenu::InitCreditsRoot()
                 unsigned int options = 0x500;
                 CreditSceneNode* text =
                     face8->Font_MakeString(0.0f, 0.0f, 0.0f, token_10, &options, align, Color, true, true);
-                text->NiAVObject_SetTranslate_004bc1f0((float)x, 0.0f, (float)y);
+                text->SetTranslate_004bc1f0((float)x, 0.0f, (float)y);
                 root.Modelloader_GetReferencedThis()->Attach(text, true);
                 y -= (int)face8->NiPSysSpawnModifier_GetLifeSpan();
                 height += (int)face8->NiPSysSpawnModifier_GetLifeSpan();
@@ -1471,19 +1475,19 @@ void CreditsMenu::InitCreditsRoot()
     }
     delete[] buffer;
     buffer = 0;
-    FUN_00b57e30(root.Modelloader_GetReferencedThis(), 0, 0);
+    PrepareObject(root.Modelloader_GetReferencedThis(), 0, 0);
     root.Modelloader_GetReferencedThis()->Object_DoNothing();
     CreditUpdate update(0.0f, 0, 0);
     root.Modelloader_GetReferencedThis()->NiAVObject_Update(update);
     Renderer_GetNIRenderer()->NiXenonRenderer_UnlockRenderer();
 }
 
-extern "C" const char DAT_0119f49c;
-extern "C" const char DAT_0119f4cc;
-extern "C" const char DAT_011a0034;
-extern "C" const char DAT_0119f34c;
-extern "C" unsigned char DAT_011d947c;
-extern "C" void* __cdecl FUN_00ec43fb(void*, long, const void*, const void*, int);
+extern "C" const char xRTTI_TileMenu;
+extern "C" const char xRTTI_Tile;
+extern "C" const char RTTI_CreditsMenu;
+extern "C" const char xRTTI_Menu;
+extern "C" unsigned char g_bCreditsStopRequested;
+extern "C" void* __cdecl FNV_DynamicCast_00ec43fb(void*, long, const void*, const void*, int);
 
 namespace CreditsCreateDetail {
 
@@ -1494,7 +1498,7 @@ struct CreditsCreateInterface
 };
 
 CreditsCreateInterface* __cdecl InterfaceManager_GetSingleton();
-float __cdecl FUN_00a01530();
+float __cdecl GetInterfaceScale_00a01530();
 int __cdecl CreditsMenu_GetMenuID_();
 void __cdecl FNV_Warning(const char* apFmt, ...);
 int __cdecl Renderer_GetScreenHeight();
@@ -1504,7 +1508,7 @@ int __cdecl Renderer_GetScreenWidth();
 
 // Creates the credits menu from credits_menu.xml, computes line scroll delay, and adjusts the first tile position for non-4:3 aspect ratios.
 // @fnv 0x0075f2a0
-// src: COMMUNITY 0x0075f2a0
+// src: XBOX_RETAIL_PDB 0x0075f2a0
 // pdb: CreditsMenu::Create | CreditsMenu.obj | retail, upstream name already matches, high
 // pdb locals: pin, pmenu, ftop_depth, ptile, pold_menu_tile, pme, pos, UpdateData, pnode
 bool __cdecl CreditsMenu_Create()
@@ -1515,21 +1519,21 @@ bool __cdecl CreditsMenu_Create()
         delete pOldMenu5;
 
     CreditsCreateInterface* pIM = CreditsCreateDetail::InterfaceManager_GetSingleton();
-    float fSafeZoneVal = CreditsCreateDetail::FUN_00a01530();
+    float fSafeZoneVal = CreditsCreateDetail::GetInterfaceScale_00a01530();
     Tile* pTileX = pIM->CombatController_GetCombatState()->ReadFile("Data\\Menus\\Options\\credits_menu.xml");
     Menu* pMenu6 = reinterpret_cast<Menu*>(pTileX->GetMenu());
     if (pMenu6 && pMenu6->GetClass() == CreditsCreateDetail::CreditsMenu_GetMenuID_())
     {
-        pMenu6->FUN_00a1dc70(reinterpret_cast<TileMenu*>(FUN_00ec43fb(pTileX, 0, &DAT_0119f4cc, &DAT_0119f49c, 0)), false);
+        pMenu6->Menu_SetMenuTile(reinterpret_cast<TileMenu*>(FNV_DynamicCast_00ec43fb(pTileX, 0, &xRTTI_Tile, &xRTTI_TileMenu, 0)), false);
         CreditsMenu* pCreditsMenu =
-            reinterpret_cast<CreditsMenu*>(FUN_00ec43fb(pMenu6, 0, &DAT_0119f34c, &DAT_011a0034, 0));
+            reinterpret_cast<CreditsMenu*>(FNV_DynamicCast_00ec43fb(pMenu6, 0, &xRTTI_Menu, &RTTI_CreditsMenu, 0));
         if (!pCreditsMenu->IsWellFormedMenu())
         {
             CreditsCreateDetail::FNV_Warning(
                 "Credits Menu Creation Failed... Are your menu and art resources up to date?");
             return false;
         }
-        if (pTileX->FUN_00a011b0(0xfa7) == 6006.0 || pTileX->FUN_00a011b0(0xfa7) == 102.0)
+        if (pTileX->GetFloat_00a011b0(0xfa7) == 6006.0 || pTileX->GetFloat_00a011b0(0xfa7) == 102.0)
         {
             pTileX->Set(0xfad, fSafeZoneVal, true);
         }
@@ -1543,13 +1547,13 @@ bool __cdecl CreditsMenu_Create()
             pCreditsMenu->fBackgroundSwapTimer = pCreditsMenu->fBackgroundSwapInterval;
             pCreditsMenu->m_pCurrentLineTile->Set(0xfcc, pCreditsMenu->kLines.GetAt(pCreditsMenu->uiBackgroundIndexCounter++), true);
         }
-        else if ((DAT_011d947c || !pCreditsMenu->kLines.GetSize()) && pCreditsMenu->m_pCurrentLineTile)
+        else if ((g_bCreditsStopRequested || !pCreditsMenu->kLines.GetSize()) && pCreditsMenu->m_pCurrentLineTile)
         {
             pCreditsMenu->m_pCurrentLineTile->Set(0xfa9, 0);
         }
         if ((double)CreditsCreateDetail::Renderer_GetScreenHeight() / (double)CreditsCreateDetail::Renderer_GetScreenWidth() != 0.75)
         {
-            NiNode* pNode = pCreditsMenu->m_pFirstTile->GetModel_0056c7f0();
+            NiNode* pNode = pCreditsMenu->m_pFirstTile->GetNode_0056c7f0();
             NiPoint3 kPos = pNode->GetLocalTranslate();
             kPos.x = (float)((double)kPos.x + 214.0);
             pNode->SetLocalTranslate(kPos);
@@ -1558,7 +1562,7 @@ bool __cdecl CreditsMenu_Create()
         }
         return true;
     }
-    else if (pMenu6 && pMenu6->FUN_00726070())
+    else if (pMenu6 && pMenu6->BSstrcat_00726070())
     {
         delete pMenu6;
     }

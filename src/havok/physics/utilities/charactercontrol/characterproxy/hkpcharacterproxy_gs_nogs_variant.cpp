@@ -9,17 +9,17 @@
 
 // src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00cad480_Class
+struct fireContactAdded_Class
 {
     void __thiscall hkpCharacterProxy_fireContactAdded(void* point);
 };
-struct S_00cad440;
-struct S_00cad440_Listener
+struct fireConstraintsProcessed_Class;
+struct hkpCharacterProxy_Listener
 {
     virtual void unk0();
-    virtual void Notify(S_00cad440* src, void* a, void* b);
+    virtual void Notify(fireConstraintsProcessed_Class* src, void* a, void* b);
 };
-struct S_00cad440
+struct fireConstraintsProcessed_Class
 {
     int unk0;
     int unk4;
@@ -53,7 +53,7 @@ struct S_00cad440
     int unk74;
     int unk78;
     int unk7C;
-    S_00cad440_Listener** unk80;
+    hkpCharacterProxy_Listener** unk80;
     int unk84;
     void hkpCharacterProxy_fireConstraintsProcessed(void* manifold, void* input);
 };
@@ -104,7 +104,7 @@ struct CAD4C0Owner
 
     void hkpCharacterProxy_fireContactRemoved(void* point);
 };
-struct FUN_00cad6f0_class
+struct RemoveItem_Class
 {
     int unk00;
     int unk04;
@@ -142,11 +142,11 @@ struct FUN_00cad6f0_class
     volatile int itemCount;
     void __thiscall RemoveItem(void* item);
 };
-struct FUN_00cade20_Class
+struct integrateImplementation_Class
 {
     void __thiscall hkpCharacterProxy_integrateImplementation(int, int, int, int, int, int);
 };
-struct FUN_00cafbd0_Class
+struct hkpCharacterProxy_integrateWithCollectors_Class
 {
     void __thiscall hkpCharacterProxy_integrateWithCollectors(int first, int second, int third, int fourth);
 };
@@ -190,28 +190,28 @@ struct FNVOwner
     void hkpEntity_addEntityListener(int el);
 };
 extern __declspec(thread) int g_tlsMemContext;
-struct S_00cac150_Scope
+struct ClearItems_Scope
 {
     int m_oldContext;
-    S_00cac150_Scope(int ctx)
+    ClearItems_Scope(int ctx)
     {
         m_oldContext = g_tlsMemContext;
         g_tlsMemContext = ctx;
     }
-    ~S_00cac150_Scope()
+    ~ClearItems_Scope()
     {
         g_tlsMemContext = m_oldContext;
     }
 };
-struct S_00cac150_Item1
+struct hkpEntity_Item1
 {
-    void removeEntityListener_00c9c670(void* arg);
+    void hkpEntity_removeEntityListener(void* arg);
 };
-struct S_00cac150_Item2
+struct hkpPhantom_Item2
 {
     void RemoveListener(void* arg);
 };
-struct S_00cac150
+struct ClearItems_Class
 {
     int unk00;
     int unk04;
@@ -248,10 +248,10 @@ struct S_00cac150
     int unk80;
     int unk84;
     int unk88;
-    S_00cac150_Item1** m_items1;
+    hkpEntity_Item1** m_items1;
     int m_count1;
     int unk94;
-    S_00cac150_Item2** m_items2;
+    hkpPhantom_Item2** m_items2;
     int m_count2;
 
     void ClearItems();
@@ -283,8 +283,8 @@ struct CpuObject
     CpuScalar* value;
     unsigned int hkpCharacterProxy_getPosition();
 };
-extern float DAT_0101e2bc;
-struct FUN_00cacf10_cls
+extern float kFloat_0p1_0101e2bc;
+struct findSurface_Class
 {
     int unk00;
     int unk04;
@@ -364,7 +364,7 @@ struct BhkElem
 };
 struct BhkTarget
 {
-    void removeEntityListener_00c9c670(void* v);
+    void hkpEntity_removeEntityListener(void* v);
 };
 struct BhkProxy
 {
@@ -406,7 +406,7 @@ struct BhkProxy
 
     void RemoveTarget(BhkTarget* entity);
 };
-struct FUN_00cad900_arg
+struct hkpCharacterProxy_arg
 {
     virtual void v00();
     virtual void v01();
@@ -420,10 +420,10 @@ struct FUN_00cad900_arg
     unsigned char flag10;
 };
 extern "C" int __cdecl hkStatisticsCollector_getAllocatedSize(int p, int size);
-extern "C" char str_010c8444[];
-extern "C" char str_010c8450[];
-extern "C" char str_010c8460[];
-struct FUN_00cad900_cls
+extern "C" char str_ListnrPntr[];
+extern "C" char str_OverlapsPntr[];
+extern "C" char str_Manifold[];
+struct calcContentStatistics_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -467,18 +467,18 @@ struct FUN_00cad900_cls
     int m9c;
     int ma0;
 
-    void hkpCharacterProxy_calcContentStatistics(FUN_00cad900_arg* collector, int cls);
+    void hkpCharacterProxy_calcContentStatistics(hkpCharacterProxy_arg* collector, int cls);
 };
-extern char str_0102f13c[];
-extern char DAT_0104e3d0[];
-extern char DAT_010c84a4[];
-extern char DAT_010c8488[];
-extern char DAT_010c8470[];
-struct FUN_00cad500_Class
+extern char hkpEntityListener_vtable[];
+extern char hkpPhantomListener_vtable[];
+extern char hkpCharacterProxy_vtable_010c84a4[];
+extern char hkpCharacterProxy_vtable_010c8488[];
+extern char hkpCharacterProxy_vtable[];
+struct updateFromCinfo_Class_00cad500
 {
     void __thiscall hkpCharacterProxy_updateFromCinfo(void* info);
 };
-struct FUN_00cada70_cls
+struct hkpCharacterProxy_Class_00cada70
 {
     void* m_vtbl;
     unsigned char unk04[2];
@@ -523,7 +523,7 @@ struct FUN_00cada70_cls
     unsigned int m_9c;
     unsigned int m_a0;
 
-    FUN_00cada70_cls* hkpCharacterProxy_ctor(void* info);
+    hkpCharacterProxy_Class_00cada70* hkpCharacterProxy_ctor(void* info);
 };
 struct Query289
 {
@@ -534,7 +534,7 @@ struct Query289
 
 #include <xmmintrin.h>
 #include <new>
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 struct Allocator197
 {
     virtual void v00();
@@ -543,7 +543,7 @@ struct Allocator197
     virtual void v0c();
     __declspec(nothrow) virtual void Free(void* memory, int bytes);
 };
-__declspec(nothrow) inline hkpCdPointCollector::hkpCdPointCollector() : m_earlyOutDistance(DAT_0104da48)
+__declspec(nothrow) inline hkpCdPointCollector::hkpCdPointCollector() : m_earlyOutDistance(g_D2E9B0MaxDistance_0104da48)
 {}
 
 __declspec(nothrow) __forceinline hkpCdPointCollector::~hkpCdPointCollector()

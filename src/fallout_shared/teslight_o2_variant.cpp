@@ -8,14 +8,14 @@
 #include "../../include/NiLight.h"
 #include "teslight_scene.h"
 extern "C" void* __cdecl memset(void* destination, int value, unsigned int size);
-extern "C" const char DAT_01029064[];
+extern "C" const char str_MASTERFILEUnableToFindSoundOnObject[];
 extern int __cdecl Warning(const char* format, ...);
-extern float DAT_010249d8;
+extern float kFloat_90_010249d8;
 NiLight* FindLightInNode(NiNode* apNode);
 
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_0050e680();
+    virtual void ForwardLightValueFormSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -54,7 +54,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_0050e680();
+    virtual void ForwardLightValueFormSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -62,14 +62,14 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x0050e680
 // src: GUESS 0x0050e680 (confidence: low)
-    virtual void AdjustThisAndForward_0050e680();
+    virtual void ForwardLightValueFormSlot4();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_0050e690 {
-// Adjustor thunk for FUN_0050e690: "sub ecx, 0x3c; jmp DestroyIfFlagged".
+namespace fnv_ForwardLightModelVirtual4 {
+// Adjustor thunk for ForwardLightModelVirtual4: "sub ecx, 0x3c; jmp DestroyIfFlagged".
 //
 // This is the MSVC "this adjusting thunk" emitted for a virtual function that a
 // class inherits from a secondary base: the thunk converts the secondary base
@@ -83,7 +83,7 @@ namespace fnv_0050e690 {
 // compiler emit the vtables and the adjusting thunk.
 struct PrimaryBase
 {
-    virtual void FUN_0050e690();
+    virtual void ForwardLightModelVirtual4();
     int unk04;
     int unk08;
     int unk0C;
@@ -102,29 +102,30 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_0050e690();
+    virtual void ForwardLightModelVirtual4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x0050e690
-    virtual void FUN_0050e690();
+// src: GUESS 0x0050e690 (confidence: low)
+    virtual void ForwardLightModelVirtual4();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_0050e690
+}  // namespace fnv_ForwardLightModelVirtual4
 
-// FUN_0050e6a0 is an MSVC this-adjusting (adjustor) thunk:
-//     sub ecx, 0x8c ; jmp FUN_0050e580
+// ForwardLightValueVirtual6 is an MSVC this-adjusting (adjustor) thunk:
+//     sub ecx, 0x8c ; jmp LoadGame
 // It is emitted for a virtual that lives in the first base of a multiply
 // inherited class but is reached through the second base's vtable slot: the
 // slot holds a thunk that walks `this` back to the derived object (the size of
 // the primary base, 0x8c) and tail-jumps to the derived override.
 struct ThunkPrimaryBase
 {
-    virtual void* FUN_0050e6a0(unsigned int flags);
+    virtual void* ForwardLightValueVirtual6(unsigned int flags);
     int unk04;
     int unk08;
     int unk0C;
@@ -163,28 +164,29 @@ struct ThunkPrimaryBase
 
 struct ThunkSecondaryBase
 {
-    virtual void* FUN_0050e6a0(unsigned int flags);
+    virtual void* ForwardLightValueVirtual6(unsigned int flags);
 };
 
 struct ThunkDerived : ThunkPrimaryBase, ThunkSecondaryBase
 {
     ThunkDerived();
 // @fnv 0x0050e6a0
-    virtual void* FUN_0050e6a0(unsigned int flags);
+// src: GUESS 0x0050e6a0 (confidence: low)
+    virtual void* ForwardLightValueVirtual6(unsigned int flags);
 };
 
 ThunkDerived::ThunkDerived()
 {}
 
-namespace fnv_0050e6b0 {
-// sub ecx,0x8c; jmp FUN_0050e550
+namespace fnv_ForwardLightValueVirtual5 {
+// sub ecx,0x8c; jmp SaveGame
 // MSVC this-adjusting (adjustor) thunk: a derived class declares a virtual that
 // both of its bases declare, so the secondary base's vtable slot holds a thunk
 // that walks `this` back to the secondary base subobject (the size of the
 // primary base, 0x8c) and tail-jumps to the base implementation.
 struct ThunkPrimaryBase
 {
-    virtual void FUN_0050e6b0();
+    virtual void ForwardLightValueVirtual5();
     int unk04;
     int unk08;
     int unk0C;
@@ -223,16 +225,17 @@ struct ThunkPrimaryBase
 
 struct ThunkSecondaryBase
 {
-    virtual void FUN_0050e6b0();
+    virtual void ForwardLightValueVirtual5();
 };
 
 struct ThunkDerived : ThunkPrimaryBase, ThunkSecondaryBase
 {
     ThunkDerived();
 // @fnv 0x0050e6b0
-    virtual void FUN_0050e6b0();
+// src: GUESS 0x0050e6b0 (confidence: low)
+    virtual void ForwardLightValueVirtual5();
 };
 
 ThunkDerived::ThunkDerived()
 {}
-}  // namespace fnv_0050e6b0
+}  // namespace fnv_ForwardLightValueVirtual5

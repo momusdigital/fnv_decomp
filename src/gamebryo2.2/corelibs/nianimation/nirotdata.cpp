@@ -18,18 +18,18 @@ const NiRTTI* __cdecl NiRotData_GetRTTI()
     return &NiRotData_ms_RTTI;
 }
 
-extern unsigned char DAT_011f3764[];
-extern void(__cdecl* DAT_011f38d0[])(TimedRotationKey*);
+extern unsigned char g_aucRotKeySizes[];
+extern void(__cdecl* g_apfnDeleteRotKeys[])(TimedRotationKey*);
 
 // Releases the current key array, then stores the new key pointer, count and interpolation type, or clears them when no keys are given.
 // @fnv 0x00a48220
 void NiRotData::SetKeys(TimedRotationKey* pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eInterpType)
 {
     if (m_pkKeys)
-        DAT_011f38d0[m_eType](m_pkKeys);
+        g_apfnDeleteRotKeys[m_eType](m_pkKeys);
     if (pkKeys && uiNumKeys)
     {
-        m_ucKeySize = DAT_011f3764[eInterpType];
+        m_ucKeySize = g_aucRotKeySizes[eInterpType];
         m_pkKeys = pkKeys;
         m_uiNumKeys = uiNumKeys;
         m_eType = eInterpType;
@@ -44,46 +44,47 @@ void NiRotData::SetKeys(TimedRotationKey* pkKeys, unsigned int uiNumKeys, NiAnim
 }
 
 void __cdecl ReleaseObjectArray(void*);
-extern int DAT_0109844c;
-struct MM00a47ba0
+extern int _NiTArray_V_NiPointer_VNiTransformController_vtable;
+struct MemoryManager_MM
 {
     void __thiscall _DeallocateAlias(void*);
 };
-extern MM00a47ba0 g_memoryManager;
-struct Struct00a47ba0
+extern MemoryManager_MM g_memoryManager;
+struct NiTArray_NiPointer_NiTransformController_NiTNewInterface_NiPointer_NiTransformController_Struct
 {
     int _0;
     void* _4;
-    void* FUN_00a47ba0(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00a47ba0
-void* Struct00a47ba0::FUN_00a47ba0(unsigned int auiFlags)
+// src: EXE 0x00a47ba0
+void* NiTArray_NiPointer_NiTransformController_NiTNewInterface_NiPointer_NiTransformController_Struct::ScalarDeletingDestructor(unsigned int auiFlags)
 {
     void* p = _4;
-    ((void**)this)[0] = (void*)&DAT_0109844c;
+    ((void**)this)[0] = (void*)&_NiTArray_V_NiPointer_VNiTransformController_vtable;
     ReleaseObjectArray(p);
     if (auiFlags & 1)
         g_memoryManager._DeallocateAlias(this);
     return this;
 }
 
-extern int DAT_010984ec;
+extern int NiRotData_vtable;
 void __cdecl _delete(void*, unsigned int);
 
 // @fnv 0x00a481e0
 void* __fastcall DestroyRotData(NiRotData* self, int, unsigned int auiFlags)
 {
     TimedRotationKey* pk = self->m_pkKeys;
-    *(void**)self = (void*)&DAT_010984ec;
+    *(void**)self = (void*)&NiRotData_vtable;
     if (pk)
-        DAT_011f38d0[self->m_eType](pk);
+        g_apfnDeleteRotKeys[self->m_eType](pk);
     ((NiRefObject*)self)->NiRefObject::~NiRefObject();
     if (auiFlags & 1)
         _delete(self, 0x18);
     return self;
 }
 
-namespace fnv_00a49d00 {
+namespace fnv_GetRotKeyData {
 // Reads the rotation key data stored at offset 0x40 of the NiRotData and writes its key, count, key size and key array to the output pointers, or zeros if absent.
 // @fnv 0x00a49d00
 void __fastcall GetRotKeyData(NiRotData* pThis, int, TimedRotationKey** ppkKeysOut, int* piKeyOut, int* piCountOut,
@@ -105,7 +106,7 @@ void __fastcall GetRotKeyData(NiRotData* pThis, int, TimedRotationKey** ppkKeysO
         *pKeySize = 0;
     }
 }
-}  // namespace fnv_00a49d00
+}  // namespace fnv_GetRotKeyData
 
 struct SelfStub
 {
@@ -165,7 +166,7 @@ struct SelfStub
     void BSShaderLightingProperty_CopyMembers(char*, void*);
     void Lighting30ShaderProperty_CopyMembers(char*, void*);
 };
-// Calls FUN_00b702b0 with the given arguments, then invokes v52 on the same char pointer.
+// Calls CopyMembers with the given arguments, then invokes v52 on the same char pointer.
 // @fnv 0x00b665d0
 // src: COMMUNITY 0x00b665d0
 // pdb: BSShaderPPLightingProperty::CopyMembers | BSShaderPPLightingProperty.obj | retail, call graph, low
@@ -177,7 +178,7 @@ void SelfStub::Lighting30ShaderProperty_CopyMembers(char* a, void* b)
     v52(a);
 }
 
-struct S00b66600
+struct BSShaderPPLightingProperty
 {
     virtual void v00();
     virtual void v01();
@@ -233,19 +234,19 @@ struct S00b66600
     virtual void v51();
     virtual void v52(int);
 };
-void __fastcall BSShaderLightingProperty_CopyTo(S00b66600*, int, int);
-// Calls FUN_00b70290 with the two int arguments, then invokes the virtual method v52 on the object with the second argument.
+void __fastcall BSShaderLightingProperty_CopyTo(BSShaderPPLightingProperty*, int, int);
+// Calls BSShaderLightingProperty_CopyTo with the two int arguments, then invokes the virtual method v52 on the object with the second argument.
 // @fnv 0x00b66600
-// src: XBOX_PDB 0x00b66600
+// src: XBOX_RETAIL_PDB 0x00b66600
 // pdb: BSShaderPPLightingProperty::CopyTo | BSShaderPPLightingProperty.obj | retail, upstream name already matches, high
 // pdb params: pDest
-void __fastcall BSShaderPPLightingProperty_CopyTo(S00b66600* p, int aiFirst, int aiSecond)
+void __fastcall BSShaderPPLightingProperty_CopyTo(BSShaderPPLightingProperty* p, int aiFirst, int aiSecond)
 {
     BSShaderLightingProperty_CopyTo(p, aiFirst, aiSecond);
     p->v52(aiSecond);
 }
 
-extern void* DAT_011f3b10[];
+extern void* g_apfnRotKeyEqual[];
 
 // @fnv 0x00a48160
 bool __fastcall IsRotDataEqual(NiRotData* self, int, NiObject* pkObject)
@@ -259,7 +260,7 @@ bool __fastcall IsRotDataEqual(NiRotData* self, int, NiObject* pkObject)
         return false;
     if (self->m_ucKeySize != pkData->m_ucKeySize)
         return false;
-    void(__cdecl * pfnEqualFunc)(TimedRotationKey*) = (void(__cdecl*)(TimedRotationKey*))DAT_011f3b10[self->m_eType];
+    void(__cdecl * pfnEqualFunc)(TimedRotationKey*) = (void(__cdecl*)(TimedRotationKey*))g_apfnRotKeyEqual[self->m_eType];
     for (unsigned int ui = 0; ui < self->m_uiNumKeys; ++ui)
     {
         unsigned int uiKeyOffset = self->m_ucKeySize * ui;
@@ -276,7 +277,7 @@ struct NiRTTIAccess
     void* m_pIntegerData;
 };
 
-void* __cdecl _FUN_00a7d330(void* pObject);
+void* __cdecl NiGetViewerString_00a7d330(void* pObject);
 char* __cdecl NiGetViewerString_00a7d510(char const* pName, unsigned int uiValue);
 void __stdcall AppendCameraPathEntries(StrArr* pStrings);
 
@@ -286,7 +287,7 @@ void __fastcall AppendNumKeysToStringArray(NiRotData* self, int, StrArr* apViewe
     AppendCameraPathEntries(apViewerStrings);
 
     char* pString =
-        static_cast<char*>(_FUN_00a7d330(reinterpret_cast<const NiRTTIAccess*>(&NiRotData_ms_RTTI)->m_pIntegerData));
+        static_cast<char*>(NiGetViewerString_00a7d330(reinterpret_cast<const NiRTTIAccess*>(&NiRotData_ms_RTTI)->m_pIntegerData));
 
     unsigned int uiSize = apViewerStrings->m_usSize;
     if (uiSize >= apViewerStrings->m_usMaxSize)
@@ -301,7 +302,7 @@ void __fastcall AppendNumKeysToStringArray(NiRotData* self, int, StrArr* apViewe
     apViewerStrings->SetAt(uiSize, pString);
 }
 
-struct FUN_00b66620_cls
+struct BSShaderPPLightingProperty_SetClampD3D_Class
 {
     int unk00;
     int unk04;
@@ -364,7 +365,7 @@ struct FUN_00b66620_cls
 // Stores 3 when the incoming value differs from 3, otherwise 0.
 // @fnv 0x00b66620
 // src: XBOX_PDB 0x00b66620
-void FUN_00b66620_cls::BSShaderPPLightingProperty_SetClampD3D(int value)
+void BSShaderPPLightingProperty_SetClampD3D_Class::BSShaderPPLightingProperty_SetClampD3D(int value)
 {
     m_d8 = (value != 3) ? 3 : 0;
 }
@@ -408,13 +409,13 @@ template <class T> void ReadStreamValue(NiStream& kStream, T& value)
     ReadValueFromBinaryStream(kStream.Istr(), &value);
 }
 
-extern unsigned char DAT_011f3764[];
+extern unsigned char g_aucRotKeySizes[];
 typedef TimedRotationKey*(__cdecl* CreateFunction)(NiStream&, unsigned int);
 typedef void(__cdecl* FillDerivedValsFunction)(TimedRotationKey*, unsigned int, unsigned char);
 extern CreateFunction g_apfnCreateKey[];
 extern FillDerivedValsFunction g_apfnFillDerived[];
 
-// Loads the key count and key type from the stream, creates and fills the key array, then stores it via FUN_00a48220.
+// Loads the key count and key type from the stream, creates and fills the key array, then stores it via SetKeys.
 // @fnv 0x00a48380
 void __fastcall LoadRotData(NiRotData* self, int, NiStream& kStream)
 {
@@ -427,7 +428,7 @@ void __fastcall LoadRotData(NiRotData* self, int, NiStream& kStream)
         NiAnimationKey::KeyType eRotType;
         ReadStreamValue(kStream, eRotType);
 
-        self->m_ucKeySize = DAT_011f3764[eRotType];
+        self->m_ucKeySize = g_aucRotKeySizes[eRotType];
 
         CreateFunction pfnCreateFunc = g_apfnCreateKey[eRotType];
         TimedRotationKey* pkRotKeys = pfnCreateFunc(kStream, uiNumKeys);
@@ -461,7 +462,7 @@ template <class T> void NiStreamLoadBinary2(NiStream& kStream, T& value)
     NiBinaryStreamLoad2(**reinterpret_cast<NiBinaryStream**>(reinterpret_cast<char*>(&kStream) + 0x250), &value, 1);
 }
 typedef void(__cdecl* KeyLinkFunction)(NiStream&, TimedRotationKey*, unsigned int);
-extern KeyLinkFunction DAT_011f3a80[];
+extern KeyLinkFunction g_apfnRotKeyStreamLink[];
 
 // Loads the object header, key count, request type, and key array from the stream using the key link function table.
 // @fnv 0x00a48440
@@ -472,12 +473,12 @@ void __fastcall LinkRotData(NiRotData* self, int, NiStream& kStream)
     if (self->m_uiNumKeys > 0)
     {
         NiStreamLoadBinary2(kStream, self->m_eType);
-        DAT_011f3a80[self->m_eType](kStream, self->m_pkKeys, self->m_uiNumKeys);
+        g_apfnRotKeyStreamLink[self->m_eType](kStream, self->m_pkKeys, self->m_uiNumKeys);
     }
 }
 
-extern int(__stdcall* DAT_00fdf1c0)(void*);
-extern int(__stdcall* DAT_00fdf1c4)(void*);
+extern int(__stdcall* g_pfnInterlockedIncrement)(void*);
+extern int(__stdcall* LocalDecrement_00fdf1c4)(void*);
 
 void __cdecl NiAnimationKey_CopySequence(int eContent, int eType, void* pkOrigKeys, unsigned int uiOrigNumKeys, float fStartTime, float fEndTime, TimedRotationKey** pkNewKeys,
                           unsigned int* uiNewNumKeys);
@@ -492,7 +493,7 @@ void __fastcall CopyRotData(NiRotData* self, int, float fTime, float fDuration, 
 
     NiRotData* pCopy = pNew;
     if (pCopy != 0)
-        DAT_00fdf1c0(&pCopy->m_uiRefCount);
+        g_pfnInterlockedIncrement(&pCopy->m_uiRefCount);
 
     if (self->m_uiNumKeys > 0)
     {
@@ -503,7 +504,7 @@ void __fastcall CopyRotData(NiRotData* self, int, float fTime, float fDuration, 
     }
 
     NiRotData* pOld = *ppRival;
-    int(__stdcall * releaseRef)(void*) = DAT_00fdf1c4;
+    int(__stdcall * releaseRef)(void*) = LocalDecrement_00fdf1c4;
 
     if (pOld != pCopy)
     {
@@ -516,7 +517,7 @@ void __fastcall CopyRotData(NiRotData* self, int, float fTime, float fDuration, 
         *ppRival = pCopy;
 
         if (pCopy != 0)
-            DAT_00fdf1c0(&pCopy->m_uiRefCount);
+            g_pfnInterlockedIncrement(&pCopy->m_uiRefCount);
     }
 
     if (pCopy != 0)

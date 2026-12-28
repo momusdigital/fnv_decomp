@@ -7,7 +7,7 @@
 // src/havok/physics/dynamics/motion/rigid/hkpboxmotion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/rigid/hkpboxmotion.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "havok/hkpBoxMotion.h"
-struct FUN_00d1e670_StandIn
+struct setMass_Class
 {
     virtual void f0() = 0;
     virtual void f1() = 0;
@@ -15,11 +15,11 @@ struct FUN_00d1e670_StandIn
     virtual void f3() = 0;
     virtual void f4(float) = 0;
 
-    void FUN_00d1e670(float);
+    void setMass(float);
 };
 typedef ::__m128 __m128;
 extern "C" __m128 _mm_setzero_ps(void);
-struct Cls_00d1e7b0
+struct WriteDiagonal_Class
 {
     int unk00;
     int unk04;
@@ -102,7 +102,7 @@ struct RotationD1E850
 };
 struct PairOutD1E850
 {
-    void FUN_00cd5610(const RotationD1E850* pkRotation, const hkVector4* pkColumns);
+    void _setMul(const RotationD1E850* pkRotation, const hkVector4* pkColumns);
 };
 struct ShapeD1E850 : hkpBoxMotion
 {
@@ -115,7 +115,7 @@ static const __m128& QuadD1E850(const hkVector4& value)
 }
 
 // @fnv 0x00d1e850
-// src: HAVOK_SRC 0x00d1e850
+// src: XBOX_RETAIL_PDB 0x00d1e850
 // pdb: hkpBoxMotion::getInertiaInvWorld | hkpBoxMotion.obj | retail, upstream name already matches, high
 // pdb params: inertiaInv
 // pdb locals: in
@@ -132,5 +132,5 @@ void ShapeD1E850::hkpBoxMotion_getInertiaInvWorld(int inertiaInv)
         _mm_mul_ps(_mm_shuffle_ps(QuadD1E850(m_inertiaAndMassInv), QuadD1E850(m_inertiaAndMassInv), 0xaa),
                    QuadD1E850(m_kMotionState.m_transform.m_rotation.m_kColumn2));
     (reinterpret_cast<PairOutD1E850*>(*(volatile int*)&inertiaInv))
-        ->FUN_00cd5610(&kScaled, &m_kMotionState.m_transform.m_rotation.m_kColumn0);
+        ->_setMul(&kScaled, &m_kMotionState.m_transform.m_rotation.m_kColumn0);
 }

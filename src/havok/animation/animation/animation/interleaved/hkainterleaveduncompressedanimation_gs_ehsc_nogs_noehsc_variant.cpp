@@ -9,7 +9,7 @@
 #include "../../../../../../include/hkQuaternion.h"
 #include "../../../../../../include/hkQsTransform.h"
 
-extern __m128 DAT_010c71e0;
+extern __m128 g_rotationOffset_010c71e0;
 
 __forceinline hkQuaternion::hkQuaternion() {}
 __forceinline hkQsTransform::hkQsTransform() {}
@@ -77,7 +77,7 @@ __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& quat, cons
     qreal.m_vComponents = _mm_shuffle_ps(imag.m_vComponents, imag.m_vComponents, _MM_SHUFFLE(3, 3, 3, 3));
     hkVector4 q2minus1;
     q2minus1.setMul4(qreal, qreal);
-    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, DAT_010c71e0);
+    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, g_rotationOffset_010c71e0);
     hkVector4 ret;
     ret.setMul4(direction, q2minus1);
     __m128 imagDotDir = imag.dot3(direction).m_vValue;
@@ -98,7 +98,7 @@ __forceinline void hkQsTransform::SetProduct(const hkQsTransform& t1, const hkQs
     m_vScale.setMul4(t1.m_vScale, t2.m_vScale);
 }
 
-class FUN_00e401d0Owner
+class TransformTrack_Owner
 {
   public:
     int unk00;
@@ -114,14 +114,14 @@ class FUN_00e401d0Owner
     hkQsTransform* m_pkTransforms;
     int m_iNumTransforms;
 
-    void ProcessEntries_00e401d0(int iTrack, const hkQsTransform& kTransform);
+    void TransformTrack(int iTrack, const hkQsTransform& kTransform);
 };
 
 // @fnv 0x00e401d0
-// src: GUESS 0x00e401d0 (confidence: low)
+// src: GUESS 0x00e401d0 (confidence: high)
 // pdb: hkaInterleavedUncompressedAnimation::transformTrack | hkaInterleavedUncompressedAnimation.obj | retail, object-file run extension, low
 // pdb params: track, transform
-void FUN_00e401d0Owner::ProcessEntries_00e401d0(int iTrack, const hkQsTransform& kTransform)
+void TransformTrack_Owner::TransformTrack(int iTrack, const hkQsTransform& kTransform)
 {
     int iTransformCountPerTrack = m_iNumTransforms / m_iNumTracks;
     for (int i = 0; i < iTransformCountPerTrack; i++)

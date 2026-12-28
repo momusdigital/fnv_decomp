@@ -10,19 +10,21 @@
 #include "../../../../include/Setting.h"
 
 // @fnv 0x009d60e0
-// src: COMMUNITY 0x009d60e0
-CombatProcedure::COMBAT_PROCEDURES CombatProcedureHideFromTarget::GetType_009d60e0()
+// src: EXE 0x009d60e0
+CombatProcedure::COMBAT_PROCEDURES CombatProcedureHideFromTarget::ScalarDeletingDestructor()
 {
     return HIDE_FROM_TARGET;
 }
 
 // @fnv 0x009d6120
+// src: XBOX_DEBUG_PDB 0x009d6120
 // pdb: CombatProcedureHideFromTarget::~CombatProcedureHideFromTarget | CombatProcedureHideFromTarget.obj | debug, upstream name already matches, high
 CombatProcedureHideFromTarget::~CombatProcedureHideFromTarget()
 {
 }
 
 // @fnv 0x009d6030
+// src: XBOX_DEBUG_PDB 0x009d6030
 // pdb: CombatProcedureHideFromTarget::CombatProcedureHideFromTarget | CombatProcedureHideFromTarget.obj | debug, upstream name already matches, high
 // pdb params: apCombatCoverLocation, afNumSeconds, abIgnoreLOS, abClearCoverWhenFinished
 CombatProcedureHideFromTarget::CombatProcedureHideFromTarget(int apCombatCoverLocation, float afNumSeconds, bool abIgnoreLOS, bool abClearCoverWhenFinished)
@@ -46,6 +48,7 @@ public:
 };
 
 // @fnv 0x009d6750
+// src: XBOX_RETAIL_PDB 0x009d6750
 // pdb: CombatProcedureHideFromTarget::DisplayDebugText | CombatProcedureHideFromTarget.obj | retail, string-set bridge, high
 // pdb params: apDebugText, aeLocation, aeJustify
 void CombatProcedureHideFromTarget::PrintState(Output* apDebugText, int aeLocation, int aeJustify)
@@ -60,22 +63,23 @@ void CombatProcedureHideFromTarget::PrintState(Output* apDebugText, int aeLocati
         break;
     case 2:
         apDebugText->Printf(aeLocation, aeJustify, "HIDING");
-        apDebugText->Printf(aeLocation, aeJustify, "Hiding Timer: %.02f/%.02f", HidingTimer.FUN_00435e00(), HidingTimer.CombatTimer_GetTargetTime());
+        apDebugText->Printf(aeLocation, aeJustify, "Hiding Timer: %.02f/%.02f", HidingTimer.GetElapsedTime_00435e00(), HidingTimer.CombatTimer_GetTargetTime());
         break;
     }
 }
 
-struct FUN_009d6c80_shell
+struct UnreserveSecondaryCoverLocation_Class
 {
-    FUN_009d6c80_shell* CombatController_GetCombatState();
+    UnreserveSecondaryCoverLocation_Class* CombatController_GetCombatState();
 };
-struct FUN_0097fb60_shell
+struct GetFieldAtE8_Class
 {
     unsigned int GetFieldAtE8();
 };
 unsigned int __fastcall GetFieldValue(void* object);
 // Reads the hide target fields and restores the hiding handle from the trailing tag.
 // @fnv 0x009d6900
+// src: XBOX_RETAIL_PDB 0x009d6900
 // pdb: CombatProcedureHideFromTarget::LoadGame | CombatProcedureHideFromTarget.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: ccoverLocation
@@ -84,7 +88,7 @@ void CombatProcedureHideFromTarget::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
     CombatProcedure::LoadGame_00996ef0(apLoadGameBuffer);
     apLoadGameBuffer->LoadData(&state, 4);
     apLoadGameBuffer->LoadData(&duration, 4);
-    HidingTimer.FUN_009a5f20(apLoadGameBuffer);
+    HidingTimer.CombatTimer_LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadData(&HidePosition, 12);
     apLoadGameBuffer->LoadData(&LookAtPosition, 12);
     apLoadGameBuffer->LoadData(&keep, 1);
@@ -93,11 +97,11 @@ void CombatProcedureHideFromTarget::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
     apLoadGameBuffer->LoadData(&tag, 1);
     if (tag == 2)
     {
-        m_38 = ((FUN_0097fb60_shell*)reinterpret_cast<FUN_009d6c80_shell*>(pCombatController)->CombatController_GetCombatState())->GetFieldAtE8();
+        m_38 = ((GetFieldAtE8_Class*)reinterpret_cast<UnreserveSecondaryCoverLocation_Class*>(pCombatController)->CombatController_GetCombatState())->GetFieldAtE8();
     }
     else if (tag == 1)
     {
-        m_38 = GetFieldValue(reinterpret_cast<FUN_009d6c80_shell*>(pCombatController)->CombatController_GetCombatState());
+        m_38 = GetFieldValue(reinterpret_cast<UnreserveSecondaryCoverLocation_Class*>(pCombatController)->CombatController_GetCombatState());
     }
 }
 
@@ -113,6 +117,7 @@ struct Owner04
 
 // Serializes the procedure fields and writes a tag identifying the hiding handle.
 // @fnv 0x009d6820
+// src: XBOX_RETAIL_PDB 0x009d6820
 // pdb: CombatProcedureHideFromTarget::SaveGame | CombatProcedureHideFromTarget.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 // pdb locals: ccoverLocation
@@ -120,19 +125,19 @@ void CombatProcedureHideFromTarget::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 {
     unsigned char tag;
     this->SaveToBuffer(apSaveGameBuffer);
-    apSaveGameBuffer->FUN_00865e50(&state, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&duration, 4, 0);
-    HidingTimer.FUN_009a5eb0(apSaveGameBuffer);
-    apSaveGameBuffer->FUN_00865e50(&HidePosition, 12, 0);
-    apSaveGameBuffer->FUN_00865e50(&LookAtPosition, 12, 0);
-    apSaveGameBuffer->FUN_00865e50(&keep, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&reset, 1, 0);
+    apSaveGameBuffer->SaveData_00865e50(&state, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&duration, 4, 0);
+    HidingTimer.CombatTimer_SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData_00865e50(&HidePosition, 12, 0);
+    apSaveGameBuffer->SaveData_00865e50(&LookAtPosition, 12, 0);
+    apSaveGameBuffer->SaveData_00865e50(&keep, 1, 0);
+    apSaveGameBuffer->SaveData_00865e50(&reset, 1, 0);
     tag = 0;
     if (unk38 != 0)
     {
         tag = (unk38 == reinterpret_cast<Owner04*>(pCombatController)->CombatController_GetCombatState()->GetFieldAtE8()) ? 2 : 1;
     }
-    apSaveGameBuffer->FUN_00865e50(&tag, 1, 0);
+    apSaveGameBuffer->SaveData_00865e50(&tag, 1, 0);
 }
 
 struct WorldPos
@@ -371,7 +376,7 @@ struct ActorView
     virtual float speed(int);
 
     void* TESObjectREFR_GetWorldSpace();
-    void* FUN_008d6f30();
+    void* GetParentCell_008d6f30_2();
     void setup(Request*, NiPoint3*, void*, void*, float, int);
     bool path(Request*);
     bool failed();
@@ -442,8 +447,9 @@ float height(void*, int, int);
 void location(OwnerStub*, Hiding*, NiPoint3*, NiPoint3*);
 NiPoint3 CombatUtilities_GetTargetFiringLocation(ActorView*, int);
 float CombatTimer_GetTimer();
-extern Setting originalRuntimeFloatSetting431;
+extern Setting fCombatHideFailedTargetDistance;
 // @fnv 0x009d6140
+// src: XBOX_RETAIL_PDB 0x009d6140
 // pdb: CombatProcedureHideFromTarget::Update | CombatProcedureHideFromTarget.obj | retail, string-set bridge, high
 // pdb locals: ptarget, pcombatState, pattacker, hideVector, bcoverValid, request, bcheckHiding, fhidingTime, plocationTarget, attackerWorldLoc, targetWorldLoc
 void CombatProcedureHideFromTarget::Update()
@@ -468,11 +474,11 @@ void CombatProcedureHideFromTarget::Update()
                 LookAtPosition = CombatUtilities_GetTargetFiringLocation(enemy2, 2);
         }
         NiPoint3 delta7 = actor2->position() - HidePosition;
-        if (found7 && static_cast<const NiPoint3&>(delta7).FUN_004a7290() > 625.0)
+        if (found7 && static_cast<const NiPoint3&>(delta7).BSMultiBound_QShape() > 625.0)
         {
-            SetMoveMode_00996e20(3);
+            SetMoveMode(3);
             Request request2;
-            actor2->setup(&request2, &HidePosition, actor2->FUN_008d6f30(), actor2->TESObjectREFR_GetWorldSpace(), 0.0f, 0);
+            actor2->setup(&request2, &HidePosition, actor2->GetParentCell_008d6f30_2(), actor2->TESObjectREFR_GetWorldSpace(), 0.0f, 0);
             request2.SetInitialPathHeading(actor2->speed(0));
             if (!actor2->path(&request2))
             {
@@ -483,16 +489,16 @@ void CombatProcedureHideFromTarget::Update()
         }
         else
         {
-            HidingTimer.FUN_008d7f40(duration);
+            HidingTimer.Start_008d7f40(duration);
             if (enemy2)
                 SetLookAtPoint(LookAtPosition, 3);
-            SetMoveMode_00996e20(2);
+            SetMoveMode(2);
             state = 2;
         }
         break;
     }
     case 1:
-        SetMoveMode_00996e20(3);
+        SetMoveMode(3);
         if (actor2->failed())
         {
             CombatProcedure_SetFailed(actor2->failedMove() ? "Pathing failed while moving to hiding location"
@@ -501,9 +507,9 @@ void CombatProcedureHideFromTarget::Update()
         }
         if (actor2->arrived())
         {
-            HidingTimer.FUN_008d7f40(duration);
+            HidingTimer.Start_008d7f40(duration);
             SetLookAtPoint(LookAtPosition, 3);
-            SetMoveMode_00996e20(2);
+            SetMoveMode(2);
             state = 2;
         }
         break;
@@ -542,7 +548,7 @@ void CombatProcedureHideFromTarget::Update()
                         WorldPos actorPosition = actor2->world();
                         WorldPos targetPosition = enemy2->world();
                         if (actorPosition.distance(targetPosition) <
-                            *originalRuntimeFloatSetting431.Float() * *originalRuntimeFloatSetting431.Float())
+                            *fCombatHideFailedTargetDistance.Float() * *fCombatHideFailedTargetDistance.Float())
                         {
                             reinterpret_cast<OwnerStub*>(pCombatController)->CombatController_GetCombatState()->CombatState_ClearCoverLocation(1);
                             target7->turn(false);

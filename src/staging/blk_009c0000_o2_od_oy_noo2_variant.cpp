@@ -90,14 +90,14 @@ struct xWorld
 };
 
 struct xCell;
-xWorld* __fastcall xFUN_004543c0(xCell*);
+xWorld* __fastcall GetbhkWorld(xCell*);
 struct xOwner
 {
     xFilter bhkCharacterController_GetCollisionFilter();
 };
 struct xActor;
-float __fastcall xFUN_0070c3b0(xActor*);
-int xFUN_009c0d80(xPick*, xActor*, void*, int, int, float);
+float __fastcall PlayerCharacter_GetEyeHeight(xActor*);
+int ProcessTargetPick(xPick*, xActor*, void*, int, int, float);
 struct xActor
 {
     virtual void v0();
@@ -228,11 +228,11 @@ struct xActor
     virtual xP3* FUN_1f4();
     char m_pad04[0xf8];
     xActor* m_fc;
-    xCell* FUN_008d6f30();
-    float TESObjectREFR_GetScale_00567400();
-    xFilter FUN_00931ed0();
-    xOwner* FUN_009306d0();
-    void* FUN_004181e0();
+    xCell* GetParentCell_008d6f30_2();
+    float GetScale_00567400();
+    xFilter MobileObject_DeleteCurrentProcess();
+    xOwner* GetCharController_009306d0();
+    void* Actor_GetActorBase();
     bool Projectile_PickAutoWater(xPick*, float*);
     void Projectile_SetRange(float);
     bool Projectile_CheckShotBehindWall();
@@ -240,7 +240,7 @@ struct xActor
 
 extern xActor* xg_player_11dea3c;
 // @fnv 0x009c40c0
-// src: XBOX_PDB 0x009c40c0
+// src: XBOX_RETAIL_PDB 0x009c40c0
 // pdb: Projectile::CheckShotBehindWall | Projectile.obj | retail, upstream name already matches, high
 // pdb locals: pcollector, bhit, dir, origin, arrowPos, fwaterHitRatio, pcon, filter, pd
 bool xActor::Projectile_CheckShotBehindWall()
@@ -253,26 +253,26 @@ bool xActor::Projectile_CheckShotBehindWall()
     xP3 DIR;
     MYPOS = *FUN_1f4();
     PLPOS = *xg_player_11dea3c->FUN_1f4();
-    PLPOS.z = PLPOS.z + xFUN_0070c3b0(xg_player_11dea3c) * xg_player_11dea3c->TESObjectREFR_GetScale_00567400();
+    PLPOS.z = PLPOS.z + PlayerCharacter_GetEyeHeight(xg_player_11dea3c) * xg_player_11dea3c->GetScale_00567400();
     DIR = MYPOS - PLPOS;
-    xOwner* OWNER = FUN_009306d0();
+    xOwner* OWNER = GetCharController_009306d0();
     xFilter FILTER(0);
     if (OWNER)
         FILTER = OWNER->bhkCharacterController_GetCollisionFilter();
     else
-        FILTER = xg_player_11dea3c->FUN_00931ed0();
+        FILTER = xg_player_11dea3c->MobileObject_DeleteCurrentProcess();
     FILTER.CFilter_SetLayer(6);
     PICK.bhkPickData_SetFilter(FILTER);
     PICK.bhkPickData_SetFrom(&PLPOS);
     PICK.bhkPickData_SetLength(&DIR);
     xAllHits HITS;
     PICK.bhkPickData_SetAllCollector(&HITS);
-    xWorld* WORLD = xFUN_004543c0(xg_player_11dea3c->FUN_008d6f30());
+    xWorld* WORLD = GetbhkWorld(xg_player_11dea3c->GetParentCell_008d6f30_2());
     bool RES = WORLD->FUN_c8(&PICK);
     float DIST = 3.402823466e+38F;
     RES = RES | Projectile_PickAutoWater(&PICK, &DIST);
     if (RES)
-        RES = xFUN_009c0d80(&PICK, this, FUN_004181e0(), 0, 1, DIST) != 0;
+        RES = ProcessTargetPick(&PICK, this, Actor_GetActorBase(), 0, 1, DIST) != 0;
     if (RES)
         Projectile_SetRange(0.0f);
     return RES;

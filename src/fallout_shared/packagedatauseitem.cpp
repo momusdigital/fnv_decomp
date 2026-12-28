@@ -10,6 +10,7 @@ struct LocationDescriptor
     bool PackageLocation_Compare(LocationDescriptor* apCompare);
 };
 // @fnv 0x0067c9d0
+// src: XBOX_RETAIL_PDB 0x0067c9d0
 // pdb: TESUseItemPackageData::Save | PackageDataUseItem.obj | retail, vtable slot, high
 void TESUseItemPackageData::vf03()
 {
@@ -20,24 +21,26 @@ void TESUseItemPackageData::vf03()
 
 // The compiler emits the scalar deleting destructor at 0x0067c7a0.
 // @fnv 0x0067c7d0
+// src: XBOX_DEBUG_PDB 0x0067c7d0
 // pdb: TESUseItemPackageData::~TESUseItemPackageData | PackageDataUseItem.obj | debug, upstream name already matches, high
 TESUseItemPackageData::~TESUseItemPackageData()
 {
     delete pSearchLocation;
 }
 
-extern "C" void* __cdecl FUN_00ec43fb(void* p, long vf, void* src, void* tgt, int isRef);
-extern int DAT_0119bdec;
-extern int DAT_0119bed8;
+extern "C" void* __cdecl FNV_DynamicCast_00ec43fb(void* p, long vf, void* src, void* tgt, int isRef);
+extern int RTTI_TESPackageData;
+extern int RTTI_TESUseItemPackageData;
 // Returns true if the cast fails, the target comparison returns true, or only the other target is non-null.
 // @fnv 0x0067c960
+// src: XBOX_RETAIL_PDB 0x0067c960
 // pdb: TESUseItemPackageData::Compare | PackageDataUseItem.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
 bool TESUseItemPackageData::vf02(TESPackageData* apCompare)
 {
     TESUseItemPackageData* pUseItemData =
-        (TESUseItemPackageData*)FUN_00ec43fb(apCompare, 0, &DAT_0119bdec, &DAT_0119bed8, 0);
+        (TESUseItemPackageData*)FNV_DynamicCast_00ec43fb(apCompare, 0, &RTTI_TESPackageData, &RTTI_TESUseItemPackageData, 0);
     if (!pUseItemData)
         return true;
     if (pSearchLocation)

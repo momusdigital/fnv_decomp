@@ -60,7 +60,7 @@ public:
     unsigned char* NiPixelData_GetPixels(unsigned int level, unsigned int face);
     unsigned char* NiPixelData_GetPixels(int level, int face);
     void* NiPixelData_GetPixels(int level, int face, unsigned int size);
-    void FUN_004f31b0();
+    void AddString_004f31b0();
 
     NiPixelFormat m_kPixelFormat;
     NiPalettePointer m_spPalette;

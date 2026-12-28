@@ -3,7 +3,7 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 
 #include "ingredientitem.h"
-struct FUN_00409a30_shell
+struct IngredientItem_GetFlag_Class
 {
     bool IngredientItem_GetFlag(unsigned int aFlag);
 };
@@ -11,7 +11,7 @@ struct BipedModelForm
 {
     void __thiscall Endian(void);
 };
-struct FUN_0040a0f0_shell : BipedModelForm
+struct EndianAtOffset9C_Class : BipedModelForm
 {
     void __thiscall EndianAtOffset9C(void);
 };
@@ -20,7 +20,7 @@ struct FUN_0040a0f0_shell : BipedModelForm
 // PrimaryBase is vptr + 11 ints = 0x30 bytes. The shared virtual is named after the claim.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_0040a120();
+    virtual void ForwardIngredientMagicItemSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -36,7 +36,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_0040a120();
+    virtual void ForwardIngredientMagicItemSlot4();
 };
 
 struct AdjustedDerived : PrimaryBase, SecondaryBase
@@ -44,7 +44,7 @@ struct AdjustedDerived : PrimaryBase, SecondaryBase
     AdjustedDerived();
 // @fnv 0x0040a120
 // src: GUESS 0x0040a120 (confidence: low)
-    virtual void AdjustThisAndForward_0040a120();
+    virtual void ForwardIngredientMagicItemSlot4();
 };
 
 AdjustedDerived::AdjustedDerived()

@@ -7,12 +7,12 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 // src/fallout/magic/magicballprojectile.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/magic/magicballprojectile.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00810a80_shell
+struct GetFloatAtOffset53C_Class
 {
     float GetFloatAtOffset53C();
 };
 extern double _gModifierZero;
-struct FUN_00822a20_shell
+struct CheckModifierNonZero_Class
 {
     void CheckModifierNonZero(float a);
 };
@@ -89,14 +89,14 @@ struct xWorld
     virtual void FUN_d0(void*, int, int, unsigned int, int);
 };
 
-xWorld* __fastcall xFUN_004543c0(xCell*);
-float __fastcall xFUN_005471e0(xCell*);
-bool __fastcall xFUN_004bae00(xWorld*);
+xWorld* __fastcall GetbhkWorld(xCell*);
+float __fastcall GetWaterHeight(xCell*);
+bool __fastcall bhkWorld_QDebugDisplay(xWorld*);
 struct xAVOwner
 {
-    int FUN_0066ef20(int);
+    int ActorValueOwner_GetClampedActorValue(int);
 };
-float xFUN_00646660(float, float, int);
+float GetArrowGravity(float, float, int);
 struct xNiAlloc
 {
     static void* operator new(unsigned int);
@@ -104,6 +104,8 @@ struct xNiAlloc
 };
 struct xShape : xNiAlloc
 {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
     xShape(float, bool);
     int m_auiShapeKeys[5];
 };
@@ -122,15 +124,15 @@ struct __declspec(align(16)) xCtlCinfo
     void SetAssociatedActorValue(int);
     xM128 m_q[12];
 };
-unsigned int xFUN_008cddb0();
-bool xFUN_00525420();
-void xFUN_00b6b910(void*, int);
-void xFUN_00c6a350(void*, int, bool, bool, bool);
-void xFUN_00c69ee0(void*, int, int);
-void xFUN_00c69f50(void*, int, int);
+unsigned int GetArrowGroup();
+bool Main_GetSceneIsComplex();
+void RecursiveSetPropertyWireframe(void*, int);
+void SetMotion(void*, int, bool, bool, bool);
+void RemoveObjects(void*, int, int);
+void UpdatePosition(void*, int, int);
 extern const float xg_1015f5c;
 struct xActor;
-void* __cdecl xFUN_00553300(unsigned int);
+void* __cdecl AllocateAligned16(unsigned int);
 struct xCharCtl
 {
     virtual void v0();
@@ -188,7 +190,7 @@ struct xCharCtl
     virtual void FUN_d0(int);
     static void* operator new(unsigned int n)
     {
-        return xFUN_00553300(n);
+        return AllocateAligned16(n);
     }
     static void operator delete(void*);
     xCharCtl(xCtlCinfo*, xActor*);
@@ -201,7 +203,7 @@ struct xCharCtl
     void bhkCharacterController_SetWorld(xWorld*);
     void* bhkCharacterController_GetNiObject();
     void bhkCharacterController_SetNiObject(void*);
-    void SetPosition_005620e0(xP3*);
+    void SetPosition(xP3*);
     xFilter bhkCharacterController_GetCollisionFilter();
     int m_auiShapeKeys[0x197];
 };
@@ -379,7 +381,7 @@ struct xMid
     virtual void v162();
     virtual void v163();
     virtual void FUN_290(xCtlPtr);
-    void* FUN_0045cd60();
+    void* GetNext_0045cd60();
 };
 struct xActor
 {
@@ -513,43 +515,43 @@ struct xActor
     xMid* m_68;
     char m_pad6c[0x38];
     xAVOwner m_a4;
-    xCharCtl* FUN_009306d0();
-    xCell* FUN_008d6f30();
-    xFilter FUN_00931ed0();
+    xCharCtl* GetCharController_009306d0();
+    xCell* GetParentCell_008d6f30_2();
+    xFilter MobileObject_DeleteCurrentProcess();
     void ArrowProjectile_InitHavok(xActor* apShooter, float afPower);
 };
 
 // @fnv 0x008caea0
-// src: XBOX_PDB 0x008caea0
+// src: XBOX_DEBUG_PDB 0x008caea0
 // pdb: ArrowProjectile::InitHavok | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: apShooter, afPower
 // pdb locals: pcell, pw, pcon, info, pos, poldW, poldAV, pav, badd, icolFilter, igroup
 void xActor::ArrowProjectile_InitHavok(xActor* apShooter, float afPower)
 {
-    if (!m_68 || m_68->FUN_0045cd60())
+    if (!m_68 || m_68->GetNext_0045cd60())
         return;
-    xCharCtl* CTL = FUN_009306d0();
-    xCell* CELL = FUN_008d6f30();
-    xWorld* WORLD = CELL ? xFUN_004543c0(CELL) : 0;
+    xCharCtl* CTL = GetCharController_009306d0();
+    xCell* CELL = GetParentCell_008d6f30_2();
+    xWorld* WORLD = CELL ? GetbhkWorld(CELL) : 0;
     if (!CTL)
     {
         xCtlCinfo CI(1);
         CI.bhkCharacterControllerCinfo_SetAcrobatics(0.0f);
         if (apShooter)
-            CI.bhkCharacterControllerCinfo_SetGravity(xFUN_00646660(afPower, 50.0f, apShooter->m_a4.FUN_0066ef20(0xb)));
+            CI.bhkCharacterControllerCinfo_SetGravity(GetArrowGravity(afPower, 50.0f, apShooter->m_a4.ActorValueOwner_GetClampedActorValue(0xb)));
         CI.SetWaterForm(FUN_1d0());
         CI.bhkCharacterControllerCinfo_SetPosition(*FUN_1f4());
         CI.SetSound(WORLD);
         CI.SetPointer(new xShape(0.1f, true));
         CI.bhkCharacterControllerCinfo_SetAvoidBox(false);
         if (apShooter)
-            CI.bhkCharacterControllerCinfo_SetColFilter(6, apShooter->FUN_00931ed0().CFilter_GetGroup());
+            CI.bhkCharacterControllerCinfo_SetColFilter(6, apShooter->MobileObject_DeleteCurrentProcess().CFilter_GetGroup());
         else
-            CI.bhkCharacterControllerCinfo_SetColFilter(6, xFUN_008cddb0());
+            CI.bhkCharacterControllerCinfo_SetColFilter(6, GetArrowGroup());
         CI.SetAssociatedActorValue(6);
         CTL = new xCharCtl(&CI, this);
         CTL->bhkCharacterController_SetFallTime(1.0f);
-        CTL->bhkCharacterController_SetQuickSimulate(xFUN_00525420());
+        CTL->bhkCharacterController_SetQuickSimulate(Main_GetSceneIsComplex());
         CTL->bhkCharacterController_SetProjectile(true);
         m_68->FUN_290(CTL);
         CTL->bhkCharacterController_SetMOBObject(this);
@@ -557,7 +559,7 @@ void xActor::ArrowProjectile_InitHavok(xActor* apShooter, float afPower)
     if (CTL)
     {
         if (CELL && WORLD)
-            CTL->bhkCharacterController_SetWaterHeight(xFUN_005471e0(CELL));
+            CTL->bhkCharacterController_SetWaterHeight(GetWaterHeight(CELL));
         else
             CTL->bhkCharacterController_SetWaterHeight(xg_1015f5c);
         xWorld* PREV = CTL->bhkCharacterController_GetWorld();
@@ -568,25 +570,25 @@ void xActor::ArrowProjectile_InitHavok(xActor* apShooter, float afPower)
         if (CUR != NODE)
         {
             CTL->bhkCharacterController_SetNiObject(NODE);
-            if (WORLD && xFUN_004bae00(WORLD))
+            if (WORLD && bhkWorld_QDebugDisplay(WORLD))
             {
                 CTL->FUN_d0(0);
-                xFUN_00b6b910(CTL->bhkCharacterController_GetNiObject(), 1);
+                RecursiveSetPropertyWireframe(CTL->bhkCharacterController_GetNiObject(), 1);
             }
-            xFUN_00c6a350(NODE, 4, true, false, true);
+            SetMotion(NODE, 4, true, false, true);
             ADD = true;
         }
         xP3 POS = *FUN_1f4();
         if (PREV != WORLD)
         {
             if (PREV)
-                xFUN_00c69ee0(NODE, 1, 0);
+                RemoveObjects(NODE, 1, 0);
             POS.z = POS.z + 8.0;
             ADD = true;
         }
         if (WORLD)
         {
-            CTL->SetPosition_005620e0(&POS);
+            CTL->SetPosition(&POS);
             if (ADD)
             {
                 xFilter FILTER = CTL->bhkCharacterController_GetCollisionFilter();
@@ -594,7 +596,7 @@ void xActor::ArrowProjectile_InitHavok(xActor* apShooter, float afPower)
                 WORLD->FUN_d0(NODE, 1, 0, LAYER, 0);
             }
             else
-                xFUN_00c69f50(NODE, 1, 0);
+                UpdatePosition(NODE, 1, 0);
         }
     }
 }

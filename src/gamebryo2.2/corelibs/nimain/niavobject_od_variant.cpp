@@ -13,9 +13,9 @@
 #include "../../../../include/NiMemObject.h"
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : -1];
-extern char const* const g_011f4428_arg1;
+extern char const* const xNodeRTTI_arg1;
 char const* const* __cdecl NiAVObject_GetRTTI();
-extern const void* DAT_011f9140;
+extern const void* BSFadeNode_ms_RTTI;
 const void* __cdecl BSFadeNode_GetRTTI();
 extern MemoryManager g_memoryManager;
 
@@ -30,38 +30,38 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct FUN_00456650_shell
+struct NiGeometry_View
 {
     unsigned short NiGeometry_GetVertexCount() const;
 };
 // @fnv 0x00456650
-// src: XBOX_PDB 0x00456650
+// src: XBOX_DEBUG_PDB 0x00456650
 // pdb: NiGeometry::GetVertexCount | TES.obj | debug, upstream name already matches, high
-unsigned short FUN_00456650_shell::NiGeometry_GetVertexCount() const
+unsigned short NiGeometry_View::NiGeometry_GetVertexCount() const
 {
     return ((TESActorBaseData*)((const Flt*)((const char*)this + 0xb8))->operator unsigned int())->GetFatigue();
 }
 
-struct FUN_004a51b0_shell
+struct GetFloatElementPointer_Class
 {
     const float* __thiscall GetFloatElementPointer(int i) const;
 };
 
 // @fnv 0x004a51b0
 // src: GUESS 0x004a51b0 (confidence: high)
-const float* __thiscall FUN_004a51b0_shell::GetFloatElementPointer(int i) const
+const float* __thiscall GetFloatElementPointer_Class::GetFloatElementPointer(int i) const
 {
     const float* base = (const float*)this;
     return base + i;
 }
 
-struct FUN_0094db80_shell
+struct NiAlphaProperty_SetTestRef_Class
 {
     void __thiscall NiAlphaProperty_SetTestRef(unsigned char ucRef);
 };
 // @fnv 0x0094db80
 // src: XBOX_PDB 0x0094db80
-void __thiscall FUN_0094db80_shell::NiAlphaProperty_SetTestRef(unsigned char ucRef)
+void __thiscall NiAlphaProperty_SetTestRef_Class::NiAlphaProperty_SetTestRef(unsigned char ucRef)
 {
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x1a) = ucRef;
 }

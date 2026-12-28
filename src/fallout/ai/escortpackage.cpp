@@ -5,7 +5,7 @@
 // the real UseWeapon deleting wrapper at 0x0067d990 calls 0x0067d9c0.
 // Keep their compiler COMDAT identities distinct; matching code bytes
 // alone does not make their relocation targets interchangeable.
-#define UseWeaponActorPackageData UseWeaponActorPackageData_009f0980
+#define UseWeaponActorPackageData ScalarDeletingDestructor
 #include "../../../include/EscortActorPackageData.h"
 #include "../../../include/UseWeaponActorPackageData.h"
 #include "../../../include/Actor.h"
@@ -25,6 +25,7 @@ UseWeaponActorPackageData::UseWeaponActorPackageData()
 
 // Adds apActor to the head of the list at offset 0x10 only if it is not already in that list.
 // @fnv 0x009f0a20
+// src: XBOX_DEBUG_PDB 0x009f0a20
 // pdb: EscortActorPackageData::AddEscortedActor | EscortPackage.obj | debug, object-file gap fill, medium
 // pdb params: apActor
 void __thiscall EscortActorPackageData::RegisterActor(Actor* apActor)
@@ -35,6 +36,7 @@ void __thiscall EscortActorPackageData::RegisterActor(Actor* apActor)
 
 // If the deleted reference is an Actor, casts it to Actor and forwards it to RemoveActorFromList.
 // @fnv 0x009f0b70
+// src: XBOX_RETAIL_PDB 0x009f0b70
 // pdb: EscortActorPackageData::HandleDeletedReference | EscortPackage.obj | retail, vtable slot, high
 // pdb params: apDeletedObj
 // pdb locals: pactor
@@ -48,6 +50,7 @@ void EscortActorPackageData::SetReferenceTarget(TESObjectREFR* apDeletedObj)
 }
 
 // @fnv 0x009f0a60
+// src: XBOX_DEBUG_PDB 0x009f0a60
 // pdb: EscortActorPackageData::RemoveEscortedActor | EscortPackage.obj | debug, object-file gap fill, medium
 // pdb params: apActor
 void EscortActorPackageData::RemoveActorFromList(Actor* actor)
@@ -60,27 +63,27 @@ struct RefH
     bool IsDeleted() const;
 };
 
-struct FUN_008bc860_class
+struct Actor_View
 {
     bool Actor_CouldBeFollowing(Actor*);
 };
 
-struct FUN_0055d3b0_class
+struct TESObjectREFR_View
 {
     bool TESObjectREFR_GetIsOfType(void*);
 };
 
 struct ListStandin
 {
-    void _ref_00905330(Actor* const&);
-    bool _ref_008256d0();
+    void BSSimpleList_VATS_COMMAND_ref(Actor* const&);
+    bool IsEmpty_008256d0();
 };
 
-extern void** __fastcall _ref_006815c0(void*);
-extern void* __fastcall _ref_00726070(void*);
+extern void** __fastcall GetItem_ref_006815c0(void*);
+extern void* __fastcall BSstrcat_00726070_2(void*);
 
 // @fnv 0x009f0a80
-// src: COMMUNITY 0x009f0a80
+// src: XBOX_RETAIL_PDB 0x009f0a80
 // pdb: EscortActorPackageData::GetNumEscortedActorsOfType | EscortPackage.obj | retail, upstream name already matches, high
 // pdb params: apEscorter, apType
 // pdb locals: iCount, pactorNode, pactor
@@ -92,14 +95,14 @@ int EscortActorPackageData::GetNumEscortedActorsOfType(Actor* apEscorter, void* 
     pNode = (void*)&EscortedActors;
     while (pNode)
     {
-        Actor* pactor = (Actor*)*_ref_006815c0(pNode);
-        pNode = _ref_00726070(pNode);
+        Actor* pactor = (Actor*)*GetItem_ref_006815c0(pNode);
+        pNode = BSstrcat_00726070_2(pNode);
         if (pactor)
         {
-            if (((RefH*)pactor)->IsDeleted() || !((FUN_008bc860_class*)pactor)->Actor_CouldBeFollowing(apEscorter))
+            if (((RefH*)pactor)->IsDeleted() || !((Actor_View*)pactor)->Actor_CouldBeFollowing(apEscorter))
             {
-                ((ListStandin*)&EscortedActors)->_ref_00905330(pactor);
-                if (!((ListStandin*)&EscortedActors)->_ref_008256d0())
+                ((ListStandin*)&EscortedActors)->BSSimpleList_VATS_COMMAND_ref(pactor);
+                if (!((ListStandin*)&EscortedActors)->IsEmpty_008256d0())
                 {
                     pNode = (void*)&EscortedActors;
                 }
@@ -108,10 +111,10 @@ int EscortActorPackageData::GetNumEscortedActorsOfType(Actor* apEscorter, void* 
     }
 
     iCount = 0;
-    for (pNode = (void*)&EscortedActors; pNode; pNode = _ref_00726070(pNode))
+    for (pNode = (void*)&EscortedActors; pNode; pNode = BSstrcat_00726070_2(pNode))
     {
-        Actor* pactor = (Actor*)*_ref_006815c0(pNode);
-        if (pactor && ((FUN_0055d3b0_class*)pactor)->TESObjectREFR_GetIsOfType(apType))
+        Actor* pactor = (Actor*)*GetItem_ref_006815c0(pNode);
+        if (pactor && ((TESObjectREFR_View*)pactor)->TESObjectREFR_GetIsOfType(apType))
         {
             iCount++;
         }
@@ -121,11 +124,12 @@ int EscortActorPackageData::GetNumEscortedActorsOfType(Actor* apEscorter, void* 
 }
 
 
-extern void** __fastcall _ref_006815c0(void*);
-extern void* __fastcall _ref_00726070(void*);
+extern void** __fastcall GetItem_ref_006815c0(void*);
+extern void* __fastcall BSstrcat_00726070_2(void*);
 
 // Writes the form at offset 8, then each non-null form from the list at offset 0x10, and stores the count at the saved buffer position.
 // @fnv 0x009f0bb0
+// src: XBOX_RETAIL_PDB 0x009f0bb0
 // pdb: EscortActorPackageData::SaveGame | EscortPackage.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 // pdb locals: plist, isaveGameBufferPos, isaveGameCount, pForm
@@ -138,32 +142,33 @@ void EscortActorPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     void* pCurrentElementNext = (void*)&EscortedActors;
     while (pCurrentElementNext)
     {
-        void* pForm = *_ref_006815c0(pCurrentElementNext);
+        void* pForm = *GetItem_ref_006815c0(pCurrentElementNext);
         if (pForm)
         {
             apSaveGameBuffer->SerializeFormData(pForm, 0);
             isaveGameCount++;
         }
-        pCurrentElementNext = _ref_00726070(pCurrentElementNext);
+        pCurrentElementNext = BSstrcat_00726070_2(pCurrentElementNext);
     }
-    apSaveGameBuffer->SaveVariableSizedValue_00865ff0(isaveGameCount, isaveGameBufferPos);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(isaveGameCount, isaveGameBufferPos);
 }
 
 
 
-extern TESForm* _ref_004839c0(unsigned int);
+extern TESForm* GetFormByNumericID_004839c0(unsigned int);
 
 // The shared TESPackage header does not yet declare this accessor.
 extern const TESEscortPackageData* __fastcall GetEscortPackageData(TESPackage* package);
 
 // Resolves a TESPackage from the buffer's form id, stores its result, then reads a count of Actors and adds each to a list.
 // @fnv 0x009f0c40
+// src: XBOX_RETAIL_PDB 0x009f0c40
 // pdb: EscortActorPackageData::LoadGame | EscortPackage.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: isaveGameCount, iloop, pForm
 void EscortActorPackageData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    pPackage = dynamic_cast<TESPackage*>(_ref_004839c0(apLoadGameBuffer->BGSLoadGameBuffer::ReadFormIdentifier()));
+    pPackage = dynamic_cast<TESPackage*>(GetFormByNumericID_004839c0(apLoadGameBuffer->BGSLoadGameBuffer::ReadFormIdentifier()));
     pPackageData = pPackage ? GetEscortPackageData(pPackage) : 0;
 
     unsigned int isaveGameCount = apLoadGameBuffer->BGSLoadGameBuffer::ReadElementCount();
@@ -177,6 +182,7 @@ void EscortActorPackageData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // Removes all actors before the list and package-data base are destroyed.
 // @fnv 0x009f09b0
+// src: XBOX_DEBUG_PDB 0x009f09b0
 // pdb: EscortActorPackageData::~EscortActorPackageData | EscortPackage.obj | debug, upstream name already matches, high
 EscortActorPackageData::~EscortActorPackageData()
 {
@@ -193,8 +199,9 @@ struct ActorListNode
     void RemoveHead();
 };
 
-// Walks the actor list, re-resolves each entry via _ref_004839c0, removes entries that fail, then stores the buffer's actor.
+// Walks the actor list, re-resolves each entry via GetFormByNumericID_004839c0, removes entries that fail, then stores the buffer's actor.
 // @fnv 0x009f0cf0
+// src: XBOX_RETAIL_PDB 0x009f0cf0
 // pdb: EscortActorPackageData::InitLoadGame | EscortPackage.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: plist, plastList, pForm, bremove
@@ -208,7 +215,7 @@ void EscortActorPackageData::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         bool bRemove = false;
         if (pActor)
         {
-            pActor = pActor ? dynamic_cast<Actor*>(_ref_004839c0((unsigned int)pActor)) : 0;
+            pActor = pActor ? dynamic_cast<Actor*>(GetFormByNumericID_004839c0((unsigned int)pActor)) : 0;
             if (pActor)
                 pNode->SetItem(pActor);
             else

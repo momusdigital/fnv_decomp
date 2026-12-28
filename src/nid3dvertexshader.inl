@@ -1,4 +1,5 @@
 // @fnv 0x00be0b30
+// src: XBOX_RETAIL_PDB 0x00be0b30
 // pdb: NiD3DVertexShader::NiD3DVertexShader | NiD3DShaderProgramCreatorHLSL.obj | retail, upstream name already matches, high
 // pdb params: pkRenderer
 NiD3DVertexShader::NiD3DVertexShader(GraphicsRenderer *const pkRenderer) :
@@ -23,6 +24,7 @@ void NiD3DVertexShader::SetD3DPixelShader(RenderableGeometry *const hShader)
 }
 
 // @fnv 0x00be0bc0
+// src: XBOX_DEBUG_PDB 0x00be0bc0
 // pdb: NiPSysModifierCtlr::GetCtlrID | NiPSysModifierCtlr.obj | debug, vtable slot, medium
 COMUnknownInterface* NiD3DVertexShader::GetShaderDeclaration() const
 {

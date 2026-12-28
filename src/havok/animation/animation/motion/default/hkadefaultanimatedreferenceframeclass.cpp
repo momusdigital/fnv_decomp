@@ -6,9 +6,9 @@
 #include "../../../../../../include/hkMemoryRouter.h"
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-extern int DAT_0102e388;
+extern int hkBaseObject_vtable;
 
-struct FUN_00dfe520_cls
+struct Destroy_Class
 {
     int m_vptr00;
     unsigned short m_uSize;
@@ -28,12 +28,12 @@ struct FUN_00dfe520_cls
     int m_iArrayLength;
     unsigned int m_uCapBits;
 
-    FUN_00dfe520_cls* Destroy(unsigned char acFlags);
+    Destroy_Class* Destroy(unsigned char acFlags);
 };
 
 // @fnv 0x00dfe520
 // pdb: hkaDefaultAnimatedReferenceFrame::`scalar deleting destructor' | hkaDefaultAnimatedReferenceFrameClass.obj | retail, vtable slot, high
-FUN_00dfe520_cls* FUN_00dfe520_cls::Destroy(unsigned char acFlags)
+Destroy_Class* Destroy_Class::Destroy(unsigned char acFlags)
 {
     hkMemoryRouter* pAudioHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pAudioHolder->m_heap);
@@ -45,7 +45,7 @@ FUN_00dfe520_cls* FUN_00dfe520_cls::Destroy(unsigned char acFlags)
     }
     m_pData = 0;
     m_uCapBits = 0x80000000u;
-    m_vptr00 = (int)&DAT_0102e388;
+    m_vptr00 = (int)&hkBaseObject_vtable;
     if (acFlags & 1)
     {
         hkMemoryRouter* pHolder2 = hkMemoryRouter_getInstance();

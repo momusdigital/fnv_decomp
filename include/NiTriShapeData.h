@@ -22,7 +22,7 @@ class NiTriShapeData : public NiTriBasedGeomData
     void EnsureNormals(bool bInitialize);
     void RecalculateNormals();
     unsigned short* GetTriangleList();
-    bool IsEqual_00a7b7e0(const NiTriShapeData*);
+    bool NiTriShapeData_IsEqual(const NiTriShapeData*);
 
     unsigned int m_uiTriListLength;
     unsigned short* m_pusTriList;

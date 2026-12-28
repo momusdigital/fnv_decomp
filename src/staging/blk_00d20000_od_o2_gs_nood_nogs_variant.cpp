@@ -54,16 +54,16 @@ struct ContactResult
     __m128 secondAux;
     __m128 extra;
 };
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 void __cdecl hkCollideCapsuleUtilCapsVsTri(const __m128*, float, const __m128*, float, const hkVector4*, float, int,
                           ContactResult*, void*);
 
 // @fnv 0x00d39150
-// src: GUESS 0x00d39150 (confidence: low)
+// src: GUESS 0x00d39150 (confidence: medium)
 // pdb: hkCapsuleTriangleAgent3::sepNormal | hkpCapsuleTriangleAgent3.obj | debug, object-file run extension, low
 // pdb params: input, entry, agentData, separatingNormalOut
 // pdb locals: endPoints, points, triVertices
-void __cdecl hkCollideCapsuleUtilCapsVsTri_ProcessEntries_00d39150(BodyPair* bodies, void* unused, QueryInput* input, __m128* output)
+void __cdecl GetCapsuleTriangleSeparatingNormal(BodyPair* bodies, void* unused, QueryInput* input, __m128* output)
 {
     ShapeGeometry* shapeA = bodies->a->shape;
     CollisionBody* bodyB = bodies->b;
@@ -149,7 +149,7 @@ void __cdecl hkCollideCapsuleUtilCapsVsTri_ProcessEntries_00d39150(BodyPair* bod
             pointsB[i] = _mm_add_ps(y, z);
         } while (--i >= 0);
     }
-    hkCollideCapsuleUtilCapsVsTri(pointsA, shapeA->radius, pointsB, shapeB->radius, reinterpret_cast<const hkVector4*>(input->directionStorage), DAT_0104da48, 0, &result, 0);
+    hkCollideCapsuleUtilCapsVsTri(pointsA, shapeA->radius, pointsB, shapeB->radius, reinterpret_cast<const hkVector4*>(input->directionStorage), g_D2E9B0MaxDistance_0104da48, 0, &result, 0);
     if (result.first.w < result.second.w)
         *output = *reinterpret_cast<__m128*>(&result.first);
     else

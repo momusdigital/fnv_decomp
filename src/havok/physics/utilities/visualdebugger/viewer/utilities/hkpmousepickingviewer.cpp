@@ -18,22 +18,22 @@
 // Aligned scratch storage avoids calling hkVector4's out-of-line constructor.
 typedef __declspec(align(16)) double VectorStorage[2];
 
-extern "C" void* DAT_011b5ff0;
+extern "C" void* g_aMousePickingConsumableCommands;
 
 // @fnv 0x00d66bd0
 // src: HAVOK_LIB 0x00d66bd0
 void __stdcall hkpMousePickingViewer_getConsumableCommands(void** pOut, void** pCount)
 {
-    *pOut = &DAT_011b5ff0;
+    *pOut = &g_aMousePickingConsumableCommands;
     *pCount = (void*)3;
 }
 
-struct FUN_00d66c10_class
+struct releaseObject_Class_00d66c10
 {
     void RemoveAmbientLight();
 };
 
-struct FUN_00d66cb0_class
+struct hkpMousePickingViewer_worldRemovedCallback_Class
 {
     int m0;
     int m4;
@@ -43,20 +43,20 @@ struct FUN_00d66cb0_class
 
 // @fnv 0x00d66cb0
 // src: HAVOK_LIB 0x00d66cb0
-void FUN_00d66cb0_class::hkpMousePickingViewer_worldRemovedCallback(int aiValue)
+void hkpMousePickingViewer_worldRemovedCallback_Class::hkpMousePickingViewer_worldRemovedCallback(int aiValue)
 {
     if (aiValue == *(int*)((char*)this + 8))
-        ((FUN_00d66c10_class*)((char*)this - 0x20))->RemoveAmbientLight();
+        ((releaseObject_Class_00d66c10*)((char*)this - 0x20))->RemoveAmbientLight();
 }
 
-extern int DAT_010d1cb4;
-extern int DAT_010d1cc4;
-extern int DAT_010d1ce4;
+extern int hkpMousePickingViewer_vtable;
+extern int hkpMousePickingViewer_vtable_010d1cc4;
+extern int hkpMousePickingViewer_vtable_010d1ce4;
 // The approved base header does not yet declare its context constructor.
 extern "C" void ConstructWorldViewerBase();
 typedef void (__thiscall* WorldViewerBaseConstructor)(hkpWorldViewerBase*, const void*);
 
-namespace FUN_00d66cd0 {
+namespace hkpMousePickingViewer_View {
 class hkpMousePickingViewer : public hkpWorldViewerBase
 {
   public:
@@ -77,14 +77,14 @@ hkpMousePickingViewer* hkpMousePickingViewer::Initialize(int contexts)
     m_fMaxRelativeForce = 1000.0f;
     m_iValueAtOffset0C = 0;
     unk20 = 0;
-    *(int*)this = (int)&DAT_010d1ce4;
-    *(int*)((char*)this + 8) = (int)&DAT_010d1cc4;
-    *(int*)((char*)this + 0x20) = (int)&DAT_010d1cb4;
+    *(int*)this = (int)&hkpMousePickingViewer_vtable_010d1ce4;
+    *(int*)((char*)this + 8) = (int)&hkpMousePickingViewer_vtable_010d1cc4;
+    *(int*)((char*)this + 0x20) = (int)&hkpMousePickingViewer_vtable;
     return this;
 }
 }
 
-extern int DAT_01269cd0;
+extern int hkProcessFactory_registerProcess_01269cd0;
 extern int hkpMousePickingViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01268ff8 (old: DAT_01268ff8)
 void __cdecl hkpMousePickingViewer_create();
 // @fnv 0x00d66c90
@@ -92,37 +92,37 @@ void __cdecl hkpMousePickingViewer_create();
 // pdb: hkpMousePickingViewer::registerViewer | hkpMousePickingViewer.obj | retail, string-set bridge, high
 void* __cdecl hkpMousePickingViewer_registerViewer()
 {
-    hkpMousePickingViewer_m_tag = (int)((hkProcessFactory*)DAT_01269cd0)->RegisterProcess("Mouse Picking", (void*)hkpMousePickingViewer_create);
+    hkpMousePickingViewer_m_tag = (int)((hkProcessFactory*)hkProcessFactory_registerProcess_01269cd0)->RegisterProcess("Mouse Picking", (void*)hkpMousePickingViewer_create);
     return (void*)hkpMousePickingViewer_m_tag;
 }
 
 extern int hkpMousePickingViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01268ff8 (old: DAT_01268ff8)
 
 // @fnv 0x00d66ed0
-// src: GUESS 0x00d66ed0 (confidence: low)
-int __cdecl Hkpmousepickingviewer_GetDAT01268ff8()
+// src: EXE 0x00d66ed0
+int __cdecl Hkpmousepickingviewer_GethkpMousePickingViewer_m_tag()
 {
     return hkpMousePickingViewer_m_tag;
 }
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 // @fnv 0x00d66c50
-// src: XBOX_PDB 0x00d66c50
+// src: XBOX_RETAIL_PDB 0x00d66c50
 // pdb: hkpMousePickingViewer::create | hkpMousePickingViewer.obj | retail, upstream name already matches, high
 // pdb params: contexts
 void* __cdecl hkpMousePickingViewer_create(unsigned int contexts)
 {
     hkMemoryRouter* holder = hkMemoryRouter_getInstance();
-    FUN_00d66cd0::hkpMousePickingViewer* block = static_cast<FUN_00d66cd0::hkpMousePickingViewer*>(
-        holder->m_heap->blockAlloc(sizeof(FUN_00d66cd0::hkpMousePickingViewer)));
-    block->m_memSizeAndFlags = sizeof(FUN_00d66cd0::hkpMousePickingViewer);
+    hkpMousePickingViewer_View::hkpMousePickingViewer* block = static_cast<hkpMousePickingViewer_View::hkpMousePickingViewer*>(
+        holder->m_heap->blockAlloc(sizeof(hkpMousePickingViewer_View::hkpMousePickingViewer)));
+    block->m_memSizeAndFlags = sizeof(hkpMousePickingViewer_View::hkpMousePickingViewer);
     block = block->Initialize(contexts);
     if (block)
         return reinterpret_cast<char*>(block) + 8;
     return 0;
 }
 
-namespace fnv_00d66d00 {
+namespace fnv_pickObject {
 typedef unsigned __int64 hkUint64D66D;
 
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
@@ -194,7 +194,7 @@ hkBool MousePickD66D::hkpMousePickingViewer_pickObject(hkUint64D66D id, const hk
     }
     return true;
 }
-}  // namespace fnv_00d66d00
+}  // namespace fnv_pickObject
 
 struct Derived;
 
@@ -230,7 +230,7 @@ struct Buf4
 };
 
 // @fnv 0x00d66e10
-// src: HAVOK_LIB 0x00d66e10
+// src: XBOX_RETAIL_PDB 0x00d66e10
 // pdb: hkpMousePickingViewer::consumeCommand | hkpMousePickingViewer.obj | retail, upstream name already matches, high
 // pdb params: command
 // pdb locals: worldPosition, newWorldPosition
@@ -275,21 +275,22 @@ void Base2::hkpMousePickingViewer_consumeCommand(unsigned char command)
     }
 }
 
-namespace fnv_00d66f00 {
+namespace fnv_ScalarDeletingDestructor_00d66f00 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00d66f00_CpuObject
+struct hkpMousePickingViewer_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00d66cd0();
-    FnvCpu_FUN_00d66f00_CpuObject* FUN_00d66f00(unsigned int flags);
+    void hkpMousePickingViewer_View();
+    hkpMousePickingViewer_FnvCpu_FUN_CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00d66cd0, then if flags bit 0 is set, invokes the allocator from FUN_00c85750 on this with size, and returns this.
+// Calls hkpMousePickingViewer_View, then if flags bit 0 is set, invokes the allocator from hkMemoryRouter_getInstance on this with size, and returns this.
 // @fnv 0x00d66f00
+// src: EXE 0x00d66f00
 // pdb: hkpMousePickingViewer::`scalar deleting destructor' | hkpMousePickingViewer.obj | retail, vtable slot, high
-FnvCpu_FUN_00d66f00_CpuObject* FnvCpu_FUN_00d66f00_CpuObject::FUN_00d66f00(unsigned int flags)
+hkpMousePickingViewer_FnvCpu_FUN_CpuObject* hkpMousePickingViewer_FnvCpu_FUN_CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00d66cd0();
+    hkpMousePickingViewer_View();
     if (flags & 1)
     {
         hkMemoryRouter* holder = hkMemoryRouter_getInstance();
@@ -297,12 +298,12 @@ FnvCpu_FUN_00d66f00_CpuObject* FnvCpu_FUN_00d66f00_CpuObject::FUN_00d66f00(unsig
     }
     return this;
 }
-}  // namespace fnv_00d66f00
+}  // namespace fnv_ScalarDeletingDestructor_00d66f00
 
 extern "C" void hkpWorld_removeAction();
 typedef void (__thiscall* WorldActionRemover)(hkpWorld*, hkpUnaryAction*);
 
-class FUN_00d66c10_cls
+class releaseObject_Class
 {
   public:
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24;
@@ -313,16 +314,16 @@ class FUN_00d66c10_cls
 };
 
 // @fnv 0x00d66c10
-// src: HAVOK_LIB 0x00d66c10
+// src: XBOX_RETAIL_PDB 0x00d66c10
 // pdb: hkpMousePickingViewer::releaseObject | hkpMousePickingViewer.obj | retail, upstream name already matches, high
-void FUN_00d66c10_cls::hkpMousePickingViewer_releaseObject()
+void releaseObject_Class::hkpMousePickingViewer_releaseObject()
 {
     if (m_pEntity)
     {
         if (m_pEntity->m_world)
         {
             reinterpret_cast<WorldActionRemover>(&hkpWorld_removeAction)(m_pOwningWorld, m_pEntity);
-            m_pEntity->m_entity->activate_00c9c1d0();
+            m_pEntity->m_entity->Update_00c9c1d0();
             m_pEntity->removeReference();
         }
         else
@@ -334,8 +335,9 @@ void FUN_00d66c10_cls::hkpMousePickingViewer_releaseObject()
     m_pOwningWorld = 0;
 }
 
-namespace FUN_00d66cd0 {
+namespace hkpMousePickingViewer_View {
 // @fnv 0x00d66cd0
+// src: XBOX_RETAIL_PDB 0x00d66cd0
 // pdb: hkpMousePickingViewer::~hkpMousePickingViewer | hkpMousePickingViewer.obj | retail, upstream name already matches, high
 hkpMousePickingViewer::~hkpMousePickingViewer() throw()
 {
@@ -343,11 +345,11 @@ hkpMousePickingViewer::~hkpMousePickingViewer() throw()
 }
 }
 
-namespace fnv_00d66ee0 {
+namespace fnv_ScalarDeletingDestructor {
 // sub ecx,0x20; jmp target: MSVC adjustor thunk for the secondary base (PrimaryBase is 0x20 bytes).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00d66ee0();
+    virtual void ScalarDeletingDestructor_00d66ee0();
     int unk04;
     int unk08;
     int unk0C;
@@ -359,42 +361,43 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00d66ee0();
+    virtual void ScalarDeletingDestructor_00d66ee0();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d66ee0
-// src: GUESS 0x00d66ee0 (confidence: low)
-    virtual void AdjustThisAndForward_00d66ee0();
+// src: EXE 0x00d66ee0
+    virtual void ScalarDeletingDestructor_00d66ee0();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00d66ee0
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00d66ef0 {
+namespace fnv_ScalarDeletingDestructor_00d66ef0 {
 // sub ecx,8; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (8).
 struct PrimaryBase
 {
-    virtual void FUN_00d66ef0();
+    virtual void ScalarDeletingDestructor_00d66ef0();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00d66ef0();
+    virtual void ScalarDeletingDestructor_00d66ef0();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d66ef0
-    virtual void FUN_00d66ef0();
+// src: EXE 0x00d66ef0
+    virtual void ScalarDeletingDestructor_00d66ef0();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00d66ef0
+}  // namespace fnv_ScalarDeletingDestructor_00d66ef0

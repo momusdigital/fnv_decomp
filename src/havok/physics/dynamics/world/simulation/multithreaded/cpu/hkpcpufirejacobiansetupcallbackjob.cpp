@@ -10,14 +10,14 @@ extern "C" unsigned __int64 __rdtsc(void);
 
 extern DWORD hkMonitorStreamTls;
 
-struct S_00d94c40_TimerCommand
+struct hkpSingleThreadedJobsOnIsland_TimerCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
     unsigned int m_uiEndTicks;
 };
 
-struct S_00d94c40_TimerBeginListCommand
+struct hkpSingleThreadedJobsOnIsland_TimerBeginListCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
@@ -25,7 +25,7 @@ struct S_00d94c40_TimerBeginListCommand
     const char* m_pFirst;
 };
 
-struct S_00d94c40_MonitorStream
+struct hkpSingleThreadedJobsOnIsland_MonitorStream
 {
     char* m_kRayStart;
     char* m_kRayEnd;
@@ -33,12 +33,12 @@ struct S_00d94c40_MonitorStream
     char* m_pCurrentCommand;
 };
 
-static inline void S_00d94c40_TimerBeginList(const char* name, const char* firstSplit)
+static inline void cpuFireJacobianSetupCallbackJob_TimerBeginList(const char* name, const char* firstSplit)
 {
-    S_00d94c40_MonitorStream* s = (S_00d94c40_MonitorStream*)TlsGetValue(hkMonitorStreamTls);
+    hkpSingleThreadedJobsOnIsland_MonitorStream* s = (hkpSingleThreadedJobsOnIsland_MonitorStream*)TlsGetValue(hkMonitorStreamTls);
     if (s->m_kRayEnd < s->m_pCurrentCommand)
     {
-        S_00d94c40_TimerBeginListCommand* h = (S_00d94c40_TimerBeginListCommand*)s->m_kRayEnd;
+        hkpSingleThreadedJobsOnIsland_TimerBeginListCommand* h = (hkpSingleThreadedJobsOnIsland_TimerBeginListCommand*)s->m_kRayEnd;
         h->m_pCommandName = name;
         h->m_pFirst = firstSplit;
         _ReadWriteBarrier();
@@ -48,12 +48,12 @@ static inline void S_00d94c40_TimerBeginList(const char* name, const char* first
     }
 }
 
-static inline void S_00d94c40_Timer(const char* name)
+static inline void cpuFireJacobianSetupCallbackJob_Timer(const char* name)
 {
-    S_00d94c40_MonitorStream* s = (S_00d94c40_MonitorStream*)TlsGetValue(hkMonitorStreamTls);
+    hkpSingleThreadedJobsOnIsland_MonitorStream* s = (hkpSingleThreadedJobsOnIsland_MonitorStream*)TlsGetValue(hkMonitorStreamTls);
     if (s->m_kRayEnd < s->m_pCurrentCommand)
     {
-        S_00d94c40_TimerCommand* h = (S_00d94c40_TimerCommand*)s->m_kRayEnd;
+        hkpSingleThreadedJobsOnIsland_TimerCommand* h = (hkpSingleThreadedJobsOnIsland_TimerCommand*)s->m_kRayEnd;
         h->m_pCommandName = name;
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
@@ -62,32 +62,32 @@ static inline void S_00d94c40_Timer(const char* name)
     }
 }
 
-struct S_00d94c40_Heap
+struct hkpSingleThreadedJobsOnIsland_Heap
 {
     virtual void v00();
     virtual void v04();
     virtual void ReleaseBlock(void* p, int numBytes);
 };
 
-struct S_00d94c40_Router
+struct hkpSingleThreadedJobsOnIsland_Router
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    S_00d94c40_Heap* m_pStreamAllocator;
-    S_00d94c40_Heap& heap()
+    hkpSingleThreadedJobsOnIsland_Heap* m_pStreamAllocator;
+    hkpSingleThreadedJobsOnIsland_Heap& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-S_00d94c40_Router* hkMemoryRouter_getInstance();
+hkpSingleThreadedJobsOnIsland_Router* hkMemoryRouter_getInstance();
 
-struct S_00d94c40_Instance;
-struct S_00d94c40_Runtime;
+struct hkpSingleThreadedJobsOnIsland_Instance;
+struct hkpSingleThreadedJobsOnIsland_Runtime;
 
-__declspec(align(16)) struct S_00d94c40_Input
+__declspec(align(16)) struct hkpSingleThreadedJobsOnIsland_Input
 {
     int unk00;
     int unk04;
@@ -113,7 +113,7 @@ __declspec(align(16)) struct S_00d94c40_Input
     int unk54;
     int unk58;
     int unk5C;
-    S_00d94c40_Instance* m_pConstraintChainInstance;
+    hkpSingleThreadedJobsOnIsland_Instance* m_pConstraintChainInstance;
     int m_ulUserData;
     int unk68;
     int unk6C;
@@ -123,7 +123,7 @@ __declspec(align(16)) struct S_00d94c40_Input
     int unk7C;
 };
 
-struct S_00d94c40_Data
+struct hkpSingleThreadedJobsOnIsland_Data
 {
     virtual void v00();
     virtual void v04();
@@ -139,10 +139,10 @@ struct S_00d94c40_Data
     virtual void v2C();
     virtual void v30();
     virtual void v34();
-    virtual void update(S_00d94c40_Input& input);
+    virtual void update(hkpSingleThreadedJobsOnIsland_Input& input);
 };
 
-struct S_00d94c40_Motion
+struct hkpSingleThreadedJobsOnIsland_Motion
 {
     int unk00;
     int unk04;
@@ -153,7 +153,7 @@ struct S_00d94c40_Motion
     int m_motionId;
 };
 
-struct S_00d94c40_Body
+struct hkpSingleThreadedJobsOnIsland_Body
 {
     int unk00;
     int unk04;
@@ -199,18 +199,18 @@ struct S_00d94c40_Body
     int m_solverOffset;
 };
 
-struct S_00d94c40_Instance
+struct hkpSingleThreadedJobsOnIsland_Instance
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00d94c40_Data* m_data;
-    S_00d94c40_Runtime* m_pByteBuffer;
-    S_00d94c40_Motion* m_pFirstQueryData;
-    S_00d94c40_Motion* m_pSecondQueryData;
+    hkpSingleThreadedJobsOnIsland_Data* m_data;
+    hkpSingleThreadedJobsOnIsland_Runtime* m_pByteBuffer;
+    hkpSingleThreadedJobsOnIsland_Motion* m_pFirstQueryData;
+    hkpSingleThreadedJobsOnIsland_Motion* m_pSecondQueryData;
 };
 
-struct S_00d94c40_Node
+struct hkpSingleThreadedJobsOnIsland_Node
 {
     unsigned short m_type;
     unsigned short unk02;
@@ -218,15 +218,15 @@ struct S_00d94c40_Node
     int unk08;
     int unk0C;
     int unk10;
-    S_00d94c40_Node* m_next;
+    hkpSingleThreadedJobsOnIsland_Node* m_next;
 };
 
-struct S_00d94c40_Constraint
+struct hkpSingleThreadedJobsOnIsland_Constraint
 {
-    S_00d94c40_Instance* ms_uiThreadLocalStorageIndex;
-    S_00d94c40_Body* m_pBodyA;
-    S_00d94c40_Body* m_pBodyB;
-    S_00d94c40_Node* m_node;
+    hkpSingleThreadedJobsOnIsland_Instance* ms_uiThreadLocalStorageIndex;
+    hkpSingleThreadedJobsOnIsland_Body* m_pBodyA;
+    hkpSingleThreadedJobsOnIsland_Body* m_pBodyB;
+    hkpSingleThreadedJobsOnIsland_Node* m_node;
     unsigned short unk10;
     unsigned char m_callbackFlags;
     unsigned char unk13;
@@ -235,9 +235,9 @@ struct S_00d94c40_Constraint
     int m_ulUserData;
 };
 
-struct S_00d94c40_Header
+struct hkpSingleThreadedJobsOnIsland_Header
 {
-    S_00d94c40_Runtime* m_pRuntime;
+    hkpSingleThreadedJobsOnIsland_Runtime* m_pRuntime;
     int unk04;
     int unk08;
     int unk0C;
@@ -245,7 +245,7 @@ struct S_00d94c40_Header
     unsigned short m_usTrailingValue;
 };
 
-struct S_00d94c40_Runtime
+struct hkpSingleThreadedJobsOnIsland_Runtime
 {
     int unk00;
     int unk04;
@@ -254,13 +254,13 @@ struct S_00d94c40_Runtime
     unsigned short m_iElementCount;
 };
 
-struct S_00d94c40_Callback
+struct hkpSingleThreadedJobsOnIsland_Callback
 {
-    S_00d94c40_Constraint* m_pHavokConstraint;
-    S_00d94c40_Header* m_kHeader;
+    hkpSingleThreadedJobsOnIsland_Constraint* m_pHavokConstraint;
+    hkpSingleThreadedJobsOnIsland_Header* m_kHeader;
 };
 
-struct S_00d94c40_TaskData
+struct hkpSingleThreadedJobsOnIsland_TaskData
 {
     int unk00;
     int unk04;
@@ -290,11 +290,11 @@ struct S_00d94c40_TaskData
     int unk64;
     int unk68;
     int unk6C;
-    S_00d94c40_Callback* m_kCallbackFunctions;
+    hkpSingleThreadedJobsOnIsland_Callback* m_kCallbackFunctions;
     int m_numCallbacks;
 };
 
-struct S_00d94c40_Job
+struct hkpSingleThreadedJobsOnIsland_Job
 {
     int unk00;
     int unk04;
@@ -302,41 +302,41 @@ struct S_00d94c40_Job
     int unk0C;
     int unk10;
     int unk14;
-    S_00d94c40_TaskData* m_taskData;
+    hkpSingleThreadedJobsOnIsland_TaskData* m_taskData;
 };
 
-struct S_00d94c40_Context
+struct hkpSingleThreadedJobsOnIsland_Context
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    S_00d94c40_Input m_pRayCastInput;
+    hkpSingleThreadedJobsOnIsland_Input m_pRayCastInput;
 };
 
-struct S_00d94c40_JobQueue
+struct hkJobQueue_JobQueue
 {
-    void ProcessCallback(S_00d94c40_Job* oldJob, S_00d94c40_Job& jobOut, int waitStatus);
+    void ProcessCallback(hkpSingleThreadedJobsOnIsland_Job* oldJob, hkpSingleThreadedJobsOnIsland_Job& jobOut, int waitStatus);
 };
 
-void __cdecl hkSimpleContactConstraintData_fireCallbacks(S_00d94c40_Data* data, S_00d94c40_Input* input, S_00d94c40_Node* node, int mode);
+void __cdecl hkSimpleContactConstraintData_fireCallbacks(hkpSingleThreadedJobsOnIsland_Data* data, hkpSingleThreadedJobsOnIsland_Input* input, hkpSingleThreadedJobsOnIsland_Node* node, int mode);
 
-// For each callback, fills input from its constraint and runs FUN_00d92900 and/or update per its flags, frees the array, then calls jobQueue->ProcessCallback.
+// For each callback, fills input from its constraint and runs hkSimpleContactConstraintData_fireCallbacks and/or update per its flags, frees the array, then calls jobQueue->ProcessCallback.
 // @fnv 0x00d94c40
 // src: XBOX_RETAIL_PDB 0x00d94c40
 // pdb: hkpSingleThreadedJobsOnIsland::cpuFireJacobianSetupCallbackJob | hkpCpuFireJacobianSetupCallbackJob.obj | retail, string-set bridge, high
 // pdb params: tl, jobQueue, jobInOut
 // pdb locals: in, assertBuf, ostr
-void __cdecl hkpSingleThreadedJobsOnIsland_cpuFireJacobianSetupCallbackJob(S_00d94c40_Context* tl, S_00d94c40_JobQueue* jobQueue, S_00d94c40_Job* jobInOut)
+void __cdecl hkpSingleThreadedJobsOnIsland_cpuFireJacobianSetupCallbackJob(hkpSingleThreadedJobsOnIsland_Context* tl, hkJobQueue_JobQueue* jobQueue, hkpSingleThreadedJobsOnIsland_Job* jobInOut)
 {
-    S_00d94c40_TaskData* taskData = jobInOut->m_taskData;
-    S_00d94c40_Input input = tl->m_pRayCastInput;
+    hkpSingleThreadedJobsOnIsland_TaskData* taskData = jobInOut->m_taskData;
+    hkpSingleThreadedJobsOnIsland_Input input = tl->m_pRayCastInput;
     if (taskData->m_numCallbacks > 0)
     {
-        S_00d94c40_TimerBeginList("LtIntegrate", "StConstraintCallbacks");
+        cpuFireJacobianSetupCallbackJob_TimerBeginList("LtIntegrate", "StConstraintCallbacks");
         for (int i = 0; i < taskData->m_numCallbacks; i++)
         {
-            S_00d94c40_Constraint* pConstraint = taskData->m_kCallbackFunctions[i].m_pHavokConstraint;
+            hkpSingleThreadedJobsOnIsland_Constraint* pConstraint = taskData->m_kCallbackFunctions[i].m_pHavokConstraint;
             input.m_pConstraintChainInstance = pConstraint->ms_uiThreadLocalStorageIndex;
             input.m_ulUserData = pConstraint->m_ulUserData;
             input.m_offsetA = pConstraint->m_pBodyA->m_solverOffset + taskData->m_solverOffset;
@@ -345,19 +345,19 @@ void __cdecl hkpSingleThreadedJobsOnIsland_cpuFireJacobianSetupCallbackJob(S_00d
             input.m_pSecondQueryData = pConstraint->ms_uiThreadLocalStorageIndex->m_pSecondQueryData->m_motionId;
             if (pConstraint->m_callbackFlags & 9)
             {
-                S_00d94c40_Instance* instance = pConstraint->ms_uiThreadLocalStorageIndex;
-                S_00d94c40_Data* data = instance->m_data;
-                S_00d94c40_Runtime* oldRuntime = instance->m_pByteBuffer;
-                S_00d94c40_Node* node = pConstraint->m_node;
+                hkpSingleThreadedJobsOnIsland_Instance* instance = pConstraint->ms_uiThreadLocalStorageIndex;
+                hkpSingleThreadedJobsOnIsland_Data* data = instance->m_data;
+                hkpSingleThreadedJobsOnIsland_Runtime* oldRuntime = instance->m_pByteBuffer;
+                hkpSingleThreadedJobsOnIsland_Node* node = pConstraint->m_node;
                 while (node->m_type >= 0x17)
                 {
                     node = node->m_next;
                 }
                 hkSimpleContactConstraintData_fireCallbacks(data, &input, node, 2);
-                S_00d94c40_Runtime* newRuntime = pConstraint->ms_uiThreadLocalStorageIndex->m_pByteBuffer;
+                hkpSingleThreadedJobsOnIsland_Runtime* newRuntime = pConstraint->ms_uiThreadLocalStorageIndex->m_pByteBuffer;
                 if (oldRuntime != newRuntime)
                 {
-                    S_00d94c40_Header* header = taskData->m_kCallbackFunctions[i].m_kHeader;
+                    hkpSingleThreadedJobsOnIsland_Header* header = taskData->m_kCallbackFunctions[i].m_kHeader;
                     header->m_pRuntime = newRuntime;
                     header->m_usTrailingValue = newRuntime->m_iElementCount;
                 }
@@ -368,11 +368,11 @@ void __cdecl hkpSingleThreadedJobsOnIsland_cpuFireJacobianSetupCallbackJob(S_00d
             }
         }
         int iNumCallbacks = taskData->m_numCallbacks;
-        S_00d94c40_Callback* p = taskData->m_kCallbackFunctions;
-        hkMemoryRouter_getInstance()->heap().ReleaseBlock(p, iNumCallbacks * sizeof(S_00d94c40_Callback));
+        hkpSingleThreadedJobsOnIsland_Callback* p = taskData->m_kCallbackFunctions;
+        hkMemoryRouter_getInstance()->heap().ReleaseBlock(p, iNumCallbacks * sizeof(hkpSingleThreadedJobsOnIsland_Callback));
         taskData->m_kCallbackFunctions = 0;
         taskData->m_numCallbacks = 0;
-        S_00d94c40_Timer("lt");
+        cpuFireJacobianSetupCallbackJob_Timer("lt");
     }
     jobQueue->ProcessCallback(jobInOut, *jobInOut, 0);
 }

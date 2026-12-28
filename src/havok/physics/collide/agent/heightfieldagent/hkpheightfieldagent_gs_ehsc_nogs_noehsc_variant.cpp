@@ -9,7 +9,7 @@
 #include "../../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../../include/hkArray.h"
 
-extern char DAT_010ceaa8[];
+extern char hkpHeightFieldAgent_vtable[];
 BSAudio* hkMemoryRouter_getInstance();
 void __cdecl hkArrayUtil__reserve(hkMemoryAllocator& mem, void* array, int numElem, int sizeElem);
 struct SizeSource {
@@ -21,38 +21,38 @@ struct SizeSource {
 struct SourceRef {
     SizeSource* m_p;
 };
-struct FUN_00d32060_Class {
+struct Init_Class {
     void* m_vtbl;
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     int m_flag;
     hkArray<unsigned short> m_aiIndexedValues;
 
-    FUN_00d32060_Class* Init(const SourceRef& src, int b, int c, int flag);
+    Init_Class* Init(const SourceRef& src, int b, int c, int flag);
 };
 extern void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(void*, void*, void*, void*);
 void __stdcall hkpHeightFieldAgent_getClosestPoints(void* a, void* b, void* c, void* d);
-typedef void (*S_00d321e0_Func)();
+typedef void (*registerAgent_Func)();
 void hkpHeightFieldAgent_createHeightFieldAAgent();
-void hkpHeightFieldAgent_staticGetPenetrations_UpdateState_00d32370();
-void hkpHeightFieldAgent_staticGetClosestPoints_ProcessState_00d323b0();
-void Hkpheightfieldagent_UpdateState_00d323f0();
+void GetHeightFieldPenetrationsFlipped();
+void GetHeightFieldClosestPointsFlipped();
+void LinearCastHeightFieldFlipped();
 void AllocateTargetObj();
 void hkpHeightFieldAgent_staticGetPenetrations();
 void hkpHeightFieldAgent_staticGetClosestPoints();
 void hkpHeightFieldAgent_ProcessSphereQueries();
-struct S_00d321e0_AgentFuncs {
-    S_00d321e0_Func m_pCreateFunc;
-    S_00d321e0_Func m_pQueryPenetrationsFunc;
-    S_00d321e0_Func m_pGetPenetrationsFunc;
-    S_00d321e0_Func m_pLinearCastFunc;
+struct hkpHeightFieldAgent_AgentFuncs {
+    registerAgent_Func m_pCreateFunc;
+    registerAgent_Func m_pQueryPenetrationsFunc;
+    registerAgent_Func m_pGetPenetrationsFunc;
+    registerAgent_Func m_pLinearCastFunc;
     bool m_bIsFlipped;
     bool m_bIsPredictive;
 };
-struct S_00d321e0_Dispatcher {
-    void AppendRecordAndRegisterAgents(S_00d321e0_AgentFuncs& f, int typeA, int typeB);
+struct hkpCollisionDispatcher_Dispatcher {
+    void AppendRecordAndRegisterAgents(hkpHeightFieldAgent_AgentFuncs& f, int typeA, int typeB);
 };
-void hkpHeightFieldAgent_registerAgent(S_00d321e0_Dispatcher* dispatcher);
+void hkpHeightFieldAgent_registerAgent(hkpCollisionDispatcher_Dispatcher* dispatcher);
 extern float g_D323B0MaxDistance;
 struct D323B0CollectorBase {
     virtual void unk00();
@@ -72,7 +72,7 @@ struct D323B0Collector : D323B0CollectorBase {
     virtual void unk04();
 };
 void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(int csBody, int hfBody, int c, D323B0CollectorBase* collector);
-void __cdecl hkpHeightFieldAgent_staticGetClosestPoints_ProcessState_00d323b0(int a, int b, int c, int d);
+void __cdecl GetHeightFieldClosestPointsFlipped(int a, int b, int c, int d);
 struct Handler {
     virtual void v0();
     virtual void v1();
@@ -103,21 +103,21 @@ extern "C" void __stdcall hkpHeightFieldAgent_getPenetrations(void* arg0, void* 
 {
     hkpHeightFieldAgent_staticGetPenetrations(arg0, arg1, arg2, arg3);
 }
-extern char DAT_010ce81c;
+extern char hkpSymmetricAgentFlipBodyCollector_vtable;
 void __cdecl hkpHeightFieldAgent_staticGetPenetrations(int csBody, int hfBody, int a3, void* a4);
-struct FUN_00d32370_cls {
+struct GetHeightFieldPenetrationsFlipped_Class {
     void* vt;
     unsigned char flag;
     int d;
 };
-void __cdecl hkpHeightFieldAgent_staticGetPenetrations_UpdateState_00d32370(int a1, int a2, int a3, int a4);
+void __cdecl GetHeightFieldPenetrationsFlipped(int a1, int a2, int a3, int a4);
 #include <xmmintrin.h>
 
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
-extern char DAT_010cea14[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern char hkHeightFieldRayForwardingCollector_vtable[];
 
 union CastVector {
     __m128 v;
@@ -217,7 +217,7 @@ static __forceinline void event(TimerStream* stream,const char* name) {
 // pdb params: csBody, hfBody, input, collector, startCollector
 // pdb locals: bTa, rayCollector, ray
 extern "C" void __cdecl hkpHeightFieldAgent_ProcessSphereQueries(void* arg0,void* arg1,void* arg2,void* arg3,void* arg4) {
-    TimerStream* stream=(TimerStream*)TlsGetValue(DAT_0126835c);
+    TimerStream* stream=(TimerStream*)TlsGetValue(g_pMonitorStream_0126835c);
     TimerEvent* e=stream->current;
     if(e<stream->end) {
         e->name="LtHeightField";
@@ -234,7 +234,7 @@ extern "C" void __cdecl hkpHeightFieldAgent_ProcessSphereQueries(void* arg0,void
     CastBody* bodyB=(CastBody*)arg1;
     CastInput* input=(CastInput*)arg2;
     if(arg4) hkpHeightFieldAgent_staticGetClosestPoints(arg0,arg1,arg2,arg4);
-    event((TimerStream*)TlsGetValue(DAT_0126835c),"StGetSpheres");
+    event((TimerStream*)TlsGetValue(g_pMonitorStream_0126835c),"StGetSpheres");
     CastShape* shape=bodyA->shape;
     CastHeightField* __restrict heightField=(CastHeightField*)bodyB->shape;
     CastTransform relativeTransform;
@@ -264,14 +264,14 @@ extern "C" void __cdecl hkpHeightFieldAgent_ProcessSphereQueries(void* arg0,void
     __m128 p2=_mm_mul_ps(c2,b2);
     __m128 localPath=_mm_add_ps(_mm_add_ps(p0,p1),p2);
     CastVector* spheres=shape->getSpheres((void*)savedStack);
-    event((TimerStream*)TlsGetValue(DAT_0126835c),"StCastSpheres");
+    event((TimerStream*)TlsGetValue(g_pMonitorStream_0126835c),"StCastSpheres");
     {
     SphereCastInput sphereInput;
     CastCollector collector;
     sphereInput.filterInfo=0;
     sphereInput.filterInfoB=0;
     sphereInput.maxExtraPenetration=input->maxExtraPenetration;
-    collector.vtable=DAT_010cea14;
+    collector.vtable=hkHeightFieldRayForwardingCollector_vtable;
     collector.earlyOut=1.0f;
     collector.path=input->path;
     collector.body=bodyA;
@@ -293,22 +293,22 @@ extern "C" void __cdecl hkpHeightFieldAgent_ProcessSphereQueries(void* arg0,void
         ++spheres;
     } while(--remaining); }
     *reinterpret_cast<int*>(hkMemoryRouter_getInstance())=savedStack;
-    event((TimerStream*)TlsGetValue(DAT_0126835c),"lt");
+    event((TimerStream*)TlsGetValue(g_pMonitorStream_0126835c),"lt");
     }
 }
 
 #include <xmmintrin.h>
-namespace fnv_00d324e0 {
+namespace fnv_processCollision {
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned int DAT_0126835c;
-extern char DAT_010ceae0[];
-extern char DAT_010c41f8[];
+extern unsigned int g_pMonitorStream_0126835c;
+extern char str_TtHeightField[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 struct TimerEvent { const char* tag; unsigned int time; unsigned int unused; };
 struct TimerStream { int unk00; TimerEvent* next; int unk08; TimerEvent* end; };
 static __forceinline void timer(const char* tag) {
-    TimerStream* s = (TimerStream*)TlsGetValue(DAT_0126835c);
+    TimerStream* s = (TimerStream*)TlsGetValue(g_pMonitorStream_0126835c);
     TimerEvent* p = s->next;
     if (p < s->end) {
         p->tag = tag;
@@ -365,12 +365,12 @@ struct AgentD {
     void hkpHeightFieldAgent_processCollision(const BodyD& csBody, const BodyD& hfBody, const InputD& input, OutputD& processOutput);
 };
 // @fnv 0x00d324e0
-// src: HAVOK_SRC 0x00d324e0
+// src: XBOX_RETAIL_PDB 0x00d324e0
 // pdb: hkpHeightFieldAgent::processCollision | hkpHeightFieldAgent.obj | retail, string-set bridge, high
 // pdb params: csBody, hfBody, input, processOutput
 // pdb locals: bTa, assertBuf, ostr, in2
 void AgentD::hkpHeightFieldAgent_processCollision(const BodyD& csBody, const BodyD& hfBody, const InputD& input, OutputD& processOutput) {
-    timer(DAT_010ceae0);
+    timer(str_TtHeightField);
     ShapeD* shapeA = csBody.shape;
     ShapeD* shapeB = hfBody.shape;
     Matrix relative;
@@ -422,6 +422,6 @@ void AgentD::hkpHeightFieldAgent_processCollision(const BodyD& csBody, const Bod
     }
     *reinterpret_cast<__m128**>(hkMemoryRouter_getInstance()) = planes;
     *reinterpret_cast<__m128**>(hkMemoryRouter_getInstance()) = transformed;
-    timer(DAT_010c41f8);
+    timer(g_CFFCF0TimerEnd_010c41f8);
 }
-}  // namespace fnv_00d324e0
+}  // namespace fnv_processCollision

@@ -3,9 +3,9 @@
 #ifndef NID3DPASS_DECLS_H
 #define NID3DPASS_DECLS_H
 
-extern "C" void* DAT_0126f710;
-extern "C" void* DAT_0126f714;
-extern "C" unsigned int DAT_0126f680[];
+extern "C" void* g_pkPassActiveRenderer;
+extern "C" void* g_pkPassRenderState;
+extern "C" unsigned int g_auiRenderStateCache[];
 class BeamStage
 {
   public:
@@ -62,7 +62,7 @@ class NiD3DPassPool
         return result;
     }
 };
-extern "C" NiD3DPassPool* DAT_0126f72c;
+extern "C" NiD3DPassPool* g_pRenderStateGroupOwner;
 class D3DRenderStateGroup
 {
   public:

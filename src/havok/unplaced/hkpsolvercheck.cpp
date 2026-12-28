@@ -24,7 +24,7 @@ static inline const char* nextField(const char* p)
     return p;
 }
 
-// Parses the embedded Havok key code, checks its expiry or product hash, reports errors via FUN_00cb1750, and sets *valid on success.
+// Parses the embedded Havok key code, checks its expiry or product hash, reports errors via hkErrorMessage, and sets *valid on success.
 // @fnv 0x00df22f0
 int ValidateHavokKeyCode(bool* pbValid)
 {

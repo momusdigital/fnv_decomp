@@ -5,16 +5,16 @@
 #include "../../../include/Actor.h"
 
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_004f5df0_shell
+struct Destroy_Class
 {
-    void __thiscall FUN_004f5e20();
+    void __thiscall TESRegionGrassObjectList_View();
     void* __thiscall Destroy(unsigned int flags);
 };
 // @fnv 0x004f5df0
 // pdb: TESRegionGrassObjectList::`scalar deleting destructor' | TESRegionGrassObjectList.obj | retail, vtable slot, high
-void* __thiscall FUN_004f5df0_shell::Destroy(unsigned int flags)
+void* __thiscall Destroy_Class::Destroy(unsigned int flags)
 {
-    FUN_004f5e20();
+    TESRegionGrassObjectList_View();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -24,15 +24,16 @@ struct ListX
 {
     ~ListX();
 };
-struct FUN_004f5e20
+struct TESRegionGrassObjectList_View
 {
-    virtual ~FUN_004f5e20();
+    virtual ~TESRegionGrassObjectList_View();
     ListX f4;
     void TESRegionGrassObjectList_Clear();
 };
 // @fnv 0x004f5e20
+// src: XBOX_DEBUG_PDB 0x004f5e20
 // pdb: TESRegionGrassObjectList::~TESRegionGrassObjectList | TESRegionGrassObjectList.obj | debug, object-file gap fill, medium
-FUN_004f5e20::~FUN_004f5e20()
+TESRegionGrassObjectList_View::~TESRegionGrassObjectList_View()
 {
     TESRegionGrassObjectList_Clear();
 }
@@ -61,53 +62,55 @@ struct SoundListView
 {
     void AddTail(char* const&);
 };
-struct FUN_004f5ec0_shell
+struct AddTailSimple_Class
 {
     unsigned int iCount;
     void AddGrassObject(TESRegionGrassObject* apObject);
 };
 // Appends apObject to the list at offset 4 and increments the count at offset 0x10.
 // @fnv 0x004f5ec0
+// src: XBOX_RETAIL_PDB 0x004f5ec0
 // pdb: TESRegionGrassObjectList::AddTailSimple | TESRegionGrassObjectList.obj | retail, call graph, high
 // pdb params: apObject
-void FUN_004f5ec0_shell::AddGrassObject(TESRegionGrassObject* apObject)
+void AddTailSimple_Class::AddGrassObject(TESRegionGrassObject* apObject)
 {
     reinterpret_cast<SoundListView*>(reinterpret_cast<char*>(this) + 4)
         ->AddTail(reinterpret_cast<char* const&>(apObject));
     reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x10)[0]++;
 }
 
-struct FUN_004f16c0_src;
+struct CopyConstructGrassObjectList_src;
 
-struct FUN_004f16c0_node
+struct TESRegionGrassObjectList_node
 {
     void* Make(int apCopyInto);
 };
 
-struct FUN_004f16c0_src
+struct CopyConstructGrassObjectList_src
 {
     int unk00;
     int unk04;
-    FUN_004f16c0_node* m_08;
+    TESRegionGrassObjectList_node* m_08;
 };
 
-struct FUN_004f16c0_base
+struct TESRegionData_base
 {
     int unk04;
-    FUN_004f16c0_base(FUN_004f16c0_src* p);
-    virtual ~FUN_004f16c0_base();
+    TESRegionData_base(CopyConstructGrassObjectList_src* p);
+    virtual ~TESRegionData_base();
 };
 
-struct FUN_004f16c0 : FUN_004f16c0_base
+struct TESRegionDataGrass : TESRegionData_base
 {
     void* m_08;
-    FUN_004f16c0(FUN_004f16c0_src* p);
-    virtual ~FUN_004f16c0();
+    TESRegionDataGrass(CopyConstructGrassObjectList_src* p);
+    virtual ~TESRegionDataGrass();
 };
 
 // Initializes the base from p and stores the object returned by p->m_08->Make(0) in m_08.
 // @fnv 0x004f16c0
-FUN_004f16c0::FUN_004f16c0(FUN_004f16c0_src* apSource) : FUN_004f16c0_base(apSource)
+// src: GUESS 0x004f16c0 (confidence: medium)
+TESRegionDataGrass::TESRegionDataGrass(CopyConstructGrassObjectList_src* apSource) : TESRegionData_base(apSource)
 {
     m_08 = apSource->m_08->Make(0);
 }
@@ -121,22 +124,22 @@ struct ListItemBase
 
 struct ListHeadStub
 {
-    ListItemBase** FUN_006815c0();
-    void FUN_0063f7b0();
+    ListItemBase** GetItem_Class_006815c0();
+    void RemoveHead();
 };
 
 // @fnv 0x004f5ef0
 // src: XBOX_RETAIL_PDB 0x004f5ef0
 // pdb: TESRegionGrassObjectList::Clear | TESRegionGrassObjectList.obj | retail, object-file run extension, high
 // pdb locals: premove
-void FUN_004f5e20::TESRegionGrassObjectList_Clear()
+void TESRegionGrassObjectList_View::TESRegionGrassObjectList_Clear()
 {
     ListItemBase* cur;
     ListItemBase* item;
-    cur = *((ListHeadStub*)((char*)this + 4))->FUN_006815c0();
+    cur = *((ListHeadStub*)((char*)this + 4))->GetItem_Class_006815c0();
     while (cur != 0)
     {
-        ((ListHeadStub*)((char*)this + 4))->FUN_0063f7b0();
+        ((ListHeadStub*)((char*)this + 4))->RemoveHead();
         if (*((unsigned char*)this + 0xc) != 0)
         {
             ListItemBase* tmp;
@@ -144,14 +147,14 @@ void FUN_004f5e20::TESRegionGrassObjectList_Clear()
             item = tmp;
             (item != 0) ? item->v2(1) : 0;
         }
-        cur = *((ListHeadStub*)((char*)this + 4))->FUN_006815c0();
+        cur = *((ListHeadStub*)((char*)this + 4))->GetItem_Class_006815c0();
     }
     *((unsigned int*)((char*)this + 0x10)) = 0;
 }
 
 extern "C" void __cdecl Deallocate(void*);
 
-struct FUN_004f5f80_obj
+struct Find_Class
 {
     virtual void unk00();
     virtual int unk04();
@@ -161,42 +164,42 @@ struct FUN_004f5f80_obj
 
 struct ListNodeX
 {
-    void** FUN_006815c0();
-    ListNodeX* FUN_00726070();
+    void** GetItem_Class_006815c0();
+    ListNodeX* BSstrcat_00726070();
 };
 
 struct IntOpsX
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
 };
 
-struct FUN_004f5f80_cls
+struct TESRegionGrassObjectList
 {
-    FUN_004f5f80_obj* __thiscall TESRegionGrassObjectList_Find(int aiFind, int aiParentFind);
+    Find_Class* __thiscall TESRegionGrassObjectList_Find(int aiFind, int aiParentFind);
 };
 
 // Walks the list from this+4 and returns the first object whose unk04 equals a1 and whose unk0c matches a2 (or is null when a2 < 0).
 // @fnv 0x004f5f80
-// src: COMMUNITY 0x004f5f80
+// src: XBOX_RETAIL_PDB 0x004f5f80
 // pdb: TESRegionGrassObjectList::Find | TESRegionGrassObjectList.obj | retail, upstream name already matches, high
 // pdb params: aiFind, aiParentFind
 // pdb locals: pcurrent, pobj, ptest
-FUN_004f5f80_obj* FUN_004f5f80_cls::TESRegionGrassObjectList_Find(int aiFind, int aiParentFind)
+Find_Class* TESRegionGrassObjectList::TESRegionGrassObjectList_Find(int aiFind, int aiParentFind)
 {
     ListNodeX* it9 = (char*)this != 0 ? (ListNodeX*)((char*)this + 4) : 0;
-    FUN_004f5f80_obj* result = 0;
-    FUN_004f5f80_obj* obj;
-    while (it9 != 0 && *it9->FUN_006815c0() != 0)
+    Find_Class* result = 0;
+    Find_Class* obj;
+    while (it9 != 0 && *it9->GetItem_Class_006815c0() != 0)
     {
-        obj = (FUN_004f5f80_obj*)*it9->FUN_006815c0();
-        if (((IntOpsX*)(int)obj->unk04())->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == aiFind &&
-            ((aiParentFind >= 0 && obj->unk0c() != 0 && ((IntOpsX*)(int)obj->unk0c())->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == aiParentFind) ||
+        obj = (Find_Class*)*it9->GetItem_Class_006815c0();
+        if (((IntOpsX*)(int)obj->unk04())->GetFormID_0084e3a0_2() == aiFind &&
+            ((aiParentFind >= 0 && obj->unk0c() != 0 && ((IntOpsX*)(int)obj->unk0c())->GetFormID_0084e3a0_2() == aiParentFind) ||
              (aiParentFind < 0 && obj->unk0c() == 0)))
         {
             result = obj;
             break;
         }
-        it9 = it9->FUN_00726070();
+        it9 = it9->BSstrcat_00726070();
     }
     return result;
 }
@@ -239,6 +242,7 @@ struct Controller
 };
 
 // @fnv 0x004f6060
+// src: XBOX_RETAIL_PDB 0x004f6060
 // pdb: TESRegionGrassObjectList::Copy | TESRegionGrassObjectList.obj | retail, object-file run extension, high
 // pdb params: apCopyInto
 // pdb locals: pcopy, pcurrent, pobjCopy
@@ -248,11 +252,11 @@ TargetList* Controller::CopyTargetList(TargetList* apCopyInto)
     TargetList* result = apCopyInto ? apCopyInto : new TargetList(unk0c);
     Actor* actor2 = 0;
 
-    while (iter != 0 && *iter->FUN_006815c0() != 0)
+    while (iter != 0 && *iter->GetItem_Class_006815c0() != 0)
     {
         if (result->unk0c != 0)
         {
-            actor2 = ((VItem*)*iter->FUN_006815c0())->v5(0);
+            actor2 = ((VItem*)*iter->GetItem_Class_006815c0())->v5(0);
             if (!((LH*)result)->TESRegionGrassObjectList_Add(actor2))
             {
                 delete (VDel*)actor2;
@@ -260,9 +264,9 @@ TargetList* Controller::CopyTargetList(TargetList* apCopyInto)
         }
         else
         {
-            ((LH*)result)->TESRegionGrassObjectList_Add((Actor*)*iter->FUN_006815c0());
+            ((LH*)result)->TESRegionGrassObjectList_Add((Actor*)*iter->GetItem_Class_006815c0());
         }
-        iter = iter->FUN_00726070();
+        iter = iter->BSstrcat_00726070();
     }
     return result;
 }

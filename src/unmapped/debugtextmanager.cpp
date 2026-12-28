@@ -6,32 +6,32 @@
 #include "../../include/FontManager.h"
 
 extern "C" void __cdecl DebugTextManager_CreateSingleton();
-extern "C" int DAT_011db800;
+extern "C" int ms_pkInstance_011db800;
 
 // @fnv 0x005ba8d0
-// src: COMMUNITY 0x005ba8d0
+// src: XBOX_DEBUG_PDB 0x005ba8d0
 // pdb: DebugTextManager::Instance | TESScriptFunctions.obj | debug, call graph, medium
 int __cdecl DebugTextManager_GetSingleton()
 {
-    if (!DAT_011db800)
+    if (!ms_pkInstance_011db800)
         DebugTextManager_CreateSingleton();
-    return DAT_011db800;
+    return ms_pkInstance_011db800;
 }
 
-struct FUN_00802a00_class
+struct Flush_Class
 {
     int __thiscall GetZero(int a, int b);
 };
 
 // @fnv 0x00802a00
-int __thiscall FUN_00802a00_class::GetZero(int a, int b)
+int __thiscall Flush_Class::GetZero(int a, int b)
 {
     int result = 0;
     return result;
 }
 
 extern "C" int __cdecl __mbsnicmp(const unsigned char*, const unsigned char*, unsigned int);
-struct FUN_00802a20_class
+struct DebugTextManager_View
 {
     int m_uiPageCount;
     unsigned char m_aucPageBuffer[4352];
@@ -39,11 +39,11 @@ struct FUN_00802a20_class
 };
 // Searches the page table for a case-insensitive name match and returns its index, or -1 if not found.
 // @fnv 0x00802a20
-// src: COMMUNITY 0x00802a20
+// src: XBOX_RETAIL_PDB 0x00802a20
 // pdb: DebugTextManager::FindPageIndex | DebugTextManager.obj | retail, upstream name already matches, high
 // pdb params: apPage
 // pdb locals: ipageIndex, i
-int FUN_00802a20_class::DebugTextManager_FindPageIndex(const char* apPage)
+int DebugTextManager_View::DebugTextManager_FindPageIndex(const char* apPage)
 {
     int i;
     int iPageIndex;
@@ -57,28 +57,28 @@ int FUN_00802a20_class::DebugTextManager_FindPageIndex(const char* apPage)
     return iPageIndex;
 }
 
-struct FUN_00802860_class
+struct ResetField_Class
 {
     int __thiscall ResetField();
 };
 
 // @fnv 0x00802860
-int __thiscall FUN_00802860_class::ResetField()
+int __thiscall ResetField_Class::ResetField()
 {
     *(int*)((char*)this + 0x40) = 0;
     return (int)this;
 }
 
-// Stand-in for the page registry object passed to FUN_00802220.
+// Stand-in for the page registry object passed to EnableBodyPartOnSkinInstance.
 struct PageTable
 {
     void SetEntryStateByKey(int index, int value);
 };
 
-// Stand-in for the class that owns FUN_00802220 (this pointer is unused by it).
+// Stand-in for the class that owns EnableBodyPartOnSkinInstance (this pointer is unused by it).
 
 // @fnv 0x00802220
-// src: COMMUNITY 0x00802220
+// src: XBOX_DEBUG_PDB 0x00802220
 // pdb: FOVATSEffectManager::EnableBodyPartOnSkinInstance | FOVATSEffectManager.obj | debug, object-file gap fill, medium
 // pdb params: apInstance, aeLimb, abEnable
 void FontManager::VATSEffect_SetBodyPartEnabled(PageTable* pPages, int index, unsigned char value)
@@ -87,20 +87,20 @@ void FontManager::VATSEffect_SetBodyPartEnabled(PageTable* pPages, int index, un
     pPages->SetEntryStateByKey(index * 1000, value);
 }
 
-struct FUN_00450f90_cls
+struct NiAVObject
 {
-    void __thiscall FUN_00450f90(bool b);
+    void __thiscall NiAVObject_SetAppCulled(bool b);
 };
 
-struct FUN_0043f220_cls
+struct GetEntryAt_Class
 {
     int unk00;
     int unk04;
-    FUN_00450f90_cls* unk08;
-    FUN_0043f220_cls* __thiscall GetEntryAt(int b);
+    NiAVObject* unk08;
+    GetEntryAt_Class* __thiscall GetEntryAt(int b);
 };
 
-struct FUN_00802260_cls
+struct FOVATSEffectManager
 {
     virtual void v00();
     virtual void v01();
@@ -224,24 +224,24 @@ struct FUN_00802260_cls
     virtual void v77();
     virtual void v78();
     virtual void v79();
-    virtual FUN_0043f220_cls* v7a();
-    void __thiscall FOVATSEffectManager_ShowBipedObjectOnActor(FUN_00802260_cls* apActor, int aeObject, unsigned char abShow);
+    virtual GetEntryAt_Class* v7a();
+    void __thiscall FOVATSEffectManager_ShowBipedObjectOnActor(FOVATSEffectManager* apActor, int aeObject, unsigned char abShow);
 };
 
 // @fnv 0x00802260
-// src: COMMUNITY 0x00802260
+// src: XBOX_RETAIL_PDB 0x00802260
 // pdb: FOVATSEffectManager::ShowBipedObjectOnActor | FOVATSEffectManager.obj | retail, upstream name already matches, high
 // pdb params: apActor, aeObject, abShow
 // pdb locals: pbip, pobj
-void __thiscall FUN_00802260_cls::FOVATSEffectManager_ShowBipedObjectOnActor(FUN_00802260_cls* apActor, int aeObject, unsigned char abShow)
+void __thiscall FOVATSEffectManager::FOVATSEffectManager_ShowBipedObjectOnActor(FOVATSEffectManager* apActor, int aeObject, unsigned char abShow)
 {
-    FUN_0043f220_cls* p = apActor->v7a();
+    GetEntryAt_Class* p = apActor->v7a();
     if (p != 0)
     {
-        FUN_00450f90_cls* q = p->GetEntryAt(aeObject)->unk08;
+        NiAVObject* q = p->GetEntryAt(aeObject)->unk08;
         if (q != 0)
         {
-            q->FUN_00450f90(abShow == 0);
+            q->NiAVObject_SetAppCulled(abShow == 0);
         }
     }
 }
@@ -398,10 +398,10 @@ class C8027D0Slot
     int unk40;
 };
 
-class FUN_008027d0
+class ConstructDebugTextManager_Class
 {
   public:
-    FUN_008027d0();
+    ConstructDebugTextManager_Class();
 
     int m_iSlotCount;
     C8027D0Map m_kFormatEntries;
@@ -412,10 +412,11 @@ class FUN_008027d0
 };
 
 // @fnv 0x008027d0
-FUN_008027d0::FUN_008027d0() : m_iSlotCount(1), m_kFormatEntries(37), m_iArrayLength(0), m_iFirst(0), m_iLast(0)
+// src: GUESS 0x008027d0 (confidence: medium)
+ConstructDebugTextManager_Class::ConstructDebugTextManager_Class() : m_iSlotCount(1), m_kFormatEntries(37), m_iArrayLength(0), m_iFirst(0), m_iLast(0)
 {}
 
-struct FUN_008029c0_class
+struct DebugTextManager
 {
     int unk00;
     int unk04;
@@ -430,13 +431,13 @@ struct FUN_008029c0_class
 };
 
 // @fnv 0x008029c0
-// src: COMMUNITY 0x008029c0
+// src: XBOX_RETAIL_PDB 0x008029c0
 // pdb: DebugTextManager::SetScreenDebugPage | DebugTextManager.obj | retail, upstream name already matches, high
 // pdb params: apScreen, aiSubPage
 // pdb locals: ipageIndex
-bool FUN_008029c0_class::DebugTextManager_SetScreenDebugPage(const char* apScreen, int aiSubPage)
+bool DebugTextManager::DebugTextManager_SetScreenDebugPage(const char* apScreen, int aiSubPage)
 {
-    int result = reinterpret_cast<FUN_00802a20_class*>(this)->DebugTextManager_FindPageIndex(apScreen);
+    int result = reinterpret_cast<DebugTextManager_View*>(this)->DebugTextManager_FindPageIndex(apScreen);
 
     if (result != -1)
     {
@@ -447,7 +448,7 @@ bool FUN_008029c0_class::DebugTextManager_SetScreenDebugPage(const char* apScree
     return result != -1;
 }
 
-extern int DAT_011f49d8;
+extern int ms_kRTTI_011f49d8;
 
 struct NiObj;
 struct ListObj;
@@ -462,7 +463,7 @@ struct NiObj
     virtual void tv04();
     virtual void tv05();
     virtual GeomObj* tv06();
-    void __thiscall FUN_00450f90(bool b);
+    void __thiscall NiAVObject_SetAppCulled(bool b);
 };
 
 struct GeomObj
@@ -512,8 +513,8 @@ struct ListObj
     virtual void tv37();
     virtual void tv38();
     virtual NiObj* tv39(const NiFixedString& fs);
-    unsigned int __thiscall FUN_0043b480();
-    NiObj* __thiscall FUN_0043b4a0(unsigned int i);
+    unsigned int __thiscall GetArrayCount();
+    NiObj* __thiscall NiNode_GetAt(unsigned int i);
 };
 
 struct SkyObj;
@@ -746,7 +747,7 @@ struct NodeObj
     virtual void tv114();
     virtual void tv115();
     virtual ListObj* tv116();
-    BGSProj* __thiscall FUN_004181e0();
+    BGSProj* __thiscall Actor_GetActorBase();
 };
 
 struct MgrObj
@@ -908,7 +909,7 @@ struct This8022
 };
 
 // @fnv 0x008022c0
-// src: COMMUNITY 0x008022c0
+// src: XBOX_RETAIL_PDB 0x008022c0
 // pdb: FOVATSEffectManager::RestoreBodyParts | FOVATSEffectManager.obj | retail, upstream name already matches, high
 // pdb locals: ilimb, pactorRoot, pactor, n, pobj, ptri, pnode, pdSkinInstance, pskin, eindex, pbodyPartData, ppart, plimbNode
 void __thiscall This8022::FOVATSEffectManager_RestoreBodyParts()
@@ -935,9 +936,9 @@ void __thiscall This8022::FOVATSEffectManager_RestoreBodyParts()
     ListObj* kIter = m_004->tv116();
     {
         unsigned long r2;
-        for (r2 = 0; r2 < kIter->FUN_0043b480(); r2++)
+        for (r2 = 0; r2 < kIter->GetArrayCount(); r2++)
         {
-            NiObj* p60 = kIter->FUN_0043b4a0(r2);
+            NiObj* p60 = kIter->NiNode_GetAt(r2);
             if (p60 != 0)
             {
                 if (Animation_FindSkinnedNode(p60))
@@ -947,16 +948,16 @@ void __thiscall This8022::FOVATSEffectManager_RestoreBodyParts()
                     GeomObj* x30 = p60->tv06();
                     unsigned int i;
                     i = 0;
-                    while (x30 != 0 || (r1 != 0 && i < r1->FUN_0043b480()))
+                    while (x30 != 0 || (r1 != 0 && i < r1->GetArrayCount()))
                     {
                         if (r1 != 0)
                         {
-                            x30 = r1->FUN_0043b4a0(i) ? ((NiObj*)r1->FUN_0043b4a0(i))->tv06() : 0;
+                            x30 = r1->NiNode_GetAt(i) ? ((NiObj*)r1->NiNode_GetAt(i))->tv06() : 0;
                             i++;
                         }
                         NiObj* mgr = x30 ? x30->NiGeometry_GetSkinInstance() : 0;
                         MgrObj* f23;
-                        f23 = (MgrObj*)NiObject_DynamicCast(&DAT_011f49d8, mgr);
+                        f23 = (MgrObj*)NiObject_DynamicCast(&ms_kRTTI_011f49d8, mgr);
                         if (f23 != 0)
                         {
                             int ptr;
@@ -973,7 +974,7 @@ void __thiscall This8022::FOVATSEffectManager_RestoreBodyParts()
                 }
                 else
                 {
-                    p60->FUN_00450f90(false);
+                    p60->NiAVObject_SetAppCulled(false);
                 }
             }
         }
@@ -983,21 +984,21 @@ void __thiscall This8022::FOVATSEffectManager_RestoreBodyParts()
         int j;
         for (j = 0; j < 15; j++)
         {
-            SkyObj* tmp64 = res->FUN_004181e0()->tv96();
+            SkyObj* tmp64 = res->Actor_GetActorBase()->tv96();
             Sky2* p = tmp64->GetValueByIndex(m_23c);
             if (p != 0)
             {
                 NiObj* val = res->tv116()->tv39(NiFixedString(p->SkyObject_GetNiNode()));
                 if (0 != val)
                 {
-                    val->FUN_00450f90(false);
+                    val->NiAVObject_SetAppCulled(false);
                 }
             }
         }
     }
 }
 
-void FUN_00ec61c0(void*, int, unsigned int);
+void _fnv_zlib_memset_00ec61c0(void*, int, unsigned int);
 struct RegisteredPage
 {
     char name[68];
@@ -1015,10 +1016,10 @@ struct PageReporter
     RegisteredPage pages[64];
     void DebugTextManager_OutputDebugPageNames(void(__cdecl*)(const char*));
 };
-void FUN_00406d50(char*, unsigned int, const char*);
+void strcat_s_00406d50(char*, unsigned int, const char*);
 // Builds a comma-separated string of up to five page names per batch and passes each batch to the report callback.
 // @fnv 0x00802880
-// src: COMMUNITY 0x00802880
+// src: XBOX_RETAIL_PDB 0x00802880
 // pdb: DebugTextManager::OutputDebugPageNames | DebugTextManager.obj | retail, upstream name already matches, high
 // pdb params: apfOutput
 // pdb locals: pstring, i, x
@@ -1026,15 +1027,15 @@ void PageReporter::DebugTextManager_OutputDebugPageNames(void(__cdecl* apfOutput
 {
     char buffer[512];
     buffer[0] = 0;
-    FUN_00ec61c0(buffer + 1, 0, 511);
+    _fnv_zlib_memset_00ec61c0(buffer + 1, 0, 511);
     for (int page = 0; page < count; page += 5)
     {
         buffer[0] = 0;
         for (int item = 0; item < 5 && item + page < count; item++)
         {
-            FUN_00406d50(buffer, 512, pages[page + item].name);
+            strcat_s_00406d50(buffer, 512, pages[page + item].name);
             if (page + item + 1 < count)
-                FUN_00406d50(buffer, 512, ", ");
+                strcat_s_00406d50(buffer, 512, ", ");
         }
         apfOutput(buffer);
     }

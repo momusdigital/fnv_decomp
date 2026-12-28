@@ -4,7 +4,7 @@
 
 #include "../../../include/EffectSetting.h"
 #include "../../../include/SettingT_GameSettingCollection_.h"
-class GlobalObject_0040e0b0;
-extern GlobalObject_0040e0b0 g_011c36c0;
-extern GlobalObject_0040e0b0 g_011c37e8;
+class ConstructGameFloatSetting_GlobalObject;
+extern ConstructGameFloatSetting_GlobalObject fMagicDefaultCEEnchantFactor;
+extern ConstructGameFloatSetting_GlobalObject fMagicDefaultCEBarterFactor;
 #endif

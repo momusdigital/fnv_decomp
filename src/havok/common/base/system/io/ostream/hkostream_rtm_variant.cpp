@@ -14,7 +14,7 @@
 // The VC9 intrinsic header's byte-array views cause /GS to instrument every
 // local SIMD vector. Keep the original float-only compiler intrinsic type.
 #define _INCLUDED_MM2
-// Exe 0x00da71c0 FUN_00da71c0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00da71c0 queryRayOnTree: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];

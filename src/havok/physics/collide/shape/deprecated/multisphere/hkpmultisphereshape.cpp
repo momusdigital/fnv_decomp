@@ -13,7 +13,7 @@
 // Preserve the float-only SIMD representation used by this unit: MSVC 2008
 // treats the CRT's byte-array SIMD members as /GS buffers.
 #define _INCLUDED_MM2
-// Exe 0x00d2a7c0 FUN_00d2a7c0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d2a7c0 getAabbImpl: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -57,17 +57,17 @@ int FnvShapeGetter::GetUnk10()
     return unk10;
 }
 
-extern const hkClass g_01268910;
+extern const hkClass hkpShapeClass;
 
 // @fnv 0x00d2a600
 void hkpMultiSphereShape::calcContentStatistics(hkStatisticsCollector* pkCollector, const hkClass* pkClass) const
 {
-    hkReferencedObject::calcContentStatistics(pkCollector, &g_01268910);
+    hkReferencedObject::calcContentStatistics(pkCollector, &hkpShapeClass);
 }
 
-extern int DAT_010ce4bc;
+extern int getVtablehkpMultiSphereShape;
 
-struct FUN_00d2a760
+struct ConstructMultiSphereShape_Class
 {
     void* m_ppVirtualMethodTable;
     short unk04;
@@ -80,16 +80,17 @@ struct FUN_00d2a760
     int unk1C;
     LocalM128 m_kSpheres[8];
 
-    FUN_00d2a760(const hkVector4* spheres, int count);
+    ConstructMultiSphereShape_Class(const hkVector4* spheres, int count);
 };
 
 // @fnv 0x00d2a760
-FUN_00d2a760::FUN_00d2a760(const hkVector4* spheres, int count)
+// src: GUESS 0x00d2a760 (confidence: high)
+ConstructMultiSphereShape_Class::ConstructMultiSphereShape_Class(const hkVector4* spheres, int count)
 {
     m_iObjectReferenceCount = 1;
     m_ulUserData = 0;
     m_type = 0x15;
-    m_ppVirtualMethodTable = &DAT_010ce4bc;
+    m_ppVirtualMethodTable = &getVtablehkpMultiSphereShape;
     for (int i = 0; i < count; ++i)
         *(LocalM128*)&m_kSpheres[i] = *(const LocalM128*)&spheres[i];
     m_iSphereCount = count;
@@ -129,11 +130,11 @@ struct __declspec(align(16)) Sph
     float x, y, z, w;
 };
 
-extern LocalM128 DAT_010ec7f0;
+extern LocalM128 ones_010ec7f0;
 
 // Finds the smallest fraction in fracs, writes the interpolated and scaled normal and sphere id into out, and returns the best index or -1.
 // @fnv 0x00d2a610
-// src: XBOX_PDB 0x00d2a610
+// src: XBOX_RETAIL_PDB 0x00d2a610
 // pdb: getBestHit | hkpMultiSphereShape.obj | retail, upstream name already matches, high
 // pdb params: m_spheres, m_numSpheres, dist, sphereIndex, nhit, input, results
 // pdb locals: bestDist
@@ -174,7 +175,7 @@ static __declspec(noinline) int getBestHit(Out* out, const Sph* spheres, const f
         LocalM128 t = _mm_load_ss(&best);
         t = _mm_shuffle_ps(t, t, 0);
 
-        LocalM128 one = DAT_010ec7f0;
+        LocalM128 one = ones_010ec7f0;
 
         LocalM128 center = _mm_load_ps(&base[id].x);
 
@@ -225,7 +226,7 @@ void d2a610_caller()
     d2a610_sink(r);
 }
 
-struct FUN_00d2a920
+struct CopySpheres_Class
 {
     int unk00;
     int unk04;
@@ -239,7 +240,7 @@ struct FUN_00d2a920
 
 // Copies m_iSphereCount hkVector4 entries from m_kSpheres into dst using 128-bit moves and returns dst.
 // @fnv 0x00d2a920
-hkVector4* FUN_00d2a920::CopySpheres(hkVector4* dst)
+hkVector4* CopySpheres_Class::CopySpheres(hkVector4* dst)
 {
 
     for (int i = 0; i < m_iSphereCount; ++i)
@@ -255,7 +256,7 @@ struct RayCtx
     hkVector4 m_vTo;
 };
 
-class S00d2ab90_Shape : public hkpSphereRepShape
+class hkpMultiSphereShape_Shape : public hkpSphereRepShape
 {
   public:
     void* m_disp;
@@ -270,9 +271,9 @@ class S00d2ab90_Shape : public hkpSphereRepShape
 
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
-extern unsigned long DAT_0126835c;
-extern const char str_010ce4f0[];
-extern const char str_010c41f8[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern const char str_TtrcMultiSpher[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern "C" LocalM128 _mm_add_ss(LocalM128, LocalM128);
@@ -308,7 +309,7 @@ static inline LocalM128 Sph_sum3(LocalM128 t)
 
 // Finds all spheres in an array that the segment intersects, storing their indices and normalized hit parameters, and returns the count.
 // @fnv 0x00d2a960
-// src: XBOX_PDB 0x00d2a960
+// src: XBOX_RETAIL_PDB 0x00d2a960
 // pdb: castRayInternal | hkpMultiSphereShape.obj | retail, upstream name already matches, high
 // pdb params: input, m_spheres, m_numSpheres, distOut, indexOut
 static __declspec(noinline) int castRayInternal(const Sph_Seg* input, const Sph_V* m_spheres, int m_numSpheres, int* distOut,
@@ -320,11 +321,11 @@ static __declspec(noinline) int castRayInternal(const Sph_Seg* input, const Sph_
         volatile unsigned int tick;
     } hitCounter;
     {
-        Sph_Mon* m = (Sph_Mon*)TlsGetValue(DAT_0126835c);
+        Sph_Mon* m = (Sph_Mon*)TlsGetValue(g_pMonitorStream_0126835c);
         char* p = m->cur;
         if (p < m->end)
         {
-            *(const char**)p = str_010ce4f0;
+            *(const char**)p = str_TtrcMultiSpher;
             _ReadWriteBarrier();
             hitCounter.tick = (unsigned int)__rdtsc();
             *(unsigned int*)(p + 4) = hitCounter.tick;
@@ -372,11 +373,11 @@ static __declspec(noinline) int castRayInternal(const Sph_Seg* input, const Sph_
         hitCounter.count++;
     }
     {
-        Sph_Mon* m = (Sph_Mon*)TlsGetValue(DAT_0126835c);
+        Sph_Mon* m = (Sph_Mon*)TlsGetValue(g_pMonitorStream_0126835c);
         char* p = m->cur;
         if (p < m->end)
         {
-            *(const char**)p = str_010c41f8;
+            *(const char**)p = g_CFFCF0TimerEnd_010c41f8_2;
             _ReadWriteBarrier();
             scratch.tick = (unsigned int)__rdtsc();
             *(unsigned int*)(p + 4) = scratch.tick;
@@ -388,11 +389,11 @@ static __declspec(noinline) int castRayInternal(const Sph_Seg* input, const Sph_
 
 // Performs a raycast against m_kSpheres using in and p3, storing whether a hit was found in *ok and returning ok.
 // @fnv 0x00d2ab90
-// src: XBOX_PDB 0x00d2ab90
+// src: XBOX_RETAIL_PDB 0x00d2ab90
 // pdb: hkpMultiSphereShape::castRayImpl | hkpMultiSphereShape.obj | retail, upstream name already matches, high
 // pdb params: input, results
 // pdb locals: dist, idx
-char* S00d2ab90_Shape::hkpMultiSphereShape_castRayImpl(char* ok, RayCtx* in, void* p3)
+char* hkpMultiSphereShape_Shape::hkpMultiSphereShape_castRayImpl(char* ok, RayCtx* in, void* p3)
 {
     int hitKeys[8];
     float hitFractions[8];
@@ -454,7 +455,7 @@ struct DummyMultiSphere : hkpMultiSphereShape
 
 // Ray-casts against the multi-sphere shape, transforms each hit normal into world space, and reports hits to the collector.
 // @fnv 0x00d2abe0
-// src: XBOX_PDB 0x00d2abe0
+// src: XBOX_RETAIL_PDB 0x00d2abe0
 // pdb: hkpMultiSphereShape::castRayWithCollectorImpl | hkpMultiSphereShape.obj | retail, upstream name already matches, high
 // pdb params: inputLocal, cdBody, collector
 // pdb locals: dist, idx, results, assertBuf, ostr
@@ -549,8 +550,8 @@ static __forceinline void TransformPointArray(const hkTransformSimd& t, const Ve
     } while (--i >= 0);
 }
 
-extern float DAT_0104da48;
-extern float DAT_0104e148;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern float emptyMaximum_0104e148;
 
 struct MultiSphereShape
 {
@@ -569,7 +570,7 @@ struct MultiSphereShape
 
 // Transforms the sphere centers by localToWorld, expands by each radius, and writes the min/max corners, widened by tolerance, into out.
 // @fnv 0x00d2a7c0
-// src: XBOX_PDB 0x00d2a7c0
+// src: XBOX_RETAIL_PDB 0x00d2a7c0
 // pdb: hkpMultiSphereShape::getAabbImpl | hkpMultiSphereShape.obj | retail, upstream name already matches, high
 // pdb params: localToWorld, tolerance, out
 // pdb locals: absMin, absMax, tol4, worldSpheres, assertBuf, ostr
@@ -578,8 +579,8 @@ void MultiSphereShape::hkpMultiSphereShape_getAabbImpl(const hkTransformSimd& lo
     LocalM128 tmp[8];
     TransformPointArray(localToWorld, m_kSpheres, m_iSphereCount, tmp);
 
-    LocalM128 absMin = _mm_set_ps1(DAT_0104da48);
-    LocalM128 absMax = _mm_set_ps1(DAT_0104e148);
+    LocalM128 absMin = _mm_set_ps1(g_D2E9B0MaxDistance_0104da48);
+    LocalM128 absMax = _mm_set_ps1(emptyMaximum_0104e148);
 
     for (int i = 0; i < m_iSphereCount; i++)
     {

@@ -2,11 +2,12 @@
 
 #include "nifile_packet.h"
 // @fnv 0x00aa1a20
+// src: XBOX_DEBUG_PDB 0x00aa1a20
 // pdb: NiFile::GetFile | NiFile.obj | debug, upstream name already matches, high
 // pdb params: pcName, eMode, uiSize
 NiFile* NiFile::GetFile(const char* pcName, OpenMode eMode, unsigned int uiSize)
 {
-    return DAT_011ac224(pcName, eMode, uiSize);
+    return g_pfnNiFileCreate(pcName, eMode, uiSize);
 }
 // The dispatch helper retains the original unoptimized request construction.
 #pragma optimize("", off)

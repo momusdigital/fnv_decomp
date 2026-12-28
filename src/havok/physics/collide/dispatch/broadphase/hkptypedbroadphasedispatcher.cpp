@@ -25,6 +25,7 @@ struct Dispatcher
 
 // For each of n pairs, looks up a handler by the pair's two body types and calls Process on it.
 // @fnv 0x00cf70f0
+// src: XBOX_RETAIL_PDB 0x00cf70f0
 // pdb: hkpTypedBroadPhaseDispatcher::removePairs | hkpTypedBroadPhaseDispatcher.obj | retail, call graph, high
 // pdb params: deletedPairs, numDeletedPairs
 void Dispatcher::DispatchPairs(Pair* deletedPairs, int numDeletedPairs)
@@ -66,7 +67,7 @@ struct DispatcherCF7080
 
 // Iterates over collision pairs, filters them with filter->IsCollisionEnabled, and forwards accepted pairs to the handler for each type combination.
 // @fnv 0x00cf7080
-// src: HAVOK_LIB 0x00cf7080
+// src: XBOX_RETAIL_PDB 0x00cf7080
 // pdb: hkpTypedBroadPhaseDispatcher::addPairs | hkpTypedBroadPhaseDispatcher.obj | retail, upstream name already matches, high
 // pdb params: newPairs, numNewPairs, filter
 void DispatcherCF7080::hkpTypedBroadPhaseDispatcher_addPairs(Pair* newPairs, int numNewPairs, const FilterCF7080* filter)
@@ -122,15 +123,15 @@ struct ScratchAllocator
     virtual void* Allocate(int* descriptor);
     virtual void Release(void* handle, int length);
 };
-struct S00cf7130_Buf
+struct hkpTypedBroadPhaseDispatcher_Buf
 {
     void* data;
     int size;
     int capacityFlags;
 };
-struct S00cf7130_Map
+struct hkpTypedBroadPhaseDispatcher_Map
 {
-    S00cf7130_Buf buf;
+    hkpTypedBroadPhaseDispatcher_Buf buf;
     HashTableBase table;
 };
 struct GlobalPool
@@ -210,7 +211,7 @@ static __forceinline int FindEdge(EdgeArray* a, const Edge& v)
 
 // Removes edges that appear in both arrays from each, treating an edge as equal in either vertex order.
 // @fnv 0x00cf7130
-// src: HAVOK_LIB 0x00cf7130
+// src: XBOX_RETAIL_PDB 0x00cf7130
 // pdb: hkpTypedBroadPhaseDispatcher::removeDuplicates | hkpTypedBroadPhaseDispatcher.obj | retail, upstream name already matches, high
 // pdb params: newPairs, delPairs
 // pdb locals: newPairsMap, pair, assertBuf, ostr

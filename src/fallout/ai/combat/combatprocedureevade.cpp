@@ -12,94 +12,96 @@
 // src/fallout/ai/combat/combatprocedureevade.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/combatprocedureevade.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_009d5ff0_shell : CombatProcedureEvade
+struct LoadGame_Class : CombatProcedureEvade
 {
     void CombatProcedureEvade_LoadGame(BGSLoadFormBuffer*);
 };
 
 // @fnv 0x009d5ff0
-// src: XBOX_PDB 0x009d5ff0
+// src: XBOX_RETAIL_PDB 0x009d5ff0
 // pdb: CombatProcedureEvade::LoadGame | CombatProcedureEvade.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
-void FUN_009d5ff0_shell::CombatProcedureEvade_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void LoadGame_Class::CombatProcedureEvade_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatProcedure::LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->ReadTypedData((void*)((char*)this + 0x10), 4u);
     apLoadGameBuffer->ReadTypedData((void*)((char*)this + 0x14), 4u);
 }
 
-struct FUN_009ca6c0_shell
+struct DestroyRangedBase_Class
 {
-    void SetVirtualTable_009ca6c0(void);
+    void DestroyRangedBase(void);
 };
-struct FUN_009d5b40_shell
+struct CombatProcedureEvade_Class
 {
-    void UpdateFields_009d5b40(void);
+    void CombatProcedureEvade_Destruct(void);
 };
-extern int DAT_01091984;
+extern int CombatProcedureEvade_vtable;
 
 // @fnv 0x009d5b40
-// src: GUESS 0x009d5b40 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x009d5b40
 // pdb: CombatProcedureEvade::~CombatProcedureEvade | CombatProcedureEvade.obj | debug, object-file gap fill, medium
-void FUN_009d5b40_shell::UpdateFields_009d5b40(void)
+void CombatProcedureEvade_Class::CombatProcedureEvade_Destruct(void)
 {
-    *reinterpret_cast<int**>(this) = &DAT_01091984;
-    reinterpret_cast<FUN_009ca6c0_shell*>(this)->SetVirtualTable_009ca6c0();
+    *reinterpret_cast<int**>(this) = &CombatProcedureEvade_vtable;
+    reinterpret_cast<DestroyRangedBase_Class*>(this)->DestroyRangedBase();
 }
 
-struct FUN_009ca680
+struct CombatProcedure_View
 {
     virtual void Unk();
     int _pad1;
     int _pad2;
     int _pad3;
-    FUN_009ca680();
+    CombatProcedure_View();
 };
-struct FUN_009d5ad0 : FUN_009ca680
+struct CombatProcedureEvade_View : CombatProcedure_View
 {
     int eState;
     int iLocation;
-    FUN_009d5ad0(int aiLocation);
+    CombatProcedureEvade_View(int aiLocation);
 };
 // Initializes the object's state to 0 and stores the given location value.
 // @fnv 0x009d5ad0
+// src: XBOX_DEBUG_PDB 0x009d5ad0
 // pdb: CombatProcedureEvade::CombatProcedureEvade | CombatProcedureEvade.obj | debug, call graph, medium
 // pdb params: aiLocation
-FUN_009d5ad0::FUN_009d5ad0(int aiLocation)
+CombatProcedureEvade_View::CombatProcedureEvade_View(int aiLocation)
 {
     eState = 0;
     iLocation = aiLocation;
 }
 
 void __cdecl operator delete(void*);
-struct FUN_009d5b10_shell : FUN_009d5b40_shell
+struct DestroyIfFlagged_Class : CombatProcedureEvade_Class
 {
     void* DestroyIfFlagged(unsigned int flags);
 };
 // @fnv 0x009d5b10
 // pdb: CombatProcedureEvade::`scalar deleting destructor' | CombatProcedureEvade.obj | debug, vtable slot, medium
-void* FUN_009d5b10_shell::DestroyIfFlagged(unsigned int flags)
+void* DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    UpdateFields_009d5b40();
+    CombatProcedureEvade_Destruct();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_009cc4d0_shell
+struct Shutdown_Class
 {
     Actor* CombatProcedure_GetAttacker();
 };
-struct FUN_009d5b60_shell : CombatProcedureEvade
+struct Shutdown_Class_009d5b60 : CombatProcedureEvade
 {
     void StopAndEngageTarget();
 };
 // Stops the actor's movement and then runs the engage-target combat procedure on this object.
 // @fnv 0x009d5b60
+// src: XBOX_RETAIL_PDB 0x009d5b60
 // pdb: CombatProcedureEvade::Shutdown | CombatProcedureEvade.obj | retail, vtable slot, high
-void FUN_009d5b60_shell::StopAndEngageTarget()
+void Shutdown_Class_009d5b60::StopAndEngageTarget()
 {
-    reinterpret_cast<FUN_009cc4d0_shell*>(this)->CombatProcedure_GetAttacker()->StopMoving();
+    reinterpret_cast<Shutdown_Class*>(this)->CombatProcedure_GetAttacker()->StopMoving();
     reinterpret_cast<CombatProcedureEngageTarget*>(this)->ClearMoveMode();
 }
 
@@ -107,15 +109,16 @@ struct CombatProcedure_SaveHelper
 {
     void SaveGame(BGSSaveFormBuffer*);
 };
-struct FUN_009d5fb0_shell : CombatProcedureEvade
+struct SaveGame_Class : CombatProcedureEvade
 {
     void SaveEvadeProcedure(BGSSaveFormBuffer*);
 };
 // Saves the base combat procedure, then writes the 4-byte values at offsets 0x10 and 0x14 into the save buffer.
 // @fnv 0x009d5fb0
+// src: XBOX_RETAIL_PDB 0x009d5fb0
 // pdb: CombatProcedureEvade::SaveGame | CombatProcedureEvade.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
-void FUN_009d5fb0_shell::SaveEvadeProcedure(BGSSaveFormBuffer* apSaveGameBuffer)
+void SaveGame_Class::SaveEvadeProcedure(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     ((CombatProcedure_SaveHelper*)this)->SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData((void*)((char*)this + 0x10), 4, 0);
@@ -335,12 +338,12 @@ struct EvadeActor
     virtual void slot173();
     virtual void slot174();
     virtual float GetRadius(int);
-    EvadeActorBase* FUN_004181e0();
+    EvadeActorBase* Actor_GetActorBase();
     bool Actor_GetCurrentPathfindingGoal(NiPoint3*);
     bool Actor_SetPathfindingFlee(PathingRequest*);
     bool DidPathingFail();
     bool Actor_IsPathValid();
-    bool FUN_008b3bb0();
+    bool Actor_IsPathingComplete();
     EvadeWorldLocation TESObjectREFR_GetWorldLocation();
 };
 struct EvadeController
@@ -357,7 +360,7 @@ struct EvadeMovement
 struct EvadeContext
 {
     EvadeController* CombatController_GetCombatState();
-    EvadeMovement* FUN_004fb070();
+    EvadeMovement* bhkWorld_UnMarkForRead();
 };
 struct EvadeProcedure
 {
@@ -365,7 +368,7 @@ struct EvadeProcedure
     EvadeContext* context;
     int unk08, unk0c, state, location;
     EvadeActor* CombatProcedure_GetAttacker();
-    void SetMoveMode_00996e20(int);
+    void SetMoveMode(int);
     void CombatProcedure_SetFailed(const char*);
     void SetState();
     void UpdateFleeState();
@@ -374,25 +377,26 @@ struct EvadeManager
 {
     void CombatDialogueManager_StartDialogue(EvadeContext*, int, int, int);
 };
-extern EvadeManager* DAT_011f1708;
+extern EvadeManager* xCombatMgr_011f1708;
 struct EvadeSearchResult
 {
     int BuildAvoidanceNodes();
 };
 struct EvadeSearch
 {
-    EvadeSearchResult* FUN_00825c00(NiPoint3*, EvadeActor*, float);
+    EvadeSearchResult* GetSection_00825c00(NiPoint3*, EvadeActor*, float);
 };
-extern EvadeSearch* DAT_011f1958;
+extern EvadeSearch* BGSSaveLoadGlobalDataWorldspacePtr_011f1958_2;
 struct EvadeSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern EvadeSetting DAT_011cea80;
-extern float DAT_0101e704, DAT_01012054, DAT_01050b98;
-extern const char DAT_01091a08[], DAT_010919e8[], DAT_010919c8[];
+extern EvadeSetting fCombatFleeNormalDistance;
+extern float kFloat_128_0101e704, kFloat_m1_01012054, kFloat_384_01050b98;
+extern const char str_CannotSetupEvadePath[], str_PathingFailedWhileEvading[], str_PathBuildingFailedToEvade[];
 
 // @fnv 0x009d5b90
+// src: XBOX_RETAIL_PDB 0x009d5b90
 // pdb: CombatProcedureEvade::Update | CombatProcedureEvade.obj | retail, unique string literal, high
 // pdb locals: pcombatState, pattacker, attackerLocation, fleeRequest, pavoidNodeArray, destination
 void EvadeProcedure::UpdateFleeState()
@@ -407,38 +411,38 @@ void EvadeProcedure::UpdateFleeState()
         fleeRequest.PathingRequest::InitFromActor(actor);
         fleeRequest.SetInitialPathHeading(actor->GetRadius(0));
         if (actor->IsCreature())
-            fleeRequest.SetCantOpenDoors(actor->FUN_004181e0()->data.CanSwim());
+            fleeRequest.SetCantOpenDoors(actor->Actor_GetActorBase()->data.CanSwim());
         int destination = 0;
         switch (location)
         {
         case 14: {
-            DAT_011f1708->CombatDialogueManager_StartDialogue(context, 2, 5, 1);
-            fleeRequest.PathingRequestClosePoint_SetMinDistance(DAT_0101e704);
+            xCombatMgr_011f1708->CombatDialogueManager_StartDialogue(context, 2, 5, 1);
+            fleeRequest.PathingRequestClosePoint_SetMinDistance(kFloat_128_0101e704);
             NiPoint3 targetPosition;
             if (!actor->Actor_GetCurrentPathfindingGoal(&targetPosition))
                 fleeRequest.PathingRequest_SetNoDestination();
             else
                 fleeRequest.SetDestination(&PathingLocation(targetPosition, (TESObjectREFR*)actor));
-            destination = DAT_011f1958->FUN_00825c00(&actorPosition, actor, DAT_01012054)->BuildAvoidanceNodes();
-            destination = context->FUN_004fb070()->CombatGroup_CreateMovementAvoidNodeArray(actor, &actorPosition, DAT_01050b98, destination, 0);
+            destination = BGSSaveLoadGlobalDataWorldspacePtr_011f1958_2->GetSection_00825c00(&actorPosition, actor, kFloat_m1_01012054)->BuildAvoidanceNodes();
+            destination = context->bhkWorld_UnMarkForRead()->CombatGroup_CreateMovementAvoidNodeArray(actor, &actorPosition, kFloat_384_01050b98, destination, 0);
             break;
         }
         case 10:
         case 12:
-            fleeRequest.PathingRequestClosePoint_SetMinDistance(*DAT_011cea80.Setting_Float_00403e20());
+            fleeRequest.PathingRequestClosePoint_SetMinDistance(*fCombatFleeNormalDistance.Float_00403e20());
             fleeRequest.PathingRequest_SetNoDestination();
-            destination = context->FUN_004fb070()->CombatGroup_CreateFleeAvoidNodeArray(actor, 0);
+            destination = context->bhkWorld_UnMarkForRead()->CombatGroup_CreateFleeAvoidNodeArray(actor, 0);
             break;
         }
-        fleeRequest.FUN_006d61e0(reinterpret_cast<PathingAvoidNodeArray*>(destination));
+        fleeRequest.PathingRequest_SetAvoidNodeArray(reinterpret_cast<PathingAvoidNodeArray*>(destination));
         fleeRequest.SetByteAtOffset9B(true);
         if (!actor->Actor_SetPathfindingFlee(&fleeRequest))
         {
-            CombatProcedure_SetFailed(DAT_01091a08);
+            CombatProcedure_SetFailed(str_CannotSetupEvadePath);
             break;
         }
         state = 1;
-        SetMoveMode_00996e20(3);
+        SetMoveMode(3);
         break;
     }
     case 1:
@@ -454,9 +458,9 @@ void EvadeProcedure::UpdateFleeState()
                 }
             }
             pController->ClearAndDeletePointer();
-            CombatProcedure_SetFailed(actor->Actor_IsPathValid() ? DAT_010919e8 : DAT_010919c8);
+            CombatProcedure_SetFailed(actor->Actor_IsPathValid() ? str_PathingFailedWhileEvading : str_PathBuildingFailedToEvade);
         }
-        else if (actor->FUN_008b3bb0())
+        else if (actor->Actor_IsPathingComplete())
         {
             pController->CombatState_ReachedDestination(&actor->TESObjectREFR_GetWorldLocation(), location);
             SetState();

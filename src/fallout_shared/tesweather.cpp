@@ -17,6 +17,7 @@ class WeatherImageSpaceFunctions : public TESImageSpaceModifiableCountForm<6>
 };
 
 // @fnv 0x005807f0
+// src: XBOX_RETAIL_PDB 0x005807f0
 // pdb: TESWeather::TESWeather | TESWeather.obj | retail, upstream name already matches, high
 TESWeather::TESWeather()
 {
@@ -25,6 +26,7 @@ TESWeather::TESWeather()
 }
 
 // @fnv 0x00581b40
+// src: XBOX_RETAIL_PDB 0x00581b40
 // pdb: TESWeather::InitializeData | TESWeather.obj | retail, vtable slot, high
 void TESWeather::ResetFormData()
 {
@@ -39,6 +41,7 @@ void TESWeather::ResetFormData()
 }
 
 // @fnv 0x00581b00
+// src: XBOX_RETAIL_PDB 0x00581b00
 // pdb: TESWeather::InitItem | TESWeather.obj | retail, upstream name already matches, high
 void TESWeather::InitItem()
 {
@@ -58,6 +61,7 @@ void TESWeather::ClearData()
 }
 
 // @fnv 0x00581c00
+// src: XBOX_RETAIL_PDB 0x00581c00
 // pdb: TESWeather::MakeDefault | TESWeather.obj | retail, string-set bridge, high
 void TESWeather::MakeDefault()
 {
@@ -146,6 +150,7 @@ void TESWeather__WeatherSoundList::ClearWeatherSounds()
     RemoveAll();
 }
 // @fnv 0x00580990
+// src: XBOX_RETAIL_PDB 0x00580990
 // pdb: TESWeather::Load | TESWeather.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, uitemp, uiCloudColorDataTemp, i, j, uiColorDataTemp, idataCount, pWeatherSound
@@ -334,6 +339,7 @@ TESWeather__WeatherSound::TESWeather__WeatherSound()
 }
 
 // @fnv 0x005808e0
+// src: XBOX_RETAIL_PDB 0x005808e0
 // pdb: TESWeather::~TESWeather | TESWeather.obj | retail, upstream name already matches, high
 TESWeather::~TESWeather()
 {
@@ -341,8 +347,8 @@ TESWeather::~TESWeather()
 }
 
 void TESForm_AddChunkArray(unsigned int, void*, unsigned int);
-void TESForm_AddChunkArray_00485710(unsigned int, unsigned int*, unsigned int);
-void TESForm_AddChunk_00485910(unsigned int, int);
+void AddChunkArray(unsigned int, unsigned int*, unsigned int);
+void AddChunk_00485910(unsigned int, int);
 void AppendChunk(unsigned int, void*, unsigned int);
 bool TESForm_QEndianSwapOnSave();
 class WeatherSave : public TESWeather
@@ -351,7 +357,7 @@ class WeatherSave : public TESWeather
     void TESWeather_Save();
 };
 // @fnv 0x005813d0
-// src: XBOX_PDB 0x005813d0
+// src: XBOX_RETAIL_PDB 0x005813d0
 // pdb: TESWeather::Save | TESWeather.obj | retail, upstream name already matches, high
 // pdb locals: pitextureID, i, psl
 void WeatherSave::TESWeather_Save()
@@ -363,11 +369,11 @@ void WeatherSave::TESWeather_Save()
     for (int i = 0; i < iNumCloudLayers; ++i)
         cloudTexture[i].Save(auiChunkIds[i]);
     precipNIF.WriteToBuffer(0x4c444f4d, 0x54444f4d);
-    TESForm_AddChunk_00485910(0x4d414e4c, iNumCloudLayers);
+    AddChunk_00485910(0x4d414e4c, iNumCloudLayers);
     TESForm_AddChunkArray(0x4d414e4f, ucCloudLayerSpeed, 4);
-    TESForm_AddChunkArray_00485710(0x4d414e50, &uiCloudColorData[0][0], 24);
-    TESForm_AddChunkArray_00485710(0x304d414e, &uiColorData[0][0], 60);
-    TESForm_AddChunkArray_00485710(0x4d414e46, reinterpret_cast<unsigned int*>(fFogData), 6);
+    AddChunkArray(0x4d414e50, &uiCloudColorData[0][0], 24);
+    AddChunkArray(0x304d414e, &uiColorData[0][0], 60);
+    AddChunkArray(0x4d414e46, reinterpret_cast<unsigned int*>(fFogData), 6);
     if (TESForm_QEndianSwapOnSave())
     {
         for (unsigned int j = 0; j < 2; ++j)
@@ -397,7 +403,7 @@ class TESRegionData;
 
 #include "../../include/BSSimpleList.h"
 
-class FUN_005e79a0_t
+class Compare_Class
 {
   public:
     bool TESForm_CompareAllComponents(TESForm* apCompare);
@@ -410,6 +416,7 @@ class WeatherEq : public TESWeather
 };
 
 // @fnv 0x00581880
+// src: XBOX_RETAIL_PDB 0x00581880
 // pdb: TESWeather::Compare | TESWeather.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, pThisSL, pCompSL, i
@@ -446,7 +453,7 @@ bool WeatherEq::IsDifferentFrom(TESForm* apCompare)
     {
         return 1;
     }
-    return ((FUN_005e79a0_t*)this)->TESForm_CompareAllComponents(other) || precipNIF.CompareWithBase(static_cast<BaseFormComponent*>(&other->precipNIF)) ||
+    return ((Compare_Class*)this)->TESForm_CompareAllComponents(other) || precipNIF.CompareWithBase(static_cast<BaseFormComponent*>(&other->precipNIF)) ||
            memcmp(this->ucWeatherData, other->ucWeatherData, 15) != 0 ||
            memcmp(this->uiColorData, other->uiColorData, 240) != 0 ||
            memcmp(this->fFogData, other->fFogData, 24) != 0 ||
@@ -456,11 +463,11 @@ bool WeatherEq::IsDifferentFrom(TESForm* apCompare)
 }
 
 #include <string.h>
-struct FUN_004b0680
+struct Build_Class
 {
     unsigned int formID;
     unsigned int type;
-    FUN_004b0680(unsigned int formID, unsigned int type);
+    Build_Class(unsigned int formID, unsigned int type);
 };
 
 class WeatherCopy : public TESWeather
@@ -472,7 +479,7 @@ class WeatherCopy : public TESWeather
 
 // Copies weather data from a source TESWeather into this WeatherCopy, including cloud layers, model, flags, colors, fog, image space modifiers, and sound list.
 // @fnv 0x00581630
-// src: XBOX_PDB 0x00581630
+// src: XBOX_RETAIL_PDB 0x00581630
 // pdb: TESWeather::Copy | TESWeather.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pcopy, i, psl
@@ -497,7 +504,7 @@ void WeatherCopy::TESWeather_Copy(TESForm* apCopy)
          node = node->GetNext())
     {
         TESWeather__WeatherSound* sound = reinterpret_cast<TESWeather__WeatherSound*>(
-            new FUN_004b0680(node->GetItem()->formID, node->GetItem()->type));
+            new Build_Class(node->GetItem()->formID, node->GetItem()->type));
         soundList.AddTail(sound);
     }
 }

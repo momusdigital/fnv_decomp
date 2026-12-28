@@ -9,6 +9,7 @@
 
 // Constructs an ExtraNorthRotation, setting its vtable and initializing its float value to 0.0f.
 // @fnv 0x0040f680
+// src: XBOX_DEBUG_PDB 0x0040f680
 // pdb: ExtraNorthRotation::ExtraNorthRotation | ExtraDataCell.obj | debug, upstream name already matches, high
 ExtraNorthRotation::ExtraNorthRotation() : BSExtraData(0x43)
 {
@@ -21,27 +22,29 @@ struct BE
     BE(unsigned char);
 };
 
-struct FUN_0040ef00_shell : BE
+struct ExtraRegionList : BE
 {
     void* pad1;
     void* pad2;
     void* pField;
-    FUN_0040ef00_shell(void* aField);
+    ExtraRegionList(void* aField);
 };
 
-extern void* DAT_01014228;
+extern void* ExtraRegionList_vtable;
 
-// Sets the vftable pointer to DAT_01014228 and stores aField in pField.
+// Sets the vftable pointer to ExtraRegionList_vtable and stores aField in pField.
 // @fnv 0x0040ef00
+// src: XBOX_DEBUG_PDB 0x0040ef00
 // pdb: ExtraRegionList::ExtraRegionList | ExtraDataCell.obj | debug, call graph, medium
 // pdb params: apList
-FUN_0040ef00_shell::FUN_0040ef00_shell(void* aField) : BE(4)
+ExtraRegionList::ExtraRegionList(void* aField) : BE(4)
 {
-    *reinterpret_cast<void**>(this) = &DAT_01014228;
+    *reinterpret_cast<void**>(this) = &ExtraRegionList_vtable;
     pField = aField;
 }
 
 // @fnv 0x0040efd0
+// src: XBOX_DEBUG_PDB 0x0040efd0
 // pdb: ExtraCellAcousticSpace::ExtraCellAcousticSpace | ExtraDataCell.obj | debug, upstream name already matches, high
 // pdb params: apSpace
 ExtraCellAcousticSpace::ExtraCellAcousticSpace(BGSAcousticSpace* apSpace) : BSExtraData(0x81)
@@ -49,73 +52,77 @@ ExtraCellAcousticSpace::ExtraCellAcousticSpace(BGSAcousticSpace* apSpace) : BSEx
     pSpace = apSpace;
 }
 
-extern void* DAT_0101424c;
+extern void* ExtraCellClimate_vtable;
 
-struct FUN_0040f070_shell : BE
+struct ExtraCellClimate : BE
 {
     void* pad1;
     void* pad2;
     void* pField;
-    FUN_0040f070_shell(void* aField);
+    ExtraCellClimate(void* aField);
 };
 
 // @fnv 0x0040f070
+// src: XBOX_DEBUG_PDB 0x0040f070
 // pdb: ExtraCellClimate::ExtraCellClimate | ExtraDataCell.obj | debug, call graph, medium
 // pdb params: apClimate
-FUN_0040f070_shell::FUN_0040f070_shell(void* aField) : BE(8)
+ExtraCellClimate::ExtraCellClimate(void* aField) : BE(8)
 {
-    pVftable = &DAT_0101424c;
+    pVftable = &ExtraCellClimate_vtable;
     pField = aField;
 }
 
-struct FUN_0040f4d0_shell : BE
+struct ScalarDeletingDestructor_Class : BE
 {
     void* pad1;
     void* pad2;
     void* pField;
-    FUN_0040f4d0_shell(void* aField);
-    void* FUN_0040f4d0(unsigned int flags);
-    void FUN_0040f500();
+    ScalarDeletingDestructor_Class(void* aField);
+    void* ScalarDeletingDestructor(unsigned int flags);
+    void ExtraCellCanopyShadowMask_Destruct();
 };
 
 extern void* _Deallocate(void*);
 
-// Calls FUN_0040f500, then deallocates this if bit 0 of flags is set, and returns this.
+// Calls ExtraCellCanopyShadowMask_Destruct, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x0040f4d0
+// src: EXE 0x0040f4d0
 // pdb: ExtraCellCanopyShadowMask::`scalar deleting destructor' | ExtraDataCell.obj | retail, vtable slot, high
-void* FUN_0040f4d0_shell::FUN_0040f4d0(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0040f500();
+    ExtraCellCanopyShadowMask_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-extern void* DAT_01014294;
+extern void* ExtraSeenData_vtable;
 
-struct FUN_0040f590_shell : BE
+struct ExtraSeenData_View : BE
 {
     void* pad1;
     void* pad2;
     void* pField;
-    FUN_0040f590_shell();
+    ExtraSeenData_View();
 };
 
-// Initialises the object with base value 5, sets its vftable pointer to DAT_01014294 and clears pField.
+// Initialises the object with base value 5, sets its vftable pointer to ExtraSeenData_vtable and clears pField.
 // @fnv 0x0040f590
+// src: XBOX_DEBUG_PDB 0x0040f590
 // pdb: ExtraSeenData::ExtraSeenData | ExtraDataCell.obj | debug, call graph, medium
-FUN_0040f590_shell::FUN_0040f590_shell() : BE(5)
+ExtraSeenData_View::ExtraSeenData_View() : BE(5)
 {
-    pVftable = &DAT_01014294;
+    pVftable = &ExtraSeenData_vtable;
     pField = 0;
 }
 
-// Calls FUN_0040ee70, then deallocates this if bit 0 of flags is set, and returns this.
+// Calls ExtraHavok_Destruct, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x0040ee40
+// src: EXE 0x0040ee40
 // pdb: ExtraHavok::`scalar deleting destructor' | ExtraDataCell.obj | retail, vtable slot, high
-void* ExtraHavok::FUN_0040ee40(unsigned int flags)
+void* ExtraHavok::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0040ee70();
+    ExtraHavok_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -123,67 +130,72 @@ void* ExtraHavok::FUN_0040ee40(unsigned int flags)
 
 struct BGSMusicType;
 
-extern int DAT_01014234;
-struct FUN_0040ef30 : BE
+extern int ExtraCellMusicType_vtable;
+struct ExtraCellMusicType : BE
 {
     void* pad1;
     void* pad2;
     void* pField;
-    FUN_0040ef30(BGSMusicType* aMusic);
+    ExtraCellMusicType(BGSMusicType* aMusic);
 };
 // @fnv 0x0040ef30
+// src: XBOX_DEBUG_PDB 0x0040ef30
 // pdb: ExtraCellMusicType::ExtraCellMusicType | ExtraDataCell.obj | debug, call graph, medium
 // pdb params: apType
-FUN_0040ef30::FUN_0040ef30(BGSMusicType* aMusic) : BE(7)
+ExtraCellMusicType::ExtraCellMusicType(BGSMusicType* aMusic) : BE(7)
 {
-    pVftable = &DAT_01014234;
+    pVftable = &ExtraCellMusicType_vtable;
     pField = aMusic;
 }
 
 // @fnv 0x0040f1e0
+// src: EXE 0x0040f1e0
 // pdb: ExtraCellImpactSwap::`scalar deleting destructor' | ExtraDataCell.obj | retail, vtable slot, high
-void* ExtraCellImpactSwap::FUN_0040f1e0(unsigned int flags)
+void* ExtraCellImpactSwap::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0040f210();
+    ExtraCellImpactSwap_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-extern int DAT_01014270;
-struct FUN_0040f370 : BE
+extern int ExtraCellWaterType_vtable;
+struct ExtraCellWaterType : BE
 {
     void* pad1;
     void* pad2;
     void* pField;
-    FUN_0040f370();
+    ExtraCellWaterType();
 };
 // @fnv 0x0040f370
+// src: XBOX_DEBUG_PDB 0x0040f370
 // pdb: ExtraCellWaterType::ExtraCellWaterType | ExtraDataCell.obj | debug, call graph, medium
-FUN_0040f370::FUN_0040f370() : BE(3)
+ExtraCellWaterType::ExtraCellWaterType() : BE(3)
 {
-    pVftable = (void*)&DAT_01014270;
+    pVftable = (void*)&ExtraCellWaterType_vtable;
     pField = 0;
 }
 
-extern int DAT_0101427c;
-struct FUN_0040f410 : BE
+extern int ExtraProcessMiddleLow_vtable;
+struct ExtraProcessMiddleLow : BE
 {
     void* pad1;
     void* pad2;
     void* pField;
-    FUN_0040f410();
+    ExtraProcessMiddleLow();
 };
 // @fnv 0x0040f410
+// src: XBOX_DEBUG_PDB 0x0040f410
 // pdb: ExtraProcessMiddleLow::ExtraProcessMiddleLow | ExtraDataCell.obj | debug, call graph, high
-FUN_0040f410::FUN_0040f410() : BE(9)
+ExtraProcessMiddleLow::ExtraProcessMiddleLow() : BE(9)
 {
-    BE::pVftable = (void*)&DAT_0101427c;
+    BE::pVftable = (void*)&ExtraProcessMiddleLow_vtable;
     pField = 0;
 }
 
 // Initializes the image-space extra data and stores its image-space pointer.
 // @fnv 0x0040f110
+// src: XBOX_DEBUG_PDB 0x0040f110
 // pdb: ExtraCellImageSpace::ExtraCellImageSpace | ExtraDataCell.obj | debug, upstream name already matches, high
 // pdb params: apImageSpace
 ExtraCellImageSpace::ExtraCellImageSpace(void* apImageSpace) : BSExtraData(0x59)
@@ -191,26 +203,28 @@ ExtraCellImageSpace::ExtraCellImageSpace(void* apImageSpace) : BSExtraData(0x59)
     pImageSpace = apImageSpace;
 }
 
-struct FUN_0040f1b0_shell : BE
+struct ExtraCellImpactSwap_Class : BE
 {
     void* pad1;
     void* pad2;
     void* pField;
-    FUN_0040f1b0_shell();
+    ExtraCellImpactSwap_Class();
 };
 
-extern void* DAT_01014264;
+extern void* ExtraCellImpactSwap_vtable;
 
 // @fnv 0x0040f1b0
+// src: XBOX_DEBUG_PDB 0x0040f1b0
 // pdb: ExtraCellImpactSwap::ExtraCellImpactSwap | ExtraDataCell.obj | debug, call graph, medium
-FUN_0040f1b0_shell::FUN_0040f1b0_shell() : BE(0x8c)
+ExtraCellImpactSwap_Class::ExtraCellImpactSwap_Class() : BE(0x8c)
 {
-    *(void**)this = &DAT_01014264;
+    *(void**)this = &ExtraCellImpactSwap_vtable;
     pField = 0;
 }
 
 // Drop the held cell node before the member and base destructors run.
 // @fnv 0x0040ed30
+// src: XBOX_RETAIL_PDB 0x0040ed30
 // pdb: ExtraCell3D::~ExtraCell3D | ExtraDataCell.obj | retail, upstream name already matches, high
 ExtraCell3D::~ExtraCell3D()
 {
@@ -219,20 +233,22 @@ ExtraCell3D::~ExtraCell3D()
 
 // Constructs the Havok extra data with its world pointer and an empty Mopp reference.
 // @fnv 0x0040eda0
+// src: XBOX_RETAIL_PDB 0x0040eda0
 // pdb: ExtraHavok::ExtraHavok | ExtraDataCell.obj | retail, upstream name already matches, high
 // pdb params: apWorld
 ExtraHavok::ExtraHavok(bhkWorld* apWorld) : BSExtraData(1), first(0), spCellMopp(0)
 {
-    first.FUN_0066b0d0(apWorld);
-    spCellMopp.FUN_0066b0d0(0);
+    first.Reset_Class_0066b0d0(apWorld);
+    spCellMopp.Reset_Class_0066b0d0(0);
 }
 
 // @fnv 0x0040ee70
+// src: XBOX_RETAIL_PDB 0x0040ee70
 // pdb: ExtraHavok::~ExtraHavok | ExtraDataCell.obj | retail, upstream name already matches, high
 ExtraHavok::~ExtraHavok()
 {
-    spCellMopp.FUN_0066b0d0(0);
-    first.FUN_0066b0d0(0);
+    spCellMopp.Reset_Class_0066b0d0(0);
+    first.Reset_Class_0066b0d0(0);
 }
 
 class B0F210Data
@@ -250,22 +266,23 @@ class B0F210ExtraData
     void* m_pkNext;
 };
 
-class FUN_0040f210 : public B0F210ExtraData
+class ExtraCellImpactSwap_View : public B0F210ExtraData
 {
   public:
-    virtual ~FUN_0040f210();
+    virtual ~ExtraCellImpactSwap_View();
 
     B0F210Data* m_pUserData;
 };
 
 // @fnv 0x0040f210
+// src: GUESS 0x0040f210 (confidence: medium)
 // pdb: ExtraCellImpactSwap::~ExtraCellImpactSwap | ExtraDataCell.obj | debug, object-file run extension, low
-FUN_0040f210::~FUN_0040f210()
+ExtraCellImpactSwap_View::~ExtraCellImpactSwap_View()
 {
     delete m_pUserData;
 }
 
-struct FUN_0040f3a0_node
+struct ExtraCellWaterType_node
 {
     void* m_ppVirtualMethodTable;
     void* unk04;
@@ -273,11 +290,11 @@ struct FUN_0040f3a0_node
     int m_0c;
 };
 
-extern int DAT_01183c38;
-extern int DAT_01183b2c;
-void* FUN_00ec43fb(void* a, int b, void* c, void* d, int e);
+extern int RTTI_ExtraCellWaterType;
+extern int RTTI_BSExtraData;
+void* FNV_DynamicCast_00ec43fb(void* a, int b, void* c, void* d, int e);
 
-struct FUN_0040f3a0_cls
+struct Compare_Class
 {
     void* m_ppVirtualMethodTable;
     void* unk04;
@@ -288,15 +305,15 @@ struct FUN_0040f3a0_cls
     bool ExtraCellWaterType_Compare(void* apCompare);
 };
 
-// Looks up a node via FUN_00ec43fb and returns true if it is null, IsDifferentFrom succeeds, or the node's m_0c differs from this object's m_0c.
+// Looks up a node via FNV_DynamicCast_00ec43fb and returns true if it is null, IsDifferentFrom succeeds, or the node's m_0c differs from this object's m_0c.
 // @fnv 0x0040f3a0
-// src: XBOX_PDB 0x0040f3a0
+// src: XBOX_RETAIL_PDB 0x0040f3a0
 // pdb: ExtraCellWaterType::Compare | ExtraDataCell.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool FUN_0040f3a0_cls::ExtraCellWaterType_Compare(void* apCompare)
+bool Compare_Class::ExtraCellWaterType_Compare(void* apCompare)
 {
-    FUN_0040f3a0_node* p = (FUN_0040f3a0_node*)FUN_00ec43fb(apCompare, 0, &DAT_01183b2c, &DAT_01183c38, 0);
+    ExtraCellWaterType_node* p = (ExtraCellWaterType_node*)FNV_DynamicCast_00ec43fb(apCompare, 0, &RTTI_BSExtraData, &RTTI_ExtraCellWaterType, 0);
     if (p == 0)
     {
         return true;
@@ -312,34 +329,35 @@ bool FUN_0040f3a0_cls::ExtraCellWaterType_Compare(void* apCompare)
     return false;
 }
 
-struct FUN_0040f500_base
+struct BSExtraData_base
 {
-    virtual ~FUN_0040f500_base();
+    virtual ~BSExtraData_base();
     unsigned int unk04;
     unsigned int unk08;
 };
 
-struct FUN_0040f500_sub
+struct ExtraCellCanopyShadowMask_sub
 {
     unsigned int unk00;
     unsigned int unk04;
     void Init(unsigned char flags);
-    ~FUN_0040f500_sub();
+    ~ExtraCellCanopyShadowMask_sub();
 };
 
-struct FUN_0040f500_cls : FUN_0040f500_base
+struct ExtraCellCanopyShadowMask_View : BSExtraData_base
 {
     unsigned int unk0c;
-    FUN_0040f500_sub m_10;
+    ExtraCellCanopyShadowMask_sub m_10;
     unsigned int unk18;
 
-    virtual ~FUN_0040f500_cls();
+    virtual ~ExtraCellCanopyShadowMask_View();
 };
 
 // Clears unk0c and unk18 and reinitialises m_10 with flags 0.
 // @fnv 0x0040f500
+// src: XBOX_DEBUG_PDB 0x0040f500
 // pdb: ExtraCellCanopyShadowMask::~ExtraCellCanopyShadowMask | ExtraDataCell.obj | debug, object-file gap fill, medium
-FUN_0040f500_cls::~FUN_0040f500_cls()
+ExtraCellCanopyShadowMask_View::~ExtraCellCanopyShadowMask_View()
 {
     unk0c = 0;
     m_10.Init(0);
@@ -358,7 +376,7 @@ struct Base_40f
 };
 
 // pdb: class ExtraSeenData, size 0x10, bases: BSExtraData, 1 members
-struct ExtraSeenData : Base_40f // src: EXE 0x01014294 (vtable; old: FUN_0040f5f0)
+struct ExtraSeenData : Base_40f // src: EXE 0x01014294 (vtable; old: ExtraSeenData::~ExtraSeenData)
 {
     void* pad1;
     void* pad2;
@@ -369,6 +387,7 @@ struct ExtraSeenData : Base_40f // src: EXE 0x01014294 (vtable; old: FUN_0040f5f
 
 // Destructor that deletes the owned m_pField object.
 // @fnv 0x0040f5f0
+// src: XBOX_DEBUG_PDB 0x0040f5f0
 // pdb: ExtraSeenData::~ExtraSeenData | ExtraDataCell.obj | debug, object-file gap fill, medium
 ExtraSeenData::~ExtraSeenData()
 {
@@ -396,11 +415,11 @@ class Handle40F
     int unk04;
 };
 
-class FUN_0040f440 : public ExtraData40F
+class ExtraCellCanopyShadowMask : public ExtraData40F
 {
   public:
-    FUN_0040f440(int aeState, void* apTex);
-    virtual ~FUN_0040f440();
+    ExtraCellCanopyShadowMask(int aeState, void* apTex);
+    virtual ~ExtraCellCanopyShadowMask();
 
     int m_iValue;
     Handle40F m_kHandle;
@@ -409,25 +428,27 @@ class FUN_0040f440 : public ExtraData40F
 
 // Initializes an ExtraData40F of type 0xa, storing iValue, resetting m_kHandle to pvObject, and zeroing the trailing field.
 // @fnv 0x0040f440
+// src: XBOX_RETAIL_PDB 0x0040f440
 // pdb: ExtraCellCanopyShadowMask::ExtraCellCanopyShadowMask | ExtraDataCell.obj | retail, call graph, high
 // pdb params: aeState, apTex
-FUN_0040f440::FUN_0040f440(int aeState, void* apTex) : ExtraData40F(0xa), m_kHandle(0)
+ExtraCellCanopyShadowMask::ExtraCellCanopyShadowMask(int aeState, void* apTex) : ExtraData40F(0xa), m_kHandle(0)
 {
     m_iValue = aeState;
     m_kHandle.Reset(apTex);
     m_iArrayLength = 0;
 }
 
-struct FUN_0040f5c0
+struct BSExtraData_View
 {
-    virtual ~FUN_0040f5c0();
+    virtual ~BSExtraData_View();
 };
 // @fnv 0x0040f5c0
+// src: EXE 0x0040f5c0
 // pdb: ExtraSeenData::`scalar deleting destructor' | ExtraDataCell.obj | retail, vtable slot, high
-FUN_0040f5c0::~FUN_0040f5c0()
+BSExtraData_View::~BSExtraData_View()
 {}
 
-extern int DAT_01183b84;
+extern int RTTI_ExtraCellMusicType;
 
 struct ExtraMusicTypeShell : BSExtraData
 {
@@ -437,33 +458,34 @@ struct ExtraMusicTypeShell : BSExtraData
 
 // Returns true if the cast fails, IsDifferentFrom(extra) is true, or the two pType pointers differ; otherwise false.
 // @fnv 0x0040ef60
-// src: XBOX_PDB 0x0040ef60
+// src: XBOX_RETAIL_PDB 0x0040ef60
 // pdb: ExtraCellMusicType::Compare | ExtraDataCell.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pComp
 bool ExtraMusicTypeShell::ExtraCellMusicType_Compare(BSExtraData* apCompare)
 {
     ExtraMusicTypeShell* pOther =
-        static_cast<ExtraMusicTypeShell*>(FUN_00ec43fb(apCompare, 0, &DAT_01183b2c, &DAT_01183b84, 0));
+        static_cast<ExtraMusicTypeShell*>(FNV_DynamicCast_00ec43fb(apCompare, 0, &RTTI_BSExtraData, &RTTI_ExtraCellMusicType, 0));
     if (!pOther)
         return true;
-    if (reinterpret_cast<FUN_0040f3a0_cls*>(this)->IsDifferentFrom(apCompare))
+    if (reinterpret_cast<Compare_Class*>(this)->IsDifferentFrom(apCompare))
         return true;
     if (pOther->pType != pType)
         return true;
     return false;
 }
 
-extern int DAT_01183ba8;
+extern int RTTI_ExtraCellAcousticSpace;
 // Compares this ExtraCellAcousticSpace against apCompare, returning true if the cast target is null, the base differs, or the acoustic space pointer differs.
 // @fnv 0x0040f000
+// src: XBOX_RETAIL_PDB 0x0040f000
 // pdb: ExtraCellAcousticSpace::Compare | ExtraDataCell.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pComp
 bool ExtraCellAcousticSpace::Compare(BSExtraData* apCompare)
 {
     ExtraCellAcousticSpace* pComp =
-        static_cast<ExtraCellAcousticSpace*>(FUN_00ec43fb(apCompare, 0, &DAT_01183b2c, &DAT_01183ba8, 0));
+        static_cast<ExtraCellAcousticSpace*>(FNV_DynamicCast_00ec43fb(apCompare, 0, &RTTI_BSExtraData, &RTTI_ExtraCellAcousticSpace, 0));
     if (!pComp)
         return true;
     if (BSExtraData::Compare(apCompare))
@@ -473,8 +495,8 @@ bool ExtraCellAcousticSpace::Compare(BSExtraData* apCompare)
     return false;
 }
 
-extern int DAT_01183bd0;
-struct FUN_0040f0a0_shell : BSExtraData
+extern int RTTI_ExtraCellClimate;
+struct Compare_Class_0040f0a0 : BSExtraData
 {
     void* pField;
     bool IsDifferentFrom(BSExtraData*);
@@ -482,13 +504,13 @@ struct FUN_0040f0a0_shell : BSExtraData
 };
 // Returns true if the cast fails, IsDifferentFrom(extra) returns true, or the pField pointers differ; otherwise false.
 // @fnv 0x0040f0a0
-// src: XBOX_PDB 0x0040f0a0
+// src: XBOX_RETAIL_PDB 0x0040f0a0
 // pdb: ExtraCellClimate::Compare | ExtraDataCell.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pComp
-bool FUN_0040f0a0_shell::ExtraCellClimate_Compare(BSExtraData* apCompare)
+bool Compare_Class_0040f0a0::ExtraCellClimate_Compare(BSExtraData* apCompare)
 {
-    FUN_0040f0a0_shell* cast = (FUN_0040f0a0_shell*)FUN_00ec43fb(apCompare, 0, &DAT_01183b2c, &DAT_01183bd0, 0);
+    Compare_Class_0040f0a0* cast = (Compare_Class_0040f0a0*)FNV_DynamicCast_00ec43fb(apCompare, 0, &RTTI_BSExtraData, &RTTI_ExtraCellClimate, 0);
     if (!cast)
         return true;
     if (IsDifferentFrom(apCompare))
@@ -498,7 +520,7 @@ bool FUN_0040f0a0_shell::ExtraCellClimate_Compare(BSExtraData* apCompare)
     return false;
 }
 
-extern int DAT_01183c14;
+extern int RTTI_ExtraCellImpactSwap;
 
 struct CellImpactSwapValue
 {
@@ -514,7 +536,7 @@ struct CellImpactCompare : BSExtraData
 
 // Returns true if the cast fails, IsDifferentFrom(apCompare) is true, or the payload comparison returns true.
 // @fnv 0x0040f2d0
-// src: XBOX_PDB 0x0040f2d0
+// src: XBOX_RETAIL_PDB 0x0040f2d0
 // pdb: ExtraCellImpactSwap::Compare | ExtraDataCell.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pComp
@@ -522,12 +544,12 @@ bool CellImpactCompare::ExtraCellImpactSwap_Compare(BSExtraData* apCompare)
 {
     CellImpactCompare* pComp;
 
-    pComp = static_cast<CellImpactCompare*>(FUN_00ec43fb(apCompare, 0, &DAT_01183b2c, &DAT_01183c14, 0));
+    pComp = static_cast<CellImpactCompare*>(FNV_DynamicCast_00ec43fb(apCompare, 0, &RTTI_BSExtraData, &RTTI_ExtraCellImpactSwap, 0));
 
     if (!pComp)
         return true;
 
-    if (reinterpret_cast<FUN_0040f3a0_cls*>(this)->IsDifferentFrom(apCompare))
+    if (reinterpret_cast<Compare_Class*>(this)->IsDifferentFrom(apCompare))
         return true;
 
     if (pComp->m_pCellImpactSwapValue && this->m_pCellImpactSwapValue)
@@ -543,17 +565,18 @@ bool CellImpactCompare::ExtraCellImpactSwap_Compare(BSExtraData* apCompare)
     return false;
 }
 
-extern int DAT_01183bf0;
+extern int RTTI_ExtraCellImageSpace;
 
-// Returns true if the cast fails, FUN_0040f700(extra) returns true, or the image-space pointers differ; otherwise false.
+// Returns true if the cast fails, Compare(extra) returns true, or the image-space pointers differ; otherwise false.
 // @fnv 0x0040f140
+// src: XBOX_RETAIL_PDB 0x0040f140
 // pdb: ExtraCellImageSpace::Compare | ExtraDataCell.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pComp
 bool ExtraCellImageSpace::Compare(BSExtraData* apCompare)
 {
     ExtraCellImageSpace* cast =
-        static_cast<ExtraCellImageSpace*>(FUN_00ec43fb(apCompare, 0, &DAT_01183b2c, &DAT_01183bf0, 0));
+        static_cast<ExtraCellImageSpace*>(FNV_DynamicCast_00ec43fb(apCompare, 0, &RTTI_BSExtraData, &RTTI_ExtraCellImageSpace, 0));
     if (!cast)
         return true;
     if (IsDifferentFrom(apCompare))

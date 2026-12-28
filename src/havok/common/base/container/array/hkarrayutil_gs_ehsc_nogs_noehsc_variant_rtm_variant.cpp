@@ -55,7 +55,7 @@ struct SpawnedArray
     int m_04;
     unsigned int m_08;
 };
-void __cdecl FUN_00ec44d0(int a, int b, int c);
+void __cdecl _memmove_00ec44d0(int a, int b, int c);
 void __cdecl hkArrayUtil__reserve(SpawnedObject* obj, SpawnedArray* arr, int a, int stride);
 // ---------------------------------------------------------------------------
 // ResizeAudioStream - reserve/grow the element buffer of an audio stream.
@@ -81,19 +81,19 @@ inline void* operator new(unsigned int, void* p)
 }
 inline void operator delete(void*, void*)
 {}
-struct S_00da2bd0_Node
+struct FindOrAddCallTrace_Node
 {
     hkUlong m_uiFilterValue;
     int m_parent;
     int m_iFirstChild;
     int m_next;
 
-    S_00da2bd0_Node() : m_uiFilterValue(0), m_parent(-1), m_iFirstChild(-1), m_next(-1)
+    FindOrAddCallTrace_Node() : m_uiFilterValue(0), m_parent(-1), m_iFirstChild(-1), m_next(-1)
     {}
 };
-struct S_00da2bd0_CallTree
+struct FindOrAddCallTrace_CallTree
 {
-    S_00da2bd0_Node* m_data;
+    FindOrAddCallTrace_Node* m_data;
     int m_iElementCount;
     int m_iCapacityState;
     void* m_pThreadAllocator;
@@ -104,24 +104,24 @@ struct S_00da2bd0_CallTree
         if (cap < n)
         {
             int cap2 = cap * 2;
-            hkArrayUtil__reserve(alloc, this, n < cap2 ? cap2 : n, sizeof(S_00da2bd0_Node));
+            hkArrayUtil__reserve(alloc, this, n < cap2 ? cap2 : n, sizeof(FindOrAddCallTrace_Node));
         }
         int numNew = n - m_iElementCount;
-        S_00da2bd0_Node* p = m_data + m_iElementCount;
+        FindOrAddCallTrace_Node* p = m_data + m_iElementCount;
         for (int i = 0; i < numNew; ++i)
         {
-            new (p + i) S_00da2bd0_Node();
+            new (p + i) FindOrAddCallTrace_Node();
         }
         m_iElementCount = n;
     }
 
-    __forceinline S_00da2bd0_Node& AllocatePair()
+    __forceinline FindOrAddCallTrace_Node& AllocatePair()
     {
         if (m_iElementCount == (m_iCapacityState & 0x3fffffff))
         {
-            ResizeAudioStream(m_pThreadAllocator, this, sizeof(S_00da2bd0_Node));
+            ResizeAudioStream(m_pThreadAllocator, this, sizeof(FindOrAddCallTrace_Node));
         }
-        new (m_data + m_iElementCount) S_00da2bd0_Node();
+        new (m_data + m_iElementCount) FindOrAddCallTrace_Node();
         return m_data[m_iElementCount++];
     }
 
@@ -140,13 +140,13 @@ Holder* __cdecl hkMemoryRouter_getInstance();
 void __cdecl hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeElem);
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 extern "C" void _ReadWriteBarrier(void);
-struct FUN_00e108b0_cls
+struct InitializeStringBuffer_Class
 {
     char* m_pData;
     int m_len;
     unsigned int m_cap;
 
-    FUN_00e108b0_cls* InitializeStringBuffer();
+    InitializeStringBuffer_Class* InitializeStringBuffer();
 };
 
 #include <xmmintrin.h>
@@ -234,11 +234,11 @@ struct __declspec(align(16)) FNVRec_0f10
 void __cdecl SortRecordsByKey(FNVRec_0f10* arr, int n);
 
 // @fnv 0x00da0f10
-// src: GUESS 0x00da0f10 (confidence: low)
+// src: GUESS 0x00da0f10 (confidence: medium)
 // pdb: `anonymous namespace'::hkWeldVertices | hkGeometryUtils.obj | retail, object-file run extension, low
 // pdb params: vertsIn, uniqueVerts, remap, tolerance
 // pdb locals: terminator, halfTol, aabb, currentPos
-void __cdecl hkMemoryRouter_getInstance_ProcessEntries_00da0f10(FNVCloud_0f10* cloud, AudioStream* out, AudioStream* idx, float radius)
+void __cdecl WeldVerticesWithinTolerance(FNVCloud_0f10* cloud, AudioStream* out, AudioStream* idx, float radius)
 {
     int n = cloud->m_uiItemCount;
     FNVRouter_0f10* r = (FNVRouter_0f10*)hkMemoryRouter_getInstance();

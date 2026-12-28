@@ -31,32 +31,32 @@ class BGSPerkEntry;
 
 extern "C"
 {
-    extern void* DAT_01073b7c;
-    extern void* DAT_01075c5c;
+    extern void* ItemModMenu_vtable;
+    extern void* RepairMenu_vtable;
 
-    extern const char DAT_0106ed18[];
-    extern const char DAT_0106ed20[];
-    extern const char DAT_01070244[];
-    extern const char DAT_01073b64[];
-    extern const char DAT_01075c44[];
-    extern const char DAT_01073bc4[];
-    extern const char DAT_01073be0[];
-    extern const char DAT_01073c34[];
+    extern const char g_ac72CEB0Trait1[];
+    extern const char g_ac72CEB0Trait0[];
+    extern const char str_Enabled[];
+    extern const char str_IsItemModItem[];
+    extern const char str_IsRepairItem[];
+    extern const char str_IMMItemModListTemplate[];
+    extern const char str_MENUSItemModMenuCreationFailedAre[];
+    extern const char str_DataMenusItemModMenuXml[];
 
-    extern double DAT_010704e8;
-    extern double DAT_010704f0;
+    extern double kDouble_102;
+    extern double kDouble_6006;
 
-    extern int DAT_011d9f3c;
-    extern unsigned char DAT_011d9f40;
-    extern int DAT_011d9f44;
-    extern int DAT_011d9f48;
-    extern int DAT_011d9f4c;
+    extern int g_iItemModTextTrait;
+    extern unsigned char g_bItemModConfirmMode;
+    extern int g_iItemModValueTrait;
+    extern int g_iItemModEnabledTrait;
+    extern int g_iIsItemModItemTrait;
 
-    extern int DAT_011da748;
-    extern int DAT_011da74c;
-    extern int DAT_011da750;
-    extern int DAT_011da754;
-    extern Menu* DAT_011d9f54;
+    extern int g_iIsRepairItemTraitID;
+    extern int g_iRepairStatLabelTraitID;
+    extern int g_iRepairEnabledTrait;
+    extern int g_iRepairStatValueTraitID;
+    extern Menu* xIconHolder_011d9f54;
 }
 
 InterfaceManager* __cdecl InterfaceManager_GetSingleton();

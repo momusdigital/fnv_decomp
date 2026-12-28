@@ -1,6 +1,6 @@
 // Preserve the original SIMD lanes: the VC9 CRT adds byte arrays that trigger /GS.
 #define _INCLUDED_MM2
-// Exe 0x00d55600 FUN_00d55600: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d55600 addToAabb: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -97,13 +97,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool Equal_00439090(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 ProjectileLaunched_00439e90(const LocalVec3& other);
+    LocalVec3 ProjectileLaunched_00439e90(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -111,32 +111,32 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
-    float FUN_00457910();
-    float FUN_00457990();
-    float FUN_00457990() const;
+    void UpdateObjectLighting_Class(float x, int y, int z);
+    void UpdateObjectLighting_Class(float x, unsigned int y, unsigned int z);
+    float NiPoint3_UnitizeGetLength();
+    float Length_00457990();
+    float Length_00457990() const;
     void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    float BSMultiBound_QShape();
+    float BSMultiBound_QShape() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 Divide_0053d280_2(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
-    void ComputeValue_0063c8a0(const LocalVec3* other);
-    void ComputeValue_0063c8a0(void* other);
-    void FUN_006815c0();
+    void AddTo_0063c8a0(const LocalVec3* other);
+    void AddTo_0063c8a0(void* other);
+    void GetItem_Class_006815c0();
     float CVec3_Distance(LocalVec3* cVec);
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
-    float FUN_00b2a180(void* other);
+    void CVec3_Normalize();
+    LocalVec3 Compute(void* other);
+    LocalVec3 Compute(const LocalVec3& other) const;
+    float DotProduct_Class(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void DestroyMonitorStreamStringMap();
+    void ConstructEmptyArray_Class();
 };
 #include "../../../../../../../../include/hkReferencedObject.h"
 #include "../../../../../../../../include/hkArray.h"
@@ -200,7 +200,7 @@ __forceinline hkpShapeType hkpShape::getType() const
 // src/havok/physics/collide/shape/compound/collection/extendedmeshshape/hkpextendedmeshshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/extendedmeshshape/hkpextendedmeshshape.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00d554a0_class
+struct getNumChildShapes_Class
 {
     int m_d0;
     int __thiscall hkpShapeContainer_getNumChildShapes();
@@ -208,26 +208,27 @@ struct FUN_00d554a0_class
 };
 
 // @fnv 0x00d554a0
+// src: XBOX_RETAIL_PDB 0x00d554a0
 // pdb: hkpExtendedMeshShape::getNumChildShapes | hkpExtendedMeshShape.obj | retail, vtable slot, high
 // pdb locals: assertBuf, ostr
-int __thiscall FUN_00d554a0_class::GetOrInitValue()
+int __thiscall getNumChildShapes_Class::GetOrInitValue()
 {
     if (*reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xd0) < 0)
         *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xd0) = hkpShapeContainer_getNumChildShapes();
     return *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xd0);
 }
 
-void __cdecl hkAabbUtil_calcAabb_00d26230(void* first, void* second, void* third, float value, int last);
-struct FUN_00d56040_shell
+void __cdecl hkAabbUtil_calcAabb(void* first, void* second, void* third, float value, int last);
+struct hkpExtendedMeshShape_getAabbImpl_Class
 {
     void __thiscall hkpExtendedMeshShape_getAabbImpl(void* first, float value, int last);
 };
-// Calls FUN_00d26230 with first, the two buffers at offsets 0x90 and 0xa0 of this, value and last.
+// Calls hkAabbUtil_calcAabb with first, the two buffers at offsets 0x90 and 0xa0 of this, value and last.
 // @fnv 0x00d56040
 // src: HAVOK_LIB 0x00d56040
-void __thiscall FUN_00d56040_shell::hkpExtendedMeshShape_getAabbImpl(void* first, float value, int last)
+void __thiscall hkpExtendedMeshShape_getAabbImpl_Class::hkpExtendedMeshShape_getAabbImpl(void* first, float value, int last)
 {
-    hkAabbUtil_calcAabb_00d26230(first, (unsigned char*)this + 0x90, (unsigned char*)this + 0xa0, value, last);
+    hkAabbUtil_calcAabb(first, (unsigned char*)this + 0x90, (unsigned char*)this + 0xa0, value, last);
 }
 
 
@@ -239,7 +240,7 @@ inline hkMemoryRouter* audio()
 
 __declspec(nothrow) void __cdecl hkArrayUtil__reserve(hkMemoryAllocator& mem, void* array, int numElem, int sizeElem);
 
-// hkArray bodies this unit uses (the allocator is the memory router's heap; FUN_00c908c0 is hkArrayUtil::_reserve).
+// hkArray bodies this unit uses (the allocator is the memory router's heap; reserve is hkArrayUtil::_reserve).
 __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
 {
     return audio()->heap();
@@ -307,7 +308,7 @@ struct Elem
     char pad2[0x60 - 0x50];
 };
 
-struct FUN_00d56070_class
+struct setWeldingInfo_Class
 {
     char pad0[0xb0];
     int m_bits;
@@ -319,10 +320,11 @@ struct FUN_00d56070_class
 };
 
 // @fnv 0x00d56070
+// src: XBOX_RETAIL_PDB 0x00d56070
 // pdb: hkpExtendedMeshShape::setWeldingInfo | hkpExtendedMeshShape.obj | retail, vtable slot, high
 // pdb params: key, weldingInfo
 // pdb locals: assertBuf, ostr
-void FUN_00d56070_class::SetShortAtKey(int key, short weldingInfo)
+void setWeldingInfo_Class::SetShortAtKey(int key, short weldingInfo)
 {
     if (m_aiIndexedValues.m_iElementCount == 0)
     {
@@ -349,7 +351,7 @@ inline void* operator new(unsigned int, void* p)
     return p;
 }
 
-struct S_00d56880_Elem
+struct hkpExtendedMeshShape_Elem
 {
     unsigned char unk0;
     unsigned char unk1;
@@ -370,7 +372,7 @@ struct S_00d56880_Elem
     int unk34;
     int unk38;
     int unk3c;
-    S_00d56880_Elem()
+    hkpExtendedMeshShape_Elem()
     {
         unk8 = 0;
         unk2 = 0;
@@ -386,7 +388,7 @@ struct S_00d56880_Elem
     }
 };
 
-struct S_00d56880
+struct hkpExtendedMeshShape_View
 {
     int unk0;
     int unk4;
@@ -436,20 +438,20 @@ struct S_00d56880
     int unkb4;
     int unkb8;
     int unkbc;
-    hkArray<S_00d56880_Elem> m_aiIndexedValues;
-    S_00d56880_Elem* hkpExtendedMeshShape_expandOneShapesSubparts();
+    hkArray<hkpExtendedMeshShape_Elem> m_aiIndexedValues;
+    hkpExtendedMeshShape_Elem* hkpExtendedMeshShape_expandOneShapesSubparts();
 };
 
 // Appends one default-constructed element to the array and returns a pointer to it.
 // @fnv 0x00d56880
 // src: XBOX_RETAIL_PDB 0x00d56880
 // pdb: hkpExtendedMeshShape::expandOneShapesSubparts | hkpExtendedMeshShape.obj | retail, object-file gap fill, high
-S_00d56880_Elem* S_00d56880::hkpExtendedMeshShape_expandOneShapesSubparts()
+hkpExtendedMeshShape_Elem* hkpExtendedMeshShape_View::hkpExtendedMeshShape_expandOneShapesSubparts()
 {
     return m_aiIndexedValues.expandBy(1);
 }
 
-struct FUN_00d55520_cls
+struct hkpExtendedMeshShape__getNumChildShapesInShapesSubpart_Class
 {
     int unk00;
     int unk04;
@@ -462,7 +464,7 @@ struct FUN_00d55520_cls
 
 // @fnv 0x00d55520
 // src: XBOX_PDB 0x00d55520
-int __stdcall hkpExtendedMeshShape__getNumChildShapesInShapesSubpart(FUN_00d55520_cls* a1)
+int __stdcall hkpExtendedMeshShape__getNumChildShapesInShapesSubpart(hkpExtendedMeshShape__getNumChildShapesInShapesSubpart_Class* a1)
 {
     return a1->m_18;
 }
@@ -529,17 +531,18 @@ struct SpawnedOwner
     int hkpExtendedMeshShape_getMeshMaterial(int key);
 };
 
-struct FUN_00d555d0_cls
+struct getCollisionFilterInfo_Class
 {
     int m_d0;
     int GetSpawnedValue(int key);
 };
 
-// Looks up the entry for aiKey via FUN_00d55530 on the owning object and returns its first int, or the owner's m_0xdc when not found.
+// Looks up the entry for aiKey via getMeshMaterial on the owning object and returns its first int, or the owner's m_0xdc when not found.
 // @fnv 0x00d555d0
+// src: XBOX_RETAIL_PDB 0x00d555d0
 // pdb: hkpExtendedMeshShape::getCollisionFilterInfo | hkpExtendedMeshShape.obj | retail, vtable slot, high
 // pdb params: key
-int FUN_00d555d0_cls::GetSpawnedValue(int key)
+int getCollisionFilterInfo_Class::GetSpawnedValue(int key)
 {
     SpawnedOwner* outer = (SpawnedOwner*)((char*)this - 0x10);
     int* v = (int*)outer->hkpExtendedMeshShape_getMeshMaterial(key);
@@ -581,7 +584,7 @@ struct Group
     unsigned int m_3c;
 };
 
-struct FUN_00d55a90_cls
+struct calcSizeForSpu_Class
 {
     int unk00;
     int unk04;
@@ -638,11 +641,11 @@ struct FUN_00d55a90_cls
 };
 
 // @fnv 0x00d55a90
-// src: HAVOK_LIB 0x00d55a90
+// src: XBOX_RETAIL_PDB 0x00d55a90
 // pdb: hkpExtendedMeshShape::calcSizeForSpu | hkpExtendedMeshShape.obj | retail, upstream name already matches, high
 // pdb params: input, spuBufferSizeLeft
 // pdb locals: assertBuf, ostr
-int FUN_00d55a90_cls::hkpExtendedMeshShape_calcSizeForSpu(int input, int spuBufferSizeLeft)
+int calcSizeForSpu_Class::hkpExtendedMeshShape_calcSizeForSpu(int input, int spuBufferSizeLeft)
 {
     int i = 0;
     if (m_0c4 > 0)
@@ -674,7 +677,7 @@ int FUN_00d55a90_cls::hkpExtendedMeshShape_calcSizeForSpu(int input, int spuBuff
     return 0xf0;
 }
 
-struct S_00d55bd0_TriangleShape : hkpShape
+struct hkpExtendedMeshShape_TriangleShape : hkpShape
 {
     int unk10;
     int unk14;
@@ -688,7 +691,7 @@ struct S_00d55bd0_TriangleShape : hkpShape
 hkBool IsDegenerateTriangle(const hkVector4& a, const hkVector4& b,
                                      const hkVector4& c, float tolerance);
 
-struct S_00d55bd0_TrianglesSubpart
+struct hkpExtendedMeshShape_TrianglesSubpart
 {
     int unk0;
     int unk4;
@@ -716,7 +719,7 @@ struct S_00d55bd0_TrianglesSubpart
     int unk5c;
 };
 
-struct S_00d55bd0_ShapesSubpart
+struct hkpExtendedMeshShape_ShapesSubpart
 {
     int unk0;
     int unk4;
@@ -736,9 +739,9 @@ struct S_00d55bd0_ShapesSubpart
     int unk3c;
 };
 
-static const float DAT_011b2e90 = 1e-07f;
+static const float g_fDegenerateTriangleTolerance = 1e-07f;
 
-struct S_00d55bd0_MeshShape
+struct hkpExtendedMeshShape_MeshShape
 {
     virtual void vf0();
     virtual void vf4();
@@ -786,20 +789,21 @@ struct S_00d55bd0_MeshShape
     int unk98;
     int unk9c;
     int m_iNumBitsForSubpartIndex;
-    S_00d55bd0_TrianglesSubpart* m_kTrianglesSubparts;
+    hkpExtendedMeshShape_TrianglesSubpart* m_kTrianglesSubparts;
     unsigned int m_numTrianglesSubparts;
     int unkac;
-    S_00d55bd0_ShapesSubpart* m_kShapesSubparts;
+    hkpExtendedMeshShape_ShapesSubpart* m_kShapesSubparts;
     unsigned int m_numShapesSubparts;
 
     unsigned int FindNextNonDegenerateShapeKey(unsigned int initialKey) const;
 };
 
 // @fnv 0x00d55bd0
+// src: XBOX_RETAIL_PDB 0x00d55bd0
 // pdb: hkpExtendedMeshShape::getNextKey | hkpExtendedMeshShape.obj | retail, vtable slot, high
 // pdb params: initialKey
 // pdb locals: buffer
-unsigned int S_00d55bd0_MeshShape::FindNextNonDegenerateShapeKey(unsigned int initialKey) const
+unsigned int hkpExtendedMeshShape_MeshShape::FindNextNonDegenerateShapeKey(unsigned int initialKey) const
 {
     // hkpShapeBuffer (512 bytes, 16-aligned); non-char element type, see brief
     __declspec(align(16)) unsigned int buffer[128];
@@ -846,8 +850,8 @@ unsigned int S_00d55bd0_MeshShape::FindNextNonDegenerateShapeKey(unsigned int in
         const hkpShape* shape = GetShapeForKey(key, buffer);
         if (shape->getType() == HK_SHAPE_TRIANGLE)
         {
-            const S_00d55bd0_TriangleShape* pTriangle = static_cast<const S_00d55bd0_TriangleShape*>(shape);
-            if (IsDegenerateTriangle(pTriangle->m_kVertexA, pTriangle->m_kVertexB, pTriangle->m_kVertexC, DAT_011b2e90))
+            const hkpExtendedMeshShape_TriangleShape* pTriangle = static_cast<const hkpExtendedMeshShape_TriangleShape*>(shape);
+            if (IsDegenerateTriangle(pTriangle->m_kVertexA, pTriangle->m_kVertexB, pTriangle->m_kVertexC, g_fDegenerateTriangleTolerance))
             {
                 continue;
             }
@@ -856,8 +860,8 @@ unsigned int S_00d55bd0_MeshShape::FindNextNonDegenerateShapeKey(unsigned int in
     }
 }
 
-namespace fnv_00d56160 {
-__declspec(align(16)) struct FUN_00d56160_out
+namespace fnv_getNumChildShapesInTrianglesSubpart {
+__declspec(align(16)) struct hkpExtendedMeshShape_out
 {
     int unk00;
     int unk04;
@@ -872,9 +876,9 @@ __declspec(align(16)) struct FUN_00d56160_out
     hkVector4 m_40;
 };
 
-struct FUN_00d56160_big
+struct hkpExtendedMeshShape_big
 {
-    FUN_00d56160_out m_out;
+    hkpExtendedMeshShape_out m_out;
     int unk50;
     int unk54;
     int unk58;
@@ -982,7 +986,7 @@ struct FUN_00d56160_big
     int unk1F0;
 };
 
-struct FUN_00d56160_items
+struct hkpExtendedMeshShape_items
 {
     int unk00;
     int unk04;
@@ -992,22 +996,22 @@ struct FUN_00d56160_items
     int m_uiItemCount;
 };
 
-struct FUN_00d56160_sub
+struct hkpExtendedMeshShape_sub
 {
-    FUN_00d56160_out* hkpExtendedMeshShape_getChildShape(unsigned int value, FUN_00d56160_out* out);
+    hkpExtendedMeshShape_out* hkpExtendedMeshShape_getChildShape(unsigned int value, hkpExtendedMeshShape_out* out);
 };
 
-extern float DAT_011b2e90;
+extern float g_fDegenerateTriangleTolerance;
 unsigned char* __cdecl IsDegenerateTriangle(unsigned char* out, hkVector4* a, hkVector4* b,
                                             hkVector4* c, float r);
 
-struct FUN_00d56160_cls
+struct getNumChildShapesInTrianglesSubpart_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    FUN_00d56160_sub m_sub;
+    hkpExtendedMeshShape_sub m_sub;
     int unk14;
     int unk18;
     int unk1C;
@@ -1049,7 +1053,7 @@ struct FUN_00d56160_cls
     int unkAC;
     int m_b0;
 
-    int hkpExtendedMeshShape__getNumChildShapesInTrianglesSubpart(FUN_00d56160_items* subpart, unsigned int subpartIndex);
+    int hkpExtendedMeshShape__getNumChildShapesInTrianglesSubpart(hkpExtendedMeshShape_items* subpart, unsigned int subpartIndex);
 };
 
 // 16-byte aligned four-float vector structure with x, y, z and w components.
@@ -1058,23 +1062,23 @@ struct FUN_00d56160_cls
 // pdb: hkpExtendedMeshShape::_getNumChildShapesInTrianglesSubpart | hkpExtendedMeshShape.obj | retail, object-file gap fill, high
 // pdb params: subpart, subpartIndex
 // pdb locals: buffer, assertBuf, ostr
-int FUN_00d56160_cls::hkpExtendedMeshShape__getNumChildShapesInTrianglesSubpart(FUN_00d56160_items* subpart, unsigned int subpartIndex)
+int getNumChildShapesInTrianglesSubpart_Class::hkpExtendedMeshShape__getNumChildShapesInTrianglesSubpart(hkpExtendedMeshShape_items* subpart, unsigned int subpartIndex)
 {
     int count = 0;
 
     for (int i = 0; i < subpart->m_uiItemCount; ++i)
     {
-        FUN_00d56160_big tmp;
+        hkpExtendedMeshShape_big tmp;
         unsigned char hit;
-        FUN_00d56160_out* r = m_sub.hkpExtendedMeshShape_getChildShape((subpartIndex << (32 - m_b0)) | i, &tmp.m_out);
-        if (*IsDegenerateTriangle(&hit, &r->m_20, &r->m_30, &r->m_40, DAT_011b2e90) == 0)
+        hkpExtendedMeshShape_out* r = m_sub.hkpExtendedMeshShape_getChildShape((subpartIndex << (32 - m_b0)) | i, &tmp.m_out);
+        if (*IsDegenerateTriangle(&hit, &r->m_20, &r->m_30, &r->m_40, g_fDegenerateTriangleTolerance) == 0)
         {
             ++count;
         }
     }
     return count;
 }
-}  // namespace fnv_00d56160
+}  // namespace fnv_getNumChildShapesInTrianglesSubpart
 
 struct Container
 {
@@ -1086,12 +1090,12 @@ struct Container
     hkReferencedObject** data;
     int count;
     unsigned capacityFlags;
-    void ProcessEntries_00d56800();
+    void hkpExtendedMeshShape_ShapesSubpart_ShapesSubpart();
 };
 // @fnv 0x00d56800
-// src: GUESS 0x00d56800 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d56800
 // pdb: hkpExtendedMeshShape::ShapesSubpart::~ShapesSubpart | hkpExtendedMeshShape.obj | retail, object-file gap fill, high
-void Container::ProcessEntries_00d56800()
+void Container::hkpExtendedMeshShape_ShapesSubpart_ShapesSubpart()
 {
     hkMemoryAllocator* allocator = audio()->m_heap;
     int savedCount = count;
@@ -1109,18 +1113,18 @@ void Container::ProcessEntries_00d56800()
     data = 0;
 }
 
-namespace fnv_00d56e00 {
+namespace fnv_ReleaseMeshArrays {
 
-extern "C" char DAT_010d0ecc[];
-extern "C" char DAT_010d0ea8[];
-extern "C" char DAT_010c6fb0[];
-extern "C" char DAT_0102e388[];
+extern "C" char ExtendedMeshShape_vtable[];
+extern "C" char hkpExtendedMeshShape_vtable[];
+extern "C" char hkpShapeContainerD5E0_vtable[];
+extern "C" char hkBaseObject_vtable[];
 
 struct Elem40
 {
     int v00, v04, v08, v0c, v10, v14, v18, v1c;
     int v20, v24, v28, v2c, v30, v34, v38, v3c;
-    void ProcessEntries_00d56800();
+    void hkpExtendedMeshShape_ShapesSubpart_ShapesSubpart();
 };
 
 struct Elem60
@@ -1130,7 +1134,7 @@ struct Elem60
     int v40, v44, v48, v4c, v50, v54, v58, v5c;
 };
 
-// clearAndDeallocate with element destruction (Elem40's destructor is FUN_00d56800).
+// clearAndDeallocate with element destruction (Elem40's destructor is hkpExtendedMeshShape_ShapesSubpart).
 template <class T> static __forceinline void destroyAndDeallocate(::hkArray<T>& a)
 {
     hkMemoryAllocator& alloc = audio()->heap();
@@ -1138,7 +1142,7 @@ template <class T> static __forceinline void destroyAndDeallocate(::hkArray<T>& 
     T* p = a.m_data;
     for (int i = 0; i < n; i++)
     {
-        p[i].ProcessEntries_00d56800();
+        p[i].hkpExtendedMeshShape_ShapesSubpart_ShapesSubpart();
     }
     a.m_iElementCount = 0;
     if ((a.m_iCapacityState & 0x80000000) == 0)
@@ -1172,17 +1176,17 @@ struct Obj
 // pdb: hkpExtendedMeshShape::~hkpExtendedMeshShape | hkpExtendedMeshShape.obj | retail, object-file run extension, low
 void Obj::ReleaseMeshArrays()
 {
-    m_vtbl = DAT_010d0ecc;
-    m_vtbl10 = DAT_010d0ea8;
+    m_vtbl = ExtendedMeshShape_vtable;
+    m_vtbl10 = hkpExtendedMeshShape_vtable;
     mcc.clearAndDeallocate();
     destroyAndDeallocate(mc0);
     mb4.clearAndDeallocate();
-    m_vtbl10 = DAT_010c6fb0;
-    m_vtbl = DAT_0102e388;
+    m_vtbl10 = hkpShapeContainerD5E0_vtable;
+    m_vtbl = hkBaseObject_vtable;
 }
-}  // namespace fnv_00d56e00
+}  // namespace fnv_ReleaseMeshArrays
 
-struct FUN_00d55b40_Shape
+struct getFirstKey_Shape
 {
     int unk00;
     int unk04;
@@ -1197,7 +1201,7 @@ struct FUN_00d55b40_Shape
     float unk40[4];
 };
 
-struct __declspec(align(16)) FUN_00d55b40_Buffer
+struct __declspec(align(16)) hkpExtendedMeshShape_Buffer
 {
     int v[128];
 };
@@ -1264,12 +1268,13 @@ struct bhkShapeOwner
 };
 
 // @fnv 0x00d55b40
+// src: XBOX_RETAIL_PDB 0x00d55b40
 // pdb: hkpExtendedMeshShape::getFirstKey | hkpExtendedMeshShape.obj | retail, vtable slot, high
 // pdb locals: buffer
 int bhkShapeOwner::GetShapeKey()
 {
-    FUN_00d55b40_Shape* shape;
-    FUN_00d55b40_Buffer buffer;
+    getFirstKey_Shape* shape;
+    hkpExtendedMeshShape_Buffer buffer;
     char degenerate;
     unsigned int key;
 
@@ -1278,7 +1283,7 @@ int bhkShapeOwner::GetShapeKey()
 
     key = (this->unk_a8 != 0) ? 0u : 0x80000000u;
 
-    shape = (FUN_00d55b40_Shape*)this->v5((int)key, &buffer);
+    shape = (getFirstKey_Shape*)this->v5((int)key, &buffer);
 
     if (shape->unk0c != 3)
         return (int)key;
@@ -1292,8 +1297,8 @@ int bhkShapeOwner::GetShapeKey()
 }
 
 // @fnv 0x00d554e0
-// src: GUESS 0x00d554e0 (confidence: high)
-void __stdcall Object_DoNothing_00d554e0(int a)
+// src: GUESS 0x00d554e0 (confidence: low)
+void __stdcall IgnoreExtendedMeshArgument(int a)
 {}
 
 // @fnv 0x00d554f0
@@ -1352,7 +1357,7 @@ struct OwnerD562
 
 // Returns a new triangle subpart, using the inline element for the first entry.
 // @fnv 0x00d562f0
-// src: XBOX_PDB 0x00d562f0
+// src: XBOX_RETAIL_PDB 0x00d562f0
 // pdb: hkpExtendedMeshShape::expandOneTriangleSubparts | hkpExtendedMeshShape.obj | retail, upstream name already matches, high
 ElemD562* OwnerD562::hkpExtendedMeshShape_expandOneTriangleSubparts()
 {
@@ -1366,15 +1371,15 @@ ElemD562* OwnerD562::hkpExtendedMeshShape_expandOneTriangleSubparts()
     return &m_kArray.expandOne();
 }
 
-namespace fnv_00d569c0 {
+namespace fnv_ConstructExtendedMeshShape {
 extern "C" LocalM128 _mm_set_ps1(float fA);
 extern "C" LocalM128 _mm_setzero_ps();
 
-class FUN_00d21410 : public hkpShape, public hkpShapeContainer
+class hkpShapeCollection_View : public hkpShape, public hkpShapeContainer
 {
   public:
-    FUN_00d21410(unsigned int uiType, unsigned char ucCollectionType) throw();
-    virtual ~FUN_00d21410() throw();
+    hkpShapeCollection_View(unsigned int uiType, unsigned char ucCollectionType) throw();
+    virtual ~hkpShapeCollection_View() throw();
 
     char m_bDisableWelding;
     unsigned char m_eCollectionType;
@@ -1416,11 +1421,11 @@ struct hkpExtendedMeshShapeTrianglesSubpartD569
     unsigned int unk74, unk78, unk7C;
 };
 
-class FUN_00d569c0 : public FUN_00d21410
+class ConstructExtendedMeshShape_Class : public hkpShapeCollection_View
 {
   public:
-    FUN_00d569c0(float fRadius, int iNumBitsForSubpartIndex) throw();
-    virtual ~FUN_00d569c0() throw();
+    ConstructExtendedMeshShape_Class(float fRadius, int iNumBitsForSubpartIndex) throw();
+    virtual ~ConstructExtendedMeshShape_Class() throw();
 
     unsigned int unk18, unk1C;
     hkpExtendedMeshShapeTrianglesSubpartD569 m_kTrianglesSubpart;
@@ -1437,14 +1442,15 @@ class FUN_00d569c0 : public FUN_00d21410
     float m_fTriangleRadius;
 };
 
-static const float DAT_0104e148 = -3.40282e+38f;
+static const float emptyMaximum_0104e148 = -3.40282e+38f;
 
 // Initializes an extended mesh shape with the given triangle radius and subpart index bits, setting default scaling, AABB, and welding type.
 // @fnv 0x00d569c0
+// src: GUESS 0x00d569c0 (confidence: high)
 // pdb: hkpExtendedMeshShape::hkpExtendedMeshShape | hkpExtendedMeshShape.obj | retail, object-file run extension, low
 // pdb params: radius, numBitsForSubpartIndex
 // pdb locals: assertBuf, ostr
-FUN_00d569c0::FUN_00d569c0(float afTriangleRadius, int iNumBitsForSubpartIndex) throw() : FUN_00d21410(0xe, 1)
+ConstructExtendedMeshShape_Class::ConstructExtendedMeshShape_Class(float afTriangleRadius, int iNumBitsForSubpartIndex) throw() : hkpShapeCollection_View(0xe, 1)
 {
     m_fTriangleRadius = afTriangleRadius;
     m_kScaling.SetAllComponents(1.0f);
@@ -1452,12 +1458,12 @@ FUN_00d569c0::FUN_00d569c0(float afTriangleRadius, int iNumBitsForSubpartIndex) 
     m_iFinishingFlag = 0;
     m_iNumBitsForSubpartIndex = iNumBitsForSubpartIndex;
     m_eWeldingType = 6;
-    m_kAabbHalfExtents.SetAllComponents(DAT_0104e148);
+    m_kAabbHalfExtents.SetAllComponents(emptyMaximum_0104e148);
     m_kAabbCenter.setZero4();
 }
-}  // namespace fnv_00d569c0
+}  // namespace fnv_ConstructExtendedMeshShape
 
-struct FUN_00d554c0_Class
+struct hkpExtendedMeshShape_setScaling_Class
 {
     int unk00;
     int unk04;
@@ -1497,7 +1503,7 @@ struct FUN_00d554c0_Class
 
 // @fnv 0x00d554c0
 // src: XBOX_PDB 0x00d554c0
-void FUN_00d554c0_Class::hkpExtendedMeshShape_setScaling(const LocalM128* value)
+void hkpExtendedMeshShape_setScaling_Class::hkpExtendedMeshShape_setScaling(const LocalM128* value)
 {
     unk80 = *value;
 }
@@ -1509,8 +1515,8 @@ extern "C" LocalM128 _mm_xor_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_min_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_max_ps(LocalM128, LocalM128);
 
-extern float DAT_0104da48;
-extern LocalM128 DAT_010c44d0;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern LocalM128 negateMask_010c44d0;
 
 struct ShapeHolderS
 {
@@ -1528,15 +1534,15 @@ struct ShapeHolderS
 
 // Computes the combined axis-aligned bounding box of all shapes in src by transforming each shape's AABB and merging the min/max corners.
 // @fnv 0x00d558b0
-// src: XBOX_PDB 0x00d558b0
+// src: XBOX_RETAIL_PDB 0x00d558b0
 // pdb: calcAabbExtents | hkpExtendedMeshShape.obj | retail, object-file gap fill, high
 // pdb params: part, scaling, out
 // pdb locals: assertBuf, ostr
 static __declspec(noinline) void calcAabbExtents_00d558b0(const ShapeHolderS* part, hkAabb* out)
 {
-    LocalM128 v = _mm_load_ss(&DAT_0104da48);
+    LocalM128 v = _mm_load_ss(&g_D2E9B0MaxDistance_0104da48);
     out->m_kMinimumCorner.m_vComponents = _mm_shuffle_ps(v, v, 0);
-    out->m_kMaximumCorner.m_vComponents = _mm_xor_ps(out->m_kMinimumCorner.m_vComponents, DAT_010c44d0);
+    out->m_kMaximumCorner.m_vComponents = _mm_xor_ps(out->m_kMinimumCorner.m_vComponents, negateMask_010c44d0);
     hkTransform t;
     copyVectorLanes(&t.m_vTranslation, &part->m_vTranslation);
     t.m_rotation.hkRotation_set(part->m_rotation);
@@ -1558,7 +1564,7 @@ ShapeHolderS* volatile g_src;
 hkAabb* volatile g_out;
 extern void SomeOtherCall_d558(hkAabb*);
 
-void CallTarget_d558b0()
+void calcAabbExtents_00d558b0_2()
 {
     ShapeHolderS* s = g_src;
     hkAabb* o = g_out;
@@ -1568,7 +1574,7 @@ void CallTarget_d558b0()
 
 // @fnv 0x00d55500
 // src: GUESS 0x00d55500 (confidence: high)
-void Object_DoNothing_00d55500()
+void DoNothingExtendedMesh()
 {}
 
 extern "C"
@@ -1582,9 +1588,9 @@ extern "C"
 
 typedef float hkReal;
 
-extern LocalM128 DAT_010c44d0;
+extern LocalM128 negateMask_010c44d0;
 
-extern hkTransform DAT_01268370;
+extern hkTransform g_kIdentityTransformC8C;
 
 struct TrianglesSubpart
 {
@@ -1611,14 +1617,14 @@ struct TrianglesSubpart
 
 // Computes the axis-aligned bounding box of all triangle vertices in a subpart, applying scale and a fixed transform, and stores the result in aabb.
 // @fnv 0x00d55680
-// src: XBOX_PDB 0x00d55680
+// src: XBOX_RETAIL_PDB 0x00d55680
 // pdb: calcAabbExtents | hkpExtendedMeshShape.obj | retail, object-file gap fill, high
 // pdb params: part, scaling, out
 // pdb locals: assertBuf, ostr
 void __cdecl calcAabbExtents(const TrianglesSubpart& part, const hkVector4& scaling, hkAabb& out)
 {
     out.m_kMinimumCorner.SetAllComponents(3.40282e+38f);
-    out.m_kMaximumCorner.m_vComponents = _mm_xor_ps(out.m_kMinimumCorner.m_vComponents, DAT_010c44d0);
+    out.m_kMaximumCorner.m_vComponents = _mm_xor_ps(out.m_kMinimumCorner.m_vComponents, negateMask_010c44d0);
     for (int i = 0; i < part.m_iTriangleCount; i++)
     {
         const hkReal* v0;
@@ -1652,7 +1658,7 @@ void __cdecl calcAabbExtents(const TrianglesSubpart& part, const hkVector4& scal
             hkVector4 vertex;
             vertex.set(v0[0] * scaling(0), v0[1] * scaling(1), v0[2] * scaling(2));
             hkVector4 transformed;
-            transformed.setTransformedPos_00c7f640(DAT_01268370, vertex);
+            transformed.SetTransformedPoint_00c7f640(g_kIdentityTransformC8C, vertex);
             out.m_kMinimumCorner.setMin4(out.m_kMinimumCorner, transformed);
             out.m_kMaximumCorner.setMax4(out.m_kMaximumCorner, transformed);
         }
@@ -1660,7 +1666,7 @@ void __cdecl calcAabbExtents(const TrianglesSubpart& part, const hkVector4& scal
             hkVector4 vertex;
             vertex.set(*(const volatile float*)&v1[0] * scaling(0), v1[1] * scaling(1), v1[2] * scaling(2));
             hkVector4 transformed;
-            transformed.setTransformedPos_00c7f640(DAT_01268370, vertex);
+            transformed.SetTransformedPoint_00c7f640(g_kIdentityTransformC8C, vertex);
             out.m_kMinimumCorner.setMin4(out.m_kMinimumCorner, transformed);
             out.m_kMaximumCorner.setMax4(out.m_kMaximumCorner, transformed);
         }
@@ -1668,7 +1674,7 @@ void __cdecl calcAabbExtents(const TrianglesSubpart& part, const hkVector4& scal
             hkVector4 vertex;
             vertex.set(v2[0] * scaling(0), v2[1] * scaling(1), v2[2] * scaling(2));
             hkVector4 transformed;
-            transformed.setTransformedPos_00c7f640(DAT_01268370, vertex);
+            transformed.SetTransformedPoint_00c7f640(g_kIdentityTransformC8C, vertex);
             out.m_kMinimumCorner.setMin4(out.m_kMinimumCorner, transformed);
             out.m_kMaximumCorner.setMax4(out.m_kMaximumCorner, transformed);
         }
@@ -1699,17 +1705,17 @@ extern "C"
     void _mm_store_ss(float*, LocalM128);
 }
 
-extern int DAT_010c749c;
-extern int DAT_010d0e5c;
-extern LocalM128 DAT_010c4c10;
-extern float DAT_011b153c;
+extern int hkpTriangleShape_vtable;
+extern int getVtablehkpConvexTranslateShape;
+extern LocalM128 g_absMask_010c4c10;
+extern float g_fRadiusF14;
 
 void __cdecl CopySixteenByteBlocks(void* dst, const void* src);
 void __cdecl hkString_memCpy16_64(void* dst, const void* src);
 
 struct HelperC9E340
 {
-    void FUN_00c9e340(int type, float radius, const hkpShape* child, int unk);
+    void initializeConvexTransformBase_Class(int type, float radius, const hkpShape* child, int unk);
 };
 struct HelperD5D7A0
 {
@@ -1788,7 +1794,7 @@ struct TriangleShape
         m_fSphereRadius = radius;
         m_ulUserData = 0;
         m_type = 3;
-        vtable = (int)&DAT_010c749c;
+        vtable = (int)&hkpTriangleShape_vtable;
         m_kWeldingInfo = 0;
         m_eWeldingType = 6;
         *(LocalM128*)&m_kVertexTransform = _mm_setzero_ps();
@@ -1839,7 +1845,7 @@ static __forceinline void getIndices(const MeshSubpartTriangle& r, unsigned int 
     }
 }
 
-struct ExtendedMeshShape : S_00d55bd0_MeshShape
+struct ExtendedMeshShape : hkpExtendedMeshShape_MeshShape
 {
     int unkb8;
     const unsigned short* m_weldingInfoData;  // 0xbc
@@ -1858,7 +1864,7 @@ struct ExtendedMeshShape : S_00d55bd0_MeshShape
 
 // Resolves a subpart key to a TriangleShape or child shape, applying scale, welding info, and optional transform into the caller buffer.
 // @fnv 0x00d55ce0
-// src: XBOX_PDB 0x00d55ce0
+// src: XBOX_RETAIL_PDB 0x00d55ce0
 // pdb: hkpExtendedMeshShape::getChildShape | hkpExtendedMeshShape.obj | retail, upstream name already matches, high
 // pdb params: key, buffer
 // pdb locals: p1, p2, p0, localPartBuffer, assertBuf, ostr, partBuffer, transform
@@ -1892,7 +1898,7 @@ const hkpShape* ExtendedMeshShape::hkpExtendedMeshShape_getChildShape(unsigned i
         const void* n = r->m_pMaterialIndexBase;
         long iIndexStride = r->m_iTriangleIndexStride;
 
-        TriangleShape* __restrict triangle = new (buffer) TriangleShape(DAT_011b153c);
+        TriangleShape* __restrict triangle = new (buffer) TriangleShape(g_fRadiusF14);
         triangle->m_eWeldingType = m_eWeldingType;
         triangle->m_fSphereRadius = m_fTriangleRadius;
 
@@ -1960,9 +1966,9 @@ const hkpShape* ExtendedMeshShape::hkpExtendedMeshShape_getChildShape(unsigned i
             if (buffer)
             {
                 float radius = ((const TriangleShape*)childShape)->m_fSphereRadius;
-                ((HelperC9E340*)buffer)->FUN_00c9e340(0xb, radius, childShape, 0);
-                ((TriangleShape*)buffer)->vtable = (int)&DAT_010d0e5c;
-                LocalM128 scale = _mm_and_ps(*(LocalM128*)&pSubpartShape->m_vTranslation, DAT_010c4c10);
+                ((HelperC9E340*)buffer)->initializeConvexTransformBase_Class(0xb, radius, childShape, 0);
+                ((TriangleShape*)buffer)->vtable = (int)&getVtablehkpConvexTranslateShape;
+                LocalM128 scale = _mm_and_ps(*(LocalM128*)&pSubpartShape->m_vTranslation, g_absMask_010c4c10);
                 *(LocalM128*)&((TriangleShape*)buffer)->m_kVertexA = scale;
                 ((TriangleShape*)buffer)->unk1c = 0;
                 return (const hkpShape*)buffer;
@@ -1987,7 +1993,7 @@ extern "C" void _mm_store_ps(float*, LocalM128);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
-extern LocalM128 DAT_010c71d0;
+extern LocalM128 kVectorHalf;
 struct MeshEntry
 {
     void CopySubpartFields(int);
@@ -2037,19 +2043,19 @@ struct MeshOwner
     int m_uiItemCount;
     int unkC8, unkCC, unkD0, unkD4, unkD8, unkDC;
     int m_children;
-    S_00d56880_Elem* hkpExtendedMeshShape_expandOneShapesSubparts();
+    hkpExtendedMeshShape_Elem* hkpExtendedMeshShape_expandOneShapesSubparts();
     int hkpExtendedMeshShape__getNumChildShapesInShapesSubpart(int);
     int AppendShapeAndExpandBounds(volatile int);
 };
 // Appends a shape element, expands the owner AABB to include it, and returns the new element index.
 // @fnv 0x00d56900
-// src: GUESS 0x00d56900 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00d56900
 // pdb: hkpExtendedMeshShape::addShapesSubpart | hkpExtendedMeshShape.obj | retail, vtable slot, high
 // pdb params: part
 // pdb locals: aabbPart
 int MeshOwner::AppendShapeAndExpandBounds(volatile int part)
 {
-    S_00d56880_Elem* elem = hkpExtendedMeshShape_expandOneShapesSubparts();
+    hkpExtendedMeshShape_Elem* elem = hkpExtendedMeshShape_expandOneShapesSubparts();
     ((MeshEntry*)elem)->CopySubpartFields(part);
     hkAabb bounds;
     LocalM128 lo = _mm_sub_ps(m_kCenterPosition, m_vHalfExtents);
@@ -2057,13 +2063,13 @@ int MeshOwner::AppendShapeAndExpandBounds(volatile int part)
     calcAabbExtents_00d558b0((ShapeHolderS*)elem, &bounds);
     LocalM128 mn = _mm_min_ps(lo, bounds.m_kMinimumCorner.m_vComponents);
     LocalM128 mx = _mm_max_ps(hi, bounds.m_kMaximumCorner.m_vComponents);
-    _mm_store_ps((float*)&m_kCenterPosition, _mm_mul_ps(_mm_add_ps(mx, mn), DAT_010c71d0));
-    m_vHalfExtents = _mm_mul_ps(_mm_sub_ps(mx, mn), DAT_010c71d0);
+    _mm_store_ps((float*)&m_kCenterPosition, _mm_mul_ps(_mm_add_ps(mx, mn), kVectorHalf));
+    m_vHalfExtents = _mm_mul_ps(_mm_sub_ps(mx, mn), kVectorHalf);
     m_children += hkpExtendedMeshShape__getNumChildShapesInShapesSubpart(part);
     return m_uiItemCount - 1;
 }
 
-namespace fnv_00d56200 {
+namespace fnv_initWeldingInfo {
 struct SubBuf
 {
     void* m_00;
@@ -2074,7 +2080,7 @@ struct SubBuf
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 void __cdecl hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeElem);
 
-struct FUN_00d56200_cls
+struct initWeldingInfo_Class
 {
     int unk00;
     int unk04;
@@ -2134,11 +2140,11 @@ struct FUN_00d56200_cls
 
 // Stores a1 in m_d8; if a1 is 6 frees and resets m_cc, else writes running totals into the 0x60-byte records of m_b4 and grows m_cc to the total.
 // @fnv 0x00d56200
-// src: HAVOK_LIB 0x00d56200
+// src: XBOX_RETAIL_PDB 0x00d56200
 // pdb: hkpExtendedMeshShape::initWeldingInfo | hkpExtendedMeshShape.obj | retail, upstream name already matches, high
 // pdb params: weldingType
 // pdb locals: assertBuf, ostr
-void FUN_00d56200_cls::hkpExtendedMeshShape_initWeldingInfo(int weldingType)
+void initWeldingInfo_Class::hkpExtendedMeshShape_initWeldingInfo(int weldingType)
 {
     m_d8 = (unsigned char)weldingType;
     if (weldingType != 6)
@@ -2189,8 +2195,8 @@ void FUN_00d56200_cls::hkpExtendedMeshShape_initWeldingInfo(int weldingType)
     return;
 }
 
-// FUN_00d56200 wrapper for the pack
-}  // namespace fnv_00d56200
+// initWeldingInfo wrapper for the pack
+}  // namespace fnv_initWeldingInfo
 
 struct ChanEntry
 {
@@ -2308,7 +2314,7 @@ struct SpawnedOwnerQ
 };
 // Splits aiIndex into a group number and offset, picks an entry from groups, negGroups (high bit set) or the inline entry, and returns its get(offset) or 0.
 // @fnv 0x00d55530
-// src: XBOX_PDB 0x00d55530
+// src: XBOX_DEBUG_PDB 0x00d55530
 // pdb: hkpExtendedMeshShape::getMeshMaterial | hkpExtendedMeshShape.obj | debug, upstream name already matches, high
 // pdb params: key
 // pdb locals: assertBuf, ostr
@@ -2340,7 +2346,7 @@ extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
 extern "C" LocalM128 _mm_min_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_max_ps(LocalM128, LocalM128);
 
-extern float DAT_01011d78;
+extern float g_fZeroE36120_01011d78;
 
 // Scales a LocalVec3 point, transforms it via a matrix, and expands the hkAabb min/max corners to include the result.
 // @fnv 0x00d55600
@@ -2355,15 +2361,15 @@ static __declspec(noinline) void __cdecl addToAabb(const LocalVec3* apPoint, con
     float y = apPoint->y * localToWorld->y;
     float z = apPoint->z * localToWorld->z;
     hkVector4 p;
-    *(LocalM128*)&p = _mm_setr_ps(x, y, z, DAT_01011d78);
+    *(LocalM128*)&p = _mm_setr_ps(x, y, z, g_fZeroE36120_01011d78);
     hkVector4 out;
-    out.setTransformedPos_00c7f640(*static_cast<const hkTransform*>(v), p);
+    out.SetTransformedPoint_00c7f640(*static_cast<const hkTransform*>(v), p);
     LocalM128 o = *(LocalM128*)&out;
     *(LocalM128*)&scaling->m_kMinimumCorner = _mm_min_ps(*(LocalM128*)&scaling->m_kMinimumCorner, o);
     *(LocalM128*)&scaling->m_kMaximumCorner = _mm_max_ps(*(LocalM128*)&scaling->m_kMaximumCorner, o);
 }
 
-void keep_alive_b11424(const LocalVec3* self, const LocalVec3* scale, const void* transform, hkAabb* aabb)
+void keep_alive(const LocalVec3* self, const LocalVec3* scale, const void* transform, hkAabb* aabb)
 {
     addToAabb(self, scale, transform, aabb);
 }
@@ -2372,7 +2378,7 @@ extern "C" LocalM128 _mm_load_ps1(const float* p);
 extern "C" LocalM128 _mm_min_ps(LocalM128, LocalM128);
 struct hkpD563Tree
 {
-    void UpdateState_00d4abf0(void* arg);
+    void AssignTrianglesSubpart(void* arg);
 };
 
 struct hkpD563Key
@@ -2417,9 +2423,9 @@ class hkpD563Shape
     float m_fScalar;
 };
 
-// Updates the shape's AABB by querying the tree, expanding by m_fScalar, and accumulating m_total from FUN_00d56160.
+// Updates the shape's AABB by querying the tree, expanding by m_fScalar, and accumulating m_total from getNumChildShapesInTrianglesSubpart.
 // @fnv 0x00d563a0
-// src: XBOX_PDB 0x00d563a0
+// src: XBOX_RETAIL_PDB 0x00d563a0
 // pdb: hkpExtendedMeshShape::addTrianglesSubpart | hkpExtendedMeshShape.obj | retail, upstream name already matches, high
 // pdb params: part
 // pdb locals: assertBuf, ostr, aabbPart, tol4
@@ -2428,7 +2434,7 @@ void hkpD563Shape::hkpExtendedMeshShape_addTrianglesSubpart(void* part)
 
     hkpD563Tree* tree = hkpExtendedMeshShape_expandOneTriangleSubparts();
 
-    tree->UpdateState_00d4abf0(part);
+    tree->AssignTrianglesSubpart(part);
 
     hkAabb existing;
 
@@ -2457,7 +2463,7 @@ void hkpD563Shape::hkpExtendedMeshShape_addTrianglesSubpart(void* part)
 
     center.setAdd4(existing.m_kMinimumCorner, existing.m_kMaximumCorner);
 
-    center.mul4(DAT_010c71d0);
+    center.mul4(kVectorHalf);
 
     m_kAabbCenter = center;
 
@@ -2465,7 +2471,7 @@ void hkpD563Shape::hkpExtendedMeshShape_addTrianglesSubpart(void* part)
 
     halfExtents.setSub4(existing.m_kMaximumCorner, existing.m_kMinimumCorner);
 
-    halfExtents.mul4(DAT_010c71d0);
+    halfExtents.mul4(kVectorHalf);
 
     m_kAabbHalfExtents = halfExtents;
 
@@ -2579,7 +2585,7 @@ ShapesSubpartT* ShapesSubpartT::hkpExtendedMeshShape_ShapesSubpart_ctor(hkConvex
 {
     initSubpart(1);
     initializeArray(m_kChildShapes);
-    m_rotation.FUN_00cb26e0(&transform.m_kColumn0);
+    m_rotation.SetFromRotation_00cb26e0(&transform.m_kColumn0);
     copyVectorLanes(&m_vTranslation, &transform.m_vTranslation);
 
     hkRefPtrS<hkConvexShapeS>* dst = m_kChildShapes.expandBy(numChildShapes);
@@ -2673,12 +2679,12 @@ struct Base2
     int unk14, unk18, unk1c;
 };
 
-struct FUN_00d21410 : public Base1, public Base2
+struct hkpShapeCollection_View : public Base1, public Base2
 {
-    FUN_00d21410(int, int) throw();
+    hkpShapeCollection_View(int, int) throw();
 };
 
-struct FUN_00d56ab0 : public FUN_00d21410
+struct hkpExtendedMeshShape : public hkpShapeCollection_View
 {
     virtual void v1();
     virtual void v2();
@@ -2696,16 +2702,17 @@ struct FUN_00d56ab0 : public FUN_00d21410
     int m_ce0;
     float m_ce4;
 
-    FUN_00d56ab0(Src& input) throw();
+    hkpExtendedMeshShape(Src& input) throw();
     void __thiscall hkpExtendedMeshShape_recalcAabbExtents();
 };
 
-// Constructs the object by copying fields from input, allocating and copying m_w, initializing m_aiIndexedValues from input.arr, and calling FUN_00d55950.
+// Constructs the object by copying fields from input, allocating and copying m_w, initializing m_aiIndexedValues from input.arr, and calling recalcAabbExtents.
 // @fnv 0x00d56ab0
+// src: GUESS 0x00d56ab0 (confidence: medium)
 // pdb: hkpExtendedMeshShape::hkpExtendedMeshShape | hkpExtendedMeshShape.obj | retail, object-file run extension, low
 // pdb params: radius, numBitsForSubpartIndex
 // pdb locals: assertBuf, ostr
-FUN_00d56ab0::FUN_00d56ab0(Src& input) throw() : FUN_00d21410(14, 1)
+hkpExtendedMeshShape::hkpExtendedMeshShape(Src& input) throw() : hkpShapeCollection_View(14, 1)
 {
     Src* s = &input;
     hkArray<WeldingElem>& arr = m_aiIndexedValues;
@@ -2771,5 +2778,5 @@ FUN_00d56ab0::FUN_00d56ab0(Src& input) throw() : FUN_00d21410(14, 1)
         arr.m_data[i].a49 = s->arr[i].f18;
     }
     hkpExtendedMeshShape_recalcAabbExtents();
-    m_ce0 = reinterpret_cast<FUN_00d554a0_class*>(static_cast<Base2*>(this))->hkpShapeContainer_getNumChildShapes();
+    m_ce0 = reinterpret_cast<getNumChildShapes_Class*>(static_cast<Base2*>(this))->hkpShapeContainer_getNumChildShapes();
 }

@@ -17,6 +17,7 @@ const NiRTTI* bhkCollisionObject::GetRTTI() const
 }
 
 // @fnv 0x0043b610
+// src: XBOX_DEBUG_PDB 0x0043b610
 // pdb: bhkCollisionObject::GetbhkCollisionObject | ModelLoader.obj | debug, call graph, medium
 // pdb params: apObject
 // pdb locals: pc
@@ -28,6 +29,7 @@ bhkCollisionObject* bhkCollisionObject::GetFromNiAVObject(NiAVObject* object)
 }
 
 // @fnv 0x004b5a20
+// src: XBOX_DEBUG_PDB 0x004b5a20
 // pdb: bhkCollisionObject::Getbhk | GlobalFunc.obj | debug, call graph, high
 // pdb params: apBody
 // pdb locals: pc
@@ -38,8 +40,8 @@ bhkCollisionObject* bhkCollisionObject::GetFromRigidBody(const hkpRigidBody* apB
         DynamicCastByRTTI(const_cast<NiRTTI*>(&ms_kRTTI), reinterpret_cast<NiNode*>(collision)));
 }
 
-void* __fastcall NiRTTI_UpdateState_00c6b910(void*);
-extern int DAT_0103046c;
+void* __fastcall bhkNiCollisionObject_Construct(void*);
+extern int bhkCollisionObject_vtable;
 struct MyType
 {
     // This collision object shares the allocator, not the BSFadeNode layout.
@@ -50,12 +52,12 @@ struct MyType
     char d[0x14];
     MyType()
     {
-        NiRTTI_UpdateState_00c6b910(this);
-        *(void**)this = (void*)&DAT_0103046c;
+        bhkNiCollisionObject_Construct(this);
+        *(void**)this = (void*)&bhkCollisionObject_vtable;
     }
 };
 // @fnv 0x00c65830
-// src: EXE 0x00c65830
+// src: XBOX_RETAIL_PDB 0x00c65830
 // pdb: bhkCollisionObject::CreateObject | bhkCollisionObject.obj | retail, upstream name already matches, high
 void* bhkCollisionObject_CreateObject()
 {
@@ -64,10 +66,11 @@ void* bhkCollisionObject_CreateObject()
 
 void __cdecl SetNiPoint3FromHkVector4(void*, hkVector4 const&);
 extern int _NiPoint3_ZERO;
-extern int DAT_011f4270;
-extern int DAT_011f4274;
-extern float DAT_01267e30;
+extern int g_fZeroVectorY;
+extern int g_fZeroVectorZ;
+extern float g_vZero_01267e30;
 // @fnv 0x00c65ef0
+// src: XBOX_RETAIL_PDB 0x00c65ef0
 // pdb: bhkCollisionObject::GetVelocity | bhkCollisionObject.obj | retail, object-file run extension, high
 // pdb locals: vel, prb
 void* WeaponObject::GetTranslation(void* a1)
@@ -80,13 +83,13 @@ void* WeaponObject::GetTranslation(void* a1)
         if (q)
             r = (const hkVector4*)((char*)q + 0x1B0);
         else
-            r = (const hkVector4*)&DAT_01267e30;
+            r = (const hkVector4*)&g_vZero_01267e30;
         SetNiPoint3FromHkVector4(a1, *r);
         return a1;
     }
     ((int*)a1)[0] = _NiPoint3_ZERO;
-    ((int*)a1)[1] = DAT_011f4270;
-    ((int*)a1)[2] = DAT_011f4274;
+    ((int*)a1)[1] = g_fZeroVectorY;
+    ((int*)a1)[2] = g_fZeroVectorZ;
     return a1;
 }
 
@@ -112,18 +115,18 @@ struct ScopedMemoryContext
     }
 };
 
-struct FUN_00c659d0_shell : bhkCollisionObject
+struct CreateClone_Class : bhkCollisionObject
 {
     void bhkNiCollisionObject_CopyMembers(MyType*, void*);
     MyType* bhkCollisionObject_CreateClone(void* arCloneData);
 };
 
 // @fnv 0x00c659d0
-// src: XBOX_PDB 0x00c659d0
+// src: XBOX_RETAIL_PDB 0x00c659d0
 // pdb: bhkCollisionObject::CreateClone | bhkCollisionObject.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-MyType* FUN_00c659d0_shell::bhkCollisionObject_CreateClone(void* arCloneData)
+MyType* CreateClone_Class::bhkCollisionObject_CreateClone(void* arCloneData)
 {
     ScopedMemoryContext scope(0x10);
     MyType* obj = new MyType;
@@ -131,7 +134,7 @@ MyType* FUN_00c659d0_shell::bhkCollisionObject_CreateClone(void* arCloneData)
     return obj;
 }
 
-struct FUN_00c65890_Tgt
+struct bhkCollisionObject_Tgt
 {
     int unk00;
     int unk04;
@@ -140,37 +143,37 @@ struct FUN_00c65890_Tgt
     unsigned int m_flags;
 };
 
-struct FUN_00c65890_Callee
+struct NiAVObject_Callee
 {
     void Tail();
 };
 
-struct FUN_00c65890_cls
+struct bhkNiCollisionObject_View
 {
     int unk00;
     int unk04;
-    FUN_00c65890_Callee* m_08;
+    NiAVObject_Callee* m_08;
     int unk0c;
-    FUN_00c65890_Tgt* m_10;
+    bhkCollisionObject_Tgt* m_10;
     void bhkCollisionObject_UpdateWorldData(int UpdateData);
     void UpdateState(int param);
 };
 
 // @fnv 0x00c65890
-// src: XBOX_PDB 0x00c65890
+// src: XBOX_DEBUG_PDB 0x00c65890
 // pdb: bhkCollisionObject::UpdateWorldData | bhkCollisionObject.obj | debug, upstream name already matches, high
 // pdb params: UpdateData
 // pdb locals: prb
-void FUN_00c65890_cls::bhkCollisionObject_UpdateWorldData(int UpdateData)
+void bhkNiCollisionObject_View::bhkCollisionObject_UpdateWorldData(int UpdateData)
 {
-    FUN_00c65890_Tgt* tgt = m_10;
+    bhkCollisionObject_Tgt* tgt = m_10;
     if (tgt != 0)
     {
         unsigned int flags = tgt->m_flags;
         flags >>= 6;
         if (((unsigned char)flags & 1) != 0)
         {
-            FUN_00c65890_Callee* p = m_08;
+            NiAVObject_Callee* p = m_08;
             if (p != 0)
             {
                 p->Tail();
@@ -197,7 +200,7 @@ struct CollisionState
     bool bhkCollisionObject_QKeyframe();
 };
 // @fnv 0x00c659a0
-// src: XBOX_PDB 0x00c659a0
+// src: XBOX_DEBUG_PDB 0x00c659a0
 // pdb: bhkCollisionObject::QKeyframe | bhkCollisionObject.obj | debug, upstream name already matches, high
 // pdb locals: prb, et
 bool CollisionState::bhkCollisionObject_QKeyframe()
@@ -211,7 +214,7 @@ bool CollisionState::bhkCollisionObject_QKeyframe()
     return false;
 }
 
-struct SpinLock_c65f40
+struct BSSpinLock_SpinLock
 {
     int owner;
     int count;
@@ -222,7 +225,7 @@ struct SpinLock_c65f40
             owner = 0;
     }
 };
-extern SpinLock_c65f40 g_lock_c65f40;
+extern BSSpinLock_SpinLock SetMotionType_00c65f40;
 
 char __cdecl bhkRigidBody_IsMotionTypeDynamic(int* areMotion);
 
@@ -231,12 +234,12 @@ inline bool Check(int t)
     return bhkRigidBody_IsMotionTypeDynamic(&t) != 0;
 }
 
-struct WorldObj_c65f40
+struct bhkCollisionObject_WorldObj
 {
     void Update();
 };
 
-struct HkObj_c65f40
+struct bhkCollisionObject_HkObj
 {
     int unk00;
     int unk04;
@@ -299,10 +302,10 @@ struct HkObj_c65f40
     unsigned char motionType;
 };
 
-struct RTTI_c65f40;
-extern RTTI_c65f40 rtti_c65f40;
+struct bhkCollisionObject_RTTI;
+extern bhkCollisionObject_RTTI SetMotionType;
 
-struct RigidBody_c65f40
+struct bhkRigidBody_RigidBody
 {
     virtual void v00();
     virtual void v04();
@@ -362,38 +365,38 @@ struct RigidBody_c65f40
     virtual void vDC();
     virtual void vE0();
     int unk04;
-    HkObj_c65f40* hkObj;
+    bhkCollisionObject_HkObj* hkObj;
     int GetType();
     void Refresh();
     virtual bool SetMotion(int type);
 };
 
-struct NiObj_c65f40
+struct bhkBlendCollisionObject_NiObj
 {
-    RigidBody_c65f40* Cast(const RTTI_c65f40* rtti);
+    bhkRigidBody_RigidBody* Cast(const bhkCollisionObject_RTTI* rtti);
 };
 
-struct ColObj_c65f40
+struct bhkCollisionObject_ColObj
 {
     void* vtbl;
     int unk04;
     int unk08;
     unsigned short flags;
     short unk0E;
-    RigidBody_c65f40* body;
-    void bhkCollisionObject_SetMotionType(int aeType, NiObj_c65f40* apObject, bool abAllowActivate);
+    bhkRigidBody_RigidBody* body;
+    void bhkCollisionObject_SetMotionType(int aeType, bhkBlendCollisionObject_NiObj* apObject, bool abAllowActivate);
 };
 
 // @fnv 0x00c65f40
-// src: XBOX_PDB 0x00c65f40
+// src: XBOX_RETAIL_PDB 0x00c65f40
 // pdb: bhkCollisionObject::SetMotionType | bhkCollisionObject.obj | retail, upstream name already matches, high
 // pdb params: aeType, apObject, abAllowActivate
 // pdb locals: prb, bdone, eprevType
-void ColObj_c65f40::bhkCollisionObject_SetMotionType(int aeType, NiObj_c65f40* apObject, bool abAllowActivate)
+void bhkCollisionObject_ColObj::bhkCollisionObject_SetMotionType(int aeType, bhkBlendCollisionObject_NiObj* apObject, bool abAllowActivate)
 {
-    RigidBody_c65f40* rb;
+    bhkRigidBody_RigidBody* rb;
     int t;
-    if (!apObject || (rb = apObject->Cast(&rtti_c65f40)) == 0)
+    if (!apObject || (rb = apObject->Cast(&SetMotionType)) == 0)
     {
         rb = body;
         if (!rb)
@@ -404,9 +407,9 @@ void ColObj_c65f40::bhkCollisionObject_SetMotionType(int aeType, NiObj_c65f40* a
         return;
     if (aeType == 1 && bhkRigidBody_IsMotionTypeDynamic(&cur))
         return;
-    g_lock_c65f40.Lock(0);
+    SetMotionType_00c65f40.Lock(0);
     bool ok = rb->SetMotion(aeType);
-    g_lock_c65f40.Unlock();
+    SetMotionType_00c65f40.Unlock();
     if (!ok)
         return;
     if (Check(rb->hkObj ? rb->hkObj->motionType : 5))
@@ -418,7 +421,7 @@ void ColObj_c65f40::bhkCollisionObject_SetMotionType(int aeType, NiObj_c65f40* a
         t = rb->GetType();
         if (bhkRigidBody_IsMotionTypeDynamic(&t))
         {
-            WorldObj_c65f40* w = (WorldObj_c65f40*)rb->hkObj;
+            bhkCollisionObject_WorldObj* w = (bhkCollisionObject_WorldObj*)rb->hkObj;
             if (w)
             {
                 rb->Refresh();
@@ -666,7 +669,7 @@ class CollisionObj : public CollisionParent
 };
 
 // @fnv 0x00c66060
-// src: XBOX_PDB 0x00c66060
+// src: XBOX_RETAIL_PDB 0x00c66060
 // pdb: bhkCollisionObject::AddViewerStrings | bhkCollisionObject.obj | retail, string-set bridge, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
@@ -754,7 +757,7 @@ struct HkEntity
 
 struct SceneObj
 {
-    void FUN_00a68bf0();
+    void NiAVObject_UpdateWorldLoc();
 };
 
 struct BhkBody
@@ -823,7 +826,7 @@ struct CollObj
 };
 
 // @fnv 0x00c65a80
-// src: XBOX_PDB 0x00c65a80
+// src: XBOX_RETAIL_PDB 0x00c65a80
 // pdb: bhkCollisionObject::hktoNiTransform | bhkCollisionObject.obj | retail, upstream name already matches, high
 // pdb locals: prb, niq, nit
 void CollObj::bhkCollisionObject_hktoNiTransform()
@@ -837,7 +840,7 @@ void CollObj::bhkCollisionObject_hktoNiTransform()
     if (pNode->unkE8 == 5 && pNode->unk08 != 0)
     {
         if (pObj08 != 0)
-            pObj08->FUN_00a68bf0();
+            pObj08->NiAVObject_UpdateWorldLoc();
         return;
     }
     Quat q;

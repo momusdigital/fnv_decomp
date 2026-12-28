@@ -59,6 +59,7 @@ struct ImageSpaceEffect
 
 // Stores the effect, its parameter and output index into the three arrays at the given effect index.
 // @fnv 0x00ba3c70
+// src: XBOX_RETAIL_PDB 0x00ba3c70
 // pdb: ImageSpaceEffect::SetEffect | ImageSpaceEffect.obj | retail, call graph (shared callers), high
 // pdb params: aiEffectIndex, apEffect, apParam, aiOutput
 void ImageSpaceEffect::SetEffectAt(int aiEffectIndex, ImageSpaceEffect* apEffect, ImageSpaceEffectParam* apParam,
@@ -89,6 +90,7 @@ void ImageSpaceEffect::SetArrayEntry(int uiIndex, int a2, int a3, int a4, int a5
 
 // Sets the child-effect, parameter, input and output array capacities to count.
 // @fnv 0x00ba3f90
+// src: XBOX_RETAIL_PDB 0x00ba3f90
 // pdb: ImageSpaceEffect::SetEffectCount | ImageSpaceEffect.obj | retail, call graph, high
 // pdb params: aiCount
 void ImageSpaceEffect::SetTextureArraySize(int aiCount)

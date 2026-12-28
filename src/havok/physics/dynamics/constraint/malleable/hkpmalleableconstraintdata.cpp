@@ -49,7 +49,7 @@ struct MalleableConstraintDataStandIn
     int hkpMalleableConstraintData_isValid(int a);
 };
 // @fnv 0x00cdf690
-// src: HAVOK_LIB 0x00cdf690
+// src: XBOX_RETAIL_PDB 0x00cdf690
 // pdb: hkpMalleableConstraintData::isValid | hkpMalleableConstraintData.obj | retail, upstream name already matches, high
 int MalleableConstraintDataStandIn::hkpMalleableConstraintData_isValid(int aiValue)
 {
@@ -64,7 +64,7 @@ int hkpMalleableConstraintData_getType()
     return 13;
 }
 
-struct FUN_00cdf620_Arg
+struct hkpMalleableConstraintData_Arg
 {
     int m_00;
     int m_04;
@@ -74,7 +74,7 @@ struct FUN_00cdf620_Arg
     int m_iElementCount;
 };
 
-class FUN_00cdf620_Target
+class hkpMalleableConstraintData_Target
 {
   public:
     virtual void V0();
@@ -92,24 +92,25 @@ class FUN_00cdf620_Target
     virtual void V12();
     virtual void V13();
     virtual void V14();
-    virtual void V15(FUN_00cdf620_Arg* pkArg);
+    virtual void V15(hkpMalleableConstraintData_Arg* pkArg);
 };
 
-struct FUN_00cdf620_cls
+struct hkpMalleableConstraintData_View
 {
     int m_00;
     int m_04;
     int m_08;
-    FUN_00cdf620_Target* m_target;
+    hkpMalleableConstraintData_Target* m_target;
     char m_10;
 
-    void DispatchArg(FUN_00cdf620_Arg* info);
+    void DispatchArg(hkpMalleableConstraintData_Arg* info);
 };
 
 // @fnv 0x00cdf620
+// src: XBOX_RETAIL_PDB 0x00cdf620
 // pdb: hkpMalleableConstraintData::getConstraintInfo | hkpMalleableConstraintData.obj | retail, vtable slot, high
 // pdb params: info
-void FUN_00cdf620_cls::DispatchArg(FUN_00cdf620_Arg* info)
+void hkpMalleableConstraintData_View::DispatchArg(hkpMalleableConstraintData_Arg* info)
 {
     m_target->V15(info);
     info->m_data = &m_10;
@@ -168,7 +169,7 @@ hkpConstraintData* MalleableGetterStandIn::hkpMalleableConstraintData_getWrapped
     return m_constraintData;
 }
 
-struct FUN_00cdf6d0_t
+struct GetFieldC_Class
 {
     int m_auiShapeKeys[3];
     int m_field_c;
@@ -177,7 +178,7 @@ struct FUN_00cdf6d0_t
 
 // @fnv 0x00cdf6d0
 // src: GUESS 0x00cdf6d0 (confidence: low)
-int FUN_00cdf6d0_t::GetFieldC()
+int GetFieldC_Class::GetFieldC()
 {
     return m_field_c;
 }
@@ -269,9 +270,9 @@ struct Cdf7c0Self
     void hkpMalleableConstraintData_buildJacobian(const Cdf7c0Buf& in, int out);
 };
 
-// Copies src, scales the copy's unk24 by m_fSpringStrength, then calls FUN_00d72190 for a contact atom or FUN_00d6f460 otherwise.
+// Copies src, scales the copy's unk24 by m_fSpringStrength, then calls hkSimpleContactConstraintDataBuildJacobian for a contact atom or hkSolverBuildJacobianFromAtomsNotContact otherwise.
 // @fnv 0x00cdf7c0
-// src: XBOX_PDB 0x00cdf7c0
+// src: XBOX_RETAIL_PDB 0x00cdf7c0
 // pdb: hkpMalleableConstraintData::buildJacobian | hkpMalleableConstraintData.obj | retail, upstream name already matches, high
 // pdb params: in, out
 // pdb locals: info, min

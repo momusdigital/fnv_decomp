@@ -51,7 +51,7 @@ struct TargetBlockCDF
 {
     void hkMatrix3_setMul(SourceBlockCDF* aTb, int bTc);
 };
-struct FUN_00cdf230_cls
+struct hkpRagdollConstraintData_setTarget_Class
 {
     int unk00;
     int unk04;
@@ -91,7 +91,7 @@ struct Row
     }
 };
 // src: GUESS 0x00de88a0 (confidence: low)
-__declspec(noinline) void hkMatrix4::ProcessAndReturnValue_00de88a0(const hkSimdReal& s, const hkMatrix4& m)
+__declspec(noinline) void hkMatrix4::SetScaledMatrix(const hkSimdReal& s, const hkMatrix4& m)
 {
     m_col0.setMul4(s, m.m_col0);
     m_col1.setMul4(s, m.m_col1);
@@ -108,15 +108,15 @@ static __forceinline float scalarIdentity(float x)
     return x;
 }
 extern "C" double __cdecl fabs(double);
-struct S00de8910_Work_b10903
+struct InvertMatrix4_Work_b10903
 {
     hkVector4 invDetVec;
     hkMatrix4 adj;
 };
 
 // @fnv 0x00de8910
-// src: GUESS 0x00de8910 (confidence: low)
-int hkMatrix4::UpdateState_00de8910(float epsilon)
+// src: GUESS 0x00de8910 (confidence: high)
+int hkMatrix4::InvertMatrix4(float epsilon)
 {
     const hkVector4& column2 = m_col2;
     const float& val2x = column2.m_vComponents.m128_f32[0];
@@ -150,7 +150,7 @@ int hkMatrix4::UpdateState_00de8910(float epsilon)
     float c5 = -(m_col3.m_vComponents.m128_f32[2] * (*(const volatile float*)&val2w)) +
                (*(const volatile float*)&m_col3.m_vComponents.m128_f32[3]) * (float)(double)val2z;
 
-    S00de8910_Work_b10903 w;
+    InvertMatrix4_Work_b10903 w;
     float det = (float)(s0)*c5 - s1 * c4 + s2 * c3 + s3 * c2 - s4 * c1 + s5 * c0;
     float invDet = 1.0f / det;
 
@@ -197,6 +197,6 @@ int hkMatrix4::UpdateState_00de8910(float epsilon)
     w.adj.m_col3.w =
         m_col0.m_vComponents.m128_f32[2] * s3 - m_col1.m_vComponents.m128_f32[2] * s1 + (float)(+val2z) * s0;
 
-    ProcessAndReturnValue_00de88a0(*(const hkSimdReal*)&w.invDetVec, w.adj);
+    SetScaledMatrix(*(const hkSimdReal*)&w.invDetVec, w.adj);
     return 0;
 }

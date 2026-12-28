@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #pragma optimize("gty", on)
 // @fnv 0x00cfcc20
+// src: EXE 0x00cfcc20
 void NiRefObject::DeleteThis()
 {
     delete this;
@@ -11,6 +12,7 @@ void NiRefObject::DeleteThis()
 #include "nirefobject_queue.h"
 // Acquires the lock, enqueues command, releases the lock, and returns the enqueue result.
 // @fnv 0x009054a0
+// src: XBOX_RETAIL_PDB 0x009054a0
 // pdb: BSTCommonMessageQueue<ActorPathingMessage>::Push | HighProcess.obj | retail, vtable slot, high
 // pdb params: aMessage
 // pdb locals: bResult

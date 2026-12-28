@@ -19,8 +19,8 @@ struct Member
 struct TypeNode
 {
     TypeNode* hkClass_getParent();
-    int FUN_00d46f70();
-    Member* FUN_00d46f80(int);
+    int GetNumDeclaredMembers_00d46f70();
+    Member* GetDeclaredMember_00d46f80(int);
 };
 // Walks a type node and its members, skipping nodes whose visited flags intersect mask, marking them visited, and invoking callback on each member.
 // @fnv 0x00e04af0
@@ -35,9 +35,9 @@ void __cdecl VisitTypeMembers(TypeNode* node, VisitMap* visited, unsigned int ma
             return;
         BSAudio* audio = hkMemoryRouter_getInstance();
         visited->hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(reinterpret_cast<Allocator*>(audio->pListener), node, flags | mask);
-        for (int i = 0; i < node->FUN_00d46f70(); ++i)
+        for (int i = 0; i < node->GetNumDeclaredMembers_00d46f70(); ++i)
         {
-            Member* member = node->FUN_00d46f80(i);
+            Member* member = node->GetDeclaredMember_00d46f80(i);
             TypeNode* child = member->getClass();
             if (child)
                 VisitTypeMembers(child, visited, mask, callback);
@@ -49,7 +49,7 @@ void __cdecl VisitTypeMembers(TypeNode* node, VisitMap* visited, unsigned int ma
     }
 }
 
-namespace fnv_00e04bb0 {
+namespace fnv_UpdateClassVersion1Inplace {
 struct Allocator;
 BSAudio* hkMemoryRouter_getInstance();
 struct TypeNode;
@@ -62,13 +62,13 @@ struct Member
 {
     int unk00;
     void* type;
-    TypeNode* FUN_00d86910();
+    TypeNode* GetClass();
 };
 struct TypeNode
 {
     TypeNode* hkClass_getParent();
-    int FUN_00d46f70();
-    Member* FUN_00d46f80(int);
+    int GetNumDeclaredMembers_00d46f70();
+    Member* GetDeclaredMember_00d46f80(int);
 };
 struct Property
 {
@@ -80,11 +80,11 @@ struct Registry
 {
     Property* hkClass_getMemberByName(const char*);
 };
-extern Registry DAT_0126ed90;
-extern char DAT_010ea4cc[], DAT_010e5210[];
+extern Registry g_kClassTypeDescriptor;
+extern char str_HasVtable[], str_NumImplementedInterfaces[];
 // Marks a type node as visited, resets an offset field up the ancestor chain, bumps a count, then recurses into member types and the parent node.
 // @fnv 0x00e04bb0
-// src: XBOX_RETAIL_PDB 0x00e04bb0
+// src: GUESS 0x00e04bb0 (confidence: high)
 // pdb: `anonymous namespace'::updateClassVersion1Inplace | hkClassUpdate.obj | retail, unique string literal, high
 // pdb params: classInOut, updateFlagFromClass
 void anonymous_namespace_updateClassVersion1Inplace(TypeNode* classInOut, VisitMap* updateFlagFromClass)
@@ -94,7 +94,7 @@ void anonymous_namespace_updateClassVersion1Inplace(TypeNode* classInOut, VisitM
     {
         BSAudio* audio = hkMemoryRouter_getInstance();
         updateFlagFromClass->hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(reinterpret_cast<Allocator*>(audio->pListener), classInOut, flags | 1);
-        unsigned int offset = DAT_0126ed90.hkClass_getMemberByName(DAT_010ea4cc)->offset;
+        unsigned int offset = g_kClassTypeDescriptor.hkClass_getMemberByName(str_HasVtable)->offset;
         TypeNode* ancestor = classInOut;
         while (ancestor->hkClass_getParent())
         {
@@ -103,30 +103,30 @@ void anonymous_namespace_updateClassVersion1Inplace(TypeNode* classInOut, VisitM
         }
         if (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(ancestor) + offset))
         {
-            unsigned int countOffset = DAT_0126ed90.hkClass_getMemberByName(DAT_010e5210)->offset;
+            unsigned int countOffset = g_kClassTypeDescriptor.hkClass_getMemberByName(str_NumImplementedInterfaces)->offset;
             ++*reinterpret_cast<int*>(reinterpret_cast<char*>(ancestor) + countOffset);
         }
         *reinterpret_cast<int*>(reinterpret_cast<char*>(ancestor) + offset) = 0;
-        for (int i = 0; i < classInOut->FUN_00d46f70(); ++i)
+        for (int i = 0; i < classInOut->GetNumDeclaredMembers_00d46f70(); ++i)
         {
-            Member* member = classInOut->FUN_00d46f80(i);
+            Member* member = classInOut->GetDeclaredMember_00d46f80(i);
             if (member->type)
-                anonymous_namespace_updateClassVersion1Inplace(member->FUN_00d86910(), updateFlagFromClass);
+                anonymous_namespace_updateClassVersion1Inplace(member->GetClass(), updateFlagFromClass);
         }
         if (classInOut->hkClass_getParent())
             anonymous_namespace_updateClassVersion1Inplace(classInOut->hkClass_getParent(), updateFlagFromClass);
     }
 }
-}  // namespace fnv_00e04bb0
+}  // namespace fnv_UpdateClassVersion1Inplace
 
 void __cdecl anonymous_namespace_updateClassVersion1Inplace(void* classInOut, void* updateFlagFromClass);
 void __cdecl VisitTypeMembers(void* registry, void* context, int size, void(__cdecl* func)(void*));
-void __cdecl Object_UpdateFields_00e04a60(void* data);
+void __cdecl UpgradeTypeTagBytes(void* data);
 void __cdecl UpdateStateFlags(void* data);
 
 extern void* g_E04D30Last;
 
-// Stand-in for the file-static FUN_00e04cc0: its body here is a placeholder; only its
+// Stand-in for the file-static E04D30Finish: its body here is a placeholder; only its
 // existence as a static function (which MSVC calls with the argument in eax) matters.
 static __declspec(noinline) void E04D30Finish(void* registry)
 {
@@ -145,15 +145,15 @@ void __cdecl RegisterContextHandlers(void* registry, void* context, int level)
         E04D30Finish(registry);
     }
     if (level < 4)
-        VisitTypeMembers(registry, context, 2, Object_UpdateFields_00e04a60);
+        VisitTypeMembers(registry, context, 2, UpgradeTypeTagBytes);
     if (level < 5)
         VisitTypeMembers(registry, context, 8, UpdateStateFlags);
 }
 
 struct TraverseNode
 {
-    const char* FUN_00d46d40();
-    char* FUN_00d46f80(int index) const;
+    const char* getName_00d46d40();
+    char* GetDeclaredMember_00d46f80(int index) const;
 };
 struct TypeDefinition
 {
@@ -168,26 +168,26 @@ struct TypeRegistry
 {
     TypeDefinition* getMember(int memberIndex);
 };
-extern TypeRegistry DAT_0126ca58;
-extern const char DAT_010d27bc[];
+extern TypeRegistry hkClassMemberClass;
+extern const char str_hkpConstraintInstance[];
 int __cdecl hkString_strCmp(const char*, const char*);
 
-// Marks the node visited and, when its name matches DAT_010d27bc, writes 0x19 at the selected member offset.
+// Marks the node visited and, when its name matches str_hkpConstraintInstance, writes 0x19 at the selected member offset.
 // @fnv 0x00e04cc0
 // src: GUESS 0x00e04cc0 (confidence: low)
 // pdb: `anonymous namespace'::updateConstraintInstance300 | hkClassUpdate.obj | retail, object-file run extension, low
 // pdb params: classInOut, updateFlagFromClass
-static __declspec(noinline) void __cdecl Object_UpdateFields_00e04cc0(TraverseNode* node, VisitMap* visited)
+static __declspec(noinline) void __cdecl E04D30Finish_00e04cc0(TraverseNode* node, VisitMap* visited)
 {
     unsigned int flags = visited->LookupHashEntry(reinterpret_cast<TypeNode*>(node), 0);
     if ((flags & 4) == 0)
     {
         BSAudio* audio = hkMemoryRouter_getInstance();
         visited->hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(reinterpret_cast<Allocator*>(audio->pListener), reinterpret_cast<TypeNode*>(node), flags | 4);
-        if (hkString_strCmp(node->FUN_00d46d40(), DAT_010d27bc) == 0)
+        if (hkString_strCmp(node->getName_00d46d40(), str_hkpConstraintInstance) == 0)
         {
-            char* member = node->FUN_00d46f80(2);
-            TypeDefinition* type = DAT_0126ca58.getMember(4);
+            char* member = node->GetDeclaredMember_00d46f80(2);
+            TypeDefinition* type = hkClassMemberClass.getMember(4);
             member[type->fieldOffset] = 0x19;
         }
     }
@@ -195,7 +195,7 @@ static __declspec(noinline) void __cdecl Object_UpdateFields_00e04cc0(TraverseNo
 
 void CallTraversal(TraverseNode* node, VisitMap* visited)
 {
-    Object_UpdateFields_00e04cc0(node, visited);
+    E04D30Finish_00e04cc0(node, visited);
 }
 
 struct ParentNodeView : TypeNode

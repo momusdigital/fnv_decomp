@@ -30,7 +30,7 @@ class hkpSimpleConstraintContactMgr : public hkpDynamicsContactMgr
 public:
     virtual void vf00();
     virtual void vf04();
-    virtual void calcContentStatistics_00cfd5e0(hkStatisticsCollector* collector, const hkClass* cls) const throw();
+    virtual void hkpSimpleConstraintContactMgr_calcContentStatistics(hkStatisticsCollector* collector, const hkClass* cls) const throw();
     virtual hkUint16 addContactPointImpl(const hkCdBodyStub& a, const hkCdBodyStub& b,
                                const hkProcessCollisionInputStub& input,
                                hkProcessCollisionOutputStub& output,
@@ -65,7 +65,7 @@ public:
                                     const ConvexFeaturePairCache* contactCache, hkContactPoint& pcp);
     hkRigidBodyStub* setContactPointProperties(const hkCdBodyStub& a, const hkCdBodyStub& b,
                                 int maxNumExtraDataInEvent, hkCPProperties* cpi);
-    void removeContactPointImpl_00cfd320(hkUint16 cpId, hkpConstraintOwner& constraintOwner) throw();
+    void hkpSimpleConstraintContactMgr_removeContactPointImpl(hkUint16 cpId, hkpConstraintOwner& constraintOwner) throw();
 
     int unk04;
     union

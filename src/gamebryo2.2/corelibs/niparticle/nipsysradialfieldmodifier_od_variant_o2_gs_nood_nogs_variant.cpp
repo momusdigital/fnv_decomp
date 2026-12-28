@@ -10,7 +10,7 @@
 #include "../../../../include/NiTransform.h"
 #include <string.h>
 
-extern "C" void* g_012026b0;
+extern "C" void* g_kNiPSysRadialFieldModifierRTTI;
 void* __cdecl NiPSysRadialFieldModifier_GetRTTI();
 
 inline NiPoint3::NiPoint3(float fX, float fY, float fZ)
@@ -83,7 +83,7 @@ struct ParticleSystem
     Particle* particles;
 };
 
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl PrjMax_00404010(float, float);
 extern "C" double __cdecl pow(double, double);
 inline float NiPow(float fBase, float fExponent)
 {
@@ -129,7 +129,7 @@ void RadialField::NiPSysRadialFieldModifier_Update(float time, ParticleSystem* s
         float targetTransformStorage[sizeof(NiTransform) / sizeof(float)];
         NiTransform& targetTransform = *reinterpret_cast<NiTransform*>(targetTransformStorage);
         memcpy(&targetTransform, &target->world, sizeof(targetTransform));
-        targetTransform.FUN_004b4880(inverse);
+        targetTransform.Invert_004b4880(inverse);
     }
     {
         NiTransform fieldToSystem = inverse * sourceTransform;
@@ -149,7 +149,7 @@ void RadialField::NiPSysRadialFieldModifier_Update(float time, ParticleSystem* s
             if (exponent != 0.0f && distanceSquared != 0.0f)
             {
                 change = ScalePoint((deltaTime * strength) /
-                                        BSMAX_00404010(1.0f, NiPow(distanceSquared, halfExponent) * attenuation),
+                                        PrjMax_00404010(1.0f, NiPow(distanceSquared, halfExponent) * attenuation),
                                     difference.x, difference);
             }
             else

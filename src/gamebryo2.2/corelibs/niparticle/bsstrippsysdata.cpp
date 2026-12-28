@@ -5,35 +5,35 @@
 #include "../../../../include/NiPSysData.h"
 #include "../../../../include/NiStream.h"
 
-struct FUN_00c25dd0_shell
+struct BSStripPSysData_GetMaxPointCount_Class
 {
     short __thiscall BSStripPSysData_GetMaxPointCount();
 };
 
 // @fnv 0x00c25dd0
 // src: COMMUNITY 0x00c25dd0
-short __thiscall FUN_00c25dd0_shell::BSStripPSysData_GetMaxPointCount()
+short __thiscall BSStripPSysData_GetMaxPointCount_Class::BSStripPSysData_GetMaxPointCount()
 {
     return *reinterpret_cast<short*>(this + 0x80);
 }
 
-extern "C" void* g_01202680;
+extern "C" void* g_kBSStripPSysDataRTTI;
 
 // @fnv 0x00c25ee0
 // src: COMMUNITY 0x00c25ee0
 void* __cdecl BSStripPSysData_GetRTTI()
 {
-    return &g_01202680;
+    return &g_kBSStripPSysDataRTTI;
 }
 
-struct FUN_00c25e70_shell
+struct GetElementField_Class
 {
     void* __thiscall GetElementField(unsigned short a, unsigned short b);
 };
 
 // Indexes the pointer at this+0x7c by a*32, then returns that element plus b*0x84+0xc.
 // @fnv 0x00c25e70
-void* FUN_00c25e70_shell::GetElementField(unsigned short ausIndex, unsigned short ausSubIndex)
+void* GetElementField_Class::GetElementField(unsigned short ausIndex, unsigned short ausSubIndex)
 {
     void* base = *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(this) + 0x7c);
     void* pElement = *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(base) + ausIndex * 32);
@@ -41,47 +41,48 @@ void* FUN_00c25e70_shell::GetElementField(unsigned short ausIndex, unsigned shor
 }
 
 extern "C" void __cdecl _delete(void* ptr, unsigned int size);
-void* __cdecl FUN_00c25ef0();
+void* __cdecl DestroyBSStripPSysData_Class();
 
-struct FUN_00c26380_shell
+struct DestroyIfFlagged_Class
 {
     void* __thiscall DestroyIfFlagged(unsigned int flags);
 };
 
 // @fnv 0x00c26380
-void* __thiscall FUN_00c26380_shell::DestroyIfFlagged(unsigned int flags)
+void* __thiscall DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    void* p = FUN_00c25ef0();
+    void* p = DestroyBSStripPSysData_Class();
     if (flags & 1)
         _delete(this, 0x90);
     return this;
 }
 
-struct FUN_00c25db0_shell
+struct BSStripPSysData_GetPointCount_Class
 {
     unsigned short __thiscall BSStripPSysData_GetPointCount(unsigned short index);
 };
 // @fnv 0x00c25db0
 // src: COMMUNITY 0x00c25db0
-unsigned short __thiscall FUN_00c25db0_shell::BSStripPSysData_GetPointCount(unsigned short index)
+unsigned short __thiscall BSStripPSysData_GetPointCount_Class::BSStripPSysData_GetPointCount(unsigned short index)
 {
     return *reinterpret_cast<unsigned short*>(reinterpret_cast<unsigned char*>(*reinterpret_cast<unsigned int**>(
                                                   reinterpret_cast<unsigned char*>(this) + 0x7c)) +
                                               4 + index * 32);
 }
 
-struct FUN_00c25de0_shell
+struct GetEntryFloat_Class
 {
     float __thiscall GetEntryFloat(unsigned short idx);
 };
 
 // @fnv 0x00c25de0
-float __thiscall FUN_00c25de0_shell::GetEntryFloat(unsigned short usIndex)
+float __thiscall GetEntryFloat_Class::GetEntryFloat(unsigned short usIndex)
 {
     return *(float*)((char*)*(int**)((char*)this + 0x7c) + 0x1c + (int)usIndex * 32);
 }
 
 // @fnv 0x00c24c90
+// src: XBOX_RETAIL_PDB 0x00c24c90
 // pdb: NiPSysData::NiPSysData | NiPSysData.obj | retail, upstream name already matches, medium
 // pdb note: debug build links it to BSStripPSysData::BSStripPSysData
 // pdb params: usMaxNumParticles, bHasColors, bHasRotations
@@ -99,17 +100,17 @@ struct ParticleStripData : NiPSysData
     float fEndCapSize;
     bool bDoZPrePass;
 };
-struct FUN_00c25cd0_shell : ParticleStripData
+struct IsEqual_Class : ParticleStripData
 {
     bool __thiscall BSStripPSysData_IsEqual(NiObject* pkObject);
 };
 // Compares the base fields and then usMaxPointCount, fStartCapSize, fEndCapSize and bDoZPrePass against another ParticleStripData, returning true if all match.
 // @fnv 0x00c25cd0
-// src: XBOX_PDB 0x00c25cd0
+// src: XBOX_RETAIL_PDB 0x00c25cd0
 // pdb: BSStripPSysData::IsEqual | BSStripPSysData.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool __thiscall FUN_00c25cd0_shell::BSStripPSysData_IsEqual(NiObject* pkObject)
+bool __thiscall IsEqual_Class::BSStripPSysData_IsEqual(NiObject* pkObject)
 {
     ParticleStripData* pkDest = (ParticleStripData*)pkObject;
     if (NiPSysData::IsEqual(pkObject) && pkDest->usMaxPointCount == usMaxPointCount && pkDest->fStartCapSize == fStartCapSize &&
@@ -129,68 +130,68 @@ struct S20_25e20
     void* p;
     char _4[28];
 };
-struct FUN_00c25e20_shell
+struct GetInnerValue_Class
 {
     float __thiscall GetInnerValue(unsigned short, unsigned short);
 };
 // Indexes base[a].p to an inner object and returns its float field at index b.
 // @fnv 0x00c25e20
-float __thiscall FUN_00c25e20_shell::GetInnerValue(unsigned short ausOuterIndex, unsigned short ausInnerIndex)
+float __thiscall GetInnerValue_Class::GetInnerValue(unsigned short ausOuterIndex, unsigned short ausInnerIndex)
 {
     S20_25e20* base = *(S20_25e20**)((char*)this + 0x7c);
     S84_25e20* inner = (S84_25e20*)base[ausOuterIndex].p;
     return inner[ausInnerIndex].v;
 }
 
-struct FUN_00c25e40_shell
+struct BSStripPSysData_GetPointRadii_Class
 {
     float __thiscall BSStripPSysData_GetPointRadii(unsigned short a, unsigned short b);
 };
-struct FUN_00c25e40_Inner
+struct BSStripPSysData_GetPointRadii_Inner
 {
     char _0[0x80];
     float v;
 };
-struct FUN_00c25e40_Outer
+struct BSStripPSysData_GetPointRadii_Outer
 {
-    FUN_00c25e40_Inner* p;
+    BSStripPSysData_GetPointRadii_Inner* p;
     char _4[28];
 };
 // Reads a pointer from this+0x7c, indexes it by a, then indexes that object's p by b and returns the float v.
 // @fnv 0x00c25e40
 // src: COMMUNITY 0x00c25e40
-float __thiscall FUN_00c25e40_shell::BSStripPSysData_GetPointRadii(unsigned short a, unsigned short b)
+float __thiscall BSStripPSysData_GetPointRadii_Class::BSStripPSysData_GetPointRadii(unsigned short a, unsigned short b)
 {
-    return (*(FUN_00c25e40_Outer**)((char*)this + 0x7c))[a].p[b].v;
+    return (*(BSStripPSysData_GetPointRadii_Outer**)((char*)this + 0x7c))[a].p[b].v;
 }
 
-struct FUN_00c25e90_entry
+struct BSStripPSysData_GetPointNorms_entry
 {
     void* ptr;
     char pad[28];
 };
-struct FUN_00c25e90_shell
+struct BSStripPSysData_GetPointNorms_Class
 {
     char _pad[124];
-    FUN_00c25e90_entry* arr;
+    BSStripPSysData_GetPointNorms_entry* arr;
     void* __thiscall BSStripPSysData_GetPointNorms(unsigned short a, unsigned short b);
 };
 // Returns a pointer into the entry at index a, offset by b * 0x84 + 0x48 from its ptr.
 // @fnv 0x00c25e90
 // src: COMMUNITY 0x00c25e90
-void* __thiscall FUN_00c25e90_shell::BSStripPSysData_GetPointNorms(unsigned short ausIndex, unsigned short b)
+void* __thiscall BSStripPSysData_GetPointNorms_Class::BSStripPSysData_GetPointNorms(unsigned short ausIndex, unsigned short b)
 {
     return (char*)arr[ausIndex].ptr + b * 0x84 + 0x48;
 }
 
-struct FUN_00c25eb0_shell
+struct BSStripPSysData_GetTexCoordDelta_Class
 {
     float __thiscall BSStripPSysData_GetTexCoordDelta(unsigned short a);
 };
 // Returns 1.0 divided by (the unsigned short at offset 6 of the entry at this+0x7c indexed by a, minus 1.0).
 // @fnv 0x00c25eb0
 // src: COMMUNITY 0x00c25eb0
-float __thiscall FUN_00c25eb0_shell::BSStripPSysData_GetTexCoordDelta(unsigned short ausIndex)
+float __thiscall BSStripPSysData_GetTexCoordDelta_Class::BSStripPSysData_GetTexCoordDelta(unsigned short ausIndex)
 {
     return 1.0f / ((float)*(unsigned short*)(*(char**)((char*)this + 0x7c) + (ausIndex << 5) + 6) - 1.0f);
 }
@@ -207,7 +208,7 @@ struct DataBufferInfo
     int unk1c;
 };
 
-struct FUN_00c25e00_cls
+struct GetSlotData_Class
 {
     int unk00;
     int unk04;
@@ -246,7 +247,7 @@ struct FUN_00c25e00_cls
 };
 
 // @fnv 0x00c25e00
-char* FUN_00c25e00_cls::GetSlotData(unsigned short auTableIndex, unsigned short auSlotIndex)
+char* GetSlotData_Class::GetSlotData(unsigned short auTableIndex, unsigned short auSlotIndex)
 {
     return m_pTable[auTableIndex].m_pData + auSlotIndex * 0x84;
 }
@@ -256,14 +257,14 @@ char* FUN_00c25e00_cls::GetSlotData(unsigned short auTableIndex, unsigned short 
 // The lowest float (-FLT_MAX, bit pattern 0xFF7FFFFF) is kept as an explicit
 // bit pattern so that it gets its own data symbol instead of the compiler's
 // shared "__real@ff7fffff" literal.
-union FUN_00c25d40_bits
+union ResetEntry_bits
 {
     unsigned int u;
     float f;
 };
-static const FUN_00c25d40_bits kNegMax = {0xff7fffffu};
+static const ResetEntry_bits kNegMax = {0xff7fffffu};
 
-struct FUN_00c25d40_entry
+struct ResetEntry_entry
 {
     void* unk00;           // +0x00 : pointer to the 0x84-byte sub records
     unsigned short unk04;  // +0x04
@@ -276,7 +277,7 @@ struct FUN_00c25d40_entry
     float unk1c;           // +0x1c
 };
 
-struct FUN_00c25d40_shell
+struct ResetEntry_Class
 {
     int unk00;
     int unk04;
@@ -309,7 +310,7 @@ struct FUN_00c25d40_shell
     int unk70;
     int unk74;
     int unk78;
-    FUN_00c25d40_entry* m_entries;   // +0x7c : table of 32-byte entries
+    ResetEntry_entry* m_entries;   // +0x7c : table of 32-byte entries
     unsigned short m_uiFilterValue;  // +0x80
     void __thiscall ResetEntry(unsigned short index);
 };
@@ -317,7 +318,7 @@ struct FUN_00c25d40_shell
 // @fnv 0x00c25d40
 // pdb: BSStripPSysData::~BSStripPSysData | BSStripPSysData.obj | retail, object-file run extension, low
 // pdb locals: usmaxNumParticles, ui
-void FUN_00c25d40_shell::ResetEntry(unsigned short index)
+void ResetEntry_Class::ResetEntry(unsigned short index)
 {
     m_entries[index].unk04 = 0;
     m_entries[index].unk06 = 0;
@@ -335,14 +336,15 @@ struct PointItem
     void* ptr;
     char pad[0x1c];
 };
-struct FUN_00c25ef0 : public NiPSysData
+struct DestroyBSStripPSysData_Class : public NiPSysData
 {
     PointItem* pkStripPoints;
-    virtual ~FUN_00c25ef0();
+    virtual ~DestroyBSStripPSysData_Class();
 };
 // Frees each strip point's pointer for all m_usVertices entries, nulls them, then frees the pkStripPoints array.
 // @fnv 0x00c25ef0
-FUN_00c25ef0::~FUN_00c25ef0()
+// src: GUESS 0x00c25ef0 (confidence: medium)
+DestroyBSStripPSysData_Class::~DestroyBSStripPSysData_Class()
 {
 
     unsigned short usVertexCount = m_usVertices;
@@ -355,7 +357,7 @@ FUN_00c25ef0::~FUN_00c25ef0()
     NiFree(pkStripPoints);
 }
 
-struct S_00c26000_Item
+struct BSStripPSysData_Item
 {
     void* unk00;
     unsigned short unk04;
@@ -368,28 +370,29 @@ struct S_00c26000_Item
     float unk1c;
 };
 
-struct S_00c26000_Proc;
-struct S_00c26000_Strip;
+struct BSStripPSysData_Proc;
+struct BSStripPSysData_Strip;
 
-struct S_00c26000_Strip : NiPSysData
+struct BSStripPSysData_Strip : NiPSysData
 {
-    S_00c26000_Item* unk7c;
+    BSStripPSysData_Item* unk7c;
     unsigned short unk80;
     float unk84;
     float unk88;
     unsigned char unk8c;
-    void CloneStrip(S_00c26000_Strip* dest, S_00c26000_Proc* proc);
+    void CloneStrip(BSStripPSysData_Strip* dest, BSStripPSysData_Proc* proc);
 };
 
-void* _NiMalloc_00aa1070(unsigned int size);
-void* FUN_00ec44d0(void* dst, const void* src, unsigned int n);
+void* NiMalloc_00aa1070(unsigned int size);
+void* _memmove_00ec44d0(void* dst, const void* src, unsigned int n);
 
 // Copies the base strip and its fields into dest, then allocates and deep-copies the item array from unk7c into dest->unk7c.
 // @fnv 0x00c26000
+// src: XBOX_DEBUG_PDB 0x00c26000
 // pdb: BSStripPSysData::CopyMembers | BSStripPSysData.obj | debug, call graph, medium
 // pdb params: pkDest, kCloning
 // pdb locals: usmaxNumParticles, pnewStripList, ui
-void S_00c26000_Strip::CloneStrip(S_00c26000_Strip* dest, S_00c26000_Proc* proc)
+void BSStripPSysData_Strip::CloneStrip(BSStripPSysData_Strip* dest, BSStripPSysData_Proc* proc)
 {
     NiPSysData::CopyMemberData(dest, *reinterpret_cast<CloningProcess*>(proc));
     dest->unk80 = unk80;
@@ -397,7 +400,7 @@ void S_00c26000_Strip::CloneStrip(S_00c26000_Strip* dest, S_00c26000_Proc* proc)
     dest->unk88 = unk88;
     dest->unk8c = unk8c;
     unsigned short n = m_usVertices;
-    S_00c26000_Item* items = (S_00c26000_Item*)_NiMalloc_00aa1070(n * 32);
+    BSStripPSysData_Item* items = (BSStripPSysData_Item*)NiMalloc_00aa1070(n * 32);
     for (unsigned int i = 0; i < n; i++)
     {
         items[i].unk1c = unk7c[i].unk1c;
@@ -408,8 +411,8 @@ void S_00c26000_Strip::CloneStrip(S_00c26000_Strip* dest, S_00c26000_Proc* proc)
         items[i].unk10 = unk7c[i].unk10;
         items[i].unk14 = unk7c[i].unk14;
         items[i].unk18 = unk7c[i].unk18;
-        items[i].unk00 = _NiMalloc_00aa1070(items[i].unk10 * 0x84);
-        FUN_00ec44d0(items[i].unk00, unk7c[i].unk00, unk7c[i].unk04 * 0x84);
+        items[i].unk00 = NiMalloc_00aa1070(items[i].unk10 * 0x84);
+        _memmove_00ec44d0(items[i].unk00, unk7c[i].unk00, unk7c[i].unk04 * 0x84);
     }
     dest->unk7c = items;
 }
@@ -578,7 +581,7 @@ struct StreamOwner
     StreamCtx* m_250;
 };
 
-class FUN_00c26570_cls : public NiPSysData
+class BSStripPSysData_View : public NiPSysData
 {
   public:
     unsigned int unk7C;
@@ -590,10 +593,10 @@ class FUN_00c26570_cls : public NiPSysData
 };
 
 // @fnv 0x00c26570
-// src: XBOX_PDB 0x00c26570
+// src: XBOX_RETAIL_PDB 0x00c26570
 // pdb: BSStripPSysData::SaveBinary | BSStripPSysData.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void FUN_00c26570_cls::BSStripPSysData_SaveBinary(StreamOwner* kStream)
+void BSStripPSysData_View::BSStripPSysData_SaveBinary(StreamOwner* kStream)
 {
     NiPSysData::SaveBinary(*reinterpret_cast<NiStream*>(kStream));
     StreamCtx* s = kStream->m_250;
@@ -618,7 +621,7 @@ void FUN_00c26570_cls::BSStripPSysData_SaveBinary(StreamOwner* kStream)
     }
 }
 
-struct FUN_00c25f40_rec
+struct PopRecord_rec
 {
     unsigned short m00;
     unsigned short m02;
@@ -632,25 +635,25 @@ struct FUN_00c25f40_rec
     int m1c;
 };
 
-struct FUN_00c25f40_cls
+struct NiPSysData_View
 {
     char _0[0x50];
     unsigned short m50;
     char _52[0x2a];
-    FUN_00c25f40_rec* m7c;
-    void FUN_00c24cc0(unsigned short a);
+    PopRecord_rec* m7c;
+    void RemoveParticle(unsigned short a);
     void* PopRecord(unsigned int a);
 };
 
 // Decrements the record's count and advances its index, or removes the slot and swaps the last record into it.
 // @fnv 0x00c25f40
-void* FUN_00c25f40_cls::PopRecord(unsigned int auiIndex)
+void* NiPSysData_View::PopRecord(unsigned int auiIndex)
 {
     unsigned short idx = (unsigned short)auiIndex;
     unsigned int off = (unsigned int)idx * 32;
     if (m7c[idx].m04 > 1)
     {
-        FUN_00c25f40_rec* pSlot = &m7c[idx];
+        PopRecord_rec* pSlot = &m7c[idx];
         int iModulus = pSlot->m10;
         int r = (pSlot->m14 + 1) % iModulus;
         if (r < 0)
@@ -665,11 +668,11 @@ void* FUN_00c25f40_cls::PopRecord(unsigned int auiIndex)
     }
     unsigned short last = m50;
     last--;
-    FUN_00c24cc0(idx);
+    RemoveParticle(idx);
     if (idx != last)
     {
-        FUN_00c25f40_rec* cur = (FUN_00c25f40_rec*)((char*)m7c + off);
-        FUN_00c25f40_rec tmpSlot = *cur;
+        PopRecord_rec* cur = (PopRecord_rec*)((char*)m7c + off);
+        PopRecord_rec tmpSlot = *cur;
         *cur = m7c[last];
         m7c[last] = tmpSlot;
     }
@@ -690,13 +693,13 @@ struct ArrHdr
         SetAt(index, &value);
     }
 };
-extern "C" void* g_01202680;
+extern "C" void* g_kBSStripPSysDataRTTI;
 extern "C" void* __cdecl NiViewerStrings_NiGetViewerString_Title(void*);
 extern "C" void* __cdecl NiGetViewerString_00a7d490(const char*, unsigned int);
 extern "C" void* __cdecl NiGetViewerString_00a7d550(const char*, float);
 extern "C" void* __cdecl NiGetViewerString(const char*, unsigned int);
-extern "C" char str_010be5ec[], str_010be5dc[], str_010be5d0[], str_010be5c4[];
-struct FUN_00c26630_cls : NiPSysData
+extern "C" char str_UsMaxPointCount[], str_FStartCapSize[], str_FEndCapSize[], str_BDoZPrePass[];
+struct GetViewerStrings_Class : NiPSysData
 {
     unsigned int unk7c;
     unsigned short m80, unk82;
@@ -704,54 +707,54 @@ struct FUN_00c26630_cls : NiPSysData
     unsigned char m8c;
     void BSStripPSysData_GetViewerStrings(void* pkStrings);
 };
-// Calls FUN_00c255b0 on the array, then appends entries built from g_01202680, m80, m84, m88 and m8c via the FUN_00a7d3xx/d4xx/d5xx helpers.
+// Calls NiPSysData_GetViewerStrings on the array, then appends entries built from g_kBSStripPSysDataRTTI, m80, m84, m88 and m8c via the FUN_00a7d3xx/d4xx/d5xx helpers.
 // @fnv 0x00c26630
-// src: XBOX_PDB 0x00c26630
+// src: XBOX_RETAIL_PDB 0x00c26630
 // pdb: BSStripPSysData::GetViewerStrings | BSStripPSysData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void FUN_00c26630_cls::BSStripPSysData_GetViewerStrings(void* pkStrings)
+void GetViewerStrings_Class::BSStripPSysData_GetViewerStrings(void* pkStrings)
 {
     ArrHdr* a = (ArrHdr*)pkStrings;
     NiPSysData::GetViewerStrings(reinterpret_cast<NiViewerStringsArray*>(a));
-    pkStrings = NiViewerStrings_NiGetViewerString_Title(g_01202680);
+    pkStrings = NiViewerStrings_NiGetViewerString_Title(g_kBSStripPSysDataRTTI);
     a->Add(pkStrings);
-    pkStrings = NiGetViewerString_00a7d490(str_010be5ec, m80);
+    pkStrings = NiGetViewerString_00a7d490(str_UsMaxPointCount, m80);
     a->Add(pkStrings);
-    pkStrings = NiGetViewerString_00a7d550(str_010be5dc, m84);
+    pkStrings = NiGetViewerString_00a7d550(str_FStartCapSize, m84);
     a->Add(pkStrings);
-    pkStrings = NiGetViewerString_00a7d550(str_010be5d0, m88);
+    pkStrings = NiGetViewerString_00a7d550(str_FEndCapSize, m88);
     a->Add(pkStrings);
-    pkStrings = NiGetViewerString(str_010be5c4, m8c);
+    pkStrings = NiGetViewerString(str_BDoZPrePass, m8c);
     a->Add(pkStrings);
 }
 
-struct FUN_00a817b0_shell : NiPSysData
+struct RegisterStreamables_Class : NiPSysData
 {
     bool __thiscall BSStripPSysData_RegisterStreamables(NiStream& kStream);
 };
 // @fnv 0x00a817b0
-// src: XBOX_PDB 0x00a817b0
+// src: XBOX_DEBUG_PDB 0x00a817b0
 // pdb: BSStripPSysData::RegisterStreamables | BSStripPSysData.obj | debug, upstream name already matches, high
 // pdb params: kStream
-bool __thiscall FUN_00a817b0_shell::BSStripPSysData_RegisterStreamables(NiStream& kStream)
+bool __thiscall RegisterStreamables_Class::BSStripPSysData_RegisterStreamables(NiStream& kStream)
 {
     return NiPSysData::RegisterStreamables(kStream);
 }
 
 #include <float.h>
-struct S_00c26410_Stream;
-struct S_00c26410_Bin
+struct BSStripPSysData_Stream;
+struct BSStripPSysData_Bin
 {
     unsigned int unk00;
     unsigned int m_uiPos;
-    unsigned int(__cdecl* m_pfnRead)(S_00c26410_Bin*, void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnRead)(BSStripPSysData_Bin*, void*, unsigned int, unsigned int*, unsigned int);
     unsigned int Read(void* p, unsigned int bytes, unsigned int* sz, unsigned int n)
     {
         return m_pfnRead(this, p, bytes, sz, n);
     }
 };
 
-struct S_00c26410_Stream
+struct BSStripPSysData_Stream
 {
     int unk0;
     int unk4;
@@ -900,16 +903,16 @@ struct S_00c26410_Stream
     int unk240;
     int unk244;
     int unk248;
-    S_00c26410_Bin* m_pkBin;
+    BSStripPSysData_Bin* m_pkBin;
 };
 
-static __forceinline void S_BinRead(S_00c26410_Bin* bin, void* v, unsigned int bytes)
+static __forceinline void S_BinRead(BSStripPSysData_Bin* bin, void* v, unsigned int bytes)
 {
     unsigned int sz = bytes;
     bin->m_uiPos += bin->Read(v, bytes, &sz, 1);
 }
 
-struct S_00c26410_Elem
+struct BSStripPSysData_Elem
 {
     void* m_00;
     unsigned short m_04;
@@ -923,35 +926,35 @@ struct S_00c26410_Elem
 };
 
 // game global: -FLT_MAX
-static float DAT_01015f5c = -FLT_MAX;
-void* __cdecl _NiMalloc_00aa1070(unsigned int n);
+static float g_fMaxFallDistance80F_01015f5c = -FLT_MAX;
+void* __cdecl NiMalloc_00aa1070(unsigned int n);
 
-struct S_00c26410_Mid : NiPSysData
+struct BSStripPSysData_Mid : NiPSysData
 {
-    S_00c26410_Elem* m_7C;
-    S_00c26410_Elem& At(unsigned short k)
+    BSStripPSysData_Elem* m_7C;
+    BSStripPSysData_Elem& At(unsigned short k)
     {
         return m_7C[k];
     }
 };
 
-struct FUN_00c26410_cls : S_00c26410_Mid
+struct BSStripPSysData : BSStripPSysData_Mid
 {
     unsigned short m_80;
     unsigned short unk82;
     float m_84;
     float m_88;
     unsigned char m_8C;
-    void BSStripPSysData_LoadBinary(S_00c26410_Stream* kStream);
+    void BSStripPSysData_LoadBinary(BSStripPSysData_Stream* kStream);
 };
 
-// Reads m_80, m_84, m_88, m_8C from pkStream, allocates m_7C with m_08 elements, and initializes each element's fields from m_80 and DAT_01015f5c.
+// Reads m_80, m_84, m_88, m_8C from pkStream, allocates m_7C with m_08 elements, and initializes each element's fields from m_80 and g_fMaxFallDistance80F_01015f5c.
 // @fnv 0x00c26410
-// src: XBOX_PDB 0x00c26410
+// src: XBOX_RETAIL_PDB 0x00c26410
 // pdb: BSStripPSysData::LoadBinary | BSStripPSysData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: usmaxNumParticles, ui
-void FUN_00c26410_cls::BSStripPSysData_LoadBinary(S_00c26410_Stream* kStream)
+void BSStripPSysData::BSStripPSysData_LoadBinary(BSStripPSysData_Stream* kStream)
 {
     NiPSysData::LoadBinary(*reinterpret_cast<NiStream*>(kStream));
     S_BinRead(kStream->m_pkBin, &m_80, 2);
@@ -959,14 +962,14 @@ void FUN_00c26410_cls::BSStripPSysData_LoadBinary(S_00c26410_Stream* kStream)
     S_BinRead(kStream->m_pkBin, &m_88, 4);
     S_BinRead(kStream->m_pkBin, &m_8C, 1);
     unsigned short n = m_usVertices;
-    m_7C = (S_00c26410_Elem*)_NiMalloc_00aa1070(n * sizeof(S_00c26410_Elem));
+    m_7C = (BSStripPSysData_Elem*)NiMalloc_00aa1070(n * sizeof(BSStripPSysData_Elem));
     for (unsigned int i = 0; i < n; i++)
     {
-        m_7C[i].m_00 = _NiMalloc_00aa1070(m_80 * 0x84);
+        m_7C[i].m_00 = NiMalloc_00aa1070(m_80 * 0x84);
         At(i).m_04 = 0;
         At(i).m_06 = 0;
         At(i).m_10 = m_80;
-        At(i).m_1C = DAT_01015f5c;
+        At(i).m_1C = g_fMaxFallDistance80F_01015f5c;
         At(i).m_14 = -1;
         At(i).m_18 = 0;
         At(i).m_0C = m_80;
@@ -974,14 +977,14 @@ void FUN_00c26410_cls::BSStripPSysData_LoadBinary(S_00c26410_Stream* kStream)
     }
 }
 
-extern const void* DAT_010be514[];
+extern const void* BSStripPSysData_vtable[];
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-struct StripCloneC263 : S_00c26000_Strip
+struct StripCloneC263 : BSStripPSysData_Strip
 {
     StripCloneC263() throw()
     {
-        *reinterpret_cast<const void***>(this) = DAT_010be514;
+        *reinterpret_cast<const void***>(this) = BSStripPSysData_vtable;
         unk7c = 0;
     }
 
@@ -990,16 +993,16 @@ struct StripCloneC263 : S_00c26000_Strip
         return Object_DispatchCommandFour(size);
     }
 
-    StripCloneC263* BSStripPSysData_CreateClone(S_00c26000_Proc& kCloning);
+    StripCloneC263* BSStripPSysData_CreateClone(BSStripPSysData_Proc& kCloning);
 };
 
 // Allocates a new StripCloneC263 and copies the source strip into it via CloneStrip, returning the new object.
 // @fnv 0x00c263b0
-// src: XBOX_PDB 0x00c263b0
+// src: XBOX_RETAIL_PDB 0x00c263b0
 // pdb: BSStripPSysData::CreateClone | BSStripPSysData.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-StripCloneC263* StripCloneC263::BSStripPSysData_CreateClone(S_00c26000_Proc& kCloning)
+StripCloneC263* StripCloneC263::BSStripPSysData_CreateClone(BSStripPSysData_Proc& kCloning)
 {
     StripCloneC263* result = new StripCloneC263;
     CloneStrip(result, &kCloning);

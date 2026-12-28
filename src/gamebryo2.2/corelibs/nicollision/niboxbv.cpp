@@ -54,19 +54,19 @@ public:
     float Length() const;
 
     PodPoint3& ScaleComponents(float scalar);
-    PodPoint3 FUN_00439e90(const PodPoint3& shift) const;
-    PodPoint3* FUN_00439e90(PodPoint3* output, const PodPoint3* other) const;
+    PodPoint3 ProjectileLaunched_00439e90(const PodPoint3& shift) const;
+    PodPoint3* ProjectileLaunched_00439e90(PodPoint3* output, const PodPoint3* other) const;
     PodPoint3 SubtractIntoVector(const PodPoint3& other) const;
     void SubtractIntoVector();
-    PodPoint3 FUN_004b3800(const PodPoint3& pt) const;
+    PodPoint3 NiPoint3_Cross(const PodPoint3& pt) const;
     void Unitize_004a0c10();
-    float FUN_00457910();
-    float FUN_00457990() const;
-    double FUN_004a7290();
-    PodPoint3* FUN_006815c0();
+    float NiPoint3_UnitizeGetLength();
+    float Length_00457990() const;
+    double BSMultiBound_QShape();
+    PodPoint3* GetItem_Class_006815c0();
     PodPoint3* SetComponents(float x, float y, float z);
-    void FUN_0043d410(float x, int y, int z);
-    char* GetViewerString_00a59af0(const char* text);
+    void UpdateObjectLighting_Class(float x, int y, int z);
+    char* NiPoint3_GetViewerString(const char* text);
 
     static void* operator new[](size_t size);
     static void operator delete[](void* memory);
@@ -158,13 +158,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool Equal_00439090(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 ProjectileLaunched_00439e90(const LocalVec3& other);
+    LocalVec3 ProjectileLaunched_00439e90(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -172,32 +172,32 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
-    float FUN_00457910();
-    float FUN_00457990();
-    float FUN_00457990() const;
+    void UpdateObjectLighting_Class(float x, int y, int z);
+    void UpdateObjectLighting_Class(float x, unsigned int y, unsigned int z);
+    float NiPoint3_UnitizeGetLength();
+    float Length_00457990();
+    float Length_00457990() const;
     void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    float BSMultiBound_QShape();
+    float BSMultiBound_QShape() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 Divide_0053d280_2(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
-    void ComputeValue_0063c8a0(const LocalVec3* other);
-    void ComputeValue_0063c8a0(void* other);
-    void FUN_006815c0();
+    void AddTo_0063c8a0(const LocalVec3* other);
+    void AddTo_0063c8a0(void* other);
+    void GetItem_Class_006815c0();
     float CVec3_Distance(LocalVec3* cVec);
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
-    float FUN_00b2a180(void* other);
+    void CVec3_Normalize();
+    LocalVec3 Compute(void* other);
+    LocalVec3 Compute(const LocalVec3& other) const;
+    float DotProduct_Class(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void DestroyMonitorStreamStringMap();
+    void ConstructEmptyArray_Class();
 };
 #include <string.h>
 
@@ -232,7 +232,7 @@ inline float PodPoint3::DotProduct(const PodPoint3& pt) const
     return x * pt.x + y * pt.y + z * pt.z;
 }
 
-inline PodPoint3 PodPoint3::FUN_004b3800(const PodPoint3& pt) const
+inline PodPoint3 PodPoint3::NiPoint3_Cross(const PodPoint3& pt) const
 {
     return PodPoint3(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
 }
@@ -273,7 +273,7 @@ inline bool LocalVec3::operator!=(const LocalVec3& o) const
 
 // Returns the constant value 1.
 // @fnv 0x00b6f470
-// src: COMMUNITY 0x00b6f470
+// src: GUESS 0x00b6f470 (confidence: low)
 int __cdecl _return1()
 {
     return 1;
@@ -285,6 +285,7 @@ struct OrientedBoxBound
 };
 
 // @fnv 0x00ea0800
+// src: XBOX_RETAIL_PDB 0x00ea0800
 // pdb: NiBoxBV::SaveBinary | NiBoxBV.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void __thiscall NiBoxBV::SaveBinary(NiStream& kStream)
@@ -299,14 +300,14 @@ struct FakeBox
 };
 struct StandIn
 {
-    int __thiscall ProcessAndReturnValue_00ea07a0(const NiBoundingVolume&);
+    int __thiscall IsEqualBoundingBox(const NiBoundingVolume&);
 };
 // @fnv 0x00ea07a0
-// src: GUESS 0x00ea07a0 (confidence: low)
+// src: GUESS 0x00ea07a0 (confidence: high)
 // pdb: NiBoxBV::operator== | NiBoxBV.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiParallelogram::NiParallelogram
 // pdb params: kABV
-int __thiscall StandIn::ProcessAndReturnValue_00ea07a0(const NiBoundingVolume& kABV)
+int __thiscall StandIn::IsEqualBoundingBox(const NiBoundingVolume& kABV)
 {
     if (kABV.F3() == 1)
     {
@@ -322,14 +323,14 @@ struct P03MM
     void* Allocate(unsigned int);
 };
 extern P03MM g_memoryManager;
-extern NiPoint3 DAT_011a946c;
-extern NiPoint3 DAT_011a9478;
-extern const NiPoint3 DAT_011a9484;
-extern NiPoint3 DAT_011a9490;
+extern NiPoint3 g_kOBUnitX_011a946c;
+extern NiPoint3 xg_11a9478_011a9478;
+extern const NiPoint3 xkUp_011a9484;
+extern NiPoint3 g_fBlurDefaultX;
 extern NiPoint3 _NiPoint3_ZERO;
 struct Helper
 {
-    NiBoundingVolume* FUN_00ea0820(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&);
+    NiBoundingVolume* ConstructBoxBV_Class(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&);
 };
 // Allocates 0x40 bytes and, if successful, builds a NiBoundingVolume from five NiPoint3 constants; returns it or null.
 // @fnv 0x00ea74f0
@@ -337,19 +338,19 @@ NiBoundingVolume* CreateBoundingVolume()
 {
     void* p = g_memoryManager.Allocate(0x40);
     if (p != 0)
-        return ((Helper*)p)->FUN_00ea0820(DAT_011a9490, _NiPoint3_ZERO, DAT_011a946c, DAT_011a9478, DAT_011a9484);
+        return ((Helper*)p)->ConstructBoxBV_Class(g_fBlurDefaultX, _NiPoint3_ZERO, g_kOBUnitX_011a946c, xg_11a9478_011a9478, xkUp_011a9484);
     return 0;
 }
 
-namespace fnv_00ea7d10 {
+namespace fnv_Clone {
 struct P03MM
 {
     void* __thiscall Allocate(unsigned int);
 };
 extern P03MM g_memoryManager;
-extern int DAT_010f1814;
+extern int NiBoxBV_vtable;
 // Shared NiBoxBV lacks a Clone override and box storage; retain this local form.
-struct FUN_00ea7d10_shell
+struct Clone_Class
 {
     void* vfptr;
     struct Payload
@@ -360,20 +361,20 @@ struct FUN_00ea7d10_shell
 };
 // Allocates a 0x40-byte clone, copies the vfptr and data payload into it, and returns it as a NiBoundingVolume, or returns 0 on failure.
 // @fnv 0x00ea7d10
-NiBoundingVolume* FUN_00ea7d10_shell::Clone()
+NiBoundingVolume* Clone_Class::Clone()
 {
-    FUN_00ea7d10_shell* pkClone = (FUN_00ea7d10_shell*)g_memoryManager.Allocate(0x40);
+    Clone_Class* pkClone = (Clone_Class*)g_memoryManager.Allocate(0x40);
     if (pkClone)
     {
-        pkClone->vfptr = (void*)&DAT_010f1814;
+        pkClone->vfptr = (void*)&NiBoxBV_vtable;
         pkClone->data = data;
         return (NiBoundingVolume*)pkClone;
     }
     return 0;
 }
-}  // namespace fnv_00ea7d10
+}  // namespace fnv_Clone
 
-extern const float g_011c5aa8_arg1;
+extern const float fMsTriangleCount_default;
 
 inline NiPoint3::NiPoint3(float a, float b, float c) : x(a), y(b), z(c)
 {}
@@ -388,13 +389,13 @@ struct Isect
     void __thiscall InitRegion(const void* a, const void* b, float c, float d, float e, int f);
     void __thiscall Solve(const void* a, const void* b);
     float __thiscall NiIntersector_GetContactTime();
-    int __thiscall FUN_00be0aa0();
+    int __thiscall GetShaderCode();
     const NiPoint3& __thiscall NiIntersector_GetContactPoint();
     const NiPoint3& __thiscall NiIntersector_GetContactNormal();
     void __thiscall SetVtbl();
 };
 // @fnv 0x00ea3950
-// src: XBOX_PDB 0x00ea3950
+// src: XBOX_RETAIL_PDB 0x00ea3950
 // pdb: NiBoxBV::BoxSphereFindIntersect | NiBoxBV.obj | retail, upstream name already matches, high
 // pdb params: fTime, kBV0, kV0, kBV1, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1
 // pdb locals: kIntersector
@@ -402,10 +403,10 @@ bool NiBoxBV_BoxSphereFindIntersect(float fTime, const void* kBV0, const void* k
                   NiPoint3* kIntrPt, bool bCalcNormals, NiPoint3* kNormal0, NiPoint3* kNormal1)
 {
     Isect k;
-    k.InitRegion(kBV0, kBV1, fTime, 0.001f, g_011c5aa8_arg1, 0x20);
+    k.InitRegion(kBV0, kBV1, fTime, 0.001f, fMsTriangleCount_default, 0x20);
     k.Solve(kV0, kV1);
     *fIntrTime = k.NiIntersector_GetContactTime();
-    if (k.FUN_00be0aa0() != 3 && k.FUN_00be0aa0() != 2)
+    if (k.GetShaderCode() != 3 && k.GetShaderCode() != 2)
     {
         k.SetVtbl();
         return false;
@@ -420,21 +421,22 @@ bool NiBoxBV_BoxSphereFindIntersect(float fTime, const void* kBV0, const void* k
     return true;
 }
 
-extern int DAT_010f1814;
+extern int NiBoxBV_vtable;
 // Shared NiBoxBV lacks the five-point constructor and box storage; retain this local form.
-struct FUN_00ea0820
+struct ConstructBoxBV_Class
 {
     int v0, v1, v2, v3;
     int v10, v11, v12, v13, v14, v15, v16, v17, v18;
     float f34, f38, f3c;
-    FUN_00ea0820(const NiPoint3& b, const NiPoint3& a, const NiPoint3& c, const NiPoint3& d, const NiPoint3& e);
+    ConstructBoxBV_Class(const NiPoint3& b, const NiPoint3& a, const NiPoint3& c, const NiPoint3& d, const NiPoint3& e);
 };
 // Stores a global address and copies the components of five NiPoint3 arguments into the object's fields.
 // @fnv 0x00ea0820
-FUN_00ea0820::FUN_00ea0820(const NiPoint3& aPoint1, const NiPoint3& aPoint2, const NiPoint3& aPoint3,
+// src: GUESS 0x00ea0820 (confidence: high)
+ConstructBoxBV_Class::ConstructBoxBV_Class(const NiPoint3& aPoint1, const NiPoint3& aPoint2, const NiPoint3& aPoint3,
                            const NiPoint3& aPoint4, const NiPoint3& aPoint5)
 {
-    v0 = (int)&DAT_010f1814;
+    v0 = (int)&NiBoxBV_vtable;
     v1 = *(int*)&aPoint2;
     v2 = *(int*)((char*)&aPoint2 + 4);
     v3 = *(int*)((char*)&aPoint2 + 8);
@@ -466,7 +468,7 @@ struct Ea07Owner
 };
 
 // @fnv 0x00ea07e0
-// src: GAMEBRYO_SRC 0x00ea07e0
+// src: XBOX_RETAIL_PDB 0x00ea07e0
 // pdb: NiBoxBV::LoadBinary | NiBoxBV.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void Ea07Owner::NiBoxBV_LoadBinary(int kStream)
@@ -475,22 +477,22 @@ void Ea07Owner::NiBoxBV_LoadBinary(int kStream)
     m_04.WriteToStream(kStream);
 }
 
-extern const float DAT_010141cc;
-extern const float DAT_01017d00;
+extern const float kFloat_0p0001_010141cc;
+extern const float kFloat_0p001_01017d00;
 struct PointPairState
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
     int unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c;
-    void FUN_00eb3890(const void*, const void*, float, float, float, int);
+    void NiBoxCapsuleIntersector_Construct(const void*, const void*, float, float, float, int);
     void Solve(const void*, const void*);
     float NiIntersector_GetContactTime();
-    int FUN_00be0aa0();
+    int GetShaderCode();
     const NiPoint3& NiIntersector_GetContactPoint();
     const NiPoint3& NiIntersector_GetContactNormal();
     void SetVtbl();
 };
 // @fnv 0x00ea3c50
-// src: XBOX_PDB 0x00ea3c50
+// src: XBOX_RETAIL_PDB 0x00ea3c50
 // pdb: NiBoxBV::BoxCapsuleFindIntersect | NiBoxBV.obj | retail, upstream name already matches, high
 // pdb params: fTime, kBV0, kV0, kBV1, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1
 // pdb locals: kIntersector
@@ -498,10 +500,10 @@ bool NiBoxBV_BoxCapsuleFindIntersect(float fTime, const void* kBV0, const void* 
                   bool bCalcNormals, NiPoint3* kNormal0, NiPoint3* kNormal1)
 {
     PointPairState isect;
-    isect.FUN_00eb3890(kBV0, kBV1, fTime, DAT_01017d00, DAT_010141cc, 32);
+    isect.NiBoxCapsuleIntersector_Construct(kBV0, kBV1, fTime, kFloat_0p001_01017d00, kFloat_0p0001_010141cc, 32);
     isect.Solve(kV0, kV1);
     *fIntrTime = isect.NiIntersector_GetContactTime();
-    if (isect.FUN_00be0aa0() != 3 && isect.FUN_00be0aa0() != 2)
+    if (isect.GetShaderCode() != 3 && isect.GetShaderCode() != 2)
     {
         isect.SetVtbl();
         return false;
@@ -1157,9 +1159,9 @@ struct ProjectionQuery
     float allowance;
     void InitFromParams(float radius, const NiPoint3* anchor);
 };
-extern const NiPoint3 DAT_011f426c;
-extern const float DAT_01013ea4;
-extern const double DAT_0106d508;
+extern const NiPoint3 ZERO_011f426c;
+extern const float kFloat_0p01_01013ea4;
+extern const double kDouble_0p99;
 bool __cdecl IntersectsSphereAndBox(float threshold, const CollisionBox* box, const NiPoint3* direction,
                                     const ProjectionQuery* query, const NiPoint3* anchor);
 
@@ -1269,19 +1271,19 @@ static __forceinline void ClampSecondBox(const CollisionBox& box, const NiPoint3
     local.y = Round(DotSecondF(box.axisY, displacement.x, displacement.y, displacement.z));
     local.z = Round(DotSecondF(box.axisZ, displacement.x, displacement.y, displacement.z));
 
-    if (local.x > box.halfExtents.x * DAT_0106d508)
+    if (local.x > box.halfExtents.x * kDouble_0p99)
         local.x = box.halfExtents.x;
-    else if (local.x < Negate(box.halfExtents.x) * DAT_0106d508)
+    else if (local.x < Negate(box.halfExtents.x) * kDouble_0p99)
         local.x = Negate(box.halfExtents.x);
 
-    if (local.y > box.halfExtents.y * DAT_0106d508)
+    if (local.y > box.halfExtents.y * kDouble_0p99)
         local.y = box.halfExtents.y;
-    else if (local.y < Negate(box.halfExtents.y) * DAT_0106d508)
+    else if (local.y < Negate(box.halfExtents.y) * kDouble_0p99)
         local.y = Negate(box.halfExtents.y);
 
-    if (local.z > box.halfExtents.z * DAT_0106d508)
+    if (local.z > box.halfExtents.z * kDouble_0p99)
         local.z = box.halfExtents.z;
-    else if (local.z < Negate(box.halfExtents.z) * DAT_0106d508)
+    else if (local.z < Negate(box.halfExtents.z) * kDouble_0p99)
         local.z = Negate(box.halfExtents.z);
 
     NiPoint3 boundedZ;
@@ -1318,15 +1320,15 @@ void __cdecl ClampPositionToBoxes(float threshold, const CollisionBox* firstBox,
                                   NiPoint3* position)
 {
     ProjectionQuery query;
-    query.InitFromParams(1.0f, &DAT_011f426c);
-    query.allowance = DAT_01013ea4;
+    query.InitFromParams(1.0f, &ZERO_011f426c);
+    query.allowance = kFloat_0p01_01013ea4;
     query.base = *position;
 
-    bool firstIntersects = IntersectsSphereAndBox(threshold, firstBox, firstDirection, &query, &DAT_011f426c);
-    double tolerance = DAT_0106d508;
+    bool firstIntersects = IntersectsSphereAndBox(threshold, firstBox, firstDirection, &query, &ZERO_011f426c);
+    double tolerance = kDouble_0p99;
     if (!firstIntersects)
         ClampToOrientedBox(*firstBox, *firstDirection, *distance, *position, tolerance);
-    if (!IntersectsSphereAndBox(threshold, secondBox, secondDirection, &query, &DAT_011f426c))
+    if (!IntersectsSphereAndBox(threshold, secondBox, secondDirection, &query, &ZERO_011f426c))
         ClampSecondBox(*secondBox, *secondDirection, *distance, *position);
 }
 
@@ -1363,7 +1365,7 @@ class OBoxBV
 };
 
 // @fnv 0x00ea0ad0
-// src: GAMEBRYO_LIB 0x00ea0ad0
+// src: XBOX_RETAIL_PDB 0x00ea0ad0
 // pdb: NiBoxBV::BoxBoxTestIntersect | NiBoxBV.obj | retail, upstream name already matches, high
 // pdb params: fTime, kBV0, kV0, kBV1, kV1
 // pdb locals: kBBV0, AD0, A, D0, R, kWxD0, afWA, kBBV1, extA, D1, AD1, R01, B, R0, afWB, fAB, extB, W, R1, AB
@@ -1679,7 +1681,7 @@ bool __cdecl NiBoxBV_BoxBoxTestIntersect(float fTime, const OBoxBV& kBV0, const 
             return false;
     }
 
-    PodPoint3 kWxD0 = kW.FUN_004b3800(kD0);
+    PodPoint3 kWxD0 = kW.NiPoint3_Cross(kD0);
     float afWA[3], afWB[3];
 
     // axis C0+t*WxA0
@@ -1751,7 +1753,7 @@ bool __cdecl NiBoxBV_BoxBoxTestIntersect(float fTime, const OBoxBV& kBV0, const 
     return true;
 }
 
-namespace fnv_00ea7530 {
+namespace fnv_IntersectsSphereAndBox {
 extern const LocalVec3 NiPoint3_ZERO;
 
 struct CenteredPointBounds
@@ -1818,9 +1820,10 @@ bool IntersectsSphereAndBox(float fTime, const BoxBVStub& kBV0, const LocalVec3&
     }
     return fSqrDist <= (double)kBV1.m_kBoundingSphere.m_fBoundRadius * kBV1.m_kBoundingSphere.m_fBoundRadius;
 }
-}  // namespace fnv_00ea7530
+}  // namespace fnv_IntersectsSphereAndBox
 
 // @fnv 0x00ea08a0
+// src: XBOX_DEBUG_PDB 0x00ea08a0
 // pdb: NiBoxBV::Copy | NiBoxBV.obj | debug, upstream name already matches, high
 // pdb params: kABV
 // pdb locals: kBBV
@@ -1858,12 +1861,12 @@ struct NormalVec
     void Unitize_004a0c10();
 };
 extern "C" NormalVec FNV_NiPoint3Zero;
-extern const float DAT_0104da4c;
+extern const float LC_EPS;
 struct BoxNormal
 {
     int unk00, unk04, unk08, unk0c;
     NormalVec axis0, axis1, axis2;
-    NormalVec CopyData_00ea3a60(int, int, int, NormalVec);
+    NormalVec Compute(int, int, int, NormalVec);
 };
 // Builds a vector from side-selected box axes, including an axis when velocity is zero or its axis dot velocity exceeds the threshold.
 // @fnv 0x00ea3a60
@@ -1871,7 +1874,7 @@ struct BoxNormal
 // pdb: NiBoxBV::GetNormal | NiBoxBV.obj | debug, object-file run extension, low
 // pdb params: iSign0, iSign1, iSign2, kVelocity
 // pdb locals: uiAxisCount, bZeroVelocity, kNormal
-NormalVec BoxNormal::CopyData_00ea3a60(int iXSide, int iYSide, int iZSide, NormalVec kMotionVelocity)
+NormalVec BoxNormal::Compute(int iXSide, int iYSide, int iZSide, NormalVec kMotionVelocity)
 {
     int iNumAxes = 0;
     NormalVec kNormal;
@@ -1921,9 +1924,9 @@ NormalVec BoxNormal::CopyData_00ea3a60(int iXSide, int iYSide, int iZSide, Norma
     return kNormal;
 }
 
-extern char DAT_010f1844;
-void* __cdecl _NiMalloc_00aa1070(unsigned int length);
-int __cdecl FUN_00a305b0(char* output, unsigned int outputSize, const char* format, const char* value);
+extern char str_BOXBV;
+void* __cdecl NiMalloc_00aa1070(unsigned int length);
+int __cdecl NiSprintf_00a305b0(char* output, unsigned int outputSize, const char* format, const char* value);
 struct FnvStringArray
 {
     unsigned int unk00;
@@ -1932,8 +1935,8 @@ struct FnvStringArray
     unsigned short count;
     unsigned short unk0c;
     unsigned short growth;
-    void FUN_0096ad30(unsigned int newCapacity);
-    void FUN_0096ae90(unsigned int index, const char** value);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int newCapacity);
+    void SetAt_0096ae90(unsigned int index, const char** value);
 };
 struct FnvTextProcessor
 {
@@ -1941,6 +1944,7 @@ struct FnvTextProcessor
 };
 // Formats text into a new buffer, grows the array if needed, and appends the buffer pointer at the current count index.
 // @fnv 0x00eab7b0
+// src: XBOX_RETAIL_PDB 0x00eab7b0
 // pdb: NiBoxBV::AddViewerStrings | NiBoxBV.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, pkStrings
 // pdb locals: pString, uiLen
@@ -1948,12 +1952,12 @@ void FnvTextProcessor::AddString(const char* pcPrefix, FnvStringArray* pkStrings
 {
     unsigned int length = (unsigned int)strlen(pcPrefix) + 10;
     const char* q = pcPrefix;
-    pcPrefix = (const char*)_NiMalloc_00aa1070(length);
-    FUN_00a305b0((char*)pcPrefix, length, &DAT_010f1844, q);
+    pcPrefix = (const char*)NiMalloc_00aa1070(length);
+    NiSprintf_00a305b0((char*)pcPrefix, length, &str_BOXBV, q);
     unsigned int index = pkStrings->count;
     if (index >= pkStrings->capacity)
-        pkStrings->FUN_0096ad30(index + pkStrings->growth);
-    pkStrings->FUN_0096ae90(index, &pcPrefix);
+        pkStrings->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(index + pkStrings->growth);
+    pkStrings->SetAt_0096ae90(index, &pcPrefix);
 }
 
 struct SolPoint
@@ -2042,7 +2046,7 @@ void SolBoxVolume::TransformFrom(const NiBoundingVolume& source, const WorldTran
 }
 
 #include <math.h>
-namespace fnv_00ea2030 {
+namespace fnv_BoxCapsuleTestIntersect {
 extern "C" double __cdecl fabs(double);
 
 struct BoxPt
@@ -2108,8 +2112,8 @@ struct BoxSphereIsect
     void Release();
 };
 
-extern const float DAT_01017d00;
-extern const float g_011c5aa8_arg1;
+extern const float kFloat_0p001_01017d00;
+extern const float fMsTriangleCount_default;
 
 static inline float AbsF(float f)
 {
@@ -2118,7 +2122,7 @@ static inline float AbsF(float f)
 
 // Checks if a sphere overlaps a box via axis projections, or if their velocities cause a collision within the given time step.
 // @fnv 0x00ea2030
-// src: XBOX_PDB 0x00ea2030
+// src: XBOX_RETAIL_PDB 0x00ea2030
 // pdb: NiBoxBV::BoxCapsuleTestIntersect | NiBoxBV.obj | retail, upstream name already matches, high
 // pdb params: fTime, kBV0, kV0, kBV1, kV1
 // pdb locals: fCx, kBBV, kIntersector, kDeltaC, kCBV, fCy, fCz
@@ -2132,7 +2136,7 @@ bool NiBoxBV_BoxCapsuleTestIntersect(float fTime, const CenteredPointBounds* kBV
         return true;
 
     BoxSphereIsect kIsect;
-    kIsect.Init(kBV0, kBV1, fTime, DAT_01017d00, g_011c5aa8_arg1, 0x20);
+    kIsect.Init(kBV0, kBV1, fTime, kFloat_0p001_01017d00, fMsTriangleCount_default, 0x20);
     kIsect.SetVelocities(kV0, kV1);
     bool bIntersecting;
     if (kIsect.GetType() == 3 || kIsect.GetType() == 2)
@@ -2142,7 +2146,7 @@ bool NiBoxBV_BoxCapsuleTestIntersect(float fTime, const CenteredPointBounds* kBV
     kIsect.Release();
     return bIntersecting;
 }
-}  // namespace fnv_00ea2030
+}  // namespace fnv_BoxCapsuleTestIntersect
 
 class ReworkPoint
 {
@@ -2221,7 +2225,7 @@ inline float ReworkPoint::Dot(const ReworkPoint& o) const
 {
     return x * o.x + y * o.y + z * o.z;
 }
-inline ReworkPoint __cdecl FUN_004a3760(float f, const ReworkPoint& v)
+inline ReworkPoint __cdecl ComputePositionAtTime_004a3760(float f, const ReworkPoint& v)
 {
     return ReworkPoint(f * v.x, f * v.y, f * v.z);
 }
@@ -2256,7 +2260,7 @@ inline float ReworkAbs(float fValue)
 
 // Tests a moving triangle against an oriented bounding box, returning the earliest hit time, point, and optional normals.
 // @fnv 0x00ea3d60
-// src: COMMUNITY 0x00ea3d60
+// src: XBOX_RETAIL_PDB 0x00ea3d60
 // pdb: NiBoxBV::BoxTriFindIntersect | NiBoxBV.obj | retail, upstream name already matches, high
 // pdb params: fTime, kBV0, kV0, kVert0, kVert1, kVert2, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1
 // pdb locals: uiType, A0xE2dD, A1xE1, A1xE1dD, DxE, A0xE0dD, A0xE1, A1xE1dW, A1xE2dD, A2xE1, D, A0xE1dW, A1xE0dD, A2xE0dW, A2xE1dW, A, A2xE1dD, R, kBBV, extA, N, AE, A1xE2dW, A0xE0dW ...
@@ -3155,7 +3159,7 @@ bool __cdecl NiBoxBV_BoxTriFindIntersect(float fTime, const ReworkBox& kBV0, con
     case 0: {
 
         static float fOneThird = 1.0f / 3.0f;
-        kIntrPt = FUN_004a3760(0.5f, FUN_004a3760(fOneThird, kVert0 + kVert1 + kVert2) + bv.GetNavMeshData());
+        kIntrPt = ComputePositionAtTime_004a3760(0.5f, ComputePositionAtTime_004a3760(fOneThird, kVert0 + kVert1 + kVert2) + bv.GetNavMeshData());
         break;
     }
     case 1: {
@@ -3198,11 +3202,11 @@ bool __cdecl NiBoxBV_BoxTriFindIntersect(float fTime, const ReworkBox& kBV0, con
     case 3:
     case 4: {
         if (hitEdge == 0)
-            kIntrPt = kVert0 + FUN_004a3760(fIntrTime, kV1);
+            kIntrPt = kVert0 + ComputePositionAtTime_004a3760(fIntrTime, kV1);
         else if (hitEdge == 1)
-            kIntrPt = kVert0 + FUN_004a3760(fIntrTime, kV1) + vEdge[0];
+            kIntrPt = kVert0 + ComputePositionAtTime_004a3760(fIntrTime, kV1) + vEdge[0];
         else
-            kIntrPt = kVert0 + FUN_004a3760(fIntrTime, kV1) + vEdge[1];
+            kIntrPt = kVert0 + ComputePositionAtTime_004a3760(fIntrTime, kV1) + vEdge[1];
         break;
     }
     case 5: {
@@ -3222,7 +3226,7 @@ bool __cdecl NiBoxBV_BoxTriFindIntersect(float fTime, const ReworkBox& kBV0, con
             else
                 (x[2]) = 0.0f;
         }
-        vDelta += FUN_004a3760(fIntrTime, vRelVel);
+        vDelta += ComputePositionAtTime_004a3760(fIntrTime, vRelVel);
         vDCrossE[0] = vDelta.Cross(vEdge[0]);
         nDotDE[0] = vC00.Dot(vDCrossE[0]);
         nDotAE[0][0] = vC00.Dot(vC00);
@@ -3262,7 +3266,7 @@ bool __cdecl NiBoxBV_BoxTriFindIntersect(float fTime, const ReworkBox& kBV0, con
             else
                 (x[2]) = 0.0f;
         }
-        vDelta += FUN_004a3760(fIntrTime, vRelVel);
+        vDelta += ComputePositionAtTime_004a3760(fIntrTime, vRelVel);
         vDCrossE[1] = vDelta.Cross(vEdge[1]);
         nDotDE[1] = vC01.Dot(vDCrossE[1]);
         nDotAE[0][1] = vC01.Dot(vC01);
@@ -3307,7 +3311,7 @@ bool __cdecl NiBoxBV_BoxTriFindIntersect(float fTime, const ReworkBox& kBV0, con
             else
                 (x[2]) = 0.0f;
         }
-        vDelta += FUN_004a3760(fIntrTime, vRelVel);
+        vDelta += ComputePositionAtTime_004a3760(fIntrTime, vRelVel);
         vDCrossE[2] = vDelta.Cross(vEdge[2]);
         nDotDE[2] = vC02.Dot(vDCrossE[2]);
         nDotAE[0][2] = vC02.Dot(vC02);
@@ -3347,7 +3351,7 @@ bool __cdecl NiBoxBV_BoxTriFindIntersect(float fTime, const ReworkBox& kBV0, con
             else
                 (x[2]) = 0.0f;
         }
-        vDelta += FUN_004a3760(fIntrTime, vRelVel);
+        vDelta += ComputePositionAtTime_004a3760(fIntrTime, vRelVel);
         vDCrossE[0] = vDelta.Cross(vEdge[0]);
         nDotDE[0] = vC10.Dot(vDCrossE[0]);
         nDotAE[0][0] = vC10.Dot(vC00);
@@ -3387,7 +3391,7 @@ bool __cdecl NiBoxBV_BoxTriFindIntersect(float fTime, const ReworkBox& kBV0, con
             else
                 (x[2]) = 0.0f;
         }
-        vDelta += FUN_004a3760(fIntrTime, vRelVel);
+        vDelta += ComputePositionAtTime_004a3760(fIntrTime, vRelVel);
         vDCrossE[1] = vDelta.Cross(vEdge[1]);
         nDotDE[1] = vC11.Dot(vDCrossE[1]);
         nDotAE[0][1] = vC11.Dot(vC01);
@@ -3432,7 +3436,7 @@ bool __cdecl NiBoxBV_BoxTriFindIntersect(float fTime, const ReworkBox& kBV0, con
             else
                 (x[2]) = 0.0f;
         }
-        vDelta += FUN_004a3760(fIntrTime, vRelVel);
+        vDelta += ComputePositionAtTime_004a3760(fIntrTime, vRelVel);
         vDCrossE[2] = vDelta.Cross(vEdge[2]);
         nDotDE[2] = vC12.Dot(vDCrossE[2]);
         nDotAE[0][2] = vC12.Dot(vC02);
@@ -3472,7 +3476,7 @@ bool __cdecl NiBoxBV_BoxTriFindIntersect(float fTime, const ReworkBox& kBV0, con
             else
                 (x[1]) = 0.0f;
         }
-        vDelta += FUN_004a3760(fIntrTime, vRelVel);
+        vDelta += ComputePositionAtTime_004a3760(fIntrTime, vRelVel);
         vDCrossE[0] = vDelta.Cross(vEdge[0]);
         nDotDE[0] = vC20.Dot(vDCrossE[0]);
         nDotAE[0][0] = vC20.Dot(vC00);
@@ -3512,7 +3516,7 @@ bool __cdecl NiBoxBV_BoxTriFindIntersect(float fTime, const ReworkBox& kBV0, con
             else
                 (x[1]) = 0.0f;
         }
-        vDelta += FUN_004a3760(fIntrTime, vRelVel);
+        vDelta += ComputePositionAtTime_004a3760(fIntrTime, vRelVel);
         vDCrossE[1] = vDelta.Cross(vEdge[1]);
         nDotDE[1] = vC21.Dot(vDCrossE[1]);
         nDotAE[0][1] = vC21.Dot(vC01);
@@ -3557,7 +3561,7 @@ bool __cdecl NiBoxBV_BoxTriFindIntersect(float fTime, const ReworkBox& kBV0, con
             else
                 (x[1]) = 0.0f;
         }
-        vDelta += FUN_004a3760(fIntrTime, vRelVel);
+        vDelta += ComputePositionAtTime_004a3760(fIntrTime, vRelVel);
         vDCrossE[2] = vDelta.Cross(vEdge[2]);
         nDotDE[2] = vC22.Dot(vDCrossE[2]);
         nDotAE[0][2] = vC22.Dot(vC02);
@@ -3606,7 +3610,7 @@ class SweepPoint
         y = b;
         z = c;
     }
-    SweepPoint FUN_00439e90(const SweepPoint& o) const
+    SweepPoint ProjectileLaunched_00439e90(const SweepPoint& o) const
     {
         return SweepPoint(x + o.x, y + o.y, z + o.z);
     }
@@ -3620,11 +3624,11 @@ class SweepPoint
         return SweepPoint(-x, -y, -z);
     }
     float DotProduct(const SweepPoint& o) const;
-    SweepPoint FUN_004b3800(const SweepPoint& pt) const
+    SweepPoint NiPoint3_Cross(const SweepPoint& pt) const
     {
         return SweepPoint(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
     }
-    float FUN_004a7290() const
+    float BSMultiBound_QShape() const
     {
         return x * x + y * y + z * z;
     }
@@ -3644,11 +3648,11 @@ inline float SweepPoint::DotProduct(const SweepPoint& o) const
 {
     return x * o.x + y * o.y + z * o.z;
 }
-inline SweepPoint __cdecl FUN_004a3760(float f, const SweepPoint& v)
+inline SweepPoint __cdecl ComputePositionAtTime_004a3760(float f, const SweepPoint& v)
 {
     return SweepPoint(f * v.x, f * v.y, f * v.z);
 }
-extern const float DAT_0104da4c;
+extern const float LC_EPS;
 struct BoxGeometry
 {
     SweepPoint center;
@@ -3686,7 +3690,7 @@ void __cdecl ClampPositionToBoxes(float fTime, const SweepBox* pkBox0, const Swe
 
 // Tests two moving boxes over maxTime and writes hitTime and hitPoint, with normal outputs when requested.
 // @fnv 0x00ea7d40
-// src: XBOX_PDB 0x00ea7d40
+// src: XBOX_RETAIL_PDB 0x00ea7d40
 // pdb: NiBoxBV::BoxBoxFindIntersect | NiBoxBV.obj | retail, upstream name already matches, high
 // pdb params: fTime, kBV0, kV0, kBV1, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1
 // pdb locals: uiType, j, kBBV0, AD0, D, A, D0, R, bd, BD1, kBBV1, extA, D1, AD1, BD0, B, R0, div, fEpsilon, fAB, AR1, tmp, extB, iSide ...
@@ -3718,7 +3722,7 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
     float Rsum;
     W = kV1.SubtractIntoVector(kV0);
     vRelPos0 = b1.GetNavMeshData().SubtractIntoVector(b0.GetNavMeshData());
-    vRelPos1 = vRelPos0.FUN_00439e90(FUN_004a3760(fTime, W));
+    vRelPos1 = vRelPos0.ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(fTime, W));
     unsigned int hitAxis = 0;
     int side = 0;
     fIntrTime = 0.0f;
@@ -4232,7 +4236,7 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
     switch (hitAxis)
     {
     case 0: {
-        kIntrPt = FUN_004a3760(0.5f, b0.GetNavMeshData().FUN_00439e90(b1.GetNavMeshData()));
+        kIntrPt = ComputePositionAtTime_004a3760(0.5f, b0.GetNavMeshData().ProjectileLaunched_00439e90(b1.GetNavMeshData()));
         if (bCalcNormals)
             kNormal0 = kIntrPt.SubtractIntoVector(b0.GetNavMeshData());
         break;
@@ -4341,7 +4345,7 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         fDivisor = 1.0f - (afAxisDot[0][0] * afAxisDot[0][0]);
         if (NiAbs(fDivisor) > fEpsilon)
         {
-            D = vRelPos0.FUN_00439e90(FUN_004a3760(fIntrTime, W));
+            D = vRelPos0.ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(fIntrTime, W));
             fDotA = A[0].DotProduct(D);
             fDotB = pkAxes1[0].DotProduct(D);
             tmp = (afAxisDot[1][0] * x[1]) + (afAxisDot[2][0] * x[2]) - fDotB;
@@ -4360,9 +4364,9 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         if (bCalcNormals)
         {
             if (side < 0)
-                kNormal0 = -A[0].FUN_004b3800(pkAxes1[0]);
+                kNormal0 = -A[0].NiPoint3_Cross(pkAxes1[0]);
             else
-                kNormal0 = A[0].FUN_004b3800(pkAxes1[0]);
+                kNormal0 = A[0].NiPoint3_Cross(pkAxes1[0]);
         }
         break;
     }
@@ -4394,7 +4398,7 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         fDivisor = 1.0f - (afAxisDot[0][1] * afAxisDot[0][1]);
         if (NiAbs(fDivisor) > fEpsilon)
         {
-            D = vRelPos0.FUN_00439e90(FUN_004a3760(fIntrTime, W));
+            D = vRelPos0.ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(fIntrTime, W));
             fDotA = A[0].DotProduct(D);
             fDotB = pkAxes1[1].DotProduct(D);
             tmp = (afAxisDot[1][1] * x[1]) + (afAxisDot[2][1] * x[2]) - fDotB;
@@ -4413,9 +4417,9 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         if (bCalcNormals)
         {
             if (side < 0)
-                kNormal0 = -A[0].FUN_004b3800(pkAxes1[1]);
+                kNormal0 = -A[0].NiPoint3_Cross(pkAxes1[1]);
             else
-                kNormal0 = A[0].FUN_004b3800(pkAxes1[1]);
+                kNormal0 = A[0].NiPoint3_Cross(pkAxes1[1]);
         }
         break;
     }
@@ -4447,7 +4451,7 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         fDivisor = 1.0f - (afAxisDot[0][2] * afAxisDot[0][2]);
         if (NiAbs(fDivisor) > fEpsilon)
         {
-            D = vRelPos0.FUN_00439e90(FUN_004a3760(fIntrTime, W));
+            D = vRelPos0.ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(fIntrTime, W));
             fDotA = A[0].DotProduct(D);
             fDotB = pkAxes1[2].DotProduct(D);
             tmp = (afAxisDot[1][2] * x[1]) + (afAxisDot[2][2] * x[2]) - fDotB;
@@ -4466,9 +4470,9 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         if (bCalcNormals)
         {
             if (side < 0)
-                kNormal0 = -A[0].FUN_004b3800(pkAxes1[2]);
+                kNormal0 = -A[0].NiPoint3_Cross(pkAxes1[2]);
             else
-                kNormal0 = A[0].FUN_004b3800(pkAxes1[2]);
+                kNormal0 = A[0].NiPoint3_Cross(pkAxes1[2]);
         }
         break;
     }
@@ -4500,7 +4504,7 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         fDivisor = 1.0f - (afAxisDot[1][0] * afAxisDot[1][0]);
         if (NiAbs(fDivisor) > fEpsilon)
         {
-            D = vRelPos0.FUN_00439e90(FUN_004a3760(fIntrTime, W));
+            D = vRelPos0.ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(fIntrTime, W));
             fDotA = A[1].DotProduct(D);
             fDotB = pkAxes1[0].DotProduct(D);
             tmp = (afAxisDot[0][0] * x[0]) + (afAxisDot[2][0] * x[2]) - fDotB;
@@ -4519,9 +4523,9 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         if (bCalcNormals)
         {
             if (side < 0)
-                kNormal0 = -A[1].FUN_004b3800(pkAxes1[0]);
+                kNormal0 = -A[1].NiPoint3_Cross(pkAxes1[0]);
             else
-                kNormal0 = A[1].FUN_004b3800(pkAxes1[0]);
+                kNormal0 = A[1].NiPoint3_Cross(pkAxes1[0]);
         }
         break;
     }
@@ -4553,7 +4557,7 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         fDivisor = 1.0f - (afAxisDot[1][1] * afAxisDot[1][1]);
         if (NiAbs(fDivisor) > fEpsilon)
         {
-            D = vRelPos0.FUN_00439e90(FUN_004a3760(fIntrTime, W));
+            D = vRelPos0.ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(fIntrTime, W));
             fDotA = A[1].DotProduct(D);
             fDotB = pkAxes1[1].DotProduct(D);
             tmp = (afAxisDot[0][1] * x[0]) + (afAxisDot[2][1] * x[2]) - fDotB;
@@ -4572,9 +4576,9 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         if (bCalcNormals)
         {
             if (side < 0)
-                kNormal0 = -A[1].FUN_004b3800(pkAxes1[1]);
+                kNormal0 = -A[1].NiPoint3_Cross(pkAxes1[1]);
             else
-                kNormal0 = A[1].FUN_004b3800(pkAxes1[1]);
+                kNormal0 = A[1].NiPoint3_Cross(pkAxes1[1]);
         }
         break;
     }
@@ -4606,7 +4610,7 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         fDivisor = 1.0f - (afAxisDot[1][2] * afAxisDot[1][2]);
         if (NiAbs(fDivisor) > fEpsilon)
         {
-            D = vRelPos0.FUN_00439e90(FUN_004a3760(fIntrTime, W));
+            D = vRelPos0.ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(fIntrTime, W));
             fDotA = A[1].DotProduct(D);
             fDotB = pkAxes1[2].DotProduct(D);
             tmp = (afAxisDot[0][2] * x[0]) + (afAxisDot[2][2] * x[2]) - fDotB;
@@ -4625,9 +4629,9 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         if (bCalcNormals)
         {
             if (side < 0)
-                kNormal0 = -A[1].FUN_004b3800(pkAxes1[2]);
+                kNormal0 = -A[1].NiPoint3_Cross(pkAxes1[2]);
             else
-                kNormal0 = A[1].FUN_004b3800(pkAxes1[2]);
+                kNormal0 = A[1].NiPoint3_Cross(pkAxes1[2]);
         }
         break;
     }
@@ -4659,7 +4663,7 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         fDivisor = 1.0f - (afAxisDot[2][0] * afAxisDot[2][0]);
         if (NiAbs(fDivisor) > fEpsilon)
         {
-            D = vRelPos0.FUN_00439e90(FUN_004a3760(fIntrTime, W));
+            D = vRelPos0.ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(fIntrTime, W));
             fDotA = A[2].DotProduct(D);
             fDotB = pkAxes1[0].DotProduct(D);
             tmp = (afAxisDot[0][0] * x[0]) + (afAxisDot[1][0] * x[1]) - fDotB;
@@ -4678,9 +4682,9 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         if (bCalcNormals)
         {
             if (side < 0)
-                kNormal0 = -A[2].FUN_004b3800(pkAxes1[0]);
+                kNormal0 = -A[2].NiPoint3_Cross(pkAxes1[0]);
             else
-                kNormal0 = A[2].FUN_004b3800(pkAxes1[0]);
+                kNormal0 = A[2].NiPoint3_Cross(pkAxes1[0]);
         }
         break;
     }
@@ -4712,7 +4716,7 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         fDivisor = 1.0f - (afAxisDot[2][1] * afAxisDot[2][1]);
         if (NiAbs(fDivisor) > fEpsilon)
         {
-            D = vRelPos0.FUN_00439e90(FUN_004a3760(fIntrTime, W));
+            D = vRelPos0.ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(fIntrTime, W));
             fDotA = A[2].DotProduct(D);
             fDotB = pkAxes1[1].DotProduct(D);
             tmp = (afAxisDot[0][1] * x[0]) + (afAxisDot[1][1] * x[1]) - fDotB;
@@ -4731,9 +4735,9 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         if (bCalcNormals)
         {
             if (side < 0)
-                kNormal0 = -A[2].FUN_004b3800(pkAxes1[1]);
+                kNormal0 = -A[2].NiPoint3_Cross(pkAxes1[1]);
             else
-                kNormal0 = A[2].FUN_004b3800(pkAxes1[1]);
+                kNormal0 = A[2].NiPoint3_Cross(pkAxes1[1]);
         }
         break;
     }
@@ -4765,7 +4769,7 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         fDivisor = 1.0f - (afAxisDot[2][2] * afAxisDot[2][2]);
         if (NiAbs(fDivisor) > fEpsilon)
         {
-            D = vRelPos0.FUN_00439e90(FUN_004a3760(fIntrTime, W));
+            D = vRelPos0.ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(fIntrTime, W));
             fDotA = A[2].DotProduct(D);
             fDotB = pkAxes1[2].DotProduct(D);
             tmp = (afAxisDot[0][2] * x[0]) + (afAxisDot[1][2] * x[1]) - fDotB;
@@ -4784,22 +4788,22 @@ bool __cdecl NiBoxBV_BoxBoxFindIntersect(float fTime, const SweepBox& kBV0, cons
         if (bCalcNormals)
         {
             if (side < 0)
-                kNormal0 = -A[2].FUN_004b3800(pkAxes1[2]);
+                kNormal0 = -A[2].NiPoint3_Cross(pkAxes1[2]);
             else
-                kNormal0 = A[2].FUN_004b3800(pkAxes1[2]);
+                kNormal0 = A[2].NiPoint3_Cross(pkAxes1[2]);
         }
         break;
     }
     }
     if (bCalcNormals)
     {
-        const float fNormalSqrLength = kNormal0.FUN_004a7290();
-        if (NiAbs(fNormalSqrLength - 1.0) > DAT_0104da4c)
+        const float fNormalSqrLength = kNormal0.BSMultiBound_QShape();
+        if (NiAbs(fNormalSqrLength - 1.0) > LC_EPS)
         {
-            if (fNormalSqrLength > DAT_0104da4c)
+            if (fNormalSqrLength > LC_EPS)
                 kNormal0.Unitize_004a0c10();
             else
-                kNormal0 = reinterpret_cast<const SweepPoint&>(DAT_011a946c);
+                kNormal0 = reinterpret_cast<const SweepPoint&>(g_kOBUnitX_011a946c);
         }
         kNormal1 = -kNormal0;
     }

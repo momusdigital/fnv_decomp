@@ -44,13 +44,13 @@ extern PlayerCharacter* g_thePlayer;
 class TESReputation;
 template <class T> class BSSimpleList;
 class BGSLoadedReferenceCollection;
-extern BGSLoadedReferenceCollection* DAT_011c95c8;
-extern bool DAT_011f12d8;
+extern BGSLoadedReferenceCollection* g_pLoadedReferenceCollection;
+extern bool g_bActorReferencesReset;
 
 class GameSettingCollection;
 using ::SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1045;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting292;
+extern SettingT<GameSettingCollection> fRadiationReevaluationRate;
+extern SettingT<GameSettingCollection> fRadiationAvoidThreshold;
 float ScaleByInverseRatio(float, float, float);
 
 // @fnv 0x008782b0
@@ -67,6 +67,7 @@ void MemoryLevelManager::SetupActorReferences()
     MemoryLevelManager_EndMemoryFree(data);
 }
 // @fnv 0x009777a0
+// src: XBOX_RETAIL_PDB 0x009777a0
 // pdb: ProcessLists::UpdateRadiationList | ProcessLists.obj | retail, call graph, medium
 // pdb locals: bclearRadiation, pheaviestRadiation, pmap, fheaviestPlayerRadiation, iter, referenceID, pextra, preference, pMob, fradius, pProcess, fdistance, fadjustedRadiation, pactor, fradiation, i, fresistance
 void MemoryLevelManager::ResetActorReferences()
@@ -107,15 +108,15 @@ void MemoryLevelManager::ResetActorReferences()
     local.maximum = 0.0f;
     local.unused = 0;
     local.map = reinterpret_cast<BGSReconstructFormsInAllFilesMap*>(
-        reinterpret_cast<TESDataHandler*>(DAT_011c95c8)->GetTESReputationList());
+        reinterpret_cast<TESDataHandler*>(g_pLoadedReferenceCollection)->GetTESReputationList());
     if (local.map)
     {
         local.pos = local.map->GetFirstPos();
         if (local.pos)
-            DAT_011f12d8 = true;
-        else if (!local.pos && DAT_011f12d8)
+            g_bActorReferencesReset = true;
+        else if (!local.pos && g_bActorReferencesReset)
         {
-            DAT_011f12d8 = false;
+            g_bActorReferencesReset = false;
             local.reset = true;
         }
         while (local.pos)
@@ -127,7 +128,7 @@ void MemoryLevelManager::ResetActorReferences()
             if (local.extra)
             {
                 local.radius = local.extra->GetRadius();
-                local.amount = local.extra->FUN_00422450();
+                local.amount = local.extra->GetExtraDataFloat_Class();
                 local.ref = 0;
                 local.actor = 0;
                 local.process = 0;
@@ -141,7 +142,7 @@ void MemoryLevelManager::ResetActorReferences()
                     {
                         local.process = local.actor->GetProcess();
                         if (local.process->GetField43C() >
-                            reinterpret_cast<SettingT_GameSettingCollection_*>(&originalRuntimeFloatSetting1045)
+                            reinterpret_cast<SettingT_GameSettingCollection_*>(&fRadiationReevaluationRate)
                                 ->Float()
                                 ->f)
                         {
@@ -151,7 +152,7 @@ void MemoryLevelManager::ResetActorReferences()
                             local.value *= local.scale;
                             if (local.actor &&
                                 local.value >
-                                    reinterpret_cast<SettingT_GameSettingCollection_*>(&originalRuntimeFloatSetting292)
+                                    reinterpret_cast<SettingT_GameSettingCollection_*>(&fRadiationAvoidThreshold)
                                         ->Float()
                                         ->f &&
                                 local.value > local.process->GetField440())
@@ -215,18 +216,18 @@ NiRenderer* __cdecl NiXenonRenderer_GetRenderer(void);
 void __cdecl BSFaceGenManager_UnlockFaceGenAccess(void);
 void __cdecl BSTexturePalette_SetMaxTexturesToPurge(int);
 void __cdecl NiGlobalStringTable_FreeUnusedStrings(void);
-void __cdecl MemoryPool_FreeUnusedPagesForAllPools_00aa7030(void);
+void __cdecl CleanUpHeaps(void);
 void __fastcall IOManager_Resume(IOManager*);
-extern IOManager* DAT_01202d98;
+extern IOManager* reloadAudio_01202d98;
 
 // @fnv 0x00878200
-// src: XBOX_PDB 0x00878200
+// src: XBOX_RETAIL_PDB 0x00878200
 // pdb: MemoryLevelManager::EndMemoryFree | MemoryLevelManager.obj | retail, upstream name already matches, high
 // pdb params: aFreeData
 void __cdecl MemoryLevelManager_EndMemoryFree(unsigned char* aFreeData)
 {
     NiGlobalStringTable_FreeUnusedStrings();
-    MemoryPool_FreeUnusedPagesForAllPools_00aa7030();
+    CleanUpHeaps();
     if (aFreeData[5])
     {
         BSFaceGenManager_UnlockFaceGenAccess();
@@ -236,7 +237,7 @@ void __cdecl MemoryLevelManager_EndMemoryFree(unsigned char* aFreeData)
     {
         NiXenonRenderer_GetRenderer()->FinishScene();
     }
-    IOManager_Resume(DAT_01202d98);
+    IOManager_Resume(reloadAudio_01202d98);
 }
 
 // pdb: class ModelLoader, size 0x30 (here 0x1), 12 members
@@ -256,7 +257,7 @@ void __cdecl BSFaceGenManager_ClearModelCache();
 void __cdecl BSFaceGenManager_ClearEGTCache();
 
 // @fnv 0x00878250
-// src: XBOX_PDB 0x00878250
+// src: XBOX_RETAIL_PDB 0x00878250
 // pdb: MemoryLevelManager::FreeReleasedObjects | MemoryLevelManager.obj | retail, upstream name already matches, high
 // pdb locals: dignore, file, iignore
 void __cdecl MemoryLevelManager_FreeReleasedObjects(bool abRunExtraSteps)

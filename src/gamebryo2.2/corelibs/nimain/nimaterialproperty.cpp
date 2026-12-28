@@ -62,7 +62,7 @@ inline void NiRefObject::DecRefCount()
         DeleteThis();
 }
 
-extern int DAT_0109d6c4;
+extern int NiMaterialProperty_vtable;
 void __fastcall DestroyFogProperty(void*);
 
 struct NiMemObject_Del
@@ -73,7 +73,7 @@ struct NiMemObject_Del
 // @fnv 0x00a756f0
 void* __fastcall NiMaterialProperty_Destructor(NiMaterialProperty* pThis, int, unsigned int flags)
 {
-    *(int**)pThis = &DAT_0109d6c4;
+    *(int**)pThis = &NiMaterialProperty_vtable;
     if (NiRenderer::ms_pRenderer)
         (*(void(__thiscall**)(NiRenderer*, NiMaterialProperty*))(*(int*)NiRenderer::ms_pRenderer + 0xf4))(
             NiRenderer::ms_pRenderer, pThis);
@@ -85,6 +85,7 @@ void* __fastcall NiMaterialProperty_Destructor(NiMaterialProperty* pThis, int, u
 
 // Loads a NiMaterialProperty from a stream, reading two colors and two or three floats depending on the stream version.
 // @fnv 0x00a75790
+// src: XBOX_RETAIL_PDB 0x00a75790
 // pdb: NiMaterialProperty::LoadBinary | NiMaterialProperty.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: kdummy
@@ -112,26 +113,27 @@ void NiMaterialProperty::LoadBinary(NiStream& stream)
 }
 
 void* __fastcall NiMaterialProperty_ctor(void* pThis);
-extern void* DAT_011f4a64;
+extern void* g_pkSharedCachedProperty;
 
 // @fnv 0x00a759e0
-// src: XBOX_PDB 0x00a759e0
+// src: XBOX_RETAIL_PDB 0x00a759e0
 // pdb: NiMaterialProperty::_SDMInit | NiMaterialProperty.obj | retail, upstream name already matches, high
 void __cdecl NiMaterialProperty__SDMInit()
 {
     void* pMemory = BSFadeNode::operator new(0x4c);
     NiRefObject* pFadeNode = (NiRefObject*)(pMemory ? NiMaterialProperty_ctor(pMemory) : 0);
-    if ((NiRefObject*)DAT_011f4a64 != pFadeNode)
+    if ((NiRefObject*)g_pkSharedCachedProperty != pFadeNode)
     {
-        if (DAT_011f4a64)
-            ((NiRefObject*)DAT_011f4a64)->DecRefCount();
-        DAT_011f4a64 = pFadeNode;
+        if (g_pkSharedCachedProperty)
+            ((NiRefObject*)g_pkSharedCachedProperty)->DecRefCount();
+        g_pkSharedCachedProperty = pFadeNode;
         if (pFadeNode)
             pFadeNode->IncRefCount();
     }
 }
 
 // @fnv 0x00a75960
+// src: XBOX_RETAIL_PDB 0x00a75960
 // pdb: NiMaterialProperty::IsEqual | NiMaterialProperty.obj | retail, upstream name already matches, high
 // pdb params: pObject
 // pdb locals: pMat
@@ -165,25 +167,25 @@ bool __fastcall NiMaterialProperty_IsEqual(const NiMaterialProperty* pThis, void
     return false;
 }
 
-extern void* DAT_011f4a64;
+extern void* g_pkSharedCachedProperty;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct Holder
 {
     virtual void f0();
     virtual void f1();
 };
-// If DAT_011f4a64 is set, decrements its reference count at offset 4 and calls f1() when it reaches zero, then clears DAT_011f4a64.
+// If g_pkSharedCachedProperty is set, decrements its reference count at offset 4 and calls f1() when it reaches zero, then clears g_pkSharedCachedProperty.
 // @fnv 0x00a75a40
 // src: XBOX_RETAIL_PDB 0x00a75a40
 // pdb: NiMaterialProperty::_SDMShutdown | NiMaterialProperty.obj | retail, call graph, high
 void NiMaterialProperty__SDMShutdown()
 {
-    if (DAT_011f4a64)
+    if (g_pkSharedCachedProperty)
     {
-        Holder* pHolder = (Holder*)DAT_011f4a64;
-        if (InterlockedDecrement((volatile long*)((char*)DAT_011f4a64 + 4)) == 0)
+        Holder* pHolder = (Holder*)g_pkSharedCachedProperty;
+        if (InterlockedDecrement((volatile long*)((char*)g_pkSharedCachedProperty + 4)) == 0)
             pHolder->f1();
-        DAT_011f4a64 = 0;
+        g_pkSharedCachedProperty = 0;
     }
 }
 
@@ -217,6 +219,7 @@ template <class T> inline void SaveBinaryValue(NiStream& stream, const T& value)
 
 // Saves the base property, ambient and diffuse colors, shine, alpha and emit multiplier to the stream.
 // @fnv 0x00a758c0
+// src: XBOX_RETAIL_PDB 0x00a758c0
 // pdb: NiMaterialProperty::SaveBinary | NiMaterialProperty.obj | retail, upstream name already matches, high
 // pdb params: stream
 void __fastcall NiMaterialProperty_SaveBinary(NiMaterialProperty* pThis, void*, NiStream& kStream)
@@ -255,6 +258,7 @@ char* __cdecl NiGetViewerString_00a7d550(const char* pcPrefix, float fValue);
 
 // Appends the RTTI name, spec, emit (external or local), shine, alpha and emit multiplier strings to the viewer strings array.
 // @fnv 0x00a75a70
+// src: XBOX_RETAIL_PDB 0x00a75a70
 // pdb: NiMaterialProperty::GetViewerStrings | NiMaterialProperty.obj | retail, string-set bridge, high
 // pdb params: pStrings
 void __fastcall NiMaterialProperty_GetViewerStrings(NiMaterialProperty* pThis, void*, MaterialViewerStringsArray* pkStrings)

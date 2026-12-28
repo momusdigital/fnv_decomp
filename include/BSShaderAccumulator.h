@@ -77,7 +77,6 @@ public:
     BSShaderAccumulator(int aeMode, unsigned int auiA, unsigned int auiB);
     BSShaderAccumulator(BSShaderManager::BATCHRENDERER_CREATION_MODE eMode, unsigned int uiA, unsigned int uiB);
     static void* __cdecl operator new(size_t uiSize);
-    static void operator delete(void* pvMem);
     static void operator delete(void* pvMem, unsigned int uiSize);
 
     void ClearActivePasses();
@@ -86,7 +85,7 @@ public:
     void SetAccumulate(bool bAccumulate);
     bool __thiscall HasListedItemInRange(unsigned int a, int b);
     void BSShaderAccumulator_SetShadowSceneNode(void*);
-    void FUN_004a1040(unsigned int);
+    void SetFieldAt19c(unsigned int);
     void BSShaderAccumulator_SetWaterReflection(unsigned char abFlag);
     void BSShaderAccumulator_SetSilhouetteColor(const NiColorA* apData);
     void BSShaderAccumulator_SetRenderWaterDepth(bool);

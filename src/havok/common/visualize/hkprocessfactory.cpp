@@ -3,56 +3,57 @@
 // src/havok/common/visualize/hkprocessfactory.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkprocessfactory.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00dd9580_Interface
+struct hkBaseObject_Interface
 {
     virtual void unk00();
     virtual void unk04();
     virtual void notify(void*, unsigned short);
 };
-struct FUN_00dd9580_Service
+struct hkBaseObject_Service
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    FUN_00dd9580_Interface* unk10;
+    hkBaseObject_Interface* unk10;
 };
-FUN_00dd9580_Service* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00dd9580_Class
+hkBaseObject_Service* __cdecl hkMemoryRouter_getInstance();
+struct ScalarDeletingDestructor_Class
 {
     void* vtable;
     unsigned short unk04;
-    void FUN_00dd94c0();
-    FUN_00dd9580_Class* FUN_00dd9580(char flags);
+    void hkProcessFactory_View();
+    ScalarDeletingDestructor_Class* ScalarDeletingDestructor(char flags);
 };
-// Calls FUN_00dd94c0, then if bit 0 of flags is set notifies the service interface with this and unk04, and returns this.
+// Calls hkProcessFactory_View, then if bit 0 of flags is set notifies the service interface with this and unk04, and returns this.
 // @fnv 0x00dd9580
+// src: EXE 0x00dd9580
 // pdb: hkProcessFactory::`scalar deleting destructor' | hkProcessFactory.obj | retail, vtable slot, high
-FUN_00dd9580_Class* FUN_00dd9580_Class::FUN_00dd9580(char flags)
+ScalarDeletingDestructor_Class* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(char flags)
 {
-    FUN_00dd94c0();
+    hkProcessFactory_View();
     if (flags & 1)
     {
-        FUN_00dd9580_Service* service = hkMemoryRouter_getInstance();
+        hkBaseObject_Service* service = hkMemoryRouter_getInstance();
         service->unk10->notify(this, unk04);
     }
     return this;
 }
 
-extern char DAT_010d7c90[];
+extern char hkProcessFactory_vtable[];
 
-struct FUN_00dd9460_Factory
+struct hkProcessFactory_Factory
 {
     virtual void* unk00();
     virtual void* CreateBuffer(int size);
 };
 
-struct FUN_00dd9460_Child
+struct hkCriticalSection_Child
 {
     void* hkCriticalSection_ctor(int size);
 };
 
-class FUN_00dd9460_cls
+class hkProcessFactory_Class
 {
   public:
     void* vtable;
@@ -63,25 +64,26 @@ class FUN_00dd9460_cls
     int unk10;
     unsigned int unk14;
     void* unk18;
-    FUN_00dd9460_cls* Initialize();
+    hkProcessFactory_Class* Initialize();
 };
 
 // @fnv 0x00dd9460
+// src: XBOX_RETAIL_PDB 0x00dd9460
 // pdb: hkProcessFactory::hkProcessFactory | hkProcessFactory.obj | retail, object-file gap fill, high
-FUN_00dd9460_cls* FUN_00dd9460_cls::Initialize()
+hkProcessFactory_Class* hkProcessFactory_Class::Initialize()
 {
     unk06 = 1;
-    vtable = DAT_010d7c90;
+    vtable = hkProcessFactory_vtable;
     unk08 = 0;
     unk0c = 0;
     unk10 = 0;
     unk14 = 0x80000000u;
-    FUN_00dd9580_Service* svc = hkMemoryRouter_getInstance();
-    FUN_00dd9460_Factory* f = reinterpret_cast<FUN_00dd9460_Factory*>(svc->unk10);
+    hkBaseObject_Service* svc = hkMemoryRouter_getInstance();
+    hkProcessFactory_Factory* f = reinterpret_cast<hkProcessFactory_Factory*>(svc->unk10);
     void* pBuffer = f->CreateBuffer(0x18);
     if (pBuffer != 0)
     {
-        unk18 = reinterpret_cast<FUN_00dd9460_Child*>(pBuffer)->hkCriticalSection_ctor(0x7d0);
+        unk18 = reinterpret_cast<hkCriticalSection_Child*>(pBuffer)->hkCriticalSection_ctor(0x7d0);
     }
     else
     {
@@ -113,7 +115,7 @@ struct MyInterface
 // pdb: hkProcessFactorycreate | hkProcessFactory.obj | retail, object-file gap fill, high
 MyFactory* hkProcessFactorycreate()
 {
-    FUN_00dd9580_Service* service = hkMemoryRouter_getInstance();
+    hkBaseObject_Service* service = hkMemoryRouter_getInstance();
     MyInterface* iface = (MyInterface*)service->unk10;
     MyFactory* factory = iface->v04(0x1c);
     factory->unk04 = 0x1c;
@@ -121,7 +123,7 @@ MyFactory* hkProcessFactorycreate()
 }
 
 #include <windows.h>
-struct S_00dd94c0_Heap
+struct hkProcessFactory_Heap
 {
     virtual void unk00();
     virtual void unk04();
@@ -129,97 +131,98 @@ struct S_00dd94c0_Heap
     virtual void unk0c();
     virtual void ReturnMemory(void* p, int bytes) throw();
 };
-inline S_00dd94c0_Heap& S_00dd94c0_GetHeap()
+inline hkProcessFactory_Heap& hkProcessFactory_Destruct_GetHeap()
 {
-    return *(S_00dd94c0_Heap*)hkMemoryRouter_getInstance()->unk10;
+    return *(hkProcessFactory_Heap*)hkMemoryRouter_getInstance()->unk10;
 }
 
-struct S_00dd94c0_Entry
+struct hkProcessFactory_Entry_00dd94c0
 {
     int unk00;
     int unk04;
     int unk08;
-    void Object_UpdateFields_00cb0c00() throw();
+    void release_00cb0c00() throw();
 };
 
-typedef hkArrayBase<S_00dd94c0_Entry> S_00dd94c0_Array;
-template<> __forceinline void hkArrayBase<S_00dd94c0_Entry>::_clearAndDeallocate(hkMemoryAllocator& sharedAlloc)
+typedef hkArrayBase<hkProcessFactory_Entry_00dd94c0> hkProcessFactory_Array;
+template<> __forceinline void hkArrayBase<hkProcessFactory_Entry_00dd94c0>::_clearAndDeallocate(hkMemoryAllocator& sharedAlloc)
 {
-S_00dd94c0_Heap& h = reinterpret_cast<S_00dd94c0_Heap&>(sharedAlloc);
+hkProcessFactory_Heap& h = reinterpret_cast<hkProcessFactory_Heap&>(sharedAlloc);
 
         
         int n = m_iElementCount;
-        S_00dd94c0_Entry* p = m_data;
+        hkProcessFactory_Entry_00dd94c0* p = m_data;
         for (int i = 0; i < n; i++, p++)
-            p->Object_UpdateFields_00cb0c00();
+            p->release_00cb0c00();
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
-            h.ReturnMemory(m_data, (m_iCapacityState & 0x3fffffff) * sizeof(S_00dd94c0_Entry));
+            h.ReturnMemory(m_data, (m_iCapacityState & 0x3fffffff) * sizeof(hkProcessFactory_Entry_00dd94c0));
         m_data = 0;
         m_iCapacityState = 0x80000000;
     
 }
 
 
-struct S_00dd94c0_Base
+struct hkBaseObject_Base
 {
     unsigned short m_iElementCount;
-    virtual ~S_00dd94c0_Base() throw()
+    virtual ~hkBaseObject_Base() throw()
     {}
 };
 
-struct FUN_00dd94c0 : S_00dd94c0_Base
+struct hkProcessFactory_View : hkBaseObject_Base
 {
     int unk08;
-    S_00dd94c0_Array m_entries;
+    hkProcessFactory_Array m_entries;
     CRITICAL_SECTION* m_lock;
-    virtual ~FUN_00dd94c0() throw();
+    virtual ~hkProcessFactory_View() throw();
 };
 
 // Deletes the critical section, calls notify with the lock and 0x18, then clears m_entries.
 // @fnv 0x00dd94c0
+// src: XBOX_RETAIL_PDB 0x00dd94c0
 // pdb: hkProcessFactory::~hkProcessFactory | hkProcessFactory.obj | retail, object-file gap fill, high
-FUN_00dd94c0::~FUN_00dd94c0() throw()
+hkProcessFactory_View::~hkProcessFactory_View() throw()
 {
     CRITICAL_SECTION* lock = m_lock;
     if (lock)
     {
         DeleteCriticalSection(lock);
-        FUN_00dd9580_Service* sv = hkMemoryRouter_getInstance();
+        hkBaseObject_Service* sv = hkMemoryRouter_getInstance();
         sv->unk10->notify(lock, 0x18);
     }
-    m_entries._clearAndDeallocate(reinterpret_cast<hkMemoryAllocator&>(S_00dd94c0_GetHeap()));
+    m_entries._clearAndDeallocate(reinterpret_cast<hkMemoryAllocator&>(hkProcessFactory_Destruct_GetHeap()));
 }
 
 int hkString_strCmp(const char* a, const char* b);
 
-struct S_00dd9380_Allocator;
+struct hkProcessFactory_Allocator;
 
-struct S_00dd9380_Router
+struct hkProcessFactory_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00dd9380_Allocator* m_pStreamAllocator;
-    S_00dd9380_Allocator& heap()
+    hkProcessFactory_Allocator* m_pStreamAllocator;
+    hkProcessFactory_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-struct S_00dd9380_StringPtr
+struct hkProcessFactory_StringPtr
 {
     unsigned int m_pcText;
-    void FUN_00cb0a60();
-    void UpdateState_00cb0c10(const char* s);
+    void Init_Class_00cb0a60();
+    void Assign(const char* s);
     const char* cString() const
     {
         return (const char*)(m_pcText & ~1u);
     }
 };
 
-inline int S_00dd9380_strCmp(const char* a, const char* b)
+inline int registerProcess_strCmp(const char* a, const char* b)
 {
     if (a)
     {
@@ -230,72 +233,72 @@ inline int S_00dd9380_strCmp(const char* a, const char* b)
     return b ? -1 : 0;
 }
 
-struct S_00dd9380_Entry
+struct hkProcessFactory_Entry
 {
-    S_00dd9380_StringPtr m_name;
+    hkProcessFactory_StringPtr m_name;
     int m_uiFilterValue;
     int m_iOwnerObjectOffset;
 };
 
-void hkArrayUtil__reserve(S_00dd9380_Allocator& mem, void* array, int numElem, int sizeElem);
+void hkArrayUtil__reserve(hkProcessFactory_Allocator& mem, void* array, int numElem, int sizeElem);
 
-struct S_00dd9380_ArrayLocalForm
+struct hkProcessFactory_ArrayLocalForm
 { // local form of hkArray: 0x00dd9380 needs the original inline/out-of-line helper split; shared replacement changes bytes.
-    S_00dd9380_Entry* m_data;
+    hkProcessFactory_Entry* m_data;
     int m_iElementCount;
     int m_iCapacityState;
     int getCapacity() const
     {
         return m_iCapacityState & 0x3fffffff;
     }
-    void GrowArrayCapacity(S_00dd9380_Allocator& alloc, int n)
+    void GrowArrayCapacity(hkProcessFactory_Allocator& alloc, int n)
     {
         if (getCapacity() < n)
         {
             int cap2 = 2 * getCapacity();
             int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil__reserve(alloc, this, newSize, sizeof(S_00dd9380_Entry));
+            hkArrayUtil__reserve(alloc, this, newSize, sizeof(hkProcessFactory_Entry));
         }
     }
-    S_00dd9380_Entry& _expandOne(S_00dd9380_Allocator& alloc)
+    hkProcessFactory_Entry& _expandOne(hkProcessFactory_Allocator& alloc)
     {
         int oldsize = m_iElementCount;
         GrowArrayCapacity(alloc, oldsize + 1);
-        S_00dd9380_Entry* e = m_data + m_iElementCount;
+        hkProcessFactory_Entry* e = m_data + m_iElementCount;
         if (e)
-            e->m_name.FUN_00cb0a60();
+            e->m_name.Init_Class_00cb0a60();
         m_iElementCount++;
         return m_data[oldsize];
     }
-    S_00dd9380_Entry& AllocatePair()
+    hkProcessFactory_Entry& AllocatePair()
     {
-        return _expandOne(((S_00dd9380_Router*)hkMemoryRouter_getInstance())->heap());
+        return _expandOne(((hkProcessFactory_Router*)hkMemoryRouter_getInstance())->heap());
     }
 };
 
-struct S_00dd9380
+struct hkProcessFactory
 {
     int unk0;
     int unk4;
     int m_nextId;
-    S_00dd9380_ArrayLocalForm m_entries;
+    hkProcessFactory_ArrayLocalForm m_entries;
     CRITICAL_SECTION* m_lock;
     int hkProcessFactory_registerProcess(const char* viewerName, int creationFunction);
 };
 
 // Finds an entry by name or creates one with the supplied value and next owner offset, then returns its owner offset.
 // @fnv 0x00dd9380
-// src: HAVOK_LIB 0x00dd9380
+// src: XBOX_RETAIL_PDB 0x00dd9380
 // pdb: hkProcessFactory::registerProcess | hkProcessFactory.obj | retail, upstream name already matches, high
 // pdb params: viewerName, creationFunction
 // pdb locals: assertBuf, ostr
-int S_00dd9380::hkProcessFactory_registerProcess(const char* viewerName, int creationFunction)
+int hkProcessFactory::hkProcessFactory_registerProcess(const char* viewerName, int creationFunction)
 {
     EnterCriticalSection(m_lock);
-    S_00dd9380_Entry* e = 0;
+    hkProcessFactory_Entry* e = 0;
     for (int i = 0; i < m_entries.m_iElementCount; i++)
     {
-        if (S_00dd9380_strCmp(m_entries.m_data[i].m_name.cString(), viewerName) == 0)
+        if (registerProcess_strCmp(m_entries.m_data[i].m_name.cString(), viewerName) == 0)
         {
             e = &m_entries.m_data[i];
             break;
@@ -304,7 +307,7 @@ int S_00dd9380::hkProcessFactory_registerProcess(const char* viewerName, int cre
     if (e == 0)
     {
         e = &m_entries.AllocatePair();
-        e->m_name.UpdateState_00cb0c10(viewerName);
+        e->m_name.Assign(viewerName);
         e->m_uiFilterValue = creationFunction;
         e->m_iOwnerObjectOffset = m_nextId++;
     }

@@ -20,7 +20,7 @@ class NiPoint3;
 
 #pragma pack(push, 4)
 
-class PacketCallLocal_00d3dd90
+class hkpSphereTriangleAgent_PacketCallLocal
 {
 public:
 #if defined(FNV_FOURFLOATVECTOR_NO_SSE)
@@ -60,18 +60,18 @@ public:
         float m_fComponents[4];
     };
 
-    PacketCallLocal_00d3dd90();
-    PacketCallLocal_00d3dd90(float x, float y, float z, float w);
-    PacketCallLocal_00d3dd90(const LocalM128& vector);
+    hkpSphereTriangleAgent_PacketCallLocal();
+    hkpSphereTriangleAgent_PacketCallLocal(float x, float y, float z, float w);
+    hkpSphereTriangleAgent_PacketCallLocal(const LocalM128& vector);
 
-    PacketCallLocal_00d3dd90* hkVector4_hkVector4(float x, float y, float z, float w);
-    void SetValue(PacketCallLocal_00d3dd90* vector);
-    void __thiscall SetQuaternionComponentsFromVector(const PacketCallLocal_00d3dd90* vector);
-    PacketCallLocal_00d3dd90& ComputeValue_00e531a0(int parameter);
-    PacketCallLocal_00d3dd90 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    hkpSphereTriangleAgent_PacketCallLocal* hkVector4_hkVector4(float x, float y, float z, float w);
+    void SetValue(hkpSphereTriangleAgent_PacketCallLocal* vector);
+    void __thiscall SetQuaternionComponentsFromVector(const hkpSphereTriangleAgent_PacketCallLocal* vector);
+    hkpSphereTriangleAgent_PacketCallLocal& AddVector4_00e531a0(int parameter);
+    hkpSphereTriangleAgent_PacketCallLocal ComputeVectorSum_00e53260(int parameter);
+    void hkQuaternion_normalize();
 
-    void operator=(const PacketCallLocal_00d3dd90& vector);
+    void operator=(const hkpSphereTriangleAgent_PacketCallLocal& vector);
     float& operator()(int index);
     const float& operator()(int index) const;
     float& component(int index);
@@ -80,29 +80,29 @@ public:
 
     LocalM128 length3() const;
     float getW() const;
-    ScalarValue Dot(const PacketCallLocal_00d3dd90& vector) const;
+    ScalarValue Dot(const hkpSphereTriangleAgent_PacketCallLocal& vector) const;
     ScalarValue LengthSq() const;
     ScalarValue Length() const;
     ScalarValue InverseLength() const;
     void Normalize();
     bool NormalizeNonzero();
     void Mul(const ScalarValue& scalar);
-    void Add(const PacketCallLocal_00d3dd90& vector);
-    void Sub(const PacketCallLocal_00d3dd90& vector);
-    void Cross(const PacketCallLocal_00d3dd90& a, const PacketCallLocal_00d3dd90& b);
+    void Add(const hkpSphereTriangleAgent_PacketCallLocal& vector);
+    void Sub(const hkpSphereTriangleAgent_PacketCallLocal& vector);
+    void Cross(const hkpSphereTriangleAgent_PacketCallLocal& a, const hkpSphereTriangleAgent_PacketCallLocal& b);
 
-    void setAbs4(const PacketCallLocal_00d3dd90& vector);
-    void setMul4(const SimdReal& scalar, const PacketCallLocal_00d3dd90& vector);
-    void addMul4(const SimdReal& scalar, const PacketCallLocal_00d3dd90& vector);
-    void setAddMul4(const PacketCallLocal_00d3dd90& a, const PacketCallLocal_00d3dd90& b, const SimdReal& scalar);
+    void setAbs4(const hkpSphereTriangleAgent_PacketCallLocal& vector);
+    void setMul4(const SimdReal& scalar, const hkpSphereTriangleAgent_PacketCallLocal& vector);
+    void addMul4(const SimdReal& scalar, const hkpSphereTriangleAgent_PacketCallLocal& vector);
+    void setAddMul4(const hkpSphereTriangleAgent_PacketCallLocal& a, const hkpSphereTriangleAgent_PacketCallLocal& b, const SimdReal& scalar);
     SimdReal getSimdAt3() const;
     SimdReal lengthSquared3() const;
     void setXYZ_W(LocalM128 xyz, LocalM128 w);
-    void setSqrtInverse4(const PacketCallLocal_00d3dd90& vector);
-    void setAddMul(const PacketCallLocal_00d3dd90& a, const PacketCallLocal_00d3dd90& b, const SimdScalar& scalar);
-    void addMul(const float& scalar, const PacketCallLocal_00d3dd90& vector);
-    void transformed(const Transform& transform, const PacketCallLocal_00d3dd90& vector);
-    void addScaled(const PacketCallLocal_00d3dd90& base, const PacketCallLocal_00d3dd90& direction, float amount);
+    void setSqrtInverse4(const hkpSphereTriangleAgent_PacketCallLocal& vector);
+    void setAddMul(const hkpSphereTriangleAgent_PacketCallLocal& a, const hkpSphereTriangleAgent_PacketCallLocal& b, const SimdScalar& scalar);
+    void addMul(const float& scalar, const hkpSphereTriangleAgent_PacketCallLocal& vector);
+    void transformed(const Transform& transform, const hkpSphereTriangleAgent_PacketCallLocal& vector);
+    void addScaled(const hkpSphereTriangleAgent_PacketCallLocal& base, const hkpSphereTriangleAgent_PacketCallLocal& direction, float amount);
     void* AddVector(void*, NiPoint3*, void*, float);
     void* AddVector(void*, void*);
     void* ScaleSwizzled();
@@ -141,13 +141,13 @@ struct D3DD50Collector : D3DD50CollectorBase {
 };
 void __cdecl D3DD50Query(int bodyA, int bodyB, int input, D3DD50CollectorBase* collector);
 void __cdecl hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetPenetrations(int bodyA, int bodyB, int input, int aiData);
-extern char DAT_010ce7fc[];
-struct Functor_d3e110 {
+extern char hkpSymmetricAgentFlipCollector_vtable[];
+struct hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_Functor {
     void* m_vtbl;
     float m_fHitFraction;
     int m_uiFilterValue;
 };
-void __cdecl hkpCdBody_ProcessAndReturnValue_00d3d8c0(int a, int b, int c, Functor_d3e110* f);
+void __cdecl GetSphereTriangleClosestPoints(int a, int b, int c, hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_Functor* f);
 void __cdecl hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetClosestPoints(int bodyA, int bodyB, int input, int collector);
 struct SpawnedInner
 {
@@ -158,7 +158,7 @@ struct SpawnedInner
     virtual void unk10();
     virtual void unk14(unsigned short flags, void* param);
 };
-class FUN_00d3d200_cls
+class hkpSphereTriangleAgent_View
 {
 public:
     virtual void unk00(int flags);
@@ -174,8 +174,8 @@ struct hkMemory {
 };
 extern "C" hkThreadMemory* __cdecl hkMemoryRouter_getInstance();
 extern "C" void __cdecl hkpCollideTriangleUtil_setupClosestPointTriangleCache(void* src, void* dst);
-extern "C" const void* DAT_010cf060;
-extern "C" const void* DAT_010cf09c;
+extern "C" const void* hkpSphereTriangleAgent_vtable;
+extern "C" const void* hkpSymmetricAgentLinearCast_VhkpSphereTriangleAgent_vtable;
 struct TargetAgent {
     const void* vtable;
     short m_usMemSizeAndFlags;
@@ -191,14 +191,14 @@ struct TargetAgent {
           m_pContactManager(mgr),
           m_padC(0xffff)
     {
-        vtable = &DAT_010cf060;
+        vtable = &hkpSphereTriangleAgent_vtable;
         void* triangle = *(void**)bodyA;
         hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)triangle + 0x20, m_pAccessManager);
-        vtable = &DAT_010cf09c;
+        vtable = &hkpSymmetricAgentLinearCast_VhkpSphereTriangleAgent_vtable;
     }
 };
 void* __cdecl hkpSphereTriangleAgent_createTriangleSphereAgent(void* bodyA, void* bodyB, void* input, void* mgr);
-extern char DAT_010ce81c[];
+extern char hkpSymmetricAgentFlipBodyCollector_vtable[];
 struct D3DD10Data
 {
     void* vt;
@@ -233,9 +233,9 @@ struct NibblePair
 };
 struct SpawnedParticle
 {
-    PacketCallLocal_00d3dd90 m_vContactPosition;
-    PacketCallLocal_00d3dd90 m_fVelocity;
-    PacketCallLocal_00d3dd90 m_extra;
+    hkpSphereTriangleAgent_PacketCallLocal m_vContactPosition;
+    hkpSphereTriangleAgent_PacketCallLocal m_fVelocity;
+    hkpSphereTriangleAgent_PacketCallLocal m_extra;
 };
 struct ParticleSystemState
 {
@@ -248,7 +248,7 @@ struct ParticleSystemState
     int unk3014;
     int unk3018;
     int unk301C;
-    PacketCallLocal_00d3dd90 m_3020;
+    hkpSphereTriangleAgent_PacketCallLocal m_3020;
     float m_3030;
     int unk3034;
     int unk3038;
@@ -265,7 +265,7 @@ struct ParticleSystemState
         unsigned char unk304b;
     } m_info;
 };
-extern PacketCallLocal_00d3dd90 DAT_010c4c00;
+extern hkpSphereTriangleAgent_PacketCallLocal negateMask_010c4c00;
 class ParticleSystemOps
 {
 public:
@@ -284,9 +284,9 @@ LocalM128 _mm_movelh_ps(LocalM128, LocalM128);
 LocalM128 _mm_movehl_ps(LocalM128, LocalM128);
 void _mm_store_ps(float*, LocalM128);
 }
-extern "C" DWORD DAT_0126835c;
+extern "C" DWORD g_pMonitorStream_0126835c;
 struct __declspec(align(16)) Res {
-    PacketCallLocal_00d3dd90 pt;
+    hkpSphereTriangleAgent_PacketCallLocal pt;
     float d;
 };
 struct Arg3S {
@@ -316,7 +316,7 @@ struct Sink {
     virtual void unk00();
     virtual void unk04(BodyHolderB& a, BodyHolderB& b);
 };
-extern void __cdecl hkpCollideTriangleUtil_closestPointTriangle(PacketCallLocal_00d3dd90* v, void* tri, float* f, Res* out, void* flag);
+extern void __cdecl hkpCollideTriangleUtil_closestPointTriangle(hkpSphereTriangleAgent_PacketCallLocal* v, void* tri, float* f, Res* out, void* flag);
 // non-POD 1-dword wrapper params: block the entry-enregister pass so the
 // params are read lazily from their incoming arg slots (see e2fbc0)
 struct BHWrap {
@@ -335,50 +335,50 @@ public:
 };
 // rotate the translation difference by the inverse of B's rotation (HK_TRANSPOSE3), compute the
 // closest point, and report a contact when the distance is below the summed radii.
-extern DWORD DAT_0126835c;
-extern char DAT_010cf0d4[];
+extern DWORD g_pMonitorStream_0126835c;
+extern char str_TtSphereTri[];
 // "TtSphereTri"
-extern char DAT_010c41f8[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 // "Et"
-struct S_00d3d3e0_Entry {
+struct hkpSphereTriangleAgent_Entry {
     const char* name;
     unsigned time;
     int unk08;
 };
-struct S_00d3d3e0_Shape {
+struct hkpSphereTriangleAgent_Shape {
     int unk00, unk04, unk08, unk0c;
     float f10;
 };
-struct S_00d3d3e0_Obj {
+struct hkpSphereTriangleAgent {
     int unk00, unk04, unk08, unk0c;
     float f10;
     int unk14, unk18, unk1c;
     int unk20;
 };
-struct S_00d3d3e0_P1 {
-    S_00d3d3e0_Shape* shape;
+struct hkpSphereTriangleAgent_P1 {
+    hkpSphereTriangleAgent_Shape* shape;
     int unk04;
     Transform* mat;
 };
-struct S_00d3d3e0_P2 {
-    S_00d3d3e0_Obj* obj;
+struct hkpSphereTriangleAgent_P2 {
+    hkpSphereTriangleAgent* obj;
     int unk04;
     Transform* mat;
 };
-struct S_00d3d3e0_P3 {
+struct hkpSphereTriangleAgent_P3 {
     virtual void v0();
-    virtual void v1(S_00d3d3e0_P1* a, S_00d3d3e0_P2* b);
+    virtual void v1(hkpSphereTriangleAgent_P1* a, hkpSphereTriangleAgent_P2* b);
 };
-struct __declspec(align(16)) S_00d3d3e0_Out {
+struct __declspec(align(16)) hkpSphereTriangleAgent_Out {
     int unk00, unk04, unk08, unk0c;
     float f10;
 };
-void __cdecl hkpCollideTriangleUtil_setupClosestPointTriangleCache(void* a, PacketCallLocal_00d3dd90* out);
-void __cdecl hkpCollideTriangleUtil_closestPointTriangle(PacketCallLocal_00d3dd90* a, void* b, PacketCallLocal_00d3dd90* c, S_00d3d3e0_Out* d, bool* e);
-struct S_00d3d3e0_P1P { S_00d3d3e0_P1* p; S_00d3d3e0_P1* val() const { return p; } };
-struct S_00d3d3e0_P2P { S_00d3d3e0_P2* p; S_00d3d3e0_P2* val() const { return p; } };
-struct S_00d3d3e0_P3P { S_00d3d3e0_P3* p; S_00d3d3e0_P3* val() const { return p; } };
-void hkpSphereTriangleAgent_staticGetPenetrations(S_00d3d3e0_P1P bodyA, S_00d3d3e0_P2P bodyB, int input, S_00d3d3e0_P3P collector);
+void __cdecl hkpCollideTriangleUtil_setupClosestPointTriangleCache(void* a, hkpSphereTriangleAgent_PacketCallLocal* out);
+void __cdecl hkpCollideTriangleUtil_closestPointTriangle(hkpSphereTriangleAgent_PacketCallLocal* a, void* b, hkpSphereTriangleAgent_PacketCallLocal* c, hkpSphereTriangleAgent_Out* d, bool* e);
+struct hkpSphereTriangleAgent_P1P { hkpSphereTriangleAgent_P1* p; hkpSphereTriangleAgent_P1* val() const { return p; } };
+struct hkpSphereTriangleAgent_P2P { hkpSphereTriangleAgent_P2* p; hkpSphereTriangleAgent_P2* val() const { return p; } };
+struct hkpSphereTriangleAgent_P3P { hkpSphereTriangleAgent_P3* p; hkpSphereTriangleAgent_P3* val() const { return p; } };
+void hkpSphereTriangleAgent_staticGetPenetrations(hkpSphereTriangleAgent_P1P bodyA, hkpSphereTriangleAgent_P2P bodyB, int input, hkpSphereTriangleAgent_P3P collector);
 
 extern "C" LocalM128 _mm_load_ss(float const*_A);
 typedef unsigned long DWORD;
@@ -388,43 +388,43 @@ unsigned __int64 __rdtsc();
 void _ReadWriteBarrier();
 LocalM128 _mm_load_ss(const float*);
 }
-struct __declspec(align(16)) S00d3d6b0_Res { PacketCallLocal_00d3dd90 pt; float d; };
-struct S00d3d6b0_ProfRec { const char* name; unsigned int tsc; unsigned int unk08; };
-struct S00d3d6b0_BodyB {
+struct __declspec(align(16)) hkpSphereTriangleAgent_Res { hkpSphereTriangleAgent_PacketCallLocal pt; float d; };
+struct hkpSphereTriangleAgent_ProfRec { const char* name; unsigned int tsc; unsigned int unk08; };
+struct hkpSphereTriangleAgent_BodyB {
     int unk00,unk04,unk08,unk0C;
     float radius;
     int unk14,unk18,unk1C;
-    PacketCallLocal_00d3dd90 vertices[3];
+    hkpSphereTriangleAgent_PacketCallLocal vertices[3];
 };
-struct S00d3d6b0_BodyHolderB { S00d3d6b0_BodyB* obj; int unk04; Transform* xf; };
-struct __declspec(align(16)) S00d3d6b0_HitInfo { PacketCallLocal_00d3dd90 pt,nrm; S00d3d6b0_BodyHolderB* a; S00d3d6b0_BodyHolderB* b; };
-struct S00d3d6b0_Sink { virtual void unk00(); virtual void unk04(S00d3d6b0_HitInfo*); };
-struct S00d3d6b0_Input { int unk00,unk04; float tolerance; };
-extern void __cdecl hkpCollideTriangleUtil_closestPointTriangle(PacketCallLocal_00d3dd90* v, void* tri, float* f, S00d3d6b0_Res* out, void* featureOutput);
-class S00d3d6b0_SphereTriAgent {
+struct hkpSphereTriangleAgent_BodyHolderB { hkpSphereTriangleAgent_BodyB* obj; int unk04; Transform* xf; };
+struct __declspec(align(16)) hkpSphereTriangleAgent_HitInfo { hkpSphereTriangleAgent_PacketCallLocal pt,nrm; hkpSphereTriangleAgent_BodyHolderB* a; hkpSphereTriangleAgent_BodyHolderB* b; };
+struct hkpSphereTriangleAgent_Sink { virtual void unk00(); virtual void unk04(hkpSphereTriangleAgent_HitInfo*); };
+struct hkpSphereTriangleAgent_Input { int unk00,unk04; float tolerance; };
+extern void __cdecl hkpCollideTriangleUtil_closestPointTriangle(hkpSphereTriangleAgent_PacketCallLocal* v, void* tri, float* f, hkpSphereTriangleAgent_Res* out, void* featureOutput);
+class hkpSphereTriangleAgent_SphereTriAgent {
 public:
     int unk00,unk04,unk08,unk0C;
     float unk10;
-    void hkpSphereTriangleAgent_getClosestPoints(S00d3d6b0_BodyHolderB* bodyA, S00d3d6b0_BodyHolderB* bodyB, S00d3d6b0_Input* input, S00d3d6b0_Sink* collector);
+    void hkpSphereTriangleAgent_getClosestPoints(hkpSphereTriangleAgent_BodyHolderB* bodyA, hkpSphereTriangleAgent_BodyHolderB* bodyB, hkpSphereTriangleAgent_Input* input, hkpSphereTriangleAgent_Sink* collector);
 };
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
 #pragma intrinsic(memcpy)
 
-static __forceinline void copyVector(PacketCallLocal_00d3dd90& out, const PacketCallLocal_00d3dd90& in) {
+static __forceinline void copyVector(hkpSphereTriangleAgent_PacketCallLocal& out, const hkpSphereTriangleAgent_PacketCallLocal& in) {
     memcpy(&out, &in, sizeof(out));
 }
 
 // @fnv 0x00d3d6b0
-// src: HAVOK_SRC 0x00d3d6b0
+// src: XBOX_RETAIL_PDB 0x00d3d6b0
 // pdb: hkpSphereTriangleAgent::getClosestPoints | hkpSphereTriangleAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: event
-void S00d3d6b0_SphereTriAgent::hkpSphereTriangleAgent_getClosestPoints(S00d3d6b0_BodyHolderB* bodyA, S00d3d6b0_BodyHolderB* bodyB, S00d3d6b0_Input* input, S00d3d6b0_Sink* collector) {
+void hkpSphereTriangleAgent_SphereTriAgent::hkpSphereTriangleAgent_getClosestPoints(hkpSphereTriangleAgent_BodyHolderB* bodyA, hkpSphereTriangleAgent_BodyHolderB* bodyB, hkpSphereTriangleAgent_Input* input, hkpSphereTriangleAgent_Sink* collector) {
     volatile unsigned int lo;
     {
-        hkMonitorStream* buf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
-        S00d3d6b0_ProfRec* r = (S00d3d6b0_ProfRec*)buf->m_end.m_storage;
-        if (r < (S00d3d6b0_ProfRec*)buf->m_capacityMinus16.m_storage) {
+        hkMonitorStream* buf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
+        hkpSphereTriangleAgent_ProfRec* r = (hkpSphereTriangleAgent_ProfRec*)buf->m_end.m_storage;
+        if (r < (hkpSphereTriangleAgent_ProfRec*)buf->m_capacityMinus16.m_storage) {
             r->name = "TtSphereTri";
             _ReadWriteBarrier();
             lo = (unsigned int)__rdtsc();
@@ -432,21 +432,21 @@ void S00d3d6b0_SphereTriAgent::hkpSphereTriangleAgent_getClosestPoints(S00d3d6b0
             buf->m_end.m_storage = (char*)(r + 1);
         }
     }
-    S00d3d6b0_HitInfo hit;
+    hkpSphereTriangleAgent_HitInfo hit;
     hit.a=bodyA;
     hit.b=bodyB;
-    S00d3d6b0_BodyB* shapeA = bodyA->obj;
-    S00d3d6b0_BodyB* shapeB = bodyB->obj;
+    hkpSphereTriangleAgent_BodyB* shapeA = bodyA->obj;
+    hkpSphereTriangleAgent_BodyB* shapeB = bodyB->obj;
     Transform* axf = bodyA->xf;
-    PacketCallLocal_00d3dd90* center = (PacketCallLocal_00d3dd90*)&axf->r[3];
-    __declspec(align(16)) PacketCallLocal_00d3dd90 tri[3];
-    __declspec(align(16)) PacketCallLocal_00d3dd90 r0,r1,r2;
-    S00d3d6b0_Res out;
+    hkpSphereTriangleAgent_PacketCallLocal* center = (hkpSphereTriangleAgent_PacketCallLocal*)&axf->r[3];
+    __declspec(align(16)) hkpSphereTriangleAgent_PacketCallLocal tri[3];
+    __declspec(align(16)) hkpSphereTriangleAgent_PacketCallLocal r0,r1,r2;
+    hkpSphereTriangleAgent_Res out;
     {
-        copyVector(r0, *(PacketCallLocal_00d3dd90*)&bodyB->xf->r[0]);
-        copyVector(r1, *(PacketCallLocal_00d3dd90*)&bodyB->xf->r[1]);
-        copyVector(r2, *(PacketCallLocal_00d3dd90*)&bodyB->xf->r[2]);
-        copyVector(out.pt, *(PacketCallLocal_00d3dd90*)&bodyB->xf->r[3]);
+        copyVector(r0, *(hkpSphereTriangleAgent_PacketCallLocal*)&bodyB->xf->r[0]);
+        copyVector(r1, *(hkpSphereTriangleAgent_PacketCallLocal*)&bodyB->xf->r[1]);
+        copyVector(r2, *(hkpSphereTriangleAgent_PacketCallLocal*)&bodyB->xf->r[2]);
+        copyVector(out.pt, *(hkpSphereTriangleAgent_PacketCallLocal*)&bodyB->xf->r[3]);
         for (int i=2; i>=0; --i) {
             LocalM128 v = *(LocalM128*)&shapeB->vertices[i];
             LocalM128 y = _mm_shuffle_ps(v,v,0x55);
@@ -475,9 +475,9 @@ void S00d3d6b0_SphereTriAgent::hkpSphereTriangleAgent_getClosestPoints(S00d3d6b0
         collector->unk04(&hit);
     }
     {
-        hkMonitorStream* buf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
-        S00d3d6b0_ProfRec* r = (S00d3d6b0_ProfRec*)buf->m_end.m_storage;
-        if (r < (S00d3d6b0_ProfRec*)buf->m_capacityMinus16.m_storage) {
+        hkMonitorStream* buf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
+        hkpSphereTriangleAgent_ProfRec* r = (hkpSphereTriangleAgent_ProfRec*)buf->m_end.m_storage;
+        if (r < (hkpSphereTriangleAgent_ProfRec*)buf->m_capacityMinus16.m_storage) {
             r->name = "Et";
             _ReadWriteBarrier();
             lo = (unsigned int)__rdtsc();
@@ -494,24 +494,24 @@ LocalM128 _mm_unpackhi_ps(LocalM128, LocalM128);
 LocalM128 _mm_load_ss(const float*);
 }
 
-__forceinline PacketCallLocal_00d3dd90::PacketCallLocal_00d3dd90() {}
+__forceinline hkpSphereTriangleAgent_PacketCallLocal::hkpSphereTriangleAgent_PacketCallLocal() {}
 
-__forceinline void PacketCallLocal_00d3dd90::operator=(const PacketCallLocal_00d3dd90& rhs) { m = rhs.m; }
+__forceinline void hkpSphereTriangleAgent_PacketCallLocal::operator=(const hkpSphereTriangleAgent_PacketCallLocal& rhs) { m = rhs.m; }
 
-__forceinline void PacketCallLocal_00d3dd90::addScaled(const PacketCallLocal_00d3dd90& base, const PacketCallLocal_00d3dd90& direction, float amount) {
+__forceinline void hkpSphereTriangleAgent_PacketCallLocal::addScaled(const hkpSphereTriangleAgent_PacketCallLocal& base, const hkpSphereTriangleAgent_PacketCallLocal& direction, float amount) {
     LocalM128 scalar = _mm_load_ss(&amount);
     scalar = _mm_shuffle_ps(scalar, scalar, 0);
     m = _mm_add_ps(base.m, _mm_mul_ps(scalar, direction.m));
 }
 
-__forceinline float& PacketCallLocal_00d3dd90::component(int n) { return f[n]; }
+__forceinline float& hkpSphereTriangleAgent_PacketCallLocal::component(int n) { return f[n]; }
 
 __forceinline Transform::Transform(const Transform& rhs) {
-    const PacketCallLocal_00d3dd90 c0 = *(const PacketCallLocal_00d3dd90*)&rhs.r[0], c1 = *(const PacketCallLocal_00d3dd90*)&rhs.r[1], c2 = *(const PacketCallLocal_00d3dd90*)&rhs.r[2], c3 = *(const PacketCallLocal_00d3dd90*)&rhs.r[3];
-    *(PacketCallLocal_00d3dd90*)&r[0] = c0; *(PacketCallLocal_00d3dd90*)&r[1] = c1; *(PacketCallLocal_00d3dd90*)&r[2] = c2; *(PacketCallLocal_00d3dd90*)&r[3] = c3;
+    const hkpSphereTriangleAgent_PacketCallLocal c0 = *(const hkpSphereTriangleAgent_PacketCallLocal*)&rhs.r[0], c1 = *(const hkpSphereTriangleAgent_PacketCallLocal*)&rhs.r[1], c2 = *(const hkpSphereTriangleAgent_PacketCallLocal*)&rhs.r[2], c3 = *(const hkpSphereTriangleAgent_PacketCallLocal*)&rhs.r[3];
+    *(hkpSphereTriangleAgent_PacketCallLocal*)&r[0] = c0; *(hkpSphereTriangleAgent_PacketCallLocal*)&r[1] = c1; *(hkpSphereTriangleAgent_PacketCallLocal*)&r[2] = c2; *(hkpSphereTriangleAgent_PacketCallLocal*)&r[3] = c3;
 }
 
-__forceinline void PacketCallLocal_00d3dd90::transformed(const Transform& t, const PacketCallLocal_00d3dd90& v) {
+__forceinline void hkpSphereTriangleAgent_PacketCallLocal::transformed(const Transform& t, const hkpSphereTriangleAgent_PacketCallLocal& v) {
     LocalM128 splatX = _mm_shuffle_ps(v.m, v.m, 0);
     LocalM128 prodX = _mm_mul_ps(t.r[0], splatX);
     LocalM128 splatY = _mm_shuffle_ps(v.m, v.m, 0x55);
@@ -522,8 +522,8 @@ __forceinline void PacketCallLocal_00d3dd90::transformed(const Transform& t, con
 }
 
 struct __declspec(align(16)) AlignedPairData {
-    PacketCallLocal_00d3dd90 m_vContactPosition;
-    PacketCallLocal_00d3dd90 m_vSeparatingNormal;
+    hkpSphereTriangleAgent_PacketCallLocal m_vContactPosition;
+    hkpSphereTriangleAgent_PacketCallLocal m_vSeparatingNormal;
     unsigned int m_iOwnerObjectOffset;
     int pad24;
     int pad28;
@@ -562,7 +562,7 @@ struct Shape {
     int pad14;
     int pad18;
     int pad1C;
-    __declspec(align(16)) PacketCallLocal_00d3dd90 m_kVertices[3];
+    __declspec(align(16)) hkpSphereTriangleAgent_PacketCallLocal m_kVertices[3];
 };
 
 struct CollisionConstraintOwner {};
@@ -594,7 +594,7 @@ struct MonitorRecord {
 };
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" unsigned long DAT_0126835c;
+extern "C" unsigned long g_pMonitorStream_0126835c;
 
 extern "C" int __cdecl hkpCollideTriangleUtil_closestPointTriangle(
     const void* spherePos,
@@ -610,16 +610,16 @@ union FeatureInfo {
 };
 
 struct __declspec(align(16)) ClosestPointOutput {
-    PacketCallLocal_00d3dd90 m_vHitNormal;
+    hkpSphereTriangleAgent_PacketCallLocal m_vHitNormal;
     float m_fClosestPointDistanceSquared;
 };
 
 static __forceinline int queryContact(const CdBody* bodyA, const CdBody* bodyB, const ProcessCollisionInput* input, void* cache, AlignedPairData* cp, FeatureInfo* feature) {
     Shape* shapeA = bodyA->shape();
     Shape* shapeB = bodyB->shape();
-    const PacketCallLocal_00d3dd90* spherePos = (const PacketCallLocal_00d3dd90*)&bodyA->transform().r[3];
+    const hkpSphereTriangleAgent_PacketCallLocal* spherePos = (const hkpSphereTriangleAgent_PacketCallLocal*)&bodyA->transform().r[3];
 
-    __declspec(align(16)) PacketCallLocal_00d3dd90 vTransformed[3];
+    __declspec(align(16)) hkpSphereTriangleAgent_PacketCallLocal vTransformed[3];
         const Transform* motionB = (&bodyB->transform());
         __declspec(align(16)) Transform copy(*motionB);
         for (int i=2; i>=0; --i) {
@@ -647,15 +647,15 @@ struct TargetAgent_Cand : TargetAgent {
 };
 
 // @fnv 0x00d3dd90
-// src: HAVOK_SRC 0x00d3dd90
+// src: XBOX_RETAIL_PDB 0x00d3dd90
 // pdb: hkpSphereTriangleAgent::processCollision | hkpSphereTriangleAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: featureOutput, assertBuf, ostr, numFeatures, weldedNormal, pointPos
 void TargetAgent_Cand::hkpSphereTriangleAgent_processCollision(const CdBody* bodyA, const CdBody* bodyB, const ProcessCollisionInput* input, ProcessCollisionOutput* result) {
-    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     MonitorRecord* cur = (MonitorRecord*)stream->m_end.m_storage;
     if (cur < (MonitorRecord*)stream->m_capacityMinus16.m_storage) {
-        cur->name = DAT_010cf0d4;
+        cur->name = str_TtSphereTri;
         unsigned int ticks;
         _ReadWriteBarrier();
         __asm {
@@ -672,8 +672,8 @@ void TargetAgent_Cand::hkpSphereTriangleAgent_processCollision(const CdBody* bod
         unsigned char m_uiMaterialIndex = weldFlag.count;
         if (m_uiMaterialIndex > 0) {
             Shape* weldShape = bodyB->shape();
-            __declspec(align(16)) PacketCallLocal_00d3dd90 normalOut = cp->m_vSeparatingNormal;
-            __declspec(align(16)) PacketCallLocal_00d3dd90 posOut = cp->m_vContactPosition;
+            __declspec(align(16)) hkpSphereTriangleAgent_PacketCallLocal normalOut = cp->m_vSeparatingNormal;
+            __declspec(align(16)) hkpSphereTriangleAgent_PacketCallLocal posOut = cp->m_vContactPosition;
             int weldRes = weldShape->weldContactPoint(weldFlag.indices, &m_uiMaterialIndex, &posOut, (&bodyB->transform()), bodyA->shape(), (&bodyA->transform()), &normalOut);
             if (weldRes == 0) {
                 if (this->m_padC != 0xffff) {
@@ -704,10 +704,10 @@ void TargetAgent_Cand::hkpSphereTriangleAgent_processCollision(const CdBody* bod
         }
     }
 
-    hkMonitorStream* streamEnd = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* streamEnd = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     MonitorRecord* curEnd = (MonitorRecord*)streamEnd->m_end.m_storage;
     if (curEnd < (MonitorRecord*)streamEnd->m_capacityMinus16.m_storage) {
-        curEnd->name = DAT_010c41f8;
+        curEnd->name = g_CFFCF0TimerEnd_010c41f8;
         unsigned int ticks;
         _ReadWriteBarrier();
         __asm {
@@ -728,7 +728,7 @@ static __forceinline LocalM128 PlainBroadcast(const float& f) {
 
 
 
-static __forceinline void S_00d3d520_Xform(PacketCallLocal_00d3dd90& out, const PacketCallLocal_00d3dd90& c0, const PacketCallLocal_00d3dd90& c1, const PacketCallLocal_00d3dd90& c2, const PacketCallLocal_00d3dd90& c3, const PacketCallLocal_00d3dd90& b)
+static __forceinline void getClosestPoint_Xform(hkpSphereTriangleAgent_PacketCallLocal& out, const hkpSphereTriangleAgent_PacketCallLocal& c0, const hkpSphereTriangleAgent_PacketCallLocal& c1, const hkpSphereTriangleAgent_PacketCallLocal& c2, const hkpSphereTriangleAgent_PacketCallLocal& c3, const hkpSphereTriangleAgent_PacketCallLocal& b)
 {
     const LocalM128 xb = _mm_shuffle_ps(b.m, b.m, 0x00);
     const LocalM128 yb = _mm_shuffle_ps(b.m, b.m, 0x55);
@@ -739,70 +739,70 @@ static __forceinline void S_00d3d520_Xform(PacketCallLocal_00d3dd90& out, const 
     out.m = _mm_add_ps(_mm_add_ps(t1, t0), _mm_add_ps(t2, *(const LocalM128*)&c3));
 }
 
-static __forceinline void S_00d3d520_TransformPoints(const Transform& t, const PacketCallLocal_00d3dd90* in, PacketCallLocal_00d3dd90* out)
+static __forceinline void getClosestPoint_TransformPoints(const Transform& t, const hkpSphereTriangleAgent_PacketCallLocal* in, hkpSphereTriangleAgent_PacketCallLocal* out)
 {
-    PacketCallLocal_00d3dd90 c0; copyVector(c0, *(const PacketCallLocal_00d3dd90*)&t.r[0]);
-    PacketCallLocal_00d3dd90 c1; copyVector(c1, *(const PacketCallLocal_00d3dd90*)&t.r[1]);
-    PacketCallLocal_00d3dd90 c2; copyVector(c2, *(const PacketCallLocal_00d3dd90*)&t.r[2]);
-    PacketCallLocal_00d3dd90 c3; copyVector(c3, *(const PacketCallLocal_00d3dd90*)&t.r[3]);
+    hkpSphereTriangleAgent_PacketCallLocal c0; copyVector(c0, *(const hkpSphereTriangleAgent_PacketCallLocal*)&t.r[0]);
+    hkpSphereTriangleAgent_PacketCallLocal c1; copyVector(c1, *(const hkpSphereTriangleAgent_PacketCallLocal*)&t.r[1]);
+    hkpSphereTriangleAgent_PacketCallLocal c2; copyVector(c2, *(const hkpSphereTriangleAgent_PacketCallLocal*)&t.r[2]);
+    hkpSphereTriangleAgent_PacketCallLocal c3; copyVector(c3, *(const hkpSphereTriangleAgent_PacketCallLocal*)&t.r[3]);
     int i = 2;
     do {
-        S_00d3d520_Xform(out[i], c0, c1, c2, c3, in[i]);
+        getClosestPoint_Xform(out[i], c0, c1, c2, c3, in[i]);
     } while (--i >= 0);
 }
 
-struct S_00d3d520_Shape {
+struct getClosestPoint_Shape {
     int unk00, unk04, unk08, unk0c;
     float radius;
     int unk14, unk18, unk1c;
-    PacketCallLocal_00d3dd90 verts[3];
+    hkpSphereTriangleAgent_PacketCallLocal verts[3];
 };
 
-struct S_00d3d520_Body {
-    S_00d3d520_Shape* shape;
+struct hkpSphereTriangleAgent_Body {
+    getClosestPoint_Shape* shape;
     int unk04;
     Transform* motion;
 };
 
-struct S_00d3d520_A {
-    S_00d3d520_Shape* shape;
+struct hkpSphereTriangleAgent_A {
+    getClosestPoint_Shape* shape;
     int unk04;
-    PacketCallLocal_00d3dd90* pos;
+    hkpSphereTriangleAgent_PacketCallLocal* pos;
 };
 
-struct S_00d3d520_Info {
+struct hkpSphereTriangleAgent_Info {
     int unk00;
     int unk04;
     float distance;
 };
 
-struct __declspec(align(16)) S_00d3d520_Res {
-    PacketCallLocal_00d3dd90 normal;
+struct __declspec(align(16)) getClosestPoint_Res {
+    hkpSphereTriangleAgent_PacketCallLocal normal;
     float dist;
 };
 
-struct __declspec(align(16)) S_00d3d520_Out { PacketCallLocal_00d3dd90 point; PacketCallLocal_00d3dd90 normal; };
+struct __declspec(align(16)) getClosestPoint_Out { hkpSphereTriangleAgent_PacketCallLocal point; hkpSphereTriangleAgent_PacketCallLocal normal; };
 
-int __cdecl hkpCollideTriangleUtil_closestPointTriangle(const PacketCallLocal_00d3dd90* pos, const PacketCallLocal_00d3dd90* tri, int a4, S_00d3d520_Res* out, char* featureOutput);
+int __cdecl hkpCollideTriangleUtil_closestPointTriangle(const hkpSphereTriangleAgent_PacketCallLocal* pos, const hkpSphereTriangleAgent_PacketCallLocal* tri, int a4, getClosestPoint_Res* out, char* featureOutput);
 
 // @fnv 0x00d3d520
-// src: XBOX_PDB 0x00d3d520
+// src: XBOX_RETAIL_PDB 0x00d3d520
 // pdb: hkpSphereTriangleAgent::getClosestPoint | hkpSphereTriangleAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, cache, cpoint
-int __cdecl hkpSphereTriangleAgent_getClosestPoint(S_00d3d520_A* bodyA, S_00d3d520_Body* bodyB, S_00d3d520_Info* input, int cache, S_00d3d520_Out* cpoint)
+int __cdecl hkpSphereTriangleAgent_getClosestPoint(hkpSphereTriangleAgent_A* bodyA, hkpSphereTriangleAgent_Body* bodyB, hkpSphereTriangleAgent_Info* input, int cache, getClosestPoint_Out* cpoint)
 {
-    __declspec(align(16)) PacketCallLocal_00d3dd90 v[3]; S_00d3d520_Shape* sphere = bodyA->shape;
-    { S_00d3d520_Shape* tri = bodyB->shape;
-    const PacketCallLocal_00d3dd90* count = bodyA->pos + 3;
+    __declspec(align(16)) hkpSphereTriangleAgent_PacketCallLocal v[3]; getClosestPoint_Shape* sphere = bodyA->shape;
+    { getClosestPoint_Shape* tri = bodyB->shape;
+    const hkpSphereTriangleAgent_PacketCallLocal* count = bodyA->pos + 3;
     
-    S_00d3d520_TransformPoints(*bodyB->motion, tri->verts, v);
-    S_00d3d520_Res pen;
+    getClosestPoint_TransformPoints(*bodyB->motion, tri->verts, v);
+    getClosestPoint_Res pen;
     int r = hkpCollideTriangleUtil_closestPointTriangle(count, v, cache, &pen, 0);
     float k = sphere->radius + tri->radius;
     
     float thr = input->distance + k;
     if (pen.dist < thr) {
-S_00d3d520_Out* o=cpoint;
+getClosestPoint_Out* o=cpoint;
 float res=tri->radius-pen.dist;
 double separation=pen.dist-k;
 volatile float* distance=&o->normal.w;

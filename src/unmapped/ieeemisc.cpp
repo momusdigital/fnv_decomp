@@ -1,28 +1,28 @@
 
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-int FUN_00ec75b1(double value);
-int FUN_00ec7595(double value);
-double FUN_00ec6cde(double value);
+int _FNV_IsNaN(double value);
+int _FNV_Finite(double value);
+double fabs_00ec6cde(double value);
 void ReportAssertionViolation(const char* fname, int line);
-extern float DAT_01016970;
-extern float DAT_01015f5c;
+extern float g_fPrjMaxDistance_01016970;
+extern float g_fMaxFallDistance80F_01015f5c;
 // @fnv 0x00ac79e0
-// src: GUESS 0x00ac79e0 (confidence: low)
+// src: GUESS 0x00ac79e0 (confidence: high)
 // pdb: fr2AddSaturated<float> | algs.obj | debug, object-file run extension, low
 // pdb params: val1, val2
 // pdb locals: r
-float Object_ProcessAndReturnValue_00ac79e0(float a, float b)
+float AddSaturated(float a, float b)
 {
     float fSum;
-    if (!FUN_00ec75b1(a))
+    if (!_FNV_IsNaN(a))
     {
     }
     else
     {
         ReportAssertionViolation("D:\\_Fallout3\\Platforms\\Common\\Code\\SDK\\FaceGen\\algs.cpp", 0x1b2);
     }
-    if (!FUN_00ec75b1(b))
+    if (!_FNV_IsNaN(b))
     {
     }
     else
@@ -30,15 +30,15 @@ float Object_ProcessAndReturnValue_00ac79e0(float a, float b)
         ReportAssertionViolation("D:\\_Fallout3\\Platforms\\Common\\Code\\SDK\\FaceGen\\algs.cpp", 0x1b3);
     }
     fSum = a + b;
-    if (!FUN_00ec7595(fSum))
+    if (!_FNV_Finite(fSum))
     {
-        if ((double)fSum == (float)FUN_00ec6cde(fSum))
+        if ((double)fSum == (float)fabs_00ec6cde(fSum))
         {
-            return DAT_01016970;
+            return g_fPrjMaxDistance_01016970;
         }
         else
         {
-            return DAT_01015f5c;
+            return g_fMaxFallDistance80F_01015f5c;
         }
     }
     return fSum;

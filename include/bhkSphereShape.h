@@ -18,7 +18,7 @@ public:
     void* Bipedanim_GetReferenceFlagsOrZero();
     void bhkSphereShape_Init(float radius);
     void bhkShape_CopyMembers(void* apDest, ArgB* arCloneData);
-    void CopyMembers_00ca0740(void* apDest, ArgB* arCloneData);
+    void CopyMembers(void* apDest, ArgB* arCloneData);
     void bhkPackedNiTriStripsShape_CopyMembers(void* apDest, ArgB* arCloneData);
     void bhkMultiSphereShape_CopyMembers(void* apDest, ArgB* arCloneData);
     void ScaleTarget(void* apDest, ArgB* arCloneData);

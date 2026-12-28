@@ -21,6 +21,6 @@ public:
     ~NiTMapBaseStub();
     unsigned int KeyToHashIndex(int key) const;
     void RemoveAll();
-    void __thiscall FUN_00b580a0();
+    void __thiscall DestroyNamedObjectMap();
     void* __thiscall DestroyAndFree(unsigned int);
 };

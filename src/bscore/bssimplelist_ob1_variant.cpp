@@ -15,12 +15,12 @@ struct Node185
 {
     InventoryStackRecord* item;
     Node185* next;
-    void ProcessEntries_00ae83e0();
+    void RemoveAll();
 // @fnv 0x00ae83e0
 // pdb: BSSimpleList<BSContentPackage *>::~BSSimpleList<BSContentPackage *> | BSDLCSystemUtility_Xenon.obj | debug, call graph, low
     inline ~Node185()
     {
-        ProcessEntries_00ae83e0();
+        RemoveAll();
     }
     static inline void operator delete(void* pointer)
     {
@@ -28,7 +28,7 @@ struct Node185
     }
 };
 // src: GUESS 0x00ae83e0 (confidence: low)
-void Node185::ProcessEntries_00ae83e0()
+void Node185::RemoveAll()
 {
     while (next)
     {
@@ -40,43 +40,43 @@ void Node185::ProcessEntries_00ae83e0()
     item = 0;
 }
 
-struct Mem_00a0cbe0
+struct MemoryManager_Mem
 {
     void Deallocate(void* apMem);
 };
-extern Mem_00a0cbe0 DAT_011f6238;
+extern MemoryManager_Mem g_memoryManager_011f6238_2;
 
-template <class T> struct List_00a0cbe0
+template <class T> struct RemoveListItem_List
 {
     T m_item;
-    List_00a0cbe0<T>* m_pkNext;
+    RemoveListItem_List<T>* m_pkNext;
 
-    ~List_00a0cbe0()
+    ~RemoveListItem_List()
     {
         int u1, u2, u3;
         RemoveAll();
     }
     static void operator delete(void* p)
     {
-        DAT_011f6238.Deallocate(p);
+        g_memoryManager_011f6238_2.Deallocate(p);
     }
     bool IsEmpty()
     {
         return m_pkNext == 0 && m_item == 0;
     }
     void RemoveAll();
-    void ProcessEntries_00a0cbe0(const T& item);
+    void RemoveListItem(const T& item);
 };
 
 // @fnv 0x00a0cbe0
-// src: GUESS 0x00a0cbe0 (confidence: low)
-template <class T> void List_00a0cbe0<T>::ProcessEntries_00a0cbe0(const T& item)
+// src: GUESS 0x00a0cbe0 (confidence: high)
+template <class T> void RemoveListItem_List<T>::RemoveListItem(const T& item)
 {
     if (!item || IsEmpty())
         return;
 
-    List_00a0cbe0<T>* pkCur = this;
-    List_00a0cbe0<T>* pkPrev = this;
+    RemoveListItem_List<T>* pkCur = this;
+    RemoveListItem_List<T>* pkPrev = this;
     while (pkCur && pkCur->m_item != item)
     {
         pkPrev = pkCur;
@@ -108,4 +108,4 @@ template <class T> void List_00a0cbe0<T>::ProcessEntries_00a0cbe0(const T& item)
     }
 }
 
-template struct List_00a0cbe0<InventoryStackRecord*>;
+template struct RemoveListItem_List<InventoryStackRecord*>;

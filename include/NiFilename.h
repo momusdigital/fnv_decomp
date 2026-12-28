@@ -32,7 +32,7 @@ public:
 
     NiFilename() {}
     NiFilename(const char* pcFullPath);
-    void FUN_00aa27d0(const char* pcFullPath);
+    void ConstructNiFilename_Class(const char* pcFullPath);
 
     const char* GetExt() const
     {

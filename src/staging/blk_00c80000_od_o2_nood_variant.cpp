@@ -19,11 +19,11 @@
 #include "../../include/hkVector4.h"
 #include "../../include/NiAVObject.h"
 #include "../../include/NiTimeController.h"
-// BaseCall_blk_00c80000_od_o2_nood_variant: local type (was include/BaseCall.h, which had no evidence of one real class); its methods are 0x00a51ca0 NiBSplineColorInterpolator::SaveBinary, 0x00a6d0f0 NiTimeController::RegisterStreamables, 0x00a6d290 NiTimeController::~NiTimeController, 0x00a6d830 NiTimeController::GetViewerStrings
+// NiTimeController_BaseCall_blk_od_o2_nood_variant: local type (was include/BaseCall.h, which had no evidence of one real class); its methods are 0x00a51ca0 NiBSplineColorInterpolator::SaveBinary, 0x00a6d0f0 NiTimeController::RegisterStreamables, 0x00a6d290 NiTimeController::~NiTimeController, 0x00a6d830 NiTimeController::GetViewerStrings
 #include "../../include/NiStream.h"
 #include "../../include/StrArr.h"
 
-class BaseCall_blk_00c80000_od_o2_nood_variant
+class NiTimeController_BaseCall_blk_od_o2_nood_variant
 {
 public:
     void** vtable;
@@ -42,14 +42,14 @@ public:
     unsigned int unk34;
     unsigned int unk38;
 
-    void FUN_00a6d830(StrArr*);
+    void NiTimeController_GetViewerStrings(StrArr*);
     void NiBSplineColorInterpolator_SaveBinary(NiStream&);
     int Destroy();
-    void FUN_00aa09a0();
+    void NiLODData_Construct();
 };
 #include "../../include/bhkFilter.h"
-// bhkLimitedHingeVector_blk_00c80000_od_o2_nood_variant: local type (was include/bhkLimitedHingeVector.h, which had no evidence of one real class); its methods are 0x004b4db0 bhkVector4::operator=
-class bhkLimitedHingeVector_blk_00c80000_od_o2_nood_variant
+// CopyActionCinfo_bhkLimitedHingeVector_blk_od_o2_nood_variant: local type (was include/bhkLimitedHingeVector.h, which had no evidence of one real class); its methods are 0x004b4db0 bhkVector4::operator=
+class CopyActionCinfo_bhkLimitedHingeVector_blk_od_o2_nood_variant
 {
 public:
     union
@@ -95,8 +95,8 @@ struct LocalTypeTag
     const char* name;
     LocalTypeTag* parent;
 };
-extern const LocalTypeTag DAT_012043f8;
-extern const __m128 DAT_01267e30;
+extern const LocalTypeTag ms_kRTTI_012043f8_2;
+extern const __m128 g_vZero_01267e30;
 struct ScaledBackend
 {
     unsigned int unk000;
@@ -225,7 +225,7 @@ struct CollisionState
 };
 struct CollisionBase
 {
-    CollisionState* FUN_00653290(const LocalTypeTag*);
+    CollisionState* GetbhkBlendCollisionObject(const LocalTypeTag*);
 };
 struct SceneBranch;
 struct SceneObject
@@ -276,7 +276,7 @@ struct SceneBranch : SceneObject
     unsigned short count;
 };
 // @fnv 0x00c803a0
-// src: COMMUNITY 0x00c803a0
+// src: XBOX_RETAIL_PDB 0x00c803a0
 // pdb: bhkUtilFunctions::DampBodiesVelocity | bhkUtilFunctions.obj | retail, upstream name already matches, high
 // pdb params: apObject, afDamp
 // pdb locals: pco, prb, pnode, linVel, angVel, ui
@@ -286,14 +286,14 @@ void __cdecl bhkUtilFunctions_DampBodiesVelocity(SceneObject* apObject, float af
     {
         if (apObject->collision)
         {
-            CollisionState* state = apObject->collision->FUN_00653290(&DAT_012043f8);
+            CollisionState* state = apObject->collision->GetbhkBlendCollisionObject(&ms_kRTTI_012043f8_2);
             if (state && state->physics)
             {
                 PhysicsWrapper* wrapper = state->physics;
                 ScaledBackend* backend = wrapper->backend;
                 ScaledVector values[2];
-                values[0].value = backend ? backend->firstVector : DAT_01267e30;
-                values[1].value = backend ? backend->secondVector : DAT_01267e30;
+                values[0].value = backend ? backend->firstVector : g_vZero_01267e30;
+                values[1].value = backend ? backend->secondVector : g_vZero_01267e30;
                 values[0].Multiply(ScalarFactor(afDamp));
                 values[1].Multiply(ScalarFactor(afDamp));
                 if (backend)
@@ -331,7 +331,7 @@ union __declspec(align(16)) ResultBuffer
     {}
 };
 // @fnv 0x00c806b0
-// src: XBOX_PDB 0x00c806b0
+// src: XBOX_RETAIL_PDB 0x00c806b0
 // pdb: bhkUtilFunctions::GetClosestBody | bhkUtilFunctions.obj | retail, upstream name already matches, high
 // pdb params: apRoot, arSphere, abIgnoreHead
 // pdb locals: clBody
@@ -342,7 +342,7 @@ void* bhkUtilFunctions_GetClosestBody(void* apRoot, const void* arSphere, bool a
     return result.hit;
 }
 
-struct FUN_00c86660_cls
+struct hkMotionState_Copy_Class
 {
     __m128 m_v00;
     __m128 m_v10;
@@ -361,12 +361,12 @@ struct FUN_00c86660_cls
     unsigned char m_bAD;
     unsigned char m_bAE;
 
-    FUN_00c86660_cls* hkMotionState_Copy(const FUN_00c86660_cls* src);
+    hkMotionState_Copy_Class* hkMotionState_Copy(const hkMotionState_Copy_Class* src);
 };
 
 // @fnv 0x00c86660
 // src: COMMUNITY 0x00c86660
-FUN_00c86660_cls* FUN_00c86660_cls::hkMotionState_Copy(const FUN_00c86660_cls* src)
+hkMotionState_Copy_Class* hkMotionState_Copy_Class::hkMotionState_Copy(const hkMotionState_Copy_Class* src)
 {
     m_v00 = src->m_v00;
     m_v10 = src->m_v10;
@@ -397,20 +397,20 @@ class Vec4Tmp
 class bhkLimitedHingeVectorSet
 {
   public:
-    bhkLimitedHingeVector_blk_00c80000_od_o2_nood_variant m_v0;
-    bhkLimitedHingeVector_blk_00c80000_od_o2_nood_variant m_v1;
-    bhkLimitedHingeVector_blk_00c80000_od_o2_nood_variant m_v2;
+    CopyActionCinfo_bhkLimitedHingeVector_blk_od_o2_nood_variant m_v0;
+    CopyActionCinfo_bhkLimitedHingeVector_blk_od_o2_nood_variant m_v1;
+    CopyActionCinfo_bhkLimitedHingeVector_blk_od_o2_nood_variant m_v2;
     void bhkMatrix3_Renormalize();
 };
 
 // @fnv 0x00c8bf50
-// src: XBOX_PDB 0x00c8bf50
+// src: XBOX_RETAIL_PDB 0x00c8bf50
 // pdb: bhkMatrix3::Renormalize | bhkTransformShape.obj | retail, upstream name already matches, high
 // pdb locals: temp
 void bhkLimitedHingeVectorSet::bhkMatrix3_Renormalize()
 {
-    bhkLimitedHingeVector_blk_00c80000_od_o2_nood_variant& v1 = m_v1;
-    bhkLimitedHingeVector_blk_00c80000_od_o2_nood_variant& v2 = m_v2;
+    CopyActionCinfo_bhkLimitedHingeVector_blk_od_o2_nood_variant& v1 = m_v1;
+    CopyActionCinfo_bhkLimitedHingeVector_blk_od_o2_nood_variant& v2 = m_v2;
     Vec4Tmp a;
     a.v = _mm_setr_ps(m_v0.x, m_v0.y, m_v0.z, m_v0.w);
     Vec4Tmp b;
@@ -423,28 +423,28 @@ void bhkLimitedHingeVectorSet::bhkMatrix3_Renormalize()
     v2.SetQuaternionComponentsFromVector((const float*)&c);
 }
 
-extern int DAT_010c69f4;
+extern int bhkWorldM_vtable;
 
-struct FUN_00c99ff0_base
+struct ConstructWorldM_base
 {
-    void FUN_00c69010(void* arg);
+    void ConstructHavokWorld_Class(void* arg);
     char m_auiShapeKeys[0xa0];
 };
 
-struct FUN_00c99ff0_cls : FUN_00c99ff0_base
+struct ConstructWorldM_Class : ConstructWorldM_base
 {
     __m128 m_a0;
     __m128 m_b0;
     __m128 m_c0;
-    FUN_00c99ff0_cls* SetVtableAndProcessState_00c99ff0(void* a1, __m128* a2, __m128* a3);
+    ConstructWorldM_Class* ConstructWorldM(void* a1, __m128* a2, __m128* a3);
 };
 
 // @fnv 0x00c99ff0
-// src: GUESS 0x00c99ff0 (confidence: low)
-FUN_00c99ff0_cls* FUN_00c99ff0_cls::SetVtableAndProcessState_00c99ff0(void* a1, __m128* a2, __m128* a3)
+// src: GUESS 0x00c99ff0 (confidence: high)
+ConstructWorldM_Class* ConstructWorldM_Class::ConstructWorldM(void* a1, __m128* a2, __m128* a3)
 {
-    ((FUN_00c99ff0_base*)this)->FUN_00c69010(a1);
-    *(int*)this = (int)&DAT_010c69f4;
+    ((ConstructWorldM_base*)this)->ConstructHavokWorld_Class(a1);
+    *(int*)this = (int)&bhkWorldM_vtable;
     m_a0 = *a2;
     m_b0 = *a3;
     m_c0 = *(__m128*)((char*)a1 + 0x40);
@@ -452,7 +452,7 @@ FUN_00c99ff0_cls* FUN_00c99ff0_cls::SetVtableAndProcessState_00c99ff0(void* a1, 
 }
 
 
-struct Obj00c9ec00
+struct bhkShapePhantom
 {
     int unk00;
     int unk04;
@@ -501,38 +501,38 @@ struct Obj00c9ec00
     hkMatrix4 m_mat;
 };
 
-struct Owner00c9ec00
+struct hkDataArrayNative_Owner
 {
     int unk00;
     int unk04;
-    Obj00c9ec00* unk08;
-    void Noop00a29680();
+    bhkShapePhantom* unk08;
+    void hkDataArrayNative_clear();
     void bhkShapePhantom_GetTransform(hkMatrix4* arTrans);
 };
 
 // @fnv 0x00c9ec00
-// src: COMMUNITY 0x00c9ec00
+// src: XBOX_RETAIL_PDB 0x00c9ec00
 // pdb: bhkShapePhantom::GetTransform | bhkShapePhantom.obj | retail, upstream name already matches, high
 // pdb params: arTrans
 // pdb locals: pp
-void Owner00c9ec00::bhkShapePhantom_GetTransform(hkMatrix4* arTrans)
+void hkDataArrayNative_Owner::bhkShapePhantom_GetTransform(hkMatrix4* arTrans)
 {
     if (!this)
         return;
-    Obj00c9ec00* p = unk08;
+    bhkShapePhantom* p = unk08;
     if (!p)
         return;
-    Noop00a29680();
+    hkDataArrayNative_clear();
     arTrans->m_col0.m_vComponents = p->m_mat.m_col0.m_vComponents;
     arTrans->m_col1.m_vComponents = p->m_mat.m_col1.m_vComponents;
     arTrans->m_col2.m_vComponents = p->m_mat.m_col2.m_vComponents;
     arTrans->m_col3.m_vComponents = p->m_mat.m_col3.m_vComponents;
-    Noop00a29680();
+    hkDataArrayNative_clear();
 }
 
 void __stdcall bhkShapePhantom_GetTransform(hkTransform* arTrans);
-void __cdecl HK2NI_00624b10(NiMatrix3* pkOut, const hkRotation* pkRotation);
-void __cdecl FUN_00458620(NiPoint3* pkOut, const hkVector4* pkVector);
+void __cdecl GethkTransform(NiMatrix3* pkOut, const hkRotation* pkRotation);
+void __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3* pkOut, const hkVector4* pkVector);
 
 // @fnv 0x00c9ec60
 // src: XBOX_PDB 0x00c9ec60
@@ -542,11 +542,11 @@ void __stdcall bhkShapePhantom_GetTransform_00c9ec60(NiTransform* pkOut)
     __m128 transformStorage[sizeof(hkTransform) / sizeof(__m128)];
     hkTransform& kTransform = reinterpret_cast<hkTransform&>(transformStorage);
     bhkShapePhantom_GetTransform(&kTransform);
-    HK2NI_00624b10(&pkOut->m_Rotate, &kTransform.m_rotation);
-    FUN_00458620(&pkOut->m_Translate, reinterpret_cast<const hkVector4*>(&kTransform.m_vTranslation));
+    GethkTransform(&pkOut->m_Rotate, &kTransform.m_rotation);
+    SetNiPoint3FromHkVector4_00458620(&pkOut->m_Translate, reinterpret_cast<const hkVector4*>(&kTransform.m_vTranslation));
 }
 
-namespace fnv_00c9ecb0 {
+namespace fnv_CopyCinfo {
 struct HingeVectorSet
 {
     int unk00;
@@ -557,10 +557,10 @@ struct HingeVectorSet
     int unk14;
     int unk18;
     int unk1C;
-    bhkLimitedHingeVector_blk_00c80000_od_o2_nood_variant m_akVectors[4];
+    CopyActionCinfo_bhkLimitedHingeVector_blk_od_o2_nood_variant m_akVectors[4];
 };
 
-struct FUN_00c9ecb0_cls
+struct bhkShapePhantom_View
 {
     void bhkWorldObject_CopyCinfo(HingeVectorSet* arInfo);
     void bhkShapePhantom_GetTransform(hkMatrix4& arTrans);
@@ -570,33 +570,33 @@ struct FUN_00c9ecb0_cls
 // The original local SIMD representation triggered /GS for this function.
 #pragma strict_gs_check(push, on)
 // @fnv 0x00c9ecb0
-// src: COMMUNITY 0x00c9ecb0
+// src: XBOX_RETAIL_PDB 0x00c9ecb0
 // pdb: bhkShapePhantom::CopyCinfo | bhkShapePhantom.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: hkt
-void FUN_00c9ecb0_cls::bhkShapePhantom_CopyCinfo(HingeVectorSet* arInfo)
+void bhkShapePhantom_View::bhkShapePhantom_CopyCinfo(HingeVectorSet* arInfo)
 {
     bhkWorldObject_CopyCinfo(arInfo);
     // The callee fills this scratch matrix without constructing its columns.
     __m128 matrixStorage[4];
     hkMatrix4& m = reinterpret_cast<hkMatrix4&>(matrixStorage);
     bhkShapePhantom_GetTransform(m);
-    bhkLimitedHingeVector_blk_00c80000_od_o2_nood_variant* vectors = arInfo->m_akVectors;
+    CopyActionCinfo_bhkLimitedHingeVector_blk_od_o2_nood_variant* vectors = arInfo->m_akVectors;
     vectors[0].SetQuaternionComponentsFromVector(m.m_col0.m_vComponents.m128_f32);
     vectors[1].SetQuaternionComponentsFromVector(m.m_col1.m_vComponents.m128_f32);
     vectors[2].SetQuaternionComponentsFromVector(m.m_col2.m_vComponents.m128_f32);
     vectors[3].SetQuaternionComponentsFromVector(m.m_col3.m_vComponents.m128_f32);
 }
 #pragma strict_gs_check(pop)
-}  // namespace fnv_00c9ecb0
+}  // namespace fnv_CopyCinfo
 
 #include <xmmintrin.h>
 extern "C" void _ReadWriteBarrier(void);
-namespace fnv_00c88520 {
+namespace fnv_UpdateRigidBodyTransforms {
 struct Quaternion
 {
     float w, x, y, z;
-    void FUN_00a6df40(const NiTransform& rot);
+    void FromRotation(const NiTransform& rot);
 };
 struct SceneObject;
 struct CastObject
@@ -609,7 +609,7 @@ struct CastObject
             return unk10;
         return 0;
     }
-    CastObject* FUN_00653290(const void* type);
+    CastObject* GetbhkBlendCollisionObject(const void* type);
 };
 struct SceneObject
 {
@@ -647,9 +647,9 @@ struct LockObject
     void BSSpinLock_Lock(const char*);
 };
 
-extern char DAT_012043f8;
-extern unsigned int DAT_01267b80;
-extern unsigned int DAT_01267b84;
+extern char ms_kRTTI_012043f8_2;
+extern unsigned int g_kPhysicsSyncLock;
+extern unsigned int g_uiTransformUpdateDepth;
 
 Wrapper* __cdecl bhkUtilFunctions_FindNextCollisionObject(SceneObject*);
 void __cdecl GetTransformRecursive(SceneObject*, SceneObject*, NiTransform*);
@@ -657,7 +657,7 @@ void __cdecl HK2NI_00624ad0(NiTransform*, hkMatrix4*);
 void __cdecl NI2HK(hkVector4&, const NiPoint3&);
 
 // @fnv 0x00c88520
-// src: COMMUNITY 0x00c88520
+// src: XBOX_RETAIL_PDB 0x00c88520
 // pdb: WeaponObject::UpdateRigidBodyTransforms | WeaponObject.obj | retail, upstream name already matches, high
 // pdb params: apObject, apParent
 // pdb locals: pweaponObject, pparentRB, pparentCol, pweapRB, pweapCol, hkr, parentTransform, niq, weaponObjectTransform, hkv, hktrans, parentToWeaponTransform
@@ -667,7 +667,7 @@ void __cdecl WeaponObject_UpdateRigidBodyTransforms(SceneObject* apObject, Scene
     SceneObject* source = p->GetSource();
     _ReadWriteBarrier();
     SceneObject* destination = p->GetDestination();
-    CastObject* cast = apParent && apParent->unk1c ? apParent->unk1c->FUN_00653290(&DAT_012043f8) : 0;
+    CastObject* cast = apParent && apParent->unk1c ? apParent->unk1c->GetbhkBlendCollisionObject(&ms_kRTTI_012043f8_2) : 0;
     _ReadWriteBarrier();
     SceneObject* body = cast->GetBody();
     if (destination && body && source && apParent && apParent->unk18)
@@ -684,9 +684,9 @@ void __cdecl WeaponObject_UpdateRigidBodyTransforms(SceneObject* apObject, Scene
         HK2NI_00624ad0(&converted, &world);
         converted.m_fScale = apParent->unk98;
         GetTransformRecursive(source, apParent, &relative);
-        NiTransform combined = converted.FUN_0062c250(relative);
+        NiTransform combined = converted.Multiply_0062c250(relative);
         Quaternion q;
-        q.FUN_00a6df40(combined);
+        q.FromRotation(combined);
         __m128 position;
         NI2HK(*reinterpret_cast<hkVector4*>(&position), reinterpret_cast<const NiPoint3&>(combined.m_Translate));
         __m128 rotation;
@@ -695,14 +695,14 @@ void __cdecl WeaponObject_UpdateRigidBodyTransforms(SceneObject* apObject, Scene
         rotation.m128_f32[2] = q.z;
         rotation.m128_f32[3] = q.w;
         reinterpret_cast<hkVector4*>(&rotation)->hkQuaternion_normalize();
-        reinterpret_cast<LockObject*>(&DAT_01267b80)->BSSpinLock_Lock(0);
+        reinterpret_cast<LockObject*>(&g_kPhysicsSyncLock)->BSSpinLock_Lock(0);
         ((void(__thiscall*)(SceneObject*, hkVector4*, hkVector4*))destination->vtable[58])(
             destination, reinterpret_cast<hkVector4*>(&position), reinterpret_cast<hkVector4*>(&rotation));
-        if (--DAT_01267b84 == 0)
-            DAT_01267b80 = 0;
+        if (--g_uiTransformUpdateDepth == 0)
+            g_kPhysicsSyncLock = 0;
     }
 }
-}  // namespace fnv_00c88520
+}  // namespace fnv_UpdateRigidBodyTransforms
 
 #include <string.h>
 #include "../../include/MemoryManager.h"
@@ -763,19 +763,19 @@ __forceinline void StrArr::AppendInline(char* value)
     }
     m_pBase[index] = value;
 }
-struct KeyData : BaseCall_blk_00c80000_od_o2_nood_variant
+struct KeyData : NiTimeController_BaseCall_blk_od_o2_nood_variant
 {
     NiPoint3* keys;
     unsigned int unk40, unk44;
     unsigned int count;
     void bhkBlendController_GetViewerStrings(StrArr* apStrings);
 };
-class GlobalObjectO2_00a7b610
+class ConstructRtti_GlobalObjectO2
 {
   public:
     const char* name;
 };
-extern GlobalObjectO2_00a7b610 g_012681f0;
+extern ConstructRtti_GlobalObjectO2 g_kBlendControllerRTTI;
 char* NiViewerStrings_NiGetViewerString_Title(const char*);
 char* NiGetViewerString_00a7d510(const char*, unsigned int);
 int _sprintf_s(char*, unsigned int, const char*, ...);
@@ -783,15 +783,15 @@ int _strcpy_s(char*, unsigned int, const char*);
 extern MemoryManager g_memoryManager;
 
 // @fnv 0x00c9bbb0
-// src: XBOX_PDB 0x00c9bbb0
+// src: XBOX_RETAIL_PDB 0x00c9bbb0
 // pdb: bhkBlendController::GetViewerStrings | bhkBlendController.obj | retail, string-set bridge, high
 // pdb params: apStrings
 // pdb locals: tempMemContext, I, pstring, iStringLen, pstr, rkey
 void KeyData::bhkBlendController_GetViewerStrings(StrArr* apStrings)
 {
     MemContextGuard kGuard(16);
-    FUN_00a6d830(apStrings);
-    apStrings->AddInline(NiViewerStrings_NiGetViewerString_Title(g_012681f0.name));
+    NiTimeController_GetViewerStrings(apStrings);
+    apStrings->AddInline(NiViewerStrings_NiGetViewerString_Title(g_kBlendControllerRTTI.name));
     unsigned int uiNumKeys = count;
     apStrings->AddInline(NiGetViewerString_00a7d510("iKeys", uiNumKeys));
     for (unsigned int i = 0; i < count; ++i)
@@ -1183,9 +1183,9 @@ struct TypeInfo
     TypeInfo* parent;
 };
 
-extern TypeInfo DAT_0126818c, DAT_01268158, DAT_012681f0, DAT_01267e64;
+extern TypeInfo bhkConstraint_ms_RTTI_0126818c, bhkAction_ms_RTTI, g_kBlendControllerRTTI_012681f0, g_kBlendCollisionRTTI9C_01267e64;
 
-extern const float DAT_01050de4, DAT_0101e2bc, DAT_01016248, DAT_01017718, DAT_01011d78;
+extern const float kFloat_m0p1_01050de4, kFloat_0p1_0101e2bc, kFloat_0p5_01016248, kFloat_3_01017718, g_fZeroE36120_01011d78;
 
 struct Backend
 {
@@ -1690,7 +1690,7 @@ struct ConstraintData
     int unkc0;
     float tau, damping;
 
-    void FUN_00cb8b60(Transform*, Transform*, __m128*, __m128*);
+    void SetLimitedHingeInWorldSpace(Transform*, Transform*, __m128*, __m128*);
 };
 
 
@@ -1728,9 +1728,9 @@ typedef hkLimitedHingeConstraintCinfo ConstraintInfo;
 
 void* Object_DispatchCommandFour(unsigned int);
 
-void FUN_00aa1450(void*);
+void ReleaseMemoryBlock(void*);
 
-struct FUN_00c88380
+struct bhkLimitedHingeConstraint_View
 {
 
     int* vtable;
@@ -1743,12 +1743,12 @@ struct FUN_00c88380
         return Object_DispatchCommandFour(n);
     }
 
-    static void operator delete(void* p)
+    static void operator delete(void* p, unsigned int size)
     {
-        FUN_00aa1450(p);
+        ReleaseMemoryBlock(p);
     }
 
-    FUN_00c88380(ConstraintInfo*);
+    bhkLimitedHingeConstraint_View(ConstraintInfo*);
 };
 
 void WeaponObject_UpdateRigidBodyTransforms(SceneNode*, SceneNode*);
@@ -1757,7 +1757,7 @@ CollisionWrapper* bhkUtilFunctions_FindNextCollisionObject(SceneNode*);
 
 __declspec(noalias) unsigned char bhkRigidBody_IsMotionTypeDynamic(int*);
 
-Transform* FUN_0056df80(Transform*, NiTransform*);
+Transform* FromHK(Transform*, NiTransform*);
 
 World* bhkWorld_Getbhk(World*);
 
@@ -1815,7 +1815,7 @@ __forceinline unsigned char DynamicValue(const int& m)
     return bhkRigidBody_IsMotionTypeDynamic(const_cast<int*>(&m));
 }
 // @fnv 0x00c88a40
-// src: COMMUNITY 0x00c88a40
+// src: XBOX_RETAIL_PDB 0x00c88a40
 // pdb: WeaponObject::Constrain | WeaponObject.obj | retail, upstream name already matches, high
 // pdb params: abEnable, aOwnerFilter, apFrom, apTo, abDefaultKeyframed
 // pdb locals: tempMemContext, psourceCol, ptargetCol, prbb, pacList, bhasChain, prba, pitem, pdata, pcon, pact, xAxisWorld, ph, pw, fixPointb, phkw, ci, ifilter, pivot, axis, fixPointa, emotion, pblendCol
@@ -1859,7 +1859,7 @@ void __cdecl WeaponObject_Constrain(bool abEnable, Filter aOwnerFilter, SceneNod
                 if (!listObject)
                     break;
 
-                if (AsType(listObject, &DAT_0126818c))
+                if (AsType(listObject, &bhkConstraint_ms_RTTI_0126818c))
                 {
 
                     PhysicsObject* body;
@@ -1883,7 +1883,7 @@ void __cdecl WeaponObject_Constrain(bool abEnable, Filter aOwnerFilter, SceneNod
                 else
                 {
 
-                    if (AsType(listObject, &DAT_01268158) && listObject->bhkWorldObject_GethkWorld())
+                    if (AsType(listObject, &bhkAction_ms_RTTI) && listObject->bhkWorldObject_GethkWorld())
                         listObject->Detach();
                 }
 
@@ -1912,7 +1912,7 @@ void __cdecl WeaponObject_Constrain(bool abEnable, Filter aOwnerFilter, SceneNod
 
                         long motionType;
 
-                        Controller* controller = resolvedSecond->host->NiObjectNET_GetController(&DAT_012681f0);
+                        Controller* controller = resolvedSecond->host->NiObjectNET_GetController(&g_kBlendControllerRTTI_012681f0);
 
                         if (controller && controller->count)
                         {
@@ -1962,13 +1962,13 @@ void __cdecl WeaponObject_Constrain(bool abEnable, Filter aOwnerFilter, SceneNod
                 __m128 convertedStorage[4];
                 Transform& convertedTransform = reinterpret_cast<Transform&>(convertedStorage);
 
-                FUN_0056df80(&convertedTransform, &apFrom->transform);
+                FromHK(&convertedTransform, &apFrom->transform);
 
                 sourceTransform.hkRotation_renormalize();
 
                 targetTransform.hkRotation_renormalize();
 
-                info.data->tau = DAT_01050de4;
+                info.data->tau = kFloat_m0p1_01050de4;
 
                 info.data->damping = 0.1f;
 
@@ -1994,9 +1994,9 @@ void __cdecl WeaponObject_Constrain(bool abEnable, Filter aOwnerFilter, SceneNod
 
                 Normalize3(axis.q);
 
-                info.data->FUN_00cb8b60(&sourceTransform, &targetTransform, &sourceTransform.r[3], &axis.q);
+                info.data->SetLimitedHingeInWorldSpace(&sourceTransform, &targetTransform, &sourceTransform.r[3], &axis.q);
 
-                FUN_00c88380* newConstraint = new FUN_00c88380(&info);
+                bhkLimitedHingeConstraint_View* newConstraint = new bhkLimitedHingeConstraint_View(&info);
 
                 sourceBody->bhkRigidBody_AddActCon(newConstraint);
 
@@ -2017,7 +2017,7 @@ void __cdecl WeaponObject_Constrain(bool abEnable, Filter aOwnerFilter, SceneNod
 
                     SceneNode* fallbackNode;
 
-                    fallbackNode = NiObject_DynamicCast(&DAT_01267e64, resolvedSecond);
+                    fallbackNode = NiObject_DynamicCast(&g_kBlendCollisionRTTI9C_01267e64, resolvedSecond);
 
                     if (fallbackNode)
                         world = fallbackNode->world;
@@ -2225,9 +2225,9 @@ inline unsigned int RigidBody::GetFilter()
     }
     return 0;
 }
-extern unsigned int DAT_012683f4;
-extern float DAT_011b1210[32];
-extern float DAT_01015f5c, DAT_011b0f88, DAT_011b0f8c, DAT_011afe64;
+extern unsigned int bhkForceController_ms_RTTI_012683f4;
+extern float g_afKnockDownLayerSpeed[32];
+extern float g_fMaxFallDistance80F_01015f5c, g_fKnockDownDirectionScale, g_fKnockDownForceAmount, g_fAccumulatedDeltaTime;
 hkVector4& NI2HK(hkVector4& arhkTran, const NiPoint3& arNiTran);
 void bhkForceController_TestForce2(NiAVObject* apObject, const hkVector4& arForce, float afEndTime);
 struct PhysicsMotion
@@ -2252,7 +2252,7 @@ union KeyVectorStorage
     __m128 vector;
 };
 // @fnv 0x00c9b670
-// src: XBOX_PDB 0x00c9b670
+// src: XBOX_RETAIL_PDB 0x00c9b670
 // pdb: bhkBlendController::DoKnockDown | bhkBlendController.obj | retail, upstream name already matches, high
 // pdb params: apObject, arDirection, abKill, afTime, abNoForce
 // pdb locals: pc, pnode, epart, prb, fendTime, ifilter, pcon, fgain, fvelGain, keys, I, pfcon, plist, pnewHead, pac, frc, hkforce, pc1
@@ -2264,15 +2264,15 @@ void __cdecl bhkBlendController_DoKnockDown(NiAVObject* apObject, const NiPoint3
     {
         CollisionObject* collision = 0;
         if (apObject->m_spCollisionObject.m_pObject)
-            collision = (CollisionObject*)((NiObject*)apObject->m_spCollisionObject.m_pObject)->DynamicCast((const NiRTTI*)&DAT_01267e64);
+            collision = (CollisionObject*)((NiObject*)apObject->m_spCollisionObject.m_pObject)->DynamicCast((const NiRTTI*)&g_kBlendCollisionRTTI9C_01267e64);
         if (collision)
         {
             collision->ApplyMotion();
             unsigned int filter = 0;
             if (collision->rigidBody)
                 filter = collision->rigidBody->GetFilter();
-            float speed = DAT_011b1210[(filter >> 8) & 31];
-            KeyedTimeController* controller = static_cast<KeyedTimeController*>(apObject->GetController((const NiRTTI*)&DAT_012681f0));
+            float speed = g_afKnockDownLayerSpeed[(filter >> 8) & 31];
+            KeyedTimeController* controller = static_cast<KeyedTimeController*>(apObject->GetController((const NiRTTI*)&g_kBlendControllerRTTI_012681f0));
             if (controller && speed >= 0.0f)
             {
                 if (!abNoForce)
@@ -2303,14 +2303,14 @@ void __cdecl bhkBlendController_DoKnockDown(NiAVObject* apObject, const NiPoint3
                         controller->m_uiObjectFlags = (controller->m_uiObjectFlags & 0xfef5) | 0xc5;
                         controller->m_fPhase = 0.0f;
                         controller->m_fFrequency = 1.0f;
-                        controller->Start(DAT_01015f5c);
+                        controller->Start(g_fMaxFallDistance80F_01015f5c);
                     }
                     NiAVObject* active = const_cast<NiAVObject* volatile&>(apObject);
-                    if (!active->GetController((const NiRTTI*)&DAT_012683f4))
+                    if (!active->GetController((const NiRTTI*)&bhkForceController_ms_RTTI_012683f4))
                     {
-                        new (&sharedPoint) NiPoint3(reinterpret_cast<const NiPoint3&>(arDirection) * DAT_011b0f88);
+                        new (&sharedPoint) NiPoint3(reinterpret_cast<const NiPoint3&>(arDirection) * g_fKnockDownDirectionScale);
                         NiPoint3& scaled = sharedPoint;
-                        bhkForceController_TestForce2(active, NI2HK(reinterpret_cast<hkVector4&>(work.vector), scaled), DAT_011b0f8c);
+                        bhkForceController_TestForce2(active, NI2HK(reinterpret_cast<hkVector4&>(work.vector), scaled), g_fKnockDownForceAmount);
                     }
                 }
                 else
@@ -2321,7 +2321,7 @@ void __cdecl bhkBlendController_DoKnockDown(NiAVObject* apObject, const NiPoint3
         }
         else if (apObject->m_spCollisionObject.m_pObject)
         {
-            CollisionObject* fallback = (CollisionObject*)((NiObject*)apObject->m_spCollisionObject.m_pObject)->DynamicCast((const NiRTTI*)&DAT_012043f8);
+            CollisionObject* fallback = (CollisionObject*)((NiObject*)apObject->m_spCollisionObject.m_pObject)->DynamicCast((const NiRTTI*)&ms_kRTTI_012043f8_2);
             if (fallback && fallback->rigidBody)
             {
                 RigidBody* body = fallback->rigidBody;
@@ -2332,9 +2332,9 @@ void __cdecl bhkBlendController_DoKnockDown(NiAVObject* apObject, const NiPoint3
                     body->SetBodyMotion(1);
                     if (!abNoForce)
                     {
-                        new (&sharedPoint) NiPoint3(reinterpret_cast<const NiPoint3&>(arDirection) * DAT_011b0f88);
+                        new (&sharedPoint) NiPoint3(reinterpret_cast<const NiPoint3&>(arDirection) * g_fKnockDownDirectionScale);
                         NiPoint3& scaled = sharedPoint;
-                        ((PhysicsMotion*)body->body)->ApplyImpulse(DAT_011afe64, NI2HK(reinterpret_cast<hkVector4&>(work.vector), scaled));
+                        ((PhysicsMotion*)body->body)->ApplyImpulse(g_fAccumulatedDeltaTime, NI2HK(reinterpret_cast<hkVector4&>(work.vector), scaled));
                     }
                 }
             }

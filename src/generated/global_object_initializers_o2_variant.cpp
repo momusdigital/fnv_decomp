@@ -7,58 +7,58 @@
 // are named after their constructor address. Excluded from the runtime hook (they run only at CRT startup).
 #include "original_global_object_initializers.h"
 extern void __cdecl SettingT_BlendSettingCollection_InitCollection();
-extern int DAT_011cc694;
+extern int g_pBlendSettingCollection;
 int __cdecl SettingT_BlendSettingCollection_QCollection();
-struct FUN_006ffc90_shell
+struct ClearPackedBitFields_Class
 {
     int m_kPointA;
     int m_kPointB;
-    FUN_006ffc90_shell();
+    ClearPackedBitFields_Class();
 };
-extern void* DAT_010827e8;
-struct FUN_008699c0_shell
+extern void* NiTObjectArray_PAVTESObjectREFR_vtable;
+struct NiTObjectArray_TESObjectREFR_NiTObjectArray_Class
 {
-    void FUN_00869aa0(unsigned int maxSize, unsigned int growBy);
+    void ConstructObjectRefArray_Class(unsigned int maxSize, unsigned int growBy);
     void* NiTObjectArray_TESObjectREFR_NiTObjectArray(unsigned int maxSize, unsigned int growBy);
 };
-struct FUN_00869b10_shell
+struct NiTObjectArray_BipedAnim_NiTObjectArray_Class
 {
     void* m_vft;
     void* __thiscall NiTObjectArray_BipedAnim_NiTObjectArray(void* a, void* b);
 };
-struct FUN_00869bf0_holder
+struct ConstructBipedAnimArray_holder
 {
-    void __thiscall FUN_00869bf0(void* a, void* b);
+    void __thiscall ConstructBipedAnimArray_Class(void* a, void* b);
 };
 struct AX
 {
     void* m_vft;
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
 };
-extern void* DAT_0106ba6c;
-struct FUN_00869f00_shell
+extern void* BSSimpleArray_PAVNavMesh_vtable;
+struct ConstructNavMeshArray_Class
 {
     void* m_vft;
-    void* BSSimpleArray_NavMesh_1024_BSSimpleArray_NavMesh_1024_00869f00(unsigned int a, unsigned int b);
+    void* ConstructNavMeshArray(unsigned int a, unsigned int b);
 };
 
-extern int DAT_012024d4;
+extern int g_Object_012024d4;
 void __cdecl NiStaticDataManager_AddLibrary(void*, void*);
 void __cdecl NiParticleSDM_Init();
 void __cdecl NiParticleSDM_Shutdown();
 
-struct FUN_00c1ad50_class
+struct NiParticleSDM
 {
     void* NiParticleSDM_NiParticleSDM();
 };
 
 // @fnv 0x00c1ad50
-// src: COMMUNITY 0x00c1ad50
+// src: XBOX_RETAIL_PDB 0x00c1ad50
 // pdb: NiParticleSDM::NiParticleSDM | NiParticleSDM.obj | retail, upstream name already matches, high
-void* FUN_00c1ad50_class::NiParticleSDM_NiParticleSDM()
+void* NiParticleSDM::NiParticleSDM_NiParticleSDM()
 {
-    int count = DAT_012024d4;
-    ++DAT_012024d4;
+    int count = g_Object_012024d4;
+    ++g_Object_012024d4;
     if (!count)
         NiStaticDataManager_AddLibrary((void*)&NiParticleSDM_Init, (void*)&NiParticleSDM_Shutdown);
     return this;

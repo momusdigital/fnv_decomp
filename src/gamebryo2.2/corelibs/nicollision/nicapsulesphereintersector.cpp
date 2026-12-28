@@ -23,7 +23,7 @@ struct OriginDirectionPair
     NiPoint3 m_kLightVector;
 };
 
-struct S_00eaea50_Capsule
+struct NiCapsuleSphereIntersector_Capsule
 {
     int unk00;
     int unk04;
@@ -36,7 +36,7 @@ struct S_00eaea50_Capsule
     OriginDirectionPair m_kOriginDirectionPair;
 };
 
-struct S_00eaea50_Sphere
+struct NiCapsuleSphereIntersector_Sphere
 {
     int unk00;
     NiPoint3 m_kCenter;
@@ -44,7 +44,7 @@ struct S_00eaea50_Sphere
 
 float __cdecl DistanceSquaredToSegment(const NiPoint3& kPt, const OriginDirectionPair& kSeg, float& fParam);
 
-struct S_00eaea50
+struct NiCapsuleSphereIntersector
 {
     int unk00;
     int unk04;
@@ -60,8 +60,8 @@ struct S_00eaea50
     int unk2C;
     int unk30;
     int unk34;
-    S_00eaea50_Capsule* m_pkCapsule;
-    S_00eaea50_Sphere* m_pkSphere;
+    NiCapsuleSphereIntersector_Capsule* m_pkCapsule;
+    NiCapsuleSphereIntersector_Sphere* m_pkSphere;
     float m_fValue;
     float m_fParam;
 
@@ -69,11 +69,11 @@ struct S_00eaea50
 };
 
 // @fnv 0x00eaea50
-// src: GAMEBRYO_LIB 0x00eaea50
+// src: XBOX_RETAIL_PDB 0x00eaea50
 // pdb: NiCapsuleSphereIntersector::Pseudodistance | NiCapsuleSphereIntersector.obj | retail, upstream name already matches, high
 // pdb params: kV0, kV1, fTime
 // pdb locals: kMSegment, kMCenter, fPseudodistance
-float S_00eaea50::NiCapsuleSphereIntersector_Pseudodistance(const NiPoint3& kV0, const NiPoint3& kV1, float fTime)
+float NiCapsuleSphereIntersector::NiCapsuleSphereIntersector_Pseudodistance(const NiPoint3& kV0, const NiPoint3& kV1, float fTime)
 {
     OriginDirectionPair kSeg = m_pkCapsule->m_kOriginDirectionPair;
     kSeg.m_kStartPoint += kV0 * fTime;
@@ -86,11 +86,11 @@ struct SegmentMethods : OriginDirectionPair
 {
     NiPoint3 NiSegment_GetPoint(float parameter) const;
 };
-struct CapsuleGeometry : S_00eaea50_Capsule
+struct CapsuleGeometry : NiCapsuleSphereIntersector_Capsule
 {
     float m_fBoundRadius;
 };
-extern const NiPoint3 DAT_011a9484;
+extern const NiPoint3 xkUp_011a9484;
 inline NiPoint3 Difference(const NiPoint3& a, const NiPoint3& b)
 {
     return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -103,7 +103,7 @@ struct ContactGeometry
     NiPoint3 m_kPoint;
     NiPoint3 m_kPlaneNormal;
     CapsuleGeometry* m_pkCapsule;
-    S_00eaea50_Sphere* m_pkSphere;
+    NiCapsuleSphereIntersector_Sphere* m_pkSphere;
     float m_fValue;
     float m_fParam;
     void ComputeContactPoint(const NiPoint3& velocity0, const NiPoint3& velocity1);
@@ -135,6 +135,6 @@ void ContactGeometry::ComputeContactPoint(const NiPoint3& velocity0, const NiPoi
             m_kPlaneNormal.Unitize_004a0c10();
         }
         else
-            m_kPlaneNormal = DAT_011a9484;
+            m_kPlaneNormal = xkUp_011a9484;
     }
 }

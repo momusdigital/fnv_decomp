@@ -9,6 +9,7 @@
 
 // Loads a music type record: reads the header, then handles EDID, OBND, FNAM and ANAM chunks until no more chunks remain, returning true.
 // @fnv 0x00591550
+// src: XBOX_RETAIL_PDB 0x00591550
 // pdb: BGSMusicType::Load | BGSMusicType.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: itempint, chunkid, pMessage, pmessage, tF
@@ -55,6 +56,7 @@ unsigned int __cdecl GetRandomNumberInRange(int minimum, int maximum);
 
 // Prefixes the sound file with Data\\Music unless it ends in a backslash, then selects a random track index when tracks exist.
 // @fnv 0x00591410
+// src: XBOX_RETAIL_PDB 0x00591410
 // pdb: BGSMusicType::InitItem | BGSMusicType.obj | retail, upstream name already matches, high
 // pdb locals: pfilename, path, psource
 void BGSMusicType::InitItem()
@@ -90,13 +92,14 @@ void BGSMusicType::InitItem()
 
 struct MusicTypeDeletion : public BGSMusicType
 {
-    void* FUN_005912a0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls the BGSMusicType destructor and frees the object with operator delete when the low bit of flags is set.
 // @fnv 0x005912a0
+// src: EXE 0x005912a0
 // pdb: BGSMusicType::`scalar deleting destructor' | BGSMusicType.obj | retail, vtable slot, high
-void* MusicTypeDeletion::FUN_005912a0(unsigned int flags)
+void* MusicTypeDeletion::ScalarDeletingDestructor(unsigned int flags)
 {
     this->BGSMusicType::~BGSMusicType();
     if (flags & 1)
@@ -106,24 +109,25 @@ void* MusicTypeDeletion::FUN_005912a0(unsigned int flags)
 
 
 
-// Destructor for BGSMusicType that calls FUN_005913b0 to perform cleanup.
+// Destructor for BGSMusicType that calls ClearData to perform cleanup.
 // @fnv 0x00591320
+// src: XBOX_DEBUG_PDB 0x00591320
 // pdb: BGSMusicType::~BGSMusicType | BGSMusicType.obj | debug, upstream name already matches, high
 BGSMusicType::~BGSMusicType()
 {
     BGSMusicType_ClearData();
 }
 
-struct MusicTypeFileList_005913b0 : BGSMusicType
+struct BGSMusicType_MusicTypeFileList : BGSMusicType
 {
     void BGSMusicType_ClearData();
 };
 // Removes and frees every entry in m_kMusicFiles until the list is empty.
 // @fnv 0x005913b0
-// src: COMMUNITY 0x005913b0
+// src: XBOX_RETAIL_PDB 0x005913b0
 // pdb: BGSMusicType::ClearData | BGSMusicType.obj | retail, upstream name already matches, high
 // pdb locals: ptoDelete
-void MusicTypeFileList_005913b0::BGSMusicType_ClearData()
+void BGSMusicType_MusicTypeFileList::BGSMusicType_ClearData()
 {
     void* pEntry = 0;
     while (!pMusicFileList.IsEmpty())
@@ -138,7 +142,7 @@ void MusicTypeFileList_005913b0::BGSMusicType_ClearData()
 
 struct MusicSoundWriter : TESSoundFile
 {
-    void FUN_0048cea0();
+    void TESFullName_Save();
 };
 
 struct MusicSaveComponents
@@ -147,7 +151,7 @@ struct MusicSaveComponents
     MusicSoundWriter soundFile;
 };
 
-void TESForm_AddChunk_00485910(int chunk, float value);
+void AddChunk_00485910(int chunk, float value);
 
 struct MusicTypeWriter : BGSMusicType
 {
@@ -156,15 +160,15 @@ struct MusicTypeWriter : BGSMusicType
     void BGSMusicType_Save();
 };
 
-// Writes the music type save components by calling FUN_004855a0, the sound file writer, and FUN_00485910 with the MANA chunk and fVolumeScale.
+// Writes the music type save components by calling StartForm_Class, the sound file writer, and AddChunk with the MANA chunk and fVolumeScale.
 // @fnv 0x005916b0
-// src: XBOX_PDB 0x005916b0
+// src: XBOX_RETAIL_PDB 0x005916b0
 // pdb: BGSMusicType::Save | BGSMusicType.obj | retail, upstream name already matches, high
 void MusicTypeWriter::BGSMusicType_Save()
 {
     BeginFormRecord();
-    reinterpret_cast<MusicSaveComponents*>(this)->soundFile.FUN_0048cea0();
-    TESForm_AddChunk_00485910(0x4d414e41, fAttenuation);
+    reinterpret_cast<MusicSaveComponents*>(this)->soundFile.TESFullName_Save();
+    AddChunk_00485910(0x4d414e41, fAttenuation);
     FinishFormRecord();
 }
 
@@ -175,9 +179,9 @@ class MusicTypeCopyEntry : public BGSMusicType
     void BGSMusicType_Copy(TESForm* apCopy);
 };
 
-// Copies fVolumeScale from a BGSMusicType source and delegates the remaining copy to FUN_004851b0.
+// Copies fVolumeScale from a BGSMusicType source and delegates the remaining copy to CopyAllComponents.
 // @fnv 0x005916f0
-// src: XBOX_PDB 0x005916f0
+// src: XBOX_RETAIL_PDB 0x005916f0
 // pdb: BGSMusicType::Copy | BGSMusicType.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -202,7 +206,7 @@ struct MusicTypeCompareEntry : ::BGSMusicType
 
 // Returns true if the given form is not a BGSMusicType, or if its fVolumeScale or form component differs from this entry.
 // @fnv 0x00591740
-// src: XBOX_PDB 0x00591740
+// src: XBOX_RETAIL_PDB 0x00591740
 // pdb: BGSMusicType::Compare | BGSMusicType.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp

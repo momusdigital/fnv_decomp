@@ -31,7 +31,7 @@ class hkpVehicleDefaultAnalogDriverInput : public hkpVehicleDriverInput
     virtual ~hkpVehicleDefaultAnalogDriverInput();
 };
 
-struct FUN_00e43540_Arg1
+struct hkpVehicleDefaultAnalogDriverInput_calcAcceleratorInput_Arg1
 {
     int unk00;
     int unk04;
@@ -87,7 +87,7 @@ struct FUN_00e43540_Arg1
     unsigned char unkcc;
 };
 
-struct FUN_00e43540_Arg2
+struct hkpVehicleDefaultAnalogDriverInput_calcAcceleratorInput_Arg2
 {
     int unk00;
     int unk04;
@@ -95,15 +95,15 @@ struct FUN_00e43540_Arg2
     float unk0c;
 };
 
-class FUN_00e43540_cls : public hkpVehicleDefaultAnalogDriverInput
+class hkpVehicleDefaultAnalogDriverInput_calcAcceleratorInput_Class : public hkpVehicleDefaultAnalogDriverInput
 {
   public:
-    float hkpVehicleDefaultAnalogDriverInput_calcAcceleratorInput(int a0, FUN_00e43540_Arg1* a1, FUN_00e43540_Arg2* a2, int a3);
+    float hkpVehicleDefaultAnalogDriverInput_calcAcceleratorInput(int a0, hkpVehicleDefaultAnalogDriverInput_calcAcceleratorInput_Arg1* a1, hkpVehicleDefaultAnalogDriverInput_calcAcceleratorInput_Arg2* a2, int a3);
 };
 
 // @fnv 0x00e43540
 // src: HAVOK_LIB 0x00e43540
-float FUN_00e43540_cls::hkpVehicleDefaultAnalogDriverInput_calcAcceleratorInput(int aiUnused, FUN_00e43540_Arg1* a1, FUN_00e43540_Arg2* a2, int aiUnused2)
+float hkpVehicleDefaultAnalogDriverInput_calcAcceleratorInput_Class::hkpVehicleDefaultAnalogDriverInput_calcAcceleratorInput(int aiUnused, hkpVehicleDefaultAnalogDriverInput_calcAcceleratorInput_Arg1* a1, hkpVehicleDefaultAnalogDriverInput_calcAcceleratorInput_Arg2* a2, int aiUnused2)
 {
     float v;
     if (a1->unkcc != 0 && m_autoReverse != 0)
@@ -164,6 +164,7 @@ struct VehicleInput
 
 // Fills output with the results of calculateX, calculateY, calculateZ and calculateButton, and copies status->unk10 into output->autoReverse.
 // @fnv 0x00e435f0
+// src: XBOX_RETAIL_PDB 0x00e435f0
 // pdb: hkpVehicleDefaultAnalogDriverInput::calcDriverInput | hkpVehicleDefaultAnalogDriverInput.obj | retail, vtable slot, high
 // pdb params: deltaTime, vehicle, deviceStatus, filteredInputOut
 void VehicleInput::CalculateOutput(float deltaTime, void* vehicle, VehicleStatus* deviceStatus, VehicleOutput* filteredInputOut)
@@ -258,14 +259,14 @@ class hkpVehicleDriverInputAnalogStatus : public hkReferencedObject
     hkBool m_reverseButtonPressed; // src: XBOX_RETAIL_PDB +0x11 (old: m_bReverseButtonPressed)
 
     virtual ~hkpVehicleDriverInputAnalogStatus();
-    hkpVehicleDriverInputAnalogStatus* clone_00e43a60() const;
+    hkpVehicleDriverInputAnalogStatus* clone() const;
 };
 
 // Allocates a new hkpVehicleDriverInputAnalogStatus, copies the current object into it, and returns the pointer to the copy.
 // @fnv 0x00e43a60
-// src: HAVOK_LIB 0x00e43a60
+// src: XBOX_RETAIL_PDB 0x00e43a60
 // pdb: hkpVehicleDriverInputAnalogStatus::clone | hkpVehicleDefaultAnalogDriverInput.obj | retail, vtable slot, high
-hkpVehicleDriverInputAnalogStatus* hkpVehicleDriverInputAnalogStatus::clone_00e43a60() const
+hkpVehicleDriverInputAnalogStatus* hkpVehicleDriverInputAnalogStatus::clone() const
 {
     hkpVehicleDriverInputAnalogStatus* p = new hkpVehicleDriverInputAnalogStatus;
     *p = *this;
@@ -273,7 +274,7 @@ hkpVehicleDriverInputAnalogStatus* hkpVehicleDriverInputAnalogStatus::clone_00e4
 }
 
 #include <math.h>
-namespace fnv_00e436b0 {
+namespace fnv_GetOutput {
 typedef float hkReal;
 
 struct AnalogStatus
@@ -321,9 +322,9 @@ hkReal AnalogDriverInput::GetOutput(hkReal deltaTime, const void* vehicle, const
     const hkReal v = changeY + (fAbsPositionX - m_fSlopeUp) * secondSlope;
     return v * sign;
 }
-}  // namespace fnv_00e436b0
+}  // namespace fnv_GetOutput
 
-// Exe 0x00e43780 FUN_00e43780: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e43780 calcTryingToReverse: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef struct __declspec(intrin_type) __declspec(align(16)) {
     float f0, f1, f2, f3;
@@ -346,12 +347,12 @@ extern "C"
     LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
 }
 
-__declspec(selectany) extern const float DAT_01011d78 = 0.0f;
-__declspec(selectany) extern const float DAT_01016248 = 0.5f;
-extern const float DAT_01017718 = 3.0f;
-__declspec(selectany) extern const float DAT_0104da4c = 1.1920928955078125e-07f;
-extern const float DAT_010ebf10 = 1.38888896f;
-extern const double DAT_0101ffa0 = 0.10000000149011612;
+__declspec(selectany) extern const float g_fZeroE36120_01011d78 = 0.0f;
+__declspec(selectany) extern const float kFloat_0p5_01016248 = 0.5f;
+extern const float kFloat_3_01017718 = 3.0f;
+__declspec(selectany) extern const float LC_EPS = 1.1920928955078125e-07f;
+extern const float kFloat_1p38889 = 1.38888896f;
+extern const double g_thresholdA = 0.10000000149011612;
 
 namespace e43780 {
 struct HkVec
@@ -421,9 +422,9 @@ static __forceinline ButtonResult makeBtn(unsigned char v)
 static __forceinline LocalM128 sqrtInv(LocalM128 x)
 {
     LocalM128 r = _mm_rsqrt_ss(x);
-    LocalM128 nr = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248), r),
-                           _mm_sub_ss(_mm_set_ss(DAT_01017718), _mm_mul_ss(_mm_mul_ss(x, r), r)));
-    return _mm_andnot_ps(_mm_cmpeq_ss(x, _mm_set_ss(DAT_01011d78)), nr);
+    LocalM128 nr = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248), r),
+                           _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), _mm_mul_ss(_mm_mul_ss(x, r), r)));
+    return _mm_andnot_ps(_mm_cmpeq_ss(x, _mm_set_ss(g_fZeroE36120_01011d78)), nr);
 }
 
 static __forceinline LocalM128 reduce3(LocalM128 m)
@@ -456,7 +457,7 @@ class Cls : public hkpVehicleDefaultAnalogDriverInput
 
 // Returns input->m_flag unless m_bAutoReverse is set, then picks a ButtonResult from the gear flag, filter value, a vector length and a normalized dot product.
 // @fnv 0x00e43780
-// src: HAVOK_SRC 0x00e43780
+// src: XBOX_RETAIL_PDB 0x00e43780
 // pdb: hkpVehicleDefaultAnalogDriverInput::calcTryingToReverse | hkpVehicleDefaultAnalogDriverInput.obj | retail, upstream name already matches, high
 // pdb params: deltaTime, vehicle, deviceStatus, FilteredDriverInputOutputOut
 ButtonResult Cls::hkpVehicleDefaultAnalogDriverInput_calcTryingToReverse(int deltaTime, StatusX* vehicle, InputX* deviceStatus, int FilteredDriverInputOutputOut)
@@ -473,13 +474,13 @@ ButtonResult Cls::hkpVehicleDefaultAnalogDriverInput_calcTryingToReverse(int del
     float len;
     _mm_store_ss(&len, _mm_sqrt_ss(reduce3(_mm_mul_ps(pos.quad(), pos.quad()))));
 
-    bool bLess = len < DAT_010ebf10;
+    bool bLess = len < kFloat_1p38889;
 
     unsigned char res;
-    if (deviceStatus->m_uiFilterValue > DAT_0101ffa0)
+    if (deviceStatus->m_uiFilterValue > g_thresholdA)
     {
         res = 1;
-        if (len > DAT_0104da4c)
+        if (len > LC_EPS)
         {
             HkVec bodyPos = vehicle->m_pChassisCollidable->m_pos;
             LocalM128 q = rotateDir(veh, bodyPos);
@@ -491,7 +492,7 @@ ButtonResult Cls::hkpVehicleDefaultAnalogDriverInput_calcTryingToReverse(int del
             float fDot;
             _mm_store_ss(&fDot, reduce3(_mm_mul_ps(nq, np)));
 
-            if (fDot < DAT_0104da4c)
+            if (fDot < LC_EPS)
             {
                 return makeBtn(1);
             }

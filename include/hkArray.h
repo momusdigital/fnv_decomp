@@ -13,7 +13,7 @@
 //   hkInplaceArray<T, N, A>    : hkArray<T, A> + T m_storage[N]
 // Unit stand-ins: HavokElementArray<T> == hkArrayBase<T>; hkArr<T>, hkArrayQ<T>, hkArrayRaw<T> and the plain
 // `struct hkArray { T* m_data; int m_iElementCount; int m_iCapacityState; }` copies == hkArray<T>;
-// RouterHeapAllocatorProvider == hkContainerHeapAllocator; FUN_00c908c0 == hkArrayUtil::_reserve.
+// RouterHeapAllocatorProvider == hkContainerHeapAllocator; reserve == hkArrayUtil::_reserve.
 // Member names follow the units (m_iElementCount == m_size, m_iCapacityState == m_capacityAndFlags,
 // GetLogicalSize == getSize, GrowArrayCapacity == _reserve). The members are public here (protected in Havok)
 // because the units read them directly; access does not change layout or code.

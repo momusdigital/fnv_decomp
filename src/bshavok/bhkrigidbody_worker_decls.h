@@ -12,11 +12,11 @@
 #include "NiPoint3.h"
 class NiQuaternion;
 
-extern __declspec(align(16)) float DAT_01267e30;
-extern __declspec(align(16)) float DAT_012683b0;
-extern NiRTTI DAT_012681c0;
-extern float DAT_01022958;
-extern float DAT_010c60d8;
+extern __declspec(align(16)) float g_vZero_01267e30;
+extern __declspec(align(16)) float g_kIdentityQuaternion;
+extern NiRTTI g_kPSRTTI_RigidBody_012681c0;
+extern float kFloat_10000_01022958;
+extern float kFloat_31p4159;
 
 
 class WorldPhysicsSettings

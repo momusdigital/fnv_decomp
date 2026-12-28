@@ -16,7 +16,7 @@ public:
     class RepairItemList : public ListBox_ItemChange___
     {
     public:
-        void* FUN_007a1910();
+        void* GetSelectedData_007a1910();
         void ListBox_ItemChange_Traverse(bool (__cdecl*)(void*, void*), void*, int);
         void ListBox_ItemChange_Traverse(void (__cdecl*)(Tile*, void*), int, int);
         void PopulateInventoryList(RepairPlayer*, bool (__cdecl*)(Holder*), int, int, int, int);
@@ -63,7 +63,7 @@ public:
     virtual void HandleMouseoverTileAlt(unsigned int, Tile*);
     virtual int GetClass();
 
-    int GetMenuID_007b74c0();
+    int ScalarDeletingDestructor();
     bool CompanionWheelMenu_IsWellFormedMenu();
     void UpdateRepairServiceTiles(int aiID, Tile* apTarget);
     void RefreshRepairMenu();

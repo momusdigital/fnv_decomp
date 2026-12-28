@@ -2,7 +2,7 @@
 
 // Keep the deleting wrapper at 0x005a63c0 distinct from the real
 // TESImageSpace wrapper at 0x0052b380; their destructor targets differ.
-#define TESImageSpace TESImageSpace_005a63c0
+#define TESImageSpace Destroy_005a63c0
 #include "../../include/BSStringT.h"
 #include "tesglobal_layout.h"
 #include "../../include/TESFile.h"
@@ -16,6 +16,7 @@
 
 // Reads a TESGlobal record from the file, handling EDID, OBND, FNAM and FLTV chunks until the chunk list ends.
 // @fnv 0x005a64b0
+// src: XBOX_RETAIL_PDB 0x005a64b0
 // pdb: TESGlobal::Load | TESGlobal.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage
@@ -57,6 +58,7 @@ bool TESGlobal::Load(TESFile* apFile)
 
 
 // @fnv 0x0052b310
+// src: XBOX_RETAIL_PDB 0x0052b310
 // pdb: TESImageSpace::TESImageSpace | TESImageSpace.obj | retail, call graph, high
 TESImageSpace::TESImageSpace()
 {
@@ -66,6 +68,7 @@ TESImageSpace::TESImageSpace()
 
 // Sets the global's editor ID, then returns true.
 // @fnv 0x005a63a0
+// src: XBOX_RETAIL_PDB 0x005a63a0
 // pdb: TESGlobal::SetFormEditorID | TESGlobal.obj | retail, vtable slot, high
 // pdb params: apEditorID
 bool TESGlobal::SetEditorID_AtRuntime(char const* apEditorID)
@@ -75,20 +78,22 @@ bool TESGlobal::SetEditorID_AtRuntime(char const* apEditorID)
 }
 
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
-void __cdecl _FUN_00485910(unsigned int, float);
+void __cdecl AddChunk(unsigned int, float);
 
 // Writes the global's type and value chunks.
 // @fnv 0x005a6460
+// src: XBOX_RETAIL_PDB 0x005a6460
 // pdb: TESGlobal::Save | TESGlobal.obj | retail, vtable slot, high
 void TESGlobal::SaveForm()
 {
     TESForm::BeginFormRecord();
     TESForm_AddChunk_3(0x4D414E46, cType);
-    _FUN_00485910(0x56544C46, fValue);
+    AddChunk(0x56544C46, fValue);
     TESForm::FinishFormRecord();
 }
 
 // @fnv 0x005a65e0
+// src: XBOX_RETAIL_PDB 0x005a65e0
 // pdb: TESGlobal::Copy | TESGlobal.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pCopy
@@ -104,6 +109,7 @@ void TESGlobal::CopyFrom(const TESForm* apCopy)
 
 // Returns true when the other form is not a global or its base data, type or value differs.
 // @fnv 0x005a6640
+// src: XBOX_RETAIL_PDB 0x005a6640
 // pdb: TESGlobal::Compare | TESGlobal.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pComp
@@ -122,6 +128,7 @@ bool TESGlobal::Compare(TESForm* apCompare)
 }
 
 // @fnv 0x005a63f0
+// src: XBOX_DEBUG_PDB 0x005a63f0
 // pdb: TESGlobal::~TESGlobal | TESGlobal.obj | debug, upstream name already matches, high
 TESGlobal::~TESGlobal()
 {

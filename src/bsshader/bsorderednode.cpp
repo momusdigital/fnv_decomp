@@ -51,6 +51,7 @@ class BSOrderedNode : public NiNode
 };
 // Calls NiNode::LoadBinary, loads bound from the stream, and reads staticBound when stream.version() > 23, otherwise sets it to true.
 // @fnv 0x00bc2e80
+// src: XBOX_RETAIL_PDB 0x00bc2e80
 // pdb: BSOrderedNode::LoadBinary | BSOrderedNode.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void BSOrderedNode::LoadBinary(NiStream& kStream)
@@ -132,7 +133,7 @@ void DummyNode::BSOrderedNode_OnVisible(NiCullingProcess* arCuller)
     if (staticBound)
     {
         NiPoint3 centre;
-        xform.ComputeValue_00524c40(&centre, &bound);
+        xform.position_00524c40(&centre, &bound);
 
         // The original fills this storage without calling the NiBound constructor.
         NiSphere storage;
@@ -172,7 +173,7 @@ struct SpawnedObject
     SpawnedObject();
 };
 
-class FUN_00bc2e00_cls
+class CreateClone_Class
 {
   public:
     void CopyTailFields(SpawnedObject* obj, void* arg);
@@ -185,7 +186,7 @@ class FUN_00bc2e00_cls
 // pdb: BSOrderedNode::CreateClone | BSOrderedNode.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
-SpawnedObject* FUN_00bc2e00_cls::BSOrderedNode_CreateClone(void* kCloning)
+SpawnedObject* CreateClone_Class::BSOrderedNode_CreateClone(void* kCloning)
 {
     SpawnedObject* obj = 0;
     obj = new SpawnedObject();
@@ -193,7 +194,7 @@ SpawnedObject* FUN_00bc2e00_cls::BSOrderedNode_CreateClone(void* kCloning)
     return obj;
 }
 
-struct FUN_00bc2ee0_cls : NiNode
+struct SaveBinary_Class : NiNode
 {
     NiBound bound;
     bool staticBound;
@@ -207,7 +208,7 @@ struct FUN_00bc2ee0_cls : NiNode
 // src: XBOX_RETAIL_PDB 0x00bc2ee0
 // pdb: BSOrderedNode::SaveBinary | BSOrderedNode.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void FUN_00bc2ee0_cls::BSOrderedNode_SaveBinary(NiStream& kStream)
+void SaveBinary_Class::BSOrderedNode_SaveBinary(NiStream& kStream)
 {
     NiNode_SaveBinary(kStream);
     bound.LoadBinary(kStream);
@@ -215,7 +216,7 @@ void FUN_00bc2ee0_cls::BSOrderedNode_SaveBinary(NiStream& kStream)
     kStream.Istr().BinaryRead(static_cast<void*>(&staticBound), 1);
 }
 
-struct S_00bc2f30_Arr
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr
 {
     int unk00;
     int unk04;
@@ -223,17 +224,17 @@ struct S_00bc2f30_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char*&);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int);
+    void SetAt_0096ae90(unsigned int, char*&);
 };
-struct S_00bc2f30_Base
+struct NiNode_Base
 {
-    void NiNode_GetViewerStrings(S_00bc2f30_Arr* a);
+    void NiNode_GetViewerStrings(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr* a);
 };
 extern const char* BSOrderedNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01201f84 (old: DAT_01201f84/g_01201f84)
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* s);
 char* __cdecl NiGetViewerString(const char* pcPrefix, ...);
-struct S_00bc2f30_Cls : S_00bc2f30_Base
+struct BSOrderedNode_View : NiNode_Base
 {
     int unk00;
     int unk04;
@@ -268,31 +269,31 @@ struct S_00bc2f30_Cls : S_00bc2f30_Base
     int unkA8;
     NiBound mAC;
     unsigned char mBC;
-    void BSOrderedNode_GetViewerStrings(S_00bc2f30_Arr* pkStrings);
+    void BSOrderedNode_GetViewerStrings(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr* pkStrings);
 };
-__forceinline void S_00bc2f30_Add(S_00bc2f30_Arr* a, char* s)
+__forceinline void GetViewerStrings_Add(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->FUN_0096ad30(i + a->growBy);
-    a->FUN_0096ae90(i, s);
+        a->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(i + a->growBy);
+    a->SetAt_0096ae90(i, s);
 }
 // @fnv 0x00bc2f30
 // src: XBOX_RETAIL_PDB 0x00bc2f30
 // pdb: BSOrderedNode::GetViewerStrings | BSOrderedNode.obj | retail, unique string literal, high
 // pdb params: pkStrings
 // pdb locals: kboundWorldCenter, bound
-void S_00bc2f30_Cls::BSOrderedNode_GetViewerStrings(S_00bc2f30_Arr* pkStrings)
+void BSOrderedNode_View::BSOrderedNode_GetViewerStrings(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr* pkStrings)
 {
     NiNode_GetViewerStrings(pkStrings);
-    S_00bc2f30_Add(pkStrings, NiViewerStrings_NiGetViewerString_Title(BSOrderedNode_ms_RTTI));
-    S_00bc2f30_Add(pkStrings, NiGetViewerString("bHasStaticBound", mBC));
+    GetViewerStrings_Add(pkStrings, NiViewerStrings_NiGetViewerString_Title(BSOrderedNode_ms_RTTI));
+    GetViewerStrings_Add(pkStrings, NiGetViewerString("bHasStaticBound", mBC));
     NiPoint3 sortVec;
-    m68.ComputeValue_00524c40(&sortVec, reinterpret_cast<const NiSphere*>(&mAC));
+    m68.position_00524c40(&sortVec, reinterpret_cast<const NiSphere*>(&mAC));
     // The original fills this storage without calling the NiBound constructor.
     NiSphere storage;
     NiBound& b = *reinterpret_cast<NiBound*>(&storage);
     b.m_fRadius = mAC.m_fRadius * m68.m_fScale;
     b.m_kCenter = sortVec;
-    S_00bc2f30_Add(pkStrings, b.GetViewerString_00a7fb20("Alpha Sort Bound"));
+    GetViewerStrings_Add(pkStrings, b.GetViewerString("Alpha Sort Bound"));
 }

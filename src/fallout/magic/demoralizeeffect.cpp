@@ -9,6 +9,7 @@
 
 // Returns the save size of the effect: the base ActiveEffect save size plus one byte.
 // @fnv 0x0080ccf0
+// src: XBOX_DEBUG_PDB 0x0080ccf0
 // pdb: DemoralizeEffect::GetSaveSize | DemoralizeEffect.obj | debug, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: isize
@@ -21,6 +22,7 @@ unsigned short DemoralizeEffect::GetSaveSize(Actor* apActor)
 }
 
 // @fnv 0x0080c890
+// src: XBOX_DEBUG_PDB 0x0080c890
 // pdb: DemoralizeEffect::DemoralizeEffect | DemoralizeEffect.obj | debug, upstream name already matches, high
 // pdb params: apCaster, apSpell, apEffect
 DemoralizeEffect::DemoralizeEffect(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffect)
@@ -32,6 +34,7 @@ DemoralizeEffect::DemoralizeEffect(MagicCaster* apCaster, MagicItem* apSpell, Ef
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
 // @fnv 0x0082b750
+// src: XBOX_RETAIL_PDB 0x0082b750
 // pdb: TurnUndeadEffect::SaveGame | TurnUndeadEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 void DemoralizeEffect::SaveGame(Actor* apActor)
@@ -253,22 +256,23 @@ struct PackageNodeHandler
 };
 
 // @fnv 0x0080cb60
+// src: XBOX_RETAIL_PDB 0x0080cb60
 // pdb: DemoralizeEffect::Finish | DemoralizeEffect.obj | retail, upstream name already matches, high
 // pdb locals: ptargetActor, pcasterActor
 void DemoralizeEffect::Finish()
 {
     if (!bTurned)
         return;
-    Actor* target = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
-    Actor* caster = FUN_0045cd60() ? FUN_0045cd60()->GetCasterActor() : 0;
+    Actor* target = GetThreadID_0059bb30() ? GetThreadID_0059bb30()->GetOwnerActor_00822b40() : 0;
+    Actor* caster = GetNext_0045cd60() ? GetNext_0045cd60()->GetCasterActor() : 0;
     if (target)
     {
         if (target->Actor_IsInCombat())
         {
             target->Unk_10D(caster);
-            if (caster && target->FUN_008d8520())
+            if (caster && target->BSShaderNoLightingProperty_GetBaseTexture())
             {
-                reinterpret_cast<PackageNodeHandler*>(target->FUN_008d8520())->Restore(target, caster, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
+                reinterpret_cast<PackageNodeHandler*>(target->BSShaderNoLightingProperty_GetBaseTexture())->Restore(target, caster, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
             }
         }
         else if (target->Actor_IsFleeing(0))
@@ -285,6 +289,7 @@ ActiveEffect* __cdecl CreateDemoralizeEffect(MagicCaster* caster, MagicItem* ite
 }
 
 // @fnv 0x0080c8d0
+// src: XBOX_RETAIL_PDB 0x0080c8d0
 // pdb: DemoralizeEffect::Copy | DemoralizeEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
 ActiveEffect* DemoralizeEffect::Copy()
@@ -295,22 +300,23 @@ ActiveEffect* DemoralizeEffect::Copy()
     return obj;
 }
 
-extern float DAT_01012054;
+extern float kFloat_m1_01012054;
 
 // @fnv 0x0080ca50
+// src: XBOX_RETAIL_PDB 0x0080ca50
 // pdb: DemoralizeEffect::Start | DemoralizeEffect.obj | retail, upstream name already matches, high
 // pdb locals: ptargetActor, pcasterActor
 void DemoralizeEffect::Start()
 {
-    Actor* caster = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
-    Actor* target2 = FUN_0045cd60() ? FUN_0045cd60()->GetCasterActor() : 0;
+    Actor* caster = GetThreadID_0059bb30() ? GetThreadID_0059bb30()->GetOwnerActor_00822b40() : 0;
+    Actor* target2 = GetNext_0045cd60() ? GetNext_0045cd60()->GetCasterActor() : 0;
     if (caster && target2)
     {
         if (caster->GetCombatController())
         {
             // This call uses arguments absent from the shared slot 0x428 declaration.
             reinterpret_cast<CombatController* (__thiscall*)(Actor*, Actor*, int)>(
-                (*reinterpret_cast<void***>(caster))[0x428 / 4])(caster, target2, 0)->FUN_008d0600();
+                (*reinterpret_cast<void***>(caster))[0x428 / 4])(caster, target2, 0)->TESForm_ScalarDeletingDestructor();
             bTurned = 1;
         }
         else if (!caster->Actor_IsFleeing(0))
@@ -319,29 +325,30 @@ void DemoralizeEffect::Start()
             // The shared slot 0x410 currently has no arguments; retain this call's ABI.
             reinterpret_cast<void (__thiscall*)(Actor*, Actor*, bool, bool, bool, int, int, float, float)>(
                 (*reinterpret_cast<void***>(caster))[0x410 / 4])(
-                    caster, target2, 1, 1, 1, 0, 0, DAT_01012054, DAT_01012054);
+                    caster, target2, 1, 1, 1, 0, 0, kFloat_m1_01012054, kFloat_m1_01012054);
             bTurned = 1;
         }
     }
 }
 
-extern int DAT_011a0ef8;
-extern int DAT_011a106c;
+extern int RTTI_MagicTarget;
+extern int RTTI_Creature;
 
 bool MagicFormulas_CheckTargetLevelMagnitude(unsigned short, float);
-int FUN_00ec43fb(MagicTarget*, int, int*, int*, int);
+int FNV_DynamicCast_00ec43fb(MagicTarget*, int, int*, int*, int);
 
 // @fnv 0x0080c980
+// src: XBOX_RETAIL_PDB 0x0080c980
 // pdb: DemoralizeEffect::CheckTarget | DemoralizeEffect.obj | retail, vtable slot, high
 // pdb params: apTarget
 // pdb locals: pactor, pcreature
 bool DemoralizeEffect::IsEffectValid(MagicTarget* apTarget)
 {
-    Actor* actor = apTarget ? apTarget->FUN_00822b40() : 0;
+    Actor* actor = apTarget ? apTarget->GetOwnerActor_00822b40() : 0;
     if (actor != 0 && !actor->HasHealth(false) && !actor->GetIsDying() &&
-        MagicFormulas_CheckTargetLevelMagnitude(actor->GetLevel_0087f9f0(), this->GetFloatAtOffset1C()))
+        MagicFormulas_CheckTargetLevelMagnitude(actor->Actor_GetLevel(), this->GetFloatAtOffset1C()))
     {
-        int result = FUN_00ec43fb(apTarget, 0, &DAT_011a0ef8, &DAT_011a106c, 0);
+        int result = FNV_DynamicCast_00ec43fb(apTarget, 0, &RTTI_MagicTarget, &RTTI_Creature, 0);
         if (result != 0)
         {
         }

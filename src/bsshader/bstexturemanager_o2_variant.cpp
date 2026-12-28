@@ -105,7 +105,7 @@ void SetWaterTintRecord(int index, WaterTintRecord_bstexturemanager_o2_variant t
 
 extern MemoryManager _g_memoryManager;
 
-struct FUN_00b6dd00_Item
+struct BSTextureManager_Item
 {
     NiRefObject* m_pkRef;     // +0x00
     int m_iPad04;             // +0x04
@@ -115,11 +115,11 @@ struct FUN_00b6dd00_Item
     char m_cPad11[3];
 };
 
-struct FUN_00b6dd00_Node
+struct BSTextureManager_Node
 {
-    FUN_00b6dd00_Node* m_pkNext;  // +0x00
+    BSTextureManager_Node* m_pkNext;  // +0x00
     void* m_pvPad04;              // +0x04
-    FUN_00b6dd00_Item* m_pkItem;  // +0x08
+    BSTextureManager_Item* m_pkItem;  // +0x08
 };
 
 // The shared list base supplies the layout; this unit also needs RemovePos.
@@ -128,7 +128,7 @@ struct TextureResourceList : NiTPointerListBase<NiTPointerAllocator<unsigned int
     char* RemovePos(void*& position);
 };
 
-struct FUN_00b6dd00_Owner
+struct BSTextureManager_Owner
 {
     char m_acPad[0x78];
     TextureResourceList m_kList;
@@ -136,17 +136,17 @@ struct FUN_00b6dd00_Owner
 };
 
 // @fnv 0x00b6dd00
-// src: COMMUNITY 0x00b6dd00
+// src: XBOX_RETAIL_PDB 0x00b6dd00
 // pdb: BSTextureManager::Update | BSTextureManager.obj | retail, upstream name already matches, high
 // pdb params: apCamera, abMenuMode
 // pdb locals: it, ptexData
-void FUN_00b6dd00_Owner::BSTextureManager_Update(int apCamera, bool abMenuMode)
+void BSTextureManager_Owner::BSTextureManager_Update(int apCamera, bool abMenuMode)
 {
     void* pvPos = *(void**)((char*)this + 0x78);
     while (pvPos)
     {
-        FUN_00b6dd00_Node* pkNode = (FUN_00b6dd00_Node*)pvPos;
-        FUN_00b6dd00_Item* pkItem = pkNode->m_pkItem;
+        BSTextureManager_Node* pkNode = (BSTextureManager_Node*)pvPos;
+        BSTextureManager_Item* pkItem = pkNode->m_pkItem;
         if (abMenuMode)
         {
             pvPos = pkNode->m_pkNext;
@@ -288,9 +288,9 @@ struct Renderer
     virtual void slot49();
     virtual RenderTarget* GetTarget();
 };
-extern Renderer* DAT_011f9508;
+extern Renderer* g_pkRenderer_011f9508;
 extern Renderer* formatRenderer;
-extern int DAT_011bf400;
+extern int g_iTextureDiscardMode;
 struct ResourceList
 {
     int head;
@@ -313,26 +313,48 @@ struct EmptyList
     }
     ~EmptyList();
 };
-struct FUN_00b6dd80
+struct EmptyList_EmptyList
+{
+    int head;
+    int tail;
+    int count;
+    EmptyList_EmptyList()
+    {
+        count = 0;
+        head = 0;
+        tail = 0;
+    }
+    ~EmptyList_EmptyList();
+};
+
+struct EmptyListScope_EmptyListScope : EmptyList
+{
+    EmptyListScope_EmptyListScope() : EmptyList() {}
+    ~EmptyListScope_EmptyListScope() {}
+};
+
+
+struct BSTextureManager
 {
     ResourceList active[5];
     ResourceList inactive[5];
-    EmptyList list78;
-    EmptyList list84;
+    EmptyList_EmptyList list78;
+    EmptyListScope_EmptyListScope list84;
     EmptyList list90;
     EmptyList list9c;
     NiPointer<Resource> depth;
     NiPointer<Resource> other;
     void Query(Renderer*, int, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*,
                unsigned int*);
-    FUN_00b6dd80();
+    BSTextureManager();
 };
 // @fnv 0x00b6dd80
+// src: XBOX_RETAIL_PDB 0x00b6dd80
 // pdb: BSTextureManager::BSTextureManager | BSTextureManager.obj | retail, object-file gap fill, high
 // pdb locals: uishadowWidth, pgroup, uimainDBWidth, uimainRTWidth, uimainRTHeight, uimainDBHeight, uishadowHeight, emultiSamplePreference, prenderer, uflags, iEDRAMFormat, iD3DFormat, eMSAAType, i
-FUN_00b6dd80::FUN_00b6dd80()
+BSTextureManager::BSTextureManager()
 {
-    Renderer* renderer = DAT_011f9508;
+    Renderer* renderer = g_pkRenderer_011f9508;
     unsigned int width, height, unused1, unused2, samples, mode;
     unsigned int width2, height2;
     Format* format;
@@ -366,26 +388,26 @@ FUN_00b6dd80::FUN_00b6dd80()
             mode = targetHeight;
         Surface* surface = target->GetSurface(0);
         format = formatRenderer->GetFormat(surface->format ? surface->format->value : 0, 32, 8);
-        DAT_011bf400 = 0;
+        g_iTextureDiscardMode = 0;
         depth = NiDepthStencilBuffer::Create(samples, mode, renderer, *format, 0);
-        DAT_011bf400 = 1;
+        g_iTextureDiscardMode = 1;
         target->SetDepth(depth);
     }
     else
     {
         Surface* surface = target->GetSurface(0);
         format = formatRenderer->GetFormat(surface->format ? surface->format->value : 0, 32, 8);
-        DAT_011bf400 = 0;
+        g_iTextureDiscardMode = 0;
         Resource* multisample =
             NiDepthStencilBuffer::Create(target->size35(0), target->size36(0), renderer, *format, mode);
-        DAT_011bf400 = 1;
+        g_iTextureDiscardMode = 1;
         target->SetDepth(multisample);
         Query(renderer, 4, &width2, &height2, &unused1, &mode, &unused2, &samples);
         unsigned int finalWidth = width > width2 ? width : width2;
         unsigned int finalHeight = height > height2 ? height : height2;
-        DAT_011bf400 = 0;
+        g_iTextureDiscardMode = 0;
         depth = NiDepthStencilBuffer::Create(finalWidth, finalHeight, renderer, *format, 0);
-        DAT_011bf400 = 1;
+        g_iTextureDiscardMode = 1;
     }
     other = 0;
     for (unsigned int index = 0; index < 5; ++index)
@@ -443,26 +465,12 @@ struct Handle1E4
     {}
 };
 
-struct List1F0
+struct ShaderPtr1F4
 {
     int m_iUnk00;
-    int m_iUnk04;
-    int m_iUnk08;
-    unsigned char m_bUnk0C;
-    List1F0() : m_iUnk00(0), m_iUnk04(0), m_iUnk08(0), m_bUnk0C(0)
+    ShaderPtr1F4() : m_iUnk00(0)
     {}
-    ~List1F0();
-};
-
-struct Block200
-{
-    int m_iUnk00;
-    unsigned char m_bUnk04;
-    unsigned char m_bUnk05;
-    unsigned char m_bUnk06;
-    Block200() : m_iUnk00(0), m_bUnk04(0), m_bUnk05(0), m_bUnk06(0)
-    {}
-    ~Block200();
+    ~ShaderPtr1F4();
 };
 
 struct Ptr208
@@ -473,7 +481,20 @@ struct Ptr208
     ~Ptr208();
 };
 
-struct FUN_00b97a80
+struct Image204
+{
+    unsigned char m_bUnk00;
+    unsigned char m_bUnk01;
+    unsigned char m_bUnk02;
+    int m_iUnk04;
+    int m_iUnk08;
+    int m_iUnk0C;
+    Image204() : m_bUnk00(0), m_bUnk01(0), m_bUnk02(0), m_iUnk04(0), m_iUnk08(0), m_iUnk0C(0)
+    {}
+    ~Image204();
+};
+
+struct ImageSpaceManager
 {
     int unk000;
     PrimArray<void*> m_kArray;
@@ -594,11 +615,12 @@ struct FUN_00b97a80
     int unk1DC;
     int unk1E0;
     Handle1E4 m_kHandle;
-    List1F0 m_kList1F0;
-    Block200 m_kBlock200;
-    Ptr208 m_kPtr208;
-    Ptr208 m_kPtr20C;
-    Ptr208 m_kPtr210;
+    Ptr208 m_kPtr1F0;
+    ShaderPtr1F4 m_kPtr1F4;
+    Ptr208 m_kPtr1F8;
+    unsigned char m_bUnk1FC;
+    Ptr208 m_kPtr200;
+    Image204 m_kImage204;
     float m_f214;
     float m_f218;
     float m_f21C;
@@ -665,15 +687,16 @@ struct FUN_00b97a80
     float m_f310;
     float m_f314;
 
-    FUN_00b97a80();
+    ImageSpaceManager();
     void Reset();
 };
 
 // @fnv 0x00b97a80
+// src: GUESS 0x00b97a80 (confidence: medium)
 // pdb: ImageSpaceManager::RenderEffect | ImageSpaceManager.obj | debug, object-file run extension, low
 // pdb params: aiEffect, apRenderer, apSourceBuffer, apDestinationBuffer, apParam, abEndFrame
 // pdb locals: tempMemContext, peffect
-FUN_00b97a80::FUN_00b97a80() : m_kArray(0x74, 1)
+ImageSpaceManager::ImageSpaceManager() : m_kArray(0x74, 1), m_bUnk1FC(0)
 {
     m_f214 = 0.0f;
     m_f218 = 0.0f;
@@ -763,7 +786,7 @@ struct MultiBoundOwner
 };
 
 // @fnv 0x00b6d4c0
-// src: XBOX_PDB 0x00b6d4c0
+// src: XBOX_RETAIL_PDB 0x00b6d4c0
 // pdb: BSTextureManager::ReturnFrustumShadowTexture | BSTextureManager.obj | retail, upstream name already matches, high
 // pdb params: apTexToReturn
 // pdb locals: spfoundTexture, it
@@ -940,7 +963,7 @@ inline RenderTargetGroup* NiRenderer::GetDefaultRenderTargetGroup()
     return reinterpret_cast<GetTarget*>(*reinterpret_cast<void***>(this))[50](this);
 }
 
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 
 struct RTEntry
 {
@@ -953,7 +976,7 @@ struct RTEntry
 
     static void* operator new(unsigned int uiSize)
     {
-        return DAT_011f6238.Allocate(uiSize);
+        return g_memoryManager_011f6238_2.Allocate(uiSize);
     }
 };
 
@@ -1017,21 +1040,21 @@ template <> inline RTEntry* NiTPointerListBase<RTAllocator, RTEntry* >::RemovePo
     --m_kItemCount.m_uiCount;
     return result;
 }
-extern bool DAT_011f9194;
-extern bool DAT_011f9195;
-extern bool DAT_011f9196;
-extern bool DAT_011f9197;
-extern bool DAT_011f9198;
-extern bool DAT_011f9199;
-extern bool DAT_011f919a;
-extern bool DAT_011f919b;
-extern bool DAT_011f919c;
-extern bool DAT_011f919d;
-extern bool DAT_011f919e;
-extern bool DAT_011f919f;
-extern bool DAT_011f91a0;
-extern bool DAT_011f91a1;
-extern bool DAT_011f91a2;
+extern bool g_abListSlotFlags;
+extern bool g_bRTListRemoveCheck_0;
+extern bool g_bRTListRemoveCheck_1;
+extern bool g_bRTListRemoveCheck_2;
+extern bool g_bRTListRemoveCheck_3;
+extern bool g_abListRemovePosFlag_0;
+extern bool g_abListRemovePosFlag_1;
+extern bool g_abListRemovePosFlag_2;
+extern bool g_abListRemovePosFlag_3;
+extern bool g_abListRemovePosFlag_4;
+extern bool g_abListRemovePosFlag_5;
+extern bool g_abListRemovePosFlag_6;
+extern bool g_abListRemovePosFlag_7;
+extern bool g_abListRemovePosFlag_8;
+extern bool g_abListRemovePosFlag_9;
 
 class RenderTargetManager
 {
@@ -1076,7 +1099,7 @@ class RenderTargetManager
 };
 
 // @fnv 0x00b6d5e0
-// src: COMMUNITY 0x00b6d5e0
+// src: XBOX_RETAIL_PDB 0x00b6d5e0
 // pdb: BSTextureManager::BorrowRenderedTexture | BSTextureManager.obj | retail, call graph (shared callers), medium
 // pdb params: apRenderer, aeType, alAdditionalFlags, apAliasTex, uiAliasOffset
 // pdb locals: uflags, uiheight, iEDRAMFormat, iD3DFormat, uiwidth, eMSAAType, pbsrtex
@@ -1094,62 +1117,62 @@ RenderTexture* RenderTargetManager::BSTextureManager_BorrowRenderedTexture_0(NiR
         switch (eFormat)
         {
         case 23:
-            if (DAT_011f9194)
+            if (g_abListSlotFlags)
                 b = true;
             break;
         case 24:
-            if (DAT_011f9195)
+            if (g_bRTListRemoveCheck_0)
                 b = true;
             break;
         case 25:
-            if (DAT_011f9196)
+            if (g_bRTListRemoveCheck_1)
                 b = true;
             break;
         case 26:
-            if (DAT_011f9197)
+            if (g_bRTListRemoveCheck_2)
                 b = true;
             break;
         case 81:
-            if (DAT_011f9198)
+            if (g_bRTListRemoveCheck_3)
                 b = true;
             break;
         case 20:
-            if (DAT_011f9199)
+            if (g_abListRemovePosFlag_0)
                 b = true;
             break;
         case 21:
-            if (DAT_011f919a)
+            if (g_abListRemovePosFlag_1)
                 b = true;
             break;
         case 22:
-            if (DAT_011f919b)
+            if (g_abListRemovePosFlag_2)
                 b = true;
             break;
         case 114:
-            if (DAT_011f919c)
+            if (g_abListRemovePosFlag_3)
                 b = true;
             break;
         case 113:
-            if (DAT_011f919d)
+            if (g_abListRemovePosFlag_4)
                 b = true;
             break;
         case 36:
-            if (DAT_011f919e)
+            if (g_abListRemovePosFlag_5)
                 b = true;
             break;
         case 116:
-            if (DAT_011f919f)
+            if (g_abListRemovePosFlag_6)
                 b = true;
             break;
         case 0x32:
-            if (DAT_011f91a0)
+            if (g_abListRemovePosFlag_7)
                 b = true;
         case 0x22:
-            if (DAT_011f91a1)
+            if (g_abListRemovePosFlag_8)
                 b = true;
             break;
         case 0x70:
-            if (DAT_011f91a2)
+            if (g_abListRemovePosFlag_9)
                 b = true;
             break;
         }

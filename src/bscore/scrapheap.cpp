@@ -37,16 +37,17 @@ void ScrapHeapBuffer::Init(unsigned int size)
 
 const char kScrapHeapManagerRequestBufferLabel[] = "ScrapHeapManager::RequestBuffer()";
 
-struct FUN_00aa5410_Helper
+struct ScrapHeap_Helper
 {
     ScrapHeapBuffer* InitWithAlignedSize(unsigned int size);
 };
 
 // Rounds size up to a 64KB multiple when the low 16 bits are set, then calls Init(size) and returns this.
 // @fnv 0x00aa5410
+// src: XBOX_DEBUG_PDB 0x00aa5410
 // pdb: ScrapHeap::ScrapHeap | ScrapHeap.obj | debug, object-file gap fill, medium
 // pdb params: aiInitialSize
-ScrapHeapBuffer* FUN_00aa5410_Helper::InitWithAlignedSize(unsigned int size)
+ScrapHeapBuffer* ScrapHeap_Helper::InitWithAlignedSize(unsigned int size)
 {
     size = (size & 0xFFFF) ? ((size + 0x10000) & 0xFFFF0000) : size;
     reinterpret_cast<ScrapHeapBuffer*>(this)->Init(size);
@@ -55,9 +56,9 @@ ScrapHeapBuffer* FUN_00aa5410_Helper::InitWithAlignedSize(unsigned int size)
 
 // Zeroes the int fields at offsets 0x200, 0x204 and 0x220/0x224 of pThis and returns pThis.
 // @fnv 0x00aa5860
-// src: GUESS 0x00aa5860 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00aa5860
 // pdb: ScrapHeapManager::ScrapHeapManager | ScrapHeap.obj | debug, object-file gap fill, medium
-void* __fastcall Object_InitializeFields_00aa5860(char* pThis)
+void* __fastcall ScrapHeapManager_Construct(char* pThis)
 {
     *(int*)(pThis + 0x200) = 0;
     *(int*)(pThis + 0x204) = 0;
@@ -67,7 +68,7 @@ void* __fastcall Object_InitializeFields_00aa5860(char* pThis)
     return pThis;
 }
 
-struct FUN_00aa5e90_dummy
+struct ScrapHeapManager_dummy
 {
     void method(char* pBase, unsigned int uiTotalSize, unsigned int uiFreeSize);
 };
@@ -89,6 +90,7 @@ struct Args12
 
 // Frees the trailing portion of a memory block with VirtualFree using MEM_DECOMMIT.
 // @fnv 0x00aa5e90
+// src: XBOX_DEBUG_PDB 0x00aa5e90
 // pdb: ScrapHeapManager::ShrinkBuffer | ScrapHeap.obj | debug, object-file gap fill, medium
 // pdb params: apBuffer, aiBufferSize, aiShrinkSize
 // pdb locals: bdecommitOk
@@ -97,7 +99,7 @@ void __fastcall FreeTailOfBlock(void* pThis, Args12 args)
     VirtualFree(args.a + args.b - args.c, args.c, 0x4000);
 }
 
-struct FUN_00aa54a0_s
+struct ScrapHeap_View
 {
     struct Header
     {
@@ -112,11 +114,11 @@ struct FUN_00aa54a0_s
 };
 
 // @fnv 0x00aa54a0
-// src: XBOX_PDB 0x00aa54a0
+// src: XBOX_RETAIL_PDB 0x00aa54a0
 // pdb: ScrapHeap::Allocate | ScrapHeap.obj | retail, upstream name already matches, high
 // pdb params: aiSize, aAlignment
 // pdb locals: pnextStackLoc, pmemLoc, uialignmentOffset, pheader, pmem, imemAllocated, itotalMemoryAfterCommit, imemNeeded, imemToCommit
-void* FUN_00aa54a0_s::ScrapHeap_Allocate(unsigned int aiSize, unsigned int aAlignment)
+void* ScrapHeap_View::ScrapHeap_Allocate(unsigned int aiSize, unsigned int aAlignment)
 {
     void* pmem = 0;
     char* pmemLoc = pCurrent + 8;
@@ -177,7 +179,7 @@ struct SHStub
 };
 // Marks the block header before apMem as freed, advances pCur past the last live block, and releases half the committed memory when free space exceeds it.
 // @fnv 0x00aa5610
-// src: XBOX_PDB 0x00aa5610
+// src: XBOX_RETAIL_PDB 0x00aa5610
 // pdb: ScrapHeap::Deallocate | ScrapHeap.obj | retail, upstream name already matches, high
 // pdb params: apMem
 // pdb locals: pheader, imemToFree, imemFree, imemCommited, uideallocated, pbaseLoc, pprevHeader
@@ -225,17 +227,17 @@ void SHStub::ScrapHeap_Deallocate(void* apMem)
     }
 }
 
-struct FUN_00aa59b0_shell : public ScrapHeapManager
+struct RequestBuffer_Class : public ScrapHeapManager
 {
     char* ScrapHeapManager_RequestBuffer(unsigned int*);
 };
 
 // @fnv 0x00aa59b0
-// src: EXE 0x00aa59b0
+// src: XBOX_RETAIL_PDB 0x00aa59b0
 // pdb: ScrapHeapManager::RequestBuffer | ScrapHeap.obj | retail, string-set bridge, high
 // pdb params: ariRequestedInitialSize
 // pdb locals: pbuffer, ilargestBufferIndex, ilargestBufferSize, i
-char* FUN_00aa59b0_shell::ScrapHeapManager_RequestBuffer(unsigned int* ariRequestedInitialSize)
+char* RequestBuffer_Class::ScrapHeapManager_RequestBuffer(unsigned int* ariRequestedInitialSize)
 {
     if (count == 0)
     {
@@ -299,16 +301,16 @@ char* FUN_00aa59b0_shell::ScrapHeapManager_RequestBuffer(unsigned int* ariReques
     return iUnused0;
 }
 
-struct FUN_00aa5b70_shell : public ScrapHeapManager
+struct ReleaseBuffer_Class : public ScrapHeapManager
 {
     void ScrapHeapManager_ReleaseBuffer(char*, unsigned int);
 };
 
 // @fnv 0x00aa5b70
-// src: EXE 0x00aa5b70
+// src: XBOX_RETAIL_PDB 0x00aa5b70
 // pdb: ScrapHeapManager::ReleaseBuffer | ScrapHeap.obj | retail, string-set bridge, high
 // pdb params: apBuffer, aiCommittedSize
-void FUN_00aa5b70_shell::ScrapHeapManager_ReleaseBuffer(char* apBuffer, unsigned int aiCommittedSize)
+void ReleaseBuffer_Class::ScrapHeapManager_ReleaseBuffer(char* apBuffer, unsigned int aiCommittedSize)
 {
     int iUnused0;
     int iUnused1;
@@ -342,7 +344,7 @@ void FUN_00aa5b70_shell::ScrapHeapManager_ReleaseBuffer(char* apBuffer, unsigned
     }
 }
 
-struct FUN_00aa5e30_shell : public ScrapHeapManager
+struct ExpandBuffer_Class : public ScrapHeapManager
 {
     void CommitMemory(char*, unsigned int, unsigned int);
 };
@@ -350,10 +352,11 @@ struct FUN_00aa5e30_shell : public ScrapHeapManager
 __declspec(dllimport) void* __stdcall VirtualAlloc(void*, unsigned long, unsigned long, unsigned long);
 
 // @fnv 0x00aa5e30
+// src: XBOX_RETAIL_PDB 0x00aa5e30
 // pdb: ScrapHeapManager::ExpandBuffer | ScrapHeap.obj | retail, call graph, high
 // pdb params: apBuffer, aiBufferSize, aiAdditionalSize
 // pdb locals: imemoryPass, ballowSystemAlloc
-void FUN_00aa5e30_shell::CommitMemory(char* apBuffer, unsigned int aiBufferSize, unsigned int aiAdditionalSize)
+void ExpandBuffer_Class::CommitMemory(char* apBuffer, unsigned int aiBufferSize, unsigned int aiAdditionalSize)
 {
     int imemoryPass = 0;
     while (!(bool)(int)(VirtualAlloc(apBuffer + aiBufferSize, aiAdditionalSize, 0x1000, 4) != 0))
@@ -363,14 +366,12 @@ void FUN_00aa5e30_shell::CommitMemory(char* apBuffer, unsigned int aiBufferSize,
     }
 }
 
-namespace fnv_00aa58d0 {
-struct FUN_00aa5860
+namespace fnv_Init {
+struct ScrapHeapManager_View
 {
     char data[0x240];
-    FUN_00aa5860();
+    ScrapHeapManager_View();
     // Overloaded operator new that forwards the requested size to the memory manager's Allocate method and returns the allocated pointer.
-// @fnv 0x00aa58d0
-// pdb: ScrapHeapManager::Init | ScrapHeap.obj | retail, upstream name already matches, high
     void* operator new(unsigned int uiSize)
     {
         return g_memoryManager.Allocate(uiSize);
@@ -378,42 +379,46 @@ struct FUN_00aa5860
     void operator delete(void*);
 };
 
-extern FUN_00aa5860* DAT_011f63b4;
+extern ScrapHeapManager_View* g_pScrapHeapManager;
 
+// @fnv 0x00aa58d0
+// src: XBOX_RETAIL_PDB 0x00aa58d0
+// pdb: ScrapHeapManager::Init | ScrapHeap.obj | retail, upstream name already matches, high
 // src: COMMUNITY 0x00aa58d0
 void ScrapHeapManager_Init()
 {
-    DAT_011f63b4 = new FUN_00aa5860;
+    g_pScrapHeapManager = new ScrapHeapManager_View;
 }
-}  // namespace fnv_00aa58d0
+}  // namespace fnv_Init
 
-struct FUN_00aa55e0_s : ScrapHeapBuffer
+struct Allocate_Class : ScrapHeapBuffer
 {
     void* AllocateWithSize(unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 };
 
 // Allocates a block using the first and fourth arguments and returns the resulting pointer.
 // @fnv 0x00aa55e0
+// src: XBOX_DEBUG_PDB 0x00aa55e0
 // pdb: ScrapHeap::Allocate | ScrapHeap.obj | debug, object-file gap fill, medium
 // pdb params: aiSize, pcFile, aiLine, aAlignment
 // pdb locals: pmem
-void* FUN_00aa55e0_s::AllocateWithSize(unsigned int a, unsigned int uiUnused2, unsigned int uiUnused3, unsigned int d)
+void* Allocate_Class::AllocateWithSize(unsigned int a, unsigned int uiUnused2, unsigned int uiUnused3, unsigned int d)
 {
     void* result = Allocate(a, d);
     return result;
 }
 
-struct FUN_00aa5710_shell
+struct Size_Class
 {
     int __thiscall ScrapHeap_Size(int apMem);
 };
 
 // @fnv 0x00aa5710
-// src: COMMUNITY 0x00aa5710
+// src: XBOX_DEBUG_PDB 0x00aa5710
 // pdb: ScrapHeap::Size | ScrapHeap.obj | debug, upstream name already matches, high
 // pdb params: apMem
 // pdb locals: pheader
-int __thiscall FUN_00aa5710_shell::ScrapHeap_Size(int apMem)
+int __thiscall Size_Class::ScrapHeap_Size(int apMem)
 {
     if (apMem == 0)
         return 0;
@@ -421,7 +426,7 @@ int __thiscall FUN_00aa5710_shell::ScrapHeap_Size(int apMem)
     return *p & 0x7fffffff;
 }
 
-struct FUN_00aa5740_holder
+struct ScrapHeap_holder
 {
     char* start;
     char* cur;
@@ -432,9 +437,10 @@ struct FUN_00aa5740_holder
 
 // Resets the holder by pointing cur at start and clearing used.
 // @fnv 0x00aa5740
+// src: XBOX_DEBUG_PDB 0x00aa5740
 // pdb: ScrapHeap::Clean | ScrapHeap.obj | debug, object-file gap fill, medium
 // pdb params: abCheck
-void FUN_00aa5740_holder::Reset(unsigned int size)
+void ScrapHeap_holder::Reset(unsigned int size)
 {
     cur = start;
     used = 0;
@@ -446,16 +452,16 @@ struct ScrapBlock
     ScrapBlock* next;
 };
 
-struct FUN_00aa5800_s : ScrapHeapBuffer
+struct GetAllocationCount_Class : ScrapHeapBuffer
 {
     unsigned int ScrapHeap_GetAllocationCount();
 };
 
 // @fnv 0x00aa5800
-// src: COMMUNITY 0x00aa5800
+// src: XBOX_DEBUG_PDB 0x00aa5800
 // pdb: ScrapHeap::GetAllocationCount | ScrapHeap.obj | debug, upstream name already matches, high
 // pdb locals: icount, pheader
-unsigned int FUN_00aa5800_s::ScrapHeap_GetAllocationCount()
+unsigned int GetAllocationCount_Class::ScrapHeap_GetAllocationCount()
 {
     unsigned int count = 0;
     if (m_pCurrentPosition != m_pHeapBase)
@@ -471,21 +477,21 @@ unsigned int FUN_00aa5800_s::ScrapHeap_GetAllocationCount()
     return count;
 }
 
-struct FUN_00aa58b0_holder
+struct ScrapHeapManager_holder
 {
     void ScrapHeapManager_FreeAllBuffers();
     void ScrapHeapManager_FreeAllBuffers_Thunk();
 };
 
 // @fnv 0x00aa58b0
-// src: GUESS 0x00aa58b0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00aa58b0
 // pdb: ScrapHeapManager::~ScrapHeapManager | ScrapHeap.obj | debug, object-file gap fill, medium
-void FUN_00aa58b0_holder::ScrapHeapManager_FreeAllBuffers_Thunk()
+void ScrapHeapManager_holder::ScrapHeapManager_FreeAllBuffers_Thunk()
 {
     ScrapHeapManager_FreeAllBuffers();
 }
 
-struct FUN_00aa5f30_holder
+struct FreeBuffer_holder
 {
     void ScrapHeapManager_FreeBuffer(char* apBuffer, unsigned int aiCommittedSize);
 };
@@ -495,58 +501,59 @@ struct FUN_00aa5f30_holder
 // pdb: VirtualFree | virtualfree.obj | retail, call graph, low
 // pdb note: debug build links it to ScrapHeapManager::FreeBuffer
 // pdb params: lpAddress, dwSize, dwFreeType
-void FUN_00aa5f30_holder::ScrapHeapManager_FreeBuffer(char* apBuffer, unsigned int aiCommittedSize)
+void FreeBuffer_holder::ScrapHeapManager_FreeBuffer(char* apBuffer, unsigned int aiCommittedSize)
 {
     VirtualFree(apBuffer, 0, 0x8000);
 }
 
-struct FUN_00aa5950_s
+struct Shutdown_Class
 {
-    ~FUN_00aa5950_s();
+    ~Shutdown_Class();
     static void operator delete(void* p)
     {
         g_memoryManager.Deallocate(p);
     }
 };
-extern FUN_00aa5950_s* DAT_011f63b4;
-// Deletes the object pointed to by DAT_011f63b4 and sets the pointer to null.
+extern Shutdown_Class* g_pScrapHeapManager;
+// Deletes the object pointed to by g_pScrapHeapManager and sets the pointer to null.
 // @fnv 0x00aa5950
-// src: COMMUNITY 0x00aa5950
+// src: XBOX_RETAIL_PDB 0x00aa5950
 // pdb: ScrapHeapManager::Shutdown | ScrapHeap.obj | retail, upstream name already matches, high
 void ScrapHeapManager_Shutdown()
 {
-    delete DAT_011f63b4;
-    DAT_011f63b4 = 0;
+    delete g_pScrapHeapManager;
+    g_pScrapHeapManager = 0;
 }
 
-namespace fnv_00866d10 {
-struct FUN_00aa5860 : public ScrapHeapManager
+namespace fnv_Instance {
+struct ScrapHeapManager_View : public ScrapHeapManager
 {
-    FUN_00aa5860();
+    ScrapHeapManager_View();
 };
-extern ScrapHeapManager* DAT_011f63b4;
-// Returns the global ScrapHeapManager singleton, allocating a FUN_00aa5860 instance on first call if DAT_011f63b4 is null.
+extern ScrapHeapManager* g_pScrapHeapManager;
+// Returns the global ScrapHeapManager singleton, allocating a ScrapHeapManager_View instance on first call if g_pScrapHeapManager is null.
 // @fnv 0x00866d10
+// src: XBOX_RETAIL_PDB 0x00866d10
 // pdb: ScrapHeapManager::Instance | AppMemory.obj | retail, call graph, high
 ScrapHeapManager* GetScrapHeapManager()
 {
-    if (DAT_011f63b4 == 0)
-        DAT_011f63b4 = new FUN_00aa5860;
-    return DAT_011f63b4;
+    if (g_pScrapHeapManager == 0)
+        g_pScrapHeapManager = new ScrapHeapManager_View;
+    return g_pScrapHeapManager;
 }
-}  // namespace fnv_00866d10
+}  // namespace fnv_Instance
 
-struct FUN_00aa5c80_shell : ScrapHeapManager
+struct FreeAllBuffers_Class : ScrapHeapManager
 {
     void ScrapHeapManager_FreeAllBuffers();
 };
 
 // Frees every buffer in the entries array, then resets count and totalSize to zero and unlocks bufferLock.
 // @fnv 0x00aa5c80
-// src: EXE 0x00aa5c80
+// src: XBOX_RETAIL_PDB 0x00aa5c80
 // pdb: ScrapHeapManager::FreeAllBuffers | ScrapHeap.obj | retail, string-set bridge, high
 // pdb locals: i
-void FUN_00aa5c80_shell::ScrapHeapManager_FreeAllBuffers()
+void FreeAllBuffers_Class::ScrapHeapManager_FreeAllBuffers()
 {
     if (!count)
         return;
@@ -566,25 +573,25 @@ void FUN_00aa5c80_shell::ScrapHeapManager_FreeAllBuffers()
     bufferLock.Unlock();
 }
 
-namespace fnv_00aa5d40 {
+namespace fnv_FreeBuffers {
 struct TwoPointerRecord
 {
     void* p1;
     void* p2;
 };
 
-struct FUN_00aa5d40_shell : ScrapHeapManager
+struct FreeBuffers_Class : ScrapHeapManager
 {
     unsigned int ScrapHeapManager_FreeBuffers(unsigned int aiSize);
 };
 
 // Frees buffers from the end of the entry list until at least aiSize bytes are freed, updating count and totalSize, and returns the freed size.
 // @fnv 0x00aa5d40
-// src: EXE 0x00aa5d40
+// src: XBOX_RETAIL_PDB 0x00aa5d40
 // pdb: ScrapHeapManager::FreeBuffers | ScrapHeap.obj | retail, upstream name already matches, high
 // pdb params: aiSize
 // pdb locals: ifreedSize, tempAutoEvent, iindex
-unsigned int FUN_00aa5d40_shell::ScrapHeapManager_FreeBuffers(unsigned int aiSize)
+unsigned int FreeBuffers_Class::ScrapHeapManager_FreeBuffers(unsigned int aiSize)
 {
     if (!count)
         return 0;
@@ -610,7 +617,7 @@ unsigned int FUN_00aa5d40_shell::ScrapHeapManager_FreeBuffers(unsigned int aiSiz
     bufferLock.Unlock();
     return ifreedSize;
 }
-}  // namespace fnv_00aa5d40
+}  // namespace fnv_FreeBuffers
 
 // ScrapHeap has this five-field, 0x14-byte layout; the shared header is not available yet.
 // pdb: class ScrapHeap, size 0x10 (here 0x14), 4 members
@@ -623,15 +630,15 @@ public:
     void* m_pBufferHeader;
     unsigned int m_uiBufferSize;
 
-    void CheckForLeaks_00aa5770();
+    void CheckForLeaks();
 };
 
 // Walks the m_pBufferHeader linked list of ScrapBlock entries when m_pCurrentPosition differs from m_pHeapBase.
 // @fnv 0x00aa5770
-// src: COMMUNITY 0x00aa5770
+// src: XBOX_DEBUG_PDB 0x00aa5770
 // pdb: ScrapHeap::CheckForLeaks | ScrapHeap.obj | debug, object-file gap fill, medium
 // pdb locals: pheader
-void ScrapHeap::CheckForLeaks_00aa5770()
+void ScrapHeap::CheckForLeaks()
 {
     if (this->m_pCurrentPosition != this->m_pHeapBase)
     {
@@ -649,18 +656,18 @@ void ScrapHeap::CheckForLeaks_00aa5770()
     }
 }
 
-struct FUN_00aa5ec0_shell : public ScrapHeapManager
+struct AllocateBuffer_Class : public ScrapHeapManager
 {
     char* ScrapHeapManager_AllocateBuffer(unsigned int);
 };
 
 // Allocates a 8MB buffer via VirtualAlloc, then retries with aiInitialSize on failure, calling g_memoryManager.HandleAllocationFailure each time.
 // @fnv 0x00aa5ec0
-// src: XBOX_PDB 0x00aa5ec0
+// src: XBOX_RETAIL_PDB 0x00aa5ec0
 // pdb: ScrapHeapManager::AllocateBuffer | ScrapHeap.obj | retail, upstream name already matches, high
 // pdb params: aiInitialSize
 // pdb locals: imemoryPass, pbuffer, ballowSystemAlloc
-char* FUN_00aa5ec0_shell::ScrapHeapManager_AllocateBuffer(unsigned int aiInitialSize)
+char* AllocateBuffer_Class::ScrapHeapManager_AllocateBuffer(unsigned int aiInitialSize)
 {
     char* pbuffer = (char*)VirtualAlloc(0, 0x800000u, 0x2000u, 4);
     int imemoryPass = 0;

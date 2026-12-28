@@ -13,7 +13,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // pdb: class BGSTextureUseMap, size 0x14 (here 0x1), 2 members
-struct BGSTextureUseMap // src: XBOX_DEBUG_PDB 0x004aa3a0 (first debug link of 1 high-tier links to its methods; old: FUN_004aa3d0_shell)
+struct BGSTextureUseMap // src: XBOX_DEBUG_PDB 0x004aa3a0 (first debug link of 1 high-tier links to its methods; old: CollectTexUseDataRecursive)
 {
     void BGSTextureUseMap_CollectTexUseDataRecursive(int a, char b);
     void CollectTexUseData(int apNode, int apDefaultUser, char abCheckActors);
@@ -23,7 +23,7 @@ struct BGSTextureUseMap // src: XBOX_DEBUG_PDB 0x004aa3a0 (first debug link of 1
 void BGSTextureUseMap::BGSTextureUseMap_CollectTexUseDataRecursive(int a, char b)
 {}
 
-// Stores b into the object's first field and forwards a and c to FUN_004aa3d0.
+// Stores b into the object's first field and forwards a and c to CollectTexUseDataRecursive.
 // @fnv 0x004aa3a0
 // src: XBOX_DEBUG_PDB 0x004aa3a0
 // pdb: BGSTextureUseMap::CollectTexUseData | BGSTextureUseMap.obj | debug, call graph, high
@@ -34,7 +34,7 @@ void BGSTextureUseMap::CollectTexUseData(int apNode, int apDefaultUser, char abC
     BGSTextureUseMap_CollectTexUseDataRecursive(apNode, abCheckActors);
 }
 
-struct FUN_004aa830;
+struct ConstructTextureUserData_Class;
 
 struct UnsignedIntegerRecord
 {
@@ -45,12 +45,12 @@ struct UnsignedIntegerRecord
 struct NiTMapContainer
 {
     unsigned int m1;
-    NiTMap<unsigned int, FUN_004aa830*> m_kEntryMap;
+    NiTMap<unsigned int, ConstructTextureUserData_Class*> m_kEntryMap;
     unsigned long BGSTextureUseMap_GetTotalTextureSize();
 };
 
 // @fnv 0x004aa890
-// src: XBOX_PDB 0x004aa890
+// src: XBOX_RETAIL_PDB 0x004aa890
 // pdb: BGSTextureUseMap::GetTotalTextureSize | BGSTextureUseMap.obj | retail, upstream name already matches, high
 // pdb locals: ulretsize, iter, pdata, pignore
 unsigned long NiTMapContainer::BGSTextureUseMap_GetTotalTextureSize()
@@ -61,7 +61,7 @@ unsigned long NiTMapContainer::BGSTextureUseMap_GetTotalTextureSize()
     {
         unsigned int key = 0;
         UnsignedIntegerRecord* pdata = 0;
-        this->m_kEntryMap.GetNext(iter, key, reinterpret_cast<FUN_004aa830*&>(pdata));
+        this->m_kEntryMap.GetNext(iter, key, reinterpret_cast<ConstructTextureUserData_Class*&>(pdata));
         if (pdata)
         {
             ulretsize += pdata->m_ulSecondValue;
@@ -70,39 +70,40 @@ unsigned long NiTMapContainer::BGSTextureUseMap_GetTotalTextureSize()
     return ulretsize;
 }
 
-extern int _data_011c16bc;
-struct FUN_004aa340
+extern int g_uiSharedDword;
+struct BGSTextureUseMap_View
 {
     int _m0;
-    NiTMap<unsigned int, FUN_004aa830*> _m1;
+    NiTMap<unsigned int, ConstructTextureUserData_Class*> _m1;
     void RemoveAllEntries();
-    ~FUN_004aa340();
+    ~BGSTextureUseMap_View();
 };
 // @fnv 0x004aa340
+// src: XBOX_RETAIL_PDB 0x004aa340
 // pdb: BGSTextureUseMap::~BGSTextureUseMap | BGSTextureUseMap.obj | retail, call graph, high
-FUN_004aa340::~FUN_004aa340()
+BGSTextureUseMap_View::~BGSTextureUseMap_View()
 {
     RemoveAllEntries();
 }
 
 void __cdecl operator delete(void*);
-struct FUN_004aa650_shell
+struct DestroyIfFlagged_Class
 {
-    void FUN_004aa680();
+    void DestroyTextureUserData();
     void* DestroyIfFlagged(unsigned int flags);
 };
-// Calls FUN_004aa680, then deletes this when flags has bit 0 set, and returns this.
+// Calls DestroyTextureUserData, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x004aa650
 // pdb: TEX_USER_DATA::`scalar deleting destructor' | BGSTextureUseMap.obj | debug, object-file run extension, low
-void* FUN_004aa650_shell::DestroyIfFlagged(unsigned int flags)
+void* DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_004aa680();
+    DestroyTextureUserData();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_004aa720_shell
+struct NiD3DShaderConstantMap
 {
     void AddEntry(int a, int b, int c);
 };
@@ -116,67 +117,70 @@ void InvokeIfPresent(int aiArg1, int aiArg2, int apHolder)
     int pparam = apHolder;
     if (*(int*)pparam)
     {
-        ((FUN_004aa720_shell*)*(int*)pparam)->AddEntry(aiArg1, aiArg2, *(int*)(pparam + 4));
+        ((NiD3DShaderConstantMap*)*(int*)pparam)->AddEntry(aiArg1, aiArg2, *(int*)(pparam + 4));
     }
 }
 
-struct FUN_004aa830
+struct ConstructTextureUserData_Class
 {
     GO m0;
     int m4;
     SL m8;
-    FUN_004aa830();
+    ConstructTextureUserData_Class();
 };
 // @fnv 0x004aa830
+// src: GUESS 0x004aa830 (confidence: medium)
 // pdb: TEX_USER_DATA::TEX_USER_DATA | BGSTextureUseMap.obj | debug, object-file run extension, low
-FUN_004aa830::FUN_004aa830() : m0(0)
+ConstructTextureUserData_Class::ConstructTextureUserData_Class() : m0(0)
 {}
 
-namespace fnv_004aa680 {
+namespace fnv_DestroyTextureUserData {
 struct ListX
 {
     void RemoveAll();
     ~ListX();
 };
-struct FUN_004aa680_shell
+struct DestroyTextureUserData_Class
 {
     GO base;
     char pad[4];
     ListX m_kNode;
-    ~FUN_004aa680_shell();
+    ~DestroyTextureUserData_Class();
 };
 
 // Destructor that calls RemoveAll on the embedded list before the object is destroyed.
 // @fnv 0x004aa680
+// src: GUESS 0x004aa680 (confidence: medium)
 // pdb: TEX_USER_DATA::~TEX_USER_DATA | BGSTextureUseMap.obj | debug, object-file run extension, low
-FUN_004aa680_shell::~FUN_004aa680_shell()
+DestroyTextureUserData_Class::~DestroyTextureUserData_Class()
 {
     m_kNode.RemoveAll();
 }
-}  // namespace fnv_004aa680
+}  // namespace fnv_DestroyTextureUserData
 
 // Iterates the map at this+4, calls DestroyIfFlagged(1) on each value, then clears the map with RemoveAll.
 // @fnv 0x004aa5d0
+// src: XBOX_DEBUG_PDB 0x004aa5d0
 // pdb: BGSTextureUseMap::ClearAllTexUseData | BGSTextureUseMap.obj | debug, call graph, medium
 // pdb locals: iter, pdata, pignore
-void FUN_004aa340::RemoveAllEntries()
+void BGSTextureUseMap_View::RemoveAllEntries()
 {
-    void* iter = reinterpret_cast<NiTMap<unsigned int, FUN_004aa830*>*>(reinterpret_cast<unsigned char*>(this) + 4)->GetFirstPos();
+    void* iter = reinterpret_cast<NiTMap<unsigned int, ConstructTextureUserData_Class*>*>(reinterpret_cast<unsigned char*>(this) + 4)->GetFirstPos();
 
     while (iter)
     {
         unsigned int pignore = 0;
         void* value = 0;
 
-        reinterpret_cast<NiTMap<unsigned int, FUN_004aa830*>*>(reinterpret_cast<unsigned char*>(this) + 4)->GetNext(iter, pignore, reinterpret_cast<FUN_004aa830*&>(value));
+        reinterpret_cast<NiTMap<unsigned int, ConstructTextureUserData_Class*>*>(reinterpret_cast<unsigned char*>(this) + 4)->GetNext(iter, pignore, reinterpret_cast<ConstructTextureUserData_Class*&>(value));
 
         UnsignedIntegerRecord* pdata = reinterpret_cast<UnsignedIntegerRecord*>(value);
         UnsignedIntegerRecord* key = pdata;
 
-        key ? reinterpret_cast<FUN_004aa650_shell*>(key)->DestroyIfFlagged(1) : 0;
+        key ? reinterpret_cast<DestroyIfFlagged_Class*>(key)->DestroyIfFlagged(1) : 0;
     }
 
-    reinterpret_cast<NiTMap<unsigned int, FUN_004aa830*>*>(reinterpret_cast<unsigned char*>(this) + 4)->RemoveAll();
+    reinterpret_cast<NiTMap<unsigned int, ConstructTextureUserData_Class*>*>(reinterpret_cast<unsigned char*>(this) + 4)->RemoveAll();
 }
 
 void* __cdecl operator new(unsigned int);
@@ -197,26 +201,27 @@ struct GO_operator
     void operator=(void* value);
 };
 
-// Looks up or creates a FUN_004aa830 keyed by a in the map at this+4, sets its key and m4, then adds c to its list at offset 8 if absent.
+// Looks up or creates a ConstructTextureUserData_Class keyed by a in the map at this+4, sets its key and m4, then adds c to its list at offset 8 if absent.
 // @fnv 0x004aa720
+// src: XBOX_RETAIL_PDB 0x004aa720
 // pdb: NiD3DShaderConstantMap::AddEntry | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: pszKey, uiFlags, uiExtra, uiShaderRegister, uiRegisterCount, pszVariableName, uiDataSize, uiDataStride, pvDataSource, bCopyData
 // pdb locals: pkEntry
-void FUN_004aa720_shell::AddEntry(int aiKey, int aiValue, int aiItem)
+void NiD3DShaderConstantMap::AddEntry(int aiKey, int aiValue, int aiItem)
 {
-    FUN_004aa830* p;
+    ConstructTextureUserData_Class* p;
 
     if (aiKey && aiItem)
     {
         p = 0;
 
-        if (!reinterpret_cast<NiTMap<unsigned int, FUN_004aa830*>*>(reinterpret_cast<char*>(this) + 4)
+        if (!reinterpret_cast<NiTMap<unsigned int, ConstructTextureUserData_Class*>*>(reinterpret_cast<char*>(this) + 4)
                  ->GetAt(static_cast<unsigned int>(aiKey), p) ||
             !p)
         {
-            p = new FUN_004aa830;
+            p = new ConstructTextureUserData_Class;
 
-            reinterpret_cast<NiTMap<unsigned int, FUN_004aa830*>*>(reinterpret_cast<char*>(this) + 4)
+            reinterpret_cast<NiTMap<unsigned int, ConstructTextureUserData_Class*>*>(reinterpret_cast<char*>(this) + 4)
                 ->SetAt(static_cast<unsigned int>(aiKey), p);
 
             reinterpret_cast<GO_operator*>(p)->operator=(reinterpret_cast<void*>(aiKey));
@@ -233,7 +238,7 @@ void FUN_004aa720_shell::AddEntry(int aiKey, int aiValue, int aiItem)
 
 struct LLD_Cell
 {
-    NiNode* Get3D_00545cb0();
+    NiNode* TESObjectCELL_Get3D();
 };
 
 // pdb: structure GridCell, size 0x4, 1 members
@@ -242,26 +247,26 @@ struct GridCell
     LLD_Cell* pCell; // src: XBOX_RETAIL_PDB +0x0 (old: m0)
 };
 
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
     int* Int();
 };
 
 extern TES* g_TES;
-extern GlobalObject_0045cfe0 g_011c63cc;
+extern ConstructIntSetting_GlobalObject uGridsToLoad;
 
-struct FUN_004aabb0_shell : public BGSTextureUseMap
+struct CollectTextureUseDataForLoadedArea_Class : public BGSTextureUseMap
 {
     void BGSTextureUseMap_CollectTextureUseDataForLoadedArea(char abCheckActors);
 };
 
 // If a previous path exists, processes its cell; otherwise iterates the 5x5 grid around half the global int and processes each occupied cell.
 // @fnv 0x004aabb0
-// src: XBOX_PDB 0x004aabb0
+// src: XBOX_RETAIL_PDB 0x004aabb0
 // pdb: BGSTextureUseMap::CollectTextureUseDataForLoadedArea | BGSTextureUseMap.obj | retail, upstream name already matches, high
 // pdb params: abCheckActors
 // pdb locals: pcell, icenter, imin, imax, ix, iy, pgridcell
-void FUN_004aabb0_shell::BGSTextureUseMap_CollectTextureUseDataForLoadedArea(char abCheckActors)
+void CollectTextureUseDataForLoadedArea_Class::BGSTextureUseMap_CollectTextureUseDataForLoadedArea(char abCheckActors)
 {
     LLD_Cell* inner5;
     unsigned int center3;
@@ -275,11 +280,11 @@ void FUN_004aabb0_shell::BGSTextureUseMap_CollectTextureUseDataForLoadedArea(cha
     if (g_TES->GetPrevPath())
     {
         inner5 = reinterpret_cast<LLD_Cell*>(g_TES->GetPrevPath());
-        this->CollectTexUseData(reinterpret_cast<int>(inner5->Get3D_00545cb0()), reinterpret_cast<int>(inner5), abCheckActors);
+        this->CollectTexUseData(reinterpret_cast<int>(inner5->TESObjectCELL_Get3D()), reinterpret_cast<int>(inner5), abCheckActors);
     }
     else
     {
-        maxValue2 = static_cast<unsigned int>(*g_011c63cc.Int()) >> 1;
+        maxValue2 = static_cast<unsigned int>(*uGridsToLoad.Int()) >> 1;
         grid = maxValue2 - 2;
         center3 = maxValue2 + 2;
 
@@ -287,11 +292,11 @@ void FUN_004aabb0_shell::BGSTextureUseMap_CollectTextureUseDataForLoadedArea(cha
         {
             for (fTargetUpperBound = grid; fTargetUpperBound <= center3; ++fTargetUpperBound)
             {
-                outer = g_TES->GetGridCell_00457050(previousPath, fTargetUpperBound);
+                outer = g_TES->TES_GetGridCell(previousPath, fTargetUpperBound);
                 if (outer->pCell)
                 {
                     cell = outer->pCell;
-                    this->CollectTexUseData(reinterpret_cast<int>(cell->Get3D_00545cb0()), reinterpret_cast<int>(cell), abCheckActors);
+                    this->CollectTexUseData(reinterpret_cast<int>(cell->TESObjectCELL_Get3D()), reinterpret_cast<int>(cell), abCheckActors);
                 }
             }
         }
@@ -299,8 +304,8 @@ void FUN_004aabb0_shell::BGSTextureUseMap_CollectTextureUseDataForLoadedArea(cha
 }
 
 NiAVObject* __cdecl NiDynamicCast(const NiRTTI*, NiAVObject*);
-extern int DAT_011f444c;
-extern const char str_0101f524[];
+extern int g_rttiA;
+extern const char kTextureUseLineFormat[];
 
 struct CastedObj
 {
@@ -431,14 +436,14 @@ struct TESForm_Proxy40e30
 };
 struct RefObj
 {
-    unsigned int _ref_0084e3a0();
+    unsigned int GetFormID_0084e3a0();
 };
 struct TESRegionData;
 template <class T> struct TextureUserList
 {
     T* data;
     TextureUserList* next;
-    bool FUN_008256d0();
+    bool IsEmpty_Class_008256d0();
     T& GetItem();
     TextureUserList* GetNext();
     unsigned int ItemsInList();
@@ -447,11 +452,11 @@ int __cdecl BSStringT_char_SPrintF(StrMem*, const char*, ...);
 struct TexUseMap
 {
     unsigned int m1;
-    NiTMap<unsigned int, FUN_004aa830*> m_kEntryMap;
+    NiTMap<unsigned int, ConstructTextureUserData_Class*> m_kEntryMap;
     bool BGSTextureUseMap_WriteToFile(const char* apFilename);
 };
 // @fnv 0x004aa900
-// src: XBOX_PDB 0x004aa900
+// src: XBOX_RETAIL_PDB 0x004aa900
 // pdb: BGSTextureUseMap::WriteToFile | BGSTextureUseMap.obj | retail, string-set bridge, high
 // pdb params: apFilename
 // pdb locals: mapfile, bretval, iter, ptex, pdata, pbasetex, plist, outstring, puser
@@ -459,7 +464,7 @@ bool TexUseMap::BGSTextureUseMap_WriteToFile(const char* apFilename)
 {
     bool result5 = false;
     BSFile file9(apFilename, true, 0x400, true);
-    if (file9.FUN_00aff300(false, false))
+    if (file9.BSFile_Open(false, false))
     {
         result5 = true;
         void* posVal = m_kEntryMap.GetFirstPos();
@@ -467,35 +472,35 @@ bool TexUseMap::BGSTextureUseMap_WriteToFile(const char* apFilename)
         {
             unsigned int key5 = 0;
             void* value9 = 0;
-            m_kEntryMap.GetNext(posVal, key5, reinterpret_cast<FUN_004aa830*&>(value9));
-            CastedObj* casted9 = (CastedObj*)NiDynamicCast((const NiRTTI*)&DAT_011f444c, (NiAVObject*)key5);
+            m_kEntryMap.GetNext(posVal, key5, reinterpret_cast<ConstructTextureUserData_Class*&>(value9));
+            CastedObj* casted9 = (CastedObj*)NiDynamicCast((const NiRTTI*)&g_rttiA, (NiAVObject*)key5);
             if (casted9 && value9)
             {
                 StrMem str5;
-                BSStringT_char_SPrintF(&str5, "%s\t%d bytes\t%i users\r\n", casted9->vt_9c()->FUN_0043b1b0(),
+                BSStringT_char_SPrintF(&str5, "%s\t%d bytes\t%i users\r\n", casted9->vt_9c()->BSstrnicmp(),
                              ((UnsignedIntegerRecord*)value9)->m_ulSecondValue,
                              ((TextureUserList<TESRegionData*>*)((char*)value9 + 8))->ItemsInList());
-                file9.BSFile_Write_00affbb0(&str5, 1);
+                file9.Write_00affbb0(&str5, 1);
                 TextureUserList<TESRegionData*>* listA = (TextureUserList<TESRegionData*>*)((char*)value9 + 8);
-                while (listA && !listA->FUN_008256d0())
+                while (listA && !listA->IsEmpty_Class_008256d0())
                 {
                     TESRegionData* elem9 = listA->GetItem();
                     listA = listA->GetNext();
-                    BSStringT_char_SPrintF(&str5, str_0101f524, ((TESForm_Proxy40e30*)elem9)->TESForm_GetFormTypeString(),
-                                 ((ElemObj*)elem9)->vt_130(), ((RefObj*)elem9)->_ref_0084e3a0());
-                    file9.BSFile_Write_00affbb0(&str5, 1);
+                    BSStringT_char_SPrintF(&str5, kTextureUseLineFormat, ((TESForm_Proxy40e30*)elem9)->TESForm_GetFormTypeString(),
+                                 ((ElemObj*)elem9)->vt_130(), ((RefObj*)elem9)->GetFormID_0084e3a0());
+                    file9.Write_00affbb0(&str5, 1);
                 }
                 BSStringT_char_SPrintF(&str5, "\r\n");
-                file9.BSFile_Write_00affbb0(&str5, 1);
+                file9.Write_00affbb0(&str5, 1);
             }
         }
-        file9.FUN_00affd10();
+        file9.BSFile_Close();
     }
     return result5;
 }
 
 class TESForm;
-namespace fnv_004aa3d0 {
+namespace fnv_CollectTexUseDataRecursive {
 struct WalkRef;
 
 struct FormTypeHolder
@@ -595,7 +600,7 @@ struct TextureWalker
 
 // Recursively walks a NiAVObject tree, tracking the current WalkRef from fade nodes and invoking a texture callback on geometry properties.
 // @fnv 0x004aa3d0
-// src: XBOX_PDB 0x004aa3d0
+// src: XBOX_RETAIL_PDB 0x004aa3d0
 // pdb: BGSTextureUseMap::CollectTexUseDataRecursive | BGSTextureUseMap.obj | retail, upstream name already matches, high
 // pdb params: ap3D, abCheckActors
 // pdb locals: pnode, pfadenode, bignore, bsetref, pref, bisactor, icount, i, pchild, pgeom, pbssprop, pprop, kparam
@@ -635,10 +640,10 @@ void TextureWalker::BGSTextureUseMap_CollectTexUseDataRecursive(NiAVObject* obj,
             }
             if (!bSkip)
             {
-                unsigned int count = node->FUN_0043b480();
+                unsigned int count = node->GetArrayCount();
                 for (unsigned int i = 0; i < count; i++)
                 {
-                    NiAVObject* child = node->FUN_0043b4a0(i);
+                    NiAVObject* child = node->NiNode_GetAt(i);
                     BGSTextureUseMap_CollectTexUseDataRecursive(child, b);
                 }
             }
@@ -663,4 +668,4 @@ void TextureWalker::BGSTextureUseMap_CollectTexUseDataRecursive(NiAVObject* obj,
         }
     }
 }
-}  // namespace fnv_004aa3d0
+}  // namespace fnv_CollectTexUseDataRecursive

@@ -33,13 +33,13 @@ struct Controls
 };
 
 
-extern SettingBool DAT_011deb3c;
-extern LockObj DAT_011f6394;
-extern SettingStr DAT_011d12b4;
-extern SettingStr DAT_011d0cb4;
-extern SettingStr DAT_011d06f4;
-extern OSGlobals* DAT_011dea0c;
-extern unsigned char DAT_011a3015;
+extern SettingBool bBlockMessageBoxes;
+extern LockObj g_timeGlobal_011f6394_2;
+extern SettingStr sYesToAllText;
+extern SettingStr sYesText;
+extern SettingStr sNoText;
+extern OSGlobals* g_osGlobals_011dea0c;
+extern unsigned char g_bUseInGameMessageBox;
 
 unsigned char __cdecl TESRenderer_GetFullScreen();
 int __cdecl TESRenderer_GetHWND();
@@ -59,7 +59,7 @@ int MessageBoxA_0(const char* text, const char* caption, unsigned int flags)
     {
         signed char mode;
 
-        if (*DAT_011deb3c.Bool())
+        if (*bBlockMessageBoxes.Bool())
         {
             signed char type = flags & 0xf;
             signed char ret;
@@ -75,11 +75,11 @@ int MessageBoxA_0(const char* text, const char* caption, unsigned int flags)
             return ret;
         }
 
-        DAT_011f6394.Lock();
+        g_timeGlobal_011f6394_2.Lock();
         mode = flags & 0xf;
-        if (DAT_011a3015 && DAT_011dea0c && DAT_011dea0c->GetInputControls())
+        if (g_bUseInGameMessageBox && g_osGlobals_011dea0c && g_osGlobals_011dea0c->GetInputControls())
         {
-            DAT_011a3015 = 0;
+            g_bUseInGameMessageBox = 0;
             {
                 signed char kind = (signed char)0xff;
             }
@@ -91,10 +91,10 @@ int MessageBoxA_0(const char* text, const char* caption, unsigned int flags)
             switch (mode)
             {
             case 3:
-                b = DAT_011d12b4.String();
+                b = sYesToAllText.String();
             case 4:
-                c = DAT_011d0cb4.String();
-                d = DAT_011d06f4.String();
+                c = sYesText.String();
+                d = sNoText.String();
                 break;
             }
 
@@ -103,10 +103,10 @@ int MessageBoxA_0(const char* text, const char* caption, unsigned int flags)
             {
                 if (!TESRenderer_GetFullScreen() || !TESRenderer_GetHWND())
                 {
-                    if (DAT_011dea0c && GetCurrentThreadId() != DAT_011dea0c->GetThreadId() &&
-                        DAT_011dea0c->GetInputControls() && !DAT_011dea0c->GetInputControls()->Controls_IsMouseInBackground())
+                    if (g_osGlobals_011dea0c && GetCurrentThreadId() != g_osGlobals_011dea0c->GetThreadId() &&
+                        g_osGlobals_011dea0c->GetInputControls() && !g_osGlobals_011dea0c->GetInputControls()->Controls_IsMouseInBackground())
                     {
-                        DAT_011dea0c->GetInputControls()->RecreateDevice(1);
+                        g_osGlobals_011dea0c->GetInputControls()->RecreateDevice(1);
                     }
                     result = MessageBoxA(0, text, caption, flags);
                 }
@@ -124,23 +124,23 @@ int MessageBoxA_0(const char* text, const char* caption, unsigned int flags)
                     }
                 }
             }
-            DAT_011a3015 = 1;
+            g_bUseInGameMessageBox = 1;
         }
         else
         {
             if (!TESRenderer_GetFullScreen() || !TESRenderer_GetHWND())
             {
-                if (DAT_011dea0c && GetCurrentThreadId() != DAT_011dea0c->GetThreadId() &&
-                    DAT_011dea0c->GetInputControls() && !DAT_011dea0c->GetInputControls()->Controls_IsMouseInBackground())
+                if (g_osGlobals_011dea0c && GetCurrentThreadId() != g_osGlobals_011dea0c->GetThreadId() &&
+                    g_osGlobals_011dea0c->GetInputControls() && !g_osGlobals_011dea0c->GetInputControls()->Controls_IsMouseInBackground())
                 {
-                    DAT_011dea0c->GetInputControls()->RecreateDevice(1);
+                    g_osGlobals_011dea0c->GetInputControls()->RecreateDevice(1);
                 }
                 result = MessageBoxA(0, text, caption, flags);
             }
         }
     }
 
-    DAT_011f6394.Unlock();
+    g_timeGlobal_011f6394_2.Unlock();
     return result;
 }
 
@@ -149,7 +149,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
 // When m_ucFirstTimerByte is zero before incrementing, subtracts both stored values from GetTickCount() and stores the results.
 // @fnv 0x00aa50a0
-// src: COMMUNITY 0x00aa50a0
+// src: XBOX_RETAIL_PDB 0x00aa50a0
 // pdb: BSTimer::Disable | BSTimer.obj | retail, upstream name already matches, high
 // pdb locals: itickCount
 void GameTimerRecord::BSTimer_Disable()

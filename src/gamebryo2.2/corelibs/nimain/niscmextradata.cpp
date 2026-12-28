@@ -13,37 +13,37 @@ int* __cdecl NiSCMExtraData_GetRTTI()
     return &NiSCMExtraData_ms_RTTI;
 }
 
-extern int DAT_0110129c;
+extern int NiSCMExtraData_vtable;
 void __cdecl NiFreeAlias(void*);
 void __cdecl operator delete(void*, unsigned int);
 // @fnv 0x00ee89b0
 void* NiSCMExtraData::Destroy(unsigned int auiFlags)
 {
     void* tmp = m_apkEntries;
-    *(int*)this = (int)&DAT_0110129c;
+    *(int*)this = (int)&NiSCMExtraData_vtable;
     NiFreeAlias(tmp);
     NiFreeAlias(m_2c);
-    NiExtraData::DestroyFields_00a7b300();
+    NiExtraData::NiExtraData_Destruct_00a7b300();
     if (auiFlags & 1)
         ::operator delete(this, 0x30);
     return this;
 }
 
-void* __cdecl _NiMalloc_00aa1070(int);
+void* __cdecl NiMalloc_00aa1070(int);
 
 // The shared header has no initialization method or named fields for these counts.
 // @fnv 0x00ee8910
-// src: GUESS 0x00ee8910 (confidence: low)
-NiSCMExtraData* __fastcall NiSCMExtraData_UpdateState_00ee8910(NiSCMExtraData* self, void*, int a, int aiCountA, int aiCountB)
+// src: GUESS 0x00ee8910 (confidence: high)
+NiSCMExtraData* __fastcall ConstructScmExtraData(NiSCMExtraData* self, void*, int a, int aiCountA, int aiCountB)
 {
-    self->NiExtraData::FUN_00a7b2e0();
-    *reinterpret_cast<void**>(self) = &DAT_0110129c;
+    self->NiExtraData::NiExtraData_Class();
+    *reinterpret_cast<void**>(self) = &NiSCMExtraData_vtable;
     reinterpret_cast<NiObjectNET*>(self)->SetName(*reinterpret_cast<const NiFixedString*>(a));
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 0x0c) = aiCountA;
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 0x18) = 0;
     if (aiCountA != 0)
     {
-        self->m_apkEntries = _NiMalloc_00aa1070(aiCountA * 8);
+        self->m_apkEntries = NiMalloc_00aa1070(aiCountA * 8);
     }
     else
     {
@@ -53,7 +53,7 @@ NiSCMExtraData* __fastcall NiSCMExtraData_UpdateState_00ee8910(NiSCMExtraData* s
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 0x20) = 0;
     if (aiCountB != 0)
     {
-        self->m_2c = _NiMalloc_00aa1070(aiCountB * 8);
+        self->m_2c = NiMalloc_00aa1070(aiCountB * 8);
     }
     else
     {

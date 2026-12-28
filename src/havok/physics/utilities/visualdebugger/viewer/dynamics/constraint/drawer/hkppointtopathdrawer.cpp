@@ -177,7 +177,7 @@ struct LineDrawer
 };
 
 int __cdecl PackColorBigEndian(float red, float green, float blue, float alpha);
-extern float DAT_0101622c;
+extern float kFloat_0p25_0101622c;
 
 struct Processor
 {
@@ -271,10 +271,10 @@ void Viewer::UpdateViewerAndDrawPointLines(Input* input, LineDrawer* drawer, int
                 hkVector4 a;
                 hkVector4 b;
                 hkVector4 p = points.m_data[i];
-                a.setTransformedPos_00c7f640(worldTransform, p);
+                a.SetTransformedPoint_00c7f640(worldTransform, p);
                 p = points.m_data[i - 1];
-                b.setTransformedPos_00c7f640(worldTransform, p);
-                drawer->drawLine(a, b, PackColorBigEndian(0.0f, DAT_0101622c, 1.0f, 1.0f), id, tag);
+                b.SetTransformedPoint_00c7f640(worldTransform, p);
+                drawer->drawLine(a, b, PackColorBigEndian(0.0f, kFloat_0p25_0101622c, 1.0f, 1.0f), id, tag);
             }
             hkVector4Array_ClearAndRelease(points, PointToPathHeap(hkMemoryRouter_getInstance()));
         }

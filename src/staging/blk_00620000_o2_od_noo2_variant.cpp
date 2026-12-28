@@ -24,7 +24,7 @@ struct Sub16
     void hkVector4_compareLessThanEqual4(Vec16* out, void* other);
 };
 
-struct FUN_00628d10_cls
+struct hkAabb
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -32,16 +32,16 @@ struct FUN_00628d10_cls
     unsigned int unk0C;
     Sub16 m_sub;
     void hkVector4_compareLessThanEqual4(Vec16* out, void* other);
-    void UpdateState_00622570(bool flag);
-    FUN_00628d10_cls* hkAabb_contains(FUN_00628d10_cls* a, FUN_00628d10_cls* b);
+    void SetFlag(bool flag);
+    hkAabb* hkAabb_contains(hkAabb* a, hkAabb* b);
 };
 
 // @fnv 0x00628d10
-// src: COMMUNITY 0x00628d10
+// src: XBOX_DEBUG_PDB 0x00628d10
 // pdb: hkAabb::contains | LoadedAreaBound.obj | debug, upstream name already matches, high
 // pdb params: other
 // pdb locals: maxcomp, both, mincomp
-FUN_00628d10_cls* FUN_00628d10_cls::hkAabb_contains(FUN_00628d10_cls* a, FUN_00628d10_cls* b)
+hkAabb* hkAabb::hkAabb_contains(hkAabb* a, hkAabb* b)
 {
     __declspec(align(16)) Vec16 r0;
     __declspec(align(16)) Vec16 r1;
@@ -49,6 +49,6 @@ FUN_00628d10_cls* FUN_00628d10_cls::hkAabb_contains(FUN_00628d10_cls* a, FUN_006
     this->hkVector4_compareLessThanEqual4(&r0, b);
     ((Sub16*)((char*)b + 0x10))->hkVector4_compareLessThanEqual4(&r1, (char*)this + 0x10);
     r2.hkVector4Comparison_setAnd(&r0, &r1);
-    a->UpdateState_00622570(r2.hkVector4Comparison_allAreSet(7) != 0);
+    a->SetFlag(r2.hkVector4Comparison_allAreSet(7) != 0);
     return a;
 }

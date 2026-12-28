@@ -16,13 +16,13 @@ inline unsigned int NiBinaryStream::BinaryRead(void* buffer, unsigned int bytes,
     return read;
 }
 
-extern unsigned char DAT_011f3776[NiAnimationKey::NUMKEYTYPES];
+extern unsigned char g_aucBoolKeySizeTable[NiAnimationKey::NUMKEYTYPES];
 typedef NiAnimationKey*(__cdecl* NiBoolLoadFunction)(NiStream&, unsigned int);
 typedef void(__cdecl* NiBoolFillFunction)(NiAnimationKey*, unsigned int, unsigned char);
 typedef void(__cdecl* NiBoolDeleteFunction)(NiAnimationKey*);
-extern NiBoolLoadFunction DAT_011f3e28[NiAnimationKey::NUMKEYTYPES];
-extern NiBoolFillFunction DAT_011f37f8[NiAnimationKey::NUMKEYTYPES];
-extern NiBoolDeleteFunction DAT_011f3918[NiAnimationKey::NUMKEYTYPES];
+extern NiBoolLoadFunction g_apfnBoolLoadTable[NiAnimationKey::NUMKEYTYPES];
+extern NiBoolFillFunction g_apfnBoolFillTable[NiAnimationKey::NUMKEYTYPES];
+extern NiBoolDeleteFunction g_apfnBoolDeleteTable[NiAnimationKey::NUMKEYTYPES];
 
 class BooleanKey : public NiAnimationKey
 {
@@ -30,19 +30,19 @@ class BooleanKey : public NiAnimationKey
     bool m_bValue;
     static inline unsigned char GetKeySize(KeyType type)
     {
-        return DAT_011f3776[type];
+        return g_aucBoolKeySizeTable[type];
     }
     static inline NiBoolLoadFunction GetLoadFunction(KeyType type)
     {
-        return DAT_011f3e28[type];
+        return g_apfnBoolLoadTable[type];
     }
     static inline NiBoolFillFunction GetFillDerivedFunction(KeyType type)
     {
-        return DAT_011f37f8[type];
+        return g_apfnBoolFillTable[type];
     }
     static inline NiBoolDeleteFunction GetDeleteFunction(KeyType type)
     {
-        return DAT_011f3918[type];
+        return g_apfnBoolDeleteTable[type];
     }
 };
 

@@ -22,6 +22,7 @@ void BGSTouchSpellForm::InitializeComponent()
 
 // Resolves the stored form ID to a MagicItemForm, warns if missing, and clears it when the enchantment's trigger/effect is invalid for the owner.
 // @fnv 0x0047beb0
+// src: XBOX_RETAIL_PDB 0x0047beb0
 // pdb: BGSTouchSpellForm::InitItem | BGSTouchSpellForm.obj | retail, upstream name already matches, high
 // pdb params: apOwner
 // pdb locals: penchantment, uitempint
@@ -59,7 +60,7 @@ void BGSTouchSpellForm::InitItem(TESForm* apOwner)
         EnchantmentItem* formID =
             pFormTouchSpell ? (pFormTouchSpell->GetSpellType() == 6 ? (EnchantmentItem*)pFormTouchSpell : 0) : 0;
 
-        if (formID && apOwner && !formID->FUN_004094f0(apOwner))
+        if (formID && apOwner && !formID->IsValidObject_004094f0(apOwner))
         {
             Warning(
                 "MASTERFILE: Enchanting (%08X) '%s' has invalid effect trigger type or effect for object (%08X) '%s'.",
@@ -70,20 +71,21 @@ void BGSTouchSpellForm::InitItem(TESForm* apOwner)
     }
 }
 
-extern int DAT_0101aef0;
+extern int BGSTouchSpellForm_vtable;
 
 // @fnv 0x0047bd10
-// src: EXE 0x0047bd10
+// src: XBOX_DEBUG_PDB 0x0047bd10
 // pdb: BGSTouchSpellForm::BGSTouchSpellForm | BGSTouchSpellForm.obj | debug, upstream name already matches, high
 BGSTouchSpellForm* __fastcall BGSTouchSpellForm_BGSTouchSpellForm(BGSTouchSpellForm* pThis)
 {
     pThis->BaseFormComponent::BaseFormComponent();
-    *(int**)pThis = &DAT_0101aef0;
+    *(int**)pThis = &BGSTouchSpellForm_vtable;
     pThis->InitializeComponent();
     return pThis;
 }
 
 // @fnv 0x0047bdd0
+// src: XBOX_RETAIL_PDB 0x0047bdd0
 // pdb: BGSTouchSpellForm::CopyComponent | BGSTouchSpellForm.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pCopy
@@ -92,11 +94,12 @@ void BGSTouchSpellForm::BaseFormRecord(BaseFormComponent* apCopyFC)
     BGSTouchSpellForm* pCopy = dynamic_cast<BGSTouchSpellForm*>(apCopyFC);
     if (!pCopy)
         return;
-    ((TESRaceForm*)this)->Initialize((unsigned int)((TESEnchantableForm*)pCopy)->FUN_00726070());
+    ((TESRaceForm*)this)->Initialize((unsigned int)((TESEnchantableForm*)pCopy)->BSstrcat_00726070());
     ((TESEnchantableForm*)this)->SetFormEnchantmentAmount(((const TESActorBaseData*)pCopy)->TESActorBaseData::GetFatigue());
 }
 
 // @fnv 0x0047be30
+// src: XBOX_RETAIL_PDB 0x0047be30
 // pdb: BGSTouchSpellForm::CompareComponent | BGSTouchSpellForm.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pCompare
@@ -105,8 +108,8 @@ bool BGSTouchSpellForm::IsEqualToBase(BaseFormComponent* apCompareFC)
     BGSTouchSpellForm* pCompare = dynamic_cast<BGSTouchSpellForm*>(apCompareFC);
     if (!pCompare)
         return true;
-    if (reinterpret_cast<TESEnchantableForm*>(this)->FUN_00726070() !=
-        reinterpret_cast<TESEnchantableForm*>(pCompare)->FUN_00726070())
+    if (reinterpret_cast<TESEnchantableForm*>(this)->BSstrcat_00726070() !=
+        reinterpret_cast<TESEnchantableForm*>(pCompare)->BSstrcat_00726070())
         return true;
     if (reinterpret_cast<TESActorBaseData const*>(this)->TESActorBaseData::GetFatigue() !=
         reinterpret_cast<TESActorBaseData const*>(pCompare)->TESActorBaseData::GetFatigue())

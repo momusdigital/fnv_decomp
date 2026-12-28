@@ -39,12 +39,12 @@ public:
     int BuildNodePath(ActorX* apRequest, TriRef20* aStartNode, ParamX* apReturnNodeArray, int apReturnLinkArray);
     bool IsGoalNode(NavData6aa4* apNode);
 
-    int GetKeyForNode_006a94f0(NavMeshStandIn* pMesh, unsigned short usTri,
+    int GetKeyForNode(NavMeshStandIn* pMesh, unsigned short usTri,
                      float m_fPathingCostCur, NavSearchNode** ppNode);
-    int GetKeyForNode_006a94f0(MeshX* pMesh, unsigned short usTri);
-    int FUN_006a7e00(int aiKey);
-    void FUN_006a7c90(int aiKey, InfoF* aNodeData, float afHeuristic);
-    void FUN_006a7d60(ParamX* apReturnArray, int apReturnLinkArray, int abReturnBestPathIfFailed);
+    int GetKeyForNode(MeshX* pMesh, unsigned short usTri);
+    int GetOrCreateAStarNode(int aiKey);
+    void AddStartNode(int aiKey, InfoF* aNodeData, float afHeuristic);
+    void AStarSearch_NavMeshSearchNode_NavMeshSearchLink_Search(ParamX* apReturnArray, int apReturnLinkArray, int abReturnBestPathIfFailed);
 
     union
     {

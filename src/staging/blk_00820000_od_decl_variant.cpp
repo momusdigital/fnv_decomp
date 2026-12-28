@@ -33,86 +33,86 @@
 #include "../../include/TESSound.h"
 #include "../../include/TESTopic.h"
 #include "../../include/TESTopicInfo.h"
-struct FUN_00821620_Class
+struct BoltShaderProperty_SetBoltsRadius_Class
 {
     void __thiscall BoltShaderProperty_SetBoltsRadius(float value);
 };
-struct FUN_00821680_Class
+struct TESObjectWEAP_GetFiringRumbleRightMotorStrength_Class
 {
     float TESObjectWEAP_GetFiringRumbleRightMotorStrength() const;
 };
-struct FUN_008216a0_class
+struct GetValue_Class
 {
     float GetValue() const;
 };
-struct FUN_00824080_Class
+struct IsFlag200Set_Class
 {
     bool IsFlag200Set();
 };
-struct FUN_00827200_class
+struct hkQuaternion_View
 {
-    void __thiscall _ref_006815c0();
-    void __thiscall FUN_00cb26e0(int);
-    FUN_00827200_class* __thiscall hkQuaternion_hkQuaternion(int a);
+    void __thiscall GetItem_ref_006815c0();
+    void __thiscall SetFromRotation_00cb26e0(int);
+    hkQuaternion_View* __thiscall hkQuaternion_hkQuaternion(int a);
 };
-extern int DAT_0107ca44;
+extern int _NiTPointerMap_IPAVBSSoundHandle_vtable;
 void __cdecl InitArray(int);
-struct FUN_0082ee80_class
+struct InitializeWithGlobal_Class
 {
     int* m_p;
     void InitArray(int);
-    FUN_0082ee80_class* InitializeWithGlobal(int a);
+    InitializeWithGlobal_Class* InitializeWithGlobal(int a);
 };
-extern "C" void* DAT_0107cb6c;
-struct FUN_0082f140_class
+extern "C" void* CAsyncStream_vtable;
+struct SetAsyncStreamVtable_Class
 {
-    void SetVirtualTable_0082f140();
+    void SetAsyncStreamVtable();
 };
 void __fastcall NiCriticalSection_Lock(void*);
-struct FUN_0082f190_class
+struct CBSAStream_Lock_Class
 {
     void CBSAStream_Lock();
 };
 void __fastcall NiCriticalSection_Lock(void*);
-struct FUN_0082f520Class
+struct ConstructScopedLock_Class
 {
     void* p;
-    void* __thiscall ProcessAndReturnValue_0082f520(void* v);
+    void* __thiscall ConstructScopedLock(void* v);
 };
-struct FUN_00831e00_class
+struct IsFlagSet_Class
 {
     int __thiscall IsFlagSet();
 };
 extern "C" void __stdcall ReceiveConnection(int, int, int);
-struct FUN_00831f40_Class
+struct ReceiveConnectionAt104_Class
 {
     void ReceiveConnection_Thunk(int a, int b);
 };
-struct FUN_008321c0_Class
+struct FORadioStation_Class
 {
     int m_kPointA;
     int m_kPointB;
     int m_iThirdValue;
     int m_iFourthElementInteger;
-    void FUN_00836030();
-    void ForwardCall_008321c0();
+    void StationState();
+    void FORadioStation();
 };
-struct FUN_00836240
+struct FalloutRadio_StationState_View
 {
     void LoadGame(BGSLoadFormBuffer*);
 };
-struct FUN_00836630
+struct FalloutRadio_FORadioStation
 {
     void FalloutRadio_FORadioStation_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
-extern int DAT_011a1888[];
-extern int DAT_011dd87c[];
+extern int g_aiDefaultMaterialSoundNames[];
+extern int g_aiLoadedMaterialSoundNames[];
 int __cdecl ImpactMixer_GetMaterialSoundName(int index);
 extern "C" void __cdecl ImpactMixer_InitFootsteps();
-extern unsigned char DAT_011dd85c;
+extern unsigned char g_bFootstepSoundsInitialized;
 void ResetFootstepSounds();
-extern "C" void* DAT_0107d9c4;
-struct FUN_0083b5e0_class
+extern "C" void* _NiTPointerMap_HI_vtable;
+struct NiTPointerMap_int_unsigned_int_NiTPointerMap_Class
 {
     void* m_ptr;
     void InitBuffer(int);
@@ -122,98 +122,98 @@ struct S7010
 {
     unsigned int Length();
 };
-struct FUN_0083dea0_class
+struct TESTopic_View
 {
     unsigned int TESTopic_HasDummyPrompt();
 };
 extern "C" void* __cdecl _NiFreeAlias(void*);
-extern void* DAT_0107ca64;
-struct FUN_0082efb0
+extern void* NiTMapBase_V_NiTPointerAllocator_I_vtable;
+struct DestroySoundHandleMapBase_Class
 {
-    void SetVtableAndProcessState_0082efb0();
+    void DestroySoundHandleMapBase();
 };
-struct FUN_00438690
+struct BSSimpleArray_BGSBodyPart_1024
 {
-    ~FUN_00438690();
+    ~BSSimpleArray_BGSBodyPart_1024();
 };
-struct FUN_00822630
+struct BSSimpleArray_char_1024
 {
-    ~FUN_00822630();
+    ~BSSimpleArray_char_1024();
 };
-struct FUN_008224b0_Class
+struct DestroyEmptyHolder_Class
 {
-    FUN_00822630 a;
+    BSSimpleArray_char_1024 a;
     int pad[3];
-    FUN_00438690 b;
-    ~FUN_008224b0_Class();
+    BSSimpleArray_BGSBodyPart_1024 b;
+    ~DestroyEmptyHolder_Class();
 };
 void* __cdecl _NiMalloc(unsigned int);
 void* __cdecl memset(void*, int, unsigned int);
-struct FUN_0082eee0_class
+struct InitArray_Class
 {
     void* __thiscall InitArray(int size);
 };
 void __cdecl Deallocate(void*);
-struct FUN_00831f80_class
+struct CUnknown
 {
-    void __thiscall SetVtableAndProcessState_00831fb0();
-    void* __thiscall FUN_00831f80(unsigned int flags);
+    void __thiscall DestroyBSAReader();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-extern int DAT_0107cd54;
-extern int DAT_0107cd6c;
-extern int DAT_0107cdac;
-extern "C" void __fastcall FUN_009fdc10(void*);
-struct FUN_00831fb0_class
+extern int CBSAReader_vtable;
+extern int CBSAReader_vtable_0107cd6c;
+extern int CBSAReader_vtable_0107cdac;
+extern "C" void __fastcall CAsyncReader(void*);
+struct DestroyBSAReader_Class
 {
     void* vtbl;
     int a;
     int b;
     int c;
     int d;
-    void __thiscall SetVtableAndProcessState_00831fb0();
+    void __thiscall DestroyBSAReader();
 };
-struct FUN_00836600_class
+struct SaveGame_Class
 {
     void __thiscall RadioEntry_Save(BGSLoadFormBuffer* buffer);
     void __thiscall RadioEntry_Data_Save(BGSLoadFormBuffer* buffer);
 };
-struct FUN_00837280_Class
+struct QueuedFileEntry
 {
     char RadioConvTask_GetFileIndex();
 };
 void __cdecl Deallocate(void*);
-struct FUN_0083b740_Class
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_int_unsigned_int
 {
-    void* __thiscall FUN_0083b740(unsigned int flags);
-    void __thiscall SetVtableAndProcessState_0083b710();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall DestroyImpactIntMapBase();
 };
-struct FUN_0083b770
+struct ConstructImpactHandle_Class
 {
     BSSoundHandle a;
     BSSoundHandle b;
-    FUN_0083b770();
+    ConstructImpactHandle_Class();
 };
 // pdb: class Date, size 0x4 (here 0x1), 2 members
 struct Date
 {
     ~Date();
 };
-struct FUN_0083b7d0
+struct DestroyImpactHandle_Class
 {
     Date a;
     int b;
     int c;
     Date d;
-    ~FUN_0083b7d0();
+    ~DestroyImpactHandle_Class();
 };
 void __cdecl Deallocate(void*);
-struct FUN_0083c750_class
+struct DialogueResponse_Class_0083c750
 {
-    void __thiscall FUN_0083c750();
-    void* __thiscall FUN_0083c720(unsigned int flags);
+    void __thiscall DialogueResponse_View();
+    void* __thiscall DeleteDialogueResponse(unsigned int flags);
 };
-TESForm* __cdecl ref_004839c0(TESForm* p);
-struct FUN_0083d0d0_Class
+TESForm* __cdecl GetFormByNumericID(TESForm* p);
+struct RefreshObjectRef_Class
 {
     void RefreshObjectRef(int a);
 };
@@ -229,7 +229,7 @@ struct G2
 {
     void AddHead(WeatherEntry**);
 };
-struct FUN_00824290_class
+struct AddWeatherEntry_Class
 {
     void __thiscall AddWeatherEntry(int a, int b, int c);
 };
@@ -244,15 +244,15 @@ struct SndItem
 int __fastcall FNV_GetFormType(TESForm*);
 struct ContNode
 {
-    SndItem** ref_006815c0();
+    SndItem** GetItem_ref();
 };
-bool __fastcall FUN_008256d0(ContNode*);
-ContNode* __fastcall FUN_00726070(ContNode*);
+bool __fastcall IsEmpty_Class_008256d0(ContNode*);
+ContNode* __fastcall BSstrcat_00726070(ContNode*);
 struct Q
 {
     ~Q();
 };
-struct S_00836470
+struct FalloutRadio_StationState
 {
     Q* m_p;
     int m_iWordAt04;
@@ -265,7 +265,7 @@ struct S_00836470
 };
 void* __cdecl operator new(unsigned int);
 TESForm* __cdecl GetFormByID(unsigned int formID);
-struct FUN_0083d1e0
+struct DialogueResponse_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -278,14 +278,14 @@ struct FUN_0083d1e0
     unsigned int unk20;
     unsigned int unk24;
     unsigned int unk28;
-    FUN_0083d1e0();
+    DialogueResponse_Class();
     void DialogueResponse_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 struct DialogueResponseList
 {
-    FUN_0083d1e0* item;
+    DialogueResponse_Class* item;
     DialogueResponseList* next;
-    void AddTail(FUN_0083d1e0* const& data);
+    void AddTail(DialogueResponse_Class* const& data);
 };
 struct DialogueItem_shell
 {
@@ -295,39 +295,39 @@ struct DialogueItem_shell
     TESTopic* topic;
     TESQuest* quest;
     unsigned int speaker;
-    FUN_0083d1e0* GetResponseByIndex(short id);
-    void FUN_0083c8a0(FUN_0083d1e0* response);
+    DialogueResponse_Class* GetResponseByIndex(short id);
+    void SelectResponse(DialogueResponse_Class* response);
     void DialogueItem_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 struct ListX
 {
     ~ListX();
 };
-struct FUN_00836030_class
+struct StationState_Class
 {
     Q* a;
     Q* b;
     int pad[4];
     ListX c;
-    ~FUN_00836030_class();
+    ~StationState_Class();
 };
-struct FUN_00822a40_Class
+struct MagicTarget_View
 {
     int* vtbl;
     unsigned char flag4;
     unsigned char flag5;
     SL sl;
 
-    FUN_00822a40_Class();
+    MagicTarget_View();
 };
-extern int DAT_0107bc28;
-struct FUN_0080d930
+extern int MagicTarget_vtable;
+struct AssociatedItemEffect
 {
-    ~FUN_0080d930();
+    ~AssociatedItemEffect();
 };
-struct FUN_00825740 : FUN_0080d930
+struct DestroyNightEyeEffect_Class : AssociatedItemEffect
 {
-    ~FUN_00825740();
+    ~DestroyNightEyeEffect_Class();
 };
 struct BE
 {
@@ -347,79 +347,79 @@ struct BCaster_S
     BCaster_S();
     ~BCaster_S();
 };
-extern int DAT_0107be2c;
-extern int DAT_0107be80;
-extern int _data_011c16bc;
-struct FUN_00825a10 : BE
+extern int NonActorMagicCaster_vtable;
+extern int NonActorMagicCaster_vtable_0107be80;
+extern int g_uiSharedDword;
+struct ConstructNonActorMagicCaster_Class : BE
 {
     BCaster_S m_caster;
     int m_18;
     int m_1c;
     int m_20;
 
-    FUN_00825a10();
+    ConstructNonActorMagicCaster_Class();
 };
-extern int DAT_0107bf1c;
+extern int OpenEffect_vtable;
 struct MagicCaster;
 struct MagicItem;
 struct EffectItem;
-struct FUN_008260b0 : ActiveEffect
+struct OpenEffect : ActiveEffect
 {
-    FUN_008260b0(MagicCaster* caster, MagicItem* item, EffectItem* effect);
+    OpenEffect(MagicCaster* caster, MagicItem* item, EffectItem* effect);
 };
-struct FUN_0082b370
+struct TurnUndeadEffect_View
 {
     unsigned char _pad[0x4c];
-    FUN_0082b370(int a, int b, int c);
+    TurnUndeadEffect_View(int a, int b, int c);
 };
-FUN_0082b370* CreateFUN0082b370(int a, int b, int c);
-struct FUN_0082cf80
+TurnUndeadEffect_View* ConstructTurnUndeadEffect(int a, int b, int c);
+struct ConstructVampirismEffect_Class
 {
     unsigned char m_data[0x48];
-    __fastcall FUN_0082cf80(int, int, int);
+    __fastcall ConstructVampirismEffect_Class(int, int, int);
 };
 void* __cdecl VampirismEffect_Instantiate(int apCaster, int apSpell, int apEffect);
-struct GlobalObject_0082ee80
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BSSoundHandle_GlobalObject
 {
-    ~GlobalObject_0082ee80();
-    GlobalObject_0082ee80* __thiscall FUN_0082eeb0(unsigned int flags);
+    ~NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BSSoundHandle_GlobalObject();
+    NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BSSoundHandle_GlobalObject* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_0082efb0_Ext : FUN_0082efb0
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BSSoundHandle_Ext : DestroySoundHandleMapBase_Class
 {
-    FUN_0082efb0* FUN_0082efe0(unsigned int flags);
+    DestroySoundHandleMapBase_Class* ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_0082f160_class : public FUN_0082f140_class
+struct ScalarDeletingDestructor_Class : public SetAsyncStreamVtable_Class
 {
-    void* __thiscall FUN_0082f160(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl Deallocate(void*);
-struct FUN_0082f260_class
+struct DestroyAsyncStream_Class_0082f260
 {
-    void __thiscall FUN_0082f260();
-    void* __thiscall FUN_0082f210(unsigned int flags);
+    void __thiscall DestroyAsyncStream();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00831de0_Class
+struct ForwardToMember_Class
 {
     char m_00[0x14];
-    FUN_00831e00_class m_14;
+    IsFlagSet_Class m_14;
     int ForwardToMember();
 };
-typedef void(__stdcall* FUN_00831eb0_callback)(void*, int, int);
-void __stdcall BSSimpleList_UpdateState_00831eb0(void* object, int a, int b);
-struct FUN_00831ee0_class
+typedef void(__stdcall* QueryInterfaceViaReaderBase_callback)(void*, int, int);
+void __stdcall QueryInterfaceViaReaderBase(void* object, int a, int b);
+struct AddRefViaReaderBase_Class
 {
-    virtual void FUN_00831ee0_virtual0();
-    virtual void __stdcall FUN_00831ee0_virtual1();
+    virtual void AddRefViaReaderBase_virtual0();
+    virtual void __stdcall AddRefViaReaderBase_virtual1();
 };
-void __stdcall Object_UpdateFields_00831ee0(void* p);
-struct GlobalObject_0083b5e0
+void __stdcall AddRefViaReaderBase(void* p);
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_int_unsigned_int_GlobalObject
 {
-    ~GlobalObject_0083b5e0();
-    void* __thiscall FUN_0083b610(unsigned int flags);
+    ~NiTMapBase_NiTPointerAllocator_unsigned_int_int_unsigned_int_GlobalObject();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-TESForm* __cdecl _ref_004839c0(unsigned int formID);
-struct FUN_0083d740_Class
+TESForm* __cdecl GetFormByNumericID_004839c0(unsigned int formID);
+struct LoadGame_Class
 {
     void __thiscall DialogueResponse_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
@@ -427,13 +427,13 @@ struct Str6a70
 {
     Str6a70& __thiscall operator=(char const*);
 };
-TESForm* __cdecl _ref_004839c0(unsigned int formID);
-extern void* _DAT_01183028;
-struct FUN_0083fbe0_Class
+TESForm* __cdecl GetFormByNumericID_004839c0(unsigned int formID);
+extern void* FNV_RTTI_TESForm;
+struct MenuTopic
 {
     void __thiscall ExtraInfoGeneralTopic_Data_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
-// FUN_00822440 - 0x00822440, 99 bytes.
+// ConstructTwoArrayHolder - 0x00822440, 99 bytes.
 //
 // The constructor of the game class that owns
 //   +0x00  BSSimpleArray<void*, 0xEAA>   (vftable 0x0107b84c, ctor 0x00822600,
@@ -461,7 +461,7 @@ struct FUN_0083fbe0_Class
 //   mov  eax,[ebp-0x10] / mov ecx,[ebp-0xc] / mov fs:[0],ecx /
 //   pop ecx / mov esp,ebp / pop ebp / ret
 //
-// The class name has to carry the FUN_00822440 tag (the constructor's mangled
+// The class name has to carry the ConstructTwoArrayHolder tag (the constructor's mangled
 // name is the only symbol the checker can find), so the destructor is DECLARED
 // but never defined: an undefined destructor is never emitted into the object
 // file, which keeps exactly ONE defined function symbol carrying the tag.
@@ -485,13 +485,13 @@ struct FnvSimpleArrayInt
     FnvSimpleArrayInt();
     ~FnvSimpleArrayInt();
 };
-struct FUN_00822440_Class
+struct ConstructTwoArrayHolder_Class
 {
     FnvSimpleArrayPtr m_arrPtr;  // +0x00
     FnvSimpleArrayInt m_arrInt;  // +0x10
     int m_unk20;                 // +0x20
-    FUN_00822440_Class();
-    ~FUN_00822440_Class();
+    ConstructTwoArrayHolder_Class();
+    ~ConstructTwoArrayHolder_Class();
 };
 struct PrimaryBase_b5774
 {
@@ -513,46 +513,46 @@ struct GlobalMgr_b5774
 {
     bool TESDataHandler_GetClearingData();
 };
-extern GlobalMgr_b5774* DAT_011c3f2c;
+extern GlobalMgr_b5774* g_dataHandler_011c3f2c_2;
 struct Holder_b5774
 {
     void Release();
 };
-class FUN_00825b60 : public PrimaryBase_b5774, public SecondaryBase_b5774
+class NonActorMagicCaster : public PrimaryBase_b5774, public SecondaryBase_b5774
 {
   public:
     Holder_b5774* m_20;
-    virtual ~FUN_00825b60();
+    virtual ~NonActorMagicCaster();
     void Cleanup();
 };
-struct S_00825ea0_A
+struct BSExtraData_A
 {
     unsigned char unk04;
     int unk08;
-    S_00825ea0_A(unsigned char c);
-    virtual ~S_00825ea0_A();
+    BSExtraData_A(unsigned char c);
+    virtual ~BSExtraData_A();
 };
-struct S_00825ea0_B
+struct MagicTarget_B
 {
     unsigned char unk04;
     unsigned char unk05;
     int unk08;
     int unk0c;
-    S_00825ea0_B();
-    virtual ~S_00825ea0_B();
+    MagicTarget_B();
+    virtual ~MagicTarget_B();
 };
-struct S_00825ea0_P
+struct NonActorMagicTarget_P
 {
     int unk00;
     int unk04;
-    S_00825ea0_P();
+    NonActorMagicTarget_P();
 };
-struct FUN_00825ea0 : S_00825ea0_A, S_00825ea0_B
+struct NonActorMagicTarget : BSExtraData_A, MagicTarget_B
 {
     int unk1c;
-    S_00825ea0_P unk20;
-    FUN_00825ea0();
-    virtual ~FUN_00825ea0();
+    NonActorMagicTarget_P unk20;
+    NonActorMagicTarget();
+    virtual ~NonActorMagicTarget();
 };
 struct DataHandler
 {
@@ -562,31 +562,31 @@ extern DataHandler* g_dataHandler;
 int strcpy_s(char* dest, unsigned int size, const char* src);
 unsigned int __cdecl SoundFlagsToAudioFlags(unsigned int flags);
 bool GetSoundPathAndFlags(unsigned int formID, char* path, unsigned int* flags, TESSound** outSound);
-struct Base_82efb0
+struct DestroySoundHandleMapBase_Base
 {
-    virtual ~Base_82efb0();
+    virtual ~DestroySoundHandleMapBase_Base();
 };
-struct FUN_0082ef50 : public Base_82efb0
+struct DestroySoundHandleMap_Class : public DestroySoundHandleMapBase_Base
 {
     void RemoveAll();
-    virtual ~FUN_0082ef50();
+    virtual ~DestroySoundHandleMap_Class();
 };
-extern "C" void __cdecl FUN_00406d30(char*, unsigned int, const char*);
-extern "C" void* __cdecl FUN_00afdf20(const char*, int, int, int);
+extern "C" void __cdecl BSstrcpy(char*, unsigned int, const char*);
+extern "C" void* __cdecl FileFinder_GetFile(const char*, int, int, int);
 struct FNVHandle
 {
     virtual ~FNVHandle();
     bool TESAnimGroup_GetDecal();
 };
-struct FUN_0082f240
+struct CAsyncStream_View
 {
-    FUN_0082f240();
-    virtual ~FUN_0082f240();
+    CAsyncStream_View();
+    virtual ~CAsyncStream_View();
 };
-struct FUN_0044fae0
+struct BSCriticalSection
 {
-    FUN_0044fae0();
-    ~FUN_0044fae0();
+    BSCriticalSection();
+    ~BSCriticalSection();
     unsigned int state00;
     unsigned int state04;
     unsigned int state08;
@@ -597,16 +597,16 @@ struct FUN_0044fae0
     unsigned int state1c;
     unsigned int state20;
 };
-struct FUN_0082f010 : FUN_0082f240
+struct CBSAStream_View : CAsyncStream_View
 {
     char path[0x104];
     FNVHandle* handle;
-    FUN_0044fae0 lock;
+    BSCriticalSection lock;
     unsigned __int64 counter;
-    FUN_0082f010(const char* pathName);
-    virtual ~FUN_0082f010();
+    CBSAStream_View(const char* pathName);
+    virtual ~CBSAStream_View();
 };
-extern int DAT_010a2480;
+extern int kSeekFromStart;
 struct ProbeTarget
 {
     virtual void v00();
@@ -617,7 +617,7 @@ struct ProbeTarget
     virtual void v14(int a, int b);
     bool TESAnimGroup_GetDecal();
 };
-class FUN_0082f310_cls
+class CBSAStream_Seek_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -790,15 +790,15 @@ struct ArchiveStream
     __int64 pos;
     int CBSAStream_Read(void* buffer, unsigned int count, int unused, unsigned int* bytesRead);
 };
-// FUN_0082f6c0 @ 0x0082f6c0 (size 150)
+// DestroyFAMThread_Class @ 0x0082f6c0 (size 150)
 // Base-object destructor of a thread-like class: clears the "running" flag bit,
 // signals the object at +0x34, waits for the worker thread to leave, closes its
 // handle, then runs the base class destructor.
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 void __cdecl BSSleep(int auiMSec);
-struct FUN_00aa63c0
+struct BSThread_View
 {
-    virtual ~FUN_00aa63c0();
+    virtual ~BSThread_View();
     int unk04;
     int unk08;
     int unk0C;
@@ -811,7 +811,7 @@ struct FUN_00aa63c0
     int unk28;
     int unk2C;
 };
-struct FUN_0082f6c0 : FUN_00aa63c0
+struct DestroyFAMThread_Class : BSThread_View
 {
     void* unk30;
     int unk34;
@@ -819,11 +819,11 @@ struct FUN_0082f6c0 : FUN_00aa63c0
     unsigned int unk3C;
 
     void CopyAndSleep(void* arg);
-    virtual ~FUN_0082f6c0();
+    virtual ~DestroyFAMThread_Class();
 };
-extern unsigned int DAT_011dd1f4;
-void __cdecl FormHeapFreeAndLog_00401030(unsigned int p);
-struct FUN_0082f9c0_obj
+extern unsigned int g_pkAudioMediaThreads;
+void __cdecl TESFile_FreeDecompressedBuffer(unsigned int p);
+struct FalloutAudioMedia
 {
     virtual int unk00(int a);
 };
@@ -837,7 +837,7 @@ struct Entry
     void* f18;
     unsigned int f1c;
     float f20;
-    bool __thiscall FUN_00ad8ce0();
+    bool __thiscall IsValid();
 };
 struct BSAudioShell
 {
@@ -1062,13 +1062,13 @@ struct ProcResult
 };
 struct Cell
 {
-    bool __thiscall FUN_00425fd0();
-    bool __thiscall FUN_00454b10();
+    bool __thiscall GetSeenData();
+    bool __thiscall GetFakeExterior_00454b10();
 };
 struct Player
 {
-    Cell* __thiscall FUN_008d6f30();
-    VObj148* __thiscall FUN_008d8520();
+    Cell* __thiscall GetParentCell_008d6f30_2();
+    VObj148* __thiscall BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct ListObj
 {
@@ -1076,21 +1076,21 @@ struct ListObj
 };
 struct SettingObj
 {
-    float* __thiscall Setting_Float_00403e20();
+    float* __thiscall Float_00403e20();
 };
 bool __cdecl ImpactMixer_GetGunshotsInitialized();
 bool __fastcall PlayerCharacter_IsActually3rdPerson(void* p);
 void* __cdecl BSAudio_QInstance();
 unsigned int __cdecl Cmd_GetSessionTime_Execute();
-bool __cdecl FUN_0082eca0(void* snd, NiPoint3 pos, float v);
-extern Player* DAT_011dea3c;
-extern NiPoint3 DAT_011f426c;
-extern const float DAT_01016970;
-extern SettingObj DAT_011dd008;
-extern SettingObj DAT_011dd034;
-extern SettingObj DAT_011dd0ac;
-extern SettingObj DAT_011dcff4;
-extern Entry DAT_011dd9e8[20];
+bool __cdecl FalloutAudio_SoundDistanceTest(void* snd, NiPoint3 pos, float v);
+extern Player* g_thePlayer_011dea3c_2;
+extern NiPoint3 ZERO_011f426c;
+extern const float g_fPrjMaxDistance_01016970;
+extern SettingObj fWeaponInteriorNearVolumeMod;
+extern SettingObj fWeaponInteriorFarVolumeMod;
+extern SettingObj fWeaponInteriorNearAttenuationMod;
+extern SettingObj fWeaponInteriorFarAttenuationMod;
+extern Entry g_akGunshotSlots[20];
 void __cdecl ImpactMixer_PlayGunshot(Weap* a0, VObj1d0* a1, ListObj* aOriginNode, bool abPlayer);
 class B3B6B0MapBase
 {
@@ -1103,12 +1103,12 @@ class B3B6B0MapBase
     void** m_ppkHashTable;
     unsigned int m_uiCount;
 };
-class FUN_0083b6b0 : public B3B6B0MapBase
+class DestroyImpactIntMap_Class : public B3B6B0MapBase
 {
   public:
-    virtual ~FUN_0083b6b0();
+    virtual ~DestroyImpactIntMap_Class();
 };
-struct FUN_0083da30_cls
+struct ApplyMaskedOffset_Class
 {
     int m_00;
 
@@ -1128,17 +1128,17 @@ struct EffectHandle
 };
 struct SpellTimes
 {
-    float FUN_009a7c40();
+    float GetActorRadius();
     float NiPSysSpawnModifier_GetLifeSpan();
 };
 struct EffectCollection
 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     EffectHandle* BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
 };
-float BSMAX_00404010(float, float);
-struct FUN_008216c0_shell
+float PrjMax_00404010(float, float);
+struct MagicShaderHitEffect
 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24;
     bool reset;
@@ -1153,9 +1153,9 @@ struct FUN_008216c0_shell
 #include "../../include/MobileObjectProcessArray.h"
 struct ProcessRegistry
 {
-    MobileObjectProcessArray* FUN_00717e50();
+    MobileObjectProcessArray* GetPosition_00717e50();
 };
-extern ProcessRegistry DAT_011e0e80;
+extern ProcessRegistry g_processLists_011e0e80_2;
 extern Actor* g_thePlayer;
 struct CasterUpdate : BE, BCaster_S
 {
@@ -1585,52 +1585,52 @@ void __cdecl AudPrint(const char* fmt, ...);
 int __cdecl AudStrStr(char* s, const char* sub);
 float __cdecl AudTargetVolume(int type, float value);
 float __cdecl AudToDecibel(float value);
-extern AudSetting DAT_011dcfd4;
-extern int DAT_011dd370;
-extern double DAT_01032980;
-extern void* DAT_011dd3b0;
-extern unsigned char DAT_011dd312;
-extern AudGuid DAT_0107cae8;
-extern AudGuid DAT_0107caf8;
-extern AudGuid DAT_0107cb18;
-extern AudGuid DAT_01093c0c;
-extern AudGuid DAT_01093b5c;
-extern AudGuid DAT_0107cad8;
-extern AudGuid DAT_0107caa8;
-extern AudGuid DAT_0107cac8;
-extern AudGuid DAT_0107cab8;
-extern float DAT_011dd300;
-extern float DAT_011dd304;
-extern float DAT_011dd308;
-extern float DAT_011dd30c;
-extern char DAT_011dd310;
-extern int DAT_011dd314;
-extern unsigned int DAT_011dd318;
-extern unsigned int DAT_011dd31c;
-extern unsigned int DAT_011dd320;
-extern unsigned int DAT_011dd324;
-extern unsigned int DAT_011dd328;
-extern unsigned int DAT_011dd32c;
-extern unsigned int DAT_011dd330;
-extern int DAT_011dd334;
-extern char DAT_011dd0f0[];
-extern float DAT_011dd338;
-extern float DAT_011dd33c;
-extern float DAT_011dd340;
-extern float DAT_011dd344;
-extern char DAT_011dd311;
-extern int DAT_011dd348;
-extern unsigned int DAT_011dd34c;
-extern unsigned int DAT_011dd350;
-extern unsigned int DAT_011dd354;
-extern unsigned int DAT_011dd358;
-extern unsigned int DAT_011dd35c;
-extern unsigned int DAT_011dd360;
-extern unsigned int DAT_011dd364;
-extern int DAT_011dd368;
-extern char DAT_011dd1f8[];
+extern AudSetting iMusicSynchOverride;
+extern int g_iMediaRequestCounter;
+extern double kDouble_0p0001;
+extern void* g_hMediaThreadEvent;
+extern unsigned char g_bMediaPaused;
+extern AudGuid kMediaMajorTypeGuid;
+extern AudGuid kMediaSubTypeGuid;
+extern AudGuid kCLSIDFilterGraph;
+extern AudGuid kIIDGraphCreateInterface;
+extern AudGuid kIIDGraphBuilder;
+extern AudGuid kIIDBasicAudio;
+extern AudGuid kIIDMediaControl;
+extern AudGuid kIIDMediaSeeking;
+extern AudGuid kIIDMediaEvent;
+extern float g_fMediaChannel0Volume;
+extern float g_fMediaBaseVolume_0;
+extern float g_fMediaChannel0TargetVolume;
+extern float g_fMediaAttenuation_0;
+extern char g_ucMediaChannel0Flags;
+extern int g_iMediaChannel0Type;
+extern unsigned int g_uiMediaStartTime_0;
+extern unsigned int g_uiMediaChannel0Position;
+extern unsigned int g_uiMediaDuration_0;
+extern unsigned int g_uiMediaTotalLength_0;
+extern unsigned int g_uiMediaChannel0FadeTime;
+extern unsigned int g_uiMediaChannel0FadeEnd;
+extern unsigned int g_uiMediaUpdateTime_0;
+extern int g_iMediaChannel0ID;
+extern char g_acQueuedMediaPath_0[];
+extern float g_fMediaChannel1Volume;
+extern float g_fMediaBaseVolume_1;
+extern float g_fMediaChannel1TargetVolume;
+extern float g_fMediaAttenuation_1;
+extern char g_ucMediaChannel1Flags;
+extern int g_iMediaChannel1Type;
+extern unsigned int g_uiMediaStartTime_1;
+extern unsigned int g_uiMediaChannel1Position;
+extern unsigned int g_uiMediaDuration_1;
+extern unsigned int g_uiMediaTotalLength_1;
+extern unsigned int g_uiMediaChannel1FadeTime;
+extern unsigned int g_uiMediaChannel1FadeEnd;
+extern unsigned int g_uiMediaUpdateTime_1;
+extern int g_iMediaChannel1ID;
+extern char g_acQueuedMediaPath_1[];
 int __cdecl FalloutAudioMedia_ThreadProc(int* input);
-struct FUN_00831f10_Target
+struct ReleaseViaReaderBase_Target
 {
     virtual void unk00();
     virtual void unk04();
@@ -1675,7 +1675,7 @@ struct BraceString530 : BSStringT<char>
     BSStringT<char> BSStringT_char_RemoveCurlyContent();
 };
 // @fnv 0x0083d8b0
-// src: COMMUNITY 0x0083d8b0
+// src: XBOX_RETAIL_PDB 0x0083d8b0
 // pdb: BSStringT<char>::RemoveCurlyContent | DialogueResponse.obj | retail, call graph, high
 // pdb locals: destiter, sCulled, chariter, bInCurlys
 BSStringT<char> BraceString530::BSStringT_char_RemoveCurlyContent()

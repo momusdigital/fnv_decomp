@@ -18,8 +18,8 @@ public:
     void SetBit(int limb, bool removed);
     void* __thiscall Destroy();
     void* __thiscall ReleaseIfFlagged(unsigned int flags);
-    void* __thiscall FUN_004302d0();
-    void* __thiscall FUN_004302a0(unsigned int flags);
+    void* __thiscall ExtraDismemberedLimbs_Destruct();
+    void* __thiscall ScalarDeletingDestructor_004302a0(unsigned int flags);
 
     unsigned char unk0C[0x14];
     BSSimpleArray<DismembermentPart*, 1024> parts;

@@ -9,13 +9,13 @@ struct NiTriShapeDynamicData
 {
     unsigned short m_usActiveVertices;
     unsigned short m_usActiveTriangles;
-    void GetStripData_00a81730(unsigned short& usStrips, const unsigned short*& pusStripLengths,
+    void GetTriShapeStripData(unsigned short& usStrips, const unsigned short*& pusStripLengths,
                       const unsigned short*& pusTriList, unsigned int& uiStripLengthSum);
 };
 
 // @fnv 0x00a81730
-// src: XBOX_PDB 0x00a81730
-void __thiscall NiTriShapeDynamicData::GetStripData_00a81730(unsigned short& usStrips, const unsigned short*& pusStripLengths,
+// src: GUESS 0x00a81730 (confidence: high)
+void __thiscall NiTriShapeDynamicData::GetTriShapeStripData(unsigned short& usStrips, const unsigned short*& pusStripLengths,
                                                     const unsigned short*& pusTriList, unsigned int& uiStripLengthSum)
 {
     usStrips = *(unsigned short*)((char*)this + 0x5a);
@@ -24,30 +24,30 @@ void __thiscall NiTriShapeDynamicData::GetStripData_00a81730(unsigned short& usS
     uiStripLengthSum = *(unsigned short*)((char*)this + 0x5a) * 3;
 }
 
-extern void* g_011f5af4;
+extern void* g_kGeometryPacketCheckRTTI;
 
 // @fnv 0x00a81800
 // src: COMMUNITY 0x00a81800
 void* __cdecl NiTriShapeDynamicData_GetRTTI()
 {
-    return &g_011f5af4;
+    return &g_kGeometryPacketCheckRTTI;
 }
 
-namespace fnv_00a81820 {
+namespace fnv_SetActiveTriangleCount {
 struct NiTriShapeDynamicData
 {
     void __thiscall SetActiveTriangleCount(unsigned short usActiveTriangles);
 };
 
 // @fnv 0x00a81820
-// src: XBOX_PDB 0x00a81820
+// src: XBOX_DEBUG_PDB 0x00a81820
 // pdb: NiTriStripsDynamicData::SetActiveTriangleCount | NiTriStripsDynamicData.obj | debug, upstream name already matches, high
 // pdb params: usActiveTriangles
 void __thiscall NiTriShapeDynamicData::SetActiveTriangleCount(unsigned short usActiveTriangles)
 {
     *(unsigned short*)((char*)this + 0x5a) = usActiveTriangles;
 }
-}  // namespace fnv_00a81820
+}  // namespace fnv_SetActiveTriangleCount
 
 struct NiTriShapeDynamicDataShell : NiTriShapeData
 {
@@ -55,15 +55,15 @@ struct NiTriShapeDynamicDataShell : NiTriShapeData
     unsigned short m_usActiveTriangles;
     bool NiTriShapeDynamicData_IsEqual(const NiTriShapeDynamicDataShell*);
 };
-// Compares this shape data with another via FUN_00a7b7e0 and checks that the active vertex and triangle counts match.
+// Compares this shape data with another via IsEqual and checks that the active vertex and triangle counts match.
 // @fnv 0x00a817c0
-// src: XBOX_PDB 0x00a817c0
+// src: XBOX_RETAIL_PDB 0x00a817c0
 // pdb: NiTriShapeDynamicData::IsEqual | NiTriShapeDynamicData.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkData
 bool NiTriShapeDynamicDataShell::NiTriShapeDynamicData_IsEqual(const NiTriShapeDynamicDataShell* pkObject)
 {
-    if (IsEqual_00a7b7e0(pkObject) && *(unsigned short*)((char*)this + 0x58) == *(unsigned short*)((char*)pkObject + 0x58) &&
+    if (NiTriShapeData_IsEqual(pkObject) && *(unsigned short*)((char*)this + 0x58) == *(unsigned short*)((char*)pkObject + 0x58) &&
         *(unsigned short*)((char*)this + 0x5a) == *(unsigned short*)((char*)pkObject + 0x5a))
         return true;
     return false;
@@ -81,57 +81,57 @@ void NiTriShapeDynamicData_shell::NiTriShapeDynamicData_SetActiveVertexCount(uns
     ((unsigned short*)this)[0x2c] = usActiveVertices;
 }
 
-void __fastcall FUN_00a7b8c0(void*);
+void __fastcall DestroyTriShapeData_00a7b8c0(void*);
 void __cdecl _delete(void*, unsigned int);
-struct S00a81830
+struct Destroy_Class
 {
     void* Destroy(unsigned int);
 };
-// Calls FUN_00a7b8c0 on this and, when bit 0 of a is set, frees this with _delete, then returns this.
+// Calls DestroyTriShapeData_00a7b8c0 on this and, when bit 0 of a is set, frees this with _delete, then returns this.
 // @fnv 0x00a81830
-void* S00a81830::Destroy(unsigned int auiFlags)
+void* Destroy_Class::Destroy(unsigned int auiFlags)
 {
-    FUN_00a7b8c0(this);
+    DestroyTriShapeData_00a7b8c0(this);
     if (auiFlags & 1)
         _delete(this, 0x5c);
     return this;
 }
 
-struct S_00a818b0_Bin
+struct NiTriShapeDynamicData_Bin
 {
     unsigned int unk00;
     unsigned int m_uiPos;
     unsigned int unk08;
-    unsigned int(__cdecl* m_pfnRead)(S_00a818b0_Bin*, void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnRead)(NiTriShapeDynamicData_Bin*, void*, unsigned int, unsigned int*, unsigned int);
     unsigned int Read(void* p, unsigned int bytes, unsigned int* sz, unsigned int n)
     {
         return m_pfnRead(this, p, bytes, sz, n);
     }
 };
-static __forceinline void S_BinRead(S_00a818b0_Bin* bin, void* v, unsigned int bytes)
+static __forceinline void S_BinRead(NiTriShapeDynamicData_Bin* bin, void* v, unsigned int bytes)
 {
     unsigned int sz = 2;
     bin->m_uiPos += bin->Read(v, bytes, &sz, 1);
 }
-struct FUN_00a818b0_cls
+struct NiTriShapeData_View
 {
-    void FUN_00a7bbe0(void* pOther);
+    void SaveBinary(void* pOther);
     void NiTriShapeDynamicData_SaveBinary(void* kStream);
 };
-// Calls FUN_00a7bbe0, then reads two 2-byte values from the stream at pOther+0x250 into this+0x58 and this+0x5a.
+// Calls SaveBinary, then reads two 2-byte values from the stream at pOther+0x250 into this+0x58 and this+0x5a.
 // @fnv 0x00a818b0
-// src: XBOX_PDB 0x00a818b0
+// src: XBOX_RETAIL_PDB 0x00a818b0
 // pdb: NiTriShapeDynamicData::SaveBinary | NiTriShapeDynamicData.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void FUN_00a818b0_cls::NiTriShapeDynamicData_SaveBinary(void* kStream)
+void NiTriShapeData_View::NiTriShapeDynamicData_SaveBinary(void* kStream)
 {
     char* pObj = (char*)kStream;
-    FUN_00a7bbe0(kStream);
-    S_BinRead(*(S_00a818b0_Bin**)(pObj + 0x250), (char*)this + 0x58, 2);
-    S_BinRead(*(S_00a818b0_Bin**)(pObj + 0x250), (char*)this + 0x5a, 2);
+    SaveBinary(kStream);
+    S_BinRead(*(NiTriShapeDynamicData_Bin**)(pObj + 0x250), (char*)this + 0x58, 2);
+    S_BinRead(*(NiTriShapeDynamicData_Bin**)(pObj + 0x250), (char*)this + 0x5a, 2);
 }
 
-extern void* g_011f5af4;
+extern void* g_kGeometryPacketCheckRTTI;
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* p);
 void* __cdecl NiGetViewerString_00a7d490(const char* pcPrefix, unsigned int usValue);
 
@@ -143,25 +143,25 @@ struct NiArr
     unsigned short m_0a;
     unsigned short m_0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int n);
-    void FUN_0096ae90(unsigned int idx, void** out);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int n);
+    void SetAt_0096ae90(unsigned int idx, void** out);
     void Add(void* x)
     {
         unsigned int i = m_0a;
         if (i >= m_08)
-            FUN_0096ad30(i + m_0e);
-        FUN_0096ae90(i, &x);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(i + m_0e);
+        SetAt_0096ae90(i, &x);
     }
     void AddR(void*& x)
     {
         unsigned int i = m_0a;
         if (i >= m_08)
-            FUN_0096ad30(i + m_0e);
-        FUN_0096ae90(i, &x);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(i + m_0e);
+        SetAt_0096ae90(i, &x);
     }
 };
 
-struct FUN_00a81910_cls
+struct AddActiveCounts_Class
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -191,20 +191,20 @@ struct FUN_00a81910_cls
     void AddActiveCounts(NiArr* a);
 };
 
-// Calls AppendTriListInfo, then appends the result of FUN_00a7d330(g_011f5af4) and two named values m_usActiveVertices and m_usActiveTriangles to the array.
+// Calls AppendTriListInfo, then appends the result of NiGetViewerString(g_kGeometryPacketCheckRTTI) and two named values m_usActiveVertices and m_usActiveTriangles to the array.
 // @fnv 0x00a81910
 // pdb: NiTriShapeDynamicData::GetViewerStrings | NiTriShapeDynamicData.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiParallelUpdateTaskManager::Initialize
 // pdb params: pkStrings
-void FUN_00a81910_cls::AddActiveCounts(NiArr* a)
+void AddActiveCounts_Class::AddActiveCounts(NiArr* a)
 {
     AppendTriListInfo(a);
-    a->Add(NiViewerStrings_NiGetViewerString_Title(g_011f5af4));
+    a->Add(NiViewerStrings_NiGetViewerString_Title(g_kGeometryPacketCheckRTTI));
     a->Add(NiGetViewerString_00a7d490("m_usActiveVertices", m_58));
     a->Add(NiGetViewerString_00a7d490("m_usActiveTriangles", m_5a));
 }
 
-struct FUN_00a81710_cls
+struct NiTriShapeDynamicData_GetActiveVertexCount_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -233,7 +233,7 @@ struct FUN_00a81710_cls
 };
 // @fnv 0x00a81710
 // src: XBOX_PDB 0x00a81710
-unsigned short FUN_00a81710_cls::NiTriShapeDynamicData_GetActiveVertexCount()
+unsigned short NiTriShapeDynamicData_GetActiveVertexCount_Class::NiTriShapeDynamicData_GetActiveVertexCount()
 {
     return m_58;
 }
@@ -462,7 +462,7 @@ struct Dynamic
     unsigned int unk54;
     unsigned short m_usActiveVertices;
     unsigned short m_usActiveTriangles;
-    bool FUN_00a7b940(Stream*);
+    bool LoadBinary(Stream*);
     void NiTriShapeDynamicData_LoadBinary(Stream*);
 };
 static __forceinline void ReadBytes(Reader* bin, void* v, unsigned int bytes)
@@ -471,13 +471,13 @@ static __forceinline void ReadBytes(Reader* bin, void* v, unsigned int bytes)
     bin->m_uiBytesRead += bin->Read(v, bytes, &size, 1);
 }
 // @fnv 0x00a81850
-// src: XBOX_PDB 0x00a81850
+// src: XBOX_RETAIL_PDB 0x00a81850
 // pdb: NiTriShapeDynamicData::LoadBinary | NiTriShapeDynamicData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void Dynamic::NiTriShapeDynamicData_LoadBinary(Stream* kStream)
 {
     Stream* s = kStream;
-    FUN_00a7b940(s);
+    LoadBinary(s);
     ReadBytes(s->m_pReader, &m_usActiveVertices, 2);
     ReadBytes(s->m_pReader, &m_usActiveTriangles, 2);
 }

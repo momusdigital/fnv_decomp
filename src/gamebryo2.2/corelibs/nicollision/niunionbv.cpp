@@ -35,7 +35,7 @@ struct S
     S* NiUnionBV_NiUnionBV(void*);
 };
 // @fnv 0x00e9efb0
-// src: GAMEBRYO_SRC 0x00e9efb0
+// src: XBOX_RETAIL_PDB 0x00e9efb0
 // pdb: NiUnionBV::Clone | NiUnionBV.obj | retail, upstream name already matches, high
 // pdb locals: pClone
 S* __fastcall NiUnionBV_Clone(void* self)
@@ -46,24 +46,24 @@ S* __fastcall NiUnionBV_Clone(void* self)
     return 0;
 }
 
-// FUN_00e9ecc0 - 6-byte leaf stub of the retail binary.
+// bhkCharacterStateFlying_Update - 6-byte leaf stub of the retail binary.
 //
 // The original code is "mov eax, 4 ; ret": the function simply hands the
 // constant 4 back to its caller.  A plain "return 4;" is folded by VC9 at the
 // pack's /O1 into the shorter "push 4 ; pop eax ; ret" sequence, so the value
 // is materialised from a relocated address expression instead.  That keeps
 // the original six-byte "mov eax, <imm32> ; ret" shape byte for byte.
-extern int g_fnv_00e9ecc0_value_anchor;
+extern int g_fnv_bhkCharacterStateFlying_Update_value_anchor;
 
 // @fnv 0x00e9ecc0
 // src: COMMUNITY 0x00e9ecc0
 int bhkCharacterStateFlying_Update()
 {
-    return (int)(&g_fnv_00e9ecc0_value_anchor) + 4;
+    return (int)(&g_fnv_bhkCharacterStateFlying_Update_value_anchor) + 4;
 }
 
 #pragma optimize("gty", on)
-class S00e9e860_Obj
+class NiUnionBV
 {
   public:
     int unk00;
@@ -77,10 +77,10 @@ class S00e9e860_Obj
 
 // Deletes each item in m_ppItems, nulls the pointers, and resets m_uCount and m_u10 to zero.
 // @fnv 0x00e9e860
-// src: GAMEBRYO_LIB 0x00e9e860
+// src: XBOX_RETAIL_PDB 0x00e9e860
 // pdb: NiUnionBV::RemoveAllBoundingVolumes | NiUnionBV.obj | retail, upstream name already matches, high
 // pdb locals: i
-void S00e9e860_Obj::NiUnionBV_RemoveAllBoundingVolumes()
+void NiUnionBV::NiUnionBV_RemoveAllBoundingVolumes()
 {
     {
         unsigned int iIndex = 0;

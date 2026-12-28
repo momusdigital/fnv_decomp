@@ -75,9 +75,9 @@ struct hkpBroadPhaseBorder : hkReferencedObject,
     __forceinline void createPhantom(hkpWorld* world, const hkAabb& aabb, int i)
     {
         hkpAabbPhantom* phantom =
-            static_cast<hkpAabbPhantom*>(hkReferencedObject::operator new(0xe0))->FUN_00cf2cb0(aabb, 0);
+            static_cast<hkpAabbPhantom*>(hkReferencedObject::operator new(0xe0))->hkpAabbPhantom_View(aabb, 0);
         phantom->m_kCollidable.m_broadPhaseHandle.setType(3);
-        phantom->addPhantomOverlapListener_00d07de0(this);
+        phantom->hkpPhantom_addPhantomOverlapListener(this);
         m_kPhantoms[i] = phantom;
         world->hkpWorld_addPhantom(phantom);
     }
@@ -91,6 +91,7 @@ struct hkpBroadPhaseBorder : hkReferencedObject,
 }
 
 // @fnv 0x00d0b710
+// src: XBOX_RETAIL_PDB 0x00d0b710
 // pdb: hkpBroadPhaseBorder::hkpBroadPhaseBorder | hkpBroadPhaseBorder.obj | retail, upstream name already matches, high
 // pdb params: world, type, postponeAndSortCallbacks
 // pdb locals: infoAABB, maxExtents, minExtents

@@ -59,10 +59,10 @@ struct MoppAabbQueryMachine
     void hkpMoppObbVirtualMachine_queryAabb(const hkpMoppCode* code, const hkAabb* aabb, hkArray<unsigned int>* primitives_out) throw();
 };
 
-extern double DAT_01091c00;
+extern double kDouble_1p67772e07;
 
 // @fnv 0x00d54810
-// src: XBOX_PDB 0x00d54810
+// src: XBOX_RETAIL_PDB 0x00d54810
 // pdb: hkMoppBvTreeShapeBase::queryAabbImpl | hkpMoppBvTreeShape.obj | retail, upstream name already matches, high
 // pdb params: aabb, hits, maxNumKeys
 // pdb locals: obbMachine, codePtrBuffer, newAabb, hitArray, w, assertBuf, ostr
@@ -75,7 +75,7 @@ int hkMoppBvTreeShapeBase::queryAabbImpl(const hkAabb& aabbIn, unsigned int* hit
     int buffer[16];
     hkpMoppCode* code = (hkpMoppCode*)(((unsigned int)buffer + 15) & ~15u);
     initMoppCode(code, offset, m_moppData, m_moppDataSize);
-    float extent = (float)(DAT_01091c00 / m_codeInfoCopy.m_vComponents.m128_f32[3]);
+    float extent = (float)(kDouble_1p67772e07 / m_codeInfoCopy.m_vComponents.m128_f32[3]);
     aabb.m_kMinimumCorner.m_vComponents = _mm_max_ps(offset.m_vComponents, aabbIn.m_kMinimumCorner.m_vComponents);
     aabb.m_kMaximumCorner.m_vComponents =
         _mm_min_ps(_mm_add_ps(_mm_set_ps1(extent), offset.m_vComponents), aabbIn.m_kMaximumCorner.m_vComponents);
@@ -100,6 +100,7 @@ inline hkMoppBvTreeShapeBase::~hkMoppBvTreeShapeBase() throw()
 }
 
 // @fnv 0x00d543e0
+// src: XBOX_RETAIL_PDB 0x00d543e0
 // pdb: hkpMoppBvTreeShape::~hkpMoppBvTreeShape | hkpMoppBvTreeShape.obj | retail, upstream name already matches, high
 __declspec(noinline) hkpMoppBvTreeShape::~hkpMoppBvTreeShape() throw()
 {}

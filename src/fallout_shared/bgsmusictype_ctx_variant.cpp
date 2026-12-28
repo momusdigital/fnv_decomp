@@ -12,7 +12,7 @@ unsigned int __cdecl GetRandomNumberInRange(int minimum, int maximum);
 
 #include <windows.h>
 
-int __cdecl FUN_00462d40(const char* path, char* drive, unsigned int driveLen, char* dir, unsigned int dirLen,
+int __cdecl SplitPath(const char* path, char* drive, unsigned int driveLen, char* dir, unsigned int dirLen,
                          char* fname, unsigned int fnameLen, char* ext, unsigned int extLen);
 int __cdecl BSstricmp(const char* a, const char* b);
 
@@ -40,7 +40,7 @@ class MusicFileBuilder : public BGSMusicType
 };
 
 // @fnv 0x005917b0
-// src: COMMUNITY 0x005917b0
+// src: XBOX_RETAIL_PDB 0x005917b0
 // pdb: BGSMusicType::BuildFileList | BGSMusicType.obj | retail, upstream name already matches, high
 // pdb locals: path, filename, bDone, Err, tempMemContext, TestExt, FindDir, psource, Ext
 void MusicFileBuilder::BGSMusicType_BuildFileList()
@@ -59,7 +59,7 @@ void MusicFileBuilder::BGSMusicType_BuildFileList()
         if (!iter.IsDirectory() && iter.GetFileName())
         {
             char fileExt[260];
-            FUN_00462d40(iter.GetFileName(), 0, 0, 0, 0, 0, 0, fileExt, 0x104);
+            SplitPath(iter.GetFileName(), 0, 0, 0, 0, 0, 0, fileExt, 0x104);
             if (BSstricmp(fileExt, ext_2) == 0)
             {
                 sprintf_s(fullPathA, 0x104, "%s%s", path5, iter.GetFileName());

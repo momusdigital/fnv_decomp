@@ -19,8 +19,8 @@ typedef ::__m128 LocalM128;
 __forceinline const hkVector4& hkMatrix3::getColumn(int i) const { return (&m_kColumn0)[i]; }
 // src/havok/physics/constraintsolver/solve/hkpsolver.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/solve/hkpsolver.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern unsigned char DAT_011b9434[128];
-int __cdecl Hkpsolver_GetIndexedValue_00d921d0(const signed char* index);
+extern unsigned char ms_aiSolverResultTempCounts[128];
+int __cdecl Hkpsolver_GetIndexedValue(const signed char* index);
 using ::_mm_add_ss;
 // Adds the lowest single-precision float of b to that of a and stores the result in out.
 // @fnv 0x00c6cce0
@@ -28,7 +28,7 @@ extern "C" void __cdecl AddScalarFloat(LocalM128* pResult, const LocalM128* pLef
 {
     *pResult = _mm_add_ss(*pLeft, *pRight);
 }
-char* __cdecl Object_ComputeValue_00d921c0(char* dst, const char* src);
+char* __cdecl ReadSchemaTypeByte(char* dst, const char* src);
 using ::_mm_sub_ss;
 // @fnv 0x00c6ccc0
 extern "C" void __cdecl SubtractScalarFloat(LocalM128* pResult, const LocalM128* pLeft, const LocalM128* pRight)
@@ -47,8 +47,8 @@ using ::_mm_max_ps;
 using ::_mm_load_ss;
 using ::_mm_store_ss;
 using ::_mm_load_ps;
-extern LocalM128 DAT_010c7160;
-extern unsigned char DAT_01269204;
+extern LocalM128 kFloat_0;
+extern unsigned char g_bSolverKeyValidated;
 typedef float hkReal;
 typedef LocalM128 hkQuadReal;
 __forceinline hkSimdReal::hkSimdReal(const hkQuadReal& x) : m_vValue(x) {}
@@ -79,9 +79,9 @@ __forceinline void hkSimdReal_store(hkSimdRealParameter a, float* f)
 __forceinline hkSimdReal operator*(hkSimdRealParameter r, hkSimdRealParameter s) { return _mm_mul_ss(r.getQuad(), s.getQuad()); }
 __forceinline hkSimdReal operator-(hkSimdRealParameter r, hkSimdRealParameter s) { return _mm_sub_ss(r.getQuad(), s.getQuad()); }
 __forceinline hkSimdReal operator+(hkSimdRealParameter r, hkSimdRealParameter s) { return _mm_add_ss(r.getQuad(), s.getQuad()); }
-__forceinline hkSimdReal operator-(hkSimdRealParameter r) { return _mm_sub_ss(DAT_010c7160, r.getQuad()); }
+__forceinline hkSimdReal operator-(hkSimdRealParameter r) { return _mm_sub_ss(kFloat_0, r.getQuad()); }
 hkSimdReal __cdecl SubtractScalarFloat(hkSimdRealParameter r, hkSimdRealParameter s);
-hkSimdReal __cdecl Object_ProcessAndReturnValue_00891060(hkSimdRealParameter r, hkSimdRealParameter s);
+hkSimdReal __cdecl MultiplyScalarVectors(hkSimdRealParameter r, hkSimdRealParameter s);
 __declspec(noinline) hkSimdReal __cdecl AddScalarFloat(hkSimdRealParameter r, hkSimdRealParameter s) { return _mm_add_ss(r.getQuad(),s.getQuad()); }
 // Solver adapter: getSimdAtE(2) supplies zero rather than the vector's third lane.
 class SolverVector4
@@ -113,7 +113,7 @@ public:
         {
         case 0: return m_vComponents;
         case 1: return _mm_shuffle_ps(m_vComponents, m_vComponents, 0x55);
-        case 2: return (hkQuadReal)DAT_010c7160;
+        case 2: return (hkQuadReal)kFloat_0;
         case 3:
         default: return _mm_shuffle_ps(m_vComponents, m_vComponents, 0xff);
         }
@@ -225,12 +225,12 @@ template <class T> __forceinline const T* hkAddByteOffsetConst(const T* base, lo
 __forceinline SchemaEnum getType(const SolverSchemaHeader* s) { return *reinterpret_cast<const SchemaEnum*>(hkAddByteOffsetConst(s, 0)); }
 __forceinline int getNumSolverElemTemps(const SolverSchemaHeader* s)
 {
-    const int numSolverElemTemps = DAT_011b9434[(SolverSchemaType)getType(s)];
+    const int numSolverElemTemps = ms_aiSolverResultTempCounts[(SolverSchemaType)getType(s)];
     return numSolverElemTemps;
 }
-SchemaEnum __cdecl Object_ComputeValue_00d921c0(const SolverSchemaHeader* s);
+SchemaEnum __cdecl ReadSchemaTypeByte(const SolverSchemaHeader* s);
 // src: GUESS 0x00d921d0 (confidence: low)
-inline int __cdecl Hkpsolver_GetIndexedValue_00d921d0(const SolverSchemaHeader* s) {return DAT_011b9434[(int)s->m_type];}
+inline int __cdecl Hkpsolver_GetIndexedValue(const SolverSchemaHeader* s) {return ms_aiSolverResultTempCounts[(int)s->m_type];}
 class __declspec(align(16)) ConstraintHeaderSchema : public SolverSchemaHeader
 {
 public:
@@ -305,8 +305,8 @@ void __cdecl ValidateHavokKeyCode(unsigned char*);
 class hkpStiffChainSchema : public SolverSchemaHeader { public: unsigned char unk01; unsigned short m_iConstraintCount; int m_sizeOfNext; };
 class hkpBallChainSchema : public SolverSchemaHeader { public: unsigned char unk01; unsigned short m_iConstraintCount; int m_sizeOfNext; };
 class hkpPoweredChainSchema : public SolverSchemaHeader { public: unsigned char flags; unsigned short m_numTemps, m_pBodyA, m_pBodyB; int unk08, unk0c, m_nextOffset; };
-void __cdecl Object_ProcessEntries_00d893a0(const ConstraintSolverInfo*, const SolverStepInfo*, QuantizedBoundsData*, const hkpStiffChainSchema*, FloatRecord*);
-void __cdecl hkpSolverInfo_ProcessEntries_00d89690(const ConstraintSolverInfo*, const SolverStepInfo*, QuantizedBoundsData*, const hkpBallChainSchema*, FloatRecord*);
+void __cdecl SolveStiffSpringChain(const ConstraintSolverInfo*, const SolverStepInfo*, QuantizedBoundsData*, const hkpStiffChainSchema*, FloatRecord*);
+void __cdecl SolveBallSocketChain(const ConstraintSolverInfo*, const SolverStepInfo*, QuantizedBoundsData*, const hkpBallChainSchema*, FloatRecord*);
 void __cdecl hkSolver_solvePoweredChain(const ConstraintSolverInfo*, const SolverStepInfo*, QuantizedBoundsData*, const hkpPoweredChainSchema*, FloatRecord*);
 __forceinline void loadFixedRegisters() {}
 struct FloatRecord;
@@ -506,7 +506,7 @@ __forceinline void SolveSingleContact(const ConstraintSolverInfo& info, const Ja
     {
         hkSimdReal dv = getLinearDv0(schema, mA, mB, info);
         hkSimdReal impulse = dv * schema.getInvJacDiagSr();
-        hkSimdReal negPreviousImpulse = hkSimdReal(DAT_010c7160) - hkSimdReal(sr->m_fAccumulatedImpulse);
+        hkSimdReal negPreviousImpulse = hkSimdReal(kFloat_0) - hkSimdReal(sr->m_fAccumulatedImpulse);
         hkSimdReal_setMax(negPreviousImpulse, impulse, impulse);
         applyImpulse0(impulse, schema, mA, mB, *sr);
     }
@@ -518,7 +518,7 @@ __forceinline void solveSingleLimitContact(const ConstraintSolverInfo& info, con
         hkSimdReal impulse = dv * schema.getInvJacDiagSr();
         hkSimdReal maxImpulse = schema.getUserValueSr();
         hkSimdReal impulseApplied = sr->m_fAccumulatedImpulse;
-        hkSimdReal negImpApplied = hkSimdReal(DAT_010c7160) - impulseApplied;
+        hkSimdReal negImpApplied = hkSimdReal(kFloat_0) - impulseApplied;
         maxImpulse = maxImpulse - impulseApplied;
         hkSimdReal_setMax(negImpApplied, impulse, impulse);
         hkSimdReal_setMin(maxImpulse, impulse, impulse);
@@ -543,7 +543,7 @@ __forceinline void solvePairContact(const ConstraintSolverInfo& info, const Jaco
         {
 checkImp0:
             hkSimdReal imp01 = hkSimdReal(dv4(0)) * schema.m_kFirstFrictionJacobian.getInvJacDiagSr();
-            hkSimdReal negImp = hkSimdReal(DAT_010c7160) - hkSimdReal(sr[0].m_fAccumulatedImpulse);
+            hkSimdReal negImp = hkSimdReal(kFloat_0) - hkSimdReal(sr[0].m_fAccumulatedImpulse);
             hkSimdReal_setMax(negImp, imp01, imp01);
             applyImpulse0(imp01, schema.m_kFirstFrictionJacobian, mA, mB, *sr);
         }
@@ -590,7 +590,7 @@ __forceinline void solvePairContactB(const ConstraintSolverInfo& info, const Jac
         {
 checkImp0:
             hkSimdReal imp01 = hkSimdReal(dv4(0)) * schema.m_kFirstFrictionJacobian.getInvJacDiagSr();
-            hkSimdReal negImp = hkSimdReal(DAT_010c7160) - hkSimdReal(sr[0].m_fAccumulatedImpulse);
+            hkSimdReal negImp = hkSimdReal(kFloat_0) - hkSimdReal(sr[0].m_fAccumulatedImpulse);
             hkSimdReal_setMax(negImp, imp01, imp01);
             applyImpulse0(imp01, schema.m_kFirstFrictionJacobian, mA, mB, *sr);
         }
@@ -983,7 +983,7 @@ __forceinline void solvePulley(const ConstraintSolverInfo& info, const SingleJac
 {
     hkSimdReal dv = getDv2Lin2Ang(schema, mA, mB, info);
     {
-        hkSimdReal impulse = Object_ProcessAndReturnValue_00891060(dv, schema.getInvJacDiagSr());
+        hkSimdReal impulse = MultiplyScalarVectors(dv, schema.getInvJacDiagSr());
         applyImpulse2Lin2Ang(impulse, schema, mA, mB, sr[0]);
     }
 }
@@ -1093,7 +1093,7 @@ friction2d:
             {
                 const Friction2DSchema* schema = reinterpret_cast<const Friction2DSchema*>(com);
                 solve2dRollingFriction(info, *schema, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
+                sr += Hkpsolver_GetIndexedValue(com);
                 const SolverSchemaType comtype = getType(reinterpret_cast<const SolverSchemaHeader*>(schema + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(schema + 1);
                 if (comtype == SCHEMA_TYPE_3D_FRICTION) goto friction3d;
@@ -1105,7 +1105,7 @@ case_1D_ANGULAR_FRICTION:
             {
                 const FrictionImpulseLimitedJacobian* sc = reinterpret_cast<const FrictionImpulseLimitedJacobian*>(com);
                 solve1dAngFriction(info, temp, *sc, *mA, *mB, sr);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
+                sr += Hkpsolver_GetIndexedValue(com);
                 const SolverSchemaType comtype = getType(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_ANGULAR_FRICTION) goto case_1D_ANGULAR_FRICTION;
@@ -1116,7 +1116,7 @@ case_1D_ANGULAR_LIMITS:
             {
                 const AngularLimitJacobian* sc = reinterpret_cast<const AngularLimitJacobian*>(com);
                 solve1dAngLimits(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
+                sr += Hkpsolver_GetIndexedValue(com);
                 const SolverSchemaType comtype = getType(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_ANGULAR_LIMITS) goto case_1D_ANGULAR_LIMITS;
@@ -1127,7 +1127,7 @@ case_1D_ANGULAR_MOTOR:
             {
                 const MotorInfoRecord* sc = reinterpret_cast<const MotorInfoRecord*>(com);
                 solve1dAngularMotor(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
+                sr += Hkpsolver_GetIndexedValue(com);
                 const SolverSchemaType comtype = getType(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_ANGULAR_MOTOR) goto case_1D_ANGULAR_MOTOR;
@@ -1138,7 +1138,7 @@ case_1D_ANGULAR:
             {
                 const JacobianHolder* sc = reinterpret_cast<const JacobianHolder*>(com);
                 solve1dAngular(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
+                sr += Hkpsolver_GetIndexedValue(com);
                 const SolverSchemaType comtype = getType(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_ANGULAR) goto case_1D_ANGULAR;
@@ -1149,8 +1149,8 @@ case_1D_BILATERAL:
             {
                 const JacobianDataHolder* sc = reinterpret_cast<const JacobianDataHolder*>(com);
                 solve1dBilateral(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
-                const SolverSchemaType comtype = Object_ComputeValue_00d921c0(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
+                sr += Hkpsolver_GetIndexedValue(com);
+                const SolverSchemaType comtype = ReadSchemaTypeByte(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_BILATERAL) goto case_1D_BILATERAL;
                 break;
@@ -1160,8 +1160,8 @@ case_1D_BILATERAL_WITH_IMPULSE_LIMIT:
             {
                 const JacobianDataHolder* sc = reinterpret_cast<const JacobianDataHolder*>(com);
                 solve1dBilateralWithImpulseLimit(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
-                const SolverSchemaType comtype = Object_ComputeValue_00d921c0(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
+                sr += Hkpsolver_GetIndexedValue(com);
+                const SolverSchemaType comtype = ReadSchemaTypeByte(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_BILATERAL_WITH_IMPULSE_LIMIT) goto case_1D_BILATERAL_WITH_IMPULSE_LIMIT;
                 break;
@@ -1171,8 +1171,8 @@ case_1D_BILATERAL_USER_TAU:
             {
                 const LinearSoftConstraintAtom* sc = reinterpret_cast<const LinearSoftConstraintAtom*>(com);
                 solve1dBilateralUserTau(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
-                const SolverSchemaType comtype = Object_ComputeValue_00d921c0(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
+                sr += Hkpsolver_GetIndexedValue(com);
+                const SolverSchemaType comtype = ReadSchemaTypeByte(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_BILATERAL_USER_TAU) goto case_1D_BILATERAL_USER_TAU;
                 break;
@@ -1182,8 +1182,8 @@ case_1D_FRICTION:
             {
                 const FrictionImpulseLimitAtom* sc = reinterpret_cast<const FrictionImpulseLimitAtom*>(com);
                 solve1dFriction(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
-                const SolverSchemaType comtype = Object_ComputeValue_00d921c0(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
+                sr += Hkpsolver_GetIndexedValue(com);
+                const SolverSchemaType comtype = ReadSchemaTypeByte(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_FRICTION) goto case_1D_FRICTION;
                 break;
@@ -1193,8 +1193,8 @@ case_1D_LINEAR_LIMITS:
             {
                 const LinearDistanceLimitAtom* sc = reinterpret_cast<const LinearDistanceLimitAtom*>(com);
                 solve1dLinLimits(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
-                const SolverSchemaType comtype = Object_ComputeValue_00d921c0(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
+                sr += Hkpsolver_GetIndexedValue(com);
+                const SolverSchemaType comtype = ReadSchemaTypeByte(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_LINEAR_LIMITS) goto case_1D_LINEAR_LIMITS;
                 break;
@@ -1204,8 +1204,8 @@ case_1D_LINEAR_MOTOR:
             {
                 const MotorSolverSchema* sc = reinterpret_cast<const MotorSolverSchema*>(com);
                 solve1dLinearMotor(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
-                const SolverSchemaType comtype = Object_ComputeValue_00d921c0(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
+                sr += Hkpsolver_GetIndexedValue(com);
+                const SolverSchemaType comtype = ReadSchemaTypeByte(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_LINEAR_MOTOR) goto case_1D_LINEAR_MOTOR;
                 break;
@@ -1236,7 +1236,7 @@ case_1D_LINEAR_MOTOR:
                 QuantizedBoundsData* accum = hkSelect(bodyIndex, mA, mB);
                 const hkReal f = info.m_kGravity(0) * hkReal(int(temp.m_intStep));
                 hkSimdReal fs;
-                fs.FUN_005dbf20(f);
+                fs.ConstructSimdReal_Class(f);
                 SolverVector4 integratedVel; integratedVel.setMul4(fs, sc->m_fVelocity);
                 sc->m_fVelocity.commitIncrement(accum->m_vLinearVelocity);
                 accum->m_vLinearVelocity.add4(integratedVel);
@@ -1274,7 +1274,7 @@ case_1D_LINEAR_MOTOR:
         case SCHEMA_TYPE_STIFF_SPRING_CHAIN:
             {
                 const hkpStiffChainSchema* chain = reinterpret_cast<const hkpStiffChainSchema*>(com);
-                Object_ProcessEntries_00d893a0(&info, &temp, accums, chain, sr);
+                SolveStiffSpringChain(&info, &temp, accums, chain, sr);
                 sr += chain->m_iConstraintCount;
                 com = hkAddByteOffsetConst(com, chain->m_sizeOfNext);
                 break;
@@ -1282,7 +1282,7 @@ case_1D_LINEAR_MOTOR:
         case SCHEMA_TYPE_BALL_SOCKET_CHAIN:
             {
                 const hkpBallChainSchema* chain = reinterpret_cast<const hkpBallChainSchema*>(com);
-                hkpSolverInfo_ProcessEntries_00d89690(&info, &temp, accums, chain, sr);
+                SolveBallSocketChain(&info, &temp, accums, chain, sr);
                 sr += 3 * chain->m_iConstraintCount;
                 com = hkAddByteOffsetConst(com, chain->m_sizeOfNext);
                 break;
@@ -1422,11 +1422,11 @@ LocalM128 oldOutput=_mm_load_ss(output);
 _mm_store_ss(output,_mm_add_ss(oldOutput,scalar));
 }
 // @fnv 0x00d893a0
-// src: GUESS 0x00d893a0 (confidence: low)
+// src: GUESS 0x00d893a0 (confidence: high)
 // pdb: hkSolver_solveStiffSpringChain | hkpSolver.obj | debug, object-file run extension, low
 // pdb params: info, temp, accums, chain, sr
 // pdb locals: imp
-void __cdecl Object_ProcessEntries_00d893a0(unsigned int settingsAddress, void* unused, unsigned int bodies, ProbeHeader* header, float* output)
+void __cdecl SolveStiffSpringChain(unsigned int settingsAddress, void* unused, unsigned int bodies, ProbeHeader* header, float* output)
 {
     ProbeRow* rowData;
     long count;
@@ -1612,11 +1612,11 @@ static __forceinline void applyImpulse(hkSimdRealParameter imp, const hkp1Lin2An
 }
 
 // @fnv 0x00d89690
-// src: GUESS 0x00d89690 (confidence: low)
+// src: GUESS 0x00d89690 (confidence: high)
 // pdb: hkSolver_solveBallAndSocketChain | hkpSolver.obj | debug, object-file run extension, low
 // pdb params: info, temp, accums, chain, sr
 // pdb locals: numConstraints, g, triple, va, dv
-void __cdecl hkpSolverInfo_ProcessEntries_00d89690(const hkpSolverInfo& info, const hkSolverQ::SolverStepInfo& temp, hkpVelocityAccumulator* accums, hkpJacobianBallSocketChainSchema* chain, hkpSolverElemTemp* sr)
+void __cdecl SolveBallSocketChain(const hkpSolverInfo& info, const hkSolverQ::SolverStepInfo& temp, hkpVelocityAccumulator* accums, hkpJacobianBallSocketChainSchema* chain, hkpSolverElemTemp* sr)
 {
     int numConstraints = chain->m_padding;
     hkp1Lin2AngJacobian* j = hkpJacobianBallSocketChainSchema::getJacobians(chain);
@@ -1921,12 +1921,12 @@ struct PoweredChainContext {
     PoweredChainCell<PoweredChainVector8*> m_velocities;
 };
 void __cdecl hkpPoweredChain_ComputeLinkVelocityDeltas(const PoweredChainContext& info, PoweredChainVector8* velocities);
-void __cdecl hkAabb_ProcessEntries_00df11a0(const PoweredChainContext& info, PoweredChainVector8* temp);
+void __cdecl ForwardSubstituteChain(const PoweredChainContext& info, PoweredChainVector8* temp);
 void __cdecl CopyChannelValue(int link, int axis, const PoweredChainMotor* motors, PoweredChainVector8* velocities);
-void __cdecl hkChainInfo_ProcessEntries_00df1430(const PoweredChainContext& info, int& link, int& axis, hkReal& impulse, PoweredChainMotor* motors);
-void __cdecl Object_ProcessEntries_00df1260(const PoweredChainContext& info, int& link, int& axis, hkReal& impulse, PoweredChainMotor* motors);
-void __cdecl Object_ProcessEntries_00df2040(int link, int count, PoweredChainMotor* motors, PoweredChainMatrixTriple* matrices);
-void __cdecl Object_UpdateFields_00df1060(int link, int axis, const PoweredChainContext& info, PoweredChainVector8* velocities);
+void __cdecl BackSubstituteAndFindBreachedMotor(const PoweredChainContext& info, int& link, int& axis, hkReal& impulse, PoweredChainMotor* motors);
+void __cdecl FindWorstMotorLimitViolation(const PoweredChainContext& info, int& link, int& axis, hkReal& impulse, PoweredChainMotor* motors);
+void __cdecl RefactorChainMatrixFromLink(int link, int count, PoweredChainMotor* motors, PoweredChainMatrixTriple* matrices);
+void __cdecl UpdateMotorRowVelocity(int link, int axis, const PoweredChainContext& info, PoweredChainVector8* velocities);
 
 // @fnv 0x00d8a3a0
 // src: XBOX_RETAIL_PDB 0x00d8a3a0
@@ -1982,15 +1982,15 @@ void __cdecl hkSolver_solvePoweredChain(const PoweredChainSettings& solverInfo, 
 
     while (true)
     {
-        hkAabb_ProcessEntries_00df11a0(chainInfo, chainInfo.m_tempBuffer);
+        ForwardSubstituteChain(chainInfo, chainInfo.m_tempBuffer);
         int link = -1;
         int axis = -1;
         hkReal impulse = 0.0f;
-        hkChainInfo_ProcessEntries_00df1430(chainInfo, link, axis, impulse, chainInfo.m_kAngularMotors);
+        BackSubstituteAndFindBreachedMotor(chainInfo, link, axis, impulse, chainInfo.m_kAngularMotors);
         if (link >= 0)
         {
-            Object_ProcessEntries_00df2040(link, chainInfo.m_iConstraintCount, chainInfo.m_kAngularMotors, chainInfo.m_kMatrices);
-            Object_UpdateFields_00df1060(link, axis, chainInfo, chainInfo.m_velocities);
+            RefactorChainMatrixFromLink(link, chainInfo.m_iConstraintCount, chainInfo.m_kAngularMotors, chainInfo.m_kMatrices);
+            UpdateMotorRowVelocity(link, axis, chainInfo, chainInfo.m_velocities);
         }
         else
         {
@@ -1999,14 +1999,14 @@ void __cdecl hkSolver_solvePoweredChain(const PoweredChainSettings& solverInfo, 
     }
     while (true)
     {
-        hkAabb_ProcessEntries_00df11a0(chainInfo, chainInfo.m_tempBuffer);
+        ForwardSubstituteChain(chainInfo, chainInfo.m_tempBuffer);
         int link = -1;
         int axis = -1;
         hkReal impulse = 0.0f;
-        Object_ProcessEntries_00df1260(chainInfo, link, axis, impulse, chainInfo.m_kAngularMotors);
+        FindWorstMotorLimitViolation(chainInfo, link, axis, impulse, chainInfo.m_kAngularMotors);
         if (link >= 0)
         {
-            Object_ProcessEntries_00df2040(link, chainInfo.m_iConstraintCount, chainInfo.m_kAngularMotors, chainInfo.m_kMatrices);
+            RefactorChainMatrixFromLink(link, chainInfo.m_iConstraintCount, chainInfo.m_kAngularMotors, chainInfo.m_kMatrices);
             CopyChannelValue(link, axis, chainInfo.m_kAngularMotors, chainInfo.m_velocities);
         }
         else
@@ -2054,8 +2054,8 @@ using ::_mm_max_ps;
 using ::_mm_shuffle_ps;
 using ::_mm_load_ss;
 using ::_mm_store_ss;
-extern ConstraintStepStorage::LocalM128 DAT_010c7160;
-extern unsigned char DAT_01269204;
+extern ConstraintStepStorage::LocalM128 kFloat_0;
+extern unsigned char g_bSolverKeyValidated;
 typedef float ConstraintStepReal;
 typedef ConstraintStepStorage::LocalM128 ConstraintStepQuad;
 class ConstraintStepScalar
@@ -2072,7 +2072,7 @@ public:
     }
     __forceinline ConstraintStepQuad broadcast() const { return _mm_shuffle_ps(m_vValue, m_vValue, 0); }
     __forceinline const ConstraintStepQuad& getQuad() const { return m_vValue; }
-    void FUN_005dbf20(ConstraintStepReal x);
+    void ConstructSimdReal_Class(ConstraintStepReal x);
     ConstraintStepQuad m_vValue;
 };
 typedef const ConstraintStepScalar& ConstraintStepScalarParameter;
@@ -2091,9 +2091,9 @@ __forceinline void constraintStepStore(ConstraintStepScalarParameter a, float* f
 __forceinline ConstraintStepScalar operator*(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s) { return _mm_mul_ss(r.getQuad(), s.getQuad()); }
 __forceinline ConstraintStepScalar operator-(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s) { return _mm_sub_ss(r.getQuad(), s.getQuad()); }
 __forceinline ConstraintStepScalar operator+(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s) { return _mm_add_ss(r.getQuad(), s.getQuad()); }
-__forceinline ConstraintStepScalar operator-(ConstraintStepScalarParameter r) { return _mm_sub_ss(DAT_010c7160, r.getQuad()); }
+__forceinline ConstraintStepScalar operator-(ConstraintStepScalarParameter r) { return _mm_sub_ss(kFloat_0, r.getQuad()); }
 ConstraintStepScalar __cdecl SubtractScalarFloat(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s);
-ConstraintStepScalar __cdecl Object_ProcessAndReturnValue_00891060(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s);
+ConstraintStepScalar __cdecl MultiplyScalarVectors(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s);
 __declspec(noinline) ConstraintStepScalar __cdecl AddScalarFloat(ConstraintStepScalarParameter r, ConstraintStepScalarParameter s) { return _mm_add_ss(r.getQuad(),s.getQuad()); }
 class ConstraintStepVector
 {
@@ -2222,12 +2222,12 @@ template <class T> __forceinline const T* hkAddByteOffsetConst(const T* base, lo
 __forceinline SchemaEnum getType(const SolverSchemaHeader* s) { return *reinterpret_cast<const SchemaEnum*>(hkAddByteOffsetConst(s, 0)); }
 __forceinline int getNumSolverElemTemps(const SolverSchemaHeader* s)
 {
-    const int numSolverElemTemps = DAT_011b9434[(SolverSchemaType)getType(s)];
+    const int numSolverElemTemps = ms_aiSolverResultTempCounts[(SolverSchemaType)getType(s)];
     return numSolverElemTemps;
 }
-SchemaEnum __cdecl Object_ComputeValue_00d921c0(const SolverSchemaHeader* s);
+SchemaEnum __cdecl ReadSchemaTypeByte(const SolverSchemaHeader* s);
 // src: GUESS 0x00d921d0 (confidence: low)
-inline int __cdecl Hkpsolver_GetIndexedValue_00d921d0(const SolverSchemaHeader* s) { return DAT_011b9434[static_cast<SolverSchemaType>(s->m_type)]; }
+inline int __cdecl Hkpsolver_GetIndexedValue(const SolverSchemaHeader* s) { return ms_aiSolverResultTempCounts[static_cast<SolverSchemaType>(s->m_type)]; }
 class __declspec(align(16)) ConstraintHeaderSchema : public SolverSchemaHeader
 {
 public:
@@ -2301,8 +2301,8 @@ void __cdecl ValidateHavokKeyCode(unsigned char*);
 class hkpStiffChainSchema : public SolverSchemaHeader { public: unsigned char unk01; unsigned short m_iConstraintCount; int m_sizeOfNext; };
 class hkpBallChainSchema : public SolverSchemaHeader { public: unsigned char unk01; unsigned short m_iConstraintCount; int m_sizeOfNext; };
 class hkpPoweredChainSchema : public SolverSchemaHeader { public: unsigned char flags; unsigned short m_numTemps, m_pBodyA, m_pBodyB; int unk08, unk0c, m_nextOffset; };
-void __cdecl Object_ProcessEntries_00d893a0(const ConstraintSolverInfo*, const SolverStepInfo*, ConstraintStepAccumulator*, const hkpStiffChainSchema*, FloatRecord*);
-void __cdecl hkpSolverInfo_ProcessEntries_00d89690(const ConstraintSolverInfo*, const SolverStepInfo*, ConstraintStepAccumulator*, const hkpBallChainSchema*, FloatRecord*);
+void __cdecl SolveStiffSpringChain(const ConstraintSolverInfo*, const SolverStepInfo*, ConstraintStepAccumulator*, const hkpStiffChainSchema*, FloatRecord*);
+void __cdecl SolveBallSocketChain(const ConstraintSolverInfo*, const SolverStepInfo*, ConstraintStepAccumulator*, const hkpBallChainSchema*, FloatRecord*);
 void __cdecl hkSolver_solvePoweredChain(const ConstraintSolverInfo*, const SolverStepInfo*, ConstraintStepAccumulator*, const hkpPoweredChainSchema*, FloatRecord*);
 __forceinline void loadFixedRegisters() {}
 struct FloatRecord;
@@ -2479,7 +2479,7 @@ __forceinline void SolveSingleContact(const ConstraintSolverInfo& info, const So
     {
         ConstraintStepScalar dv = getLinearDv0(schema, mA, mB, info);
         ConstraintStepScalar impulse = dv * schema.getInvJacDiagSr();
-        ConstraintStepScalar negPreviousImpulse = ConstraintStepScalar(DAT_010c7160) - ConstraintStepScalar(sr->m_fAccumulatedImpulse);
+        ConstraintStepScalar negPreviousImpulse = ConstraintStepScalar(kFloat_0) - ConstraintStepScalar(sr->m_fAccumulatedImpulse);
         constraintStepSetMax(negPreviousImpulse, impulse, impulse);
         applyImpulse0(impulse, schema, mA, mB, *sr);
     }
@@ -2491,7 +2491,7 @@ __forceinline void solveSingleLimitContact(const ConstraintSolverInfo& info, con
         ConstraintStepScalar impulse = dv * schema.getInvJacDiagSr();
         ConstraintStepScalar maxImpulse = schema.getUserValueSr();
         ConstraintStepScalar impulseApplied = sr->m_fAccumulatedImpulse;
-        ConstraintStepScalar negImpApplied = ConstraintStepScalar(DAT_010c7160) - impulseApplied;
+        ConstraintStepScalar negImpApplied = ConstraintStepScalar(kFloat_0) - impulseApplied;
         maxImpulse = maxImpulse - impulseApplied;
         constraintStepSetMax(negImpApplied, impulse, impulse);
         constraintStepSetMin(maxImpulse, impulse, impulse);
@@ -2516,7 +2516,7 @@ __forceinline void solvePairContact(const ConstraintSolverInfo& info, const Jaco
         {
 checkImp0:
             ConstraintStepScalar imp01 = ConstraintStepScalar(dv4(0)) * schema.m_kFirstFrictionJacobian.getInvJacDiagSr();
-            ConstraintStepScalar negImp = ConstraintStepScalar(DAT_010c7160) - ConstraintStepScalar(sr[0].m_fAccumulatedImpulse);
+            ConstraintStepScalar negImp = ConstraintStepScalar(kFloat_0) - ConstraintStepScalar(sr[0].m_fAccumulatedImpulse);
             constraintStepSetMax(negImp, imp01, imp01);
             applyImpulse0(imp01, schema.m_kFirstFrictionJacobian, mA, mB, *sr);
         }
@@ -2903,7 +2903,7 @@ __forceinline void solvePulley(const ConstraintSolverInfo& info, const SingleJac
 {
     ConstraintStepScalar dv = getDv2Lin2Ang(schema, mA, mB, info);
     {
-        ConstraintStepScalar impulse = Object_ProcessAndReturnValue_00891060(dv, schema.getInvJacDiagSr());
+        ConstraintStepScalar impulse = MultiplyScalarVectors(dv, schema.getInvJacDiagSr());
         applyImpulse2Lin2Ang(impulse, schema, mA, mB, sr[0]);
     }
 }
@@ -3013,7 +3013,7 @@ friction2d:
             {
                 const Friction2DSchema* schema = reinterpret_cast<const Friction2DSchema*>(com);
                 solve2dRollingFriction( *schema, *mA, *mB, sr);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
+                sr += Hkpsolver_GetIndexedValue(com);
                 const SolverSchemaType comtype = getType(reinterpret_cast<const SolverSchemaHeader*>(schema + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(schema + 1);
                 if (comtype == SCHEMA_TYPE_3D_FRICTION) goto friction3d;
@@ -3025,7 +3025,7 @@ case_1D_ANGULAR_FRICTION:
             {
                 const FrictionImpulseLimitedJacobian* sc = reinterpret_cast<const FrictionImpulseLimitedJacobian*>(com);
                 solve1dAngFriction(info, temp, *sc, *mA, *mB, sr);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
+                sr += Hkpsolver_GetIndexedValue(com);
                 const SolverSchemaType comtype = getType(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_ANGULAR_FRICTION) goto case_1D_ANGULAR_FRICTION;
@@ -3036,7 +3036,7 @@ case_1D_ANGULAR_LIMITS:
             {
                 const AngularLimitJacobian* sc = reinterpret_cast<const AngularLimitJacobian*>(com);
                 solve1dAngLimits(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
+                sr += Hkpsolver_GetIndexedValue(com);
                 const SolverSchemaType comtype = getType(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_ANGULAR_LIMITS) goto case_1D_ANGULAR_LIMITS;
@@ -3047,7 +3047,7 @@ case_1D_ANGULAR_MOTOR:
             {
                 const MotorInfoRecord* sc = reinterpret_cast<const MotorInfoRecord*>(com);
                 solve1dAngularMotor(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
+                sr += Hkpsolver_GetIndexedValue(com);
                 const SolverSchemaType comtype = getType(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_ANGULAR_MOTOR) goto case_1D_ANGULAR_MOTOR;
@@ -3058,7 +3058,7 @@ case_1D_ANGULAR:
             {
                 const JacobianHolder* sc = reinterpret_cast<const JacobianHolder*>(com);
                 solve1dAngular(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
+                sr += Hkpsolver_GetIndexedValue(com);
                 const SolverSchemaType comtype = getType(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_ANGULAR) goto case_1D_ANGULAR;
@@ -3069,8 +3069,8 @@ case_1D_BILATERAL:
             {
                 const JacobianDataHolder* sc = reinterpret_cast<const JacobianDataHolder*>(com);
                 solve1dBilateral(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
-                const SolverSchemaType comtype = Object_ComputeValue_00d921c0(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
+                sr += Hkpsolver_GetIndexedValue(com);
+                const SolverSchemaType comtype = ReadSchemaTypeByte(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_BILATERAL) goto case_1D_BILATERAL;
                 break;
@@ -3080,8 +3080,8 @@ case_1D_BILATERAL_WITH_IMPULSE_LIMIT:
             {
                 const JacobianDataHolder* sc = reinterpret_cast<const JacobianDataHolder*>(com);
                 solve1dBilateralWithImpulseLimit(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
-                const SolverSchemaType comtype = Object_ComputeValue_00d921c0(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
+                sr += Hkpsolver_GetIndexedValue(com);
+                const SolverSchemaType comtype = ReadSchemaTypeByte(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_BILATERAL_WITH_IMPULSE_LIMIT) goto case_1D_BILATERAL_WITH_IMPULSE_LIMIT;
                 break;
@@ -3091,8 +3091,8 @@ case_1D_BILATERAL_USER_TAU:
             {
                 const LinearSoftConstraintAtom* sc = reinterpret_cast<const LinearSoftConstraintAtom*>(com);
                 solve1dBilateralUserTau(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
-                const SolverSchemaType comtype = Object_ComputeValue_00d921c0(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
+                sr += Hkpsolver_GetIndexedValue(com);
+                const SolverSchemaType comtype = ReadSchemaTypeByte(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_BILATERAL_USER_TAU) goto case_1D_BILATERAL_USER_TAU;
                 break;
@@ -3102,8 +3102,8 @@ case_1D_FRICTION:
             {
                 const FrictionImpulseLimitAtom* sc = reinterpret_cast<const FrictionImpulseLimitAtom*>(com);
                 solve1dFriction(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
-                const SolverSchemaType comtype = Object_ComputeValue_00d921c0(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
+                sr += Hkpsolver_GetIndexedValue(com);
+                const SolverSchemaType comtype = ReadSchemaTypeByte(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_FRICTION) goto case_1D_FRICTION;
                 break;
@@ -3113,8 +3113,8 @@ case_1D_LINEAR_LIMITS:
             {
                 const LinearDistanceLimitAtom* sc = reinterpret_cast<const LinearDistanceLimitAtom*>(com);
                 solve1dLinLimits(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
-                const SolverSchemaType comtype = Object_ComputeValue_00d921c0(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
+                sr += Hkpsolver_GetIndexedValue(com);
+                const SolverSchemaType comtype = ReadSchemaTypeByte(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_LINEAR_LIMITS) goto case_1D_LINEAR_LIMITS;
                 break;
@@ -3124,8 +3124,8 @@ case_1D_LINEAR_MOTOR:
             {
                 const MotorSolverSchema* sc = reinterpret_cast<const MotorSolverSchema*>(com);
                 solve1dLinearMotor(info, temp, *sc, *mA, *mB, sr, delayedResult);
-                sr += Hkpsolver_GetIndexedValue_00d921d0(com);
-                const SolverSchemaType comtype = Object_ComputeValue_00d921c0(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
+                sr += Hkpsolver_GetIndexedValue(com);
+                const SolverSchemaType comtype = ReadSchemaTypeByte(reinterpret_cast<const SolverSchemaHeader*>(sc + 1));
                 com = reinterpret_cast<const SolverSchemaHeader*>(sc + 1);
                 if (comtype == SCHEMA_TYPE_1D_LINEAR_MOTOR) goto case_1D_LINEAR_MOTOR;
                 break;
@@ -3156,7 +3156,7 @@ case_1D_LINEAR_MOTOR:
                 ConstraintStepAccumulator* accum = hkSelect(bodyIndex, mA, mB);
                 const ConstraintStepReal f = info.m_kGravity(0) * ConstraintStepReal(int(temp.m_intStep));
                 ConstraintStepScalar fs;
-                fs.FUN_005dbf20(f);
+                fs.ConstructSimdReal_Class(f);
                 ConstraintStepVector integratedVel; integratedVel.setMul4(fs, sc->m_fVelocity);
                 sc->m_fVelocity.commitIncrement(accum->m_vLinearVelocity);
                 accum->m_vLinearVelocity.add4(integratedVel);
@@ -3194,7 +3194,7 @@ case_1D_LINEAR_MOTOR:
         case SCHEMA_TYPE_STIFF_SPRING_CHAIN:
             {
                 const hkpStiffChainSchema* chain = reinterpret_cast<const hkpStiffChainSchema*>(com);
-                Object_ProcessEntries_00d893a0(&info, &temp, accums, chain, sr);
+                SolveStiffSpringChain(&info, &temp, accums, chain, sr);
                 sr += chain->m_iConstraintCount;
                 com = hkAddByteOffsetConst(com, chain->m_sizeOfNext);
                 break;
@@ -3202,7 +3202,7 @@ case_1D_LINEAR_MOTOR:
         case SCHEMA_TYPE_BALL_SOCKET_CHAIN:
             {
                 const hkpBallChainSchema* chain = reinterpret_cast<const hkpBallChainSchema*>(com);
-                hkpSolverInfo_ProcessEntries_00d89690(&info, &temp, accums, chain, sr);
+                SolveBallSocketChain(&info, &temp, accums, chain, sr);
                 sr += 3 * chain->m_iConstraintCount;
                 com = hkAddByteOffsetConst(com, chain->m_sizeOfNext);
                 break;
@@ -3228,10 +3228,10 @@ case_1D_LINEAR_MOTOR:
 // pdb locals: temp
 int __cdecl hkSolveConstraintsByTheSteps(const ConstraintSolverInfo& info, int currentSolverStep, int currentSolverMicroStep, const SolverSchemaHeader* schemas, ConstraintStepAccumulator* accumulators, FloatRecord* elemTemp)
 {
-    if (!DAT_01269204)
+    if (!g_bSolverKeyValidated)
     {
-        ValidateHavokKeyCode(&DAT_01269204);
-        if (!DAT_01269204) return 0;
+        ValidateHavokKeyCode(&g_bSolverKeyValidated);
+        if (!g_bSolverKeyValidated) return 0;
     }
 
     SolverStepInfo temp;

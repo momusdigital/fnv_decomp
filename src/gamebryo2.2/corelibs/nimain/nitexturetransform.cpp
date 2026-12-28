@@ -39,7 +39,7 @@ template <class T> inline void ReadBinaryValue(NiStream& stream, T& value)
     stream.m_pkIstr->BinaryRead(&value);
 }
 
-struct FUN_00a88f00_Class
+struct NiTextureTransform_View
 {
     NiPoint2 point00;
     unsigned int unk08;
@@ -61,10 +61,10 @@ struct FUN_00a88f00_Class
 
 // Reads point00, point0c, unk08, a value into unk44 and point14 from the stream, then sets loaded to true.
 // @fnv 0x00a88f00
-// src: COMMUNITY 0x00a88f00
+// src: XBOX_RETAIL_PDB 0x00a88f00
 // pdb: NiTextureTransform::LoadBinary | NiTextureTransform.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void FUN_00a88f00_Class::NiTextureTransform_LoadBinary(NiStream& kStream)
+void NiTextureTransform_View::NiTextureTransform_LoadBinary(NiStream& kStream)
 {
     point00.LoadBinary(&kStream);
     point0c.LoadBinary(&kStream);
@@ -76,7 +76,7 @@ void FUN_00a88f00_Class::NiTextureTransform_LoadBinary(NiStream& kStream)
     loaded = true;
 }
 
-class FUN_00a88f80_cls
+class NiTextureTransform
 {
   public:
     NiPoint2 point00;
@@ -99,10 +99,10 @@ class FUN_00a88f80_cls
 
 // Writes point00, point0c, unk08, unk44 and point14 to the stream in that order.
 // @fnv 0x00a88f80
-// src: COMMUNITY 0x00a88f80
+// src: XBOX_RETAIL_PDB 0x00a88f80
 // pdb: NiTextureTransform::SaveBinary | NiTextureTransform.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void FUN_00a88f80_cls::NiTextureTransform_SaveBinary(NiStream& stream)
+void NiTextureTransform::NiTextureTransform_SaveBinary(NiStream& stream)
 {
     point00.SaveBinary(&stream);
     point0c.SaveBinary(&stream);

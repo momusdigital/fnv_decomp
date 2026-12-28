@@ -11,20 +11,20 @@
 #include "../../include/NiPoint3.h"
 #include "../../include/SL.h"
 
-struct FUN_007a1400_class
+struct Tile_ClearNeedsUpdate_Class
 {
     void Tile_ClearNeedsUpdate(int flags);
 };
 
 // @fnv 0x007a1400
 // src: COMMUNITY 0x007a1400
-void FUN_007a1400_class::Tile_ClearNeedsUpdate(int flags)
+void Tile_ClearNeedsUpdate_Class::Tile_ClearNeedsUpdate(int flags)
 {
     if (*(int*)((char*)this + 0x30) & flags)
         *(int*)((char*)this + 0x30) ^= flags;
 }
 
-struct FUN_007a1430_Class
+struct SetFlag_Class
 {
     unsigned char m_data[0x92];
     unsigned char m_flag;
@@ -32,26 +32,26 @@ struct FUN_007a1430_Class
 };
 
 // @fnv 0x007a1430
-void FUN_007a1430_Class::SetFlag(unsigned char value)
+void SetFlag_Class::SetFlag(unsigned char value)
 {
     m_flag = value;
 }
 
 struct Unk65
 {
-    void FUN_0065de30(int);
+    void ConstructAllocatorCopy_Class(int);
 };
 
 struct Unk65a
 {
-    Unk65* __thiscall EvaluateValue_007ab230(Unk65* other);
+    Unk65* __thiscall AssignIntoResult(Unk65* other);
 };
 
 // @fnv 0x007ab230
 // src: GUESS 0x007ab230 (confidence: low)
-Unk65* __thiscall Unk65a::EvaluateValue_007ab230(Unk65* other)
+Unk65* __thiscall Unk65a::AssignIntoResult(Unk65* other)
 {
-    other->FUN_0065de30((int)this);
+    other->ConstructAllocatorCopy_Class((int)this);
     return other;
 }
 
@@ -69,6 +69,7 @@ BSSimpleArray<MessageMenuEntry*, 1024>::BSSimpleArray()
 }
 
 // @fnv 0x007ab610
+// src: GUESS 0x007ab610 (confidence: high)
 // pdb: BSSimpleArray<MessageMenu::PerkActivation *,1024>::_Reallocate | MessageMenu.obj | debug, object-file run extension, low
 // pdb params: apBuffer, aiNewSizeInItem
 template <>
@@ -92,31 +93,31 @@ BSSimpleArray<PerkActivation*, 1024>::~BSSimpleArray()
     Clear(true);
 }
 
-struct FUN_007adcc0_class
+struct SetAllow_Class
 {
     void SetAllow(bool abAllow);
 };
 
 // @fnv 0x007adcc0
-void FUN_007adcc0_class::SetAllow(bool abAllow)
+void SetAllow_Class::SetAllow(bool abAllow)
 {
     ((unsigned char*)this)[0x75d] = abAllow;
 }
 
-struct FUN_007b8f10_Class
+struct GetField630_Class
 {
     unsigned int __thiscall GetField630();
 };
 
 // @fnv 0x007b8f10
-unsigned int __thiscall FUN_007b8f10_Class::GetField630()
+unsigned int __thiscall GetField630_Class::GetField630()
 {
     return *(unsigned int*)((char*)this + 0x630);
 }
 
 void __cdecl BSstrupr(char*, int);
 
-struct FUN_007b52a0_class
+struct BSStringT_char
 {
     char* m_ptr;
     unsigned short m_uiItemCount;
@@ -124,30 +125,30 @@ struct FUN_007b52a0_class
 };
 
 // @fnv 0x007b52a0
-// src: COMMUNITY 0x007b52a0
+// src: XBOX_DEBUG_PDB 0x007b52a0
 // pdb: BSStringT<char>::MakeUpper | RaceSexMenu.obj | debug, call graph, high
-void __thiscall FUN_007b52a0_class::BSStringT_MakeUpper()
+void __thiscall BSStringT_char::BSStringT_MakeUpper()
 {
     if (m_ptr)
         BSstrupr(m_ptr, m_uiItemCount + 1);
 }
 
-extern MapMenu* DAT_011da368;
+extern MapMenu* g_pkMenu79B_011da368;
 // The parent-world accessor shares 0x004fd380 with EffectSetting::GetLight (pointer at offset 0xc0).
 // @fnv 0x007a1880
-// src: XBOX_PDB 0x007a1880
+// src: XBOX_RETAIL_PDB 0x007a1880
 // pdb: MapMenu::SetRootMapSpace | MapMenu.obj | retail, upstream name already matches, high
 // pdb params: apNewSpace
 // pdb locals: porigRootSpace
 void __cdecl MapMenu_SetRootMapSpace(TESWorldSpace* apNewSpace)
 {
-    if (DAT_011da368)
+    if (g_pkMenu79B_011da368)
     {
-        TESWorldSpace* previous = DAT_011da368->pRootMapSpace;
-        DAT_011da368->pRootMapSpace = apNewSpace;
-        while (DAT_011da368->pRootMapSpace && reinterpret_cast<EffectSetting*>(DAT_011da368->pRootMapSpace)->GetLight())
-            DAT_011da368->pRootMapSpace = reinterpret_cast<TESWorldSpace*>(reinterpret_cast<EffectSetting*>(DAT_011da368->pRootMapSpace)->GetLight());
-        DAT_011da368->bRootSpaceChanged = previous != DAT_011da368->pRootMapSpace;
+        TESWorldSpace* previous = g_pkMenu79B_011da368->pRootMapSpace;
+        g_pkMenu79B_011da368->pRootMapSpace = apNewSpace;
+        while (g_pkMenu79B_011da368->pRootMapSpace && reinterpret_cast<EffectSetting*>(g_pkMenu79B_011da368->pRootMapSpace)->GetLight())
+            g_pkMenu79B_011da368->pRootMapSpace = reinterpret_cast<TESWorldSpace*>(reinterpret_cast<EffectSetting*>(g_pkMenu79B_011da368->pRootMapSpace)->GetLight());
+        g_pkMenu79B_011da368->bRootSpaceChanged = previous != g_pkMenu79B_011da368->pRootMapSpace;
     }
 }
 
@@ -159,19 +160,19 @@ struct NavMeshInfo4
     unsigned int m_uiCount;
     unsigned int m_uiValue1;
 };
-struct FUN_007a1450_Class
+struct SetNavMeshInfo_Class
 {
     unsigned char m_data[0x68];
     NavMeshInfo4 m_pMesh;
     void SetNavMeshInfo(NavMeshInfo4& source);
 };
 // @fnv 0x007a1450
-void FUN_007a1450_Class::SetNavMeshInfo(NavMeshInfo4& source)
+void SetNavMeshInfo_Class::SetNavMeshInfo(NavMeshInfo4& source)
 {
     m_pMesh = source;
 }
 
-struct FUN_007a8030_Class
+struct NumUnfiltered_Class
 {
     virtual void v0();
     virtual void v1();
@@ -179,28 +180,29 @@ struct FUN_007a8030_Class
     virtual void v3();
     virtual void v4();
     unsigned int ListBox_TESChallenge_NumUnfiltered(int);
-    virtual void FUN_007a8030_v5(int);
+    virtual void NumUnfiltered_v5(int);
 };
 
-struct FUN_007a62b0_Class : FUN_007a8030_Class
+struct GetLastItem_Class : NumUnfiltered_Class
 {
     void ListBox_TESChallenge_GetLastItem();
 };
 
-// Calls FUN_007a8030 with 0, subtracts 1 from the result, and passes it to FUN_007a8030_v5.
+// Calls NumUnfiltered with 0, subtracts 1 from the result, and passes it to NumUnfiltered_v5.
 // @fnv 0x007a62b0
-// src: XBOX_PDB 0x007a62b0
+// src: XBOX_DEBUG_PDB 0x007a62b0
 // pdb: ListBox<TESChallenge *>::GetLastItem | MapMenu.obj | debug, call graph, high
-void FUN_007a62b0_Class::ListBox_TESChallenge_GetLastItem()
+void GetLastItem_Class::ListBox_TESChallenge_GetLastItem()
 {
-    FUN_007a8030_v5(ListBox_TESChallenge_NumUnfiltered(0) - 1);
+    NumUnfiltered_v5(ListBox_TESChallenge_NumUnfiltered(0) - 1);
 }
 
 
 // Destructs the object and, if bit 0 of flags is set, frees its memory, then returns the pointer.
 // @fnv 0x007a86b0
+// src: GUESS 0x007a86b0 (confidence: high)
 // pdb: BSSimpleList<ListBoxItem<TESChallenge *> *>::~BSSimpleList<ListBoxItem<TESChallenge *> *> | MapMenu.obj | debug, object-file run extension, low
-template <> BSStringT<char>* BSStringT<char>::FUN_007a86b0(unsigned int flags)
+template <> BSStringT<char>* BSStringT<char>::DeleteString_007a86b0(unsigned int flags)
 {
     this->~BSStringT();
     if (flags & 1)
@@ -208,13 +210,13 @@ template <> BSStringT<char>* BSStringT<char>::FUN_007a86b0(unsigned int flags)
     return this;
 }
 
-extern int DAT_011dea14;
+extern int g_pLODRootNode;
 
 // @fnv 0x007a1480
 // src: XBOX_PDB 0x007a1480
 int __cdecl Main_LandLODNode()
 {
-    return DAT_011dea14;
+    return g_pLODRootNode;
 }
 
 struct NavMeshPayload
@@ -229,7 +231,7 @@ struct NavMeshListNode
     NavMeshListNode* m_next;
     NavMeshListNode(NavMeshPayload* payload);
     bool IsNotEqual(int mode);
-    void FUN_00418900(NavMeshPayload* payload);
+    void FUN_copy(NavMeshPayload* payload);
     void BSSimpleList_BSSoundHandle_AddTail(NavMeshPayload* payload);
 };
 // @fnv 0x007a19a0
@@ -247,27 +249,28 @@ void NavMeshListNode::BSSimpleList_BSSoundHandle_AddTail(NavMeshPayload* payload
     if (current->IsNotEqual(0))
         current->m_next = new NavMeshListNode(payload);
     else
-        current->FUN_00418900(payload);
+        current->FUN_copy(payload);
 }
 
-struct FUN_0046ffb0
+struct DestroySimpleList_Class
 {
-    ~FUN_0046ffb0();
+    ~DestroySimpleList_Class();
 };
 
-struct FUN_007a28c0
+struct ListBox_BGSNote
 {
-    virtual ~FUN_007a28c0();
-    FUN_0046ffb0 member;
+    virtual ~ListBox_BGSNote();
+    DestroySimpleList_Class member;
     void ClearEntries();
 };
 
-void __cdecl InterfaceManager_UnregisterListBox(FUN_007a28c0* apLB);
+void __cdecl InterfaceManager_UnregisterListBox(ListBox_BGSNote* apLB);
 
-// Calls ClearEntries, then passes this to FUN_007211c0 as part of destruction.
+// Calls ClearEntries, then passes this to UnregisterListBox as part of destruction.
 // @fnv 0x007a28c0
+// src: XBOX_DEBUG_PDB 0x007a28c0
 // pdb: ListBox<BGSNote *>::~ListBox<BGSNote *> | MapMenu.obj | debug, call graph (shared callers), medium
-FUN_007a28c0::~FUN_007a28c0()
+ListBox_BGSNote::~ListBox_BGSNote()
 {
     ClearEntries();
     InterfaceManager_UnregisterListBox(this);
@@ -280,100 +283,103 @@ class SubObj
     ~SubObj();
 };
 
-class FUN_007a37b0
+class ListBox_TESObjectREFR
 {
   public:
     virtual void unk00();
     void Cleanup();
     SubObj m_sub;
-    ~FUN_007a37b0();
+    ~ListBox_TESObjectREFR();
 };
 
-void __cdecl ReleaseObject(FUN_007a37b0* apLB);
+void __cdecl ReleaseObject(ListBox_TESObjectREFR* apLB);
 
 // @fnv 0x007a37b0
+// src: XBOX_DEBUG_PDB 0x007a37b0
 // pdb: ListBox<TESObjectREFR *>::~ListBox<TESObjectREFR *> | MapMenu.obj | debug, call graph (shared callers), medium
-FUN_007a37b0::~FUN_007a37b0()
+ListBox_TESObjectREFR::~ListBox_TESObjectREFR()
 {
     Cleanup();
     ReleaseObject(this);
 }
 
-class FUN_007a4470_sub
+class ListBox_BGSQuestObjective_sub
 {
   public:
-    ~FUN_007a4470_sub();
+    ~ListBox_BGSQuestObjective_sub();
     int m_00;
 };
 
-class FUN_007a4470_cls
+class ListBox_BGSQuestObjective
 {
   public:
-    virtual ~FUN_007a4470_cls();
+    virtual ~ListBox_BGSQuestObjective();
     void Step();
-    FUN_007a4470_sub m_04;
+    ListBox_BGSQuestObjective_sub m_04;
 };
 
-void __cdecl InterfaceManager_UnregisterListBox(FUN_007a4470_cls* apLB);
+void __cdecl InterfaceManager_UnregisterListBox(ListBox_BGSQuestObjective* apLB);
 
-// Calls Step, then passes this to FUN_007211c0 during destruction.
+// Calls Step, then passes this to UnregisterListBox during destruction.
 // @fnv 0x007a4470
+// src: XBOX_DEBUG_PDB 0x007a4470
 // pdb: ListBox<BGSQuestObjective *>::~ListBox<BGSQuestObjective *> | MapMenu.obj | debug, call graph (shared callers), medium
-FUN_007a4470_cls::~FUN_007a4470_cls()
+ListBox_BGSQuestObjective::~ListBox_BGSQuestObjective()
 {
     Step();
     InterfaceManager_UnregisterListBox(this);
 }
 
-struct FUN_007a51c0_m4
+struct ListBox_TESChallenge_m4
 {
     int m_00;
-    ~FUN_007a51c0_m4();
+    ~ListBox_TESChallenge_m4();
 };
 
 void __cdecl InterfaceManager_UnregisterListBox(void* apLB);
 
-struct FUN_007a51c0_cls
+struct ListBox_TESChallenge_View
 {
-    virtual ~FUN_007a51c0_cls();
-    FUN_007a51c0_m4 m_04;
+    virtual ~ListBox_TESChallenge_View();
+    ListBox_TESChallenge_m4 m_04;
 
-    void ReleaseStorage_007a54d0();
+    void RemoveAll();
 };
 
 // @fnv 0x007a51c0
+// src: XBOX_DEBUG_PDB 0x007a51c0
 // pdb: ListBox<TESChallenge *>::~ListBox<TESChallenge *> | MapMenu.obj | debug, call graph (shared callers), medium
-FUN_007a51c0_cls::~FUN_007a51c0_cls()
+ListBox_TESChallenge_View::~ListBox_TESChallenge_View()
 {
-    ReleaseStorage_007a54d0();
+    RemoveAll();
     InterfaceManager_UnregisterListBox(this);
 }
 
-struct FUN_007a6220_class
+struct ListBox_BGSNote_View
 {
-    virtual void FUN_007a6220_v1();
-    virtual void FUN_007a6220_v2();
-    virtual void FUN_007a6220_v3();
-    virtual void FUN_007a6220_v4();
-    virtual void FUN_007a6220_v5();
-    virtual void FUN_007a6220_v6(int value);
+    virtual void GetLastItem_v1();
+    virtual void GetLastItem_v2();
+    virtual void GetLastItem_v3();
+    virtual void GetLastItem_v4();
+    virtual void GetLastItem_v5();
+    virtual void GetLastItem_v6(int value);
 
     int __thiscall GetUnfilteredCount(int value);
 
     void __thiscall ListBox_BGSNote_GetLastItem();
 };
 
-// Calls GetUnfilteredCount with 0, subtracts 1 from the result, and passes it to FUN_007a6220_v6.
+// Calls GetUnfilteredCount with 0, subtracts 1 from the result, and passes it to GetLastItem_v6.
 // @fnv 0x007a6220
-// src: XBOX_PDB 0x007a6220
+// src: XBOX_DEBUG_PDB 0x007a6220
 // pdb: ListBox<BGSNote *>::GetLastItem | MapMenu.obj | debug, call graph, medium
-void __thiscall FUN_007a6220_class::ListBox_BGSNote_GetLastItem()
+void __thiscall ListBox_BGSNote_View::ListBox_BGSNote_GetLastItem()
 {
-    FUN_007a6220_v6(GetUnfilteredCount(0) - 1);
+    GetLastItem_v6(GetUnfilteredCount(0) - 1);
 }
 
-// FUN_007a6250 : thiscall member, no stack args.
-// this->FUN_007a71b0(0) returns a count; the count-1 is passed to the
+// SelectLastEntry : thiscall member, no stack args.
+// this->GetUnfilteredRaceCount(0) returns a count; the count-1 is passed to the
 // virtual function living in vtable slot 5 (offset 0x14).
 struct SpawnedObject
 {
@@ -386,20 +392,20 @@ struct SpawnedObject
 
     int GetUnfilteredRaceCount(int mode);
 
-    void ForwardCall_007a6250();
+    void SelectLastEntry();
 };
 
-// Calls FUN_007a71b0 with 0, subtracts 1 from the result, and passes it to v05.
+// Calls GetUnfilteredRaceCount with 0, subtracts 1 from the result, and passes it to v05.
 // @fnv 0x007a6250
-// src: GUESS 0x007a6250 (confidence: low)
-void SpawnedObject::ForwardCall_007a6250()
+// src: GUESS 0x007a6250 (confidence: medium)
+void SpawnedObject::SelectLastEntry()
 {
     this->v05(this->GetUnfilteredRaceCount(0) - 1);
 }
 
 struct SceneThing
 {
-    void __thiscall FUN_00700320(unsigned int flags, unsigned int index);
+    void __thiscall Set_00700320(unsigned int flags, unsigned int index);
 };
 
 struct SceneInner
@@ -409,7 +415,7 @@ struct SceneInner
     unsigned char m_flag08;
 };
 
-struct FUN_007a80e0_cls
+struct Synchronize_Class
 {
     int unk00;
     int unk04;
@@ -432,17 +438,17 @@ struct FUN_007a80e0_cls
 // src: XBOX_RETAIL_PDB 0x007a80e0
 // pdb: ListBox<TESChallenge *>::Synchronize | MapMenu.obj | retail, call graph, high
 // pdb locals: pnode
-void FUN_007a80e0_cls::ListBox_TESChallenge_Synchronize()
+void Synchronize_Class::ListBox_TESChallenge_Synchronize()
 {
     this->m_1c = 0;
     this->m_20 = 0.0f;
     for (SL* pNodeRef = this ? (SL*)((char*)this + 4) : 0;
-         pNodeRef != 0 && pNodeRef->FUN_006815c0() != 0; pNodeRef = pNodeRef->FUN_00726070())
+         pNodeRef != 0 && pNodeRef->GetItem_Class_006815c0() != 0; pNodeRef = pNodeRef->BSstrcat_00726070())
     {
-        if (reinterpret_cast<SceneInner*>(pNodeRef->FUN_006815c0())->m_flag08 == 0)
+        if (reinterpret_cast<SceneInner*>(pNodeRef->GetItem_Class_006815c0())->m_flag08 == 0)
         {
-            reinterpret_cast<SceneInner*>(pNodeRef->FUN_006815c0())->m_00->FUN_00700320(0xfac, this->m_1c++);
-            this->AccumulateTileHeight(reinterpret_cast<SceneInner*>(pNodeRef->FUN_006815c0())->m_00);
+            reinterpret_cast<SceneInner*>(pNodeRef->GetItem_Class_006815c0())->m_00->Set_00700320(0xfac, this->m_1c++);
+            this->AccumulateTileHeight(reinterpret_cast<SceneInner*>(pNodeRef->GetItem_Class_006815c0())->m_00);
         }
     }
     this->ListBox_TESChallenge_SetTotalListHeight();
@@ -457,9 +463,9 @@ class ManagedSubObject
     ~ManagedSubObject();
 };
 
-extern "C" void __cdecl FormHeapFreeAndLog_00401030(void* p);
+extern "C" void __cdecl TESFile_FreeDecompressedBuffer(void* p);
 
-class FUN_007a8960_cls : public ManagedSubObject
+class MessageMenu_MessageMenuEntry : public ManagedSubObject
 {
   public:
     int unk04;
@@ -474,19 +480,20 @@ class FUN_007a8960_cls : public ManagedSubObject
     int unk28;
     int unk2c;
     ManagedSubObject m_30;
-    ~FUN_007a8960_cls();
+    ~MessageMenu_MessageMenuEntry();
 };
 
 // @fnv 0x007a8960
+// src: XBOX_DEBUG_PDB 0x007a8960
 // pdb: MessageMenu::MessageMenuEntry::~MessageMenuEntry | MessageMenu.obj | debug, object-file gap fill, medium
-FUN_007a8960_cls::~FUN_007a8960_cls()
+MessageMenu_MessageMenuEntry::~MessageMenu_MessageMenuEntry()
 {
     void* p = m_08;
-    FormHeapFreeAndLog_00401030(p);
+    TESFile_FreeDecompressedBuffer(p);
     m_08 = 0;
 }
 
-// FUN_007abda0: returns constant 0x3f8
+// QuantityMenu_GetClassStatic: returns constant 0x3f8
 // @fnv 0x007abda0
 // src: XBOX_PDB 0x007abda0
 int __cdecl QuantityMenu_GetClassStatic()
@@ -509,16 +516,16 @@ NiPointer<T>::~NiPointer()
         m_pObject->DecRefCount();
 }
 
-struct RefObj7ac9f0
+struct ConstructFORenderedMenuRaceSex_RefObj
 {
     void IncRefCount();
     void DecRefCount();
 };
 
-struct Base7ac9f0
+struct FORenderedMenu_Base
 {
-    Base7ac9f0();
-    virtual ~Base7ac9f0();
+    FORenderedMenu_Base();
+    virtual ~FORenderedMenu_Base();
     int unk04;
     int unk08;
     int unk0C;
@@ -574,16 +581,16 @@ struct Base7ac9f0
     int unkD4;
 };
 
-struct FUN_007ac9f0 : Base7ac9f0
+struct FORenderedMenuRaceSex : FORenderedMenu_Base
 {
-    NiPointer<RefObj7ac9f0> pFirst[4];
-    NiPointer<RefObj7ac9f0> pSecond[4];
-    NiPointer<RefObj7ac9f0> spObj0;
-    NiPointer<RefObj7ac9f0> spObj1;
-    NiPointer<RefObj7ac9f0> spObj2;
-    NiPointer<RefObj7ac9f0> spObj3;
-    NiPointer<RefObj7ac9f0> spObj4;
-    NiPointer<RefObj7ac9f0> spObj5;
+    NiPointer<ConstructFORenderedMenuRaceSex_RefObj> pFirst[4];
+    NiPointer<ConstructFORenderedMenuRaceSex_RefObj> pSecond[4];
+    NiPointer<ConstructFORenderedMenuRaceSex_RefObj> spObj0;
+    NiPointer<ConstructFORenderedMenuRaceSex_RefObj> spObj1;
+    NiPointer<ConstructFORenderedMenuRaceSex_RefObj> spObj2;
+    NiPointer<ConstructFORenderedMenuRaceSex_RefObj> spObj3;
+    NiPointer<ConstructFORenderedMenuRaceSex_RefObj> spObj4;
+    NiPointer<ConstructFORenderedMenuRaceSex_RefObj> spObj5;
     NiPoint3 kPos0;
     NiPoint3 kPos1;
     int unk128;
@@ -593,19 +600,20 @@ struct FUN_007ac9f0 : Base7ac9f0
     int unk138;
     int unk13C;
     NiPoint3 kPos2;
-    FUN_007ac9f0();
-    virtual ~FUN_007ac9f0();
+    FORenderedMenuRaceSex();
+    virtual ~FORenderedMenuRaceSex();
 };
 
 // @fnv 0x007ac9f0
+// src: GUESS 0x007ac9f0 (confidence: medium)
 // pdb: FORenderedMenuRaceSex::FORenderedMenuRaceSex | RaceSexMenu.obj | debug, object-file run extension, low
-FUN_007ac9f0::FUN_007ac9f0() : spObj0(0), spObj1(0), spObj2(0), spObj3(0), spObj4(0), spObj5(0)
+FORenderedMenuRaceSex::FORenderedMenuRaceSex() : spObj0(0), spObj1(0), spObj2(0), spObj3(0), spObj4(0), spObj5(0)
 {}
 
-extern "C" const double DAT_01012060;
+extern "C" const double _gModifierZero_01012060;
 struct ActiveEffectEntry
 {
-    float FUN_00a011b0(unsigned int id);
+    float GetFloat_00a011b0(unsigned int id);
     void Tile_Set(unsigned int id, float value, bool update);
 };
 struct ActiveEffectCollection
@@ -617,25 +625,25 @@ struct ActiveEffectCollection
     void RaceSexMenu_MenuOptionList_ScrollBy(int aiDelta);
 };
 // @fnv 0x007b4530
-// src: XBOX_PDB 0x007b4530
+// src: XBOX_RETAIL_PDB 0x007b4530
 // pdb: RaceSexMenu::MenuOptionList::ScrollBy | RaceSexMenu.obj | retail, upstream name already matches, high
 // pdb params: aiDelta
 // pdb locals: piter, fy, ptile
 void ActiveEffectCollection::RaceSexMenu_MenuOptionList_ScrollBy(int aiDelta)
 {
-    if (rate <= DAT_01012060)
+    if (rate <= _gModifierZero_01012060)
         return;
     int it = Modelloader_GetReferencedThis();
     while (it)
     {
         ActiveEffectEntry* pEffect = **NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetNext(&it);
-        float fAmount = pEffect->FUN_00a011b0(4002);
+        float fAmount = pEffect->GetFloat_00a011b0(4002);
         fAmount = (float)aiDelta * rate + fAmount;
         pEffect->Tile_Set(4002, fAmount, true);
     }
 }
 
-struct FUN_007b52d0_cls
+struct DereferenceIfNotNull_Class
 {
     int* DereferenceIfNotNull(int** pParam);
 };
@@ -643,38 +651,38 @@ struct FUN_007b52d0_cls
 // Returns the pointer stored at pParam when pParam is non-null, otherwise returns null.
 // @fnv 0x007b52d0
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,RaceSexMenu::MenuOption *>::~NiTPointerListBase<NiTPointerAllocator<unsigned int>,RaceSexMenu::MenuOption *> | RaceSexMenu.obj | debug, object-file run extension, low
-int* FUN_007b52d0_cls::DereferenceIfNotNull(int** pParam)
+int* DereferenceIfNotNull_Class::DereferenceIfNotNull(int** pParam)
 {
     return pParam != 0 ? *pParam : (int*)0;
 }
 
-struct FUN_0049fa80_Result
+struct NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_NewItem_Result
 {
     int unk00;
     int unk04;
     int unk08;
 };
 
-struct FUN_007b5330_Class
+struct NiTPointerListBase_InsertBefore_0_Class
 {
-    FUN_0049fa80_Result* __thiscall NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_NewItem();
-    void __thiscall InsertBefore(int arg1, FUN_0049fa80_Result* arg2);
+    NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_NewItem_Result* __thiscall NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_NewItem();
+    void __thiscall InsertBefore(int arg1, NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_NewItem_Result* arg2);
     void __thiscall NiTPointerListBase_InsertBefore_0(int arg1, int* arg2);
 };
 
 // Gets a result object, stores the int pointed to by arg2 into its unk08 field, then passes it with arg1 to InsertBefore.
 // @fnv 0x007b5330
 // src: COMMUNITY 0x007b5330
-void __thiscall FUN_007b5330_Class::NiTPointerListBase_InsertBefore_0(int arg1, int* arg2)
+void __thiscall NiTPointerListBase_InsertBefore_0_Class::NiTPointerListBase_InsertBefore_0(int arg1, int* arg2)
 {
-    FUN_0049fa80_Result* result = this->NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_NewItem();
+    NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_NewItem_Result* result = this->NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_NewItem();
     result->unk08 = *arg2;
     this->InsertBefore(arg1, result);
 }
 
 struct Target
 {
-    void FUN_00700320(int id, int idx);
+    void Set_00700320(int id, int idx);
 };
 struct Item
 {
@@ -683,22 +691,22 @@ struct Item
     bool m_bSkip;
 };
 // @fnv 0x007a7260
-// src: GUESS 0x007a7260 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x007a7260
 // pdb: ListBox<TESObjectREFR *>::Synchronize | MapMenu.obj | retail, call graph, medium
 // pdb locals: pnode
-void Menu::ProcessEntries_007a7260()
+void Menu::ListBox_TESObjectREFR_Synchronize()
 {
     // Preserve the original word/float accesses at 0x1c/0x20 and list head at 0x04.
     *reinterpret_cast<unsigned short*>(&bRenderedMenu) = 0;
     *reinterpret_cast<float*>(&iClass) = 0.0f;
-    for (SL* it = this ? reinterpret_cast<SL*>(&pMenu) : 0; it && it->FUN_006815c0(); it = it->FUN_00726070())
+    for (SL* it = this ? reinterpret_cast<SL*>(&pMenu) : 0; it && it->GetItem_Class_006815c0(); it = it->BSstrcat_00726070())
     {
-        if (!it->FUN_006815c0()->m_bSkip)
+        if (!it->GetItem_Class_006815c0()->m_bSkip)
         {
-            it->FUN_006815c0()->m_pFlagTarget->FUN_00700320(0xfac, (*reinterpret_cast<unsigned short*>(&bRenderedMenu))++);
-            AccumulateTileHeight(it->FUN_006815c0()->m_pFlagTarget);
+            it->GetItem_Class_006815c0()->m_pFlagTarget->Set_00700320(0xfac, (*reinterpret_cast<unsigned short*>(&bRenderedMenu))++);
+            AccumulateTileHeight(it->GetItem_Class_006815c0()->m_pFlagTarget);
         }
     }
     ListBox_TESObjectREFR_SetTotalListHeight();
-    UpdateHighlightTraits_007a73e0();
+    ListBox_TESObjectREFR_UpdateHighlightBoxPos();
 }

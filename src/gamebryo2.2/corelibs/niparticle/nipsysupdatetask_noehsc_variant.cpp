@@ -10,12 +10,12 @@
 
 extern "C" void* NiPSysUpdateTask_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202580 (old: g_01202580)
 void* __cdecl NiPSysUpdateTask_GetRTTI();
-extern int DAT_010be45c;
-extern int DAT_01069674;
-extern int(__stdcall* DAT_00fdf1c4)(void*);
+extern int NiPSysUpdateTask_vtable;
+extern int NiTask_vtable;
+extern int(__stdcall* LocalDecrement_00fdf1c4)(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-extern unsigned char DAT_011f5b08;
+extern unsigned char g_bDeferUpdateTaskRelease;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -23,10 +23,10 @@ struct PoolHelper
 {
     void __thiscall AppendRecords(int);
 };
-extern void* DAT_011aeb98;
-extern int DAT_011aeba0;
-extern int DAT_011aeba8;
-extern int DAT_01202600;
+extern void* g_pParticleUpdateTaskPool;
+extern int g_C25AC0Count_011aeba0;
+extern int g_C25AC0Current_011aeba8;
+extern int g_kParticleUpdateTaskLock;
 NiPSysUpdateTask* PopNiPSysUpdateTask();
 typedef unsigned int C25AC0size_t;
 struct C25AC0MemoryManager
@@ -72,52 +72,52 @@ extern int g_C25AC0Current;
 extern int g_C25AC0Default;
 void __cdecl DestroyManager();
 // The per-count link record the game allocates: { data, count, next }.
-struct LinkRec_00c25b30
+struct AppendRecords_LinkRec
 {
     unsigned char* m_data;
     unsigned int m_uiItemCount;
-    LinkRec_00c25b30* m_next;
+    AppendRecords_LinkRec* m_next;
 };
 // The game's global memory manager object.
-struct PoolAlloc_00c25b30
+struct MemoryManager_PoolAlloc
 {
     void* Alloc(unsigned int size);
 };
-extern PoolAlloc_00c25b30 DAT_011f6238;
+extern MemoryManager_PoolAlloc g_memoryManager_011f6238_2;
 // Builds the array of 20-byte link records (lives in another unit of the game).
 void* __cdecl NiTNewInterface_NiPSysUpdateTask_Allocate(unsigned int count);
 // The link-id set: { items, capacity, size, head }.
-struct LinkIDSet_00c25b30
+struct NiTSet_NiGeometryGroup_NiTMallocInterface_NiGeometryGroup_LinkIDSet
 {
     void** m_items;
     unsigned int m_cap;
     unsigned int m_iElementCount;
-    LinkRec_00c25b30* m_pFirstNode;
+    AppendRecords_LinkRec* m_pFirstNode;
 
     void Grow(unsigned int newCapacity);
     void AppendRecords(unsigned int count);
 };
-struct S_00e7ec00
+struct NiControllerManager_View
 {
     void __thiscall FindOrAdd(void*);
 };
-extern void(__stdcall* DAT_00fdf05c)(void*);
-extern void(__stdcall* DAT_00fdf100)(void*);
+extern void(__stdcall* g_pEnterCriticalSection)(void*);
+extern void(__stdcall* __imp__LeaveCriticalSection_00fdf100)(void*);
 void __cdecl operator delete(void* pv, int iSize);
-void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* pv, unsigned int uiSize);
+void __cdecl FreeNiAlignedBlock_00aa1490(void* pv, unsigned int uiSize);
 
-extern "C" void* __cdecl FUN_00aa1420(unsigned int size);
+extern "C" void* __cdecl AllocateObjectArray(unsigned int size);
 // MSVC uses scalar allocation for the cookie of an empty polymorphic array.
 inline void* __cdecl operator new(unsigned int size)
 {
-    return DAT_011f6238.Alloc(size);
+    return g_memoryManager_011f6238_2.Alloc(size);
 }
 
 inline void* NiPSysUpdateTask::operator new[](unsigned int size, unsigned int count)
 {
     if (count == 0)
-        return DAT_011f6238.Alloc(4);
-    return FUN_00aa1420(size);
+        return g_memoryManager_011f6238_2.Alloc(4);
+    return AllocateObjectArray(size);
 }
 
 // @fnv 0x00c25990

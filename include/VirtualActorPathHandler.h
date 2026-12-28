@@ -26,7 +26,7 @@ public:
     int UseDoorAtNode(NiPoint3&);
     virtual bool GetPathingDelta(NiPoint3* delta);
     int UpdatePathMovement(float);
-    float GetDistanceRemaining_009eb070();
+    float GetDistanceRemaining();
     void SaveToBuffer(BGSSaveFormBuffer*);
     void* DestroyIfFlagged(unsigned int);
     int UpdateWhilePlayerWaits(float);

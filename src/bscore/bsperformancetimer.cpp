@@ -15,30 +15,30 @@ PerformanceTimerManager* PerformanceTimerManager::BeginFrame()
     m_iTimerCount = 0;
     for (int i = 0; i < 3; ++i)
     {
-        DAT_011d8830[i].active = false;
-        DAT_011d8830[i].count = 0;
-        DAT_011d8830[i].time = 0.0f;
-        DAT_011d8830[i].object = 0;
+        g_akPerformanceTimerFrames[i].active = false;
+        g_akPerformanceTimerFrames[i].count = 0;
+        g_akPerformanceTimerFrames[i].time = 0.0f;
+        g_akPerformanceTimerFrames[i].object = 0;
     }
     return this;
 }
 
 void* __cdecl operator new(unsigned int);
 
-struct FUN_006ff690
+struct ConstructSteamAPICallbacks_Class
 {
-    FUN_006ff690();
+    ConstructSteamAPICallbacks_Class();
     char pad[0x44];
 };
 
-extern FUN_006ff690* DAT_011d8794;
+extern ConstructSteamAPICallbacks_Class* g_pSteamAPICallbacks;
 
-// Returns the global FUN_006ff690 instance, constructing it with new if it has not been created yet.
+// Returns the global ConstructSteamAPICallbacks_Class instance, constructing it with new if it has not been created yet.
 // @fnv 0x006ff580
 // src: COMMUNITY 0x006ff580
-FUN_006ff690* __cdecl SteamAPICallbacks_GetSingleton()
+ConstructSteamAPICallbacks_Class* __cdecl SteamAPICallbacks_GetSingleton()
 {
-    if (!DAT_011d8794)
-        DAT_011d8794 = new FUN_006ff690;
-    return DAT_011d8794;
+    if (!g_pSteamAPICallbacks)
+        g_pSteamAPICallbacks = new ConstructSteamAPICallbacks_Class;
+    return g_pSteamAPICallbacks;
 }

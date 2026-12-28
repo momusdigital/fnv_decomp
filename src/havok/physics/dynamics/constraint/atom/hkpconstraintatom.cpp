@@ -1,4 +1,4 @@
-namespace sd21cc0 { class Target; int __cdecl Object_Dispatch_Thunk(Target*, int, int); }
+namespace DispatchToTarget_Class { class Target; int __cdecl Object_Dispatch_Thunk(Target*, int, int); }
 
 
 // src/havok/physics/dynamics/constraint/atom/hkpconstraintatom.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/atom/hkpconstraintatom.cpp).
@@ -19,7 +19,7 @@ __forceinline void hkVector4q::add4(const hkVector4q& v)
     m_vComponents = _mm_add_ps(m_vComponents, v.m_vComponents);
 }
 
-struct FUN_00d21ce0_cls
+struct hkpBridgeConstraintAtom_init_Class
 {
     void* m_base;
     void* m_pBridge;
@@ -29,10 +29,10 @@ struct FUN_00d21ce0_cls
 
 // @fnv 0x00d21ce0
 // src: XBOX_PDB 0x00d21ce0
-void FUN_00d21ce0_cls::hkpBridgeConstraintAtom_init(void* data)
+void hkpBridgeConstraintAtom_init_Class::hkpBridgeConstraintAtom_init(void* data)
 {
     m_pConstraintData = data;
-    m_pBridge = (void*)&sd21cc0::Object_Dispatch_Thunk;
+    m_pBridge = (void*)&DispatchToTarget_Class::Object_Dispatch_Thunk;
 }
 
 // Unlike the four-field hkpConstraintInfo, 0x00d21a60 writes this six-field atom-info record (hkpconstraintdata.cpp).
@@ -46,9 +46,9 @@ struct GenericConstraintAtomScheme
     unsigned int sizeOfAllAtoms;
 };
 
-// Walks a linked list from self while the node's first ushort is at least 0x17, OR-ing each node's FUN_00d22090(a, b) result and returning it.
+// Walks a linked list from self while the node's first ushort is at least 0x17, OR-ing each node's addModifierDataToConstraintInfo(a, b) result and returning it.
 // @fnv 0x00d22120
-// src: HAVOK_LIB 0x00d22120
+// src: XBOX_RETAIL_PDB 0x00d22120
 // pdb: hkpModifierConstraintAtom::addAllModifierDataToConstraintInfo | hkpConstraintAtom.obj | retail, upstream name already matches, high
 // pdb params: modifier, cinfo, usedFlagsOut
 int __cdecl hkpModifierConstraintAtom_addAllModifierDataToConstraintInfo(void* modifier, void* cinfo, void* usedFlagsOut)
@@ -71,19 +71,19 @@ int __cdecl hkpModifierConstraintAtom_addAllModifierDataToConstraintInfo(void* m
 void __stdcall nullsub_31(int, int, int, int, int, int)
 {}
 
-struct FUN_00d21de0_cls
+struct hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom_Class
 {
     int unk00;
     int unk04;
     unsigned char unk08;
     unsigned char unk09;
     unsigned char unk0A;
-    FUN_00d21de0_cls* __thiscall hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom(int a);
+    hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom_Class* __thiscall hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom(int a);
 };
 
 // @fnv 0x00d21de0
 // src: HAVOK_LIB 0x00d21de0
-FUN_00d21de0_cls* FUN_00d21de0_cls::hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom(int a)
+hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom_Class* hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom_Class::hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom(int a)
 {
     if (a != 0)
     {
@@ -97,14 +97,14 @@ FUN_00d21de0_cls* FUN_00d21de0_cls::hkpSimpleContactConstraintAtom_hkpSimpleCont
 class hkpIgnoreModifierConstraintAtom : public hkpModifierConstraintAtom
 {
 public:
-    int getConstraintInfo_00d22030(GenericConstraintAtomScheme* info);
+    int getConstraintInfo(GenericConstraintAtomScheme* info);
 };
 void __cdecl hkpConstraintData_getConstraintInfoUtil(const hkpModifierConstraintAtom* atom, unsigned int count, GenericConstraintAtomScheme* infoOut);
 
 // Walks the atom chain while type >= 23, then subtracts the partial solver temps, results and schema size from info unless the atom type is 22 or 1.
 // @fnv 0x00d22030
 // src: HAVOK_LIB 0x00d22030
-int hkpIgnoreModifierConstraintAtom::getConstraintInfo_00d22030(GenericConstraintAtomScheme* info)
+int hkpIgnoreModifierConstraintAtom::getConstraintInfo(GenericConstraintAtomScheme* info)
 {
     hkpModifierConstraintAtom* atom = this;
     unsigned int count = 0;
@@ -296,7 +296,7 @@ int hkpModifierConstraintAtom::addModifierDataToConstraintInfo(GenericConstraint
         ucUsedFlagsOut |= 4;
         break;
     case 0x1b:
-        iCallbackRequest = static_cast<hkpIgnoreModifierConstraintAtom*>(this)->getConstraintInfo_00d22030(&kInfo);
+        iCallbackRequest = static_cast<hkpIgnoreModifierConstraintAtom*>(this)->getConstraintInfo(&kInfo);
         break;
     case 0x1c:
         kInfo.sizeOfSchemas += 0xd0;
@@ -361,15 +361,15 @@ struct ComChangerAtom
     hkVector4q m_kDisplacementA;
     hkVector4q m_kDisplacementB;
 
-    void UpdateFields_00d22160(const void* cp, InitInput& inA, BodyVelocity& velA, InitInput& inB, BodyVelocity& velB);
+    void ShiftCentersOfMassForResponse(const void* cp, InitInput& inA, BodyVelocity& velA, InitInput& inB, BodyVelocity& velB);
 };
 
 // @fnv 0x00d22160
-// src: GUESS 0x00d22160 (confidence: low)
+// src: GUESS 0x00d22160 (confidence: medium)
 // pdb: hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseBeginCallback | hkpConstraintAtom.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkpMassChangerModifierConstraintAtom::collisionResponseBeginCallback
 // pdb params: cp, inA, velA, inB, velB
-void ComChangerAtom::UpdateFields_00d22160(const void* cp, InitInput& inA, BodyVelocity& velA, InitInput& inB,
+void ComChangerAtom::ShiftCentersOfMassForResponse(const void* cp, InitInput& inA, BodyVelocity& velA, InitInput& inB,
                                   BodyVelocity& velB)
 {
     hkVector4q vRotatedDisplacementA;
@@ -386,22 +386,22 @@ void ComChangerAtom::UpdateFields_00d22160(const void* cp, InitInput& inA, BodyV
         _mm_sub_ps(quad(velB.m_kTranslationalVelocity), vAngularCorrectionB);
 }
 
-extern __m128 DAT_012689a0;
-extern __m128 DAT_012689b0;
-extern __m128 DAT_012689c0;
-extern __m128 DAT_012689d0;
+extern __m128 g_kSavedLinearVelocityA;
+extern __m128 g_kSavedAngularVelocityA;
+extern __m128 g_kSavedLinearVelocityB;
+extern __m128 g_kSavedAngularVelocityB;
 
-// Copies two pairs of __m128 values from source1 and source2 into the global DAT_012689a0 through DAT_012689d0.
+// Copies two pairs of __m128 values from source1 and source2 into the global g_kSavedLinearVelocityA through g_kSavedAngularVelocityB.
 // @fnv 0x00d21f10
 void __stdcall SetGlobalVectors(int, int, const __m128* source1, int, const __m128* source2)
 {
-    DAT_012689a0 = source1[0];
-    DAT_012689b0 = source1[1];
-    DAT_012689c0 = source2[0];
-    DAT_012689d0 = source2[1];
+    g_kSavedLinearVelocityA = source1[0];
+    g_kSavedAngularVelocityA = source1[1];
+    g_kSavedLinearVelocityB = source2[0];
+    g_kSavedAngularVelocityB = source2[1];
 }
 
-struct Cls_00d21fc0
+struct CopyData_Class
 {
     int unk00;
     int unk04;
@@ -417,7 +417,7 @@ struct Cls_00d21fc0
 // Computes d = dot3(quad(a.m_kColumn1), m_uiValueCount), then subtracts (m_uiValueCount - d * m_uiValueCount) from the vector at out.
 // @fnv 0x00d21fc0
 // src: GUESS 0x00d21fc0 (confidence: medium)
-void __thiscall Cls_00d21fc0::CopyData_00d21fc0(__m128* a, int b, int c, int d, int e, int out)
+void __thiscall CopyData_Class::CopyData_00d21fc0(__m128* a, int b, int c, int d, int e, int out)
 {
     hkVector4q n;
     memcpy(&n, &m_uiValueCount, sizeof(n));

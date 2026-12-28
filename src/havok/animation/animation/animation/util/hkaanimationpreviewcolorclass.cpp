@@ -25,7 +25,7 @@ struct hkaAnimationPreviewColorContainer
     hkaAnimationPreviewColorContainer* Destroy(unsigned int flags);
     void ReleaseOwnedArray();
 };
-// Calls FUN_00e41e20, and if flags has bit 0 set, frees this through the allocator from FUN_00c85750 using allocationSize; returns this.
+// Calls ReleaseOwnedArray, and if flags has bit 0 set, frees this through the allocator from hkMemoryRouter_getInstance using allocationSize; returns this.
 // @fnv 0x00dfe6b0
 // pdb: hkaAnimationPreviewColorContainer::`scalar deleting destructor' | hkaAnimationPreviewColorClass.obj | retail, vtable slot, high
 hkaAnimationPreviewColorContainer* hkaAnimationPreviewColorContainer::Destroy(unsigned int flags)

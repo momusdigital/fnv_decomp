@@ -52,7 +52,7 @@ public:
     __declspec(noinline) virtual ~hkpPrismaticConstraintData() throw();
     static void operator delete(void* pItem) throw();
     hkpPrismaticConstraintData* DestroyObject(unsigned int uFlags) throw();
-    void* __thiscall getConstraintInfo_00d4f880(int iFirst);
+    void* __thiscall getConstraintInfo(int iFirst);
     void setInWorldSpace(const hkTransform& kBodyATransform, const hkTransform& kBodyBTransform,
                          const hkVector4& kPivot, const hkVector4& kAxis);
     hkBool IsValid() const;
@@ -65,8 +65,8 @@ public:
 extern "C" void* __cdecl hkpConstraintData_getConstraintInfoUtil(void* self, int a, void* infoOut);
 
 // @fnv 0x00d4f880
-// src: HAVOK_LIB 0x00d4f880
-void* __thiscall hkpPrismaticConstraintData::getConstraintInfo_00d4f880(int a)
+// src: XBOX_RETAIL_PDB 0x00d4f880
+void* __thiscall hkpPrismaticConstraintData::getConstraintInfo(int a)
 {
     return hkpConstraintData_getConstraintInfoUtil((char*)this + 0x10, 0xc0, (void*)a);
 }
@@ -79,41 +79,43 @@ void __stdcall hkpPrismaticConstraintData_getRuntimeInfo(int aiUnused, hkpPrisma
     *(int*)((char*)apConstraintData + 0) = 0x48;
 }
 
-extern int DAT_010d0b3c;
-extern int DAT_0102e388;
+extern int getVtablehkpPrismaticConstraintData;
+extern int hkBaseObject_vtable;
 inline hkpConstraintData::~hkpConstraintData() throw() {}
 
 // Releases the motor stored at +0xAC before destroying the constraint base.
 // @fnv 0x00d4f8d0
+// src: XBOX_RETAIL_PDB 0x00d4f8d0
 // pdb: hkpPrismaticConstraintData::~hkpPrismaticConstraintData | hkpPrismaticConstraintData.obj | retail, upstream name already matches, high
 hkpPrismaticConstraintData::~hkpPrismaticConstraintData() throw()
 {
     hkReferencedObject* motor = *reinterpret_cast<hkReferencedObject**>(m_atoms + 0x9C);
-    *reinterpret_cast<int**>(this) = &DAT_010d0b3c;
+    *reinterpret_cast<int**>(this) = &getVtablehkpPrismaticConstraintData;
     if (motor)
         motor->removeReference();
-    *reinterpret_cast<int**>(this) = &DAT_0102e388;
+    *reinterpret_cast<int**>(this) = &hkBaseObject_vtable;
 }
 
-// FUN_00d4f8c0: cdecl constant-return leaf (mov eax,6; ret)
+// GetPrismaticDataType: cdecl constant-return leaf (mov eax,6; ret)
 // @fnv 0x00d4f8c0
-// src: GUESS 0x00d4f8c0 (confidence: high)
-int Object_ReturnSix_00d4f8c0()
+// src: GUESS 0x00d4f8c0 (confidence: medium)
+int GetPrismaticDataType()
 {
     return 6;
 }
 
-extern float DAT_01017d00;
+extern float kFloat_0p001_01017d00;
 
 // The old transform view called hkRotation::IsOrthonormal at 0x00CB2E70 (also bound by the hinge unit).
 // @fnv 0x00d4fdd0
+// src: XBOX_RETAIL_PDB 0x00d4fdd0
 // pdb: hkpPrismaticConstraintData::isValid | hkpPrismaticConstraintData.obj | retail, vtable slot, high
 hkBool hkpPrismaticConstraintData::IsValid() const
 {
     const hkpSetLocalTransformsConstraintAtom& transforms =
         *reinterpret_cast<const hkpSetLocalTransformsConstraintAtom*>(m_atoms);
-    return transforms.m_transformA.m_rotation.IsOrthonormal(DAT_01017d00) &&
-           transforms.m_kBodyBLocalFrame.m_rotation.IsOrthonormal(DAT_01017d00) &&
+    return transforms.m_transformA.m_rotation.IsOrthonormal(kFloat_0p001_01017d00) &&
+           transforms.m_kBodyBLocalFrame.m_rotation.IsOrthonormal(kFloat_0p001_01017d00) &&
            *reinterpret_cast<const float*>(m_atoms + 0xB8) <= *reinterpret_cast<const float*>(m_atoms + 0xBC);
 }
 
@@ -134,7 +136,7 @@ hkpPrismaticConstraintData* hkpPrismaticConstraintData::DestroyObject(unsigned i
     return this;
 }
 
-extern int DAT_010d0b9c;
+extern int hkpGenericConstraintData_vtable;
 
 struct Embedded
 {
@@ -154,7 +156,7 @@ struct Embedded
     void hkpGenericConstraintDataScheme_dtor();
 };
 
-struct FUN_00d50c50
+struct hkpGenericConstraintData_View
 {
     int* vtbl;
     int unk04;
@@ -165,20 +167,21 @@ struct FUN_00d50c50
     Embedded mSub;
     hkReferencedObject** mArr;
     int mCount;
-    ~FUN_00d50c50();
+    ~hkpGenericConstraintData_View();
 };
 
 // @fnv 0x00d50c50
+// src: XBOX_DEBUG_PDB 0x00d50c50
 // pdb: hkpGenericConstraintData::~hkpGenericConstraintData | hkpGenericConstraintData.obj | debug, object-file gap fill, medium
-FUN_00d50c50::~FUN_00d50c50()
+hkpGenericConstraintData_View::~hkpGenericConstraintData_View()
 {
-    vtbl = &DAT_010d0b9c;
+    vtbl = &hkpGenericConstraintData_vtable;
     for (int i = 0; i < mCount; ++i)
     {
         mArr[i]->removeReference();
     }
     mSub.hkpGenericConstraintDataScheme_dtor();
-    vtbl = &DAT_0102e388;
+    vtbl = &hkBaseObject_vtable;
 }
 
 // Raw SIMD arithmetic temporaries: these expose no game-class methods or ABI.
@@ -234,6 +237,7 @@ struct PrismaticFrameStorage
 
 // Stores pivotA/pivotB as translations and builds rotation matrices from axis/axisPerp pairs into m_kBridgeAtoms.
 // @fnv 0x00d4fba0
+// src: XBOX_RETAIL_PDB 0x00d4fba0
 // pdb: hkpPrismaticConstraintData::setInBodySpace | hkpPrismaticConstraintData.obj | retail, upstream name already matches, high
 // pdb params: pivotA, pivotB, axisA, axisB, axisAPerp, axisBPerp
 // pdb locals: assertBuf, ostr
@@ -321,6 +325,7 @@ static __forceinline void hkSetTransposeMul(SimdColumnMatrix& out, const SimdCol
 
 // Builds a basis from axis, then sets each body's local frame rotation via transpose-multiply and its translation from the transformed pivot.
 // @fnv 0x00d4f8f0
+// src: XBOX_RETAIL_PDB 0x00d4f8f0
 // pdb: hkpPrismaticConstraintData::setInWorldSpace | hkpPrismaticConstraintData.obj | retail, upstream name already matches, high
 // pdb params: bodyATransform, bodyBTransform, pivot, axis
 // pdb locals: constraintBaseInW, assertBuf, ostr

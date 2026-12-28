@@ -9,7 +9,7 @@
 #include <vector>
 #include <memory>
 #include <stdexcept>
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 
 struct El
 {
@@ -18,7 +18,7 @@ struct El
     std::vector<unsigned int> v;
     void operator delete(void* p)
     {
-        DAT_011f6238.Deallocate(p);
+        g_memoryManager_011f6238_2.Deallocate(p);
     }
 };
 
@@ -57,7 +57,7 @@ template <> class allocator<El>
     }
     void deallocate(pointer p, size_type)
     {
-        DAT_011f6238.Deallocate(p);
+        g_memoryManager_011f6238_2.Deallocate(p);
     }
     void construct(pointer p, const El& v)
     {
@@ -115,12 +115,12 @@ template <class T> class InsertVector : public std::_Vector_val<T, std::allocato
         stdext::unchecked_uninitialized_fill_n(dest, count, value, this->_Alval);
         return dest + count;
     }
-    inline void UpdateState_00abfa90(const_iterator, size_type, const T&);
+    inline void InsertCopies(const_iterator, size_type, const T&);
 };
 
 // @fnv 0x00abfa90
-// src: GUESS 0x00abfa90 (confidence: low)
-template <> void InsertVector<El>::UpdateState_00abfa90(V::const_iterator _Where, V::size_type _Count, const El& _Val)
+// src: GUESS 0x00abfa90 (confidence: high)
+template <> void InsertVector<El>::InsertCopies(V::const_iterator _Where, V::size_type _Count, const El& _Val)
 {
     size_type _Capacity = capacity();
     if (_Count == 0)
@@ -178,5 +178,5 @@ template <> void InsertVector<El>::UpdateState_00abfa90(V::const_iterator _Where
 
 void emit_insert(InsertVector<El>* p, V::const_iterator w, V::size_type n, const El& x)
 {
-    p->UpdateState_00abfa90(w, n, x);
+    p->InsertCopies(w, n, x);
 }

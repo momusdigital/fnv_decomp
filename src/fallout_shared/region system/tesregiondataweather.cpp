@@ -20,6 +20,7 @@ struct WeatherListAccess : TESWeatherList
 };
 
 // @fnv 0x004f51f0
+// src: XBOX_RETAIL_PDB 0x004f51f0
 // pdb: TESRegionDataWeather::LoadRegionDataWeather | TESRegionDataWeather.obj | retail, string-set bridge, high
 // pdb params: apFile, apRegion
 // pdb locals: icount
@@ -35,11 +36,13 @@ void TESRegionDataWeather::LoadWeatherData(TESFile* apFile, TESRegion* apRegion)
 
 // Also emits the scalar deleting destructor at 0x004f50b0.
 // @fnv 0x004f5040
+// src: XBOX_RETAIL_PDB 0x004f5040
 // pdb: TESRegionDataWeather::TESRegionDataWeather | TESRegionDataWeather.obj | retail, upstream name already matches, high
 TESRegionDataWeather::TESRegionDataWeather()
 {}
 
 // @fnv 0x004f51c0
+// src: XBOX_RETAIL_PDB 0x004f51c0
 // pdb: TESRegionDataWeather::Save | TESRegionDataWeather.obj | retail, upstream name already matches, high
 void TESRegionDataWeather::Save()
 {
@@ -49,6 +52,7 @@ void TESRegionDataWeather::Save()
 
 void* __cdecl operator new(unsigned int);
 // @fnv 0x004f5260
+// src: XBOX_RETAIL_PDB 0x004f5260
 // pdb: TESRegionDataWeather::Copy | TESRegionDataWeather.obj | retail, vtable slot, high
 // pdb locals: pdata
 TESRegionData* TESRegionDataWeather::Clone()
@@ -58,6 +62,7 @@ TESRegionData* TESRegionDataWeather::Clone()
 }
 
 // @fnv 0x004f52e0
+// src: XBOX_RETAIL_PDB 0x004f52e0
 // pdb: TESRegionDataWeather::Blend | TESRegionDataWeather.obj | retail, vtable slot, high
 // pdb params: apRegionData
 // pdb locals: pdata
@@ -69,6 +74,7 @@ TESRegionData* TESRegionDataWeather::CopyFrom(const TESRegionData* apRegionData)
 }
 
 // @fnv 0x004f5570
+// src: XBOX_DEBUG_PDB 0x004f5570
 // pdb: TESRegionDataWeather::Validate | TESRegionDataWeather.obj | debug, vtable slot, medium
 bool TESRegionDataWeather::IsValid()
 {
@@ -77,6 +83,7 @@ bool TESRegionDataWeather::IsValid()
 
 double _floor(float);
 // @fnv 0x004f5320
+// src: XBOX_RETAIL_PDB 0x004f5320
 // pdb: TESRegionDataWeather::BlendInto | TESRegionDataWeather.obj | retail, vtable slot, high
 // pdb params: apRegionData, aiTotalBlending
 // pdb locals: pdataIn, fnewPriority

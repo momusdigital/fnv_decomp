@@ -10,9 +10,9 @@ class TaskThreadManager
     static void EndRenderingTaskThread();
     void LaunchWorkerThread(int, unsigned int, void(__cdecl*)(), const char*, unsigned int);
 };
-extern TaskThreadManager DAT_01200088;
-extern bool DAT_011f94b4;
-extern unsigned int DAT_01200080;
+extern TaskThreadManager g_renderHelper_01200088;
+extern bool g_bMTRenderingEnabled;
+extern unsigned int g_uiRenderThreadAffinity;
 void __cdecl MTRenderingSystem_TaskThreadCallback();
 #include "../../include/AILinearTaskThread.h"
 

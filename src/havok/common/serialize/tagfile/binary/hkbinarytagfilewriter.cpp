@@ -44,20 +44,21 @@ struct UnkHolder
     int a;
     int b;
     int c;
-    void __thiscall ProcessEntries_00dbedb0(UnkRet*, int);
+    void __thiscall S_Callee(UnkRet*, int);
 };
-struct FUN_00dc0380
+struct ConstructWriterObjectTable_Class
 {
     BSAudio* p;
     UnkHolder unk;
     int a;
     int b;
     int c;
-    FUN_00dc0380(BSAudio* v);
+    ConstructWriterObjectTable_Class(BSAudio* v);
 };
 // @fnv 0x00dc0380
+// src: GUESS 0x00dc0380 (confidence: low)
 // pdb: NiPick::Record::~Record | NiPick.obj | debug, object-file run extension, low
-FUN_00dc0380::FUN_00dc0380(BSAudio* pAudio)
+ConstructWriterObjectTable_Class::ConstructWriterObjectTable_Class(BSAudio* pAudio)
 {
     p = pAudio;
     UnkHolder* h = &unk;
@@ -65,7 +66,7 @@ FUN_00dc0380::FUN_00dc0380(BSAudio* pAudio)
     h->b = 0;
     h->c = -1;
     BSAudio* r = hkMemoryRouter_getInstance();
-    h->ProcessEntries_00dbedb0(reinterpret_cast<UnkRet*>(*(reinterpret_cast<int**>(r) + 4)), 0);
+    h->S_Callee(reinterpret_cast<UnkRet*>(*(reinterpret_cast<int**>(r) + 4)), 0);
     a = 0;
     b = 0;
     c = 0x80000000;
@@ -74,38 +75,38 @@ FUN_00dc0380::FUN_00dc0380(BSAudio* pAudio)
 struct ObjectHandle
 {
     void* object;
-    __declspec(nothrow) int InvokeVirtualMethod_00dbac00();
-    __declspec(nothrow) void ReleaseStorage_00dbab70();
+    __declspec(nothrow) int GetArraySize();
+    __declspec(nothrow) void ReleaseEntryReference();
     ~ObjectHandle()
     {
-        ReleaseStorage_00dbab70();
+        ReleaseEntryReference();
     }
 };
 struct StringHandle
 {
     void* object;
     __declspec(nothrow) int hkDataObject_isNull();
-    __declspec(nothrow) void ReleaseStorage_00dba7f0();
+    __declspec(nothrow) void release_00dba7f0();
     ~StringHandle()
     {
-        ReleaseStorage_00dba7f0();
+        release_00dba7f0();
     }
 };
 struct Value
 {
-    int InvokeVirtualMethod_00dbac40();
+    int GetValueType();
     int CallVirtualWithArg();
     float ApplyValue();
-    void* ForwardCall_00dbac70();
+    void* GetStringValue();
     __declspec(nothrow) ObjectHandle GetMemberArrayValue();
     __declspec(nothrow) StringHandle CreateValueInto();
 };
 // @fnv 0x00dbeab0
 int __stdcall IsTruthy(Value* value)
 {
-    if (value->InvokeVirtualMethod_00dbac40() >= 16)
-        return value->GetMemberArrayValue().InvokeVirtualMethod_00dbac00();
-    switch (value->InvokeVirtualMethod_00dbac40())
+    if (value->GetValueType() >= 16)
+        return value->GetMemberArrayValue().GetArraySize();
+    switch (value->GetValueType())
     {
     case 0:
         return 0;
@@ -122,9 +123,9 @@ int __stdcall IsTruthy(Value* value)
     case 9:
         return value->CreateValueInto().hkDataObject_isNull() == 0;
     case 16:
-        return value->GetMemberArrayValue().InvokeVirtualMethod_00dbac00() != 0;
+        return value->GetMemberArrayValue().GetArraySize() != 0;
     case 10:
-        return value->ForwardCall_00dbac70() != 0;
+        return value->GetStringValue() != 0;
     default:
         return 0;
     }
@@ -141,20 +142,20 @@ struct SoundEntry
 };
 struct Receiver
 {
-    void __thiscall FUN_009ba760(void* sound);
+    void __thiscall ApplyEntrySound(void* sound);
     void __thiscall hkDataObject_ctor(void* o);
 };
 struct Description
 {
-    int __thiscall FUN_009ba980();
-    void __thiscall FUN_009ba810(ResourceKey* key);
+    int __thiscall IsDescriptionUsable();
+    void __thiscall GetDescriptionResourceKey(ResourceKey* key);
 };
 struct ResourceLookup
 {
     int unk00;
     int unk04;
     int unk08;
-    int __thiscall FUN_009be8c0(int first, int second, int flags);
+    int __thiscall FindIndexByKeyPair(int first, int second, int flags);
 };
 struct AudioResourceState
 {
@@ -167,13 +168,13 @@ struct AudioResourceState
 void* AudioResourceState::ResolveSound(Receiver* receiver, Description* description)
 {
     ResourceKey key;
-    if (active && !description->FUN_009ba980())
+    if (active && !description->IsDescriptionUsable())
     {
-        description->FUN_009ba810(&key);
-        int index = lookup.FUN_009be8c0(key.first, key.second, -1);
+        description->GetDescriptionResourceKey(&key);
+        int index = lookup.FindIndexByKeyPair(key.first, key.second, -1);
         if (index != -1)
         {
-            receiver->FUN_009ba760(entries[index]->sound);
+            receiver->ApplyEntrySound(entries[index]->sound);
             return receiver;
         }
     }
@@ -232,14 +233,15 @@ struct LocalhkCharArray
     }
 };
 
-struct FUN_00dbef20 : LocalhkCharArray
+struct ConstructSizedCharArray_Class : LocalhkCharArray
 {
-    FUN_00dbef20(int n);
+    ConstructSizedCharArray_Class(int n);
 };
 
 // Initializes the char array to empty, reserves capacity rounded up to a multiple of 8, then sets the size to n.
 // @fnv 0x00dbef20
-FUN_00dbef20::FUN_00dbef20(int aiSize)
+// src: GUESS 0x00dbef20 (confidence: medium)
+ConstructSizedCharArray_Class::ConstructSizedCharArray_Class(int aiSize)
 {
     m_data = 0;
     m_iElementCount = 0;
@@ -262,7 +264,7 @@ struct ArrayDeallocator
 struct Element
 {
     int m_i00;
-    void ReleaseStorage_00dba7f0();
+    void release_00dba7f0();
 };
 
 struct SubObject
@@ -273,7 +275,7 @@ struct SubObject
     void AllocBufferIfNotFlagged(hkMemoryAllocator* apAllocator);
 };
 
-struct FUN_00dc03d0_cls
+struct NiPick_Results
 {
     int unk00;
     SubObject m_kSub;
@@ -284,17 +286,18 @@ struct FUN_00dc03d0_cls
 };
 
 // @fnv 0x00dc03d0
+// src: XBOX_RETAIL_PDB 0x00dc03d0
 // pdb: NiPick::Results::ClearArray | NiPick.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: bDeallocateRecords
 // pdb locals: i
-void FUN_00dc03d0_cls::ClearArray()
+void NiPick_Results::ClearArray()
 {
     for (int i = 0; i < m_iArrayLength; i++)
     {
         Element* pElement = m_ppArray[i];
         if (pElement)
         {
-            pElement->ReleaseStorage_00dba7f0();
+            pElement->release_00dba7f0();
             hkMemoryRouter* pAllocHolder = (hkMemoryRouter*)hkMemoryRouter_getInstance();
             hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pAllocHolder->m_heap);
             reinterpret_cast<hkMemoryAllocator*>(pAllocator)->blockFree(pElement, 4);
@@ -316,7 +319,7 @@ void FUN_00dc03d0_cls::ClearArray()
     m_kSub.AllocBufferIfNotFlagged(pSubAllocator);
 }
 
-namespace fnv_00dc0460 {
+namespace fnv_DestroyTagfileWriter {
 
 
 BSAudio* __cdecl hkMemoryRouter_getInstance();
@@ -330,11 +333,11 @@ struct Elem24
     int v[6];
 };
 
-}  // namespace fnv_00dc0460
+}  // namespace fnv_DestroyTagfileWriter
 // hkContainerTempAllocator::get: the temp allocator of the memory router.
 __forceinline hkMemoryAllocator& hkContainerTempAllocator::get(void*)
 {
-    return fnv_00dc0460::audio()->temp();
+    return fnv_DestroyTagfileWriter::audio()->temp();
 }
 template <typename T> __forceinline void hkArrayBase<T>::clear()
 {
@@ -350,7 +353,7 @@ template <typename T> __forceinline void hkArrayBase<T>::_clearAndDeallocate(hkM
     m_data = 0;
     m_iCapacityState = 0x80000000;
 }
-namespace fnv_00dc0460 {
+namespace fnv_DestroyTagfileWriter {
 
 struct MemberA
 {
@@ -370,7 +373,7 @@ struct MemberC
 struct BaseObj
 {
     int pad[4];
-    void ReleaseReference_00d60590();
+    void hkOArchive_Destruct();
 };
 
 struct Obj : BaseObj
@@ -382,13 +385,13 @@ struct Obj : BaseObj
     hkArray<char, hkContainerTempAllocator> m40;
     hkArray<Elem24, hkContainerTempAllocator> m4c;
     MemberC m58;
-    void ProcessState_00dc0460();
+    void DestroyTagfileWriter();
 };
 
 // @fnv 0x00dc0460
-// src: GUESS 0x00dc0460 (confidence: low)
+// src: GUESS 0x00dc0460 (confidence: medium)
 // pdb: Writer::~Writer | hkBinaryTagfileWriter.obj | retail, object-file run extension, low
-void Obj::ProcessState_00dc0460()
+void Obj::DestroyTagfileWriter()
 {
     m58.ClearArray();
     m4c.clearAndDeallocate();
@@ -396,9 +399,9 @@ void Obj::ProcessState_00dc0460()
     m34.AllocBufferIfNotFlagged(&audio()->heap());
     m20.FreeBuffer();
     m10.FreeBuffer();
-    ReleaseReference_00d60590();
+    hkOArchive_Destruct();
 }
-}  // namespace fnv_00dc0460
+}  // namespace fnv_DestroyTagfileWriter
 
 struct AudioObject
 {
@@ -415,7 +418,7 @@ struct Dc0380Layout
     int b;
     int c;
 };
-struct FUN_00dc05b0_writer
+struct hkOArchive_writer
 {
     AudioObject first;
     AudioObject second;
@@ -429,12 +432,12 @@ struct FUN_00dc05b0_writer
     int unk50;
     int unk54;
     Dc0380Layout audio;
-    void __thiscall FUN_00dc0500(int, int);
+    void __thiscall ConstructBinaryTagfileWriter_Class(int, int);
     void __thiscall WriteInt(unsigned int);
     void __thiscall WriteVarint(unsigned int, unsigned int);
     void __thiscall WriteReferencedObjectRecursively(int, int);
-    void __thiscall ProcessEntries_00dc00b0(int);
-    void __thiscall ProcessState_00dc0460();
+    void __thiscall WriteTagfileObject(int);
+    void __thiscall DestroyTagfileWriter();
 };
 struct CallbackTarget
 {
@@ -452,21 +455,22 @@ struct CallbackTarget
     {}
 };
 // @fnv 0x00dc05b0
+// src: XBOX_RETAIL_PDB 0x00dc05b0
 // pdb: hkBinaryTagfileWriter::save | hkBinaryTagfileWriter.obj | retail, vtable slot, high
 // pdb params: obj, stream, userListener
 // pdb locals: writer
 int __stdcall WriteAudioObject(int obj, CallbackTarget* stream, int userListener)
 {
-    FUN_00dc05b0_writer writer;
-    writer.FUN_00dc0500((int)stream, userListener);
+    hkOArchive_writer writer;
+    writer.ConstructBinaryTagfileWriter_Class((int)stream, userListener);
     writer.WriteInt(0xcab00d1e);
     writer.WriteInt(0xd011face);
     writer.WriteVarint(1, 0);
     writer.WriteVarint(0, 0);
     writer.WriteReferencedObjectRecursively(obj, 0);
-    writer.ProcessEntries_00dc00b0(obj);
+    writer.WriteTagfileObject(obj);
     stream->Complete();
-    writer.ProcessState_00dc0460();
+    writer.DestroyTagfileWriter();
     return 0;
 }
 
@@ -507,7 +511,7 @@ void __thiscall Obj::WriteVarint(__int64 value)
     this->hkOArchive_write8u(byte);
 }
 
-struct FUN_00dbe8c0_cls
+struct FindEntryValue_Class
 {
     struct HashEntry
     {
@@ -525,7 +529,7 @@ struct FUN_00dbe8c0_cls
 
 // Looks up the entry matching aKey0 and aKey1 in the open-addressed hash table and returns its value, or aDefault if not found.
 // @fnv 0x00dbe8c0
-unsigned int FUN_00dbe8c0_cls::FindEntryValue(unsigned int aKey0, unsigned int aKey1, unsigned int aDefault)
+unsigned int FindEntryValue_Class::FindEntryValue(unsigned int aKey0, unsigned int aKey1, unsigned int aDefault)
 {
     unsigned int mask = m_uMask;
     if ((int)mask > 0)
@@ -586,7 +590,7 @@ struct AudioIface
     virtual void Alloc(void* apBuf, unsigned int auSize);
 };
 
-struct FUN_00dbe950_cls
+struct AllocBufferIfNotFlagged_Class
 {
     void* m_00;
     unsigned int m_04;
@@ -597,7 +601,7 @@ struct FUN_00dbe950_cls
 };
 
 // @fnv 0x00dbe950
-void FUN_00dbe950_cls::AllocBufferIfNotFlagged(AudioIface* apIface)
+void AllocBufferIfNotFlagged_Class::AllocBufferIfNotFlagged(AudioIface* apIface)
 {
     ClearEntries();
     if ((m_04 & 0x80000000u) == 0)
@@ -621,12 +625,12 @@ struct Entry12
     int c;
 };
 
-struct FUN_00dbe810_cls
+struct InsertOrUpdate_Class
 {
     void InsertOrUpdate(AllocOwner* alloc, int e0, int e1, int e2);
 };
 
-struct FUN_00dbec60_cls
+struct hkMapBase_struct_hkCppTypeInfoHash_struct_hkRttiParser_Node_const_struct_hkCppTypeInfoHash_resizeTable_Class
 {
     Entry12* m_00;
     unsigned int m_04;
@@ -640,7 +644,7 @@ struct FUN_00dbec60_cls
 // pdb: NiD3DUtility::SetString | NiD3DUtility.obj | debug, object-file run extension, low
 // pdb params: pcDest, uiDestSize, pcSrc
 // pdb locals: uiSrcSize
-void FUN_00dbec60_cls::hkMapBase_struct_hkCppTypeInfoHash_struct_hkRttiParser_Node_const_struct_hkCppTypeInfoHash_resizeTable(AllocOwner* alloc, int count)
+void hkMapBase_struct_hkCppTypeInfoHash_struct_hkRttiParser_Node_const_struct_hkCppTypeInfoHash_resizeTable_Class::hkMapBase_struct_hkCppTypeInfoHash_struct_hkRttiParser_Node_const_struct_hkCppTypeInfoHash_resizeTable(AllocOwner* alloc, int count)
 {
     int newCap = count;
     if (newCap <= 8)
@@ -662,7 +666,7 @@ void FUN_00dbec60_cls::hkMapBase_struct_hkCppTypeInfoHash_struct_hkRttiParser_No
         if (pOldEntries[i].a == 0)
             continue;
         volatile Entry12* v = pOldEntries;
-        reinterpret_cast<FUN_00dbe810_cls*>(this)->InsertOrUpdate(alloc, v[i].a, v[i].b, v[i].c);
+        reinterpret_cast<InsertOrUpdate_Class*>(this)->InsertOrUpdate(alloc, v[i].a, v[i].b, v[i].c);
     }
 
     if (oldFlags == 0)
@@ -696,6 +700,7 @@ struct DBED30Writer
 
 // Writes a string to the stream: emits its length and bytes if new, otherwise emits the negated existing index; null writes -1.
 // @fnv 0x00dbed30
+// src: XBOX_DEBUG_PDB 0x00dbed30
 // pdb: NiD3DUtility::WriteString | NiD3DUtility.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: kStream, pcString
 // pdb locals: uiLen
@@ -722,36 +727,36 @@ void DBED30Writer::WriteString(const char* pcString)
     }
 }
 
-struct S_dbefc0_Heap
+struct S__GetHeap_Heap
 {
     int unk;
 };
-struct S_dbefc0_Router
+struct S__GetHeap_Router
 {
     int unk00;
     int unk04;
     int unk08;
-    S_dbefc0_Heap* unk0c;
-    S_dbefc0_Heap& heap()
+    S__GetHeap_Heap* unk0c;
+    S__GetHeap_Heap& heap()
     {
         return *unk0c;
     }
 };
-void __cdecl hkArrayUtil__reserve(S_dbefc0_Heap* mem, void* array, int numElem, int sizeElem);
-void* __cdecl FUN_00ec61c0(void* dst, int value, unsigned int count);
+void __cdecl hkArrayUtil__reserve(S__GetHeap_Heap* mem, void* array, int numElem, int sizeElem);
+void* __cdecl _fnv_zlib_memset_00ec61c0(void* dst, int value, unsigned int count);
 
-static __forceinline S_dbefc0_Heap& S_dbefc0_GetHeap()
+static __forceinline S__GetHeap_Heap& S__GetHeap_GetHeap()
 {
-    return ((S_dbefc0_Router*)hkMemoryRouter_getInstance())->heap();
+    return ((S__GetHeap_Router*)hkMemoryRouter_getInstance())->heap();
 }
 
-struct S_dbefc0_Bytes
+struct S__GetHeap_Bytes
 {
     char* data;
     int size;
     int cap;
 
-    __forceinline void GrowArrayCapacity(S_dbefc0_Heap& heap, int n)
+    __forceinline void GrowArrayCapacity(S__GetHeap_Heap& heap, int n)
     {
         int c = cap & 0x3fffffff;
         if (c < n)
@@ -760,7 +765,7 @@ struct S_dbefc0_Bytes
             hkArrayUtil__reserve(&heap, this, (n < c2) ? c2 : n, 1);
         }
     }
-    __forceinline void _setSize(S_dbefc0_Heap& heap, int n)
+    __forceinline void _setSize(S__GetHeap_Heap& heap, int n)
     {
         GrowArrayCapacity(heap, n);
         char* p = data + size;
@@ -770,24 +775,24 @@ struct S_dbefc0_Bytes
             size = n;
             return;
         }
-        FUN_00ec61c0(p, 0, diff);
+        _fnv_zlib_memset_00ec61c0(p, 0, diff);
         size = n;
     }
     __forceinline void SetSizeAndGrow(int n)
     {
-        _setSize(S_dbefc0_GetHeap(), n);
+        _setSize(S__GetHeap_GetHeap(), n);
     }
     __forceinline void trim(int n)
     {
-        GrowArrayCapacity(S_dbefc0_GetHeap(), n);
+        GrowArrayCapacity(S__GetHeap_GetHeap(), n);
         size = n;
     }
-    void ProcessEntries_00dbefc0(const unsigned char* bytes, int count);
+    void S__GetHeap(const unsigned char* bytes, int count);
 };
 
 // @fnv 0x00dbefc0
 // src: GUESS 0x00dbefc0 (confidence: low)
-void S_dbefc0_Bytes::ProcessEntries_00dbefc0(const unsigned char* bytes, int count)
+void S__GetHeap_Bytes::S__GetHeap(const unsigned char* bytes, int count)
 {
     int oldSize = size;
     SetSizeAndGrow((oldSize + 7) & ~7);
@@ -815,7 +820,7 @@ void S_dbefc0_Bytes::ProcessEntries_00dbefc0(const unsigned char* bytes, int cou
     trim(oldSize);
 }
 
-struct Rec_00dbf0d0
+struct PackBitsToBytes_Rec
 {
     unsigned char* unk00;  // data buffer
     int unk04;             // used size
@@ -823,11 +828,11 @@ struct Rec_00dbf0d0
     void __thiscall PackBitsToBytes(unsigned char* dest);
 };
 
-void __cdecl fnv_grow_00c908c0(int mem, Rec_00dbf0d0* array, int numElem, int sizeElem);
-void __cdecl fnv_memset_00ec61c0(void* dest, int ch, int count);
+void __cdecl hkArrayUtil_reserve(int mem, PackBitsToBytes_Rec* array, int numElem, int sizeElem);
+void __cdecl _fnv_zlib_memset_00ec61c0_2(void* dest, int ch, int count);
 
 // @fnv 0x00dbf0d0
-void __thiscall Rec_00dbf0d0::PackBitsToBytes(unsigned char* dest)
+void __thiscall PackBitsToBytes_Rec::PackBitsToBytes(unsigned char* dest)
 {
     int oldSize = this->unk04;
     int newSize = (oldSize + 7) & 0xfffffff8;
@@ -842,7 +847,7 @@ void __thiscall Rec_00dbf0d0::PackBitsToBytes(unsigned char* dest)
             int newCap = cap + cap;
             if (newSize >= newCap)
                 newCap = newSize;
-            fnv_grow_00c908c0(audioD, this, newCap, 1);
+            hkArrayUtil_reserve(audioD, this, newCap, 1);
         }
     }
 
@@ -853,7 +858,7 @@ void __thiscall Rec_00dbf0d0::PackBitsToBytes(unsigned char* dest)
         while (delta > 0)
         {
             int chunk = delta;
-            fnv_memset_00ec61c0(dst, 0, chunk);
+            _fnv_zlib_memset_00ec61c0_2(dst, 0, chunk);
             dst += chunk;
             delta -= chunk;
         }
@@ -886,36 +891,36 @@ void __thiscall Rec_00dbf0d0::PackBitsToBytes(unsigned char* dest)
             int newCap = cap + cap;
             if (oldSize >= newCap)
                 newCap = oldSize;
-            fnv_grow_00c908c0(audioD, this, newCap, 1);
+            hkArrayUtil_reserve(audioD, this, newCap, 1);
         }
     }
     this->unk04 = oldSize;
 }
 
-extern int DAT_01011584;
-struct S_00dc0500_Flag
+extern int g_emptyTopicInfoPrompt_01011584;
+struct ConstructBinaryTagfileWriter_Flag
 {
     bool b;
-    S_00dc0500_Flag(bool v) : b(v)
+    ConstructBinaryTagfileWriter_Flag(bool v) : b(v)
     {}
 };
-struct S_00dc0500_Opt
+struct ConstructBinaryTagfileWriter_Opt
 {
     bool b;
-    S_00dc0500_Opt(bool v) : b(v)
+    ConstructBinaryTagfileWriter_Opt(bool v) : b(v)
     {}
-    S_00dc0500_Opt(const S_00dc0500_Opt& o) : b(o.b)
+    ConstructBinaryTagfileWriter_Opt(const ConstructBinaryTagfileWriter_Opt& o) : b(o.b)
     {}
 };
-struct FUN_00d60830
+struct hkOArchive_View
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    FUN_00d60830(BSAudio* a1, S_00dc0500_Opt f);
+    hkOArchive_View(BSAudio* a1, ConstructBinaryTagfileWriter_Opt f);
 };
-struct S_00dc0500_Str
+struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_Str
 {
     int unk00;
     int unk04;
@@ -923,49 +928,50 @@ struct S_00dc0500_Str
     int unk0c;
     void __thiscall hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(int* key, int val);
 };
-struct FUN_00d87790 : S_00dc0500_Str
+struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator : hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_Str
 {
-    FUN_00d87790(S_00dc0500_Flag ops);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(ConstructBinaryTagfileWriter_Flag ops);
 };
-struct S_00dc0500_Holder : UnkHolder
+struct ConstructBinaryTagfileWriter_Holder : UnkHolder
 {
-    S_00dc0500_Holder()
+    ConstructBinaryTagfileWriter_Holder()
     {
         a = 0;
         b = 0;
         c = -1;
         BSAudio* p = hkMemoryRouter_getInstance();
-        ProcessEntries_00dbedb0((UnkRet*)((hkMemoryRouter*)p)->m_heap, 0);
+        S_Callee((UnkRet*)((hkMemoryRouter*)p)->m_heap, 0);
     }
 };
-struct S_00dc0500_Arr
+struct ConstructBinaryTagfileWriter_Arr
 {
     int a;
     int b;
     int c;
-    S_00dc0500_Arr() : a(0), b(0), c(0x80000000)
+    ConstructBinaryTagfileWriter_Arr() : a(0), b(0), c(0x80000000)
     {}
 };
-struct FUN_00dc0500 : FUN_00d60830
+struct ConstructBinaryTagfileWriter_Class : hkOArchive_View
 {
-    FUN_00d87790 m_10;
-    FUN_00d87790 m_20;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator m_10;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator m_20;
     int m_30;
-    S_00dc0500_Holder m_34;
-    S_00dc0500_Arr m_40;
-    S_00dc0500_Arr m_4c;
-    FUN_00dc0380 m_58;
-    FUN_00dc0500(BSAudio* a1, BSAudio* a2);
+    ConstructBinaryTagfileWriter_Holder m_34;
+    ConstructBinaryTagfileWriter_Arr m_40;
+    ConstructBinaryTagfileWriter_Arr m_4c;
+    ConstructWriterObjectTable_Class m_58;
+    ConstructBinaryTagfileWriter_Class(BSAudio* a1, BSAudio* a2);
 };
 // @fnv 0x00dc0500
+// src: GUESS 0x00dc0500 (confidence: medium)
 // pdb: Writer::Writer | hkBinaryTagfileWriter.obj | retail, object-file run extension, low
 // pdb params: sw, listener
-FUN_00dc0500::FUN_00dc0500(BSAudio* pAudio, BSAudio* a2)
-    : FUN_00d60830(pAudio, S_00dc0500_Opt(false)), m_10(S_00dc0500_Flag(false)), m_20(S_00dc0500_Flag(false)), m_30(0),
+ConstructBinaryTagfileWriter_Class::ConstructBinaryTagfileWriter_Class(BSAudio* pAudio, BSAudio* a2)
+    : hkOArchive_View(pAudio, ConstructBinaryTagfileWriter_Opt(false)), m_10(ConstructBinaryTagfileWriter_Flag(false)), m_20(ConstructBinaryTagfileWriter_Flag(false)), m_30(0),
       m_58(a2)
 {
-    m_20.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&DAT_01011584, 0);
-    m_10.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&DAT_01011584, 0);
+    m_20.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&g_emptyTopicInfoPrompt_01011584, 0);
+    m_10.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&g_emptyTopicInfoPrompt_01011584, 0);
 }
 
 inline void* operator new(size_t, void* p) throw()
@@ -973,7 +979,7 @@ inline void* operator new(size_t, void* p) throw()
     return p;
 }
 
-struct S_dbf1a0_Map
+struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_Map
 {
     int unk00;
     int unk04;
@@ -981,32 +987,32 @@ struct S_dbf1a0_Map
     void __thiscall hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val) throw();
 };
 
-struct S_dbf1a0_Handle
+struct hkDataClass_Handle
 {
     void* m_ptr;
-    S_dbf1a0_Handle(void* p) throw()
+    hkDataClass_Handle(void* p) throw()
     {
         SetField00(p);
     }
-    S_dbf1a0_Handle() throw()
+    hkDataClass_Handle() throw()
     {
         m_ptr = 0;
     }
-    ~S_dbf1a0_Handle() throw()
+    ~hkDataClass_Handle() throw()
     {
-        Object_DoNothing_00dba660();
+        DoNothingDataObjectStub();
     }
 
     void __thiscall SetField00(void* p) throw();
-    void __thiscall Object_DoNothing_00dba660() throw();
+    void __thiscall DoNothingDataObjectStub() throw();
     const char* __thiscall hkDataClass_getName() const throw();
-    int __thiscall ForwardCall_00dba690() const throw();
-    S_dbf1a0_Handle __thiscall SetShiftedValue() const throw();
-    int __thiscall ForwardCall_00dba6f0() const throw();
+    int __thiscall GetNumOwnMembers() const throw();
+    hkDataClass_Handle __thiscall SetShiftedValue() const throw();
+    int __thiscall GetNumAllMembers() const throw();
     void __thiscall DispatchRecords(void* arr) const throw();
 };
 
-struct S_dbf1a0_Elem
+struct WriteHandle_Elem
 {
     const char* name;
     int unk04;
@@ -1014,7 +1020,7 @@ struct S_dbf1a0_Elem
     void* sub;
     int unk10;
 
-    S_dbf1a0_Elem() throw() : name(0), unk04(0), flags(0), sub(0), unk10(0)
+    WriteHandle_Elem() throw() : name(0), unk04(0), flags(0), sub(0), unk10(0)
     {}
 };
 
@@ -1038,7 +1044,7 @@ struct hkTempAlloc : hkMemoryAllocator
     }
 };
 
-struct S_dbf1a0_Router
+struct WriteHandle_Router
 {
     int unk00, unk04, unk08;
     hkTempAlloc* unk0c;
@@ -1048,15 +1054,15 @@ struct S_dbf1a0_Router
     }
 };
 
-template <typename T> struct S_dbf1a0_Array
-{ // local form of hkArrayBase: 0x00dbf1a0 needs throw() sized owning construction and S_dbf1a0_Router heap cleanup; the shared base is non-owning.
+template <typename T> struct WriteHandle_Array
+{ // local form of hkArrayBase: 0x00dbf1a0 needs throw() sized owning construction and WriteHandle_Router heap cleanup; the shared base is non-owning.
     T* m_data;
     int m_iElementCount;
     int m_iCapacityState;
 
-    __forceinline S_dbf1a0_Array(int n) throw() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
+    __forceinline WriteHandle_Array(int n) throw() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
     {
-        hkTempAlloc& alloc = ((S_dbf1a0_Router*)hkMemoryRouter_getInstance())->heap();
+        hkTempAlloc& alloc = ((WriteHandle_Router*)hkMemoryRouter_getInstance())->heap();
         T* p = n ? alloc._bufAlloc<T>(n) : 0;
         int cap = n ? n : 0x80000000;
         m_data = p;
@@ -1073,16 +1079,16 @@ template <typename T> struct S_dbf1a0_Array
         }
     }
 
-    __forceinline ~S_dbf1a0_Array() throw()
+    __forceinline ~WriteHandle_Array() throw()
     {
-        hkTempAlloc& alloc = ((S_dbf1a0_Router*)hkMemoryRouter_getInstance())->heap();
+        hkTempAlloc& alloc = ((WriteHandle_Router*)hkMemoryRouter_getInstance())->heap();
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
             alloc._bufFree<T>(m_data, m_iCapacityState & 0x3fffffff);
     }
 };
 
-struct S_dbf1a0_Writer
+struct NiD3DUtility_Writer
 {
     int unk00;
     int unk04;
@@ -1092,15 +1098,15 @@ struct S_dbf1a0_Writer
     int unk14;
     int unk18;
     int unk1c;
-    S_dbf1a0_Map m_map;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_Map m_map;
 
     void __thiscall WriteVarint(__int64 val) throw();
     void __thiscall WriteString(const char* str) throw();
-    int WriteHandle(const S_dbf1a0_Handle& h) throw();
+    int WriteHandle(const hkDataClass_Handle& h) throw();
 };
 
 // @fnv 0x00dbf1a0
-int S_dbf1a0_Writer::WriteHandle(const S_dbf1a0_Handle& ahHandle) throw()
+int NiD3DUtility_Writer::WriteHandle(const hkDataClass_Handle& ahHandle) throw()
 {
     if (!ahHandle.m_ptr)
     {
@@ -1126,20 +1132,20 @@ int S_dbf1a0_Writer::WriteHandle(const S_dbf1a0_Handle& ahHandle) throw()
     int iContactPointId = m_map.unk04;
     const char* curName = ahHandle.hkDataClass_getName();
     m_map.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(curName, iContactPointId);
-    int count = ahHandle.ForwardCall_00dba6f0();
+    int count = ahHandle.GetNumAllMembers();
 
-    S_dbf1a0_Array<S_dbf1a0_Elem> arr(count);
+    WriteHandle_Array<WriteHandle_Elem> arr(count);
     ahHandle.DispatchRecords(&arr);
 
     WriteVarint(2);
     WriteString(ahHandle.hkDataClass_getName());
-    WriteVarint(ahHandle.ForwardCall_00dba690());
+    WriteVarint(ahHandle.GetNumOwnMembers());
     WriteVarint(parentId);
     WriteVarint(count);
 
     for (int i = 0; i < count; ++i)
     {
-        S_dbf1a0_Elem* elem = &arr.m_data[i];
+        WriteHandle_Elem* elem = &arr.m_data[i];
         WriteString(elem->name);
         WriteVarint(elem->flags);
         if (elem->flags & 0x20)
@@ -1151,7 +1157,7 @@ int S_dbf1a0_Writer::WriteHandle(const S_dbf1a0_Handle& ahHandle) throw()
         {
             if (elem->sub)
             {
-                WriteString(S_dbf1a0_Handle(elem->sub).hkDataClass_getName());
+                WriteString(hkDataClass_Handle(elem->sub).hkDataClass_getName());
             }
             else
             {
@@ -1165,7 +1171,7 @@ int S_dbf1a0_Writer::WriteHandle(const S_dbf1a0_Handle& ahHandle) throw()
         void* sub = arr.m_data[i].sub;
         if (sub)
         {
-            WriteHandle(S_dbf1a0_Handle(sub));
+            WriteHandle(hkDataClass_Handle(sub));
         }
     }
 
@@ -1240,18 +1246,18 @@ struct Rec
 struct Wrap
 {
     void* m_p;
-    __declspec(nothrow) int ForwardCall_00dbac10() const;
+    __declspec(nothrow) int GetUnderlyingType() const;
     __declspec(nothrow) Pair CreateResultPair(int idx) const;
-    __declspec(nothrow) Pair UpdateState_00dbab90(int idx) const;
-    __declspec(nothrow) int InvokeVirtualMethod_00dbac00() const;
-    __declspec(nothrow) void ReleaseStorage_00dbab70();
-    __declspec(nothrow) void ReleaseStorage_00dba7f0();
-    __declspec(nothrow) ObjC ProcessAndReturnValue_00dbac20() const;
-    __declspec(nothrow) void Object_DoNothing_00dba660();
+    __declspec(nothrow) Pair GetElementValueAt(int idx) const;
+    __declspec(nothrow) int GetArraySize() const;
+    __declspec(nothrow) void ReleaseEntryReference();
+    __declspec(nothrow) void release_00dba7f0();
+    __declspec(nothrow) ObjC GetElementClass() const;
+    __declspec(nothrow) void DoNothingDataObjectStub();
     __declspec(nothrow) Wrap InvokeCallbackInto(int v) const;
     ~Wrap()
     {
-        ReleaseStorage_00dbab70();
+        ReleaseEntryReference();
     }
 };
 struct Node50
@@ -1265,12 +1271,12 @@ struct Node50
 struct ObjC
 {
     void* m_00;
-    __declspec(nothrow) int ForwardCall_00dba730();
+    __declspec(nothrow) int GetNumMembers();
     __declspec(nothrow) void hkDataClass_getAllMemberInfo(hkArrayBase<Rec>& minfos);
-    __declspec(nothrow) void Object_DoNothing_00dba660();
+    __declspec(nothrow) void DoNothingDataObjectStub();
     ~ObjC()
     {
-        Object_DoNothing_00dba660();
+        DoNothingDataObjectStub();
     }
 };
 struct __declspec(align(8)) Obj2
@@ -1278,7 +1284,7 @@ struct __declspec(align(8)) Obj2
     char* m_00;
     int m_04;
     int m_08;
-    __declspec(nothrow) void FUN_00dbef20(int n);
+    __declspec(nothrow) void ConstructSizedCharArray_Class(int n);
     __declspec(nothrow) void PackBitsToBytes(void* data);
 };
 struct AllocV
@@ -1324,7 +1330,7 @@ struct Host
     __declspec(nothrow) void WriteVarint(__int64 v);
     __declspec(nothrow) void HashUInt(float f);
     __declspec(nothrow) void WriteFloatArray(void* p, int v);
-    __declspec(nothrow) void ProcessEntries_00dc00b0(const StringHandle& v);
+    __declspec(nothrow) void WriteTagfileObject(const StringHandle& v);
     __declspec(nothrow) void WriteString(int v);
     __declspec(nothrow) void hkOArchive_writeRaw(void* p, int n);
     __declspec(nothrow) int IsTruthy(Pair* p);
@@ -1334,17 +1340,17 @@ struct Host
 void Host::WriteArray(const Wrap& arg0, int count)
 {
     long i;
-    if (arg0.ForwardCall_00dbac10() & 0x20)
+    if (arg0.GetUnderlyingType() & 0x20)
     {
         for (i = 0; i < count; i++)
         {
             Wrap j = arg0.CreateResultPair(i).GetMemberArrayValue();
-            int n = j.InvokeVirtualMethod_00dbac00();
+            int n = j.GetArraySize();
             WriteArray(j, n);
         }
         return;
     }
-    switch (arg0.ForwardCall_00dbac10())
+    switch (arg0.GetUnderlyingType())
     {
     case 0:
         return;
@@ -1395,7 +1401,7 @@ void Host::WriteArray(const Wrap& arg0, int count)
     break;
     case 6:
     case 7: {
-        int t = arg0.ForwardCall_00dbac10();
+        int t = arg0.GetUnderlyingType();
         int off = 4 * t - 12;
         for (i = 0; i < count; i++)
         {
@@ -1406,11 +1412,11 @@ void Host::WriteArray(const Wrap& arg0, int count)
     break;
     case 9: {
         Obj2 packedBits;
-        int iCount = arg0.ProcessAndReturnValue_00dbac20().ForwardCall_00dba730();
+        int iCount = arg0.GetElementClass().GetNumMembers();
         hkArrayBase<Rec> items;
         initializeRecords(items,iCount);
-        arg0.ProcessAndReturnValue_00dbac20().hkDataClass_getAllMemberInfo(items);
-        packedBits.FUN_00dbef20(iCount);
+        arg0.GetElementClass().hkDataClass_getAllMemberInfo(items);
+        packedBits.ConstructSizedCharArray_Class(iCount);
         for (int idx = 0; idx < iCount; idx++)
         {
             Rec* r = (Rec*)((char*)items.m_data + idx * 20);
@@ -1418,15 +1424,15 @@ void Host::WriteArray(const Wrap& arg0, int count)
             if (r->enabled != 0)
             {
                 Wrap w9 = arg0.InvokeCallbackInto(r->key);
-                int buf = w9.InvokeVirtualMethod_00dbac00();
+                int buf = w9.GetArraySize();
                 for (int j = 0; j < buf; j++)
                 {
-                    if (IsTruthy(&w9.UpdateState_00dbab90(j)) != 0)
+                    if (IsTruthy(&w9.GetElementValueAt(j)) != 0)
                     {
                         packedBits.m_00[idx] = 1;
                         break;
                     }
-                    buf = w9.InvokeVirtualMethod_00dbac00();
+                    buf = w9.GetArraySize();
                 }
             }
         }
@@ -1482,14 +1488,14 @@ void Host::WriteArray(const Wrap& arg0, int count)
     case 8: {
         for (i = 0; i < count; i++)
         {
-            ProcessEntries_00dc00b0(arg0.CreateResultPair(i).CreateValueInto());
+            WriteTagfileObject(arg0.CreateResultPair(i).CreateValueInto());
         }
     }
     break;
     case 10: {
         for (i = 0; i < count; i++)
         {
-            WriteString(arg0.CreateResultPair(i).ForwardCall_00dbac70());
+            WriteString(arg0.CreateResultPair(i).GetStringValue());
         }
     }
     break;
@@ -1498,10 +1504,10 @@ void Host::WriteArray(const Wrap& arg0, int count)
     }
 }
 
-struct S_00dbfef0_A;
-struct S_00dbfef0_B;
+struct WriteNode_A;
+struct WriteNode_B;
 
-struct S_00dbfef0_X
+struct WriteNode_X
 {
     int unk00;
     int unk04;
@@ -1509,40 +1515,40 @@ struct S_00dbfef0_X
     int unk0C;
 };
 
-struct S_00dbfef0_Node
+struct hkDataObject_Value_Node
 {
     int QueryAndWriteResult();
-    int ForwardCall_00dba990();
-    float InvokeVirtualMethod_00dbaa00();
+    int S__Target();
+    float GetRealValue();
     int DispatchToInterface(int n);
     int hkDataObject_Value_asString();
-    int GetWrappedDataObject(S_00dbfef0_B* out);
-    void GetResult(S_00dbfef0_A* out);
+    int GetWrappedDataObject(WriteNode_B* out);
+    void GetResult(WriteNode_A* out);
 };
 
-struct S_00dbfef0_B
+struct WriteNode_B
 {
-    S_00dbfef0_X* p;
-    void ReleaseStorage_00dba7f0();
+    WriteNode_X* p;
+    void release_00dba7f0();
     int hkDataClass_getName();
-    void Object_DoNothing_00dba660();
+    void DoNothingDataObjectStub();
 };
 
-struct S_00dbfef0_A
+struct WriteNode_A
 {
-    S_00dbfef0_Node* p;
-    int InvokeVirtualMethod_00dbac00();
-    int ForwardCall_00dbac10();
-    void ProcessAndReturnValue_00dbac20(S_00dbfef0_B* b);
-    void ReleaseStorage_00dbab70();
+    hkDataObject_Value_Node* p;
+    int GetArraySize();
+    int GetUnderlyingType();
+    void GetElementClass(WriteNode_B* b);
+    void ReleaseEntryReference();
 };
 
-struct S_00dbfef0_Sub
+struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_Sub
 {
     int GetValue(int a, int b);
 };
 
-struct S_00dbfef0_Visitor
+struct hkOArchive_Visitor
 {
     int unk00;
     int unk04;
@@ -1552,57 +1558,57 @@ struct S_00dbfef0_Visitor
     int unk14;
     int unk18;
     int unk1C;
-    S_00dbfef0_Sub m_sub;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_Sub m_sub;
     void hkOArchive_write8u(int v);
     void HashUInt(float v);
     void WriteFloatArray(int p, int n);
     void WriteVarint(__int64 v);
     void WriteString(int v);
-    void WriteArray(S_00dbfef0_A* a, int n);
-    void ProcessEntries_00dc00b0(int v);
-    void WriteNode(S_00dbfef0_Node* node, S_00dbfef0_B b);
+    void WriteArray(WriteNode_A* a, int n);
+    void WriteTagfileObject(int v);
+    void WriteNode(hkDataObject_Value_Node* node, WriteNode_B b);
 };
 
 // Writes a node's result to the visitor's output stream, dispatching on the result type to emit varints, floats, strings, or nested values.
 // @fnv 0x00dbfef0
-void S_00dbfef0_Visitor::WriteNode(S_00dbfef0_Node* node, S_00dbfef0_B b)
+void hkOArchive_Visitor::WriteNode(hkDataObject_Value_Node* node, WriteNode_B b)
 {
     if (node->QueryAndWriteResult() & 0x20)
     {
-        S_00dbfef0_A a;
+        WriteNode_A a;
         node->GetResult(&a);
-        WriteArray(&a, a.InvokeVirtualMethod_00dbac00());
-        a.ReleaseStorage_00dbab70();
+        WriteArray(&a, a.GetArraySize());
+        a.ReleaseEntryReference();
         return;
     }
     if (node->QueryAndWriteResult() & 0x10)
     {
-        S_00dbfef0_A a;
+        WriteNode_A a;
         node->GetResult(&a);
-        int n = a.InvokeVirtualMethod_00dbac00();
+        int n = a.GetArraySize();
         WriteVarint(n);
-        if (a.ForwardCall_00dbac10() == 9 && b.p->unk0C == 0)
+        if (a.GetUnderlyingType() == 9 && b.p->unk0C == 0)
         {
-            a.ProcessAndReturnValue_00dbac20(&b);
+            a.GetElementClass(&b);
             int v = b.hkDataClass_getName();
             int r = m_sub.GetValue(v, 0);
             WriteVarint(r);
-            b.Object_DoNothing_00dba660();
+            b.DoNothingDataObjectStub();
         }
         WriteArray(&a, n);
-        a.ReleaseStorage_00dbab70();
+        a.ReleaseEntryReference();
         return;
     }
     switch (node->QueryAndWriteResult())
     {
     case 1:
-        hkOArchive_write8u(node->ForwardCall_00dba990());
+        hkOArchive_write8u(node->S__Target());
         break;
     case 2:
-        WriteVarint(node->ForwardCall_00dba990());
+        WriteVarint(node->S__Target());
         break;
     case 3: {
-        float f = node->InvokeVirtualMethod_00dbaa00();
+        float f = node->GetRealValue();
         HashUInt(f);
     }
     break;
@@ -1616,8 +1622,8 @@ void S_00dbfef0_Visitor::WriteNode(S_00dbfef0_Node* node, S_00dbfef0_B b)
     }
     case 8:
     case 9:
-        ProcessEntries_00dc00b0(node->GetWrappedDataObject(&b));
-        b.ReleaseStorage_00dba7f0();
+        WriteTagfileObject(node->GetWrappedDataObject(&b));
+        b.release_00dba7f0();
         break;
     case 10:
         WriteString(node->hkDataObject_Value_asString());
@@ -1628,9 +1634,9 @@ void S_00dbfef0_Visitor::WriteNode(S_00dbfef0_Node* node, S_00dbfef0_B b)
 struct HkNodeE980
 {
     int QueryAndWriteResult();
-    int ForwardCall_00dba990();
+    int S__Target();
     int hkDataObject_Value_asString();
-    float InvokeVirtualMethod_00dbaa00();
+    float GetRealValue();
     __declspec(nothrow) StringHandle GetWrappedDataObject();
     __declspec(nothrow) ObjectHandle GetResult();
 };
@@ -1640,7 +1646,7 @@ int __stdcall EvaluateNode(HkNodeE980* node)
 {
     if (node->QueryAndWriteResult() >= 0x10)
     {
-        return node->GetResult().InvokeVirtualMethod_00dbac00();
+        return node->GetResult().GetArraySize();
     }
     switch (node->QueryAndWriteResult())
     {
@@ -1648,9 +1654,9 @@ int __stdcall EvaluateNode(HkNodeE980* node)
         return 0;
     case 1:
     case 2:
-        return node->ForwardCall_00dba990() != 0;
+        return node->S__Target() != 0;
     case 3:
-        return node->InvokeVirtualMethod_00dbaa00() != 0.0f;
+        return node->GetRealValue() != 0.0f;
     case 4:
     case 6:
     case 7:
@@ -1659,7 +1665,7 @@ int __stdcall EvaluateNode(HkNodeE980* node)
     case 9:
         return node->GetWrappedDataObject().hkDataObject_isNull() == 0;
     case 16:
-        return node->GetResult().InvokeVirtualMethod_00dbac00() != 0;
+        return node->GetResult().GetArraySize() != 0;
     case 10:
         return node->hkDataObject_Value_asString() != 0;
     }
@@ -1682,17 +1688,17 @@ inline __declspec(nothrow) IHeap& myAlloc()
     hkMemoryRouter* mgr = (hkMemoryRouter*)fn();
     return *(IHeap*)mgr->m_temp;
 }
-struct FUN_00dba650
+struct hkDataClass
 {
     void* object;
-    __declspec(nothrow) FUN_00dba650()
+    __declspec(nothrow) hkDataClass()
     {}
-    __declspec(nothrow) ~FUN_00dba650()
+    __declspec(nothrow) ~hkDataClass()
     {
-        Object_DoNothing_00dba660();
+        DoNothingDataObjectStub();
     }
-    __declspec(nothrow) void __thiscall Object_DoNothing_00dba660();
-    __declspec(nothrow) int __thiscall ForwardCall_00dba730();
+    __declspec(nothrow) void __thiscall DoNothingDataObjectStub();
+    __declspec(nothrow) int __thiscall GetNumMembers();
     __declspec(nothrow) void __thiscall hkDataClass_getAllMemberInfo(void* minfos);
 };
 struct MyDesc
@@ -1704,12 +1710,12 @@ struct MyDesc
     }
     __declspec(nothrow) ~MyDesc()
     {
-        ReleaseStorage_00dba7f0();
+        release_00dba7f0();
     }
     __declspec(nothrow) int __thiscall hkDataObject_isNull();
-    __declspec(nothrow) void __thiscall ReleaseStorage_00dba7f0();
+    __declspec(nothrow) void __thiscall release_00dba7f0();
     __declspec(nothrow) ResourceKey __thiscall GetSourcePair();
-    __declspec(nothrow) FUN_00dba650 __thiscall GetObjectValue();
+    __declspec(nothrow) hkDataClass __thiscall GetObjectValue();
     __declspec(nothrow) ResourceKey __thiscall Get_Thunk(int id);
 };
 struct AudioResourceState2
@@ -1739,12 +1745,12 @@ struct Struct20
     __forceinline __declspec(nothrow) Struct20() : a(0), b(0), c(0), d(0), e(0)
     {}
 };
-struct MyCharArray : FUN_00dbef20
+struct MyCharArray : ConstructSizedCharArray_Class
 {
     int unk0c;
-    __declspec(nothrow) MyCharArray(int n) : FUN_00dbef20(n)
+    __declspec(nothrow) MyCharArray(int n) : ConstructSizedCharArray_Class(n)
     {}
-    __declspec(nothrow) void __thiscall ProcessEntries_00dbefc0(const void* bytes, int count);
+    __declspec(nothrow) void __thiscall S__GetHeap(const void* bytes, int count);
     __forceinline __declspec(nothrow) ~MyCharArray()
     {
         IHeap& heap = myAlloc();
@@ -1829,7 +1835,7 @@ struct Array20
         m_iCapacityState = 0x80000000;
     }
 };
-struct FUN_00d607b0_s
+struct hkOArchive_writeRaw_Class
 {
     int unk00;
     int unk04;
@@ -1837,27 +1843,27 @@ struct FUN_00d607b0_s
     int unk0c;
     __declspec(nothrow) void __thiscall writeVec(int a, int b);
 };
-struct ResourceWriter : FUN_00d607b0_s
+struct ResourceWriter : hkOArchive_writeRaw_Class
 {
     int unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c;
     int m_30;
-    FUN_00dbe8c0_cls m_34;
-    S_00dc0500_Arr m_40;
-    S_00dc0500_Arr m_4c;
+    FindEntryValue_Class m_34;
+    ConstructBinaryTagfileWriter_Arr m_40;
+    ConstructBinaryTagfileWriter_Arr m_4c;
     AudioResourceState2 m_58;
     int unk5c, unk60, unk64, unk68, unk6c;
 
     __declspec(nothrow) void __thiscall WriteVarint(__int64 val);
-    __declspec(nothrow) int __thiscall WriteHandle(FUN_00dba650* h);
+    __declspec(nothrow) int __thiscall WriteHandle(hkDataClass* h);
     __declspec(nothrow) void __thiscall WriteNode(ResourceKey* key, Struct20* item);
 
-    __declspec(nothrow) void __thiscall ProcessEntries_00dc00b0(MyDesc* input);
+    __declspec(nothrow) void __thiscall WriteTagfileObject(MyDesc* input);
 };
 // Resolves a sound, writes a varint tag, handle, and per-item resource keys to the resource stream.
 // @fnv 0x00dc00b0
-// src: GUESS 0x00dc00b0 (confidence: low)
-void __thiscall ResourceWriter::ProcessEntries_00dc00b0(MyDesc* apSoundDesc)
+// src: GUESS 0x00dc00b0 (confidence: medium)
+void __thiscall ResourceWriter::WriteTagfileObject(MyDesc* apSoundDesc)
 {
     MyDesc desc = m_58.ResolveSound(apSoundDesc);
     if (desc.hkDataObject_isNull())
@@ -1875,7 +1881,7 @@ void __thiscall ResourceWriter::ProcessEntries_00dc00b0(MyDesc* apSoundDesc)
         return;
     }
 
-    FUN_00dba650 k = desc.GetObjectValue();
+    hkDataClass k = desc.GetObjectValue();
     int reqBytes = WriteHandle(&k);
     if (1 < kIter->unk0c)
     {
@@ -1890,7 +1896,7 @@ void __thiscall ResourceWriter::ProcessEntries_00dc00b0(MyDesc* apSoundDesc)
     WriteVarint(reqBytes);
 
     int c;
-    c = k.ForwardCall_00dba730();
+    c = k.GetNumMembers();
     MyCharArray charArr(c);
 
     int res;
@@ -1899,7 +1905,7 @@ void __thiscall ResourceWriter::ProcessEntries_00dc00b0(MyDesc* apSoundDesc)
     {
         TempArrLocalForm temp((char*)res, count, count);
         writeVec((int)temp.m_data, temp.m_iElementCount);
-        charArr.ProcessEntries_00dbefc0(temp.m_data, temp.m_iElementCount);
+        charArr.S__GetHeap(temp.m_data, temp.m_iElementCount);
     }
 
     Array20 ptr(c);
@@ -1937,15 +1943,15 @@ struct ScanObject
     __declspec(nothrow) int hkDataObject_isNull() const;
     __declspec(nothrow) ScanKey GetSourcePair() const;
     __declspec(nothrow) ScanClass GetObjectValue() const;
-    __declspec(nothrow) int ForwardCall_00dba8b0() const;
-    __declspec(nothrow) int InvokeVirtualMethod_00dba8c0(int iterator) const;
-    __declspec(nothrow) int ForwardCall_00dba8d0(int iterator) const;
-    __declspec(nothrow) int InvokeVirtualMethod_00dba8e0(int iterator) const;
-    __declspec(nothrow) ScanValue EvaluateValue_00dba8f0(int iterator) const;
-    __declspec(nothrow) void ReleaseStorage_00dba7f0();
+    __declspec(nothrow) int GetMemberIterator() const;
+    __declspec(nothrow) int IsValidIterator(int iterator) const;
+    __declspec(nothrow) int GetNextIterator(int iterator) const;
+    __declspec(nothrow) int GetIteratorMemberName(int iterator) const;
+    __declspec(nothrow) ScanValue GetIteratorValue(int iterator) const;
+    __declspec(nothrow) void release_00dba7f0();
     ~ScanObject()
     {
-        ReleaseStorage_00dba7f0();
+        release_00dba7f0();
     }
 };
 struct ScanMember
@@ -1957,26 +1963,26 @@ struct ScanMember
 struct ScanClass
 {
     void* object;
-    __declspec(nothrow) int ForwardCall_00dba730() const;
-    __declspec(nothrow) int InvokeVirtualMethod_00dba740(int name) const;
-    __declspec(nothrow) void InvokeVirtualMethod_00dba720(int index, ScanMember& member) const;
-    __declspec(nothrow) void Object_DoNothing_00dba660();
+    __declspec(nothrow) int GetNumMembers() const;
+    __declspec(nothrow) int GetMemberIndexByName(int name) const;
+    __declspec(nothrow) void GetMemberInfo(int index, ScanMember& member) const;
+    __declspec(nothrow) void DoNothingDataObjectStub();
     ~ScanClass()
     {
-        Object_DoNothing_00dba660();
+        DoNothingDataObjectStub();
     }
 };
 struct ScanArray
 {
     void* object;
-    __declspec(nothrow) int InvokeVirtualMethod_00dbac00() const;
-    __declspec(nothrow) ScanClass ProcessAndReturnValue_00dbac20() const;
+    __declspec(nothrow) int GetArraySize() const;
+    __declspec(nothrow) ScanClass GetElementClass() const;
     __declspec(nothrow) ScanArray InvokeCallbackInto(int name) const;
-    __declspec(nothrow) ScanItem UpdateState_00dbab90(int index) const;
-    __declspec(nothrow) void ReleaseStorage_00dbab70();
+    __declspec(nothrow) ScanItem GetElementValueAt(int index) const;
+    __declspec(nothrow) void ReleaseEntryReference();
     ~ScanArray()
     {
-        ReleaseStorage_00dbab70();
+        ReleaseEntryReference();
     }
 };
 struct ScanValue
@@ -1995,14 +2001,14 @@ struct ScanItem
 };
 struct ScanResources
 {
-    __declspec(nothrow) ScanObject AllocateStorage_00dbedd0(const ScanObject& source);
+    __declspec(nothrow) ScanObject AllocateStorage(const ScanObject& source);
 };
 struct ScanRecord
 {
     int first, second, bitOffset, count;
     ScanKey key;
 };
-extern ScanRecord DAT_010d6848;
+extern ScanRecord g_kDefaultScanRecord;
 void __cdecl ResizeAudioStream(hkMemoryAllocator& mem, void* array, int sizeElem);
 struct ScanReferences
 {
@@ -2034,7 +2040,7 @@ struct ScanMap
 struct ScanMask : LocalhkCharArray
 {
     int unk0c;
-    __declspec(nothrow) void FUN_00dbef20(int n);
+    __declspec(nothrow) void ConstructSizedCharArray_Class(int n);
     __declspec(nothrow) void PackBitsToBytes(void* destination);
     __forceinline char& memberInteresting(int index)
     {
@@ -2042,11 +2048,11 @@ struct ScanMask : LocalhkCharArray
     }
     __forceinline ScanMask(int n)
     {
-        FUN_00dbef20(n);
+        ConstructSizedCharArray_Class(n);
     }
     __forceinline ~ScanMask()
     {
-        hkTempAlloc& heap = ((S_dbf1a0_Router*)hkMemoryRouter_getInstance())->heap();
+        hkTempAlloc& heap = ((WriteHandle_Router*)hkMemoryRouter_getInstance())->heap();
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000u) == 0)
             heap.bufFree(m_data, m_iCapacityState & 0x3fffffff);
@@ -2072,7 +2078,7 @@ struct ScanWriter
 // src: GUESS 0x00dbf450 (confidence: medium)
 void ScanWriter::WriteReferencedObjectRecursively(const ScanObject& source, int supplemental)
 {
-    ScanObject object = resources.AllocateStorage_00dbedd0(source);
+    ScanObject object = resources.AllocateStorage(source);
     if (object.hkDataObject_isNull())
         return;
     {
@@ -2086,20 +2092,20 @@ void ScanWriter::WriteReferencedObjectRecursively(const ScanObject& source, int 
         {
             index = map.size & 0x7fffffff;
             map.insert(reinterpret_cast<AllocOwner*>(((hkMemoryRouter*)hkMemoryRouter_getInstance())->m_heap), object.GetSourcePair(), index);
-            references.append(DAT_010d6848);
+            references.append(g_kDefaultScanRecord);
             ScanRecord& record = references.back();
             record.key = object.GetSourcePair();
         }
         ScanClass type = object.GetObjectValue();
         WriteHandle(type);
-        ScanMask mask(type.ForwardCall_00dba730());
-        for (int iterator = object.ForwardCall_00dba8b0(); object.InvokeVirtualMethod_00dba8c0(iterator);
-             iterator = object.ForwardCall_00dba8d0(iterator))
+        ScanMask mask(type.GetNumMembers());
+        for (int iterator = object.GetMemberIterator(); object.IsValidIterator(iterator);
+             iterator = object.GetNextIterator(iterator))
         {
-            ScanValue value = object.EvaluateValue_00dba8f0(iterator);
+            ScanValue value = object.GetIteratorValue(iterator);
             if (EvaluateNode(value))
             {
-                mask.memberInteresting(type.InvokeVirtualMethod_00dba740(object.InvokeVirtualMethod_00dba8e0(iterator))) = 1;
+                mask.memberInteresting(type.GetMemberIndexByName(object.GetIteratorMemberName(iterator))) = 1;
                 int kind = value.QueryAndWriteResult() & 15;
                 if (kind == 8 || kind == 9)
                 {
@@ -2111,19 +2117,19 @@ void ScanWriter::WriteReferencedObjectRecursively(const ScanObject& source, int 
                         break;
                     case 25:
                     case 41: {
-                        ScanClass elementType = value.GetResult().ProcessAndReturnValue_00dbac20();
+                        ScanClass elementType = value.GetResult().GetElementClass();
                         WriteHandle(elementType);
-                        for (int member = 0; member < elementType.ForwardCall_00dba730(); ++member)
+                        for (int member = 0; member < elementType.GetNumMembers(); ++member)
                         {
                             ScanMember description;
-                            elementType.InvokeVirtualMethod_00dba720(member, description);
+                            elementType.GetMemberInfo(member, description);
                             if (description.type == 8)
                             {
                                 ScanArray elements = value.GetResult().InvokeCallbackInto(description.name);
-                                int count = elements.InvokeVirtualMethod_00dbac00();
+                                int count = elements.GetArraySize();
                                 for (int i = 0; i < count; ++i)
                                 {
-                                    WriteReferencedObjectRecursively(elements.UpdateState_00dbab90(i).CreateValueInto(), 0);
+                                    WriteReferencedObjectRecursively(elements.GetElementValueAt(i).CreateValueInto(), 0);
                                 }
                             }
                         }
@@ -2131,10 +2137,10 @@ void ScanWriter::WriteReferencedObjectRecursively(const ScanObject& source, int 
                     }
                     case 24:
                     case 40: {
-                        int count = value.GetResult().InvokeVirtualMethod_00dbac00();
+                        int count = value.GetResult().GetArraySize();
                         for (int i = 0; i < count; ++i)
                         {
-                            WriteReferencedObjectRecursively(value.GetResult().UpdateState_00dbab90(i).CreateValueInto(), 0);
+                            WriteReferencedObjectRecursively(value.GetResult().GetElementValueAt(i).CreateValueInto(), 0);
                         }
                         break;
                     }
@@ -2162,17 +2168,17 @@ void ScanWriter::WriteReferencedObjectRecursively(const ScanObject& source, int 
     }
 }
 
-struct S00dbedb0_Callee : UnkHolder
+struct S_Callee_Callee : UnkHolder
 {
     void __thiscall hkMapBase_struct_hkCppTypeInfoHash_struct_hkRttiParser_Node_const_struct_hkCppTypeInfoHash_resizeTable(UnkRet*, int);
 };
 // @fnv 0x00dbedb0
 // src: GUESS 0x00dbedb0 (confidence: low)
-__declspec(noinline) void __thiscall UnkHolder::ProcessEntries_00dbedb0(UnkRet* value, int count)
+__declspec(noinline) void __thiscall UnkHolder::S_Callee(UnkRet* value, int count)
 {
     int needed = count + count;
     int capacity = 8;
     while (capacity < needed)
         capacity += capacity;
-    ((S00dbedb0_Callee*)this)->hkMapBase_struct_hkCppTypeInfoHash_struct_hkRttiParser_Node_const_struct_hkCppTypeInfoHash_resizeTable(value, capacity);
+    ((S_Callee_Callee*)this)->hkMapBase_struct_hkCppTypeInfoHash_struct_hkRttiParser_Node_const_struct_hkCppTypeInfoHash_resizeTable(value, capacity);
 }

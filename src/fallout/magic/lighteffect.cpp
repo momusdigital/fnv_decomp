@@ -15,17 +15,17 @@
 // src/fallout/magic/lighteffect.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/magic/lighteffect.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_0080ed20_shell
+struct DivideByScalar_Class
 {
     float f0;
     float f1;
     float f2;
-    FUN_0080ed20_shell* DivideByScalar(float divisor);
+    DivideByScalar_Class* DivideByScalar(float divisor);
 };
 
 // Divides the three float components f0, f1 and f2 by divisor in place and returns this.
 // @fnv 0x0080ed20
-FUN_0080ed20_shell* FUN_0080ed20_shell::DivideByScalar(float divisor)
+DivideByScalar_Class* DivideByScalar_Class::DivideByScalar(float divisor)
 {
     f0 /= divisor;
     f1 /= divisor;
@@ -34,6 +34,7 @@ FUN_0080ed20_shell* FUN_0080ed20_shell::DivideByScalar(float divisor)
 }
 
 // @fnv 0x0080f030
+// src: XBOX_RETAIL_PDB 0x0080f030
 // pdb: LightEffect::Revert | LightEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 void LightEffect::Revert(Actor* apActor)
@@ -44,6 +45,7 @@ void LightEffect::Revert(Actor* apActor)
 
 // Constructs a light effect with no attached light.
 // @fnv 0x0080e610
+// src: XBOX_RETAIL_PDB 0x0080e610
 // pdb: LightEffect::LightEffect | LightEffect.obj | retail, upstream name already matches, high
 // pdb params: apCaster, apSpell, apEffect
 LightEffect::LightEffect(void* apCaster, void* apSpell, void* apEffect)
@@ -57,6 +59,7 @@ LightEffect::LightEffect(void* apCaster, void* apSpell, void* apEffect)
 class __declspec(novtable) LightEffect;
 
 // @fnv 0x0080e6d0
+// src: XBOX_RETAIL_PDB 0x0080e6d0
 // pdb: LightEffect::~LightEffect | LightEffect.obj | retail, upstream name already matches, high
 LightEffect::~LightEffect()
 {}
@@ -64,6 +67,7 @@ LightEffect::~LightEffect()
 // The shared ShadowSceneNode declaration does not expose this lookup.
 extern "C" void FindExistingShadowSceneLight();
 // @fnv 0x0080e8a0
+// src: XBOX_RETAIL_PDB 0x0080e8a0
 // pdb: LightEffect::Update | LightEffect.obj | retail, upstream name already matches, high
 // pdb params: afSecondsElapsed
 // pdb locals: pnode
@@ -84,6 +88,7 @@ void LightEffect::Update(float afSecondsElapsed)
 }
 
 // @fnv 0x0080efd0
+// src: XBOX_RETAIL_PDB 0x0080efd0
 // pdb: LightEffect::FinishInitLoadGame | LightEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 void LightEffect::FinishLoadGameTES(Actor* apActor)
@@ -93,6 +98,7 @@ void LightEffect::FinishLoadGameTES(Actor* apActor)
 }
 
 // @fnv 0x0080f000
+// src: XBOX_RETAIL_PDB 0x0080f000
 // pdb: LightEffect::FinishLoadGame | LightEffect.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
 void LightEffect::ApplyLoadBuffer(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -102,6 +108,7 @@ void LightEffect::ApplyLoadBuffer(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x0080e730
+// src: XBOX_RETAIL_PDB 0x0080e730
 // pdb: LightEffect::Copy | LightEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
 ActiveEffect* LightEffect::Copy()
@@ -120,6 +127,7 @@ LightEffect* CreateLightEffect(void* caster, void* item, void* effect)
 }
 
 // @fnv 0x0080e7e0
+// src: XBOX_RETAIL_PDB 0x0080e7e0
 // pdb: LightEffect::CopyData | LightEffect.obj | retail, upstream name already matches, high
 // pdb params: apDestination
 // pdb locals: pdestination
@@ -175,13 +183,14 @@ struct Effect
     int field94;
 };
 void __cdecl LightEffect_AttachBestLightEffect(int* apTarget);
-// Gets an Effect via FUN_0059bb30()->FUN_00822b40() and, if non-null, passes its field94 to FUN_0080ee50.
+// Gets an Effect via GetThreadID_0059bb30()->GetOwnerActor_00822b40() and, if non-null, passes its field94 to AttachBestLightEffect.
 // @fnv 0x0080e830
+// src: XBOX_RETAIL_PDB 0x0080e830
 // pdb: LightEffect::Start | LightEffect.obj | retail, upstream name already matches, high
 // pdb locals: ptargetActor
 void LightEffect::Start()
 {
-    Effect* effect = FUN_0059bb30() ? (Effect*)FUN_0059bb30()->FUN_00822b40() : 0;
+    Effect* effect = GetThreadID_0059bb30() ? (Effect*)GetThreadID_0059bb30()->GetOwnerActor_00822b40() : 0;
     if (effect)
         LightEffect_AttachBestLightEffect(effect ? &effect->field94 : 0);
 }
@@ -189,19 +198,20 @@ void LightEffect::Start()
 void __cdecl LightEffect_AttachBestLightEffect(char* apTarget);
 
 // @fnv 0x0080e900
+// src: XBOX_RETAIL_PDB 0x0080e900
 // pdb: LightEffect::Finish | LightEffect.obj | retail, upstream name already matches, high
 // pdb locals: ptargetActor
 void LightEffect::Finish()
 {
     DetachLight();
-    char* a = FUN_0059bb30() != 0 ? (char*)FUN_0059bb30()->FUN_00822b40() : 0;
+    char* a = GetThreadID_0059bb30() != 0 ? (char*)GetThreadID_0059bb30()->GetOwnerActor_00822b40() : 0;
     if (a != 0)
     {
         LightEffect_AttachBestLightEffect(a != 0 ? a + 0x94 : 0);
     }
 }
 
-extern int DAT_011dc304;
+extern int g_iActiveMagicLightCount;
 
 struct EdCallee
 {
@@ -210,12 +220,12 @@ struct EdCallee
     void TESObjectREFR_KillLight(int aiArg);
 };
 
-void* __cdecl FUN_00450b80(int aiArg);
+void* __cdecl GetShadowSceneNodeForIndex_00450b80(int aiArg);
 
 typedef void(__thiscall* EdVirtual)(void* self, void* apArg);
 
 // @fnv 0x0080ed60
-// src: XBOX_PDB 0x0080ed60
+// src: XBOX_RETAIL_PDB 0x0080ed60
 // pdb: LightEffect::DetachLight | LightEffect.obj | retail, upstream name already matches, high
 // pdb locals: ptargetActor, pparent, pnode
 void LightEffect::DetachLight()
@@ -223,11 +233,11 @@ void LightEffect::DetachLight()
     void* pActor2;
     void* pTmp;
     void* pObj;
-    pActor2 = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
+    pActor2 = GetThreadID_0059bb30() ? GetThreadID_0059bb30()->GetOwnerActor_00822b40() : 0;
 
     if ((NiPointLight*)spPointLight != 0)
     {
-        pTmp = FUN_00450b80(0);
+        pTmp = GetShadowSceneNodeForIndex_00450b80(0);
         if (pTmp != 0)
         {
             ((EdCallee*)pTmp)->ShadowSceneNode_RemoveLight((NiPointLight*)spPointLight);
@@ -242,10 +252,10 @@ void LightEffect::DetachLight()
             ((EdCallee*)pActor2)->TESObjectREFR_KillLight(1);
         }
         spPointLight = 0;
-        DAT_011dc304 = DAT_011dc304 - 1;
-        if (DAT_011dc304 < 0)
+        g_iActiveMagicLightCount = g_iActiveMagicLightCount - 1;
+        if (g_iActiveMagicLightCount < 0)
         {
-            DAT_011dc304 = 0;
+            g_iActiveMagicLightCount = 0;
         }
     }
 }
@@ -383,29 +393,29 @@ struct ActorLightPositionView
 
 extern PlayerCharacter* _g_thePlayer;
 
-class GlobalObject2_0040c150
+class SettingT_GameSettingCollection_GlobalObject2
 {
   public:
     int* Int();
 };
-extern GlobalObject2_0040c150 g_011d1d18;
+extern SettingT_GameSettingCollection_GlobalObject2 iMagicLightMaxCount;
 
-class GlobalObject_0040e0b0
+class ConstructGameFloatSetting_GlobalObject
 {
   public:
     float* Float();
 };
-extern GlobalObject_0040e0b0 g_011d1980;
-extern GlobalObject_0040e0b0 g_011d1a30;
+extern ConstructGameFloatSetting_GlobalObject fMagicLightRadiusBase;
+extern ConstructGameFloatSetting_GlobalObject fMagicLightSideOffset;
 
 using ::SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1112;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1166;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1167;
+extern SettingT<GameSettingCollection> fMagicUnitsPerFoot;
+extern SettingT<GameSettingCollection> fMagicLightForwardOffset;
+extern SettingT<GameSettingCollection> fMagicLightHeightOffset;
 
 void FNV_Warning(const char* fmt, ...);
 
-struct FUN_005e3fc0_shell
+struct GetInterfaceAuxiliaryNode_Class
 {
     unsigned int Get();
 };
@@ -416,8 +426,8 @@ struct FUN_005e3fc0_shell
 // pdb locals: ptargetActor, pparent, fZ, fY, fX, fradius, plight, pnode, ucolor, fakeSpecular, color
 void LightEffect::AttachLight()
 {
-    Actor* pTarget3 = this->FUN_0059bb30() ? this->FUN_0059bb30()->FUN_00822b40() : 0;
-    if (!this->spPointLight && pTarget3 && !((int (__thiscall*)(Actor*))GetActorEffectLight)(pTarget3) && DAT_011dc304 <= *g_011d1d18.Int())
+    Actor* pTarget3 = this->GetThreadID_0059bb30() ? this->GetThreadID_0059bb30()->GetOwnerActor_00822b40() : 0;
+    if (!this->spPointLight && pTarget3 && !((int (__thiscall*)(Actor*))GetActorEffectLight)(pTarget3) && g_iActiveMagicLightCount <= *iMagicLightMaxCount.Int())
     {
         TESObjectLIGH* pLightTmp = GetEffectSetting()->GetLight();
         if (!pLightTmp)
@@ -429,39 +439,39 @@ void LightEffect::AttachLight()
 
         this->spPointLight = new NiPointLight();
 
-        unsigned int color4 = ((FUN_005e3fc0_shell*)pLightTmp)->Get();
+        unsigned int color4 = ((GetInterfaceAuxiliaryNode_Class*)pLightTmp)->Get();
         NiPoint3 colorPoint4((float)(unsigned char)(color4 & 0xff),
                              (float)(unsigned char)(((unsigned short)color4 >> 8) & 0xff),
                              (float)(unsigned char)((color4 >> 16) & 0xff));
-        ((FUN_0080ed20_shell*)&colorPoint4)->DivideByScalar(255.0f);
+        ((DivideByScalar_Class*)&colorPoint4)->DivideByScalar(255.0f);
         this->spPointLight->SetEffectColor(colorPoint4);
 
-        float fValX = (*g_011d1980.Float() + this->GetFloatAtOffset1C()) * *originalRuntimeFloatSetting1112.Float();
+        float fValX = (*fMagicLightRadiusBase.Float() + this->GetFloatAtOffset1C()) * *fMagicUnitsPerFoot.Float();
         NiPoint3 offsetPoint5(fValX, 0.0f, 0.0f);
-        this->spPointLight->FUN_0050dd50(offsetPoint5);
+        this->spPointLight->NiLight_SetSpecularColor(offsetPoint5);
 
         this->spPointLight->NiLight_SetDimmer(((PathingRequest*)pLightTmp)->GetFieldB4Float());
 
-        ShadowSceneNode* aPScene = (ShadowSceneNode*)FUN_00450b80(0);
+        ShadowSceneNode* aPScene = (ShadowSceneNode*)GetShadowSceneNodeForIndex_00450b80(0);
         if (aPScene)
         {
             aPScene->GetShadowSceneLight((NiLight*)(NiPointLight*)this->spPointLight, true);
         }
 
-        float fX = *g_011d1a30.Float() * pTarget3->TESObjectREFR_GetScale_00567400();
+        float fX = *fMagicLightSideOffset.Float() * pTarget3->GetScale_00567400();
 
-        float fY = (((ActorLightPositionView*)pTarget3)->GetLightPosition().y + *originalRuntimeFloatSetting1166.Float()) *
-                   pTarget3->TESObjectREFR_GetScale_00567400();
+        float fY = (((ActorLightPositionView*)pTarget3)->GetLightPosition().y + *fMagicLightForwardOffset.Float()) *
+                   pTarget3->GetScale_00567400();
         float fZ = pTarget3->GetActorHeight() +
-                   *originalRuntimeFloatSetting1167.Float() * pTarget3->TESObjectREFR_GetScale_00567400();
+                   *fMagicLightHeightOffset.Float() * pTarget3->GetScale_00567400();
 
-        this->spPointLight->NiAVObject_SetTranslate_004bc1f0(fX, fY, fZ);
+        this->spPointLight->SetTranslate_004bc1f0(fX, fY, fZ);
 
         NiPointer<NiNode> spNode3((pTarget3 == (Actor*)_g_thePlayer) ? _g_thePlayer->GetNode(false)
                                                                      : pTarget3->GetNiNode());
         spNode3->AttachChildInAvailableSlot((NiAVObject*)(NiPointLight*)this->spPointLight, true);
         ((void (__thiscall*)(Actor*, NiPointLight*))SetActorEffectLight)(pTarget3, this->spPointLight);
-        ++DAT_011dc304;
+        ++g_iActiveMagicLightCount;
     }
 }
 

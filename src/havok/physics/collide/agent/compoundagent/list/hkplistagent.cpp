@@ -3,7 +3,7 @@
 
 #include "../../../../../../../include/hkpListAgent.h"
 
-extern "C" void __cdecl hkpAgent1nSector_ProcessEntries_00da3510(void*, void*);
+extern "C" void __cdecl InvalidateAgentSeparationCaches(void*, void*);
 
 struct hkAgent1nMachine
 {
@@ -13,24 +13,24 @@ struct hkAgent1nMachine
 // @fnv 0x00d36850
 void __thiscall hkpListAgent::vf09(void* arg)
 {
-    hkpAgent1nSector_ProcessEntries_00da3510(&m_dispatcher[4], arg);
+    InvalidateAgentSeparationCaches(&m_dispatcher[4], arg);
 }
 
-extern "C" void __cdecl Hkpshapecollectionagent_ForwardCall_00d36990(int, int, int, int);
+extern "C" void __cdecl ForwardToFlippedPenetrations(int, int, int, int);
 
 // @fnv 0x00d36b00
-// src: HAVOK_SRC 0x00d36b00
+// src: XBOX_RETAIL_PDB 0x00d36b00
 // pdb: hkpListAgent::getPenetrations | hkpListAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 void __stdcall hkpListAgent_getPenetrations(int bodyA, int bodyB, int input, int collector)
 {
-    Hkpshapecollectionagent_ForwardCall_00d36990(bodyA, bodyB, input, collector);
+    ForwardToFlippedPenetrations(bodyA, bodyB, input, collector);
 }
 
 extern "C" void __cdecl _hkAgent1nMachine_WarpTime(void*, float, float, int);
 // The shared class does not yet declare these method signatures. The unused
 // EDX parameter preserves their original ECX receiver and stack arguments.
-// Forwards the three arguments to FUN_00da35f0 with the object's field at offset 0x10 as its first argument.
+// Forwards the three arguments to _hkAgent1nMachine_WarpTime with the object's field at offset 0x10 as its first argument.
 // @fnv 0x00d36870
 void __fastcall hkpListAgent_warpTime(hkpListAgent* agent, void*, float afValue1, float afValue2, int aiValue)
 {
@@ -40,7 +40,7 @@ void __fastcall hkpListAgent_warpTime(hkpListAgent* agent, void*, float afValue1
 void __cdecl Object_QueryClosestPoints_Thunk(void* a, void* b, void* c, void* d);
 
 // @fnv 0x00d36940
-// src: HAVOK_SRC 0x00d36940
+// src: XBOX_RETAIL_PDB 0x00d36940
 // pdb: hkpListAgent::getClosestPoints | hkpListAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 void __stdcall hkpListAgent_getClosestPoints(void* bodyA, void* bodyB, void* input, void* collector)
@@ -48,22 +48,23 @@ void __stdcall hkpListAgent_getClosestPoints(void* bodyA, void* bodyB, void* inp
     Object_QueryClosestPoints_Thunk(bodyA, bodyB, input, collector);
 }
 
-void __cdecl hkpConvexListAgent_ForwardCall_00d36930(int a1, int a2, int a3, int a4, int a5);
+void __cdecl ForwardToFlippedLinearCast(int a1, int a2, int a3, int a4, int a5);
 
-// Forwards all five arguments to FUN_00d36930.
+// Forwards all five arguments to ForwardToFlippedLinearCast.
 // @fnv 0x00d36960
 // src: HAVOK_SRC 0x00d36960
 // pdb: hkpListAgent::staticGetPenetrations | hkpListAgent.obj | retail, object-file run extension, low
 // pdb params: bodyA, bodyB, input, collector
 void __stdcall hkpListAgent_linearCast(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
 {
-    hkpConvexListAgent_ForwardCall_00d36930(aiArg1, aiArg2, aiArg3, aiArg4, aiArg5);
+    ForwardToFlippedLinearCast(aiArg1, aiArg2, aiArg3, aiArg4, aiArg5);
 }
 
 extern "C" void __cdecl hkAgent1nMachine_Destroy(void* agentTrack, int b, int c, int constraintOwner);
 
 // Releases the agent track, then invokes the deleting destructor.
 // @fnv 0x00d36820
+// src: XBOX_RETAIL_PDB 0x00d36820
 // pdb: hkpListAgent::cleanup | hkpListAgent.obj | retail, upstream name already matches, high
 // pdb params: constraintOwner
 void __fastcall hkpListAgent_cleanup(hkpListAgent* agent, void*, int aiValue)
@@ -73,20 +74,21 @@ void __fastcall hkpListAgent_cleanup(hkpListAgent* agent, void*, int aiValue)
     (*(DeletingDestructor**)agent)[0](agent, 1);
 }
 
-struct S_00d368a0_Arg
+struct hkpListAgent_Arg
 {
     int unk00;
     int unk04;
     int m_field08;
 };
 
-void __cdecl hkpAgentMachineUtil_calc1nStatistics(void* agentTrack, int input, S_00d368a0_Arg* collector);
+void __cdecl hkpAgentMachineUtil_calc1nStatistics(void* agentTrack, int input, hkpListAgent_Arg* collector);
 
 // @fnv 0x00d368a0
+// src: XBOX_RETAIL_PDB 0x00d368a0
 // pdb: hkpListAgent::updateShapeCollectionFilter | hkpListAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, listShapeBodyB, input, constraintOwner
 // pdb locals: vin
-void __fastcall hkpListAgent_updateShapeCollectionFilter(hkpListAgent* agent, void*, S_00d368a0_Arg* a, int unused)
+void __fastcall hkpListAgent_updateShapeCollectionFilter(hkpListAgent* agent, void*, hkpListAgent_Arg* a, int unused)
 {
     hkpAgentMachineUtil_calc1nStatistics(&agent->m_dispatcher[4], a->m_field08, a);
 }
@@ -116,6 +118,7 @@ struct CallArgs
 
 // Builds the collision arguments and processes the agent track.
 // @fnv 0x00d368c0
+// src: XBOX_RETAIL_PDB 0x00d368c0
 // pdb: hkpListAgent::processCollision | hkpListAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, output
 // pdb locals: in3, assertBuf, ostr

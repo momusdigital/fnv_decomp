@@ -48,6 +48,6 @@ extern PlayerCharacter* g_thePlayer;
 #include "../../include/DEFAULT_OBJECT.h"
 #include "../../include/BGSDefaultObjectManager.h"
 #include "../../include/BSAudio.h"
-extern MediaLocationController* DAT_011dd374;
-extern MediaLocationController* DAT_011dd378;
+extern MediaLocationController* g_pActiveMediaLocationController;
+extern MediaLocationController* g_pActiveMediaSet;
 #endif

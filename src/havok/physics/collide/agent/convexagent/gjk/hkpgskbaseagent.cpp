@@ -51,17 +51,18 @@ void __fastcall hkpGskBaseAgent_cleanup(hkpGskBaseAgent* agent, void*, bool)
 extern "C" LocalM128 _mm_setzero_ps(void);
 extern "C" LocalM128 _mm_xor_ps(LocalM128, LocalM128);
 
-extern float DAT_01012054;
+extern float kFloat_m1_01012054;
 
 // @fnv 0x00dabeb0
 void hkpGskBaseAgent::RemovePoint(const CollisionAgentContext&)
 {
-    m_timeOfSeparatingNormal = DAT_01012054;
+    m_timeOfSeparatingNormal = kFloat_m1_01012054;
     m_separatingNormal.m_vComponents = _mm_setzero_ps();
 }
 
 // Updates the cached time when it matches expected; otherwise invalidates it and clears the separating normal.
 // @fnv 0x00dabed0
+// src: XBOX_RETAIL_PDB 0x00dabed0
 void hkpGskBaseAgent::WarpTime(hkTime expected, hkTime value, const CollisionAgentContext&)
 {
     if (m_timeOfSeparatingNormal == expected)
@@ -70,12 +71,12 @@ void hkpGskBaseAgent::WarpTime(hkTime expected, hkTime value, const CollisionAge
     }
     else
     {
-        m_timeOfSeparatingNormal = DAT_01012054;
+        m_timeOfSeparatingNormal = kFloat_m1_01012054;
         m_separatingNormal.m_vComponents = _mm_setzero_ps();
     }
 }
 
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
@@ -112,13 +113,14 @@ struct ContactPointPair
 int hkpGsk_getClosestPoint(const GskInput* input, void* gskCache, LocalM128* separatingNormalOut, LocalM128* pointOnBOut);
 
 // @fnv 0x00dac9e0
+// src: XBOX_RETAIL_PDB 0x00dac9e0
 // pdb: hkpGskBaseAgent::getClosestPoints | hkpGskBaseAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: separatingNormal, gskInput, aTb, pointOnB, event
 void hkpGskBaseAgent::getClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
                                       hkpCdPointCollector& collector)
 {
-    hkMonitorStream* pProfilerBuffer = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pProfilerBuffer = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* pWriteCursor = pProfilerBuffer->m_end.m_storage;
     if (pWriteCursor < pProfilerBuffer->m_capacityMinus16.val())
     {
@@ -154,7 +156,7 @@ void hkpGskBaseAgent::getClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& 
         collector.AddCdPoint(point);
     }
 
-    pProfilerBuffer = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    pProfilerBuffer = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     pWriteCursor = pProfilerBuffer->m_end.m_storage;
     if (pWriteCursor < pProfilerBuffer->m_capacityMinus16.val())
     {
@@ -168,6 +170,7 @@ void hkpGskBaseAgent::getClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& 
 }
 
 // @fnv 0x00dabe80
+// src: XBOX_DEBUG_PDB 0x00dabe80
 // pdb: hkpGskBaseAgent::processCollision | hkpGskBaseAgent.obj | debug, vtable slot, medium
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: assertBuf, ostr
@@ -189,7 +192,7 @@ __forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& b)
     m_vComponents = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-struct FUN_00daad40_solver
+struct hkpGsk_solver
 {
     void hkpGsk_getClosestFeature(const hkpConvexShape* pkShapeA, const hkpConvexShape* pkShapeB,
                       const hkTransform& kAtB, hkVector4& kPointOut);
@@ -210,7 +213,7 @@ void __cdecl hkpGskBaseAgent::ComputeClosestPoint(const hkpCdBody& kBodyA, const
     kAtB.hkTransform_setMulInverseMul(*(const hkTransform*)kBodyA.m_motion, *(const hkTransform*)kBodyB.m_motion);
 
     hkVector4 kNormal;
-    ((FUN_00daad40_solver*)&gsk)->hkpGsk_getClosestFeature(pkShapeA, pkShapeB, kAtB, kNormal);
+    ((hkpGsk_solver*)&gsk)->hkpGsk_getClosestFeature(pkShapeA, pkShapeB, kAtB, kNormal);
 
     separatingNormalOut._setMul3(*(const hkMatrix3*)kBodyA.m_motion, kNormal);
     separatingNormalOut.w = kNormal.w - pkShapeA->m_radius - pkShapeB->m_radius;
@@ -476,7 +479,7 @@ hkBool hkpGskBaseAgent::getClosestPoint(const hkpCdBody& bodyA, const hkpCdBody&
 
 #include <windows.h>
 
-struct S_00dac2b0_TimerCommand
+struct staticGetPenetrations_TimerCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
@@ -490,10 +493,10 @@ struct S_00dac2b0_TimerCommand
 
 static inline void GskTimer(const char* name)
 {
-    hkMonitorStream& stream = *(hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream& stream = *(hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (stream.m_end.val() < stream.m_capacityMinus16.val())
     {
-        S_00dac2b0_TimerCommand* h = (S_00dac2b0_TimerCommand*)stream.m_end.val();
+        staticGetPenetrations_TimerCommand* h = (staticGetPenetrations_TimerCommand*)stream.m_end.val();
         h->m_pCommandName = name;
         _ReadWriteBarrier();
         h->setTime();
@@ -501,7 +504,7 @@ static inline void GskTimer(const char* name)
     }
 }
 
-struct S_00dac2b0_Cache
+struct hkpGskCache_Cache
 {
     unsigned short id0, id1, id2, id3;
     unsigned char dimA, dimB, dims;
@@ -509,7 +512,7 @@ struct S_00dac2b0_Cache
     void hkpGskCache_init(const hkpConvexShape* shapeA, const hkpConvexShape* shapeB, const hkTransform* aTb);
 };
 
-struct __declspec(align(16)) S_00dac2b0_Gsk
+struct __declspec(align(16)) staticGetPenetrations_Gsk
 {
     int m_ucDimensionA;
     int m_ucDimensionB;
@@ -527,6 +530,7 @@ struct __declspec(align(16)) S_00dac2b0_Gsk
 
 // Runs the GSK step (timed as TtGsk) on the two bodies' shapes and adds the pair to the collector if the result is nonzero or the distance is below the radii.
 // @fnv 0x00dac2b0
+// src: XBOX_RETAIL_PDB 0x00dac2b0
 // pdb: hkpGskBaseAgent::staticGetPenetrations | hkpGskBaseAgent.obj | retail, object-file gap fill, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: separatingNormal, gsk, cache, aTb
@@ -541,7 +545,7 @@ void __cdecl hkpGskBaseAgent::m_pVirtualFunction1(const hkpCdBody& bodyA, const 
     hkTransform aTb;
     aTb.hkTransform_setMulInverseMul(bodyA.m_motion, bodyB.m_motion);
 
-    S_00dac2b0_Cache cache;
+    hkpGskCache_Cache cache;
     if (shapeB->getType() == HK_SHAPE_TRIANGLE)
     {
         cache.hkpGskCache_initTriangle(shapeA, shapeB, &aTb);
@@ -551,7 +555,7 @@ void __cdecl hkpGskBaseAgent::m_pVirtualFunction1(const hkpCdBody& bodyA, const 
         cache.hkpGskCache_init(shapeA, shapeB, &aTb);
     }
 
-    S_00dac2b0_Gsk gsk;
+    staticGetPenetrations_Gsk gsk;
     gsk.m_ucDimensionA = cache.dimA;
     gsk.m_ucDimensionB = cache.dimB;
     gsk.m_maxA = cache.dims & 0xf;
@@ -592,14 +596,14 @@ extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 extern unsigned long hkMonitorStreamTls;
 
-struct S_00dac0b0_TimerCommand
+struct hkpGskBaseAgent_TimerCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
     unsigned int m_uiEndTicks;
 };
 
-struct S_00dac0b0_TimerBeginListCommand
+struct hkpGskBaseAgent_TimerBeginListCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
@@ -607,12 +611,12 @@ struct S_00dac0b0_TimerBeginListCommand
     const char* m_pFirst;
 };
 
-static inline void S_00dac0b0_TimerBeginList(const char* name, const char* firstSplit, EarlyScratch& scratch)
+static inline void getPenetrations_TimerBeginList(const char* name, const char* firstSplit, EarlyScratch& scratch)
 {
     hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(hkMonitorStreamTls);
     if (s->m_end.val() < s->m_capacityMinus16.val())
     {
-        S_00dac0b0_TimerBeginListCommand* h = (S_00dac0b0_TimerBeginListCommand*)s->m_end.val();
+        hkpGskBaseAgent_TimerBeginListCommand* h = (hkpGskBaseAgent_TimerBeginListCommand*)s->m_end.val();
         h->m_pCommandName = name;
         h->m_pFirst = firstSplit;
         _ReadWriteBarrier();
@@ -622,12 +626,12 @@ static inline void S_00dac0b0_TimerBeginList(const char* name, const char* first
     }
 }
 
-static inline void S_00dac0b0_Timer(const char* name, EarlyScratch& scratch)
+static inline void getPenetrations_Timer(const char* name, EarlyScratch& scratch)
 {
     hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(hkMonitorStreamTls);
     if (s->m_end.val() < s->m_capacityMinus16.val())
     {
-        S_00dac0b0_TimerCommand* h = (S_00dac0b0_TimerCommand*)s->m_end.val();
+        hkpGskBaseAgent_TimerCommand* h = (hkpGskBaseAgent_TimerCommand*)s->m_end.val();
         h->m_pCommandName = name;
         _ReadWriteBarrier();
         scratch.ticks = (unsigned int)__rdtsc();
@@ -636,13 +640,13 @@ static inline void S_00dac0b0_Timer(const char* name, EarlyScratch& scratch)
     }
 }
 
-static inline void S_00dac0b0_TimerEnd()
+static inline void getPenetrations_TimerEnd()
 {
     {
         hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(hkMonitorStreamTls);
         if (s->m_end.val() < s->m_capacityMinus16.val())
         {
-            S_00dac0b0_TimerCommand* h = (S_00dac0b0_TimerCommand*)s->m_end.val();
+            hkpGskBaseAgent_TimerCommand* h = (hkpGskBaseAgent_TimerCommand*)s->m_end.val();
             h->m_pCommandName = "lt";
             _ReadWriteBarrier();
             struct Tk
@@ -657,7 +661,7 @@ static inline void S_00dac0b0_TimerEnd()
     }
 }
 
-struct S_00dac0b0_PackedCache
+struct hkpGskBaseAgent_PackedCache
 {
     unsigned short id0, id1, id2, id3;
     unsigned char m_ucDimensionA;
@@ -665,7 +669,7 @@ struct S_00dac0b0_PackedCache
     unsigned char m_flags;
 };
 
-struct S_00dac0b0_Gsk
+struct hkpGsk_Gsk
 {
     int m_ucDimensionA;
     int m_ucDimensionB;
@@ -699,10 +703,11 @@ struct S_00dac0b0_Gsk
     hkVector4 b09;
     hkTransform aTb;
     int hkpGsk_getClosestFeature(const hkpConvexShape* a, const hkpConvexShape* b, const hkTransform& aTb, hkVector4* out);
-    void hkpGsk_exitAndExportCacheImpl(S_00dac0b0_PackedCache* dst);
+    void hkpGsk_exitAndExportCacheImpl(hkpGskBaseAgent_PackedCache* dst);
 };
 
 // @fnv 0x00dac0b0
+// src: XBOX_RETAIL_PDB 0x00dac0b0
 // pdb: hkpGskBaseAgent::getPenetrations | hkpGskBaseAgent.obj | retail, string-set bridge, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: gsk, separatingNormalInA, aTb
@@ -710,15 +715,15 @@ void hkpGskBaseAgent::getPenetrations(const hkpCdBody& bodyA, const hkpCdBody& b
                                      const CollisionAgentContext& input, hkpCdBodyPairCollector& collector)
 {
     EarlyScratch scratch;
-    S_00dac0b0_TimerBeginList("LtGsk", "Sttim", scratch);
-    S_00dac0b0_Timer("StSepNormal", scratch);
+    getPenetrations_TimerBeginList("LtGsk", "Sttim", scratch);
+    getPenetrations_Timer("StSepNormal", scratch);
 
     const hkpConvexShape* shapeA = (const hkpConvexShape*)bodyA.m_shape;
     const hkpConvexShape* shapeB = (const hkpConvexShape*)bodyB.m_shape;
-    S_00dac0b0_Gsk gsk;
+    hkpGsk_Gsk gsk;
     gsk.aTb.hkTransform_setMulInverseMul(bodyA.m_motion, bodyB.m_motion);
 
-    S_00dac0b0_PackedCache* c = (S_00dac0b0_PackedCache*)m_cache;
+    hkpGskBaseAgent_PackedCache* c = (hkpGskBaseAgent_PackedCache*)m_cache;
     gsk.m_ucDimensionA = c->m_ucDimensionA;
     gsk.m_ucDimensionB = c->m_ucDimensionB;
     gsk.m_ucLowNibble = c->m_flags & 0xf;
@@ -751,5 +756,5 @@ void hkpGskBaseAgent::getPenetrations(const hkpCdBody& bodyA, const hkpCdBody& b
         *(LocalM128*)&m_separatingNormal = _mm_setzero_ps();
         collector.AddCdBodyPair(bodyA, bodyB);
     }
-    S_00dac0b0_TimerEnd();
+    getPenetrations_TimerEnd();
 }

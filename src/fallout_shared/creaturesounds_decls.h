@@ -27,6 +27,6 @@ class SoundListView
 
 TESForm* __cdecl GetFormByID(unsigned int formID);
 int __cdecl Warning(const char* format, ...);
-extern const char DAT_010475a0[];
+extern const char str_AUDIOUnableToFindCreatureSoundIDFor[];
 
 #endif

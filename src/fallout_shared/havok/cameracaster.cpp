@@ -6,17 +6,17 @@
 #include "../../../include/bhkCharacterListener.h"
 #include "../../../include/hkpAllCdPointCollector.h"
 
-extern int DAT_0104da3c;
+extern int hkpCdPointCollector_vtable;
 
-struct FUN_00621100_shell
+struct SetVtable_Class
 {
     void SetVtable();
 };
 
 // @fnv 0x00621100
-void __thiscall FUN_00621100_shell::SetVtable()
+void __thiscall SetVtable_Class::SetVtable()
 {
-    *(int*)this = (int)&DAT_0104da3c;
+    *(int*)this = (int)&hkpCdPointCollector_vtable;
 }
 
 // @fnv 0x00621270
@@ -25,38 +25,39 @@ unsigned int bhkCharacterListener::GetFlags(unsigned int aiFlags)
     return *(unsigned int*)iFlags & aiFlags;
 }
 
-extern float DAT_0104da4c;
+extern float LC_EPS;
 
-struct FUN_00621290_shell
+struct hkpLinearCastInput
 {
     void* InitFloats();
-    void _ref_006815c0();
+    void GetItem_ref_006815c0();
 };
 
-// Calls _ref_006815c0, then stores DAT_0104da4c into the floats at offsets 0x10 and 0x14 and returns this.
+// Calls GetItem_ref_006815c0, then stores LC_EPS into the floats at offsets 0x10 and 0x14 and returns this.
 // @fnv 0x00621290
+// src: XBOX_DEBUG_PDB 0x00621290
 // pdb: hkpLinearCastInput::hkpLinearCastInput | CameraCaster.obj | debug, call graph, medium
-void* FUN_00621290_shell::InitFloats()
+void* hkpLinearCastInput::InitFloats()
 {
-    _ref_006815c0();
-    *(float*)((char*)this + 0x10) = DAT_0104da4c;
-    *(float*)((char*)this + 0x14) = DAT_0104da4c;
+    GetItem_ref_006815c0();
+    *(float*)((char*)this + 0x10) = LC_EPS;
+    *(float*)((char*)this + 0x14) = LC_EPS;
     return this;
 }
 
-extern int DAT_0104da3c;
-struct FUN_00621060_shell
+extern int hkpCdPointCollector_vtable;
+struct hkpCdPointCollector_View
 {
     int* vtbl;
     void __thiscall SetValue();
-    FUN_00621060_shell* __thiscall hkpCdPointCollector_hkpCdPointCollector();
+    hkpCdPointCollector_View* __thiscall hkpCdPointCollector_hkpCdPointCollector();
 };
 // @fnv 0x00621060
-// src: XBOX_PDB 0x00621060
+// src: XBOX_DEBUG_PDB 0x00621060
 // pdb: hkpCdPointCollector::hkpCdPointCollector | CameraCaster.obj | debug, upstream name already matches, high
-FUN_00621060_shell* __thiscall FUN_00621060_shell::hkpCdPointCollector_hkpCdPointCollector()
+hkpCdPointCollector_View* __thiscall hkpCdPointCollector_View::hkpCdPointCollector_hkpCdPointCollector()
 {
-    vtbl = &DAT_0104da3c;
+    vtbl = &hkpCdPointCollector_vtable;
     SetValue();
     return this;
 }
@@ -70,23 +71,23 @@ struct TopicObj
     virtual void Func(void* a, int b)
     {}
 };
-BSAudio* __cdecl _FUN_00c85750();
-// If a1 is non-null, gets the object from _FUN_00c85750 and calls its Func with a1 and 8.
+BSAudio* __cdecl hkMemoryRouter_getInstance_00c85750();
+// If a1 is non-null, gets the object from hkMemoryRouter_getInstance_00c85750 and calls its Func with a1 and 8.
 // @fnv 0x006210d0
-// src: GUESS 0x006210d0 (confidence: low)
+// src: GUESS 0x006210d0 (confidence: medium)
 // pdb: hkpCdPointCollector::operator delete | CameraCaster.obj | debug, object-file run extension, low
 // pdb params: p
-void Cameracaster_UpdateState_006210d0(void* a1)
+void DeleteCdPointCollector(void* a1)
 {
     if (a1 != 0)
     {
-        TopicObj* t = (TopicObj*)_FUN_00c85750()->GetAudioBackendData();
+        TopicObj* t = (TopicObj*)hkMemoryRouter_getInstance_00c85750()->GetAudioBackendData();
         t->Func(a1, 8);
     }
 }
 
-namespace fnv_00621170 {
-BSAudio* __cdecl _FUN_00c85750();
+namespace fnv_DeleteAllCdPointCollector {
+BSAudio* __cdecl hkMemoryRouter_getInstance_00c85750();
 struct Caller
 {
     virtual void f0();
@@ -94,18 +95,18 @@ struct Caller
     virtual void Foo(void*, int);
 };
 // @fnv 0x00621170
-// src: GUESS 0x00621170 (confidence: low)
+// src: GUESS 0x00621170 (confidence: medium)
 // pdb: hkpAllCdPointCollector::operator delete | CameraCaster.obj | debug, call graph, medium
 // pdb params: p
-void Cameracaster_UpdateState_00621170(void* apArg)
+void DeleteAllCdPointCollector(void* apArg)
 {
     if (apArg != 0)
     {
-        void* b = _FUN_00c85750()->GetAudioBackendData();
+        void* b = hkMemoryRouter_getInstance_00c85750()->GetAudioBackendData();
         ((Caller*)b)->Foo(apArg, 0x3a0);
     }
 }
-}  // namespace fnv_00621170
+}  // namespace fnv_DeleteAllCdPointCollector
 
 #include "../../../include/RootContactPoint.h"
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
@@ -114,16 +115,16 @@ typedef char _sizecheck_RootContactPoint[sizeof(RootContactPoint) == 112 ? 1 : -
 #endif
 #line 112
 
-struct FUN_006281a0_shell
+struct AssignFields_Class
 {
-    void AssignFields_006281a0(void*);
+    void AssignFields(void*);
 };
 
 // @fnv 0x006212c0
-// src: GUESS 0x006212c0 (confidence: low)
-RootContactPoint* RootContactPoint::InitializeFields_006212c0(void* apSource)
+// src: GUESS 0x006212c0 (confidence: high)
+RootContactPoint* RootContactPoint::CopyRootContactPoint(void* apSource)
 {
-    ((FUN_006281a0_shell*)this)->AssignFields_006281a0(apSource);
+    ((AssignFields_Class*)this)->AssignFields(apSource);
     m_pRootCollidableA = ((RootContactPoint*)apSource)->m_pRootCollidableA;
     m_uiShapeKeyA = ((RootContactPoint*)apSource)->m_uiShapeKeyA;
     for (unsigned int uiIndex = 0; uiIndex < 8; ++uiIndex)
@@ -135,50 +136,51 @@ RootContactPoint* RootContactPoint::InitializeFields_006212c0(void* apSource)
     return this;
 }
 
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 // @fnv 0x00621080
-void __thiscall FUN_00621060_shell::SetValue()
+// src: EXE 0x00621080
+void __thiscall hkpCdPointCollector_View::SetValue()
 {
-    *(float*)((char*)this + 4) = DAT_0104da48;
+    *(float*)((char*)this + 4) = g_D2E9B0MaxDistance_0104da48;
 }
 
 void __fastcall hkArrayBase_hkpRootCdBodyPair_clear(void*);
 
-struct FUN_00621120_shell : public FUN_00621060_shell
+struct reset_Class : public hkpCdPointCollector_View
 {
     void __thiscall hkpAllCdPointCollector_reset();
 };
 
 // @fnv 0x00621120
-// src: XBOX_PDB 0x00621120
+// src: XBOX_DEBUG_PDB 0x00621120
 // pdb: hkpAllCdPointCollector::reset | CameraCaster.obj | debug, upstream name already matches, high
-void __thiscall FUN_00621120_shell::hkpAllCdPointCollector_reset()
+void __thiscall reset_Class::hkpAllCdPointCollector_reset()
 {
     hkArrayBase_hkpRootCdBodyPair_clear(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x10));
     SetValue();
 }
 
-struct Cnt621210
+struct hkpAllCdPointCollector_Cnt
 {
-    int _ref_00726070();
+    int BSstrcat_00726070_2();
 };
-struct Rcv621210
+struct hkpAllCdPointCollector_Rcv
 {
-    void UpdateState_00622570(bool);
+    void SetFlag(bool);
 };
-struct Hld621210
+struct hkpAllCdPointCollector_Hld
 {
     char _pad[16];
-    Cnt621210 _c;
-    Rcv621210* hkpAllCdPointCollector_hasHit(Rcv621210* p);
+    hkpAllCdPointCollector_Cnt _c;
+    hkpAllCdPointCollector_Rcv* hkpAllCdPointCollector_hasHit(hkpAllCdPointCollector_Rcv* p);
 };
-// Calls FUN_00622570 on p with whether _c._ref_00726070() is greater than zero, then returns p.
+// Calls SetFlag_Class on p with whether _c.BSstrcat_00726070_2() is greater than zero, then returns p.
 // @fnv 0x00621210
-// src: COMMUNITY 0x00621210
+// src: XBOX_DEBUG_PDB 0x00621210
 // pdb: hkpAllCdPointCollector::hasHit | CameraCaster.obj | debug, upstream name already matches, high
-Rcv621210* Hld621210::hkpAllCdPointCollector_hasHit(Rcv621210* apReceiver)
+hkpAllCdPointCollector_Rcv* hkpAllCdPointCollector_Hld::hkpAllCdPointCollector_hasHit(hkpAllCdPointCollector_Rcv* apReceiver)
 {
-    apReceiver->UpdateState_00622570(_c._ref_00726070() > 0);
+    apReceiver->SetFlag(_c.BSstrcat_00726070_2() > 0);
     return apReceiver;
 }
 
@@ -190,41 +192,43 @@ struct DummyFlagsShell
 };
 
 // @fnv 0x00621240
-// src: XBOX_PDB 0x00621240
+// src: XBOX_DEBUG_PDB 0x00621240
 // pdb: bhkCharacterController::QChaseBip | CameraCaster.obj | debug, upstream name already matches, high
 bool DummyFlagsShell::bhkCharacterController_QChaseBip()
 {
     return _flags.GetFlags(0x800) != 0;
 }
 
-struct FUN_006210a0_shell : FUN_00621100_shell
+struct ScalarDeletingDestructor_Class : SetVtable_Class
 {
-    void* __thiscall FUN_006210a0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x006210a0
+// src: EXE 0x006210a0
 // pdb: hkpCdPointCollector::`scalar deleting destructor' | CameraCaster.obj | debug, vtable slot, medium
-void* __thiscall FUN_006210a0_shell::FUN_006210a0(unsigned int flags)
+void* __thiscall ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
     SetVtable();
     if (flags & 1)
-        Cameracaster_UpdateState_006210d0(this);
+        DeleteCdPointCollector(this);
     return this;
 }
 
-void __cdecl Cameracaster_UpdateState_00621170(void*);
-void FUN_006211b0(void*);
+void __cdecl DeleteAllCdPointCollector(void*);
+void hkpAllCdPointCollector_Destruct(void*);
 // @fnv 0x00621140
+// src: EXE 0x00621140
 // pdb: hkpAllCdPointCollector::`scalar deleting destructor' | CameraCaster.obj | retail, vtable slot, high
-void* hkpAllCdPointCollector::FUN_00621140(unsigned int aiFlags)
+void* hkpAllCdPointCollector::ScalarDeletingDestructor(unsigned int aiFlags)
 {
-    FUN_006211b0();
+    hkpAllCdPointCollector_Destruct();
     if (aiFlags & 1)
-        Cameracaster_UpdateState_00621170(this);
+        DeleteAllCdPointCollector(this);
     return this;
 }
 
-struct Base_620ff0
+struct hkpCdPointCollector_Base
 {
     virtual void v00();
 
@@ -232,38 +236,39 @@ struct Base_620ff0
     int unk08;
     int unk0C;
 
-    Base_620ff0();
-    ~Base_620ff0();
+    hkpCdPointCollector_Base();
+    ~hkpCdPointCollector_Base();
 };
 
-struct Sub_620ff0
+struct hkpAllCdPointCollector_Sub
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
 
-    Sub_620ff0(int aValue);
-    ~Sub_620ff0();
+    hkpAllCdPointCollector_Sub(int aValue);
+    ~hkpAllCdPointCollector_Sub();
 };
 
-struct FUN_00620ff0 : Base_620ff0
+struct hkpAllCdPointCollector_View : hkpCdPointCollector_Base
 {
-    Sub_620ff0 m_10;
+    hkpAllCdPointCollector_Sub m_10;
 
-    FUN_00620ff0();
+    hkpAllCdPointCollector_View();
     virtual void v00();
     void hkpAllCdPointCollector_reset();
 };
 
 // @fnv 0x00620ff0
+// src: XBOX_DEBUG_PDB 0x00620ff0
 // pdb: hkpAllCdPointCollector::hkpAllCdPointCollector | CameraCaster.obj | debug, call graph, high
-FUN_00620ff0::FUN_00620ff0() : m_10(0)
+hkpAllCdPointCollector_View::hkpAllCdPointCollector_View() : m_10(0)
 {
     hkpAllCdPointCollector_reset();
 }
 
-extern int DAT_0104da28;
+extern int hkpAllCdPointCollector_vtable;
 
 class CdPointSubObj
 {
@@ -285,15 +290,16 @@ class CdPointCollectorBase
     ~CdPointCollectorBase();
 };
 
-class FUN_006211b0_cls : public CdPointCollectorBase
+class hkpAllCdPointCollector_Class : public CdPointCollectorBase
 {
   public:
     CdPointSubObj m_sub10;
-    ~FUN_006211b0_cls();
+    ~hkpAllCdPointCollector_Class();
 };
 
 // Destructor for a CdPointCollectorBase-derived collector that owns a CdPointSubObj member; the body is empty.
 // @fnv 0x006211b0
+// src: XBOX_DEBUG_PDB 0x006211b0
 // pdb: hkpAllCdPointCollector::~hkpAllCdPointCollector | CameraCaster.obj | debug, call graph, high
-FUN_006211b0_cls::~FUN_006211b0_cls()
+hkpAllCdPointCollector_Class::~hkpAllCdPointCollector_Class()
 {}

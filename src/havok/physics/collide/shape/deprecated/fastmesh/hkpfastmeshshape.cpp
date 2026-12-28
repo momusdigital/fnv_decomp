@@ -91,6 +91,7 @@ class hkpFastMeshShape : public hkpMeshShape
 
 // Builds a hkpTriangleShape triangle in buffer from subpart 0 vertex data, scaling, and welding info for the given uiKey.
 // @fnv 0x00e48cb0
+// src: XBOX_RETAIL_PDB 0x00e48cb0
 // pdb: hkpFastMeshShape::getChildShape | hkpFastMeshShape.obj | retail, vtable slot, high
 // pdb params: key, buffer
 // pdb locals: assertBuf, ostr

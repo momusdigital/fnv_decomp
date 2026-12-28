@@ -12,9 +12,9 @@ public:
     virtual ~BSFaceGenMorphDataHair();
     virtual const NiRTTI* GetRTTI() const;
 
-    void FUN_006623d0();
-    void* FUN_006623a0(unsigned int);
-    void ApplyMorph_00662460(int, int, float);
+    void BSFaceGenMorphDataHair_Destruct();
+    void* ScalarDeletingDestructor(unsigned int);
+    void ApplyMorph(int, int, float);
 
     void* pHairMorph; // src: XBOX_RETAIL_PDB +0x8 (old: hairMorph)
 };

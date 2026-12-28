@@ -71,14 +71,14 @@ unsigned int __cdecl RoundUpToPowerOfTwo(unsigned int value)
     return value;
 }
 
-struct Interface_00ebfd20
+struct ReleaseInterfaceArray_Interface
 {
     virtual void Unk00() = 0;
     virtual void Unk04() = 0;
     virtual unsigned long __stdcall Release() = 0;
 };
 
-struct Struct_00ebfd20
+struct ReleaseInterfaceArray_Struct
 {
     int unk00;
     int unk04;
@@ -96,19 +96,19 @@ struct Struct_00ebfd20
     int unk34;
     int unk38;
     int unk3C;
-    Interface_00ebfd20** unk40;
+    ReleaseInterfaceArray_Interface** unk40;
 };
 
-struct Standin_011f6238
+struct MemoryManager_View
 {
     void MemoryManager_Deallocate(void* apMem);
 };
 
-extern Standin_011f6238 DAT_011f6238;
+extern MemoryManager_View g_memoryManager_011f6238_2;
 
-// Releases each interface pointer in the array at unk40, clears the array pointer, and calls FUN_00aa4060 on the struct.
+// Releases each interface pointer in the array at unk40, clears the array pointer, and calls Deallocate on the struct.
 // @fnv 0x00ebfd20
-void __cdecl ReleaseInterfaceArray(Struct_00ebfd20* pStruct)
+void __cdecl ReleaseInterfaceArray(ReleaseInterfaceArray_Struct* pStruct)
 {
     if (pStruct->unk40 != 0)
     {
@@ -120,7 +120,7 @@ void __cdecl ReleaseInterfaceArray(Struct_00ebfd20* pStruct)
             }
         }
         pStruct->unk40 = 0;
-        DAT_011f6238.MemoryManager_Deallocate(pStruct);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(pStruct);
     }
 }
 
@@ -186,7 +186,7 @@ struct FnvD3DDevice
                                          void** sharedHandle);
 };
 
-extern bool DAT_0126f0d0;
+extern bool g_bUseDynamicTextures;
 
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 
@@ -203,8 +203,8 @@ FnvD3DTexture* __cdecl CreateZeroedTexture(FnvD3DDevice* device, int format, int
     bool bDynamic;
     if (device->CreateTexture(width, height, 1, 0x200, format, 0, &texture, 0) >= 0)
         goto locked;
-    bDefaultPoolB = DAT_0126f0d0;
-    bDynamic = DAT_0126f0d0;
+    bDefaultPoolB = g_bUseDynamicTextures;
+    bDynamic = g_bUseDynamicTextures;
     if (device->CreateTexture(width, height, 1, bDynamic ? 0x200 : 0, format, bDefaultPoolB ? 0 : 1, &texture, 0) >= 0)
     {
     locked:
@@ -223,21 +223,21 @@ FnvD3DTexture* __cdecl CreateZeroedTexture(FnvD3DDevice* device, int format, int
     return texture;
 }
 
-struct GridAllocator : Standin_011f6238
+struct GridAllocator : MemoryManager_View
 {
     void* Game_DoHeapAlloc(unsigned int bytes);
 };
-void* __cdecl FUN_00ec61c0(void* destination, int value, unsigned int bytes);
-Interface_00ebfd20* __cdecl CreateZeroedTexture(void* device, unsigned int format, unsigned int edgeWidth,
+void* __cdecl _fnv_zlib_memset_00ec61c0(void* destination, int value, unsigned int bytes);
+ReleaseInterfaceArray_Interface* __cdecl CreateZeroedTexture(void* device, unsigned int format, unsigned int edgeWidth,
                                                 unsigned int bytesPerPixel, unsigned int width, unsigned int height);
 
 // Allocates a tiled texture object, computes tile grid counts and edge sizes, creates a texture per tile, and frees everything if any tile creation fails.
 // @fnv 0x00ebf8e0
-Struct_00ebfd20* __cdecl CreateTiledTexture(void* device, unsigned int width, unsigned int height,
+ReleaseInterfaceArray_Struct* __cdecl CreateTiledTexture(void* device, unsigned int width, unsigned int height,
                                             unsigned int bytesPerPixel, unsigned int tileSize, unsigned int format)
 {
     // Local spellings and declaration order preserve the original MSVC9 stack layout.
-    Struct_00ebfd20* pitch;                                           // Allocated grid descriptor.
+    ReleaseInterfaceArray_Struct* pitch;                                           // Allocated grid descriptor.
     unsigned int edgeWidth = (width * bytesPerPixel + 15) & ~15u;     // Aligned image row pitch.
     unsigned int column = RoundUpToPowerOfTwo(width % tileSize);      // Rounded width of the partial column.
     unsigned int edgePitch = RoundUpToPowerOfTwo(height % tileSize);  // Rounded height of the partial row.
@@ -247,11 +247,11 @@ Struct_00ebfd20* __cdecl CreateTiledTexture(void* device, unsigned int width, un
     unsigned int row = height > edgePitch ? height : edgePitch;  // Maximum required height.
     // Total number of full and partial tiles.
     unsigned int i = ((width + tileSize - 1) / tileSize) * ((height + tileSize - 1) / tileSize);
-    pitch = (Struct_00ebfd20*)((GridAllocator*)&DAT_011f6238)->Game_DoHeapAlloc(0x48 + i * 4);
+    pitch = (ReleaseInterfaceArray_Struct*)((GridAllocator*)&g_memoryManager_011f6238_2)->Game_DoHeapAlloc(0x48 + i * 4);
     if (!pitch)
         return 0;
-    FUN_00ec61c0(pitch, 0, 0x48);
-    pitch->unk40 = (Interface_00ebfd20**)((char*)pitch + 0x48);
+    _fnv_zlib_memset_00ec61c0(pitch, 0, 0x48);
+    pitch->unk40 = (ReleaseInterfaceArray_Interface**)((char*)pitch + 0x48);
     pitch->unk00 = (int)device;
     pitch->unk20 = i;
     pitch->unk1C = edgeWidth;
@@ -266,7 +266,7 @@ Struct_00ebfd20* __cdecl CreateTiledTexture(void* device, unsigned int width, un
     pitch->unk38 = height % tileSize;
     pitch->unk3C = tileSize;
     pitch->unk04 = format;
-    Interface_00ebfd20** maxHeight = pitch->unk40;  // Next tile output slot.
+    ReleaseInterfaceArray_Interface** maxHeight = pitch->unk40;  // Next tile output slot.
     unsigned int edgeHeight, count, grid;           // Column, row, and cleanup index, respectively.
     // Allocate full rows, followed by any partial right edge.
     for (count = 0; count < pitch->unk28; count++)
@@ -313,7 +313,7 @@ Struct_00ebfd20* __cdecl CreateTiledTexture(void* device, unsigned int width, un
                     pitch->unk40[grid] = 0;
                 }
             }
-            DAT_011f6238.MemoryManager_Deallocate(pitch);
+            g_memoryManager_011f6238_2.MemoryManager_Deallocate(pitch);
             return 0;
         }
     }
@@ -466,7 +466,7 @@ int __cdecl LockNextTile(TiledTexture* apTiledTexture, void** ppBits, int* pPitc
     }
 }
 
-namespace fnv_00ebff30 {
+namespace fnv_Blit_RAD_3D_image_pow2 {
 #include <d3d9.h>
 
 struct TileGrid
@@ -564,4 +564,4 @@ void __cdecl Blit_RAD_3D_image_pow2(TileGrid* grid, float startX, float startY, 
         }
     }
 }
-}  // namespace fnv_00ebff30
+}  // namespace fnv_Blit_RAD_3D_image_pow2

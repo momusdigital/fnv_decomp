@@ -186,16 +186,16 @@ static const char s_acDimensionOfTheImageIsNotPowerOf2[] = "Dimension of the ima
 static const char s_acUndocumentedError[] = "Undocumented error";
 static const char s_acSeparator[] = " : ";
 
-extern int DAT_011f6c88;
-extern char DAT_011f6c8c[];
+extern int g_iLastErrorCode;
+extern char g_acLastErrorMessage[];
 
 // @fnv 0x00ac6540
-// src: GUESS 0x00ac6540 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00ac6540
 // pdb: D3DXShader::CUAssembler::CalculateExportCount | cuassembler.obj | retail, unique string literal, high
 // pdb locals: isFetch
-bool __cdecl Object_ProcessAndReturnValue_00ac6540(std::string& kString)
+bool __cdecl CalculateExportCount(std::string& kString)
 {
-    switch (DAT_011f6c88)
+    switch (g_iLastErrorCode)
     {
     case 0:
         kString = s_acNoErrors;
@@ -240,14 +240,14 @@ bool __cdecl Object_ProcessAndReturnValue_00ac6540(std::string& kString)
         kString = s_acUndocumentedError;
         break;
     }
-    if (DAT_011f6c88 == 0)
+    if (g_iLastErrorCode == 0)
         return true;
     else
     {
-        if (strlen(DAT_011f6c8c) > 0)
+        if (strlen(g_acLastErrorMessage) > 0)
         {
             kString += s_acSeparator;
-            kString += DAT_011f6c8c;
+            kString += g_acLastErrorMessage;
         }
     }
     return false;

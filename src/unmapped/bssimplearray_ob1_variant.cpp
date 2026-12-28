@@ -12,84 +12,84 @@
 // to their real unit once identified.
 
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern int DAT_0106b8a0;
-struct FUN_006cf9d0
+extern int BSSimpleArray_UNavMeshSearchNode_vtable;
+struct BSSimpleArray_NavMeshSearchNode_1024
 {
     int* vfptr;
     void BSSimpleArray_WeaponData_1024_InitialSetup(unsigned int maxSize, unsigned int growBy);
-    FUN_006cf9d0(unsigned int aiReserveSize, unsigned int aiInitialSize);
+    BSSimpleArray_NavMeshSearchNode_1024(unsigned int aiReserveSize, unsigned int aiInitialSize);
 };
-extern int DAT_0106b91c;
-struct FUN_006cf180
+extern int BSSimpleArray_VPathingLocation_vtable;
+struct BSSimpleArray_PathingLocation_1024
 {
     void* vfptr;
     void BSSimpleArray_PathingLocation_1024__InitialSetup(int aiReserveSize, int aiInitialSize);
-    FUN_006cf180();
+    BSSimpleArray_PathingLocation_1024();
 };
-struct FUN_006cf250_Class
+struct Allocate_Class_006cf250
 {
     void* __thiscall AllocateBuffer(unsigned int count);
 };
 extern "C" void* __cdecl _Reallocate(void* p, unsigned int size);
-struct FUN_006cf280_Class
+struct Reallocate_Class
 {
-    void* __thiscall _Reallocate_Thunk_006cf280(void* p, unsigned int n);
+    void* __thiscall Reallocate(void* p, unsigned int n);
 };
 bool AreBytesEqual(const unsigned char* a, const unsigned char* b);
-extern int DAT_0106b8c8;
-struct Dummy_0061bf20
+extern int BSSimpleArray_UNavMeshSearchLink_vtable;
+struct BSSimpleArray_NavMeshSearchLink_1024_Dummy
 {
     void BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(int, int);
 };
-struct FUN_006cf9a0 : Dummy_0061bf20
+struct BSSimpleArray_NavMeshSearchLink_1024 : BSSimpleArray_NavMeshSearchLink_1024_Dummy
 {
     int* vfptr;
-    FUN_006cf9a0(int aiReserveSize, int aiInitialSize);
+    BSSimpleArray_NavMeshSearchLink_1024(int aiReserveSize, int aiInitialSize);
 };
-extern int DAT_0106c9e0;
-struct GlobalObject_00869f00
+extern int BSSimpleArray_UFastNavMeshTriHandle_vtable;
+struct ConstructNavMeshArray_GlobalObject
 {
     void Clear(bool);
 };
-struct FUN_006cfaa0
+struct BSSimpleArray_FastNavMeshTriHandle_1024
 {
     int* vfptr;
-    void ResetVirtualTableAndClear_006cfaa0();
+    void BSSimpleArray_FastNavMeshTriHandle_1024_Destruct();
 };
-struct FUN_006e91e0_cls
+struct Allocate_Class
 {
     void* __thiscall AllocateBlock(int count);
 };
 void* __cdecl _Reallocate(void* p, unsigned int size);
-struct FUN_006e9210
+struct BSSimpleArray_VirtualPathingNode_1024_View
 {
     void Reallocate(void* p, unsigned int size);
 };
-extern int DAT_0106d4e8;
-struct FUN_006e9230_class
+extern int BSSimpleArray_VPathingNode_vtable;
+struct BSSimpleArray_PathingNode_1024_Class
 {
     int* vfptr;
     void BSSimpleArray_PathingNode_1024_InitialSetup(int a, int b);
-    FUN_006e9230_class();
+    BSSimpleArray_PathingNode_1024_Class();
 };
-extern int DAT_0106d4e8;
+extern int BSSimpleArray_VPathingNode_vtable;
 struct PSNodeStub
 {
     int* vfptr;
-    void FUN_006cf120(bool);
+    void Clear(bool);
 };
-struct FUN_006e9260Class : PSNodeStub
+struct BSSimpleArray_PathingNode_1024_View : PSNodeStub
 {
     void BSSimpleArray_PathingNode_1024_dtor();
 };
 void* __cdecl Reallocate(void* p, int size);
-struct FUN_006e93f0
+struct BSSimpleArray_PathingNode_1024
 {
     void* __thiscall Reallocate_Thunk(void* p, int n);
 };
 struct PacketNodeRecord
 {
-    void FUN_006a8500();
+    void DeallocateBuffer();
 };
 struct PathingLocationArray
 {
@@ -98,11 +98,11 @@ struct PathingLocationArray
     unsigned int m_uiCount;
     void ConstructItems(PathingLocation* apFirstAddr, unsigned int aiCount);
     unsigned int AppendSlot();
-    unsigned int FUN_006cf1b0(const PathingLocation& aValue);
+    unsigned int BSSimpleArray_PathingLocation_1024_Add(const PathingLocation& aValue);
 };
-struct FUN_006cf340 : PathBuilderDetailedPathInfos
+struct BSSimpleArray_NavMeshInfo_const_1024 : PathBuilderDetailedPathInfos
 {
-    virtual ~FUN_006cf340();
+    virtual ~BSSimpleArray_NavMeshInfo_const_1024();
 };
 struct _Mem_20a4
 {
@@ -111,10 +111,10 @@ struct _Mem_20a4
     _Mem_20a4(int, int, int);
     virtual ~_Mem_20a4();
 };
-struct FUN_006cf440 : _Mem_20a4
+struct BSScrapArray_TESObjectREFR_1024_View : _Mem_20a4
 {
     int m_08;
-    virtual ~FUN_006cf440();
+    virtual ~BSScrapArray_TESObjectREFR_1024_View();
 };
 // pdb: structure ParentSpaceNode, size 0xc, 3 members
 struct ParentSpaceNode
@@ -131,22 +131,22 @@ struct S5460
 {
     unsigned int __thiscall BSSimpleArray_NiPoint3_1024_AddUninitialized();
 };
-struct FUN_006cf4c0_Array
+struct BSSimpleArray_ParentSpaceNode_1024_Add_Array
 {
     ParentSpaceNode* pDummy;
     ParentSpaceNode* pBuffer;
     unsigned int iSize;
     unsigned int BSSimpleArray_ParentSpaceNode_1024_Add(const ParentSpaceNode& aValue);
 };
-extern int DAT_0106c990;
-struct FUN_0069b1d0
+extern int _BSScrapArray__N_0EAA_vtable;
+struct BSSimpleArray_TESObjectWEAP_1024
 {
-    virtual ~FUN_0069b1d0();
+    virtual ~BSSimpleArray_TESObjectWEAP_1024();
     void Clear(bool);
 };
-struct FUN_006cf610 : FUN_0069b1d0
+struct DestroyScrapBoolArray_Class : BSSimpleArray_TESObjectWEAP_1024
 {
-    ~FUN_006cf610();
+    ~DestroyScrapBoolArray_Class();
 };
 // pdb: structure ScrapHeapBuffer, size 0x8 (here 0x1), 2 members
 struct ScrapHeapBuffer
@@ -159,88 +159,88 @@ struct BssimplearrayOffset08View
 {
     unsigned int GetFlags();
 };
-extern unsigned int DAT_010a2720;
+extern unsigned int g_navTag_010a2720;
 void* __cdecl __memcpy(void* dst, const void* src, unsigned int size);
-struct FUN_006cf6a0_Class
+struct BSScrapArray_bool_1024
 {
     void* __thiscall CopyAndFreeBuffer(void* src, unsigned int size);
 };
 void __cdecl Deallocate(void* p);
-struct FUN_006cf230_Class
+struct BSSimpleArray_NavMeshEdgeLocation_1024_Class
 {
-    void* __thiscall FUN_006cf230();
+    void* __thiscall BSSimpleArray_TESObjectWEAP_1024_View();
 };
-struct FUN_006cfc80_Class
+struct ScalarDeletingDestructor_Class_006cfc80
 {
-    void* __thiscall FUN_006cfc80(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl Deallocate(void* p);
-struct FUN_006cf340_Class
+struct BSScrapArray_NavMeshInfo_const_1024_View
 {
-    void* __thiscall FUN_006cf340();
+    void* __thiscall BSSimpleArray_NavMeshInfo_const_1024();
 };
-struct FUN_006cfcb0_Class
+struct BSSimpleArray_NavMeshInfo_const_1024_View
 {
-    void* __thiscall FUN_006cfcb0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl operator delete(void* p);
-struct FUN_006cfd40_Class
+struct BSSimpleArray_bool_1024
 {
-    void __thiscall FUN_006cf610();
-    void* __thiscall FUN_006cfd40(unsigned int flags);
+    void __thiscall DestroyScrapBoolArray_Class();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_006e9410_shell
+struct BSSimpleArray_VirtualPathingNode_1024_Copy_Class_006e9410
 {
-    void FUN_006e90a0(int a, int b);
-    void* GetElementAddress30_006e8f40(int a, void* b);
+    void SetSize(int a, int b);
+    void* GetB(int a, void* b);
 };
-struct FUN_006e9530_shell
+struct VirtualPathingNode
 {
     void VirtualPathingNode_Copy();
 };
-struct FUN_006e9410_class
+struct BSSimpleArray_VirtualPathingNode_1024_Copy_Class
 {
     void __thiscall BSSimpleArray_VirtualPathingNode_1024_Copy(void* arg);
 };
-void* __cdecl FUN_00ec7230(char* dst, const char* src, unsigned int size);
-struct FUN_006dc6e0_Class
+void* __cdecl CopyMemoryBlock(char* dst, const char* src, unsigned int size);
+struct BSSimpleArray_CombatSearchDoor_1024_View
 {
     void __thiscall BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_MoveItems(char* apDestAddr, char* apSrcAddr, unsigned int aiCount);
 };
-struct FUN_006cf820
+struct DestroyVirtualNodeSegmentArray_Class
 {
-    virtual ~FUN_006cf820();
+    virtual ~DestroyVirtualNodeSegmentArray_Class();
 };
-struct FUN_006cf840 : FUN_006cf820
+struct DestroyScrapSegmentArray_Class : DestroyVirtualNodeSegmentArray_Class
 {
-    virtual ~FUN_006cf840();
+    virtual ~DestroyScrapSegmentArray_Class();
 };
 struct TypeValueCount
 {
     int a;
     float b;
 };
-struct FUN_006c8a30_Class
+struct BSSimpleArray_ObstacleTaskNavMeshOperation_1024_Clear_Class
 {
-    void FUN_006a8500();
+    void DeallocateBuffer();
 };
-struct FUN_006dc590
+struct BSSimpleArray_CombatSearchDoor_1024
 {
     int* vfptr;
     TypeValueCount* pBuffer;
     unsigned int iSize;
     unsigned int SimpleArrayStorage;
-    void __thiscall UpdateState_006dc590(unsigned int aiNewSize, unsigned int aiCopyCount);
+    void __thiscall ReallocateBuffer(unsigned int aiNewSize, unsigned int aiCopyCount);
 };
-struct FUN_0072ba80_shell
+struct DestructItems_Class
 {
-    void FUN_0072ba80(char* dst, unsigned int count);
+    void DestructItems(char* dst, unsigned int count);
 };
-struct FUN_006f9eb0_class
+struct BSSimpleArray_Resize_0_Class
 {
     void BSSimpleArray_Resize_0(unsigned int newSize, int oldSize);
 };
-struct FUN_006f9790_class
+struct SetCapacity_Class
 {
     void* vfptr;
     char* pBuffer;
@@ -248,15 +248,15 @@ struct FUN_006f9790_class
     unsigned int SimpleArrayStorage;
     void BSSimpleArray_SetAllocSize(unsigned int aiReserveSize);
 };
-struct FUN_006e1280_Class
+struct VisitPlacementAddresses_Class
 {
     void VisitPlacementAddresses(char* p, unsigned int n);
 };
-struct FUN_006cf520_Class
+struct BSScrapArray_bool_1024_Add_Class
 {
     int __thiscall BSScrapArray_bool_1024_Add(const unsigned char* aValue);
 };
-struct FUN_006d0450_Class
+struct BSStripPSysData
 {
     int __thiscall GetNextIndex();
 };
@@ -270,34 +270,34 @@ struct NavMeshEdgeReference
     EightByteData m_triHandle;
     int m_iEdgeIndex;
 };
-struct FUN_006f3170_Class
+struct BSSimpleArray_HasSufficientCapacity_Class
 {
     bool BSSimpleArray_HasSufficientCapacity();
 };
-struct FUN_00869600_Class
+struct BSSimpleArray_GetOptimalCapacity_Class
 {
     unsigned int BSSimpleArray_GetOptimalCapacity();
 };
-struct FUN_0061bf70_Class
+struct RemoveAt_Class
 {
-    virtual void FUN_0061bf70_vtable0();
-    virtual NavMeshEdgeReference* FUN_0061bf70_alloc(unsigned int count);
+    virtual void RemoveAt_vtable0();
+    virtual NavMeshEdgeReference* RemoveAt_alloc(unsigned int count);
 
     NavMeshEdgeReference* pBuffer;
     unsigned int iSize;
     unsigned int SimpleArrayStorage;
 
-    void FUN_0061bf70(unsigned int aiIndex, bool abShrink);
+    void RemoveAt(unsigned int aiIndex, bool abShrink);
 };
-extern int DAT_0106c954;
-struct FUN_006d0310_Class
+extern int _BSSimpleArray_UNavMeshEdgeLocation_vtable;
+struct BSSimpleArray_NavMeshEdgeLocation_1024_InitialSetup_Class
 {
     void BSSimpleArray_NavMeshEdgeLocation_1024_InitialSetup(unsigned int, unsigned int);
 };
-struct FUN_006cf200
+struct BSSimpleArray_NavMeshEdgeLocation_1024
 {
     int* vfptr;
-    FUN_006cf200();
+    BSSimpleArray_NavMeshEdgeLocation_1024();
 };
 struct EH
 {
@@ -307,7 +307,7 @@ struct EH
 
     EH& operator=(const EH&);
 };
-struct FUN_006cf900_Class : EH
+struct CopyFields_Class : EH
 {
     struct Location
     {
@@ -316,7 +316,7 @@ struct FUN_006cf900_Class : EH
         int m_08;
     } m_Location;
 
-    FUN_006cf900_Class& CopyFields_006cf900(const FUN_006cf900_Class* aLocation);
+    CopyFields_Class& CopyFields(const CopyFields_Class* aLocation);
 };
 struct PSClearStub
 {
@@ -330,33 +330,33 @@ struct S5460Helper
 {
     void __thiscall BSSimpleArray_VirtualPathingNode_1024_ReallocateBuffer(unsigned int aiNewSize, unsigned int aiCopyCount);
 };
-struct FUN_006e90a0_class
+struct SetSize_Class
 {
-    virtual ~FUN_006e90a0_class();
+    virtual ~SetSize_Class();
     virtual PacketNodeRecord* Allocate(unsigned int size);
 
     PacketNodeRecord* pBuffer;
     unsigned int iSize;
     unsigned int SimpleArrayStorage;
 
-    void FUN_006e90a0(unsigned int aiNewSize, bool abFreeMemory);
+    void SetSize(unsigned int aiNewSize, bool abFreeMemory);
 };
-struct FUN_006e9080
+struct BSSimpleArray_VirtualPathingNode_1024
 {
-    virtual ~FUN_006e9080();
+    virtual ~BSSimpleArray_VirtualPathingNode_1024();
 };
-struct FUN_006e94d0 : FUN_006e9080
+struct ScalarDeletingDestructor_Class : BSSimpleArray_VirtualPathingNode_1024
 {
-    void* FUN_006e94d0_006e94d0(unsigned int flags);
+    void* ScalarDeletingDestructor_006e94d0(unsigned int flags);
 };
-struct FUN_0042fb60_shell
+struct BSSimpleArray_BGSBodyPart_1024_View
 {
-    void __thiscall FUN_0042fb60(char* dst, char* src, unsigned int count);
+    void __thiscall MoveItems(char* dst, char* src, unsigned int count);
 };
-struct FUN_006bf8f0_Class
+struct BSSimpleArray_ItemChange_1024
 {
-    virtual void FUN_006bf8f0_slot0() = 0;
-    virtual char* FUN_006bf8f0_reallocate(unsigned int size) = 0;
+    virtual void Remove_slot0() = 0;
+    virtual char* Remove_reallocate(unsigned int size) = 0;
 
     char* pBuffer;
     unsigned int iSize;
@@ -364,14 +364,14 @@ struct FUN_006bf8f0_Class
 
     void __thiscall BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(unsigned int aiIndex, bool abShrink);
 };
-struct FUN_006a2270_class
+struct MoveItems_Class
 {
     void BSSimpleArray_PathingNode_1024_CopyItems(char* apDestAddr, char* apSrcAddr, unsigned int aiCount);
 };
-struct FUN_006cf000_Class
+struct Remove_Class
 {
-    virtual void FUN_006cf000_Dummy() = 0;
-    virtual PathingGraphNode* FUN_006cf000_Reallocate(unsigned int uiSize) = 0;
+    virtual void Remove_Dummy() = 0;
+    virtual PathingGraphNode* Remove_Reallocate(unsigned int uiSize) = 0;
 
     PathingGraphNode* pBuffer;
     unsigned int iSize;
@@ -379,7 +379,7 @@ struct FUN_006cf000_Class
 
     void RemoveAt(unsigned int uiIndex, bool bCondition);
 };
-struct S5460_FUN_006e3d30_Helper
+struct BSSimpleArray_PathingAvoidNode_1024_S5460_FUN_Helper
 {
     void* __thiscall BSSimpleArray_PathingAvoidNode_1024_ReallocateBuffer(unsigned int aiNewSize, unsigned int aiCopyCount);
 };
@@ -395,18 +395,18 @@ struct BSSimpleArray_PathingAvoidNode_1024
     void InitializeItems(PathingAvoidNode* pItems, unsigned int ItemUpdateArray);
     void BSSimpleArray_PathingAvoidNode_1024_SetSize(unsigned int aiNewSize, bool abFreeMemory);
 };
-struct FUN_009f6540_Helper
+struct BSSimpleArray_SandBoxChoiceListItem_1024_Helper
 {
     void __thiscall BSSimpleArray_TeleportLink_1024_ReallocateBuffer(unsigned int, unsigned int);
 };
-struct Host9f6340
+struct BSSimpleArray_SandBoxChoiceListItem_1024_View
 {
     void __thiscall BSSimpleArray_SandBoxChoiceListItem_1024_ConstructItems(int, int);
 };
-struct FUN_009f6200_Class
+struct BSSimpleArray_SandBoxChoiceListItem_1024
 {
-    virtual void FUN_009f6200_v0();
-    virtual void* FUN_009f6200_v1(unsigned int);
+    virtual void SetSize_v0();
+    virtual void* SetSize_v1(unsigned int);
 
     char* pBuffer;
     unsigned int iSize;
@@ -414,47 +414,47 @@ struct FUN_009f6200_Class
 
     void BSSimpleArray_SandBoxChoiceListItem_1024_SetSize(unsigned int aiNewSize, bool abFreeMemory);
 };
-struct FUN_0069cfe0_Elem
+struct BSSimpleArray_NiPoint3_1024_Elem
 {
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
 };
-struct FUN_0069cfe0_Dst
+struct BSSimpleArray_NiPoint3_1024_Dst
 {
-    void FUN_0069cea0(unsigned int count, int flag);
-    FUN_0069cfe0_Elem* Object_GetIndexedValue_006a1440(unsigned int index);
+    void SetSize(unsigned int count, int flag);
+    BSSimpleArray_NiPoint3_1024_Elem* GetAt_006a1440(unsigned int index);
 };
-struct FUN_0069cfe0_cls
+struct BSSimpleArray_NiPoint3_1024
 {
     int m_00;
-    FUN_0069cfe0_Elem* m_04;
+    BSSimpleArray_NiPoint3_1024_Elem* m_04;
     unsigned int m_08;
 
-    void CopyElementsTo(FUN_0069cfe0_Dst* aDestArray);
+    void CopyElementsTo(BSSimpleArray_NiPoint3_1024_Dst* aDestArray);
 };
-struct FUN_005e0510
+struct BSSimpleArray_BGSBodyPart_1024
 {
     void* m_vftable;
     unsigned int m_uiItemCount;
     unsigned int m_pRayCursor;
     unsigned int m_flags;
-    FUN_005e0510();
-    ~FUN_005e0510();
+    BSSimpleArray_BGSBodyPart_1024();
+    ~BSSimpleArray_BGSBodyPart_1024();
 };
-extern int DAT_0106c968;
+extern int _BSScrapArray_PBVNavMeshInfo_vtable;
 struct HeapProvider
 {
-    void* FUN_00aa42e0();
+    void* GetThreadScrapHeap();
 };
 HeapProvider* __cdecl MemoryManager_Instance();
-struct FUN_006cf2a0 : FUN_005e0510
+struct BSScrapArray_NavMeshInfo_const_1024 : BSSimpleArray_BGSBodyPart_1024
 {
     void* m_pStreamAllocator;
-    FUN_006cf2a0(int aiReserveSize, int aiInitialSize, void* apHeap);
+    BSScrapArray_NavMeshInfo_const_1024(int aiReserveSize, int aiInitialSize, void* apHeap);
     void BSSimpleArray_float_1024_InitialSetup(int first, int second);
 };
-struct FUN_006cf700_cls
+struct Find_Class
 {
     int m_00;
     int m_04;
@@ -477,9 +477,9 @@ struct ParamHost
 };
 struct ItemFinish
 {
-    void CopyFields_006cf900();
+    void CopyFields();
 };
-struct FUN_006cf8a0_cls
+struct BSSimpleArray_NavMeshEdgeLocation_1024_View
 {
     int unk00;
     ItemRaw* pItems;
@@ -487,34 +487,34 @@ struct FUN_006cf8a0_cls
 
     void ProcessItems(ParamHost* aDestArray);
 };
-struct FUN_006cf940_Item
+struct BSSimpleArray_PathingLocation_1024_Item
 {
-    void FUN_006dcce0();
+    void Apply();
 };
-struct FUN_006cf940_Owner
+struct BSSimpleArray_PathingLocation_1024_Owner
 {
     void ResizeArrayStorage(unsigned int count, int flag);
-    FUN_006cf940_Item* FUN_00691750(unsigned int index, char* pItem);
+    BSSimpleArray_PathingLocation_1024_Item* GetAt_00691750(unsigned int index, char* pItem);
 };
-struct FUN_006cf940_cls
+struct BSSimpleArray_PathingLocation_1024_View
 {
     int unk00;
     char* m_04;
     unsigned int m_08;
 
-    void BSSimpleArray_CopyTo_0(FUN_006cf940_Owner* aDestArray);
+    void BSSimpleArray_CopyTo_0(BSSimpleArray_PathingLocation_1024_Owner* aDestArray);
 };
-struct FUN_006cfac0_base
+struct BSScrapArray_FastNavMeshTriHandle_1024_base
 {
     int* vfptr;
-    virtual ~FUN_006cfac0_base();
+    virtual ~BSScrapArray_FastNavMeshTriHandle_1024_base();
 };
-struct FUN_006cfac0_cls : FUN_006cfac0_base
+struct BSScrapArray_FastNavMeshTriHandle_1024_Class : BSScrapArray_FastNavMeshTriHandle_1024_base
 {
-    virtual ~FUN_006cfac0_cls();
-    void FUN_008454f0(int flag);
+    virtual ~BSScrapArray_FastNavMeshTriHandle_1024_Class();
+    void Clear_Class_008454f0(int flag);
 };
-struct FUN_006d0540_shell
+struct CopyOverlappingElements30_Class
 {
     virtual void vf00();
     virtual void* vf04(int value);
@@ -526,9 +526,9 @@ struct FUN_006d0540_shell
     int unk0c;
 
     void __thiscall CopyOverlappingElements30(void* newItem, void* oldItem, unsigned int count);
-    void __thiscall FUN_006a8500();
+    void __thiscall DeallocateBuffer();
 };
-struct FUN_006cfe70_Class : public FUN_006d0540_shell
+struct ReallocateBuffer_Class_006cfe70 : public CopyOverlappingElements30_Class
 {
     void __thiscall BSSimpleArray_VirtualPathingNode_1024_ReallocateBuffer(int aiNewSize, int aiCopyCount);
 };
@@ -548,41 +548,41 @@ struct SpawnedObject9
 
     SpawnedObject9();
 };
-struct FUN_006e3c90_cls
+struct InitializeItems_Class
 {
     void ConstructSpawnedObjects(char* base, unsigned int count);
 };
-struct FUN_006e9470_Helper
+struct BSSimpleArray_PathingNode_1024_Helper
 {
     void BSSimpleArray_PathingNode_1024_SetSize(unsigned int aiNewSize, int abFreeMemory);
     void* GetPathingGraphNodeAddress(int index, void* item);
 };
-struct FUN_006e9470_Obj
+struct BSSimpleArray_PathingNode_1024_Copy_Class
 {
-    void FUN_006e9570();
+    void CopyAssignPathingNode();
 };
-struct FUN_006e9470_cls
+struct BSSimpleArray_PathingNode_1024_Copy_Class_006e9470
 {
     int m_00;
     char* m_04;
     unsigned int m_08;
 
-    void BSSimpleArray_PathingNode_1024_Copy(FUN_006e9470_Helper* pHelper);
+    void BSSimpleArray_PathingNode_1024_Copy(BSSimpleArray_PathingNode_1024_Helper* pHelper);
 };
-struct S_00a0d000_Class
+struct ReserveIndex_Class
 {
     virtual unsigned int ReserveSlotAndIncrementSize();
-    virtual void* FUN_00a0d010(unsigned int size);
+    virtual void* AllocateBuffer_00a0d010(unsigned int size);
 
     void* pBuffer;
     unsigned int m_uiSize;
     unsigned int m_uiReservedSize;
 
-    void UpdateFields_00a0d0c0(unsigned int newCapacity, unsigned int copyCount);
+    void ReallocateStorage(unsigned int newCapacity, unsigned int copyCount);
 };
-struct FUN_006cf230
+struct BSSimpleArray_TESObjectWEAP_1024_View
 {
-    virtual ~FUN_006cf230();
+    virtual ~BSSimpleArray_TESObjectWEAP_1024_View();
     void Clear(bool abFree);
 };
 class Allocator6CF;
@@ -596,11 +596,11 @@ class ContainerBase6CF
     int unk08;
     int unk0C;
 };
-class FUN_006cf780_Pool : public ContainerBase6CF
+class BSSimpleArray_NavMeshSearchLink_1024_Pool : public ContainerBase6CF
 {
   public:
-    FUN_006cf780_Pool(int iCapacity, int iGrowBy, Allocator6CF* pkAllocator);
-    virtual ~FUN_006cf780_Pool();
+    BSSimpleArray_NavMeshSearchLink_1024_Pool(int iCapacity, int iGrowBy, Allocator6CF* pkAllocator);
+    virtual ~BSSimpleArray_NavMeshSearchLink_1024_Pool();
 
     void Initialize(int iCapacity, int iGrowBy);
 
@@ -613,26 +613,26 @@ class CFBC0Base
     virtual ~CFBC0Base();
     int unk04;
 };
-class FUN_006cfbc0 : public CFBC0Base
+class BSScrapArray_int_1024_Class : public CFBC0Base
 {
   public:
-    virtual ~FUN_006cfbc0();
+    virtual ~BSScrapArray_int_1024_Class();
     void Clear(bool bFree);
 };
-struct FUN_006e9280_Item
+struct BSSimpleArray_PathingNode_1024_Item
 {
     char data[0x3c];
 };
-struct FUN_006e9280_shell
+struct SetSize_Class_006e9280
 {
     virtual void Unk_00();
-    virtual FUN_006e9280_Item* Allocate(unsigned int ItemUpdateArray);
-    FUN_006e9280_Item* m_pBuffer;
+    virtual BSSimpleArray_PathingNode_1024_Item* Allocate(unsigned int ItemUpdateArray);
+    BSSimpleArray_PathingNode_1024_Item* m_pBuffer;
     unsigned int m_uiSize;
     unsigned int m_uiCapacity;
     void BSSimpleArray_PathingNode_1024_ReallocateBuffer(unsigned int aiNewSize, unsigned int aiCopyCount);
-    void BSSimpleArray_PathingNode_1024__ConstructItems(FUN_006e9280_Item* apFirstAddr, unsigned int aiCount);
-    void FUN_006cff20(FUN_006e9280_Item* apFirstAddr, unsigned int aiCount);
+    void BSSimpleArray_PathingNode_1024__ConstructItems(BSSimpleArray_PathingNode_1024_Item* apFirstAddr, unsigned int aiCount);
+    void DestructItems(BSSimpleArray_PathingNode_1024_Item* apFirstAddr, unsigned int aiCount);
     void BSSimpleArray_PathingNode_1024_SetSize(unsigned int aiNewSize, bool abFreeMemory);
 };
 
@@ -655,7 +655,7 @@ struct ArrayStub
     unsigned int unk08;
     void* unk0C;
 
-    void FUN_00a0cf60(char* dest, char* src, unsigned int count)
+    void UpdateEntryValue(char* dest, char* src, unsigned int count)
     {
         if (count == 0)
             return;
@@ -672,12 +672,12 @@ struct ArrayStub
     }
     void copyOne(char* dest, char* src);
 
-    void UpdateFields_00a0d0c0(void* newValue, void* key);
+    void ReallocateStorage(void* newValue, void* key);
 };
 
 // @fnv 0x00a0d0c0
 // src: GUESS 0x00a0d0c0 (confidence: low)
-void ArrayStub::UpdateFields_00a0d0c0(void* newValue, void* key)
+void ArrayStub::ReallocateStorage(void* newValue, void* key)
 {
     if (unk04 != 0)
     {
@@ -688,7 +688,7 @@ void ArrayStub::UpdateFields_00a0d0c0(void* newValue, void* key)
         else
         {
             void* tmp = vf1(newValue);
-            FUN_00a0cf60((char*)tmp, (char*)unk04, (unsigned int)key);
+            UpdateEntryValue((char*)tmp, (char*)unk04, (unsigned int)key);
             vf2(unk04);
             unk04 = 0;
             unk04 = tmp;
@@ -740,8 +740,8 @@ struct ArrQ0cd50
     void** m_pBuffer;
     unsigned int m_iElementCount;
     unsigned int m_alloc;
-    void FUN_00a0cf00(void* const& item);
-    void FUN_00a0cf60(void** dst, void** src, unsigned int count);
+    void AddItem(void* const& item);
+    void UpdateEntryValue(void** dst, void** src, unsigned int count);
     bool IsFull()
     {
         if (m_iElementCount == m_alloc)
@@ -757,16 +757,16 @@ struct ArrQ0cd50
         for (unsigned int i = 0; i < n; i++)
             new (&p[i], (PNQ0cd50*)0) void*;
     }
-    void AllocateStorage_00a0cd50(unsigned int index, void* const& item);
+    void Insert(unsigned int index, void* const& item);
 };
 // @fnv 0x00a0cd50
 // src: GUESS 0x00a0cd50 (confidence: low)
-void ArrQ0cd50::AllocateStorage_00a0cd50(unsigned int index, void* const& item)
+void ArrQ0cd50::Insert(unsigned int index, void* const& item)
 {
     DeadQ3();
     if (index == m_iElementCount)
     {
-        FUN_00a0cf00(item);
+        AddItem(item);
         return;
     }
     if (IsFull())
@@ -774,9 +774,9 @@ void ArrQ0cd50::AllocateStorage_00a0cd50(unsigned int index, void* const& item)
         DeadQ2();
         unsigned int newSize = GetNewSize();
         void** p = Allocate(newSize);
-        FUN_00a0cf60(p, m_pBuffer, index);
+        UpdateEntryValue(p, m_pBuffer, index);
         ConstructItems(p + index, 1);
-        FUN_00a0cf60(p + index + 1, m_pBuffer + index, m_iElementCount - index);
+        UpdateEntryValue(p + index + 1, m_pBuffer + index, m_iElementCount - index);
         Free(m_pBuffer);
         m_pBuffer = 0;
         m_pBuffer = p;
@@ -785,14 +785,14 @@ void ArrQ0cd50::AllocateStorage_00a0cd50(unsigned int index, void* const& item)
     else
     {
         DeadQ4();
-        FUN_00a0cf60(m_pBuffer + index + 1, m_pBuffer + index, m_iElementCount - index);
+        UpdateEntryValue(m_pBuffer + index + 1, m_pBuffer + index, m_iElementCount - index);
         ConstructItems(m_pBuffer + index, 1);
     }
     m_iElementCount++;
     m_pBuffer[index] = item;
 }
 
-extern int DAT_0109527c;
+extern int BSSimpleArray_UButtonIcon_vtable;
 inline void* __cdecl operator new(unsigned int, void* memory)
 {
     return memory;
@@ -855,7 +855,7 @@ struct ArrayConstructor
 // src: COMMUNITY 0x00a1bef0
 ArrayConstructor* ArrayConstructor::BSSimpleArray_ButtonIcon_1024_BSSimpleArray_ButtonIcon_1024()
 {
-    vfptr = &DAT_0109527c;
+    vfptr = &BSSimpleArray_UButtonIcon_vtable;
     Initialize(0, 0);
     return this;
 }

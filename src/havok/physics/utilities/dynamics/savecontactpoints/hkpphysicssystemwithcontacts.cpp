@@ -12,10 +12,10 @@ class hkpSerializedAgentNnEntry;
 
 // Returns 0.
 // @fnv 0x00dceb80
-// src: GUESS 0x00dceb80 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x00dceb80
 // pdb: hkpPhysicsSystemWithContacts::clone | hkpPhysicsSystemWithContacts.obj | debug, vtable slot, medium
 // pdb locals: assertBuf, ostr
-int Object_ReturnZero_00dceb80()
+int clone()
 {
     return 0;
 }
@@ -78,6 +78,7 @@ void hkpPhysicsSystemWithContacts::addContact(hkpSerializedAgentNnEntry* c)
 }
 
 // @fnv 0x00dcecc0
+// src: XBOX_RETAIL_PDB 0x00dcecc0
 // pdb: hkpPhysicsSystemWithContacts::~hkpPhysicsSystemWithContacts | hkpPhysicsSystemWithContacts.obj | retail, upstream name already matches, high
 hkpPhysicsSystemWithContacts::~hkpPhysicsSystemWithContacts() throw()
 {

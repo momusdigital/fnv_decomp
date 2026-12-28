@@ -3,7 +3,7 @@
 #define TESOBJECTDOOR_DECLS_H
 
 class NiFixedString;
-extern NiFixedString* DAT_011c61dc;
+extern NiFixedString* g_pkNodeNameOpen;
 class TESFile;
 class Script;
 class TESGlobal;
@@ -231,7 +231,7 @@ class ExtraLock
   public:
     char prefix[12];
     LockExtraData* data;
-    void FUN_00517360();
+    void UnLockDoor();
 };
 class TeleportableReference
 {
@@ -316,7 +316,7 @@ class TESObjectREFR : public TESForm
     virtual void vfn_238();
     virtual void vfn_23c();
     virtual void vfn_240();
-    bool FUN_00477ba0();
+    bool IsDisabled_00477ba0();
     TeleportableReference* Set3DObject();
     LockExtraData* GetLock();
     ExtraLock* FindExtraLock();
@@ -831,9 +831,9 @@ class Interface
 extern PlayerCharacter* g_thePlayer;
 extern TES* g_TES;
 extern TESBoundObject* g_pLockpickItem;
-extern TESObjectREFR* DAT_011c9350;
-extern Setting DAT_011c9384, DAT_011d276c, DAT_011d5110;
-extern const float DAT_010162c0;
+extern TESObjectREFR* g_pPendingActivateDoor;
+extern Setting sRandomDoorTeleportFailureMessage, sImpossibleLock, sOpenWithKey;
+extern const float kFloat_2_010162c0;
 void TESObjectDOOR_LinkRandomTeleportDoors(TESObjectREFR*, TESObjectREFR*);
 void TESIdleManager_SetUsedItem(TESBoundObject*);
 void TESIdleManager_SetUsedItemLevel(int);

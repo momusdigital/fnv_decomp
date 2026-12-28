@@ -1,5 +1,5 @@
 class hkMatrix3;
-extern "C" const hkMatrix3 DAT_01268370;
+extern "C" const hkMatrix3 g_kIdentityTransformC8C;
 
 #define FNV64_HKVECTOR4_OWN_ADD4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 #define FNV64_HKVECTOR4_OWN_ADDMUL4_consthkVector4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
@@ -18,7 +18,7 @@ extern "C" const hkMatrix3 DAT_01268370;
 // Keep the original intrinsic union: the CRT version adds byte arrays that
 // trigger different /GS instrumentation with the original compiler.
 #ifndef _INCLUDED_MM2
-// Exe 0x00cd4bf0 FUN_00cd4bf0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cd4bf0 SetTransposeProduct: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -72,9 +72,9 @@ struct CD4AF0Vector4
 
 
 // @fnv 0x00cd4af0
-// src: HAVOK_LIB 0x00cd4af0
+// src: GUESS 0x00cd4af0 (confidence: high)
 // pdb: bhkCharacterStateOnGround::`scalar deleting destructor' | bhkCharacterStateOnGround.obj | debug, object-file run extension, low
-hkBool hkMatrix3::isOk_00cd4af0() const
+hkBool hkMatrix3::IsMatrixValid() const
 {
     return reinterpret_cast<const CD4AF0Vector4&>(m_kColumn0).IsStreamValid() && reinterpret_cast<const CD4AF0Vector4&>(m_kColumn1).IsStreamValid() && reinterpret_cast<const CD4AF0Vector4&>(m_kColumn2).IsStreamValid();
 }
@@ -82,7 +82,7 @@ hkBool hkMatrix3::isOk_00cd4af0() const
 // @fnv 0x00cd4b50
 const hkMatrix3& __cdecl hkMatrix3::GetIdentityTransform() throw()
 {
-    return DAT_01268370;
+    return g_kIdentityTransformC8C;
 }
 
 static inline void matrixSwap(float& a, float& b)
@@ -99,13 +99,13 @@ void hkMatrix3::transpose() throw()
     matrixSwap(m_kColumn2.m_f[1], m_kColumn1.m_f[2]);
 }
 
-struct S_00cd55a0
+struct ForwardInvertWithThreshold_Class
 {
     void ComputeInverseWithDeterminantThreshold();
 };
 // @fnv 0x00cd55a0
-// src: GUESS 0x00cd55a0 (confidence: low)
-void Object_ForwardCall_00cd55a0(S_00cd55a0* p)
+// src: GUESS 0x00cd55a0 (confidence: medium)
+void ForwardInvertWithThreshold(ForwardInvertWithThreshold_Class* p)
 {
     p->ComputeInverseWithDeterminantThreshold();
 }
@@ -140,7 +140,7 @@ class CMatrixOps
     unsigned char* CompareMatrixColumnsWithinTolerance(unsigned char* out, const Matrix3x4* temp, float epsilon);
 };
 // @fnv 0x00cd4e90
-// src: HAVOK_LIB 0x00cd4e90
+// src: XBOX_RETAIL_PDB 0x00cd4e90
 // pdb: hkMatrix3::isSymmetric | hkMatrix3.obj | retail, upstream name already matches, high
 // pdb params: epsilon
 // pdb locals: T
@@ -247,7 +247,7 @@ struct Mat34
 
 // Computes the c, s, p, q of a Jacobi rotation that zeroes a.m[p][q] of a 3x4 matrix, storing the result in outp.
 // @fnv 0x00cd5270
-// src: HAVOK_LIB 0x00cd5270
+// src: XBOX_DEBUG_PDB 0x00cd5270
 // pdb: _constructSchurMatrix | hkMatrix3.obj | debug, upstream name already matches, high
 // pdb params: M, p, q, S
 static __declspec(noinline) void _constructSchurMatrix(const Mat34& M, int q, int p, JacobiRot* S)
@@ -276,7 +276,7 @@ volatile int g_p5270;
 volatile int g_q5270;
 Mat34 g_m5270;
 JacobiRot g_r5270;
-void caller_cd5270()
+void constructSchurMatrix()
 {
     _constructSchurMatrix(g_m5270, g_q5270, g_p5270, &g_r5270);
 }
@@ -299,7 +299,7 @@ struct Mat
 
 // Computes the Euclidean norm of the 3x3 block formed by the first three entries of each row.
 // @fnv 0x00cd5340
-// src: HAVOK_LIB 0x00cd5340
+// src: XBOX_DEBUG_PDB 0x00cd5340
 // pdb: _frobeniusNorm | hkMatrix3.obj | debug, upstream name already matches, high
 // pdb params: M
 static __declspec(noinline) float _frobeniusNorm(const Mat* M)
@@ -321,7 +321,7 @@ float MatNorm(const Mat* m)
     return _frobeniusNorm(m) * 2.0f;
 }
 
-struct S_00cd53a0_Matrix3
+struct offDiagNorm_Matrix3
 {
     float m_col[3][4];
     float _offDiagNorm();
@@ -329,10 +329,10 @@ struct S_00cd53a0_Matrix3
 
 // Computes the Frobenius norm of the 3x3 matrix by summing the squares of the off-diagonal elements and returning the square root.
 // @fnv 0x00cd53a0
-// src: HAVOK_LIB 0x00cd53a0
+// src: XBOX_DEBUG_PDB 0x00cd53a0
 // pdb: _offDiagNorm | hkMatrix3.obj | debug, object-file gap fill, medium
 // pdb params: M
-float S_00cd53a0_Matrix3::_offDiagNorm()
+float offDiagNorm_Matrix3::_offDiagNorm()
 {
     float sum = 0.0f;
     for (int i = 0; i < 3; i++)
@@ -355,7 +355,7 @@ __forceinline float& hkMatrix3::operator()(int row, int col)
 
 // Finds the element with the largest absolute value in the upper triangle of m and stores its row and column indices.
 // @fnv 0x00cd5400
-// src: HAVOK_LIB 0x00cd5400
+// src: XBOX_DEBUG_PDB 0x00cd5400
 // pdb: _findLargestOffDiagEntry | hkMatrix3.obj | debug, upstream name already matches, high
 // pdb params: M, p, q
 static void _findLargestOffDiagEntry(hkMatrix3& M, int& p, int& q)
@@ -416,7 +416,7 @@ struct MProduct
 };
 // Computes the matrix product of a and b, storing the result in columns.
 // @fnv 0x00cd55b0
-// src: XBOX_PDB 0x00cd55b0
+// src: XBOX_DEBUG_PDB 0x00cd55b0
 // pdb: hkMatrix3::setMul | hkMatrix3.obj | debug, upstream name already matches, high
 // pdb params: aTb, bTc
 void MProduct::hkMatrix3_setMul(const MProduct& aTb, const MProduct& bTc)
@@ -472,14 +472,14 @@ static __declspec(noinline) void hkMatrix3_InitializeIdentityMatrixAndSelectedVa
     apMatrix->m[src->unk0C * 5] = src->unk00;
 }
 
-void S00cd54d0_wrap(const SrcRec* src, Matrix34* dest)
+void hkMatrix3_InitializeIdentityMatrixAndSelectedValues_wrap(const SrcRec* src, Matrix34* dest)
 {
     hkMatrix3_InitializeIdentityMatrixAndSelectedValues(dest, src);
 }
 
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
 
-struct S00cd4cc0_V
+struct SetDiagonalElements_V
 {
     LocalM128 q;
     __forceinline void set(float a, float b, float c, float d = 0.0f)
@@ -493,9 +493,9 @@ struct S00cd4cc0_V
 void hkMatrix3::SetDiagonalElements(const hkVector4& r) throw()
 {
     const float* apVec = r.m_f;
-    reinterpret_cast<S00cd4cc0_V&>(m_kColumn0).set(0.0f, apVec[2], -apVec[1]);
-    reinterpret_cast<S00cd4cc0_V&>(m_kColumn1).set(-apVec[2], 0.0f, apVec[0]);
-    reinterpret_cast<S00cd4cc0_V&>(m_kColumn2).set(apVec[1], -apVec[0], 0.0f);
+    reinterpret_cast<SetDiagonalElements_V&>(m_kColumn0).set(0.0f, apVec[2], -apVec[1]);
+    reinterpret_cast<SetDiagonalElements_V&>(m_kColumn1).set(-apVec[2], 0.0f, apVec[0]);
+    reinterpret_cast<SetDiagonalElements_V&>(m_kColumn2).set(apVec[1], -apVec[0], 0.0f);
 }
 
 extern "C" double __cdecl fabs(double);
@@ -505,7 +505,7 @@ extern "C" LocalM128 _mm_load_ss(const float* p);
 extern "C" void _mm_store_ss(float* p, LocalM128 a);
 extern "C" LocalM128 _mm_div_ss(LocalM128 a, LocalM128 b);
 
-extern float DAT_01012068;
+extern float kFloat_1;
 
 struct MatrixInverseVector
 {
@@ -545,8 +545,8 @@ static __forceinline MatrixInverseVector& inverseColumn(hkMatrix3& m, int i)
 
 // Computes the inverse via cofactor columns, returning 0 on success.
 // @fnv 0x00cd4f10
-// src: XBOX_PDB 0x00cd4f10
-int hkMatrix3::invert_00cd4f10(float epsilon)
+// src: GUESS 0x00cd4f10 (confidence: high)
+int hkMatrix3::InvertMatrix(float epsilon)
 {
     MatrixInverseVector r0;
     r0.setCross(inverseColumn(*this, 1), inverseColumn(*this, 2));
@@ -561,7 +561,7 @@ int hkMatrix3::invert_00cd4f10(float epsilon)
 
     if ((float)fabs(d) > epsilon * epsilon * epsilon)
     {
-        LocalM128 dinv = _mm_div_ss(_mm_load_ss(&DAT_01012068), det);
+        LocalM128 dinv = _mm_div_ss(_mm_load_ss(&kFloat_1), det);
         inverseColumn(*this, 0).setMul4(dinv, r0);
         inverseColumn(*this, 1).setMul4(dinv, r1);
         inverseColumn(*this, 2).setMul4(dinv, r2);
@@ -576,8 +576,8 @@ extern "C" LocalM128 _mm_add_ss(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_load_ss(const float* p);
 extern "C" void _mm_store_ss(float* p, LocalM128 a);
 
-extern double DAT_010cb418;
-extern float DAT_010cb414;
+extern double kDouble_1p69407em21;
+extern float kFloat_1p69407em21;
 
 struct InvScale
 {
@@ -623,7 +623,7 @@ struct hkVecInv
 // Computes three column cross products, substitutes a value when the determinant is below a threshold, then scales the columns by its reciprocal.
 // @fnv 0x00cd5050
 // src: GUESS 0x00cd5050 (confidence: medium)
-void S_00cd55a0::ComputeInverseWithDeterminantThreshold()
+void ForwardInvertWithThreshold_Class::ComputeInverseWithDeterminantThreshold()
 {
     hkMatrix3* m = (hkMatrix3*)this;
     hkVecInv r0;
@@ -633,8 +633,8 @@ void S_00cd55a0::ComputeInverseWithDeterminantThreshold()
     hkVecInv r2;
     r2.setCross(reinterpret_cast<hkVecInv&>(m->getColumn(0)), reinterpret_cast<hkVecInv&>(m->getColumn(1)));
     float det = reinterpret_cast<hkVecInv&>(m->getColumn(0)).dot3(r0);
-    if (det < DAT_010cb418)
-        det = DAT_010cb414;
+    if (det < kDouble_1p69407em21)
+        det = kFloat_1p69407em21;
     float fInvDet = 1.0f / det;
     InvScale d(fInvDet);
     reinterpret_cast<hkVecInv&>(m->getColumn(0)).scale(d, r0);
@@ -689,10 +689,10 @@ class DiagMat
     int DiagonalizeMatrixJacobi(DiagMat& vectors, DiagVec& values, int maxIter, float epsilon) const;
     void hkMatrix3f_mul(const DiagMat& other);
     void hkMatrix3_setMul(const DiagMat& aTb, const DiagMat& bTc);
-    void FUN_00cd4b60();
+    void transpose_00cd4b60();
     float offnorm()
     {
-        return ((S_00cd53a0_Matrix3*)this)->_offDiagNorm();
+        return ((offDiagNorm_Matrix3*)this)->_offDiagNorm();
     }
     float& at(int row, int col)
     {
@@ -729,7 +729,7 @@ int DiagMat::DiagonalizeMatrixJacobi(DiagMat& apEigenvectors, DiagVec& apEigenva
         DiagMat jacobi;
         hkMatrix3_InitializeIdentityMatrixAndSelectedValues((Matrix34*)&jacobi, (const SrcRec*)&rotation);
         DiagMat transposed(jacobi);
-        transposed.FUN_00cd4b60();
+        transposed.transpose_00cd4b60();
         current.hkMatrix3f_mul(jacobi);
         current.hkMatrix3_setMul(transposed, current);
         apEigenvectors.hkMatrix3f_mul(jacobi);
@@ -742,14 +742,14 @@ int DiagMat::DiagonalizeMatrixJacobi(DiagMat& apEigenvectors, DiagVec& apEigenva
     return 0;
 }
 
-extern const float DAT_01011d78;
+extern const float g_fZeroE36120_01011d78;
 
 // @fnv 0x00cd51c0
 hkSimdReal hkMatrix3::GetDeterminant() throw()
 {
-    LocalM128 a = _mm_setr_ps(m_kColumn0.m_f[1], m_kColumn1.m_f[1], m_kColumn2.m_f[1], DAT_01011d78);
-    LocalM128 b = _mm_setr_ps(m_kColumn0.m_f[2], m_kColumn1.m_f[2], m_kColumn2.m_f[2], DAT_01011d78);
-    LocalM128 v = _mm_setr_ps(m_kColumn0.m_f[0], m_kColumn1.m_f[0], m_kColumn2.m_f[0], DAT_01011d78);
+    LocalM128 a = _mm_setr_ps(m_kColumn0.m_f[1], m_kColumn1.m_f[1], m_kColumn2.m_f[1], g_fZeroE36120_01011d78);
+    LocalM128 b = _mm_setr_ps(m_kColumn0.m_f[2], m_kColumn1.m_f[2], m_kColumn2.m_f[2], g_fZeroE36120_01011d78);
+    LocalM128 v = _mm_setr_ps(m_kColumn0.m_f[0], m_kColumn1.m_f[0], m_kColumn2.m_f[0], g_fZeroE36120_01011d78);
 
     LocalM128 a4 = _mm_shuffle_ps(a, a, 0xD2);
     LocalM128 b3 = _mm_shuffle_ps(b, b, 0xC9);
@@ -817,12 +817,12 @@ void hkMatrix3::_setMul(const hkMatrix3& apLeft, const hkMatrix3& apRight)
 
 extern "C" LocalM128 _mm_load_ps(float const* p);
 
-struct FUN_00cd55b0_cls
+struct hkMatrix3_View
 {
     void hkMatrix3_setMul(const void* aTb, int bTc);
 };
 
-struct FUN_00cd5680_cls
+struct hkMatrix3f_mul_Class
 {
     LocalM128 m_v0;
     LocalM128 m_v1;
@@ -831,7 +831,7 @@ struct FUN_00cd5680_cls
     void hkMatrix3f_mul(int arg);
 };
 
-struct __declspec(align(16)) FUN_00cd5680_tmp
+struct __declspec(align(16)) hkMatrix3f_mul_tmp
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -847,13 +847,13 @@ struct __declspec(align(16)) FUN_00cd5680_tmp
     unsigned int unk2C;
 };
 
-// Loads three 16-byte blocks from a temporary populated by FUN_00cd55b0 into m_v0, m_v1, and m_v2.
+// Loads three 16-byte blocks from a temporary populated by setMul into m_v0, m_v1, and m_v2.
 // @fnv 0x00cd5680
 // src: COMMUNITY 0x00cd5680
-void FUN_00cd5680_cls::hkMatrix3f_mul(int arg)
+void hkMatrix3f_mul_Class::hkMatrix3f_mul(int arg)
 {
-    FUN_00cd5680_tmp tmp;
-    ((FUN_00cd55b0_cls*)&tmp)->hkMatrix3_setMul(this, arg);
+    hkMatrix3f_mul_tmp tmp;
+    ((hkMatrix3_View*)&tmp)->hkMatrix3_setMul(this, arg);
     this->m_v0 = _mm_load_ps((float*)&tmp.unk00);
     this->m_v1 = _mm_load_ps((float*)&tmp.unk10);
     this->m_v2 = _mm_load_ps((float*)&tmp.unk20);
@@ -863,6 +863,7 @@ extern "C" LocalM128 _mm_load_ps(const float* p);
 
 // Adds the three columns of other to this matrix.
 // @fnv 0x00cd5140
+// src: GUESS 0x00cd5140 (confidence: high)
 void hkMatrix3::add(const hkMatrix3& other)
 {
     const LocalM128* apOther = reinterpret_cast<const LocalM128*>(&other);
@@ -898,9 +899,9 @@ void __cdecl hkMatrix3_MultiplyMatrixColumns(float* out, const float* apMatrix, 
     }
 }
 
-__declspec(selectany) extern const float DAT_0104da4c = 1.1920929e-7f;
+__declspec(selectany) extern const float LC_EPS = 1.1920929e-7f;
 extern "C" void hkMatrix3_MultiplyMatrixColumns(void*, const void*, const void*);
-extern "C" void Object_ForwardCall_00cd55a0(void*);
+extern "C" void ForwardInvertWithThreshold(void*);
 
 class ChainScalar
 {
@@ -1211,7 +1212,7 @@ static __declspec(noinline) void Object_BuildChainJacobianMatrices(int aiRowCoun
             float& value = output[row].diag(i, i);
             value = chainMaximum(value, 1.1920929e-7f);
         }
-        Object_ForwardCall_00cd55a0(reinterpret_cast<void*>(&output[row].diag));
+        ForwardInvertWithThreshold(reinterpret_cast<void*>(&output[row].diag));
         output[row].upper.product(output[row].diag, matNext);
         matPrevious = matNext;
         upper = output[row].upper;

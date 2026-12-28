@@ -18,22 +18,22 @@
 // src/fallout_shared/pathfinding/pathinglosgridmap.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/pathinglosgridmap.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_006e0590_shell
+struct PathingLOSGridCell_Class
 {
-    void ForwardCall_006e0590();
+    void PathingLOSGridCell_Destruct();
 };
 
-struct FUN_006e10a0_shell
+struct BSSimpleArray_char_1024_Class
 {
     void BSSimpleArray_char_1024_dtor();
 };
 
 // @fnv 0x006e0590
-// src: GUESS 0x006e0590 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x006e0590
 // pdb: PathingLOSGridCell::~PathingLOSGridCell | PathingLOSGridMap.obj | debug, object-file gap fill, medium
-void FUN_006e0590_shell::ForwardCall_006e0590()
+void PathingLOSGridCell_Class::PathingLOSGridCell_Destruct()
 {
-    ((FUN_006e10a0_shell*)(reinterpret_cast<char*>(this) + 4))->BSSimpleArray_char_1024_dtor();
+    ((BSSimpleArray_char_1024_Class*)(reinterpret_cast<char*>(this) + 4))->BSSimpleArray_char_1024_dtor();
 }
 
 // @fnv 0x006a62f0
@@ -44,6 +44,7 @@ signed char& __thiscall BSSimpleArray<signed char>::GetAt(unsigned int index)
 }
 
 // @fnv 0x006e0ed0
+// src: XBOX_DEBUG_PDB 0x006e0ed0
 // pdb: BSSimpleArray<char,1024>::GetAt | PathingLOSGridMap.obj | debug, call graph, high
 // pdb params: aiIndex
 template <>
@@ -53,7 +54,7 @@ signed char& __thiscall BSSimpleArray<signed char>::GetElement(unsigned int aiIn
 }
 
 
-struct FUN_006e08f0_shell
+struct GetNavMesh_Class
 {
     NavMeshInfo* m_pNavMeshInfo;
     bool PathingLOSGrid_GetNavMesh(NavMeshPtr& spRetNavMesh);
@@ -61,10 +62,10 @@ struct FUN_006e08f0_shell
 
 // Checks whether the object at offset 16 is non-null and, if so, delegates to its NavMeshInfo method with aArg.
 // @fnv 0x006e08f0
-// src: COMMUNITY 0x006e08f0
+// src: XBOX_DEBUG_PDB 0x006e08f0
 // pdb: PathingLOSGrid::GetNavMesh | PathingLOSGridMap.obj | debug, upstream name already matches, high
 // pdb params: spRetNavMesh
-bool FUN_006e08f0_shell::PathingLOSGrid_GetNavMesh(NavMeshPtr& spRetNavMesh)
+bool GetNavMesh_Class::PathingLOSGrid_GetNavMesh(NavMeshPtr& spRetNavMesh)
 {
     if (reinterpret_cast<void**>(this)[4] == 0)
         return false;
@@ -72,65 +73,67 @@ bool FUN_006e08f0_shell::PathingLOSGrid_GetNavMesh(NavMeshPtr& spRetNavMesh)
 }
 
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_006e02a0, then frees this with _delete when flags has bit 0 set, and returns this.
+// Calls PathingLOSGridMap_Destruct, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x006e0270
+// src: EXE 0x006e0270
 // pdb: PathingLOSGridMap::`scalar deleting destructor' | PathingLOSGridMap.obj | retail, vtable slot, high
-void* __thiscall PathingLOSGridMap::FUN_006e0270(unsigned int flags)
+void* __thiscall PathingLOSGridMap::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_006e02a0();
+    this->PathingLOSGridMap_Destruct();
     if (flags & 1)
         _delete(this, 0x54);
     return this;
 }
 
 void __cdecl operator delete(void*);
-// Calls FUN_006e04b0, frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls PathingLOSGrid_View, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x006e0480
+// src: GUESS 0x006e0480 (confidence: high)
 // pdb: PathingLOSGrid::`scalar deleting destructor' | PathingLOSGridMap.obj | debug, object-file gap fill, medium
-void* __thiscall PathingLOSGridMap::FUN_006e0480(unsigned int flags)
+void* __thiscall PathingLOSGridMap::DeletePathingLOSGrid_Class(unsigned int flags)
 {
-    FUN_006e04b0();
+    PathingLOSGrid_View();
     if (flags & 1)
         ::operator delete(this);
     return this;
 }
 
-struct FUN_006e0560_shell : FUN_006e0590_shell
+struct DestroyIfFlagged_Class : PathingLOSGridCell_Class
 {
     void* __thiscall DestroyIfFlagged(unsigned int);
 };
 // @fnv 0x006e0560
 // pdb: PathingLOSGridCell::`scalar deleting destructor' | PathingLOSGridMap.obj | debug, object-file gap fill, medium
-void* __thiscall FUN_006e0560_shell::DestroyIfFlagged(unsigned int flags)
+void* __thiscall DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    ForwardCall_006e0590();
+    PathingLOSGridCell_Destruct();
     if (flags & 1)
         ::operator delete(this);
     return this;
 }
 
 
-struct FUN_006dfe90_shell
+struct SetLocationSeen_Class
 {
     bool __thiscall PathingLOSGrid_SetLocationSeen(BSAudio*, bool);
 };
-struct FUN_006e0bc0_shell
+struct SetLocationSeen_Class_006e0bc0
 {
     bool __thiscall PathingLOSGridMap_SetLocationSeen(BSAudio* arLocation, bool abSeen);
 };
 // @fnv 0x006e0bc0
-// src: XBOX_PDB 0x006e0bc0
+// src: XBOX_RETAIL_PDB 0x006e0bc0
 // pdb: PathingLOSGridMap::SetLocationSeen | PathingLOSGridMap.obj | retail, upstream name already matches, high
 // pdb params: arLocation, abSeen
 // pdb locals: pinfo, pgrid
-bool __thiscall FUN_006e0bc0_shell::PathingLOSGridMap_SetLocationSeen(BSAudio* arLocation, bool abSeen)
+bool __thiscall SetLocationSeen_Class_006e0bc0::PathingLOSGridMap_SetLocationSeen(BSAudio* arLocation, bool abSeen)
 {
     void* pTopic = arLocation->GetAudioBackendData();
     if (!pTopic || ((PathingLocation*)arLocation)->GetShortValueAtOffset24() == 0xFFFF)
         return false;
     unsigned int key = 0;
     if (((DummyPointerMap*)((char*)this + 8))->GetAt(*(GO*)pTopic, key))
-        return ((FUN_006dfe90_shell*)key)->PathingLOSGrid_SetLocationSeen(arLocation, abSeen);
+        return ((SetLocationSeen_Class*)key)->PathingLOSGrid_SetLocationSeen(arLocation, abSeen);
     return false;
 }
 
@@ -138,39 +141,40 @@ extern "C"
 {
     void __declspec(dllimport) __stdcall vprintf(const char*, void*);
 }
-extern int DAT_0106cef8;
+extern int BSSimpleArray_PAVPathingLOSGridCell_vtable;
 struct AX
 {
     void __thiscall BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
 };
-struct FUN_006e1020_shell : AX
+struct BSSimpleArray_PathingLOSGridCell_1024_View : AX
 {
-    FUN_006e1020_shell* __thiscall BSSimpleArray_PathingLOSGridCell_1024_BSSimpleArray_PathingLOSGridCell_1024();
+    BSSimpleArray_PathingLOSGridCell_1024_View* __thiscall BSSimpleArray_PathingLOSGridCell_1024_BSSimpleArray_PathingLOSGridCell_1024();
 };
-// Sets the object's vtable pointer to DAT_0106cef8, calls FUN_006b3eb0 with 0, 0, and returns this.
+// Sets the object's vtable pointer to BSSimpleArray_PAVPathingLOSGridCell_vtable, calls BSSimpleArray_float_1024_InitialSetup with 0, 0, and returns this.
 // @fnv 0x006e1020
-// src: COMMUNITY 0x006e1020
+// src: XBOX_DEBUG_PDB 0x006e1020
 // pdb: BSSimpleArray<PathingLOSGridCell *,1024>::BSSimpleArray<PathingLOSGridCell *,1024> | PathingLOSGridMap.obj | debug, call graph, medium
-FUN_006e1020_shell* __thiscall FUN_006e1020_shell::BSSimpleArray_PathingLOSGridCell_1024_BSSimpleArray_PathingLOSGridCell_1024()
+BSSimpleArray_PathingLOSGridCell_1024_View* __thiscall BSSimpleArray_PathingLOSGridCell_1024_View::BSSimpleArray_PathingLOSGridCell_1024_BSSimpleArray_PathingLOSGridCell_1024()
 {
-    *reinterpret_cast<unsigned int**>(this) = reinterpret_cast<unsigned int*>(&DAT_0106cef8);
+    *reinterpret_cast<unsigned int**>(this) = reinterpret_cast<unsigned int*>(&BSSimpleArray_PAVPathingLOSGridCell_vtable);
     BSSimpleArray_float_1024_InitialSetup(0, 0);
     return this;
 }
 
-struct FUN_006e0190
+struct PathingLOSGridCell
 {
     unsigned char b0;
     char pad[3];
     BSSimpleArray<signed char> m;
     int i14;
     int i18;
-    FUN_006e0190();
+    PathingLOSGridCell();
 };
 // Initializes the embedded object, sets b0 and i14 to 0 and i18 to -1.
 // @fnv 0x006e0190
+// src: XBOX_DEBUG_PDB 0x006e0190
 // pdb: PathingLOSGridCell::PathingLOSGridCell | PathingLOSGridMap.obj | debug, object-file gap fill, medium
-FUN_006e0190::FUN_006e0190()
+PathingLOSGridCell::PathingLOSGridCell()
 {
     b0 = 0;
     i14 = 0;
@@ -178,12 +182,13 @@ FUN_006e0190::FUN_006e0190()
 }
 
 // @fnv 0x006e05b0
+// src: XBOX_DEBUG_PDB 0x006e05b0
 // pdb: PathingLOSGridMap::ClearSeen | PathingLOSGridMap.obj | debug, object-file gap fill, medium
 void __thiscall PathingLOSGridMap::Reset()
 {
     m_fCellSize = 0.0f;
     ClearMap();
-    Initialize_006e0320(&m_1C, fRadius);
+    Initialize(&m_1C, fRadius);
 }
 
 void* __cdecl operator new(unsigned int);
@@ -191,17 +196,17 @@ struct SetAtHelper
 {
     void SetAt(unsigned int, unsigned int);
 };
-struct FUN_006e0e80
+struct PathingLOSGrid_Class_006e0e80
 {
     char d[0x14];
-    FUN_006e0e80();
+    PathingLOSGrid_Class_006e0e80();
 };
-struct FUN_006e0480
+struct DeletePathingLOSGrid_Class
 {
-    ~FUN_006e0480();
+    ~DeletePathingLOSGrid_Class();
     void Lst0044_Data00D4_Arr0004_Load(BGSLoadFormBuffer*);
 };
-struct FUN_006e0d20_t
+struct Lst0044_Data00D4_Load_Class
 {
     void Lst0044_Data00D4_Load(BGSLoadFormBuffer* apLoadGameBuffer);
 };
@@ -212,13 +217,13 @@ struct FUN_006e0d20_t
 // pdb note: debug build links it to PathingLOSGridMap::LoadGame
 // pdb params: apNavMeshInfo
 // pdb locals: spmesh
-void FUN_006e0d20_t::Lst0044_Data00D4_Load(BGSLoadFormBuffer* apLoadGameBuffer)
+void Lst0044_Data00D4_Load_Class::Lst0044_Data00D4_Load(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     unsigned int isaveGameCount = apLoadGameBuffer->ReadElementCount();
     for (unsigned int iloop = 0; iloop < isaveGameCount; iloop++)
     {
         bool bremove = false;
-        FUN_006e0480* ppathingLOSGrid = (FUN_006e0480*)new FUN_006e0e80;
+        DeletePathingLOSGrid_Class* ppathingLOSGrid = (DeletePathingLOSGrid_Class*)new PathingLOSGrid_Class_006e0e80;
         unsigned int inavmeshID;
         apLoadGameBuffer->ReadFormIdentifier(static_cast<void*>(&inavmeshID));
         ppathingLOSGrid->Lst0044_Data00D4_Arr0004_Load(apLoadGameBuffer);
@@ -235,37 +240,38 @@ void FUN_006e0d20_t::Lst0044_Data00D4_Load(BGSLoadFormBuffer* apLoadGameBuffer)
     ((PathingLocation*)((char*)this + 0x1c))->LoadGame(apLoadGameBuffer);
 }
 
-struct FUN_00aa6060_shell
+struct BSReadWriteLock
 {
     void __thiscall AcquireLock();
 };
 class PathingLOSGrid;
 // RTTI: the map at 8 is NiTMap<unsigned int,PathingLOSGrid *> (vftable 0x0106ceb8).
 typedef NiTMap<unsigned int, PathingLOSGrid*> PathingLOSGridTable;
-struct FUN_00aa62e0_shell
+struct BSReadWriteLock_View
 {
     void __thiscall BSReadWriteLock_UnlockWrite();
 };
-// Calls AcquireLock on the object at offset 0x4c, deletes every value in the map at offset 8, then calls RemoveAll and FUN_00aa62e0.
+// Calls AcquireLock on the object at offset 0x4c, deletes every value in the map at offset 8, then calls RemoveAll and UnlockWrite.
 // @fnv 0x006e03e0
+// src: XBOX_DEBUG_PDB 0x006e03e0
 // pdb: PathingLOSGridMap::Clear | PathingLOSGridMap.obj | debug, object-file gap fill, medium
 // pdb locals: it, inavmeshID, pgrid
 void PathingLOSGridMap::ClearMap()
 {
-    ((FUN_00aa6060_shell*)((char*)this + 0x4c))->AcquireLock();
+    ((BSReadWriteLock*)((char*)this + 0x4c))->AcquireLock();
     void* position = ((PathingLOSGridTable*)((char*)this + 8))->GetFirstPos();
     while (position)
     {
         unsigned int key = 0;
-        ::FUN_006e0480* value = 0;
+        ::DeletePathingLOSGrid_Class* value = 0;
         ((PathingLOSGridTable*)((char*)this + 8))->GetNext(position, key, (PathingLOSGrid*&)value);
         delete value;
     }
     ((PathingLOSGridTable*)((char*)this + 8))->RemoveAll();
-    ((FUN_00aa62e0_shell*)((char*)this + 0x4c))->BSReadWriteLock_UnlockWrite();
+    ((BSReadWriteLock_View*)((char*)this + 0x4c))->BSReadWriteLock_UnlockWrite();
 }
 
-struct FUN_006df9c0_shell
+struct PathingLOSGridCell_View
 {
     unsigned char m_byte;
     unsigned char pad[3];
@@ -275,13 +281,13 @@ struct FUN_006df9c0_shell
     void __thiscall PathingLOSGridCell_SaveGame(BGSSaveGameBuffer*);
 };
 
-// Saves the byte, a 4-byte value at offset 0x18, and, when m_byte is zero, the count and each element returned by FUN_006e0ed0.
+// Saves the byte, a 4-byte value at offset 0x18, and, when m_byte is zero, the count and each element returned by GetAt.
 // @fnv 0x006df9c0
 // src: XBOX_DEBUG_PDB 0x006df9c0
 // pdb: PathingLOSGridCell::SaveGame | PathingLOSGridMap.obj | debug, call graph, high
 // pdb params: apSaveGameBuffer
 // pdb locals: isaveGameCount, i, cindex
-void __thiscall FUN_006df9c0_shell::PathingLOSGridCell_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
+void __thiscall PathingLOSGridCell_View::PathingLOSGridCell_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveData(this, 1, 0);
     apSaveGameBuffer->SaveData((void*)((char*)this + 0x18), 4, 0);
@@ -315,6 +321,7 @@ struct FormLoadEntry
 
 // Reads a byte and four bytes into the object, then, if the flag is unset, reads a count and that many single bytes into indexed entries.
 // @fnv 0x006dfa70
+// src: XBOX_DEBUG_PDB 0x006dfa70
 // pdb: PathingLOSGridCell::LoadGame | PathingLOSGridMap.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: isaveGameCount, i, cindex
@@ -390,27 +397,28 @@ struct Lock
     void Leave();
 };
 
-struct FUN_006e0730
+struct PathingLOSGrid_Class
 {
     unsigned char data[20];
-    FUN_006e0730(NiPointer<NavMesh>*);
+    PathingLOSGrid_Class(NiPointer<NavMesh>*);
 };
 
-struct FUN_006dfba0_shell
+struct Setup_Class
 {
     void __thiscall RebuildFromNavMesh(NiPointer<NavMesh>*);
 };
 
-struct FUN_006e05f0_shell
+struct Setup_Class_006e05f0
 {
     bool __thiscall AddNavMeshes(BSSimpleArray<NiPointer<NavMesh> >*);
 };
 
 // @fnv 0x006e05f0
+// src: XBOX_DEBUG_PDB 0x006e05f0
 // pdb: PathingLOSGridMap::Setup | PathingLOSGridMap.obj | debug, object-file gap fill, medium
 // pdb params: aNavMeshes
 // pdb locals: i, spmesh, pgrid
-bool FUN_006e05f0_shell::AddNavMeshes(BSSimpleArray<NiPointer<NavMesh> >* aArg)
+bool Setup_Class_006e05f0::AddNavMeshes(BSSimpleArray<NiPointer<NavMesh> >* aArg)
 {
     reinterpret_cast<Lock*>(reinterpret_cast<unsigned char*>(this) + 0x4c)->Enter();
 
@@ -420,17 +428,17 @@ bool FUN_006e05f0_shell::AddNavMeshes(BSSimpleArray<NiPointer<NavMesh> >* aArg)
         unsigned int navMeshID = 0;
 
         if (!reinterpret_cast<DummyPointerMap*>(reinterpret_cast<unsigned char*>(this) + 8)
-                 ->GetAt(reinterpret_cast<NavMesh*>(static_cast<unsigned int>(reinterpret_cast<GO&>(ptrNavMesh2)))->GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
+                 ->GetAt(reinterpret_cast<NavMesh*>(static_cast<unsigned int>(reinterpret_cast<GO&>(ptrNavMesh2)))->GetFormID_0084e3a0_2(),
                          navMeshID))
         {
-            navMeshID = reinterpret_cast<unsigned int>(new FUN_006e0730(&ptrNavMesh2));
+            navMeshID = reinterpret_cast<unsigned int>(new PathingLOSGrid_Class(&ptrNavMesh2));
 
             reinterpret_cast<SetAtHelper*>(reinterpret_cast<unsigned char*>(this) + 8)
-                ->SetAt(reinterpret_cast<NavMesh*>(static_cast<unsigned int>(reinterpret_cast<GO&>(ptrNavMesh2)))->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), navMeshID);
+                ->SetAt(reinterpret_cast<NavMesh*>(static_cast<unsigned int>(reinterpret_cast<GO&>(ptrNavMesh2)))->GetFormID_0084e3a0_2(), navMeshID);
         }
         else
         {
-            reinterpret_cast<FUN_006dfba0_shell*>(navMeshID)->RebuildFromNavMesh(
+            reinterpret_cast<Setup_Class*>(navMeshID)->RebuildFromNavMesh(
                 reinterpret_cast<NiPointer<NavMesh>*>(&ptrNavMesh2));
         }
     }
@@ -441,7 +449,7 @@ bool FUN_006e05f0_shell::AddNavMeshes(BSSimpleArray<NiPointer<NavMesh> >* aArg)
 
 struct IndexList
 {
-    unsigned int __thiscall FUN_0044ddc0();
+    unsigned int __thiscall GetFlags_0044ddc0_2();
     unsigned short* __thiscall BSSimpleArray_unsigned_short_1024_GetAt(unsigned int index);
 };
 
@@ -451,7 +459,7 @@ struct NavMeshLookup
 {
     NavMeshLookup* __thiscall Modelloader_GetReferencedThis();
     unsigned char* __thiscall GetTriangleScore(NavMeshLookup* rhs);
-    bool __thiscall FUN_0069ad00(NavMeshKey* aReturnNavMeshPtr);
+    bool __thiscall GetNavMesh(NavMeshKey* aReturnNavMeshPtr);
     IndexList* __thiscall NavMesh_GetTrianglesForGridCell(unsigned int identifier);
 };
 
@@ -465,7 +473,7 @@ struct NavMeshKey
 
 typedef BSSimpleArray<signed char> NavMeshResults;
 
-struct FUN_006df440_owner
+struct InitFromLookup_owner
 {
     union
     {
@@ -480,14 +488,14 @@ struct FUN_006df440_owner
 
 // Copies bytes indexed by the lookup's index list into results, clears valid if any byte is <=0 or 0x7f, and returns false on missing data.
 // @fnv 0x006df440
-bool FUN_006df440_owner::InitFromLookup(NavMeshLookup* apLookup)
+bool InitFromLookup_owner::InitFromLookup(NavMeshLookup* apLookup)
 {
     unsigned char* const bytes = apLookup->Modelloader_GetReferencedThis()->GetTriangleScore(lookup->Modelloader_GetReferencedThis());
     if (!bytes)
         return false;
 
     NavMeshKey key;
-    if (!lookup->FUN_0069ad00(&key))
+    if (!lookup->GetNavMesh(&key))
         return false;
 
     IndexList* const indices = key.Modelloader_GetReferencedThis()->NavMesh_GetTrianglesForGridCell(identifier);
@@ -495,10 +503,10 @@ bool FUN_006df440_owner::InitFromLookup(NavMeshLookup* apLookup)
         return false;
 
     results.Clear(false);
-    results.SetSize(indices->FUN_0044ddc0(), true);
+    results.SetSize(indices->GetFlags_0044ddc0_2(), true);
     valid = true;
 
-    for (unsigned int index = 0; index < indices->FUN_0044ddc0(); ++index)
+    for (unsigned int index = 0; index < indices->GetFlags_0044ddc0_2(); ++index)
     {
         results.GetAt(index) = bytes[*indices->BSSimpleArray_unsigned_short_1024_GetAt(index)];
         if (results.GetAt(index) <= 0 || results.GetAt(index) == 0x7f)
@@ -535,11 +543,11 @@ class B6E01D0Matrix
     float m_afEntry2;
 };
 
-class FUN_006e01d0_cls : public NiRefObject
+class PathingLOSGridMap_View : public NiRefObject
 {
   public:
-    FUN_006e01d0_cls();
-    virtual ~FUN_006e01d0_cls();
+    PathingLOSGridMap_View();
+    virtual ~PathingLOSGridMap_View();
 
     B6E01D0Array m_kNodeArray;
     float m_fCost;
@@ -551,8 +559,9 @@ class FUN_006e01d0_cls : public NiRefObject
 
 // Constructs the solution object, initializing its array with grow-by 0x25 and zeroing cost, time and related floats.
 // @fnv 0x006e01d0
+// src: XBOX_DEBUG_PDB 0x006e01d0
 // pdb: PathingLOSGridMap::PathingLOSGridMap | PathingLOSGridMap.obj | debug, object-file gap fill, medium
-FUN_006e01d0_cls::FUN_006e01d0_cls() : m_kNodeArray(0x25), m_fCost(0.0f), m_fHitDistance(0.0f), m_fTime(0.0f)
+PathingLOSGridMap_View::PathingLOSGridMap_View() : m_kNodeArray(0x25), m_fCost(0.0f), m_fHitDistance(0.0f), m_fTime(0.0f)
 {}
 
 struct Loc14
@@ -578,11 +587,11 @@ unsigned char __cdecl Pathing_FindConnectedNavmeshesForLocation(void* aLocation,
 
 
 // @fnv 0x006e0320
-// src: COMMUNITY 0x006e0320
+// src: XBOX_RETAIL_PDB 0x006e0320
 // pdb: PathingLOSGridMap::Initialize | PathingLOSGridMap.obj | retail, object-file run extension, high
 // pdb params: arCenter, afRadius
 // pdb locals: navmeshes
-void PathingLOSGridMap::Initialize_006e0320(void* arCenter, float afRadius)
+void PathingLOSGridMap::Initialize(void* arCenter, float afRadius)
 {
     reinterpret_cast<Sub4c*>(reinterpret_cast<char*>(this) + 0x4c)->AcquireLock();
     *reinterpret_cast<PathingLocation*>(&m_1C) = *static_cast<const PathingLocation*>(arCenter);
@@ -590,7 +599,7 @@ void PathingLOSGridMap::Initialize_006e0320(void* arCenter, float afRadius)
     Loc14 locResult;
     if (Pathing_FindConnectedNavmeshesForLocation(&m_1C, afRadius, &locResult) != 0)
     {
-        reinterpret_cast<FUN_006e05f0_shell*>(this)->AddNavMeshes(
+        reinterpret_cast<Setup_Class_006e05f0*>(this)->AddNavMeshes(
             reinterpret_cast<BSSimpleArray<NiPointer<NavMesh> >*>(&locResult));
     }
     else
@@ -676,6 +685,7 @@ struct LOSGridOwner
 };
 
 // @fnv 0x006e07a0
+// src: XBOX_DEBUG_PDB 0x006e07a0
 // pdb: PathingLOSGridMap::SetLOSMapFromSeenTriangles | PathingLOSGridMap.obj | debug, object-file gap fill, medium
 // pdb params: aspLOSMap
 // pdb locals: loadedNavMeshes, it, navMeshID, spmesh, pgrid
@@ -779,10 +789,10 @@ bool LOSGridUpdateState::UpdateFromNavMeshArray(const NiPointer<TriangleVisibili
     {
         NiPointer<NavMesh> spNavMesh2(arNavMeshArray->GetAt(i6));
         GridEntryX* pEntry = 0;
-        if (!kMap.GetAt(static_cast<NavMesh*>(spNavMesh2)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), pEntry))
+        if (!kMap.GetAt(static_cast<NavMesh*>(spNavMesh2)->GetFormID_0084e3a0_2(), pEntry))
         {
             pEntry = new GridEntryX(static_cast<NavMesh*>(spNavMesh2)->GetNavMeshInfo_0068efb0());
-            kMap.SetAt(static_cast<NavMesh*>(spNavMesh2)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), pEntry);
+            kMap.SetAt(static_cast<NavMesh*>(spNavMesh2)->GetFormID_0084e3a0_2(), pEntry);
         }
         pEntry->Update(arNavMeshArray);
     }
@@ -803,24 +813,25 @@ class C6E0A90List
     int unk0C;
 };
 
-class FUN_006e0a90 : public C6E0A90List
+class CopyConstructList_Class : public C6E0A90List
 {
   public:
-    FUN_006e0a90(const FUN_006e0a90& kOther);
+    CopyConstructList_Class(const CopyConstructList_Class& kOther);
 
-    void CopyFrom(const FUN_006e0a90& kOther);
+    void CopyFrom(const CopyConstructList_Class& kOther);
 
     int m_iArrayLength;
 };
 
 // @fnv 0x006e0a90
-FUN_006e0a90::FUN_006e0a90(const FUN_006e0a90& kOther)
+// src: GUESS 0x006e0a90 (confidence: medium)
+CopyConstructList_Class::CopyConstructList_Class(const CopyConstructList_Class& kOther)
 {
     m_iArrayLength = 0;
     CopyFrom(kOther);
 }
 
-struct FUN_006e0b00_cls
+struct GetValue_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -841,7 +852,7 @@ struct FUN_006e0b00_cls
 
 // Returns m_i30 divided by the sum of m_i30 and m_i34, or 1.0 when that sum is zero.
 // @fnv 0x006e0b00
-float FUN_006e0b00_cls::GetRatio()
+float GetValue_Class::GetRatio()
 {
     unsigned int total = m_i30 + m_i34;
     if (total != 0)
@@ -854,24 +865,24 @@ float FUN_006e0b00_cls::GetRatio()
     }
 }
 
-struct FUN_0044edb0_shell
+struct TESMain_GetThread_Class
 {
     void* __thiscall TESMain_GetThread();
 };
-struct FUN_00559450_shell
+struct RenderEffect_Class
 {
     void* __thiscall Modelloader_GetReferencedThis(unsigned int*);
 };
-struct FUN_00853130_shell
+struct GetAt_Class
 {
-    bool __thiscall FUN_00853130(void*);
+    bool __thiscall GetAt_00853130(void*);
 };
-struct FUN_006dfdc0_shell
+struct IsLocationSeen_Class_006dfdc0
 {
     bool __thiscall PathingLOSGrid_IsLocationSeen(void*);
 };
 
-struct FUN_006e0b50_cls
+struct IsLocationSeen_Class
 {
     unsigned char m_00[8];
     unsigned char m_08[0x10];
@@ -880,22 +891,22 @@ struct FUN_006e0b50_cls
 };
 
 // @fnv 0x006e0b50
-// src: XBOX_PDB 0x006e0b50
+// src: XBOX_RETAIL_PDB 0x006e0b50
 // pdb: PathingLOSGridMap::IsLocationSeen | PathingLOSGridMap.obj | retail, upstream name already matches, high
 // pdb params: arLocation
 // pdb locals: pinfo, pgrid
-bool __thiscall FUN_006e0b50_cls::PathingLOSGridMap_IsLocationSeen(void* arLocation)
+bool __thiscall IsLocationSeen_Class::PathingLOSGridMap_IsLocationSeen(void* arLocation)
 {
     unsigned int value;
-    void* pHolder = ((FUN_0044edb0_shell*)arLocation)->TESMain_GetThread();
+    void* pHolder = ((TESMain_GetThread_Class*)arLocation)->TESMain_GetThread();
     if (pHolder == 0 || ((PathingLocation*)arLocation)->GetShortValueAtOffset24() == 0xffff)
     {
         return false;
     }
     value = 0;
-    if (((FUN_00853130_shell*)((char*)this + 8))->FUN_00853130(((FUN_00559450_shell*)pHolder)->Modelloader_GetReferencedThis(&value)))
+    if (((GetAt_Class*)((char*)this + 8))->GetAt_00853130(((RenderEffect_Class*)pHolder)->Modelloader_GetReferencedThis(&value)))
     {
-        return ((FUN_006dfdc0_shell*)value)->PathingLOSGrid_IsLocationSeen(arLocation);
+        return ((IsLocationSeen_Class_006dfdc0*)value)->PathingLOSGrid_IsLocationSeen(arLocation);
     }
     return false;
 }
@@ -903,9 +914,9 @@ bool __thiscall FUN_006e0b50_cls::PathingLOSGridMap_IsLocationSeen(void* arLocat
 struct LoadBufferEx
 {
     unsigned int __thiscall StartVariableSizedValue();
-    void __thiscall FUN_00865db0(unsigned int aiFormID, unsigned int aiUnusuedMetaDataArg);
-    void __thiscall SaveVariableSizedValue_00865ff0(unsigned int aiVariableValue, unsigned int aiPosition);
-    void __thiscall FUN_00865e50(void* value, unsigned int size, unsigned int flags);
+    void __thiscall SaveFormID(unsigned int aiFormID, unsigned int aiUnusuedMetaDataArg);
+    void __thiscall BGSSaveGameBuffer_SaveVariableSizedValue(unsigned int aiVariableValue, unsigned int aiPosition);
+    void __thiscall SaveData_00865e50(void* value, unsigned int size, unsigned int flags);
 };
 struct PathingCell
 {
@@ -917,8 +928,8 @@ struct CellMap
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    void* __thiscall FUN_004b9ba0();
-    void __thiscall FUN_006b7f20(void*& position, unsigned int& key, PathingCell*& value);
+    void* __thiscall GetFirstPos_004b9ba0();
+    void __thiscall AddSwappedImpactData(void*& position, unsigned int& key, PathingCell*& value);
 };
 struct CellData
 {
@@ -946,27 +957,27 @@ void PathingGrid::SaveGame(LoadBufferEx* buffer)
 {
     unsigned int writtenCount = 0;
     unsigned int startOffset = buffer->StartVariableSizedValue();
-    void* position = cells.FUN_004b9ba0();
+    void* position = cells.GetFirstPos_004b9ba0();
     while (position != 0)
     {
         PathingCell* cell = 0;
         unsigned int key;
-        cells.FUN_006b7f20(position, key, cell);
+        cells.AddSwappedImpactData(position, key, cell);
         if (cell != 0)
         {
-            buffer->FUN_00865db0(key, 0);
+            buffer->SaveFormID(key, 0);
             cell->WriteToBuffer(buffer);
             writtenCount++;
         }
     }
-    buffer->SaveVariableSizedValue_00865ff0(writtenCount, startOffset);
-    buffer->FUN_00865e50(&unk18, 4, 0);
-    buffer->FUN_00865e50(&unk44, 4, 0);
-    buffer->FUN_00865e50(&unk48, 4, 0);
+    buffer->BGSSaveGameBuffer_SaveVariableSizedValue(writtenCount, startOffset);
+    buffer->SaveData_00865e50(&unk18, 4, 0);
+    buffer->SaveData_00865e50(&unk44, 4, 0);
+    buffer->SaveData_00865e50(&unk48, 4, 0);
     metadata.LoadGame(buffer);
 }
 
-struct Owner6df780
+struct UpdateNavMeshResults_Owner
 {
     bool valid;
     NavMeshResults results;
@@ -978,10 +989,10 @@ struct Owner6df780
 // pdb: PathingLOSGridCell::SetLocationSeen | PathingLOSGridMap.obj | debug, object-file run extension, low
 // pdb params: arLocation, abSeen
 // pdb locals: spmesh, ptriangles, i, striangle
-bool __thiscall Owner6df780::UpdateNavMeshResults(PathingLocation* a1, unsigned char a2)
+bool __thiscall UpdateNavMeshResults_Owner::UpdateNavMeshResults(PathingLocation* a1, unsigned char a2)
 {
     NavMeshKey key;
-    if (!lookup->FUN_0069ad00(&key))
+    if (!lookup->GetNavMesh(&key))
         return false;
     IndexList* list3 = key.Modelloader_GetReferencedThis()->NavMesh_GetTrianglesForGridCell(identifier);
     if (valid)
@@ -991,8 +1002,8 @@ bool __thiscall Owner6df780::UpdateNavMeshResults(PathingLocation* a1, unsigned 
         else
         {
             valid = false;
-            results.SetSize(list3->FUN_0044ddc0(), true);
-            for (unsigned int i = 0; i < list3->FUN_0044ddc0(); ++i)
+            results.SetSize(list3->GetFlags_0044ddc0_2(), true);
+            for (unsigned int i = 0; i < list3->GetFlags_0044ddc0_2(); ++i)
             {
                 unsigned short w = *list3->BSSimpleArray_unsigned_short_1024_GetAt(i);
                 if (w == a1->GetShortValueAtOffset24())
@@ -1005,9 +1016,9 @@ bool __thiscall Owner6df780::UpdateNavMeshResults(PathingLocation* a1, unsigned 
     }
     else
     {
-        if (list3->FUN_0044ddc0() != ((IndexList*)&results)->FUN_0044ddc0())
+        if (list3->GetFlags_0044ddc0_2() != ((IndexList*)&results)->GetFlags_0044ddc0_2())
             return false;
-        for (unsigned int i = 0; i < list3->FUN_0044ddc0(); ++i)
+        for (unsigned int i = 0; i < list3->GetFlags_0044ddc0_2(); ++i)
         {
             unsigned short w = *list3->BSSimpleArray_unsigned_short_1024_GetAt(i);
             if (w == a1->GetShortValueAtOffset24())
@@ -1042,23 +1053,24 @@ class E04B0Array
     unsigned int m_uiSize;
 };
 
-class FUN_006e04b0 : public E04B0Array
+class PathingLOSGrid_View : public E04B0Array
 {
   public:
-    ~FUN_006e04b0();
+    ~PathingLOSGrid_View();
 };
 
 // Destructor that iterates over the array and deletes each element pointer returned by GetAt.
 // @fnv 0x006e04b0
+// src: XBOX_DEBUG_PDB 0x006e04b0
 // pdb: PathingLOSGrid::~PathingLOSGrid | PathingLOSGridMap.obj | debug, object-file gap fill, medium
 // pdb locals: i
-FUN_006e04b0::~FUN_006e04b0()
+PathingLOSGrid_View::~PathingLOSGrid_View()
 {
     for (unsigned int i = 0; i < GetSize(); i++)
         delete GetAt(i);
 }
 
-namespace fnv_006e0730 {
+namespace fnv_PathingLOSGrid {
 class C6E0730List
 {
   public:
@@ -1071,46 +1083,47 @@ class C6E0730List
     int unk0C;
 };
 
-class FUN_006e0730 : public C6E0730List
+class PathingLOSGrid_Class : public C6E0730List
 {
   public:
-    FUN_006e0730(const FUN_006e0730& kOther);
+    PathingLOSGrid_Class(const PathingLOSGrid_Class& kOther);
 
-    void CopyFrom(const FUN_006e0730& aspNavMesh);
+    void CopyFrom(const PathingLOSGrid_Class& aspNavMesh);
 
     int m_iArrayLength;
 };
 
 // @fnv 0x006e0730
+// src: XBOX_DEBUG_PDB 0x006e0730
 // pdb: PathingLOSGrid::PathingLOSGrid | PathingLOSGridMap.obj | debug, object-file gap fill, medium
 // pdb params: aspNavMesh
-FUN_006e0730::FUN_006e0730(const FUN_006e0730& kOther)
+PathingLOSGrid_Class::PathingLOSGrid_Class(const PathingLOSGrid_Class& kOther)
 {
     m_iArrayLength = 0;
     CopyFrom(kOther);
 }
-}  // namespace fnv_006e0730
+}  // namespace fnv_PathingLOSGrid
 
 
 struct FormLoadEntry;
 
 
 
-// The approved header set does not yet contain NavMeshLookupView_00693d70.h.
+// The approved header set does not yet contain NavMeshInfoMap_NavMeshLookupView.h.
 // 0x00693d70 is the NavMeshInfoMap lookup (map at +0x1c), not the static Pathing utility.
-struct NavMeshLookupView_00693d70
+struct NavMeshInfoMap_NavMeshLookupView
 {
     NavMeshInfo* FindReferenceByFormId();
 };
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 int g_TES;
 
 // @fnv 0x006e0070
 // src: COMMUNITY 0x006e0070
 // pdb: PathingLOSGridMap::PathingLOSGridMap | PathingLOSGridMap.obj | retail, object-file run extension, low
 // pdb note: debug build links it to PathingLOSGrid::LoadGame
-void FUN_006e0480::Lst0044_Data00D4_Arr0004_Load(BGSLoadFormBuffer* apLoadGameBuffer)
+void DeletePathingLOSGrid_Class::Lst0044_Data00D4_Arr0004_Load(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     unsigned int inavmeshID;
 
@@ -1118,7 +1131,7 @@ void FUN_006e0480::Lst0044_Data00D4_Arr0004_Load(BGSLoadFormBuffer* apLoadGameBu
     apLoadGameBuffer->ReadFormIdentifier(static_cast<void*>(&inavmeshID));
 
     ((NavMeshInfo**)((char*)this + 0x10))[0] =
-        ((NavMeshLookupView_00693d70*)((TES*)g_TES)->GetActiveCell(inavmeshID))->FindReferenceByFormId();
+        ((NavMeshInfoMap_NavMeshLookupView*)((TES*)g_TES)->GetActiveCell(inavmeshID))->FindReferenceByFormId();
 
     {
         unsigned int isaveGameCount;
@@ -1134,7 +1147,7 @@ void FUN_006e0480::Lst0044_Data00D4_Arr0004_Load(BGSLoadFormBuffer* apLoadGameBu
                 FormLoadEntry** ppFormLoadEntry;
 
                 ppFormLoadEntry = &((BSSimpleArray<FormLoadEntry*>*)this)->GetAt((int)i);
-                *ppFormLoadEntry = (FormLoadEntry*)new FUN_006e0190();
+                *ppFormLoadEntry = (FormLoadEntry*)new PathingLOSGridCell();
 
                 (*ppFormLoadEntry)->LoadForm(apLoadGameBuffer);
                 ((TESConditionItem*)*ppFormLoadEntry)->SetObjectType((int)((NavMeshInfo**)((char*)this + 0x10))[0]);
@@ -1144,6 +1157,7 @@ void FUN_006e0480::Lst0044_Data00D4_Arr0004_Load(BGSLoadFormBuffer* apLoadGameBu
 }
 
 // @fnv 0x006e02a0
+// src: XBOX_RETAIL_PDB 0x006e02a0
 // pdb: PathingLOSGridMap::~PathingLOSGridMap | PathingLOSGridMap.obj | retail, upstream name already matches, high
 PathingLOSGridMap::~PathingLOSGridMap()
 {

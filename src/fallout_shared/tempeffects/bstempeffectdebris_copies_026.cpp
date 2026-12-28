@@ -11,12 +11,12 @@
 
 #include "bstempeffectdebris.h"
 
-struct Twin_007e6580 : public BSTempEffectDebris
+struct SetIsForegroundEffect_Twin : public BSTempEffectDebris
 {
     void SetIsForegroundEffect(bool foregroundElement);
 };
 // @fnv 0x007e6580
-void Twin_007e6580::SetIsForegroundEffect(bool foregroundElement)
+void SetIsForegroundEffect_Twin::SetIsForegroundEffect(bool foregroundElement)
 {
     m_bShouldDelete = foregroundElement;
 }

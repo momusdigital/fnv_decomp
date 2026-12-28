@@ -21,211 +21,211 @@
 
 extern int $SG3295;
 
-struct FUN_00401280_Class
+struct ScalarDeletingDestructor_Class
 {
     int* __thiscall retn_empty_string();
 };
 
 // @fnv 0x00401280
-// src: COMMUNITY 0x00401280
-int* __thiscall FUN_00401280_Class::retn_empty_string()
+// src: EXE 0x00401280
+int* __thiscall ScalarDeletingDestructor_Class::retn_empty_string()
 {
     return &$SG3295;
 }
 
-struct FUN_00401660_Class
+struct GetChunkSize_Class
 {
     unsigned int __thiscall GetField25C();
 };
 
 // @fnv 0x00401660
-unsigned int __thiscall FUN_00401660_Class::GetField25C()
+unsigned int __thiscall GetChunkSize_Class::GetField25C()
 {
     return *(unsigned int*)((char*)this + 0x25c);
 }
 
-struct FUN_004036b0_Class
+struct TES_QPlaceableWaterCount_Class
 {
     unsigned int __thiscall TES_QPlaceableWaterCount();
 };
 
 // @fnv 0x004036b0
 // src: XBOX_PDB 0x004036b0
-unsigned int __thiscall FUN_004036b0_Class::TES_QPlaceableWaterCount()
+unsigned int __thiscall TES_QPlaceableWaterCount_Class::TES_QPlaceableWaterCount()
 {
     return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0xb8);
 }
 
 struct Dummy
 {
-    void FUN_00404c00();
+    void SettingCollectionMap_Setting();
 };
 
-struct FUN_00404b70 : Dummy
+struct GameSettingCollection_Class : Dummy
 {
-    void ForwardCall_00404b70();
+    void GameSettingCollection_Destruct();
 };
 
 // @fnv 0x00404b70
-// src: GUESS 0x00404b70 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00404b70
 // pdb: GameSettingCollection::~GameSettingCollection | EffectItem.obj | debug, object-file gap fill, medium
-void FUN_00404b70::ForwardCall_00404b70()
+void GameSettingCollection_Class::GameSettingCollection_Destruct()
 {
-    FUN_00404c00();
+    SettingCollectionMap_Setting();
 }
 
-extern "C" void* DAT_01012188;
+extern "C" void* SettingCollection_VSetting_vtable;
 
-struct Twin_008d0360
+struct SettingCollection_Setting_Twin
 {
     bool GetBooleanValue();
-    void UpdateFields_00404c80();
+    void SettingCollection_Setting_Destruct();
 };
 
 // @fnv 0x00404c80
-// src: GUESS 0x00404c80 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00404c80
 // pdb: SettingCollection<Setting>::~SettingCollection<Setting> | EffectItem.obj | debug, object-file gap fill, medium
-void Twin_008d0360::UpdateFields_00404c80()
+void SettingCollection_Setting_Twin::SettingCollection_Setting_Destruct()
 {
-    *reinterpret_cast<void**>(this) = &DAT_01012188;
+    *reinterpret_cast<void**>(this) = &SettingCollection_VSetting_vtable;
     GetBooleanValue();
 }
 
-extern "C" void* __cdecl DAT_010121b4;
+extern "C" void* __cdecl F_00404da0_vtable;
 
-struct FUN_00405570_struct
+struct InitFromGlobal_struct
 {
     void* __thiscall InitFromGlobal(int, char);
 };
 
-struct FUN_00404d50_class
+struct ConstructWithVTable_Class
 {
     void* __thiscall ConstructWithVTable(int a, char b);
 };
 
 // @fnv 0x00404d50
-void* __thiscall FUN_00404d50_class::ConstructWithVTable(int aiArg, char acArg)
+void* __thiscall ConstructWithVTable_Class::ConstructWithVTable(int aiArg, char acArg)
 {
-    ((FUN_00405570_struct*)this)->InitFromGlobal(aiArg, acArg);
-    *(void**)this = &DAT_010121b4;
+    ((InitFromGlobal_struct*)this)->InitFromGlobal(aiArg, acArg);
+    *(void**)this = &F_00404da0_vtable;
     return this;
 }
 
-struct FUN_00405230_Class
+struct DestroySettingStringMap_Class
 {
-    void __thiscall FUN_00405250();
-    void __thiscall ForwardCall_00405230();
+    void __thiscall DestroyStringTemplateMap_Class();
+    void __thiscall DestroySettingStringMap();
 };
 
 // @fnv 0x00405230
-// src: GUESS 0x00405230 (confidence: low)
+// src: GUESS 0x00405230 (confidence: medium)
 // pdb: NiTStringMap<Setting *>::~NiTStringMap<Setting *> | EffectItem.obj | debug, object-file run extension, low
-void __thiscall FUN_00405230_Class::ForwardCall_00405230()
+void __thiscall DestroySettingStringMap_Class::DestroySettingStringMap()
 {
-    FUN_00405250();
+    DestroyStringTemplateMap_Class();
 }
 
-extern int DAT_01012298;
-void __cdecl FUN_004055d0(int, char);
+extern int NiTStringMap_PAVSetting_vtable;
+void __cdecl ConstructStringTemplateMap_Class(int, char);
 
-struct FUN_00405570_cls
+struct InitFromGlobal_Class
 {
-    void __thiscall FUN_004055d0(int, char);
-    FUN_00405570_cls* __thiscall InitFromGlobal(int, char);
+    void __thiscall ConstructStringTemplateMap_Class(int, char);
+    InitFromGlobal_Class* __thiscall InitFromGlobal(int, char);
 };
 
-// Calls FUN_004055d0 with the arguments, stores the address of DAT_01012298 into this, and returns this.
+// Calls ConstructStringTemplateMap_Class with the arguments, stores the address of NiTStringMap_PAVSetting_vtable into this, and returns this.
 // @fnv 0x00405570
 // pdb: NiTStringMap<Setting *>::NiTStringMap<Setting *> | EffectItem.obj | debug, object-file run extension, low
 // pdb params: uiHashSize, bCopy
-FUN_00405570_cls* __thiscall FUN_00405570_cls::InitFromGlobal(int a, char b)
+InitFromGlobal_Class* __thiscall InitFromGlobal_Class::InitFromGlobal(int a, char b)
 {
-    FUN_004055d0(a, b);
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_01012298);
+    ConstructStringTemplateMap_Class(a, b);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&NiTStringMap_PAVSetting_vtable);
     return this;
 }
 
 extern "C" void __cdecl Init(int);
-extern int DAT_01012258;
+extern int _NiTMap_PBDPAVSetting_vtable;
 
-struct FUN_00405600_class
+struct NiTMap_char_const_Setting_NiTMap_Class
 {
     void __thiscall Init(int);
     void* __thiscall NiTMap_char_const_Setting_NiTMap(int param_2);
 };
 
-// Calls Init with param_2, stores the address of DAT_01012258 into this, and returns this.
+// Calls Init with param_2, stores the address of _NiTMap_PBDPAVSetting_vtable into this, and returns this.
 // @fnv 0x00405600
 // src: EXE 0x00405600
 // pdb: NiTMap<char const *,Setting *>::NiTMap<char const *,Setting *> | EffectItem.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
-void* __thiscall FUN_00405600_class::NiTMap_char_const_Setting_NiTMap(int param_2)
+void* __thiscall NiTMap_char_const_Setting_NiTMap_Class::NiTMap_char_const_Setting_NiTMap(int param_2)
 {
     Init(param_2);
-    *(int*)this = (int)&DAT_01012258;
+    *(int*)this = (int)&_NiTMap_PBDPAVSetting_vtable;
     return this;
 }
 
 // @fnv 0x00405e60
-// src: XBOX_PDB 0x00405e60
+// src: XBOX_DEBUG_PDB 0x00405e60
 // pdb: EffectSetting::IsDisabled | EffectItemList.obj | debug, upstream name already matches, high
 void __fastcall EffectSetting_IsDisabled(EffectSetting* effect)
 {
     effect->IsFlagSet(0x400000);
 }
 
-struct FUN_00407860_class
+struct SetHeight_Class
 {
     void bhkCharacterControllerCinfo_SetGravity(float value);
 };
 
 // @fnv 0x00407860
 // src: XBOX_PDB 0x00407860
-void FUN_00407860_class::bhkCharacterControllerCinfo_SetGravity(float value)
+void SetHeight_Class::bhkCharacterControllerCinfo_SetGravity(float value)
 {
     *(float*)((char*)this + 0x90) = value;
 }
 
-struct FUN_00407880_Class
+struct Explosion_SetOuterRadius_Class
 {
     void Explosion_SetOuterRadius(float value);
 };
 
 // @fnv 0x00407880
 // src: COMMUNITY 0x00407880
-void FUN_00407880_Class::Explosion_SetOuterRadius(float value)
+void Explosion_SetOuterRadius_Class::Explosion_SetOuterRadius(float value)
 {
     *(float*)((char*)this + 0x94) = value;
 }
 
-extern "C" void* DAT_01183320;
+extern "C" void* g_aIndexedSlotTable;
 
 // @fnv 0x00408a60
 void* __cdecl GetEntryByIndex(int index)
 {
-    return *(void**)((char*)&DAT_01183320 + (index << 4));
+    return *(void**)((char*)&g_aIndexedSlotTable + (index << 4));
 }
 
-struct FUN_00409130_Class
+struct MagicItem_View
 {
     int __thiscall EnchantmentItem_GetChunkID();
 };
 
 // @fnv 0x00409130
-// src: COMMUNITY 0x00409130
-int __thiscall FUN_00409130_Class::EnchantmentItem_GetChunkID()
+// src: EXE 0x00409130
+int __thiscall MagicItem_View::EnchantmentItem_GetChunkID()
 {
     return 0x54494e45;
 }
 
-struct FUN_00409700_Class
+struct TESObjectBOOK_GetScroll_Class
 {
     bool TESObjectBOOK_GetScroll();
 };
 
 // @fnv 0x00409700
 // src: XBOX_PDB 0x00409700
-bool FUN_00409700_Class::TESObjectBOOK_GetScroll()
+bool TESObjectBOOK_GetScroll_Class::TESObjectBOOK_GetScroll()
 {
     return (((const unsigned char*)this)[0xc0] & 1) ? true : false;
 }
@@ -235,29 +235,29 @@ struct ContainerItemExtraFileData
     void Endian();
 };
 
-struct FUN_004098d0_class
+struct SwapExtraFileDataEndian_Class
 {
     void EnchantmentItem_Endian_0();
 };
 
 // @fnv 0x004098d0
-// src: COMMUNITY 0x004098d0
-void FUN_004098d0_class::EnchantmentItem_Endian_0()
+// src: GUESS 0x004098d0 (confidence: medium)
+void SwapExtraFileDataEndian_Class::EnchantmentItem_Endian_0()
 {
     ((ContainerItemExtraFileData*)((char*)this + 0x34))->Endian();
 }
 
 int __cdecl FinishScriptRunLock(void*);
 
-struct FUN_0040c130_Class
+struct Model
 {
     int Model_DecRefCount();
 };
 
 // @fnv 0x0040c130
-// src: XBOX_PDB 0x0040c130
+// src: XBOX_DEBUG_PDB 0x0040c130
 // pdb: Model::DecRefCount | MagicItem.obj | debug, upstream name already matches, high
-int FUN_0040c130_Class::Model_DecRefCount()
+int Model::Model_DecRefCount()
 {
     return FinishScriptRunLock((char*)this + 4);
 }
@@ -288,62 +288,63 @@ float BSMIN(float a, float b)
     return result;
 }
 
-struct FUN_0040f6b0 : BSExtraData
+struct ExtraDetachTime : BSExtraData
 {
     int* pBound;
-    FUN_0040f6b0();
+    ExtraDetachTime();
 };
 
 // Initializes the extra-data base with type 0x0b and clears pBound.
 // @fnv 0x0040f6b0
+// src: XBOX_DEBUG_PDB 0x0040f6b0
 // pdb: ExtraDetachTime::ExtraDetachTime | ExtraDataCell.obj | debug, call graph, medium
-FUN_0040f6b0::FUN_0040f6b0() : BSExtraData(0x0b)
+ExtraDetachTime::ExtraDetachTime() : BSExtraData(0x0b)
 {
     pBound = 0;
 }
 
 int __cdecl InitScriptRunLock(void*);
 
-struct FUN_0040f6e0_class
+struct NiRefObject_View
 {
     int __thiscall NiRefObject_IncRefCount();
 };
 
 // @fnv 0x0040f6e0
-// src: XBOX_PDB 0x0040f6e0
+// src: XBOX_DEBUG_PDB 0x0040f6e0
 // pdb: NiRefObject::IncRefCount | ExtraDataCell.obj | debug, upstream name already matches, high
 // pdb locals: pmessage
-int __thiscall FUN_0040f6e0_class::NiRefObject_IncRefCount()
+int __thiscall NiRefObject_View::NiRefObject_IncRefCount()
 {
     return InitScriptRunLock((char*)this + 4);
 }
 
-struct FUN_00413ff0_class
+struct SetFromFloat_Class
 {
     float f;
-    FUN_00413ff0_class* SetFromFloat(const float* p);
+    SetFromFloat_Class* SetFromFloat(const float* p);
 };
 
 // @fnv 0x00413ff0
-FUN_00413ff0_class* FUN_00413ff0_class::SetFromFloat(const float* apValue)
+SetFromFloat_Class* SetFromFloat_Class::SetFromFloat(const float* apValue)
 {
     f = *apValue;
     return this;
 }
 
-struct FUN_004181c0_class
+struct SetIndexedValue_Class
 {
     void __thiscall SetIndexedValue(int index, int value);
 };
 
 // @fnv 0x004181c0
-void __thiscall FUN_004181c0_class::SetIndexedValue(int index, int value)
+void __thiscall SetIndexedValue_Class::SetIndexedValue(int index, int value)
 {
     *(int*)((char*)this + 0xec + index * 4) = value;
 }
 
 // @fnv 0x00418200
-// src: COMMUNITY 0x00418200
+// src: XBOX_DEBUG_PDB 0x00418200
 // pdb: ExtraDataList::GetAnimSave | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb locals: pExtra
 BSExtraData* __fastcall ExtraDataList_GetAnimSave(BaseExtraList* extras)
@@ -353,40 +354,42 @@ BSExtraData* __fastcall ExtraDataList_GetAnimSave(BaseExtraList* extras)
 }
 
 // @fnv 0x0041af30
-// src: COMMUNITY 0x0041af30
+// src: XBOX_DEBUG_PDB 0x0041af30
 // pdb: ExtraDataList::RemovePoison | ExtraDataList.obj | debug, upstream name already matches, high
 void __fastcall ExtraDataList_RemovePoison(BaseExtraList* extras)
 {
     extras->RemoveExtra(static_cast<unsigned char>(0x3f));
 }
 
-struct GlobalObject_0040c150
+struct Setting_GlobalObject
 {
-    ~GlobalObject_0040c150();
-    GlobalObject_0040c150* __thiscall FUN_004049d0(unsigned int flags);
+    ~Setting_GlobalObject();
+    Setting_GlobalObject* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the destructor and, when flags has bit 0 set, frees the object with operator delete; returns this.
 // @fnv 0x004049d0
+// src: EXE 0x004049d0
 // pdb: SettingT<GameSettingCollection>::`scalar deleting destructor' | EffectItem.obj | retail, vtable slot, high
-GlobalObject_0040c150* __thiscall GlobalObject_0040c150::FUN_004049d0(unsigned int flags)
+Setting_GlobalObject* __thiscall Setting_GlobalObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    GlobalObject_0040c150::~GlobalObject_0040c150();
+    Setting_GlobalObject::~Setting_GlobalObject();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_00404da0_class
+struct NiTMapBase_DFALL_NiTMapItem_char_const_Setting_char_const_Setting
 {
-    void __thiscall FUN_00404da0();
-    void* __thiscall FUN_00405200(unsigned int flags);
+    void __thiscall DestroySettingMap();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00405200
+// src: EXE 0x00405200
 // pdb: BSTCaseInsensitiveStringMap<Setting *>::`scalar deleting destructor' | EffectItem.obj | retail, vtable slot, high
-void* __thiscall FUN_00404da0_class::FUN_00405200(unsigned int flags)
+void* __thiscall NiTMapBase_DFALL_NiTMapItem_char_const_Setting_char_const_Setting::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00404da0();
+    DestroySettingMap();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -394,35 +397,37 @@ void* __thiscall FUN_00404da0_class::FUN_00405200(unsigned int flags)
 
 void __cdecl Deallocate(void*);
 
-struct FUN_00405370_Class
+struct NiTMapBase_DFALL_NiTMapItem_char_const_Setting_char_const_Setting_View
 {
-    void __thiscall SetVtableAndProcessState_00405370();
-    void* __thiscall FUN_004053a0(unsigned int flags);
+    void __thiscall DestroySettingMapBase();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00405370, frees this with Deallocate when flags has bit 0 set, and returns this.
+// Calls DestroySettingMapBase_Class, frees this with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x004053a0
+// src: EXE 0x004053a0
 // pdb: NiTMapBase<DFALL<NiTMapItem<char const *,Setting *> >,char const *,Setting *>::`scalar deleting destructor' | EffectItem.obj | retail, vtable slot, high
-void* __thiscall FUN_00405370_Class::FUN_004053a0(unsigned int flags)
+void* __thiscall NiTMapBase_DFALL_NiTMapItem_char_const_Setting_char_const_Setting_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_00405370();
+    DestroySettingMapBase();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 void __cdecl operator delete(void*);
-void FUN_00405310();
-struct FUN_004053d0_class
+void DestroyAndDeleteAllEntries_Class();
+struct ScalarDeletingDestructor_Class_004053d0
 {
-    void FUN_00405310();
-    void* FUN_004053d0(unsigned int flags);
+    void DestroyAndDeleteAllEntries_Class();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x004053d0
+// src: EXE 0x004053d0
 // pdb: NiTMap<char const *,Setting *>::`scalar deleting destructor' | EffectItem.obj | retail, vtable slot, high
-void* FUN_004053d0_class::FUN_004053d0(unsigned int flags)
+void* ScalarDeletingDestructor_Class_004053d0::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00405310();
+    DestroyAndDeleteAllEntries_Class();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -430,8 +435,9 @@ void* FUN_004053d0_class::FUN_004053d0(unsigned int flags)
 
 // Calls the BSExtraData destructor and, when flags has bit 0 set, frees this; returns this.
 // @fnv 0x0040ecd0
+// src: EXE 0x0040ecd0
 // pdb: BSExtraData::`scalar deleting destructor' | ExtraDataCell.obj | debug, vtable slot, medium
-void* BSExtraData::FUN_0040ecd0(unsigned int flags)
+void* BSExtraData::BSExtraData_ScalarDeletingDestructor(unsigned int flags)
 {
     BSExtraData::~BSExtraData();
     if (flags & 1)
@@ -439,24 +445,24 @@ void* BSExtraData::FUN_0040ecd0(unsigned int flags)
     return this;
 }
 
-struct FUN_00401270_Class
+struct TESForm_View
 {
     bool __thiscall TESForm_ActivateRef(int, int, int, int, int);
 };
 // @fnv 0x00401270
-// src: COMMUNITY 0x00401270
-bool __thiscall FUN_00401270_Class::TESForm_ActivateRef(int a, int b, int c, int d, int e)
+// src: EXE 0x00401270
+bool __thiscall TESForm_View::TESForm_ActivateRef(int a, int b, int c, int d, int e)
 {
     return 0;
 }
 
-struct FUN_00401290_Class
+struct ScalarDeletingDestructor_Class_00401290
 {
     char __thiscall retn1_(int);
 };
 // @fnv 0x00401290
-// src: COMMUNITY 0x00401290
-char __thiscall FUN_00401290_Class::retn1_(int)
+// src: EXE 0x00401290
+char __thiscall ScalarDeletingDestructor_Class_00401290::retn1_(int)
 {
     return 1;
 }
@@ -465,14 +471,15 @@ struct Base5a
 {
     virtual ~Base5a();
 };
-struct FUN_00401ac0 : Base5a
+struct BGSHungerStage_View : Base5a
 {
     void ClearData();
-    ~FUN_00401ac0();
+    ~BGSHungerStage_View();
 };
 // @fnv 0x00401ac0
+// src: XBOX_DEBUG_PDB 0x00401ac0
 // pdb: BGSHungerStage::~BGSHungerStage | BGSHunger.obj | debug, object-file gap fill, medium
-FUN_00401ac0::~FUN_00401ac0()
+BGSHungerStage_View::~BGSHungerStage_View()
 {
     ClearData();
 }
@@ -487,17 +494,17 @@ int GetHungerStage(unsigned int index)
     return index >= 0 && index < _gHungerStageCount ? _gHungerStages[index] : 0;
 }
 
-extern int _DAT_011c31b0;
-extern void* _DAT_011c31b4;
-// Returns the element at index from the array at _DAT_011c31b4 if index is within the count _DAT_011c31b0, otherwise returns null.
+extern int g_uiSleepDeprivationStageCount_011c31b0;
+extern void* g_ppSleepDeprivationStages_011c31b4;
+// Returns the element at index from the array at g_ppSleepDeprivationStages_011c31b4 if index is within the count g_uiSleepDeprivationStageCount_011c31b0, otherwise returns null.
 // @fnv 0x004027e0
 // src: GUESS 0x004027e0 (confidence: medium)
 void* __cdecl Object_GetGlobalArrayElement(unsigned int index)
 {
-    return index >= 0 && index < (unsigned int)_DAT_011c31b0 ? ((void**)_DAT_011c31b4)[index] : 0;
+    return index >= 0 && index < (unsigned int)g_uiSleepDeprivationStageCount_011c31b0 ? ((void**)g_ppSleepDeprivationStages_011c31b4)[index] : 0;
 }
 
-struct FUN_00402a20_class
+struct AlchemyItem_SetFlag_Class
 {
     void __thiscall AlchemyItem_SetFlag(unsigned int flags, bool set);
 };
@@ -505,7 +512,7 @@ struct FUN_00402a20_class
 // Sets or clears the given flag bits in the byte at offset 0xbc of this object.
 // @fnv 0x00402a20
 // src: COMMUNITY 0x00402a20
-void __thiscall FUN_00402a20_class::AlchemyItem_SetFlag(unsigned int flags, bool set)
+void __thiscall AlchemyItem_SetFlag_Class::AlchemyItem_SetFlag(unsigned int flags, bool set)
 {
     set ? ((unsigned char*)(this))[0xbc] |= flags : ((unsigned char*)(this))[0xbc] &= ~flags;
 }
@@ -515,65 +522,67 @@ void __thiscall FUN_00402a20_class::AlchemyItem_SetFlag(unsigned int flags, bool
 bool __cdecl SetSlotValueIfEmpty(int aiIndex, int aiValue)
 {
     bool b = 0;
-    if (*(int*)((char*)&DAT_01183320 + aiIndex * 16 + 4) == 0)
+    if (*(int*)((char*)&g_aIndexedSlotTable + aiIndex * 16 + 4) == 0)
     {
-        *(int*)((char*)&DAT_01183320 + aiIndex * 16 + 4) = aiValue;
+        *(int*)((char*)&g_aIndexedSlotTable + aiIndex * 16 + 4) = aiValue;
         b = 1;
     }
     return b;
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_004055a0_Class
+struct ScalarDeletingDestructor_Class_004055a0
 {
-    void* __thiscall FUN_004055a0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00405230 on this, frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls DestroySettingStringMap on this, frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x004055a0
+// src: EXE 0x004055a0
 // pdb: NiTStringMap<Setting *>::`scalar deleting destructor' | EffectItem.obj | debug, vtable slot, medium
-void* __thiscall FUN_004055a0_Class::FUN_004055a0(unsigned int flags)
+void* __thiscall ScalarDeletingDestructor_Class_004055a0::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00405230_Class*)this)->ForwardCall_00405230();
+    ((DestroySettingStringMap_Class*)this)->DestroySettingStringMap();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-extern int DAT_01012238;
-struct FUN_004055d0 : public FUN_00405600_class
+extern int _NiTStringTemplateMap_V_NiTMap_PBDPAVSetting_vtable;
+struct ConstructStringTemplateMap_Class : public NiTMap_char_const_Setting_NiTMap_Class
 {
-    FUN_004055d0(int, char);
+    ConstructStringTemplateMap_Class(int, char);
 };
-// Calls the base constructor with a, installs the vtable from DAT_01012238, and stores b at offset 0x10.
+// Calls the base constructor with a, installs the vtable from _NiTStringTemplateMap_V_NiTMap_PBDPAVSetting_vtable, and stores b at offset 0x10.
 // @fnv 0x004055d0
+// src: GUESS 0x004055d0 (confidence: high)
 // pdb: NiTStringTemplateMap<NiTMap<char const *,Setting *>,Setting *>::NiTStringTemplateMap<NiTMap<char const *,Setting *>,Setting *> | EffectItem.obj | debug, object-file run extension, low
 // pdb params: uiHashSize, bCopy
-FUN_004055d0::FUN_004055d0(int a, char b)
+ConstructStringTemplateMap_Class::ConstructStringTemplateMap_Class(int a, char b)
 {
     NiTMap_char_const_Setting_NiTMap(a);
-    *(int**)this = &DAT_01012238;
+    *(int**)this = &_NiTStringTemplateMap_V_NiTMap_PBDPAVSetting_vtable;
     *(char*)((char*)this + 0x10) = b;
 }
 
 void* __cdecl NiMalloc(unsigned int);
 void* __cdecl memset(void*, int, unsigned int);
-extern "C" void* DAT_01012278;
-struct FUN_00405630_s
+extern "C" void* NiTMapBase_V_DFALL_V_NiTMapItem_PBDPAVSetting_vtable;
+struct Init_Class
 {
     void* vtbl;
     int count;
     void* data;
     int pad;
-    FUN_00405630_s* __thiscall Init(int count);
+    Init_Class* __thiscall Init(int count);
 };
 // Sets the vtable, stores count, allocates count*4 zeroed bytes into data and returns this.
 // @fnv 0x00405630
 // pdb: NiTMapBase<DFALL<NiTMapItem<char const *,Setting *> >,char const *,Setting *>::NiTMapBase<DFALL<NiTMapItem<char const *,Setting *> >,char const *,Setting *> | EffectItem.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
 // pdb locals: uiSize
-FUN_00405630_s* __thiscall FUN_00405630_s::Init(int count)
+Init_Class* __thiscall Init_Class::Init(int count)
 {
-    vtbl = &DAT_01012278;
+    vtbl = &NiTMapBase_V_DFALL_V_NiTMapItem_PBDPAVSetting_vtable;
     this->count = count;
     pad = 0;
     unsigned int size = this->count << 2;
@@ -583,73 +592,75 @@ FUN_00405630_s* __thiscall FUN_00405630_s::Init(int count)
 }
 
 // @fnv 0x004056a0
+// src: XBOX_DEBUG_PDB 0x004056a0
 // pdb: EffectItemList::EffectItemList | EffectItemList.obj | debug, upstream name already matches, high
 EffectItemList::EffectItemList()
 {
     m_iEffectCount = 0;
 }
 
-namespace fnv_00406db0 {
-struct FUN_00406db0
+namespace fnv_StatusDataList {
+struct StatsMenu_StatusDataList
 {
     const char* f0;
     SL f4;
-    FUN_00406db0();
+    StatsMenu_StatusDataList();
 };
 // Initializes the object's f0 pointer to the string literal "@n@".
 // @fnv 0x00406db0
+// src: XBOX_DEBUG_PDB 0x00406db0
 // pdb: StatsMenu::StatusDataList::StatusDataList | EffectItemList.obj | debug, call graph (shared callers), high
-FUN_00406db0::FUN_00406db0()
+StatsMenu_StatusDataList::StatsMenu_StatusDataList()
 {
     f0 = "@n@";
 }
-}  // namespace fnv_00406db0
+}  // namespace fnv_StatusDataList
 
 struct Flt
 {
     operator unsigned int();
 };
-struct FUN_00408da0_Class
+struct TESModel_View
 {
     int* __thiscall TESModel_GetModel();
 };
 // Returns the unsigned int conversion of the Flt at offset 4, or a pointer to $SG3295 when that conversion is zero.
 // @fnv 0x00408da0
-// src: XBOX_PDB 0x00408da0
+// src: XBOX_RETAIL_PDB 0x00408da0
 // pdb: TESModel::GetModel | TESModel.obj | retail, upstream name already matches, high
 // pdb params: apObj
 // pdb locals: pmodel
-int* __thiscall FUN_00408da0_Class::TESModel_GetModel()
+int* __thiscall TESModel_View::TESModel_GetModel()
 {
     return ((Flt*)((char*)this + 4))->operator unsigned int() ? (int*)((Flt*)((char*)this + 4))->operator unsigned int()
                                                               : (int*)&$SG3295;
 }
 
-struct Inner0040e230
+struct SpellItem_SetFlag_Inner
 {
     void __thiscall SpellItem_SetFlag(int, bool);
 };
-struct Outer00409100
+struct EnchantmentItem_Outer
 {
     void __thiscall EnchantmentItem_SetAutoCalc(bool);
 };
-// Calls FUN_0040e230 on the inner object at this-0x18 with 1 and the inverse of b.
+// Calls SpellItem_SetFlag on the inner object at this-0x18 with 1 and the inverse of b.
 // @fnv 0x00409100
-// src: COMMUNITY 0x00409100
+// src: XBOX_DEBUG_PDB 0x00409100
 // pdb: EnchantmentItem::SetAutoCalc | EnchantmentItem.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void __thiscall Outer00409100::EnchantmentItem_SetAutoCalc(bool abValue)
+void __thiscall EnchantmentItem_Outer::EnchantmentItem_SetAutoCalc(bool abValue)
 {
-    ((Inner0040e230*)((char*)this - 0x18))->SpellItem_SetFlag(1, !abValue);
+    ((SpellItem_SetFlag_Inner*)((char*)this - 0x18))->SpellItem_SetFlag(1, !abValue);
 }
 
 struct TESSound;
-extern TESSound* DAT_011c3538;
-extern TESSound* DAT_011c353c;
-extern TESSound* DAT_011c3540;
-extern TESSound* DAT_011c3544;
-extern TESSound* DAT_011c3548;
-extern TESSound* DAT_011c354c;
+extern TESSound* g_pAlterationFailureSound;
+extern TESSound* g_pConjurationFailureSound;
+extern TESSound* g_pDestructionFailureSound;
+extern TESSound* g_pIllusionFailureSound;
+extern TESSound* g_pMysticismFailureSound;
+extern TESSound* g_pRestorationFailureSound;
 // Returns one of six global TESSound pointers selected by a, or null for any other value.
 // @fnv 0x0040dee0
 TESSound* __cdecl GetSoundByIndex(int aiIndex)
@@ -657,43 +668,43 @@ TESSound* __cdecl GetSoundByIndex(int aiIndex)
     switch (aiIndex)
     {
     case 0:
-        return DAT_011c3538;
+        return g_pAlterationFailureSound;
     case 1:
-        return DAT_011c353c;
+        return g_pConjurationFailureSound;
     case 2:
-        return DAT_011c3540;
+        return g_pDestructionFailureSound;
     case 3:
-        return DAT_011c3544;
+        return g_pIllusionFailureSound;
     case 4:
-        return DAT_011c3548;
+        return g_pMysticismFailureSound;
     case 5:
-        return DAT_011c354c;
+        return g_pRestorationFailureSound;
     default:
         return 0;
     }
 }
 
-struct SettingBase_01012120
+struct Setting_SettingBase
 {
     float _04;
     const char* _08;
-    virtual ~SettingBase_01012120();
-    SettingBase_01012120* __thiscall InitializeFloatSetting(const char* a, float b);
+    virtual ~Setting_SettingBase();
+    Setting_SettingBase* __thiscall InitializeFloatSetting(const char* a, float b);
 };
-extern int vftable_SettingBase_01012120;
+extern int vftable_SettingBase_Setting_vtable;
 // Sets the vtable pointer, stores the string in _08 and the float in _04, then returns this.
 // @fnv 0x0040e130
 // src: GUESS 0x0040e130 (confidence: medium)
 // pdb: SpellItem::`scalar deleting destructor' | SpellItem.obj | retail, object-file run extension, low
-SettingBase_01012120* __thiscall SettingBase_01012120::InitializeFloatSetting(const char* a, float afValue)
+Setting_SettingBase* __thiscall Setting_SettingBase::InitializeFloatSetting(const char* a, float afValue)
 {
-    *(void**)this = (void*)&vftable_SettingBase_01012120;
+    *(void**)this = (void*)&vftable_SettingBase_Setting_vtable;
     _08 = a;
     _04 = afValue;
     return this;
 }
 
-struct FUN_0040e230_Class
+struct SpellItem_SetFlag_Class
 {
     unsigned char bFlags;
     void __thiscall SpellItem_SetFlag(unsigned int flags, bool set);
@@ -702,13 +713,13 @@ struct FUN_0040e230_Class
 // Sets or clears the given flag bits in the byte at offset 0x40 of this object.
 // @fnv 0x0040e230
 // src: COMMUNITY 0x0040e230
-void __thiscall FUN_0040e230_Class::SpellItem_SetFlag(unsigned int flags, bool set)
+void __thiscall SpellItem_SetFlag_Class::SpellItem_SetFlag(unsigned int flags, bool set)
 {
     set ? ((unsigned char*)this)[0x40] |= flags : ((unsigned char*)this)[0x40] &= ~flags;
 }
 
 int __fastcall _FNV_GetFormType(void*);
-struct Holder0040e9f0
+struct GetValueIfFormType42_Holder
 {
     void* form;
     void* val;
@@ -716,7 +727,7 @@ struct Holder0040e9f0
 };
 // Returns val when form is set and _FNV_GetFormType(form) equals 0x2a, otherwise returns 0.
 // @fnv 0x0040e9f0
-void* __thiscall Holder0040e9f0::GetValueIfFormType42()
+void* __thiscall GetValueIfFormType42_Holder::GetValueIfFormType42()
 {
     if (form)
     {
@@ -732,7 +743,7 @@ struct BlkInterfaceView
     static void __cdecl PrintDebugMessage();
 };
 // @fnv 0x0040fba0
-// src: XBOX_PDB 0x0040fba0
+// src: XBOX_DEBUG_PDB 0x0040fba0
 // pdb: BSSpinLock::Unlock | ExtraDataList.obj | debug, upstream name already matches, high
 void __thiscall RecursiveSpinLock::BSSpinLock_Unlock()
 {
@@ -742,19 +753,19 @@ void __thiscall RecursiveSpinLock::BSSpinLock_Unlock()
         m_uiOwningThreadID = 0;
 }
 
-struct FUN_00413f60_Data
+struct CopyData_Data
 {
     int v[9];
 };
-struct FUN_00413f60_Holder
+struct CopyData_Holder
 {
     char pad[0x1C];
-    FUN_00413f60_Data data;
-    FUN_00413f60_Data* __thiscall CopyData(FUN_00413f60_Data* dst);
+    CopyData_Data data;
+    CopyData_Data* __thiscall CopyData(CopyData_Data* dst);
 };
 // Copies the holder's data into dst and returns dst.
 // @fnv 0x00413f60
-FUN_00413f60_Data* __thiscall FUN_00413f60_Holder::CopyData(FUN_00413f60_Data* pDest)
+CopyData_Data* __thiscall CopyData_Holder::CopyData(CopyData_Data* pDest)
 {
     *pDest = data;
     return pDest;
@@ -765,38 +776,39 @@ template <int N> struct EndianSizeTag
 };
 void __cdecl BSEndian(unsigned char*, EndianSizeTag<0>);
 void __cdecl BSEndian(unsigned char*, EndianSizeTag<10>);
-struct FUN_004141e0_class
+struct CHUNK_View
 {
     void __thiscall CHUNK_Endian();
 };
 // @fnv 0x004141e0
-// src: XBOX_PDB 0x004141e0
+// src: XBOX_DEBUG_PDB 0x004141e0
 // pdb: CHUNK::Endian | TESFile.obj | debug, upstream name already matches, high
-void __thiscall FUN_004141e0_class::CHUNK_Endian()
+void __thiscall CHUNK_View::CHUNK_Endian()
 {
     BSEndian((unsigned char*)this, EndianSizeTag<0>());
     BSEndian((unsigned char*)this + 4, EndianSizeTag<10>());
 }
 
-struct FUN_0041fcd0 : BSExtraData
+struct ConstructExtraPatrolRefData_Class : BSExtraData
 {
-    FUN_0041fcd0();
+    ConstructExtraPatrolRefData_Class();
 };
 // @fnv 0x0041fcd0
+// src: GUESS 0x0041fcd0 (confidence: medium)
 // pdb: ExtraPatrolRefData::ExtraPatrolRefData | ExtraDataList.obj | debug, object-file run extension, low
-FUN_0041fcd0::FUN_0041fcd0() : BSExtraData(0x6f)
+ConstructExtraPatrolRefData_Class::ConstructExtraPatrolRefData_Class() : BSExtraData(0x6f)
 {
 }
 
 // The shared stage class does not yet declare this out-of-line data accessor.
 DehydrationStageData* __fastcall GetDehydrationStageData(BGSDehydrationStage* stage);
 
-extern int _DAT_011c3180;
-extern BGSDehydrationStage** _DAT_011c3184;
+extern int g_uiDehydrationStageCount;
+extern BGSDehydrationStage** g_ppDehydrationStages;
 
 // Inserts apNewStage into the global stage array ordered by header value, reallocating the array and updating the global count and pointer.
 // @fnv 0x004016a0
-// src: XBOX_PDB 0x004016a0
+// src: XBOX_RETAIL_PDB 0x004016a0
 // pdb: BGSDehydrationStage::AddStage | BGSDehydration.obj | retail, upstream name already matches, high
 // pdb params: apNewStage
 // pdb locals: cnewStagesCount, inewStageCounter, binserted, pnewStages, i
@@ -809,21 +821,21 @@ void BGSDehydrationStage_AddStage(BGSDehydrationStage* apNewStage)
     unsigned int index;
     BGSDehydrationStage** oldStages;
 
-    newCount = (unsigned char)(_DAT_011c3180 + 1);
+    newCount = (unsigned char)(g_uiDehydrationStageCount + 1);
     newStages5 = BGSDehydrationStage::AllocateStageArray(newCount);
     destinationVal = 0;
     insertedB = false;
 
-    for (index = 0; index < (unsigned int)_DAT_011c3180; ++index)
+    for (index = 0; index < (unsigned int)g_uiDehydrationStageCount; ++index)
     {
-        if (GetDehydrationStageData(apNewStage)->m_uiStageIndex > GetDehydrationStageData(_DAT_011c3184[index])->m_uiStageIndex && !insertedB)
+        if (GetDehydrationStageData(apNewStage)->m_uiStageIndex > GetDehydrationStageData(g_ppDehydrationStages[index])->m_uiStageIndex && !insertedB)
         {
             newStages5[destinationVal] = apNewStage;
             ++destinationVal;
             insertedB = true;
         }
 
-        newStages5[destinationVal] = _DAT_011c3184[index];
+        newStages5[destinationVal] = g_ppDehydrationStages[index];
         ++destinationVal;
     }
 
@@ -833,10 +845,10 @@ void BGSDehydrationStage_AddStage(BGSDehydrationStage* apNewStage)
         ++destinationVal;
     }
 
-    oldStages = _DAT_011c3184;
+    oldStages = g_ppDehydrationStages;
     _Deallocate(oldStages);
-    _DAT_011c3180 = newCount;
-    _DAT_011c3184 = newStages5;
+    g_uiDehydrationStageCount = newCount;
+    g_ppDehydrationStages = newStages5;
 }
 
 struct ListX
@@ -844,44 +856,46 @@ struct ListX
     int m1;
     ~ListX();
 };
-struct FUN_0040a1c0_Class
+struct EffectItemList_View
 {
     int m0;
     ListX m1;
-    ~FUN_0040a1c0_Class();
+    ~EffectItemList_View();
 };
 // @fnv 0x0040a1c0
+// src: XBOX_DEBUG_PDB 0x0040a1c0
 // pdb: EffectItemList::~EffectItemList | MagicItem.obj | debug, call graph, medium
-FUN_0040a1c0_Class::~FUN_0040a1c0_Class()
+EffectItemList_View::~EffectItemList_View()
 {}
 
-namespace fnv_00411ea0 {
-int DAT_01014458;
-struct FUN_00411ea0 : BSExtraData
+namespace fnv_ExtraSpecialRenderFlags {
+int ExtraSpecialRenderFlags_vtable;
+struct ExtraSpecialRenderFlags_Class : BSExtraData
 {
-    ~FUN_00411ea0();
+    ~ExtraSpecialRenderFlags_Class();
 };
 // @fnv 0x00411ea0
+// src: XBOX_DEBUG_PDB 0x00411ea0
 // pdb: ExtraSpecialRenderFlags::~ExtraSpecialRenderFlags | ExtraDataList.obj | debug, object-file gap fill, medium
-FUN_00411ea0::~FUN_00411ea0()
+ExtraSpecialRenderFlags_Class::~ExtraSpecialRenderFlags_Class()
 {}
-}  // namespace fnv_00411ea0
+}  // namespace fnv_ExtraSpecialRenderFlags
 
 // @fnv 0x0041af50
-// src: COMMUNITY 0x0041af50
+// src: XBOX_DEBUG_PDB 0x0041af50
 // pdb: ExtraDataList::RemoveScript | ExtraDataList.obj | debug, upstream name already matches, high
 void __fastcall ExtraDataList_RemoveScript(BaseExtraList* extras)
 {
     extras->RemoveExtra(static_cast<unsigned char>(0xd));
 }
 
-// FUN_00408b50 : a one-line function - globalvalue
-extern int g_value_00408b50;
+// GetUsageMonitorEffectSetting : a one-line function - globalvalue
+extern int GetUsageMonitorEffectSetting;
 // @fnv 0x00408b50
 // src: XBOX_PDB 0x00408b50
 int EffectSettingCollection_GetUsageMonitorEffectSetting()
 {
-    return g_value_00408b50;
+    return GetUsageMonitorEffectSetting;
 }
 
 // @fnv 0x0040df90
@@ -891,41 +905,42 @@ int __cdecl MagicSystem_CheckEffectFlares()
     return 0;
 }
 
-extern int DAT_01012238;
-void __cdecl _NiFree_00aa10f0(void* p);
+extern int _NiTStringTemplateMap_V_NiTMap_PBDPAVSetting_vtable;
+void __cdecl NiFree_00aa10f0(void* p);
 
-struct C405250Node
+struct DestroyStringTemplateMap_Node
 {
-    C405250Node* next;
+    DestroyStringTemplateMap_Node* next;
     void* payload;
 };
-struct FUN_00405310
+struct DestroyAndDeleteAllEntries_Class
 {
-    virtual ~FUN_00405310();
+    virtual ~DestroyAndDeleteAllEntries_Class();
 };
-struct FUN_00405250 : public FUN_00405310
+struct DestroyStringTemplateMap_Class : public DestroyAndDeleteAllEntries_Class
 {
     unsigned int count;
-    C405250Node** buckets;
+    DestroyStringTemplateMap_Node** buckets;
     int reserved;
     unsigned char ownsData;
-    virtual ~FUN_00405250();
+    virtual ~DestroyStringTemplateMap_Class();
 };
 // @fnv 0x00405250
+// src: GUESS 0x00405250 (confidence: medium)
 // pdb: NiTStringTemplateMap<NiTMap<char const *,Setting *>,Setting *>::~NiTStringTemplateMap<NiTMap<char const *,Setting *>,Setting *> | EffectItem.obj | debug, object-file run extension, low
 // pdb locals: i, pkItem, pkSave
-FUN_00405250::~FUN_00405250()
+DestroyStringTemplateMap_Class::~DestroyStringTemplateMap_Class()
 {
     if (ownsData)
     {
         for (unsigned int uiIndex = 0; uiIndex < count; ++uiIndex)
         {
-            C405250Node* node = buckets[uiIndex];
+            DestroyStringTemplateMap_Node* node = buckets[uiIndex];
             while (node != 0)
             {
-                C405250Node* current = node;
+                DestroyStringTemplateMap_Node* current = node;
                 node = node->next;
-                _NiFree_00aa10f0(current->payload);
+                NiFree_00aa10f0(current->payload);
             }
         }
     }
@@ -954,7 +969,7 @@ float EffectListMagnitudeQuery::GetTotalMagnitude(int iArchetype, int m_eRange, 
             {
                 float m_fElapsedTime =
                     pkItem->GetMagnitude() * (pkItem->GetDuration() > 0 ? pkItem->GetDuration() : 1);
-                if (!pkSetting->IsFlagSet_00403e60(4))
+                if (!pkSetting->EffectSetting_IsFlagSet(4))
                     fTotal += m_fElapsedTime;
                 else
                     fTotal -= m_fElapsedTime;
@@ -967,20 +982,20 @@ float EffectListMagnitudeQuery::GetTotalMagnitude(int iArchetype, int m_eRange, 
 
 
 // local form of BSSimpleList: 0x004010b0 needs an explicit ctor call without implicit destructor EH states (shared form: 120 bytes, exe: 116).
-class FormListConstruction_004010b0
+class BGSDehydrationStage_FormListConstruction
 {
   public:
     TESForm* m_item;
-    FormListConstruction_004010b0* m_pkNext;
+    BGSDehydrationStage_FormListConstruction* m_pkNext;
 
-    void FUN_004019f0();
+    void Initialize_004019f0();
 };
 
-class FUN_00483370
+class TESForm_Class
 {
   public:
-    FUN_00483370();
-    virtual ~FUN_00483370();
+    TESForm_Class();
+    virtual ~TESForm_Class();
 
     int unk04;
     int unk08;
@@ -989,25 +1004,26 @@ class FUN_00483370
     int unk14;
 };
 
-class FUN_004010b0 : public FUN_00483370
+class BGSDehydrationStage_View : public TESForm_Class
 {
   public:
-    FUN_004010b0();
-    virtual ~FUN_004010b0();
+    BGSDehydrationStage_View();
+    virtual ~BGSDehydrationStage_View();
 
-    void FUN_00401b20();
+    void InitializeData();
 
-    FormListConstruction_004010b0 m_kList;
+    BGSDehydrationStage_FormListConstruction m_kList;
 };
 
-// Constructor that initializes m_kList, sets the form type to ENUM_FORM_ID_DEHY_ID, and calls FUN_00401b20.
+// Constructor that initializes m_kList, sets the form type to ENUM_FORM_ID_DEHY_ID, and calls InitializeData.
 // @fnv 0x004010b0
+// src: XBOX_RETAIL_PDB 0x004010b0
 // pdb: BGSDehydrationStage::BGSDehydrationStage | BGSDehydration.obj | retail, call graph, high
-FUN_004010b0::FUN_004010b0()
+BGSDehydrationStage_View::BGSDehydrationStage_View()
 {
-    m_kList.FUN_004019f0();
+    m_kList.Initialize_004019f0();
     reinterpret_cast<TESForm*>(this)->SetFormType(ENUM_FORM_ID_DEHY_ID);
-    FUN_00401b20();
+    InitializeData();
 }
 
 template <class T> class SettingCollection
@@ -1029,42 +1045,44 @@ class SettingPointerMap
     void RemoveAll();
 };
 // Native SettingCollectionMap<Setting> destructor.
-class FUN_00404c00 : public SettingCollection<Setting>
+class SettingCollectionMap_Setting : public SettingCollection<Setting>
 {
   public:
     SettingPointerMap settings;
-    virtual ~FUN_00404c00();
+    virtual ~SettingCollectionMap_Setting();
 };
 // Destructor that calls RemoveAll on the settings map.
 // @fnv 0x00404c00
+// src: XBOX_DEBUG_PDB 0x00404c00
 // pdb: SettingCollectionMap<Setting>::~SettingCollectionMap<Setting> | EffectItem.obj | debug, object-file gap fill, medium
-FUN_00404c00::~FUN_00404c00()
+SettingCollectionMap_Setting::~SettingCollectionMap_Setting()
 {
     settings.RemoveAll();
 }
 
-namespace fnv_00405310 {
+namespace fnv_DestroyAndDeleteAllEntries {
 void __fastcall DeleteAllEntries(void* pkMap);
 
-class FUN_00405370
+class DestroySettingMapBase_Class
 {
   public:
-    virtual ~FUN_00405370();
+    virtual ~DestroySettingMapBase_Class();
 };
 
-class FUN_00405310 : public FUN_00405370
+class DestroyAndDeleteAllEntries_Class : public DestroySettingMapBase_Class
 {
   public:
-    virtual ~FUN_00405310();
+    virtual ~DestroyAndDeleteAllEntries_Class();
 };
 
 // Destructor that calls DeleteAllEntries with this.
 // @fnv 0x00405310
-FUN_00405310::~FUN_00405310()
+// src: GUESS 0x00405310 (confidence: medium)
+DestroyAndDeleteAllEntries_Class::~DestroyAndDeleteAllEntries_Class()
 {
     DeleteAllEntries(this);
 }
-}  // namespace fnv_00405310
+}  // namespace fnv_DestroyAndDeleteAllEntries
 
 // Save (0x004040b0) is absent from the shared header; inherit its checked layout.
 struct EffectSaveOperation : EffectItem
@@ -1072,7 +1090,7 @@ struct EffectSaveOperation : EffectItem
     void Save();
 };
 
-void __cdecl TESForm_AddChunk_00485910(unsigned int uiType, unsigned int auiFormId);
+void __cdecl AddChunk_00485910(unsigned int uiType, unsigned int auiFormId);
 
 // Save (0x004056d0) is absent from the shared header; no local layout or vtable copy.
 struct EffectListSaveOperation : EffectItemList
@@ -1093,8 +1111,8 @@ void EffectListSaveOperation::Save()
         EffectItem* pkItem = pkList->GetItem();
         if (pkItem)
         {
-            unsigned int auiFormId = pkItem->GetEffectSetting()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910(0x44494645, auiFormId);
+            unsigned int auiFormId = pkItem->GetEffectSetting()->GetFormID_0084e3a0_2();
+            AddChunk_00485910(0x44494645, auiFormId);
             static_cast<EffectSaveOperation*>(pkItem)->Save();
         }
         pkList = static_cast<EffectListSaveOperation*>(pkList->GetNext());
@@ -1137,26 +1155,27 @@ template <> NiPointer<NiRefObject>::~NiPointer() FNV64_NIPOINTER_EXCEPTION_SPEC;
 template <> NiPointer<NiRefObject>& NiPointer<NiRefObject>::operator=(NiRefObject*) FNV64_NIPOINTER_EXCEPTION_SPEC;
 
 
-class FUN_00633c90
+class Init_Class_00633c90
 {
   public:
     int unk00;
-    FUN_00633c90(int flag);
-    ~FUN_00633c90();
+    Init_Class_00633c90(int flag);
+    ~Init_Class_00633c90();
 };
 
-class FUN_0040ec00 : public BSExtraData
+class ExtraCell3D : public BSExtraData
 {
   public:
-    FUN_00633c90 m_ref;
+    Init_Class_00633c90 m_ref;
 
-    FUN_0040ec00();
-    virtual ~FUN_0040ec00();
+    ExtraCell3D();
+    virtual ~ExtraCell3D();
 };
 
 // Constructs the base with 2 and m_ref with 0, then calls Reset(0) on m_ref viewed as NiPointer<NiRefObject>.
 // @fnv 0x0040ec00
-FUN_0040ec00::FUN_0040ec00() : BSExtraData(2), m_ref(0)
+// src: GUESS 0x0040ec00 (confidence: medium)
+ExtraCell3D::ExtraCell3D() : BSExtraData(2), m_ref(0)
 {
     reinterpret_cast<NiPointer<NiRefObject>*>(&m_ref)->operator=(static_cast<NiRefObject*>(0));
 }
@@ -1172,7 +1191,7 @@ struct ItemExtraList
 };
 // Returns false if object or effect is null; otherwise checks object form type, effect flag bits and extra list; true for form type 43.
 // @fnv 0x00409720
-// src: COMMUNITY 0x00409720
+// src: XBOX_RETAIL_PDB 0x00409720
 // pdb: EnchantmentItem::IsValidEffectForEnchantment | EnchantmentItem.obj | retail, upstream name already matches, high
 // pdb params: apEnchantableItem, apEffectSetting, abFromMenus
 bool __cdecl EnchantmentItem_IsValidEffectForEnchantment(TESBoundObject* apEnchantableItem, ItemExtraList* apEffectSetting, EffectSetting* abFromMenus)
@@ -1208,7 +1227,7 @@ bool __cdecl EnchantmentItem_IsValidEffectForEnchantment(TESBoundObject* apEncha
             TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(apEnchantableItem);
             if (!biped)
                 return false;
-            if (!biped->FUN_0047c850() && abFromMenus->IsFlagSet(0x20000))
+            if (!biped->GetCanBeAllRaces() && abFromMenus->IsFlagSet(0x20000))
                 return false;
         }
         break;
@@ -1216,26 +1235,27 @@ bool __cdecl EnchantmentItem_IsValidEffectForEnchantment(TESBoundObject* apEncha
     return true;
 }
 
-// Stores &DAT_01012278 in a field of the map, calls RemoveAll, then calls FUN_00aa10f0 on m_ppkHashTable.
+// Stores &NiTMapBase_V_DFALL_V_NiTMapItem_PBDPAVSetting_vtable in a field of the map, calls RemoveAll, then calls NiFree on m_ppkHashTable.
 // @fnv 0x00405370
-// src: GUESS 0x00405370 (confidence: low)
-void __thiscall FUN_00405370_Class::SetVtableAndProcessState_00405370()
+// src: GUESS 0x00405370 (confidence: high)
+void __thiscall NiTMapBase_DFALL_NiTMapItem_char_const_Setting_char_const_Setting_View::DestroySettingMapBase()
 {
-    *reinterpret_cast<void**>(this) = &DAT_01012278;  // the vftable pointer
+    *reinterpret_cast<void**>(this) = &NiTMapBase_V_DFALL_V_NiTMapItem_PBDPAVSetting_vtable;  // the vftable pointer
     reinterpret_cast<NiTPointerMap<const char*, Setting*>*>(this)->RemoveAll();
-    _NiFree_00aa10f0(reinterpret_cast<NiTPointerMap<const char*, Setting*>*>(this)->m_ppkHashTable);
+    NiFree_00aa10f0(reinterpret_cast<NiTPointerMap<const char*, Setting*>*>(this)->m_ppkHashTable);
 }
 
-struct StringMapDeletingEntry : FUN_00405230_Class
+struct StringMapDeletingEntry : DestroySettingStringMap_Class
 {
-    void* __thiscall FUN_00405400(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00405250, frees this if bit 0 of flags is set, and returns this.
+// Calls DestroyStringTemplateMap_Class, frees this if bit 0 of flags is set, and returns this.
 // @fnv 0x00405400
+// src: EXE 0x00405400
 // pdb: NiTStringTemplateMap<NiTMap<char const *,Setting *>,Setting *>::`scalar deleting destructor' | EffectItem.obj | retail, vtable slot, high
-void* StringMapDeletingEntry::FUN_00405400(unsigned int flags)
+void* StringMapDeletingEntry::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00405250();
+    DestroyStringTemplateMap_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -1244,13 +1264,13 @@ void* StringMapDeletingEntry::FUN_00405400(unsigned int flags)
 // The shared effect class does not yet declare its associated-form accessor.
 TESForm* __fastcall GetEffectAssociatedForm(EffectSetting* effect);
 
-struct FUN_00480ad0_shell
+struct HasFlag_Class
 {
     bool __thiscall HasFlag(unsigned int);
 };
 
 // @fnv 0x0040dfa0
-// src: COMMUNITY 0x0040dfa0
+// src: XBOX_RETAIL_PDB 0x0040dfa0
 // pdb: MagicSystem::CheckBoundItemEffects | MagicSystem.obj | retail, upstream name already matches, high
 // pdb params: apEffectToAdd, apEffectToCheck
 // pdb locals: pitemToAdd, pmodelToCheck, pitemToCheck, pmodelToAdd
@@ -1259,7 +1279,7 @@ bool __cdecl MagicSystem_CheckBoundItemEffects(EffectItem* apEffectToAdd, Effect
     if (apEffectToAdd == 0 || apEffectToCheck == 0)
         return false;
 
-    if (apEffectToAdd->GetEffectSetting()->IsFlagSet_00403e60(0x20000) && apEffectToCheck->GetEffectSetting()->IsFlagSet_00403e60(0x20000))
+    if (apEffectToAdd->GetEffectSetting()->EffectSetting_IsFlagSet(0x20000) && apEffectToCheck->GetEffectSetting()->EffectSetting_IsFlagSet(0x20000))
     {
         TESForm* interval1 = GetEffectAssociatedForm(apEffectToAdd->GetEffectSetting());
         TESForm* interval2 = GetEffectAssociatedForm(apEffectToCheck->GetEffectSetting());
@@ -1269,12 +1289,12 @@ bool __cdecl MagicSystem_CheckBoundItemEffects(EffectItem* apEffectToAdd, Effect
 
         if (result2 != 0 && result1 != 0)
         {
-            return reinterpret_cast<FUN_00480ad0_shell*>(result2)->HasFlag(
+            return reinterpret_cast<HasFlag_Class*>(result2)->HasFlag(
                 reinterpret_cast<unsigned int>(result1));
         }
     }
 
-    if (apEffectToAdd->GetEffectSetting()->IsFlagSet_00403e60(0x10000) && apEffectToCheck->GetEffectSetting()->IsFlagSet_00403e60(0x10000))
+    if (apEffectToAdd->GetEffectSetting()->EffectSetting_IsFlagSet(0x10000) && apEffectToCheck->GetEffectSetting()->EffectSetting_IsFlagSet(0x10000))
         return true;
 
     return false;

@@ -12,10 +12,11 @@
 #include "../../../../include/Tile.h"
 #include "../../../../include/InterfaceManager.h"
 
-extern unsigned int DAT_01070ecc;
+extern unsigned int BookMenu_vtable;
 
-// Initializes the Menu base and sets the vtable pointer to DAT_01070ecc, then clears the two pointer fields.
+// Initializes the Menu base and sets the vtable pointer to BookMenu_vtable, then clears the two pointer fields.
 // @fnv 0x0073acb0
+// src: XBOX_RETAIL_PDB 0x0073acb0
 // pdb: BookMenu::BookMenu | BookMenu.obj | retail, upstream name already matches, high
 BookMenu::BookMenu() : Menu()
 {
@@ -24,8 +25,8 @@ BookMenu::BookMenu() : Menu()
 }
 
 // @fnv 0x0073acf0
-// src: COMMUNITY 0x0073acf0
-int BookMenu::GetClass_0073acf0()
+// src: EXE 0x0073acf0
+int BookMenu::ScalarDeletingDestructor()
 {
     return 0x402;
 }
@@ -42,6 +43,7 @@ bool __thiscall BookMenu::IsWellFormedMenu()
 
 // Handles the space key (0x20) by calling UpdateMenuTile and returning true; returns false for any other key.
 // @fnv 0x0073b6b0
+// src: XBOX_RETAIL_PDB 0x0073b6b0
 // pdb: BookMenu::DoKey | BookMenu.obj | retail, vtable slot, high
 // pdb params: aikey
 bool BookMenu::HandleKey(int aikey)
@@ -55,12 +57,13 @@ bool BookMenu::HandleKey(int aikey)
 }
 
 void __cdecl _Deallocate(void*);
-// Calls FUN_0073ad30, then deallocates this if flags has bit 1 set, and returns this.
+// Calls BookMenu::~BookMenu, then deallocates this if flags has bit 1 set, and returns this.
 // @fnv 0x0073ad00
+// src: EXE 0x0073ad00
 // pdb: BookMenu::`scalar deleting destructor' | BookMenu.obj | retail, vtable slot, high
-void* __thiscall BookMenu::FUN_0073ad00(unsigned int flags)
+void* __thiscall BookMenu::ScalarDeletingDestructor_0073ad00(unsigned int flags)
 {
-    SetVtableAndProcessState_0073ad30();
+    BookMenu_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -90,27 +93,27 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_0073b020_shell : public InterfaceManager
+struct InterfaceManager_View : public InterfaceManager
 {
     int InterfaceManager_GetCursorY();
 };
 
 float __cdecl InterfaceManager_GetScreenHeight();
 // @fnv 0x0073b020
-// src: COMMUNITY 0x0073b020
+// src: XBOX_RETAIL_PDB 0x0073b020
 // pdb: InterfaceManager::GetCursorY | BookMenu.obj | retail, upstream name already matches, high
-int FUN_0073b020_shell::InterfaceManager_GetCursorY()
+int InterfaceManager_View::InterfaceManager_GetCursorY()
 {
     return (int)(InterfaceManager_GetScreenHeight() - (InterfaceManager_GetScreenHeight() / 2.0 + *(float*)((char*)this + 0x34)));
 }
 
-struct FUN_0073b460_shell
+struct TESObjectBOOK_GetCantTake_Class
 {
     bool __thiscall TESObjectBOOK_GetCantTake();
 };
 // @fnv 0x0073b460
 // src: XBOX_PDB 0x0073b460
-bool __thiscall FUN_0073b460_shell::TESObjectBOOK_GetCantTake()
+bool __thiscall TESObjectBOOK_GetCantTake_Class::TESObjectBOOK_GetCantTake()
 {
     return (unsigned char)((char*)this)[0xc0] & 2;
 }
@@ -131,13 +134,13 @@ void BookMenu::SetTileByID(int aiID, Tile* apTile)
     }
 }
 
-namespace fnv_0073afd0 {
+namespace fnv_DoDownClick {
 InterfaceManager* __cdecl InterfaceManager_GetSingleton();
-}  // namespace fnv_0073afd0
+}  // namespace fnv_DoDownClick
 
 // For tile ID 12, stores the difference between the current tile's value and the interface manager's value.
 // @fnv 0x0073afd0
-// src: XBOX_PDB 0x0073afd0
+// src: XBOX_RETAIL_PDB 0x0073afd0
 // pdb: BookMenu::DoDownClick | BookMenu.obj | retail, upstream name already matches, high
 // pdb params: aiID, apTarget
 // pdb locals: pim
@@ -146,12 +149,12 @@ void BookMenu::DoDownClick(int aiID, Tile* apTarget)
     InterfaceManager* pim;
     if (aiID == 12)
     {
-        pim = fnv_0073afd0::InterfaceManager_GetSingleton();
+        pim = fnv_DoDownClick::InterfaceManager_GetSingleton();
         reinterpret_cast<float&>(unk38) = (double)m_pObject->GetScreenY() - pim->InterfaceManager_GetCursorY();
     }
 }
 
-struct Inner73b430
+struct GetText_Inner
 {
     virtual void f0()
     {}
@@ -164,15 +167,16 @@ struct Inner73b430
     virtual void foo(int, int)
     {}
 };
-struct Holder73b430
+struct GetText_Holder
 {
     char _pad[0x94];
-    Inner73b430 inner;
+    GetText_Inner inner;
     void __thiscall CallInnerFoo();
 };
 // @fnv 0x0073b430
+// src: GUESS 0x0073b430 (confidence: medium)
 // pdb: TESObjectBOOK::GetText | BookMenu.obj | debug, object-file run extension, low
-void __thiscall Holder73b430::CallInnerFoo()
+void __thiscall GetText_Holder::CallInnerFoo()
 {
     inner.foo(0, 0x43534544);
 }
@@ -180,7 +184,7 @@ void __thiscall Holder73b430::CallInnerFoo()
 Tile* __cdecl FindMenuById(int);
 void __cdecl InterfaceManager_PlayMenuSound(int);
 
-// Gets tile 0x402, sets it to 0x1772/1, invokes its menu, then calls FUN_00717280 with 0x19 or 0x1b depending on FUN_00409700.
+// Gets tile 0x402, sets it to 0x1772/1, invokes its menu, then calls PlayMenuSound with 0x19 or 0x1b depending on TESObjectBOOK_GetScroll.
 // @fnv 0x0073b480
 // src: XBOX_RETAIL_PDB 0x0073b480
 // pdb: BookMenu::Close | BookMenu.obj | retail, call graph, high
@@ -199,38 +203,39 @@ void BookMenu::Close()
     }
 }
 
-struct FUN_007e7a80 : Menu
+struct TraitSelectMenu : Menu
 {
     char _pad[0x50];
     int m_78;
     int m_7c;
-    FUN_007e7a80();
+    TraitSelectMenu();
 };
 // Initialises the menu object: sets the vtable pointer, then sets m_78 and m_7c to -1.
 // @fnv 0x007e7a80
+// src: XBOX_DEBUG_PDB 0x007e7a80
 // pdb: TraitSelectMenu::TraitSelectMenu | TraitSelectMenu.obj | debug, call graph, high
-FUN_007e7a80::FUN_007e7a80()
+TraitSelectMenu::TraitSelectMenu()
 {
     m_78 = -1;
     m_7c = -1;
 }
 
-FUN_0073b020_shell* __cdecl _FUN_004b7210();
+InterfaceManager_View* __cdecl GetMaximumDepth();
 int __cdecl __ftol2_sse(double);
 
 // @fnv 0x0073b050
-// src: XBOX_PDB 0x0073b050
+// src: XBOX_RETAIL_PDB 0x0073b050
 // pdb: BookMenu::DoStillDown | BookMenu.obj | retail, upstream name already matches, high
 // pdb params: aiID, apTarget
 // pdb locals: imarker, pim
 void BookMenu::DoStillDown(int aiID, Tile* apTarget)
 {
     float imarker;
-    FUN_0073b020_shell* pim;
+    InterfaceManager_View* pim;
 
     if (aiID == 0xc)
     {
-        pim = _FUN_004b7210();
+        pim = GetMaximumDepth();
         imarker = (static_cast<double>(pim->InterfaceManager_GetCursorY()) + reinterpret_cast<float&>(unk38) - m_pHighlightedTile->GetScreenY()) /
                   m_pObject->GetFloat(0x100c);
 
@@ -241,23 +246,23 @@ void BookMenu::DoStillDown(int aiID, Tile* apTarget)
 }
 
 // @fnv 0x0073ad30
-// src: GUESS 0x0073ad30 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0073ad30
 // pdb: BookMenu::~BookMenu | BookMenu.obj | debug, object-file gap fill, medium
-void BookMenu::SetVtableAndProcessState_0073ad30()
+void BookMenu::BookMenu_Destruct()
 {
-    *reinterpret_cast<unsigned int*>(this) = (unsigned int)&DAT_01070ecc;
-    FUN_00a1c520();
+    *reinterpret_cast<unsigned int*>(this) = (unsigned int)&BookMenu_vtable;
+    Menu_Destruct();
 }
 
-struct Res_0073b0f0
+struct ExtraDataList_Res
 {
     short ExtraDataList_GetCount();
 };
-struct Obj30_0073b0f0
+struct BSFile_View
 {
-    Res_0073b0f0* BSFile_GetDevice(int);
+    ExtraDataList_Res* BSFile_GetDevice(int);
 };
-struct VT_0073b0f0
+struct BookMenu_VT
 {
     virtual void v000();
     virtual void v001();
@@ -503,11 +508,12 @@ struct VT_0073b0f0
     virtual void v241();
     virtual void v242();
     virtual void v243();
-    virtual void vSlot(Obj30_0073b0f0*, int);
+    virtual void vSlot(BSFile_View*, int);
 };
-extern VT_0073b0f0* DAT_011dea3c;
-// Handles message 0x1f by calling UpdateMenuTile; for 0x20, passes a value from unk30 to DAT_011dea3c's vSlot, then calls UpdateMenuTile.
+extern BookMenu_VT* g_thePlayer_011dea3c_2;
+// Handles message 0x1f by calling UpdateMenuTile; for 0x20, passes a value from unk30 to g_thePlayer_011dea3c_2's vSlot, then calls UpdateMenuTile.
 // @fnv 0x0073b0f0
+// src: XBOX_RETAIL_PDB 0x0073b0f0
 // pdb: BookMenu::DoClick | BookMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 void __thiscall BookMenu::HandleMessage(int aiID, int apTarget)
@@ -520,7 +526,7 @@ void __thiscall BookMenu::HandleMessage(int aiID, int apTarget)
     if (aiID == 0x20)
     {
 
-        DAT_011dea3c->vSlot(reinterpret_cast<Obj30_0073b0f0*>(unk30), reinterpret_cast<Obj30_0073b0f0*>(unk30)->BSFile_GetDevice(0)->ExtraDataList_GetCount());
+        g_thePlayer_011dea3c_2->vSlot(reinterpret_cast<BSFile_View*>(unk30), reinterpret_cast<BSFile_View*>(unk30)->BSFile_GetDevice(0)->ExtraDataList_GetCount());
         Close();
     }
 }
@@ -539,36 +545,37 @@ struct BookInput
 void BookMenu::UpdateBookMenu(BookInput* input, int value)
 {
     if (input->TESObjectBOOK_GetScroll())
-        static_cast<Tile*>(FUN_00726070())->FUN_00700320(0x1004, 0);
+        static_cast<Tile*>(BSstrcat_00726070())->Set_00700320(0x1004, 0);
     else
-        static_cast<Tile*>(FUN_00726070())->FUN_00700320(0x1004, 1);
-    static_cast<Tile*>(FUN_00726070())->Tile_Set_00a01350(0x1006, input->CallInnerFoo(), true);
+        static_cast<Tile*>(BSstrcat_00726070())->Set_00700320(0x1004, 1);
+    static_cast<Tile*>(BSstrcat_00726070())->Set_00a01350(0x1006, input->CallInnerFoo(), true);
     unk30 = value;
     if (!value || input->TESObjectBOOK_GetCantTake())
-        static_cast<Tile*>(FUN_00726070())->FUN_00700320(0x1007, 0);
+        static_cast<Tile*>(BSstrcat_00726070())->Set_00700320(0x1007, 0);
     else
-        static_cast<Tile*>(FUN_00726070())->FUN_00700320(0x1007, 1);
+        static_cast<Tile*>(BSstrcat_00726070())->Set_00700320(0x1007, 1);
     BSStringT<char> text(input->CallInnerFoo());
-    static_cast<Tile*>(FUN_00726070())->FUN_00700320(0x100a, -99999);
-    static_cast<Tile*>(FUN_00726070())->FUN_00700320(0x100a, 0);
+    static_cast<Tile*>(BSstrcat_00726070())->Set_00700320(0x100a, -99999);
+    static_cast<Tile*>(BSstrcat_00726070())->Set_00700320(0x100a, 0);
 }
 
 void __cdecl InterfaceManager_PlayMenuSound(int);
 
 // @fnv 0x0073b150
+// src: XBOX_RETAIL_PDB 0x0073b150
 // pdb: BookMenu::DoWheelMove | BookMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 // pdb locals: pim, imarker, iold_y, ipage, isound_type
 void BookMenu::HandleScrollInput(int aiID, int apTarget)
 {
     InterfaceManager* interfaceManager6 = InterfaceManager::Instance();
-    if (!static_cast<Tile*>(this->FUN_00726070())->IsTraitNonZero(0x1004))
+    if (!static_cast<Tile*>(this->BSstrcat_00726070())->IsTraitNonZero(0x1004))
     {
-        int iVar1 = (int)this->m_pHighlightedTile->FUN_00a011b0(0x100b);
+        int iVar1 = (int)this->m_pHighlightedTile->GetFloat_00a011b0(0x100b);
         int iVar6 = interfaceManager6->GetMouseWheel() / 120;
         this->m_pObject->Set(0x100d, -iVar6);
         this->m_pObject->Set(0x100d, 0);
-        if (iVar1 != this->m_pHighlightedTile->FUN_00a011b0(0x100b))
+        if (iVar1 != this->m_pHighlightedTile->GetFloat_00a011b0(0x100b))
         {
             this->HandleMouseoverTileAlt(aiID, reinterpret_cast<Tile*>(apTarget));
             InterfaceManager::Instance()->SetMenuFocusEnabled(false);
@@ -576,19 +583,19 @@ void BookMenu::HandleScrollInput(int aiID, int apTarget)
     }
     else
     {
-        int iVar3 = (int)static_cast<Tile*>(this->FUN_00726070())->FUN_00a011b0(0x100d);
+        int iVar3 = (int)static_cast<Tile*>(this->BSstrcat_00726070())->GetFloat_00a011b0(0x100d);
         if (interfaceManager6->GetMouseWheel() > 0)
         {
-            static_cast<Tile*>(this->FUN_00726070())->Set(0x100a, -2);
+            static_cast<Tile*>(this->BSstrcat_00726070())->Set(0x100a, -2);
         }
         else
         {
-            static_cast<Tile*>(this->FUN_00726070())->Set(0x100a, 2);
+            static_cast<Tile*>(this->BSstrcat_00726070())->Set(0x100a, 2);
         }
-        static_cast<Tile*>(this->FUN_00726070())->Set(0x100a, 0);
-        if (static_cast<Tile*>(this->FUN_00726070())->FUN_00a011b0(0x100d) != iVar3)
+        static_cast<Tile*>(this->BSstrcat_00726070())->Set(0x100a, 0);
+        if (static_cast<Tile*>(this->BSstrcat_00726070())->GetFloat_00a011b0(0x100d) != iVar3)
         {
-            int iVar5 = (int)static_cast<Tile*>(this->FUN_00726070())->FUN_00a011b0(0x100c);
+            int iVar5 = (int)static_cast<Tile*>(this->BSstrcat_00726070())->GetFloat_00a011b0(0x100c);
             if (iVar5 != 0)
             {
                 InterfaceManager::Instance();
@@ -598,29 +605,30 @@ void BookMenu::HandleScrollInput(int aiID, int apTarget)
     }
 }
 
-extern const char DAT_01070fa8[];
-extern const char DAT_01070f84[];
+extern const char str_DataMenusWorkbookHtml[];
+extern const char str_ERROROpeningWorkbookFile[];
 
 extern void __cdecl Interface_PrintLine(const char*, ...);
 // Opens the book file, logs an error and returns if it fails, otherwise reads its text and passes it to the book tile with two 0x100a settings.
 // @fnv 0x0073b500
+// src: XBOX_RETAIL_PDB 0x0073b500
 // pdb: BookMenu::UseWorkbook | BookMenu.obj | retail, string-set bridge, high
 // pdb locals: xdata, xinput, idatalen, axWorkbookPath
 void BookMenu::LoadBookFile()
 {
-    BSStringT<char> path2(DAT_01070fa8);
+    BSStringT<char> path2(str_DataMenusWorkbookHtml);
     BSFile file(path2.String(), NiFile::READ_ONLY, 0x4000, false);
     BSStringT<char> text6;
     unsigned int length = 0;
-    file.FUN_00aff300(false, false);
+    file.BSFile_Open(false, false);
     if (!file.TESAnimGroup_GetDecal())
     {
-        Interface_PrintLine(DAT_01070f84, path2.String());
+        Interface_PrintLine(str_ERROROpeningWorkbookFile, path2.String());
         return;
     }
-    file.FUN_00aff7c0(&text6, -1);
+    file.BSFile_Read(&text6, -1);
     length = text6.Length();
-    static_cast<Tile*>(FUN_00726070())->Tile_Set_00a01350(0x1006, text6.String(), true);
-    static_cast<Tile*>(FUN_00726070())->FUN_00700320(0x100a, -99999);
-    static_cast<Tile*>(FUN_00726070())->FUN_00700320(0x100a, 0);
+    static_cast<Tile*>(BSstrcat_00726070())->Set_00a01350(0x1006, text6.String(), true);
+    static_cast<Tile*>(BSstrcat_00726070())->Set_00700320(0x100a, -99999);
+    static_cast<Tile*>(BSstrcat_00726070())->Set_00700320(0x100a, 0);
 }

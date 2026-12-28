@@ -1,6 +1,6 @@
 
 // src/fallout_shared/extradataobjects_rtti_variant_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00433ed0: the skeleton of src/fallout_shared/extradataobjects_rtti_variant.cpp
-// with declarations corrected to what the original code does (extradataobjects_private_packet_rtti_variant.h: TESForm += TESFile* FUN_00484e60(int);; extradataobjects_private_packet_rtti_variant.h: TESObjectREFR += bool FUN_005653d0(); class ExtraDataList* FUN_005d43c0();). Move the function to its real unit once
+// with declarations corrected to what the original code does (extradataobjects_private_packet_rtti_variant.h: TESForm += TESFile* TESForm_GetFile(int);; extradataobjects_private_packet_rtti_variant.h: TESObjectREFR += bool GetRefPersists(); class ExtraDataList* GetDevice();). Move the function to its real unit once
 // that unit declares it this way.
 
 // src/fallout_shared/extradataobjects_rtti_variant.cpp - RTTI variant unit created 2026-10-24 by rtti_variants.py for paused functions whose original code needs
@@ -38,6 +38,7 @@ void* __cdecl operator new[](unsigned int size);
 void __cdecl operator delete[](void* pointer);
 extern "C" void* __cdecl memcpy(void* destination, const void* source, unsigned int size);
 // @fnv 0x00877a30
+// src: XBOX_DEBUG_PDB 0x00877a30
 // pdb: NiTArray<NiTexturingProperty::Map *,NiTMallocInterface<NiTexturingProperty::Map *> >::GetAt | TESDataHandler.obj | debug, call graph, medium
 // pdb params: uiIndex
 template <> TESObjectREFR*& NiTArray<TESObjectREFR*, NiTNewInterface<TESObjectREFR*> >::GetAt(unsigned int index)
@@ -45,6 +46,7 @@ template <> TESObjectREFR*& NiTArray<TESObjectREFR*, NiTNewInterface<TESObjectRE
     return m_pBase[index];
 }
 // @fnv 0x00438470
+// src: XBOX_RETAIL_PDB 0x00438470
 // pdb: BSStringT<char>::Set | ExtraDataObjects.obj | retail, call graph, medium
 // pdb params: arString
 // pdb locals: inewLen, pold
@@ -92,7 +94,7 @@ struct ReflectReferences554 : BSExtraData
     void ExtraReflectorRefs_InitItem(TESForm* apOwner);
 };
 // @fnv 0x00433ed0
-// src: XBOX_PDB 0x00433ed0
+// src: XBOX_RETAIL_PDB 0x00433ed0
 // pdb: ExtraReflectorRefs::InitItem | ExtraDataObjects.obj | retail, upstream name already matches, high
 // pdb params: apOwner
 // pdb locals: preflist, plastlist, badvanced, pdata, tempint, pref
@@ -105,9 +107,9 @@ void ReflectReferences554::ExtraReflectorRefs_InitItem(TESForm* apOwner)
         bool removed = false;
         ReflectReference554* item3 = position->GetItem();
         unsigned int formID5 = reinterpret_cast<unsigned int>(item3->m_pWorldReferenceInfo);
-        ResolveFormID(&formID5, apOwner->FUN_00484e60(-1));
+        ResolveFormID(&formID5, apOwner->TESForm_GetFile(-1));
         TESObjectREFR* reference_2 = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID5));
-        if (!reference_2 || !reference_2->TESObjectREFR_GetRefPersists_005653d0())
+        if (!reference_2 || !reference_2->GetRefPersists_005653d0())
         {
             if (!reference_2)
                 Warning_005b5e40("MASTERFILE: Unable to find water reflector reference %08X.", formID5);

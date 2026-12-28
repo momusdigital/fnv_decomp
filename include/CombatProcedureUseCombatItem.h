@@ -26,7 +26,7 @@ public:
     void* DestroyIfFlagged(unsigned int flags);
     void UpdateCombatItemUse();
     void PrintDebugInfo(CombatItemDebugOutput* apDebugText, unsigned int aeLocation, unsigned int aeJustify);
-    void LoadGame_009dac80(BGSLoadFormBuffer* apLoadGameBuffer);
+    void CombatProcedureUseCombatItem_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     UCIActor* CombatProcedure_GetAttacker();
     void SetState();
 

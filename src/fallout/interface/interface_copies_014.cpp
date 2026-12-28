@@ -29,34 +29,34 @@ class InterfaceInterfaceView
 
 const char kMeshesFolder[] = "Meshes";
 
-struct Twin_00a25fc0 : public InterfaceInterfaceView
+struct IsWorldSpaceEnabled_Twin : public InterfaceInterfaceView
 {
     static bool IsWorldSpaceEnabled(TESWorldSpace* apSpace);
 };
 // @fnv 0x00a25fc0
-bool Twin_00a25fc0::IsWorldSpaceEnabled(TESWorldSpace* apSpace)
+bool IsWorldSpaceEnabled_Twin::IsWorldSpaceEnabled(TESWorldSpace* apSpace)
 {
     (void)apSpace;
     return false;
 }
 
-struct Twin_00af4390 : public InterfaceInterfaceView
+struct IsWorldSpaceEnabled_Twin_00af4390 : public InterfaceInterfaceView
 {
     static bool IsWorldSpaceEnabled(TESWorldSpace* apSpace);
 };
 // @fnv 0x00af4390
-bool Twin_00af4390::IsWorldSpaceEnabled(TESWorldSpace* apSpace)
+bool IsWorldSpaceEnabled_Twin_00af4390::IsWorldSpaceEnabled(TESWorldSpace* apSpace)
 {
     (void)apSpace;
     return false;
 }
 
-struct Twin_00c3c230 : public InterfaceInterfaceView
+struct IsWorldSpaceEnabled_Twin_00c3c230 : public InterfaceInterfaceView
 {
     static bool IsWorldSpaceEnabled(TESWorldSpace* apSpace);
 };
 // @fnv 0x00c3c230
-bool Twin_00c3c230::IsWorldSpaceEnabled(TESWorldSpace* apSpace)
+bool IsWorldSpaceEnabled_Twin_00c3c230::IsWorldSpaceEnabled(TESWorldSpace* apSpace)
 {
     (void)apSpace;
     return false;

@@ -30,44 +30,44 @@ struct Base2
 struct Derived : Base0, Base1, Base2
 {
 };
-struct S_00d65180_Allocator
+struct hkpSimulationIslandViewer_Allocator
 {
     virtual void v0();
     virtual void* AllocateMemoryBlock(int nbytes);
 };
-struct S_00d65180_Router
+struct hkpSimulationIslandViewer_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d65180_Allocator* m_pStreamAllocator;
-    S_00d65180_Allocator& heap()
+    hkpSimulationIslandViewer_Allocator* m_pStreamAllocator;
+    hkpSimulationIslandViewer_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
-S_00d65180_Router* hkMemoryRouter_getInstance();
-struct S_00d65180_RefObj
+hkpSimulationIslandViewer_Router* hkMemoryRouter_getInstance();
+struct hkpSimulationIslandViewer_RefObj
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    virtual ~S_00d65180_RefObj() throw()
+    virtual ~hkpSimulationIslandViewer_RefObj() throw()
     {}
     void* operator new(unsigned int nbytes)
     {
-        S_00d65180_RefObj* b = static_cast<S_00d65180_RefObj*>(hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(nbytes));
+        hkpSimulationIslandViewer_RefObj* b = static_cast<hkpSimulationIslandViewer_RefObj*>(hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(nbytes));
         b->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return b;
     }
     void operator delete(void*)
     {}
 };
-struct S_00d65180_Base2
+struct hkpSimulationIslandViewer_Base2
 {
     virtual void v0();
 };
-struct S_00d65180_Obj : S_00d65180_RefObj, S_00d65180_Base2
+struct create_Class : hkpSimulationIslandViewer_RefObj, hkpSimulationIslandViewer_Base2
 {
     int unkC;
     int unk10;
@@ -84,11 +84,11 @@ struct S_00d65180_Obj : S_00d65180_RefObj, S_00d65180_Base2
     int unk3C;
     int unk40;
     int unk44;
-    S_00d65180_Obj(void* arg) throw();
+    create_Class(void* arg) throw();
 };
-S_00d65180_Base2* hkpSimulationIslandViewer_create(void* contexts);
+hkpSimulationIslandViewer_Base2* hkpSimulationIslandViewer_create(void* contexts);
 extern int g_D651E0Value;
-int __cdecl Object_GetG_D651E0Value_00d651e0();
+int __cdecl hkProcess_ScalarDeletingDestructor();
 struct S_Elem2
 {
     void ClearValue(void* d) throw();
@@ -159,10 +159,10 @@ struct S_B20
 {
     virtual void b20v0();
 };
-struct FUN_00ddcc60 : S_B0, S_B8, S_B20
+struct hkpWorldViewerBase_View : S_B0, S_B8, S_B20
 {
     S_P* m24;
-    virtual ~FUN_00ddcc60() throw();
+    virtual ~hkpWorldViewerBase_View() throw();
 };
 struct S_D
 {
@@ -224,20 +224,20 @@ struct S_Arr
         m_cap = 0x80000000;
     }
 };
-struct FUN_00d64ae0 : FUN_00ddcc60, S_D
+struct hkpSimulationIslandViewer_View : hkpWorldViewerBase_View, S_D
 {
     S_Arr m30;
     S_Arr m3c;
-    virtual ~FUN_00d64ae0() throw();
+    virtual ~hkpSimulationIslandViewer_View() throw();
 };
 class RegistryOwner
 {
   public:
     void* Register(const char* viewerName, void (*creationFunction)());
 };
-extern RegistryOwner* DAT_01269cd0;
-extern void* DAT_01268fdc;
-extern const char str_010d19d0[];
+extern RegistryOwner* hkProcessFactory_registerProcess_01269cd0;
+extern void* g_D651E0Value_01268fdc;
+extern const char str_SimulationIslands[];
 extern void RegisterCallback();
 void hkpSimulationIslandViewer_registerViewer();
 class hkListenerD64A
@@ -276,11 +276,11 @@ class hkBaseCD64A
   public:
     virtual ~hkBaseCD64A() throw();
 };
-class FUN_00ddccb0 : public hkBaseAD64A, public hkBaseBD64A, public hkBaseCD64A
+class hkpWorldViewerBase_Class : public hkBaseAD64A, public hkBaseBD64A, public hkBaseCD64A
 {
   public:
-    FUN_00ddccb0(void* contexts) throw();
-    virtual ~FUN_00ddccb0() throw();
+    hkpWorldViewerBase_Class(void* contexts) throw();
+    virtual ~hkpWorldViewerBase_Class() throw();
     hkWorldD64A* m_pOwningWorld;
 };
 struct FlagD64A
@@ -289,19 +289,19 @@ struct FlagD64A
     FlagD64A() : value(true)
     {}
 };
-class FUN_00d64a50 : public FUN_00ddccb0, public hkListenerD64A
+class hkpSimulationIslandViewer : public hkpWorldViewerBase_Class, public hkListenerD64A
 {
   public:
     FlagD64A m_flagA;
     FlagD64A m_flagB;
     hkArray<void*> m_arrayA;
     hkArray<void*> m_arrayB;
-    FUN_00d64a50(void* pkInfo) throw();
-    virtual ~FUN_00d64a50() throw();
+    hkpSimulationIslandViewer(void* pkInfo) throw();
+    virtual ~hkpSimulationIslandViewer() throw();
 };
 struct Prim
 {
-    virtual void FUN_00d651f0();
+    virtual void hkpPhysicsContextWorldListener_ScalarDeletingDestructor();
     int p04;
     int p08;
     int p0c;
@@ -312,60 +312,62 @@ struct Prim
 };
 struct B1
 {
-    virtual void FUN_00d651f0();
+    virtual void hkpPhysicsContextWorldListener_ScalarDeletingDestructor();
 };
 struct ThunkOwner : Prim, B1
 {
 // @fnv 0x00d651f0
-    virtual void FUN_00d651f0();
+// src: EXE 0x00d651f0
+    virtual void hkpPhysicsContextWorldListener_ScalarDeletingDestructor();
 };
 static ThunkOwner g_thunk;
 // sub ecx,8; jmp target == MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (8).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00d65200();
+    virtual void ScalarDeletingDestructor_00d65200();
     int unk04;
 };
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00d65200();
+    virtual void ScalarDeletingDestructor_00d65200();
 };
 struct AdjustedDerived : PrimaryBase, SecondaryBase
 {
     AdjustedDerived();
 // @fnv 0x00d65200
-// src: GUESS 0x00d65200 (confidence: low)
-    virtual void AdjustThisAndForward_00d65200();
+// src: EXE 0x00d65200
+    virtual void ScalarDeletingDestructor_00d65200();
 };
 AdjustedDerived::AdjustedDerived()
 {}
-// FUN_00d65210 : MSVC this-adjusting thunk  (sub ecx, 0x28 ; jmp <impl>)
-struct A1_00d65210
+// ScalarDeletingDestructor : MSVC this-adjusting thunk  (sub ecx, 0x28 ; jmp <impl>)
+struct hkpWorldPostSimulationListener_A1
 {
-    A1_00d65210();
-    virtual void FUN_00d65210();
+    hkpWorldPostSimulationListener_A1();
+    virtual void ScalarDeletingDestructor();
     char pad[0x24];
 };
-struct A2_00d65210
+struct hkpWorldPostSimulationListener_A2
 {
-    A2_00d65210();
-    virtual void FUN_00d65210();
+    hkpWorldPostSimulationListener_A2();
+    virtual void ScalarDeletingDestructor();
 };
-struct Own_00d65210 : A1_00d65210, A2_00d65210
+struct hkBaseObject_Own : hkpWorldPostSimulationListener_A1, hkpWorldPostSimulationListener_A2
 {
-    Own_00d65210();
+    hkBaseObject_Own();
     virtual void key_fn();
 // @fnv 0x00d65210
-    void FUN_00d65210();
+// src: EXE 0x00d65210
+    void ScalarDeletingDestructor();
 };
-Own_00d65210::Own_00d65210()
+hkBaseObject_Own::hkBaseObject_Own()
 {}
-void Own_00d65210::key_fn()
+void hkBaseObject_Own::key_fn()
 {}
-Own_00d65210* make_00d65210()
+hkBaseObject_Own* hkpWorldPostSimulationListener_ScalarDeletingDestructor()
 {
-    static Own_00d65210 o;
+    static hkBaseObject_Own o;
     return &o;
 }
 
@@ -376,11 +378,11 @@ inline void* operator new(unsigned int, void* p)
     return p;
 }
 
-extern DWORD DAT_0126835c;
-extern float DAT_0104da48;
-extern float DAT_0104e148;
-extern const char str_010c41f8[];
-extern void* DAT_01268fdc;
+extern DWORD g_pMonitorStream_0126835c;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern float emptyMaximum_0104e148;
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
+extern void* g_D651E0Value_01268fdc;
 extern "C" void _ReadWriteBarrier(void);
 unsigned __int64 __cdecl __rdtsc(void);
 
@@ -436,7 +438,7 @@ struct Singleton
 };
 
 // Untyped Havok hkArray<T> header: m_data, m_size, m_capacityAndFlags (0x80000000 = DONT_DEALLOCATE);
-// FUN_00c908c0 is the reserve helper. No shared hkArray header exists.
+// reserve is the reserve helper. No shared hkArray header exists.
 struct hkArrayHeader
 {
     void* m_pData;
@@ -471,10 +473,10 @@ inline void GrowVec0c(hkArrayHeader* v, int need, int elemSize)
     ctx->Grow(v, need, elemSize);
 }
 
-struct FUN_00de1210
+struct hkDisplayAABB
 {
-    virtual ~FUN_00de1210();
-    FUN_00de1210();
+    virtual ~hkDisplayAABB();
+    hkDisplayAABB();
     void hkDisplayAABB_setExtents(Vec4* pLo, Vec4* pHi);
     int unk04;
     int unk08;
@@ -509,7 +511,7 @@ struct FUN_00de1210
     int unk7c;
 };
 
-typedef FUN_00de1210 Elem;
+typedef hkDisplayAABB Elem;
 
 __forceinline void ConstructRange(Elem* first, int total)
 {
@@ -735,13 +737,13 @@ struct ParentObject : Parent, ThisCls
 };
 
 // @fnv 0x00d64c00
-// src: XBOX_PDB 0x00d64c00
+// src: XBOX_RETAIL_PDB 0x00d64c00
 // pdb: hkpSimulationIslandViewer::postSimulationCallback | hkpSimulationIslandViewer.obj | retail, string-set bridge, high
 // pdb params: world
 // pdb locals: displayGeometries, islandAabbs, minExtent, maxExtent, aabb
 void ThisCls::hkpSimulationIslandViewer_postSimulationCallback(Param* world)
 {
-    TraceBuffer* pForm = (TraceBuffer*)TlsGetValue(DAT_0126835c);
+    TraceBuffer* pForm = (TraceBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pForm->m_pCurrent < pForm->m_pRecordEnd)
     {
         TraceRecord* acc = pForm->m_pCurrent;
@@ -779,8 +781,8 @@ void ThisCls::hkpSimulationIslandViewer_postSimulationCallback(Param* world)
         int z = 0;
         if (z < world->active.count)
         {
-            seedHi = _mm_set1_ps(DAT_0104e148);
-            seedLo = _mm_set1_ps(DAT_0104da48);
+            seedHi = _mm_set1_ps(emptyMaximum_0104e148);
+            seedLo = _mm_set1_ps(g_D2E9B0MaxDistance_0104da48);
             int off = 0;
             do
             {
@@ -808,7 +810,7 @@ void ThisCls::hkpSimulationIslandViewer_postSimulationCallback(Param* world)
             } while (++z < world->active.count);
         }
         EmitObj* i = static_cast<ParentObject*>(this)->Parent::m_00;
-        i->v14(&offsets, (int)0xff0000ff, 0, (int)DAT_01268fdc);
+        i->v14(&offsets, (int)0xff0000ff, 0, (int)g_D651E0Value_01268fdc);
         Singleton* freeBoundsRouter;
         freeBoundsRouter = (Singleton*)hkMemoryRouter_getInstance();
         DeallocCtx* need = freeBoundsRouter->m_0c;
@@ -867,7 +869,7 @@ void ThisCls::hkpSimulationIslandViewer_postSimulationCallback(Param* world)
             } while (++z < islandsB.size());
         }
         EmitObj* i = static_cast<ParentObject*>(this)->Parent::m_00;
-        i->v14(&offsets, (int)0xff008000, 0, (int)DAT_01268fdc);
+        i->v14(&offsets, (int)0xff008000, 0, (int)g_D651E0Value_01268fdc);
         Singleton* offsetCount = (Singleton*)hkMemoryRouter_getInstance();
         DeallocCtx* val = offsetCount->m_10;
         offsets.m_iArrayLength = 0;
@@ -876,11 +878,11 @@ void ThisCls::hkpSimulationIslandViewer_postSimulationCallback(Param* world)
             val->v4(offsets.m_pData, (offsets.m_iCapacity & 0x3fffffff) * 4);
         }
     }
-    TraceBuffer* pBuf2 = (TraceBuffer*)TlsGetValue(DAT_0126835c);
+    TraceBuffer* pBuf2 = (TraceBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf2->m_pCurrent < pBuf2->m_pRecordEnd)
     {
         TraceRecord* acc = pBuf2->m_pCurrent;
-        acc->m_pTag = str_010c41f8;
+        acc->m_pTag = g_CFFCF0TimerEnd_010c41f8_2;
         _ReadWriteBarrier();
         volatile DWORD tick = (DWORD)__rdtsc();
         acc->m_dwTime = tick;

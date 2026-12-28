@@ -8,97 +8,100 @@
 
 void __cdecl operator delete(void*);
 
-struct FUN_004edb30_t
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool
 {
-    void SetVtableAndProcessState_004edb30();
-    void* __thiscall FUN_004edd50(unsigned int flags);
+    void DestroyWaterFormMap();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_004edb30, frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls DestroyWaterFormMap_Class, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x004edd50
+// src: EXE 0x004edd50
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,TESWaterForm *,bool>::`scalar deleting destructor' | TESWater.obj | retail, vtable slot, high
-void* __thiscall FUN_004edb30_t::FUN_004edd50(unsigned int flags)
+void* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_004edb30();
+    DestroyWaterFormMap();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-extern int DAT_010232b4;
+extern int NiTArray_W4eTextureType_BSTextureManager_vtable;
 
 
 struct NiPointerListBase
 {
     void* p;
     void* q;
-    void __thiscall ReleaseStorage_004edc60();
+    void __thiscall NiTArray_enum_BSTextureManager_eTextureType_NiTMallocInterface_enum_BSTextureManager_eTextureType_Destruct();
 };
 
 // @fnv 0x004edc60
-// src: GUESS 0x004edc60 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x004edc60
 // pdb: NiTArray<enum BSTextureManager::eTextureType,NiTMallocInterface<enum BSTextureManager::eTextureType> >::~NiTArray<enum BSTextureManager::eTextureType,NiTMallocInterface<enum BSTextureManager::eTextureType> > | TESWater.obj | debug, call graph (shared callers), high
-void __thiscall NiPointerListBase::ReleaseStorage_004edc60()
+void __thiscall NiPointerListBase::NiTArray_enum_BSTextureManager_eTextureType_NiTMallocInterface_enum_BSTextureManager_eTextureType_Destruct()
 {
-    p = &DAT_010232b4;
+    p = &NiTArray_W4eTextureType_BSTextureManager_vtable;
     NiTMallocInterface<void*>::Deallocate((void**)q);
 }
 
 void __cdecl operator delete(void*);
-extern int DAT_010232bc;
-struct FUN_004edf70_t
+extern int NiTPrimitiveArray_W4eTextureType_BSTextureManager_vtable;
+struct ConstructTextureTypeArray_Class_004edf70
 {
-    void __thiscall FUN_004edf70(int a, int b);
+    void __thiscall ConstructTextureTypeArray_Class(int a, int b);
 };
-struct FUN_004edc90_t
+struct NiTPrimitiveArray_enum_BSTextureManager_eTextureType
 {
     void* __thiscall NiTPrimitiveArray_enum_BSTextureManager_eTextureType_NiTPrimitiveArray(int a, int b);
 };
-// Calls FUN_004edf70 with the two arguments, then stores the address of DAT_010232bc as the object's first field and returns this.
+// Calls ConstructTextureTypeArray_Class with the two arguments, then stores the address of NiTPrimitiveArray_W4eTextureType_BSTextureManager_vtable as the object's first field and returns this.
 // @fnv 0x004edc90
-// src: EXE 0x004edc90
+// src: XBOX_DEBUG_PDB 0x004edc90
 // pdb: NiTPrimitiveArray<enum BSTextureManager::eTextureType>::NiTPrimitiveArray<enum BSTextureManager::eTextureType> | TESWater.obj | debug, object-file gap fill, medium
 // pdb params: uiMaxSize, uiGrowBy
-void* __thiscall FUN_004edc90_t::NiTPrimitiveArray_enum_BSTextureManager_eTextureType_NiTPrimitiveArray(int a, int b)
+void* __thiscall NiTPrimitiveArray_enum_BSTextureManager_eTextureType::NiTPrimitiveArray_enum_BSTextureManager_eTextureType_NiTPrimitiveArray(int a, int b)
 {
-    reinterpret_cast<FUN_004edf70_t*>(this)->FUN_004edf70(a, b);
-    *reinterpret_cast<int**>(this) = &DAT_010232bc;
+    reinterpret_cast<ConstructTextureTypeArray_Class_004edf70*>(this)->ConstructTextureTypeArray_Class(a, b);
+    *reinterpret_cast<int**>(this) = &NiTPrimitiveArray_W4eTextureType_BSTextureManager_vtable;
     return this;
 }
 
 class ActorCombatGroup;
-namespace fnv_004edcc0 {
+namespace fnv_NiTArray_enum_NiTexturingProperty_FilterMode_NiTMallocInterface_enum_NiTexturingProperty_FilterMode {
 void __cdecl operator delete(void*);
-extern int DAT_010232c4;
-struct FUN_004edcc0_t
+extern int _NiTArray_W4FilterMode_NiTexturingProperty_vtable;
+struct NiTArray_enum_NiTexturingProperty_FilterMode_NiTMallocInterface_enum_NiTexturingProperty_FilterMode
 {
     void* m;
     void __thiscall InitAndDeallocate();
 };
-// Sets m to the address of DAT_010232c4, then deallocates the pointer stored just past this via NiTMallocInterface::Deallocate.
+// Sets m to the address of _NiTArray_W4FilterMode_NiTexturingProperty_vtable, then deallocates the pointer stored just past this via NiTMallocInterface::Deallocate.
 // @fnv 0x004edcc0
+// src: XBOX_DEBUG_PDB 0x004edcc0
 // pdb: NiTArray<enum NiTexturingProperty::FilterMode,NiTMallocInterface<enum NiTexturingProperty::FilterMode> >::~NiTArray<enum NiTexturingProperty::FilterMode,NiTMallocInterface<enum NiTexturingProperty::FilterMode> > | TESWater.obj | debug, call graph (shared callers), high
-void __thiscall FUN_004edcc0_t::InitAndDeallocate()
+void __thiscall NiTArray_enum_NiTexturingProperty_FilterMode_NiTMallocInterface_enum_NiTexturingProperty_FilterMode::InitAndDeallocate()
 {
-    m = &DAT_010232c4;
+    m = &_NiTArray_W4FilterMode_NiTexturingProperty_vtable;
     NiTMallocInterface<ActorCombatGroup*>::Deallocate(*(ActorCombatGroup***)(this + 1));
 }
-}  // namespace fnv_004edcc0
+}  // namespace fnv_NiTArray_enum_NiTexturingProperty_FilterMode_NiTMallocInterface_enum_NiTexturingProperty_FilterMode
 
-extern int DAT_010232cc;
-struct FUN_004edcf0_t
+extern int NiTPrimitiveArray_W4FilterMode_NiTexturingProperty_vtable;
+struct NiTPrimitiveArray_enum_NiTexturingProperty_FilterMode
 {
     int* __thiscall InitWithGlobal(int, int);
-    void __thiscall FUN_004edfe0(int, int);
+    void __thiscall ConstructFilterModeArray_Class(int, int);
 };
-// Calls FUN_004edfe0 with the two arguments, stores the address of DAT_010232cc at the start of this object, and returns this.
+// Calls ConstructFilterModeArray_Class with the two arguments, stores the address of NiTPrimitiveArray_W4FilterMode_NiTexturingProperty_vtable at the start of this object, and returns this.
 // @fnv 0x004edcf0
+// src: XBOX_DEBUG_PDB 0x004edcf0
 // pdb: NiTPrimitiveArray<enum NiTexturingProperty::FilterMode>::NiTPrimitiveArray<enum NiTexturingProperty::FilterMode> | TESWater.obj | debug, call graph, medium
 // pdb params: uiMaxSize, uiGrowBy
-int* __thiscall FUN_004edcf0_t::InitWithGlobal(int a, int b)
+int* __thiscall NiTPrimitiveArray_enum_NiTexturingProperty_FilterMode::InitWithGlobal(int a, int b)
 {
-    FUN_004edfe0(a, b);
-    *reinterpret_cast<int**>(this) = &DAT_010232cc;
+    ConstructFilterModeArray_Class(a, b);
+    *reinterpret_cast<int**>(this) = &NiTPrimitiveArray_W4FilterMode_NiTexturingProperty_vtable;
     return reinterpret_cast<int*>(this);
 }
 
@@ -111,27 +114,27 @@ void __cdecl NiTMallocInterface_unsigned_int_Deallocate(void* apMemory)
     NiFreeAlias(apMemory);
 }
 
-extern int DAT_01023254;
+extern int NiTMapBase_V_NiTPointerAllocator_I_vtable;
 void __cdecl NiFreeAlias(void*);
 struct MyMap
 {
     void RemoveAll();
 };
-struct FUN_004eda30_t
+struct DestroyPointerMapBase_Class_004eda30
 {
-    void __thiscall SetVtableAndProcessState_004eda30();
+    void __thiscall DestroyPointerMapBase();
 };
 // @fnv 0x004eda30
-// src: GUESS 0x004eda30 (confidence: low)
-void __thiscall FUN_004eda30_t::SetVtableAndProcessState_004eda30()
+// src: GUESS 0x004eda30 (confidence: medium)
+void __thiscall DestroyPointerMapBase_Class_004eda30::DestroyPointerMapBase()
 {
-    *(int**)(void*)this = (int*)&DAT_01023254;
+    *(int**)(void*)this = (int*)&NiTMapBase_V_NiTPointerAllocator_I_vtable;
     ((MyMap*)(void*)this)->RemoveAll();
     NiFreeAlias(*(void**)((char*)this + 8));
 }
 
-namespace fnv_004edc30 {
-extern int DAT_01023294;
+namespace fnv_ClearAndFreeMap {
+extern int NiTMapBase_V_NiTPointerAllocator_I_vtable_01023294;
 struct MyMap
 {
     void* vtbl;
@@ -140,20 +143,20 @@ struct MyMap
     void __thiscall RemoveAll();
 };
 void __cdecl NiFreeAlias(void*);
-struct FUN_004edc30_t
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData
 {
     void __thiscall ClearAndFreeMap();
 };
 // @fnv 0x004edc30
 // pdb: NiTPointerMap<TESObjectREFR *,WadingWaterData *>::DeleteItem | TESWater.obj | debug, object-file run extension, low
 // pdb params: pkItem
-void __thiscall FUN_004edc30_t::ClearAndFreeMap()
+void __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData::ClearAndFreeMap()
 {
-    *(int**)this = (int*)&DAT_01023294;
+    *(int**)this = (int*)&NiTMapBase_V_NiTPointerAllocator_I_vtable_01023294;
     ((MyMap*)this)->RemoveAll();
     NiFreeAlias(((MyMap*)this)->b);
 }
-}  // namespace fnv_004edc30
+}  // namespace fnv_ClearAndFreeMap
 
 class Script;
 // Walks the list from m_pkHead, deleting each item via DeleteItem, then resets the count, head and tail.
@@ -179,7 +182,7 @@ void NiTPointerListBase<NiTPointerAllocator<unsigned int>, Script*>::RemoveAll()
 void* __cdecl NiMalloc(unsigned int);
 void* __cdecl memset(void*, int, unsigned int);
 
-struct FUN_004ed960
+struct Init_Class
 {
     void* vtbl;
     unsigned int size;
@@ -192,9 +195,9 @@ struct FUN_004ed960
 // @fnv 0x004ed960
 // pdb: NiPointer<SceneGraph>::NiPointer<SceneGraph> | InterfaceManager.obj | debug, object-file run extension, low
 // pdb params: pObject
-void* __thiscall FUN_004ed960::Init(unsigned int uiSize)
+void* __thiscall Init_Class::Init(unsigned int uiSize)
 {
-    vtbl = (void*)&DAT_01023254;
+    vtbl = (void*)&NiTMapBase_V_NiTPointerAllocator_I_vtable;
     size = uiSize;
     count = 0;
     unsigned int n = size << 2;
@@ -203,20 +206,20 @@ void* __thiscall FUN_004ed960::Init(unsigned int uiSize)
     return this;
 }
 
-extern int DAT_01023274;
+extern int NiTMapBase_V_NiTPointerAllocator_I_vtable_01023274;
 void* __cdecl NiMalloc(unsigned int size);
 void* __cdecl memset(void* dst, int c, unsigned int n);
-struct FUN_004eda60_t
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool_NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool_Class
 {
     void* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool_NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool(unsigned int count);
 };
 // Sets the vtable, stores count, allocates count*4 bytes, zeroes the buffer, and returns this.
 // @fnv 0x004eda60
 // src: COMMUNITY 0x004eda60
-void* __thiscall FUN_004eda60_t::NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool_NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool(unsigned int count)
+void* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool_NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool_Class::NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool_NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool(unsigned int count)
 {
     unsigned int size;
-    *(int*)this = (int)&DAT_01023274;
+    *(int*)this = (int)&NiTMapBase_V_NiTPointerAllocator_I_vtable_01023274;
     *(unsigned int*)((char*)this + 4) = count;
     *(int*)((char*)this + 12) = 0;
     size = *(unsigned int*)((char*)this + 4) * 4;
@@ -225,20 +228,20 @@ void* __thiscall FUN_004eda60_t::NiTMapBase_NiTPointerAllocator_unsigned_int_TES
     return this;
 }
 
-extern int DAT_01023294;
+extern int NiTMapBase_V_NiTPointerAllocator_I_vtable_01023294;
 void* __cdecl _NiMalloc(unsigned int);
 void* __cdecl memset(void*, int, unsigned int);
-struct FUN_004edb60_t
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData_NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData_Class
 {
     int* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData_NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData(int size);
 };
 // Sets the vtable, stores size, allocates size*4 bytes, zeroes the buffer and returns this.
 // @fnv 0x004edb60
 // src: COMMUNITY 0x004edb60
-int* __thiscall FUN_004edb60_t::NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData_NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData(int size)
+int* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData_NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData_Class::NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData_NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData(int size)
 {
     int tmp;
-    *(int*)this = (int)&DAT_01023294;
+    *(int*)this = (int)&NiTMapBase_V_NiTPointerAllocator_I_vtable_01023294;
     *(int*)((char*)this + 4) = size;
     *(int*)((char*)this + 0xc) = 0;
     tmp = *(int*)((char*)this + 4) << 2;
@@ -247,79 +250,84 @@ int* __thiscall FUN_004edb60_t::NiTMapBase_NiTPointerAllocator_unsigned_int_TESO
     return (int*)this;
 }
 
-extern int DAT_01023234;
-struct FUN_004edc30_t
+extern int _NiTPointerMap_PAVTESObjectREFR_vtable_01023234;
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData
 {
-    virtual ~FUN_004edc30_t();
+    virtual ~NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData();
 };
-struct FUN_004edbd0 : FUN_004edc30_t
+struct DestroyClearAndFreeMap_Class : NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData
 {
     void RemoveAll();
-    virtual ~FUN_004edbd0();
+    virtual ~DestroyClearAndFreeMap_Class();
 };
 // @fnv 0x004edbd0
-FUN_004edbd0::~FUN_004edbd0()
+// src: GUESS 0x004edbd0 (confidence: medium)
+DestroyClearAndFreeMap_Class::~DestroyClearAndFreeMap_Class()
 {
     RemoveAll();
 }
 
-namespace fnv_004edd80 {
+namespace fnv_ScalarDeletingDestructor {
 void __cdecl operator delete(void*);
-struct FUN_004edc30_t
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData
 {
     void __thiscall ClearAndFreeMap();
-    void* __thiscall FUN_004edd80(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x004edd80
+// src: EXE 0x004edd80
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,TESObjectREFR *,WadingWaterData *>::`scalar deleting destructor' | TESWater.obj | retail, vtable slot, high
-void* __thiscall FUN_004edc30_t::FUN_004edd80(unsigned int flags)
+void* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData::ScalarDeletingDestructor(unsigned int flags)
 {
     ClearAndFreeMap();
     if (flags & 1)
         operator delete(this);
     return this;
 }
-}  // namespace fnv_004edd80
+}  // namespace fnv_ScalarDeletingDestructor
 
-struct FUN_004eddb0_t
+struct NiTArray_BSTextureManager_eTextureType_NiTMallocInterface_BSTextureManager_eTextureType
 {
-    void* __thiscall FUN_004eddb0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x004eddb0
+// src: EXE 0x004eddb0
 // pdb: NiTArray<enum BSTextureManager::eTextureType,NiTMallocInterface<enum BSTextureManager::eTextureType> >::`scalar deleting destructor' | TESWater.obj | debug, vtable slot, medium
-void* FUN_004eddb0_t::FUN_004eddb0(unsigned int flags)
+void* NiTArray_BSTextureManager_eTextureType_NiTMallocInterface_BSTextureManager_eTextureType::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((NiPointerListBase*)this)->ReleaseStorage_004edc60();
+    ((NiPointerListBase*)this)->NiTArray_enum_BSTextureManager_eTextureType_NiTMallocInterface_enum_BSTextureManager_eTextureType_Destruct();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
 void __cdecl operator delete(void*);
-struct FUN_004ebb30_shell
+struct NiTPrimitiveArray_enum_BSTextureManager_eTextureType_View
 {
-    void ForwardCall_004ebb30();
-    void* __thiscall FUN_004edde0(unsigned int flags);
+    void NiTPrimitiveArray_enum_BSTextureManager_eTextureType_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_004ebb30, then frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls NiTPrimitiveArray_enum_BSTextureManager_eTextureType::~NiTPrimitiveArray_enum_BSTextureManager_eTextureType, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x004edde0
+// src: EXE 0x004edde0
 // pdb: NiTPrimitiveArray<enum BSTextureManager::eTextureType>::`scalar deleting destructor' | TESWater.obj | debug, vtable slot, medium
-void* FUN_004ebb30_shell::FUN_004edde0(unsigned int flags)
+void* NiTPrimitiveArray_enum_BSTextureManager_eTextureType_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    ForwardCall_004ebb30();
+    NiTPrimitiveArray_enum_BSTextureManager_eTextureType_Destruct();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_004ebb50_shell
+struct NiTArray_enum_NiTexturingProperty_FilterMode_NiTMallocInterface_enum_NiTexturingProperty_FilterMode_View
 {
     void __thiscall InitAndDeallocate();
-    void* __thiscall FUN_004ede10(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x004ede10
+// src: EXE 0x004ede10
 // pdb: NiTArray<enum NiTexturingProperty::FilterMode,NiTMallocInterface<enum NiTexturingProperty::FilterMode> >::`scalar deleting destructor' | TESWater.obj | debug, vtable slot, medium
-void* __thiscall FUN_004ebb50_shell::FUN_004ede10(unsigned int flags)
+void* __thiscall NiTArray_enum_NiTexturingProperty_FilterMode_NiTMallocInterface_enum_NiTexturingProperty_FilterMode_View::ScalarDeletingDestructor(unsigned int flags)
 {
     InitAndDeallocate();
     if (flags & 1)
@@ -327,30 +335,31 @@ void* __thiscall FUN_004ebb50_shell::FUN_004ede10(unsigned int flags)
     return this;
 }
 
-namespace fnv_004ede40 {
+namespace fnv_ScalarDeletingDestructor_004ede40 {
 void __cdecl operator delete(void*);
-struct FUN_004ebb50_shell
+struct NiTArray_enum_NiTexturingProperty_FilterMode_NiTMallocInterface_enum_NiTexturingProperty_FilterMode_View
 {
     void __thiscall InitAndDeallocate_Thunk();
-    void* __thiscall FUN_004ede40(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_004ebb50, then deletes this if flags has bit 0 set, and returns this.
+// Calls NiTPrimitiveArray_enum_NiTexturingProperty_FilterMode::~NiTPrimitiveArray_enum_NiTexturingProperty_FilterMode, then deletes this if flags has bit 0 set, and returns this.
 // @fnv 0x004ede40
+// src: EXE 0x004ede40
 // pdb: NiTPrimitiveArray<enum NiTexturingProperty::FilterMode>::`scalar deleting destructor' | TESWater.obj | debug, vtable slot, medium
-void* __thiscall FUN_004ebb50_shell::FUN_004ede40(unsigned int flags)
+void* __thiscall NiTArray_enum_NiTexturingProperty_FilterMode_NiTMallocInterface_enum_NiTexturingProperty_FilterMode_View::ScalarDeletingDestructor(unsigned int flags)
 {
     InitAndDeallocate_Thunk();
     if (flags & 1)
         operator delete(this);
     return this;
 }
-}  // namespace fnv_004ede40
+}  // namespace fnv_ScalarDeletingDestructor_004ede40
 
 struct NodePoolView
 {
     NiTMapItem<unsigned int, void*>* AddHead();
 };
-struct FUN_00ae8bf0_t
+struct AddItem_Class
 {
     void AddItem(const void* element);
     void NewItem(NiTMapItem<unsigned int, void*>* node); // links the node in; not a NiTPointerMap member
@@ -361,7 +370,7 @@ struct FUN_00ae8bf0_t
 // pdb note: debug build links it to NiTPointerListBase<NiTPointerAllocator<unsigned int>,FontManager::TextPage *>::AddTail
 // pdb params: element
 // pdb locals: pkNode
-void FUN_00ae8bf0_t::AddItem(const void* element)
+void AddItem_Class::AddItem(const void* element)
 {
     NiTMapItem<unsigned int, void*>* node;
     {
@@ -378,65 +387,69 @@ void FUN_00ae8bf0_t::AddItem(const void* element)
     NewItem(node);
 }
 
-struct FUN_004edd20_shell
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_TESObjectREFR
 {
-    void* __thiscall FUN_004edd20(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x004edd20
+// src: EXE 0x004edd20
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,TESObjectREFR *,TESObjectREFR *>::`scalar deleting destructor' | TESWater.obj | retail, vtable slot, high
-void* FUN_004edd20_shell::FUN_004edd20(unsigned int flags)
+void* NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_TESObjectREFR::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_004eda30_t*)this)->SetVtableAndProcessState_004eda30();
+    ((DestroyPointerMapBase_Class_004eda30*)this)->DestroyPointerMapBase();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_00438af0_t
+struct RemoveAll_Class
 {
-    void __thiscall FUN_00438af0();
+    void __thiscall RemoveAll_00438af0();
 };
-struct FUN_004eda30
+struct DestroyPointerMapBase_Class
 {
-    virtual ~FUN_004eda30();
+    virtual ~DestroyPointerMapBase_Class();
 };
-struct FUN_004ed9d0 : FUN_004eda30
+struct DestroyDerivedPointerList_Class : DestroyPointerMapBase_Class
 {
-    virtual ~FUN_004ed9d0();
+    virtual ~DestroyDerivedPointerList_Class();
 };
-// Destructor that forwards to FUN_00438af0 on this object.
+// Destructor that forwards to RemoveAll_00438af0 on this object.
 // @fnv 0x004ed9d0
+// src: GUESS 0x004ed9d0 (confidence: medium)
 // pdb: NiPointer<SceneGraph>::~NiPointer<SceneGraph> | InterfaceManager.obj | debug, object-file run extension, low
-FUN_004ed9d0::~FUN_004ed9d0()
+DestroyDerivedPointerList_Class::~DestroyDerivedPointerList_Class()
 {
-    ((FUN_00438af0_t*)this)->FUN_00438af0();
+    ((RemoveAll_Class*)this)->RemoveAll_00438af0();
 }
 
-namespace fnv_004edad0 {
-struct FUN_00438af0_t
+namespace fnv_DestroyPointerList {
+struct RemoveAll_Class
 {
-    void FUN_00438af0();
+    void RemoveAll_00438af0();
 };
 
-struct FUN_004edb30
+struct DestroyWaterFormMap_Class
 {
-    virtual ~FUN_004edb30();
+    virtual ~DestroyWaterFormMap_Class();
 };
 
-struct FUN_004edad0 : FUN_004edb30
+struct DestroyPointerList_Class : DestroyWaterFormMap_Class
 {
-    virtual ~FUN_004edad0();
+    virtual ~DestroyPointerList_Class();
 };
 
-// Destructor that forwards to FUN_00438af0 on this object.
+// Destructor that forwards to RemoveAll_00438af0 on this object.
 // @fnv 0x004edad0
-FUN_004edad0::~FUN_004edad0()
+// src: GUESS 0x004edad0 (confidence: medium)
+DestroyPointerList_Class::~DestroyPointerList_Class()
 {
-    reinterpret_cast<FUN_00438af0_t*>(this)->FUN_00438af0();
+    reinterpret_cast<RemoveAll_Class*>(this)->RemoveAll_00438af0();
 }
-}  // namespace fnv_004edad0
+}  // namespace fnv_DestroyPointerList
 
 // @fnv 0x00ae8370
+// src: XBOX_DEBUG_PDB 0x00ae8370
 // pdb: NiTPointerList<BSSoundMessage *>::~NiTPointerList<BSSoundMessage *> | BSAudioManager.obj | debug, call graph, medium
 template <>
 void NiTPointerListBase<NiTPointerAllocator<unsigned int>, void*>::RemoveAll() // src: GAMEBRYO_SRC
@@ -455,14 +468,14 @@ void NiTPointerListBase<NiTPointerAllocator<unsigned int>, void*>::RemoveAll() /
     m_pkTail = 0;
 }
 
-extern int DAT_01023274;
+extern int NiTMapBase_V_NiTPointerAllocator_I_vtable_01023274;
 
-// Sets the first word to DAT_01023274, calls RemoveAll, then frees the pointer at offset 8 with NiFreeAlias.
+// Sets the first word to NiTMapBase_V_NiTPointerAllocator_I_vtable_01023274, calls RemoveAll, then frees the pointer at offset 8 with NiFreeAlias.
 // @fnv 0x004edb30
-// src: GUESS 0x004edb30 (confidence: low)
-void FUN_004edb30_t::SetVtableAndProcessState_004edb30()
+// src: GUESS 0x004edb30 (confidence: medium)
+void NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool::DestroyWaterFormMap()
 {
-    *(int**)this = &DAT_01023274;
+    *(int**)this = &NiTMapBase_V_NiTPointerAllocator_I_vtable_01023274;
     ((MyMap*)this)->RemoveAll();
     NiFreeAlias(*(void**)((char*)this + 8));
 }

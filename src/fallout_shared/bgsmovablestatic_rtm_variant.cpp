@@ -27,7 +27,7 @@ TESForm* LookupForm(unsigned int formID);
 void FNV_Warning(const char* fmt, ...);
 
 // @fnv 0x004fbb70
-// src: XBOX_PDB 0x004fbb70
+// src: XBOX_RETAIL_PDB 0x004fbb70
 // pdb: BGSMovableStatic::InitItem | BGSMovableStatic.obj | retail, string-set bridge, high
 // pdb locals: itempint
 void TESObjectSTAT::BGSMovableStatic_InitItem()

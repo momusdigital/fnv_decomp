@@ -5,6 +5,7 @@
 #include "tesattackdamageform_creature_decls.h"
 
 // @fnv 0x0047fdc0
+// src: XBOX_DEBUG_PDB 0x0047fdc0
 // pdb: TESAttackDamageForm::TESAttackDamageForm | TESAttackDamageForm.obj | debug, upstream name already matches, high
 TESAttackDamageForm::TESAttackDamageForm()
 {
@@ -12,6 +13,7 @@ TESAttackDamageForm::TESAttackDamageForm()
 }
 
 // @fnv 0x0047fdf0
+// src: XBOX_DEBUG_PDB 0x0047fdf0
 // pdb: TESAttackDamageForm::~TESAttackDamageForm | TESAttackDamageForm.obj | debug, upstream name already matches, high
 TESAttackDamageForm::~TESAttackDamageForm()
 {
@@ -19,6 +21,7 @@ TESAttackDamageForm::~TESAttackDamageForm()
 }
 
 // @fnv 0x0047ff30
+// src: XBOX_RETAIL_PDB 0x0047ff30
 // pdb: TESAttackDamageForm::GetAttackDamage | TESAttackDamageForm.obj | retail, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: pAttack
@@ -32,6 +35,7 @@ unsigned short TESAttackDamageForm::GetAttackDamage()
 // actorData so the calls retain the original non-null subobject adjustment.
 // Copies template data from selectedForm or the current template into this creature according to the template use flags, then marks the template as copied.
 // @fnv 0x005fb450
+// src: XBOX_RETAIL_PDB 0x005fb450
 // pdb: TESCreature::CopyFromTemplateForm | TESCreature.obj | retail, upstream name already matches, high
 // pdb params: apForceTemplate
 // pdb locals: defaultcreature, scompositeflags, pleveledtemplate, pactor, ptemplate, iflags, imyflags, bitmask, psounds
@@ -134,7 +138,7 @@ void TESCreature::CopyFromTemplateForm(TESActorBase* apForceTemplate)
             {
                 SetSoundCreature(templateSelection.creature->GetSoundCreature());
             }
-            eSoundLevel = templateSelection.creature->FUN_009c0070();
+            eSoundLevel = templateSelection.creature->GetFilePosition();
         }
         if (!m_pCreatureSounds)
         {
@@ -151,15 +155,15 @@ void TESCreature::CopyFromTemplateForm(TESActorBase* apForceTemplate)
         if (GetTemplateUseFlag(TU_TRAITS))
         {
             // Folded death-item getter followed by its setter.
-            FUN_0050f9a0((TESLevItem*)reinterpret_cast<NiTimeController*>(
+            SetSpell_0050f9a0((TESLevItem*)reinterpret_cast<NiTimeController*>(
                              reinterpret_cast<char*>(&templateSelection.creature->actorData) -
                              offsetof(TESActorBaseData, actorData))
-                             ->FUN_00441110());
+                             ->GetMinLevel_00441110());
             reinterpret_cast<TESResponse*>(reinterpret_cast<char*>(&actorData) - offsetof(TESActorBaseData, actorData))
                 ->SetSpeakerIdle((TESIdleForm*)static_cast<const TESCreature*>(templateSelection.creature)->GetVoiceType());
             SetKarmaValue(static_cast<const TESCreature*>(templateSelection.creature)->GetHealthRegeneration());
-            SetTypeAtOffset12C(templateSelection.creature->FUN_0059f3a0());
-            FUN_005f8bd0(templateSelection.creature->GetField158());
+            SetTypeAtOffset12C(templateSelection.creature->GetCreatureType_0059f3a0());
+            SetWeaponList(templateSelection.creature->GetField158());
             SetCombatStyle(static_cast<const TESCreature*>(templateSelection.creature)->GetCombatStyle());
         }
         if (GetTemplateUseFlag(TU_STATS))
@@ -167,7 +171,7 @@ void TESCreature::CopyFromTemplateForm(TESActorBase* apForceTemplate)
             SetLevel(templateSelection.creature->GetLevel());
             SetMatchesPCLevel(templateSelection.creature->GetMatchesPCLevel());
             SetCalcLevelMin(templateSelection.creature->GetCalcLevelMin_0047d390());
-            SetCalcLevelMax(templateSelection.creature->GetAnimGroupType_0047d3b0());
+            SetCalcLevelMax(templateSelection.creature->GetCalcLevelMax_0047d3b0());
             TESAttributes::BaseFormRecord((TESAttributes*)templateSelection.creature);
             TESHealthForm::BaseFormRecord((TESHealthForm*)templateSelection.creature);
             TESAttackDamageForm::BaseFormRecord((TESAttackDamageForm*)templateSelection.creature);
@@ -175,7 +179,7 @@ void TESCreature::CopyFromTemplateForm(TESActorBase* apForceTemplate)
             SetFatigue(static_cast<const TESCreature*>(templateSelection.creature)->GetFatigue());
             SetByteAt12D(templateSelection.creature->GetCombatSkill());
             SetCreatureType(templateSelection.creature->ShadowSceneNode_GetDisableLightUpdate());
-            FUN_00507780(templateSelection.creature->TESObjectWEAP_GetShotsPerSecond());
+            SetBoltsRadiusStrength_Class(templateSelection.creature->TESObjectWEAP_GetShotsPerSecond());
             SetBoltGrowWidth(templateSelection.creature->TESEffectShader_GetAddOnScaleStart());
             SetBoltSmallWidth(templateSelection.creature->GetFootWeight());
         }
@@ -212,15 +216,16 @@ void TESAttackDamageForm::ClearComponent()
 void __cdecl _Deallocate(void*);
 struct Unk_57
 {
-    void FUN_0057ee10();
-    void* FUN_0057ede0(unsigned int);
+    void TESWaterForm_Destruct();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_0057ee10, then deallocates this when flags has bit 0 set, and returns this.
+// Calls TESWaterForm_Destruct, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0057ede0
+// src: EXE 0x0057ede0
 // pdb: TESWaterForm::`scalar deleting destructor' | TESWaterForm.obj | retail, vtable slot, high
-void* Unk_57::FUN_0057ede0(unsigned int flags)
+void* Unk_57::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0057ee10();
+    TESWaterForm_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;

@@ -124,6 +124,7 @@ void FaderManager::UpdateFaders(bool abUpdateLoading)
 #include "fadermanager_create_decls.h"
 
 // @fnv 0x00700960
+// src: XBOX_RETAIL_PDB 0x00700960
 // pdb: FaderManager::CreateFader | FaderManager.obj | retail, unique string literal, high
 // pdb params: aeFader, afFadeSpeed, abBeginBlack
 // pdb locals: fhalfScreenHeight, pparent, ptexture, UpdateData, textureFilename, pvertOrder, ptri, palphaProp, ptsp, tempMemContext, pvertices, falpha, ptextures, fhalfScreenWidth
@@ -170,7 +171,7 @@ void FaderManager::AddFader(FADER_ENUM aeFader, float afFadeSpeed, bool abBeginB
     textureName.PrintfString("Data\\Textures\\Interface\\Faders\\%s", s_faders[aeFader].pTextureName);
     faderShape->SetName(NiFixedString(textureName.String()));
     NiPointer<NiTexture> spTextureImage(
-        NiSourceTexture::Create(NiFixedString(textureName.String()), DAT_011a9598, true, false));
+        NiSourceTexture::Create(NiFixedString(textureName.String()), g_kTexturePrefs, true, false));
     surface.fInitialAlpha = 0.0f;
     if (abBeginBlack || afFadeSpeed == 0.0)
     {
@@ -198,6 +199,7 @@ void FaderManager::AddFader(FADER_ENUM aeFader, float afFadeSpeed, bool abBeginB
 }
 
 // @fnv 0x007006c0
+// src: XBOX_RETAIL_PDB 0x007006c0
 // pdb: FaderManager::AddRoot | FaderManager.obj | retail, upstream name already matches, high
 // pdb params: apNode, afOneToOneDistance, abBelowMenus
 // pdb locals: fscreenWidth, fscale, tempMemContext, pnode, plight, fscreenHeight
@@ -239,12 +241,12 @@ void FaderManager::AddRoot(NiNode* apNode, float afOneToOneDistance, bool abBelo
 
 typedef char _sizecheck_BSTimer[sizeof(GameTimerRecord) == 32 ? 1 : -1];
 
-extern float DAT_011ac3a0;
+extern float g_fGlobalTimeMultiplier;
 
 // @fnv 0x007013e0
 float GameTimerRecord::GetRealTimeSeconds()
 {
-    return fDelta / DAT_011ac3a0;
+    return fDelta / g_fGlobalTimeMultiplier;
 }
 
 struct FaderRec7
@@ -270,7 +272,7 @@ bool FM7::IsFaderActive(int aiIndex)
     return false;
 }
 
-namespace fnv_007014a0 {
+namespace fnv_FaderManager_IsFaderActive {
 struct FaderRec7
 {
     char pad0[8];
@@ -293,28 +295,28 @@ bool FM7::FaderManager_IsFaderActive(int aiIndex)
         return true;
     return false;
 }
-}  // namespace fnv_007014a0
+}  // namespace fnv_FaderManager_IsFaderActive
 
-extern int DAT_0119f278;
-extern int DAT_0119f27c;
-extern int DAT_0119f280;
-struct FUN_006ffe80_shell
+extern int g_uiChallengeUpdateMS_0119f278;
+extern int g_uiHackingFlashOnDuration;
+extern int g_uiHackingFlashOffDuration;
+struct AnimatingText_SetTraits_Class
 {
     int m_00, m_04, m_08, m_0c, m_10, m_14, m_18, m_1c, m_20, m_24;
     unsigned char m_28, m_29;
     void AnimatingText_SetTraits(int, int);
     void AnimatingText_Initialize();
 };
-// Calls FUN_006ffe80(0, 0), then initializes fields from DAT_0119f278/27c/280 and zeroes m_20, m_1c, m_24, m_29 while setting m_28 to 1.
+// Calls AnimatingText_SetTraits(0, 0), then initializes fields from g_uiChallengeUpdateMS_0119f278/27c/280 and zeroes m_20, m_1c, m_24, m_29 while setting m_28 to 1.
 // @fnv 0x006ffe10
-// src: XBOX_PDB 0x006ffe10
+// src: XBOX_DEBUG_PDB 0x006ffe10
 // pdb: AnimatingText::Initialize | AnimatingText.obj | debug, upstream name already matches, high
-void FUN_006ffe80_shell::AnimatingText_Initialize()
+void AnimatingText_SetTraits_Class::AnimatingText_Initialize()
 {
     AnimatingText_SetTraits(0, 0);
-    m_10 = DAT_0119f278;
-    m_14 = DAT_0119f27c;
-    m_18 = DAT_0119f280;
+    m_10 = g_uiChallengeUpdateMS_0119f278;
+    m_14 = g_uiHackingFlashOnDuration;
+    m_18 = g_uiHackingFlashOffDuration;
     m_20 = 0;
     m_1c = 0;
     m_24 = 0;

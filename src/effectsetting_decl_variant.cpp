@@ -1,6 +1,6 @@
 
 // src/effectsetting_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00407300: the skeleton of src/effectsetting.cpp
-// with declarations corrected to what the original code does (effectsetting_decls.h: EffectSetting += void FUN_00407300();; effectsetting_decls.h: TESForm += void FUN_004855a0(); void FUN_00485680();; effectsetting_decls.h: TESFullName += void FUN_00487010();; effectsetting_decls.h: TESDescription += void FUN_00482cb0();; effectsetting_decls.h: TESIcon += void). Move the function to its real unit once
+// with declarations corrected to what the original code does (effectsetting_decls.h: EffectSetting += void Save();; effectsetting_decls.h: TESForm += void StartForm_Class(); void CloseForm_Class();; effectsetting_decls.h: TESFullName += void SaveName();; effectsetting_decls.h: TESDescription += void Save();; effectsetting_decls.h: TESIcon += void). Move the function to its real unit once
 // that unit declares it this way.
 
 #include "../include/BaseFormComponent.h"
@@ -27,17 +27,17 @@ enum
 };
 bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(unsigned int, void*, unsigned int);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl AddChunk_00485910(unsigned int, unsigned int);
 
 // @fnv 0x00407300
-// src: COMMUNITY 0x00407300
+// src: XBOX_RETAIL_PDB 0x00407300
 // pdb: EffectSetting::Save | EffectSetting.obj | retail, vtable slot, high
 // pdb locals: psaveLight, psetting, psaveEffectShader, psaveCastSound, psaveBoltSound, psaveAreaSound, psaveItem, psaveEnchantEffect, psaveHitSound, pnode
 void EffectSetting::SaveAlt()
 {
     BeginFormRecord();
-    TESFullName::Save_00487010();
-    TESDescription::Save_00482cb0();
+    TESFullName::SaveName_00487010();
+    TESDescription::TESDescription_Save();
     TESIcon::Save(CHUNK_ICON);
     TESModel::WriteToBuffer(CHUNK_MODL, CHUNK_MODT);
 
@@ -77,7 +77,7 @@ void EffectSetting::SaveAlt()
     EffectSetting* savedPkEffect;
     for (BSSimpleList<EffectSetting*>* pkIter = &counterEffects; pkIter && (savedPkEffect = pkIter->GetItem()) != 0;
          pkIter = pkIter->GetNext())
-        TESForm_AddChunk_00485910(CHUNK_ESCE, static_cast<const TESForm*>(savedPkEffect)->GetFormID());
+        AddChunk_00485910(CHUNK_ESCE, static_cast<const TESForm*>(savedPkEffect)->GetFormID());
 
     FinishFormRecord();
 }

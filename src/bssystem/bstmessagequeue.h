@@ -2,6 +2,7 @@
 #include "bstmessagequeue_decls.h"
 template <>
 // @fnv 0x00905770
+// src: XBOX_RETAIL_PDB 0x00905770
 // pdb: BSTCommonLLMessageQueue<ActorPathingMessage>::DoTryPop | HighProcess.obj | retail, vtable slot, high
 // pdb params: aMessage
 // pdb locals: pElem, bResult
@@ -22,6 +23,7 @@ bool BSTCommonLLMessageQueue<QueuedMessage>::RemoveMessage(QueuedMessage& aMessa
 }
 template <>
 // @fnv 0x009056f0
+// src: XBOX_RETAIL_PDB 0x009056f0
 // pdb: BSTCommonLLMessageQueue<ActorPathingMessage>::DoTryPush | HighProcess.obj | retail, vtable slot, high
 // pdb params: aMessage
 // pdb locals: pElem, bResult

@@ -76,7 +76,7 @@ class BSFaceGenAnimationData : public NiExtraData
     void vfn_120();
     void IncRefCount();
     void DecRefCount();
-    void FUN_00712e60(void*);
+    void SetPortA(void*);
 
     struct AnimationState
     {

@@ -2,17 +2,17 @@
 // src/havok/physics/utilities/dynamics/savecontactpoints/hkpsavecontactpointsendianutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/dynamics/savecontactpoints/hkpsavecontactpointsendianutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_00e062a0_Block
+struct SwapMeshRecords_Block
 {
     int unk00;
 };
 
-struct S_00e062a0_Base
+struct SwapMeshRecords_Base
 {
     int unk00;
 };
 
-struct S_00e062a0_Mesh : S_00e062a0_Base
+struct SwapMeshRecords_Mesh : SwapMeshRecords_Base
 {
     int unk04;
     int unk08;
@@ -45,7 +45,7 @@ struct S_00e062a0_Mesh : S_00e062a0_Base
     int unk68;
     int unk6C;
     int unk70;
-    S_00e062a0_Block m_kBlockA;
+    SwapMeshRecords_Block m_kBlockA;
     int unk78;
     int unk7C;
     int unk80;
@@ -85,7 +85,7 @@ struct S_00e062a0_Mesh : S_00e062a0_Base
     int unk108;
     int unk10C;
     int unk110;
-    S_00e062a0_Block m_kBlockB;
+    SwapMeshRecords_Block m_kBlockB;
     int unk118;
     int unk11C;
     int unk120;
@@ -94,41 +94,41 @@ struct S_00e062a0_Mesh : S_00e062a0_Base
     int m_iFormat;
 };
 
-struct S_00e062a0_Tag
+struct SwapMeshRecords_Tag
 {
-    S_00e062a0_Tag()
+    SwapMeshRecords_Tag()
     {}
     int m_iValue;
 };
 
-struct S_00e062a0_Flag
+struct SwapMeshRecords_Flag
 {
     bool m_bValue;
 };
 
-void ProcessInput(void* pkStream, S_00e062a0_Block* pkBlockA, S_00e062a0_Block* pkBlockB, S_00e062a0_Flag kFlag,
-                  S_00e062a0_Flag* pkFlag, const S_00e062a0_Tag& kTag);
+void ProcessInput(void* pkStream, SwapMeshRecords_Block* pkBlockA, SwapMeshRecords_Block* pkBlockB, SwapMeshRecords_Flag kFlag,
+                  SwapMeshRecords_Flag* pkFlag, const SwapMeshRecords_Tag& kTag);
 
-template <class T> inline void S_00e062a0_Swap(T& a, T& b)
+template <class T> inline void SwapMeshRecords_Swap(T& a, T& b)
 {
     T t = a;
     a = b;
     b = t;
 }
 
-static inline void S_00e062a0_Swap32(char* pc)
+static inline void SwapMeshRecords_Swap32(char* pc)
 {
     char* pcEnd = pc + 3;
-    S_00e062a0_Swap(pc[0], pcEnd[0]);
-    S_00e062a0_Swap(pc[1], pcEnd[-1]);
+    SwapMeshRecords_Swap(pc[0], pcEnd[0]);
+    SwapMeshRecords_Swap(pc[1], pcEnd[-1]);
 }
 
 // @fnv 0x00e062a0
-void SwapMeshRecords(void* pkStream, S_00e062a0_Mesh* pkMesh)
+void SwapMeshRecords(void* pkStream, SwapMeshRecords_Mesh* pkMesh)
 {
-    S_00e062a0_Flag kFlag;
+    SwapMeshRecords_Flag kFlag;
     kFlag.m_bValue = true;
-    ProcessInput(pkStream, &pkMesh->m_kBlockA, &pkMesh->m_kBlockB, kFlag, &kFlag, S_00e062a0_Tag());
+    ProcessInput(pkStream, &pkMesh->m_kBlockA, &pkMesh->m_kBlockB, kFlag, &kFlag, SwapMeshRecords_Tag());
 
     int iStride = pkMesh->m_ucStride;
     int iRecordCount = pkMesh->m_iDataSize / iStride;
@@ -136,11 +136,11 @@ void SwapMeshRecords(void* pkStream, S_00e062a0_Mesh* pkMesh)
     for (int iRecordIndex = 0; iRecordIndex < iRecordCount; iRecordIndex++)
     {
         char* pcRecord = pkMesh->m_pcData + iRecordIndex * iStride;
-        S_00e062a0_Swap32(pcRecord + 0x10);
-        S_00e062a0_Swap32(pcRecord);
-        S_00e062a0_Swap32(pcRecord + 4);
-        S_00e062a0_Swap32(pcRecord + 8);
+        SwapMeshRecords_Swap32(pcRecord + 0x10);
+        SwapMeshRecords_Swap32(pcRecord);
+        SwapMeshRecords_Swap32(pcRecord + 4);
+        SwapMeshRecords_Swap32(pcRecord + 8);
         for (int j = 0; j < pkMesh->m_ucCount * 2; j++)
-            S_00e062a0_Swap32(&pcRecord[0x14 + j * 4]);
+            SwapMeshRecords_Swap32(&pcRecord[0x14 + j * 4]);
     }
 }

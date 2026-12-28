@@ -22,7 +22,7 @@ class NiPoint3;
 
 #pragma pack(push, 4)
 
-class PacketCallLocal_00dd4cb0
+class AllocateStorage_PacketCallLocal
 {
 public:
 #if defined(FNV_FOURFLOATVECTOR_NO_SSE)
@@ -62,18 +62,18 @@ public:
         float m_fComponents[4];
     };
 
-    PacketCallLocal_00dd4cb0();
-    PacketCallLocal_00dd4cb0(float x, float y, float z, float w);
-    PacketCallLocal_00dd4cb0(const __m128& vector);
+    AllocateStorage_PacketCallLocal();
+    AllocateStorage_PacketCallLocal(float x, float y, float z, float w);
+    AllocateStorage_PacketCallLocal(const __m128& vector);
 
-    PacketCallLocal_00dd4cb0* hkVector4_hkVector4(float x, float y, float z, float w);
-    void SetValue(PacketCallLocal_00dd4cb0* vector);
-    void __thiscall SetQuaternionComponentsFromVector(const PacketCallLocal_00dd4cb0* vector);
-    PacketCallLocal_00dd4cb0& ComputeValue_00e531a0(int parameter);
-    PacketCallLocal_00dd4cb0 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    AllocateStorage_PacketCallLocal* hkVector4_hkVector4(float x, float y, float z, float w);
+    void SetValue(AllocateStorage_PacketCallLocal* vector);
+    void __thiscall SetQuaternionComponentsFromVector(const AllocateStorage_PacketCallLocal* vector);
+    AllocateStorage_PacketCallLocal& AddVector4_00e531a0(int parameter);
+    AllocateStorage_PacketCallLocal ComputeVectorSum_00e53260(int parameter);
+    void hkQuaternion_normalize();
 
-    void operator=(const PacketCallLocal_00dd4cb0& vector);
+    void operator=(const AllocateStorage_PacketCallLocal& vector);
     float& operator()(int index);
     const float& operator()(int index) const;
     float& component(int index);
@@ -82,29 +82,29 @@ public:
 
     __m128 length3() const;
     float getW() const;
-    ScalarValue Dot(const PacketCallLocal_00dd4cb0& vector) const;
+    ScalarValue Dot(const AllocateStorage_PacketCallLocal& vector) const;
     ScalarValue LengthSq() const;
     ScalarValue Length() const;
     ScalarValue InverseLength() const;
     void Normalize();
     bool NormalizeNonzero();
     void Mul(const ScalarValue& scalar);
-    void Add(const PacketCallLocal_00dd4cb0& vector);
-    void Sub(const PacketCallLocal_00dd4cb0& vector);
-    void Cross(const PacketCallLocal_00dd4cb0& a, const PacketCallLocal_00dd4cb0& b);
+    void Add(const AllocateStorage_PacketCallLocal& vector);
+    void Sub(const AllocateStorage_PacketCallLocal& vector);
+    void Cross(const AllocateStorage_PacketCallLocal& a, const AllocateStorage_PacketCallLocal& b);
 
-    void setAbs4(const PacketCallLocal_00dd4cb0& vector);
-    void setMul4(const SimdReal& scalar, const PacketCallLocal_00dd4cb0& vector);
-    void addMul4(const SimdReal& scalar, const PacketCallLocal_00dd4cb0& vector);
-    void setAddMul4(const PacketCallLocal_00dd4cb0& a, const PacketCallLocal_00dd4cb0& b, const SimdReal& scalar);
+    void setAbs4(const AllocateStorage_PacketCallLocal& vector);
+    void setMul4(const SimdReal& scalar, const AllocateStorage_PacketCallLocal& vector);
+    void addMul4(const SimdReal& scalar, const AllocateStorage_PacketCallLocal& vector);
+    void setAddMul4(const AllocateStorage_PacketCallLocal& a, const AllocateStorage_PacketCallLocal& b, const SimdReal& scalar);
     SimdReal getSimdAt3() const;
     SimdReal lengthSquared3() const;
     void setXYZ_W(__m128 xyz, __m128 w);
-    void setSqrtInverse4(const PacketCallLocal_00dd4cb0& vector);
-    void setAddMul(const PacketCallLocal_00dd4cb0& a, const PacketCallLocal_00dd4cb0& b, const SimdScalar& scalar);
-    void addMul(const float& scalar, const PacketCallLocal_00dd4cb0& vector);
-    void transformed(const Transform& transform, const PacketCallLocal_00dd4cb0& vector);
-    void addScaled(const PacketCallLocal_00dd4cb0& base, const PacketCallLocal_00dd4cb0& direction, float amount);
+    void setSqrtInverse4(const AllocateStorage_PacketCallLocal& vector);
+    void setAddMul(const AllocateStorage_PacketCallLocal& a, const AllocateStorage_PacketCallLocal& b, const SimdScalar& scalar);
+    void addMul(const float& scalar, const AllocateStorage_PacketCallLocal& vector);
+    void transformed(const Transform& transform, const AllocateStorage_PacketCallLocal& vector);
+    void addScaled(const AllocateStorage_PacketCallLocal& base, const AllocateStorage_PacketCallLocal& direction, float amount);
     void* AddVector(void*, NiPoint3*, void*, float);
     void* AddVector(void*, void*);
     void* ScaleSwizzled();
@@ -141,7 +141,7 @@ struct SubSecond
 
     void hkpMoppCostFunction_hkpMoppSplitCostParams_hkpMoppSplitCostParams(InitArg* apArg);
 };
-struct FUN_00dd4bf0
+struct ConstructMoppCompilerInput_Class
 {
     int m_i00;
     int m_i04;
@@ -155,7 +155,7 @@ struct FUN_00dd4bf0
     int m_iMode;
     char m_bFlag;
 
-    FUN_00dd4bf0(InitArg* apArg);
+    ConstructMoppCompilerInput_Class(InitArg* apArg);
 };
 struct SourceData
 {
@@ -195,7 +195,7 @@ struct Destination
 };
 
 extern "C" void _ReadWriteBarrier(void);
-extern "C" void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
+extern "C" void* __cdecl _fnv_zlib_memset_00ec61c0(void*, int, unsigned int);
 struct Allocator
 {
     virtual void slot0() throw();
@@ -204,7 +204,7 @@ struct Allocator
     virtual void slotC() throw();
     virtual void freeBlock(void*, int) throw();
 };
-void* __cdecl FUN_00c85690(Allocator*, int) throw();
+void* __cdecl hkMemoryRouter_easyAlloc(Allocator*, int) throw();
 void __cdecl hkMemoryRouter_easyFree(Allocator*, void*) throw();
 void __cdecl hkArrayUtil__reserve(Allocator*, void*, int, int) throw();
 void __cdecl hkString_memCpy(void*, const void*, int) throw();
@@ -217,7 +217,7 @@ template <class T> struct MergeArray
     {
         _ReadWriteBarrier();
         if (num > 0)
-            FUN_00ec61c0(p, 0xcd, num * sizeof(T));
+            _fnv_zlib_memset_00ec61c0(p, 0xcd, num * sizeof(T));
     }
     void init()
     {
@@ -266,7 +266,7 @@ template <class T> struct MergeArray
         capacity = 0x80000000;
     }
 };
-extern char DAT_0102e368;
+extern char getVtablehkpMoppCode;
 inline void* hkpMoppCode::operator new(std::size_t n)
 {
     hkReferencedObject* b = (hkReferencedObject*)(&hkMemoryRouter::getInstance())->heap().blockAlloc(n);
@@ -308,7 +308,7 @@ struct CostSettings
 {
     float primitive, plane, axis, split, balance, minimum, maximum, scale;
 };
-extern char DAT_0102e388;
+extern char hkBaseObject_vtable;
 // pdb: class hkpMoppCostFunction, size 0x20, bases: hkReferencedObject, 1 members
 struct hkpMoppCostFunction
 {
@@ -319,7 +319,7 @@ struct hkpMoppCostFunction
     hkpMoppCostFunction(CostSettings*) throw();
     ~hkpMoppCostFunction() throw()
     {
-        vfptr = &DAT_0102e388;
+        vfptr = &hkBaseObject_vtable;
     }
 };
 struct AssemblerSettings
@@ -357,7 +357,7 @@ struct AssemblerInterface
     virtual int outputSize() throw();
     virtual void* output() throw();
     virtual void slot14() throw();
-    virtual void finalize(int, PacketCallLocal_00dd4cb0*) throw();
+    virtual void finalize(int, AllocateStorage_PacketCallLocal*) throw();
 };
 // pdb: class hkpMoppDefaultAssembler, size 0x80, bases: hkpMoppAssembler, 12 members
 struct hkpMoppDefaultAssembler : AssemblerInterface
@@ -369,7 +369,7 @@ struct hkpMoppDefaultAssembler : AssemblerInterface
     int m_directions, unk44, unk48; // src: XBOX_RETAIL_PDB +0x40 (old: unk40)
     int unk4C;
     float m_params, unk54, unk58, unk5C; // src: XBOX_RETAIL_PDB +0x50 (old: unk50)
-    PacketCallLocal_00dd4cb0 unk60;
+    AllocateStorage_PacketCallLocal unk60;
     int unk70, unk74, unk78, unk7C;
     hkpMoppDefaultAssembler(AssemblerSettings*, hkpMoppCodeGenerator*, PrimitiveSource*) throw();
     ~hkpMoppDefaultAssembler() throw();
@@ -390,22 +390,22 @@ struct hkpMoppDefaultSplitter
     hkpMoppDefaultAssembler* m_assembler; // src: XBOX_RETAIL_PDB +0x24 (old: assembler)
     PrimitiveSource* m_mediator; // src: XBOX_RETAIL_PDB +0x28 (old: source)
     int m_rootNode, m_numPlaneDirections, m_planeDirections, m_optimalDepth; // src: XBOX_RETAIL_PDB m_optimalDepth +0x38 (old: treeDepth); m_rootNode +0x2c (old: unk2C); m_numPlaneDirections +0x30 (old: unk30); m_planeDirections +0x34 (old: unk34)
-    void FUN_00e09ba0() throw();
-    void Hkpmoppdefaultsplitter_UpdateState_00e09bd0() throw();
+    void ConstructMoppDefaultSplitter_Class() throw();
+    void DestroySplitterBaseObject() throw();
     hkpMoppDefaultSplitter() throw()
     {
-        FUN_00e09ba0();
+        ConstructMoppDefaultSplitter_Class();
     }
     ~hkpMoppDefaultSplitter() throw()
     {
-        Hkpmoppdefaultsplitter_UpdateState_00e09bd0();
+        DestroySplitterBaseObject();
     }
     int hkpMoppDefaultSplitter_buildTree(PrimitiveSource*, hkpMoppCostFunction*, hkpMoppDefaultAssembler*, int*, ScratchLayout*) throw();
 };
 struct EncodedReference
 {
     unsigned char tag, indexHigh, indexMiddle, indexLow, indexLast;
-    int FUN_00dd4bb0() throw();
+    int GetPackedValue() throw();
 };
 static __declspec(noinline) void StoreBigEndian(EncodedReference* reference, int value) throw()
 {
@@ -417,7 +417,7 @@ static __declspec(noinline) void StoreBigEndian(EncodedReference* reference, int
 inline void* allocateScratch(int n)
 {
     Allocator* heap = reinterpret_cast<Allocator*>(&(&hkMemoryRouter::getInstance())->heap());
-    return FUN_00c85690(heap, n);
+    return hkMemoryRouter_easyAlloc(heap, n);
 }
 struct MoppBuilder
 {
@@ -429,12 +429,12 @@ struct MoppBuilder
     bool largeBuffer;
     CostSettings cost;
     AssemblerSettings assembler;
-    int FUN_00dd4b80(PrimitiveSource*) throw();
-    hkpMoppCode* AllocateStorage_00dd4cb0(PrimitiveSource*, void*, int) throw();
+    int ComputeRequiredSize(PrimitiveSource*) throw();
+    hkpMoppCode* AllocateStorage(PrimitiveSource*, void*, int) throw();
 };
 // @fnv 0x00dd4cb0
 // src: GUESS 0x00dd4cb0 (confidence: low)
-hkpMoppCode* MoppBuilder::AllocateStorage_00dd4cb0(PrimitiveSource* source, void* buffer, int bufferSize)
+hkpMoppCode* MoppBuilder::AllocateStorage(PrimitiveSource* source, void* buffer, int bufferSize)
 {
     int primitiveCount = source->count() + extraPrimitives;
     hkpMoppCodeGenerator generator(primitiveCount * 12);
@@ -443,7 +443,7 @@ hkpMoppCode* MoppBuilder::AllocateStorage_00dd4cb0(PrimitiveSource* source, void
     output.m_chunkInfo = chunks;
     AssemblerInterface* outputInterface = &output;
     source->setAssembler(outputInterface->output(), outputInterface->outputSize());
-    int required = FUN_00dd4b80(source);
+    int required = ComputeRequiredSize(source);
     void* scratch = (!buffer || bufferSize < required) ? allocateScratch(required) : buffer;
     ScratchLayout layout;
     layout.start = (unsigned char*)scratch;
@@ -491,7 +491,7 @@ hkpMoppCode* MoppBuilder::AllocateStorage_00dd4cb0(PrimitiveSource* source, void
                 hkpMoppCodeGenerator* current = entry->generator;
                 EncodedReference* reference =
                     (EncodedReference*)(current->m_code + current->m_size - records.data[j].offset);
-                StoreBigEndian(reference, offsets.data[reference->FUN_00dd4bb0()]);
+                StoreBigEndian(reference, offsets.data[reference->GetPackedValue()]);
             }
         }
         int totalSize = offsets.data[offsets.size - 1];
@@ -509,6 +509,6 @@ hkpMoppCode* MoppBuilder::AllocateStorage_00dd4cb0(PrimitiveSource* source, void
         }
         offsets.ClearAndRelease();
     }
-    outputInterface->finalize(status, (PacketCallLocal_00dd4cb0*)&code->m_info);
+    outputInterface->finalize(status, (AllocateStorage_PacketCallLocal*)&code->m_info);
     return code;
 }

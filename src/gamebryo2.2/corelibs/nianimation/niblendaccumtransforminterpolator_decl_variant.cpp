@@ -16,10 +16,11 @@ inline bool NiQuatTransform::IsMarkedInvalid() const
     return m_fScale == -3.4028234663852886e38 && qy == -3.4028234663852886e38 && m_kTranslate == -3.4028234663852886e38;
 }
 
-extern const AccumRotationMatrix DAT_011a9448;
+extern const AccumRotationMatrix IDENTITY_011a9448_2;
 
 // The shared class has no declaration for this override; keep its implementation here.
 // @fnv 0x00a393c0
+// src: XBOX_RETAIL_PDB 0x00a393c0
 // pdb: NiBlendAccumTransformInterpolator::RemoveInterpInfo | NiBlendAccumTransformInterpolator.obj | retail, object-file gap fill, high
 // pdb params: ucIndex
 // pdb locals: bint
@@ -45,6 +46,6 @@ void __fastcall RemoveAccumulatedInterpolator(NiBlendAccumTransformInterpolator*
         item->accum.m_kTranslate = -3.4028234663852886e38f;
         item->accum.qy = -3.4028234663852886e38f;
         item->accum.m_fScale = -3.4028234663852886e38f;
-        item->rotation = DAT_011a9448;
+        item->rotation = IDENTITY_011a9448_2;
     }
 }

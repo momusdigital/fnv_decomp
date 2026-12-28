@@ -16,10 +16,10 @@ public:
     virtual bool vf04(TESCombatStyle& point);
     virtual void* vf05(int unused);
 
-    void* FUN_004a71f0(unsigned int flags);
+    void* BGSPrimitive_ScalarDeletingDestructor(unsigned int flags);
     void SetRadii(NiPoint3& aRadii);
     bool IsInside(TESCombatStyle& point);
-    void SetColor_004a7830(NiColorA& color);
+    void SetColor(NiColorA& color);
 
     void CreateSphereGeometry();
     void SetRadius(float fRadius);

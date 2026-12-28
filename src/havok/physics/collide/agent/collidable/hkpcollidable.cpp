@@ -9,6 +9,7 @@
 // The shared router's GetMonitorStream binds to 0x00c85750 in other units; its heap is at +0x10.
 
 // @fnv 0x00d01a60
+// src: GUESS 0x00d01a60 (confidence: high)
 hkpCollidable::BoundingVolumeData_S::BoundingVolumeData_S()
 {
     m_uiNumChildShapeAabbs = 0;
@@ -26,6 +27,7 @@ template <typename T> inline void hkDeallocateChunk(T* p, int n)
 
 // The former 32-byte hkEntryD01A elements are child-shape AABBs, paired with the shape-key array below.
 // @fnv 0x00d01a80
+// src: XBOX_RETAIL_PDB 0x00d01a80
 // pdb: hkpCollidable::BoundingVolumeData::deallocate | hkpCollidable.obj | retail, call graph, medium
 // pdb locals: assertBuf, ostr
 void hkpCollidable::BoundingVolumeData_S::deallocate()

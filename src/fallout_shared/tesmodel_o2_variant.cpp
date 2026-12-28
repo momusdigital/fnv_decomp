@@ -11,21 +11,21 @@
 typedef char _sizecheck_TESTextureList[sizeof(FileEntryList) == 8 ? 1 : -1];
 #endif
 #line 10
-struct FUN_008c1be0_shell
+struct bhkTTNode_TESObjectREFR_GetFlags_Class
 {
     void bhkTTNode_TESObjectREFR_GetFlags(int param_1);
 };
-struct FUN_004898c0_shell
+struct BSArchive_GetFlag__Class
 {
     void BSArchive_GetFlag_(int param_1);
 };
-extern bool DAT_011acdf8;
+extern bool g_bUseArchives;
 bool ArchiveManager_ArchivesEnabled();
-struct FUN_004890e0_shell
+struct ClearDataComponent_Class
 {
     void ForwardToMember();
 };
-struct FUN_00489860_shell
+struct BSHash_BSHash_0_Class
 {
     unsigned char b0;
     unsigned char b1;
@@ -35,12 +35,12 @@ struct FUN_00489860_shell
     unsigned char* __thiscall BSHash_BSHash_0(unsigned char a, unsigned char b, unsigned char c, unsigned char d, int e);
 };
 
-// sub ecx,0x30; jmp FUN_004029f0  ==  MSVC adjustor thunk (multiple inheritance,
+// sub ecx,0x30; jmp SetAutoCalc  ==  MSVC adjustor thunk (multiple inheritance,
 // primary base occupies 0x30 bytes; both bases declare the same virtual, the derived
 // class only defines its constructor so the compiler emits the this-adjusting thunk).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00403a40();
+    virtual void ForwardAlchemyMagicItemVirtual5();
     int unk04;
     int unk08;
     int unk0C;
@@ -56,7 +56,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00403a40();
+    virtual void ForwardAlchemyMagicItemVirtual5();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -64,18 +64,18 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00403a40
 // src: GUESS 0x00403a40 (confidence: low)
-    virtual void AdjustThisAndForward_00403a40();
+    virtual void ForwardAlchemyMagicItemVirtual5();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_0040a110 {
+namespace fnv_ForwardIngredientMagicItemVirtual5 {
 // sub ecx,0x30; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x30).
 struct PrimaryBase
 {
-    virtual void FUN_0040a110();
+    virtual void ForwardIngredientMagicItemVirtual5();
     int unk04;
     int unk08;
     int unk0C;
@@ -97,16 +97,17 @@ typedef char _sizecheck_PrimaryBase[sizeof(PrimaryBase) == 0x30 ? 1 : -1];
 
 struct SecondaryBase
 {
-    virtual void FUN_0040a110();
+    virtual void ForwardIngredientMagicItemVirtual5();
 };
 
 struct DerivedThunkHost : PrimaryBase, SecondaryBase
 {
     DerivedThunkHost();
 // @fnv 0x0040a110
-    virtual void FUN_0040a110();
+// src: GUESS 0x0040a110 (confidence: low)
+    virtual void ForwardIngredientMagicItemVirtual5();
 };
 
 DerivedThunkHost::DerivedThunkHost()
 {}
-}  // namespace fnv_0040a110
+}  // namespace fnv_ForwardIngredientMagicItemVirtual5

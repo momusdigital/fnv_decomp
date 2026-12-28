@@ -13,7 +13,7 @@ public:
 
     unsigned int GetIndexOfForm(TESForm* apForm);
     unsigned int GetSize();
-    TESForm*& FUN_00877a30(unsigned int index);
+    TESForm*& NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int index);
     void SetSize(unsigned int size, unsigned int* oldSize);
     void Compact();
     void SetFormAtIndex(unsigned int aiIndex, TESForm* apInfo);

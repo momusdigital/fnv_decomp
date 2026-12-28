@@ -4,62 +4,63 @@
 
 #include "havok/hkxMesh.h"
 
-struct FUN_00e4ae20_MemoryManager
+struct hkBaseObject_MemoryManager
 {
     // Virtual destructor for the memory manager; performs no work.
 // @fnv 0x00e4ae20
+// src: EXE 0x00e4ae20
 // pdb: hkxMesh::`scalar deleting destructor' | hkxMesh.obj | retail, vtable slot, high
-    virtual ~FUN_00e4ae20_MemoryManager()
+    virtual ~hkBaseObject_MemoryManager()
     {}
     virtual void Unused()
     {}
     virtual void Free(void* object, unsigned short size);
 };
 
-struct FUN_00e4ae20_Router
+struct hkBaseObject_Router
 {
     unsigned int m_ucUnknownByte[4];
-    FUN_00e4ae20_MemoryManager* m_pMemoryManager;
+    hkBaseObject_MemoryManager* m_pMemoryManager;
 };
 
-FUN_00e4ae20_Router* _D1A0E0GetMemoryRouter();
+hkBaseObject_Router* _D1A0E0GetMemoryRouter();
 
-struct FUN_00e4ae20_Object
+struct hkBaseObject_View
 {
     unsigned int m_iObjectReferenceCount;
     unsigned short m_iElementCount;
 
     void ClearArrays();
-    FUN_00e4ae20_Object* FUN_00e4ae20(unsigned int flags);
+    hkBaseObject_View* ScalarDeletingDestructor(unsigned int flags);
 };
 
-FUN_00e4ae20_Object* FUN_00e4ae20_Object::FUN_00e4ae20(unsigned int flags)
+hkBaseObject_View* hkBaseObject_View::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ClearArrays();
 
     if (flags & 1)
     {
-        FUN_00e4ae20_Router* router = _D1A0E0GetMemoryRouter();
+        hkBaseObject_Router* router = _D1A0E0GetMemoryRouter();
         router->m_pMemoryManager->Free(this, m_iElementCount);
     }
 
     return this;
 }
 
-extern int DAT_010ec1dc;
+extern int hkxMesh_vtable;
 
-struct FUN_00e4ad00_cls
+struct Handle_Class
 {
     int m_vptr;
 
-    FUN_00e4ad00_cls* SetVirtualTable_00e4ad00(unsigned int unusedArg);
+    Handle_Class* Handle_00e4ad00(unsigned int unusedArg);
 };
 
 // @fnv 0x00e4ad00
 // src: GUESS 0x00e4ad00 (confidence: low)
-FUN_00e4ad00_cls* FUN_00e4ad00_cls::SetVirtualTable_00e4ad00(unsigned int unusedArg)
+Handle_Class* Handle_Class::Handle_00e4ad00(unsigned int unusedArg)
 {
-    m_vptr = (int)&DAT_010ec1dc;
+    m_vptr = (int)&hkxMesh_vtable;
     return this;
 }
 
@@ -71,7 +72,7 @@ struct MemoryAllocator_CCE530
     virtual void Unknown0C();
     virtual void Free(void* allocation, unsigned int bytes);
 };
-extern "C" FUN_00e4ae20_Router* hkMemoryRouter_getInstance();
+extern "C" hkBaseObject_Router* hkMemoryRouter_getInstance();
 struct ArrayElement_CCE530
 {
     int unk00, unk04, unk08, unk0C;
@@ -83,7 +84,7 @@ struct Array_CCE530
     int capacityAndFlags;
     ~Array_CCE530()
     {
-        FUN_00e4ae20_Router* router = hkMemoryRouter_getInstance();
+        hkBaseObject_Router* router = hkMemoryRouter_getInstance();
         MemoryAllocator_CCE530* heap = (MemoryAllocator_CCE530*)router->m_pMemoryManager;
         int capacity = capacityAndFlags;
         size = 0;
@@ -96,35 +97,36 @@ struct Array_CCE530
         capacityAndFlags = 0x80000000;
     }
 };
-struct FUN_00cce530
+struct hkGeometry
 {
     Array_CCE530 first;
     Array_CCE530 second;
-    ~FUN_00cce530();
+    ~hkGeometry();
 };
 // Destructor that destroys the two Array_CCE530 members, freeing their allocations through the memory manager.
 // @fnv 0x00cce530
+// src: XBOX_RETAIL_PDB 0x00cce530
 // pdb: hkGeometry::~hkGeometry | bhkConvexVerticesShape.obj | retail, call graph, high
-FUN_00cce530::~FUN_00cce530()
+hkGeometry::~hkGeometry()
 {}
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" int DAT_010ec1dc;
+extern "C++" int hkxMesh_vtable;
 #else
-extern "C" int DAT_010ec1dc;
+extern "C" int hkxMesh_vtable;
 #endif
-extern "C" int DAT_0102e388;
-struct FNV_00e4ad10_Ref
+extern "C" int hkBaseObject_vtable;
+struct hkReferencedObject_FNV_Ref
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
-struct FNV_00e4ad10_Array
+struct ClearArrays_FNV_Array
 {
-    FNV_00e4ad10_Ref** objects;
+    hkReferencedObject_FNV_Ref** objects;
     int length;
     int capacity;
 };
-struct FNV_00e4ad10_Allocator
+struct ClearArrays_FNV_Allocator
 {
     virtual void ReportDiagnostic();
     virtual void unused1();
@@ -132,27 +134,27 @@ struct FNV_00e4ad10_Allocator
     virtual void FlushUsageData();
     virtual void Free(void* allocation, unsigned int bytes);
 };
-struct FNV_00e4ad10_Layout
+struct ClearArrays_FNV_Layout
 {
     void* vtable;
     int unk04;
-    FNV_00e4ad10_Array first;
-    FNV_00e4ad10_Array second;
+    ClearArrays_FNV_Array first;
+    ClearArrays_FNV_Array second;
 };
-extern "C" FUN_00e4ae20_Router* __cdecl hkMemoryRouter_getInstance();
+extern "C" hkBaseObject_Router* __cdecl hkMemoryRouter_getInstance();
 // @fnv 0x00e4ad10
-void FUN_00e4ae20_Object::ClearArrays()
+void hkBaseObject_View::ClearArrays()
 {
-    FNV_00e4ad10_Layout* object = reinterpret_cast<FNV_00e4ad10_Layout*>(this);
-    object->vtable = &DAT_010ec1dc;
-    FNV_00e4ad10_Allocator* heap = reinterpret_cast<FNV_00e4ad10_Allocator*>(hkMemoryRouter_getInstance()->m_pMemoryManager);
+    ClearArrays_FNV_Layout* object = reinterpret_cast<ClearArrays_FNV_Layout*>(this);
+    object->vtable = &hkxMesh_vtable;
+    ClearArrays_FNV_Allocator* heap = reinterpret_cast<ClearArrays_FNV_Allocator*>(hkMemoryRouter_getInstance()->m_pMemoryManager);
     int count = object->second.length;
-    FNV_00e4ad10_Ref** ppItems = object->second.objects;
+    hkReferencedObject_FNV_Ref** ppItems = object->second.objects;
     for (int index = 0; index < count; index++)
     {
-        FNV_00e4ad10_Ref* entry = ppItems[index];
+        hkReferencedObject_FNV_Ref* entry = ppItems[index];
         if (entry)
-            entry->FUN_00c905b0();
+            entry->hkReferencedObject_removeReference();
         ppItems[index] = 0;
     }
     object->second.length = 0;
@@ -161,14 +163,14 @@ void FUN_00e4ae20_Object::ClearArrays()
         heap->Free(object->second.objects, (size & 0x3fffffff) * 4);
     object->second.objects = 0;
     object->second.capacity = 0x80000000;
-    heap = reinterpret_cast<FNV_00e4ad10_Allocator*>(hkMemoryRouter_getInstance()->m_pMemoryManager);
+    heap = reinterpret_cast<ClearArrays_FNV_Allocator*>(hkMemoryRouter_getInstance()->m_pMemoryManager);
     count = object->first.length;
     ppItems = object->first.objects;
     for (int index = 0; index < count; index++)
     {
-        FNV_00e4ad10_Ref* entry = ppItems[index];
+        hkReferencedObject_FNV_Ref* entry = ppItems[index];
         if (entry)
-            entry->FUN_00c905b0();
+            entry->hkReferencedObject_removeReference();
         ppItems[index] = 0;
     }
     object->first.length = 0;
@@ -177,7 +179,7 @@ void FUN_00e4ae20_Object::ClearArrays()
         heap->Free(object->first.objects, (size & 0x3fffffff) * 4);
     object->first.objects = 0;
     object->first.capacity = 0x80000000;
-    object->vtable = &DAT_0102e388;
+    object->vtable = &hkBaseObject_vtable;
 }
 
 class hkObjectE4AE
@@ -198,7 +200,7 @@ struct GeoOutputE4AB80
 {
     hkArray<hkVector4> vertices;
     hkArray<ArrayElement_CCE530> triangles;
-    void ProcessAndReturnValue_00d5a4c0(void* allocator, int start, const void* values, int count);
+    void InsertVectorsIntoArray(void* allocator, int start, const void* values, int count);
 };
 struct GeomArraysE4AB80
 {
@@ -210,7 +212,7 @@ struct GeomPairE4AB80
 {
     GeomArraysE4AB80 first;
     GeomArraysE4AB80 second;
-    void FUN_00cce530();
+    void hkGeometry();
 };
 class TriangleInsertE4AB80
 {
@@ -261,7 +263,7 @@ void MeshE4AB80::CollectMeshSectionsWithRebasedIndices(GeoOutputE4AB80* output, 
             if (materialIndex == -1)
             {
                 materialIndex = materials->m_iElementCount;
-                FUN_00e4ae20_Router* router = hkMemoryRouter_getInstance();
+                hkBaseObject_Router* router = hkMemoryRouter_getInstance();
                 if (materials->m_iElementCount == (materials->m_iCapacityState & 0x3fffffff))
                 {
                     ResizeAudioStream(router->m_pMemoryManager, materials, 4);
@@ -287,18 +289,18 @@ void MeshE4AB80::CollectMeshSectionsWithRebasedIndices(GeoOutputE4AB80* output, 
         {
             int vn = data.first.size;
             ArrayElement_CCE530* pVertices = data.first.data;
-            FUN_00e4ae20_Router* pRouter = hkMemoryRouter_getInstance();
+            hkBaseObject_Router* pRouter = hkMemoryRouter_getInstance();
             void* pAllocator = pRouter->m_pMemoryManager;
-            output->ProcessAndReturnValue_00d5a4c0(pAllocator, baseVertex, pVertices, vn);
+            output->InsertVectorsIntoArray(pAllocator, baseVertex, pVertices, vn);
         }
         {
             int tn = data.second.size;
             int iTriangleStart = output->triangles.m_iElementCount;
             ArrayElement_CCE530* pTriangles = data.second.data;
-            FUN_00e4ae20_Router* r2 = hkMemoryRouter_getInstance();
+            hkBaseObject_Router* r2 = hkMemoryRouter_getInstance();
             void* al2 = r2->m_pMemoryManager;
             ((TriangleInsertE4AB80*)&output->triangles)->InsertElements_Thunk((int)al2, iTriangleStart, (int)pTriangles, tn);
         }
-        data.FUN_00cce530();
+        data.hkGeometry();
     }
 }

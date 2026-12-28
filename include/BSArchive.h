@@ -16,7 +16,7 @@ public:
     {
         m_pFiles = apFiles;
     }
-    // 0x00af7400 passes +0x08 to FUN_00aa5230 as a name id.
+    // 0x00af7400 passes +0x08 to UnsignedInt as a name id.
     int GetNameID()
     {
         return m_uiCount;

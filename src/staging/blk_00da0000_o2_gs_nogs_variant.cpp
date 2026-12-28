@@ -12,68 +12,68 @@
 #include "../../include/Vec4.h"
 #include "../../include/GridArray.h"
 extern "C" void __cdecl ReturnSelf(void*);
-extern int DAT_010d461c;
-struct FUN_00da07b0_class
+extern int hkSimpleLocalFrame_vtable;
+struct finishLoadedObjecthkSimpleLocalFrame_Class
 {
     void __thiscall ReturnSelf(void*);
 };
 void __cdecl finishLoadedObjecthkSimpleLocalFrame(void* a, void* b);
 void __cdecl hkAgent1nMachine_Create(void*);
 void* __cdecl InitAndReturnTail(void* a, void* b, void* c);
-void __cdecl Object_InvokeVirtualMethod_00da08c0(void** a);
-extern int DAT_010c59f4;
-extern int DAT_010c6bec;
-void __cdecl Object_UpdateFields_00da08e0(void* a, int b);
-extern int DAT_010c6fd0;
-void __cdecl Runtime_UpdateState_00da0b10(int* p);
-extern int DAT_010d6014;
-struct FUN_00db7ab0_class
+void __cdecl cleanupLoadedObjecthkpMaxSizeMotion(void** a);
+extern int hkpMotion_vtable;
+extern int getVtablehkpKeyframedRigidMotion;
+void __cdecl finishLoadedObjecthkpKeyframedRigidMotion(void* a, int b);
+extern int hkpSingleShapeContainerD543_vtable;
+void __cdecl finishLoadedObjecthkpSingleShapeContainer(int* p);
+extern int hkStaticClassNameRegistry_vtable;
+struct ConstructStaticClassNameRegistry_Class
 {
-    void* __thiscall SetVtableAndProcessState_00db7ab0(void* a, void* b, void* c);
+    void* __thiscall ConstructStaticClassNameRegistry(void* a, void* b, void* c);
 };
 int __cdecl Crc32ShiftRight8(unsigned int a);
 void __cdecl Object_HkAgent1nMachine_Destroy_Thunk(void*);
 void __cdecl hkListAgent3_calcStatistics(void*);
 void __cdecl Hkplistagent3_HkAgent1nMachine_WarpTime_Thunk(void*);
-void __cdecl Object_UpdateFields_00da6e60(void*);
+void __cdecl UpdateShapeCollectionFilter(void*);
 void __cdecl hkListAgent3_process(void);
 void* __cdecl InitAndReturnTail(void* a, void* b, void* c);
-void* __cdecl Runtime_ForwardCall_00da6e10(void* a, void* b, void* c);
+void* __cdecl ForwardToAgent1nSector(void* a, void* b, void* c);
 void __cdecl Object_InitializeDispatchFunctionTable(void* p);
 void __cdecl finishLoadedObjecthkpLinkedCollidable(char* p, int finishing);
-struct FUN_00da0740_vt
+struct cleanupLoadedObjecthkSimpleLocalFrame_vt
 {
     virtual void v0(int);
 };
-void __cdecl Object_InvokeVirtualMethod_00da0740(FUN_00da0740_vt* p);
-struct FUN_00cb0a70_class
+void __cdecl cleanupLoadedObjecthkSimpleLocalFrame(cleanupLoadedObjecthkSimpleLocalFrame_vt* p);
+struct ReturnSelf_Class_00cb0a70_4
 {
     void __thiscall ReturnSelf(int);
 };
-void __cdecl Object_UpdateFields_00da0760(void* a, void* b);
-struct FUN_00db7cf0_class
+void __cdecl finishLoadedObjecthkLocalFrameGroup(void* a, void* b);
+struct hkVersionPatchManager_UidFromClassVersion_View
 {
     int __thiscall hkVersionPatchManager_UidFromClassVersion_getName(int a, int b);
 };
 extern int hkpPropertyValueClass; // src: XBOX_RETAIL_PDB 0x0126958c (old: g_0126958c/g_unk0126958c)
-void* __cdecl Runtime_GetUnk0126958cAddress();
-extern char DAT_012695bc;
-char* __cdecl Runtime_GetDAT012695bcAddress(void);
-extern int DAT_012695ec;
-int* __cdecl Object_GetGlobalObjectAddress_00da0660(void);
-extern int g_unk0126961c;
-int* __cdecl Runtime_GetUnk0126961cAddress();
-struct FUN_00da0720_Class
+void* __cdecl Runtime_GetUnkhkpPropertyValueClassAddress();
+extern char hkpPropertyClass;
+char* __cdecl Runtime_GethkpPropertyClassAddress(void);
+extern int hkMultiThreadCheckClass;
+int* __cdecl GetMultiThreadCheckClass(void);
+extern int hkpLinkedCollidableClass;
+int* __cdecl Runtime_GetUnkhkpLinkedCollidableClassAddress();
+struct cleanupLoadedObjecthkLocalFrameGroup_Class
 {
     virtual void vf00(int value);
 };
-void __cdecl Object_InvokeVirtualMethod_00da0720(FUN_00da0720_Class* param_1);
+void __cdecl cleanupLoadedObjecthkLocalFrameGroup(cleanupLoadedObjecthkLocalFrameGroup_Class* param_1);
 struct CpuOpaque;
 extern CpuOpaque hkLocalFrameGroupClass; // src: XBOX_RETAIL_PDB 0x0126967c (old: DAT_0126967c/g_0126967c)
-CpuOpaque* __cdecl Runtime_GetDAT0126967cAddress();
+CpuOpaque* __cdecl Runtime_GethkLocalFrameGroupClassAddress();
 extern int hkSimpleLocalFrameClass; // src: XBOX_RETAIL_PDB 0x012696c4 (old: DAT_012696c4/g_012696c4)
-int* __cdecl Runtime_GetDAT012696c4Address();
-// FUN_00da08a0 : cdecl, 13 bytes
+int* __cdecl Runtime_GethkSimpleLocalFrameClassAddress();
+// cleanupLoadedObjecthkpKeyframedRigidMotion : cdecl, 13 bytes
 //   mov ecx, [esp+4]
 //   mov eax, [ecx]
 //   mov edx, [eax]
@@ -81,17 +81,17 @@ int* __cdecl Runtime_GetDAT012696c4Address();
 //   call edx
 //   ret
 // Calls slot 0 of the object's vtable with the argument 0.
-struct FUN_00da08a0_cls
+struct cleanupLoadedObjecthkpKeyframedRigidMotion_Class
 {
     virtual int v00(int a);
 };
-int __cdecl Object_InvokeVirtualMethod_00da08a0(FUN_00da08a0_cls* pObj);
-extern int DAT_0126970c;
-int* __cdecl Runtime_GetDAT0126970cAddress();
+int __cdecl cleanupLoadedObjecthkpKeyframedRigidMotion(cleanupLoadedObjecthkpKeyframedRigidMotion_Class* pObj);
+extern int g_iStaticStorageSlot_0;
+int* __cdecl Runtime_Getg_iStaticStorageSlot_0Address();
 extern int hkpMaxSizeMotionClass; // src: XBOX_RETAIL_PDB 0x01269754 (old: DAT_01269754/g_01269754)
-void* __cdecl Runtime_GetDAT01269754Address(void);
-extern int DAT_010c6bec;
-void* __cdecl Runtime_GetDAT010c6becAddress(void);
+void* __cdecl Runtime_GethkpMaxSizeMotionClassAddress(void);
+extern int getVtablehkpKeyframedRigidMotion;
+void* __cdecl Runtime_GetgetVtablehkpKeyframedRigidMotionAddress(void);
 struct DA0920FinishFlag
 {
     int m_bFinishing;
@@ -273,48 +273,48 @@ class DA0920Object : public DA0920Base
     virtual void vfunc00();
 };
 void ConstructDA0920Object(void* p, int finishing);
-extern int g_unk010c6c64;
-void* __cdecl Runtime_GetUnk010c6c64Address();
-extern int DAT_0126979c;
-void* __cdecl Runtime_GetDAT0126979cAddress();
-extern void* DAT_012697cc;
-void* Object_GetGlobalObjectAddress_00da09a0();
+extern int getVtablehkpMaxSizeMotion;
+void* __cdecl Runtime_GetUnkgetVtablehkpMaxSizeMotionAddress();
+extern int hkpMaterialClass;
+void* __cdecl Runtime_GethkpMaterialClassAddress();
+extern void* hkRangeRealAttributeClass;
+void* GetRangeRealAttributeClass();
 struct CpuOpaque;
-extern CpuOpaque DAT_012697fc;
-CpuOpaque* __cdecl Object_GetGlobalObjectAddress_00da09c0();
-extern int DAT_0126982c;
-void* __cdecl Object_GetGlobalObjectAddress_00da09e0();
+extern CpuOpaque hkRangeInt32AttributeClass;
+CpuOpaque* __cdecl GetRangeInt32AttributeClass();
+extern int hkUiAttributeClass;
+void* __cdecl GetUiAttributeClass();
 struct CpuOpaque;
-extern CpuOpaque DAT_0126985c;
-CpuOpaque* __cdecl Object_GetGlobalObjectAddress_00da0a00();
-extern int DAT_0126988c;
-void* __cdecl Object_GetGlobalObjectAddress_00da0a20();
-// FUN_00da0a40 : a one-line function - getter
-extern int g_target_00da0a40;
-void* Object_GetGlobalObjectAddress_00da0a40();
+extern CpuOpaque hkGizmoAttributeClass;
+CpuOpaque* __cdecl GetGizmoAttributeClass();
+extern int hkModelerNodeTypeAttributeClass;
+void* __cdecl GetModelerNodeTypeAttributeClass();
+// g_target : a one-line function - getter
+extern int g_target;
+void* g_target_00da0a40_2();
 extern int hkSemanticsAttributeClass; // src: XBOX_RETAIL_PDB 0x012698ec (old: DAT_012698ec/g_012698ec)
-void* __cdecl Object_GetGlobalObjectAddress_00da0a60();
-// FUN_00da0a80 : returns the address of a global data object.
-extern int DAT_0126991c;
-int* __cdecl Object_GetGlobalObjectAddress_00da0a80(void);
-extern int DAT_0126994c;
-int __cdecl Object_ComputeValue_00da0aa0();
+void* __cdecl GetSemanticsAttributeClass();
+// GetDescriptionAttributeClass : returns the address of a global data object.
+extern int hkDescriptionAttributeClass;
+int* __cdecl GetDescriptionAttributeClass(void);
+extern int hkArrayTypeAttributeClass;
+int __cdecl GetArrayTypeAttributeClass();
 struct CpuOpaque;
-extern CpuOpaque DAT_0126997c;
-CpuOpaque* __cdecl Object_GetGlobalObjectAddress_00da0ac0();
-extern int DAT_012699ac;
-int* __cdecl Object_GetGlobalObjectAddress_00da0ae0(void);
-struct FUN_00da0af0_Class
+extern CpuOpaque hkDataObjectTypeAttributeClass;
+CpuOpaque* __cdecl GetDataObjectTypeAttributeClass();
+extern int hkDocumentationAttributeClass;
+int* __cdecl GetDocumentationAttributeClass(void);
+struct cleanupLoadedObjecthkpSingleShapeContainer_Class
 {
     virtual void vf00(int value);
 };
-void __cdecl Runtime_ForwardCall_00da0af0(FUN_00da0af0_Class* param_1);
+void __cdecl cleanupLoadedObjecthkpSingleShapeContainer(cleanupLoadedObjecthkpSingleShapeContainer_Class* param_1);
 extern int hkpSingleShapeContainerClass; // src: XBOX_RETAIL_PDB 0x01269a0c (old: DAT_01269a0c/g_01269a0c)
-void* __cdecl Object_GetGlobalObjectAddress_00da0b00();
-extern int DAT_010c6fd0;
-void* __cdecl Object_GetGlobalObjectAddress_00da0b20();
+void* __cdecl GetSingleShapeContainerClass();
+extern int hkpSingleShapeContainerD543_vtable;
+void* __cdecl getVtablehkpSingleShapeContainer();
 unsigned char* __cdecl CheckDuplicateValues(unsigned char* result, int* values);
-struct FUN_00db0060_class
+struct hk1AxisSweep_AabbInt_set_Class
 {
     int unk00;
     int unk04;
@@ -341,34 +341,34 @@ class DB7570Map
     hkResult Lookup(unsigned int key, unsigned int& valueOut) const;
 };
 extern "C" int __cdecl CompareStringsCaseInsensitive(int a1, int a2);
-struct FUN_00db75b0_entry
+struct hkClassEnum_entry
 {
     int unk00;
     int unk04;
 };
-struct FUN_00db75b0_class
+struct hkClassEnum
 {
     int unk00;
-    FUN_00db75b0_entry* unk04;
+    hkClassEnum_entry* unk04;
     int unk08;
 
     unsigned int __thiscall hkClassEnum_getValueOfName(int name, unsigned int* val);
 };
-struct FUN_00db78a0_item
+struct hkVtableClassRegistry_item
 {
     int unk00;
     int unk04;
     int unk08;
     void* m_0c;
 };
-class FUN_00db78a0_cls
+class hkVtableClassRegistry
 {
   public:
     virtual void vSlot00();
     virtual void vSlot04();
     virtual void vSlot08();
     virtual void vSlot0c(void* field, void* item);
-    void hkVtableClassRegistry_registerList(FUN_00db78a0_item** infos, void** classes);
+    void hkVtableClassRegistry_registerList(hkVtableClassRegistry_item** infos, void** classes);
 };
 BSAudio* __cdecl hkMemoryRouter_getInstance();
 inline hkMemoryRouter* audio()
@@ -441,19 +441,19 @@ struct SpawnedOuter
 
     void ForwardToInner(__int64 v);
 };
-struct CallTarget_00dba270
+struct Splice_CallTarget
 {
     int Splice(int, int, int, int, int);
 };
 struct SearchObject
 {
-    int ProcessAndReturnValue_00dba320(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+    int InsertElementRange(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 class DBA340Object
 {
   public:
-    int ProcessAndReturnValue_00dba320(void* pvA, void* pvB, void* pvC, int iFlag);
-    int ForwardCall_00dba340(void* pvA, void* pvB, void* pvC);
+    int InsertElementRange(void* pvA, void* pvB, void* pvC, int iFlag);
+    int InsertSingleElement(void* pvA, void* pvB, void* pvC);
 };
 struct DBB100Class
 {
@@ -475,7 +475,7 @@ struct DBB100Writer
     virtual void unk0C();
     virtual void WriteCString(const char* s);
 };
-static void Object_UpdateFields_00dbb100(const DBB100Registry* registry, const void* object, DBB100Writer* writer);
+static void WriteClassNameOfObject(const DBB100Registry* registry, const void* object, DBB100Writer* writer);
 void DBB100WriteClassNames(const DBB100Registry* registry, const void** objects, DBB100Writer* writer);
 struct AudioRouter
 {
@@ -682,8 +682,8 @@ struct CallbackHolder
     int unk08;
     void(__stdcall* callback)(void* argument);
 };
-extern void*(__stdcall* DAT_00fdf110)();
-struct FUN_00da2b30_Class
+extern void*(__stdcall* g_pfnStackTracerImport)();
+struct InvokeCallback_Class
 {
     int unk00;
     int unk04;
@@ -691,13 +691,13 @@ struct FUN_00da2b30_Class
 
     void InvokeCallback();
 };
-extern int DAT_010d4de4;
-extern int DAT_01269a9c;
-struct FUN_00da2840_Obj
+extern int hkStackTracer_vtable;
+extern int g_kStackTracerWin32Data;
+struct hkStackTracerWin32Data_init_Class
 {
     void __thiscall hkStackTracerWin32Data_init();
 };
-struct FUN_00da2b90_Obj
+struct Initialize_Class
 {
     int unk00;
     short unk04;
@@ -733,11 +733,11 @@ void __cdecl nullsub_21();
 void __cdecl hkAgent1nMachine_VisitAllAgents(int agentTrack, int vin, void* visitor);
 void __cdecl ProcessCollisionEntry();
 void __cdecl Object_HkAgent1nMachine_VisitAllAgents_Thunk(int a, int b);
-void* __cdecl hkpAgent1nSector_ProcessEntries_00da3510(void*, void*);
-void* __cdecl Runtime_ForwardCall_00da6e10(void* a, void* b, void* c);
-extern int DAT_010cf7d4;
-extern int DAT_010cf804;
-extern char str_010cf830[];
+void* __cdecl InvalidateAgentSeparationCaches(void*, void*);
+void* __cdecl ForwardToAgent1nSector(void* a, void* b, void* c);
+extern int hkDynamicClassNameRegistry_vtable;
+extern int hkDefaultClassNameRegistry_vtable;
+extern char str_Havok710R1[];
 struct Allocator
 {
     virtual void Reserved();
@@ -757,7 +757,7 @@ struct SubObject
     int unk04;
     int unk08;
     int unk0C;
-    void FUN_00d87790(int ops);
+    void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(int ops);
 };
 struct CreatedObject
 {
@@ -780,22 +780,22 @@ struct CreatedObject
         flag.byte = 0;
         unsigned int arg = flag.word;
 
-        vtable = &DAT_010cf7d4;
-        typeName = str_010cf830;
-        base.FUN_00d87790(arg);
-        vtable = &DAT_010cf804;
+        vtable = &hkDynamicClassNameRegistry_vtable;
+        typeName = str_Havok710R1;
+        base.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(arg);
+        vtable = &hkDefaultClassNameRegistry_vtable;
     }
 };
 void* __cdecl hkDefaultClassNameRegistrycreate();
-struct FUN_00db7c00_obj
+struct cleanupLoadedObjecthkpPhysicsSystem_Class
 {
     virtual void vslot00(int value);
 };
-void __cdecl Object_Vslot00_Thunk(FUN_00db7c00_obj* p);
-// 0x00db7c10  /MT /O2 /GS /EHsc /Gy   target: B8 28 9B 26 01 C3  (mov eax, offset DAT_01269b28; ret)
-extern int DAT_01269b28;
-int* Runtime_GetDAT01269b28Address();
-extern int DAT_010cce28;
+void __cdecl Object_Vslot00_Thunk(cleanupLoadedObjecthkpPhysicsSystem_Class* p);
+// 0x00db7c10  /MT /O2 /GS /EHsc /Gy   target: B8 28 9B 26 01 C3  (mov eax, offset g_iStaticStorageSlot_1; ret)
+extern int g_iStaticStorageSlot_1;
+int* Runtime_Getg_iStaticStorageSlot_1Address();
+extern int hkpPhysicsSystem_vtable;
 struct hkLoadedObjectDB7C
 {
     int* m_ppVirtualMethodTable;
@@ -812,23 +812,23 @@ struct hkLoadedObjectDB7C
     int unk2C;
     int unk30;
     int unk34;
-    FUN_00cb0a70_class m_name;
+    ReturnSelf_Class_00cb0a70_4 m_name;
 };
 void __cdecl InitLoadedObject(void* pvObject, int iFinishing);
-extern "C" void __cdecl FUN_00ec658f(const void*);
-extern unsigned char DAT_01269b80;
-extern void* DAT_010d6260;
-extern void* DAT_01269b78;
-extern void* FUN_00fde2a0;
-extern unsigned short DAT_01269b7e;
+extern "C" void __cdecl _atexit(const void*);
+extern unsigned char g_bNullLoggerInitFlags;
+extern void* hkSerializeDeprecated_vtable;
+extern void* g_kNullLogger;
+extern void* DestroyStaticObjectAtExit;
+extern unsigned short g_usNullLoggerInitValue;
 void* __cdecl hkLogger_nullLogger();
 
 #include <xmmintrin.h>
 #include "../../include/hkMemoryAllocator.h"
 
 // @fnv 0x00db0dc0
-// src: GUESS 0x00db0dc0 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00db0dc0(float* pFirst, float* pSecond, int idxFirst, int idxSecond,
+// src: GUESS 0x00db0dc0 (confidence: medium)
+static __declspec(noinline) void EncodeAxisSignBytes_00db0dc0(float* pFirst, float* pSecond, int idxFirst, int idxSecond,
                                               unsigned char* pOut)
 {
     __declspec(align(16)) Vec4 first;
@@ -859,14 +859,14 @@ volatile int gI;
 volatile int gJ;
 volatile int gO;
 
-void drive_db0dc0(void)
+void EncodeAxisSignBytes(void)
 {
-    Object_UpdateFields_00db0dc0((float*)gA, (float*)gB, gI, gJ, (unsigned char*)gO);
+    EncodeAxisSignBytes_00db0dc0((float*)gA, (float*)gB, gI, gJ, (unsigned char*)gO);
 }
 
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess();
-int __cdecl FUN_00eca38d(char*, unsigned int, const char*, ...);
+int __cdecl FormatStringBounded(char*, unsigned int, const char*, ...);
 struct SymbolInfoBuffer
 {
     unsigned int size, address, symbolSize, flags, maxNameLength;
@@ -894,7 +894,7 @@ struct DebugFunctions
     void* unk24;
     int(__stdcall* lineFromAddress)(void*, unsigned __int64, unsigned int*, SourceLine*);
 };
-extern char DAT_01269a88;
+extern char g_bSignEncodeDriverInitialized;
 struct StackTracer
 {
     int unk00, unk04;
@@ -902,7 +902,7 @@ struct StackTracer
     void hkStackTracer_dumpStackTrace(unsigned int* trace, int maxtrace, void(__cdecl* pfunc)(const char*, void*), void* context);
 };
 // @fnv 0x00da2990
-// src: HAVOK_LIB 0x00da2990
+// src: XBOX_DEBUG_PDB 0x00da2990
 // pdb: hkStackTracer::dumpStackTrace | hkStackTracer.obj | debug, upstream name already matches, high
 // pdb params: trace, maxtrace, pfunc, context
 // pdb locals: buffer
@@ -920,12 +920,12 @@ void StackTracer::hkStackTracer_dumpStackTrace(unsigned int* trace, int maxtrace
         symbol.maxNameLength = 2024;
         if (!functions->symbolFromAddress(process, address, &displacement, &symbol))
         {
-            if (!DAT_01269a88)
+            if (!g_bSignEncodeDriverInitialized)
             {
                 pfunc(
                     "**************************************************************\n* Cannot find symbol for an address\n* Either debug information was not found or your version of\n* dbghelp.dll may be too old to understand the debug format.\n* See the comments in hkStackTracer::hkStackTracer()\n* d:\\Projects\\fallout\\code\\Havok\\Source\\Common/Base/System/StackTracer/Impl/hkStackTracerWin32.cxx\n**************************************************************\n",
                     context);
-                DAT_01269a88 = 1;
+                g_bSignEncodeDriverInitialized = 1;
             }
             strcpy(symbol.name, "(unknown)");
         }
@@ -936,7 +936,7 @@ void StackTracer::hkStackTracer_dumpStackTrace(unsigned int* trace, int maxtrace
         line.size = 24;
         functions->lineFromAddress(process, address, &displacement, &line);
         char buffer[2048];
-        FUN_00eca38d(buffer, 2048, "%s(%i):'%s'\n", line.fileName, line.lineNumber, symbol.name);
+        FormatStringBounded(buffer, 2048, "%s(%i):'%s'\n", line.fileName, line.lineNumber, symbol.name);
         pfunc(buffer, context);
     }
 }
@@ -959,12 +959,12 @@ struct RowTable
 };
 
 // @fnv 0x00dad340
-// src: GUESS 0x00dad340 (confidence: low)
+// src: GUESS 0x00dad340 (confidence: medium)
 // pdb: hkGskManifold_convertEdgeEdge | hkpGskManifoldUtil.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkGskManifold_verify
 // pdb params: work, feature, out
 // pdb locals: dots
-static __declspec(noinline) int Object_ProcessAndReturnValue_00dad340(const dad340_quad* q, const RowTable* table, __m128* out)
+static __declspec(noinline) int ConvertEdgeEdgeManifold(const dad340_quad* q, const RowTable* table, __m128* out)
 {
     const char* rows = (const char*)table;
     unsigned i0 = q->idx04;
@@ -1041,7 +1041,7 @@ extern "C" __m128* get_output();
 volatile int dad340_result;
 void dad340_drive()
 {
-    dad340_result = Object_ProcessAndReturnValue_00dad340(get_quad(), get_rows(), get_output());
+    dad340_result = ConvertEdgeEdgeManifold(get_quad(), get_rows(), get_output());
 }
 
 union __declspec(intrin_type) __declspec(align(16)) __m128i
@@ -1128,10 +1128,10 @@ class GridVector
     }
     static __forceinline const GridVector& zero();
 };
-extern "C" GridVector DAT_01267e30;
+extern "C" GridVector g_vZero_01267e30;
 __forceinline const GridVector& GridVector::zero()
 {
-    return DAT_01267e30;
+    return g_vZero_01267e30;
 }
 
 struct GridBounds
@@ -1193,11 +1193,11 @@ struct GridMesh
 };
 
 // @fnv 0x00da0d50
-// src: GUESS 0x00da0d50 (confidence: low)
+// src: GUESS 0x00da0d50 (confidence: medium)
 // pdb: hkGeometryUtils::computeVolume | hkGeometryUtils.obj | retail, object-file run extension, low
 // pdb params: geometry
 // pdb locals: tris, verts, vol, i
-void __cdecl Runtime_ProcessEntries_00da0d50(GridMesh& mesh, int resolution)
+void __cdecl QuantizeVerticesToGrid(GridMesh& mesh, int resolution)
 {
     GridBounds bounds;
     bounds.reset();

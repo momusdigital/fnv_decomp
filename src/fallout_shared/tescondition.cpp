@@ -10,6 +10,7 @@
 
 // Runs the condition on subject and target references, discarding the result and passing false.
 // @fnv 0x00680c30
+// src: XBOX_RETAIL_PDB 0x00680c30
 // pdb: TESCondition::IsTrue | TESCondition.obj | retail, call graph (shared callers), high
 // pdb params: apActionRef, apTargetRef
 // pdb locals: bIgnoreMe
@@ -21,6 +22,7 @@ bool PerkEntryConditionSet::ContainsTrait(TESObjectREFR* apActionRef, TESObjectR
 
 // Calls InitItem(form) on each TESConditionItem in the list obtained from GetItem(), walking the list until it is empty.
 // @fnv 0x00680a20
+// src: XBOX_RETAIL_PDB 0x00680a20
 // pdb: TESCondition::InitItem | TESCondition.obj | retail, call graph (shared callers), high
 // pdb params: apOwner
 // pdb locals: pList
@@ -36,6 +38,7 @@ void PerkEntryConditionSet::InitItem(TESForm* apOwner)
 
 // Deletes each TESConditionItem in the list obtained from GetItem and removes the head until the list is empty.
 // @fnv 0x00680fe0
+// src: XBOX_RETAIL_PDB 0x00680fe0
 // pdb: TESCondition::ClearAllConditionItems | TESCondition.obj | retail, call graph, high
 // pdb locals: pList
 void PerkEntryConditionSet::InitializeConditionItems()
@@ -49,6 +52,7 @@ void PerkEntryConditionSet::InitializeConditionItems()
 }
 
 // @fnv 0x00680960
+// src: XBOX_RETAIL_PDB 0x00680960
 // pdb: TESCondition::Load | TESCondition.obj | retail, call graph (shared callers), high
 // pdb params: apFile
 // pdb locals: pCondItem
@@ -69,6 +73,7 @@ void PerkEntryConditionSet::Load(TESFile* apFile)
 }
 
 // @fnv 0x00680b70
+// src: XBOX_RETAIL_PDB 0x00680b70
 // pdb: TESCondition::Compare | TESCondition.obj | retail, call graph (shared callers), high
 // pdb params: apCompare
 // pdb locals: pCompList, pList, pCondItem, pCompCondItem
@@ -223,28 +228,29 @@ bool PerkEntryConditionSet::IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* ap
     return state.all;
 }
 
-extern int DAT_01046b48;
+extern int BGSPerkEntry_vtable;
 
-struct FUN_005e9530_Obj
+struct BGSPerkEntry_BGSPerkEntry_Class
 {
     void* vftable;
     unsigned char b4;
     unsigned char b5;
-    __thiscall FUN_005e9530_Obj();
+    __thiscall BGSPerkEntry_BGSPerkEntry_Class();
 };
 
-// Sets the object's vftable to DAT_01046b48 and clears bytes b4 and b5, then returns the object.
+// Sets the object's vftable to BGSPerkEntry_vtable and clears bytes b4 and b5, then returns the object.
 // @fnv 0x005e9530
 // src: EXE 0x005e9530
-void* __fastcall BGSPerkEntry_BGSPerkEntry(FUN_005e9530_Obj* pThis)
+void* __fastcall BGSPerkEntry_BGSPerkEntry(BGSPerkEntry_BGSPerkEntry_Class* pThis)
 {
-    pThis->vftable = &DAT_01046b48;
+    pThis->vftable = &BGSPerkEntry_vtable;
     pThis->b4 = 0;
     pThis->b5 = 0;
     return pThis;
 }
 
 // @fnv 0x006808b0
+// src: XBOX_RETAIL_PDB 0x006808b0
 // pdb: TESCondition::~TESCondition | TESCondition.obj | retail, call graph, high
 PerkEntryConditionSet::~PerkEntryConditionSet()
 {
@@ -287,16 +293,16 @@ bool __cdecl CompareFloatsByCondition(int aiCondition, float afVal1, float afVal
     return true;
 }
 
-struct TESItem_680910
+struct TESConditionItem_TESItem
 {
     void TESConditionItem_Save();
 };
-struct ListNode_680910
+struct TESCondition_ListNode
 {
-    TESItem_680910* item;
-    ListNode_680910* _ref_006815c0();
-    bool _ref_008256d0();
-    ListNode_680910* _ref_00726070();
+    TESConditionItem_TESItem* item;
+    TESCondition_ListNode* GetItem_ref_006815c0();
+    bool IsEmpty_008256d0();
+    TESCondition_ListNode* BSstrcat_00726070_2();
 };
 // @fnv 0x00680910
 // src: XBOX_RETAIL_PDB 0x00680910
@@ -304,25 +310,25 @@ struct ListNode_680910
 // pdb locals: pList
 void PerkEntryConditionSet::Save()
 {
-    ListNode_680910* pNode = ((ListNode_680910*)this)->_ref_006815c0();
-    while (pNode != 0 && !pNode->_ref_008256d0())
+    TESCondition_ListNode* pNode = ((TESCondition_ListNode*)this)->GetItem_ref_006815c0();
+    while (pNode != 0 && !pNode->IsEmpty_008256d0())
     {
-        pNode->_ref_006815c0()->item->TESConditionItem_Save();
-        pNode = pNode->_ref_00726070();
+        pNode->GetItem_ref_006815c0()->item->TESConditionItem_Save();
+        pNode = pNode->BSstrcat_00726070_2();
     }
 }
 
-struct FUN_00404760_shell
+struct EffectItem_View
 {
     void EffectItem_SetConditions(PerkEntryConditionSet*);
 };
 // Passes source to the object at this+0x1c, or an empty value when source is null.
 // @fnv 0x00404760
-// src: COMMUNITY 0x00404760
+// src: XBOX_RETAIL_PDB 0x00404760
 // pdb: EffectItem::EffectItem | EffectItem.obj | retail, object-file gap fill, medium
 // pdb note: debug build links it to EffectItem::SetConditions
 // pdb params: apEffectSetting
-void FUN_00404760_shell::EffectItem_SetConditions(PerkEntryConditionSet* source)
+void EffectItem_View::EffectItem_SetConditions(PerkEntryConditionSet* source)
 {
     if (source)
         ((PerkEntryConditionSet*)((char*)this + 0x1c))->Copy(source, 0);
@@ -333,9 +339,9 @@ void FUN_00404760_shell::EffectItem_SetConditions(PerkEntryConditionSet* source)
     }
 }
 
-extern "C" void __stdcall FUN_00ec5fce(void* object, int elementSize, int count, void (PerkEntryConditionSet::*callback)());
+extern "C" void __stdcall DestroyArrayElements(void* object, int elementSize, int count, void (PerkEntryConditionSet::*callback)());
 
-extern "C" void __cdecl FormHeapFreeAndLog_00401030(void* apMemory);
+extern "C" void __cdecl TESFile_FreeDecompressedBuffer(void* apMemory);
 
 // @fnv 0x005ea2c0
 // pdb: TESCondition::`vector deleting destructor' | BGSPerk.obj | debug, object-file gap fill, medium
@@ -343,11 +349,11 @@ void* PerkEntryConditionSet::DeleteConditions(unsigned int flags)
 {
     if (flags & 2)
     {
-        FUN_00ec5fce(this, 0x8, reinterpret_cast<int*>(this)[-1], &PerkEntryConditionSet::Destroy);
+        DestroyArrayElements(this, 0x8, reinterpret_cast<int*>(this)[-1], &PerkEntryConditionSet::Destroy);
 
         if (flags & 1)
         {
-            FormHeapFreeAndLog_00401030(reinterpret_cast<char*>(this) - 4);
+            TESFile_FreeDecompressedBuffer(reinterpret_cast<char*>(this) - 4);
         }
 
         return reinterpret_cast<char*>(this) - 4;
@@ -357,21 +363,21 @@ void* PerkEntryConditionSet::DeleteConditions(unsigned int flags)
 
     if (flags & 1)
     {
-        FormHeapFreeAndLog_00401030(this);
+        TESFile_FreeDecompressedBuffer(this);
     }
 
     return this;
 }
 
-struct ListOps_680a70
+struct TESCondition_ListOps
 {
-    void FUN_00680fe0();
-    ListOps_680a70* FUN_006815c0();
-    TESForm** FUN_006815c0(PerkEntryConditionSet* other);
-    bool FUN_008256d0();
-    ListOps_680a70* FUN_00726070();
+    void ClearAllConditionItems();
+    TESCondition_ListOps* GetItem_Class_006815c0();
+    TESForm** GetItem_Class_006815c0(PerkEntryConditionSet* other);
+    bool IsEmpty_Class_008256d0();
+    TESCondition_ListOps* BSstrcat_00726070();
     void CopyFromRefObj(TESForm* form);
-    void FUN_00905820(TESConditionItem** item);
+    void AddTail_00905820(TESConditionItem** item);
 };
 
 // Clears this list, then walks the nodes of a1, appending a new TESConditionItem built from each node's form to the destination list.
@@ -382,39 +388,40 @@ struct ListOps_680a70
 // pdb locals: pList, pCopyList, pCondItem
 void PerkEntryConditionSet::Copy(PerkEntryConditionSet* apCopy, PerkEntryConditionSet* apOwner)
 {
-    ((ListOps_680a70*)this)->FUN_00680fe0();
-    ListOps_680a70* dst = ((ListOps_680a70*)this)->FUN_006815c0();
-    ListOps_680a70* src3 = ((ListOps_680a70*)apCopy)->FUN_006815c0();
-    while (src3 != 0 && !src3->FUN_008256d0())
+    ((TESCondition_ListOps*)this)->ClearAllConditionItems();
+    TESCondition_ListOps* dst = ((TESCondition_ListOps*)this)->GetItem_Class_006815c0();
+    TESCondition_ListOps* src3 = ((TESCondition_ListOps*)apCopy)->GetItem_Class_006815c0();
+    while (src3 != 0 && !src3->IsEmpty_Class_008256d0())
     {
         TESConditionItem* item = new TESConditionItem();
-        ((ListOps_680a70*)item)->CopyFromRefObj(*src3->FUN_006815c0(apOwner));
-        dst->FUN_00905820(&item);
-        if (dst->FUN_00726070() != 0)
+        ((TESCondition_ListOps*)item)->CopyFromRefObj(*src3->GetItem_Class_006815c0(apOwner));
+        dst->AddTail_00905820(&item);
+        if (dst->BSstrcat_00726070() != 0)
         {
-            dst = dst->FUN_00726070();
+            dst = dst->BSstrcat_00726070();
         }
-        src3 = src3->FUN_00726070();
+        src3 = src3->BSstrcat_00726070();
     }
 }
 
-// Walks the node list from _ref_006815c0, skipping nodes where _ref_008256d0 is true, and returns the TESConditionItem at the given index or 0.
+// Walks the node list from GetItem_ref_006815c0, skipping nodes where IsEmpty_008256d0 is true, and returns the TESConditionItem at the given index or 0.
 // @fnv 0x00680f70
+// src: XBOX_DEBUG_PDB 0x00680f70
 // pdb: TESCondition::GetConditionItem | TESCondition.obj | debug, call graph, medium
 // pdb params: aiIndex
 // pdb locals: iCount, pList
 TESConditionItem* PerkEntryConditionSet::GetItemByIndex(int index)
 {
     int iCurrent = 0;
-    ListNode_680910* pNode = ((ListNode_680910*)this)->_ref_006815c0();
-    while (pNode != 0 && !pNode->_ref_008256d0())
+    TESCondition_ListNode* pNode = ((TESCondition_ListNode*)this)->GetItem_ref_006815c0();
+    while (pNode != 0 && !pNode->IsEmpty_008256d0())
     {
         if (iCurrent == index)
         {
-            return *(TESConditionItem**)pNode->_ref_006815c0();
+            return *(TESConditionItem**)pNode->GetItem_ref_006815c0();
         }
         iCurrent = iCurrent + 1;
-        pNode = pNode->_ref_00726070();
+        pNode = pNode->BSstrcat_00726070_2();
     }
     return 0;
 }

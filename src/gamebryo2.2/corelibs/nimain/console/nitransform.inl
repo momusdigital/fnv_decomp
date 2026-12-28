@@ -2,6 +2,7 @@
 #include "nitransform_decls.h"
 #pragma optimize("gty", on)
 // @fnv 0x00a68bf0
+// src: XBOX_RETAIL_PDB 0x00a68bf0
 // pdb: NiAVObject::UpdateWorldLoc | NiAVObject_Xenon.obj | retail, upstream name already matches, high
 void NiAVObject::UpdateWorldLoc()
 {

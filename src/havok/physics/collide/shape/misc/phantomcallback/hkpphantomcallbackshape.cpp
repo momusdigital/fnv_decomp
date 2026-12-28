@@ -9,14 +9,14 @@
 void __stdcall nullsub_33(int, int, int)
 {}
 
-extern char DAT_01268910[];
+extern char hkpShapeClass[];
 void __cdecl hkReferencedObject_calcContentStatistics(void*, void*);
 
 // @fnv 0x00c9e3a0
 // src: XBOX_PDB 0x00c9e3a0
 void __cdecl hkpPhantomCallbackShape_calcContentStatistics(void* object, void* callback)
 {
-    hkReferencedObject_calcContentStatistics(object, DAT_01268910);
+    hkReferencedObject_calcContentStatistics(object, hkpShapeClass);
 }
 
 #include <xmmintrin.h>

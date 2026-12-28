@@ -40,44 +40,47 @@ void LocalCombatThreatMap::ApplyLoadBuffer(BGSLoadGameBuffer* buffer)
 
 // Constructs a LocalCombatThreatMap: initializes the base, stamp, mode and object, then calls InitThreatObjects.
 // @fnv 0x00991080
+// src: XBOX_DEBUG_PDB 0x00991080
 // pdb: CombatManager::CombatManager | CombatManager.obj | debug, call graph, medium
-LocalCombatThreatMap::LocalCombatThreatMap() : FUN_00993960(0, 1), stamp(-DAT_0108d9b0), mode(1), object(0)
+LocalCombatThreatMap::LocalCombatThreatMap() : Init_Class_00993960(0, 1), stamp(-kFloat_3p40282e38_0108d9b0), mode(1), object(0)
 {
     InitThreatObjects();
 }
 
 void __fastcall CombatThreatMap_RemoveAllThreats(void*);
 
-struct FUN_009a5df0
+struct NiTMap_unsigned_int_CombatThreat
 {
     virtual void dummy();
-    ~FUN_009a5df0();
+    ~NiTMap_unsigned_int_CombatThreat();
 };
 
-struct FUN_009a5050 : FUN_009a5df0
+struct CombatThreatMap : NiTMap_unsigned_int_CombatThreat
 {
-    ~FUN_009a5050();
+    ~CombatThreatMap();
 };
 
 // Destructor that forwards to DeleteAllEntries with this as the argument.
 // @fnv 0x009a5050
+// src: XBOX_DEBUG_PDB 0x009a5050
 // pdb: CombatThreatMap::~CombatThreatMap | CombatThreatMap.obj | debug, object-file gap fill, medium
-FUN_009a5050::~FUN_009a5050()
+CombatThreatMap::~CombatThreatMap()
 {
     CombatThreatMap_RemoveAllThreats(this);
 }
 
-struct FUN_009a5cd0_cls
+struct CombatThreatMap_View
 {
     void* GetFirstPos();
     void ProcessAllProjectiles(int dt);
 };
 // Iterates the map and calls Process(dt) on each non-null MagicProjectile value.
 // @fnv 0x009a5cd0
+// src: XBOX_DEBUG_PDB 0x009a5cd0
 // pdb: CombatThreatMap::FinishLoadGame | CombatThreatMap.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: it, pthreat, irefID
-void FUN_009a5cd0_cls::ProcessAllProjectiles(int aiDeltaTime)
+void CombatThreatMap_View::ProcessAllProjectiles(int aiDeltaTime)
 {
     MagicProjectile* p;
     unsigned int id;
@@ -95,7 +98,7 @@ void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
@@ -106,7 +109,7 @@ struct DelStandIn
 // pdb: CombatThreatMap::`scalar deleting destructor' | CombatThreatMap.obj | retail, vtable slot, high
 void* DelStandIn::DestroyIfFlagged(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -114,18 +117,18 @@ void* DelStandIn::DestroyIfFlagged(unsigned int flags)
 }
 
 struct NiBound;
-extern NiBound DAT_011f4288;
-struct FUN_0043d450_Owner
+extern NiBound g_defaultBound;
+struct NiAVObject_GetWorldBound_Owner
 {
     NiBound* NiAVObject_GetWorldBound();
 };
-// Returns the bound stored at offset 0x20 of this object, or the global DAT_011f4288 when that pointer is null.
+// Returns the bound stored at offset 0x20 of this object, or the global g_defaultBound when that pointer is null.
 // @fnv 0x0043d450
 // src: XBOX_PDB 0x0043d450
 // pdb: Model::GetModel | ModelLoader.obj | debug, object-file run extension, low
-NiBound* FUN_0043d450_Owner::NiAVObject_GetWorldBound()
+NiBound* NiAVObject_GetWorldBound_Owner::NiAVObject_GetWorldBound()
 {
-    NiBound* pBound = ((NiBound**)this)[8] ? ((NiBound**)this)[8] : &DAT_011f4288;
+    NiBound* pBound = ((NiBound**)this)[8] ? ((NiBound**)this)[8] : &g_defaultBound;
     return pBound;
 }
 
@@ -143,7 +146,7 @@ struct Flt
     operator unsigned int();
 };
 
-struct FUN_00497c10_struct
+struct AnimIdle_struct
 {
     char pad0[8];
     unsigned int field_08;
@@ -156,9 +159,10 @@ struct FUN_00497c10_struct
 
 // Reads three 4-byte fields from the buffer, defaults field_08 to 1 when zero, and adds an animation when field_08 is 2 and field_10 is nonzero.
 // @fnv 0x00497c10
+// src: XBOX_DEBUG_PDB 0x00497c10
 // pdb: AnimIdle::LoadGame | Animation.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer, apAnimation
-void FUN_00497c10_struct::LoadAnimationData(BGSLoadFormBuffer* buffer, Animation* anim)
+void AnimIdle_struct::LoadAnimationData(BGSLoadFormBuffer* buffer, Animation* anim)
 {
     buffer->ReadTypedData(static_cast<void*>(&field_08), 4u);
     buffer->ReadTypedData(static_cast<void*>(&field_0C), 4u);
@@ -183,7 +187,7 @@ struct ThreatLock
     void Lock();
     void Unlock();
 };
-extern double DAT_01012060;
+extern double _gModifierZero_01012060;
 float __cdecl CombatTimer_GetTimer();
 
 struct ThreatMap
@@ -200,6 +204,7 @@ struct ThreatMap
 
 // Locks the map, sums each threat's Evaluate result for threats newer than since, clamps the total to 1.0, unlocks and returns it.
 // @fnv 0x009a5670
+// src: XBOX_DEBUG_PDB 0x009a5670
 // pdb: CombatThreatMap::ComputeThreatScore | CombatThreatMap.obj | debug, call graph (shared callers), high
 // pdb params: aLocation, apActor, afTime, afAdditionalRadius, afSkipOlderThreats, afActorHealth
 // pdb locals: fthreatScore, fcompareTime, it, ithreatID, pthreat, fscore
@@ -208,7 +213,7 @@ float ThreatMap::EvaluateThreats(NiPoint3 aLocation, int apActor, float afTime, 
     lock.Lock();
     float fTotal = 0;
     float fTime = 0;
-    if (afTime < DAT_01012060)
+    if (afTime < _gModifierZero_01012060)
         fTime = afTime;
     else
         fTime = CombatTimer_GetTimer() + afTime;

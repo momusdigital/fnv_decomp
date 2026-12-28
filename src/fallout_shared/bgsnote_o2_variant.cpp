@@ -10,21 +10,21 @@
 // to the implementation.
 struct NotePrimaryBase
 {
-    virtual void AdjustThisAndForward_005e9520();
+    virtual void ScalarDeletingDestructor();
     char unk04[0x2c];
 };
 
 struct NoteSecondaryBase
 {
-    virtual void AdjustThisAndForward_005e9520();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct NoteDerived : NotePrimaryBase, NoteSecondaryBase
 {
     NoteDerived();
 // @fnv 0x005e9520
-// src: GUESS 0x005e9520 (confidence: low)
-    virtual void AdjustThisAndForward_005e9520();
+// src: EXE 0x005e9520
+    virtual void ScalarDeletingDestructor();
 };
 
 NoteDerived::NoteDerived()

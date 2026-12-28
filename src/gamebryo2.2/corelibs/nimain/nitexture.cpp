@@ -9,19 +9,20 @@
 extern "C" void(__stdcall* fnv_EnterCriticalSection)(void*);
 extern "C" void(__stdcall* fnv_LeaveCriticalSection)(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
-extern unsigned char DAT_011f4380;
+extern unsigned char g_NiObjectNETExtraDataLock;
 
 // Removes the extra-data entry at index under a critical section, releasing its reference and shifting the remaining entries down.
 // @fnv 0x00a5b990
+// src: XBOX_RETAIL_PDB 0x00a5b990
 // pdb: NiObjectNET::DeleteExtraData | NiObjectNET.obj | retail, upstream name already matches, high
 // pdb params: usExtraDataIndex
 // pdb locals: i
 void NiObjectNET::DeleteExtraData(unsigned short usExtraDataIndex)
 {
-    fnv_EnterCriticalSection(&DAT_011f4380);
+    fnv_EnterCriticalSection(&g_NiObjectNETExtraDataLock);
     if (usExtraDataIndex >= m_usExtraDataSize)
     {
-        fnv_LeaveCriticalSection(&DAT_011f4380);
+        fnv_LeaveCriticalSection(&g_NiObjectNETExtraDataLock);
         return;
     }
 
@@ -36,10 +37,11 @@ void NiObjectNET::DeleteExtraData(unsigned short usExtraDataIndex)
         m_ppkExtra[i] = m_ppkExtra[i + 1];
     --m_usExtraDataSize;
     m_ppkExtra[m_usExtraDataSize] = 0;
-    fnv_LeaveCriticalSection(&DAT_011f4380);
+    fnv_LeaveCriticalSection(&g_NiObjectNETExtraDataLock);
 }
 
 // @fnv 0x00a47350
+// src: XBOX_DEBUG_PDB 0x00a47350
 // pdb: NiTexture::LoadBinary | NiTexture.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiTexture::LoadBinary(NiStream& kStream)
@@ -47,11 +49,11 @@ void NiTexture::LoadBinary(NiStream& kStream)
     NiObjectNET::LoadBinary(kStream);
 }
 
-extern int DAT_010983bc;
+extern int NiSequenceStreamHelper_vtable;
 
-// Allocates a 0x18-byte NiProperty, runs its constructor, installs the vtable at DAT_010983bc, and returns it (or null on allocation failure).
+// Allocates a 0x18-byte NiProperty, runs its constructor, installs the vtable at NiSequenceStreamHelper_vtable, and returns it (or null on allocation failure).
 // @fnv 0x00a47380
-// src: EXE 0x00a47380
+// src: XBOX_RETAIL_PDB 0x00a47380
 // pdb: NiSequenceStreamHelper::CreateObject | NiSequenceStreamHelper.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiSequenceStreamHelper_CreateObject()
@@ -60,7 +62,7 @@ void* __cdecl NiSequenceStreamHelper_CreateObject()
     if (p)
     {
         p->NiProperty::NiProperty();
-        *(int**)p = &DAT_010983bc;
+        *(int**)p = &NiSequenceStreamHelper_vtable;
         return p;
     }
     return 0;
@@ -68,20 +70,20 @@ void* __cdecl NiSequenceStreamHelper_CreateObject()
 
 extern MemoryManager g_memoryManager;
 
-struct Pool00a91290
+struct NiScreenGeometryData_Pool
 {
     int a, b, c, d, e, f;
 };
 
-extern Pool00a91290* DAT_011f5e50;
+extern NiScreenGeometryData_Pool* g_pkScreenGeometryDataPool;
 
-// Allocates a Pool00a91290, zeroes its first four fields, sets the last two to 8, and stores it in DAT_011f5e50 (or null on failure).
+// Allocates a NiScreenGeometryData_Pool, zeroes its first four fields, sets the last two to 8, and stores it in g_pkScreenGeometryDataPool (or null on failure).
 // @fnv 0x00a91290
-// src: COMMUNITY 0x00a91290
+// src: XBOX_RETAIL_PDB 0x00a91290
 // pdb: NiScreenGeometryData::_SDMInit | NiOldScreenSpace.obj | retail, upstream name already matches, high
 void __cdecl NiScreenGeometryData__SDMInit()
 {
-    Pool00a91290* p = (Pool00a91290*)g_memoryManager.Allocate(sizeof(Pool00a91290));
+    NiScreenGeometryData_Pool* p = (NiScreenGeometryData_Pool*)g_memoryManager.Allocate(sizeof(NiScreenGeometryData_Pool));
     if (p)
     {
         p->a = 0;
@@ -90,32 +92,33 @@ void __cdecl NiScreenGeometryData__SDMInit()
         p->d = 0;
         p->e = 8;
         p->f = 8;
-        DAT_011f5e50 = p;
+        g_pkScreenGeometryDataPool = p;
         return;
     }
-    DAT_011f5e50 = 0;
+    g_pkScreenGeometryDataPool = 0;
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_011f3f38;
-// Returns a pointer to the global object g_011f3f38, ignoring both arguments.
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 g_kSequenceSourceRTTI;
+// Returns a pointer to the global object g_kSequenceSourceRTTI, ignoring both arguments.
 // @fnv 0x00a47370
 // src: COMMUNITY 0x00a47370
-GlobalObjectO2_00a7b610* __fastcall NiSequenceStreamHelper_GetRTTI(void*, int)
+ConstructRtti_GlobalObjectO2* __fastcall NiSequenceStreamHelper_GetRTTI(void*, int)
 {
-    return &g_011f3f38;
+    return &g_kSequenceSourceRTTI;
 }
 
 void __fastcall DestroyFogProperty(void*);
-void __cdecl __Dummy_00b6fef0(void*, unsigned int);
+void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
 // @fnv 0x00a473b0
+// src: EXE 0x00a473b0
 // pdb: NiSequenceStreamHelper::LoadBinary | NiSequenceStreamHelper.obj | debug, object-file run extension, low
 // pdb params: stream
-void* __fastcall FUN_00a473b0(void* self, int, unsigned int flags)
+void* __fastcall ScalarDeletingDestructor(void* self, int, unsigned int flags)
 {
     DestroyFogProperty(self);
     if (flags & 1)
-        __Dummy_00b6fef0(self, 0x18);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(self, 0x18);
     return self;
 }
 
@@ -132,19 +135,19 @@ template <class T, class A> struct ViewerFieldArray
     void SetAt(unsigned int, T&);
 };
 typedef ViewerFieldArray<ActorCombatGroup*, NiTMallocInterface<ActorCombatGroup*> > CGArray;
-extern const char* const g_011f444c_arg1;
+extern const char* const g_rttiA_arg1;
 // NiObjectNET's viewer routine is not yet declared by the shared header.
 void __fastcall NiObjectNET_GetViewerStrings(NiObjectNET*, int, CGArray*);
 ActorCombatGroup* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 ActorCombatGroup* __cdecl NiGetViewerString_00a7d4d0(const char*, unsigned int);
 // @fnv 0x00a62a40
-// src: XBOX_PDB 0x00a62a40
+// src: XBOX_RETAIL_PDB 0x00a62a40
 // pdb: NiTexture::GetViewerStrings | NiTexture.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall NiTexture_GetViewerStrings(NiTexture* self, int unused, CGArray* apArray)
 {
     NiObjectNET_GetViewerStrings(self, unused, apArray);
-    ActorCombatGroup* pEntry = NiViewerStrings_NiGetViewerString_Title(g_011f444c_arg1);
+    ActorCombatGroup* pEntry = NiViewerStrings_NiGetViewerString_Title(g_rttiA_arg1);
     unsigned int n = apArray->m_usESize;
     if (n >= apArray->m_usMaxSize)
         apArray->SetSize(n + apArray->m_usGrowBy);
@@ -170,6 +173,7 @@ struct TexInfo
 };
 
 // @fnv 0x00a62670
+// src: XBOX_DEBUG_PDB 0x00a62670
 // pdb: NiTexture::GetMemorySize | NiTexture.obj | debug, upstream name already matches, high
 // pdb locals: isize
 // The shared NiTexture header does not yet declare this renderer-data query.
@@ -191,10 +195,10 @@ int __fastcall NiTexture_GetMemorySize(NiTexture* self)
 // The handler pointer is stored in a global slot on first use.
 typedef int(__cdecl* DispatchFn)(int, int);
 
-extern DispatchFn DAT_011a9600;
+extern DispatchFn g_pfnGetTextureForType;
 extern int GetTextureForType(int, int);
 
-// Returns 0 when a2's high bit is clear; otherwise lazily installs GetTextureForType as DAT_011a9600 and calls it with a1 and a2.
+// Returns 0 when a2's high bit is clear; otherwise lazily installs GetTextureForType as g_pfnGetTextureForType and calls it with a1 and a2.
 // @fnv 0x00a62a10
 // pdb: NiTexture::IsEqual | NiTexture.obj | debug, object-file run extension, low
 // pdb params: pkObject
@@ -203,9 +207,9 @@ int __cdecl DispatchIfHighBitSet(int a1, int a2, int aUnused)
     if ((a2 & 0x80000000u) == 0)
         return 0;
 
-    if (!DAT_011a9600)
-        DAT_011a9600 = GetTextureForType;
-    return DAT_011a9600(a1, a2);
+    if (!g_pfnGetTextureForType)
+        g_pfnGetTextureForType = GetTextureForType;
+    return g_pfnGetTextureForType(a1, a2);
 }
 
 struct TextureColor
@@ -219,10 +223,10 @@ struct TextureColor
 struct TextureCacheEntry
 {
     int value;
-    void FUN_00a5f860(int);
+    void Replace(int);
 };
-extern TextureCacheEntry DAT_011f4514[10];
-extern const char DAT_011f4600[];
+extern TextureCacheEntry g_aspObjects_11f4514[10];
+extern const char gNiPoint3StartupDst[];
 int CreateCheckerboardTexture(const TextureColor*, const TextureColor*, const char*, unsigned int);
 // Looks up a cached texture for a type index, generating it from per-type color pairs via CreateCheckerboardTexture when not yet cached, and returns the cached value.
 // @fnv 0x00a62690
@@ -232,7 +236,7 @@ int GetTextureForType(int unused, int type)
     if (index >= 10)
         return 0;
     unsigned int mode = 1;
-    if (!DAT_011f4514[index].value)
+    if (!g_aspObjects_11f4514[index].value)
     {
         TextureColor firstColor, secondColor;
         switch (type)
@@ -278,19 +282,19 @@ int GetTextureForType(int unused, int type)
             mode = 6;
             break;
         }
-        DAT_011f4514[index].FUN_00a5f860(CreateCheckerboardTexture(&firstColor, &secondColor, DAT_011f4600, mode));
+        g_aspObjects_11f4514[index].Replace(CreateCheckerboardTexture(&firstColor, &secondColor, gNiPoint3StartupDst, mode));
     }
-    return DAT_011f4514[index].value;
+    return g_aspObjects_11f4514[index].value;
 }
 
-extern "C" void __cdecl FUN_00a5c0e0();
+extern "C" void __cdecl NiObjectNET_LinkObject();
 // @fnv 0x00a47360
-// src: XBOX_PDB 0x00a47360
+// src: XBOX_DEBUG_PDB 0x00a47360
 // pdb: NiSequenceStreamHelper::LinkObject | NiSequenceStreamHelper.obj | debug, upstream name already matches, high
 // pdb params: stream
 extern "C" void __cdecl NiSequenceStreamHelper_LinkObject()
 {
-    FUN_00a5c0e0();
+    NiObjectNET_LinkObject();
 }
 
 // @fnv 0x00a62660
@@ -300,20 +304,20 @@ const ExtraName& NiTexture::GetFilename_00a62660()
     return reinterpret_cast<const ExtraName&>(m_kName);
 }
 
-namespace sa912d0 {
+namespace NiScreenGeometryData {
 
 template <class T> class ViewerArray
 {
   public:
-    void FUN_0096ad30(unsigned int uiMaxSize);
-    void FUN_0096ae90(unsigned int uiIndex, const T& element);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int uiMaxSize);
+    void SetAt_0096ae90(unsigned int uiIndex, const T& element);
 
     unsigned int Add(const T& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + m_usGrowBy);
+        SetAt_0096ae90(uiIndex, element);
         return uiIndex;
     }
 
@@ -377,7 +381,7 @@ class Elements : public ElementsBase
 
 // Calls base RegisterFields, then adds class name, m_bPixelAccurate, and m_usNumElements to pkStrings.
 // @fnv 0x00a912d0
-// src: XBOX_PDB 0x00a912d0
+// src: XBOX_RETAIL_PDB 0x00a912d0
 // pdb: NiScreenGeometryData::GetViewerStrings | NiOldScreenSpace.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void Elements::NiScreenGeometryData_GetViewerStrings(ViewerStrings* pkStrings)

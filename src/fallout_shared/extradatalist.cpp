@@ -1,62 +1,62 @@
-extern "C" const char DAT_01014344[];
-extern "C" const char DAT_010143a0[];
-extern "C" const char DAT_010143c0[];
-extern "C" const char DAT_01014468[];
-extern "C" const char DAT_0101455c[];
-extern "C" const char DAT_01015140[];
-extern "C" const char DAT_01014364[];
-extern "C" const char DAT_01015220[];
-extern "C" const char DAT_01015278[];
-extern "C" const char DAT_01014588[];
-extern "C" const char DAT_010144dc[];
-extern "C" const char DAT_01014504[];
-extern "C" const char DAT_01014320[];
-extern "C" const char DAT_01014534[];
-extern "C" const char DAT_010145d8[];
-extern "C" const char DAT_010145ac[];
-extern "C" const char DAT_01012cb0[];
-extern char DAT_010152d0[];
-extern "C" const char DAT_01012c78[];
-extern "C" const char DAT_01014304[];
-extern "C" const char DAT_01014380[];
-extern "C" const char DAT_010144ac[];
-extern "C" const char DAT_010150f8[];
-extern "C" const char DAT_010150b0[];
-extern "C" const char DAT_01015060[];
-extern "C" const char DAT_01015000[];
-extern "C" const char DAT_01014fa8[];
-extern "C" const char DAT_01014f50[];
-extern "C" const char DAT_01014f08[];
-extern "C" const char DAT_01014eb8[];
-extern "C" const char DAT_01014e60[];
-extern "C" const char DAT_01014e00[];
-extern "C" const char DAT_01014db0[];
-extern "C" const char DAT_01014d60[];
-extern "C" const char DAT_01014cf0[];
-extern "C" const char DAT_01014c90[];
-extern "C" const char DAT_01014c50[];
-extern "C" const char DAT_01014be0[];
-extern "C" const char DAT_01014b88[];
-extern "C" const char DAT_01014b28[];
-extern "C" const char DAT_01014ab8[];
-extern "C" const char DAT_01014a80[];
-extern "C" const char DAT_01014a18[];
-extern "C" const char DAT_010149c0[];
-extern "C" const char DAT_01014984[];
-extern "C" const char DAT_01014920[];
-extern "C" const char DAT_010148ec[];
-extern "C" const char DAT_010148b8[];
-extern "C" const char DAT_01014890[];
-extern "C" const char DAT_01014830[];
-extern "C" const char DAT_010147d8[];
-extern "C" const char DAT_01014788[];
-extern "C" const char DAT_01014728[];
-extern "C" const char DAT_010146b8[];
-extern "C" const char DAT_01014684[];
-extern "C" const char DAT_01014658[];
-extern "C" const char DAT_01014620[];
-extern "C" const char DAT_01014484[];
-extern "C" char DAT_01011584[];
+extern "C" const char str_BaseExtraListItemsInList[];
+extern "C" const char str_BaseExtraListGetExtraData[];
+extern "C" const char str_BaseExtraListGetPrevExtraData[];
+extern "C" const char str_ExtraDataListCopyList[];
+extern "C" const char str_ExtraDataListCompareListForContainer[];
+extern "C" const char str_FORMSReferenceHasNoParentSaveCell[];
+extern "C" const char str_BaseExtraListAddExtra[];
+extern "C" const char str_SAVELOADSetSavedAnimationIsBeing[];
+extern "C" const char str_SAVELOADSetSavedHavokDataIsBeing[];
+extern "C" const char str_ExtraDataListCompareList[];
+extern "C" const char str_ExtraDataListCopyListForContainer[];
+extern "C" const char str_ExtraDataList_01014504[];
+extern "C" const char str_BaseExtraListRemoveAllDefault[];
+extern "C" const char str_ExtraDataListCopyListForReference[];
+extern "C" const char str_MASTERFILEInvalidExtraDataRegionList[];
+extern "C" const char str_MASTERFILEFailedToLoadRagDollData[];
+extern "C" const char str_GetSaveSizeForFormWithFlagsEndingAt[];
+extern char str_DFallout3PlatformsCommonCodeFallout[];
+extern "C" const char str_GetSaveSizeEndingAtLineInFile[];
+extern "C" const char str_BaseExtraListRemoveAll[];
+extern "C" const char str_BaseExtraListRemoveExtra[];
+extern "C" const char str_ExtraDataList[];
+extern "C" const char str_MASTERFILECouldNotFindRadioRange[];
+extern "C" const char str_MASTERFILEInvalidRadioRangePosition[];
+extern "C" const char str_MASTERFILEUnableToFindKeyForLockData[];
+extern "C" const char str_MASTERFILECouldNotFind[];
+extern "C" const char str_MASTERFILEUnableToFindOwnershipOwner[];
+extern "C" const char str_MASTERFILEUnableToFindOwnership[];
+extern "C" const char str_MASTERFILEUnableToFindPoisonPoison[];
+extern "C" const char str_MASTERFILEUnableToFindCellClimate[];
+extern "C" const char str_MASTERFILEUnableToFindCellImagespace[];
+extern "C" const char str_MASTERFILEUnableToFindCellAcoustic[];
+extern "C" const char str_MASTERFILEUnableToFindCellWaterType[];
+extern "C" const char str_MASTERFILEUnableToFindCellMusicType[];
+extern "C" const char str_MASTERFILEUnableToFindPackageStart[];
+extern "C" const char str_MASTERFILEUnableToFindEnableState[];
+extern "C" const char str_MASTERFILEEnableStateParentLoop[];
+extern "C" const char str_MASTERFILEUnableToFindRandomDoor[];
+extern "C" const char str_MASTERFILERagdollDataFoundOnAlive[];
+extern "C" const char str_MASTERFILEUnableToFindLinked[];
+extern "C" const char str_MASTERFILEUnableToFindOcclusionPlane[];
+extern "C" const char str_NoOcclusionPlaneForOcclusionPlaneRef[];
+extern "C" const char str_MASTERFILEUnableToFindPortalLinked[];
+extern "C" const char str_MASTERFILEBothOfPortalSLinkedRooms_010149c0[];
+extern "C" const char str_MASTERFILEBothOfPortalSLinkedRooms[];
+extern "C" const char str_MASTERFILEUnableToFindRoomLinked[];
+extern "C" const char str_MASTERFILEUnableToFindActivate[];
+extern "C" const char str_MASTERFILERemovingEmptyActivate[];
+extern "C" const char str_MASTERFILERemovingEmptyDecalExtra[];
+extern "C" const char str_MASTERFILEUnableToFindMerchant[];
+extern "C" const char str_MASTERFILEUnableToFindXMarkerTarget[];
+extern "C" const char str_UnableToFindEncounterZoneEncounter[];
+extern "C" const char str_MASTERFILEUnableToFindEmittance[];
+extern "C" const char str_MASTERFILEUnableToFindMultiboundRef[];
+extern "C" const char str_MASTERFILERemovingEmptyReflector[];
+extern "C" const char str_MASTERFILERemovingEmptyLitWaterExtra[];
+extern "C" const char str_UnableToFindAmmoAmmoDataWillBe[];
+extern "C" const char str_ExtraDataListRemoveAllCopyableExtra[];
+extern "C" char g_emptyTopicInfoPrompt_01011584[];
 
 #include "../../include/BSStringT.h"
 // fallout_shared/extradatalist.cpp: ExtraDataList, Owner, DelStandIn, ExtraPatrolRefData and more (578 functions)
@@ -163,19 +163,19 @@ public:
     float Length() const;
 
     PodPoint3& ScaleComponents(float scalar);
-    PodPoint3 FUN_00439e90(const PodPoint3& shift) const;
-    PodPoint3* FUN_00439e90(PodPoint3* output, const PodPoint3* other) const;
+    PodPoint3 ProjectileLaunched_00439e90(const PodPoint3& shift) const;
+    PodPoint3* ProjectileLaunched_00439e90(PodPoint3* output, const PodPoint3* other) const;
     PodPoint3 SubtractIntoVector(const PodPoint3& other) const;
     void SubtractIntoVector();
-    PodPoint3 FUN_004b3800(const PodPoint3& pt) const;
+    PodPoint3 NiPoint3_Cross(const PodPoint3& pt) const;
     void Unitize_004a0c10();
-    float FUN_00457910();
-    float FUN_00457990() const;
-    double FUN_004a7290();
-    PodPoint3* FUN_006815c0();
+    float NiPoint3_UnitizeGetLength();
+    float Length_00457990() const;
+    double BSMultiBound_QShape();
+    PodPoint3* GetItem_Class_006815c0();
     PodPoint3* SetComponents(float x, float y, float z);
-    void FUN_0043d410(float x, int y, int z);
-    char* GetViewerString_00a59af0(const char* text);
+    void UpdateObjectLighting_Class(float x, int y, int z);
+    char* NiPoint3_GetViewerString(const char* text);
 
     static void* operator new[](size_t size);
     static void operator delete[](void* memory);
@@ -316,7 +316,7 @@ public:
 
 
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 
 // Preserve the manual vtable layout used by the remaining decompiled extra-data helpers.
 // Their constructors remain external or explicitly initialize these fields, so this base stays trivial.
@@ -331,6 +331,7 @@ struct LegacyExtraData
 
 // Returns the InventoryChanges pointer from the ExtraContainerChanges extra data, or null if that extra data is absent.
 // @fnv 0x00418520
+// src: XBOX_RETAIL_PDB 0x00418520
 // pdb: ExtraDataList::GetContainerChanges | ExtraDataList.obj | retail, call graph, high
 // pdb locals: pChanges
 InventoryChanges* ExtraDataList::GetContainerChangeData()
@@ -344,6 +345,7 @@ InventoryChanges* ExtraDataList::GetContainerChangeData()
 
 // Stores the given InventoryChanges in the ExtraContainerChanges extra data, creating and adding it if absent.
 // @fnv 0x00419650
+// src: XBOX_RETAIL_PDB 0x00419650
 // pdb: ExtraDataList::SetContainerChanges | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apChanges
 // pdb locals: pExtra
@@ -364,15 +366,17 @@ void ExtraDataList::SetContainerChanges(InventoryChanges* apChanges)
 // @fnv 0x004537b0
 TaskQueueInterface* TaskQueueInterface::GetSingleton()
 {
-    return DAT_011df1a8;
+    return g_pTaskQueueInterface;
 }
 // @fnv 0x00418750
+// src: XBOX_DEBUG_PDB 0x00418750
 // pdb: ExtraDataList::HasLeveledItem | ExtraDataList.obj | debug, call graph, high
 bool ExtraDataList::HasExtraDataType0x2F()
 {
     return HasExtraData(0x2f);
 }
 // @fnv 0x0041aeb0
+// src: XBOX_DEBUG_PDB 0x0041aeb0
 // pdb: ExtraDataList::RemoveContainerChanges | ExtraDataList.obj | debug, call graph (shared callers), high
 void ExtraDataList::RemoveExtraDataType0x15()
 {
@@ -385,22 +389,23 @@ Script* PacketTESPackage::GetNextScript()
     return reinterpret_cast<Script*>(list.GetNext());
 }
 // @fnv 0x00555bc0
-SeenData* FUN_00555bc0_shell::FindSeenData()
+SeenData* FindSeenData_Class::FindSeenData()
 {
-    return reinterpret_cast<ExtraDataList*>(reinterpret_cast<FUN_004610d0_shell*>(this)->GetTESImageSpaceModifierList())
+    return reinterpret_cast<ExtraDataList*>(reinterpret_cast<GetExtraDataList_Class*>(this)->GetTESImageSpaceModifierList())
         ->ExtraDataList_GetSeenData();
 }
 // @fnv 0x00569140
 // pdb: ExtraDataList::GetLock | ExtraDataList.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to TESObjectREFR::GetMyLock
 // pdb locals: pExtra
-LockExtraData* FUN_00569140_shell::GetMyLock()
+LockExtraData* GetMyLock_Class::GetMyLock()
 {
     return GetExtraData()->GetLock();
 }
 // @fnv 0x00569580
+// src: XBOX_DEBUG_PDB 0x00569580
 // pdb: TESObjectREFR::GetEmittanceSource | TESObjectREFR.obj | debug, call graph (shared callers), high
-TESForm* FUN_00569580_shell::GetOwnerForm()
+TESForm* GetEmittanceSource_Class_00569580::GetOwnerForm()
 {
     return GetExtraData()->GetOwnerForm();
 }
@@ -419,57 +424,59 @@ ExtraDismemberedLimbs* ExtraDataList::GetDismemberedLimbs()
     return extra;
 }
 // @fnv 0x00410360
+// src: XBOX_RETAIL_PDB 0x00410360
 // pdb: ExtraDataList::ExtraDataList | ExtraDataList.obj | retail, upstream name already matches, high
 // The base BaseExtraList constructor (0x0040f740) and the ExtraDataList vftable store come from the class itself.
 ExtraDataList::ExtraDataList()
 {
 }
 
-extern float DAT_01202800;
+extern float g_bAD6F40DefaultEnabled;
 
-// Returns the float at index 1 of pThis, or zero (stored in DAT_01202800) when pThis is null.
+// Returns the float at index 1 of pThis, or zero (stored in g_bAD6F40DefaultEnabled) when pThis is null.
 // @fnv 0x00403e20
 // src: XBOX_PDB 0x00403e20
 // pdb: MagicSystem::GetMagicRangeName | EffectItem.obj | debug, object-file run extension, low
 // pdb params: aiIndex
-float& __fastcall Setting_Float_00403e20(float* pThis)
+float& __fastcall Float_00403e20(float* pThis)
 {
-    return pThis ? pThis[1] : (DAT_01202800 = 0.0f);
+    return pThis ? pThis[1] : (g_bAD6F40DefaultEnabled = 0.0f);
 }
 
-extern int DAT_01014210;
+extern int BSExtraData_vtable;
 
-struct FUN_0040ec80_this
+struct init_Class_0040ec80
 {
     int* vftable;
     unsigned char cType;
     void* pNext;
 };
 
-struct FUN_0040ec80_cls
+struct init_Class
 {
-    FUN_0040ec80_this* init(unsigned char acType);
+    init_Class_0040ec80* init(unsigned char acType);
 };
 
-// Sets the object's vftable to DAT_01014210, stores acType in cType and clears pNext, then returns the object.
+// Sets the object's vftable to BSExtraData_vtable, stores acType in cType and clears pNext, then returns the object.
 // @fnv 0x0040ec80
-FUN_0040ec80_this* FUN_0040ec80_cls::init(unsigned char acType)
+init_Class_0040ec80* init_Class::init(unsigned char acType)
 {
-    ((FUN_0040ec80_this*)this)->vftable = &DAT_01014210;
-    ((FUN_0040ec80_this*)this)->cType = acType;
-    ((FUN_0040ec80_this*)this)->pNext = 0;
-    return (FUN_0040ec80_this*)this;
+    ((init_Class_0040ec80*)this)->vftable = &BSExtraData_vtable;
+    ((init_Class_0040ec80*)this)->cType = acType;
+    ((init_Class_0040ec80*)this)->pNext = 0;
+    return (init_Class_0040ec80*)this;
 }
 
-struct FUN_0040f700_shell : public LegacyExtraData
+struct Compare_Class : public LegacyExtraData
 {
     bool IsDifferentFrom(BSExtraData*);
 };
 
 // @fnv 0x0040f700
+// src: XBOX_DEBUG_PDB 0x0040f700
 // pdb: BSExtraData::Compare | ExtraDataList.obj | debug, vtable slot, medium
 // pdb params: apCompare
-bool FUN_0040f700_shell::IsDifferentFrom(BSExtraData* apCompare)
+bool Compare_Class::IsDifferentFrom(BSExtraData* apCompare)
 {
     if (!apCompare)
     {
@@ -482,36 +489,36 @@ bool FUN_0040f700_shell::IsDifferentFrom(BSExtraData* apCompare)
     return false;
 }
 
-extern int DAT_01014300;
+extern int BaseExtraList_vtable;
 void* __cdecl memset(void*, int, unsigned int);
 
-// Sets pThis[0] to the address of DAT_01014300, clears pThis[1], zeroes 0x15 bytes at offset 8, and returns pThis.
+// Sets pThis[0] to the address of BaseExtraList_vtable, clears pThis[1], zeroes 0x15 bytes at offset 8, and returns pThis.
 // @fnv 0x0040f740
-// src: EXE 0x0040f740
+// src: XBOX_DEBUG_PDB 0x0040f740
 // pdb: BaseExtraList::BaseExtraList | ExtraDataList.obj | debug, upstream name already matches, high
 void* __fastcall BaseExtraList_BaseExtraList(int* pThis)
 {
-    pThis[0] = reinterpret_cast<int>(&DAT_01014300);
+    pThis[0] = reinterpret_cast<int>(&BaseExtraList_vtable);
     pThis[1] = 0;
     memset(reinterpret_cast<char*>(pThis) + 8, 0, 0x15);
     return pThis;
 }
 
-extern int DAT_011c38e4;
+extern int g_iLastExtraCacheGeneration;
 
 __declspec(thread) int tls_pad0;
 __declspec(thread) void* tls_lastList;
 __declspec(thread) int tls_clearCount;
 __declspec(thread) void* tls_lastExtras[0x93];
 
-// Increments DAT_011c38e4 and tls_clearCount, and if apList matches tls_lastList and aeType is a valid index, clears tls_lastExtras[aeType].
+// Increments g_iLastExtraCacheGeneration and tls_clearCount, and if apList matches tls_lastList and aeType is a valid index, clears tls_lastExtras[aeType].
 // @fnv 0x0040f7d0
-// src: COMMUNITY 0x0040f7d0
+// src: XBOX_DEBUG_PDB 0x0040f7d0
 // pdb: BaseExtraList::ClearLastExtra | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb params: apList, aeType
 void __cdecl BaseExtraList_ClearLastExtra(void* apList, int aeType)
 {
-    DAT_011c38e4 = DAT_011c38e4 + 1;
+    g_iLastExtraCacheGeneration = g_iLastExtraCacheGeneration + 1;
     tls_clearCount = tls_clearCount + 1;
     if (apList == tls_lastList && aeType >= 0 && aeType < 0x93)
     {
@@ -520,7 +527,7 @@ void __cdecl BaseExtraList_ClearLastExtra(void* apList, int aeType)
 }
 
 void* __cdecl memset(void*, int, unsigned int);
-extern int DAT_011c38e4;
+extern int g_iLastExtraCacheGeneration;
 
 __declspec(thread) int tls_pad_0;
 __declspec(thread) int tls_pad_4;
@@ -528,14 +535,14 @@ __declspec(thread) const BaseExtraList* tls_apList;
 __declspec(thread) int tls_counter;
 __declspec(thread) char tls_buffer[0x24c];
 
-// Increments DAT_011c38e4 and tls_counter; if apList equals tls_apList, clears tls_buffer and resets tls_apList to null.
+// Increments g_iLastExtraCacheGeneration and tls_counter; if apList equals tls_apList, clears tls_buffer and resets tls_apList to null.
 // @fnv 0x0040f860
 // src: XBOX_RETAIL_PDB 0x0040f860
 // pdb: BaseExtraList::ClearLastExtraAll | ExtraDataList.obj | retail, call graph (shared callers), high
 // pdb params: apList
 void __cdecl BaseExtraList_ClearLastExtraAll(const BaseExtraList* apList)
 {
-    DAT_011c38e4 += 1;
+    g_iLastExtraCacheGeneration += 1;
     tls_counter += 1;
     if (apList == tls_apList)
     {
@@ -575,7 +582,7 @@ __declspec(thread) BSExtraData* tls_pExtras[0x93];
 
 // Returns the cached extra data of the given type when apList matches the thread-local list, otherwise returns null.
 // @fnv 0x0040f9e0
-// src: XBOX_PDB 0x0040f9e0
+// src: XBOX_RETAIL_PDB 0x0040f9e0
 // pdb: BaseExtraList::GetLastExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apList, aeType
 // pdb locals: pretval
@@ -593,7 +600,7 @@ BSExtraData* __cdecl BaseExtraList_GetLastExtra(BaseExtraList* apList, int aeTyp
     return pretval;
 }
 
-struct FUN_0040fbf0_shell : public RecursiveSpinLock
+struct BSSpinLock : public RecursiveSpinLock
 {
     void BSSpinLock_Lock(char*);
 };
@@ -607,11 +614,11 @@ struct DebugInterface
 };
 
 // @fnv 0x0040fbf0
-// src: XBOX_PDB 0x0040fbf0
+// src: XBOX_RETAIL_PDB 0x0040fbf0
 // pdb: BSSpinLock::Lock | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apName
 // pdb locals: uicurrentThread, ispincount
-void FUN_0040fbf0_shell::BSSpinLock_Lock(char* apName)
+void BSSpinLock::BSSpinLock_Lock(char* apName)
 {
     __declspec(align(32)) unsigned int uicurrentThread = gm_GetCurrentThreadId();
     if (m_uiOwningThreadID == uicurrentThread)
@@ -634,49 +641,50 @@ void FUN_0040fbf0_shell::BSSpinLock_Lock(char* apName)
     }
 }
 
-namespace fnv_0040fe20 {
-struct FUN_0040fe20_shell : public BaseExtraList
+namespace fnv_ItemsInList {
+struct ItemsInList_Class : public BaseExtraList
 {
     unsigned int BaseExtraList_ItemsInList();
 };
 
-extern RecursiveSpinLock g_011c3920;
-BSExtraData* __fastcall FUN_0044ddc0(BSExtraData*);
+extern RecursiveSpinLock g_kExtraDataListLock;
+BSExtraData* __fastcall GetFlags_0044ddc0_2(BSExtraData*);
 
-// Locks g_011c3920, counts the nodes in the pHead list via FUN_0044ddc0, unlocks, and returns the count.
+// Locks g_kExtraDataListLock, counts the nodes in the pHead list via GetFlags_0044ddc0_2, unlocks, and returns the count.
 // @fnv 0x0040fe20
-// src: EXE 0x0040fe20
+// src: XBOX_RETAIL_PDB 0x0040fe20
 // pdb: BaseExtraList::ItemsInList | ExtraDataList.obj | retail, string-set bridge, high
 // pdb locals: iCount, work
-unsigned int FUN_0040fe20_shell::BaseExtraList_ItemsInList()
+unsigned int ItemsInList_Class::BaseExtraList_ItemsInList()
 {
     BSExtraData* work;
     unsigned int iCount;
 
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_01014344) /* BaseExtraList::ItemsInList() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_BaseExtraListItemsInList) /* BaseExtraList::ItemsInList() */);
     iCount = 0;
     work = pHead;
     while (work != 0)
     {
         iCount = iCount + 1;
-        work = FUN_0044ddc0(work);
+        work = GetFlags_0044ddc0_2(work);
     }
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
     return iCount;
 }
-}  // namespace fnv_0040fe20
+}  // namespace fnv_ItemsInList
 
-struct FUN_0040fe80_shell : public BaseExtraList
+struct HasExtra_Class : public BaseExtraList
 {
     bool HasExtraType(unsigned char);
 };
 
 // Checks whether the extra list's bit array has the bit for the given type set, returning false when the byte index is out of range.
 // @fnv 0x0040fe80
+// src: XBOX_DEBUG_PDB 0x0040fe80
 // pdb: BaseExtraList::HasExtra | ExtraDataList.obj | debug, call graph, medium
 // pdb params: acType
 // pdb locals: iwhichbyte, bretval
-bool FUN_0040fe80_shell::HasExtraType(unsigned char acType)
+bool HasExtra_Class::HasExtraType(unsigned char acType)
 {
     bool bretval;
     unsigned int iwhichbyte = acType >> 3;
@@ -687,7 +695,7 @@ bool FUN_0040fe80_shell::HasExtraType(unsigned char acType)
     return bretval;
 }
 
-struct FUN_0040fee0_shell : public BaseExtraList
+struct SetHasExtra_Class_0040fee0 : public BaseExtraList
 {
     void BaseExtraList_SetHasExtra(unsigned char, bool);
 };
@@ -698,7 +706,7 @@ struct FUN_0040fee0_shell : public BaseExtraList
 // pdb: BaseExtraList::SetHasExtra | ExtraDataList.obj | debug, call graph, high
 // pdb params: acType, abVal
 // pdb locals: iwhichbyte, ibyte, ibit, imask
-void FUN_0040fee0_shell::BaseExtraList_SetHasExtra(unsigned char acType, bool abVal)
+void SetHasExtra_Class_0040fee0::BaseExtraList_SetHasExtra(unsigned char acType, bool abVal)
 {
     unsigned int iwhichbyte = acType / 8;
     if (iwhichbyte < 0x15)
@@ -714,13 +722,13 @@ void FUN_0040fee0_shell::BaseExtraList_SetHasExtra(unsigned char acType, bool ab
     }
 }
 
-namespace fnv_00410220 {
-struct FUN_00410220_shell : public BaseExtraList
+namespace fnv_GetExtraData {
+struct GetExtraData_Class_00410220 : public BaseExtraList
 {
     BSExtraData* BaseExtraList_GetExtraData(unsigned char);
 };
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 
 BSExtraData* __cdecl BaseExtraList_GetLastExtra(BaseExtraList*, unsigned char);
 void __cdecl BaseExtraList_SetLastExtra(BaseExtraList*, BSExtraData*);
@@ -731,11 +739,11 @@ struct TESObjectREFR_GetFlags_Helper
 };
 
 // @fnv 0x00410220
-// src: EXE 0x00410220
+// src: XBOX_RETAIL_PDB 0x00410220
 // pdb: BaseExtraList::GetExtraData | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: acType
 // pdb locals: pretval, pwork
-BSExtraData* FUN_00410220_shell::BaseExtraList_GetExtraData(unsigned char acType)
+BSExtraData* GetExtraData_Class_00410220::BaseExtraList_GetExtraData(unsigned char acType)
 {
     if (!HasExtraData(acType))
         return 0;
@@ -744,7 +752,7 @@ BSExtraData* FUN_00410220_shell::BaseExtraList_GetExtraData(unsigned char acType
     pretval = BaseExtraList_GetLastExtra(this, acType);
     if (!pretval)
     {
-        ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_010143a0) /* BaseExtraList::GetExtraData() */);
+        ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_BaseExtraListGetExtraData) /* BaseExtraList::GetExtraData() */);
         BSExtraData* pwork = pHead;
         while (pwork)
         {
@@ -759,33 +767,33 @@ BSExtraData* FUN_00410220_shell::BaseExtraList_GetExtraData(unsigned char acType
                 (reinterpret_cast<TESObjectREFR_GetFlags_Helper*>(pwork)->*reinterpret_cast<unsigned int (TESObjectREFR_GetFlags_Helper::*)()>(
                                                                &TESObjectREFR_GetFlags_Helper::GetFlags))());
         }
-        ::g_011c3920.Unlock();
+        ::g_kExtraDataListLock.Unlock();
     }
     return pretval;
 }
-}  // namespace fnv_00410220
+}  // namespace fnv_GetExtraData
 
-namespace fnv_004102d0 {
-struct FUN_004102d0_shell : public BaseExtraList
+namespace fnv_GetPrevExtraData {
+struct GetPrevExtraData_Class : public BaseExtraList
 {
     BSExtraData* BaseExtraList_GetPrevExtraData(unsigned char);
 };
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 
 unsigned int __fastcall TESObjectREFR_GetFlags_call(TESObjectREFR*);
 
 // @fnv 0x004102d0
-// src: EXE 0x004102d0
+// src: XBOX_RETAIL_PDB 0x004102d0
 // pdb: BaseExtraList::GetPrevExtraData | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: acType
 // pdb locals: work, prev
-BSExtraData* FUN_004102d0_shell::BaseExtraList_GetPrevExtraData(unsigned char acType)
+BSExtraData* GetPrevExtraData_Class::BaseExtraList_GetPrevExtraData(unsigned char acType)
 {
     if (!HasExtraData(acType))
         return 0;
 
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_010143c0) /* BaseExtraList::GetPrevExtraData() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_BaseExtraListGetPrevExtraData) /* BaseExtraList::GetPrevExtraData() */);
     BSExtraData* work = pHead;
     BSExtraData* prev = 0;
 
@@ -798,12 +806,12 @@ BSExtraData* FUN_004102d0_shell::BaseExtraList_GetPrevExtraData(unsigned char ac
         work = reinterpret_cast<BSExtraData*>(TESObjectREFR_GetFlags_call(reinterpret_cast<TESObjectREFR*>(work)));
     }
 
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
     return prev;
 }
-}  // namespace fnv_004102d0
+}  // namespace fnv_GetPrevExtraData
 
-namespace fnv_00411b00 {
+namespace fnv_LockExtraData_ClearFields {
 
 struct LockExtraData
 {
@@ -829,7 +837,7 @@ struct LockExtraData
 typedef char _sizecheck_REFR_LOCK[sizeof(LockExtraData) == 20 ? 1 : -1];
 #endif
 #line 828
-struct FUN_00411b00_shell : public LockExtraData
+struct LockExtraData_ClearFields_Class_00411b00 : public LockExtraData
 {
     void LockExtraData_ClearFields();
 };
@@ -846,7 +854,7 @@ LockExtraData* __fastcall LockExtraData_ClearFields(LockExtraData* pThis)
     pThis->m_uiLockDifficulty = 0;
     return pThis;
 }
-}  // namespace fnv_00411b00
+}  // namespace fnv_LockExtraData_ClearFields
 
 // Sets the first four ints of pThis to zero and returns pThis.
 // @fnv 0x00411dc0
@@ -858,28 +866,28 @@ int* __fastcall ClearFourInts(int* pInts)
     return pInts;
 }
 
-extern int DAT_01014458;
-struct Y00411e40
+extern int ExtraSpecialRenderFlags_vtable;
+struct ExtraSpecialRenderFlags_Y
 {
     void* vt;
     int pad[2];
     int f;
-    void FUN_0040ec80(unsigned char t);
+    void BSExtraData_View(unsigned char t);
 };
-// Calls FUN_0040ec80 with 0x92, sets vt to &DAT_01014458 and f to 0, then returns p.
+// Calls BSExtraData_View with 0x92, sets vt to &ExtraSpecialRenderFlags_vtable and f to 0, then returns p.
 // @fnv 0x00411e40
 // src: XBOX_DEBUG_PDB 0x00411e40
 // pdb: ExtraSpecialRenderFlags::ExtraSpecialRenderFlags | ExtraDataList.obj | debug, call graph, high
-Y00411e40* __fastcall ExtraSpecialRenderFlags_ctor(Y00411e40* apThis)
+ExtraSpecialRenderFlags_Y* __fastcall ExtraSpecialRenderFlags_ctor(ExtraSpecialRenderFlags_Y* apThis)
 {
-    apThis->FUN_0040ec80(0x92);
-    apThis->vt = &DAT_01014458;
+    apThis->BSExtraData_View(0x92);
+    apThis->vt = &ExtraSpecialRenderFlags_vtable;
     apThis->f = 0;
     return apThis;
 }
 
-namespace fnv_00411ec0 {
-struct FUN_00411ec0_shell : public ExtraDataList
+namespace fnv_CopyList {
+struct CopyList_Class : public ExtraDataList
 {
     void ExtraDataList_CopyList(ExtraDataList*);
 };
@@ -889,23 +897,23 @@ struct NodeSI
     unsigned int GetFlags();
 };
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 struct EDLStandIn
 {
     void ExtraDataList_RemoveAllCopyableExtra(int);
     void AddExtraCopy(void*);
 };
-// Locks g_011c3920, copies each extra-data node from apCopy into this list, then unlocks.
+// Locks g_kExtraDataListLock, copies each extra-data node from apCopy into this list, then unlocks.
 // @fnv 0x00411ec0
-// src: EXE 0x00411ec0
+// src: XBOX_RETAIL_PDB 0x00411ec0
 // pdb: ExtraDataList::CopyList | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: apCopy
 // pdb locals: pwork
-void FUN_00411ec0_shell::ExtraDataList_CopyList(ExtraDataList* apCopy)
+void CopyList_Class::ExtraDataList_CopyList(ExtraDataList* apCopy)
 {
     BSExtraData* pwork;
     ((EDLStandIn*)this)->ExtraDataList_RemoveAllCopyableExtra(1);
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_01014468) /* ExtraDataList::CopyList() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_ExtraDataListCopyList) /* ExtraDataList::CopyList() */);
     if (apCopy)
     {
         pwork = apCopy->pHead;
@@ -915,22 +923,22 @@ void FUN_00411ec0_shell::ExtraDataList_CopyList(ExtraDataList* apCopy)
             pwork = (BSExtraData*)((NodeSI*)pwork)->GetFlags();
         }
     }
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
 }
-}  // namespace fnv_00411ec0
+}  // namespace fnv_CopyList
 
-namespace fnv_00411f20 {
-struct FUN_00411f20_shell : public ExtraDataList
+namespace fnv_IsCopyableExtra {
+struct IsCopyableExtra_Class : public ExtraDataList
 {
     bool ExtraDataList_IsCopyableExtra(BSExtraData*);
 };
 
 // @fnv 0x00411f20
-// src: XBOX_PDB 0x00411f20
+// src: XBOX_DEBUG_PDB 0x00411f20
 // pdb: ExtraDataList::IsCopyableExtra | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb params: apExtra
 // pdb locals: bretval
-bool FUN_00411f20_shell::ExtraDataList_IsCopyableExtra(BSExtraData* apExtra)
+bool IsCopyableExtra_Class::ExtraDataList_IsCopyableExtra(BSExtraData* apExtra)
 {
     bool bretval = true;
     if (apExtra)
@@ -959,7 +967,7 @@ bool FUN_00411f20_shell::ExtraDataList_IsCopyableExtra(BSExtraData* apExtra)
     }
     return bretval;
 }
-}  // namespace fnv_00411f20
+}  // namespace fnv_IsCopyableExtra
 
 struct Actor;
 
@@ -982,29 +990,29 @@ struct blob4
 typedef char _sizecheck_BGSSaveLoadGame[sizeof(BGSSaveLoadGame) == 588 ? 1 : -1];
 #endif
 #line 977
-struct FUN_004121b0_shell : public BGSSaveLoadGame
+struct BGSSaveLoadGame_GetReconstructingForms_Class : public BGSSaveLoadGame
 {
     bool BGSSaveLoadGame_GetReconstructingForms();
 };
 
-struct TLSData_004121b0
+struct BGSSaveLoadGame_GetReconstructingForms_TLSData
 {
     char pad[0x294];
     unsigned int uiFlags;
 };
 
-static __declspec(thread) TLSData_004121b0 g_tlsData_004121b0;
+static __declspec(thread) BGSSaveLoadGame_GetReconstructingForms_TLSData BGSSaveLoadGame_GetReconstructingForms_004121b0;
 
 // Returns whether bit 4 of the thread-local uiFlags is set, i.e. the thread allow-changes flag.
 // @fnv 0x004121b0
 // src: XBOX_PDB 0x004121b0
-bool FUN_004121b0_shell::BGSSaveLoadGame_GetReconstructingForms()
+bool BGSSaveLoadGame_GetReconstructingForms_Class::BGSSaveLoadGame_GetReconstructingForms()
 {
-    return g_tlsData_004121b0.uiFlags & 4;
+    return BGSSaveLoadGame_GetReconstructingForms_004121b0.uiFlags & 4;
 }
 
-namespace fnv_004126c0 {
-struct FUN_004126c0_shell : public ExtraDataList
+namespace fnv_CompareListForContainer {
+struct CompareListForContainer_Class : public ExtraDataList
 {
     bool ExtraDataList_CompareListForContainer(ExtraDataList*, bool, bool);
 };
@@ -1015,16 +1023,16 @@ class TESObjectREFR_Flags : public TESObjectREFR
     unsigned int GetFlags();
 };
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 
 // @fnv 0x004126c0
-// src: EXE 0x004126c0
+// src: XBOX_RETAIL_PDB 0x004126c0
 // pdb: ExtraDataList::CompareListForContainer | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: apCompare, abCompareScriptAndOwnerData, bThrown
 // pdb locals: bres, work, apExtra
-bool FUN_004126c0_shell::ExtraDataList_CompareListForContainer(ExtraDataList* apCompare, bool abCompareScriptAndOwnerData, bool bThrown)
+bool CompareListForContainer_Class::ExtraDataList_CompareListForContainer(ExtraDataList* apCompare, bool abCompareScriptAndOwnerData, bool bThrown)
 {
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_0101455c) /* ExtraDataList::CompareListForContainer() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_ExtraDataListCompareListForContainer) /* ExtraDataList::CompareListForContainer() */);
     bool bres = false;
     BSExtraData* work = apCompare->pHead;
     while (work)
@@ -1064,10 +1072,10 @@ bool FUN_004126c0_shell::ExtraDataList_CompareListForContainer(ExtraDataList* ap
         }
         work = (BSExtraData*)((TESObjectREFR_Flags*)work)->GetFlags();
     }
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
     return bres;
 }
-}  // namespace fnv_004126c0
+}  // namespace fnv_CompareListForContainer
 
 struct BGSPrimitive;
 struct BGSPrimitiveBox;
@@ -1088,7 +1096,7 @@ struct blob16
     char b[16];
 };
 
-struct FUN_00413fc0_Class
+struct GetRadii_Class
 {
     char pad[0x18];
     blob12 val;
@@ -1097,45 +1105,46 @@ struct FUN_00413fc0_Class
 
 // Returns the 12-byte value stored at offset 0x18 of this object.
 // @fnv 0x00413fc0
-blob12 FUN_00413fc0_Class::GetRadii() const
+blob12 GetRadii_Class::GetRadii() const
 {
     return val;
 }
 
-struct _FUN_004143c0_S
+struct ConstructZeroedPair_Class
 {
     int a;
     int b;
-    _FUN_004143c0_S();
+    ConstructZeroedPair_Class();
 };
 
 // Initializes the object by setting both fields b and a to zero.
 // @fnv 0x004143c0
-_FUN_004143c0_S::_FUN_004143c0_S()
+// src: GUESS 0x004143c0 (confidence: low)
+ConstructZeroedPair_Class::ConstructZeroedPair_Class()
 {
     b = 0;
     a = 0;
 }
 
-struct _ref_006815c0_t
+struct GetItem_ref_t
 {
-    void _ref_006815c0();
+    void GetItem_ref_006815c0();
 };
 
 // @fnv 0x00414470
-// src: GUESS 0x00414470 (confidence: low)
+// src: GUESS 0x00414470 (confidence: medium)
 // pdb: OCCLUSION_PLANE_DATA::OCCLUSION_PLANE_DATA | ExtraDataList.obj | debug, object-file run extension, low
-void* __fastcall ExtraDataList_EvaluateValue_00414470(char* pThis)
+void* __fastcall ConstructThreePointerFields(char* pThis)
 {
-    ((_ref_006815c0_t*)pThis)->_ref_006815c0();
-    ((_ref_006815c0_t*)(pThis + 8))->_ref_006815c0();
-    ((_ref_006815c0_t*)(pThis + 0x14))->_ref_006815c0();
+    ((GetItem_ref_t*)pThis)->GetItem_ref_006815c0();
+    ((GetItem_ref_t*)(pThis + 8))->GetItem_ref_006815c0();
+    ((GetItem_ref_t*)(pThis + 0x14))->GetItem_ref_006815c0();
     return pThis;
 }
 
 #include "../../include/NiMemObject.h"
 struct NiStream;
-namespace fnv_004169f0 {
+namespace fnv_BSOcclusionPlane_SetCenter {
 struct blob12
 {
     char b[12];
@@ -1165,49 +1174,49 @@ void BSOcclusionPlane_Fake::BSOcclusionPlane_SetCenter(const NiPoint3& arCenter)
     m_bIsInFrustum = true;
     m_bIsVisible = true;
 }
-}  // namespace fnv_004169f0
+}  // namespace fnv_BSOcclusionPlane_SetCenter
 
-struct P00416a30
+struct BSOcclusionPlane_SetHalfExtents_P
 {
     int a;
     int b;
 };
-struct S00416a30
+struct BSOcclusionPlane_SetHalfExtents_Class
 {
     char pad0[0x14];
-    P00416a30 pos;
+    BSOcclusionPlane_SetHalfExtents_P pos;
     char pad1[0xe4 - 0x1c];
     char f1;
     char f2;
-    void BSOcclusionPlane_SetHalfExtents(P00416a30* p);
+    void BSOcclusionPlane_SetHalfExtents(BSOcclusionPlane_SetHalfExtents_P* p);
 };
 // Copies the given position into pos and sets f1 and f2 to 1.
 // @fnv 0x00416a30
 // src: COMMUNITY 0x00416a30
-void S00416a30::BSOcclusionPlane_SetHalfExtents(P00416a30* apPosition)
+void BSOcclusionPlane_SetHalfExtents_Class::BSOcclusionPlane_SetHalfExtents(BSOcclusionPlane_SetHalfExtents_P* apPosition)
 {
     pos = *apPosition;
     f1 = 1;
     f2 = 1;
 }
 
-struct M00416a70
+struct BSOcclusionPlane_SetRotation_M
 {
     int v[9];
 };
-struct S00416a70
+struct BSOcclusionPlane_SetRotation_Class
 {
     char pad0[0x1c];
-    M00416a70 m;
+    BSOcclusionPlane_SetRotation_M m;
     char pad1[0xe4 - 0x40];
     char f1;
     char f2;
-    void BSOcclusionPlane_SetRotation(M00416a70* p);
+    void BSOcclusionPlane_SetRotation(BSOcclusionPlane_SetRotation_M* p);
 };
-// Copies the M00416a70 value pointed to by p into m, then sets f1 and f2 to 1.
+// Copies the BSOcclusionPlane_SetRotation_M value pointed to by p into m, then sets f1 and f2 to 1.
 // @fnv 0x00416a70
 // src: COMMUNITY 0x00416a70
-void S00416a70::BSOcclusionPlane_SetRotation(M00416a70* p)
+void BSOcclusionPlane_SetRotation_Class::BSOcclusionPlane_SetRotation(BSOcclusionPlane_SetRotation_M* p)
 {
     m = *p;
     f1 = 1;
@@ -1223,7 +1232,7 @@ struct NavMeshDoorPortalEntry
     char _pad_6[2];
 };
 typedef char _sizecheck_NAVMESH_PORTAL[sizeof(NavMeshDoorPortalEntry) == 8 ? 1 : -1];
-struct FUN_00416ab0_shell : public NavMeshDoorPortalEntry
+struct std_Yarn_wchar_t_Yarn_wchar_t_Class : public NavMeshDoorPortalEntry
 {
     void std_Yarn_wchar_t_Yarn_wchar_t(void*);
 };
@@ -1252,13 +1261,13 @@ struct RadioReferenceData
 typedef char _sizecheck_RADIO_DATA[sizeof(RadioReferenceData) == 16 ? 1 : -1];
 #endif
 #line 1243
-struct FUN_00416b40_shell : public RadioReferenceData
+struct ConstructRadioReferenceData_Class_00416b40 : public RadioReferenceData
 {
     void RadioReferenceData_InitializeFields();
 };
 
 // @fnv 0x00416b40
-// src: GUESS 0x00416b40 (confidence: medium)
+// src: GUESS 0x00416b40 (confidence: high)
 // pdb: ExtraNavMeshPortal::~ExtraNavMeshPortal | ExtraDataList.obj | debug, object-file run extension, low
 RadioReferenceData* __fastcall RadioReferenceData_InitializeFields(RadioReferenceData* _this)
 {
@@ -1270,16 +1279,17 @@ RadioReferenceData* __fastcall RadioReferenceData_InitializeFields(RadioReferenc
 }
 
 struct LockExtraData;
-struct FUN_004182b0_shell : public ExtraDataList
+struct GetLock_Class : public ExtraDataList
 {
     LockExtraData* GetExtraDataPointer();
 };
 
 // Retrieves the extra data of type 0x2a and returns the pointer stored at offset 0xc, or null if absent.
 // @fnv 0x004182b0
+// src: XBOX_DEBUG_PDB 0x004182b0
 // pdb: ExtraDataList::GetLock | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb locals: pExtra
-LockExtraData* FUN_004182b0_shell::GetExtraDataPointer()
+LockExtraData* GetLock_Class::GetExtraDataPointer()
 {
     BSExtraData* pExtra = GetExtraData(0x2a);
     if (pExtra)
@@ -1288,17 +1298,17 @@ LockExtraData* FUN_004182b0_shell::GetExtraDataPointer()
 }
 
 struct RadioReferenceData;
-struct FUN_004182e0_shell : public ExtraDataList
+struct GetRadioData_Class : public ExtraDataList
 {
     RadioReferenceData* ExtraDataList_GetRadioData();
 };
 
 // Looks up extra data of type 0x68 and returns a pointer to the value at offset 0xc, or null if absent.
 // @fnv 0x004182e0
-// src: XBOX_PDB 0x004182e0
+// src: XBOX_RETAIL_PDB 0x004182e0
 // pdb: ExtraDataList::GetRadioData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-RadioReferenceData* FUN_004182e0_shell::ExtraDataList_GetRadioData()
+RadioReferenceData* GetRadioData_Class::ExtraDataList_GetRadioData()
 {
     BSExtraData* pextra = GetExtraData(0x68);
     if (pextra)
@@ -1307,17 +1317,17 @@ RadioReferenceData* FUN_004182e0_shell::ExtraDataList_GetRadioData()
 }
 
 struct TeleportableReference;
-struct FUN_00418460_shell : public ExtraDataList
+struct GetTeleport_Class : public ExtraDataList
 {
     TeleportableReference* ExtraDataList_GetTeleport();
 };
 
 // Retrieves the extra data entry with type 0x2b and returns the pointer stored at offset 0xc, or null if absent.
 // @fnv 0x00418460
-// src: XBOX_PDB 0x00418460
+// src: XBOX_RETAIL_PDB 0x00418460
 // pdb: ExtraDataList::GetTeleport | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-TeleportableReference* FUN_00418460_shell::ExtraDataList_GetTeleport()
+TeleportableReference* GetTeleport_Class::ExtraDataList_GetTeleport()
 {
     BSExtraData* pExtra = GetExtraData(0x2b);
     if (pExtra)
@@ -1326,17 +1336,17 @@ TeleportableReference* FUN_00418460_shell::ExtraDataList_GetTeleport()
 }
 
 struct MapMarkerData;
-struct FUN_00418490_shell : public ExtraDataList
+struct GetMapMarkerData_Class : public ExtraDataList
 {
     MapMarkerData* ExtraDataList_GetMapMarkerData();
 };
 
 // Retrieves the extra data of type 0x2C and returns the MapMarkerData pointer stored at offset 0xC, or null if absent.
 // @fnv 0x00418490
-// src: XBOX_PDB 0x00418490
+// src: XBOX_RETAIL_PDB 0x00418490
 // pdb: ExtraDataList::GetMapMarkerData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-MapMarkerData* FUN_00418490_shell::ExtraDataList_GetMapMarkerData()
+MapMarkerData* GetMapMarkerData_Class::ExtraDataList_GetMapMarkerData()
 {
     BSExtraData* pExtra = GetExtraData(0x2C);
     if (pExtra)
@@ -1345,17 +1355,17 @@ MapMarkerData* FUN_00418490_shell::ExtraDataList_GetMapMarkerData()
 }
 
 struct MediaLocation;
-struct FUN_004184c0_shell : public ExtraDataList
+struct GetAudioMarkerData_Class : public ExtraDataList
 {
     MediaLocation* ExtraDataList_GetAudioMarkerData();
 };
 
 // Looks up extra data of type 0x90 and returns the pointer stored at offset 0xc, or null if absent.
 // @fnv 0x004184c0
-// src: COMMUNITY 0x004184c0
+// src: XBOX_RETAIL_PDB 0x004184c0
 // pdb: ExtraDataList::GetAudioMarkerData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-MediaLocation* FUN_004184c0_shell::ExtraDataList_GetAudioMarkerData()
+MediaLocation* GetAudioMarkerData_Class::ExtraDataList_GetAudioMarkerData()
 {
     BSExtraData* pExtra = GetExtraData(0x90);
     if (pExtra)
@@ -1364,17 +1374,17 @@ MediaLocation* FUN_004184c0_shell::ExtraDataList_GetAudioMarkerData()
 }
 
 struct TESForm;
-struct FUN_00418660_shell : public ExtraDataList
+struct GetOwner_Class : public ExtraDataList
 {
     TESForm* ExtraDataList_GetOwner();
 };
 
 // Looks up extra data of type 0x21 and returns the TESForm pointer stored at offset 0xc, or null if absent.
 // @fnv 0x00418660
-// src: XBOX_PDB 0x00418660
+// src: XBOX_RETAIL_PDB 0x00418660
 // pdb: ExtraDataList::GetOwner | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pOwnership
-TESForm* FUN_00418660_shell::ExtraDataList_GetOwner()
+TESForm* GetOwner_Class::ExtraDataList_GetOwner()
 {
     BSExtraData* pExtraData = GetExtraData(0x21);
     if (pExtraData)
@@ -1383,17 +1393,17 @@ TESForm* FUN_00418660_shell::ExtraDataList_GetOwner()
         return 0;
 }
 
-struct FUN_00418690_shell : public ExtraDataList
+struct GetGlobal_Class : public ExtraDataList
 {
     TESGlobal* ExtraDataList_GetGlobal();
 };
 
 // Looks up the extra data of type 0x22 and returns its global pointer, or null if absent.
 // @fnv 0x00418690
-// src: XBOX_PDB 0x00418690
+// src: XBOX_RETAIL_PDB 0x00418690
 // pdb: ExtraDataList::GetGlobal | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pGlobal
-TESGlobal* FUN_00418690_shell::ExtraDataList_GetGlobal()
+TESGlobal* GetGlobal_Class::ExtraDataList_GetGlobal()
 {
     ExtraGlobal* pGlobalForm = (ExtraGlobal*)GetExtraData(0x22);
     if (pGlobalForm)
@@ -1402,17 +1412,17 @@ TESGlobal* FUN_00418690_shell::ExtraDataList_GetGlobal()
         return 0;
 }
 
-struct FUN_004186c0_shell : public ExtraDataList
+struct GetRank_Class : public ExtraDataList
 {
     int ExtraDataList_GetRank();
 };
 
 // Returns the int stored at offset 0xc of the extra data of type 0x23, or -1 if it is absent.
 // @fnv 0x004186c0
-// src: XBOX_PDB 0x004186c0
+// src: XBOX_RETAIL_PDB 0x004186c0
 // pdb: ExtraDataList::GetRank | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pRank
-int FUN_004186c0_shell::ExtraDataList_GetRank()
+int GetRank_Class::ExtraDataList_GetRank()
 {
     BSExtraData* pRank = GetExtraData(0x23);
     if (pRank)
@@ -1425,17 +1435,17 @@ int FUN_004186c0_shell::ExtraDataList_GetRank()
     }
 }
 
-struct FUN_004186f0_shell : public ExtraDataList
+struct GetHealth_Class : public ExtraDataList
 {
     float ExtraDataList_GetHealth();
 };
 
 // Returns the float at offset 0xc of the extra data entry with type 0x25, or -1.0 if it is absent.
 // @fnv 0x004186f0
-// src: XBOX_PDB 0x004186f0
+// src: XBOX_RETAIL_PDB 0x004186f0
 // pdb: ExtraDataList::GetHealth | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pHealth
-float FUN_004186f0_shell::ExtraDataList_GetHealth()
+float GetHealth_Class::ExtraDataList_GetHealth()
 {
     BSExtraData* pHealth = GetExtraData(0x25);
     if (pHealth)
@@ -1448,7 +1458,7 @@ float FUN_004186f0_shell::ExtraDataList_GetHealth()
     }
 }
 
-struct FUN_00418720_shell : public ExtraDataList
+struct GetLeveledItem_Class : public ExtraDataList
 {
     ExtraLeveledItem* ExtraDataList_GetLeveledItem();
 };
@@ -1458,7 +1468,7 @@ struct FUN_00418720_shell : public ExtraDataList
 // src: XBOX_DEBUG_PDB 0x00418720
 // pdb: ExtraDataList::GetLeveledItem | ExtraDataList.obj | debug, call graph, high
 // pdb locals: pLevelItem
-ExtraLeveledItem* FUN_00418720_shell::ExtraDataList_GetLeveledItem()
+ExtraLeveledItem* GetLeveledItem_Class::ExtraDataList_GetLeveledItem()
 {
     ExtraLeveledItem* pLevelItem = (ExtraLeveledItem*)GetExtraData(0x2f);
     if (pLevelItem)
@@ -1471,17 +1481,17 @@ ExtraLeveledItem* FUN_00418720_shell::ExtraDataList_GetLeveledItem()
     }
 }
 
-struct FUN_00418770_shell : public ExtraDataList
+struct GetCount_Class : public ExtraDataList
 {
     short ExtraDataList_GetCount();
 };
 
 // Returns the short stored at offset 0xc of extra data 0x24, or 1 if that extra data is absent.
 // @fnv 0x00418770
-// src: XBOX_PDB 0x00418770
+// src: XBOX_RETAIL_PDB 0x00418770
 // pdb: ExtraDataList::GetCount | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pCount
-short FUN_00418770_shell::ExtraDataList_GetCount()
+short GetCount_Class::ExtraDataList_GetCount()
 {
     BSExtraData* pCount = GetExtraData(0x24);
     if (pCount)
@@ -1494,17 +1504,17 @@ short FUN_00418770_shell::ExtraDataList_GetCount()
     }
 }
 
-struct FUN_00418800_shell : public ExtraDataList
+struct GetScript_Class : public ExtraDataList
 {
     Script* ExtraDataList_GetScript();
 };
 
 // Returns the Script pointer stored in the extra data of type 0x0D, or null if that extra data is absent.
 // @fnv 0x00418800
-// src: XBOX_PDB 0x00418800
+// src: XBOX_RETAIL_PDB 0x00418800
 // pdb: ExtraDataList::GetScript | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pScript
-Script* FUN_00418800_shell::ExtraDataList_GetScript()
+Script* GetScript_Class::ExtraDataList_GetScript()
 {
     BSExtraData* pScript = GetExtraData(0x0D);
     if (pScript)
@@ -1513,17 +1523,17 @@ Script* FUN_00418800_shell::ExtraDataList_GetScript()
         return 0;
 }
 
-struct FUN_00418830_shell : public ExtraDataList
+struct GetScriptLocals_Class : public ExtraDataList
 {
     ScriptLocals* ExtraDataList_GetScriptLocals();
 };
 
 // Returns the ScriptLocals pointer stored in the extra data of type 0x0D, or null if that extra data is absent.
 // @fnv 0x00418830
-// src: XBOX_PDB 0x00418830
+// src: XBOX_RETAIL_PDB 0x00418830
 // pdb: ExtraDataList::GetScriptLocals | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pScript
-ScriptLocals* FUN_00418830_shell::ExtraDataList_GetScriptLocals()
+ScriptLocals* GetScriptLocals_Class::ExtraDataList_GetScriptLocals()
 {
     BSExtraData* pScript = GetExtraData(0x0D);
     if (pScript)
@@ -1533,24 +1543,24 @@ ScriptLocals* FUN_00418830_shell::ExtraDataList_GetScriptLocals()
 }
 
 typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : -1];
-struct FUN_00418890_shell : public ExtraDataList
+struct GetSound_Class : public ExtraDataList
 {
     void ExtraDataList_GetSound(BSSoundHandle*);
 };
 
-struct SX_00418890
+struct ExtraDataList_SX
 {
     char pad[0xc];
     char h[12];
 };
 // @fnv 0x00418890
-// src: XBOX_PDB 0x00418890
+// src: XBOX_RETAIL_PDB 0x00418890
 // pdb: ExtraDataList::GetSound | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: result
 // pdb locals: pSound
-void FUN_00418890_shell::ExtraDataList_GetSound(BSSoundHandle* result)
+void GetSound_Class::ExtraDataList_GetSound(BSSoundHandle* result)
 {
-    SX_00418890* SoundAssetTmp = (SX_00418890*)GetExtraData(0x4f);
+    ExtraDataList_SX* SoundAssetTmp = (ExtraDataList_SX*)GetExtraData(0x4f);
     if (SoundAssetTmp)
         result->BSSoundHandle::BSSoundHandle(*reinterpret_cast<const BSSoundHandle*>(SoundAssetTmp->h));
     else
@@ -1565,20 +1575,20 @@ void BSSoundHandle::Clear()
     eState = ASSUMED_STATE_INITIALIZED;
 }
 
-namespace fnv_004189c0 {
+namespace fnv_GetWeaponIdleSound {
 typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : -1];
-struct FUN_004189c0_shell : public ExtraDataList
+struct GetWeaponIdleSound_Class : public ExtraDataList
 {
     void ExtraDataList_GetWeaponIdleSound(BSSoundHandle*);
 };
 
 
 // @fnv 0x004189c0
-// src: XBOX_PDB 0x004189c0
+// src: XBOX_RETAIL_PDB 0x004189c0
 // pdb: ExtraDataList::GetWeaponIdleSound | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: result
 // pdb locals: pSound
-void FUN_004189c0_shell::ExtraDataList_GetWeaponIdleSound(BSSoundHandle* result)
+void GetWeaponIdleSound_Class::ExtraDataList_GetWeaponIdleSound(BSSoundHandle* result)
 {
     BSExtraData* SoundAssetTmp = GetExtraData(0x83);
     if (SoundAssetTmp)
@@ -1590,60 +1600,60 @@ void FUN_004189c0_shell::ExtraDataList_GetWeaponIdleSound(BSSoundHandle* result)
         result->Clear();
     }
 }
-}  // namespace fnv_004189c0
+}  // namespace fnv_GetWeaponIdleSound
 
-namespace fnv_00418a00 {
+namespace fnv_GetWeaponAttackSound {
 typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : -1];
-struct FUN_00418a00_shell : public ExtraDataList
+struct GetWeaponAttackSound_Class : public ExtraDataList
 {
     void ExtraDataList_GetWeaponAttackSound(BSSoundHandle*);
 };
 
-struct SX_00418a00
+struct GetWeaponAttackSound_SX
 {
     char pad[0xc];
     char h[12];
 };
 // @fnv 0x00418a00
-// src: XBOX_PDB 0x00418a00
+// src: XBOX_RETAIL_PDB 0x00418a00
 // pdb: ExtraDataList::GetWeaponAttackSound | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: result
 // pdb locals: pSound
-void FUN_00418a00_shell::ExtraDataList_GetWeaponAttackSound(BSSoundHandle* result)
+void GetWeaponAttackSound_Class::ExtraDataList_GetWeaponAttackSound(BSSoundHandle* result)
 {
-    SX_00418a00* SoundAssetTmp = (SX_00418a00*)GetExtraData(0x86);
+    GetWeaponAttackSound_SX* SoundAssetTmp = (GetWeaponAttackSound_SX*)GetExtraData(0x86);
     if (SoundAssetTmp)
         result->BSSoundHandle::BSSoundHandle(*reinterpret_cast<const BSSoundHandle*>(SoundAssetTmp->h));
     else
         result->Clear();
 }
-}  // namespace fnv_00418a00
+}  // namespace fnv_GetWeaponAttackSound
 
-struct FUN_00418a80_shell : public ExtraDataList
+struct GetGhost_Class : public ExtraDataList
 {
     bool ExtraDataList_GetGhost();
 };
 
 // @fnv 0x00418a80
-// src: XBOX_PDB 0x00418a80
+// src: XBOX_DEBUG_PDB 0x00418a80
 // pdb: ExtraDataList::GetGhost | ExtraDataList.obj | debug, upstream name already matches, high
-bool FUN_00418a80_shell::ExtraDataList_GetGhost()
+bool GetGhost_Class::ExtraDataList_GetGhost()
 {
     if (HasExtraData(0x1f))
         return true;
     return false;
 }
 
-struct FUN_00418ab0_shell : public ExtraDataList
+struct GetWorn_Class : public ExtraDataList
 {
     bool ExtraDataList_GetWorn(bool);
 };
 
 // @fnv 0x00418ab0
-// src: XBOX_PDB 0x00418ab0
+// src: XBOX_DEBUG_PDB 0x00418ab0
 // pdb: ExtraDataList::GetWorn | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb params: abwornleft
-bool FUN_00418ab0_shell::ExtraDataList_GetWorn(bool abwornleft)
+bool GetWorn_Class::ExtraDataList_GetWorn(bool abwornleft)
 {
     if (abwornleft)
     {
@@ -1659,15 +1669,15 @@ bool FUN_00418ab0_shell::ExtraDataList_GetWorn(bool abwornleft)
     return false;
 }
 
-struct FUN_00418b10_shell : public ExtraDataList
+struct GetCanNotWear_Class : public ExtraDataList
 {
     bool ExtraDataList_GetCanNotWear();
 };
 
 // @fnv 0x00418b10
-// src: XBOX_PDB 0x00418b10
+// src: XBOX_DEBUG_PDB 0x00418b10
 // pdb: ExtraDataList::GetCanNotWear | ExtraDataList.obj | debug, upstream name already matches, high
-bool FUN_00418b10_shell::ExtraDataList_GetCanNotWear()
+bool GetCanNotWear_Class::ExtraDataList_GetCanNotWear()
 {
     if (HasExtraData(0x3e))
         return true;
@@ -1675,16 +1685,16 @@ bool FUN_00418b10_shell::ExtraDataList_GetCanNotWear()
 }
 
 struct WorldLocation;
-struct FUN_00418b70_shell : public ExtraDataList
+struct GetPackageStartLocation_Class : public ExtraDataList
 {
     WorldLocation* ExtraDataList_GetPackageStartLocation();
 };
 
 // @fnv 0x00418b70
-// src: XBOX_PDB 0x00418b70
+// src: XBOX_RETAIL_PDB 0x00418b70
 // pdb: ExtraDataList::GetPackageStartLocation | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-WorldLocation* FUN_00418b70_shell::ExtraDataList_GetPackageStartLocation()
+WorldLocation* GetPackageStartLocation_Class::ExtraDataList_GetPackageStartLocation()
 {
     BSExtraData* pExtra = GetExtraData(0x18);
     if (!pExtra)
@@ -1697,19 +1707,19 @@ WorldLocation* FUN_00418b70_shell::ExtraDataList_GetPackageStartLocation()
     }
 }
 
-struct FUN_00418ba0_shell : public ExtraDataList
+struct HasWeaponMods_Class : public ExtraDataList
 {
     bool ExtraDataList_HasWeaponMods();
 };
 
 bool __fastcall ExtraWeaponModFlags_HasWeaponMods(void* pThis);
 
-// Looks up extra data of type 0x8d and returns the result of FUN_00418be0 on it, or false if absent.
+// Looks up extra data of type 0x8d and returns the result of ExtraWeaponModFlags_HasWeaponMods on it, or false if absent.
 // @fnv 0x00418ba0
-// src: XBOX_PDB 0x00418ba0
+// src: XBOX_RETAIL_PDB 0x00418ba0
 // pdb: ExtraDataList::HasWeaponMods | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-bool FUN_00418ba0_shell::ExtraDataList_HasWeaponMods()
+bool HasWeaponMods_Class::ExtraDataList_HasWeaponMods()
 {
     BSExtraData* pExtra = GetExtraData(0x8d);
     if (!pExtra)
@@ -1723,7 +1733,7 @@ bool FUN_00418ba0_shell::ExtraDataList_HasWeaponMods()
 }
 
 struct ExtraStartingPosition;
-struct FUN_00418d50_shell : public ExtraDataList
+struct SetStartingPositionPtr_Class : public ExtraDataList
 {
     ExtraStartingPosition* GetOrCreateStartingPosition(TESObjectREFR*);
 };
@@ -1733,10 +1743,11 @@ void __cdecl operator delete(void*);
 
 // Returns the ExtraStartingPosition extra data at index 0x0F, creating and adding a new one for apObject if none exists.
 // @fnv 0x00418d50
+// src: XBOX_RETAIL_PDB 0x00418d50
 // pdb: ExtraDataList::SetStartingPositionPtr | ExtraDataList.obj | retail, call graph, high
 // pdb params: apObject
 // pdb locals: pExtra
-ExtraStartingPosition* FUN_00418d50_shell::GetOrCreateStartingPosition(TESObjectREFR* apObject)
+ExtraStartingPosition* SetStartingPositionPtr_Class::GetOrCreateStartingPosition(TESObjectREFR* apObject)
 {
     ExtraStartingPosition* pExtra = (ExtraStartingPosition*)GetExtraData(0x0F);
     if (pExtra)
@@ -1747,7 +1758,7 @@ ExtraStartingPosition* FUN_00418d50_shell::GetOrCreateStartingPosition(TESObject
     return pExtra;
 }
 
-struct FUN_004195b0_shell : public ExtraDataList
+struct SetActionPtr_Class : public ExtraDataList
 {
     ExtraAction* ExtraDataList_SetActionPtr();
 };
@@ -1757,7 +1768,7 @@ struct FUN_004195b0_shell : public ExtraDataList
 // src: XBOX_RETAIL_PDB 0x004195b0
 // pdb: ExtraDataList::SetActionPtr | ExtraDataList.obj | retail, call graph, high
 // pdb locals: pExtra
-ExtraAction* FUN_004195b0_shell::ExtraDataList_SetActionPtr()
+ExtraAction* SetActionPtr_Class::ExtraDataList_SetActionPtr()
 {
     ExtraAction* pExtra = (ExtraAction*)GetExtraData(0x0E);
     if (pExtra)
@@ -1769,17 +1780,17 @@ ExtraAction* FUN_004195b0_shell::ExtraDataList_SetActionPtr()
     return pExtra;
 }
 
-struct FUN_00419ea0_shell : public ExtraDataList
+struct GetHeadTrackTargetExtra_Class : public ExtraDataList
 {
     TESObjectREFR* ExtraDataList_GetHeadTrackTargetExtra();
 };
 
 // Reads extra data of type 0x46 and returns the TESObjectREFR pointer stored at offset 0xc, or null if absent.
 // @fnv 0x00419ea0
-// src: XBOX_PDB 0x00419ea0
+// src: XBOX_RETAIL_PDB 0x00419ea0
 // pdb: ExtraDataList::GetHeadTrackTargetExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pheading
-TESObjectREFR* FUN_00419ea0_shell::ExtraDataList_GetHeadTrackTargetExtra()
+TESObjectREFR* GetHeadTrackTargetExtra_Class::ExtraDataList_GetHeadTrackTargetExtra()
 {
     BSExtraData* pExtraData = GetExtraData(0x46);
     if (pExtraData)
@@ -1810,18 +1821,18 @@ struct blob8
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 1797
-struct FUN_00419ed0_shell : public ExtraDataList
+struct SetScript_Class : public ExtraDataList
 {
     void ExtraDataList_SetScript(Script*);
 };
 
 // Finds the ExtraScript extra data and replaces its script, or creates a new ExtraScript for apScript and adds it.
 // @fnv 0x00419ed0
-// src: XBOX_PDB 0x00419ed0
+// src: XBOX_RETAIL_PDB 0x00419ed0
 // pdb: ExtraDataList::SetScript | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apScript
 // pdb locals: pScript
-void FUN_00419ed0_shell::ExtraDataList_SetScript(Script* apScript)
+void SetScript_Class::ExtraDataList_SetScript(Script* apScript)
 {
     ExtraScript* pScript = (ExtraScript*)GetExtraData(0xd);
     if (pScript)
@@ -1845,18 +1856,18 @@ struct TESForm;
 typedef char _sizecheck_ScriptLocals[sizeof(ScriptLocals) == 20 ? 1 : -1];
 #endif
 #line 1828
-struct FUN_00419f80_shell : public ExtraDataList
+struct SetScriptLocals_Class : public ExtraDataList
 {
     void ExtraDataList_SetScriptLocals(ScriptLocals*);
 };
 
 // Stores apScriptlocals into the extra data of type 0x0D if present.
 // @fnv 0x00419f80
-// src: XBOX_PDB 0x00419f80
+// src: XBOX_RETAIL_PDB 0x00419f80
 // pdb: ExtraDataList::SetScriptLocals | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apScriptlocals
 // pdb locals: pScript
-void FUN_00419f80_shell::ExtraDataList_SetScriptLocals(ScriptLocals* apScriptlocals)
+void SetScriptLocals_Class::ExtraDataList_SetScriptLocals(ScriptLocals* apScriptlocals)
 {
     BSExtraData* pScript = GetExtraData(0x0D);
     if (pScript != 0)
@@ -1865,7 +1876,7 @@ void FUN_00419f80_shell::ExtraDataList_SetScriptLocals(ScriptLocals* apScriptloc
     }
 }
 
-struct FUN_0041aa20_shell : public ExtraDataList
+struct SetWorn_Class : public ExtraDataList
 {
     void SetWornState(bool, bool);
 };
@@ -1875,10 +1886,11 @@ void __cdecl operator delete(void*);
 
 // Adds or removes the ExtraWorn or ExtraWornLeft extra data depending on the requested worn state and side.
 // @fnv 0x0041aa20
+// src: XBOX_RETAIL_PDB 0x0041aa20
 // pdb: ExtraDataList::SetWorn | ExtraDataList.obj | retail, call graph, high
 // pdb params: abWorn, abwearleft
 // pdb locals: biswornleft, bisworn
-void FUN_0041aa20_shell::SetWornState(bool abWorn, bool abwearleft)
+void SetWorn_Class::SetWornState(bool abWorn, bool abwearleft)
 {
     if (abwearleft)
     {
@@ -1906,7 +1918,7 @@ void FUN_0041aa20_shell::SetWornState(bool abWorn, bool abwearleft)
     }
 }
 
-struct FUN_0041ab70_shell : public ExtraDataList
+struct SetCanNotWear_Class : public ExtraDataList
 {
     void ExtraDataList_SetCanNotWear(bool);
 };
@@ -1915,11 +1927,11 @@ void* __cdecl operator new(unsigned int);
 
 // Adds an ExtraCannotWear extra when abCantWear is set and none exists, or removes extra type 0x3e when it is cleared and present.
 // @fnv 0x0041ab70
-// src: XBOX_PDB 0x0041ab70
+// src: XBOX_RETAIL_PDB 0x0041ab70
 // pdb: ExtraDataList::SetCanNotWear | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: abCantWear
 // pdb locals: bcantwear
-void FUN_0041ab70_shell::ExtraDataList_SetCanNotWear(bool abCantWear)
+void SetCanNotWear_Class::ExtraDataList_SetCanNotWear(bool abCantWear)
 {
     bool bcantwear = HasExtraData(0x3e);
     if (abCantWear && !bcantwear)
@@ -1941,7 +1953,7 @@ struct NiStream;
 class TESBoundObject;
 class TESForm;
 class TESWorldSpace;
-namespace fnv_0041ad00 {
+namespace fnv_SetPackageStartLocation {
 
 struct CHUNK;
 struct TESFileGroup;
@@ -1971,7 +1983,7 @@ typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
 typedef char _sizecheck_TESTexture[sizeof(TESTexture) == 12 ? 1 : -1];
 #endif
 #line 1946
-struct FUN_0041ad00_shell : public ExtraDataList
+struct SetPackageStartLocation_Class : public ExtraDataList
 {
     void ExtraDataList_SetPackageStartLocation(TESWorldSpace*, TESObjectCELL*, void*, float);
 };
@@ -1979,11 +1991,11 @@ struct FUN_0041ad00_shell : public ExtraDataList
 
 // Finds or creates the ExtraPackageStartLocation extra data, updating its location and point when it already exists.
 // @fnv 0x0041ad00
-// src: XBOX_PDB 0x0041ad00
+// src: XBOX_RETAIL_PDB 0x0041ad00
 // pdb: ExtraDataList::SetPackageStartLocation | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apWorld, apIntCell, aPt, afzrotation
 // pdb locals: pExtra
-void FUN_0041ad00_shell::ExtraDataList_SetPackageStartLocation(TESWorldSpace* apWorld, TESObjectCELL* apIntCell, void* aPt, float afzrotation)
+void SetPackageStartLocation_Class::ExtraDataList_SetPackageStartLocation(TESWorldSpace* apWorld, TESObjectCELL* apIntCell, void* aPt, float afzrotation)
 {
     ExtraPackageStartLocation* pExtra = (ExtraPackageStartLocation*)GetExtraData(0x18);
     if (!pExtra)
@@ -2000,14 +2012,14 @@ void FUN_0041ad00_shell::ExtraDataList_SetPackageStartLocation(TESWorldSpace* ap
         *reinterpret_cast<blob12*>(pExtra->pos) = *(blob12*)aPt;
     }
 }
-}  // namespace fnv_0041ad00
+}  // namespace fnv_SetPackageStartLocation
 
 class FormRecordHeader;
 class HWND__;
 class NiColor;
 class TESBoundObject;
 class TESForm;
-namespace fnv_0041b1e0 {
+namespace fnv_SetStartingWorldOrCell {
 
 struct CHUNK;
 struct TESFileGroup;
@@ -2022,7 +2034,7 @@ struct blob8
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 1993
-struct FUN_0041b1e0_shell : public ExtraDataList
+struct SetStartingWorldOrCell_Class : public ExtraDataList
 {
     void ExtraDataList_SetStartingWorldOrCell(TESForm*);
 };
@@ -2030,11 +2042,11 @@ struct FUN_0041b1e0_shell : public ExtraDataList
 void __fastcall RemoveExtraType73(ExtraDataList* pThis);
 
 // @fnv 0x0041b1e0
-// src: XBOX_PDB 0x0041b1e0
+// src: XBOX_RETAIL_PDB 0x0041b1e0
 // pdb: ExtraDataList::SetStartingWorldOrCell | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apWorldOrCell
 // pdb locals: pExtra
-void FUN_0041b1e0_shell::ExtraDataList_SetStartingWorldOrCell(TESForm* apWorldOrCell)
+void SetStartingWorldOrCell_Class::ExtraDataList_SetStartingWorldOrCell(TESForm* apWorldOrCell)
 {
     if (!apWorldOrCell)
     {
@@ -2051,7 +2063,7 @@ void FUN_0041b1e0_shell::ExtraDataList_SetStartingWorldOrCell(TESForm* apWorldOr
         pExtra->m_pStartingWorldOrCell = reinterpret_cast<::TESForm*>(apWorldOrCell);
     }
 }
-}  // namespace fnv_0041b1e0
+}  // namespace fnv_SetStartingWorldOrCell
 
 class BGSTerrainManager;
 class BSPortalGraph;
@@ -2061,7 +2073,7 @@ class NiColor;
 class TESBoundObject;
 class TESForm;
 class TESWorldSpace;
-namespace fnv_0041b2a0 {
+namespace fnv_SetStartingWorldOrCellForRef {
 
 struct CHUNK;
 struct TESFileGroup;
@@ -2091,7 +2103,7 @@ typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
 typedef char _sizecheck_TESTexture[sizeof(TESTexture) == 12 ? 1 : -1];
 #endif
 #line 2054
-struct FUN_0041b2a0_shell : public ExtraDataList
+struct SetStartingWorldOrCellForRef_Class_0041b2a0 : public ExtraDataList
 {
     void ExtraDataList_SetStartingWorldOrCellForRef(TESObjectREFR*);
 };
@@ -2100,12 +2112,12 @@ struct DoorCell
 {
     void* GetParentWorldSpace();
 };
-struct Sub_0041b2a0
+struct ExtraDataList_Sub
 {
     virtual DoorCell* v0();
 };
 void _FNV_Warning(const char*, ...);
-struct Ref_0041b2a0
+struct ExtraDataList_Ref
 {
     virtual void r0();
     virtual void r1();
@@ -2185,49 +2197,49 @@ struct Ref_0041b2a0
     virtual void r75();
     virtual const char* r76();
     char pad[0x14];
-    Sub_0041b2a0 sub;
+    ExtraDataList_Sub sub;
     unsigned int Deallocate();
 };
-struct H_0041b2a0
+struct SetStartingWorldOrCellForRef_Class
 {
     void ExtraDataList_SetStartingWorldOrCell(void*);
 };
 // @fnv 0x0041b2a0
-// src: XBOX_PDB 0x0041b2a0
+// src: XBOX_RETAIL_PDB 0x0041b2a0
 // pdb: ExtraDataList::SetStartingWorldOrCellForRef | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: apRef
 // pdb locals: pcell, pworld
-void FUN_0041b2a0_shell::ExtraDataList_SetStartingWorldOrCellForRef(TESObjectREFR* apRef)
+void SetStartingWorldOrCellForRef_Class_0041b2a0::ExtraDataList_SetStartingWorldOrCellForRef(TESObjectREFR* apRef)
 {
-    DoorCell* pcell = ((Ref_0041b2a0*)apRef)->sub.v0();
+    DoorCell* pcell = ((ExtraDataList_Ref*)apRef)->sub.v0();
     if (pcell)
     {
         void* pworld = pcell->GetParentWorldSpace();
         if (pworld)
-            ((H_0041b2a0*)this)->ExtraDataList_SetStartingWorldOrCell(pworld);
+            ((SetStartingWorldOrCellForRef_Class*)this)->ExtraDataList_SetStartingWorldOrCell(pworld);
         else
-            ((H_0041b2a0*)this)->ExtraDataList_SetStartingWorldOrCell(pcell);
+            ((SetStartingWorldOrCellForRef_Class*)this)->ExtraDataList_SetStartingWorldOrCell(pcell);
     }
     else
     {
-        _FNV_Warning(reinterpret_cast<const char*>(DAT_01015140) /* FORMS: Reference %s %08X has no parent save cell */, ((Ref_0041b2a0*)apRef)->r76(),
+        _FNV_Warning(reinterpret_cast<const char*>(str_FORMSReferenceHasNoParentSaveCell) /* FORMS: Reference %s %08X has no parent save cell */, ((ExtraDataList_Ref*)apRef)->r76(),
                      ((TESSound*)apRef)->Deallocate());
     }
 }
-}  // namespace fnv_0041b2a0
+}  // namespace fnv_SetStartingWorldOrCellForRef
 
 struct TESForm;
-struct FUN_0041b320_shell : public ExtraDataList
+struct GetStartingWorldOrCell_Class : public ExtraDataList
 {
     TESForm* ExtraDataList_GetStartingWorldOrCell();
 };
 
 // Retrieves the extra data of type 0x49 from the list and returns the TESForm pointer stored at offset 0xc, or null if absent.
 // @fnv 0x0041b320
-// src: XBOX_PDB 0x0041b320
+// src: XBOX_RETAIL_PDB 0x0041b320
 // pdb: ExtraDataList::GetStartingWorldOrCell | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-TESForm* FUN_0041b320_shell::ExtraDataList_GetStartingWorldOrCell()
+TESForm* GetStartingWorldOrCell_Class::ExtraDataList_GetStartingWorldOrCell()
 {
     BSExtraData* pExtra = GetExtraData(0x49);
     if (pExtra)
@@ -2235,17 +2247,17 @@ TESForm* FUN_0041b320_shell::ExtraDataList_GetStartingWorldOrCell()
     return 0;
 }
 
-struct FUN_0041b370_shell : public ExtraDataList
+struct GetActionFlag_Class : public ExtraDataList
 {
     unsigned int ExtraDataList_GetActionFlag();
 };
 
 // Reads extra data of type 0x0E and returns the byte at offset 0x0C, or 1 if it is absent.
 // @fnv 0x0041b370
-// src: XBOX_PDB 0x0041b370
+// src: XBOX_DEBUG_PDB 0x0041b370
 // pdb: ExtraDataList::GetActionFlag | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb locals: pExtra
-unsigned int FUN_0041b370_shell::ExtraDataList_GetActionFlag()
+unsigned int GetActionFlag_Class::ExtraDataList_GetActionFlag()
 {
     BSExtraData* pExtra = GetExtraData(0x0E);
     if (pExtra)
@@ -2255,54 +2267,54 @@ unsigned int FUN_0041b370_shell::ExtraDataList_GetActionFlag()
     return 1;
 }
 
-struct FUN_0041b3a0_shell : public ExtraDataList
+struct GetAction_Class : public ExtraDataList
 {
     bool ExtraDataList_GetAction(int);
 };
 
 unsigned int __fastcall ExtraDataList_GetActionFlag(ExtraDataList*);
 
-// Reads the extra-data type flags via FUN_0041b370 and returns whether the requested type bit is set.
+// Reads the extra-data type flags via GetActionFlag and returns whether the requested type bit is set.
 // @fnv 0x0041b3a0
-// src: XBOX_PDB 0x0041b3a0
+// src: XBOX_RETAIL_PDB 0x0041b3a0
 // pdb: ExtraDataList::GetAction | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aeType
 // pdb locals: imyAction
-bool FUN_0041b3a0_shell::ExtraDataList_GetAction(int aeType)
+bool GetAction_Class::ExtraDataList_GetAction(int aeType)
 {
     unsigned int imyAction = ExtraDataList_GetActionFlag(this);
     return (imyAction & aeType) ? true : false;
 }
 
-struct FUN_0041b3d0_shell : public ExtraDataList
+struct SetActionFlag_Class : public ExtraDataList
 {
     void ExtraDataList_SetActionFlag(int);
 };
 
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(void*, bool);
     void* ExtraDataList_SetActionPtr();
 };
 
 // @fnv 0x0041b3d0
-// src: XBOX_PDB 0x0041b3d0
+// src: XBOX_RETAIL_PDB 0x0041b3d0
 // pdb: ExtraDataList::SetActionFlag | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aeType
 // pdb locals: pExtra
-void FUN_0041b3d0_shell::ExtraDataList_SetActionFlag(int aeType)
+void SetActionFlag_Class::ExtraDataList_SetActionFlag(int aeType)
 {
     BSExtraData* pExtra = GetExtraData(0x0E);
     if (!pExtra)
     {
         if (aeType != 1)
         {
-            pExtra = (BSExtraData*)((Dummy_00410020*)this)->ExtraDataList_SetActionPtr();
+            pExtra = (BSExtraData*)((BaseExtraList_Dummy*)this)->ExtraDataList_SetActionPtr();
         }
     }
     else if (aeType == 1 && *(int*)((char*)pExtra + 0x10) == 0)
     {
-        ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(pExtra, true);
+        ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(pExtra, true);
         pExtra = 0;
     }
     if (pExtra)
@@ -2311,7 +2323,7 @@ void FUN_0041b3d0_shell::ExtraDataList_SetActionFlag(int aeType)
     }
 }
 
-struct FUN_0041b440_shell : public ExtraDataList
+struct SetAction_Class : public ExtraDataList
 {
     void ExtraDataList_SetAction(int);
 };
@@ -2322,20 +2334,20 @@ struct ExtraDataList_Helper
     void ExtraDataList_SetActionFlag(unsigned int);
 };
 
-// Reads the action flags via FUN_0041b370, ORs in aeType, and writes the result back via FUN_0041b3d0.
+// Reads the action flags via GetActionFlag, ORs in aeType, and writes the result back via SetActionFlag.
 // @fnv 0x0041b440
-// src: XBOX_PDB 0x0041b440
+// src: XBOX_RETAIL_PDB 0x0041b440
 // pdb: ExtraDataList::SetAction | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aeType
 // pdb locals: newAction
-void FUN_0041b440_shell::ExtraDataList_SetAction(int aeType)
+void SetAction_Class::ExtraDataList_SetAction(int aeType)
 {
     unsigned int newAction = ((ExtraDataList_Helper*)this)->ExtraDataList_GetActionFlag();
     newAction |= aeType;
     ((ExtraDataList_Helper*)this)->ExtraDataList_SetActionFlag(newAction);
 }
 
-struct S0041b470
+struct ExtraDataList_View
 {
     unsigned int ExtraDataList_GetActionFlag();
     void ExtraDataList_SetActionFlag(unsigned int);
@@ -2343,28 +2355,28 @@ struct S0041b470
 };
 // Reads the current bit field, clears the bits set in a, and writes the result back.
 // @fnv 0x0041b470
-// src: XBOX_PDB 0x0041b470
+// src: XBOX_RETAIL_PDB 0x0041b470
 // pdb: ExtraDataList::ClearAction | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aeType
 // pdb locals: iNewAction
-void S0041b470::ExtraDataList_ClearAction(unsigned int aeType)
+void ExtraDataList_View::ExtraDataList_ClearAction(unsigned int aeType)
 {
     unsigned int v = ExtraDataList_GetActionFlag();
     v = ~aeType & v;
     ExtraDataList_SetActionFlag(v);
 }
 
-struct FUN_0041b520_shell : public ExtraDataList
+struct GetActionRef_Class : public ExtraDataList
 {
     TESObjectREFR* ExtraDataList_GetActionRef();
 };
 
 // Retrieves the extra data of type 0x0E and returns the TESObjectREFR pointer stored at offset 0x10, or null if absent.
 // @fnv 0x0041b520
-// src: XBOX_PDB 0x0041b520
+// src: XBOX_RETAIL_PDB 0x0041b520
 // pdb: ExtraDataList::GetActionRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-TESObjectREFR* FUN_0041b520_shell::ExtraDataList_GetActionRef()
+TESObjectREFR* GetActionRef_Class::ExtraDataList_GetActionRef()
 {
     BSExtraData* pExtra = GetExtraData(0x0E);
     if (!pExtra)
@@ -2374,17 +2386,17 @@ TESObjectREFR* FUN_0041b520_shell::ExtraDataList_GetActionRef()
     return *(TESObjectREFR**)((char*)pExtra + 0x10);
 }
 
-struct FUN_0041b550_shell : public ExtraDataList
+struct GetHealthPerc_Class : public ExtraDataList
 {
     float ExtraDataList_GetHealthPerc();
 };
 
 // Reads extra data of type 0x7A and returns the float at offset 0xC, or 1.0f if absent.
 // @fnv 0x0041b550
-// src: COMMUNITY 0x0041b550
+// src: XBOX_RETAIL_PDB 0x0041b550
 // pdb: ExtraDataList::GetHealthPerc | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-float FUN_0041b550_shell::ExtraDataList_GetHealthPerc()
+float GetHealthPerc_Class::ExtraDataList_GetHealthPerc()
 {
     BSExtraData* pextra = GetExtraData(0x7A);
     if (pextra)
@@ -2394,17 +2406,17 @@ float FUN_0041b550_shell::ExtraDataList_GetHealthPerc()
     return 1.0f;
 }
 
-struct FUN_0041b6b0_shell : public ExtraDataList
+struct GetObjectHealth_Class : public ExtraDataList
 {
     float ExtraDataList_GetObjectHealth();
 };
 
 // Returns the float at offset 0xc of the extra data entry with type 0x56, or -1.0f if it is absent.
 // @fnv 0x0041b6b0
-// src: XBOX_PDB 0x0041b6b0
+// src: XBOX_RETAIL_PDB 0x0041b6b0
 // pdb: ExtraDataList::GetObjectHealth | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pobjectHealth
-float FUN_0041b6b0_shell::ExtraDataList_GetObjectHealth()
+float GetObjectHealth_Class::ExtraDataList_GetObjectHealth()
 {
     BSExtraData* pHealthData = GetExtraData(0x56);
     if (pHealthData)
@@ -2414,17 +2426,17 @@ float FUN_0041b6b0_shell::ExtraDataList_GetObjectHealth()
     return -1.0f;
 }
 
-struct FUN_0041c8d0_shell : public ExtraDataList
+struct GetReferencePointer_Class : public ExtraDataList
 {
     TESObjectREFR* ExtraDataList_GetReferencePointer();
 };
 
 // Returns the TESObjectREFR stored at offset 0xC of the extra data of type 0x1C, or null if absent.
 // @fnv 0x0041c8d0
-// src: XBOX_PDB 0x0041c8d0
+// src: XBOX_RETAIL_PDB 0x0041c8d0
 // pdb: ExtraDataList::GetReferencePointer | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-TESObjectREFR* FUN_0041c8d0_shell::ExtraDataList_GetReferencePointer()
+TESObjectREFR* GetReferencePointer_Class::ExtraDataList_GetReferencePointer()
 {
     BSExtraData* pExtra = GetExtraData(0x1C);
     if (pExtra)
@@ -2437,17 +2449,17 @@ TESObjectREFR* FUN_0041c8d0_shell::ExtraDataList_GetReferencePointer()
     }
 }
 
-struct FUN_0041cb10_shell : public ExtraDataList
+struct GetPackageExtra_Class : public ExtraDataList
 {
     TESPackage* ExtraDataList_GetPackageExtra();
 };
 
 // Retrieves the extra data of type 0x19 and returns the TESPackage pointer stored at offset 0xC, or null if absent.
 // @fnv 0x0041cb10
-// src: XBOX_PDB 0x0041cb10
+// src: XBOX_RETAIL_PDB 0x0041cb10
 // pdb: ExtraDataList::GetPackageExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-TESPackage* FUN_0041cb10_shell::ExtraDataList_GetPackageExtra()
+TESPackage* GetPackageExtra_Class::ExtraDataList_GetPackageExtra()
 {
     BSExtraData* pExtra = GetExtraData(0x19);
     if (pExtra)
@@ -2456,17 +2468,17 @@ TESPackage* FUN_0041cb10_shell::ExtraDataList_GetPackageExtra()
         return 0;
 }
 
-struct FUN_0041cb70_shell : public ExtraDataList
+struct GetPackageExtraTarget_Class : public ExtraDataList
 {
     TESObjectREFR* ExtraDataList_GetPackageExtraTarget();
 };
 
 // Retrieves the extra data of type 0x19 and returns the TESObjectREFR pointer stored at offset 0x14, or null if absent.
 // @fnv 0x0041cb70
-// src: COMMUNITY 0x0041cb70
+// src: XBOX_RETAIL_PDB 0x0041cb70
 // pdb: ExtraDataList::GetPackageExtraTarget | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-TESObjectREFR* FUN_0041cb70_shell::ExtraDataList_GetPackageExtraTarget()
+TESObjectREFR* GetPackageExtraTarget_Class::ExtraDataList_GetPackageExtraTarget()
 {
     BSExtraData* pExtra = GetExtraData(0x19);
     if (pExtra)
@@ -2475,17 +2487,17 @@ TESObjectREFR* FUN_0041cb70_shell::ExtraDataList_GetPackageExtraTarget()
         return 0;
 }
 
-struct FUN_0041cd70_shell : public ExtraDataList
+struct GetTrespassPackage_Class : public ExtraDataList
 {
     TrespassPackage* ExtraDataList_GetTrespassPackage();
 };
 
 // Retrieves the extra data of type 0x1a and returns the TrespassPackage pointer stored at offset 0xc, or null if absent.
 // @fnv 0x0041cd70
-// src: COMMUNITY 0x0041cd70
+// src: XBOX_RETAIL_PDB 0x0041cd70
 // pdb: ExtraDataList::GetTrespassPackage | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-TrespassPackage* FUN_0041cd70_shell::ExtraDataList_GetTrespassPackage()
+TrespassPackage* GetTrespassPackage_Class::ExtraDataList_GetTrespassPackage()
 {
     BSExtraData* pExtra = GetExtraData(0x1a);
     if (pExtra)
@@ -2493,17 +2505,17 @@ TrespassPackage* FUN_0041cd70_shell::ExtraDataList_GetTrespassPackage()
     return 0;
 }
 
-struct FUN_0041cf00_shell : public ExtraDataList
+struct GetPlayerCrimeList_Class : public ExtraDataList
 {
     void* ExtraDataList_GetPlayerCrimeList();
 };
 
 // Looks up extra data of type 0x35 and returns the pointer stored at offset 0xC, or null if absent.
 // @fnv 0x0041cf00
-// src: COMMUNITY 0x0041cf00
+// src: XBOX_RETAIL_PDB 0x0041cf00
 // pdb: ExtraDataList::GetPlayerCrimeList | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-void* FUN_0041cf00_shell::ExtraDataList_GetPlayerCrimeList()
+void* GetPlayerCrimeList_Class::ExtraDataList_GetPlayerCrimeList()
 {
     BSExtraData* pExtra = GetExtraData(0x35);
     if (pExtra)
@@ -2566,7 +2578,7 @@ class bhkCharacterController;
 class bhkRagdollController;
 class bhkRigidBody;
 class hkpRigidBody;
-namespace fnv_0041cf30 {
+namespace fnv_RemovePlayerCrimeListExtra {
 
 struct Animation;
 
@@ -2591,7 +2603,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_0041cf30_shell : public ExtraDataList
+struct RemovePlayerCrimeListExtra_Class : public ExtraDataList
 {
     void ExtraDataList_RemovePlayerCrimeListExtra(Actor*);
 };
@@ -2617,13 +2629,13 @@ extern "C"
     void __cdecl BaseExtraList_RemoveExtra();
 }
 
-// Iterates the player's crime list, calls FUN_009eba00 on each Crime with apActor, then frees and clears the list and removes the extra data.
+// Iterates the player's crime list, calls RemoveActorKnowList on each Crime with apActor, then frees and clears the list and removes the extra data.
 // @fnv 0x0041cf30
-// src: XBOX_PDB 0x0041cf30
+// src: XBOX_RETAIL_PDB 0x0041cf30
 // pdb: ExtraDataList::RemovePlayerCrimeListExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: pExtra, plist, pcrime
-void FUN_0041cf30_shell::ExtraDataList_RemovePlayerCrimeListExtra(Actor* apActor)
+void RemovePlayerCrimeListExtra_Class::ExtraDataList_RemovePlayerCrimeListExtra(Actor* apActor)
 {
     ExtraPlayerCrimeList_local* pExtra = reinterpret_cast<ExtraPlayerCrimeList_local*>(GetExtraData(0x35));
     if (pExtra)
@@ -2644,9 +2656,9 @@ void FUN_0041cf30_shell::ExtraDataList_RemovePlayerCrimeListExtra(Actor* apActor
         reinterpret_cast<void(__thiscall*)(BaseExtraList*, BSExtraData*, bool)>(&BaseExtraList_RemoveExtra)(this, reinterpret_cast<BSExtraData*>(pExtra), true);
     }
 }
-}  // namespace fnv_0041cf30
+}  // namespace fnv_RemovePlayerCrimeListExtra
 
-struct FUN_0041d000_shell : public ExtraDataList
+struct RemoveLevelItemExtra_Class : public ExtraDataList
 {
     void ExtraDataList_RemoveLevelItemExtra();
 };
@@ -2655,40 +2667,40 @@ struct HX1d000
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, int);
 };
-// Looks up extra data of type 0x2f and, if present, calls FUN_00410020 to remove it with flag 1.
+// Looks up extra data of type 0x2f and, if present, calls RemoveExtra to remove it with flag 1.
 // @fnv 0x0041d000
-// src: XBOX_PDB 0x0041d000
+// src: XBOX_RETAIL_PDB 0x0041d000
 // pdb: ExtraDataList::RemoveLevelItemExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-void FUN_0041d000_shell::ExtraDataList_RemoveLevelItemExtra()
+void RemoveLevelItemExtra_Class::ExtraDataList_RemoveLevelItemExtra()
 {
     BSExtraData* pExtra = GetExtraData(0x2f);
     if (pExtra)
         reinterpret_cast<HX1d000*>(this)->BaseExtraList_RemoveExtra(pExtra, 1);
 }
 
-namespace fnv_0041d120 {
-struct FUN_0041d120_shell : public ExtraDataList
+namespace fnv_IsExtraDefaultforContainer {
+struct IsExtraDefaultforContainer_Class : public ExtraDataList
 {
     bool ExtraDataList_IsExtraDefaultforContainer(bool);
 };
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 
 struct TESObjectREFR_Fake
 {
     unsigned int GetFlags();
 };
 
-// Locks g_011c3920, walks the extra-data list and returns false on a disallowed type (0x16 also allowed when bwornignore), then unlocks and returns true.
+// Locks g_kExtraDataListLock, walks the extra-data list and returns false on a disallowed type (0x16 also allowed when bwornignore), then unlocks and returns true.
 // @fnv 0x0041d120
 // src: XBOX_RETAIL_PDB 0x0041d120
 // pdb: ExtraDataList::IsExtraDefaultforContainer | ExtraDataList.obj | retail, call graph (shared callers), high
 // pdb params: bwornignore
 // pdb locals: work
-bool FUN_0041d120_shell::ExtraDataList_IsExtraDefaultforContainer(bool bwornignore)
+bool IsExtraDefaultforContainer_Class::ExtraDataList_IsExtraDefaultforContainer(bool bwornignore)
 {
-    ::g_011c3920.Lock(0);
+    ::g_kExtraDataListLock.Lock(0);
     BSExtraData* work = pHead;
     while (work != 0)
     {
@@ -2708,7 +2720,7 @@ bool FUN_0041d120_shell::ExtraDataList_IsExtraDefaultforContainer(bool bwornigno
             case 0x4a:
                 break;
             default:
-                ::g_011c3920.Unlock();
+                ::g_kExtraDataListLock.Unlock();
                 return false;
             }
         }
@@ -2727,19 +2739,19 @@ bool FUN_0041d120_shell::ExtraDataList_IsExtraDefaultforContainer(bool bwornigno
             case 0x4a:
                 break;
             default:
-                ::g_011c3920.Unlock();
+                ::g_kExtraDataListLock.Unlock();
                 return false;
             }
         }
         work = (BSExtraData*)((TESObjectREFR_Fake*)work)->GetFlags();
     }
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
     return true;
 }
-}  // namespace fnv_0041d120
+}  // namespace fnv_IsExtraDefaultforContainer
 
-namespace fnv_0041d280 {
-struct FUN_0041d280_shell : public ExtraDataList
+namespace fnv_SetLevelItemExtra {
+struct SetLevelItemExtra_Class : public ExtraDataList
 {
     void SetLeveledItemIndex(int);
 };
@@ -2748,10 +2760,11 @@ void* __cdecl operator new(unsigned int);
 
 // Finds or creates the ExtraLeveledItem extra data, sets its iIndex to aiIndex and clears m_bIsLeveledItem.
 // @fnv 0x0041d280
+// src: XBOX_RETAIL_PDB 0x0041d280
 // pdb: ExtraDataList::SetLevelItemExtra | ExtraDataList.obj | retail, call graph, high
 // pdb params: aiIndex
 // pdb locals: pExtra
-void FUN_0041d280_shell::SetLeveledItemIndex(int aiIndex)
+void SetLevelItemExtra_Class::SetLeveledItemIndex(int aiIndex)
 {
     ExtraLeveledItem* pExtra = (ExtraLeveledItem*)GetExtraData(0x2F);
     if (!pExtra)
@@ -2765,19 +2778,19 @@ void FUN_0041d280_shell::SetLeveledItemIndex(int aiIndex)
     }
     pExtra->m_bIsLeveledItem = false;
 }
-}  // namespace fnv_0041d280
+}  // namespace fnv_SetLevelItemExtra
 
-struct FUN_0041d460_shell : public ExtraDataList
+struct GetPersistentCell_Class_0041d460 : public ExtraDataList
 {
     TESObjectCELL* ExtraDataList_GetPersistentCell();
 };
 
 // Returns the TESObjectCELL stored in the extra data of type 0xc, or null if that extra data is absent.
 // @fnv 0x0041d460
-// src: XBOX_PDB 0x0041d460
+// src: XBOX_RETAIL_PDB 0x0041d460
 // pdb: ExtraDataList::GetPersistentCell | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-TESObjectCELL* FUN_0041d460_shell::ExtraDataList_GetPersistentCell()
+TESObjectCELL* GetPersistentCell_Class_0041d460::ExtraDataList_GetPersistentCell()
 {
     BSExtraData* pextra = GetExtraData(0xc);
     if (pextra)
@@ -2791,17 +2804,17 @@ TESObjectCELL* FUN_0041d460_shell::ExtraDataList_GetPersistentCell()
 }
 
 struct RagDollData;
-struct FUN_0041d6d0_shell : public ExtraDataList
+struct GetRagDollData_Class : public ExtraDataList
 {
     RagDollData* ExtraDataList_GetRagDollData();
 };
 
 // Retrieves the extra data of type 0x14 and returns the RagDollData pointer stored at offset 0xc, or null if absent.
 // @fnv 0x0041d6d0
-// src: COMMUNITY 0x0041d6d0
+// src: XBOX_RETAIL_PDB 0x0041d6d0
 // pdb: ExtraDataList::GetRagDollData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-RagDollData* FUN_0041d6d0_shell::ExtraDataList_GetRagDollData()
+RagDollData* GetRagDollData_Class::ExtraDataList_GetRagDollData()
 {
     BSExtraData* pextra = GetExtraData(0x14);
     if (pextra)
@@ -2811,19 +2824,19 @@ RagDollData* FUN_0041d6d0_shell::ExtraDataList_GetRagDollData()
 }
 
 struct DurationData;
-struct FUN_0041d8a0_shell : public TESPackage
+struct TESPackage_GetPackageSchedule_Class : public TESPackage
 {
     DurationData* TESPackage_GetPackageSchedule();
 };
 
 // @fnv 0x0041d8a0
 // src: XBOX_PDB 0x0041d8a0
-DurationData* FUN_0041d8a0_shell::TESPackage_GetPackageSchedule()
+DurationData* TESPackage_GetPackageSchedule_Class::TESPackage_GetPackageSchedule()
 {
     return (DurationData*)((char*)this + 0x38);
 }
 
-struct FUN_0041d8c0_shell : public ExtraDataList
+struct HasRunOncePackage_Class : public ExtraDataList
 {
     bool HasRunOncePackage(TESPackage*);
 };
@@ -2835,44 +2848,44 @@ struct PackageReference
 
 struct RunOnceListNode;
 
-PackageReference** __fastcall _ref_006815c0(RunOnceListNode* list);
-RunOnceListNode* __fastcall _ref_00726070(RunOnceListNode* list);
+PackageReference** __fastcall GetItem_ref_006815c0(RunOnceListNode* list);
+RunOnceListNode* __fastcall BSstrcat_00726070_2(RunOnceListNode* list);
 
 // Checks the ExtraRunOncePacks list for a node whose package equals apPackage and returns true if found, otherwise false.
 // @fnv 0x0041d8c0
 // pdb: ExtraDataList::RemoveRunOnceDayPackage | ExtraDataList.obj | debug, object-file run extension, low
 // pdb params: apPackage
 // pdb locals: pextra, plist, pRun
-bool FUN_0041d8c0_shell::HasRunOncePackage(TESPackage* apPackage)
+bool HasRunOncePackage_Class::HasRunOncePackage(TESPackage* apPackage)
 {
     ExtraRunOncePacks* pextra = reinterpret_cast<ExtraRunOncePacks*>(GetExtraData(0x1b));
     if (pextra != 0)
     {
         RunOnceListNode* pCurrentElementNext = reinterpret_cast<RunOnceListNode*>(pextra->list);
-        while (pCurrentElementNext != 0 && *_ref_006815c0(pCurrentElementNext) != 0)
+        while (pCurrentElementNext != 0 && *GetItem_ref_006815c0(pCurrentElementNext) != 0)
         {
-            PackageReference* pRun = *_ref_006815c0(pCurrentElementNext);
+            PackageReference* pRun = *GetItem_ref_006815c0(pCurrentElementNext);
             if (pRun->pPackage == apPackage)
             {
                 return true;
             }
-            pCurrentElementNext = _ref_00726070(pCurrentElementNext);
+            pCurrentElementNext = BSstrcat_00726070_2(pCurrentElementNext);
         }
     }
     return false;
 }
 
-struct FUN_0041da10_shell : public ExtraDataList
+struct GetEnableStateParent_Class : public ExtraDataList
 {
     TESObjectREFR* ExtraDataList_GetEnableStateParent();
 };
 
 // Retrieves extra data of type 0x37 and returns the TESObjectREFR pointer stored at offset 0xc, or null if absent.
 // @fnv 0x0041da10
-// src: XBOX_PDB 0x0041da10
+// src: XBOX_RETAIL_PDB 0x0041da10
 // pdb: ExtraDataList::GetEnableStateParent | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-TESObjectREFR* FUN_0041da10_shell::ExtraDataList_GetEnableStateParent()
+TESObjectREFR* GetEnableStateParent_Class::ExtraDataList_GetEnableStateParent()
 {
     BSExtraData* pextra = GetExtraData(0x37);
     if (pextra)
@@ -2880,7 +2893,7 @@ TESObjectREFR* FUN_0041da10_shell::ExtraDataList_GetEnableStateParent()
     return 0;
 }
 
-struct FUN_0041da40_shell : public ExtraDataList
+struct SetEnableStateParent_Class_0041da40 : public ExtraDataList
 {
     void ExtraDataList_SetEnableStateParent(TESObjectREFR*);
 };
@@ -2890,11 +2903,11 @@ void* __cdecl operator new(unsigned int);
 
 // Sets the enable-state-parent extra data to apParent, creating it if missing, or removes that extra when apParent is null.
 // @fnv 0x0041da40
-// src: XBOX_PDB 0x0041da40
+// src: XBOX_RETAIL_PDB 0x0041da40
 // pdb: ExtraDataList::SetEnableStateParent | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apParent
 // pdb locals: pextra
-void FUN_0041da40_shell::ExtraDataList_SetEnableStateParent(TESObjectREFR* apParent)
+void SetEnableStateParent_Class_0041da40::ExtraDataList_SetEnableStateParent(TESObjectREFR* apParent)
 {
     if (apParent)
     {
@@ -2916,7 +2929,7 @@ void FUN_0041da40_shell::ExtraDataList_SetEnableStateParent(TESObjectREFR* apPar
     }
 }
 
-struct FUN_0041dc70_shell : public ExtraDataList
+struct SetEnableStateParentFlags_Class : public ExtraDataList
 {
     void ExtraDataList_SetEnableStateParentFlags(unsigned char);
 };
@@ -2927,7 +2940,7 @@ struct FUN_0041dc70_shell : public ExtraDataList
 // pdb: ExtraDataList::SetEnableStateParentFlags | ExtraDataList.obj | debug, call graph, high
 // pdb params: acFlags
 // pdb locals: pextra
-void FUN_0041dc70_shell::ExtraDataList_SetEnableStateParentFlags(unsigned char acFlags)
+void SetEnableStateParentFlags_Class::ExtraDataList_SetEnableStateParentFlags(unsigned char acFlags)
 {
     BSExtraData* pextra = GetExtraData(0x37);
     if (pextra)
@@ -2936,17 +2949,17 @@ void FUN_0041dc70_shell::ExtraDataList_SetEnableStateParentFlags(unsigned char a
     }
 }
 
-struct FUN_0041de00_shell : public ExtraDataList
+struct GetItemDropper_Class : public ExtraDataList
 {
     TESObjectREFR* ExtraDataList_GetItemDropper();
 };
 
 // Looks up extra data of type 0x39 and returns the TESObjectREFR pointer stored at offset 0xc, or null if absent.
 // @fnv 0x0041de00
-// src: XBOX_PDB 0x0041de00
+// src: XBOX_RETAIL_PDB 0x0041de00
 // pdb: ExtraDataList::GetItemDropper | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pretref, pextra
-TESObjectREFR* FUN_0041de00_shell::ExtraDataList_GetItemDropper()
+TESObjectREFR* GetItemDropper_Class::ExtraDataList_GetItemDropper()
 {
     TESObjectREFR* pRef = 0;
     BSExtraData* pextra = GetExtraData(0x39);
@@ -2957,17 +2970,17 @@ TESObjectREFR* FUN_0041de00_shell::ExtraDataList_GetItemDropper()
     return pRef;
 }
 
-struct FUN_0041df90_shell : public ExtraDataList
+struct GetDroppedItemList_Class : public ExtraDataList
 {
     void* ExtraDataList_GetDroppedItemList();
 };
 
 // Looks up extra data of type 0x3a and returns a pointer to the data at offset 0xc, or null if absent.
 // @fnv 0x0041df90
-// src: XBOX_PDB 0x0041df90
+// src: XBOX_RETAIL_PDB 0x0041df90
 // pdb: ExtraDataList::GetDroppedItemList | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra, pretlist
-void* FUN_0041df90_shell::ExtraDataList_GetDroppedItemList()
+void* GetDroppedItemList_Class::ExtraDataList_GetDroppedItemList()
 {
     void* pretlist = 0;
     BSExtraData* pextra = GetExtraData(0x3a);
@@ -2976,17 +2989,17 @@ void* FUN_0041df90_shell::ExtraDataList_GetDroppedItemList()
     return pretlist;
 }
 
-struct FUN_0041e130_shell : public ExtraDataList
+struct GetWaterType_Class : public ExtraDataList
 {
     TESWaterForm* ExtraDataList_GetWaterType();
 };
 
 // Retrieves extra data of type 3 from the list and returns the TESWaterForm pointer stored at offset 0xc, or null if absent.
 // @fnv 0x0041e130
-// src: COMMUNITY 0x0041e130
+// src: XBOX_RETAIL_PDB 0x0041e130
 // pdb: ExtraDataList::GetWaterType | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-TESWaterForm* FUN_0041e130_shell::ExtraDataList_GetWaterType()
+TESWaterForm* GetWaterType_Class::ExtraDataList_GetWaterType()
 {
     BSExtraData* pextra = GetExtraData(3);
     if (pextra)
@@ -3003,7 +3016,7 @@ class SpellItem;
 class TESBoundObject;
 class TESForm;
 class WaterShaderSettings;
-namespace fnv_0041e160 {
+namespace fnv_SetWaterType {
 
 struct CHUNK;
 struct TESFileGroup;
@@ -3025,7 +3038,7 @@ typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
 typedef char _sizecheck_TESAttackDamageForm[sizeof(TESAttackDamageForm) == 8 ? 1 : -1];
 #endif
 #line 2980
-struct FUN_0041e160_shell : public ExtraDataList
+struct SetWaterType_Class : public ExtraDataList
 {
     void ExtraDataList_SetWaterType(TESWaterForm*);
 };
@@ -3038,7 +3051,7 @@ void* __cdecl operator new(unsigned int);
 // pdb: ExtraDataList::SetWaterType | ExtraDataList.obj | retail, object-file gap fill, high
 // pdb params: apWater
 // pdb locals: pextra
-void FUN_0041e160_shell::ExtraDataList_SetWaterType(TESWaterForm* apWater)
+void SetWaterType_Class::ExtraDataList_SetWaterType(TESWaterForm* apWater)
 {
     if (apWater)
     {
@@ -3059,19 +3072,19 @@ void FUN_0041e160_shell::ExtraDataList_SetWaterType(TESWaterForm* apWater)
         RemoveExtra((unsigned char)3);
     }
 }
-}  // namespace fnv_0041e160
+}  // namespace fnv_SetWaterType
 
-struct FUN_0041e310_shell : public ExtraDataList
+struct GetAshPileRef_Class : public ExtraDataList
 {
     TESObjectREFR* ExtraDataList_GetAshPileRef();
 };
 
 // Retrieves the extra data of type 0x89 and returns the TESObjectREFR pointer stored at offset 0xc, or null if absent.
 // @fnv 0x0041e310
-// src: COMMUNITY 0x0041e310
+// src: XBOX_RETAIL_PDB 0x0041e310
 // pdb: ExtraDataList::GetAshPileRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-TESObjectREFR* FUN_0041e310_shell::ExtraDataList_GetAshPileRef()
+TESObjectREFR* GetAshPileRef_Class::ExtraDataList_GetAshPileRef()
 {
     BSExtraData* pextra = GetExtraData(0x89);
     if (pextra)
@@ -3079,17 +3092,17 @@ TESObjectREFR* FUN_0041e310_shell::ExtraDataList_GetAshPileRef()
     return 0;
 }
 
-struct FUN_0041e410_shell : public ExtraDataList
+struct GetLinkedRef_Class : public ExtraDataList
 {
     TESObjectREFR* ExtraDataList_GetLinkedRef();
 };
 
 // Retrieves extra data of type 0x51 and returns the TESObjectREFR pointer stored at offset 0xc, or null if absent.
 // @fnv 0x0041e410
-// src: XBOX_PDB 0x0041e410
+// src: XBOX_RETAIL_PDB 0x0041e410
 // pdb: ExtraDataList::GetLinkedRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-TESObjectREFR* FUN_0041e410_shell::ExtraDataList_GetLinkedRef()
+TESObjectREFR* GetLinkedRef_Class::ExtraDataList_GetLinkedRef()
 {
     BSExtraData* pextra = GetExtraData(0x51);
     if (pextra)
@@ -3097,30 +3110,30 @@ TESObjectREFR* FUN_0041e410_shell::ExtraDataList_GetLinkedRef()
     return 0;
 }
 
-struct FUN_0041e440_shell : public ExtraDataList
+struct SetLinkedRef_Class : public ExtraDataList
 {
     void ExtraDataList_SetLinkedRef(TESObjectREFR*);
 };
 
 void* __cdecl operator new(unsigned int);
-void* __fastcall FUN_00433640(void*);
+void* __fastcall ExtraLinkedRef_View(void*);
 
 struct ExtraLinkedRef_dummy : public LegacyExtraData
 {
     TESObjectREFR* pRef;
     ExtraLinkedRef_dummy()
     {
-        FUN_00433640(this);
+        ExtraLinkedRef_View(this);
     }
 };
 
 // Sets the linked reference extra data to apRef, creating and adding it if absent, or removes that extra data when apRef is null.
 // @fnv 0x0041e440
-// src: XBOX_PDB 0x0041e440
+// src: XBOX_RETAIL_PDB 0x0041e440
 // pdb: ExtraDataList::SetLinkedRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pextra
-void FUN_0041e440_shell::ExtraDataList_SetLinkedRef(TESObjectREFR* apRef)
+void SetLinkedRef_Class::ExtraDataList_SetLinkedRef(TESObjectREFR* apRef)
 {
     if (apRef)
     {
@@ -3142,16 +3155,16 @@ void FUN_0041e440_shell::ExtraDataList_SetLinkedRef(TESObjectREFR* apRef)
     }
 }
 
-struct FUN_0041e500_shell : public ExtraDataList
+struct GetLinkedRefChildren_Class : public ExtraDataList
 {
     void* ExtraDataList_GetLinkedRefChildren();
 };
 
 // @fnv 0x0041e500
-// src: COMMUNITY 0x0041e500
+// src: XBOX_RETAIL_PDB 0x0041e500
 // pdb: ExtraDataList::GetLinkedRefChildren | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-void* FUN_0041e500_shell::ExtraDataList_GetLinkedRefChildren()
+void* GetLinkedRefChildren_Class::ExtraDataList_GetLinkedRefChildren()
 {
     BSExtraData* pextra = GetExtraData(0x52);
     if (pextra)
@@ -3160,16 +3173,16 @@ void* FUN_0041e500_shell::ExtraDataList_GetLinkedRefChildren()
 }
 
 struct ReferenceFloatEntry;
-struct FUN_0041e780_shell : public ExtraDataList
+struct GetActivateParentList_Class : public ExtraDataList
 {
     void* ExtraDataList_GetActivateParentList();
 };
 
 // @fnv 0x0041e780
-// src: COMMUNITY 0x0041e780
+// src: XBOX_RETAIL_PDB 0x0041e780
 // pdb: ExtraDataList::GetActivateParentList | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-void* FUN_0041e780_shell::ExtraDataList_GetActivateParentList()
+void* GetActivateParentList_Class::ExtraDataList_GetActivateParentList()
 {
     BSExtraData* pextra = GetExtraData(0x53);
     if (pextra)
@@ -3178,17 +3191,17 @@ void* FUN_0041e780_shell::ExtraDataList_GetActivateParentList()
 }
 
 struct ReferenceFloatEntry;
-struct FUN_0041eb60_shell : public ExtraDataList
+struct IsActivateParentOnly_Class : public ExtraDataList
 {
     bool ExtraDataList_IsActivateParentOnly();
 };
 
 // Looks up extra data of type 0x53 and returns true if it exists and its byte at offset 0x14 has bit 0 set.
 // @fnv 0x0041eb60
-// src: COMMUNITY 0x0041eb60
+// src: XBOX_RETAIL_PDB 0x0041eb60
 // pdb: ExtraDataList::IsActivateParentOnly | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-bool FUN_0041eb60_shell::ExtraDataList_IsActivateParentOnly()
+bool IsActivateParentOnly_Class::ExtraDataList_IsActivateParentOnly()
 {
     BSExtraData* pextra = GetExtraData(0x53);
     if (pextra && (*((unsigned char*)pextra + 0x14) & 1))
@@ -3199,7 +3212,7 @@ bool FUN_0041eb60_shell::ExtraDataList_IsActivateParentOnly()
 }
 
 struct ReferenceFloatEntry;
-struct FUN_0041ece0_shell : public ExtraDataList
+struct SetActivateTextOverride_Class : public ExtraDataList
 {
     void SetTextOverride(char*);
 };
@@ -3213,23 +3226,24 @@ struct DummyExtra0x53 : public LegacyExtraData
     DummyExtra0x53();
 };
 
-int __fastcall FUN_004338b0(void*);
+int __fastcall ExtraActivateRef_View(void*);
 
 struct Extra0x53
 {
     char pad[0x20];
     Extra0x53()
     {
-        FUN_004338b0(this);
+        ExtraActivateRef_View(this);
     }
 };
 
 // Gets extra data 0x53, creates and adds it when missing and a text override is given, then sets its string to pTextOverride.
 // @fnv 0x0041ece0
+// src: XBOX_DEBUG_PDB 0x0041ece0
 // pdb: ExtraDataList::SetActivateTextOverride | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: pTextOverride
 // pdb locals: pextra
-void FUN_0041ece0_shell::SetTextOverride(char* pTextOverride)
+void SetActivateTextOverride_Class::SetTextOverride(char* pTextOverride)
 {
     BSExtraData* pextra = GetExtraData(0x53);
     if (!pextra && pTextOverride)
@@ -3243,16 +3257,16 @@ void FUN_0041ece0_shell::SetTextOverride(char* pTextOverride)
     }
 }
 
-struct FUN_0041eda0_shell : public ExtraDataList
+struct GetActivateRefChildren_Class : public ExtraDataList
 {
     void* ExtraDataList_GetActivateRefChildren();
 };
 
 // @fnv 0x0041eda0
-// src: COMMUNITY 0x0041eda0
+// src: XBOX_RETAIL_PDB 0x0041eda0
 // pdb: ExtraDataList::GetActivateRefChildren | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-void* FUN_0041eda0_shell::ExtraDataList_GetActivateRefChildren()
+void* GetActivateRefChildren_Class::ExtraDataList_GetActivateRefChildren()
 {
     BSExtraData* pextra = GetExtraData(0x54);
     if (pextra)
@@ -3260,7 +3274,7 @@ void* FUN_0041eda0_shell::ExtraDataList_GetActivateRefChildren()
     return 0;
 }
 
-struct FUN_0041edd0_shell : public ExtraDataList
+struct AddActivateRefChild_Class : public ExtraDataList
 {
     void ExtraDataList_AddActivateRefChild(TESObjectREFR*);
 };
@@ -3281,7 +3295,7 @@ struct FakeList
 };
 
 struct FakeExtra;
-void __fastcall FUN_00433790(FakeExtra*);
+void __fastcall ExtraActivateRefChildren_Construct(FakeExtra*);
 
 struct FakeExtra : public LegacyExtraData
 {
@@ -3289,20 +3303,20 @@ struct FakeExtra : public LegacyExtraData
     float f;
     FakeExtra()
     {
-        FUN_00433790(this);
+        ExtraActivateRefChildren_Construct(this);
     }
 };
 
-bool __fastcall _ref_008256d0(FakeList*);
-ReferenceFloatEntry** __fastcall _ref_006815c0(FakeList*);
-FakeList* __fastcall _ref_00726070(FakeList*);
+bool __fastcall IsEmpty_008256d0(FakeList*);
+ReferenceFloatEntry** __fastcall GetItem_ref_006815c0(FakeList*);
+FakeList* __fastcall BSstrcat_00726070_2(FakeList*);
 
 // @fnv 0x0041edd0
-// src: XBOX_PDB 0x0041edd0
+// src: XBOX_RETAIL_PDB 0x0041edd0
 // pdb: ExtraDataList::AddActivateRefChild | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apChild
 // pdb locals: bfound, plist, pextra, ptemp
-void FUN_0041edd0_shell::ExtraDataList_AddActivateRefChild(TESObjectREFR* apChild)
+void AddActivateRefChild_Class::ExtraDataList_AddActivateRefChild(TESObjectREFR* apChild)
 {
     if (apChild)
     {
@@ -3314,13 +3328,13 @@ void FUN_0041edd0_shell::ExtraDataList_AddActivateRefChild(TESObjectREFR* apChil
         }
         bool bfound = false;
         FakeList* pCurrentElementNext = &pextra->list;
-        while (pCurrentElementNext && !_ref_008256d0(pCurrentElementNext) && !bfound)
+        while (pCurrentElementNext && !IsEmpty_008256d0(pCurrentElementNext) && !bfound)
         {
-            if ((*_ref_006815c0(pCurrentElementNext))->m_pFourthReference == apChild)
+            if ((*GetItem_ref_006815c0(pCurrentElementNext))->m_pFourthReference == apChild)
             {
                 bfound = true;
             }
-            pCurrentElementNext = _ref_00726070(pCurrentElementNext);
+            pCurrentElementNext = BSstrcat_00726070_2(pCurrentElementNext);
         }
         if (!bfound)
         {
@@ -3331,17 +3345,17 @@ void FUN_0041edd0_shell::ExtraDataList_AddActivateRefChild(TESObjectREFR* apChil
     }
 }
 
-struct FUN_0041f020_shell : public ExtraDataList
+struct GetActivateChildrenTimer_Class : public ExtraDataList
 {
     float ExtraDataList_GetActivateChildrenTimer();
 };
 
 // Looks up extra data of type 0x54 and returns the float at offset 0x14, or -1.0f if absent.
 // @fnv 0x0041f020
-// src: COMMUNITY 0x0041f020
+// src: XBOX_RETAIL_PDB 0x0041f020
 // pdb: ExtraDataList::GetActivateChildrenTimer | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-float FUN_0041f020_shell::ExtraDataList_GetActivateChildrenTimer()
+float GetActivateChildrenTimer_Class::ExtraDataList_GetActivateChildrenTimer()
 {
     BSExtraData* pextra = GetExtraData(0x54);
     if (pextra)
@@ -3353,16 +3367,16 @@ float FUN_0041f020_shell::ExtraDataList_GetActivateChildrenTimer()
 
 struct ReferenceIntersectionData;
 struct TESForm;
-struct FUN_0041f050_shell : public ExtraDataList
+struct GetDecalRefs_Class : public ExtraDataList
 {
     void* ExtraDataList_GetDecalRefs();
 };
 
 // @fnv 0x0041f050
-// src: COMMUNITY 0x0041f050
+// src: XBOX_RETAIL_PDB 0x0041f050
 // pdb: ExtraDataList::GetDecalRefs | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-void* FUN_0041f050_shell::ExtraDataList_GetDecalRefs()
+void* GetDecalRefs_Class::ExtraDataList_GetDecalRefs()
 {
     BSExtraData* pextra = GetExtraData(0x57);
     if (pextra)
@@ -3371,16 +3385,16 @@ void* FUN_0041f050_shell::ExtraDataList_GetDecalRefs()
 }
 
 struct TESForm;
-struct FUN_0041f810_shell : public ExtraDataList
+struct GetLitWaterRefs_Class : public ExtraDataList
 {
     void* ExtraDataList_GetLitWaterRefs();
 };
 
 // @fnv 0x0041f810
-// src: COMMUNITY 0x0041f810
+// src: XBOX_RETAIL_PDB 0x0041f810
 // pdb: ExtraDataList::GetLitWaterRefs | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-void* FUN_0041f810_shell::ExtraDataList_GetLitWaterRefs()
+void* GetLitWaterRefs_Class::ExtraDataList_GetLitWaterRefs()
 {
     BSExtraData* pextra = GetExtraData(0x85);
     if (pextra)
@@ -3396,7 +3410,7 @@ class BSFadeNode;
 class BSMultiBoundShape;
 class NiGeometry;
 class NiPoint2;
-namespace fnv_0041fa60 {
+namespace fnv_AddPrimitiveExtra {
 struct BGSPrimitiveVariant;
 
 struct blob12
@@ -3407,46 +3421,46 @@ struct blob16
 {
     char b[16];
 };
-struct FUN_0041fa60_shell : public ExtraDataList
+struct AddPrimitiveExtra_Class : public ExtraDataList
 {
     void AddPrimitiveExtra(BGSPrimitive*);
 };
 
 // ExtraPrimitive.h has no constructor taking BGSPrimitive*.
-class FUN_0041faf0 : public LegacyExtraData
+class ConstructExtraPrimitive_Class : public LegacyExtraData
 {
   public:
     BGSPrimitive* m_pPrimitive;
-    FUN_0041faf0(BGSPrimitive*);
+    ConstructExtraPrimitive_Class(BGSPrimitive*);
 };
 
-// If apPrimitive is non-null, allocates a FUN_0041faf0 holding it and adds it to the extra data list.
+// If apPrimitive is non-null, allocates a ConstructExtraPrimitive_Class holding it and adds it to the extra data list.
 // @fnv 0x0041fa60
 // pdb: ExtraDataList::AddPrimitive | ExtraDataList.obj | debug, object-file run extension, low
 // pdb params: apPrimitive
 // pdb locals: pextra
-void FUN_0041fa60_shell::AddPrimitiveExtra(BGSPrimitive* apPrimitive)
+void AddPrimitiveExtra_Class::AddPrimitiveExtra(BGSPrimitive* apPrimitive)
 {
     if (apPrimitive)
     {
-        FUN_0041faf0* pextra = new FUN_0041faf0(apPrimitive);
+        ConstructExtraPrimitive_Class* pextra = new ConstructExtraPrimitive_Class(apPrimitive);
         AddExtra(reinterpret_cast<BSExtraData*>(pextra));
     }
 }
-}  // namespace fnv_0041fa60
+}  // namespace fnv_AddPrimitiveExtra
 
 struct BGSPrimitive;
-struct FUN_0041fbe0_shell : public ExtraDataList
+struct GetPrimitive_Class : public ExtraDataList
 {
     BGSPrimitive* ExtraDataList_GetPrimitive();
 };
 
 // Looks up extra data of type 0x6b and returns the BGSPrimitive pointer stored at offset 0xc, or null if absent.
 // @fnv 0x0041fbe0
-// src: XBOX_PDB 0x0041fbe0
+// src: XBOX_RETAIL_PDB 0x0041fbe0
 // pdb: ExtraDataList::GetPrimitive | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-BGSPrimitive* FUN_0041fbe0_shell::ExtraDataList_GetPrimitive()
+BGSPrimitive* GetPrimitive_Class::ExtraDataList_GetPrimitive()
 {
     BSExtraData* pextra = GetExtraData(0x6b);
     if (pextra)
@@ -3455,17 +3469,17 @@ BGSPrimitive* FUN_0041fbe0_shell::ExtraDataList_GetPrimitive()
 }
 
 struct PatrolRefData;
-struct FUN_0041fe90_shell : public ExtraDataList
+struct GetPatrolRefData_Class : public ExtraDataList
 {
     PatrolRefData* ExtraDataList_GetPatrolRefData();
 };
 
 // Returns the PatrolRefData pointer stored at offset 0xc of the extra data entry with type 0x6f, or null if absent.
 // @fnv 0x0041fe90
-// src: XBOX_PDB 0x0041fe90
+// src: XBOX_RETAIL_PDB 0x0041fe90
 // pdb: ExtraDataList::GetPatrolRefData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-PatrolRefData* FUN_0041fe90_shell::ExtraDataList_GetPatrolRefData()
+PatrolRefData* GetPatrolRefData_Class::ExtraDataList_GetPatrolRefData()
 {
     BSExtraData* pextra = GetExtraData(0x6f);
     if (pextra)
@@ -3479,19 +3493,19 @@ PatrolRefData* FUN_0041fe90_shell::ExtraDataList_GetPatrolRefData()
 }
 
 struct PointerFlagNode;
-struct FUN_00420810_shell : public ExtraDataList
+struct GetRoomIsMaster_Class : public ExtraDataList
 {
     bool ExtraDataList_GetRoomIsMaster();
 };
 
-bool __fastcall _ref_008256d0(void* thisPtr);
+bool __fastcall IsEmpty_008256d0(void* thisPtr);
 
 // Looks up extra data 0x7B; returns true if it is absent, or if its byte at +0x10 is set or the call on its +8 subobject succeeds.
 // @fnv 0x00420810
-// src: COMMUNITY 0x00420810
+// src: XBOX_RETAIL_PDB 0x00420810
 // pdb: ExtraDataList::GetRoomIsMaster | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-bool FUN_00420810_shell::ExtraDataList_GetRoomIsMaster()
+bool GetRoomIsMaster_Class::ExtraDataList_GetRoomIsMaster()
 {
     BSExtraData* pextra = GetExtraData(0x7B);
     if (pextra)
@@ -3500,7 +3514,7 @@ bool FUN_00420810_shell::ExtraDataList_GetRoomIsMaster()
         {
             return true;
         }
-        else if (_ref_008256d0((char*)*((void**)((char*)pextra + 0x0C)) + 8))
+        else if (IsEmpty_008256d0((char*)*((void**)((char*)pextra + 0x0C)) + 8))
         {
             return true;
         }
@@ -3512,17 +3526,17 @@ bool FUN_00420810_shell::ExtraDataList_GetRoomIsMaster()
     return true;
 }
 
-struct FUN_004212b0_shell : public ExtraDataList
+struct GetActorPackageData_Class : public ExtraDataList
 {
     ActorPackageData* ExtraDataList_GetActorPackageData();
 };
 
 // Looks up extra data of type 0x70 on this list and returns its pData, or null if absent.
 // @fnv 0x004212b0
-// src: COMMUNITY 0x004212b0
+// src: XBOX_RETAIL_PDB 0x004212b0
 // pdb: ExtraDataList::GetActorPackageData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-ActorPackageData* FUN_004212b0_shell::ExtraDataList_GetActorPackageData()
+ActorPackageData* GetActorPackageData_Class::ExtraDataList_GetActorPackageData()
 {
     ExtraPackageData* pextra = (ExtraPackageData*)GetExtraData(0x70);
     if (pextra)
@@ -3581,7 +3595,7 @@ class bhkCharacterController;
 class bhkRagdollController;
 class bhkRigidBody;
 class hkpRigidBody;
-namespace fnv_00421310 {
+namespace fnv_AddGuard {
 
 struct Animation;
 
@@ -3605,13 +3619,13 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00421310_shell : public ExtraDataList
+struct AddGuard_Class : public ExtraDataList
 {
     void ExtraDataList_AddGuard(Actor*);
 };
 
 void* __cdecl operator new(unsigned int);
-void __fastcall FUN_00430f30(void*);
+void __fastcall ExtraGuardedRefData_Construct(void*);
 
 // Gets the 0x7c extra data list entry, creating and adding an ExtraGuardedRefData if absent, then passes apActor to it.
 // @fnv 0x00421310
@@ -3619,7 +3633,7 @@ void __fastcall FUN_00430f30(void*);
 // pdb: ExtraDataList::AddGuard | ExtraDataList.obj | retail, call graph (shared callers), high
 // pdb params: apActor
 // pdb locals: pextra
-void FUN_00421310_shell::ExtraDataList_AddGuard(Actor* apActor)
+void AddGuard_Class::ExtraDataList_AddGuard(Actor* apActor)
 {
     ExtraGuardedRefData* pextra = (ExtraGuardedRefData*)GetExtraData(0x7c);
     if (!pextra)
@@ -3629,25 +3643,25 @@ void FUN_00421310_shell::ExtraDataList_AddGuard(Actor* apActor)
     }
     pextra->AddGuardingActor(apActor);
 }
-}  // namespace fnv_00421310
+}  // namespace fnv_AddGuard
 
 struct Extra_7C : public LegacyExtraData
 {
     void NotifyQuestActors(int a1, int a2);
 };
 
-struct FUN_004213c0_impl : public ExtraDataList
+struct ExtraDataList_impl : public ExtraDataList
 {
     void ExtraDataList_NotifyGuardsAboutActivation(int apObject, int apActionRef);
 };
 
 // Looks up the extra data of type 0x7c in this list and, if present, forwards both arguments to its handler.
 // @fnv 0x004213c0
-// src: XBOX_PDB 0x004213c0
+// src: XBOX_RETAIL_PDB 0x004213c0
 // pdb: ExtraDataList::NotifyGuardsAboutActivation | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apObject, apActionRef
 // pdb locals: pextra
-void FUN_004213c0_impl::ExtraDataList_NotifyGuardsAboutActivation(int apObject, int apActionRef)
+void ExtraDataList_impl::ExtraDataList_NotifyGuardsAboutActivation(int apObject, int apActionRef)
 {
     Extra_7C* pExtra = reinterpret_cast<Extra_7C*>(GetExtraData(0x7c));
     if (pExtra)
@@ -3656,7 +3670,7 @@ void FUN_004213c0_impl::ExtraDataList_NotifyGuardsAboutActivation(int apObject, 
     }
 }
 
-struct FUN_004214f0_shell : public ExtraDataList
+struct GetLevCreaMultiplier_Class : public ExtraDataList
 {
     void ExtraDataList_GetLevCreaMultiplier(float*, int*);
 };
@@ -3667,7 +3681,7 @@ struct FUN_004214f0_shell : public ExtraDataList
 // pdb: ExtraDataList::GetLevCreaMultiplier | ExtraDataList.obj | retail, object-file gap fill, high
 // pdb params: afOutMult, aiOutAllBelowForce
 // pdb locals: pextra
-void FUN_004214f0_shell::ExtraDataList_GetLevCreaMultiplier(float* afOutMult, int* aiOutAllBelowForce)
+void GetLevCreaMultiplier_Class::ExtraDataList_GetLevCreaMultiplier(float* afOutMult, int* aiOutAllBelowForce)
 {
     *afOutMult = 1.0f;
     *aiOutAllBelowForce = 0;
@@ -3679,18 +3693,18 @@ void FUN_004214f0_shell::ExtraDataList_GetLevCreaMultiplier(float* afOutMult, in
     }
 }
 
-struct FUN_00421540_shell : public ExtraDataList
+struct SetLevCreaModifier_Class : public ExtraDataList
 {
     void ExtraDataList_SetLevCreaModifier(int);
 };
 
 void* __cdecl operator new(unsigned int);
 // @fnv 0x00421540
-// src: XBOX_PDB 0x00421540
+// src: XBOX_RETAIL_PDB 0x00421540
 // pdb: ExtraDataList::SetLevCreaModifier | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aiVal
 // pdb locals: pextra
-void FUN_00421540_shell::ExtraDataList_SetLevCreaModifier(int aiVal)
+void SetLevCreaModifier_Class::ExtraDataList_SetLevCreaModifier(int aiVal)
 {
     if (aiVal != 4)
     {
@@ -3713,17 +3727,17 @@ void FUN_00421540_shell::ExtraDataList_SetLevCreaModifier(int aiVal)
 }
 
 struct SeenData;
-struct FUN_00421910_shell : public ExtraDataList
+struct GetSeenData_Class : public ExtraDataList
 {
     SeenData* ExtraDataList_GetSeenData();
 };
 
 // Retrieves extra data of type 5 and returns the SeenData pointer stored at offset 0xc, or null if absent.
 // @fnv 0x00421910
-// src: XBOX_PDB 0x00421910
+// src: XBOX_RETAIL_PDB 0x00421910
 // pdb: ExtraDataList::GetSeenData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-SeenData* FUN_00421910_shell::ExtraDataList_GetSeenData()
+SeenData* GetSeenData_Class::ExtraDataList_GetSeenData()
 {
     BSExtraData* pextra = GetExtraData(5);
     if (pextra)
@@ -3731,18 +3745,18 @@ SeenData* FUN_00421910_shell::ExtraDataList_GetSeenData()
     return 0;
 }
 
-struct FUN_00421a70_shell : public ExtraDataList
+struct SetNorthRotation_Class : public ExtraDataList
 {
     void ExtraDataList_SetNorthRotation(float);
 };
 
 // Sets the north rotation extra data to afVal, creating and adding it if missing, or removes the extra when afVal is zero.
 // @fnv 0x00421a70
-// src: XBOX_PDB 0x00421a70
+// src: XBOX_RETAIL_PDB 0x00421a70
 // pdb: ExtraDataList::SetNorthRotation | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: afVal
 // pdb locals: pextra
-void FUN_00421a70_shell::ExtraDataList_SetNorthRotation(float afVal)
+void SetNorthRotation_Class::ExtraDataList_SetNorthRotation(float afVal)
 {
     if (afVal != 0.0)
     {
@@ -3764,17 +3778,17 @@ void FUN_00421a70_shell::ExtraDataList_SetNorthRotation(float afVal)
     }
 }
 
-struct FUN_00421b40_shell : public ExtraDataList
+struct GetXTarget_Class : public ExtraDataList
 {
     TESObjectREFR* ExtraDataList_GetXTarget();
 };
 
 // Retrieves the extra data of type 0x44 and returns the TESObjectREFR pointer stored at offset 0xc, or null if absent.
 // @fnv 0x00421b40
-// src: XBOX_PDB 0x00421b40
+// src: XBOX_RETAIL_PDB 0x00421b40
 // pdb: ExtraDataList::GetXTarget | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-TESObjectREFR* FUN_00421b40_shell::ExtraDataList_GetXTarget()
+TESObjectREFR* GetXTarget_Class::ExtraDataList_GetXTarget()
 {
     BSExtraData* pextra = GetExtraData(0x44);
     if (pextra)
@@ -3782,17 +3796,17 @@ TESObjectREFR* FUN_00421b40_shell::ExtraDataList_GetXTarget()
     return 0;
 }
 
-struct FUN_00421c30_shell : public ExtraDataList
+struct GetEncounterZone_Class : public ExtraDataList
 {
     BGSEncounterZone* ExtraDataList_GetEncounterZone();
 };
 
 // Retrieves the extra data of type 0x74 and returns the BGSEncounterZone pointer stored at offset 0xc, or null if absent.
 // @fnv 0x00421c30
-// src: XBOX_PDB 0x00421c30
+// src: XBOX_RETAIL_PDB 0x00421c30
 // pdb: ExtraDataList::GetEncounterZone | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-BGSEncounterZone* FUN_00421c30_shell::ExtraDataList_GetEncounterZone()
+BGSEncounterZone* GetEncounterZone_Class::ExtraDataList_GetEncounterZone()
 {
     BSExtraData* pextra = GetExtraData(0x74);
     if (pextra)
@@ -3801,17 +3815,17 @@ BGSEncounterZone* FUN_00421c30_shell::ExtraDataList_GetEncounterZone()
 }
 
 struct TESForm;
-struct FUN_00421d20_shell : public ExtraDataList
+struct GetEmittanceSource_Class : public ExtraDataList
 {
     TESForm* ExtraDataList_GetEmittanceSource();
 };
 
 // Looks up extra data of type 0x67 and returns the TESForm pointer stored at offset 0xc, or null if absent.
 // @fnv 0x00421d20
-// src: XBOX_PDB 0x00421d20
+// src: XBOX_RETAIL_PDB 0x00421d20
 // pdb: ExtraDataList::GetEmittanceSource | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-TESForm* FUN_00421d20_shell::ExtraDataList_GetEmittanceSource()
+TESForm* GetEmittanceSource_Class::ExtraDataList_GetEmittanceSource()
 {
     BSExtraData* pextra = GetExtraData(0x67);
     if (pextra)
@@ -3819,17 +3833,17 @@ TESForm* FUN_00421d20_shell::ExtraDataList_GetEmittanceSource()
     return 0;
 }
 
-struct FUN_00421e10_shell : public ExtraDataList
+struct GetMultiBoundRef_Class : public ExtraDataList
 {
     TESObjectREFR* ExtraDataList_GetMultiBoundRef();
 };
 
 // Retrieves extra data of type 0x63 and returns the TESObjectREFR pointer stored at offset 0xc, or null if absent.
 // @fnv 0x00421e10
-// src: COMMUNITY 0x00421e10
+// src: XBOX_RETAIL_PDB 0x00421e10
 // pdb: ExtraDataList::GetMultiBoundRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-TESObjectREFR* FUN_00421e10_shell::ExtraDataList_GetMultiBoundRef()
+TESObjectREFR* GetMultiBoundRef_Class::ExtraDataList_GetMultiBoundRef()
 {
     BSExtraData* pextra = GetExtraData(0x63);
     if (pextra)
@@ -3837,7 +3851,7 @@ TESObjectREFR* FUN_00421e10_shell::ExtraDataList_GetMultiBoundRef()
     return 0;
 }
 
-struct FUN_00421e40_shell : public ExtraDataList
+struct SetMultiBoundRef_Class : public ExtraDataList
 {
     void ExtraDataList_SetMultiBoundRef(TESObjectREFR*);
 };
@@ -3849,11 +3863,11 @@ void* __cdecl operator new(unsigned int);
 
 // Stores apRef in the extra data of type 0x63, creating it if absent, or removes that extra data when apRef is null.
 // @fnv 0x00421e40
-// src: XBOX_PDB 0x00421e40
+// src: XBOX_RETAIL_PDB 0x00421e40
 // pdb: ExtraDataList::SetMultiBoundRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pextra
-void FUN_00421e40_shell::ExtraDataList_SetMultiBoundRef(TESObjectREFR* apRef)
+void SetMultiBoundRef_Class::ExtraDataList_SetMultiBoundRef(TESObjectREFR* apRef)
 {
     if (apRef)
     {
@@ -3896,7 +3910,7 @@ struct Point3Offset
     char m_kOffset[12];
 };
 typedef char _sizecheck_MultiBoundMarkerData[sizeof(Point3Offset) == 12 ? 1 : -1];
-struct FUN_00421f30_shell : public ExtraDataList
+struct SetMultiBoundData_Class : public ExtraDataList
 {
     void ExtraDataList_SetMultiBoundData(Point3Offset*);
 };
@@ -3905,11 +3919,11 @@ void __cdecl Deallocate(void*);
 
 // Stores apData in the 0x62 extra data, replacing and freeing any previous data, or removes that extra when apData is null.
 // @fnv 0x00421f30
-// src: COMMUNITY 0x00421f30
+// src: XBOX_RETAIL_PDB 0x00421f30
 // pdb: ExtraDataList::SetMultiBoundData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apData
 // pdb locals: pextra
-void FUN_00421f30_shell::ExtraDataList_SetMultiBoundData(Point3Offset* apData)
+void SetMultiBoundData_Class::ExtraDataList_SetMultiBoundData(Point3Offset* apData)
 {
     if (apData)
     {
@@ -3937,7 +3951,7 @@ void FUN_00421f30_shell::ExtraDataList_SetMultiBoundData(Point3Offset* apData)
 }
 
 struct BSOcclusionPlane;
-struct FUN_00422120_shell : public ExtraDataList
+struct GetOcclusionPlane_Class : public ExtraDataList
 {
     BSOcclusionPlane* ExtraDataList_GetOcclusionPlane();
 };
@@ -3950,10 +3964,10 @@ struct ExData
 };
 // Retrieves the extra data of type 0x71 and returns its string as a BSOcclusionPlane pointer, or null if absent.
 // @fnv 0x00422120
-// src: XBOX_RETAIL_PDB 0x00422120 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00422120
 // pdb: ExtraDataList::GetOcclusionPlane | ExtraDataList.obj | retail, object-file gap fill, high
 // pdb locals: pextra
-BSOcclusionPlane* FUN_00422120_shell::ExtraDataList_GetOcclusionPlane()
+BSOcclusionPlane* GetOcclusionPlane_Class::ExtraDataList_GetOcclusionPlane()
 {
     ExData* d = (ExData*)GetExtraData(0x71);
     if (d)
@@ -3962,7 +3976,7 @@ BSOcclusionPlane* FUN_00422120_shell::ExtraDataList_GetOcclusionPlane()
 }
 
 struct BSOcclusionPlane;
-struct FUN_00422150_shell : public ExtraDataList
+struct SetOcclusionPlane_Class : public ExtraDataList
 {
     void ExtraDataList_SetOcclusionPlane(BSOcclusionPlane*);
 };
@@ -3972,31 +3986,31 @@ class NiNode;
 // NiNode is incomplete here: call the out-of-line assignment instead of instantiating the canonical inline body.
 template <> NiPointer<NiNode>& NiPointer<NiNode>::operator=(NiNode*);
 
-class FUN_004357a0 : public LegacyExtraData
+class ExtraOcclusionPlane : public LegacyExtraData
 {
   public:
     NiPointer<NiNode> m_spNode;
-    FUN_004357a0();
+    ExtraOcclusionPlane();
 };
 
 // Stores apPlane in the extra data of type 0x71, creating it if missing, or removes that extra data when apPlane is null.
 // @fnv 0x00422150
-// src: XBOX_RETAIL_PDB 0x00422150 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00422150
 // pdb: ExtraDataList::SetOcclusionPlane | ExtraDataList.obj | retail, call graph (shared callers), high
 // pdb params: apPlane
 // pdb locals: pextra
-void FUN_00422150_shell::ExtraDataList_SetOcclusionPlane(BSOcclusionPlane* apPlane)
+void SetOcclusionPlane_Class::ExtraDataList_SetOcclusionPlane(BSOcclusionPlane* apPlane)
 {
     if (apPlane)
     {
-        FUN_004357a0* pextra = (FUN_004357a0*)GetExtraData(0x71);
+        ExtraOcclusionPlane* pextra = (ExtraOcclusionPlane*)GetExtraData(0x71);
         if (pextra)
         {
             pextra->m_spNode = (NiNode*)apPlane;
         }
         else
         {
-            pextra = new FUN_004357a0();
+            pextra = new ExtraOcclusionPlane();
             pextra->m_spNode = (NiNode*)apPlane;
             AddExtra(reinterpret_cast<BSExtraData*>(pextra));
         }
@@ -4007,29 +4021,29 @@ void FUN_00422150_shell::ExtraDataList_SetOcclusionPlane(BSOcclusionPlane* apPla
     }
 }
 
-struct FUN_00422220_shell : public ExtraDataList
+struct SetRadius_Class : public ExtraDataList
 {
     void ExtraDataList_SetRadius(float);
 };
 
 struct ExtraRadius_dummy;
-ExtraRadius_dummy* __fastcall FUN_004222f0(ExtraRadius_dummy*, int, float);
+ExtraRadius_dummy* __fastcall ExtraRadius(ExtraRadius_dummy*, int, float);
 
 struct ExtraRadius_dummy : public LegacyExtraData
 {
     float fRadius;
     ExtraRadius_dummy(float afRadius)
     {
-        FUN_004222f0(this, 0, afRadius);
+        ExtraRadius(this, 0, afRadius);
     }
 };
 
 // @fnv 0x00422220
-// src: XBOX_PDB 0x00422220
+// src: XBOX_RETAIL_PDB 0x00422220
 // pdb: ExtraDataList::SetRadius | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: afRadius
 // pdb locals: pextra
-void FUN_00422220_shell::ExtraDataList_SetRadius(float afRadius)
+void SetRadius_Class::ExtraDataList_SetRadius(float afRadius)
 {
     if (afRadius == 0.0)
     {
@@ -4050,17 +4064,17 @@ void FUN_00422220_shell::ExtraDataList_SetRadius(float afRadius)
     }
 }
 
-struct FUN_00422320_shell : public ExtraDataList
+struct GetRadius_Class : public ExtraDataList
 {
     float ExtraDataList_GetRadius();
 };
 
 // Looks up extra data of type 0x5C and returns the float at offset 0xC, or 0.0 if absent.
 // @fnv 0x00422320
-// src: COMMUNITY 0x00422320
+// src: XBOX_RETAIL_PDB 0x00422320
 // pdb: ExtraDataList::GetRadius | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-float FUN_00422320_shell::ExtraDataList_GetRadius()
+float GetRadius_Class::ExtraDataList_GetRadius()
 {
     BSExtraData* pextra = GetExtraData(0x5C);
     if (pextra)
@@ -4068,7 +4082,7 @@ float FUN_00422320_shell::ExtraDataList_GetRadius()
     return 0.0f;
 }
 
-struct FUN_00422350_shell : public ExtraDataList
+struct SetRadiation_Class : public ExtraDataList
 {
     void SetRadiation(float);
 };
@@ -4077,10 +4091,11 @@ void* __cdecl operator new(unsigned int);
 
 // Sets the radiation extra data to afRadiation, removing it when zero, updating the existing extra, or allocating and adding a new one.
 // @fnv 0x00422350
+// src: XBOX_RETAIL_PDB 0x00422350
 // pdb: ExtraDataList::SetRadiation | ExtraDataList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: afRadiation
 // pdb locals: pextra
-void FUN_00422350_shell::SetRadiation(float afRadiation)
+void SetRadiation_Class::SetRadiation(float afRadiation)
 {
     if (afRadiation == 0.0)
     {
@@ -4152,7 +4167,7 @@ class bhkRagdollController;
 class bhkRigidBody;
 class hkpRigidBody;
 class PlayerCharacter;
-namespace fnv_00422480 {
+namespace fnv_AddFollower {
 
 struct Animation;
 
@@ -4176,7 +4191,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00422480_shell : public ExtraDataList
+struct AddFollower_Class : public ExtraDataList
 {
     void ExtraDataList_AddFollower(Actor*);
 };
@@ -4187,11 +4202,11 @@ extern PlayerCharacter* pPlayer;
 
 // Adds apActor to the ExtraFollower list on this extra data list, creating the ExtraFollower if absent, unless apActor is the player.
 // @fnv 0x00422480
-// src: XBOX_PDB 0x00422480
+// src: XBOX_RETAIL_PDB 0x00422480
 // pdb: ExtraDataList::AddFollower | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: pextra
-void FUN_00422480_shell::ExtraDataList_AddFollower(Actor* apActor)
+void AddFollower_Class::ExtraDataList_AddFollower(Actor* apActor)
 {
     if (apActor == (Actor*)pPlayer)
         return;
@@ -4208,7 +4223,7 @@ void FUN_00422480_shell::ExtraDataList_AddFollower(Actor* apActor)
         ((BSSimpleList<char const*>*)pextra->list)->AddHead((char const*&)apActor);
     }
 }
-}  // namespace fnv_00422480
+}  // namespace fnv_AddFollower
 
 class Actor;
 class ActorMover;
@@ -4260,7 +4275,7 @@ class bhkCharacterController;
 class bhkRagdollController;
 class bhkRigidBody;
 class hkpRigidBody;
-namespace fnv_00422690 {
+namespace fnv_RemoveFollower {
 
 struct Animation;
 
@@ -4284,14 +4299,14 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00422690_shell : public ExtraDataList
+struct RemoveFollower_Class : public ExtraDataList
 {
     void ExtraDataList_RemoveFollower(Actor*);
 };
 
-struct _ref_00905330_s
+struct BSSimpleList_VATS_COMMAND_ref_s
 {
-    void _ref_00905330(Actor**);
+    void BSSimpleList_VATS_COMMAND_ref(Actor**);
 };
 struct _saveload_s
 {
@@ -4306,53 +4321,53 @@ extern _saveload_s* g_TESSaveLoadGame;
 extern _datahandler_s* g_dataHandler;
 
 // @fnv 0x00422690
-// src: XBOX_PDB 0x00422690
+// src: XBOX_RETAIL_PDB 0x00422690
 // pdb: ExtraDataList::RemoveFollower | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: pextra
-void FUN_00422690_shell::ExtraDataList_RemoveFollower(Actor* apActor)
+void RemoveFollower_Class::ExtraDataList_RemoveFollower(Actor* apActor)
 {
     BSExtraData* pextra = this->GetExtraData(0x1d);
     if (pextra)
     {
-        ((_ref_00905330_s*)*(void**)((char*)pextra + 0xc))->_ref_00905330(&apActor);
+        ((BSSimpleList_VATS_COMMAND_ref_s*)*(void**)((char*)pextra + 0xc))->BSSimpleList_VATS_COMMAND_ref(&apActor);
         if (!g_TESSaveLoadGame->GetLoading())
         {
             g_dataHandler->TESDataHandler_GetClearingData();
         }
     }
 }
-}  // namespace fnv_00422690
+}  // namespace fnv_RemoveFollower
 
-struct FUN_004226e0_shell : public TESDataHandler
+struct TESDataHandler_GetClearingData_Class : public TESDataHandler
 {
     bool TESDataHandler_GetClearingData();
 };
 
 // @fnv 0x004226e0
 // src: XBOX_PDB 0x004226e0
-bool FUN_004226e0_shell::TESDataHandler_GetClearingData()
+bool TESDataHandler_GetClearingData_Class::TESDataHandler_GetClearingData()
 {
     return *((bool*)this + 0x61d);
 }
 
-struct FUN_00422700_shell : public ExtraDataList
+struct GetFollowerExtra_Class : public ExtraDataList
 {
     ExtraFollower* ExtraDataList_GetFollowerExtra();
 };
 
 // @fnv 0x00422700
-// src: XBOX_PDB 0x00422700
+// src: XBOX_DEBUG_PDB 0x00422700
 // pdb: ExtraDataList::GetFollowerExtra | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb locals: pextra
-ExtraFollower* FUN_00422700_shell::ExtraDataList_GetFollowerExtra()
+ExtraFollower* GetFollowerExtra_Class::ExtraDataList_GetFollowerExtra()
 {
     ExtraFollower* pextra = reinterpret_cast<ExtraFollower*>(GetExtraData(0x1D));
     return pextra;
 }
 
 struct ExtraRefractionProperty;
-struct FUN_00422820_shell : public ExtraDataList
+struct GetRefractionPropertyExtra_Class : public ExtraDataList
 {
     ExtraRefractionProperty* ExtraDataList_GetRefractionPropertyExtra();
 };
@@ -4362,7 +4377,7 @@ struct FUN_00422820_shell : public ExtraDataList
 // src: XBOX_DEBUG_PDB 0x00422820
 // pdb: ExtraDataList::GetRefractionPropertyExtra | ExtraDataList.obj | debug, call graph (shared callers), high
 // pdb locals: pextra
-ExtraRefractionProperty* FUN_00422820_shell::ExtraDataList_GetRefractionPropertyExtra()
+ExtraRefractionProperty* GetRefractionPropertyExtra_Class::ExtraDataList_GetRefractionPropertyExtra()
 {
     ExtraRefractionProperty* pextra = (ExtraRefractionProperty*)GetExtraData(0x48);
     if (pextra)
@@ -4371,59 +4386,59 @@ ExtraRefractionProperty* FUN_00422820_shell::ExtraDataList_GetRefractionProperty
         return 0;
 }
 
-struct FUN_00422850_shell : public ExtraDataList
+struct SetLastFinishedSequence_Class : public ExtraDataList
 {
     void ExtraDataList_SetLastFinishedSequence(char*);
 };
 
 void __fastcall ExtraDataList_RemoveLastFinishedSequence(void*);
 
-struct FUN_004351d0 : public LegacyExtraData
+struct ExtraLastFinishedSequence_View : public LegacyExtraData
 {
     int unk0C;
-    FUN_004351d0(char*);
+    ExtraLastFinishedSequence_View(char*);
 };
 
 // @fnv 0x00422850
-// src: XBOX_PDB 0x00422850
+// src: XBOX_RETAIL_PDB 0x00422850
 // pdb: ExtraDataList::SetLastFinishedSequence | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apSequenceName
 // pdb locals: plast
-void FUN_00422850_shell::ExtraDataList_SetLastFinishedSequence(char* apSequenceName)
+void SetLastFinishedSequence_Class::ExtraDataList_SetLastFinishedSequence(char* apSequenceName)
 {
     ExtraDataList_RemoveLastFinishedSequence(this);
     if (apSequenceName)
     {
-        FUN_004351d0* plast = new FUN_004351d0(apSequenceName);
+        ExtraLastFinishedSequence_View* plast = new ExtraLastFinishedSequence_View(apSequenceName);
         AddExtra(reinterpret_cast<BSExtraData*>(plast));
     }
 }
 
-struct FUN_00422920_shell : public ExtraDataList
+struct RemoveLastFinishedSequence_Class : public ExtraDataList
 {
     void ExtraDataList_RemoveLastFinishedSequence();
 };
 
 // @fnv 0x00422920
-// src: XBOX_PDB 0x00422920
+// src: XBOX_DEBUG_PDB 0x00422920
 // pdb: ExtraDataList::RemoveLastFinishedSequence | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_00422920_shell::ExtraDataList_RemoveLastFinishedSequence()
+void RemoveLastFinishedSequence_Class::ExtraDataList_RemoveLastFinishedSequence()
 {
     RemoveExtra((unsigned char)0x41);
 }
 
-struct FUN_00422a40_shell : public ExtraDataList
+struct RestoreSavedAnimation_Class : public ExtraDataList
 {
     bool ExtraDataList_RestoreSavedAnimation(TESObjectREFR*);
 };
 
 // If extra data of type 0x42 exists, passes apRef to a sub-buffer call on its field at offset 0xc, clears that field, removes the extra data and returns true.
 // @fnv 0x00422a40
-// src: XBOX_PDB 0x00422a40
+// src: XBOX_RETAIL_PDB 0x00422a40
 // pdb: ExtraDataList::RestoreSavedAnimation | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pextra
-bool FUN_00422a40_shell::ExtraDataList_RestoreSavedAnimation(TESObjectREFR* apRef)
+bool RestoreSavedAnimation_Class::ExtraDataList_RestoreSavedAnimation(TESObjectREFR* apRef)
 {
     BSExtraData* pExtra = GetExtraData(0x42);
     if (pExtra)
@@ -4437,22 +4452,22 @@ bool FUN_00422a40_shell::ExtraDataList_RestoreSavedAnimation(TESObjectREFR* apRe
     return false;
 }
 
-struct FUN_00422aa0_shell : public ExtraDataList
+struct RemoveSavedAnimation_Class : public ExtraDataList
 {
     void ExtraDataList_RemoveSavedAnimation();
 };
 
 // @fnv 0x00422aa0
-// src: XBOX_PDB 0x00422aa0
+// src: XBOX_DEBUG_PDB 0x00422aa0
 // pdb: ExtraDataList::RemoveSavedAnimation | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_00422aa0_shell::ExtraDataList_RemoveSavedAnimation()
+void RemoveSavedAnimation_Class::ExtraDataList_RemoveSavedAnimation()
 {
     RemoveExtra((unsigned char)0x42);
 }
 
 class TESForm;
-namespace fnv_00422bc0 {
-struct FUN_00422bc0_shell : public ExtraDataList
+namespace fnv_RestoreSavedHavokData {
+struct RestoreSavedHavokData_Class : public ExtraDataList
 {
     bool ExtraDataList_RestoreSavedHavokData(TESObjectREFR*);
 };
@@ -4460,11 +4475,11 @@ struct FUN_00422bc0_shell : public ExtraDataList
 
 // Finds extra data of type 0x3D, loads its Havok data onto apRef, clears the field, removes the extra data and returns true if found.
 // @fnv 0x00422bc0
-// src: XBOX_PDB 0x00422bc0
+// src: XBOX_RETAIL_PDB 0x00422bc0
 // pdb: ExtraDataList::RestoreSavedHavokData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pextra
-bool FUN_00422bc0_shell::ExtraDataList_RestoreSavedHavokData(TESObjectREFR* apRef)
+bool RestoreSavedHavokData_Class::ExtraDataList_RestoreSavedHavokData(TESObjectREFR* apRef)
 {
     BSExtraData* pextra = GetExtraData(0x3D);
     if (pextra)
@@ -4477,7 +4492,7 @@ bool FUN_00422bc0_shell::ExtraDataList_RestoreSavedHavokData(TESObjectREFR* apRe
     }
     return false;
 }
-}  // namespace fnv_00422bc0
+}  // namespace fnv_RestoreSavedHavokData
 
 // @fnv 0x004280f0
 bool FormChangeMask::ContainsAnyFlags(int aiFlags)
@@ -4485,19 +4500,19 @@ bool FormChangeMask::ContainsAnyFlags(int aiFlags)
     return (flags & aiFlags) ? true : false;
 }
 
-struct FUN_0042cde0_shell : public InventoryChanges
+struct InventoryChanges_View : public InventoryChanges
 {
     bool InventoryChanges_IsEmpty();
 };
 
-bool __fastcall _ref_008256d0(void*);
+bool __fastcall IsEmpty_008256d0(void*);
 
 // @fnv 0x0042cde0
-// src: XBOX_PDB 0x0042cde0
+// src: XBOX_DEBUG_PDB 0x0042cde0
 // pdb: InventoryChanges::IsEmpty | ExtraDataList.obj | debug, upstream name already matches, high
-bool FUN_0042cde0_shell::InventoryChanges_IsEmpty()
+bool InventoryChanges_View::InventoryChanges_IsEmpty()
 {
-    return _ref_008256d0(*reinterpret_cast<void**>(this));
+    return IsEmpty_008256d0(*reinterpret_cast<void**>(this));
 }
 
 class Actor;
@@ -4505,7 +4520,7 @@ class BGSReconstructFormsInAllFilesMap;
 class BGSSaveLoadChangesMap;
 class IDebugText;
 class TESForm;
-namespace fnv_0042ce10 {
+namespace fnv_BGSSaveLoadGame_GetSaveGameLoading {
 
 struct SaveLoadFile;
 struct FormIDConverter;
@@ -4522,18 +4537,18 @@ struct blob4
 typedef char _sizecheck_BGSSaveLoadGame[sizeof(BGSSaveLoadGame) == 588 ? 1 : -1];
 #endif
 #line 4473
-struct FUN_0042ce10_shell : public BGSSaveLoadGame
+struct BGSSaveLoadGame_GetSaveGameLoading_Class : public BGSSaveLoadGame
 {
     bool BGSSaveLoadGame_GetSaveGameLoading();
 };
 
 // @fnv 0x0042ce10
 // src: XBOX_PDB 0x0042ce10
-bool FUN_0042ce10_shell::BGSSaveLoadGame_GetSaveGameLoading()
+bool BGSSaveLoadGame_GetSaveGameLoading_Class::BGSSaveLoadGame_GetSaveGameLoading()
 {
     return (iGlobalFlags & 2) ? true : false;
 }
-}  // namespace fnv_0042ce10
+}  // namespace fnv_BGSSaveLoadGame_GetSaveGameLoading
 
 // The original change-mask ABI writes to caller-owned storage. Keep those values
 // outside automatic FormChangeMask lifetimes, which now have a shared destructor.
@@ -4561,7 +4576,7 @@ class TESForm;
 class TESTopic;
 class TESTopicInfo;
 class hkVector4;
-namespace fnv_0042d9e0 {
+namespace fnv_FinishLoadGame {
 
 struct SaveLoadFile;
 
@@ -4580,25 +4595,25 @@ typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : 
 typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
 #endif
 #line 4523
-struct FUN_0042d9e0_shell : public ExtraDataList
+struct FinishLoadGame_Class : public ExtraDataList
 {
     void ExtraDataList_FinishLoadGame(BGSLoadFormBuffer*);
 };
 
-extern unsigned int DAT_01183f04;
-extern unsigned int DAT_01183dfc;
+extern unsigned int g_uiExtraChangeFlag_117;
+extern unsigned int g_uiExtraChangeFlag_51;
 void __cdecl MobileObject_SayToCallBack(unsigned int, bool);
 
 
 // @fnv 0x0042d9e0
-// src: XBOX_PDB 0x0042d9e0
+// src: XBOX_RETAIL_PDB 0x0042d9e0
 // pdb: ExtraDataList::FinishLoadGame | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: pref, pextraSayToTopicInfo, pextraNonActorMagicTarget
-void FUN_0042d9e0_shell::ExtraDataList_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void FinishLoadGame_Class::ExtraDataList_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESObjectREFR* pref = apLoadGameBuffer->GetReference();
-    if (reinterpret_cast<FormChangeMask*>(&reinterpret_cast<ChangeFlagBufferAccess*>(apLoadGameBuffer)->ReadChangeFlags())->operator()(DAT_01183f04))
+    if (reinterpret_cast<FormChangeMask*>(&reinterpret_cast<ChangeFlagBufferAccess*>(apLoadGameBuffer)->ReadChangeFlags())->operator()(g_uiExtraChangeFlag_117))
     {
         BSExtraData* pextraSayToTopicInfo = GetExtraData(0x75);
         if (pextraSayToTopicInfo && pref)
@@ -4622,7 +4637,7 @@ void FUN_0042d9e0_shell::ExtraDataList_FinishLoadGame(BGSLoadFormBuffer* apLoadG
     }
     if (pref)
     {
-        if (reinterpret_cast<FormChangeMask*>(&reinterpret_cast<ChangeFlagBufferAccess*>(apLoadGameBuffer)->ReadChangeFlags())->operator()(DAT_01183dfc))
+        if (reinterpret_cast<FormChangeMask*>(&reinterpret_cast<ChangeFlagBufferAccess*>(apLoadGameBuffer)->ReadChangeFlags())->operator()(g_uiExtraChangeFlag_51))
         {
             BSExtraData* pextraNonActorMagicTarget = GetExtraData(0x33);
             if (pextraNonActorMagicTarget)
@@ -4633,21 +4648,21 @@ void FUN_0042d9e0_shell::ExtraDataList_FinishLoadGame(BGSLoadFormBuffer* apLoadG
         }
     }
 }
-}  // namespace fnv_0042d9e0
+}  // namespace fnv_FinishLoadGame
 
 struct TESForm;
 struct TESModel;
-struct FUN_0042e250_shell : public ExtraDataList
+struct GetModelSwap_Class : public ExtraDataList
 {
     TESModel* ExtraDataList_GetModelSwap();
 };
 
 // Retrieves the extra data of type 0x5b and returns the TESModel pointer stored at offset 0xc, or null if absent.
 // @fnv 0x0042e250
-// src: XBOX_PDB 0x0042e250
+// src: XBOX_RETAIL_PDB 0x0042e250
 // pdb: ExtraDataList::GetModelSwap | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-TESModel* FUN_0042e250_shell::ExtraDataList_GetModelSwap()
+TESModel* GetModelSwap_Class::ExtraDataList_GetModelSwap()
 {
     BSExtraData* pextra = GetExtraData(0x5b);
     if (pextra)
@@ -4655,7 +4670,7 @@ TESModel* FUN_0042e250_shell::ExtraDataList_GetModelSwap()
     return 0;
 }
 
-struct FUN_0042e2a0_shell : public ExtraDataList
+struct GetNavMeshPortal_Class : public ExtraDataList
 {
     ExtraNavMeshPortal* ExtraDataList_GetNavMeshPortal();
 };
@@ -4664,23 +4679,23 @@ struct FUN_0042e2a0_shell : public ExtraDataList
 // src: XBOX_DEBUG_PDB 0x0042e2a0
 // pdb: ExtraDataList::GetNavMeshPortal | ExtraDataList.obj | debug, call graph (shared callers), high
 // pdb locals: pextra
-ExtraNavMeshPortal* FUN_0042e2a0_shell::ExtraDataList_GetNavMeshPortal()
+ExtraNavMeshPortal* GetNavMeshPortal_Class::ExtraDataList_GetNavMeshPortal()
 {
     ExtraNavMeshPortal* pextra = reinterpret_cast<ExtraNavMeshPortal*>(GetExtraData(0x5a));
     return pextra;
 }
 
-struct FUN_0042e560_shell : public ExtraDataList
+struct GetWeaponModFlags_Class : public ExtraDataList
 {
     unsigned char ExtraDataList_GetWeaponModFlags();
 };
 
-// Gets the extra data of type 0x8D and returns the result of its FUN_00424940 call, or 0 if absent.
+// Gets the extra data of type 0x8D and returns the result of its InterfaceManager_GetMenuMode call, or 0 if absent.
 // @fnv 0x0042e560
-// src: XBOX_PDB 0x0042e560
+// src: XBOX_RETAIL_PDB 0x0042e560
 // pdb: ExtraDataList::GetWeaponModFlags | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-unsigned char FUN_0042e560_shell::ExtraDataList_GetWeaponModFlags()
+unsigned char GetWeaponModFlags_Class::ExtraDataList_GetWeaponModFlags()
 {
     BGSSaveLoadManager* pExtra = (BGSSaveLoadManager*)GetExtraData(0x8D);
     if (pExtra)
@@ -4695,7 +4710,7 @@ unsigned char FUN_0042e560_shell::ExtraDataList_GetWeaponModFlags()
 
 struct TESActorBase;
 struct TESFaction;
-struct FUN_0042e760_shell : public ExtraDataList
+struct AddFactionChangesExtra_Class : public ExtraDataList
 {
     void ExtraDataList_AddFactionChangesExtra();
 };
@@ -4704,10 +4719,10 @@ void* __cdecl operator new(unsigned int);
 
 // Retrieves the extra data of type 0x5e, creating and adding a new ExtraFactionChanges if none exists.
 // @fnv 0x0042e760
-// src: XBOX_PDB 0x0042e760
+// src: XBOX_RETAIL_PDB 0x0042e760
 // pdb: ExtraDataList::AddFactionChangesExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-void FUN_0042e760_shell::ExtraDataList_AddFactionChangesExtra()
+void AddFactionChangesExtra_Class::ExtraDataList_AddFactionChangesExtra()
 {
     ExtraFactionChanges* pextra = (ExtraFactionChanges*)GetExtraData(0x5e);
     if (!pextra)
@@ -4719,23 +4734,23 @@ void FUN_0042e760_shell::ExtraDataList_AddFactionChangesExtra()
 
 struct TESActorBase;
 struct TESFaction;
-struct FUN_0042e800_shell : public ExtraDataList
+struct GetFactionChangesExtra_Class : public ExtraDataList
 {
     ExtraFactionChanges* ExtraDataList_GetFactionChangesExtra();
 };
 
 // @fnv 0x0042e800
-// src: XBOX_PDB 0x0042e800
+// src: XBOX_DEBUG_PDB 0x0042e800
 // pdb: ExtraDataList::GetFactionChangesExtra | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb locals: pextra
-ExtraFactionChanges* FUN_0042e800_shell::ExtraDataList_GetFactionChangesExtra()
+ExtraFactionChanges* GetFactionChangesExtra_Class::ExtraDataList_GetFactionChangesExtra()
 {
     ExtraFactionChanges* pextra = reinterpret_cast<ExtraFactionChanges*>(GetExtraData(0x5E));
     return pextra;
 }
 
 
-struct FUN_0042eb40_shell : public ExtraDataList
+struct GetAmmoExtra_Class : public ExtraDataList
 {
     ExtraAmmo* ExtraDataList_GetAmmoExtra();
 };
@@ -4744,7 +4759,7 @@ struct FUN_0042eb40_shell : public ExtraDataList
 // src: XBOX_DEBUG_PDB 0x0042eb40
 // pdb: ExtraDataList::GetAmmoExtra | ExtraDataList.obj | debug, call graph, high
 // pdb locals: pextra
-ExtraAmmo* FUN_0042eb40_shell::ExtraDataList_GetAmmoExtra()
+ExtraAmmo* GetAmmoExtra_Class::ExtraDataList_GetAmmoExtra()
 {
     ExtraAmmo* pextra = reinterpret_cast<ExtraAmmo*>(GetExtraData(0x6e));
     return pextra;
@@ -4752,7 +4767,7 @@ ExtraAmmo* FUN_0042eb40_shell::ExtraDataList_GetAmmoExtra()
 
 struct TESTopic;
 struct TESTopicInfo;
-struct FUN_0042edb0_shell : public ExtraDataList
+struct RemoveSayToInfoExtra_Class : public ExtraDataList
 {
     void ExtraDataList_RemoveSayToInfoExtra();
 };
@@ -4761,12 +4776,12 @@ struct HX2edb0
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, int);
 };
-// Retrieves the extra data of type 0x75 and, if present, calls FUN_00410020 with it and 1.
+// Retrieves the extra data of type 0x75 and, if present, calls RemoveExtra with it and 1.
 // @fnv 0x0042edb0
-// src: XBOX_PDB 0x0042edb0
+// src: XBOX_RETAIL_PDB 0x0042edb0
 // pdb: ExtraDataList::RemoveSayToInfoExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-void FUN_0042edb0_shell::ExtraDataList_RemoveSayToInfoExtra()
+void RemoveSayToInfoExtra_Class::ExtraDataList_RemoveSayToInfoExtra()
 {
     BSExtraData* pextra = GetExtraData(0x75);
     if (pextra)
@@ -4775,33 +4790,33 @@ void FUN_0042edb0_shell::ExtraDataList_RemoveSayToInfoExtra()
 
 struct TESTopic;
 struct TESTopicInfo;
-struct FUN_0042ede0_shell : public ExtraDataList
+struct GetSayToExtra_Class : public ExtraDataList
 {
     ExtraSayToTopicInfo* ExtraDataList_GetSayToExtra();
 };
 
 // @fnv 0x0042ede0
-// src: XBOX_PDB 0x0042ede0
+// src: XBOX_DEBUG_PDB 0x0042ede0
 // pdb: ExtraDataList::GetSayToExtra | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb locals: pextra
-ExtraSayToTopicInfo* FUN_0042ede0_shell::ExtraDataList_GetSayToExtra()
+ExtraSayToTopicInfo* GetSayToExtra_Class::ExtraDataList_GetSayToExtra()
 {
     ExtraSayToTopicInfo* pextra = reinterpret_cast<ExtraSayToTopicInfo*>(GetExtraData(0x75));
     return pextra;
 }
 
 struct WaterZone;
-struct FUN_0042f1d0_shell : public ExtraDataList
+struct QWaterZoneMap_Class : public ExtraDataList
 {
     void* ExtraDataList_GetWaterZoneMap();
 };
 
 // Retrieves the extra data entry with type 0x7e and returns a pointer to its payload at offset 0xc, or null if absent.
 // @fnv 0x0042f1d0
-// src: COMMUNITY 0x0042f1d0
+// src: XBOX_DEBUG_PDB 0x0042f1d0
 // pdb: ExtraDataList::QWaterZoneMap | ExtraDataList.obj | debug, call graph (shared callers), high
 // pdb locals: pextra
-void* FUN_0042f1d0_shell::ExtraDataList_GetWaterZoneMap()
+void* QWaterZoneMap_Class::ExtraDataList_GetWaterZoneMap()
 {
     BSExtraData* pextra = GetExtraData(0x7e);
     if (!pextra)
@@ -4811,7 +4826,7 @@ void* FUN_0042f1d0_shell::ExtraDataList_GetWaterZoneMap()
     return (char*)pextra + 0xc;
 }
 
-struct FUN_0042f3d0_shell : public ExtraDataList
+struct GetPatrolRefCanBeUsedBy_Class : public ExtraDataList
 {
     bool ExtraDataList_GetPatrolRefCanBeUsedBy(void*);
 };
@@ -4823,11 +4838,11 @@ struct ExtraPatrolRefInUseData_shell
 
 // Looks up the extra data of type 0x88 and returns true if it is absent or its check against apUser succeeds, otherwise false.
 // @fnv 0x0042f3d0
-// src: XBOX_PDB 0x0042f3d0
+// src: XBOX_RETAIL_PDB 0x0042f3d0
 // pdb: ExtraDataList::GetPatrolRefCanBeUsedBy | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apUser
 // pdb locals: pextra
-bool FUN_0042f3d0_shell::ExtraDataList_GetPatrolRefCanBeUsedBy(void* apUser)
+bool GetPatrolRefCanBeUsedBy_Class::ExtraDataList_GetPatrolRefCanBeUsedBy(void* apUser)
 {
     ExtraPatrolRefInUseData_shell* pextra = (ExtraPatrolRefInUseData_shell*)GetExtraData(0x88);
     if (!pextra)
@@ -4841,20 +4856,21 @@ bool FUN_0042f3d0_shell::ExtraDataList_GetPatrolRefCanBeUsedBy(void* apUser)
     return false;
 }
 
-struct AC_0042f730
+struct ActorCause_AC
 {
     void ActorCause_IncRefCount();
 };
-struct S_0042f730
+struct NiPointer_ActorCause
 {
-    AC_0042f730* m_pObject;
-    S_0042f730* SetObject(AC_0042f730* pObject);
+    ActorCause_AC* m_pObject;
+    NiPointer_ActorCause* SetObject(ActorCause_AC* pObject);
 };
-// Stores pObject in m_pObject and, if it is non-null, calls FUN_0044bbc0 on it; returns this.
+// Stores pObject in m_pObject and, if it is non-null, calls IncRefCount on it; returns this.
 // @fnv 0x0042f730
+// src: XBOX_DEBUG_PDB 0x0042f730
 // pdb: NiPointer<ActorCause>::NiPointer<ActorCause> | ExtraDataList.obj | debug, call graph, medium
 // pdb params: pObject
-S_0042f730* S_0042f730::SetObject(AC_0042f730* pObject)
+NiPointer_ActorCause* NiPointer_ActorCause::SetObject(ActorCause_AC* pObject)
 {
     m_pObject = pObject;
     if (m_pObject)
@@ -4862,46 +4878,46 @@ S_0042f730* S_0042f730::SetObject(AC_0042f730* pObject)
     return this;
 }
 
-extern int DAT_010159d4;
-struct Y0042f7d0
+extern int BSSimpleArray_VNavMeshPtr_vtable;
+struct BSSimpleArray_NavMeshPtr_1024_Y
 {
     void* vt;
-    void FUN_0042fcb0(int, int);
-    Y0042f7d0* BSSimpleArray_NavMeshPtr_1024_BSSimpleArray_NavMeshPtr_1024(int a);
+    void InitialSetup(int, int);
+    BSSimpleArray_NavMeshPtr_1024_Y* BSSimpleArray_NavMeshPtr_1024_BSSimpleArray_NavMeshPtr_1024(int a);
 };
-// Sets the vtable pointer to DAT_010159d4, calls FUN_0042fcb0 with the argument twice, and returns this.
+// Sets the vtable pointer to BSSimpleArray_VNavMeshPtr_vtable, calls InitialSetup with the argument twice, and returns this.
 // @fnv 0x0042f7d0
-// src: COMMUNITY 0x0042f7d0
+// src: GUESS 0x0042f7d0 (confidence: high)
 // pdb: BSSimpleArray<NavMeshPtr,1024>::BSSimpleArray<NavMeshPtr,1024> | ExtraDataList.obj | debug, object-file run extension, low
 // pdb params: aiInitialSize
-Y0042f7d0* Y0042f7d0::BSSimpleArray_NavMeshPtr_1024_BSSimpleArray_NavMeshPtr_1024(int a)
+BSSimpleArray_NavMeshPtr_1024_Y* BSSimpleArray_NavMeshPtr_1024_Y::BSSimpleArray_NavMeshPtr_1024_BSSimpleArray_NavMeshPtr_1024(int a)
 {
-    vt = &DAT_010159d4;
-    FUN_0042fcb0(a, a);
+    vt = &BSSimpleArray_VNavMeshPtr_vtable;
+    InitialSetup(a, a);
     return this;
 }
 
-extern int DAT_010159d4;
+extern int BSSimpleArray_VNavMeshPtr_vtable;
 
-struct Dummy0042f800
+struct BSSimpleArray_NiPoint3_1024_Dummy
 {
-    void FUN_0042fcb0(int, int);
+    void InitialSetup(int, int);
 };
 
-// Sets the object's vtable pointer to DAT_010159d4, calls FUN_0042fcb0 with 0, 0, and returns the object.
+// Sets the object's vtable pointer to BSSimpleArray_VNavMeshPtr_vtable, calls InitialSetup with 0, 0, and returns the object.
 // @fnv 0x0042f800
-// src: GUESS 0x0042f800 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0042f800
 // pdb: BSSimpleArray<NavMeshPtr,1024>::BSSimpleArray<NavMeshPtr,1024> | ExtraDataList.obj | debug, call graph, high
-void* __fastcall Object_ProcessAndReturnValue_0042f800(int** aiInitialSize)
+void* __fastcall BSSimpleArray_NavMeshPtr_1024_Construct(int** aiInitialSize)
 {
-    *aiInitialSize = &DAT_010159d4;
-    reinterpret_cast<Dummy0042f800*>(aiInitialSize)->FUN_0042fcb0(0, 0);
+    *aiInitialSize = &BSSimpleArray_VNavMeshPtr_vtable;
+    reinterpret_cast<BSSimpleArray_NiPoint3_1024_Dummy*>(aiInitialSize)->InitialSetup(0, 0);
     return aiInitialSize;
 }
 
-extern int DAT_010159d4;
+extern int BSSimpleArray_VNavMeshPtr_vtable;
 
-struct FUN_0042f830_struct
+struct BSSimpleArray_NavMeshPtr_1024_struct
 {
     int vftable;
     void BSSimpleArray_NavMeshPtr_1024_Clear(unsigned char);
@@ -4910,9 +4926,9 @@ struct FUN_0042f830_struct
 // @fnv 0x0042f830
 // src: XBOX_DEBUG_PDB 0x0042f830
 // pdb: BSSimpleArray<NavMeshPtr,1024>::~BSSimpleArray<NavMeshPtr,1024> | ExtraDataList.obj | debug, call graph, high
-void __fastcall BSSimpleArray_NavMeshPtr_1024_dtor(FUN_0042f830_struct* pThis)
+void __fastcall BSSimpleArray_NavMeshPtr_1024_dtor(BSSimpleArray_NavMeshPtr_1024_struct* pThis)
 {
-    pThis->vftable = (int)&DAT_010159d4;
+    pThis->vftable = (int)&BSSimpleArray_VNavMeshPtr_vtable;
     pThis->BSSimpleArray_NavMeshPtr_1024_Clear(1);
 }
 
@@ -4920,7 +4936,7 @@ struct S2f850
 {
     int pad0;
     NavMeshPtr* data;
-    unsigned int FUN_00761540();
+    unsigned int ReserveIndex();
     void BSSimpleArray_NavMeshPtr_1024_ConstructItems(NavMeshPtr*, int);
     unsigned int AppendValue(const NavMeshPtr& aValue);
 };
@@ -4930,22 +4946,22 @@ struct S2f850
 // pdb params: ptr
 unsigned int S2f850::AppendValue(const NavMeshPtr& aValue)
 {
-    unsigned int iElementIndex = FUN_00761540();
+    unsigned int iElementIndex = ReserveIndex();
     BSSimpleArray_NavMeshPtr_1024_ConstructItems(&data[iElementIndex], 1);
     data[iElementIndex] = aValue;
     return iElementIndex;
 }
 
-struct S0042fa20
+struct NavMeshPtr_View
 {
     void NiPointer_NavMesh_NiPointer_NavMesh(int);
-    S0042fa20* NavMeshPtr_NavMeshPtr(int ptr);
+    NavMeshPtr_View* NavMeshPtr_NavMeshPtr(int ptr);
 };
 // @fnv 0x0042fa20
-// src: COMMUNITY 0x0042fa20
+// src: XBOX_DEBUG_PDB 0x0042fa20
 // pdb: NavMeshPtr::NavMeshPtr | ExtraDataList.obj | debug, call graph, high
 // pdb params: ptr
-S0042fa20* S0042fa20::NavMeshPtr_NavMeshPtr(int ptr)
+NavMeshPtr_View* NavMeshPtr_View::NavMeshPtr_NavMeshPtr(int ptr)
 {
     NiPointer_NavMesh_NiPointer_NavMesh(ptr);
     return this;
@@ -4954,32 +4970,32 @@ S0042fa20* S0042fa20::NavMeshPtr_NavMeshPtr(int ptr)
 void __fastcall Object_ReleaseReferencedObject(void* pThis);
 
 // @fnv 0x0042fa40
-// src: GUESS 0x0042fa40 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0042fa40
 // pdb: NavMeshPtr::~NavMeshPtr | ExtraDataList.obj | debug, call graph, medium
-void __fastcall Object_ForwardCall_0042fa40(void* pThis)
+void __fastcall NavMeshPtr_Destruct(void* pThis)
 {
     Object_ReleaseReferencedObject(pThis);
 }
 
-namespace fnv_00458b50 {
+namespace fnv_GetFullText {
 void __fastcall Object_ReleaseReferencedObject(void* pThis);
 
 // @fnv 0x00458b50
-// src: XBOX_PDB 0x00458b50
+// src: XBOX_DEBUG_PDB 0x00458b50
 // pdb: AnimatingText::GetFullText | ComputersMenu.obj | debug, upstream name already matches, high
 void __fastcall AnimatingText_GetFullText(void* pThis)
 {
     Object_ReleaseReferencedObject(pThis);
 }
-}  // namespace fnv_00458b50
+}  // namespace fnv_GetFullText
 
-double __cdecl FUN_00ec9f30(double);
+double __cdecl Cosine(double);
 
 // @fnv 0x004e4490
-// src: XBOX_PDB 0x004e4490
-float __cdecl cosf_004e4490(float _X)
+// src: GUESS 0x004e4490 (confidence: high)
+float __cdecl CosineFloat(float _X)
 {
-    return static_cast<float>(FUN_00ec9f30(_X));
+    return static_cast<float>(Cosine(_X));
 }
 
 #include "../../include/TESSaveLoadGame.h"
@@ -4992,7 +5008,7 @@ class NiTexture;
 class NumericIDBufferMap;
 class TESForm;
 class TESWorldSpace;
-namespace fnv_004fd3c0 {
+namespace fnv_BGSProjectile_GetExplosion {
 struct ChangeData;
 struct CellReferenceChangeData;
 struct CellChangesMap;
@@ -5014,7 +5030,7 @@ struct blob12
 typedef char _sizecheck_TESSaveLoadGame[sizeof(TESSaveLoadGame) == 456 ? 1 : -1];
 #endif
 #line 4953
-struct FUN_004fd3c0_shell : public TESSaveLoadGame
+struct BGSProjectile_GetExplosion_Class : public TESSaveLoadGame
 {
     FormRecordMetadata* BGSProjectile_GetExplosion();
 };
@@ -5025,9 +5041,9 @@ FormRecordMetadata* __fastcall BGSProjectile_GetExplosion(TESSaveLoadGame* _this
 {
     return *(FormRecordMetadata**)((char*)_this + 0x84);
 }
-}  // namespace fnv_004fd3c0
+}  // namespace fnv_BGSProjectile_GetExplosion
 
-struct FUN_00546ac0_shell : public TESObjectCELL
+struct GetOwnershipRank_Class : public TESObjectCELL
 {
     int TESObjectCELL_GetOwnershipRank();
 };
@@ -5035,12 +5051,12 @@ struct FUN_00546ac0_shell : public TESObjectCELL
 int __fastcall ExtraDataList_GetRank(BSSimpleList<TESImageSpaceModifier*>*);
 
 // @fnv 0x00546ac0
-// src: XBOX_PDB 0x00546ac0
+// src: XBOX_RETAIL_PDB 0x00546ac0
 // pdb: TESObjectCELL::GetOwnershipRank | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb locals: irank
-int FUN_00546ac0_shell::TESObjectCELL_GetOwnershipRank()
+int GetOwnershipRank_Class::TESObjectCELL_GetOwnershipRank()
 {
-    int irank = ExtraDataList_GetRank(((FUN_004610d0_shell*)this)->GetTESImageSpaceModifierList());
+    int irank = ExtraDataList_GetRank(((GetExtraDataList_Class*)this)->GetTESImageSpaceModifierList());
     if (irank == -1)
         return 0;
     else
@@ -5066,7 +5082,7 @@ class TESLevSpell;
 class TESObjectARMO;
 class TESObjectCLOT;
 class TESObjectWEAP;
-namespace fnv_0056af40 {
+namespace fnv_IsLeveledCreature {
 struct PackedRecordData;
 
 struct BipedAnim;
@@ -5092,7 +5108,7 @@ struct blob12
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 5027
-struct FUN_0056af40_shell : public TESObjectREFR
+struct IsLeveledCreature_Class : public TESObjectREFR
 {
     bool TESObjectREFR_IsLeveledCreature();
 };
@@ -5100,10 +5116,10 @@ struct FUN_0056af40_shell : public TESObjectREFR
 bool __fastcall ExtraDataList_HasLevCreaCalced(ExtraDataList* pThis);
 
 // @fnv 0x0056af40
-// src: XBOX_PDB 0x0056af40
+// src: XBOX_RETAIL_PDB 0x0056af40
 // pdb: TESObjectREFR::IsLeveledCreature | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: bretval, pactor
-bool FUN_0056af40_shell::TESObjectREFR_IsLeveledCreature()
+bool IsLeveledCreature_Class::TESObjectREFR_IsLeveledCreature()
 {
     bool bretval = false;
     TESObject* pactor;
@@ -5124,12 +5140,12 @@ bool FUN_0056af40_shell::TESObjectREFR_IsLeveledCreature()
     }
     return bretval;
 }
-}  // namespace fnv_0056af40
+}  // namespace fnv_IsLeveledCreature
 
 float __cdecl cos(float);
 
 // @fnv 0x005b9e80
-// src: XBOX_PDB 0x005b9e80
+// src: XBOX_DEBUG_PDB 0x005b9e80
 // pdb: NiCos | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb params: fRadians
 float NiCos(float fRadians)
@@ -5137,15 +5153,15 @@ float NiCos(float fRadians)
     return cos(fRadians);
 }
 
-float __cdecl sin_004e44b0(float);
+float __cdecl PFSin(float);
 
 // @fnv 0x005c53d0
-// src: XBOX_PDB 0x005c53d0
+// src: XBOX_DEBUG_PDB 0x005c53d0
 // pdb: NiSin | ExtraDataList.obj | debug, call graph (shared callers), medium
 // pdb params: fRadians
-float NiSin_005c53d0(float fRadians)
+float NiSin(float fRadians)
 {
-    return sin_004e44b0(fRadians);
+    return PFSin(fRadians);
 }
 
 #include "../../include/CreatureSounds.h"
@@ -5177,7 +5193,7 @@ class NiQuaternion;
 class TESBoundObject;
 class TESForm;
 class hkVector4;
-namespace fnv_007af430 {
+namespace fnv_BGSSaveFormBuffer_GetForm {
 struct SaveLoadFile;
 
 struct blob4
@@ -5191,80 +5207,80 @@ typedef char _sizecheck_BGSSaveGameBuffer[sizeof(BGSSaveGameBuffer) == 20 ? 1 : 
 typedef char _sizecheck_BGSSaveFormBuffer[sizeof(BGSSaveFormBuffer) == 36 ? 1 : -1];
 #endif
 #line 5122
-struct FUN_007af430_shell : public TESObjectREFR
+struct BGSSaveFormBuffer_GetForm_Class : public TESObjectREFR
 {
     TESBoundObject* BGSSaveFormBuffer_GetForm();
 };
 
 // @fnv 0x007af430
 // src: XBOX_PDB 0x007af430
-TESBoundObject* FUN_007af430_shell::BGSSaveFormBuffer_GetForm()
+TESBoundObject* BGSSaveFormBuffer_GetForm_Class::BGSSaveFormBuffer_GetForm()
 {
     return *(TESBoundObject**)((char*)this + 0x20);
 }
-}  // namespace fnv_007af430
+}  // namespace fnv_BGSSaveFormBuffer_GetForm
 
-struct _FUN_00822510_Class
+struct Check_Class
 {
     int m_pObject;
     bool operator==(int pObject) const;
 };
-static bool (__thiscall _FUN_00822510_Class::*_FUN_00822510_ref)(int) const = &_FUN_00822510_Class::operator==;
+static bool (__thiscall Check_Class::*Check_ref)(int) const = &Check_Class::operator==;
 
 // @0x00822510
 // @fnv 0x00822510
-bool _FUN_00822510_Class::operator==(int pObject) const
+bool Check_Class::operator==(int pObject) const
 {
     return m_pObject == pObject;
 }
 
-int* __fastcall _ref_006815c0(void* thisPtr);
-void* __fastcall _ref_00726070(void* thisPtr);
+int* __fastcall GetItem_ref_006815c0(void* thisPtr);
+void* __fastcall BSstrcat_00726070_2(void* thisPtr);
 
-struct FUN_0087fd20_Class
+struct ClearDispositionModifiers_Class
 {
     char pad[0xfc];
     BSSimpleList<int> list;
 };
 
 // @fnv 0x0087fd20
-// src: XBOX_PDB 0x0087fd20
+// src: XBOX_RETAIL_PDB 0x0087fd20
 // pdb: Actor::ClearDispositionModifiers | Actor.obj | retail, upstream name already matches, high
 // pdb locals: plist, pmod
-void __fastcall Actor_ClearDispositionModifiers(FUN_0087fd20_Class* pThis)
+void __fastcall Actor_ClearDispositionModifiers(ClearDispositionModifiers_Class* pThis)
 {
     void* pCurrentElementNext = &pThis->list;
-    while (pCurrentElementNext && *_ref_006815c0(pCurrentElementNext))
+    while (pCurrentElementNext && *GetItem_ref_006815c0(pCurrentElementNext))
     {
-        int* pmod = reinterpret_cast<int*>(*_ref_006815c0(pCurrentElementNext));
+        int* pmod = reinterpret_cast<int*>(*GetItem_ref_006815c0(pCurrentElementNext));
         delete pmod;
-        pCurrentElementNext = _ref_00726070(pCurrentElementNext);
+        pCurrentElementNext = BSstrcat_00726070_2(pCurrentElementNext);
     }
     pThis->list.RemoveAll();
 }
 
-struct FUN_009611e0_shell : public TESPackage
+struct NiAVObject_GetParent_Class_009611e0 : public TESPackage
 {
     int NiAVObject_GetParent();
 };
 
 // @fnv 0x009611e0
 // src: COMMUNITY 0x009611e0
-int FUN_009611e0_shell::NiAVObject_GetParent()
+int NiAVObject_GetParent_Class_009611e0::NiAVObject_GetParent()
 {
     return *(int*)((char*)this + 0x18);
 }
 
-struct Arr_009f2b30
+struct NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_Arr
 {
     unsigned int& GetAt(unsigned int);
     unsigned int GetFlags();
 };
-struct ER_009f2b30
+struct ExtraDataList_ER
 {
     void ExtraDataList_SetPatrolRefInUse(int);
 };
-struct P_009f2b30
+struct PatrolActorPackageData_P
 {
     char pad[0x1c];
     char arr[0x18];
@@ -5272,21 +5288,21 @@ struct P_009f2b30
     void PatrolActorPackageData_ClearReservedPatrolRef();
 };
 // @fnv 0x009f2b30
-// src: XBOX_PDB 0x009f2b30
+// src: XBOX_DEBUG_PDB 0x009f2b30
 // pdb: PatrolActorPackageData::ClearReservedPatrolRef | PatrolPackage.obj | debug, upstream name already matches, high
 // pdb locals: poldRef, poldExtra
-void P_009f2b30::PatrolActorPackageData_ClearReservedPatrolRef()
+void PatrolActorPackageData_P::PatrolActorPackageData_ClearReservedPatrolRef()
 {
-    if (idx < ((Arr_009f2b30*)((char*)this + 0x1c))->GetFlags())
+    if (idx < ((NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_Arr*)((char*)this + 0x1c))->GetFlags())
     {
-        TESObjectREFR* poldRef = (TESObjectREFR*)((Arr_009f2b30*)((char*)this + 0x1c))->GetAt(idx);
+        TESObjectREFR* poldRef = (TESObjectREFR*)((NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_Arr*)((char*)this + 0x1c))->GetAt(idx);
         ExtraDataList* poldExtra = poldRef ? poldRef->GetExtraData() : 0;
         if (poldExtra)
-            ((ER_009f2b30*)poldExtra)->ExtraDataList_SetPatrolRefInUse(0);
+            ((ExtraDataList_ER*)poldExtra)->ExtraDataList_SetPatrolRefInUse(0);
     }
 }
 
-struct FUN_0041df00_shell : public ExtraDataList
+struct GetDroppedWeapon_Class : public ExtraDataList
 {
     TESObjectREFR* ExtraDataList_GetDroppedWeapon();
 };
@@ -5298,17 +5314,17 @@ struct TObj
 int __fastcall _FNV_GetFormType(TObj*);
 struct LN
 {
-    TObj** _ref_006815c0();
+    TObj** GetItem_ref_006815c0();
 };
 struct LN3
 {
-    LN* _ref_00726070();
+    LN* BSstrcat_00726070_2();
 };
 // @fnv 0x0041df00
-// src: XBOX_PDB 0x0041df00
+// src: XBOX_RETAIL_PDB 0x0041df00
 // pdb: ExtraDataList::GetDroppedWeapon | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pRef, pextra, pretlist, ptemp
-TESObjectREFR* FUN_0041df00_shell::ExtraDataList_GetDroppedWeapon()
+TESObjectREFR* GetDroppedWeapon_Class::ExtraDataList_GetDroppedWeapon()
 {
     TESObjectREFR* pRef = 0;
     BSExtraData* pextra;
@@ -5317,12 +5333,12 @@ TESObjectREFR* FUN_0041df00_shell::ExtraDataList_GetDroppedWeapon()
     if (pextra)
     {
         pretlist = (LN*)((char*)pextra + 0xc);
-        while (!pRef && pretlist && *pretlist->_ref_006815c0())
+        while (!pRef && pretlist && *pretlist->GetItem_ref_006815c0())
         {
-            TObj* ptemp = *pretlist->_ref_006815c0();
+            TObj* ptemp = *pretlist->GetItem_ref_006815c0();
             if (_FNV_GetFormType(ptemp->GetNext()) == 0x28)
                 pRef = (TESObjectREFR*)ptemp;
-            pretlist = ((LN3*)pretlist)->_ref_00726070();
+            pretlist = ((LN3*)pretlist)->BSstrcat_00726070_2();
         }
     }
     return pRef;
@@ -5366,7 +5382,7 @@ void __fastcall BSSimpleArray_float_1024_InitialSetup(AX* self, UW uiMaxSize, UW
     }
 }
 
-extern void* DAT_01014428[];
+extern void* ExtraReflectedRefs_vtable[];
 struct BE
 {
     void** m_ppVirtualMethodTable;
@@ -5376,43 +5392,45 @@ struct BE
 };
 
 // @fnv 0x00411b40
+// src: XBOX_DEBUG_PDB 0x00411b40
 // pdb: ExtraReflectedRefs::ExtraReflectedRefs | ExtraDataList.obj | debug, upstream name already matches, high
 ExtraReflectedRefs::ExtraReflectedRefs() : BSExtraData(0x65)
 {
 }
 
 namespace p07 {
-struct _ref_006815c0
+struct GetItem_ref_006815c0
 {
     float x, y, z;
-    _ref_006815c0();
+    GetItem_ref_006815c0();
 };
-struct FUN_004143f0
+struct ConstructClearTextColor_Class
 {
-    _ref_006815c0 akRadii;
+    GetItem_ref_006815c0 akRadii;
     NiColorA apTextColor;
     int eType;
-    FUN_004143f0();
+    ConstructClearTextColor_Class();
 };
 // @fnv 0x004143f0
-FUN_004143f0::FUN_004143f0() : apTextColor(0.0f, 0.0f, 0.0f, 0.0f)
+// src: GUESS 0x004143f0 (confidence: medium)
+ConstructClearTextColor_Class::ConstructClearTextColor_Class() : apTextColor(0.0f, 0.0f, 0.0f, 0.0f)
 {}
 }
 
-namespace fnv_00418940 {
+namespace fnv_GetCreatureAwakeSound {
 typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : -1];
-struct FUN_00418940_shell : public ExtraDataList
+struct GetCreatureAwakeSound_Class : public ExtraDataList
 {
     void ExtraDataList_GetCreatureAwakeSound(BSSoundHandle*);
 };
 
-// Reads extra data 0x7d; if present copies its sound handle into result, otherwise initialises result via FUN_004188d0.
+// Reads extra data 0x7d; if present copies its sound handle into result, otherwise initialises result via Clear.
 // @fnv 0x00418940
-// src: XBOX_PDB 0x00418940
+// src: XBOX_RETAIL_PDB 0x00418940
 // pdb: ExtraDataList::GetCreatureAwakeSound | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: result
 // pdb locals: pSound
-void FUN_00418940_shell::ExtraDataList_GetCreatureAwakeSound(BSSoundHandle* result)
+void GetCreatureAwakeSound_Class::ExtraDataList_GetCreatureAwakeSound(BSSoundHandle* result)
 {
     BSExtraData* SoundAssetTmp = GetExtraData(0x7d);
     if (SoundAssetTmp)
@@ -5420,84 +5438,87 @@ void FUN_00418940_shell::ExtraDataList_GetCreatureAwakeSound(BSSoundHandle* resu
     else
         result->Clear();
 }
-}  // namespace fnv_00418940
+}  // namespace fnv_GetCreatureAwakeSound
 
-namespace fnv_004222f0 {
+namespace fnv_ExtraRadius {
 struct BE
 {
     BE(unsigned char);
     virtual ~BE();
     char pad04[8];
 };
-class FUN_004222f0 : public BE
+class ExtraRadius : public BE
 {
   public:
     float fRadius;
-    FUN_004222f0(float afRadius);
-    virtual ~FUN_004222f0();
+    ExtraRadius(float afRadius);
+    virtual ~ExtraRadius();
 };
 // Constructs the object with base BE(0x5c) and stores afRadius into the radius field.
 // @fnv 0x004222f0
+// src: XBOX_DEBUG_PDB 0x004222f0
 // pdb: ExtraRadius::ExtraRadius | ExtraDataList.obj | debug, call graph, medium
 // pdb params: afRadius
-FUN_004222f0::FUN_004222f0(float afRadius) : BE(0x5c)
+ExtraRadius::ExtraRadius(float afRadius) : BE(0x5c)
 {
     fRadius = afRadius;
 }
-}  // namespace fnv_004222f0
+}  // namespace fnv_ExtraRadius
 
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_00425ff0(unsigned int flags);
+    void* DeleteMenuTopic_Class(unsigned int flags);
 };
 // Runs the destructor on this, then frees this when flags has bit 0 set, and returns this.
 // @fnv 0x00425ff0
+// src: GUESS 0x00425ff0 (confidence: medium)
 // pdb: MenuTopic::`scalar deleting destructor' | ExtraDataList.obj | debug, call graph, medium
-void* DelStandIn::FUN_00425ff0(unsigned int flags)
+void* DelStandIn::DeleteMenuTopic_Class(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
 
-namespace fnv_0042c5b0 {
+namespace fnv_ScalarDeletingDestructor_0042c5b0 {
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_0042c5b0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls the destructor on this object, frees it when flags has bit 0 set, and returns this.
 // @fnv 0x0042c5b0
+// src: EXE 0x0042c5b0
 // pdb: ExtraTeleport::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* DelStandIn::FUN_0042c5b0(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
-}  // namespace fnv_0042c5b0
+}  // namespace fnv_ScalarDeletingDestructor_0042c5b0
 
-namespace fnv_0042c7a0 {
+namespace fnv_DestroyAndFreeIfFlagged {
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
@@ -5508,55 +5529,56 @@ struct DelStandIn
 // pdb: ExtraScript::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
 void* DelStandIn::DestroyAndFreeIfFlagged(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
-}  // namespace fnv_0042c7a0
+}  // namespace fnv_DestroyAndFreeIfFlagged
 
 // ExtraActivateRef still needs the SL/StrMem construction and cleanup semantics
 // absent from ActivateList334/ActivateString334 in the shared layout.
-namespace fnv_004338b0 {
+namespace fnv_ExtraActivateRef {
 struct BE
 {
     BE(unsigned char);
     ~BE();
 };
 
-extern const void* DAT_01015ce4[];
-extern const char DAT_01011584[];
+extern const void* kExtraActivateRefVtable[];
+extern const char g_emptyTopicInfoPrompt_01011584[];
 
-struct FUN_004338b0 : BE
+struct ExtraActivateRef_View : BE
 {
     const void* vtbl;
     char _pad04[8];
     SL list;
     unsigned char flag;
     StrMem str;
-    FUN_004338b0();
+    ExtraActivateRef_View();
 };
 
-// Initializes the object with base BE(0x53), sets vtbl, clears flag, and sets str to DAT_01011584 with length 0.
+// Initializes the object with base BE(0x53), sets vtbl, clears flag, and sets str to g_emptyTopicInfoPrompt_01011584 with length 0.
 // @fnv 0x004338b0
+// src: XBOX_RETAIL_PDB 0x004338b0
 // pdb: ExtraActivateRef::ExtraActivateRef | ExtraDataObjects.obj | retail, call graph, high
-FUN_004338b0::FUN_004338b0() : BE(0x53), vtbl(DAT_01015ce4)
+ExtraActivateRef_View::ExtraActivateRef_View() : BE(0x53), vtbl(kExtraActivateRefVtable)
 {
     flag = 0;
-    str.Set(DAT_01011584, 0);
+    str.Set(g_emptyTopicInfoPrompt_01011584, 0);
 }
-}  // namespace fnv_004338b0
+}  // namespace fnv_ExtraActivateRef
 
-namespace fnv_0040ff60 {
-struct FUN_0040ff60_shell : public BaseExtraList
+namespace fnv_AddExtra {
+struct AddExtra_Class : public BaseExtraList
 {
     BSExtraData* BaseExtraList_AddExtra(BSExtraData*);
 };
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 
-struct FUN_0040fee0_shell
+struct SetHasExtra_Class_0040fee0
 {
     void BaseExtraList_SetHasExtra(unsigned char, bool);
 };
@@ -5570,14 +5592,14 @@ struct TESObjectREFR_Flags
 };
 bool __cdecl BaseExtraList_IsHighUseExtra(int);
 // @fnv 0x0040ff60
-// src: EXE 0x0040ff60
+// src: XBOX_RETAIL_PDB 0x0040ff60
 // pdb: BaseExtraList::AddExtra | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: apExtra
 // pdb locals: work
-BSExtraData* FUN_0040ff60_shell::BaseExtraList_AddExtra(BSExtraData* apExtra)
+BSExtraData* AddExtra_Class::BaseExtraList_AddExtra(BSExtraData* apExtra)
 {
     BSExtraData* work;
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_01014364) /* BaseExtraList::AddExtra() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_BaseExtraListAddExtra) /* BaseExtraList::AddExtra() */);
     if (BaseExtraList_IsHighUseExtra(((PatrolActorPackageData*)apExtra)->IsPatrolling()))
     {
         if (((BaseExtraList*)this)->pHead)
@@ -5602,13 +5624,13 @@ BSExtraData* FUN_0040ff60_shell::BaseExtraList_AddExtra(BSExtraData* apExtra)
             ((BaseExtraList*)this)->pHead = apExtra;
         }
     }
-    ((FUN_0040fee0_shell*)this)->BaseExtraList_SetHasExtra(((PatrolActorPackageData*)apExtra)->IsPatrolling(), true);
-    ::g_011c3920.Unlock();
+    ((SetHasExtra_Class_0040fee0*)this)->BaseExtraList_SetHasExtra(((PatrolActorPackageData*)apExtra)->IsPatrolling(), true);
+    ::g_kExtraDataListLock.Unlock();
     return apExtra;
 }
-}  // namespace fnv_0040ff60
+}  // namespace fnv_AddExtra
 
-namespace fnv_00418310 {
+namespace fnv_SetRadioData {
 struct RadioReferenceData
 {
     void Copy(RadioReferenceData*);
@@ -5623,17 +5645,18 @@ struct RadioReferenceData
 typedef char _sizecheck_RADIO_DATA[sizeof(RadioReferenceData) == 16 ? 1 : -1];
 #endif
 #line 5550
-struct FUN_00418310_shell : public ExtraDataList
+struct SetRadioData_Class : public ExtraDataList
 {
     void SetRadioData(RadioReferenceData*);
 };
 
 // Stores apData into the extra data of type 0x68, creating and adding it if missing, or removes that extra when apData is null.
 // @fnv 0x00418310
+// src: XBOX_RETAIL_PDB 0x00418310
 // pdb: ExtraDataList::SetRadioData | ExtraDataList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: apData
 // pdb locals: pextra
-void FUN_00418310_shell::SetRadioData(RadioReferenceData* apData)
+void SetRadioData_Class::SetRadioData(RadioReferenceData* apData)
 {
     if (apData)
     {
@@ -5654,11 +5677,11 @@ void FUN_00418310_shell::SetRadioData(RadioReferenceData* apData)
         ((BaseExtraList*)this)->RemoveExtra((unsigned char)0x68);
     }
 }
-}  // namespace fnv_00418310
+}  // namespace fnv_SetRadioData
 
 class TESForm;
 class TESWorldSpace;
-namespace fnv_00419120 {
+namespace fnv_SetTeleportPtr {
 
 struct blob16
 {
@@ -5705,40 +5728,40 @@ struct TeleportableReference
 typedef char _sizecheck_DoorTeleportData[sizeof(TeleportableReference) == 32 ? 1 : -1];
 #endif
 #line 5628
-struct FUN_00419120_shell : public ExtraDataList
+struct SetTeleportPtr_Class : public ExtraDataList
 {
     ExtraTeleport* ExtraDataList_SetTeleportPtr(TeleportableReference*);
 };
 
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
-struct Dummy_00419220
+struct DeleteIfFlagged_Dummy
 {
     void* DeleteIfFlagged(int);
 };
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
 // Gets the 0x2b extra data; if present, replaces or removes its teleport data, otherwise creates and adds a new extra for apTeleport, returning it.
 // @fnv 0x00419120
-// src: XBOX_PDB 0x00419120
+// src: XBOX_RETAIL_PDB 0x00419120
 // pdb: ExtraDataList::SetTeleportPtr | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apTeleport
 // pdb locals: pExtra
-ExtraTeleport* FUN_00419120_shell::ExtraDataList_SetTeleportPtr(TeleportableReference* apTeleport)
+ExtraTeleport* SetTeleportPtr_Class::ExtraDataList_SetTeleportPtr(TeleportableReference* apTeleport)
 {
     ExtraTeleport* pExtra = (ExtraTeleport*)((BaseExtraList*)this)->GetExtraData(0x2b);
     if (pExtra)
     {
         if (!apTeleport)
         {
-            ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
+            ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
         }
         else
         {
-            Dummy_00419220* pOld = (Dummy_00419220*)pExtra->data;
-            Dummy_00419220* pTemp = pOld;
+            DeleteIfFlagged_Dummy* pOld = (DeleteIfFlagged_Dummy*)pExtra->data;
+            DeleteIfFlagged_Dummy* pTemp = pOld;
             pTemp ? pTemp->DeleteIfFlagged(1) : (void*)0;
             pExtra->data = reinterpret_cast<::TeleportableReference*>(apTeleport);
         }
@@ -5750,11 +5773,11 @@ ExtraTeleport* FUN_00419120_shell::ExtraDataList_SetTeleportPtr(TeleportableRefe
     }
     return (ExtraTeleport*)pExtra;
 }
-}  // namespace fnv_00419120
+}  // namespace fnv_SetTeleportPtr
 
 class ExtraMapMarker;
 class TESReputation;
-namespace fnv_00419250 {
+namespace fnv_SetMapMarkerPtr {
 struct MapMarkerData
 {
     void Save();
@@ -5788,60 +5811,61 @@ struct MapMarkerData
 typedef char _sizecheck_MapMarkerData[sizeof(MapMarkerData) == 20 ? 1 : -1];
 #endif
 #line 5707
-struct FUN_00419250_shell : public ExtraDataList
+struct SetMapMarkerPtr_Class : public ExtraDataList
 {
     ExtraMapMarker* SetMapMarker(MapMarkerData*);
 };
 
-struct FUN_00431360 : public LegacyExtraData
+struct ExtraMapMarker_View : public LegacyExtraData
 {
     MapMarkerData* pData;
-    FUN_00431360(MapMarkerData*);
+    ExtraMapMarker_View(MapMarkerData*);
 };
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
-struct Dummy_00419350
+struct DeleteThis_Dummy
 {
-    void* FUN_00419350(int);
+    void* DeleteThis_Class(int);
 };
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
 // Gets or creates the 0x2c extra data entry, replacing or clearing its MapMarkerData pointer, and returns the entry.
 // @fnv 0x00419250
+// src: XBOX_DEBUG_PDB 0x00419250
 // pdb: ExtraDataList::SetMapMarkerPtr | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: apMapData
 // pdb locals: pExtra
-ExtraMapMarker* FUN_00419250_shell::SetMapMarker(MapMarkerData* apMarker)
+ExtraMapMarker* SetMapMarkerPtr_Class::SetMapMarker(MapMarkerData* apMarker)
 {
-    FUN_00431360* pExtra = (FUN_00431360*)((BaseExtraList*)this)->GetExtraData(0x2c);
+    ExtraMapMarker_View* pExtra = (ExtraMapMarker_View*)((BaseExtraList*)this)->GetExtraData(0x2c);
     if (pExtra)
     {
         if (!apMarker)
         {
-            ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
+            ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
             pExtra = 0;
         }
         else
         {
-            Dummy_00419350* pOld = (Dummy_00419350*)pExtra->pData;
-            Dummy_00419350* pTemp = pOld;
-            pTemp ? pTemp->FUN_00419350(1) : (void*)0;
+            DeleteThis_Dummy* pOld = (DeleteThis_Dummy*)pExtra->pData;
+            DeleteThis_Dummy* pTemp = pOld;
+            pTemp ? pTemp->DeleteThis_Class(1) : (void*)0;
             pExtra->pData = apMarker;
         }
     }
     else if (apMarker)
     {
-        pExtra = new FUN_00431360(apMarker);
+        pExtra = new ExtraMapMarker_View(apMarker);
         ((BaseExtraList*)this)->AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
     }
     return (ExtraMapMarker*)pExtra;
 }
-}  // namespace fnv_00419250
+}  // namespace fnv_SetMapMarkerPtr
 
 class ExtraAudioMarker;
-namespace fnv_00419380 {
+namespace fnv_SetAudioMarkerPtr {
 struct blob12
 {
     char b[12];
@@ -5876,7 +5900,7 @@ struct MediaLocation
     char m_cReservedData[8];
 };
 typedef char _sizecheck_AudioMarkerData[sizeof(MediaLocation) == 52 ? 1 : -1];
-struct FUN_00419380_shell : public ExtraDataList
+struct SetAudioMarkerPtr_Class : public ExtraDataList
 {
     ExtraAudioMarker* SetAudioMarker(MediaLocation*);
 };
@@ -5885,52 +5909,53 @@ struct PtrWrap
 {
     MediaLocation* p;
 };
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
-struct Dummy_00419480
+struct DeleteAudioMarkerData_Dummy
 {
-    void* FUN_00419480(int);
+    void* DeleteAudioMarkerData_Class(int);
 };
-struct FUN_004314c0 : public LegacyExtraData
+struct ExtraAudioMarker_View : public LegacyExtraData
 {
     MediaLocation* pData;
-    FUN_004314c0(PtrWrap);
+    ExtraAudioMarker_View(PtrWrap);
 };
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
 // Gets or creates the 0x90 extra-data entry, replacing or clearing its marker pointer, and returns the entry cast to ExtraAudioMarker.
 // @fnv 0x00419380
+// src: XBOX_DEBUG_PDB 0x00419380
 // pdb: ExtraDataList::SetAudioMarkerPtr | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: apAudioData
 // pdb locals: pExtra
-ExtraAudioMarker* FUN_00419380_shell::SetAudioMarker(MediaLocation* apMarker)
+ExtraAudioMarker* SetAudioMarkerPtr_Class::SetAudioMarker(MediaLocation* apMarker)
 {
-    FUN_004314c0* pExtra = (FUN_004314c0*)((BaseExtraList*)this)->GetExtraData(0x90);
+    ExtraAudioMarker_View* pExtra = (ExtraAudioMarker_View*)((BaseExtraList*)this)->GetExtraData(0x90);
     if (pExtra)
     {
         if (!apMarker)
         {
-            ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
+            ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
             pExtra = 0;
         }
         else
         {
-            Dummy_00419480* pOld = (Dummy_00419480*)pExtra->pData;
-            Dummy_00419480* pTemp = pOld;
-            pTemp ? pTemp->FUN_00419480(1) : (void*)0;
+            DeleteAudioMarkerData_Dummy* pOld = (DeleteAudioMarkerData_Dummy*)pExtra->pData;
+            DeleteAudioMarkerData_Dummy* pTemp = pOld;
+            pTemp ? pTemp->DeleteAudioMarkerData_Class(1) : (void*)0;
             pExtra->pData = apMarker;
         }
     }
     else if (apMarker)
     {
-        pExtra = new FUN_004314c0(*(PtrWrap*)&apMarker);
+        pExtra = new ExtraAudioMarker_View(*(PtrWrap*)&apMarker);
         ((BaseExtraList*)this)->AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
     }
     return (ExtraAudioMarker*)pExtra;
 }
-}  // namespace fnv_00419380
+}  // namespace fnv_SetAudioMarkerPtr
 
 class FormRecordHeader;
 class HWND__;
@@ -5938,7 +5963,7 @@ class NiColor;
 class TESBoundObject;
 class TESForm;
 class TESGlobal;
-namespace fnv_00419700 {
+namespace fnv_SetOwnership {
 
 struct CHUNK;
 struct TESFileGroup;
@@ -5953,31 +5978,31 @@ struct blob8
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 5868
-struct FUN_00419700_shell : public ExtraDataList
+struct SetOwnership_Class_00419700 : public ExtraDataList
 {
     void ExtraDataList_SetOwnership(TESForm*);
 };
 
 
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
 
 // Finds the ExtraGlobal extra data (type 0x21); if present, updates or removes it, otherwise creates and adds one when apGlobal is non-null.
 // @fnv 0x00419700
-// src: XBOX_PDB 0x00419700
+// src: XBOX_RETAIL_PDB 0x00419700
 // pdb: ExtraDataList::SetOwnership | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apOwner
 // pdb locals: pOwnership
-void FUN_00419700_shell::ExtraDataList_SetOwnership(TESForm* apOwner)
+void SetOwnership_Class_00419700::ExtraDataList_SetOwnership(TESForm* apOwner)
 {
     BSExtraData* pextra = ((BaseExtraList*)this)->GetExtraData(0x21);
     if (pextra)
     {
         if (!apOwner)
         {
-            ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(pextra, true);
+            ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(pextra, true);
         }
         else
         {
@@ -5990,9 +6015,9 @@ void FUN_00419700_shell::ExtraDataList_SetOwnership(TESForm* apOwner)
         ((BaseExtraList*)this)->AddExtra(reinterpret_cast<BSExtraData*>(pextra));
     }
 }
-}  // namespace fnv_00419700
+}  // namespace fnv_SetOwnership
 
-struct FUN_00419ad0_shell : public ExtraDataList
+struct ExtraDataList_SetCount_Class : public ExtraDataList
 {
     void ExtraDataList_SetCount(short);
 };
@@ -6005,7 +6030,7 @@ struct ExtraDataList_Remove_stub
 // Sets the ExtraCount extra data to aiCount: removes it when aiCount is 0 or 1, updates it if present, otherwise creates and adds it.
 // @fnv 0x00419ad0
 // src: XBOX_PDB 0x00419ad0
-void FUN_00419ad0_shell::ExtraDataList_SetCount(short aiCount)
+void ExtraDataList_SetCount_Class::ExtraDataList_SetCount(short aiCount)
 {
     ExtraCount* pcount = (ExtraCount*)((BaseExtraList*)this)->GetExtraData(0x24);
     if (aiCount == 0 || aiCount == 1)
@@ -6024,7 +6049,7 @@ void FUN_00419ad0_shell::ExtraDataList_SetCount(short aiCount)
     }
 }
 
-namespace fnv_00419dc0 {
+namespace fnv_SetHeadTrackTargetExtra {
 struct TESObjectREFRHelper
 {
     void SetTargetingState(bool);
@@ -6039,17 +6064,17 @@ struct ExtraDataList_Remove_stub
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
 
-struct FUN_00419dc0_shell2 : public ExtraDataList
+struct ExtraDataList_shell2 : public ExtraDataList
 {
     void ExtraDataList_SetHeadTrackTargetExtra(TESObjectREFRHelper*);
 };
 
 // @fnv 0x00419dc0
-// src: XBOX_PDB 0x00419dc0
+// src: XBOX_RETAIL_PDB 0x00419dc0
 // pdb: ExtraDataList::SetHeadTrackTargetExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pheading
-void FUN_00419dc0_shell2::ExtraDataList_SetHeadTrackTargetExtra(TESObjectREFRHelper* apRef)
+void ExtraDataList_shell2::ExtraDataList_SetHeadTrackTargetExtra(TESObjectREFRHelper* apRef)
 {
     ExtraTarget* pextra = (ExtraTarget*)((BaseExtraList*)this)->GetExtraData(0x46);
     if (!apRef && pextra)
@@ -6069,9 +6094,9 @@ void FUN_00419dc0_shell2::ExtraDataList_SetHeadTrackTargetExtra(TESObjectREFRHel
     if (apRef)
         apRef->SetTargetingState(true);
 }
-}  // namespace fnv_00419dc0
+}  // namespace fnv_SetHeadTrackTargetExtra
 
-struct FUN_0041b580_shell : public ExtraDataList
+struct SetHealthPerc_Class : public ExtraDataList
 {
     void SetHealthPerc(float);
 };
@@ -6083,10 +6108,11 @@ struct ExtraListRemover
 
 // Sets the ExtraHealthPerc extra data value to afPerc, creating it if missing, or removes it when afPerc equals 1.0.
 // @fnv 0x0041b580
+// src: XBOX_RETAIL_PDB 0x0041b580
 // pdb: ExtraDataList::SetHealthPerc | ExtraDataList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: afHealthPerc
 // pdb locals: pextra
-void FUN_0041b580_shell::SetHealthPerc(float afHealthPerc)
+void SetHealthPerc_Class::SetHealthPerc(float afHealthPerc)
 {
     ExtraHealthPerc* pextra = (ExtraHealthPerc*)((BaseExtraList*)this)->GetExtraData(0x7a);
     if (afHealthPerc != 1.0)
@@ -6105,9 +6131,9 @@ void FUN_0041b580_shell::SetHealthPerc(float afHealthPerc)
 }
 
 class bhkWorld;
-namespace fnv_0041b8d0 {
+namespace fnv_GetbhkWorld {
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
-struct FUN_0041b8d0_shell : public ExtraDataList
+struct GetbhkWorld_Class : public ExtraDataList
 {
     void ExtraDataList_GetbhkWorld(bhkWorld*);
 };
@@ -6122,7 +6148,7 @@ struct ExtraDataList_Remove_stub
 // src: XBOX_RETAIL_PDB 0x0041b8d0
 // pdb: ExtraDataList::GetbhkWorld | ExtraDataList.obj | retail, call graph (shared callers), high
 // pdb locals: pextra
-void FUN_0041b8d0_shell::ExtraDataList_GetbhkWorld(bhkWorld* apWorld)
+void GetbhkWorld_Class::ExtraDataList_GetbhkWorld(bhkWorld* apWorld)
 {
     ExtraHavok* pextra = (ExtraHavok*)((BaseExtraList*)this)->GetExtraData(1);
     if (apWorld)
@@ -6142,22 +6168,23 @@ void FUN_0041b8d0_shell::ExtraDataList_GetbhkWorld(bhkWorld* apWorld)
         ((ExtraDataList_Remove_stub*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pextra), true);
     }
 }
-}  // namespace fnv_0041b8d0
+}  // namespace fnv_GetbhkWorld
 
 class CellMopp;
-namespace fnv_0041ba60 {
+namespace fnv_SetCellMopp {
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
-struct FUN_0041ba60_shell : public ExtraDataList
+struct SetCellMopp_Class : public ExtraDataList
 {
     void SetCellMopp(CellMopp*);
 };
 
 // Gets the ExtraHavok extra data, creates and adds it if a mopp is given and none exists, then stores the mopp in it.
 // @fnv 0x0041ba60
+// src: XBOX_RETAIL_PDB 0x0041ba60
 // pdb: ExtraDataList::SetCellMopp | ExtraDataList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: apMopp
 // pdb locals: pextra
-void FUN_0041ba60_shell::SetCellMopp(CellMopp* apMopp)
+void SetCellMopp_Class::SetCellMopp(CellMopp* apMopp)
 {
     ExtraHavok* pextra = (ExtraHavok*)((BaseExtraList*)this)->GetExtraData(1);
     if (apMopp && !pextra)
@@ -6167,14 +6194,14 @@ void FUN_0041ba60_shell::SetCellMopp(CellMopp* apMopp)
     }
     pextra->spCellMopp = apMopp;
 }
-}  // namespace fnv_0041ba60
+}  // namespace fnv_SetCellMopp
 
 class FormRecordHeader;
 class HWND__;
 class NiColor;
 class TESBoundObject;
 class TESForm;
-namespace fnv_0041bd10 {
+namespace fnv_SetMusicType {
 
 struct CHUNK;
 struct TESFileGroup;
@@ -6195,49 +6222,49 @@ typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -
 typedef char _sizecheck_TESSoundFile[sizeof(TESSoundFile) == 12 ? 1 : -1];
 #endif
 #line 6102
-struct FUN_0041bd10_shell : public ExtraDataList
+struct SetMusicType_Class : public ExtraDataList
 {
     void ExtraDataList_SetMusicType(BGSMusicType*);
 };
 
-struct FUN_0040ef30 : public LegacyExtraData
+struct ExtraCellMusicType : public LegacyExtraData
 {
     BGSMusicType* pData;
-    FUN_0040ef30(BGSMusicType*);
+    ExtraCellMusicType(BGSMusicType*);
 };
 
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
 
 // Sets or clears the music-type extra data (type 7) on the extra data list, adding a new entry or updating the existing one.
 // @fnv 0x0041bd10
-// src: XBOX_PDB 0x0041bd10
+// src: XBOX_RETAIL_PDB 0x0041bd10
 // pdb: ExtraDataList::SetMusicType | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apType
 // pdb locals: pExtra
-void FUN_0041bd10_shell::ExtraDataList_SetMusicType(BGSMusicType* apType)
+void SetMusicType_Class::ExtraDataList_SetMusicType(BGSMusicType* apType)
 {
     BSExtraData* pExtra = ((BaseExtraList*)this)->GetExtraData(7);
     if (!apType)
     {
         if (pExtra)
         {
-            ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
+            ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
         }
     }
     else if (!pExtra)
     {
-        pExtra = reinterpret_cast<BSExtraData*>(new FUN_0040ef30(apType));
+        pExtra = reinterpret_cast<BSExtraData*>(new ExtraCellMusicType(apType));
         ((BaseExtraList*)this)->AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
     }
     else
     {
-        ((FUN_0040ef30*)pExtra)->pData = apType;
+        ((ExtraCellMusicType*)pExtra)->pData = apType;
     }
 }
-}  // namespace fnv_0041bd10
+}  // namespace fnv_SetMusicType
 
 class FormRecordHeader;
 class HWND__;
@@ -6245,7 +6272,7 @@ class NiColor;
 class TESBoundObject;
 class TESForm;
 class TESRegion;
-namespace fnv_0041c090 {
+namespace fnv_SetAcousticSpace {
 
 struct BipedAnim;
 struct CHUNK;
@@ -6266,7 +6293,7 @@ struct blob12
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 6169
-struct FUN_0041c090_shell : public ExtraDataList
+struct SetAcousticSpace_Class : public ExtraDataList
 {
     void SetAcousticSpace(BGSAcousticSpace*);
 };
@@ -6278,10 +6305,11 @@ struct ExtraDataList_Remove_stub
 
 // Sets or clears the cell's acoustic space extra data: removes the existing extra when apSpace is null, adds a new one, or updates its stored space.
 // @fnv 0x0041c090
+// src: XBOX_DEBUG_PDB 0x0041c090
 // pdb: ExtraDataList::SetAcousticSpace | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: apSpace
 // pdb locals: pExtra
-void FUN_0041c090_shell::SetAcousticSpace(BGSAcousticSpace* apSpace)
+void SetAcousticSpace_Class::SetAcousticSpace(BGSAcousticSpace* apSpace)
 {
     ExtraCellAcousticSpace* pExtra = (ExtraCellAcousticSpace*)((BaseExtraList*)this)->GetExtraData(0x81);
     if (!apSpace)
@@ -6299,7 +6327,7 @@ void FUN_0041c090_shell::SetAcousticSpace(BGSAcousticSpace* apSpace)
         pExtra->pSpace = reinterpret_cast<::BGSAcousticSpace*>(apSpace);
     }
 }
-}  // namespace fnv_0041c090
+}  // namespace fnv_SetAcousticSpace
 
 class FormRecordHeader;
 class HWND__;
@@ -6307,7 +6335,7 @@ class NiColor;
 class TESBoundObject;
 class TESForm;
 struct TESWeather;
-namespace fnv_0041c190 {
+namespace fnv_SetClimate {
 
 struct CHUNK;
 struct TESFileGroup;
@@ -6322,55 +6350,56 @@ struct blob8
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 6221
-struct FUN_0041c190_shell : public ExtraDataList
+struct SetClimate_Class : public ExtraDataList
 {
     void SetClimate(TESClimate*);
 };
 
-struct FUN_0040f070 : public LegacyExtraData
+struct ExtraCellClimate : public LegacyExtraData
 {
     TESClimate* pData;
-    FUN_0040f070(TESClimate*);
+    ExtraCellClimate(TESClimate*);
 };
 
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
 
 // Sets or clears the climate extra data on this list: removes it when apData is null, adds a new entry when absent, otherwise updates the stored pointer.
 // @fnv 0x0041c190
+// src: XBOX_RETAIL_PDB 0x0041c190
 // pdb: ExtraDataList::SetClimate | ExtraDataList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: apClimate
 // pdb locals: pExtra
-void FUN_0041c190_shell::SetClimate(TESClimate* apClimate)
+void SetClimate_Class::SetClimate(TESClimate* apClimate)
 {
     BSExtraData* pExtra = ((BaseExtraList*)this)->GetExtraData(8);
     if (!apClimate)
     {
         if (pExtra)
         {
-            ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
+            ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
         }
     }
     else if (!pExtra)
     {
-        pExtra = reinterpret_cast<BSExtraData*>(new FUN_0040f070(apClimate));
+        pExtra = reinterpret_cast<BSExtraData*>(new ExtraCellClimate(apClimate));
         ((BaseExtraList*)this)->AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
     }
     else
     {
-        ((FUN_0040f070*)pExtra)->pData = apClimate;
+        ((ExtraCellClimate*)pExtra)->pData = apClimate;
     }
 }
-}  // namespace fnv_0041c190
+}  // namespace fnv_SetClimate
 
 class FormRecordHeader;
 class HWND__;
 class NiColor;
 class TESBoundObject;
 class TESForm;
-namespace fnv_0041c290 {
+namespace fnv_SetImageSpace {
 
 struct CHUNK;
 struct TESFileGroup;
@@ -6385,18 +6414,18 @@ struct blob8
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 6280
-struct FUN_0041c290_shell : public ExtraDataList
+struct SetImageSpace_Class : public ExtraDataList
 {
     void ExtraDataList_SetImageSpace(TESImageSpace*);
 };
 
-struct FUN_0040f110 : public LegacyExtraData
+struct ExtraCellImageSpace : public LegacyExtraData
 {
     TESImageSpace* pData;
-    FUN_0040f110(TESImageSpace*);
+    ExtraCellImageSpace(TESImageSpace*);
 };
 
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
@@ -6407,35 +6436,35 @@ struct Dummy_00410020
 // pdb: ExtraDataList::SetImageSpace | ExtraDataList.obj | retail, call graph, high
 // pdb params: apImageSpace
 // pdb locals: pExtra
-void FUN_0041c290_shell::ExtraDataList_SetImageSpace(TESImageSpace* apImageSpace)
+void SetImageSpace_Class::ExtraDataList_SetImageSpace(TESImageSpace* apImageSpace)
 {
     BSExtraData* pExtra = ((BaseExtraList*)this)->GetExtraData(0x59);
     if (!apImageSpace)
     {
         if (pExtra)
         {
-            ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
+            ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
         }
     }
     else if (!pExtra)
     {
-        pExtra = reinterpret_cast<BSExtraData*>(new FUN_0040f110(apImageSpace));
+        pExtra = reinterpret_cast<BSExtraData*>(new ExtraCellImageSpace(apImageSpace));
         ((BaseExtraList*)this)->AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
     }
     else
     {
-        ((FUN_0040f110*)pExtra)->pData = apImageSpace;
+        ((ExtraCellImageSpace*)pExtra)->pData = apImageSpace;
     }
 }
-}  // namespace fnv_0041c290
+}  // namespace fnv_SetImageSpace
 
-namespace fnv_0041d030 {
-struct FUN_0041d030_shell : public ExtraDataList
+namespace fnv_HasOnlyOwnershipNonDefault {
+struct HasOnlyOwnershipNonDefault_Class : public ExtraDataList
 {
     bool ExtraDataList_HasOnlyOwnershipNonDefault();
 };
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 
 struct ExtraDataNode
 {
@@ -6443,12 +6472,12 @@ struct ExtraDataNode
 };
 
 // @fnv 0x0041d030
-// src: COMMUNITY 0x0041d030
+// src: XBOX_RETAIL_PDB 0x0041d030
 // pdb: ExtraDataList::HasOnlyOwnershipNonDefault | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: bflag, work
-bool FUN_0041d030_shell::ExtraDataList_HasOnlyOwnershipNonDefault()
+bool HasOnlyOwnershipNonDefault_Class::ExtraDataList_HasOnlyOwnershipNonDefault()
 {
-    ::g_011c3920.Lock(0);
+    ::g_kExtraDataListLock.Lock(0);
     bool bHasResultObj = false;
     PatrolActorPackageData* work = (PatrolActorPackageData*)((BaseExtraList*)this)->pHead;
     while (work)
@@ -6471,21 +6500,21 @@ bool FUN_0041d030_shell::ExtraDataList_HasOnlyOwnershipNonDefault()
         default:
             if (bHasResultObj)
                 bHasResultObj = false;
-            ::g_011c3920.Unlock();
+            ::g_kExtraDataListLock.Unlock();
             return bHasResultObj;
         }
         work = (PatrolActorPackageData*)((ExtraDataNode*)work)->GetFlags();
     }
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
     return bHasResultObj;
 }
-}  // namespace fnv_0041d030
+}  // namespace fnv_HasOnlyOwnershipNonDefault
 
 class Script;
 class TESForm;
 class TESIdleForm;
 class TESTopic;
-namespace fnv_0041fc10 {
+namespace fnv_SetPatrolRefData {
 // pdb: class PatrolRefData, size 0x14 (here 0x1), 2 members
 struct PatrolRefData
 {
@@ -6505,25 +6534,26 @@ struct PatrolRefData
     char m_kPatrolData[16];
 };
 typedef char _sizecheck_PatrolRefData[sizeof(PatrolRefData) == 20 ? 1 : -1];
-struct FUN_0041fc10_shell : public ExtraDataList
+struct SetPatrolRefData_Class : public ExtraDataList
 {
     void SetPatrolRefData(PatrolRefData*);
 };
 
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, int);
 };
 // @fnv 0x0041fc10
+// src: XBOX_RETAIL_PDB 0x0041fc10
 // pdb: ExtraDataList::SetPatrolRefData | ExtraDataList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: apPatrolRefData
 // pdb locals: pextra
-void FUN_0041fc10_shell::SetPatrolRefData(PatrolRefData* apPatrolRefData)
+void SetPatrolRefData_Class::SetPatrolRefData(PatrolRefData* apPatrolRefData)
 {
     ExtraPatrolRefData* pextra = (ExtraPatrolRefData*)((BaseExtraList*)this)->GetExtraData(0x6f);
     if (pextra)
     {
-        ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pextra), 1);
+        ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pextra), 1);
     }
     if (apPatrolRefData)
     {
@@ -6532,35 +6562,35 @@ void FUN_0041fc10_shell::SetPatrolRefData(PatrolRefData* apPatrolRefData)
         ((BaseExtraList*)this)->AddExtra(reinterpret_cast<BSExtraData*>(pextra));
     }
 }
-}  // namespace fnv_0041fc10
+}  // namespace fnv_SetPatrolRefData
 
-namespace fnv_0041fec0 {
+namespace fnv_SetOcclusionPlaneLinkedRefData {
 struct PatrolReferenceData
 {
     void Endian();
     char m_pPatrolReferences[16];
 };
 typedef char _sizecheck_OcclusionPlaneLinkedRefData[sizeof(PatrolReferenceData) == 16 ? 1 : -1];
-struct FUN_0041fec0_shell : public ExtraDataList
+struct SetOcclusionPlaneLinkedRefData_Class : public ExtraDataList
 {
     void ExtraDataList_SetOcclusionPlaneLinkedRefData(PatrolReferenceData*);
 };
 
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, int);
 };
 // @fnv 0x0041fec0
-// src: XBOX_PDB 0x0041fec0
+// src: XBOX_RETAIL_PDB 0x0041fec0
 // pdb: ExtraDataList::SetOcclusionPlaneLinkedRefData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apData
 // pdb locals: pextra
-void FUN_0041fec0_shell::ExtraDataList_SetOcclusionPlaneLinkedRefData(PatrolReferenceData* apData)
+void SetOcclusionPlaneLinkedRefData_Class::ExtraDataList_SetOcclusionPlaneLinkedRefData(PatrolReferenceData* apData)
 {
     ExtraOcclusionPlaneRefData* pextra = (ExtraOcclusionPlaneRefData*)((BaseExtraList*)this)->GetExtraData(0x76);
     if (pextra)
     {
-        ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pextra), 1);
+        ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pextra), 1);
     }
     if (apData)
     {
@@ -6569,20 +6599,20 @@ void FUN_0041fec0_shell::ExtraDataList_SetOcclusionPlaneLinkedRefData(PatrolRefe
         ((BaseExtraList*)this)->AddExtra(reinterpret_cast<BSExtraData*>(pextra));
     }
 }
-}  // namespace fnv_0041fec0
+}  // namespace fnv_SetOcclusionPlaneLinkedRefData
 
-struct FUN_00421430_shell : public ExtraDataList
+struct SetMerchantContainer_Class : public ExtraDataList
 {
     void ExtraDataList_SetMerchantContainer(TESObjectREFR*);
 };
 
 // Sets the merchant container reference extra data to apRef, creating it if absent, or removes the extra when apRef is null.
 // @fnv 0x00421430
-// src: XBOX_PDB 0x00421430
+// src: XBOX_RETAIL_PDB 0x00421430
 // pdb: ExtraDataList::SetMerchantContainer | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pextra
-void FUN_00421430_shell::ExtraDataList_SetMerchantContainer(TESObjectREFR* apRef)
+void SetMerchantContainer_Class::ExtraDataList_SetMerchantContainer(TESObjectREFR* apRef)
 {
     if (apRef)
     {
@@ -6604,18 +6634,18 @@ void FUN_00421430_shell::ExtraDataList_SetMerchantContainer(TESObjectREFR* apRef
     }
 }
 
-struct FUN_00421b70_shell : public ExtraDataList
+struct SetXTarget_Class : public ExtraDataList
 {
     void ExtraDataList_SetXTarget(TESObjectREFR*);
 };
 
 // Sets the ExtraXTarget's target reference, creating and adding the extra data if missing, or removing it when apTarget is null.
 // @fnv 0x00421b70
-// src: XBOX_PDB 0x00421b70
+// src: XBOX_RETAIL_PDB 0x00421b70
 // pdb: ExtraDataList::SetXTarget | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apTarget
 // pdb locals: pextra
-void FUN_00421b70_shell::ExtraDataList_SetXTarget(TESObjectREFR* apTarget)
+void SetXTarget_Class::ExtraDataList_SetXTarget(TESObjectREFR* apTarget)
 {
     if (apTarget)
     {
@@ -6642,7 +6672,7 @@ class HWND__;
 class NiColor;
 class TESBoundObject;
 class TESForm;
-namespace fnv_00421c60 {
+namespace fnv_SetEncounterZone {
 
 struct CHUNK;
 struct TESFileGroup;
@@ -6657,18 +6687,18 @@ struct blob8
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 6548
-struct FUN_00421c60_shell : public ExtraDataList
+struct SetEncounterZone_Class : public ExtraDataList
 {
     void ExtraDataList_SetEncounterZone(BGSEncounterZone*);
 };
 
 // Sets the encounter zone extra data on this list to ap, creating the extra if missing, or removes it when ap is null.
 // @fnv 0x00421c60
-// src: XBOX_PDB 0x00421c60
+// src: XBOX_RETAIL_PDB 0x00421c60
 // pdb: ExtraDataList::SetEncounterZone | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apZone
 // pdb locals: pextra
-void FUN_00421c60_shell::ExtraDataList_SetEncounterZone(BGSEncounterZone* apZone)
+void SetEncounterZone_Class::ExtraDataList_SetEncounterZone(BGSEncounterZone* apZone)
 {
     if (apZone)
     {
@@ -6689,14 +6719,14 @@ void FUN_00421c60_shell::ExtraDataList_SetEncounterZone(BGSEncounterZone* apZone
         ((BaseExtraList*)this)->RemoveExtra((unsigned char)0x74);
     }
 }
-}  // namespace fnv_00421c60
+}  // namespace fnv_SetEncounterZone
 
 class FormRecordHeader;
 class HWND__;
 class NiColor;
 class TESBoundObject;
 class TESForm;
-namespace fnv_00421d50 {
+namespace fnv_SetEmittanceSource {
 
 struct CHUNK;
 struct TESFileGroup;
@@ -6711,17 +6741,18 @@ struct blob8
 typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -1];
 #endif
 #line 6598
-struct FUN_00421d50_shell : public ExtraDataList
+struct SetEmittanceSource_Class : public ExtraDataList
 {
     void SetEmittanceSource(TESForm*);
 };
 
 // Sets the ExtraEmittanceSource extra data's pSource to ap, creating and adding the extra if missing, or removing extra type 0x67 when ap is null.
 // @fnv 0x00421d50
+// src: XBOX_RETAIL_PDB 0x00421d50
 // pdb: ExtraDataList::SetEmittanceSource | ExtraDataList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: apSource
 // pdb locals: pextra
-void FUN_00421d50_shell::SetEmittanceSource(TESForm* apSource)
+void SetEmittanceSource_Class::SetEmittanceSource(TESForm* apSource)
 {
     if (apSource)
     {
@@ -6742,9 +6773,9 @@ void FUN_00421d50_shell::SetEmittanceSource(TESForm* apSource)
         ((BaseExtraList*)this)->RemoveExtra((unsigned char)0x67);
     }
 }
-}  // namespace fnv_00421d50
+}  // namespace fnv_SetEmittanceSource
 
-struct FUN_0042e2c0_shell : public ExtraDataList
+struct SetNavMeshPortal_Class : public ExtraDataList
 {
     void ExtraDataList_SetNavMeshPortal(ExtraNavMeshPortal*);
 };
@@ -6754,7 +6785,7 @@ struct FUN_0042e2c0_shell : public ExtraDataList
 // pdb: ExtraDataList::SetNavMeshPortal | ExtraDataList.obj | retail, object-file run extension, high
 // pdb params: apPortal
 // pdb locals: pextra
-void FUN_0042e2c0_shell::ExtraDataList_SetNavMeshPortal(ExtraNavMeshPortal* apPortal)
+void SetNavMeshPortal_Class::ExtraDataList_SetNavMeshPortal(ExtraNavMeshPortal* apPortal)
 {
     ExtraNavMeshPortal* pextra = (ExtraNavMeshPortal*)((BaseExtraList*)this)->GetExtraData(0x5a);
     if (!pextra)
@@ -6781,7 +6812,7 @@ class TESQuest;
 class TESTopic;
 class TESTopicInfo;
 class TopicInfoArray;
-namespace fnv_0042ee00 {
+namespace fnv_SetExtraSayToTopicOnExtra {
 
 struct CHUNK;
 struct TESFileGroup;
@@ -6797,26 +6828,26 @@ typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -
 typedef char _sizecheck_TESFullName[sizeof(TESFullName) == 12 ? 1 : -1];
 #endif
 #line 6680
-struct FUN_0042ee00_shell : public ExtraDataList
+struct SetExtraSayToTopicOnExtra_Class : public ExtraDataList
 {
     void ExtraDataList_SetExtraSayToTopicOnExtra(TESTopic*);
 };
 
-struct FUN_0042edb0_shell
+struct RemoveSayToInfoExtra_Class
 {
     void ExtraDataList_RemoveSayToInfoExtra();
 };
 
 // @fnv 0x0042ee00
-// src: XBOX_PDB 0x0042ee00
+// src: XBOX_RETAIL_PDB 0x0042ee00
 // pdb: ExtraDataList::SetExtraSayToTopicOnExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apTopic
 // pdb locals: pextra
-void FUN_0042ee00_shell::ExtraDataList_SetExtraSayToTopicOnExtra(TESTopic* apTopic)
+void SetExtraSayToTopicOnExtra_Class::ExtraDataList_SetExtraSayToTopicOnExtra(TESTopic* apTopic)
 {
     if (!apTopic)
     {
-        ((FUN_0042edb0_shell*)this)->ExtraDataList_RemoveSayToInfoExtra();
+        ((RemoveSayToInfoExtra_Class*)this)->ExtraDataList_RemoveSayToInfoExtra();
         return;
     }
     ExtraSayToTopicInfo* pextra = (ExtraSayToTopicInfo*)((BaseExtraList*)this)->GetExtraData(0x75);
@@ -6828,10 +6859,10 @@ void FUN_0042ee00_shell::ExtraDataList_SetExtraSayToTopicOnExtra(TESTopic* apTop
     }
     pextra->SetTopic(reinterpret_cast<::TESTopic*>(apTopic));
 }
-}  // namespace fnv_0042ee00
+}  // namespace fnv_SetExtraSayToTopicOnExtra
 
-namespace fnv_0042f200 {
-struct FUN_0042f200_shell : public ExtraDataList
+namespace fnv_SetIgnoredBySandbox {
+struct SetIgnoredBySandbox_Class : public ExtraDataList
 {
     void SetIgnoredBySandbox(bool);
 };
@@ -6842,10 +6873,11 @@ struct ExtraListRemover
 };
 
 // @fnv 0x0042f200
+// src: XBOX_RETAIL_PDB 0x0042f200
 // pdb: ExtraDataList::SetIgnoredBySandbox | ExtraDataList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: abVal
 // pdb locals: pextra
-void FUN_0042f200_shell::SetIgnoredBySandbox(bool abVal)
+void SetIgnoredBySandbox_Class::SetIgnoredBySandbox(bool abVal)
 {
     ExtraIgnoredBySandbox* pextra = (ExtraIgnoredBySandbox*)((BaseExtraList*)this)->GetExtraData(0x80);
     if (!pextra && abVal)
@@ -6858,55 +6890,56 @@ void FUN_0042f200_shell::SetIgnoredBySandbox(bool abVal)
         ((ExtraListRemover*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pextra), true);
     }
 }
-}  // namespace fnv_0042f200
+}  // namespace fnv_SetIgnoredBySandbox
 
-namespace fnv_0042f300 {
-struct FUN_0042f300_shell : public ExtraDataList
+namespace fnv_SetPatrolRefInUse {
+struct SetPatrolRefInUse_Class : public ExtraDataList
 {
     void ExtraDataList_SetPatrolRefInUse(TESObjectREFR*);
 };
 
-struct FUN_004379a0_holder : public LegacyExtraData
+struct ExtraPatrolRefInUseData_holder : public LegacyExtraData
 {
     TESObjectREFR* pRef;
-    FUN_004379a0_holder(TESObjectREFR*);
+    ExtraPatrolRefInUseData_holder(TESObjectREFR*);
 };
 
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
 
 // @fnv 0x0042f300
-// src: XBOX_PDB 0x0042f300
+// src: XBOX_RETAIL_PDB 0x0042f300
 // pdb: ExtraDataList::SetPatrolRefInUse | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apUser
 // pdb locals: pextra
-void FUN_0042f300_shell::ExtraDataList_SetPatrolRefInUse(TESObjectREFR* apUser)
+void SetPatrolRefInUse_Class::ExtraDataList_SetPatrolRefInUse(TESObjectREFR* apUser)
 {
     BSExtraData* pextra = ((BaseExtraList*)this)->GetExtraData(0x88);
     if (!pextra && apUser)
     {
-        pextra = reinterpret_cast<BSExtraData*>(new FUN_004379a0_holder(apUser));
+        pextra = reinterpret_cast<BSExtraData*>(new ExtraPatrolRefInUseData_holder(apUser));
         ((BaseExtraList*)this)->AddExtra(reinterpret_cast<BSExtraData*>(pextra));
     }
     else if (pextra && !apUser)
     {
-        ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(pextra, true);
+        ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(pextra, true);
     }
 }
-}  // namespace fnv_0042f300
+}  // namespace fnv_SetPatrolRefInUse
 
-struct FUN_0040f780_struct
+struct BaseExtraList_struct
 {
     void BaseExtraList_dtor();
-    void* FUN_0040f780(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 void _Deallocate(void*);
-// Calls FUN_0040f7b0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BaseExtraList::~BaseExtraList, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0040f780
+// src: EXE 0x0040f780
 // pdb: BaseExtraList::`scalar deleting destructor' | ExtraDataList.obj | debug, vtable slot, medium
-void* FUN_0040f780_struct::FUN_0040f780(unsigned int flags)
+void* BaseExtraList_struct::ScalarDeletingDestructor(unsigned int flags)
 {
     BaseExtraList_dtor();
     if (flags & 1)
@@ -6916,18 +6949,19 @@ void* FUN_0040f780_struct::FUN_0040f780(unsigned int flags)
 
 void __cdecl _Deallocate(void*);
 
-// Calls FUN_00434dc0, then frees this object with _Deallocate if flags has bit 0 set, and returns this.
+// Calls ExtraLitWaterRefs_Destruct, then frees this object with _Deallocate if flags has bit 0 set, and returns this.
 // @fnv 0x00411d90
+// src: EXE 0x00411d90
 // pdb: ExtraLitWaterRefs::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* ExtraLitWaterRefs::FUN_00411d90(unsigned int flags)
+void* ExtraLitWaterRefs::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00434dc0();
+    ExtraLitWaterRefs_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_00411e20Class
+struct HasFlag_Class
 {
     unsigned char mFlags[16];
     bool HasFlag(unsigned char aFlag);
@@ -6935,22 +6969,22 @@ struct FUN_00411e20Class
 
 // Returns true if the flag bit aFlag is set in mFlags[0xC].
 // @fnv 0x00411e20
-bool FUN_00411e20Class::HasFlag(unsigned char aFlag)
+bool HasFlag_Class::HasFlag(unsigned char aFlag)
 {
     return (mFlags[0xC] & aFlag) != 0;
 }
 
-struct FUN_00418280_Class
+struct GetSpellEffectLight_Class
 {
     BSExtraData* ExtraDataList_GetSpellEffectLight();
 };
 
 // Looks up extra data of type 0x40 in the list and returns the pointer stored at offset 0xc of it, or null if absent.
 // @fnv 0x00418280
-// src: XBOX_PDB 0x00418280
+// src: XBOX_RETAIL_PDB 0x00418280
 // pdb: ExtraDataList::GetSpellEffectLight | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-BSExtraData* FUN_00418280_Class::ExtraDataList_GetSpellEffectLight()
+BSExtraData* GetSpellEffectLight_Class::ExtraDataList_GetSpellEffectLight()
 {
     BSExtraData* extra = ((BaseExtraList*)this)->GetExtraData(0x40);
     if (extra)
@@ -6958,17 +6992,17 @@ BSExtraData* FUN_00418280_Class::ExtraDataList_GetSpellEffectLight()
     return 0;
 }
 
-struct FUN_004187d0_Class : BaseExtraList
+struct GetPoison_Class : BaseExtraList
 {
     BSExtraData* ExtraDataList_GetPoison();
 };
 
 // Looks up extra data of type 0x3F and returns the pointer stored at offset 0xC, or null if absent.
 // @fnv 0x004187d0
-// src: COMMUNITY 0x004187d0
+// src: XBOX_RETAIL_PDB 0x004187d0
 // pdb: ExtraDataList::GetPoison | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: ppoison
-BSExtraData* FUN_004187d0_Class::ExtraDataList_GetPoison()
+BSExtraData* GetPoison_Class::ExtraDataList_GetPoison()
 {
     BSExtraData* pData = GetExtraData(0x3F);
     if (pData)
@@ -6982,7 +7016,7 @@ BSExtraData* FUN_004187d0_Class::ExtraDataList_GetPoison()
 }
 
 // @fnv 0x00418f40
-// src: GUESS 0x00418f40 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00418f40
 // pdb: REFR_LIGHT::~REFR_LIGHT | ExtraDataList.obj | debug, object-file gap fill, medium
 void GO::DestroyFields()
 {
@@ -6991,70 +7025,71 @@ void GO::DestroyFields()
 
 void _Deallocate(void*);
 
-struct FUN_00419350
+struct DeleteThis_Class
 {
-    void ForwardCall_00438bf0();
+    void DestroyMapMarkerData();
     void* DeleteThis(unsigned int flags);
 };
 
-// Calls FUN_00438bf0, frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls DestroyMapMarkerData, frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00419350
 // pdb: MapMarkerData::`scalar deleting destructor' | ExtraDataList.obj | debug, object-file gap fill, medium
-void* FUN_00419350::DeleteThis(unsigned int flags)
+void* DeleteThis_Class::DeleteThis(unsigned int flags)
 {
-    ForwardCall_00438bf0();
+    DestroyMapMarkerData();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_0041ae30Class
+struct RemoveLightPtr_Class
 {
     void ExtraDataList_RemoveLightPtr();
 };
 
 // @fnv 0x0041ae30
-// src: COMMUNITY 0x0041ae30
+// src: XBOX_DEBUG_PDB 0x0041ae30
 // pdb: ExtraDataList::RemoveLightPtr | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_0041ae30Class::ExtraDataList_RemoveLightPtr()
+void RemoveLightPtr_Class::ExtraDataList_RemoveLightPtr()
 {
     ((BaseExtraList*)this)->RemoveExtra((unsigned char)0x29);
 }
 
-struct FUN_0041ae50_struct : BaseExtraList
+struct ExtraDataList_struct : BaseExtraList
 {
     void ExtraDataList_RemoveSpellEffectLightPtr();
 };
 
 // @fnv 0x0041ae50
-// src: COMMUNITY 0x0041ae50
+// src: XBOX_DEBUG_PDB 0x0041ae50
 // pdb: ExtraDataList::RemoveSpellEffectLightPtr | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_0041ae50_struct::ExtraDataList_RemoveSpellEffectLightPtr()
+void ExtraDataList_struct::ExtraDataList_RemoveSpellEffectLightPtr()
 {
     this->RemoveExtra((unsigned char)0x40);
 }
 
-struct FUN_0041aef0_StandIn
+struct RemoveHealth_Class
 {
     void ExtraDataList_RemoveHealth();
 };
 
 // @fnv 0x0041aef0
-// src: XBOX_PDB 0x0041aef0
+// src: XBOX_DEBUG_PDB 0x0041aef0
 // pdb: ExtraDataList::RemoveHealth | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_0041aef0_StandIn::ExtraDataList_RemoveHealth()
+void RemoveHealth_Class::ExtraDataList_RemoveHealth()
 {
     ((BaseExtraList*)this)->RemoveExtra((unsigned char)0x25);
 }
 
-struct FUN_0041af10_Class
+struct RemoveCount_Class
 {
     void RemoveExtra24();
 };
 
 // @fnv 0x0041af10
+// src: XBOX_DEBUG_PDB 0x0041af10
 // pdb: ExtraDataList::RemoveCount | ExtraDataList.obj | debug, call graph (shared callers), medium
-void FUN_0041af10_Class::RemoveExtra24()
+void RemoveCount_Class::RemoveExtra24()
 {
     ((BaseExtraList*)this)->RemoveExtra((unsigned char)0x24);
 }
@@ -7063,9 +7098,10 @@ void __fastcall DestroyActionExtra(ExtraAction* extra);
 
 void _Deallocate(void*);
 
-// Calls FUN_00432f30 on this, deallocates this when flags has bit 0 set, and returns this.
+// Calls ExtraStartingPosition_Destruct on this, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0041b680
-void* ExtraAction::FUN_0041b680(unsigned int flags)
+// src: EXE 0x0041b680
+void* ExtraAction::ScalarDeletingDestructor(unsigned int flags)
 {
     DestroyActionExtra(this);
     if (flags & 1)
@@ -7073,17 +7109,17 @@ void* ExtraAction::FUN_0041b680(unsigned int flags)
     return this;
 }
 
-struct FUN_0041c160_Class : BaseExtraList
+struct GetAcousticSpace_Class : BaseExtraList
 {
     int __thiscall ExtraDataList_GetAcousticSpace();
 };
 
 // Looks up extra data of type 0x81 and returns the int stored at offset 0xC, or 0 if absent.
 // @fnv 0x0041c160
-// src: COMMUNITY 0x0041c160
+// src: XBOX_RETAIL_PDB 0x0041c160
 // pdb: ExtraDataList::GetAcousticSpace | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-int __thiscall FUN_0041c160_Class::ExtraDataList_GetAcousticSpace()
+int __thiscall GetAcousticSpace_Class::ExtraDataList_GetAcousticSpace()
 {
     BSExtraData* extra = this->GetExtraData(0x81);
     if (!extra)
@@ -7103,7 +7139,7 @@ struct BaseExtraList2
 
 // Returns the int at offset 0xC of the extra data of type 8, or 0 if none exists.
 // @fnv 0x0041c260
-// src: COMMUNITY 0x0041c260
+// src: XBOX_RETAIL_PDB 0x0041c260
 // pdb: ExtraDataList::GetClimate | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
 int BaseExtraList2::ExtraDataList_GetClimate()
@@ -7114,19 +7150,19 @@ int BaseExtraList2::ExtraDataList_GetClimate()
     return *(int*)((unsigned char*)extra + 0xC);
 }
 
-namespace fnv_0041d490 {
+namespace fnv_SetRagDollData {
 struct RagDollData;
-struct FUN_0041d490_shell : public ExtraDataList
+struct SetRagDollData_Class : public ExtraDataList
 {
     void ExtraDataList_SetRagDollData(TESObjectREFR*);
 };
 
-struct FUN_004d9330
+struct RagDollData_View
 {
     unsigned int m_uiBoneCount;
     void* pBoneData;
     float fRootX, fRootY, fRootZ;
-    FUN_004d9330();
+    RagDollData_View();
     void UpdateDataFromReference(TESObjectREFR* apRef);
 };
 struct ExtraListRemover : public ExtraDataList
@@ -7139,7 +7175,7 @@ struct ExtraListRemover : public ExtraDataList
 // pdb: ExtraDataList::SetRagDollData | ExtraDataList.obj | retail, object-file run extension, high
 // pdb params: apRef
 // pdb locals: pextra
-void FUN_0041d490_shell::ExtraDataList_SetRagDollData(TESObjectREFR* apRef)
+void SetRagDollData_Class::ExtraDataList_SetRagDollData(TESObjectREFR* apRef)
 {
     ExtraRagDollData* pextra = (ExtraRagDollData*)GetExtraData(0x14);
     if (pextra)
@@ -7147,19 +7183,19 @@ void FUN_0041d490_shell::ExtraDataList_SetRagDollData(TESObjectREFR* apRef)
         if (!apRef)
             ((ExtraListRemover*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pextra), true);
         else
-            reinterpret_cast<FUN_004d9330*>(pextra->m_pRagDollData)->UpdateDataFromReference(apRef);
+            reinterpret_cast<RagDollData_View*>(pextra->m_pRagDollData)->UpdateDataFromReference(apRef);
     }
     else if (apRef)
     {
         pextra = new ExtraRagDollData;
-        pextra->m_pRagDollData = reinterpret_cast<::RagDollData*>(new FUN_004d9330);
-        reinterpret_cast<FUN_004d9330*>(pextra->m_pRagDollData)->UpdateDataFromReference(apRef);
+        pextra->m_pRagDollData = reinterpret_cast<::RagDollData*>(new RagDollData_View);
+        reinterpret_cast<RagDollData_View*>(pextra->m_pRagDollData)->UpdateDataFromReference(apRef);
         AddExtra(reinterpret_cast<BSExtraData*>(pextra));
     }
 }
-}  // namespace fnv_0041d490
+}  // namespace fnv_SetRagDollData
 
-struct FUN_0041db80_Class
+struct SetFlag_Class
 {
     unsigned char bFlag;
     void SetFlag(bool value);
@@ -7167,12 +7203,12 @@ struct FUN_0041db80_Class
 
 // Sets or clears bit 0 of the byte at offset 0x10 of this object according to value.
 // @fnv 0x0041db80
-void FUN_0041db80_Class::SetFlag(bool abSet)
+void SetFlag_Class::SetFlag(bool abSet)
 {
     abSet ? ((unsigned char*)this)[0x10] |= 1 : ((unsigned char*)this)[0x10] &= ~1;
 }
 
-struct FUN_0041dc00_Class
+struct SetPopInWhenEnabledByParent_Class
 {
     char _0x00;
     char _0x01;
@@ -7195,40 +7231,42 @@ struct FUN_0041dc00_Class
 };
 
 // @fnv 0x0041dc00
+// src: XBOX_DEBUG_PDB 0x0041dc00
 // pdb: ExtraDataList::SetPopInWhenEnabledByParent | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: abVal
 // pdb locals: pextra
-bool FUN_0041dc00_Class::IsFlag2Set()
+bool SetPopInWhenEnabledByParent_Class::IsFlag2Set()
 {
     return _0x10 & 2;
 }
 
-struct FUN_0041dc50_class
+struct SetPopOutWhenDisabledByParent_Class_0041dc50
 {
     unsigned char b16;  // +0x10
     bool IsFlag4Set();
 };
 
 // @fnv 0x0041dc50
+// src: XBOX_DEBUG_PDB 0x0041dc50
 // pdb: ExtraDataList::SetPopOutWhenDisabledByParent | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: abVal
 // pdb locals: pextra
-bool FUN_0041dc50_class::IsFlag4Set()
+bool SetPopOutWhenDisabledByParent_Class_0041dc50::IsFlag4Set()
 {
     return ((unsigned char*)this)[0x10] & 0x4;
 }
 
-struct FUN_0041e220_StandIn : BaseExtraList
+struct GetRandomTeleportMarker_Class : BaseExtraList
 {
     int ExtraDataList_GetRandomTeleportMarker();
 };
 
 // Looks up extra data of type 0x3b and returns the int stored at offset 0xc, or 0 if absent.
 // @fnv 0x0041e220
-// src: XBOX_PDB 0x0041e220
+// src: XBOX_RETAIL_PDB 0x0041e220
 // pdb: ExtraDataList::GetRandomTeleportMarker | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-int FUN_0041e220_StandIn::ExtraDataList_GetRandomTeleportMarker()
+int GetRandomTeleportMarker_Class::ExtraDataList_GetRandomTeleportMarker()
 {
     BSExtraData* extra = GetExtraData(0x3b);
     if (extra)
@@ -7236,17 +7274,18 @@ int FUN_0041e220_StandIn::ExtraDataList_GetRandomTeleportMarker()
     return 0;
 }
 
-struct FUN_0041eff0
+struct SetActivateChildrenTimer_Class
 {
     void SetExtraData(float afTimer);
 };
 
 // Retrieves the extra data entry with type 0x54 from the list and, if present, writes fValue into its field at offset 0x14.
 // @fnv 0x0041eff0
+// src: XBOX_RETAIL_PDB 0x0041eff0
 // pdb: ExtraDataList::SetActivateChildrenTimer | ExtraDataList.obj | retail, object-file run extension, high
 // pdb params: afTimer
 // pdb locals: pextra
-void FUN_0041eff0::SetExtraData(float afTimer)
+void SetActivateChildrenTimer_Class::SetExtraData(float afTimer)
 {
     BSExtraData* pExtra = ((BaseExtraList*)this)->GetExtraData(0x54);
     if (pExtra)
@@ -7256,9 +7295,9 @@ void FUN_0041eff0::SetExtraData(float afTimer)
 }
 
 class TESForm;
-namespace fnv_0041f330 {
+namespace fnv_SetRefractedByRef {
 struct ReferenceFlagRecord;
-struct FUN_0041f330_shell : public ExtraDataList
+struct SetRefractedByRef_Class : public ExtraDataList
 {
     void ExtraDataList_SetRefractedByRef(TESObjectREFR*, bool);
 };
@@ -7272,9 +7311,9 @@ struct ReflectorRefList
 {
     ReferenceFlagRecord* pItem;
     ReflectorRefList* pNext;
-    ReferenceFlagRecord** _ref_006815c0();
-    ReflectorRefList* _ref_00726070();
-    bool _ref_008256d0();
+    ReferenceFlagRecord** GetItem_ref_006815c0();
+    ReflectorRefList* BSstrcat_00726070_2();
+    bool IsEmpty_008256d0();
 };
 struct ExtraListRemover : public ExtraDataList
 {
@@ -7286,33 +7325,33 @@ struct ExtraListRemover : public ExtraDataList
 // pdb: ExtraDataList::SetRefractedByRef | ExtraDataList.obj | retail, object-file gap fill, high
 // pdb params: apRef, bValue
 // pdb locals: pextra, preflist
-void FUN_0041f330_shell::ExtraDataList_SetRefractedByRef(TESObjectREFR* apRef, bool bValue)
+void SetRefractedByRef_Class::ExtraDataList_SetRefractedByRef(TESObjectREFR* apRef, bool bValue)
 {
     ExtraReflectorRefs* pextra = (ExtraReflectorRefs*)GetExtraData(0x66);
     if (pextra)
     {
         ReflectorRefList* preflist = reinterpret_cast<ReflectorRefList*>(&pextra->list);
-        while (preflist && *preflist->_ref_006815c0())
+        while (preflist && *preflist->GetItem_ref_006815c0())
         {
-            if ((*preflist->_ref_006815c0())->pRef == apRef)
+            if ((*preflist->GetItem_ref_006815c0())->pRef == apRef)
             {
                 if (bValue)
                 {
-                    (*preflist->_ref_006815c0())->uiFlags |= 2;
+                    (*preflist->GetItem_ref_006815c0())->uiFlags |= 2;
                 }
                 else
                 {
-                    (*preflist->_ref_006815c0())->uiFlags &= ~2;
-                    if (!(*preflist->_ref_006815c0())->uiFlags)
+                    (*preflist->GetItem_ref_006815c0())->uiFlags &= ~2;
+                    if (!(*preflist->GetItem_ref_006815c0())->uiFlags)
                     {
                         reinterpret_cast<ExtraReflectedRefs*>(pextra)->RemoveReference(apRef);
-                        if (reinterpret_cast<ReflectorRefList*>(&pextra->list)->_ref_008256d0())
+                        if (reinterpret_cast<ReflectorRefList*>(&pextra->list)->IsEmpty_008256d0())
                             ((ExtraListRemover*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pextra), true);
                     }
                 }
                 return;
             }
-            preflist = preflist->_ref_00726070();
+            preflist = preflist->BSstrcat_00726070_2();
         }
     }
     if (bValue)
@@ -7325,7 +7364,7 @@ void FUN_0041f330_shell::ExtraDataList_SetRefractedByRef(TESObjectREFR* apRef, b
         reinterpret_cast<ExtraReflectedRefs*>(pextra)->AssignReferencedObject(apRef, 2);
     }
 }
-}  // namespace fnv_0041f330
+}  // namespace fnv_SetRefractedByRef
 
 struct PatrolRefData
 {
@@ -7333,11 +7372,11 @@ struct PatrolRefData
 };
 
 // @fnv 0x0041fd20
-// src: XBOX_PDB 0x0041fd20
+// src: XBOX_RETAIL_PDB 0x0041fd20
 // pdb: ExtraPatrolRefData::Compare | ExtraDataList.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: potherExtra
-bool ExtraPatrolRefData::Compare_0041fd20(ExtraPatrolRefData* apCompare)
+bool ExtraPatrolRefData::ExtraPatrolRefData_Compare(ExtraPatrolRefData* apCompare)
 {
     ExtraPatrolRefData* potherExtra = apCompare;
 
@@ -7350,12 +7389,13 @@ bool ExtraPatrolRefData::Compare_0041fd20(ExtraPatrolRefData* apCompare)
     return false;
 }
 
-// Calls FUN_0041fdb0, then frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls ExtraPatrolRefData_View, then frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x0041fd80
+// src: EXE 0x0041fd80
 // pdb: ExtraPatrolRefData::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* __thiscall ExtraPatrolRefData::FUN_0041fd80(unsigned int flags)
+void* __thiscall ExtraPatrolRefData::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0041fdb0();
+    ExtraPatrolRefData_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -7363,7 +7403,7 @@ void* __thiscall ExtraPatrolRefData::FUN_0041fd80(unsigned int flags)
 
 void _Deallocate(void*);
 
-struct FUN_004200c0Class
+struct Clear_Class_004200c0
 {
     void* m0;
     void* m4;
@@ -7374,9 +7414,9 @@ struct FUN_004200c0Class
 
 // Frees the pointer stored in mC via _Deallocate and resets mC to null.
 // @fnv 0x004200c0
-// src: XBOX_PDB 0x004200c0
+// src: XBOX_DEBUG_PDB 0x004200c0
 // pdb: ExtraOcclusionPlaneRefData::Clear | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_004200c0Class::ExtraOcclusionPlaneRefData_Clear()
+void Clear_Class_004200c0::ExtraOcclusionPlaneRefData_Clear()
 {
     if (mC)
     {
@@ -7386,24 +7426,25 @@ void FUN_004200c0Class::ExtraOcclusionPlaneRefData_Clear()
     mC = 0;
 }
 
-struct FUN_00420ba0_Class
+struct Projectile_SetDesiredTarget_Class
 {
     void __thiscall Projectile_SetDesiredTarget(int value);
 };
 
 // @fnv 0x00420ba0
 // src: XBOX_PDB 0x00420ba0
-void __thiscall FUN_00420ba0_Class::Projectile_SetDesiredTarget(int value)
+void __thiscall Projectile_SetDesiredTarget_Class::Projectile_SetDesiredTarget(int value)
 {
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x100) = value;
 }
 
 void __cdecl _Deallocate(ExtraCollisionData*);
 
-// Calls FUN_00421160, then deallocates this when flags has bit 0 set, and returns this.
+// Calls ExtraCollisionData::~ExtraCollisionData, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00421130
+// src: EXE 0x00421130
 // pdb: ExtraCollisionData::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* ExtraCollisionData::FUN_00421130(unsigned int flags)
+void* ExtraCollisionData::ScalarDeletingDestructor_00421130(unsigned int flags)
 {
     ReleaseStorage();
     if (flags & 1)
@@ -7411,17 +7452,17 @@ void* ExtraCollisionData::FUN_00421130(unsigned int flags)
     return this;
 }
 
-struct FUN_00421820_Class : BaseExtraList
+struct GetDetachTime_Class : BaseExtraList
 {
     int ExtraDataList_GetDetachTime();
 };
 
 // Looks up extra data of type 0xb and returns the int stored at offset 0xc, or 0 if absent.
 // @fnv 0x00421820
-// src: XBOX_PDB 0x00421820
+// src: XBOX_RETAIL_PDB 0x00421820
 // pdb: ExtraDataList::GetDetachTime | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-int FUN_00421820_Class::ExtraDataList_GetDetachTime()
+int GetDetachTime_Class::ExtraDataList_GetDetachTime()
 {
     BSExtraData* extra = GetExtraData(0xb);
     if (extra)
@@ -7429,17 +7470,17 @@ int FUN_00421820_Class::ExtraDataList_GetDetachTime()
     return 0;
 }
 
-struct FUN_00421f00_Class
+struct GetMultiBoundData_Class
 {
     int ExtraDataList_GetMultiBoundData();
 };
 
 // Reads extra data of type 0x62 from the extra list and returns the int at offset 0xc, or 0 if absent.
 // @fnv 0x00421f00
-// src: COMMUNITY 0x00421f00
+// src: XBOX_RETAIL_PDB 0x00421f00
 // pdb: ExtraDataList::GetMultiBoundData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-int FUN_00421f00_Class::ExtraDataList_GetMultiBoundData()
+int GetMultiBoundData_Class::ExtraDataList_GetMultiBoundData()
 {
     BSExtraData* p = ((BaseExtraList*)this)->GetExtraData(0x62);
     if (p)
@@ -7457,14 +7498,14 @@ ExtraRadiation::ExtraRadiation(float fValue) : BSExtraData(0x5d)
     fRadiation = fValue;
 }
 
-struct FUN_00422450 : BaseExtraList
+struct GetExtraDataFloat_Class : BaseExtraList
 {
     float GetExtraDataFloat();
 };
 
 // Looks up extra data of type 0x5d and returns the float stored at offset 0xc, or 0.0f if absent.
 // @fnv 0x00422450
-float FUN_00422450::GetExtraDataFloat()
+float GetExtraDataFloat_Class::GetExtraDataFloat()
 {
     ExtraRadiation* extra = static_cast<ExtraRadiation*>(GetExtraData(0x5d));
     if (extra)
@@ -7474,17 +7515,17 @@ float FUN_00422450::GetExtraDataFloat()
 
 class BaseExtraList;
 
-class FUN_00422640Class : public BaseExtraList
+class GetFriendHitCount_Class : public BaseExtraList
 {
   public:
     int ExtraDataList_GetFriendHitCount();
 };
 
 // @fnv 0x00422640
-// src: XBOX_PDB 0x00422640
+// src: XBOX_RETAIL_PDB 0x00422640
 // pdb: ExtraDataList::GetFriendHitCount | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-int __thiscall FUN_00422640Class::ExtraDataList_GetFriendHitCount()
+int __thiscall GetFriendHitCount_Class::ExtraDataList_GetFriendHitCount()
 {
     ExtraFriendHits* pextra = reinterpret_cast<ExtraFriendHits*>(GetExtraData(0x45));
     if (pextra)
@@ -7492,7 +7533,7 @@ int __thiscall FUN_00422640Class::ExtraDataList_GetFriendHitCount()
     return 0;
 }
 
-struct FUN_00422a10
+struct GetSavedAnimation_Class
 {
     void* m_ppVirtualMethodTable;
     BSExtraData* pHead;
@@ -7507,7 +7548,7 @@ struct FUN_00422a10
 // src: XBOX_RETAIL_PDB 0x00422a10
 // pdb: ExtraDataList::GetSavedAnimation | ExtraDataList.obj | retail, object-file gap fill, high
 // pdb locals: pextra
-char* FUN_00422a10::ExtraDataList_GetSavedAnimation()
+char* GetSavedAnimation_Class::ExtraDataList_GetSavedAnimation()
 {
     BSExtraData* pextra = GetExtraData(0x42);
     if (pextra)
@@ -7515,19 +7556,19 @@ char* FUN_00422a10::ExtraDataList_GetSavedAnimation()
     return 0;
 }
 
-struct FUN_00428130_Class
+struct SetValue_Class
 {
     void SetValue(int param_2);
 };
 
 // @fnv 0x00428130
-void FUN_00428130_Class::SetValue(int aiValue)
+void SetValue_Class::SetValue(int aiValue)
 {
     *reinterpret_cast<int*>(this + 0x17) = aiValue;
 }
 
-namespace fnv_0042c900 {
-extern "C" void* DAT_0101595c;
+namespace fnv_ExtraPoison {
+extern "C" void* ExtraPoison_vtable;
 
 struct BE
 {
@@ -7544,58 +7585,61 @@ struct BE
     BE(unsigned char c);
 };
 
-struct FUN_0042c900 : BE
+struct ExtraPoison : BE
 {
-    FUN_0042c900();
+    ExtraPoison();
 };
 
-// Constructs the object with byte value 0x3f, sets its vftable to DAT_0101595c and clears m_0c.
+// Constructs the object with byte value 0x3f, sets its vftable to ExtraPoison_vtable and clears m_0c.
 // @fnv 0x0042c900
+// src: XBOX_DEBUG_PDB 0x0042c900
 // pdb: ExtraPoison::ExtraPoison | ExtraDataList.obj | debug, call graph, medium
-FUN_0042c900::FUN_0042c900() : BE(0x3f)
+ExtraPoison::ExtraPoison() : BE(0x3f)
 {
-    m_vftable = &DAT_0101595c;
+    m_vftable = &ExtraPoison_vtable;
     m_0c = 0;
 }
-}  // namespace fnv_0042c900
+}  // namespace fnv_ExtraPoison
 
-namespace fnv_0042c9c0 {
-extern "C" void* DAT_01015184;
+namespace fnv_ExtraObjectHealth_0042c9c0 {
+extern "C" void* ExtraObjectHealth_vtable;
 
 struct BE
 {
     __thiscall BE(unsigned char);
 };
 
-struct FUN_0042c9c0 : BE
+struct ExtraObjectHealth_View : BE
 {
-    __thiscall FUN_0042c9c0();
+    __thiscall ExtraObjectHealth_View();
 };
 
-// Initialises the object: sets its vtable pointer to DAT_01015184 and zeroes the float at offset 0xc.
+// Initialises the object: sets its vtable pointer to ExtraObjectHealth_vtable and zeroes the float at offset 0xc.
 // @fnv 0x0042c9c0
+// src: XBOX_DEBUG_PDB 0x0042c9c0
 // pdb: ExtraObjectHealth::ExtraObjectHealth | ExtraDataList.obj | debug, call graph, high
-__thiscall FUN_0042c9c0::FUN_0042c9c0() : BE(0x56)
+__thiscall ExtraObjectHealth_View::ExtraObjectHealth_View() : BE(0x56)
 {
-    *reinterpret_cast<void**>(this) = &DAT_01015184;
+    *reinterpret_cast<void**>(this) = &ExtraObjectHealth_vtable;
     *reinterpret_cast<float*>(this + 0xc) = 0.0f;
 }
-}  // namespace fnv_0042c9c0
+}  // namespace fnv_ExtraObjectHealth_0042c9c0
 
 void __cdecl _Deallocate(void* p);
 
-// Calls FUN_0042cd70, frees this when flags has bit 0 set, and returns this.
+// Calls ExtraSecuritronFace_Destruct, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x0042cd40
+// src: EXE 0x0042cd40
 // pdb: ExtraSecuritronFace::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* __thiscall ExtraSecuritronFace::FUN_0042cd40(unsigned int flags)
+void* __thiscall ExtraSecuritronFace::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0042cd70();
+    ExtraSecuritronFace_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_0042e480_Class
+struct ExtraWeaponModFlags_SetWeaponModActive_Class
 {
     unsigned char mFlag[0xc];
     void ExtraWeaponModFlags_SetWeaponModActive(unsigned char arg);
@@ -7604,28 +7648,28 @@ struct FUN_0042e480_Class
 // Sets the byte at offset 0xc of mFlag by OR-ing it with arg.
 // @fnv 0x0042e480
 // src: XBOX_PDB 0x0042e480
-void FUN_0042e480_Class::ExtraWeaponModFlags_SetWeaponModActive(unsigned char arg)
+void ExtraWeaponModFlags_SetWeaponModActive_Class::ExtraWeaponModFlags_SetWeaponModActive(unsigned char arg)
 {
     mFlag[0xc] |= arg;
 }
 
-struct FUN_0042e910Class
+struct GetActorCauseExtra_Class
 {
     BSExtraData* ExtraDataList_GetActorCauseExtra();
 };
 
 // @fnv 0x0042e910
-// src: COMMUNITY 0x0042e910
+// src: XBOX_DEBUG_PDB 0x0042e910
 // pdb: ExtraDataList::GetActorCauseExtra | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb locals: pextra
-BSExtraData* FUN_0042e910Class::ExtraDataList_GetActorCauseExtra()
+BSExtraData* GetActorCauseExtra_Class::ExtraDataList_GetActorCauseExtra()
 {
     BSExtraData* result = ((BaseExtraList*)this)->GetExtraData(0x60);
     return result;
 }
 
 // @fnv 0x0042ea00
-// src: COMMUNITY 0x0042ea00
+// src: XBOX_DEBUG_PDB 0x0042ea00
 // pdb: ExtraActorCause::SetActorCause | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb params: apCause
 void ExtraActorCause::SetActorCause(int apCause)
@@ -7635,6 +7679,7 @@ void ExtraActorCause::SetActorCause(int apCause)
 
 
 // @fnv 0x0042ec30
+// src: XBOX_DEBUG_PDB 0x0042ec30
 // pdb: ExtraAmmo::ExtraAmmo | ExtraDataList.obj | debug, call graph, medium
 // pdb params: apAmmoType, aiCount
 ExtraAmmo::ExtraAmmo(TESAmmo* apAmmo, int aiCount) : BSExtraData(0x6E)
@@ -7643,21 +7688,21 @@ ExtraAmmo::ExtraAmmo(TESAmmo* apAmmo, int aiCount) : BSExtraData(0x6E)
     iCount = aiCount;
 }
 
-struct FUN_0056aac0_map
+struct NiTMapBase_DFALL_NiTMapItem_hkpRigidBody_bool_hkpRigidBody_bool_map
 {
     void* m_ppVirtualMethodTable;
     unsigned int m_uiHashSize;
     void* m_ppkHashTable;
     unsigned int m_uiCount;
-    FUN_0056aac0_map(unsigned int hashSize);
-    ~FUN_0056aac0_map();
+    NiTMapBase_DFALL_NiTMapItem_hkpRigidBody_bool_hkpRigidBody_bool_map(unsigned int hashSize);
+    ~NiTMapBase_DFALL_NiTMapItem_hkpRigidBody_bool_hkpRigidBody_bool_map();
     void SetAt(TESObjectREFR* key, bool value);
     bool GetAt(TESObjectREFR* key, bool& value);
 };
 
 TESForm* GetFormByID(unsigned int formID);
 
-struct FUN_0056aac0_t : public TESObjectREFR
+struct CheckEnableParentLoop_Class : public TESObjectREFR
 {
     TESObjectREFR* GetEnableParent();
     bool GetInitialized() const;
@@ -7665,13 +7710,13 @@ struct FUN_0056aac0_t : public TESObjectREFR
 };
 
 // @fnv 0x0056aac0
-// src: XBOX_PDB 0x0056aac0
+// src: XBOX_RETAIL_PDB 0x0056aac0
 // pdb: TESObjectREFR::CheckEnableParentLoop | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: bsafe, checkedmap, pcheck, bdone, itempint
-bool FUN_0056aac0_t::TESObjectREFR_CheckEnableParentLoop()
+bool CheckEnableParentLoop_Class::TESObjectREFR_CheckEnableParentLoop()
 {
     bool result = true;
-    FUN_0056aac0_map visited(0x25);
+    NiTMapBase_DFALL_NiTMapItem_hkpRigidBody_bool_hkpRigidBody_bool_map visited(0x25);
     TESObjectREFR* ref = GetEnableParent();
     while (ref && result)
     {
@@ -7680,11 +7725,11 @@ bool FUN_0056aac0_t::TESObjectREFR_CheckEnableParentLoop()
         else
         {
             visited.SetAt(ref, true);
-            if (reinterpret_cast<FUN_0056aac0_t*>(ref)->GetInitialized())
-                ref = reinterpret_cast<FUN_0056aac0_t*>(ref)->GetEnableParent();
+            if (reinterpret_cast<CheckEnableParentLoop_Class*>(ref)->GetInitialized())
+                ref = reinterpret_cast<CheckEnableParentLoop_Class*>(ref)->GetEnableParent();
             else
             {
-                TESObjectREFR* parent = reinterpret_cast<FUN_0056aac0_t*>(ref)->GetEnableParent();
+                TESObjectREFR* parent = reinterpret_cast<CheckEnableParentLoop_Class*>(ref)->GetEnableParent();
                 if (parent)
                     ref = dynamic_cast<TESObjectREFR*>(GetFormByID(reinterpret_cast<unsigned int>(parent)));
                 else
@@ -7698,46 +7743,46 @@ bool FUN_0056aac0_t::TESObjectREFR_CheckEnableParentLoop()
     return result;
 }
 
-extern Setting originalRuntimeFloatSetting594;
+extern Setting fCombatDistance;
 
 // @fnv 0x006463e0
-// src: XBOX_PDB 0x006463e0
+// src: XBOX_DEBUG_PDB 0x006463e0
 // pdb: CombatFormulas::CalcWeaponReach | CombatFormulas.obj | debug, upstream name already matches, high
 // pdb params: afReachMultiplier
 float CombatFormulas_CalcWeaponReach(float afReachMultiplier)
 {
-    float result = afReachMultiplier * *originalRuntimeFloatSetting594.Float();
+    float result = afReachMultiplier * *fCombatDistance.Float();
     return result;
 }
 
 class NavMesh;
-namespace fnv_0069bb00 {
-// Unit-local view of NiPointer for 0x0069bb00 (namespace fnv_0069bb00): built on the shared NiPointer, that code does not compile or does not match.
-template <class T> class NiPointer_0069bb00
+namespace fnv_RemoveNavMesh {
+// Unit-local view of NiPointer for 0x0069bb00 (namespace fnv_RemoveNavMesh): built on the shared NiPointer, that code does not compile or does not match.
+template <class T> class NavMeshArray_NiPointer
 {
   public:
-    NiPointer_0069bb00(const NiPointer_0069bb00& rkPointer);
-    ~NiPointer_0069bb00();
+    NavMeshArray_NiPointer(const NavMeshArray_NiPointer& rkPointer);
+    ~NavMeshArray_NiPointer();
     T* m_pObject;
 };
-struct FUN_0069bb00_t
+struct CPointerList_XAUDIO2_CX2EffectChain_EffectEntry_1_4294967295_0
 {
-    int FindIndex(NiPointer_0069bb00<NavMesh> apSearchNavMesh);
+    int FindIndex(NavMeshArray_NiPointer<NavMesh> apSearchNavMesh);
     void RemoveAndCollect(int iIndex);
-    void NavMeshArray_RemoveNavMesh(NiPointer_0069bb00<NavMesh> apSearchNavMesh);
+    void NavMeshArray_RemoveNavMesh(NavMeshArray_NiPointer<NavMesh> apSearchNavMesh);
 };
 // @fnv 0x0069bb00
-// src: COMMUNITY 0x0069bb00
+// src: XBOX_RETAIL_PDB 0x0069bb00
 // pdb: NavMeshArray::RemoveNavMesh | NavMeshArray.obj | retail, upstream name already matches, high
 // pdb params: apNavMesh
 // pdb locals: inavIndex
-void FUN_0069bb00_t::NavMeshArray_RemoveNavMesh(NiPointer_0069bb00<NavMesh> apNavMesh)
+void CPointerList_XAUDIO2_CX2EffectChain_EffectEntry_1_4294967295_0::NavMeshArray_RemoveNavMesh(NavMeshArray_NiPointer<NavMesh> apNavMesh)
 {
     int iIndex = FindIndex(apNavMesh);
     if (iIndex != -1)
         RemoveAndCollect(iIndex);
 }
-}  // namespace fnv_0069bb00
+}  // namespace fnv_RemoveNavMesh
 
 struct _DummyExtraDataList
 {
@@ -7746,28 +7791,29 @@ struct _DummyExtraDataList
     void BaseExtraList_dtor();
 };
 
-extern int DAT_01014300;
+extern int BaseExtraList_vtable;
 
 // @fnv 0x0040f7b0
 // src: XBOX_DEBUG_PDB 0x0040f7b0
 // pdb: BaseExtraList::~BaseExtraList | ExtraDataList.obj | debug, call graph (shared callers), high
 void __thiscall _DummyExtraDataList::BaseExtraList_dtor()
 {
-    vtable = &DAT_01014300;
+    vtable = &BaseExtraList_vtable;
     BaseExtraList_RemoveAll(true);
 }
 
-void* __thiscall ExtraReflectorRefs::FUN_00434af0()
+void* __thiscall ExtraReflectorRefs::ExtraReflectorRefs_Destruct()
 {
     return this;
 }
 
 // Returns this, and when bit 0 of flags is set, deallocates this before returning it.
 // @fnv 0x00411c50
+// src: EXE 0x00411c50
 // pdb: ExtraReflectorRefs::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* __thiscall ExtraReflectorRefs::FUN_00411c50(unsigned int flags)
+void* __thiscall ExtraReflectorRefs::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00434af0();
+    ExtraReflectorRefs_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -7779,14 +7825,14 @@ template <int N> struct EndianSizeTag
 
 void __cdecl BSEndian(int*, EndianSizeTag<2>);
 
-struct FUN_004140f0_struct
+struct SwapNineFieldsEndian_struct
 {
-    void ProcessState_004140f0();
+    void SwapNineFieldsEndian();
 };
 
 // @fnv 0x004140f0
-// src: GUESS 0x004140f0 (confidence: low)
-void FUN_004140f0_struct::ProcessState_004140f0()
+// src: GUESS 0x004140f0 (confidence: high)
+void SwapNineFieldsEndian_struct::SwapNineFieldsEndian()
 {
     BSEndian((int*)(this + 0), EndianSizeTag<2>());
     BSEndian((int*)(this + 4), EndianSizeTag<2>());
@@ -7801,12 +7847,13 @@ void FUN_004140f0_struct::ProcessState_004140f0()
 
 void _Deallocate(void*);
 
-// Calls FUN_00418f40, then deallocates this if bit 0 of flags is set, and returns this.
+// Calls REFR_LIGHT, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x00418f10
+// src: GUESS 0x00418f10 (confidence: low)
 // pdb: ExtraEditorID::ExtraEditorID | ExtraDataList.obj | retail, object-file run extension, low
 // pdb note: debug build links it to REFR_LIGHT::`scalar deleting destructor'
 // pdb params: apEditorID
-void* GO::FUN_00418f10(unsigned int flags)
+void* GO::DeleteAfterDestroyingFields_Class(unsigned int flags)
 {
     GO::DestroyFields();
     if (flags & 1)
@@ -7814,9 +7861,9 @@ void* GO::FUN_00418f10(unsigned int flags)
     return this;
 }
 
-struct FUN_006665a0_shell
+struct Clear_Class_006665a0
 {
-    void ClearBuffer_006665a0();
+    void Clear();
     void* DeleteIfFlagged(unsigned int flags);
 };
 
@@ -7824,9 +7871,9 @@ void _Deallocate(void* p);
 
 // @fnv 0x00419220
 // pdb: DoorTeleportData::`scalar deleting destructor' | ExtraDataList.obj | debug, call graph, medium
-void* FUN_006665a0_shell::DeleteIfFlagged(unsigned int flags)
+void* Clear_Class_006665a0::DeleteIfFlagged(unsigned int flags)
 {
-    ClearBuffer_006665a0();
+    Clear();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -7842,6 +7889,7 @@ bool BSSoundHandle::operator==(const BSSoundHandle& other) const
 }
 
 // @fnv 0x0041a250
+// src: XBOX_DEBUG_PDB 0x0041a250
 // pdb: atexit | onexit.obj | debug, call graph, medium
 // pdb params: func
 __declspec(noinline) BSSoundHandle::BSSoundHandle()
@@ -7851,16 +7899,17 @@ __declspec(noinline) BSSoundHandle::BSSoundHandle()
     eState = ASSUMED_STATE_INITIALIZED;
 }
 
-struct FUN_0041b010
+struct RemoveWorn_Class
 {
     void __thiscall Method(unsigned char type);
 };
 
 // Removes extra 0x17 when type is nonzero, otherwise removes extra 0x16, from the BaseExtraList.
 // @fnv 0x0041b010
+// src: XBOX_DEBUG_PDB 0x0041b010
 // pdb: ExtraDataList::RemoveWorn | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: ableftworn
-void __thiscall FUN_0041b010::Method(unsigned char type)
+void __thiscall RemoveWorn_Class::Method(unsigned char type)
 {
     if (type)
         ((BaseExtraList*)this)->RemoveExtra((unsigned char)0x17);
@@ -7868,14 +7917,14 @@ void __thiscall FUN_0041b010::Method(unsigned char type)
         ((BaseExtraList*)this)->RemoveExtra((unsigned char)0x16);
 }
 
-struct FUN_0041b7c0_cls : BaseExtraList
+struct RemoveExtraType86_Class : BaseExtraList
 {
     void RemoveExtraType86();
 };
 
 // @fnv 0x0041b7c0
 // pdb: ExtraDataList::RemoveHavok | ExtraDataList.obj | debug, object-file run extension, low
-void FUN_0041b7c0_cls::RemoveExtraType86()
+void RemoveExtraType86_Class::RemoveExtraType86()
 {
     RemoveExtra((unsigned char)0x56);
 }
@@ -7892,18 +7941,18 @@ bool __thiscall ExtraTerminalState::IsLockedState()
     return false;
 }
 
-struct FUN_0041de40_class : BaseExtraList
+struct SetItemDropper_Class : BaseExtraList
 {
     void ExtraDataList_SetItemDropper(TESObjectREFR* apDropper);
 };
 
 // Stores apRef in the extra data of type 0x39, creating it if missing, or removes that extra data when apRef is null.
 // @fnv 0x0041de40
-// src: XBOX_PDB 0x0041de40
+// src: XBOX_RETAIL_PDB 0x0041de40
 // pdb: ExtraDataList::SetItemDropper | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apDropper
 // pdb locals: pextra
-void __thiscall FUN_0041de40_class::ExtraDataList_SetItemDropper(TESObjectREFR* apDropper)
+void __thiscall SetItemDropper_Class::ExtraDataList_SetItemDropper(TESObjectREFR* apDropper)
 {
     if (apDropper)
     {
@@ -7923,46 +7972,49 @@ void __thiscall FUN_0041de40_class::ExtraDataList_SetItemDropper(TESObjectREFR* 
 
 void __cdecl _Deallocate(void*);
 
-// Calls FUN_0041fb50, then frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls DestroyExtraPrimitive, then frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x0041fb20
+// src: EXE 0x0041fb20
 // pdb: ExtraPrimitive::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* __thiscall ExtraPrimitive::FUN_0041fb20(unsigned int flags)
+void* __thiscall ExtraPrimitive::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0041fb50();
+    DestroyExtraPrimitive();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-namespace fnv_0041ff80 {
-extern int DAT_010151cc;
+namespace fnv_ConstructExtraOcclusionPlaneRefData {
+extern int ExtraOcclusionPlaneRefData_vtable;
 
 struct BE
 {
     BE(unsigned char);
 };
 
-struct FUN_0041ff80 : BE
+struct ConstructExtraOcclusionPlaneRefData_Class : BE
 {
-    FUN_0041ff80();
+    ConstructExtraOcclusionPlaneRefData_Class();
 };
 
 // @fnv 0x0041ff80
+// src: GUESS 0x0041ff80 (confidence: high)
 // pdb: ExtraOcclusionPlaneRefData::ExtraOcclusionPlaneRefData | ExtraDataList.obj | debug, object-file run extension, low
-FUN_0041ff80::FUN_0041ff80() : BE(0x76)
+ConstructExtraOcclusionPlaneRefData_Class::ConstructExtraOcclusionPlaneRefData_Class() : BE(0x76)
 {
-    *reinterpret_cast<void**>(this) = reinterpret_cast<void**>(&DAT_010151cc);
+    *reinterpret_cast<void**>(this) = reinterpret_cast<void**>(&ExtraOcclusionPlaneRefData_vtable);
 }
-}  // namespace fnv_0041ff80
+}  // namespace fnv_ConstructExtraOcclusionPlaneRefData
 
 void __cdecl _Deallocate(void*);
 
-// Calls FUN_004203b0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls ExtraPortalRefData_View, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00420380
+// src: EXE 0x00420380
 // pdb: ExtraPortalRefData::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* ExtraPortalRefData::FUN_00420380(unsigned int flags)
+void* ExtraPortalRefData::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004203b0();
+    ExtraPortalRefData_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -7977,17 +8029,17 @@ struct PointerFlagNode
     PointerFlagNode* pNext;
 };
 
-struct FUN_004207e0Class : BaseExtraList
+struct GetRoomLinkedRefData_Class : BaseExtraList
 {
     PointerFlagNode* ExtraDataList_GetRoomLinkedRefData();
 };
 
 // Returns the pData pointer stored in the ExtraRoomRefData extra (type 0x7b), or null if that extra is absent.
 // @fnv 0x004207e0
-// src: COMMUNITY 0x004207e0
+// src: XBOX_RETAIL_PDB 0x004207e0
 // pdb: ExtraDataList::GetRoomLinkedRefData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-PointerFlagNode* FUN_004207e0Class::ExtraDataList_GetRoomLinkedRefData()
+PointerFlagNode* GetRoomLinkedRefData_Class::ExtraDataList_GetRoomLinkedRefData()
 {
     ExtraRoomRefData* pextra = (ExtraRoomRefData*)GetExtraData(0x7b);
     if (pextra)
@@ -7996,17 +8048,17 @@ PointerFlagNode* FUN_004207e0Class::ExtraDataList_GetRoomLinkedRefData()
         return 0;
 }
 
-struct FUN_004211a0_StandIn : BaseExtraList
+struct GetCollisionData_Class : BaseExtraList
 {
     int ExtraDataList_GetCollisionData();
 };
 
 // Looks up extra data of type 0x72 and returns the int stored at offset 0xc, or 0 if absent.
 // @fnv 0x004211a0
-// src: COMMUNITY 0x004211a0
+// src: XBOX_RETAIL_PDB 0x004211a0
 // pdb: ExtraDataList::GetCollisionData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-int FUN_004211a0_StandIn::ExtraDataList_GetCollisionData()
+int GetCollisionData_Class::ExtraDataList_GetCollisionData()
 {
     BSExtraData* extra = GetExtraData(0x72);
     if (extra)
@@ -8015,35 +8067,36 @@ int FUN_004211a0_StandIn::ExtraDataList_GetCollisionData()
         return 0;
 }
 
-namespace fnv_00421280 {
+namespace fnv_ExtraPackageData {
 struct BE
 {
     BE(unsigned char);
 };
 
-struct FUN_00421280 : BE
+struct ExtraPackageData_View : BE
 {
     void* m_ppVirtualMethodTable;
     void* m_uiStandInValue;
     void* m_iValueAfterStandIn;
     void* m_ptr;
-    FUN_00421280(void* aPtr);
+    ExtraPackageData_View(void* aPtr);
 };
 
-extern int DAT_010151fc;
+extern int ExtraPackageData_vtable;
 
-// Initializes the base with 0x70, stores a pointer to DAT_010151fc and the given pointer.
+// Initializes the base with 0x70, stores a pointer to ExtraPackageData_vtable and the given pointer.
 // @fnv 0x00421280
+// src: XBOX_DEBUG_PDB 0x00421280
 // pdb: ExtraPackageData::ExtraPackageData | ExtraDataList.obj | debug, call graph, medium
 // pdb params: apData
-FUN_00421280::FUN_00421280(void* aPtr) : BE(0x70)
+ExtraPackageData_View::ExtraPackageData_View(void* aPtr) : BE(0x70)
 {
-    m_ppVirtualMethodTable = &DAT_010151fc;
+    m_ppVirtualMethodTable = &ExtraPackageData_vtable;
     m_ptr = aPtr;
 }
-}  // namespace fnv_00421280
+}  // namespace fnv_ExtraPackageData
 
-struct FUN_00421720 : BaseExtraList
+struct GetLevCreaTemplate_Class : BaseExtraList
 {
     BSExtraData* ExtraDataList_GetLevCreaTemplate();
 };
@@ -8053,7 +8106,7 @@ struct FUN_00421720 : BaseExtraList
 // src: XBOX_RETAIL_PDB 0x00421720
 // pdb: ExtraDataList::GetLevCreaTemplate | ExtraDataList.obj | retail, object-file gap fill, high
 // pdb locals: pextra
-BSExtraData* FUN_00421720::ExtraDataList_GetLevCreaTemplate()
+BSExtraData* GetLevCreaTemplate_Class::ExtraDataList_GetLevCreaTemplate()
 {
     ExtraLeveledCreature* pextra = (ExtraLeveledCreature*)this->GetExtraData(0x2e);
     if (pextra)
@@ -8061,20 +8114,21 @@ BSExtraData* FUN_00421720::ExtraDataList_GetLevCreaTemplate()
     return 0;
 }
 
-struct FUN_00422670_Cls : BaseExtraList
+struct RemoveFriendHitsExtra_Class : BaseExtraList
 {
     void RemoveExtra045();
 };
 
 // @fnv 0x00422670
+// src: XBOX_DEBUG_PDB 0x00422670
 // pdb: ExtraDataList::RemoveFriendHitsExtra | ExtraDataList.obj | debug, object-file gap fill, medium
-void FUN_00422670_Cls::RemoveExtra045()
+void RemoveFriendHitsExtra_Class::RemoveExtra045()
 {
     RemoveExtra((unsigned char)0x45);
 }
 
-namespace fnv_0042c860 {
-extern int DAT_01015944;
+namespace fnv_ExtraTresPassPackage {
+extern int ExtraTresPassPackage_vtable;
 
 // @fnv 0x0042c860
 // src: XBOX_DEBUG_PDB 0x0042c860
@@ -8082,19 +8136,20 @@ extern int DAT_01015944;
 ExtraTresPassPackage* __fastcall ExtraTresPassPackage_ctor(ExtraTresPassPackage* extra)
 {
     extra->BSExtraData::BSExtraData(0x1a);
-    *reinterpret_cast<int**>(extra) = &DAT_01015944;
+    *reinterpret_cast<int**>(extra) = &ExtraTresPassPackage_vtable;
     extra->package = 0;
     return extra;
 }
-}  // namespace fnv_0042c860
+}  // namespace fnv_ExtraTresPassPackage
 
 void __cdecl _Deallocate(void*);
 
 // @fnv 0x0042c960
+// src: EXE 0x0042c960
 // pdb: ExtraHeadingTarget::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* __thiscall ExtraHeadingTarget::FUN_0042c960(unsigned int flags)
+void* __thiscall ExtraHeadingTarget::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00435ef0();
+    ExtraHeadingTarget_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -8102,40 +8157,41 @@ void* __thiscall ExtraHeadingTarget::FUN_0042c960(unsigned int flags)
 
 
 
-// Calls FUN_0042cb30, deallocates this when flags has bit 0 set, and returns this.
+// Calls ExtraActorCause_View, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0042cb00
+// src: EXE 0x0042cb00
 // pdb: ExtraActorCause::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* ExtraActorCause::FUN_0042cb00(unsigned int flags)
+void* ExtraActorCause::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0042cb30();
+    ExtraActorCause_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_0042dd70_struct
+struct CopyByteWithinData_struct
 {
     char data[0x10];
     void CopyByteWithinData();
 };
 
 // @fnv 0x0042dd70
-void __thiscall FUN_0042dd70_struct::CopyByteWithinData()
+void __thiscall CopyByteWithinData_struct::CopyByteWithinData()
 {
     data[0x0C] = data[0x0D];
 }
 
-struct FUN_0042ed30Class : BaseExtraList
+struct GetExtraSayToTopic_Class : BaseExtraList
 {
     int __thiscall ExtraDataList_GetExtraSayToTopic();
 };
 
 // Looks up extra data of type 0x75 and returns the int stored at offset 0x10, or 0 if absent.
 // @fnv 0x0042ed30
-// src: XBOX_PDB 0x0042ed30
+// src: XBOX_RETAIL_PDB 0x0042ed30
 // pdb: ExtraDataList::GetExtraSayToTopic | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra, ptopic
-int __thiscall FUN_0042ed30Class::ExtraDataList_GetExtraSayToTopic()
+int __thiscall GetExtraSayToTopic_Class::ExtraDataList_GetExtraSayToTopic()
 {
     int result2 = 0;
     BSExtraData* extra = GetExtraData(0x75);
@@ -8144,17 +8200,17 @@ int __thiscall FUN_0042ed30Class::ExtraDataList_GetExtraSayToTopic()
     return result2;
 }
 
-struct FUN_0042eef0_class : BaseExtraList
+struct GetExtraSayToResponseID_Class : BaseExtraList
 {
     int __thiscall ExtraDataList_GetExtraSayToResponseID();
 };
 
 // Looks up extra data of type 0x75 and returns the int at offset 0x14, or 0 if absent.
 // @fnv 0x0042eef0
-// src: XBOX_PDB 0x0042eef0
+// src: XBOX_RETAIL_PDB 0x0042eef0
 // pdb: ExtraDataList::GetExtraSayToResponseID | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-int __thiscall FUN_0042eef0_class::ExtraDataList_GetExtraSayToResponseID()
+int __thiscall GetExtraSayToResponseID_Class::ExtraDataList_GetExtraSayToResponseID()
 {
     BSExtraData* extra = GetExtraData(0x75);
     if (extra)
@@ -8164,7 +8220,7 @@ int __thiscall FUN_0042eef0_class::ExtraDataList_GetExtraSayToResponseID()
 
 struct WaterZone;
 
-class FUN_0042f130 : public BaseExtraList
+class GetInWaterZone_Class : public BaseExtraList
 {
   public:
     bool SetWaterZone(WaterZone* apZone);
@@ -8172,10 +8228,11 @@ class FUN_0042f130 : public BaseExtraList
 
 // Looks up the extra data of type 0x7e and returns whether the map contains a nonzero count for apZone.
 // @fnv 0x0042f130
+// src: XBOX_DEBUG_PDB 0x0042f130
 // pdb: ExtraDataList::GetInWaterZone | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: apZone
 // pdb locals: icount, pextra
-bool FUN_0042f130::SetWaterZone(WaterZone* apZone)
+bool GetInWaterZone_Class::SetWaterZone(WaterZone* apZone)
 {
     ExtraWaterZoneMap* pextra = (ExtraWaterZoneMap*)this->GetExtraData(0x7e);
     if (pextra == 0)
@@ -8185,36 +8242,37 @@ bool FUN_0042f130::SetWaterZone(WaterZone* apZone)
     return icount > 0;
 }
 
-namespace fnv_004103b0 {
+namespace fnv_ExtraDataList {
 extern void* kVtbl_ExtraDataList[];
-struct FUN_0040f780_struct
+struct BaseExtraList_struct
 {
     void BaseExtraList_dtor();
 };
-struct FUN_004103b0_class
+struct ExtraDataList_Class
 {
-    ~FUN_004103b0_class();
+    ~ExtraDataList_Class();
 };
 // @fnv 0x004103b0
+// src: XBOX_DEBUG_PDB 0x004103b0
 // pdb: ExtraDataList::~ExtraDataList | ExtraDataList.obj | debug, call graph (shared callers), high
-FUN_004103b0_class::~FUN_004103b0_class()
+ExtraDataList_Class::~ExtraDataList_Class()
 {
     *reinterpret_cast<void**>(this) = kVtbl_ExtraDataList;
-    reinterpret_cast<FUN_0040f780_struct*>(this)->BaseExtraList_dtor();
+    reinterpret_cast<BaseExtraList_struct*>(this)->BaseExtraList_dtor();
 }
-}  // namespace fnv_004103b0
+}  // namespace fnv_ExtraDataList
 
-struct FUN_00418630_Class : public BaseExtraList
+struct GetOriginalReference_Class : public BaseExtraList
 {
     void* ExtraDataList_GetOriginalReference();
 };
 
 // Returns the stored pointer from the ExtraOriginalReference extra data (type 0x20), or null if it is absent.
 // @fnv 0x00418630
-// src: XBOX_PDB 0x00418630
+// src: XBOX_RETAIL_PDB 0x00418630
 // pdb: ExtraDataList::GetOriginalReference | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-void* FUN_00418630_Class::ExtraDataList_GetOriginalReference()
+void* GetOriginalReference_Class::ExtraDataList_GetOriginalReference()
 {
     ExtraOriginalReference* extra = (ExtraOriginalReference*)GetExtraData(0x20);
     if (extra)
@@ -8222,16 +8280,16 @@ void* FUN_00418630_Class::ExtraDataList_GetOriginalReference()
     return 0;
 }
 
-struct FUN_00418b40_Class
+struct GetSeedIndex_Class
 {
     char ExtraDataList_GetSeedIndex();
 };
 // Looks up extra data of type 0x31 on this list and returns byte 0xc of it, or -1 if absent.
 // @fnv 0x00418b40
-// src: XBOX_PDB 0x00418b40
+// src: XBOX_RETAIL_PDB 0x00418b40
 // pdb: ExtraDataList::GetSeedIndex | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pseed
-char FUN_00418b40_Class::ExtraDataList_GetSeedIndex()
+char GetSeedIndex_Class::ExtraDataList_GetSeedIndex()
 {
     BSExtraData* extra = ((BaseExtraList*)this)->GetExtraData(0x31);
     if (!extra)
@@ -8239,14 +8297,14 @@ char FUN_00418b40_Class::ExtraDataList_GetSeedIndex()
     return ((char*)extra)[0xc];
 }
 
-struct FUN_00418be0_Class
+struct ExtraWeaponModFlags_HasWeaponMods_Class
 {
     int ExtraWeaponModFlags_HasWeaponMods() const;
 };
 
 // @fnv 0x00418be0
 // src: XBOX_PDB 0x00418be0
-int FUN_00418be0_Class::ExtraWeaponModFlags_HasWeaponMods() const
+int ExtraWeaponModFlags_HasWeaponMods_Class::ExtraWeaponModFlags_HasWeaponMods() const
 {
     return (reinterpret_cast<const unsigned char*>(this)[0xc]) != 0;
 }
@@ -8259,35 +8317,35 @@ bool BSSoundHandle::operator!=(const BSSoundHandle& other) const
     return other.GetID() != GetID();
 }
 
-struct FUN_0041adf0_shell : public BaseExtraList
+struct RemoveAnimPtr_Class : public BaseExtraList
 {
     void RemoveExtra(unsigned char);
     void ExtraDataList_RemoveAnimPtr();
 };
 
 // @fnv 0x0041adf0
-// src: COMMUNITY 0x0041adf0
+// src: XBOX_DEBUG_PDB 0x0041adf0
 // pdb: ExtraDataList::RemoveAnimPtr | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_0041adf0_shell::ExtraDataList_RemoveAnimPtr()
+void RemoveAnimPtr_Class::ExtraDataList_RemoveAnimPtr()
 {
     RemoveExtra((unsigned char)0x10);
 }
 
-struct FUN_0041ae10_shell : BaseExtraList
+struct RemoveAnimSave_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char);
     void ExtraDataList_RemoveAnimSave();
 };
 
 // @fnv 0x0041ae10
-// src: COMMUNITY 0x0041ae10
+// src: XBOX_DEBUG_PDB 0x0041ae10
 // pdb: ExtraDataList::RemoveAnimSave | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_0041ae10_shell::ExtraDataList_RemoveAnimSave()
+void RemoveAnimSave_Class::ExtraDataList_RemoveAnimSave()
 {
     RemoveExtra((unsigned char)0x2d);
 }
 
-struct FUN_0042dec0_shell : BaseExtraList
+struct RemoveHotKey_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char acType);
     void ExtraDataList_RemoveTeleportPtr();
@@ -8296,71 +8354,73 @@ struct FUN_0042dec0_shell : BaseExtraList
 // @fnv 0x0041ae90
 // src: XBOX_DEBUG_PDB 0x0041ae90
 // pdb: ExtraDataList::RemoveTeleportPtr | ExtraDataList.obj | debug, call graph, high
-void FUN_0042dec0_shell::ExtraDataList_RemoveTeleportPtr()
+void RemoveHotKey_Class::ExtraDataList_RemoveTeleportPtr()
 {
     RemoveExtra((unsigned char)0x2b);
 }
 
-struct FUN_0041aed0_shell : public BaseExtraList
+struct RemoveOwnership_Class : public BaseExtraList
 {
     void RemoveExtra(unsigned char);
     void ExtraDataList_RemoveOwnership();
 };
 // @fnv 0x0041aed0
-// src: XBOX_PDB 0x0041aed0
+// src: XBOX_DEBUG_PDB 0x0041aed0
 // pdb: ExtraDataList::RemoveOwnership | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_0041aed0_shell::ExtraDataList_RemoveOwnership()
+void RemoveOwnership_Class::ExtraDataList_RemoveOwnership()
 {
     RemoveExtra((unsigned char)0x21);
 }
 
-namespace fnv_0041afa0 {
+namespace fnv_ClearScriptLocals {
 
-struct FUN_0041afa0_Class : BaseExtraList
+struct ClearScriptLocals_Class : BaseExtraList
 {
     void ExtraDataList_ClearScriptLocals();
 };
 
 // Retrieves the ExtraScript extra data (type 0xd) from the list and, if present, clears the pointer at offset 0x10.
 // @fnv 0x0041afa0
-// src: XBOX_PDB 0x0041afa0
+// src: XBOX_RETAIL_PDB 0x0041afa0
 // pdb: ExtraDataList::ClearScriptLocals | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pscriptextra
-void FUN_0041afa0_Class::ExtraDataList_ClearScriptLocals()
+void ClearScriptLocals_Class::ExtraDataList_ClearScriptLocals()
 {
     ExtraScript* extra = (ExtraScript*)GetExtraData(0xd);
     if (extra)
         *(void**)((char*)extra + 0x10) = 0;
 }
-}  // namespace fnv_0041afa0
+}  // namespace fnv_ClearScriptLocals
 
-struct FUN_0041afd0_shell : public BaseExtraList
+struct RemoveScale_Class : public BaseExtraList
 {
     void RemoveExtra(unsigned char acType);
     void RemoveExtraData30();
 };
 
 // @fnv 0x0041afd0
+// src: XBOX_DEBUG_PDB 0x0041afd0
 // pdb: ExtraDataList::RemoveScale | ExtraDataList.obj | debug, object-file gap fill, medium
-void FUN_0041afd0_shell::RemoveExtraData30()
+void RemoveScale_Class::RemoveExtraData30()
 {
     RemoveExtra((unsigned char)0x30);
 }
 
-struct FUN_0041aff0_shell : BaseExtraList
+struct RemoveGhost_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char);
     void RemoveExtra0x1F();
 };
 
 // @fnv 0x0041aff0
+// src: XBOX_DEBUG_PDB 0x0041aff0
 // pdb: ExtraDataList::RemoveGhost | ExtraDataList.obj | debug, object-file gap fill, medium
-void FUN_0041aff0_shell::RemoveExtra0x1F()
+void RemoveGhost_Class::RemoveExtra0x1F()
 {
     RemoveExtra((unsigned char)0x1f);
 }
 
-struct FUN_0041b060_shell : public BaseExtraList
+struct RemovePackageStartLocation_Class : public BaseExtraList
 {
     void RemoveExtra(unsigned char acType);
     void ExtraDataList_RemovePackageStartLocation();
@@ -8369,62 +8429,64 @@ struct FUN_0041b060_shell : public BaseExtraList
 // @fnv 0x0041b060
 // src: XBOX_DEBUG_PDB 0x0041b060
 // pdb: ExtraDataList::RemovePackageStartLocation | ExtraDataList.obj | debug, call graph, high
-void FUN_0041b060_shell::ExtraDataList_RemovePackageStartLocation()
+void RemovePackageStartLocation_Class::ExtraDataList_RemovePackageStartLocation()
 {
     RemoveExtra((unsigned char)0x18);
 }
 
-struct FUN_0041b350_shell : BaseExtraList
+struct RemoveStartingWorldOrCell_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char acType);
     void RemoveExtraType73();
 };
 
 // @fnv 0x0041b350
+// src: XBOX_DEBUG_PDB 0x0041b350
 // pdb: ExtraDataList::RemoveStartingWorldOrCell | ExtraDataList.obj | debug, call graph, medium
-void FUN_0041b350_shell::RemoveExtraType73()
+void RemoveStartingWorldOrCell_Class::RemoveExtraType73()
 {
     RemoveExtra((unsigned char)0x49);
 }
 
-namespace fnv_0041b650 {
+namespace fnv_ExtraHealthPerc {
 struct BE
 {
     BE(unsigned char);
 };
 
-extern "C" void* DAT_01015178;
+extern "C" void* ExtraHealthPerc_vtable;
 
-struct FUN_0041b650 : BE
+struct ExtraHealthPerc_View : BE
 {
     int pad0;
     int pad1;
     int pad2;
     float fPerc;
-    FUN_0041b650();
+    ExtraHealthPerc_View();
 };
 
-// Initialises the base with 0x7a, installs the vtable pointer DAT_01015178 and sets fPerc to 0.0f.
+// Initialises the base with 0x7a, installs the vtable pointer ExtraHealthPerc_vtable and sets fPerc to 0.0f.
 // @fnv 0x0041b650
+// src: XBOX_DEBUG_PDB 0x0041b650
 // pdb: ExtraHealthPerc::ExtraHealthPerc | ExtraDataList.obj | debug, call graph, medium
-FUN_0041b650::FUN_0041b650() : BE(0x7a)
+ExtraHealthPerc_View::ExtraHealthPerc_View() : BE(0x7a)
 {
-    *reinterpret_cast<void**>(this) = &DAT_01015178;
+    *reinterpret_cast<void**>(this) = &ExtraHealthPerc_vtable;
     fPerc = 0.0f;
 }
-}  // namespace fnv_0041b650
+}  // namespace fnv_ExtraHealthPerc
 
-struct FUN_0041bce0_class
+struct GetRegionList_Class
 {
     unsigned int ExtraDataList_GetRegionList();
 };
 
 // Looks up extra data of type 4 on the list and returns the unsigned int stored at offset 0xC, or 0 if absent.
 // @fnv 0x0041bce0
-// src: XBOX_PDB 0x0041bce0
+// src: XBOX_RETAIL_PDB 0x0041bce0
 // pdb: ExtraDataList::GetRegionList | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-unsigned int FUN_0041bce0_class::ExtraDataList_GetRegionList()
+unsigned int GetRegionList_Class::ExtraDataList_GetRegionList()
 {
     BSExtraData* extra = ((BaseExtraList*)this)->GetExtraData(4);
     if (!extra)
@@ -8432,7 +8494,7 @@ unsigned int FUN_0041bce0_class::ExtraDataList_GetRegionList()
     return *(unsigned int*)((char*)extra + 0xC);
 }
 
-struct FUN_0041bde0_Class : BaseExtraList
+struct GetFirst_Class : BaseExtraList
 {
     unsigned int ExtraDataList_GetExtraCellMusicType();
 };
@@ -8440,7 +8502,7 @@ struct FUN_0041bde0_Class : BaseExtraList
 // Looks up extra data of type 7 and returns the unsigned int stored at offset 0xc, or 0 if absent.
 // @fnv 0x0041bde0
 // src: COMMUNITY 0x0041bde0
-unsigned int FUN_0041bde0_Class::ExtraDataList_GetExtraCellMusicType()
+unsigned int GetFirst_Class::ExtraDataList_GetExtraCellMusicType()
 {
     BSExtraData* extra = GetExtraData(7);
     if (!extra)
@@ -8449,6 +8511,7 @@ unsigned int FUN_0041bde0_Class::ExtraDataList_GetExtraCellMusicType()
 }
 
 // @fnv 0x0041bef0
+// src: XBOX_DEBUG_PDB 0x0041bef0
 // pdb: ExtraTerminalState::ExtraTerminalState | ExtraDataList.obj | debug, upstream name already matches, high
 ExtraTerminalState::ExtraTerminalState() : BSExtraData(0x50)
 {
@@ -8456,17 +8519,17 @@ ExtraTerminalState::ExtraTerminalState() : BSExtraData(0x50)
     cLockOverride = -1;
 }
 
-struct FUN_0041bf50_class : BaseExtraList
+struct GetTerminalState_Class : BaseExtraList
 {
     unsigned char ExtraDataList_GetTerminalState();
 };
 
 // Returns the pProcessData byte from an ExtraTerminalState extra data block, or 0 if the extra data is not present.
 // @fnv 0x0041bf50
-// src: COMMUNITY 0x0041bf50
+// src: XBOX_RETAIL_PDB 0x0041bf50
 // pdb: ExtraDataList::GetTerminalState | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-unsigned char FUN_0041bf50_class::ExtraDataList_GetTerminalState()
+unsigned char GetTerminalState_Class::ExtraDataList_GetTerminalState()
 {
     ExtraTerminalState* pextra = (ExtraTerminalState*)GetExtraData(0x50);
     if (!pextra)
@@ -8474,17 +8537,17 @@ unsigned char FUN_0041bf50_class::ExtraDataList_GetTerminalState()
     return pextra->cState;
 }
 
-struct FUN_0041c360_class
+struct GetImageSpace_Class
 {
     unsigned int ExtraDataList_GetImageSpace();
 };
 
 // Looks up extra data of type 0x59 on this list and returns its fourth dword, or 0 if absent.
 // @fnv 0x0041c360
-// src: COMMUNITY 0x0041c360
+// src: XBOX_RETAIL_PDB 0x0041c360
 // pdb: ExtraDataList::GetImageSpace | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-unsigned int FUN_0041c360_class::ExtraDataList_GetImageSpace()
+unsigned int GetImageSpace_Class::ExtraDataList_GetImageSpace()
 {
     BSExtraData* extra = reinterpret_cast<BaseExtraList*>(this)->GetExtraData(0x59);
     if (!extra)
@@ -8492,7 +8555,7 @@ unsigned int FUN_0041c360_class::ExtraDataList_GetImageSpace()
     return reinterpret_cast<unsigned int*>(extra)[3];
 }
 
-struct FUN_0041cab0
+struct SetPackageExtraTarget_Class
 {
     void ExtraDataList_SetPackageExtraTarget(int apRef);
 };
@@ -8502,14 +8565,14 @@ struct FUN_0041cab0
 // pdb: ExtraDataList::SetPackageExtraTarget | ExtraDataList.obj | retail, object-file run extension, high
 // pdb params: apRef
 // pdb locals: pExtra
-void FUN_0041cab0::ExtraDataList_SetPackageExtraTarget(int apRef)
+void SetPackageExtraTarget_Class::ExtraDataList_SetPackageExtraTarget(int apRef)
 {
     BSExtraData* extra = ((BaseExtraList*)this)->GetExtraData(0x19);
     if (extra)
         *(int*)((char*)extra + 0x14) = apRef;
 }
 
-struct FUN_0041cbd0_class : public BaseExtraList
+struct SetPackageExtraActionComplete_Class : public BaseExtraList
 {
     void ExtraDataList_SetPackageExtraActionComplete(bool abFlag);
 };
@@ -8520,14 +8583,14 @@ struct FUN_0041cbd0_class : public BaseExtraList
 // pdb: ExtraDataList::SetPackageExtraActionComplete | ExtraDataList.obj | retail, object-file gap fill, high
 // pdb params: abFlag
 // pdb locals: pExtra
-void FUN_0041cbd0_class::ExtraDataList_SetPackageExtraActionComplete(bool abFlag)
+void SetPackageExtraActionComplete_Class::ExtraDataList_SetPackageExtraActionComplete(bool abFlag)
 {
     BSExtraData* extra = GetExtraData(0x19);
     if (extra)
         ((unsigned char*)extra)[0x18] = abFlag;
 }
 
-struct FUN_0041d330_Class : BaseExtraList
+struct SetLevelItemExtraFlag_Class : BaseExtraList
 {
     void ExtraDataList_SetLevelItemExtraFlag(unsigned char bflag);
 };
@@ -8538,35 +8601,35 @@ struct FUN_0041d330_Class : BaseExtraList
 // pdb: ExtraDataList::SetLevelItemExtraFlag | ExtraDataList.obj | debug, call graph, high
 // pdb params: bflag
 // pdb locals: pExtra
-void FUN_0041d330_Class::ExtraDataList_SetLevelItemExtraFlag(unsigned char bflag)
+void SetLevelItemExtraFlag_Class::ExtraDataList_SetLevelItemExtraFlag(unsigned char bflag)
 {
     BSExtraData* extra = GetExtraData(0x2f);
     if (extra)
         ((unsigned char*)extra)[0x10] = bflag;
 }
 
-struct FUN_0041db30_class
+struct IsFlagSet_Class_0041db30
 {
     bool IsFlagSet();
 };
 
 // @fnv 0x0041db30
-bool FUN_0041db30_class::IsFlagSet()
+bool IsFlagSet_Class_0041db30::IsFlagSet()
 {
     return (reinterpret_cast<const unsigned char*>(this)[0x10] & 1) ? true : false;
 }
 
-struct FUN_0041dca0_class : public BaseExtraList
+struct GetEnableStateChildren_Class : public BaseExtraList
 {
     char* ExtraDataList_GetEnableStateChildren();
 };
 
 // Looks up extra data of type 0x38 and returns a pointer to its value at offset 0xc, or null if absent.
 // @fnv 0x0041dca0
-// src: COMMUNITY 0x0041dca0
+// src: XBOX_RETAIL_PDB 0x0041dca0
 // pdb: ExtraDataList::GetEnableStateChildren | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-char* FUN_0041dca0_class::ExtraDataList_GetEnableStateChildren()
+char* GetEnableStateChildren_Class::ExtraDataList_GetEnableStateChildren()
 {
     BSExtraData* extra = GetExtraData(0x38);
     if (extra)
@@ -8574,7 +8637,7 @@ char* FUN_0041dca0_class::ExtraDataList_GetEnableStateChildren()
     return 0;
 }
 
-struct FUN_0041e660_class
+struct GetOpenCloseActivateRef_Class
 {
     BSExtraData* GetExtraData(unsigned char type);
     int ExtraDataList_GetOpenCloseActivateRef();
@@ -8582,10 +8645,10 @@ struct FUN_0041e660_class
 
 // Retrieves the extra data of type 0x6c and returns the int at offset 0xc, or 0 if absent.
 // @fnv 0x0041e660
-// src: XBOX_PDB 0x0041e660
+// src: XBOX_RETAIL_PDB 0x0041e660
 // pdb: ExtraDataList::GetOpenCloseActivateRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-int FUN_0041e660_class::ExtraDataList_GetOpenCloseActivateRef()
+int GetOpenCloseActivateRef_Class::ExtraDataList_GetOpenCloseActivateRef()
 {
     BSExtraData* extra = GetExtraData(0x6c);
     if (extra)
@@ -8593,8 +8656,8 @@ int FUN_0041e660_class::ExtraDataList_GetOpenCloseActivateRef()
     return 0;
 }
 
-namespace fnv_0041e750 {
-extern "C" void* DAT_010151a8;
+namespace fnv_ExtraOpenCloseActivateRef {
+extern "C" void* ExtraOpenCloseActivateRef_vtable;
 
 struct BE
 {
@@ -8605,90 +8668,95 @@ struct BE
     BE(unsigned char x);
 };
 
-struct FUN_0041e750 : BE
+struct ExtraOpenCloseActivateRef : BE
 {
-    FUN_0041e750();
+    ExtraOpenCloseActivateRef();
 };
 
-// Constructs the object with BE(0x6c), sets its vtbl to DAT_010151a8 and clears field c.
+// Constructs the object with BE(0x6c), sets its vtbl to ExtraOpenCloseActivateRef_vtable and clears field c.
 // @fnv 0x0041e750
+// src: XBOX_DEBUG_PDB 0x0041e750
 // pdb: ExtraOpenCloseActivateRef::ExtraOpenCloseActivateRef | ExtraDataList.obj | debug, call graph, high
-FUN_0041e750::FUN_0041e750() : BE(0x6c)
+ExtraOpenCloseActivateRef::ExtraOpenCloseActivateRef() : BE(0x6c)
 {
-    vtbl = &DAT_010151a8;
+    vtbl = &ExtraOpenCloseActivateRef_vtable;
     c = 0;
 }
-}  // namespace fnv_0041e750
+}  // namespace fnv_ExtraOpenCloseActivateRef
 
-namespace fnv_004202d0 {
-extern int DAT_010151d8;
+namespace fnv_ConstructExtraPortalRefData {
+extern int ExtraPortalRefData_vtable;
 struct BE
 {
     BE(unsigned char);
 };
-struct FUN_004202d0 : BE
+struct ConstructExtraPortalRefData_Class : BE
 {
-    FUN_004202d0();
+    ConstructExtraPortalRefData_Class();
 };
 // @fnv 0x004202d0
+// src: GUESS 0x004202d0 (confidence: high)
 // pdb: ExtraPortalRefData::ExtraPortalRefData | ExtraDataList.obj | debug, object-file run extension, low
-FUN_004202d0::FUN_004202d0() : BE(0x77)
+ConstructExtraPortalRefData_Class::ConstructExtraPortalRefData_Class() : BE(0x77)
 {
-    *reinterpret_cast<int**>(this) = &DAT_010151d8;
+    *reinterpret_cast<int**>(this) = &ExtraPortalRefData_vtable;
 }
-}  // namespace fnv_004202d0
+}  // namespace fnv_ConstructExtraPortalRefData
 
-namespace fnv_00420500 {
-extern "C" void* DAT_010151e4;
+namespace fnv_ExtraRoomRefData {
+extern "C" void* ExtraRoomRefData_vtable;
 
 struct BE
 {
     BE(unsigned char);
 };
 
-struct FUN_00420500 : BE
+struct ShadowSceneNode : BE
 {
-    FUN_00420500();
+    ShadowSceneNode();
 };
 
 // @fnv 0x00420500
+// src: XBOX_DEBUG_PDB 0x00420500
 // pdb: ExtraRoomRefData::ExtraRoomRefData | ExtraDataList.obj | debug, object-file gap fill, medium
-FUN_00420500::FUN_00420500() : BE(0x7b)
+ShadowSceneNode::ShadowSceneNode() : BE(0x7b)
 {
-    *(void**)this = &DAT_010151e4;
+    *(void**)this = &ExtraRoomRefData_vtable;
 }
-}  // namespace fnv_00420500
+}  // namespace fnv_ExtraRoomRefData
 
-namespace fnv_00421400 {
+namespace fnv_GetMerchantContainer {
 
-struct FUN_00421400 : BaseExtraList
+struct GetMerchantContainer_Class : BaseExtraList
 {
     void* GetMerchantContainer();
 };
 
 // Returns the container pointer stored in the ExtraMerchantContainer extra data (type 0x3c), or null if absent.
 // @fnv 0x00421400
+// src: XBOX_RETAIL_PDB 0x00421400
 // pdb: ExtraDataList::GetMerchantContainer | ExtraDataList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb locals: pextra
-void* FUN_00421400::GetMerchantContainer()
+void* GetMerchantContainer_Class::GetMerchantContainer()
 {
     ExtraMerchantContainer* extra = (ExtraMerchantContainer*)GetExtraData(0x3c);
     if (extra)
         return extra->pContainer;
     return 0;
 }
-}  // namespace fnv_00421400
+}  // namespace fnv_GetMerchantContainer
 
-struct FUN_00421a40_class : BaseExtraList
+struct GetNorthRotation_Class : BaseExtraList
 {
     float GetExtraFloatValue();
 };
 
 // Looks up extra data of type 0x43 and returns the float stored at offset 0xC, or 0.0f if absent.
 // @fnv 0x00421a40
+// src: XBOX_DEBUG_PDB 0x00421a40
 // pdb: ExtraDataList::GetNorthRotation | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb locals: pextra
-float FUN_00421a40_class::GetExtraFloatValue()
+float GetNorthRotation_Class::GetExtraFloatValue()
 {
     BSExtraData* extra = GetExtraData(0x43);
     if (extra)
@@ -8696,7 +8764,7 @@ float FUN_00421a40_class::GetExtraFloatValue()
     return 0.0f;
 }
 
-struct FUN_00422720_shell : BaseExtraList
+struct RemoveFollowerExtra_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char acType);
     void ExtraDataList_RemoveFollowerExtra();
@@ -8704,27 +8772,27 @@ struct FUN_00422720_shell : BaseExtraList
 
 // Looks up extra data of type 0x1d and removes it from the list if present.
 // @fnv 0x00422720
-// src: XBOX_PDB 0x00422720
+// src: XBOX_RETAIL_PDB 0x00422720
 // pdb: ExtraDataList::RemoveFollowerExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-void FUN_00422720_shell::ExtraDataList_RemoveFollowerExtra()
+void RemoveFollowerExtra_Class::ExtraDataList_RemoveFollowerExtra()
 {
     BSExtraData* extra = GetExtraData(0x1d);
     if (extra)
         RemoveExtra((unsigned char)0x1d);
 }
 
-struct FUN_004228f0_Class : BaseExtraList
+struct GetLastFinishedSequence_Class : BaseExtraList
 {
     char* ExtraDataList_GetLastFinishedSequence();
 };
 
 // Looks up extra data of type 0x41 and returns the char pointer stored at offset 0xc, or null if absent.
 // @fnv 0x004228f0
-// src: XBOX_PDB 0x004228f0
+// src: XBOX_RETAIL_PDB 0x004228f0
 // pdb: ExtraDataList::GetLastFinishedSequence | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: plast
-char* FUN_004228f0_Class::ExtraDataList_GetLastFinishedSequence()
+char* GetLastFinishedSequence_Class::ExtraDataList_GetLastFinishedSequence()
 {
     BSExtraData* extra = GetExtraData(0x41);
     if (extra)
@@ -8732,119 +8800,123 @@ char* FUN_004228f0_Class::ExtraDataList_GetLastFinishedSequence()
     return 0;
 }
 
-namespace fnv_00422c20 {
-struct FUN_0042dec0_shell : BaseExtraList
+namespace fnv_RemoveSavedHavokData {
+struct RemoveHotKey_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char);
 };
 
-void FUN_0042dec0_shell::RemoveExtra(unsigned char)
+void RemoveHotKey_Class::RemoveExtra(unsigned char)
 {}
 
-struct FUN_00422c20_shell : FUN_0042dec0_shell
+struct RemoveSavedHavokData_Class : RemoveHotKey_Class
 {
     void ExtraDataList_RemoveSavedHavokData();
 };
 
 // @fnv 0x00422c20
-// src: COMMUNITY 0x00422c20
+// src: XBOX_DEBUG_PDB 0x00422c20
 // pdb: ExtraDataList::RemoveSavedHavokData | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_00422c20_shell::ExtraDataList_RemoveSavedHavokData()
+void RemoveSavedHavokData_Class::ExtraDataList_RemoveSavedHavokData()
 {
     RemoveExtra((unsigned char)0x3d);
 }
-}  // namespace fnv_00422c20
+}  // namespace fnv_RemoveSavedHavokData
 
-namespace fnv_0042c610 {
+namespace fnv_ExtraGlobal {
 extern "C"
-extern void* DAT_010158c0;
+extern void* ExtraGlobal_vtable;
 
 // @fnv 0x0042c610
+// src: XBOX_DEBUG_PDB 0x0042c610
 // pdb: ExtraGlobal::ExtraGlobal | ExtraDataList.obj | debug, call graph, medium
 ExtraGlobal* __fastcall InitializeGlobalExtra(ExtraGlobal* extra)
 {
     extra->BSExtraData::BSExtraData(0x22);
-    *reinterpret_cast<void**>(extra) = &DAT_010158c0;
+    *reinterpret_cast<void**>(extra) = &ExtraGlobal_vtable;
     extra->global = 0;
     return extra;
 }
-}  // namespace fnv_0042c610
+}  // namespace fnv_ExtraGlobal
 
-namespace fnv_0042c6a0 {
-extern int DAT_010158e4;
+namespace fnv_ExtraHealth {
+extern int ExtraHealth_vtable;
 struct BE
 {
     BE(unsigned char);
 };
-struct FUN_0042c6a0 : BE
+struct ExtraHealth : BE
 {
-    FUN_0042c6a0();
+    ExtraHealth();
     int m_uiStandInValue;
     int m_iValueAfterStandIn;
     int m_pAuxiliaryObject;
     float fHealthPercent;
 };
-// Initialises the object: sets its vtable pointer to DAT_010158e4 and clears the float field to 0.0f.
+// Initialises the object: sets its vtable pointer to ExtraHealth_vtable and clears the float field to 0.0f.
 // @fnv 0x0042c6a0
+// src: XBOX_DEBUG_PDB 0x0042c6a0
 // pdb: ExtraHealth::ExtraHealth | ExtraDataList.obj | debug, call graph, medium
-FUN_0042c6a0::FUN_0042c6a0() : BE(0x25)
+ExtraHealth::ExtraHealth() : BE(0x25)
 {
-    *reinterpret_cast<int**>(this) = &DAT_010158e4;
+    *reinterpret_cast<int**>(this) = &ExtraHealth_vtable;
     fHealthPercent = 0.0f;
 }
-}  // namespace fnv_0042c6a0
+}  // namespace fnv_ExtraHealth
 
-namespace fnv_0042c730 {
+namespace fnv_ExtraCharge {
 struct BE
 {
     BE(unsigned char);
 };
 
-extern const void* DAT_01015908;
+extern const void* ExtraCharge_vtable;
 
-struct FUN_0042c730 : BE
+struct ExtraCharge : BE
 {
     int m_auiShapeKeys;
     int m_pAuxiliaryObject;
     int m_pad3;
     float m_f;
-    FUN_0042c730();
+    ExtraCharge();
 };
 
-// Initialises the object: sets its vtable pointer to DAT_01015908 and sets m_f to 0.0f.
+// Initialises the object: sets its vtable pointer to ExtraCharge_vtable and sets m_f to 0.0f.
 // @fnv 0x0042c730
+// src: XBOX_DEBUG_PDB 0x0042c730
 // pdb: ExtraCharge::ExtraCharge | ExtraDataList.obj | debug, call graph, medium
-FUN_0042c730::FUN_0042c730() : BE(0x28)
+ExtraCharge::ExtraCharge() : BE(0x28)
 {
-    *reinterpret_cast<const void**>(this) = &DAT_01015908;
+    *reinterpret_cast<const void**>(this) = &ExtraCharge_vtable;
     m_f = 0.0f;
 }
-}  // namespace fnv_0042c730
+}  // namespace fnv_ExtraCharge
 
-namespace fnv_0042c830 {
-extern int DAT_01015938;
+namespace fnv_ExtraReferencePointer {
+extern int ExtraReferencePointer_vtable;
 struct BE
 {
     BE(unsigned char);
     BE()
     {}
 };
-struct FUN_0042c830 : BE
+struct ExtraReferencePointer : BE
 {
     int m_p;
-    FUN_0042c830();
+    ExtraReferencePointer();
 };
 // Initializes the object: sets the vtable pointer at offset 0 and clears the int at offset 0xc.
 // @fnv 0x0042c830
+// src: XBOX_DEBUG_PDB 0x0042c830
 // pdb: ExtraReferencePointer::ExtraReferencePointer | ExtraDataList.obj | debug, call graph, medium
-FUN_0042c830::FUN_0042c830() : BE(0x1c)
+ExtraReferencePointer::ExtraReferencePointer() : BE(0x1c)
 {
-    *(int**)((char*)this + 0) = &DAT_01015938;
+    *(int**)((char*)this + 0) = &ExtraReferencePointer_vtable;
     *(int*)((char*)this + 0xc) = 0;
 }
-}  // namespace fnv_0042c830
+}  // namespace fnv_ExtraReferencePointer
 
-namespace fnv_0042c930 {
+namespace fnv_ExtraHeadingTarget {
 struct BE
 {
     void* vt;
@@ -8871,9 +8943,9 @@ struct BE
     virtual void v15();
 };
 
-struct FUN_0042c930 : public BE
+struct ExtraHeadingTarget_View : public BE
 {
-    FUN_0042c930();
+    ExtraHeadingTarget_View();
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -8894,15 +8966,16 @@ struct FUN_0042c930 : public BE
 
 // Constructs the object with base value 0x46 and sets field b to 0.
 // @fnv 0x0042c930
+// src: XBOX_DEBUG_PDB 0x0042c930
 // pdb: ExtraHeadingTarget::ExtraHeadingTarget | ExtraDataList.obj | debug, call graph, high
-FUN_0042c930::FUN_0042c930() : BE(0x46)
+ExtraHeadingTarget_View::ExtraHeadingTarget_View() : BE(0x46)
 {
     b = 0;
 }
-}  // namespace fnv_0042c930
+}  // namespace fnv_ExtraHeadingTarget
 
-namespace fnv_0042c990 {
-extern "C" int DAT_01015974;
+namespace fnv_ExtraHasNoRumors {
+extern "C" int ExtraHasNoRumors_vtable;
 
 class BE
 {
@@ -8910,7 +8983,7 @@ class BE
     BE(unsigned char);
 };
 
-struct FUN_0042c990 : public BE
+struct ExtraHasNoRumors : public BE
 {
     int* m_p;
     unsigned char m_kPointB;
@@ -8918,47 +8991,49 @@ struct FUN_0042c990 : public BE
     unsigned char m_b2;
     char _pad2[3];
     unsigned char m_b3;
-    FUN_0042c990();
+    ExtraHasNoRumors();
 };
 
-// Initializes the base with 0x4e, points m_p at DAT_01015974 and clears m_b3.
+// Initializes the base with 0x4e, points m_p at ExtraHasNoRumors_vtable and clears m_b3.
 // @fnv 0x0042c990
+// src: XBOX_DEBUG_PDB 0x0042c990
 // pdb: ExtraHasNoRumors::ExtraHasNoRumors | ExtraDataList.obj | debug, call graph, high
-FUN_0042c990::FUN_0042c990() : BE(0x4e)
+ExtraHasNoRumors::ExtraHasNoRumors() : BE(0x4e)
 {
-    m_p = &DAT_01015974;
+    m_p = &ExtraHasNoRumors_vtable;
     m_b3 = 0;
 }
-}  // namespace fnv_0042c990
+}  // namespace fnv_ExtraHasNoRumors
 
-namespace fnv_0042e280 {
-struct FUN_0042dec0_shell : BaseExtraList
+namespace fnv_RemoveModelSwap {
+struct RemoveHotKey_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char);
     void RemoveExtra5B();
 };
 
 // @fnv 0x0042e280
+// src: XBOX_DEBUG_PDB 0x0042e280
 // pdb: ExtraDataList::RemoveModelSwap | ExtraDataList.obj | debug, object-file gap fill, medium
-void FUN_0042dec0_shell::RemoveExtra5B()
+void RemoveHotKey_Class::RemoveExtra5B()
 {
     RemoveExtra((unsigned char)0x5b);
 }
-}  // namespace fnv_0042e280
+}  // namespace fnv_RemoveModelSwap
 
 struct TESCombatStyle;
 
-struct FUN_0042ea20_Class : BaseExtraList
+struct GetCombatStyle_Class : BaseExtraList
 {
     TESCombatStyle* ExtraDataList_GetCombatStyle();
 };
 
 // Retrieves the ExtraCombatStyle extra data (type 0x69) from the list and returns its combat style pointer, or null if absent.
 // @fnv 0x0042ea20
-// src: XBOX_PDB 0x0042ea20
+// src: XBOX_RETAIL_PDB 0x0042ea20
 // pdb: ExtraDataList::GetCombatStyle | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-TESCombatStyle* FUN_0042ea20_Class::ExtraDataList_GetCombatStyle()
+TESCombatStyle* GetCombatStyle_Class::ExtraDataList_GetCombatStyle()
 {
     ExtraCombatStyle* extra = (ExtraCombatStyle*)GetExtraData(0x69);
     if (extra)
@@ -8966,18 +9041,18 @@ TESCombatStyle* FUN_0042ea20_Class::ExtraDataList_GetCombatStyle()
     return 0;
 }
 
-struct FUN_0042eec0_Class : BaseExtraList
+struct SetExtraSayToResponseIDOnExtra_Class : BaseExtraList
 {
     void ExtraDataList_SetExtraSayToResponseIDOnExtra(int anResponseID);
 };
 
 // Looks up extra data of type 0x75 and, if present, stores param_1 at offset 0x14.
 // @fnv 0x0042eec0
-// src: XBOX_PDB 0x0042eec0
+// src: XBOX_RETAIL_PDB 0x0042eec0
 // pdb: ExtraDataList::SetExtraSayToResponseIDOnExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: anResponseID
 // pdb locals: pextra
-void FUN_0042eec0_Class::ExtraDataList_SetExtraSayToResponseIDOnExtra(int anResponseID)
+void SetExtraSayToResponseIDOnExtra_Class::ExtraDataList_SetExtraSayToResponseIDOnExtra(int anResponseID)
 {
     BSExtraData* extra = GetExtraData(0x75);
     if (extra)
@@ -8986,162 +9061,170 @@ void FUN_0042eec0_Class::ExtraDataList_SetExtraSayToResponseIDOnExtra(int anResp
     }
 }
 
-namespace fnv_00410380 {
+namespace fnv_ScalarDeletingDestructor {
 void __cdecl _Deallocate(void*);
 
-struct FUN_00410380_class
+struct ScalarDeletingDestructor_Class_00410380
 {
-    void FUN_004103b0();
-    void* FUN_00410380(unsigned int flags);
+    void ExtraDataList_Class_004103b0();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_004103b0, frees this via _Deallocate when flags has bit 0 set, and returns this.
+// Calls ExtraDataList_Class_004103b0, frees this via _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00410380
+// src: EXE 0x00410380
 // pdb: ExtraDataList::`scalar deleting destructor' | ExtraDataList.obj | debug, vtable slot, medium
-void* FUN_00410380_class::FUN_00410380(unsigned int flags)
+void* ScalarDeletingDestructor_Class_00410380::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004103b0();
+    ExtraDataList_Class_004103b0();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00410380
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00411cf0 {
+namespace fnv_ScalarDeletingDestructor_00411cf0 {
 void __cdecl _Deallocate(void*);
 
-struct FUN_00411cf0_class
+struct ExtraWaterLightRefs_View
 {
-    void __thiscall FUN_00434950();
-    void* __thiscall FUN_00411cf0(unsigned int flags);
+    void __thiscall ExtraWaterLightRefs_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00434950, then deallocates this when flags has bit 0 set, and returns this.
+// Calls ExtraWaterLightRefs_Destruct, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00411cf0
+// src: EXE 0x00411cf0
 // pdb: ExtraWaterLightRefs::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* __thiscall FUN_00411cf0_class::FUN_00411cf0(unsigned int flags)
+void* __thiscall ExtraWaterLightRefs_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00434950();
+    ExtraWaterLightRefs_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00411cf0
+}  // namespace fnv_ScalarDeletingDestructor_00411cf0
 
-namespace fnv_00418d20 {
+namespace fnv_DeleteAnimation {
 void __cdecl _Deallocate(void*);
-struct FUN_00418d20_class
+struct Animation_View
 {
-    void __thiscall FUN_0048fb50();
-    void* __thiscall FUN_00418d20(unsigned int flags);
+    void __thiscall Animation_Class();
+    void* __thiscall DeleteAnimation(unsigned int flags);
 };
-// Calls FUN_0048fb50, then deallocates this when flags has bit 0 set, and returns this.
+// Calls Animation_Class, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00418d20
+// src: GUESS 0x00418d20 (confidence: medium)
 // pdb: Animation::`scalar deleting destructor' | ExtraDataList.obj | debug, call graph, medium
-void* __thiscall FUN_00418d20_class::FUN_00418d20(unsigned int flags)
+void* __thiscall Animation_View::DeleteAnimation(unsigned int flags)
 {
-    FUN_0048fb50();
+    Animation_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00418d20
+}  // namespace fnv_DeleteAnimation
 
-namespace fnv_00418e00 {
+namespace fnv_DeleteBipedAnim {
 void __cdecl _Deallocate(void*);
-struct FUN_004aae50_shell
+struct BipedAnim_Class
 {
     void CompleteModelLoadTask_Thunk();
-    void* FUN_00418e00(unsigned int flags);
+    void* DeleteBipedAnim(unsigned int flags);
 };
-// Calls FUN_004aae50, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BipedAnim::~BipedAnim, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00418e00
+// src: GUESS 0x00418e00 (confidence: medium)
 // pdb: BipedAnim::`scalar deleting destructor' | ExtraDataList.obj | debug, call graph, medium
-void* FUN_004aae50_shell::FUN_00418e00(unsigned int flags)
+void* BipedAnim_Class::DeleteBipedAnim(unsigned int flags)
 {
     CompleteModelLoadTask_Thunk();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00418e00
+}  // namespace fnv_DeleteBipedAnim
 
-namespace fnv_00419480 {
-struct FUN_00419480_Class
+namespace fnv_DeleteAudioMarkerData {
+struct DeleteAudioMarkerData_Class_00419480
 {
-    void FUN_00589500();
-    void* FUN_00419480(unsigned int flags);
+    void AudioMarkerData_View();
+    void* DeleteAudioMarkerData_Class(unsigned int flags);
 };
 
 void __cdecl _Deallocate(void*);
 
-// Calls FUN_00589500, then deallocates this when bit 0 of flags is set, and returns this.
+// Calls AudioMarkerData_View, then deallocates this when bit 0 of flags is set, and returns this.
 // @fnv 0x00419480
+// src: GUESS 0x00419480 (confidence: medium)
 // pdb: AudioMarkerData::`scalar deleting destructor' | ExtraDataList.obj | debug, object-file gap fill, medium
-void* FUN_00419480_Class::FUN_00419480(unsigned int flags)
+void* DeleteAudioMarkerData_Class_00419480::DeleteAudioMarkerData_Class(unsigned int flags)
 {
-    FUN_00589500();
+    AudioMarkerData_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00419480
+}  // namespace fnv_DeleteAudioMarkerData
 
-namespace fnv_0041b790 {
-extern "C" void* _DAT_01015184;
+namespace fnv_ExtraObjectHealth {
+extern "C" void* ExtraObjectHealth_vtable_01015184;
 
 struct BE
 {
     BE(unsigned char);
 };
 
-struct FUN_0041b790 : BE
+struct ExtraObjectHealth : BE
 {
     void* vfn;
     unsigned char pad[8];
     float f;
-    FUN_0041b790(float value);
+    ExtraObjectHealth(float value);
 };
 
 // @fnv 0x0041b790
+// src: XBOX_DEBUG_PDB 0x0041b790
 // pdb: ExtraObjectHealth::ExtraObjectHealth | ExtraDataList.obj | debug, call graph, medium
 // pdb params: afHealth
-FUN_0041b790::FUN_0041b790(float value) : BE(0x56)
+ExtraObjectHealth::ExtraObjectHealth(float value) : BE(0x56)
 {
-    vfn = &_DAT_01015184;
+    vfn = &ExtraObjectHealth_vtable_01015184;
     f = value;
 }
-}  // namespace fnv_0041b790
+}  // namespace fnv_ExtraObjectHealth
 
-namespace fnv_0042c640 {
-extern int DAT_010158cc;
+namespace fnv_ExtraRank {
+extern int ExtraRank_vtable;
 
 struct BE
 {
     BE(unsigned char);
 };
 
-struct FUN_0042c640 : BE
+struct ExtraRank : BE
 {
-    FUN_0042c640();
+    ExtraRank();
 };
 
 // @fnv 0x0042c640
+// src: XBOX_DEBUG_PDB 0x0042c640
 // pdb: ExtraRank::ExtraRank | ExtraDataList.obj | debug, call graph, medium
-FUN_0042c640::FUN_0042c640() : BE(0x23)
+ExtraRank::ExtraRank() : BE(0x23)
 {
-    *(int**)(this) = &DAT_010158cc;
+    *(int**)(this) = &ExtraRank_vtable;
     *(int*)((char*)this + 0xc) = 0;
 }
-}  // namespace fnv_0042c640
+}  // namespace fnv_ExtraRank
 
 void __cdecl _Deallocate(void*);
-// Calls FUN_00434560, deallocates this when flags has bit 0 set, and returns this.
+// Calls ExtraReflectedRefs_Destruct, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00411bb0
+// src: EXE 0x00411bb0
 // pdb: ExtraReflectedRefs::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* ExtraReflectedRefs::FUN_00411bb0(unsigned int flags)
+void* ExtraReflectedRefs::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00434560();
+    ExtraReflectedRefs_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -9156,7 +9239,7 @@ struct Holder
 };
 // Looks up extra data of type 0x29 and returns its stored pointer, or null if absent.
 // @fnv 0x00418250
-// src: COMMUNITY 0x00418250
+// src: XBOX_RETAIL_PDB 0x00418250
 // pdb: ExtraDataList::GetLight | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
 ReferenceLightData* Holder::ExtraDataList_GetLight()
@@ -9167,16 +9250,16 @@ ReferenceLightData* Holder::ExtraDataList_GetLight()
     return 0;
 }
 
-struct FUN_00418860_Holder : BaseExtraList
+struct ExtraDataList_Holder : BaseExtraList
 {
     float ExtraDataList_GetScale();
 };
 // Returns the float at offset 0xC of the extra data with type 0x30, or 1.0f if none exists.
 // @fnv 0x00418860
-// src: COMMUNITY 0x00418860
+// src: XBOX_RETAIL_PDB 0x00418860
 // pdb: ExtraDataList::GetScale | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pScale
-float FUN_00418860_Holder::ExtraDataList_GetScale()
+float ExtraDataList_Holder::ExtraDataList_GetScale()
 {
     BSExtraData* extra = GetExtraData(0x30);
     if (extra)
@@ -9185,9 +9268,9 @@ float FUN_00418860_Holder::ExtraDataList_GetScale()
         return 1.0f;
 }
 
-namespace fnv_0041a090 {
+namespace fnv_SetCreatureAwakeSound {
 typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : -1];
-struct FUN_0041a090_shell : public ExtraDataList
+struct SetCreatureAwakeSound_Class : public ExtraDataList
 {
     void ExtraDataList_SetCreatureAwakeSound(void*);
 };
@@ -9196,18 +9279,18 @@ struct ExtraListRemover
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
-struct FUN_004361e0 : LegacyExtraData
+struct ExtraCreatureAwakeSound : LegacyExtraData
 {
     char data[0xc];
-    FUN_004361e0(BSSoundHandle);
+    ExtraCreatureAwakeSound(BSSoundHandle);
 };
 
 // @fnv 0x0041a090
-// src: XBOX_PDB 0x0041a090
+// src: XBOX_RETAIL_PDB 0x0041a090
 // pdb: ExtraDataList::SetCreatureAwakeSound | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: afSound
 // pdb locals: pSound
-void FUN_0041a090_shell::ExtraDataList_SetCreatureAwakeSound(void* afSound)
+void SetCreatureAwakeSound_Class::ExtraDataList_SetCreatureAwakeSound(void* afSound)
 {
     BSExtraData* SoundAssetTmp = GetExtraData(0x7d);
     if (SoundAssetTmp)
@@ -9221,16 +9304,16 @@ void FUN_0041a090_shell::ExtraDataList_SetCreatureAwakeSound(void* afSound)
     {
         if ((*static_cast<const BSSoundHandle*>(afSound) != BSSoundHandle()))
         {
-            SoundAssetTmp = reinterpret_cast<BSExtraData*>(new FUN_004361e0(*(const BSSoundHandle*)afSound));
+            SoundAssetTmp = reinterpret_cast<BSExtraData*>(new ExtraCreatureAwakeSound(*(const BSSoundHandle*)afSound));
             AddExtra(reinterpret_cast<BSExtraData*>(SoundAssetTmp));
         }
     }
 }
-}  // namespace fnv_0041a090
+}  // namespace fnv_SetCreatureAwakeSound
 
-namespace fnv_0041a3e0 {
+namespace fnv_SetWeaponIdleSound {
 typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : -1];
-struct FUN_0041a3e0_shell : public ExtraDataList
+struct SetWeaponIdleSound_Class : public ExtraDataList
 {
     void ExtraDataList_SetWeaponIdleSound(void*);
 };
@@ -9239,20 +9322,20 @@ struct ExtraListRemover
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
-struct FUN_00436420 : LegacyExtraData
+struct ExtraWeaponIdleSound : LegacyExtraData
 {
     BSSoundHandle kSound;
-    FUN_00436420(BSSoundHandle);
+    ExtraWeaponIdleSound(BSSoundHandle);
 };
 
 // @fnv 0x0041a3e0
-// src: XBOX_PDB 0x0041a3e0
+// src: XBOX_RETAIL_PDB 0x0041a3e0
 // pdb: ExtraDataList::SetWeaponIdleSound | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: afSound
 // pdb locals: pSound
-void FUN_0041a3e0_shell::ExtraDataList_SetWeaponIdleSound(void* afSound)
+void SetWeaponIdleSound_Class::ExtraDataList_SetWeaponIdleSound(void* afSound)
 {
-    FUN_00436420* SoundAssetTmp = (FUN_00436420*)GetExtraData(0x83);
+    ExtraWeaponIdleSound* SoundAssetTmp = (ExtraWeaponIdleSound*)GetExtraData(0x83);
     if (SoundAssetTmp)
     {
         if ((*static_cast<const BSSoundHandle*>(afSound) == BSSoundHandle()))
@@ -9262,15 +9345,15 @@ void FUN_0041a3e0_shell::ExtraDataList_SetWeaponIdleSound(void* afSound)
     }
     else if ((*static_cast<const BSSoundHandle*>(afSound) != BSSoundHandle()))
     {
-        SoundAssetTmp = new FUN_00436420(*(const BSSoundHandle*)afSound);
+        SoundAssetTmp = new ExtraWeaponIdleSound(*(const BSSoundHandle*)afSound);
         AddExtra(reinterpret_cast<BSExtraData*>(SoundAssetTmp));
     }
 }
-}  // namespace fnv_0041a3e0
+}  // namespace fnv_SetWeaponIdleSound
 
-namespace fnv_0041a540 {
+namespace fnv_SetWeaponAttackSound {
 typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : -1];
-struct FUN_0041a540_shell : public ExtraDataList
+struct SetWeaponAttackSound_Class : public ExtraDataList
 {
     void ExtraDataList_SetWeaponAttackSound(void*);
 };
@@ -9279,17 +9362,17 @@ struct ExtraListRemover
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
-struct FUN_00436540 : LegacyExtraData
+struct ExtraWeaponAttackSound : LegacyExtraData
 {
     BSSoundHandle kSound;
-    FUN_00436540(BSSoundHandle);
+    ExtraWeaponAttackSound(BSSoundHandle);
 };
 // @fnv 0x0041a540
-// src: XBOX_PDB 0x0041a540
+// src: XBOX_RETAIL_PDB 0x0041a540
 // pdb: ExtraDataList::SetWeaponAttackSound | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: afSound
 // pdb locals: pSound
-void FUN_0041a540_shell::ExtraDataList_SetWeaponAttackSound(void* afSound)
+void SetWeaponAttackSound_Class::ExtraDataList_SetWeaponAttackSound(void* afSound)
 {
     BSExtraData* SoundAssetTmp = GetExtraData(0x86);
     if (SoundAssetTmp)
@@ -9297,45 +9380,45 @@ void FUN_0041a540_shell::ExtraDataList_SetWeaponAttackSound(void* afSound)
         if ((*static_cast<const BSSoundHandle*>(afSound) == BSSoundHandle()))
             ((ExtraListRemover*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(SoundAssetTmp), true);
         else
-            ((FUN_00436540*)SoundAssetTmp)->kSound = *(const BSSoundHandle*)afSound;
+            ((ExtraWeaponAttackSound*)SoundAssetTmp)->kSound = *(const BSSoundHandle*)afSound;
     }
     else
     {
         if ((*static_cast<const BSSoundHandle*>(afSound) != BSSoundHandle()))
         {
-            SoundAssetTmp = reinterpret_cast<BSExtraData*>(new FUN_00436540(*(const BSSoundHandle*)afSound));
+            SoundAssetTmp = reinterpret_cast<BSExtraData*>(new ExtraWeaponAttackSound(*(const BSSoundHandle*)afSound));
             AddExtra(reinterpret_cast<BSExtraData*>(SoundAssetTmp));
         }
     }
 }
-}  // namespace fnv_0041a540
+}  // namespace fnv_SetWeaponAttackSound
 
-namespace fnv_0041a800 {
+namespace fnv_ExtraDataList_SetSound {
 typedef char _sizecheck_BSSoundHandle[sizeof(BSSoundHandle) == 12 ? 1 : -1];
-struct FUN_0041a800_shell : public ExtraDataList
+struct ExtraDataList_SetSound_Class : public ExtraDataList
 {
     void ExtraDataList_SetSound(void*);
 };
 
-struct FUN_004360c0 : LegacyExtraData
+struct ExtraSound_View : LegacyExtraData
 {
     BSSoundHandle xSound;
-    FUN_004360c0(BSSoundHandle aSound);
+    ExtraSound_View(BSSoundHandle aSound);
 };
-struct S_00410020
+struct RemoveExtra_Class
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
 
 // @fnv 0x0041a800
 // src: XBOX_PDB 0x0041a800
-void FUN_0041a800_shell::ExtraDataList_SetSound(void* afSound)
+void ExtraDataList_SetSound_Class::ExtraDataList_SetSound(void* afSound)
 {
-    FUN_004360c0* SoundAssetTmp = (FUN_004360c0*)GetExtraData(0x4f);
+    ExtraSound_View* SoundAssetTmp = (ExtraSound_View*)GetExtraData(0x4f);
     if (SoundAssetTmp)
     {
         if ((*static_cast<const BSSoundHandle*>(afSound) == BSSoundHandle()))
-            ((S_00410020*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(SoundAssetTmp), true);
+            ((RemoveExtra_Class*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(SoundAssetTmp), true);
         else
             SoundAssetTmp->xSound = *(const BSSoundHandle*)afSound;
     }
@@ -9343,21 +9426,21 @@ void FUN_0041a800_shell::ExtraDataList_SetSound(void* afSound)
     {
         if ((*static_cast<const BSSoundHandle*>(afSound) != BSSoundHandle()))
         {
-            SoundAssetTmp = new FUN_004360c0(*(const BSSoundHandle*)afSound);
+            SoundAssetTmp = new ExtraSound_View(*(const BSSoundHandle*)afSound);
             AddExtra(reinterpret_cast<BSExtraData*>(SoundAssetTmp));
         }
     }
 }
-}  // namespace fnv_0041a800
+}  // namespace fnv_ExtraDataList_SetSound
 
-namespace fnv_0041c060 {
+namespace fnv_GetTerminalLockState {
 
 struct MyThis : BaseExtraList
 {
     char ExtraDataList_GetTerminalLockState();
 };
 // @fnv 0x0041c060
-// src: XBOX_PDB 0x0041c060
+// src: XBOX_RETAIL_PDB 0x0041c060
 // pdb: ExtraDataList::GetTerminalLockState | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
 char MyThis::ExtraDataList_GetTerminalLockState()
@@ -9368,14 +9451,14 @@ char MyThis::ExtraDataList_GetTerminalLockState()
         return -1;
     return pextra->cLockOverride;
 }
-}  // namespace fnv_0041c060
+}  // namespace fnv_GetTerminalLockState
 
 struct MyExtraDataList : BaseExtraList
 {
     void ExtraDataList_SetPackageExtraIndex(int);
 };
 // @fnv 0x0041cae0
-// src: COMMUNITY 0x0041cae0
+// src: XBOX_RETAIL_PDB 0x0041cae0
 // pdb: ExtraDataList::SetPackageExtraIndex | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aiIndex
 // pdb locals: pExtra
@@ -9386,23 +9469,23 @@ void MyExtraDataList::ExtraDataList_SetPackageExtraIndex(int aiIndex)
         pExtra->iElementIndex = aiIndex;
 }
 
-struct FUN_0041dfd0_Shell
+struct RemoveDroppedItemList_Class
 {
     void ExtraDataList_RemoveDroppedItemList();
 };
 // Looks up extra data of type 0x3A on the list and removes it if present.
 // @fnv 0x0041dfd0
-// src: XBOX_PDB 0x0041dfd0
+// src: XBOX_RETAIL_PDB 0x0041dfd0
 // pdb: ExtraDataList::RemoveDroppedItemList | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-void FUN_0041dfd0_Shell::ExtraDataList_RemoveDroppedItemList()
+void RemoveDroppedItemList_Class::ExtraDataList_RemoveDroppedItemList()
 {
     BSExtraData* data = ((BaseExtraList*)this)->GetExtraData(0x3A);
     if (data)
         ((BaseExtraList*)this)->RemoveExtra((unsigned char)0x3A);
 }
 
-namespace fnv_0041f140 {
+namespace fnv_GetReflectedRefs {
 struct ReflectedReferenceRecord;
 struct FakeList
 {
@@ -9414,7 +9497,7 @@ struct Holder : BaseExtraList
 };
 // Looks up the extra data of type 0x65 and returns a pointer to its list, or null if absent.
 // @fnv 0x0041f140
-// src: COMMUNITY 0x0041f140
+// src: XBOX_RETAIL_PDB 0x0041f140
 // pdb: ExtraDataList::GetReflectedRefs | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
 FakeList* Holder::ExtraDataList_GetReflectedRefs()
@@ -9425,18 +9508,18 @@ FakeList* Holder::ExtraDataList_GetReflectedRefs()
         return reinterpret_cast<FakeList*>(&pextra->RefList);
     return 0;
 }
-}  // namespace fnv_0041f140
+}  // namespace fnv_GetReflectedRefs
 
-struct S_FUN_0041f170
+struct ExtraDataList_S_FUN
 {
     void* ExtraDataList_GetReflectorRefs();
 };
 // Looks up extra data of type 0x66 on the list and returns a pointer 12 bytes into it, or null if absent.
 // @fnv 0x0041f170
-// src: XBOX_RETAIL_PDB 0x0041f170 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x0041f170
 // pdb: ExtraDataList::GetReflectorRefs | ExtraDataList.obj | retail, object-file run extension, high
 // pdb locals: pextra
-void* S_FUN_0041f170::ExtraDataList_GetReflectorRefs()
+void* ExtraDataList_S_FUN::ExtraDataList_GetReflectorRefs()
 {
     BSExtraData* extra = ((BaseExtraList*)this)->GetExtraData(0x66);
     if (extra)
@@ -9444,7 +9527,7 @@ void* S_FUN_0041f170::ExtraDataList_GetReflectorRefs()
     return 0;
 }
 
-namespace fnv_0041f4c0 {
+namespace fnv_SetReflectsRef {
 struct RefCountItem
 {
     TESObjectREFR* pRef;
@@ -9454,45 +9537,45 @@ struct RefCountList
 {
     RefCountItem* pItem;
     RefCountList* pNext;
-    RefCountItem** _ref_006815c0();
+    RefCountItem** GetItem_ref_006815c0();
     RefCountList* GetNext();
-    bool _ref_008256d0();
+    bool IsEmpty_008256d0();
 };
 struct ExtraListRemover
 {
-    void _FUN_00410020(BSExtraData* pExtra, bool bDelete);
+    void BaseExtraList_RemoveExtra(BSExtraData* pExtra, bool bDelete);
 };
-struct EDL_0041f4c0 : BaseExtraList
+struct ExtraDataList_EDL : BaseExtraList
 {
     void ExtraDataList_SetReflectsRef(TESObjectREFR* apRef, bool bValue);
 };
 // @fnv 0x0041f4c0
-// src: COMMUNITY 0x0041f4c0
+// src: XBOX_RETAIL_PDB 0x0041f4c0
 // pdb: ExtraDataList::SetReflectsRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef, bValue
 // pdb locals: pextra, preflist
-void EDL_0041f4c0::ExtraDataList_SetReflectsRef(TESObjectREFR* apRef, bool bValue)
+void ExtraDataList_EDL::ExtraDataList_SetReflectsRef(TESObjectREFR* apRef, bool bValue)
 {
     ExtraReflectedRefs* pextra = (ExtraReflectedRefs*)GetExtraData(0x65);
     if (pextra)
     {
         RefCountList* pList = reinterpret_cast<RefCountList*>(&pextra->RefList);
-        while (pList && *pList->_ref_006815c0())
+        while (pList && *pList->GetItem_ref_006815c0())
         {
-            if ((*pList->_ref_006815c0())->pRef == apRef)
+            if ((*pList->GetItem_ref_006815c0())->pRef == apRef)
             {
                 if (bValue)
                 {
-                    (*pList->_ref_006815c0())->iFlags |= 1;
+                    (*pList->GetItem_ref_006815c0())->iFlags |= 1;
                 }
                 else
                 {
-                    (*pList->_ref_006815c0())->iFlags &= ~1;
-                    if ((*pList->_ref_006815c0())->iFlags == 0)
+                    (*pList->GetItem_ref_006815c0())->iFlags &= ~1;
+                    if ((*pList->GetItem_ref_006815c0())->iFlags == 0)
                     {
                         pextra->RemoveReference(apRef);
-                        if (reinterpret_cast<RefCountList*>(&pextra->RefList)->_ref_008256d0())
-                            ((ExtraListRemover*)this)->_FUN_00410020(reinterpret_cast<BSExtraData*>(pextra), true);
+                        if (reinterpret_cast<RefCountList*>(&pextra->RefList)->IsEmpty_008256d0())
+                            ((ExtraListRemover*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pextra), true);
                     }
                 }
                 return;
@@ -9510,55 +9593,56 @@ void EDL_0041f4c0::ExtraDataList_SetReflectsRef(TESObjectREFR* apRef, bool bValu
         pextra->AssignReferencedObject(apRef, 1);
     }
 }
-}  // namespace fnv_0041f4c0
+}  // namespace fnv_SetReflectsRef
 
-namespace fnv_004207b0 {
+namespace fnv_GetRoomLinkedPortalRefList {
 struct PointerFlagNode;
-struct FUN_004207e0Class
+struct GetRoomLinkedRefData_Class
 {
     PointerFlagNode* ExtraDataList_GetRoomLinkedRefData(void);
     PointerFlagNode* ExtraDataList_GetRoomLinkedPortalRefList(void);
 };
-// Calls FUN_004207e0 and returns its result, or null when that result is null.
+// Calls GetRoomLinkedRefData and returns its result, or null when that result is null.
 // @fnv 0x004207b0
-// src: COMMUNITY 0x004207b0
+// src: XBOX_RETAIL_PDB 0x004207b0
 // pdb: ExtraDataList::GetRoomLinkedPortalRefList | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pdata
-PointerFlagNode* FUN_004207e0Class::ExtraDataList_GetRoomLinkedPortalRefList(void)
+PointerFlagNode* GetRoomLinkedRefData_Class::ExtraDataList_GetRoomLinkedPortalRefList(void)
 {
     PointerFlagNode* result = ExtraDataList_GetRoomLinkedRefData();
     return result ? result : 0;
 }
-}  // namespace fnv_004207b0
+}  // namespace fnv_GetRoomLinkedPortalRefList
 
-namespace fnv_00421090 {
+namespace fnv_ExtraCollisionData {
 struct BE
 {
     BE(unsigned char);
 };
-extern int DAT_010151f0;
-struct FUN_00421090 : BE
+extern int ExtraCollisionData_vtable;
+struct ExtraCollisionData_View : BE
 {
-    FUN_00421090();
+    ExtraCollisionData_View();
 };
 // @fnv 0x00421090
+// src: XBOX_DEBUG_PDB 0x00421090
 // pdb: ExtraCollisionData::ExtraCollisionData | ExtraDataList.obj | debug, object-file gap fill, medium
-FUN_00421090::FUN_00421090() : BE(0x72)
+ExtraCollisionData_View::ExtraCollisionData_View() : BE(0x72)
 {
-    *(void**)this = &DAT_010151f0;
+    *(void**)this = &ExtraCollisionData_vtable;
 }
-}  // namespace fnv_00421090
+}  // namespace fnv_ExtraCollisionData
 
-struct S_00422b90
+struct GetSavedHavokData_Class
 {
     char* ExtraDataList_GetSavedHavokData();
 };
 // Retrieves the extra data of type 0x3D from the list and returns its stored pointer, or null if absent.
 // @fnv 0x00422b90
-// src: COMMUNITY 0x00422b90
+// src: XBOX_RETAIL_PDB 0x00422b90
 // pdb: ExtraDataList::GetSavedHavokData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-char* S_00422b90::ExtraDataList_GetSavedHavokData()
+char* GetSavedHavokData_Class::ExtraDataList_GetSavedHavokData()
 {
     ExtraSavedHavokData* pextra;
     pextra = (ExtraSavedHavokData*)((BaseExtraList*)this)->GetExtraData(0x3D);
@@ -9567,7 +9651,7 @@ char* S_00422b90::ExtraDataList_GetSavedHavokData()
     return 0;
 }
 
-namespace fnv_0042c580 {
+namespace fnv_ExtraTeleport {
 extern void* kTeleportDefaultVtable[];
 
 // @fnv 0x0042c580
@@ -9580,9 +9664,9 @@ ExtraTeleport* __fastcall ExtraTeleport_ctor(ExtraTeleport* extra)
     extra->data = 0;
     return extra;
 }
-}  // namespace fnv_0042c580
+}  // namespace fnv_ExtraTeleport
 
-namespace fnv_0042c5e0 {
+namespace fnv_ExtraOwnership {
 struct BE
 {
     BE(unsigned char);
@@ -9590,28 +9674,30 @@ struct BE
     int m08;
     int m0C;
 };
-struct FUN_0042c5e0 : BE
+struct ExtraOwnership : BE
 {
     void* f0C;
-    FUN_0042c5e0();
-    ~FUN_0042c5e0();
+    ExtraOwnership();
+    ~ExtraOwnership();
 };
 // @fnv 0x0042c5e0
+// src: XBOX_DEBUG_PDB 0x0042c5e0
 // pdb: ExtraOwnership::ExtraOwnership | ExtraDataList.obj | debug, call graph, high
-FUN_0042c5e0::FUN_0042c5e0() : BE(0x21)
+ExtraOwnership::ExtraOwnership() : BE(0x21)
 {
     f0C = 0;
 }
-}  // namespace fnv_0042c5e0
+}  // namespace fnv_ExtraOwnership
 
 // @fnv 0x0042c670
+// src: XBOX_DEBUG_PDB 0x0042c670
 // pdb: ExtraCount::ExtraCount | ExtraDataList.obj | debug, call graph, medium
 ExtraCount::ExtraCount() : BSExtraData(0x24)
 {
     iCount = 0;
 }
 
-namespace fnv_0042c6d0 {
+namespace fnv_ExtraUses {
 struct BE
 {
     BE(unsigned char);
@@ -9619,23 +9705,24 @@ struct BE
     int m08;
     int m0C_pad;
 };
-extern int DAT_010158f0;
-struct FUN_0042c6d0 : BE
+extern int ExtraUses_vtable;
+struct ExtraUses : BE
 {
     unsigned char f0c;
-    FUN_0042c6d0();
+    ExtraUses();
 };
-// Constructs the object with base value 0x26, sets its vtable pointer to DAT_010158f0 and clears f0c.
+// Constructs the object with base value 0x26, sets its vtable pointer to ExtraUses_vtable and clears f0c.
 // @fnv 0x0042c6d0
+// src: XBOX_DEBUG_PDB 0x0042c6d0
 // pdb: ExtraUses::ExtraUses | ExtraDataList.obj | debug, call graph, medium
-FUN_0042c6d0::FUN_0042c6d0() : BE(0x26)
+ExtraUses::ExtraUses() : BE(0x26)
 {
-    *(int*)this = (int)&DAT_010158f0;
+    *(int*)this = (int)&ExtraUses_vtable;
     f0c = 0;
 }
-}  // namespace fnv_0042c6d0
+}  // namespace fnv_ExtraUses
 
-namespace fnv_0042c700 {
+namespace fnv_ExtraTimeLeft {
 struct BE
 {
     BE(unsigned char);
@@ -9643,22 +9730,23 @@ struct BE
     int _08;
     int _0c;
 };
-extern int DAT_010158fc;
-struct FUN_0042c700 : BE
+extern int ExtraTimeLeft_vtable;
+struct ExtraTimeLeft : BE
 {
     float _10;
-    FUN_0042c700();
+    ExtraTimeLeft();
 };
 // @fnv 0x0042c700
+// src: XBOX_DEBUG_PDB 0x0042c700
 // pdb: ExtraTimeLeft::ExtraTimeLeft | ExtraDataList.obj | debug, call graph, medium
-FUN_0042c700::FUN_0042c700() : BE(0x27)
+ExtraTimeLeft::ExtraTimeLeft() : BE(0x27)
 {
-    *(int*)this = (int)&DAT_010158fc;
+    *(int*)this = (int)&ExtraTimeLeft_vtable;
     _10 = 0.0f;
 }
-}  // namespace fnv_0042c700
+}  // namespace fnv_ExtraTimeLeft
 
-namespace fnv_0042c7d0 {
+namespace fnv_ExtraScale {
 struct BE
 {
     void* _vtbl;
@@ -9666,74 +9754,78 @@ struct BE
     int _008;
     BE(unsigned char);
 };
-extern int DAT_01015920;
-struct FUN_0042c7d0 : BE
+extern int ExtraScale_vtable;
+struct ExtraScale : BE
 {
     float m00C;
-    FUN_0042c7d0();
+    ExtraScale();
 };
-// Initializes the base with 0x30, sets the vtable to DAT_01015920 and zeroes m00C.
+// Initializes the base with 0x30, sets the vtable to ExtraScale_vtable and zeroes m00C.
 // @fnv 0x0042c7d0
+// src: XBOX_DEBUG_PDB 0x0042c7d0
 // pdb: ExtraScale::ExtraScale | ExtraDataList.obj | debug, call graph, high
-FUN_0042c7d0::FUN_0042c7d0() : BE(0x30)
+ExtraScale::ExtraScale() : BE(0x30)
 {
-    _vtbl = (void*)&DAT_01015920;
+    _vtbl = (void*)&ExtraScale_vtable;
     m00C = 0.0f;
 }
-}  // namespace fnv_0042c7d0
+}  // namespace fnv_ExtraScale
 
 // @fnv 0x0042c800
+// src: XBOX_DEBUG_PDB 0x0042c800
 // pdb: ExtraHotKey::ExtraHotKey | ExtraDataList.obj | debug, call graph, medium
 ExtraHotKey::ExtraHotKey() : BSExtraData(0x4a)
 {
     cKey = 0;
 }
 
-namespace fnv_0042ca30 {
+namespace fnv_ExtraRadius_0042ca30 {
 struct BE
 {
     int _00;
     int _04;
     BE(unsigned char);
 };
-extern int DAT_01015208;
-struct FUN_0042ca30 : BE
+extern int ExtraRadius_vtable;
+struct ExtraRadius_View : BE
 {
     int _08;
     float _0c;
-    FUN_0042ca30();
+    ExtraRadius_View();
 };
-// Initialises the object: installs the vtable pointer from DAT_01015208 and sets the float at offset 0x0c to 0.0f.
+// Initialises the object: installs the vtable pointer from ExtraRadius_vtable and sets the float at offset 0x0c to 0.0f.
 // @fnv 0x0042ca30
+// src: XBOX_DEBUG_PDB 0x0042ca30
 // pdb: ExtraRadius::ExtraRadius | ExtraDataList.obj | debug, call graph, high
-FUN_0042ca30::FUN_0042ca30() : BE(0x5c)
+ExtraRadius_View::ExtraRadius_View() : BE(0x5c)
 {
-    *(int*)this = (int)&DAT_01015208;
+    *(int*)this = (int)&ExtraRadius_vtable;
     _0c = 0.0f;
 }
-}  // namespace fnv_0042ca30
+}  // namespace fnv_ExtraRadius_0042ca30
 
-namespace fnv_0042ca60 {
+namespace fnv_ExtraRadiation {
 struct BE
 {
     BE(unsigned char);
 };
-extern int DAT_01015214;
+extern int ExtraRadiation_vtable;
 // ExtraRadiation's default constructor (0x0042ca60) is not declared by the shared header yet.
-struct FUN_0042ca60 : BE
+struct ExtraRadiation_View : BE
 {
-    FUN_0042ca60();
+    ExtraRadiation_View();
 };
 // @fnv 0x0042ca60
+// src: XBOX_DEBUG_PDB 0x0042ca60
 // pdb: ExtraRadiation::ExtraRadiation | ExtraDataList.obj | debug, call graph, high
-FUN_0042ca60::FUN_0042ca60() : BE(0x5D)
+ExtraRadiation_View::ExtraRadiation_View() : BE(0x5D)
 {
-    *(int*)this = (int)&DAT_01015214;
+    *(int*)this = (int)&ExtraRadiation_vtable;
     *(float*)((char*)this + 0xC) = 0.0f;
 }
-}  // namespace fnv_0042ca60
+}  // namespace fnv_ExtraRadiation
 
-namespace fnv_0042cc40 {
+namespace fnv_ExtraWeaponModFlags {
 struct BE
 {
     BE(unsigned char);
@@ -9741,38 +9833,39 @@ struct BE
     int _m1;
     int _m2;
 };
-extern int DAT_010159a4;
-struct FUN_0042cc40 : BE
+extern int ExtraWeaponModFlags_vtable;
+struct ExtraWeaponModFlags : BE
 {
     unsigned char _m3;
-    FUN_0042cc40();
+    ExtraWeaponModFlags();
 };
-// Initialises the object: sets its vtable pointer to DAT_010159a4 and clears the byte at offset 0xC.
+// Initialises the object: sets its vtable pointer to ExtraWeaponModFlags_vtable and clears the byte at offset 0xC.
 // @fnv 0x0042cc40
+// src: XBOX_DEBUG_PDB 0x0042cc40
 // pdb: ExtraWeaponModFlags::ExtraWeaponModFlags | ExtraDataList.obj | debug, call graph, high
-FUN_0042cc40::FUN_0042cc40() : BE(0x8d)
+ExtraWeaponModFlags::ExtraWeaponModFlags() : BE(0x8d)
 {
-    *(int*)this = (int)&DAT_010159a4;
+    *(int*)this = (int)&ExtraWeaponModFlags_vtable;
     *(unsigned char*)((char*)this + 0xC) = 0;
 }
-}  // namespace fnv_0042cc40
+}  // namespace fnv_ExtraWeaponModFlags
 
-struct FUN_0042f2d0_Class : BaseExtraList
+struct GetIgnoredBySandbox_Class : BaseExtraList
 {
     unsigned char ExtraDataList_GetIgnoredBySandbox();
 };
 // Checks whether the extra data list contains an entry of type 0x80 and returns whether it was found.
 // @fnv 0x0042f2d0
-// src: COMMUNITY 0x0042f2d0
+// src: XBOX_RETAIL_PDB 0x0042f2d0
 // pdb: ExtraDataList::GetIgnoredBySandbox | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-unsigned char FUN_0042f2d0_Class::ExtraDataList_GetIgnoredBySandbox()
+unsigned char GetIgnoredBySandbox_Class::ExtraDataList_GetIgnoredBySandbox()
 {
     BSExtraData* pExtra = GetExtraData(0x80);
     return pExtra != 0;
 }
 
-namespace fnv_004198a0 {
+namespace fnv_SetRank {
 struct TeleportableReference;
 
 
@@ -9783,17 +9876,18 @@ struct ExtraListRemover
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
 
-struct FUN_004198a0 : BaseExtraList
+struct SetRank_Class : BaseExtraList
 {
     void SetTeleportData(TeleportableReference* aiRank);
 };
 
 // Sets or clears the teleport extra data (0x23): updates the stored pointer, removes the extra when passed -1, or creates and adds a new ExtraTeleport.
 // @fnv 0x004198a0
+// src: XBOX_RETAIL_PDB 0x004198a0
 // pdb: ExtraDataList::SetRank | ExtraDataList.obj | retail, call graph, high
 // pdb params: aiRank
 // pdb locals: pRank
-void FUN_004198a0::SetTeleportData(TeleportableReference* aiRank)
+void SetRank_Class::SetTeleportData(TeleportableReference* aiRank)
 {
     ExtraTeleport* pExtra = (ExtraTeleport*)GetExtraData(0x23);
     if (pExtra)
@@ -9809,54 +9903,56 @@ void FUN_004198a0::SetTeleportData(TeleportableReference* aiRank)
         AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
     }
 }
-}  // namespace fnv_004198a0
+}  // namespace fnv_SetRank
 
-struct FUN_00431e20 : public LegacyExtraData
+struct ExtraUses_View : public LegacyExtraData
 {
     unsigned char cExtraData;  // +0xc
-    FUN_00431e20(unsigned char type);
+    ExtraUses_View(unsigned char type);
 };
 
-struct FUN_00419a20
+struct TESObjectREFR_View
 {
     void SetExtra(unsigned char type);
 };
 
 // Gets the extra data of type 0x26, updates its byte to type, or allocates a new one and adds it to the list.
 // @fnv 0x00419a20
+// src: XBOX_DEBUG_PDB 0x00419a20
 // pdb: TESObjectREFR::SetExtra | TESObjectREFR.obj | debug, upstream name already matches, high; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): pextra
-void FUN_00419a20::SetExtra(unsigned char type)
+void TESObjectREFR_View::SetExtra(unsigned char type)
 {
     BSExtraData* extra = ((BaseExtraList*)this)->GetExtraData(0x26);
     if (extra)
     {
-        ((FUN_00431e20*)extra)->cExtraData = type;
+        ((ExtraUses_View*)extra)->cExtraData = type;
     }
     else
     {
-        extra = reinterpret_cast<BSExtraData*>(new FUN_00431e20(type));
+        extra = reinterpret_cast<BSExtraData*>(new ExtraUses_View(type));
         ((BaseExtraList*)this)->AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
 }
 
-struct FUN_00435150 : LegacyExtraData
+struct ExtraPoison_View : LegacyExtraData
 {
     void* pData;
-    FUN_00435150(void* a);
+    ExtraPoison_View(void* a);
 };
 
-struct FUN_00419d10 : BaseExtraList
+struct SetPoison_Class : BaseExtraList
 {
     void SetExtra(void* apPoison);
 };
 
-// Stores a pointer in the extra data of type 0x3f, creating and adding a new FUN_00435150 entry if none exists.
+// Stores a pointer in the extra data of type 0x3f, creating and adding a new ExtraPoison_View entry if none exists.
 // @fnv 0x00419d10
+// src: XBOX_RETAIL_PDB 0x00419d10
 // pdb: ExtraDataList::SetPoison | ExtraDataList.obj | retail, call graph, high
 // pdb params: apPoison
 // pdb locals: ppoison
-void FUN_00419d10::SetExtra(void* apPoison)
+void SetPoison_Class::SetExtra(void* apPoison)
 {
     BSExtraData* e = GetExtraData(0x3f);
     if (e)
@@ -9865,51 +9961,51 @@ void FUN_00419d10::SetExtra(void* apPoison)
     }
     else
     {
-        e = reinterpret_cast<BSExtraData*>(new FUN_00435150(apPoison));
+        e = reinterpret_cast<BSExtraData*>(new ExtraPoison_View(apPoison));
         AddExtra(reinterpret_cast<BSExtraData*>(e));
     }
 }
 
-struct FUN_00432220 : LegacyExtraData
+struct ExtraScale_View : LegacyExtraData
 {
     float fValue;
-    FUN_00432220(float value);
+    ExtraScale_View(float value);
 };
-struct FUN_00410020_StandIn
+struct RemoveExtra_Class_00410020_6
 {
     void BaseExtraList_RemoveExtra(BSExtraData* extra, bool flag);
 };
-struct FUN_00419fb0_StandIn : BaseExtraList
+struct SetScale_Class : BaseExtraList
 {
     void ExtraDataList_SetScale(float afScale);
 };
 // @fnv 0x00419fb0
-// src: XBOX_PDB 0x00419fb0
+// src: XBOX_RETAIL_PDB 0x00419fb0
 // pdb: ExtraDataList::SetScale | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: afScale
 // pdb locals: pScale
-void FUN_00419fb0_StandIn::ExtraDataList_SetScale(float afScale)
+void SetScale_Class::ExtraDataList_SetScale(float afScale)
 {
     BSExtraData* extra = GetExtraData(0x30);
     if (extra)
     {
         if (afScale == 1.0)
-            ((FUN_00410020_StandIn*)this)->BaseExtraList_RemoveExtra(extra, true);
+            ((RemoveExtra_Class_00410020_6*)this)->BaseExtraList_RemoveExtra(extra, true);
         else
-            ((FUN_00432220*)extra)->fValue = afScale;
+            ((ExtraScale_View*)extra)->fValue = afScale;
     }
     else if (afScale != 1.0)
     {
-        extra = reinterpret_cast<BSExtraData*>(new FUN_00432220(afScale));
+        extra = reinterpret_cast<BSExtraData*>(new ExtraScale_View(afScale));
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
 }
 
-namespace fnv_0041ac30 {
-struct FUN_004325b0 : LegacyExtraData
+namespace fnv_SetSeedIndex {
+struct ExtraSeed : LegacyExtraData
 {
     unsigned char cType;  // +0xc
-    FUN_004325b0(unsigned char);
+    ExtraSeed(unsigned char);
 };
 
 struct ExtraListRemover
@@ -9917,24 +10013,24 @@ struct ExtraListRemover
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
 
-struct FUN_0041ac30List : BaseExtraList
+struct ExtraDataList_List : BaseExtraList
 {
     void ExtraDataList_SetSeedIndex(unsigned char);
 };
 
 // @fnv 0x0041ac30
-// src: XBOX_PDB 0x0041ac30
+// src: XBOX_RETAIL_PDB 0x0041ac30
 // pdb: ExtraDataList::SetSeedIndex | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aiSeed
 // pdb locals: pseed
-void FUN_0041ac30List::ExtraDataList_SetSeedIndex(unsigned char aiSeed)
+void ExtraDataList_List::ExtraDataList_SetSeedIndex(unsigned char aiSeed)
 {
     BSExtraData* extra = GetExtraData(0x31);
     if (aiSeed != 0xff)
     {
         if (!extra)
         {
-            extra = reinterpret_cast<BSExtraData*>(new FUN_004325b0(aiSeed));
+            extra = reinterpret_cast<BSExtraData*>(new ExtraSeed(aiSeed));
             AddExtra(reinterpret_cast<BSExtraData*>(extra));
         }
         else
@@ -9950,16 +10046,16 @@ void FUN_0041ac30List::ExtraDataList_SetSeedIndex(unsigned char aiSeed)
         }
     }
 }
-}  // namespace fnv_0041ac30
+}  // namespace fnv_SetSeedIndex
 
-namespace fnv_0041be10 {
+namespace fnv_SetTerminalState {
 
-struct FUN_00410020_Class
+struct RemoveExtra_Class_00410020_4
 {
     void BaseExtraList_RemoveExtra(BSExtraData* extra, bool flag);
 };
 
-struct FUN_0041be10_Class : BaseExtraList
+struct SetTerminalState_Class : BaseExtraList
 {
     void ExtraDataList_SetTerminalState(unsigned char acState);
 };
@@ -9969,7 +10065,7 @@ struct FUN_0041be10_Class : BaseExtraList
 // pdb: ExtraDataList::SetTerminalState | ExtraDataList.obj | retail, call graph (shared callers), high
 // pdb params: acState
 // pdb locals: pextra
-void FUN_0041be10_Class::ExtraDataList_SetTerminalState(unsigned char acState)
+void SetTerminalState_Class::ExtraDataList_SetTerminalState(unsigned char acState)
 {
     ExtraTerminalState* extra = (ExtraTerminalState*)GetExtraData(0x50);
     if (acState)
@@ -9987,20 +10083,20 @@ void FUN_0041be10_Class::ExtraDataList_SetTerminalState(unsigned char acState)
         {
             extra->cState = acState;
             if (((ExtraTerminalState*)extra)->IsLockedState())
-                ((FUN_00410020_Class*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
+                ((RemoveExtra_Class_00410020_4*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
         }
     }
 }
-}  // namespace fnv_0041be10
+}  // namespace fnv_SetTerminalState
 
-namespace fnv_0041c390 {
+namespace fnv_SetImpactSwap {
 void* __cdecl operator new(unsigned int);
-struct FUN_0040f1b0_shell : LegacyExtraData
+struct ExtraCellImpactSwap_Class : LegacyExtraData
 {
     void* m_pCellImpactSwapValue;
-    FUN_0040f1b0_shell();
+    ExtraCellImpactSwap_Class();
 };
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
@@ -10009,7 +10105,7 @@ struct ExtraDataList2 : BaseExtraList
     void ExtraDataList_SetImpactSwap(void* apImpactSwap);
 };
 // @fnv 0x0041c390
-// src: XBOX_PDB 0x0041c390
+// src: XBOX_RETAIL_PDB 0x0041c390
 // pdb: ExtraDataList::SetImpactSwap | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apImpactSwap
 // pdb locals: pExtra
@@ -10019,37 +10115,37 @@ void ExtraDataList2::ExtraDataList_SetImpactSwap(void* apImpactSwap)
     if (!apImpactSwap)
     {
         if (pExtra)
-            ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
+            ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
     }
     else
     {
         if (!pExtra)
         {
-            pExtra = reinterpret_cast<BSExtraData*>(new FUN_0040f1b0_shell);
-            ((FUN_0040f1b0_shell*)pExtra)->m_pCellImpactSwapValue = apImpactSwap;
+            pExtra = reinterpret_cast<BSExtraData*>(new ExtraCellImpactSwap_Class);
+            ((ExtraCellImpactSwap_Class*)pExtra)->m_pCellImpactSwapValue = apImpactSwap;
             AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
         }
         else
         {
-            ((FUN_0040f1b0_shell*)pExtra)->m_pCellImpactSwapValue = apImpactSwap;
+            ((ExtraCellImpactSwap_Class*)pExtra)->m_pCellImpactSwapValue = apImpactSwap;
         }
     }
 }
-}  // namespace fnv_0041c390
+}  // namespace fnv_SetImpactSwap
 
-struct FUN_0041c5e0 : LegacyExtraData
+struct ExtraEditorID_View : LegacyExtraData
 {
     char str[4];
     unsigned char m_ucExtraDataType;
-    FUN_0041c5e0(const char*);
-    ~FUN_0041c5e0();
+    ExtraEditorID_View(const char*);
+    ~ExtraEditorID_View();
 };
-struct FUN_00410020_stub
+struct RemoveExtra_Class_00410020_2
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
 
-struct FUN_0041c6f0_class : BaseExtraList
+struct SetStringExtra_Class : BaseExtraList
 {
     void SetStringExtra(const char*);
 };
@@ -10058,17 +10154,17 @@ struct FUN_0041c6f0_class : BaseExtraList
 // pdb: ExtraDataList::SetEditorID | ExtraDataList.obj | debug, object-file run extension, low
 // pdb params: apEditorID
 // pdb locals: pExtra
-void FUN_0041c6f0_class::SetStringExtra(const char* value)
+void SetStringExtra_Class::SetStringExtra(const char* value)
 {
     BSExtraData* extra = GetExtraData(6);
     if (!value)
     {
         if (extra)
-            ((FUN_00410020_stub*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
+            ((RemoveExtra_Class_00410020_2*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
     }
     else if (!extra)
     {
-        extra = reinterpret_cast<BSExtraData*>(new FUN_0041c5e0(value));
+        extra = reinterpret_cast<BSExtraData*>(new ExtraEditorID_View(value));
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
     else
@@ -10078,36 +10174,37 @@ void FUN_0041c6f0_class::SetStringExtra(const char* value)
 }
 
 // ExtraRunOncePacks.h has no default constructor for this allocation.
-struct FUN_00433010 : LegacyExtraData
+struct ExtraRunOncePacks_View : LegacyExtraData
 {
     char pad[0x4];
-    FUN_00433010();
+    ExtraRunOncePacks_View();
 };
-struct FUN_004331c0
+struct AddRunOncePack_Class
 {
     void SetExtra(int a, unsigned char b);
 };
-struct FUN_0041d700 : BaseExtraList
+struct SetRunOnceExtraPackage_Class : BaseExtraList
 {
     void AddExtraData(int apPack, unsigned char acDay);
 };
 // Gets the extra data of type 0x1b, creating and adding it if missing, then calls SetExtra on it with the given arguments.
 // @fnv 0x0041d700
+// src: XBOX_RETAIL_PDB 0x0041d700
 // pdb: ExtraDataList::SetRunOnceExtraPackage | ExtraDataList.obj | retail, call graph (shared callers), high
 // pdb params: apPack, acDay
 // pdb locals: pextra
-void FUN_0041d700::AddExtraData(int apPack, unsigned char acDay)
+void SetRunOnceExtraPackage_Class::AddExtraData(int apPack, unsigned char acDay)
 {
     BSExtraData* e = GetExtraData(0x1b);
     if (!e)
     {
-        e = reinterpret_cast<BSExtraData*>(new FUN_00433010);
+        e = reinterpret_cast<BSExtraData*>(new ExtraRunOncePacks_View);
         AddExtra(reinterpret_cast<BSExtraData*>(e));
     }
-    ((FUN_004331c0*)e)->SetExtra(apPack, acDay);
+    ((AddRunOncePack_Class*)e)->SetExtra(apPack, acDay);
 }
 
-namespace fnv_0041e340 {
+namespace fnv_SetAshPileRef {
 struct DroppedItemExtra : public LegacyExtraData
 {
     DroppedItemExtra();
@@ -10120,18 +10217,18 @@ struct ExtraListRemover
     void BaseExtraList_RemoveExtra(BSExtraData* extra, bool bDelete);
 };
 
-struct FUN_0041e340_ExtraDataList : public BaseExtraList
+struct ExtraDataList_ExtraDataList : public BaseExtraList
 {
     void ExtraDataList_SetAshPileRef(void* apRef);
 };
 
 // Sets the dropped-item extra's pItem to apItem, creating and adding the extra if missing, or removes and deletes it when apItem is null.
 // @fnv 0x0041e340
-// src: XBOX_PDB 0x0041e340
+// src: XBOX_RETAIL_PDB 0x0041e340
 // pdb: ExtraDataList::SetAshPileRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pextra
-void FUN_0041e340_ExtraDataList::ExtraDataList_SetAshPileRef(void* apRef)
+void ExtraDataList_ExtraDataList::ExtraDataList_SetAshPileRef(void* apRef)
 {
     DroppedItemExtra* extra = (DroppedItemExtra*)GetExtraData(0x89);
     if (apRef)
@@ -10148,17 +10245,17 @@ void FUN_0041e340_ExtraDataList::ExtraDataList_SetAshPileRef(void* apRef)
         ((ExtraListRemover*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
     }
 }
-}  // namespace fnv_0041e340
+}  // namespace fnv_SetAshPileRef
 
-struct FUN_0041e690 : public BaseExtraList
+struct SetOpenCloseActivateRef_Class : public BaseExtraList
 {
     void ExtraDataList_SetOpenCloseActivateRef(TESObjectREFR* apRef);
 };
 
-struct FUN_0041e750 : public LegacyExtraData
+struct ExtraOpenCloseActivateRef : public LegacyExtraData
 {
     void* m_pFourthReference;
-    FUN_0041e750();
+    ExtraOpenCloseActivateRef();
 };
 
 // Stores apRef in extra data of type 0x6c, creating it if missing, or removes that extra data when apRef is null.
@@ -10167,19 +10264,19 @@ struct FUN_0041e750 : public LegacyExtraData
 // pdb: ExtraDataList::SetOpenCloseActivateRef | ExtraDataList.obj | retail, object-file run extension, high
 // pdb params: apRef
 // pdb locals: pextra
-void FUN_0041e690::ExtraDataList_SetOpenCloseActivateRef(TESObjectREFR* apRef)
+void SetOpenCloseActivateRef_Class::ExtraDataList_SetOpenCloseActivateRef(TESObjectREFR* apRef)
 {
-    FUN_0041e750* pextra;
+    ExtraOpenCloseActivateRef* pextra;
     if (apRef)
     {
-        pextra = (FUN_0041e750*)GetExtraData(0x6c);
+        pextra = (ExtraOpenCloseActivateRef*)GetExtraData(0x6c);
         if (pextra)
         {
             pextra->m_pFourthReference = apRef;
         }
         else
         {
-            pextra = new FUN_0041e750;
+            pextra = new ExtraOpenCloseActivateRef;
             pextra->m_pFourthReference = apRef;
             AddExtra(reinterpret_cast<BSExtraData*>(pextra));
         }
@@ -10190,7 +10287,7 @@ void FUN_0041e690::ExtraDataList_SetOpenCloseActivateRef(TESObjectREFR* apRef)
     }
 }
 
-namespace fnv_0041eba0 {
+namespace fnv_SetActivateParentOnly {
 struct Extra0x53 : LegacyExtraData
 {
     Extra0x53();
@@ -10205,18 +10302,18 @@ struct Extra0x53 : LegacyExtraData
     unsigned char layoutPadding15;
 };
 
-struct FUN_0041eba0_list : BaseExtraList
+struct ExtraDataList_list : BaseExtraList
 {
     void ExtraDataList_SetActivateParentOnly(bool abVal);
 };
 
 // Gets or creates the 0x53 extra data and sets or clears bit 0 of its byte at offset 0x14 based on aiEdge.
 // @fnv 0x0041eba0
-// src: COMMUNITY 0x0041eba0
+// src: XBOX_RETAIL_PDB 0x0041eba0
 // pdb: ExtraDataList::SetActivateParentOnly | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: abVal
 // pdb locals: pextra
-void FUN_0041eba0_list::ExtraDataList_SetActivateParentOnly(bool abVal)
+void ExtraDataList_list::ExtraDataList_SetActivateParentOnly(bool abVal)
 {
     Extra0x53* pdata = (Extra0x53*)GetExtraData(0x53);
     if (!pdata && abVal)
@@ -10232,7 +10329,7 @@ void FUN_0041eba0_list::ExtraDataList_SetActivateParentOnly(bool abVal)
             ((unsigned char*)pdata)[0x14] &= ~1;
     }
 }
-}  // namespace fnv_0041eba0
+}  // namespace fnv_SetActivateParentOnly
 
 struct TESObjectREFR;
 struct G2
@@ -10243,11 +10340,11 @@ struct LH
 {
     bool IsInList(TESObjectREFR*&) const;
 };
-struct _ref_00905330
+struct BSSimpleList_VATS_COMMAND_ref
 {
     void Remove(TESObjectREFR*&);
 };
-struct FUN_0041f840 : BaseExtraList
+struct SetWaterLightRef_Class : BaseExtraList
 {
     void ExtraDataList_SetWaterLightRef(TESObjectREFR* apRef, bool bValue);
 };
@@ -10257,7 +10354,7 @@ struct FUN_0041f840 : BaseExtraList
 // pdb: ExtraDataList::SetWaterLightRef | ExtraDataList.obj | retail, call graph (shared callers), high
 // pdb params: apRef, bValue
 // pdb locals: pextra, preflist
-void FUN_0041f840::ExtraDataList_SetWaterLightRef(TESObjectREFR* apRef, bool bValue)
+void SetWaterLightRef_Class::ExtraDataList_SetWaterLightRef(TESObjectREFR* apRef, bool bValue)
 {
     ExtraWaterLightRefs* pextra = (ExtraWaterLightRefs*)GetExtraData(0x84);
     if (pextra)
@@ -10270,7 +10367,7 @@ void FUN_0041f840::ExtraDataList_SetWaterLightRef(TESObjectREFR* apRef, bool bVa
         }
         else
         {
-            ((_ref_00905330*)preflist)->Remove(apRef);
+            ((BSSimpleList_VATS_COMMAND_ref*)preflist)->Remove(apRef);
         }
     }
     else if (bValue)
@@ -10281,111 +10378,111 @@ void FUN_0041f840::ExtraDataList_SetWaterLightRef(TESObjectREFR* apRef, bool bVa
     }
 }
 
-struct FUN_00410020_shell
+struct RemoveExtra_Class_00410020_5
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
-struct FUN_0041fd00_shell
+struct ShadowSceneNode_View
 {
-    void FUN_0041fd00(int);
+    void QFrozenCamera(int);
 };
 // ExtraPortalRefData.h has no default constructor for this allocation.
-struct FUN_004202d0 : LegacyExtraData
+struct ConstructExtraPortalRefData_Class : LegacyExtraData
 {
     int iSpellID;
-    FUN_004202d0();
+    ConstructExtraPortalRefData_Class();
 };
-struct FUN_00420210_shell : BaseExtraList
+struct SetPortalLinkedRefData_Class : BaseExtraList
 {
     void ExtraDataList_SetPortalLinkedRefData(int apData);
 };
 
 // @fnv 0x00420210
-// src: XBOX_PDB 0x00420210
+// src: XBOX_RETAIL_PDB 0x00420210
 // pdb: ExtraDataList::SetPortalLinkedRefData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apData
 // pdb locals: pextra
-void FUN_00420210_shell::ExtraDataList_SetPortalLinkedRefData(int apData)
+void SetPortalLinkedRefData_Class::ExtraDataList_SetPortalLinkedRefData(int apData)
 {
     BSExtraData* extra = GetExtraData(0x77);
     if (extra)
-        ((FUN_00410020_shell*)this)->BaseExtraList_RemoveExtra(extra, true);
+        ((RemoveExtra_Class_00410020_5*)this)->BaseExtraList_RemoveExtra(extra, true);
     if (apData)
     {
-        extra = reinterpret_cast<BSExtraData*>(new FUN_004202d0);
-        ((FUN_0041fd00_shell*)extra)->FUN_0041fd00(apData);
+        extra = reinterpret_cast<BSExtraData*>(new ConstructExtraPortalRefData_Class);
+        ((ShadowSceneNode_View*)extra)->QFrozenCamera(apData);
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
 }
 
-namespace fnv_00420440 {
-struct FUN_00410020_shell
+namespace fnv_SetRoomLinkedRefData {
+struct RemoveExtra_Class_00410020_5
 {
     void BaseExtraList_RemoveExtra(BSExtraData* extra, bool clear);
 };
 
 // ExtraRoomRefData.h has no default constructor or SetSelectedMagicItem.
-struct FUN_00420500 : LegacyExtraData
+struct ShadowSceneNode : LegacyExtraData
 {
     void* pSpell;
-    FUN_00420500();
+    ShadowSceneNode();
     void SetSelectedMagicItem(MagicItem* spell);
 };
 
-struct FUN_00420440_shell : BaseExtraList
+struct SetRoomLinkedRefData_Class : BaseExtraList
 {
     void ExtraDataList_SetRoomLinkedRefData(MagicItem* apData);
 };
 
 // @fnv 0x00420440
-// src: COMMUNITY 0x00420440
+// src: XBOX_RETAIL_PDB 0x00420440
 // pdb: ExtraDataList::SetRoomLinkedRefData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apData
 // pdb locals: pextra
-void FUN_00420440_shell::ExtraDataList_SetRoomLinkedRefData(MagicItem* apData)
+void SetRoomLinkedRefData_Class::ExtraDataList_SetRoomLinkedRefData(MagicItem* apData)
 {
     BSExtraData* extra = GetExtraData(0x7b);
     if (extra)
-        ((FUN_00410020_shell*)this)->BaseExtraList_RemoveExtra(extra, true);
+        ((RemoveExtra_Class_00410020_5*)this)->BaseExtraList_RemoveExtra(extra, true);
     if (apData)
     {
-        extra = reinterpret_cast<BSExtraData*>(new FUN_00420500);
-        ((FUN_00420500*)extra)->SetSelectedMagicItem(apData);
+        extra = reinterpret_cast<BSExtraData*>(new ShadowSceneNode);
+        ((ShadowSceneNode*)extra)->SetSelectedMagicItem(apData);
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
 }
-}  // namespace fnv_00420440
+}  // namespace fnv_SetRoomLinkedRefData
 
-namespace fnv_00420f00 {
+namespace fnv_SetRoom {
 
-struct FUN_004358a0
+struct ExtraRoom_View
 {
     char b[0x10];
-    FUN_004358a0();
+    ExtraRoom_View();
 };
-struct FUN_00420f00_shell : BaseExtraList
+struct SetRoom_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char acType);
     void ExtraDataList_SetRoom(void* apRoom);
 };
 // Stores apRoom in the extra data of type 0x79, creating and adding it if missing, or removes that extra when apRoom is null.
 // @fnv 0x00420f00
-// src: COMMUNITY 0x00420f00
+// src: XBOX_RETAIL_PDB 0x00420f00
 // pdb: ExtraDataList::SetRoom | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRoom
 // pdb locals: pextra
-void FUN_00420f00_shell::ExtraDataList_SetRoom(void* apRoom)
+void SetRoom_Class::ExtraDataList_SetRoom(void* apRoom)
 {
     if (apRoom)
     {
-        FUN_004358a0* pextra = (FUN_004358a0*)GetExtraData(0x79);
+        ExtraRoom_View* pextra = (ExtraRoom_View*)GetExtraData(0x79);
         if (pextra)
         {
             *(GO*)((char*)pextra + 0xc) = apRoom;
         }
         else
         {
-            pextra = new FUN_004358a0;
+            pextra = new ExtraRoom_View;
             *(GO*)((char*)pextra + 0xc) = apRoom;
             AddExtra((BSExtraData*)pextra);
         }
@@ -10395,20 +10492,21 @@ void FUN_00420f00_shell::ExtraDataList_SetRoom(void* apRoom)
         RemoveExtra((unsigned char)0x79);
     }
 }
-}  // namespace fnv_00420f00
+}  // namespace fnv_SetRoom
 
-namespace fnv_004211d0 {
+namespace fnv_SetActorPackageData {
 
-struct FUN_004211d0 : public BaseExtraList
+struct SetActorPackageData_Class : public BaseExtraList
 {
     void AttachActorPackageData(ActorPackageData* apData);
 };
 // Stores apData in the existing extra data of type 0x70, or adds a new ExtraPackageData wrapping apData.
 // @fnv 0x004211d0
+// src: XBOX_RETAIL_PDB 0x004211d0
 // pdb: ExtraDataList::SetActorPackageData | ExtraDataList.obj | retail, object-file run extension, high
 // pdb params: apData
 // pdb locals: pextra
-void FUN_004211d0::AttachActorPackageData(ActorPackageData* apData)
+void SetActorPackageData_Class::AttachActorPackageData(ActorPackageData* apData)
 {
     ExtraPackageData* pextra = (ExtraPackageData*)GetExtraData(0x70);
     if (pextra)
@@ -10416,9 +10514,9 @@ void FUN_004211d0::AttachActorPackageData(ActorPackageData* apData)
     else
         AddExtra(reinterpret_cast<BSExtraData*>(new ExtraPackageData(apData)));
 }
-}  // namespace fnv_004211d0
+}  // namespace fnv_SetActorPackageData
 
-struct FUN_004311f0
+struct ExtraLeveledCreature_View
 {
     void** m_ppVirtualMethodTable;
     unsigned char m_ucExtraDataType;
@@ -10427,10 +10525,10 @@ struct FUN_004311f0
     void* pNext;
     void* fieldC;
     void* field10;
-    FUN_004311f0();
+    ExtraLeveledCreature_View();
 };
 
-struct FUN_00421750_shell : BaseExtraList
+struct SetLeveledCreature_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char);
     void ExtraDataList_SetLeveledCreature(void* apOriginalBase, void* apTemplate);
@@ -10438,18 +10536,18 @@ struct FUN_00421750_shell : BaseExtraList
 
 // Stores a and b in the extra data of type 0x2e, creating it if missing, or removes that extra when either argument is null.
 // @fnv 0x00421750
-// src: COMMUNITY 0x00421750
+// src: XBOX_RETAIL_PDB 0x00421750
 // pdb: ExtraDataList::SetLeveledCreature | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apOriginalBase, apTemplate
 // pdb locals: pextra
-void FUN_00421750_shell::ExtraDataList_SetLeveledCreature(void* apOriginalBase, void* apTemplate)
+void SetLeveledCreature_Class::ExtraDataList_SetLeveledCreature(void* apOriginalBase, void* apTemplate)
 {
     if (apOriginalBase && apTemplate)
     {
-        FUN_004311f0* e = (FUN_004311f0*)GetExtraData(0x2e);
+        ExtraLeveledCreature_View* e = (ExtraLeveledCreature_View*)GetExtraData(0x2e);
         if (!e)
         {
-            e = new FUN_004311f0;
+            e = new ExtraLeveledCreature_View;
             AddExtra((BSExtraData*)e);
         }
         e->fieldC = apOriginalBase;
@@ -10461,34 +10559,34 @@ void FUN_00421750_shell::ExtraDataList_SetLeveledCreature(void* apOriginalBase, 
     }
 }
 
-struct FUN_0040f6b0 : LegacyExtraData
+struct ExtraDetachTime : LegacyExtraData
 {
     BSExtraData* pExtra;
-    FUN_0040f6b0();
+    ExtraDetachTime();
 };
-struct FUN_00421850_shell : BaseExtraList
+struct SetDetachTime_Class : BaseExtraList
 {
     void ExtraDataList_SetDetachTime(BSExtraData* aiTime);
 };
 // Stores extra in the extra-data slot 0xb, creating and adding a new entry if none exists, or removing slot 0xb when extra is null.
 // @fnv 0x00421850
-// src: XBOX_PDB 0x00421850
+// src: XBOX_RETAIL_PDB 0x00421850
 // pdb: ExtraDataList::SetDetachTime | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aiTime
 // pdb locals: pextra
-void FUN_00421850_shell::ExtraDataList_SetDetachTime(BSExtraData* aiTime)
+void SetDetachTime_Class::ExtraDataList_SetDetachTime(BSExtraData* aiTime)
 {
     if (aiTime)
     {
         BSExtraData* found = GetExtraData(0xb);
         if (found)
         {
-            ((FUN_0040f6b0*)found)->pExtra = aiTime;
+            ((ExtraDetachTime*)found)->pExtra = aiTime;
         }
         else
         {
-            found = reinterpret_cast<BSExtraData*>(new FUN_0040f6b0);
-            ((FUN_0040f6b0*)found)->pExtra = aiTime;
+            found = reinterpret_cast<BSExtraData*>(new ExtraDetachTime);
+            ((ExtraDetachTime*)found)->pExtra = aiTime;
             AddExtra(reinterpret_cast<BSExtraData*>(found));
         }
     }
@@ -10498,140 +10596,140 @@ void FUN_00421850_shell::ExtraDataList_SetDetachTime(BSExtraData* aiTime)
     }
 }
 
-namespace fnv_00422050 {
+namespace fnv_SetMultiBound {
 
-struct FUN_00435690
+struct ExtraMultiBound
 {
-    FUN_00435690();
-    ~FUN_00435690();
+    ExtraMultiBound();
+    ~ExtraMultiBound();
     unsigned char layoutPadding[12];
     GO m_uiFilterValue;
 };
 
-struct FUN_0041adf0_shell : BaseExtraList
+struct RemoveAnimPtr_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char);
 };
 
-struct FUN_00422050_shell : BaseExtraList
+struct SetMultiBound_Class : BaseExtraList
 {
     void ExtraDataList_SetMultiBound(void* apBound);
 };
 
 // Stores pValue in extra data of type 0x61, creating and adding it if missing, or removes that extra data when pValue is null.
 // @fnv 0x00422050
-// src: COMMUNITY 0x00422050
+// src: XBOX_RETAIL_PDB 0x00422050
 // pdb: ExtraDataList::SetMultiBound | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apBound
 // pdb locals: pextra
-void FUN_00422050_shell::ExtraDataList_SetMultiBound(void* apBound)
+void SetMultiBound_Class::ExtraDataList_SetMultiBound(void* apBound)
 {
     if (apBound)
     {
-        FUN_00435690* pExtra = (FUN_00435690*)this->GetExtraData(0x61);
+        ExtraMultiBound* pExtra = (ExtraMultiBound*)this->GetExtraData(0x61);
         if (pExtra)
             pExtra->m_uiFilterValue = apBound;
         else
         {
-            pExtra = new FUN_00435690;
+            pExtra = new ExtraMultiBound;
             pExtra->m_uiFilterValue = apBound;
             this->AddExtra((BSExtraData*)pExtra);
         }
     }
     else
-        ((FUN_0041adf0_shell*)this)->RemoveExtra((unsigned char)0x61);
+        ((RemoveAnimPtr_Class*)this)->RemoveExtra((unsigned char)0x61);
 }
-}  // namespace fnv_00422050
+}  // namespace fnv_SetMultiBound
 
-namespace fnv_00422750 {
-struct FUN_00435f20_class : LegacyExtraData
+namespace fnv_SetRefractionPropertyExtra {
+struct ExtraRefractionProperty_Class : LegacyExtraData
 {
     float fValue;
-    FUN_00435f20_class(float value);
+    ExtraRefractionProperty_Class(float value);
 };
 
-struct FUN_00410020_stub
+struct RemoveExtra_Class_00410020_2
 {
     void BaseExtraList_RemoveExtra(BSExtraData* extra, bool bRemove);
 };
 
-struct FUN_00422750_class : BaseExtraList
+struct SetRefractionPropertyExtra_Class : BaseExtraList
 {
     void ExtraDataList_SetRefractionPropertyExtra(bool abflag, float afRefractionPower);
 };
 
 // @fnv 0x00422750
-// src: XBOX_PDB 0x00422750
+// src: XBOX_RETAIL_PDB 0x00422750
 // pdb: ExtraDataList::SetRefractionPropertyExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: abflag, afRefractionPower
 // pdb locals: pextra
-void FUN_00422750_class::ExtraDataList_SetRefractionPropertyExtra(bool abflag, float afRefractionPower)
+void SetRefractionPropertyExtra_Class::ExtraDataList_SetRefractionPropertyExtra(bool abflag, float afRefractionPower)
 {
-    FUN_00435f20_class* extra = (FUN_00435f20_class*)GetExtraData(0x48);
+    ExtraRefractionProperty_Class* extra = (ExtraRefractionProperty_Class*)GetExtraData(0x48);
     if (abflag)
     {
         if (!extra)
         {
-            extra = new FUN_00435f20_class(afRefractionPower);
+            extra = new ExtraRefractionProperty_Class(afRefractionPower);
             AddExtra(reinterpret_cast<BSExtraData*>(extra));
         }
         extra->fValue = afRefractionPower;
     }
     else if (extra)
     {
-        ((FUN_00410020_stub*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
+        ((RemoveExtra_Class_00410020_2*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
     }
 }
-}  // namespace fnv_00422750
+}  // namespace fnv_SetRefractionPropertyExtra
 
-extern "C" void __cdecl _fnv_call_845cc0(const char*);
+extern "C" void __cdecl SaveGameWarning_00845cc0(const char*);
 
-struct FUN_00435c10_shell
+struct DeleteBuffer_Class
 {
-    void DeleteBuffer_00435c10();
+    void DeleteBuffer();
 };
 
-struct FUN_00435a60 : LegacyExtraData
+struct ExtraSavedAnimation : LegacyExtraData
 {
     char* m_pString;
-    FUN_00435a60();
+    ExtraSavedAnimation();
 };
 
-struct FUN_00422940_shell : BaseExtraList
+struct SetSavedAnimation_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char);
     void ExtraDataList_SetSavedAnimation(char* apBuffer);
 };
 
 // @fnv 0x00422940
-// src: XBOX_PDB 0x00422940
+// src: XBOX_RETAIL_PDB 0x00422940
 // pdb: ExtraDataList::SetSavedAnimation | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: apBuffer
 // pdb locals: pextra
-void FUN_00422940_shell::ExtraDataList_SetSavedAnimation(char* apBuffer)
+void SetSavedAnimation_Class::ExtraDataList_SetSavedAnimation(char* apBuffer)
 {
     if (!apBuffer)
         RemoveExtra((unsigned char)0x42);
     else
     {
-        FUN_00435a60* pextra = reinterpret_cast<FUN_00435a60*>(GetExtraData(0x42));
+        ExtraSavedAnimation* pextra = reinterpret_cast<ExtraSavedAnimation*>(GetExtraData(0x42));
         if (pextra)
         {
-            _fnv_call_845cc0(reinterpret_cast<const char*>(DAT_01015220) /* SAVELOAD: SetSavedAnimation() is being called when there is already a saved animation. */);
-            ((FUN_00435c10_shell*)pextra)->DeleteBuffer_00435c10();
+            SaveGameWarning_00845cc0(reinterpret_cast<const char*>(str_SAVELOADSetSavedAnimationIsBeing) /* SAVELOAD: SetSavedAnimation() is being called when there is already a saved animation. */);
+            ((DeleteBuffer_Class*)pextra)->DeleteBuffer();
         }
         else
         {
-            pextra = new FUN_00435a60;
+            pextra = new ExtraSavedAnimation;
             AddExtra(reinterpret_cast<BSExtraData*>(pextra));
         }
         pextra->m_pString = apBuffer;
     }
 }
 
-void __cdecl _fnv_call_845cc0(const char* apMsg);
+void __cdecl SaveGameWarning_00845cc0(const char* apMsg);
 
-struct FUN_00422ac0_shell : public BaseExtraList
+struct SetSavedHavokData_Class : public BaseExtraList
 {
     void RemoveExtra(unsigned char acType);
     void ExtraDataList_SetSavedHavokData(char* apBuffer);
@@ -10639,11 +10737,11 @@ struct FUN_00422ac0_shell : public BaseExtraList
 
 // Stores or clears the saved havok data extra (type 0x3d): removes it when apBuffer is null, otherwise reuses or creates the extra and assigns apBuffer.
 // @fnv 0x00422ac0
-// src: XBOX_PDB 0x00422ac0
+// src: XBOX_RETAIL_PDB 0x00422ac0
 // pdb: ExtraDataList::SetSavedHavokData | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: apBuffer
 // pdb locals: pextra
-void FUN_00422ac0_shell::ExtraDataList_SetSavedHavokData(char* apBuffer)
+void SetSavedHavokData_Class::ExtraDataList_SetSavedHavokData(char* apBuffer)
 {
     if (!apBuffer)
         RemoveExtra((unsigned char)0x3d);
@@ -10652,8 +10750,8 @@ void FUN_00422ac0_shell::ExtraDataList_SetSavedHavokData(char* apBuffer)
         ExtraSavedHavokData* pextra = (ExtraSavedHavokData*)GetExtraData(0x3d);
         if (pextra)
         {
-            _fnv_call_845cc0(reinterpret_cast<const char*>(DAT_01015278) /* SAVELOAD: SetSavedHavokData() is being called when there is already saved havok data. */);
-            pextra->DeleteBuffer_00435c10();
+            SaveGameWarning_00845cc0(reinterpret_cast<const char*>(str_SAVELOADSetSavedHavokDataIsBeing) /* SAVELOAD: SetSavedHavokData() is being called when there is already saved havok data. */);
+            pextra->DeleteBuffer();
         }
         else
         {
@@ -10664,29 +10762,29 @@ void FUN_00422ac0_shell::ExtraDataList_SetSavedHavokData(char* apBuffer)
     }
 }
 
-struct FUN_0042e210_Class : LegacyExtraData
+struct ExtraModelSwap_View : LegacyExtraData
 {
     int a;
     int b;
-    FUN_0042e210_Class(int, int);
-    ~FUN_0042e210_Class();
+    ExtraModelSwap_View(int, int);
+    ~ExtraModelSwap_View();
 };
-struct FUN_0042e150_StandIn : BaseExtraList
+struct SetModelSwap_Class : BaseExtraList
 {
     void ExtraDataList_SetModelSwap(int, int);
 };
 // Finds the extra data of type 0x5b; if absent, allocates it with the two values and adds it, otherwise overwrites its two fields.
 // @fnv 0x0042e150
-// src: COMMUNITY 0x0042e150
+// src: XBOX_RETAIL_PDB 0x0042e150
 // pdb: ExtraDataList::SetModelSwap | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apModelSwap, apModelSwapForm
 // pdb locals: pextra
-void FUN_0042e150_StandIn::ExtraDataList_SetModelSwap(int apModelSwap, int apModelSwapForm)
+void SetModelSwap_Class::ExtraDataList_SetModelSwap(int apModelSwap, int apModelSwapForm)
 {
-    FUN_0042e210_Class* extra = reinterpret_cast<FUN_0042e210_Class*>(GetExtraData(0x5b));
+    ExtraModelSwap_View* extra = reinterpret_cast<ExtraModelSwap_View*>(GetExtraData(0x5b));
     if (!extra)
     {
-        extra = new FUN_0042e210_Class(apModelSwap, apModelSwapForm);
+        extra = new ExtraModelSwap_View(apModelSwap, apModelSwapForm);
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
     else
@@ -10696,44 +10794,44 @@ void FUN_0042e150_StandIn::ExtraDataList_SetModelSwap(int apModelSwap, int apMod
     }
 }
 
-namespace fnv_0042e380 {
-struct FUN_0042e450 : public LegacyExtraData
+namespace fnv_SetWeaponModSlot {
+struct ConstructExtraWeaponModFlags_Class : public LegacyExtraData
 {
     unsigned short iModSlot;
     unsigned short iModCount;
-    FUN_0042e450(unsigned char);
+    ConstructExtraWeaponModFlags_Class(unsigned char);
 };
-struct FUN_0042e480_Class : public LegacyExtraData
+struct ExtraWeaponModFlags_SetWeaponModActive_Class : public LegacyExtraData
 {
     void ExtraWeaponModFlags_SetWeaponModActive(unsigned char);
 };
 
-struct FUN_0042e380_Class : public BaseExtraList
+struct SetWeaponModSlot_Class : public BaseExtraList
 {
     void ExtraDataList_SetWeaponModSlot(unsigned char);
 };
 
 // Gets the extra data of type 0x8d, creating and adding a new one for the slot if absent and slot is nonzero, then calls its update with the slot.
 // @fnv 0x0042e380
-// src: XBOX_PDB 0x0042e380
+// src: XBOX_RETAIL_PDB 0x0042e380
 // pdb: ExtraDataList::SetWeaponModSlot | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: slot
 // pdb locals: pExtra
-void FUN_0042e380_Class::ExtraDataList_SetWeaponModSlot(unsigned char slot)
+void SetWeaponModSlot_Class::ExtraDataList_SetWeaponModSlot(unsigned char slot)
 {
-    FUN_0042e480_Class* extra = (FUN_0042e480_Class*)GetExtraData(0x8d);
+    ExtraWeaponModFlags_SetWeaponModActive_Class* extra = (ExtraWeaponModFlags_SetWeaponModActive_Class*)GetExtraData(0x8d);
     if (!extra && slot > 0)
     {
-        extra = (FUN_0042e480_Class*)new FUN_0042e450(slot);
+        extra = (ExtraWeaponModFlags_SetWeaponModActive_Class*)new ConstructExtraWeaponModFlags_Class(slot);
         extra->ExtraWeaponModFlags_SetWeaponModActive(slot);
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
     else
         extra->ExtraWeaponModFlags_SetWeaponModActive(slot);
 }
-}  // namespace fnv_0042e380
+}  // namespace fnv_SetWeaponModSlot
 
-struct FUN_00430200
+struct ExtraDismemberedLimbs_View
 {
     void** m_ppVirtualMethodTable;
     unsigned char m_ucExtraDataType;
@@ -10741,31 +10839,31 @@ struct FUN_00430200
     unsigned short layoutPadding6;
     BSExtraData* pNext;
     char data[0x30 - 0xC];
-    FUN_00430200();
-    ~FUN_00430200();
+    ExtraDismemberedLimbs_View();
+    ~ExtraDismemberedLimbs_View();
 };
 
-struct FUN_0042e820 : BaseExtraList
+struct AddExtraData_Class : BaseExtraList
 {
-    FUN_00430200* AddExtraData();
+    ExtraDismemberedLimbs_View* AddExtraData();
 };
 
 // Returns the extra data entry with type 0x5f, creating and adding a new one if it is missing.
 // @fnv 0x0042e820
 // pdb: ExtraDataList::AddDismembermentExtra | ExtraDataList.obj | retail, call graph (shared callers), low
 // pdb locals: pextra
-FUN_00430200* FUN_0042e820::AddExtraData()
+ExtraDismemberedLimbs_View* AddExtraData_Class::AddExtraData()
 {
-    FUN_00430200* extra = reinterpret_cast<FUN_00430200*>(GetExtraData(0x5f));
+    ExtraDismemberedLimbs_View* extra = reinterpret_cast<ExtraDismemberedLimbs_View*>(GetExtraData(0x5f));
     if (!extra)
     {
-        extra = new FUN_00430200;
+        extra = new ExtraDismemberedLimbs_View;
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
     return extra;
 }
 
-struct FUN_0042eb60_shell : BaseExtraList
+struct SetAmmoExtra_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char acType);
     void ExtraDataList_SetAmmoExtra(void* apAmmoType, void* aiCount);
@@ -10779,7 +10877,7 @@ struct FUN_0042eb60_shell : BaseExtraList
 // pdb: ExtraDataList::SetAmmoExtra | ExtraDataList.obj | retail, call graph, high
 // pdb params: apAmmoType, aiCount
 // pdb locals: pextra
-void FUN_0042eb60_shell::ExtraDataList_SetAmmoExtra(void* apAmmoType, void* aiCount)
+void SetAmmoExtra_Class::ExtraDataList_SetAmmoExtra(void* apAmmoType, void* aiCount)
 {
     if (!apAmmoType || !aiCount)
         RemoveExtra((unsigned char)0x6e);
@@ -10799,46 +10897,46 @@ void FUN_0042eb60_shell::ExtraDataList_SetAmmoExtra(void* apAmmoType, void* aiCo
     }
 }
 
-namespace fnv_0042ec70 {
-struct FUN_0042edb0_shell
+namespace fnv_SetExtraSayToInfoExtra {
+struct RemoveSayToInfoExtra_Class
 {
     void ExtraDataList_RemoveSayToInfoExtra();
 };
-struct FUN_004376e0 : LegacyExtraData
+struct ConstructExtraSayToTopicInfo_Class : LegacyExtraData
 {
     int iValue;
     char pad[12];
-    FUN_004376e0(int value);
+    ConstructExtraSayToTopicInfo_Class(int value);
 };
-struct FUN_0042ec70_list : BaseExtraList
+struct SetExtraSayToInfoExtra_list : BaseExtraList
 {
     void ExtraDataList_SetExtraSayToInfoExtra(int apInfo);
 };
-// If value is zero, clears the extra data via FUN_0042edb0; otherwise finds extra data of type 0x75 and sets its iValue, creating and adding a new one if absent.
+// If value is zero, clears the extra data via RemoveSayToInfoExtra; otherwise finds extra data of type 0x75 and sets its iValue, creating and adding a new one if absent.
 // @fnv 0x0042ec70
-// src: XBOX_PDB 0x0042ec70
+// src: XBOX_RETAIL_PDB 0x0042ec70
 // pdb: ExtraDataList::SetExtraSayToInfoExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apInfo
 // pdb locals: pextra
-void FUN_0042ec70_list::ExtraDataList_SetExtraSayToInfoExtra(int apInfo)
+void SetExtraSayToInfoExtra_list::ExtraDataList_SetExtraSayToInfoExtra(int apInfo)
 {
     if (!apInfo)
-        ((FUN_0042edb0_shell*)this)->ExtraDataList_RemoveSayToInfoExtra();
+        ((RemoveSayToInfoExtra_Class*)this)->ExtraDataList_RemoveSayToInfoExtra();
     else
     {
         BSExtraData* extra = GetExtraData(0x75);
         if (extra)
-            ((FUN_004376e0*)extra)->iValue = apInfo;
+            ((ConstructExtraSayToTopicInfo_Class*)extra)->iValue = apInfo;
         else
         {
-            extra = reinterpret_cast<BSExtraData*>(new FUN_004376e0(apInfo));
+            extra = reinterpret_cast<BSExtraData*>(new ConstructExtraSayToTopicInfo_Class(apInfo));
             AddExtra(reinterpret_cast<BSExtraData*>(extra));
         }
     }
 }
-}  // namespace fnv_0042ec70
+}  // namespace fnv_SetExtraSayToInfoExtra
 
-namespace fnv_0042ef20 {
+namespace fnv_SetExtraSayTopicInfoOnceADayExtra {
 struct ContainerItemExtra : LegacyExtraData
 {
     void* data;
@@ -10849,24 +10947,24 @@ struct G2
 {
     void AddHead(void**);
 };
-struct FUN_0042f000_StandIn
+struct RemoveExtraSayTopicInfoOnceADayExtra_Class_0042f000
 {
     void ExtraDataList_RemoveExtraSayTopicInfoOnceADayExtra();
 };
-struct FUN_0042ef20_StandIn : BaseExtraList
+struct SetExtraSayTopicInfoOnceADayExtra_Class : BaseExtraList
 {
     void ExtraDataList_SetExtraSayTopicInfoOnceADayExtra(void* apInfo);
 };
 // @fnv 0x0042ef20
-// src: XBOX_PDB 0x0042ef20
+// src: XBOX_RETAIL_PDB 0x0042ef20
 // pdb: ExtraDataList::SetExtraSayTopicInfoOnceADayExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apInfo
 // pdb locals: pextra
-void FUN_0042ef20_StandIn::ExtraDataList_SetExtraSayTopicInfoOnceADayExtra(void* apInfo)
+void SetExtraSayTopicInfoOnceADayExtra_Class::ExtraDataList_SetExtraSayTopicInfoOnceADayExtra(void* apInfo)
 {
     if (!apInfo)
     {
-        ((FUN_0042f000_StandIn*)this)->ExtraDataList_RemoveExtraSayTopicInfoOnceADayExtra();
+        ((RemoveExtraSayTopicInfoOnceADayExtra_Class_0042f000*)this)->ExtraDataList_RemoveExtraSayTopicInfoOnceADayExtra();
         return;
     }
     BSExtraData* extra = GetExtraData(0x73);
@@ -10880,16 +10978,16 @@ void FUN_0042ef20_StandIn::ExtraDataList_SetExtraSayTopicInfoOnceADayExtra(void*
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
 }
-}  // namespace fnv_0042ef20
+}  // namespace fnv_SetExtraSayTopicInfoOnceADayExtra
 
-struct FUN_00437c40 : public LegacyExtraData
+struct ExtraFollowerSwimBreadcrumbs_View : public LegacyExtraData
 {
     char pad[0x28 - sizeof(BSExtraData)];
-    FUN_00437c40();
-    ~FUN_00437c40();
+    ExtraFollowerSwimBreadcrumbs_View();
+    ~ExtraFollowerSwimBreadcrumbs_View();
 };
 
-struct FUN_0042f420_helper
+struct ExtraDataList_helper
 {
     BSExtraData* __thiscall ExtraDataList_GetOrCreateExtraFollowerSwimBreadcrumbs();
 };
@@ -10899,21 +10997,21 @@ struct FUN_0042f420_helper
 // src: XBOX_RETAIL_PDB 0x0042f420
 // pdb: ExtraDataList::GetOrCreateExtraFollowerSwimBreadcrumbs | ExtraDataList.obj | retail, call graph, high
 // pdb locals: pextra
-BSExtraData* __thiscall FUN_0042f420_helper::ExtraDataList_GetOrCreateExtraFollowerSwimBreadcrumbs()
+BSExtraData* __thiscall ExtraDataList_helper::ExtraDataList_GetOrCreateExtraFollowerSwimBreadcrumbs()
 {
     BSExtraData* pextra = ((BaseExtraList*)this)->GetExtraData(0x8b);
     if (!pextra)
     {
-        pextra = reinterpret_cast<BSExtraData*>(new FUN_00437c40);
+        pextra = reinterpret_cast<BSExtraData*>(new ExtraFollowerSwimBreadcrumbs_View);
         ((BaseExtraList*)this)->AddExtra(reinterpret_cast<BSExtraData*>(pextra));
     }
     return pextra;
 }
 
-namespace fnv_0040f900 {
-extern int DAT_011c38e4;
+namespace fnv_ResetTlsBufferIfStale {
+extern int g_iLastExtraCacheGeneration;
 extern "C" void* __cdecl memset(void* dest, int c, size_t count);
-struct FUN_0040f900_tls
+struct ResetTlsBufferIfStale_tls
 {
     int pad0;
     int pad4;
@@ -10921,22 +11019,22 @@ struct FUN_0040f900_tls
     int pad12;
     char buf[0x24c];
 };
-__declspec(thread) FUN_0040f900_tls g_tls;
-// If the thread-local stamp differs from DAT_011c38e4, clears pad8 and buf and stores the current stamp in pad12.
+__declspec(thread) ResetTlsBufferIfStale_tls g_tls;
+// If the thread-local stamp differs from g_iLastExtraCacheGeneration, clears pad8 and buf and stores the current stamp in pad12.
 // @fnv 0x0040f900
 void ResetTlsBufferIfStale()
 {
-    if (g_tls.pad12 != DAT_011c38e4)
+    if (g_tls.pad12 != g_iLastExtraCacheGeneration)
     {
         g_tls.pad8 = 0;
         memset(g_tls.buf, 0, 0x24c);
-        g_tls.pad12 = DAT_011c38e4;
+        g_tls.pad12 = g_iLastExtraCacheGeneration;
     }
 }
-}  // namespace fnv_0040f900
+}  // namespace fnv_ResetTlsBufferIfStale
 
-namespace fnv_0041b4b0 {
-struct Dummy_00410020
+namespace fnv_SetActionRef {
+struct BaseExtraList_Dummy
 {
     void* ExtraDataList_SetActionPtr();
 };
@@ -10944,22 +11042,22 @@ struct ExtraDataList_Remove_stub
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
-struct FUN_0041b4b0_t : BaseExtraList
+struct SetActionRef_Class : BaseExtraList
 {
     void ExtraDataList_SetActionRef(void* apRefIn);
 };
 // @fnv 0x0041b4b0
-// src: XBOX_PDB 0x0041b4b0
+// src: XBOX_RETAIL_PDB 0x0041b4b0
 // pdb: ExtraDataList::SetActionRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRefIn
 // pdb locals: pExtra
-void FUN_0041b4b0_t::ExtraDataList_SetActionRef(void* apRefIn)
+void SetActionRef_Class::ExtraDataList_SetActionRef(void* apRefIn)
 {
     BSExtraData* extra = GetExtraData(0xe);
     if (!extra)
     {
         if (apRefIn)
-            extra = (BSExtraData*)((Dummy_00410020*)this)->ExtraDataList_SetActionPtr();
+            extra = (BSExtraData*)((BaseExtraList_Dummy*)this)->ExtraDataList_SetActionPtr();
     }
     else if (*(unsigned char*)((char*)extra + 0xc) == 1 && !apRefIn)
     {
@@ -10969,7 +11067,7 @@ void FUN_0041b4b0_t::ExtraDataList_SetActionRef(void* apRefIn)
     if (extra)
         *(void**)((char*)extra + 0x10) = apRefIn;
 }
-}  // namespace fnv_0041b4b0
+}  // namespace fnv_SetActionRef
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 struct ExtraDataListRemoveTrespassPackage
@@ -10978,7 +11076,7 @@ struct ExtraDataListRemoveTrespassPackage
     void ExtraDataList_RemoveTrespassPackage();
 };
 // @fnv 0x0041cda0
-// src: XBOX_PDB 0x0041cda0
+// src: XBOX_RETAIL_PDB 0x0041cda0
 // pdb: ExtraDataList::RemoveTrespassPackage | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
 void ExtraDataListRemoveTrespassPackage::ExtraDataList_RemoveTrespassPackage()
@@ -10994,26 +11092,26 @@ void ExtraDataListRemoveTrespassPackage::ExtraDataList_RemoveTrespassPackage()
     }
 }
 
-namespace fnv_0041dda0 {
-struct Dummy_00410020
+namespace fnv_RemoveEnableStateChild {
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
-struct Dummy_0041dda0
+struct ExtraDataList_Dummy
 {
     void ExtraDataList_RemoveEnableStateChild(BSExtraData*);
 };
 struct ContNode
 {
     void RemoveMatchingItem(BSExtraData**);
-    bool ref_008256d0();
+    bool IsEmpty();
 };
 // @fnv 0x0041dda0
-// src: XBOX_PDB 0x0041dda0
+// src: XBOX_RETAIL_PDB 0x0041dda0
 // pdb: ExtraDataList::RemoveEnableStateChild | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apChild
 // pdb locals: pextra
-void Dummy_0041dda0::ExtraDataList_RemoveEnableStateChild(BSExtraData* apChild)
+void ExtraDataList_Dummy::ExtraDataList_RemoveEnableStateChild(BSExtraData* apChild)
 {
     if (apChild)
     {
@@ -11021,34 +11119,34 @@ void Dummy_0041dda0::ExtraDataList_RemoveEnableStateChild(BSExtraData* apChild)
         if (pData)
         {
             ((ContNode*)((char*)pData + 0xc))->RemoveMatchingItem(&apChild);
-            if (((ContNode*)((char*)pData + 0xc))->ref_008256d0())
-                ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(pData, true);
+            if (((ContNode*)((char*)pData + 0xc))->IsEmpty())
+                ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(pData, true);
         }
     }
 }
-}  // namespace fnv_0041dda0
+}  // namespace fnv_RemoveEnableStateChild
 
-namespace fnv_0041e0d0 {
+namespace fnv_RemoveDroppedItem {
 struct DroppedItemNode
 {
     void RemoveMatchingItem(const void*);
-    unsigned char FUN_008256d0();
+    unsigned char IsEmpty_Class_008256d0();
 };
 
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
     void BaseExtraList_RemoveExtra(BSExtraData* extra, bool flag);
 };
-struct FUN_0041e0d0_shell : BaseExtraList
+struct RemoveDroppedItem_Class : BaseExtraList
 {
     void ExtraDataList_RemoveDroppedItem(void* apItem);
 };
 // @fnv 0x0041e0d0
-// src: XBOX_PDB 0x0041e0d0
+// src: XBOX_RETAIL_PDB 0x0041e0d0
 // pdb: ExtraDataList::RemoveDroppedItem | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apItem
 // pdb locals: pextra
-void FUN_0041e0d0_shell::ExtraDataList_RemoveDroppedItem(void* apItem)
+void RemoveDroppedItem_Class::ExtraDataList_RemoveDroppedItem(void* apItem)
 {
     if (apItem)
     {
@@ -11056,27 +11154,27 @@ void FUN_0041e0d0_shell::ExtraDataList_RemoveDroppedItem(void* apItem)
         if (pextra)
         {
             ((DroppedItemNode*)((char*)pextra + 0xc))->RemoveMatchingItem(&apItem);
-            if (((DroppedItemNode*)((char*)pextra + 0xc))->FUN_008256d0())
-                ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pextra), true);
+            if (((DroppedItemNode*)((char*)pextra + 0xc))->IsEmpty_Class_008256d0())
+                ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pextra), true);
         }
     }
 }
-}  // namespace fnv_0041e0d0
+}  // namespace fnv_RemoveDroppedItem
 
-namespace fnv_0041e600 {
-struct FUN_00905330_stub
+namespace fnv_RemoveLinkedRefChild {
+struct BSSimpleList_VATS_COMMAND
 {
     void RemoveMatchingItem(const void*);
 };
-struct FUN_008256d0_stub
+struct IsEmpty_Class
 {
-    unsigned char FUN_008256d0();
+    unsigned char IsEmpty_Class_008256d0();
 };
-struct FUN_00410020_stub
+struct RemoveExtra_Class_00410020_2
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
-struct FUN_0041e600 : BaseExtraList
+struct RemoveLinkedRefChild_Class : BaseExtraList
 {
     void ExtraDataList_RemoveLinkedRefChild(void* apChild);
 };
@@ -11085,22 +11183,22 @@ struct FUN_0041e600 : BaseExtraList
 // pdb: ExtraDataList::RemoveLinkedRefChild | ExtraDataList.obj | retail, call graph (shared callers), high
 // pdb params: apChild
 // pdb locals: pextra
-void FUN_0041e600::ExtraDataList_RemoveLinkedRefChild(void* apChild)
+void RemoveLinkedRefChild_Class::ExtraDataList_RemoveLinkedRefChild(void* apChild)
 {
     if (apChild)
     {
         BSExtraData* pextra = GetExtraData(0x52);
         if (pextra)
         {
-            ((FUN_00905330_stub*)((char*)pextra + 0xc))->RemoveMatchingItem(&apChild);
-            if (((FUN_008256d0_stub*)((char*)pextra + 0xc))->FUN_008256d0())
-                ((FUN_00410020_stub*)this)->BaseExtraList_RemoveExtra(pextra, true);
+            ((BSSimpleList_VATS_COMMAND*)((char*)pextra + 0xc))->RemoveMatchingItem(&apChild);
+            if (((IsEmpty_Class*)((char*)pextra + 0xc))->IsEmpty_Class_008256d0())
+                ((RemoveExtra_Class_00410020_2*)this)->BaseExtraList_RemoveExtra(pextra, true);
         }
     }
 }
-}  // namespace fnv_0041e600
+}  // namespace fnv_RemoveLinkedRefChild
 
-struct FUN_00433a00_t
+struct GetData_Class
 {
     void* ExtraActivateRef_GetData(void*);
 };
@@ -11110,71 +11208,72 @@ struct ContNode
     void RemoveMatchingItem(void*);
 };
 
-struct _ref_008256d0_shell
+struct IsEmpty_ref_shell
 {
-    unsigned char _ref_008256d0();
+    unsigned char IsEmpty_008256d0();
 };
 
 void __cdecl _Deallocate(void*);
 
-struct FUN_0041e960_shell : BaseExtraList
+struct RemoveActivateParent_Class : BaseExtraList
 {
     void RemoveExtra(unsigned char acType);
     void ExtraDataList_RemoveActivateParent(void* apRef);
 };
 
 // @fnv 0x0041e960
-// src: COMMUNITY 0x0041e960
+// src: XBOX_RETAIL_PDB 0x0041e960
 // pdb: ExtraDataList::RemoveActivateParent | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pextra, pdata
-void FUN_0041e960_shell::ExtraDataList_RemoveActivateParent(void* apRef)
+void RemoveActivateParent_Class::ExtraDataList_RemoveActivateParent(void* apRef)
 {
     if (apRef)
     {
         BSExtraData* extra = GetExtraData(0x53);
         if (extra)
         {
-            void* result = ((FUN_00433a00_t*)extra)->ExtraActivateRef_GetData(apRef);
+            void* result = ((GetData_Class*)extra)->ExtraActivateRef_GetData(apRef);
             if (result)
             {
                 ((ContNode*)((char*)extra + 0xc))->RemoveMatchingItem(&result);
                 void* temp = result;
                 _Deallocate(temp);
-                if (((_ref_008256d0_shell*)((char*)extra + 0xc))->_ref_008256d0())
+                if (((IsEmpty_ref_shell*)((char*)extra + 0xc))->IsEmpty_008256d0())
                     RemoveExtra((unsigned char)0x53);
             }
         }
     }
 }
 
-namespace fnv_0041e9e0 {
-struct FUN_00433a00_t
+namespace fnv_GetActivateDelay {
+struct GetData_Class
 {
     float fValue;
     void* ExtraActivateRef_GetData(void*);
 };
-struct FUN_0041e9e0_t : BaseExtraList
+struct GetActivateDelay_Class : BaseExtraList
 {
     float GetExtraFloat(void* apRef);
 };
-// Looks up extra data of type 0x53, resolves it via FUN_00433a00 with apRef, and returns the float at offset 4, or 0.0f if absent.
+// Looks up extra data of type 0x53, resolves it via GetData with apRef, and returns the float at offset 4, or 0.0f if absent.
 // @fnv 0x0041e9e0
+// src: XBOX_DEBUG_PDB 0x0041e9e0
 // pdb: ExtraDataList::GetActivateDelay | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: apRef
 // pdb locals: pextra, pdata
-float FUN_0041e9e0_t::GetExtraFloat(void* apRef)
+float GetActivateDelay_Class::GetExtraFloat(void* apRef)
 {
     BSExtraData* pextra = GetExtraData(0x53);
     if (pextra)
     {
-        FUN_00433a00_t* pdata = (FUN_00433a00_t*)((FUN_00433a00_t*)pextra)->ExtraActivateRef_GetData(apRef);
+        GetData_Class* pdata = (GetData_Class*)((GetData_Class*)pextra)->ExtraActivateRef_GetData(apRef);
         if (pdata)
             return *(float*)((char*)pdata + 4);
     }
     return 0.0f;
 }
-}  // namespace fnv_0041e9e0
+}  // namespace fnv_GetActivateDelay
 
 struct LinkedReferencePair
 {
@@ -11183,8 +11282,8 @@ struct LinkedReferencePair
 
 // Compares the two linked-ref pointers of pData with those of apCompare's pData, returning true if they differ or only one side has data.
 // @fnv 0x00420300
-// src: XBOX_PDB 0x00420300
-bool ExtraPortalRefData::Compare_00420300(BSExtraData* apCompare)
+// src: XBOX_RETAIL_PDB 0x00420300
+bool ExtraPortalRefData::BSExtraData_Compare(BSExtraData* apCompare)
 {
     ExtraPortalRefData* potherExtra = (ExtraPortalRefData*)apCompare;
     if (!pData && !potherExtra->pData)
@@ -11199,40 +11298,40 @@ bool ExtraPortalRefData::Compare_00420300(BSExtraData* apCompare)
     return false;
 }
 
-struct Unk42ffa0
+struct DeleteNavMeshPtr_Unk
 {
     int pad;
-    Unk42ffa0* data;
+    DeleteNavMeshPtr_Unk* data;
     unsigned int size;
 };
-struct Unk42fb20
+struct DestructItems_Unk
 {
-    void FUN_0042fb20(Unk42ffa0*, unsigned int);
+    void DestructItems(DeleteNavMeshPtr_Unk*, unsigned int);
 };
-struct FUN_006c8a30_Class
+struct BSSimpleArray_ObstacleTaskNavMeshOperation_1024_Clear_Class
 {
-    void FUN_006a8500();
+    void DeallocateBuffer();
 };
-struct FUN_0042f9c0_Class : Unk42fb20
+struct BSSimpleArray_NavMeshPtr_1024 : DestructItems_Unk
 {
     int pad;
-    Unk42ffa0* data;
+    DeleteNavMeshPtr_Unk* data;
     unsigned int size;
     unsigned int capacity;
     void BSSimpleArray_NavMeshPtr_1024_Clear(bool freeStorage);
 };
 // @fnv 0x0042f9c0
-// src: XBOX_PDB 0x0042f9c0
+// src: XBOX_DEBUG_PDB 0x0042f9c0
 // pdb: BSSimpleArray<NavMeshPtr,1024>::Clear | ExtraDataList.obj | debug, call graph, medium
 // pdb params: abFreeMemory
-void FUN_0042f9c0_Class::BSSimpleArray_NavMeshPtr_1024_Clear(bool freeStorage)
+void BSSimpleArray_NavMeshPtr_1024::BSSimpleArray_NavMeshPtr_1024_Clear(bool freeStorage)
 {
     if (data)
     {
-        FUN_0042fb20(data, size);
+        DestructItems(data, size);
         if (freeStorage)
         {
-            ((FUN_006c8a30_Class*)this)->FUN_006a8500();
+            ((BSSimpleArray_ObstacleTaskNavMeshOperation_1024_Clear_Class*)this)->DeallocateBuffer();
             data = 0;
             capacity = 0;
         }
@@ -11240,7 +11339,7 @@ void FUN_0042f9c0_Class::BSSimpleArray_NavMeshPtr_1024_Clear(bool freeStorage)
     }
 }
 
-struct FUN_00484af0_t
+struct TESForm_View
 {
     virtual void v0();
     virtual void v1();
@@ -11267,10 +11366,10 @@ struct FUN_00484af0_t
 };
 // Sets or clears bit 0x800 in flags according to set, then calls MarkAsModified(1).
 // @fnv 0x00484af0
-// src: XBOX_PDB 0x00484af0
+// src: XBOX_DEBUG_PDB 0x00484af0
 // pdb: TESForm::SetDisabled | TESForm.obj | debug, upstream name already matches, high
 // pdb params: abDisabled
-void FUN_00484af0_t::TESForm_SetDisabled(bool abDisabled)
+void TESForm_View::TESForm_SetDisabled(bool abDisabled)
 {
     if (abDisabled)
         flags |= 0x800;
@@ -11279,10 +11378,10 @@ void FUN_00484af0_t::TESForm_SetDisabled(bool abDisabled)
     MarkAsModified(1);
 }
 
-struct FUN_0041b790 : LegacyExtraData
+struct ExtraObjectHealth : LegacyExtraData
 {
     float fValue;
-    FUN_0041b790(float value);
+    ExtraObjectHealth(float value);
 };
 
 struct ExtraListHelper : BaseExtraList
@@ -11290,9 +11389,9 @@ struct ExtraListHelper : BaseExtraList
     void ExtraDataList_SetObjectHealth(float afHealth);
 };
 
-// Finds extra data of type 0x56; if absent, creates a new FUN_0041b790 with value and adds it, otherwise writes value at offset 0xc.
+// Finds extra data of type 0x56; if absent, creates a new ExtraObjectHealth with value and adds it, otherwise writes value at offset 0xc.
 // @fnv 0x0041b6e0
-// src: COMMUNITY 0x0041b6e0
+// src: XBOX_RETAIL_PDB 0x0041b6e0
 // pdb: ExtraDataList::SetObjectHealth | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: afHealth
 // pdb locals: pobjectHealth
@@ -11301,7 +11400,7 @@ void ExtraListHelper::ExtraDataList_SetObjectHealth(float afHealth)
     BSExtraData* extra = GetExtraData(0x56);
     if (!extra)
     {
-        extra = reinterpret_cast<BSExtraData*>(new FUN_0041b790(afHealth));
+        extra = reinterpret_cast<BSExtraData*>(new ExtraObjectHealth(afHealth));
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
     else
@@ -11315,16 +11414,16 @@ struct DecalReferenceAppender
 {
     void SetDecalRefData(TESObjectREFR* a, const NiPoint3& b, const NiPoint3& c);
 };
-struct FUN_0041f080_cls : BaseExtraList
+struct AddDecalRef_Class : BaseExtraList
 {
     void ExtraDataList_AddDecalRef(TESObjectREFR* apRef, const NiPoint3& aIntersect, const NiPoint3& aNormal);
 };
 // @fnv 0x0041f080
-// src: COMMUNITY 0x0041f080
+// src: XBOX_RETAIL_PDB 0x0041f080
 // pdb: ExtraDataList::AddDecalRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef, aIntersect, aNormal
 // pdb locals: pextra
-void FUN_0041f080_cls::ExtraDataList_AddDecalRef(TESObjectREFR* apRef, const NiPoint3& aIntersect, const NiPoint3& aNormal)
+void AddDecalRef_Class::ExtraDataList_AddDecalRef(TESObjectREFR* apRef, const NiPoint3& aIntersect, const NiPoint3& aNormal)
 {
     if (apRef)
     {
@@ -11338,8 +11437,8 @@ void FUN_0041f080_cls::ExtraDataList_AddDecalRef(TESObjectREFR* apRef, const NiP
     }
 }
 
-namespace fnv_00422590 {
-struct FUN_00422590_cls : BaseExtraList
+namespace fnv_AddFriendHit {
+struct AddFriendHit_Class : BaseExtraList
 {
     void ExtraDataList_AddFriendHit();
 };
@@ -11348,7 +11447,7 @@ struct FUN_00422590_cls : BaseExtraList
 // src: XBOX_RETAIL_PDB 0x00422590
 // pdb: ExtraDataList::AddFriendHit | ExtraDataList.obj | retail, object-file run extension, high
 // pdb locals: pextra
-void FUN_00422590_cls::ExtraDataList_AddFriendHit()
+void AddFriendHit_Class::ExtraDataList_AddFriendHit()
 {
     BSExtraData* extra = GetExtraData(0x45);
     if (!extra)
@@ -11359,19 +11458,20 @@ void FUN_00422590_cls::ExtraDataList_AddFriendHit()
     ((ExtraFriendHits*)extra)->ExtraFriendHits_AddHit();
     ((ExtraFriendHits*)extra)->GetFriendHitSlotCount();
 }
-}  // namespace fnv_00422590
+}  // namespace fnv_AddFriendHit
 
-struct FUN_0042dde0_cls : BaseExtraList
+struct SetHotKey_Class : BaseExtraList
 {
     void SetHotKey(char acValue);
 };
 
 // Gets the extra data of type 0x4a; if absent, creates an ExtraHotKey with acValue and adds it, otherwise updates its stored value.
 // @fnv 0x0042dde0
+// src: XBOX_RETAIL_PDB 0x0042dde0
 // pdb: ExtraDataList::SetHotKey | ExtraDataList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: acValue
 // pdb locals: pextra
-void FUN_0042dde0_cls::SetHotKey(char acValue)
+void SetHotKey_Class::SetHotKey(char acValue)
 {
     ExtraHotKey* pextra = (ExtraHotKey*)GetExtraData(0x4a);
     if (!pextra)
@@ -11385,8 +11485,8 @@ void FUN_0042dde0_cls::SetHotKey(char acValue)
     }
 }
 
-namespace fnv_004127e0 {
-struct FUN_00411f20_shell
+namespace fnv_CompareList {
+struct IsCopyableExtra_Class
 {
   public:
     bool ExtraDataList_IsCopyableExtra(BSExtraData* extra);
@@ -11398,13 +11498,13 @@ struct Crime
     TESObjectREFR* GetTarget();
 };
 
-struct ExtraHelper_004bca80
+struct BaseExtraList_ExtraHelper
 {
   public:
     int BaseExtraList_ItemsInList();
 };
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 
 struct ExtraDataList_shell : public BaseExtraList
 {
@@ -11414,13 +11514,13 @@ struct ExtraDataList_shell : public BaseExtraList
 
 // Locks the global lock, walks both extra-data lists comparing entries by type and value, and returns whether they differ.
 // @fnv 0x004127e0
-// src: EXE 0x004127e0
+// src: XBOX_RETAIL_PDB 0x004127e0
 // pdb: ExtraDataList::CompareList | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: apCompare
 // pdb locals: bres, work, apExtra
 bool ExtraDataList_shell::ExtraDataList_CompareList(ExtraDataList_shell* apCompare)
 {
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_01014588) /* ExtraDataList::CompareList() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_ExtraDataListCompareList) /* ExtraDataList::CompareList() */);
 
     bool bres = false;
     BSExtraData* work = apCompare->pHead;
@@ -11429,7 +11529,7 @@ bool ExtraDataList_shell::ExtraDataList_CompareList(ExtraDataList_shell* apCompa
         BSExtraData* apExtra;
         while (work != 0)
         {
-            if (reinterpret_cast<FUN_00411f20_shell*>(this)->ExtraDataList_IsCopyableExtra(work))
+            if (reinterpret_cast<IsCopyableExtra_Class*>(this)->ExtraDataList_IsCopyableExtra(work))
             {
                 apExtra = GetExtraData(reinterpret_cast<PatrolActorPackageData*>(work)->IsPatrolling());
                 if (apExtra == 0)
@@ -11457,7 +11557,7 @@ bool ExtraDataList_shell::ExtraDataList_CompareList(ExtraDataList_shell* apCompa
 
         while (work != 0)
         {
-            if (reinterpret_cast<FUN_00411f20_shell*>(this)->ExtraDataList_IsCopyableExtra(work))
+            if (reinterpret_cast<IsCopyableExtra_Class*>(this)->ExtraDataList_IsCopyableExtra(work))
             {
                 apExtra = apCompare->GetExtraData(reinterpret_cast<PatrolActorPackageData*>(work)->IsPatrolling());
                 if (apExtra == 0)
@@ -11478,15 +11578,15 @@ bool ExtraDataList_shell::ExtraDataList_CompareList(ExtraDataList_shell* apCompa
         }
     }
 
-    if (reinterpret_cast<ExtraHelper_004bca80*>(this)->BaseExtraList_ItemsInList() !=
-        reinterpret_cast<ExtraHelper_004bca80*>(apCompare)->BaseExtraList_ItemsInList())
+    if (reinterpret_cast<BaseExtraList_ExtraHelper*>(this)->BaseExtraList_ItemsInList() !=
+        reinterpret_cast<BaseExtraList_ExtraHelper*>(apCompare)->BaseExtraList_ItemsInList())
     {
         BSExtraData* apExtra;
         work = pHead;
 
         while (work != 0)
         {
-            if (reinterpret_cast<FUN_00411f20_shell*>(this)->ExtraDataList_IsCopyableExtra(work))
+            if (reinterpret_cast<IsCopyableExtra_Class*>(this)->ExtraDataList_IsCopyableExtra(work))
             {
                 apExtra = apCompare->GetExtraData(reinterpret_cast<PatrolActorPackageData*>(work)->IsPatrolling());
                 if (apExtra == 0)
@@ -11500,32 +11600,32 @@ bool ExtraDataList_shell::ExtraDataList_CompareList(ExtraDataList_shell* apCompa
         }
     }
 
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
     return bres;
 }
-}  // namespace fnv_004127e0
+}  // namespace fnv_CompareList
 
 class TESObjectREFR;
-namespace fnv_00418550 {
+namespace fnv_SetOriginalReferenceExtra {
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
-struct FUN_00431950 : public LegacyExtraData
+struct ExtraOriginalReference_View : public LegacyExtraData
 {
   public:
     TESObjectREFR* m_pWorldReferenceInfo;
 
-    FUN_00431950(TESObjectREFR* apRef);
+    ExtraOriginalReference_View(TESObjectREFR* apRef);
 };
 
-typedef FUN_00431950 ExtraOriginalReference;
+typedef ExtraOriginalReference_View ExtraOriginalReference;
 
-FUN_00431950::FUN_00431950(TESObjectREFR* apRef)
+ExtraOriginalReference_View::ExtraOriginalReference_View(TESObjectREFR* apRef)
 {
     m_pWorldReferenceInfo = apRef;
 }
 
-struct FUN_00418550_cls : public BaseExtraList
+struct SetOriginalReferenceExtra_Class : public BaseExtraList
 {
   public:
     void ExtraDataList_SetOriginalReferenceExtra(TESObjectREFR* apRef);
@@ -11537,7 +11637,7 @@ struct FUN_00418550_cls : public BaseExtraList
 // pdb: ExtraDataList::SetOriginalReferenceExtra | ExtraDataList.obj | retail, call graph, high
 // pdb params: apRef
 // pdb locals: pExtra
-void FUN_00418550_cls::ExtraDataList_SetOriginalReferenceExtra(TESObjectREFR* apRef)
+void SetOriginalReferenceExtra_Class::ExtraDataList_SetOriginalReferenceExtra(TESObjectREFR* apRef)
 {
     ExtraOriginalReference* pExtra = reinterpret_cast<ExtraOriginalReference*>(GetExtraData(0x20));
 
@@ -11547,9 +11647,9 @@ void FUN_00418550_cls::ExtraDataList_SetOriginalReferenceExtra(TESObjectREFR* ap
     pExtra = new ExtraOriginalReference(apRef);
     AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
 }
-}  // namespace fnv_00418550
+}  // namespace fnv_SetOriginalReferenceExtra
 
-namespace fnv_004194b0 {
+namespace fnv_SetAudioBuoyMarkerPtr {
 class Date
 {
   public:
@@ -11562,16 +11662,16 @@ struct ExtraDataListRemoveTrespassPackage : public BaseExtraList
     BSExtraData* ExtraDataList_SetAudioBuoyMarkerPtr(Date* apAudioBuoyData);
 };
 
-struct FUN_00431620 : public LegacyExtraData
+struct ExtraAudioBuoyMarker : public LegacyExtraData
 {
     Date* pDate;
 
-    FUN_00431620(Date* date);
+    ExtraAudioBuoyMarker(Date* date);
 };
 
 // Finds the extra data at type 0x91, replaces or deletes its stored Date, or creates and adds a new one when date is given.
 // @fnv 0x004194b0
-// src: XBOX_PDB 0x004194b0
+// src: XBOX_RETAIL_PDB 0x004194b0
 // pdb: ExtraDataList::SetAudioBuoyMarkerPtr | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apAudioBuoyData
 // pdb locals: pExtra
@@ -11594,40 +11694,40 @@ BSExtraData* ExtraDataListRemoveTrespassPackage::ExtraDataList_SetAudioBuoyMarke
     }
     else if (apAudioBuoyData)
     {
-        pExtra = reinterpret_cast<BSExtraData*>(new FUN_00431620(apAudioBuoyData));
+        pExtra = reinterpret_cast<BSExtraData*>(new ExtraAudioBuoyMarker(apAudioBuoyData));
         AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
     }
 
     return pExtra;
 }
-}  // namespace fnv_004194b0
+}  // namespace fnv_SetAudioBuoyMarkerPtr
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
-struct FUN_00431ec0 : public LegacyExtraData
+struct ExtraTimeLeft_View : public LegacyExtraData
 {
     float value;
 
-    FUN_00431ec0(float initialValue);
+    ExtraTimeLeft_View(float initialValue);
 };
 
-FUN_00431ec0::FUN_00431ec0(float initialValue) : value(initialValue)
+ExtraTimeLeft_View::ExtraTimeLeft_View(float initialValue) : value(initialValue)
 {
     m_ucExtraDataType = 0x27;
 }
 
-struct FUN_00419bb0_cls : public BaseExtraList
+struct SetTimeLeft_Class : public BaseExtraList
 {
     void ExtraDataList_SetTimeLeft(float afTimeLeft);
 };
 
-// Sets the float at offset 0x0C of extra data type 0x27, creating and adding a new FUN_00431ec0 if none exists.
+// Sets the float at offset 0x0C of extra data type 0x27, creating and adding a new ExtraTimeLeft_View if none exists.
 // @fnv 0x00419bb0
-// src: XBOX_PDB 0x00419bb0
+// src: XBOX_RETAIL_PDB 0x00419bb0
 // pdb: ExtraDataList::SetTimeLeft | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: afTimeLeft
 // pdb locals: pTimeLeft
-void FUN_00419bb0_cls::ExtraDataList_SetTimeLeft(float afTimeLeft)
+void SetTimeLeft_Class::ExtraDataList_SetTimeLeft(float afTimeLeft)
 {
     BSExtraData* extra = GetExtraData(0x27);
 
@@ -11637,31 +11737,31 @@ void FUN_00419bb0_cls::ExtraDataList_SetTimeLeft(float afTimeLeft)
     }
     else
     {
-        extra = reinterpret_cast<BSExtraData*>(new FUN_00431ec0(afTimeLeft));
+        extra = reinterpret_cast<BSExtraData*>(new ExtraTimeLeft_View(afTimeLeft));
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
 }
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
-struct FUN_00431f60 : LegacyExtraData
+struct ExtraCharge_View : LegacyExtraData
 {
     float fHealthPercent;
-    FUN_00431f60(float value);
+    ExtraCharge_View(float value);
 };
 
-struct FUN_00419c60_cls : BaseExtraList
+struct SetCharge_Class : BaseExtraList
 {
     void ExtraDataList_SetCharge(float afCharge);
 };
 
-// Updates the float at offset 0x0C of the extra data of type 0x28, creating and adding a new FUN_00431f60 if none exists.
+// Updates the float at offset 0x0C of the extra data of type 0x28, creating and adding a new ExtraCharge_View if none exists.
 // @fnv 0x00419c60
-// src: XBOX_PDB 0x00419c60
+// src: XBOX_RETAIL_PDB 0x00419c60
 // pdb: ExtraDataList::SetCharge | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: afCharge
 // pdb locals: pCharge
-void FUN_00419c60_cls::ExtraDataList_SetCharge(float afCharge)
+void SetCharge_Class::ExtraDataList_SetCharge(float afCharge)
 {
     BSExtraData* extra = GetExtraData(0x28);
     if (extra)
@@ -11670,33 +11770,33 @@ void FUN_00419c60_cls::ExtraDataList_SetCharge(float afCharge)
     }
     else
     {
-        extra = reinterpret_cast<BSExtraData*>(new FUN_00431f60(afCharge));
+        extra = reinterpret_cast<BSExtraData*>(new ExtraCharge_View(afCharge));
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
 }
 
-namespace fnv_0041a960 {
-extern unsigned int _data_011c16bc;
+namespace fnv_SetGhost {
+extern unsigned int g_uiSharedDword;
 
-struct FUN_0040fe80_shell
+struct HasExtra_Class
 {
     bool HasExtraType(unsigned char type);
 };
 
-struct FUN_0041adf0_shell
+struct RemoveAnimPtr_Class
 {
     void RemoveExtra(unsigned char acType);
 };
 
-struct FUN_004322c0 : public LegacyExtraData
+struct ExtraGhost : public LegacyExtraData
 {
-    FUN_004322c0();
+    ExtraGhost();
 };
 
-FUN_004322c0::FUN_004322c0()
+ExtraGhost::ExtraGhost()
 {}
 
-struct FUN_0041a960_shell : public BaseExtraList
+struct SetGhost_Class : public BaseExtraList
 {
     void ExtraDataList_SetGhost(bool abGhost);
 };
@@ -11707,93 +11807,93 @@ struct FUN_0041a960_shell : public BaseExtraList
 // pdb: ExtraDataList::SetGhost | ExtraDataList.obj | retail, call graph (shared callers), high
 // pdb params: abGhost
 // pdb locals: bisghost
-void FUN_0041a960_shell::ExtraDataList_SetGhost(bool abGhost)
+void SetGhost_Class::ExtraDataList_SetGhost(bool abGhost)
 {
-    bool bHasGhost = reinterpret_cast<FUN_0040fe80_shell*>(this)->HasExtraType(0x1F);
+    bool bHasGhost = reinterpret_cast<HasExtra_Class*>(this)->HasExtraType(0x1F);
 
     if (abGhost && !bHasGhost)
     {
-        BaseExtraList::AddExtra(reinterpret_cast<BSExtraData*>(new FUN_004322c0()));
+        BaseExtraList::AddExtra(reinterpret_cast<BSExtraData*>(new ExtraGhost()));
     }
     else if (!abGhost && bHasGhost)
     {
-        reinterpret_cast<FUN_0041adf0_shell*>(this)->RemoveExtra((unsigned char)0x1F);
+        reinterpret_cast<RemoveAnimPtr_Class*>(this)->RemoveExtra((unsigned char)0x1F);
     }
 }
-}  // namespace fnv_0041a960
+}  // namespace fnv_SetGhost
 
-namespace fnv_0041ae70 {
-struct FUN_0041adf0_shell
+namespace fnv_RemoveLockPtr {
+struct RemoveAnimPtr_Class
 {
     void RemoveExtra(unsigned char);
     void ExtraDataList_RemoveLockPtr();
 };
 
 // @fnv 0x0041ae70
-// src: COMMUNITY 0x0041ae70
+// src: XBOX_DEBUG_PDB 0x0041ae70
 // pdb: ExtraDataList::RemoveLockPtr | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_0041adf0_shell::ExtraDataList_RemoveLockPtr()
+void RemoveAnimPtr_Class::ExtraDataList_RemoveLockPtr()
 {
     RemoveExtra((unsigned char)0x2a);
 }
-}  // namespace fnv_0041ae70
+}  // namespace fnv_RemoveLockPtr
 
-struct FUN_0041b040_shell : public BaseExtraList
+struct RemoveCannotWearExtra_Class : public BaseExtraList
 {
     void ExtraDataList_RemoveCannotWearExtra();
 };
 
 // @fnv 0x0041b040
-// src: XBOX_PDB 0x0041b040
+// src: XBOX_DEBUG_PDB 0x0041b040
 // pdb: ExtraDataList::RemoveCannotWearExtra | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_0041b040_shell::ExtraDataList_RemoveCannotWearExtra()
+void RemoveCannotWearExtra_Class::ExtraDataList_RemoveCannotWearExtra()
 {
     RemoveExtra((unsigned char)0x3e);
 }
 
-namespace fnv_0041b080 {
+namespace fnv_GetStartingAngle {
 
-struct FUN_00418d50_shell
+struct SetStartingPositionPtr_Class
 {
     ExtraStartingPosition* GetOrCreateStartingPosition(TESObjectREFR*);
 };
 
-struct FUN_0041b080_shell : BaseExtraList
+struct GetStartingAngle_Class : BaseExtraList
 {
     PodPoint3 ExtraDataList_GetStartingAngle(TESObjectREFR* apObject);
 };
 
 // Returns the starting position stored in extra data type 0xf, falling back to the position from GetOrCreateStartingPosition when absent.
 // @fnv 0x0041b080
-// src: XBOX_RETAIL_PDB 0x0041b080 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x0041b080
 // pdb: ExtraDataList::GetStartingAngle | ExtraDataList.obj | retail, object-file run extension, high
 // pdb params: apObject
 // pdb locals: pExtra
-PodPoint3 FUN_0041b080_shell::ExtraDataList_GetStartingAngle(TESObjectREFR* apObject)
+PodPoint3 GetStartingAngle_Class::ExtraDataList_GetStartingAngle(TESObjectREFR* apObject)
 {
     ExtraStartingPosition* pExtra;
     pExtra = (ExtraStartingPosition*)GetExtraData(0xf);
     if (!pExtra)
     {
-        pExtra = ((FUN_00418d50_shell*)this)->GetOrCreateStartingPosition(apObject);
+        pExtra = ((SetStartingPositionPtr_Class*)this)->GetOrCreateStartingPosition(apObject);
     }
     return *(PodPoint3*)((char*)pExtra + 0x18);
 }
-}  // namespace fnv_0041b080
+}  // namespace fnv_GetStartingAngle
 
-namespace fnv_0041b7e0 {
-extern unsigned int _data_011c16bc;
+namespace fnv_SetNodeExtra {
+extern unsigned int g_uiSharedDword;
 
-struct FUN_0040ec00 : LegacyExtraData
+struct ExtraCell3D : LegacyExtraData
 {
     NiPointer<NiNode> field;
 
-    FUN_0040ec00();
+    ExtraCell3D();
 };
 
-struct FUN_0041b7e0_cls : public BaseExtraList
+struct SetNodeExtra_Class : public BaseExtraList
 {
-    void _FUN_00410020(BSExtraData* extra, bool remove);
+    void BaseExtraList_RemoveExtra(BSExtraData* extra, bool remove);
     void SetNodeExtra(void* data);
 };
 
@@ -11802,7 +11902,7 @@ struct FUN_0041b7e0_cls : public BaseExtraList
 // pdb: ExtraDataList::SetbhkWorld | ExtraDataList.obj | retail, object-file run extension, low
 // pdb params: apWorld
 // pdb locals: pextra
-void FUN_0041b7e0_cls::SetNodeExtra(void* data)
+void SetNodeExtra_Class::SetNodeExtra(void* data)
 {
     BSExtraData* extra = GetExtraData(2);
 
@@ -11811,7 +11911,7 @@ void FUN_0041b7e0_cls::SetNodeExtra(void* data)
         if (extra != 0 &&
             reinterpret_cast<NiPointer<NiNode>*>(reinterpret_cast<unsigned char*>(extra) + 0xc)->operator==(0))
         {
-            _FUN_00410020(extra, true);
+            BaseExtraList_RemoveExtra(extra, true);
             extra = 0;
         }
 
@@ -11821,48 +11921,48 @@ void FUN_0041b7e0_cls::SetNodeExtra(void* data)
 
     if (extra == 0)
     {
-        extra = reinterpret_cast<BSExtraData*>(new FUN_0040ec00);
+        extra = reinterpret_cast<BSExtraData*>(new ExtraCell3D);
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
 
     reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(extra) + 0xc)->operator=(data);
 }
-}  // namespace fnv_0041b7e0
+}  // namespace fnv_SetNodeExtra
 
-namespace fnv_0041bb10 {
+namespace fnv_GetCellMopp {
 
-struct FUN_0041bb10_Class : public BaseExtraList
+struct GetCellMopp_Class : public BaseExtraList
 {
     unsigned int ExtraDataList_GetCellMopp();
 };
 
 // Returns the GO value stored at offset 0x10 of extra data type 1, or GO(0) if that extra data is absent.
 // @fnv 0x0041bb10
-// src: XBOX_PDB 0x0041bb10
+// src: XBOX_RETAIL_PDB 0x0041bb10
 // pdb: ExtraDataList::GetCellMopp | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-unsigned int FUN_0041bb10_Class::ExtraDataList_GetCellMopp()
+unsigned int GetCellMopp_Class::ExtraDataList_GetCellMopp()
 {
     BSExtraData* pExtraData = GetExtraData(1);
     return pExtraData ? *reinterpret_cast<GO*>(reinterpret_cast<char*>(pExtraData) + 0x10) : GO(0);
 }
-}  // namespace fnv_0041bb10
+}  // namespace fnv_GetCellMopp
 
-namespace fnv_0041bf80 {
+namespace fnv_SetTerminalLockState {
 
-struct FUN_0041bf80_Class : public BaseExtraList
+struct SetTerminalLockState_Class : public BaseExtraList
 {
   public:
     void ExtraDataList_SetTerminalLockState(char acLockState);
-    void _FUN_00410020(BSExtraData* extra, bool remove);
+    void BaseExtraList_RemoveExtra(BSExtraData* extra, bool remove);
 };
 
 // @fnv 0x0041bf80
-// src: COMMUNITY 0x0041bf80
+// src: XBOX_RETAIL_PDB 0x0041bf80
 // pdb: ExtraDataList::SetTerminalLockState | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: acLockState
 // pdb locals: pextra
-void FUN_0041bf80_Class::ExtraDataList_SetTerminalLockState(char acLockState)
+void SetTerminalLockState_Class::ExtraDataList_SetTerminalLockState(char acLockState)
 {
     BSExtraData* extra = BaseExtraList::GetExtraData(0x50);
 
@@ -11881,31 +11981,31 @@ void FUN_0041bf80_Class::ExtraDataList_SetTerminalLockState(char acLockState)
         ((ExtraTerminalState*)extra)->cLockOverride = acLockState;
 
         if (((ExtraTerminalState*)extra)->IsLockedState())
-            _FUN_00410020(extra, true);
+            BaseExtraList_RemoveExtra(extra, true);
     }
 }
-}  // namespace fnv_0041bf80
+}  // namespace fnv_SetTerminalLockState
 
-namespace fnv_0041c490 {
-struct FUN_0041c490_cls : public BaseExtraList
+namespace fnv_SetCanopyShadowMask {
+struct SetCanopyShadowMask_Class : public BaseExtraList
 {
-    void _FUN_00410020(BSExtraData* extra, bool remove);
+    void BaseExtraList_RemoveExtra(BSExtraData* extra, bool remove);
     void ExtraDataList_SetCanopyShadowMask(int aeState, NiRenderedTexture* apTex, _D3DLOCKED_RECT** apOutRect);
 };
 
 // @fnv 0x0041c490
-// src: XBOX_PDB 0x0041c490
+// src: XBOX_RETAIL_PDB 0x0041c490
 // pdb: ExtraDataList::SetCanopyShadowMask | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aeState, apTex, apOutRect
 // pdb locals: pExtra
-void FUN_0041c490_cls::ExtraDataList_SetCanopyShadowMask(int aeState, NiRenderedTexture* apTex, _D3DLOCKED_RECT** apOutRect)
+void SetCanopyShadowMask_Class::ExtraDataList_SetCanopyShadowMask(int aeState, NiRenderedTexture* apTex, _D3DLOCKED_RECT** apOutRect)
 {
     ExtraCellCanopyShadowMask* pExtra = reinterpret_cast<ExtraCellCanopyShadowMask*>(GetExtraData(10));
 
     if (aeState == 0)
     {
         if (pExtra)
-            _FUN_00410020(reinterpret_cast<BSExtraData*>(pExtra), true);
+            BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
     }
     else
     {
@@ -11923,21 +12023,21 @@ void FUN_0041c490_cls::ExtraDataList_SetCanopyShadowMask(int aeState, NiRendered
         *apOutRect = &pExtra->Rect;
     }
 }
-}  // namespace fnv_0041c490
+}  // namespace fnv_SetCanopyShadowMask
 
-namespace fnv_0041c7c0 {
+namespace fnv_GetEditorID {
 
-struct FUN_0041c7c0_Class : public BaseExtraList
+struct GetEditorID_Class : public BaseExtraList
 {
     unsigned int ExtraDataList_GetEditorID();
 };
 
 // Retrieves extra data of type 6 and returns its value at offset 0x0c, or 0 if absent.
 // @fnv 0x0041c7c0
-// src: COMMUNITY 0x0041c7c0
+// src: XBOX_RETAIL_PDB 0x0041c7c0
 // pdb: ExtraDataList::GetEditorID | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-unsigned int FUN_0041c7c0_Class::ExtraDataList_GetEditorID()
+unsigned int GetEditorID_Class::ExtraDataList_GetEditorID()
 {
     BSExtraData* extra = this->GetExtraData(6);
     if (!extra)
@@ -11945,57 +12045,57 @@ unsigned int FUN_0041c7c0_Class::ExtraDataList_GetEditorID()
 
     return reinterpret_cast<const GO*>(reinterpret_cast<unsigned char*>(extra) + 0x0c)->operator unsigned int();
 }
-}  // namespace fnv_0041c7c0
+}  // namespace fnv_GetEditorID
 
-namespace fnv_0041c7f0 {
-extern unsigned int _data_011c16bc;
+namespace fnv_SetReferencePointer {
+extern unsigned int g_uiSharedDword;
 
 class SaveManager : public TESSaveLoadGame
 {
 };
 
-extern SaveManager* DAT_011de45c;
+extern SaveManager* g_TESSaveLoadGame_011de45c_2;
 
 struct TESObjectREFR_GetRefPersists_Standin : public TESObjectREFR
 {
     bool GetReferencePersistence();
 };
 
-struct FUN_004327e0 : public LegacyExtraData
+struct ExtraReferencePointer_View : public LegacyExtraData
 {
     TESObjectREFR* pRef;
 
-    FUN_004327e0(TESObjectREFR* apRef);
+    ExtraReferencePointer_View(TESObjectREFR* apRef);
 };
 
-FUN_004327e0::FUN_004327e0(TESObjectREFR* apRef)
+ExtraReferencePointer_View::ExtraReferencePointer_View(TESObjectREFR* apRef)
 {
     pRef = apRef;
 }
 
-struct FUN_0041c7f0_cls : public ExtraDataList
+struct SetReferencePointer_Class : public ExtraDataList
 {
     void ExtraDataList_SetReferencePointer(TESObjectREFR* apRef);
 };
 
 // @fnv 0x0041c7f0
-// src: XBOX_PDB 0x0041c7f0
+// src: XBOX_RETAIL_PDB 0x0041c7f0
 // pdb: ExtraDataList::SetReferencePointer | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pExtra
-void FUN_0041c7f0_cls::ExtraDataList_SetReferencePointer(TESObjectREFR* apRef)
+void SetReferencePointer_Class::ExtraDataList_SetReferencePointer(TESObjectREFR* apRef)
 {
-    if (!DAT_011de45c->GetLoading() && apRef != 0 &&
+    if (!g_TESSaveLoadGame_011de45c_2->GetLoading() && apRef != 0 &&
         !reinterpret_cast<TESObjectREFR_GetRefPersists_Standin*>(apRef)->GetReferencePersistence())
     {
         return;
     }
 
-    FUN_004327e0* pExtra = reinterpret_cast<FUN_004327e0*>(GetExtraData(0x1c));
+    ExtraReferencePointer_View* pExtra = reinterpret_cast<ExtraReferencePointer_View*>(GetExtraData(0x1c));
 
     if (pExtra == 0)
     {
-        pExtra = new FUN_004327e0(apRef);
+        pExtra = new ExtraReferencePointer_View(apRef);
         AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
     }
     else
@@ -12003,9 +12103,9 @@ void FUN_0041c7f0_cls::ExtraDataList_SetReferencePointer(TESObjectREFR* apRef)
         pExtra->pRef = apRef;
     }
 }
-}  // namespace fnv_0041c7f0
+}  // namespace fnv_SetReferencePointer
 
-namespace fnv_0041cc90 {
+namespace fnv_SetTrespassPackageExtra {
 
 // Method-only extension: ExtraDataList.h omits SetTrespassPackage (0x0041cc90).
 struct TrespassPackageSetter : public ::ExtraDataList
@@ -12016,6 +12116,7 @@ struct TrespassPackageSetter : public ::ExtraDataList
 
 // Replaces the trespass package in the existing extra data, releasing the old one, or creates and adds a new ExtraTresPassPackage.
 // @fnv 0x0041cc90
+// src: XBOX_RETAIL_PDB 0x0041cc90
 // pdb: ExtraDataList::SetTrespassPackageExtra | ExtraDataList.obj | retail, object-file run extension, high
 // pdb params: apPack
 // pdb locals: pExtra
@@ -12038,35 +12139,35 @@ void TrespassPackageSetter::SetTrespassPackage(TrespassPackage* apPack)
         AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
     }
 }
-}  // namespace fnv_0041cc90
+}  // namespace fnv_SetTrespassPackageExtra
 
-struct FUN_004d9330
+struct RagDollData_View
 {
     void* storage[5];
 
-    FUN_004d9330()
+    RagDollData_View()
     {}
 
     void RagDollData_Copy(void* apCopy);
 };
 
-struct _FUN_00410020_cls
+struct RemoveExtra_Class_00410020_3
 {
-    void _FUN_00410020(BSExtraData* extra, bool remove);
+    void BaseExtraList_RemoveExtra(BSExtraData* extra, bool remove);
 };
 
-class FUN_0041d5b0_class : public BaseExtraList
+class SetRagDollDataFromCopy_Class : public BaseExtraList
 {
   public:
     void ExtraDataList_SetRagDollDataFromCopy(void* apRagData);
 };
 
 // @fnv 0x0041d5b0
-// src: COMMUNITY 0x0041d5b0
+// src: XBOX_RETAIL_PDB 0x0041d5b0
 // pdb: ExtraDataList::SetRagDollDataFromCopy | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRagData
 // pdb locals: pextra
-void FUN_0041d5b0_class::ExtraDataList_SetRagDollDataFromCopy(void* apRagData)
+void SetRagDollDataFromCopy_Class::ExtraDataList_SetRagDollDataFromCopy(void* apRagData)
 {
     BSExtraData* extra = GetExtraData(0x14);
 
@@ -12074,11 +12175,11 @@ void FUN_0041d5b0_class::ExtraDataList_SetRagDollDataFromCopy(void* apRagData)
     {
         if (!apRagData)
         {
-            reinterpret_cast<_FUN_00410020_cls*>(this)->_FUN_00410020(extra, true);
+            reinterpret_cast<RemoveExtra_Class_00410020_3*>(this)->BaseExtraList_RemoveExtra(extra, true);
         }
         else
         {
-            reinterpret_cast<FUN_004d9330*>(*reinterpret_cast<void**>(reinterpret_cast<char*>(extra) + 0xc))
+            reinterpret_cast<RagDollData_View*>(*reinterpret_cast<void**>(reinterpret_cast<char*>(extra) + 0xc))
                 ->RagDollData_Copy(apRagData);
         }
     }
@@ -12086,56 +12187,56 @@ void FUN_0041d5b0_class::ExtraDataList_SetRagDollDataFromCopy(void* apRagData)
     {
         extra = reinterpret_cast<BSExtraData*>(new ExtraRagDollData());
 
-        *reinterpret_cast<void**>(reinterpret_cast<char*>(extra) + 0xc) = new FUN_004d9330();
+        *reinterpret_cast<void**>(reinterpret_cast<char*>(extra) + 0xc) = new RagDollData_View();
 
-        reinterpret_cast<FUN_004d9330*>(*reinterpret_cast<void**>(reinterpret_cast<char*>(extra) + 0xc))
+        reinterpret_cast<RagDollData_View*>(*reinterpret_cast<void**>(reinterpret_cast<char*>(extra) + 0xc))
             ->RagDollData_Copy(apRagData);
 
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
 }
 
-struct FUN_0041d930_shell : public BaseExtraList
+struct RemoveExtraRunOncePackageList_Class : public BaseExtraList
 {
     void ExtraDataList_RemoveExtraRunOncePackageList();
 };
 
 // @fnv 0x0041d930
-// src: COMMUNITY 0x0041d930
+// src: XBOX_DEBUG_PDB 0x0041d930
 // pdb: ExtraDataList::RemoveExtraRunOncePackageList | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_0041d930_shell::ExtraDataList_RemoveExtraRunOncePackageList()
+void RemoveExtraRunOncePackageList_Class::ExtraDataList_RemoveExtraRunOncePackageList()
 {
     BaseExtraList::RemoveExtra((unsigned char)0x1b);
 }
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
-struct FUN_004334b0 : LegacyExtraData
+struct ExtraRandomTeleportMarker : LegacyExtraData
 {
     void* m_data;
 
-    FUN_004334b0();
+    ExtraRandomTeleportMarker();
 };
 
-FUN_004334b0::FUN_004334b0()
+ExtraRandomTeleportMarker::ExtraRandomTeleportMarker()
 {}
 
-struct FUN_0041e250_cls : BaseExtraList
+struct SetRandomTeleportMarker_Class : BaseExtraList
 {
     void ExtraDataList_SetRandomTeleportMarker(void* apMarker);
 };
 
 // Stores data in the extra-data entry of type 0x3b, creating it if absent, or removes that entry when data is null.
 // @fnv 0x0041e250
-// src: XBOX_PDB 0x0041e250
+// src: XBOX_RETAIL_PDB 0x0041e250
 // pdb: ExtraDataList::SetRandomTeleportMarker | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apMarker
 // pdb locals: pextra
-void FUN_0041e250_cls::ExtraDataList_SetRandomTeleportMarker(void* apMarker)
+void SetRandomTeleportMarker_Class::ExtraDataList_SetRandomTeleportMarker(void* apMarker)
 {
     if (apMarker)
     {
-        FUN_004334b0* extra = reinterpret_cast<FUN_004334b0*>(GetExtraData(0x3b));
+        ExtraRandomTeleportMarker* extra = reinterpret_cast<ExtraRandomTeleportMarker*>(GetExtraData(0x3b));
 
         if (extra)
         {
@@ -12143,7 +12244,7 @@ void FUN_0041e250_cls::ExtraDataList_SetRandomTeleportMarker(void* apMarker)
         }
         else
         {
-            extra = new FUN_004334b0;
+            extra = new ExtraRandomTeleportMarker;
             extra->m_data = apMarker;
             AddExtra(reinterpret_cast<BSExtraData*>(extra));
         }
@@ -12155,14 +12256,14 @@ void FUN_0041e250_cls::ExtraDataList_SetRandomTeleportMarker(void* apMarker)
 }
 
 class TESObjectREFR;
-namespace fnv_0041e7f0 {
+namespace fnv_AddActivateParent {
 
 struct G2
 {
     void AddHead(int*);
 };
 
-struct FUN_00433a00_t
+struct GetData_Class
 {
     int ExtraActivateRef_GetData(void*);
 };
@@ -12182,7 +12283,7 @@ struct Extra0x53 : LegacyExtraData
     Extra0x53();
 };
 
-struct FUN_0041e7f0_cls : public BaseExtraList
+struct AddActivateParent_Class : public BaseExtraList
 {
     void ExtraDataList_AddActivateParent(TESObjectREFR* apRef);
 };
@@ -12194,11 +12295,11 @@ Extra0x53::Extra0x53()
 {}
 
 // @fnv 0x0041e7f0
-// src: COMMUNITY 0x0041e7f0
+// src: XBOX_RETAIL_PDB 0x0041e7f0
 // pdb: ExtraDataList::AddActivateParent | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pextra, pdata
-void FUN_0041e7f0_cls::ExtraDataList_AddActivateParent(TESObjectREFR* apRef)
+void AddActivateParent_Class::ExtraDataList_AddActivateParent(TESObjectREFR* apRef)
 {
     if (apRef)
     {
@@ -12206,7 +12307,7 @@ void FUN_0041e7f0_cls::ExtraDataList_AddActivateParent(TESObjectREFR* apRef)
 
         if (pextra)
         {
-            if (!reinterpret_cast<FUN_00433a00_t*>(pextra)->ExtraActivateRef_GetData(apRef))
+            if (!reinterpret_cast<GetData_Class*>(pextra)->ExtraActivateRef_GetData(apRef))
             {
                 {
                     ReferenceFloatEntry* pdata = new ReferenceFloatEntry();
@@ -12230,9 +12331,9 @@ void FUN_0041e7f0_cls::ExtraDataList_AddActivateParent(TESObjectREFR* apRef)
         }
     }
 }
-}  // namespace fnv_0041e7f0
+}  // namespace fnv_AddActivateParent
 
-namespace fnv_0041ea30 {
+namespace fnv_SetActivateDelay {
 struct ReferenceFloatEntry
 {
     TESObjectREFR* pRef;
@@ -12249,30 +12350,30 @@ struct G2
     void AddHead(int* item);
 };
 
-struct FUN_00433a00_t : public LegacyExtraData
+struct GetData_Class : public LegacyExtraData
 {
     ReferenceFloatEntry* ExtraActivateRef_GetData(void* item);
 };
 
-struct Extra0x53 : public FUN_00433a00_t
+struct Extra0x53 : public GetData_Class
 {
     G2 list;
 
     Extra0x53();
 };
 
-struct FUN_0041ea30_cls : public BaseExtraList
+struct SetActivateDelay_Class : public BaseExtraList
 {
     void ExtraDataList_SetActivateDelay(TESObjectREFR* apRef, float afVal);
 };
 
 // Finds or creates the 0x53 extra-data entry for apRef in the list and sets its fTime to fTime.
 // @fnv 0x0041ea30
-// src: COMMUNITY 0x0041ea30
+// src: XBOX_RETAIL_PDB 0x0041ea30
 // pdb: ExtraDataList::SetActivateDelay | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef, afVal
 // pdb locals: pextra, pdata
-void FUN_0041ea30_cls::ExtraDataList_SetActivateDelay(TESObjectREFR* apRef, float afVal)
+void SetActivateDelay_Class::ExtraDataList_SetActivateDelay(TESObjectREFR* apRef, float afVal)
 {
     if (apRef)
     {
@@ -12299,49 +12400,51 @@ void FUN_0041ea30_cls::ExtraDataList_SetActivateDelay(TESObjectREFR* apRef, floa
         pdata->fTime = afVal;
     }
 }
-}  // namespace fnv_0041ea30
+}  // namespace fnv_SetActivateDelay
 
-namespace fnv_0041faf0 {
+namespace fnv_ConstructExtraPrimitive {
 struct BE
 {
     BE(unsigned char);
 };
 
-extern int DAT_010151b4;
+extern int ExtraPrimitive_vtable;
 
-struct FUN_0041faf0 : BE
+struct ConstructExtraPrimitive_Class : BE
 {
-    FUN_0041faf0(void* arg);
+    ConstructExtraPrimitive_Class(void* arg);
 };
 
 // @fnv 0x0041faf0
+// src: GUESS 0x0041faf0 (confidence: high)
 // pdb: ExtraPrimitive::ExtraPrimitive | ExtraDataList.obj | debug, object-file run extension, low
 // pdb params: apPrimitive
-FUN_0041faf0::FUN_0041faf0(void* arg) : BE(0x6b)
+ConstructExtraPrimitive_Class::ConstructExtraPrimitive_Class(void* arg) : BE(0x6b)
 {
-    *(int*)this = (int)&DAT_010151b4;
+    *(int*)this = (int)&ExtraPrimitive_vtable;
     *(void**)((char*)this + 0xc) = arg;
 }
-}  // namespace fnv_0041faf0
+}  // namespace fnv_ConstructExtraPrimitive
 
-struct FUN_0067c670_shell
+struct PatrolRefData_Class
 {
     void CallNestedMethod(void);
 };
 
 void _Deallocate(void* p);
 
-struct FUN_0041fe60_shell
+struct DeletePatrolRefData_Class
 {
-    void* FUN_0041fe60(unsigned int flags);
+    void* DeletePatrolRefData(unsigned int flags);
 };
 
 // Calls CallNestedMethod on this, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0041fe60
+// src: GUESS 0x0041fe60 (confidence: medium)
 // pdb: PatrolRefData::`scalar deleting destructor' | ExtraDataList.obj | debug, object-file gap fill, medium
-void* FUN_0041fe60_shell::FUN_0041fe60(unsigned int flags)
+void* DeletePatrolRefData_Class::DeletePatrolRefData(unsigned int flags)
 {
-    ((FUN_0067c670_shell*)this)->CallNestedMethod();
+    ((PatrolRefData_Class*)this)->CallNestedMethod();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -12349,170 +12452,172 @@ void* FUN_0041fe60_shell::FUN_0041fe60(unsigned int flags)
 
 void __cdecl _Deallocate(void* p);
 
-// Calls FUN_00420060, then deallocates this if flags has bit 0 set, and returns this.
+// Calls ExtraOcclusionPlaneRefData_Destruct, then deallocates this if flags has bit 0 set, and returns this.
 // @fnv 0x00420030
+// src: EXE 0x00420030
 // pdb: ExtraOcclusionPlaneRefData::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* ExtraOcclusionPlaneRefData::FUN_00420030(unsigned int flags)
+void* ExtraOcclusionPlaneRefData::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00420060();
+    ExtraOcclusionPlaneRefData_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 // @fnv 0x00420600
+// src: EXE 0x00420600
 // pdb: ExtraRoomRefData::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* ExtraRoomRefData::FUN_00420600(unsigned int flags)
+void* ExtraRoomRefData::ScalarDeletingDestructor_00420600(unsigned int flags)
 {
-    FUN_00420630();
+    ExtraRoomRefData_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-namespace fnv_00420a60 {
+namespace fnv_SetPortalLinkedRoomRef {
 
 struct LinkedReferencePair
 {
     TESObjectREFR* refs[1];
 };
 
-struct FUN_00420210_shell
+struct SetPortalLinkedRefData_Class
 {
     void ExtraDataList_SetPortalLinkedRefData(int apData);
 };
 
-struct FUN_00420410_Class
+struct GetPortalLinkedRefData_Class
 {
     LinkedReferencePair* ExtraDataList_GetPortalLinkedRefData();
 };
 
-struct FUN_004208b0_Class
+struct GetMasterRoom_Class_004208b0
 {
     TESObjectREFR* ExtraDataList_GetMasterRoom();
 };
 
-struct FUN_00420ed0_Class
+struct GetRoom_Class
 {
     BSMultiBoundRoom* ExtraDataList_GetRoom();
 };
 
-struct Holder00420dd0
+struct BaseExtraList_Holder
 {
     unsigned int* ExtraDataList_GetPortal();
 };
 
-struct FUN_009707f0_shell
+struct Projectile_SetSourceRef_Class
 {
     void Projectile_SetSourceRef(BSMultiBoundRoom* room);
 };
 
-struct FUN_00420ba0_Class
+struct Projectile_SetDesiredTarget_Class
 {
     void Projectile_SetDesiredTarget(BSMultiBoundRoom* room);
 };
 
-struct FUN_00420a60_Class : public ExtraDataList
+struct SetPortalLinkedRoomRef_Class : public ExtraDataList
 {
     void ExtraDataList_SetPortalLinkedRoomRef(int aiWhich, TESObjectREFR* apRef);
 };
 
 // Stores apRef in the extra-data ref array at aiWhich, resolves the master room and room, and updates the portal's room for slot 0 or 1.
 // @fnv 0x00420a60
-// src: XBOX_PDB 0x00420a60
+// src: XBOX_RETAIL_PDB 0x00420a60
 // pdb: ExtraDataList::SetPortalLinkedRoomRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aiWhich, apRef
 // pdb locals: proom, pmasterRoom, pdata, pportal
-void FUN_00420a60_Class::ExtraDataList_SetPortalLinkedRoomRef(int aiWhich, TESObjectREFR* apRef)
+void SetPortalLinkedRoomRef_Class::ExtraDataList_SetPortalLinkedRoomRef(int aiWhich, TESObjectREFR* apRef)
 {
     BSMultiBoundRoom* proom;
     TESObjectREFR* pmasterRoom;
     LinkedReferencePair* pdata;
     BSPortal* pportal;
 
-    if (!((FUN_00420410_Class*)this)->ExtraDataList_GetPortalLinkedRefData() && apRef)
+    if (!((GetPortalLinkedRefData_Class*)this)->ExtraDataList_GetPortalLinkedRefData() && apRef)
     {
-        ((FUN_00420210_shell*)this)->ExtraDataList_SetPortalLinkedRefData((int)(new StartMenu::OptionManager()));
+        ((SetPortalLinkedRefData_Class*)this)->ExtraDataList_SetPortalLinkedRefData((int)(new StartMenu::OptionManager()));
     }
 
-    pdata = ((FUN_00420410_Class*)this)->ExtraDataList_GetPortalLinkedRefData();
+    pdata = ((GetPortalLinkedRefData_Class*)this)->ExtraDataList_GetPortalLinkedRefData();
     if (pdata)
     {
         pdata->refs[aiWhich] = apRef;
     }
 
-    pportal = (BSPortal*)((Holder00420dd0*)this)->ExtraDataList_GetPortal();
+    pportal = (BSPortal*)((BaseExtraList_Holder*)this)->ExtraDataList_GetPortal();
 
-    pmasterRoom = apRef ? ((FUN_004208b0_Class*)apRef->GetExtraData())->ExtraDataList_GetMasterRoom() : 0;
+    pmasterRoom = apRef ? ((GetMasterRoom_Class_004208b0*)apRef->GetExtraData())->ExtraDataList_GetMasterRoom() : 0;
 
     if (!pmasterRoom)
     {
         pmasterRoom = apRef;
     }
 
-    proom = pmasterRoom ? ((FUN_00420ed0_Class*)pmasterRoom->GetExtraData())->ExtraDataList_GetRoom() : 0;
+    proom = pmasterRoom ? ((GetRoom_Class*)pmasterRoom->GetExtraData())->ExtraDataList_GetRoom() : 0;
 
     if (pportal)
     {
         if (aiWhich == 0)
         {
-            ((FUN_009707f0_shell*)pportal)->Projectile_SetSourceRef(proom);
+            ((Projectile_SetSourceRef_Class*)pportal)->Projectile_SetSourceRef(proom);
         }
 
         if (aiWhich == 1)
         {
-            ((FUN_00420ba0_Class*)pportal)->Projectile_SetDesiredTarget(proom);
+            ((Projectile_SetDesiredTarget_Class*)pportal)->Projectile_SetDesiredTarget(proom);
         }
     }
 }
-}  // namespace fnv_00420a60
+}  // namespace fnv_SetPortalLinkedRoomRef
 
-namespace fnv_00420fd0 {
-extern unsigned int _data_011c16bc;
+namespace fnv_SetCollisionData {
+extern unsigned int g_uiSharedDword;
 
-struct Dummy_00410020
+struct BaseExtraList_Dummy
 {
-    void _FUN_00410020(void* extra, bool remove);
+    void BaseExtraList_RemoveExtra(void* extra, bool remove);
 };
 
-struct FUN_0041fd00_shell : public LegacyExtraData
+struct ShadowSceneNode_View : public LegacyExtraData
 {
-    void FUN_0041fd00(int spellID);
+    void QFrozenCamera(int spellID);
 };
 
-struct FUN_00421090 : public FUN_0041fd00_shell
+struct ExtraCollisionData_View : public ShadowSceneNode_View
 {
     unsigned char padding[4];
 
-    FUN_00421090();
+    ExtraCollisionData_View();
 };
 
-struct FUN_00420fd0_cls : public BaseExtraList
+struct SetCollisionData_Class : public BaseExtraList
 {
     void ExtraDataList_SetCollisionData(int apCollisionData);
 };
 
 // @fnv 0x00420fd0
-// src: COMMUNITY 0x00420fd0
+// src: XBOX_RETAIL_PDB 0x00420fd0
 // pdb: ExtraDataList::SetCollisionData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apCollisionData
 // pdb locals: pextra
-void FUN_00420fd0_cls::ExtraDataList_SetCollisionData(int apCollisionData)
+void SetCollisionData_Class::ExtraDataList_SetCollisionData(int apCollisionData)
 {
     BSExtraData* extra = GetExtraData(0x72);
     if (extra)
     {
-        reinterpret_cast<Dummy_00410020*>(this)->_FUN_00410020(extra, true);
+        reinterpret_cast<BaseExtraList_Dummy*>(this)->BaseExtraList_RemoveExtra(extra, true);
     }
 
     if (apCollisionData)
     {
-        extra = reinterpret_cast<BSExtraData*>(new FUN_00421090);
-        reinterpret_cast<FUN_0041fd00_shell*>(extra)->FUN_0041fd00(apCollisionData);
+        extra = reinterpret_cast<BSExtraData*>(new ExtraCollisionData_View);
+        reinterpret_cast<ShadowSceneNode_View*>(extra)->QFrozenCamera(apCollisionData);
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
 }
-}  // namespace fnv_00420fd0
+}  // namespace fnv_SetCollisionData
 
 // pdb: class CollisionData, size 0x4 (here 0x1), 1 members
 struct CollisionData
@@ -12522,11 +12627,11 @@ struct CollisionData
 
 // Compares two ExtraCollisionData objects: returns false if both lack collision data or their types match, true otherwise.
 // @fnv 0x004210c0
-// src: XBOX_PDB 0x004210c0
+// src: XBOX_DEBUG_PDB 0x004210c0
 // pdb: ExtraCollisionData::Compare | ExtraDataList.obj | debug, vtable slot, medium
 // pdb params: apCompare
 // pdb locals: potherExtra
-bool ExtraCollisionData::Compare_004210c0(BSExtraData* apCompare)
+bool ExtraCollisionData::ExtraCollisionData_Compare(BSExtraData* apCompare)
 {
     ExtraCollisionData* potherExtra = (ExtraCollisionData*)apCompare;
     if (!this->pCollisionData && !potherExtra->pCollisionData)
@@ -12538,9 +12643,9 @@ bool ExtraCollisionData::Compare_004210c0(BSExtraData* apCompare)
     return false;
 }
 
-namespace fnv_00422020 {
+namespace fnv_GetMultiBound {
 
-struct FUN_00422020_Class : public BaseExtraList
+struct GetMultiBound_Class : public BaseExtraList
 {
   public:
     unsigned int ExtraDataList_GetMultiBound();
@@ -12548,10 +12653,10 @@ struct FUN_00422020_Class : public BaseExtraList
 
 // Looks up extra data of type 0x61 and returns the unsigned int stored at offset 0xC, or 0 if absent.
 // @fnv 0x00422020
-// src: COMMUNITY 0x00422020
+// src: XBOX_RETAIL_PDB 0x00422020
 // pdb: ExtraDataList::GetMultiBound | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-unsigned int FUN_00422020_Class::ExtraDataList_GetMultiBound()
+unsigned int GetMultiBound_Class::ExtraDataList_GetMultiBound()
 {
     BSExtraData* extra = GetExtraData(0x61);
     if (extra)
@@ -12560,26 +12665,27 @@ unsigned int FUN_00422020_Class::ExtraDataList_GetMultiBound()
     }
     return 0;
 }
-}  // namespace fnv_00422020
+}  // namespace fnv_GetMultiBound
 
 void __cdecl _Deallocate(void* p);
 
-// Calls FUN_00430ca0, deallocates this when flags has bit 1 set, and returns this.
+// Calls ExtraLock_Destruct, deallocates this when flags has bit 1 set, and returns this.
 // @fnv 0x0042c550
 // pdb: ExtraLock::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
 void* ExtraLock::ReleaseIfFlagged(unsigned int flags)
 {
-    FUN_00430ca0();
+    ExtraLock_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 // @fnv 0x0042c890
+// src: EXE 0x0042c890
 // pdb: ExtraTresPassPackage::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-void* ExtraTresPassPackage::FUN_0042c890(unsigned int flags)
+void* ExtraTresPassPackage::ScalarDeletingDestructor_0042c890(unsigned int flags)
 {
-    this->FUN_00432900();
+    this->ExtraTresPassPackage_View();
 
     if (flags & 1)
         _Deallocate(this);
@@ -12587,31 +12693,32 @@ void* ExtraTresPassPackage::FUN_0042c890(unsigned int flags)
     return this;
 }
 
-namespace fnv_0042c9f0 {
+namespace fnv_ExtraModelSwap {
 struct BE
 {
     BE(unsigned char a);
 };
 
-extern int DAT_01015980;
+extern int ExtraModelSwap_vtable;
 
-struct FUN_0042c9f0 : BE
+struct ExtraModelSwap : BE
 {
-    FUN_0042c9f0();
+    ExtraModelSwap();
 };
 
-// Initializes the object: sets the vtable pointer to DAT_01015980 and zeroes the fields at offsets 0xC and 0x10.
+// Initializes the object: sets the vtable pointer to ExtraModelSwap_vtable and zeroes the fields at offsets 0xC and 0x10.
 // @fnv 0x0042c9f0
+// src: XBOX_DEBUG_PDB 0x0042c9f0
 // pdb: ExtraModelSwap::ExtraModelSwap | ExtraDataList.obj | debug, call graph, high
-FUN_0042c9f0::FUN_0042c9f0() : BE(0x5B)
+ExtraModelSwap::ExtraModelSwap() : BE(0x5B)
 {
-    *(int*)this = (int)&DAT_01015980;
+    *(int*)this = (int)&ExtraModelSwap_vtable;
     *(int*)((char*)this + 0xC) = 0;
     *(int*)((char*)this + 0x10) = 0;
 }
-}  // namespace fnv_0042c9f0
+}  // namespace fnv_ExtraModelSwap
 
-namespace fnv_0042e450 {
+namespace fnv_ConstructExtraWeaponModFlags {
 struct BE
 {
     BE(unsigned char);
@@ -12621,30 +12728,31 @@ struct BE
     unsigned char value;
 };
 
-extern int DAT_010159a4;
+extern int ExtraWeaponModFlags_vtable;
 
-struct FUN_0042e450 : public BE
+struct ConstructExtraWeaponModFlags_Class : public BE
 {
-    FUN_0042e450(unsigned char);
+    ConstructExtraWeaponModFlags_Class(unsigned char);
 };
 
 BE::BE(unsigned char)
 {}
 
-// Initializes the base with 0x8d, sets the vtable pointer to DAT_010159a4 and stores aValue in value.
+// Initializes the base with 0x8d, sets the vtable pointer to ExtraWeaponModFlags_vtable and stores aValue in value.
 // @fnv 0x0042e450
+// src: GUESS 0x0042e450 (confidence: high)
 // pdb: ExtraWeaponModFlags::ExtraWeaponModFlags | ExtraDataList.obj | debug, object-file run extension, low
 // pdb params: flags
-FUN_0042e450::FUN_0042e450(unsigned char aValue) : BE(0x8d)
+ConstructExtraWeaponModFlags_Class::ConstructExtraWeaponModFlags_Class(unsigned char aValue) : BE(0x8d)
 {
-    vptr = &DAT_010159a4;
+    vptr = &ExtraWeaponModFlags_vtable;
     value = aValue;
 }
-}  // namespace fnv_0042e450
+}  // namespace fnv_ConstructExtraWeaponModFlags
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
-struct FUN_0042e4a0_owner : public BaseExtraList
+struct SetWeaponModFlags_owner : public BaseExtraList
 {
     void ExtraDataList_SetWeaponModFlags(unsigned char flags);
 };
@@ -12654,13 +12762,13 @@ struct FUN_0042e4a0_owner : public BaseExtraList
 // pdb: ExtraDataList::SetWeaponModFlags | ExtraDataList.obj | debug, call graph, high
 // pdb params: flags
 // pdb locals: pExtra
-void FUN_0042e4a0_owner::ExtraDataList_SetWeaponModFlags(unsigned char flags)
+void SetWeaponModFlags_owner::ExtraDataList_SetWeaponModFlags(unsigned char flags)
 {
     TESLeveledList* extra = reinterpret_cast<TESLeveledList*>(GetExtraData(0x8d));
 
     if (!extra)
     {
-        extra = reinterpret_cast<TESLeveledList*>(new fnv_0042cc40::FUN_0042cc40);
+        extra = reinterpret_cast<TESLeveledList*>(new fnv_ExtraWeaponModFlags::ExtraWeaponModFlags);
         extra->ExtraWeaponModFlags_SetWeaponModFlags(flags);
         AddExtra(reinterpret_cast<BSExtraData*>(extra));
     }
@@ -12670,7 +12778,7 @@ void FUN_0042e4a0_owner::ExtraDataList_SetWeaponModFlags(unsigned char flags)
     }
 }
 
-struct FUN_0042e930_shell : public BaseExtraList
+struct SetActorCauseExtra_Class : public BaseExtraList
 {
     void RemoveExtra(unsigned char acType);
     void ExtraDataList_SetActorCauseExtra(int apActorCause);
@@ -12678,11 +12786,11 @@ struct FUN_0042e930_shell : public BaseExtraList
 
 // Sets the 0x60 extra data's value, removing the extra when value is 0, updating it if present, otherwise creating and adding it.
 // @fnv 0x0042e930
-// src: COMMUNITY 0x0042e930
+// src: XBOX_RETAIL_PDB 0x0042e930
 // pdb: ExtraDataList::SetActorCauseExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apActorCause
 // pdb locals: pextra
-void FUN_0042e930_shell::ExtraDataList_SetActorCauseExtra(int apActorCause)
+void SetActorCauseExtra_Class::ExtraDataList_SetActorCauseExtra(int apActorCause)
 {
     if (apActorCause == 0)
     {
@@ -12702,15 +12810,15 @@ void FUN_0042e930_shell::ExtraDataList_SetActorCauseExtra(int apActorCause)
     AddExtra(reinterpret_cast<BSExtraData*>(extra));
 }
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
-struct FUN_0042eb10 : public LegacyExtraData
+struct ExtraCombatStyle_View : public LegacyExtraData
 {
     void* m_uiFilterValue;
-    FUN_0042eb10(void* value);
+    ExtraCombatStyle_View(void* value);
 };
 
-struct FUN_0042ea50_cls : public BaseExtraList
+struct SetCombatStyle_Class : public BaseExtraList
 {
     void RemoveExtra(unsigned char acType);
     void ExtraDataList_SetCombatStyle(void* apCombatStyle);
@@ -12718,11 +12826,11 @@ struct FUN_0042ea50_cls : public BaseExtraList
 
 // Stores value in the extra data of type 0x69, removing that extra when value is null and creating a new one if absent.
 // @fnv 0x0042ea50
-// src: COMMUNITY 0x0042ea50
+// src: XBOX_RETAIL_PDB 0x0042ea50
 // pdb: ExtraDataList::SetCombatStyle | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apCombatStyle
 // pdb locals: pextra
-void FUN_0042ea50_cls::ExtraDataList_SetCombatStyle(void* apCombatStyle)
+void SetCombatStyle_Class::ExtraDataList_SetCombatStyle(void* apCombatStyle)
 {
     if (!apCombatStyle)
     {
@@ -12737,64 +12845,65 @@ void FUN_0042ea50_cls::ExtraDataList_SetCombatStyle(void* apCombatStyle)
         return;
     }
 
-    extra = reinterpret_cast<BSExtraData*>(new FUN_0042eb10(apCombatStyle));
+    extra = reinterpret_cast<BSExtraData*>(new ExtraCombatStyle_View(apCombatStyle));
     this->AddExtra(reinterpret_cast<BSExtraData*>(extra));
 }
 
-namespace fnv_0042eb10 {
+namespace fnv_ExtraCombatStyle {
 struct BE
 {
     BE(unsigned char);
 };
 
-extern int DAT_010159c8;
+extern int ExtraCombatStyle_vtable;
 
-struct FUN_0042eb10 : BE
+struct ExtraCombatStyle_View : BE
 {
-    FUN_0042eb10(void* arg);
+    ExtraCombatStyle_View(void* arg);
 };
 
-// Constructs a BE with tag 0x69, sets the vtable pointer to DAT_010159c8 and stores arg at offset 0xc.
+// Constructs a BE with tag 0x69, sets the vtable pointer to ExtraCombatStyle_vtable and stores arg at offset 0xc.
 // @fnv 0x0042eb10
+// src: XBOX_DEBUG_PDB 0x0042eb10
 // pdb: ExtraCombatStyle::ExtraCombatStyle | ExtraDataList.obj | debug, call graph, medium
 // pdb params: apCombatStyle
-FUN_0042eb10::FUN_0042eb10(void* arg) : BE(0x69)
+ExtraCombatStyle_View::ExtraCombatStyle_View(void* arg) : BE(0x69)
 {
-    *(void**)this = &DAT_010159c8;
+    *(void**)this = &ExtraCombatStyle_vtable;
     *(void**)((char*)this + 0xc) = arg;
 }
-}  // namespace fnv_0042eb10
+}  // namespace fnv_ExtraCombatStyle
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
-struct FUN_00437750 : public LegacyExtraData
+struct ExtraWaterZoneMap_View : public LegacyExtraData
 {
     unsigned char padding0C[0x10];
     void* pTarget;
 
-    FUN_00437750();
+    ExtraWaterZoneMap_View();
     void UpdatePriorityEntry(TESForm* form, bool flag);
 };
 
-struct FUN_0042f030_cls : public BaseExtraList
+struct SetInWaterZone_Class : public BaseExtraList
 {
-    void _FUN_00410020(BSExtraData* extra, bool remove);
+    void BaseExtraList_RemoveExtra(BSExtraData* extra, bool remove);
     unsigned int ExtraDataList_SetInWaterZone(TESForm* apZone, bool abValue);
 };
 
 // Gets or creates the 0x7e extra data, applies form and flag to it, removes it if its stored form ID is zero, and returns the target's form ID.
 // @fnv 0x0042f030
-// src: COMMUNITY 0x0042f030
+// src: XBOX_RETAIL_PDB 0x0042f030
 // pdb: ExtraDataList::SetInWaterZone | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apZone, abValue
 // pdb locals: pextra
-unsigned int FUN_0042f030_cls::ExtraDataList_SetInWaterZone(TESForm* apZone, bool abValue)
+unsigned int SetInWaterZone_Class::ExtraDataList_SetInWaterZone(TESForm* apZone, bool abValue)
 {
-    FUN_00437750* pExtraData = (FUN_00437750*)this->GetExtraData(0x7e);
+    ExtraWaterZoneMap_View* pExtraData = (ExtraWaterZoneMap_View*)this->GetExtraData(0x7e);
 
     if (!pExtraData)
     {
-        pExtraData = new FUN_00437750;
+        pExtraData = new ExtraWaterZoneMap_View;
         this->AddExtra(reinterpret_cast<BSExtraData*>(pExtraData));
     }
 
@@ -12802,7 +12911,7 @@ unsigned int FUN_0042f030_cls::ExtraDataList_SetInWaterZone(TESForm* apZone, boo
 
     if (!reinterpret_cast<TESForm*>(reinterpret_cast<char*>(pExtraData) + 0xc)->GetFormID())
     {
-        this->_FUN_00410020(reinterpret_cast<BSExtraData*>(pExtraData), true);
+        this->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtraData), true);
         return 0;
         goto L_end;
     }
@@ -12820,36 +12929,36 @@ struct ATM
     void WaitForTasksDuringRendering();
 };
 
-struct GlobalObject_0044fae0 : ATM
+struct BSCriticalSection_GlobalObject : ATM
 {
 };
 
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
     int* Int();
 };
 
-extern GlobalObject_0044fae0 g_011c3d84;
-extern GlobalObject_0045cfe0 g_011c3ea4;
+extern BSCriticalSection_GlobalObject g_kHavokUpdateLock;
+extern ConstructIntSetting_GlobalObject iNumHWThreads;
 
 #include "../../include/ActorTaskManager.h"
 // If the global int is not 1, either queries the performance counter or waits for rendering tasks depending on flag.
 // @fnv 0x00453860
-// src: COMMUNITY 0x00453860
+// src: XBOX_RETAIL_PDB 0x00453860
 // pdb: TES::LockHavokUpdateMT | TES.obj | retail, upstream name already matches, high
 // pdb params: abLock
 void ActorTaskManager::TES_LockHavokUpdateMT(bool abLock)
 {
-    if (*g_011c3ea4.Int() != 1)
+    if (*iNumHWThreads.Int() != 1)
     {
         if (abLock)
-            g_011c3d84.QueryPerformanceCounter(0);
+            g_kHavokUpdateLock.QueryPerformanceCounter(0);
         else
-            g_011c3d84.WaitForTasksDuringRendering();
+            g_kHavokUpdateLock.WaitForTasksDuringRendering();
     }
 }
 
-namespace fnv_0047f940 {
+namespace fnv_SaveChangeData {
 
 
 class BGSChangeHandler
@@ -12869,31 +12978,31 @@ void BGSChangeHandler::SaveChangeData(BGSSaveFormBuffer* buffer)
         buffer->SaveData(reinterpret_cast<char*>(this) + 4, 0x14, 0);
     }
 }
-}  // namespace fnv_0047f940
+}  // namespace fnv_SaveChangeData
 
-namespace fnv_0047f980 {
+namespace fnv_LoadGame {
 
-struct FUN_0047f980_Class
+struct LoadGame_Class
 {
-    void TESAIForm_LoadGame_0047f980(BGSLoadFormBuffer* buffer);
+    void LoadGame_0047f980(BGSLoadFormBuffer* buffer);
 };
 
 // @fnv 0x0047f980
 // src: COMMUNITY 0x0047f980
 // pdb: TESAIForm::LoadGame | TESAIForm.obj | retail, object-file run extension, low
 // pdb params: aiFlags, aiCurrentFlags
-void FUN_0047f980_Class::TESAIForm_LoadGame_0047f980(BGSLoadFormBuffer* buffer)
+void LoadGame_Class::LoadGame_0047f980(BGSLoadFormBuffer* buffer)
 {
     if (reinterpret_cast<FormChangeMask*>(&reinterpret_cast<ChangeFlagBufferAccess*>(buffer)->ReadChangeFlags(8u))->operator bool())
     {
         buffer->ReadTypedData(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 4), 0x14u);
     }
 }
-}  // namespace fnv_0047f980
+}  // namespace fnv_LoadGame
 
-namespace fnv_004802b0 {
+namespace fnv_LoadDataIfChanged {
 
-struct FUN_004802b0_Class
+struct LoadDataIfChanged_Class
 {
     int m_field0;
     int m_data;
@@ -12904,15 +13013,15 @@ struct FUN_004802b0_Class
 // @fnv 0x004802b0
 // pdb: TESAttributes::LoadGame | TESAttributes.obj | debug, object-file run extension, low
 // pdb params: apLoadGameBuffer
-void FUN_004802b0_Class::LoadDataIfChanged(BGSLoadFormBuffer* pLoadBuffer)
+void LoadDataIfChanged_Class::LoadDataIfChanged(BGSLoadFormBuffer* pLoadBuffer)
 {
     if (reinterpret_cast<FormChangeMask*>(&reinterpret_cast<ChangeFlagBufferAccess*>(pLoadBuffer)->ReadChangeFlags(4))->operator bool())
         pLoadBuffer->ReadTypedData(static_cast<void*>(&m_data), 7u);
 }
-}  // namespace fnv_004802b0
+}  // namespace fnv_LoadDataIfChanged
 
-namespace fnv_004121e0 {
-extern RecursiveSpinLock g_011c3920;
+namespace fnv_CopyListForContainer {
+extern RecursiveSpinLock g_kExtraDataListLock;
 
 class Crime
 {
@@ -12924,13 +13033,13 @@ class ExtraDataListCopyListForContainer
 {
   public:
     void AddExtraCopy(BSExtraData* apCopy);
-    void _FUN_00410020(BSExtraData* data, bool remove);
+    void BaseExtraList_RemoveExtra(BSExtraData* data, bool remove);
     void ExtraDataList_CopyListForContainer(ExtraDataList* apCopy, bool abDontRemove);
 };
 
-// Locks g_011c3920, walks the extra-data list of copy, copies selected entries and optionally removes them, then unlocks.
+// Locks g_kExtraDataListLock, walks the extra-data list of copy, copies selected entries and optionally removes them, then unlocks.
 // @fnv 0x004121e0
-// src: EXE 0x004121e0
+// src: XBOX_RETAIL_PDB 0x004121e0
 // pdb: ExtraDataList::CopyListForContainer | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: apCopy, abDontRemove
 // pdb locals: work, bflag
@@ -12939,7 +13048,7 @@ void ExtraDataListCopyListForContainer::ExtraDataList_CopyListForContainer(Extra
     BSExtraData* work;
     bool bHasResultObj;
 
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_010144dc) /* ExtraDataList::CopyListForContainer() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_ExtraDataListCopyListForContainer) /* ExtraDataList::CopyListForContainer() */);
 
     work = *reinterpret_cast<BSExtraData**>(reinterpret_cast<char*>(apCopy) + 4);
 
@@ -12969,7 +13078,7 @@ void ExtraDataListCopyListForContainer::ExtraDataList_CopyListForContainer(Extra
 
             if (reinterpret_cast<PatrolActorPackageData*>(work)->IsPatrolling() != 0x30 && !abDontRemove)
             {
-                reinterpret_cast<ExtraDataListCopyListForContainer*>(apCopy)->_FUN_00410020(work, true);
+                reinterpret_cast<ExtraDataListCopyListForContainer*>(apCopy)->BaseExtraList_RemoveExtra(work, true);
 
                 work = *reinterpret_cast<BSExtraData**>(reinterpret_cast<char*>(apCopy) + 4);
                 bHasResultObj = false;
@@ -12981,7 +13090,7 @@ void ExtraDataListCopyListForContainer::ExtraDataList_CopyListForContainer(Extra
 
             if (!abDontRemove)
             {
-                reinterpret_cast<ExtraDataListCopyListForContainer*>(apCopy)->_FUN_00410020(work, false);
+                reinterpret_cast<ExtraDataListCopyListForContainer*>(apCopy)->BaseExtraList_RemoveExtra(work, false);
 
                 work = *reinterpret_cast<BSExtraData**>(reinterpret_cast<char*>(apCopy) + 4);
                 bHasResultObj = false;
@@ -12993,11 +13102,11 @@ void ExtraDataListCopyListForContainer::ExtraDataList_CopyListForContainer(Extra
             work = reinterpret_cast<BSExtraData*>(reinterpret_cast<Crime*>(work)->GetTarget());
     }
 
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
 }
-}  // namespace fnv_004121e0
+}  // namespace fnv_CopyListForContainer
 
-namespace fnv_00412380 {
+namespace fnv_DuplicateExtraListForContainer {
 
 class Crime
 {
@@ -13005,24 +13114,24 @@ class Crime
     TESObjectREFR* GetTarget();
 };
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 
-struct FUN_00412380_shell
+struct DuplicateExtraListForContainer_Class
 {
   public:
     void AddExtraCopy(BSExtraData*);
     void ExtraDataList_DuplicateExtraListForContainer(ExtraDataList* apCopy);
 };
 
-// Locks g_011c3920, walks the extra-data list of apCopy and calls FUN_004103d0 on entries whose type is in a fixed set, then unlocks.
+// Locks g_kExtraDataListLock, walks the extra-data list of apCopy and calls AddExtraCopy on entries whose type is in a fixed set, then unlocks.
 // @fnv 0x00412380
-// src: EXE 0x00412380
+// src: XBOX_RETAIL_PDB 0x00412380
 // pdb: ExtraDataList::DuplicateExtraListForContainer | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: apCopy
 // pdb locals: work
-void FUN_00412380_shell::ExtraDataList_DuplicateExtraListForContainer(ExtraDataList* apCopy)
+void DuplicateExtraListForContainer_Class::ExtraDataList_DuplicateExtraListForContainer(ExtraDataList* apCopy)
 {
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_01014504) /* ExtraDataList::DuplicateExtraListForContainer() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_ExtraDataList_01014504) /* ExtraDataList::DuplicateExtraListForContainer() */);
 
     BSExtraData* work = reinterpret_cast<BSExtraData**>(reinterpret_cast<char*>(apCopy) + 4)[0];
 
@@ -13055,9 +13164,9 @@ void FUN_00412380_shell::ExtraDataList_DuplicateExtraListForContainer(ExtraDataL
         work = reinterpret_cast<BSExtraData*>(reinterpret_cast<Crime*>(work)->GetTarget());
     }
 
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
 }
-}  // namespace fnv_00412380
+}  // namespace fnv_DuplicateExtraListForContainer
 
 struct XData
 {
@@ -13073,7 +13182,7 @@ struct XLock
     void Enter(const char*);
     void Leave();
 };
-extern XLock DAT_011c3920;
+extern XLock g_kExtraDataListLock_011c3920;
 void __cdecl BaseExtraList_ClearLastExtraAll(XList*);
 struct XList
 {
@@ -13084,13 +13193,13 @@ struct XList
 };
 // Locks the list, calls ResetTlsBufferIfListMatches, then unlinks and optionally deletes every entry whose type is not one of the default types, and unlocks.
 // @fnv 0x0040fcb0
-// src: EXE 0x0040fcb0
+// src: XBOX_RETAIL_PDB 0x0040fcb0
 // pdb: BaseExtraList::RemoveAllDefault | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: abDelete
 // pdb locals: pprev, pwork, cextraType, pnext, bremove
 void XList::BaseExtraList_RemoveAllDefault(bool abDelete)
 {
-    DAT_011c3920.Enter(reinterpret_cast<const char*>(DAT_01014320) /* BaseExtraList::RemoveAllDefault() */);
+    g_kExtraDataListLock_011c3920.Enter(reinterpret_cast<const char*>(str_BaseExtraListRemoveAllDefault) /* BaseExtraList::RemoveAllDefault() */);
     BaseExtraList_ClearLastExtraAll(this);
     XData* prev;
     XData* cur = head;
@@ -13133,24 +13242,26 @@ void XList::BaseExtraList_RemoveAllDefault(bool abDelete)
             prev = cur;
         cur = nx;
     }
-    DAT_011c3920.Leave();
+    g_kExtraDataListLock_011c3920.Leave();
 }
 
 // Constructs the object, initializing its base with type 0x84 and default-constructing the embedded list.
 // @fnv 0x00411c80
+// src: XBOX_DEBUG_PDB 0x00411c80
 // pdb: ExtraWaterLightRefs::ExtraWaterLightRefs | ExtraDataList.obj | debug, upstream name already matches, high
 ExtraWaterLightRefs::ExtraWaterLightRefs() : BSExtraData(0x84)
 {}
 
-extern int DAT_0101444c;
+extern int ExtraLitWaterRefs_vtable;
 
-// Initializes the object's base with type 0x85 and sets its vtable pointer to DAT_0101444c.
+// Initializes the object's base with type 0x85 and sets its vtable pointer to ExtraLitWaterRefs_vtable.
 // @fnv 0x00411d20
+// src: XBOX_DEBUG_PDB 0x00411d20
 // pdb: ExtraLitWaterRefs::ExtraLitWaterRefs | ExtraDataList.obj | debug, upstream name already matches, high
 ExtraLitWaterRefs::ExtraLitWaterRefs() : BSExtraData(0x85)
 {}
 
-struct FUN_00411e00Class
+struct CollisionData_CollisionData_Class
 {
     int value;
 
@@ -13159,26 +13270,27 @@ struct FUN_00411e00Class
 
 // @fnv 0x00411e00
 // src: COMMUNITY 0x00411e00
-void* FUN_00411e00Class::CollisionData_CollisionData()
+void* CollisionData_CollisionData_Class::CollisionData_CollisionData()
 {
     value = 0x16;
     return this;
 }
 
-struct FUN_00416b80
+struct RoomLinkedRefData
 {
     BSSimpleList<void*> list1;
     BSSimpleList<void*> list2;
-    FUN_00416b80();
+    RoomLinkedRefData();
 };
 
 // Initializes the two BSSimpleList members of the object; the constructor body is empty.
 // @fnv 0x00416b80
+// src: XBOX_DEBUG_PDB 0x00416b80
 // pdb: RoomLinkedRefData::RoomLinkedRefData | ExtraDataList.obj | debug, call graph, high
-FUN_00416b80::FUN_00416b80()
+RoomLinkedRefData::RoomLinkedRefData()
 {}
 
-struct FUN_004184f0_holder
+struct ExtraDataList_holder
 {
     int unk00;
     int unk04;
@@ -13186,22 +13298,23 @@ struct FUN_004184f0_holder
     int m_0c;
 };
 
-struct FUN_004184f0_cls
+struct GetAudioBuoyMarkerData_Class
 {
     int unk00;
     int unk04;
 
-    FUN_004184f0_holder* Lookup(int key);
+    ExtraDataList_holder* Lookup(int key);
     int GetEntryValue();
 };
 
 // Looks up key 0x91 and returns the holder's m_0c field, or 0 if not found.
 // @fnv 0x004184f0
+// src: XBOX_DEBUG_PDB 0x004184f0
 // pdb: ExtraDataList::GetAudioBuoyMarkerData | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb locals: pExtra
-int FUN_004184f0_cls::GetEntryValue()
+int GetAudioBuoyMarkerData_Class::GetEntryValue()
 {
-    FUN_004184f0_holder* p = Lookup(0x91);
+    ExtraDataList_holder* p = Lookup(0x91);
     if (p != 0)
     {
         return p->m_0c;
@@ -13209,7 +13322,7 @@ int FUN_004184f0_cls::GetEntryValue()
     return 0;
 }
 
-class FUN_00418600_cls
+class RemoveOriginalReferenceExtra_Class
 {
   public:
     void* CreateObject(int size);
@@ -13219,10 +13332,10 @@ class FUN_00418600_cls
 
 // Allocates a 0x20-byte object via CreateObject and, if allocation succeeds, attaches it with flag 1.
 // @fnv 0x00418600
-// src: XBOX_PDB 0x00418600
+// src: XBOX_RETAIL_PDB 0x00418600
 // pdb: ExtraDataList::RemoveOriginalReferenceExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-void FUN_00418600_cls::ExtraDataList_RemoveOriginalReferenceExtra()
+void RemoveOriginalReferenceExtra_Class::ExtraDataList_RemoveOriginalReferenceExtra()
 {
     void* obj = CreateObject(0x20);
     if (obj != 0)
@@ -13231,7 +13344,7 @@ void FUN_00418600_cls::ExtraDataList_RemoveOriginalReferenceExtra()
     }
 }
 
-extern float DAT_01012054;
+extern float kFloat_m1_01012054;
 
 struct ExtraValueElem
 {
@@ -13247,7 +13360,7 @@ struct OwnerList
     float ExtraDataList_GetCharge();
 };
 
-// Looks up the element of type 0x28 and returns its m_fValue, or DAT_01012054 if none exists.
+// Looks up the element of type 0x28 and returns its m_fValue, or kFloat_m1_01012054 if none exists.
 // @fnv 0x004187a0
 // src: XBOX_RETAIL_PDB 0x004187a0
 // pdb: ExtraDataList::GetCharge | ExtraDataList.obj | retail, object-file gap fill, high
@@ -13261,7 +13374,7 @@ float OwnerList::ExtraDataList_GetCharge()
     }
     else
     {
-        return DAT_01012054;
+        return kFloat_m1_01012054;
     }
 }
 
@@ -13324,31 +13437,31 @@ bool C418C00ExtraList::ExtraDataList_GetWeaponModSlotActive(bool slot)
         return pkExtra->Check(slot);
 }
 
-struct Payload_00418c40
+struct ExtraDataList_Payload
 {
-    ~Payload_00418c40();
+    ~ExtraDataList_Payload();
 };
 
-struct ExtraHolder_00418c40 : public LegacyExtraData
+struct ExtraDataList_ExtraHolder : public LegacyExtraData
 {
-    Payload_00418c40* pData;
-    ExtraHolder_00418c40(Payload_00418c40* data);
+    ExtraDataList_Payload* pData;
+    ExtraDataList_ExtraHolder(ExtraDataList_Payload* data);
 };
 
-struct FUN_00418c40_shell : public ExtraDataList
+struct SetAnimPtr_Class : public ExtraDataList
 {
-    ExtraHolder_00418c40* ExtraDataList_SetAnimPtr(Payload_00418c40* apAnim);
+    ExtraDataList_ExtraHolder* ExtraDataList_SetAnimPtr(ExtraDataList_Payload* apAnim);
 };
 
 // Replaces the payload of the extra data at type 0x10, creating and adding a new holder if none exists, and returns the holder.
 // @fnv 0x00418c40
-// src: COMMUNITY 0x00418c40
+// src: XBOX_RETAIL_PDB 0x00418c40
 // pdb: ExtraDataList::SetAnimPtr | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apAnim
 // pdb locals: pExtra
-ExtraHolder_00418c40* FUN_00418c40_shell::ExtraDataList_SetAnimPtr(Payload_00418c40* apAnim)
+ExtraDataList_ExtraHolder* SetAnimPtr_Class::ExtraDataList_SetAnimPtr(ExtraDataList_Payload* apAnim)
 {
-    ExtraHolder_00418c40* extra = reinterpret_cast<ExtraHolder_00418c40*>(GetExtraData(0x10));
+    ExtraDataList_ExtraHolder* extra = reinterpret_cast<ExtraDataList_ExtraHolder*>(GetExtraData(0x10));
     if (extra)
     {
         delete extra->pData;
@@ -13356,7 +13469,7 @@ ExtraHolder_00418c40* FUN_00418c40_shell::ExtraDataList_SetAnimPtr(Payload_00418
         return extra;
     }
 
-    extra = new ExtraHolder_00418c40(apAnim);
+    extra = new ExtraDataList_ExtraHolder(apAnim);
     AddExtra(reinterpret_cast<BSExtraData*>(extra));
     return extra;
 }
@@ -13369,19 +13482,19 @@ struct ExtraReference : LegacyExtraData
 {
     OldReference* reference;
     ExtraReference(OldReference* value);
-    void FUN_004f15a0(unsigned int extraType);
+    void SetFormType_004f15a0(unsigned int extraType);
 };
-struct FUN_00418f60_shell : ExtraDataList
+struct SetSpellEffectLightPtr_Class : ExtraDataList
 {
     ExtraReference* ExtraDataList_SetSpellEffectLightPtr(OldReference* apLight);
 };
 // Finds the 0x40 extra data, replaces its reference with the given one, or creates and adds a new ExtraReference if absent; returns it.
 // @fnv 0x00418f60
-// src: COMMUNITY 0x00418f60
+// src: XBOX_RETAIL_PDB 0x00418f60
 // pdb: ExtraDataList::SetSpellEffectLightPtr | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apLight
 // pdb locals: pExtra
-ExtraReference* FUN_00418f60_shell::ExtraDataList_SetSpellEffectLightPtr(OldReference* apLight)
+ExtraReference* SetSpellEffectLightPtr_Class::ExtraDataList_SetSpellEffectLightPtr(OldReference* apLight)
 {
     ExtraReference* extra = reinterpret_cast<ExtraReference*>(GetExtraData(0x40));
     if (extra != 0)
@@ -13391,43 +13504,43 @@ ExtraReference* FUN_00418f60_shell::ExtraDataList_SetSpellEffectLightPtr(OldRefe
         return extra;
     }
     extra = new ExtraReference(apLight);
-    extra->FUN_004f15a0(0x40);
+    extra->SetFormType_004f15a0(0x40);
     AddExtra(reinterpret_cast<BSExtraData*>(extra));
     return extra;
 }
 
-struct Extra2A_419050 : public LegacyExtraData
+struct ExtraDataList_Extra2A : public LegacyExtraData
 {
     void* pData;
-    Extra2A_419050(void* apData);
+    ExtraDataList_Extra2A(void* apData);
 };
 
-struct ExtraList_419050 : public BaseExtraList
+struct ExtraDataList_ExtraList : public BaseExtraList
 {
-    Extra2A_419050* ExtraDataList_SetLockPtr(void* apLock);
+    ExtraDataList_Extra2A* ExtraDataList_SetLockPtr(void* apLock);
 };
 
 // Finds the 0x2a extra, replaces its pData with apData, or creates and adds a new one; returns the extra.
 // @fnv 0x00419050
-// src: XBOX_PDB 0x00419050
+// src: XBOX_RETAIL_PDB 0x00419050
 // pdb: ExtraDataList::SetLockPtr | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apLock
 // pdb locals: pExtra
-Extra2A_419050* ExtraList_419050::ExtraDataList_SetLockPtr(void* apLock)
+ExtraDataList_Extra2A* ExtraDataList_ExtraList::ExtraDataList_SetLockPtr(void* apLock)
 {
-    Extra2A_419050* p = (Extra2A_419050*)GetExtraData(0x2a);
+    ExtraDataList_Extra2A* p = (ExtraDataList_Extra2A*)GetExtraData(0x2a);
     if (p)
     {
         delete p->pData;
         p->pData = apLock;
         return p;
     }
-    p = new Extra2A_419050(apLock);
+    p = new ExtraDataList_Extra2A(apLock);
     AddExtra(reinterpret_cast<BSExtraData*>(p));
     return p;
 }
 
-struct FUN_0041b0d0_cls
+struct GetStartingLocation_Class
 {
     int unk00;
     int unk04;
@@ -13439,11 +13552,11 @@ struct FUN_0041b0d0_cls
 
 // Gets the primary object for slot 0xf, falls back to GetFallback(param) if null, and copies the NiPoint3 at offset 0xc into out.
 // @fnv 0x0041b0d0
-// src: COMMUNITY 0x0041b0d0
+// src: XBOX_RETAIL_PDB 0x0041b0d0
 // pdb: ExtraDataList::GetStartingLocation | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: pExtra
-NiPoint3* FUN_0041b0d0_cls::ExtraDataList_GetStartingLocation(NiPoint3* out, int param)
+NiPoint3* GetStartingLocation_Class::ExtraDataList_GetStartingLocation(NiPoint3* out, int param)
 {
     void* p = GetPrimary(0xf);
     if (p == 0)
@@ -13471,6 +13584,7 @@ class B41B120ExtraList : public ExtraDataList
 
 // Stores kPosition into the extra data's position field, creating the extra data via GetOrCreateStartingPosition if absent, and returns kPosition.
 // @fnv 0x0041b120
+// src: XBOX_RETAIL_PDB 0x0041b120
 // pdb: TESObjectREFR::SetStartingPosition | TESObjectREFR.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: aposition
 // pdb locals: tempMemContext
@@ -13499,6 +13613,7 @@ struct Hold580 : BaseExtraList
 };
 // Looks up extra data of type 10; if present, writes its name and a pointer to its field into the out params and returns its unk0C value, else returns 0.
 // @fnv 0x0041c580
+// src: XBOX_RETAIL_PDB 0x0041c580
 // pdb: ExtraDataList::GetCanopyShadowMask | ExtraDataList.obj | retail, call graph (shared callers), high
 // pdb params: apOutTex, apOutRect
 // pdb locals: pExtra
@@ -13516,40 +13631,41 @@ unsigned int Hold580::GetExtraDataNameAndPtr(const char** apOutTex, unsigned int
     return p->unk0C;
 }
 
-struct FUN_0041c5e0_base_cls
+struct BSExtraData_base_cls
 {
     virtual void unk00();
     int m_04;
     int m_08;
-    FUN_0041c5e0_base_cls(unsigned char t);
-    ~FUN_0041c5e0_base_cls();
+    BSExtraData_base_cls(unsigned char t);
+    ~BSExtraData_base_cls();
 };
 
-struct FUN_0041c5e0_str_cls
+struct BSStringT_char_str_cls
 {
     int m_00;
-    FUN_0041c5e0_str_cls();
-    ~FUN_0041c5e0_str_cls();
+    BSStringT_char_str_cls();
+    ~BSStringT_char_str_cls();
     bool Set(const char* apString, unsigned int aiMaxLen);
 };
 
 // pdb: class ExtraEditorID, size 0x14 (here 0x10), bases: BSExtraData, 1 members
-struct ExtraEditorID : FUN_0041c5e0_base_cls // src: EXE 0x0101519c (vtable; old: FUN_0041c5e0_cls)
+struct ExtraEditorID : BSExtraData_base_cls // src: EXE 0x0101519c (vtable; old: ExtraEditorID::ExtraEditorID)
 {
-    FUN_0041c5e0_str_cls str;
+    BSStringT_char_str_cls str;
     ExtraEditorID(const char* s);
 };
 
 // Initializes the base with 6 and constructs str, then sets str from s with length 0.
 // @fnv 0x0041c5e0
+// src: XBOX_DEBUG_PDB 0x0041c5e0
 // pdb: ExtraEditorID::ExtraEditorID | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: apEditorID
-ExtraEditorID::ExtraEditorID(const char* apString) : FUN_0041c5e0_base_cls(6), str()
+ExtraEditorID::ExtraEditorID(const char* apString) : BSExtraData_base_cls(6), str()
 {
     str.Set(apString, 0);
 }
 
-class FUN_0041c900_cls
+class RemoveReferencePointer_Class
 {
   public:
     void* CreateObject(int size);
@@ -13558,10 +13674,10 @@ class FUN_0041c900_cls
 };
 
 // @fnv 0x0041c900
-// src: XBOX_PDB 0x0041c900
+// src: XBOX_RETAIL_PDB 0x0041c900
 // pdb: ExtraDataList::RemoveReferencePointer | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-void FUN_0041c900_cls::ExtraDataList_RemoveReferencePointer()
+void RemoveReferencePointer_Class::ExtraDataList_RemoveReferencePointer()
 {
     void* obj = CreateObject(0x1c);
     if (obj != 0)
@@ -13570,48 +13686,48 @@ void FUN_0041c900_cls::ExtraDataList_RemoveReferencePointer()
     }
 }
 
-struct Package_0041c930
+struct ExtraDataList_Package
 {
-    bool FUN_00674d40();
-    int FUN_0041ca90();
-    bool FUN_00674e40();
+    bool IsMustComplete_00674d40();
+    int GetPackType_Class();
+    bool IsFlag10000Set();
 };
 // ExtraPackage.h lacks the six-argument package constructor used here.
-struct Extra_00432870 : public LegacyExtraData
+struct ExtraPackage_Extra : public LegacyExtraData
 {
-    Package_0041c930* pPackage;
+    ExtraDataList_Package* pPackage;
     unsigned int packageArgument;
     unsigned int packageOptions;
     unsigned char flag1;
     unsigned char flag2;
     unsigned char flag3;
     unsigned char pad1B;
-    Extra_00432870(Package_0041c930*, unsigned int, unsigned int, unsigned char, unsigned char, unsigned char);
+    ExtraPackage_Extra(ExtraDataList_Package*, unsigned int, unsigned int, unsigned char, unsigned char, unsigned char);
 };
-struct FUN_0041c930_shell : public ExtraDataList
+struct SetPackageExtra_Class : public ExtraDataList
 {
     void ExtraDataList_RemovePackageExtra();
-    void AllocateStorage_0041c930(Package_0041c930*, unsigned int, unsigned int, unsigned char, unsigned char, unsigned char);
+    void SetPackageExtra(ExtraDataList_Package*, unsigned int, unsigned int, unsigned char, unsigned char, unsigned char);
 };
 // @fnv 0x0041c930
-// src: GUESS 0x0041c930 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x0041c930
 // pdb: ExtraDataList::SetPackageExtra | ExtraDataList.obj | retail, call graph (shared callers), high
 // pdb params: apPack, aiIndex, apRef, abcomplete, abactivated, abDoneOnce
 // pdb locals: pExtra
-void FUN_0041c930_shell::AllocateStorage_0041c930(Package_0041c930* apPack, unsigned int aiIndex, unsigned int apRef,
+void SetPackageExtra_Class::SetPackageExtra(ExtraDataList_Package* apPack, unsigned int aiIndex, unsigned int apRef,
                                       unsigned char abcomplete, unsigned char abactivated, unsigned char abDoneOnce)
 {
-    if (apPack != 0 && ((apPack->FUN_00674d40() && apPack->FUN_0041ca90() != 1) || apPack->FUN_00674e40() ||
-                         apPack->FUN_0041ca90() == 0x18 || apPack->FUN_0041ca90() == 0x17))
+    if (apPack != 0 && ((apPack->IsMustComplete_00674d40() && apPack->GetPackType_Class() != 1) || apPack->IsFlag10000Set() ||
+                         apPack->GetPackType_Class() == 0x18 || apPack->GetPackType_Class() == 0x17))
     {
         return;
     }
-    Extra_00432870* extra = reinterpret_cast<Extra_00432870*>(GetExtraData(0x19));
+    ExtraPackage_Extra* extra = reinterpret_cast<ExtraPackage_Extra*>(GetExtraData(0x19));
     if (apPack != 0)
     {
         if (extra == 0)
         {
-            extra = new Extra_00432870(apPack, aiIndex, apRef, abcomplete, abactivated, abDoneOnce);
+            extra = new ExtraPackage_Extra(apPack, aiIndex, apRef, abcomplete, abactivated, abDoneOnce);
             AddExtra(reinterpret_cast<BSExtraData*>(extra));
         }
         else
@@ -13630,30 +13746,30 @@ void FUN_0041c930_shell::AllocateStorage_0041c930(Package_0041c930* apPack, unsi
     }
 }
 
-struct FUN_0041cb40_extra
+struct ExtraDataList_extra
 {
     BSExtraData base;
     void* unk0C;
     void* unk10;
 };
 
-struct FUN_0041cb40_shell : public ExtraDataList
+struct GetPackageExtraIndex_Class : public ExtraDataList
 {
     void* ExtraDataList_GetPackageExtraIndex();
 };
 
 // Returns the unk10 value of the extra data entry with type 0x19, or null if it is absent.
 // @fnv 0x0041cb40
-// src: COMMUNITY 0x0041cb40
+// src: XBOX_RETAIL_PDB 0x0041cb40
 // pdb: ExtraDataList::GetPackageExtraIndex | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-void* FUN_0041cb40_shell::ExtraDataList_GetPackageExtraIndex()
+void* GetPackageExtraIndex_Class::ExtraDataList_GetPackageExtraIndex()
 {
     BSExtraData* pExtra = GetExtraData(0x19);
 
     if (pExtra)
     {
-        return reinterpret_cast<FUN_0041cb40_extra*>(pExtra)->unk10;
+        return reinterpret_cast<ExtraDataList_extra*>(pExtra)->unk10;
     }
     else
     {
@@ -13661,19 +13777,19 @@ void* FUN_0041cb40_shell::ExtraDataList_GetPackageExtraIndex()
     }
 }
 
-class FUN_0041cba0_class
+class GetPackageExtraComplete_Class
 {
   public:
     void* BaseExtraList_GetExtraData(int);
     char ExtraDataList_GetPackageExtraComplete();
 };
 
-// Calls FUN_00410220 with 0x19 and returns the char at offset 0x18 of the result, or 0 if null.
+// Calls GetExtraData with 0x19 and returns the char at offset 0x18 of the result, or 0 if null.
 // @fnv 0x0041cba0
-// src: COMMUNITY 0x0041cba0
+// src: XBOX_RETAIL_PDB 0x0041cba0
 // pdb: ExtraDataList::GetPackageExtraComplete | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-char FUN_0041cba0_class::ExtraDataList_GetPackageExtraComplete()
+char GetPackageExtraComplete_Class::ExtraDataList_GetPackageExtraComplete()
 {
     void* p = BaseExtraList_GetExtraData(0x19);
     if (p)
@@ -13682,7 +13798,7 @@ char FUN_0041cba0_class::ExtraDataList_GetPackageExtraComplete()
         return 0;
 }
 
-// FUN_0041cc00 : ExtraDataList helper.
+// GetPackageExtraActivate : ExtraDataList helper.
 //
 // Looks up the extra data record of type 0x19 on `this` and returns the
 // boolean flag stored at offset 0x19 of that record (0 when the record is
@@ -13704,7 +13820,7 @@ struct ExtraFlagData
     unsigned char bFlag;
 };
 
-struct FUN_0041cc00_cls : public BaseExtraList
+struct GetPackageExtraActivate_Class : public BaseExtraList
 {
     ExtraFlagData* GetExtraDataByType(unsigned char type);
     unsigned char ExtraDataList_GetPackageExtraActivate();
@@ -13712,10 +13828,10 @@ struct FUN_0041cc00_cls : public BaseExtraList
 
 // Looks up the extra data of type 0x19 and returns its bFlag byte, or 0 if it is absent.
 // @fnv 0x0041cc00
-// src: COMMUNITY 0x0041cc00
+// src: XBOX_RETAIL_PDB 0x0041cc00
 // pdb: ExtraDataList::GetPackageExtraActivate | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-unsigned char FUN_0041cc00_cls::ExtraDataList_GetPackageExtraActivate()
+unsigned char GetPackageExtraActivate_Class::ExtraDataList_GetPackageExtraActivate()
 {
     ExtraFlagData* pExtra = GetExtraDataByType(0x19);
     if (pExtra != 0)
@@ -13735,7 +13851,7 @@ class Unit_59097dfe3b9e
     int BaseExtraList_GetExtraData(int arg);
 };
 
-// Reads a value via FUN_00410220(0x19) and returns the byte at offset 0x1a, or 0 if the value is null.
+// Reads a value via GetExtraData(0x19) and returns the byte at offset 0x1a, or 0 if the value is null.
 // @fnv 0x0041cc30
 // src: XBOX_RETAIL_PDB 0x0041cc30
 // pdb: ExtraDataList::GetPackageExtraDoneOnce | ExtraDataList.obj | retail, call graph, high
@@ -13749,9 +13865,9 @@ char Unit_59097dfe3b9e::ExtraDataList_GetPackageExtraDoneOnce()
         return 0;
 }
 
-// FUN_0041cc60: looks up the extra data of type 0x19 on the list and,
+// RemovePackageExtra: looks up the extra data of type 0x19 on the list and,
 // if it is present, hands it to the list for further processing.
-struct FUN_0041cc60_cls
+struct RemovePackageExtra_Class
 {
     void* BaseExtraList_GetExtraData(int code);
     void BaseExtraList_RemoveExtra(void* extra, bool flag);
@@ -13759,10 +13875,10 @@ struct FUN_0041cc60_cls
 };
 
 // @fnv 0x0041cc60
-// src: XBOX_PDB 0x0041cc60
+// src: XBOX_RETAIL_PDB 0x0041cc60
 // pdb: ExtraDataList::RemovePackageExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-void FUN_0041cc60_cls::ExtraDataList_RemovePackageExtra()
+void RemovePackageExtra_Class::ExtraDataList_RemovePackageExtra()
 {
     void* pExtra = this->BaseExtraList_GetExtraData(0x19);
     if (pExtra != 0)
@@ -13771,10 +13887,10 @@ void FUN_0041cc60_cls::ExtraDataList_RemovePackageExtra()
     }
 }
 
-struct Extra00432aa0 : public LegacyExtraData
+struct ExtraPlayerCrimeList_Extra : public LegacyExtraData
 {
     void* pList;
-    Extra00432aa0(void* item);
+    ExtraPlayerCrimeList_Extra(void* item);
 };
 
 struct ListHelper
@@ -13789,15 +13905,16 @@ struct BaseExtraList_shell : public BaseExtraList
 
 // Gets the extra data of type 0x35; if absent creates it from item and adds it, otherwise inserts item at the head of its list.
 // @fnv 0x0041ce50
+// src: XBOX_DEBUG_PDB 0x0041ce50
 // pdb: ExtraDataList::AddToPlayerCrimeList | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: apCrime, afTimeStamp
 // pdb locals: pExtra
 void BaseExtraList_shell::AddOrCreateExtraItem(void* item, int unused)
 {
-    Extra00432aa0* pExtra = (Extra00432aa0*)GetExtraData(0x35);
+    ExtraPlayerCrimeList_Extra* pExtra = (ExtraPlayerCrimeList_Extra*)GetExtraData(0x35);
     if (!pExtra)
     {
-        pExtra = new Extra00432aa0(item);
+        pExtra = new ExtraPlayerCrimeList_Extra(item);
         AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
     }
     else
@@ -13811,17 +13928,17 @@ struct ExtraData_0x2f : public LegacyExtraData
     int unk0C;
 };
 
-struct FUN_0041d360_shell : public ExtraDataList
+struct GetExtraLevelItemIndex_Class : public ExtraDataList
 {
     int ExtraDataList_GetExtraLevelItemIndex();
 };
 
 // Returns unk0C from the extra data of type 0x2f, or -1 if it is absent.
 // @fnv 0x0041d360
-// src: COMMUNITY 0x0041d360
+// src: XBOX_RETAIL_PDB 0x0041d360
 // pdb: ExtraDataList::GetExtraLevelItemIndex | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-int FUN_0041d360_shell::ExtraDataList_GetExtraLevelItemIndex()
+int GetExtraLevelItemIndex_Class::ExtraDataList_GetExtraLevelItemIndex()
 {
     ExtraData_0x2f* pExtra = (ExtraData_0x2f*)GetExtraData(0x2f);
     if (pExtra)
@@ -13834,38 +13951,38 @@ int FUN_0041d360_shell::ExtraDataList_GetExtraLevelItemIndex()
     }
 }
 
-struct FUN_0041db30_Class
+struct IsFlagSet_Class
 {
     bool IsFlagSet();
 };
 
-struct FUN_00410220_Class
+struct GetExtraData_Class
 {
-    FUN_0041db30_Class* GetExtraData(unsigned char);
+    IsFlagSet_Class* GetExtraData(unsigned char);
 };
 
-struct FUN_0041db00_Class
+struct IsEnableStateInverse_Class
 {
     bool ExtraDataList_IsEnableStateInverse();
 };
 
-FUN_0041db30_Class* FUN_00410220_Class::GetExtraData(unsigned char)
+IsFlagSet_Class* GetExtraData_Class::GetExtraData(unsigned char)
 {
     return 0;
 }
 
-bool FUN_0041db30_Class::IsFlagSet()
+bool IsFlagSet_Class::IsFlagSet()
 {
     return false;
 }
 
 // @fnv 0x0041db00
-// src: XBOX_PDB 0x0041db00
+// src: XBOX_RETAIL_PDB 0x0041db00
 // pdb: ExtraDataList::IsEnableStateInverse | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-bool FUN_0041db00_Class::ExtraDataList_IsEnableStateInverse()
+bool IsEnableStateInverse_Class::ExtraDataList_IsEnableStateInverse()
 {
-    FUN_0041db30_Class* extra = ((FUN_00410220_Class*)this)->GetExtraData(0x37);
+    IsFlagSet_Class* extra = ((GetExtraData_Class*)this)->GetExtraData(0x37);
     if (extra != 0)
     {
         return extra->IsFlagSet();
@@ -13873,68 +13990,68 @@ bool FUN_0041db00_Class::ExtraDataList_IsEnableStateInverse()
     return false;
 }
 
-namespace fnv_0041dbd0 {
-struct FUN_0041dc00_Class
+namespace fnv_ShouldPopInWhenEnabledByParent {
+struct SetPopInWhenEnabledByParent_Class
 {
     bool IsFlag2Set();
 };
 
-struct FUN_00410220_Class
+struct GetExtraData_Class
 {
-    FUN_0041dc00_Class* GetExtraData(unsigned char);
+    SetPopInWhenEnabledByParent_Class* GetExtraData(unsigned char);
 };
 
-struct FUN_0041dbd0_Class
+struct ShouldPopInWhenEnabledByParent_Class
 {
     bool ExtraDataList_ShouldPopInWhenEnabledByParent();
 };
 
-FUN_0041dc00_Class* __thiscall FUN_00410220_Class::GetExtraData(unsigned char)
+SetPopInWhenEnabledByParent_Class* __thiscall GetExtraData_Class::GetExtraData(unsigned char)
 {
     return 0;
 }
 
-bool __thiscall FUN_0041dc00_Class::IsFlag2Set()
+bool __thiscall SetPopInWhenEnabledByParent_Class::IsFlag2Set()
 {
     return false;
 }
 
 // @fnv 0x0041dbd0
-// src: COMMUNITY 0x0041dbd0
+// src: XBOX_RETAIL_PDB 0x0041dbd0
 // pdb: ExtraDataList::ShouldPopInWhenEnabledByParent | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-bool __thiscall FUN_0041dbd0_Class::ExtraDataList_ShouldPopInWhenEnabledByParent()
+bool __thiscall ShouldPopInWhenEnabledByParent_Class::ExtraDataList_ShouldPopInWhenEnabledByParent()
 {
-    FUN_0041dc00_Class* extra = ((FUN_00410220_Class*)this)->GetExtraData(0x37);
+    SetPopInWhenEnabledByParent_Class* extra = ((GetExtraData_Class*)this)->GetExtraData(0x37);
     if (extra != 0)
     {
         return extra->IsFlag2Set();
     }
     return false;
 }
-}  // namespace fnv_0041dbd0
+}  // namespace fnv_ShouldPopInWhenEnabledByParent
 
-// FUN_0041dc20: looks up extra data of type 0x37 and reports its flag bit.
-struct S_0041dc50_Cls
+// ShouldPopOutWhenDisabledByParent: looks up extra data of type 0x37 and reports its flag bit.
+struct SetPopOutWhenDisabledByParent_Class
 {
     bool IsFlag4Set();
 };
 
-// Stand-in for the class owning FUN_00410220 (the type-lookup helper).
-struct S_0041dc20_Cls
+// Stand-in for the class owning GetExtraData (the type-lookup helper).
+struct ShouldPopOutWhenDisabledByParent_Class
 {
-    S_0041dc50_Cls* BaseExtraList_GetExtraData(unsigned char type);
+    SetPopOutWhenDisabledByParent_Class* BaseExtraList_GetExtraData(unsigned char type);
     bool ExtraDataList_ShouldPopOutWhenDisabledByParent();
 };
 
-// Looks up extra data of type 0x37 via FUN_00410220 and returns the result of IsFlag4Set on it, or false if absent.
+// Looks up extra data of type 0x37 via GetExtraData and returns the result of IsFlag4Set on it, or false if absent.
 // @fnv 0x0041dc20
-// src: COMMUNITY 0x0041dc20
+// src: XBOX_RETAIL_PDB 0x0041dc20
 // pdb: ExtraDataList::ShouldPopOutWhenDisabledByParent | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-bool S_0041dc20_Cls::ExtraDataList_ShouldPopOutWhenDisabledByParent()
+bool ShouldPopOutWhenDisabledByParent_Class::ExtraDataList_ShouldPopOutWhenDisabledByParent()
 {
-    S_0041dc50_Cls* pExtra = this->BaseExtraList_GetExtraData(0x37);
+    SetPopOutWhenDisabledByParent_Class* pExtra = this->BaseExtraList_GetExtraData(0x37);
     if (pExtra)
     {
         return pExtra->IsFlag4Set();
@@ -13982,7 +14099,7 @@ class E000ExtraDataList
 
 // Ensures the type 0x3a extra exists, creating and adding it if needed, then adds pkItem to its item list when not already present.
 // @fnv 0x0041e000
-// src: XBOX_PDB 0x0041e000
+// src: XBOX_RETAIL_PDB 0x0041e000
 // pdb: ExtraDataList::AddDroppedItem | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apItem
 // pdb locals: pextra
@@ -14001,35 +14118,35 @@ void E000ExtraDataList::ExtraDataList_AddDroppedItem(E000Item* apItem)
     }
 }
 
-namespace fnv_0041e7b0 {
-struct FUN_00433a00_t
+namespace fnv_GetActivateData {
+struct GetData_Class
 {
     void* ExtraActivateRef_GetData(void*);
 };
 
-struct FUN_0041e7b0_cls
+struct GetActivateData_Class
 {
     void* BaseExtraList_GetExtraData(int type);
     void* ExtraDataList_GetActivateData(void* apRef);
 };
 
 // @fnv 0x0041e7b0
-// src: COMMUNITY 0x0041e7b0
+// src: XBOX_RETAIL_PDB 0x0041e7b0
 // pdb: ExtraDataList::GetActivateData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pextra
-void* FUN_0041e7b0_cls::ExtraDataList_GetActivateData(void* apRef)
+void* GetActivateData_Class::ExtraDataList_GetActivateData(void* apRef)
 {
-    FUN_00433a00_t* p = (FUN_00433a00_t*)BaseExtraList_GetExtraData(0x53);
+    GetData_Class* p = (GetData_Class*)BaseExtraList_GetExtraData(0x53);
     if (p)
     {
         return p->ExtraActivateRef_GetData(apRef);
     }
     return 0;
 }
-}  // namespace fnv_0041e7b0
+}  // namespace fnv_GetActivateData
 
-extern "C" char DAT_01011584[];
+extern "C" char g_emptyTopicInfoPrompt_01011584[];
 
 class EcHolderObj
 {
@@ -14038,19 +14155,19 @@ class EcHolderObj
     void Notify(char* s);
 };
 
-class FUN_0041ec80_cls
+class GetActivateTextOverride_Class
 {
   public:
     char* Find(int id);
     EcHolderObj* ExtraDataList_GetActivateTextOverride(EcHolderObj* h);
 };
 
-// Looks up entry 0x53; if found, adds entry+0x18 to h, otherwise calls h->Notify with DAT_01011584, and returns h.
+// Looks up entry 0x53; if found, adds entry+0x18 to h, otherwise calls h->Notify with g_emptyTopicInfoPrompt_01011584, and returns h.
 // @fnv 0x0041ec80
-// src: COMMUNITY 0x0041ec80
+// src: XBOX_RETAIL_PDB 0x0041ec80
 // pdb: ExtraDataList::GetActivateTextOverride | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-EcHolderObj* FUN_0041ec80_cls::ExtraDataList_GetActivateTextOverride(EcHolderObj* apHolder)
+EcHolderObj* GetActivateTextOverride_Class::ExtraDataList_GetActivateTextOverride(EcHolderObj* apHolder)
 {
     unsigned int flags2 = 0;
     char* entry = Find(0x53);
@@ -14060,7 +14177,7 @@ EcHolderObj* FUN_0041ec80_cls::ExtraDataList_GetActivateTextOverride(EcHolderObj
         flags2 |= 1;
         return apHolder;
     }
-    apHolder->Notify(DAT_01011584);
+    apHolder->Notify(g_emptyTopicInfoPrompt_01011584);
     flags2 |= 1;
     return apHolder;
 }
@@ -14087,7 +14204,7 @@ struct RefFlagExtraList : public BaseExtraList
 };
 
 // @fnv 0x0041f1a0
-// src: COMMUNITY 0x0041f1a0
+// src: XBOX_RETAIL_PDB 0x0041f1a0
 // pdb: ExtraDataList::SetReflectedByRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef, bValue
 // pdb locals: pextra, preflist
@@ -14133,17 +14250,17 @@ void RefFlagExtraList::ExtraDataList_SetReflectedByRef(TESObjectREFR* apRef, boo
     }
 }
 
-struct FUN_0041f7e0_cls
+struct GetWaterLightRefs_Class
 {
     int* BaseExtraList_GetExtraData(int code);
     int* ExtraDataList_GetWaterLightRefs();
 };
 
 // @fnv 0x0041f7e0
-// src: COMMUNITY 0x0041f7e0
+// src: XBOX_RETAIL_PDB 0x0041f7e0
 // pdb: ExtraDataList::GetWaterLightRefs | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-int* FUN_0041f7e0_cls::ExtraDataList_GetWaterLightRefs()
+int* GetWaterLightRefs_Class::ExtraDataList_GetWaterLightRefs()
 {
     int* pBuffer = BaseExtraList_GetExtraData(0x84);
     if (pBuffer)
@@ -14152,7 +14269,7 @@ int* FUN_0041f7e0_cls::ExtraDataList_GetWaterLightRefs()
 }
 
 struct TESObjectREFR;
-struct RefList41f940
+struct BSSimpleList_VATS_COMMAND_RefList
 {
     void* item;
     void* next;
@@ -14161,11 +14278,11 @@ struct RefList41f940
     void Remove(TESObjectREFR*&);
     bool IsEmpty() const;
 };
-struct Remover41f940
+struct BaseExtraList_Remover
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
 };
-struct FUN_0041f940_shell : BaseExtraList
+struct AddOrRemoveRef_Class : BaseExtraList
 {
     void AddOrRemoveRef(TESObjectREFR* apRef, bool abAdd);
 };
@@ -14174,12 +14291,12 @@ struct FUN_0041f940_shell : BaseExtraList
 // pdb: ExtraDataList::SetLitWaterRef | ExtraDataList.obj | retail, object-file run extension, low
 // pdb params: apRef, bValue
 // pdb locals: pextra, preflist
-void FUN_0041f940_shell::AddOrRemoveRef(TESObjectREFR* apRef, bool abAdd)
+void AddOrRemoveRef_Class::AddOrRemoveRef(TESObjectREFR* apRef, bool abAdd)
 {
     ExtraLitWaterRefs* pExtra = (ExtraLitWaterRefs*)GetExtraData(0x85);
     if (pExtra)
     {
-        RefList41f940* pList = reinterpret_cast<RefList41f940*>(&pExtra->kRefs);
+        BSSimpleList_VATS_COMMAND_RefList* pList = reinterpret_cast<BSSimpleList_VATS_COMMAND_RefList*>(&pExtra->kRefs);
         if (abAdd)
         {
             if (!pList->IsInList(apRef))
@@ -14189,8 +14306,8 @@ void FUN_0041f940_shell::AddOrRemoveRef(TESObjectREFR* apRef, bool abAdd)
         else
         {
             pList->Remove(apRef);
-            if (reinterpret_cast<RefList41f940*>(&pExtra->kRefs)->IsEmpty())
-                ((Remover41f940*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
+            if (reinterpret_cast<BSSimpleList_VATS_COMMAND_RefList*>(&pExtra->kRefs)->IsEmpty())
+                ((BaseExtraList_Remover*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
             return;
         }
     }
@@ -14198,89 +14315,90 @@ void FUN_0041f940_shell::AddOrRemoveRef(TESObjectREFR* apRef, bool abAdd)
     {
         pExtra = new ExtraLitWaterRefs();
         AddExtra(reinterpret_cast<BSExtraData*>(pExtra));
-        reinterpret_cast<RefList41f940*>(&pExtra->kRefs)->AddHead(apRef);
+        reinterpret_cast<BSSimpleList_VATS_COMMAND_RefList*>(&pExtra->kRefs)->AddHead(apRef);
     }
 }
 
-class FUN_0041fb50_sub
+class DestroyExtraPrimitive_sub
 {
   public:
     virtual int unk00(int);
 };
 
-class FUN_0041fb50_base
+class BSExtraData_base
 {
   public:
     virtual void unk00();
-    ~FUN_0041fb50_base();
+    ~BSExtraData_base();
 };
 
-class FUN_0041fb50_cls : public FUN_0041fb50_base
+class ExtraPrimitive_View : public BSExtraData_base
 {
   public:
     unsigned int unk04;
     unsigned int unk08;
-    FUN_0041fb50_sub* m_0c;
-    virtual ~FUN_0041fb50_cls();
+    DestroyExtraPrimitive_sub* m_0c;
+    virtual ~ExtraPrimitive_View();
 };
 
 // Destructor that takes the sub-object stored in m_0c and, if non-null, calls its virtual unk00 with argument 1.
 // @fnv 0x0041fb50
+// src: GUESS 0x0041fb50 (confidence: medium)
 // pdb: ExtraDataList::AddPrimitive | ExtraDataList.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ExtraPrimitive::~ExtraPrimitive
 // pdb params: apPrimitive
 // pdb locals: pextra
-FUN_0041fb50_cls::~FUN_0041fb50_cls()
+ExtraPrimitive_View::~ExtraPrimitive_View()
 {
-    FUN_0041fb50_sub* s = this->m_0c;
-    FUN_0041fb50_sub* p = s;
+    DestroyExtraPrimitive_sub* s = this->m_0c;
+    DestroyExtraPrimitive_sub* p = s;
     p ? p->unk00(1) : 0;
 }
 
-struct S_0041fe10_VB
+struct ExtraPatrolRefData_VB
 {
     int unk00;
 };
-struct S_0041fe10_Item : virtual S_0041fe10_VB
+struct ExtraPatrolRefData_Item : virtual ExtraPatrolRefData_VB
 {
     int unk04;
-    ~S_0041fe10_Item();
+    ~ExtraPatrolRefData_Item();
 };
-struct S_0041fe10_Owner
+struct ExtraPatrolRefData_Owner
 {
     int unk00;
     int unk04;
     int unk08;
-    S_0041fe10_Item* unk0c;
-    void ReleaseStorage_0041fe10();
+    ExtraPatrolRefData_Item* unk0c;
+    void Clear();
 };
 // Deletes the item held in unk0c if present, then sets unk0c to null.
 // @fnv 0x0041fe10
-// src: GUESS 0x0041fe10 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0041fe10
 // pdb: ExtraPatrolRefData::Clear | ExtraDataList.obj | debug, object-file gap fill, medium
-void S_0041fe10_Owner::ReleaseStorage_0041fe10()
+void ExtraPatrolRefData_Owner::Clear()
 {
     if (unk0c)
         delete unk0c;
     unk0c = 0;
 }
 
-struct FUN_0041ffb0_Obj
+struct ExtraOcclusionPlaneRefData_Compare_Class
 {
     void* unk00;
     int unk04;
     int unk08;
     int* unk0C;
 
-    bool __thiscall ExtraOcclusionPlaneRefData_Compare(FUN_0041ffb0_Obj* arg);
+    bool __thiscall ExtraOcclusionPlaneRefData_Compare(ExtraOcclusionPlaneRefData_Compare_Class* arg);
 };
 
 // Returns false if both objects' unk0C pointers are null or all four pointed-to ints match; otherwise returns true.
 // @fnv 0x0041ffb0
 // src: XBOX_PDB 0x0041ffb0
-bool __thiscall FUN_0041ffb0_Obj::ExtraOcclusionPlaneRefData_Compare(FUN_0041ffb0_Obj* apOther)
+bool __thiscall ExtraOcclusionPlaneRefData_Compare_Class::ExtraOcclusionPlaneRefData_Compare(ExtraOcclusionPlaneRefData_Compare_Class* apOther)
 {
-    FUN_0041ffb0_Obj* pOther = apOther;
+    ExtraOcclusionPlaneRefData_Compare_Class* pOther = apOther;
 
     if (this->unk0C == 0 && pOther->unk0C == 0)
     {
@@ -14303,31 +14421,32 @@ bool __thiscall FUN_0041ffb0_Obj::ExtraOcclusionPlaneRefData_Compare(FUN_0041ffb
     return false;
 }
 
-class FUN_00420060_base
+class ExtraOcclusionPlaneRefData_base
 {
   public:
     virtual void v00();
-    ~FUN_00420060_base();
+    ~ExtraOcclusionPlaneRefData_base();
     int unk04;
 };
 
 // ExtraOcclusionPlaneRefData.h lacks Reset and a comparison override; retain
 // its remaining constructor/comparison/destructor helpers until those are shared.
-class FUN_00420060_cls : public FUN_00420060_base
+class ExtraOcclusionPlaneRefData_View : public ExtraOcclusionPlaneRefData_base
 {
   public:
     void Reset();
-    virtual ~FUN_00420060_cls();
+    virtual ~ExtraOcclusionPlaneRefData_View();
 };
 
 // @fnv 0x00420060
+// src: XBOX_DEBUG_PDB 0x00420060
 // pdb: ExtraOcclusionPlaneRefData::~ExtraOcclusionPlaneRefData | ExtraDataList.obj | debug, object-file gap fill, medium
-FUN_00420060_cls::~FUN_00420060_cls()
+ExtraOcclusionPlaneRefData_View::~ExtraOcclusionPlaneRefData_View()
 {
     Reset();
 }
 
-struct FUN_00420100_holder
+struct GetOcclusionPlaneLinkedRefData_holder
 {
     int unk00;
     int unk04;
@@ -14335,22 +14454,23 @@ struct FUN_00420100_holder
     int m_0c;
 };
 
-struct FUN_00420100_cls
+struct GetOcclusionPlaneLinkedRefData_Class
 {
     int unk00;
     int unk04;
 
-    FUN_00420100_holder* Lookup(int key);
+    GetOcclusionPlaneLinkedRefData_holder* Lookup(int key);
     int GetValue76();
 };
 
 // Looks up the entry for key 0x76 and returns its m_0c field, or 0 if not found.
 // @fnv 0x00420100
+// src: XBOX_RETAIL_PDB 0x00420100
 // pdb: ExtraDataList::GetOcclusionPlaneLinkedRefData | ExtraDataList.obj | retail, object-file run extension, high
 // pdb locals: pextra
-int FUN_00420100_cls::GetValue76()
+int GetOcclusionPlaneLinkedRefData_Class::GetValue76()
 {
-    FUN_00420100_holder* p = Lookup(0x76);
+    GetOcclusionPlaneLinkedRefData_holder* p = Lookup(0x76);
     if (p != 0)
     {
         return p->m_0c;
@@ -14366,7 +14486,7 @@ struct PtrArrayHolder
     void* m_entries[1];
 };
 
-struct FUN_00420130_cls
+struct GetLinkedPlaneRef_Class
 {
     PtrArrayHolder* GetValue76();
     void* ExtraDataList_GetLinkedPlaneRef(int aiEdge);
@@ -14374,11 +14494,11 @@ struct FUN_00420130_cls
 
 // Returns the entry at index from the array holder obtained via GetValue76, or null if the holder is null.
 // @fnv 0x00420130
-// src: COMMUNITY 0x00420130
+// src: XBOX_RETAIL_PDB 0x00420130
 // pdb: ExtraDataList::GetLinkedPlaneRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aiEdge
 // pdb locals: pdata
-void* FUN_00420130_cls::ExtraDataList_GetLinkedPlaneRef(int aiEdge)
+void* GetLinkedPlaneRef_Class::ExtraDataList_GetLinkedPlaneRef(int aiEdge)
 {
     PtrArrayHolder* holder = GetValue76();
     if (holder == 0)
@@ -14388,25 +14508,26 @@ void* FUN_00420130_cls::ExtraDataList_GetLinkedPlaneRef(int aiEdge)
     return holder->m_entries[aiEdge];
 }
 
-struct FUN_004203b0_Base
+struct DestroyOcclusionPlaneRefData_Base
 {
-    virtual ~FUN_004203b0_Base();
+    virtual ~DestroyOcclusionPlaneRefData_Base();
 };
 
-struct FUN_004203b0 : FUN_004203b0_Base
+struct ExtraPortalRefData_View : DestroyOcclusionPlaneRefData_Base
 {
     void ExtraOcclusionPlaneRefData_Clear();
-    virtual ~FUN_004203b0();
+    virtual ~ExtraPortalRefData_View();
 };
 
-// Destructor that calls FUN_004200c0 before the object is destroyed.
+// Destructor that calls Clear before the object is destroyed.
 // @fnv 0x004203b0
-FUN_004203b0::~FUN_004203b0()
+// src: GUESS 0x004203b0 (confidence: high)
+ExtraPortalRefData_View::~ExtraPortalRefData_View()
 {
     ExtraOcclusionPlaneRefData_Clear();
 }
 
-struct C420410ExtraData
+struct GetPortalLinkedRefData_ExtraData
 {
     int unk00;
     int unk04;
@@ -14414,137 +14535,138 @@ struct C420410ExtraData
     int m_iValue;
 };
 
-struct C420410ExtraList
+struct BaseExtraList_ExtraList
 {
     int unk00;
 
-    C420410ExtraData* GetByType(unsigned char ucType);
+    GetPortalLinkedRefData_ExtraData* GetByType(unsigned char ucType);
     int ExtraDataList_GetPortalLinkedRefData();
 };
 
 // Looks up the extra data entry of type 0x77 and returns its m_iValue, or 0 if none exists.
 // @fnv 0x00420410
-// src: XBOX_PDB 0x00420410
+// src: XBOX_RETAIL_PDB 0x00420410
 // pdb: ExtraDataList::GetPortalLinkedRefData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-int C420410ExtraList::ExtraDataList_GetPortalLinkedRefData()
+int BaseExtraList_ExtraList::ExtraDataList_GetPortalLinkedRefData()
 {
-    C420410ExtraData* pkExtra = GetByType(0x77);
+    GetPortalLinkedRefData_ExtraData* pkExtra = GetByType(0x77);
     if (pkExtra)
         return pkExtra->m_iValue;
     else
         return 0;
 }
 
-struct S_00420530_Node
+struct ExtraRoomRefData_Node
 {
     int* unk00;
-    S_00420530_Node* unk04;
-    int* FUN_006815c0();
-    S_00420530_Node* FUN_00726070();
+    ExtraRoomRefData_Node* unk04;
+    int* GetItem_Class_006815c0();
+    ExtraRoomRefData_Node* BSstrcat_00726070();
 };
 
-struct S_00420530_Data
+struct ExtraRoomRefData_Data
 {
     int unk00;
     int unk04;
-    S_00420530_Node unk08;
+    ExtraRoomRefData_Node unk08;
     unsigned char unk10;
 };
 
-struct S_00420530_Cls
+struct ExtraRoomRefData_View
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00420530_Data* unk0c;
+    ExtraRoomRefData_Data* unk0c;
 
-    bool ExtraRoomRefData_Compare(S_00420530_Cls* apCompare);
+    bool ExtraRoomRefData_Compare(ExtraRoomRefData_View* apCompare);
 };
 
 // @fnv 0x00420530
-// src: XBOX_PDB 0x00420530
+// src: XBOX_DEBUG_PDB 0x00420530
 // pdb: ExtraRoomRefData::Compare | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: plist1, plist2, potherExtra
-bool S_00420530_Cls::ExtraRoomRefData_Compare(S_00420530_Cls* apCompare)
+bool ExtraRoomRefData_View::ExtraRoomRefData_Compare(ExtraRoomRefData_View* apCompare)
 {
-    S_00420530_Cls* o4 = apCompare;
+    ExtraRoomRefData_View* o4 = apCompare;
     if (!this->unk0c && !o4->unk0c)
         return false;
     if (!this->unk0c || !o4->unk0c)
         return true;
     if (this->unk0c->unk10 ^ o4->unk0c->unk10)
         return true;
-    S_00420530_Node* a2 = &this->unk0c->unk08;
-    S_00420530_Node* b = &o4->unk0c->unk08;
+    ExtraRoomRefData_Node* a2 = &this->unk0c->unk08;
+    ExtraRoomRefData_Node* b = &o4->unk0c->unk08;
     while (a2 && b)
     {
-        if (*a2->FUN_006815c0() != *b->FUN_006815c0())
+        if (*a2->GetItem_Class_006815c0() != *b->GetItem_Class_006815c0())
             return true;
-        a2 = a2->FUN_00726070();
-        b = b->FUN_00726070();
+        a2 = a2->BSstrcat_00726070();
+        b = b->BSstrcat_00726070();
     }
     if (a2 || b)
         return true;
     return false;
 }
 
-struct Base_420630
+struct BSExtraData_Base
 {
-    virtual ~Base_420630();
+    virtual ~BSExtraData_Base();
     int unk04;
     int unk08;
 };
 
-class FUN_00420630_cls : public Base_420630
+class ExtraRoomRefData_Class : public BSExtraData_Base
 {
   public:
     int unk0C;
     void ExtraRoomRefData_Clear();
 
-    virtual ~FUN_00420630_cls();
+    virtual ~ExtraRoomRefData_Class();
 };
 
-// Destructor that calls FUN_00420690 before the base destructor runs.
+// Destructor that calls Clear before the base destructor runs.
 // @fnv 0x00420630
+// src: XBOX_DEBUG_PDB 0x00420630
 // pdb: ExtraRoomRefData::~ExtraRoomRefData | ExtraDataList.obj | debug, object-file gap fill, medium
-FUN_00420630_cls::~FUN_00420630_cls()
+ExtraRoomRefData_Class::~ExtraRoomRefData_Class()
 {
     ExtraRoomRefData_Clear();
 }
 
-struct FUN_00420690_tex
+struct ExtraRoomRefData_tex
 {
-    int FUN_004206e0(unsigned int flags);
+    int DestroyRoomLinkedRefData_Class(unsigned int flags);
 };
 
-struct FUN_00420690_cls
+struct Clear_Class
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00420690_tex* m_0c;
+    ExtraRoomRefData_tex* m_0c;
     void ExtraRoomRefData_Clear();
 };
 
 // @fnv 0x00420690
-// src: XBOX_PDB 0x00420690
+// src: XBOX_RETAIL_PDB 0x00420690
 // pdb: ExtraRoomRefData::Clear | ExtraDataList.obj | retail, upstream name already matches, high
-void FUN_00420690_cls::ExtraRoomRefData_Clear()
+void Clear_Class::ExtraRoomRefData_Clear()
 {
-    FUN_00420690_tex* copy;
-    FUN_00420690_tex* tmp;
+    ExtraRoomRefData_tex* copy;
+    ExtraRoomRefData_tex* tmp;
     if (m_0c != 0)
     {
         copy = m_0c;
         tmp = copy;
-        tmp != 0 ? tmp->FUN_004206e0(1) : 0;
+        tmp != 0 ? tmp->DestroyRoomLinkedRefData_Class(1) : 0;
     }
     m_0c = 0;
 }
 
-struct FUN_00420870_sub
+struct ExtraDataList_sub
 {
     int unk00;
     int unk04;
@@ -14553,30 +14675,31 @@ struct FUN_00420870_sub
     unsigned char bFlag;
 };
 
-struct FUN_00420870_rec
+struct ExtraDataList_rec
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00420870_sub* pSub;
+    ExtraDataList_sub* pSub;
 };
 
-struct FUN_00420870_cls
+struct SetRoomIsMaster_Class
 {
     int unk00;
     int unk04;
-    FUN_00420870_rec* FindRec(int id);
+    ExtraDataList_rec* FindRec(int id);
     void SetFlagOnRecord123(unsigned char bValue);
 };
 
 // Finds the record with id 0x7b and sets its sub-object's bFlag to 0xFF if bValue is nonzero, otherwise 0.
 // @fnv 0x00420870
+// src: XBOX_DEBUG_PDB 0x00420870
 // pdb: ExtraDataList::SetRoomIsMaster | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: abValue
 // pdb locals: pextra
-void FUN_00420870_cls::SetFlagOnRecord123(unsigned char bValue)
+void SetRoomIsMaster_Class::SetFlagOnRecord123(unsigned char bValue)
 {
-    FUN_00420870_rec* rec = FindRec(0x7b);
+    ExtraDataList_rec* rec = FindRec(0x7b);
     if (rec != 0)
     {
         rec->pSub->bFlag = (unsigned char)-((bValue != 0) ? -1 : 0);
@@ -14593,7 +14716,7 @@ struct LocalTemp
     int unk0C;
 };
 
-class FUN_004208b0_cls
+class GetMasterRoom_Class
 {
   public:
     void* BaseExtraList_GetExtraData(int a1);
@@ -14602,12 +14725,12 @@ class FUN_004208b0_cls
     int ExtraDataList_GetMasterRoom();
 };
 
-// Looks up object 0x7b, returns 0 if missing or FUN_00420810 is true, else builds a LocalTemp(0x25) and returns FUN_00420950 on it.
+// Looks up object 0x7b, returns 0 if missing or GetRoomIsMaster is true, else builds a LocalTemp(0x25) and returns GetMasterRoomRecurse on it.
 // @fnv 0x004208b0
-// src: XBOX_PDB 0x004208b0
+// src: XBOX_RETAIL_PDB 0x004208b0
 // pdb: ExtraDataList::GetMasterRoom | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: RoomsTouchedMap, pextra
-int FUN_004208b0_cls::ExtraDataList_GetMasterRoom()
+int GetMasterRoom_Class::ExtraDataList_GetMasterRoom()
 {
     void* p = BaseExtraList_GetExtraData(0x7b);
     if (p == 0)
@@ -14629,8 +14752,8 @@ struct SearchReference
 };
 struct SearchNode
 {
-    SearchReference** FUN_006815c0();
-    SearchNode* FUN_00726070();
+    SearchReference** GetItem_Class_006815c0();
+    SearchNode* BSstrcat_00726070();
 };
 struct RoomData
 {
@@ -14651,7 +14774,7 @@ struct RoomSearch
     SearchReference* ExtraDataList_GetMasterRoomRecurse(VisitedReferences* apRoomsTouchedMap);
 };
 // @fnv 0x00420950
-// src: COMMUNITY 0x00420950
+// src: XBOX_RETAIL_PDB 0x00420950
 // pdb: ExtraDataList::GetMasterRoomRecurse | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRoomsTouchedMap
 // pdb locals: pmaster, pextra, preflist, btest, pref
@@ -14664,17 +14787,17 @@ SearchReference* RoomSearch::ExtraDataList_GetMasterRoomRecurse(VisitedReference
         return 0;
     SearchReference* node = 0;
     extra = &reinterpret_cast<RoomData*>(result->spRoom.m_pObject)->references;
-    while (extra && *extra->FUN_006815c0())
+    while (extra && *extra->GetItem_Class_006815c0())
     {
-        SearchReference* candidate = *extra->FUN_006815c0();
+        SearchReference* candidate = *extra->GetItem_Class_006815c0();
         if (candidate->BSFile_GetDevice()->ExtraDataList_GetRoomIsMaster())
             return candidate;
-        extra = extra->FUN_00726070();
+        extra = extra->BSstrcat_00726070();
     }
     extra = &reinterpret_cast<RoomData*>(result->spRoom.m_pObject)->references;
-    while (extra && *extra->FUN_006815c0())
+    while (extra && *extra->GetItem_Class_006815c0())
     {
-        SearchReference* child = *extra->FUN_006815c0();
+        SearchReference* child = *extra->GetItem_Class_006815c0();
         if (!apRoomsTouchedMap->NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_GetAt(child, &position))
         {
             apRoomsTouchedMap->NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_SetAt(child, position);
@@ -14682,12 +14805,12 @@ SearchReference* RoomSearch::ExtraDataList_GetMasterRoomRecurse(VisitedReference
             if (node)
                 return node;
         }
-        extra = extra->FUN_00726070();
+        extra = extra->BSstrcat_00726070();
     }
     return 0;
 }
 
-struct FUN_00420bc0_Item
+struct ExtraDataList_Item
 {
     int m_00;
     int m_04;
@@ -14695,22 +14818,22 @@ struct FUN_00420bc0_Item
     int* m_0c;
 };
 
-struct FUN_00420bc0_cls
+struct GetPortalLinkedRoomRef_Class
 {
     int unk00;
-    FUN_00420bc0_Item* GetItem(int id);
+    ExtraDataList_Item* GetItem(int id);
     int ExtraDataList_GetPortalLinkedRoomRef(int aiWhich);
 };
 
 // Looks up item 0x77 and returns the value at index idx from its m_0c array, or 0 if the item or array is null.
 // @fnv 0x00420bc0
-// src: COMMUNITY 0x00420bc0
+// src: XBOX_RETAIL_PDB 0x00420bc0
 // pdb: ExtraDataList::GetPortalLinkedRoomRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aiWhich
 // pdb locals: pextra
-int FUN_00420bc0_cls::ExtraDataList_GetPortalLinkedRoomRef(int aiWhich)
+int GetPortalLinkedRoomRef_Class::ExtraDataList_GetPortalLinkedRoomRef(int aiWhich)
 {
-    FUN_00420bc0_Item* item = GetItem(0x77);
+    ExtraDataList_Item* item = GetItem(0x77);
     if (item != 0)
     {
         return item->m_0c != 0 ? item->m_0c[aiWhich] : 0;
@@ -14721,21 +14844,21 @@ int FUN_00420bc0_cls::ExtraDataList_GetPortalLinkedRoomRef(int aiWhich)
     }
 }
 
-extern char DAT_010151f0;
-void __cdecl FormHeapFreeAndLog_00401030(void* pointer);
+extern char ExtraCollisionData_vtable;
+void __cdecl TESFile_FreeDecompressedBuffer(void* pointer);
 
 // @fnv 0x00421160
-// src: GUESS 0x00421160 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00421160
 // pdb: ExtraCollisionData::~ExtraCollisionData | ExtraDataList.obj | debug, object-file gap fill, medium
 void ExtraCollisionData::ReleaseStorage()
 {
-    *reinterpret_cast<void**>(this) = &DAT_010151f0;
+    *reinterpret_cast<void**>(this) = &ExtraCollisionData_vtable;
     void* changes = pCollisionData;
-    FormHeapFreeAndLog_00401030(changes);
+    TESFile_FreeDecompressedBuffer(changes);
     BSExtraData::~BSExtraData();
 }
 
-struct S_004212e0_Class
+struct RemoveActorPackageData_Class
 {
     void* BaseExtraList_GetExtraData(unsigned int size);
     void BaseExtraList_RemoveExtra(void* data, bool flag);
@@ -14744,44 +14867,44 @@ struct S_004212e0_Class
 };
 
 // @fnv 0x004212e0
-// src: XBOX_PDB 0x004212e0
+// src: XBOX_RETAIL_PDB 0x004212e0
 // pdb: ExtraDataList::RemoveActorPackageData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-void S_004212e0_Class::ExtraDataList_RemoveActorPackageData()
+void RemoveActorPackageData_Class::ExtraDataList_RemoveActorPackageData()
 {
     void* data = BaseExtraList_GetExtraData(0x70);
     if (data)
         BaseExtraList_RemoveExtra(data, true);
 }
 
-struct FUN_00422550_child;
+struct ExtraDataList_child;
 
-struct FUN_00422550_owner
+struct ExtraDataList_owner
 {
     unsigned char unk00[0xc];
-    FUN_00422550_child* m_0C;
+    ExtraDataList_child* m_0C;
 };
 
-struct FUN_00422550_child
+struct ExtraDataList_child
 {
     bool BSSimpleList_TESLevSpell_IsInList(int* value);
 };
 
-struct FUN_00422550_cls
+struct HasFollower_Class
 {
-    FUN_00422550_owner* BaseExtraList_GetExtraData(int id);
+    ExtraDataList_owner* BaseExtraList_GetExtraData(int id);
     bool ExtraDataList_HasFollower(int apActor);
 };
 
-// Looks up the owner for id 0x1d and forwards the value to its child's FUN_005f65d0, returning false if no owner is found.
+// Looks up the owner for id 0x1d and forwards the value to its child's IsInList_005f65d0, returning false if no owner is found.
 // @fnv 0x00422550
-// src: XBOX_PDB 0x00422550
+// src: XBOX_RETAIL_PDB 0x00422550
 // pdb: ExtraDataList::HasFollower | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: pextra
-bool FUN_00422550_cls::ExtraDataList_HasFollower(int apActor)
+bool HasFollower_Class::ExtraDataList_HasFollower(int apActor)
 {
-    FUN_00422550_owner* owner = BaseExtraList_GetExtraData(0x1d);
+    ExtraDataList_owner* owner = BaseExtraList_GetExtraData(0x1d);
     if (owner == 0)
     {
         return false;
@@ -14878,7 +15001,7 @@ class B269C0Owner
 };
 
 // @fnv 0x004269c0
-// src: XBOX_PDB 0x004269c0
+// src: XBOX_RETAIL_PDB 0x004269c0
 // pdb: ExtraDataList::RemoveAllSaveableData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aiFlags, apRef
 // pdb locals: bisActor, pcell
@@ -14898,17 +15021,17 @@ void B269C0Owner::ExtraDataList_RemoveAllSaveableData(void* aiFlags, B269C0Ref* 
     }
 }
 
-struct FUN_004047f0_Class
+struct BSStringT_char
 {
     void AssignFromString(const int& value);
 };
 
-void __thiscall FUN_004047f0_Class::AssignFromString(const int& value)
+void __thiscall BSStringT_char::AssignFromString(const int& value)
 {
     (void)value;
 }
 
-struct FUN_004280b0_Class
+struct GetMood_Class
 {
     int unk00;
     int unk04;
@@ -14917,13 +15040,14 @@ struct FUN_004280b0_Class
     int unk10;
     int unk14;
 
-    int CallWithField14(FUN_004047f0_Class* value);
+    int CallWithField14(BSStringT_char* value);
 };
 
 // Calls value->AssignFromString with this->unk14 and returns value as an int.
 // @fnv 0x004280b0
+// src: XBOX_DEBUG_PDB 0x004280b0
 // pdb: ExtraSecuritronFace::GetMood | ExtraDataList.obj | debug, call graph, high
-int __thiscall FUN_004280b0_Class::CallWithField14(FUN_004047f0_Class* value)
+int __thiscall GetMood_Class::CallWithField14(BSStringT_char* value)
 {
     int result = 0;
     value->AssignFromString(this->unk14);
@@ -14949,7 +15073,7 @@ struct ModBlock
 
 // Clears the four byte fields and calls Reset on the m_04 sub-block, then returns this.
 // @fnv 0x0042c470
-// src: XBOX_PDB 0x0042c470
+// src: XBOX_DEBUG_PDB 0x0042c470
 // pdb: DismemberedLimb::DismemberedLimb | ExtraDataList.obj | debug, upstream name already matches, high
 ModBlock* ModBlock::DismemberedLimb_DismemberedLimb()
 {
@@ -14961,36 +15085,37 @@ ModBlock* ModBlock::DismemberedLimb_DismemberedLimb()
     return this;
 }
 
-class FUN_0042cd70_sub
+class ExtraSecuritronFace_sub
 {
   public:
     unsigned int m_00;
     unsigned int m_04;
-    ~FUN_0042cd70_sub();
+    ~ExtraSecuritronFace_sub();
 };
 
-class FUN_0042cd70_base
+class ExtraSecuritronFace_base
 {
   public:
     virtual void Update();
     unsigned int m_04;
     unsigned int m_08;
-    ~FUN_0042cd70_base();
+    ~ExtraSecuritronFace_base();
 };
 
 // ExtraSecuritronFace.h lacks the two member payloads destroyed here.
-class FUN_0042cd70_cls : public FUN_0042cd70_base
+class ExtraSecuritronFace_Class : public ExtraSecuritronFace_base
 {
   public:
-    FUN_0042cd70_sub m_0c;
-    FUN_0042cd70_sub m_14;
-    ~FUN_0042cd70_cls();
+    ExtraSecuritronFace_sub m_0c;
+    ExtraSecuritronFace_sub m_14;
+    ~ExtraSecuritronFace_Class();
 };
 
 // Destructor for the class that destroys its two member sub-objects.
 // @fnv 0x0042cd70
+// src: XBOX_DEBUG_PDB 0x0042cd70
 // pdb: ExtraSecuritronFace::~ExtraSecuritronFace | ExtraDataList.obj | debug, object-file gap fill, medium
-FUN_0042cd70_cls::~FUN_0042cd70_cls()
+ExtraSecuritronFace_Class::~ExtraSecuritronFace_Class()
 {}
 
 // GetExtraByteValue : ExtraDataList helper.
@@ -14999,7 +15124,7 @@ FUN_0042cd70_cls::~FUN_0042cd70_cls()
 // byte stored at offset 0x0c of that record.  When the record is missing the
 // sentinel 0xff is returned instead.
 
-struct FUN_0042de90_cls : public BaseExtraList
+struct GetHotKey_Class : public BaseExtraList
 {
     ExtraHotKey* GetExtraDataByType(int type);
     unsigned char GetExtraByteValue();
@@ -15007,9 +15132,10 @@ struct FUN_0042de90_cls : public BaseExtraList
 
 // Looks up the extra data of type 0x4a and returns its unk0C byte, or 0xff if absent.
 // @fnv 0x0042de90
+// src: XBOX_RETAIL_PDB 0x0042de90
 // pdb: ExtraDataList::GetHotKey | ExtraDataList.obj | retail, call graph, high
 // pdb locals: cvalue, pextra
-unsigned char FUN_0042de90_cls::GetExtraByteValue()
+unsigned char GetHotKey_Class::GetExtraByteValue()
 {
     unsigned char ucValue = 0xff;
     ExtraHotKey* pExtra = GetExtraDataByType(0x4a);
@@ -15020,24 +15146,24 @@ unsigned char FUN_0042de90_cls::GetExtraByteValue()
     return ucValue;
 }
 
-struct FUN_0042e6f0_shell : public BaseExtraList
+struct RemoveIsModding_Class : public BaseExtraList
 {
     void BaseExtraList_RemoveExtra(BSExtraData*, bool);
     void ExtraDataList_RemoveIsModding();
 };
 
 // @fnv 0x0042e6f0
-// src: XBOX_PDB 0x0042e6f0
+// src: XBOX_RETAIL_PDB 0x0042e6f0
 // pdb: ExtraDataList::RemoveIsModding | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pExtra
-void FUN_0042e6f0_shell::ExtraDataList_RemoveIsModding()
+void RemoveIsModding_Class::ExtraDataList_RemoveIsModding()
 {
     BSExtraData* pExtra = GetExtraData(0x8E);
     if (pExtra)
         BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
 }
 
-class FUN_0042e730_cls
+class RemoveNavMeshPortal_Class
 {
   public:
     void* Acquire(int id);
@@ -15047,10 +15173,10 @@ class FUN_0042e730_cls
 
 // Acquires the resource with id 0x5a and, if the returned pointer is non-null, releases it with flag true.
 // @fnv 0x0042e730
-// src: COMMUNITY 0x0042e730
+// src: XBOX_RETAIL_PDB 0x0042e730
 // pdb: ExtraDataList::RemoveNavMeshPortal | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
-void FUN_0042e730_cls::ExtraDataList_RemoveNavMeshPortal()
+void RemoveNavMeshPortal_Class::ExtraDataList_RemoveNavMeshPortal()
 {
     void* p = Acquire(0x5a);
     if (p != 0)
@@ -15067,7 +15193,7 @@ class B42E8E0ExtraList : public ExtraDataList
 };
 
 // @fnv 0x0042e8e0
-// src: XBOX_PDB 0x0042e8e0
+// src: XBOX_RETAIL_PDB 0x0042e8e0
 // pdb: ExtraDataList::RemoveDismembermentExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
 void B42E8E0ExtraList::ExtraDataList_RemoveDismembermentExtra()
@@ -15077,58 +15203,58 @@ void B42E8E0ExtraList::ExtraDataList_RemoveDismembermentExtra()
         BaseExtraList_RemoveExtra(pkExtra, true);
 }
 
-namespace fnv_0042ed70 {
-struct FUN_00410220_Class
+namespace fnv_GetExtraSayToTopicInfo {
+struct GetExtraData_Class
 {
     BSExtraData* GetExtraData(unsigned char);
 };
 
-BSExtraData* __thiscall FUN_00410220_Class::GetExtraData(unsigned char type)
+BSExtraData* __thiscall GetExtraData_Class::GetExtraData(unsigned char type)
 {
     return 0;
 }
 
-struct FUN_0042ed70_Class
+struct GetExtraSayToTopicInfo_Class
 {
     int ExtraDataList_GetExtraSayToTopicInfo();
 };
 
 // Retrieves extra data of type 0x75 and returns the int stored at offset 0xc, or 0 if absent.
 // @fnv 0x0042ed70
-// src: XBOX_PDB 0x0042ed70
+// src: XBOX_RETAIL_PDB 0x0042ed70
 // pdb: ExtraDataList::GetExtraSayToTopicInfo | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra, pinfo
-int __thiscall FUN_0042ed70_Class::ExtraDataList_GetExtraSayToTopicInfo()
+int __thiscall GetExtraSayToTopicInfo_Class::ExtraDataList_GetExtraSayToTopicInfo()
 {
     int res = 0;
-    BSExtraData* extra = ((FUN_00410220_Class*)this)->GetExtraData(0x75);
+    BSExtraData* extra = ((GetExtraData_Class*)this)->GetExtraData(0x75);
     if (extra != 0)
     {
         res = *(int*)((char*)extra + 0xc);
     }
     return res;
 }
-}  // namespace fnv_0042ed70
+}  // namespace fnv_GetExtraSayToTopicInfo
 
-struct FUN_0042efe0_cls : BaseExtraList
+struct GetExtraSayTopicInfoOnceADayExtra_Class : BaseExtraList
 {
     int BaseExtraList_GetExtraData(int aeType);
     int ExtraDataList_GetExtraSayTopicInfoOnceADayExtra();
 };
 
 // @fnv 0x0042efe0
-// src: COMMUNITY 0x0042efe0
+// src: XBOX_DEBUG_PDB 0x0042efe0
 // pdb: ExtraDataList::GetExtraSayTopicInfoOnceADayExtra | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb locals: pextra
-int FUN_0042efe0_cls::ExtraDataList_GetExtraSayTopicInfoOnceADayExtra()
+int GetExtraSayTopicInfoOnceADayExtra_Class::ExtraDataList_GetExtraSayTopicInfoOnceADayExtra()
 {
     int result = BaseExtraList_GetExtraData(0x73);
     return result;
 }
 
-// FUN_0042f000 : ExtraDataList helper that flags the extra data of type 0x73
+// RemoveExtraSayTopicInfoOnceADayExtra : ExtraDataList helper that flags the extra data of type 0x73
 // as "extra" if such an extra data block is present on the list.
-struct FUN_0042f000_cls : public ExtraDataList
+struct RemoveExtraSayTopicInfoOnceADayExtra_Class : public ExtraDataList
 {
     BSExtraData* BaseExtraList_GetExtraData(int iType);
     void BaseExtraList_RemoveExtra(BSExtraData* pExtra, int iFlag);
@@ -15136,10 +15262,10 @@ struct FUN_0042f000_cls : public ExtraDataList
 };
 
 // @fnv 0x0042f000
-// src: XBOX_PDB 0x0042f000
+// src: XBOX_DEBUG_PDB 0x0042f000
 // pdb: ExtraDataList::RemoveExtraSayTopicInfoOnceADayExtra | ExtraDataList.obj | debug, upstream name already matches, high
 // pdb locals: pextra
-void FUN_0042f000_cls::ExtraDataList_RemoveExtraSayTopicInfoOnceADayExtra()
+void RemoveExtraSayTopicInfoOnceADayExtra_Class::ExtraDataList_RemoveExtraSayTopicInfoOnceADayExtra()
 {
     BSExtraData* pExtra = this->BaseExtraList_GetExtraData(0x73);
     if (pExtra != 0)
@@ -15148,7 +15274,7 @@ void FUN_0042f000_cls::ExtraDataList_RemoveExtraSayTopicInfoOnceADayExtra()
     }
 }
 
-struct FUN_0042f180_cls
+struct GetFirstWaterZone_Class
 {
     void* FindOwner();
     void* FindChild();
@@ -15158,10 +15284,10 @@ struct FUN_0042f180_cls
 
 // Finds the owner, gets its child, refreshes with that child and returns the resulting value, or 0 if no owner or child.
 // @fnv 0x0042f180
-// src: COMMUNITY 0x0042f180
+// src: XBOX_RETAIL_PDB 0x0042f180
 // pdb: ExtraDataList::GetFirstWaterZone | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pmap, iter, icount, pzone
-void* FUN_0042f180_cls::ExtraDataList_GetFirstWaterZone()
+void* GetFirstWaterZone_Class::ExtraDataList_GetFirstWaterZone()
 {
     void* extra6;
     void* result;
@@ -15169,10 +15295,10 @@ void* FUN_0042f180_cls::ExtraDataList_GetFirstWaterZone()
     void* pOwner = FindOwner();
     if (pOwner != 0)
     {
-        child = reinterpret_cast<FUN_0042f180_cls*>(pOwner)->FindChild();
+        child = reinterpret_cast<GetFirstWaterZone_Class*>(pOwner)->FindChild();
         if (child != 0)
         {
-            reinterpret_cast<FUN_0042f180_cls*>(pOwner)->Refresh(&child, &result, &extra6);
+            reinterpret_cast<GetFirstWaterZone_Class*>(pOwner)->Refresh(&child, &result, &extra6);
             return result;
         }
     }
@@ -15217,7 +15343,7 @@ void BSSimpleArray<NavMeshPtr>::RemoveAt(unsigned int index, bool allowShrink)
     iSize--;
 }
 
-struct FUN_00438bb0_cls
+struct TESFullName_View
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -15226,17 +15352,17 @@ struct FUN_00438bb0_cls
     unsigned char m_0d;
     unsigned short m_0e;
     unsigned int m_10;
-    void FUN_00402d00();
-    FUN_00438bb0_cls* MapMarkerData_MapMarkerData();
+    void TESFullName_Class();
+    TESFullName_View* MapMarkerData_MapMarkerData();
 };
 
-// Calls FUN_00402d00, then clears m_0c, m_0d, m_0e and m_10, and returns this.
+// Calls TESFullName_Class, then clears m_0c, m_0d, m_0e and m_10, and returns this.
 // @fnv 0x00438bb0
-// src: XBOX_PDB 0x00438bb0
+// src: XBOX_DEBUG_PDB 0x00438bb0
 // pdb: MapMarkerData::MapMarkerData | MapMarkerData.obj | debug, upstream name already matches, high
-FUN_00438bb0_cls* FUN_00438bb0_cls::MapMarkerData_MapMarkerData()
+TESFullName_View* TESFullName_View::MapMarkerData_MapMarkerData()
 {
-    FUN_00402d00();
+    TESFullName_Class();
     m_0c = 0;
     m_0d = 0;
     m_0e = 0;
@@ -15244,42 +15370,43 @@ FUN_00438bb0_cls* FUN_00438bb0_cls::MapMarkerData_MapMarkerData()
     return this;
 }
 
-struct Triple00438f50
+struct ConstructMultiBoundMarkerData_Triple
 {
     int first;
     int second;
     int third;
 };
 
-extern Triple00438f50 DAT_011c3ae4;
+extern ConstructMultiBoundMarkerData_Triple g_kDefaultMultiBoundValues;
 
-struct Base00438f50
+struct ConstructMultiBoundMarkerData_Base
 {
-    Base00438f50();
+    ConstructMultiBoundMarkerData_Base();
 };
 
-struct FUN_00438f50 : Base00438f50
+struct ConstructMultiBoundMarkerData_Class : ConstructMultiBoundMarkerData_Base
 {
-    Triple00438f50 values;
-    FUN_00438f50();
+    ConstructMultiBoundMarkerData_Triple values;
+    ConstructMultiBoundMarkerData_Class();
 };
 
-// Initializes the base class and copies the global DAT_011c3ae4 triple into the values member.
+// Initializes the base class and copies the global g_kDefaultMultiBoundValues triple into the values member.
 // @fnv 0x00438f50
+// src: GUESS 0x00438f50 (confidence: medium)
 // pdb: MultiBoundMarkerData::MultiBoundMarkerData | MultiBoundMarkerData.obj | debug, object-file run extension, low
-FUN_00438f50::FUN_00438f50() : Base00438f50()
+ConstructMultiBoundMarkerData_Class::ConstructMultiBoundMarkerData_Class() : ConstructMultiBoundMarkerData_Base()
 {
-    values = DAT_011c3ae4;
+    values = g_kDefaultMultiBoundValues;
 }
 
-void* Fallback_00451010();
+void* ExteriorWorld();
 
 struct BPSubObj_b9834
 {
     void* Resolve();
 };
 
-struct FUN_004543c0_cls
+struct TESObjectCELL_View
 {
     int unk00;
     int unk04;
@@ -15295,13 +15422,13 @@ struct FUN_004543c0_cls
     void* TESObjectCELL_GetbhkWorld();
 };
 
-// Returns the resolved object from the sub-object at offset 0x28 if Probe() succeeds, otherwise calls Fallback_00451010.
+// Returns the resolved object from the sub-object at offset 0x28 if Probe() succeeds, otherwise calls ExteriorWorld.
 // @fnv 0x004543c0
-// src: XBOX_PDB 0x004543c0
+// src: XBOX_DEBUG_PDB 0x004543c0
 // pdb: TESObjectCELL::GetbhkWorld | TES.obj | debug, upstream name already matches, high
-void* FUN_004543c0_cls::TESObjectCELL_GetbhkWorld()
+void* TESObjectCELL_View::TESObjectCELL_GetbhkWorld()
 {
-    return Probe() ? reinterpret_cast<BPSubObj_b9834*>((char*)this + 0x28)->Resolve() : Fallback_00451010();
+    return Probe() ? reinterpret_cast<BPSubObj_b9834*>((char*)this + 0x28)->Resolve() : ExteriorWorld();
 }
 
 #include "../../include/BGSChangeFlags.h"
@@ -15311,27 +15438,27 @@ struct SavePayload
 };
 // If the buffer's change flags have bit 2 set, saves 24 bytes starting at this+4 into the buffer.
 // @fnv 0x0047ea30
-// src: COMMUNITY 0x0047ea30
+// src: XBOX_DEBUG_PDB 0x0047ea30
 // pdb: TESActorBaseData::SaveGame | TESActorBaseData.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
 void SavePayload::TESActorBaseData_SaveGameBGS(BGSSaveFormBuffer* buffer)
 {
-    if (buffer->FUN_00428110().Test(2))
+    if (buffer->GetChangeFlags_00428110().Test(2))
         buffer->SaveData((char*)this + 4, 24, 0);
 }
 
 struct PacketReadResult
 {
-    bool FUN_004280f0();
+    bool Test_004280f0();
 };
 
 struct PacketSerializer
 {
-    PacketReadResult* FUN_00428110(void* destination, unsigned int size);
-    void FUN_00865e50(void* destination, unsigned int kind, unsigned int flags);
+    PacketReadResult* GetChangeFlags_00428110(void* destination, unsigned int size);
+    void SaveData_00865e50(void* destination, unsigned int kind, unsigned int flags);
 };
 
-struct FUN_00480270_shell
+struct TESAttributes_SaveGameBGS_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -15342,67 +15469,67 @@ struct FUN_00480270_shell
 // src: COMMUNITY 0x00480270
 // pdb: TESAttributes::SaveGame | TESAttributes.obj | debug, object-file run extension, low
 // pdb params: apSaveGameBuffer
-void FUN_00480270_shell::TESAttributes_SaveGameBGS(PacketSerializer* stream)
+void TESAttributes_SaveGameBGS_Class::TESAttributes_SaveGameBGS(PacketSerializer* stream)
 {
     unsigned int value;
-    if (stream->FUN_00428110(&value, 4)->FUN_004280f0())
+    if (stream->GetChangeFlags_00428110(&value, 4)->Test_004280f0())
     {
-        stream->FUN_00865e50(&unk04, 7, 0);
+        stream->SaveData_00865e50(&unk04, 7, 0);
     }
 }
 
-struct FUN_00419700_Class
+struct SetOwnership_Class
 {
     void ExtraDataList_SetOwnership();
 };
 
-struct FUN_00546bf0_class
+struct SetCellOwnership_Class
 {
-    virtual void FUN_00546bf0_virtual_00();
-    virtual void FUN_00546bf0_virtual_01();
-    virtual void FUN_00546bf0_virtual_02();
-    virtual void FUN_00546bf0_virtual_03();
-    virtual void FUN_00546bf0_virtual_04();
-    virtual void FUN_00546bf0_virtual_05();
-    virtual void FUN_00546bf0_virtual_06();
-    virtual void FUN_00546bf0_virtual_07();
-    virtual void FUN_00546bf0_virtual_08();
-    virtual void FUN_00546bf0_virtual_09();
-    virtual void FUN_00546bf0_virtual_10();
-    virtual void FUN_00546bf0_virtual_11();
-    virtual void FUN_00546bf0_virtual_12();
-    virtual void FUN_00546bf0_virtual_13();
-    virtual void FUN_00546bf0_virtual_14();
-    virtual void FUN_00546bf0_virtual_15();
-    virtual void FUN_00546bf0_virtual_16();
-    virtual void FUN_00546bf0_virtual_17();
-    virtual void FUN_00546bf0_virtual_18(int);
+    virtual void SetCellOwnership_virtual_00();
+    virtual void SetCellOwnership_virtual_01();
+    virtual void SetCellOwnership_virtual_02();
+    virtual void SetCellOwnership_virtual_03();
+    virtual void SetCellOwnership_virtual_04();
+    virtual void SetCellOwnership_virtual_05();
+    virtual void SetCellOwnership_virtual_06();
+    virtual void SetCellOwnership_virtual_07();
+    virtual void SetCellOwnership_virtual_08();
+    virtual void SetCellOwnership_virtual_09();
+    virtual void SetCellOwnership_virtual_10();
+    virtual void SetCellOwnership_virtual_11();
+    virtual void SetCellOwnership_virtual_12();
+    virtual void SetCellOwnership_virtual_13();
+    virtual void SetCellOwnership_virtual_14();
+    virtual void SetCellOwnership_virtual_15();
+    virtual void SetCellOwnership_virtual_16();
+    virtual void SetCellOwnership_virtual_17();
+    virtual void SetCellOwnership_virtual_18(int);
 
-    FUN_00419700_Class* GetExtraDataList(int);
+    SetOwnership_Class* GetExtraDataList(int);
     void TESObjectCELL_SetCellOwnership(int);
 };
 
-// Calls FUN_00419700 on the object returned by GetExtraDataList(param), then invokes virtual slot 18 with 8.
+// Calls SetOwnership on the object returned by GetExtraDataList(param), then invokes virtual slot 18 with 8.
 // @fnv 0x00546bf0
-// src: XBOX_RETAIL_PDB 0x00546bf0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00546bf0
 // pdb: TESObjectCELL::SetCellOwnership | TESObjectCELL.obj | retail, object-file run extension, high
 // pdb params: pform
-void FUN_00546bf0_class::TESObjectCELL_SetCellOwnership(int pform)
+void SetCellOwnership_Class::TESObjectCELL_SetCellOwnership(int pform)
 {
     this->GetExtraDataList(pform)->ExtraDataList_SetOwnership();
-    FUN_00546bf0_virtual_18(8);
+    SetCellOwnership_virtual_18(8);
 }
 
-extern float DAT_01026994;
-extern float DAT_010320e4;
-extern int DAT_011f426c;
-extern int DAT_011f4270;
-extern int DAT_011f4274;
+extern float kFloat_0p33_01026994;
+extern float kFloat_0p67_010320e4;
+extern int ZERO_011f426c;
+extern int g_fZeroVectorY;
+extern int g_fZeroVectorZ;
 
-struct FUN_00589450_base
+struct AudioMarkerData_base
 {
-    FUN_00589450_base();
-    ~FUN_00589450_base();
+    AudioMarkerData_base();
+    ~AudioMarkerData_base();
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -15414,9 +15541,9 @@ struct ObjStand
     unsigned int unk00;
 };
 
-struct FUN_00589450_cls : public FUN_00589450_base
+struct AudioMarkerData : public AudioMarkerData_base
 {
-    FUN_00589450_cls();
+    AudioMarkerData();
     float m_0c;
     float m_10;
     unsigned int m_14;
@@ -15427,19 +15554,20 @@ struct FUN_00589450_cls : public FUN_00589450_base
 };
 
 // @fnv 0x00589450
+// src: XBOX_DEBUG_PDB 0x00589450
 // pdb: AudioMarkerData::AudioMarkerData | AudioMarkerData.obj | debug, call graph, high
-FUN_00589450_cls::FUN_00589450_cls()
+AudioMarkerData::AudioMarkerData()
 {
-    m_0c = DAT_01026994;
-    m_10 = DAT_010320e4;
-    *reinterpret_cast<PodPoint3*>(&m_18) = *reinterpret_cast<const PodPoint3*>(&DAT_011f426c);
+    m_0c = kFloat_0p33_01026994;
+    m_10 = kFloat_0p67_010320e4;
+    *reinterpret_cast<PodPoint3*>(&m_18) = *reinterpret_cast<const PodPoint3*>(&ZERO_011f426c);
     m_24 = 0;
 }
 
 struct ExtraCopyData : LegacyExtraData
 {
     unsigned char TESRegionData_GetOverride();
-    BSExtraData* FUN_0044ddc0();
+    BSExtraData* GetFlags_0044ddc0_2();
 };
 struct ExtraCopyList : ExtraDataList
 {
@@ -15454,18 +15582,18 @@ struct ExtraCopyLock
 };
 struct ScriptCopyHelper
 {
-    ScriptLocals* FUN_005abf60();
+    ScriptLocals* Script_CloneLocals();
 };
 
 // Copies extra-data entries from source into this list, transferring or cloning script extras depending on transfer, under a lock.
 // @fnv 0x00412490
-// src: EXE 0x00412490
+// src: XBOX_RETAIL_PDB 0x00412490
 // pdb: ExtraDataList::CopyListForReference | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: apCopy, abremove
 // pdb locals: work, bnext, pScript, pextra
 void ExtraCopyList::ExtraDataList_CopyListForReference(ExtraCopyList* apCopy, bool abremove)
 {
-    ((ExtraCopyLock*)&DAT_011c3920)->BSSpinLock_Lock(reinterpret_cast<const char*>(DAT_01014534) /* ExtraDataList::CopyListForReference() */);
+    ((ExtraCopyLock*)&g_kExtraDataListLock_011c3920)->BSSpinLock_Lock(reinterpret_cast<const char*>(str_ExtraDataListCopyListForReference) /* ExtraDataList::CopyListForReference() */);
     BSExtraData* extra = apCopy->pHead;
     bool advance = true;
     while (extra)
@@ -15504,30 +15632,30 @@ void ExtraCopyList::ExtraDataList_CopyListForReference(ExtraCopyList* apCopy, bo
             }
             else
             {
-                Script* script = ((FUN_00418800_shell*)apCopy)->ExtraDataList_GetScript();
+                Script* script = ((GetScript_Class*)apCopy)->ExtraDataList_GetScript();
                 ExtraScript* scriptExtra = new ExtraScript(script);
                 AddExtra(reinterpret_cast<BSExtraData*>(scriptExtra));
-                ((FUN_00419f80_shell*)this)
-                    ->ExtraDataList_SetScriptLocals(((ScriptCopyHelper*)((FUN_00418800_shell*)apCopy)->ExtraDataList_GetScript())->FUN_005abf60());
+                ((SetScriptLocals_Class*)this)
+                    ->ExtraDataList_SetScriptLocals(((ScriptCopyHelper*)((GetScript_Class*)apCopy)->ExtraDataList_GetScript())->Script_CloneLocals());
             }
             break;
         }
         if (extra && advance)
-            extra = ((ExtraCopyData*)extra)->FUN_0044ddc0();
+            extra = ((ExtraCopyData*)extra)->GetFlags_0044ddc0_2();
     }
-    ((ExtraCopyLock*)&DAT_011c3920)->BSSpinLock_Unlock();
+    ((ExtraCopyLock*)&g_kExtraDataListLock_011c3920)->BSSpinLock_Unlock();
 }
 
 namespace ExtraSave {
 struct Form
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     void SaveDoorTeleportData();
-    void ReleaseStorage_00438c10();
+    void SaveMapMarkerData();
     void WriteToStream();
-    void FUN_00483710();
+    void DoIdle_Class();
     void RagDollData_Save();
-    void EvaluateValue_00438f90();
+    void SaveMultiBoundExtents();
 };
 
 struct TwoComponentVector
@@ -15545,15 +15673,15 @@ struct FloatMatrix3
 };
 struct Plane
 {
-    TwoComponentVector& FUN_007d6bb0();
-    PodPoint3& FUN_00413f40();
+    TwoComponentVector& GetTargetList();
+    PodPoint3& GetName_Class();
     FloatMatrix3 CopyData();
 };
 struct Primitive
 {
-    PodPoint3 FUN_00413fc0();
+    PodPoint3 GetRadii();
     Color4 BGSPrimitive_GetColor();
-    unsigned int FUN_00726070();
+    unsigned int BSstrcat_00726070();
 };
 
 struct PlanePointer
@@ -15587,7 +15715,7 @@ struct PositionRecord
     unsigned int form;
     PodPoint3 position;
     int unk10;
-    void FUN_006d5320();
+    void WORLD_LOCATION();
     void SCRIPT_HEADER_Endian();
 };
 struct EnableRecord
@@ -15604,8 +15732,8 @@ struct PairRecord
         unsigned int formId;
     };
     int unk04;
-    void FUN_00414010();
-    void FUN_0096a2d0();
+    void ConstructReferenceFloatEntry();
+    void BSSimpleList_VATS_COMMAND_View();
     void TwoValues_Endian();
 };
 struct DecalRecord
@@ -15617,17 +15745,17 @@ struct DecalRecord
     };
     PodPoint3 position;
     PodPoint3 rotation;
-    void Object_ProcessAndReturnValue_0055a400();
+    void REF_DECAL_DATA_Construct();
     void SwapEndian();
 };
 template <class T> struct List
 {
     T* item;
     List* next;
-    unsigned int FUN_005ae380();
-    T*& FUN_006815c0();
-    List* FUN_00726070();
-    bool FUN_008256d0();
+    unsigned int srand_005ae380();
+    T*& GetItem_Class_006815c0();
+    List* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 struct WorldPrefix
 {
@@ -15644,7 +15772,7 @@ struct FormPair
         unsigned int formId;
     };
     int unk04;
-    void FUN_0069a690(const FormPair*);
+    void FUN_FNVH(const FormPair*);
     void CHUNK_Endian();
 };
 struct PrimitiveRecord
@@ -15652,13 +15780,13 @@ struct PrimitiveRecord
     PodPoint3 bounds;
     Color4 color;
     unsigned int type;
-    void FUN_004143f0();
-    void FUN_00414290();
+    void ConstructClearTextColor_Class();
+    void Endian_Class();
 };
 struct PrimitiveData
 {
     int unk00;
-    void FUN_0067dc80(unsigned int);
+    void PackageEventAction_View(unsigned int);
 };
 struct PrimitiveRefRecord
 {
@@ -15671,8 +15799,8 @@ struct PlaneRecord
     TwoComponentVector size;
     PodPoint3 center;
     float x, y, z, angle;
-    void ExtraDataList_EvaluateValue_00414470();
-    void ProcessState_004140f0();
+    void ConstructThreePointerFields();
+    void SwapNineFieldsEndian();
 };
 struct FourForms
 {
@@ -15683,7 +15811,7 @@ struct FourForms
 struct TwoForms
 {
     unsigned int forms[2];
-    void FUN_004143c0();
+    void ConstructZeroedPair();
     void TwoValues_Endian();
 };
 struct Room
@@ -15741,25 +15869,25 @@ struct Extra
         PodPoint3 position;
     };
     unsigned char TESRegionData_GetOverride();
-    Extra* FUN_0044ddc0();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    Extra* GetFlags_0044ddc0_2();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct Lock
 {
     void BSSpinLock_Lock(const char*);
     void BSSpinLock_Unlock();
 };
-extern Lock DAT_011c3920;
+extern Lock g_kExtraDataListLock_011c3920;
 bool __cdecl TESForm_QEndianSwapOnSave();
-void __cdecl TESForm_AddChunk_00485910(unsigned int, int);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, float);
+void __cdecl AddChunk_00485910(unsigned int, int);
+void __cdecl AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl AddChunk_00485910(unsigned int, float);
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
 void __cdecl AppendChunk(unsigned int, const void*, unsigned int);
-void __cdecl TESForm_AddChunkArray_00485710(unsigned int, const void*, unsigned int);
+void __cdecl AddChunkArray(unsigned int, const void*, unsigned int);
 void __cdecl TESForm_AddChunk(unsigned int);
 void __cdecl TESForm_AddChunkArray(unsigned int, const void*, unsigned int);
-void* __cdecl FUN_00401460(void*, const void*, unsigned int);
+void* __cdecl __memcpy_00401460(void*, const void*, unsigned int);
 struct ExtraList
 {
     void** vtable;
@@ -15773,7 +15901,7 @@ struct ExtraList
 // pdb locals: pItem, itempID, pLock, data, pdata, pref, pOwner, pGlobal, iRank, iCount, icount, iid, iHealth, iUses, fTime, fCharge, ppoison, itemp, isize, pcurrent, i, parray, pClimate, pimagespace ...
 void ExtraList::WriteToSave()
 {
-    DAT_011c3920.BSSpinLock_Lock(0);
+    g_kExtraDataListLock_011c3920.BSSpinLock_Lock(0);
     Extra* extra = head;
     while (extra)
     {
@@ -15781,7 +15909,7 @@ void ExtraList::WriteToSave()
         {
         case 14: {
             unsigned int action = extra->byteValue;
-            TESForm_AddChunk_00485910('TCAX', action);
+            AddChunk_00485910('TCAX', action);
             break;
         }
         case 42: {
@@ -15791,7 +15919,7 @@ void ExtraList::WriteToSave()
             recordSlot0.flags = lockSlot0->flags;
             recordSlot0.level = lockSlot0->level;
             if (lockSlot0->key)
-                recordSlot0.key = lockSlot0->key->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                recordSlot0.key = lockSlot0->key->GetFormID_0084e3a0_2();
             else
                 recordSlot0.key = 0;
             if (TESForm_QEndianSwapOnSave())
@@ -15805,7 +15933,7 @@ void ExtraList::WriteToSave()
             RadioRecord* radioSlot0 = &extra->radio;
             Form* formSlot0 = radioSlot0->form;
             if (formSlot0)
-                radioSlot0->form = (Form*)formSlot0->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                radioSlot0->form = (Form*)formSlot0->GetFormID_0084e3a0_2();
             if (TESForm_QEndianSwapOnSave())
                 radioSlot0->SCRIPT_HEADER_Endian();
             AppendChunk('ODRX', radioSlot0, 16);
@@ -15820,7 +15948,7 @@ void ExtraList::WriteToSave()
         }
         case 44: {
             TESForm_AddChunk('KRMX');
-            extra->form->ReleaseStorage_00438c10();
+            extra->form->SaveMapMarkerData();
             break;
         }
         case 144: {
@@ -15830,66 +15958,66 @@ void ExtraList::WriteToSave()
         }
         case 145: {
             TESForm_AddChunk('KRMA');
-            extra->form->FUN_00483710();
+            extra->form->DoIdle_Class();
             break;
         }
         case 33: {
             Form* formSlot19 = extra->form;
-            unsigned int idSlot1 = formSlot19->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910('NWOX', idSlot1);
+            unsigned int idSlot1 = formSlot19->GetFormID_0084e3a0_2();
+            AddChunk_00485910('NWOX', idSlot1);
             break;
         }
         case 34: {
             Form* formSlot19 = extra->form;
-            unsigned int idSlot1 = formSlot19->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910('BLGX', idSlot1);
+            unsigned int idSlot1 = formSlot19->GetFormID_0084e3a0_2();
+            AddChunk_00485910('BLGX', idSlot1);
             break;
         }
         case 35: {
             int rank = extra->value;
-            TESForm_AddChunk_00485910('KNRX', rank);
+            AddChunk_00485910('KNRX', rank);
             break;
         }
         case 36: {
             int count = extra->shortValue;
-            TESForm_AddChunk_00485910('TNCX', count);
+            AddChunk_00485910('TNCX', count);
             break;
         }
         case 110: {
             int countSlot0 = extra->extraValue;
-            unsigned int idSlot0 = extra->form ? extra->form->GetHavokWorldObjectCountInSceneGraph_0084e3a0() : 0;
-            TESForm_AddChunk_00485910('TMAX', idSlot0);
-            TESForm_AddChunk_00485910('CMAX', countSlot0);
+            unsigned int idSlot0 = extra->form ? extra->form->GetFormID_0084e3a0_2() : 0;
+            AddChunk_00485910('TMAX', idSlot0);
+            AddChunk_00485910('CMAX', countSlot0);
             break;
         }
         case 37: {
             int health = (int)extra->floatValue;
-            TESForm_AddChunk_00485910('TLHX', health);
+            AddChunk_00485910('TLHX', health);
             break;
         }
         case 122: {
-            TESForm_AddChunk_00485910('PLHX', extra->floatValue);
+            AddChunk_00485910('PLHX', extra->floatValue);
             break;
         }
         case 38: {
             unsigned int usage = extra->byteValue;
-            TESForm_AddChunk_00485910('ESUX', usage);
+            AddChunk_00485910('ESUX', usage);
             break;
         }
         case 39: {
             float value = extra->floatValue;
-            TESForm_AddChunk_00485910('MITX', value);
+            AddChunk_00485910('MITX', value);
             break;
         }
         case 40: {
             float value = extra->floatValue;
-            TESForm_AddChunk_00485910('GHCX', value);
+            AddChunk_00485910('GHCX', value);
             break;
         }
         case 63: {
             Form* formSlot0 = extra->form;
-            unsigned int idSlot0 = formSlot0->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910('NSPX', idSlot0);
+            unsigned int idSlot0 = formSlot0->GetFormID_0084e3a0_2();
+            AddChunk_00485910('NSPX', idSlot0);
             break;
         }
         case 49: {
@@ -15899,7 +16027,7 @@ void ExtraList::WriteToSave()
         }
         case 4: {
             List<Form>* cursor = extra->world;
-            unsigned int countSlot0 = cursor->FUN_005ae380();
+            unsigned int countSlot0 = cursor->srand_005ae380();
             unsigned int* idsSlot0 = 0;
             unsigned int indexSlot0 = 0;
             if (countSlot0 > 0)
@@ -15907,50 +16035,50 @@ void ExtraList::WriteToSave()
                 idsSlot0 = new unsigned int[countSlot0];
                 while (cursor)
                 {
-                    idsSlot0[indexSlot0] = cursor->FUN_006815c0()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                    idsSlot0[indexSlot0] = cursor->GetItem_Class_006815c0()->GetFormID_0084e3a0_2();
                     ++indexSlot0;
-                    cursor = cursor->FUN_00726070();
+                    cursor = cursor->BSstrcat_00726070();
                 }
-                TESForm_AddChunkArray_00485710('RLCX', idsSlot0, countSlot0);
+                AddChunkArray('RLCX', idsSlot0, countSlot0);
                 delete[] idsSlot0;
             }
             break;
         }
         case 8: {
             Form* formSlot0 = extra->form;
-            unsigned int idSlot0 = formSlot0->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910('MCCX', idSlot0);
+            unsigned int idSlot0 = formSlot0->GetFormID_0084e3a0_2();
+            AddChunk_00485910('MCCX', idSlot0);
             break;
         }
         case 89: {
             Form* formSlot19 = extra->form;
-            unsigned int idSlot1 = formSlot19->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910('MICX', idSlot1);
+            unsigned int idSlot1 = formSlot19->GetFormID_0084e3a0_2();
+            AddChunk_00485910('MICX', idSlot1);
             break;
         }
         case 3: {
             Form* formSlot0 = extra->form;
-            unsigned int idSlot0 = formSlot0->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910('TWCX', idSlot0);
+            unsigned int idSlot0 = formSlot0->GetFormID_0084e3a0_2();
+            AddChunk_00485910('TWCX', idSlot0);
             break;
         }
         case 7: {
             Form* formSlot0 = extra->form;
-            unsigned int idSlot0 = formSlot0->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910('OMCX', idSlot0);
+            unsigned int idSlot0 = formSlot0->GetFormID_0084e3a0_2();
+            AddChunk_00485910('OMCX', idSlot0);
             break;
         }
         case 129: {
             Form* formSlot19 = extra->form;
-            unsigned int idSlot1 = formSlot19->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910('SACX', idSlot1);
+            unsigned int idSlot1 = formSlot19->GetFormID_0084e3a0_2();
+            AddChunk_00485910('SACX', idSlot1);
             break;
             break;
         }
         case 24: {
             PositionRecord record;
-            record.FUN_006d5320();
-            record.form = extra->form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            record.WORLD_LOCATION();
+            record.form = extra->form->GetFormID_0084e3a0_2();
             record.position = *(PodPoint3*)&extra->extraValue;
             if (TESForm_QEndianSwapOnSave())
                 record.SCRIPT_HEADER_Endian();
@@ -15966,7 +16094,7 @@ void ExtraList::WriteToSave()
         }
         case 19: {
             PodPoint3 lod = extra->position;
-            TESForm_AddChunkArray_00485710('DOLX', &lod, 3);
+            AddChunkArray('DOLX', &lod, 3);
             break;
         }
         case 55: {
@@ -15974,7 +16102,7 @@ void ExtraList::WriteToSave()
             if (form)
             {
                 EnableRecord record;
-                record.form = form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                record.form = form->GetFormID_0084e3a0_2();
                 record.flags = extra->extraFlags;
                 if (TESForm_QEndianSwapOnSave())
                     record.QuestPerkEntryData_Endian();
@@ -15988,8 +16116,8 @@ void ExtraList::WriteToSave()
             Form* form = extra->form;
             if (form)
             {
-                unsigned int id = form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                TESForm_AddChunk_00485910('MTRX', id);
+                unsigned int id = form->GetFormID_0084e3a0_2();
+                AddChunk_00485910('MTRX', id);
             }
             break;
         }
@@ -15997,8 +16125,8 @@ void ExtraList::WriteToSave()
             Form* form = extra->form;
             if (form)
             {
-                unsigned int id = form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                TESForm_AddChunk_00485910('RKLX', id);
+                unsigned int id = form->GetFormID_0084e3a0_2();
+                AddChunk_00485910('RKLX', id);
             }
             break;
         }
@@ -16006,14 +16134,14 @@ void ExtraList::WriteToSave()
             Extra* activationSlot1 = extra;
             TESForm_AddChunk_3('DPAX', activationSlot1->activationFlags);
             List<PairRecord>* cursor = &activationSlot1->activation;
-            while (cursor && !cursor->FUN_008256d0())
+            while (cursor && !cursor->IsEmpty_Class_008256d0())
             {
-                PairRecord* source = cursor->FUN_006815c0();
-                cursor = cursor->FUN_00726070();
+                PairRecord* source = cursor->GetItem_Class_006815c0();
+                cursor = cursor->BSstrcat_00726070();
                 PairRecord record;
-                record.FUN_00414010();
-                FUN_00401460(&record, source, 8);
-                record.formId = record.form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                record.ConstructReferenceFloatEntry();
+                __memcpy_00401460(&record, source, 8);
+                record.formId = record.form->GetFormID_0084e3a0_2();
                 if (TESForm_QEndianSwapOnSave())
                     record.TwoValues_Endian();
                 AppendChunk('RPAX', &record, 8);
@@ -16026,47 +16154,47 @@ void ExtraList::WriteToSave()
         }
         case 102: {
             List<PairRecord>* cursor = &extra->activation;
-            while (cursor && !cursor->FUN_008256d0())
+            while (cursor && !cursor->IsEmpty_Class_008256d0())
             {
-                PairRecord* source = cursor->FUN_006815c0();
+                PairRecord* source = cursor->GetItem_Class_006815c0();
                 PairRecord record;
-                record.FUN_0096a2d0();
-                FUN_00401460(&record, source, 8);
-                record.formId = source->form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                record.BSSimpleList_VATS_COMMAND_View();
+                __memcpy_00401460(&record, source, 8);
+                record.formId = source->form->GetFormID_0084e3a0_2();
                 if (TESForm_QEndianSwapOnSave())
                     record.TwoValues_Endian();
                 AppendChunk('RWPX', &record, 8);
                 if (TESForm_QEndianSwapOnSave())
                     record.TwoValues_Endian();
-                cursor = cursor->FUN_00726070();
+                cursor = cursor->BSstrcat_00726070();
             }
             break;
         }
         case 133: {
             List<Form>* cursor = &extra->forms;
-            while (cursor && !cursor->FUN_008256d0())
+            while (cursor && !cursor->IsEmpty_Class_008256d0())
             {
-                unsigned int id = cursor->FUN_006815c0()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                TESForm_AddChunk_00485910('WTLX', id);
-                cursor = cursor->FUN_00726070();
+                unsigned int id = cursor->GetItem_Class_006815c0()->GetFormID_0084e3a0_2();
+                AddChunk_00485910('WTLX', id);
+                cursor = cursor->BSstrcat_00726070();
             }
             break;
         }
         case 87: {
             List<DecalRecord>* cursor = &extra->decals;
-            while (cursor && !cursor->FUN_008256d0())
+            while (cursor && !cursor->IsEmpty_Class_008256d0())
             {
-                DecalRecord* source = cursor->FUN_006815c0();
+                DecalRecord* source = cursor->GetItem_Class_006815c0();
                 DecalRecord record;
-                record.Object_ProcessAndReturnValue_0055a400();
-                FUN_00401460(&record, source, 28);
-                record.formId = source->form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                record.REF_DECAL_DATA_Construct();
+                __memcpy_00401460(&record, source, 28);
+                record.formId = source->form->GetFormID_0084e3a0_2();
                 if (TESForm_QEndianSwapOnSave())
                     record.SwapEndian();
                 AppendChunk('RCDX', &record, 28);
                 if (TESForm_QEndianSwapOnSave())
                     record.SwapEndian();
-                cursor = cursor->FUN_00726070();
+                cursor = cursor->BSstrcat_00726070();
             }
             break;
         }
@@ -16074,8 +16202,8 @@ void ExtraList::WriteToSave()
             Form* form = extra->form;
             if (form)
             {
-                unsigned int id = form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                TESForm_AddChunk_00485910('CRMX', id);
+                unsigned int id = form->GetFormID_0084e3a0_2();
+                AddChunk_00485910('CRMX', id);
             }
             break;
         }
@@ -16083,8 +16211,8 @@ void ExtraList::WriteToSave()
             Form* form = extra->form;
             if (form)
             {
-                unsigned int id = form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                TESForm_AddChunk_00485910('GRTX', id);
+                unsigned int id = form->GetFormID_0084e3a0_2();
+                AddChunk_00485910('GRTX', id);
             }
             break;
         }
@@ -16092,8 +16220,8 @@ void ExtraList::WriteToSave()
             Form* form = extra->form;
             if (form)
             {
-                unsigned int id = form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                TESForm_AddChunk_00485910('NZEX', id);
+                unsigned int id = form->GetFormID_0084e3a0_2();
+                AddChunk_00485910('NZEX', id);
             }
             break;
         }
@@ -16101,8 +16229,8 @@ void ExtraList::WriteToSave()
             Form* form = extra->form;
             if (form)
             {
-                unsigned int id = form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                TESForm_AddChunk_00485910('IMEX', id);
+                unsigned int id = form->GetFormID_0084e3a0_2();
+                AddChunk_00485910('IMEX', id);
             }
             break;
         }
@@ -16110,20 +16238,20 @@ void ExtraList::WriteToSave()
             Form* form = extra->form;
             if (form)
             {
-                unsigned int id = form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                TESForm_AddChunk_00485910('RBMX', id);
+                unsigned int id = form->GetFormID_0084e3a0_2();
+                AddChunk_00485910('RBMX', id);
             }
             break;
         }
         case 98: {
             Form* teleport = extra->form;
             if (teleport)
-                teleport->EvaluateValue_00438f90();
+                teleport->SaveMultiBoundExtents();
             break;
         }
         case 30: {
             int flags = extra->value;
-            TESForm_AddChunk_00485910('MCLX', flags);
+            AddChunk_00485910('MCLX', flags);
             break;
             break;
             break;
@@ -16131,10 +16259,10 @@ void ExtraList::WriteToSave()
         case 90: {
             FormPair* pairSlot0 = &extra->pair;
             FormPair recordSlot10;
-            recordSlot10.FUN_0069a690(pairSlot0);
+            recordSlot10.FUN_FNVH(pairSlot0);
             if (pairSlot0->form)
             {
-                recordSlot10.formId = pairSlot0->form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                recordSlot10.formId = pairSlot0->form->GetFormID_0084e3a0_2();
                 if (TESForm_QEndianSwapOnSave())
                     recordSlot10.CHUNK_Endian();
                 AppendChunk('PDNX', &recordSlot10, 8);
@@ -16145,26 +16273,26 @@ void ExtraList::WriteToSave()
         }
         case 92: {
             Extra* radius = extra;
-            TESForm_AddChunk_00485910('SDRX', radius->floatValue);
+            AddChunk_00485910('SDRX', radius->floatValue);
             break;
         }
         case 93: {
             Extra* radius = extra;
-            TESForm_AddChunk_00485910('DARX', radius->floatValue);
+            AddChunk_00485910('DARX', radius->floatValue);
             break;
         }
         case 107: {
             PrimitiveRecord recordSlot10;
-            recordSlot10.FUN_004143f0();
+            recordSlot10.ConstructClearTextColor_Class();
             Primitive* primitiveSlot0 = extra->primitive;
-            recordSlot10.bounds = primitiveSlot0->FUN_00413fc0();
+            recordSlot10.bounds = primitiveSlot0->GetRadii();
             recordSlot10.color = primitiveSlot0->BGSPrimitive_GetColor();
-            recordSlot10.type = primitiveSlot0->FUN_00726070();
+            recordSlot10.type = primitiveSlot0->BSstrcat_00726070();
             if (TESForm_QEndianSwapOnSave())
-                recordSlot10.FUN_00414290();
+                recordSlot10.Endian_Class();
             AppendChunk('MRPX', &recordSlot10, 32);
             if (TESForm_QEndianSwapOnSave())
-                recordSlot10.FUN_00414290();
+                recordSlot10.Endian_Class();
             break;
         }
         case 111: {
@@ -16176,21 +16304,21 @@ void ExtraList::WriteToSave()
             AppendChunk('DRPX', &recordSlot0, 4);
             if (TESForm_QEndianSwapOnSave())
                 recordSlot0.QuestPerkEntryData_Endian();
-            (primitiveSlot0->primitiveData + 1)->FUN_0067dc80('APPX');
+            (primitiveSlot0->primitiveData + 1)->PackageEventAction_View('APPX');
             break;
         }
         case 113: {
             PlaneRecord recordSlot0;
-            recordSlot0.ExtraDataList_EvaluateValue_00414470();
+            recordSlot0.ConstructThreePointerFields();
             Plane* planeSlot0 = extra->plane.Modelloader_GetReferencedThis();
-            recordSlot0.size = planeSlot0->FUN_007d6bb0();
-            recordSlot0.center = planeSlot0->FUN_00413f40();
+            recordSlot0.size = planeSlot0->GetTargetList();
+            recordSlot0.center = planeSlot0->GetName_Class();
             planeSlot0->CopyData().GetAxisAngle(&recordSlot0.angle, &recordSlot0.x, &recordSlot0.y, &recordSlot0.z);
             if (TESForm_QEndianSwapOnSave())
-                recordSlot0.ProcessState_004140f0();
+                recordSlot0.SwapNineFieldsEndian();
             AppendChunk('PCOX', &recordSlot0, 36);
             if (TESForm_QEndianSwapOnSave())
-                recordSlot0.ProcessState_004140f0();
+                recordSlot0.SwapNineFieldsEndian();
             break;
         }
         case 118: {
@@ -16199,7 +16327,7 @@ void ExtraList::WriteToSave()
             recordSlot0.ClearFourInts();
             for (int index = 0; index < 4; ++index)
                 recordSlot0.forms[index] =
-                    linksSlot0->formArray[index] ? linksSlot0->formArray[index]->GetHavokWorldObjectCountInSceneGraph_0084e3a0() : 0;
+                    linksSlot0->formArray[index] ? linksSlot0->formArray[index]->GetFormID_0084e3a0_2() : 0;
             if (TESForm_QEndianSwapOnSave())
                 recordSlot0.ProcessAllElements();
             AppendChunk('DROX', &recordSlot0, 16);
@@ -16209,25 +16337,25 @@ void ExtraList::WriteToSave()
         }
         case 120: {
             PlaneRecord recordSlot0;
-            recordSlot0.ExtraDataList_EvaluateValue_00414470();
+            recordSlot0.ConstructThreePointerFields();
             Plane* planeSlot0 = extra->plane.Modelloader_GetReferencedThis();
-            recordSlot0.size = planeSlot0->FUN_007d6bb0();
-            recordSlot0.center = planeSlot0->FUN_00413f40();
+            recordSlot0.size = planeSlot0->GetTargetList();
+            recordSlot0.center = planeSlot0->GetName_Class();
             planeSlot0->CopyData().GetAxisAngle(&recordSlot0.angle, &recordSlot0.x, &recordSlot0.y, &recordSlot0.z);
             if (TESForm_QEndianSwapOnSave())
-                recordSlot0.ProcessState_004140f0();
+                recordSlot0.SwapNineFieldsEndian();
             AppendChunk('LTPX', &recordSlot0, 36);
             if (TESForm_QEndianSwapOnSave())
-                recordSlot0.ProcessState_004140f0();
+                recordSlot0.SwapNineFieldsEndian();
             break;
         }
         case 119: {
             Extra* linksSlot0 = extra;
             TwoForms recordSlot0;
-            recordSlot0.FUN_004143c0();
+            recordSlot0.ConstructZeroedPair();
             for (int index = 0; index < 2; ++index)
                 recordSlot0.forms[index] =
-                    linksSlot0->formArray[index] ? linksSlot0->formArray[index]->GetHavokWorldObjectCountInSceneGraph_0084e3a0() : 0;
+                    linksSlot0->formArray[index] ? linksSlot0->formArray[index]->GetFormID_0084e3a0_2() : 0;
             if (TESForm_QEndianSwapOnSave())
                 recordSlot0.TwoValues_Endian();
             AppendChunk('DOPX', &recordSlot0, 8);
@@ -16237,16 +16365,16 @@ void ExtraList::WriteToSave()
         }
         case 123: {
             Extra* roomSlot12 = extra;
-            unsigned int countSlot0 = roomSlot12->room->linked.FUN_005ae380();
+            unsigned int countSlot0 = roomSlot12->room->linked.srand_005ae380();
             if (roomSlot12->room->flags)
                 countSlot0 |= 0x10000;
-            TESForm_AddChunk_00485910('RMRX', countSlot0);
+            AddChunk_00485910('RMRX', countSlot0);
             List<Form>* cursor = &roomSlot12->room->linked;
-            while (cursor && cursor->FUN_006815c0())
+            while (cursor && cursor->GetItem_Class_006815c0())
             {
-                unsigned int id = cursor->FUN_006815c0()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                TESForm_AddChunk_00485910('MRLX', id);
-                cursor = cursor->FUN_00726070();
+                unsigned int id = cursor->GetItem_Class_006815c0()->GetFormID_0084e3a0_2();
+                AddChunk_00485910('MRLX', id);
+                cursor = cursor->BSstrcat_00726070();
             }
             break;
         }
@@ -16274,14 +16402,14 @@ void ExtraList::WriteToSave()
             break;
         }
         case 146: {
-            TESForm_AddChunk_00485910('FRSX', extra->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-            TESForm_AddChunk_00485910('DRSX', extra->extraFloat);
+            AddChunk_00485910('FRSX', extra->GetFormID_0084e3a0_2());
+            AddChunk_00485910('DRSX', extra->extraFloat);
             break;
         }
         }
-        extra = extra->FUN_0044ddc0();
+        extra = extra->GetFlags_0044ddc0_2();
     }
-    DAT_011c3920.BSSpinLock_Unlock();
+    g_kExtraDataListLock_011c3920.BSSpinLock_Unlock();
 }
 }
 
@@ -16294,11 +16422,11 @@ struct File
 {
     int TESFile_GetTESChunk();
     bool ReadChunkInt(void*);
-    bool FUN_00472890(void*, unsigned int);
-    bool FUN_00401680();
+    bool TESFile_GetChunkData(void*, unsigned int);
+    bool IsEndianConversionRequired();
     unsigned int GetField25C();
-    bool FUN_004726f0();
-    const char* FUN_00891170();
+    bool TESFile_NextChunk();
+    const char* GetFilename();
 };
 
 struct Ammo
@@ -16317,7 +16445,7 @@ struct PathingActorState
     int unk10;
     PathingActorState();
     void PACK_SCHED_DATA_Endian();
-    void FUN_00430a90(bool);
+    void SetLocked(bool);
 };
 struct LockExtra
 {
@@ -16347,7 +16475,7 @@ struct Teleport
     int unk18;
     int unk1c;
     Teleport();
-    void FUN_0043a4e0(File*);
+    void Load(File*);
 };
 struct Marker
 {
@@ -16357,7 +16485,7 @@ struct Marker
     int unk0c;
     int unk10;
     Marker();
-    void FUN_00438ca0(File*);
+    void Load(File*);
 };
 struct AudioMarker
 {
@@ -16449,7 +16577,7 @@ struct RefList
 {
     void* head;
     void* next;
-    void FUN_005ae3d0(PackageRef* const&);
+    void AddHead_005ae3d0(PackageRef* const&);
 };
 struct PackageCombat
 {
@@ -16507,7 +16635,7 @@ struct PortalExtra
 };
 struct Form
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct Reference
 {
@@ -16525,7 +16653,7 @@ struct Primitive
     float r, g, b, a;
     int type;
     Primitive();
-    void FUN_00414290();
+    void Endian_Class();
 };
 void* __cdecl BGSPrimitive_CreateAbstract(int, void*, void*);
 struct OcclusionLoad
@@ -16534,13 +16662,13 @@ struct OcclusionLoad
     float rotX, rotY, rotZ;
     float width, height, depth, angle;
     OcclusionLoad();
-    void ProcessState_004140f0();
+    void SwapNineFieldsEndian();
 };
 struct Matrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     Matrix();
-    void FUN_004168a0(float, float, float, float);
+    void MakeRotation(float, float, float, float);
 };
 struct Plane
 {
@@ -16649,7 +16777,7 @@ struct FormList
 {
     void* head;
     void* next;
-    void FUN_005ae3d0(void* const&);
+    void AddHead_005ae3d0(void* const&);
 };
 struct RoomData
 {
@@ -16669,7 +16797,7 @@ struct TriData
 };
 struct PatrolScript
 {
-    void FUN_0067dd20(File*);
+    void Load(File*);
 };
 struct PatrolRef
 {
@@ -16684,7 +16812,7 @@ struct RefExtra
     int unk0c;
     float value;
     RefExtra();
-    void FUN_0041fd00(int);
+    void QFrozenCamera(int);
 };
 
 struct List
@@ -16693,15 +16821,15 @@ struct List
     void ExtraDataList_SetActionFlag(int);
     void ExtraDataList_SetOwnership(int);
     void ExtraDataList_SetGlobal(int);
-    void FUN_004198a0(int);
-    void FUN_00419970(float);
+    void SetRank_Class(int);
+    void SetHealth(float);
     void SetHealthPerc(float);
-    void FUN_00419a20(unsigned char);
+    void TESObjectREFR_View(unsigned char);
     void ExtraDataList_SetTimeLeft(float);
     void ExtraDataList_SetCount(unsigned short);
     void ExtraDataList_SetAmmoExtra(int, int);
     void ExtraDataList_SetCharge(float);
-    void FUN_00419d10(int);
+    void SetPoison_Class(int);
     void ExtraDataList_SetMusicType(int);
     void SetAcousticSpace(int);
     void SetClimate(int);
@@ -16785,13 +16913,13 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     case 0x4b4e5258: {
         int value = 0;
         apFile->ReadChunkInt(&value);
-        FUN_004198a0(value);
+        SetRank_Class(value);
         break;
     }
     case 0x544c4858: {
         int value = 0;
         apFile->ReadChunkInt(&value);
-        FUN_00419970((float)value);
+        SetHealth((float)value);
         break;
     }
     case 0x504c4858: {
@@ -16803,7 +16931,7 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     case 0x45535558: {
         int value = 0;
         apFile->ReadChunkInt(&value);
-        FUN_00419a20((unsigned char)value);
+        TESObjectREFR_View((unsigned char)value);
         break;
     }
     case 0x4d495458: {
@@ -16840,7 +16968,7 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     case 0x4e535058: {
         int value = 0;
         apFile->ReadChunkInt(&value);
-        FUN_00419d10(value);
+        SetPoison_Class(value);
         break;
     }
     case 0x434f4c58: {
@@ -16854,16 +16982,16 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
         }
         else
             data = extra->data;
-        apFile->FUN_00472890(data, 0x14);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(data, 0x14);
+        if (apFile->IsEndianConversionRequired())
             data->PACK_SCHED_DATA_Endian();
-        data->FUN_00430a90(true);
+        data->SetLocked(true);
         break;
     }
     case 0x4f445258: {
         Radio data;
-        apFile->FUN_00472890(&data, 0x10);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(&data, 0x10);
+        if (apFile->IsEndianConversionRequired())
             data.SCRIPT_HEADER_Endian();
         SetRadioData(&data);
         break;
@@ -16875,7 +17003,7 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
             data = new Teleport;
             ExtraDataList_SetTeleportPtr(data);
         }
-        data->FUN_0043a4e0(apFile);
+        data->Load(apFile);
         break;
     }
     case 0x4b524d58: {
@@ -16885,7 +17013,7 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
             data = new Marker;
             SetMapMarker(data);
         }
-        data->FUN_00438ca0(apFile);
+        data->Load(apFile);
         break;
     }
     case 0x4b524d4d: {
@@ -16917,7 +17045,7 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
             value = (unsigned char)oldValue;
         }
         else
-            apFile->FUN_00472890(&value, 1);
+            apFile->TESFile_GetChunkData(&value, 1);
         ExtraDataList_SetSeedIndex(value);
         break;
     }
@@ -16926,16 +17054,16 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
         unsigned int count = size / 4;
         if (size % 4)
         {
-            warning(reinterpret_cast<const char*>(DAT_010145d8) /* MASTERFILE: Invalid Extra Data - Region List in file "%s". */, apFile->FUN_00891170());
+            warning(reinterpret_cast<const char*>(str_MASTERFILEInvalidExtraDataRegionList) /* MASTERFILE: Invalid Extra Data - Region List in file "%s". */, apFile->GetFilename());
             break;
         }
         RegionList* m_pRegions = new RegionList(0);
         Region* pRegion = 0;
         unsigned int* pRegions = new unsigned int[count];
-        apFile->FUN_00472890(pRegions, size);
+        apFile->TESFile_GetChunkData(pRegions, size);
         for (unsigned int index = 0; index < count; ++index)
         {
-            if (apFile->FUN_00401680())
+            if (apFile->IsEndianConversionRequired())
                 endian(&pRegions[index], EndianTag());
             ResolveFormID(&pRegions[index], apFile);
             pRegion = g_dataHandler->TESDataHandler_GetRegionList()->TESRegionList_HasRegion(pRegions[index]);
@@ -16949,7 +17077,7 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     break;
     case 0x544d4358: {
         unsigned char value = 0;
-        apFile->FUN_00472890(&value, 1);
+        apFile->TESFile_GetChunkData(&value, 1);
         break;
     }
     case 0x4f4d4358: {
@@ -16960,7 +17088,7 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     }
     case 0x54454358: {
         unsigned char value = 0;
-        apFile->FUN_00472890(&value, 1);
+        apFile->TESFile_GetChunkData(&value, 1);
         break;
     }
     case 0x53414358: {
@@ -16990,8 +17118,8 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     case 0x4c535058: {
         LinkedData data;
         memset(&data, 0, 0x14);
-        apFile->FUN_00472890(&data, 0x14);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(&data, 0x14);
+        if (apFile->IsEndianConversionRequired())
             data.SCRIPT_HEADER_Endian();
         ExtraDataList_SetPackageStartLocation(data.ref, 0, &data.posX, data.heading);
         break;
@@ -17011,15 +17139,15 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
         }
         if (!ragdollData->LoadRagdollChunk(apFile))
         {
-            warning(reinterpret_cast<const char*>(DAT_010145ac) /* MASTERFILE: Failed to load RagDoll Data. */);
+            warning(reinterpret_cast<const char*>(str_MASTERFILEFailedToLoadRagDollData) /* MASTERFILE: Failed to load RagDoll Data. */);
             BaseExtraList_RemoveExtra(extra, true);
         }
         break;
     }
     case 0x444f4c58: {
         NiPoint3 data(0.0f, 0.0f, 0.97f);
-        apFile->FUN_00472890(&data, 12);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(&data, 12);
+        if (apFile->IsEndianConversionRequired())
         {
             endian(&data.x, EndianTag());
             endian(&data.y, EndianTag());
@@ -17031,8 +17159,8 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     case 0x50534558: {
         ParentData data;
         memset(&data, 0, 8);
-        apFile->FUN_00472890(&data, 8);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(&data, 8);
+        if (apFile->IsEndianConversionRequired())
             data.QuestPerkEntryData_Endian();
         ExtraDataList_SetEnableStateParent(data.ref);
         ExtraDataList_SetEnableStateParentFlags(data.flags);
@@ -17064,7 +17192,7 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
             extra->flags = (unsigned char)value;
         }
         else
-            apFile->FUN_00472890(&extra->flags, 1);
+            apFile->TESFile_GetChunkData(&extra->flags, 1);
         break;
     }
     case 0x4f544158: {
@@ -17078,7 +17206,7 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
         if (size > 1)
         {
             char* data = new char[size];
-            apFile->FUN_00472890(data, size);
+            apFile->TESFile_GetChunkData(data, size);
             SetTextOverride(data);
             delete[] data;
         }
@@ -17092,10 +17220,10 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
             BaseExtraList_AddExtra(extra);
         }
         PackageRef* pData = new PackageRef;
-        apFile->FUN_00472890(pData, 8);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(pData, 8);
+        if (apFile->IsEndianConversionRequired())
             pData->TwoValues_Endian();
-        reinterpret_cast<RefList*>(&extra->references)->FUN_005ae3d0(pData);
+        reinterpret_cast<RefList*>(&extra->references)->AddHead_005ae3d0(pData);
         break;
     }
     case 0x52434158: {
@@ -17107,8 +17235,8 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
         }
         PackageCombat value;
         memset(&value, 0, 12);
-        apFile->FUN_00472890(&value, 12);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(&value, 12);
+        if (apFile->IsEndianConversionRequired())
         {
             endian(&value.ref, EndianTag());
             endian(&value.value, EndianTag());
@@ -17116,15 +17244,15 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
         PackageRef* pData = new PackageRef;
         pData->ref = value.ref;
         pData->value = value.value;
-        reinterpret_cast<RefList*>(&pExtra->references)->FUN_005ae3d0(pData);
+        reinterpret_cast<RefList*>(&pExtra->references)->AddHead_005ae3d0(pData);
         pExtra->flags = value.flag;
         break;
     }
     case 0x52434458: {
         TeleportLoad data;
         memset(&data, 0, 28);
-        apFile->FUN_00472890(&data, 28);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(&data, 28);
+        if (apFile->IsEndianConversionRequired())
         {
             endian(&data.ref, EndianTag());
             endian(&data.posX, EndianTag());
@@ -17180,22 +17308,22 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
         break;
     }
     case 0x49435058: {
-        apFile->FUN_004726f0();
+        apFile->TESFile_NextChunk();
         break;
     }
     case 0x50564e58: {
         NavDoor pData;
         unsigned int size = apFile->GetField25C();
         char* buffer = new char[size];
-        apFile->FUN_00472890(buffer, size);
+        apFile->TESFile_GetChunkData(buffer, size);
         pData.LoadFormRef(apOwner, apFile, buffer);
         delete[] buffer;
         break;
     }
     case 0x50444e58: {
         NavPortal pData;
-        apFile->FUN_00472890(&pData, 8);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(&pData, 8);
+        if (apFile->IsEndianConversionRequired())
             pData.CHUNK_Endian();
         PortalExtra extra(pData);
         ExtraDataList_SetNavMeshPortal(&extra);
@@ -17215,12 +17343,12 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     }
     case 0x52575058: {
         Reference* ref = (Reference*)apOwner;
-        if (ref->BGSSaveFormBuffer_GetForm() && ref->BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x23)
+        if (ref->BGSSaveFormBuffer_GetForm() && ref->BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x23)
             break;
         Power pData;
         memset(&pData, 0, 8);
-        apFile->FUN_00472890(&pData, 8);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(&pData, 8);
+        if (apFile->IsEndianConversionRequired())
         {
             endian(&pData.ref, EndianTag());
             endian(&pData.flags, EndianTag());
@@ -17233,7 +17361,7 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     }
     case 0x57544c58: {
         Reference* ref = (Reference*)apOwner;
-        if (ref->BGSSaveFormBuffer_GetForm() && ref->BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x23)
+        if (ref->BGSSaveFormBuffer_GetForm() && ref->BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0x23)
             break;
         int value;
         apFile->ReadChunkInt(&value);
@@ -17243,9 +17371,9 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     case 0x4d525058: {
         Primitive data;
         memset(&data, 0, 32);
-        apFile->FUN_00472890(&data, 32);
-        if (apFile->FUN_00401680())
-            data.FUN_00414290();
+        apFile->TESFile_GetChunkData(&data, 32);
+        if (apFile->IsEndianConversionRequired())
+            data.Endian_Class();
         void* primitive = BGSPrimitive_CreateAbstract(data.type, &data, &data.r);
         if (primitive)
             AddPrimitiveExtra(primitive);
@@ -17254,14 +17382,14 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     case 0x50434f58: {
         OcclusionLoad data;
         memset(&data, 0, 36);
-        apFile->FUN_00472890(&data, 36);
-        if (apFile->FUN_00401680())
-            data.ProcessState_004140f0();
+        apFile->TESFile_GetChunkData(&data, 36);
+        if (apFile->IsEndianConversionRequired())
+            data.SwapNineFieldsEndian();
         Plane* pData = new Plane;
         pData->BSOcclusionPlane_SetHalfExtents(&data);
         pData->BSOcclusionPlane_SetCenter(&data.rotX);
         Matrix matrix;
-        matrix.FUN_004168a0(data.angle, data.width, data.height, data.depth);
+        matrix.MakeRotation(data.angle, data.width, data.height, data.depth);
         pData->BSOcclusionPlane_SetRotation(&matrix);
         ExtraDataList_SetOcclusionPlane(pData);
         break;
@@ -17269,17 +17397,17 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     case 0x4c545058: {
         OcclusionLoad data;
         memset(&data, 0, 36);
-        apFile->FUN_00472890(&data, 36);
-        if (apFile->FUN_00401680())
-            data.ProcessState_004140f0();
+        apFile->TESFile_GetChunkData(&data, 36);
+        if (apFile->IsEndianConversionRequired())
+            data.SwapNineFieldsEndian();
         break;
     }
     break;
         break;
     case 0x44525058: {
         PatrolValue value;
-        apFile->FUN_00472890(&value, 4);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(&value, 4);
+        if (apFile->IsEndianConversionRequired())
             value.QuestPerkEntryData_Endian();
         PatrolData* data = new PatrolData(&value);
         SetPatrolRefData(data);
@@ -17287,16 +17415,16 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
     }
     case 0x44524f58: {
         ActionData* data = new ActionData;
-        apFile->FUN_00472890(data, 16);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(data, 16);
+        if (apFile->IsEndianConversionRequired())
             data->ProcessAllElements();
         ExtraDataList_SetOcclusionPlaneLinkedRefData(data);
         break;
     }
     case 0x444f5058: {
         DroppedData* data = new DroppedData;
-        apFile->FUN_00472890(data, 8);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(data, 8);
+        if (apFile->IsEndianConversionRequired())
             data->TwoValues_Endian();
         ExtraDataList_SetPortalLinkedRefData(data);
         break;
@@ -17311,25 +17439,25 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
         for (unsigned int index = 0; index < roomCount; ++index)
         {
             unsigned int value = 0;
-            apFile->FUN_004726f0();
+            apFile->TESFile_NextChunk();
             apFile->ReadChunkInt(&value);
-            roomData->refs.FUN_005ae3d0((void*)value);
+            roomData->refs.AddHead_005ae3d0((void*)value);
         }
         ExtraDataList_SetRoomLinkedRefData(roomData);
         break;
     }
     case 0x49525458: {
         TriData* data = new TriData;
-        apFile->FUN_00472890(data, 4);
-        if (apFile->FUN_00401680())
+        apFile->TESFile_GetChunkData(data, 4);
+        if (apFile->IsEndianConversionRequired())
             data->QuestPerkEntryData_Endian();
         ExtraDataList_SetCollisionData(data);
         break;
     }
     case 0x41505058: {
         PatrolRef* data = ExtraDataList_GetPatrolRefData();
-        apFile->FUN_004726f0();
-        data->script.FUN_0067dd20(apFile);
+        apFile->TESFile_NextChunk();
+        data->script.Load(apFile);
         break;
     }
     case 0x53424958: {
@@ -17342,7 +17470,7 @@ void loader::List::ExtraDataList_Load(File* apFile, void* apOwner)
             extra = (RefExtra*)BaseExtraList_AddExtra(new RefExtra);
         int value = 0;
         apFile->ReadChunkInt(&value);
-        extra->FUN_0041fd00(value);
+        extra->QFrozenCamera(value);
         break;
     }
     case 0x44525358: {
@@ -17425,7 +17553,7 @@ class ExtraList418
 
 // Finds the extra of type 0x29, replacing its stored OwnedExtraPayload with pkData, or creates and adds a new holder if none exists.
 // @fnv 0x00418e30
-// src: COMMUNITY 0x00418e30
+// src: XBOX_RETAIL_PDB 0x00418e30
 // pdb: ExtraDataList::SetLightPtr | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apLight
 // pdb locals: pExtra
@@ -17462,7 +17590,7 @@ struct SoundExtraList41a : BaseExtraList
 
 // Sets the extra sound handle: removes the ExtraSound if the handle is empty, updates it if present, otherwise adds a new one.
 // @fnv 0x0041a280
-// src: XBOX_PDB 0x0041a280
+// src: XBOX_RETAIL_PDB 0x0041a280
 // pdb: ExtraDataList::SetCreatureMovementSound | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: afSound
 // pdb locals: pSound
@@ -17505,7 +17633,7 @@ struct ExtraListHolder : public BaseExtraList
 
 // Updates or creates extra data of type 0x87 from val, removing it if Equals matches, otherwise storing or adding it.
 // @fnv 0x0041a6a0
-// src: COMMUNITY 0x0041a6a0
+// src: XBOX_RETAIL_PDB 0x0041a6a0
 // pdb: ExtraDataList::SetActivateLoopSound | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: afSound
 // pdb locals: pSound
@@ -17575,23 +17703,24 @@ struct RegionList
     virtual ~RegionList();
 };
 
-struct FUN_0041bbd0_shell : ExtraDataList
+struct SetRegionList_Class : ExtraDataList
 {
     void SetRegionList(RegionList* value);
 };
 
 // Sets or clears the region list extra data: removes it when value is null, creates it when absent, otherwise replaces the stored regions pointer.
 // @fnv 0x0041bbd0
+// src: XBOX_RETAIL_PDB 0x0041bbd0
 // pdb: ExtraDataList::SetRegionList | ExtraDataList.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): apList
 // pdb locals (unverified): pExtra
-void FUN_0041bbd0_shell::SetRegionList(RegionList* pRegions)
+void SetRegionList_Class::SetRegionList(RegionList* pRegions)
 {
     ExtraRegionList* data = reinterpret_cast<ExtraRegionList*>(GetExtraData(4));
     if (pRegions == 0)
     {
         if (data)
-            reinterpret_cast<Dummy_00410020*>(this)->BaseExtraList_RemoveExtra(data, true);
+            reinterpret_cast<BaseExtraList_Dummy*>(this)->BaseExtraList_RemoveExtra(data, true);
     }
     else if (data == 0)
     {
@@ -17606,17 +17735,18 @@ void FUN_0041bbd0_shell::SetRegionList(RegionList* pRegions)
     }
 }
 
-struct FUN_0041ce10_shell : public ExtraDataList
+struct ClearTrespassPackage_Class : public ExtraDataList
 {
     void ClearScript(Script* apScript);
 };
 
 // Clears the script pointer of the ExtraScript extra data (type 0x1A) when it matches apScript.
 // @fnv 0x0041ce10
+// src: XBOX_DEBUG_PDB 0x0041ce10
 // pdb: ExtraDataList::ClearTrespassPackage | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: apPackage
 // pdb locals: pExtra
-void FUN_0041ce10_shell::ClearScript(Script* apScript)
+void ClearTrespassPackage_Class::ClearScript(Script* apScript)
 {
     ExtraScript* pExtra = reinterpret_cast<ExtraScript*>(GetExtraData(0x1A));
     if (pExtra != 0 && pExtra->pScript == apScript)
@@ -17639,15 +17769,15 @@ struct RunOnceOwner
     RunOnceListNode* pRunOnceList;
 };
 
-signed char __fastcall FUN_0086a460(DurationData* sched);
-void __cdecl FormHeapFreeAndLog_00401030(RunOnceItem* item);
+signed char __fastcall GetGameHour_0086a460(DurationData* sched);
+void __cdecl TESFile_FreeDecompressedBuffer(RunOnceItem* item);
 
-struct FUN_00410220_shell
+struct GetExtraData_Class_00410220
 {
     RunOnceOwner* BaseExtraList_GetExtraData(int);
 };
 
-struct FUN_0041d7b0_cls
+struct RemoveRunOnceItems_Class
 {
     void RemoveRunOnceItems(char bArg);
 };
@@ -17656,21 +17786,21 @@ struct FUN_0041d7b0_cls
 // pdb: ExtraDataList::CheckRemoveRunOnceDayPackage | ExtraDataList.obj | debug, object-file run extension, low
 // pdb params: acday
 // pdb locals: pextra, plist, pRun, bflagclear, pschedual, ppack
-void FUN_0041d7b0_cls::RemoveRunOnceItems(char abKeepFlag)
+void RemoveRunOnceItems_Class::RemoveRunOnceItems(char abKeepFlag)
 {
-    RunOnceOwner* owner = reinterpret_cast<FUN_00410220_shell*>(this)->BaseExtraList_GetExtraData(0x1b);
+    RunOnceOwner* owner = reinterpret_cast<GetExtraData_Class_00410220*>(this)->BaseExtraList_GetExtraData(0x1b);
     if (owner != 0)
     {
         RunOnceListNode* cur = owner->pRunOnceList;
-        while (cur != 0 && *_ref_006815c0(cur) != 0)
+        while (cur != 0 && *GetItem_ref_006815c0(cur) != 0)
         {
-            RunOnceItem* item = (RunOnceItem*)*_ref_006815c0(cur);
+            RunOnceItem* item = (RunOnceItem*)*GetItem_ref_006815c0(cur);
             bool match = false;
             if (item != 0 && item->pPackage != 0)
             {
                 TESPackage* pkg = item->pPackage;
-                DurationData* sched = reinterpret_cast<FUN_0041d8a0_shell*>(pkg)->TESPackage_GetPackageSchedule();
-                if (FUN_0086a460(sched) + (int)_ref_00726070((RunOnceListNode*)sched) >= 0x15)
+                DurationData* sched = reinterpret_cast<TESPackage_GetPackageSchedule_Class*>(pkg)->TESPackage_GetPackageSchedule();
+                if (GetGameHour_0086a460(sched) + (int)BSstrcat_00726070_2((RunOnceListNode*)sched) >= 0x15)
                 {
                     match = true;
                 }
@@ -17679,12 +17809,12 @@ void FUN_0041d7b0_cls::RemoveRunOnceItems(char abKeepFlag)
             {
                 reinterpret_cast<ContNode*>(owner->pRunOnceList)->RemoveMatchingItem(&item);
                 RunOnceItem* doomed = item;
-                FormHeapFreeAndLog_00401030(doomed);
+                TESFile_FreeDecompressedBuffer(doomed);
                 cur = owner->pRunOnceList;
             }
             else
             {
-                cur = _ref_00726070(cur);
+                cur = BSstrcat_00726070_2(cur);
             }
         }
     }
@@ -17693,23 +17823,23 @@ void FUN_0041d7b0_cls::RemoveRunOnceItems(char abKeepFlag)
 struct TESObjectREFR;
 struct RefListNode
 {
-    unsigned char FUN_008256d0();
-    TESObjectREFR*** FUN_006815c0();
-    RefListNode* FUN_00726070();
-    void FUN_0063f7b0();
+    unsigned char IsEmpty_Class_008256d0();
+    TESObjectREFR*** GetItem_Class_006815c0();
+    RefListNode* BSstrcat_00726070();
+    void RemoveHead();
     void RemoveMatchingItem(TESObjectREFR*** entry);
 };
-struct FUN_0041ef20_shell : ExtraDataList
+struct RemoveActivateRefChild_Class : ExtraDataList
 {
     void ExtraDataList_RemoveActivateRefChild(TESObjectREFR* apChild);
 };
 // Removes the given reference from the ExtraWaterLightRefs list, deleting its entry and freeing the extra data when the list becomes empty.
 // @fnv 0x0041ef20
-// src: COMMUNITY 0x0041ef20
+// src: XBOX_RETAIL_PDB 0x0041ef20
 // pdb: ExtraDataList::RemoveActivateRefChild | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apChild
 // pdb locals: pextra, plist, plastlist, pdata
-void FUN_0041ef20_shell::ExtraDataList_RemoveActivateRefChild(TESObjectREFR* apChild)
+void RemoveActivateRefChild_Class::ExtraDataList_RemoveActivateRefChild(TESObjectREFR* apChild)
 {
     if (apChild)
     {
@@ -17718,9 +17848,9 @@ void FUN_0041ef20_shell::ExtraDataList_RemoveActivateRefChild(TESObjectREFR* apC
         {
             RefListNode* current = (RefListNode*)&extra->kRefs;
             RefListNode* previous = 0;
-            while (current && !current->FUN_008256d0())
+            while (current && !current->IsEmpty_Class_008256d0())
             {
-                TESObjectREFR** item = *current->FUN_006815c0();
+                TESObjectREFR** item = *current->GetItem_Class_006815c0();
                 if (*item == apChild)
                 {
                     if (previous)
@@ -17729,15 +17859,15 @@ void FUN_0041ef20_shell::ExtraDataList_RemoveActivateRefChild(TESObjectREFR* apC
                     }
                     else
                     {
-                        current->FUN_0063f7b0();
+                        current->RemoveHead();
                     }
                     delete item;
                     break;
                 }
-                current = current->FUN_00726070();
+                current = current->BSstrcat_00726070();
             }
-            if (((RefListNode*)&extra->kRefs)->FUN_008256d0())
-                ((FUN_00410020_shell*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
+            if (((RefListNode*)&extra->kRefs)->IsEmpty_Class_008256d0())
+                ((RemoveExtra_Class_00410020_5*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
         }
     }
 }
@@ -17751,9 +17881,9 @@ struct FlagNode
 {
     FlagItem* item;
     FlagNode* next;
-    FlagItem** FUN_006815c0();
-    FlagNode* FUN_00726070();
-    bool FUN_008256d0();
+    FlagItem** GetItem_Class_006815c0();
+    FlagNode* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 struct WorkerExtraList : BaseExtraList
 {
@@ -17761,7 +17891,7 @@ struct WorkerExtraList : BaseExtraList
 };
 // Walks the extra-data flag list for ref; sets or clears bit 2, removes the entry when its flags reach zero, and creates the extra data when enabling.
 // @fnv 0x0041f650
-// src: COMMUNITY 0x0041f650
+// src: XBOX_RETAIL_PDB 0x0041f650
 // pdb: ExtraDataList::SetRefractsRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef, bValue
 // pdb locals: pextra, preflist
@@ -17771,25 +17901,25 @@ void WorkerExtraList::ExtraDataList_SetRefractsRef(TESObjectREFR* apRef, bool bV
     if (p)
     {
         FlagNode* h = reinterpret_cast<FlagNode*>(&p->RefList);
-        while (h && *h->FUN_006815c0())
+        while (h && *h->GetItem_Class_006815c0())
         {
-            if ((*h->FUN_006815c0())->ref == apRef)
+            if ((*h->GetItem_Class_006815c0())->ref == apRef)
             {
                 if (bValue)
-                    (*h->FUN_006815c0())->flags |= 2;
+                    (*h->GetItem_Class_006815c0())->flags |= 2;
                 else
                 {
-                    (*h->FUN_006815c0())->flags &= ~2;
-                    if ((*h->FUN_006815c0())->flags == 0)
+                    (*h->GetItem_Class_006815c0())->flags &= ~2;
+                    if ((*h->GetItem_Class_006815c0())->flags == 0)
                     {
                         p->RemoveReference(apRef);
-                        if (reinterpret_cast<FlagNode*>(&p->RefList)->FUN_008256d0())
-                            ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(p, true);
+                        if (reinterpret_cast<FlagNode*>(&p->RefList)->IsEmpty_Class_008256d0())
+                            ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(p, true);
                     }
                 }
                 return;
             }
-            h = h->FUN_00726070();
+            h = h->BSstrcat_00726070();
         }
     }
     if (bValue)
@@ -17806,10 +17936,10 @@ void WorkerExtraList::ExtraDataList_SetRefractsRef(TESObjectREFR* apRef, bool bV
 void* __cdecl operator new(unsigned int uiSize);
 void __cdecl operator delete(void* pvMem);
 
-class C420160Values
+class ExtraDataList_Values
 {
   public:
-    C420160Values();
+    ExtraDataList_Values();
 
     int m_aiValues0;
     int m_aiValues1;
@@ -17817,47 +17947,48 @@ class C420160Values
     int m_aiValues3;
 };
 
-class C420160ExtraData
+class ExtraDataList_ExtraData
 {
   public:
     int* GetValues();
-    void SetValues(C420160Values* pkValues);
+    void SetValues(ExtraDataList_Values* pkValues);
 
     void ExtraDataList_SetLinkedPlaneRef(int apRef, unsigned int aiEdge);
 };
 
 // Ensures the values array exists when iValue is non-zero, then stores iValue at uiIndex in the array returned by GetValues.
 // @fnv 0x00420160
-// src: COMMUNITY 0x00420160
+// src: XBOX_RETAIL_PDB 0x00420160
 // pdb: ExtraDataList::SetLinkedPlaneRef | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apRef, aiEdge
 // pdb locals: pdata
-void C420160ExtraData::ExtraDataList_SetLinkedPlaneRef(int apRef, unsigned int aiEdge)
+void ExtraDataList_ExtraData::ExtraDataList_SetLinkedPlaneRef(int apRef, unsigned int aiEdge)
 {
     if (!GetValues() && apRef)
-        SetValues(new C420160Values);
+        SetValues(new ExtraDataList_Values);
 
     int* piValues = GetValues();
     if (piValues)
         piValues[aiEdge] = apRef;
 }
 
-struct FUN_00420710
+struct RoomLinkedRefData_View
 {
     BSSimpleList<int> unk00;
     BSSimpleList<int> unk08;
-    ~FUN_00420710();
+    ~RoomLinkedRefData_View();
 };
 
 // Destructor for a struct holding two BSSimpleList<int> members; the empty body leaves their destruction to the compiler-generated member destructors.
 // @fnv 0x00420710
+// src: XBOX_DEBUG_PDB 0x00420710
 // pdb: RoomLinkedRefData::~RoomLinkedRefData | ExtraDataList.obj | debug, object-file gap fill, medium
-FUN_00420710::~FUN_00420710()
+RoomLinkedRefData_View::~RoomLinkedRefData_View()
 {}
 
 // Returns the address of the +8 member of the looked-up entry, or null when there is none.
 
-class C420770Entry
+class ExtraDataList_Entry
 {
   public:
     int unk00;
@@ -17865,21 +17996,21 @@ class C420770Entry
     int m_iData;
 };
 
-class C420770Owner
+class ExtraDataList_Owner
 {
   public:
-    C420770Entry* GetEntry();
+    ExtraDataList_Entry* GetEntry();
     int* ExtraDataList_GetLinkedRooms();
 };
 
 // Returns a pointer to the entry's m_iData field, or null if GetEntry returns null.
 // @fnv 0x00420770
-// src: COMMUNITY 0x00420770
+// src: XBOX_DEBUG_PDB 0x00420770
 // pdb: ExtraDataList::GetRoomLinkedRoomRefList | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb locals: pdata
-int* C420770Owner::ExtraDataList_GetLinkedRooms()
+int* ExtraDataList_Owner::ExtraDataList_GetLinkedRooms()
 {
-    C420770Entry* pkEntry = GetEntry();
+    ExtraDataList_Entry* pkEntry = GetEntry();
     return pkEntry ? &pkEntry->m_iData : 0;
 }
 
@@ -17916,7 +18047,7 @@ class ExtraList420
 
 // Looks up the extra-data entry of type 0x79 and returns the owner reference it holds, or null if absent.
 // @fnv 0x00420ed0
-// src: COMMUNITY 0x00420ed0
+// src: XBOX_RETAIL_PDB 0x00420ed0
 // pdb: ExtraDataList::GetRoom | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb locals: pextra
 Ref420* ExtraList420::ExtraDataList_GetRoom()
@@ -18016,16 +18147,16 @@ extern LoadRefSaveLoadGame* g_pLoadRefSaveLoadGame;
 enum
 {
     kLoadRefChange_Unused = 0,
-    kLoadRefChange_00020000 = 0x20000,
+    kLoadRefChange = 0x20000,
     kLoadRefChange_10000000 = 0x10000000
 };
 
 struct LoadRef
 {
     ScriptLocals* ExtraDataList_GetScriptLocals();
-    void FUN_005a9d00();
+    void ScriptLocals_Revert();
     void ExtraDataList_RemoveTrespassPackage();
-    void BaseExtraList_RemoveExtra_00410140(int acType);
+    void BaseExtraList_RemoveExtra(int acType);
     void* ExtraDataList_GetTeleport();
     void ExtraDataList_RemoveTeleportPtr();
     void ExtraDataList_RemoveLastFinishedSequence();
@@ -18044,7 +18175,7 @@ struct LoadRef
 };
 
 // @fnv 0x004267d0
-// src: XBOX_PDB 0x004267d0
+// src: XBOX_DEBUG_PDB 0x004267d0
 // pdb: ExtraDataList::Revert | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: aiFlags, apRef
 // pdb locals: bisActor, pscriptlocals, pteleport, pref
@@ -18063,15 +18194,15 @@ void LoadRef::ExtraDataList_Revert(unsigned int auiFlags, LoadRefForm* apForm)
     if ((auiFlags & kLoadRefChange_Unused) && bTargetIsActor)
         ExtraDataList_RemoveTrespassPackage();
     if ((auiFlags & kLoadRefChange_Unused) && !bTargetIsActor)
-        BaseExtraList_RemoveExtra_00410140(0x12);
+        BaseExtraList_RemoveExtra(0x12);
     if (auiFlags & kLoadRefChange_Unused)
-        BaseExtraList_RemoveExtra_00410140(0x2e);
+        BaseExtraList_RemoveExtra(0x2e);
     if ((auiFlags & kLoadRefChange_Unused) && !bTargetIsActor)
     {
-        BaseExtraList_RemoveExtra_00410140(0x32);
-        BaseExtraList_RemoveExtra_00410140(0x33);
+        BaseExtraList_RemoveExtra(0x32);
+        BaseExtraList_RemoveExtra(0x33);
     }
-    if ((auiFlags & kLoadRefChange_00020000) && !bTargetIsActor)
+    if ((auiFlags & kLoadRefChange) && !bTargetIsActor)
     {
         void* pData = ExtraDataList_GetTeleport();
         if (pData)
@@ -18082,9 +18213,9 @@ void LoadRef::ExtraDataList_Revert(unsigned int auiFlags, LoadRefForm* apForm)
     if ((auiFlags & kLoadRefChange_Unused) && bTargetIsActor)
         ExtraDataList_RemoveTrespassPackage();
     if ((auiFlags & kLoadRefChange_Unused) && !bTargetIsActor)
-        BaseExtraList_RemoveExtra_00410140(0x12);
+        BaseExtraList_RemoveExtra(0x12);
     if (auiFlags & kLoadRefChange_Unused)
-        BaseExtraList_RemoveExtra_00410140(0x2e);
+        BaseExtraList_RemoveExtra(0x2e);
 
     if (g_pLoadRefSaveLoadGame->TESSaveLoadGame_GetRevertBefore())
     {
@@ -18095,7 +18226,7 @@ void LoadRef::ExtraDataList_Revert(unsigned int auiFlags, LoadRefForm* apForm)
             ExtraDataList_RemovePackageStartLocation();
             ExtraDataList_RemoveFollowerExtra();
             RemoveExtra045();
-            BaseExtraList_RemoveExtra_00410140(0x3a);
+            BaseExtraList_RemoveExtra(0x3a);
             ExtraDataList_SetHeadTrackTargetExtra(0);
             RemoveExtra0x1F();
             ExtraDataList_RemoveInfoGeneral();
@@ -18113,9 +18244,10 @@ void LoadRef::ExtraDataList_Revert(unsigned int auiFlags, LoadRefForm* apForm)
     }
 }
 
-extern void* DAT_01015914[];
+extern void* kRefHolderVtable[];
 
 // @fnv 0x0042c760
+// src: XBOX_DEBUG_PDB 0x0042c760
 // pdb: ExtraScript::ExtraScript | ExtraDataList.obj | debug, call graph, high
 ExtraScript::ExtraScript() : BSExtraData(0x0d)
 {
@@ -18123,16 +18255,16 @@ ExtraScript::ExtraScript() : BSExtraData(0x0d)
     m_pLocals = 0;
 }
 
-extern int DAT_01015950;
+extern int ExtraLeveledItem_vtable;
 
-// Calls FUN_0040ec80 with 0x2f, sets vt to DAT_01015950, clears unk0C and unk10, and returns this.
+// Calls BSExtraData_View with 0x2f, sets vt to ExtraLeveledItem_vtable, clears unk0C and unk10, and returns this.
 // @fnv 0x0042c8c0
 // src: XBOX_DEBUG_PDB 0x0042c8c0
 // pdb: ExtraLeveledItem::ExtraLeveledItem | ExtraDataList.obj | debug, call graph, high
 ExtraLeveledItem* __fastcall ExtraLeveledItem_ctor(ExtraLeveledItem* extra)
 {
     extra->BSExtraData::BSExtraData(0x2f);
-    *reinterpret_cast<int**>(extra) = &DAT_01015950;
+    *reinterpret_cast<int**>(extra) = &ExtraLeveledItem_vtable;
     extra->iIndex = 0;
     extra->m_bIsLeveledItem = 0;
     return extra;
@@ -18205,16 +18337,16 @@ struct ActorBaseFixup
 };
 struct ActorFixup
 {
-    ActorBaseFixup* FUN_004181e0();
+    ActorBaseFixup* Actor_GetActorBase();
 };
 struct FixupNode
 {
-    unsigned int* FUN_006815c0();
-    FixupNode* FUN_00726070();
-    bool FUN_008256d0();
+    unsigned int* GetItem_Class_006815c0();
+    FixupNode* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
     void SetItem(const unsigned int&);
     void Remove(const unsigned int&);
-    void FUN_0063f7b0();
+    void RemoveHead();
 };
 struct ExtraFixup
 {
@@ -18234,7 +18366,7 @@ struct FixupStream
     virtual void Reserved();
     virtual TESObjectREFR* Reference();
     virtual Actor* ActorReference();
-    BGSChangeFlags FUN_00428110();
+    BGSChangeFlags GetChangeFlags_00428110();
 };
 struct FixupList
 {
@@ -18297,26 +18429,26 @@ struct FixupItem
 };
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void* __cdecl GetMagicItemByNumericID(void*);
-void* __cdecl FUN_00825550(void*);
+void* __cdecl GetMagicTargetByNumericID(void*);
 void __cdecl ActiveEffect_InitLoadActiveEffectList(FixupStream*, FixupNode*);
-extern TESObjectREFR* DAT_011dea3c;
-extern unsigned int DAT_01183da0;
-extern unsigned int DAT_01183d64;
-extern unsigned int DAT_01183ee0;
-extern unsigned int DAT_01183df8;
-extern unsigned int DAT_01183dfc;
-extern unsigned int DAT_01183e14;
-extern unsigned int DAT_01183e84;
-extern unsigned int DAT_01183d94;
-extern unsigned int DAT_01183da4;
-extern unsigned int DAT_01183ef0;
-extern unsigned int DAT_01183e20;
-extern unsigned int DAT_01183d98;
-extern unsigned int DAT_01183e48;
-extern unsigned int DAT_01183eac;
-extern unsigned int DAT_01183f54;
-extern unsigned int DAT_01183e04;
-extern unsigned int DAT_01183ddc;
+extern TESObjectREFR* g_thePlayer_011dea3c_2;
+extern unsigned int g_uiExtraChangeFlag_28;
+extern unsigned int g_uiExtraChangeFlag_13;
+extern unsigned int g_uiExtraChangeFlag_108;
+extern unsigned int g_uiExtraChangeFlag_50;
+extern unsigned int g_uiExtraChangeFlag_51;
+extern unsigned int g_uiExtraChangeFlag_57;
+extern unsigned int g_uiExtraChangeFlag_85;
+extern unsigned int g_uiExtraChangeFlag_25;
+extern unsigned int g_uiExtraChangeFlag_29;
+extern unsigned int g_uiExtraChangeFlag_112;
+extern unsigned int g_uiExtraChangeFlag_60;
+extern unsigned int g_uiExtraChangeFlag_26;
+extern unsigned int g_uiExtraChangeFlag_70;
+extern unsigned int g_uiExtraChangeFlag_95;
+extern unsigned int g_uiExtraChangeFlag_137;
+extern unsigned int g_uiExtraChangeFlag_53;
+extern unsigned int g_uiExtraChangeFlag_43;
 // @fnv 0x0042ceb0
 // pdb: ExtraDataList::InitLoadGame | ExtraDataList.obj | retail, call graph (shared callers), low
 // pdb params: aiFlags, aiOldFlags, apRef, apBaseObject
@@ -18325,7 +18457,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
 {
     TESObjectREFR* reference = stream->Reference();
     Actor* actor = stream->ActorReference();
-    if (stream->FUN_00428110().Test(DAT_01183da0))
+    if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_28))
     {
         ExtraFixup* heading = GetExtraData(0x1c);
         if (heading)
@@ -18334,7 +18466,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                 heading->value0c ? dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID((unsigned int)heading->value0c)) : 0;
         }
     }
-    if (stream->FUN_00428110().Test(DAT_01183d64))
+    if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_13))
     {
         ExtraFixup* scriptExtra = GetExtraData(0xd);
         if (scriptExtra && base)
@@ -18342,7 +18474,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
             TESScriptableForm* script = 0;
             if (actor)
             {
-                ActorBaseFixup* actorBase = ((ActorFixup*)actor)->FUN_004181e0();
+                ActorBaseFixup* actorBase = ((ActorFixup*)actor)->Actor_GetActorBase();
                 if (actorBase)
                     script = actorBase ? &actorBase->script : 0;
             }
@@ -18350,13 +18482,13 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
             {
                 script = dynamic_cast<TESScriptableForm*>(base);
             }
-            if (!script || !scriptExtra->value0c || script->FUN_00726070() != scriptExtra->value0c)
+            if (!script || !scriptExtra->value0c || script->BSstrcat_00726070() != scriptExtra->value0c)
                 RemoveExtra((unsigned char)0xd);
         }
     }
     if (reference)
     {
-        if (stream->FUN_00428110().Test(DAT_01183ee0))
+        if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_108))
         {
             ExtraFixup* linked = GetExtraData(0x6c);
             if (linked)
@@ -18367,20 +18499,20 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                     RemoveExtra((unsigned char)0x6c);
             }
         }
-        if (stream->FUN_00428110().Test(DAT_01183df8))
+        if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_50))
         {
             ExtraFixup* pCombatExtra = GetExtraData(0x32);
             if (pCombatExtra)
             {
                 pCombatExtra->value18 = pCombatExtra->value18 ? GetMagicItemByNumericID(pCombatExtra->value18) : 0;
-                pCombatExtra->value1c = pCombatExtra->value1c ? FUN_00825550(pCombatExtra->value1c) : 0;
+                pCombatExtra->value1c = pCombatExtra->value1c ? GetMagicTargetByNumericID(pCombatExtra->value1c) : 0;
                 pCombatExtra->value20 =
                     pCombatExtra->value20
                         ? dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID((unsigned int)pCombatExtra->value20))
                         : 0;
             }
         }
-        if (stream->FUN_00428110().Test(DAT_01183dfc))
+        if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_51))
         {
             ExtraFixup* pMagicExtra = GetExtraData(0x33);
             if (pMagicExtra)
@@ -18392,7 +18524,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                 ActiveEffect_InitLoadActiveEffectList(stream, (FixupNode*)&pMagicExtra->value20);
             }
         }
-        if (stream->FUN_00428110().Test(DAT_01183e14))
+        if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_57))
         {
             ExtraFixup* pFollowerExtra = GetExtraData(0x39);
             if (pFollowerExtra)
@@ -18409,7 +18541,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                     RemoveExtra((unsigned char)0x39);
             }
         }
-        if (stream->FUN_00428110().Test(DAT_01183e84))
+        if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_85))
         {
             ExtraFixup* pMobileExtra = GetExtraData(0x55);
             if (pMobileExtra)
@@ -18422,7 +18554,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
         }
         if (actor)
         {
-            if (stream->FUN_00428110().Test(DAT_01183d94))
+            if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_25))
             {
                 ExtraFixup* package = GetExtraData(0x19);
                 if (package)
@@ -18441,16 +18573,16 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                         RemoveExtra((unsigned char)0x19);
                 }
             }
-            if (stream->FUN_00428110().Test(DAT_01183da4))
+            if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_29))
             {
                 ExtraFixup* pFollowersExtra = GetExtraData(0x1d);
                 if (pFollowersExtra)
                 {
                     FixupNode* current = (FixupNode*)pFollowersExtra->value0c;
                     FixupNode* previous = 0;
-                    while (current && !current->FUN_008256d0())
+                    while (current && !current->IsEmpty_Class_008256d0())
                     {
-                        unsigned int followerID = *current->FUN_006815c0();
+                        unsigned int followerID = *current->GetItem_Class_006815c0();
                         bool shouldRemove = false;
                         if (followerID)
                         {
@@ -18466,23 +18598,23 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                         {
                             if (previous)
                             {
-                                previous->Remove(*current->FUN_006815c0());
-                                current = previous->FUN_00726070();
+                                previous->Remove(*current->GetItem_Class_006815c0());
+                                current = previous->BSstrcat_00726070();
                             }
                             else
-                                current->FUN_0063f7b0();
+                                current->RemoveHead();
                         }
                         else
                         {
                             previous = current;
-                            current = current->FUN_00726070();
+                            current = current->BSstrcat_00726070();
                         }
                     }
                     if (stream->Version() < 0xe)
-                        ExtraDataList_RemoveFollower(DAT_011dea3c);
+                        ExtraDataList_RemoveFollower(g_thePlayer_011dea3c_2);
                 }
             }
-            if (stream->FUN_00428110().Test(DAT_01183ef0))
+            if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_112))
             {
                 ExtraFixup* pPackageDataExtra = GetExtraData(0x70);
                 if (pPackageDataExtra)
@@ -18494,7 +18626,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                     }
                 }
             }
-            if (stream->FUN_00428110().Test(DAT_01183e20))
+            if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_60))
             {
                 ExtraFixup* pTargetExtra = GetExtraData(0x3c);
                 if (pTargetExtra)
@@ -18505,7 +18637,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                             : 0;
                 }
             }
-            if (stream->FUN_00428110().Test(DAT_01183d98))
+            if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_26))
             {
                 ExtraFixup* pRunOnExtra = GetExtraData(0x1a);
                 if (pRunOnExtra)
@@ -18514,7 +18646,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                         ((FixupVirtual*)pRunOnExtra->value0c)->Load25(stream);
                 }
             }
-            if (stream->FUN_00428110().Test(DAT_01183e48))
+            if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_70))
             {
                 ExtraFixup* pFriendHitExtra = GetExtraData(0x46);
                 if (pFriendHitExtra)
@@ -18525,7 +18657,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                             : 0;
                 }
             }
-            if (stream->FUN_00428110().Test(DAT_01183eac))
+            if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_95))
             {
                 ExtraFixup* owner = GetExtraData(0x5f);
                 if (owner)
@@ -18533,7 +18665,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                     owner->value14 = owner->value14 ? TESForm_GetFormByNumericID((unsigned int)owner->value14) : 0;
                 }
             }
-            if (stream->FUN_00428110().Test(DAT_01183f54))
+            if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_137))
             {
                 ExtraFixup* pWaterExtra = GetExtraData(0x89);
                 if (pWaterExtra)
@@ -18546,7 +18678,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                         ((FixupEffects*)((FixupRef*)pWaterExtra->value0c)->BSFile_GetDevice())->ExtraDataList_SetAshPileRef(actor);
                 }
             }
-            if (stream->FUN_00428110().Test(DAT_01183e04))
+            if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_53))
             {
                 ExtraFixup* pAnimExtra = GetExtraData(0x35);
                 if (pAnimExtra)
@@ -18554,17 +18686,17 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                     FixupNode* pAnimationNode = (FixupNode*)pAnimExtra->value0c;
                     while (pAnimationNode)
                     {
-                        FixupItem* item = (FixupItem*)*pAnimationNode->FUN_006815c0();
+                        FixupItem* item = (FixupItem*)*pAnimationNode->GetItem_Class_006815c0();
                         if (item)
                             item->AddActor(actor);
-                        pAnimationNode = pAnimationNode->FUN_00726070();
+                        pAnimationNode = pAnimationNode->BSstrcat_00726070();
                     }
                 }
             }
         }
         else
         {
-            if (stream->FUN_00428110().Test(DAT_01183ddc))
+            if (stream->GetChangeFlags_00428110().Test(g_uiExtraChangeFlag_43))
             {
                 ExtraFixup* pLeveledExtra = GetExtraData(0x2b);
                 if (pLeveledExtra)
@@ -18576,39 +18708,39 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
     }
 }
 
-struct FUN_00422c20_shell : public ExtraDataList
+struct RemoveSavedHavokData_Class : public ExtraDataList
 {
     void ExtraDataList_RemoveSavedHavokData();
 };
 
-struct FUN_00410140_shell : public ExtraDataList
+struct RemoveExtra_Class_00410140 : public ExtraDataList
 {
-    void BaseExtraList_RemoveExtra_00410140(int);
+    void BaseExtraList_RemoveExtra(int);
 };
 
-struct FUN_0042ce30_shell : public ExtraDataList
+struct GetOldChangeFlags_Class : public ExtraDataList
 {
     FormChangeMask* BGSLoadFormBuffer_GetOldChangeFlags(unsigned int*, unsigned int);
 };
 
-struct FUN_0042dd90_cls : public ExtraDataList
+struct RevertUnsavedExtra_Class : public ExtraDataList
 {
-    void ExtraDataList_RevertUnsavedExtra(FUN_0042ce30_shell* apLoadGameBuffer);
+    void ExtraDataList_RevertUnsavedExtra(GetOldChangeFlags_Class* apLoadGameBuffer);
 };
 
 // @fnv 0x0042dd90
-// src: COMMUNITY 0x0042dd90
+// src: XBOX_RETAIL_PDB 0x0042dd90
 // pdb: ExtraDataList::RevertUnsavedExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
-void FUN_0042dd90_cls::ExtraDataList_RevertUnsavedExtra(FUN_0042ce30_shell* apLoadGameBuffer)
+void RevertUnsavedExtra_Class::ExtraDataList_RevertUnsavedExtra(GetOldChangeFlags_Class* apLoadGameBuffer)
 {
     unsigned int flags;
-    ((FUN_00422aa0_shell*)this)->ExtraDataList_RemoveSavedAnimation();
-    ((FUN_00422c20_shell*)this)->ExtraDataList_RemoveSavedHavokData();
-    ((FUN_00422920_shell*)this)->ExtraDataList_RemoveLastFinishedSequence();
+    ((RemoveSavedAnimation_Class*)this)->ExtraDataList_RemoveSavedAnimation();
+    ((RemoveSavedHavokData_Class*)this)->ExtraDataList_RemoveSavedHavokData();
+    ((RemoveLastFinishedSequence_Class*)this)->ExtraDataList_RemoveLastFinishedSequence();
     if (apLoadGameBuffer->BGSLoadFormBuffer_GetOldChangeFlags(&flags, 0x80000000)->operator bool())
     {
-        ((FUN_00410140_shell*)this)->BaseExtraList_RemoveExtra_00410140(0x12);
+        ((RemoveExtra_Class_00410140*)this)->BaseExtraList_RemoveExtra(0x12);
     }
 }
 
@@ -18630,7 +18762,7 @@ struct Finder
 };
 
 // @fnv 0x004e8030
-// src: XBOX_PDB 0x004e8030
+// src: XBOX_RETAIL_PDB 0x004e8030
 // pdb: TESWaterSystem::GetWaterGeometry | TESWater.obj | retail, upstream name already matches, high
 // pdb params: apWaterRef
 // pdb locals: pwater, pmbobj, pfadenode, pmbnode, pobj, pnode
@@ -18643,18 +18775,18 @@ NiAVObject* Finder::TESWaterSystem_GetWaterGeometry(Ref* apWaterRef)
     if (apWaterRef->GetNiNode() && ((NiAVObject*)apWaterRef->GetNiNode())->IsSceneNode())
     {
         NiNode* root = apWaterRef->GetNiNode();
-        NiAVObject* node = root->FUN_0043b4a0(0);
+        NiAVObject* node = root->NiNode_GetAt(0);
         if (node && node->IsSceneNode())
         {
             NiNode* outer = (NiNode*)node;
-            NiAVObject* child = outer->FUN_0043b4a0(0);
+            NiAVObject* child = outer->NiNode_GetAt(0);
             if (acoustic && acoustic->BGSPlaceableWater_IsAutomaticWater())
             {
                 if (child && child->IsSceneNode())
                 {
                     NiNode* inner = (NiNode*)child;
                     if (inner)
-                        return inner->FUN_0043b4a0(0);
+                        return inner->NiNode_GetAt(0);
                 }
             }
             else
@@ -18682,68 +18814,70 @@ void Arr414::ProcessAllElements()
         ((void(__cdecl*)(int*, Tag414))BSEndian_00401080)(&m_kPointA[i], Tag414());
 }
 
-struct FUN_0040ec80
+struct BSExtraData_View
 {
     virtual void b00();
-    FUN_0040ec80(int n);
-    ~FUN_0040ec80();
+    BSExtraData_View(int n);
+    ~BSExtraData_View();
     int m_04, m_08;
 };
-struct FUN_00411b00
+struct LockExtraData_ClearFields_Class
 {
-    FUN_00411b00();
+    LockExtraData_ClearFields_Class();
     int v[5];
 };
-struct FUN_0042c4b0 : FUN_0040ec80
+struct ExtraLock_View : BSExtraData_View
 {
     virtual void v00();
-    FUN_00411b00* m_0c;
-    FUN_0042c4b0();
+    LockExtraData_ClearFields_Class* m_0c;
+    ExtraLock_View();
 };
-// Constructs the base with 0x2a and allocates a FUN_00411b00 stored in m_0c.
+// Constructs the base with 0x2a and allocates a LockExtraData_ClearFields_Class stored in m_0c.
 // @fnv 0x0042c4b0
+// src: XBOX_DEBUG_PDB 0x0042c4b0
 // pdb: ExtraLock::ExtraLock | ExtraDataList.obj | debug, call graph, high
-FUN_0042c4b0::FUN_0042c4b0() : FUN_0040ec80(0x2a)
+ExtraLock_View::ExtraLock_View() : BSExtraData_View(0x2a)
 {
-    m_0c = new FUN_00411b00;
+    m_0c = new LockExtraData_ClearFields_Class;
 }
 
 // @fnv 0x00411be0
+// src: XBOX_DEBUG_PDB 0x00411be0
 // pdb: ExtraReflectorRefs::ExtraReflectorRefs | ExtraDataList.obj | debug, upstream name already matches, high
 ExtraReflectorRefs::ExtraReflectorRefs() : BSExtraData(0x66)
 {
 }
 
-struct FUN_0041b180_Vec
+struct SetPositionExtraData_Vec
 {
     int unk00;
     int unk04;
     int unk08;
 };
 
-struct FUN_0041b180_Extra : public LegacyExtraData
+struct SetPositionExtraData_Extra : public LegacyExtraData
 {
-    FUN_0041b180_Vec pos;
+    SetPositionExtraData_Vec pos;
 };
 
-struct FUN_0041b180_Owner : public BaseExtraList
+struct SetPositionExtraData_Owner : public BaseExtraList
 {
     BSExtraData* GetOrCreateStartingPosition(TESObjectREFR* reference);
-    FUN_0041b180_Vec* SetPositionExtraData(FUN_0041b180_Vec* outPosition, TESObjectREFR* reference,
-                                           FUN_0041b180_Vec pos);
+    SetPositionExtraData_Vec* SetPositionExtraData(SetPositionExtraData_Vec* outPosition, TESObjectREFR* reference,
+                                           SetPositionExtraData_Vec pos);
 };
 
 // @fnv 0x0041b180
 // pdb: ExtraDataList::SetStartingLocation | ExtraDataList.obj | debug, object-file run extension, low
 // pdb params: apObject, newLocation
 // pdb locals: pExtra
-FUN_0041b180_Vec* FUN_0041b180_Owner::SetPositionExtraData(FUN_0041b180_Vec* outPosition, TESObjectREFR* reference,
-                                                           FUN_0041b180_Vec pos)
+SetPositionExtraData_Vec* SetPositionExtraData_Owner::SetPositionExtraData(SetPositionExtraData_Vec* outPosition, TESObjectREFR* reference,
+                                                           SetPositionExtraData_Vec pos)
 {
-    FUN_0041b180_Extra* extra = (FUN_0041b180_Extra*)GetExtraData(0x0F);
+    SetPositionExtraData_Extra* extra = (SetPositionExtraData_Extra*)GetExtraData(0x0F);
     if (!extra)
     {
-        extra = (FUN_0041b180_Extra*)GetOrCreateStartingPosition(reference);
+        extra = (SetPositionExtraData_Extra*)GetOrCreateStartingPosition(reference);
     }
     extra->pos = pos;
     *outPosition = pos;
@@ -18879,15 +19013,15 @@ struct Data51
     unsigned int unk14;
     unsigned int unk18;
 };
-struct FUN_00825ad0 : public LegacyExtraData
+struct ConstructExtraDataWithValue_Class : public LegacyExtraData
 {
     Data50 data;
-    FUN_00825ad0(unsigned int);
+    ConstructExtraDataWithValue_Class(unsigned int);
 };
-struct FUN_00825fd0 : public LegacyExtraData
+struct ConstructNonActorMagicTarget_Class : public LegacyExtraData
 {
     Data51 data;
-    FUN_00825fd0(unsigned int);
+    ConstructNonActorMagicTarget_Class(unsigned int);
 };
 void __cdecl ActiveEffect_LoadActiveEffectList(void*, unsigned int);
 
@@ -18905,31 +19039,31 @@ struct Stream
 {
     bool TESSaveLoadGame_UseSaveGameBlocks();
     void TESSaveLoadGame_LoadGameDataOLD(void*, unsigned int);
-    void FUN_00857aa0(void*, unsigned int);
-    unsigned char FUN_008df040();
-    unsigned int FUN_00825c00();
+    void LoadNumericID_Class(void*, unsigned int);
+    unsigned char Version();
+    unsigned int GetSection_00825c00();
     Header* BGSProjectile_GetExplosion();
     TESPackage* TESSaveLoadGame_CreatePackage(unsigned int, unsigned char);
 };
 struct Manager
 {
-    bool FUN_00469860(unsigned int);
+    bool FormIDExists_00469860(unsigned int);
 };
-struct FUN_00411b00
+struct LockExtraData_ClearFields_Class
 {
     unsigned char level;
     TESKey* key;
     unsigned char flags;
     unsigned int unk0C;
     unsigned int unk10;
-    FUN_00411b00();
+    LockExtraData_ClearFields_Class();
 };
-struct FUN_0043a160
+struct DoorTeleportData
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    FUN_0043a160();
+    DoorTeleportData();
     void DoorTeleportData_LoadGame();
     unsigned int unk0C;
     unsigned int unk10;
@@ -18937,7 +19071,7 @@ struct FUN_0043a160
     unsigned int unk18;
     unsigned int unk1C;
 };
-struct FUN_0083da50
+struct MenuTopic_View
 {
     void* vt;
     unsigned int type;
@@ -18950,49 +19084,49 @@ struct FUN_0083da50
     unsigned int unk20;
     unsigned int unk24;
     unsigned int unk28;
-    FUN_0083da50();
+    MenuTopic_View();
     void MenuTopic_LoadGame(TESObjectREFR*);
     unsigned int NiAVObject_GetParent();
-    void* FUN_00425ff0(unsigned int);
+    void* DeleteMenuTopic_Class(unsigned int);
 };
 struct RefHelper
 {
     void TESObjectREFR_SetScale(float);
-    bool TESObjectREFR_GetRefPersists_005653d0();
-    TESObjectCELL* FUN_008d6f30();
+    bool GetRefPersists_005653d0();
+    TESObjectCELL* GetParentCell_008d6f30_2();
 };
 struct CellHelper
 {
     void TESObjectCELL_RemoveReference(TESObjectREFR*);
-    void FUN_00548230(TESObjectREFR*, bool);
-    bool FUN_00425fd0();
+    void TESObjectCELL_AddReference(TESObjectREFR*, bool);
+    bool GetSeenData();
 };
 struct WorldHelper
 {
-    TESObjectCELL* FUN_005f36f0();
+    TESObjectCELL* GetPrevPath_005f36f0();
 };
-struct FUN_00425ff0
+struct DeleteMenuTopic_Class
 {
-    ~FUN_00425ff0();
+    ~DeleteMenuTopic_Class();
 };
 struct ScriptHelper
 {
-    ScriptLocals* FUN_005abf60();
+    ScriptLocals* Script_CloneLocals();
 };
 struct Extras
 {
     void ExtraDataList_LoadGame(unsigned int, unsigned int, TESObjectREFR*);
     void ExtraDataList_SetCount(short);
-    void FUN_00419970(float);
-    void FUN_00419a20(unsigned char);
+    void SetHealth(float);
+    void TESObjectREFR_View(unsigned char);
     void ExtraDataList_SetWeaponModFlags(unsigned char);
     void ExtraDataList_SetTimeLeft(float);
     void ExtraDataList_SetCharge(float);
-    void ExtraDataList_SetLockPtr(FUN_00411b00*);
+    void ExtraDataList_SetLockPtr(LockExtraData_ClearFields_Class*);
     void ExtraDataList_SetScale(float);
     void ExtraDataList_SetOwnership(TESForm*);
     void ExtraDataList_SetGlobal(TESGlobal*);
-    void FUN_004198a0(unsigned int);
+    void SetRank_Class(unsigned int);
     void SetWornState(bool, bool);
     void ExtraDataList_SetCanNotWear(bool);
     void ExtraDataList_SetGhost(bool);
@@ -19001,15 +19135,15 @@ struct Extras
     void ExtraDataList_SetScriptLocals(ScriptLocals*);
     void SetLeveledItemIndex(unsigned int);
     void ExtraDataList_SetLevelItemExtraFlag(unsigned char);
-    void AllocateStorage_0041c930(TESPackage*, unsigned int, unsigned int, unsigned char, unsigned char, unsigned char);
+    void SetPackageExtra(TESPackage*, unsigned int, unsigned int, unsigned char, unsigned char, unsigned char);
     void SetTrespassPackage(TESPackage*);
     void ExtraDataList_SetReferencePointer(unsigned int);
-    void FUN_0041d700(TESPackage*, unsigned char);
+    void SetRunOnceExtraPackage_Class(TESPackage*, unsigned char);
     void ExtraDataList_SetPackageStartLocation(TESWorldSpace*, TESObjectCELL*, NiPoint3*, float);
     void ExtraDataList_AddFollower(unsigned int);
     void BaseExtraList_AddExtra(void*);
-    void ExtraDataList_SetTeleportPtr(FUN_0043a160*);
-    void FUN_00419d10(unsigned int);
+    void ExtraDataList_SetTeleportPtr(DoorTeleportData*);
+    void SetPoison_Class(unsigned int);
     void ExtraDataList_SetLastFinishedSequence(char*);
     void* BaseExtraList_GetExtraData(unsigned char);
     TESObjectCELL* ExtraDataList_GetPersistentCell();
@@ -19019,7 +19153,7 @@ struct Extras
     void ExtraDataList_SetHeadTrackTargetExtra(unsigned int);
     void ExtraDataList_SetStartingWorldOrCell(TESForm*);
     void SetHotKey(unsigned char);
-    void ExtraDataList_SetInfoGeneralTopic(FUN_0083da50*);
+    void ExtraDataList_SetInfoGeneralTopic(MenuTopic_View*);
     void ExtraDataList_SetNoRumors(unsigned char);
     void ExtraDataList_RemoveScript();
 };
@@ -19034,11 +19168,11 @@ struct ByteSetter
 {
     void ExtraWeaponModFlags_SetWeaponModFlags(unsigned char);
 };
-struct FUN_006d5320
+struct WORLD_LOCATION
 {
     TESForm* form;
     NiPoint3 position;
-    FUN_006d5320();
+    WORLD_LOCATION();
 };
 struct AnimationInfo
 {
@@ -19053,18 +19187,18 @@ struct AnimationInfo
     unsigned int unk20;
 };
 }
-extern p376::Stream* DAT_011de45c;
-extern p376::Manager* DAT_011c3f2c;
-extern p376::AnimationInfo DAT_011977d8[];
-extern char DAT_010152d0[], DAT_01015718[], DAT_010156a8[], DAT_01015610[], DAT_01015588[], DAT_01015500[],
-    DAT_010154a0[], DAT_01015440[];
+extern p376::Stream* g_TESSaveLoadGame_011de45c_2;
+extern p376::Manager* g_dataHandler_011c3f2c_2;
+extern p376::AnimationInfo g_animGroupInfo_011977d8[];
+extern char str_DFallout3PlatformsCommonCodeFallout[], str_SAVELOADLoadGameBufferErrorBlock_01015718[], str_SAVELOADLoadGameBufferErrorBlock[], str_SAVELOADNoLoadingCodeFoundIn[], str_SAVELOADLoadGameBufferOverrunOfBytes_01015588[], str_SAVELOADLoadGameBufferUnderrunOf_01015500[],
+    str_SAVELOADLoadGameBufferOverrunOfBytes[], str_SAVELOADLoadGameBufferUnderrunOf[];
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void __cdecl Warning_005b5e40(const char*, ...);
 void* __cdecl ourMemset(void*, int, unsigned int);
 namespace p376 {
 // Reads a change-form record from the stream and dispatches each change type to the matching Extras setter, logging mismatches.
 // @fnv 0x00424960
-// src: EXE 0x00424960
+// src: XBOX_RETAIL_PDB 0x00424960
 // pdb: ExtraDataList::LoadGame | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: aiFlags, aiCurrentFlags, apRef
 // pdb locals: icount, istartBufferPosition, iblockSize, bloadedScriptExtra, pactor, i, bimmediatelyRestoreSavedMovementData, iblockHeader, pheader, pform, cextratype, inum, fhealth, cuses, cWeaponModFlags, ftimeleft, fcharge, plock, ikeyID, itrapID, fscale, iownerID, pglobal, iglobalID ...
@@ -19073,41 +19207,41 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
     unsigned short uiBlockStart;
     unsigned short bLoadedScript = 0;
     unsigned int pActor = 0;
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int blockType;
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&blockType, 4);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&blockType, 4);
         if (blockType != 0x424c4f4b)
         {
-            Header* header = DAT_011de45c->BGSProjectile_GetExplosion();
+            Header* header = g_TESSaveLoadGame_011de45c_2->BGSProjectile_GetExplosion();
             if (header)
             {
                 TESForm* form = TESForm_GetFormByNumericID(header->formID);
-                Warning_005b5e40(DAT_01015718, DAT_010152d0, 0x2c2c, header->formID, form->GetName(), header->version,
+                Warning_005b5e40(str_SAVELOADLoadGameBufferErrorBlock_01015718, str_DFallout3PlatformsCommonCodeFallout, 0x2c2c, header->formID, form->GetName(), header->version,
                              *reinterpret_cast<unsigned int*>(&header->changes));
             }
             else
-                Warning_005b5e40(DAT_010156a8, DAT_010152d0, 0x2c2c, DAT_011de45c->FUN_008df040());
+                Warning_005b5e40(str_SAVELOADLoadGameBufferErrorBlock, str_DFallout3PlatformsCommonCodeFallout, 0x2c2c, g_TESSaveLoadGame_011de45c_2->Version());
         }
-        pActor = DAT_011de45c->FUN_00825c00();
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&bLoadedScript, 2);
+        pActor = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&bLoadedScript, 2);
     }
     bool usBlockSize = false;
     bool bFlag = false;
     Actor* i = dynamic_cast<Actor*>(apRef);
     int m_usPassCountLocal;
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&uiBlockStart, 2);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&uiBlockStart, 2);
     for (m_usPassCountLocal = 0; m_usPassCountLocal < uiBlockStart; m_usPassCountLocal++)
     {
         unsigned char type;
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&type, 1);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&type, 1);
         switch (type)
         {
         case 36: {
             if (aiFlags & 0)
             {
                 short value;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&value, 2);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&value, 2);
                 ExtraDataList_SetCount(value);
             }
             break;
@@ -19116,8 +19250,8 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 float value;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
-                FUN_00419970(value);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
+                SetHealth(value);
             }
             break;
         }
@@ -19125,8 +19259,8 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned char value;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&value, 1);
-                FUN_00419a20(value);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&value, 1);
+                TESObjectREFR_View(value);
             }
             break;
         }
@@ -19134,7 +19268,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned char value;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&value, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&value, 1);
                 ExtraDataList_SetWeaponModFlags(value);
             }
             break;
@@ -19143,7 +19277,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 float value;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
                 ExtraDataList_SetTimeLeft(value);
             }
             break;
@@ -19152,7 +19286,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 float value;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
                 ExtraDataList_SetCharge(value);
             }
             break;
@@ -19160,17 +19294,17 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
         case 42: {
             if (aiFlags & 0x1000)
             {
-                FUN_00411b00* lock = new FUN_00411b00;
-                if (DAT_011de45c->FUN_008df040() >= 21)
+                LockExtraData_ClearFields_Class* lock = new LockExtraData_ClearFields_Class;
+                if (g_TESSaveLoadGame_011de45c_2->Version() >= 21)
                 {
-                    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(lock, 1);
+                    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(lock, 1);
                     unsigned int qidnYUK, qbfQdhM;
-                    DAT_011de45c->FUN_00857aa0(&qidnYUK, 4);
-                    if (DAT_011de45c->FUN_008df040() < 26)
+                    g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&qidnYUK, 4);
+                    if (g_TESSaveLoadGame_011de45c_2->Version() < 26)
                     {
-                        DAT_011de45c->FUN_00857aa0(&qbfQdhM, 4);
+                        g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&qbfQdhM, 4);
                     }
-                    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&lock->flags, 1);
+                    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&lock->flags, 1);
                     if (qidnYUK)
                         lock->key = dynamic_cast<TESKey*>(TESForm_GetFormByNumericID(qidnYUK));
                 }
@@ -19179,19 +19313,19 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             break;
         }
         case 48: {
-            if (DAT_011de45c->FUN_008df040() < 67 && (aiFlags & 0x10))
+            if (g_TESSaveLoadGame_011de45c_2->Version() < 67 && (aiFlags & 0x10))
             {
                 float value;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
                 if (apRef)
                     ((RefHelper*)apRef)->TESObjectREFR_SetScale(value);
                 else
                     ExtraDataList_SetScale(value);
             }
-            if (DAT_011de45c->FUN_008df040() >= 67 && (aiFlags & 0))
+            if (g_TESSaveLoadGame_011de45c_2->Version() >= 67 && (aiFlags & 0))
             {
                 float value;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
                 ExtraDataList_SetScale(value);
             }
             break;
@@ -19200,7 +19334,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned int qidnYUK;
-                DAT_011de45c->FUN_00857aa0(&qidnYUK, 4);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&qidnYUK, 4);
                 TESForm* qbfQdhM = TESForm_GetFormByNumericID(qidnYUK);
                 if (qbfQdhM)
                     ExtraDataList_SetOwnership(qbfQdhM);
@@ -19211,7 +19345,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned int id;
-                DAT_011de45c->FUN_00857aa0(&id, 4);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&id, 4);
                 TESGlobal* form = dynamic_cast<TESGlobal*>(TESForm_GetFormByNumericID(id));
                 if (form)
                     ExtraDataList_SetGlobal(form);
@@ -19222,8 +19356,8 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned int value;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
-                FUN_004198a0(value);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
+                SetRank_Class(value);
             }
             break;
         }
@@ -19252,7 +19386,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             {
                 usBlockSize = true;
                 unsigned int qidnYUK;
-                DAT_011de45c->FUN_00857aa0(&qidnYUK, 4);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&qidnYUK, 4);
                 Script* qtOMjSX = dynamic_cast<Script*>(TESForm_GetFormByNumericID(qidnYUK));
                 if (qtOMjSX)
                     ExtraDataList_SetScript(qtOMjSX);
@@ -19260,7 +19394,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
                 if (!qbfQdhM)
                 {
                     if (qtOMjSX)
-                        qbfQdhM = ((ScriptHelper*)qtOMjSX)->FUN_005abf60();
+                        qbfQdhM = ((ScriptHelper*)qtOMjSX)->Script_CloneLocals();
                     ExtraDataList_SetScriptLocals(qbfQdhM);
                 }
                 if (!qbfQdhM)
@@ -19279,8 +19413,8 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             {
                 unsigned int qidnYUK;
                 unsigned char qbfQdhM;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&qidnYUK, 4);
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&qbfQdhM, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&qidnYUK, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&qbfQdhM, 1);
                 SetLeveledItemIndex(qidnYUK);
                 ExtraDataList_SetLevelItemExtraFlag(qbfQdhM);
             }
@@ -19289,33 +19423,33 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
         case 25: {
             unsigned int qidnYUK, qoPB, qtOMjSX;
             unsigned char qCWCA, qbfQdhM;
-            DAT_011de45c->FUN_00857aa0(&qidnYUK, 4);
-            DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&qoPB, 4);
-            DAT_011de45c->FUN_00857aa0(&qtOMjSX, 4);
-            DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&qCWCA, 1);
-            DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&qbfQdhM, 1);
+            g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&qidnYUK, 4);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&qoPB, 4);
+            g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&qtOMjSX, 4);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&qCWCA, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&qbfQdhM, 1);
             TESPackage* quYjuqT = 0;
-            if (DAT_011de45c->FUN_008df040() >= 64 && DAT_011c3f2c->FUN_00469860(qidnYUK))
+            if (g_TESSaveLoadGame_011de45c_2->Version() >= 64 && g_dataHandler_011c3f2c_2->FormIDExists_00469860(qidnYUK))
             {
                 unsigned char formType;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&formType, 1);
-                quYjuqT = DAT_011de45c->TESSaveLoadGame_CreatePackage(qidnYUK, formType);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&formType, 1);
+                quYjuqT = g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_CreatePackage(qidnYUK, formType);
                 ((PackageVirtual*)quYjuqT)->Init();
             }
             if (!quYjuqT)
                 quYjuqT = dynamic_cast<TESPackage*>(TESForm_GetFormByNumericID(qidnYUK));
             if (quYjuqT)
-                AllocateStorage_0041c930(quYjuqT, qoPB, qtOMjSX, qCWCA, qbfQdhM, 0);
+                SetPackageExtra(quYjuqT, qoPB, qtOMjSX, qCWCA, qbfQdhM, 0);
             break;
         }
         case 26: {
             if (aiFlags & 0)
             {
                 unsigned int id;
-                DAT_011de45c->FUN_00857aa0(&id, 4);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&id, 4);
                 if (id)
                 {
-                    TESPackage* package = DAT_011de45c->TESSaveLoadGame_CreatePackage(id, 23);
+                    TESPackage* package = g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_CreatePackage(id, 23);
                     ((PackageVirtual*)package)->Init();
                     SetTrespassPackage(package);
                 }
@@ -19326,7 +19460,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned int value;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&value, 4);
             }
             break;
         }
@@ -19334,7 +19468,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned int id;
-                DAT_011de45c->FUN_00857aa0(&id, 4);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&id, 4);
                 ExtraDataList_SetReferencePointer(id);
             }
             break;
@@ -19344,26 +19478,26 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
         case 27: {
             int qbfQdhM;
             unsigned short qidnYUK;
-            DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&qidnYUK, 2);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&qidnYUK, 2);
             for (qbfQdhM = 0; qbfQdhM < qidnYUK; qbfQdhM++)
             {
                 unsigned int qYePyBl;
                 unsigned char qAXSCg;
-                DAT_011de45c->FUN_00857aa0(&qYePyBl, 4);
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&qAXSCg, 1);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&qYePyBl, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&qAXSCg, 1);
                 TESPackage* qxDeKK = dynamic_cast<TESPackage*>(TESForm_GetFormByNumericID(qYePyBl));
                 if (qxDeKK)
-                    FUN_0041d700(qxDeKK, qAXSCg);
+                    SetRunOnceExtraPackage_Class(qxDeKK, qAXSCg);
             }
             break;
         }
         case 24: {
-            FUN_006d5320 qoPB;
+            WORLD_LOCATION qoPB;
             unsigned int qidnYUK;
             float qtOMjSX;
-            DAT_011de45c->FUN_00857aa0(&qidnYUK, 4);
-            DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&qoPB.position, 12);
-            DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&qtOMjSX, 4);
+            g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&qidnYUK, 4);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&qoPB.position, 12);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&qtOMjSX, 4);
             qoPB.form = TESForm_GetFormByNumericID(qidnYUK);
             TESWorldSpace* qbfQdhM = dynamic_cast<TESWorldSpace*>(qoPB.form);
             TESObjectCELL* qCWCA = dynamic_cast<TESObjectCELL*>(qoPB.form);
@@ -19374,11 +19508,11 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
         case 29: {
             int qbfQdhM;
             unsigned short qidnYUK;
-            DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&qidnYUK, 2);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&qidnYUK, 2);
             for (qbfQdhM = 0; qbfQdhM < qidnYUK; qbfQdhM++)
             {
                 unsigned int id;
-                DAT_011de45c->FUN_00857aa0(&id, 4);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&id, 4);
                 ExtraDataList_AddFollower(id);
             }
             break;
@@ -19387,10 +19521,10 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned int qbfQdhM, qidnYUK, qtOMjSX;
-                DAT_011de45c->FUN_00857aa0(&qbfQdhM, 4);
-                DAT_011de45c->FUN_00857aa0(&qidnYUK, 4);
-                DAT_011de45c->FUN_00857aa0(&qtOMjSX, 4);
-                FUN_00825ad0* qoPB = new FUN_00825ad0(qtOMjSX);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&qbfQdhM, 4);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&qidnYUK, 4);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&qtOMjSX, 4);
+                ConstructExtraDataWithValue_Class* qoPB = new ConstructExtraDataWithValue_Class(qtOMjSX);
                 qoPB->data.SetA(qbfQdhM);
                 qoPB->data.SetB(qidnYUK);
                 BaseExtraList_AddExtra(qoPB);
@@ -19401,8 +19535,8 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned int qidnYUK;
-                DAT_011de45c->FUN_00857aa0(&qidnYUK, 4);
-                FUN_00825fd0* qbfQdhM = new FUN_00825fd0(qidnYUK);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&qidnYUK, 4);
+                ConstructNonActorMagicTarget_Class* qbfQdhM = new ConstructNonActorMagicTarget_Class(qidnYUK);
                 ActiveEffect_LoadActiveEffectList(qbfQdhM->data.Get(), 0);
                 BaseExtraList_AddExtra(qbfQdhM);
             }
@@ -19411,7 +19545,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
         case 43: {
             if (aiFlags & 0x20000)
             {
-                FUN_0043a160* data = new FUN_0043a160;
+                DoorTeleportData* data = new DoorTeleportData;
                 data->DoorTeleportData_LoadGame();
                 ExtraDataList_SetTeleportPtr(data);
             }
@@ -19421,28 +19555,28 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned int id;
-                DAT_011de45c->FUN_00857aa0(&id, 4);
-                FUN_00419d10(id);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&id, 4);
+                SetPoison_Class(id);
             }
             break;
         }
         case 65: {
             if (aiFlags & 0x10000000)
             {
-                if (DAT_011de45c->FUN_008df040() >= 21 && DAT_011de45c->FUN_008df040() < 23)
+                if (g_TESSaveLoadGame_011de45c_2->Version() >= 21 && g_TESSaveLoadGame_011de45c_2->Version() < 23)
                 {
                     int index;
-                    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&index, 4);
+                    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&index, 4);
                     if (index < 245)
-                        ExtraDataList_SetLastFinishedSequence(DAT_011977d8[index].name);
+                        ExtraDataList_SetLastFinishedSequence(g_animGroupInfo_011977d8[index].name);
                 }
-                if (DAT_011de45c->FUN_008df040() < 21 || DAT_011de45c->FUN_008df040() >= 23)
+                if (g_TESSaveLoadGame_011de45c_2->Version() < 21 || g_TESSaveLoadGame_011de45c_2->Version() >= 23)
                 {
                     unsigned char qdxfsH;
                     char qxQHW[264];
-                    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&qdxfsH, 1);
+                    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&qdxfsH, 1);
                     ourMemset(qxQHW, 0, 260);
-                    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(qxQHW, qdxfsH);
+                    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(qxQHW, qdxfsH);
                     ExtraDataList_SetLastFinishedSequence(qxQHW);
                 }
             }
@@ -19452,7 +19586,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned char qjvRB;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&qjvRB, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&qjvRB, 1);
                 RecordExtra* qpia = (RecordExtra*)BaseExtraList_GetExtraData(44);
                 if (qpia)
                     qpia->object->ExtraWeaponModFlags_SetWeaponModFlags(qjvRB);
@@ -19473,19 +19607,19 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
                     ((CellHelper*)current)->TESObjectCELL_RemoveReference(apRef);
                 }
                 unsigned int id;
-                DAT_011de45c->FUN_00857aa0(&id, 4);
-                if (((RefHelper*)apRef)->TESObjectREFR_GetRefPersists_005653d0())
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&id, 4);
+                if (((RefHelper*)apRef)->GetRefPersists_005653d0())
                 {
                     TESWorldSpace* world = dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(id));
                     if (world)
                     {
-                        ExtraDataList_SetPersistentCell(((WorldHelper*)world)->FUN_005f36f0());
+                        ExtraDataList_SetPersistentCell(((WorldHelper*)world)->GetPrevPath_005f36f0());
                         if (apRef)
                         {
-                            ((CellHelper*)((WorldHelper*)world)->FUN_005f36f0())->FUN_00548230(apRef, false);
-                            if (((RefHelper*)apRef)->FUN_008d6f30() &&
-                                ((CellHelper*)((RefHelper*)apRef)->FUN_008d6f30())->FUN_00425fd0())
-                                ((CellHelper*)((RefHelper*)apRef)->FUN_008d6f30())->TESObjectCELL_RemoveReference(apRef);
+                            ((CellHelper*)((WorldHelper*)world)->GetPrevPath_005f36f0())->TESObjectCELL_AddReference(apRef, false);
+                            if (((RefHelper*)apRef)->GetParentCell_008d6f30_2() &&
+                                ((CellHelper*)((RefHelper*)apRef)->GetParentCell_008d6f30_2())->GetSeenData())
+                                ((CellHelper*)((RefHelper*)apRef)->GetParentCell_008d6f30_2())->TESObjectCELL_RemoveReference(apRef);
                         }
                     }
                 }
@@ -19494,11 +19628,11 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
         }
         case 58: {
             unsigned char itemCount;
-            DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&itemCount, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&itemCount, 1);
             for (unsigned int j = 0; j < itemCount; j++)
             {
                 unsigned int id;
-                DAT_011de45c->FUN_00857aa0(&id, 4);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&id, 4);
                 if (id)
                     ExtraDataList_AddDroppedItem(id);
             }
@@ -19506,7 +19640,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
         }
         case 57: {
             unsigned int id;
-            DAT_011de45c->FUN_00857aa0(&id, 4);
+            g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&id, 4);
             if (id)
                 ExtraDataList_SetItemDropper(id);
             break;
@@ -19515,7 +19649,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             break;
         case 70: {
             unsigned int id;
-            DAT_011de45c->FUN_00857aa0(&id, 4);
+            g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&id, 4);
             if (id)
                 ExtraDataList_SetHeadTrackTargetExtra(id);
             break;
@@ -19524,7 +19658,7 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned int id;
-                DAT_011de45c->FUN_00857aa0(&id, 4);
+                g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&id, 4);
                 if (id)
                 {
                     TESForm* form = TESForm_GetFormByNumericID(id);
@@ -19538,70 +19672,70 @@ void Extras::ExtraDataList_LoadGame(unsigned int aiFlags, unsigned int aiCurrent
             if (aiFlags & 0)
             {
                 unsigned char value;
-                DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&value, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&value, 1);
                 SetHotKey(value);
             }
             break;
         }
         case 77: {
-            FUN_0083da50* data = new FUN_0083da50;
+            MenuTopic_View* data = new MenuTopic_View;
             data->MenuTopic_LoadGame(apRef);
             if (data->NiAVObject_GetParent())
                 ExtraDataList_SetInfoGeneralTopic(data);
             else
-                delete (FUN_00425ff0*)data;
+                delete (DeleteMenuTopic_Class*)data;
             break;
         }
         case 78: {
             unsigned char value;
-            DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&value, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&value, 1);
             ExtraDataList_SetNoRumors(value);
             break;
         }
         default:
-            Warning_005b5e40(DAT_01015610, type);
+            Warning_005b5e40(str_SAVELOADNoLoadingCodeFoundIn, type);
             break;
         }
     }
     if (!usBlockSize && (aiFlags & 0))
         ExtraDataList_RemoveScript();
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned int qidnYUK = DAT_011de45c->FUN_00825c00();
-        Header* qbfQdhM = DAT_011de45c->BGSProjectile_GetExplosion();
+        unsigned int qidnYUK = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+        Header* qbfQdhM = g_TESSaveLoadGame_011de45c_2->BGSProjectile_GetExplosion();
         if (qbfQdhM)
         {
             TESForm* form = TESForm_GetFormByNumericID(qbfQdhM->formID);
             if (qidnYUK > pActor + bLoadedScript)
-                Warning_005b5e40(DAT_01015588, qidnYUK - (pActor + bLoadedScript), DAT_010152d0, 0x2ee9, qbfQdhM->formID,
+                Warning_005b5e40(str_SAVELOADLoadGameBufferOverrunOfBytes_01015588, qidnYUK - (pActor + bLoadedScript), str_DFallout3PlatformsCommonCodeFallout, 0x2ee9, qbfQdhM->formID,
                              form->GetName(), qbfQdhM->version, *reinterpret_cast<unsigned int*>(&qbfQdhM->changes));
             else if (qidnYUK < pActor + bLoadedScript)
-                Warning_005b5e40(DAT_01015500, pActor + bLoadedScript - qidnYUK, DAT_010152d0, 0x2ee9, qbfQdhM->formID,
+                Warning_005b5e40(str_SAVELOADLoadGameBufferUnderrunOf_01015500, pActor + bLoadedScript - qidnYUK, str_DFallout3PlatformsCommonCodeFallout, 0x2ee9, qbfQdhM->formID,
                              form->GetName(), qbfQdhM->version, *reinterpret_cast<unsigned int*>(&qbfQdhM->changes));
         }
         else
         {
             if (qidnYUK > pActor + bLoadedScript)
-                Warning_005b5e40(DAT_010154a0, qidnYUK - (pActor + bLoadedScript), DAT_010152d0, 0x2ee9,
-                             DAT_011de45c->FUN_008df040());
+                Warning_005b5e40(str_SAVELOADLoadGameBufferOverrunOfBytes, qidnYUK - (pActor + bLoadedScript), str_DFallout3PlatformsCommonCodeFallout, 0x2ee9,
+                             g_TESSaveLoadGame_011de45c_2->Version());
             else if (qidnYUK < pActor + bLoadedScript)
-                Warning_005b5e40(DAT_01015440, pActor + bLoadedScript - qidnYUK, DAT_010152d0, 0x2ee9,
-                             DAT_011de45c->FUN_008df040());
+                Warning_005b5e40(str_SAVELOADLoadGameBufferUnderrunOf, pActor + bLoadedScript - qidnYUK, str_DFallout3PlatformsCommonCodeFallout, 0x2ee9,
+                             g_TESSaveLoadGame_011de45c_2->Version());
         }
     }
 }
 }
 
-namespace fnv_00426a30 {
+namespace fnv_SaveGame {
 // Serialize supported extra-data payloads and backpatch the number written.
 struct XObj
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
 };
 struct ResObj
 {
     int flags;
-    unsigned char FUN_004280f0();
+    unsigned char Test_004280f0();
 };
 
 struct TempC
@@ -19620,24 +19754,24 @@ struct BufObj
     virtual int v4();
     virtual int v8();
     int StartVariableSizedValue();
-    ResObj FUN_00428110(int flags);
-    int FUN_00865e50(void* a1, int a2, int a3);
-    int FUN_00865df0(int a1, int a2);
-    int FUN_00865db0(int aiFormID, int aiUnusuedMetaDataArg);
-    void SaveVariableSizedValue_00865ff0(int aiVariableValue, int aiPosition);
+    ResObj GetChangeFlags_00428110(int flags);
+    int SaveData_00865e50(void* a1, int a2, int a3);
+    int BGSSaveGameBuffer_SaveFormID(int a1, int a2);
+    int SaveFormID(int aiFormID, int aiUnusuedMetaDataArg);
+    void BGSSaveGameBuffer_SaveVariableSizedValue(int aiVariableValue, int aiPosition);
     void SaveVariableSizedValue(int a1);
     void SaveString(int a1);
-    void FUN_00428110(TempC* a1);
+    void GetChangeFlags_00428110(TempC* a1);
     void SetValue(TempC a1);
     void SetValue(int a1);
 };
 struct GlobObj
 {
-    unsigned char FUN_00469860(int a1);
+    unsigned char FormIDExists_00469860(int a1);
 };
-extern GlobObj* DAT_011c3f2c;
-extern int DAT_01183d30[];
-extern int DAT_010157b0;
+extern GlobObj* g_dataHandler_011c3f2c_2;
+extern int g_auiExtraDataChangeFlags[];
+extern int str_SAVELOADUnknownExtraDataTypeFoundIn;
 void __cdecl SaveGameWarning(void* a1, int a2);
 int __cdecl BGSDestructibleObjectForm_GetModelSwapIndex(int apForm, int apModelSwap);
 
@@ -19647,12 +19781,12 @@ struct ExtradatalistListNodeView
     int f0;
     int f4;
     int f8;
-    int FUN_0045cd60();
-    void* FUN_00726070();
+    int GetNext_0045cd60();
+    void* BSstrcat_00726070();
 };
 struct ObjA
 {
-    int FUN_0040a1e0();
+    int GetMagicItemFormID();
 };
 struct ObjB
 {
@@ -19688,11 +19822,11 @@ struct Sub30
 void __cdecl ActiveEffect_SaveActiveEffectListBGS(BufObj* apSaveGameBuffer, void* apActiveEffectList);
 struct ListObj
 {
-    ExtradatalistListNodeView** FUN_006815c0();
+    ExtradatalistListNodeView** GetItem_Class_006815c0();
     void MenuTopic_SaveGame(BufObj* apSaveGameBuffer);
-    void SaveFields_0043aa40(BufObj* a1);
-    ListObj* FUN_00726070();
-    int FUN_0045cd60();
+    void DoorTeleportData_SaveGame(BufObj* a1);
+    ListObj* BSstrcat_00726070();
+    int GetNext_0045cd60();
     unsigned char InterfaceManager_GetMenuMode();
 };
 struct VObj
@@ -19704,7 +19838,7 @@ struct VObj
 };
 struct Sub10
 {
-    void FUN_005a9db0(BufObj* apSaveGameBuffer);
+    void ScriptLocals_SaveGame(BufObj* apSaveGameBuffer);
 };
 
 struct Obj8f
@@ -19743,9 +19877,9 @@ struct Node
     ObjB* m_1c;
     int m_20;
     unsigned char TESRegionData_GetOverride();
-    Node* FUN_0044ddc0();
+    Node* GetFlags_0044ddc0_2();
     void ExtraFriendHits_RemoveOldHits();
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
     Obj8f ExtraSecuritronFace_GetPersonality(int arg);
     Obj8f CallWithField14(int arg);
 };
@@ -19756,23 +19890,23 @@ struct ElemA
 };
 struct Cont45
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     ElemA* BSSimpleArray_NiAVObject_1024_GetAt(int a1);
 };
 struct Cont7c
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     int* BSSimpleArray_NiAVObject_1024_GetAt(int a1);
 };
 struct ElemF;
 struct Cont5fB
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     int* BSSimpleArray_NiAVObject_1024_GetAt(int a1);
 };
 struct Cont5f
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     ElemF* BSSimpleArray_NiAVObject_1024_GetAt(int a1);
 };
 struct NestedPayload
@@ -19789,7 +19923,7 @@ struct ElemF
 };
 struct MidObj
 {
-    int FUN_00825c00();
+    int GetSection_00825c00();
 };
 struct FieldC
 {
@@ -19835,7 +19969,7 @@ struct BigNode
 
 struct Sub45
 {
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 };
 struct ObjR
 {
@@ -19855,7 +19989,7 @@ struct ObjR
 };
 struct ObjRBase
 {
-    ObjR* FUN_004181e0();
+    ObjR* Actor_GetActorBase();
 };
 struct Owner
 {
@@ -19875,17 +20009,17 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
     int count = apSaveGameBuffer->StartVariableSizedValue();
     int b19 = apSaveGameBuffer->v4();
     int r1 = apSaveGameBuffer->v8();
-    unsigned char hasOwner6 = b19 != 0 ? DAT_011c3f2c->FUN_00469860(((XObj*)b19)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()) : (unsigned char)0;
+    unsigned char hasOwner6 = b19 != 0 ? g_dataHandler_011c3f2c_2->FormIDExists_00469860(((XObj*)b19)->GetFormID_0084e3a0_2()) : (unsigned char)0;
     Node* node = this->m_04;
     while (node != 0)
     {
         unsigned char extraType2 = node->TESRegionData_GetOverride();
         unsigned char writeExtra = 0;
-        if (DAT_01183d30[extraType2] != 0 && apSaveGameBuffer->FUN_00428110(DAT_01183d30[extraType2]).FUN_004280f0())
+        if (g_auiExtraDataChangeFlags[extraType2] != 0 && apSaveGameBuffer->GetChangeFlags_00428110(g_auiExtraDataChangeFlags[extraType2]).Test_004280f0())
         {
             writeExtra = 1;
         }
-        if (!hasOwner6 && writeExtra && (DAT_01183d30[extraType2] & 0x40000000) != 0)
+        if (!hasOwner6 && writeExtra && (g_auiExtraDataChangeFlags[extraType2] & 0x40000000) != 0)
         {
             writeExtra = 0;
         }
@@ -19895,7 +20029,7 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
         }
         if (writeExtra)
         {
-            apSaveGameBuffer->FUN_00865e50(&extraType2, 1, 0);
+            apSaveGameBuffer->SaveData_00865e50(&extraType2, 1, 0);
             switch (extraType2)
             {
             case 0x16:
@@ -19904,78 +20038,78 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
                 break;
             case 0x24: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 2, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 2, 0);
                 break;
             }
             case 0x25: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 4, 0);
                 break;
             }
             case 0x30: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 4, 0);
                 break;
             }
             case 0x21: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
                 break;
             }
             case 0x23: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 4, 0);
                 break;
             }
             case 0x22: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
                 break;
             }
             case 0x1c: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
                 break;
             }
             case 0x49:
             extra_49: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
                 break;
             }
             case 0x56: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 4, 0);
                 break;
             }
             case 0xd: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
-                t->m_10->FUN_005a9db0(apSaveGameBuffer);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
+                t->m_10->ScriptLocals_SaveGame(apSaveGameBuffer);
                 break;
             }
             case 0x5b: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_10, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_10, 0);
                 int res = BGSDestructibleObjectForm_GetModelSwapIndex((int)t->m_10, (int)t->m_0c);
-                apSaveGameBuffer->FUN_00865e50(&res, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&res, 4, 0);
                 break;
             }
             case 0x19: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
-                apSaveGameBuffer->FUN_00865df0(t->m_14, 0);
-                apSaveGameBuffer->FUN_00865e50(&t->m_10, 4, 0);
-                apSaveGameBuffer->FUN_00865e50(&t->m_18, 1, 0);
-                apSaveGameBuffer->FUN_00865e50(&t->bytes18.value19, 1, 0);
-                apSaveGameBuffer->FUN_00865e50(&t->bytes18.value1a, 1, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(t->m_14, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_10, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_18, 1, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->bytes18.value19, 1, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->bytes18.value1a, 1, 0);
                 break;
             }
             case 0x18: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
-                apSaveGameBuffer->FUN_00865e50(&t->m_10, 0xc, 0);
-                apSaveGameBuffer->FUN_00865e50(&t->m_1c, 4, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_10, 0xc, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_1c, 4, 0);
                 break;
             }
             case 0x1b: {
@@ -19985,16 +20119,16 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
                 ListObj* cursor4 = record2->m_0c;
                 while (cursor4 != 0)
                 {
-                    ExtradatalistListNodeView* e = *cursor4->FUN_006815c0();
+                    ExtradatalistListNodeView* e = *cursor4->GetItem_Class_006815c0();
                     if (e != 0)
                     {
-                        apSaveGameBuffer->FUN_00865df0(e->f0, 0);
-                        apSaveGameBuffer->FUN_00865e50(&e->f4, 1, 0);
+                        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(e->f0, 0);
+                        apSaveGameBuffer->SaveData_00865e50(&e->f4, 1, 0);
                         entryCount = entryCount + 1;
                     }
-                    cursor4 = cursor4->FUN_00726070();
+                    cursor4 = cursor4->BSstrcat_00726070();
                 }
-                apSaveGameBuffer->SaveVariableSizedValue_00865ff0(entryCount, start2);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(entryCount, start2);
                 break;
             }
             case 0x1d: {
@@ -20004,20 +20138,20 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
                 ListObj* cursor4 = record2->m_0c;
                 while (cursor4 != 0)
                 {
-                    ExtradatalistListNodeView* e = *cursor4->FUN_006815c0();
+                    ExtradatalistListNodeView* e = *cursor4->GetItem_Class_006815c0();
                     if (e != 0)
                     {
-                        apSaveGameBuffer->FUN_00865df0((int)e, 0);
+                        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)e, 0);
                         entryCount = entryCount + 1;
                     }
-                    cursor4 = cursor4->FUN_00726070();
+                    cursor4 = cursor4->BSstrcat_00726070();
                 }
-                apSaveGameBuffer->SaveVariableSizedValue_00865ff0(entryCount, start2);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(entryCount, start2);
                 break;
             }
             case 0x6c: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
                 break;
             }
             case 0x73: {
@@ -20027,29 +20161,29 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
                 ListObj* cursor4 = record2->m_0c;
                 while (cursor4 != 0)
                 {
-                    ExtradatalistListNodeView* e = *cursor4->FUN_006815c0();
+                    ExtradatalistListNodeView* e = *cursor4->GetItem_Class_006815c0();
                     if (e != 0)
                     {
-                        apSaveGameBuffer->FUN_00865df0(e->f0, 0);
-                        apSaveGameBuffer->FUN_00865e50(&e->f4, 4, 0);
-                        apSaveGameBuffer->FUN_00865e50(&e->f8, 4, 0);
+                        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(e->f0, 0);
+                        apSaveGameBuffer->SaveData_00865e50(&e->f4, 4, 0);
+                        apSaveGameBuffer->SaveData_00865e50(&e->f8, 4, 0);
                         entryCount = entryCount + 1;
                     }
-                    cursor4 = cursor4->FUN_00726070();
+                    cursor4 = cursor4->BSstrcat_00726070();
                 }
-                apSaveGameBuffer->SaveVariableSizedValue_00865ff0(entryCount, start2);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(entryCount, start2);
                 break;
             }
             case 0x75: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_10, 0);
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
-                apSaveGameBuffer->FUN_00865e50(&t->m_18, 1, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_10, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_18, 1, 0);
                 break;
             }
             case 0x4a: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 1, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 1, 0);
                 break;
             }
             case 0x35: {
@@ -20059,25 +20193,25 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
                 ListObj* cursor4 = record2->m_0c;
                 while (cursor4 != 0)
                 {
-                    ExtradatalistListNodeView* e = *cursor4->FUN_006815c0();
+                    ExtradatalistListNodeView* e = *cursor4->GetItem_Class_006815c0();
                     if (e != 0)
                     {
-                        int res1 = e->FUN_0045cd60();
-                        void* res2 = e->FUN_00726070();
-                        apSaveGameBuffer->FUN_00865e50(&res1, 4, 0);
-                        apSaveGameBuffer->FUN_00865e50(&res2, 4, 0);
+                        int res1 = e->GetNext_0045cd60();
+                        void* res2 = e->BSstrcat_00726070();
+                        apSaveGameBuffer->SaveData_00865e50(&res1, 4, 0);
+                        apSaveGameBuffer->SaveData_00865e50(&res2, 4, 0);
                         entryCount = entryCount + 1;
                     }
-                    cursor4 = cursor4->FUN_00726070();
+                    cursor4 = cursor4->BSstrcat_00726070();
                 }
-                apSaveGameBuffer->SaveVariableSizedValue_00865ff0(entryCount, start2);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(entryCount, start2);
                 break;
             }
 
             case 0x45: {
                 Node* record2 = node;
                 record2->ExtraFriendHits_RemoveOldHits();
-                unsigned int cnt = ((Cont45*)&record2->m_0c) ? ((Cont45*)&record2->m_0c)->FUN_0044ddc0() : 0;
+                unsigned int cnt = ((Cont45*)&record2->m_0c) ? ((Cont45*)&record2->m_0c)->GetFlags_0044ddc0_2() : 0;
                 apSaveGameBuffer->SaveVariableSizedValue(cnt);
                 for (unsigned int i = 0; i < cnt; i++)
                 {
@@ -20093,22 +20227,22 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
                 ListObj* cursor4 = record2->m_0c;
                 while (cursor4 != 0)
                 {
-                    ExtradatalistListNodeView* e = *cursor4->FUN_006815c0();
+                    ExtradatalistListNodeView* e = *cursor4->GetItem_Class_006815c0();
                     if (e != 0)
                     {
-                        apSaveGameBuffer->FUN_00865df0(e->f0, 0);
-                        apSaveGameBuffer->FUN_00865e50(&e->f4, 1, 0);
+                        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(e->f0, 0);
+                        apSaveGameBuffer->SaveData_00865e50(&e->f4, 1, 0);
                         entryCount = entryCount + 1;
                     }
-                    cursor4 = cursor4->FUN_00726070();
+                    cursor4 = cursor4->BSstrcat_00726070();
                 }
-                apSaveGameBuffer->SaveVariableSizedValue_00865ff0(entryCount, start2);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(entryCount, start2);
                 break;
             }
             case 0x70: {
                 Node* record2 = node;
                 unsigned char b = record2->m_0c ? ((VObj*)record2->m_0c)->v8() : -1;
-                apSaveGameBuffer->FUN_00865e50(&b, 1, 0);
+                apSaveGameBuffer->SaveData_00865e50(&b, 1, 0);
                 if (record2->m_0c != 0)
                 {
                     ((VObj*)record2->m_0c)->v12(apSaveGameBuffer);
@@ -20122,7 +20256,7 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
                 {
                     b = record2->m_0c->InterfaceManager_GetMenuMode();
                 }
-                apSaveGameBuffer->FUN_00865e50(&b, 1, 0);
+                apSaveGameBuffer->SaveData_00865e50(&b, 1, 0);
                 break;
             }
             case 0x90:
@@ -20131,45 +20265,45 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
 
             case 0x7c: {
                 Node* record2 = node;
-                unsigned int cnt = ((Cont7c*)&record2->m_0c) ? ((Cont7c*)&record2->m_0c)->FUN_0044ddc0() : 0;
+                unsigned int cnt = ((Cont7c*)&record2->m_0c) ? ((Cont7c*)&record2->m_0c)->GetFlags_0044ddc0_2() : 0;
                 apSaveGameBuffer->SaveVariableSizedValue(cnt);
                 for (unsigned int i = 0; i < cnt; i++)
                 {
                     int* e = ((Cont7c*)&record2->m_0c)->BSSimpleArray_NiAVObject_1024_GetAt(i);
-                    apSaveGameBuffer->FUN_00865db0(*e, 0);
+                    apSaveGameBuffer->SaveFormID(*e, 0);
                 }
                 break;
             }
             case 0x74: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
                 break;
             }
             case 0x5c: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 4, 0);
                 break;
             }
             case 0x5d: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 4, 0);
                 break;
             }
             case 0x6e: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
-                apSaveGameBuffer->FUN_00865e50(&t->m_10, 4, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_10, 4, 0);
                 break;
             }
             case 0x1e: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 4, 0);
                 break;
             }
 
             case 0x1a: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
                 if (t->m_0c != 0)
                 {
                     ((VObj54*)t->m_0c)->v54(apSaveGameBuffer);
@@ -20180,65 +20314,65 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
                 break;
             case 0x26: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 1, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 1, 0);
                 break;
             }
             case 0x8d: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 1, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 1, 0);
                 break;
             }
             case 0x27: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 4, 0);
                 break;
             }
             case 0x28: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 4, 0);
                 break;
             }
             case 0x2a: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(t->m_0c, 1, 0);
-                apSaveGameBuffer->FUN_00865e50(&((PtrObj*)t->m_0c)->f8, 1, 0);
-                apSaveGameBuffer->FUN_00865df0(((PtrObj*)t->m_0c)->f4, 0);
-                apSaveGameBuffer->FUN_00865e50(&((PtrObj*)t->m_0c)->fc, 4, 0);
-                apSaveGameBuffer->FUN_00865e50(&((PtrObj*)t->m_0c)->f10, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(t->m_0c, 1, 0);
+                apSaveGameBuffer->SaveData_00865e50(&((PtrObj*)t->m_0c)->f8, 1, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(((PtrObj*)t->m_0c)->f4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&((PtrObj*)t->m_0c)->fc, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&((PtrObj*)t->m_0c)->f10, 4, 0);
                 break;
             }
             case 0x2f: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 4, 0);
-                apSaveGameBuffer->FUN_00865e50(&t->m_10, 1, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_10, 1, 0);
                 break;
             }
             case 0x32: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865db0(t->m_18 ? t->m_18->FUN_0040a1e0() : 0, 0);
-                apSaveGameBuffer->FUN_00865db0(t->m_1c ? t->m_1c->RefreshItem() : 0, 0);
-                apSaveGameBuffer->FUN_00865df0(t->m_20, 0);
+                apSaveGameBuffer->SaveFormID(t->m_18 ? t->m_18->GetMagicItemFormID() : 0, 0);
+                apSaveGameBuffer->SaveFormID(t->m_1c ? t->m_1c->RefreshItem() : 0, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(t->m_20, 0);
                 break;
             }
             case 0x33: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_1c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_1c, 0);
                 ActiveEffect_SaveActiveEffectListBGS(apSaveGameBuffer, &t->m_20);
                 break;
             }
             case 0x39: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
                 break;
             }
             case 0x3f: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865db0(t->m_0c ? ((Sub30*)t->m_0c)->m_30.FUN_0040a1e0() : 0, 0);
+                apSaveGameBuffer->SaveFormID(t->m_0c ? ((Sub30*)t->m_0c)->m_30.GetMagicItemFormID() : 0, 0);
                 break;
             }
             case 0x46: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
                 break;
             }
             case 0x4d: {
@@ -20248,69 +20382,69 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
             }
             case 0x4e: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 1, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 1, 0);
                 break;
             }
 
             case 0x5f: {
                 Node* record2 = node;
-                apSaveGameBuffer->FUN_00865e50(&record2->m_0c, 2, 0);
-                apSaveGameBuffer->FUN_00865e50(&record2->m_10, 4, 0);
-                apSaveGameBuffer->FUN_00865e50(&record2->m_18, 4, 0);
-                apSaveGameBuffer->FUN_00865e50(&record2->m_1c, 1, 0);
-                apSaveGameBuffer->FUN_00865df0(record2->m_14, 0);
-                unsigned int cnt = ((Cont5f*)&record2->m_20) ? ((Cont5f*)&record2->m_20)->FUN_0044ddc0() : 0;
+                apSaveGameBuffer->SaveData_00865e50(&record2->m_0c, 2, 0);
+                apSaveGameBuffer->SaveData_00865e50(&record2->m_10, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&record2->m_18, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&record2->m_1c, 1, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(record2->m_14, 0);
+                unsigned int cnt = ((Cont5f*)&record2->m_20) ? ((Cont5f*)&record2->m_20)->GetFlags_0044ddc0_2() : 0;
                 apSaveGameBuffer->SaveVariableSizedValue(cnt);
                 for (unsigned int i = 0; i < cnt; i++)
                 {
                     ElemF* payload = ((Cont5f*)&record2->m_20)->BSSimpleArray_NiAVObject_1024_GetAt(i);
-                    apSaveGameBuffer->FUN_00865e50(&payload->f0->value00, 1, 0);
-                    apSaveGameBuffer->FUN_00865e50(&payload->f0->value01, 1, 0);
-                    apSaveGameBuffer->FUN_00865e50(&payload->f0->value02, 1, 0);
-                    apSaveGameBuffer->FUN_00865e50(&payload->f0->value03, 1, 0);
-                    unsigned int cnt2 = (&payload->f0->entries) ? (&payload->f0->entries)->FUN_0044ddc0() : 0;
+                    apSaveGameBuffer->SaveData_00865e50(&payload->f0->value00, 1, 0);
+                    apSaveGameBuffer->SaveData_00865e50(&payload->f0->value01, 1, 0);
+                    apSaveGameBuffer->SaveData_00865e50(&payload->f0->value02, 1, 0);
+                    apSaveGameBuffer->SaveData_00865e50(&payload->f0->value03, 1, 0);
+                    unsigned int cnt2 = (&payload->f0->entries) ? (&payload->f0->entries)->GetFlags_0044ddc0_2() : 0;
                     apSaveGameBuffer->SaveVariableSizedValue(cnt2);
                     for (unsigned int j = 0; j < cnt2; j++)
                     {
                         int* sub = (&payload->f0->entries)->BSSimpleArray_NiAVObject_1024_GetAt(j);
-                        apSaveGameBuffer->FUN_00865df0(*sub, 0);
+                        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(*sub, 0);
                     }
                 }
                 break;
             }
             case 0x55: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
                 break;
             }
 
             case 0x60: {
                 Node* t = node;
                 int res =
-                    ((FieldC*)&t->m_0c)->Modelloader_GetReferencedThis() ? ((FieldC*)&t->m_0c)->Modelloader_GetReferencedThis()->FUN_00825c00() : -1;
-                apSaveGameBuffer->FUN_00865e50(&res, 4, 0);
+                    ((FieldC*)&t->m_0c)->Modelloader_GetReferencedThis() ? ((FieldC*)&t->m_0c)->Modelloader_GetReferencedThis()->GetSection_00825c00() : -1;
+                apSaveGameBuffer->SaveData_00865e50(&res, 4, 0);
                 break;
             }
             case 0x2b: {
                 Node* t = node;
-                t->m_0c->SaveFields_0043aa40(apSaveGameBuffer);
+                t->m_0c->DoorTeleportData_SaveGame(apSaveGameBuffer);
                 break;
             }
             case 0x3c: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
                 break;
             }
 
             case 0x2e: {
                 Node* record3 = node;
-                apSaveGameBuffer->FUN_00865df0((int)record3->m_0c, 0);
-                apSaveGameBuffer->FUN_00865df0((int)record3->m_10, 0);
-                ObjR* object4 = ((ObjRBase*)r1)->FUN_004181e0();
-                int val = object4->m_30.FUN_0045cd60();
-                apSaveGameBuffer->FUN_00865e50(&val, 4, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)record3->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)record3->m_10, 0);
+                ObjR* object4 = ((ObjRBase*)r1)->Actor_GetActorBase();
+                int val = object4->m_30.GetNext_0045cd60();
+                apSaveGameBuffer->SaveData_00865e50(&val, 4, 0);
                 TempC2 res2;
-                apSaveGameBuffer->FUN_00428110((TempC*)&res2);
+                apSaveGameBuffer->GetChangeFlags_00428110((TempC*)&res2);
                 apSaveGameBuffer->SetValue(TempC(val));
                 ((VObj54*)object4)->v54(apSaveGameBuffer);
                 apSaveGameBuffer->SetValue(res2.f0);
@@ -20318,43 +20452,43 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
             }
             case 0x54: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_14, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_14, 4, 0);
                 break;
             }
             case 0x50: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865e50(&t->m_0c, 1, 0);
-                apSaveGameBuffer->FUN_00865e50(&t->bytes0c.value0d, 1, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_0c, 1, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->bytes0c.value0d, 1, 0);
                 break;
             }
             case 0x89: {
                 Node* t = node;
-                apSaveGameBuffer->FUN_00865df0((int)t->m_0c, 0);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID((int)t->m_0c, 0);
                 break;
             }
             case 0x8b: {
                 Node* record2 = node;
-                apSaveGameBuffer->FUN_00865e50(&record2->m_10, 0xc, 0);
-                apSaveGameBuffer->FUN_00865db0((int)record2->m_1c, 0);
-                apSaveGameBuffer->FUN_00865e50(&record2->m_0c, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&record2->m_10, 0xc, 0);
+                apSaveGameBuffer->SaveFormID((int)record2->m_1c, 0);
+                apSaveGameBuffer->SaveData_00865e50(&record2->m_0c, 4, 0);
                 int entryCount = 0;
                 int start2 = apSaveGameBuffer->StartVariableSizedValue();
                 ListObj* cursor4 = (ListObj*)&record2->m_20;
                 while (cursor4 != 0)
                 {
-                    BigNode* e = (BigNode*)*cursor4->FUN_006815c0();
+                    BigNode* e = (BigNode*)*cursor4->GetItem_Class_006815c0();
                     if (e != 0)
                     {
-                        apSaveGameBuffer->FUN_00865e50(e, 0xc, 0);
-                        apSaveGameBuffer->FUN_00865db0(e->fc, 0);
-                        apSaveGameBuffer->FUN_00865e50(&e->f10, 0xc, 0);
-                        apSaveGameBuffer->FUN_00865db0(e->f1c, 0);
-                        apSaveGameBuffer->FUN_00865e50(&e->f20, 1, 0);
+                        apSaveGameBuffer->SaveData_00865e50(e, 0xc, 0);
+                        apSaveGameBuffer->SaveFormID(e->fc, 0);
+                        apSaveGameBuffer->SaveData_00865e50(&e->f10, 0xc, 0);
+                        apSaveGameBuffer->SaveFormID(e->f1c, 0);
+                        apSaveGameBuffer->SaveData_00865e50(&e->f20, 1, 0);
                         entryCount = entryCount + 1;
                     }
-                    cursor4 = cursor4->FUN_00726070();
+                    cursor4 = cursor4->BSstrcat_00726070();
                 }
-                apSaveGameBuffer->SaveVariableSizedValue_00865ff0(entryCount, start2);
+                apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(entryCount, start2);
                 break;
             }
             case 0x8f: {
@@ -20365,24 +20499,24 @@ void Owner::ExtraDataList_SaveGame(BufObj* apSaveGameBuffer)
             }
             case 0x92: {
                 Node* t = node;
-                int res = t->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                apSaveGameBuffer->FUN_00865e50(&res, 4, 0);
-                apSaveGameBuffer->FUN_00865e50(&t->m_10, 4, 0);
+                int res = t->GetFormID_0084e3a0_2();
+                apSaveGameBuffer->SaveData_00865e50(&res, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&t->m_10, 4, 0);
                 break;
             }
             default:
-                SaveGameWarning(&DAT_010157b0, extraType2);
+                SaveGameWarning(&str_SAVELOADUnknownExtraDataTypeFoundIn, extraType2);
                 break;
             }
             r3 = r3 + 1;
         }
-        node = node->FUN_0044ddc0();
+        node = node->GetFlags_0044ddc0_2();
     }
-    apSaveGameBuffer->SaveVariableSizedValue_00865ff0(r3, count);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(r3, count);
 }
-}  // namespace fnv_00426a30
+}  // namespace fnv_SaveGame
 
-namespace fnv_0042dae0 {
+namespace fnv_ExtraDataList_Revert {
 struct Obj42
 {
     virtual void v0();
@@ -20501,12 +20635,12 @@ struct Obj42
     virtual void v113();
     virtual void v114();
     virtual void v115(int, int);
-    unsigned GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned GetFormID_0084e3a0_2();
 };
 struct Flags42
 {
     unsigned data;
-    bool FUN_004280f0(unsigned);
+    bool Test_004280f0(unsigned);
 };
 struct Buf42 : Obj42
 {
@@ -20526,14 +20660,14 @@ struct Map42
 };
 struct Script42
 {
-    void FUN_005aa090(Buf42*);
+    void Revert(Buf42*);
 };
 struct Manager42
 {
-    bool FUN_00469860(unsigned);
+    bool FormIDExists_00469860(unsigned);
 };
-extern "C" char DAT_011c3f2c;
-extern "C" char DAT_01183d30;
+extern "C" char g_dataHandler_011c3f2c_2;
+extern "C" char g_auiExtraDataChangeFlags;
 void __cdecl BGSDestructibleObjectForm_SetSelfDamage(Obj42*, int);
 struct Target42
 {
@@ -20541,17 +20675,17 @@ struct Target42
     void* BaseExtraList_GetExtraData(unsigned char);
     Ref42* ExtraDataList_GetItemDropper();
     Map42* ExtraDataList_GetMapMarkerData();
-    void FUN_0041eff0(float);
+    void SetActivateChildrenTimer_Class(float);
     Script42* ExtraDataList_GetScriptLocals();
-    void BaseExtraList_RemoveExtra_00410140(unsigned char);
-    void ExtraDataList_Revert_0042dae0(Buf42*);
+    void BaseExtraList_RemoveExtra(unsigned char);
+    void ExtraDataList_Revert(Buf42*);
 };
 // @fnv 0x0042dae0
 // src: XBOX_PDB 0x0042dae0
 // pdb: ExtraDataList::Revert | ExtraDataList.obj | debug, object-file run extension, low
 // pdb params: apLoadGameBuffer
 // pdb locals: bcreated, pref, pmapMarkerData, pdropper, pscriptLocals, pactor, i, bremoveExtra
-void Target42::ExtraDataList_Revert_0042dae0(Buf42* pBuffer)
+void Target42::ExtraDataList_Revert(Buf42* pBuffer)
 {
     Obj42* p = pBuffer->v2();
     if (p)
@@ -20567,19 +20701,19 @@ void Target42::ExtraDataList_Revert_0042dae0(Buf42* pBuffer)
         Map42* map4 = ExtraDataList_GetMapMarkerData();
         if (map4)
             map4->CopyByteWithinData();
-        if (pBuffer->BGSLoadFormBuffer_GetOldChangeFlags().FUN_004280f0(0x4000000))
-            FUN_0041eff0(0.0f);
+        if (pBuffer->BGSLoadFormBuffer_GetOldChangeFlags().Test_004280f0(0x4000000))
+            SetActivateChildrenTimer_Class(0.0f);
         Script42* script3 = ExtraDataList_GetScriptLocals();
         if (script3)
-            script3->FUN_005aa090(pBuffer);
+            script3->Revert(pBuffer);
     }
-    bool validA = p ? (*(Manager42**)&DAT_011c3f2c)->FUN_00469860(p->GetHavokWorldObjectCountInSceneGraph_0084e3a0()) : false;
+    bool validA = p ? (*(Manager42**)&g_dataHandler_011c3f2c_2)->FormIDExists_00469860(p->GetFormID_0084e3a0_2()) : false;
     for (unsigned i3 = 0; i3 < 0x93; ++i3)
     {
         bool remove = false;
-        if (((unsigned*)&DAT_01183d30)[i3] && pBuffer->BGSLoadFormBuffer_GetOldChangeFlags().FUN_004280f0(((unsigned*)&DAT_01183d30)[i3]))
+        if (((unsigned*)&g_auiExtraDataChangeFlags)[i3] && pBuffer->BGSLoadFormBuffer_GetOldChangeFlags().Test_004280f0(((unsigned*)&g_auiExtraDataChangeFlags)[i3]))
             remove = true;
-        if (!validA && remove && (((unsigned*)&DAT_01183d30)[i3] & 0x40000000))
+        if (!validA && remove && (((unsigned*)&g_auiExtraDataChangeFlags)[i3] & 0x40000000))
             remove = false;
         if (remove)
         {
@@ -20597,10 +20731,10 @@ void Target42::ExtraDataList_Revert_0042dae0(Buf42* pBuffer)
             }
         }
         if (remove)
-            BaseExtraList_RemoveExtra_00410140((unsigned char)i3);
+            BaseExtraList_RemoveExtra((unsigned char)i3);
     }
 }
-}  // namespace fnv_0042dae0
+}  // namespace fnv_ExtraDataList_Revert
 
 struct ActorExtraShell
 {
@@ -20891,14 +21025,14 @@ struct ActorExtraShell
     void Actor_ClearInCombat(unsigned char abRestoreHealth);
 };
 
-struct FUN_0087f3d0_shell
+struct Actor_View
 {
     bool GetEssential();
     void Actor_RestoreFullHealthAndConditions();
 };
 
 // @fnv 0x008a08e0
-// src: XBOX_PDB 0x008a08e0
+// src: XBOX_RETAIL_PDB 0x008a08e0
 // pdb: Actor::ClearInCombat | Actor.obj | retail, upstream name already matches, high
 // pdb params: abRestoreHealth
 // pdb locals: bwasInCombat
@@ -20910,18 +21044,18 @@ void ActorExtraShell::Actor_ClearInCombat(unsigned char abRestoreHealth)
     if (vf216() || vf135() || !abRestoreHealth)
         return;
 
-    if (flag && reinterpret_cast<FUN_0087f3d0_shell*>(this)->GetEssential())
-        reinterpret_cast<FUN_0087f3d0_shell*>(this)->Actor_RestoreFullHealthAndConditions();
+    if (flag && reinterpret_cast<Actor_View*>(this)->GetEssential())
+        reinterpret_cast<Actor_View*>(this)->Actor_RestoreFullHealthAndConditions();
 }
 
-namespace fnv_00422c40 {
+namespace fnv_GetSaveSize {
 class ExtQ
 {
   public:
     void** vt_;
     char pad_[8];
     unsigned char TESRegionData_GetOverride();
-    ExtQ* FUN_0044ddc0();
+    ExtQ* GetFlags_0044ddc0_2();
 };
 class PkgQ
 {
@@ -21010,8 +21144,8 @@ class PkgQ
     virtual void v81();
     virtual void v82();
     virtual unsigned short v83();
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    int FUN_005ae380();
+    int GetFormID_0084e3a0_2();
+    int srand_005ae380();
 };
 class TeleQ
 {
@@ -21189,30 +21323,30 @@ class GameQ
 {
   public:
     bool TESSaveLoadGame_UseSaveGameBlocks();
-    unsigned char FUN_008df040();
-    SaveRecQ* FUN_004fd3e0();
+    unsigned char Version();
+    SaveRecQ* GetHitSound_004fd3e0();
 };
 class ListMgrQ
 {
   public:
-    bool FUN_00469860(int);
+    bool FormIDExists_00469860(int);
 };
-extern ProfQ DAT_011c3920;
-extern GameQ* DAT_011de45c;
-extern ListMgrQ* DAT_011c3f2c;
-extern Setting DAT_011de4e8;
-extern char DAT_01183b2c;
-extern char DAT_01184514;
-extern char DAT_011844f8;
-extern char DAT_011844d4;
-extern char DAT_011844b4;
-extern char DAT_0118448c;
-extern char DAT_01184470;
-extern char DAT_0118444c;
-extern char DAT_01184430;
-extern char DAT_01184408;
-extern char DAT_011843e4;
-void* FUN_00ec43fb(void*, int, void*, void*, int);
+extern ProfQ g_kExtraDataListLock_011c3920;
+extern GameQ* g_TESSaveLoadGame_011de45c_2;
+extern ListMgrQ* g_dataHandler_011c3f2c_2;
+extern Setting bDebugSaveBuffer_011de4e8;
+extern char RTTI_BSExtraData;
+extern char RTTI_ExtraScript;
+extern char RTTI_ExtraPackage;
+extern char RTTI_ExtraTresPassPackage;
+extern char RTTI_ExtraRunOncePacks;
+extern char RTTI_ExtraPackageStartLocation;
+extern char RTTI_ExtraFollower;
+extern char RTTI_NonActorMagicTarget;
+extern char RTTI_ExtraTeleport;
+extern char RTTI_ExtraLastFinishedSequence;
+extern char RTTI_ExtraInfoGeneralTopic;
+void* FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
 unsigned short ActiveEffect_GetActiveEffectListSaveSize(BSSimpleList<ActiveEffect*>*, int);
 int BSstrlen(const char*);
 FormQ* TESForm_GetFormByNumericID(int);
@@ -21225,17 +21359,17 @@ class ExtraDataSaveSizer : public ::ExtraDataList
 };
 // Computes the serialized byte size of the extra data list, adding per-entry sizes based on type and flags, and logs the result when a debug setting is enabled.
 // @fnv 0x00422c40
-// src: COMMUNITY 0x00422c40
+// src: XBOX_RETAIL_PDB 0x00422c40
 // pdb: ExtraDataList::GetSaveSize | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aiFlags, apRef
 // pdb locals: isize, itempStartSize, work, itempsize, pextrascript, ppackage, ptrespass, ppacks, pstartLocation, pfollow, pnonactorTarget, pteleport, plast, pinfoGeneralTopic, pheader, pform
 unsigned short ExtraDataSaveSizer::ExtraDataList_GetSaveSize(unsigned int aiFlags, ObjQ* apRef)
 {
-    DAT_011c3920.BSSpinLock_Lock(0);
+    g_kExtraDataListLock_011c3920.BSSpinLock_Lock(0);
     ExtQ* p_gslscu;
     unsigned short size = 0;
     unsigned short start = size;
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         size += 4;
         size += 2;
@@ -21367,7 +21501,7 @@ unsigned short ExtraDataSaveSizer::ExtraDataList_GetSaveSize(unsigned int aiFlag
         case 0xd:
             if (aiFlags & 0)
             {
-                ExtraScript* pScript = (ExtraScript*)FUN_00ec43fb(p_gslscu, 0, &DAT_01183b2c, &DAT_01184514, 0);
+                ExtraScript* pScript = (ExtraScript*)FNV_DynamicCast_00ec43fb(p_gslscu, 0, &RTTI_BSExtraData, &RTTI_ExtraScript, 0);
                 size += 4;
                 size += pScript->m_pLocals->GetSaveSize();
             }
@@ -21377,9 +21511,9 @@ unsigned short ExtraDataSaveSizer::ExtraDataList_GetSaveSize(unsigned int aiFlag
                 size += 5;
             break;
         case 0x19: {
-            ExtraPackage* pPkg = (ExtraPackage*)FUN_00ec43fb(p_gslscu, 0, &DAT_01183b2c, &DAT_011844f8, 0);
+            ExtraPackage* pPkg = (ExtraPackage*)FNV_DynamicCast_00ec43fb(p_gslscu, 0, &RTTI_BSExtraData, &RTTI_ExtraPackage, 0);
             size += 0xe;
-            if (DAT_011de45c->FUN_008df040() >= 0x40 && DAT_011c3f2c->FUN_00469860(reinterpret_cast<PkgQ*>(pPkg->package)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+            if (g_TESSaveLoadGame_011de45c_2->Version() >= 0x40 && g_dataHandler_011c3f2c_2->FormIDExists_00469860(reinterpret_cast<PkgQ*>(pPkg->package)->GetFormID_0084e3a0_2()))
             {
                 size += 1;
                 size += reinterpret_cast<PkgQ*>(pPkg->package)->v83();
@@ -21391,7 +21525,7 @@ unsigned short ExtraDataSaveSizer::ExtraDataList_GetSaveSize(unsigned int aiFlag
             {
                 size += 4;
                 ExtraTresPassPackage* pTres =
-                    (ExtraTresPassPackage*)FUN_00ec43fb(p_gslscu, 0, &DAT_01183b2c, &DAT_011844d4, 0);
+                    (ExtraTresPassPackage*)FNV_DynamicCast_00ec43fb(p_gslscu, 0, &RTTI_BSExtraData, &RTTI_ExtraTresPassPackage, 0);
                 if (reinterpret_cast<PkgQ*>(pTres->package))
                     size += reinterpret_cast<PkgQ*>(pTres->package)->v83();
             }
@@ -21403,22 +21537,22 @@ unsigned short ExtraDataSaveSizer::ExtraDataList_GetSaveSize(unsigned int aiFlag
         case 0x50:
             break;
         case 0x1b: {
-            ExtraRunOncePacks* pRun = (ExtraRunOncePacks*)FUN_00ec43fb(p_gslscu, 0, &DAT_01183b2c, &DAT_011844b4, 0);
+            ExtraRunOncePacks* pRun = (ExtraRunOncePacks*)FNV_DynamicCast_00ec43fb(p_gslscu, 0, &RTTI_BSExtraData, &RTTI_ExtraRunOncePacks, 0);
             size += 2;
-            size += reinterpret_cast<PkgQ*>(pRun->list)->FUN_005ae380() * 5;
+            size += reinterpret_cast<PkgQ*>(pRun->list)->srand_005ae380() * 5;
         }
         break;
         case 0x18: {
             ExtraPackageStartLocation* pLoc =
-                (ExtraPackageStartLocation*)FUN_00ec43fb(p_gslscu, 0, &DAT_01183b2c, &DAT_0118448c, 0);
+                (ExtraPackageStartLocation*)FNV_DynamicCast_00ec43fb(p_gslscu, 0, &RTTI_BSExtraData, &RTTI_ExtraPackageStartLocation, 0);
             size += 4;
             size += 0xc;
             size += 4;
         }
         break;
         case 0x1d: {
-            ExtraFollower* pFol = (ExtraFollower*)FUN_00ec43fb(p_gslscu, 0, &DAT_01183b2c, &DAT_01184470, 0);
-            size += reinterpret_cast<PkgQ*>(pFol->list)->FUN_005ae380() * 4 + 2;
+            ExtraFollower* pFol = (ExtraFollower*)FNV_DynamicCast_00ec43fb(p_gslscu, 0, &RTTI_BSExtraData, &RTTI_ExtraFollower, 0);
+            size += reinterpret_cast<PkgQ*>(pFol->list)->srand_005ae380() * 4 + 2;
         }
         break;
         case 0x32:
@@ -21429,7 +21563,7 @@ unsigned short ExtraDataSaveSizer::ExtraDataList_GetSaveSize(unsigned int aiFlag
             if (aiFlags & 0)
             {
                 NonActorMagicTarget* pMag =
-                    (NonActorMagicTarget*)FUN_00ec43fb(p_gslscu, 0, &DAT_01183b2c, &DAT_0118444c, 0);
+                    (NonActorMagicTarget*)FNV_DynamicCast_00ec43fb(p_gslscu, 0, &RTTI_BSExtraData, &RTTI_NonActorMagicTarget, 0);
                 size += 4;
                 size += ActiveEffect_GetActiveEffectListSaveSize(pMag->GetActiveEffectList(), 0);
             }
@@ -21437,7 +21571,7 @@ unsigned short ExtraDataSaveSizer::ExtraDataList_GetSaveSize(unsigned int aiFlag
         case 0x2b:
             if (aiFlags & 0x20000)
             {
-                ExtraTeleport* pTele = (ExtraTeleport*)FUN_00ec43fb(p_gslscu, 0, &DAT_01183b2c, &DAT_01184430, 0);
+                ExtraTeleport* pTele = (ExtraTeleport*)FNV_DynamicCast_00ec43fb(p_gslscu, 0, &RTTI_BSExtraData, &RTTI_ExtraTeleport, 0);
                 size += reinterpret_cast<TeleQ*>(pTele->data)->ExtraTeleport_GetSaveSize();
             }
             break;
@@ -21449,7 +21583,7 @@ unsigned short ExtraDataSaveSizer::ExtraDataList_GetSaveSize(unsigned int aiFlag
             if (aiFlags & 0x10000000)
             {
                 ExtraLastFinishedSequence* pForwardSequence =
-                    (ExtraLastFinishedSequence*)FUN_00ec43fb(p_gslscu, 0, &DAT_01183b2c, &DAT_01184408, 0);
+                    (ExtraLastFinishedSequence*)FNV_DynamicCast_00ec43fb(p_gslscu, 0, &RTTI_BSExtraData, &RTTI_ExtraLastFinishedSequence, 0);
                 size += 1;
                 size += BSstrlen(pForwardSequence->name);
             }
@@ -21490,7 +21624,7 @@ unsigned short ExtraDataSaveSizer::ExtraDataList_GetSaveSize(unsigned int aiFlag
             break;
         case 0x4d: {
             ExtraInfoGeneralTopic* pTopic =
-                (ExtraInfoGeneralTopic*)FUN_00ec43fb(p_gslscu, 0, &DAT_01183b2c, &DAT_011843e4, 0);
+                (ExtraInfoGeneralTopic*)FNV_DynamicCast_00ec43fb(p_gslscu, 0, &RTTI_BSExtraData, &RTTI_ExtraInfoGeneralTopic, 0);
             if (pTopic->topic)
                 size += reinterpret_cast<TopicQ*>(pTopic->topic)->MenuTopic_GetSaveSize();
         }
@@ -21513,57 +21647,57 @@ unsigned short ExtraDataSaveSizer::ExtraDataList_GetSaveSize(unsigned int aiFlag
             ++size;
         else if (p_gslscu->TESRegionData_GetOverride() == 0x1f)
             ++size;
-        p_gslscu = p_gslscu->FUN_0044ddc0();
+        p_gslscu = p_gslscu->GetFlags_0044ddc0_2();
     }
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
-        SaveRecQ* pRec = DAT_011de45c->FUN_004fd3e0();
+        SaveRecQ* pRec = g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
         if (pRec)
         {
             FormQ* pForm = TESForm_GetFormByNumericID(pRec->formID);
-            ProgramFlow(reinterpret_cast<const char*>(DAT_01012cb0) /* GetSaveSize(): %-5i for form %08X %s with flags %08X ending at line %i in file %s */,
+            ProgramFlow(reinterpret_cast<const char*>(str_GetSaveSizeForFormWithFlagsEndingAt) /* GetSaveSize(): %-5i for form %08X %s with flags %08X ending at line %i in file %s */,
                          size - start, pRec->formID, pForm->f76(), *(int*)((char*)pRec + 5), 0x29b5,
-                         reinterpret_cast<const char*>(DAT_010152d0) /* D:\_Fallout3\Platforms\Common\Code\Fallout Shared\ExtraDataList.cpp */);
+                         reinterpret_cast<const char*>(str_DFallout3PlatformsCommonCodeFallout) /* D:\_Fallout3\Platforms\Common\Code\Fallout Shared\ExtraDataList.cpp */);
         }
         else
         {
-            ProgramFlow(reinterpret_cast<const char*>(DAT_01012c78) /* GetSaveSize(): %-5i ending at line %i in file %s */, size - start, 0x29b5,
-                         reinterpret_cast<const char*>(DAT_010152d0) /* D:\_Fallout3\Platforms\Common\Code\Fallout Shared\ExtraDataList.cpp */);
+            ProgramFlow(reinterpret_cast<const char*>(str_GetSaveSizeEndingAtLineInFile) /* GetSaveSize(): %-5i ending at line %i in file %s */, size - start, 0x29b5,
+                         reinterpret_cast<const char*>(str_DFallout3PlatformsCommonCodeFallout) /* D:\_Fallout3\Platforms\Common\Code\Fallout Shared\ExtraDataList.cpp */);
         }
     }
-    DAT_011c3920.BSSpinLock_Unlock();
+    g_kExtraDataListLock_011c3920.BSSpinLock_Unlock();
     return size;
 }
-}  // namespace fnv_00422c40
+}  // namespace fnv_GetSaveSize
 
-struct String_00428070
+struct ExtraSecuritronFace_String
 {
     char* unk00;
     unsigned short unk04;
     unsigned short unk06;
-    String_00428070(const String_00428070&);
-    ~String_00428070();
+    ExtraSecuritronFace_String(const ExtraSecuritronFace_String&);
+    ~ExtraSecuritronFace_String();
 };
 
-struct Class_00428070
+struct ExtraSecuritronFace_View
 {
     int unk00;
     int unk04;
     int unk08;
-    String_00428070 unk0C;
-    String_00428070 ExtraSecuritronFace_GetPersonality();
+    ExtraSecuritronFace_String unk0C;
+    ExtraSecuritronFace_String ExtraSecuritronFace_GetPersonality();
 };
 
-// Returns the unk0C member of the Class_00428070 instance.
+// Returns the unk0C member of the ExtraSecuritronFace_View instance.
 // @fnv 0x00428070
-// src: COMMUNITY 0x00428070
+// src: XBOX_DEBUG_PDB 0x00428070
 // pdb: ExtraSecuritronFace::GetPersonality | ExtraDataList.obj | debug, upstream name already matches, high
-String_00428070 Class_00428070::ExtraSecuritronFace_GetPersonality()
+ExtraSecuritronFace_String ExtraSecuritronFace_View::ExtraSecuritronFace_GetPersonality()
 {
     return unk0C;
 }
 
-namespace s40fa40 {
+namespace SetLastExtra_Class {
 
 struct Owner;
 
@@ -21572,59 +21706,60 @@ struct Entry
     unsigned char TESRegionData_GetOverride();
 };
 
-extern __declspec(thread) Owner* DAT_01272008;
-extern __declspec(thread) Entry* DAT_01272010[147];
+extern __declspec(thread) Owner* tls_apList_01272008;
+extern __declspec(thread) Entry* tls_buffer_01272010[147];
 
 void* memset(void* pvDest, int iValue, unsigned int uiSize);
 
 // @fnv 0x0040fa40
-// src: XBOX_PDB 0x0040fa40
+// src: XBOX_RETAIL_PDB 0x0040fa40
 // pdb: BaseExtraList::SetLastExtra | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apList, apExtra
 void BaseExtraList_SetLastExtra(Owner* apList, Entry* apExtra)
 {
     if (apList && apExtra)
     {
-        if (apList != DAT_01272008)
+        if (apList != tls_apList_01272008)
         {
-            memset(DAT_01272010, 0, sizeof(DAT_01272010));
-            DAT_01272008 = apList;
+            memset(tls_buffer_01272010, 0, sizeof(tls_buffer_01272010));
+            tls_apList_01272008 = apList;
         }
-        DAT_01272010[apExtra->TESRegionData_GetOverride()] = apExtra;
+        tls_buffer_01272010[apExtra->TESRegionData_GetOverride()] = apExtra;
     }
 }
 
 }
 
-namespace fnv_004183e0 {
+namespace fnv_ExtraRadioData {
 extern "C" void __cdecl ourMemset(void*, int, unsigned int);
 
-struct FUN_0040ec80
+struct BSExtraData_View
 {
     char b4;
     char pad[7];
-    FUN_0040ec80(int);
-    virtual ~FUN_0040ec80();
+    BSExtraData_View(int);
+    virtual ~BSExtraData_View();
 };
 
-struct FUN_00416b40
+struct ConstructRadioReferenceData_Class
 {
     char buf[0x10];
-    FUN_00416b40();
+    ConstructRadioReferenceData_Class();
 };
 
-// Calls the base constructor with 0x68, then calls FUN_00403d30 with &m, 0, and 0x10.
-}  // namespace fnv_004183e0
+// Calls the base constructor with 0x68, then calls ourMemset with &m, 0, and 0x10.
+}  // namespace fnv_ExtraRadioData
 
 // @fnv 0x004183e0
+// src: XBOX_RETAIL_PDB 0x004183e0
 // pdb: ExtraRadioData::ExtraRadioData | ExtraDataList.obj | retail, upstream name already matches, high
 ExtraRadioData::ExtraRadioData() : BSExtraData(0x68)
 {
-    reinterpret_cast<fnv_004183e0::FUN_00416b40*>(&data)->fnv_004183e0::FUN_00416b40::FUN_00416b40();
-    fnv_004183e0::ourMemset(&data, 0, 0x10);
+    reinterpret_cast<fnv_ExtraRadioData::ConstructRadioReferenceData_Class*>(&data)->fnv_ExtraRadioData::ConstructRadioReferenceData_Class::ConstructRadioReferenceData_Class();
+    fnv_ExtraRadioData::ourMemset(&data, 0, 0x10);
 }
 
-namespace fnv_0041d950 {
+namespace fnv_SetDistantDataNormal {
 
 struct Node
 {
@@ -21632,7 +21767,7 @@ struct Node
     NiPoint3 pos;
     __thiscall Node();
 };
-struct S0041d950
+struct BaseExtraList_View
 {
     Node* __thiscall BaseExtraList_GetExtraData(unsigned char);
     void __thiscall BaseExtraList_AddExtra(Node*);
@@ -21640,11 +21775,11 @@ struct S0041d950
 };
 // Gets or creates a Node, then copies the input NiPoint3 into its pos field.
 // @fnv 0x0041d950
-// src: COMMUNITY 0x0041d950
+// src: XBOX_RETAIL_PDB 0x0041d950
 // pdb: ExtraDataList::SetDistantDataNormal | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: aNormal
 // pdb locals: pextra
-void S0041d950::ExtraDataList_SetDistantDataNormal(NiPoint3* aNormal)
+void BaseExtraList_View::ExtraDataList_SetDistantDataNormal(NiPoint3* aNormal)
 {
     Node* p = BaseExtraList_GetExtraData(0x13);
     if (p == 0)
@@ -21654,16 +21789,16 @@ void S0041d950::ExtraDataList_SetDistantDataNormal(NiPoint3* aNormal)
     }
     *reinterpret_cast<PodPoint3*>(&p->pos) = *reinterpret_cast<const PodPoint3*>(aNormal);
 }
-}  // namespace fnv_0041d950
+}  // namespace fnv_SetDistantDataNormal
 
-namespace s41dcd0 {
+namespace ExtraEnableStateChildren {
 
 struct Form;
 
 struct FormList
 {
     bool BSSimpleList_TESLevSpell_IsInList(Form* const& pkForm);
-    void FUN_005ae3d0(Form* const& pkForm);
+    void AddHead_005ae3d0(Form* const& pkForm);
 };
 
 struct ListEntry
@@ -21686,7 +21821,7 @@ struct Owner
 
 // Adds pkForm to the owner's form list, creating a new ListEntry if one does not exist for type 0x38.
 // @fnv 0x0041dcd0
-// src: XBOX_PDB 0x0041dcd0
+// src: XBOX_RETAIL_PDB 0x0041dcd0
 // pdb: ExtraDataList::AddEnableStateChild | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apChild
 // pdb locals: pextra
@@ -21701,20 +21836,20 @@ void Owner::ExtraDataList_AddEnableStateChild(Form* apChild)
             BaseExtraList_AddExtra(pkEntry);
         }
         if (!pkEntry->m_kForms.BSSimpleList_TESLevSpell_IsInList(apChild))
-            pkEntry->m_kForms.FUN_005ae3d0(apChild);
+            pkEntry->m_kForms.AddHead_005ae3d0(apChild);
     }
 }
 
 }
 
-namespace s41e530 {
+namespace ExtraLinkedRefChildren {
 
 struct Form;
 
 struct FormList
 {
     bool BSSimpleList_TESLevSpell_IsInList(Form* const& pkForm);
-    void FUN_005ae3d0(Form* const& pkForm);
+    void AddHead_005ae3d0(Form* const& pkForm);
 };
 
 struct SetEntry
@@ -21737,7 +21872,7 @@ struct Owner
 
 // Looks up or creates a SetEntry for type 0x52, then calls one of two m_kForms methods with pkForm.
 // @fnv 0x0041e530
-// src: XBOX_PDB 0x0041e530
+// src: XBOX_RETAIL_PDB 0x0041e530
 // pdb: ExtraDataList::AddLinkedRefChild | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apChild
 // pdb locals: pextra
@@ -21752,29 +21887,30 @@ void Owner::ExtraDataList_AddLinkedRefChild(Form* apChild)
             BaseExtraList_AddExtra(pkEntry);
         }
         if (!pkEntry->m_kForms.BSSimpleList_TESLevSpell_IsInList(apChild))
-            pkEntry->m_kForms.FUN_005ae3d0(apChild);
+            pkEntry->m_kForms.AddHead_005ae3d0(apChild);
     }
 }
 
 }
 
-struct FUN_0040ecb0
+struct ConstructExtraDataBase_Class
 {
-    virtual ~FUN_0040ecb0();
+    virtual ~ConstructExtraDataBase_Class();
 };
 // ExtraPatrolRefData.h lacks the cleanup declaration used by this destructor.
-struct FUN_0041fdb0 : FUN_0040ecb0
+struct ExtraPatrolRefData_View : ConstructExtraDataBase_Class
 {
-    virtual ~FUN_0041fdb0();
-    void ReleaseStorage_0041fe10();
+    virtual ~ExtraPatrolRefData_View();
+    void Clear();
 };
 // @fnv 0x0041fdb0
+// src: GUESS 0x0041fdb0 (confidence: medium)
 // pdb: BaseExtraList::`scalar deleting destructor' | ExtraDataList.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ExtraPatrolRefData::~ExtraPatrolRefData
 // pdb params: this
-FUN_0041fdb0::~FUN_0041fdb0()
+ExtraPatrolRefData_View::~ExtraPatrolRefData_View()
 {
-    ReleaseStorage_0041fe10();
+    Clear();
 }
 
 namespace extra421 {
@@ -21794,15 +21930,15 @@ struct E4List
 {
     E4Extra* BaseExtraList_GetExtraData(int type);
     void BaseExtraList_AddExtra(E4Extra* extra);
-    void BaseExtraList_RemoveExtra_00410140(int acType);
+    void BaseExtraList_RemoveExtra(int acType);
     void ExtraDataList_SetSeenData(E4Object* apData);
 };
 }
 using namespace extra421;
 
-// For nonnull object, replaces or creates the type-5 entry and assigns pObject; for null, calls FUN_00410140(5).
+// For nonnull object, replaces or creates the type-5 entry and assigns pObject; for null, calls RemoveExtra(5).
 // @fnv 0x00421940
-// src: XBOX_PDB 0x00421940
+// src: XBOX_RETAIL_PDB 0x00421940
 // pdb: ExtraDataList::SetSeenData | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apData
 // pdb locals: pextra
@@ -21828,7 +21964,7 @@ void E4List::ExtraDataList_SetSeenData(E4Object* apData)
     }
     else
     {
-        BaseExtraList_RemoveExtra_00410140(5);
+        BaseExtraList_RemoveExtra(5);
     }
 }
 
@@ -21838,7 +21974,7 @@ ChangeFlagStorage ChangeFlagBufferAccess::ReadChangeFlags()
     return *reinterpret_cast<const ChangeFlagStorage*>(Header + 3);
 }
 
-struct FUN_0040fae0_shell : public BaseExtraList
+struct RemoveAll_Class : public BaseExtraList
 {
     void BaseExtraList_RemoveAll(bool);
 };
@@ -21849,18 +21985,18 @@ struct ExtraDataNode
     unsigned int GetFlags();
 };
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 void __cdecl BaseExtraList_ClearLastExtraAll(const BaseExtraList*);
 void* __cdecl memset(void*, int, unsigned int);
-// Locks g_011c3920, resets the TLS buffer, optionally deletes each extra in the list or clears pHead, then zeroes iFlags and unlocks.
+// Locks g_kExtraDataListLock, resets the TLS buffer, optionally deletes each extra in the list or clears pHead, then zeroes iFlags and unlocks.
 // @fnv 0x0040fae0
-// src: EXE 0x0040fae0
+// src: XBOX_RETAIL_PDB 0x0040fae0
 // pdb: BaseExtraList::RemoveAll | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: abDelete
 // pdb locals: pwork, ptemp
-void FUN_0040fae0_shell::BaseExtraList_RemoveAll(bool abDelete)
+void RemoveAll_Class::BaseExtraList_RemoveAll(bool abDelete)
 {
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_01014304) /* BaseExtraList::RemoveAll() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_BaseExtraListRemoveAll) /* BaseExtraList::RemoveAll() */);
     BaseExtraList_ClearLastExtraAll(this);
     if (abDelete)
     {
@@ -21877,7 +22013,7 @@ void FUN_0040fae0_shell::BaseExtraList_RemoveAll(bool abDelete)
     else
         pHead = 0;
     memset(iFlags, 0, 0x15);
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
 }
 
 struct BSExtraData_vd
@@ -21895,25 +22031,25 @@ struct TESObjectREFR_Flags
 };
 
 void __cdecl BaseExtraList_ClearLastExtra(void*, int);
-extern int DAT_011c38e4;
-extern RecursiveSpinLock g_011c3920;
+extern int g_iLastExtraCacheGeneration;
+extern RecursiveSpinLock g_kExtraDataListLock;
 extern __declspec(thread) int g_tlsDirty[4];
-struct FUN_00410020_t : BaseExtraList
+struct RemoveExtra_Class_00410020 : BaseExtraList
 {
     BSExtraData* BaseExtraList_GetPrevExtraData(unsigned char);
     void BaseExtraList_RemoveExtra(BSExtraData* apExtra, bool abDelete);
 };
-// Looks up an entry using apExtra's IsPatrolling result, updates flags, calls FUN_0040f7d0, clears that bit, and optionally deletes apExtra.
+// Looks up an entry using apExtra's IsPatrolling result, updates flags, calls ClearLastExtra, clears that bit, and optionally deletes apExtra.
 // @fnv 0x00410020
-// src: XBOX_PDB 0x00410020
+// src: XBOX_RETAIL_PDB 0x00410020
 // pdb: BaseExtraList::RemoveExtra | ExtraDataList.obj | retail, call graph, high
 // pdb params: apExtra, abDelete
 // pdb locals: etype, pprev
-void FUN_00410020_t::BaseExtraList_RemoveExtra(BSExtraData* apExtra, bool abDelete)
+void RemoveExtra_Class_00410020::BaseExtraList_RemoveExtra(BSExtraData* apExtra, bool abDelete)
 {
     if (!apExtra)
         return;
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_01014380) /* BaseExtraList::RemoveExtra() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_BaseExtraListRemoveExtra) /* BaseExtraList::RemoveExtra() */);
     int etype = ((PatrolActorPackageData*)apExtra)->IsPatrolling();
     BSExtraData* pprev = BaseExtraList_GetPrevExtraData(etype);
     if (pprev)
@@ -21925,35 +22061,35 @@ void FUN_00410020_t::BaseExtraList_RemoveExtra(BSExtraData* apExtra, bool abDele
         delete (BSExtraData_vd*)apExtra;
     else
         ((TESObjectREFR_Flags*)apExtra)->SetFlags(0);
-    ((FUN_0040fee0_shell*)this)->BaseExtraList_SetHasExtra(etype, false);
-    ++DAT_011c38e4;
+    ((SetHasExtra_Class_0040fee0*)this)->BaseExtraList_SetHasExtra(etype, false);
+    ++g_iLastExtraCacheGeneration;
     ++g_tlsDirty[3];
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
 }
 
-struct FUN_004120b0_shell : public ExtraDataList
+struct RemoveNonPersistentCellData_Class : public ExtraDataList
 {
     void ExtraDataList_RemoveNonPersistentCellData();
 };
 
 void __cdecl BaseExtraList_ClearLastExtraAll(BaseExtraList const*);
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 
 struct ExtraVDel
 {
     virtual ~ExtraVDel();
 };
-extern FUN_004121b0_shell* g_BGSSaveLoadGame;
+extern BGSSaveLoadGame_GetReconstructingForms_Class* g_BGSSaveLoadGame;
 
-// Locks g_011c3920, retains case 4 and cases 1 or 2 when FUN_004121b0 returns true, and deletes other entries while updating links.
+// Locks g_kExtraDataListLock, retains case 4 and cases 1 or 2 when BGSSaveLoadGame_GetReconstructingForms returns true, and deletes other entries while updating links.
 // @fnv 0x004120b0
-// src: EXE 0x004120b0
+// src: XBOX_RETAIL_PDB 0x004120b0
 // pdb: ExtraDataList::RemoveNonPersistentCellData | ExtraDataList.obj | retail, string-set bridge, high
 // pdb locals: plast, pwork, ptemp
-void FUN_004120b0_shell::ExtraDataList_RemoveNonPersistentCellData()
+void RemoveNonPersistentCellData_Class::ExtraDataList_RemoveNonPersistentCellData()
 {
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_010144ac) /* ExtraDataList::RemoveNonPersistentCellData() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_ExtraDataList) /* ExtraDataList::RemoveNonPersistentCellData() */);
     BaseExtraList_ClearLastExtraAll((BaseExtraList*)this);
     BSExtraData* pwork = ((BaseExtraList*)this)->pHead;
     BSExtraData* plast = 0;
@@ -21981,24 +22117,25 @@ void FUN_004120b0_shell::ExtraDataList_RemoveNonPersistentCellData()
             delete (ExtraVDel*)ptemp;
         }
     }
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
 }
 
-class FUN_0041c660_cls
+class ScalarDeletingDestructor_Class
 {
   public:
-    FUN_0041c660_cls();
-    virtual ~FUN_0041c660_cls();
+    ScalarDeletingDestructor_Class();
+    virtual ~ScalarDeletingDestructor_Class();
 
     int m_iValue;
 };
 
 // @fnv 0x0041c660
+// src: EXE 0x0041c660
 // pdb: ExtraEditorID::`scalar deleting destructor' | ExtraDataList.obj | retail, vtable slot, high
-FUN_0041c660_cls::FUN_0041c660_cls()
+ScalarDeletingDestructor_Class::ScalarDeletingDestructor_Class()
 {}
 
-struct FUN_0041d390_shell : public ExtraDataList
+struct SetPersistentCell_Class : public ExtraDataList
 {
     void ExtraDataList_SetPersistentCell(TESObjectCELL*);
 };
@@ -22007,18 +22144,18 @@ struct TESObjectCELL;
 
 // Stores apCell in the ExtraPersistentCell extra data, creating it if absent, or removes the extra when apCell is null.
 // @fnv 0x0041d390
-// src: XBOX_PDB 0x0041d390
+// src: XBOX_RETAIL_PDB 0x0041d390
 // pdb: ExtraDataList::SetPersistentCell | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apCell
 // pdb locals: pextra
-void FUN_0041d390_shell::ExtraDataList_SetPersistentCell(TESObjectCELL* apCell)
+void SetPersistentCell_Class::ExtraDataList_SetPersistentCell(TESObjectCELL* apCell)
 {
     BSExtraData* pExtra = ((BaseExtraList*)this)->GetExtraData(0xc);
     if (pExtra)
     {
         if (!apCell)
         {
-            ((Dummy_00410020*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
+            ((BaseExtraList_Dummy*)this)->BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(pExtra), true);
         }
         else
         {
@@ -22034,7 +22171,7 @@ void FUN_0041d390_shell::ExtraDataList_SetPersistentCell(TESObjectCELL* apCell)
 
 struct BaseExtraList;
 
-class FUN_0041db50_Class : public BaseExtraList
+class SetEnableStateInverse_Class : public BaseExtraList
 {
   public:
     void ExtraDataList_SetEnableStateInverse(bool abVal);
@@ -22042,27 +22179,28 @@ class FUN_0041db50_Class : public BaseExtraList
 
 // Gets extra data 0x37 and, if present, sets its flag to bFlag via SetFlag.
 // @fnv 0x0041db50
-// src: COMMUNITY 0x0041db50
+// src: XBOX_RETAIL_PDB 0x0041db50
 // pdb: ExtraDataList::SetEnableStateInverse | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: abVal
 // pdb locals: pextra
-void FUN_0041db50_Class::ExtraDataList_SetEnableStateInverse(bool abVal)
+void SetEnableStateInverse_Class::ExtraDataList_SetEnableStateInverse(bool abVal)
 {
     BSExtraData* extra = this->GetExtraData(0x37);
     if (extra)
     {
-        ((FUN_0041db80_Class*)extra)->SetFlag(abVal);
+        ((SetFlag_Class*)extra)->SetFlag(abVal);
     }
 }
 
-struct FUN_004206e0
+struct DestroyRoomLinkedRefData_Class
 {
-    virtual ~FUN_004206e0();
+    virtual ~DestroyRoomLinkedRefData_Class();
 };
-// Empty destructor for the FUN_004206e0 class.
+// Empty destructor for the DestroyRoomLinkedRefData_Class class.
 // @fnv 0x004206e0
+// src: GUESS 0x004206e0 (confidence: medium)
 // pdb: RoomLinkedRefData::`scalar deleting destructor' | ExtraDataList.obj | debug, object-file gap fill, medium
-FUN_004206e0::~FUN_004206e0()
+DestroyRoomLinkedRefData_Class::~DestroyRoomLinkedRefData_Class()
 {}
 
 // Constructs this object with base type 0x60 and initializes actorCause to null.
@@ -22079,21 +22217,22 @@ struct ExtraNamedBase : public LegacyExtraData
     ~ExtraNamedBase();
 };
 
-struct FUN_0041c690 : public ExtraNamedBase
+struct DestroyExtraNamedData_Class : public ExtraNamedBase
 {
     BSStringT<char> kName;
-    ~FUN_0041c690();
+    ~DestroyExtraNamedData_Class();
 };
 
 // @fnv 0x0041c690
+// src: GUESS 0x0041c690 (confidence: low)
 // pdb: BSSimpleArray<NavMeshPtr,1024>::~BSSimpleArray<NavMeshPtr,1024> | ExtraDataList.obj | retail, object-file run extension, low
-FUN_0041c690::~FUN_0041c690()
+DestroyExtraNamedData_Class::~DestroyExtraNamedData_Class()
 {}
 
-namespace fnv_00416be0 {
+namespace fnv_InitItem {
 unsigned int __fastcall BSStringT_char_Length(void*);
 
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 
 void __cdecl ResolveFormID(unsigned int*, TESFile*);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
@@ -22104,7 +22243,7 @@ struct ResolveForm : TESForm
     bool TESObjectREFR_GetInterior();
     bool TESObjectREFR_CheckEnableParentLoop();
     ResolveList* BSFile_GetDevice();
-    int FUN_00401170();
+    int GetFormType_00401170();
     void ImpactSwap_InitItem(TESForm*);
 };
 struct ResolveList
@@ -22128,12 +22267,12 @@ struct ResolveNode
 {
     void* value;
     ResolveNode* next;
-    void** FUN_006815c0();
-    ResolveNode* FUN_00726070();
-    bool FUN_008256d0();
-    void FUN_00726c60(TESObjectREFR**);
+    void** GetItem_Class_006815c0();
+    ResolveNode* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
+    void SetItem(TESObjectREFR**);
     void RemoveMatchingItem(void**);
-    void FUN_0063f7b0();
+    void RemoveHead();
 };
 struct ResolveItem
 {
@@ -22148,7 +22287,7 @@ struct ResolvePayload
 };
 struct ResolveExtraNode : LegacyExtraData
 {
-    ResolveExtraNode* FUN_0044ddc0();
+    ResolveExtraNode* GetFlags_0044ddc0_2();
     unsigned char TESRegionData_GetOverride();
 };
 struct ResolveExtraValue : ResolveExtraNode
@@ -22186,9 +22325,9 @@ struct ResolveExtraList : ResolveExtraNode
 struct ResolveExtraCall : ResolveExtraNode
 {
     ResolveNode list;
-    void InitItem_00433db0(TESForm*);
+    void ExtraDecalRefs_InitItem(TESForm*);
     void ExtraReflectorRefs_InitItem(TESForm*);
-    void InitItem_00434050(TESForm*);
+    void ExtraLitWaterRefs_InitItem(TESForm*);
 };
 struct ResolveExtraOwner : BaseExtraList
 {
@@ -22199,15 +22338,15 @@ struct ResolveExtraOwner : BaseExtraList
 };
 struct ResolveMap
 {
-    bool FUN_00438ef0();
-    bool FUN_00438ed0();
-    void FUN_0044de80(bool);
+    bool IsTravelLocation();
+    bool GetVisible();
+    void SetTravelLocation(bool);
     unsigned int TESMain_GetThread();
-    void FUN_00437730(TESForm*);
+    void SetOwnerQuest(TESForm*);
 };
 struct ResolveManager
 {
-    TESForm* FUN_00461630(unsigned int);
+    TESForm* GetReputation(unsigned int);
 };
 extern ResolveManager* g_ResolveManager;
 struct ResolveCheck
@@ -22216,35 +22355,35 @@ struct ResolveCheck
 };
 struct ResolveMedia
 {
-    unsigned int FUN_0059bb30();
-    void FUN_007037c0(unsigned int);
+    unsigned int GetThreadID_0059bb30();
+    void BGSMenuPacker_RecomputePacking(unsigned int);
 };
 struct ResolveActorBase
 {
-    int GetHealth_005f0b00();
+    int TESActorBase_GetHealth();
 };
 struct ResolveActor : TESForm
 {
-    ResolveActorBase* FUN_004181e0();
+    ResolveActorBase* Actor_GetActorBase();
 };
 struct ResolvePatrol
 {
     void PatrolRefData_InitItem(TESForm*);
 };
-// Iterates the extra data list, resolving form references via FUN_004839c0 and removing invalid entries with FUN_00410020.
+// Iterates the extra data list, resolving form references via GetFormByNumericID and removing invalid entries with RemoveExtra.
 // @fnv 0x00416be0
-// src: XBOX_PDB 0x00416be0
+// src: XBOX_RETAIL_PDB 0x00416be0
 // pdb: ExtraDataList::InitItem | ExtraDataList.obj | retail, upstream name already matches, high
 // pdb params: apOwner
 // pdb locals: pItem, pownerFile, pNext, itempint, pdata, pLock, bBadExtra, itempID, pTel, iRepID, pRep, tempint, pExtra, pextra, tempID, pchild, pact, i, poccplane, preflist, pref, plist, plastlist, ppatrolRefData
 void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
 {
-    ::g_011c3920.Lock(0);
+    ::g_kExtraDataListLock.Lock(0);
     ResolveExtraNode* pNode = reinterpret_cast<ResolveExtraNode*>(pHead);
     TESFile* sourceFile = apOwner->GetFile(-1);
     while (pNode)
     {
-        ResolveExtraNode* next = pNode->FUN_0044ddc0();
+        ResolveExtraNode* next = pNode->GetFlags_0044ddc0_2();
         switch (pNode->TESRegionData_GetOverride())
         {
         case 104: {
@@ -22255,9 +22394,9 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
                 ResolveFormID(&pNode, apOwner->GetFile(-1));
                 sourceFile->ref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(pNode));
                 if (!sourceFile->ref)
-                    FNV_Warning(reinterpret_cast<const char*>(DAT_010150f8) /* MASTERFILE: Could not find radio range position ref (%08X). */, pNode);
+                    FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILECouldNotFindRadioRange) /* MASTERFILE: Could not find radio range position ref (%08X). */, pNode);
                 else if (reinterpret_cast<ResolveForm*>(reinterpret_cast<TESForm*>(sourceFile->ref))->TESObjectREFR_GetInterior())
-                    FNV_Warning(reinterpret_cast<const char*>(DAT_010150b0) /* MASTERFILE: Invalid radio range position ref (%08X). Exteriors only. */, pNode);
+                    FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEInvalidRadioRangePosition) /* MASTERFILE: Invalid radio range position ref (%08X). Exteriors only. */, pNode);
             }
             break;
         }
@@ -22271,7 +22410,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
                 data->unk04 = reinterpret_cast<int>(dynamic_cast<TESKey*>(TESForm_GetFormByNumericID(id)));
                 if (!data->unk04)
                 {
-                    FNV_Warning(reinterpret_cast<const char*>(DAT_01015060) /* MASTERFILE: Unable to find key %08X for lock data. Lock will be removed. */, id);
+                    FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindKeyForLockData) /* MASTERFILE: Unable to find key %08X for lock data. Lock will be removed. */, id);
                     failed = true;
                 }
             }
@@ -22288,25 +22427,25 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
         }
         case 44: {
             ResolveMap* sourceFile = reinterpret_cast<ResolveMap*>(reinterpret_cast<ResolveExtraPointer*>(pNode)->value);
-            if (sourceFile->FUN_00438ef0() && !sourceFile->FUN_00438ed0())
-                sourceFile->FUN_0044de80(false);
+            if (sourceFile->IsTravelLocation() && !sourceFile->GetVisible())
+                sourceFile->SetTravelLocation(false);
             unsigned int pNode = sourceFile->TESMain_GetThread();
             if (pNode)
             {
-                TESForm* form = g_ResolveManager->FUN_00461630(pNode);
-                sourceFile->FUN_00437730(form);
+                TESForm* form = g_ResolveManager->GetReputation(pNode);
+                sourceFile->SetOwnerQuest(form);
             }
             break;
         }
         case 144: {
             ResolveMedia* data = reinterpret_cast<ResolveMedia*>(reinterpret_cast<ResolveExtraPointer*>(pNode)->value);
-            unsigned int id = data->FUN_0059bb30();
+            unsigned int id = data->GetThreadID_0059bb30();
             ResolveFormID(&id, apOwner->GetFile(-1));
             if (dynamic_cast<MediaLocationController*>(TESForm_GetFormByNumericID(id)))
-                data->FUN_007037c0(id);
+                data->BGSMenuPacker_RecomputePacking(id);
             else
                 FNV_Warning(
-                    reinterpret_cast<const char*>(DAT_01015000) /* MASTERFILE: Could not find MediaLocationController (%08X) for a AudioMarker in extra data list. */,
+                    reinterpret_cast<const char*>(str_MASTERFILECouldNotFind) /* MASTERFILE: Could not find MediaLocationController (%08X) for a AudioMarker in extra data list. */,
                     id);
             break;
         }
@@ -22321,7 +22460,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = TESForm_GetFormByNumericID(id);
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014fa8) /* MASTERFILE: Unable to find ownership owner form %08X. Ownership will be removed. */, id);
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindOwnershipOwner) /* MASTERFILE: Unable to find ownership owner form %08X. Ownership will be removed. */, id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
@@ -22333,7 +22472,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = dynamic_cast<TESGlobal*>(TESForm_GetFormByNumericID(id));
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014f50) /* MASTERFILE: Unable to find ownership condition global %08X. Ownership will be removed. */,
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindOwnership) /* MASTERFILE: Unable to find ownership condition global %08X. Ownership will be removed. */,
                             id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
@@ -22346,7 +22485,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = dynamic_cast<AlchemyItem*>(TESForm_GetFormByNumericID(id));
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014f08) /* MASTERFILE: Unable to find poison %08X. Poison data will be removed. */, id);
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindPoisonPoison) /* MASTERFILE: Unable to find poison %08X. Poison data will be removed. */, id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
@@ -22358,7 +22497,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = dynamic_cast<TESClimate*>(TESForm_GetFormByNumericID(id));
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014eb8) /* MASTERFILE: Unable to find cell climate %08X. Climate data will be removed. */, id);
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindCellClimate) /* MASTERFILE: Unable to find cell climate %08X. Climate data will be removed. */, id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
@@ -22370,7 +22509,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = dynamic_cast<TESImageSpace*>(TESForm_GetFormByNumericID(id));
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014e60) /* MASTERFILE: Unable to find cell imagespace %08X. ImageSpace data will be removed. */, id);
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindCellImagespace) /* MASTERFILE: Unable to find cell imagespace %08X. ImageSpace data will be removed. */, id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
@@ -22388,7 +22527,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = dynamic_cast<BGSAcousticSpace*>(TESForm_GetFormByNumericID(id));
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014e00) /* MASTERFILE: Unable to find cell acoustic space %08X. AcousticSpace data will be removed. */,
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindCellAcoustic) /* MASTERFILE: Unable to find cell acoustic space %08X. AcousticSpace data will be removed. */,
                             id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
@@ -22401,7 +22540,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = dynamic_cast<TESWaterForm*>(TESForm_GetFormByNumericID(id));
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014db0) /* MASTERFILE: Unable to find cell water type %08X. Water data will be removed. */, id);
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindCellWaterType) /* MASTERFILE: Unable to find cell water type %08X. Water data will be removed. */, id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
@@ -22413,7 +22552,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = dynamic_cast<BGSMusicType*>(TESForm_GetFormByNumericID(id));
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014d60) /* MASTERFILE: Unable to find cell music type %08X. Music data will be removed. */, id);
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindCellMusicType) /* MASTERFILE: Unable to find cell music type %08X. Music data will be removed. */, id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
@@ -22426,7 +22565,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             if (!extra->form)
             {
                 FNV_Warning(
-                    reinterpret_cast<const char*>(DAT_01014cf0) /* MASTERFILE: Unable to find package start location cell %08X. Package start location extra data will be removed. */,
+                    reinterpret_cast<const char*>(str_MASTERFILEUnableToFindPackageStart) /* MASTERFILE: Unable to find package start location cell %08X. Package start location extra data will be removed. */,
                     id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
@@ -22440,7 +22579,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             if (!extra->form)
             {
                 FNV_Warning(
-                    reinterpret_cast<const char*>(DAT_01014c90) /* MASTERFILE: Unable to find enable state parent %08X. Enable state parent data will be removed. */,
+                    reinterpret_cast<const char*>(str_MASTERFILEUnableToFindEnableState) /* MASTERFILE: Unable to find enable state parent %08X. Enable state parent data will be removed. */,
                     id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
@@ -22451,7 +22590,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
                     reinterpret_cast<ResolveForm*>(extra->form)->BSFile_GetDevice()->ExtraDataList_AddEnableStateChild(ref);
                 else
                 {
-                    FNV_Warning(reinterpret_cast<const char*>(DAT_01014c50) /* MASTERFILE: Enable state parent loop detected. Parent removed. */);
+                    FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEEnableStateParentLoop) /* MASTERFILE: Enable state parent loop detected. Parent removed. */);
                     BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
                 }
             }
@@ -22465,7 +22604,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             if (!extra->form)
             {
                 FNV_Warning(
-                    reinterpret_cast<const char*>(DAT_01014be0) /* MASTERFILE: Unable to find random door teleport marker %08X. Random door teleport marker data will be removed. */,
+                    reinterpret_cast<const char*>(str_MASTERFILEUnableToFindRandomDoor) /* MASTERFILE: Unable to find random door teleport marker %08X. Random door teleport marker data will be removed. */,
                     id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
@@ -22475,8 +22614,8 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             if (apOwner->IsActor())
             {
                 ResolveActor* actor = reinterpret_cast<ResolveActor*>(apOwner);
-                if (actor->FUN_004181e0() && actor->FUN_004181e0()->GetHealth_005f0b00() > 0)
-                    FNV_Warning(reinterpret_cast<const char*>(DAT_01014b88) /* MASTERFILE: Ragdoll data found on alive actor %08X. Ragdoll data will be removed. */,
+                if (actor->Actor_GetActorBase() && actor->Actor_GetActorBase()->TESActorBase_GetHealth() > 0)
+                    FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILERagdollDataFoundOnAlive) /* MASTERFILE: Ragdoll data found on alive actor %08X. Ragdoll data will be removed. */,
                                 apOwner->GetFormID());
             }
             break;
@@ -22488,7 +22627,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014b28) /* MASTERFILE: Unable to find linked reference %08X. Linked reference data will be removed. */,
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindLinked) /* MASTERFILE: Unable to find linked reference %08X. Linked reference data will be removed. */,
                             id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
@@ -22507,7 +22646,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
                 if (list && !extra->array->items[index])
                 {
                     FNV_Warning(
-                        reinterpret_cast<const char*>(DAT_01014ab8) /* MASTERFILE: Unable to find occlusion plane reference %08X. Occlusion plane reference data will be removed. */,
+                        reinterpret_cast<const char*>(str_MASTERFILEUnableToFindOcclusionPlane) /* MASTERFILE: Unable to find occlusion plane reference %08X. Occlusion plane reference data will be removed. */,
                         list);
                     BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
                     break;
@@ -22522,7 +22661,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
                                              ->ExtraDataList_GetOcclusionPlane());
                 }
                 else
-                    FNV_Warning(reinterpret_cast<const char*>(DAT_01014a80) /* No occlusion plane for occlusion plane ref extra. */);
+                    FNV_Warning(reinterpret_cast<const char*>(str_NoOcclusionPlaneForOcclusionPlaneRef) /* No occlusion plane for occlusion plane ref extra. */);
             }
             break;
         }
@@ -22536,7 +22675,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
                 if (id && !extra->pair->items[index])
                 {
                     FNV_Warning(
-                        reinterpret_cast<const char*>(DAT_01014a18) /* MASTERFILE: Unable to find portal linked reference %08X. Portal linked reference data will be removed. */,
+                        reinterpret_cast<const char*>(str_MASTERFILEUnableToFindPortalLinked) /* MASTERFILE: Unable to find portal linked reference %08X. Portal linked reference data will be removed. */,
                         id);
                     BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
                     break;
@@ -22547,12 +22686,12 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
                 if (extra->pair->items[0])
                 {
                     FNV_Warning(
-                        reinterpret_cast<const char*>(DAT_010149c0) /* MASTERFILE: Both of portal %08X's linked rooms are the same (%08X). Attempting to fix. */,
+                        reinterpret_cast<const char*>(str_MASTERFILEBothOfPortalSLinkedRooms_010149c0) /* MASTERFILE: Both of portal %08X's linked rooms are the same (%08X). Attempting to fix. */,
                         apOwner->GetFormID(), extra->pair->items[0]->GetFormID());
                     extra->pair->items[1] = 0;
                 }
                 else
-                    FNV_Warning(reinterpret_cast<const char*>(DAT_01014984) /* MASTERFILE: Both of portal %08X's linked rooms are NULL. */, apOwner->GetFormID());
+                    FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEBothOfPortalSLinkedRooms) /* MASTERFILE: Both of portal %08X's linked rooms are NULL. */, apOwner->GetFormID());
             }
             if (extra->pair->items[0])
                 reinterpret_cast<ResolveForm*>(reinterpret_cast<TESForm*>(extra->pair->items[0]))
@@ -22567,22 +22706,22 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
         case 123: {
             ResolveExtraLinked* node = reinterpret_cast<ResolveExtraLinked*>(pNode);
             ResolveNode* extra = reinterpret_cast<ResolveNode*>(&node->payload->unk08);
-            while (extra && *extra->FUN_006815c0())
+            while (extra && *extra->GetItem_Class_006815c0())
             {
-                unsigned int ref = reinterpret_cast<unsigned int>(*extra->FUN_006815c0());
+                unsigned int ref = reinterpret_cast<unsigned int>(*extra->GetItem_Class_006815c0());
                 ResolveFormID(&ref, sourceFile);
                 TESObjectREFR* id = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(ref));
                 if (ref && !id)
                 {
                     FNV_Warning(
-                        reinterpret_cast<const char*>(DAT_01014920) /* MASTERFILE: Unable to find room linked reference %08X. Room linked reference data will be removed. */,
+                        reinterpret_cast<const char*>(str_MASTERFILEUnableToFindRoomLinked) /* MASTERFILE: Unable to find room linked reference %08X. Room linked reference data will be removed. */,
                         ref);
                     BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(node), true);
                     break;
                 }
                 else if (ref)
-                    extra->FUN_00726c60(&id);
-                extra = extra->FUN_00726070();
+                    extra->SetItem(&id);
+                extra = extra->BSstrcat_00726070();
             }
             break;
         }
@@ -22590,44 +22729,44 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             ResolveExtraList* extra = reinterpret_cast<ResolveExtraList*>(pNode);
             ResolveNode* node = &extra->list;
             ResolveNode* previous = 0;
-            while (node && !node->FUN_008256d0())
+            while (node && !node->IsEmpty_Class_008256d0())
             {
-                ResolveItem* item = reinterpret_cast<ResolveItem*>(*node->FUN_006815c0());
+                ResolveItem* item = reinterpret_cast<ResolveItem*>(*node->GetItem_Class_006815c0());
                 unsigned int id = reinterpret_cast<unsigned int>(item->ref);
                 ResolveFormID(&id, sourceFile);
                 item->ref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));
                 if (!item->ref)
                 {
-                    FNV_Warning(reinterpret_cast<const char*>(DAT_010148ec) /* MASTERFILE: Unable to find activate reference %08X. */, id);
+                    FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindActivate) /* MASTERFILE: Unable to find activate reference %08X. */, id);
                     if (previous)
                     {
                         previous->RemoveMatchingItem(reinterpret_cast<void**>(&item));
-                        node = previous->FUN_00726070();
+                        node = previous->BSstrcat_00726070();
                     }
                     else
-                        node->FUN_0063f7b0();
+                        node->RemoveHead();
                     delete item;
                 }
                 else
                 {
                     reinterpret_cast<ResolveForm*>(reinterpret_cast<TESForm*>(item->ref))->BSFile_GetDevice()->ExtraDataList_AddActivateRefChild(apOwner);
                     previous = node;
-                    node = node->FUN_00726070();
+                    node = node->BSstrcat_00726070();
                 }
             }
-            if (extra->list.FUN_008256d0() && !extra->flag && !BSStringT_char_Length(&extra->text))
+            if (extra->list.IsEmpty_Class_008256d0() && !extra->flag && !BSStringT_char_Length(&extra->text))
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_010148b8) /* MASTERFILE: Removing empty activate parent extra. */);
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILERemovingEmptyActivate) /* MASTERFILE: Removing empty activate parent extra. */);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
         }
         case 87: {
             ResolveExtraCall* extra = reinterpret_cast<ResolveExtraCall*>(pNode);
-            extra->InitItem_00433db0(apOwner);
-            if (extra->list.FUN_008256d0())
+            extra->ExtraDecalRefs_InitItem(apOwner);
+            if (extra->list.IsEmpty_Class_008256d0())
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014890) /* MASTERFILE: Removing empty decal extra. */);
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILERemovingEmptyDecalExtra) /* MASTERFILE: Removing empty decal extra. */);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
@@ -22640,7 +22779,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             if (!extra->form)
             {
                 FNV_Warning(
-                    reinterpret_cast<const char*>(DAT_01014830) /* MASTERFILE: Unable to find merchant container %08X. Merchant container data will be removed. */, id);
+                    reinterpret_cast<const char*>(str_MASTERFILEUnableToFindMerchant) /* MASTERFILE: Unable to find merchant container %08X. Merchant container data will be removed. */, id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
@@ -22652,7 +22791,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_010147d8) /* MASTERFILE: Unable to find XMarker target %08X. XMarker target data will be removed. */, id);
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindXMarkerTarget) /* MASTERFILE: Unable to find XMarker target %08X. XMarker target data will be removed. */, id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
@@ -22664,7 +22803,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = dynamic_cast<BGSEncounterZone*>(TESForm_GetFormByNumericID(id));
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014788) /* Unable to find encounter zone %08X. Encounter zone data will be removed. */, id);
+                FNV_Warning(reinterpret_cast<const char*>(str_UnableToFindEncounterZoneEncounter) /* Unable to find encounter zone %08X. Encounter zone data will be removed. */, id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
@@ -22676,7 +22815,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = TESForm_GetFormByNumericID(id);
             if (extra->form)
             {
-                switch (reinterpret_cast<ResolveForm*>(extra->form)->FUN_00401170())
+                switch (reinterpret_cast<ResolveForm*>(extra->form)->GetFormType_00401170())
                 {
                 case 30:
                 case 55:
@@ -22688,7 +22827,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             }
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014728) /* MASTERFILE: Unable to find emittance source %08X. Emittance source data will be removed. */,
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILEUnableToFindEmittance) /* MASTERFILE: Unable to find emittance source %08X. Emittance source data will be removed. */,
                             id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
@@ -22704,7 +22843,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             if (!extra->form)
             {
                 FNV_Warning(
-                    reinterpret_cast<const char*>(DAT_010146b8) /* MASTERFILE: Unable to find multibound ref %08X used by reference %08X. Multibound ref data will be removed. */,
+                    reinterpret_cast<const char*>(str_MASTERFILEUnableToFindMultiboundRef) /* MASTERFILE: Unable to find multibound ref %08X used by reference %08X. Multibound ref data will be removed. */,
                     id, apOwner->GetFormID());
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
@@ -22714,19 +22853,19 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
         case 102: {
             ResolveExtraCall* extra = reinterpret_cast<ResolveExtraCall*>(pNode);
             extra->ExtraReflectorRefs_InitItem(apOwner);
-            if (extra->list.FUN_008256d0())
+            if (extra->list.IsEmpty_Class_008256d0())
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014684) /* MASTERFILE: Removing empty reflector water extra. */);
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILERemovingEmptyReflector) /* MASTERFILE: Removing empty reflector water extra. */);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
         }
         case 133: {
             ResolveExtraCall* extra = reinterpret_cast<ResolveExtraCall*>(pNode);
-            extra->InitItem_00434050(apOwner);
-            if (extra->list.FUN_008256d0())
+            extra->ExtraLitWaterRefs_InitItem(apOwner);
+            if (extra->list.IsEmpty_Class_008256d0())
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014658) /* MASTERFILE: Removing empty lit water extra. */);
+                FNV_Warning(reinterpret_cast<const char*>(str_MASTERFILERemovingEmptyLitWaterExtra) /* MASTERFILE: Removing empty lit water extra. */);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
@@ -22738,7 +22877,7 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
             extra->form = dynamic_cast<TESAmmo*>(TESForm_GetFormByNumericID(id));
             if (!extra->form)
             {
-                FNV_Warning(reinterpret_cast<const char*>(DAT_01014620) /* Unable to find ammo %08X. Ammo data will be removed. */, id);
+                FNV_Warning(reinterpret_cast<const char*>(str_UnableToFindAmmoAmmoDataWillBe) /* Unable to find ammo %08X. Ammo data will be removed. */, id);
                 BaseExtraList_RemoveExtra(reinterpret_cast<BSExtraData*>(extra), true);
             }
             break;
@@ -22756,63 +22895,63 @@ void ResolveExtraOwner::ExtraDataList_InitItem(TESForm* apOwner)
         }
         pNode = next;
     }
-    reinterpret_cast<RecursiveSpinLock*>(&::g_011c3920)->Unlock();
+    reinterpret_cast<RecursiveSpinLock*>(&::g_kExtraDataListLock)->Unlock();
 }
 
 }
 
 struct RemoveExtraList : public BaseExtraList
 {
-    void BaseExtraList_RemoveExtra_00410140(unsigned char);
+    void BaseExtraList_RemoveExtra(unsigned char);
 };
 
 struct XD
 {
     virtual ~XD();
 };
-struct S_0044ddc0
+struct GetFlags_Class
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     bool TESRegionData_GetOverride();
 };
-struct S_00403550
+struct SetFlags_Class
 {
-    void FUN_00403550(unsigned int);
+    void SetFlags(unsigned int);
 };
-struct S_0040fee0
+struct SetHasExtra_Class
 {
     void BaseExtraList_SetHasExtra(unsigned char, bool);
 };
-void* __fastcall FUN_00726070(void*);
+void* __fastcall BSstrcat_00726070(void*);
 void __cdecl BaseExtraList_ClearLastExtra(void*, int);
 
-// Removes the first extra data entry of the given type from the list, updating the head or previous link and calling FUN_0040f7d0.
+// Removes the first extra data entry of the given type from the list, updating the head or previous link and calling ClearLastExtra.
 // @fnv 0x00410140
-// src: XBOX_PDB 0x00410140
+// src: XBOX_RETAIL_PDB 0x00410140
 // pdb: BaseExtraList::RemoveExtra | ExtraDataList.obj | retail, call graph, high
 // pdb params: apExtra, abDelete
 // pdb locals: etype, pprev
-void RemoveExtraList::BaseExtraList_RemoveExtra_00410140(unsigned char acType)
+void RemoveExtraList::BaseExtraList_RemoveExtra(unsigned char acType)
 {
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_01014380) /* BaseExtraList::RemoveExtra() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_BaseExtraListRemoveExtra) /* BaseExtraList::RemoveExtra() */);
     XD* pprev = 0;
-    XD* apExtra = (XD*)FUN_00726070(this);
-    while (apExtra && ((S_0044ddc0*)apExtra)->TESRegionData_GetOverride() != acType)
+    XD* apExtra = (XD*)BSstrcat_00726070(this);
+    while (apExtra && ((GetFlags_Class*)apExtra)->TESRegionData_GetOverride() != acType)
     {
         pprev = apExtra;
-        apExtra = (XD*)((S_0044ddc0*)apExtra)->FUN_0044ddc0();
+        apExtra = (XD*)((GetFlags_Class*)apExtra)->GetFlags_0044ddc0_2();
     }
     if (apExtra)
     {
         if (pprev)
-            ((S_00403550*)pprev)->FUN_00403550(((S_0044ddc0*)apExtra)->FUN_0044ddc0());
+            ((SetFlags_Class*)pprev)->SetFlags(((GetFlags_Class*)apExtra)->GetFlags_0044ddc0_2());
         else
-            pHead = (BSExtraData*)((S_0044ddc0*)apExtra)->FUN_0044ddc0();
+            pHead = (BSExtraData*)((GetFlags_Class*)apExtra)->GetFlags_0044ddc0_2();
         BaseExtraList_ClearLastExtra(this, acType);
         delete apExtra;
     }
-    ((S_0040fee0*)this)->BaseExtraList_SetHasExtra(acType, false);
-    ((RecursiveSpinLock*)&::g_011c3920)->Unlock();
+    ((SetHasExtra_Class*)this)->BaseExtraList_SetHasExtra(acType, false);
+    ((RecursiveSpinLock*)&::g_kExtraDataListLock)->Unlock();
 }
 
 struct CopyableExtraList : public ExtraDataList
@@ -22823,10 +22962,10 @@ struct CopyableExtraList : public ExtraDataList
 struct CopyableExtraNode
 {
     virtual ~CopyableExtraNode();
-    unsigned int FUN_0044ddc0();
-    void FUN_00403550(unsigned int);
+    unsigned int GetFlags_0044ddc0_2();
+    void SetFlags(unsigned int);
 };
-extern RecursiveSpinLock g_011c3920;
+extern RecursiveSpinLock g_kExtraDataListLock;
 void __cdecl BaseExtraList_ClearLastExtraAll(const BaseExtraList*);
 struct S11f20
 {
@@ -22834,7 +22973,7 @@ struct S11f20
 };
 // Removes all copyable extra data nodes from the list, optionally deleting them, while holding the ExtraDataList lock.
 // @fnv 0x00411fd0
-// src: EXE 0x00411fd0
+// src: XBOX_RETAIL_PDB 0x00411fd0
 // pdb: ExtraDataList::RemoveAllCopyableExtra | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: abdelete
 // pdb locals: plast, pwork, ptemp
@@ -22842,27 +22981,27 @@ void CopyableExtraList::ExtraDataList_RemoveAllCopyableExtra(bool abdelete)
 {
     CopyableExtraNode* pwork;
     CopyableExtraNode* plast;
-    ::g_011c3920.Lock(reinterpret_cast<const char*>(DAT_01014484) /* ExtraDataList::RemoveAllCopyableExtra() */);
+    ::g_kExtraDataListLock.Lock(reinterpret_cast<const char*>(str_ExtraDataListRemoveAllCopyableExtra) /* ExtraDataList::RemoveAllCopyableExtra() */);
     pwork = (CopyableExtraNode*)pHead;
     plast = 0;
     BaseExtraList_ClearLastExtraAll(this);
     while (pwork)
     {
         CopyableExtraNode* pcur = pwork;
-        pwork = (CopyableExtraNode*)pwork->FUN_0044ddc0();
+        pwork = (CopyableExtraNode*)pwork->GetFlags_0044ddc0_2();
         if (((S11f20*)this)->ExtraDataList_IsCopyableExtra((BSExtraData*)pcur))
         {
             if ((BSExtraData*)pcur == pHead)
                 pHead = (BSExtraData*)pwork;
             if (plast)
-                plast->FUN_00403550((unsigned int)pwork);
+                plast->SetFlags((unsigned int)pwork);
             if (abdelete)
                 delete pcur;
         }
         else
             plast = pcur;
     }
-    ::g_011c3920.Unlock();
+    ::g_kExtraDataListLock.Unlock();
 }
 
 namespace texture_lookup {
@@ -22870,15 +23009,15 @@ struct TextureView
 {
     char const* TESModel_GetModel();
 };
-void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
+void* __cdecl FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
 char* __cdecl TESBipedModelForm_GetIcon(::TESForm*, int);
-extern unsigned int DAT_01183028;
-extern unsigned int DAT_01183218;
+extern unsigned int FNV_RTTI_TESForm;
+extern unsigned int RTTI_TESTexture;
 }
 
 // Returns the view method's string when present; otherwise returns the fallback result or an empty string.
 // @fnv 0x0048e730
-// src: XBOX_PDB 0x0048e730
+// src: XBOX_RETAIL_PDB 0x0048e730
 // pdb: TESTexture::GetTextureName | TESTexture.obj | retail, upstream name already matches, high
 // pdb params: apObj, apRef
 // pdb locals: ptexture, piconFilename
@@ -22888,15 +23027,15 @@ char const* TESTexture_GetTextureName(::TESForm* apObj, int apRef)
     char const* pName;
     char const* result;
 
-    pTexture = (texture_lookup::TextureView*)texture_lookup::FUN_00ec43fb(apObj, 0, &texture_lookup::DAT_01183028,
-                                                                          &texture_lookup::DAT_01183218, 0);
+    pTexture = (texture_lookup::TextureView*)texture_lookup::FNV_DynamicCast_00ec43fb(apObj, 0, &texture_lookup::FNV_RTTI_TESForm,
+                                                                          &texture_lookup::RTTI_TESTexture, 0);
     if (pTexture == 0)
     {
         pName = texture_lookup::TESBipedModelForm_GetIcon(apObj, apRef);
         if (pName != 0)
             result = pName;
         else
-            result = reinterpret_cast<const char*>(DAT_01011584) /*  */;
+            result = reinterpret_cast<const char*>(g_emptyTopicInfoPrompt_01011584) /*  */;
         return result;
     }
     return pTexture->TESModel_GetModel();

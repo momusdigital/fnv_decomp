@@ -55,7 +55,7 @@ struct CollectorStandIn
 
     void ClearField0c();
     void hkpConvexRadiusBuilder_buildShapeDisplay(const char* pInput, const hkTransformf* pTransform, OutputStandIn* displayGeometries);
-    void UpdateFields_00de4420(const char* pInput, OutputStandIn* pOutput);
+    void BuildDisplayGeometries(const char* pInput, OutputStandIn* pOutput);
 };
 
 // src: GUESS 0x00de3090 (confidence: low)
@@ -65,11 +65,11 @@ __declspec(noinline) void CollectorStandIn::ClearField0c()
 }
 
 // @fnv 0x00de4420
-// src: GUESS 0x00de4420 (confidence: low)
+// src: GUESS 0x00de4420 (confidence: medium)
 // pdb: hkpConvexRadiusBuilder::buildDisplayGeometries | hkpConvexRadiusBuilder.obj | retail, object-file run extension, low
 // pdb params: shape, displayGeometries
 // pdb locals: transform
-void CollectorStandIn::UpdateFields_00de4420(const char* pInput, OutputStandIn* pOutput)
+void CollectorStandIn::BuildDisplayGeometries(const char* pInput, OutputStandIn* pOutput)
 {
     hkTransformf t;
     float one = 1.0f;

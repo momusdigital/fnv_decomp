@@ -7,5 +7,5 @@
 #include "../../../include/NavMesh.h"
 
 
-extern float DAT_0102f200;
+extern float kFloat_0p333333;
 #endif

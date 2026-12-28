@@ -6,7 +6,7 @@
 
 extern "C" void __cdecl _delete(void* p, unsigned int flags);
 
-// Calls FUN_00e78be0, then deletes this with size 0x2c when flags has bit 0 set, and returns this.
+// Calls DestroyShaderDeclaration, then deletes this with size 0x2c when flags has bit 0 set, and returns this.
 // @fnv 0x00e7a1e0
 void* __fastcall DestroyIfFlagged(NiD3DShaderDeclaration* self, void*, unsigned int flags)
 {
@@ -17,7 +17,7 @@ void* __fastcall DestroyIfFlagged(NiD3DShaderDeclaration* self, void*, unsigned 
 }
 
 // @fnv 0x00e942d0
-// src: COMMUNITY 0x00e942d0
+// src: XBOX_DEBUG_PDB 0x00e942d0
 // pdb: NiVBBlock::ClearAllData | NiVBSet.obj | debug, upstream name already matches, high
 void NiVBBlock::ClearAllData()
 {

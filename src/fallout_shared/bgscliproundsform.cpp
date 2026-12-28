@@ -14,6 +14,7 @@ void BGSClipRoundsForm::Init()
 
 // Copies clip rounds when component is a BGSClipRoundsForm.
 // @fnv 0x00475120
+// src: XBOX_RETAIL_PDB 0x00475120
 // pdb: BGSClipRoundsForm::CopyComponent | BGSClipRoundsForm.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pCopy
@@ -27,6 +28,7 @@ void BGSClipRoundsForm::CopyFromBase(BaseFormComponent* apCopyFC)
 
 // Returns true if the cast fails or the clip rounds differ.
 // @fnv 0x00475170
+// src: XBOX_RETAIL_PDB 0x00475170
 // pdb: BGSClipRoundsForm::CompareComponent | BGSClipRoundsForm.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pCompare

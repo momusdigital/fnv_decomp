@@ -2,7 +2,7 @@
 // VC9's CRT SIMD union contains byte arrays which introduce /GS cookies.
 // Use the original intrinsic representation while consuming the shared game types.
 #define _INCLUDED_MM2
-// Exe 0x00de5fe0 @FUN_00de5fe0@24: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00de5fe0 @hkpConstraintInstance_DrawHinge_Thunk@24: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct { float x, y, z, w; } lanes;
@@ -178,11 +178,11 @@ __forceinline void hkVector4::normalize3()
     hkQuadReal lenInv = lengthInverse3(*this).broadcast();
     m_vComponents = _mm_mul_ps(lenInv, m_vComponents);
 }
-extern "C" hkVector4 DAT_01267e30;
+extern "C" hkVector4 g_vZero_01267e30;
 inline const hkVector4& __cdecl hkVector4::getZero()
 {
 
-    return DAT_01267e30;
+    return g_vZero_01267e30;
 }
 inline const hkVector4& hkMatrix3::getColumn(int x) const
 {
@@ -322,8 +322,8 @@ __forceinline void HingeConstraintDrawer::drawHinge(hkpConstraintInstance* const
     hkTransform refLocalToWorld;
     hkTransform attLocalToWorld;
     hkpConstraintDrawer_updateCommonParameters(constraint, refLocalToWorld, attLocalToWorld);
-    m_vVectorAtOffset50.setTransformedPos_00c7f640(refLocalToWorld, hkVector4::getZero());
-    m_vVectorAtOffset40.setTransformedPos_00c7f640(attLocalToWorld, hkVector4::getZero());
+    m_vVectorAtOffset50.SetTransformedPoint_00c7f640(refLocalToWorld, hkVector4::getZero());
+    m_vVectorAtOffset40.SetTransformedPoint_00c7f640(attLocalToWorld, hkVector4::getZero());
     hkpConstraintDrawer_drawBodyFrames(id, tag);
     hkpConstraintDrawer_drawPivots(id, tag);
     const hkVector4* baseA = &lhinge->m_atoms.m_kLocalRotations.m_rotationA.getColumn(0);
@@ -344,7 +344,7 @@ __forceinline void HingeConstraintDrawer::drawHinge(hkpConstraintInstance* const
     {
         hkReal thetaMax = lhinge->getMaxAngularLimit();
         hkReal thetaMin = lhinge->getMinAngularLimit();
-        m_fAngularLimit.UpdateState_00de4950(getArcRadiusForDraw(), thetaMin, thetaMax, getNumArcSegmentsForDraw(),
+        m_fAngularLimit.SetAngularLimitDrawParameters(getArcRadiusForDraw(), thetaMin, thetaMax, getNumArcSegmentsForDraw(),
                                      m_vVectorAtOffset50, axisInWorld, axisPerpInWorld);
         hkArray<hkDisplayGeometry*> geometry;
         geometry.setSize(1);

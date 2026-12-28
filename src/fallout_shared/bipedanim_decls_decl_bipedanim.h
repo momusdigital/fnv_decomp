@@ -134,5 +134,5 @@ class BipedAnim
 
 extern PlayerCharacter* g_thePlayer;
 extern ModelLoader* g_modelLoader;
-extern SettingT<INISettingCollection> DAT_011c5ef0;
+extern SettingT<INISettingCollection> bLoadHelmetsInBackground;
 bool BSFaceGenManager_GetUseFaceGenHeads();

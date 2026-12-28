@@ -89,7 +89,7 @@ struct __declspec(align(16)) hkpShapeBuffer
     hkVector4 m_kStorage[32];
 };
 
-extern float DAT_011b2e90;
+extern float g_fDegenerateTriangleTolerance;
 extern "C" hkBool* __cdecl IsDegenerateTriangle(hkBool* result, const hkVector4* v0, const hkVector4* v1,
                                                 const hkVector4* v2, float tolerance);
 class MeshFirstTriangleCursor : public hkpShapeContainer
@@ -98,6 +98,7 @@ class MeshFirstTriangleCursor : public hkpShapeContainer
     int GetFirstTriangleKey();
 };
 // @fnv 0x00dccbc0
+// src: XBOX_RETAIL_PDB 0x00dccbc0
 // pdb: hkpMeshShape::getFirstKey | hkpMeshShape.obj | retail, vtable slot, high
 // pdb locals: buffer
 int MeshFirstTriangleCursor::GetFirstTriangleKey()
@@ -108,7 +109,7 @@ int MeshFirstTriangleCursor::GetFirstTriangleKey()
     hkpShapeBuffer buffer;
     const hkpTriangleShape* triangle = reinterpret_cast<const hkpTriangleShape*>(GetShapeForKey(0, buffer));
     hkBool result;
-    if (!*IsDegenerateTriangle(&result, &triangle->m_kVertexA, &triangle->m_kVertexB, &triangle->m_kVertexC, DAT_011b2e90))
+    if (!*IsDegenerateTriangle(&result, &triangle->m_kVertexA, &triangle->m_kVertexB, &triangle->m_kVertexC, g_fDegenerateTriangleTolerance))
         return 0;
     return GetNextShapeKey(0);
 }
@@ -128,6 +129,7 @@ class MeshTriangleKeyCursor : public hkpShapeContainer
 };
 
 // @fnv 0x00dccc30
+// src: XBOX_RETAIL_PDB 0x00dccc30
 // pdb: hkpMeshShape::getNextKey | hkpMeshShape.obj | retail, vtable slot, high
 // pdb params: initialKey
 // pdb locals: buffer
@@ -154,7 +156,7 @@ hkUint32 MeshTriangleKeyCursor::GetNextNonDegenerateTriangleKey(hkUint32 initial
     }
 }
 
-extern const hkClass DAT_01269198;
+extern const hkClass hkpShapeCollectionClass;
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(const void* p, int size) throw();
 
@@ -180,14 +182,15 @@ class MeshShapeStatistics : public hkpMeshShape
     void CollectSubPartsStats(hkStatisticsCollector* collector, const hkClass* cls) const throw();
 };
 
-// Adds the SubParts array to the statistics collector, then forwards to the base shape's statistics collection with DAT_01269198.
+// Adds the SubParts array to the statistics collector, then forwards to the base shape's statistics collection with hkpShapeCollectionClass.
 // @fnv 0x00dcd140
+// src: XBOX_RETAIL_PDB 0x00dcd140
 // pdb: hkpMeshShape::calcContentStatistics | hkpMeshShape.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void MeshShapeStatistics::CollectSubPartsStats(hkStatisticsCollector* collector, const hkClass* cls) const throw()
 {
     addArray(collector, "SubParts", m_subparts);
-    reinterpret_cast<const ShapeCollectionStatistics*>(this)->CollectBaseStatistics(collector, &DAT_01269198);
+    reinterpret_cast<const ShapeCollectionStatistics*>(this)->CollectBaseStatistics(collector, &hkpShapeCollectionClass);
 }
 
 class MeshMaterialIndex : public hkpMeshShape
@@ -203,6 +206,7 @@ class MeshMaterialLookup : public hkpShapeContainer
 
 // Gets an index for uiKey from GetElement on the owner; if found, returns the pointer stored in that page's value array, otherwise null.
 // @fnv 0x00dccd00
+// src: XBOX_RETAIL_PDB 0x00dccd00
 // pdb: hkpMeshShape::getCollisionFilterInfo | hkpMeshShape.obj | retail, vtable slot, high
 // pdb params: key
 void* MeshMaterialLookup::FindValue(unsigned int key)
@@ -242,6 +246,7 @@ class MeshTriangleStorageView
 
 // Extracts a triangle's vertex data from subpart index arrays, scales it, and constructs a hkpTriangleShape in the provided buffer.
 // @fnv 0x00dccf60
+// src: XBOX_RETAIL_PDB 0x00dccf60
 // pdb: hkpMeshShape::getChildShape | hkpMeshShape.obj | retail, vtable slot, high
 // pdb params: key, buffer
 // pdb locals: assertBuf, ostr
@@ -294,22 +299,22 @@ const void* MeshTriangleStorageView::CreateTriangle(unsigned int key, void* buff
 }
 
 // Retained: the shared collection header does not declare its (type, collectionType) constructor.
-class FUN_00d21410 : public hkpShape, public hkpShapeContainer
+class hkpShapeCollection_View : public hkpShape, public hkpShapeContainer
 {
   public:
-    FUN_00d21410(unsigned int uiType, unsigned char ucCollectionType) throw();
-    virtual ~FUN_00d21410() throw();
+    hkpShapeCollection_View(unsigned int uiType, unsigned char ucCollectionType) throw();
+    virtual ~hkpShapeCollection_View() throw();
 
     char m_bDisableWelding;
     unsigned char m_eCollectionType;
 };
 
 // Retained: the shared mesh header does not declare its (radius, subpartBits) constructor.
-class FUN_00dcd310 : public FUN_00d21410
+class hkpStorageMeshShape : public hkpShapeCollection_View
 {
   public:
-    FUN_00dcd310(float fRadius, int iNumBitsForSubpartIndex) throw();
-    virtual ~FUN_00dcd310() throw();
+    hkpStorageMeshShape(float fRadius, int iNumBitsForSubpartIndex) throw();
+    virtual ~hkpStorageMeshShape() throw();
 
     unsigned int unk18, unk1C;
     hkVector4 m_kScaling;
@@ -322,10 +327,11 @@ class FUN_00dcd310 : public FUN_00d21410
 };
 
 // @fnv 0x00dcd310
+// src: GUESS 0x00dcd310 (confidence: high)
 // pdb: hkpMeshShape::hkpMeshShape | hkpMeshShape.obj | retail, object-file run extension, low
 // pdb params: radius, numBitsForSubpartIndex
 // pdb locals: assertBuf, ostr
-FUN_00dcd310::FUN_00dcd310(float afSphereRadius, int iNumBitsForSubpartIndex) throw() : FUN_00d21410(0x17, 5)
+hkpStorageMeshShape::hkpStorageMeshShape(float afSphereRadius, int iNumBitsForSubpartIndex) throw() : hkpShapeCollection_View(0x17, 5)
 {
     m_kScaling.m_vComponents = _mm_set_ps1(1.0f);
     m_iNumBitsForSubpartIndex = iNumBitsForSubpartIndex;
@@ -361,7 +367,7 @@ static __declspec(noinline) void meshShape_addToAabb(hkAabb& aabb, const hkTrans
     hkVector4 scaled;
     scaled.set(vertex[0] * scaling.x, vertex[1] * scaling.y, vertex[2] * scaling.z);
     hkVector4 v;
-    v.setTransformedPos_00c7f640(localToWorld, scaled);
+    v.SetTransformedPoint_00c7f640(localToWorld, scaled);
     aabb.m_kMinimumCorner.m_vComponents = _mm_min_ps(aabb.m_kMinimumCorner.m_vComponents, v.m_vComponents);
     aabb.m_kMaximumCorner.m_vComponents = _mm_max_ps(aabb.m_kMaximumCorner.m_vComponents, v.m_vComponents);
 }
@@ -373,15 +379,15 @@ struct MeshFinishFlag
 };
 
 // Retained: adapting the finish-loaded shape constructor to FinishingFlag changes bytes in 0x00dcd380.
-class S00dcd380_Shape
+class hkpShape_Shape
 {
   public:
-    __forceinline S00dcd380_Shape(MeshFinishFlag flag)
+    __forceinline hkpShape_Shape(MeshFinishFlag flag)
     {
         if (flag.m_bFinishing)
             m_type = 0;
     }
-    virtual ~S00dcd380_Shape();
+    virtual ~hkpShape_Shape();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     unsigned int m_ulUserData;
@@ -389,10 +395,10 @@ class S00dcd380_Shape
 };
 
 // Retained: the shared collection header does not declare its finish-loaded constructor.
-class S00dcd380_Collection : public S00dcd380_Shape, public hkpShapeContainer
+class hkpShapeCollection_Collection : public hkpShape_Shape, public hkpShapeContainer
 {
   public:
-    __forceinline S00dcd380_Collection(MeshFinishFlag flag) : S00dcd380_Shape(flag)
+    __forceinline hkpShapeCollection_Collection(MeshFinishFlag flag) : hkpShape_Shape(flag)
     {
         if (flag.m_bFinishing)
         {
@@ -400,20 +406,20 @@ class S00dcd380_Collection : public S00dcd380_Shape, public hkpShapeContainer
             m_eCollectionType = 3;
         }
     }
-    virtual ~S00dcd380_Collection();
+    virtual ~hkpShapeCollection_Collection();
     bool m_bDisableWelding;
     unsigned char m_eCollectionType;
 };
 
 // Retained: the shared mesh header does not declare its finish-loaded constructor.
-class S00dcd380_Mesh : public S00dcd380_Collection
+class hkpMeshShape_Mesh : public hkpShapeCollection_Collection
 {
   public:
     virtual hkpShapeKey GetFirstKey() const;
     virtual hkpShapeKey GetNextShapeKey(hkpShapeKey oldKey) const;
     virtual const hkpShape* GetShapeForKey(hkpShapeKey key, hkpShapeBuffer& buffer) const;
 
-    __forceinline S00dcd380_Mesh(MeshFinishFlag flag) : S00dcd380_Collection(flag)
+    __forceinline hkpMeshShape_Mesh(MeshFinishFlag flag) : hkpShapeCollection_Collection(flag)
     {
         if (flag.m_bFinishing)
         {
@@ -427,7 +433,7 @@ class S00dcd380_Mesh : public S00dcd380_Collection
             m_eCollectionType = 5;
         }
     }
-    virtual ~S00dcd380_Mesh();
+    virtual ~hkpMeshShape_Mesh();
     int unk18;
     int unk1C;
     int unk20;
@@ -444,17 +450,17 @@ class S00dcd380_Mesh : public S00dcd380_Collection
 class MeshFinishLoader
 {
   public:
-    S00dcd380_Mesh* FinishLoadMesh(int finishing);
+    hkpMeshShape_Mesh* FinishLoadMesh(int finishing);
 };
 
-// Placement-constructs an S00dcd380_Mesh into this host object, passing a flag that carries the finishing state.
+// Placement-constructs an hkpMeshShape_Mesh into this host object, passing a flag that carries the finishing state.
 // @fnv 0x00dcd380
-S00dcd380_Mesh* MeshFinishLoader::FinishLoadMesh(int finishing)
+hkpMeshShape_Mesh* MeshFinishLoader::FinishLoadMesh(int finishing)
 {
     MeshFinishFlag flag;
     flag.m_bFinishing = finishing;
     __assume(this != 0);
-    return ::new (this) S00dcd380_Mesh(flag);
+    return ::new (this) hkpMeshShape_Mesh(flag);
 }
 
 __forceinline void setSplat(hkVector4& v, float f)
@@ -480,7 +486,7 @@ template <class T> __forceinline const T* hkAddByteOffsetConst(const T* p, long 
 }
 // Computes the world-space AABB of all subpart triangles, then expands it by margin plus m_fSphereRadius.
 // @fnv 0x00dccdd0
-// src: XBOX_PDB 0x00dccdd0
+// src: XBOX_RETAIL_PDB 0x00dccdd0
 // pdb: hkpMeshShape::getAabbImpl | hkpMeshShape.obj | retail, vtable slot, high
 // pdb params: localToWorld, tolerance, out
 // pdb locals: tol4, assertBuf, ostr, s
@@ -524,12 +530,12 @@ void MeshShapeHelper::hkpMeshShape_getAabb(const hkTransform& localToWorld, hkRe
 class MeshScalingSetter : public hkpMeshShape
 {
   public:
-    void UpdateFields_00dccf40(const hkVector4& value);
+    void SetMeshScaling(const hkVector4& value);
 };
 
 // @fnv 0x00dccf40
-// src: GUESS 0x00dccf40 (confidence: low)
-void MeshScalingSetter::UpdateFields_00dccf40(const hkVector4& value)
+// src: GUESS 0x00dccf40 (confidence: high)
+void MeshScalingSetter::SetMeshScaling(const hkVector4& value)
 {
     LocalM128 data = _mm_load_ps(&value.x);
     _mm_store_ps(&m_scaling.x, data);

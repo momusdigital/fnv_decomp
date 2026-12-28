@@ -10,7 +10,7 @@ struct ByteFlag
     {}
 };
 
-struct FUN_00e01140_cls
+struct hkpCompressedSampledHeightFieldShape_getTriangleFlipImpl_Class
 {
     int unk00;
     int unk04;
@@ -46,12 +46,12 @@ struct FUN_00e01140_cls
 
 // @fnv 0x00e01140
 // src: XBOX_PDB 0x00e01140
-ByteFlag FUN_00e01140_cls::hkpCompressedSampledHeightFieldShape_getTriangleFlipImpl()
+ByteFlag hkpCompressedSampledHeightFieldShape_getTriangleFlipImpl_Class::hkpCompressedSampledHeightFieldShape_getTriangleFlipImpl()
 {
     return ByteFlag(m_cFlag);
 }
 
-struct FUN_00e01150_cls
+struct hkpCompressedSampledHeightFieldShape
 {
     int unk00;
     int unk04;
@@ -88,20 +88,21 @@ struct FUN_00e01150_cls
 };
 
 // @fnv 0x00e01150
+// src: XBOX_DEBUG_PDB 0x00e01150
 // pdb: hkpCompressedSampledHeightFieldShape::getHeightAtImpl | hkpCompressedSampledHeightFieldShapeClass.obj | debug, vtable slot, medium
 // pdb params: x, z
-float FUN_00e01150_cls::GetTableValue(int col, int row)
+float hkpCompressedSampledHeightFieldShape::GetTableValue(int col, int row)
 {
     unsigned short v = m_pTable[m_i10 * row + col];
     return (float)v * m_f74 + m_f70;
 }
 
-struct FUN_00e01140_cls;
+struct hkpCompressedSampledHeightFieldShape_getTriangleFlipImpl_Class;
 struct BufferManager
 {
     virtual void Unknown0() = 0;
     virtual void Unknown1() = 0;
-    virtual void Destroy(FUN_00e01140_cls*, unsigned short) = 0;
+    virtual void Destroy(hkpCompressedSampledHeightFieldShape_getTriangleFlipImpl_Class*, unsigned short) = 0;
     virtual void Unknown3() = 0;
     virtual void Release(unsigned int, unsigned int) = 0;
 };
@@ -114,16 +115,17 @@ struct BufferContext
     BufferManager* manager;
 };
 BufferContext* __cdecl hkMemoryRouter_getInstance();
-void __fastcall SetVirtualTable_00d24660(FUN_00e01140_cls*);
+void __fastcall DestroyBaseObject(hkpCompressedSampledHeightFieldShape_getTriangleFlipImpl_Class*);
 
-struct FUN_00e01180_cls : FUN_00e01140_cls
+struct hkBaseObject : hkpCompressedSampledHeightFieldShape_getTriangleFlipImpl_Class
 {
-    FUN_00e01180_cls* FUN_00e01180(unsigned int flags);
+    hkBaseObject* ScalarDeletingDestructor(unsigned int flags);
 };
-// Releases the buffer through the manager, resets the buffer fields, calls FUN_00d24660, and destroys the object when flags has bit 0 set.
+// Releases the buffer through the manager, resets the buffer fields, calls DestroyBaseObject, and destroys the object when flags has bit 0 set.
 // @fnv 0x00e01180
+// src: EXE 0x00e01180
 // pdb: hkpCompressedSampledHeightFieldShape::`scalar deleting destructor' | hkpCompressedSampledHeightFieldShapeClass.obj | retail, vtable slot, high
-FUN_00e01180_cls* FUN_00e01180_cls::FUN_00e01180(unsigned int flags)
+hkBaseObject* hkBaseObject::ScalarDeletingDestructor(unsigned int flags)
 {
     BufferContext* context = hkMemoryRouter_getInstance();
     BufferManager* manager = context->manager;
@@ -134,7 +136,7 @@ FUN_00e01180_cls* FUN_00e01180_cls::FUN_00e01180(unsigned int flags)
     }
     unk60 = 0;
     unk68 = 0x80000000;
-    SetVirtualTable_00d24660(this);
+    DestroyBaseObject(this);
     if (flags & 1)
     {
         BufferContext* context = hkMemoryRouter_getInstance();

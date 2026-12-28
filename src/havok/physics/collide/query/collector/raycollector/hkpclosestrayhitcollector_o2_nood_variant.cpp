@@ -23,7 +23,7 @@ struct HKPCloseNode
     HKPCloseNode* m_0c;
 };
 
-struct FUN_00ca9440_src
+struct hkpClosestRayHitCollector_src
 {
     __m128 m_00;
     float m_10;
@@ -32,7 +32,7 @@ struct FUN_00ca9440_src
     unsigned int m_1c;
 };
 
-struct FUN_00ca9440_cls
+struct hkpClosestRayHitCollector
 {
     unsigned int unk00;
     float m_04;
@@ -55,14 +55,14 @@ struct FUN_00ca9440_cls
     unsigned int m_5c;
     HKPCloseNode* m_60;
 
-    void hkpClosestRayHitCollector_addRayHit(HKPCloseNode* cdBody, FUN_00ca9440_src* hitInfo);
+    void hkpClosestRayHitCollector_addRayHit(HKPCloseNode* cdBody, hkpClosestRayHitCollector_src* hitInfo);
 };
 
 // @fnv 0x00ca9440
-// src: XBOX_PDB 0x00ca9440
+// src: XBOX_RETAIL_PDB 0x00ca9440
 // pdb: hkpClosestRayHitCollector::addRayHit | hkpClosestRayHitCollector.obj | retail, upstream name already matches, high
 // pdb params: cdBody, hitInfo
-void FUN_00ca9440_cls::hkpClosestRayHitCollector_addRayHit(HKPCloseNode* cdBody, FUN_00ca9440_src* hitInfo)
+void hkpClosestRayHitCollector::hkpClosestRayHitCollector_addRayHit(HKPCloseNode* cdBody, hkpClosestRayHitCollector_src* hitInfo)
 {
     if (hitInfo->m_10 < m_20)
     {

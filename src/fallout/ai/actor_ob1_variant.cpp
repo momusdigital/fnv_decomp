@@ -9,7 +9,7 @@ struct ArrowScale
 {
     float value;
 };
-extern const float DAT_01016264;
+extern const float kFloat_0p75_01016264;
 struct ArrowMemory
 {
     void* Allocate(unsigned int);
@@ -25,14 +25,14 @@ struct ArrowColor
 {
     float r, g, b, a;
 };
-extern ArrowColor DAT_012032f8;
+extern ArrowColor g_kAxisColorX;
 extern ArrowPoint NiPoint3_ZERO;
 struct ArrowMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
 };
-extern ArrowMatrix DAT_011a9448;
-extern char* DAT_0109b220;
+extern ArrowMatrix IDENTITY_011a9448_2;
+extern char* ms_pcEmptyString_0109b220_2;
 char* __cdecl ArrowAddString(const char*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 struct ArrowString
@@ -41,13 +41,13 @@ struct ArrowString
     __forceinline ArrowString(const char* text)
     {
         if (!text)
-            value = DAT_0109b220;
+            value = ms_pcEmptyString_0109b220_2;
         else
             value = ArrowAddString(text);
     }
     __forceinline ~ArrowString()
     {
-        if (value == DAT_0109b220)
+        if (value == ms_pcEmptyString_0109b220_2)
             return;
         long* count = ((long*)value) - 2;
         InterlockedDecrement(count);
@@ -96,7 +96,7 @@ struct ArrowGeometry
     int unkc0;
     ArrowGeometry(unsigned short, ArrowPoint*, ArrowColor*, void*, void*, void*, unsigned char*);
     static void* operator new(unsigned int);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     void SetName(const ArrowString&);
 };
 __forceinline void ReserveMathWork()
@@ -135,7 +135,7 @@ __forceinline void PerpendicularScale(ArrowPoint& out, const ArrowPoint& n, Arro
 }
 __forceinline void ScaleHead(ArrowPoint& out, const ArrowPoint& n)
 {
-    ArrowPoint v = {n.x * DAT_01016264, n.y * DAT_01016264, n.z * DAT_01016264};
+    ArrowPoint v = {n.x * kFloat_0p75_01016264, n.y * kFloat_0p75_01016264, n.z * kFloat_0p75_01016264};
     out.x = v.x;
     out.y = v.y;
     out.z = v.z;
@@ -171,7 +171,7 @@ __forceinline void ConstructColors(ArrowColor* const& memory)
     }
 }
 // @fnv 0x00c59a50
-// src: XBOX_PDB 0x00c59a50
+// src: XBOX_RETAIL_PDB 0x00c59a50
 // pdb: BSTestObjects::CreateDirArrow | BSTestObjects.obj | retail, string-set bridge, high
 // pdb params: arDir, apColor
 // pdb locals: pnt1, dir, flength, flag, pnt2, cross, lines, vertex, color
@@ -229,7 +229,7 @@ ArrowGeometry* __cdecl BSTestObjects_CreateDirArrow(const ArrowPoint& arDir, con
         connections[3] = n3;
         connections[4] = left5;
         if (!apColor)
-            apColor = &DAT_012032f8;
+            apColor = &g_kAxisColorX;
         constructionResult = (ArrowColor*)_g_memoryManager.Allocate(96);
         aColorResult = constructionResult ? (ConstructColors(constructionResult), constructionResult) : 0;
         normalizedC = aColorResult;
@@ -259,7 +259,7 @@ ArrowGeometry* __cdecl BSTestObjects_CreateDirArrow(const ArrowPoint& arDir, con
         vertexResult[4] = 0;
         vertices5 = new ArrowGeometry(5, connections, normalizedC, 0, 0, 0, vertexResult);
         vertices5->translation = NiPoint3_ZERO;
-        vertices5->rotation = DAT_011a9448;
+        vertices5->rotation = IDENTITY_011a9448_2;
         vertices5->SetName(ArrowString("BSTestObjects DirArrow"));
         return vertices5;
     }

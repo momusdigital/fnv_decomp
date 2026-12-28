@@ -43,6 +43,7 @@ const hkVariant* __fastcall GetAttribute(const hkClass* cls, void*, const char* 
 }
 
 // @fnv 0x00d472a0
+// src: XBOX_DEBUG_PDB 0x00d472a0
 // pdb: hkClass::hkClass | hkClass.obj | debug, call graph (shared callers), medium
 // pdb params: className, parentClass, objectSizeInBytes, implementedInterfaces, numImplementedInterfaces, declaredEnums, numDeclaredEnums, members, numMembers, defaults, attrs, flags, version
 hkClass* __fastcall InitializeClass(hkClass* cls, void*, unsigned int auiValue0, unsigned int auiValue1, unsigned int auiValue2,
@@ -102,7 +103,7 @@ const hkClassMember* __fastcall FindDeclaredMemberByName(const hkClass* self, vo
     return 0;
 }
 
-// Scans entries by index and returns the first whose first field matches name via FUN_00cb0fa0, or 0 if none match.
+// Scans entries by index and returns the first whose first field matches name via hkString_strCmp, or 0 if none match.
 // @fnv 0x00d46fe0
 // src: XBOX_RETAIL_PDB 0x00d46fe0
 // pdb: hkClass::getMemberByName | hkClass.obj | retail, call graph (shared callers), high
@@ -147,7 +148,7 @@ int __fastcall HasDeclaredDefault(const hkClass* cls, void*, int aiIndex)
     return 0;
 }
 
-struct FUN_00d87150_class
+struct InitBitOffset_Class
 {
     int m_offset;
     const hkClassMember* m_kMemberDescriptor;
@@ -157,7 +158,7 @@ struct FUN_00d87150_class
 
 // Stores the member descriptor and adds its byte offset to baseOffset when found.
 // @fnv 0x00d87150
-void FUN_00d87150_class::InitBitOffset(int baseOffset, const hkClass* apClass, const char* name)
+void InitBitOffset_Class::InitBitOffset(int baseOffset, const hkClass* apClass, const char* name)
 {
     m_offset = 0;
     // This undeclared shared-class method takes ECX plus one stack argument.
@@ -182,6 +183,7 @@ const char* hkClass::getName() const
 }
 
 // @fnv 0x00d46d50
+// src: XBOX_DEBUG_PDB 0x00d46d50
 // pdb: CellMopp::GetParent | CellMopp.obj | debug, upstream name already matches, high
 __declspec(noinline) const hkClass* __fastcall GetParent(const hkClass* cls)
 {
@@ -206,7 +208,7 @@ int __fastcall GetObjectSize(const hkClass* cls)
     return cls->m_objectSize;
 }
 
-// FUN_00d47120: 4-byte inline getter, __thiscall, reads this+0x2C.
+// GetDescribedVersion: 4-byte inline getter, __thiscall, reads this+0x2C.
 // Neighbours use hkClass layout (m_parent@0x04, declaredMembers@0x18, defaults@0x20,
 // sizeof == 0x30), so +0x2C is m_iDescribedVersion.
 
@@ -271,16 +273,16 @@ struct SmallFlag
     SmallFlag(const SmallFlag& rhs) : v(rhs.v)
     {}
 };
-// Really hkOArchive (vftable 0x010d14f8, ctor 0x00d60830, dtor 0x00d60590, FUN_00d60900 = hkOArchive::write16). 0x00d47490 has no
+// Really hkOArchive (vftable 0x010d14f8, ctor 0x00d60830, dtor 0x00d60590, write16 = hkOArchive::write16). 0x00d47490 has no
 // EH frame although this unit is /EHsc and hkclass has no /EHs-c- variant unit, so this view keeps the explicit destructor call.
 struct hkOArchive_ExplicitDtorView
 {
     unsigned int unk00, unk04, unk08, unk0c;
     void __thiscall hkOArchive_ctor(void* stream, SmallFlag swap);
     void __thiscall WriteInt(int value);
-    void __thiscall FUN_00d60900(unsigned short value);
+    void __thiscall write16(unsigned short value);
     int __thiscall hkOArchive_writeRaw(const void* data, int bytes);
-    void __thiscall ReleaseReference_00d60590();
+    void __thiscall hkOArchive_Destruct();
 };
 // 0x00d868a0 indexes 12-byte native-type properties at 0x011b6ab0, not hkTypeInfo objects.
 struct NativeTypeProperties
@@ -334,31 +336,31 @@ __declspec(noinline) void __fastcall SerializeClass(const hkClass* cls, void*, v
         if (info.m_enum)
             reinterpret_cast<EnumSerializer>(SerializeEnum)(GetMemberEnum(&member), stream);
         out.hkOArchive_writeRaw(info.m_name, hkString_strLen(info.m_name));
-        out.FUN_00d60900(info.m_type);
-        out.FUN_00d60900(info.m_subtype);
+        out.write16(info.m_type);
+        out.write16(info.m_subtype);
         if (altType != 0)
-            out.FUN_00d60900(altType);
-        out.FUN_00d60900(info.m_cArraySize);
-        out.FUN_00d60900(info.m_flags);
+            out.write16(altType);
+        out.write16(info.m_cArraySize);
+        out.write16(info.m_flags);
     }
     out.WriteInt(cls->m_declaredMembers.m_iElementCount);
-    out.ReleaseReference_00d60590();
+    out.hkOArchive_Destruct();
 }
 
-struct FUN_00db7870
+struct ConstructCrc32StreamWriter_Class
 {
     void* vfptr;
     int unk04;
     int unk08;
-    FUN_00db7870(int);
-    unsigned int ComputeValue_00db7860();
+    ConstructCrc32StreamWriter_Class(int);
+    unsigned int GetCrc32();
 };
 
 // Computes a CRC over this class and, unless SIGNATURE_LOCAL is set, over its parent chain, returning the CRC value.
 // @fnv 0x00d47690
 unsigned int __fastcall ComputeSignature(const hkClass* cls, void*, int signatureFlags)
 {
-    FUN_00db7870 crc(0);
+    ConstructCrc32StreamWriter_Class crc(0);
     bool recurse = !(signatureFlags & hkClass::SIGNATURE_LOCAL);
     for (const hkClass* c = cls; c;)
     {
@@ -369,7 +371,7 @@ unsigned int __fastcall ComputeSignature(const hkClass* cls, void*, int signatur
         }
         c = GetParent(c);
     }
-    return crc.ComputeValue_00db7860();
+    return crc.GetCrc32();
 }
 
 void __cdecl hkString_memCpy(void* dst, const void* src, int n);
@@ -437,7 +439,7 @@ const hkVariant* hkCustomAttributes::FindEntry(const char* pcName) const
 
 // Resolves a member index across the hkClass parent chain.
 // @fnv 0x00d46f20
-// src: HAVOK_LIB 0x00d46f20
+// src: XBOX_DEBUG_PDB 0x00d46f20
 // pdb: hkClass::getMember | hkClass.obj | debug, upstream name already matches, high
 // pdb params: memberIndex
 // pdb locals: assertBuf, ostr
@@ -473,7 +475,7 @@ int __fastcall FindMemberIndexByName(const hkClass* cls, void*, const char* name
     return -1;
 }
 
-static __declspec(noinline) hkClass* FUN_00d46d50(hkClass* node)
+static __declspec(noinline) hkClass* CellMopp_GetParent(hkClass* node)
 {
     return node->m_parent;
 }
@@ -490,12 +492,12 @@ class ResultPtr
 // @fnv 0x00d470f0
 static __declspec(noinline) char* __stdcall GetLastNodeFlag(hkClass* apStartNode, hkClass* lastNode, ResultPtr out)
 {
-    hkClass* next = FUN_00d46d50(apStartNode);
+    hkClass* next = CellMopp_GetParent(apStartNode);
     while (next)
     {
         lastNode = next;
         apStartNode = next;
-        next = FUN_00d46d50(apStartNode);
+        next = CellMopp_GetParent(apStartNode);
     }
     char* dst = out.p;
     *dst = (lastNode->m_numImplementedInterfaces != 0);
@@ -527,14 +529,14 @@ int __fastcall WriteDefaultValue(const hkClass* cls, int, const char* memberInde
     return result;
 }
 
-class FUN_00def160 : public hkReferencedObject,
+class hkpPairCollisionFilter : public hkReferencedObject,
                      public hkpEntityListener,
                      public hkpConstraintListener,
                      public hkpActionListener,
                      public hkpPhantomListener
 {
   public:
-    virtual ~FUN_00def160();
+    virtual ~hkpPairCollisionFilter();
 
     int unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
 };
@@ -542,14 +544,15 @@ class FUN_00def160 : public hkReferencedObject,
 hkpWorldPostSimulationListener::~hkpWorldPostSimulationListener() throw()
 {}
 
-class FUN_00d87bf0 : public FUN_00def160, public hkpWorldPostSimulationListener
+class DestroyCollisionFilterListener_Class : public hkpPairCollisionFilter, public hkpWorldPostSimulationListener
 {
   public:
-    virtual ~FUN_00d87bf0();
+    virtual ~DestroyCollisionFilterListener_Class();
 };
 
 // @fnv 0x00d87bf0
-FUN_00d87bf0::~FUN_00d87bf0()
+// src: GUESS 0x00d87bf0 (confidence: medium)
+DestroyCollisionFilterListener_Class::~DestroyCollisionFilterListener_Class()
 {}
 
 // @fnv 0x00d47280
@@ -558,7 +561,7 @@ unsigned int* __fastcall GetFlags(hkClass* cls)
     return &cls->m_flags;
 }
 
-struct S00d47350_Res
+struct hkClass_getDefault_Res
 {
     int value;
 };
@@ -573,12 +576,12 @@ struct DefaultValueAddress
 {
     void* p;
 };
-S00d47350_Res __fastcall FUN_00d47130(const hkClass* self, DefaultValueAddress obj, Outs r);
+hkClass_getDefault_Res __fastcall LookupDefaultAddress_00d47130(const hkClass* self, DefaultValueAddress obj, Outs r);
 
-// Uses the member returned by FUN_00d47130 to populate output according to the member's type.
+// Uses the member returned by LookupDefaultAddress_00d47130 to populate output according to the member's type.
 // @fnv 0x00d47350
 // src: HAVOK_LIB 0x00d47350
-S00d47350_Res __fastcall hkClass_getDefault(const hkClass* self, int, void* data, ReflectionValueStorage* output)
+hkClass_getDefault_Res __fastcall hkClass_getDefault(const hkClass* self, int, void* data, ReflectionValueStorage* output)
 {
     const hkClassMember* holder;
     Outs r;
@@ -586,7 +589,7 @@ S00d47350_Res __fastcall hkClass_getDefault(const hkClass* self, int, void* data
     r.pobj = &data;
     DefaultValueAddress dsData;
     dsData.p = data;
-    S00d47350_Res result = FUN_00d47130(self, dsData, r);
+    hkClass_getDefault_Res result = LookupDefaultAddress_00d47130(self, dsData, r);
     if (result.value != 0)
         return result;
     const hkClassMember* member = *(const hkClassMember* volatile*)&holder;
@@ -608,7 +611,7 @@ S00d47350_Res __fastcall hkClass_getDefault(const hkClass* self, int, void* data
         output->m_type = 0x18;
         return result;
     }
-    S00d47350_Res resFallback;
+    hkClass_getDefault_Res resFallback;
     ReflectionTypeTag tag;
     tag.m_type = type;
     resFallback.value = output->SetData(data, tag);
@@ -616,7 +619,7 @@ S00d47350_Res __fastcall hkClass_getDefault(const hkClass* self, int, void* data
 }
 
 #include <string.h>
-namespace fnv_00cb0fa0 {
+namespace fnv_hkString_strCmp {
 // Returns the result of comparing two null-terminated strings using strcmp.
 // @fnv 0x00cb0fa0
 // src: HAVOK_LIB 0x00cb0fa0
@@ -627,7 +630,7 @@ int __cdecl hkString_strCmp(const char* pcA, const char* pcB)
 {
     return strcmp(pcA, pcB);
 }
-}  // namespace fnv_00cb0fa0
+}  // namespace fnv_hkString_strCmp
 
 // Walks the parent chain to locate the node containing the offset, then resolves the member pointer and value from m_pDefaultObject.
 // @fnv 0x00d47130
@@ -706,7 +709,7 @@ int __fastcall WriteDefaultValueAddress(const hkClass* cls, void*, int index, in
 typedef int (__thiscall *DefaultWriter)(const hkClass*, int, int);
 
 // src: GUESS 0x00e03100 (confidence: low)
-static __declspec(noinline) int Object_ProcessAndReturnValue_00e03100(const hkClassMember* node)
+static __declspec(noinline) int objectCopier_calcCArraySize(const hkClassMember* node)
 {
     if (node->getCstyleArraySize())
         return node->getCstyleArraySize();
@@ -714,10 +717,10 @@ static __declspec(noinline) int Object_ProcessAndReturnValue_00e03100(const hkCl
 }
 
 // @fnv 0x00e03240
-// src: GUESS 0x00e03240 (confidence: low)
+// src: GUESS 0x00e03240 (confidence: medium)
 // pdb: applyDefaultsFor | hkObjectCopier.obj | retail, object-file run extension, low
 // pdb params: klass, mem, memberIndex, writer
-int __cdecl hkClass_ProcessEntries_00e03240(const hkClass* holder, const hkClassMember* node, int value, int flags)
+int __cdecl ApplyMemberDefaultsRecursive(const hkClass* holder, const hkClassMember* node, int value, int flags)
 {
     int result = reinterpret_cast<DefaultWriter>(WriteDefaultValueAddress)(holder, value, flags);
 
@@ -728,7 +731,7 @@ int __cdecl hkClass_ProcessEntries_00e03240(const hkClass* holder, const hkClass
     if (!childHolder)
         return result;
 
-    int rounds = Object_ProcessAndReturnValue_00e03100(node);
+    int rounds = objectCopier_calcCArraySize(node);
     if (rounds <= 0)
         return result;
 
@@ -739,7 +742,7 @@ int __cdecl hkClass_ProcessEntries_00e03240(const hkClass* holder, const hkClass
         {
             const hkClassMember* child = &childHolder->getMember(index);
 
-            if (!hkClass_ProcessEntries_00e03240(childHolder, child, index, flags))
+            if (!ApplyMemberDefaultsRecursive(childHolder, child, index, flags))
                 result = 0;
         }
     } while (--outerCount);

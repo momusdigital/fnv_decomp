@@ -20,7 +20,7 @@ struct PlaybackDevice
 
 extern PlaybackDevice* __cdecl GetPlaybackDevice();
 
-struct TlsBlock00ad7550
+struct BSAudio_TlsBlock
 {
     unsigned int unk000, unk004, unk008, unk00c, unk010, unk014;
     unsigned int unk018, unk01c, unk020, unk024, unk028, unk02c;
@@ -53,17 +53,17 @@ struct TlsBlock00ad7550
     unsigned int unk2a0, unk2a4, unk2a8, unk2ac, unk2b0, tag2b4;
     unsigned int unk2b8;
 };
-extern __declspec(thread) TlsBlock00ad7550 g_tls00ad7550;
+extern __declspec(thread) BSAudio_TlsBlock GetSoundHandleByName;
 
 struct AudioTag
 {
     static int Get()
     {
-        return g_tls00ad7550.tag2b4;
+        return GetSoundHandleByName.tag2b4;
     }
     static void Set(int value)
     {
-        g_tls00ad7550.tag2b4 = value;
+        GetSoundHandleByName.tag2b4 = value;
     }
 };
 
@@ -87,7 +87,7 @@ struct SoundPlayback
 };
 
 // @fnv 0x00ad7550
-// src: COMMUNITY 0x00ad7550
+// src: XBOX_RETAIL_PDB 0x00ad7550
 // pdb: BSAudio::GetSoundHandleByName | BSAudio.obj | retail, object-file gap fill, high
 // pdb params: apSoundName, aiTypeFlags
 // pdb locals: tempMemContext

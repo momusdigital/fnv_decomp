@@ -48,11 +48,11 @@ const void* __cdecl NiLODNode_GetRTTI()
     return &NiLODNode_ms_RTTI;
 }
 
-extern int DAT_010a0b64;
+extern int NiLODNode_vtable;
 
 // Allocates a NiLODNode, initializes its base, LOD data, switch index and modifier flag.
 // @fnv 0x00a99710
-// src: EXE 0x00a99710
+// src: XBOX_RETAIL_PDB 0x00a99710
 // pdb: NiLODNode::CreateObject | NiLODNode.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiLODNode_CreateObject()
@@ -61,8 +61,8 @@ void* __cdecl NiLODNode_CreateObject()
     if (p)
     {
         NiLODNode* n = static_cast<NiLODNode*>(p);
-        n->FUN_00a94360();
-        *(void**)p = &DAT_010a0b64;
+        n->NiSwitchNode_Construct();
+        *(void**)p = &NiLODNode_vtable;
         n->m_spLODData.m_pObject = 0;
         n->m_iIndex = 0;
         n->m_bLODActive = true;
@@ -72,7 +72,7 @@ void* __cdecl NiLODNode_CreateObject()
 }
 
 // @fnv 0x00a992e0
-// src: XBOX_PDB 0x00a992e0
+// src: XBOX_RETAIL_PDB 0x00a992e0
 bool __thiscall NiLODNode::RegisterStreamables_00a992e0(NiStream* stream)
 {
     if (!NiBSPNode_RegisterStreamables(stream))
@@ -83,11 +83,12 @@ bool __thiscall NiLODNode::RegisterStreamables_00a992e0(NiStream* stream)
     return true;
 }
 
-// Calls FUN_00a99470, frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls NiLODNode_Destruct, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a99670
-NiLODNode* __thiscall NiLODNode::FUN_00a99670(unsigned int flags)
+// src: EXE 0x00a99670
+NiLODNode* __thiscall NiLODNode::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a99470();
+    NiLODNode_Destruct();
     if (flags & 1)
         operator delete(this, 0xd4);
     return this;
@@ -96,7 +97,7 @@ NiLODNode* __thiscall NiLODNode::FUN_00a99670(unsigned int flags)
 // Updates world data, then the referenced LOD data.
 // NiLODData's vf36 declaration lacks its NiLODNode parameter; retain the call signature here.
 // @fnv 0x00a99110
-// src: XBOX_PDB 0x00a99110
+// src: XBOX_RETAIL_PDB 0x00a99110
 void __thiscall NiLODNode::UpdateWorldData_00a99110(NiUpdateData& UpdateData)
 {
     ((NiAVObject*)this)->NiAVObject::UpdateWorldData(UpdateData);
@@ -106,15 +107,15 @@ void __thiscall NiLODNode::UpdateWorldData_00a99110(NiUpdateData& UpdateData)
 }
 
 // NiSwitchNode's stream and copy overrides are not declared in the shared header yet.
-extern "C" void FUN_00a94610();
+extern "C" void NiSwitchNode_SaveBinary();
 extern "C" void NiSwitchNode_CopyMembers();
 extern "C" void NiSwitchNode_LoadBinary();
-extern "C" void FUN_00a94680();
+extern "C" void NiSwitchNode_GetViewerStrings();
 // @fnv 0x00a99310
-// src: XBOX_PDB 0x00a99310
-void NiLODNode::SaveBinary_00a99310(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x00a99310
+void NiLODNode::NiObject_SaveBinary(NiStream& kStream)
 {
-    reinterpret_cast<void(__thiscall*)(NiSwitchNode*, NiStream&)>(&FUN_00a94610)(
+    reinterpret_cast<void(__thiscall*)(NiSwitchNode*, NiStream&)>(&NiSwitchNode_SaveBinary)(
         reinterpret_cast<NiSwitchNode*>(this), kStream);
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_spLODData.m_pObject));
 }
@@ -185,7 +186,7 @@ void NiLODNode::UpdateChildrenWorldData()
 // src: XBOX_PDB 0x00a99390
 // pdb: NiLODNode::CopyMembers | NiLODNode.obj | retail, object-file run extension, low
 // pdb params: pkDest, kCloning
-void NiLODNode::CopyMembers_00a99390(NiSwitchNode* pkDest, CloningProcess& kCloning)
+void NiLODNode::CopyMembers(NiSwitchNode* pkDest, CloningProcess& kCloning)
 {
     reinterpret_cast<void(__thiscall*)(NiSwitchNode*, NiSwitchNode*, CloningProcess&)>(&NiSwitchNode_CopyMembers)(
         this, pkDest, kCloning);
@@ -210,7 +211,7 @@ void NiLODNode::CopyMembers_00a99390(NiSwitchNode* pkDest, CloningProcess& kClon
     }
 }
 
-extern int DAT_011abdf4;
+extern int g_iLODGlobalIndex;
 
 // If enabled and a target is set, recomputes m_iIndex via v35/v38 and walks it down to a valid array slot, then calls UpdateSwitchChild.
 // @fnv 0x00a99140
@@ -223,7 +224,7 @@ void NiLODNode::UpdateTargetIndex(Arg99* arg)
         // The shared vf35/vf38 declarations lack these parameters and return types.
         m_iIndex = reinterpret_cast<int(__thiscall*)(NiLODData*, const NiCamera*, NiLODNode*)>(
             (*reinterpret_cast<void***>(m_pkTarget))[35])(m_pkTarget, camera, this);
-        int iGlobalIndex = DAT_011abdf4;
+        int iGlobalIndex = g_iLODGlobalIndex;
         if (iGlobalIndex >= 0)
             m_iIndex = reinterpret_cast<int(__thiscall*)(NiLODData*, int)>(
                 (*reinterpret_cast<void***>(m_pkTarget))[38])(m_pkTarget, iGlobalIndex);
@@ -253,6 +254,7 @@ inline NiTArray<unsigned int, NiTMallocInterface<unsigned int> >::~NiTArray()
 
 // Destructor for the class; the body is empty, member cleanup is handled by the compiler-generated member destructors.
 // @fnv 0x00a99470
+// src: XBOX_RETAIL_PDB 0x00a99470
 // pdb: NiLODNode::~NiLODNode | NiLODNode.obj | retail, upstream name already matches, high
 NiLODNode::~NiLODNode() throw()
 {}
@@ -269,8 +271,8 @@ NiLODNode* NiLODNode::CreateCloneLODNode(CloningProcess& process)
     if (memory)
     {
         clone = static_cast<NiLODNode*>(memory);
-        clone->FUN_00a94360();
-        *reinterpret_cast<void**>(clone) = &DAT_010a0b64;
+        clone->NiSwitchNode_Construct();
+        *reinterpret_cast<void**>(clone) = &NiLODNode_vtable;
         clone->m_spLODData.m_pObject = 0;
     }
     else
@@ -282,7 +284,7 @@ NiLODNode* NiLODNode::CreateCloneLODNode(CloningProcess& process)
         clone->m_iIndex = 0;
         clone->m_bLODActive = true;
     }
-    CopyMembers_00a99390(reinterpret_cast<NiSwitchNode*>(clone), process);
+    CopyMembers(reinterpret_cast<NiSwitchNode*>(clone), process);
     return clone;
 }
 
@@ -299,13 +301,13 @@ inline unsigned int LODAddViewerString(StrArr* strings, const char* const& value
 }
 
 // @fnv 0x00a99760
-// src: XBOX_PDB 0x00a99760
+// src: XBOX_RETAIL_PDB 0x00a99760
 // pdb: NiLODNode::GetViewerStrings | NiLODNode.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void NiLODNode::GetViewerStrings_00a99760(NiViewerStringsArray* strings)
+void NiLODNode::NiLODNode_GetViewerStrings(NiViewerStringsArray* strings)
 {
     StrArr* pkStrings = reinterpret_cast<StrArr*>(strings);
-    reinterpret_cast<void(__thiscall*)(NiSwitchNode*, NiViewerStringsArray*)>(&FUN_00a94680)(
+    reinterpret_cast<void(__thiscall*)(NiSwitchNode*, NiViewerStringsArray*)>(&NiSwitchNode_GetViewerStrings)(
         reinterpret_cast<NiSwitchNode*>(this), strings);
     LODAddViewerString(pkStrings, NiViewerStrings_NiGetViewerString_Title(NiLODNode_ms_RTTI));
     NiObject* pkLODData = static_cast<NiObject*>(m_spLODData.m_pObject);
@@ -340,16 +342,16 @@ void NiLODNode::LoadRefFromStream(NiStream* stream)
     }
 }
 
-// Calls FUN_00a94000, checks m_sp nullness, then compares v02 results and calls v23 when they match.
+// Calls IsEqual, checks m_sp nullness, then compares v02 results and calls v23 when they match.
 // @fnv 0x00a99400
-// src: XBOX_PDB 0x00a99400
+// src: XBOX_RETAIL_PDB 0x00a99400
 // pdb: NiLODNode::IsEqual | NiLODNode.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiLODNode::NiLODNode
 // pdb params: pkObject
 // pdb locals: pkLOD, pkObjectData
 bool NiLODNode::IsEqual_00a99400(Holder* other)
 {
-    if (!NiSwitchNode::IsEqual_00a94000(reinterpret_cast<NiObject*>(other)))
+    if (!NiSwitchNode::NiObject_IsEqual(reinterpret_cast<NiObject*>(other)))
         return false;
     NiObject* pOtherProp = reinterpret_cast<NiObject*>(reinterpret_cast<NiLODNode*>(other)->m_spLODData.m_pObject);
     if ((m_spLODData.m_pObject && !pOtherProp) || (!m_spLODData.m_pObject && pOtherProp))
@@ -395,8 +397,8 @@ inline void NiLODNode::SetLODData(NiRangeLODData* data)
     }
 }
 // @fnv 0x00a994d0
-// src: XBOX_PDB 0x00a994d0
-void __thiscall NiLODNode::LoadBinary_00a994d0(NiStream* pStream)
+// src: XBOX_RETAIL_PDB 0x00a994d0
+void __thiscall NiLODNode::NiObject_LoadBinary(NiStream* pStream)
 {
     NiStream* stream = (NiStream*)pStream;
     reinterpret_cast<void(__thiscall*)(NiSwitchNode*, NiStream*)>(&NiSwitchNode_LoadBinary)(

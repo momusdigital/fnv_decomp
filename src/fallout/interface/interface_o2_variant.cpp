@@ -98,22 +98,22 @@ bool DialogMenu_IsDialogActive();
 unsigned int HudMainMenu_GetMenuID();
 bool Renderer_GetWidescreen();
 
-extern char* DAT_011f91c8;
-extern unsigned char DAT_011f91d8;
+extern char* g_apShadowSceneNodes;
+extern unsigned char shaderFlags_011f91d8;
 void __fastcall ShadowSceneNode_ProcessQueuedLights(char*);
 // @fnv 0x00b60040
-// src: COMMUNITY 0x00b60040
+// src: XBOX_RETAIL_PDB 0x00b60040
 // pdb: ShadowSceneNode::ProcessAllQueuedLights | ShadowSceneNode.obj | retail, upstream name already matches, high
 // pdb locals: i
 void ShadowSceneNode_ProcessAllQueuedLights()
 {
-    char** p = &DAT_011f91c8;
+    char** p = &g_apShadowSceneNodes;
     do
     {
         if (*p)
             ShadowSceneNode_ProcessQueuedLights(*p);
         p += 1;
-    } while ((int)p < (int)&DAT_011f91d8);
+    } while ((int)p < (int)&shaderFlags_011f91d8);
 }
 
 void __cdecl StandardizeModelPath(int, char*, int);
@@ -154,7 +154,7 @@ struct Outer060
     void GrassLoadTask_Run();
 };
 // @fnv 0x00b60060
-// src: COMMUNITY 0x00b60060
+// src: XBOX_RETAIL_PDB 0x00b60060
 // pdb: GrassLoadTask::Run | TallGrassShaderProperty.obj | retail, upstream name already matches, high
 // pdb locals: pfileName
 void Outer060::GrassLoadTask_Run()
@@ -164,13 +164,13 @@ void Outer060::GrassLoadTask_Run()
     _m30.f24(buf, 0);
 }
 
-extern "C" char DAT_010ade08[];
+extern "C" char str_GrassLoadTask[];
 
 // @fnv 0x00b600c0
-// src: COMMUNITY 0x00b600c0
+// src: XBOX_DEBUG_PDB 0x00b600c0
 // pdb: GrassLoadTask::GetDescription | TallGrassShaderProperty.obj | debug, upstream name already matches, high
 // pdb params: apDescription, aiBufferSize
 bool QueuedTreeModel::GrassLoadTask_GetDescription(char* apDescription, unsigned int aiBufferSize)
 {
-    return QueuedFileEntry_GetDescription(apDescription, aiBufferSize, DAT_010ade08);
+    return QueuedFileEntry_GetDescription(apDescription, aiBufferSize, str_GrassLoadTask);
 }

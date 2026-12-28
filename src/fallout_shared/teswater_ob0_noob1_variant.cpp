@@ -112,7 +112,7 @@ class C4E7770QuadFactory
 };
 
 // @fnv 0x004e7770
-// src: COMMUNITY 0x004e7770
+// src: XBOX_DEBUG_PDB 0x004e7770
 // pdb: TESWaterSystem::CreateQuadData | TESWater.obj | debug, unique string literal, high
 // pdb params: afMeshSizeWidth, afMeshSizeHeight, textureSize, tile, bNormals, bColors
 // pdb locals: normals, textures, data, vertices, tempMemContext, maxtexcoord, indices, pcolors

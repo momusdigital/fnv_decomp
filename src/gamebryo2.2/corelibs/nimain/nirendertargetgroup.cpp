@@ -17,6 +17,7 @@ NiRTTI* __cdecl NiRenderTargetGroup_GetRTTI()
 }
 
 // @fnv 0x00ee8600
+// src: XBOX_DEBUG_PDB 0x00ee8600
 // pdb: NiRenderTargetGroup::GetPixelFormat | NiRenderTargetGroup.obj | debug, upstream name already matches, high
 // pdb params: uiIndex
 const NiPixelFormat* __thiscall NiRenderTargetGroup::GetPixelFormat() const
@@ -34,8 +35,8 @@ const NiPixelFormat* __thiscall NiRenderTargetGroup::GetPixelFormat() const
 
 
 // @fnv 0x00ee8460
-// src: XBOX_PDB 0x00ee8460
-void NiRenderTargetGroup::SetRendererData_00ee8460(RendererData* pkRendererData)
+// src: GUESS 0x00ee8460 (confidence: high)
+void NiRenderTargetGroup::ReplaceRendererData(RendererData* pkRendererData)
 {
     RendererData*& m_pTextureRendererData = reinterpret_cast<RendererData*&>(m_uiNumBuffers);
     if (m_pTextureRendererData)
@@ -50,7 +51,7 @@ void NiRenderTargetGroup::SetRendererData_00ee8460(RendererData* pkRendererData)
 }
 
 // @fnv 0x00ee84d0
-// src: XBOX_PDB 0x00ee84d0
+// src: XBOX_DEBUG_PDB 0x00ee84d0
 // pdb: NiRenderTargetGroup::GetDepthStencilWidth | NiRenderTargetGroup.obj | debug, upstream name already matches, high
 int NiRenderTargetGroup::GetDepthStencilWidth() const
 {
@@ -62,7 +63,7 @@ int NiRenderTargetGroup::GetDepthStencilWidth() const
 }
 
 // @fnv 0x00ee84e0
-// src: XBOX_PDB 0x00ee84e0
+// src: XBOX_DEBUG_PDB 0x00ee84e0
 // pdb: NiRenderTargetGroup::GetDepthStencilHeight | NiRenderTargetGroup.obj | debug, upstream name already matches, high
 int NiRenderTargetGroup::GetDepthStencilHeight() const
 {
@@ -74,8 +75,8 @@ int NiRenderTargetGroup::GetDepthStencilHeight() const
 }
 
 // @fnv 0x00ee84f0
-// src: XBOX_PDB 0x00ee84f0
-NiMemObject* __thiscall NiRenderTargetGroup::GetBuffer_00ee84f0(unsigned int uiIndex) const
+// src: GUESS 0x00ee84f0 (confidence: high)
+NiMemObject* __thiscall NiRenderTargetGroup::GetBufferAt(unsigned int uiIndex) const
 {
     return GetBuffers()[uiIndex];
 }
@@ -88,7 +89,7 @@ void __thiscall NiRenderTargetGroup::SetResolveDepthBufferMode(bool abResolve)
 }
 
 // @fnv 0x00ee86e0
-// src: XBOX_PDB 0x00ee86e0
+// src: XBOX_DEBUG_PDB 0x00ee86e0
 // pdb: NiRenderTargetGroup::GetBufferRendererData | NiRenderTargetGroup.obj | debug, upstream name already matches, high
 // pdb params: uiIndex
 void* NiRenderTargetGroup::GetBufferRendererData(unsigned int uiIndex) const
@@ -99,25 +100,26 @@ void* NiRenderTargetGroup::GetBufferRendererData(unsigned int uiIndex) const
     return 0;
 }
 
-extern "C" void __cdecl __Dummy_00b6fef0(void*, int);
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, int);
 void __fastcall DestroyRenderTargetGroup(NiRenderTargetGroup* pkGroup);
 
-// Calls FUN_00ee8560, then if bit 0 of flags is set calls __Dummy_00b6fef0 on this with 0x28, and returns this.
+// Calls DestroyRenderTargetGroup, then if bit 0 of flags is set calls BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2 on this with 0x28, and returns this.
 // @fnv 0x00ee87e0
+// src: EXE 0x00ee87e0
 // pdb: NiPointer<NiXenon2DBufferData>::~NiPointer<NiXenon2DBufferData> | NiXenonRenderer.obj | debug, object-file run extension, low
-void* __thiscall NiRenderTargetGroup::FUN_00ee87e0(unsigned int flags)
+void* __thiscall NiRenderTargetGroup::ScalarDeletingDestructor(unsigned int flags)
 {
     NiRenderTargetGroup* p = this;
     DestroyRenderTargetGroup(this);
     if (flags & 1)
-        __Dummy_00b6fef0(p, 0x28);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(p, 0x28);
     return p;
 }
 
 void __stdcall AppendCameraPathEntries(StrArr*);
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 // @fnv 0x00ee8800
-// src: XBOX_PDB 0x00ee8800
+// src: XBOX_RETAIL_PDB 0x00ee8800
 // pdb: NiRenderTargetGroup::GetViewerStrings | NiRenderTargetGroup.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiRenderTargetGroup_GetViewerStrings(StrArr* pkStrings)
@@ -159,7 +161,7 @@ struct RenderBuffer
     volatile long m_uiRefCount;
 };
 extern void* g_NiRenderTargetGroupVTable[];
-// Releases the renderer data, the depth buffer and the four render buffers via refcount decrement, then calls FUN_00a5d3d0.
+// Releases the renderer data, the depth buffer and the four render buffers via refcount decrement, then calls NiRefObject_Class_00a5d3d0.
 // @fnv 0x00ee8560
 void __fastcall DestroyRenderTargetGroup(NiRenderTargetGroup* pkGroup)
 {
@@ -175,7 +177,7 @@ void __fastcall DestroyRenderTargetGroup(NiRenderTargetGroup* pkGroup)
         if (pBuffer && !InterlockedDecrement(&pBuffer->m_uiRefCount))
             pBuffer->Destroy();
     }
-    pkGroup->NiObject::FUN_00a5d3d0();
+    pkGroup->NiObject::NiRefObject_Class_00a5d3d0();
 }
 
 // @fnv 0x00ee85e0
@@ -204,7 +206,7 @@ void* __fastcall GetDepthBufferRendererData(NiRenderTargetGroup* pkGroup)
     return 0;
 }
 
-NiRenderTargetGroup* __fastcall FUN_00ee8500(void* mem) throw();
+NiRenderTargetGroup* __fastcall ConstructRenderTargetGroup_Class(void* mem) throw();
 
 // @fnv 0x00ee8710
 // pdb: NiPointer<NiRenderTargetGroup>::operator= | NiXenonRenderer.obj | debug, call graph, high
@@ -218,7 +220,7 @@ NiRenderTargetGroup* __cdecl CreateShaderLevel(unsigned int uiTreeBlockIndex, Ni
     if (uiTreeBlockIndex > 4)
         return 0;
     void* pvMem = NiObject::operator new(0x28);
-    NiRenderTargetGroup* pkObject = pvMem ? FUN_00ee8500(pvMem) : 0;
+    NiRenderTargetGroup* pkObject = pvMem ? ConstructRenderTargetGroup_Class(pvMem) : 0;
     reinterpret_cast<unsigned int&>(pkObject->m_aspBuffers[2].m_pObject) = uiTreeBlockIndex;
     return pkObject;
 }
@@ -304,7 +306,7 @@ SpawnedObject* __cdecl NiRenderTargetGroup_Create_(void* a1, NiRenderer* apSourc
     void* mem = Object_DispatchCommandFour(0x28);
     if (mem != 0)
     {
-        pSpawned = reinterpret_cast<SpawnedObject*>(FUN_00ee8500(mem));
+        pSpawned = reinterpret_cast<SpawnedObject*>(ConstructRenderTargetGroup_Class(mem));
     }
     else
     {
@@ -407,7 +409,7 @@ struct RefCountedObj
 // pdb: NiRenderTargetGroup::GetDepthStencilPixelFormat | NiRenderTargetGroup.obj | debug, object-file run extension, low
 bool __fastcall SetRenderTargetGroupItem(NiRenderTargetGroup* pkGroup, void*, RefCountedObj* apItem, unsigned int uiIndex)
 {
-    pkGroup->SetRendererData_00ee8460(0);
+    pkGroup->ReplaceRendererData(0);
     RefCountedObj** m_apItems = reinterpret_cast<RefCountedObj**>(pkGroup->GetBuffers());
     if (uiIndex < reinterpret_cast<unsigned int&>(pkGroup->m_aspBuffers[2].m_pObject))
     {

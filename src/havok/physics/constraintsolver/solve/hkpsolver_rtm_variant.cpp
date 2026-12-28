@@ -7,8 +7,8 @@ typedef ::__m128 LocalM128;
 #include "fnv_asm_helpers.h"
 // src/havok/physics/constraintsolver/solve/hkpsolver.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/solve/hkpsolver.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern unsigned char DAT_011b9434[128];
-int __cdecl Hkpsolver_GetIndexedValue_00d921d0(const signed char* index);
+extern unsigned char ms_aiSolverResultTempCounts[128];
+int __cdecl Hkpsolver_GetIndexedValue(const signed char* index);
 typedef ::__m128 LocalM128;
 using ::_mm_add_ss;
 // Adds the lowest single-precision float of b to that of a and stores the result in out.
@@ -17,7 +17,7 @@ extern "C" void __cdecl AddScalarFloat(LocalM128* pResult, const LocalM128* pLef
 {
     *pResult = _mm_add_ss(*pLeft, *pRight);
 }
-char* __cdecl Object_ComputeValue_00d921c0(char* dst, const char* src);
+char* __cdecl ReadSchemaTypeByte(char* dst, const char* src);
 using ::_mm_sub_ss;
 // @fnv 0x00c6ccc0
 extern "C" void __cdecl SubtractScalarFloat(LocalM128* pResult, const LocalM128* pLeft, const LocalM128* pRight)
@@ -68,10 +68,10 @@ struct SpawnedElem {
 
 struct BeginArg { SpawnedElem* p; BeginArg(SpawnedElem* q):p(q){} };
 // @fnv 0x00d89ed0
-// src: GUESS 0x00d89ed0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00d89ed0
 // pdb: hkSolveApplyGravityByTheSteps | hkpSolver.obj | debug, call graph, medium
 // pdb params: info, accumulators, accumulatorsEnd
-void __cdecl Hkpsolver_ProcessEntries_00d89ed0(SpawnedOwner* owner, BeginArg begin, SpawnedElem* limit)
+void __cdecl hkSolveApplyGravityByTheSteps(SpawnedOwner* owner, BeginArg begin, SpawnedElem* limit)
 {
     SpawnedVec4 scale = owner->m_vec10;
     SpawnedElem* p = begin.p;
@@ -152,8 +152,8 @@ public:
     __forceinline int GetLaneMask() const { return _mm_movemask_ps(m_uiMask); }
     Step_PlainQuad m_uiMask;
 };
-extern const unsigned int DAT_01017d10[4]; 
-extern const unsigned int DAT_010d3da0[4]; 
+extern const unsigned int absMask_01017d10[4]; 
+extern const unsigned int kAccumulatorMaxVelocity[4]; 
 class Step_Vector4 {
 public:
     __forceinline void operator=(const Step_Vector4& v) { m_vComponents = v.m_vComponents; }
@@ -165,7 +165,7 @@ public:
     __forceinline void mul4(Step_SimdRealParameter s) { m_vComponents = _mm_mul_ps(s.broadcast(), m_vComponents); }
     __forceinline void setMul4(Step_SimdRealParameter r, const Step_Vector4& v1) { m_vComponents = _mm_mul_ps(r.broadcast(), v1.m_vComponents); }
     __forceinline void addMul4(Step_SimdRealParameter r, const Step_Vector4& v1) { m_vComponents = _mm_add_ps(m_vComponents, _mm_mul_ps(r.broadcast(), v1.m_vComponents)); }
-    __forceinline void setAbs4(const Step_Vector4& v) { m_vComponents = _mm_and_ps(v.m_vComponents, *(const LocalM128*)&DAT_01017d10); }
+    __forceinline void setAbs4(const Step_Vector4& v) { m_vComponents = _mm_and_ps(v.m_vComponents, *(const LocalM128*)&absMask_01017d10); }
     __forceinline Step_Comparison compareLessThan4(const Step_Vector4& a) const { Step_Comparison m; m.m_uiMask = _mm_cmplt_ps(m_vComponents, a.m_vComponents); return m; }
     __forceinline Step_Comparison compareEqual4(const Step_Vector4& a) const { Step_Comparison m; m.m_uiMask = _mm_cmpeq_ps(m_vComponents, a.m_vComponents); return m; }
     __forceinline Step_Comparison compareLessThanEqual4(const Step_Vector4& a) const { Step_Comparison m; m.m_uiMask = _mm_cmple_ps(m_vComponents, a.m_vComponents); return m; }
@@ -200,8 +200,8 @@ public:
     __forceinline static const Step_Vector4& getZero();
     Step_PlainQuad m_vComponents;
 };
-extern Step_Vector4 DAT_01267e30; 
-__forceinline const Step_Vector4& Step_Vector4::getZero() { return DAT_01267e30; }
+extern Step_Vector4 g_vZero_01267e30; 
+__forceinline const Step_Vector4& Step_Vector4::getZero() { return g_vZero_01267e30; }
 // local form of hkMatrix3: 0x00d89f80 needs inline column access and original scalar aliases; shared form gives 1328 bytes vs exe 1044.
 class Step_Matrix3 {
 public:
@@ -218,8 +218,8 @@ public:
     __forceinline const Step_Vector4& getColumn(int x) const { return m_rotation.getColumn(x); }
     __forceinline static const Step_Transform& GetIdentityTransform();
 };
-extern Step_Transform DAT_01268370; 
-__forceinline const Step_Transform& Step_Transform::GetIdentityTransform() { return DAT_01268370; }
+extern Step_Transform g_kIdentityTransformC8C; 
+__forceinline const Step_Transform& Step_Transform::GetIdentityTransform() { return g_kIdentityTransformC8C; }
 class Step_Bool {
 public:
     __forceinline Step_Bool() {}
@@ -298,7 +298,7 @@ template<bool top> static __forceinline void Step_integrateVelocityAccumulator(c
     sum.setMul4(di.m_fFirstFloat, absLinVel);
     sum.addMul4(di.m_fSecondFloat, absAngVel);
     Step_Vector4 one; one.setAll3(info.m_iCachedVertexCount);
-    const Step_Vector4& maxVel = *(const Step_Vector4*)&DAT_010d3da0;
+    const Step_Vector4& maxVel = *(const Step_Vector4*)&kAccumulatorMaxVelocity;
     int mask;
     if(top) {
     LocalM128 angCopy=accu->m_vAngularVelocity.m_vComponents;

@@ -16,62 +16,62 @@
 // src/gamebryo2.2/corelibs/nimain/niswitchnode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niswitchnode.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern char const* const g_011f5f1c_arg1;
+extern char const* const NiLODNode_ms_RTTI_arg1;
 
 // @fnv 0x00a943f0
 // src: COMMUNITY 0x00a943f0
 char const* const* __cdecl NiSwitchNode_GetNiRTTI()
 {
-    return &g_011f5f1c_arg1;
+    return &NiLODNode_ms_RTTI_arg1;
 }
 
 
 // Switch-specific trailing state and undeclared helper methods remain local.
-// Calls FUN_00a5e600, then returns true only if m_0b0 matches and the low bit of m_0ac matches the other object's.
+// Calls NiNode_IsEqual, then returns true only if m_0b0 matches and the low bit of m_0ac matches the other object's.
 // @fnv 0x00a94000
-// src: XBOX_PDB 0x00a94000
+// src: XBOX_RETAIL_PDB 0x00a94000
 // pdb: NiSwitchNode::IsEqual | NiSwitchNode.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiSwitchNode::SetAt
 // pdb params: pkObject
 // pdb locals: pkSwitch
-bool __thiscall NiSwitchNode::IsEqual_00a94000(NiObject* other)
+bool __thiscall NiSwitchNode::NiObject_IsEqual(NiObject* other)
 {
     if (!NiNode_IsEqual(other) || m_0b0 != static_cast<NiSwitchNode*>(other)->m_0b0 || (m_0ac ^ static_cast<NiSwitchNode*>(other)->m_0ac) & 1)
         return false;
     return true;
 }
 
-extern unsigned char DAT_011f4380;
+extern unsigned char g_NiObjectNETExtraDataLock;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
-// Locks DAT_011f4380, deletes the extra data at index a1 if it is below the count at offset 0x14, and returns whether it was removed.
+// Locks g_NiObjectNETExtraDataLock, deletes the extra data at index a1 if it is below the count at offset 0x14, and returns whether it was removed.
 // @fnv 0x00a5bf50
-// src: COMMUNITY 0x00a5bf50
+// src: XBOX_RETAIL_PDB 0x00a5bf50
 // pdb: NiObjectNET::RemoveExtraDataAt | NiObjectNET.obj | retail, upstream name already matches, high
 // pdb params: usExtraDataIndex
 bool __thiscall NiObjectNET::RemoveExtraDataAt(unsigned short usExtraDataIndex)
 {
-    EnterCriticalSection(&DAT_011f4380);
+    EnterCriticalSection(&g_NiObjectNETExtraDataLock);
     if (usExtraDataIndex < m_usExtraDataSize)
     {
         DeleteExtraData(usExtraDataIndex);
-        LeaveCriticalSection(&DAT_011f4380);
+        LeaveCriticalSection(&g_NiObjectNETExtraDataLock);
         return true;
     }
-    LeaveCriticalSection(&DAT_011f4380);
+    LeaveCriticalSection(&g_NiObjectNETExtraDataLock);
     return false;
 }
 
-struct FUN_00a93c00_shell : NiSwitchNode
+struct NiSwitchNode_View : NiSwitchNode
 {
     void __thiscall NiSwitchNode_CopyMembers(NiSwitchNode*, CloningProcess&);
 };
 // @fnv 0x00a93c00
-// src: COMMUNITY 0x00a93c00
+// src: XBOX_RETAIL_PDB 0x00a93c00
 // pdb: NiSwitchNode::CopyMembers | NiSwitchNode.obj | retail, upstream name already matches, high
 // pdb params: pkDest, kCloning
-void __thiscall FUN_00a93c00_shell::NiSwitchNode_CopyMembers(NiSwitchNode* pkDest, CloningProcess& kCloning)
+void __thiscall NiSwitchNode_View::NiSwitchNode_CopyMembers(NiSwitchNode* pkDest, CloningProcess& kCloning)
 {
     NiNode::CopyMemberData(pkDest, kCloning);
     pkDest->m_usFlags = m_usFlags;
@@ -87,7 +87,7 @@ struct SwitchHack : public NiSwitchNode
     void NiSwitchNode_UpdateControllers(NiUpdateData&);
 };
 // @fnv 0x00a94300
-// src: XBOX_PDB 0x00a94300
+// src: XBOX_RETAIL_PDB 0x00a94300
 // pdb: NiSwitchNode::UpdateControllers | NiSwitchNode.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
 // pdb locals: pkChild
@@ -109,26 +109,27 @@ void SwitchHack::NiSwitchNode_UpdateControllers(NiUpdateData& UpdateData)
     }
 }
 
-namespace fnv_00a94500 {
+namespace fnv_CreateClone {
 
 struct NiSwitchNode_Helper
 {
-    NiSwitchNode* __thiscall FUN_00a94360();
+    NiSwitchNode* __thiscall NiSwitchNode_Construct();
 };
-struct FUN_00a94500_Holder : NiSwitchNode
+struct NiSwitchNode_Holder : NiSwitchNode
 {
     NiObject* __thiscall CloneSwitchNode(CloningProcess&);
 };
 // @fnv 0x00a94500
+// src: XBOX_RETAIL_PDB 0x00a94500
 // pdb: NiSwitchNode::CreateClone | NiSwitchNode.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
-NiObject* __thiscall FUN_00a94500_Holder::CloneSwitchNode(CloningProcess& kCloning)
+NiObject* __thiscall NiSwitchNode_Holder::CloneSwitchNode(CloningProcess& kCloning)
 {
     NiSwitchNode* pkObject;
     void* pMemory = BSFadeNode::operator new(0xCC);
     if (pMemory)
-        pkObject = ((NiSwitchNode_Helper*)pMemory)->FUN_00a94360();
+        pkObject = ((NiSwitchNode_Helper*)pMemory)->NiSwitchNode_Construct();
     else
         pkObject = 0;
     NiNode::CopyMemberData(pkObject, kCloning);
@@ -136,17 +137,18 @@ NiObject* __thiscall FUN_00a94500_Holder::CloneSwitchNode(CloningProcess& kCloni
     pkObject->m_iIndex = m_iIndex;
     return pkObject;
 }
-}  // namespace fnv_00a94500
+}  // namespace fnv_CreateClone
 
-struct FUN_00a944a0_shell : public NiSwitchNode
+struct SetAt_Class : public NiSwitchNode
 {
     void __thiscall SetChildAtIndex(unsigned int, NiAVObject*, NiPointer<NiAVObject>&);
 };
 // @fnv 0x00a944a0
+// src: XBOX_RETAIL_PDB 0x00a944a0
 // pdb: NiSwitchNode::SetAt | NiSwitchNode.obj | retail, object-file gap fill, high
 // pdb params: i, pkChild
 // pdb locals: spobject
-void FUN_00a944a0_shell::SetChildAtIndex(unsigned int i, NiAVObject* pkChild, NiPointer<NiAVObject>& aspAVObject)
+void SetAt_Class::SetChildAtIndex(unsigned int i, NiAVObject* pkChild, NiPointer<NiAVObject>& aspAVObject)
 {
     NiTPrimitiveArray<unsigned int>* arr = &m_kChildRevID;
     m_uiRevID = 1;
@@ -189,14 +191,14 @@ template <> __declspec(nothrow) inline NiPointer<NiRefObject>::~NiPointer()
 }
 struct S2
 {
-    void __thiscall NiNode_DetachChild_00a5e780(NiRefObject*, NiPointer<NiRefObject>&) throw();
+    void __thiscall DetachChild(NiRefObject*, NiPointer<NiRefObject>&) throw();
 };
 struct Target : NiSwitchNode
 {
     void __thiscall NiSwitchNode_DetachChild(NiRefObject*, NiPointer<NiRefObject>&);
 };
 // @fnv 0x00a93ca0
-// src: XBOX_PDB 0x00a93ca0
+// src: XBOX_RETAIL_PDB 0x00a93ca0
 // pdb: NiSwitchNode::DetachChild | NiSwitchNode.obj | retail, upstream name already matches, high
 // pdb params: pkChild
 // pdb locals: spobject
@@ -222,7 +224,7 @@ void Target::NiSwitchNode_DetachChild(NiRefObject* pkChild, NiPointer<NiRefObjec
         ++uiIndex;
     }
     NiPointer<NiRefObject> refTemp;
-    ((S2*)this)->NiNode_DetachChild_00a5e780(pkChild, refTemp);
+    ((S2*)this)->DetachChild(pkChild, refTemp);
     int active = m_iIndex;
     if (active > -1 && (active >= (int)m_kChildren.m_usSize || !((NiRefObject**)m_kChildren.m_pBase)[active]))
         m_iIndex = -1;
@@ -263,7 +265,7 @@ template <> __declspec(nothrow) inline NiPointer<NiAVObject>& NiPointer<NiAVObje
     return *this;
 }
 
-namespace fnv_00a93dd0 {
+namespace fnv_RemoveChild {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* plValue);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* plValue);
 
@@ -288,11 +290,11 @@ void A93DD0Node::RemoveChild(unsigned int uiIndex, NiPointer<NiAVObject>& spChil
 
     spChildOut = spChild;
 }
-}  // namespace fnv_00a93dd0
+}  // namespace fnv_RemoveChild
 
 struct SwitchChildB10050 : NiAVObject
 {
-    void __thiscall FUN_00a59e00(unsigned int);
+    void __thiscall NiAVObject_Cull(unsigned int);
 };
 
 struct SwitchOutB10050
@@ -305,7 +307,7 @@ struct SwitchOutB10050
     unsigned char m_08;
 };
 
-struct FUN_00a93ef0_cls : public NiSwitchNode
+struct UpdateSwitchChild_Class : public NiSwitchNode
 {
     void __thiscall UpdateSwitchChild(unsigned int arg);
 };
@@ -314,7 +316,7 @@ struct FUN_00a93ef0_cls : public NiSwitchNode
 // pdb: NiSwitchNode::DetachChildAt | NiSwitchNode.obj | debug, object-file run extension, low
 // pdb params: i, aspAVObject
 // pdb locals: spObject
-void __thiscall FUN_00a93ef0_cls::UpdateSwitchChild(unsigned int arg)
+void __thiscall UpdateSwitchChild_Class::UpdateSwitchChild(unsigned int arg)
 {
     int idx = m_iIndex;
     if (idx >= 0)
@@ -334,15 +336,15 @@ void __thiscall FUN_00a93ef0_cls::UpdateSwitchChild(unsigned int arg)
                 block.m_08 = 0;
                 child->UpdateDownwardPass(*reinterpret_cast<NiUpdateData*>(&block), 0);
             }
-            child->FUN_00a59e00(arg);
+            child->NiAVObject_Cull(arg);
         }
     }
 }
 
 // 0x00a93f90 copies NiAVObject::m_kWorldBound (center at 0, radius at 12), a NiBound rather than a Vec4.
-extern NiBound g_default_011f4288;
+extern NiBound g_default_g_defaultBound;
 
-struct FUN_00a93f90_cls : public NiSwitchNode
+struct UpdateFromActiveChild_Class : public NiSwitchNode
 {
     void UpdateFromActiveChild();
     void UpdateWorldBoundFromChildren();
@@ -354,7 +356,7 @@ struct FUN_00a93f90_cls : public NiSwitchNode
 // pdb note: debug build links it to NiSwitchNode::SetAt
 // pdb params: kCuller
 // pdb locals: pkChild, UpdateData
-void FUN_00a93f90_cls::UpdateFromActiveChild()
+void UpdateFromActiveChild_Class::UpdateFromActiveChild()
 {
     if ((m_0ac & 1) != 0)
     {
@@ -365,7 +367,7 @@ void FUN_00a93f90_cls::UpdateFromActiveChild()
         if (child != 0)
         {
             void* p = child->m_kWorldBound;
-            NiBound* src = p != 0 ? static_cast<NiBound*>(p) : &g_default_011f4288;
+            NiBound* src = p != 0 ? static_cast<NiBound*>(p) : &g_default_g_defaultBound;
             NiBound* dst = reinterpret_cast<NiBound*>(m_kWorldBound);
             float radius = src->m_fRadius;
             reinterpret_cast<unsigned int&>(dst->m_kCenter.x) = reinterpret_cast<unsigned int&>(src->m_kCenter.x);
@@ -390,21 +392,21 @@ struct FNV_Color4
     unsigned int first, second, third;
     float fourth;
 };
-extern FNV_Color4 DAT_011f4288;
-extern "C" void __stdcall FUN_004eff50(FNV_UpdateFlags*, unsigned int);
+extern FNV_Color4 g_defaultBound;
+extern "C" void __stdcall UpdateObjectControllers(FNV_UpdateFlags*, unsigned int);
 
 
-struct FUN_00a94040_shell : NiSwitchNode
+struct UpdateSwitchState_Class : NiSwitchNode
 {
-    void FUN_00a5dd70(FNV_UpdateFlags*, unsigned int);
+    void NiNode_UpdateDownwardPass(FNV_UpdateFlags*, unsigned int);
     void UpdateSwitchState(FNV_UpdateFlags*, unsigned int);
 };
-// Updates the switch node's active state and time, notifies the selected child, and copies its color, or delegates to FUN_00a5dd70 when inactive.
+// Updates the switch node's active state and time, notifies the selected child, and copies its color, or delegates to NiNode_UpdateDownwardPass when inactive.
 // @fnv 0x00a94040
 // pdb: NiSwitchNode::UpdateDownwardPass | NiSwitchNode.obj | retail, object-file run extension, low
 // pdb params: UpdateData, uFlags
 // pdb locals: pkChild
-void FUN_00a94040_shell::UpdateSwitchState(FNV_UpdateFlags* update, unsigned int flags)
+void UpdateSwitchState_Class::UpdateSwitchState(FNV_UpdateFlags* update, unsigned int flags)
 {
     unsigned short& state = *reinterpret_cast<unsigned short*>(&m_0ac);
     if (update->shouldActivate)
@@ -417,7 +419,7 @@ void FUN_00a94040_shell::UpdateSwitchState(FNV_UpdateFlags* update, unsigned int
         ++m_uiRevID;
         unsigned int* count = &m_uiRevID;
         if (update->shouldActivate)
-            FUN_004eff50(update, 1);
+            UpdateObjectControllers(update, 1);
         reinterpret_cast<NiAVObject*>(this)->UpdateWorldData(*reinterpret_cast<NiUpdateData*>(update));
         if (m_iIndex >= 0)
         {
@@ -427,7 +429,7 @@ void FUN_00a94040_shell::UpdateSwitchState(FNV_UpdateFlags* update, unsigned int
                 reinterpret_cast<NiAVObject*>(child)->UpdateDownwardPass(*reinterpret_cast<NiUpdateData*>(update), flags);
                 m_kChildRevID.SetAt(m_iIndex, *count);
                 NiAVObject* raw = reinterpret_cast<NiAVObject*>(child);
-                FNV_Color4* color = raw->m_kWorldBound ? reinterpret_cast<FNV_Color4*>(raw->m_kWorldBound) : &DAT_011f4288;
+                FNV_Color4* color = raw->m_kWorldBound ? reinterpret_cast<FNV_Color4*>(raw->m_kWorldBound) : &g_defaultBound;
                 FNV_Color4* out = reinterpret_cast<FNV_Color4*>(m_kWorldBound);
                 float alpha = color->fourth;
                 out->first = color->first;
@@ -439,11 +441,11 @@ void FUN_00a94040_shell::UpdateSwitchState(FNV_UpdateFlags* update, unsigned int
     }
     else
     {
-        FUN_00a5dd70(update, flags);
+        NiNode_UpdateDownwardPass(update, flags);
     }
 }
 
-namespace fnv_00a94130 {
+namespace fnv_UpdateSelectedDownwardPass {
 struct SwitchValX
 {
     unsigned int m_00;
@@ -452,21 +454,21 @@ struct SwitchValX
     float m_0c;
 };
 
-void __stdcall FUN_004eff50(NiUpdateData* UpdateData, int bProperties);
-extern unsigned char DAT_011f4288;
+void __stdcall UpdateObjectControllers(NiUpdateData* UpdateData, int bProperties);
+extern unsigned char g_defaultBound;
 
-struct FUN_00a94130_cls : NiSwitchNode
+struct UpdateSelectedDownwardPass_Class : NiSwitchNode
 {
-    void FUN_00a5ded0(NiUpdateData& UpdateData, unsigned int uFlags);
+    void NiNode_UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
     void NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
 };
 
 // @fnv 0x00a94130
-// src: XBOX_PDB 0x00a94130
+// src: XBOX_RETAIL_PDB 0x00a94130
 // pdb: NiSwitchNode::UpdateSelectedDownwardPass | NiSwitchNode.obj | retail, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 // pdb locals: boldUpdateValue, pkChild
-void FUN_00a94130_cls::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
+void UpdateSelectedDownwardPass_Class::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
 {
     unsigned char* pUpdBytes = (unsigned char*)&UpdateData;
     m_fSavedTime = UpdateData.fTime;
@@ -476,7 +478,7 @@ void FUN_00a94130_cls::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& Upd
         m_uiRevID++;
         unsigned char ucSavedFlag = pUpdBytes[4];
         pUpdBytes[4] = (unsigned char)((flags >> 3) & 1);
-        FUN_004eff50(&UpdateData, 1);
+        UpdateObjectControllers(&UpdateData, 1);
         pUpdBytes[4] = ucSavedFlag;
         UpdateWorldData(UpdateData);
         if (m_iIndex < 0)
@@ -506,7 +508,7 @@ void FUN_00a94130_cls::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& Upd
         SwitchValX* src = reinterpret_cast<SwitchValX*>(child->m_kWorldBound);
         if (src == 0)
         {
-            src = (SwitchValX*)&DAT_011f4288;
+            src = (SwitchValX*)&g_defaultBound;
         }
         SwitchValX* dst = reinterpret_cast<SwitchValX*>(m_kWorldBound);
         float fValue = src->m_0c;
@@ -518,10 +520,10 @@ void FUN_00a94130_cls::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& Upd
     }
     else
     {
-        FUN_00a5ded0(UpdateData, uFlags);
+        NiNode_UpdateSelectedDownwardPass(UpdateData, uFlags);
     }
 }
-}  // namespace fnv_00a94130
+}  // namespace fnv_UpdateSelectedDownwardPass
 
 void* __cdecl NiMalloc(unsigned int uiSize) throw();
 void __cdecl NiFree(void* pvMem) throw();
@@ -552,6 +554,7 @@ inline NiTPrimitiveArray<unsigned int>::NiTPrimitiveArray(unsigned int uiMaxSize
 
 // NiSwitchNode's implicit scalar deleting destructor is 0x00a94400 (vftable slot 0).
 // @fnv 0x00a94360
+// src: XBOX_RETAIL_PDB 0x00a94360
 // pdb: NiSwitchNode::NiSwitchNode | NiSwitchNode.obj | retail, upstream name already matches, high
 NiSwitchNode::NiSwitchNode()
     : NiNode(0), m_usFlags(0), m_iIndex(-1), m_fSavedTime(0.0f), m_uiRevID(1), m_kChildRevID(1, 1)
@@ -559,7 +562,7 @@ NiSwitchNode::NiSwitchNode()
     m_usFlags |= 3;
 }
 
-struct Node_a94440 : NiSwitchNode
+struct NiNode_Node : NiSwitchNode
 {
     void NiNode_AttachChild(void* a1, int bFirstAvail);
     void NiSwitchNode_AttachChild(void* pkChild, int bFirstAvail);
@@ -573,12 +576,12 @@ inline void AppendRevision(NiTPrimitiveArray<unsigned int>& array, const unsigne
     array.SetAt(index, item);
 }
 
-// Calls FUN_00a5ed10 with the given arguments, sets m_b8 to 1, and appends a null entry to m_kArrBC.
+// Calls AttachChild with the given arguments, sets m_b8 to 1, and appends a null entry to m_kArrBC.
 // @fnv 0x00a94440
-// src: XBOX_PDB 0x00a94440
+// src: XBOX_RETAIL_PDB 0x00a94440
 // pdb: NiSwitchNode::AttachChild | NiSwitchNode.obj | retail, upstream name already matches, high
 // pdb params: pkChild, bFirstAvail
-void Node_a94440::NiSwitchNode_AttachChild(void* pkChild, int bFirstAvail)
+void NiNode_Node::NiSwitchNode_AttachChild(void* pkChild, int bFirstAvail)
 {
     NiNode_AttachChild(pkChild, bFirstAvail);
     m_uiRevID = 1;
@@ -587,19 +590,20 @@ void Node_a94440::NiSwitchNode_AttachChild(void* pkChild, int bFirstAvail)
 
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 
-struct SwitchNode_a94550
+struct NiSwitchNode_SwitchNode
 {
-    SwitchNode_a94550* FUN_00a94360();
+    NiSwitchNode_SwitchNode* NiSwitchNode_Construct();
 };
 
 // @fnv 0x00a94550
+// src: XBOX_RETAIL_PDB 0x00a94550
 // pdb: NiSwitchNode::CreateObject | NiSwitchNode.obj | retail, object-file gap fill, high
 // pdb locals: pkObject
-SwitchNode_a94550* __cdecl CreateSwitchNode()
+NiSwitchNode_SwitchNode* __cdecl CreateSwitchNode()
 {
-    SwitchNode_a94550* p = (SwitchNode_a94550*)Object_DispatchCommandFour(0xcc);
+    NiSwitchNode_SwitchNode* p = (NiSwitchNode_SwitchNode*)Object_DispatchCommandFour(0xcc);
     if (p)
-        return p->FUN_00a94360();
+        return p->NiSwitchNode_Construct();
     return 0;
 }
 
@@ -628,16 +632,16 @@ template <class T> inline void BA94570LoadBinary(NiStream& kStream, T& value)
     BA94570BinaryStreamLoad(**reinterpret_cast<NiBinaryStream**>(reinterpret_cast<char*>(&kStream) + 0x24c), &value);
 }
 
-struct FUN_00a94570_Node : NiSwitchNode
+struct NiSwitchNode_Node : NiSwitchNode
 {
     void NiSwitchNode_LoadBinary(NiStream& stream);
 };
 
 // @fnv 0x00a94570
-// src: XBOX_PDB 0x00a94570
+// src: XBOX_RETAIL_PDB 0x00a94570
 // pdb: NiSwitchNode::LoadBinary | NiSwitchNode.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void FUN_00a94570_Node::NiSwitchNode_LoadBinary(NiStream& kStream)
+void NiSwitchNode_Node::NiSwitchNode_LoadBinary(NiStream& kStream)
 {
     NiNode::LoadBinary(kStream);
 
@@ -650,12 +654,12 @@ void FUN_00a94570_Node::NiSwitchNode_LoadBinary(NiStream& kStream)
     m_usFlags |= 2;
 }
 
-extern char* DAT_011f5eb4;
+extern char* g_kCollisionTraversalNodeRTTI;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(char const*);
 char* __cdecl NiGetViewerString_00a7d4d0(char const*, int);
 char* __cdecl NiGetViewerString(char const*, bool);
 
-struct FUN_00a5ea70_Obj
+struct NiNode_View
 {
     void NiNode_GetViewerStrings(StrArr* pkStrings);
 };
@@ -669,25 +673,26 @@ __forceinline void AddString(StrArr* pkStrings, char* pStr)
     pArr->SetAt(index, pStr);
 }
 
-struct FUN_00a94680_shell : public NiSwitchNode
+struct GetViewerStrings_Class : public NiSwitchNode
 {
     void AppendDebugStrings(StrArr* pkStrings);
 };
 
 // Appends the base class strings plus the node's index and update-only-active flag to pkStrings.
 // @fnv 0x00a94680
+// src: XBOX_RETAIL_PDB 0x00a94680
 // pdb: NiSwitchNode::GetViewerStrings | NiSwitchNode.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void FUN_00a94680_shell::AppendDebugStrings(StrArr* pkStrings)
+void GetViewerStrings_Class::AppendDebugStrings(StrArr* pkStrings)
 {
-    reinterpret_cast<FUN_00a5ea70_Obj*>(this)->NiNode_GetViewerStrings(pkStrings);
-    AddString(pkStrings, NiViewerStrings_NiGetViewerString_Title(DAT_011f5eb4));
+    reinterpret_cast<NiNode_View*>(this)->NiNode_GetViewerStrings(pkStrings);
+    AddString(pkStrings, NiViewerStrings_NiGetViewerString_Title(g_kCollisionTraversalNodeRTTI));
     AddString(pkStrings, NiGetViewerString_00a7d4d0("m_iIndex", m_iIndex));
     bool bUpdateOnlyActive = m_0ac & 1;
     AddString(pkStrings, NiGetViewerString("m_bUpdateOnlyActive", bUpdateOnlyActive));
 }
 
-// FNV_UpdateFlags, FNV_Color4, DAT_011f4288 and FUN_004eff50 are declared by the translation unit.
+// FNV_UpdateFlags, FNV_Color4, g_defaultBound and UpdateObjectControllers are declared by the translation unit.
 
 class SwitchNodeUpdate : public NiSwitchNode
 {
@@ -697,7 +702,7 @@ class SwitchNodeUpdate : public NiSwitchNode
 };
 
 // @fnv 0x00a94220
-// src: XBOX_PDB 0x00a94220
+// src: XBOX_RETAIL_PDB 0x00a94220
 // pdb: NiSwitchNode::UpdateRigidDownwardPass | NiSwitchNode.obj | retail, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 // pdb locals: boldUpdateValue, pkChild
@@ -709,7 +714,7 @@ void SwitchNodeUpdate::NiSwitchNode_UpdateRigidDownwardPass(FNV_UpdateFlags* Upd
         ++m_uiRevID;
         unsigned char bSavedActivate = UpdateData->shouldActivate;
         UpdateData->shouldActivate = (m_uFlags >> 3) & 1;
-        FUN_004eff50(UpdateData, 1);
+        UpdateObjectControllers(UpdateData, 1);
         UpdateData->shouldActivate = bSavedActivate;
         UpdateWorldData(*reinterpret_cast<NiUpdateData*>(UpdateData));
         if (m_iIndex >= 0)
@@ -720,7 +725,7 @@ void SwitchNodeUpdate::NiSwitchNode_UpdateRigidDownwardPass(FNV_UpdateFlags* Upd
                 if ((static_cast<unsigned char>(pkChild->m_uFlags >> 1) & 1) != 0)
                     pkChild->UpdateRigidDownwardPass(*reinterpret_cast<NiUpdateData*>(UpdateData), uFlags);
                 m_kChildRevID.SetAt(m_iIndex, m_uiRevID);
-                const FNV_Color4* pkBound = pkChild->m_kWorldBound ? reinterpret_cast<FNV_Color4*>(pkChild->m_kWorldBound) : &DAT_011f4288;
+                const FNV_Color4* pkBound = pkChild->m_kWorldBound ? reinterpret_cast<FNV_Color4*>(pkChild->m_kWorldBound) : &g_defaultBound;
                 float fFourth = pkBound->fourth;
                 FNV_Color4* pkDest = reinterpret_cast<FNV_Color4*>(m_kWorldBound);
                 pkDest->first = pkBound->first;
@@ -750,6 +755,7 @@ template <class T> inline void A946SaveBinary(NiStream& kStream, const T& value)
 // The shared class lacks a SaveBinary override declaration; this body uses ECX and the same stack argument as __thiscall.
 // Saves the base node, then writes m_usFlags and m_iIndex to the stream.
 // @fnv 0x00a94610
+// src: XBOX_RETAIL_PDB 0x00a94610
 // pdb: NiSwitchNode::SaveBinary | NiSwitchNode.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void __fastcall SaveSwitchNodeBinary(NiSwitchNode* node, void*, NiStream& kStream)

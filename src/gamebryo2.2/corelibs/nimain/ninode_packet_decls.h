@@ -27,10 +27,10 @@ class CloningProcess
     NiTStringPointerMap<ShaderBufferRecord*>* m_pCloneMap;
 };
 
-extern NiBound DAT_011f4288;
+extern NiBound g_defaultBound;
 inline const NiBound& GetBound(NiAVObject* object)
 {
-    return object->m_kWorldBound ? *reinterpret_cast<const NiBound*>(object->m_kWorldBound) : DAT_011f4288;
+    return object->m_kWorldBound ? *reinterpret_cast<const NiBound*>(object->m_kWorldBound) : g_defaultBound;
 }
 
 #endif

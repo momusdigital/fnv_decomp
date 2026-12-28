@@ -4,6 +4,7 @@
 #include "../../include/MemoryManager.h"
 
 // @fnv 0x00aa7be0
+// src: XBOX_DEBUG_PDB 0x00aa7be0
 // pdb: MemoryHeap::Size | MemoryHeap.obj | debug, upstream name already matches, high
 // pdb params: apPointer, __formal
 unsigned int MemoryHeap::Size(const void* apPointer, unsigned int)
@@ -12,6 +13,7 @@ unsigned int MemoryHeap::Size(const void* apPointer, unsigned int)
 }
 
 // @fnv 0x00aa7b20
+// src: XBOX_DEBUG_PDB 0x00aa7b20
 // pdb: MemoryHeap::Allocate | MemoryHeap.obj | debug, upstream name already matches, high
 // pdb params: aSize, __formal
 void* MemoryHeap::Allocate(unsigned int aSize, unsigned int)
@@ -21,6 +23,7 @@ void* MemoryHeap::Allocate(unsigned int aSize, unsigned int)
 
 // Frees the given pointer via BaseFree, doing nothing when the pointer is null.
 // @fnv 0x00aa7b40
+// src: XBOX_DEBUG_PDB 0x00aa7b40
 // pdb: MemoryHeap::Deallocate | MemoryHeap.obj | debug, upstream name already matches, high
 // pdb params: apPointer, __formal
 void MemoryHeap::Deallocate(void* apPointer, unsigned int)
@@ -44,17 +47,17 @@ unsigned int MemoryHeap::CommitRange(void* base, unsigned int offset, unsigned i
 }
 
 __declspec(dllimport) int __stdcall VirtualFree(void*, unsigned long, unsigned long);
-struct FUN_00aa7ab0_s
+struct MemoryHeap_View
 {
     unsigned int MemoryHeap_CleanExtraPages(char* apMem, unsigned int aiCurrentSize, unsigned int aiFreeBytes);
 };
 
 // @fnv 0x00aa7ab0
-// src: XBOX_PDB 0x00aa7ab0
+// src: XBOX_RETAIL_PDB 0x00aa7ab0
 // pdb: MemoryHeap::CleanExtraPages | MemoryHeap.obj | retail, upstream name already matches, high
 // pdb params: apMem, aiCurrentSize, aiFreeBytes
 // pdb locals: pnewEnd
-unsigned int FUN_00aa7ab0_s::MemoryHeap_CleanExtraPages(char* apMem, unsigned int aiCurrentSize, unsigned int aiFreeBytes)
+unsigned int MemoryHeap_View::MemoryHeap_CleanExtraPages(char* apMem, unsigned int aiCurrentSize, unsigned int aiFreeBytes)
 {
     aiFreeBytes &= ~(*(unsigned int*)((char*)this + 0x10) - 1);
     if (aiFreeBytes >= *(unsigned int*)((char*)this + 0x10))
@@ -72,62 +75,62 @@ unsigned int FUN_00aa7ab0_s::MemoryHeap_CleanExtraPages(char* apMem, unsigned in
     return aiFreeBytes;
 }
 
-struct FUN_00aa7a30_shell
+struct FreeVirtualMemory_Class
 {
     unsigned int FreeVirtualMemory(const void* p);
 };
 // @fnv 0x00aa7a30
 // pdb: MemoryHeap::DoHeapFree | MemoryHeap.obj | debug, object-file run extension, low
 // pdb params: apPtr
-unsigned int FUN_00aa7a30_shell::FreeVirtualMemory(const void* apMemory)
+unsigned int FreeVirtualMemory_Class::FreeVirtualMemory(const void* apMemory)
 {
     return VirtualFree((void*)apMemory, 0, 0x8000);
 }
 
-struct FUN_00aa7c00_shell
+struct TotalSize_Class
 {
     unsigned int __thiscall MemoryHeap_TotalSize(const void* apPointer);
 };
 
 // Reads the low 28 bits of the word before apPointer, masks them, and returns that value plus 8.
 // @fnv 0x00aa7c00
-// src: XBOX_PDB 0x00aa7c00
+// src: XBOX_DEBUG_PDB 0x00aa7c00
 // pdb: MemoryHeap::TotalSize | MemoryHeap.obj | debug, upstream name already matches, high
 // pdb params: apPointer
-unsigned int __thiscall FUN_00aa7c00_shell::MemoryHeap_TotalSize(const void* apPointer)
+unsigned int __thiscall TotalSize_Class::MemoryHeap_TotalSize(const void* apPointer)
 {
     unsigned int offset = *(unsigned int*)((char*)apPointer - 4) & 0x0FFFFFFF;
     return offset + 8;
 }
 
-struct FUN_00aa7c30_shell
+struct GetCalculatedMemoryUsed_Class
 {
     int return_0_7();
 };
 
 // @fnv 0x00aa7c30
-// src: COMMUNITY 0x00aa7c30
+// src: XBOX_DEBUG_PDB 0x00aa7c30
 // pdb: MemoryHeap::GetCalculatedMemoryUsed | MemoryHeap.obj | debug, object-file gap fill, medium
 // pdb locals: imemUsed
-int FUN_00aa7c30_shell::return_0_7()
+int GetCalculatedMemoryUsed_Class::return_0_7()
 {
     int ret = 0;
     return ret;
 }
 
-struct FUN_00aa7c50_s
+struct GetReportedMemoryUsed_Class
 {
     int return_0_0();
 };
 // @fnv 0x00aa7c50
-// src: COMMUNITY 0x00aa7c50
+// src: XBOX_DEBUG_PDB 0x00aa7c50
 // pdb: MemoryHeap::GetReportedMemoryUsed | MemoryHeap.obj | debug, object-file gap fill, medium
-int FUN_00aa7c50_s::return_0_0()
+int GetReportedMemoryUsed_Class::return_0_0()
 {
     return 0;
 }
 
-struct FUN_00aa7c60_cls
+struct AbstractHeap_View
 {
     char pad[0x20f0];
     bool m_bFlag;
@@ -139,29 +142,29 @@ struct FUN_00aa7c60_cls
 // pdb: MemoryHeap::MemoryHeap | MemoryHeap.obj | retail, object-file run extension, low
 // pdb note: debug build links it to MemoryHeap::GetHeapStats
 // pdb params: aiSize, aiInitialSize, apName, abSupportsSwapping
-void FUN_00aa7c60_cls::UpdateStats(void* apStats, bool abFullBlockInfo)
+void AbstractHeap_View::UpdateStats(void* apStats, bool abFullBlockInfo)
 {
     abFullBlockInfo &= !m_bFlag;
     GetHeapStats(apStats, abFullBlockInfo);
 }
 
-struct FUN_00aa7d60_blk
+struct MemoryHeap_blk
 {
     unsigned int a;
     unsigned int flags;
 };
-struct FUN_00aa7d60_cls
+struct DecommitPages_Class
 {
     char pad0[0x10];
     unsigned int m_uiPage;
-    void MemoryHeap_DecommitPages(FUN_00aa7d60_blk* apBlock);
+    void MemoryHeap_DecommitPages(MemoryHeap_blk* apBlock);
 };
 // @fnv 0x00aa7d60
-// src: XBOX_PDB 0x00aa7d60
+// src: XBOX_RETAIL_PDB 0x00aa7d60
 // pdb: MemoryHeap::DecommitPages | MemoryHeap.obj | retail, upstream name already matches, high
 // pdb params: apBlock
 // pdb locals: isize, imem, iblock1
-void FUN_00aa7d60_cls::MemoryHeap_DecommitPages(FUN_00aa7d60_blk* apBlock)
+void DecommitPages_Class::MemoryHeap_DecommitPages(MemoryHeap_blk* apBlock)
 {
     unsigned int uiSize = apBlock->flags & 0xFFFFFFF;
     if (uiSize >= m_uiPage)
@@ -182,36 +185,37 @@ void FUN_00aa7d60_cls::MemoryHeap_DecommitPages(FUN_00aa7d60_blk* apBlock)
 extern MemoryManager g_memoryManager;
 struct FakeHeap
 {
-    void FUN_00aa7930();
-    void* FUN_00aa7e20(unsigned int);
+    void RunNoArgumentStep();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00aa7e20
-void* FakeHeap::FUN_00aa7e20(unsigned int flags)
+// src: EXE 0x00aa7e20
+void* FakeHeap::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00aa7930();
+    RunNoArgumentStep();
     if (flags & 1)
         g_memoryManager._DeallocateAlias(this);
     return this;
 }
 
 // @fnv 0x00aa9d10
-// src: GUESS 0x00aa9d10 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x00aa9d10
 // pdb: AbstractHeap::CheckDelayedFreeBlocks | AbstractHeap.obj | debug, object-file gap fill, medium
 void __fastcall MemoryHeap_DoNothing(void* this_ptr)
 {}
 
-struct FUN_00b02710_Cls
+struct CommitPages_Class
 {
     void AbstractHeap_CommitPages(void*, int);
 };
 // @fnv 0x00b02710
-// src: COMMUNITY 0x00b02710
+// src: XBOX_DEBUG_PDB 0x00b02710
 // pdb: AbstractHeap::CommitPages | MemoryHeap.obj | debug, upstream name already matches, high
 // pdb params: apBlock, aiSize
-void FUN_00b02710_Cls::AbstractHeap_CommitPages(void*, int)
+void CommitPages_Class::AbstractHeap_CommitPages(void*, int)
 {}
 
-struct FUN_00aa79a0_shell
+struct ReserveAndCommitMemory_Class
 {
     char pad0[0x10];
     unsigned int m_uiPage;  // +0x10
@@ -226,7 +230,7 @@ struct FUN_00aa79a0_shell
 // pdb: MemoryHeap::DoHeapAllocation | MemoryHeap.obj | debug, object-file run extension, low
 // pdb params: aiSize, aiInitialSize
 // pdb locals: ipageSizeFlag, pmem
-void* FUN_00aa79a0_shell::ReserveAndCommitMemory(unsigned int dwReserveSize, unsigned int dwCommitSize)
+void* ReserveAndCommitMemory_Class::ReserveAndCommitMemory(unsigned int dwReserveSize, unsigned int dwCommitSize)
 {
     unsigned int a = (0x10000 < m_uiPage) ? 0 : 0;
     bool b = m_bFlag;
@@ -243,27 +247,27 @@ void* FUN_00aa79a0_shell::ReserveAndCommitMemory(unsigned int dwReserveSize, uns
     return p;
 }
 
-struct FUN_00aa7ca0_obj
+struct OutputBucketInfo_Class_00aa7ca0
 {
     virtual void v00();
     virtual void v01();
     virtual unsigned int v02(void* pOut, unsigned int uiSize);
 };
 
-struct FUN_00aa7ca0_cls
+struct OutputBucketInfo_Class
 {
     char pad0[0x20f0];
     bool m_bFlag;
-    unsigned int WriteBucketInfo(FUN_00aa7ca0_obj* apFile);
-    unsigned int MemoryHeap_OutputBucketInfo(FUN_00aa7ca0_obj* apFile);
+    unsigned int WriteBucketInfo(OutputBucketInfo_Class_00aa7ca0* apFile);
+    unsigned int MemoryHeap_OutputBucketInfo(OutputBucketInfo_Class_00aa7ca0* apFile);
 };
 
 // @fnv 0x00aa7ca0
-// src: XBOX_PDB 0x00aa7ca0
+// src: XBOX_RETAIL_PDB 0x00aa7ca0
 // pdb: MemoryHeap::OutputBucketInfo | MemoryHeap.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: ires, zero
-unsigned int FUN_00aa7ca0_cls::MemoryHeap_OutputBucketInfo(FUN_00aa7ca0_obj* apFile)
+unsigned int OutputBucketInfo_Class::MemoryHeap_OutputBucketInfo(OutputBucketInfo_Class_00aa7ca0* apFile)
 {
     unsigned int r = 0;
     if (!m_bFlag)
@@ -2402,7 +2406,7 @@ struct AA7D00Saver
 };
 
 // @fnv 0x00aa7d00
-// src: XBOX_PDB 0x00aa7d00
+// src: XBOX_RETAIL_PDB 0x00aa7d00
 // pdb: MemoryHeap::OutputBlockInfo | MemoryHeap.obj | retail, upstream name already matches, high
 // pdb params: apFile, abOutputWalk
 // pdb locals: ires, zero

@@ -104,7 +104,7 @@ struct PositionAndLinearCastPhantom : hkpSimpleShapePhantom
 };
 
 // @fnv 0x00d1f270
-// src: HAVOK_SRC 0x00d1f270
+// src: XBOX_RETAIL_PDB 0x00d1f270
 // pdb: hkpSimpleShapePhantom::setPositionAndLinearCast | hkpSimpleShapePhantom.obj | retail, upstream name already matches, high
 // pdb params: position, input, castCollector, startCollector
 // pdb locals: lcInput, aabb, assertBuf, ostr

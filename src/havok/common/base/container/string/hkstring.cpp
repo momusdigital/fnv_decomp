@@ -5,28 +5,28 @@
 #include "../../../../../../include/BSAudio.h"
 #include "../../../../../../include/hkBool.h"
 
-extern "C" void __cdecl FUN_00ecc7b0(char* dest, const char* src, int count);
+extern "C" void __cdecl CopyStringBounded(char* dest, const char* src, int count);
 
 // @fnv 0x00cb10b0
 void __cdecl CopyIfNonEmpty(char* dest, const char* src, int count)
 {
     if (count)
-        FUN_00ecc7b0(dest, src, count);
+        CopyStringBounded(dest, src, count);
 }
 
-void __cdecl FUN_00ec8d33(int a, int b, int c);
+void __cdecl ParseIntegerFromString(int a, int b, int c);
 
 // @fnv 0x00cb10f0
 void __cdecl CallWithZeroMiddleArg(int aiFirst, int aiThird)
 {
-    FUN_00ec8d33(aiFirst, 0, aiThird);
+    ParseIntegerFromString(aiFirst, 0, aiThird);
 }
 
 extern "C" BSAudio* __cdecl hkMemoryRouter_getInstance();
 extern "C" void __cdecl CallSwappedArgs(BSAudio*, int);
 
 // @fnv 0x00cb13c0
-// src: HAVOK_LIB 0x00cb13c0
+// src: XBOX_RETAIL_PDB 0x00cb13c0
 // pdb: hkString::strFree | hkString.obj | retail, upstream name already matches, high
 // pdb params: s
 void __cdecl hkString_strFree(int s)
@@ -34,11 +34,11 @@ void __cdecl hkString_strFree(int s)
     CallSwappedArgs((BSAudio*)s, (int)hkMemoryRouter_getInstance()->pListener);
 }
 
-double __cdecl FUN_00ecdf2d(unsigned int value, int mode);
+double __cdecl ParseDoubleFromText(unsigned int value, int mode);
 // @fnv 0x00cb1110
 float __cdecl ConvertToFloat(unsigned int value)
 {
-    return FUN_00ecdf2d(value, 0);
+    return ParseDoubleFromText(value, 0);
 }
 
 // Returns true if str begins with prefix by comparing characters until the prefix's null terminator.
@@ -90,12 +90,12 @@ bool* __cdecl EndsWith(bool* result, const char* text, const char* suffix)
 #include "../../../../../../include/hkMemoryRouter.h"
 void __cdecl hkString_strNdup(int a, int b, int c);
 
-// Reads pListener from the BSAudio returned by FUN_00c85750 and passes it with a and b to FUN_00cb11b0.
+// Reads pListener from the BSAudio returned by hkMemoryRouter_getInstance and passes it with a and b to hkString_strNdup.
 // @fnv 0x00cb13e0
-// src: HAVOK_LIB 0x00cb13e0
+// src: XBOX_RETAIL_PDB 0x00cb13e0
 // pdb: hkString::strNdup | hkString.obj | retail, object-file gap fill, high
 // pdb params: src, maxlen, alloc
-void __cdecl hkString_strNdup_00cb13e0(int src, int maxlen)
+void __cdecl strNdup(int src, int maxlen)
 {
     hkMemoryRouter router;
     int c = (int)hkMemoryRouter_getInstance()->pListener;
@@ -103,7 +103,7 @@ void __cdecl hkString_strNdup_00cb13e0(int src, int maxlen)
 }
 
 // @fnv 0x00cb1090
-// src: HAVOK_LIB 0x00cb1090
+// src: XBOX_DEBUG_PDB 0x00cb1090
 // pdb: hkString::strCpy | hkString.obj | debug, upstream name already matches, high
 // pdb params: dst, src
 void __cdecl hkString_strCpy(char* dst, const char* pcSrc)
@@ -164,7 +164,7 @@ int __cdecl hkString_memCmp(const unsigned char* pLeft, const unsigned char* pRi
 const char* __cdecl hkString_strRchr(const char* str, int c);
 
 // @fnv 0x00cb1390
-// src: HAVOK_LIB 0x00cb1390
+// src: XBOX_RETAIL_PDB 0x00cb1390
 // pdb: hkString::lastIndexOf | hkString.obj | retail, upstream name already matches, high
 // pdb params: str, c
 int __cdecl hkString_lastIndexOf(const char* str, char c)
@@ -175,12 +175,12 @@ int __cdecl hkString_lastIndexOf(const char* str, char c)
 
 int __cdecl hkString_strDup(int a, int b);
 
-// Constructs a local hkMemoryRouter, reads pListener from FUN_00c85750()'s result, and passes it with a to FUN_00cb1160.
+// Constructs a local hkMemoryRouter, reads pListener from hkMemoryRouter_getInstance()'s result, and passes it with a to hkString_strDup.
 // @fnv 0x00cb1410
-// src: HAVOK_LIB 0x00cb1410
+// src: XBOX_RETAIL_PDB 0x00cb1410
 // pdb: hkString::strDup | hkString.obj | retail, call graph, high
 // pdb params: src, alloc
-void __cdecl hkString_strDup_00cb1410(int aiValue)
+void __cdecl strDup(int aiValue)
 {
     hkMemoryRouter buf;
     int r = (int)hkMemoryRouter_getInstance()->pListener;
@@ -230,16 +230,16 @@ int __cdecl call_it(const char* a, const char* b, Sink* s)
     return ParseQuotedValue(a, b, s);
 }
 
-void __cdecl FUN_00ecddf1(int a, int b, int c, int d);
+void __cdecl FormatStringVArgs(int a, int b, int c, int d);
 
 // @fnv 0x00cb0f50
 // src: XBOX_PDB 0x00cb0f50
 void __cdecl hkString_vsnprintf(int a, int b, int c, int d)
 {
-    FUN_00ecddf1(a, b, c, d);
+    FormatStringVArgs(a, b, c, d);
 }
 
-namespace fnv_00cb1140 {
+namespace fnv_hkString_strChr {
 extern "C" char* __cdecl _strchr(const char* s, int c);
 
 // @fnv 0x00cb1140
@@ -248,18 +248,18 @@ char* __cdecl hkString_strChr(const char* s, int c)
 {
     return _strchr(s, c);
 }
-}  // namespace fnv_00cb1140
+}  // namespace fnv_hkString_strChr
 
-namespace fnv_00cb1150 {
-extern "C" const char* __cdecl FUN_00ec6e30(const char* str, int c);
+namespace fnv_hkString_strRchr {
+extern "C" const char* __cdecl strrchr_00ec6e30(const char* str, int c);
 
 // @fnv 0x00cb1150
 // src: XBOX_PDB 0x00cb1150
 const char* __cdecl hkString_strRchr(const char* str, int c)
 {
-    return FUN_00ec6e30(str, c);
+    return strrchr_00ec6e30(str, c);
 }
-}  // namespace fnv_00cb1150
+}  // namespace fnv_hkString_strRchr
 
 void* __cdecl _memmove(void* dst, const void* src, unsigned int count);
 
@@ -270,25 +270,25 @@ void* __cdecl hkString_memCpy(void* dst, const void* src, unsigned int count)
     return _memmove(dst, src, count);
 }
 
-void* __cdecl FUN_00ec7230(char* a, const char* b, int c);
+void* __cdecl CopyMemoryBlock(char* a, const char* b, int c);
 // @fnv 0x00cb1270
 // src: XBOX_PDB 0x00cb1270
 void* __cdecl hkString_memMove(char* a, const char* b, int c)
 {
-    return FUN_00ec7230(a, b, c);
+    return CopyMemoryBlock(a, b, c);
 }
 
-extern void __cdecl FUN_00ec61c0(void* dest, int value, unsigned int count);
+extern void __cdecl _fnv_zlib_memset_00ec61c0(void* dest, int value, unsigned int count);
 
 // @fnv 0x00cb1280
 // src: XBOX_PDB 0x00cb1280
 void __cdecl hkString_memSet(void* dest, int value, unsigned int count)
 {
-    FUN_00ec61c0(dest, value, count);
+    _fnv_zlib_memset_00ec61c0(dest, value, count);
 }
 
 #include <stdarg.h>
-extern "C" int __cdecl FUN_00ecddf1(char* buf, unsigned int n, const char* fmt, va_list args);
+extern "C" int __cdecl FormatStringVArgs(char* buf, unsigned int n, const char* fmt, va_list args);
 
 // @fnv 0x00cb0f60
 // src: XBOX_RETAIL_PDB 0x00cb0f60
@@ -298,28 +298,28 @@ int __cdecl hkString_snprintf(char* buf, int n, const char* fmt, ...)
 {
     va_list args;
     va_start(args, fmt);
-    int ret = FUN_00ecddf1(buf, n, fmt, args);
+    int ret = FormatStringVArgs(buf, n, fmt, args);
     va_end(args);
     return ret;
 }
 
 #include <string.h>
-namespace fnv_00cb10d0 {
+namespace fnv_strLen {
 // @fnv 0x00cb10d0
-// src: HAVOK_LIB 0x00cb10d0
+// src: XBOX_DEBUG_PDB 0x00cb10d0
 // pdb: hkString::strLen | hkString.obj | debug, upstream name already matches, high
 // pdb params: src
 int __cdecl hkString_strLen(const char* apString)
 {
     return (int)strlen(apString);
 }
-}  // namespace fnv_00cb10d0
+}  // namespace fnv_strLen
 
-namespace fnv_00cb1130 {
+namespace fnv_hkString_strStr {
 // @fnv 0x00cb1130
 // src: XBOX_PDB 0x00cb1130
 const char* __cdecl hkString_strStr(const char* a, const char* b)
 {
     return strstr(a, b);
 }
-}  // namespace fnv_00cb1130
+}  // namespace fnv_hkString_strStr

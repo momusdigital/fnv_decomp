@@ -2,14 +2,16 @@
 
 #include "tescombatstyle_decls.h"
 // @fnv 0x00505010
+// src: XBOX_RETAIL_PDB 0x00505010
 // pdb: TESCombatStyle::TESCombatStyle | TESCombatStyle.obj | retail, upstream name already matches, high
 TESCombatStyle::TESCombatStyle()
 {
     SetFormType((ENUM_FORM_ID)0x4a);
     ResetFormData();
 }
-// Copies 0x5c, 0x54 and 0x40 bytes from the combat style returned by FUN_00505000 into Data and two other members, or zeroes them if none.
+// Copies 0x5c, 0x54 and 0x40 bytes from the combat style returned by GetDefaultCombatStyle into Data and two other members, or zeroes them if none.
 // @fnv 0x005050d0
+// src: XBOX_RETAIL_PDB 0x005050d0
 // pdb: TESCombatStyle::InitializeData | TESCombatStyle.obj | retail, vtable slot, high
 // pdb locals: pdefaultCombatStyle
 void TESCombatStyle::ResetFormData()
@@ -32,6 +34,7 @@ extern "C" void* __cdecl _alloca(size_t);
 #pragma intrinsic(_alloca)
 // Reads a combat style record from the file, loading its editor ID, OBND, and CSDT/CSAD/CSSD chunks, then applies version-dependent defaults.
 // @fnv 0x00505180
+// src: XBOX_RETAIL_PDB 0x00505180
 // pdb: TESCombatStyle::Load | TESCombatStyle.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: echunkid, formid, pMessage, ichunksize, tempData
@@ -59,17 +62,17 @@ bool TESCombatStyle::Load(TESFile* apFile)
             break;
         case 0x44545343:
             apFile->GetChunkData(&Data, 0x5c);
-            if (((TESFileExtra*)apFile)->FUN_00401680())
+            if (((TESFileExtra*)apFile)->IsEndianConversionRequired())
                 Data.SwapEndianFields();
             break;
         case 0x44415343:
             apFile->GetChunkData(&AdvancedData, 0x54);
-            if (((TESFileExtra*)apFile)->FUN_00401680())
+            if (((TESFileExtra*)apFile)->IsEndianConversionRequired())
                 SwapUInt32ChunkData(&AdvancedData);
             break;
         case 0x44535343:
             apFile->GetChunkData(&m_kUnsignedIntArray16, 0x40);
-            if (((TESFileExtra*)apFile)->FUN_00401680())
+            if (((TESFileExtra*)apFile)->IsEndianConversionRequired())
             {
                 UnsignedIntArray16 saved;
                 unsigned int size = apFile->GetChunkSize();
@@ -104,6 +107,7 @@ struct CombatStyleFormArgument
 bool __fastcall CompareCombatStyleBase(TESCombatStyle* apCompare, void*, TESCombatStyle* other);
 
 // @fnv 0x00505550
+// src: XBOX_RETAIL_PDB 0x00505550
 // pdb: TESCombatStyle::Compare | TESCombatStyle.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -127,6 +131,7 @@ void __fastcall DestroyCombatStyle(TESCombatStyle* self);
 void _Deallocate(void*);
 // Destroys the combat style, then deallocates it when flags has bit 0 set.
 // @fnv 0x00505080
+// src: EXE 0x00505080
 // pdb: TESCombatStyle::`scalar deleting destructor' | TESCombatStyle.obj | retail, vtable slot, high
 void* __fastcall DeleteCombatStyle(TESCombatStyle* self, void*, unsigned int flags)
 {
@@ -141,6 +146,7 @@ bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(unsigned int, void*, unsigned int);
 
 // @fnv 0x005053c0
+// src: XBOX_RETAIL_PDB 0x005053c0
 // pdb: TESCombatStyle::Save | TESCombatStyle.obj | retail, vtable slot, high
 void __fastcall SaveCombatStyle(TESCombatStyle* self)
 {
@@ -167,8 +173,9 @@ void __memcpy(void* __dst, const void* __src, unsigned int __n);
 
 void __fastcall CopyCombatStyleBase(TESCombatStyle* self, void*, TESForm* apCopy);
 
-// Casts apCopy to TESCombatStyle, calls FUN_004851b0, then memcpy's three sub-objects (0x5c, 0x54, 0x40 bytes) from the copy into this.
+// Casts apCopy to TESCombatStyle, calls CopyAllComponents, then memcpy's three sub-objects (0x5c, 0x54, 0x40 bytes) from the copy into this.
 // @fnv 0x005054b0
+// src: XBOX_RETAIL_PDB 0x005054b0
 // pdb: TESCombatStyle::Copy | TESCombatStyle.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -194,6 +201,7 @@ typedef EndianSizeTag<0> BSIntToType0;
 void __cdecl BSEndian(unsigned char*, BSIntToType0);
 
 // @fnv 0x005057a0
+// src: XBOX_DEBUG_PDB 0x005057a0
 // pdb: AdvancedCombatStyleData::Endian | TESCombatStyle.obj | debug, object-file gap fill, medium
 void __fastcall SwapUInt32ChunkData(UInt32ChunkData* self)
 {
@@ -220,7 +228,7 @@ void __fastcall SwapUInt32ChunkData(UInt32ChunkData* self)
     BSEndian((unsigned char*)self + 0x50, BSIntToType0());
 }
 
-namespace fnv_005059c0 {
+namespace fnv_Endian {
 template <int N> struct EndianSizeTag
 {
     unsigned char value;
@@ -228,36 +236,38 @@ template <int N> struct EndianSizeTag
 
 void __cdecl BSEndian(unsigned char*, EndianSizeTag<9>);
 
-}  // namespace fnv_005059c0
+}  // namespace fnv_Endian
 
 // @fnv 0x005059c0
+// src: XBOX_DEBUG_PDB 0x005059c0
 // pdb: CombatStyleData::Endian | TESCombatStyle.obj | debug, object-file gap fill, medium
 void StatsChunkData::SwapEndianFields()
 {
 
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x04, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x08, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x0c, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x10, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x14, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x18, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x1c, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x20, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x28, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x2c, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x30, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x38, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x3c, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x48, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x4c, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x58, fnv_005059c0::EndianSizeTag<9>());
-    fnv_005059c0::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x50, fnv_005059c0::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x04, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x08, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x0c, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x10, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x14, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x18, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x1c, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x20, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x28, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x2c, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x30, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x38, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x3c, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x48, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x4c, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x58, fnv_Endian::EndianSizeTag<9>());
+    fnv_Endian::BSEndian(reinterpret_cast<unsigned char*>(this) + 0x50, fnv_Endian::EndianSizeTag<9>());
 }
 
 void __cdecl BSEndianUInt(unsigned int* apData, BSIntToType0);
 
 // Byte-swaps each of the 15 data words in place via BSEndianUInt.
 // @fnv 0x00505610
+// src: XBOX_DEBUG_PDB 0x00505610
 // pdb: SimpleCombatStyleData::Endian | TESCombatStyle.obj | debug, object-file gap fill, medium
 void UnsignedIntArray16::SwapEndianFields()
 {

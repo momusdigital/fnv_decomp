@@ -25,9 +25,9 @@ typedef float hkReal;
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 
-extern hkReal DAT_0104da48;
-extern hkReal DAT_0104da4c;
-extern const void* DAT_0108f288[];
+extern hkReal g_D2E9B0MaxDistance_0104da48;
+extern hkReal LC_EPS;
+extern const void* hkpFixedBufferCdPointCollector_vtable[];
 
 inline void* operator new(size_t, void* p) throw()
 {
@@ -65,8 +65,8 @@ inline hkpCdPointCollector::~hkpCdPointCollector()
 
 inline hkpFixedBufferCdPointCollector::hkpFixedBufferCdPointCollector(RootContactPoint* buffer, int capacity)
 {
-    *reinterpret_cast<const void***>(this) = DAT_0108f288;
-    m_earlyOutDistance = DAT_0104da48;
+    *reinterpret_cast<const void***>(this) = hkpFixedBufferCdPointCollector_vtable;
+    m_earlyOutDistance = g_D2E9B0MaxDistance_0104da48;
     m_pointsArrayBase = buffer;
     m_nextFreePoint = buffer;
     m_capacity = capacity;
@@ -137,7 +137,7 @@ static inline void memCpy16(void* dst, const void* src, int numQuads)
 }
 
 // @fnv 0x00df7760
-// src: XBOX_PDB 0x00df7760
+// src: XBOX_RETAIL_PDB 0x00df7760
 // pdb: hkCpuPairLinearCastImplementation | hkpCpuPairLinearCastJob.obj | retail, upstream name already matches, high
 // pdb params: pairLinearCastJob, collisionInput, commandsBase, numCommands
 // pdb locals: collector, startPointCollector, startPointResultsArray, input, resultsArray, config
@@ -155,7 +155,7 @@ void hkCpuPairLinearCastImplementation(const CastSettings* pairLinearCastJob, co
     disp.m_fValue = pairLinearCastJob->m_fHitDistance;
 
     ShapeSweepParameters bufB;
-    bufB.m_fMaxExtraPenetration = DAT_0104da4c;
+    bufB.m_fMaxExtraPenetration = LC_EPS;
     bufB.m_fScalar = pairLinearCastJob->m_fScalar;
     bufB.m_collisionQuality = 0;
     bufB.m_pCollisionDispatcher = collisionInput->m_pCollisionDispatcher;
@@ -202,10 +202,10 @@ inline hkxNode::hkxNode(FinishingFlag flag) throw()
 {}
 
 // @fnv 0x00dfd800
-// src: GUESS 0x00dfd800 (confidence: low)
+// src: HAVOK_SRC 0x00dfd800
 // pdb: getVtablehkxNode | hkxNodeClass.obj | retail, object-file run extension, low
 // pdb locals: u
-void* __cdecl Object_ProcessAndReturnValue_00dfd800()
+void* __cdecl getVtablehkxNode()
 {
     __declspec(align(16)) unsigned char storage[sizeof(hkxNode)];
     ::new (storage) hkxNode(FinishingFlag(0));

@@ -2,7 +2,7 @@
 // src/havok/common/base/memory/util/hkmemutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/util/hkmemutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-void __cdecl hkMemUtil_memCpy_00d2caa0(void*, void*, unsigned int);
+void __cdecl hkMemUtil_memCpy(void*, void*, unsigned int);
 void __cdecl CopyMemoryBackward(void*, void*, unsigned int);
 
 // @fnv 0x00d2cc70
@@ -15,7 +15,7 @@ void __cdecl hkMemUtil_memMove(void* dst, void* src, unsigned int size)
     }
     else if (dst < src)
     {
-        hkMemUtil_memCpy_00d2caa0(dst, src, size);
+        hkMemUtil_memCpy(dst, src, size);
     }
 }
 
@@ -100,23 +100,23 @@ void __cdecl CopyMemoryBackward(void* apDest, void* apSource, unsigned int size)
     }
 }
 
-namespace fnv_00d2caa0 {
+namespace fnv_hkMemUtil_memCpy {
 void* __cdecl _memmove(void* dst, const void* src, unsigned int count);
 
 // @fnv 0x00d2caa0
 // src: XBOX_PDB 0x00d2caa0
-void __cdecl hkMemUtil_memCpy_00d2caa0(void* dst, void* src, unsigned int size)
+void __cdecl hkMemUtil_memCpy(void* dst, void* src, unsigned int size)
 {
     _memmove(dst, src, size);
 }
-}  // namespace fnv_00d2caa0
+}  // namespace fnv_hkMemUtil_memCpy
 
-void __cdecl FUN_00ec61c0();
+void __cdecl _fnv_zlib_memset_00ec61c0();
 // @fnv 0x00d2cab0
 // src: XBOX_PDB 0x00d2cab0
 void __cdecl hkMemUtil_memSet()
 {
-    FUN_00ec61c0();
+    _fnv_zlib_memset_00ec61c0();
 }
 
 struct D2CAC0Elem
@@ -166,7 +166,7 @@ static __declspec(noinline) void memCopyBackwards_4(void* dst, void* src, unsign
     }
 }
 
-void q_call_d2caf0(void* dst, void* src, unsigned int size)
+void memCopyBackwards_4_00d2caf0(void* dst, void* src, unsigned int size)
 {
     memCopyBackwards_4(dst, src, size);
 }
@@ -189,7 +189,7 @@ static __declspec(noinline) void memCopyBackwards_2(void* dst, void* src, unsign
     }
 }
 
-void q_call_d2cb20(void* a, void* b, unsigned int c)
+void memCopyBackwards_2_00d2cb20(void* a, void* b, unsigned int c)
 {
     memCopyBackwards_2(a, b, c);
 }

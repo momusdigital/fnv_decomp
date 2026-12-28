@@ -17,7 +17,7 @@ public:
     void AssignRefAndValue(NiParticleSystem* pkObject, float fNew);
     void ReleaseSysAndDispatch();
     void Destroy();
-    bool Clear_00c25be0();
+    bool ReleaseSystemAndReturnToPool();
     void Release();
     void Destruct();
     void* DestroyElements(unsigned int uiFlags);

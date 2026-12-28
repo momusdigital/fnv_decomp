@@ -52,7 +52,7 @@ class BSTempEffectSimpleDecal : public BSTempEffect
     bool ProcessGeometry(NiAVObject* object);
     bool ProcessGeometry(unsigned int apAVObj);
     bool ProcessGeometry(Param* apAVObj);
-    int CreateTriData_0068ca90();
+    int CreateTriData();
     void ResizeMeshBuffers();
     int ClipPolygonByPlanes(int count, const int* indices, const NiPoint3* positions,
                             const NiPoint3* attributes, int* outIndices,

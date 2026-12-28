@@ -54,21 +54,21 @@ template <class T, class TAlloc> inline unsigned int NiTArray<T, TAlloc>::Add(co
     T value = element;
     return SetAtGrow(m_usSize, value);
 }
-class GlobalObjectO2_00a7b610
+class ConstructRtti_GlobalObjectO2
 {
   public:
     const char* m_pcName;
-    const GlobalObjectO2_00a7b610* m_pBaseRTTI;
+    const ConstructRtti_GlobalObjectO2* m_pBaseRTTI;
     const char* GetName() const
     {
         return m_pcName;
     }
 };
-extern GlobalObjectO2_00a7b610 g_01268224;
+extern ConstructRtti_GlobalObjectO2 bhkShapePhantom_ms_RTTI;
 char* NiViewerStrings_NiGetViewerString_Title(const char* pcText);
-void HK2NI_00624b10(NiMatrix3* pkOut, const hkRotation* pkIn);
-void FUN_00458620(NiPoint3* pkOut, const hkVector4* pkIn);
-struct Arg_00c9f830
+void GethkTransform(NiMatrix3* pkOut, const hkRotation* pkIn);
+void SetNiPoint3FromHkVector4_00458620(NiPoint3* pkOut, const hkVector4* pkIn);
+struct bhkAabbPhantom_Arg
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -81,16 +81,16 @@ struct Arg_00c9f830
     __m128 unk20;
     __m128 unk30;
 };
-struct Obj_00c9f830
+struct bhkAabbPhantom
 {
-    void bhkWorldObject_CopyCinfo(Arg_00c9f830* arInfo);
+    void bhkWorldObject_CopyCinfo(bhkAabbPhantom_Arg* arInfo);
     void bhkAabbPhantom_GetAabb(__m128* arB);
-    void bhkAabbPhantom_CopyCinfo(Arg_00c9f830* arInfo);
+    void bhkAabbPhantom_CopyCinfo(bhkAabbPhantom_Arg* arInfo);
 };
-extern __m128 DAT_01267e30;
-extern __m128 DAT_010c71b0;
-void __stdcall FUN_00cb31a0_sub_a(__m128* arPos);
-struct FUN_00cb31a0_cls
+extern __m128 g_vZero_01267e30;
+extern __m128 g_hkQuadZero_010c71b0;
+void __stdcall PostInit_sub_a(__m128* arPos);
+struct PostInit_Class
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     __m128 m_20;
@@ -98,8 +98,8 @@ struct FUN_00cb31a0_cls
     __m128 m_40;
 
     void Sub_b(__m128* arRot);
-    void Sub_c(FUN_00cb31a0_cls* p);
-    void bhkRigidBodyT_PostInit(FUN_00cb31a0_cls* arInfo);
+    void Sub_c(PostInit_Class* p);
+    void bhkRigidBodyT_PostInit(PostInit_Class* arInfo);
 };
 struct Sub
 {
@@ -110,22 +110,22 @@ struct Cls
 {
     char pad[0x20];
     Sub m_20;
-    void FUN_00c8d130(__m128* arRot);
+    void GetRotation(__m128* arRot);
     Arg* bhkRigidBodyT_GetRotation(Arg* arRot);
 };
 struct Arg
 {
     void setMulInverse(__m128* q0, Sub* q1);
 };
-struct S00cb3250_Query
+struct bhkRigidBodyT_Query
 {
-    S00cb3250_Query(int iArg, void* pOwner);  // FUN_00c66320
+    bhkRigidBodyT_Query(int iArg, void* pOwner);  // setMul
     __m128 m_vComponents;
 };
-class S00cb3250_Object
+class SetRotation_Class
 {
   public:
-    void FUN_00c8d1a0(S00cb3250_Query* arRot);
+    void SetRotation(bhkRigidBodyT_Query* arRot);
     void bhkRigidBodyT_SetRotation(int arRot);
     unsigned int unk00;
     unsigned int unk04;
@@ -214,7 +214,7 @@ struct ShapeFrame
     RotationResult* bhkRigidBodyT_GetTransform(RotationResult*);
 };
 extern "C" __m128 _mm_setr_ps(float, float, float, float);
-extern unsigned long DAT_0126fd98;
+extern unsigned long g_uiTlsIndex;
 struct F9_Alloc
 {
     virtual void slot0();
@@ -540,7 +540,7 @@ struct F9_Obj
     int unk168;
     int unk16C;
     F9_Obj(int a, const F9_Mat* m, int b);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
     static void* operator new(unsigned int n)
     {
         F9_Alloc& h = hkMemoryRouter_getInstance()->heap();
@@ -615,7 +615,7 @@ struct PositionSource
     int unk1C;
     hkVector4 m_vContactPosition;
 };
-extern const char str_010c40a0[];
+extern const char str_BhkBoxShape[];
 NiAVObject* __cdecl BSTestObjects_CreateBox_0(const NiPoint3* pkPosition, int iFlags);
 struct PositionOwner
 {
@@ -1196,25 +1196,25 @@ struct C9FA20_TlsBlock
     unsigned int unk2B0;
     unsigned int m_2b4;
 };
-extern __declspec(thread) C9FA20_TlsBlock g_c9fa20Tls;
+extern __declspec(thread) C9FA20_TlsBlock CreateCinfoTls;
 struct C9FA20_TlsGuard
 {
     unsigned int m_saved;
     C9FA20_TlsGuard()
     {
-        m_saved = g_c9fa20Tls.m_2b4;
-        g_c9fa20Tls.m_2b4 = 0x10;
+        m_saved = CreateCinfoTls.m_2b4;
+        CreateCinfoTls.m_2b4 = 0x10;
     }
     ~C9FA20_TlsGuard()
     {
-        g_c9fa20Tls.m_2b4 = m_saved;
+        CreateCinfoTls.m_2b4 = m_saved;
     }
 };
 struct C9FA20_Alloc
 {
     void* __thiscall Game_DoHeapAlloc(unsigned int size);
 };
-extern C9FA20_Alloc DAT_011f6238;
+extern C9FA20_Alloc g_memoryManager_011f6238_2;
 struct C9FA20_Array
 {
     void* m_data;
@@ -1236,7 +1236,7 @@ struct C9FA20_Data
 
     static __forceinline void* operator new(unsigned int size)
     {
-        unsigned char* p = static_cast<unsigned char*>(DAT_011f6238.Game_DoHeapAlloc(size + 0x10));
+        unsigned char* p = static_cast<unsigned char*>(g_memoryManager_011f6238_2.Game_DoHeapAlloc(size + 0x10));
         unsigned char offset = (unsigned char)(0x10 - ((unsigned int)p & 0xf));
         p += offset;
         p[-1] = offset;
@@ -1265,7 +1265,7 @@ struct C9FA20_Owner
 
 // The former quaternion wrapper binds setInverseMul/normalize to 0x00c66320/0x005611c0,
 // the same methods as hkQuaternion; its single SIMD vector is the quaternion storage.
-extern const __m128 DAT_010c71e0;
+extern const __m128 g_rotationOffset_010c71e0;
 
 __forceinline hkQuaternion::hkQuaternion()
 {}
@@ -1306,7 +1306,7 @@ __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& quat, cons
     hkVector4 qreal;
     qreal.setBroadcast3(quat.getImag());
     hkVector4 q2minus1;
-    q2minus1.m_vComponents = _mm_add_ps(_mm_mul_ps(qreal.m_vComponents, qreal.m_vComponents), DAT_010c71e0);
+    q2minus1.m_vComponents = _mm_add_ps(_mm_mul_ps(qreal.m_vComponents, qreal.m_vComponents), g_rotationOffset_010c71e0);
     hkVector4 ret;
     ret.setMul4(q2minus1, direction);
     hkVector4 imagDotDir;
@@ -1394,7 +1394,7 @@ class RigidMotionBaseDAD
 class RigidMotionDAD : public RigidMotionBaseDAD
 {
   public:
-    void FUN_00c8d170(const hkVector4& arPos);
+    void SetPosition(const hkVector4& arPos);
     void bhkRigidBodyT_SetPosition(const hkVector4& arPos);
 
     hkVector4 m_localTranslation;
@@ -1403,7 +1403,7 @@ class RigidMotionDAD : public RigidMotionBaseDAD
 // Preserve stack protection for the shared quaternion's scalar storage.
 #pragma strict_gs_check(push, on)
 // @fnv 0x00cb3480
-// src: XBOX_PDB 0x00cb3480
+// src: XBOX_RETAIL_PDB 0x00cb3480
 // pdb: bhkRigidBodyT::SetPosition | bhkRigidBodyT.obj | retail, upstream name already matches, high
 // pdb params: arPos
 // pdb locals: pb, hkp, hkq
@@ -1417,7 +1417,7 @@ void RigidMotionDAD::bhkRigidBodyT_SetPosition(const hkVector4& arPos)
         newPosition.SetRotatedDirection(rotation, m_localTranslation);
         hkVector4 worldPosition;
         worldPosition.setAdd4(newPosition, arPos);
-        FUN_00c8d170(worldPosition);
+        SetPosition(worldPosition);
     }
 }
 

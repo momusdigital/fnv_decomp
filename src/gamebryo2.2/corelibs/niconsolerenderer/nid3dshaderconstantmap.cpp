@@ -25,7 +25,7 @@ public:
     EffectLink* Head() const { return lights; }
     LightObject* Next(EffectLink*& iter) const;
     void DispelAllEffects();
-    float FUN_00405c00(int, int, int);
+    float GetTotalMagnitude(int, int, int);
     int count();
 };
 
@@ -272,11 +272,11 @@ template <class T> class ShaderConstantEntryArray
 };
 
 
-extern NiPoint3 DAT_011f474c;
+extern NiPoint3 g_kWorldPositionOffset;
 
 #include "../../../../include/NiColor.h"
 // 0x00e82b40 passes four-float shader constants to the matrix/vector helpers, not Havok vectors.
-struct ShaderFloat4View_00e82b40 { float x, y, z, w; };
+struct NiD3DShaderConstantMap_ShaderFloat4View { float x, y, z, w; };
 // @fnv 0x00e87200
 void NiD3DShaderConstantMap::ResetShaderConstantMap()
 {
@@ -302,9 +302,9 @@ void BuildTransformMatrix(float* afOutMatrix, const NiMatrix3& r, const NiPoint3
     afOutMatrix[9] = r.m_pEntry[1][2] * afScale;
     afOutMatrix[10] = r.m_pEntry[2][2] * afScale;
     afOutMatrix[11] = 0;
-    afOutMatrix[12] = atTranslation.x - DAT_011f474c.x;
-    afOutMatrix[13] = atTranslation.y - DAT_011f474c.y;
-    afOutMatrix[14] = atTranslation.z - DAT_011f474c.z;
+    afOutMatrix[12] = atTranslation.x - g_kWorldPositionOffset.x;
+    afOutMatrix[13] = atTranslation.y - g_kWorldPositionOffset.y;
+    afOutMatrix[14] = atTranslation.z - g_kWorldPositionOffset.z;
     afOutMatrix[15] = 1;
 }
 
@@ -379,7 +379,7 @@ unsigned int NiD3DShaderConstantMap::ConfigureShaderConstantMap(
 
 unsigned int __cdecl NiShaderConstantMap_LookUpPredefinedMappingType_(unsigned int, unsigned int);
 // @fnv 0x00a9c0a0
-// src: COMMUNITY 0x00a9c0a0
+// src: XBOX_RETAIL_PDB 0x00a9c0a0
 // pdb: NiShaderConstantMap::LookUpPredefinedMappingType | NiShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pszMapping
 // pdb locals: uiNumRegisters, uiMappingID
@@ -391,18 +391,18 @@ unsigned int __cdecl NiShaderConstantMap_LookUpPredefinedMappingType(const char*
     return 0;
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiD3DShaderConstantMap_ms_RTTI; // src: XBOX_RETAIL_PDB 0x0126f7c4 (old: g_0126f7c4)
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiD3DShaderConstantMap_ms_RTTI; // src: XBOX_RETAIL_PDB 0x0126f7c4 (old: g_0126f7c4)
 // @fnv 0x00b7e400
 // src: COMMUNITY 0x00b7e400
-GlobalObjectO2_00a7b610* __cdecl NiD3DShaderConstantMap_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl NiD3DShaderConstantMap_GetRTTI()
 {
     return &NiD3DShaderConstantMap_ms_RTTI;
 }
 
 void __fastcall UpdateMatrix(void*);
 // @fnv 0x00bc5c20
-// src: COMMUNITY 0x00bc5c20
+// src: XBOX_DEBUG_PDB 0x00bc5c20
 // pdb: NiTextureTransform::GetMatrix | NiD3DShaderConstantMap.obj | debug, upstream name already matches, high
 char* __fastcall NiTextureTransform_GetMatrix(char* self)
 {
@@ -412,7 +412,7 @@ char* __fastcall NiTextureTransform_GetMatrix(char* self)
 }
 
 // @fnv 0x00e826c0
-// src: COMMUNITY 0x00e826c0
+// src: XBOX_DEBUG_PDB 0x00e826c0
 // pdb: NiD3DShaderConstantMap::GetEntryAtIndex | NiD3DShaderConstantMap.obj | debug, upstream name already matches, high
 // pdb params: uiIndex
 void* __fastcall NiD3DShaderConstantMap_GetEntryAtIndex(char* self, int unused, unsigned int i)
@@ -420,10 +420,10 @@ void* __fastcall NiD3DShaderConstantMap_GetEntryAtIndex(char* self, int unused, 
     return (*(void***)(self + 0x10))[i];
 }
 
-extern unsigned char DAT_011f5fb4[];
+extern unsigned char g_aucShaderConstantAttribTable[];
 bool __cdecl LookupShaderConstantMapping(unsigned int, void*&);
 unsigned int __cdecl GetAttributeTypeForMapping(void*, unsigned int*, unsigned int*);
-// Looks up the entry's key, stores a byte from DAT_011f5fb4 indexed by the result into flags, and on success stores the pointer and y into p10 and v20.
+// Looks up the entry's key, stores a byte from g_aucShaderConstantAttribTable indexed by the result into flags, and on success stores the pointer and y into p10 and v20.
 // @fnv 0x00e82ac0
 // pdb: NiD3DShaderConstantMap::SetupObjectEntry | NiD3DShaderConstantMap.obj | retail, object-file run extension, low
 // pdb params: pkEntry
@@ -437,7 +437,7 @@ unsigned int __stdcall UpdateEntryFromKey(NiShaderConstantMapEntry* pEntry)
     if (LookupShaderConstantMapping(uiKey, x))
     {
         unsigned int idx = GetAttributeTypeForMapping(x, &y, &z);
-        pEntry->m_uiFlags = (pEntry->m_uiFlags & 0xffffff00) | DAT_011f5fb4[idx];
+        pEntry->m_uiFlags = (pEntry->m_uiFlags & 0xffffff00) | g_aucShaderConstantAttribTable[idx];
         if (x)
         {
             *(void**)&pEntry->m_uiInternal = x;
@@ -448,18 +448,19 @@ unsigned int __stdcall UpdateEntryFromKey(NiShaderConstantMapEntry* pEntry)
     return 0x40;
 }
 
-void __fastcall FUN_00e81c00(void*);
-void __cdecl __Dummy_00b6fef0(void*, unsigned int);
+void __fastcall NiShaderConstantMapEntry_View(void*);
+void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
 // @fnv 0x00e83630
-void* __fastcall FUN_00e83630(void* self, int unused, unsigned int flags)
+// src: EXE 0x00e83630
+void* __fastcall ScalarDeletingDestructor(void* self, int unused, unsigned int flags)
 {
-    FUN_00e81c00(self);
+    NiShaderConstantMapEntry_View(self);
     if (flags & 1)
-        __Dummy_00b6fef0(self, 0x38);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(self, 0x38);
     return self;
 }
 
-struct FUN_00e84b60_prog
+struct NiD3DShaderConstantMap_prog
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -495,11 +496,11 @@ struct FUN_00e84b60_prog
 const void* __stdcall GetConstantData(void*);
 // Looks up data for entry via GetConstantData and, if found, calls prog->SetConstant with it, returning 0 on success, 1 if no data, or 0x50 on failure.
 // @fnv 0x00e84b60
-// src: COMMUNITY 0x00e84b60
+// src: XBOX_RETAIL_PDB 0x00e84b60
 // pdb: NiD3DShaderConstantMap::SetConstantConstant | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pkShaderProgram, pkEntry, uiPass
 // pdb locals: pvData
-unsigned int __stdcall NiD3DShaderConstantMap_SetConstantConstant(FUN_00e84b60_prog* pkShaderProgram, void* pkEntry, unsigned int uiPass)
+unsigned int __stdcall NiD3DShaderConstantMap_SetConstantConstant(NiD3DShaderConstantMap_prog* pkShaderProgram, void* pkEntry, unsigned int uiPass)
 {
     const void* pvData = GetConstantData(pkEntry);
     if (!pvData)
@@ -709,20 +710,21 @@ unsigned int __cdecl NiShaderConstantMap_LookUpPredefinedMappingType_(unsigned i
     }
 }
 
-extern long DAT_011f4400;
-struct FUN_00a9beb0
+extern long ms_lObjectCount_011f4400;
+struct NiRefObject_View
 {
     unsigned int a, b;
-    virtual ~FUN_00a9beb0();
+    virtual ~NiRefObject_View();
     static void operator delete(void* p, unsigned int n);
 };
 // @fnv 0x00a9beb0
-FUN_00a9beb0::~FUN_00a9beb0()
+// src: EXE 0x00a9beb0
+NiRefObject_View::~NiRefObject_View()
 {
-    InterlockedDecrement(&DAT_011f4400);
+    InterlockedDecrement(&ms_lObjectCount_011f4400);
 }
 
-extern "C" char DAT_010f003c;
+extern "C" char NiTObjectArray_V_NiPointer_VNiShaderConstantMapEntry_vtable;
 struct ShaderMapBase : NiShaderConstantMap
 {
     ShaderMapBase(unsigned int);
@@ -738,25 +740,26 @@ struct ShaderMapArray
         size = 0;
         count = 0;
         entries = 0;
-        vtable = &DAT_010f003c;
+        vtable = &NiTObjectArray_V_NiPointer_VNiShaderConstantMapEntry_vtable;
     }
     ~ShaderMapArray();
     void NiTObjectArray_NiPointer_NiShaderConstantMapEntry_RemoveAll();
 };
-struct FUN_00b7e330 : ShaderMapBase
+struct NiD3DShaderConstantMap_View : ShaderMapBase
 {
     ShaderMapArray activeEntries, definedEntries;
     unsigned char enabled, unk2d, unk2e, unk2f;
     unsigned int unk30, unk34, unk38, unk3c, unk40;
-    FUN_00b7e330(unsigned int, unsigned int);
+    NiD3DShaderConstantMap_View(unsigned int, unsigned int);
     void NiD3DShaderConstantMap_SetD3DRenderer(unsigned int);
     virtual void MapVirtual();
 };
-// Constructs a shader map by initializing base state, calling FUN_00e81d00 with mapId, and preparing activeEntries.
+// Constructs a shader map by initializing base state, calling SetD3DRenderer with mapId, and preparing activeEntries.
 // @fnv 0x00b7e330
+// src: XBOX_RETAIL_PDB 0x00b7e330
 // pdb: NiD3DShaderConstantMap::NiD3DShaderConstantMap | NiXenonFragmentShader.obj | retail, call graph, medium
 // pdb params: pkRenderer, eType
-FUN_00b7e330::FUN_00b7e330(unsigned int mapId, unsigned int initMode)
+NiD3DShaderConstantMap_View::NiD3DShaderConstantMap_View(unsigned int mapId, unsigned int initMode)
     : ShaderMapBase(initMode), activeEntries(), definedEntries(), unk30(0), unk34(0), unk38(0), unk3c(0), unk40(0)
 {
     enabled = 1;
@@ -764,9 +767,9 @@ FUN_00b7e330::FUN_00b7e330(unsigned int mapId, unsigned int initMode)
     activeEntries.NiTObjectArray_NiPointer_NiShaderConstantMapEntry_RemoveAll();
 }
 
-extern unsigned int DAT_011f5f90[];
+extern unsigned int g_auiShaderConstantObjectTypeTable[];
 
-struct FUN_00e81d70_t
+struct NiD3DShaderConstantMap_AddEntry_Class
 {
     virtual void v0();
     virtual void v1();
@@ -816,7 +819,7 @@ struct FUN_00e81d70_t
 // pdb note: debug build links it to NiD3DShaderConstantMap::~NiD3DShaderConstantMap
 // pdb params: pkOut, pkM1, pkM2
 // pdb locals: c, b, a
-unsigned int FUN_00e81d70_t::NiD3DShaderConstantMap_AddEntry(const char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
+unsigned int NiD3DShaderConstantMap_AddEntry_Class::NiD3DShaderConstantMap_AddEntry(const char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
                                           unsigned int uiShaderRegister, unsigned int uiRegisterCount,
                                           const char* pszVariableName, unsigned int uiConstantDataSize,
                                           unsigned int uiDataStride, const void* pvDataSource, bool bCopyData)
@@ -844,7 +847,7 @@ unsigned int FUN_00e81d70_t::NiD3DShaderConstantMap_AddEntry(const char* pszKey,
         m_uiErrorCode = AddRegisterEntry(pszKey, uiFlags, uiExtra, uiShaderRegister, uiRegisterCount, pszVariableName);
     else if (uiType == 0x60000000)
     {
-        unsigned int eObjectType = DAT_011f5f90[(uiFlags >> 8) & 0xff];
+        unsigned int eObjectType = g_auiShaderConstantObjectTypeTable[(uiFlags >> 8) & 0xff];
         m_uiErrorCode = AddNamedRegisterEntry(pszKey, uiShaderRegister, pszVariableName, uiExtra, eObjectType);
     }
     else
@@ -852,7 +855,7 @@ unsigned int FUN_00e81d70_t::NiD3DShaderConstantMap_AddEntry(const char* pszKey,
     return m_uiErrorCode;
 }
 
-struct FUN_00e81f10_shell : public NiD3DShaderConstantMap
+struct AddPredefinedEntry_Class : public NiD3DShaderConstantMap
 {
     unsigned int NiD3DShaderConstantMap_AddPredefinedEntry(char*, unsigned int, unsigned int, char*, unsigned int, unsigned int, void*, bool);
 };
@@ -901,11 +904,11 @@ __forceinline void SetEntryData(NiShaderConstantMapEntry* entry, unsigned int si
 
 // Allocates and fills an entry, copies or references constant data, then passes it to a virtual call and conditionally another.
 // @fnv 0x00e81f10
-// src: COMMUNITY 0x00e81f10
+// src: XBOX_RETAIL_PDB 0x00e81f10
 // pdb: NiD3DShaderConstantMap::AddPredefinedEntry | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pszKey, uiExtra, uiShaderRegister, pszVariableName, uiDataSize, uiDataStride, pvDataSource, bCopyData
 // pdb locals: pkEntry
-unsigned int FUN_00e81f10_shell::NiD3DShaderConstantMap_AddPredefinedEntry(char* pszKey, unsigned int uiExtra, unsigned int uiShaderRegister,
+unsigned int AddPredefinedEntry_Class::NiD3DShaderConstantMap_AddPredefinedEntry(char* pszKey, unsigned int uiExtra, unsigned int uiShaderRegister,
                                               char* pszVariableName, unsigned int uiDataSize,
                                               unsigned int uiDataStride, void* pvDataSource, bool bCopyData)
 {
@@ -944,7 +947,7 @@ unsigned int FUN_00e81f10_shell::NiD3DShaderConstantMap_AddPredefinedEntry(char*
     return self[0x34 / 4];
 }
 
-struct FUN_00e82090_shell : public NiD3DShaderConstantMap
+struct AddAttributeEntry_Class : public NiD3DShaderConstantMap
 {
     unsigned int NiD3DShaderConstantMap_AddAttributeEntry(char*, unsigned int, unsigned int, unsigned int, unsigned int, char*, unsigned int,
                               unsigned int, void*, bool);
@@ -1006,11 +1009,11 @@ struct MapStub
 
 // Creates and populates an entry, optionally sets its buffer, then passes it to ReadEntryData.
 // @fnv 0x00e82090
-// src: COMMUNITY 0x00e82090
+// src: XBOX_RETAIL_PDB 0x00e82090
 // pdb: NiD3DShaderConstantMap::AddAttributeEntry | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pszKey, uiFlags, uiExtra, uiShaderRegister, uiRegisterCount, pszVariableName, uiDataSize, uiDataStride, pvDataSource, bCopyData
 // pdb locals: pkEntry
-unsigned int FUN_00e82090_shell::NiD3DShaderConstantMap_AddAttributeEntry(char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
+unsigned int AddAttributeEntry_Class::NiD3DShaderConstantMap_AddAttributeEntry(char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
                                               unsigned int uiShaderRegister, unsigned int uiRegisterCount,
                                               char* pszVariableName, unsigned int uiDataSize,
                                               unsigned int uiDataStride, void* pvDataSource, bool bCopyData)
@@ -1032,7 +1035,7 @@ unsigned int FUN_00e82090_shell::NiD3DShaderConstantMap_AddAttributeEntry(char* 
 }
 
 #include <string.h>
-struct FUN_00e821e0_shell : public NiD3DShaderConstantMap
+struct AddGlobalEntry_Class : public NiD3DShaderConstantMap
 {
     unsigned int NiD3DShaderConstantMap_AddGlobalEntry(char*, unsigned int, unsigned int, unsigned int, unsigned int, char*, unsigned int,
                               unsigned int, void*, bool);
@@ -1040,7 +1043,7 @@ struct FUN_00e821e0_shell : public NiD3DShaderConstantMap
 
 void* NiMalloc(unsigned int);
 void NiFree(void*);
-extern unsigned int DAT_011f5fc4[];
+extern unsigned int g_auiSCAttributeTypes_011f5fc4[];
 bool __cdecl NiShaderFactory_RegisterGlobalShaderConstant(const NiFixedString&, unsigned int, unsigned int, const void*) throw();
 
 struct ScmMapS
@@ -1082,11 +1085,11 @@ struct ScmMapS
 
 // Creates a NiShaderConstantMapEntry from the given key, flags, register and data, reads its entry data, and on success acquires a global constant entry.
 // @fnv 0x00e821e0
-// src: COMMUNITY 0x00e821e0
+// src: XBOX_RETAIL_PDB 0x00e821e0
 // pdb: NiD3DShaderConstantMap::AddGlobalEntry | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pszKey, uiFlags, uiExtra, uiShaderRegister, uiRegisterCount, pszVariableName, uiDataSize, uiDataStride, pvDataSource, bCopyData
 // pdb locals: pkEntry, eType
-unsigned int FUN_00e821e0_shell::NiD3DShaderConstantMap_AddGlobalEntry(char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
+unsigned int AddGlobalEntry_Class::NiD3DShaderConstantMap_AddGlobalEntry(char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
                                               unsigned int uiShaderRegister, unsigned int uiRegisterCount,
                                               char* pszVariableName, unsigned int uiDataSize,
                                               unsigned int uiDataStride, void* pvDataSource, bool bCopyData)
@@ -1108,24 +1111,24 @@ unsigned int FUN_00e821e0_shell::NiD3DShaderConstantMap_AddGlobalEntry(char* psz
     }
     else
     {
-        unsigned int uiConstantType = DAT_011f5fc4[uiEntryFlags & 0xff];
+        unsigned int uiConstantType = g_auiSCAttributeTypes_011f5fc4[uiEntryFlags & 0xff];
         NiShaderFactory_RegisterGlobalShaderConstant(NiFixedString((const char*)pszKey), uiConstantType, uiDataSize, pvDataSource);
     }
     return m_eErrorCode;
 }
 
-struct FUN_00e823d0_shell : public NiD3DShaderConstantMap
+struct AddOperatorEntry_Class : public NiD3DShaderConstantMap
 {
     unsigned int NiD3DShaderConstantMap_AddOperatorEntry(char*, unsigned int, unsigned int, unsigned int, unsigned int, char*);
 };
 
 // Creates a NiShaderConstantMapEntry from the given parameters, passes it to ReadEntryData, and returns the resulting error code.
 // @fnv 0x00e823d0
-// src: COMMUNITY 0x00e823d0
+// src: XBOX_RETAIL_PDB 0x00e823d0
 // pdb: NiD3DShaderConstantMap::AddOperatorEntry | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pszKey, uiFlags, uiExtra, uiShaderRegister, uiRegisterCount, pszVariableName
 // pdb locals: pkEntry
-unsigned int FUN_00e823d0_shell::NiD3DShaderConstantMap_AddOperatorEntry(char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
+unsigned int AddOperatorEntry_Class::NiD3DShaderConstantMap_AddOperatorEntry(char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
                                               unsigned int uiShaderRegister, unsigned int uiRegisterCount,
                                               char* pszVariableName)
 {
@@ -1143,7 +1146,7 @@ unsigned int FUN_00e823d0_shell::NiD3DShaderConstantMap_AddOperatorEntry(char* p
     return m_eErrorCode;
 }
 
-extern unsigned short DAT_011f5f7c[];
+extern unsigned short g_usConstantTypeFlags_0[];
 
 struct Map311
 {
@@ -1213,7 +1216,7 @@ unsigned int Map311::AddEntry(const char* name, unsigned int index, const char* 
     entry->m_uiShaderRegister = index;
     AssignEntryString(entry->m_kVariableName, alternative);
     entry->m_uiExtra = value;
-    entry->m_uiFlags = DAT_011f5f7c[type] | 0x60000000;
+    entry->m_uiFlags = g_usConstantTypeFlags_0[type] | 0x60000000;
     error = Find(entry);
     if (!error)
     {
@@ -1224,9 +1227,9 @@ unsigned int Map311::AddEntry(const char* name, unsigned int index, const char* 
     return error;
 }
 
-int __cdecl FUN_00aa1360(unsigned int s1, int s2);
+int __cdecl NiStricmp_00aa1360(unsigned int s1, int s2);
 
-class FUN_00e82640_Obj
+class FindEntry_Class
 {
   public:
     int unk00;
@@ -1245,9 +1248,9 @@ class FUN_00e82640_Obj
     NiShaderConstantMapEntry* __thiscall FindEntry(unsigned int name);
 };
 
-// Searches two entry arrays by name using FUN_00aa1360 and returns the matching entry, or 0 if not found.
+// Searches two entry arrays by name using NiStricmp_00aa1360 and returns the matching entry, or 0 if not found.
 // @fnv 0x00e82640
-NiShaderConstantMapEntry* __thiscall FUN_00e82640_Obj::FindEntry(unsigned int name)
+NiShaderConstantMapEntry* __thiscall FindEntry_Class::FindEntry(unsigned int name)
 {
     unsigned int count;
     unsigned int index;
@@ -1265,7 +1268,7 @@ NiShaderConstantMapEntry* __thiscall FUN_00e82640_Obj::FindEntry(unsigned int na
             if (entry != 0)
             {
                 value = (int)entry->m_kKey.m_kHandle;
-                result = FUN_00aa1360(name, value);
+                result = NiStricmp_00aa1360(name, value);
                 if (result == 0)
                 {
                     goto found;
@@ -1285,7 +1288,7 @@ NiShaderConstantMapEntry* __thiscall FUN_00e82640_Obj::FindEntry(unsigned int na
             if (entry != 0)
             {
                 value = (int)entry->m_kKey.m_kHandle;
-                result = FUN_00aa1360(name, value);
+                result = NiStricmp_00aa1360(name, value);
                 if (result == 0)
                 {
                     goto found;
@@ -1300,9 +1303,9 @@ found:
     return entry;
 }
 
-unsigned int __cdecl FUN_00aa1360(const char* s1, const char* s2);
+unsigned int __cdecl NiStricmp_00aa1360(const char* s1, const char* s2);
 
-class FUN_00e82960_cls
+class FindEntryIndex_Class
 {
   public:
     char unk00[0x10];
@@ -1314,7 +1317,7 @@ class FUN_00e82960_cls
 };
 
 // @fnv 0x00e82960
-unsigned int FUN_00e82960_cls::FindEntryIndex(const char* name)
+unsigned int FindEntryIndex_Class::FindEntryIndex(const char* name)
 {
     unsigned int n = count;
     unsigned int i = 0;
@@ -1324,7 +1327,7 @@ unsigned int FUN_00e82960_cls::FindEntryIndex(const char* name)
         if (e != 0)
         {
             const char* key = e->m_kKey.m_kHandle;
-            if (FUN_00aa1360(name, key) == 0)
+            if (NiStricmp_00aa1360(name, key) == 0)
             {
                 return i;
             }
@@ -1333,9 +1336,9 @@ unsigned int FUN_00e82960_cls::FindEntryIndex(const char* name)
     return 0xffffffff;
 }
 
-namespace fnv_00e829b0 {
+namespace fnv_InitShaderConstantEntry {
 unsigned int __cdecl NiShaderConstantMap_LookUpPredefinedMappingType_(unsigned int, unsigned int);
-extern unsigned char DAT_011f5fb4[];
+extern unsigned char g_aucShaderConstantAttribTable[];
 bool __cdecl LookUpShaderConstantType(unsigned int key, unsigned int* type, unsigned int* count);
 extern const unsigned int g_ShaderMatrixDesc0[];
 extern const unsigned int g_ShaderMatrixDesc1[];
@@ -1352,7 +1355,7 @@ unsigned int __stdcall InitShaderConstantEntry(NiShaderConstantMapEntry* apEntry
     unsigned int key = (unsigned int)apEntry->m_kKey.m_kHandle;
     if (!LookUpShaderConstantType(key, &type, &count))
         return 0x40;
-    apEntry->m_uiFlags = (apEntry->m_uiFlags & 0xffffff00) | DAT_011f5fb4[NiShaderConstantMap_LookUpPredefinedMappingType_(type, count)];
+    apEntry->m_uiFlags = (apEntry->m_uiFlags & 0xffffff00) | g_aucShaderConstantAttribTable[NiShaderConstantMap_LookUpPredefinedMappingType_(type, count)];
     if (type == 0)
         return 0x40;
     if (type < 0x45)
@@ -1385,7 +1388,7 @@ unsigned int __stdcall InitShaderConstantEntry(NiShaderConstantMapEntry* apEntry
     }
     return 0;
 }
-}  // namespace fnv_00e829b0
+}  // namespace fnv_InitShaderConstantEntry
 
 struct Matrix
 {
@@ -1406,18 +1409,18 @@ struct Matrix
     float m14;
     float m15;
 };
-extern Matrix DAT_0126f820, DAT_0126f860, DAT_0126f8c0;
-extern ShaderFloat4View_00e82b40 DAT_0126f8a0, DAT_0126f8b0, DAT_0126f900;
+extern Matrix g_afSCMatrixConstants_0126f820, g_kShaderConstantMatrixOperand, g_kShaderConstantMatrixResult;
+extern NiD3DShaderConstantMap_ShaderFloat4View g_afSCVectorConstants_0126f8a0, g_kSCOperandVector, g_kSCOperatorResultVector;
 void __stdcall Multiply(Matrix*, Matrix*, Matrix*);
 void __stdcall Invert(Matrix*, void*, Matrix*);
 void __stdcall Transpose(Matrix*, Matrix*);
-void __stdcall Transform(ShaderFloat4View_00e82b40*, ShaderFloat4View_00e82b40*, void*);
+void __stdcall Transform(NiD3DShaderConstantMap_ShaderFloat4View*, NiD3DShaderConstantMap_ShaderFloat4View*, void*);
 // Computes a matrix or vector constant based on type and mode, applies inverse or transpose in some matrix cases, and passes it to SetConstant.
 // @fnv 0x00e82b40
-// src: COMMUNITY 0x00e82b40
+// src: XBOX_RETAIL_PDB 0x00e82b40
 // pdb: NiD3DShaderConstantMap::PerformOperatorMultiply | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pkShaderProgram, pkEntry, eType1, eType2, bInverse, bTranspose
-unsigned int __stdcall NiD3DShaderConstantMap_PerformOperatorMultiply(FUN_00e84b60_prog* pkShaderProgram, void* pkEntry, unsigned int eType1, unsigned int eType2,
+unsigned int __stdcall NiD3DShaderConstantMap_PerformOperatorMultiply(NiD3DShaderConstantMap_prog* pkShaderProgram, void* pkEntry, unsigned int eType1, unsigned int eType2,
                                     bool bInverse, bool bTranspose)
 {
     switch (eType1)
@@ -1426,42 +1429,42 @@ unsigned int __stdcall NiD3DShaderConstantMap_PerformOperatorMultiply(FUN_00e84b
         switch (eType2)
         {
         case 9:
-            Multiply(&DAT_0126f8c0, &DAT_0126f820, &DAT_0126f860);
+            Multiply(&g_kShaderConstantMatrixResult, &g_afSCMatrixConstants_0126f820, &g_kShaderConstantMatrixOperand);
             if (bInverse)
-                Invert(&DAT_0126f8c0, 0, &DAT_0126f8c0);
+                Invert(&g_kShaderConstantMatrixResult, 0, &g_kShaderConstantMatrixResult);
             if (bTranspose)
-                Transpose(&DAT_0126f8c0, &DAT_0126f8c0);
-            return pkShaderProgram->SetConstant(pkEntry, &DAT_0126f8c0, 0) ? 0 : 80;
+                Transpose(&g_kShaderConstantMatrixResult, &g_kShaderConstantMatrixResult);
+            return pkShaderProgram->SetConstant(pkEntry, &g_kShaderConstantMatrixResult, 0) ? 0 : 80;
         case 3:
         case 4: {
             Matrix temp;
-            temp.m0 = DAT_0126f8b0.x * DAT_0126f820.m0;
-            temp.m1 = DAT_0126f820.m1 * DAT_0126f8b0.x;
-            temp.m2 = DAT_0126f820.m2 * DAT_0126f8b0.x;
-            temp.m3 = DAT_0126f820.m3 * DAT_0126f8b0.x;
-            temp.m4 = DAT_0126f820.m4 * DAT_0126f8b0.x;
-            temp.m5 = DAT_0126f820.m5 * DAT_0126f8b0.x;
-            temp.m6 = DAT_0126f820.m6 * DAT_0126f8b0.x;
-            temp.m7 = DAT_0126f820.m7 * DAT_0126f8b0.x;
-            temp.m8 = DAT_0126f820.m8 * DAT_0126f8b0.x;
-            temp.m9 = DAT_0126f820.m9 * DAT_0126f8b0.x;
-            temp.m10 = DAT_0126f820.m10 * DAT_0126f8b0.x;
-            temp.m11 = DAT_0126f820.m11 * DAT_0126f8b0.x;
-            temp.m12 = DAT_0126f820.m12 * DAT_0126f8b0.x;
-            temp.m13 = DAT_0126f820.m13 * DAT_0126f8b0.x;
-            temp.m14 = DAT_0126f820.m14 * DAT_0126f8b0.x;
-            temp.m15 = DAT_0126f820.m15 * DAT_0126f8b0.x;
-            DAT_0126f8c0 = temp;
+            temp.m0 = g_kSCOperandVector.x * g_afSCMatrixConstants_0126f820.m0;
+            temp.m1 = g_afSCMatrixConstants_0126f820.m1 * g_kSCOperandVector.x;
+            temp.m2 = g_afSCMatrixConstants_0126f820.m2 * g_kSCOperandVector.x;
+            temp.m3 = g_afSCMatrixConstants_0126f820.m3 * g_kSCOperandVector.x;
+            temp.m4 = g_afSCMatrixConstants_0126f820.m4 * g_kSCOperandVector.x;
+            temp.m5 = g_afSCMatrixConstants_0126f820.m5 * g_kSCOperandVector.x;
+            temp.m6 = g_afSCMatrixConstants_0126f820.m6 * g_kSCOperandVector.x;
+            temp.m7 = g_afSCMatrixConstants_0126f820.m7 * g_kSCOperandVector.x;
+            temp.m8 = g_afSCMatrixConstants_0126f820.m8 * g_kSCOperandVector.x;
+            temp.m9 = g_afSCMatrixConstants_0126f820.m9 * g_kSCOperandVector.x;
+            temp.m10 = g_afSCMatrixConstants_0126f820.m10 * g_kSCOperandVector.x;
+            temp.m11 = g_afSCMatrixConstants_0126f820.m11 * g_kSCOperandVector.x;
+            temp.m12 = g_afSCMatrixConstants_0126f820.m12 * g_kSCOperandVector.x;
+            temp.m13 = g_afSCMatrixConstants_0126f820.m13 * g_kSCOperandVector.x;
+            temp.m14 = g_afSCMatrixConstants_0126f820.m14 * g_kSCOperandVector.x;
+            temp.m15 = g_afSCMatrixConstants_0126f820.m15 * g_kSCOperandVector.x;
+            g_kShaderConstantMatrixResult = temp;
             if (bInverse)
-                Invert(&DAT_0126f8c0, 0, &DAT_0126f8c0);
+                Invert(&g_kShaderConstantMatrixResult, 0, &g_kShaderConstantMatrixResult);
             if (bTranspose)
-                Transpose(&DAT_0126f8c0, &DAT_0126f8c0);
-            return pkShaderProgram->SetConstant(pkEntry, &DAT_0126f8c0, 0) ? 0 : 80;
+                Transpose(&g_kShaderConstantMatrixResult, &g_kShaderConstantMatrixResult);
+            return pkShaderProgram->SetConstant(pkEntry, &g_kShaderConstantMatrixResult, 0) ? 0 : 80;
         }
         case 7:
         case 10:
-            Transform(&DAT_0126f900, &DAT_0126f8b0, &DAT_0126f820);
-            return pkShaderProgram->SetConstant(pkEntry, &DAT_0126f900, 0) ? 0 : 80;
+            Transform(&g_kSCOperatorResultVector, &g_kSCOperandVector, &g_afSCMatrixConstants_0126f820);
+            return pkShaderProgram->SetConstant(pkEntry, &g_kSCOperatorResultVector, 0) ? 0 : 80;
         }
         break;
     case 7:
@@ -1469,22 +1472,22 @@ unsigned int __stdcall NiD3DShaderConstantMap_PerformOperatorMultiply(FUN_00e84b
         switch (eType2)
         {
         case 9:
-            Transform(&DAT_0126f900, &DAT_0126f8a0, &DAT_0126f860);
-            return pkShaderProgram->SetConstant(pkEntry, &DAT_0126f900, 0) ? 0 : 80;
+            Transform(&g_kSCOperatorResultVector, &g_afSCVectorConstants_0126f8a0, &g_kShaderConstantMatrixOperand);
+            return pkShaderProgram->SetConstant(pkEntry, &g_kSCOperatorResultVector, 0) ? 0 : 80;
         case 3:
         case 4:
-            DAT_0126f900.x = DAT_0126f8a0.x * DAT_0126f8b0.x;
-            DAT_0126f900.y = DAT_0126f8a0.y * DAT_0126f8b0.x;
-            DAT_0126f900.z = DAT_0126f8a0.z * DAT_0126f8b0.x;
-            DAT_0126f900.w = DAT_0126f8a0.w * DAT_0126f8b0.x;
-            return pkShaderProgram->SetConstant(pkEntry, &DAT_0126f900, 0) ? 0 : 80;
+            g_kSCOperatorResultVector.x = g_afSCVectorConstants_0126f8a0.x * g_kSCOperandVector.x;
+            g_kSCOperatorResultVector.y = g_afSCVectorConstants_0126f8a0.y * g_kSCOperandVector.x;
+            g_kSCOperatorResultVector.z = g_afSCVectorConstants_0126f8a0.z * g_kSCOperandVector.x;
+            g_kSCOperatorResultVector.w = g_afSCVectorConstants_0126f8a0.w * g_kSCOperandVector.x;
+            return pkShaderProgram->SetConstant(pkEntry, &g_kSCOperatorResultVector, 0) ? 0 : 80;
         case 7:
         case 10:
-            DAT_0126f900.x = DAT_0126f8a0.x * DAT_0126f8b0.x;
-            DAT_0126f900.y = DAT_0126f8a0.y * DAT_0126f8b0.y;
-            DAT_0126f900.z = DAT_0126f8a0.z * DAT_0126f8b0.z;
-            DAT_0126f900.w = DAT_0126f8a0.w * DAT_0126f8b0.w;
-            return pkShaderProgram->SetConstant(pkEntry, &DAT_0126f900, 0) ? 0 : 80;
+            g_kSCOperatorResultVector.x = g_afSCVectorConstants_0126f8a0.x * g_kSCOperandVector.x;
+            g_kSCOperatorResultVector.y = g_afSCVectorConstants_0126f8a0.y * g_kSCOperandVector.y;
+            g_kSCOperatorResultVector.z = g_afSCVectorConstants_0126f8a0.z * g_kSCOperandVector.z;
+            g_kSCOperatorResultVector.w = g_afSCVectorConstants_0126f8a0.w * g_kSCOperandVector.w;
+            return pkShaderProgram->SetConstant(pkEntry, &g_kSCOperatorResultVector, 0) ? 0 : 80;
         }
     }
     return 1;
@@ -1493,11 +1496,11 @@ unsigned int __stdcall NiD3DShaderConstantMap_PerformOperatorMultiply(FUN_00e84b
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void* __cdecl Object_DispatchCommandFour(unsigned int);
-char* __cdecl FUN_00a5b690(const char*);
-void __cdecl _NiFree_00aa10f0(void*);
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
-void* __cdecl FUN_00ec44d0(void*, const void*, unsigned int);
-extern unsigned int DAT_011f5fc4[];
+char* __cdecl NiGlobalStringTable_AddString(const char*);
+void __cdecl NiFree_00aa10f0(void*);
+void* __cdecl NiMalloc_00aa1070(unsigned int);
+void* __cdecl _memmove_00ec44d0(void*, const void*, unsigned int);
+extern unsigned int g_auiSCAttributeTypes_011f5fc4[];
 
 template <class T> struct ShaderPointer
 {
@@ -1562,7 +1565,7 @@ struct ShaderConstantMap_83650
 
 // Creates a shader constant entry, copies data if requested, passes it to vfn_80, and returns the error code.
 // @fnv 0x00e83650
-// src: COMMUNITY 0x00e83650
+// src: XBOX_RETAIL_PDB 0x00e83650
 // pdb: NiD3DShaderConstantMap::AddConstantEntry | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pszKey, uiFlags, uiExtra, uiShaderRegister, uiRegisterCount, pszVariableName, uiDataSize, uiDataStride, pvDataSource, bCopyData
 // pdb locals: pkEntry
@@ -1577,7 +1580,7 @@ unsigned int ShaderConstantMap_83650::NiD3DShaderConstantMap_AddConstantEntry(co
     if (!pszKey)
         name = NiGlobalStringTable::ms_pcEmptyString;
     else
-        name = FUN_00a5b690(pszKey);
+        name = NiGlobalStringTable_AddString(pszKey);
     if (entry->m_kKey.m_kHandle != name)
     {
         if (name != NiGlobalStringTable::ms_pcEmptyString)
@@ -1606,7 +1609,7 @@ unsigned int ShaderConstantMap_83650::NiD3DShaderConstantMap_AddConstantEntry(co
         uiFlags |= 9;
     entry->m_uiFlags = uiFlags;
 
-    if (!(uiDataSize & 3) && uiDataStride == 4 && DAT_011f5fc4[uiFlags & 255] != 1 && DAT_011f5fc4[uiFlags & 255] != 3)
+    if (!(uiDataSize & 3) && uiDataStride == 4 && g_auiSCAttributeTypes_011f5fc4[uiFlags & 255] != 1 && g_auiSCAttributeTypes_011f5fc4[uiFlags & 255] != 3)
     {
         if (renderStage == 0)
             uiExtra = uiDataStride - 3;
@@ -1621,7 +1624,7 @@ unsigned int ShaderConstantMap_83650::NiD3DShaderConstantMap_AddConstantEntry(co
     if (!pszVariableName)
         prop = NiGlobalStringTable::ms_pcEmptyString;
     else
-        prop = FUN_00a5b690(pszVariableName);
+        prop = NiGlobalStringTable_AddString(pszVariableName);
     if (entry->m_kVariableName.m_kHandle != prop)
     {
         if (prop != NiGlobalStringTable::ms_pcEmptyString)
@@ -1638,9 +1641,9 @@ unsigned int ShaderConstantMap_83650::NiD3DShaderConstantMap_AddConstantEntry(co
     if (bCopyData)
     {
         entry->m_bOwnData = true;
-        _NiFree_00aa10f0(entry->m_pvDataSource);
-        entry->m_pvDataSource = _NiMalloc_00aa1070(uiDataSize);
-        FUN_00ec44d0(entry->m_pvDataSource, pvDataSource, uiDataSize);
+        NiFree_00aa10f0(entry->m_pvDataSource);
+        entry->m_pvDataSource = NiMalloc_00aa1070(uiDataSize);
+        _memmove_00ec44d0(entry->m_pvDataSource, pvDataSource, uiDataSize);
     }
     else
     {
@@ -1653,105 +1656,106 @@ unsigned int ShaderConstantMap_83650::NiD3DShaderConstantMap_AddConstantEntry(co
     return error;
 }
 
-class GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiFloatsExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5b60 (old: g_011f5b60)
-extern GlobalObjectO2_00a7b610 NiColorExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5b68 (old: g_011f5b68)
+class ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiFloatsExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5b60 (old: g_011f5b60)
+extern ConstructRtti_GlobalObjectO2 NiColorExtraData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5b68 (old: g_011f5b68)
 
 bool __cdecl NiObject_IsExactKindOf(void*, void*);
 
-extern unsigned int DAT_0126f7b0;
-extern unsigned int DAT_0126f7b4[];
-extern float DAT_0126f7cc[];
+extern unsigned int g_uiShaderBoolConstant;
+extern unsigned int g_auiShaderScalarSplat[];
+extern float s_colorBuffer_0126f7cc[];
 extern float s_colorBuffer[];
-extern float DAT_0126f7e0[];
+extern float g_afShaderPaddedMatrix3[];
 
 // Converts extraData fields according to the mapped type, returning a static buffer, pData, or null.
 // @fnv 0x00e83840
+// src: XBOX_RETAIL_PDB 0x00e83840
 // pdb: NiD3DShaderConstantMap::MapAttributeValue | NiD3DShaderConstantMap.obj | retail, call graph, medium
 // pdb params: pkEntry, pkExtra
 // pdb locals: pkBoolED, pkIntED, pkFloatED, uiSize, pfValue, pkFloatsED, pkColorED
 const void* __stdcall GetShaderConstantValue(NiShaderConstantMapEntry* entry, NiExtraData* extraData)
 {
-    int type = DAT_011f5fc4[entry->m_uiFlags & 0xff];
+    int type = g_auiSCAttributeTypes_011f5fc4[entry->m_uiFlags & 0xff];
 
     if (type == 1)
     {
-        DAT_0126f7b0 = static_cast<NiBooleanExtraData*>(extraData)->m_bValue;
-        return &DAT_0126f7b0;
+        g_uiShaderBoolConstant = static_cast<NiBooleanExtraData*>(extraData)->m_bValue;
+        return &g_uiShaderBoolConstant;
     }
     if (type != 2)
     {
         if (type == 3)
         {
             unsigned int val = static_cast<NiIntegerExtraData*>(extraData)->m_iValue;
-            DAT_0126f7b4[0] = val;
-            DAT_0126f7b4[1] = val;
-            DAT_0126f7b4[2] = val;
-            DAT_0126f7b4[3] = val;
-            return DAT_0126f7b4;
+            g_auiShaderScalarSplat[0] = val;
+            g_auiShaderScalarSplat[1] = val;
+            g_auiShaderScalarSplat[2] = val;
+            g_auiShaderScalarSplat[3] = val;
+            return g_auiShaderScalarSplat;
         }
         if (type == 4)
         {
-            DAT_0126f7cc[0] = static_cast<NiFloatExtraData*>(extraData)->m_fValue;
-            DAT_0126f7cc[1] = DAT_0126f7cc[0];
-            DAT_0126f7cc[2] = DAT_0126f7cc[0];
-            DAT_0126f7cc[3] = DAT_0126f7cc[0];
-            return DAT_0126f7cc;
+            s_colorBuffer_0126f7cc[0] = static_cast<NiFloatExtraData*>(extraData)->m_fValue;
+            s_colorBuffer_0126f7cc[1] = s_colorBuffer_0126f7cc[0];
+            s_colorBuffer_0126f7cc[2] = s_colorBuffer_0126f7cc[0];
+            s_colorBuffer_0126f7cc[3] = s_colorBuffer_0126f7cc[0];
+            return s_colorBuffer_0126f7cc;
         }
         if (type == 5)
         {
             const float* pf = static_cast<NiFloatsExtraData*>(extraData)->m_pfValue;
-            DAT_0126f7cc[0] = pf[0];
-            DAT_0126f7cc[1] = pf[1];
-            DAT_0126f7cc[2] = pf[0];
-            DAT_0126f7cc[3] = pf[1];
-            return DAT_0126f7cc;
+            s_colorBuffer_0126f7cc[0] = pf[0];
+            s_colorBuffer_0126f7cc[1] = pf[1];
+            s_colorBuffer_0126f7cc[2] = pf[0];
+            s_colorBuffer_0126f7cc[3] = pf[1];
+            return s_colorBuffer_0126f7cc;
         }
         if (type == 6)
         {
             const float* pf = static_cast<NiFloatsExtraData*>(extraData)->m_pfValue;
-            DAT_0126f7cc[0] = pf[0];
-            DAT_0126f7cc[1] = pf[1];
-            DAT_0126f7cc[2] = pf[2];
-            DAT_0126f7cc[3] = 1.0f;
-            return DAT_0126f7cc;
+            s_colorBuffer_0126f7cc[0] = pf[0];
+            s_colorBuffer_0126f7cc[1] = pf[1];
+            s_colorBuffer_0126f7cc[2] = pf[2];
+            s_colorBuffer_0126f7cc[3] = 1.0f;
+            return s_colorBuffer_0126f7cc;
         }
         if (type == 7)
         {
             if (NiObject_IsExactKindOf(&NiFloatsExtraData_ms_RTTI, extraData))
             {
                 const float* pf = static_cast<NiFloatsExtraData*>(extraData)->m_pfValue;
-                DAT_0126f7cc[0] = pf[0];
-                DAT_0126f7cc[1] = pf[1];
-                DAT_0126f7cc[2] = pf[2];
-                DAT_0126f7cc[3] = pf[3];
-                return DAT_0126f7cc;
+                s_colorBuffer_0126f7cc[0] = pf[0];
+                s_colorBuffer_0126f7cc[1] = pf[1];
+                s_colorBuffer_0126f7cc[2] = pf[2];
+                s_colorBuffer_0126f7cc[3] = pf[3];
+                return s_colorBuffer_0126f7cc;
             }
             if (NiObject_IsExactKindOf(&NiColorExtraData_ms_RTTI, extraData))
             {
-                DAT_0126f7cc[0] = ((const float*)(extraData + 1))[0];
-                DAT_0126f7cc[1] = ((const float*)(extraData + 1))[1];
-                DAT_0126f7cc[2] = ((const float*)(extraData + 1))[2];
-                DAT_0126f7cc[3] = ((const float*)(extraData + 1))[3];
+                s_colorBuffer_0126f7cc[0] = ((const float*)(extraData + 1))[0];
+                s_colorBuffer_0126f7cc[1] = ((const float*)(extraData + 1))[1];
+                s_colorBuffer_0126f7cc[2] = ((const float*)(extraData + 1))[2];
+                s_colorBuffer_0126f7cc[3] = ((const float*)(extraData + 1))[3];
             }
             return s_colorBuffer;
         }
         if (type == 8)
         {
             const float* pf = static_cast<NiFloatsExtraData*>(extraData)->m_pfValue;
-            DAT_0126f7e0[0] = pf[0];
-            DAT_0126f7e0[1] = pf[1];
-            DAT_0126f7e0[2] = pf[2];
-            DAT_0126f7e0[3] = 0.0f;
-            DAT_0126f7e0[4] = pf[3];
-            DAT_0126f7e0[5] = pf[4];
-            DAT_0126f7e0[6] = pf[5];
-            DAT_0126f7e0[7] = 0.0f;
-            DAT_0126f7e0[8] = pf[6];
-            DAT_0126f7e0[9] = pf[7];
-            DAT_0126f7e0[10] = pf[8];
-            DAT_0126f7e0[11] = 0.0f;
-            return DAT_0126f7e0;
+            g_afShaderPaddedMatrix3[0] = pf[0];
+            g_afShaderPaddedMatrix3[1] = pf[1];
+            g_afShaderPaddedMatrix3[2] = pf[2];
+            g_afShaderPaddedMatrix3[3] = 0.0f;
+            g_afShaderPaddedMatrix3[4] = pf[3];
+            g_afShaderPaddedMatrix3[5] = pf[4];
+            g_afShaderPaddedMatrix3[6] = pf[5];
+            g_afShaderPaddedMatrix3[7] = 0.0f;
+            g_afShaderPaddedMatrix3[8] = pf[6];
+            g_afShaderPaddedMatrix3[9] = pf[7];
+            g_afShaderPaddedMatrix3[10] = pf[8];
+            g_afShaderPaddedMatrix3[11] = 0.0f;
+            return g_afShaderPaddedMatrix3;
         }
         if (type == 9)
         {
@@ -1759,23 +1763,24 @@ const void* __stdcall GetShaderConstantValue(NiShaderConstantMapEntry* entry, Ni
         }
         if (type == 10)
         {
-            DAT_0126f7cc[0] = ((const float*)(extraData + 1))[0];
-            DAT_0126f7cc[1] = ((const float*)(extraData + 1))[1];
-            DAT_0126f7cc[2] = ((const float*)(extraData + 1))[2];
-            DAT_0126f7cc[3] = ((const float*)(extraData + 1))[3];
-            return DAT_0126f7cc;
+            s_colorBuffer_0126f7cc[0] = ((const float*)(extraData + 1))[0];
+            s_colorBuffer_0126f7cc[1] = ((const float*)(extraData + 1))[1];
+            s_colorBuffer_0126f7cc[2] = ((const float*)(extraData + 1))[2];
+            s_colorBuffer_0126f7cc[3] = ((const float*)(extraData + 1))[3];
+            return s_colorBuffer_0126f7cc;
         }
     }
     return 0;
 }
 
-extern unsigned int DAT_0126f7b0;
-extern unsigned int DAT_0126f7b4[4];
-extern float DAT_0126f7cc[4];
-extern float DAT_0126f7e0[16];
+extern unsigned int g_uiShaderBoolConstant;
+extern unsigned int g_auiShaderScalarSplat[4];
+extern float s_colorBuffer_0126f7cc[4];
+extern float g_afShaderPaddedMatrix3[16];
 
 // Returns entry data directly for some counts, otherwise converts supported values into static buffers.
 // @fnv 0x00e83a90
+// src: XBOX_DEBUG_PDB 0x00e83a90
 // pdb: NiD3DShaderConstantMap::MapConstantValue | NiD3DShaderConstantMap.obj | debug, call graph (shared callers), medium
 // pdb params: pkEntry
 // pdb locals: uiCount, eattributeType, pfValue, piValue
@@ -1783,126 +1788,126 @@ const void* __stdcall GetConstantData(void* apEntry)
 {
     NiShaderConstantMapEntry* entry = static_cast<NiShaderConstantMapEntry*>(apEntry);
     unsigned int count = entry->m_uiDataSize / entry->m_uiDataStride;
-    unsigned int type = reinterpret_cast<const unsigned int*>(DAT_011f5fb4 + 16)[entry->m_uiFlags & 255];
+    unsigned int type = reinterpret_cast<const unsigned int*>(g_aucShaderConstantAttribTable + 16)[entry->m_uiFlags & 255];
     switch (count)
     {
     case 1:
         if (type == 1)
         {
-            DAT_0126f7b0 = *static_cast<const unsigned char*>(entry->m_pvDataSource);
-            return &DAT_0126f7b0;
+            g_uiShaderBoolConstant = *static_cast<const unsigned char*>(entry->m_pvDataSource);
+            return &g_uiShaderBoolConstant;
         }
         if (type == 3)
         {
             unsigned int value = *static_cast<const unsigned int*>(entry->m_pvDataSource);
-            DAT_0126f7b4[0] = value;
-            DAT_0126f7b4[1] = value;
-            DAT_0126f7b4[2] = value;
-            DAT_0126f7b4[3] = value;
-            return DAT_0126f7b4;
+            g_auiShaderScalarSplat[0] = value;
+            g_auiShaderScalarSplat[1] = value;
+            g_auiShaderScalarSplat[2] = value;
+            g_auiShaderScalarSplat[3] = value;
+            return g_auiShaderScalarSplat;
         }
-        DAT_0126f7cc[0] = *static_cast<const float*>(entry->m_pvDataSource);
-        DAT_0126f7cc[1] = DAT_0126f7cc[0];
-        DAT_0126f7cc[2] = DAT_0126f7cc[0];
-        DAT_0126f7cc[3] = DAT_0126f7cc[0];
-        return DAT_0126f7cc;
+        s_colorBuffer_0126f7cc[0] = *static_cast<const float*>(entry->m_pvDataSource);
+        s_colorBuffer_0126f7cc[1] = s_colorBuffer_0126f7cc[0];
+        s_colorBuffer_0126f7cc[2] = s_colorBuffer_0126f7cc[0];
+        s_colorBuffer_0126f7cc[3] = s_colorBuffer_0126f7cc[0];
+        return s_colorBuffer_0126f7cc;
     case 2: {
         if (type == 3)
         {
             const unsigned int* values = static_cast<const unsigned int*>(entry->m_pvDataSource);
-            DAT_0126f7b4[0] = values[0];
-            DAT_0126f7b4[1] = values[1];
-            DAT_0126f7b4[2] = DAT_0126f7b4[0];
-            DAT_0126f7b4[3] = DAT_0126f7b4[1];
-            return DAT_0126f7b4;
+            g_auiShaderScalarSplat[0] = values[0];
+            g_auiShaderScalarSplat[1] = values[1];
+            g_auiShaderScalarSplat[2] = g_auiShaderScalarSplat[0];
+            g_auiShaderScalarSplat[3] = g_auiShaderScalarSplat[1];
+            return g_auiShaderScalarSplat;
         }
         const float* values = static_cast<const float*>(entry->m_pvDataSource);
-        DAT_0126f7cc[0] = values[0];
-        DAT_0126f7cc[1] = values[1];
-        DAT_0126f7cc[2] = DAT_0126f7cc[0];
-        DAT_0126f7cc[3] = DAT_0126f7cc[1];
-        return DAT_0126f7cc;
+        s_colorBuffer_0126f7cc[0] = values[0];
+        s_colorBuffer_0126f7cc[1] = values[1];
+        s_colorBuffer_0126f7cc[2] = s_colorBuffer_0126f7cc[0];
+        s_colorBuffer_0126f7cc[3] = s_colorBuffer_0126f7cc[1];
+        return s_colorBuffer_0126f7cc;
     }
     case 3: {
         const void* data = entry->m_pvDataSource;
         if (type == 3)
         {
             const unsigned int* values = static_cast<const unsigned int*>(data);
-            DAT_0126f7b4[0] = values[0];
-            DAT_0126f7b4[1] = values[1];
-            DAT_0126f7b4[2] = values[2];
-            DAT_0126f7b4[3] = 1;
-            return DAT_0126f7b4;
+            g_auiShaderScalarSplat[0] = values[0];
+            g_auiShaderScalarSplat[1] = values[1];
+            g_auiShaderScalarSplat[2] = values[2];
+            g_auiShaderScalarSplat[3] = 1;
+            return g_auiShaderScalarSplat;
         }
         const float* values = static_cast<const float*>(entry->m_pvDataSource);
-        DAT_0126f7cc[0] = values[0];
-        DAT_0126f7cc[1] = values[1];
-        DAT_0126f7cc[2] = values[2];
-        DAT_0126f7cc[3] = 1.0f;
-        return DAT_0126f7cc;
+        s_colorBuffer_0126f7cc[0] = values[0];
+        s_colorBuffer_0126f7cc[1] = values[1];
+        s_colorBuffer_0126f7cc[2] = values[2];
+        s_colorBuffer_0126f7cc[3] = 1.0f;
+        return s_colorBuffer_0126f7cc;
     }
     case 4:
     case 16:
         return entry->m_pvDataSource;
     case 8: {
         const float* values = static_cast<const float*>(entry->m_pvDataSource);
-        DAT_0126f7e0[0] = values[0];
-        DAT_0126f7e0[1] = values[1];
-        DAT_0126f7e0[2] = values[2];
-        DAT_0126f7e0[3] = values[3];
-        DAT_0126f7e0[4] = values[4];
-        DAT_0126f7e0[5] = values[5];
-        DAT_0126f7e0[6] = values[6];
-        DAT_0126f7e0[7] = values[7];
-        DAT_0126f7e0[8] = 0.0f;
-        DAT_0126f7e0[9] = 0.0f;
-        DAT_0126f7e0[10] = 0.0f;
-        DAT_0126f7e0[11] = 0.0f;
-        DAT_0126f7e0[12] = 0.0f;
-        DAT_0126f7e0[13] = 0.0f;
-        DAT_0126f7e0[14] = 0.0f;
-        DAT_0126f7e0[15] = 0.0f;
-        return DAT_0126f7e0;
+        g_afShaderPaddedMatrix3[0] = values[0];
+        g_afShaderPaddedMatrix3[1] = values[1];
+        g_afShaderPaddedMatrix3[2] = values[2];
+        g_afShaderPaddedMatrix3[3] = values[3];
+        g_afShaderPaddedMatrix3[4] = values[4];
+        g_afShaderPaddedMatrix3[5] = values[5];
+        g_afShaderPaddedMatrix3[6] = values[6];
+        g_afShaderPaddedMatrix3[7] = values[7];
+        g_afShaderPaddedMatrix3[8] = 0.0f;
+        g_afShaderPaddedMatrix3[9] = 0.0f;
+        g_afShaderPaddedMatrix3[10] = 0.0f;
+        g_afShaderPaddedMatrix3[11] = 0.0f;
+        g_afShaderPaddedMatrix3[12] = 0.0f;
+        g_afShaderPaddedMatrix3[13] = 0.0f;
+        g_afShaderPaddedMatrix3[14] = 0.0f;
+        g_afShaderPaddedMatrix3[15] = 0.0f;
+        return g_afShaderPaddedMatrix3;
     }
     case 9: {
         const float* values = static_cast<const float*>(entry->m_pvDataSource);
-        DAT_0126f7e0[0] = values[0];
-        DAT_0126f7e0[1] = values[1];
-        DAT_0126f7e0[2] = values[2];
-        DAT_0126f7e0[3] = 0.0f;
-        DAT_0126f7e0[4] = values[3];
-        DAT_0126f7e0[5] = values[4];
-        DAT_0126f7e0[6] = values[5];
-        DAT_0126f7e0[7] = 0.0f;
-        DAT_0126f7e0[8] = values[6];
-        DAT_0126f7e0[9] = values[7];
-        DAT_0126f7e0[10] = values[8];
-        DAT_0126f7e0[11] = 0.0f;
-        DAT_0126f7e0[12] = 0.0f;
-        DAT_0126f7e0[13] = 0.0f;
-        DAT_0126f7e0[14] = 0.0f;
-        DAT_0126f7e0[15] = 0.0f;
-        return DAT_0126f7e0;
+        g_afShaderPaddedMatrix3[0] = values[0];
+        g_afShaderPaddedMatrix3[1] = values[1];
+        g_afShaderPaddedMatrix3[2] = values[2];
+        g_afShaderPaddedMatrix3[3] = 0.0f;
+        g_afShaderPaddedMatrix3[4] = values[3];
+        g_afShaderPaddedMatrix3[5] = values[4];
+        g_afShaderPaddedMatrix3[6] = values[5];
+        g_afShaderPaddedMatrix3[7] = 0.0f;
+        g_afShaderPaddedMatrix3[8] = values[6];
+        g_afShaderPaddedMatrix3[9] = values[7];
+        g_afShaderPaddedMatrix3[10] = values[8];
+        g_afShaderPaddedMatrix3[11] = 0.0f;
+        g_afShaderPaddedMatrix3[12] = 0.0f;
+        g_afShaderPaddedMatrix3[13] = 0.0f;
+        g_afShaderPaddedMatrix3[14] = 0.0f;
+        g_afShaderPaddedMatrix3[15] = 0.0f;
+        return g_afShaderPaddedMatrix3;
     }
     case 12: {
         const float* values = static_cast<const float*>(entry->m_pvDataSource);
-        DAT_0126f7e0[0] = values[0];
-        DAT_0126f7e0[1] = values[1];
-        DAT_0126f7e0[2] = values[2];
-        DAT_0126f7e0[3] = values[3];
-        DAT_0126f7e0[4] = values[4];
-        DAT_0126f7e0[5] = values[5];
-        DAT_0126f7e0[6] = values[6];
-        DAT_0126f7e0[7] = values[7];
-        DAT_0126f7e0[8] = values[8];
-        DAT_0126f7e0[9] = values[9];
-        DAT_0126f7e0[10] = values[10];
-        DAT_0126f7e0[11] = values[11];
-        DAT_0126f7e0[12] = 0.0f;
-        DAT_0126f7e0[13] = 0.0f;
-        DAT_0126f7e0[14] = 0.0f;
-        DAT_0126f7e0[15] = 0.0f;
-        return DAT_0126f7e0;
+        g_afShaderPaddedMatrix3[0] = values[0];
+        g_afShaderPaddedMatrix3[1] = values[1];
+        g_afShaderPaddedMatrix3[2] = values[2];
+        g_afShaderPaddedMatrix3[3] = values[3];
+        g_afShaderPaddedMatrix3[4] = values[4];
+        g_afShaderPaddedMatrix3[5] = values[5];
+        g_afShaderPaddedMatrix3[6] = values[6];
+        g_afShaderPaddedMatrix3[7] = values[7];
+        g_afShaderPaddedMatrix3[8] = values[8];
+        g_afShaderPaddedMatrix3[9] = values[9];
+        g_afShaderPaddedMatrix3[10] = values[10];
+        g_afShaderPaddedMatrix3[11] = values[11];
+        g_afShaderPaddedMatrix3[12] = 0.0f;
+        g_afShaderPaddedMatrix3[13] = 0.0f;
+        g_afShaderPaddedMatrix3[14] = 0.0f;
+        g_afShaderPaddedMatrix3[15] = 0.0f;
+        return g_afShaderPaddedMatrix3;
     }
     default:
         if (entry->m_uiDataStride == 4 && (count & 3) == 0)
@@ -1964,7 +1969,7 @@ struct TexConstantMap
 
 // Resolves a texture for a NiShaderConstantMapEntry via cache or geom, looks up its constant data, and calls prog->SetConstant with a size derived from entry->flags.
 // @fnv 0x00e84ba0
-// src: XBOX_PDB 0x00e84ba0
+// src: XBOX_RETAIL_PDB 0x00e84ba0
 // pdb: NiD3DShaderConstantMap::SetAttributeConstant | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pkShaderProgram, pkEntry, pkGeometry, pkSkin, pkPartition, pkBuffData, pkState, pkEffects, kWorld, kWorldBound, uiPass, bGlobal, pkExtraData
 // pdb locals: pkExtra, pvValue, pkShaderData
@@ -2008,7 +2013,7 @@ unsigned int TexConstantMap::NiD3DShaderConstantMap_SetAttributeConstant(TexProg
             return 0x40;
     }
 
-    int type = DAT_011f5fc4[pkEntry->m_uiFlags & 0xff];
+    int type = g_auiSCAttributeTypes_011f5fc4[pkEntry->m_uiFlags & 0xff];
     if (type == 9)
     {
         if (!pkShaderProgram->SetConstant(pkEntry, data, 4))
@@ -2027,97 +2032,97 @@ unsigned int TexConstantMap::NiD3DShaderConstantMap_SetAttributeConstant(TexProg
     return 0;
 }
 
-namespace fnv_00e84d00 {
-extern unsigned int DAT_011f5fc4[];
-extern unsigned int DAT_0126f7b0;
-extern unsigned int DAT_0126f7b4[4];
-extern float DAT_0126f7cc[4];
-extern float DAT_0126f7e0[12];
+namespace fnv_SetGlobalConstant {
+extern unsigned int g_auiSCAttributeTypes_011f5fc4[];
+extern unsigned int g_uiShaderBoolConstant;
+extern unsigned int g_auiShaderScalarSplat[4];
+extern float s_colorBuffer_0126f7cc[4];
+extern float g_afShaderPaddedMatrix3[12];
 
 // For supported uiType values, copies or passes (const float*)pkEntry->m_pConstantData to SetConstant, returning 0x50 if that call fails.
 // @fnv 0x00e84d00
-// src: COMMUNITY 0x00e84d00
+// src: XBOX_RETAIL_PDB 0x00e84d00
 // pdb: NiD3DShaderConstantMap::SetGlobalConstant | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pkShaderProgram, pkEntry, uiPass
 // pdb locals: eResult, pfData
-unsigned int __stdcall NiD3DShaderConstantMap_SetGlobalConstant(FUN_00e84b60_prog* pkShaderProgram, NiShaderConstantMapEntry* pkEntry,
+unsigned int __stdcall NiD3DShaderConstantMap_SetGlobalConstant(NiD3DShaderConstantMap_prog* pkShaderProgram, NiShaderConstantMapEntry* pkEntry,
                                     unsigned int uiPass)
 {
     unsigned int uiResult = 0;
-    unsigned int uiType = DAT_011f5fc4[pkEntry->m_uiFlags & 0xff];
+    unsigned int uiType = g_auiSCAttributeTypes_011f5fc4[pkEntry->m_uiFlags & 0xff];
 
     if (uiType == 1)
     {
-        DAT_0126f7b0 = *(const unsigned char*)(const float*)pkEntry->m_pvDataSource;
-        if (!pkShaderProgram->SetConstant(pkEntry, &DAT_0126f7b0, 0))
+        g_uiShaderBoolConstant = *(const unsigned char*)(const float*)pkEntry->m_pvDataSource;
+        if (!pkShaderProgram->SetConstant(pkEntry, &g_uiShaderBoolConstant, 0))
             uiResult = 0x50;
     }
     else if (uiType == 3)
     {
         unsigned int uiValue = *(const unsigned int*)(const float*)pkEntry->m_pvDataSource;
-        DAT_0126f7b4[0] = uiValue;
-        DAT_0126f7b4[1] = uiValue;
-        DAT_0126f7b4[2] = uiValue;
-        DAT_0126f7b4[3] = uiValue;
-        if (!pkShaderProgram->SetConstant(pkEntry, DAT_0126f7b4, 0))
+        g_auiShaderScalarSplat[0] = uiValue;
+        g_auiShaderScalarSplat[1] = uiValue;
+        g_auiShaderScalarSplat[2] = uiValue;
+        g_auiShaderScalarSplat[3] = uiValue;
+        if (!pkShaderProgram->SetConstant(pkEntry, g_auiShaderScalarSplat, 0))
             uiResult = 0x50;
     }
     else if (uiType == 4)
     {
         const float* pVector4 = (const float*)pkEntry->m_pvDataSource;
-        DAT_0126f7cc[0] = pVector4[0];
-        DAT_0126f7cc[1] = DAT_0126f7cc[0];
-        DAT_0126f7cc[2] = DAT_0126f7cc[0];
-        DAT_0126f7cc[3] = DAT_0126f7cc[0];
-        if (!pkShaderProgram->SetConstant(pkEntry, DAT_0126f7cc, 0))
+        s_colorBuffer_0126f7cc[0] = pVector4[0];
+        s_colorBuffer_0126f7cc[1] = s_colorBuffer_0126f7cc[0];
+        s_colorBuffer_0126f7cc[2] = s_colorBuffer_0126f7cc[0];
+        s_colorBuffer_0126f7cc[3] = s_colorBuffer_0126f7cc[0];
+        if (!pkShaderProgram->SetConstant(pkEntry, s_colorBuffer_0126f7cc, 0))
             uiResult = 0x50;
     }
     else if (uiType == 5)
     {
         const float* pVector4 = (const float*)pkEntry->m_pvDataSource;
-        DAT_0126f7cc[0] = pVector4[0];
-        DAT_0126f7cc[1] = pVector4[1];
-        DAT_0126f7cc[2] = DAT_0126f7cc[0];
-        DAT_0126f7cc[3] = DAT_0126f7cc[1];
-        if (!pkShaderProgram->SetConstant(pkEntry, DAT_0126f7cc, 0))
+        s_colorBuffer_0126f7cc[0] = pVector4[0];
+        s_colorBuffer_0126f7cc[1] = pVector4[1];
+        s_colorBuffer_0126f7cc[2] = s_colorBuffer_0126f7cc[0];
+        s_colorBuffer_0126f7cc[3] = s_colorBuffer_0126f7cc[1];
+        if (!pkShaderProgram->SetConstant(pkEntry, s_colorBuffer_0126f7cc, 0))
             uiResult = 0x50;
     }
     else if (uiType == 6)
     {
         const float* pVector4 = (const float*)pkEntry->m_pvDataSource;
-        DAT_0126f7cc[0] = pVector4[0];
-        DAT_0126f7cc[1] = pVector4[1];
-        DAT_0126f7cc[2] = pVector4[2];
-        DAT_0126f7cc[3] = 1.0f;
-        if (!pkShaderProgram->SetConstant(pkEntry, DAT_0126f7cc, 0))
+        s_colorBuffer_0126f7cc[0] = pVector4[0];
+        s_colorBuffer_0126f7cc[1] = pVector4[1];
+        s_colorBuffer_0126f7cc[2] = pVector4[2];
+        s_colorBuffer_0126f7cc[3] = 1.0f;
+        if (!pkShaderProgram->SetConstant(pkEntry, s_colorBuffer_0126f7cc, 0))
             uiResult = 0x50;
     }
     else if (uiType == 7 || uiType == 10)
     {
         const float* pVector4 = (const float*)pkEntry->m_pvDataSource;
-        DAT_0126f7cc[0] = pVector4[0];
-        DAT_0126f7cc[1] = pVector4[1];
-        DAT_0126f7cc[2] = pVector4[2];
-        DAT_0126f7cc[3] = pVector4[3];
-        if (!pkShaderProgram->SetConstant(pkEntry, DAT_0126f7cc, 0))
+        s_colorBuffer_0126f7cc[0] = pVector4[0];
+        s_colorBuffer_0126f7cc[1] = pVector4[1];
+        s_colorBuffer_0126f7cc[2] = pVector4[2];
+        s_colorBuffer_0126f7cc[3] = pVector4[3];
+        if (!pkShaderProgram->SetConstant(pkEntry, s_colorBuffer_0126f7cc, 0))
             uiResult = 0x50;
     }
     else if (uiType == 8)
     {
         const float* pVector4 = (const float*)pkEntry->m_pvDataSource;
-        DAT_0126f7e0[0] = pVector4[0];
-        DAT_0126f7e0[1] = pVector4[1];
-        DAT_0126f7e0[2] = pVector4[2];
-        DAT_0126f7e0[3] = 0.0f;
-        DAT_0126f7e0[4] = pVector4[3];
-        DAT_0126f7e0[5] = pVector4[4];
-        DAT_0126f7e0[6] = pVector4[5];
-        DAT_0126f7e0[7] = 0.0f;
-        DAT_0126f7e0[8] = pVector4[6];
-        DAT_0126f7e0[9] = pVector4[7];
-        DAT_0126f7e0[10] = pVector4[8];
-        DAT_0126f7e0[11] = 0.0f;
-        if (!pkShaderProgram->SetConstant(pkEntry, DAT_0126f7e0, 0))
+        g_afShaderPaddedMatrix3[0] = pVector4[0];
+        g_afShaderPaddedMatrix3[1] = pVector4[1];
+        g_afShaderPaddedMatrix3[2] = pVector4[2];
+        g_afShaderPaddedMatrix3[3] = 0.0f;
+        g_afShaderPaddedMatrix3[4] = pVector4[3];
+        g_afShaderPaddedMatrix3[5] = pVector4[4];
+        g_afShaderPaddedMatrix3[6] = pVector4[5];
+        g_afShaderPaddedMatrix3[7] = 0.0f;
+        g_afShaderPaddedMatrix3[8] = pVector4[6];
+        g_afShaderPaddedMatrix3[9] = pVector4[7];
+        g_afShaderPaddedMatrix3[10] = pVector4[8];
+        g_afShaderPaddedMatrix3[11] = 0.0f;
+        if (!pkShaderProgram->SetConstant(pkEntry, g_afShaderPaddedMatrix3, 0))
             uiResult = 0x50;
     }
     else if (uiType == 9)
@@ -2128,7 +2133,7 @@ unsigned int __stdcall NiD3DShaderConstantMap_SetGlobalConstant(FUN_00e84b60_pro
     }
     return uiResult;
 }
-}  // namespace fnv_00e84d00
+}  // namespace fnv_SetGlobalConstant
 
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 extern "C" double __cdecl cos(double);
@@ -2136,17 +2141,17 @@ extern "C" double __cdecl cos(double);
 class NiMatrix3_ext : public NiMatrix3
 {
   public:
-    NiMatrix3_ext* FUN_004768c0(NiMatrix3_ext*) const;
-    NiMatrix3* FUN_0043f8d0(NiMatrix3*, const NiMatrix3&) const;
-    NiPoint3* FUN_004b4500(NiPoint3*, const NiPoint3&) const;
+    NiMatrix3_ext* NiMatrix3_Transpose(NiMatrix3_ext*) const;
+    NiMatrix3* Multiply_0043f8d0(NiMatrix3*, const NiMatrix3&) const;
+    NiPoint3* Transform_004b4500(NiPoint3*, const NiPoint3&) const;
 };
 
 struct NiRTTI;
-extern const NiRTTI DAT_011f4a98;
+extern const NiRTTI g_kPointLightRTTI_011f4a98;
 bool __cdecl NiObject_IsKindOf(const NiRTTI*, void*);
-void __cdecl FUN_00b71a40(float* d, const NiMatrix3& r, const NiPoint3& t, float s);
+void __cdecl BuildTransformMatrix_00b71a40(float* d, const NiMatrix3& r, const NiPoint3& t, float s);
 void __cdecl NiD3DUtility_GetD3DFromNi_(float* d, const char* t);
-extern const NiPoint3 DAT_011f426c;
+extern const NiPoint3 ZERO_011f426c;
 
 struct StandinLight
 {
@@ -2508,21 +2513,21 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
         float* fData = (float*)apConstantData;
         if (apTargetLight)
         {
-            kWorld.FUN_004b4880(work.lightWorld.Get());
+            kWorld.Invert_004b4880(work.lightWorld.Get());
             if (apTargetLight->m_ucLightType == 3)
             {
                 point.x = (float)(apTargetLight->m_kWorldLocation.x * -1048576.0);
                 point.y = (float)(apTargetLight->m_kWorldLocation.y * -1048576.0);
                 point.z = (float)(apTargetLight->m_kWorldLocation.z * -1048576.0);
                 {
-                    NiPoint3* __restrict r = work.lightWorld.Get().ComputeValue_00524c40(&work.distantModelPosition, point);
+                    NiPoint3* __restrict r = work.lightWorld.Get().position_00524c40(&work.distantModelPosition, point);
                     point = *r;
                 }
             }
             else
             {
                 CopyPointValue(point,
-                               *work.lightWorld.Get().ComputeValue_00524c40(&work.modelPosition, apTargetLight->m_kWorldSpaceTransform.m_Translate));
+                               *work.lightWorld.Get().position_00524c40(&work.modelPosition, apTargetLight->m_kWorldSpaceTransform.m_Translate));
             }
             fData[0] = point.x;
             fData[1] = point.y;
@@ -2593,8 +2598,8 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
                 point = apTargetLight->m_kSpotDirection;
             }
             CopyPointValue(point, *((NiMatrix3_ext*)&kWorld.m_Rotate)
-                                       ->FUN_004768c0(&work.inverseLightRotation.Get())
-                                       ->FUN_004b4500(&work.modelLightDirection, point));
+                                       ->NiMatrix3_Transpose(&work.inverseLightRotation.Get())
+                                       ->Transform_004b4500(&work.modelLightDirection, point));
             fData[0] = point.x;
             fData[1] = point.y;
             fData[2] = point.z;
@@ -2617,7 +2622,7 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
                 point.x = (float)(apTargetLight->m_kWorldLocation.x * -1048576.0);
                 point.y = (float)(apTargetLight->m_kWorldLocation.y * -1048576.0);
                 point.z = (float)(apTargetLight->m_kWorldLocation.z * -1048576.0);
-                FUN_00b71a40((float*)&work.identity, apTargetLight->m_kWorldSpaceTransform.m_Rotate, point, apTargetLight->m_kWorldSpaceTransform.m_fScale);
+                BuildTransformMatrix_00b71a40((float*)&work.identity, apTargetLight->m_kWorldSpaceTransform.m_Rotate, point, apTargetLight->m_kWorldSpaceTransform.m_fScale);
             }
             else
             {
@@ -2632,7 +2637,7 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
     case 13: {
         if (apTargetLight)
         {
-            kWorld.FUN_004b4880(work.inverse.Get());
+            kWorld.Invert_004b4880(work.inverse.Get());
             work.matrix.m[0][3] = work.matrix.m[1][3] = work.matrix.m[2][3] = 0.0f;
             work.matrix.m[3][3] = 1.0f;
             if (apTargetLight->m_ucLightType == 3)
@@ -2643,12 +2648,12 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
                 point.z = (float)(-1048576.0 * apTargetLight->m_kWorldLocation.z);
                 work.lightWorld.Get().m_Translate = point;
                 NiD3DUtility_GetD3DFromNi_((float*)&work.matrix,
-                             (const char*)work.inverse.Get().FUN_0062c250(&work.modelLightWorld.Get(), work.lightWorld.Get()));
+                             (const char*)work.inverse.Get().Multiply_0062c250(&work.modelLightWorld.Get(), work.lightWorld.Get()));
             }
             else
             {
                 NiD3DUtility_GetD3DFromNi_((float*)&work.matrix,
-                             (const char*)work.inverse.Get().FUN_0062c250((NiTransform*)&work.identity, apTargetLight->m_kWorldSpaceTransform));
+                             (const char*)work.inverse.Get().Multiply_0062c250((NiTransform*)&work.identity, apTargetLight->m_kWorldSpaceTransform));
             }
             CopyMatrix(apConstantData, &work.matrix);
             return true;
@@ -2690,7 +2695,7 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
         float* fData = (float*)apConstantData;
         if (apTargetLight)
         {
-            if (NiObject_IsKindOf(&DAT_011f4a98, apTargetLight))
+            if (NiObject_IsKindOf(&g_kPointLightRTTI_011f4a98, apTargetLight))
             {
                 fData[0] = apTargetLight->m_kWorldLocation.x;
                 fData[1] = apTargetLight->m_kWorldLocation.y;
@@ -2717,7 +2722,7 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
         {
             work.matrix.m[0][3] = work.matrix.m[1][3] = work.matrix.m[2][3] = 0.0f;
             work.matrix.m[3][3] = 1.0f;
-            FUN_00b71a40((float*)&work.matrix, apTargetLight->m_kLightRotate, DAT_011f426c, 1.0f);
+            BuildTransformMatrix_00b71a40((float*)&work.matrix, apTargetLight->m_kLightRotate, ZERO_011f426c, 1.0f);
             CopyMatrix(apConstantData, &work.matrix);
             return true;
         }
@@ -2729,11 +2734,11 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
         {
             work.matrix.m[0][3] = work.matrix.m[1][3] = work.matrix.m[2][3] = 0.0f;
             work.matrix.m[3][3] = 1.0f;
-            FUN_00b71a40((float*)&work.matrix,
+            BuildTransformMatrix_00b71a40((float*)&work.matrix,
                          *((NiMatrix3_ext*)&kWorld.m_Rotate)
-                              ->FUN_004768c0(&work.inverseEffectRotation.Get())
-                              ->FUN_0043f8d0(&work.modelEffectRotation.Get(), apTargetLight->m_kLightRotate),
-                         DAT_011f426c, 1.0f);
+                              ->NiMatrix3_Transpose(&work.inverseEffectRotation.Get())
+                              ->Multiply_0043f8d0(&work.modelEffectRotation.Get(), apTargetLight->m_kLightRotate),
+                         ZERO_011f426c, 1.0f);
             CopyMatrix(apConstantData, &work.matrix);
             return true;
         }
@@ -2760,10 +2765,10 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
         float* fData = (float*)apConstantData;
         if (apTargetLight)
         {
-            kWorld.FUN_004b4880(work.inverse.Get());
+            kWorld.Invert_004b4880(work.inverse.Get());
             point = apTargetLight->m_kWorldDirection;
             {
-                NiPoint3* __restrict r = work.inverse.Get().ComputeValue_00524c40(&work.modelDirection, point);
+                NiPoint3* __restrict r = work.inverse.Get().position_00524c40(&work.modelDirection, point);
                 point = *r;
             }
             fData[0] = point.x;
@@ -2808,14 +2813,14 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
         {
             if (apTargetLight->m_bAtten)
             {
-                kWorld.FUN_004b4880(work.inverse.Get());
+                kWorld.Invert_004b4880(work.inverse.Get());
 
                 work.plane = *(LightPlane*)&apTargetLight->m_kPlaneNormal;
-                ((NiMatrix3_ext*)&work.inverse.Get().m_Rotate)->FUN_004b4500(&point, work.plane.normal);
+                ((NiMatrix3_ext*)&work.inverse.Get().m_Rotate)->Transform_004b4500(&point, work.plane.normal);
                 work.scaledAtten.x = work.plane.normal.x * work.plane.distance;
                 work.scaledAtten.y = work.plane.normal.y * work.plane.distance;
                 work.scaledAtten.z = work.plane.normal.z * work.plane.distance;
-                work.inverse.Get().ComputeValue_00524c40(&work.plane.normal, work.scaledAtten);
+                work.inverse.Get().position_00524c40(&work.plane.normal, work.scaledAtten);
                 fData[0] = point.x;
                 fData[1] = point.y;
                 fData[2] = point.z;
@@ -2870,7 +2875,7 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
         {
             work.matrix.m[0][3] = work.matrix.m[1][3] = work.matrix.m[2][3] = 0.0f;
             work.matrix.m[3][3] = 1.0f;
-            FUN_00b71a40((float*)&work.matrix, apTargetLight->m_kLightRotate, apTargetLight->m_kWorldDirection, 1.0f);
+            BuildTransformMatrix_00b71a40((float*)&work.matrix, apTargetLight->m_kLightRotate, apTargetLight->m_kWorldDirection, 1.0f);
             CopyMatrix(apConstantData, &work.matrix);
             return true;
         }
@@ -2882,13 +2887,13 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
         {
             work.matrix.m[0][3] = work.matrix.m[1][3] = work.matrix.m[2][3] = 0.0f;
             work.matrix.m[3][3] = 1.0f;
-            kWorld.FUN_004b4880(work.inverse.Get());
+            kWorld.Invert_004b4880(work.inverse.Get());
             point = apTargetLight->m_kWorldDirection;
-            CopyPoint24(point, *work.inverse.Get().ComputeValue_00524c40(&work.modelWorldDirection, point));
-            FUN_00b71a40((float*)&work.matrix,
+            CopyPoint24(point, *work.inverse.Get().position_00524c40(&work.modelWorldDirection, point));
+            BuildTransformMatrix_00b71a40((float*)&work.matrix,
                          *((NiMatrix3_ext*)&kWorld.m_Rotate)
-                              ->FUN_004768c0(&work.inverseWorldRotation.Get())
-                              ->FUN_0043f8d0(&work.modelWorldRotation.Get(), apTargetLight->m_kLightRotate),
+                              ->NiMatrix3_Transpose(&work.inverseWorldRotation.Get())
+                              ->Multiply_0043f8d0(&work.modelWorldRotation.Get(), apTargetLight->m_kLightRotate),
                          point, 1.0f);
             CopyMatrix(apConstantData, &work.matrix);
             return true;
@@ -2902,7 +2907,7 @@ bool __cdecl FillLightConstantData(void* apConstantData, unsigned int uiConstant
     }
 }
 
-struct S00e85c40_Obj
+struct SetObjectConstant_Class
 {
     virtual void s00();
     virtual void s01();
@@ -2936,8 +2941,8 @@ struct S00e85c40_Obj
     virtual bool s1d(NiShaderConstantMapEntry* t, void* data, int flag);
 };
 
-extern unsigned int DAT_011f5f90[];
-extern char DAT_0126f770;
+extern unsigned int g_auiShaderConstantObjectTypeTable[];
+extern char g_kShaderConstantScratchBuffer;
 unsigned int __cdecl GetLightByType(unsigned int a, unsigned int b, unsigned int c);
 bool __cdecl FillLightConstantData(void* data, unsigned int pitch, void* src, unsigned int fmt, int p3, int p4, int p5,
                                    int p6, int p7, unsigned int p8, int p9, int p10, int p11);
@@ -2949,31 +2954,31 @@ static unsigned int Dbl(unsigned int x)
 
 // Gets a format and dimensions, calls FillLightConstantData with the source and derived pitch, then passes the buffer to obj->s1d.
 // @fnv 0x00e85c40
-// src: COMMUNITY 0x00e85c40
+// src: XBOX_RETAIL_PDB 0x00e85c40
 // pdb: NiD3DShaderConstantMap::SetObjectConstant | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pkShaderProgram, pkEntry, pkGeometry, pkSkin, pkPartition, pkBuffData, pkState, pkEffects, kWorld, kWorldBound, uiPass
 // pdb locals: uiArraySize, eMapping, eResult, uiRegCount, pkDynEffect, uiFloatCount, eType
-int __stdcall NiD3DShaderConstantMap_SetObjectConstant(S00e85c40_Obj* pkShaderProgram, NiShaderConstantMapEntry* pkEntry, int pkGeometry, int pkSkin, int pkPartition, int pkBuffData, int pkState,
+int __stdcall NiD3DShaderConstantMap_SetObjectConstant(SetObjectConstant_Class* pkShaderProgram, NiShaderConstantMapEntry* pkEntry, int pkGeometry, int pkSkin, int pkPartition, int pkBuffData, int pkState,
                            unsigned int pkEffects, int kWorld, int kWorldBound, int uiPass)
 {
     int result = 0;
     unsigned int m18 = pkEntry->m_uiExtra;
     unsigned int idx = ((unsigned char*)&pkEntry->m_uiFlags)[1];
-    unsigned int uiTableEntry = DAT_011f5f90[idx];
+    unsigned int uiTableEntry = g_auiShaderConstantObjectTypeTable[idx];
     unsigned int fmt = GetLightByType(pkEffects, uiTableEntry, m18);
     void* src = *(void**)&pkEntry->m_uiInternal;
     unsigned int w, h;
     if (!GetAttributeTypeForMapping(src, &w, &h))
         return 0x10;
     unsigned int pitch = Dbl(Dbl(Dbl(Dbl(w))));
-    if (!FillLightConstantData(&DAT_0126f770, pitch, src, fmt, pkGeometry, pkSkin, pkPartition, pkBuffData, pkState, pkEffects, kWorld, kWorldBound, uiPass))
+    if (!FillLightConstantData(&g_kShaderConstantScratchBuffer, pitch, src, fmt, pkGeometry, pkSkin, pkPartition, pkBuffData, pkState, pkEffects, kWorld, kWorldBound, uiPass))
         result = 0x60;
-    if (!pkShaderProgram->s1d(pkEntry, &DAT_0126f770, 0))
+    if (!pkShaderProgram->s1d(pkEntry, &g_kShaderConstantScratchBuffer, 0))
         result = 0x50;
     return result;
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     char pad_000[0x5c];
     float large[16];
@@ -2981,16 +2986,16 @@ struct GlobalObjectO2_00a7b610
     float small[4];
 };
 
-// Copies the float data from object into the matching slot of g_0126f7c4 based on the type code and returns that code.
+// Copies the float data from object into the matching slot of NiD3DShaderConstantMap_ms_RTTI based on the type code and returns that code.
 // @fnv 0x00e86a50
-// src: COMMUNITY 0x00e86a50
+// src: XBOX_RETAIL_PDB 0x00e86a50
 // pdb: NiD3DShaderConstantMap::SetupConstantConstantValue | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: uiOperatorNum, pkEntry, uiPass
 // pdb locals: pfData
 unsigned int __stdcall NiD3DShaderConstantMap_SetupConstantConstantValue(unsigned int uiOperatorNum, NiShaderConstantMapEntry* pkEntry, unsigned int uiPass)
 {
     float* source = (float*)pkEntry->m_pvDataSource;
-    unsigned int type = DAT_011f5fc4[pkEntry->m_uiFlags & 0xff];
+    unsigned int type = g_auiSCAttributeTypes_011f5fc4[pkEntry->m_uiFlags & 0xff];
 
     if (type == 3)
     {
@@ -3199,23 +3204,23 @@ int SCConstantMap::NiD3DShaderConstantMap_SetupAttributeConstantValue(unsigned i
     return 0;
 }
 
-typedef NiPointer<NiShaderConstantMapEntry> S_00e86f40_Ptr;
-struct S_00e86f40_Arr
+typedef NiPointer<NiShaderConstantMapEntry> NiTObjectArray_NiShaderConstantMapEntry_SetAt_Ptr;
+struct NiTObjectArray_NiShaderConstantMapEntry_SetAt_Arr
 {
     void* unk00;
-    S_00e86f40_Ptr* m_pBase;
+    NiTObjectArray_NiShaderConstantMapEntry_SetAt_Ptr* m_pBase;
     unsigned short m_usMaxSize;
     unsigned short m_usESize;
     unsigned short m_usElementCount;
     unsigned short m_usGrowBy;
-    void NiTObjectArray_NiShaderConstantMapEntry_SetAt(unsigned int i, const S_00e86f40_Ptr& e);
+    void NiTObjectArray_NiShaderConstantMapEntry_SetAt(unsigned int i, const NiTObjectArray_NiShaderConstantMapEntry_SetAt_Ptr& e);
 };
 
 // @fnv 0x00e86f40
 // src: COMMUNITY 0x00e86f40
-void S_00e86f40_Arr::NiTObjectArray_NiShaderConstantMapEntry_SetAt(unsigned int uiIndex, const S_00e86f40_Ptr& e)
+void NiTObjectArray_NiShaderConstantMapEntry_SetAt_Arr::NiTObjectArray_NiShaderConstantMapEntry_SetAt(unsigned int uiIndex, const NiTObjectArray_NiShaderConstantMapEntry_SetAt_Ptr& e)
 {
-    static const S_00e86f40_Ptr kEmpty;
+    static const NiTObjectArray_NiShaderConstantMapEntry_SetAt_Ptr kEmpty;
     if (uiIndex >= m_usESize)
     {
         m_usESize = (unsigned short)(uiIndex + 1);
@@ -3309,10 +3314,10 @@ void __stdcall CompactEnabledEntries(ShaderEntryArray* pkArray)
     }
 }
 
-extern unsigned int DAT_011f5fc4[];
+extern unsigned int g_auiSCAttributeTypes_011f5fc4[];
 int __cdecl NiShaderFactory_ReportError(int, int, const char*, ...);
 
-struct FUN_00e87220_shell
+struct SetOperatorConstant_Class
 {
     virtual void V00();
     virtual void V01();
@@ -3366,11 +3371,11 @@ struct FUN_00e87220_shell
 
 // Resolves two operand entries, dispatches their evaluation by type, then applies the operator to the shader program and returns the result.
 // @fnv 0x00e87220
-// src: XBOX_PDB 0x00e87220
+// src: XBOX_RETAIL_PDB 0x00e87220
 // pdb: NiD3DShaderConstantMap::SetOperatorConstant | NiD3DShaderConstantMap.obj | retail, string-set bridge, high
 // pdb params: pkShaderProgram, pkEntry, pkGeometry, pkSkin, pkState, pkEffects, kWorld, kWorldBound, uiPass
 // pdb locals: uiEntry1, pkEntry2, uiCheckType1, uiExtra, uiCheckType2, eType2, uiOperator, eType1, uiEntry2, bTranspose, pkEntry1, bInverse
-unsigned int FUN_00e87220_shell::NiD3DShaderConstantMap_SetOperatorConstant(void* pkShaderProgram, NiShaderConstantMapEntry* pkEntry, void* pkGeometry,
+unsigned int SetOperatorConstant_Class::NiD3DShaderConstantMap_SetOperatorConstant(void* pkShaderProgram, NiShaderConstantMapEntry* pkEntry, void* pkGeometry,
                                               const void* pkSkin, const void* pkState, const void* pkEffects,
                                               const void* kWorld, const void* kWorldBound, unsigned int uiPass)
 {
@@ -3389,8 +3394,8 @@ unsigned int FUN_00e87220_shell::NiD3DShaderConstantMap_SetOperatorConstant(void
         return 1;
     }
 
-    unsigned int eType1 = DAT_011f5fc4[pkEntry1->m_uiFlags & 0xff];
-    unsigned int eType2 = DAT_011f5fc4[pkEntry2->m_uiFlags & 0xff];
+    unsigned int eType1 = g_auiSCAttributeTypes_011f5fc4[pkEntry1->m_uiFlags & 0xff];
+    unsigned int eType2 = g_auiSCAttributeTypes_011f5fc4[pkEntry2->m_uiFlags & 0xff];
 
     if ((pkEntry1->m_uiFlags & 0xf0000000) == 0x20000000)
     {
@@ -3475,17 +3480,17 @@ union ScalarScratch
     bool transpose;
     unsigned int integer;
 };
-S83_Matrix* __stdcall D3DXMatrixInverse_00ee6dda(S83_Matrix*, float*, const S83_Matrix*);
-S83_Matrix* __stdcall D3DXMatrixTranspose_00ee6dd4(S83_Matrix*, const S83_Matrix*);
-S83_Matrix* __stdcall D3DXMatrixMultiply_00ee6de0(S83_Matrix*, const S83_Matrix*, const S83_Matrix*);
+S83_Matrix* __stdcall Invert_00ee6dda(S83_Matrix*, float*, const S83_Matrix*);
+S83_Matrix* __stdcall Transpose_00ee6dd4(S83_Matrix*, const S83_Matrix*);
+S83_Matrix* __stdcall Multiply_00ee6de0(S83_Matrix*, const S83_Matrix*, const S83_Matrix*);
 S83_Matrix* __stdcall D3DXMatrixMultiplyTranspose_00ee6dfe(S83_Matrix*, const S83_Matrix*, const S83_Matrix*);
 void __cdecl SetAffineMatrix(S83_Matrix*, const char*, bool, bool, unsigned int);
-extern float DAT_01099378;
+extern float kFloat_4p29497e09;
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl cos(double);
 extern "C" double __cdecl tan(double);
 
-struct Program : FUN_00e84b60_prog
+struct Program : NiD3DShaderConstantMap_prog
 {
     virtual bool SetSkin(NiShaderConstantMapEntry*, void*, unsigned int, void*, void*);
 };
@@ -3539,12 +3544,12 @@ struct Skin
     void* matrices;
 };
 
-extern const char* DAT_011bf65c;
-extern NiPoint3 DAT_011f4998;
-extern unsigned int DAT_011f5f6c;
+extern const char* g_pcShaderExtraDataName;
+extern NiPoint3 g_kColorZero;
+extern unsigned int g_kLightTypeCheckRTTI_011f5f6c;
 struct Light
 {
-    void* FUN_00653290(const unsigned int*);
+    void* GetbhkBlendCollisionObject(const unsigned int*);
 };
 struct LightValue
 {
@@ -4230,7 +4235,7 @@ struct ConstantMap
 };
 // Writes a shader constant (matrix, vector, or scalar) to the program based on the entry type, applying optional inverse or transpose to renderer matrices.
 // @fnv 0x00e83db0
-// src: COMMUNITY 0x00e83db0
+// src: XBOX_RETAIL_PDB 0x00e83db0
 // pdb: NiD3DShaderConstantMap::SetDefinedConstant | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pkShaderProgram, pkEntry, pkGeometry, pkSkin, pkPartition, pkBuffData, pkState, pkEffects, kWorld, kWorldBound, uiPass
 // pdb locals: eResult, uiInternal, bInv, bTrans, kD3DMat, kD3DView, kD3DWorld, kD3DProj, uiBMRegs, pfBoneMatrices, uiRegister, pkTexProp, pkMatrix, pkMap, pkTextureTransform, pkShaderMap, acString, pkMaterial, kColor, kViewMat, kPos, kDir, afData, fTime ...
@@ -4264,9 +4269,9 @@ unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* pkS
         matResult = renderer->world;
         ptr = &matResult;
         if (bInverse)
-            D3DXMatrixInverse_00ee6dda(ptr, 0, ptr);
+            Invert_00ee6dda(ptr, 0, ptr);
         if (bTranspose)
-            D3DXMatrixTranspose_00ee6dd4(ptr, ptr);
+            Transpose_00ee6dd4(ptr, ptr);
         if (!pkShaderProgram->SetConstant(pkEntry, &matResult, 0))
             result = 0x50;
         goto done;
@@ -4284,9 +4289,9 @@ unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* pkS
         matResult = renderer->projection;
         ptr = &matResult;
         if (bInverse)
-            D3DXMatrixInverse_00ee6dda(ptr, 0, ptr);
+            Invert_00ee6dda(ptr, 0, ptr);
         if (bTranspose)
-            D3DXMatrixTranspose_00ee6dd4(ptr, ptr);
+            Transpose_00ee6dd4(ptr, ptr);
         if (!pkShaderProgram->SetConstant(pkEntry, &matResult, 0))
             result = 0x50;
         goto done;
@@ -4304,9 +4309,9 @@ unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* pkS
         matResult = renderer->view;
         ptr = &matResult;
         if (bInverse)
-            D3DXMatrixInverse_00ee6dda(ptr, 0, ptr);
+            Invert_00ee6dda(ptr, 0, ptr);
         if (bTranspose)
-            D3DXMatrixTranspose_00ee6dd4(ptr, ptr);
+            Transpose_00ee6dd4(ptr, ptr);
         if (!pkShaderProgram->SetConstant(pkEntry, &matResult, 0))
             result = 0x50;
         goto done;
@@ -4325,12 +4330,12 @@ unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* pkS
         matA = ((const Renderer*)source)->view;
         source = &((const Renderer*)source)->projection;
         matB = *(const S83_Matrix*)source;
-        D3DXMatrixMultiply_00ee6de0(&matResult, &matA, &matB);
+        Multiply_00ee6de0(&matResult, &matA, &matB);
         ptr = &matResult;
         if (bInverse)
-            D3DXMatrixInverse_00ee6dda(ptr, 0, ptr);
+            Invert_00ee6dda(ptr, 0, ptr);
         if (bTranspose)
-            D3DXMatrixTranspose_00ee6dd4(ptr, ptr);
+            Transpose_00ee6dd4(ptr, ptr);
         if (!pkShaderProgram->SetConstant(pkEntry, &matResult, 0))
             result = 0x50;
         goto done;
@@ -4347,12 +4352,12 @@ unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* pkS
             bTranspose = true;
         matB = renderer->projection;
         matA = renderer->world;
-        D3DXMatrixMultiply_00ee6de0(&matResult, &matB, &matA);
+        Multiply_00ee6de0(&matResult, &matB, &matA);
         ptr = &matResult;
         if (bInverse)
-            D3DXMatrixInverse_00ee6dda(ptr, 0, ptr);
+            Invert_00ee6dda(ptr, 0, ptr);
         if (bTranspose)
-            D3DXMatrixTranspose_00ee6dd4(ptr, ptr);
+            Transpose_00ee6dd4(ptr, ptr);
         if (!pkShaderProgram->SetConstant(pkEntry, &matResult, 0))
             result = 0x50;
         goto done;
@@ -4381,9 +4386,9 @@ unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* pkS
         matResult = renderer->projection;
         ptr = &matResult;
         if (bInverse)
-            D3DXMatrixInverse_00ee6dda(ptr, 0, ptr);
+            Invert_00ee6dda(ptr, 0, ptr);
         if (bTranspose)
-            D3DXMatrixTranspose_00ee6dd4(ptr, ptr);
+            Transpose_00ee6dd4(ptr, ptr);
         if (!pkShaderProgram->SetConstant(pkEntry, &matResult, 0))
             result = 0x50;
         goto done;
@@ -4402,12 +4407,12 @@ unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* pkS
             bTranspose = true;
         matB = renderer->projection;
         matA = renderer->world;
-        D3DXMatrixMultiply_00ee6de0(&matResult, &matB, &matA);
+        Multiply_00ee6de0(&matResult, &matB, &matA);
         ptr = &matResult;
         if (bInverse)
-            D3DXMatrixInverse_00ee6dda(ptr, 0, ptr);
+            Invert_00ee6dda(ptr, 0, ptr);
         if (bTranspose)
-            D3DXMatrixTranspose_00ee6dd4(ptr, ptr);
+            Transpose_00ee6dd4(ptr, ptr);
         if (!pkShaderProgram->SetConstant(pkEntry, &matResult, 0))
             result = 0x50;
         goto done;
@@ -4430,9 +4435,9 @@ unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* pkS
             bTranspose = true;
         ptr = &matResult;
         if (bInverse)
-            D3DXMatrixInverse_00ee6dda(ptr, 0, ptr);
+            Invert_00ee6dda(ptr, 0, ptr);
         if (bTranspose)
-            D3DXMatrixTranspose_00ee6dd4(ptr, ptr);
+            Transpose_00ee6dd4(ptr, ptr);
         if (!pkShaderProgram->SetConstant(pkEntry, &matResult, 0))
             result = 0x50;
         goto done;
@@ -4715,9 +4720,9 @@ unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* pkS
         Material* __restrict m = pkState->material;
         if (!m)
             goto done;
-        vec4.x = DAT_011f4998.x;
-        vec4.y = DAT_011f4998.y;
-        vec4.z = DAT_011f4998.z;
+        vec4.x = g_kColorZero.x;
+        vec4.y = g_kColorZero.y;
+        vec4.z = g_kColorZero.z;
         vec4.w = m->alpha;
         if (!pkShaderProgram->SetConstant(pkEntry, &vec4, 0))
             result = 0x50;
@@ -4789,7 +4794,7 @@ unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* pkS
     case 84:
     case 85:
     case 86: {
-        NiExtraData* extra = ((ShaderExtraDataObject*)pkGeometry)->GetShaderExtraData(NiFixedString(DAT_011bf65c));
+        NiExtraData* extra = ((ShaderExtraDataObject*)pkGeometry)->GetShaderExtraData(NiFixedString(g_pcShaderExtraDataName));
         if (!extra)
             result = 0x10;
         pairScratch.time = static_cast<NiFloatExtraData*>(extra)->m_fValue;
@@ -4852,7 +4857,7 @@ unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* pkS
                     link = link->next;
                     if (light)
                     {
-                        LightValue* lv = (LightValue*)light->FUN_00653290(&DAT_011f5f6c);
+                        LightValue* lv = (LightValue*)light->GetbhkBlendCollisionObject(&g_kLightTypeCheckRTTI_011f5f6c);
                         if (lv)
                         {
                             float brightness = lv->brightness;
@@ -4980,14 +4985,14 @@ unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* pkS
                     {
                         double dimension = (int)scalarTemp.integer;
                         if ((int)scalarTemp.integer < 0)
-                            dimension += DAT_01099378;
+                            dimension += kFloat_4p29497e09;
                         pairScratch.pair.x = (float)dimension;
                     }
                     scalarTemp.integer = t->GetHeight();
                     {
                         double dimension = (int)scalarTemp.integer;
                         if ((int)scalarTemp.integer < 0)
-                            dimension += DAT_01099378;
+                            dimension += kFloat_4p29497e09;
                         pairScratch.pair.y = (float)dimension;
                     }
                 }
@@ -5006,7 +5011,7 @@ done:
 }
 
 #include <math.h>
-namespace fnv_00e85d10 {
+namespace fnv_SetupDefinedConstantValue {
 extern "C" void _ReadWriteBarrier();
 struct __declspec(align(16)) MapMatrix
 {
@@ -5019,9 +5024,9 @@ struct __declspec(align(16)) MapMatrix
     }
 };
 
-extern "C" void __stdcall D3DXMatrixMultiply_00ee6de0(MapMatrix*, const MapMatrix*, const MapMatrix*);
-extern "C" void __stdcall D3DXMatrixInverse_00ee6dda(MapMatrix*, float*, const MapMatrix*);
-extern "C" void __stdcall D3DXMatrixTranspose_00ee6dd4(MapMatrix*, const MapMatrix*);
+extern "C" void __stdcall Multiply_00ee6de0(MapMatrix*, const MapMatrix*, const MapMatrix*);
+extern "C" void __stdcall Invert_00ee6dda(MapMatrix*, float*, const MapMatrix*);
+extern "C" void __stdcall Transpose_00ee6dd4(MapMatrix*, const MapMatrix*);
 void __cdecl SetAffineMatrix(MapMatrix*, const char*, bool, bool, unsigned int);
 struct Renderer
 {
@@ -5675,9 +5680,9 @@ struct Properties
     unsigned int unk0c, unk10;
     Texturing* textures;
 };
-extern NiColor DAT_011f4998;
+extern NiColor g_kColorZero;
 
-extern const char* DAT_011bf65c;
+extern const char* g_pcShaderExtraDataName;
 struct Light
 {
     unsigned int unk000;
@@ -5736,15 +5741,15 @@ struct Light
 class LightObject
 {
   public:
-    Light* FUN_00653290(const void*);
+    Light* GetbhkBlendCollisionObject(const void*);
     static __forceinline Light* Cast(const void* type, LightObject* object)
     {
         if (!object)
             return 0;
-        return object->FUN_00653290(type);
+        return object->GetbhkBlendCollisionObject(type);
     }
 };
-extern const void* g_011f5f6c;
+extern const void* g_kLightTypeCheckRTTI;
 class PointExt : public NiPoint3
 {
   public:
@@ -5777,7 +5782,7 @@ struct ConstantMapView
 };
 // Selects work by entry->mapping, writes to a slot-indexed output region, and returns a status value.
 // @fnv 0x00e85d10
-// src: COMMUNITY 0x00e85d10
+// src: XBOX_RETAIL_PDB 0x00e85d10
 // pdb: NiD3DShaderConstantMap::SetupDefinedConstantValue | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: uiOperatorNum, pkEntry, pkGeometry, pkSkin, pkState, pkEffects, kWorld, kWorldBound
 // pdb locals: uiInternal, bInv, bTrans, kD3DView, kD3DWorld, kD3DProj, kD3DWorldView, pkTexProp, pkMatrix, pkMap, pkTextureTransform, pkShaderMap, pkMaterial, kViewMat, fTime, pkFloatED, fSin, fCos, fTan, kIter, pkLight, kColor
@@ -5799,13 +5804,13 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
         if (mapping == 13 || mapping == 14)
             transpose = true;
         work.a = renderer->projection;
-        reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum] = work.a;
+        reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum] = work.a;
         if (inverse)
-            D3DXMatrixInverse_00ee6dda(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], 0,
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Invert_00ee6dda(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], 0,
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         if (transpose)
-            D3DXMatrixTranspose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum],
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Transpose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum],
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         return 9;
     }
     case 3:
@@ -5819,13 +5824,13 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
         if (mapping == 15 || mapping == 16)
             transpose = true;
         work.a = renderer->view;
-        reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum] = work.a;
+        reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum] = work.a;
         if (inverse)
-            D3DXMatrixInverse_00ee6dda(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], 0,
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Invert_00ee6dda(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], 0,
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         if (transpose)
-            D3DXMatrixTranspose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum],
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Transpose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum],
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         return 9;
     }
     case 5:
@@ -5838,13 +5843,13 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
             inverse = true;
         if (mapping == 17 || mapping == 18)
             transpose = true;
-        reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum] = renderer->world;
+        reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum] = renderer->world;
         if (inverse)
-            D3DXMatrixInverse_00ee6dda(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], 0,
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Invert_00ee6dda(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], 0,
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         if (transpose)
-            D3DXMatrixTranspose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum],
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Transpose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum],
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         return 9;
     }
     case 7:
@@ -5864,14 +5869,14 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
             work.b = *world;
             work.a = *view;
         }
-        D3DXMatrixMultiply_00ee6de0(&work.f, &work.b, &work.a);
-        reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum] = work.f;
+        Multiply_00ee6de0(&work.f, &work.b, &work.a);
+        reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum] = work.f;
         if (inverse)
-            D3DXMatrixInverse_00ee6dda(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], 0,
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Invert_00ee6dda(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], 0,
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         if (transpose)
-            D3DXMatrixTranspose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum],
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Transpose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum],
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         return 9;
     }
     case 9:
@@ -5891,14 +5896,14 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
             work.a = *view;
             work.b = *projection;
         }
-        D3DXMatrixMultiply_00ee6de0(&work.e, &work.a, &work.b);
-        reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum] = work.e;
+        Multiply_00ee6de0(&work.e, &work.a, &work.b);
+        reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum] = work.e;
         if (inverse)
-            D3DXMatrixInverse_00ee6dda(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], 0,
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Invert_00ee6dda(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], 0,
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         if (transpose)
-            D3DXMatrixTranspose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum],
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Transpose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum],
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         return 9;
     }
     case 11:
@@ -5919,15 +5924,15 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
             work.b = *view;
             work.d = *projection;
         }
-        D3DXMatrixMultiply_00ee6de0(&work.c, &work.a, &work.b);
-        D3DXMatrixMultiply_00ee6de0(&work.g, &work.c, &work.d);
-        reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum] = work.g;
+        Multiply_00ee6de0(&work.c, &work.a, &work.b);
+        Multiply_00ee6de0(&work.g, &work.c, &work.d);
+        reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum] = work.g;
         if (inverse)
-            D3DXMatrixInverse_00ee6dda(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], 0,
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Invert_00ee6dda(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], 0,
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         if (transpose)
-            D3DXMatrixTranspose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum],
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Transpose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum],
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         return 9;
     }
     case 25:
@@ -5936,7 +5941,7 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
     case 28: {
         if (!pkSkin)
             return 0;
-        reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum].Identity();
+        reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum].Identity();
         bool inverse = false;
         bool transpose = false;
         if (mapping == 26 || mapping == 28)
@@ -5944,14 +5949,14 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
         if (mapping == 27 || mapping == 28)
             transpose = true;
         work.c = renderer->view;
-        D3DXMatrixMultiply_00ee6de0(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum],
-                     &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], &work.c);
+        Multiply_00ee6de0(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum],
+                     &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], &work.c);
         if (inverse)
-            D3DXMatrixInverse_00ee6dda(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], 0,
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Invert_00ee6dda(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], 0,
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         if (transpose)
-            D3DXMatrixTranspose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum],
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Transpose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum],
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         return 9;
     }
     case 29:
@@ -5960,7 +5965,7 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
     case 32: {
         if (!pkSkin)
             return 0;
-        reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum].Identity();
+        reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum].Identity();
         bool inverse = false;
         bool transpose = false;
         if (mapping == 30 || mapping == 32)
@@ -5969,16 +5974,16 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
             transpose = true;
         work.c = renderer->view;
         work.d = renderer->projection;
-        D3DXMatrixMultiply_00ee6de0(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum],
-                     &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], &work.c);
-        D3DXMatrixMultiply_00ee6de0(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum],
-                     &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], &work.d);
+        Multiply_00ee6de0(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum],
+                     &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], &work.c);
+        Multiply_00ee6de0(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum],
+                     &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], &work.d);
         if (inverse)
-            D3DXMatrixInverse_00ee6dda(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], 0,
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Invert_00ee6dda(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], 0,
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         if (transpose)
-            D3DXMatrixTranspose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum],
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Transpose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum],
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         return 9;
     }
     case 33:
@@ -5998,7 +6003,7 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
     case 99: {
         if (!pkSkin)
             return 0;
-        reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum].Identity();
+        reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum].Identity();
         bool inverse = false;
         bool transpose = false;
         if (mapping == 97 || mapping == 99)
@@ -6007,11 +6012,11 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
             transpose = true;
 
         if (inverse)
-            D3DXMatrixInverse_00ee6dda(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], 0,
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Invert_00ee6dda(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], 0,
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         if (transpose)
-            D3DXMatrixTranspose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum],
-                         &reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum]);
+            Transpose_00ee6dd4(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum],
+                         &reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum]);
         return 9;
     }
     case 37:
@@ -6033,7 +6038,7 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
                     transpose = true;
             }
         }
-        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
+        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
         return 9;
     }
     case 41:
@@ -6055,7 +6060,7 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
                     transpose = true;
             }
         }
-        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
+        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
         return 9;
     }
     case 45:
@@ -6077,7 +6082,7 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
                     transpose = true;
             }
         }
-        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
+        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
         return 9;
     }
     case 49:
@@ -6099,7 +6104,7 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
                     transpose = true;
             }
         }
-        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
+        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
         return 9;
     }
     case 53:
@@ -6121,7 +6126,7 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
                     transpose = true;
             }
         }
-        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
+        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
         return 9;
     }
     case 57:
@@ -6143,7 +6148,7 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
                     transpose = true;
             }
         }
-        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
+        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
         return 9;
     }
     case 61:
@@ -6165,7 +6170,7 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
                     transpose = true;
             }
         }
-        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
+        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
         return 9;
     }
     case 65:
@@ -6187,73 +6192,73 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
                     transpose = true;
             }
         }
-        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&DAT_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
+        SetAffineMatrix(&reinterpret_cast<MapMatrix*>(&g_afSCMatrixConstants_0126f820)[uiOperatorNum], name, inverse, transpose, 4);
         return 9;
     }
     case 73: {
         Material* material = pkState->material;
         if (!material)
             return 0;
-        (&DAT_0126f8a0)[uiOperatorNum].x = DAT_011f4998.r;
-        (&DAT_0126f8a0)[uiOperatorNum].y = DAT_011f4998.g;
-        (&DAT_0126f8a0)[uiOperatorNum].z = DAT_011f4998.b;
-        (&DAT_0126f8a0)[uiOperatorNum].w = material->alpha;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = g_kColorZero.r;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = g_kColorZero.g;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = g_kColorZero.b;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = material->alpha;
         return 10;
     }
     case 74: {
         Material* material = pkState->material;
         if (!material)
             return 0;
-        (&DAT_0126f8a0)[uiOperatorNum].x = DAT_011f4998.r;
-        (&DAT_0126f8a0)[uiOperatorNum].y = DAT_011f4998.g;
-        (&DAT_0126f8a0)[uiOperatorNum].z = DAT_011f4998.b;
-        (&DAT_0126f8a0)[uiOperatorNum].w = material->alpha;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = g_kColorZero.r;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = g_kColorZero.g;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = g_kColorZero.b;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = material->alpha;
         return 10;
     }
     case 75: {
         Material* material = pkState->material;
         if (!material)
             return 0;
-        (&DAT_0126f8a0)[uiOperatorNum].x = material->diffuse.x;
-        (&DAT_0126f8a0)[uiOperatorNum].y = material->diffuse.y;
-        (&DAT_0126f8a0)[uiOperatorNum].z = material->diffuse.z;
-        (&DAT_0126f8a0)[uiOperatorNum].w = material->alpha;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = material->diffuse.x;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = material->diffuse.y;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = material->diffuse.z;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = material->alpha;
         return 10;
     }
     case 76: {
         Material* material = pkState->material;
         if (!material)
             return 0;
-        (&DAT_0126f8a0)[uiOperatorNum].x = material->Specular().x;
-        (&DAT_0126f8a0)[uiOperatorNum].y = material->Specular().y;
-        (&DAT_0126f8a0)[uiOperatorNum].z = material->Specular().z;
-        (&DAT_0126f8a0)[uiOperatorNum].w = material->alpha;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = material->Specular().x;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = material->Specular().y;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = material->Specular().z;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = material->alpha;
         return 10;
     }
     case 77: {
         Material* material = pkState->material;
         if (!material)
             return 0;
-        (&DAT_0126f8a0)[uiOperatorNum].x = material->gloss;
-        (&DAT_0126f8a0)[uiOperatorNum].y = material->gloss;
-        (&DAT_0126f8a0)[uiOperatorNum].z = material->gloss;
-        (&DAT_0126f8a0)[uiOperatorNum].w = material->gloss;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = material->gloss;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = material->gloss;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = material->gloss;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = material->gloss;
         return 10;
     }
     case 78: {
         work.a = renderer->inverseView;
-        (&DAT_0126f8a0)[uiOperatorNum].x = work.a.m[3][0];
-        (&DAT_0126f8a0)[uiOperatorNum].y = work.a.m[3][1];
-        (&DAT_0126f8a0)[uiOperatorNum].z = work.a.m[3][2];
-        (&DAT_0126f8a0)[uiOperatorNum].w = work.a.m[3][3];
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = work.a.m[3][0];
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = work.a.m[3][1];
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = work.a.m[3][2];
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = work.a.m[3][3];
         return 7;
     }
     case 79: {
         work.a = renderer->inverseView;
-        (&DAT_0126f8a0)[uiOperatorNum].x = work.a.m[2][0];
-        (&DAT_0126f8a0)[uiOperatorNum].y = work.a.m[2][1];
-        (&DAT_0126f8a0)[uiOperatorNum].z = work.a.m[2][2];
-        (&DAT_0126f8a0)[uiOperatorNum].w = work.a.m[2][3];
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = work.a.m[2][0];
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = work.a.m[2][1];
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = work.a.m[2][2];
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = work.a.m[2][3];
         return 7;
     }
     case 82:
@@ -6261,69 +6266,69 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
     case 84:
     case 85:
     case 86: {
-        NiExtraData* extra = ((ShaderExtraDataObject*)pkGeometry)->GetShaderExtraData(NiFixedString(DAT_011bf65c));
+        NiExtraData* extra = ((ShaderExtraDataObject*)pkGeometry)->GetShaderExtraData(NiFixedString(g_pcShaderExtraDataName));
         if (!extra)
             return 16;
         float value = static_cast<NiFloatExtraData*>(extra)->m_fValue;
         switch (mapping)
         {
         case 82:
-            (&DAT_0126f8a0)[uiOperatorNum].x = value;
-            (&DAT_0126f8a0)[uiOperatorNum].y = value;
-            (&DAT_0126f8a0)[uiOperatorNum].z = value;
-            (&DAT_0126f8a0)[uiOperatorNum].w = value;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = value;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = value;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = value;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = value;
             return 7;
         case 83: {
             float s = (float)sin(value);
-            (&DAT_0126f8a0)[uiOperatorNum].x = s;
-            (&DAT_0126f8a0)[uiOperatorNum].y = s;
-            (&DAT_0126f8a0)[uiOperatorNum].z = s;
-            (&DAT_0126f8a0)[uiOperatorNum].w = s;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = s;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = s;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = s;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = s;
             return 7;
         }
         case 84: {
             float s = (float)cos(value);
-            (&DAT_0126f8a0)[uiOperatorNum].x = s;
-            (&DAT_0126f8a0)[uiOperatorNum].y = s;
-            (&DAT_0126f8a0)[uiOperatorNum].z = s;
-            (&DAT_0126f8a0)[uiOperatorNum].w = s;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = s;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = s;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = s;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = s;
             return 7;
         }
         case 85: {
             float s = (float)tan(value);
-            (&DAT_0126f8a0)[uiOperatorNum].x = s;
-            (&DAT_0126f8a0)[uiOperatorNum].y = s;
-            (&DAT_0126f8a0)[uiOperatorNum].z = s;
-            (&DAT_0126f8a0)[uiOperatorNum].w = s;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = s;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = s;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = s;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = s;
             return 7;
         }
         case 86:
-            (&DAT_0126f8a0)[uiOperatorNum].x = value;
-            (&DAT_0126f8a0)[uiOperatorNum].y = (float)sin(value);
-            (&DAT_0126f8a0)[uiOperatorNum].z = (float)cos(value);
-            (&DAT_0126f8a0)[uiOperatorNum].w = (float)tan(value);
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = value;
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = (float)sin(value);
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = (float)cos(value);
+            (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = (float)tan(value);
             return 7;
         }
         break;
     }
     case 87: {
-        (&DAT_0126f8a0)[uiOperatorNum].x = 0.0f;
-        (&DAT_0126f8a0)[uiOperatorNum].y = 0.0f;
-        (&DAT_0126f8a0)[uiOperatorNum].z = 0.0f;
-        (&DAT_0126f8a0)[uiOperatorNum].w = 1.0f;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = 0.0f;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = 0.0f;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = 0.0f;
+        (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].w = 1.0f;
         if (pkEffects)
         {
             EffectLink* iter = pkEffects->Head();
             while (iter)
             {
-                Light* light = LightObject::Cast(&g_011f5f6c, reinterpret_cast<LightObject*>(pkEffects->Next(iter)));
+                Light* light = LightObject::Cast(&g_kLightTypeCheckRTTI, reinterpret_cast<LightObject*>(pkEffects->Next(iter)));
                 if (light && light->enabled)
                 {
                     NiPoint3 point;
                     ((PointExt*)&light->ambient)->ScaleTo(&point, light->dimmer);
-                    (&DAT_0126f8a0)[uiOperatorNum].x = (&DAT_0126f8a0)[uiOperatorNum].x + point.x;
-                    (&DAT_0126f8a0)[uiOperatorNum].y = point.y + (&DAT_0126f8a0)[uiOperatorNum].y;
-                    (&DAT_0126f8a0)[uiOperatorNum].z = (&DAT_0126f8a0)[uiOperatorNum].z + point.z;
+                    (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x = (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].x + point.x;
+                    (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y = point.y + (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].y;
+                    (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z = (&g_afSCVectorConstants_0126f8a0)[uiOperatorNum].z + point.z;
                 }
             }
         }
@@ -6333,4 +6338,4 @@ unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(u
     }
     return 0;
 }
-}  // namespace fnv_00e85d10
+}  // namespace fnv_SetupDefinedConstantValue

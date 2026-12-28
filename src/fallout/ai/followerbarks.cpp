@@ -5,6 +5,7 @@
 #include "followerbarks_decls.h"
 #include "../../../include/TESTopic.h"
 // @fnv 0x008d5bc0
+// src: XBOX_DEBUG_PDB 0x008d5bc0
 // pdb: FollowerBarks::ProcessFollowerBarks | FollowerBarks.obj | debug, object-file gap fill, medium
 // pdb locals: bDeleteEntry, nCurrentTime, pHistory, pEntry
 void BarkPlaybackEntry::UpdateBarks()
@@ -13,7 +14,7 @@ void BarkPlaybackEntry::UpdateBarks()
     unsigned int bark = gm_GetTickCount();
     bool remove;
     BarkPlaybackEntry* node;
-    now = reinterpret_cast<BSSimpleList<BGSPerkEntry*>*>(&g_011e0098);
+    now = reinterpret_cast<BSSimpleList<BGSPerkEntry*>*>(&g_timedEntryList);
     while (now)
     {
         node = reinterpret_cast<BarkPlaybackEntry*>(now->GetItem());
@@ -43,11 +44,11 @@ void BarkPlaybackEntry::UpdateBarks()
     }
 }
 
-extern TESForm* __cdecl FUN_00483a00(const char*);
+extern TESForm* __cdecl GetFormByEditorID(const char*);
 
 // Returns the TESTopic form mapped to kind, or null when no form is returned.
 // @fnv 0x008d5910
-// src: XBOX_PDB 0x008d5910
+// src: XBOX_RETAIL_PDB 0x008d5910
 // pdb: FollowerBarks::GetBarkTopicByType | FollowerBarks.obj | retail, string-set bridge, high
 // pdb params: aeBarkType
 TESTopic* __cdecl FollowerBarks_GetBarkTopicByType(unsigned int aeBarkType)
@@ -58,43 +59,43 @@ TESTopic* __cdecl FollowerBarks_GetBarkTopicByType(unsigned int aeBarkType)
         return 0;
         break;
     case 11:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("Wake"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("Wake"));
         break;
     case 0:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("KOed"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("KOed"));
         break;
     case 1:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("KnockedBack"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("KnockedBack"));
         break;
     case 7:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("NoAmmo"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("NoAmmo"));
         break;
     case 8:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("WeaponBroke"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("WeaponBroke"));
         break;
     case 5:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("HealthQuarter"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("HealthQuarter"));
         break;
     case 4:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("HealthHalf"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("HealthHalf"));
         break;
     case 2:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("Crippled"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("Crippled"));
         break;
     case 9:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("WeaponIneffective"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("WeaponIneffective"));
         break;
     case 10:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("UsedDoctorBag"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("UsedDoctorBag"));
         break;
     case 6:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("Crippled"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("Crippled"));
         break;
     case 12:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("FollowersStealthing"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("FollowersStealthing"));
         break;
     case 13:
-        return dynamic_cast<TESTopic*>(FUN_00483a00("Regenerating"));
+        return dynamic_cast<TESTopic*>(GetFormByEditorID("Regenerating"));
     }
     return 0;
 }

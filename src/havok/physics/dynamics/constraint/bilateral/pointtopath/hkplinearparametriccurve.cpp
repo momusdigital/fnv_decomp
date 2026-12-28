@@ -2,7 +2,7 @@
 // src/havok/physics/dynamics/constraint/bilateral/pointtopath/hkplinearparametriccurve.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/pointtopath/hkplinearparametriccurve.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00e47440 FUN_00e47440: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e47440 getPoint: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -61,14 +61,14 @@ struct CurvePointTransformer : public hkpLinearParametricCurve
 
 // Transforms every curve point in place with the supplied hkTransform.
 // @fnv 0x00e47e50
-// src: HAVOK_LIB 0x00e47e50
+// src: XBOX_RETAIL_PDB 0x00e47e50
 // pdb: hkpLinearParametricCurve::transformPoints | hkpLinearParametricCurve.obj | retail, upstream name already matches, high
 // pdb params: transformation
 void CurvePointTransformer::hkpLinearParametricCurve_transformPoints(void const* transformation)
 {
     int pointCount = m_points.m_iElementCount;
     for (int i = 0; i < pointCount; ++i)
-        m_points.m_data[i].setTransformedPos_00c7f640(*static_cast<const hkTransform*>(transformation), m_points.m_data[i]);
+        m_points.m_data[i].SetTransformedPoint_00c7f640(*static_cast<const hkTransform*>(transformation), m_points.m_data[i]);
 }
 
 struct CurveSmoothingSetter : public hkpLinearParametricCurve
@@ -115,7 +115,7 @@ float CurveSmoothingGetter::hkpLinearParametricCurve_getSmoothingFactor() const
 }
 
 
-extern const LocalM128 DAT_010ec7f0;
+extern const LocalM128 ones_010ec7f0;
 
 int __cdecl hkMath_hkFloatToInt(float f);
 
@@ -128,7 +128,7 @@ __forceinline hkSimdReal::hkSimdReal(float f)
 __forceinline void hkVector4::setInterpolate4(const hkVector4& a, const hkVector4& b,
                                             const hkSimdReal& t)
 {
-    const LocalM128 kOneMinusT = _mm_sub_ps(DAT_010ec7f0, t.m_vValue);
+    const LocalM128 kOneMinusT = _mm_sub_ps(ones_010ec7f0, t.m_vValue);
     m_vComponents = _mm_add_ps(_mm_mul_ps(kOneMinusT, a.m_vComponents), _mm_mul_ps(b.m_vComponents, t.m_vValue));
 }
 
@@ -141,7 +141,7 @@ class CurvePointSampler : public hkpLinearParametricCurve
 
 // Selects a point from m_kPoints using t, interpolates with the next point when available, and writes the result to kPointOut.
 // @fnv 0x00e47440
-// src: HAVOK_SRC 0x00e47440
+// src: XBOX_RETAIL_PDB 0x00e47440
 // pdb: hkpLinearParametricCurve::getPoint | hkpLinearParametricCurve.obj | retail, upstream name already matches, high
 // pdb params: t, pointOnCurve
 // pdb locals: dt
@@ -160,10 +160,10 @@ void CurvePointSampler::hkpLinearParametricCurve_getPoint(float t, hkVector4& po
     }
 }
 
-namespace fnv_00e474e0 {
+namespace fnv_getNearestPoint {
 extern int __cdecl hkMath_hkFloatToInt(float f);
 
-extern const LocalM128 DAT_010ec7f0;
+extern const LocalM128 ones_010ec7f0;
 
 static __forceinline float curveDot3(const hkVector4& a, const hkVector4& b)
 {
@@ -200,6 +200,7 @@ struct CurveNearestPoint : public hkpLinearParametricCurve
 
 // Clamps t, walks the point array to find the segment nearest to nearPoint, interpolates pointOnCurve, and adjusts for closed loops.
 // @fnv 0x00e474e0
+// src: XBOX_RETAIL_PDB 0x00e474e0
 // pdb: hkpLinearParametricCurve::getNearestPoint | hkpLinearParametricCurve.obj | retail, vtable slot, high
 // pdb params: t, nearPoint, pointOnCurve
 // pdb locals: nearProjAB
@@ -284,12 +285,12 @@ float CurveNearestPoint::FindNearestPoint(float t, const VectorQ& nearPointValue
     }
     return result;
 }
-}  // namespace fnv_00e474e0
+}  // namespace fnv_getNearestPoint
 
-namespace fnv_00e478d0 {
+namespace fnv_getTangent {
 
 
-extern LocalM128 DAT_010ec7f0;
+extern LocalM128 ones_010ec7f0;
 
 int __cdecl hkMath_hkFloatToInt(hkReal r);
 
@@ -313,7 +314,7 @@ static __forceinline void hkNormalize3(hkVector4& v)
 static __forceinline void hkSetInterpolate4(hkVector4& out, const hkVector4& v0, const hkVector4& v1, hkReal t)
 {
     LocalM128 tt = _mm_set_ps1(t);
-    LocalM128 s = _mm_sub_ps(DAT_010ec7f0, tt);
+    LocalM128 s = _mm_sub_ps(ones_010ec7f0, tt);
     out.m_vComponents = _mm_add_ps(_mm_mul_ps(v1.m_vComponents, tt), _mm_mul_ps(s, v0.m_vComponents));
 }
 
@@ -328,6 +329,7 @@ struct LinearCurveT : public hkpLinearParametricCurve
 
 // Computes the smoothed tangent at parameter t by interpolating between adjacent segment directions and writing the result to tangentOut.
 // @fnv 0x00e478d0
+// src: XBOX_RETAIL_PDB 0x00e478d0
 // pdb: hkpLinearParametricCurve::getTangent | hkpLinearParametricCurve.obj | retail, vtable slot, high
 // pdb params: t, tangent
 // pdb locals: interp
@@ -378,7 +380,7 @@ void LinearCurveT::GetTangent(hkReal t, hkVector4& tangentOut) const
         hkNormalize3(tangent);
     }
 }
-}  // namespace fnv_00e478d0
+}  // namespace fnv_getTangent
 
 int __cdecl hkMath_hkFloatToInt(float f);
 
@@ -388,8 +390,9 @@ class CurveDistanceInterpolator : public hkpLinearParametricCurve
     float GetInterpolatedValue(float t) const;
 };
 
-// Linearly interpolates, or extrapolates past the ends, between entries of m_fClosestPointDistanceSquared.m_data at t using the index from FUN_00cbfef0.
+// Linearly interpolates, or extrapolates past the ends, between entries of m_fClosestPointDistanceSquared.m_data at t using the index from hkMath_hkFloatToInt.
 // @fnv 0x00e47c30
+// src: XBOX_RETAIL_PDB 0x00e47c30
 // pdb: hkpLinearParametricCurve::getLengthFromStart | hkpLinearParametricCurve.obj | retail, vtable slot, high
 // pdb params: t
 float CurveDistanceInterpolator::GetInterpolatedValue(float t) const
@@ -437,6 +440,7 @@ struct CurveHelper : public hkpLinearParametricCurve
 
 // Copies m_kPoints into out, growing out's buffer via the thread memory manager if its capacity is too small.
 // @fnv 0x00e47fa0
+// src: XBOX_RETAIL_PDB 0x00e47fa0
 // pdb: hkpLinearParametricCurve::getPointsToDraw | hkpLinearParametricCurve.obj | retail, vtable slot, high
 // pdb params: pathPoints
 void CurveHelper::CopyPoints(hkArray<hkVector4>& pathPoints) const
@@ -472,12 +476,12 @@ inline void hkVector4::set(float a, float b, float c, float d)
 }
 
 static const float curveZero = 0.0f;
-static const float DAT_01012068 = 1.0f;
+static const float kFloat_1 = 1.0f;
 
 // @fnv 0x00e48030
 hkpLinearParametricCurve::hkpLinearParametricCurve() throw() : m_smoothingFactor(0.01f), m_closedLoop(false)
 {
-    m_dirNotParallelToTangentAlongWholePath.set(curveZero, DAT_01012068, curveZero, curveZero);
+    m_dirNotParallelToTangentAlongWholePath.set(curveZero, kFloat_1, curveZero, curveZero);
 }
 
 
@@ -527,7 +531,7 @@ static __forceinline LinearCurveClone* createCurve()
     ((hkReferencedObject*)chunk)->m_memSizeAndFlags = 0x40;
     return static_cast<LinearCurveClone*>(::new (chunk) hkpLinearParametricCurve);
 }
-template <class T> static __forceinline void arrCopy_e48090(T* dst, int start, const T* src, int n)
+template <class T> static __forceinline void clone_00e48090(T* dst, int start, const T* src, int n)
 {
     for (; start < n; ++start)
     {
@@ -535,7 +539,7 @@ template <class T> static __forceinline void arrCopy_e48090(T* dst, int start, c
     }
 }
 template <class T>
-static __forceinline void copyFromArray_e48090(hkArray<T>& self, Allocator* alloc, const hkArray<T>& a)
+static __forceinline void clone_00e48090_2(hkArray<T>& self, Allocator* alloc, const hkArray<T>& a)
 {
     if ((self.m_iCapacityState & 0x3fffffff) < a.m_iElementCount)
     {
@@ -548,10 +552,10 @@ static __forceinline void copyFromArray_e48090(hkArray<T>& self, Allocator* allo
         self.m_iCapacityState = numBytes / int(sizeof(T));
     }
     self.m_iElementCount = a.m_iElementCount;
-    arrCopy_e48090(self.m_data, 0, a.m_data, self.m_iElementCount);
+    clone_00e48090(self.m_data, 0, a.m_data, self.m_iElementCount);
 }
 // @fnv 0x00e48090
-// src: HAVOK_SRC 0x00e48090
+// src: XBOX_RETAIL_PDB 0x00e48090
 // pdb: hkpLinearParametricCurve::clone | hkpLinearParametricCurve.obj | retail, upstream name already matches, high
 LinearCurveClone* LinearCurveClone::hkpLinearParametricCurve_clone()
 {
@@ -568,7 +572,7 @@ LinearCurveClone* LinearCurveClone::hkpLinearParametricCurve_clone()
     clone->m_dirNotParallelToTangentAlongWholePath.set(curveLane(m_dirNotParallelToTangentAlongWholePath, 0),
                          curveLane(m_dirNotParallelToTangentAlongWholePath, 1),
                          curveLane(m_dirNotParallelToTangentAlongWholePath, 2), 0.0f);
-    copyFromArray_e48090(clone->m_distance,
+    clone_00e48090_2(clone->m_distance,
                          ((CurveThreadMemory*)hkMemoryRouter_getInstance())->m_pThreadAllocator,
                          this->m_distance);
     clone->m_smoothingFactor = this->m_smoothingFactor;
@@ -588,7 +592,7 @@ inline const hkReal& hkVector4::operator()(int i) const
     return reinterpret_cast<const hkReal*>(&m_vComponents)[i];
 }
 
-extern hkVector4 DAT_01268380;
+extern hkVector4 g_kUnitAxisY;
 
 static __forceinline hkReal hkFabs(hkReal r)
 {
@@ -661,7 +665,7 @@ struct LinearCurve : public hkpLinearParametricCurve
 
 // Computes a normalized up vector for the curve at t by crossing or perpendicularizing the tangent against m_kVector4.
 // @fnv 0x00e47cb0
-// src: HAVOK_SRC 0x00e47cb0
+// src: XBOX_RETAIL_PDB 0x00e47cb0
 // pdb: hkpLinearParametricCurve::getBinormal | hkpLinearParametricCurve.obj | retail, upstream name already matches, high
 // pdb params: t, up
 // pdb locals: tangent
@@ -671,7 +675,7 @@ void LinearCurve::hkpLinearParametricCurve_getBinormal(hkReal t, hkVector4& up) 
     const_cast<LinearCurve*>(this)->GetTangentAt(t, reinterpret_cast<VectorQ&>(tangent));
 
     hkVector4& out = up;
-    if (hkDot3(DAT_01268380, tangent) < (double)0.98f)
+    if (hkDot3(g_kUnitAxisY, tangent) < (double)0.98f)
     {
         hkSetCross(out, tangent, m_dirNotParallelToTangentAlongWholePath);
     }

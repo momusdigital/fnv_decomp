@@ -8,6 +8,7 @@ FNV_STATIC_ASSERT(sizeof(NiPixelFormat) == 0x44);
 
 // Initializes the pixel format to an 8-bit palettized format with an index component and three empty components.
 // @fnv 0x00a7cca0
+// src: XBOX_DEBUG_PDB 0x00a7cca0
 // pdb: NiPixelFormat::NiPixelFormat | NiPixelFormat.obj | debug, call graph, medium
 NiPixelFormat::NiPixelFormat()
 {
@@ -374,7 +375,7 @@ extern const NiPixelFormat kBUMPLUMA32;
 
 // Stores the format, bits per pixel, and renderer hint, then maps the format and color masks to a NiPixelFormat constant or marks it unknown.
 // @fnv 0x00a7c9f0
-// src: COMMUNITY 0x00a7c9f0
+// src: XBOX_DEBUG_PDB 0x00a7c9f0
 // pdb: NiPixelFormat::ConvertOldPixelFormat | NiPixelFormat.obj | debug, upstream name already matches, high
 // pdb params: eFormat, ucBPP, auiColorMasks
 // pdb locals: pcInvalidString

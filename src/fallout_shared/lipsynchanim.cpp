@@ -3,6 +3,7 @@
 #include "lipsynchanim_decls.h"
 
 // @fnv 0x004d5930
+// src: XBOX_RETAIL_PDB 0x004d5930
 // pdb: LipSynchAnim::LoadFromFile | LipSynchAnim.obj | retail, object-file gap fill, medium
 // pdb note: debug build links it to LipSynchAnim::ApplyToNode
 // pdb params: aFilename
@@ -32,14 +33,14 @@ bool LipSyncAnimation::ApplyToAnimationData(BSFaceGenAnimationData* animation, f
 }
 
 // Scalar deleting destructor entry; the destructor body is a separate callee.
-// Calls FUN_004d5080, frees this with operator delete when flags has bit 0 set, and returns this.
+// Calls FreeSpectrumBuffers, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x004d5850
 // pdb: LipSynchAnim::~LipSynchAnim | LipSynchAnim.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to LipSynchAnim::`scalar deleting destructor'
 // pdb locals: pfloatBuffer
 void* LipSyncAnimation::DeleteThis(unsigned int flags)
 {
-    ReleaseStorage_004d5080();
+    FreeSpectrumBuffers();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -47,7 +48,7 @@ void* LipSyncAnimation::DeleteThis(unsigned int flags)
 
 // Reads characters from stream into output until size bytes are consumed, expanding zero markers into runs of zero bytes.
 // @fnv 0x004d5880
-// src: COMMUNITY 0x004d5880
+// src: XBOX_RETAIL_PDB 0x004d5880
 // pdb: LipSynchAnim::Decompress | LipSynchAnim.obj | retail, upstream name already matches, high
 // pdb params: apFile, apDest, aiBufferSize, aiDecompSize
 // pdb locals: iprocessed, bok, c, scount
@@ -82,7 +83,7 @@ bool __cdecl LipSynchAnim_Decompress(NiBinaryStream* stream, char* output, unsig
     return success;
 }
 
-extern int DAT_010a2480;
+extern int kSeekFromStart;
 
 class Stream
 {
@@ -131,7 +132,7 @@ LipSyncAnimation* __cdecl ReadAnimationFromStream(Stream* stream)
     if (headerTmp.version != 1)
     {
         streamSize -= 1;
-        stream->Seek(1, DAT_010a2480);
+        stream->Seek(1, kSeekFromStart);
         char* tempBuf5 = new char[streamSize];
         ((NiBinaryStream*)stream)->Read(tempBuf5, streamSize);
         char* end = tempBuf5 + streamSize;
@@ -154,7 +155,7 @@ LipSyncAnimation* __cdecl ReadAnimationFromStream(Stream* stream)
         headerTmp.uncompressedSize = countB;
         headerTmp.version = 1;
         headerTmp.flags = 1;
-        stream->Seek(1, DAT_010a2480);
+        stream->Seek(1, kSeekFromStart);
         delete[] tempBuf5;
     }
     else

@@ -18,6 +18,7 @@ void* SearchPackage::DestroyIfFlagged(unsigned int flags)
 
 // Initializes a TESPackage-derived object: sets position from a, b, c, stores d, and zeroes the float fields.
 // @fnv 0x009f66b0
+// src: XBOX_RETAIL_PDB 0x009f66b0
 // pdb: SearchPackage::SearchPackage | SearchPackage.obj | retail, upstream name already matches, high
 SearchPackage::SearchPackage(float afX, float afY, float afZ, int aiValue, int aiUnused) : TESPackage(), LocationCenter(), coverRequest()
 {
@@ -35,6 +36,7 @@ SearchPackage::SearchPackage(float afX, float afY, float afZ, int aiValue, int a
 
 // Destructor for the package class; the body is empty, leaving member destruction to the compiler-generated code.
 // @fnv 0x009f67b0
+// src: XBOX_DEBUG_PDB 0x009f67b0
 // pdb: SearchPackage::~SearchPackage | SearchPackage.obj | debug, upstream name already matches, high
 SearchPackage::~SearchPackage()
 {}

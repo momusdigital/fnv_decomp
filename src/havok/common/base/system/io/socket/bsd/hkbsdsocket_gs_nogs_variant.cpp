@@ -10,10 +10,10 @@
 
 // src/havok/common/base/system/io/socket/bsd/hkbsdsocket.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/socket/bsd/hkbsdsocket.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-// FUN_00ee6d9e: 6-byte 'jmp [IAT]' forwarder to WSOCK32 ordinal 21 (setsockopt, stdcall, 5 args).
+// setsockopt_0: 6-byte 'jmp [IAT]' forwarder to WSOCK32 ordinal 21 (setsockopt, stdcall, 5 args).
 int __stdcall setsockopt_0(unsigned int s, int level, int optname, const char* optval, int optlen);
 
-namespace fnv_00da3230 {
+namespace fnv_pollForNewClient {
 inline hkMemoryAllocator& GetHeapAllocator(hkMemoryRouter& router)
 {
     return *reinterpret_cast<hkMemoryAllocator*>(router.m_heap);
@@ -44,9 +44,9 @@ struct OstreamD32
     int unk04;
     int unk08;
 
-    void FUN_00cb1600(char* buf, int bufSize);
+    void hkErrStream_View(char* buf, int bufSize);
     OstreamD32& InvokeFromRequest(const StrBufD32& str);
-    void FUN_00cc00e0();
+    void hkOstream_View();
 };
 
 struct ErrorD32
@@ -56,17 +56,17 @@ struct ErrorD32
     virtual void v02();
     virtual int message(int eType, int aiSoundId, const char* pcDesc, const char* pcFile, int iLine);
 };
-extern ErrorD32* DAT_01268360;
+extern ErrorD32* s_instance_01268360;
 
-}  // namespace fnv_00da3230
+}  // namespace fnv_pollForNewClient
 
 // @fnv 0x00da3230
-// src: HAVOK_LIB 0x00da3230
+// src: XBOX_RETAIL_PDB 0x00da3230
 // pdb: hkBsdSocket::pollForNewClient | hkBsdSocket.obj | retail, upstream name already matches, high
 // pdb locals: assertBuf, ostr, readFds, t, exceptFds, from, fromlen, rs, reportBuf, optval
 void* hkBsdSocket::pollForNewClient()
 {
-    using namespace fnv_00da3230;
+    using namespace fnv_pollForNewClient;
     if (m_socket != -1)
     {
         fd_set readFds;
@@ -129,10 +129,10 @@ void* hkBsdSocket::pollForNewClient()
             {
                 char acBuf[512];
                 OstreamD32 kOstr;
-                kOstr.FUN_00cb1600(acBuf, sizeof(acBuf));
+                kOstr.hkErrStream_View(acBuf, sizeof(acBuf));
                 kOstr.InvokeFromRequest(kMsg);
-                DAT_01268360->message(0, -1, acBuf, ".\\System\\Io\\Socket\\Bsd\\hkBsdSocket.cpp", 0x193);
-                kOstr.FUN_00cc00e0();
+                s_instance_01268360->message(0, -1, acBuf, ".\\System\\Io\\Socket\\Bsd\\hkBsdSocket.cpp", 0x193);
+                kOstr.hkOstream_View();
             }
             if (s == -1)
             {

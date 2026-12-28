@@ -22,7 +22,7 @@ public:
 
     float GetFloatAtOffset1C();
     void AttachLight();
-    void FUN_0080f030(Actor* apActor);
+    void LightEffect_Revert(Actor* apActor);
     void DetachLight();
 
     NiPointer<NiPointLight> spPointLight; // src: XBOX_RETAIL_PDB +0x48 (old: m_spLight)

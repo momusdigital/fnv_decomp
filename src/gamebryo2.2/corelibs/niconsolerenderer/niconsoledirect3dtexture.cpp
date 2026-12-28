@@ -5,13 +5,13 @@
 #include "../../../../include/NiPersistentSrcTextureRendererData.h"
 #include "../../../../include/NiColorA.h"
 
-extern "C" const char* const g_011f444c_arg1;
+extern "C" const char* const g_rttiA_arg1;
 
 // @fnv 0x00a5fc00
 // src: COMMUNITY 0x00a5fc00
 const char* const* __cdecl NiTexture_GetRTTI()
 {
-    return &g_011f444c_arg1;
+    return &g_rttiA_arg1;
 }
 
 struct Helper
@@ -32,11 +32,11 @@ bool __cdecl CompareHelpers(Helper const* apLeft, Helper const* apRight)
 void __fastcall NiTexture_RemoveTextureFromList(void*);
 void __fastcall DestroyFogProperty(void*);
 void __cdecl _delete(void*, unsigned int);
-extern int DAT_0109b944;
+extern int NiTexture_vtable;
 // @fnv 0x00a60120
 void* NiTexture::Destroy(unsigned int flags)
 {
-    *(void**)this = (void*)&DAT_0109b944;
+    *(void**)this = (void*)&NiTexture_vtable;
     delete m_pkRendererData;
     NiTexture_RemoveTextureFromList(this);
     DestroyFogProperty(this);

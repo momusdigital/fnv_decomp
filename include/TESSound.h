@@ -34,14 +34,14 @@ public:
     char GetByteAtOffset44();
     unsigned short GetShortAt(int index);
     unsigned short GetShortAtOffset5A();
-    unsigned int GetPriority_0082d720();
+    unsigned int GetPriority();
     unsigned int Deallocate();
     unsigned int GetFormID();
     unsigned int GetSoundID();
     const char* TESSound_GetFilename();
-    unsigned char GetEndTime_0082d700();
+    unsigned char GetEndTime();
     bool Projectile_IsEditorCreated();
-    Obj* FUN_00586170();
+    Obj* GetWorldTerrainManager();
     void TESForm_CopyAllComponents(TESForm* form);
     void CopyFromSound(TESForm* apCopy);
 

@@ -19,6 +19,7 @@ int __cdecl Warning(const char* apFormat, ...);
 extern TESDataHandler* g_dataHandler;
 
 // @fnv 0x00595310
+// src: XBOX_RETAIL_PDB 0x00595310
 // pdb: MediaLocationController::MediaLocationController | MediaLocationController.obj | retail, upstream name already matches, high
 MediaLocationController::MediaLocationController()
 {

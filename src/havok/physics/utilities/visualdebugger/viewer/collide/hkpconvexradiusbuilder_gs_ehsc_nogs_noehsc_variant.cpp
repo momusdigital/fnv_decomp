@@ -44,8 +44,8 @@ struct D31Tbl2
 
 struct D31Mgr
 {
-    D31Pair* FUN_00d58d50();         // __thiscall
-    void FUN_00d59200(D31Arr* out);  // __thiscall, 1 stack arg
+    D31Pair* GetPlaneEquations();         // __thiscall
+    void GetOriginalVertices_00d59200(D31Arr* out);  // __thiscall, 1 stack arg
 };
 
 struct D31Tbl
@@ -53,28 +53,28 @@ struct D31Tbl
     void* t;
 };
 
-__declspec(align(16)) D31Tbl tbl_0101b330;
+__declspec(align(16)) D31Tbl tbl_str_SKarmicTitleGood01;
 
 D31Tbl2* __cdecl hkMemoryRouter_getInstance();
 
-extern float DAT_0101b31c;
+extern float kFloat_m1000_0101b31c;
 
 // @fnv 0x00de3110
-// src: XBOX_PDB 0x00de3110
+// src: XBOX_RETAIL_PDB 0x00de3110
 // pdb: _getPlaneToSurfaceDistance | hkpConvexRadiusBuilder.obj | retail, upstream name already matches, high
 // pdb params: shape
 // pdb locals: vertices
 static __declspec(noinline) float _getPlaneToSurfaceDistance(int dummy, D31Mgr* mgr)
 {
-    D31Pair* pair = mgr->FUN_00d58d50();
+    D31Pair* pair = mgr->GetPlaneEquations();
     D31Arr out;
     out.data = 0;
     out.count = 0;
     out.capacityAndFlags = 0x80000000;
-    mgr->FUN_00d59200(&out);
+    mgr->GetOriginalVertices_00d59200(&out);
     int pc = pair->count;
 
-    float best = DAT_0101b31c;
+    float best = kFloat_m1000_0101b31c;
     if (out.count > 0)
     {
         D31Item* o = (D31Item*)out.data;
@@ -118,7 +118,7 @@ static __declspec(noinline) float _getPlaneToSurfaceDistance(int dummy, D31Mgr* 
     return best;
 }
 
-float __cdecl S00de3110_Entry()
+float __cdecl getPlaneToSurfaceDistance_Entry()
 {
-    return _getPlaneToSurfaceDistance(0, (D31Mgr*)tbl_0101b330.t);
+    return _getPlaneToSurfaceDistance(0, (D31Mgr*)tbl_str_SKarmicTitleGood01.t);
 }

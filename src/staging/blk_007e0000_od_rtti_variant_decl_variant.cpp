@@ -30,41 +30,41 @@ struct BSAudio_
     void BSAudio_PauseAllOfType(int, int);
     void BSAudio_PauseWorldSounds();
 };
-extern "C" void __cdecl ForwardCall_007004e0();
-struct FUN_007f7770_Class
+extern "C" void __cdecl NiTPrimitiveArray_BGSMenuPacker_PackedMenu_Destruct();
+struct NiTPrimitiveArray_BGSMenuPacker_PackedMenu
 {
-    void __thiscall ForwardCall_007004e0();
-    void __thiscall ForwardCall_007f7770();
+    void __thiscall NiTPrimitiveArray_BGSMenuPacker_PackedMenu_Destruct();
+    void __thiscall ConstructMenuPackerArray();
 };
-extern float DAT_012007d0;
-extern float DAT_012007d4;
-extern char DAT_011ae5d4;
+extern float g_fMenuUnpackOffsetX;
+extern float g_fMenuUnpackOffsetY;
+extern char g_bMenuUnpackPending;
 void __cdecl ImageSpaceShaderMenuUnpack_SetOffset(float a, float b);
 struct Flt
 {
     operator unsigned int();
 };
-struct FUN_007fa970_Class
+struct Get3rdPersonScreen_Class
 {
     unsigned int FOPipboyManager_Get3rdPersonScreen();
 };
-struct FUN_007fd620_Class
+struct SetCamera_Class
 {
     char _0[0x24];
     GO m_go;
     void FORenderedMenu_SetCamera(void* apCamera);
 };
 
-extern ::BSStringT<char> g_011daed8;
+extern ::BSStringT<char> g_taskQueue;
 void __cdecl TextInputCloseHook();
 void __cdecl DestroyList(void*);
-struct FUN_007f69d0_Class
+struct VATSMenu_VatsTarget
 {
     void __thiscall DestroyList();
-    void* __thiscall FUN_007f69d0(unsigned int flags);
+    void* __thiscall DeleteVatsTarget(unsigned int flags);
 };
 extern GameTimerRecord g_timeGlobal;
-struct FUN_007f7880_Class
+struct Apply_Class
 {
     unsigned char _0[0x28];
     unsigned char bActive;
@@ -90,23 +90,23 @@ struct Loader_S
     ModelLoader* operator->();
 };
 extern Loader_S* g_modelLoader;
-extern int DAT_011a0bb0;
-extern Flt g_011db63c;
+extern int g_pTerminalModelPath;
+extern Flt g_spTerminalStaticGeometry;
 void FORenderedTerminal_ReleaseStaticGeometry();
-struct FUN_007e0e30_Class
+struct BSSimpleList_Tile_Traverse_Class
 {
     void* m_p;
     void* m_sub;
     void BSSimpleList_Tile_Traverse(bool(__cdecl* fn)(void*, unsigned int), unsigned int v);
 };
-struct FUN_007f7830_Class
+struct UpdateIfActive_Class
 {
     char _0[0x28];
     unsigned char bActive;
     void __thiscall UpdateFalloff(float);
     void __thiscall UpdateIfActive();
 };
-struct FUN_007fecc0_Class
+struct ActivateAndResetTimer_Class
 {
     unsigned char _0[0x158];
     unsigned char bActive;
@@ -115,7 +115,7 @@ struct FUN_007fecc0_Class
     float fValue;
     void __thiscall ActivateAndResetTimer();
 };
-struct FUN_007eb8d0_Class
+struct HasAllSlotsSet_Class
 {
     char _0[0x28];
     bool __thiscall HasAllSlotsSet(int* p);
@@ -124,20 +124,20 @@ struct SimpleList
 {
     SimpleList* __thiscall GetNext();
 };
-extern SimpleList* DAT_011daec4;
+extern SimpleList* g_pTextEditMenu_011daec4;
 void TextInputCloseHook();
 struct ListX
 {
     ~ListX();
 };
-struct FUN_007f6a00_Class
+struct VATSMenu_VatsTarget_View
 {
     char _0[8];
     ListX l;
     void __thiscall DestroyList();
 };
-extern NiPoint2 DAT_011f4980;
-struct FUN_007f78f0_Class
+extern NiPoint2 g_kZeroPoint2;
+struct InitFromPoints_Class
 {
     unsigned char _0[0x28];
     unsigned char bActive;
@@ -150,16 +150,16 @@ struct FUN_007f78f0_Class
 
     void __thiscall InitFromPoints(const NiPoint2* a, const NiPoint2* b, const NiPoint2* c);
 };
-struct FUN_007e0d80_shell : Flt
+struct BSStringT_char : Flt
 {
     char* m_buffer;
     unsigned int BSStringT_char_Length();
-    unsigned int FUN_004039a0();
-    void FUN_004037f0(char* apString, unsigned int aiMaxLen);
-    void FUN_004039c0(unsigned int newLength);
+    unsigned int ourMemcpy();
+    void Set(char* apString, unsigned int aiMaxLen);
+    void SetLength(unsigned int newLength);
     unsigned int GetLengthPlusOne();
-    void FUN_00438470(FUN_007e0d80_shell* other);
-    FUN_007e0d80_shell* AppendString(FUN_007e0d80_shell* other);
+    void BSStringT_char_Set(BSStringT_char* other);
+    BSStringT_char* AppendString(BSStringT_char* other);
 };
 extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 int SurgeryMenu_GetClassStatic();
@@ -176,7 +176,7 @@ struct MgrB
 {
     TaskA* GetTask();
 };
-void Fn7f6920();
+void ClearTargetList();
 extern SysMgr* g_sysMgr;
 extern MgrB* g_mgrB;
 class Base
@@ -194,10 +194,10 @@ class MemB
   public:
     ~MemB();
 };
-class FUN_007e9130_cls : public Base
+class VATSMenu_View : public Base
 {
   public:
-    virtual ~FUN_007e9130_cls();
+    virtual ~VATSMenu_View();
     int unk0004;
     int unk0008;
     int unk000C;
@@ -293,10 +293,10 @@ class B7F7790Object
   public:
     virtual ~B7F7790Object();
 };
-class FUN_007f7790_cls
+class DestroyReferenceAndPointer_Class
 {
   public:
-    ~FUN_007f7790_cls();
+    ~DestroyReferenceAndPointer_Class();
 
     B7F7790Ref m_kRef;
     B7F7790List m_kList;
@@ -321,28 +321,28 @@ class FUN_007f7790_cls
     B7F7790Object* m_pPointer;
 };
 class NiColor;
-struct Dummy_00718c90;
+struct SystemColorManager_Dummy;
 // pdb: class SystemColorManager, size 0x10 (here 0x1), 2 members
 struct SystemColorManager
 {
     bool GetColor(int aiID, NiColor& aOutColor);
 };
-Dummy_00718c90* __cdecl SystemColorManager_GetInstance();
-struct GlobalObject_0044f440
+SystemColorManager_Dummy* __cdecl SystemColorManager_GetInstance();
+struct ConstructRegisteredFloatSetting_GlobalObject
 {
     float* Float();
 };
-extern GlobalObject_0044f440 g_011db288;
+extern ConstructRegisteredFloatSetting_GlobalObject fTabKnobMoveRate;
 extern bool g_burstSoundEnabled;
-struct FUN_007fb730_Class
+struct Add_Class
 {
     float x;
     float y;
     float z;
 
-    FUN_007fb730_Class* __thiscall Add(FUN_007fb730_Class* output, const FUN_007fb730_Class* input);
+    Add_Class* __thiscall Add(Add_Class* output, const Add_Class* input);
 };
-ShadowSceneNode* __cdecl FUN_00450b80(unsigned int uiIndex);
+ShadowSceneNode* __cdecl GetShadowSceneNodeForIndex_00450b80(unsigned int uiIndex);
 class Light7FD
 {
   public:
@@ -366,10 +366,10 @@ template <class T> class NiPtrS
     ~NiPtrS();
     NiPtrS<T>& operator=(T* object);
 };
-class FUN_007fad10
+class FORenderedMenu_Class
 {
   public:
-    virtual ~FUN_007fad10();
+    virtual ~FORenderedMenu_Class();
     int unk04;
     int unk08;
     int unk0c;
@@ -424,7 +424,7 @@ class FUN_007fad10
     int unkd0;
     int unkd4;
 };
-class FUN_007fed10 : public FUN_007fad10
+class FORenderedMenuRaceSex_View : public FORenderedMenu_Class
 {
   public:
     NiPtrS<NiNode> m_spA[4];
@@ -435,7 +435,7 @@ class FUN_007fed10 : public FUN_007fad10
     NiPtrS<NiNode> m_sp3;
     NiPtrS<NiNode> m_sp4;
     NiPtrS<NiNode> m_sp5;
-    virtual ~FUN_007fed10();
+    virtual ~FORenderedMenuRaceSex_View();
 };
 struct Entry;
 struct ValueX
@@ -518,7 +518,7 @@ int __cdecl WXRand();
 extern WXTimeGlobal g_kWXTimeGlobal;
 extern WXIntSetting g_kWXRandomRange;
 extern WXFloatSetting g_kWXDuration;
-struct FUN_007faa20
+struct FORenderedMenu_View
 {
     WXPointer<WXObject> spObject04;
     WXPointer<WXObject> spObject08;
@@ -571,8 +571,8 @@ struct FUN_007faa20
     int unkD0;
     WXPointer<WXObject> spObjectD4;
 
-    FUN_007faa20();
-    virtual ~FUN_007faa20();
+    FORenderedMenu_View();
+    virtual ~FORenderedMenu_View();
 };
 struct Accum
 {
@@ -761,20 +761,20 @@ struct StringSetting
 {
     const char* String();
 };
-extern FloatSetting g_011db6bc;
-extern IntSetting g_011db75c;
-extern StringSetting g_011db744;
+extern FloatSetting fDistortDuration_011db6bc;
+extern IntSetting iDistortMaxInterval_011db75c;
+extern StringSetting sScanlineTexture_011db744;
 extern "C" int __cdecl rand();
 void __cdecl LoadTexture(const char*, bool, Ref&, bool, bool);
 struct RemoveTile
 {
     virtual void* Destroy(unsigned int);
-    float FUN_00a011b0(int);
+    float GetFloat_00a011b0(int);
     void Tile_Set(int, float, bool);
 };
 struct RemoveOwned
 {
-    void* FUN_004459e0(unsigned int);
+    void* ItemChange_View(unsigned int);
 };
 struct RemoveData
 {
@@ -786,10 +786,10 @@ struct RemoveNode
 {
     RemoveData* data;
     RemoveNode* next;
-    RemoveData** FUN_006815c0();
-    RemoveNode* FUN_00726070();
-    void FUN_006ecd40(RemoveNode*);
-    void* FUN_004702f0(unsigned int);
+    RemoveData** GetItem_Class_006815c0();
+    RemoveNode* BSstrcat_00726070();
+    void Initialize_006ecd40(RemoveNode*);
+    void* scalar_deleting_dtor_Class(unsigned int);
 };
 struct RemoveInterface
 {
@@ -798,7 +798,7 @@ struct RemoveInterface
 };
 RemoveInterface* InterfaceManager_GetSingleton();
 int Tile_TextToTrait(const char*);
-void FormHeapFreeAndLog_00401030(void*);
+void TESFile_FreeDecompressedBuffer(void*);
 struct RemoveBase
 {
     int unk00;
@@ -817,7 +817,7 @@ struct RemoveView : RemoveBase, RemoveNode
 
 struct TextEditSetting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
 
 
@@ -825,9 +825,9 @@ struct TextEditSetting
 
 Menu* __cdecl Tile_GetMenuByClass(int menuID);
 RemoveInterface* __cdecl InterfaceManager_GetSingleton();
-float __cdecl FUN_00a01530();
-extern TextEditSetting DAT_011d38b8;
-extern TextEditMenu* g_011daec4;
+float __cdecl GetInterfaceScale_00a01530();
+extern TextEditSetting sOk;
+extern TextEditMenu* g_pTextEditMenu;
 
 // @fnv 0x007e6320
 // src: COMMUNITY 0x007e6320
@@ -838,29 +838,29 @@ bool __cdecl TextEditMenu_Create(const char* titleText, const char* initialText,
         delete previous;
 
     RemoveInterface* interfaceManager = InterfaceManager_GetSingleton();
-    float depthA = FUN_00a01530();
+    float depthA = GetInterfaceScale_00a01530();
     Tile* root2 = interfaceManager->CombatController_GetCombatState("Data\\Menus\\Dialog\\TextEditMenu.xml")->Tile_ReadFile();
     Menu* menu = root2->Tile_GetMenu();
     if (menu && menu->GetClass() == TextEdit_GetMenuID())
     {
-        menu->FUN_00a1dc70(dynamic_cast<TileMenu*>(root2), false);
-        g_011daec4 = dynamic_cast<TextEditMenu*>(menu);
-        if (root2->FUN_00a011b0(0xfa7) == 6006.0 || root2->FUN_00a011b0(0xfa7) == 102.0)
+        menu->Menu_SetMenuTile(dynamic_cast<TileMenu*>(root2), false);
+        g_pTextEditMenu = dynamic_cast<TextEditMenu*>(menu);
+        if (root2->GetFloat_00a011b0(0xfa7) == 6006.0 || root2->GetFloat_00a011b0(0xfa7) == 102.0)
             root2->Tile_Set(0xfad, depthA, true);
 
-        g_011daec4->title->Tile_Set_00a01350(0xfc4, titleText, true);
-        g_011daec4->input->Tile_Set_00a01350(0xfc4, initialText, true);
-        g_011daec4->editor.EditableTextField_SetMaxSize((int)g_011daec4->input->FUN_00a011b0(0xfba));
-        g_011daec4->editor.SetBothStrings(g_011daec4->input->Tile_GetString(0xfc4));
-        g_011daec4->editor.TextEditMenu_Data_SetIsActive(true);
-        g_011daec4->editor.FUN_007e6580(true);
-        g_011daec4->accept->Tile_Set_00a01350(0xfc4, DAT_011d38b8.FUN_00403df0(), true);
-        g_011daec4->callback = callback;
-        g_011daec4->ProcessState_007e6700();
-        menu->FUN_00a1dc20(false);
+        g_pTextEditMenu->title->Set_00a01350(0xfc4, titleText, true);
+        g_pTextEditMenu->input->Set_00a01350(0xfc4, initialText, true);
+        g_pTextEditMenu->editor.EditableTextField_SetMaxSize((int)g_pTextEditMenu->input->GetFloat_00a011b0(0xfba));
+        g_pTextEditMenu->editor.SetBothStrings(g_pTextEditMenu->input->Tile_GetString(0xfc4));
+        g_pTextEditMenu->editor.TextEditMenu_Data_SetIsActive(true);
+        g_pTextEditMenu->editor.SetIsForegroundEffect(true);
+        g_pTextEditMenu->accept->Set_00a01350(0xfc4, sOk.String_00403df0(), true);
+        g_pTextEditMenu->callback = callback;
+        g_pTextEditMenu->RefreshEnteredText();
+        menu->Menu_PrepForVisibility(false);
         return true;
     }
-    else if (menu && menu->FUN_00726070())
+    else if (menu && menu->BSstrcat_00726070())
     {
         delete menu;
     }

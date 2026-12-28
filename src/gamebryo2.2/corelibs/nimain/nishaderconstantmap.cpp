@@ -115,10 +115,11 @@ int strcpy_s(char*, unsigned int, char*);
 extern "C" char* strchr(char*, int);
 extern "C" int isdigit(int);
 extern "C" char* strtok_s(char*, const char*, char**);
-long FUN_00eca6d3(const char*);
+long SLStrToLong(const char*);
 int NiStricmp(const char*, const char*);
 
 // @fnv 0x00a9c2a0
+// src: XBOX_RETAIL_PDB 0x00a9c2a0
 // pdb: NiShaderConstantMap::_SDMInit | NiShaderConstantMap.obj | retail, unique string literal, high
 // pdb locals: ui
 void NiShaderConstantMap::InitializePoint3()
@@ -797,7 +798,7 @@ bool NiShaderConstantMap::ParseConstantName(const char* key, char* name, unsigne
         char* number = strtok_s(0, "_", &context);
         if (number)
         {
-            extra = FUN_00eca6d3(number);
+            extra = SLStrToLong(number);
             strcpy_s(name, size, prefix);
         }
     }

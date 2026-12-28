@@ -14,7 +14,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 // Keep the original intrinsic union: the SDK byte-array members would add
 // /GS instrumentation with the original compiler.
-// Exe 0x00d4d530 FUN_00d4d530: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d4d530 applyAction: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -31,7 +31,7 @@ extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 #include "../../../../../../include/hkVector4.h"
 #include "../../../../../../include/hkpSpringAction.h"
 #include "../../../../../../include/hkpEntity.h"
-extern int g_unk01269168;
+extern int hkpBinaryActionClass;
 int* __cdecl hkpBinaryAction_getClassType();
 void* __cdecl _fnv_zlib_memset(void* pvDst, int iValue, unsigned int uiNumBytes);
 struct hkShape00D4F0
@@ -87,7 +87,7 @@ struct hkShape120D4F0
         m_type = 12;
     }
 };
-class FUN_00d4f000
+class ConstructAndClearByteRange_Class
 {
   public:
     hkShape00D4F0 m_s00;
@@ -98,9 +98,9 @@ class FUN_00d4f000
     hkShapeB0D4F0 m_sB0;
     hkShape120D4F0 m_s120;
 
-    FUN_00d4f000() throw();
+    ConstructAndClearByteRange_Class() throw();
 };
-struct FUN_00cf4d80
+struct hkpBinaryAction_View
 {
     int unk00;
     int unk04;
@@ -127,14 +127,14 @@ struct FUN_00cf4d80
     float m_fDamping;
     bool m_bModifierActive;
     bool m_bEnableState;
-    FUN_00cf4d80(void* entityA, void* entityB, unsigned long userData);
+    hkpBinaryAction_View(void* entityA, void* entityB, unsigned long userData);
 };
-extern int DAT_010d08f4;
-extern float DAT_01013974;
-extern float DAT_0101e2bc;
-struct FUN_00d4d340 : FUN_00cf4d80
+extern int hkpSpringAction_vtable;
+extern float kFloat_1000_01013974;
+extern float kFloat_0p1_0101e2bc;
+struct hkpSpringAction_View : hkpBinaryAction_View
 {
-    FUN_00d4d340(void* entityA, void* entityB, unsigned long userData);
+    hkpSpringAction_View(void* entityA, void* entityB, unsigned long userData);
 };
 extern "C" LocalM128 _mm_mul_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_sub_ps(LocalM128 a, LocalM128 b);
@@ -158,7 +158,7 @@ class hkpStiffSpringWrapperD4D3 : public hkBaseObject
 
 extern "C" void _mm_store_ps(float*, LocalM128);
 extern "C" LocalM128 _mm_load_ps1(const float*);
-extern const float DAT_01017d00;
+extern const float kFloat_0p001_01017d00;
 struct __declspec(align(16)) SpringVector
 {
     LocalM128 q;
@@ -170,7 +170,7 @@ struct __declspec(align(16)) SpringVector
     {
         q = v;
     }
-    void __thiscall setTransformedPos_00c7f640(const void* transform, const hkVector4* local);
+    void __thiscall SetTransformedPoint_00c7f640(const void* transform, const hkVector4* local);
 };
 struct SpringMotion
 {
@@ -200,7 +200,7 @@ struct SpringMotion
 };
 inline void hkpEntity::ApplyForceAtPoint(float dt, const hkVector4& force, const SpringVector& point)
 {
-    activate_00c9c1d0();
+    Update_00c9c1d0();
     reinterpret_cast<SpringMotion*>(&m_motion)->apply(dt, &force, &point);
 }
 struct SpringStep
@@ -255,7 +255,7 @@ static LocalM128 broadcast(float v)
     return _mm_load_ps1(&v);
 }
 // @fnv 0x00d4d530
-// src: HAVOK_SRC 0x00d4d530
+// src: XBOX_RETAIL_PDB 0x00d4d530
 // pdb: hkpSpringAction::applyAction | hkpSpringAction.obj | retail, upstream name already matches, high
 // pdb params: stepInfo
 // pdb locals: posA, posB, assertBuf, ostr, velA, force, velB
@@ -264,9 +264,9 @@ void SpringAction::hkpSpringAction_applyAction(const SpringStep& stepInfo)
     hkpEntity* a = m_entityA;
     hkpEntity* b = m_entityB;
     SpringVector pointA, pointB, direction, velocityA, velocityB;
-    pointA.setTransformedPos_00c7f640(&a->m_motion.m_kMotionState.m_transform, &m_positionAinA);
-    pointB.setTransformedPos_00c7f640(&b->m_motion.m_kMotionState.m_transform, &m_positionBinB);
-    float tolerance = DAT_01017d00;
+    pointA.SetTransformedPoint_00c7f640(&a->m_motion.m_kMotionState.m_transform, &m_positionAinA);
+    pointB.SetTransformedPoint_00c7f640(&b->m_motion.m_kMotionState.m_transform, &m_positionBinB);
+    float tolerance = kFloat_0p001_01017d00;
     LocalM128 displacement = _mm_sub_ps(pointB.get(), pointA.get());
     float length = SpringLength3(displacement);
     if (tolerance > length)

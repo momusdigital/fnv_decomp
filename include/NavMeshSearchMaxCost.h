@@ -25,15 +25,15 @@ public:
     void NavMeshSearchMaxCost_dtor();
     void* __thiscall Destroy(unsigned int flags);
     int GetField2048();
-    bool IsGoalNode_006abb60(const SearchNode* apNode);
+    bool IsGoalNode(const SearchNode* apNode);
 
     bool StartSearch(int aiSearchType, NavMeshSearchLocation* apStart,
                      PathingLocation* apGoal, PathBuilderDetailedPathInfos* apInfos,
                      PathBuilderDetailedPathInfos* apAltInfos);
     void AStarSearch_NavMeshSearchNode_NavMeshSearchLink_ClearSearchData();
-    unsigned int GetKeyForNode_006a94f0(NavMesh* apNavMesh, unsigned short ausTriangle);
-    void FUN_006a7c90(unsigned int aiKey, NavMeshSearchLocation* aNodeData, float afHeuristic);
-    bool FUN_006a7d60(PathBuilderDetailedPathInfos* apReturnArray,
+    unsigned int GetKeyForNode(NavMesh* apNavMesh, unsigned short ausTriangle);
+    void AddStartNode(unsigned int aiKey, NavMeshSearchLocation* aNodeData, float afHeuristic);
+    bool AStarSearch_NavMeshSearchNode_NavMeshSearchLink_Search(PathBuilderDetailedPathInfos* apReturnArray,
                       PathBuilderDetailedPathInfos* apReturnLinkArray, bool abReturnBestPathIfFailed);
 
     NiPoint3 FindPath(int unused, Location* initial, NiPoint3* fallback, Location* target, float cost);
@@ -43,10 +43,10 @@ public:
     bool Run(OpenSet*, ClosedSet*, int);
     Node* Result();
 
-    int FUN_006a7e00(unsigned int, float, NavMeshTriangleReference**);
+    int GetOrCreateAStarNode(unsigned int, float, NavMeshTriangleReference**);
     void SetNodeData(NavMeshTriangleReference*, NavMesh*, unsigned short);
     bool ExpandNeighborNodes(NavMeshTriangleReference* apNode, NodeOutput* apRetNodes);
-    void FUN_006a6b00();
+    void NavMeshSearch_Destruct();
 
     float fMaxDist; // src: XBOX_RETAIL_PDB +0x20a4 (old: maxCost)
     union

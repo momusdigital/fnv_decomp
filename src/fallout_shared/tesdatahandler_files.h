@@ -14,10 +14,10 @@ class CompileWarningSetting
   public:
     const char* GetText();
 };
-extern CompileWarningSetting DAT_011c4024, DAT_011c4048;
-extern bool DAT_011c54b9;
-extern unsigned int DAT_011c3f24, DAT_011c3f28;
-extern TESObjectCELL* DAT_011c3f30;
+extern CompileWarningSetting sMasterMismatchWarning_011c4024, sGeneralMasterMismatchWarning_011c4048;
+extern bool g_bClearPendingReferences;
+extern unsigned int g_uiCompileTotalCount, g_uiCompiledFormCount;
+extern TESObjectCELL* g_pLoadingCell;
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
 class TaskQueueInterface
 {
@@ -45,7 +45,7 @@ class IdleAnimationManager
   public:
     void InitializeIdleAnimations();
 };
-extern IdleAnimationManager* DAT_011cb6a0;
+extern IdleAnimationManager* g_pSvc_011cb6a0;
 void EffectSettingCollection_InitItems();
 void ValidateFactionReactions();
 
@@ -61,21 +61,21 @@ extern TESDataHandler* g_dataHandler;
 
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-extern ActorDeletionQueue_tesdatahandler DAT_011e0e80;
+extern ActorDeletionQueue_tesdatahandler g_processLists_011e0e80_2;
 template <int N> struct EndianSizeTag
 {
 };
 void BSEndian(unsigned int*, EndianSizeTag<3>);
-bool FUN_00484b40(unsigned int);
+bool IsReservedFormID_00484b40(unsigned int);
 struct FormTypeDescription
 {
     const char* name;
     unsigned int data[2];
 };
-extern FormTypeDescription DAT_01187004[];
-extern TESWorldSpace* DAT_011c3f34;
+extern FormTypeDescription g_aFormTypeDescriptionTable[];
+extern TESWorldSpace* g_pLoadingWorldSpace;
 extern TESTopic* g_loadingTopic;
-extern TESTopicInfo* DAT_011c3f38;
+extern TESTopicInfo* g_pLastTopicInfo;
 extern "C" void* _alloca(size_t);
 #pragma intrinsic(_alloca)
 
@@ -83,7 +83,7 @@ NiPointer<NavMesh> MakeNavMeshPointer(NavMesh*);
 
 int strcat_s(char*, unsigned int, const char*);
 char* strchr(char*, int);
-int FUN_00ec4835(const void*, const void*, unsigned int);
+int _memcmp_00ec4835(const void*, const void*, unsigned int);
 extern "C" void* memcpy(void*, const void*, size_t);
 extern "C" int* _errno();
 
@@ -91,7 +91,7 @@ extern "C" int _mbsnicmp(const unsigned char*, const unsigned char*, unsigned in
 extern "C" int _mbsicmp(const unsigned char*, const unsigned char*);
 int BSstricmp(const char*, const char*);
 // DataHandlerLock: unit-local 8-byte lock, not the 32-byte RecursiveSpinLock: FAMThread's at +0x34 (0x0082f610
-// constructs it with the folded two-dword ctor 0x0096a2d0, state at +0x3c) and DAT_011c4000; Lock/Unlock are the out-of-line 0x0040fbf0/0x0040fba0
+// constructs it with the folded two-dword ctor 0x0096a2d0, state at +0x3c) and g_kNextFormIDLock; Lock/Unlock are the out-of-line 0x0040fbf0/0x0040fba0
 class DataHandlerLock
 {
   public:
@@ -100,7 +100,7 @@ class DataHandlerLock
     void Unlock();
     unsigned int thread, count;
 };
-extern DataHandlerLock DAT_011c4000;
+extern DataHandlerLock g_kNextFormIDLock;
 class BSFlags
 {
   public:

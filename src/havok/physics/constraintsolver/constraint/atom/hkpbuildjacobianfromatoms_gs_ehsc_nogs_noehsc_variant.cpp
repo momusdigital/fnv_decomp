@@ -11,9 +11,9 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 // The .rdata double added to the first matrix element (0.25) lives in the
 // original image, so it is only declared here.
-extern const double DAT_010c9300;
+extern const double g_dD6C180Offset_010c9300;
 // arg1: the six float vector
-struct FUN_00d6ce70_Vector
+struct AppendJacobianSchemaType15_Vector
 {
     float f00;
     float f04;
@@ -23,14 +23,14 @@ struct FUN_00d6ce70_Vector
     float f14;
 };
 // arg2: the scale struct, the two floats at +4 and +8 are read
-struct FUN_00d6ce70_Scale
+struct AppendJacobianSchemaType15_Scale
 {
     float unk00;
     float f04;
     float f08;
 };
 // arg3: the destination struct, the product is stored at +0x1c
-struct FUN_00d6ce70_Dest
+struct AppendJacobianSchemaType15_Dest
 {
     float unk00;
     float unk04;
@@ -42,7 +42,7 @@ struct FUN_00d6ce70_Dest
     float f1c;
 };
 // the 0x40 byte matrix block the cursor walks over
-struct FUN_00d6ce70_Matrix
+struct AppendJacobianSchemaType15_Matrix
 {
     float m00;
     float m01;
@@ -62,11 +62,11 @@ struct FUN_00d6ce70_Matrix
     float m33;
 };
 // arg4: the cursor pointing at the next matrix block
-struct FUN_00d6ce70_Cursor
+struct AppendJacobianSchemaType15_Cursor
 {
-    FUN_00d6ce70_Matrix* matrix;
+    AppendJacobianSchemaType15_Matrix* matrix;
 };
-void Hkpbuildjacobianfromatoms_UpdateState_00d6ce70(FUN_00d6ce70_Vector* v, FUN_00d6ce70_Scale* s, FUN_00d6ce70_Dest* dest, FUN_00d6ce70_Cursor* cursor);
+void AppendJacobianSchemaType15(AppendJacobianSchemaType15_Vector* v, AppendJacobianSchemaType15_Scale* s, AppendJacobianSchemaType15_Dest* dest, AppendJacobianSchemaType15_Cursor* cursor);
 struct WriterContext
 {
     int unk00;
@@ -114,10 +114,10 @@ struct WriterRecord
     unsigned int value;
     unsigned int whole;
 };
-extern double _DAT_010c9300;
+extern double g_dD6C180Offset;
 static void WriteFloatRecord(WriterContext* object, float** cursor, WriterArgs args);
 void RecordWrite_use(WriterContext* object, float** cursor, WriterArgs args);
-struct S00d6d990_Src
+struct Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Src
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -129,14 +129,14 @@ struct S00d6d990_Src
     unsigned char unk07;
     float m08;
 };
-struct S00d6d990_Tmp
+struct Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Tmp
 {
     int key;
     int ctx;
     float f;
     unsigned int val;
 };
-struct S00d6d990_Rec
+struct Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Rec
 {
     unsigned char type;
     unsigned char unk01;
@@ -149,15 +149,15 @@ struct S00d6d990_Rec
     float unk08;
     float unk0c;
 };
-void S00d6d990_Sink(S00d6d990_Tmp* info, WriterContext* obj, S00d6d990_Rec** cur);
-static void Hkpbuildjacobianfromatoms_WriteFloatSolverRecord(S00d6d990_Src* src, S00d6d990_Rec** cur, WriterContext* obj, int a1);
-void S00d6d990_Caller(S00d6d990_Src* s, S00d6d990_Rec** c, WriterContext* o, int a);
-extern double _DAT_010c9300;
+void Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Sink(Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Tmp* info, WriterContext* obj, Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Rec** cur);
+static void Hkpbuildjacobianfromatoms_WriteFloatSolverRecord(Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Src* src, Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Rec** cur, WriterContext* obj, int a1);
+void Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Caller(Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Src* s, Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Rec** c, WriterContext* o, int a);
+extern double g_dD6C180Offset;
 static void Hkpbuildjacobianfromatoms_WriteTypeOneRecordAndAdvance(WriterContext* object, float** cursor, WriterArgs args);
 void RecordWriteAlt_use(WriterContext* object, float** cursor, WriterArgs args);
 
 #include <xmmintrin.h>
-struct S00d6e280_Obj
+struct S_Other_Class
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -190,7 +190,7 @@ struct S00d6e280_Obj
     int m_64;
 };
 
-struct S00d6e280_Other
+struct S_Other_Other
 {
     int unk00;
     int unk04;
@@ -220,7 +220,7 @@ struct S00d6e280_Other
     int m_64;
 };
 
-struct S00d6e280_Arg
+struct S_Other_Arg
 {
     int unk00;
     int unk04;
@@ -237,7 +237,7 @@ struct S00d6e280_Arg
     __m128 m_30;
 };
 
-struct __declspec(align(16)) S00d6e280_Call
+struct __declspec(align(16)) S_Other_Call
 {
     unsigned int va[4];
     unsigned int vb[4];
@@ -245,7 +245,7 @@ struct __declspec(align(16)) S00d6e280_Call
     int d;
 };
 
-struct S00d6e280_Rec
+struct S_Other_Rec
 {
     union
     {
@@ -259,18 +259,18 @@ struct S00d6e280_Rec
     int i0c;
 };
 
-extern "C" void hk1dLinearFrictionBuildJacobian(S00d6e280_Call* info, S00d6e280_Other* o, S00d6e280_Rec** cursor);
+extern "C" void hk1dLinearFrictionBuildJacobian(S_Other_Call* info, S_Other_Other* o, S_Other_Rec** cursor);
 
 // @fnv 0x00d6e280
 // src: GUESS 0x00d6e280 (confidence: low)
-static __declspec(noinline) void Object_ProcessAndReturnValue_00d6e280(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
-                                              S00d6e280_Other* other, const S00d6e280_Arg* a1)
+static __declspec(noinline) void S_Other(S_Other_Rec** cursor, __m128* table, S_Other_Class* self,
+                                              S_Other_Other* other, const S_Other_Arg* a1)
 {
     if (self->m_flag2 != 0)
     {
         if (self->m_f4 > 0.0f)
         {
-            S00d6e280_Call c;
+            S_Other_Call c;
             _mm_store_ps((float*)&c.va, _mm_load_ps((const float*)&a1->m_30));
             _mm_store_ps((float*)&c.vb, table[self->m_flag3]);
             c.c = self->m_f4;
@@ -279,20 +279,20 @@ static __declspec(noinline) void Object_ProcessAndReturnValue_00d6e280(S00d6e280
             return;
         }
     }
-    S00d6e280_Rec* rec = *cursor;
+    S_Other_Rec* rec = *cursor;
     double v = rec->f00;
     rec->b04 = 1;
     rec = rec + 1;
-    (rec - 1)->f00 = (float)(v + DAT_010c9300);
+    (rec - 1)->f00 = (float)(v + g_dD6C180Offset_010c9300);
     (rec - 1)->type00 = 3;
     *cursor = rec;
 }
 
-void __fastcall S00d6e280_Wrap(S00d6e280_Obj* self, S00d6e280_Other* other, S00d6e280_Arg* a1)
+void __fastcall S_Other_Wrap(S_Other_Class* self, S_Other_Other* other, S_Other_Arg* a1)
 {
-    S00d6e280_Rec* cur = 0;
+    S_Other_Rec* cur = 0;
     __m128* tab = 0;
-    Object_ProcessAndReturnValue_00d6e280(&cur, tab, self, other, a1);
+    S_Other(&cur, tab, self, other, a1);
 }
 
 struct NodeKind
@@ -393,7 +393,7 @@ void __cdecl hkSolverBuildJacobianFromAtomsNotContact(NodeKind* node, DispatchAr
 
 // @fnv 0x00d6ecb0
 // src: GUESS 0x00d6ecb0 (confidence: low)
-static __declspec(noinline) void hkSimpleContactConstraintDataBuildJacobian_CopyMemory_00d6ecb0(FnvPacket* arg1, void* arg2, FnvNode* node)
+static __declspec(noinline) void hkSimpleContactConstraintDataBuildJacobian_CopyMemory(FnvPacket* arg1, void* arg2, FnvNode* node)
 {
     FnvPacket localPacket = *arg1;
     __m128 v1;
@@ -428,10 +428,10 @@ extern FnvPacket* volatile sourcePacket;
 void* volatile sourceDest;
 void TargetCaller()
 {
-    hkSimpleContactConstraintDataBuildJacobian_CopyMemory_00d6ecb0(sourcePacket, sourceDest, FetchNode());
+    hkSimpleContactConstraintDataBuildJacobian_CopyMemory(sourcePacket, sourceDest, FetchNode());
 }
 
-extern const __m128 DAT_010c44d0;
+extern const __m128 negateMask_010c44d0;
 struct Body337
 {
     __m128 unk00, unk10, unk20;
@@ -453,14 +453,14 @@ struct Jacobian337
     __m128 first, second;
 };
 // @fnv 0x00d6cc80
-// src: GUESS 0x00d6cc80 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00d6cc80(const AngularJacobianBodyInputs* pair, Jacobian337* output, const __m128* direction,
+// src: GUESS 0x00d6cc80 (confidence: high)
+static __declspec(noinline) void BuildAngularJacobianRow(const AngularJacobianBodyInputs* pair, Jacobian337* output, const __m128* direction,
                                               float* effectiveMass)
 {
     __m128 value = *direction;
     const Body337* second = pair->second;
     const Body337* first = pair->first;
-    __m128 negative = _mm_xor_ps(value, DAT_010c44d0);
+    __m128 negative = _mm_xor_ps(value, negateMask_010c44d0);
     __m128 rowA = _mm_mul_ps(_mm_shuffle_ps(*direction, *direction, 0x55), first->basisY);
     rowA = _mm_add_ps(rowA, _mm_mul_ps(_mm_shuffle_ps(*direction, *direction, 0), first->basisX));
     rowA = _mm_add_ps(rowA, _mm_mul_ps(_mm_shuffle_ps(*direction, *direction, 0xaa), first->basisZ));
@@ -478,19 +478,19 @@ static __declspec(noinline) void Object_UpdateFields_00d6cc80(const AngularJacob
     sum = _mm_add_ss(_mm_shuffle_ps(total, total, 0xaa), sum);
     float scalar;
     _mm_store_ss(&scalar, sum);
-    float denominator = (float)(scalar + DAT_010c9300);
+    float denominator = (float)(scalar + g_dD6C180Offset_010c9300);
     float reciprocal = 1.0f / denominator;
     output->first.m128_f32[3] = reciprocal;
     *effectiveMass = reciprocal;
 }
 void BuildJacobian337(const AngularJacobianBodyInputs* pair, Jacobian337* output, const __m128* direction, float* mass)
 {
-    Object_UpdateFields_00d6cc80(pair, output, direction, mass);
+    BuildAngularJacobianRow(pair, output, direction, mass);
 }
 
 extern "C" float __cdecl Atan2(float a, float b);
-extern const unsigned char DAT_010d33c1[];
-extern const unsigned char DAT_010d33c2[];
+extern const unsigned char kFaceFirstAxisOffsetTable[];
+extern const unsigned char kFaceSecondAxisOffsetTable[];
 
 struct Child
 {
@@ -538,14 +538,14 @@ static float sum3(__m128 v)
 }
 
 // @fnv 0x00d6d2e0
-// src: GUESS 0x00d6d2e0 (confidence: low)
-static __declspec(noinline) int Object_ProcessEntries_00d6d2e0(Obj* self, Src* src, Mat* a2, Mat* a3, Out* out)
+// src: GUESS 0x00d6d2e0 (confidence: medium)
+static __declspec(noinline) int ComputeUnwrappedMotorAngle(Obj* self, Src* src, Mat* a2, Mat* a3, Out* out)
 {
     if (self->flag != 0)
     {
         unsigned axis = self->axis;
-        unsigned offW = DAT_010d33c1[axis];
-        unsigned offU = DAT_010d33c2[axis];
+        unsigned offW = kFaceFirstAxisOffsetTable[axis];
+        unsigned offU = kFaceSecondAxisOffsetTable[axis];
         out->f1c = src->f40 * self->f0c;
         out->row = a2->rows[axis];
         __m128 W = *(__m128*)((unsigned char*)a2 + offW);
@@ -577,10 +577,10 @@ int g_sink;
 
 void zz_probe_call()
 {
-    g_sink = Object_ProcessEntries_00d6d2e0(g_obj, g_src, g_a2, g_a3, g_out);
+    g_sink = ComputeUnwrappedMotorAngle(g_obj, g_src, g_a2, g_a3, g_out);
 }
 
-struct S00d6f300_A
+struct S_caller_A
 {
     short m_00;
     unsigned char m_02;
@@ -590,7 +590,7 @@ struct S00d6f300_A
     float m_08;
     void* m_0c;
 };
-struct S00d6f300_O
+struct S_caller_O
 {
     int unk00;
     int unk04;
@@ -616,7 +616,7 @@ struct S00d6f300_O
     int unk60;
     unsigned char* m_64;
 };
-struct S00d6f300_Cmd
+struct S_caller_Cmd
 {
     float f;
     unsigned char b4;
@@ -626,11 +626,11 @@ struct S00d6f300_Cmd
     int u8;
     int uc;
 };
-struct __declspec(align(16)) S00d6f300_Real
+struct __declspec(align(16)) S_caller_Real
 {
     float r;
 };
-struct S00d6f300_B
+struct S_caller_B
 {
     int unk00;
     int unk04;
@@ -646,33 +646,33 @@ struct S00d6f300_B
     int unk2c;
     hkVector4 m_30;
 };
-struct S00d6f300_Pair
+struct S_caller_Pair
 {
     float a;
     float b;
 };
-struct __declspec(align(16)) S00d6f300_Info
+struct __declspec(align(16)) S_caller_Info
 {
     float res;
-    S00d6f300_O* o;
-    S00d6f300_Pair ab;
+    S_caller_O* o;
+    S_caller_Pair ab;
     float c;
     float d;
     // The output starts at +0x18, below hkVector4's SIMD alignment.
     float out[4];
 };
-void ComputeJacobian(const __m128* n, const __m128* pos, S00d6f300_O* o, S00d6f300_Cmd* cur, S00d6f300_Info* info);
-void _hkCalcMotorData(void* h, S00d6f300_Info* info, hkVector4* out);
-void _hk1dLinearVelocityMotorCommitJacobian(hkVector4* out, S00d6f300_O* o, S00d6f300_Cmd* cur, S00d6f300_Cmd** p);
-extern const double DAT_010c9300;
+void ComputeJacobian(const __m128* n, const __m128* pos, S_caller_O* o, S_caller_Cmd* cur, S_caller_Info* info);
+void _hkCalcMotorData(void* h, S_caller_Info* info, hkVector4* out);
+void _hk1dLinearVelocityMotorCommitJacobian(hkVector4* out, S_caller_O* o, S_caller_Cmd* cur, S_caller_Cmd** p);
+extern const double g_dD6C180Offset_010c9300;
 
 // @fnv 0x00d6f300
 // src: GUESS 0x00d6f300 (confidence: low)
 // pdb: buildJacobianFromLinMotorAtom | hkpBuildJacobianFromAtoms.obj | retail, object-file run extension, low
 // pdb params: atom, in, baseA, baseB, out
 // pdb locals: motorIn, motorOut
-static __declspec(noinline) void Object_ProcessAndReturnValue_00d6f300(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
-                                              S00d6f300_Cmd** p)
+static __declspec(noinline) void S_caller(S_caller_A* s, S_caller_O* o, S_caller_B* a2, __m128* a3,
+                                              S_caller_Cmd** p)
 {
     unsigned char* base = o->m_64;
     unsigned char* a = base + s->m_04;
@@ -684,13 +684,13 @@ static __declspec(noinline) void Object_ProcessAndReturnValue_00d6f300(S00d6f300
         {
             if (*a == 0)
                 *b = s->m_08;
-            S00d6f300_Cmd* cur = *p;
-            S00d6f300_Info info;
+            S_caller_Cmd* cur = *p;
+            S_caller_Info info;
             info.ab.a = 0.0f;
             info.ab.b = 0.0f;
             ComputeJacobian(&a3[s->m_03], &a2->m_30.m_vComponents, o, cur, &info);
             info.o = o;
-            info.ab = *(S00d6f300_Pair*)o->m_64;
+            info.ab = *(S_caller_Pair*)o->m_64;
             info.c = s->m_08 - *b;
             __m128 d = _mm_sub_ps(a2->m_30.m_vComponents, a3[3]);
             __m128 m = _mm_mul_ps(d, a3[s->m_03]);
@@ -707,15 +707,15 @@ static __declspec(noinline) void Object_ProcessAndReturnValue_00d6f300(S00d6f300
             return;
         }
     }
-    S00d6f300_Cmd* q = *p;
+    S_caller_Cmd* q = *p;
     q->b4 = 1;
-    q->f = (float)(q->f + DAT_010c9300);
+    q->f = (float)(q->f + g_dD6C180Offset_010c9300);
     *(unsigned char*)q = 3;
     *p = q + 1;
 }
 
-void S00d6f300_caller(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3, S00d6f300_Cmd** p)
+void S_caller_caller(S_caller_A* s, S_caller_O* o, S_caller_B* a2, __m128* a3, S_caller_Cmd** p)
 {
-    Object_ProcessAndReturnValue_00d6f300(s, o, a2, a3, p);
-    Object_ProcessAndReturnValue_00d6f300(s + 1, o, a2, a3, p);
+    S_caller(s, o, a2, a3, p);
+    S_caller(s + 1, o, a2, a3, p);
 }

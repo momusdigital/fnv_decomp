@@ -5,7 +5,7 @@
 
 #include <stdio.h>
 #include <stdarg.h>
-extern void* DAT_011f6044;
+extern void* ms_pShaderFactory_011f6044;
 
 struct LogSink
 {
@@ -21,7 +21,7 @@ struct LogSink
 };
 
 // @fnv 0x00aa0020
-// src: XBOX_PDB 0x00aa0020
+// src: XBOX_RETAIL_PDB 0x00aa0020
 // pdb: NiShaderFactory::ReportError | NiShaderFactory.obj | retail, upstream name already matches, high
 // pdb params: eError, bRecoverable, pacFmt, acError
 // pdb locals: args
@@ -31,12 +31,12 @@ int __cdecl NiShaderFactory_ReportError(int a1, int a2, const char* fmt, ...)
     va_list args;
 
     va_start(args, fmt);
-    if (DAT_011f6044 != 0)
+    if (ms_pShaderFactory_011f6044 != 0)
     {
         vsprintf_s(buf, 0x800, fmt, args);
-        if (((LogSink*)DAT_011f6044)->pfnOutput != 0)
+        if (((LogSink*)ms_pShaderFactory_011f6044)->pfnOutput != 0)
         {
-            return ((LogSink*)DAT_011f6044)->pfnOutput(buf, a1, a2);
+            return ((LogSink*)ms_pShaderFactory_011f6044)->pfnOutput(buf, a1, a2);
         }
     }
     return 0;

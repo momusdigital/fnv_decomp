@@ -3,36 +3,38 @@
 
 #include "../../../../include/NiShaderDeclaration.h"
 
-extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
-extern int DAT_011011ec;
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
+extern int NiShaderDeclaration_vtable;
 
 // @fnv 0x00ee88e0
-NiShaderDeclaration* __fastcall FUN_00ee88e0(NiShaderDeclaration* object, void*, unsigned int flags)
+// src: EXE 0x00ee88e0
+NiShaderDeclaration* __fastcall ScalarDeletingDestructor(NiShaderDeclaration* object, void*, unsigned int flags)
 {
-    *reinterpret_cast<void**>(object) = &DAT_011011ec;
+    *reinterpret_cast<void**>(object) = &NiShaderDeclaration_vtable;
     object->NiRefObject::~NiRefObject();
     if (flags & 1)
-        __Dummy_00b6fef0(object, 8);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(object, 8);
     return object;
 }
 
-extern int DAT_011010ec;
+extern int g_NiRenderTargetGroupVTable;
 struct BaseStub
 {
-    void __thiscall _Call_a5d3a0();
+    void __thiscall NiObject_Call();
 };
-struct FUN_00ee8500
+struct ConstructRenderTargetGroup_Class
 {
     char _pad[40];
-    FUN_00ee8500();
+    ConstructRenderTargetGroup_Class();
 };
-// Calls the base constructor, installs DAT_011010ec as the vtable pointer, and zeroes the byte at offset 8 and the dwords from offset 12 through 36.
+// Calls the base constructor, installs g_NiRenderTargetGroupVTable as the vtable pointer, and zeroes the byte at offset 8 and the dwords from offset 12 through 36.
 // @fnv 0x00ee8500
-FUN_00ee8500::FUN_00ee8500()
+// src: GUESS 0x00ee8500 (confidence: medium)
+ConstructRenderTargetGroup_Class::ConstructRenderTargetGroup_Class()
 {
-    ((BaseStub*)this)->_Call_a5d3a0();
+    ((BaseStub*)this)->NiObject_Call();
     *(volatile unsigned char*)((char*)this + 8) = 0;
-    *(volatile unsigned int*)this = (unsigned int)&DAT_011010ec;
+    *(volatile unsigned int*)this = (unsigned int)&g_NiRenderTargetGroupVTable;
     *(volatile unsigned int*)((char*)this + 12) = 0;
     *(volatile unsigned int*)((char*)this + 16) = 0;
     *(volatile unsigned int*)((char*)this + 20) = 0;

@@ -6,8 +6,8 @@
 #include "../../include/CVec3.h"
 
 // @fnv 0x00b3f0c0
-// src: GUESS 0x00b3f0c0 (confidence: low)
-CIdvCamera& CIdvCamera::AssignFields_00b3f0c0(const CIdvCamera& other)
+// src: GUESS 0x00b3f0c0 (confidence: high)
+CIdvCamera& CIdvCamera::AssignCameraPosition(const CIdvCamera& other)
 {
     if (&other != this)
     {

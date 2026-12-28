@@ -18,7 +18,7 @@
 // src/fallout/magic/summoncreatureeffect.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/magic/summoncreatureeffect.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 void __cdecl _Deallocate(void*);
-struct FUN_00828da0_shell
+struct GetZero_Class
 {
     int __thiscall GetZero(int a, int b, int c);
 };
@@ -419,7 +419,7 @@ struct SummonCreatureEffectHelper : SummonCreatureEffect
 };
 
 // @fnv 0x00828f00
-// src: XBOX_PDB 0x00828f00
+// src: XBOX_DEBUG_PDB 0x00828f00
 // pdb: SummonCreatureEffect::CheckSummonLocation | SummonCreatureEffect.obj | debug, upstream name already matches, high
 // pdb params: apSummoned, location
 // pdb locals: from, spShapePhantom, fltr, pitemObject, pownerActor, greatestDimension, pshape, hkFrom, input, ifilter, csi, to, startCol, col, pd

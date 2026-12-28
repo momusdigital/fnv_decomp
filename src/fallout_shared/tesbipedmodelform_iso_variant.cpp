@@ -9,10 +9,10 @@
 #include "tesbipedmodelform_types_SEX.h"
 #include "tesbipedmodelform_types_BGSBipedModelList.h"
 
-class FUN_00480400
+class TESBipedModelForm_View
 {
   public:
-    virtual ~FUN_00480400();
+    virtual ~TESBipedModelForm_View();
     void FreeModels();
 
     BipedModelForm m_kBipedModelForm;
@@ -24,8 +24,9 @@ class FUN_00480400
 };
 
 // @fnv 0x00480400
+// src: XBOX_RETAIL_PDB 0x00480400
 // pdb: TESBipedModelForm::~TESBipedModelForm | TESBipedModelForm.obj | retail, call graph (shared callers), high
-FUN_00480400::~FUN_00480400()
+TESBipedModelForm_View::~TESBipedModelForm_View()
 {
     FreeModels();
 }

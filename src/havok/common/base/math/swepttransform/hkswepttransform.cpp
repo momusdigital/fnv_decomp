@@ -99,8 +99,8 @@ void hkSweptTransformq::Evaluate(float time, hkTransformq& transformOut) const
     transformOut.m_vTranslation.sub4(centerShift);
 }
 
-namespace fnv_00cf2410 {
-// Exe 0x00cf2410 FUN_00cf2410: retain this LocalM128 view; the CRT type does not reproduce this function.
+namespace fnv_initMotionState {
+// Exe 0x00cf2410 initMotionState: retain this LocalM128 view; the CRT type does not reproduce this function.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -111,15 +111,15 @@ extern "C++" LocalM128 _mm_setzero_ps(void);
 #else
 extern "C" LocalM128 _mm_setzero_ps(void);
 #endif
-struct Swept_00cf2410_Sub
+struct hkMotionState_Swept_Sub
 {
     void hkSweptTransform_initSweptTransform(LocalM128 const* a, LocalM128 const* b);
 };
-struct Swept_00cf2410_Cb
+struct hkMotionState_Swept_Cb
 {
     void hkRotation_set(void* p);
 };
-struct Swept_00cf2410
+struct hkMotionState_Swept
 {
     int unk00;
     int unk04;
@@ -160,15 +160,15 @@ struct Swept_00cf2410
 };
 // Passes position and rotation to one method, passes rotation to another, stores position, sets m_inverseTime to 1.0f, and zeroes m_vVector.
 // @fnv 0x00cf2410
-// src: XBOX_PDB 0x00cf2410
+// src: XBOX_RETAIL_PDB 0x00cf2410
 // pdb: hkMotionState::initMotionState | hkMotionState.obj | retail, upstream name already matches, high
 // pdb params: position, rotation
-void Swept_00cf2410::hkMotionState_initMotionState(LocalM128 const& position, LocalM128 const& rotation)
+void hkMotionState_Swept::hkMotionState_initMotionState(LocalM128 const& position, LocalM128 const& rotation)
 {
-    ((Swept_00cf2410_Sub*)((char*)this + 0x40))->hkSweptTransform_initSweptTransform(&position, &rotation);
-    ((Swept_00cf2410_Cb*)this)->hkRotation_set(const_cast<LocalM128*>(&rotation));
+    ((hkMotionState_Swept_Sub*)((char*)this + 0x40))->hkSweptTransform_initSweptTransform(&position, &rotation);
+    ((hkMotionState_Swept_Cb*)this)->hkRotation_set(const_cast<LocalM128*>(&rotation));
     m_vContactPosition = position;
     m_inverseTime = 1.0f;
     m_vVector = _mm_setzero_ps();
 }
-}  // namespace fnv_00cf2410
+}  // namespace fnv_initMotionState

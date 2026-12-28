@@ -12,6 +12,6 @@ public:
     virtual void Finish();
 
     DetectLifeEffect(MagicCaster*, MagicItem*, EffectItem*);
-    void FUN_0080ce60();
-    void FUN_0080d0e0();
+    void DetectLifeEffect_Start();
+    void DetectLifeEffect_Finish();
 };

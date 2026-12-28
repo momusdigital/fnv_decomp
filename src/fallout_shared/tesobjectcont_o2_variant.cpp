@@ -8,7 +8,7 @@
 #include <new>
 #include <string.h>
 
-// FUN_005173d0 : 8-byte MSVC this-adjusting (adjustor) thunk.
+// ForwardContainerModelVirtual4 : 8-byte MSVC this-adjusting (adjustor) thunk.
 //     sub ecx, 0x48 ; jmp <final overrider>
 //
 // MSVC emits such a stub in the vtable of a class that inherits the same
@@ -23,7 +23,7 @@
 // the vtables and the adjusting thunk.
 struct ContainerPrimaryBase
 {
-    virtual void FUN_005173d0();
+    virtual void ForwardContainerModelVirtual4();
     int m_04;
     int m_08;
     int m_0c;
@@ -45,14 +45,15 @@ struct ContainerPrimaryBase
 
 struct ContainerSecondaryBase
 {
-    virtual void FUN_005173d0();
+    virtual void ForwardContainerModelVirtual4();
 };
 
 struct ContainerDerived : ContainerPrimaryBase, ContainerSecondaryBase
 {
     ContainerDerived();
 // @fnv 0x005173d0
-    virtual void FUN_005173d0();
+// src: GUESS 0x005173d0 (confidence: low)
+    virtual void ForwardContainerModelVirtual4();
 };
 
 ContainerDerived::ContainerDerived()

@@ -17,8 +17,8 @@ public:
         ListX();
         ~ListX();
         void RemoveAll();
-        bool FUN_008256d0();
-        void** FUN_006815c0();
+        bool IsEmpty_Class_008256d0();
+        void** GetItem_Class_006815c0();
         ListX* GetNext();
 
         ReflectedReferenceRecord* item;
@@ -29,8 +29,8 @@ public:
     virtual bool Compare(BSExtraData*);
 
     ExtraReflectedRefs();
-    void FUN_00434560();
-    void* FUN_00411bb0(unsigned int);
+    void ExtraReflectedRefs_Destruct();
+    void* ScalarDeletingDestructor(unsigned int);
     void InitItem(TESForm*);
     void Copy(BSExtraData*);
     void Copy(BSExtraDataEx* apSource);

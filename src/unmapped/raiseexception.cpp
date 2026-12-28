@@ -3,7 +3,7 @@
 
 struct Unk65
 {
-    void FUN_0065de30(int);
+    void ConstructAllocatorCopy_Class(int);
     Unk65* CallAndReturnSelf(int a);
 };
 
@@ -12,6 +12,6 @@ struct Unk65
 // pdb params: _Right
 Unk65* Unk65::CallAndReturnSelf(int a)
 {
-    FUN_0065de30(a);
+    ConstructAllocatorCopy_Class(a);
     return this;
 }

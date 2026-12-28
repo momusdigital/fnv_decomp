@@ -10,6 +10,7 @@
 void BGSHungerStage_AddStage(BGSHungerStage* apNewStage);
 
 // @fnv 0x00401b40
+// src: XBOX_DEBUG_PDB 0x00401b40
 // pdb: BGSHungerStage::ClearData | BGSHunger.obj | debug, upstream name already matches, high
 void BGSHungerStage::ClearData()
 {
@@ -80,6 +81,7 @@ void BGSHungerStage::ClearStageData(BGSHungerStage* stage)
 
 // Reads a hunger stage record from the TESFile: validates form type 0x77, loads the record header, then processes EDID, OBND and DATA chunks.
 // @fnv 0x00401cd0
+// src: XBOX_RETAIL_PDB 0x00401cd0
 // pdb: BGSHungerStage::Load | BGSHunger.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: echunkid, formid, pMessage
@@ -109,7 +111,7 @@ bool BGSHungerStage::Load(TESFile* apFile)
             break;
         case 0x41544144:
             reinterpret_cast<BGSDehydrationStage*>(this)->TESForm_LoadData(
-                apFile, reinterpret_cast<BGSDehydrationStage*>(this)->FUN_00500940(8));
+                apFile, reinterpret_cast<BGSDehydrationStage*>(this)->GetHeader_00500940(8));
             break;
         }
 
@@ -122,6 +124,7 @@ bool BGSHungerStage::Load(TESFile* apFile)
 }
 
 // @fnv 0x00401b60
+// src: XBOX_RETAIL_PDB 0x00401b60
 // pdb: BGSHungerStage::InitItem | BGSHunger.obj | retail, upstream name already matches, high
 // pdb locals: itempInt
 void BGSHungerStage::InitItem()
@@ -129,11 +132,11 @@ void BGSHungerStage::InitItem()
     if (TESForm::IsFormInitialized())
         return;
 
-    unsigned int formID = reinterpret_cast<BGSDehydrationStage*>(this)->FUN_00441110();
+    unsigned int formID = reinterpret_cast<BGSDehydrationStage*>(this)->GetMinLevel_00441110();
     if (formID)
     {
         TESForm::RemapFormIDForFile(formID, TESForm::GetFile(-1));
-        reinterpret_cast<BGSDehydrationStage*>(this)->FUN_0050f9a0(
+        reinterpret_cast<BGSDehydrationStage*>(this)->SetSpell_0050f9a0(
             dynamic_cast<SpellItem*>(TESForm::GetFormByID(formID)));
     }
 
@@ -172,7 +175,7 @@ void BGSHungerStage_AddStage(BGSHungerStage* apNewStage)
     locals.index = 0;
     for (; locals.index < gHungerStageCount; ++locals.index)
     {
-        if (apNewStage->FUN_00500940()->m_uiStageLevel > gHungerStages[locals.index]->FUN_00500940()->m_uiStageLevel &&
+        if (apNewStage->GetHeader_00500940()->m_uiStageLevel > gHungerStages[locals.index]->GetHeader_00500940()->m_uiStageLevel &&
             !locals.inserted)
         {
             locals.newStages[locals.destination] = apNewStage;
@@ -223,12 +226,13 @@ void HungerStageData::Reinitialize()
 }
 
 void __cdecl _Deallocate(void*);
-// Calls FUN_00401ac0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BGSHungerStage_View, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00401a90
+// src: EXE 0x00401a90
 // pdb: BGSHungerStage::`scalar deleting destructor' | BGSHunger.obj | retail, vtable slot, high
-void* BGSHungerStage::FUN_00401a90(unsigned int flags)
+void* BGSHungerStage::TESForm_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00401ac0();
+    BGSHungerStage_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -237,6 +241,7 @@ void* BGSHungerStage::FUN_00401a90(unsigned int flags)
 void __cdecl operator delete(void*);
 void* __cdecl memcpy(void* dest, const void* src, unsigned int size);
 // @fnv 0x00401bf0
+// src: XBOX_RETAIL_PDB 0x00401bf0
 // pdb: BGSHungerStage::Copy | BGSHunger.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -246,53 +251,55 @@ void __thiscall BGSHungerStage::CopyFromForm(TESForm* apCopy)
     if (!copy)
         return;
     TESForm::CopyFrom(copy);
-    memcpy(FUN_00500940(), copy->FUN_00500940(), 8);
+    memcpy(GetHeader_00500940(), copy->GetHeader_00500940(), 8);
 }
 
-bool _FUN_00401500();
+bool TESForm_QEndianSwapOnSave_00401500();
 
 // @fnv 0x00591e10
+// src: XBOX_RETAIL_PDB 0x00591e10
 // pdb: BGSRadiationStage::Save | BGSRadiation.obj | retail, vtable slot, high
 // pdb locals: psaveSickness
 void BGSDehydrationStage::InitDehydrationStage()
 {
     TESForm::BeginFormRecord();
 
-    SpellItem* pSavedSpell = reinterpret_cast<SpellItem*>(FUN_00441110());
+    SpellItem* pSavedSpell = reinterpret_cast<SpellItem*>(GetMinLevel_00441110());
 
-    FUN_0050f9a0(FUN_00441110() ? reinterpret_cast<SpellItem*>(reinterpret_cast<TESForm*>(FUN_00441110())->GetFormID())
+    SetSpell_0050f9a0(GetMinLevel_00441110() ? reinterpret_cast<SpellItem*>(reinterpret_cast<TESForm*>(GetMinLevel_00441110())->GetFormID())
                                 : 0);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
     {
         data.TwoValues_Endian();
     }
 
     TESForm::TESForm___SaveData(&data, 8);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
     {
         data.TwoValues_Endian();
     }
 
-    FUN_0050f9a0(pSavedSpell);
+    SetSpell_0050f9a0(pSavedSpell);
 
     TESForm::FinishFormRecord();
 }
 
-extern char DAT_0118307c;
-extern char DAT_01183028;
+extern char RTTI_BGSHungerStage;
+extern char FNV_RTTI_TESForm;
 
-void* __cdecl FUN_00ec43fb(void* a, unsigned int b, void* c, void* d, unsigned int e);
-int __cdecl FUN_00ec4835(void* a, void* b, unsigned int c);
+void* __cdecl FNV_DynamicCast_00ec43fb(void* a, unsigned int b, void* c, void* d, unsigned int e);
+int __cdecl _memcmp_00ec4835(void* a, void* b, unsigned int c);
 
 // @fnv 0x00401c50
+// src: XBOX_RETAIL_PDB 0x00401c50
 // pdb: BGSHungerStage::Compare | BGSHunger.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcompare
 bool BGSHungerStage::Compare(TESForm* apCompare)
 {
-    BGSHungerStage* r = (BGSHungerStage*)FUN_00ec43fb(apCompare, 0, &DAT_0118307c, &DAT_01183028, 0);
+    BGSHungerStage* r = (BGSHungerStage*)FNV_DynamicCast_00ec43fb(apCompare, 0, &RTTI_BGSHungerStage, &FNV_RTTI_TESForm, 0);
     if (r == 0)
     {
         return true;
@@ -301,7 +308,7 @@ bool BGSHungerStage::Compare(TESForm* apCompare)
     {
         return true;
     }
-    if (FUN_00ec4835(this->FUN_00500940(), r->FUN_00500940(), 8) != 0)
+    if (_memcmp_00ec4835(this->GetHeader_00500940(), r->GetHeader_00500940(), 8) != 0)
     {
         return true;
     }

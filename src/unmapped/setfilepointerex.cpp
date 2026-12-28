@@ -13,7 +13,7 @@ class O
 
 // Calls SetFilePointerEx on m_hFile and stores the new position; returns 0 on success, a mapped error code on failure, or 4 without seeking if m_bFlag is set.
 // @fnv 0x00afeef0
-// src: XBOX_PDB 0x00afeef0
+// src: XBOX_RETAIL_PDB 0x00afeef0
 // pdb: BSSystemFile::DoSeek | BSSystemFile_Xenon.obj | retail, upstream name already matches, high
 // pdb params: auiOffset, aeWhence, auiPos
 // pdb locals: lPos, dwResult, dwError, dwMoveMethod, lOffset, eResult

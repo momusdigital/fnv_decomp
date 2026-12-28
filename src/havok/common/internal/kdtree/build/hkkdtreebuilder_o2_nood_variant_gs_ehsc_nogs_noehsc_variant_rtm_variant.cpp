@@ -33,8 +33,8 @@ __forceinline T& __cdecl hkSingleton<T>::GetMonitorStream()
 // src/havok/common/internal/kdtree/build/hkkdtreebuilder.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/kdtree/build/hkkdtreebuilder.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern const char DAT_010da240[];
-extern const char DAT_010da21c[];
+extern const char str_NotEnoughMemoryAllocatedForBalanced[];
+extern const char str_KdTreeBuildHkKdTreeBuilderCpp[];
 typedef float hkReal;
 typedef signed short hkInt16;
 typedef signed int hkInt32;
@@ -252,7 +252,7 @@ static int __cdecl buildTreeRecursive(const hkKdTreeBuildInput::ProjectedBoundsC
 static void __cdecl checkBuildRecursiveInput(const hkKdTreeBuildInput::ProjectedBoundsContext&subJob);
 static hkSplitPrimitivesStatus __cdecl splitPrimitivesExactly(const hkKdTreeBuildInput::WorkingSet&buffersIn,int startPrimIdx,int endPrimIdx,
 SplitInfo&results,hkKdTreeBuildInput::WorkingSet&buffersOut,const FieldlessRecord&bounds);
-static void __cdecl ProcessEntries_00df37b0(const hkKdTreeBuildInput::WorkingSet&buffersIn,KdTreeNode*treeOut,int treeSize,int numPrimitives,hkKdTreeBuildInput::ProjectedBoundsContext*subJobs,int subTreeSizes[4],const FieldlessRecord&bounds);
+static void __cdecl PartitionKdTreePrimitives(const hkKdTreeBuildInput::WorkingSet&buffersIn,KdTreeNode*treeOut,int treeSize,int numPrimitives,hkKdTreeBuildInput::ProjectedBoundsContext*subJobs,int subTreeSizes[4],const FieldlessRecord&bounds);
 static void __cdecl writeEmptyLeaf(KdTreeNode*treeRoot,int nodeIdx,class KdTreeEdgeIndex*writer);
 static void __cdecl writeSinglePrimitiveToLeaf(KdTreeNode*treeRoot,FieldlessRecord*entriesIn,FieldlessRecord*projEntOut,int nodeIdx,int primIdx,KdTreeEdgeIndex*writer);
 static int __cdecl writeMultiplePrimitivesToLeaf(KdTreeNode*__restrict treeRoot,const FieldlessRecord*entriesIn,FieldlessRecord*__restrict projEntOut,int nodeIdx,int primIdx,int numPrims,KdTreeEdgeIndex*writer);
@@ -283,8 +283,8 @@ inline KdTreeEdgeIndex::KdTreeEdgeIndex()
 m_uiEdgeIndex=0;
 }
 // @fnv 0x00df37b0
-// src: GUESS 0x00df37b0 (confidence: low)
-void hkKdTreeBuilder::ProcessEntries_00df37b0(const hkKdTreeBuildInput::WorkingSet&buffersIn,KdTreeNode*treeOut,int treeSize,int numPrimitives,hkKdTreeBuildInput::ProjectedBoundsContext*subJobs,int subTreeSizes[4],const FieldlessRecord&bounds)
+// src: GUESS 0x00df37b0 (confidence: medium)
+void hkKdTreeBuilder::PartitionKdTreePrimitives(const hkKdTreeBuildInput::WorkingSet&buffersIn,KdTreeNode*treeOut,int treeSize,int numPrimitives,hkKdTreeBuildInput::ProjectedBoundsContext*subJobs,int subTreeSizes[4],const FieldlessRecord&bounds)
 {
 
 __declspec(align(128))int distIn[64][4];
@@ -440,7 +440,7 @@ int evenJobSize=numPrimitives / 4;
 if(treeSize<KdTree::getSizeForFastBuild(evenJobSize)*4+8)
 {
 
-if(1){char assertBuf[512];hkErrStream ostr(assertBuf,sizeof(assertBuf));static_cast<hkOstream&>(ostr)<<DAT_010da240;if(hkError::GetMonitorStream().message(hkError::MESSAGE_ERROR,0x5010d60c,assertBuf,DAT_010da21c,408)){fnv_Breakpoint();}}else;
+if(1){char assertBuf[512];hkErrStream ostr(assertBuf,sizeof(assertBuf));static_cast<hkOstream&>(ostr)<<str_NotEnoughMemoryAllocatedForBalanced;if(hkError::GetMonitorStream().message(hkError::MESSAGE_ERROR,0x5010d60c,assertBuf,str_KdTreeBuildHkKdTreeBuilderCpp,408)){fnv_Breakpoint();}}else;
 }
 FieldlessRecord*endEntries[4];
 endEntries[0]=buffersIn.m_entriesIn+evenJobSize;

@@ -86,7 +86,7 @@ struct ObjD85 : BaseD85
     int unk124;
     int unk128;
     int unk12c;
-    ObjD85& ProcessAndReturnValue_00d85ba0(const ObjD85& o);
+    ObjD85& CopyRagdollAtoms(const ObjD85& o);
 };
 struct __declspec(align(16)) StandinClass
 {
@@ -99,16 +99,16 @@ struct __declspec(align(16)) StandinClass
     LocalM128 value60;
     LocalM128 value70;
     LocalM128 value80;
-    StandinClass& ComputeValue_00d85300(const StandinClass* source);
+    StandinClass& Assign(const StandinClass* source);
 };
 
-struct __declspec(align(16)) S00d9db60_ProjectedEntry
+struct __declspec(align(16)) S_Array_ClearAndRelease_ProjectedEntry
 {
     unsigned short m_kMinimumCorner[3];
     unsigned short m_usFirstVectorPadding;
     unsigned short m_kMaximumCorner[3];
     unsigned short m_usSecondVectorPadding;
-    __forceinline void operator=(const S00d9db60_ProjectedEntry& other)
+    __forceinline void operator=(const S_Array_ClearAndRelease_ProjectedEntry& other)
     {
         *(LocalM128*)this = *(const LocalM128*)&other;
     }
@@ -119,9 +119,9 @@ struct __declspec(align(16)) S00d9db60_ProjectedEntry
     }
 };
 
-struct S00d9db60_Allocator
+struct S_Array_ClearAndRelease_Allocator
 {
-    virtual ~S00d9db60_Allocator();
+    virtual ~S_Array_ClearAndRelease_Allocator();
     virtual void* AllocateMemoryBlock(int numBytes);
     virtual void ReleaseBlock(void* p, int numBytes);
     virtual void* AllocateBufferWithSize(int& reqNumBytesInOut);
@@ -141,48 +141,48 @@ struct S00d9db60_Allocator
     }
 };
 
-struct S00d9db60_Router
+struct S_Array_ClearAndRelease_Router
 {
     void* m_stackCur;
     void* m_stackEnd;
     void* m_stackBase;
-    S00d9db60_Allocator* m_pTemp;
-    S00d9db60_Allocator* m_pStreamAllocator;
-    __forceinline S00d9db60_Allocator& heap()
+    S_Array_ClearAndRelease_Allocator* m_pTemp;
+    S_Array_ClearAndRelease_Allocator* m_pStreamAllocator;
+    __forceinline S_Array_ClearAndRelease_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
-S00d9db60_Router* __cdecl hkMemoryRouter_getInstance();
+S_Array_ClearAndRelease_Router* __cdecl hkMemoryRouter_getInstance();
 
-struct S00d9db60_HeapAllocator
+struct S_Array_ClearAndRelease_HeapAllocator
 {
-    __forceinline S00d9db60_Allocator& get(const void*)
+    __forceinline S_Array_ClearAndRelease_Allocator& get(const void*)
     {
         return hkMemoryRouter_getInstance()->heap();
     }
 };
 
 template <class T>
-static __forceinline void S00d9db60_Array_clear(hkArrayBase<T>& self);
+static __forceinline void S_Array_ClearAndRelease_Array_clear(hkArrayBase<T>& self);
 
 template <class T>
-static __forceinline void S00d9db60_Array_ClearAndRelease(hkArrayBase<T>& self);
+static __forceinline void S_Array_ClearAndRelease_Array_ClearAndRelease(hkArrayBase<T>& self);
 
 template <class T>
-static __forceinline void S00d9db60_Array_init(hkArrayBase<T>& self, int n);
+static __forceinline void S_Array_ClearAndRelease_Array_init(hkArrayBase<T>& self, int n);
 
 template <class T>
-static __forceinline void S00d9db60_Array_clear(hkArrayBase<T>& self)
+static __forceinline void S_Array_ClearAndRelease_Array_clear(hkArrayBase<T>& self)
 {
         self.m_iElementCount = 0;
     }
 
 template <class T>
-static __forceinline void S00d9db60_Array_ClearAndRelease(hkArrayBase<T>& self)
+static __forceinline void S_Array_ClearAndRelease_Array_ClearAndRelease(hkArrayBase<T>& self)
 {
-        S00d9db60_Allocator& alloc = S00d9db60_HeapAllocator().get((&self));
-        S00d9db60_Array_clear(self);
+        S_Array_ClearAndRelease_Allocator& alloc = S_Array_ClearAndRelease_HeapAllocator().get((&self));
+        S_Array_ClearAndRelease_Array_clear(self);
         if ((self.m_iCapacityState & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
             alloc._bufFree<T>(self.m_data, self.getCapacity());
         self.m_data = 0;
@@ -190,43 +190,43 @@ static __forceinline void S00d9db60_Array_ClearAndRelease(hkArrayBase<T>& self)
     }
 
 template <class T>
-static __forceinline void S00d9db60_Array_init(hkArrayBase<T>& self, int n)
+static __forceinline void S_Array_ClearAndRelease_Array_init(hkArrayBase<T>& self, int n)
 {
 self.m_data = 0;
 self.m_iElementCount = 0;
 self.m_iCapacityState = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-        S00d9db60_Allocator& a = S00d9db60_HeapAllocator().get((&self));
+        S_Array_ClearAndRelease_Allocator& a = S_Array_ClearAndRelease_HeapAllocator().get((&self));
         T* p = n ? a._bufAlloc<T>(n) : 0;
         int cap = n ? n : hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
         self.setOwnedData(p, n, cap);
     }
 
-struct S00d9db60_ArrayPolicy
+struct S_Array_ClearAndRelease_ArrayPolicy
 {
     template <class T>
     static __forceinline void destroy(hkArrayBase<T>& self) { }
     template <class T>
-    static __forceinline void init(hkArrayBase<T>& self, int n) { S00d9db60_Array_init(self, n); }
+    static __forceinline void init(hkArrayBase<T>& self, int n) { S_Array_ClearAndRelease_Array_init(self, n); }
 };
 
-struct S00d9db60_Node
+struct S_Array_ClearAndRelease_Node
 {
     unsigned int m_word0, m_word1;
 };
 
-struct S00d9db60_KdTree
+struct S_Array_ClearAndRelease_KdTree
 {
-    hkArray<S00d9db60_Node, S00d9db60_ArrayPolicy> m_kNodeCollection;
+    hkArray<S_Array_ClearAndRelease_Node, S_Array_ClearAndRelease_ArrayPolicy> m_kNodeCollection;
     int m_iNumNodes;
     int m_iNumPrimitives;
     int m_iNumProjectedEntries;
     int m_iNumReservedEmptyNodes;
-    hkArray<S00d9db60_ProjectedEntry, S00d9db60_ArrayPolicy> m_kProjectedEntries;
-    __forceinline hkArray<S00d9db60_Node, S00d9db60_ArrayPolicy>& getNodes()
+    hkArray<S_Array_ClearAndRelease_ProjectedEntry, S_Array_ClearAndRelease_ArrayPolicy> m_kProjectedEntries;
+    __forceinline hkArray<S_Array_ClearAndRelease_Node, S_Array_ClearAndRelease_ArrayPolicy>& getNodes()
     {
         return m_kNodeCollection;
     }
-    __forceinline S00d9db60_Node* getRoot()
+    __forceinline S_Array_ClearAndRelease_Node* getRoot()
     {
         return m_kNodeCollection.begin();
     }
@@ -234,43 +234,43 @@ struct S00d9db60_KdTree
     {
         return m_iNumReservedEmptyNodes;
     }
-    __forceinline S00d9db60_ProjectedEntry* getProjectedEntries()
+    __forceinline S_Array_ClearAndRelease_ProjectedEntry* getProjectedEntries()
     {
         return m_kProjectedEntries.begin();
     }
 };
 
-struct S00d9db60_Mediator
+struct S_Array_ClearAndRelease_Mediator
 {
-    virtual ~S00d9db60_Mediator();
+    virtual ~S_Array_ClearAndRelease_Mediator();
     virtual void reserved1();
     virtual void reserved2();
     virtual int GetNumEntries() const = 0;
 };
 
-struct S00d9db60_WorkingSet
+struct S_Array_ClearAndRelease_WorkingSet
 {
-    S00d9db60_ProjectedEntry* m_pProjectedEntryBegin;
-    S00d9db60_ProjectedEntry* m_pProjectedEntryEnd;
+    S_Array_ClearAndRelease_ProjectedEntry* m_pProjectedEntryBegin;
+    S_Array_ClearAndRelease_ProjectedEntry* m_pProjectedEntryEnd;
 };
 
-struct S00d9db60_TreeStream
+struct S_Array_ClearAndRelease_TreeStream
 {
-    S00d9db60_Node* m_pTreeNode;
+    S_Array_ClearAndRelease_Node* m_pTreeNode;
 };
 
-extern const LocalM128 DAT_012684d0;
+extern const LocalM128 g_mixMask;
 
-struct S00d9db60_Comparison
+struct S_Array_ClearAndRelease_Comparison
 {
     LocalM128 m_uiMask;
     __forceinline void setXYZ()
     {
-        m_uiMask = DAT_012684d0;
+        m_uiMask = g_mixMask;
     }
 };
 
-struct S00d9db60_SparseWriter
+struct S_Array_ClearAndRelease_SparseWriter
 {
     enum
     {
@@ -278,50 +278,50 @@ struct S00d9db60_SparseWriter
     };
     LocalM128 m_kVectorBuffer[BUFFER_SIZE];
     int m_uiEdgeIndex;
-    void FUN_00df3110();  // constructor
+    void Start_Class();  // constructor
     void hkKdTreeBuilderSparseWriter_flush();  // flush, from the inline destructor
 };
 
-struct S00d9db60_BuildRecursiveInput
+struct S_Array_ClearAndRelease_BuildRecursiveInput
 {
-    S00d9db60_WorkingSet* m_pWorkingSet;
+    S_Array_ClearAndRelease_WorkingSet* m_pWorkingSet;
     int m_iFirstInputValue;
     int m_iSecondInputValue;
     int m_iThirdValue;
     int m_iFourthInputValue;
-    S00d9db60_ProjectedEntry m_kBounds;
-    S00d9db60_SparseWriter* m_pStreamWriter;
-    S00d9db60_Comparison m_kComparison;
-    __forceinline S00d9db60_BuildRecursiveInput() : m_iSecondInputValue(-1)
+    S_Array_ClearAndRelease_ProjectedEntry m_kBounds;
+    S_Array_ClearAndRelease_SparseWriter* m_pStreamWriter;
+    S_Array_ClearAndRelease_Comparison m_kComparison;
+    __forceinline S_Array_ClearAndRelease_BuildRecursiveInput() : m_iSecondInputValue(-1)
     {
         m_kComparison.setXYZ();
     }
 };
 
-void __cdecl FillAabbArray(S00d9db60_Mediator*, int, int, S00d9db60_ProjectedEntry*);
-void __cdecl hkKdTreeBuildingUtils_buildTree(S00d9db60_WorkingSet&, S00d9db60_Node*, S00d9db60_ProjectedEntry*, int, int, int, int&);
-void __cdecl ProcessEntries_00df37b0(const S00d9db60_WorkingSet&, S00d9db60_Node*, int, int, S00d9db60_BuildRecursiveInput*, int*,
-                          S00d9db60_ProjectedEntry&);
-int __cdecl hkKdTreeBuilder_hkKdTreeProjectedEntry_const_hkKdTreeProjectedEntry_restrict_0_buildTreeRecursive(const S00d9db60_BuildRecursiveInput&, S00d9db60_TreeStream*, S00d9db60_ProjectedEntry*, int*,
+void __cdecl FillAabbArray(S_Array_ClearAndRelease_Mediator*, int, int, S_Array_ClearAndRelease_ProjectedEntry*);
+void __cdecl hkKdTreeBuildingUtils_buildTree(S_Array_ClearAndRelease_WorkingSet&, S_Array_ClearAndRelease_Node*, S_Array_ClearAndRelease_ProjectedEntry*, int, int, int, int&);
+void __cdecl PartitionKdTreePrimitives(const S_Array_ClearAndRelease_WorkingSet&, S_Array_ClearAndRelease_Node*, int, int, S_Array_ClearAndRelease_BuildRecursiveInput*, int*,
+                          S_Array_ClearAndRelease_ProjectedEntry&);
+int __cdecl hkKdTreeBuilder_hkKdTreeProjectedEntry_const_hkKdTreeProjectedEntry_restrict_0_buildTreeRecursive(const S_Array_ClearAndRelease_BuildRecursiveInput&, S_Array_ClearAndRelease_TreeStream*, S_Array_ClearAndRelease_ProjectedEntry*, int*,
                          int*);
-void __cdecl hkKdTreeBuildingUtils_completeDistributedBuild(S00d9db60_KdTree*, int, int*, int*);
+void __cdecl hkKdTreeBuildingUtils_completeDistributedBuild(S_Array_ClearAndRelease_KdTree*, int, int*, int*);
 
 // @fnv 0x00d9db60
 // src: GUESS 0x00d9db60 (confidence: low)
-void __cdecl Object_ProcessEntries_00d9db60(S00d9db60_Mediator& mediator, S00d9db60_KdTree* tree)
+void __cdecl S_Array_ClearAndRelease(S_Array_ClearAndRelease_Mediator& mediator, S_Array_ClearAndRelease_KdTree* tree)
 {
-    S00d9db60_Node* root = tree->getRoot();
+    S_Array_ClearAndRelease_Node* root = tree->getRoot();
 
-    hkArray<S00d9db60_ProjectedEntry, S00d9db60_ArrayPolicy> entriesA(mediator.GetNumEntries());
-    hkArray<S00d9db60_ProjectedEntry, S00d9db60_ArrayPolicy> entriesB(mediator.GetNumEntries());
+    hkArray<S_Array_ClearAndRelease_ProjectedEntry, S_Array_ClearAndRelease_ArrayPolicy> entriesA(mediator.GetNumEntries());
+    hkArray<S_Array_ClearAndRelease_ProjectedEntry, S_Array_ClearAndRelease_ArrayPolicy> entriesB(mediator.GetNumEntries());
 
-    S00d9db60_WorkingSet buffers;
+    S_Array_ClearAndRelease_WorkingSet buffers;
     buffers.m_pProjectedEntryBegin = entriesA.begin();
     buffers.m_pProjectedEntryEnd = entriesB.begin();
 
     FillAabbArray(&mediator, 0, mediator.GetNumEntries(), entriesA.begin());
 
-    S00d9db60_ProjectedEntry rootBounds;
+    S_Array_ClearAndRelease_ProjectedEntry rootBounds;
     rootBounds.reset();
 
     if (mediator.GetNumEntries() < 8)
@@ -330,20 +330,20 @@ void __cdecl Object_ProcessEntries_00d9db60(S00d9db60_Mediator& mediator, S00d9d
         hkKdTreeBuildingUtils_buildTree(buffers, tree->m_kNodeCollection.begin(), tree->getProjectedEntries(),
                     tree->m_kNodeCollection.GetLogicalSize(), mediator.GetNumEntries(), numReservedEmptyNodes,
                     tree->m_iNumNodes);
-        S00d9db60_Array_ClearAndRelease(entriesB);
-        S00d9db60_Array_ClearAndRelease(entriesA);
+        S_Array_ClearAndRelease_Array_ClearAndRelease(entriesB);
+        S_Array_ClearAndRelease_Array_ClearAndRelease(entriesA);
         return;
     }
 
-    S00d9db60_BuildRecursiveInput subTreeInputs[4];
-    S00d9db60_WorkingSet subTreeBuffers[4];
+    S_Array_ClearAndRelease_BuildRecursiveInput subTreeInputs[4];
+    S_Array_ClearAndRelease_WorkingSet subTreeBuffers[4];
     subTreeInputs[0].m_pWorkingSet = &subTreeBuffers[0];
     subTreeInputs[1].m_pWorkingSet = &subTreeBuffers[1];
     subTreeInputs[2].m_pWorkingSet = &subTreeBuffers[2];
     subTreeInputs[3].m_pWorkingSet = &subTreeBuffers[3];
 
     int numPrimitivesPerSubTree[4];
-    ProcessEntries_00df37b0(buffers, root, tree->m_kNodeCollection.GetLogicalSize(), mediator.GetNumEntries(), subTreeInputs,
+    PartitionKdTreePrimitives(buffers, root, tree->m_kNodeCollection.GetLogicalSize(), mediator.GetNumEntries(), subTreeInputs,
                  numPrimitivesPerSubTree, rootBounds);
 
     int numReservedEmptyNodes = tree->getNumReservedEmptyNodes();
@@ -358,11 +358,11 @@ void __cdecl Object_ProcessEntries_00d9db60(S00d9db60_Mediator& mediator, S00d9d
     int subTreeDepths[4];
     for (int i = 0; i < 4; i++)
     {
-        S00d9db60_WorkingSet ws;
+        S_Array_ClearAndRelease_WorkingSet ws;
         ws.m_pProjectedEntryBegin = subTreeInputs[i].m_pWorkingSet->m_pProjectedEntryBegin;
         ws.m_pProjectedEntryEnd = subTreeInputs[i].m_pWorkingSet->m_pProjectedEntryEnd;
 
-        S00d9db60_BuildRecursiveInput input;
+        S_Array_ClearAndRelease_BuildRecursiveInput input;
         input.m_pWorkingSet = &ws;
         input.m_iFirstInputValue = subTreeInputs[i].m_iFirstInputValue;
         input.m_iThirdValue = subTreeInputs[i].m_iThirdValue;
@@ -370,12 +370,12 @@ void __cdecl Object_ProcessEntries_00d9db60(S00d9db60_Mediator& mediator, S00d9d
         input.m_kBounds = subTreeInputs[i].m_kBounds;
         input.m_iSecondInputValue = tree->m_kNodeCollection.GetLogicalSize();
 
-        S00d9db60_SparseWriter writer;
-        writer.FUN_00df3110();
+        S_Array_ClearAndRelease_SparseWriter writer;
+        writer.Start_Class();
         input.m_pStreamWriter = &writer;
 
         int depth = 1;
-        S00d9db60_TreeStream stream;
+        S_Array_ClearAndRelease_TreeStream stream;
         stream.m_pTreeNode = root + currentNodeIdx;
         numPrimitivesPerSubTree[i] += emptyNodesPerSubTree[i] + (emptyNodesPerSubTree[i] & 1);
         currentNodeIdx += numPrimitivesPerSubTree[i];
@@ -386,8 +386,8 @@ void __cdecl Object_ProcessEntries_00d9db60(S00d9db60_Mediator& mediator, S00d9d
     }
 
     hkKdTreeBuildingUtils_completeDistributedBuild(tree, mediator.GetNumEntries(), subTreeDepths, numPrimitivesPerSubTree);
-    S00d9db60_Array_ClearAndRelease(entriesB);
-    S00d9db60_Array_ClearAndRelease(entriesA);
+    S_Array_ClearAndRelease_Array_ClearAndRelease(entriesB);
+    S_Array_ClearAndRelease_Array_ClearAndRelease(entriesA);
 }
 
 

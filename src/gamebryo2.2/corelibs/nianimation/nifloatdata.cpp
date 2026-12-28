@@ -14,10 +14,10 @@
 void NiFloatData::ReplaceAnim(TimedAnimationKey* pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType)
 {
     if (m_pkKeys)
-        DAT_011f38a0[m_eType](m_pkKeys);
+        g_apfnA26E20Copy[m_eType](m_pkKeys);
     if (pkKeys && uiNumKeys && eType)
     {
-        m_ucKeySize = DAT_011f3758[eType];
+        m_ucKeySize = g_aucAnimationKeySizeTable[eType];
         m_pkKeys = pkKeys;
         m_uiNumKeys = uiNumKeys;
         m_eType = eType;
@@ -44,9 +44,9 @@ void __fastcall DestroyFloatData(NiFloatData* self, void*)
     *(const void***)self = vftable_NiFloatData;
     if (self->m_pkKeys)
     {
-        DAT_011f38a0[self->m_eType](self->m_pkKeys);
+        g_apfnA26E20Copy[self->m_eType](self->m_pkKeys);
     }
-    self->NiObject::FUN_00a5d3d0();
+    self->NiObject::NiRefObject_Class_00a5d3d0();
 }
 
 void __cdecl NiAnimationKey_GuaranteeKeyAtStartAndEnd(int, int, void*, void*, float, float);
@@ -83,9 +83,9 @@ void __fastcall SetFloatDataKeys(NiFloatData* self, void*, TimedAnimationKey* ke
     }
 }
 
-namespace fnv_00a3cd00 {
+namespace fnv_CreateNiFloatData {
 
-void __fastcall _Call_a5d3a0(void* object);
+void __fastcall NiObject_Call(void* object);
 
 extern const char vftable_NiFloatData[];
 
@@ -98,7 +98,7 @@ NiFloatData* CreateNiFloatData()
 
     if (object)
     {
-        _Call_a5d3a0(object);
+        NiObject_Call(object);
 
         object->m_uiNumKeys = 0;
         object->m_pkKeys = 0;
@@ -111,26 +111,27 @@ NiFloatData* CreateNiFloatData()
 
     return 0;
 }
-}  // namespace fnv_00a3cd00
+}  // namespace fnv_CreateNiFloatData
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
 };
 
-extern GlobalObjectO2_00a7b610* NiFloatData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3748 (old: g_011f3748)
+extern ConstructRtti_GlobalObjectO2* NiFloatData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3748 (old: g_011f3748)
 
 void __stdcall AppendCameraPathEntries(StrArr* pStrings);
-char* __cdecl _FUN_00a7d330(GlobalObjectO2_00a7b610* object);
+char* __cdecl NiGetViewerString_00a7d330(ConstructRtti_GlobalObjectO2* object);
 char* __cdecl NiGetViewerString_00a7d510(char const* name, unsigned int value);
 
 // @fnv 0x00a3d050
+// src: XBOX_RETAIL_PDB 0x00a3d050
 // pdb: NiFloatData::GetViewerStrings | NiFloatData.obj | retail, vtable slot, high
 // pdb params: pStrings
 void __fastcall GetFloatDataViewerStrings(NiFloatData* self, void*, StrArr* strings)
 {
     AppendCameraPathEntries(strings);
 
-    char* value = _FUN_00a7d330(NiFloatData_ms_RTTI);
+    char* value = NiGetViewerString_00a7d330(NiFloatData_ms_RTTI);
     unsigned int index = strings->m_usSize;
     unsigned int capacity = strings->m_usMaxSize;
 
@@ -170,8 +171,9 @@ inline NiBinaryStream* NiStream::GetBinaryStream()
 {
     return *reinterpret_cast<NiBinaryStream**>((char*)this + 0x24c);
 }
-extern void(__cdecl* DAT_011f3a50[])(NiStream*, TimedAnimationKey*, unsigned int);
+extern void(__cdecl* g_apfnA26E20Delete[])(NiStream*, TimedAnimationKey*, unsigned int);
 // @fnv 0x00a3cfd0
+// src: XBOX_RETAIL_PDB 0x00a3cfd0
 // pdb: NiFloatData::SaveBinary | NiFloatData.obj | retail, vtable slot, high
 // pdb params: stream
 // pdb locals: sf
@@ -182,7 +184,7 @@ void __fastcall SaveFloatDataBinary(NiFloatData* self, void*, NiStream* stream)
     if (self->m_uiNumKeys > 0)
     {
         stream->GetWriter()->Write(&self->m_eType);
-        DAT_011f3a50[self->m_eType](stream, self->m_pkKeys, self->m_uiNumKeys);
+        g_apfnA26E20Delete[self->m_eType](stream, self->m_pkKeys, self->m_uiNumKeys);
     }
 }
 
@@ -238,11 +240,12 @@ void __fastcall NiFloatData_GetSequenceData(NiFloatData* self, void*, float m_fS
         pData->DecRef();
 }
 
-typedef bool(__cdecl* FUN_00a3cd40_KeyCmp)(void*, void*);
-extern FUN_00a3cd40_KeyCmp DAT_011f3ae0[];
+typedef bool(__cdecl* IsEqual_KeyCmp)(void*, void*);
+extern IsEqual_KeyCmp g_apfnA26E20Interp[];
 
 // Compares this NiFloatData with another by checking key count, request type, key data size, and each key via a type-specific comparator.
 // @fnv 0x00a3cd40
+// src: XBOX_RETAIL_PDB 0x00a3cd40
 // pdb: NiFloatData::IsEqual | NiFloatData.obj | retail, vtable slot, high
 // pdb params: pkObject
 // pdb locals: equal, pkData, i
@@ -264,7 +267,7 @@ bool __fastcall IsFloatDataEqual(NiFloatData* self, void*, NiFloatData* other)
     {
         return false;
     }
-    FUN_00a3cd40_KeyCmp cmp = DAT_011f3ae0[self->m_eType];
+    IsEqual_KeyCmp cmp = g_apfnA26E20Interp[self->m_eType];
     unsigned int iKeyIndex = 0;
     if (self->m_uiNumKeys > 0)
     {
@@ -284,8 +287,8 @@ bool __fastcall IsFloatDataEqual(NiFloatData* self, void*, NiFloatData* other)
 
 typedef TimedAnimationKey*(__cdecl* CreateFn_cf)(NiStream&, unsigned int);
 typedef void(__cdecl* FillFn_cf)(TimedAnimationKey*, unsigned int, unsigned char);
-extern CreateFn_cf DAT_011f3db0[];
-extern FillFn_cf DAT_011f3780[];
+extern CreateFn_cf g_apfnA26E20Create[];
+extern FillFn_cf g_apfnA26E20IsPosed[];
 
 struct StreamBinView_cf
 {
@@ -310,6 +313,7 @@ template <class T> inline void LoadEnum(StreamBinView_cf* istr, T& v)
 
 // Loads animation key data from a NiStream, reading key count, type, and key values, then stores them via SetColorKeys.
 // @fnv 0x00a3cf10
+// src: XBOX_RETAIL_PDB 0x00a3cf10
 // pdb: NiFloatData::LoadBinary | NiFloatData.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: uiNumKeys, pkKeys, cf, derived, eType
@@ -323,10 +327,10 @@ void NiFloatData::LoadBinary(NiStream& stream)
     {
         NiAnimationKey::KeyType keyType;
         LoadEnum(reinterpret_cast<StreamBinView_cf*>(stream.GetBinaryStream()), keyType);
-        m_ucKeySize = DAT_011f3758[keyType];
-        CreateFn_cf pCreateFn = DAT_011f3db0[keyType];
+        m_ucKeySize = g_aucAnimationKeySizeTable[keyType];
+        CreateFn_cf pCreateFn = g_apfnA26E20Create[keyType];
         TimedAnimationKey* keys = pCreateFn(stream, numKeys);
-        FillFn_cf pFillFn = DAT_011f3780[keyType];
+        FillFn_cf pFillFn = g_apfnA26E20IsPosed[keyType];
         pFillFn(keys, numKeys, m_ucKeySize);
         ReplaceAnim(keys, numKeys, keyType);
     }

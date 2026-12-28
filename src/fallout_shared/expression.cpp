@@ -5,6 +5,7 @@
 
 // Initializes the character and operand stacks and sets the error state to zero.
 // @fnv 0x00593490
+// src: XBOX_DEBUG_PDB 0x00593490
 // pdb: CExpression::CExpression | Expression.obj | debug, call graph, high
 CExpression::CExpression()
 {
@@ -21,46 +22,46 @@ void* __fastcall Stack_enum_EXPRESSION_OPERATORS_64_Stack_enum_EXPRESSION_OPERAT
     return pThis;
 }
 
-struct Dummy_00594c60
+struct InitStack_Dummy
 {
     char pad[0x200];
     int top;
-    Dummy_00594c60* __thiscall ctor();
+    InitStack_Dummy* __thiscall ctor();
 };
 
-__declspec(noinline) Dummy_00594c60* __thiscall Dummy_00594c60::ctor()
+__declspec(noinline) InitStack_Dummy* __thiscall InitStack_Dummy::ctor()
 {
     this->top = -1;
     return this;
 }
 
 // @fnv 0x00594c60
-int __fastcall InitStack(Dummy_00594c60* _this)
+int __fastcall InitStack(InitStack_Dummy* _this)
 {
     _this->top = -1;
     return (int)_this;
 }
 
-struct FUN_00594b80_shell
+struct PushInt_Class
 {
     void PushInt(int arg);
 };
 
 // Increments the counter at index 0x40 and stores arg at the slot indexed by the new counter value.
 // @fnv 0x00594b80
-void FUN_00594b80_shell::PushInt(int aiValue)
+void PushInt_Class::PushInt(int aiValue)
 {
     ++((int*)this)[0x40];
     ((int*)this)[((int*)this)[0x40]] = aiValue;
 }
 
-struct FUN_00594c40_shell
+struct ResetIndex_Class
 {
     void ResetIndex();
 };
 
 // @fnv 0x00594c40
-void FUN_00594c40_shell::ResetIndex()
+void ResetIndex_Class::ResetIndex()
 {
     *(int*)((char*)this + 0x100) = 0xffffffff;
 }
@@ -71,7 +72,7 @@ struct ExpressionInterfaceView
     static void __cdecl PrintDebugMessage(char const*, ...);
 };
 extern char const* g_expressionErrorStrings[];
-struct Holder5934d0
+struct SetError_Holder
 {
     int err;
     void SetError(int);
@@ -79,25 +80,25 @@ struct Holder5934d0
 // @fnv 0x005934d0
 // pdb: CExpression::SetError | Expression.obj | debug, object-file run extension, low
 // pdb params: errorCode
-void Holder5934d0::SetError(int aiErrorCode)
+void SetError_Holder::SetError(int aiErrorCode)
 {
     err = aiErrorCode;
     ExpressionInterfaceView::PrintDebugMessage("%s", g_expressionErrorStrings[aiErrorCode]);
 }
 
-struct FUN_00594c00_shell
+struct empty_Class
 {
     int Expression_Operands_IsEmpty();
 };
 
 // @fnv 0x00594c00
 // src: COMMUNITY 0x00594c00
-int FUN_00594c00_shell::Expression_Operands_IsEmpty()
+int empty_Class::Expression_Operands_IsEmpty()
 {
     return *(int*)((char*)this + 0x100) == -1;
 }
 
-struct FUN_00594c20_shell
+struct full_Class
 {
     char pad[0x100];
     int m_100;
@@ -106,12 +107,12 @@ struct FUN_00594c20_shell
 
 // @fnv 0x00594c20
 // src: COMMUNITY 0x00594c20
-bool FUN_00594c20_shell::Expression_Operands_IsFull()
+bool full_Class::Expression_Operands_IsFull()
 {
     return m_100 + 1 == 0x40;
 }
 
-struct S_00594bc0
+struct Expression_Operands_Pop_Class
 {
     int unk00[64];
     int unk100;
@@ -122,7 +123,7 @@ struct S_00594bc0
 // Returns the int at unk00 indexed by unk100, then decrements unk100.
 // @fnv 0x00594bc0
 // src: COMMUNITY 0x00594bc0
-int S_00594bc0::Expression_Operands_Pop()
+int Expression_Operands_Pop_Class::Expression_Operands_Pop()
 {
     return unk00[unk100--];
 }
@@ -134,7 +135,7 @@ struct OperatorInfo
     signed char priority;
     char text[7];
 };
-extern OperatorInfo DAT_0118cad4[];
+extern OperatorInfo g_aExpressionOperatorTable[];
 struct OpStack
 {
     int items[64];
@@ -226,8 +227,8 @@ char* ExpressionConverter::ConvertToPostfix(const char* pInfix, unsigned int* pu
                             {
                                 *output2 = ' ';
                                 output2++;
-                                int textLength = BSStringLength(DAT_0118cad4[popped].text);
-                                memcpy(output2, DAT_0118cad4[popped].text, textLength);
+                                int textLength = BSStringLength(g_aExpressionOperatorTable[popped].text);
+                                memcpy(output2, g_aExpressionOperatorTable[popped].text, textLength);
                                 output2 += textLength;
                             }
                         }
@@ -244,12 +245,12 @@ char* ExpressionConverter::ConvertToPostfix(const char* pInfix, unsigned int* pu
                         while (!operators.empty())
                         {
                             int popped = operators.pop();
-                            if (DAT_0118cad4[popped].priority >= DAT_0118cad4[kind_].priority)
+                            if (g_aExpressionOperatorTable[popped].priority >= g_aExpressionOperatorTable[kind_].priority)
                             {
                                 *output2 = ' ';
                                 output2++;
-                                int textLength = BSStringLength(DAT_0118cad4[popped].text);
-                                memcpy(output2, DAT_0118cad4[popped].text, textLength);
+                                int textLength = BSStringLength(g_aExpressionOperatorTable[popped].text);
+                                memcpy(output2, g_aExpressionOperatorTable[popped].text, textLength);
                                 output2 += textLength;
                             }
                             else

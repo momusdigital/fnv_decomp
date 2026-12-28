@@ -4,14 +4,14 @@
 
 
 
-extern char DAT_01048858[], DAT_010c6084[], DAT_010c6078[], DAT_01029400[], DAT_010925bc[], DAT_010c606c[],
-    DAT_010c6064[], DAT_010c605c[];
+extern char str_Invalid[], str_Fixed[], str_Keyframed[], str_Debris[], str_Moving[], str_Critical[],
+    str_Bullet[], str_User[];
 struct S
 {
     const char* bhkRigidBodyCinfo_GetQualityTypeString();
 };
 // @fnv 0x00c8d4a0
-// src: XBOX_PDB 0x00c8d4a0
+// src: XBOX_DEBUG_PDB 0x00c8d4a0
 // pdb: bhkRigidBodyCinfo::GetQualityTypeString | bhkRigidBody.obj | debug, upstream name already matches, high
 // pdb locals: pstring
 const char* S::bhkRigidBodyCinfo_GetQualityTypeString()
@@ -20,28 +20,28 @@ const char* S::bhkRigidBodyCinfo_GetQualityTypeString()
     switch (*((signed char*)this + 0xd7))
     {
     case -1:
-        r = DAT_01048858;
+        r = str_Invalid;
         break;
     case 0:
-        r = DAT_010c6084;
+        r = str_Fixed;
         break;
     case 1:
-        r = DAT_010c6078;
+        r = str_Keyframed;
         break;
     case 2:
-        r = DAT_01029400;
+        r = str_Debris;
         break;
     case 4:
-        r = DAT_010925bc;
+        r = str_Moving;
         break;
     case 5:
-        r = DAT_010c606c;
+        r = str_Critical;
         break;
     case 6:
-        r = DAT_010c6064;
+        r = str_Bullet;
         break;
     case 7:
-        r = DAT_010c605c;
+        r = str_User;
         break;
     }
     return r;

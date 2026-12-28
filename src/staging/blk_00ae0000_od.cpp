@@ -10,10 +10,10 @@
 #include "../../include/BSFile.h"
 #include "../../include/NiPoint3.h"
 
-extern int DAT_010a42b4;
+extern int BSSystemUtility_vtable;
 void* __cdecl _fnv_zlib_memset(void* p, int c, unsigned int n);
 
-struct FUN_00af30a0_Class
+struct BSSystemUtility
 {
     void* vtbl;
     char m_acCharacterBuffer[128];
@@ -27,11 +27,11 @@ struct FUN_00af30a0_Class
 };
 
 // @fnv 0x00af30a0
-// src: XBOX_PDB 0x00af30a0
+// src: XBOX_RETAIL_PDB 0x00af30a0
 // pdb: BSSystemUtility::BSSystemUtility | BSSystemUtility.obj | retail, upstream name already matches, high
-void* FUN_00af30a0_Class::BSSystemUtility_BSSystemUtility()
+void* BSSystemUtility::BSSystemUtility_BSSystemUtility()
 {
-    vtbl = &DAT_010a42b4;
+    vtbl = &BSSystemUtility_vtable;
     m_pObjectAt84 = 0;
     m_pObjectAt88 = 0;
     bVisible = 0;
@@ -42,13 +42,13 @@ void* FUN_00af30a0_Class::BSSystemUtility_BSSystemUtility()
     return this;
 }
 
-struct FUN_00ae8dc0_Class
+struct IsEqual_Class
 {
     bool IsEqual(int a, int b);
 };
 
 // @fnv 0x00ae8dc0
-bool FUN_00ae8dc0_Class::IsEqual(int a, int b)
+bool IsEqual_Class::IsEqual(int a, int b)
 {
     return a == b;
 }
@@ -65,23 +65,23 @@ long __cdecl Object_SeekStreamIfPresent(void* stream, long offset, int whence, i
     return _fseek(stream, offset, iWhenceArg);
 }
 
-extern int DAT_010a39d8;
+extern int BSWin32Audio_vtable;
 // The shared BSAudio header does not declare its non-virtual destructor.
 void DestroyBSAudio();
-struct FUN_00aea210_Class
+struct DestroyBSWin32Audio_Class
 {
     void* vtbl;
-    void SetVtableAndProcessState_00aea210();
+    void DestroyBSWin32Audio();
 };
 // @fnv 0x00aea210
-// src: GUESS 0x00aea210 (confidence: low)
-void FUN_00aea210_Class::SetVtableAndProcessState_00aea210()
+// src: GUESS 0x00aea210 (confidence: high)
+void DestroyBSWin32Audio_Class::DestroyBSWin32Audio()
 {
-    *reinterpret_cast<int**>(this) = &DAT_010a39d8;
+    *reinterpret_cast<int**>(this) = &BSWin32Audio_vtable;
     reinterpret_cast<void (__thiscall*)(BSAudio*)>(&DestroyBSAudio)(reinterpret_cast<BSAudio*>(this));
 }
 
-struct FUN_00aea890_Class
+struct BSWin32AudioListener_GetPosition_Class
 {
     void* vtbl;
     int m_kPointA;
@@ -91,13 +91,13 @@ struct FUN_00aea890_Class
 
 // @fnv 0x00aea890
 // src: XBOX_PDB 0x00aea890
-int* FUN_00aea890_Class::BSWin32AudioListener_GetPosition()
+int* BSWin32AudioListener_GetPosition_Class::BSWin32AudioListener_GetPosition()
 {
     return &m_kPointA;
 }
 
-extern int DAT_010a3bb4;
-struct FUN_00aeaab0_Class
+extern int BSAudioListener_vtable;
+struct ConstructBSAudioListener_Class
 {
     void* vtbl;
     char m_acCharacterBuffer[64];
@@ -105,13 +105,13 @@ struct FUN_00aeaab0_Class
     void* m_pObjectAt88;
     char bVisible;
     int m_iValueAt90;
-    void SetVtableAndProcessState_00aeaab0();
+    void ConstructBSAudioListener();
 };
 // @fnv 0x00aeaab0
-// src: GUESS 0x00aeaab0 (confidence: low)
-void FUN_00aeaab0_Class::SetVtableAndProcessState_00aeaab0()
+// src: GUESS 0x00aeaab0 (confidence: high)
+void ConstructBSAudioListener_Class::ConstructBSAudioListener()
 {
-    vtbl = &DAT_010a3bb4;
+    vtbl = &BSAudioListener_vtable;
     *(int*)((char*)this + 0x44) = 0;
 }
 
@@ -120,88 +120,88 @@ extern "C" long __cdecl _fseek(void* stream, long offset, int whence);
 // Returns -1 if stream is null, otherwise calls _fseek with stream, offset and pad as the whence argument.
 // @fnv 0x00af1cf0
 // src: GUESS 0x00af1cf0 (confidence: high)
-long __cdecl Runtime_SeekStreamOrFail_00af1cf0(void* stream, long offset, int whence, int iWhenceArg)
+long __cdecl SeekStreamIfValid(void* stream, long offset, int whence, int iWhenceArg)
 {
     if (!stream)
         return -1;
     return _fseek(stream, offset, iWhenceArg);
 }
 
-extern int DAT_010a4288;
+extern int BSSaveDataSystemUtility_vtable;
 
-struct FUN_00af2f20_Class
+struct BSSaveDataSystemUtility_Class
 {
-    void __thiscall SetVirtualTable_00af2f20();
+    void __thiscall BSSaveDataSystemUtility_Destruct();
 };
 
 // @fnv 0x00af2f20
-// src: GUESS 0x00af2f20 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00af2f20
 // pdb: BSSaveDataSystemUtility::~BSSaveDataSystemUtility | BSSaveDataSystemUtility.obj | debug, object-file gap fill, medium
-void __thiscall FUN_00af2f20_Class::SetVirtualTable_00af2f20()
+void __thiscall BSSaveDataSystemUtility_Class::BSSaveDataSystemUtility_Destruct()
 {
-    *(int*)this = (int)&DAT_010a4288;
+    *(int*)this = (int)&BSSaveDataSystemUtility_vtable;
 }
 
-struct FUN_00af3120_Class
+struct BSSystemUtility_View
 {
-    void __thiscall SetVirtualTable_00af3120();
+    void __thiscall BSSystemUtility_Destruct();
 };
 
 // @fnv 0x00af3120
-// src: GUESS 0x00af3120 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00af3120
 // pdb: BSSystemUtility::~BSSystemUtility | BSSystemUtility.obj | debug, object-file gap fill, medium
-void __thiscall FUN_00af3120_Class::SetVirtualTable_00af3120()
+void __thiscall BSSystemUtility_View::BSSystemUtility_Destruct()
 {
-    *reinterpret_cast<void**>(this) = &DAT_010a42b4;
+    *reinterpret_cast<void**>(this) = &BSSystemUtility_vtable;
 }
 
-extern int DAT_010a42cc;
-struct FUN_00af33f0_Class
+extern int BSMsgDialogSystemUtility_vtable;
+struct ConstructBSMsgDialogSystemUtility_Class_00af33f0
 {
     void* vtbl;
     int x;
-    void* SetVtableAndProcessState_00af33f0();
+    void* ConstructBSMsgDialogSystemUtility();
 };
-// Sets the object's vtbl to DAT_010a42cc, clears x to 0, and returns this.
+// Sets the object's vtbl to BSMsgDialogSystemUtility_vtable, clears x to 0, and returns this.
 // @fnv 0x00af33f0
-// src: GUESS 0x00af33f0 (confidence: low)
-void* FUN_00af33f0_Class::SetVtableAndProcessState_00af33f0()
+// src: GUESS 0x00af33f0 (confidence: high)
+void* ConstructBSMsgDialogSystemUtility_Class_00af33f0::ConstructBSMsgDialogSystemUtility()
 {
-    vtbl = &DAT_010a42cc;
+    vtbl = &BSMsgDialogSystemUtility_vtable;
     x = 0;
     return this;
 }
 
-extern int DAT_010a42cc;
-struct FUN_00af3420_Class
+extern int BSMsgDialogSystemUtility_vtable;
+struct SetMsgDialogUtilityVtable_Class
 {
     void* vtbl;
-    void __thiscall SetVirtualTable_00af3420();
+    void __thiscall SetMsgDialogUtilityVtable();
 };
 // @fnv 0x00af3420
-// src: GUESS 0x00af3420 (confidence: low)
-void __thiscall FUN_00af3420_Class::SetVirtualTable_00af3420()
+// src: GUESS 0x00af3420 (confidence: high)
+void __thiscall SetMsgDialogUtilityVtable_Class::SetMsgDialogUtilityVtable()
 {
-    vtbl = &DAT_010a42cc;
+    vtbl = &BSMsgDialogSystemUtility_vtable;
 }
 
-extern int DAT_010a42dc;
-struct FUN_00af35c0_Class
+extern int BSSystemUtilitiesStrings_vtable;
+struct BSSystemUtilitiesStrings_View
 {
     void* vtbl;
-    void SetVirtualTable_00af35c0();
+    void BSSystemUtilitiesStrings_Destruct();
 };
 // @fnv 0x00af35c0
-// src: GUESS 0x00af35c0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00af35c0
 // pdb: BSSystemUtilitiesStrings::~BSSystemUtilitiesStrings | BSSystemUtilitiesStrings.obj | debug, object-file gap fill, medium
-void FUN_00af35c0_Class::SetVirtualTable_00af35c0()
+void BSSystemUtilitiesStrings_View::BSSystemUtilitiesStrings_Destruct()
 {
-    vtbl = &DAT_010a42dc;
+    vtbl = &BSSystemUtilitiesStrings_vtable;
 }
 
-extern int DAT_010a42ec;
+extern int BSCacheDriveSystemUtility_vtable;
 
-struct FUN_00af38d0_Class
+struct BSCacheDriveSystemUtility_View
 {
     void* vtbl;
     char bVisible;
@@ -210,34 +210,34 @@ struct FUN_00af38d0_Class
 };
 
 // @fnv 0x00af38d0
-// src: COMMUNITY 0x00af38d0
+// src: XBOX_DEBUG_PDB 0x00af38d0
 // pdb: BSCacheDriveSystemUtility::BSCacheDriveSystemUtility | BSCacheDriveSystemUtility.obj | debug, upstream name already matches, high
-void* FUN_00af38d0_Class::BSCacheDriveSystemUtility_BSCacheDriveSystemUtility()
+void* BSCacheDriveSystemUtility_View::BSCacheDriveSystemUtility_BSCacheDriveSystemUtility()
 {
-    vtbl = &DAT_010a42ec;
+    vtbl = &BSCacheDriveSystemUtility_vtable;
     bVisible = 0;
     m_pObjectAt84 = 0;
     return this;
 }
 
-extern int DAT_010a42fc;
+extern int BSGameDataSystemUtility_vtable;
 
-struct FUN_00af39c0_Class
+struct SetGameDataUtilityVtable_Class
 {
     void* vtbl;
-    void SetVirtualTable_00af39c0();
+    void SetGameDataUtilityVtable();
 };
 
 // @fnv 0x00af39c0
-// src: GUESS 0x00af39c0 (confidence: low)
-void FUN_00af39c0_Class::SetVirtualTable_00af39c0()
+// src: GUESS 0x00af39c0 (confidence: high)
+void SetGameDataUtilityVtable_Class::SetGameDataUtilityVtable()
 {
-    vtbl = &DAT_010a42fc;
+    vtbl = &BSGameDataSystemUtility_vtable;
 }
 
-extern int DAT_010a4318;
+extern int BSDiscBootSystemUtility_vtable;
 
-struct FUN_00af3a80_Class
+struct InitPointer_Class
 {
     void* p;
     void InitPointer();
@@ -246,56 +246,57 @@ struct FUN_00af3a80_Class
 // @fnv 0x00af3a80
 // pdb: BSGameDataSystemUtility::DataInit | BSGameDataSystemUtility.obj | debug, object-file run extension, low
 // pdb params: aiRequestSize
-void FUN_00af3a80_Class::InitPointer()
+void InitPointer_Class::InitPointer()
 {
-    p = &DAT_010a4318;
+    p = &BSDiscBootSystemUtility_vtable;
 }
 
-extern int DAT_010a4328;
-struct FUN_00af3b20_Class
+extern int BSSysInfoSystemUtility_vtable;
+struct BSSysInfoSystemUtility_View
 {
     void* vtbl;
     int i;
     void* __thiscall BSSysInfoSystemUtility_BSSysInfoSystemUtility();
 };
-// Sets the object's vtbl to DAT_010a4328 and its i field to 0x10, then returns this.
+// Sets the object's vtbl to BSSysInfoSystemUtility_vtable and its i field to 0x10, then returns this.
 // @fnv 0x00af3b20
-// src: COMMUNITY 0x00af3b20
+// src: XBOX_DEBUG_PDB 0x00af3b20
 // pdb: BSSysInfoSystemUtility::BSSysInfoSystemUtility | BSSysInfoSystemUtility.obj | debug, upstream name already matches, high
-void* __thiscall FUN_00af3b20_Class::BSSysInfoSystemUtility_BSSysInfoSystemUtility()
+void* __thiscall BSSysInfoSystemUtility_View::BSSysInfoSystemUtility_BSSysInfoSystemUtility()
 {
-    vtbl = &DAT_010a4328;
+    vtbl = &BSSysInfoSystemUtility_vtable;
     i = 0x10;
     return this;
 }
 
-extern int DAT_010a4328;
+extern int BSSysInfoSystemUtility_vtable;
 
-struct FUN_00af3b50_Class
+struct BSSysInfoSystemUtility_Class
 {
     void __thiscall SetVTable();
 };
 
 // @fnv 0x00af3b50
+// src: XBOX_DEBUG_PDB 0x00af3b50
 // pdb: BSSysInfoSystemUtility::~BSSysInfoSystemUtility | BSSysInfoSystemUtility.obj | debug, object-file gap fill, medium
-void __thiscall FUN_00af3b50_Class::SetVTable()
+void __thiscall BSSysInfoSystemUtility_Class::SetVTable()
 {
-    *reinterpret_cast<void**>(this) = &DAT_010a4328;
+    *reinterpret_cast<void**>(this) = &BSSysInfoSystemUtility_vtable;
 }
 
 void __cdecl SwapByteQuadWords(void* p, int a2);
 
-struct FUN_00afd960_Class
+struct BSHash_View
 {
     void* vtbl;
     int iField;
-    void ProcessState_00afd960();
+    void Endian();
 };
 
 // @fnv 0x00afd960
-// src: GUESS 0x00afd960 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00afd960
 // pdb: BSHash::Endian | BSArchive.obj | debug, object-file gap fill, medium
-void FUN_00afd960_Class::ProcessState_00afd960()
+void BSHash_View::Endian()
 {
     void* pUnused[6];
     SwapByteQuadWords((char*)this + 4, 1);
@@ -308,7 +309,7 @@ struct FileFinder
 };
 
 // @fnv 0x00afdf00
-// src: COMMUNITY 0x00afdf00
+// src: XBOX_DEBUG_PDB 0x00afdf00
 // pdb: FileFinder::GetFile | FileFinder.obj | debug, call graph, medium
 // pdb params: apName, aeMode, aiSize
 void __cdecl FileFinder_GetFile_(const char* apPath, int b, unsigned int c)
@@ -316,41 +317,42 @@ void __cdecl FileFinder_GetFile_(const char* apPath, int b, unsigned int c)
     FileFinder::GetFile(apPath, b, c, 0xffff);
 }
 
-extern int DAT_010a39d8;
-struct FUN_00aea1b0_Class
+extern int BSWin32Audio_vtable;
+struct ConstructBSWin32Audio_Class
 {
     void* vtbl;
     int x;
-    void* FUN_00ad6f40();
-    FUN_00aea1b0_Class();
+    void* ConstructAudioState_Class();
+    ConstructBSWin32Audio_Class();
 };
-// Calls FUN_00ad6f40, sets vtbl to &DAT_010a39d8, zeroes offsets 0x38, 0x3c and 0xa0, and memsets 0x60 bytes at offset 0x40.
+// Calls ConstructAudioState_Class, sets vtbl to &BSWin32Audio_vtable, zeroes offsets 0x38, 0x3c and 0xa0, and memsets 0x60 bytes at offset 0x40.
 // @fnv 0x00aea1b0
-FUN_00aea1b0_Class::FUN_00aea1b0_Class()
+// src: GUESS 0x00aea1b0 (confidence: high)
+ConstructBSWin32Audio_Class::ConstructBSWin32Audio_Class()
 {
-    FUN_00ad6f40();
-    vtbl = (void*)&DAT_010a39d8;
+    ConstructAudioState_Class();
+    vtbl = (void*)&BSWin32Audio_vtable;
     *(int*)((char*)this + 0x38) = 0;
     *(int*)((char*)this + 0x3c) = 0;
     *(int*)((char*)this + 0xa0) = 0;
     _fnv_zlib_memset((char*)this + 0x40, 0, 0x60);
 }
 
-extern int DAT_010a3b7c;
-struct FUN_00aea730_Class
+extern int BSWin32AudioListener_vtable;
+struct BSWin32AudioListener_BSWin32AudioListener_Class
 {
     void* vtbl;
     int m_kPointA;
     int m_kPointB;
-    FUN_00aea730_Class* BSWin32AudioListener_BSWin32AudioListener(int v);
+    BSWin32AudioListener_BSWin32AudioListener_Class* BSWin32AudioListener_BSWin32AudioListener(int v);
 };
 // Sets the vtbl pointers, zeroes the field at 0x48 and the float at 0x3c, then stores v at 0x48 and returns this.
 // @fnv 0x00aea730
 // src: COMMUNITY 0x00aea730
-FUN_00aea730_Class* FUN_00aea730_Class::BSWin32AudioListener_BSWin32AudioListener(int aiValue)
+BSWin32AudioListener_BSWin32AudioListener_Class* BSWin32AudioListener_BSWin32AudioListener_Class::BSWin32AudioListener_BSWin32AudioListener(int aiValue)
 {
-    vtbl = (void*)&DAT_010a3bb4;
-    vtbl = (void*)&DAT_010a3b7c;
+    vtbl = (void*)&BSAudioListener_vtable;
+    vtbl = (void*)&BSWin32AudioListener_vtable;
     *(int*)((char*)this + 0x48) = 0;
     *(float*)((char*)this + 0x3c) = 0.0f;
     *(int*)((char*)this + 0x48) = aiValue;
@@ -358,60 +360,62 @@ FUN_00aea730_Class* FUN_00aea730_Class::BSWin32AudioListener_BSWin32AudioListene
 }
 
 extern MemoryManager g_memoryManager;
-struct FUN_00aeaa80_Class
+struct BSAudioListener_View
 {
-    void __thiscall FUN_00aea770();
-    void* __thiscall FUN_00aeaa80(unsigned int flags);
+    void __thiscall BSWin32AudioListener();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00aea770, deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
+// Calls BSWin32AudioListener, deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
 // @fnv 0x00aeaa80
-void* __thiscall FUN_00aeaa80_Class::FUN_00aeaa80(unsigned int flags)
+// src: EXE 0x00aeaa80
+void* __thiscall BSAudioListener_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00aea770();
+    BSWin32AudioListener();
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
 
-struct FUN_00aefcf0_Class
+struct SetEmitterPosition_Class
 {
     void* vtbl;
-    void __thiscall BSWin32GameSound_SetEmitterPosition_00aefcf0(float a, float b, float c);
+    void __thiscall SetEmitterPosition(float a, float b, float c);
 };
 // Forwards three float arguments to the virtual method at vtable index 20 of this object.
 // @fnv 0x00aefcf0
-// src: XBOX_PDB 0x00aefcf0
-void __thiscall FUN_00aefcf0_Class::BSWin32GameSound_SetEmitterPosition_00aefcf0(float a, float b, float c)
+// src: GUESS 0x00aefcf0 (confidence: medium)
+void __thiscall SetEmitterPosition_Class::SetEmitterPosition(float a, float b, float c)
 {
     ((void(__thiscall*)(void*, float, float, float))(*((void***)this))[20])(this, a, b, c);
 }
 
-namespace fnv_00af1cc0 {
+namespace fnv_ScalarDeletingDestructor {
 extern MemoryManager _g_memoryManager;
-struct FUN_00af1cc0_Class
+struct BSGameSound_View
 {
-    void __thiscall FUN_00aeafb0();
-    void* __thiscall FUN_00af1cc0(unsigned int flags);
+    void __thiscall DestroyGameSoundBuffers_Class();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00aeafb0, deallocates this via _g_memoryManager when flags has bit 1 set, and returns this.
+// Calls DestroyGameSoundBuffers_Class, deallocates this via _g_memoryManager when flags has bit 1 set, and returns this.
 // @fnv 0x00af1cc0
-void* __thiscall FUN_00af1cc0_Class::FUN_00af1cc0(unsigned int flags)
+// src: EXE 0x00af1cc0
+void* __thiscall BSGameSound_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00aeafb0();
+    DestroyGameSoundBuffers_Class();
     if (flags & 1)
         _g_memoryManager.Deallocate(this);
     return this;
 }
-}  // namespace fnv_00af1cc0
+}  // namespace fnv_ScalarDeletingDestructor
 
-struct FUN_00af1d20_Class
+struct BSWin32GameSound_OggVorbisFile_OggVorbisFile_Class
 {
     void* BSWin32GameSound_OggVorbisFile_OggVorbisFile();
 };
 // Zeroes the object's first 0x2d0 bytes and clears the int fields at 0x2d0, 0x2d4, 0x2d8 and the byte at 0x2dc, then returns this.
 // @fnv 0x00af1d20
 // src: COMMUNITY 0x00af1d20
-void* FUN_00af1d20_Class::BSWin32GameSound_OggVorbisFile_OggVorbisFile()
+void* BSWin32GameSound_OggVorbisFile_OggVorbisFile_Class::BSWin32GameSound_OggVorbisFile_OggVorbisFile()
 {
     *(int*)((char*)this + 0x2d4) = 0;
     *(int*)((char*)this + 0x2d8) = 0;
@@ -440,41 +444,41 @@ struct DownloadableContentManager
     static void __cdecl BSDLCSystemUtility_QInstance();
 };
 // @fnv 0x00af2750
-// src: GUESS 0x00af2750 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00af2750
 // pdb: BSDLCSystemUtility::Initialize | BSDLCSystemUtility_Xenon.obj | retail, call graph, medium
-char __cdecl Runtime_EvaluateValue_00af2750()
+char __cdecl BSDLCSystemUtility_Initialize()
 {
     DownloadableContentManager::BSDLCSystemUtility_QInstance();
     return 1;
 }
 
-struct FUN_00af2c50_Class
+struct return_0_5_Class
 {
     bool return_0_5(int a, int b);
 };
 
 // @fnv 0x00af2c50
 // src: COMMUNITY 0x00af2c50
-bool FUN_00af2c50_Class::return_0_5(int a, int b)
+bool return_0_5_Class::return_0_5(int a, int b)
 {
     return false;
 }
 
-extern int DAT_010a42dc;
-struct FUN_00af3570_Class
+extern int BSSystemUtilitiesStrings_vtable;
+struct BSSystemUtilitiesStrings
 {
     void* vtbl;
     int a[8];
     void* __thiscall BSSystemUtilitiesStrings_BSSystemUtilitiesStrings();
 };
-// Sets vtbl to &DAT_010a42dc and zeroes the eight-element array a, then returns this.
+// Sets vtbl to &BSSystemUtilitiesStrings_vtable and zeroes the eight-element array a, then returns this.
 // @fnv 0x00af3570
-// src: COMMUNITY 0x00af3570
+// src: XBOX_DEBUG_PDB 0x00af3570
 // pdb: BSSystemUtilitiesStrings::BSSystemUtilitiesStrings | BSSystemUtilitiesStrings.obj | debug, upstream name already matches, high
 // pdb locals: i
-void* __thiscall FUN_00af3570_Class::BSSystemUtilitiesStrings_BSSystemUtilitiesStrings()
+void* __thiscall BSSystemUtilitiesStrings::BSSystemUtilitiesStrings_BSSystemUtilitiesStrings()
 {
-    vtbl = &DAT_010a42dc;
+    vtbl = &BSSystemUtilitiesStrings_vtable;
     for (unsigned int i = 0; i < 8; ++i)
         a[i] = 0;
     return this;
@@ -482,7 +486,7 @@ void* __thiscall FUN_00af3570_Class::BSSystemUtilitiesStrings_BSSystemUtilitiesS
 
 void __cdecl _sprintf_s(char* dst, unsigned int size, const char* fmt, ...);
 
-struct FUN_00afd860_Class
+struct BSHash
 {
     unsigned char m_acCharacterBuffer[4];
     int iValue;
@@ -490,17 +494,17 @@ struct FUN_00afd860_Class
 };
 
 // @fnv 0x00afd860
-// src: COMMUNITY 0x00afd860
+// src: XBOX_DEBUG_PDB 0x00afd860
 // pdb: BSHash::MakeHashString | BSArchive.obj | debug, upstream name already matches, high
 // pdb params: apString
-void __thiscall FUN_00afd860_Class::BSHash_MakeHashString(char* apString)
+void __thiscall BSHash::BSHash_MakeHashString(char* apString)
 {
     if (apString)
         _sprintf_s(apString, 0x20, "%c%02X%c%c%08X", m_acCharacterBuffer[3], m_acCharacterBuffer[2], m_acCharacterBuffer[1],
                    m_acCharacterBuffer[0], iValue);
 }
 
-struct FUN_00afdbc0_Class
+struct BSDirectoryEntry_View
 {
     void* vtbl;
     void* p;
@@ -509,10 +513,11 @@ struct FUN_00afdbc0_Class
     bool IsIndexInRange(int idx);
 };
 // @fnv 0x00afdbc0
+// src: XBOX_DEBUG_PDB 0x00afdbc0
 // pdb: BSDirectoryEntry::IsFileEntryInDirectory | BSArchive.obj | debug, object-file gap fill, medium
 // pdb params: apFileEntry
 // pdb locals: ifileEntryArrayAddress, ifileEntryAddress
-bool FUN_00afdbc0_Class::IsIndexInRange(int idx)
+bool BSDirectoryEntry_View::IsIndexInRange(int idx)
 {
     unsigned int a = idx;
     unsigned int b = m_kPointB;
@@ -521,21 +526,22 @@ bool FUN_00afdbc0_Class::IsIndexInRange(int idx)
     return false;
 }
 
-extern int DAT_010a3370;
+extern int _NiTMapBase_V_NiTPointerAllocator_I_vtable;
 void* __cdecl _NiMalloc(unsigned int);
-struct FUN_00ae7b40_Class
+struct ConstructNiTMapBase_Class
 {
     void* vtbl;
     int iCount;
     void* pItems;
     int iCapacity;
-    FUN_00ae7b40_Class(int n);
+    ConstructNiTMapBase_Class(int n);
 };
 // Sets the vtable, stores the element count, allocates count*4 bytes for pItems and zero-fills them.
 // @fnv 0x00ae7b40
-FUN_00ae7b40_Class::FUN_00ae7b40_Class(int aiCount)
+// src: GUESS 0x00ae7b40 (confidence: medium)
+ConstructNiTMapBase_Class::ConstructNiTMapBase_Class(int aiCount)
 {
-    vtbl = (void*)&DAT_010a3370;
+    vtbl = (void*)&_NiTMapBase_V_NiTPointerAllocator_I_vtable;
     iCount = aiCount;
     iCapacity = 0;
     int size7 = iCount * 4;
@@ -545,21 +551,22 @@ FUN_00ae7b40_Class::FUN_00ae7b40_Class(int aiCount)
     _fnv_zlib_memset(tmp, 0, size2);
 }
 
-extern int DAT_010a3390;
+extern int _NiTMapBase_V_NiTPointerAllocator_I_vtable_010a3390;
 void* __cdecl _NiMalloc(unsigned int);
-struct FUN_00ae7bc0_Class
+struct ConstructShapeKeyMapBase_Class
 {
     void* vtbl;
     int m_uiItemCount;
     void* m_data;
     int m_auiShapeKeys;
-    FUN_00ae7bc0_Class(int count);
+    ConstructShapeKeyMapBase_Class(int count);
 };
 // Sets the vtable, stores count, allocates count*4 bytes, zeroes the buffer and stores it in m_data.
 // @fnv 0x00ae7bc0
-FUN_00ae7bc0_Class::FUN_00ae7bc0_Class(int count)
+// src: GUESS 0x00ae7bc0 (confidence: medium)
+ConstructShapeKeyMapBase_Class::ConstructShapeKeyMapBase_Class(int count)
 {
-    vtbl = &DAT_010a3390;
+    vtbl = &_NiTMapBase_V_NiTPointerAllocator_I_vtable_010a3390;
     m_uiItemCount = count;
     m_auiShapeKeys = 0;
     unsigned int uiAllocSize = m_uiItemCount << 2;
@@ -569,17 +576,17 @@ FUN_00ae7bc0_Class::FUN_00ae7bc0_Class(int count)
     _fnv_zlib_memset(p2, 0, size2);
 }
 
-extern int DAT_010a33b0;
+extern int SoundMapRoot_vtable;
 void* __cdecl NiMalloc(unsigned int size);
-struct FUN_00ae7c40_Class
+struct InitBuffer_Class
 {
     void* __thiscall InitBuffer(int size);
 };
 // Sets the vtable, stores size, allocates size*4 bytes with NiMalloc, zeroes the buffer and returns this.
 // @fnv 0x00ae7c40
-void* __thiscall FUN_00ae7c40_Class::InitBuffer(int size)
+void* __thiscall InitBuffer_Class::InitBuffer(int size)
 {
-    *(int*)this = (int)&DAT_010a33b0;
+    *(int*)this = (int)&SoundMapRoot_vtable;
     ((int*)this)[1] = size;
     ((int*)this)[3] = 0;
     int s3 = ((int*)this)[1] << 2;
@@ -616,7 +623,7 @@ void StandardizeDataPath(const char* apFileName, char* apStandardizedFileName, s
     _strcpy_s(apStandardizedFileName, aiOutSize, apFileName);
 }
 
-struct FUN_00afd8b0_Class
+struct BSArchiveHeader
 {
     unsigned int uiMagic;
     unsigned int uiSize;
@@ -631,9 +638,9 @@ struct FUN_00afd8b0_Class
 };
 
 // @fnv 0x00afd8b0
-// src: COMMUNITY 0x00afd8b0
+// src: XBOX_DEBUG_PDB 0x00afd8b0
 // pdb: BSArchiveHeader::BSArchiveHeader | BSArchive.obj | debug, upstream name already matches, high
-void* __thiscall FUN_00afd8b0_Class::BSArchiveHeader_BSArchiveHeader()
+void* __thiscall BSArchiveHeader::BSArchiveHeader_BSArchiveHeader()
 {
     void* pSub = (char*)this + 0xc;
     *(int*)pSub = 0;
@@ -648,25 +655,25 @@ void* __thiscall FUN_00afd8b0_Class::BSArchiveHeader_BSArchiveHeader()
     return this;
 }
 
-extern BSAudio* DAT_011f6d98;
+extern BSAudio* audioInstance_011f6d98;
 
-struct FUN_00af1ba0_Class
+struct EnsureAudio_Class
 {
     char pad[0x198];
     void* pAudio;
     bool EnsureAudio();
 };
 // @fnv 0x00af1ba0
-bool FUN_00af1ba0_Class::EnsureAudio()
+bool EnsureAudio_Class::EnsureAudio()
 {
     if (pAudio)
         return true;
-    BSAudio* audioA = DAT_011f6d98;
+    BSAudio* audioA = audioInstance_011f6d98;
     // The backend pointer is not yet exposed by the shared header.
     void* p4 = *reinterpret_cast<void**>(reinterpret_cast<char*>(audioA) + 0x38);
     if (p4)
     {
-        BSAudio* audio2 = DAT_011f6d98;
+        BSAudio* audio2 = audioInstance_011f6d98;
         void* p2 = *reinterpret_cast<void**>(reinterpret_cast<char*>(audio2) + 0x38);
         pAudio = p2;
         return true;
@@ -674,28 +681,28 @@ bool FUN_00af1ba0_Class::EnsureAudio()
     return false;
 }
 
-struct S00a0d390
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_int_BSGameSound
 {
     void* vtbl;
     int pad;
     void* p;
 
     void __thiscall ClearAll();
-    void __thiscall SetVtableAndProcessState_00ae8c30();
+    void __thiscall DestroyNiTMapBase();
 };
 
 void __cdecl _NiFree(void* p);
 
 // @fnv 0x00ae8c30
-// src: GUESS 0x00ae8c30 (confidence: low)
+// src: GUESS 0x00ae8c30 (confidence: medium)
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,FontManager::TextPage *>::Get | Font.obj | debug, object-file run extension, low
 // pdb params: kPos
-void S00a0d390::SetVtableAndProcessState_00ae8c30()
+void NiTMapBase_NiTPointerAllocator_unsigned_int_int_BSGameSound::DestroyNiTMapBase()
 {
     int p;
     int P;
 
-    this->vtbl = (void*)&DAT_010a3370;
+    this->vtbl = (void*)&_NiTMapBase_V_NiTPointerAllocator_I_vtable;
     ClearAll();
     _NiFree(this->p);
 }
@@ -710,13 +717,13 @@ long Runtime_SeekStreamOrFail(void* stream, long offset, int whence, int iOrigin
     return _fseek(stream, offset, iOrigin);
 }
 
-struct FUN_00aefd90_Class
+struct BSWin32GameSound_SetEmitterFront_Class
 {
     void __thiscall BSWin32GameSound_SetEmitterFront(int a, int b, int c);
 };
 // @fnv 0x00aefd90
 // src: COMMUNITY 0x00aefd90
-void __thiscall FUN_00aefd90_Class::BSWin32GameSound_SetEmitterFront(int a, int b, int c)
+void __thiscall BSWin32GameSound_SetEmitterFront_Class::BSWin32GameSound_SetEmitterFront(int a, int b, int c)
 {}
 
 // Returns 0 when param_1 is null, otherwise returns the int at offset 0x38 if it is not -1, else the int at offset 0x150.
@@ -730,7 +737,7 @@ int __cdecl tell_func_00af2290(int apObject)
     return pLocal[0x38 / 4] != -1 ? pLocal[0x38 / 4] : pLocal[0x150 / 4];
 }
 
-struct FUN_00af2ed0_Class
+struct BSSaveDataSystemUtility_View
 {
     void* vtbl;
     char b1;
@@ -740,17 +747,17 @@ struct FUN_00af2ed0_Class
     int i2;
     char pad2[0x14];
     int i3;
-    FUN_00af2ed0_Class* BSSaveDataSystemUtility_BSSaveDataSystemUtility();
+    BSSaveDataSystemUtility_View* BSSaveDataSystemUtility_BSSaveDataSystemUtility();
 };
 
 // Sets the vtable pointer and zeroes the object's fields, then returns this.
 // @fnv 0x00af2ed0
-// src: COMMUNITY 0x00af2ed0
+// src: XBOX_DEBUG_PDB 0x00af2ed0
 // pdb: BSSaveDataSystemUtility::BSSaveDataSystemUtility | BSSaveDataSystemUtility.obj | debug, upstream name already matches, high
-FUN_00af2ed0_Class* FUN_00af2ed0_Class::BSSaveDataSystemUtility_BSSaveDataSystemUtility()
+BSSaveDataSystemUtility_View* BSSaveDataSystemUtility_View::BSSaveDataSystemUtility_BSSaveDataSystemUtility()
 {
     char* p;
-    vtbl = &DAT_010a4288;
+    vtbl = &BSSaveDataSystemUtility_vtable;
     b1 = 0;
     i1 = 0;
     p = &b2;
@@ -760,20 +767,20 @@ FUN_00af2ed0_Class* FUN_00af2ed0_Class::BSSaveDataSystemUtility_BSSaveDataSystem
     return this;
 }
 
-extern int DAT_010a42ec;
-struct FUN_00af3900_Class
+extern int BSCacheDriveSystemUtility_vtable;
+struct BSCacheDriveSystemUtility_Class
 {
-    void __thiscall SetVirtualTable_00af3900();
+    void __thiscall BSCacheDriveSystemUtility_Destruct();
 };
 // @fnv 0x00af3900
-// src: GUESS 0x00af3900 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00af3900
 // pdb: BSCacheDriveSystemUtility::~BSCacheDriveSystemUtility | BSCacheDriveSystemUtility.obj | debug, object-file gap fill, medium
-void FUN_00af3900_Class::SetVirtualTable_00af3900()
+void BSCacheDriveSystemUtility_Class::BSCacheDriveSystemUtility_Destruct()
 {
-    *(void**)this = &DAT_010a42ec;
+    *(void**)this = &BSCacheDriveSystemUtility_vtable;
 }
 
-struct FUN_00af3980_Class
+struct ConstructBSGameDataSystemUtility_Class
 {
     void* vtbl;
     char bVisible;
@@ -781,19 +788,20 @@ struct FUN_00af3980_Class
     int iCount;
     char pad[0x84c - 0xc];
     int iField084c;
-    FUN_00af3980_Class();
+    ConstructBSGameDataSystemUtility_Class();
 };
 // @fnv 0x00af3980
-FUN_00af3980_Class::FUN_00af3980_Class()
+// src: GUESS 0x00af3980 (confidence: high)
+ConstructBSGameDataSystemUtility_Class::ConstructBSGameDataSystemUtility_Class()
 {
-    vtbl = (void*)&DAT_010a42fc;
+    vtbl = (void*)&BSGameDataSystemUtility_vtable;
     bVisible = 0;
     m_cValueAt95 = 0;
     iCount = 0;
     iField084c = 0;
 }
 
-struct FUN_00af3a40_Class
+struct ResetState_Class
 {
     void* vtbl;
     char bVisible;
@@ -811,9 +819,9 @@ struct FUN_00af3a40_Class
 // @fnv 0x00af3a40
 // pdb: BSGameDataSystemUtility::CheckSpace | BSGameDataSystemUtility.obj | debug, object-file run extension, low
 // pdb params: aiRequestSize
-void* __thiscall FUN_00af3a40_Class::ResetState()
+void* __thiscall ResetState_Class::ResetState()
 {
-    vtbl = &DAT_010a4318;
+    vtbl = &BSDiscBootSystemUtility_vtable;
     *(int*)((char*)this + 0x44) = 0;
     *((char*)this + 0x48) = 0;
     *(int*)((char*)this + 0x4c) = 0;
@@ -824,13 +832,14 @@ void* __thiscall FUN_00af3a40_Class::ResetState()
 struct BSFileDelete : public BSFile
 {
     virtual ~BSFileDelete();
-    void* FUN_00afff20(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 BSFileDelete::~BSFileDelete()
 {}
 // Runs the BSFile destructor and, when flags has bit 0 set, frees this through g_memoryManager, then returns this.
 // @fnv 0x00afff20
-void* BSFileDelete::FUN_00afff20(unsigned int flags)
+// src: EXE 0x00afff20
+void* BSFileDelete::ScalarDeletingDestructor(unsigned int flags)
 {
     this->BSFile::~BSFile();
     if (flags & 1)
@@ -840,9 +849,9 @@ void* BSFileDelete::FUN_00afff20(unsigned int flags)
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 
-extern int DAT_010a33d0;
+extern int BSAudioManagerThread_vtable;
 
-struct FUN_00ae78a0_cls
+struct CloseAudioManagerHandles_Class
 {
     void* m_vtbl;
     int unk04;
@@ -861,43 +870,43 @@ struct FUN_00ae78a0_cls
     int unk38;
     int unk3C;
     void* m_h40;
-    void FUN_00aa63c0();
+    void BSThread_View();
     void CloseAudioManagerHandles();
 };
 
-// Resets the vtable pointer, closes the handles m_h40 and m_h34, then calls FUN_00aa63c0.
+// Resets the vtable pointer, closes the handles m_h40 and m_h34, then calls BSThread_View.
 // @fnv 0x00ae78a0
 // src: GUESS 0x00ae78a0 (confidence: medium)
-void FUN_00ae78a0_cls::CloseAudioManagerHandles()
+void CloseAudioManagerHandles_Class::CloseAudioManagerHandles()
 {
-    m_vtbl = (void*)&DAT_010a33d0;
+    m_vtbl = (void*)&BSAudioManagerThread_vtable;
     CloseHandle(m_h40);
     CloseHandle(m_h34);
-    FUN_00aa63c0();
+    BSThread_View();
 }
 
-struct FUN_00ae8010_node
+struct PopFront_node
 {
-    FUN_00ae8010_node* m_00;
-    FUN_00ae8010_node* m_04;
+    PopFront_node* m_00;
+    PopFront_node* m_04;
     void* m_08;
 };
 
-struct FUN_00ae8010_alloc
+struct NiTPointerAllocator_unsigned_int_alloc
 {
     unsigned int m_uiCount;
-    void FreeNode(FUN_00ae8010_node* node);
+    void FreeNode(PopFront_node* node);
 };
 
-struct FUN_00ae8010_cls
+struct PopFront_Class
 {
-    FUN_00ae8010_node* m_00;
-    FUN_00ae8010_node* m_04;
-    FUN_00ae8010_alloc m_08;
+    PopFront_node* m_00;
+    PopFront_node* m_04;
+    NiTPointerAllocator_unsigned_int_alloc m_08;
     void* PopFront();
 };
 
-struct FUN_00ae8010_pad
+struct PopFront_pad
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -909,10 +918,10 @@ struct FUN_00ae8010_pad
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,RaceSexMenu::MenuOption *>::RemoveTail | RaceSexMenu.obj | retail, call graph, low
 // pdb note: debug build links it to NiTPointerListBase<NiTPointerAllocator<unsigned int>,Tile::TileTemplateItem *>::RemoveTail
 // pdb locals: pkNode, element
-void* FUN_00ae8010_cls::PopFront()
+void* PopFront_Class::PopFront()
 {
-    FUN_00ae8010_pad pad;
-    FUN_00ae8010_node* pNode = m_04;
+    PopFront_pad pad;
+    PopFront_node* pNode = m_04;
     void* p;
     m_04 = m_04->m_04;
     if (m_04 != 0)
@@ -1077,7 +1086,7 @@ struct FUNPayload_b4549
     unsigned int unk238;
 };
 
-class FUN_00ae8b40_cls
+class GetPayload_Class
 {
   public:
     unsigned int unk00;
@@ -1093,7 +1102,7 @@ class FUN_00ae8b40_cls
 // Copies m_payload into out, sets flags to 1, and returns out.
 // @fnv 0x00ae8b40
 // pdb: BSSoundInfo::GetDebugInfo | BSAudioManager.obj | debug, object-file run extension, low
-FUNPayload_b4549* FUN_00ae8b40_cls::GetPayload(FUNPayload_b4549* out)
+FUNPayload_b4549* GetPayload_Class::GetPayload(FUNPayload_b4549* out)
 {
     unsigned int flags = 0;
     *out = m_payload;
@@ -1101,7 +1110,7 @@ FUNPayload_b4549* FUN_00ae8b40_cls::GetPayload(FUNPayload_b4549* out)
     return out;
 }
 
-class FUN_00ae8b90_cls
+class SetFlagAndApplyValue_Class
 {
   public:
     virtual void v00();
@@ -1136,7 +1145,7 @@ class FUN_00ae8b90_cls
 
 // Sets or clears bit 0x400 in m_flags10 according to flag, then calls v0f with m_f24.
 // @fnv 0x00ae8b90
-void FUN_00ae8b90_cls::SetFlagAndApplyValue(bool flag)
+void SetFlagAndApplyValue_Class::SetFlagAndApplyValue(bool flag)
 {
     m_flags10 = flag ? (m_flags10 | 0x400) : (m_flags10 & 0xfffffbff);
     v0f(m_f24);
@@ -1185,39 +1194,39 @@ void AE91F0Map::ClearAll()
     m_uiCount = 0;
 }
 
-extern int(__stdcall* FUN_00fdf1c4)(char*);
+extern int(__stdcall* LocalDecrement)(char*);
 
-struct S_00ae9290_Object
+struct S__Object_Class_00ae9290
 {
 // @fnv 0x00ae9290
-    virtual void FUN_00ae9290_f0()
+    virtual void S__Object_f0()
     {}
-    virtual void FUN_00ae9290_f1()
+    virtual void S__Object_f1()
     {}
 };
 
-struct S_00ae9290_Class
+struct S__Object_Class
 {
     void* p;
 
-    void __thiscall UpdateState_00ae9290();
+    void __thiscall S__Object();
 };
 
 // src: GUESS 0x00ae9290 (confidence: low)
-void __thiscall S_00ae9290_Class::UpdateState_00ae9290()
+void __thiscall S__Object_Class::S__Object()
 {
     if (this->p != 0)
     {
         char* p = (char*)this->p;
 
-        if (FUN_00fdf1c4(p + 4) == 0)
-            ((S_00ae9290_Object*)p)->FUN_00ae9290_f1();
+        if (LocalDecrement(p + 4) == 0)
+            ((S__Object_Class_00ae9290*)p)->S__Object_f1();
     }
 }
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
-struct FUN_00aea0a0_Class
+struct InitTimer_Class
 {
     void* vtbl;
     unsigned long m_tick;
@@ -1228,7 +1237,7 @@ struct FUN_00aea0a0_Class
 
 // @fnv 0x00aea0a0
 // pdb: BSAudioSynchTimer::BSAudioSynchTimer | BSAudioSynchTimer.obj | retail, object-file run extension, low
-void* __thiscall FUN_00aea0a0_Class::InitTimer()
+void* __thiscall InitTimer_Class::InitTimer()
 {
     m_zero = 0;
     vtbl = (void*)0x927c0;
@@ -1236,9 +1245,9 @@ void* __thiscall FUN_00aea0a0_Class::InitTimer()
     return this;
 }
 
-extern "C" int(__stdcall* DAT_00fdf060)(void);
+extern "C" int(__stdcall* g_pfnImportedIntQuery)(void);
 
-struct FUN_00aea0d0_Class
+struct Init_Class
 {
     void* vtbl;
     unsigned int m_kPointB;
@@ -1248,14 +1257,14 @@ struct FUN_00aea0d0_Class
 
 // @fnv 0x00aea0d0
 // pdb: BSAudioSynchTimer::~BSAudioSynchTimer | BSAudioSynchTimer.obj | retail, object-file run extension, low
-void FUN_00aea0d0_Class::Init()
+void Init_Class::Init()
 {
     m_kPointA = 0;
     vtbl = (void*)0x000927c0;
-    m_kPointB = DAT_00fdf060();
+    m_kPointB = g_pfnImportedIntQuery();
 }
 
-struct FUN_00aea800_cls
+struct BSWin32AudioListener_Init_Class
 {
     int unk00;
     void BSWin32AudioListener_Init();
@@ -1263,11 +1272,11 @@ struct FUN_00aea800_cls
 
 // @fnv 0x00aea800
 // src: COMMUNITY 0x00aea800
-void FUN_00aea800_cls::BSWin32AudioListener_Init()
+void BSWin32AudioListener_Init_Class::BSWin32AudioListener_Init()
 {}
 
-extern "C" const double DAT_010a3be8;
-struct FNVRenderInterface_00aea8b0
+extern "C" const double kdScaleFactor;
+struct ApplyToRenderer_FNVRenderInterface
 {
     virtual void __stdcall Function00() = 0;
     virtual void __stdcall Function04() = 0;
@@ -1288,7 +1297,7 @@ struct FNVRenderInterface_00aea8b0
     virtual void __stdcall Function40() = 0;
     virtual void __stdcall Commit() = 0;
 };
-struct FNVColorRenderer_00aea8b0
+struct ApplyToRenderer_FNVColorRenderer
 {
     unsigned int unknown00;
     float red;
@@ -1298,32 +1307,32 @@ struct FNVColorRenderer_00aea8b0
     unsigned int unknown20, unknown24, unknown28, unknown2C;
     unsigned int unknown30, unknown34, unknown38, unknown3C;
     unsigned int unknown40, unknown44;
-    FNVRenderInterface_00aea8b0* renderer;
+    ApplyToRenderer_FNVRenderInterface* renderer;
     float scale4c, scale50, scale54;
     float scale58, scale5c, scale60;
     void ApplyToRenderer();
 };
 // If a renderer is set, applies the scaled red/green/blue color and the scale parameters to it, then commits.
 // @fnv 0x00aea8b0
-void FNVColorRenderer_00aea8b0::ApplyToRenderer()
+void ApplyToRenderer_FNVColorRenderer::ApplyToRenderer()
 {
     if (renderer)
     {
-        renderer->ApplyColor(static_cast<float>(red * DAT_010a3be8), static_cast<float>(green * DAT_010a3be8),
-                             static_cast<float>(blue * DAT_010a3be8), 1);
+        renderer->ApplyColor(static_cast<float>(red * kdScaleFactor), static_cast<float>(green * kdScaleFactor),
+                             static_cast<float>(blue * kdScaleFactor), 1);
         renderer->ApplyParameters(scale58, scale60, scale5c, scale4c, scale54, scale50, 1);
         renderer->Commit();
     }
 }
 
-struct S_00aea990_Triple
+struct CopyTriplePair_Triple
 {
     int unk00;
     int unk04;
     int unk08;
 };
 
-struct S_00aea990_Class
+struct CopyTriplePair_Class
 {
     int unk00;
     int unk04;
@@ -1344,21 +1353,21 @@ struct S_00aea990_Class
     int unk40;
     int unk44;
     int unk48;
-    S_00aea990_Triple unk4c;
-    S_00aea990_Triple unk58;
+    CopyTriplePair_Triple unk4c;
+    CopyTriplePair_Triple unk58;
 
     void __thiscall CopyTriplePair(int* p, int* q);
 };
 
 // Copies the triple pointed to by q into unk4c and the triple pointed to by p into unk58.
 // @fnv 0x00aea990
-void __thiscall S_00aea990_Class::CopyTriplePair(int* pSource, int* qSource)
+void __thiscall CopyTriplePair_Class::CopyTriplePair(int* pSource, int* qSource)
 {
-    unk4c = *reinterpret_cast<S_00aea990_Triple*>(qSource);
-    unk58 = *reinterpret_cast<S_00aea990_Triple*>(pSource);
+    unk4c = *reinterpret_cast<CopyTriplePair_Triple*>(qSource);
+    unk58 = *reinterpret_cast<CopyTriplePair_Triple*>(pSource);
 }
 
-struct FUN_00aea9d0_Listener
+struct NotifyListenerValue_Listener
 {
     virtual void vf00()
     {}
@@ -1394,7 +1403,7 @@ struct FUN_00aea9d0_Listener
     {}
 };
 
-struct FUN_00aea9d0_Obj
+struct NotifyListenerValue_Class
 {
     int unk00;
     int unk04;
@@ -1414,14 +1423,14 @@ struct FUN_00aea9d0_Obj
     int unk3C;
     int unk40;
     int unk44;
-    FUN_00aea9d0_Listener* unk48;
+    NotifyListenerValue_Listener* unk48;
 
     void __thiscall NotifyListenerValue(float value);
 };
 
 // If the listener pointer at offset 0x48 is non-null, calls its vf3C virtual with value and 1.
 // @fnv 0x00aea9d0
-void __thiscall FUN_00aea9d0_Obj::NotifyListenerValue(float value)
+void __thiscall NotifyListenerValue_Class::NotifyListenerValue(float value)
 {
     if (this->unk48 != 0)
     {
@@ -1429,7 +1438,7 @@ void __thiscall FUN_00aea9d0_Obj::NotifyListenerValue(float value)
     }
 }
 
-struct S_00aeaa10_Obj
+struct BSWin32AudioListener_SetVelocity_Class_00aeaa10
 {
     virtual void vf0();
     virtual void vf1();
@@ -1449,7 +1458,7 @@ struct S_00aeaa10_Obj
     virtual void vf15();
     virtual void __stdcall FUN_x40(float x, float y, float z, bool flag);
 };
-struct S_00aeaa10_Cls
+struct BSWin32AudioListener_SetVelocity_Class
 {
     int unk00;
     int unk04;
@@ -1467,13 +1476,13 @@ struct S_00aeaa10_Cls
     int unk3c;
     int unk40;
     int unk44;
-    S_00aeaa10_Obj* obj;
+    BSWin32AudioListener_SetVelocity_Class_00aeaa10* obj;
     void BSWin32AudioListener_SetVelocity(const NiPoint3* p);
 };
 // Copies the given position into pos and, if obj is set, forwards its x, y, z to obj->FUN_x40 with true.
 // @fnv 0x00aeaa10
 // src: COMMUNITY 0x00aeaa10
-void S_00aeaa10_Cls::BSWin32AudioListener_SetVelocity(const NiPoint3* pPos)
+void BSWin32AudioListener_SetVelocity_Class::BSWin32AudioListener_SetVelocity(const NiPoint3* pPos)
 {
     pos = *pPos;
     if (obj)
@@ -1502,7 +1511,7 @@ struct Stub1A4
     int unk20;
 };
 
-struct FUN_00ae9360_Base
+struct BSGameSound_Base
 {
     int unk004;
     int unk008;
@@ -1605,11 +1614,11 @@ struct FUN_00ae9360_Base
     int unk18C;
     int unk190;
     int unk194;
-    FUN_00ae9360_Base();
-    virtual ~FUN_00ae9360_Base();
+    BSGameSound_Base();
+    virtual ~BSGameSound_Base();
 };
 
-struct FUN_00aeae10 : public FUN_00ae9360_Base
+struct BSWin32GameSound_View : public BSGameSound_Base
 {
     int unk198;
     int unk19C;
@@ -1643,13 +1652,14 @@ struct FUN_00aeae10 : public FUN_00ae9360_Base
     char unk224;
     int unk228;
     int unk22C;
-    FUN_00aeae10();
-    virtual ~FUN_00aeae10();
+    BSWin32GameSound_View();
+    virtual ~BSWin32GameSound_View();
 };
 
 // Initialises the object's fields to zero, sets unk218 to NiPoint3::ZERO, allocates 0x12 bytes into unk1A4.pBuf and sets the unk20C..unk214 values.
 // @fnv 0x00aeae10
-FUN_00aeae10::FUN_00aeae10()
+// src: GUESS 0x00aeae10 (confidence: medium)
+BSWin32GameSound_View::BSWin32GameSound_View()
 {
     unk1DC = 0;
     unk19C = 0;
@@ -1817,7 +1827,7 @@ void* __cdecl SndMemCopy(void* dst, const void* src, unsigned int n);
 void* __cdecl SndMemSet(void* dst, int c, unsigned int n);
 void __cdecl SndLog(const char* fmt, ...);
 
-class FUN_00aec530_cls
+class BSWin32GameSound_Prepare_Class
 {
   public:
     virtual void v00();
@@ -1912,7 +1922,7 @@ class FUN_00aec530_cls
 // Creates the DirectSound buffer for the sound, sets up streaming chunks and 3D/reverb parameters, then updates flags.
 // @fnv 0x00aec530
 // src: XBOX_PDB 0x00aec530
-void FUN_00aec530_cls::BSWin32GameSound_Prepare()
+void BSWin32GameSound_Prepare_Class::BSWin32GameSound_Prepare()
 {
     long hr5;
     SndEffectDesc gate;
@@ -2143,7 +2153,7 @@ class S_Subsys
     virtual int __stdcall Query();
 };
 
-class FUN_00aed420_cls
+class BSWin32GameSound_Pause_Class
 {
   public:
     int unk00;
@@ -2256,7 +2266,7 @@ class FUN_00aed420_cls
 
 // @fnv 0x00aed420
 // src: XBOX_PDB 0x00aed420
-bool FUN_00aed420_cls::BSWin32GameSound_Pause()
+bool BSWin32GameSound_Pause_Class::BSWin32GameSound_Pause()
 {
     int hr = (int)0x80004005;
     if (m_19c != 0 && m_198 != 0)
@@ -2474,7 +2484,7 @@ bool AudioSoundStub::BSWin32GameSound_Stop()
     return hr >= 0;
 }
 
-struct S_00af01e0_Snd
+struct BSWin32GameSound_SetFrequency_Snd
 {
     virtual int __stdcall v00();
     virtual int __stdcall v04();
@@ -2495,7 +2505,7 @@ struct S_00af01e0_Snd
     virtual int __stdcall v40();
     virtual int __stdcall v44(unsigned int b);
 };
-struct S_00af01e0_Cls
+struct BSWin32GameSound_SetFrequency_Class
 {
     int unk0;
     int unk4;
@@ -2601,7 +2611,7 @@ struct S_00af01e0_Cls
     int unk190;
     int unk194;
     int unk198;
-    S_00af01e0_Snd* unk19c;
+    BSWin32GameSound_SetFrequency_Snd* unk19c;
     int BSWin32GameSound_SetFrequency(float f);
 };
 // Scales unk15a by f, clamps the result to 100..200000, and if unk19c and unk198 are set calls unk19c->v44 with it; returns whether the result was non-negative.
@@ -2610,7 +2620,7 @@ struct S_00af01e0_Cls
 // pdb: XAUDIO2::CX2SourceVoice::SetFrequencyRatio | x2voicesource.obj | retail, object-file run extension, low
 // pdb params: fRatio, uOperationSet
 // pdb locals: _ScopeTrace, hr
-int S_00af01e0_Cls::BSWin32GameSound_SetFrequency(float afScale)
+int BSWin32GameSound_SetFrequency_Class::BSWin32GameSound_SetFrequency(float afScale)
 {
     int hr = 0x80004005;
     unsigned int v = (unsigned int)(unk15a * afScale);
@@ -2788,7 +2798,7 @@ void AF0320Sound::SeekToPosition(unsigned int uiPositionMs)
     m_pCacheEntry->SetCurrentPosition(uiPositionMs * iRate);
 }
 
-struct FUN_00af13f0_cls
+struct SetFlag20000_Class
 {
     int unk00;
     int unk04;
@@ -2798,14 +2808,14 @@ struct FUN_00af13f0_cls
     void SetFlag20000(unsigned char enable);
 };
 // @fnv 0x00af13f0
-void FUN_00af13f0_cls::SetFlag20000(unsigned char enable)
+void SetFlag20000_Class::SetFlag20000(unsigned char enable)
 {
     m_flags10 = enable != 0 ? (m_flags10 | 0x20000) : (m_flags10 & 0xfffdffff);
 }
 
-extern int DAT_011f7128;
+extern int g_iActiveEffectSoundCount;
 
-struct FUN_00af1af0_cls
+struct BSWin32GameSound_RemoveEffects_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -2954,11 +2964,11 @@ struct NiStdObject
 
 // @fnv 0x00af1af0
 // src: COMMUNITY 0x00af1af0
-void FUN_00af1af0_cls::BSWin32GameSound_RemoveEffects()
+void BSWin32GameSound_RemoveEffects_Class::BSWin32GameSound_RemoveEffects()
 {
     if (m_1a0 != 0)
     {
-        DAT_011f7128--;
+        g_iActiveEffectSoundCount--;
         ((NiStdObject*)m_1a0)->v18();
         while (((NiStdObject*)m_1a0)->v02() != 0)
         {
@@ -2974,7 +2984,7 @@ void FUN_00af1af0_cls::BSWin32GameSound_RemoveEffects()
     }
 }
 
-struct S_00af1c00_Obj
+struct BSWin32GameSound_Write_Class
 {
     virtual void v00();
     virtual void v04();
@@ -2997,9 +3007,9 @@ struct S_00af1c00_Obj
     virtual void v48();
     virtual int __stdcall v4c(void*, void*, int, int);
 };
-void __cdecl FUN_00ec44d0(void*, const void*, unsigned int);
-void __cdecl FUN_00ec61c0(void*, int, unsigned int);
-struct S_00af1c00_cls
+void __cdecl _memmove_00ec44d0(void*, const void*, unsigned int);
+void __cdecl _fnv_zlib_memset_00ec61c0(void*, int, unsigned int);
+struct BSWin32GameSound_Write_Class_00af1c00
 {
     int unk00;
     int unk04;
@@ -3104,12 +3114,12 @@ struct S_00af1c00_cls
     int unk190;
     int unk194;
     int unk198;
-    S_00af1c00_Obj* m_19c;
+    BSWin32GameSound_Write_Class* m_19c;
     bool BSWin32GameSound_Write(int a1, unsigned int a2, unsigned int a3, char* a4);
 };
 // @fnv 0x00af1c00
 // src: COMMUNITY 0x00af1c00
-bool S_00af1c00_cls::BSWin32GameSound_Write(int aiOffset, unsigned int a2, unsigned int auiSize, char* apSource)
+bool BSWin32GameSound_Write_Class_00af1c00::BSWin32GameSound_Write(int aiOffset, unsigned int a2, unsigned int auiSize, char* apSource)
 {
     void* p1 = 0;
     void* p9 = 0;
@@ -3117,21 +3127,21 @@ bool S_00af1c00_cls::BSWin32GameSound_Write(int aiOffset, unsigned int a2, unsig
         return false;
     void* dst = p1;
     if (apSource)
-        FUN_00ec44d0(dst, apSource + aiOffset, auiSize);
+        _memmove_00ec44d0(dst, apSource + aiOffset, auiSize);
     else
-        FUN_00ec61c0(dst, 0, auiSize);
+        _fnv_zlib_memset_00ec61c0(dst, 0, auiSize);
     m_19c->v4c(p1, p9, 0, 0);
     return true;
 }
 
-struct FUN_00af1d80_tgt
+struct UpdateAndReleaseTarget_tgt
 {
     virtual int Tick(int flag);
 };
 
 void __cdecl ov_clear_00ee81e6(void* self);
 
-struct FUN_00af1d80_cls
+struct UpdateAndReleaseTarget_Class
 {
     int unk000;
     int unk004;
@@ -3313,40 +3323,40 @@ struct FUN_00af1d80_cls
     int unk2C4;
     int unk2C8;
     int unk2CC;
-    FUN_00af1d80_tgt* m_2d0;
+    UpdateAndReleaseTarget_tgt* m_2d0;
     int unk2d4;
     int unk2d8;
     unsigned char m_2dc;
     void UpdateAndReleaseTarget();
 };
 
-// If m_2dc is set, calls FUN_00ee81e6 on this; if m_2d0 is non-null, ticks it with 1 and clears m_2d0.
+// If m_2dc is set, calls ov_clear on this; if m_2d0 is non-null, ticks it with 1 and clears m_2d0.
 // @fnv 0x00af1d80
-void FUN_00af1d80_cls::UpdateAndReleaseTarget()
+void UpdateAndReleaseTarget_Class::UpdateAndReleaseTarget()
 {
     if (m_2dc != 0)
         ov_clear_00ee81e6(this);
     if (m_2d0 != 0)
     {
-        FUN_00af1d80_tgt* pTarget = m_2d0;
-        FUN_00af1d80_tgt* pTargetCopy = pTarget;
+        UpdateAndReleaseTarget_tgt* pTarget = m_2d0;
+        UpdateAndReleaseTarget_tgt* pTargetCopy = pTarget;
         (void)(pTargetCopy != 0 ? pTargetCopy->Tick(1) : 0);
         m_2d0 = 0;
     }
 }
 
-struct FUN_00af2100_cls
+struct BSWin32GameSound_OggVorbisFile_Read_Class
 {
     unsigned int BSWin32GameSound_OggVorbisFile_Read(unsigned char* p, unsigned int n);
 };
 
-unsigned int __cdecl ov_read_00ee8204(FUN_00af2100_cls* self, unsigned char* p, unsigned int n, unsigned int a,
+unsigned int __cdecl ov_read_00ee8204(BSWin32GameSound_OggVorbisFile_Read_Class* self, unsigned char* p, unsigned int n, unsigned int a,
                                   unsigned int b, unsigned int c, unsigned int* out);
 
-// Repeatedly calls FUN_00ee8204 over p, advancing by the returned byte count until the running total exceeds n, and returns the total.
+// Repeatedly calls ov_read over p, advancing by the returned byte count until the running total exceeds n, and returns the total.
 // @fnv 0x00af2100
 // src: COMMUNITY 0x00af2100
-unsigned int FUN_00af2100_cls::BSWin32GameSound_OggVorbisFile_Read(unsigned char* pucData, unsigned int uiLength)
+unsigned int BSWin32GameSound_OggVorbisFile_Read_Class::BSWin32GameSound_OggVorbisFile_Read(unsigned char* pucData, unsigned int uiLength)
 {
     unsigned int cur4 = 0;
     unsigned int sum = 0;
@@ -3365,13 +3375,13 @@ unsigned int FUN_00af2100_cls::BSWin32GameSound_OggVorbisFile_Read(unsigned char
     return sum;
 }
 
-typedef int(__cdecl* FUN_00af2180_ProcFn)(void* self, void* arg0, int product, int* out, int one);
+typedef int(__cdecl* WriteThroughStreamProc_ProcFn)(void* self, void* arg0, int product, int* out, int one);
 
-struct FUN_00af2180_cls
+struct WriteThroughStreamProc_Class
 {
     int unk00;
     int m_04;
-    FUN_00af2180_ProcFn m_08;
+    WriteThroughStreamProc_ProcFn m_08;
     int unk0c;
     int unk10;
     int unk14;
@@ -3385,13 +3395,14 @@ struct FUN_00af2180_cls
 
 // If p is non-null, calls p->m_08 with arg0 and a*b, adds the result to p->m_04, and returns it.
 // @fnv 0x00af2180
-int __cdecl CallProcAndAccumulate(void* arg0, int iLeft, int iRight, FUN_00af2180_cls* p)
+// src: GUESS 0x00af2180 (confidence: medium)
+int __cdecl CallProcAndAccumulate(void* arg0, int iLeft, int iRight, WriteThroughStreamProc_Class* p)
 {
     if (p == 0)
     {
         return 0;
     }
-    FUN_00af2180_cls* objTmp = p;
+    WriteThroughStreamProc_Class* objTmp = p;
     unsigned char _flag = objTmp->m_2c;
     if (_flag == 0)
     {
@@ -3427,29 +3438,29 @@ int DispatchHandlerEvent(void* pvHandler, void* pvEvent, void* pvUnused, void* p
     return 0;
 }
 
-struct FUN_00af2c30_cls
+struct DoNothing13_Class
 {
     int unk00;
     void nullsub_324();
 };
 
 // @fnv 0x00af2c30
-// src: COMMUNITY 0x00af2c30
-void FUN_00af2c30_cls::nullsub_324()
+// src: GUESS 0x00af2c30 (confidence: low)
+void DoNothing13_Class::nullsub_324()
 {}
 
-struct FUN_00af2c60_cls
+struct DoNothing14_Class
 {
     void* vtbl;
     void __thiscall nullsub_325();
 };
 
 // @fnv 0x00af2c60
-// src: COMMUNITY 0x00af2c60
-void __thiscall FUN_00af2c60_cls::nullsub_325()
+// src: GUESS 0x00af2c60 (confidence: low)
+void __thiscall DoNothing14_Class::nullsub_325()
 {}
 
-// FUN_00af2c70 - an empty __thiscall member function in an /Od module.
+// nullsub_326 - an empty __thiscall member function in an /Od module.
 //
 // The original is 11 bytes:
 //   55           push ebp
@@ -3478,7 +3489,7 @@ struct FnvEmptyThiscall70_Class
 void FnvEmptyThiscall70_Class::nullsub_326()
 {}
 
-// FUN_00af2c80 - an empty __thiscall member function in an /Od module.
+// DoNothing - an empty __thiscall member function in an /Od module.
 //
 // The original is 11 bytes:
 //   55           push ebp
@@ -3496,12 +3507,12 @@ void FnvEmptyThiscall70_Class::nullsub_326()
 
 struct FnvEmptyThiscall_Class
 {
-    void DoNothing_00af2c80();
+    void DoNothing();
 };
 
 // @fnv 0x00af2c80
 // src: GUESS 0x00af2c80 (confidence: high)
-void FnvEmptyThiscall_Class::DoNothing_00af2c80()
+void FnvEmptyThiscall_Class::DoNothing()
 {}
 
 extern "C" __declspec(dllimport) bool __cdecl SteamAPI_IsSteamRunning();
@@ -3513,18 +3524,18 @@ struct SteamUserObj
     virtual bool v1();
 };
 
-typedef void(__cdecl* FUN_00af2db0_Notify)(int code, int value);
+typedef void(__cdecl* UpdateSteamRunningFlag_Notify)(int code, int value);
 
-struct FUN_00af2db0_cls
+struct UpdateSteamRunningFlag_Class
 {
     unsigned char m_flag00;
-    FUN_00af2db0_Notify m_pfnNotify;
+    UpdateSteamRunningFlag_Notify m_pfnNotify;
     void UpdateSteamRunningFlag();
 };
 
 // Recomputes m_flag00 from SteamAPI_IsSteamRunning and SteamUser, and calls m_pfnNotify(0, ...) when the flag changes.
 // @fnv 0x00af2db0
-void FUN_00af2db0_cls::UpdateSteamRunningFlag()
+void UpdateSteamRunningFlag_Class::UpdateSteamRunningFlag()
 {
     unsigned char oldFlag = m_flag00;
     m_flag00 = (SteamAPI_IsSteamRunning() && SteamUser() != 0 && ((SteamUserObj*)SteamUser())->v1()) ? 1 : 0;
@@ -3631,6 +3642,7 @@ int __cdecl WildCard_RecMatch(const char* apString, const char* apPattern)
 
 // Scans a string, skipping backslash-escaped characters, and returns true if it contains an unescaped wildcard character (?, [, ], *, ^).
 // @fnv 0x00af3fd0
+// src: XBOX_DEBUG_PDB 0x00af3fd0
 // pdb: WildCard::IsWild | WildCard.obj | debug, object-file gap fill, medium
 // pdb params: apPattern
 bool HasWildcardChars(const char* pcString)
@@ -3666,25 +3678,26 @@ bool HasWildcardChars(const char* pcString)
     return false;
 }
 
-int __cdecl FUN_00ec3bad(int value);
+int __cdecl ConvertByteOrder(int value);
 struct AllocatorToken
 {
     unsigned char state;
 };
-struct FUN_00afd920_Class
+struct ArchiveFlag
 {
     int value;
     void __thiscall UpdateValue();
 };
-// Calls FUN_00ec3bad on the object's value field and stores the result back into value.
+// Calls ConvertByteOrder on the object's value field and stores the result back into value.
 // @fnv 0x00afd920
+// src: XBOX_DEBUG_PDB 0x00afd920
 // pdb: ArchiveFlag::Endian | BSArchive.obj | debug, object-file gap fill, medium
-void FUN_00afd920_Class::UpdateValue()
+void ArchiveFlag::UpdateValue()
 {
     AllocatorToken allocator = {};
     AllocatorToken copy = allocator;
-    FUN_00afd920_Class* self = this;
-    self->value = FUN_00ec3bad(self->value);
+    ArchiveFlag* self = this;
+    self->value = ConvertByteOrder(self->value);
 }
 
 struct AFD980Value
@@ -3696,6 +3709,7 @@ struct AFD980Value
 
 // Reverse the byte order of the 8-byte value in place.
 // @fnv 0x00afd980
+// src: XBOX_DEBUG_PDB 0x00afd980
 // pdb: BSHash::Reverse | BSArchive.obj | debug, object-file gap fill, medium
 // pdb locals: itemp, i
 void AFD980Value::ReverseBytes()
@@ -3710,28 +3724,28 @@ struct Flag
     bool m_kPointB;
 };
 
-struct FUN_00afdb80_cls
+struct BSDirectoryEntry
 {
     char pad00[8];
     unsigned int* m_08;
 
-    void UpdateFields_00afdb80();
+    void Endian();
 };
 
-unsigned int* __cdecl FUN_00ec3bad(unsigned int* value);
+unsigned int* __cdecl ConvertByteOrder(unsigned int* value);
 
 // @fnv 0x00afdb80
-// src: GUESS 0x00afdb80 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00afdb80
 // pdb: BSDirectoryEntry::Endian | BSArchive.obj | debug, object-file gap fill, medium
-void FUN_00afdb80_cls::UpdateFields_00afdb80()
+void BSDirectoryEntry::Endian()
 {
     Flag flag_ = {};
     bool copy = flag_.m_kPointB;
     unsigned int** pValue = &m_08;
-    *pValue = FUN_00ec3bad(*pValue);
+    *pValue = ConvertByteOrder(*pValue);
 }
 
-struct FUN_00afdc00_Item
+struct BSDirectoryEntry_Item
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -3740,7 +3754,7 @@ struct FUN_00afdc00_Item
     bool Test(int idx);
 };
 
-class FUN_00afdc00_cls
+class BSArchive
 {
   public:
     unsigned int unk00;
@@ -3752,16 +3766,16 @@ class FUN_00afdc00_cls
     unsigned int unk18;
     unsigned int unk1C;
     unsigned int unk20;
-    FUN_00afdc00_Item* m_pItems;
+    BSDirectoryEntry_Item* m_pItems;
     bool BSArchive_IsFileEntryInArchive(int apFileEntry);
 };
 
 // @fnv 0x00afdc00
-// src: COMMUNITY 0x00afdc00
+// src: XBOX_DEBUG_PDB 0x00afdc00
 // pdb: BSArchive::IsFileEntryInArchive | BSArchive.obj | debug, upstream name already matches, high
 // pdb params: apFileEntry
 // pdb locals: i
-bool FUN_00afdc00_cls::BSArchive_IsFileEntryInArchive(int apFileEntry)
+bool BSArchive::BSArchive_IsFileEntryInArchive(int apFileEntry)
 {
     unsigned int n;
     unsigned int i;
@@ -3775,7 +3789,7 @@ bool FUN_00afdc00_cls::BSArchive_IsFileEntryInArchive(int apFileEntry)
     return false;
 }
 
-struct S_00aff060_Class
+struct BSSystemFile_View
 {
     void* unk00;
     void* unk04;
@@ -3786,15 +3800,15 @@ struct S_00aff060_Class
     int __thiscall BSSystemFile_DoFlush();
 };
 
-extern int(__stdcall* DAT_00fdf138)(void*);
+extern int(__stdcall* g_pfnFlushFileBuffers)(void*);
 
-// Returns 0 if DAT_00fdf138 returns nonzero for this->unk10, otherwise 4.
+// Returns 0 if g_pfnFlushFileBuffers returns nonzero for this->unk10, otherwise 4.
 // @fnv 0x00aff060
-// src: COMMUNITY 0x00aff060
+// src: XBOX_DEBUG_PDB 0x00aff060
 // pdb: BSSystemFile::DoFlush | BSSystemFile_Xenon.obj | debug, upstream name already matches, high
-int S_00aff060_Class::BSSystemFile_DoFlush()
+int BSSystemFile_View::BSSystemFile_DoFlush()
 {
-    return DAT_00fdf138(this->unk10) ? 0 : 4;
+    return g_pfnFlushFileBuffers(this->unk10) ? 0 : 4;
 }
 
 extern "C" __declspec(dllimport) int __stdcall CopyFileA(const char* lpExistingFileName, const char* lpNewFileName,
@@ -3807,14 +3821,14 @@ int __cdecl CopyFileChecked(const char* lpExistingFileName, const char* lpNewFil
     return CopyFileA(lpExistingFileName, lpNewFileName, bFailIfExists) ? 0 : 4;
 }
 
-class FUN_00aff180_base
+class ConstructBSFile_base
 {
   public:
-    virtual ~FUN_00aff180_base();
-    FUN_00aff180_base();
+    virtual ~ConstructBSFile_base();
+    ConstructBSFile_base();
 };
 
-class FUN_00aff180 : public FUN_00aff180_base
+class BSFile_View : public ConstructBSFile_base
 {
   public:
     unsigned int m_unk04;
@@ -3910,13 +3924,14 @@ class FUN_00aff180 : public FUN_00aff180_base
     unsigned int m_unk148;
     unsigned int m_unk14c;
     unsigned int m_unk150;
-    FUN_00aff180();
-    virtual ~FUN_00aff180();
+    BSFile_View();
+    virtual ~BSFile_View();
 };
 
 // @fnv 0x00aff180
+// src: GUESS 0x00aff180 (confidence: medium)
 // pdb: BSFile::BSFile | BSFile.obj | debug, object-file run extension, low
-FUN_00aff180::FUN_00aff180()
+BSFile_View::BSFile_View()
 {
     m_unk28 = 0;
     m_unk10 = 0;
@@ -3969,13 +3984,14 @@ struct BucketTableStorage
     }
 };
 
-struct FUN_00ae8ce0 : BucketTableStorage
+struct DestroyBucketTable_Class : BucketTableStorage
 {
-    virtual ~FUN_00ae8ce0();
+    virtual ~DestroyBucketTable_Class();
 };
 
 // @fnv 0x00ae8ce0
-FUN_00ae8ce0::~FUN_00ae8ce0()
+// src: GUESS 0x00ae8ce0 (confidence: medium)
+DestroyBucketTable_Class::~DestroyBucketTable_Class()
 {
     unsigned int i;
     Node* node;
@@ -3983,21 +3999,22 @@ FUN_00ae8ce0::~FUN_00ae8ce0()
     _NiFree(data);
 }
 
-struct FUN_00ae8d90
+struct DestroySoundMapRoot_Class
 {
     int* m_vtbl;
     int m_auiShapeKeys;
     void* m_data;
-    ~FUN_00ae8d90();
+    ~DestroySoundMapRoot_Class();
 };
 
 // @fnv 0x00ae8d90
-FUN_00ae8d90::~FUN_00ae8d90()
+// src: GUESS 0x00ae8d90 (confidence: high)
+DestroySoundMapRoot_Class::~DestroySoundMapRoot_Class()
 {
     unsigned int i;
     void* node;
-    m_vtbl = &DAT_010a33b0;
-    ((S00a0d390*)this)->ClearAll();
+    m_vtbl = &SoundMapRoot_vtable;
+    ((NiTMapBase_NiTPointerAllocator_unsigned_int_int_BSGameSound*)this)->ClearAll();
     _NiFree(m_data);
 }
 
@@ -4223,9 +4240,9 @@ void SoundObj::BSWin32GameSound_SetMinMax(float maxDist, float minDist)
     }
 }
 
-extern const double DAT_010a3e68;
-extern const double DAT_010a3e60;
-double FUN_00ecbc80(double);
+extern const double kDouble_m2000;
+extern const double kDouble_5000;
+double CalculateLog10(double);
 struct AudioAttenuation
 {
     int unk00;
@@ -4370,13 +4387,13 @@ struct AudioAttenuation
 void AudioAttenuation::SetAttenuationValues(unsigned short ausFirst, unsigned short ausSecond, unsigned short ausThird,
                                             unsigned short ausFourth, unsigned short ausFifth)
 {
-    first = (unsigned short)(ausFirst ? (float)FUN_00ecbc80((float)(ausFirst / 100.0)) * DAT_010a3e68 : DAT_010a3e60);
+    first = (unsigned short)(ausFirst ? (float)CalculateLog10((float)(ausFirst / 100.0)) * kDouble_m2000 : kDouble_5000);
     second =
-        (unsigned short)(ausSecond ? (float)FUN_00ecbc80((float)(ausSecond / 100.0)) * DAT_010a3e68 : DAT_010a3e60);
-    third = (unsigned short)(ausThird ? (float)FUN_00ecbc80((float)(ausThird / 100.0)) * DAT_010a3e68 : DAT_010a3e60);
+        (unsigned short)(ausSecond ? (float)CalculateLog10((float)(ausSecond / 100.0)) * kDouble_m2000 : kDouble_5000);
+    third = (unsigned short)(ausThird ? (float)CalculateLog10((float)(ausThird / 100.0)) * kDouble_m2000 : kDouble_5000);
     fourth =
-        (unsigned short)(ausFourth ? (float)FUN_00ecbc80((float)(ausFourth / 100.0)) * DAT_010a3e68 : DAT_010a3e60);
-    fifth = (unsigned short)(ausFifth ? (float)FUN_00ecbc80((float)(ausFifth / 100.0)) * DAT_010a3e68 : DAT_010a3e60);
+        (unsigned short)(ausFourth ? (float)CalculateLog10((float)(ausFourth / 100.0)) * kDouble_m2000 : kDouble_5000);
+    fifth = (unsigned short)(ausFifth ? (float)CalculateLog10((float)(ausFifth / 100.0)) * kDouble_m2000 : kDouble_5000);
 }
 
 class CAF0290SoundBuffer
@@ -4507,6 +4524,7 @@ class CAF0290Sound
 
 // Queries the sound buffer's frequency and returns it divided by m_usBaseFrequency, or 1.0 if unavailable.
 // @fnv 0x00af0290
+// src: XBOX_RETAIL_PDB 0x00af0290
 // pdb: XAUDIO2::CX2SourceVoice::GetFrequencyRatio | x2voicesource.obj | retail, upstream name already matches, high
 // pdb params: pfRatio
 // pdb locals: _ScopeTrace
@@ -4639,9 +4657,9 @@ struct AudioState
 };
 AudioFile* __cdecl OpenAudioFile(const char*, int, unsigned int, unsigned int);
 void __cdecl AudioWarning(const char*, ...);
-extern int DAT_010a2484;
-extern int DAT_010a2480;
-extern int DAT_010a2488;
+extern int g_iSeekFromCurrent;
+extern int kSeekFromStart;
+extern int xg_FileMode;
 // Handles audio file operations by op code: opens a file, closes it, reads into a buffer, or seeks, updating state->position and returning a status code.
 // @fnv 0x00af0400
 int __stdcall AudioFileOp(AudioState* state, unsigned int op, void* data, int size)
@@ -4719,11 +4737,11 @@ int __stdcall AudioFileOp(AudioState* state, unsigned int op, void* data, int si
             }
             case 2: {
                 offset = (int)data;
-                originX = DAT_010a2484;
+                originX = g_iSeekFromCurrent;
                 if (size == 0)
-                    originX = DAT_010a2480;
+                    originX = kSeekFromStart;
                 else if (size == 2)
-                    originX = DAT_010a2488;
+                    originX = xg_FileMode;
                 seekFile_2 = state->file;
                 if (!seekFile_2)
                     return 0x107;
@@ -4745,7 +4763,7 @@ extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* lpFileN
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 
-struct S_008785e0
+struct BSSystemFile
 {
     int m_unk00;
     int m_unk04;
@@ -4762,7 +4780,7 @@ struct S_008785e0
 
 // Opens lpFileName with CreateFileA using access and disposition derived from m_unk04/m_unk08, retries on failure, and maps GetLastError to a result code.
 // @fnv 0x00afeac0
-int S_008785e0::OpenFile(const char* lpFileName)
+int BSSystemFile::OpenFile(const char* lpFileName)
 {
     unsigned long dwDesiredAccess = 0;
     unsigned long dwShareMode = 1;
@@ -4938,7 +4956,7 @@ int Win32ReadFile::Read(void* apBuffer, unsigned int auiSize, int aiUnused, unsi
     return iResult5;
 }
 
-class FUN_00aff090_cls
+class CloseHandleWrapper_Class
 {
   public:
     unsigned int m_unk00;
@@ -4950,12 +4968,12 @@ class FUN_00aff090_cls
 };
 
 // @fnv 0x00aff090
-void FUN_00aff090_cls::CloseHandleWrapper()
+void CloseHandleWrapper_Class::CloseHandleWrapper()
 {
     CloseHandle(m_hHandle);
 }
 
-struct FUN_00aee580_wfx
+struct UpdateStreamBuffer_wfx
 {
     unsigned short wFormatTag;
     unsigned short nChannels;
@@ -4967,14 +4985,14 @@ struct FUN_00aee580_wfx
     unsigned short wBitsPerSample;
     unsigned short cbSize;
 };
-struct FUN_00aee580_buf
+struct UpdateStreamBuffer_buf
 {
     virtual long __stdcall QueryInterface(void* riid, void** ppv) = 0;
     virtual unsigned long __stdcall AddRef() = 0;
     virtual unsigned long __stdcall Release() = 0;
     virtual long __stdcall GetCaps(void* pCaps) = 0;
     virtual long __stdcall GetCurrentPosition(unsigned int* pdwPlay, unsigned int* pdwWrite) = 0;
-    virtual long __stdcall GetFormat(FUN_00aee580_wfx* pFormat, unsigned int dwSize, unsigned int* pdwWritten) = 0;
+    virtual long __stdcall GetFormat(UpdateStreamBuffer_wfx* pFormat, unsigned int dwSize, unsigned int* pdwWritten) = 0;
     virtual long __stdcall GetVolume(long* plVolume) = 0;
     virtual long __stdcall GetPan(long* plPan) = 0;
     virtual long __stdcall GetFrequency(unsigned int* pdwFrequency) = 0;
@@ -4984,13 +5002,13 @@ struct FUN_00aee580_buf
                                 void** ppv2, unsigned int* pdw2, unsigned int dwFlags) = 0;
     virtual long __stdcall Play(unsigned int dwReserved, unsigned int dwPriority, unsigned int dwFlags) = 0;
     virtual long __stdcall SetCurrentPosition(unsigned int dwNewPosition) = 0;
-    virtual long __stdcall SetFormat(FUN_00aee580_wfx* pFormat) = 0;
+    virtual long __stdcall SetFormat(UpdateStreamBuffer_wfx* pFormat) = 0;
     virtual long __stdcall SetVolume(long lVolume) = 0;
     virtual long __stdcall SetPan(long lPan) = 0;
     virtual long __stdcall SetFrequency(unsigned int dwFrequency) = 0;
     virtual long __stdcall Stop() = 0;
 };
-struct FUN_00aee580_stream
+struct UpdateStreamBuffer_stream
 {
     int iState;
     unsigned int uiElapsedMilliseconds;
@@ -5002,7 +5020,7 @@ struct FUN_00aee580_stream
     char* pData1C;
     char* pData20;
 };
-struct FUN_00aee580_cls
+struct UpdateStreamBuffer_Class
 {
     virtual void v00();
     virtual bool v04();
@@ -5031,19 +5049,18 @@ struct FUN_00aee580_cls
     int iVolume;
     int pad164[(0x198 - 0x164) / 4];
     void* p198;
-    FUN_00aee580_buf* pBuffer;
+    UpdateStreamBuffer_buf* pBuffer;
     int pad1a0[(0x1dc - 0x1a0) / 4];
     unsigned int uiBufferSize;
     int pad1e0[(0x228 - 0x1e0) / 4];
-    FUN_00aee580_stream* pStream;
+    UpdateStreamBuffer_stream* pStream;
     bool UpdateStreamBuffer(int iArg);
 };
 
-extern double DAT_010290f8;
-extern int DAT_01000000;
+extern double kDouble_1p1;
 
 // @fnv 0x00aee580
-bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
+bool UpdateStreamBuffer_Class::UpdateStreamBuffer(int aiUnused)
 {
     unsigned int uiBegin;
     unsigned int ulFadeStartTimeTick;
@@ -5053,7 +5070,7 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
     bool bPlayingCur;
     int iNewPosition;
     unsigned int dwPos;
-    FUN_00aee580_wfx kFormat;
+    UpdateStreamBuffer_wfx kFormat;
     int iRate;
     int iError;
     bool bReleased;
@@ -5094,14 +5111,14 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
             {
                 if (uiBytes < pStream->uiEnd - pStream->uiElapsedMilliseconds)
                 {
-                    ((S_00af1c00_cls*)this)
+                    ((BSWin32GameSound_Write_Class_00af1c00*)this)
                         ->BSWin32GameSound_Write(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiBytes, pStream->pData18);
                     pStream->uiElapsedMilliseconds += uiBytes;
                 }
                 else if (uiBytes >= pStream->uiEnd - pStream->uiElapsedMilliseconds)
                 {
                     uiBytes = pStream->uiEnd - pStream->uiElapsedMilliseconds;
-                    ((S_00af1c00_cls*)this)
+                    ((BSWin32GameSound_Write_Class_00af1c00*)this)
                         ->BSWin32GameSound_Write(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiBytes, pStream->pData18);
                     pStream->uiElapsedMilliseconds = 0;
                     pStream->iState = 2;
@@ -5117,13 +5134,13 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
                     uiBytes = pStream->uiWrap - pStream->uiElapsedMilliseconds;
                     bLoopAround = true;
                 }
-                ((S_00af1c00_cls*)this)
+                ((BSWin32GameSound_Write_Class_00af1c00*)this)
                     ->BSWin32GameSound_Write(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiBytes, pStream->pData1C);
                 pStream->uiElapsedMilliseconds = (pStream->uiElapsedMilliseconds + uiBytes) % pStream->uiWrap;
                 if (bLoopAround)
                 {
                     pStream->uiLastPos += uiBytes;
-                    ((S_00af1c00_cls*)this)
+                    ((BSWin32GameSound_Write_Class_00af1c00*)this)
                         ->BSWin32GameSound_Write(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiSpill, pStream->pData1C);
                     pStream->uiElapsedMilliseconds = uiSpill;
                 }
@@ -5140,8 +5157,8 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
                         pBuffer->Stop();
                         pBuffer->SetCurrentPosition(0);
                         uiBytes = pStream->uiLength;
-                        ((S_00af1c00_cls*)this)->BSWin32GameSound_Write(0, 0, uiBytes, pStream->pData20);
-                        ((S_00af1c00_cls*)this)->BSWin32GameSound_Write(0, uiBytes, uiBufferSize - uiBytes, 0);
+                        ((BSWin32GameSound_Write_Class_00af1c00*)this)->BSWin32GameSound_Write(0, 0, uiBytes, pStream->pData20);
+                        ((BSWin32GameSound_Write_Class_00af1c00*)this)->BSWin32GameSound_Write(0, uiBytes, uiBufferSize - uiBytes, 0);
                         pStream->iState = 6;
                         pBuffer->Play(0, 0, 0);
                     }
@@ -5150,7 +5167,7 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
                         pBuffer->Stop();
                         pBuffer->SetCurrentPosition(0);
                         uiBytes = uiBufferSize;
-                        ((S_00af1c00_cls*)this)->BSWin32GameSound_Write(0, 0, uiBytes, pStream->pData20);
+                        ((BSWin32GameSound_Write_Class_00af1c00*)this)->BSWin32GameSound_Write(0, 0, uiBytes, pStream->pData20);
                         pBuffer->Play(0, 0, 1);
                         pStream->iState = 5;
                         pStream->uiElapsedMilliseconds += uiBytes;
@@ -5169,7 +5186,7 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
             {
                 if (uiBytes < pStream->uiLength - pStream->uiElapsedMilliseconds)
                 {
-                    ((S_00af1c00_cls*)this)
+                    ((BSWin32GameSound_Write_Class_00af1c00*)this)
                         ->BSWin32GameSound_Write(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiBytes, pStream->pData20);
                     pStream->uiElapsedMilliseconds += uiBytes;
                 }
@@ -5177,7 +5194,7 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
                 {
                     pBuffer->Stop();
                     uiBytes = pStream->uiLength - pStream->uiElapsedMilliseconds;
-                    ((S_00af1c00_cls*)this)
+                    ((BSWin32GameSound_Write_Class_00af1c00*)this)
                         ->BSWin32GameSound_Write(pStream->uiElapsedMilliseconds, pStream->uiLastPos, uiBytes, pStream->pData20);
                     pBuffer->Play(0, 0, 0);
                     pStream->iState = 6;
@@ -5191,16 +5208,16 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
             else
                 pStream->uiLastPos = dwPlayCursor;
         }
-        else if (v04() && (bool)(uiFlags08 & (unsigned int)&DAT_01000000 ? 1 : 0))
+        else if (v04() && (bool)(uiFlags08 & 0x1000000u ? 1 : 0))
         {
             if (!(bool)(uiFlags10 & 0x100000 ? 1 : 0) &&
-                (bool)((pAudioMgr = DAT_011f6d98)->SynchTimer.iFlags & 1 ? 1 : 0))
+                (bool)((pAudioMgr = audioInstance_011f6d98)->SynchTimer.iFlags & 1 ? 1 : 0))
             {
                 uiFlags10 = 1 ? (uiFlags10 | 0x100000) : (uiFlags10 & ~0x100000);
                 v34();
             }
             else if ((bool)(uiFlags10 & 0x100000 ? 1 : 0) &&
-                     !(bool)((pAudio2Cur = DAT_011f6d98)->SynchTimer.iFlags & 1 ? 1 : 0))
+                     !(bool)((pAudio2Cur = audioInstance_011f6d98)->SynchTimer.iFlags & 1 ? 1 : 0))
             {
                 uiFlags10 = 0 ? (uiFlags10 | 0x100000) : (uiFlags10 & ~0x100000);
                 v30(0);
@@ -5215,7 +5232,7 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
                 pBuffer->GetFormat(&kFormat, sizeof(kFormat), 0);
                 iRate = *(unsigned int*)&kFormat.nAvgBytesPerSecLo / 1000.0;
                 uiPlayedMs = dwPos / (*(unsigned int*)&kFormat.nAvgBytesPerSecLo / 1000.0);
-                pAudioTime = DAT_011f6d98;
+                pAudioTime = audioInstance_011f6d98;
                 ulFadeStartTimeTick = pAudioTime->SynchTimer.m_uiValueAt00;
                 uiBegin = m_uiState;
                 uiElapsedValue = ulFadeStartTimeTick - uiBegin;
@@ -5227,7 +5244,7 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
                 if (iError > 50 || -iError > 50)
                 {
                     iNewPosition = iError * iRate + dwPos;
-                    if (iNewPosition > iSize * iRate * DAT_010290f8)
+                    if (iNewPosition > iSize * iRate * kDouble_1p1)
                     {
                         iVolume = 100;
                         m_uiState = 0;
@@ -5251,7 +5268,7 @@ bool FUN_00aee580_cls::UpdateStreamBuffer(int aiUnused)
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
-struct FUN_00aea150_Class
+struct BSAudioSynchTimer
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -5261,9 +5278,9 @@ struct FUN_00aea150_Class
 };
 
 // @fnv 0x00aea150
-// src: COMMUNITY 0x00aea150
+// src: XBOX_DEBUG_PDB 0x00aea150
 // pdb: BSAudioSynchTimer::Restart | BSAudioSynchTimer.obj | debug, upstream name already matches, high
-void FUN_00aea150_Class::BSAudioSynchTimer_Restart()
+void BSAudioSynchTimer::BSAudioSynchTimer_Restart()
 {
     unk08 = 0;
     unk00 = 0x927c0;
@@ -5380,7 +5397,7 @@ struct xFmtPtr
 // memset called as a __cdecl member: same pushes, but the pointer temp is numbered before the size temp
 struct xMemsetTarget
 {
-    void* __cdecl FUN_00ec61c0(int, unsigned int);
+    void* __cdecl _fnv_zlib_memset_00ec61c0(int, unsigned int);
 };
 struct xCharPtr
 {
@@ -5465,7 +5482,7 @@ bool xGameSound::BSWin32GameSound_Open()
     }
     m_iUnk1cc = 0;
     qSuoDt = 0;
-    FUN_00ec61c0(&qzzQr, 0, 0x48);
+    _fnv_zlib_memset_00ec61c0(&qzzQr, 0, 0x48);
     qzzQr.fccIOProc = 0x564157;
     qzzQr.pIOProc = xWavIOProc;
     qdqWL = xmmioOpen(m_acInputFilePath, &qzzQr, 0x10000);
@@ -5595,7 +5612,7 @@ bool xGameSound::BSWin32GameSound_Open()
         return Finish(false);
     }
     ((xMemsetTarget*)xCharPtr(m_pData).p)
-        ->FUN_00ec61c0(0, static_cast<const unsigned int&>(qpTd.cksize + qfTOqo + qrEZrs));
+        ->_fnv_zlib_memset_00ec61c0(0, static_cast<const unsigned int&>(qpTd.cksize + qfTOqo + qrEZrs));
     xmmioGetInfo(qdqWL, &qHXYKT, 0);
     for (qkbsJ = qrEZrs; qkbsJ < qpTd.cksize; qkbsJ++)
     {
@@ -5636,75 +5653,75 @@ bool xGameSound::BSWin32GameSound_Open()
     return Finish(true);
 }
 
-int __cdecl FUN_00ec3bad(int value);
+int __cdecl ConvertByteOrder(int value);
 struct Marker
 {
     char b;
 };
-struct FUN_00afdb20_Class
+struct BSFileEntry
 {
     int unk00;
     int unk04;
     int m_08;
     int m_0c;
-    void UpdateFields_00afdb20();
+    void Endian();
 };
-// Replaces m_08 and m_0c with FUN_00ec3bad applied to each of their current values.
+// Replaces m_08 and m_0c with ConvertByteOrder applied to each of their current values.
 // @fnv 0x00afdb20
-// src: GUESS 0x00afdb20 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00afdb20
 // pdb: BSFileEntry::Endian | BSArchive.obj | debug, object-file gap fill, medium
-void FUN_00afdb20_Class::UpdateFields_00afdb20()
+void BSFileEntry::Endian()
 {
     Marker c0 = {};
     Marker f0 = c0;
     int* ptr0 = &m_08;
-    *ptr0 = FUN_00ec3bad(*ptr0);
+    *ptr0 = ConvertByteOrder(*ptr0);
     Marker e0 = {};
     Marker f1 = e0;
     int* ptr1 = &m_0c;
-    *ptr1 = FUN_00ec3bad(*ptr1);
+    *ptr1 = ConvertByteOrder(*ptr1);
 }
 
-extern "C" int DAT_010472d0;
+extern "C" int BSSimpleArray_PBD_0EAA_vtable;
 
-struct FUN_009b7940_shell
+struct Initialize_Class
 {
     void BSSimpleArray_float_1024_InitialSetup(unsigned int a, unsigned int b);
 };
 
-struct FUN_00afe9f0_Class : public FUN_009b7940_shell
+struct ConstructStringPointerArray_Class : public Initialize_Class
 {
-    void* SetVtableAndProcessState_00afe9f0(unsigned int a);
+    void* ConstructStringPointerArray(unsigned int a);
 };
 
-// Sets the vtable pointer to DAT_010472d0 and calls FUN_006b3eb0 with a twice, returning this.
+// Sets the vtable pointer to BSSimpleArray_PBD_0EAA_vtable and calls BSSimpleArray_float_1024_InitialSetup with a twice, returning this.
 // @fnv 0x00afe9f0
-// src: GUESS 0x00afe9f0 (confidence: low)
+// src: GUESS 0x00afe9f0 (confidence: medium)
 // pdb: BSSimpleArray<char const *,1024>::BSSimpleArray<char const *,1024> | FileFinder.obj | debug, object-file run extension, low
 // pdb params: aiInitialSize
-void* FUN_00afe9f0_Class::SetVtableAndProcessState_00afe9f0(unsigned int a)
+void* ConstructStringPointerArray_Class::ConstructStringPointerArray(unsigned int a)
 {
     int x;
     int y;
-    *(int*)this = (int)&DAT_010472d0;
+    *(int*)this = (int)&BSSimpleArray_PBD_0EAA_vtable;
     BSSimpleArray_float_1024_InitialSetup(a, a);
     return this;
 }
 
-struct FUN_00ae8090_Node
+struct NiTPointerListBase_RemovePos_0_Node
 {
-    FUN_00ae8090_Node* next;
-    FUN_00ae8090_Node* prev;
+    NiTPointerListBase_RemovePos_0_Node* next;
+    NiTPointerListBase_RemovePos_0_Node* prev;
     unsigned int value;
 };
 
-struct FUN_00ae8090_Allocator
+struct NiTPointerAllocator_unsigned_int_Allocator
 {
     unsigned int count;
-    void NiTPointerAllocator_unsigned_int_Deallocate(FUN_00ae8090_Node* node);
+    void NiTPointerAllocator_unsigned_int_Deallocate(NiTPointerListBase_RemovePos_0_Node* node);
 };
 
-struct FUN_00ae8090_Locals
+struct NiTPointerListBase_RemovePos_0_Locals
 {
     int field00;
     int field04;
@@ -5721,30 +5738,30 @@ struct FUN_00ae8090_Locals
     int field30;
 };
 
-class FUN_00ae8090_Class
+class NiTPointerListBase_RemovePos_0_Class
 {
   public:
-    FUN_00ae8090_Node* head;
-    FUN_00ae8090_Node* tail;
-    FUN_00ae8090_Allocator allocator;
+    NiTPointerListBase_RemovePos_0_Node* head;
+    NiTPointerListBase_RemovePos_0_Node* tail;
+    NiTPointerAllocator_unsigned_int_Allocator allocator;
 
-    unsigned int FUN_00ae7f90();
+    unsigned int RemoveHead();
     unsigned int PopFront();
-    unsigned int NiTPointerListBase_RemovePos_0(FUN_00ae8090_Node** position);
+    unsigned int NiTPointerListBase_RemovePos_0(NiTPointerListBase_RemovePos_0_Node** position);
 };
 
 // Removes the node at the given position from the linked list, updates the position pointer, and returns the node's value.
 // @fnv 0x00ae8090
 // src: COMMUNITY 0x00ae8090
-unsigned int FUN_00ae8090_Class::NiTPointerListBase_RemovePos_0(FUN_00ae8090_Node** position)
+unsigned int NiTPointerListBase_RemovePos_0_Class::NiTPointerListBase_RemovePos_0(NiTPointerListBase_RemovePos_0_Node** position)
 {
     int m[13];
 
-    FUN_00ae8090_Node* node = *position;
+    NiTPointerListBase_RemovePos_0_Node* node = *position;
     if (node == head)
     {
         *position = node->next;
-        return FUN_00ae7f90();
+        return RemoveHead();
     }
     if (node == tail)
     {
@@ -5752,8 +5769,8 @@ unsigned int FUN_00ae8090_Class::NiTPointerListBase_RemovePos_0(FUN_00ae8090_Nod
         return PopFront();
     }
 
-    FUN_00ae8090_Node* prevNode = node->prev;
-    FUN_00ae8090_Node* pNext = node->next;
+    NiTPointerListBase_RemovePos_0_Node* prevNode = node->prev;
+    NiTPointerListBase_RemovePos_0_Node* pNext = node->next;
     *position = pNext;
 
     if (prevNode)
@@ -5779,7 +5796,7 @@ struct ObjC
     char* m_18;
     char* m_1c;
 };
-int __cdecl FUN_00ecadb8();
+int __cdecl GetRandomNumber_00ecadb8();
 struct AED080_Cls
 {
     virtual void v00();
@@ -5957,7 +5974,7 @@ bool AED080_Cls::BSWin32GameSound_Play(bool p)
         {
             p = true;
             int n = this->m_14c;
-            this->m_19c->SetCurrentPosition((unsigned int)FUN_00ecadb8() % (unsigned int)(n - 1));
+            this->m_19c->SetCurrentPosition((unsigned int)GetRandomNumber_00ecadb8() % (unsigned int)(n - 1));
         }
         else
         {
@@ -6156,19 +6173,19 @@ struct AudioMemory
 };
 
 
-extern AudioMemory DAT_011f6238;
+extern AudioMemory g_memoryManager_011f6238_2;
 
-extern GuidValue DAT_01093f04, DAT_01100fe4;
+extern GuidValue xg_kGuid2D_01093f04, xg_kGuid3D_01100fe4;
 
-extern GuidValue DAT_01100f94, DAT_01100fb4;
+extern GuidValue g_IID_SndBuffer8_01100f94, g_IID_Snd3DBuffer_01100fb4;
 
-extern const float DAT_010a3dcc;
+extern const float g_fSndMinDistance_010a3dcc;
 
-extern const char DAT_010a4168[], DAT_010a4130[], DAT_010a40f0[], DAT_010a40b0[], DAT_010a4074[], DAT_010a4038[];
+extern const char str_AudioCoundNotCreateDSoundBufferDSERR_010a4168[], str_AudioCoundNotCreateDSoundBufferDSERR_010a4130[], str_AudioCoundNotCreateDSoundBufferDSERR_010a40f0[], str_AudioCoundNotCreateDSoundBufferDSERR_010a40b0[], str_AudioCoundNotCreateDSoundBufferDSERR_010a4074[], str_AudioCoundNotCreateDSoundBufferDSERR_010a4038[];
 
-extern const char DAT_010a3ffc[], DAT_010a3fc0[], DAT_010a3f84[], DAT_010a3f48[], DAT_010a3f0c[], DAT_010a3ed0[];
+extern const char str_AudioCoundNotCreateDSoundBufferDSERR_010a3ffc[], str_AudioCoundNotCreateDSoundBufferDSERR_010a3fc0[], str_AudioCoundNotCreateDSoundBufferDSERR_010a3f84[], str_AudioCoundNotCreateDSoundBufferDSERR_010a3f48[], str_AudioCoundNotCreateDSoundBufferDSERR[], str_AudioCoundNotCreateDSoundBuffer[];
 
-extern void __cdecl FUN_00ec65a6(char*, U32, const char*);
+extern void __cdecl _strcpy_s_00ec65a6(char*, U32, const char*);
 
 class AudioBuffer
 {
@@ -6468,7 +6485,7 @@ class AudioBuffer
 
     CopyState* m_copyState;
 
-    void __thiscall FUN_00ae97a0(AudioBuffer*, bool);
+    void __thiscall Copy(AudioBuffer*, bool);
 
     bool __thiscall SetFlagState(bool);
 
@@ -6538,7 +6555,7 @@ void __thiscall AudioBuffer::BSWin32GameSound_Copy(AudioBuffer* apSource, bool n
                 source0 = apSource;
                 if (source0->m_oldBuffer != 0)
                     source0->OnCopied();
-                FUN_00ae97a0(apSource, true);
+                Copy(apSource, true);
                 m_ctrl1a0 = 0;
                 m_ctrl1d0 = 0;
                 m_ctrl1d8 = 0;
@@ -6600,15 +6617,15 @@ void __thiscall AudioBuffer::BSWin32GameSound_Copy(AudioBuffer* apSource, bool n
                 m_playLength = m_totalBytes / tempB / rateInKHz_;
                 flags_2 = m_flags;
                 if ((flags_2 & 1) != 0)
-                    m_algo = DAT_01093f04;
+                    m_algo = xg_kGuid2D_01093f04;
                 else
                 {
-                    audioNodeVal = DAT_011f6d98;
+                    audioNodeVal = audioInstance_011f6d98;
                     options = *reinterpret_cast<const AudioConfig*>(reinterpret_cast<const char*>(audioNodeVal) + 0x40);
                     if (options.m_20 != 0)
-                        m_algo = DAT_01100fe4;
+                        m_algo = xg_kGuid3D_01100fe4;
                     else
-                        m_algo = DAT_01093f04;
+                        m_algo = xg_kGuid2D_01093f04;
                 }
                 ratio_2 = (float)m_sampleCount / (float)m_sampleRate;
                 m_sampleRate = (U16)m_eVertexFormat->m_uiSamplesPerSecond;
@@ -6622,40 +6639,40 @@ void __thiscall AudioBuffer::BSWin32GameSound_Copy(AudioBuffer* apSource, bool n
                     switch (result5)
                     {
                     case 0x8878000a:
-                        FUN_00ec65a6(message11, 255, DAT_010a4168);
+                        _strcpy_s_00ec65a6(message11, 255, str_AudioCoundNotCreateDSoundBufferDSERR_010a4168);
                         break;
                     case 0x88780064:
-                        FUN_00ec65a6(message11, 255, DAT_010a4130);
+                        _strcpy_s_00ec65a6(message11, 255, str_AudioCoundNotCreateDSoundBufferDSERR_010a4130);
                         break;
                     case 0x887800b4:
-                        FUN_00ec65a6(message11, 255, DAT_010a40f0);
+                        _strcpy_s_00ec65a6(message11, 255, str_AudioCoundNotCreateDSoundBufferDSERR_010a40f0);
                         break;
                     case 0x8878001e:
-                        FUN_00ec65a6(message11, 255, DAT_010a40b0);
+                        _strcpy_s_00ec65a6(message11, 255, str_AudioCoundNotCreateDSoundBufferDSERR_010a40b0);
                         break;
                     case 0x887800be:
-                        FUN_00ec65a6(message11, 255, DAT_010a4074);
+                        _strcpy_s_00ec65a6(message11, 255, str_AudioCoundNotCreateDSoundBufferDSERR_010a4074);
                         break;
                     case 0x88780032:
-                        FUN_00ec65a6(message11, 255, DAT_010a4038);
+                        _strcpy_s_00ec65a6(message11, 255, str_AudioCoundNotCreateDSoundBufferDSERR_010a4038);
                         break;
                     case 0x80070057:
-                        FUN_00ec65a6(message11, 255, DAT_010a3ffc);
+                        _strcpy_s_00ec65a6(message11, 255, str_AudioCoundNotCreateDSoundBufferDSERR_010a3ffc);
                         break;
                     case 0x80040110:
-                        FUN_00ec65a6(message11, 255, DAT_010a3fc0);
+                        _strcpy_s_00ec65a6(message11, 255, str_AudioCoundNotCreateDSoundBufferDSERR_010a3fc0);
                         break;
                     case 0x8007000e:
-                        FUN_00ec65a6(message11, 255, DAT_010a3f84);
+                        _strcpy_s_00ec65a6(message11, 255, str_AudioCoundNotCreateDSoundBufferDSERR_010a3f84);
                         break;
                     case 0x887800aa:
-                        FUN_00ec65a6(message11, 255, DAT_010a3f48);
+                        _strcpy_s_00ec65a6(message11, 255, str_AudioCoundNotCreateDSoundBufferDSERR_010a3f48);
                         break;
                     case 0x80004001:
-                        FUN_00ec65a6(message11, 255, DAT_010a3f0c);
+                        _strcpy_s_00ec65a6(message11, 255, str_AudioCoundNotCreateDSoundBufferDSERR);
                         break;
                     default:
-                        FUN_00ec65a6(message11, 255, DAT_010a3ed0);
+                        _strcpy_s_00ec65a6(message11, 255, str_AudioCoundNotCreateDSoundBuffer);
                         break;
                     }
                     Warning_005b5e40(message11);
@@ -6668,25 +6685,25 @@ void __thiscall AudioBuffer::BSWin32GameSound_Copy(AudioBuffer* apSource, bool n
                     copySize_2 = m_bufferBytes;
                     copySrc7 = src7;
                     copyDst7 = dst44_2;
-                    FUN_00ec44d0(copyDst7, copySrc7, copySize_2);
+                    _memmove_00ec44d0(copyDst7, copySrc7, copySize_2);
                     source0->m_buffer->Unlock(src7, src1Bytes2, src3, src2Bytes3);
                 }
                 m_duplicate->Unlock(dst44_2, temp3, dst32, dst2Bytes3);
-                m_duplicate->QueryInterface(&DAT_01100f94, (void**)&m_buffer);
+                m_duplicate->QueryInterface(&g_IID_SndBuffer8_01100f94, (void**)&m_buffer);
                 if (m_buffer != 0)
                 {
                     flags2_2 = m_flags;
                     if ((flags2_2 & 2) != 0)
                     {
-                        m_buffer->QueryInterface(&DAT_01100fb4, (void**)&m_iBufferSize);
+                        m_buffer->QueryInterface(&g_IID_Snd3DBuffer_01100fb4, (void**)&m_iBufferSize);
                         if (m_iBufferSize != 0)
-                            m_iBufferSize->SetValue(DAT_010a3dcc, 1);
+                            m_iBufferSize->SetValue(g_fSndMinDistance_010a3dcc, 1);
                     }
                 }
                 if (((unsigned char)(((source0->m_flags & 0x4000000) || (source0->m_flags & 0x2000000)) ? 1 : 0)) &&
                     source0->m_copyState != 0)
                 {
-                    allocatedCopy4 = DAT_011f6238.Game_DoHeapAlloc(36);
+                    allocatedCopy4 = g_memoryManager_011f6238_2.Game_DoHeapAlloc(36);
                     m_copyState = (CopyState*)allocatedCopy4;
                     m_copyState->byteCount = source0->m_copyState->byteCount;
                     m_copyState->thirdSize = source0->m_copyState->thirdSize;
@@ -6695,31 +6712,31 @@ void __thiscall AudioBuffer::BSWin32GameSound_Copy(AudioBuffer* apSource, bool n
                     m_copyState->idle = 0;
                     m_copyState->active = 0;
                     allocSize7 = m_copyState->byteCount;
-                    temp3c = DAT_011f6238.Game_DoHeapAlloc(allocSize7);
+                    temp3c = g_memoryManager_011f6238_2.Game_DoHeapAlloc(allocSize7);
                     m_copyState->bytes = temp3c;
                     valueX = m_copyState->segmentSize;
-                    allocatedSegments5 = DAT_011f6238.Game_DoHeapAlloc(valueX);
+                    allocatedSegments5 = g_memoryManager_011f6238_2.Game_DoHeapAlloc(valueX);
                     m_copyState->segments = allocatedSegments5;
                     local14 = m_copyState->thirdSize;
-                    allocatedThird6 = DAT_011f6238.Game_DoHeapAlloc(local14);
+                    allocatedThird6 = g_memoryManager_011f6238_2.Game_DoHeapAlloc(local14);
                     m_copyState->third = allocatedThird6;
                     {
                         local35 = m_copyState->byteCount;
                         copySrc_ = source0->m_copyState->bytes;
                         copyDst_ = m_copyState->bytes;
-                        FUN_00ec44d0(copyDst_, copySrc_, local35);
+                        _memmove_00ec44d0(copyDst_, copySrc_, local35);
                     }
                     {
                         local40 = m_copyState->segmentSize;
                         copySrc2_2 = source0->m_copyState->segments;
                         local37 = m_copyState->segments;
-                        FUN_00ec44d0(local37, copySrc2_2, local40);
+                        _memmove_00ec44d0(local37, copySrc2_2, local40);
                     }
                     {
                         local78 = m_copyState->thirdSize;
                         local69 = source0->m_copyState->third;
                         local49 = m_copyState->third;
-                        FUN_00ec44d0(local49, local69, local78);
+                        _memmove_00ec44d0(local49, local69, local78);
                     }
                 }
                 m_uiContentCount = 0;
@@ -6731,18 +6748,18 @@ void __thiscall AudioBuffer::BSWin32GameSound_Copy(AudioBuffer* apSource, bool n
     }
 }
 
-namespace fnv_00afdda0 {
+namespace fnv_FileFinder_AddPath {
 struct MemoryAllocator
 {
     void* Game_DoHeapAlloc(unsigned int);
 };
-extern MemoryAllocator DAT_011f6238;
+extern MemoryAllocator g_memoryManager_011f6238_2;
 struct PathList
 {
-    unsigned int FUN_007cb2e0(char*&);
+    unsigned int AddUninitialized(char*&);
     void FileFinder_AddPath(const char* path);
 };
-// Copies path into a new allocated buffer, appending a backslash if it lacks one, and passes the buffer to FUN_007cb2e0.
+// Copies path into a new allocated buffer, appending a backslash if it lacks one, and passes the buffer to AddUninitialized.
 // @fnv 0x00afdda0
 // src: COMMUNITY 0x00afdda0
 // pdb: FileFinder::_AddPath | FileFinder.obj | retail, object-file run extension, low
@@ -6756,7 +6773,7 @@ void PathList::FileFinder_AddPath(const char* path)
         size_t length = _strlen(path);
         bool appendSlash = path[length - 1] != 0x5c;
         size_t allocationSize = _strlen(path) + appendSlash + 1;
-        char* buf = (char*)DAT_011f6238.Game_DoHeapAlloc(allocationSize);
+        char* buf = (char*)g_memoryManager_011f6238_2.Game_DoHeapAlloc(allocationSize);
         char* copyBuffer = buf;
         char* buffer = copyBuffer;
         _strcpy_s(buffer, allocationSize, path);
@@ -6765,55 +6782,55 @@ void PathList::FileFinder_AddPath(const char* path)
             copyBuffer[length] = 0x5c;
             copyBuffer[length + 1] = 0;
         }
-        FUN_007cb2e0(copyBuffer);
+        AddUninitialized(copyBuffer);
         {
             int ReportDiagnostic, unused1, unused2;
         }
     }
 }
-}  // namespace fnv_00afdda0
+}  // namespace fnv_FileFinder_AddPath
 
-struct FUN_00aea020_cls
+struct BSWin32Audio_Create_Class
 {
     int unk00;
-    FUN_00aea020_cls();
-    ~FUN_00aea020_cls();
+    BSWin32Audio_Create_Class();
+    ~BSWin32Audio_Create_Class();
 };
 
-extern BSAudio* DAT_011f6d98;
+extern BSAudio* audioInstance_011f6d98;
 
-// Constructs a function-local static object once and stores its address in DAT_011f6d98.
+// Constructs a function-local static object once and stores its address in audioInstance_011f6d98.
 // @fnv 0x00aea020
 // src: COMMUNITY 0x00aea020
 // pdb: BSAudio::QCreate | BSAudio_Xenon.obj | debug, call graph, low
 void __cdecl BSWin32Audio_Create()
 {
-    static FUN_00aea020_cls obj;
-    DAT_011f6d98 = (BSAudio*)&obj;
+    static BSWin32Audio_Create_Class obj;
+    audioInstance_011f6d98 = (BSAudio*)&obj;
 }
 
-struct FUN_00af33f0
+struct ConstructBSMsgDialogSystemUtility_Class
 {
     void* vtbl;
     int x;
-    FUN_00af33f0();
-    ~FUN_00af33f0();
+    ConstructBSMsgDialogSystemUtility_Class();
+    ~ConstructBSMsgDialogSystemUtility_Class();
 };
 
-// Returns a pointer to a static instance of FUN_00af33f0, creating it on first call.
+// Returns a pointer to a static instance of ConstructBSMsgDialogSystemUtility_Class, creating it on first call.
 // @fnv 0x00af3020
-// src: COMMUNITY 0x00af3020
+// src: XBOX_RETAIL_PDB 0x00af3020
 // pdb: BSMsgDialogSystemUtility::QInstance | BSMsgDialogSystemUtility_Xenon.obj | retail, upstream name already matches, high
 void* __cdecl BSMsgDialogSystemUtility_QInstance()
 {
-    static FUN_00af33f0 instance;
+    static ConstructBSMsgDialogSystemUtility_Class instance;
     return &instance;
 }
 
 namespace Worker114 {
-struct FUN_00ae9360_Base
+struct BSGameSound_Base
 {
-    virtual ~FUN_00ae9360_Base();
+    virtual ~BSGameSound_Base();
     unsigned int unk004;
     unsigned int unk008;
     unsigned int unk00c;
@@ -6852,14 +6869,14 @@ struct FUN_00ae9360_Base
     unsigned int unk18c;
     unsigned int unk190;
     unsigned int unk194;
-    FUN_00ae9360_Base();
+    BSGameSound_Base();
 };
 }
 struct Allocate114
 {
     void* Game_DoHeapAlloc(unsigned int);
 };
-struct FUN_00aeac20 : Worker114::FUN_00ae9360_Base
+struct BSWin32GameSound : Worker114::BSGameSound_Base
 {
     unsigned int unk198;
     unsigned int unk19c;
@@ -6900,12 +6917,13 @@ struct FUN_00aeac20 : Worker114::FUN_00ae9360_Base
     float position218[sizeof(NiPoint3) / sizeof(float)];
     unsigned char flag224;
     unsigned int unk228, unk22c;
-    FUN_00aeac20(const char* name);
-    virtual ~FUN_00aeac20();
+    BSWin32GameSound(const char* name);
+    virtual ~BSWin32GameSound();
 };
 // Initializes the object by copying name into fileName, zeroing fields, allocating 0x12 bytes, and setting default values for unk20e through unk214.
 // @fnv 0x00aeac20
-FUN_00aeac20::FUN_00aeac20(const char* name)
+// src: GUESS 0x00aeac20 (confidence: medium)
+BSWin32GameSound::BSWin32GameSound(const char* name)
 {
     if (name)
     {
@@ -6945,7 +6963,7 @@ extern "C" int __cdecl _makepath_s(char* result, unsigned int resultSize, const 
                                    const char* filename, const char* extension);
 extern unsigned int g_uiMatchFlags;
 // @fnv 0x00af4070
-// src: COMMUNITY 0x00af4070
+// src: XBOX_RETAIL_PDB 0x00af4070
 // pdb: WildCard::MakeString | WildCard.obj | retail, upstream name already matches, high
 // pdb params: apDest, apSrc
 // pdb locals: dir, drive, ext, fname
@@ -6984,7 +7002,7 @@ struct SystemFileWriter : Win32ReadFile
 };
 // Writes len bytes from buf to hFile via WriteFile, mapping GetLastError codes to 0-4 and storing bytes written in outRead on success.
 // @fnv 0x00afede0
-// src: XBOX_PDB 0x00afede0
+// src: XBOX_RETAIL_PDB 0x00afede0
 // pdb: BSSystemFile::DoWrite | BSSystemFile_Xenon.obj | retail, upstream name already matches, high
 // pdb params: apvBuffer, auiBytes, auiWrite
 // pdb locals: dwResult, dwError, dwBytesToWrite, eResult, dwBytesWrite

@@ -88,7 +88,7 @@ public:
     template <class Target>
     static void __cdecl UpdateControllersForTarget(Target* target);
 
-    int FUN_00441110();
+    int GetMinLevel_00441110();
     NiControllerSequence* NiControllerManager_GetSequenceByName(const NiFixedString& name);
     bool __thiscall DontDoUpdate(float value);
     void BSShaderPPLightingProperty_SetLandscapeTextureSet(int aiIndex, void* apTexSet);

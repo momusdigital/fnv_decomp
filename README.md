@@ -1,23 +1,50 @@
-# FNV decompilation
+# FNV64
 
-The decompilation of FNV, the Steam release for PC (version 1.4.0.525): C++ source code rebuilt function by function
-from the game's executable. Built with the compilers the game was built with, every function listed in
-`build/units.json` compiles to the same bytes as the original.
+FNV64 is a community project to port **Fallout: New Vegas** to native x64 on Windows. The repository has two build paths.
 
-The project was spearheaded on [fnvdecomp.com](https://fnvdecomp.com), where a frozen version of the community
-project stays online.
+| Build | Purpose |
+| --- | --- |
+| [Native x64 port](x64-port/README.md) | Develop and verify the new executable in small pieces. Uses assets directly from an installed copy of the game. |
+| [x86 reference](#what-this-is-and-what-it-is-not) | Reconstruct the Steam 1.4.0.525 executable function by function. The byte-match build anchors comparisons of layout and behavior. |
 
-- **What it is for.** The modding community has kept working on FNV for more than a decade. This repository is meant
-  for that community: for research, modding and game preservation.
-- **Not a way around buying the game.** It is not meant to replace owning the game and must not be used to play or
-  share it without a copy of your own.
-- **Source code only.** It contains no game files, no assets, no executables and nothing you can play, and nothing
-  of the game is distributed here.
-- **You need the game.** To use any of this you need to own the Steam version of FNV (1.4.0.525).
-- **Public domain (CC0).** The contributors' own work here is dedicated to the public domain under CC0 1.0: use it as
-  you see fit. That covers only what the contributors wrote, never the game itself; see [Legal](#legal).
-- **Trademarks** belong to their holders, listed under [Legal](#legal). This project is not affiliated with or
-  endorsed by any of them.
+## Where the port stands
+
+The x64 executable is a diagnostic build. It reads retail GOG archives and plugins, resolves winning FormIDs and settings, inspects supported NIF nodes, and reads and checks sections of existing saves. It also exercises native memory and ownership code. The x86 comparison drivers check parts of the port against the reference, including path handling, ray intersections, scratch allocation, and random number generation.
+
+Gameplay, full save restoration, rendering and audio integration, and native plugin support are still in development. The [progress tracker](x64-port/STATUS.md) records verified milestones and the work that remains.
+
+## Development environment (Nix)
+
+The repository carries a dev flake for the parts that do not need Windows, and for the native i386 reference build.
+
+```sh
+nix develop                 # host toolchain: cmake, clang, gcc, debuggers, linters
+nix develop .#i686          # the pinned i686 reference toolchain (same as linux/shell.sh)
+nix run .#portable-tests    # run the x64 unit tests that work without windows.h
+nix run .#reference-smoke   # build and run the Win32 compatibility smoke test
+nix flake check             # both of the above, as checks
+nix fmt .                   # alejandra
+```
+
+`direnv allow` picks the default shell up automatically. The flake is not a substitute for the Windows build: the
+full `fnv64_x64` target still needs MSVC, and the flake does not build it.
+
+## Run the x64 diagnostic
+
+Use Windows with Visual Studio 2022 Build Tools (Desktop development with C++) and CMake. From the repository root:
+
+```powershell
+cmake -S x64-port -B x64-port/build -A x64
+cmake --build x64-port/build --config Release
+ctest --test-dir x64-port/build -C Release --output-on-failure
+./x64-port/launch.ps1 -DataDir 'D:\GOG Games\Fallout New Vegas\Data'
+```
+
+Replace the example path with your installed game's Data directory. The [x64 guide](x64-port/README.md) lists the inspection commands, log locations, and crash diagnostics. The [differential test guide](x64-port/tests/differential/README.md) explains how to compare against the x86 reference.
+
+## Project scope and license
+
+The repository contains source, tooling, and documentation. Use your own game installation for the original files. The community reference originated at [fnvdecomp.com](https://fnvdecomp.com). Original FNV64 contributions are dedicated to the public domain under [CC0 1.0](LICENSE). Third-party code retains its own licenses. See [Legal](#legal) for details.
 
 ## Contributing
 
@@ -48,10 +75,10 @@ What to expect:
 - **Fails:** anything that changes what a function compiles to. The check lists the functions that differ by
   address; see what differs with your own copy of the game:
   `python3 tools/build_and_match.py --image <your FalloutNV.exe> --only <unit>`.
-- **Needs a maintainer:** changes outside `src/`, `include/`, `build/units.json` and Markdown files (the tools, the
-  workflow), and changes to `build/units.json` beyond what "Changing the build recipe" allows. The check fails on
-  these and nobody can merge them, so open an issue instead. Changes to the tools, the workflow and `LICENSE` are made
-  by the repository owner; tool changes are verified against the game.
+- **Needs a maintainer:** changes outside `src/`, `include/`, `x64-port/`, `build/units.json` and Markdown files (the
+  tools, the workflow, `.gitignore`), and changes to `build/units.json` beyond what "Changing the build recipe" allows.
+  The check fails on these and nobody can merge them, so open an issue instead. Changes to the tools, the workflow and
+  `LICENSE` are made by the repository owner; tool changes are verified against the game.
 
 ### Review and merging
 

@@ -140,7 +140,7 @@ class RenderStateManager
     RenderStateEntry states[256];
 };
 
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* g_pkRenderer_011f9508;
 
 // @fnv 0x00b98610
 // src: COMMUNITY 0x00b98610
@@ -212,7 +212,7 @@ void BSRenderState_RestoreState(int state, int value)
         BSRenderState_RestoreDepthBias(value);
         break;
     default:
-        RenderStateManager* manager = reinterpret_cast<RenderStateManager*>(static_cast<NiDX9Renderer*>(DAT_011f9508)->pRenderState);
+        RenderStateManager* manager = reinterpret_cast<RenderStateManager*>(static_cast<NiDX9Renderer*>(g_pkRenderer_011f9508)->pRenderState);
         manager->SetRenderState(state, manager->states[state].savedValue, 0, 0);
         break;
     }

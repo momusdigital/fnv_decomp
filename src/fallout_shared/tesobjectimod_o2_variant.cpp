@@ -21,7 +21,7 @@
 
 struct B1
 {
-    virtual void AdjustThisAndForward_0051a680(unsigned int);
+    virtual void ForwardItemModModelVirtual4(unsigned int);
     int unk04;
     int unk08;
     int unk0c;
@@ -40,7 +40,7 @@ struct B1
 
 struct B2
 {
-    virtual void AdjustThisAndForward_0051a680(unsigned int);
+    virtual void ForwardItemModModelVirtual4(unsigned int);
 };
 
 struct Derived : B1, B2
@@ -48,7 +48,7 @@ struct Derived : B1, B2
     Derived();
 // @fnv 0x0051a680
 // src: GUESS 0x0051a680 (confidence: low)
-    virtual void AdjustThisAndForward_0051a680(unsigned int);
+    virtual void ForwardItemModModelVirtual4(unsigned int);
 };
 
 Derived::Derived()

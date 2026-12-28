@@ -7,7 +7,7 @@
 #include "../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../include/hkThreadMemory.h"
 
-struct FUN_00d0b1e0
+struct hkBaseObject
 {
     void* unk00;
     unsigned short unk04;
@@ -17,13 +17,13 @@ struct FUN_00d0b1e0
     int unk10;
     struct Base
     {
-        void FUN_00d0b0d0();
+        void hkpEndOfStepCallbackUtil_Class();
     };
-    FUN_00d0b1e0(int flags);
+    hkBaseObject(int flags);
 };
-extern int DAT_0102e388;
-extern int DAT_010cb1e4;
-extern int DAT_010cb1c4;
+extern int hkBaseObject_vtable;
+extern int hkpConstraintListener_vtable;
+extern int hkpWorldDeletionListener_vtable;
 extern "C" void* __cdecl hkMemoryRouter_getInstance();
 struct CallbackInterface
 {
@@ -38,13 +38,14 @@ struct Manager
 };
 // Initializes the object's base subobject and pointers, then if flags bit 0 is set calls callback on the manager's interface with this and unk04.
 // @fnv 0x00d0b1e0
+// src: EXE 0x00d0b1e0
 // pdb: hkpCollisionCallbackUtil::`scalar deleting destructor' | hkpCollisionCallbackUtil.obj | retail, vtable slot, high
-FUN_00d0b1e0::FUN_00d0b1e0(int flags)
+hkBaseObject::hkBaseObject(int flags)
 {
-    ((Base*)((char*)this + 0x14))->FUN_00d0b0d0();
-    unk0c = &DAT_010cb1c4;
-    unk08 = &DAT_010cb1e4;
-    unk00 = &DAT_0102e388;
+    ((Base*)((char*)this + 0x14))->hkpEndOfStepCallbackUtil_Class();
+    unk0c = &hkpWorldDeletionListener_vtable;
+    unk08 = &hkpConstraintListener_vtable;
+    unk00 = &hkBaseObject_vtable;
     if (flags & 1)
     {
         Manager* manager = (Manager*)hkMemoryRouter_getInstance();
@@ -64,17 +65,17 @@ struct OuterRefHolder
     int unk04;
     int unk08;
 
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct SubEntry
 {
     int unk00;
 
-    void ClearValue_Thunk_00d9e280(CallbackTarget* apTarget);
+    void ClearValue_Thunk(CallbackTarget* apTarget);
 };
 
-struct FUN_00d0ae30_cls
+struct hkpCollisionCallbackUtil_View
 {
     int unk00;
     int unk04;
@@ -84,29 +85,29 @@ struct FUN_00d0ae30_cls
 };
 
 // @fnv 0x00d0ae30
-// src: HAVOK_LIB 0x00d0ae30
+// src: XBOX_RETAIL_PDB 0x00d0ae30
 // pdb: hkpCollisionCallbackUtil::worldDeletedCallback | hkpCollisionCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world
-void FUN_00d0ae30_cls::hkpCollisionCallbackUtil_worldDeletedCallback(CallbackTarget* world)
+void hkpCollisionCallbackUtil_View::hkpCollisionCallbackUtil_worldDeletedCallback(CallbackTarget* world)
 {
-    m_08.ClearValue_Thunk_00d9e280(world);
+    m_08.ClearValue_Thunk(world);
     world->hkpWorld_removeConstraintListener(((char*)this - 0xc) != 0 ? (char*)this - 4 : 0);
     world->hkpWorld_removeWorldDeletionListener(((char*)this - 0xc) != 0 ? (char*)this : 0);
-    ((OuterRefHolder*)((char*)this - 0xc))->FUN_00c905b0();
+    ((OuterRefHolder*)((char*)this - 0xc))->hkReferencedObject_removeReference();
 }
 
-extern int DAT_010cb1e4;
-extern int DAT_010cb1c4;
-extern int DAT_010cd33c;
-extern int DAT_010cd31c;
-extern int DAT_010cd30c;
+extern int hkpConstraintListener_vtable;
+extern int hkpWorldDeletionListener_vtable;
+extern int hkpCollisionCallbackUtil_vtable_010cd33c;
+extern int hkpCollisionCallbackUtil_vtable_010cd31c;
+extern int hkpCollisionCallbackUtil_vtable;
 
-struct FUN_00d0b180_sub
+struct Initialize_sub
 {
-    void FUN_00d9e860();
+    void ConstructEndOfStepCallbackUtil();
 };
 
-struct FUN_00d0b180_cls
+struct Initialize_Class
 {
     void* unk00;
     unsigned short unk04;
@@ -114,31 +115,31 @@ struct FUN_00d0b180_cls
     void* unk08;
     void* unk0c;
     int unk10;
-    FUN_00d0b180_sub unk14;
-    FUN_00d0b180_cls* Initialize();
+    Initialize_sub unk14;
+    Initialize_Class* Initialize();
 };
 
-// Sets the object's fields to point at the given globals, sets unk06 and unk10 to 1, calls FUN_00d9e860 on unk14, and returns this.
+// Sets the object's fields to point at the given globals, sets unk06 and unk10 to 1, calls ConstructEndOfStepCallbackUtil on unk14, and returns this.
 // @fnv 0x00d0b180
 // pdb: hkpCollisionCallbackUtil::hkpCollisionCallbackUtil | hkpCollisionCallbackUtil.obj | retail, object-file run extension, low
-FUN_00d0b180_cls* FUN_00d0b180_cls::Initialize()
+Initialize_Class* Initialize_Class::Initialize()
 {
     *(volatile unsigned short*)&unk06 = 1;
-    *(void* volatile*)&unk08 = &DAT_010cb1e4;
-    *(void* volatile*)&unk0c = &DAT_010cb1c4;
-    FUN_00d0b180_sub* sub = &unk14;
-    unk00 = &DAT_010cd33c;
-    unk08 = &DAT_010cd31c;
-    unk0c = &DAT_010cd30c;
+    *(void* volatile*)&unk08 = &hkpConstraintListener_vtable;
+    *(void* volatile*)&unk0c = &hkpWorldDeletionListener_vtable;
+    Initialize_sub* sub = &unk14;
+    unk00 = &hkpCollisionCallbackUtil_vtable_010cd33c;
+    unk08 = &hkpCollisionCallbackUtil_vtable_010cd31c;
+    unk0c = &hkpCollisionCallbackUtil_vtable;
     unk10 = 1;
-    sub->FUN_00d9e860();
+    sub->ConstructEndOfStepCallbackUtil();
     return this;
 }
 
 #include <windows.h>
 extern "C" void _ReadWriteBarrier(void);
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
 unsigned __int64 __cdecl __rdtsc(void);
 
@@ -181,9 +182,9 @@ struct Params
 extern "C" void __cdecl hkpWorldCallbackUtil_fireContactConstraintAddedCallback(void* obj, Data* event);
 extern "C" void __cdecl hkpEntityCallbackUtil_fireContactConstraintAddedCallback(void* entity, Data* event);
 
-// Records a profiler tick, then if pObj->v20() is 11 calls DispatchCollisionEvents once and FUN_00cfffb0 twice with a Data record, and records an end tick.
+// Records a profiler tick, then if pObj->v20() is 11 calls DispatchCollisionEvents once and fireContactConstraintAddedCallback twice with a Data record, and records an end tick.
 // @fnv 0x00d0ae80
-// src: XBOX_PDB 0x00d0ae80
+// src: XBOX_RETAIL_PDB 0x00d0ae80
 // pdb: hkpCollisionCallbackUtil::constraintAddedCallback | hkpCollisionCallbackUtil.obj | retail, string-set bridge, high
 // pdb params: constraint
 // pdb locals: event
@@ -195,7 +196,7 @@ void __stdcall hkpCollisionCallbackUtil_constraintAddedCallback(Params* constrai
     Data& data = *(Data*)dataStorage;
     volatile DWORD tickEnter;
     {
-        hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(DAT_0126835c);
+        hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(g_pMonitorStream_0126835c);
         if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
         {
             hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -225,7 +226,7 @@ void __stdcall hkpCollisionCallbackUtil_constraintAddedCallback(Params* constrai
 
     volatile DWORD tickExit;
     {
-        hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(DAT_0126835c);
+        hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(g_pMonitorStream_0126835c);
         if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
         {
             hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -240,7 +241,7 @@ void __stdcall hkpCollisionCallbackUtil_constraintAddedCallback(Params* constrai
 
 extern DWORD hkMonitorStreamTls;
 
-static inline void S_00d0af60_Timer(const char* name)
+static inline void constraintRemovedCallback_Timer(const char* name)
 {
     hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(hkMonitorStreamTls);
     if (s->m_end.m_storage < s->m_capacityMinus16.m_storage)
@@ -254,7 +255,7 @@ static inline void S_00d0af60_Timer(const char* name)
     }
 }
 
-struct S_00d0af60_Shape
+struct hkpCollisionCallbackUtil_Shape
 {
     virtual void v00();
     virtual void v04();
@@ -268,76 +269,76 @@ struct S_00d0af60_Shape
     void* hkpSimpleContactConstraintData_getSimpleConstraintContactMgr();
 };
 
-struct S_00d0af60_Entity
+struct hkpCollisionCallbackUtil_Entity
 {
     int unk0;
     int unk4;
     void* unk8;
 };
 
-struct S_00d0af60_Input
+struct hkpCollisionCallbackUtil_Input
 {
     int unk0;
     int unk4;
     int unk8;
-    S_00d0af60_Shape* unkC;
+    hkpCollisionCallbackUtil_Shape* unkC;
     int unk10;
-    S_00d0af60_Entity* unk14;
-    S_00d0af60_Entity* unk18;
+    hkpCollisionCallbackUtil_Entity* unk14;
+    hkpCollisionCallbackUtil_Entity* unk18;
 };
 
 void hkpWorldCallbackUtil_fireContactConstraintRemovedCallback(void*, Data*);
-void hkpEntityCallbackUtil_fireContactConstraintRemovedCallback(S_00d0af60_Entity*, Data*);
+void hkpEntityCallbackUtil_fireContactConstraintRemovedCallback(hkpCollisionCallbackUtil_Entity*, Data*);
 
-// Between two profiler timers, if the shape's type is 11, builds an event and calls FUN_00d00de0 with a->unk8, then FUN_00d00060 for each entity.
+// Between two profiler timers, if the shape's type is 11, builds an event and calls fireContactConstraintRemovedCallback with a->unk8, then fireContactConstraintRemovedCallback for each entity.
 // @fnv 0x00d0af60
-// src: XBOX_PDB 0x00d0af60
+// src: XBOX_RETAIL_PDB 0x00d0af60
 // pdb: hkpCollisionCallbackUtil::constraintRemovedCallback | hkpCollisionCallbackUtil.obj | retail, string-set bridge, high
 // pdb params: constraint
 // pdb locals: event
-void __stdcall hkpCollisionCallbackUtil_constraintRemovedCallback(S_00d0af60_Input* constraint)
+void __stdcall hkpCollisionCallbackUtil_constraintRemovedCallback(hkpCollisionCallbackUtil_Input* constraint)
 {
-    S_00d0af60_Timer("TtCollLfUtil");
-    S_00d0af60_Shape* shape = constraint->unkC;
+    constraintRemovedCallback_Timer("TtCollLfUtil");
+    hkpCollisionCallbackUtil_Shape* shape = constraint->unkC;
     if (shape->getType() == 11)
     {
         unsigned int eventStorage[sizeof(Data) / sizeof(unsigned int)];
         Data& ev = *(Data*)eventStorage;
         void* obj = shape->hkpSimpleContactConstraintData_getSimpleConstraintContactMgr();
-        S_00d0af60_Entity* a = constraint->unk14;
-        S_00d0af60_Entity* b = constraint->unk18;
+        hkpCollisionCallbackUtil_Entity* a = constraint->unk14;
+        hkpCollisionCallbackUtil_Entity* b = constraint->unk18;
         *(void**)&ev.uiSubCategoryID = obj;
         ev.eReqSkill = (ActorValue::Index)2;
-        *(S_00d0af60_Entity**)&ev.iReqSkillLevel = a;
-        *(S_00d0af60_Entity**)&ev.uiCategoryID = b;
+        *(hkpCollisionCallbackUtil_Entity**)&ev.iReqSkillLevel = a;
+        *(hkpCollisionCallbackUtil_Entity**)&ev.uiCategoryID = b;
         hkpWorldCallbackUtil_fireContactConstraintRemovedCallback(a->unk8, &ev);
         ev.eReqSkill = (ActorValue::Index)0;
         hkpEntityCallbackUtil_fireContactConstraintRemovedCallback(a, &ev);
         ev.eReqSkill = (ActorValue::Index)1;
         hkpEntityCallbackUtil_fireContactConstraintRemovedCallback(b, &ev);
     }
-    S_00d0af60_Timer("Et");
+    constraintRemovedCallback_Timer("Et");
 }
 
 // sub ecx,8; jmp target: MSVC adjustor thunk for the SecondaryBase slot of a
 // class deriving from two bases; PrimaryBase is 8 bytes (vptr + one int).
 struct AdjPrimaryBase
 {
-    virtual void AdjustThisAndForward_00d0b1c0();
+    virtual void hkpConstraintListener_ScalarDeletingDestructor();
     int unk04;
 };
 
 struct AdjSecondaryBase
 {
-    virtual void AdjustThisAndForward_00d0b1c0();
+    virtual void hkpConstraintListener_ScalarDeletingDestructor();
 };
 
 struct AdjDerived : AdjPrimaryBase, AdjSecondaryBase
 {
     AdjDerived();
 // @fnv 0x00d0b1c0
-// src: GUESS 0x00d0b1c0 (confidence: low)
-    virtual void AdjustThisAndForward_00d0b1c0();
+// src: EXE 0x00d0b1c0
+    virtual void hkpConstraintListener_ScalarDeletingDestructor();
 };
 
 AdjDerived::AdjDerived()
@@ -347,21 +348,22 @@ AdjDerived::AdjDerived()
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0xc).
 struct PrimaryBase
 {
-    virtual void FUN_00d0b1d0();
+    virtual void hkpWorldDeletionListener_ScalarDeletingDestructor();
     int unk04;
     int unk08;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00d0b1d0();
+    virtual void hkpWorldDeletionListener_ScalarDeletingDestructor();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d0b1d0
-    virtual void FUN_00d0b1d0();
+// src: EXE 0x00d0b1d0
+    virtual void hkpWorldDeletionListener_ScalarDeletingDestructor();
 };
 
 Derived::Derived()
@@ -373,7 +375,7 @@ struct hkMemory
     virtual void* allocateChunk(int size);
 };
 
-namespace fnv_00d0b040 {
+namespace fnv_addCollisionCallbackUtil {
 struct SubObj
 {
     void __thiscall PassObjectToTarget(void* obj);
@@ -403,7 +405,7 @@ struct TargetClass
 
 // Increments the reference count of m_pCallbackData if present, otherwise allocates a 0x4c chunk, initializes it, and wires it into the object.
 // @fnv 0x00d0b040
-// src: HAVOK_LIB 0x00d0b040
+// src: XBOX_RETAIL_PDB 0x00d0b040
 // pdb: hkpCollisionCallbackUtil::addCollisionCallbackUtil | hkpCollisionCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world
 // pdb locals: assertBuf, ostr
@@ -426,4 +428,4 @@ void __cdecl hkpCollisionCallbackUtil_addCollisionCallbackUtil(TargetClass* worl
     world->hkpWorld_addConstraintListener(util ? &util->field_08 : 0);
     util->field_14.PassObjectToTarget(world);
 }
-}  // namespace fnv_00d0b040
+}  // namespace fnv_addCollisionCallbackUtil

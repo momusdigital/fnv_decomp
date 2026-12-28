@@ -4,11 +4,11 @@
 
 #include "tesgrass_decls.h"
 #include <malloc.h>
-struct FUN_005081b0_shell
+struct GetFloatAtOffset58_Class
 {
     float GetFloatAtOffset58();
 };
-struct FUN_00509aa0_shell : TESGrass
+struct TESGrass_GetMaxSlopeDegrees_Class : TESGrass
 {
     unsigned char TESGrass_GetMaxSlopeDegrees();
 };
@@ -18,56 +18,56 @@ struct TESGrass_shell
     unsigned short m_4c;
     void TESGrass_SetDistanceFromWaterLevel(unsigned short state);
 };
-struct FUN_00509bb0_shell
+struct IsFlag2Set_Class
 {
     char _pad[0x64];
     char m_flags;
     bool IsFlag2Set();
 };
-struct FUN_00509bd0_shell
+struct SetFlag2_Class
 {
     char pad[0x64];
     char m_64;  // +0x64
     void __thiscall SetFlag2(bool value);
 };
-struct FUN_00509c20_shell
+struct IsFlag4Set_Class
 {
     bool IsFlag4Set();
 };
-struct FUN_00509c90_shell
+struct DestroyIfFlagged_Class
 {
-    void FUN_00509cc0();
+    void TESGrass_View();
     void* DestroyIfFlagged(unsigned int flags);
 };
-struct FUN_00509d30_shell
+struct TESGrass_SetDensity_Class
 {
     char field_48;
     bool TESGrass_SetDensity(unsigned char a);
 };
-struct FUN_00509d60_class
+struct TESGrass_SetMinSlopeDegrees_Class
 {
     bool TESGrass_SetMinSlopeDegrees(unsigned char value);
 };
-struct FUN_00509da0_shell
+struct SetSlope_Class
 {
     char pad_49[0x49];
     unsigned char byte_49;
     unsigned char byte_4a;
     bool SetSlope(unsigned char slope);
 };
-struct FUN_0068a830_shell
+struct GetGrass_Class
 {
     TESGrass* GetGrass();
 };
-struct FUN_006fe520_shell
+struct GetByteAtOffset48_Class
 {
     char GetByteAtOffset48();
 };
-struct FUN_009cdac0_shell
+struct GetField60Float_Class
 {
     float GetField60Float();
 };
-struct FUN_009d1b50_shell
+struct GetField54Float_Class
 {
     float GetField54Float();
 };
@@ -79,7 +79,7 @@ struct FUN_009d1b50_shell
 // primary base, 0x30) and tail-jumps to the derived override.
 struct PrimaryBase
 {
-    virtual void* FUN_0050a590(unsigned int flags);
+    virtual void* ForwardGrassModelSlot4(unsigned int flags);
     int unk04;
     int unk08;
     int unk0C;
@@ -95,14 +95,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void* FUN_0050a590(unsigned int flags);
+    virtual void* ForwardGrassModelSlot4(unsigned int flags);
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x0050a590
-    virtual void* FUN_0050a590(unsigned int flags);
+// src: GUESS 0x0050a590 (confidence: low)
+    virtual void* ForwardGrassModelSlot4(unsigned int flags);
 };
 
 Derived::Derived()

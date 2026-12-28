@@ -13,36 +13,36 @@ struct B2_4fe
     virtual ~B2_4fe();
     unsigned char pad[0x1c];
 };
-struct FUN_00511950 : public TESForm, public B2_4fe
+struct TESObjectANIO_View : public TESForm, public B2_4fe
 {
     int pAnim;
-    FUN_00511950();
-    virtual ~FUN_00511950();
+    TESObjectANIO_View();
+    virtual ~TESObjectANIO_View();
 };
 void operator delete(void*);
-struct FUN_005119e0_obj
+struct Destroy_Class
 {
-    void FUN_00511a10();
+    void TESObjectANIO_Destruct();
     void* Destroy(unsigned int flags);
 };
-struct FUN_004855a0
+struct StartForm_Class
 {
     void __thiscall M();
 };
-struct FUN_00485680
+struct CloseForm_Class
 {
     void __thiscall M();
 };
-struct S_0048a520
+struct TESModelTextureSwap_View
 {
     void __thiscall ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct _ref_0084e3a0_t
+struct GetFormID_ref_t
 {
-    unsigned int __thiscall _ref_0084e3a0();
+    unsigned int __thiscall GetFormID_0084e3a0();
 };
-unsigned int __cdecl _FUN_00485910(unsigned int, unsigned int);
-struct FUN_00511d10_shell
+unsigned int __cdecl AddChunk(unsigned int, unsigned int);
+struct Save_Class
 {
     void __thiscall TESObjectANIO_Save();
 };
@@ -51,7 +51,7 @@ struct FUN_00511d10_shell
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x18).
 struct PrimaryBase
 {
-    virtual void FUN_00511e30();
+    virtual void ForwardAnimObjectModelVirtual4();
     int unk04;
     int unk08;
     int unk0C;
@@ -61,14 +61,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00511e30();
+    virtual void ForwardAnimObjectModelVirtual4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00511e30
-    virtual void FUN_00511e30();
+// src: GUESS 0x00511e30 (confidence: low)
+    virtual void ForwardAnimObjectModelVirtual4();
 };
 
 Derived::Derived()

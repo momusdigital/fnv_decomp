@@ -17,6 +17,7 @@ extern "C" LocalM128 _mm_load_ss(const float* p);
 #include "../../../../../../include/hkpSphereMotion.h"
 
 // @fnv 0x00d1e560
+// src: XBOX_RETAIL_PDB 0x00d1e560
 // pdb: hkpSphereMotion::applyTorque | hkpSphereMotion.obj | retail, vtable slot, high
 // pdb params: deltaTime, torque
 // pdb locals: impulse

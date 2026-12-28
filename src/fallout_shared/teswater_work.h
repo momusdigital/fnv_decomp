@@ -41,19 +41,19 @@ class WaterSurface
 };
 
 int TruncateFloatToInt(float);
-int FUN_00ec7d40(int);
+int ConvertFloatToInt(int);
 void BSTaskThread_SetUpdateSleepEnabled(bool);
 float BSShaderManager_GetTimer(bool);
-extern bool DAT_011c3c0c, DAT_011f94aa;
-extern float DAT_011f94ac;
-extern NiPoint2 DAT_011f962c, DAT_011f9634, DAT_011f4980;
+extern bool reloadFlagA_011c3c0c, reloadFlagB;
+extern float reloadHeight;
+extern NiPoint2 reloadCurrent, reloadPrevious, g_kZeroPoint2;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 extern TESDataHandler* g_dataHandler;
 extern PlayerCharacter* g_thePlayer;
 // two SettingT<INISettingCollection> bools and a game-setting int (the grid size: Int() 0x0043d4d0)
-extern Setting DAT_011c9670, DAT_011c3d40;
-extern Setting DAT_011c63cc;
-extern ExteriorCellLoader* DAT_011c9618;
+extern Setting bBackgroundCellLoads, bPreemptivelyUnloadCells;
+extern Setting uGridsToLoad_011c63cc;
+extern ExteriorCellLoader* g_queuedCellMgr5bd_011c9618;
 
 bool AreVectorsEqual(const NiPoint3&, const NiPoint3&, float);
 bool IsApproximatelyEqual(float, float, float);

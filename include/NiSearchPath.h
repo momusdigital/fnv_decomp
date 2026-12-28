@@ -6,7 +6,7 @@ class NiSearchPath
 public:
     NiSearchPath();
     virtual ~NiSearchPath();
-    virtual void Reset_00aa2500();
+    virtual void NiSearchPath_ScalarDeletingDestructor();
     virtual bool ResolveSearchPath(char* pcPath, unsigned int uiStringLen);
 
     unsigned int m_uiNextPath; // src: XBOX_RETAIL_PDB +0x4 (old: m_uiSearchPathValue)

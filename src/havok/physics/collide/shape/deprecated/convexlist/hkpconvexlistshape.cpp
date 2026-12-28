@@ -34,6 +34,7 @@ int __fastcall GetNextKey(hkpShapeContainer* self, void*, int key)
 
 // Iterates the objects in the array at offset 0x44 up to the count at 0x48, calling each object's virtual method at vtable offset 0x2c and summing the results.
 // @fnv 0x00d5e190
+// src: XBOX_RETAIL_PDB 0x00d5e190
 // pdb: hkpConvexListShape::getNumCollisionSpheresImpl | hkpConvexListShape.obj | retail, vtable slot, high
 int __fastcall SumVirtualResults(hkpConvexListShape* self)
 {
@@ -52,7 +53,7 @@ int __fastcall SumVirtualResults(hkpConvexListShape* self)
 }
 
 // @fnv 0x00d5e2f0
-// src: HAVOK_LIB 0x00d5e2f0
+// src: XBOX_DEBUG_PDB 0x00d5e2f0
 // pdb: hkpConvexListShape::getChildShape | hkpConvexListShape.obj | debug, upstream name already matches, high
 // pdb params: key, buffer
 const hkpShape* __fastcall hkpConvexListShape_getChildShape(hkpShapeContainer* self, int edx, int key, int pad)
@@ -90,16 +91,17 @@ int __cdecl hkpConvexListShape_ReturnZero()
 }
 
 // @fnv 0x00d5e0e0
-// src: GUESS 0x00d5e0e0 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x00d5e0e0
 // pdb: hkpConvexListShape::getCollisionFilterInfo | hkpConvexListShape.obj | debug, vtable slot, medium
 // pdb params: key
 // pdb locals: assertBuf, ostr
-int __stdcall Object_ReturnZero_00d5e0e0(int)
+int __stdcall getCollisionFilterInfo(int)
 {
     return 0;
 }
 
 // @fnv 0x00d5e180
+// src: XBOX_DEBUG_PDB 0x00d5e180
 // pdb: hkpConvexListShape::getFirstVertex | hkpConvexListShape.obj | debug, vtable slot, medium
 // pdb params: v
 void __fastcall GetConvexListFirstVertex(hkpConvexListShape* self, void*, hkVector4& vertex)
@@ -109,6 +111,7 @@ void __fastcall GetConvexListFirstVertex(hkpConvexListShape* self, void*, hkVect
 
 // Writes each element's data into destination, advancing the cursor by each element's element count times 16 bytes.
 // @fnv 0x00d5e1c0
+// src: XBOX_RETAIL_PDB 0x00d5e1c0
 // pdb: hkpConvexListShape::getCollisionSpheresImpl | hkpConvexListShape.obj | retail, vtable slot, high
 // pdb params: sphereBuffer
 void* __fastcall WriteToBuffer(hkpConvexListShape* self, void*, void* destination)
@@ -159,6 +162,7 @@ void hkpConvexListShape::setShapesAndRadius(hkpConvexShape** shapeArray, int num
 }
 
 // @fnv 0x00d5e100
+// src: XBOX_RETAIL_PDB 0x00d5e100
 // pdb: hkpConvexListShape::convertVertexIdsToVerticesImpl | hkpConvexListShape.obj | retail, vtable slot, high
 // pdb params: ids, numIds, verticesOut
 // pdb locals: id
@@ -249,9 +253,9 @@ __forceinline void hkVector4q::setInt24W(int value)
     reinterpret_cast<int*>(&m_vComponents)[3] = value | 0x3f000000;
 }
 
-extern const __m128 DAT_010c71d0;
-static const float DAT_0104da48 = 3.40282e+38f;
-static const float DAT_0104e148 = -3.40282e+38f;
+extern const __m128 kVectorHalf;
+static const float g_D2E9B0MaxDistance_0104da48 = 3.40282e+38f;
+static const float emptyMaximum_0104e148 = -3.40282e+38f;
 
 inline hkAabb::hkAabb() {}
 
@@ -265,7 +269,7 @@ static __forceinline void includeAabb(hkAabb& bounds, const hkAabb& other)
         reinterpret_cast<const float_simd::LocalM128&>(other.m_kMaximumCorner.m_vComponents));
 }
 
-extern hkTransform DAT_01268370;
+extern hkTransform g_kIdentityTransformC8C;
 
 // Stores bUseCachedAabb and, when true, computes m_kAabbCenter and m_kAabbHalfExtents from the union of child shape AABBs.
 // @fnv 0x00d5e210
@@ -279,34 +283,35 @@ void hkpConvexListShape::setUseCachedAabb(bool useCachedAabb) throw()
     if (useCachedAabb)
     {
         hkAabb kAabb;
-        kAabb.m_kMinimumCorner.m_vComponents = _mm_load_ps1(&DAT_0104da48);
-        kAabb.m_kMaximumCorner.m_vComponents = _mm_load_ps1(&DAT_0104e148);
+        kAabb.m_kMinimumCorner.m_vComponents = _mm_load_ps1(&g_D2E9B0MaxDistance_0104da48);
+        kAabb.m_kMaximumCorner.m_vComponents = _mm_load_ps1(&emptyMaximum_0104e148);
         for (int i = 0; i < m_childShapes.GetLogicalSize(); i++)
         {
             hkAabb kChildAabb;
-            m_childShapes[i]->CalculateAabb(DAT_01268370, 0.0f, kChildAabb);
+            m_childShapes[i]->CalculateAabb(g_kIdentityTransformC8C, 0.0f, kChildAabb);
             includeAabb(kAabb, kChildAabb);
         }
         hkVector4q kTargetCenter;
         kTargetCenter.setAdd4(reinterpret_cast<const hkVector4q&>(kAabb.m_kMinimumCorner),
                               reinterpret_cast<const hkVector4q&>(kAabb.m_kMaximumCorner));
-        kTargetCenter.m_vComponents = _mm_mul_ps(kTargetCenter.m_vComponents, DAT_010c71d0);
+        kTargetCenter.m_vComponents = _mm_mul_ps(kTargetCenter.m_vComponents, kVectorHalf);
         m_aabbCenter.m_vComponents = kTargetCenter.m_vComponents;
         hkVector4q m_kPoint2;
         m_kPoint2.setSub4(reinterpret_cast<const hkVector4q&>(kAabb.m_kMaximumCorner),
                          reinterpret_cast<const hkVector4q&>(kAabb.m_kMinimumCorner));
-        m_kPoint2.m_vComponents = _mm_mul_ps(m_kPoint2.m_vComponents, DAT_010c71d0);
+        m_kPoint2.m_vComponents = _mm_mul_ps(m_kPoint2.m_vComponents, kVectorHalf);
         m_aabbHalfExtents.m_vComponents = m_kPoint2.m_vComponents;
     }
 }
 
-namespace fnv_00d5e3c0 {
+namespace fnv_getAabbImpl {
 
-void __cdecl hkAabbUtil_calcAabb_00d26230(const hkTransform& kLocalToWorld, const hkVector4& m_kPoint2,
+void __cdecl hkAabbUtil_calcAabb(const hkTransform& kLocalToWorld, const hkVector4& m_kPoint2,
                           const hkVector4& kTargetCenter, float fExtraRadius, hkAabb& kAabbOut);
 
 // Computes the world-space AABB of a convex list shape, using cached extents when available or merging child shape AABBs otherwise.
 // @fnv 0x00d5e3c0
+// src: XBOX_RETAIL_PDB 0x00d5e3c0
 // pdb: hkpConvexListShape::getAabbImpl | hkpConvexListShape.obj | retail, vtable slot, high
 // pdb params: localToWorld, tolerance, out
 // pdb locals: t
@@ -315,7 +320,7 @@ void __fastcall CalculateConvexListAabb(const hkpConvexListShape* self, void*,
 {
     if (self->m_useCachedAabb)
     {
-        hkAabbUtil_calcAabb_00d26230(kLocalToWorld, self->m_aabbHalfExtents, self->m_aabbCenter, self->m_radius + fTolerance, kOut);
+        hkAabbUtil_calcAabb(kLocalToWorld, self->m_aabbHalfExtents, self->m_aabbCenter, self->m_radius + fTolerance, kOut);
         return;
     }
 
@@ -327,7 +332,7 @@ void __fastcall CalculateConvexListAabb(const hkpConvexListShape* self, void*,
         includeAabb(kOut, kTemp);
     }
 }
-}  // namespace fnv_00d5e3c0
+}  // namespace fnv_getAabbImpl
 
 
 template <typename ENUM, typename STORAGE>
@@ -345,6 +350,7 @@ inline hkpConvexShape::hkpConvexShape(int type, float radius)
 inline hkpShapeContainer::~hkpShapeContainer() {}
 
 // @fnv 0x00d5e750
+// src: XBOX_RETAIL_PDB 0x00d5e750
 // pdb: hkpConvexListShape::hkpConvexListShape | hkpConvexListShape.obj | retail, upstream name already matches, high
 // pdb params: shapeArray, numShapes
 // pdb locals: assertBuf, ostr
@@ -379,6 +385,7 @@ __forceinline hkArray<T, Allocator>::~hkArray()
 }
 
 // @fnv 0x00d5e7c0
+// src: XBOX_RETAIL_PDB 0x00d5e7c0
 // pdb: hkpConvexListShape::~hkpConvexListShape | hkpConvexListShape.obj | retail, upstream name already matches, high
 hkpConvexListShape::~hkpConvexListShape() throw()
 {
@@ -388,23 +395,23 @@ hkpConvexListShape::~hkpConvexListShape() throw()
     }
 }
 
-extern int _FUN_00d06f80(void*, int);
-extern int DAT_01268940;
-extern const char str_010cc3a4[];
+extern int hkStatisticsCollector_getAllocatedSize(void*, int);
+extern int hkpConvexShapeClass;
+extern const char str_ChildPtrs[];
 
 // @fnv 0x00d5e480
-// src: HAVOK_LIB 0x00d5e480
+// src: XBOX_RETAIL_PDB 0x00d5e480
 // pdb: hkpConvexListShape::calcContentStatistics | hkpConvexListShape.obj | retail, string-set bridge, high
 // pdb params: collector, cls
-void hkpConvexListShape::calcContentStatistics_00d5e480(hkStatisticsCollector* collector, int)
+void hkpConvexListShape::hkpConvexListShape_calcContentStatistics(hkStatisticsCollector* collector, int)
 {
     const int& capacity = m_childShapes.m_iCapacityState;
     if (!(capacity & 0x80000000) || collector->m_includeUnmanagedArrayMemory != 0)
     {
         hkpConvexShape** childArray = m_childShapes.m_data;
         int allocationSize = (capacity & 0x3fffffff) * 4;
-        int allocated = _FUN_00d06f80(childArray, allocationSize);
-        collector->AddMemoryChunk(3, str_010cc3a4, m_childShapes.m_data, m_childShapes.m_iElementCount * 4, allocated);
+        int allocated = hkStatisticsCollector_getAllocatedSize(childArray, allocationSize);
+        collector->AddMemoryChunk(3, str_ChildPtrs, m_childShapes.m_data, m_childShapes.m_iElementCount * 4, allocated);
     }
 
     {
@@ -416,14 +423,14 @@ void hkpConvexListShape::calcContentStatistics_00d5e480(hkStatisticsCollector* c
         }
     }
 
-    hkReferencedObject_calcContentStatistics(collector, &DAT_01268940);
+    hkReferencedObject_calcContentStatistics(collector, &hkpConvexShapeClass);
 }
 
 
 #include <windows.h>
 extern "C" void _ReadWriteBarrier(void);
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 unsigned __int64 __cdecl __rdtsc(void);
 
 struct Node;
@@ -463,7 +470,7 @@ struct __declspec(align(16)) Buf
 
 // Recursively searches coll children for a match, records the selected id in st->slots, and sets *result to whether one was found.
 // @fnv 0x00d5e500
-// src: HAVOK_LIB 0x00d5e500
+// src: XBOX_RETAIL_PDB 0x00d5e500
 // pdb: hkpConvexListShape::castRayImpl | hkpConvexListShape.obj | retail, string-set bridge, high
 // pdb params: input, results
 // pdb locals: shapeBuffer
@@ -474,7 +481,7 @@ bool* Node::hkpConvexListShape_castRayImpl(bool* __restrict result, void* other,
     {
         bool a, b, c, d;
     } found;
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -497,7 +504,7 @@ bool* Node::hkpConvexListShape_castRayImpl(bool* __restrict result, void* other,
     if (iSelected != -1)
         st->slots[st->depth] = iSelected;
     *result = iSelected != -1;
-    pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -560,6 +567,7 @@ inline void hkpCdBody::SetCollisionShapeAndKey(const hkpShape* shape, hkUint32 k
 
 // Iterates child shape keys, builds a child hkpCdBody for each, and calls castRayWithCollector on every child shape.
 // @fnv 0x00d5e600
+// src: XBOX_RETAIL_PDB 0x00d5e600
 // pdb: hkpConvexListShape::castRayWithCollectorImpl | hkpConvexListShape.obj | retail, vtable slot, high
 // pdb params: input, cdBody, collector
 // pdb locals: shapeBuffer, assertBuf, ostr, childBody
@@ -604,7 +612,7 @@ void __fastcall CastConvexListRayWithCollector(const hkpConvexListShape* self, v
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x14).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00d5e840();
+    virtual void ScalarDeletingDestructor_00d5e840();
     int unk04;
     int unk08;
     int unk0C;
@@ -613,15 +621,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00d5e840();
+    virtual void ScalarDeletingDestructor_00d5e840();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d5e840
-// src: GUESS 0x00d5e840 (confidence: low)
-    virtual void AdjustThisAndForward_00d5e840();
+// src: EXE 0x00d5e840
+    virtual void ScalarDeletingDestructor_00d5e840();
 };
 
 Derived::Derived()
@@ -629,13 +637,14 @@ Derived::Derived()
 
 // Finds the child convex shape with the maximum dot product against direction, sets supportingVertex, and encodes the child index into the vertex's w component.
 // @fnv 0x00d5e300
+// src: XBOX_RETAIL_PDB 0x00d5e300
 // pdb: hkpConvexListShape::getSupportingVertexImpl | hkpConvexListShape.obj | retail, vtable slot, high
 // pdb params: dir, supportingVertexOut
 // pdb locals: support, assertBuf, ostr
 void __fastcall GetConvexListSupportVertex(const hkpConvexListShape* self, void*,
                                                  const hkVector4q& direction, hkVector4q& supportingVertex)
 {
-    hkReal maxDot = DAT_0104e148;
+    hkReal maxDot = emptyMaximum_0104e148;
     int subShape = 0;
     for (int i = 0; i < self->m_childShapes.m_iElementCount; i++)
     {

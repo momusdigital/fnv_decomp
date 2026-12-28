@@ -30,111 +30,111 @@
 #include "../../include/TESObjectTREE.h"
 #include "../../include/TESSound.h"
 #include "../../include/TESSaveLoadGame.h"
-struct FUN_004216d0_shell
+struct HasLevCreaCalced_Class
 {
     bool ExtraDataList_HasLevCreaCalced();
 };
-struct FUN_0042ce90_class
+struct BGSLoadFormBuffer_GetReconstructedForm_Class
 {
     bool BGSLoadFormBuffer_GetReconstructedForm() const;
 };
-extern "C" void* __cdecl DAT_010159e8;
-struct FUN_0042f4e0_class
+extern "C" void* __cdecl NiTMap_PAVTESObjectREFR_vtable;
+struct NiTMap_TESObjectREFR_bool
 {
     void* m_vtbl;
     void __thiscall NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_bool_TESObjectREFR_bool_NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_bool_TESObjectREFR_bool(void* arg);
     void* __thiscall NiTMap_TESObjectREFR_bool_ctor(void* uiHashSize);
 };
-struct FUN_0042ff10_cls
+struct BSSimpleArray_NavMeshPtr_1024_DefaultEqualFunction_NavMeshPtr_Class
 {
-    void Helper_0042ff30(int);
+    void IsEqual(int);
 };
-void BSSimpleArray_NavMeshPtr_1024_DefaultEqualFunction_NavMeshPtr(FUN_0042ff10_cls* a, int b);
-extern int DAT_01015a08;
-struct GlobalObject_00869f00
+void BSSimpleArray_NavMeshPtr_1024_DefaultEqualFunction_NavMeshPtr(BSSimpleArray_NavMeshPtr_1024_DefaultEqualFunction_NavMeshPtr_Class* a, int b);
+extern int F_0042f570_vtable;
+struct ConstructNavMeshArray_GlobalObject
 {
     void Clear(bool);
     void ResetVirtualTableAndClear();
 };
-extern void* DAT_01015968;
-struct FUN_00435ef0 : public BSExtraData
+extern void* ExtraHeadingTarget_vtable;
+struct ExtraHeadingTarget_Class : public BSExtraData
 {
     void* vtbl;
     int a;
     int b;
     int c;
     int d;
-    void SetVtableAndProcessState_00435ef0();
+    void ExtraHeadingTarget_Destruct();
 };
-struct FUN_006815c0
+struct GetItem_Class_006815c0
 {
-    void* __thiscall _ref_006815c0();
+    void* __thiscall GetItem_ref_006815c0();
 };
-struct FUN_00437dd0_Class
+struct GetFirstCrumb_Class
 {
     void* ExtraFollowerSwimBreadcrumbs_GetFirstCrumb();
 };
-extern int DAT_01015fbc;
-struct FUN_004383b0_Class
+extern int NiTMap_PAVWaterZone_vtable;
+struct NiTMap_WaterZone_int_View
 {
     void* p;
     void NiTMapBase_DFALL_NiTMapItem_WaterZone_int_WaterZone_int_NiTMapBase(void*);
     void* NiTMap_WaterZone_int_NiTMap(void* a);
 };
-extern "C" void __cdecl FUN_00438820(void*);
-extern char DAT_01015fdc;
-struct FUN_004383e0_class
+extern "C" void __cdecl ConstructFactionMap(void*);
+extern char _BSMap_PAVTESFaction_vtable;
+struct BSMap_TESFaction_bool
 {
     void* p;
     void* __thiscall BSMap_TESFaction_bool_BSMap(void* a);
 };
-extern int DAT_01015ffc;
+extern int BSSimpleArray_PAVDismemberedLimb_vtable;
 struct AX
 {
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
     AX* BSSimpleArray_DismemberedLimb_1024_BSSimpleArray();
 };
-extern int DAT_01016010;
+extern int BSSimpleArray_VCombatTimeStamp_vtable;
 struct BSSimpleArrayShell
 {
     void BSSimpleArray_CombatTimeStamp_1024_InitialSetup(unsigned int, unsigned int);
-    BSSimpleArrayShell* FUN_004385c0();
+    BSSimpleArrayShell* ConstructSimpleArray();
 };
 void __cdecl Deallocate(void*);
-struct FUN_00438940_Class
+struct BSMap_DWORD_bool_DeleteItem_Class
 {
     void __thiscall BSMap_DWORD_bool_DeleteItem(void* p);
 };
-struct FUN_00438b90_class
+struct BSSimpleArray_NavMeshInfo_1024_ShouldGrow_Class
 {
     char BSSimpleArray_NavMeshInfo_1024_ShouldGrow();
 };
-struct FUN_00591300_shell
+struct DestroyFullNameString_Class
 {
     void BSStringT_Thunk();
 };
-struct FUN_00438bf0_shell : FUN_00591300_shell
+struct DestroyMapMarkerData_Class : DestroyFullNameString_Class
 {
-    void ForwardCall_00438bf0();
+    void DestroyMapMarkerData();
 };
-struct FUN_00438f10_Class
+struct IsHiddenFlag_Class
 {
-    bool EvaluateValue_00438f10();
+    bool IsHiddenFlag();
 };
-struct FUN_00438f30_Class
+struct MapMarkerData_GetMarkerType_Class
 {
     unsigned int MapMarkerData_GetMarkerType();
 };
-struct FUN_004392c0_shell
+struct NiProperty_Class
 {
-    void FUN_004392c0();
-    void ForwardCall_00439320();
+    void NiProperty_Destruct();
+    void NiAlphaProperty_Destruct();
 };
-struct FUN_00439680_class
+struct BSMultiBound_SetHalfExtents_Class
 {
     void BSMultiBound_SetHalfExtents(const NiPoint3& p);
 };
-struct FUN_0043b260_Class
+struct NiZBufferProperty_IsEqualFast_Class
 {
     unsigned short m_0018;
     bool __thiscall NiZBufferProperty_IsEqualFast(unsigned short* pArg);
@@ -145,160 +145,160 @@ struct TaskQueueInterface
     void SetTaskFlagDWord(bool, unsigned int);
     void NiAVObject_SetSelectiveUpdateTransformsOverride(bool bOverride);
 };
-struct FUN_0043b5b0_shell
+struct hkpWorldObject_View
 {
     void hkpWorldObject_markForRead();
 };
-struct FUN_0043ba10_shell
+struct AssignInternedString_Class
 {
-    FUN_0043ba10_shell* AssignInternedString(FUN_0043ba10_shell*);
+    AssignInternedString_Class* AssignInternedString(AssignInternedString_Class*);
 };
-struct FUN_0043b9f0_shell
+struct NiControllerSequence_View
 {
-    void NiControllerSequence_SetName(FUN_0043ba10_shell* kName);
+    void NiControllerSequence_SetName(AssignInternedString_Class* kName);
 };
-struct FUN_0043baa0_class
+struct BSAnimGroupSequence
 {
     void BSAnimGroupSequence_SetAnimGroup(void* apAnimGroup);
 };
 bool __cdecl MLGetFlag_1(unsigned char);
-struct FUN_0043fab0_class
+struct QueuedHelmet
 {
     bool __thiscall QueuedHelmet_GetFinishedQueuing();
 };
 extern "C" void* __cdecl _NiFreeAlias(void*);
-extern int DAT_01015a1c;
-struct FUN_0042fee0_cls : NiTPointerMap<int, int>
+extern int NiTMapBase_V_DFALL_V_NiTMapItem_PAVTESObjectREFR_vtable;
+struct NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_bool_TESObjectREFR_bool : NiTPointerMap<int, int>
 {
-    void FUN_0042fee0();
+    void NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_bool_TESObjectREFR_bool_Destruct();
 };
-extern int DAT_01015f24;
+extern int ExtraTalkingActor_vtable;
 struct BE
 {
     BE(unsigned char);
 };
-struct FUN_00436ac0 : BE
+struct ExtraTalkingActor : BE
 {
-    FUN_00436ac0();
+    ExtraTalkingActor();
 };
 void __cdecl Deallocate(void*);
-struct FUN_0042ffd0_cls : public FUN_0042fee0_cls
+struct NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_bool_TESObjectREFR_bool_View : public NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_bool_TESObjectREFR_bool
 {
-    void* __thiscall FUN_0042ffd0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00435ec0 : public BE
+struct ExtraHeadingTarget : public BE
 {
     void* vtbl;
     int a;
     int b;
     void* p;
-    FUN_00435ec0(void* a);
+    ExtraHeadingTarget(void* a);
 };
-struct FUN_00435f20_class : public BE
+struct ExtraRefractionProperty_Class : public BE
 {
     const char* m_pName;
     int m_auiShapeKeys;
     int m_pAuxiliaryObject;
     float m_fValue;
-    FUN_00435f20_class(float f);
+    ExtraRefractionProperty_Class(float f);
 };
 void __cdecl Deallocate(void*);
-struct FUN_00435f80_shell
+struct DestroyExtraDataBase_Class
 {
-    void __thiscall FUN_00435f80();
+    void __thiscall ExtraRefractionProperty_View();
 };
-struct FUN_00435f50_class : FUN_00435f80_shell
+struct BSExtraData_View : DestroyExtraDataBase_Class
 {
-    void* __thiscall FUN_00435f50(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-extern "C" void* DAT_01015974;
-struct FUN_00436090 : public BE
+extern "C" void* ExtraHasNoRumors_vtable;
+struct ExtraHasNoRumors : public BE
 {
     void* vtbl;
     int a;
     int b;
     unsigned char c;
-    FUN_00436090(unsigned char);
+    ExtraHasNoRumors(unsigned char);
 };
 void __cdecl Deallocate(void*);
-struct FUN_00436150_Class
+struct ScalarDeletingDestructor_Class
 {
-    void __thiscall FUN_00436180();
-    void* __thiscall FUN_00436150(unsigned int flags);
+    void __thiscall ExtraSound();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00436390_Class
+struct ScalarDeletingDestructor_Class_00436390
 {
-    void __thiscall FUN_004363c0();
-    void* __thiscall FUN_00436390(unsigned int flags);
+    void __thiscall ExtraCreatureMovementSound_View();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_004364b0_Class
+struct ScalarDeletingDestructor_Class_004364b0
 {
-    void __thiscall FUN_004364e0();
-    void* __thiscall FUN_004364b0(unsigned int flags);
+    void __thiscall ExtraWeaponIdleSound_View();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_004365d0_class
+struct ScalarDeletingDestructor_Class_004365d0
 {
-    void* __thiscall FUN_00436600();
-    void* __thiscall FUN_004365d0(unsigned int flags);
+    void* __thiscall ExtraWeaponAttackSound_View();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-void FUN_00436720();
+void ExtraActivateLoopSound_View();
 void __cdecl Deallocate(void*);
-struct FUN_004366f0_class
+struct ScalarDeletingDestructor_Class_004366f0
 {
-    void __thiscall FUN_00436720();
-    void* __thiscall FUN_004366f0(unsigned int flags);
+    void __thiscall ExtraActivateLoopSound_View();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void Deallocate(void*);
-void FUN_00436bb0();
-struct FUN_00436af0_Class
+void ExtraTalkingActor_Class();
+struct ScalarDeletingDestructor_Class_00436af0
 {
-    void FUN_00436bb0();
-    void* FUN_00436af0(unsigned int flags);
+    void ExtraTalkingActor_Class();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-void __cdecl FUN_00438720(FUN_004383b0_Class*);
-struct FUN_00438410_Class
+void __cdecl NiTMap_WaterZone_int_Destruct(NiTMap_WaterZone_int_View*);
+struct ScalarDeletingDestructor_Class_00438410
 {
-    void* __thiscall FUN_00438720();
-    void* __thiscall FUN_00438410(unsigned int flags);
+    void* __thiscall NiTMap_WaterZone_int_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_004388a0_Class
+struct BSMap_TESFaction_bool_View
 {
-    void* __thiscall FUN_004388a0();
+    void* __thiscall BSMap_TESFaction_bool_Destruct();
 };
-struct FUN_00438440_Class
+struct BSMapBase_TESFaction_bool
 {
-    void* __thiscall FUN_00438440(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void Deallocate(void*);
-void ResetVirtualTableAndClear_004385a0();
-struct FUN_00438970_class
+void BSSimpleArray_DismemberedLimb_1024_Destruct();
+struct BSSimpleArray_DismemberedLimb_1024_View
 {
     void __thiscall BSSimpleArray_DismemberedLimb_1024_dtor();
-    void* __thiscall FUN_00438970(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_004389a0_Class
+struct BSSimpleArray_CombatTimeStamp_1024
 {
-    void* __thiscall FUN_004385f0();
-    void* __thiscall FUN_004389a0(unsigned int flags);
+    void* __thiscall BSSimpleArray_CombatTimeStamp_1024_Destruct();
+    void* __thiscall BSSimpleArray_CombatTimeStamp_1024_ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00438780_Class
+struct NiTMapBase_DFALL_NiTMapItem_WaterZone_int_WaterZone_int
 {
-    void FUN_00438780();
-    void* FUN_00438a00(unsigned int flags);
+    void NiTMapBase_DFALL_NiTMapItem_WaterZone_int_WaterZone_int_Destruct();
+    void* NiTMapBase_DFALL_NiTMapItem_WaterZone_int_WaterZone_int_ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00438900_class
+struct BSMapBase_TESFaction_bool_View
 {
-    void __thiscall ReleaseStorage_00438900();
+    void __thiscall BSMapBase_TESFaction_bool_Destruct();
 };
-struct FUN_00438a30_class
+struct ScalarDeletingDestructor_Class_00438a30
 {
-    void* __thiscall FUN_00438a30(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 struct PointerFlagNode
 {
-    void _ref_00905330(const unsigned int&);
+    void BSSimpleList_VATS_COMMAND_ref(const unsigned int&);
 };
-struct FUN_004207e0Class
+struct GetRoomLinkedRefData_Class
 {
     PointerFlagNode* ExtraDataList_GetRoomLinkedRefData();
     void ExtraDataList_RemovePortalLinkedRoomRef(unsigned int);
@@ -307,85 +307,85 @@ struct Flt
 {
     operator unsigned int();
 };
-struct Holder00420dd0
+struct BaseExtraList_Holder
 {
     BSExtraData* __thiscall GetExtraData(unsigned char);
     unsigned int __thiscall ExtraDataList_GetPortal();
 };
-extern int DAT_01015998;
-struct FUN_0042cba0_class : public BE
+extern int ExtraAmmo_vtable;
+struct ExtraAmmo : public BE
 {
     void* vtbl;
     int a;
     int b;
     int c;
     int d;
-    FUN_0042cba0_class();
+    ExtraAmmo();
 };
-struct FHolder_42cbe0 : BE
+struct ExtraPackageData_FHolder : BE
 {
     void* __thiscall ExtraPackageData_ExtraPackageData();
 };
-extern int DAT_010151fc;
-struct FUN_0042cc10_class
+extern int ExtraPackageData_vtable;
+struct SayOnceTopicInfos_SayOnceTopicInfos_0_Class
 {
     int m0;
     int m4;
     float m8;
-    FUN_0042cc10_class* __thiscall SayOnceTopicInfos_SayOnceTopicInfos_0();
+    SayOnceTopicInfos_SayOnceTopicInfos_0_Class* __thiscall SayOnceTopicInfos_SayOnceTopicInfos_0();
 };
-struct FUN_00432470 : public BSExtraData
+struct ExtraInfoGeneralTopic : public BSExtraData
 {
     int x;
     int y;
     int z;
-    FUN_00432470(int v);
-    ~FUN_00432470();
+    ExtraInfoGeneralTopic(int v);
+    ~ExtraInfoGeneralTopic();
 };
 struct ExtraListHelper
 {
     BSExtraData* GetExtraData(unsigned char);
     BSExtraData* AddExtra(BSExtraData*);
 };
-struct FUN_0042dee0_shell
+struct SetInfoGeneralTopic_Class
 {
     void __thiscall ExtraDataList_SetInfoGeneralTopic(int apItem);
 };
-struct FUN_0042df90_shell
+struct GetInfoGeneralTopic_Class
 {
     ExtraLock* ExtraDataList_GetInfoGeneralTopic(int apSpeaker);
 };
-extern int DAT_01015980;
-struct FUN_0042e210_Class : public BE
+extern int ExtraModelSwap_vtable;
+struct ExtraModelSwap_View : public BE
 {
     void* vtbl;
     int a;
     int b;
     int c;
     int d;
-    FUN_0042e210_Class(int x, int y);
+    ExtraModelSwap_View(int x, int y);
 };
-extern void* DAT_010159bc;
-struct FUN_0042e650_class : BE
+extern void* ExtraModdingItem_vtable;
+struct ExtraModdingItem_View : BE
 {
     void* vtbl;
     int a;
     int b;
     unsigned char c;
-    FUN_0042e650_class(unsigned char bMod);
+    ExtraModdingItem_View(unsigned char bMod);
 };
-struct G00559a40
+struct NiRefObject_G
 {
     void NiRefObject_IncRefCount();
 };
-struct FUN_0042fdc0_class
+struct AssignRetainedObject_Class_0042fdc0
 {
     NiAVObject* m_pObject;
-    NiAVObject* __thiscall AssignRetainedObject_0042fdc0(NiAVObject** arg);
+    NiAVObject* __thiscall AssignRetainedObject(NiAVObject** arg);
 };
 void* __cdecl NiMalloc(unsigned int);
 void* __cdecl memset(void* dest, int c, unsigned int count);
-struct FUN_0042fe10_class
+struct NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_bool_TESObjectREFR_bool_NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_bool_TESObjectREFR_bool_Class
 {
     void* m_pName;
     unsigned int m_uiCount;
@@ -393,27 +393,27 @@ struct FUN_0042fe10_class
     unsigned int m_uiSize;
     void* __thiscall NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_bool_TESObjectREFR_bool_NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_bool_TESObjectREFR_bool(unsigned int count);
 };
-struct FUN_0042ff80_s
+struct BSSimpleArray_TESBoundObject_1024
 {
     void __thiscall ResetVirtualTableAndClear();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_0042ff50_host : FUN_0042ff80_s
+struct BSSimpleArray_TESBoundObject_1024_View : BSSimpleArray_TESBoundObject_1024
 {
-    void* __thiscall FUN_0042ff50(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 extern void* _EmptyFS;
 void* __cdecl NiGlobalStringTable_GetRealBufferStart(void*);
 void __cdecl FinishScriptRunLock(void*);
 void NiGlobalStringTable_DecRefCount(void* p);
 int __cdecl NiGlobalStringTable_GetRealBufferStart(int* kHandle);
-extern int DAT_01016024;
-struct FUN_00438660_class
+extern int BSSimpleArray_I_0EAA_vtable;
+struct BSSimpleArray_unsigned_int_1024_View
 {
     void* vtable;
-    FUN_00438660_class* BSSimpleArray_unsigned_int_1024_ctor();
+    BSSimpleArray_unsigned_int_1024_View* BSSimpleArray_unsigned_int_1024_ctor();
 };
-extern void* DAT_01016058;
+extern void* BSMapBase_PAVTESFaction_vtable;
 void __cdecl Deallocate(void*);
 struct FNStub
 {
@@ -421,49 +421,49 @@ struct FNStub
 };
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
-void __cdecl TESForm_AddChunk_00485950(unsigned int, unsigned int);
-struct FUN_00438c10_Class : public FNStub
+void __cdecl AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl AddChunk_00485950(unsigned int, unsigned int);
+struct SaveMapMarkerData_Class : public FNStub
 {
-    void __thiscall ReleaseStorage_00438c10();
+    void __thiscall SaveMapMarkerData();
 };
-extern "C" void TESForm_AddChunkArray_00485710(unsigned int, unsigned int*, unsigned int);
-struct FUN_00438f90_Class
+extern "C" void AddChunkArray(unsigned int, unsigned int*, unsigned int);
+struct SaveMultiBoundExtents_Class
 {
-    bool EvaluateValue_00439150();
-    void EvaluateValue_00438f90();
+    bool IsNotZeroPoint();
+    void SaveMultiBoundExtents();
 };
-struct Unk_00439120
+struct Copy_Unk
 {
     int m0;
     int m4;
     int m8;
-    void MultiBoundMarkerData_Copy(Unk_00439120* p);
+    void MultiBoundMarkerData_Copy(Copy_Unk* p);
 };
-struct S_00439150
+struct IsNotZeroPoint_Class
 {
-    bool __thiscall _Call_439090(const NiPoint3&);
-    bool __thiscall EvaluateValue_00439150();
+    bool __thiscall Equal(const NiPoint3&);
+    bool __thiscall IsNotZeroPoint();
 };
-extern int DAT_011c3ae4;
-struct MyPoint439180
+extern int g_kDefaultMultiBoundValues;
+struct ScaleComponents_MyPoint
 {
     float x;
     float y;
     float z;
-    MyPoint439180* __thiscall ScaleComponents(float);
+    ScaleComponents_MyPoint* __thiscall ScaleComponents(float);
 };
 struct Mat9
 {
     int v[9];
 };
-struct FUN_004396b0_class
+struct SetRotation_Class
 {
     char _pad[0x24];
     Mat9 m;
     void __thiscall BSMultiBoundAABB_SetAxis(const Mat9& src);
 };
-struct FUN_00439f50_class
+struct NiMatrix3_View
 {
     void NiMatrix3_GetCol(unsigned int uiCol, NiPoint3* col);
 };
@@ -479,10 +479,10 @@ struct ScriptPool
 {
     Node* NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_NewItem();
     void NiTListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddNodeHead(Node* p);
-    void NiAVObject_AttachProperty_00439fd0(const void* arg);
+    void AttachProperty(const void* arg);
 };
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-struct FUN_0043a9a0_class
+struct DoorTeleportData_View
 {
     unsigned int a;
     unsigned int b;
@@ -512,32 +512,32 @@ struct FUN_0043a9a0_class
     unsigned int z;
     void __thiscall DoorTeleportData_LoadGame();
 };
-struct S_0043b320
+struct NiMultiTargetTransformController
 {
     char _pad0[0x38];
     TaskQueueInterface** arr;
     void __thiscall NiMultiTargetTransformController_SetInterpolatorTarget(unsigned short a, TaskQueueInterface* pkTarget);
 };
-struct FUN_00435820 : public BSExtraData
+struct ExtraPortal : public BSExtraData
 {
-    FUN_00435820();
-    ~FUN_00435820();
+    ExtraPortal();
+    ~ExtraPortal();
     char m_data[0xc];
 };
-struct FUN_00420e00_cls : public BaseExtraList
+struct BaseExtraList_View : public BaseExtraList
 {
     BSExtraData* GetExtraData(unsigned char);
     BSExtraData* AddExtra(BSExtraData*);
     void RemoveExtra(unsigned char);
     void ExtraDataList_SetPortal(void* apPortal);
 };
-struct FUN_00421600_Class
+struct SetNoRumors_Class
 {
     BSExtraData* GetExtraData(unsigned char);
     BSExtraData* AddExtra(BSExtraData*);
     void ExtraDataList_SetNoRumors(unsigned char abVal);
 };
-extern int DAT_01015cd8;
+extern int ExtraActivateRefChildren_vtable;
 struct ListX
 {
     void* m_pInventoryEntryData;
@@ -545,36 +545,36 @@ struct ListX
     void* m_pListObject;
     ~ListX();
 };
-struct FUN_00433830 : public BSExtraData
+struct ExtraActivateRefChildren_View : public BSExtraData
 {
     void* m_pData;
     int m_iFlags;
     ListX m_kEntryList;
-    ~FUN_00433830();
+    ~ExtraActivateRefChildren_View();
 };
 void __cdecl FreeActivateList(ListX*);
 extern "C" void _fnv_zlib_memset(void* p, int c, unsigned int n);
-struct FUN_00438820_Class
+struct ConstructFactionMap_Class
 {
     void* vtbl;
     int count;
     void* data;
     int pad;
-    FUN_00438820_Class(int c);
+    ConstructFactionMap_Class(int c);
 };
 struct BaseExtraList2
 {
     BSExtraData* GetExtraData(unsigned char type);
     BSExtraData* AddExtra(BSExtraData* extra);
 };
-struct FUN_0042e5a0_class
+struct SetIsModding_Class
 {
     void ExtraDataList_SetIsModding(unsigned char bModding);
 };
-extern int DAT_01016038;
+extern int NiTMapBase_V_DFALL_V_NiTMapItem_PAVWaterZone_vtable;
 void* __cdecl NiMalloc(unsigned int);
 void* __cdecl memset(void* dest, int c, unsigned int count);
-struct FUN_004386b0_Class
+struct NiTMapBase_DFALL_NiTMapItem_WaterZone_int_WaterZone_int_NiTMapBase_Class
 {
     void* p;
     void* __thiscall NiTMapBase_DFALL_NiTMapItem_WaterZone_int_WaterZone_int_NiTMapBase(void* a);
@@ -583,11 +583,11 @@ struct NiPoint3Set
 {
     void Set(float x, float y, float z);
 };
-struct FUN_00439ef0_class : public NiPoint3
+struct SubtractIntoVector_Class : public NiPoint3
 {
     NiPoint3* SubtractIntoVector(NiPoint3* a, const NiPoint3& b);
 };
-struct FUN_0043b3b0_class
+struct NiMultiTargetTransformController_HasTarget_Class
 {
     unsigned short NiMultiTargetTransformController_HasTarget(unsigned int value);
 };
@@ -599,11 +599,11 @@ struct LH
 {
     bool IsInList(int& value);
 };
-struct FUN_00420440_Class
+struct SetRoomLinkedRefData_Class
 {
     void ExtraDataList_SetRoomLinkedRefData(void* apData);
 };
-struct FUN_00416b80
+struct RoomLinkedRefData
 {
     void* vtbl;
     int a;
@@ -611,50 +611,50 @@ struct FUN_00416b80
     int c;
     int d;
 
-    FUN_00416b80();
+    RoomLinkedRefData();
 };
-struct FUN_00420c10_Class : public FUN_004207e0Class
+struct AddRoomLinkedRoomRef_Class : public GetRoomLinkedRefData_Class
 {
     void ExtraDataList_AddRoomLinkedRoomRef(int apRef);
 };
 void* __cdecl operator new(unsigned int size);
-struct FUN_0042cca0 : public BSExtraData
+struct ExtraWeaponModFlags_View : public BSExtraData
 {
     void* vtbl;
     int a;
     int b;
     int c;
     int d;
-    virtual ~FUN_0042cca0();
+    virtual ~ExtraWeaponModFlags_View();
 };
 struct BSSimpleListTESRaceSize
 {
     int GetSize();
 };
-struct FUN_0042dff0_shell
+struct MenuTopic_View
 {
     int MenuTopic_GetResponseListEmpty();
 };
-struct FUN_0042e130_Base
+struct BaseExtraList_Base
 {
     void RemoveExtra(unsigned char);
 };
-struct FUN_0042e130_shell : FUN_0042e130_Base
+struct RemoveTalkingActorExtra_Class : BaseExtraList_Base
 {
     void ExtraDataList_RemoveTalkingActor();
 };
-struct FUN_0042e6d0 : public BSExtraData
+struct ExtraModdingItem : public BSExtraData
 {
-    virtual ~FUN_0042e6d0();
+    virtual ~ExtraModdingItem();
 };
 struct NavMeshArr
 {
     ~NavMeshArr();
-    void* __thiscall FUN_0042f510(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 NavMeshArr::~NavMeshArr()
 {}
-struct AC_0042f730
+struct ActorCause_AC
 {
     void* vtbl;
     void __fastcall ActorCause_DecRefCount();
@@ -664,28 +664,28 @@ struct BSExtraDataHelper
 {
     virtual ~BSExtraDataHelper();
 };
-struct FUN_00435f80 : public BSExtraDataHelper
+struct ExtraRefractionProperty_View : public BSExtraDataHelper
 {
-    virtual ~FUN_00435f80();
+    virtual ~ExtraRefractionProperty_View();
 };
-struct FUN_004362a0
+struct ExtraCreatureAwakeSound_View
 {
-    ~FUN_004362a0();
-    void* __thiscall FUN_00436270(unsigned int flags);
+    ~ExtraCreatureAwakeSound_View();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00436bb0 : public BSExtraData
+struct ExtraTalkingActor_Class : public BSExtraData
 {
-    virtual ~FUN_00436bb0();
+    virtual ~ExtraTalkingActor_Class();
 };
-struct FUN_0043a080_Node
+struct NiTAbstractPoolAllocator_unsigned_int_Node
 {
-    FUN_0043a080_Node* next;
+    NiTAbstractPoolAllocator_unsigned_int_Node* next;
     int field2;
     int field3;
 };
-extern int DAT_01188f7c;
-extern void* DAT_011c5f54;
-extern void* DAT_011c5f58;
+extern int g_uiPoolBlockSize;
+extern void* g_pParsedNodeFreeList;
+extern void* ms_pFreeList_011c5f58;
 void NiTAbstractPoolAllocator_unsigned_int_CreateFreeMem();
 // pdb: class Date, size 0x4 (here 0x1), 2 members
 struct Date
@@ -694,49 +694,49 @@ struct Date
 };
 struct ExtraListShell
 {
-    void BaseExtraList_RemoveExtra_00410140(unsigned char acType);
+    void BaseExtraList_RemoveExtra(unsigned char acType);
     void ExtraDataList_ClearRumorsExtra();
 };
-extern "C" void* DAT_0101598c;
-struct FUN_0040ecb0
+extern "C" void* ExtraActorCause_vtable;
+struct ConstructExtraDataBase_Class
 {
-    virtual ~FUN_0040ecb0();
+    virtual ~ConstructExtraDataBase_Class();
     int unk04;
     int unk08;
 };
-struct FUN_0042f780
+struct AssignRetainedObject_Class
 {
     int unk00;
     int unk04;
     int unk08;
 
     void Init(int value);
-    ~FUN_0042f780();
+    ~AssignRetainedObject_Class();
 };
-struct FUN_0042cb30 : public FUN_0040ecb0
+struct ExtraActorCause_View : public ConstructExtraDataBase_Class
 {
-    FUN_0042f780 unk0c;
+    AssignRetainedObject_Class unk0c;
 
-    virtual ~FUN_0042cb30();
+    virtual ~ExtraActorCause_View();
 };
-class FUN_0042ccc0 : public BSExtraData
+class ExtraSecuritronFace : public BSExtraData
 {
   public:
-    FUN_0042ccc0();
-    virtual ~FUN_0042ccc0();
+    ExtraSecuritronFace();
+    virtual ~ExtraSecuritronFace();
 
     BSString m_kFirst;
     BSString m_kSecond;
 };
-struct FUN_00436b20
+struct ExtraTalkingActor_View
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    FUN_00436b20(unsigned int apTalkAct, unsigned int apRef);
+    ExtraTalkingActor_View(unsigned int apTalkAct, unsigned int apRef);
 };
-struct FUN_0042e060_class
+struct SetTalkingActorExtra_Class
 {
     void* __thiscall BaseExtraList_GetExtraData(unsigned char type);
     void __thiscall BaseExtraList_RemoveExtra(void* extra, bool remove);
@@ -764,18 +764,18 @@ class B42FE80MapBase
     void** m_ppkHashTable;
     int m_uiCount;
 };
-class FUN_0042fe80_Map : public B42FE80MapBase
+class NiTMap_TESObjectREFR_bool_Map : public B42FE80MapBase
 {
   public:
-    virtual ~FUN_0042fe80_Map();
+    virtual ~NiTMap_TESObjectREFR_bool_Map();
     void RemoveAll();
 };
 void* __cdecl operator new(unsigned int, void*);
 void __cdecl operator delete(void*, void*);
-struct FUN_004300a0
+struct CombatTargetTimestamp_ClearTimeStamp_Class
 {
     void* m_uiFilterValue;
-    FUN_004300a0();
+    CombatTargetTimestamp_ClearTimeStamp_Class();
 };
 struct SpawnedSub
 {
@@ -788,36 +788,36 @@ struct SpawnedBase
     int unk08;
     ~SpawnedBase();
 };
-struct FUN_00435ce0_cls : public SpawnedBase
+struct ExtraFriendHits : public SpawnedBase
 {
     SpawnedSub m_0c;
-    ~FUN_00435ce0_cls();
+    ~ExtraFriendHits();
 };
 struct FloatSlot
 {
     unsigned int m_bits;
-    float FUN_00435e00();
+    float GetElapsedTime_00435e00();
 };
 struct FloatHolder
 {
     float m_f;
-    void FUN_00435de0(float v);
+    void CombatTargetTimestamp_Class(float v);
 };
 struct FloatList
 {
     int unk00;
-    int FUN_0044ddc0();
+    int GetFlags_0044ddc0_2();
     unsigned int* BSSimpleArray_NiAVObject_1024_GetAt(int idx);
     void BSSimpleArray_CombatTimeStamp_1024_Add(FloatHolder* p);
 };
 struct FloatGlobal
 {
     int unk00;
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern FloatGlobal DAT_011cd78c;
+extern FloatGlobal fFriendMinimumLastHitTime;
 float CombatTimer_GetTimer();
-class FUN_00435d40_cls
+class ExtraFriendHits_View
 {
   public:
     int unk00;
@@ -828,28 +828,28 @@ class FUN_00435d40_cls
     void Reset();
     void ExtraFriendHits_AddHit();
 };
-struct FUN_00435e40_key
+struct ExtraFriendHits_key
 {
     unsigned int m_v;
     double Eval();
 };
-struct FUN_00435e40_arr
+struct ExtraFriendHits_arr
 {
     unsigned int Count();
     unsigned int* GetAt(unsigned int i);
     void RemoveAt(unsigned int i, unsigned int n);
 };
-struct FUN_00435e40_flt
+struct ExtraFriendHits_flt
 {
     float* Get();
 };
-extern "C" char DAT_011cd580;
-struct FUN_00435e40_cls
+extern "C" char fFriendHitTimer;
+struct RemoveOldHits_Class
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    FUN_00435e40_arr m_0c;
+    ExtraFriendHits_arr m_0c;
     void ExtraFriendHits_RemoveOldHits();
 };
 struct Vec3Sub
@@ -995,7 +995,7 @@ struct RootCtorCls
     RootCtorCls(unsigned int sizeInit);
     ~RootCtorCls();
 };
-struct FUN_00435fa0_cls : RootCtorCls
+struct ExtraEditorRefMoveData : RootCtorCls
 {
     virtual void v0();
     int unk04;
@@ -1003,7 +1003,7 @@ struct FUN_00435fa0_cls : RootCtorCls
     Vec3Sub m_kPointA;
     Vec3Sub m_kPointB;
     Vec3Sub m_iThirdValue;
-    FUN_00435fa0_cls(SlottedSource* pSrc);
+    ExtraEditorRefMoveData(SlottedSource* pSrc);
 };
 struct Arg12
 {
@@ -1033,46 +1033,46 @@ struct Member12
     ~Member12();
     void Assign(const Arg12& value);
 };
-struct FUN_004360c0_cls : public Base4f
+struct ExtraSound_View : public Base4f
 {
     virtual void Update();
     Member12 m_0c;
 
-    FUN_004360c0_cls(Arg12 value);
+    ExtraSound_View(Arg12 value);
 };
-struct Base_004361e0
+struct ExtraCreatureAwakeSound_Base
 {
     virtual void v00();
     int unk04;
     int unk08;
 
-    Base_004361e0(int aValue);
-    ~Base_004361e0();
+    ExtraCreatureAwakeSound_Base(int aValue);
+    ~ExtraCreatureAwakeSound_Base();
 };
-struct Arg12_004361e0
+struct ExtraCreatureAwakeSound_Arg12
 {
     int unk00;
     int unk04;
     int unk08;
 
-    ~Arg12_004361e0();
+    ~ExtraCreatureAwakeSound_Arg12();
 };
-struct Member_004361e0
+struct ExtraCreatureAwakeSound_Member
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
 
-    Member_004361e0();
-    ~Member_004361e0();
-    void Add(Arg12_004361e0* pArg);
+    ExtraCreatureAwakeSound_Member();
+    ~ExtraCreatureAwakeSound_Member();
+    void Add(ExtraCreatureAwakeSound_Arg12* pArg);
 };
-struct FUN_004361e0 : Base_004361e0
+struct ExtraCreatureAwakeSound : ExtraCreatureAwakeSound_Base
 {
-    Member_004361e0 m_0C;
+    ExtraCreatureAwakeSound_Member m_0C;
 
-    FUN_004361e0(Arg12_004361e0 aArg);
+    ExtraCreatureAwakeSound(ExtraCreatureAwakeSound_Arg12 aArg);
     virtual void v00();
 };
 struct ParamBlock
@@ -1099,10 +1099,10 @@ class NodeBase
     unsigned int unk04;
     unsigned int unk08;
 };
-class FUN_00436660 : public NodeBase
+class ExtraActivateLoopSound : public NodeBase
 {
   public:
-    FUN_00436660(ParamBlock p);
+    ExtraActivateLoopSound(ParamBlock p);
     virtual void v00();
     ChildMember m_pChildAtom;
 };
@@ -1114,7 +1114,7 @@ struct CloneChildCell
 };
 struct CloneCell
 {
-    bool FUN_00425fd0();
+    bool GetSeenData();
 };
 struct CloneExtraList
 {
@@ -1125,14 +1125,14 @@ struct CloneSource
     char pad00[0x18];
     CloneChildCell kChildCell;
 
-    bool TESObjectREFR_GetRefPersists_005653d0();
-    NiPoint3* FUN_00436aa0();
-    const NiPoint3& FUN_00430830();
-    CloneCell* FUN_008d6f30();
+    bool GetRefPersists_005653d0();
+    NiPoint3* GetAddTopicList_00436aa0();
+    const NiPoint3& GetAngleOnReference_00430830();
+    CloneCell* GetParentCell_008d6f30_2();
 };
 struct CloneProcess
 {
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 };
 struct CloneRef
 {
@@ -1316,11 +1316,11 @@ struct CloneRef
     void TESObjectREFR_SetLocationOnReference(const NiPoint3& kPos);
     void TESObjectREFR_SetAngleOnReference(NiPoint3 kAngle);
     void MobileObject_SetTalkingActivatorRef(CloneSource* pSource);
-    void FUN_00898280(bool b);
+    void SetFlag_Class_00898280(bool b);
     void MobileObject_UpdateTopicInfoSayOnce();
     CloneExtraList* BSFile_GetDevice();
-    CloneProcess* FUN_008d8520();
-    void FUN_00407800(CloneProcess* pProcess);
+    CloneProcess* BSShaderNoLightingProperty_GetBaseTexture();
+    void SetLogDate(CloneProcess* pProcess);
 };
 struct CloneLowProcess : CloneProcess
 {
@@ -1625,7 +1625,7 @@ struct CloneProcessLists
 {
     void ProcessLists_AddReference(CloneRef* pRef, int iLevel, bool a, bool b, bool c);
 };
-extern CloneProcessLists DAT_011e0e80;
+extern CloneProcessLists g_processLists_011e0e80_2;
 extern "C" CloneRef* g_thePlayer;
 struct CloneFactory
 {
@@ -1652,13 +1652,13 @@ struct GcBase
     int unk1C;
     virtual ~GcBase();
 };
-class FUN_00437d10 : public GcBase
+class DestroyExtraItemList_Class : public GcBase
 {
   public:
     GcNode m_pChildAtom;
-    virtual ~FUN_00437d10();
+    virtual ~DestroyExtraItemList_Class();
 };
-class FUN_00438610_cls
+class BSSimpleArray_CombatTimeStamp_1024_Add_Class
 {
   public:
     unsigned int m_unk00;
@@ -1667,17 +1667,17 @@ class FUN_00438610_cls
     void Reserve(unsigned int* slot, int count);
     int BSSimpleArray_CombatTimeStamp_1024_Add(unsigned int* value);
 };
-class Base_438720
+class NiTMap_WaterZone_int_Base
 {
   public:
-    virtual ~Base_438720();
+    virtual ~NiTMap_WaterZone_int_Base();
     int unk04;
 };
-class FUN_00438720_cls : public Base_438720
+class NiTMap_WaterZone_int : public NiTMap_WaterZone_int_Base
 {
   public:
-    virtual ~FUN_00438720_cls();
-    void FUN_00438af0();
+    virtual ~NiTMap_WaterZone_int();
+    void RemoveAll_00438af0();
 };
 struct NiSpawnBase
 {
@@ -1693,10 +1693,10 @@ struct NiSpawnBase
 };
 NiSpawnBase::NiSpawnBase()
 {}
-class FUN_004391c0 : public NiSpawnBase
+class NiAlphaProperty_View : public NiSpawnBase
 {
   public:
-    FUN_004391c0();
+    NiAlphaProperty_View();
     virtual void v00();
     void Init0(unsigned int a);
     void Init1(unsigned int bAlpha);
@@ -1714,9 +1714,9 @@ struct NiPropertyBase
     NiPropertyBase();
     virtual void v00();
 };
-struct FUN_00439260 : public NiPropertyBase
+struct NiProperty_View : public NiPropertyBase
 {
-    FUN_00439260();
+    NiProperty_View();
 };
 namespace std {
 double __cdecl abs(float);
@@ -1725,32 +1725,32 @@ struct Matrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
 };
-struct FUN_00c37ec0 : Bound
+struct BSMultiBoundAABB : Bound
 {
-    FUN_00c37ec0();
+    BSMultiBoundAABB();
 };
-struct FUN_00c36310 : Bound
+struct ConstructMultiBoundOBB_Class : Bound
 {
     int unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44;
-    FUN_00c36310();
+    ConstructMultiBoundOBB_Class();
 };
 BSMultiBound* __cdecl MultiBoundMarkerData_CreateMultiBoundForRef(TESObjectREFR* apRef);
 int __cdecl NiZBufferProperty_GetType();
 extern "C" long __stdcall InterlockedCompareExchange(long volatile* Destination, long Exchange, long Comparand);
 typedef long(__stdcall* InterlockedCompareExchange_t)(long volatile*, long, long);
-extern InterlockedCompareExchange_t DAT_00fdf1bc;
+extern InterlockedCompareExchange_t g_pInterlockedCompareExchange;
 void __cdecl BSAtomicCompareExchange(void* pDest, void* pSrc, unsigned int n);
 struct ObjB4037
 {
-    void* __thiscall FUN_007b3fa0(bool a);
+    void* __thiscall DeleteThis_Class(bool a);
 };
 struct Sub4037
 {
-    ObjB4037** __thiscall FUN_006815c0();
-    void __thiscall FUN_00726c60(int* a);
-    void __thiscall FUN_0063f7b0();
+    ObjB4037** __thiscall GetItem_Class_006815c0();
+    void __thiscall SetItem(int* a);
+    void __thiscall RemoveHead();
 };
-struct Host00437df0
+struct ExtraFollowerSwimBreadcrumbs_View
 {
     char m_auiShapeKeys[0x20];
     Sub4037 m_sub;
@@ -1991,7 +1991,7 @@ struct RefCountedObject
     void IncRefCount();
     void DecRefCount();
 };
-struct FUN_0043b750
+struct DestroyBufferAndResetList_Class
 {
     void* m_pBuffer;
     NiPointer<RefCountedObject> m_pHeadNode;
@@ -1999,17 +1999,17 @@ struct FUN_0043b750
     int m_unk0c;
     int m_unk10;
 
-    ~FUN_0043b750();
+    ~DestroyBufferAndResetList_Class();
 };
 class NameSource
 {
   public:
-    const char* FUN_0043b1b0();
+    const char* BSstrnicmp();
 };
 class NamedObject
 {
   public:
-    NameSource* FUN_00413f40();
+    NameSource* GetName_Class();
     void NiControllerSequence_SetName(const NiFixedString& kName);
 };
 class AttachedNode
@@ -2031,11 +2031,11 @@ class AttachedNodePtr
   public:
     AttachedNode* m_pObject;
     AttachedNode* Modelloader_GetReferencedThis() const;                   // NiPointer<T>::operator T*
-    AttachedNodePtr& FUN_0066b0d0(AttachedNode* pkNode);  // NiPointer<T>::operator=
+    AttachedNodePtr& Reset_Class_0066b0d0(AttachedNode* pkNode);  // NiPointer<T>::operator=
 };
-extern int DAT_011c7d74;
-const char* __cdecl FUN_0043b9d0(const char* pcString, int iChar);
-char* __cdecl FUN_00401460(char* pcDest, const char* pcSrc, int iCount);
+extern int BSAnimGroupSequence_ms_RTTI;
+const char* __cdecl strchr_0043b9d0(const char* pcString, int iChar);
+char* __cdecl __memcpy_00401460(char* pcDest, const char* pcSrc, int iCount);
 AttachedNode* __cdecl TESAnimGroup_LoadAnimGroup(NamedObject* pkObject, const char* pcName);
 bool __cdecl NiObject_IsKindOf(const void* pvKey, NamedObject* pkObject);
 class NamedObjectLoader
@@ -2049,25 +2049,25 @@ class NamedObjectLoader
     void KFModel_InitSequence(const char* apFilename);
 };
 class MenuTopic;
-class ExtraBase437510
+class ExtraSayTopicInfoOnceADay_ExtraBase
 {
   public:
-    virtual ~ExtraBase437510();
+    virtual ~ExtraSayTopicInfoOnceADay_ExtraBase();
     unsigned char m_ucType;
     void* m_pkNext;
-    ExtraBase437510(unsigned char type);
+    ExtraSayTopicInfoOnceADay_ExtraBase(unsigned char type);
 };
-class FUN_00437510 : public ExtraBase437510
+class ExtraSayTopicInfoOnceADay : public ExtraSayTopicInfoOnceADay_ExtraBase
 {
   public:
     BSSimpleList<BSSimpleList<MenuTopic*>*>* m_pTopics;
-    FUN_00437510(BSSimpleList<MenuTopic*>* topics);
-    ~FUN_00437510();
+    ExtraSayTopicInfoOnceADay(BSSimpleList<MenuTopic*>* topics);
+    ~ExtraSayTopicInfoOnceADay();
 };
 
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int auiFormId);
 
-class FUN_0043a9f0_C
+class DoorTeleportData
 {
   public:
     TESObjectREFR* m_pkRef;
@@ -2076,10 +2076,10 @@ class FUN_0043a9f0_C
 };
 
 // @fnv 0x0043a9f0
-// src: XBOX_PDB 0x0043a9f0
+// src: XBOX_DEBUG_PDB 0x0043a9f0
 // pdb: DoorTeleportData::InitLoadGame | TeleportData.obj | debug, object-file gap fill, medium
 // pdb locals: ilinkedDoorID
-void FUN_0043a9f0_C::DoorTeleportData_InitLoadGame()
+void DoorTeleportData::DoorTeleportData_InitLoadGame()
 {
     unsigned int auiFormId = (unsigned int)m_pkRef;
     if (auiFormId)

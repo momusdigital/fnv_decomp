@@ -56,6 +56,7 @@ struct WatchdogState
 };
 
 // @fnv 0x00e48270
+// src: XBOX_RETAIL_PDB 0x00e48270
 // pdb: hkpDefaultWorldMemoryWatchDog::reduceConstraintsInIsland | hkpDefaultWorldMemoryWatchDog.obj | retail, vtable slot, high
 // pdb params: island, solverBufferSize
 void __stdcall NotifyWatchdogCallback(WatchdogState* island, int solverBufferSize)
@@ -82,7 +83,7 @@ struct EntityRemovalIsland
 };
 
 // @fnv 0x00e48290
-// src: HAVOK_LIB 0x00e48290
+// src: XBOX_RETAIL_PDB 0x00e48290
 // pdb: hkpDefaultWorldMemoryWatchDog::removeObjectsFromIsland | hkpDefaultWorldMemoryWatchDog.obj | retail, upstream name already matches, high
 // pdb params: island, currentAutoRemoveLevel, freeHeapMemoryRequested, maxFoundAutoRemoveLevelOut
 void __cdecl hkpDefaultWorldMemoryWatchDog_removeObjectsFromIsland(EntityRemovalIsland* island, int currentAutoRemoveLevel, int freeHeapMemoryRequested, int* maxFoundAutoRemoveLevelOut)
@@ -106,6 +107,7 @@ void __cdecl hkpDefaultWorldMemoryWatchDog_removeObjectsFromIsland(EntityRemoval
 
 // Remove entities by descending auto-remove level until the heap can satisfy the memory limit.
 // @fnv 0x00e48300
+// src: XBOX_RETAIL_PDB 0x00e48300
 // pdb: hkpDefaultWorldMemoryWatchDog::freeHeapMemoryTillRequestedAmountIsAvailable | hkpDefaultWorldMemoryWatchDog.obj | retail, vtable slot, high
 // pdb params: world
 // pdb locals: maxFoundAutoRemoveLevel, assertBuf, ostr

@@ -20,7 +20,7 @@ unsigned int BSTreadTransfInterpolator::GetColorKeyCount(unsigned short arg) con
 }
 
 // @fnv 0x00a43580
-// src: XBOX_PDB 0x00a43580
+// src: XBOX_DEBUG_PDB 0x00a43580
 // pdb: BSTreadTransfInterpolator::GetKeyType | BSTreadTransfInterpolator.obj | debug, upstream name already matches, high
 // pdb params: usChannel
 // pdb locals: uinumKeys, etype, ucsize
@@ -46,14 +46,15 @@ NiAnimationKey* BSTreadTransfInterpolator::GetChannelKeys(unsigned short arg1) c
     return 0;
 }
 
-extern "C" void __cdecl __Dummy_00b6fef0(void* ptr, unsigned int flags);
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* ptr, unsigned int flags);
 
 // @fnv 0x00a43a50
-void* BSTreadTransfInterpolator::FUN_00a43a50(unsigned int flags)
+// src: EXE 0x00a43a50
+void* BSTreadTransfInterpolator::ScalarDeletingDestructor(unsigned int flags)
 {
     this->BSTreadTransfInterpolator::~BSTreadTransfInterpolator();
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0x24);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0x24);
     return this;
 }
 
@@ -106,7 +107,7 @@ bool BSTreadTransfInterpolator::UpdateSampleValue(float time, int, int)
 }
 
 // @fnv 0x00a435e0
-// src: XBOX_PDB 0x00a435e0
+// src: XBOX_RETAIL_PDB 0x00a435e0
 // pdb: BSTreadTransfInterpolator::GetChannelPosed | BSTreadTransfInterpolator.obj | retail, upstream name already matches, high
 // pdb params: usChannel
 bool BSTreadTransfInterpolator::GetChannelPosed(int usChannel)
@@ -350,6 +351,7 @@ class A43600Base
 
 // Saves the base data, entry count, each entry's name and two colors, then the target link ID to the stream.
 // @fnv 0x00a43600
+// src: XBOX_RETAIL_PDB 0x00a43600
 // pdb: BSTreadTransfInterpolator::SaveBinary | BSTreadTransfInterpolator.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: ui
@@ -384,28 +386,29 @@ inline BSTreadTransfInterpolator::BSTreadTransfInterpolator() throw()
 
 // Allocates a clone and copies the interpolator data.
 // @fnv 0x00a439e0
-// src: XBOX_PDB 0x00a439e0
+// src: XBOX_RETAIL_PDB 0x00a439e0
 // pdb: BSTreadTransfInterpolator::CreateClone | BSTreadTransfInterpolator.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateClone_00a439e0(void* kCloning)
+BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateClone(void* kCloning)
 {
     BSTreadTransfInterpolator* pkClone = new BSTreadTransfInterpolator;
-    FUN_00a43690(pkClone, kCloning);
+    BSTreadTransfInterpolator_CopyMembers(pkClone, kCloning);
     return pkClone;
 }
 
-extern void* DAT_0109b220;
+extern void* ms_pcEmptyString_0109b220_2;
 
 struct a43840_Mem
 {
     __declspec(nothrow) void __thiscall _DeallocateAlias(void*);
 };
 
-extern a43840_Mem DAT_011f6238;
+extern a43840_Mem g_memoryManager_011f6238_2;
 
 // Frees the entry array; member and base destructors release the reference and interpolator data.
 // @fnv 0x00a43840
+// src: XBOX_RETAIL_PDB 0x00a43840
 // pdb: BSTreadTransfInterpolator::~BSTreadTransfInterpolator | BSTreadTransfInterpolator.obj | retail, upstream name already matches, high
 BSTreadTransfInterpolator::~BSTreadTransfInterpolator()
 {
@@ -421,12 +424,12 @@ BSTreadTransfInterpolator::~BSTreadTransfInterpolator()
             {
                 p = p - 1;
                 void* e = p->m_kName;
-                if (e != DAT_0109b220)
+                if (e != ms_pcEmptyString_0109b220_2)
                 {
                     InterlockedDecrement((long volatile*)((char*)e - 8));
                 }
             } while (--i >= 0);
         }
-        DAT_011f6238._DeallocateAlias((char*)pElements - 4);
+        g_memoryManager_011f6238_2._DeallocateAlias((char*)pElements - 4);
     }
 }

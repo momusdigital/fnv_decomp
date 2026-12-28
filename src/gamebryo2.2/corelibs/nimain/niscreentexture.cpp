@@ -24,16 +24,17 @@ inline void* __cdecl operator new(unsigned int, void* memory) throw()
 // src/gamebryo2.2/corelibs/nimain/niscreentexture.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niscreentexture.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern const void* g_011f5ee0;
+extern const void* g_pcStreamClassName_2;
 
 // @fnv 0x00a955f0
 const NiRTTI* NiScreenTexture::GetRTTI() const
 {
-    return reinterpret_cast<const NiRTTI*>(&g_011f5ee0);
+    return reinterpret_cast<const NiRTTI*>(&g_pcStreamClassName_2);
 }
 
 // Calls NiObject::RegisterStreamables on the stream, then registers the texturing property's streamables; returns false if the base call fails.
 // @fnv 0x00a954f0
+// src: XBOX_RETAIL_PDB 0x00a954f0
 // pdb: NiScreenTexture::RegisterStreamables | NiScreenTexture.obj | retail, upstream name already matches, high
 // pdb params: kStream
 bool NiScreenTexture::RegisterStreamables(NiStream& kStream)
@@ -44,15 +45,15 @@ bool NiScreenTexture::RegisterStreamables(NiStream& kStream)
     return true;
 }
 
-extern int DAT_010a048c;
+extern int NiScreenTexture_vtable;
 void __cdecl _NiFreeAlias(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 // @fnv 0x00a95590
 // src: GUESS 0x00a95590 (confidence: medium)
 // pdb: NiScreenTexture::~NiScreenTexture | NiScreenTexture.obj | retail, object-file run extension, low
-void NiScreenTexture::ReleaseReference_00a95590()
+void NiScreenTexture::ReleaseReference()
 {
-    *reinterpret_cast<void**>(this) = (void*)&DAT_010a048c;
+    *reinterpret_cast<void**>(this) = (void*)&NiScreenTexture_vtable;
     NiRenderer* r = NiRenderer::ms_pRenderer;
     if (r)
     {
@@ -71,12 +72,13 @@ void NiScreenTexture::ReleaseReference_00a95590()
 }
 
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_00a95590, then if flags has bit 1 set frees this with size 0x20, and returns this.
+// Calls ReleaseReference, then if flags has bit 1 set frees this with size 0x20, and returns this.
 // @fnv 0x00a95740
+// src: EXE 0x00a95740
 // pdb: NiScreenTexture::`scalar deleting destructor' | NiScreenTexture.obj | retail, object-file gap fill, high
-void* __thiscall NiScreenTexture::FUN_00a95740(unsigned int flags)
+void* __thiscall NiScreenTexture::ScalarDeletingDestructor(unsigned int flags)
 {
-    ReleaseReference_00a95590();
+    ReleaseReference();
     if (flags & 1)
         _delete(this, sizeof(NiScreenTexture));
     return this;
@@ -122,6 +124,7 @@ struct RendererDataRecord
 };
 // Links the object to the stream, writes the rect count, then serializes each rect's shorts and color, and saves the link ID.
 // @fnv 0x00a95a90
+// src: XBOX_RETAIL_PDB 0x00a95a90
 // pdb: NiScreenTexture::SaveBinary | NiScreenTexture.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiNumRects, i, kColor, kRect
@@ -145,8 +148,8 @@ void NiScreenTexture::SaveBinary(NiStream& kStream)
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_spTexProp));
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int bytes);
-void __cdecl _NiFree_00aa10f0(void* memory);
+void* __cdecl NiMalloc_00aa1070(unsigned int bytes);
+void __cdecl NiFree_00aa10f0(void* memory);
 
 struct ScreenRectArray
 {
@@ -168,7 +171,7 @@ void ScreenRectArray::NiTSet_NiScreenTexture_ScreenRect_NiTMallocInterface_NiScr
         RendererDataRecord* pNew;
         if (uiNewSize > 0)
         {
-            pNew = static_cast<RendererDataRecord*>(_NiMalloc_00aa1070(uiNewSize * sizeof(RendererDataRecord)));
+            pNew = static_cast<RendererDataRecord*>(NiMalloc_00aa1070(uiNewSize * sizeof(RendererDataRecord)));
             for (unsigned int i = 0; i < m_uiAllocatedCapacity; ++i)
             {
                 pNew[i] = m_pBase[i];
@@ -178,7 +181,7 @@ void ScreenRectArray::NiTSet_NiScreenTexture_ScreenRect_NiTMallocInterface_NiScr
         {
             pNew = 0;
         }
-        _NiFree_00aa10f0(m_pBase);
+        NiFree_00aa10f0(m_pBase);
         m_pBase = pNew;
         m_uiElementCount = uiNewSize;
     }
@@ -245,11 +248,11 @@ void* __cdecl Object_DispatchCommandFour(unsigned int size);
 static inline void InitScreenTextureBase(NiScreenTexture* p) throw()
 {
     ::new (p) NiObject;
-    *reinterpret_cast<void**>(p) = &DAT_010a048c;
+    *reinterpret_cast<void**>(p) = &NiScreenTexture_vtable;
 }
 
 // @fnv 0x00a958b0
-// src: EXE 0x00a958b0
+// src: XBOX_RETAIL_PDB 0x00a958b0
 // pdb: NiScreenTexture::CreateObject | NiScreenTexture.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiScreenTexture* __cdecl NiScreenTexture_CreateObject()
@@ -258,7 +261,7 @@ NiScreenTexture* __cdecl NiScreenTexture_CreateObject()
     if (p != 0)
     {
         ::new (p) NiObject;
-        *reinterpret_cast<void* volatile*>(p) = (void*)&DAT_010a048c;
+        *reinterpret_cast<void* volatile*>(p) = (void*)&NiScreenTexture_vtable;
         *(RendererDataRecord* volatile*)&p->m_kScreenRects = 0;
         *(volatile unsigned int*)&p->m_uiElementCount = 0;
         *(volatile unsigned int*)&p->m_uiAllocatedCapacity = 0;
@@ -275,6 +278,7 @@ NiScreenTexture* __cdecl NiScreenTexture_CreateObject()
 
 // Links the stream's texturing property, releasing the old reference and acquiring the new one.
 // @fnv 0x00a95600
+// src: XBOX_RETAIL_PDB 0x00a95600
 // pdb: NiScreenTexture::LinkObject | NiScreenTexture.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiScreenTexture::LinkObject(NiStream& kStream)
@@ -329,6 +333,7 @@ struct ReadScreenRectArray
 };
 // Reads a count and that many screen rects from the stream, appending each to rects and growing the array as needed.
 // @fnv 0x00a958f0
+// src: XBOX_RETAIL_PDB 0x00a958f0
 // pdb: NiScreenTexture::LoadBinary | NiScreenTexture.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiNumRects, i, kRect
@@ -359,7 +364,7 @@ void NiScreenTexture::LoadBinary(NiStream& kStream)
     kStream.ReadLinkIDStub();
 }
 
-struct S_00a95660_Rect
+struct NiScreenTexture_Rect
 {
     short a, b;
     unsigned short c, d, e, f;
@@ -367,6 +372,7 @@ struct S_00a95660_Rect
 };
 // Checks base equality and capacity, examines rectangle fields and colors, then returns the texturing-property comparison.
 // @fnv 0x00a95660
+// src: XBOX_RETAIL_PDB 0x00a95660
 // pdb: NiScreenTexture::IsEqual | NiScreenTexture.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkTexture, uiNumRects, i, kOtherRect, kRect
@@ -380,8 +386,8 @@ bool NiScreenTexture::IsEqual(NiObject* pkObject) const
         return false;
     for (unsigned int i = 0; i < n; i++)
     {
-        S_00a95660_Rect& refSelf = reinterpret_cast<S_00a95660_Rect*>(m_kScreenRects)[i];
-        S_00a95660_Rect& refOther = reinterpret_cast<S_00a95660_Rect*>(apOther->m_kScreenRects)[i];
+        NiScreenTexture_Rect& refSelf = reinterpret_cast<NiScreenTexture_Rect*>(m_kScreenRects)[i];
+        NiScreenTexture_Rect& refOther = reinterpret_cast<NiScreenTexture_Rect*>(apOther->m_kScreenRects)[i];
         if (refSelf.a != refOther.a && refSelf.b != refOther.b && refSelf.c != refOther.c && refSelf.d != refOther.d &&
             refSelf.e != refOther.e && refSelf.f != refOther.f)
         {

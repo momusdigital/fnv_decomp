@@ -68,10 +68,10 @@ class DE1F50Shape : public DE1F50ReferencedObject
     int unk58;
     int unk5C;
 };
-class FUN_00de1f50 : public DE1F50Shape
+class hkDisplayBox : public DE1F50Shape
 {
   public:
-    FUN_00de1f50(const DE1F50Vector4& v);
+    hkDisplayBox(const DE1F50Vector4& v);
     virtual void unk00();
 
     DE1F50Vector4 m_vector;
@@ -79,7 +79,7 @@ class FUN_00de1f50 : public DE1F50Shape
 
 extern "C" void _ReadWriteBarrier();
 #include <math.h>
-extern float DAT_010c7180[4], DAT_010c7190[4], DAT_010c71a0[4], DAT_010c71e0[4];
+extern float kCylinderUnitBasisVector[4], kDefaultWheelContactNormal[4], kDisplayUnitAxisZ[4], g_rotationOffset_010c71e0[4];
 struct AllocObj
 {
     virtual void v00();
@@ -255,7 +255,7 @@ __forceinline void MathVector::SetRotatedDirection(const Quaternion& rotation, c
     __m128 phase = _mm_mul_ps(_mm_shuffle_ps(q, q, 0xc9), _mm_shuffle_ps(lenSq, lenSq, 0xd2));
     __m128 cols = _mm_shuffle_ps(q, q, 0xff);
     __m128 cb = _mm_mul_ps(_mm_shuffle_ps(q, q, 0xd2), _mm_shuffle_ps(lenSq, lenSq, 0xc9));
-    __m128 xmm5 = _mm_add_ps(_mm_mul_ps(cols, cols), *(const __m128*)DAT_010c71e0);
+    __m128 xmm5 = _mm_add_ps(_mm_mul_ps(cols, cols), *(const __m128*)g_rotationOffset_010c71e0);
     phase = _mm_mul_ps(_mm_sub_ps(phase, cb), cols);
     xmm3 = _mm_add_ss(xmm3, xmm7);
     __m128 xmm2 = _mm_shuffle_ps(xmm3, xmm3, 0);
@@ -338,7 +338,7 @@ struct CachePair
     Quaternion delta;
 };
 // @fnv 0x00d58590
-// src: HAVOK_SRC 0x00d58590
+// src: XBOX_RETAIL_PDB 0x00d58590
 // pdb: hkDisplayCylinder::buildGeometry | hkDisplayCylinder.obj | retail, upstream name already matches, high
 // pdb locals: stepQuat, unitAxis, currQuat
 __declspec(noinline) void __fastcall hkDisplayCylinder_buildGeometry(CylinderMeshBuilder* self)
@@ -362,11 +362,11 @@ __declspec(noinline) void __fastcall hkDisplayCylinder_buildGeometry(CylinderMes
         {
             MathVector basis;
             if (AbsValue(unit.at(0)) > 0.5)
-                basis = *(const __m128*)DAT_010c7190;
+                basis = *(const __m128*)kDefaultWheelContactNormal;
             else if (AbsValue(unit.at(1)) > 0.5)
-                basis = *(const __m128*)DAT_010c71a0;
+                basis = *(const __m128*)kDisplayUnitAxisZ;
             else
-                basis = *(const __m128*)DAT_010c7180;
+                basis = *(const __m128*)kCylinderUnitBasisVector;
             radial.cross(unit, basis);
             radial.normalize();
             radial.multiply(self->m_80);
@@ -407,7 +407,7 @@ __declspec(noinline) void __fastcall hkDisplayCylinder_buildGeometry(CylinderMes
                     __m128 phase = _mm_mul_ps(_mm_shuffle_ps(q, q, 0xc9), zxy.raw());
                     __m128 cols = _mm_shuffle_ps(q, q, 0xff);
                     __m128 cb = _mm_mul_ps(_mm_shuffle_ps(q, q, 0xd2), yzx.raw());
-                    __m128 xmm5 = _mm_add_ps(_mm_mul_ps(cols, cols), *(const __m128*)DAT_010c71e0);
+                    __m128 xmm5 = _mm_add_ps(_mm_mul_ps(cols, cols), *(const __m128*)g_rotationOffset_010c71e0);
                     phase = _mm_mul_ps(_mm_sub_ps(phase, cb), cols);
                     xmm3 = _mm_add_ss(xmm3, xmm7);
                     __m128 xmm2 = _mm_shuffle_ps(xmm3, xmm3, 0);

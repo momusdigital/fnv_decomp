@@ -5,7 +5,7 @@
 #include <string.h>
 // Converts forward slashes to backslashes, removes repeated backslashes after the first two characters, and returns whether either change occurred.
 // @fnv 0x00aa2a00
-// src: GAMEBRYO_LIB 0x00aa2a00
+// src: XBOX_DEBUG_PDB 0x00aa2a00
 // pdb: NiPath::Standardize | NiPath.obj | debug, upstream name already matches, high
 // pdb params: pcPath
 // pdb locals: bModified, bLastCharWasSlash, uiWrite, uiLen, uiRead, c, bThisCharIsSlash
@@ -41,24 +41,24 @@ bool NiPath_Standardize(char* pcPath)
     return changed;
 }
 
-char* __cdecl FUN_00ec7750(char*, const char*);
+char* __cdecl strstr_00ec7750(char*, const char*);
 int __cdecl _strcpy_s(char*, unsigned int, const char*);
 // Replaces each backslash-dot-backslash sequence with a backslash by shifting the tail left, then rescans.
 // @fnv 0x00aa2a70
 void __cdecl RemoveDotSlash(char* pcPath)
 {
     const char acSlashDotSlash[4] = "\\.\\";
-    char* pcDotSlash = FUN_00ec7750(pcPath, acSlashDotSlash);
+    char* pcDotSlash = strstr_00ec7750(pcPath, acSlashDotSlash);
     while (pcDotSlash)
     {
         const char* pcAfterDot = pcDotSlash + 2;
         unsigned int uiLen = strlen(pcDotSlash);
         _strcpy_s(pcDotSlash, uiLen, pcAfterDot);
-        pcDotSlash = FUN_00ec7750(pcPath, acSlashDotSlash);
+        pcDotSlash = strstr_00ec7750(pcPath, acSlashDotSlash);
     }
 }
 
-namespace fnv_00aa2ac0 {
+namespace fnv_RemoveParentDirSegments {
 void __cdecl NiPath_Standardize(char*);
 void __cdecl RemoveDotSlash(char*);
 char __cdecl Path_IsRelative(char*);
@@ -120,7 +120,7 @@ void __cdecl RemoveParentDirSegments(char* path)
         found = strstr(path, (char*)&pattern);
     }
 }
-}  // namespace fnv_00aa2ac0
+}  // namespace fnv_RemoveParentDirSegments
 
 void __cdecl RemoveParentDirSegments(char* pcPath);
 

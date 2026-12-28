@@ -10,18 +10,18 @@
 // src/havok/physics/collide/agent/compoundagent/bvtreestream/hkpbvtreestreamagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtreestream/hkpbvtreestreamagent.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C" void __cdecl hkpBvTreeAgent_staticGetPenetrations(void*, void*, void*, void*);
-struct FUN_00d2dd30_class
+struct getPenetrations_Class
 {
-    void __thiscall FUN_00d2dd30(void* a, void* b, void* c, void* d);
+    void __thiscall getPenetrations(void* a, void* b, void* c, void* d);
 };
-extern "C" void __cdecl hkpAgent1nSector_ProcessEntries_00da3510(void* a, void* b);
-struct FUN_00d2ddd0_class
+extern "C" void __cdecl InvalidateAgentSeparationCaches(void* a, void* b);
+struct RemovePoint_Class
 {
-    void __thiscall FUN_00d2ddd0(int a);
+    void __thiscall RemovePoint(int a);
 };
 extern "C" void __cdecl hkpBvTreeAgent_staticGetClosestPoints(void*, void*, void*, void*);
 // @fnv 0x00d2dd50
-extern "C" void __stdcall FUN_00d2dd50(void* a, void* b, void* c, void* d)
+extern "C" void __stdcall getClosestPoints(void* a, void* b, void* c, void* d)
 {
     hkpBvTreeAgent_staticGetClosestPoints(a, b, c, d);
 }
@@ -29,9 +29,9 @@ extern "C" void __stdcall FUN_00d2dd50(void* a, void* b, void* c, void* d)
 void __cdecl hkpBvTreeAgent_staticLinearCast(void*, void*, void*, void*, void*);
 struct OperationAdapter
 {
-    void FUN_00d2dd70(void* a, void* b, void* c, void* d, void* e);
+    void StreamLinearCastAbi(void* a, void* b, void* c, void* d, void* e);
 };
-struct FUN_00d2dda0_class
+struct hkpBvTreeStreamAgent
 {
     virtual void finish(int);
     int unk04;
@@ -46,13 +46,13 @@ struct FUN_00d2dda0_class
     int unk28;
     int unk2c;
     int unk30;
-    void __thiscall FUN_00d2dda0(int value);
+    void __thiscall cleanup(int value);
 };
 extern void __cdecl hkAgent1nMachine_Destroy(void*, int, int, int);
 void __cdecl _hkAgent1nMachine_WarpTime(void* self, float a, float b, void* c);
-struct FUN_00d2ddf0_Class
+struct WarpTime_Class
 {
-    void __thiscall FUN_00d2ddf0(float a, float b, void* c);
+    void __thiscall WarpTime(float a, float b, void* c);
 };
 struct RefObj
 {
@@ -73,9 +73,9 @@ inline void* hkAlloc(int n)
 }
 void* __cdecl hkpBvTreeStreamAgent_createShapeBvAgent(int a, int b, int c, int d);
 void hkpBvTreeStreamAgent_createBvTreeShapeAgent();
-void hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970();
-void hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0();
-void hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0();
+void GetBvTreePenetrationsFlipped();
+void GetBvTreeClosestPointsFlipped();
+void LinearCastBvTreeFlipped();
 void hkpBvTreeStreamAgent_createShapeBvAgent();
 void hkpBvTreeAgent_staticGetClosestPoints();
 void hkpBvTreeAgent_staticLinearCast();
@@ -93,42 +93,42 @@ struct Registry
     void AppendRecordAndRegisterAgents(Conversion*, int, int);
 };
 void hkpBvTreeStreamAgent_registerMultiRayAgent(Registry* dispatcher);
-typedef void*(__cdecl* S_00d2e8e0_CreateFunc)(void*, void*, void*, void*);
-typedef void(__cdecl* S_00d2e8e0_GetPenetrationsFunc)(void*, void*, void*, void*);
-typedef void(__cdecl* S_00d2e8e0_GetClosestPointsFunc)(void*, void*, void*, void*);
-typedef void(__cdecl* S_00d2e8e0_LinearCastFunc)(void*, void*, void*, void*, void*);
+typedef void*(__cdecl* Object_RegisterSymmetricAgentFunctions_CreateFunc)(void*, void*, void*, void*);
+typedef void(__cdecl* Object_RegisterSymmetricAgentFunctions_GetPenetrationsFunc)(void*, void*, void*, void*);
+typedef void(__cdecl* Object_RegisterSymmetricAgentFunctions_GetClosestPointsFunc)(void*, void*, void*, void*);
+typedef void(__cdecl* Object_RegisterSymmetricAgentFunctions_LinearCastFunc)(void*, void*, void*, void*, void*);
 void* hkpBvTreeStreamAgent_dispatchBvTreeConvexList(void*, void*, void*, void*);
-void hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970(void*, void*, void*, void*);
-void hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0(void*, void*, void*, void*);
-void hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0(void*, void*, void*, void*, void*);
+void GetBvTreePenetrationsFlipped(void*, void*, void*, void*);
+void GetBvTreeClosestPointsFlipped(void*, void*, void*, void*);
+void LinearCastBvTreeFlipped(void*, void*, void*, void*, void*);
 void* hkpBvTreeStreamAgent_dispatchConvexListBvTree(void*, void*, void*, void*);
 void hkpBvTreeAgent_staticGetClosestPoints(void*, void*, void*, void*);
 void hkpBvTreeAgent_staticLinearCast(void*, void*, void*, void*, void*);
-struct S_00d2e8e0_AgentFuncs
+struct Object_RegisterSymmetricAgentFunctions_AgentFuncs
 {
-    S_00d2e8e0_CreateFunc m_pCreateFunc;
-    S_00d2e8e0_GetPenetrationsFunc m_pQueryPenetrationsFunc;
-    S_00d2e8e0_GetClosestPointsFunc m_pGetPenetrationsFunc;
-    S_00d2e8e0_LinearCastFunc m_pLinearCastFunc;
+    Object_RegisterSymmetricAgentFunctions_CreateFunc m_pCreateFunc;
+    Object_RegisterSymmetricAgentFunctions_GetPenetrationsFunc m_pQueryPenetrationsFunc;
+    Object_RegisterSymmetricAgentFunctions_GetClosestPointsFunc m_pGetPenetrationsFunc;
+    Object_RegisterSymmetricAgentFunctions_LinearCastFunc m_pLinearCastFunc;
     bool m_bIsFlipped;
     bool m_bIsPredictive;
 };
-struct S_00d2e8e0_Dispatcher
+struct hkpCollisionDispatcher_Dispatcher
 {
-    void AppendRecordAndRegisterAgents(S_00d2e8e0_AgentFuncs& f, int typeA, int typeB);
+    void AppendRecordAndRegisterAgents(Object_RegisterSymmetricAgentFunctions_AgentFuncs& f, int typeA, int typeB);
 };
-void Object_RegisterSymmetricAgentFunctions(S_00d2e8e0_Dispatcher* dispatcher);
+void Object_RegisterSymmetricAgentFunctions(hkpCollisionDispatcher_Dispatcher* dispatcher);
 void __cdecl hkpBvTreeAgent_staticGetClosestPoints(int bodyA, int b, int c, hkpCdPointCollector* collector);
-void __cdecl hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0(int a, int b, int c, int d);
-extern float DAT_0104da48;
+void __cdecl GetBvTreeClosestPointsFlipped(int a, int b, int c, int d);
+extern float g_D2E9B0MaxDistance_0104da48;
 struct Context
 {
     void hkpShapeCollectionAgent_getClosestPoints(void* bodyA, void* bodyB, void* input, hkpSymmetricAgentFlipCollector* collector);
-    void UpdateState_00d2edd0(void* bodyA, void* bodyB, void* input, void* fourth);
+    void getClosestPoints(void* bodyA, void* bodyB, void* input, void* fourth);
 };
 extern "C" void* __cdecl hkStatisticsCollector_getAllocatedSize(void* p, unsigned int size);
 extern "C" void __cdecl hkpAgentMachineUtil_calc1nStatistics(void* agentTrack, int input, void* collector);
-extern "C" const char str_010ce828[];
+extern "C" const char str_SectorPtrs[];
 struct VisitTarget
 {
     virtual void v00()
@@ -171,13 +171,13 @@ struct BufOwner
     PackedBuffer m_buf;
     void __thiscall VisitPackedBuffer(VisitTarget* target, int flags);
 };
-void __cdecl hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970(void* bodyA, void* bodyB, void* arg3, void* orig_collector);
-struct FUN_00d2eb50_nib
+void __cdecl GetBvTreePenetrationsFlipped(void* bodyA, void* bodyB, void* arg3, void* orig_collector);
+struct SwapFields_nib
 {
     unsigned char lo : 4;
     unsigned char hi : 4;
 };
-struct FUN_00d2eb50_cls
+struct SwapFields_Class
 {
     unsigned short m_w00;
     unsigned short m_w02;
@@ -186,7 +186,7 @@ struct FUN_00d2eb50_cls
     unsigned char m_unk07;
     unsigned char m_b08;
     unsigned char m_b09;
-    FUN_00d2eb50_nib m_nib0a;
+    SwapFields_nib m_nib0a;
     void __thiscall SwapFields();
 };
 struct CpuCallData
@@ -195,14 +195,14 @@ struct CpuCallData
     float bound;
     unsigned int value;
 };
-extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern unsigned char hkpSymmetricAgentFlipCollector_vtable;
 struct CpuObject
 {
-    void FUN_00d2dd50(void*, void*, unsigned int, CpuCallData*);
+    void getClosestPoints(void*, void*, unsigned int, CpuCallData*);
     void DispatchWithBoundData(void*, void*, unsigned int, unsigned int);
 };
-struct CallTarget_00d2de20
+struct hkpBvTreeStreamAgent_CallTarget
 {
     int hkpBvTreeStreamAgent_updateShapeCollectionFilter(int, int, int, int);
 };
@@ -211,10 +211,10 @@ struct SearchObject
     int CallTarget(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 // Game side wrapper that fills the collector and hands it to the query routine.
-struct FUN_00d43cd0_class
+struct hkpShapeCollectionAgent_View
 {
     void __thiscall ProcessCollisionEntries(void* a, void* b, void* c, void* d);
-    void __thiscall UpdateState_00d2ed90(void* bodyA, void* bodyB, void* input, void* a4);
+    void __thiscall getPenetrations(void* bodyA, void* bodyB, void* input, void* a4);
 };
 
 #include <xmmintrin.h>
@@ -224,7 +224,7 @@ struct S2ee10_Ref
 };
 
 struct S2ee10_Vec4;
-extern "C" const S2ee10_Vec4 DAT_010c4c00;
+extern "C" const S2ee10_Vec4 negateMask_010c4c00;
 
 struct S2ee10_Simd
 {
@@ -249,7 +249,7 @@ struct S2ee10_Vec4
 
 inline void S2ee10_Vec4::setNeg4(const S2ee10_Vec4& v)
 {
-    m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c4c00.m_vComponents);
+    m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c4c00.m_vComponents);
 }
 
 struct S2ee10_ContactPoint
@@ -326,15 +326,15 @@ class hkpAgentBase
 class hkpSymmetricAgentT : public hkpAgentBase
 {
   public:
-    void ProcessEntries_00d2ee10(const hkpCdBody& bodyA, S2ee10_Ref bodyB, const CollisionAgentContext& input,
+    void processCollision(const hkpCdBody& bodyA, S2ee10_Ref bodyB, const CollisionAgentContext& input,
                       S2ee10_Output& result);
 };
 
 // @fnv 0x00d2ee10
-// src: GUESS 0x00d2ee10 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d2ee10
 // pdb: hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent>::processCollision | hkpBvTreeStreamAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, result
-void hkpSymmetricAgentT::ProcessEntries_00d2ee10(const hkpCdBody& bodyA, S2ee10_Ref bodyB, const CollisionAgentContext& input,
+void hkpSymmetricAgentT::processCollision(const hkpCdBody& bodyA, S2ee10_Ref bodyB, const CollisionAgentContext& input,
                                       S2ee10_Output& result)
 {
     float oldTime = result.m_fTimeOfImpact.m_uiCommandId;
@@ -348,7 +348,7 @@ void hkpSymmetricAgentT::ProcessEntries_00d2ee10(const hkpCdBody& bodyA, S2ee10_
     if (oldTime != result.m_fTimeOfImpact.m_uiCommandId)
     {
         __m128 n = _mm_load_ps((const float*)&result.m_fTimeOfImpact.m_vSeparatingNormal);
-        result.m_fTimeOfImpact.m_vSeparatingNormal.m_vComponents = _mm_xor_ps(n, DAT_010c4c00.m_vComponents);
+        result.m_fTimeOfImpact.m_vSeparatingNormal.m_vComponents = _mm_xor_ps(n, negateMask_010c4c00.m_vComponents);
         result.m_fTimeOfImpact.m_kGskCache.flip();
     }
 }

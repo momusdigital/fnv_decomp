@@ -19,8 +19,8 @@ public:
 
     void ApplyEffect();
     void UpdateParalysisEffect(float afSecondsElapsed);
-    void Start_008263c0();
-    void Finish_008264b0();
-    void FinishInitLoadGame_00826550(Actor* apActor);
-    void Revert_00826570(TESObjectREFR* apActor);
+    void ParalysisEffect_Start();
+    void ParalysisEffect_Finish();
+    void FinishInitLoadGame(Actor* apActor);
+    void ParalysisEffect_Revert(TESObjectREFR* apActor);
 };

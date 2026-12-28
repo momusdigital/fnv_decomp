@@ -14,8 +14,8 @@ class PositionKeyInterpolator
 };
 
 
-extern "C" float DAT_011a9424;
-extern "C" float DAT_011a9428;
-extern "C" float DAT_011a942c;
+extern "C" float g_kA495F0InvalidPoint_011a9424;
+extern "C" float g_fInvalidPoint3Y;
+extern "C" float g_fInvalidPoint3Z;
 
 #endif

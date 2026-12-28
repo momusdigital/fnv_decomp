@@ -46,19 +46,19 @@ public:
     float Length() const;
 
     PodPoint3& ScaleComponents(float scalar);
-    PodPoint3 FUN_00439e90(const PodPoint3& shift) const;
-    PodPoint3* FUN_00439e90(PodPoint3* output, const PodPoint3* other) const;
+    PodPoint3 ProjectileLaunched_00439e90(const PodPoint3& shift) const;
+    PodPoint3* ProjectileLaunched_00439e90(PodPoint3* output, const PodPoint3* other) const;
     PodPoint3 SubtractIntoVector(const PodPoint3& other) const;
     void SubtractIntoVector();
-    PodPoint3 FUN_004b3800(const PodPoint3& pt) const;
+    PodPoint3 NiPoint3_Cross(const PodPoint3& pt) const;
     void Unitize_004a0c10();
-    float FUN_00457910();
-    float FUN_00457990() const;
-    double FUN_004a7290();
-    PodPoint3* FUN_006815c0();
+    float NiPoint3_UnitizeGetLength();
+    float Length_00457990() const;
+    double BSMultiBound_QShape();
+    PodPoint3* GetItem_Class_006815c0();
     PodPoint3* SetComponents(float x, float y, float z);
-    void FUN_0043d410(float x, int y, int z);
-    char* GetViewerString_00a59af0(const char* text);
+    void UpdateObjectLighting_Class(float x, int y, int z);
+    char* NiPoint3_GetViewerString(const char* text);
 
     static void* operator new[](size_t size);
     static void operator delete[](void* memory);
@@ -71,6 +71,7 @@ template <class T, unsigned int Growth>
 void __fastcall FreeSimpleArrayStorage(BSSimpleArray<T, Growth>* array);
 
 // @fnv 0x006ac010
+// src: XBOX_DEBUG_PDB 0x006ac010
 // pdb: BSSimpleArray<PathingLocation,1024>::Clear | NavMeshSearchMultipleGoals.obj | debug, call graph, medium
 // pdb params: abFreeMemory
 template <>
@@ -89,7 +90,7 @@ void BSSimpleArray<PathingLocation, 1024>::Clear(bool freeStorage)
     }
 }
 
-struct _dummy_FUN_00984230
+struct hkpAabbPhantom_getAabb_dummy_FUN
 {
     void* hkpAabbPhantom_getAabb();
 };
@@ -101,19 +102,20 @@ void* __fastcall hkpAabbPhantom_getAabb(char* pThis)
     return pThis + 0xB0;
 }
 
-struct FUN_006aabf0_shell
+struct PathingLOSGridMap
 {
     unsigned char GetByteAt39();
 };
 
 // @fnv 0x006aabf0
+// src: XBOX_DEBUG_PDB 0x006aabf0
 // pdb: PathingLOSGridMap::GetCenterPoint | NavMeshSearchLOS.obj | debug, object-file gap fill, medium
-unsigned char FUN_006aabf0_shell::GetByteAt39()
+unsigned char PathingLOSGridMap::GetByteAt39()
 {
     return *(unsigned char*)((char*)this + 0x39);
 }
 
-struct FUN_006ab150_shell
+struct PathingRequestLOS_GetSearchCenter_Class
 {
     char m_data[0xc8];
     NiPoint3 m_kPoint;
@@ -123,7 +125,7 @@ struct FUN_006ab150_shell
 // Copies the stored point into akDest and returns akDest.
 // @fnv 0x006ab150
 // src: COMMUNITY 0x006ab150
-NiPoint3& FUN_006ab150_shell::PathingRequestLOS_GetSearchCenter(NiPoint3& akDest)
+NiPoint3& PathingRequestLOS_GetSearchCenter_Class::PathingRequestLOS_GetSearchCenter(NiPoint3& akDest)
 {
     akDest = m_kPoint;
     return akDest;
@@ -136,8 +138,8 @@ void* BSMultiBoundRoom::TESCombatStyle_GetAdvancedData()
     return reinterpret_cast<char*>(this) + 0xB4;
 }
 
-namespace fnv_006ab380 {
-struct FUN_006ab380_shell
+namespace fnv_GetDest {
+struct GetDest_Class
 {
     char m[0x3c];
     NiPoint3 mDest;
@@ -146,25 +148,26 @@ struct FUN_006ab380_shell
 
 // Copies mDest into akDest and returns akDest.
 // @fnv 0x006ab380
-NiPoint3& FUN_006ab380_shell::GetDest(NiPoint3& akDest)
+NiPoint3& GetDest_Class::GetDest(NiPoint3& akDest)
 {
     akDest = mDest;
     return akDest;
 }
-}  // namespace fnv_006ab380
+}  // namespace fnv_GetDest
 
-struct SD_006aa6e0
+struct NavMeshSearchLOS_SD
 {
-    void FUN_006aa710();
-    void* FUN_006aa6e0(unsigned int);
+    void NavMeshSearchLOS();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void _Deallocate(void*);
-// Calls FUN_006aa710, deallocates this when flags has bit 0 set, and returns this.
+// Calls NavMeshSearchLOS, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006aa6e0
+// src: EXE 0x006aa6e0
 // pdb: NavMeshSearchLOS::`scalar deleting destructor' | NavMeshSearchLOS.obj | retail, vtable slot, high
-void* SD_006aa6e0::FUN_006aa6e0(unsigned int flags)
+void* NavMeshSearchLOS_SD::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006aa710();
+    NavMeshSearchLOS();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -174,14 +177,15 @@ struct LocS
 {
     void GetLocation(int a);
 };
-struct FUN_006aabd0_shell
+struct NavMeshSearchLOS_View
 {
     int GetLocationAndReturn(int a);
 };
 // @fnv 0x006aabd0
+// src: XBOX_DEBUG_PDB 0x006aabd0
 // pdb: NavMeshSearchLOS::GetKeyForNode | NavMeshSearchLOS.obj | debug, object-file gap fill, medium
 // pdb params: apNavMesh, aiTri
-int FUN_006aabd0_shell::GetLocationAndReturn(int aiValue)
+int NavMeshSearchLOS_View::GetLocationAndReturn(int aiValue)
 {
     ((LocS*)((char*)this + 0x1c))->GetLocation(aiValue);
     return aiValue;
@@ -201,33 +205,35 @@ char PathingLOSMap::GetLOSValue(unsigned int aiOffset, unsigned short aOffset)
         return 0x7f;
 }
 
-struct FUN_006a7bc0_Class
+struct AStarSearch_NavMeshSearchNode_NavMeshSearchLink_View
 {
-    virtual ~FUN_006a7bc0_Class();
+    virtual ~AStarSearch_NavMeshSearchNode_NavMeshSearchLink_View();
 };
-struct FUN_006aa710 : public FUN_006a7bc0_Class
+struct NavMeshSearchLOS : public AStarSearch_NavMeshSearchNode_NavMeshSearchLink_View
 {
     char m_000000[0x206c];
     GO m_002070;
-    ~FUN_006aa710();
+    ~NavMeshSearchLOS();
 };
 // Destructor for the class; destroys the embedded GO member and the base class.
 // @fnv 0x006aa710
+// src: XBOX_RETAIL_PDB 0x006aa710
 // pdb: NavMeshSearchLOS::~NavMeshSearchLOS | NavMeshSearchLOS.obj | retail, call graph (shared callers), high
-FUN_006aa710::~FUN_006aa710()
+NavMeshSearchLOS::~NavMeshSearchLOS()
 {}
 
-struct FUN_006aac10_shell
+struct SetNodeData_Class
 {
     unsigned char m_bLOS;
     NavMeshTriangleReference m_node;
     void InitNavMeshPoint(void* apNode, NavMesh* apNavMesh, unsigned short aiTriangle);
 };
 // @fnv 0x006aac10
+// src: XBOX_DEBUG_PDB 0x006aac10
 // pdb: NavMeshSearchLOS::SetNodeData | NavMeshSearchLOS.obj | debug, call graph, high
 // pdb params: apNode, apNavMesh, aiTriangle
 // pdb locals: center
-void FUN_006aac10_shell::InitNavMeshPoint(void* apNode, NavMesh* apNavMesh, unsigned short aiTriangle)
+void SetNodeData_Class::InitNavMeshPoint(void* apNode, NavMesh* apNavMesh, unsigned short aiTriangle)
 {
     ((unsigned int*)((char*)apNode + 8))[0] = (unsigned int)apNavMesh;
     ((unsigned short*)((char*)apNode + 12))[0] = aiTriangle;
@@ -261,7 +267,7 @@ struct NodeLink
 };
 struct TerrainChunk
 {
-    unsigned char FUN_00518000();
+    unsigned char IsTeleportDoor();
 };
 struct MaterialObject
 {
@@ -273,7 +279,7 @@ struct VectVec
 };
 struct QueryObject
 {
-    bool FUN_0073cb80();
+    bool ReadState98();
     void* GetActorLockData();
     double GetFirstLightParameter();
     PodPoint3 PathingRequestLOS_GetSearchCenter();
@@ -282,7 +288,7 @@ struct QueryObject
 };
 struct FlagCollection
 {
-    void FUN_007cb2e0(void* nodeAddress);
+    void AddUninitialized(void* nodeAddress);
 };
 struct NodeInternals
 {
@@ -336,20 +342,21 @@ struct PathSearch
     NodeLink rooms;
     bool useDirection;
     NodeInternals destination;
-    int GetKeyForNode_006a94f0(NavMesh* mesh, unsigned short triangle, float cost, SearchNode** out);
-    int FUN_006a7e00(int aiKey);
+    int GetKeyForNode(NavMesh* mesh, unsigned short triangle, float cost, SearchNode** out);
+    int GetOrCreateAStarNode(int aiKey);
     void InitNavMeshPoint(SearchNode* apNode, NavMesh* apNavMesh, unsigned short aiTriangle);
     unsigned char ExpandNeighbors(NodeCost* apNode, FlagCollection* apRetNodes);
 };
 struct ConfigValue
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 extern ConfigValue g_navConfig;
 extern float g_navModifier;
-extern float __cdecl BSMAX_00404010(float v, float fTargetUpperBound);
+extern float __cdecl PrjMax_00404010(float v, float fTargetUpperBound);
 extern MaterialObject* __cdecl TESForm_GetFormByNumericID(unsigned int materialID);
 // @fnv 0x006aacb0
+// src: XBOX_RETAIL_PDB 0x006aacb0
 // pdb: NavMeshSearchLOS::GetNodeConnections | NavMeshSearchLOS.obj | retail, vtable slot, high
 // pdb params: apNode, apRetNodes
 // pdb locals: aNodeCenter, i, potherMesh, iotherEdge, usotherTri, fdoorMultiplier, pextra, fcost, pnode, nodeCenter, fnodescore, doorID, pdoor, doorLock, bmustPick, lockData, vec, deltaToNode, deltaToGoal
@@ -382,13 +389,13 @@ unsigned char PathSearch::ExpandNeighbors(NodeCost* apNode, FlagCollection* apRe
                                             continue;
                                         if (connectedMesh != apNode->node.mesh)
                                         {
-                                            if (!rooms.Modelloader_GetReferencedThis(connectedMesh->GetHavokWorldObjectCountInSceneGraph_0084e3a0())->HasNavMeshEntry())
+                                            if (!rooms.Modelloader_GetReferencedThis(connectedMesh->GetFormID_0084e3a0_2())->HasNavMeshEntry())
                                                 continue;
                                         }
                                         edgeModifier = 1.0f;
-                                        if (connectedMesh->FUN_005582f0(connectedTri)->FUN_00691140(0x1000))
+                                        if (connectedMesh->NavMesh_GetTriangle(connectedTri)->GetFlag_00691140(0x1000))
                                         {
-                                            if (query->FUN_0073cb80())
+                                            if (query->ReadState98())
                                             {
                                                 continue;
                                             }
@@ -397,7 +404,7 @@ unsigned char PathSearch::ExpandNeighbors(NodeCost* apNode, FlagCollection* apRe
                                                 MaterialObject* material;
                                                 {
                                                     int materialID =
-                                                        *connectedMesh->FUN_00699af0(connectedTri);
+                                                        *connectedMesh->GetClosedDoorInfo_00699af0(connectedTri);
                                                     material = TESForm_GetFormByNumericID(materialID);
                                                     if (material)
                                                     {
@@ -410,7 +417,7 @@ unsigned char PathSearch::ExpandNeighbors(NodeCost* apNode, FlagCollection* apRe
                                                                 if (!filter.CanUnlockDoor(static_cast<const PathingActorData*>(filterRef),
                                                                                           reinterpret_cast<TESObjectREFR*>(material), inside))
                                                                     continue;
-                                                                if (material->BGSSaveFormBuffer_GetForm()->FUN_00518000())
+                                                                if (material->BGSSaveFormBuffer_GetForm()->IsTeleportDoor())
                                                                     edgeModifier = g_navModifier;
                                                             }
                                                         }
@@ -422,18 +429,18 @@ unsigned char PathSearch::ExpandNeighbors(NodeCost* apNode, FlagCollection* apRe
                                         {
                                             PodPoint3 vecDifference =
                                                 reinterpret_cast<const PodPoint3&>(
-                                                    connectedMesh->FUN_00558220(connectedTri)) -
+                                                    connectedMesh->GetCenter(connectedTri)) -
                                                 query->PathingRequestLOS_GetSearchCenter();
-                                            if (vecDifference.FUN_004a7290() >
+                                            if (vecDifference.BSMultiBound_QShape() >
                                                 query->GetFirstLightParameter() * query->GetFirstLightParameter())
                                                 continue;
                                         }
-                                        if (query->GetFloatAtOffset68() > *g_navConfig.Setting_Float_00403e20())
+                                        if (query->GetFloatAtOffset68() > *g_navConfig.Float_00403e20())
                                         {
-                                            if (connectedMesh->FUN_005582f0(connectedTri)->FUN_00691140(0x10))
+                                            if (connectedMesh->NavMesh_GetTriangle(connectedTri)->GetFlag_00691140(0x10))
                                                 continue;
                                         }
-                                        connectedMesh->FUN_00558220(reinterpret_cast<NiPoint3*>(&candidatePoint),
+                                        connectedMesh->GetCenter(reinterpret_cast<NiPoint3*>(&candidatePoint),
                                                                    connectedTri);
                                         cost = ((NiPoint3*)&(reinterpret_cast<const PodPoint3&>(originPos) - candidatePoint))
                                                    ->NiPoint3_XYLength();
@@ -452,13 +459,13 @@ unsigned char PathSearch::ExpandNeighbors(NodeCost* apNode, FlagCollection* apRe
                                                 vecDirectionA.Unitize_004a0c10();
                                                 vecDirectionB.Unitize_004a0c10();
                                                 cost *= 1.0f - vecDirectionA.DotProduct(vecDirectionB);
-                                                cost = BSMAX_00404010(cost, 0.0f);
+                                                cost = PrjMax_00404010(cost, 0.0f);
                                             }
                                         }
                                         cost = (apNode->cost + cost) * (1.0f + extraCost);
                                         cost *= edgeModifier;
                                         switch (
-                                            FUN_006a7e00(GetKeyForNode_006a94f0(connectedMesh, connectedTri, cost, &nextNode)))
+                                            GetOrCreateAStarNode(GetKeyForNode(connectedMesh, connectedTri, cost, &nextNode)))
                                         {
                                         case 0:
                                             InitNavMeshPoint(nextNode, connectedMesh, connectedTri);
@@ -466,7 +473,7 @@ unsigned char PathSearch::ExpandNeighbors(NodeCost* apNode, FlagCollection* apRe
                                             nextNode->mesh = apNode->node.mesh;
                                             nextNode->triangle = apNode->node.triangle;
                                             nextNode->edge = edgeIndex;
-                                            apRetNodes->FUN_007cb2e0(&nextNode);
+                                            apRetNodes->AddUninitialized(&nextNode);
                                         }
                                     }
                                 }
@@ -480,7 +487,7 @@ unsigned char PathSearch::ExpandNeighbors(NodeCost* apNode, FlagCollection* apRe
     return 1;
 }
 
-struct Node_006a08a0
+struct NavMeshSearchNode_Node
 {
     NavMesh* m_pkMesh;
     unsigned short m_usTriangle;
@@ -489,13 +496,13 @@ struct Node_006a08a0
 struct SeqObj
 {
     char pad00[8];
-    Node_006a08a0 m_kNode;
-    const Node_006a08a0& GetName() const;
+    NavMeshSearchNode_Node m_kNode;
+    const NavMeshSearchNode_Node& GetName() const;
 };
 struct LOSPortalArray
 {
-    unsigned int FUN_0044ddc0();
-    NiPoint3& Object_GetIndexedValue_006a1440(unsigned int uiIndex);
+    unsigned int GetFlags_0044ddc0_2();
+    NiPoint3& GetAt_006a1440(unsigned int uiIndex);
 };
 // The shared room header does not yet declare the radius accessor.
 extern float __fastcall GetLOSRoomRadius(BSMultiBoundRoom* room);
@@ -505,11 +512,11 @@ struct LOSTarget
     NiPoint3 GetDest();
 };
 class BSFadeNode;
-struct FUN_006ab180_shell
+struct IsGoalNode_Class
 {
     char pad0000[0x2058];
     BSMultiBoundRoom* m_pkRoom;
-    Node_006a08a0 m_kRoomNode;
+    NavMeshSearchNode_Node m_kRoomNode;
     char pad2064[0xc];
     NiPointer<BSFadeNode> m_spReferencedObject;
     char pad2074[0x1c];
@@ -520,21 +527,21 @@ struct FUN_006ab180_shell
     bool NavMeshSearchLOS_IsGoalNode(SeqObj* apNode);
 };
 // @fnv 0x006ab180
-// src: XBOX_PDB 0x006ab180
+// src: XBOX_RETAIL_PDB 0x006ab180
 // pdb: NavMeshSearchLOS::IsGoalNode | NavMeshSearchLOS.obj | retail, upstream name already matches, high
 // pdb params: apNode
 // pdb locals: cscore, ignoreLocations, i, triangleCenter, vec, fnodeDistanceSquared, nodeVector
-bool FUN_006ab180_shell::NavMeshSearchLOS_IsGoalNode(SeqObj* apNode)
+bool IsGoalNode_Class::NavMeshSearchLOS_IsGoalNode(SeqObj* apNode)
 {
     char cLineOfSightValue = ((LOSTarget*)(BSFadeNode*)m_spReferencedObject)
-                                 ->GetLOSValue(apNode->m_kNode.m_pkMesh->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), apNode->m_kNode.m_usTriangle);
+                                 ->GetLOSValue(apNode->m_kNode.m_pkMesh->GetFormID_0084e3a0_2(), apNode->m_kNode.m_usTriangle);
     if (cLineOfSightValue < 0)
     {
         LOSPortalArray* pkArray = static_cast<LOSPortalArray*>(m_pkRoom->TESCombatStyle_GetAdvancedData());
-        for (unsigned int i = 0; i < pkArray->FUN_0044ddc0(); i++)
+        for (unsigned int i = 0; i < pkArray->GetFlags_0044ddc0_2(); i++)
         {
             NiPoint3 kTargetCenter = apNode->m_kNode.FastNavMeshTriLocation_GetLocation();
-            NiPoint3 kDiff = kTargetCenter - pkArray->Object_GetIndexedValue_006a1440(i);
+            NiPoint3 kDiff = kTargetCenter - pkArray->GetAt_006a1440(i);
             if (kDiff.GetSquaredXYLength() < GetLOSRoomRadius(m_pkRoom) * GetLOSRoomRadius(m_pkRoom))
             {
                 if (!m_pkInside)
@@ -557,7 +564,7 @@ bool FUN_006ab180_shell::NavMeshSearchLOS_IsGoalNode(SeqObj* apNode)
             {
                 NiPoint3 kDelta = ((LOSTarget*)(BSFadeNode*)m_spReferencedObject)->GetDest() -
                                     *(NiPoint3*)&apNode->GetName().FastNavMeshTriLocation_GetLocation();
-                float fDist = kDelta.FUN_004a7290();
+                float fDist = kDelta.BSMultiBound_QShape();
                 if (fDist < m_fClosest)
                 {
                     m_pkClosest = apNode;
@@ -569,7 +576,7 @@ bool FUN_006ab180_shell::NavMeshSearchLOS_IsGoalNode(SeqObj* apNode)
     }
 }
 
-namespace fnv_006aa780 {
+namespace fnv_BuildNodePath {
 struct Mesh
 {
     NiPoint3 GetLocationAndReturn();
@@ -583,13 +590,13 @@ struct WorldStateManager
 struct Position
 {
     float x, y, z;
-    void FUN_005c3420();
+    void GetLocation_005c3420();
 };
 struct World
 {
     WorldStateManager* hkpAabbPhantom_getAabb();
     Position* GetOffsetC(Position*);
-    void* NiAVObject_GetRotate_006a9540();
+    void* NiAVObject_GetLocalTransform();
 };
 struct Location
 {
@@ -599,16 +606,16 @@ struct Location
     NiPoint3 FastNavMeshTriLocation_GetLocation() const;
 };
 using ::NiMemObject;
-struct FUN_006e1370 : NiMemObject
+struct PathingLOSMap_View : NiMemObject
 {
     int unk, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c,
         unk40, unk44, unk48, unk4c;
-    FUN_006e1370(NiPoint3, float);
+    PathingLOSMap_View(NiPoint3, float);
 };
 struct Slot
 {
-    FUN_006e1370* ptr;
-    void FUN_0066b0d0(FUN_006e1370*);
+    PathingLOSMap_View* ptr;
+    void Reset_Class_0066b0d0(PathingLOSMap_View*);
     WorldStateManager* Modelloader_GetReferencedThis();
 };
 struct Mode
@@ -616,7 +623,7 @@ struct Mode
     signed char GetByteAt39();
 };
 extern unsigned char __cdecl MinInt(int, int);
-struct FUN_006aa780_Class
+struct AStarSearch_NavMeshSearchNode_NavMeshSearchLink
 {
     int unkCur;
     int unkValue;
@@ -2696,31 +2703,31 @@ struct FUN_006aa780_Class
     unsigned char mode;
     int state;
     bool NavMeshSearchLOS_BuildNodePath(World*, const Location*, int, int);
-    bool FUN_006a7d60(int, int, int);
-    int GetKeyForNode_006a94f0(NavMesh*, unsigned short, Location*, float);
-    void FUN_006a7c90(int);
+    bool AStarSearch_NavMeshSearchNode_NavMeshSearchLink_Search(int, int, int);
+    int GetKeyForNode(NavMesh*, unsigned short, Location*, float);
+    void AddStartNode(int);
 };
 // @fnv 0x006aa780
-// src: COMMUNITY 0x006aa780
+// src: XBOX_RETAIL_PDB 0x006aa780
 // pdb: NavMeshSearchLOS::BuildNodePath | NavMeshSearchLOS.obj | retail, upstream name already matches, high
 // pdb params: apRequest, aStartNode, apReturnNodeArray, apReturnLinkArray
 // pdb locals: startPoint, goalLoc, spgoalNodeMesh, fheuristic, center, usgoalNodeTri, goalNodeCenter
-bool FUN_006aa780_Class::NavMeshSearchLOS_BuildNodePath(World* apRequest, const Location* aStartNode, int apReturnNodeArray, int apReturnLinkArray)
+bool AStarSearch_NavMeshSearchNode_NavMeshSearchLink::NavMeshSearchLOS_BuildNodePath(World* apRequest, const Location* aStartNode, int apReturnNodeArray, int apReturnLinkArray)
 {
     unsigned short x8;
     world = apRequest;
     location = *aStartNode;
     if (!apRequest->hkpAabbPhantom_getAabb()->Modelloader_GetReferencedThis())
         return false;
-    entry.FUN_0066b0d0(new FUN_006e1370(apRequest->hkpAabbPhantom_getAabb()->Modelloader_GetReferencedThis()->GetLocationAndReturn(),
+    entry.Reset_Class_0066b0d0(new PathingLOSMap_View(apRequest->hkpAabbPhantom_getAabb()->Modelloader_GetReferencedThis()->GetLocationAndReturn(),
                                         apRequest->hkpAabbPhantom_getAabb()->Modelloader_GetReferencedThis()->GetFieldAtOffset44()));
     apRequest->hkpAabbPhantom_getAabb()->Modelloader_GetReferencedThis()->UpdateNavMeshes(&entry);
     state = 0;
     Position v5;
-    apRequest->GetOffsetC(&v5)->FUN_005c3420();
+    apRequest->GetOffsetC(&v5)->GetLocation_005c3420();
     location.mesh = aStartNode->mesh;
     location.triangle = aStartNode->triangle;
-    NiPoint3 y = location.mesh->FUN_00558220(location.triangle);
+    NiPoint3 y = location.mesh->GetCenter(location.triangle);
     location.point.x = y.x;
     location.point.y = y.y;
     location.point.z = y.z;
@@ -2729,27 +2736,27 @@ bool FUN_006aa780_Class::NavMeshSearchLOS_BuildNodePath(World* apRequest, const 
         t2 = (location.FastNavMeshTriLocation_GetLocation() - old.FastNavMeshTriLocation_GetLocation()).NiPoint3_XYLength();
     else
         t2 = 0.0f;
-    FUN_006a7c90(GetKeyForNode_006a94f0(location.mesh, location.triangle, &location, t2));
+    AddStartNode(GetKeyForNode(location.mesh, location.triangle, &location, t2));
     NavMeshPtr uA;
     oldValid = false;
-    PathingLocation z(static_cast<BGSWorldLocation*>(world->NiAVObject_GetRotate_006a9540()));
-    if (z.FUN_006dd6f0(0))
+    PathingLocation z(static_cast<BGSWorldLocation*>(world->NiAVObject_GetLocalTransform()));
+    if (z.ResolveNavMeshInfo(0))
     {
-        if (z.FUN_006dd640(&uA, &x8))
+        if (z.GetNavMeshAndTriangle(&uA, &x8))
         {
             oldValid = true;
             old.mesh = uA.Modelloader_GetReferencedThis();
             old.triangle = x8;
-            NiPoint3 s4 = old.mesh->FUN_00558220(old.triangle);
+            NiPoint3 s4 = old.mesh->GetCenter(old.triangle);
             old.point.x = s4.x;
             old.point.y = s4.y;
             old.point.z = s4.z;
         }
     }
     mode = MinInt(reinterpret_cast<Mode*>(entry.Modelloader_GetReferencedThis())->GetByteAt39() + 1, -1);
-    if (!FUN_006a7d60(apReturnNodeArray, apReturnLinkArray, 0))
+    if (!AStarSearch_NavMeshSearchNode_NavMeshSearchLink_Search(apReturnNodeArray, apReturnLinkArray, 0))
         return false;
     else
         return true;
 }
-}  // namespace fnv_006aa780
+}  // namespace fnv_BuildNodePath

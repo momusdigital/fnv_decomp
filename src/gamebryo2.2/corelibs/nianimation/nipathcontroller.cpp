@@ -12,16 +12,16 @@
 #include "../../../../include/NiTimeController.h"
 #include "../../../../include/StrArr.h"
 
-extern NiRTTI* g_011f3f80;
+extern NiRTTI* g_kPathControllerRTTI;
 
 // @fnv 0x00a49e00
 // src: COMMUNITY 0x00a49e00
 NiRTTI* __cdecl NiPathController_GetRTTI()
 {
-    return reinterpret_cast<NiRTTI*>(&g_011f3f80);
+    return reinterpret_cast<NiRTTI*>(&g_kPathControllerRTTI);
 }
 
-extern void(__cdecl* DAT_011f3ca8[])(float, NiAnimationKey const*, NiAnimationKey const*, void*);
+extern void(__cdecl* g_apfnPosInterpTable[])(float, NiAnimationKey const*, NiAnimationKey const*, void*);
 
 // Interpolates between two path keys using the key type and stride from NiPosData.
 // @fnv 0x00a49e10
@@ -46,37 +46,37 @@ void* NiPathController::InvokeIndexedCallback(void* a1, int iIndexA, int iIndexB
         base = 0;
         sz = 0;
     }
-    DAT_011f3ca8[idx](fValue, (NiAnimationKey const*)((char const*)base + (unsigned)sz * (unsigned)iIndexA),
+    g_apfnPosInterpTable[idx](fValue, (NiAnimationKey const*)((char const*)base + (unsigned)sz * (unsigned)iIndexA),
                       (NiAnimationKey const*)((char const*)base + (unsigned)sz * (unsigned)iIndexB), a1);
     return a1;
 }
 
-void __cdecl FUN_00a49d60();
+void __cdecl NiPathController_View();
 void __cdecl _delete(void*, int);
 
-// Calls FUN_00a49d60, then deletes this with size 100 if flags has bit 1 set, and returns this.
+// Calls NiPathController_View, then deletes this with size 100 if flags has bit 1 set, and returns this.
 // @fnv 0x00a4a8c0
 // pdb: NiPathController::`scalar deleting destructor' | NiPathController.obj | retail, object-file gap fill, high
 // Scalar deleting destructor: ECX is this and the unused EDX slot models the original __thiscall ABI.
 void* __fastcall DeletePathController(NiPathController* controller, void*, unsigned int flags)
 {
-    FUN_00a49d60();
+    NiPathController_View();
     if (flags & 1)
         _delete(controller, 100);
     return controller;
 }
 
-void __stdcall FUN_00a6d830(StrArr*);
-char* __cdecl _FUN_00a7d330(const char*);
+void __stdcall NiTimeController_GetViewerStrings(StrArr*);
+char* __cdecl NiGetViewerString_00a7d330(const char*);
 
-// Appends a string obtained from g_011f3f80 to pkStrings, growing the array by its capacity step when it is full.
+// Appends a string obtained from g_kPathControllerRTTI to pkStrings, growing the array by its capacity step when it is full.
 // @fnv 0x00a4b2e0
 // pdb: NiPathController::GetViewerStrings | NiPathController.obj | retail, object-file run extension, low
 // pdb params: pkStrings
 void NiPathController::AppendString(StrArr* pkStrings)
 {
-    FUN_00a6d830(pkStrings);
-    char* pStr = _FUN_00a7d330((const char*)g_011f3f80);
+    NiTimeController_GetViewerStrings(pkStrings);
+    char* pStr = NiGetViewerString_00a7d330((const char*)g_kPathControllerRTTI);
     unsigned int nSize = pkStrings->m_usSize;
     if (nSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(nSize + pkStrings->m_usGrowBy);
@@ -84,6 +84,7 @@ void NiPathController::AppendString(StrArr* pkStrings)
 }
 
 // @fnv 0x00a49c80
+// src: XBOX_RETAIL_PDB 0x00a49c80
 // pdb: NiPathController::ProcessClone | NiPathController.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 void NiPathController::ProcessClone(CloningProcess& kCloning)
@@ -98,6 +99,7 @@ void NiPathController::ProcessClone(CloningProcess& kCloning)
 }
 
 // @fnv 0x00a49cc0
+// src: XBOX_RETAIL_PDB 0x00a49cc0
 // pdb: NiPathController::RegisterStreamables | NiPathController.obj | retail, upstream name already matches, high
 // pdb params: kStream
 bool NiPathController::RegisterStreamables(NiStream& kStream)
@@ -113,12 +115,12 @@ bool NiPathController::RegisterStreamables(NiStream& kStream)
     return true;
 }
 
-extern float DAT_011a8b40[5];
-extern float DAT_011a8b2c[5];
+extern float kPathControllerAbscissaTable[5];
+extern float kPathControllerWeightTable[5];
 
 // Sums five weighted samples of GetKeyDerivativeLength at offsets scaled by a3, then multiplies the total by a3.
 // @fnv 0x00a4a6a0
-// src: XBOX_PDB 0x00a4a6a0
+// src: XBOX_RETAIL_PDB 0x00a4a6a0
 // pdb: NiPathController::PathLength | NiPathController.obj | retail, upstream name already matches, high
 // pdb params: iI0, iI1, fTime
 // pdb locals: iDegree, fResult, i
@@ -127,13 +129,13 @@ float NiPathController::PathLength(int iI0, int iI1, float fTime)
     float sum = 0.0f;
     for (int i = 0; i < 5; i++)
     {
-        float t = DAT_011a8b40[i] * fTime;
-        sum += PathSpeed(iI0, iI1, t) * DAT_011a8b2c[i];
+        float t = kPathControllerAbscissaTable[i] * fTime;
+        sum += PathSpeed(iI0, iI1, t) * kPathControllerWeightTable[i];
     }
     return sum * fTime;
 }
 
-void __stdcall FUN_00a6d730(StrArr*);
+void __stdcall NiTimeController_SaveBinary(StrArr*);
 
 inline int WriteStreamComponent(NiBinaryStream* s, void* p, int n)
 {
@@ -143,7 +145,7 @@ inline int WriteStreamComponent(NiBinaryStream* s, void* p, int n)
 // @fnv 0x00a4aeb0
 void NiPathController::LoadFromStream(NiStream& kStream)
 {
-    FUN_00a6d730(reinterpret_cast<StrArr*>(&kStream));
+    NiTimeController_SaveBinary(reinterpret_cast<StrArr*>(&kStream));
     {
         NiBinaryStream* src = kStream.m_pkOstr;
         src->m_uiAbsoluteCurrentPos += WriteStreamComponent(src, &m_usFlags, 2);
@@ -169,12 +171,12 @@ void NiPathController::LoadFromStream(NiStream& kStream)
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size) throw();
-extern int DAT_0109893c;
-extern float DAT_01012054;
+extern int NiPathController_vtable;
+extern float kFloat_m1_01012054;
 
 // Allocates a NiPathController, constructs its base, and initializes its fields; returns null on allocation failure.
 // @fnv 0x00a4b270
-// src: EXE 0x00a4b270
+// src: XBOX_RETAIL_PDB 0x00a4b270
 // pdb: NiPathController::CreateObject | NiPathController.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiPathController* __cdecl NiPathController_CreateObject() throw()
@@ -183,14 +185,14 @@ NiPathController* __cdecl NiPathController_CreateObject() throw()
     if (p != 0)
     {
         p->NiTimeController::NiTimeController();
-        *(void* volatile*)p = (void*)&DAT_0109893c;
+        *(void* volatile*)p = (void*)&NiPathController_vtable;
         *(int volatile*)&p->m_spPathData.m_pObject = 0;
         *(int volatile*)&p->m_spPctData.m_pObject = 0;
         *(float volatile*)&p->m50 = 0.0f;
         *(float volatile*)&p->m54 = 0.0f;
         *(float volatile*)&p->m5c = 0.0f;
         *(int volatile*)&p->m38 = 0;
-        p->m4c = DAT_01012054;
+        p->m4c = kFloat_m1_01012054;
         p->m3c = 0;
         p->m48 = 0;
         p->m58 = 0;
@@ -202,7 +204,7 @@ NiPathController* __cdecl NiPathController_CreateObject() throw()
 }
 
 void __cdecl NiFree(void* p);
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+void* __cdecl NiMalloc_00aa1070(unsigned int size);
 
 // If totalLength is negative, rebuilds the lengths array from segment lengths and caches the total; returns totalLength.
 // @fnv 0x00a4a8e0
@@ -215,7 +217,7 @@ float NiPathController::GetTotalPathLength()
     {
         unsigned int count = m_spPathData ? reinterpret_cast<NiPosData*>(m_spPathData.m_pObject)->m_uiNumKeys : 0;
         NiFree(lengths);
-        lengths = (float*)_NiMalloc_00aa1070(count * sizeof(float));
+        lengths = (float*)NiMalloc_00aa1070(count * sizeof(float));
         lengths[0] = 0.0f;
         for (unsigned int i = 0; i < count - 1; i++)
         {
@@ -228,7 +230,7 @@ float NiPathController::GetTotalPathLength()
     return totalLength;
 }
 
-void __stdcall func_0x00a6d5e0(NiStream* kStream);
+void __stdcall NiTimeController_LoadBinary(NiStream* kStream);
 void __fastcall ReadLinkID(NiStream* stream);
 inline void NiBinaryStream::ReadScalar(void* dst, unsigned int n)
 {
@@ -247,7 +249,7 @@ template <class T> inline void StreamRead(NiStream& stream, T& dst)
 // pdb params: kStream
 void NiPathController::ReadFromStream(NiStream* stream)
 {
-    func_0x00a6d5e0(stream);
+    NiTimeController_LoadBinary(stream);
     unsigned int mode;
     if (stream->m_uiNifFileVersion < 0x0a000102)
     {
@@ -268,7 +270,7 @@ void NiPathController::ReadFromStream(NiStream* stream)
 
 extern "C" double __cdecl fmod(double, double);
 extern "C" double __cdecl fabs(double);
-extern double DAT_01032980;
+extern double kDouble_0p0001;
 inline float PathRemainder(float x, float y)
 {
     return (float)fmod(x, y);
@@ -276,11 +278,11 @@ inline float PathRemainder(float x, float y)
 
 // Adjusts time to the unit interval, then finds the path segment and refines its local parameter for that distance.
 // @fnv 0x00a4a980
-// src: XBOX_PDB 0x00a4a980
+// src: XBOX_RETAIL_PDB 0x00a4a980
 // pdb: NiPathController::GetPercentLoc | NiPathController.obj | retail, object-file gap fill, high
 // pdb params: fPercent, uiI1, uiI2, fNormTime
 // pdb locals: uiNumPathKeys, pkPathKeys, iMaxIterations, fDist, fTime, ui0, ePathType, ucSize, fLength, ui1, i, fDiff, fTolerance
-void NiPathController::GetPercentLoc_00a4a980(float fPercent, unsigned int* uiI1, unsigned int* uiI2, float* fNormTime)
+void NiPathController::GetPercentLoc(float fPercent, unsigned int* uiI1, unsigned int* uiI2, float* fNormTime)
 {
     unsigned int count = m_spPathData ? reinterpret_cast<NiPosData*>(m_spPathData.m_pObject)->m_uiNumKeys : 0;
     if (fPercent == 0.0f)
@@ -322,7 +324,7 @@ void NiPathController::GetPercentLoc_00a4a980(float fPercent, unsigned int* uiI1
     do
     {
         float error = PathLength((int)i, (int)uiSecondKey, t) - base;
-        if ((float)fabs(error) <= DAT_01032980)
+        if ((float)fabs(error) <= kDouble_0p0001)
             break;
         t = t - (double)error / PathSpeed((int)i, (int)uiSecondKey, t);
         ++iteration;
@@ -395,7 +397,7 @@ void NiPathController::UpdatePathTarget(float* apfTime)
 }
 
 #include <math.h>
-extern void(__cdecl* DAT_011f3c18[])(float, NiAnimationKey const*, NiAnimationKey const*, void*);
+extern void(__cdecl* g_apfnKeyInterpolators[])(float, NiAnimationKey const*, NiAnimationKey const*, void*);
 
 // Computes the length of the derivative vector between two animation keys at a given time using a type-specific function pointer.
 // @fnv 0x00a4a610
@@ -423,7 +425,7 @@ float NiPathController::PathSpeed(unsigned int iI0, unsigned int iI1, float fTim
     }
 
     NiPoint3 kDeriv;
-    DAT_011f3c18[uiRequestType](fTime, (NiAnimationKey*)((char*)pkKeys + iI0 * ucSize),
+    g_apfnKeyInterpolators[uiRequestType](fTime, (NiAnimationKey*)((char*)pkKeys + iI0 * ucSize),
                                 (NiAnimationKey*)((char*)pkKeys + iI1 * ucSize), &kDeriv);
     float fLengthSquared = kDeriv.x * kDeriv.x + kDeriv.y * kDeriv.y + kDeriv.z * kDeriv.z;
     return (float)sqrt(fLengthSquared);
@@ -435,7 +437,7 @@ __forceinline NiPathController::NiPathController()
     m50 = 0.0f;
     m54 = 0.0f;
     m5c = 0.0f;
-    m4c = DAT_01012054;
+    m4c = kFloat_m1_01012054;
     m38 = 0;
     m3c = 0;
     m60 = 1;
@@ -462,7 +464,7 @@ NiPathController* NiPathController::CreatePathObject(int value)
     {
         result = 0;
     }
-    CopyMembers_00a4b0b0(result, value);
+    CopyMembers(result, value);
     return result;
 }
 
@@ -487,11 +489,11 @@ inline bool NiPathController::GetBit(int n) const
 
 // Compares this NiPathController with pkObject, checking path, interpolation, part lengths, and various flags and fields for equality.
 // @fnv 0x00a4a710
-// src: XBOX_PDB 0x00a4a710
+// src: XBOX_RETAIL_PDB 0x00a4a710
 // pdb: NiPathController::IsEqual | NiPathController.obj | retail, object-file gap fill, high
 // pdb params: pkObject
 // pdb locals: pkCtrl, uiNumPathKeys, pkPathKeys, uiCount, ePathType, ucSize
-bool NiPathController::IsEqual_00a4a710(NiObject* pkObject)
+bool NiPathController::NiPathController_IsEqual(NiObject* pkObject)
 {
     if (!reinterpret_cast<bool (__thiscall*)(NiTimeController*, NiObject*)>(&TimeControllerIsEqual)(this, pkObject))
         return false;
@@ -538,7 +540,7 @@ struct SampleData
     const void* value;
 };
 
-extern float(__cdecl* DAT_011f3d38[])(const void*, unsigned int);
+extern float(__cdecl* g_apfnPosCurvatureTable[])(const void*, unsigned int);
 
 // Links the two key-data objects and updates the cached path length and curvature.
 // @fnv 0x00a4adc0
@@ -547,9 +549,9 @@ extern float(__cdecl* DAT_011f3d38[])(const void*, unsigned int);
 // pdb locals: uiNumPathKeys, pkPathKeys, ePathType, ucSize, pfnCF
 void NiPathController::SetSpawnedArgs(SpawnedArg* apSpawnedArg)
 {
-    FUN_00a6d500(apSpawnedArg);
+    NiTimeController_LinkObject(apSpawnedArg);
 
-    NiPosData* p = static_cast<NiPosData*>(reinterpret_cast<NiStream*>(apSpawnedArg)->FUN_00a63430());
+    NiPosData* p = static_cast<NiPosData*>(reinterpret_cast<NiStream*>(apSpawnedArg)->GetLoadedObject_00a63430());
     NiPosData* old = reinterpret_cast<NiPosData*>(m_spPathData.m_pObject);
     if (old != p)
     {
@@ -567,7 +569,7 @@ void NiPathController::SetSpawnedArgs(SpawnedArg* apSpawnedArg)
         }
     }
 
-    p = static_cast<NiPosData*>(reinterpret_cast<NiStream*>(apSpawnedArg)->FUN_00a63430());
+    p = static_cast<NiPosData*>(reinterpret_cast<NiStream*>(apSpawnedArg)->GetLoadedObject_00a63430());
     old = reinterpret_cast<NiPosData*>(m_spPctData.m_pObject);
     if (old != p)
     {
@@ -601,7 +603,7 @@ void NiPathController::SetSpawnedArgs(SpawnedArg* apSpawnedArg)
         SampleData sample = {t->m_eType, t->m_pkKeys};
         if (count > 0)
         {
-            float(__cdecl * pfnSample)(const void*, unsigned int) = DAT_011f3d38[sample.index];
+            float(__cdecl * pfnSample)(const void*, unsigned int) = g_apfnPosCurvatureTable[sample.index];
             m_5c = pfnSample(sample.value, count);
         }
     }
@@ -659,7 +661,7 @@ inline void NiPathController::SetConstVelocity(bool b)
 // pdb: NiPathController::CopyMembers | NiPathController.obj | retail, object-file run extension, low
 // pdb params: pkDest, kCloning
 // pdb locals: uiNumPathKeys, pkPathKeys, ePathType, ucSize, uiDestSize
-void NiPathController::CopyMembers_00a4b0b0(NiPathController* pDest, void* kCloning)
+void NiPathController::CopyMembers(NiPathController* pDest, void* kCloning)
 {
     reinterpret_cast<void (__thiscall*)(NiTimeController*, NiTimeController*, void*)>(&CopyTimeController)(this, pDest, kCloning);
     pDest->m_uiObjectFlags = m_uiObjectFlags;
@@ -691,7 +693,7 @@ void NiPathController::CopyMembers_00a4b0b0(NiPathController* pDest, void* kClon
 
 #include <math.h>
 inline NiPoint3::NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-__declspec(noinline) NiPoint3 NiPoint3::FUN_0053d1a0(const NiPoint3& pt) const
+__declspec(noinline) NiPoint3 NiPoint3::NiPoint3_UnitCross(const NiPoint3& pt) const
 {
     NiPoint3 r(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
     float len = (float)sqrt(r.x * r.x + r.y * r.y + r.z * r.z);
@@ -708,11 +710,11 @@ inline NiPoint3 NiPoint3::InlineCross(const NiPoint3& v) const
     NiPoint3 r(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x);
     return r;
 }
-namespace fnv_00a49e70 {
+namespace fnv_CalcRefFrame {
 // Refines the prior NiPathController draft, another contributor (2026-10-23).
 extern "C" double __cdecl atan(double);
 extern "C" double __cdecl sqrt(double);
-NiPoint3 __cdecl FUN_004a3760(float, const NiPoint3&);
+NiPoint3 __cdecl ComputePositionAtTime_004a3760(float, const NiPoint3&);
 
 struct PathMatrix
 {
@@ -720,7 +722,7 @@ struct PathMatrix
     PathMatrix()
     {}
     PathMatrix(float, float, float, float);
-    PathMatrix FUN_0043f8d0(const PathMatrix&) const;
+    PathMatrix Multiply_0043f8d0(const PathMatrix&) const;
     void Set0(const NiPoint3& v)
     {
         m00 = v.x;
@@ -756,18 +758,18 @@ struct PathMatrix
         return v;
     }
 };
-extern const PathMatrix DAT_011a9448;
-extern const NiPoint3 DAT_011a9484;
-extern float DAT_01097304;
+extern const PathMatrix IDENTITY_011a9448_2;
+extern const NiPoint3 xkUp_011a9484;
+extern float kFloat_1p27324;
 void __cdecl ComputeFrenetFrame(float, const NiAnimationKey*, const NiAnimationKey*, int, NiPoint3*, NiPoint3*, NiPoint3*,
                                 float*);
 inline float& GetBankFactor()
 {
-    static float f = DAT_01097304;
+    static float f = kFloat_1p27324;
     return f;
 }
 
-} // namespace fnv_00a49e70
+} // namespace fnv_CalcRefFrame
 
 inline bool NiPathController::IsFollow() const { return (m_usFlags & 4) >> 2; }
 inline bool NiPathController::IsReverse() const { return (m_usFlags & 64) >> 6; }
@@ -776,20 +778,20 @@ inline bool NiPathController::IsFlag1() const { return (m_usFlags & 2) >> 1; }
 
 // Evaluates the path at time t between keys first and second, applying smoothing, axis, reverse, and bank to produce the output matrix.
 // @fnv 0x00a49e70
-// src: XBOX_PDB 0x00a49e70
+// src: XBOX_RETAIL_PDB 0x00a49e70
 // pdb: NiPathController::CalcRefFrame | NiPathController.obj | retail, upstream name already matches, high
 // pdb params: ui1, ui2, fNormTime, kRefFrame
 // pdb locals: uiNumPathKeys, pkPathKeys, kTmp2, kTm, kNormal, ePathType, kBinormal, ucSize, kTmp, fCurvature, kTangent, fA1, kNormal1, fA0, kTmpTan, fCurvature1, ui2a, ui1a, right, up, kTemp, kBankMat, fBankAmt
 void NiPathController::CalcRefFrame(unsigned ui1, unsigned ui2, float fNormTime, NiMatrix3& kRefFrame)
 {
-    using namespace fnv_00a49e70;
+    using namespace fnv_CalcRefFrame;
     PathMatrix& output = reinterpret_cast<PathMatrix&>(kRefFrame);
     NiPosData* data = reinterpret_cast<NiPosData*>(m_spPathData.m_pObject);
     NiPoint3 vTangent;
     PathMatrix result;
     NiPoint3 position;
     NiPoint3 normal;
-    result = DAT_011a9448;
+    result = IDENTITY_011a9448_2;
     if (data)
     {
         unsigned count = data->m_uiNumKeys;
@@ -829,7 +831,7 @@ void NiPathController::CalcRefFrame(unsigned ui1, unsigned ui2, float fNormTime,
                         ComputeFrenetFrame(smoothing, (const NiAnimationKey*)((const char*)base + size * adjacent),
                                            (const NiAnimationKey*)((const char*)base + size * (adjacent + 1)), type,
                                            &vScratch, &vOther, &normal, &otherCurvature);
-                        vTangent = FUN_004a3760(w0, vTangent) + FUN_004a3760(w1, vOther);
+                        vTangent = ComputePositionAtTime_004a3760(w0, vTangent) + ComputePositionAtTime_004a3760(w1, vOther);
                         vTangent.Unitize_004a0c10();
                         curvature = w1 * otherCurvature + w0 * curvature;
                         normal = position.Cross(vTangent);
@@ -849,7 +851,7 @@ void NiPathController::CalcRefFrame(unsigned ui1, unsigned ui2, float fNormTime,
                         ComputeFrenetFrame(u, (const NiAnimationKey*)((const char*)base + size * (adjacent - 1)),
                                            (const NiAnimationKey*)((const char*)base + size * adjacent), type, &vScratch,
                                            &vOther, &normal, &otherCurvature);
-                        vTangent = FUN_004a3760(w0, vTangent) + FUN_004a3760(w1, vOther);
+                        vTangent = ComputePositionAtTime_004a3760(w0, vTangent) + ComputePositionAtTime_004a3760(w1, vOther);
                         vTangent.Unitize_004a0c10();
                         curvature = w1 * otherCurvature + w0 * curvature;
                         normal = position.Cross(vTangent);
@@ -866,7 +868,7 @@ void NiPathController::CalcRefFrame(unsigned ui1, unsigned ui2, float fNormTime,
                                (const NiAnimationKey*)((const char*)base + size * ui2), type, &position,
                                &vTangent, &normal, &curvature);
             result.Set0(position);
-            NiPoint3 vUp = DAT_011a9484.FUN_0053d1a0(position);
+            NiPoint3 vUp = xkUp_011a9484.NiPoint3_UnitCross(position);
             result.Set1(vUp);
             result.Set2(position.InlineCross(vUp));
         }
@@ -904,7 +906,7 @@ void NiPathController::CalcRefFrame(unsigned ui1, unsigned ui2, float fNormTime,
                 angle = ratio * factor * angle;
             }
             PathMatrix bank(angle, vAxis.x, vAxis.y, vAxis.z);
-            result = bank.FUN_0043f8d0(result);
+            result = bank.Multiply_0043f8d0(result);
         }
     }
     output = result;
@@ -932,7 +934,7 @@ struct PositionKey : TimeKey
 
 // Selects two key indices and a fraction for t, using path-distance lookup when follow is enabled.
 // @fnv 0x00a4ab50
-// src: XBOX_PDB 0x00a4ab50
+// src: XBOX_RETAIL_PDB 0x00a4ab50
 // pdb: NiPathController::GetLoc | NiPathController.obj | retail, upstream name already matches, high
 // pdb params: fTime, uiI1, uiI2, fNormTime
 // pdb locals: uiNumPathKeys, pkPathKeys, bFound, bFirstLoop, ui2, ePathType, ucSize, ui1
@@ -940,7 +942,7 @@ void NiPathController::GetLoc(float fTime, unsigned int& uiI1, unsigned int& uiI
 {
     if (GetBit(4))
     {
-        GetPercentLoc_00a4a980(fTime, uiI1, uiI2, fNormTime);
+        GetPercentLoc(fTime, uiI1, uiI2, fNormTime);
         lastIdx = uiI1;
         return;
     }

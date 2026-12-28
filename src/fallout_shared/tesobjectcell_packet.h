@@ -25,16 +25,16 @@ class DoorCell
   public:
     TESForm* GetOwner();
 };
-extern unsigned int DAT_011ca438;
+extern unsigned int g_pGrassNode;
 class GarbageCollectorObjectPtr
 {
   public:
     NiAVObject* operator->() const;
 };
-class GlobalObject_00633c90 : public GarbageCollectorObjectPtr
+class Init_GlobalObject_00633c90 : public GarbageCollectorObjectPtr
 {
 };
-extern GlobalObject_00633c90 g_011deda4;
+extern Init_GlobalObject_00633c90 g_spWeatherRoot;
 struct InteriorCellData
 {
     char pad[0x20];
@@ -45,7 +45,7 @@ class CellLightingTemplate
   public:
     float TESCombatStyle_GetWeaponMinRangeMult();
 };
-extern BGSLoadedReferenceCollection* DAT_011c95c8;
+extern BGSLoadedReferenceCollection* g_pLoadedReferenceCollection;
 class ActorCause;
 class ExteriorCellData
 {

@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define ProcessAcquire ProcessAcquire_fnv_00907d90
+#define ProcessAcquire EvaluateOrderAcquireList
 
 // src/fallout/ai/lowprocess_rtm_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout/ai/lowprocess.cpp that match byte for byte only
 // with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /Od /Oy- /GS /EHsc /Gy /GF (unit lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton.
@@ -51,7 +51,7 @@ class TargetDoorController
     ~TargetDoorController();
 };
 
-extern TESValueForm DAT_011e0e80;
+extern TESValueForm g_processLists_011e0e80_2;
 #include "../../../include/TESNPC.h"
 
 namespace acquire907_rework {
@@ -81,10 +81,10 @@ class List907
   public:
     Acq907* m_item;
     List907* m_pkNext;
-    Acq907*& FUN_006815c0();
-    List907* FUN_00726070();
-    void FUN_00905820(Acq907*& item);
-    void FUN_00470470();
+    Acq907*& GetItem_Class_006815c0();
+    List907* BSstrcat_00726070();
+    void AddTail_00905820(Acq907*& item);
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 
 class Shell8e
@@ -235,7 +235,7 @@ class Act907
     virtual void v218();
     virtual bool v21c();
 
-    bool FUN_00566950();
+    bool IsPlayerTeammate();
     int Actor_GetGoldAmount();
     bool Actor_IsInCombat();
     float TESObjectREFR_GetDistanceFromReference(TESObjectREFR* ref, int abDisabled, int bSameSpace);
@@ -295,10 +295,10 @@ class AcquireActorBaseView
 class AcquireActorReference
 {
   public:
-    AcquireActorBaseView* FUN_004181e0() const;
+    AcquireActorBaseView* Actor_GetActorBase() const;
 };
 
-extern "C" TESBoundObject* DAT_011ca268;
+extern "C" TESBoundObject* g_pLockpickItem_011ca268;
 int __cdecl TESValueForm_GetFormValue(TESBoundObject* item);
 
 }
@@ -306,6 +306,7 @@ int __cdecl TESValueForm_GetFormValue(TESBoundObject* item);
 using namespace acquire907_rework;
 
 // @fnv 0x00907d90
+// src: XBOX_DEBUG_PDB 0x00907d90
 // pdb: LowProcess::EvaluateOrderAcquireList | LowProcess.obj | debug, object-file gap fill, medium
 // pdb params: apActor
 // pdb locals: ballowBuying, ballowStealing, pRefItem, ballowKilling, ppack, pObj, pObject, pRef, badd, pactor, bbuyit, bkill, bsteal, pnpc, ivalue, pbuyactor, eUseItem, blockpick
@@ -318,9 +319,9 @@ void LowProcess::ProcessAcquire(Actor* arg)
     bool bCB = pkg_h ? pkg_h->TESPackage_SearchGetAllowKilling() : false;
     bool bDoneZ;
 
-    while (itF != 0 && itF->FUN_006815c0())
+    while (itF != 0 && itF->GetItem_Class_006815c0())
     {
-        Acq907* pNodeM = itF->FUN_006815c0();
+        Acq907* pNodeM = itF->GetItem_Class_006815c0();
         TESObjectREFR* pRefA = pNodeM->pObject;
         TESObjectREFR* pOther3 = 0;
         TESBoundObject* pItemR = pNodeM->pItem;
@@ -332,7 +333,7 @@ void LowProcess::ProcessAcquire(Actor* arg)
         bValid7 = true;
         if (actor_p)
         {
-            if (actor_p->FUN_00566950())
+            if (actor_p->IsPlayerTeammate())
                 bValid7 = false;
         }
 
@@ -354,9 +355,9 @@ void LowProcess::ProcessAcquire(Actor* arg)
                 {
                     pNPCA = dynamic_cast<TESNPC*>(pRefA->GetOwner());
                     if (pNPCA)
-                        pProjQ = (AcquireActorReference*)DAT_011e0e80.GetValueFromForm(pNPCA, false);
+                        pProjQ = (AcquireActorReference*)g_processLists_011e0e80_2.GetValueFromForm(pNPCA, false);
                 }
-                if (pProjQ && bA7 && pProjQ->FUN_004181e0()->sub90.TESAIForm_SellBuysItem(pItemR))
+                if (pProjQ && bA7 && pProjQ->Actor_GetActorBase()->sub90.TESAIForm_SellBuysItem(pItemR))
                 {
                     if (!reinterpret_cast<Act907*>(arg)->Actor_IsInCombat())
                     {
@@ -371,7 +372,7 @@ void LowProcess::ProcessAcquire(Actor* arg)
                 }
             }
 
-            if (!bDoneZ && !(actor_p && actor_p->FUN_00566950()))
+            if (!bDoneZ && !(actor_p && actor_p->IsPlayerTeammate()))
             {
                 if (!pRefA->IsActor())
                 {
@@ -391,7 +392,7 @@ void LowProcess::ProcessAcquire(Actor* arg)
                         b32Ptr = true;
                 }
 
-                if ((b313 || b32Ptr) && !(actor_p && actor_p->FUN_00566950()))
+                if ((b313 || b32Ptr) && !(actor_p && actor_p->IsPlayerTeammate()))
                 {
                     if (!pRefA->IsActor())
                     {
@@ -399,7 +400,7 @@ void LowProcess::ProcessAcquire(Actor* arg)
                         {
                             int x = 0;
                             pNodeM->eType = 4;
-                            bool okD = reinterpret_cast<Act907*>(arg)->Actor_HasObjects(DAT_011ca268, 0, 1, 0, &x);
+                            bool okD = reinterpret_cast<Act907*>(arg)->Actor_HasObjects(g_pLockpickItem_011ca268, 0, 1, 0, &x);
                             if (!okD && pRefA->GetLock())
                                 bValid7 = false;
                         }
@@ -421,9 +422,9 @@ void LowProcess::ProcessAcquire(Actor* arg)
                     }
                     else if (b32Ptr)
                     {
-                        if (!reinterpret_cast<Act907*>(arg)->Actor_IsInCombat() && !reinterpret_cast<Act907*>(arg)->FUN_00566950())
+                        if (!reinterpret_cast<Act907*>(arg)->Actor_IsInCombat() && !reinterpret_cast<Act907*>(arg)->IsPlayerTeammate())
                         {
-                            if (!actor_p || (actor_p && !actor_p->FUN_00566950()))
+                            if (!actor_p || (actor_p && !actor_p->IsPlayerTeammate()))
                                 pNodeM->eType = 5;
                         }
                         else
@@ -441,9 +442,9 @@ void LowProcess::ProcessAcquire(Actor* arg)
                         bValid7 = false;
                     }
                     else if (pRefA->IsActor() && !pRefA->IsCharacter() && pRefA->GetOwner() != reinterpret_cast<Act907*>(arg)->BGSSaveFormBuffer_GetForm() &&
-                             !reinterpret_cast<Act907*>(arg)->FUN_00566950())
+                             !reinterpret_cast<Act907*>(arg)->IsPlayerTeammate())
                     {
-                        if (actor_p && !actor_p->FUN_00566950())
+                        if (actor_p && !actor_p->IsPlayerTeammate())
                         {
                             pNodeM->eType = 5;
                             bValid7 = true;
@@ -464,14 +465,14 @@ void LowProcess::ProcessAcquire(Actor* arg)
         if (bValid7)
         {
             pNodeM->pObject->TESObjectREFR_SetTargeted(true);
-            reinterpret_cast<List907&>(this->ObjectList).FUN_00905820(pNodeM);
+            reinterpret_cast<List907&>(this->ObjectList).AddTail_00905820(pNodeM);
         }
         else
         {
             delete reinterpret_cast< ::TargetDoorController*>(pNodeM);
         }
-        itF = itF->FUN_00726070();
+        itF = itF->BSstrcat_00726070();
     }
-    reinterpret_cast<List907&>(this->TempObjectList).FUN_00470470();
+    reinterpret_cast<List907&>(this->TempObjectList).BSSimpleList_VATS_COMMAND_RemoveAll();
 }
 

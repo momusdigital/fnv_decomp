@@ -2,8 +2,8 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x00dd13e0
-// src: GUESS 0x00dd13e0 (confidence: low)
-char* Object_GetElementAddress_00dd13e0(char* base, int index)
+// src: GUESS 0x00dd13e0 (confidence: medium)
+char* GetChainMatrixTriple(char* base, int index)
 {
     return base + 0x20 + ((index * 9) << 4);
 }
@@ -32,8 +32,8 @@ int __cdecl hkJacobianStiffSpringChainSchema_getJacobians(unsigned int arg0)
 }
 
 // @fnv 0x00dd13d0
-// src: COMMUNITY 0x00dd13d0
-char* _tolower_00dd13d0(char* base)
+// src: GUESS 0x00dd13d0 (confidence: medium)
+char* SkipSchemaHeader(char* base)
 {
     return base + 0x20;
 }

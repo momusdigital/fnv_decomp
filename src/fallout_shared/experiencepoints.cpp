@@ -3,15 +3,15 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern "C" int __cdecl FindPairValue(int, int*, int);
-extern int DAT_0119bbcc;
-extern int DAT_0119bbf4;
-extern int DAT_0119bc1c;
-extern int DAT_0119bc44;
-extern int DAT_0119bc6c;
+extern int g_aiExperienceRewardTable_0;
+extern int g_aiExperienceRewardTable_1;
+extern int g_aiExperienceRewardTable_2;
+extern int g_aiExperienceRewardTable_3;
+extern int g_aiExperienceRewardTable_4;
 
 // Dispatches on aeActivity (0-4) to call FindPairValue with aiDifficulty, one of five global tables, and a count of 5, returning its result.
 // @fnv 0x006705b0
-// src: XBOX_PDB 0x006705b0
+// src: XBOX_RETAIL_PDB 0x006705b0
 // pdb: ExperiencePoints::GetExperiencePoints | ExperiencePoints.obj | retail, call graph, high
 // pdb params: aeActivity, aiDifficulty
 // pdb locals: iresult
@@ -21,19 +21,19 @@ int __cdecl ExperiencePoints_GetExperiencePoints(int aeActivity, int aiDifficult
     switch (aeActivity)
     {
     case 0:
-        iresult = FindPairValue(aiDifficulty, &DAT_0119bbcc, 5);
+        iresult = FindPairValue(aiDifficulty, &g_aiExperienceRewardTable_0, 5);
         break;
     case 1:
-        iresult = FindPairValue(aiDifficulty, &DAT_0119bbf4, 5);
+        iresult = FindPairValue(aiDifficulty, &g_aiExperienceRewardTable_1, 5);
         break;
     case 2:
-        iresult = FindPairValue(aiDifficulty, &DAT_0119bc1c, 5);
+        iresult = FindPairValue(aiDifficulty, &g_aiExperienceRewardTable_2, 5);
         break;
     case 3:
-        iresult = FindPairValue(aiDifficulty, &DAT_0119bc44, 5);
+        iresult = FindPairValue(aiDifficulty, &g_aiExperienceRewardTable_3, 5);
         break;
     case 4:
-        iresult = FindPairValue(aiDifficulty, &DAT_0119bc6c, 5);
+        iresult = FindPairValue(aiDifficulty, &g_aiExperienceRewardTable_4, 5);
         break;
     }
     return iresult;

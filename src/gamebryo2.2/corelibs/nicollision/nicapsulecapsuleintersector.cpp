@@ -17,13 +17,13 @@ inline NiPoint3 NiPoint3::operator*(double s) const
     return NiPoint3(x * s, y * s, z * s);
 }
 
-struct S_00eaee50_Line
+struct NiCapsuleCapsuleIntersector_Line
 {
     NiPoint3 m_kStartPoint;
     NiPoint3 m_kLightVector;
 };
 
-struct S_00eaee50_Shape
+struct NiCapsuleCapsuleIntersector_Shape
 {
     int unk00;
     int unk04;
@@ -33,12 +33,12 @@ struct S_00eaee50_Shape
     int unk14;
     int unk18;
     int unk1C;
-    S_00eaee50_Line m_kLine;
+    NiCapsuleCapsuleIntersector_Line m_kLine;
 };
 
-float NiSqrDistance_Compute(const S_00eaee50_Line& a, const S_00eaee50_Line& b, float* pS, float* pT);
+float NiSqrDistance_Compute(const NiCapsuleCapsuleIntersector_Line& a, const NiCapsuleCapsuleIntersector_Line& b, float* pS, float* pT);
 
-struct S_00eaee50
+struct NiCapsuleCapsuleIntersector
 {
     int unk00;
     int unk04;
@@ -54,8 +54,8 @@ struct S_00eaee50
     int unk2C;
     int unk30;
     int unk34;
-    S_00eaee50_Shape* m_pkShapeA;
-    S_00eaee50_Shape* m_pkShapeB;
+    NiCapsuleCapsuleIntersector_Shape* m_pkShapeA;
+    NiCapsuleCapsuleIntersector_Shape* m_pkShapeB;
     float m_fScale;
     float m_fParamA;
     float m_fParamB;
@@ -64,14 +64,14 @@ struct S_00eaee50
 };
 
 // @fnv 0x00eaee50
-// src: GAMEBRYO_LIB 0x00eaee50
+// src: XBOX_RETAIL_PDB 0x00eaee50
 // pdb: NiCapsuleCapsuleIntersector::Pseudodistance | NiCapsuleCapsuleIntersector.obj | retail, upstream name already matches, high
 // pdb params: kV0, kV1, fTime
 // pdb locals: kSegment1, fPseudodistance, kSegment0
-float S_00eaee50::NiCapsuleCapsuleIntersector_Pseudodistance(const NiPoint3& kV0, const NiPoint3& kV1, float fTime)
+float NiCapsuleCapsuleIntersector::NiCapsuleCapsuleIntersector_Pseudodistance(const NiPoint3& kV0, const NiPoint3& kV1, float fTime)
 {
-    S_00eaee50_Line kA = m_pkShapeA->m_kLine;
-    S_00eaee50_Line kB = m_pkShapeB->m_kLine;
+    NiCapsuleCapsuleIntersector_Line kA = m_pkShapeA->m_kLine;
+    NiCapsuleCapsuleIntersector_Line kB = m_pkShapeB->m_kLine;
     kA.m_kStartPoint += kV0 * fTime;
     kB.m_kStartPoint += kV1 * fTime;
     return NiSqrDistance_Compute(kA, kB, &m_fParamA, &m_fParamB) * m_fScale - 1.0;
@@ -92,9 +92,9 @@ inline void FUN_Offset(NiPoint3& kPt, const NiPoint3& kOff, float fScale)
     kPt += kOff * fScale;
 }
 
-extern const NiPoint3 DAT_011a9484;
+extern const NiPoint3 xkUp_011a9484;
 
-struct S_Line : S_00eaee50_Line
+struct S_Line : NiCapsuleCapsuleIntersector_Line
 {
     void NiSegment_GetPoint(NiPoint3& out, float t);
 };
@@ -113,7 +113,7 @@ struct S_Shape
     float m_fBoundRadius;
 };
 
-struct S_00eaef80
+struct BSStripPSysData
 {
     int unk00;
     int unk04;
@@ -137,10 +137,11 @@ struct S_00eaef80
 inline NiPoint3 CopyPoint(const NiPoint3& p) { return NiPoint3(p.x, p.y, p.z); }
 
 // @fnv 0x00eaef80
+// src: XBOX_RETAIL_PDB 0x00eaef80
 // pdb: BSStripPSysData::UpdatePoints | BSStripPSysData.obj | retail, upstream name already matches, high; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): ausParticle, afTime
 // pdb locals (unverified): pkCurrentParticle, iprevindex, fsize, pprevDir, stripData, icurrindex
-void S_00eaef80::UpdatePoints(const NiPoint3& kOffsetA, const NiPoint3& kOffsetB)
+void BSStripPSysData::UpdatePoints(const NiPoint3& kOffsetA, const NiPoint3& kOffsetB)
 {
     NiPoint3 kPointA;
     m_pkShapeA->m_kLine.NiSegment_GetPoint(kPointA, m_fParamA);
@@ -173,7 +174,7 @@ void S_00eaef80::UpdatePoints(const NiPoint3& kOffsetA, const NiPoint3& kOffsetB
         }
         else
         {
-            m_kPoint2C = DAT_011a9484;
+            m_kPoint2C = xkUp_011a9484;
         }
     }
 }

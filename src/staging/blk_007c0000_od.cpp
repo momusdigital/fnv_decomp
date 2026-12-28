@@ -44,6 +44,7 @@ BSSimpleArray<StartMenu::Option*>::~BSSimpleArray()
 }
 
 // @fnv 0x007da010
+// src: GUESS 0x007da010 (confidence: high)
 // pdb: BSSimpleArray<StartMenu::UserOption *,1024>::_Reallocate | StartMenu.obj | debug, object-file run extension, low
 // pdb params: apBuffer, aiNewSizeInItem
 template <>
@@ -61,6 +62,7 @@ BSSimpleArray<StartMenu::UserOption*>::~BSSimpleArray()
 }
 
 // @fnv 0x007da090
+// src: GUESS 0x007da090 (confidence: high)
 template <>
 BSSimpleArray<StartMenuVideoRes>::BSSimpleArray()
 {
@@ -91,41 +93,41 @@ void __cdecl SPECIALBookMenu_Create35()
     SPECIALBookMenu_Create(0x23);
 }
 
-extern int* DAT_011daa38;
-// If DAT_011daa38 is set and its byte at offset 0x54 is nonzero, calls FUN_007c9dc0(1) and InvokeCallbacksForSlot on it.
+extern int* g_pkCA4D0RankData_011daa38;
+// If g_pkCA4D0RankData_011daa38 is set and its byte at offset 0x54 is nonzero, calls TurnPage(1) and InvokeCallbacksForSlot on it.
 // @fnv 0x007cabb0
 // src: GUESS 0x007cabb0 (confidence: medium)
 void Runtime_TurnPageForwardAndInvokeCallbacks()
 {
-    if (DAT_011daa38 && *(unsigned char*)((unsigned char*)DAT_011daa38 + 0x54))
+    if (g_pkCA4D0RankData_011daa38 && *(unsigned char*)((unsigned char*)g_pkCA4D0RankData_011daa38 + 0x54))
     {
-        ((BookMenu*)DAT_011daa38)->TurnPage(1);
-        ((BookMenu*)DAT_011daa38)->SPECIALBookMenu_RefreshPage();
+        ((BookMenu*)g_pkCA4D0RankData_011daa38)->TurnPage(1);
+        ((BookMenu*)g_pkCA4D0RankData_011daa38)->SPECIALBookMenu_RefreshPage();
     }
 }
 
-namespace fnv_007cabf0 {
-extern int* DAT_011daa38;
-// If DAT_011daa38 is set and its byte at offset 0x54 is nonzero, calls FUN_007c9dc0(0) and InvokeCallbacksForSlot on it.
+namespace fnv_Runtime_TurnPageBackwardAndInvokeCallbacks {
+extern int* g_pkCA4D0RankData_011daa38;
+// If g_pkCA4D0RankData_011daa38 is set and its byte at offset 0x54 is nonzero, calls TurnPage(0) and InvokeCallbacksForSlot on it.
 // @fnv 0x007cabf0
 // src: GUESS 0x007cabf0 (confidence: medium)
 void Runtime_TurnPageBackwardAndInvokeCallbacks()
 {
-    if (DAT_011daa38 && *(unsigned char*)((char*)DAT_011daa38 + 0x54))
+    if (g_pkCA4D0RankData_011daa38 && *(unsigned char*)((char*)g_pkCA4D0RankData_011daa38 + 0x54))
     {
-        ((BookMenu*)DAT_011daa38)->TurnPage(0);
-        ((BookMenu*)DAT_011daa38)->SPECIALBookMenu_RefreshPage();
+        ((BookMenu*)g_pkCA4D0RankData_011daa38)->TurnPage(0);
+        ((BookMenu*)g_pkCA4D0RankData_011daa38)->SPECIALBookMenu_RefreshPage();
     }
 }
-}  // namespace fnv_007cabf0
+}  // namespace fnv_Runtime_TurnPageBackwardAndInvokeCallbacks
 
-struct FUN_007cc680_Class
+struct SetFlag80_Class
 {
     void SetFlag80(bool set);
 };
 
 // @fnv 0x007cc680
-void FUN_007cc680_Class::SetFlag80(bool set)
+void SetFlag80_Class::SetFlag80(bool set)
 {
     if (set)
         *(unsigned int*)((char*)this + 0x244) |= 0x80;
@@ -133,22 +135,22 @@ void FUN_007cc680_Class::SetFlag80(bool set)
         *(unsigned int*)((char*)this + 0x244) &= ~0x80;
 }
 
-struct FUN_00570f40_Class
+struct BGSSaveLoadGame_GetGlobalAllowChanges_Class
 {
     bool BGSSaveLoadGame_GetGlobalAllowChanges() const;
 };
-struct FUN_007d6bd0_Class : FUN_00570f40_Class
+struct BGSSaveLoadGame : BGSSaveLoadGame_GetGlobalAllowChanges_Class
 {
     unsigned int m_uiInitializationFlags;
     bool BGSSaveLoadGame_SetGlobalAllowChanges(bool abValue);
 };
-// Calls FUN_00570f40, then sets or clears bit 0 at offset 0x244 based on abValue, returning the earlier result.
+// Calls BGSSaveLoadGame_GetGlobalAllowChanges, then sets or clears bit 0 at offset 0x244 based on abValue, returning the earlier result.
 // @fnv 0x007d6bd0
-// src: COMMUNITY 0x007d6bd0
+// src: XBOX_DEBUG_PDB 0x007d6bd0
 // pdb: BGSSaveLoadGame::SetGlobalAllowChanges | TES.obj | debug, upstream name already matches, high
 // pdb params: abValue
 // pdb locals: bret
-bool FUN_007d6bd0_Class::BGSSaveLoadGame_SetGlobalAllowChanges(bool abValue)
+bool BGSSaveLoadGame::BGSSaveLoadGame_SetGlobalAllowChanges(bool abValue)
 {
     bool bret = BGSSaveLoadGame_GetGlobalAllowChanges();
     if (!abValue)
@@ -181,7 +183,7 @@ void BSSimpleArray<StartMenuVideoRes>::_InitialSetup(unsigned int uiRequestedSiz
     }
 }
 
-extern StartMenu* DAT_011daac0;
+extern StartMenu* g_pStartMenu_011daac0;
 bool __cdecl InterfaceManager_Has360Controller();
 void __cdecl Controls_EnableRumble(char);
 void __cdecl StartMenu_ChooseBack();
@@ -191,7 +193,7 @@ struct AVH
 {
     static char const* GetActorValueName(ActorValue::Index aiIndex);
 };
-struct FUN_007da270_T
+struct CompareActorValueNames_Class
 {
     int pad;
     ActorValue::Index index;
@@ -201,7 +203,7 @@ struct FUN_007da270_T
 // pdb: SortStatsSkillsFunc | StatsMenu.obj | debug, object-file run extension, low
 // pdb params: av1, av2
 // pdb locals: avName2, iresult, avName1
-int CompareActorValueNames(FUN_007da270_T* apLeft, FUN_007da270_T* apRight)
+int CompareActorValueNames(CompareActorValueNames_Class* apLeft, CompareActorValueNames_Class* apRight)
 {
     char const* nameA = AVH::GetActorValueName(apLeft->index);
     char const* nameB6 = AVH::GetActorValueName(apRight->index);
@@ -212,174 +214,174 @@ int CompareActorValueNames(FUN_007da270_T* apLeft, FUN_007da270_T* apRight)
 
 int __fastcall SPECIALBookMenu_GetTotalPointsUsed(void* value);
 
-struct FUN_007ca530_CallbackBase
+struct DispatchStateCallback_CallbackBase
 {
     virtual void FUN_00000000()
     {}
-    virtual void FUN_00000004()
+    virtual void VirtualSlotAt04()
     {}
-    virtual void FUN_00000008()
+    virtual void VirtualSlot02()
     {}
-    virtual void FUN_0000000c()
+    virtual void VirtualSlot03()
     {}
-    virtual void FUN_00000010()
+    virtual void VirtualSlot04()
     {}
-    virtual void FUN_00000014()
+    virtual void VirtualSlot05()
     {}
-    virtual void FUN_00000018()
+    virtual void GetAVObject()
     {}
-    virtual void FUN_0000001c()
+    virtual void VirtualSlot07()
     {}
-    virtual void FUN_00000020()
+    virtual void VirtualSlot08()
     {}
-    virtual void FUN_00000024()
+    virtual void VirtualSlot09()
     {}
-    virtual void FUN_00000028()
+    virtual void VirtualSlot10()
     {}
-    virtual void FUN_0000002c()
+    virtual void VirtualSlot11()
     {}
-    virtual void FUN_00000030()
+    virtual void VirtualSlot12()
     {}
-    virtual void FUN_00000034()
+    virtual void GetValueFromSlot34()
     {}
-    virtual void FUN_00000038()
+    virtual void VirtualSlot14()
     {}
-    virtual void FUN_0000003c()
+    virtual void VirtualSlot15()
     {}
-    virtual void FUN_00000040()
+    virtual void VirtualSlot16()
     {}
-    virtual void FUN_00000044()
+    virtual void VirtualSlotAt44()
     {}
-    virtual void FUN_00000048()
+    virtual void VirtualSlot18()
     {}
-    virtual void FUN_0000004c()
+    virtual void VirtualSlot19()
     {}
-    virtual void FUN_00000050()
+    virtual void VirtualSlot20()
     {}
-    virtual void FUN_00000054()
+    virtual void VirtualSlot21()
     {}
-    virtual void FUN_00000058()
+    virtual void ClearListData()
     {}
-    virtual void FUN_0000005c()
+    virtual void VirtualSlot23()
     {}
-    virtual void FUN_00000060()
+    virtual void ValidateTargetList()
     {}
-    virtual void FUN_00000064()
+    virtual void VirtualSlot25()
     {}
-    virtual void FUN_00000068()
+    virtual void VirtualSlot26()
     {}
-    virtual void FUN_0000006c()
+    virtual void VirtualSlot27()
     {}
-    virtual void FUN_00000070()
+    virtual void VirtualSlot28()
     {}
-    virtual void FUN_00000074()
+    virtual void VirtualSlot29()
     {}
-    virtual void FUN_00000078()
+    virtual void VirtualSlot30()
     {}
-    virtual void FUN_0000007c()
+    virtual void VirtualSlot31()
     {}
-    virtual void FUN_00000080()
+    virtual void VirtualSlot32()
     {}
-    virtual void FUN_00000084()
+    virtual void VirtualSlot33()
     {}
-    virtual void FUN_00000088()
+    virtual void VirtualSlot34()
     {}
-    virtual void FUN_0000008c()
+    virtual void VirtualSlot35()
     {}
-    virtual void FUN_00000090()
+    virtual void VirtualSlot36()
     {}
-    virtual void FUN_00000094()
+    virtual void VirtualSlot37()
     {}
-    virtual void FUN_00000098()
+    virtual void VirtualSlot38()
     {}
-    virtual void FUN_0000009c()
+    virtual void VirtualSlot39()
     {}
-    virtual void FUN_000000a0()
+    virtual void VirtualSlot40()
     {}
-    virtual void FUN_000000a4()
+    virtual void VirtualSlot41()
     {}
-    virtual void FUN_000000a8()
+    virtual void VirtualSlot42()
     {}
-    virtual void FUN_000000ac()
+    virtual void VirtualSlot43()
     {}
-    virtual void FUN_000000b0()
+    virtual void VirtualSlot44()
     {}
-    virtual void FUN_000000b4()
+    virtual void VirtualSlot45()
     {}
-    virtual void FUN_000000b8()
+    virtual void VirtualSlot46()
     {}
-    virtual void FUN_000000bc()
+    virtual void VirtualSlot47()
     {}
-    virtual void FUN_000000c0()
+    virtual void VirtualSlot48()
     {}
-    virtual void FUN_000000c4()
+    virtual void VirtualSlot49()
     {}
-    virtual void FUN_000000c8()
+    virtual void VirtualSlot50()
     {}
-    virtual void FUN_000000cc()
+    virtual void VirtualSlot51()
     {}
-    virtual void FUN_000000d0()
+    virtual void VirtualSlot52()
     {}
-    virtual void FUN_000000d4()
+    virtual void VirtualSlot53()
     {}
-    virtual void FUN_000000d8()
+    virtual void VirtualSlot54()
     {}
-    virtual void FUN_000000dc()
+    virtual void VirtualSlot55()
     {}
-    virtual void FUN_000000e0()
+    virtual void VirtualSlot56()
     {}
-    virtual void FUN_000000e4()
+    virtual void VirtualSlot57()
     {}
-    virtual void FUN_000000e8()
+    virtual void VirtualSlot58()
     {}
-    virtual void FUN_000000ec()
+    virtual void VirtualSlot59()
     {}
-    virtual void FUN_000000f0(unsigned int, unsigned int, unsigned int)
+    virtual void VirtualSlot60(unsigned int, unsigned int, unsigned int)
     {}
-    virtual void FUN_000000f4()
+    virtual void VirtualSlot61()
     {}
-    virtual void FUN_000000f8()
+    virtual void VirtualSlot62()
     {}
-    virtual void FUN_000000fc(unsigned int, unsigned int)
+    virtual void VirtualSlot63(unsigned int, unsigned int)
     {}
 };
 
-struct FUN_007ca530_Params
+struct DispatchStateCallback_Params
 {
     void* context;
-    FUN_007ca530_CallbackBase* callback;
+    DispatchStateCallback_CallbackBase* callback;
 };
 
-// Computes a state from DAT_011daa38 and calls one of the callback's virtual methods with a value from the matching offset.
+// Computes a state from g_pkCA4D0RankData_011daa38 and calls one of the callback's virtual methods with a value from the matching offset.
 // @fnv 0x007ca530
 // pdb: SPECIALBookMenu::RefreshTotalPointsText | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apTextItem
 // pdb locals: ipoints
-void DispatchStateCallback(FUN_007ca530_Params* params)
+void DispatchStateCallback(DispatchStateCallback_Params* params)
 {
-    int state = *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(DAT_011daa38) + 0x58) -
-                SPECIALBookMenu_GetTotalPointsUsed(reinterpret_cast<void*>(DAT_011daa38));
+    int state = *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(g_pkCA4D0RankData_011daa38) + 0x58) -
+                SPECIALBookMenu_GetTotalPointsUsed(reinterpret_cast<void*>(g_pkCA4D0RankData_011daa38));
 
     if (state > 1)
     {
-        params->callback->FUN_000000fc(
-            0, reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(DAT_011daa38) + 0x1b0)->operator unsigned int());
+        params->callback->VirtualSlot63(
+            0, reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(g_pkCA4D0RankData_011daa38) + 0x1b0)->operator unsigned int());
     }
     else if (state == 1)
     {
-        params->callback->FUN_000000f0(
+        params->callback->VirtualSlot60(
             0, 0,
-            reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(DAT_011daa38) + 0x1b4)->operator unsigned int());
+            reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(g_pkCA4D0RankData_011daa38) + 0x1b4)->operator unsigned int());
     }
     else if (state == 0)
     {
-        params->callback->FUN_000000f0(
+        params->callback->VirtualSlot60(
             0, 0,
-            reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(DAT_011daa38) + 0x1b8)->operator unsigned int());
+            reinterpret_cast<GO*>(reinterpret_cast<unsigned char*>(g_pkCA4D0RankData_011daa38) + 0x1b8)->operator unsigned int());
     }
 }
 
-namespace fnv_007ca5f0 {
+namespace fnv_UpdateLodVisibility {
 
 struct LodObject
 {
@@ -522,7 +524,7 @@ struct GameGlobal
     GO gos[16];
 };
 
-struct FUN_007ca5f0_Argument
+struct UpdateLodVisibility_Argument
 {
     unsigned char pad0[4];
     VirtualBase* field4;
@@ -537,12 +539,12 @@ int __fastcall SPECIALBookMenu_GetTotalPointsUsed(void*);
 // pdb: SPECIALBookMenu::RefreshTotalPointsValue | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apTextItem
 // pdb locals: ipoints, idigit2, idigit1
-void UpdateLodVisibility(FUN_007ca5f0_Argument* p)
+void UpdateLodVisibility(UpdateLodVisibility_Argument* p)
 {
     if (!p->field4 || !p->field8)
         return;
 
-    int difference = reinterpret_cast<GameGlobal*>(DAT_011daa38)->timestamp - SPECIALBookMenu_GetTotalPointsUsed(DAT_011daa38);
+    int difference = reinterpret_cast<GameGlobal*>(g_pkCA4D0RankData_011daa38)->timestamp - SPECIALBookMenu_GetTotalPointsUsed(g_pkCA4D0RankData_011daa38);
 
     if (difference == 0)
     {
@@ -559,7 +561,7 @@ void UpdateLodVisibility(FUN_007ca5f0_Argument* p)
     if (remainder > 0)
     {
         p->fieldC->SetAppCulled(false);
-        p->field4->v60(0, 0, reinterpret_cast<GameGlobal*>(DAT_011daa38)->gos[remainder].operator unsigned int());
+        p->field4->v60(0, 0, reinterpret_cast<GameGlobal*>(g_pkCA4D0RankData_011daa38)->gos[remainder].operator unsigned int());
     }
     else
     {
@@ -567,9 +569,9 @@ void UpdateLodVisibility(FUN_007ca5f0_Argument* p)
     }
 
     p->field10->SetAppCulled(false);
-    p->field8->v60(0, 0, reinterpret_cast<GameGlobal*>(DAT_011daa38)->gos[quotient].operator unsigned int());
+    p->field8->v60(0, 0, reinterpret_cast<GameGlobal*>(g_pkCA4D0RankData_011daa38)->gos[quotient].operator unsigned int());
 }
-}  // namespace fnv_007ca5f0
+}  // namespace fnv_UpdateLodVisibility
 
 // The shared header lacks this no-argument member. Its only argument is this in ECX.
 void __fastcall BSAudio_PauseWorldVoices(BSAudio*);
@@ -577,12 +579,12 @@ void __fastcall BSAudio_PauseWorldVoices(BSAudio*);
 int __fastcall SPECIALBookMenu_GetTotalPointsUsed(void* object);
 void __cdecl SPECIALBookMenu_Close();
 
-// If DAT_011daa38 is set and SPECIALBookMenu_GetTotalPointsUsed returns its element 22, calls FUN_007c6120; otherwise plays the "UIActivateNothing" sound via BSAudio.
+// If g_pkCA4D0RankData_011daa38 is set and GetTotalPointsUsed returns its element 22, calls Close; otherwise plays the "UIActivateNothing" sound via BSAudio.
 // @fnv 0x007cac30
 // src: GUESS 0x007cac30 (confidence: high)
 void __cdecl BSAudio_CloseBookMenuOrPlayInactiveSound()
 {
-    if (DAT_011daa38 && SPECIALBookMenu_GetTotalPointsUsed(DAT_011daa38) == DAT_011daa38[22])
+    if (g_pkCA4D0RankData_011daa38 && SPECIALBookMenu_GetTotalPointsUsed(g_pkCA4D0RankData_011daa38) == g_pkCA4D0RankData_011daa38[22])
     {
         SPECIALBookMenu_Close();
     }
@@ -601,6 +603,7 @@ void BSSimpleArray<StartMenuVideoRes>::ReleaseElements(StartMenuVideoRes* apArra
 }
 
 // @fnv 0x007d9f90
+// src: GUESS 0x007d9f90 (confidence: high)
 // pdb: BSSimpleArray<StartMenu::Option *,1024>::_Reallocate | StartMenu.obj | debug, object-file run extension, low
 // pdb params: apBuffer, aiNewSizeInItem
 template <>
@@ -616,10 +619,10 @@ int __cdecl SPECIALBookMenu_GetClassStatic()
     return (int)1060u;
 }
 
-extern char* DAT_011dea3c;
-extern int* DAT_011daa38;
+extern char* g_thePlayer_011dea3c_2;
+extern int* g_pkCA4D0RankData_011daa38;
 
-struct FUN_007ca700_Virt
+struct RefreshDecreaseStatButton_Virt
 {
     virtual void v00();
     virtual void v01();
@@ -631,51 +634,51 @@ struct FUN_007ca700_Virt
     virtual int v07(int value);
 };
 
-struct FUN_00450f90_Obj
+struct NiAVObject_View
 {
-    void FUN_00450f90();
+    void NiAVObject_SetAppCulled();
 };
 
-struct FUN_00559450_Owner
+struct ImageSpaceManager_Owner
 {
-    FUN_00450f90_Obj* Modelloader_GetReferencedThis(int flag);
+    NiAVObject_View* Modelloader_GetReferencedThis(int flag);
 };
 
 bool __cdecl InterfaceManager_Has360Controller();
 
 // @fnv 0x007ca700
-// src: GUESS 0x007ca700 (confidence: low)
+// src: GUESS 0x007ca700 (confidence: medium)
 // pdb: SPECIALBookMenu::RefreshLeftAVButton | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apButton
 // pdb locals: eav
-void __cdecl Object_UpdateFields_007ca700(void* pObject)
+void __cdecl RefreshDecreaseStatButton(void* pObject)
 {
     int iValue = *(int*)((char*)pObject + 0x24);
-    if (((FUN_007ca700_Virt*)(DAT_011dea3c + 0xa4))->v07(iValue) > 1)
+    if (((RefreshDecreaseStatButton_Virt*)(g_thePlayer_011dea3c_2 + 0xa4))->v07(iValue) > 1)
     {
-        ((FUN_00559450_Owner*)((char*)pObject + 8))->Modelloader_GetReferencedThis(0)->FUN_00450f90();
+        ((ImageSpaceManager_Owner*)((char*)pObject + 8))->Modelloader_GetReferencedThis(0)->NiAVObject_SetAppCulled();
     }
     else
     {
-        ((FUN_00559450_Owner*)((char*)pObject + 8))->Modelloader_GetReferencedThis(1)->FUN_00450f90();
+        ((ImageSpaceManager_Owner*)((char*)pObject + 8))->Modelloader_GetReferencedThis(1)->NiAVObject_SetAppCulled();
     }
     if (InterfaceManager_Has360Controller())
     {
-        if (*(int*)((char*)DAT_011daa38 + 0x48) == 8)
+        if (*(int*)((char*)g_pkCA4D0RankData_011daa38 + 0x48) == 8)
         {
-            if (iValue != *(int*)((char*)DAT_011daa38 + 0x4c) + 4)
+            if (iValue != *(int*)((char*)g_pkCA4D0RankData_011daa38 + 0x4c) + 4)
             {
-                ((FUN_00559450_Owner*)((char*)pObject + 8))->Modelloader_GetReferencedThis(1)->FUN_00450f90();
+                ((ImageSpaceManager_Owner*)((char*)pObject + 8))->Modelloader_GetReferencedThis(1)->NiAVObject_SetAppCulled();
             }
         }
     }
 }
 
-struct FUN_007ca860_Obj
+struct ImageSpaceManager
 {
     void* Modelloader_GetReferencedThis();
 };
-struct FUN_007ca860_Vt
+struct RefreshNextPageButton_Vt
 {
     virtual void vfunc00();
     virtual void vfunc01();
@@ -739,49 +742,50 @@ struct FUN_007ca860_Vt
     virtual void vfunc59();
     virtual void vfunc60(int a, int b, void* c);
 };
-struct FUN_007ca860_Arg
+struct RefreshNextPageButton_Arg
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_007ca860_Vt* unk0C;
+    RefreshNextPageButton_Vt* unk0C;
 };
-extern int* DAT_011daa38;
+extern int* g_pkCA4D0RankData_011daa38;
 
-// Calls vfunc60 on arg->unk0C with (0, 0, result of FUN_00559450 on DAT_011daa38 + 0x1c0).
+// Calls vfunc60 on arg->unk0C with (0, 0, result of ImageSpaceManager on g_pkCA4D0RankData_011daa38 + 0x1c0).
 // @fnv 0x007ca860
+// src: GUESS 0x007ca860 (confidence: medium)
 // pdb: SPECIALBookMenu::RefreshNextPageButton | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apButton
-void __cdecl CallVfunc60WithGlobalOffset(FUN_007ca860_Arg* arg)
+void __cdecl CallVfunc60WithGlobalOffset(RefreshNextPageButton_Arg* arg)
 {
     arg->unk0C->vfunc60(
-        0, 0, reinterpret_cast<FUN_007ca860_Obj*>(reinterpret_cast<char*>(DAT_011daa38) + 0x1c0)->Modelloader_GetReferencedThis());
+        0, 0, reinterpret_cast<ImageSpaceManager*>(reinterpret_cast<char*>(g_pkCA4D0RankData_011daa38) + 0x1c0)->Modelloader_GetReferencedThis());
 }
 
-struct FUN_00559450_Source
+struct ImageSpaceManager_Source
 {
     unsigned int __thiscall Modelloader_GetReferencedThis();
 };
-struct FUN_007ca8e0_Params
+struct DispatchSourceCallback_Params
 {
     unsigned int m_unknown00;
     unsigned int m_unknown04;
     unsigned int m_unknown08;
-    FUN_007ca530_CallbackBase* callback;
+    DispatchStateCallback_CallbackBase* callback;
 };
-// Calls the callback with a value from one of two source objects on DAT_011daa38, chosen by comparing SPECIALBookMenu_GetTotalPointsUsed's result against the field at offset 0x58.
+// Calls the callback with a value from one of two source objects on g_pkCA4D0RankData_011daa38, chosen by comparing GetTotalPointsUsed's result against the field at offset 0x58.
 // @fnv 0x007ca8e0
 // pdb: SPECIALBookMenu::RefreshAllDoneButton | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apButton
-void __cdecl DispatchSourceCallback(FUN_007ca8e0_Params* params)
+void __cdecl DispatchSourceCallback(DispatchSourceCallback_Params* params)
 {
-    if (SPECIALBookMenu_GetTotalPointsUsed(DAT_011daa38) < *(int*)((char*)DAT_011daa38 + 0x58))
+    if (SPECIALBookMenu_GetTotalPointsUsed(g_pkCA4D0RankData_011daa38) < *(int*)((char*)g_pkCA4D0RankData_011daa38 + 0x58))
     {
-        params->callback->FUN_000000f0(0, 0, ((FUN_00559450_Source*)((char*)DAT_011daa38 + 0x1d0))->Modelloader_GetReferencedThis());
+        params->callback->VirtualSlot60(0, 0, ((ImageSpaceManager_Source*)((char*)g_pkCA4D0RankData_011daa38 + 0x1d0))->Modelloader_GetReferencedThis());
     }
     else
     {
-        params->callback->FUN_000000f0(0, 0, ((FUN_00559450_Source*)((char*)DAT_011daa38 + 0x1cc))->Modelloader_GetReferencedThis());
+        params->callback->VirtualSlot60(0, 0, ((ImageSpaceManager_Source*)((char*)g_pkCA4D0RankData_011daa38 + 0x1cc))->Modelloader_GetReferencedThis());
     }
 }
 
@@ -792,7 +796,7 @@ struct Callback
 };
 struct CallbackCollection
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     Callback** BSSimpleArray_NiAVObject_1024_GetAt(unsigned int index);
 };
 // @fnv 0x007cacd0
@@ -806,7 +810,7 @@ void BookMenu::SPECIALBookMenu_RefreshPage()
         for (unsigned int i = 0; i < reinterpret_cast<CallbackCollection*>(
                                          reinterpret_cast<char*>(this) + 0x70 +
                                          (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x48) << 5))
-                                         ->FUN_0044ddc0();
+                                         ->GetFlags_0044ddc0_2();
              ++i)
         {
             (*reinterpret_cast<CallbackCollection*>(
@@ -822,7 +826,7 @@ void BookMenu::SPECIALBookMenu_RefreshPage()
              uiSecondaryIndex < reinterpret_cast<CallbackCollection*>(
                                     reinterpret_cast<char*>(this) + 0x60 +
                                     (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x48) << 5))
-                                    ->FUN_0044ddc0();
+                                    ->GetFlags_0044ddc0_2();
              ++uiSecondaryIndex)
         {
             (*reinterpret_cast<CallbackCollection*>(
@@ -837,15 +841,16 @@ void BookMenu::SPECIALBookMenu_RefreshPage()
     }
 }
 
-extern int DAT_011daab4;
-extern char DAT_01070244;
+extern int g_uiStartMenuTime_011daab4;
+extern char str_Enabled;
 void* __cdecl Tile_AddUserTrait(const char*, int);
 void __cdecl ourMemset(void*, int, unsigned);
 // @fnv 0x007cb330
+// src: XBOX_RETAIL_PDB 0x007cb330
 // pdb: StartMenu::StartMenu | StartMenu.obj | retail, upstream name already matches, high
 StartMenu::StartMenu() : unk1b8(0)
 {
-    unk1d0 = Tile_AddUserTrait(&DAT_01070244, -1);
+    unk1d0 = Tile_AddUserTrait(&str_Enabled, -1);
     ourMemset(m_pTiles, 0, 0x5c);
     uiFlags = 0;
     m_pUserOption = 0;
@@ -856,20 +861,20 @@ StartMenu::StartMenu() : unk1b8(0)
     unk1bc = 0;
     unk1c8 = 0xff;
     unk1cc = 0;
-    DAT_011daab4 = 0;
+    g_uiStartMenuTime_011daab4 = 0;
     unk1b4 = 0;
     BSAudio_PauseWorldVoices(BSAudio::GetSingleton());
 }
 
-// If DAT_011daac0 exists, sets its next tile to (0x1009, FUN_004b71d0()), calls FUN_007d30b0 with that value, and calls HandleBackAction when flag 0x1000 is set.
+// If g_pStartMenu_011daac0 exists, sets its next tile to (0x1009, InterfaceManager_Has360Controller()), calls Controls_EnableRumble with that value, and calls HandleBackAction when flag 0x1000 is set.
 // @fnv 0x007d6c30
 void __cdecl UpdateStartMenuTile()
 {
-    if (DAT_011daac0)
+    if (g_pStartMenu_011daac0)
     {
-        ((Tile*)DAT_011daac0->FUN_00726070())->Set(0x1009, InterfaceManager_Has360Controller());
+        ((Tile*)g_pStartMenu_011daac0->BSstrcat_00726070())->Set(0x1009, InterfaceManager_Has360Controller());
         Controls_EnableRumble(InterfaceManager_Has360Controller());
-        if (DAT_011daac0->IsFlagSet(0x1000))
+        if (g_pStartMenu_011daac0->IsFlagSet(0x1000))
             StartMenu_ChooseBack();
     }
 }
@@ -921,10 +926,10 @@ class B7CE970Object
 
 // Deletes the object passed in pkObject.
 // @fnv 0x007ce970
-// src: GUESS 0x007ce970 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x007ce970
 // pdb: StartMenu::DeleteOption | StartMenu.obj | debug, object-file gap fill, medium
 // pdb params: apTile, apOption
-void Runtime_ReleaseStorage_007ce970(void* pvContext, B7CE970Object* pkObject)
+void DeleteOption(void* pvContext, B7CE970Object* pkObject)
 {
     delete pkObject;
 }
@@ -945,6 +950,7 @@ class C7D8EE0List
 
 // Selects the last entry by calling SetSelection with GetCount(0) minus one.
 // @fnv 0x007d8ee0
+// src: XBOX_DEBUG_PDB 0x007d8ee0
 // pdb: ListBox<BGSSaveLoadFileEntry *>::GetLastItem | StartMenu.obj | debug, call graph, medium
 void C7D8EE0List::SelectLast()
 {
@@ -964,11 +970,11 @@ void BSSimpleArray<StartMenuVideoRes>::InitializeItems(StartMenuVideoRes* record
     }
 }
 
-struct FUN_00501c10_Class
+struct Assign_Class
 {
     void CallAndReturnSelf(int arString);
 };
-struct FUN_007df120_Class
+struct SetTileImageName_Class
 {
     int unk00;
     int unk04;
@@ -982,12 +988,12 @@ struct FUN_007df120_Class
 };
 // @fnv 0x007df120
 // src: XBOX_PDB 0x007df120
-void FUN_007df120_Class::Tile_SetName(int aiValue)
+void SetTileImageName_Class::Tile_SetName(int aiValue)
 {
-    ((FUN_00501c10_Class*)((char*)this + 0x20))->CallAndReturnSelf(aiValue);
+    ((Assign_Class*)((char*)this + 0x20))->CallAndReturnSelf(aiValue);
 }
 
-struct FUN_00a712f0
+struct NiCamera_View
 {
     unsigned int unk000;
     unsigned int unk004;
@@ -1060,11 +1066,11 @@ struct FUN_00a712f0
     unsigned int unk110;
     static void* operator new(unsigned int);
     static void operator delete(void*, unsigned int);
-    FUN_00a712f0();
-    void FUN_00712e60(const NiColorA&);
+    NiCamera_View();
+    void SetPortA(const NiColorA&);
     void NiCamera_SetMaxFarNearRatio(float);
-    void FUN_00a6faf0(const NiFrustum&);
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    void UpdateViewFrustum_00a6faf0(const NiFrustum&);
+    void SetTranslate_004bc1f0(float, float, float);
     void NiAVObject_Update(NiUpdateData&);
     void SetLookAt(const NiPoint3&, const NiPoint3&);
     void NiCamera_SetMinNearPlaneDist(float);
@@ -1144,11 +1150,11 @@ struct SettingFloat
 {
     float* Float();
 };
-extern SettingFloat DAT_01203144;
-extern SettingFloat DAT_01203150;
-extern bool DAT_011f9426;
-extern int DAT_011f9434;
-extern NiColorA DAT_011ad840;
+extern SettingFloat fNearDistance;
+extern SettingFloat fDefaultFOV;
+extern bool xg_b_11f9426;
+extern int xg_i_11f9434;
+extern NiColorA g_kTileShaderViewportRect;
 int Renderer_GetScreenHeight();
 int Renderer_GetScreenWidth();
 float tan_0057dd70(float);
@@ -1162,26 +1168,26 @@ void* BookMenu::SPECIALBookMenu_InitCamera()
 {
     // Local identifiers and declaration order preserve the MSVC9 /Od stack layout.
     float frustum;                              // Viewport aspect ratio.
-    FUN_00a712f0* distance = new FUN_00a712f0;  // Newly allocated camera.
+    NiCamera_View* distance = new NiCamera_View;  // Newly allocated camera.
     NiColorA viewport(0.0f, 1.0f, 1.0f, 0.0f);
-    if (DAT_011f9426)
-        viewport = DAT_011ad840;
-    distance->FUN_00712e60(viewport);
+    if (xg_b_11f9426)
+        viewport = g_kTileShaderViewportRect;
+    distance->SetPortA(viewport);
     NiFrustum angle;
     angle.Init(false);  // Perspective frustum.
     angle.farPlane = Main_GetWorldSceneGraph()->GetScale();
-    angle.nearPlane = *DAT_01203144.Float();
+    angle.nearPlane = *fNearDistance.Float();
     distance->NiCamera_SetMaxFarNearRatio(angle.farPlane / angle.nearPlane);
-    frustum = float(DAT_011f9426 ? DAT_011f9434 : Renderer_GetScreenHeight()) / Renderer_GetScreenWidth();
+    frustum = float(xg_b_11f9426 ? xg_i_11f9434 : Renderer_GetScreenHeight()) / Renderer_GetScreenWidth();
     float camera = 0.75f;  // Frustum scale.
-    float update = *DAT_01203150.Float() * 0.01745329238474369 * 0.15000000596046448;
+    float update = *fDefaultFOV.Float() * 0.01745329238474369 * 0.15000000596046448;
     angle.left = -tan_0057dd70(update) * camera;
     angle.right = tan_0057dd70(update) * camera;
     angle.bottom = -tan_0057dd70(update) * frustum * camera;
     angle.top = tan_0057dd70(update) * frustum * camera;
     angle.ortho = false;
-    distance->FUN_00a6faf0(angle);
-    distance->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, 1.0f);
+    distance->UpdateViewFrustum_00a6faf0(angle);
+    distance->SetTranslate_004bc1f0(0.0f, 0.0f, 1.0f);
     NiUpdateData aspect(0.0f, false, false);  // Initial scene update.
     distance->NiAVObject_Update(aspect);
     distance->SetLookAt(NiPoint3(0.0f, 0.0f, 0.0f), NiPoint3(0.0f, 1.0f, 0.0f));
@@ -1463,7 +1469,7 @@ struct CsVObj
 };
 struct CsTarget
 {
-    void FUN_00450f90();
+    void NiAVObject_SetAppCulled();
 };
 struct CsSub
 {
@@ -1482,31 +1488,31 @@ struct CsParam
     int unk20;
     int unk24;
 };
-extern char* DAT_011dea3c;
+extern char* g_thePlayer_011dea3c_2;
 
 // @fnv 0x007ca7a0
-// src: GUESS 0x007ca7a0 (confidence: low)
+// src: GUESS 0x007ca7a0 (confidence: medium)
 // pdb: SPECIALBookMenu::RefreshRightAVButton | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apButton
 // pdb locals: eav
-void __cdecl Object_UpdateFields_007ca7a0(CsParam* param_1)
+void __cdecl RefreshIncreaseStatButton(CsParam* param_1)
 {
     int iValue = param_1->unk24;
-    if (((CsVObj*)(DAT_011dea3c + 0xa4))->vf07(iValue) < 10 &&
-        (DAT_011daa38 == 0 || SPECIALBookMenu_GetTotalPointsUsed(DAT_011daa38) < *(int*)((char*)DAT_011daa38 + 0x58)))
+    if (((CsVObj*)(g_thePlayer_011dea3c_2 + 0xa4))->vf07(iValue) < 10 &&
+        (g_pkCA4D0RankData_011daa38 == 0 || SPECIALBookMenu_GetTotalPointsUsed(g_pkCA4D0RankData_011daa38) < *(int*)((char*)g_pkCA4D0RankData_011daa38 + 0x58)))
     {
-        param_1->sub08.Modelloader_GetReferencedThis(0)->FUN_00450f90();
+        param_1->sub08.Modelloader_GetReferencedThis(0)->NiAVObject_SetAppCulled();
     }
     else
     {
-        param_1->sub08.Modelloader_GetReferencedThis(1)->FUN_00450f90();
+        param_1->sub08.Modelloader_GetReferencedThis(1)->NiAVObject_SetAppCulled();
     }
 
-    if (InterfaceManager_Has360Controller() && *(int*)((char*)DAT_011daa38 + 0x48) == 8)
+    if (InterfaceManager_Has360Controller() && *(int*)((char*)g_pkCA4D0RankData_011daa38 + 0x48) == 8)
     {
-        if (iValue != *(int*)((char*)DAT_011daa38 + 0x4c) + 4)
+        if (iValue != *(int*)((char*)g_pkCA4D0RankData_011daa38 + 0x4c) + 4)
         {
-            param_1->sub08.Modelloader_GetReferencedThis(1)->FUN_00450f90();
+            param_1->sub08.Modelloader_GetReferencedThis(1)->NiAVObject_SetAppCulled();
         }
     }
 }
@@ -1719,10 +1725,10 @@ class Event7CA
 
 // Calls Apply on the event's target with first and second set to 0 and the owner's handle object.
 // @fnv 0x007ca8a0
-// src: GUESS 0x007ca8a0 (confidence: low)
+// src: GUESS 0x007ca8a0 (confidence: medium)
 // pdb: SPECIALBookMenu::RefreshPreviousPageButton | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apButton
-void __cdecl Object_ProcessState_007ca8a0(Event7CA* pkEvent)
+void __cdecl RefreshPreviousPageButton(Event7CA* pkEvent)
 {
     pkEvent->m_pkTarget->Apply(0, 0, g_pkOwner7CA->m_kHandle.Get());
 }
@@ -1731,52 +1737,52 @@ class Mgr
 {
   public:
     int Modelloader_GetReferencedThis();
-    void FUN_004037f0(int apString);
+    void Set(int apString);
     void BSStringT_MakeUpper();
-    int FUN_00403df0(int v);
-    int FUN_00403df0();
-    char* FUN_004c69f0();
-    void FUN_007cb2e0(void* const& pp);
+    int String_00403df0(int v);
+    int String_00403df0();
+    char* GetString_004c69f0();
+    void AddUninitialized(void* const& pp);
 };
-extern Mgr DAT_011d1e84;
-extern Mgr DAT_011d1f50;
-extern Mgr DAT_011d1fe0;
-extern Mgr DAT_011d216c;
-extern Mgr DAT_011d219c;
-extern Mgr DAT_011d2580;
-extern Mgr DAT_011d2730;
-extern Mgr DAT_011d29f4;
-extern Mgr DAT_011d34f8;
-extern Mgr DAT_011d3564;
-extern Mgr DAT_011d3684;
-extern Mgr DAT_011d375c;
-extern Mgr DAT_011d3828;
-extern Mgr DAT_011d3b8c;
-extern Mgr DAT_011d3d90;
-extern Mgr DAT_011d42e8;
-extern Mgr DAT_011d433c;
-extern Mgr DAT_011d4354;
-extern Mgr DAT_011d4630;
-extern Mgr DAT_011d46b4;
-extern Mgr DAT_011d4888;
-extern Mgr DAT_011daad0;
-extern Mgr DAT_011dab88;
-extern Mgr DAT_011dabcc;
+extern Mgr sExitGameAffirm;
+extern Mgr sControls;
+extern Mgr sSettings;
+extern Mgr sNew;
+extern Mgr sAudio;
+extern Mgr sHelp;
+extern Mgr sMainMenu;
+extern Mgr sCancel;
+extern Mgr sYes_011d34f8;
+extern Mgr sContinue;
+extern Mgr sNo_011d3684;
+extern Mgr sDisplay;
+extern Mgr sActionMapping;
+extern Mgr sSave;
+extern Mgr sGameplay;
+extern Mgr sQuit;
+extern Mgr sDownloads;
+extern Mgr sGreen;
+extern Mgr sBlue;
+extern Mgr sCrew;
+extern Mgr sLoad;
+extern Mgr g_sStartMenuGreenText;
+extern Mgr g_kSMMenuQueue_011dab88_2;
+extern Mgr g_sStartMenuBlueText;
 class Holder
 {
   public:
     void* m_00;
 };
-class FUN_007ce620
+class ConstructStartMenuOption_Class_007ce620
 {
   public:
     void* type;
     char* name;
     char* description;
     int flags;
-    FUN_007ce620(char*, char*, int);
+    ConstructStartMenuOption_Class_007ce620(char*, char*, int);
 };
-class FUN_007d6350
+class StartMenu_UserOption
 {
   public:
     void* type;
@@ -1791,211 +1797,211 @@ class FUN_007d6350
     int step;
     int extra;
     int state;
-    FUN_007d6350(char*, char*, int, ...);
+    StartMenu_UserOption(char*, char*, int, ...);
 };
 void __cdecl StartMenu_DestroyMenuElements();
 void* __cdecl FormHeap_Allocate(int size);
-extern char DAT_007d0440[];
-extern char DAT_007d0490[];
-extern char DAT_007d04d0[];
-extern char DAT_007d0550[];
-extern char DAT_007d0680[];
-extern char DAT_007d06c0[];
-extern char DAT_007d0700[];
-extern char DAT_007d0770[];
-extern char DAT_007d0a10[];
-extern char DAT_007d0a70[];
-extern char DAT_007d0bf0[];
-extern char DAT_007d0c50[];
-extern char DAT_007d0d40[];
-extern char DAT_007d0d70[];
-extern char DAT_007d0dc0[];
-extern char DAT_007d0df0[];
-extern char DAT_007d0e40[];
-extern char DAT_007d3190[];
-extern char DAT_007d32b0[];
-extern char DAT_007d3470[];
-extern char DAT_007d35c0[];
-extern char DAT_007d3620[];
+extern char ChooseContinue_OOS_Callback[];
+extern char ChooseNew[];
+extern char ChooseCrew[];
+extern char PopulateFileList[];
+extern char ChooseLoad[];
+extern char ChooseSave[];
+extern char ChooseSettings[];
+extern char ShowSelectedMenuMessage[];
+extern char ChooseQuit[];
+extern char ChooseMainMenu[];
+extern char MenuButton_ConfirmExitGame[];
+extern char ChooseActionMap[];
+extern char ChooseGameplay[];
+extern char ChooseDisplay[];
+extern char ChooseAudio[];
+extern char ChooseControls[];
+extern char ChooseBack[];
+extern char HandleSaveLoadMenuAction[];
+extern char ConfirmNewGame[];
+extern char ConfirmLoadGame[];
+extern char ConfirmSaveGame[];
+extern char ConfirmDeleteGm[];
 
-extern Mgr DAT_011d4fc0;
-extern Mgr DAT_011d466c;
-extern Mgr DAT_011d4ed0;
-extern Mgr DAT_011d366c;
-extern Mgr DAT_011dab50;
-extern Mgr DAT_011d4dec;
-extern Mgr DAT_011d258c;
-extern Mgr DAT_011d1d78;
-extern Mgr DAT_011c39a8;
-extern Mgr DAT_011c3a94;
-extern Mgr DAT_011d2fc4;
-extern Mgr DAT_011c3a70;
-extern Mgr DAT_011c39e8;
-extern Mgr DAT_011d1e30;
-extern char DAT_007d1260[];
-extern char DAT_007d13a0[];
-extern char DAT_007d11d0[];
-extern char DAT_007d1440[];
-extern char DAT_007d1510[];
-extern char DAT_007d1570[];
-extern char DAT_007d15d0[];
-extern char DAT_007d1630[];
-extern char DAT_007d1690[];
-extern char DAT_007d16f0[];
-extern char DAT_007d1750[];
-extern char DAT_007d1840[];
-extern char DAT_007d1900[];
-extern char DAT_007d19c0[];
-extern char DAT_007d1b40[];
-extern char DAT_007d1bb0[];
-extern char DAT_007d1d10[];
-extern char DAT_007d1e60[];
-extern char DAT_007d1fb0[];
-extern char DAT_007d20f0[];
-extern char DAT_007d2250[];
-extern char DAT_007d23b0[];
-extern char DAT_007d2510[];
-extern char DAT_007d2650[];
-extern char DAT_007d2790[];
-extern char DAT_007d28b0[];
-extern char DAT_007d29d0[];
-extern char DAT_007d2af0[];
-extern char DAT_007d2c10[];
-extern char DAT_007d2d30[];
-extern char DAT_007d2e50[];
-extern char DAT_007d2eb0[];
-extern char DAT_007d2fc0[];
-extern char DAT_007d30e0[];
-extern Mgr DAT_011d1dc0;
-extern Mgr DAT_011d2124;
-extern Mgr DAT_011d21f0;
-extern Mgr DAT_011d22bc;
-extern Mgr DAT_011d23c4;
-extern Mgr DAT_011d2430;
-extern Mgr DAT_011d2484;
-extern Mgr DAT_011d24e4;
-extern Mgr DAT_011d2520;
-extern Mgr DAT_011d25c8;
-extern Mgr DAT_011d2610;
-extern Mgr DAT_011d28f8;
-extern Mgr DAT_011d2940;
-extern Mgr DAT_011d2afc;
-extern Mgr DAT_011d2bec;
-extern Mgr DAT_011d2cdc;
-extern Mgr DAT_011d2e5c;
-extern Mgr DAT_011d2e8c;
-extern Mgr DAT_011d2f34;
-extern Mgr DAT_011d3054;
-extern Mgr DAT_011d31b0;
-extern Mgr DAT_011d34d4;
-extern Mgr DAT_011d3750;
-extern Mgr DAT_011d399c;
-extern Mgr DAT_011d3a50;
-extern Mgr DAT_011d3b98;
-extern Mgr DAT_011d3bec;
-extern Mgr DAT_011d3c28;
-extern Mgr DAT_011d3ef8;
-extern Mgr DAT_011d4270;
-extern Mgr DAT_011d4648;
-extern Mgr DAT_011d49fc;
-extern Mgr DAT_011d4a20;
-extern Mgr DAT_011d4abc;
-extern Mgr DAT_011d4e40;
-extern Mgr DAT_011d5074;
+extern Mgr sKillCamModeCinematic;
+extern Mgr sKillCamModePlayer;
+extern Mgr sKillCamModeNone;
+extern Mgr sKillCamMode;
+extern Mgr g_kStartMenuSettingOptions_011dab50;
+extern Mgr sOn;
+extern Mgr sOff;
+extern Mgr sHardcore;
+extern Mgr sLockLevelNameVeryHard;
+extern Mgr sLockLevelNameHard;
+extern Mgr sNormal;
+extern Mgr sLockLevelNameEasy;
+extern Mgr sLockLevelNameVeryEasy;
+extern Mgr sDifficulty;
+extern char SettingsMenu_ToggleKillCamMode[];
+extern char SettingsMenu_ToggleHardcore[];
+extern char SettingsMenu_Difficulty[];
+extern char UpdateSaveOptionsMenu[];
+extern char SettingsMenu_SaveOnRest[];
+extern char SettingsMenu_SaveOnWait[];
+extern char SettingsMenu_SaveOnTravel[];
+extern char SettingsMenu_ToggleDialogueSubtitles[];
+extern char SettingsMenu_GeneralSubtitles[];
+extern char SettingsMenu_TrueIronSights[];
+extern char SettingsMenu_HUDOpacity[];
+extern char UpdateColorSlotIndex[];
+extern char ApplyOrSyncColorSlot[];
+extern char SettingsMenu_Brightness[];
+extern char SettingsMenu_TextureSize[];
+extern char SyncOptionWithSettings[];
+extern char SettingsMenu_ItemFade[];
+extern char SyncUserOptionSetting[];
+extern char SyncUserOptionSlider[];
+extern char SettingsMenu_ShadowFade[];
+extern char SettingsMenu_LightFade[];
+extern char SettingsMenu_SpecularityFade[];
+extern char SettingsMenu_ObjectLODFade[];
+extern char SyncOptionValue[];
+extern char SettingsMenu_MasterVolume[];
+extern char SettingsMenu_FootstepsVolume[];
+extern char SettingsMenu_MusicVolume[];
+extern char SettingsMenu_VoiceVolume[];
+extern char SettingsMenu_EffectsVolume[];
+extern char SettingsMenu_RadioVolume[];
+extern char UpdateMenuSaveOptions[];
+extern char SyncSliderWithSetting[];
+extern char UpdateSaveOption[];
+extern char SetRumble[];
+extern Mgr sRadioVolume;
+extern Mgr sWhite;
+extern Mgr sTextureSize;
+extern Mgr sItemFade;
+extern Mgr sPipboyColor;
+extern Mgr sSmall;
+extern Mgr sSpecularityFade;
+extern Mgr sVoiceVolume;
+extern Mgr sBrightness;
+extern Mgr sMouseSensitivity;
+extern Mgr sShadowFade;
+extern Mgr sCrosshair;
+extern Mgr sHUDColor;
+extern Mgr sTreeLODFade;
+extern Mgr sObjectLODFade;
+extern Mgr sMedium;
+extern Mgr sDialogSubtitles;
+extern Mgr sMasterVolume;
+extern Mgr sHUDOpacity;
+extern Mgr sMusicVolume;
+extern Mgr sObjectFade;
+extern Mgr sLightFade;
+extern Mgr sRumble;
+extern Mgr sEffectsVolume;
+extern Mgr sSaveOnTravel;
+extern Mgr sGrassFade;
+extern Mgr sSaveOnWait;
+extern Mgr sGeneralSubtitles;
+extern Mgr sTrueIronSights;
+extern Mgr sLarge;
+extern Mgr sCameraPitch;
+extern Mgr sDisableXBoxController;
+extern Mgr sSaveOnRest;
+extern Mgr sFootstepsVolume;
+extern Mgr sActorFade;
+extern Mgr sAmber;
 // @fnv 0x007cc6e0
-// src: COMMUNITY 0x007cc6e0
+// src: XBOX_RETAIL_PDB 0x007cc6e0
 // pdb: StartMenu::CreateMenuElements | StartMenu.obj | retail, upstream name already matches, high
 void __cdecl StartMenu_CreateMenuElements()
 {
-    if (!DAT_011dabcc.Modelloader_GetReferencedThis())
+    if (!g_sStartMenuBlueText.Modelloader_GetReferencedThis())
     {
-        DAT_011dabcc.FUN_004037f0(DAT_011d4630.FUN_00403df0(0));
-        DAT_011dabcc.BSStringT_MakeUpper();
-        DAT_011daad0.FUN_004037f0(DAT_011d4354.FUN_00403df0(0));
-        DAT_011daad0.BSStringT_MakeUpper();
+        g_sStartMenuBlueText.Set(sBlue.String_00403df0(0));
+        g_sStartMenuBlueText.BSStringT_MakeUpper();
+        g_sStartMenuGreenText.Set(sGreen.String_00403df0(0));
+        g_sStartMenuGreenText.BSStringT_MakeUpper();
     }
     StartMenu_DestroyMenuElements();
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d3564.FUN_004c69f0(), DAT_007d0440, 3));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d216c.FUN_004c69f0(), DAT_007d0490, 1));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d3b8c.FUN_004c69f0(), DAT_007d06c0, 2));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d4888.FUN_004c69f0(), DAT_007d0680, 3));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d1fe0.FUN_004c69f0(), DAT_007d0700, 3));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d2580.FUN_004c69f0(), DAT_007d0770, 2));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d46b4.FUN_004c69f0(), DAT_007d04d0, 1));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d433c.FUN_004c69f0(), DAT_007d0550, 1));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d42e8.FUN_004c69f0(), DAT_007d0a10, 3));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d3d90.FUN_004c69f0(), DAT_007d0d40, 4));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d375c.FUN_004c69f0(), DAT_007d0d70, 4));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d219c.FUN_004c69f0(), DAT_007d0dc0, 4));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d1f50.FUN_004c69f0(), DAT_007d0df0, 4));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d34f8.FUN_004c69f0(), DAT_007d32b0, 128));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d34f8.FUN_004c69f0(), DAT_007d3190, 256));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d34f8.FUN_004c69f0(), DAT_007d3470, 512));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d34f8.FUN_004c69f0(), DAT_007d35c0, 1024));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d34f8.FUN_004c69f0(), DAT_007d3620, 2048));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d3684.FUN_004c69f0(), DAT_007d0e40, 3968));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d2730.FUN_004c69f0(), DAT_007d0a70, 8192));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d1e84.FUN_004c69f0(), DAT_007d0bf0, 12288));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d29f4.FUN_004c69f0(), DAT_007d0e40, 12288));
-    DAT_011dab88.FUN_007cb2e0(new FUN_007ce620(DAT_011d3828.FUN_004c69f0(), DAT_007d0c50, 64));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sContinue.GetString_004c69f0(), ChooseContinue_OOS_Callback, 3));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sNew.GetString_004c69f0(), ChooseNew, 1));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sSave.GetString_004c69f0(), ChooseSave, 2));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sLoad.GetString_004c69f0(), ChooseLoad, 3));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sSettings.GetString_004c69f0(), ChooseSettings, 3));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sHelp.GetString_004c69f0(), ShowSelectedMenuMessage, 2));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sCrew.GetString_004c69f0(), ChooseCrew, 1));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sDownloads.GetString_004c69f0(), PopulateFileList, 1));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sQuit.GetString_004c69f0(), ChooseQuit, 3));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sGameplay.GetString_004c69f0(), ChooseGameplay, 4));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sDisplay.GetString_004c69f0(), ChooseDisplay, 4));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sAudio.GetString_004c69f0(), ChooseAudio, 4));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sControls.GetString_004c69f0(), ChooseControls, 4));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sYes_011d34f8.GetString_004c69f0(), ConfirmNewGame, 128));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sYes_011d34f8.GetString_004c69f0(), HandleSaveLoadMenuAction, 256));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sYes_011d34f8.GetString_004c69f0(), ConfirmLoadGame, 512));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sYes_011d34f8.GetString_004c69f0(), ConfirmSaveGame, 1024));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sYes_011d34f8.GetString_004c69f0(), ConfirmDeleteGm, 2048));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sNo_011d3684.GetString_004c69f0(), ChooseBack, 3968));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sMainMenu.GetString_004c69f0(), ChooseMainMenu, 8192));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sExitGameAffirm.GetString_004c69f0(), MenuButton_ConfirmExitGame, 12288));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sCancel.GetString_004c69f0(), ChooseBack, 12288));
+    g_kSMMenuQueue_011dab88_2.AddUninitialized(new ConstructStartMenuOption_Class_007ce620(sActionMapping.GetString_004c69f0(), ChooseActionMap, 64));
 
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d366c.FUN_004c69f0(), DAT_007d1260, 8, 0, 3, 0x55,
-                                               DAT_011d4ed0.FUN_00403df0(), DAT_011d466c.FUN_00403df0(),
-                                               DAT_011d4fc0.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d1d78.FUN_004c69f0(), DAT_007d13a0, 8, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d1e30.FUN_004c69f0(), DAT_007d11d0, 8, 0, 5, 0x55,
-                                               DAT_011c39e8.FUN_00403df0(), DAT_011c3a70.FUN_00403df0(),
-                                               DAT_011d2fc4.FUN_00403df0(), DAT_011c3a94.FUN_00403df0(),
-                                               DAT_011c39a8.FUN_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sKillCamMode.GetString_004c69f0(), SettingsMenu_ToggleKillCamMode, 8, 0, 3, 0x55,
+                                               sKillCamModeNone.String_00403df0(), sKillCamModePlayer.String_00403df0(),
+                                               sKillCamModeCinematic.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sHardcore.GetString_004c69f0(), SettingsMenu_ToggleHardcore, 8, 0, 2, 0,
+                                               sOff.String_00403df0(), sOn.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sDifficulty.GetString_004c69f0(), SettingsMenu_Difficulty, 8, 0, 5, 0x55,
+                                               sLockLevelNameVeryEasy.String_00403df0(), sLockLevelNameEasy.String_00403df0(),
+                                               sNormal.String_00403df0(), sLockLevelNameHard.String_00403df0(),
+                                               sLockLevelNameVeryHard.String_00403df0()));
 
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d4a20.FUN_004c69f0(), DAT_007d1510, 8, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3bec.FUN_004c69f0(), DAT_007d1570, 8, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3a50.FUN_004c69f0(), DAT_007d15d0, 8, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3ef8.FUN_004c69f0(), DAT_007d16f0, 8, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2520.FUN_004c69f0(), DAT_007d19c0, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2f34.FUN_004c69f0(), DAT_007d1750, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2940.FUN_004c69f0(), DAT_007d1840, 0x10, 0, 4, 0x37,
-                                               DAT_011daad0.Modelloader_GetReferencedThis(), DAT_011dabcc.Modelloader_GetReferencedThis(),
-                                               DAT_011d5074.FUN_00403df0(), DAT_011d2124.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d23c4.FUN_004c69f0(), DAT_007d1900, 0x10, 0, 4, 0x37,
-                                               DAT_011daad0.Modelloader_GetReferencedThis(), DAT_011dabcc.Modelloader_GetReferencedThis(),
-                                               DAT_011d5074.FUN_00403df0(), DAT_011d2124.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d21f0.FUN_004c69f0(), DAT_007d1b40, 0x10, 0, 3, 0x37,
-                                               DAT_011d4270.FUN_00403df0(), DAT_011d2cdc.FUN_00403df0(),
-                                               DAT_011d2430.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d4e40.FUN_004c69f0(), DAT_007d1bb0, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d22bc.FUN_004c69f0(), DAT_007d1d10, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d31b0.FUN_004c69f0(), DAT_007d1e60, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3b98.FUN_004c69f0(), DAT_007d1fb0, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2610.FUN_004c69f0(), DAT_007d20f0, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d34d4.FUN_004c69f0(), DAT_007d2250, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2484.FUN_004c69f0(), DAT_007d23b0, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2bec.FUN_004c69f0(), DAT_007d2510, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2afc.FUN_004c69f0(), DAT_007d2650, 0x10, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d28f8.FUN_004c69f0(), DAT_007d1440, 0x10, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2e5c.FUN_004c69f0(), DAT_007d1630, 0x10, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3c28.FUN_004c69f0(), DAT_007d1690, 0x10, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d2e8c.FUN_004c69f0(), DAT_007d2790, 0x20, 2, 0x1a, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3054.FUN_004c69f0(), DAT_007d29d0, 0x20, 2, 0x1a, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d4abc.FUN_004c69f0(), DAT_007d28b0, 0x20, 2, 0x1a, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d24e4.FUN_004c69f0(), DAT_007d2af0, 0x20, 2, 0x1a, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d399c.FUN_004c69f0(), DAT_007d2c10, 0x20, 2, 0x1a, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d1dc0.FUN_004c69f0(), DAT_007d2d30, 0x20, 2, 0x1a, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d4648.FUN_004c69f0(), DAT_007d2e50, 0x40, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d25c8.FUN_004c69f0(), DAT_007d2eb0, 0x40, 2, 0x10, 0));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d49fc.FUN_004c69f0(), DAT_007d2fc0, 0x40, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
-    DAT_011dab50.FUN_007cb2e0(new FUN_007d6350(DAT_011d3750.FUN_004c69f0(), DAT_007d30e0, 0x40, 0, 2, 0,
-                                               DAT_011d258c.FUN_00403df0(), DAT_011d4dec.FUN_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sSaveOnRest.GetString_004c69f0(), SettingsMenu_SaveOnRest, 8, 0, 2, 0,
+                                               sOff.String_00403df0(), sOn.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sSaveOnWait.GetString_004c69f0(), SettingsMenu_SaveOnWait, 8, 0, 2, 0,
+                                               sOff.String_00403df0(), sOn.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sSaveOnTravel.GetString_004c69f0(), SettingsMenu_SaveOnTravel, 8, 0, 2, 0,
+                                               sOff.String_00403df0(), sOn.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sTrueIronSights.GetString_004c69f0(), SettingsMenu_TrueIronSights, 8, 0, 2, 0,
+                                               sOff.String_00403df0(), sOn.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sBrightness.GetString_004c69f0(), SettingsMenu_Brightness, 0x10, 2, 0x10, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sHUDOpacity.GetString_004c69f0(), SettingsMenu_HUDOpacity, 0x10, 2, 0x10, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sHUDColor.GetString_004c69f0(), UpdateColorSlotIndex, 0x10, 0, 4, 0x37,
+                                               g_sStartMenuGreenText.Modelloader_GetReferencedThis(), g_sStartMenuBlueText.Modelloader_GetReferencedThis(),
+                                               sAmber.String_00403df0(), sWhite.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sPipboyColor.GetString_004c69f0(), ApplyOrSyncColorSlot, 0x10, 0, 4, 0x37,
+                                               g_sStartMenuGreenText.Modelloader_GetReferencedThis(), g_sStartMenuBlueText.Modelloader_GetReferencedThis(),
+                                               sAmber.String_00403df0(), sWhite.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sTextureSize.GetString_004c69f0(), SettingsMenu_TextureSize, 0x10, 0, 3, 0x37,
+                                               sLarge.String_00403df0(), sMedium.String_00403df0(),
+                                               sSmall.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sActorFade.GetString_004c69f0(), SyncOptionWithSettings, 0x10, 2, 0x10, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sItemFade.GetString_004c69f0(), SettingsMenu_ItemFade, 0x10, 2, 0x10, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sObjectFade.GetString_004c69f0(), SyncUserOptionSetting, 0x10, 2, 0x10, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sGrassFade.GetString_004c69f0(), SyncUserOptionSlider, 0x10, 2, 0x10, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sShadowFade.GetString_004c69f0(), SettingsMenu_ShadowFade, 0x10, 2, 0x10, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sLightFade.GetString_004c69f0(), SettingsMenu_LightFade, 0x10, 2, 0x10, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sSpecularityFade.GetString_004c69f0(), SettingsMenu_SpecularityFade, 0x10, 2, 0x10, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sObjectLODFade.GetString_004c69f0(), SettingsMenu_ObjectLODFade, 0x10, 2, 0x10, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sTreeLODFade.GetString_004c69f0(), SyncOptionValue, 0x10, 2, 0x10, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sCrosshair.GetString_004c69f0(), UpdateSaveOptionsMenu, 0x10, 0, 2, 0,
+                                               sOff.String_00403df0(), sOn.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sDialogSubtitles.GetString_004c69f0(), SettingsMenu_ToggleDialogueSubtitles, 0x10, 0, 2, 0,
+                                               sOff.String_00403df0(), sOn.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sGeneralSubtitles.GetString_004c69f0(), SettingsMenu_GeneralSubtitles, 0x10, 0, 2, 0,
+                                               sOff.String_00403df0(), sOn.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sMasterVolume.GetString_004c69f0(), SettingsMenu_MasterVolume, 0x20, 2, 0x1a, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sMusicVolume.GetString_004c69f0(), SettingsMenu_MusicVolume, 0x20, 2, 0x1a, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sFootstepsVolume.GetString_004c69f0(), SettingsMenu_FootstepsVolume, 0x20, 2, 0x1a, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sVoiceVolume.GetString_004c69f0(), SettingsMenu_VoiceVolume, 0x20, 2, 0x1a, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sEffectsVolume.GetString_004c69f0(), SettingsMenu_EffectsVolume, 0x20, 2, 0x1a, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sRadioVolume.GetString_004c69f0(), SettingsMenu_RadioVolume, 0x20, 2, 0x1a, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sCameraPitch.GetString_004c69f0(), UpdateMenuSaveOptions, 0x40, 0, 2, 0,
+                                               sOff.String_00403df0(), sOn.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sMouseSensitivity.GetString_004c69f0(), SyncSliderWithSetting, 0x40, 2, 0x10, 0));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sDisableXBoxController.GetString_004c69f0(), UpdateSaveOption, 0x40, 0, 2, 0,
+                                               sOff.String_00403df0(), sOn.String_00403df0()));
+    g_kStartMenuSettingOptions_011dab50.AddUninitialized(new StartMenu_UserOption(sRumble.GetString_004c69f0(), SetRumble, 0x40, 0, 2, 0,
+                                               sOff.String_00403df0(), sOn.String_00403df0()));
 }
 
 struct BookInterface
@@ -2009,12 +2015,12 @@ void Interface_EmergencyCloseAllMenusAndBreakStuff();
 void HUDMainMenu_SetAutoDisplayObjectives(bool);
 struct BookNodePointer
 {
-    void FUN_0066b0d0(void*);
+    void Reset_Class_0066b0d0(void*);
 };
-extern BookNodePointer DAT_011daa9c;
+extern BookNodePointer g_spBookMenuCamera;
 // Creates the SPECIAL book menu from its XML, checks its ID, stores the value, and reports a missing index on failure.
 // @fnv 0x007c5fc0
-// src: COMMUNITY 0x007c5fc0
+// src: XBOX_RETAIL_PDB 0x007c5fc0
 // pdb: SPECIALBookMenu::Create | SPECIALBookMenu.obj | retail, upstream name already matches, high
 extern "C" void SPECIALBookMenu_Create(int aiTotalPoints)
 {
@@ -2023,9 +2029,9 @@ extern "C" void SPECIALBookMenu_Create(int aiTotalPoints)
     if (tile && tile->GetClass() == SPECIALBookMenu_GetClassStatic())
     {
         tile->SetTileMenu(reinterpret_cast<TileMenu*>(menu), false);
-        DAT_011daa38 = reinterpret_cast<int*>(tile);
+        g_pkCA4D0RankData_011daa38 = reinterpret_cast<int*>(tile);
         int index;
-        if (!reinterpret_cast<BookMenu*>(DAT_011daa38)->HasAllFlagsSet(&index))
+        if (!reinterpret_cast<BookMenu*>(g_pkCA4D0RankData_011daa38)->HasAllFlagsSet(&index))
         {
             Warning_005b5e40("MENUS:  Special book menu creation failed... Missing index = #%d", index);
             delete menu;
@@ -2033,49 +2039,49 @@ extern "C" void SPECIALBookMenu_Create(int aiTotalPoints)
             return;
         }
         // The SPECIAL book menu extends BookMenu with its value at 0x58.
-        *reinterpret_cast<int*>(reinterpret_cast<char*>(DAT_011daa38) + 0x58) = aiTotalPoints;
-        reinterpret_cast<BookMenu*>(DAT_011daa38)->InitBook();
-        DAT_011daa9c.FUN_0066b0d0(reinterpret_cast<BookMenu*>(DAT_011daa38)->SPECIALBookMenu_InitCamera());
+        *reinterpret_cast<int*>(reinterpret_cast<char*>(g_pkCA4D0RankData_011daa38) + 0x58) = aiTotalPoints;
+        reinterpret_cast<BookMenu*>(g_pkCA4D0RankData_011daa38)->InitBook();
+        g_spBookMenuCamera.Reset_Class_0066b0d0(reinterpret_cast<BookMenu*>(g_pkCA4D0RankData_011daa38)->SPECIALBookMenu_InitCamera());
         HUDMainMenu_SetAutoDisplayObjectives(true);
-        tile->FUN_00a1dc20(false);
+        tile->Menu_PrepForVisibility(false);
     }
-    else if (tile && tile->FUN_00726070())
+    else if (tile && tile->BSstrcat_00726070())
     {
         delete tile;
     }
 }
 
-int __cdecl BSMAX_00647b70(int a, int b);
+int __cdecl MaxI_00647b70(int a, int b);
 
-struct FUN_007ca960_Owner
+struct PlayerCharacter_Owner
 {
     int unk00[41];
-    FUN_007ca700_Virt kSub;
+    RefreshDecreaseStatButton_Virt kSub;
     void PlayerCharacter_SetActorBaseValue(int a, int b);
 };
 
 // @fnv 0x007ca960
-// src: GUESS 0x007ca960 (confidence: low)
+// src: GUESS 0x007ca960 (confidence: high)
 // pdb: SPECIALBookMenu::DecreaseActorValue | SPECIALBookMenu.obj | debug, object-file run extension, low
 // pdb params: apAVButton, eav
 // pdb locals: ioldValue, psoundHand
-void __cdecl Object_ProcessAndReturnValue_007ca960(void* apSelf)
+void __cdecl DecreaseSpecialStat(void* apSelf)
 {
-    if (!DAT_011daa38)
+    if (!g_pkCA4D0RankData_011daa38)
         return;
     int m_uiSoundID = ((int*)apSelf)[9];
     if (m_uiSoundID != -1)
     {
-        int iCount = ((FUN_007ca960_Owner*)DAT_011dea3c)->kSub.v07(m_uiSoundID);
+        int iCount = ((PlayerCharacter_Owner*)g_thePlayer_011dea3c_2)->kSub.v07(m_uiSoundID);
         if (iCount > 1)
         {
             BSSoundHandle kSound;
             kSound = BSAudio::GetSingleton()->BSAudio_GetSoundHandleByEditorName("OBJBookSpecialNumber", 0x121);
             kSound.Play(false);
         }
-        ((FUN_007ca960_Owner*)DAT_011dea3c)->PlayerCharacter_SetActorBaseValue(m_uiSoundID, BSMAX_00647b70(iCount - 1, 1));
+        ((PlayerCharacter_Owner*)g_thePlayer_011dea3c_2)->PlayerCharacter_SetActorBaseValue(m_uiSoundID, MaxI_00647b70(iCount - 1, 1));
     }
-    ((BookMenu*)DAT_011daa38)->SPECIALBookMenu_RefreshPage();
+    ((BookMenu*)g_pkCA4D0RankData_011daa38)->SPECIALBookMenu_RefreshPage();
 }
 
 // @fnv 0x007da240

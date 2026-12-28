@@ -7,19 +7,20 @@
 #include "../../include/MemoryManager.h"
 
 // @fnv 0x00b013e0
-// src: COMMUNITY 0x00b013e0
-bool BSSearchPath::Access_00b013e0(char* apFile)
+// src: GUESS 0x00b013e0 (confidence: medium)
+bool BSSearchPath::CheckFileAccess(char* apFile)
 {
     return true;
 }
 
 extern MemoryManager g_memoryManager;
 
-// Calls FUN_00aa24f0, then deallocates this via g_memoryManager._DeallocateAlias when flags has bit 1 set, and returns this.
+// Calls SetVptr00, then deallocates this via g_memoryManager._DeallocateAlias when flags has bit 1 set, and returns this.
 // @fnv 0x00b01480
+// src: EXE 0x00b01480
 // pdb: BSSearchPath::`scalar deleting destructor' | BSSearchPath.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSSearchPath::BSSearchPath
-void* BSSearchPath::FUN_00b01480(unsigned int flags)
+void* BSSearchPath::ScalarDeletingDestructor(unsigned int flags)
 {
     this->SetVptr00();
     if (flags & 1)
@@ -27,37 +28,37 @@ void* BSSearchPath::FUN_00b01480(unsigned int flags)
     return this;
 }
 
-struct FUN_00b01c40_shell
+struct SetByteAt45_Class
 {
     void SetByteAt45(unsigned char u8);
 };
 
 // @fnv 0x00b01c40
-void FUN_00b01c40_shell::SetByteAt45(unsigned char u8)
+void SetByteAt45_Class::SetByteAt45(unsigned char u8)
 {
     *reinterpret_cast<unsigned char*>(this + 0x45) = u8;
 }
 
-struct FUN_00b01c70_shell
+struct BSWin32FileCache_ParseCachedFileList_Class
 {
     int __thiscall BSWin32FileCache_ParseCachedFileList(int a, int b);
 };
 
 // @fnv 0x00b01c70
 // src: COMMUNITY 0x00b01c70
-int __thiscall FUN_00b01c70_shell::BSWin32FileCache_ParseCachedFileList(int a, int b)
+int __thiscall BSWin32FileCache_ParseCachedFileList_Class::BSWin32FileCache_ParseCachedFileList(int a, int b)
 {
     return 0;
 }
 
-struct FUN_00b01c80_shell
+struct BSWin32FileCache_BeginFileCaching_Class
 {
     void BSWin32FileCache_BeginFileCaching(int a1);
 };
 
 // @fnv 0x00b01c80
 // src: COMMUNITY 0x00b01c80
-void FUN_00b01c80_shell::BSWin32FileCache_BeginFileCaching(int a1)
+void BSWin32FileCache_BeginFileCaching_Class::BSWin32FileCache_BeginFileCaching(int a1)
 {}
 
 // @fnv 0x00b01c90
@@ -66,116 +67,116 @@ int BSWin32FileCache::vf05(int arg)
     return 0;
 }
 
-struct FUN_00b01ca0_shell
+struct BSWin32FileCache_GetCachedFileName_Class
 {
     void BSWin32FileCache_GetCachedFileName(int a, int b);
 };
 
 // @fnv 0x00b01ca0
 // src: COMMUNITY 0x00b01ca0
-void FUN_00b01ca0_shell::BSWin32FileCache_GetCachedFileName(int a, int b)
+void BSWin32FileCache_GetCachedFileName_Class::BSWin32FileCache_GetCachedFileName(int a, int b)
 {}
 
-struct FUN_00b01cb0_shell
+struct BSWin32FileCache_CacheFile_Class
 {
     bool BSWin32FileCache_CacheFile(int arg1);
 };
 
 // @fnv 0x00b01cb0
 // src: COMMUNITY 0x00b01cb0
-bool FUN_00b01cb0_shell::BSWin32FileCache_CacheFile(int arg1)
+bool BSWin32FileCache_CacheFile_Class::BSWin32FileCache_CacheFile(int arg1)
 {
     return false;
 }
 
-struct FUN_00b01cc0_shell
+struct BSWin32FileCache_SetPriority_Class
 {
     void __thiscall BSWin32FileCache_SetPriority(int);
 };
 
 // @fnv 0x00b01cc0
 // src: COMMUNITY 0x00b01cc0
-void __thiscall FUN_00b01cc0_shell::BSWin32FileCache_SetPriority(int)
+void __thiscall BSWin32FileCache_SetPriority_Class::BSWin32FileCache_SetPriority(int)
 {}
 
-struct FUN_00b01cd0_shell
+struct BSWin32FileCache_CalculatePriority_Class
 {
     void BSWin32FileCache_CalculatePriority();
 };
 
 // @fnv 0x00b01cd0
 // src: COMMUNITY 0x00b01cd0
-void FUN_00b01cd0_shell::BSWin32FileCache_CalculatePriority()
+void BSWin32FileCache_CalculatePriority_Class::BSWin32FileCache_CalculatePriority()
 {}
 
-struct FUN_00b01ce0_shell
+struct BSWin32FileCache_OutputCacheDriveListing_Class
 {
     void __thiscall BSWin32FileCache_OutputCacheDriveListing(int);
 };
 
 // @fnv 0x00b01ce0
 // src: COMMUNITY 0x00b01ce0
-void __thiscall FUN_00b01ce0_shell::BSWin32FileCache_OutputCacheDriveListing(int)
+void __thiscall BSWin32FileCache_OutputCacheDriveListing_Class::BSWin32FileCache_OutputCacheDriveListing(int)
 {}
 
-struct FUN_00b01cf0_shell
+struct BSWin32FileCache_WaitForFileCachingToFinish_Class
 {
     void BSWin32FileCache_WaitForFileCachingToFinish(float a, float b, float c, float d);
 };
 
 // @fnv 0x00b01cf0
 // src: COMMUNITY 0x00b01cf0
-void FUN_00b01cf0_shell::BSWin32FileCache_WaitForFileCachingToFinish(float a, float b, float c, float d)
+void BSWin32FileCache_WaitForFileCachingToFinish_Class::BSWin32FileCache_WaitForFileCachingToFinish(float a, float b, float c, float d)
 {}
 
-struct FUN_00b01d10_shell
+struct BSWin32FileCache_RunConsistencyCheck_Class
 {
     bool __thiscall BSWin32FileCache_RunConsistencyCheck(int a);
 };
 
 // @fnv 0x00b01d10
 // src: COMMUNITY 0x00b01d10
-bool __thiscall FUN_00b01d10_shell::BSWin32FileCache_RunConsistencyCheck(int a)
+bool __thiscall BSWin32FileCache_RunConsistencyCheck_Class::BSWin32FileCache_RunConsistencyCheck(int a)
 {
     return 0;
 }
 
-struct FUN_00b01c60_shell
+struct BSWin32FileCache_Shutdown_Class
 {
     void BSWin32FileCache_Shutdown();
 };
 // @fnv 0x00b01c60
 // src: COMMUNITY 0x00b01c60
-void FUN_00b01c60_shell::BSWin32FileCache_Shutdown()
+void BSWin32FileCache_Shutdown_Class::BSWin32FileCache_Shutdown()
 {}
 
-struct FUN_00b01d00_shell
+struct BSWin32FileCache_WaitDuringLoadingScreen_Class
 {
     void __thiscall BSWin32FileCache_WaitDuringLoadingScreen();
 };
 
 // @fnv 0x00b01d00
 // src: COMMUNITY 0x00b01d00
-void __thiscall FUN_00b01d00_shell::BSWin32FileCache_WaitDuringLoadingScreen()
+void __thiscall BSWin32FileCache_WaitDuringLoadingScreen_Class::BSWin32FileCache_WaitDuringLoadingScreen()
 {}
 
-extern MemoryManager g_00b01d20_MemoryManager;
-struct S_00b01d20_FileCache
+extern MemoryManager DestroyFileCache_MemoryManager_00b01d20;
+struct DestroyFileCache_FileCache
 {
-    virtual ~S_00b01d20_FileCache();
-    S_00b01d20_FileCache* DestroyFileCache(unsigned int uiFlags);
+    virtual ~DestroyFileCache_FileCache();
+    DestroyFileCache_FileCache* DestroyFileCache(unsigned int uiFlags);
 };
-// Destructs the object and, when bit 0 of uiFlags is set, deallocates it through g_00b01d20_MemoryManager, returning this.
+// Destructs the object and, when bit 0 of uiFlags is set, deallocates it through DestroyFileCache_MemoryManager_00b01d20, returning this.
 // @fnv 0x00b01d20
-S_00b01d20_FileCache* S_00b01d20_FileCache::DestroyFileCache(unsigned int uiFlags)
+DestroyFileCache_FileCache* DestroyFileCache_FileCache::DestroyFileCache(unsigned int uiFlags)
 {
-    this->S_00b01d20_FileCache::~S_00b01d20_FileCache();
+    this->DestroyFileCache_FileCache::~DestroyFileCache_FileCache();
     if (uiFlags & 1)
-        g_00b01d20_MemoryManager.Deallocate(this);
+        DestroyFileCache_MemoryManager_00b01d20.Deallocate(this);
     return this;
 }
 
-int __cdecl FUN_00ec65a6(char* dst, unsigned int size, const char* src);
+int __cdecl _strcpy_s_00ec65a6(char* dst, unsigned int size, const char* src);
 
 // @fnv 0x00b01390
 // pdb: BSFileCache::RunConsistencyCheck | BSFileCache.obj | debug, object-file run extension, low
@@ -185,7 +186,7 @@ bool BSSearchPath::ResolveSearchPath(char* out, unsigned int unused)
     switch (m_uiNextPath)
     {
     case 0:
-        FUN_00ec65a6(out, 0x104, m_acFilePath);
+        _strcpy_s_00ec65a6(out, 0x104, m_acFilePath);
         m_uiNextPath = m_uiNextPath + 1;
         return true;
     }

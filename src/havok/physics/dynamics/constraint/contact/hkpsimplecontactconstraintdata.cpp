@@ -8,7 +8,7 @@
 #define FNV64_HKVECTOR4_OWN_SUB4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 // Keep the unit's float-only SIMD intrinsic type for the original aliasing behavior.
 #define _INCLUDED_MM2
-// Exe 0x00d92900 FUN_00d92900: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d92900 hkSimpleContactConstraintData_fireCallbacks: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float f0;
@@ -28,13 +28,13 @@ extern "C" void _mm_store_ss(float* p, LocalM128 a);
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern "C" void __cdecl hkpConstraintData_getConstraintInfoUtil(void* atom, unsigned short index, unsigned int infoOut);
-struct FUN_00d927b0_class
+struct hkpSimpleContactConstraintData_getConstraintInfo_Class
 {
     void hkpSimpleContactConstraintData_getConstraintInfo(unsigned int arg);
 };
 // @fnv 0x00d927b0
 // src: HAVOK_LIB 0x00d927b0
-void FUN_00d927b0_class::hkpSimpleContactConstraintData_getConstraintInfo(unsigned int arg)
+void hkpSimpleContactConstraintData_getConstraintInfo_Class::hkpSimpleContactConstraintData_getConstraintInfo(unsigned int arg)
 {
     void* atom = *(void**)((char*)this + 0x28);
     hkpConstraintData_getConstraintInfoUtil(atom, *(unsigned short*)((char*)atom + 2), arg);
@@ -48,20 +48,20 @@ void __stdcall hkpSimpleContactConstraintData_getRuntimeInfo(int, int* paiValues
     paiValues[1] = 0;
 }
 
-struct S_00d92690_Alloc
+struct hkpSimpleContactConstraintAtomUtil_Alloc
 {
     virtual void* Alloc(int size);
     virtual void* Alloc2(int size);
     virtual void Free(void* p, int size);
 };
-struct S_00d92690_Mgr
+struct hkpSimpleContactConstraintAtomUtil_Mgr
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d92690_Alloc* unk10;
-    S_00d92690_Alloc* GetAllocator()
+    hkpSimpleContactConstraintAtomUtil_Alloc* unk10;
+    hkpSimpleContactConstraintAtomUtil_Alloc* GetAllocator()
     {
         return unk10;
     }
@@ -70,10 +70,10 @@ struct S_00d92690_Mgr
 hkpSimpleContactConstraintAtom* hkpSimpleContactConstraintAtomUtil_allocateAtom(int numReservedContactPoints, int numExtraUserDatasA, int numExtraUserDatasB, int maxNumContactPoints);
 void hkpSimpleContactConstraintAtomUtil_copyContents(hkpSimpleContactConstraintAtom* dst, hkpSimpleContactConstraintAtom* src);
 int RoundUpToBucketSize(int size);
-S_00d92690_Mgr* hkMemoryRouter_getInstance();
+hkpSimpleContactConstraintAtomUtil_Mgr* hkMemoryRouter_getInstance();
 
 // @fnv 0x00d92690
-// src: HAVOK_LIB 0x00d92690
+// src: XBOX_RETAIL_PDB 0x00d92690
 // pdb: hkpSimpleContactConstraintAtomUtil::expandOne | hkpConstraintAtomUtil.obj | retail, upstream name already matches, high
 // pdb params: oldAtom_mightGetDeallocated, atomReallocated
 // pdb locals: assertBuf, ostr
@@ -117,7 +117,7 @@ void __stdcall hkpSimpleContactConstraintData_isValid(bool* p)
     *p = true;
 }
 
-extern unsigned char DAT_010cc934;
+extern unsigned char hkpSimpleContactConstraintData_vtable;
 
 struct PacketResult
 {
@@ -138,7 +138,7 @@ struct PacketResult
     void* ptr2c;
 };
 
-struct FUN_00d92f20
+struct hkpSimpleContactConstraintData_Class
 {
     void* vtable;
     unsigned short unk04;
@@ -154,16 +154,17 @@ struct FUN_00d92f20
     hkpSimpleContactConstraintAtom* buffer28;
     unsigned int size2c;
 
-    FUN_00d92f20(void* constraint, const unsigned char* bodyA, const unsigned char* bodyB);
+    hkpSimpleContactConstraintData_Class(void* constraint, const unsigned char* bodyA, const unsigned char* bodyB);
 };
 
 // Initialises the object's vtable and fields, allocates a buffer sized from first[0xd1] and second[0xd1], and zeroes the packet result header fields.
 // @fnv 0x00d92f20
+// src: XBOX_RETAIL_PDB 0x00d92f20
 // pdb: hkpSimpleContactConstraintData::hkpSimpleContactConstraintData | hkpSimpleContactConstraintData.obj | retail, object-file gap fill, high
 // pdb params: constraint, bodyA, bodyB
-FUN_00d92f20::FUN_00d92f20(void* constraint, const unsigned char* bodyA, const unsigned char* bodyB)
+hkpSimpleContactConstraintData_Class::hkpSimpleContactConstraintData_Class(void* constraint, const unsigned char* bodyA, const unsigned char* bodyB)
 {
-    vtable = &DAT_010cc934;
+    vtable = &hkpSimpleContactConstraintData_vtable;
     active06 = 1;
     field08 = 0;
     field0c = &field18;
@@ -190,63 +191,64 @@ FUN_00d92f20::FUN_00d92f20(void* constraint, const unsigned char* bodyA, const u
     size2c = buffer28->m_sizeOfAllAtoms;
 }
 
-struct S_00d92fd0_Atom
+struct hkpSimpleContactConstraintData_Atom
 {
     unsigned short type;
     unsigned short unk02;
     int unk04, unk08, unk0c, unk10;
-    S_00d92fd0_Atom* next;
+    hkpSimpleContactConstraintData_Atom* next;
     void nullsub_31(int a, float b, int c, int d, int e, int f);
-    void UpdateState_00d21d10(int a, float b, int c, int d, int e, int f);
+    void BlendVelocitiesTowardSaved_00d21d10(int a, float b, int c, int d, int e, int f);
     void CopyData_00d21fc0(int a, float b, int c, int d, int e, int f);
-    void ProcessState_00d22260(int a, float b, int c, int d, int e, int f);
+    void ApplyOffsetCrossImpulses(int a, float b, int c, int d, int e, int f);
 };
-struct S_00d92fd0_Alloc : S_00d92690_Alloc
+struct hkpSimpleContactConstraintData_Alloc : hkpSimpleContactConstraintAtomUtil_Alloc
 {
     virtual void v3();
     virtual void Free2(void* p, int size);
 };
-struct S_00d92fd0_Arr
+struct hkpSimpleContactConstraintData_Arr
 {
-    S_00d92fd0_Atom** data;
+    hkpSimpleContactConstraintData_Atom** data;
     int size;
     int cap;
-    S_00d92fd0_Atom* local[16];
-    S_00d92fd0_Arr()
+    hkpSimpleContactConstraintData_Atom* local[16];
+    hkpSimpleContactConstraintData_Arr()
     {
         data = local;
         size = 0;
         cap = 0x80000010;
     }
 };
-struct S_00d92fd0_Holder
+struct hkpSimpleContactConstraintData_Holder
 {
     int unk00, unk04, unk08, unk0c;
-    S_00d92fd0_Atom* head;
+    hkpSimpleContactConstraintData_Atom* head;
 };
-void __cdecl ResizeAudioStream(S_00d92690_Alloc* mem, S_00d92fd0_Arr* array, int sizeElem);
+void __cdecl ResizeAudioStream(hkpSimpleContactConstraintAtomUtil_Alloc* mem, hkpSimpleContactConstraintData_Arr* array, int sizeElem);
 
-struct S_00d92fd0_This
+struct hkpSimpleContactConstraintData_View
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
-    S_00d92fd0_Holder* holder;
+    hkpSimpleContactConstraintData_Holder* holder;
     void DispatchAtomHandlers(int cp, float impulseApplied, int inA, int velA, int inB, int velB);
 };
 
 // Collects atoms from holder->head with type >= 0x17 into a temporary array, then dispatches each in reverse order to a handler chosen by type.
 // @fnv 0x00d92fd0
+// src: XBOX_RETAIL_PDB 0x00d92fd0
 // pdb: hkpSimpleContactConstraintData::collisionResponseEndCallback | hkpSimpleContactConstraintData.obj | retail, vtable slot, high
 // pdb params: cp, impulseApplied, inA, velA, inB, velB
 // pdb locals: atoms, atom
-void S_00d92fd0_This::DispatchAtomHandlers(int cp, float impulseApplied, int inA, int velA, int inB, int velB)
+void hkpSimpleContactConstraintData_View::DispatchAtomHandlers(int cp, float impulseApplied, int inA, int velA, int inB, int velB)
 {
     if (!holder->head)
         return;
-    S_00d92fd0_Arr arr;
-    S_00d92fd0_Atom* a = holder->head;
+    hkpSimpleContactConstraintData_Arr arr;
+    hkpSimpleContactConstraintData_Atom* a = holder->head;
     while (a->type >= 0x17)
     {
-        S_00d92690_Mgr* pMgr = hkMemoryRouter_getInstance();
+        hkpSimpleContactConstraintAtomUtil_Mgr* pMgr = hkMemoryRouter_getInstance();
         if (arr.size == (arr.cap & 0x3fffffff))
             ResizeAudioStream(pMgr->GetAllocator(), &arr, 4);
         arr.data[arr.size] = a;
@@ -255,24 +257,24 @@ void S_00d92fd0_This::DispatchAtomHandlers(int cp, float impulseApplied, int inA
     }
     for (int i = arr.size - 1; i >= 0; i--)
     {
-        S_00d92fd0_Atom* x = arr.data[i];
+        hkpSimpleContactConstraintData_Atom* x = arr.data[i];
         switch (x->type)
         {
         case 0x18:
             x->nullsub_31(cp, impulseApplied, inA, velA, inB, velB);
             break;
         case 0x17:
-            x->UpdateState_00d21d10(cp, impulseApplied, inA, velA, inB, velB);
+            x->BlendVelocitiesTowardSaved_00d21d10(cp, impulseApplied, inA, velA, inB, velB);
             break;
         case 0x1a:
             x->CopyData_00d21fc0(cp, impulseApplied, inA, velA, inB, velB);
             break;
         case 0x1c:
-            x->ProcessState_00d22260(cp, impulseApplied, inA, velA, inB, velB);
+            x->ApplyOffsetCrossImpulses(cp, impulseApplied, inA, velA, inB, velB);
             break;
         }
     }
-    S_00d92fd0_Alloc* pAlloc = (S_00d92fd0_Alloc*)hkMemoryRouter_getInstance()->GetAllocator();
+    hkpSimpleContactConstraintData_Alloc* pAlloc = (hkpSimpleContactConstraintData_Alloc*)hkMemoryRouter_getInstance()->GetAllocator();
     arr.size = 0;
     if ((arr.cap & 0x80000000) == 0)
         pAlloc->Free2(arr.data, (arr.cap & 0x3fffffff) * 4);
@@ -281,7 +283,7 @@ void S_00d92fd0_This::DispatchAtomHandlers(int cp, float impulseApplied, int inA
 extern "C" void _ReadWriteBarrier(void);
 void __cdecl ResizeAudioStream(void*, void*, int);
 
-struct FUN_00d93140_cls
+struct ReplaceOrAppendByte_Class
 {
     unsigned char* m_data;
     unsigned int m_len;
@@ -293,7 +295,7 @@ struct FUN_00d93140_cls
 // pdb: hkpDynamicsCpIdMgr::newId | hkpSimpleContactConstraintData.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkArrayBase<hkpConstraintAtom *>::operator[]
 // pdb params: value
-unsigned int FUN_00d93140_cls::ReplaceOrAppendByte(unsigned char value)
+unsigned int ReplaceOrAppendByte_Class::ReplaceOrAppendByte(unsigned char value)
 {
     int i = (int)m_len - 1;
     while (i >= 0)
@@ -305,7 +307,7 @@ unsigned int FUN_00d93140_cls::ReplaceOrAppendByte(unsigned char value)
         }
         i--;
     }
-    S_00d92690_Mgr* mgr = hkMemoryRouter_getInstance();
+    hkpSimpleContactConstraintAtomUtil_Mgr* mgr = hkMemoryRouter_getInstance();
     if (m_len == (m_cap & 0x3fffffff))
     {
         ResizeAudioStream(mgr->unk10, this, 1);
@@ -324,7 +326,7 @@ int __stdcall hkpSimpleContactConstraintData_ReturnZero(int arg)
     return 0;
 }
 
-struct FUN_00d92820_cls
+struct hkpSimpleContactConstraintData_getSimpleConstraintContactMgr_Class
 {
     int unk00;
     char* hkpSimpleContactConstraintData_getSimpleConstraintContactMgr();
@@ -332,7 +334,7 @@ struct FUN_00d92820_cls
 
 // @fnv 0x00d92820
 // src: XBOX_PDB 0x00d92820
-char* FUN_00d92820_cls::hkpSimpleContactConstraintData_getSimpleConstraintContactMgr()
+char* hkpSimpleContactConstraintData_getSimpleConstraintContactMgr_Class::hkpSimpleContactConstraintData_getSimpleConstraintContactMgr()
 {
     return (char*)this - 0x14;
 }
@@ -350,7 +352,7 @@ struct hkNodeX
     void ScaleInverseInertia(int a1, int a2, int a3, int a4, int a5);
     void SetGlobalVectors(int a1, int a2, int a3, int a4, int a5);
     void CopyMemory_00d21f50(int a1, int a2, int a3, int a4, int a5);
-    void UpdateFields_00d22160(int a1, int a2, int a3, int a4, int a5);
+    void ShiftCentersOfMassForResponse(int a1, int a2, int a3, int a4, int a5);
 };
 
 struct hkHolderX
@@ -380,6 +382,7 @@ struct hkClsX
 
 // Walks the hkNodeX list from the holder's unk10 while type is at least 0x17, calling a type-specific function for types 0x17, 0x18, 0x1A and 0x1C.
 // @fnv 0x00d92830
+// src: XBOX_RETAIL_PDB 0x00d92830
 // pdb: hkpSimpleContactConstraintData::collisionResponseBeginCallback | hkpSimpleContactConstraintData.obj | retail, vtable slot, high
 // pdb params: cp, inA, velA, inB, velB
 void hkClsX::DispatchNodeCallbacks(int cp, int inA, int velA, int inB, int velB)
@@ -402,7 +405,7 @@ void hkClsX::DispatchNodeCallbacks(int cp, int inA, int velA, int inB, int velB)
             node->CopyMemory_00d21f50(cp, inA, velA, inB, velB);
             break;
         case 0x1C:
-            node->UpdateFields_00d22160(cp, inA, velA, inB, velB);
+            node->ShiftCentersOfMassForResponse(cp, inA, velA, inB, velB);
             break;
         }
         node = node->next;
@@ -491,7 +494,7 @@ struct ContactAtomIdsCallView { int ReplaceOrAppendByte(int index); };
 
 // Adds a contact point at index size, initializes its properties, updates constraint stats, and reallocates the atom if needed.
 // @fnv 0x00d92df0
-// src: HAVOK_LIB 0x00d92df0
+// src: XBOX_RETAIL_PDB 0x00d92df0
 // pdb: hkpSimpleContactConstraintData::allocateContactPoint | hkpSimpleContactConstraintData.obj | retail, upstream name already matches, high
 // pdb params: constraintOwner, cpOut, cpPropsOut
 // pdb locals: info, atomReallocated
@@ -552,16 +555,16 @@ int hkpSimpleContactConstraintData::allocateContactPoint(hkpConstraintOwner& con
 
 // Dispatch contact callbacks and prepare new contact solver state.
 
-extern float DAT_01017870;   // 0.3f
-extern float DAT_0104da48;   // HK_REAL_MAX
-extern float DAT_010cc3b0;   // distance for disabled points
-extern double DAT_010cc8d0;  // 1/128
-extern double DAT_010cc8d8;  // -0.2
-extern double DAT_0109cc78;  // 1e-10
-extern double DAT_010d3dc0;  // -1.3
-extern float DAT_010c7948[];
+extern float kFloat_0p3_01017870;   // 0.3f
+extern float g_D2E9B0MaxDistance_0104da48;   // HK_REAL_MAX
+extern float kFloat_1p70141e38;   // distance for disabled points
+extern double kDouble_0p0078125;  // 1/128
+extern double kDouble_m0p2;  // -0.2
+extern double kDouble_1em10;  // 1e-10
+extern double kDouble_m1p3;  // -1.3
+extern float g_afByteToFloatTable[];
 
-struct S00d92900_Config
+struct hkSimpleContactConstraintData_fireCallbacks_Config
 {
     int unk00;
     int unk04;
@@ -593,7 +596,7 @@ struct S00d92900_Config
     int unk6c;
     float m_fContactRestingVelocity;
 };
-struct S00d92900_CollisionInput
+struct hkSimpleContactConstraintData_fireCallbacks_CollisionInput
 {
     int unk00;
     int unk04;
@@ -621,9 +624,9 @@ struct S00d92900_CollisionInput
     int unk5c;
     int unk60;
     int unk64;
-    S00d92900_Config* m_pConfiguration;
+    hkSimpleContactConstraintData_fireCallbacks_Config* m_pConfiguration;
 };
-struct S00d92900_World
+struct hkSimpleContactConstraintData_fireCallbacks_World
 {
     int unk00;
     int unk04;
@@ -655,8 +658,8 @@ struct S00d92900_World
     int unk6c;
     int unk70;
     int unk74;
-    S00d92900_CollisionInput* m_pCollisionInput;
-    const S00d92900_CollisionInput* getCollisionInput() const
+    hkSimpleContactConstraintData_fireCallbacks_CollisionInput* m_pCollisionInput;
+    const hkSimpleContactConstraintData_fireCallbacks_CollisionInput* getCollisionInput() const
     {
         return m_pCollisionInput;
     }
@@ -670,7 +673,7 @@ inline float hkContactPoint::getDistance() const
 {
     return m_separatingNormal.w;
 }
-struct S00d92900_Props
+struct hkSimpleContactConstraintData_fireCallbacks_Props
 {
     float m_fAccumulatedImpulse;
     float m_fImpulseLimit;
@@ -682,36 +685,36 @@ struct S00d92900_Props
     float m_uiUserData;
     float getFriction() const
     {
-        return DAT_010c7948[m_fSlipAngle];
+        return g_afByteToFloatTable[m_fSlipAngle];
     }
     float getRestitution() const
     {
-        return (float)(m_fElasticity * DAT_010cc8d0);
+        return (float)(m_fElasticity * kDouble_0p0078125);
     }
     float getMaxImpulsePerStep()
     {
-        return DAT_010c7948[m_usFlags];
+        return g_afByteToFloatTable[m_usFlags];
     }
     unsigned int* getStartOfExtendedUserData(const hkpSimpleContactConstraintAtom* atom)
     {
         return (unsigned int*)(this + 1);
     }
 };
-struct S00d92900_PropsStream
+struct hkSimpleContactConstraintData_fireCallbacks_PropsStream
 {
-    S00d92900_Props* asProperties()
+    hkSimpleContactConstraintData_fireCallbacks_Props* asProperties()
     {
-        return (S00d92900_Props*)this;
+        return (hkSimpleContactConstraintData_fireCallbacks_Props*)this;
     }
 };
 
-struct S00d92900_Event;
-struct S00d92900_Bool
+struct hkSimpleContactConstraintData_fireCallbacks_Event;
+struct hkSimpleContactConstraintData_fireCallbacks_Bool
 {
     char m_cBooleanValue;
-    S00d92900_Bool()
+    hkSimpleContactConstraintData_fireCallbacks_Bool()
     {}
-    S00d92900_Bool(bool b)
+    hkSimpleContactConstraintData_fireCallbacks_Bool(bool b)
     {
         m_cBooleanValue = (char)b;
     }
@@ -720,11 +723,11 @@ struct S00d92900_Bool
         return m_cBooleanValue != 0;
     }
 };
-struct S00d92900_Body
+struct hkSimpleContactConstraintData_fireCallbacks_Body
 {
     int unk00;
     int unk04;
-    S00d92900_World* m_pOwningWorld;
+    hkSimpleContactConstraintData_fireCallbacks_World* m_pOwningWorld;
     int unk0c;
     int unk10;
     int unk14;
@@ -849,7 +852,7 @@ struct S00d92900_Body
     int unk1fc;
     void* m_contactListenersData;
     unsigned short m_contactListenersSize;
-    S00d92900_World* getWorld() const
+    hkSimpleContactConstraintData_fireCallbacks_World* getWorld() const
     {
         return m_pOwningWorld;
     }
@@ -860,7 +863,7 @@ struct S00d92900_Body
         return r;
     }
 };
-struct S00d92900_CbReq
+struct hkSimpleContactConstraintData_fireCallbacks_CbReq
 {
     int unk00;
     int unk04;
@@ -869,30 +872,30 @@ struct S00d92900_CbReq
     unsigned short unk10;
     unsigned char m_ucCallbackRequest;
 };
-struct S00d92900_Instance
+struct hkSimpleContactConstraintData_fireCallbacks_Instance
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
-    S00d92900_Body* m_kActorEntries[2];
+    hkSimpleContactConstraintData_fireCallbacks_Body* m_kActorEntries[2];
     int unk1c;
     int unk20;
     int unk24;
     int unk28;
     int unk2c;
-    S00d92900_CbReq* m_pConstraintInternal;
-    S00d92900_Body* getRigidBodyA() const
+    hkSimpleContactConstraintData_fireCallbacks_CbReq* m_pConstraintInternal;
+    hkSimpleContactConstraintData_fireCallbacks_Body* getRigidBodyA() const
     {
         return m_kActorEntries[0];
     }
-    S00d92900_Body* getRigidBodyB() const
+    hkSimpleContactConstraintData_fireCallbacks_Body* getRigidBodyB() const
     {
         return m_kActorEntries[1];
     }
 };
-struct S00d92900_Accum
+struct hkSimpleContactConstraintData_fireCallbacks_Accum
 {
     int unk00;
     int unk04;
@@ -916,7 +919,7 @@ struct S00d92900_Accum
         return &m_com.x;
     }
 };
-struct S00d92900_QueryIn
+struct hkSimpleContactConstraintData_fireCallbacks_QueryIn
 {
     float m_fQueryInputValue;
     int unk04;
@@ -930,8 +933,8 @@ struct S00d92900_QueryIn
     int unk24;
     int unk28;
     int unk2c;
-    S00d92900_Accum* m_pBodyA;
-    S00d92900_Accum* m_pBodyB;
+    hkSimpleContactConstraintData_fireCallbacks_Accum* m_pBodyA;
+    hkSimpleContactConstraintData_fireCallbacks_Accum* m_pBodyB;
     int unk38;
     int unk3c;
     int unk40;
@@ -942,48 +945,48 @@ struct S00d92900_QueryIn
     int unk54;
     int unk58;
     int unk5c;
-    S00d92900_Instance* m_pConstraintChainInstance;
+    hkSimpleContactConstraintData_fireCallbacks_Instance* m_pConstraintChainInstance;
 };
-struct S00d92900_Mgr;
-struct S00d92900_Data
+struct hkSimpleContactConstraintData_fireCallbacks_Mgr;
+struct hkSimpleContactConstraintData_fireCallbacks_Data
 {
-    S00d92900_Mgr* hkpSimpleContactConstraintData_getSimpleConstraintContactMgr();
+    hkSimpleContactConstraintData_fireCallbacks_Mgr* hkpSimpleContactConstraintData_getSimpleConstraintContactMgr();
 };
 // src: XBOX_PDB 0x00d92820
-__declspec(noinline) S00d92900_Mgr* S00d92900_Data::hkpSimpleContactConstraintData_getSimpleConstraintContactMgr()
+__declspec(noinline) hkSimpleContactConstraintData_fireCallbacks_Mgr* hkSimpleContactConstraintData_fireCallbacks_Data::hkpSimpleContactConstraintData_getSimpleConstraintContactMgr()
 {
-    return (S00d92900_Mgr*)((char*)this - 0x14);
+    return (hkSimpleContactConstraintData_fireCallbacks_Mgr*)((char*)this - 0x14);
 }
 
-struct S00d92900_CollisionEvent
+struct hkSimpleContactConstraintData_fireCallbacks_CollisionEvent
 {
     int m_pObservedSource;
-    S00d92900_Body* m_apEntities[2];
-    S00d92900_Mgr* m_pContactManager;
-    S00d92900_CollisionEvent(int source, S00d92900_Body* bodyA, S00d92900_Body* bodyB, S00d92900_Mgr* mgr)
+    hkSimpleContactConstraintData_fireCallbacks_Body* m_apEntities[2];
+    hkSimpleContactConstraintData_fireCallbacks_Mgr* m_pContactManager;
+    hkSimpleContactConstraintData_fireCallbacks_CollisionEvent(int source, hkSimpleContactConstraintData_fireCallbacks_Body* bodyA, hkSimpleContactConstraintData_fireCallbacks_Body* bodyB, hkSimpleContactConstraintData_fireCallbacks_Mgr* mgr)
         : m_pObservedSource(source), m_pContactManager(mgr)
     {
         m_apEntities[0] = bodyA;
         m_apEntities[1] = bodyB;
     }
 };
-struct S00d92900_Event : S00d92900_CollisionEvent
+struct hkSimpleContactConstraintData_fireCallbacks_Event : hkSimpleContactConstraintData_fireCallbacks_CollisionEvent
 {
     int m_type;
     hkContactPoint* m_vContactPoint;
-    S00d92900_Props* m_pContactPointProperties;
-    S00d92900_Bool m_bFullManifold;
-    S00d92900_Bool m_bFirstCallback;
-    S00d92900_Bool m_bLastCallback;
+    hkSimpleContactConstraintData_fireCallbacks_Props* m_pContactPointProperties;
+    hkSimpleContactConstraintData_fireCallbacks_Bool m_bFullManifold;
+    hkSimpleContactConstraintData_fireCallbacks_Bool m_bFirstCallback;
+    hkSimpleContactConstraintData_fireCallbacks_Bool m_bLastCallback;
     float* m_pfSeparatingVelocity;
     float* m_pfRotationalNormal;
     unsigned int* m_puiKeyStorage;
-    S00d92900_Accum* m_pVelocityAccumulatorA[2];
-    S00d92900_Event(int source, S00d92900_Body* a, S00d92900_Body* b, S00d92900_Mgr* mgr, int type,
-                    hkContactPoint* cp, S00d92900_Props* cpp, float* sepVel, float* rotNorm,
-                    S00d92900_Bool fullManifold, S00d92900_Bool firstCallback, S00d92900_Bool lastCallback,
-                    unsigned int* keyStorage, S00d92900_Accum* accA, S00d92900_Accum* accB)
-        : S00d92900_CollisionEvent(source, a, b, mgr), m_type(type), m_vContactPoint(cp),
+    hkSimpleContactConstraintData_fireCallbacks_Accum* m_pVelocityAccumulatorA[2];
+    hkSimpleContactConstraintData_fireCallbacks_Event(int source, hkSimpleContactConstraintData_fireCallbacks_Body* a, hkSimpleContactConstraintData_fireCallbacks_Body* b, hkSimpleContactConstraintData_fireCallbacks_Mgr* mgr, int type,
+                    hkContactPoint* cp, hkSimpleContactConstraintData_fireCallbacks_Props* cpp, float* sepVel, float* rotNorm,
+                    hkSimpleContactConstraintData_fireCallbacks_Bool fullManifold, hkSimpleContactConstraintData_fireCallbacks_Bool firstCallback, hkSimpleContactConstraintData_fireCallbacks_Bool lastCallback,
+                    unsigned int* keyStorage, hkSimpleContactConstraintData_fireCallbacks_Accum* accA, hkSimpleContactConstraintData_fireCallbacks_Accum* accB)
+        : hkSimpleContactConstraintData_fireCallbacks_CollisionEvent(source, a, b, mgr), m_type(type), m_vContactPoint(cp),
           m_pContactPointProperties(cpp), m_bFullManifold(fullManifold), m_bFirstCallback(firstCallback),
           m_bLastCallback(lastCallback), m_pfSeparatingVelocity(sepVel), m_pfRotationalNormal(rotNorm),
           m_puiKeyStorage(keyStorage)
@@ -992,7 +995,7 @@ struct S00d92900_Event : S00d92900_CollisionEvent
         m_pVelocityAccumulatorA[1] = accB;
     }
 };
-struct S00d92900_CollideParams
+struct hkSimpleContactConstraintData_fireCallbacks_CollideParams
 {
     float m_fSlipAngle;
     float m_fElasticity;
@@ -1000,20 +1003,20 @@ struct S00d92900_CollideParams
     float m_fFirstAdditionalValue;
     float m_fSecondAdditionalValue;
     float m_fThirdAdditionalValue;
-    S00d92900_Bool m_bCollisionOption;
+    hkSimpleContactConstraintData_fireCallbacks_Bool m_bCollisionOption;
 };
-struct S00d92900_Output
+struct hkSimpleContactConstraintData_fireCallbacks_Output
 {
     float m_fContactImpulse;
 };
-struct __declspec(align(16)) S00d92900_BreachInfo
+struct __declspec(align(16)) hkSimpleContactConstraintData_fireCallbacks_BreachInfo
 {
     unsigned short m_type;
     unsigned short m_usSecondaryField;
-    S00d92900_Instance* m_pConstraintChainInstance;
-    S00d92900_Props* m_kProperties;
+    hkSimpleContactConstraintData_fireCallbacks_Instance* m_pConstraintChainInstance;
+    hkSimpleContactConstraintData_fireCallbacks_Props* m_kProperties;
     hkContactPoint* m_vContactPoint;
-    void set(S00d92900_Instance* instance, S00d92900_Props* properties, hkContactPoint* cp, bool toi)
+    void set(hkSimpleContactConstraintData_fireCallbacks_Instance* instance, hkSimpleContactConstraintData_fireCallbacks_Props* properties, hkContactPoint* cp, bool toi)
     {
         m_type = 1 + toi;
         m_usSecondaryField = true;
@@ -1023,16 +1026,16 @@ struct __declspec(align(16)) S00d92900_BreachInfo
     }
 };
 
-extern float hkpSimpleContactConstraintUtil_calculateSeparatingVelocity(const S00d92900_Body* a, const S00d92900_Body* b, const float* comA, const float* comB,
+extern float hkpSimpleContactConstraintUtil_calculateSeparatingVelocity(const hkSimpleContactConstraintData_fireCallbacks_Body* a, const hkSimpleContactConstraintData_fireCallbacks_Body* b, const float* comA, const float* comB,
                           const hkContactPoint* cp);
-extern void hkpWorldCallbackUtil_fireContactPointCallback(S00d92900_World* world, S00d92900_Event& event);
-extern void hkpEntityCallbackUtil_fireContactPointCallbackInternal(S00d92900_Body* entity, S00d92900_Event& event);
-extern void hkpSimpleCollisionResponse_solveSingleContact2(S00d92900_Data* constraintData, const hkContactPoint& cp, S00d92900_CollideParams& params,
-                         S00d92900_Body* rigidBodyA, S00d92900_Body* rigidBodyB, S00d92900_Accum* bodyA, S00d92900_Accum* bodyB,
-                         S00d92900_Output& output);
-extern void hkpWorldCallbackUtil_fireContactImpulseLimitBreached(S00d92900_World* world, const S00d92900_BreachInfo* breachedContacts, int numBreachedContacts);
+extern void hkpWorldCallbackUtil_fireContactPointCallback(hkSimpleContactConstraintData_fireCallbacks_World* world, hkSimpleContactConstraintData_fireCallbacks_Event& event);
+extern void hkpEntityCallbackUtil_fireContactPointCallbackInternal(hkSimpleContactConstraintData_fireCallbacks_Body* entity, hkSimpleContactConstraintData_fireCallbacks_Event& event);
+extern void hkpSimpleCollisionResponse_solveSingleContact2(hkSimpleContactConstraintData_fireCallbacks_Data* constraintData, const hkContactPoint& cp, hkSimpleContactConstraintData_fireCallbacks_CollideParams& params,
+                         hkSimpleContactConstraintData_fireCallbacks_Body* rigidBodyA, hkSimpleContactConstraintData_fireCallbacks_Body* rigidBodyB, hkSimpleContactConstraintData_fireCallbacks_Accum* bodyA, hkSimpleContactConstraintData_fireCallbacks_Accum* bodyB,
+                         hkSimpleContactConstraintData_fireCallbacks_Output& output);
+extern void hkpWorldCallbackUtil_fireContactImpulseLimitBreached(hkSimpleContactConstraintData_fireCallbacks_World* world, const hkSimpleContactConstraintData_fireCallbacks_BreachInfo* breachedContacts, int numBreachedContacts);
 
-static __forceinline void S00d92900_fireEntity(S00d92900_Body* entity, S00d92900_Event& event)
+static __forceinline void hkSimpleContactConstraintData_fireCallbacks_fireEntity(hkSimpleContactConstraintData_fireCallbacks_Body* entity, hkSimpleContactConstraintData_fireCallbacks_Event& event)
 {
     if (entity->m_contactListenersSize)
     {
@@ -1040,36 +1043,36 @@ static __forceinline void S00d92900_fireEntity(S00d92900_Body* entity, S00d92900
     }
 }
 
-static __forceinline float S00d92900_fselectGreaterZero(float testVar, float ifTrue, float ifFalse)
+static __forceinline float hkSimpleContactConstraintData_fireCallbacks_fselectGreaterZero(float testVar, float ifTrue, float ifFalse)
 {
     return (testVar > 0.0f) ? ifTrue : ifFalse;
 }
 
-template <typename T> static __forceinline T* S00d92900_addByteOffset(T* base, int offset)
+template <typename T> static __forceinline T* hkSimpleContactConstraintData_fireCallbacks_addByteOffset(T* base, int offset)
 {
     return (T*)((char*)base + offset);
 }
 
-static __forceinline void dispatchContacts(S00d92900_Data* constraintData, const S00d92900_QueryIn* in,
+static __forceinline void dispatchContacts(hkSimpleContactConstraintData_fireCallbacks_Data* constraintData, const hkSimpleContactConstraintData_fireCallbacks_QueryIn* in,
                                            hkpSimpleContactConstraintAtom* atom, int type, int& bound)
 {
-    S00d92900_Instance* instance = in->m_pConstraintChainInstance;
-    S00d92900_Body* rbA = instance->getRigidBodyA();
-    S00d92900_Body* rbB = instance->getRigidBodyB();
-    S00d92900_World* world = rbA->getWorld();
-    S00d92900_Accum* accA = in->m_pBodyA;
-    S00d92900_Accum* accB = in->m_pBodyB;
-    S00d92900_Bool fireCallbacksForNewPoints = (instance->m_pConstraintInternal->m_ucCallbackRequest & 8) > 0;
+    hkSimpleContactConstraintData_fireCallbacks_Instance* instance = in->m_pConstraintChainInstance;
+    hkSimpleContactConstraintData_fireCallbacks_Body* rbA = instance->getRigidBodyA();
+    hkSimpleContactConstraintData_fireCallbacks_Body* rbB = instance->getRigidBodyB();
+    hkSimpleContactConstraintData_fireCallbacks_World* world = rbA->getWorld();
+    hkSimpleContactConstraintData_fireCallbacks_Accum* accA = in->m_pBodyA;
+    hkSimpleContactConstraintData_fireCallbacks_Accum* accB = in->m_pBodyB;
+    hkSimpleContactConstraintData_fireCallbacks_Bool fireCallbacksForNewPoints = (instance->m_pConstraintInternal->m_ucCallbackRequest & 8) > 0;
 
-    S00d92900_PropsStream* cpp = reinterpret_cast<S00d92900_PropsStream*>(atom->getContactPointPropertiesStream());
-    S00d92900_PropsStream* prevCpp = 0;
+    hkSimpleContactConstraintData_fireCallbacks_PropsStream* cpp = reinterpret_cast<hkSimpleContactConstraintData_fireCallbacks_PropsStream*>(atom->getContactPointPropertiesStream());
+    hkSimpleContactConstraintData_fireCallbacks_PropsStream* prevCpp = 0;
     const int cppStriding = atom->getContactPointPropertiesStriding();
     hkContactPoint* cp = atom->getContactPoints();
     const int nA = atom->m_numContactPoints;
     __assume(nA >= 0);
     bound = nA - 1;
 
-    for (int i = bound; i >= 0; cp++, prevCpp = cpp, cpp = S00d92900_addByteOffset(cpp, cppStriding), i--)
+    for (int i = bound; i >= 0; cp++, prevCpp = cpp, cpp = hkSimpleContactConstraintData_fireCallbacks_addByteOffset(cpp, cppStriding), i--)
     {
         unsigned char& flags = cpp->asProperties()->m_flags;
         if (flags & 1)
@@ -1078,14 +1081,14 @@ static __forceinline void dispatchContacts(S00d92900_Data* constraintData, const
                                               in->m_pBodyB->getCenterOfMassInWorld(), cp);
             {
                 unsigned int* extendedUserData = cpp->asProperties()->getStartOfExtendedUserData(atom);
-                S00d92900_Event event(2, rbA, rbB, constraintData->hkpSimpleContactConstraintData_getSimpleConstraintContactMgr(), type, cp, cpp->asProperties(),
+                hkSimpleContactConstraintData_fireCallbacks_Event event(2, rbA, rbB, constraintData->hkpSimpleContactConstraintData_getSimpleConstraintContactMgr(), type, cp, cpp->asProperties(),
                                       &projectedVel, 0, fireCallbacksForNewPoints, i == bound, i == 0, extendedUserData,
                                       accA, accB);
                 hkpWorldCallbackUtil_fireContactPointCallback(world, event);
                 event.m_pObservedSource = 0;
-                S00d92900_fireEntity(rbA, event);
+                hkSimpleContactConstraintData_fireCallbacks_fireEntity(rbA, event);
                 event.m_pObservedSource = 1;
-                S00d92900_fireEntity(rbB, event);
+                hkSimpleContactConstraintData_fireCallbacks_fireEntity(rbB, event);
             }
 
             if (i < bound && prevCpp->asProperties()->m_usFlags != 0)
@@ -1095,37 +1098,37 @@ static __forceinline void dispatchContacts(S00d92900_Data* constraintData, const
 
             if (flags & 8)
             {
-                cp->setDistance(DAT_010cc3b0);
+                cp->setDistance(kFloat_1p70141e38);
                 cpp->asProperties()->m_fAccumulatedImpulse = 0.0f;
                 cpp->asProperties()->m_fImpulseLimit = 0.0f;
                 cpp->asProperties()->m_uiUserData = 0.0f;
             }
             else
             {
-                const S00d92900_Config* config = world->getCollisionInput()->m_pConfiguration;
+                const hkSimpleContactConstraintData_fireCallbacks_Config* config = world->getCollisionInput()->m_pConfiguration;
                 const float restitution = cpp->asProperties()->getRestitution();
-                const float minRestitution = DAT_01017870;
+                const float minRestitution = kFloat_0p3_01017870;
                 if (projectedVel < -config->m_fContactRestingVelocity && restitution > minRestitution)
                 {
-                    S00d92900_CollideParams params;
+                    hkSimpleContactConstraintData_fireCallbacks_CollideParams params;
                     params.m_fSlipAngle = cpp->asProperties()->getFriction();
                     params.m_fElasticity = restitution;
                     params.m_fSecondAdditionalValue = 0.0f;
                     params.m_fThirdAdditionalValue = 0.0f;
                     params.m_fFirstAdditionalValue = projectedVel;
-                    params.m_usFlags = DAT_0104da48;
+                    params.m_usFlags = g_D2E9B0MaxDistance_0104da48;
                     if (cpp->asProperties()->m_usFlags)
                     {
                         params.m_usFlags = cpp->asProperties()->getMaxImpulsePerStep();
                     }
-                    S00d92900_Accum* bodyA = in->m_pBodyA;
-                    S00d92900_Accum* bodyB = in->m_pBodyB;
-                    S00d92900_Output output;
+                    hkSimpleContactConstraintData_fireCallbacks_Accum* bodyA = in->m_pBodyA;
+                    hkSimpleContactConstraintData_fireCallbacks_Accum* bodyB = in->m_pBodyB;
+                    hkSimpleContactConstraintData_fireCallbacks_Output output;
                     hkpSimpleCollisionResponse_solveSingleContact2(constraintData, *cp, params, rbA, rbB, bodyA, bodyB, output);
-                    S00d92900_Props* props = cpp->asProperties();
+                    hkSimpleContactConstraintData_fireCallbacks_Props* props = cpp->asProperties();
                     if (params.m_bCollisionOption)
                     {
-                        S00d92900_BreachInfo bi;
+                        hkSimpleContactConstraintData_fireCallbacks_BreachInfo bi;
                         bi.set(in->m_pConstraintChainInstance, props, cp, false);
                         hkpWorldCallbackUtil_fireContactImpulseLimitBreached(world, &bi, 1);
                     }
@@ -1135,14 +1138,14 @@ static __forceinline void dispatchContacts(S00d92900_Data* constraintData, const
                 else
                 {
                     float sumInvMass = rbA->getMassInv() + rbB->getMassInv();
-                    float mass = 1.0f / (sumInvMass + DAT_0109cc78);
+                    float mass = 1.0f / (sumInvMass + kDouble_1em10);
                     cpp->asProperties()->m_fAccumulatedImpulse =
-                        mass * DAT_010cc8d8 * projectedVel * (1.0f + cpp->asProperties()->getRestitution());
+                        mass * kDouble_m0p2 * projectedVel * (1.0f + cpp->asProperties()->getRestitution());
                     float rhs = restitution * projectedVel * in->m_fQueryInputValue;
-                    rhs = rhs * DAT_010d3dc0;
+                    rhs = rhs * kDouble_m1p3;
                     cpp->asProperties()->m_fImpulseLimit = rhs;
                     cpp->asProperties()->m_uiUserData =
-                        S00d92900_fselectGreaterZero(restitution, cp->getDistance() + rhs, 0.0f);
+                        hkSimpleContactConstraintData_fireCallbacks_fselectGreaterZero(restitution, cp->getDistance() + rhs, 0.0f);
                 }
             }
             flags &= ~1;
@@ -1150,13 +1153,13 @@ static __forceinline void dispatchContacts(S00d92900_Data* constraintData, const
         else if (fireCallbacksForNewPoints)
         {
             unsigned int* extendedUserData = cpp->asProperties()->getStartOfExtendedUserData(atom);
-            S00d92900_Event event(2, rbA, rbB, constraintData->hkpSimpleContactConstraintData_getSimpleConstraintContactMgr(), type, cp, cpp->asProperties(), 0, 0,
+            hkSimpleContactConstraintData_fireCallbacks_Event event(2, rbA, rbB, constraintData->hkpSimpleContactConstraintData_getSimpleConstraintContactMgr(), type, cp, cpp->asProperties(), 0, 0,
                                   true, i == bound, i == 0, extendedUserData, accA, accB);
             hkpWorldCallbackUtil_fireContactPointCallback(world, event);
             event.m_pObservedSource = 0;
-            S00d92900_fireEntity(rbA, event);
+            hkSimpleContactConstraintData_fireCallbacks_fireEntity(rbA, event);
             event.m_pObservedSource = 1;
-            S00d92900_fireEntity(rbB, event);
+            hkSimpleContactConstraintData_fireCallbacks_fireEntity(rbB, event);
 
             if (i < bound && prevCpp->asProperties()->m_usFlags != 0)
             {
@@ -1169,11 +1172,11 @@ static __forceinline void dispatchContacts(S00d92900_Data* constraintData, const
 
 // Wraps dispatchContacts to process contact points for a constraint atom, firing events and resolving collisions.
 // @fnv 0x00d92900
-// src: XBOX_PDB 0x00d92900
+// src: XBOX_RETAIL_PDB 0x00d92900
 // pdb: hkSimpleContactConstraintData_fireCallbacks | hkpSimpleContactConstraintData.obj | retail, upstream name already matches, high
 // pdb params: constraintData, in, atom, type
 // pdb locals: last_cpp, cppStriding, assertBuf, ostr, projectedVel, linBold, linAold, event, angAold, angBold, out2, params, bi
-void hkSimpleContactConstraintData_fireCallbacks(S00d92900_Data* constraintData, const S00d92900_QueryIn* in, hkpSimpleContactConstraintAtom* atom, int type)
+void hkSimpleContactConstraintData_fireCallbacks(hkSimpleContactConstraintData_fireCallbacks_Data* constraintData, const hkSimpleContactConstraintData_fireCallbacks_QueryIn* in, hkpSimpleContactConstraintAtom* atom, int type)
 {
     int bound;
     dispatchContacts(constraintData, in, atom, type, bound);

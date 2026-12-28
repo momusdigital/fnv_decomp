@@ -24,21 +24,21 @@
 #include "../../include/V4.h"
 #include "../../include/hkBool.h"
 #include "../../include/hkpRemoveTerminalsMoppModifier2.h"
-struct FUN_00e428f0_class {
+struct hkpVehicleManager_View {
     void Remove(void*);
     void hkpVehicleCastBatchingManager_removeVehicle(void* vehicle);
 };
 int __cdecl hkpVehicleCastBatchingManager_getStandardFilterSize(int world);
-extern "C" void __cdecl FUN_00cb0a60();
-struct FUN_00e4e400_class {
-    FUN_00e4e400_class* __thiscall hkaAnnotationTrack_hkaAnnotationTrack();
+extern "C" void __cdecl Init_Class_00cb0a60();
+struct hkaAnnotationTrack_hkaAnnotationTrack_Class {
+    hkaAnnotationTrack_hkaAnnotationTrack_Class* __thiscall hkaAnnotationTrack_hkaAnnotationTrack();
 };
-void Object_UpdateFields_00e52860(const float* src, float* dst);
-void Runtime_UpdateState_00e52ef0(const float* src, float* dst);
-struct FUN_00e58780_Class {
+void CopyFourFloats(const float* src, float* dst);
+void CopyVector4(const float* src, float* dst);
+struct GetElementPtr_Class {
     int* GetElementPtr(int a, int b);
 };
-struct FUN_00e587c0_Class {
+struct GetFloatAt_Class {
     int m_00;
     int m_04;
     int m_08;
@@ -46,32 +46,32 @@ struct FUN_00e587c0_Class {
     int m_10;
     float GetFloatAt(int idx, int base);
 };
-struct GlobalObjectO2_00d472a0 { int x; };
-extern GlobalObjectO2_00d472a0 hkxSparselyAnimatedBoolClass; // src: XBOX_RETAIL_PDB 0x0126e600 (old: DAT_0126e600/g_0126e600)
-void __stdcall FindResourceWithExpectedName(int, GlobalObjectO2_00d472a0*);
-void __stdcall Runtime_ForwardCall_00e5c5b0(int a);
+struct hkClass_GlobalObjectO2 { int x; };
+extern hkClass_GlobalObjectO2 hkxSparselyAnimatedBoolClass; // src: XBOX_RETAIL_PDB 0x0126e600 (old: DAT_0126e600/g_0126e600)
+void __stdcall FindResourceWithExpectedName(int, hkClass_GlobalObjectO2*);
+void __stdcall FindPrimary_00e5c5b0(int a);
 extern "C" void __stdcall FindResourceWithExpectedName(int, int);
-struct GlobalObjectO2_00d472a0;
-extern GlobalObjectO2_00d472a0 hkxSparselyAnimatedEnumClass; // src: XBOX_RETAIL_PDB 0x0126c5f0 (old: DAT_0126c5f0/g_0126c5f0)
-void __stdcall Runtime_ForwardCall_00e5c5f0(int aiValue);
-struct FUN_00e459c0_class {
+struct hkClass_GlobalObjectO2;
+extern hkClass_GlobalObjectO2 hkxSparselyAnimatedEnumClass; // src: XBOX_RETAIL_PDB 0x0126c5f0 (old: DAT_0126c5f0/g_0126c5f0)
+void __stdcall FindSparselyAnimatedEnum(int aiValue);
+struct SetBitMaskFlags_Class {
     void SetBitMaskFlags(int a, int b);
 };
-struct FUN_00e45a10_class {
+struct ClearFlags_Class {
     void __thiscall ClearFlags(int a, int b);
 };
-struct FUN_00e587b0_Class {
-    int* __thiscall GetElementAddress_00e587b0(int idx);
+struct GetVecPtr_Class {
+    int* __thiscall GetVecPtr(int idx);
 };
-struct FUN_00e58880_Class {
-    float GetIndexedValue_00e58880(int offset);
+struct GetIndexedValue_Class_00e58880 {
+    float GetIndexedValue(int offset);
 };
 int __cdecl Factorial(int count);
-extern const float runtimeFloatSettingDefault132;
-extern const float runtimeFloatSettingDefault255;
-extern const float g_011c7344_arg1;
-extern int DAT_010e62a4;
-struct FUN_00e44280_struct {
+extern const float kFloat_4000_0104fabc;
+extern const float kFloat_6000_01050b78;
+extern const float fSkinnedDecalLOD2_default;
+extern int getVtablehkpVehicleDefaultEngine;
+struct InitializeDefaults_struct {
     int* m_00;
     unsigned short m_06;
     float m_08;
@@ -84,12 +84,12 @@ struct FUN_00e44280_struct {
     float m_24;
     float m_28;
     float m_2c;
-    FUN_00e44280_struct* InitializeDefaults();
+    InitializeDefaults_struct* InitializeDefaults();
 };
-struct FUN_00e407d0_class {
+struct SetSlotValue_Class {
     void SetSlotValue(int idx, char b);
 };
-struct FUN_00e426f0_class {
+struct hkpVehicleCastBatchingManager {
     unsigned short m_00;
     unsigned short m_02;
     unsigned short m_04;
@@ -104,45 +104,45 @@ struct FUN_00e426f0_class {
     void AddObject(void* vehicle);
     void AddByteFromObject(void* vehicle);
 };
-struct FUN_00e61480_class {
+struct hkxMeshSection {
     void hkxMeshSection_collectVertexPositions(int);
 };
-struct FUN_00e4ab50_class {
+struct ApplyToAll_Class {
     int m_00;
     int m_04;
     int* m_08;
     int m_0c;
     void __thiscall ApplyToAll(int a);
 };
-extern int DAT_010ec1fc;
-struct FUN_00cb0a70 {
+extern int hkAlignSceneToNodeOptions_vtable;
+struct ReturnSelf_Class {
     void m(int);
 };
-struct FUN_00e4af80 {
+struct Process_Class {
     int vtbl;
     int m_04;
     int m_08;
     int m_0c;
     int m_10;
-    FUN_00e4af80* Set(int arg);
+    Process_Class* Set(int arg);
 };
-struct FUN_00e58b10_class {
+struct hkaSparseLSQMatrix_float_Multiply_Class {
     void FillWithValue(float* out);
     void hkaSparseLSQMatrix_float_MultiplyAdd(int a, int b, int c);
     void hkaSparseLSQMatrix_float_Multiply(int a, int b, int c);
 };
-extern const char* const g_0126c5f0_arg1;
+extern const char* const hkxSparselyAnimatedEnumClass_arg1;
 void __stdcall FindResourceWithExpectedName(int, int);
-void __stdcall Runtime_ForwardCall_00e5c5d0(int aiValue);
-struct GlobalObjectO2_00d472a0;
-extern GlobalObjectO2_00d472a0 hkxAnimatedFloatClass; // src: XBOX_RETAIL_PDB 0x0126eb10 (old: DAT_0126eb10/g_0126eb10)
-void __stdcall FindResourceWithExpectedName(int a, GlobalObjectO2_00d472a0* b);
-void __stdcall Runtime_ForwardCall_00e5c630(int aiValue);
-struct GlobalObjectO2_00d472a0;
-extern GlobalObjectO2_00d472a0 hkxAnimatedMatrixClass; // src: XBOX_RETAIL_PDB 0x0126eac8 (old: DAT_0126eac8/g_0126eac8)
-void __stdcall FindResourceWithExpectedName(int, GlobalObjectO2_00d472a0*);
+void __stdcall FindSecondary_00e5c5d0(int aiValue);
+struct hkClass_GlobalObjectO2;
+extern hkClass_GlobalObjectO2 hkxAnimatedFloatClass; // src: XBOX_RETAIL_PDB 0x0126eb10 (old: DAT_0126eb10/g_0126eb10)
+void __stdcall FindResourceWithExpectedName(int a, hkClass_GlobalObjectO2* b);
+void __stdcall FindAttr_00e5c630(int aiValue);
+struct hkClass_GlobalObjectO2;
+extern hkClass_GlobalObjectO2 hkxAnimatedMatrixClass; // src: XBOX_RETAIL_PDB 0x0126eac8 (old: DAT_0126eac8/g_0126eac8)
+void __stdcall FindResourceWithExpectedName(int, hkClass_GlobalObjectO2*);
 void __stdcall CallWithGlobalObject(int aiValue);
-struct FUN_00e406d0_cls
+struct ClampBoundsAt_Class
 {
     int unk00;
     int unk04;
@@ -181,7 +181,7 @@ struct ValueArray {
     int m_iArrayLength;
     unsigned int m_uCapFlags;
 };
-struct FUN_00e41db0_cls {
+struct AppendValue_Class {
     int unk00;
     int unk04;
     ValueArray m_08;
@@ -203,14 +203,14 @@ struct BE41DF0Array {
     int m_iElementCount;
     int m_iCapacityState;
 };
-class FUN_00e41df0_cls : public BE41DF0ReferencedObject {
+class hkaAnimationPreviewColorContainer : public BE41DF0ReferencedObject {
 public:
-    FUN_00e41df0_cls() throw();
-    virtual ~FUN_00e41df0_cls();
+    hkaAnimationPreviewColorContainer() throw();
+    virtual ~hkaAnimationPreviewColorContainer();
 
     BE41DF0Array<void*> m_kEntries;
 };
-// FUN_00e42650: iterate an array of listener objects and notify each one.
+// addToWorld: iterate an array of listener objects and notify each one.
 struct EventListener {
     virtual void v00();
     virtual void v01();
@@ -223,7 +223,7 @@ struct EventListener {
     virtual void v08();
     virtual void v09(int a);
 };
-struct FUN_00e42650_cls {
+struct hkpVehicleManager {
     int m_00;
     int m_04;
     EventListener** m_08;
@@ -231,7 +231,7 @@ struct FUN_00e42650_cls {
 
     void hkpVehicleManager_addToWorld(int world);
 };
-struct FUN_00e42680_Item {
+struct CallVirtualOnAllItems_Item {
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -244,31 +244,31 @@ struct FUN_00e42680_Item {
     virtual void v09();
     virtual void v10();
 };
-struct FUN_00e42680_cls {
+struct CallVirtualOnAllItems_Class {
     int m_00;
     int m_04;
-    FUN_00e42680_Item** m_08;
+    CallVirtualOnAllItems_Item** m_08;
     int m_0c;
 
     void CallItemsVirtual();
 };
-extern "C" int DAT_010e5e9c;
-struct FUN_00e43ac0_cls {
+extern "C" int hkpVehicleDefaultVelocityDamper_vtable;
+struct ConstructVehicleDefaultVelocityDamper_Class {
     void* m_00;
     unsigned short m_04;
     unsigned short m_06;
     float m_08;
     float m_0c;
     float m_10;
-    FUN_00e43ac0_cls();
+    ConstructVehicleDefaultVelocityDamper_Class();
 };
-extern double DAT_010ebf20;
-extern double DAT_010ebf18;
-extern double DAT_01012638;
-extern double DAT_0101ff48;
+extern double kDouble_1p605;
+extern double kDouble_3p6;
+extern double kDouble_60;
+extern double kDouble_6p28319;
 float __cdecl ComputeScaledRatio(float param_1, float afDivisor, float afValue, float afScale);
-extern "C" int DAT_010e5ff4;
-struct FUN_00e43f30_cls {
+extern "C" int hkpVehicleDefaultTransmission_vtable;
+struct ConstructVehicleDefaultTransmission_Class {
     void* volatile m_00;
     unsigned short m_04;
     volatile unsigned short m_06;
@@ -283,7 +283,7 @@ struct FUN_00e43f30_cls {
     volatile int m_28;
     volatile int m_2c;
     volatile unsigned int m_30;
-    FUN_00e43f30_cls();
+    ConstructVehicleDefaultTransmission_Class();
 };
 class BE468B0Base {
 public:
@@ -333,10 +333,10 @@ public:
     int m_iElementCount;
     int m_iCapacityState;
 };
-class FUN_00e468b0_cls : public BE468B0Shape, public BE468B0Listener {
+class hkpDisableEntityCollisionFilter_View : public BE468B0Shape, public BE468B0Listener {
 public:
-    FUN_00e468b0_cls();
-    virtual ~FUN_00e468b0_cls();
+    hkpDisableEntityCollisionFilter_View();
+    virtual ~hkpDisableEntityCollisionFilter_View();
     virtual void OnA();
     virtual void OnB();
     virtual void OnC();
@@ -345,29 +345,29 @@ public:
 
     BE468B0Array<int> m_kEntries;
 };
-struct S_e49fe0_B0 { virtual void d0(); int unk4; };
-struct S_e49fe0_B8 { virtual void d8(); };
-struct S_e49fe0_Bc { virtual void dc(); };
-struct S_e49fe0_B10 { virtual void d10(); };
-struct S_e49fe0_B14 { virtual void d14(); };
-struct FUN_00cbfba0 : S_e49fe0_B0, S_e49fe0_B8, S_e49fe0_Bc, S_e49fe0_B10, S_e49fe0_B14 {
-    FUN_00cbfba0();
+struct ConstructCollisionFilterList_B0 { virtual void d0(); int unk4; };
+struct ConstructCollisionFilterList_B8 { virtual void d8(); };
+struct ConstructCollisionFilterList_Bc { virtual void dc(); };
+struct ConstructCollisionFilterList_B10 { virtual void d10(); };
+struct ConstructCollisionFilterList_B14 { virtual void d14(); };
+struct hkpCollisionFilter_View : ConstructCollisionFilterList_B0, ConstructCollisionFilterList_B8, ConstructCollisionFilterList_Bc, ConstructCollisionFilterList_B10, ConstructCollisionFilterList_B14 {
+    hkpCollisionFilter_View();
 };
-struct S_e49fe0_Arr {
+struct ConstructCollisionFilterList_Arr {
     int m_data;
     int m_iElementCount;
     unsigned m_cap;
-    S_e49fe0_Arr() : m_data(0), m_iElementCount(0), m_cap(0x80000000) {}
+    ConstructCollisionFilterList_Arr() : m_data(0), m_iElementCount(0), m_cap(0x80000000) {}
 };
-struct FUN_00e49fe0 : FUN_00cbfba0 {
+struct hkpCollisionFilterList : hkpCollisionFilter_View {
     int unk18;
     int unk1c;
     int unk20;
     int unk24;
     int unk28;
     int unk2c;
-    S_e49fe0_Arr arr;
-    FUN_00e49fe0();
+    ConstructCollisionFilterList_Arr arr;
+    hkpCollisionFilterList();
     virtual void d0();
     virtual void d8();
     virtual void dc();
@@ -411,14 +411,14 @@ public:
 
     E4AE50Array() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000) {}
 };
-class FUN_00e4ae50 : public E4AE50ReferencedObject {
+class hkxMaterialShaderSet : public E4AE50ReferencedObject {
 public:
     E4AE50Array<void*> m_entries;
 
-    FUN_00e4ae50();
-    virtual ~FUN_00e4ae50();
+    hkxMaterialShaderSet();
+    virtual ~hkxMaterialShaderSet();
 };
-// FUN_00e4ae80 (11 bytes)
+// IgnoreIntArgument (11 bytes)
 //
 //   00e4ae80  8b c1                    mov eax, ecx
 //   00e4ae82  c7 00 ec c1 0e 01        mov dword ptr [eax], 0x010ec1ec
@@ -434,16 +434,16 @@ public:
 // The class is stand-in only: it needs one virtual so that the compiler emits
 // a vftable, and the vftable slot points at the (undefined) virtual, so the
 // only defined function symbol in this translation unit is the constructor.
-struct FUN_00e4ae80_class {
-    FUN_00e4ae80_class(int flags);
+struct hkxMaterialShaderSet_View {
+    hkxMaterialShaderSet_View(int flags);
     virtual void vfunc_00();
 };
-// add ecx,0x14; jmp FUN_00cb0c10 : the derived override forwards to the secondary base's
+// add ecx,0x14; jmp Assign : the derived override forwards to the secondary base's
 // virtual, so `this` is moved forward by the size of the primary base (vptr + 4 ints = 0x14)
 // before the tail jump to the secondary base's implementation.
 struct ThunkPrimary
 {
-    virtual void ForwardCall_00e4af50();
+    virtual void ForwardToSecondaryUpdate();
     int unk04;
     int unk08;
     int unk0C;
@@ -451,34 +451,34 @@ struct ThunkPrimary
 };
 struct ThunkSecondary
 {
-    virtual void UpdateState_00cb0c10();
+    virtual void Assign();
 };
 struct ThunkDerived : ThunkPrimary, ThunkSecondary
 {
     ThunkDerived();
-    virtual void ForwardCall_00e4af50();
+    virtual void ForwardToSecondaryUpdate();
 };
 ThunkDerived::ThunkDerived()
 {
 }
-struct S_00e4af60_helper {
-    void FUN_00cb0a60();
+struct S__helper_helper {
+    void Init_Class_00cb0a60();
 };
-struct S_00e4af60_class {
+struct S__helper_Class {
     void* unk00;
     short unk04;
     short unk06;
     void* unk08;
     int unk0c;
     int unk10;
-    S_00e4af60_helper unk14;
+    S__helper_helper unk14;
 
-    S_00e4af60_class* InitializeFields_00e4af60();
+    S__helper_Class* S__helper();
 };
-extern int DAT_010ec1fc;
+extern int hkAlignSceneToNodeOptions_vtable;
 void __cdecl AccumulateNeighborSum(float k, const float* src, float* dst, int n);
-extern float DAT_0102295c;
-extern float DAT_0101622c;
+extern float kFloat_m0p5_0102295c;
+extern float kFloat_0p25_0101622c;
 void __cdecl DeinterleaveFloats(float* a, float* b, unsigned int n);
 void __cdecl AccumulateNeighborSum(float c, float* a, float* b, unsigned int n);
 void __cdecl hkUpdateReflect(float c, float* a, float* b, unsigned int n);
@@ -493,17 +493,17 @@ struct PackedFormat {
 void _hkQuantizeReal(const float* afSource, unsigned int count, const PackedFormat* format, unsigned char* pucDest);
 void __cdecl PackFourFloatsToNibbles(const float* afValues, unsigned char* aucPacked);
 extern const float g_x;
-float __cdecl Object_GetGlobalValue_00e52f40();
-extern const float g_010ec960;
-float __cdecl Runtime_GetField010ec960();
-extern const float g_010af2f0;
-float __cdecl Object_GetGlobalValue_00e52f60();
-extern const float g_010ec964;
-float __cdecl Runtime_GetField010ec964();
-extern const float DAT_010ec968;
-float __cdecl Object_GetDAT_010ec968_00e52f80();
-extern float DAT_0104da4c;
-float __cdecl Runtime_GetDAT0104da4c(void);
+float __cdecl GetStoredFloat();
+extern const float kFloat_0p015625;
+float __cdecl Runtime_GetFieldkFloat_0p015625();
+extern const float kFloat_0p00390625;
+float __cdecl GetOneOver256();
+extern const float kFloat_0p000488281;
+float __cdecl Runtime_GetFieldkFloat_0p000488281();
+extern const float kFloat_6p10352em05;
+float __cdecl Object_GetkFloat_6p10352em05_00e52f80();
+extern float LC_EPS;
+float __cdecl Runtime_GetLC_EPS(void);
 void __cdecl SwapBytes(void* pData);
 inline void SwapByte(unsigned char& left, unsigned char& right)
 {
@@ -514,45 +514,45 @@ inline void SwapByte(unsigned char& left, unsigned char& right)
 void __cdecl _handleEndianSignedQuaternion48(unsigned char* bytes);
 extern "C" void _ReadWriteBarrier(void);
 void __cdecl _handleEndianSignedQuaternion128(unsigned char* pucBuffer);
-class FUN_00e53160 {
+class ConstructQuaternion_Class {
 public:
     float m_fVectorY;
     float m_fVectorZ;
     float m_fScalarPart;
     float m_fVectorX;
 
-    FUN_00e53160(float fX, float fY, float fZ, float fW);
+    ConstructQuaternion_Class(float fX, float fY, float fZ, float fW);
 };
-struct FUN_00e53180_cls {
+struct ConstructVectorFromArray_Class_00e53180 {
     float m_00;
     float m_04;
     float m_08;
     float m_0c;
-    FUN_00e53180_cls(const float* pSrc);
+    ConstructVectorFromArray_Class_00e53180(const float* pSrc);
 };
-struct FUN_00e531a0_struct {
+struct AddVector4_struct {
     float m_00;
     float m_04;
     float m_08;
     float m_0c;
 
-    FUN_00e531a0_struct* ComputeValue_00e531a0(const FUN_00e531a0_struct* other);
+    AddVector4_struct* AddVector4_00e531a0(const AddVector4_struct* other);
 };
-// FUN_00e531d0: thiscall member of a 4-float vector; subtracts a vector
+// SubtractFourComponents: thiscall member of a 4-float vector; subtracts a vector
 // (given by pointer/reference) from itself, in place, and returns itself.
-struct FUN_00e531d0_cls {
+struct SubtractFourComponents_Class {
     float m_00;
     float m_04;
     float m_08;
     float m_0c;
-    FUN_00e531d0_cls* SubtractFourComponents(const float* pOther);
+    SubtractFourComponents_Class* SubtractFourComponents(const float* pOther);
 };
-struct FUN_00e53200_cls {
+struct ScaleVector4_Class {
     float m_00;
     float m_04;
     float m_08;
     float m_0c;
-    FUN_00e53200_cls(float s);
+    ScaleVector4_Class(float s);
 };
 struct E53230Color {
     float r;
@@ -562,14 +562,14 @@ struct E53230Color {
 
     E53230Color& DivideByScalar(float fScalar);
 };
-struct S_e53300_Vec;
-struct S_e53300_Vec {
+struct ScaleCopy_Vec;
+struct ScaleCopy_Vec {
     float unk00;
     float unk04;
     float unk08;
     float unk0c;
-    S_e53300_Vec& FUN_00e53200(float f);
-    S_e53300_Vec ScaleCopy(float f);
+    ScaleCopy_Vec& ScaleVector4(float f);
+    ScaleCopy_Vec ScaleCopy(float f);
 };
 struct Quad4 {
     unsigned int m_00;
@@ -578,7 +578,7 @@ struct Quad4 {
     unsigned int m_0c;
     Quad4* Eval(float t);
 };
-class FUN_00e53350_cls : public Quad4 {
+class EvalCopy_Class : public Quad4 {
 public:
     Quad4 EvalCopy(float t);
 };
@@ -589,11 +589,11 @@ float* __cdecl Object_ScaleCopy_Thunk(float* pOut, float fValue, SpawnedObject* 
 // Thin cdecl wrapper: forwards its first argument and a float to a
 // thiscall method of the object given as the third argument, then hands
 // the first argument back to the caller.
-struct FUN_00e533c0_cls {
+struct SetValueAndReturn_Class {
     void SetValue(float* pOut, float fValue);
 };
-float* __cdecl SetValueAndReturn(float* pOut, float fValue, FUN_00e533c0_cls* pObj);
-double __cdecl FUN_00ec6940(double value);
+float* __cdecl SetValueAndReturn(float* pOut, float fValue, SetValueAndReturn_Class* pObj);
+double __cdecl FloorDouble(double value);
 struct FourComponentVector {
     float x, y, z, w;
     __declspec(noinline) FourComponentVector(float a, float b, float c, float d);
@@ -601,11 +601,11 @@ struct FourComponentVector {
 };
 FourComponentVector::FourComponentVector(float a, float b, float c, float d)
     : x(a), y(b), z(c), w(d) {}
-struct FUN_00e53580_cls {
-    float GetIndexedValue_00e53580(int idx);
+struct GetIndexedValue_Class {
+    float GetIndexedValue(int idx);
 };
-struct S_00e53590_Foo {
-    int* __thiscall GetElementAddress_00e53590(int index);
+struct GetElementAddress_Foo {
+    int* __thiscall GetElementAddress(int index);
 };
 struct Vec4f {
     float x;
@@ -639,7 +639,7 @@ int __cdecl CountRuns(float** apValues, int aiCount);
 bool* __cdecl IsSampleBoundary(bool* result, int index, float** samples, int endIndex);
 int __cdecl hkaNURBS_MinIndex(float **arr, int len);
 void __cdecl hkaNURBS_Point_Dot(int a, int b);
-struct FUN_00e54ad0_cls
+struct EvaluateSelfDotProduct_Class
 {
     int unk00;
     void EvaluateSelfDotProduct();
@@ -648,29 +648,29 @@ struct FUN_00e54ad0_cls
 extern void __cdecl helper_before();
 extern double __cdecl helper_value();
 float __cdecl GetHelperValueAsFloat();
-class FUN_00e54b00_cls
+class hkaNURBS_Point_normalize_Class
 {
 public:
     float GetHelperValueAsFloat();
     void EvalCopy(int a, float b);
     int hkaNURBS_Point_normalize(int p);
 };
-struct FUN_00e54b20_out
+struct LookupAndConsume_out
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
 };
-struct FUN_00e54b20_src
+struct LookupAndConsume_src
 {
-    void* Lookup(FUN_00e54b20_out* out, unsigned int key);
+    void* Lookup(LookupAndConsume_out* out, unsigned int key);
 };
-struct FUN_00e54b20_sink
+struct LookupAndConsume_sink
 {
     void Consume();
 };
-void __cdecl LookupAndConsume(FUN_00e54b20_src* src, unsigned int key);
+void __cdecl LookupAndConsume(LookupAndConsume_src* src, unsigned int key);
 class E54B50Vector4 {
 public:
     double Length() const;
@@ -682,15 +682,15 @@ public:
 };
 double E54B50Dot(const E54B50Vector4& kA, const E54B50Vector4& kB);
 float Vector4NormalizedDot(const E54B50Vector4& kA, const E54B50Vector4& kB);
-struct FUN_00e54ae0_class
+struct GetHelperValueAsFloat_Class
 {
     void __thiscall GetHelperValueAsFloat();
 };
-struct FUN_00e532b0_class
+struct Lookup_Class
 {
-    FUN_00e54ae0_class* __thiscall UpdateState_00e532b0(void* buffer, void* value);
+    GetHelperValueAsFloat_Class* __thiscall Lookup_00e532b0(void* buffer, void* value);
 };
-void __cdecl hkaNURBS_Distance3D(void* value, FUN_00e532b0_class* object);
+void __cdecl hkaNURBS_Distance3D(void* value, Lookup_Class* object);
 char* __cdecl IsSampleBoundary(int* base, int idx, int b, int c);
 int __cdecl FindFirstNonZero(int aiStartIndex, int b, int c);
 struct E54C50IntArray {
@@ -705,13 +705,13 @@ inline void E54C50MemCpy4(void* dst, const void* src, int nbytes)
 }
 void RemoveAndDecrement(int index, E54C50IntArray& array, int end);
 struct Float4 { float x, y, z, w; };
-extern const double DAT_01016978;
+extern const double kDouble_0p001;
 void __cdecl hkaNURBS_CurvePoint(Float4* out, int a, int b, int c, int d, float input);
 float __cdecl LookupAndConsume(const Float4* left, const Float4* right);
 unsigned char* __cdecl CheckVerticesAboveThresholds(unsigned char* result, int a, int b, int c, int d, int last, Float4** verticesPtr, float** valuesPtr, float** thresholdsPtr);
 extern void __cdecl hkaNURBS_ApproximateCurve(int, int, int, int, float, int, int, int, int);
 void __cdecl _ApproximateNURBSCurve(int i1, int i2, int i3, int i4, float f5, int i6, int i7, int i8, int i9);
-struct FUN_00e58820_cls {
+struct FillWithValue_Class {
     float* m_data;
     int unk04;
     int unk08;
@@ -719,13 +719,13 @@ struct FUN_00e58820_cls {
     int m_10;
     void FillWithValue(const float* value);
 };
-struct FUN_00e58890_Class {
+struct GetSize_Class {
     int m_00;
     int m_04;
     int m_08;
     int m_0c;
     int m_10;
-    int EvaluateValue_00e58890();
+    int GetSize_00e58890();
 };
 struct SpawnArray
 {
@@ -739,27 +739,27 @@ struct SpawnArray
         unk08 = 0x80000000;
     }
 };
-struct FUN_00e58b50_cls
+struct ResetSpawnArrays_Class
 {
     SpawnArray m_kPointA;
     SpawnArray m_kPointB;
     SpawnArray m_iThirdValue;
     int unk24;
     int unk28;
-    FUN_00e58b50_cls* ResetSpawnArrays(int a1, int a2);
+    ResetSpawnArrays_Class* ResetSpawnArrays(int a1, int a2);
 };
 void __cdecl DifferenceInPlace(float* samples, unsigned int count);
-struct FUN_00e5c490_entry
+struct FindEntryIndex_entry
 {
     unsigned int m_ptr;
     unsigned int m_unk04;
 };
 int CompareStringsCaseInsensitive(unsigned int item, unsigned int ctx);
-class FUN_00e5c490_cls
+class FindEntryIndex_Class
 {
 public:
     unsigned int m_unk00;
-    FUN_00e5c490_entry* m_pEntries;
+    FindEntryIndex_entry* m_pEntries;
     int m_uiItemCount;
 
     int FindEntryIndex(unsigned int a1);
@@ -803,8 +803,8 @@ public:
     AttrStream_b5103(unsigned int* buf, unsigned int size) throw();
     AttrWriter_b5103 m_w;
 };
-extern AttrLog_b5103* DAT_01268360_b5103;
-class FUN_00e5c6b0_cls {
+extern AttrLog_b5103* s_instance_b5103;
+class hkxAttributeGroup {
 public:
     AttrEntry_b5103* FindPrimary(const char* name) throw();
     AttrEntry_b5103* FindSecondary(const char* name) throw();
@@ -814,73 +814,73 @@ struct ConfigValue { unsigned type, identifier; const void* data; };
 struct CharBuffer {
     char* destination;
     unsigned capacity, length;
-    void FUN_00cb1600(char*, unsigned);
-    CharBuffer* ProcessAndReturnValue_00cc01c0(const char*);
+    void hkErrStream_View(char*, unsigned);
+    CharBuffer* Append(const char*);
     CharBuffer* WriteName(const void*);
-    void FUN_00cc00e0();
+    void hkOstream_View();
 };
 struct DiagnosticLogger {
     virtual void open(); virtual void close(); virtual void flush();
     virtual void report(int, unsigned, const char*, const char*, int);
 };
-extern DiagnosticLogger* DAT_01268360;
-extern const char str_010ecd20[],str_010eccfc[],str_010ecd0c[],str_010eccc8[];
+extern DiagnosticLogger* s_instance_01268360;
+extern const char str_IntegerAttribute[],str_NotFoundIn[],str_AttributeGroup[],str_AttributesHkxAttributeGroupCpp[];
 struct ConfigTable {
-    ConfigValue* Runtime_ForwardCall_00e5c5d0(const char*);
-    ConfigValue* Runtime_ForwardCall_00e5c5b0(const char*);
-    ConfigValue* Runtime_ForwardCall_00e5c5f0(const char*);
+    ConfigValue* FindSecondary_00e5c5d0(const char*);
+    ConfigValue* FindPrimary_00e5c5b0(const char*);
+    ConfigValue* FindSparselyAnimatedEnum(const char*);
     int hkxAttributeGroup_getIntValue(const char*, bool, unsigned*);
 };
-struct FUN_00e5c8b0_Node
+struct hkxAttributeGroup_Node
 {
     unsigned int m_00;
 };
-struct FUN_00e5c8b0_Target
+struct hkxAttributeGroup_Target
 {
     void FindValue(unsigned int a, unsigned int* b);
 };
-struct FUN_00e5c8b0_Rec
+struct hkxAttributeGroup_Rec
 {
     int unk00;
     int unk04;
-    FUN_00e5c8b0_Node* m_08;
+    hkxAttributeGroup_Node* m_08;
     int unk0C;
     int unk10;
     int unk14;
     int unk18;
     int unk1C;
-    FUN_00e5c8b0_Target* m_20;
+    hkxAttributeGroup_Target* m_20;
 };
-struct FUN_00e5c8b0_Str
+struct hkOstream_Str
 {
     int m_00;
     int m_04;
     int m_08;
     void Set(char* buf, unsigned int bufSize);
-    FUN_00e5c8b0_Str* Chain5(const char* s0, int a1, const char* s2, int a3, const char* s4);
-    FUN_00e5c8b0_Str* Chain0();
-    FUN_00e5c8b0_Str* ChainB();
-    FUN_00e5c8b0_Str* ChainC();
+    hkOstream_Str* Chain5(const char* s0, int a1, const char* s2, int a3, const char* s4);
+    hkOstream_Str* Chain0();
+    hkOstream_Str* ChainB();
+    hkOstream_Str* ChainC();
     void Release();
 };
-struct FUN_00e5c8b0_cls
+struct hkxAttributeGroup_View
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    FUN_00e5c8b0_Rec* Runtime_ForwardCall_00e5c610(int a);
-    FUN_00e5c8b0_Rec* Runtime_ForwardCall_00e5c5f0(int a);
+    hkxAttributeGroup_Rec* FindSparselyAnimatedString(int a);
+    hkxAttributeGroup_Rec* FindSparselyAnimatedEnum(int a);
     int hkxAttributeGroup_getStringValue(int name, bool warnIfNotFound, unsigned int* stringOut);
 };
-struct FUN_00e5c8b0_Logger
+struct hkxAttributeGroup_Logger
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void Report(int level, unsigned int code, const char* msg, const char* file, int line);
 };
-extern FUN_00e5c8b0_Logger* g_01268360;
+extern hkxAttributeGroup_Logger* s_instance;
 struct AttrLogBuf {
     unsigned int m_00;
     unsigned int m_04;
@@ -1036,18 +1036,18 @@ public:
     virtual void Log(int level, unsigned int tag, const char* msg, const char* file, int line);
 };
 extern LogSink* g_pAttrLogger;
-class FUN_00e5c9b0_cls {
+class GetFloatAttribute_Class {
 public:
     AttrEntry* FindAttr(const char* name);
     int GetFloatAttribute(const char* name, bool log, float* out);
 };
-// FUN_00e5cec0 - forwards this + four stack arguments to SpliceArray,
+// SpliceArray_Thunk - forwards this + four stack arguments to SpliceArray,
 // with a literal zero inserted as the third argument.
-struct FUN_00e5cdb0_class {
+struct SpliceArray_Class {
     void __thiscall SpliceArray(int a, int b, int c, int d, int e);
     void __thiscall SpliceArray_Thunk(int a, int b, int c, int d);
 };
-struct S_00e5cfb0_Object {
+struct _hkMoppFindAllVirtualMachine_getAllKeys_Class {
     int unk00;
     int unk04;
     int unk08;
@@ -1058,7 +1058,7 @@ struct S_00e5cfb0_Object {
     int unk1c;
     int unk20;
 };
-struct S_00e65ee0_Class {
+struct hkpMoppFindAllVirtualMachine {
     int unk00;
     int unk04;
     int unk08;
@@ -1066,18 +1066,18 @@ struct S_00e65ee0_Class {
 
     void __thiscall queryOnTree(int* query, int PC);
 };
-void __cdecl _hkMoppFindAllVirtualMachine_getAllKeys(S_00e5cfb0_Object* object, int value);
-extern float DAT_0104e148;
-struct FloatArray_e404b0 {
+void __cdecl _hkMoppFindAllVirtualMachine_getAllKeys(_hkMoppFindAllVirtualMachine_getAllKeys_Class* object, int value);
+extern float emptyMaximum_0104e148;
+struct hkaFootstepAnalysisInfo_FloatArray {
     float* data;
     int count;
 };
 template <class T> inline T MaxOf(T a, T b) { return a > b ? a : b; }
-float __cdecl hkaFootstepAnalysisInfo_getMax(FloatArray_e404b0* arr);
-extern float _DAT_0104da48;
+float __cdecl hkaFootstepAnalysisInfo_getMax(hkaFootstepAnalysisInfo_FloatArray* arr);
+extern float g_D2E9B0MaxDistance;
 float __cdecl FindMinFloat(int *param_1);
-extern int DAT_010e60c4;
-struct FUN_00e44070 {
+extern int getVtablehkpVehicleDefaultSteering;
+struct ConstructVehicleDefaultSteering_Class {
     int* volatile m_00;
     unsigned short unk04;
     volatile unsigned short m_06;
@@ -1087,7 +1087,7 @@ struct FUN_00e44070 {
     volatile int m_14;
     volatile unsigned int m_18;
 
-    FUN_00e44070();
+    ConstructVehicleDefaultSteering_Class();
 };
 class PrimaryE45 {
 public:
@@ -1200,10 +1200,10 @@ public:
     void* m_pv78;
     void* m_pv7C;
 };
-class FUN_00e45530_Manager : public BaseE45 {
+class hkpGroupCollisionFilter_Manager : public BaseE45 {
 public:
-    FUN_00e45530_Manager();
-    virtual ~FUN_00e45530_Manager();
+    hkpGroupCollisionFilter_Manager();
+    virtual ~hkpGroupCollisionFilter_Manager();
 
     EnabledFlagE45 m_kEnabled;
     SlotTableE45 m_kSlots;
@@ -1271,7 +1271,7 @@ struct ActorEntry {
         return m_pExtendedListeners;
     }
 
-    void __thiscall removeEntityListener_00c9c670(CListener* el);
+    void __thiscall hkpEntity_removeEntityListener(CListener* el);
 };
 template <typename T>
 struct HkArray {
@@ -1316,12 +1316,12 @@ struct CShape : CBase0, CBase8, CBaseC, CBase10, CBase14 {
     int unk28;
     int unk2c;
 };
-struct FUN_00e46900 : CShape, CListener {
+struct hkpDisableEntityCollisionFilter : CShape, CListener {
     HkArray<ActorEntry*> m_kActorEntries;
 
-    virtual ~FUN_00e46900() throw();
+    virtual ~hkpDisableEntityCollisionFilter() throw();
 };
-struct Ref { void FUN_00c90510(); };
+struct Ref { void hkReferencedObject_addReference(); };
 int hkMeshPrimitiveUtil_calculateNumIndices(unsigned char,int);
 struct Entry { Ref* name; Ref* pClassInfo; unsigned char type; unsigned char flags; unsigned short reserved; int count; unsigned char storage; unsigned char ReplaceImpactData; unsigned short reserved12; void* data; int unk18; int unk1c; int length() const { int t=type; return hkMeshPrimitiveUtil_calculateNumIndices(t,count); } };
 struct Allocator {};
@@ -1343,9 +1343,9 @@ template<class T> struct Arr : ArrayBase {
  T* expand(Allocator& heap,int n) {int old=size; reserve(heap,old+n); size+=n; return (T*)data+old;}
 };
 struct Base { virtual void dummy(); unsigned short flags; short refs; Base(){refs=1;} };
-struct FUN_00e4a1d0:Base {
+struct hkMemoryMeshShape:Base {
  Arr<Entry> entries; Arr<unsigned short> shorts; Arr<unsigned int> ints; String label;
- FUN_00e4a1d0(const Entry* source,int count);
+ hkMemoryMeshShape(const Entry* source,int count);
  virtual void dummy();
 };
 struct E51F00Format
@@ -1431,33 +1431,33 @@ public:
     int GetSize();
 };
 float __cdecl DotProduct(CE588A0Vector* pkA, CE588A0Vector* pkB);
-struct Stand_e58d90 {
+struct InitArray_Stand {
     void* m_pData;
     int m_iArrayLength;
     unsigned int m_uCapFlags;
     int m_iArrayCapacity;
     int m_iElemSize;
-    Stand_e58d90* InitArray(int a1, int a2);
+    InitArray_Stand* InitArray(int a1, int a2);
 };
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl cos(double);
 static inline float QSqrt(float v) { return (float)sqrt(v); }
 void UnpackQuaternion(const unsigned int* packed, float* quat);
-extern int DAT_010e7874;
-extern int DAT_010e7868;
-extern int DAT_010e7854;
-extern int DAT_010e7848;
-extern int DAT_010e783c;
-extern int DAT_010e781c;
-extern int DAT_010cb1e4;
-struct FUN_00cbfba0_Base {
-    void FUN_00cbfba0();
+extern int hkpConstrainedSystemFilter_vtable_010e7874;
+extern int hkpConstrainedSystemFilter_vtable_010e7868;
+extern int hkpConstrainedSystemFilter_vtable_010e7854;
+extern int hkpConstrainedSystemFilter_vtable_010e7848;
+extern int hkpConstrainedSystemFilter_vtable_010e783c;
+extern int hkpConstrainedSystemFilter_vtable;
+extern int hkpConstraintListener_vtable;
+struct ConstructFiveInterfaceListener_Base {
+    void hkpCollisionFilter_View();
 };
-struct FUN_00c90510_Reference {
-    void FUN_00c90510();
+struct hkReferencedObject_Reference {
+    void hkReferencedObject_addReference();
 };
-struct FUN_00e46b30_Layout {
+struct InitializeWithReference_Layout {
     void* primaryVtable;
     int referenceCount;
     void* secondaryVtable;
@@ -1471,27 +1471,27 @@ struct FUN_00e46b30_Layout {
     int field28;
     int field2c;
     void* volatile listenerVtable;
-    FUN_00c90510_Reference* reference;
+    hkReferencedObject_Reference* reference;
 };
-struct FUN_00e46b30_Class : FUN_00e46b30_Layout {
-    FUN_00e46b30_Class* InitializeWithReference(FUN_00c90510_Reference* value);
+struct InitializeWithReference_Class : InitializeWithReference_Layout {
+    InitializeWithReference_Class* InitializeWithReference(hkReferencedObject_Reference* value);
 };
-struct FUN_00c905b0_class {
-    void __thiscall FUN_00c905b0();
+struct removeReference_Class {
+    void __thiscall hkReferencedObject_removeReference();
 };
-extern int DAT_010e7874;
-extern int DAT_010e7868;
-extern int DAT_010e7854;
-extern int DAT_010e7848;
-extern int DAT_010e783c;
-extern int DAT_010e781c;
-extern int DAT_010cb1e4;
-extern int DAT_010c3b8c;
-extern int DAT_010c3bac;
-extern int DAT_010c3b98;
-extern int DAT_010c3b80;
-extern int DAT_0102e388;
-struct FUN_00e46b80_class {
+extern int hkpConstrainedSystemFilter_vtable_010e7874;
+extern int hkpConstrainedSystemFilter_vtable_010e7868;
+extern int hkpConstrainedSystemFilter_vtable_010e7854;
+extern int hkpConstrainedSystemFilter_vtable_010e7848;
+extern int hkpConstrainedSystemFilter_vtable_010e783c;
+extern int hkpConstrainedSystemFilter_vtable;
+extern int hkpConstraintListener_vtable;
+extern int hkpRayCollidableFilter_vtable;
+extern int hkpRayShapeCollectionFilter_vtable;
+extern int hkpShapeCollectionFilter_vtable;
+extern int hkListenerACBFB_vtable;
+extern int hkBaseObject_vtable;
+struct DestroyConstrainedSystemFilter_Class {
     int* unk00;
     int* unk04;
     int* unk08;
@@ -1505,17 +1505,17 @@ struct FUN_00e46b80_class {
     int* unk28;
     int* unk2C;
     int* unk30;
-    FUN_00c905b0_class* unk34;
+    removeReference_Class* unk34;
 
-    void __thiscall UpdateFields_00e46b80();
+    void __thiscall DestroyConstrainedSystemFilter();
 };
-struct FUN_00e46e80 {
+struct ZeroFiveFields_Class {
     int m_00;
     int m_04;
     int m_08;
     int m_0c;
     int m_10;
-    FUN_00e46e80();
+    ZeroFiveFields_Class();
 };
 struct E473C0Owner;
 struct E473C0Target {
@@ -1528,26 +1528,26 @@ struct E473C0Owner {
     unsigned short unk04;
 
     void __thiscall hkpBallGun_dtor();
-    E473C0Owner* __thiscall FUN_00e473c0(unsigned char flags);
+    E473C0Owner* __thiscall ScalarDeletingDestructor(unsigned char flags);
 };
-struct FnvCpu_FUN_00e473f0_CpuObject {
+struct SetValue_FnvCpu_FUN_CpuObject {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned char value;
     void SetValue(unsigned char arg0);
 };
-extern int DAT_010e81a4;
-struct FUN_00e48240 {
+extern int getVtablehkpDefaultWorldMemoryWatchDog;
+struct ConstructDefaultWorldMemoryWatchDog_Class {
     void* m_vTable;
     short m_flags;
     short m_sState;
     int m_uiFilterValue;
-    FUN_00e48240(int value);
+    ConstructDefaultWorldMemoryWatchDog_Class(int value);
 };
-extern int DAT_010cb76c;
-extern int DAT_010cb780;
-extern int DAT_010e83b4;
+extern int hkpConstraintMotor_vtable;
+extern int hkpLimitedForceConstraintMotor_vtable;
+extern int hkpCallbackConstraintMotor_vtable;
 struct SourceData {
     void* m_ppVirtualMethodTable;
     unsigned short m_unknown04,m_flags;
@@ -1555,15 +1555,15 @@ struct SourceData {
     float m_pHeadNode,m_iSecondInteger;
     int m_third,m_fourth,m_fifth,m_sixth,m_seventh;
 };
-struct FUN_00e48400 {
+struct ConstructCallbackConstraintMotorCopy_Class {
     int* m_ppVirtualMethodTable;
     unsigned short m_unknown04,m_flags;
     unsigned char m_uiContentCount,m_unknown09,m_unknown0a,m_unknown0b;
     float m_pHeadNode,m_iSecondInteger;
     int m_third,m_fourth,m_fifth,m_sixth,m_seventh;
-    FUN_00e48400(const SourceData* source);
+    ConstructCallbackConstraintMotorCopy_Class(const SourceData* source);
 };
-struct FUN_00e484a0_Arg
+struct ClearReferencedBytes_Arg
 {
     int unk00;
     int unk04;
@@ -1575,16 +1575,16 @@ struct FUN_00e484a0_Arg
     int unk1C;
     unsigned char* m_base20;
 };
-struct FUN_00e484a0_Class
+struct ClearReferencedBytes_Class
 {
     int unk00;
     int unk04;
     int unk08;
     unsigned int* m_items0C;
     int m_count10;
-    void ClearReferencedBytes(FUN_00e484a0_Arg* arg);
+    void ClearReferencedBytes(ClearReferencedBytes_Arg* arg);
 };
-struct FUN_00e484e0_dst {
+struct ScatterBytes_dst {
     int unk00;
     int unk04;
     int unk08;
@@ -1595,26 +1595,26 @@ struct FUN_00e484e0_dst {
     int unk1C;
     unsigned char* m_20;
 };
-struct FUN_00e484e0_class {
+struct ScatterBytes_Class {
     int unk00;
     int unk04;
     int unk08;
     unsigned int* m_0c;
     int m_10;
-    void ScatterBytes(FUN_00e484e0_dst* dst);
+    void ScatterBytes(ScatterBytes_dst* dst);
 };
-extern "C" int DAT_010e8ab0;
-extern "C" int DAT_010e8a90;
-struct FUN_00e48db0_holder {
-    void FUN_00dcd310(float f, void* p);
+extern "C" int hkpFastMeshShape_vtable_010e8ab0;
+extern "C" int hkpFastMeshShape_vtable;
+struct InitFromFloatAndPointer_holder {
+    void hkpStorageMeshShape(float f, void* p);
 };
-struct FUN_00e48db0_class {
+struct InitFromFloatAndPointer_Class {
     void* m_00;
     int m_04;
     int m_08;
     int m_0c;
     int m_10;
-    FUN_00e48db0_class* __thiscall InitFromFloatAndPointer(float f, void* p);
+    InitFromFloatAndPointer_Class* __thiscall InitFromFloatAndPointer(float f, void* p);
 };
 int CompareStringsCaseInsensitive(const char* a, const char* b);
 struct Node4a5
@@ -1631,7 +1631,7 @@ struct Owner4a5
     char pad[0x14];
     Node4a5* m_pkTreeNode;
 
-    Node4a5* EvaluateValue_00e4a550(const char* pcName);
+    Node4a5* FindNodeByName(const char* pcName);
 };
 struct GtrStand_ {
     int unk00;
@@ -1640,7 +1640,7 @@ struct GtrStand_ {
     int unk0c;
     int unk10;
     int unk14;
-    void* GetUnk14Address_00e4af40();
+    void* GetUnk14Address();
 };
 struct HolderStub;
 HolderStub* __cdecl hkMemoryRouter_getInstance();
@@ -1648,21 +1648,21 @@ HolderStub* __cdecl hkStackMemory_getInstance();
 void nullsub_293();
 void __cdecl nullsub_294();
 void nullsub_292();
-struct FUN_00e53180_Obj {
+struct ConstructVectorFromArray_Class {
     float x;
     float y;
     float z;
     float w;
-    void FUN_00e53180(const Float4* source);
+    void ConstructVectorFromArray(const Float4* source);
 };
-void __cdecl hkaNURBS_CurvePoint_00e546e0(int a, int b, int c, int d, int count, float** inputs, FUN_00e53180_Obj** outputs);
+void __cdecl hkaNURBS_CurvePoint_00e546e0(int a, int b, int c, int d, int count, float** inputs, ConstructVectorFromArray_Class** outputs);
 struct E58E80Object {
     void CopyFrom(int setting);
 };
-E87E0Matrix* __fastcall Object_ProcessAndReturnValue_00e58e80(int setting, int unused, E58E80Object* object, const E87E0Matrix& right);
+E87E0Matrix* __fastcall CopyAndSubtractMatrix(int setting, int unused, E58E80Object* object, const E87E0Matrix& right);
 void __cdecl PrefixSum(float* afValues, unsigned int n);
 hkBool __cdecl InvertMatrix2x2(const float* afMatrix, float* afInverse, float fEps);
-struct E5B110Ref { void FUN_00c90510(); };
+struct E5B110Ref { void hkReferencedObject_addReference(); };
 struct E5B110Obj {
     void CopyStateFrom(void* p);
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -1677,7 +1677,7 @@ void E5B110Caller(char* q, int a, int b, int c);
 int hkxAttributeGroup_getIntValue(const char*, bool, unsigned*);
 int Object_GetUnsignedValue_Thunk(const char* p, bool b, unsigned* u);
 struct UnkRet;
-struct FUN_00e47390_obj {
+struct DeallocateDwordBuffer_Class {
     virtual void v00();
     virtual void v04();
     virtual void v08(void* p, unsigned int bytes);
@@ -1687,15 +1687,15 @@ struct UnkRet {
     int unk04;
     int unk08;
     int unk0c;
-    FUN_00e47390_obj* m_10;
+    DeallocateDwordBuffer_Class* m_10;
 };
 struct UnkHolder {
     void* m_00;
     unsigned int m_04;
     UnkRet* hkMemoryRouter_getInstance();
-    void UpdateState_00e47390();
+    void DeallocateDwordBuffer();
 };
-extern float DAT_0108cb00;
+extern float kFloat_1e06;
 class RefObjectE483 {
 public:
     RefObjectE483() { m_sReferenceCount = 1; }
@@ -1708,24 +1708,24 @@ public:
     TypedObjectE483() { m_type = 0; }
     unsigned char m_type;
 };
-class FUN_00e48390 : public TypedObjectE483 {
+class hkpCallbackConstraintMotor : public TypedObjectE483 {
 public:
-    FUN_00e48390(int a, int b);
-    virtual ~FUN_00e48390();
+    hkpCallbackConstraintMotor(int a, int b);
+    virtual ~hkpCallbackConstraintMotor();
     volatile float m_fCoefficientA;
     float m_fB;
     int m_iB;
     int m_iA;
 };
-unsigned char __cdecl Object_ReturnArgument_00e48460(unsigned char value);
-static unsigned int Runtime_EvaluateValue_00e48470(unsigned int uiValue);
+unsigned char __cdecl ReturnByteArgument(unsigned char value);
+static unsigned int ShiftRightByEight(unsigned int uiValue);
 unsigned int E48470Shift(unsigned int uiValue);
 struct e48480_cls { unsigned char b; };
 extern "C" e48480_cls* e48480_target(void);
 extern "C" unsigned char e48480_val(void);
-static void Object_UpdateFields_00e48480(e48480_cls* dst, unsigned char val);
+static void SetLowByteValue(e48480_cls* dst, unsigned char val);
 void e48480_caller(void);
-// FUN_00e48490: ORs the low byte at [this] with an incoming value shifted
+// PackValueAboveLowByte: ORs the low byte at [this] with an incoming value shifted
 // left by 8, stores the dword back, and returns the shifted value in eax.
 // The value arrives in eax via VC9's private calling convention for a
 // single-call-site static function, driven by a dummy caller that passes
@@ -1736,7 +1736,7 @@ union E48490Cell {
 };
 E48490Cell* E48490PtrSrc();
 int E48490ValSrc();
-static int Runtime_UpdateState_00e48490(E48490Cell* cell, int value);
+static int PackValueAboveLowByte(E48490Cell* cell, int value);
 void E48490Driver();
 static void hkGetSignalRange(float* outMin, float* outMax, const float* values, int count);
 extern "C" float* mm_min(void);
@@ -1750,7 +1750,7 @@ struct SampleField {
     void FillWithValue(float* value);
     float GetFloatAt(int index, int component);
 };
-struct FUN_00e58a20_cls {
+struct hkaSparseLSQMatrix_float_MultiplyAdd_Class {
     float* m_00;
     int m_04;
     int unk08;
@@ -1822,7 +1822,7 @@ static Dst* volatile g_dst;
 static Src* volatile g_src;
 void e593d0_apply_pair();
 #include <math.h>
-class FUN_00e40740_cls {
+class UpdateMinMax_Class {
 public:
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
@@ -1834,7 +1834,7 @@ public:
     void UpdateMinMax(int index, float value);
 };
 #include <xmmintrin.h>
-extern int DAT_010e6834;
+extern int hkpReorientAction_vtable;
 struct MotorObject {
     int* vtable;
     unsigned short flags;
@@ -1849,16 +1849,16 @@ struct MotorObject {
     __m128 vector30;
     float value40;
     float value44;
-    void FUN_00d2b260(void*, int);
+    void hkpUnaryAction_View(void*, int);
     MotorObject* hkpReorientAction_hkpReorientAction();
 };
 struct LoadedFlag { int finishing; };
-extern "C" int DAT_010ec004;
+extern "C" int hkpMountedBallGun_vtable;
 struct LoadedObject {
     void* vtable;
     int unk04;
     unsigned char type;
-    void FUN_00e46f20(LoadedFlag flag);
+    void hkpBallGun(LoadedFlag flag);
     LoadedObject* Initialize(LoadedFlag flag);
 };
 void* operator new(size_t, void* p) { return p; }
@@ -1906,12 +1906,12 @@ struct BitLinks {
 
     void SetLink(int a, int b);
 };
-namespace se49080 {
+namespace hkReferencedObject_View {
 
-extern "C" const char DAT_010e8e94[];
-extern "C" const char DAT_010e8e74[];
+extern "C" const char hkpConvexPieceMeshShape_vtable_010e8e94[];
+extern "C" const char hkpConvexPieceMeshShape_vtable[];
 
-void __fastcall FUN_00c90510(void* pvObject);
+void __fastcall hkReferencedObject_addReference(void* pvObject);
 
 struct Shape;
 
@@ -1922,7 +1922,7 @@ struct ShapeBase {
     int unk00c;
     const char* m_pVtbl2;
 
-    void FUN_00d21410(int iType, int iFlags);
+    void hkpShapeCollection_View(int iType, int iFlags);
 };
 
 struct KeyedPointerEntry : ShapeBase {
@@ -1931,26 +1931,26 @@ struct KeyedPointerEntry : ShapeBase {
     Shape* m_pkShapeA;
     float m_fBoundRadius;
 
-    KeyedPointerEntry* InitializeFields_00e49080(Shape* pkShapeA, Shape* pkShapeB, float fRadius);
+    KeyedPointerEntry* ConstructConvexPieceMeshShape(Shape* pkShapeA, Shape* pkShapeB, float fRadius);
 };
 
 // @fnv 0x00e49080
-// src: GUESS 0x00e49080 (confidence: low)
-KeyedPointerEntry* KeyedPointerEntry::InitializeFields_00e49080(Shape* pkShapeA, Shape* pkShapeB, float fRadius)
+// src: GUESS 0x00e49080 (confidence: high)
+KeyedPointerEntry* KeyedPointerEntry::ConstructConvexPieceMeshShape(Shape* pkShapeA, Shape* pkShapeB, float fRadius)
 {
-    FUN_00d21410(7, 3);
+    hkpShapeCollection_View(7, 3);
     m_fBoundRadius = fRadius;
-    m_pVtbl = DAT_010e8e94;
-    m_pVtbl2 = DAT_010e8e74;
+    m_pVtbl = hkpConvexPieceMeshShape_vtable_010e8e94;
+    m_pVtbl2 = hkpConvexPieceMeshShape_vtable;
     m_pkShapeB = pkShapeB;
     m_pkShapeA = pkShapeA;
-    FUN_00c90510(pkShapeA);
-    FUN_00c90510(m_pkShapeB);
+    hkReferencedObject_addReference(pkShapeA);
+    hkReferencedObject_addReference(m_pkShapeB);
     return this;
 }
 
 }
-namespace se493a0 {
+namespace AccumulateControlPointStatistics_Class {
 
 struct Stats {
     int m_iTotal;
@@ -2021,7 +2021,7 @@ public:
     virtual void unkBase();
     SpawnedBase(unsigned int flags, int one);
 };
-class FUN_00e49900 : public SpawnedBase
+class hkpCompressedSampledHeightFieldShape : public SpawnedBase
 {
 public:
     virtual void unkBase();
@@ -2055,9 +2055,9 @@ public:
     float m_fTimeA;
     float m_fTimeB;
 
-    FUN_00e49900(unsigned int flags, SrcArray* src, float a, float b);
+    hkpCompressedSampledHeightFieldShape(unsigned int flags, SrcArray* src, float a, float b);
 };
-void __cdecl Object_DoNothing_00e4b560();
+void __cdecl DoNothing();
 struct Count { int n; };
 extern "C" void __movsd(unsigned long* destination,
                         const unsigned long* source,
@@ -2133,13 +2133,13 @@ template<class T> struct CurveArg { T value; };
 float __cdecl hkaNURBS_ClosestPoint(int n, int p, int a5, int P, float* Q, int d, int maxiter, float e1, float e2);
 void __cdecl hkaNURBS_CurvePoint(V4* out, int a3, int a4, int a5, int a6, float v);
 struct CurvePointOps {
-    float* UpdateState_00e532b0(V4* p1, V4* p2);
+    float* Lookup_00e532b0(V4* p1, V4* p2);
 };
 struct CurveLengthOps {
     float GetHelperValueAsFloat();
 };
 void __cdecl hkaNURBS_UpdateFit(int m, CurveArg<float**> Q, CurveArg<int> a3, CurveArg<int> p, CurveArg<int> a5, CurveArg<int> P, CurveArg<float**> e, CurveArg<float**> ub, CurveArg<int> density, CurveArg<int> maxiter, float e1, float e2, bool project);
-extern const float runtimeFloatSettingDefault726;
+extern const float kFloat_0p0001_010141cc;
 __declspec(noalias) float __cdecl LookupAndConsume(const Float4* left, const Float4* right);
 extern "C" float __cdecl hkaNURBS_ClosestPoint(int n, int p, int c, int P, Float4* Q, int d, int maxiter, float e1, float e2);
 unsigned char* __cdecl CheckAllSamplesBelowThreshold(unsigned char* result, int a, int b, int c, int d, int last, Float4** samples, float threshold);
@@ -2176,15 +2176,15 @@ void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 void __cdecl hkpConstraintChainUtil_getAdjointEntities(ChainArray<void*>* allConstraints, void* entity, ChainArray<void*>* entitiesOut, ChainArray<void*>* constraintsOut);
 namespace ns_e5c5 { int __cdecl CompareStringsCaseInsensitive(const char* a, const char* b) throw(); }
 struct Resource_e5c5 {
-    const char* FUN_00d46d40() throw();
-    void FUN_00c905b0() throw();
+    const char* getName_00d46d40() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 template <class T> struct hkRefPtr_e5c5 {
     T* m_pRetainedObject;
     ~hkRefPtr_e5c5() throw()
     {
         if (m_pRetainedObject)
-            m_pRetainedObject->FUN_00c905b0();
+            m_pRetainedObject->hkReferencedObject_removeReference();
     }
     T* hkRefVariant_getClass() throw();
     T* val() const { return m_pRetainedObject; }
@@ -2193,8 +2193,8 @@ struct Registry_e5c5 {
     hkRefPtr_e5c5<Resource_e5c5> FindOrCreateEntryReference(const char* name) throw();
     Resource_e5c5* FindResourceWithExpectedName(const char* name, Resource_e5c5* expected);
 };
-extern float DAT_010ea628;
-extern float DAT_010ec1b0;
+extern float g_fUnusedConstantA;
+extern float g_fUnusedConstantB;
 struct __declspec(align(16)) Aabb {
     float minX, minY, minZ, minW;
     float maxX, maxY, maxZ, maxW;
@@ -2221,48 +2221,48 @@ struct Mid : RefObject, CollectorBase {
     int m_18;
     Mid() throw() : m_18(0) {}
 };
-struct FnvCpu_FUN_00e49bb0_CpuObject { char* EvaluateValue_00e49bb0(); };
-extern double __cdecl FUN_00ec9e10(double x);
+struct GetAddressAtOffset48_FnvCpu_FUN_CpuObject { char* GetAddressAtOffset48(); };
+extern double __cdecl CeilDouble(double x);
 namespace Components {
-struct FUN_00e53160 {
+struct ConstructQuaternion_Class {
     float x, y, z, w;
-    __declspec(noinline) FUN_00e53160(float a, float b, float c, float d);
+    __declspec(noinline) ConstructQuaternion_Class(float a, float b, float c, float d);
 };
-__declspec(noinline) FUN_00e53160::FUN_00e53160(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+__declspec(noinline) ConstructQuaternion_Class::ConstructQuaternion_Class(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
 }
 struct ComponentVector {
     float x, y, z, w;
-    Components::FUN_00e53160 hkaNURBS_Point_ceil() const;
+    Components::ConstructQuaternion_Class hkaNURBS_Point_ceil() const;
 };
-inline float ConvertComponent(float x) { return (float)FUN_00ec9e10(x); }
+inline float ConvertComponent(float x) { return (float)CeilDouble(x); }
 inline float ConvertEarly(float x, volatile float& temp) {
     temp = x;
-    temp = (float)FUN_00ec9e10(temp);
+    temp = (float)CeilDouble(temp);
     return temp;
 }
 struct KnotVector {
     float x,y,z,w;
     KnotVector(float a=0,float b=0,float c=0,float d=0);
-    KnotVector& FUN_00e53180(const KnotVector&);
-    KnotVector& operator=(const KnotVector& v) { return FUN_00e53180(v); }
-    KnotVector& ComputeValue_00e531a0(const KnotVector&);
+    KnotVector& ConstructVectorFromArray(const KnotVector&);
+    KnotVector& operator=(const KnotVector& v) { return ConstructVectorFromArray(v); }
+    KnotVector& AddVector4_00e531a0(const KnotVector&);
     KnotVector& SubtractFourComponents(const KnotVector&);
-    KnotVector& FUN_00e53200(float);
+    KnotVector& ScaleVector4(float);
     KnotVector& DivideByScalar(float);
     KnotVector ScaleCopy(float) const;
-    KnotVector UpdateState_00e532b0(const KnotVector&) const;
-    KnotVector ProcessAndReturnValue_00e53260(const KnotVector&) const;
+    KnotVector Lookup_00e532b0(const KnotVector&) const;
+    KnotVector ComputeVectorSum_00e53260(const KnotVector&) const;
     KnotVector EvalCopy(float) const;
 };
 __declspec(noinline) KnotVector::KnotVector(float a,float b,float c,float d) : x(a),y(b),z(c),w(d) {}
-__declspec(noinline) KnotVector& KnotVector::FUN_00e53180(const KnotVector& v) { x=v.x;y=v.y;z=v.z;w=v.w;return *this; }
+__declspec(noinline) KnotVector& KnotVector::ConstructVectorFromArray(const KnotVector& v) { x=v.x;y=v.y;z=v.z;w=v.w;return *this; }
 // src: GUESS 0x00e531a0 (confidence: low)
-__declspec(noinline) KnotVector& KnotVector::ComputeValue_00e531a0(const KnotVector& v) {x+=v.x;y+=v.y;z+=v.z;w+=v.w;return *this;}
+__declspec(noinline) KnotVector& KnotVector::AddVector4_00e531a0(const KnotVector& v) {x+=v.x;y+=v.y;z+=v.z;w+=v.w;return *this;}
 // src: GUESS 0x00e531d0 (confidence: high)
 __declspec(noinline) KnotVector& KnotVector::SubtractFourComponents(const KnotVector& v) {x-=v.x;y-=v.y;z-=v.z;w-=v.w;return *this;}
-__declspec(noinline) KnotVector& KnotVector::FUN_00e53200(float f) {x*=f;y*=f;z*=f;w*=f;return *this;}
+__declspec(noinline) KnotVector& KnotVector::ScaleVector4(float f) {x*=f;y*=f;z*=f;w*=f;return *this;}
 __declspec(noinline) KnotVector& KnotVector::DivideByScalar(float f) {x/=f;y/=f;z/=f;w/=f;return *this;}
-__declspec(noinline) KnotVector KnotVector::ScaleCopy(float f) const {KnotVector a=*this;return a.FUN_00e53200(f);}
+__declspec(noinline) KnotVector KnotVector::ScaleCopy(float f) const {KnotVector a=*this;return a.ScaleVector4(f);}
 KnotVector Object_ScaleCopy_Thunk(float f,const KnotVector& v);
 float __cdecl hkaNURBS_Distance3D(const KnotVector&,const KnotVector&);
 struct CurveArray { float* data; int size; int capacity; };
@@ -2319,11 +2319,11 @@ struct Vertex4 {
 
     Vertex4(float a=0, float b=0, float c=0, float d=0);
 
-    Vertex4* FUN_00e53180(const Vertex4* source);
+    Vertex4* ConstructVectorFromArray(const Vertex4* source);
 
 };
 __declspec(noinline) Vertex4::Vertex4(float a,float b,float c,float d):x(a),y(b),z(c),w(d) {}
-__declspec(noinline) Vertex4* Vertex4::FUN_00e53180(const Vertex4* source) { x=source->x; y=source->y; z=source->z; w=source->w; return this; }
+__declspec(noinline) Vertex4* Vertex4::ConstructVectorFromArray(const Vertex4* source) { x=source->x; y=source->y; z=source->z; w=source->w; return this; }
 struct FloatVector {
     void reserve(MemoryAllocator& alloc, int wanted);
 
@@ -2393,7 +2393,7 @@ extern void __cdecl hkaNURBS_DegreeElevateCurve(int*, int, FloatVector*, VertexV
 extern void __cdecl hkaNURBS_UpdateFit(int, const InputVertices*, int, int, FloatVector*, VertexVector*,
 
     ScratchIndices*, const InputFloats*, int, int, float, float, void*);
-extern const float DAT_010718c0, DAT_010959f4;
+extern const float kFloat_1em05, kFloat_1em06;
 __forceinline void FloatVector::reserve(MemoryAllocator& heap, int wanted) {
     MemoryAllocator* alloc = &heap;
     FloatVector* vec = this;
@@ -2533,49 +2533,49 @@ struct BoundaryTable {
     float initialScale;
 };
 extern double _gModifierZero;
-extern float DAT_0104da4c;
-__declspec(selectany) extern const float runtimeFloatSettingDefault1085 = 1.1f;
+extern float LC_EPS;
+__declspec(selectany) extern const float kFloat_1p1_01056528_2 = 1.1f;
 inline void ApplyBound(float& out, float value) {
     out = value;
     if (out < -1.1f) out = -1.1f;
-    else if (out > runtimeFloatSettingDefault1085) out = runtimeFloatSettingDefault1085;
+    else if (out > kFloat_1p1_01056528_2) out = kFloat_1p1_01056528_2;
 }
 static void hkVehicleFrictionSolverClipImpulse(SolverState* __restrict state, const BoundaryTable* table, SolverOutput* output);
 void caller(SolverState* s, const BoundaryTable* t, SolverOutput* o);
-struct Se5b160_Heap {
-    virtual ~Se5b160_Heap();
+struct hkpConstraintUtils_Heap {
+    virtual ~hkpConstraintUtils_Heap();
     virtual void* AllocateMemoryBlock(int numBytes);
 };
-struct Se5b160_Router {
+struct hkpConstraintUtils_Router {
     int unk00; int unk04; int unk08; int unk0c;
-    Se5b160_Heap* m_pStreamAllocator;
-    Se5b160_Heap& heap() { return *m_pStreamAllocator; }
-    static Se5b160_Router& GetMonitorStream() { return *reinterpret_cast<Se5b160_Router*>(hkMemoryRouter_getInstance()); }
+    hkpConstraintUtils_Heap* m_pStreamAllocator;
+    hkpConstraintUtils_Heap& heap() { return *m_pStreamAllocator; }
+    static hkpConstraintUtils_Router& GetMonitorStream() { return *reinterpret_cast<hkpConstraintUtils_Router*>(hkMemoryRouter_getInstance()); }
 };
-struct Se5b160_Motor { void FUN_00c90510(); };
-struct Se5b160_RefObj {
-    virtual ~Se5b160_RefObj();
-    static Se5b160_Heap& heap() { return reinterpret_cast<Se5b160_Router*>(hkMemoryRouter_getInstance())->heap(); }
+struct hkpConstraintUtils_Motor { void hkReferencedObject_addReference(); };
+struct hkReferencedObject_RefObj {
+    virtual ~hkReferencedObject_RefObj();
+    static hkpConstraintUtils_Heap& heap() { return reinterpret_cast<hkpConstraintUtils_Router*>(hkMemoryRouter_getInstance())->heap(); }
     unsigned short m_usAllocationSize;
     unsigned short m_iObjectReferenceCount;
     static void* operator new(unsigned int nbytes) {
-        Se5b160_RefObj* b = static_cast<Se5b160_RefObj*>(Se5b160_Router::GetMonitorStream().heap().AllocateMemoryBlock(static_cast<int>(nbytes)));
+        hkReferencedObject_RefObj* b = static_cast<hkReferencedObject_RefObj*>(hkpConstraintUtils_Router::GetMonitorStream().heap().AllocateMemoryBlock(static_cast<int>(nbytes)));
         b->m_usAllocationSize = static_cast<unsigned short>(nbytes);
         return b;
     }
     static void operator delete(void*) {}
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
-struct Se5b160_HingeAtoms {
+struct hkpConstraintUtils_HingeAtoms {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
     int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
     int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c;
     int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c;
-    Se5b160_Motor* motor0;
-    void CopyStateFrom(const Se5b160_HingeAtoms* source);
+    hkpConstraintUtils_Motor* motor0;
+    void CopyStateFrom(const hkpConstraintUtils_HingeAtoms* source);
 };
-struct Se5b160_RagdollAtoms {
+struct hkpConstraintUtils_RagdollAtoms {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
     int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
@@ -2583,83 +2583,83 @@ struct Se5b160_RagdollAtoms {
     int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c;
     int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc;
     int unkc0; int unkc4; int unkc8; int unkcc;
-    Se5b160_Motor* motor0;
-    Se5b160_Motor* motor1;
-    Se5b160_Motor* motor2;
-    void ProcessAndReturnValue_00d85ba0(const Se5b160_RagdollAtoms* source);
+    hkpConstraintUtils_Motor* motor0;
+    hkpConstraintUtils_Motor* motor1;
+    hkpConstraintUtils_Motor* motor2;
+    void CopyRagdollAtoms(const hkpConstraintUtils_RagdollAtoms* source);
 };
 // src: HAVOK_LIB 0x00e5b110
-static __declspec(noinline) void _copyAtoms(const Se5b160_HingeAtoms* atomsIn, Se5b160_HingeAtoms* atomsOut) {
+static __declspec(noinline) void _copyAtoms(const hkpConstraintUtils_HingeAtoms* atomsIn, hkpConstraintUtils_HingeAtoms* atomsOut) {
     atomsOut->CopyStateFrom(atomsIn);
-    Se5b160_Motor* m = atomsOut->motor0;
-    if (m) m->FUN_00c90510();
+    hkpConstraintUtils_Motor* m = atomsOut->motor0;
+    if (m) m->hkReferencedObject_addReference();
 }
 // src: HAVOK_LIB 0x00e5b130
-static __declspec(noinline) void _copyAtoms_00e5b130(const Se5b160_RagdollAtoms* atomsIn, Se5b160_RagdollAtoms* atomsOut) {
-    atomsOut->ProcessAndReturnValue_00d85ba0(atomsIn);
-    Se5b160_Motor** motor = &atomsOut->motor0;
+static __declspec(noinline) void copyAtoms(const hkpConstraintUtils_RagdollAtoms* atomsIn, hkpConstraintUtils_RagdollAtoms* atomsOut) {
+    atomsOut->CopyRagdollAtoms(atomsIn);
+    hkpConstraintUtils_Motor** motor = &atomsOut->motor0;
     for (int i = 0; i < 3; ++i, ++motor) {
-        if (*motor) (*motor)->FUN_00c90510();
+        if (*motor) (*motor)->hkReferencedObject_addReference();
     }
 }
-struct Se5b160_Data : Se5b160_RefObj {
+struct hkpConstraintUtils_Data : hkReferencedObject_RefObj {
     virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual hkpConstraintData::ConstraintType getType() const;
     int unk08; int unk0c;
 };
-struct FUN_00cb9090 : Se5b160_Data {
-    Se5b160_HingeAtoms m_kBridgeAtoms;
+struct hkpLimitedHingeConstraintData : hkpConstraintUtils_Data {
+    hkpConstraintUtils_HingeAtoms m_kBridgeAtoms;
     int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; 
-    FUN_00cb9090() throw();
-    void SetReferencedObject(Se5b160_Motor* motor);
+    hkpLimitedHingeConstraintData() throw();
+    void SetReferencedObject(hkpConstraintUtils_Motor* motor);
     void hkpLimitedHingeConstraintData_setMotorActive(void* info, bool enabled);
 };
-struct FUN_00cdf2f0 : Se5b160_Data {
-    Se5b160_RagdollAtoms m_kBridgeAtoms;
+struct hkpRagdollConstraintData : hkpConstraintUtils_Data {
+    hkpConstraintUtils_RagdollAtoms m_kBridgeAtoms;
     int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; 
-    FUN_00cdf2f0() throw();
-    void hkpRagdollConstraintData_setTwistMotor(Se5b160_Motor* motor);
-    void hkpRagdollConstraintData_setPlaneMotor(Se5b160_Motor* motor);
-    void hkpRagdollConstraintData_setConeMotor(Se5b160_Motor* motor);
+    hkpRagdollConstraintData() throw();
+    void hkpRagdollConstraintData_setTwistMotor(hkpConstraintUtils_Motor* motor);
+    void hkpRagdollConstraintData_setPlaneMotor(hkpConstraintUtils_Motor* motor);
+    void hkpRagdollConstraintData_setConeMotor(hkpConstraintUtils_Motor* motor);
     void SetFlagAndClearFloats(void* info, bool enabled);
 };
-struct Se5b160_StrPtr {
+struct hkpConstraintUtils_StrPtr {
     const char* m_pcText;
     const char* cString() const { return reinterpret_cast<const char*>(reinterpret_cast<unsigned int>(m_pcText) & ~1u); }
-    void UpdateState_00cb0c10(const char* s);
+    void Assign(const char* s);
 };
-struct Se5b160_Entity;
-struct Se5b160_PrioEnum {
+struct hkpConstraintUtils_Entity;
+struct hkpConstraintUtils_PrioEnum {
     unsigned char m_kStorage;
     operator hkpConstraintInstance::ConstraintPriority() const { return static_cast<hkpConstraintInstance::ConstraintPriority>(m_kStorage); }
 };
-struct FUN_00cf3ea0 : Se5b160_RefObj {
+struct hkpConstraintInstance_View : hkReferencedObject_RefObj {
     int unk08;
-    Se5b160_Data* m_data;
+    hkpConstraintUtils_Data* m_data;
     int unk10;
-    Se5b160_Entity* m_pEntityA;
-    Se5b160_Entity* m_pEntityB;
-    Se5b160_PrioEnum m_priority;
+    hkpConstraintUtils_Entity* m_pEntityA;
+    hkpConstraintUtils_Entity* m_pEntityB;
+    hkpConstraintUtils_PrioEnum m_priority;
     unsigned char unk1d;
     unsigned short unk1e;
     int unk20;
     int unk24;
-    Se5b160_StrPtr m_name;
+    hkpConstraintUtils_StrPtr m_name;
     int unk2c; int unk30; int unk34;
-    FUN_00cf3ea0(Se5b160_Entity* a, Se5b160_Entity* b, Se5b160_Data* data, hkpConstraintInstance::ConstraintPriority priority) throw();
+    hkpConstraintInstance_View(hkpConstraintUtils_Entity* a, hkpConstraintUtils_Entity* b, hkpConstraintUtils_Data* data, hkpConstraintInstance::ConstraintPriority priority) throw();
     hkpConstraintInstance::ConstraintPriority getPriority() const { return m_priority; }
-    Se5b160_Entity* getEntityA() const { return m_pEntityA; }
-    Se5b160_Entity* getEntityB() const { return m_pEntityB; }
+    hkpConstraintUtils_Entity* getEntityA() const { return m_pEntityA; }
+    hkpConstraintUtils_Entity* getEntityB() const { return m_pEntityB; }
 };
-typedef FUN_00cf3ea0 Se5b160_Instance;
-Se5b160_Instance* __cdecl hkpConstraintUtils_convertToPowered(const Se5b160_Instance* __restrict originalConstraint, Se5b160_Motor* constraintMotor, bool enableMotors);
-struct S00e51a60_BlockDesc {
+typedef hkpConstraintInstance_View hkpConstraintUtils_Instance;
+hkpConstraintUtils_Instance* __cdecl hkpConstraintUtils_convertToPowered(const hkpConstraintUtils_Instance* __restrict originalConstraint, hkpConstraintUtils_Motor* constraintMotor, bool enableMotors);
+struct NiTextureCodec_BlockDesc {
     unsigned int m_uiFirstQuantizationParameter;
     unsigned int m_uiBlockOffset;
     unsigned int m_ucSecondQuantizationParameter;
 };
-unsigned int __cdecl DecodeBlock(const unsigned char* encodedData, S00e51a60_BlockDesc& desc, unsigned char* rawData, unsigned int rawDataSizeBytes);
+unsigned int __cdecl DecodeBlock(const unsigned char* encodedData, NiTextureCodec_BlockDesc& desc, unsigned char* rawData, unsigned int rawDataSizeBytes);
 struct E5B130Object {
     int unk00;
     int unk04;
@@ -2714,16 +2714,16 @@ struct E5B130Object {
     int unkc8;
     int unkcc;
     Ref* items[3];
-    void ProcessAndReturnValue_00d85ba0(int finishFlags);
+    void CopyRagdollAtoms(int finishFlags);
 };
-static void _copyAtoms_00e5b130(E5B130Object* atomsIn, int atomsOut);
+static void copyAtoms(E5B130Object* atomsIn, int atomsOut);
 extern E5B130Object* volatile g_finishObject;
 extern volatile int g_finishFlags;
 void CallFinishObject();
 
 // hkMoppUsingFloatAabbVirtualMachine_queryPlanesOptimized (hkpMoppMachine.cpp)
 // with hkpMoppUsingFloatAabbVirtualMachine<...>::QueryAabbPrimitives and
-extern "C" __declspec(align(16)) const unsigned int DAT_01017d10[4]; // setAbs4 absMask
+extern "C" __declspec(align(16)) const unsigned int absMask_01017d10[4]; // setAbs4 absMask
 
 // Keep the query's original inline operations with the shared layouts.
 __forceinline float& hkVector4::operator()(int a) { return reinterpret_cast<float*>(&m_vComponents)[a]; }
@@ -2747,7 +2747,7 @@ __forceinline void hkVector4::_setMul3(const hkRotation& a, const hkVector4& b)
 }
 
 __forceinline float hkpMoppCode::CodeInfo::getScale() const { return reinterpret_cast<const float*>(&m_offset.m_vComponents)[3]; }
-namespace S00e5d070 {
+namespace QueryMoppAabbPrimitives_Class {
 typedef float hkReal;
 typedef __m128 hkQuadReal;
 struct hkpMoppPrimitiveInfoArray;
@@ -2822,9 +2822,9 @@ public:
         planes--;
         while (planes >= &m_kPlaneArray[0])
         {
-            column(*absPlanes, 0).m_vComponents = _mm_and_ps(column(*planes, 0).m_vComponents, *(const hkQuadReal*)&DAT_01017d10);
-            column(*absPlanes, 1).m_vComponents = _mm_and_ps(column(*planes, 1).m_vComponents, *(const hkQuadReal*)&DAT_01017d10);
-            column(*absPlanes, 2).m_vComponents = _mm_and_ps(column(*planes, 2).m_vComponents, *(const hkQuadReal*)&DAT_01017d10);
+            column(*absPlanes, 0).m_vComponents = _mm_and_ps(column(*planes, 0).m_vComponents, *(const hkQuadReal*)&absMask_01017d10);
+            column(*absPlanes, 1).m_vComponents = _mm_and_ps(column(*planes, 1).m_vComponents, *(const hkQuadReal*)&absMask_01017d10);
+            column(*absPlanes, 2).m_vComponents = _mm_and_ps(column(*planes, 2).m_vComponents, *(const hkQuadReal*)&absMask_01017d10);
             column(*absPlanes, 3).setZero4();
             hkVector4 offset;
             offset._setMul3(planes->getRotation(), reinterpret_cast<const hkVector4&>(code->m_info.m_offset));
@@ -2862,7 +2862,7 @@ public:
 
     __forceinline void initQuery(hkpMoppPrimitiveInfoArray* primitives_out) { m_pPrimitiveInfoArray = primitives_out; }
 
-    void ProcessEntries_00e5d7d0(const MachineVectorIndexRecord* query, const unsigned char* PC, AxisAlignedBoundingBoxWrapper& aabb);
+    void QueryMoppTreePlanes(const MachineVectorIndexRecord* query, const unsigned char* PC, AxisAlignedBoundingBoxWrapper& aabb);
 
     __forceinline void QueryAabbPrimitives(const hkpMoppCode* code, const PlaneArrayDescriptor& input,
                                  hkpMoppPrimitiveInfoArray* primitives_out, hkpMoppPrimitiveInfoArray* hits)
@@ -2888,24 +2888,24 @@ public:
         aabb.m_kMaximumCorner.setAll3(size);
         m_kSphereQueryObject.initializeQueryObject(input, code);
         m_kSphereQueryObject.m_pPrimitiveInfoArray = hits;
-        ProcessEntries_00e5d7d0(&query, PC, aabb);
+        QueryMoppTreePlanes(&query, PC, aabb);
     }
 };
 
 }
 
 // @fnv 0x00e5d070
-// src: GUESS 0x00e5d070 (confidence: low)
+// src: GUESS 0x00e5d070 (confidence: high)
 // pdb: hkMoppUsingFloatAabbVirtualMachine_queryPlanes | hkpMoppMachine.obj | retail, object-file run extension, low
 // pdb params: code, query, partialHitsOut, fullyIncludedHitsOut
 // pdb locals: machine
-void __cdecl hkpMoppCode_UpdateState_00e5d070(const hkpMoppCode* code, const S00e5d070::PlaneArrayDescriptor& input,
-                                       S00e5d070::hkpMoppPrimitiveInfoArray* primitives_out,
-                                       S00e5d070::hkpMoppPrimitiveInfoArray* hits)
+void __cdecl QueryMoppAabbPrimitives(const hkpMoppCode* code, const QueryMoppAabbPrimitives_Class::PlaneArrayDescriptor& input,
+                                       QueryMoppAabbPrimitives_Class::hkpMoppPrimitiveInfoArray* primitives_out,
+                                       QueryMoppAabbPrimitives_Class::hkpMoppPrimitiveInfoArray* hits)
 {
     // Preserve the original machine scratch layout without constructing its arrays.
-    __declspec(align(16)) unsigned char machineStorage[sizeof(S00e5d070::hkpMoppUsingFloatAabbVirtualMachine)];
-    S00e5d070::hkpMoppUsingFloatAabbVirtualMachine& machine = *reinterpret_cast<S00e5d070::hkpMoppUsingFloatAabbVirtualMachine*>(machineStorage);
+    __declspec(align(16)) unsigned char machineStorage[sizeof(QueryMoppAabbPrimitives_Class::hkpMoppUsingFloatAabbVirtualMachine)];
+    QueryMoppAabbPrimitives_Class::hkpMoppUsingFloatAabbVirtualMachine& machine = *reinterpret_cast<QueryMoppAabbPrimitives_Class::hkpMoppUsingFloatAabbVirtualMachine*>(machineStorage);
     machine.QueryAabbPrimitives(code, input, primitives_out, hits);
 }
 
@@ -2986,15 +2986,15 @@ struct MoppMachine {
     float scale;
     int unk14, unk18, unk1c;
     MoppPlaneSet planeSet;
-    void ProcessEntries_00e5d7d0(const MoppState*, const unsigned char*, MoppBox*);
+    void QueryMoppTreePlanes(const MoppState*, const unsigned char*, MoppBox*);
 };
 
 // @fnv 0x00e5d7d0
-// src: GUESS 0x00e5d7d0 (confidence: low)
+// src: GUESS 0x00e5d7d0 (confidence: medium)
 // pdb: hkpMoppUsingFloatAabbVirtualMachine<hkpMoppPlanesQueryInput,hkMoppPlanesQueryObject>::queryMoppTree | hkpMoppMachine.obj | retail, object-file run extension, low
 // pdb params: query, PC, fQueryL
 // pdb locals: scaledQuery, fQueryR, assertBuf, ostr
-void MoppMachine::ProcessEntries_00e5d7d0(const MoppState* state, const unsigned char* code, MoppBox* box)
+void MoppMachine::QueryMoppTreePlanes(const MoppState* state, const unsigned char* code, MoppBox* box)
 {
     MoppState localState;
     MoppBox other;
@@ -3010,7 +3010,7 @@ void MoppMachine::ProcessEntries_00e5d7d0(const MoppState* state, const unsigned
                 secondOffset = code[3];
                 other = *box;
                 code += 4;
-                ProcessEntries_00e5d7d0(state, code, &other);
+                QueryMoppTreePlanes(state, code, &other);
                 code += secondOffset;
                 break;
             }
@@ -3089,7 +3089,7 @@ void MoppMachine::ProcessEntries_00e5d7d0(const MoppState* state, const unsigned
                     *box = other;
                     code += secondOffset;
                 } else {
-                    ProcessEntries_00e5d7d0(state, code + secondOffset, &other);
+                    QueryMoppTreePlanes(state, code + secondOffset, &other);
                     code += firstOffset;
                 }
                 break;
@@ -3202,7 +3202,7 @@ void MoppMachine::ProcessEntries_00e5d7d0(const MoppState* state, const unsigned
                 MoppErrorStream stream;
                 stream.init(reinterpret_cast<char*>(buffer), 512);
                 stream.text("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
-                if (((MoppErrorSink*)DAT_01268360)->report(3, 0x1298fedd, reinterpret_cast<char*>(buffer), "d:\\build\\20091222_000100_AiAnBeClDePh\\Source\\Physics/Internal/Collide/Mopp/Machine/hkpMoppUsingFloatAabbVirtualMachine.inl", 301))
+                if (((MoppErrorSink*)s_instance_01268360)->report(3, 0x1298fedd, reinterpret_cast<char*>(buffer), "d:\\build\\20091222_000100_AiAnBeClDePh\\Source\\Physics/Internal/Collide/Mopp/Machine/hkpMoppUsingFloatAabbVirtualMachine.inl", 301))
                     fnv_Breakpoint();
                 stream.close();
                 break;
@@ -3217,7 +3217,7 @@ void MoppMachine::ProcessEntries_00e5d7d0(const MoppState* state, const unsigned
 __forceinline void hkVector4::SetAllComponents(float x) { m_vComponents = _mm_set_ps1(x); }
 __forceinline void hkVector4::setXYZ(const hkVector4& v) { m_vComponents = _mm_shuffle_ps(v.m_vComponents, _mm_unpackhi_ps(v.m_vComponents, m_vComponents), 0xc4); }
 
-namespace fnv_00e5d650 {
+namespace fnv_hkVector4_QueryMoppRay {
 struct RaySegment {
     hkVector4 m_vFrom;
     hkVector4 m_vTo;
@@ -3252,8 +3252,8 @@ struct RayQuery {
     hkVector4 m_vScale;
     RayVirtualMachine m_vm;
 };
-extern const double DAT_01091c00;
-// Builds a RayQuery from seg and to, then calls FUN_00e5f070 on its ray VM with a primitive info block, seg->m_pMoppCode and the query offset.
+extern const double kDouble_1p67772e07;
+// Builds a RayQuery from seg and to, then calls Interpret_Thunk on its ray VM with a primitive info block, seg->m_pMoppCode and the query offset.
 // @fnv 0x00e5d650
 // src: GUESS 0x00e5d650 (confidence: medium)
 // pdb: hkMoppUsingFloatAabbVirtualMachine_querySphere | hkpMoppMachine.obj | retail, object-file run extension, low
@@ -3275,7 +3275,7 @@ void hkVector4_QueryMoppRay(const RaySegment* seg, const hkVector4* to, unsigned
     info.m_00 = 0;
     info.m_iElementIndex = 16;
     info.m_04 = 0;
-    q.m_vScale.SetAllComponents((float)(q.m_vm.m_invLength * DAT_01091c00));
+    q.m_vScale.SetAllComponents((float)(q.m_vm.m_invLength * kDouble_1p67772e07));
     hkVector4 dir;
     dir.setSub4(*to, seg->m_vTo);
     dir.add4(dir);
@@ -3284,4 +3284,4 @@ void hkVector4_QueryMoppRay(const RaySegment* seg, const hkVector4* to, unsigned
     q.m_vm.m_pRayCastOutput = output;
     q.m_vm.Interpret_Thunk(&info, code, &q.m_offset);
 }
-}  // namespace fnv_00e5d650
+}  // namespace fnv_hkVector4_QueryMoppRay

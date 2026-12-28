@@ -4,18 +4,18 @@
 
 #include "havok/hkRootLevelContainer.h"
 
-struct FUN_00d46d40_s
+struct hkClass_View
 {
-    const char* FUN_00d46d40();
+    const char* getName_00d46d40();
 };
 
 int __cdecl hkString_strCmp(int a, int b);
 
-struct hkClassObj : FUN_00d46d40_s
+struct hkClassObj : hkClass_View
 {
 };
 
-struct FUN_00d477a0_s
+struct hkRefVariant
 {
     void* m_object;
 
@@ -26,7 +26,7 @@ struct EntryD480
 {
     int unk00;
     unsigned int m_pcText;
-    FUN_00d477a0_s m_pReferencedResource;
+    hkRefVariant m_pReferencedResource;
 
     const void* GetUnderlyingObject() const
     {
@@ -34,7 +34,7 @@ struct EntryD480
     }
     const char* getName()
     {
-        return m_pReferencedResource.hkRefVariant_getClass() ? m_pReferencedResource.hkRefVariant_getClass()->FUN_00d46d40()
+        return m_pReferencedResource.hkRefVariant_getClass() ? m_pReferencedResource.hkRefVariant_getClass()->getName_00d46d40()
                                                     : (const char*)(m_pcText & ~1u);
     }
 };
@@ -67,7 +67,7 @@ lNext:
     return 0;
 }
 
-struct Ent_d48150
+struct FindEntryValueByName_Ent
 {
     unsigned int unk00;
     int unk04;
@@ -76,25 +76,25 @@ struct Ent_d48150
 
 int __cdecl hkString_strCmp(void* a, unsigned int b);
 
-struct Cls_d48150
+struct FindEntryValueByName_Class
 {
-    Ent_d48150* m_data;
+    FindEntryValueByName_Ent* m_data;
     int m_iElementCount;
     int idx(int key)
     {
         int i = 0;
-        Ent_d48150* e;
+        FindEntryValueByName_Ent* e;
         while (key != 0 && i < m_iElementCount && (e = &m_data[i], i++, e->unk08 != key))
         {
         }
         return i;
     }
-    int ProcessEntries_00d48150(void* ctx, int key);
+    int FindEntryValueByName(void* ctx, int key);
 };
 
 // @fnv 0x00d48150
-// src: GUESS 0x00d48150 (confidence: low)
-int Cls_d48150::ProcessEntries_00d48150(void* apContext, int key)
+// src: GUESS 0x00d48150 (confidence: medium)
+int FindEntryValueByName_Class::FindEntryValueByName(void* apContext, int key)
 {
     int iIndex = idx(key);
     for (; iIndex < m_iElementCount; iIndex++)

@@ -30,24 +30,24 @@ void __cdecl BGSDistantObjectBlock_BuildStingerBlockFileNameHighPriority(char* a
                asCellX, asCellY);
 }
 
-struct FUN_006f6070_shell
+struct GetByteAtOffset35_Class
 {
     unsigned char GetByteAtOffset35();
 };
 
 // @fnv 0x006f6070
-unsigned char FUN_006f6070_shell::GetByteAtOffset35()
+unsigned char GetByteAtOffset35_Class::GetByteAtOffset35()
 {
     return ((unsigned char*)this)[0x23];
 }
 
-struct FUN_006f6520_shell
+struct GetByteAtOffset_Class
 {
     char GetByteAtOffset();
 };
 
 // @fnv 0x006f6520
-char FUN_006f6520_shell::GetByteAtOffset()
+char GetByteAtOffset_Class::GetByteAtOffset()
 {
     return ((char*)this)[0xdf2];
 }
@@ -56,8 +56,9 @@ extern void __cdecl _Deallocate(void*);
 
 // Destroys the task, deallocates it if flags has bit 0 set, and returns this.
 // @fnv 0x006f6fb0
+// src: EXE 0x006f6fb0
 // pdb: BGSDistantObjectBlockLoadTask::`scalar deleting destructor' | BGSDistantObjectBlock.obj | retail, vtable slot, high
-void* BGSDistantObjectBlockLoadTask::FUN_006f6fb0(unsigned int flags)
+void* BGSDistantObjectBlockLoadTask::ScalarDeletingDestructor(unsigned int flags)
 {
     this->BGSDistantObjectBlockLoadTask::~BGSDistantObjectBlockLoadTask();
     if (flags & 1)
@@ -65,8 +66,9 @@ void* BGSDistantObjectBlockLoadTask::FUN_006f6fb0(unsigned int flags)
     return this;
 }
 
-// If the byte at offset 0x50 is unset, sets it to 1 and calls FUN_00c3cb70 with the task state and owner; otherwise does nothing.
+// If the byte at offset 0x50 is unset, sets it to 1 and calls Cancel with the task state and owner; otherwise does nothing.
 // @fnv 0x006f71a0
+// src: XBOX_DEBUG_PDB 0x006f71a0
 // pdb: BGSDistantObjectBlockLoadTask::Cancel | BGSDistantObjectBlock.obj | debug, vtable slot, medium
 // pdb params: aePreviousState, apTaskOwner
 void BGSDistantObjectBlockLoadTask::RunOnce(void* apTaskState, void* apTaskOwner)
@@ -81,13 +83,13 @@ void BGSDistantObjectBlockLoadTask::RunOnce(void* apTaskState, void* apTaskOwner
     }
 }
 
-struct FUN_006f73b0_shell
+struct SetFlag_Class
 {
     void SetFlag();
 };
 
 // @fnv 0x006f73b0
-void FUN_006f73b0_shell::SetFlag()
+void SetFlag_Class::SetFlag()
 {
     ((char*)this)[0x24] = 1;
 }
@@ -129,7 +131,7 @@ void __cdecl BGSDistantObjectBlock_BuildBlockFileNamePA(char* apOutput, TESWorld
 }
 
 // @fnv 0x006f57c0
-// src: XBOX_PDB 0x006f57c0
+// src: XBOX_RETAIL_PDB 0x006f57c0
 // pdb: BGSDistantObjectBlock::BuildBlockNormalTextureFileName | BGSDistantObjectBlock.obj | retail, string-set bridge, high
 // pdb params: apOutput, apWorld
 void __cdecl BGSDistantObjectBlock_BuildBlockNormalTextureFileName(char* apOutput, TESWorldSpace* apWorld)
@@ -143,7 +145,7 @@ struct Flt
     operator unsigned int();
 };
 
-struct FUN_006f5800_shell
+struct GetSelectedValue_Class
 {
     unsigned int __thiscall GetSelectedValue(bool abFlag);
 };
@@ -152,7 +154,7 @@ struct FUN_006f5800_shell
 // @fnv 0x006f5800
 // pdb: BGSDistantObjectBlock::GetNode | BGSDistantObjectBlock.obj | debug, call graph, low
 // pdb params: abStingerVersion
-unsigned int __thiscall FUN_006f5800_shell::GetSelectedValue(bool abFlag)
+unsigned int __thiscall GetSelectedValue_Class::GetSelectedValue(bool abFlag)
 {
     Flt* pFlt = abFlag ? (Flt*)((char*)this + 0x10) : (Flt*)((char*)this + 8);
     return *pFlt;
@@ -165,18 +167,18 @@ struct Model
 {
     NiNode* GetObject3D(void);
 };
-struct FUN_00528820_shell
+struct ClearField_Class
 {
     void ClearField(void);
 };
 
 
-struct GlobalObject2_0096a2d0
+struct BSSimpleList_VATS_COMMAND_GlobalObject2
 {
-    TESObjectCELL** __thiscall _ref_006815c0();
-    GlobalObject2_0096a2d0* __thiscall _ref_00726070();
+    TESObjectCELL** __thiscall GetItem_ref_006815c0();
+    BSSimpleList_VATS_COMMAND_GlobalObject2* __thiscall BSstrcat_00726070_2();
 };
-extern GlobalObject2_0096a2d0 g_011d8524;
+extern BSSimpleList_VATS_COMMAND_GlobalObject2 g_DistantObjectBlockList;
 
 // @fnv 0x006f5840
 // src: COMMUNITY 0x006f5840
@@ -184,53 +186,53 @@ extern GlobalObject2_0096a2d0 g_011d8524;
 // pdb locals: pkList, item, pmesh
 void __cdecl BGSDistantObjectBlock_ResetCullResults(void)
 {
-    GlobalObject2_0096a2d0* pEntry = &g_011d8524;
+    BSSimpleList_VATS_COMMAND_GlobalObject2* pEntry = &g_DistantObjectBlockList;
     while (pEntry)
     {
-        TESObjectCELL* cell = *pEntry->_ref_006815c0();
+        TESObjectCELL* cell = *pEntry->GetItem_ref_006815c0();
         if (cell && !cell->GetField24())
         {
             NiNode* obj = cell->GetSelectedValue(0);
             if (obj)
             {
-                ((FUN_00528820_shell*)((Model*)((BSFaceGenNiNode*)obj)->BSFaceGenNiNode::GetAnimationData())->GetObject3D())->ClearField();
+                ((ClearField_Class*)((Model*)((BSFaceGenNiNode*)obj)->BSFaceGenNiNode::GetAnimationData())->GetObject3D())->ClearField();
             }
             obj = cell->GetSelectedValue(1);
             if (obj)
             {
-                ((FUN_00528820_shell*)((Model*)((BSFaceGenNiNode*)obj)->BSFaceGenNiNode::GetAnimationData())->GetObject3D())->ClearField();
+                ((ClearField_Class*)((Model*)((BSFaceGenNiNode*)obj)->BSFaceGenNiNode::GetAnimationData())->GetObject3D())->ClearField();
             }
         }
-        pEntry = pEntry->_ref_00726070();
+        pEntry = pEntry->BSstrcat_00726070_2();
     }
 }
 
-namespace fnv_006f6090 {
+namespace fnv_AddSelfToGlobalList {
 struct SoundListView
 {
     void __thiscall AddTail(char* const&);
 };
 
-struct GlobalObject2_0096a2d0
+struct BSSimpleList_VATS_COMMAND_GlobalObject2
 {
     void __thiscall AddTail(char* const&);
 };
 
-extern GlobalObject2_0096a2d0 g_011d8524;
+extern BSSimpleList_VATS_COMMAND_GlobalObject2 g_DistantObjectBlockList;
 
-struct FUN_006f6090_shell
+struct AddSelfToGlobalList_Class_006f6090
 {
     void AddSelfToGlobalList();
 };
 
-// Adds the this pointer to the global list g_011d8524.
+// Adds the this pointer to the global list g_DistantObjectBlockList.
 // @fnv 0x006f6090
-void FUN_006f6090_shell::AddSelfToGlobalList()
+void AddSelfToGlobalList_Class_006f6090::AddSelfToGlobalList()
 {
     char* p = (char*)this;
-    g_011d8524.AddTail(p);
+    g_DistantObjectBlockList.AddTail(p);
 }
-}  // namespace fnv_006f6090
+}  // namespace fnv_AddSelfToGlobalList
 
 // Formats a landscape LOD stinger NIF path from the worldspace's stinger block file name, level and cell coordinates into apOutput.
 // @fnv 0x006f56e0
@@ -255,40 +257,40 @@ void __cdecl BGSDistantObjectBlock_BuildBlockDiffuseTextureFileName(char* apOutp
                apWorld->GetName(), apWorld->GetName());
 }
 
-struct FUN_006f60c0_shell
+struct RunLoop_Class
 {
     bool IsInCellList();
     void RunLoop();
 };
-struct _Ref905330_shell
+struct BSSimpleList_VATS_COMMAND_Ref_shell
 {
-    void _ref_00905330(FUN_006f60c0_shell* const&);
+    void BSSimpleList_VATS_COMMAND_ref(RunLoop_Class* const&);
 };
-// Repeatedly calls IsInCellList and, while it returns true, passes this to _ref_00905330 via g_011d8524.
+// Repeatedly calls IsInCellList and, while it returns true, passes this to BSSimpleList_VATS_COMMAND_ref via g_DistantObjectBlockList.
 // @fnv 0x006f60c0
-void FUN_006f60c0_shell::RunLoop()
+void RunLoop_Class::RunLoop()
 {
     while (IsInCellList())
     {
-        ((_Ref905330_shell*)&g_011d8524)->_ref_00905330(this);
+        ((BSSimpleList_VATS_COMMAND_Ref_shell*)&g_DistantObjectBlockList)->BSSimpleList_VATS_COMMAND_ref(this);
     }
 }
 
-struct FUN_006f6100_shell
+struct IsInCellList_Class
 {
     bool __thiscall IsInCellList();
 };
-// Walks the g_011d8524 list and returns true if this object is found among the cells it references.
+// Walks the g_DistantObjectBlockList list and returns true if this object is found among the cells it references.
 // @fnv 0x006f6100
-bool __thiscall FUN_006f6100_shell::IsInCellList()
+bool __thiscall IsInCellList_Class::IsInCellList()
 {
-    GlobalObject2_0096a2d0* iter = &g_011d8524;
+    BSSimpleList_VATS_COMMAND_GlobalObject2* iter = &g_DistantObjectBlockList;
     while (iter)
     {
-        TESObjectCELL* cell = *iter->_ref_006815c0();
-        if (cell && (FUN_006f6100_shell*)cell == this)
+        TESObjectCELL* cell = *iter->GetItem_ref_006815c0();
+        if (cell && (IsInCellList_Class*)cell == this)
             return true;
-        iter = iter->_ref_00726070();
+        iter = iter->BSstrcat_00726070_2();
     }
     return false;
 }
@@ -297,6 +299,7 @@ int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 
 // Formats the block's X, Y and level into apDescription with _sprintf_s and returns true.
 // @fnv 0x006f74b0
+// src: XBOX_RETAIL_PDB 0x006f74b0
 // pdb: BGSDistantObjectBlockLoadTask::GetDescription | BGSDistantObjectBlock.obj | retail, string-set bridge, high
 // pdb params: apDescription, aiBufferSize
 bool BGSDistantObjectBlockLoadTask::GetDescription(char* apDescription, unsigned int aiBufferSize)
@@ -339,7 +342,7 @@ void __cdecl SetObjectVisible(LodObject* obj, bool bShow)
     }
 }
 
-namespace fnv_006f5970 {
+namespace fnv_UpdateLodVisibility {
 struct LodPoint3
 {
     float x;
@@ -359,8 +362,8 @@ struct LodWorld
 
 struct LodTES
 {
-    LodWorld* FUN_004fd3e0();
-    bool FUN_004511e0(LodCell* cell, int unk);
+    LodWorld* GetHitSound_004fd3e0();
+    bool IsCellLoaded(LodCell* cell, int unk);
 };
 extern LodTES* g_LodTES;
 
@@ -408,14 +411,14 @@ void LodVisitor::UpdateLodVisibility(LodObject* obj, int a, unsigned short b, un
     else
     {
         LodPoint3 pos = obj->GetWorldTranslate();
-        LodCell* cell = g_LodTES->FUN_004fd3e0()->GetCellFromWorldCoord(pos);
-        if (g_LodTES->FUN_004511e0(cell, 1) && cell->PathingRequestCover_GetSortDistanceFromTarget())
+        LodCell* cell = g_LodTES->GetHitSound_004fd3e0()->GetCellFromWorldCoord(pos);
+        if (g_LodTES->IsCellLoaded(cell, 1) && cell->PathingRequestCover_GetSortDistanceFromTarget())
             SetObjectVisible(obj, 0);
         else
             SetObjectVisible(obj, 1);
     }
 }
-}  // namespace fnv_006f5970
+}  // namespace fnv_UpdateLodVisibility
 
 struct SceneNode
 {
@@ -424,7 +427,7 @@ struct SceneNode
     virtual void v08();
     virtual TileWorkList* GetChildren();
 
-    void FUN_00450f90(int aiFlag);
+    void NiAVObject_SetAppCulled(int aiFlag);
 };
 
 struct NodeVisitor
@@ -439,7 +442,7 @@ struct NodeVisitor
 void NodeVisitor::VisitNodeTree(SceneNode* apNode)
 {
     if (apNode != 0)
-        apNode->FUN_00450f90(0);
+        apNode->NiAVObject_SetAppCulled(0);
 
     if (apNode->GetChildren() != 0)
     {
@@ -527,14 +530,14 @@ struct SceneRef
 {
     Scene* value;
     Scene* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(Scene*);
+    void Reset_Class_0066b0d0(Scene*);
 };
 struct TaskRef
 {
     void* value;
     void AssignTaskReference(void*);
 };
-extern int DAT_011d8510;
+extern int g_iAttachedDistantBlockCount;
 struct Block
 {
     ParentRef* parent;
@@ -545,30 +548,30 @@ struct Block
     void RunLoop();
     void BGSDistantObjectBlock_Detach();
 };
-// Calls RunLoop, decrements DAT_011d8510 if scenes are set, detaches them from the parent node, clears the scene and task refs, and sets active to false.
+// Calls RunLoop, decrements g_iAttachedDistantBlockCount if scenes are set, detaches them from the parent node, clears the scene and task refs, and sets active to false.
 // @fnv 0x006f5af0
-// src: COMMUNITY 0x006f5af0
+// src: XBOX_RETAIL_PDB 0x006f5af0
 // pdb: BGSDistantObjectBlock::Detach | BGSDistantObjectBlock.obj | retail, upstream name already matches, high
 void Block::BGSDistantObjectBlock_Detach()
 {
     RunLoop();
     if (second.Modelloader_GetReferencedThis() || first.Modelloader_GetReferencedThis() || fourth.Modelloader_GetReferencedThis())
-        --DAT_011d8510;
+        --g_iAttachedDistantBlockCount;
     if (second.Modelloader_GetReferencedThis() || first.Modelloader_GetReferencedThis())
     {
         parent->Modelloader_GetReferencedThis()->BGSTerrainManager_GetLODObjectRoot()->Detach(second.Modelloader_GetReferencedThis());
         parent->Modelloader_GetReferencedThis()->BGSTerrainManager_GetLODObjectRoot()->Detach(first.Modelloader_GetReferencedThis());
         parent->Modelloader_GetReferencedThis()->BGSTerrainManager_GetLODObjectRoot()->Detach(third.Modelloader_GetReferencedThis());
-        second.FUN_0066b0d0(0);
-        first.FUN_0066b0d0(0);
-        third.FUN_0066b0d0(0);
+        second.Reset_Class_0066b0d0(0);
+        first.Reset_Class_0066b0d0(0);
+        third.Reset_Class_0066b0d0(0);
         mainTask.AssignTaskReference(0);
     }
     if (fourth.Modelloader_GetReferencedThis())
     {
         parent->Modelloader_GetReferencedThis()->BGSTerrainManager_GetLODObjectRoot()->Detach(fourth.Modelloader_GetReferencedThis());
-        fourth.FUN_0066b0d0(0);
-        fifth.FUN_0066b0d0(0);
+        fourth.Reset_Class_0066b0d0(0);
+        fifth.Reset_Class_0066b0d0(0);
         secondaryTask.AssignTaskReference(0);
     }
     active = false;
@@ -631,6 +634,7 @@ void Owner::UpdateReferences(bool update)
 
 // Clears the loaded node references before destroying the queued file entry.
 // @fnv 0x006f6fe0
+// src: XBOX_RETAIL_PDB 0x006f6fe0
 // pdb: BGSDistantObjectBlockLoadTask::~BGSDistantObjectBlockLoadTask | BGSDistantObjectBlock.obj | retail, upstream name already matches, high
 BGSDistantObjectBlockLoadTask::~BGSDistantObjectBlockLoadTask()
 {
@@ -638,7 +642,7 @@ BGSDistantObjectBlockLoadTask::~BGSDistantObjectBlockLoadTask()
     spNode = 0;
 }
 
-namespace fnv_006f71e0 {
+namespace fnv_Run {
 
 struct Node
 {
@@ -649,17 +653,18 @@ struct Node
     Node* NiNode_GetAtChecked(unsigned int);
 };
 
-int __cdecl FUN_00456a20(const char*, int, int, int);
+int __cdecl FileFinder_Exist(const char*, int, int, int);
 struct BlockTask
 {
     unsigned char GetByteAtOffset35();
     void SetFlag();
 };
-}  // namespace fnv_006f71e0
+}  // namespace fnv_Run
 
 // Preserve the original stack protection for the stream object.
 #pragma strict_gs_check(on)
 // @fnv 0x006f71e0
+// src: XBOX_RETAIL_PDB 0x006f71e0
 // pdb: BGSDistantObjectBlockLoadTask::Run | BGSDistantObjectBlock.obj | retail, vtable slot, high
 // pdb locals: pfile, iload, tempMemContext, stream, pobj
 void BGSDistantObjectBlockLoadTask::LoadDistantObjectBlock()
@@ -670,18 +675,18 @@ void BGSDistantObjectBlockLoadTask::LoadDistantObjectBlock()
         922);
     int memory = (int)GetFile(0, 1);
     int canLoad = 1;
-    if (memory == 0 && !fnv_006f71e0::FUN_00456a20(GetFileName(), 0, 6, 1))
+    if (memory == 0 && !fnv_Run::FileFinder_Exist(GetFileName(), 0, 6, 1))
         canLoad = 0;
     BSStream stream;
     // Preserve the recovered call's extra argument without duplicating QueuedFileEntry.
     if (canLoad && stream.BSStream_Load(
             (this->*reinterpret_cast<char* (QueuedFileEntry::*)(int)>(&QueuedFileEntry::GetFileName))(memory)))
     {
-        fnv_006f71e0::Node* node = (fnv_006f71e0::Node*)stream.NiStream_GetObjectAt(0);
+        fnv_Run::Node* node = (fnv_Run::Node*)stream.NiStream_GetObjectAt(0);
         if (node->AsNode())
         {
             spNode = (NiAVObject*)stream.NiStream_GetObjectAt(0);
-            spMesh = (NiAVObject*)((fnv_006f71e0::Node*)(NiAVObject*)spNode)->NiNode_GetAtChecked(0);
+            spMesh = (NiAVObject*)((fnv_Run::Node*)(NiAVObject*)spNode)->NiNode_GetAtChecked(0);
         }
         else
         {
@@ -690,8 +695,8 @@ void BGSDistantObjectBlockLoadTask::LoadDistantObjectBlock()
     }
     else
     {
-        if (((fnv_006f71e0::BlockTask*)pBlock)->GetByteAtOffset35())
-            ((fnv_006f71e0::BlockTask*)pBlock)->SetFlag();
+        if (((fnv_Run::BlockTask*)pBlock)->GetByteAtOffset35())
+            ((fnv_Run::BlockTask*)pBlock)->SetFlag();
     }
 }
 #pragma strict_gs_check(off)
@@ -819,35 +824,35 @@ struct VObj
     {}
 };
 
-struct C_00559450
+struct ImageSpaceManager
 {
-    C_00559450* Modelloader_GetReferencedThis();
+    ImageSpaceManager* Modelloader_GetReferencedThis();
 };
-struct C_004ea9c0
+struct BGSTerrainManager_View
 {
     VObj* BGSTerrainManager_GetLODObjectRoot();
 };
-struct C_009611e0
+struct NiAVObject_GetParent_Class
 {
     void* NiAVObject_GetParent();
 };
-struct C_0066b0d0
+struct Reset_Class
 {
-    void FUN_0066b0d0(unsigned int v);
+    void Reset_Class_0066b0d0(unsigned int v);
 };
-struct C_006f6090
+struct AddSelfToGlobalList_Class
 {
     void AddSelfToGlobalList();
 };
-struct C_006f66e0
+struct BGSDistantObjectBlock_View
 {
     void UpdateMenuNodes();
 };
 
-extern int DAT_011d8510;
-extern int DAT_011d8514;
+extern int g_iAttachedDistantBlockCount;
+extern int g_iDistantObjectBlockCount;
 
-struct FUN_006f5ca0_cls
+struct Attach_Class
 {
     unsigned int unk00;
     unsigned int m_04;
@@ -863,112 +868,112 @@ struct FUN_006f5ca0_cls
 };
 
 // @fnv 0x006f5ca0
-// src: COMMUNITY 0x006f5ca0
+// src: XBOX_RETAIL_PDB 0x006f5ca0
 // pdb: BGSDistantObjectBlock::Attach | BGSDistantObjectBlock.obj | retail, upstream name already matches, high
-void FUN_006f5ca0_cls::BGSDistantObjectBlock_Attach()
+void Attach_Class::BGSDistantObjectBlock_Attach()
 {
-    if (((C_00559450*)&m_04)->Modelloader_GetReferencedThis() == 0 && ((C_00559450*)&m_10)->Modelloader_GetReferencedThis() == 0)
+    if (((ImageSpaceManager*)&m_04)->Modelloader_GetReferencedThis() == 0 && ((ImageSpaceManager*)&m_10)->Modelloader_GetReferencedThis() == 0)
         return;
     if (m_21 == 0)
     {
-        ((FUN_006f60c0_shell*)this)->RunLoop();
-        if (((C_00559450*)&m_0c)->Modelloader_GetReferencedThis() != 0)
+        ((RunLoop_Class*)this)->RunLoop();
+        if (((ImageSpaceManager*)&m_0c)->Modelloader_GetReferencedThis() != 0)
         {
-            if (((C_00559450*)&m_08)->Modelloader_GetReferencedThis() != 0)
+            if (((ImageSpaceManager*)&m_08)->Modelloader_GetReferencedThis() != 0)
             {
-                ((C_004ea9c0*)((C_00559450*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
+                ((BGSTerrainManager_View*)((ImageSpaceManager*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
                     ->BGSTerrainManager_GetLODObjectRoot()
-                    ->V58(((C_009611e0*)((C_00559450*)&m_0c)->Modelloader_GetReferencedThis())->NiAVObject_GetParent());
-                ((C_004ea9c0*)((C_00559450*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
+                    ->V58(((NiAVObject_GetParent_Class*)((ImageSpaceManager*)&m_0c)->Modelloader_GetReferencedThis())->NiAVObject_GetParent());
+                ((BGSTerrainManager_View*)((ImageSpaceManager*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
                     ->BGSTerrainManager_GetLODObjectRoot()
-                    ->V55(((C_00559450*)&m_08)->Modelloader_GetReferencedThis(), 1);
+                    ->V55(((ImageSpaceManager*)&m_08)->Modelloader_GetReferencedThis(), 1);
             }
             else
             {
-                ((C_004ea9c0*)((C_00559450*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
+                ((BGSTerrainManager_View*)((ImageSpaceManager*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
                     ->BGSTerrainManager_GetLODObjectRoot()
-                    ->V58(((C_00559450*)&m_0c)->Modelloader_GetReferencedThis());
-                ((C_004ea9c0*)((C_00559450*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
+                    ->V58(((ImageSpaceManager*)&m_0c)->Modelloader_GetReferencedThis());
+                ((BGSTerrainManager_View*)((ImageSpaceManager*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
                     ->BGSTerrainManager_GetLODObjectRoot()
-                    ->V55(((C_00559450*)&m_04)->Modelloader_GetReferencedThis(), 1);
+                    ->V55(((ImageSpaceManager*)&m_04)->Modelloader_GetReferencedThis(), 1);
             }
         }
         else
         {
-            if (((C_00559450*)&m_08)->Modelloader_GetReferencedThis() != 0)
-                ((C_004ea9c0*)((C_00559450*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
+            if (((ImageSpaceManager*)&m_08)->Modelloader_GetReferencedThis() != 0)
+                ((BGSTerrainManager_View*)((ImageSpaceManager*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
                     ->BGSTerrainManager_GetLODObjectRoot()
-                    ->V55(((C_00559450*)&m_08)->Modelloader_GetReferencedThis(), 1);
-            else if (((C_00559450*)&m_04)->Modelloader_GetReferencedThis() != 0)
-                ((C_004ea9c0*)((C_00559450*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
+                    ->V55(((ImageSpaceManager*)&m_08)->Modelloader_GetReferencedThis(), 1);
+            else if (((ImageSpaceManager*)&m_04)->Modelloader_GetReferencedThis() != 0)
+                ((BGSTerrainManager_View*)((ImageSpaceManager*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
                     ->BGSTerrainManager_GetLODObjectRoot()
-                    ->V55(((C_00559450*)&m_04)->Modelloader_GetReferencedThis(), 1);
+                    ->V55(((ImageSpaceManager*)&m_04)->Modelloader_GetReferencedThis(), 1);
         }
-        if (((C_00559450*)&m_14)->Modelloader_GetReferencedThis() != 0)
+        if (((ImageSpaceManager*)&m_14)->Modelloader_GetReferencedThis() != 0)
         {
-            if (((C_00559450*)&m_10)->Modelloader_GetReferencedThis() != 0)
+            if (((ImageSpaceManager*)&m_10)->Modelloader_GetReferencedThis() != 0)
             {
-                ((C_004ea9c0*)((C_00559450*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
+                ((BGSTerrainManager_View*)((ImageSpaceManager*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
                     ->BGSTerrainManager_GetLODObjectRoot()
-                    ->V58(((C_00559450*)&m_14)->Modelloader_GetReferencedThis());
-                ((C_004ea9c0*)((C_00559450*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
+                    ->V58(((ImageSpaceManager*)&m_14)->Modelloader_GetReferencedThis());
+                ((BGSTerrainManager_View*)((ImageSpaceManager*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
                     ->BGSTerrainManager_GetLODObjectRoot()
-                    ->V55(((C_00559450*)&m_10)->Modelloader_GetReferencedThis(), 1);
+                    ->V55(((ImageSpaceManager*)&m_10)->Modelloader_GetReferencedThis(), 1);
             }
         }
-        else if (((C_00559450*)&m_10)->Modelloader_GetReferencedThis() != 0)
+        else if (((ImageSpaceManager*)&m_10)->Modelloader_GetReferencedThis() != 0)
         {
-            ((C_004ea9c0*)((C_00559450*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
+            ((BGSTerrainManager_View*)((ImageSpaceManager*)this)->Modelloader_GetReferencedThis()->Modelloader_GetReferencedThis())
                 ->BGSTerrainManager_GetLODObjectRoot()
-                ->V55(((C_00559450*)&m_10)->Modelloader_GetReferencedThis(), 1);
+                ->V55(((ImageSpaceManager*)&m_10)->Modelloader_GetReferencedThis(), 1);
         }
-        if (((FUN_006f6070_shell*)this)->GetByteAtOffset35())
+        if (((GetByteAtOffset35_Class*)this)->GetByteAtOffset35())
         {
-            if (((C_00559450*)&m_0c)->Modelloader_GetReferencedThis() != 0 || ((C_00559450*)&m_14)->Modelloader_GetReferencedThis() != 0)
-                DAT_011d8510 = DAT_011d8510 - 1;
-            if (((C_00559450*)&m_04)->Modelloader_GetReferencedThis() != 0 || ((C_00559450*)&m_10)->Modelloader_GetReferencedThis() != 0)
-                DAT_011d8514 = DAT_011d8514 + 1;
+            if (((ImageSpaceManager*)&m_0c)->Modelloader_GetReferencedThis() != 0 || ((ImageSpaceManager*)&m_14)->Modelloader_GetReferencedThis() != 0)
+                g_iAttachedDistantBlockCount = g_iAttachedDistantBlockCount - 1;
+            if (((ImageSpaceManager*)&m_04)->Modelloader_GetReferencedThis() != 0 || ((ImageSpaceManager*)&m_10)->Modelloader_GetReferencedThis() != 0)
+                g_iDistantObjectBlockCount = g_iDistantObjectBlockCount + 1;
         }
         else
         {
-            if (((C_00559450*)&m_0c)->Modelloader_GetReferencedThis() != 0 || ((C_00559450*)&m_14)->Modelloader_GetReferencedThis() != 0)
-                DAT_011d8514 = DAT_011d8514 - 1;
-            if (((C_00559450*)&m_04)->Modelloader_GetReferencedThis() != 0 || ((C_00559450*)&m_10)->Modelloader_GetReferencedThis() != 0)
-                DAT_011d8510 = DAT_011d8510 + 1;
+            if (((ImageSpaceManager*)&m_0c)->Modelloader_GetReferencedThis() != 0 || ((ImageSpaceManager*)&m_14)->Modelloader_GetReferencedThis() != 0)
+                g_iDistantObjectBlockCount = g_iDistantObjectBlockCount - 1;
+            if (((ImageSpaceManager*)&m_04)->Modelloader_GetReferencedThis() != 0 || ((ImageSpaceManager*)&m_10)->Modelloader_GetReferencedThis() != 0)
+                g_iAttachedDistantBlockCount = g_iAttachedDistantBlockCount + 1;
         }
-        ((C_006f66e0*)this)->UpdateMenuNodes();
-        if (((C_00559450*)&m_04)->Modelloader_GetReferencedThis() != 0 || ((C_00559450*)&m_10)->Modelloader_GetReferencedThis() != 0)
+        ((BGSDistantObjectBlock_View*)this)->UpdateMenuNodes();
+        if (((ImageSpaceManager*)&m_04)->Modelloader_GetReferencedThis() != 0 || ((ImageSpaceManager*)&m_10)->Modelloader_GetReferencedThis() != 0)
         {
-            if (!((FUN_006f6100_shell*)this)->IsInCellList())
-                ((C_006f6090*)this)->AddSelfToGlobalList();
+            if (!((IsInCellList_Class*)this)->IsInCellList())
+                ((AddSelfToGlobalList_Class*)this)->AddSelfToGlobalList();
         }
-        ((C_0066b0d0*)&m_0c)->FUN_0066b0d0(0);
-        ((C_0066b0d0*)&m_14)->FUN_0066b0d0(0);
+        ((Reset_Class*)&m_0c)->Reset_Class_0066b0d0(0);
+        ((Reset_Class*)&m_14)->Reset_Class_0066b0d0(0);
         m_21 = 1;
     }
 }
 
-// FUN_006f6250: __thiscall (this in ecx), callee pops 4 bytes (1 stack parameter)
-struct FUN_006e5cc0_shell
+// BGSDistantObjectBlockLoadTask_GetWaterGeometry: __thiscall (this in ecx), callee pops 4 bytes (1 stack parameter)
+struct Assign_Class
 {
-    void __thiscall FUN_006e5cc0(void* apObject);
+    void __thiscall Assign(void* apObject);
 };
 
 // The shared task header does not yet declare this one-argument member.
-struct FUN_006f6250_shell
+struct BGSDistantObjectBlockLoadTask_GetWaterGeometry_Class
 {
-    void BGSDistantObjectBlockLoadTask_GetWaterGeometry(FUN_006e5cc0_shell* apObject);
+    void BGSDistantObjectBlockLoadTask_GetWaterGeometry(Assign_Class* apObject);
 };
 
 // @fnv 0x006f6250
 // src: COMMUNITY 0x006f6250
-void FUN_006f6250_shell::BGSDistantObjectBlockLoadTask_GetWaterGeometry(FUN_006e5cc0_shell* apObject)
+void BGSDistantObjectBlockLoadTask_GetWaterGeometry_Class::BGSDistantObjectBlockLoadTask_GetWaterGeometry(Assign_Class* apObject)
 {
-    apObject->FUN_006e5cc0((void*)((char*)this + 0x4c));
+    apObject->Assign((void*)((char*)this + 0x4c));
 }
 
-namespace fnv_006f6270 {
-extern char str_0106da18[];
+namespace fnv_BGSDistantObjectBlock_CreateApocalypseTask {
+extern char str_DFallout3PlatformsCommonCodeFallout[];
 
 struct VObj
 {
@@ -983,15 +988,15 @@ struct VObj
     virtual void V8();
 };
 
-struct FUN_006e5cc0_shell
+struct Assign_Class
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    void FUN_006e5cc0(void* p);
+    void Assign(void* p);
 };
 
-struct FUN_00559450_shell
+struct RenderEffect_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -999,20 +1004,20 @@ struct FUN_00559450_shell
     void AssignTaskReference(BGSDistantObjectBlockLoadTask* p);
 };
 
-struct FUN_00404ee0_shell
+struct AutoMemContext_Class
 {
-    void FUN_00404eb0(unsigned int a, int b, const char* c, unsigned int d);
-    void FUN_00404ee0();
+    void AutoMemContext_View(unsigned int a, int b, const char* c, unsigned int d);
+    void AutoMemContext_Destruct();
 };
 
-struct ScopeLock : FUN_00404ee0_shell
+struct ScopeLock : AutoMemContext_Class
 {
-    void FUN_00404eb0_unused();
+    void AutoMemContext_Construct_unused();
     unsigned int unk00;
     ScopeLock(unsigned int memContext, int overridable, const char* c, unsigned int aiLine);
     __forceinline ~ScopeLock()
     {
-        FUN_00404ee0();
+        AutoMemContext_Destruct();
     }
 };
 
@@ -1022,8 +1027,8 @@ struct BlockLoader
     unsigned int unk00;
     unsigned int m_04;
     unsigned int unk08;
-    FUN_006e5cc0_shell m_0c;
-    FUN_00559450_shell m_18;
+    Assign_Class m_0c;
+    RenderEffect_Class m_18;
     unsigned char m_20;
     unsigned char m_21;
 
@@ -1034,23 +1039,23 @@ struct BlockLoader
 // src: COMMUNITY 0x006f6270
 void BlockLoader::BGSDistantObjectBlock_CreateApocalypseTask(void* apOutput, void* apWorld, short asX, short asY)
 {
-    ScopeLock lock(0x24, 1, str_0106da18, 0x240);
-    m_0c.FUN_006e5cc0(&m_04);
+    ScopeLock lock(0x24, 1, str_DFallout3PlatformsCommonCodeFallout, 0x240);
+    m_0c.Assign(&m_04);
     m_18.AssignTaskReference(new BGSDistantObjectBlockLoadTask(this, apOutput, asX, asY, apWorld, 1, 1, 0));
     m_18.Modelloader_GetReferencedThis()->V8();
     m_20 = 0;
     m_21 = 0;
 }
-}  // namespace fnv_006f6270
+}  // namespace fnv_BGSDistantObjectBlock_CreateApocalypseTask
 
-struct S_006f6370_AutoMem
+struct ResetAndCreateTask_AutoMem
 {
     int unk00;
-    S_006f6370_AutoMem(int memContext, bool overridable, const char* file, int aiLine);
-    ~S_006f6370_AutoMem();
+    ResetAndCreateTask_AutoMem(int memContext, bool overridable, const char* file, int aiLine);
+    ~ResetAndCreateTask_AutoMem();
 };
 
-struct S_006f6370_Obj
+struct ResetAndCreateTask_Class
 {
     virtual void vf00();
     virtual void vf04();
@@ -1063,41 +1068,41 @@ struct S_006f6370_Obj
     virtual void vf20();
 };
 
-struct S_006f6370_Ptr
+struct ResetAndCreateTask_Ptr
 {
-    S_006f6370_Obj* unk00;
-    operator S_006f6370_Obj*() const;
-    S_006f6370_Obj* operator->() const;
-    S_006f6370_Ptr& operator=(const S_006f6370_Ptr& other);
-    S_006f6370_Ptr& operator=(S_006f6370_Obj* p);
+    ResetAndCreateTask_Class* unk00;
+    operator ResetAndCreateTask_Class*() const;
+    ResetAndCreateTask_Class* operator->() const;
+    ResetAndCreateTask_Ptr& operator=(const ResetAndCreateTask_Ptr& other);
+    ResetAndCreateTask_Ptr& operator=(ResetAndCreateTask_Class* p);
 };
 
-struct S_006f6370_Mgr;
+struct ResetAndCreateTask_Mgr;
 
 
-struct S_006f6370_Streamer
+struct BSTaskManager___int64_Streamer
 {
-    void BSTaskManager_CancelTask(S_006f6370_Obj* apTask, int apTaskOwner);
+    void BSTaskManager_CancelTask(ResetAndCreateTask_Class* apTask, int apTaskOwner);
 };
 
-struct S_006f6370_Player
+struct ResetAndCreateTask_Player
 {
     unsigned char GetByteAtOffset();
 };
 
-extern S_006f6370_Streamer* DAT_01202d98;
-extern S_006f6370_Player* DAT_011dea3c;
+extern BSTaskManager___int64_Streamer* reloadAudio_01202d98;
+extern ResetAndCreateTask_Player* g_thePlayer_011dea3c_2;
 
-struct S_006f6370_Mgr
+struct ResetAndCreateTask_Mgr
 {
     int unk00;
-    S_006f6370_Ptr unk04;
+    ResetAndCreateTask_Ptr unk04;
     int unk08;
-    S_006f6370_Ptr unk0c;
-    S_006f6370_Ptr unk10;
-    S_006f6370_Ptr unk14;
-    S_006f6370_Ptr unk18;
-    S_006f6370_Ptr unk1c;
+    ResetAndCreateTask_Ptr unk0c;
+    ResetAndCreateTask_Ptr unk10;
+    ResetAndCreateTask_Ptr unk14;
+    ResetAndCreateTask_Ptr unk18;
+    ResetAndCreateTask_Ptr unk1c;
     unsigned char unk20;
     unsigned char unk21;
     unsigned char unk22;
@@ -1108,9 +1113,9 @@ struct S_006f6370_Mgr
 };
 
 // @fnv 0x006f6370
-void S_006f6370_Mgr::ResetAndCreateTask(TESWorldSpace* world, int level, short x, short y)
+void ResetAndCreateTask_Mgr::ResetAndCreateTask(TESWorldSpace* world, int level, short x, short y)
 {
-    S_006f6370_AutoMem ctx(
+    ResetAndCreateTask_AutoMem ctx(
         0x24, true,
         "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\Distant Terrain System\\BGSDistantObjectBlock.cpp",
         0x250);
@@ -1118,15 +1123,15 @@ void S_006f6370_Mgr::ResetAndCreateTask(TESWorldSpace* world, int level, short x
     unk14 = unk10;
     if (unk18)
     {
-        DAT_01202d98->BSTaskManager_CancelTask(unk18, 0);
+        reloadAudio_01202d98->BSTaskManager_CancelTask(unk18, 0);
         unk18 = 0;
     }
     if (unk1c)
     {
-        DAT_01202d98->BSTaskManager_CancelTask(unk1c, 0);
+        reloadAudio_01202d98->BSTaskManager_CancelTask(unk1c, 0);
         unk1c = 0;
     }
-    unk18 = (S_006f6370_Obj*)new BGSDistantObjectBlockLoadTask(this, world, x, y, (void*)level, DAT_011dea3c->GetByteAtOffset(), 0, 0);
+    unk18 = (ResetAndCreateTask_Class*)new BGSDistantObjectBlockLoadTask(this, world, x, y, (void*)level, g_thePlayer_011dea3c_2->GetByteAtOffset(), 0, 0);
     unk28 = 0;
     unk18->vf20();
     unk20 = 0;
@@ -1135,8 +1140,8 @@ void S_006f6370_Mgr::ResetAndCreateTask(TESWorldSpace* world, int level, short x
     unk22 = 0;
 }
 
-namespace fnv_006f6540 {
-extern char str_0106da18[];
+namespace fnv_SwitchToHigh {
+extern char str_DFallout3PlatformsCommonCodeFallout[];
 
 struct VObj
 {
@@ -1151,15 +1156,15 @@ struct VObj
     virtual void V8();
 };
 
-struct FUN_006e5cc0_shell
+struct Assign_Class
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    void FUN_006e5cc0(void* p);
+    void Assign(void* p);
 };
 
-struct FUN_00559450_shell
+struct RenderEffect_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1167,32 +1172,32 @@ struct FUN_00559450_shell
     void AssignTaskReference(BGSDistantObjectBlockLoadTask* p);
 };
 
-struct FUN_00404ee0_shell
+struct AutoMemContext_Class
 {
-    void FUN_00404eb0(unsigned int a, int b, const char* c, unsigned int d);
-    void FUN_00404ee0();
+    void AutoMemContext_View(unsigned int a, int b, const char* c, unsigned int d);
+    void AutoMemContext_Destruct();
 };
 
-struct ScopeLock : FUN_00404ee0_shell
+struct ScopeLock : AutoMemContext_Class
 {
-    void FUN_00404eb0_unused();
+    void AutoMemContext_Construct_unused();
     unsigned int unk00;
     ScopeLock(unsigned int memContext, int overridable, const char* c, unsigned int aiLine);
     __forceinline ~ScopeLock()
     {
-        FUN_00404ee0();
+        AutoMemContext_Destruct();
     }
 };
 
 
 
-struct FUN_0044ac40_owner
+struct BSTaskManager___int64_owner
 {
     void BSTaskManager_CancelTask(VObj* apTask, int apTaskOwner);
 };
-extern FUN_0044ac40_owner* DAT_01202d98;
+extern BSTaskManager___int64_owner* reloadAudio_01202d98;
 
-struct FUN_006f6540_cls
+struct SwitchToHigh_Class
 {
     unsigned int unk00;
     unsigned int m_04;
@@ -1213,34 +1218,34 @@ struct FUN_006f6540_cls
 };
 
 // @fnv 0x006f6540
-// src: COMMUNITY 0x006f6540
+// src: XBOX_RETAIL_PDB 0x006f6540
 // pdb: BGSDistantObjectBlock::SwitchToHigh | BGSDistantObjectBlock.obj | retail, upstream name already matches, high
 // pdb params: apWorld, aiLevel, asCellX, asCellY
 // pdb locals: tempMemContext
-void FUN_006f6540_cls::BGSDistantObjectBlock_SwitchToHigh(void* apOutput, void* aiLevel, short asCellX, short asCellY)
+void SwitchToHigh_Class::BGSDistantObjectBlock_SwitchToHigh(void* apOutput, void* aiLevel, short asCellX, short asCellY)
 {
-    ScopeLock lock(0x24, 1, str_0106da18, 0x272);
-    ((FUN_006e5cc0_shell*)&unk0C)->FUN_006e5cc0(&m_04);
-    ((FUN_006e5cc0_shell*)&unk14)->FUN_006e5cc0(&unk10);
-    if (((FUN_00559450_shell*)&unk18)->Modelloader_GetReferencedThis())
+    ScopeLock lock(0x24, 1, str_DFallout3PlatformsCommonCodeFallout, 0x272);
+    ((Assign_Class*)&unk0C)->Assign(&m_04);
+    ((Assign_Class*)&unk14)->Assign(&unk10);
+    if (((RenderEffect_Class*)&unk18)->Modelloader_GetReferencedThis())
     {
-        DAT_01202d98->BSTaskManager_CancelTask(((FUN_00559450_shell*)&unk18)->Modelloader_GetReferencedThis(), 0);
-        ((FUN_00559450_shell*)&unk18)->AssignTaskReference(0);
+        reloadAudio_01202d98->BSTaskManager_CancelTask(((RenderEffect_Class*)&unk18)->Modelloader_GetReferencedThis(), 0);
+        ((RenderEffect_Class*)&unk18)->AssignTaskReference(0);
     }
-    if (((FUN_00559450_shell*)&unk1C)->Modelloader_GetReferencedThis())
+    if (((RenderEffect_Class*)&unk1C)->Modelloader_GetReferencedThis())
     {
-        DAT_01202d98->BSTaskManager_CancelTask(((FUN_00559450_shell*)&unk1C)->Modelloader_GetReferencedThis(), 0);
-        ((FUN_00559450_shell*)&unk1C)->AssignTaskReference(0);
+        reloadAudio_01202d98->BSTaskManager_CancelTask(((RenderEffect_Class*)&unk1C)->Modelloader_GetReferencedThis(), 0);
+        ((RenderEffect_Class*)&unk1C)->AssignTaskReference(0);
     }
-    ((FUN_00559450_shell*)&unk18)->AssignTaskReference(new BGSDistantObjectBlockLoadTask(this, apOutput, asCellX, asCellY, aiLevel, 0, 1, 0));
+    ((RenderEffect_Class*)&unk18)->AssignTaskReference(new BGSDistantObjectBlockLoadTask(this, apOutput, asCellX, asCellY, aiLevel, 0, 1, 0));
     m_28 = 0;
-    ((FUN_00559450_shell*)&unk18)->Modelloader_GetReferencedThis()->V8();
+    ((RenderEffect_Class*)&unk18)->Modelloader_GetReferencedThis()->V8();
     m_20 = 0;
     m_21 = 0;
     m_23 = 1;
     m_22 = 0;
 }
-}  // namespace fnv_006f6540
+}  // namespace fnv_SwitchToHigh
 
 void* __cdecl Object_DispatchCommandFour(unsigned int uiSize);
 void __cdecl MmFree(void* pvMem);
@@ -1297,7 +1302,7 @@ struct MmTexturing
 
     virtual MmTexturing* Clone(MmNode* pkNode, int a2, int a3);
     void BSShaderProperty_SetFlag(int aiFlag, int abSetFlag);
-    void* FUN_006286d0();
+    void* GetThreshold();
 };
 
 struct MmAlpha
@@ -1312,7 +1317,7 @@ struct MmAlpha
         MmFree(pvMem);
     }
     int unk00[7];
-    void FUN_004393c0(int bAlpha);
+    void SetAlphaTesting(int bAlpha);
     void NiAlphaProperty_SetAlphaBlending(int i);
     void NiAlphaProperty_SetTestRef(int i);
     void NiAlphaProperty_SetTestMode(int eTestFunc);
@@ -1321,8 +1326,8 @@ struct MmAlpha
 struct MmWorldBound
 {
     void SetByteAtOffset38(int i);
-    void FUN_00a67050(int i);
-    void FUN_004410f0(int i);
+    void NiGeometryData_SetConsistency(int i);
+    void SetCompressFlags_004410f0(int i);
 };
 
 struct MmUpdater
@@ -1478,8 +1483,8 @@ struct MmNode
 {
     void NiAVObject_RemoveProperty(int iType);
     void NiAVObject_AttachProperty(void* pkProperty);
-    MmTexturing* FUN_00a59d30(void* pkType);
-    void FUN_00874460(void* pkData);
+    MmTexturing* NiAVObject_GetProperty(void* pkType);
+    void SetCompoundFrustum_00874460(void* pkData);
     void UpdateProperties();
     void NiAVObject_Update(MmTransform* pkTransform);
     MmWorldBound* NiGeometry_GetModelData();
@@ -1515,6 +1520,7 @@ struct MenuModelImpl
 };
 
 // @fnv 0x006f66e0
+// src: XBOX_DEBUG_PDB 0x006f66e0
 // pdb: BGSDistantObjectBlock::Prepare | BGSDistantObjectBlock.obj | debug, object-file gap fill, medium
 // pdb locals: bprepare, bprepareStinger, pnewbssprop, palpha, pshadeProp, foo
 void MenuModelImpl::UpdateMenuNodes()
@@ -1527,12 +1533,12 @@ void MenuModelImpl::UpdateMenuNodes()
     {
         m_spNodeA.Modelloader_GetReferencedThis()->NiAVObject_RemoveProperty(MagicSystem_CheckEffectFlares());
         MmAlpha* pkAlphaPtr = new MmAlpha;
-        pkAlphaPtr->FUN_004393c0(1);
+        pkAlphaPtr->SetAlphaTesting(1);
         pkAlphaPtr->NiAlphaProperty_SetAlphaBlending(0);
         pkAlphaPtr->NiAlphaProperty_SetTestRef(0x80);
         pkAlphaPtr->NiAlphaProperty_SetTestMode(4);
         m_spNodeA.Modelloader_GetReferencedThis()->NiAVObject_AttachProperty(pkAlphaPtr);
-        MmTexturing* pkTexX = m_spNodeA.Modelloader_GetReferencedThis()->FUN_00a59d30(NiShadeProperty_GetType());
+        MmTexturing* pkTexX = m_spNodeA.Modelloader_GetReferencedThis()->NiAVObject_GetProperty(NiShadeProperty_GetType());
         pkTexX->BSShaderProperty_SetFlag(0x22, 1);
         pkTexX->BSShaderProperty_SetFlag(0x21, 0);
         pkTexX->BSShaderProperty_SetFlag(0, 0);
@@ -1543,14 +1549,14 @@ void MenuModelImpl::UpdateMenuNodes()
             pkTexX = pkCloneTmp2;
             m_spNodeA.Modelloader_GetReferencedThis()->NiAVObject_AttachProperty(pkTexX);
         }
-        m_spNodeA.Modelloader_GetReferencedThis()->FUN_00874460(BSShaderManager_GetShader(pkTexX->FUN_006286d0()));
+        m_spNodeA.Modelloader_GetReferencedThis()->SetCompoundFrustum_00874460(BSShaderManager_GetShader(pkTexX->GetThreshold()));
         MmTransform kTransformTmp(0.0f, 0, 0);
         m_spNodeA.Modelloader_GetReferencedThis()->UpdateProperties();
         m_spNodeA.Modelloader_GetReferencedThis()->NiAVObject_Update(&kTransformTmp);
         m_pkOwnerManager->BGSTerrainNode_UpdateBlockVisibility(0);
         m_spNodeA.Modelloader_GetReferencedThis()->NiGeometry_GetModelData()->SetByteAtOffset38(0);
-        m_spNodeA.Modelloader_GetReferencedThis()->NiGeometry_GetModelData()->FUN_00a67050(0x4000);
-        m_spNodeA.Modelloader_GetReferencedThis()->NiGeometry_GetModelData()->FUN_004410f0(1);
+        m_spNodeA.Modelloader_GetReferencedThis()->NiGeometry_GetModelData()->NiGeometryData_SetConsistency(0x4000);
+        m_spNodeA.Modelloader_GetReferencedThis()->NiGeometry_GetModelData()->SetCompressFlags_004410f0(1);
         NiXenonRenderer_GetRenderer()->Add(m_spNodeA.Modelloader_GetReferencedThis(), 0, 0,
                             m_spNodeA.Modelloader_GetReferencedThis()->CombatController_GetTarget()->Register(m_spNodeA.Modelloader_GetReferencedThis(), pkTexX));
         NiXenonRenderer_GetRenderer()->NiDX9Renderer_PerformPrecache();
@@ -1564,7 +1570,7 @@ void MenuModelImpl::UpdateMenuNodes()
     }
 }
 
-namespace fnv_006f6a90 {
+namespace fnv_PrepareStingerObject {
 struct GtPoint3
 {
     float x, y, z;
@@ -1590,8 +1596,8 @@ struct GtNode : GtAVObject
 struct GtFlags
 {
     void SetByteAtOffset38(int i);
-    void FUN_00a67050(int i);
-    void FUN_004410f0(int i);
+    void NiGeometryData_SetConsistency(int i);
+    void SetCompressFlags_004410f0(int i);
 };
 struct GtProperty
 {
@@ -1599,7 +1605,7 @@ struct GtProperty
     static void* operator new(unsigned int uiSize);
     static void operator delete(void*, unsigned int);
     GtProperty();
-    void FUN_004393c0(int bAlpha);
+    void SetAlphaTesting(int bAlpha);
     void NiAlphaProperty_SetAlphaBlending(int i);
     void NiAlphaProperty_SetTestRef(int i);
     void NiAlphaProperty_SetTestMode(int eTestFunc);
@@ -1653,14 +1659,14 @@ struct GtShaderProp
 
     virtual GtShaderProp* FUN_vb0(GtGeometry* pkGeomA, int i, int j);
     void BSShaderProperty_SetFlag(int aiFlag, int abSetFlag);
-    int FUN_006286d0();
+    int GetThreshold();
 };
 struct GtGeometry : GtAVObject
 {
-    GtShaderProp* FUN_00a59d30(int iType);
+    GtShaderProp* NiAVObject_GetProperty(int iType);
     void NiAVObject_RemoveProperty(int iType);
     void NiAVObject_AttachProperty(void* pkProperty);
-    void FUN_00874460(int i);
+    void SetCompoundFrustum_00874460(int i);
     void UpdateProperties();
     void NiAVObject_Update(GtPoint3* pkPt);
     GtFlags* NiGeometry_GetModelData();
@@ -1812,17 +1818,18 @@ int __cdecl MagicSystem_CheckEffectFlares();
 int __cdecl BSShaderManager_GetShader(int aiShaderIndex);
 GtAccum* __cdecl NiXenonRenderer_GetRenderer();
 
-struct FUN_006f6a90_Owner
+struct BGSDistantObjectBlock_Owner
 {
     GtOwner* m_pkOwnerManager;
     void ApplyShaderSetup(GtAVObject* pkObject);
 };
 
 // @fnv 0x006f6a90
+// src: XBOX_DEBUG_PDB 0x006f6a90
 // pdb: BGSDistantObjectBlock::PrepareStingerObject | BGSDistantObjectBlock.obj | debug, object-file gap fill, medium
 // pdb params: apGeom
 // pdb locals: pNode, child_iter, pLightProp, palpha, pGeom, pshadeProp, foo, pnewbssprop
-void FUN_006f6a90_Owner::ApplyShaderSetup(GtAVObject* pkObject)
+void BGSDistantObjectBlock_Owner::ApplyShaderSetup(GtAVObject* pkObject)
 {
     if (!pkObject)
         return;
@@ -1835,11 +1842,11 @@ void FUN_006f6a90_Owner::ApplyShaderSetup(GtAVObject* pkObject)
     else
     {
         GtGeometry* pkGeomA = pkObject->IsGeometry();
-        GtShaderProp* kPkOld = pkGeomA->FUN_00a59d30(NiShadeProperty_GetType());
-        GtShaderProp* pkShaderZ = pkGeomA->FUN_00a59d30(NiShadeProperty_GetType());
+        GtShaderProp* kPkOld = pkGeomA->NiAVObject_GetProperty(NiShadeProperty_GetType());
+        GtShaderProp* pkShaderZ = pkGeomA->NiAVObject_GetProperty(NiShadeProperty_GetType());
         pkGeomA->NiAVObject_RemoveProperty(MagicSystem_CheckEffectFlares());
         GtProperty* pkPropW = new GtProperty;
-        pkPropW->FUN_004393c0(1);
+        pkPropW->SetAlphaTesting(1);
         pkPropW->NiAlphaProperty_SetAlphaBlending(0);
         pkPropW->NiAlphaProperty_SetTestRef(0x80);
         pkPropW->NiAlphaProperty_SetTestMode(4);
@@ -1853,33 +1860,34 @@ void FUN_006f6a90_Owner::ApplyShaderSetup(GtAVObject* pkObject)
             pkShaderZ = pkNewVal2;
             pkGeomA->NiAVObject_AttachProperty(pkShaderZ);
         }
-        pkGeomA->FUN_00874460(BSShaderManager_GetShader(pkShaderZ->FUN_006286d0()));
+        pkGeomA->SetCompoundFrustum_00874460(BSShaderManager_GetShader(pkShaderZ->GetThreshold()));
         GtPoint3 kZeroWork(0.0f, 0, 0);
         pkGeomA->UpdateProperties();
         pkGeomA->NiAVObject_Update(&kZeroWork);
         m_pkOwnerManager->BGSTerrainNode_UpdateBlockVisibility(0);
         pkGeomA->NiGeometry_GetModelData()->SetByteAtOffset38(0);
-        pkGeomA->NiGeometry_GetModelData()->FUN_00a67050(0x4000);
-        pkGeomA->NiGeometry_GetModelData()->FUN_004410f0(1);
+        pkGeomA->NiGeometry_GetModelData()->NiGeometryData_SetConsistency(0x4000);
+        pkGeomA->NiGeometry_GetModelData()->SetCompressFlags_004410f0(1);
         NiXenonRenderer_GetRenderer()->FUN_vec(pkGeomA, 0, 0, pkGeomA->CombatController_GetTarget()->FUN_v118(pkGeomA, pkShaderZ));
     }
 }
-}  // namespace fnv_006f6a90
+}  // namespace fnv_PrepareStingerObject
 
 struct TaskPlayer
 {
     bool GetByteAtOffset();
 };
-extern TaskPlayer* g_thePlayer_011dea3c;
+extern TaskPlayer* g_thePlayer_g_thePlayer;
 
 void __cdecl BGSDistantObjectBlock_BuildBlockFileNameHighPriority(char* pcPath, int iWorld, int iLevel, unsigned short usX, unsigned short usY);
 void __cdecl BGSDistantObjectBlock_BuildBlockFileName(char* pcPath, int iWorld, int iLevel, unsigned short usX, unsigned short usY);
 void __cdecl BGSDistantObjectBlock_BuildBlockFileNamePA(char* pcPath, int iWorld, int iLevel, unsigned short usX, unsigned short usY);
 void __cdecl BGSDistantObjectBlock_BuildStingerBlockFileNameHighPriority(char* pcPath, int iWorld, int iLevel, unsigned short usX, unsigned short usY);
 void __cdecl BGSDistantObjectBlock_BuildStingerBlockFileName(char* pcPath, int iWorld, int iLevel, unsigned short usX, unsigned short usY);
-int __cdecl FUN_00456a20(const char* apName, int apFilePath, int aiFlags, int aiArchiveType);
+int __cdecl FileFinder_Exist(const char* apName, int apFilePath, int aiFlags, int aiArchiveType);
 
 // @fnv 0x006f6d10
+// src: XBOX_RETAIL_PDB 0x006f6d10
 // pdb: BGSDistantObjectBlockLoadTask::BGSDistantObjectBlockLoadTask | BGSDistantObjectBlock.obj | retail, upstream name already matches, high
 // pdb params: apBlock, apWorld, aiX, aiY, aiLevel, abPostApocalypse, abHighPriority, abStingerVersion
 // pdb locals: pmeshFileName
@@ -1890,7 +1898,7 @@ BGSDistantObjectBlockLoadTask::BGSDistantObjectBlockLoadTask(int apBlock, int ap
     char acPath[0x104];
     if (!abStingerVersion)
     {
-        if (!abPostApocalypse && !g_thePlayer_011dea3c->GetByteAtOffset())
+        if (!abPostApocalypse && !g_thePlayer_g_thePlayer->GetByteAtOffset())
         {
             if (abHighPriority)
                 BGSDistantObjectBlock_BuildBlockFileNameHighPriority(acPath, (int)pWorldSpace, aiLevel, (unsigned short)aiX, (unsigned short)aiY);
@@ -1906,7 +1914,7 @@ BGSDistantObjectBlockLoadTask::BGSDistantObjectBlockLoadTask(int apBlock, int ap
             else
             {
                 BGSDistantObjectBlock_BuildBlockFileNamePA(acPath, (int)pWorldSpace, aiLevel, (unsigned short)aiX, (unsigned short)aiY);
-                if (!FUN_00456a20(acPath, 0, 0, -1))
+                if (!FileFinder_Exist(acPath, 0, 0, -1))
                     BGSDistantObjectBlock_BuildBlockFileName(acPath, (int)pWorldSpace, aiLevel, (unsigned short)aiX, (unsigned short)aiY);
             }
         }
@@ -1918,7 +1926,7 @@ BGSDistantObjectBlockLoadTask::BGSDistantObjectBlockLoadTask(int apBlock, int ap
         else
             BGSDistantObjectBlock_BuildStingerBlockFileName(acPath, (int)pWorldSpace, aiLevel, (unsigned short)aiX, (unsigned short)aiY);
     }
-    SetFileName_00c3cee0(acPath + 5);
+    QueuedFileEntry_SetFileName(acPath + 5);
     LookupFileEntryByArchive(0);
 }
 
@@ -1930,6 +1938,7 @@ struct F7070ModelLoader
 extern F7070ModelLoader* g_pModelLoader;
 
 // @fnv 0x006f7070
+// src: XBOX_RETAIL_PDB 0x006f7070
 // pdb: BGSDistantObjectBlockLoadTask::QueueMe | BGSDistantObjectBlock.obj | retail, vtable slot, high
 // pdb locals: pdiffuseTextureFileName, pnormalTextureFileName
 void BGSDistantObjectBlockLoadTask::QueueLODModelLoads()
@@ -1997,6 +2006,7 @@ struct FnvDistantBlock
 void __cdecl FNV_Warning(const char* apFormat, ...);
 
 // @fnv 0x006f73d0
+// src: XBOX_RETAIL_PDB 0x006f73d0
 // pdb: BGSDistantObjectBlockLoadTask::Finish | BGSDistantObjectBlock.obj | retail, vtable slot, high
 // pdb locals: pname
 void BGSDistantObjectBlockLoadTask::UpdateLoadingState()

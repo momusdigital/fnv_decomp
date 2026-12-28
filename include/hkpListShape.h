@@ -28,7 +28,7 @@ public:
 
     virtual int GetNumChildShapes() const;
     const hkpShape* getChildShapeInl(int i) const;
-    hkpListShape* FUN_00cf5640(const hkpShape* const*, int, int);
+    hkpListShape* ConstructListShape_Class(const hkpShape* const*, int, int);
 
     void InitializeChildShapes(const hkpShape* const* shapeArray, int numShapes,
                                const hkUint32_S* filterInfoArray = 0,

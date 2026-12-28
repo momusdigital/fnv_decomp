@@ -11,7 +11,7 @@ class TESFile;
 
 
 
-extern unsigned int DAT_0106b0dc;
+extern unsigned int BSSimpleArray_H_0EAA_vtable;
 
 // pdb: structure EdgeExtraInfo, size 0xc (here 0x4), 2 members
 class EdgeExtraInfo

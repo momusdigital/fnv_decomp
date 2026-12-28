@@ -9,7 +9,7 @@
 // Keep the original intrinsic representation: the SDK union's byte arrays
 // add /GS instrumentation with the original compiler.
 #define _INCLUDED_MM2
-// Exe 0x00d3b8e0 FUN_00d3b8e0: retain this LocalM128 view; the CRT type changes the matched code.
+// Exe 0x00d3b8e0 getClosestPointInternal: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef struct __declspec(intrin_type) __declspec(align(16)) { float x, y, z, w; } __m128, LocalM128;
 extern "C" LocalM128 _mm_load_ps(const float*);
@@ -55,7 +55,7 @@ struct Callback
     virtual void invoke(unsigned short, int);
 };
 
-struct FUN_00d3b3d0_Class
+struct hkpCapsuleCapsuleAgent_View
 {
     virtual void release(int);
     int unk04;
@@ -68,9 +68,10 @@ struct FUN_00d3b3d0_Class
 
 // Calls invoke on unk08 for each of the three IDs at unk0C unless it is 0xffff, then releases the object.
 // @fnv 0x00d3b3d0
+// src: XBOX_RETAIL_PDB 0x00d3b3d0
 // pdb: hkpCapsuleCapsuleAgent::cleanup | hkpCapsuleCapsuleAgent.obj | retail, vtable slot, high
 // pdb params: constraintOwner
-void FUN_00d3b3d0_Class::InvokeCallbacksAndRelease(int constraintOwner)
+void hkpCapsuleCapsuleAgent_View::InvokeCallbacksAndRelease(int constraintOwner)
 {
     unsigned short* id = &unk0C;
     int iRemaining = 3;
@@ -92,7 +93,7 @@ typedef void (__cdecl* HandlerFn)();
 void __cdecl hkpCapsuleCapsuleAgent_createCapsuleCapsuleAgent();
 void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations();
 void __cdecl staticGetClosestPoints();
-void __cdecl Object_ProcessEntries_00daf8e0();
+void __cdecl D41FD0StaticLinearCast_00daf8e0();
 
 struct HandlerSet {
     HandlerFn m_pfnFirst;
@@ -121,7 +122,7 @@ void __cdecl hkpCapsuleCapsuleAgent_registerAgent(Registry* dispatcher)
     kHandlers.m_pfnFirst = hkpCapsuleCapsuleAgent_createCapsuleCapsuleAgent;
     kHandlers.m_pfnSecond = hkpCapsuleCapsuleAgent_staticGetPenetrations;
     kHandlers.m_pfnThird = staticGetClosestPoints;
-    kHandlers.m_pfnFourth = Object_ProcessEntries_00daf8e0;
+    kHandlers.m_pfnFourth = D41FD0StaticLinearCast_00daf8e0;
 
     dispatcher->AppendRecordAndRegisterAgents(&kHandlers, 5, 5);
 }
@@ -165,9 +166,9 @@ struct BlendParameter {
 
 void __cdecl hkCollideCapsuleUtilClostestPointCapsVsCaps(const void* a, float fraction, const void* b, float weightA, float weightB, int cpoint);
 
-// Transforms each bone's two frameVectors by its matrix, then calls FUN_00cd6260 with the results, each bone's blend value and the parameter's fraction.
+// Transforms each bone's two frameVectors by its matrix, then calls hkCollideCapsuleUtilClostestPointCapsVsCaps with the results, each bone's blend value and the parameter's fraction.
 // @fnv 0x00d3b8e0
-// src: XBOX_PDB 0x00d3b8e0
+// src: XBOX_RETAIL_PDB 0x00d3b8e0
 // pdb: getClosestPointInternal | hkpCapsuleCapsuleAgent.obj | retail, object-file gap fill, high
 // pdb params: bodyA, bodyB, input, cpoint
 // pdb locals: pB, pA
@@ -451,9 +452,9 @@ struct CapsulePointTransforms {
     }
 };
 
-extern "C" unsigned long DAT_0126835c;
-extern "C" const char DAT_010d1074[];
-extern "C" const char DAT_010c41f8[];
+extern "C" unsigned long g_pMonitorStream_0126835c;
+extern "C" const char str_TtrcConvTransl[];
+extern "C" const char g_CFFCF0TimerEnd_010c41f8[];
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
 
@@ -463,7 +464,7 @@ extern "C" void _ReadWriteBarrier();
 struct TimerCommand_flat { const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1; };
 // A unit-local view: this part of the unit reads the stream through TlsGetValue rather than hkThreadLocalData.
 struct hkMonitorStream_tls : hkMonitorStream { static hkMonitorStream& getInstance(); };
-__forceinline hkMonitorStream& hkMonitorStream_tls::getInstance() { return *(hkMonitorStream*)TlsGetValue(DAT_0126835c); }
+__forceinline hkMonitorStream& hkMonitorStream_tls::getInstance() { return *(hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c); }
 
 static const char s_kEndTimer[] = "Et";
 static __forceinline void TimerMark(const char* name, volatile unsigned int& t)
@@ -485,7 +486,7 @@ extern "C" hkResult __cdecl hkCollideCapsuleUtilClostestPointCapsVsCaps(const Ca
 
 // Transforms two capsule endpoint pairs into world space, queries their contact point, and adds it to the collector on success.
 // @fnv 0x00d3baf0
-// src: HAVOK_SRC 0x00d3baf0
+// src: XBOX_RETAIL_PDB 0x00d3baf0
 // pdb: hkpCapsuleCapsuleAgent::getClosestPoints | hkpCapsuleCapsuleAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: event

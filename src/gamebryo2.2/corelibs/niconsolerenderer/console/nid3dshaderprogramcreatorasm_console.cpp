@@ -39,6 +39,7 @@ struct ShaderLoader
 
 // Resolves the shader path, assembles it with D3DXAssembleShaderFromFileA, copies the bytecode into a NiMalloc buffer, and logs errors on failure.
 // @fnv 0x00e97ea0
+// src: XBOX_RETAIL_PDB 0x00e97ea0
 // pdb: NiD3DShaderProgramCreatorAsm::LoadShaderCodeFromFile | NiD3DShaderProgramCreatorAsm_Xenon.obj | retail, string-set bridge, high
 // pdb params: pcFileName, pvCode, uiCodeSize, pvConstantData, uiConstantSize, bRecoverable
 // pdb locals: uiFlags, pkErrors, acShaderPath, eResult, pkCode, pcErr, pvBuff, uiLen
@@ -109,7 +110,7 @@ inline void Move266(void* d, const void* s, unsigned int n)
     memmove(d, s, n);
 }
 
-struct FUN_00e98080_shell
+struct NiD3DShaderProgramCreatorAsm
 {
     void* vtable;
     unsigned int flags;
@@ -119,11 +120,11 @@ struct FUN_00e98080_shell
 
 // Assembles source, logs failures, and copies successful output into a newly allocated buffer returned through data.
 // @fnv 0x00e98080
-// src: COMMUNITY 0x00e98080
+// src: XBOX_RETAIL_PDB 0x00e98080
 // pdb: NiD3DShaderProgramCreatorAsm::LoadShaderCodeFromBuffer | NiD3DShaderProgramCreatorAsm_Xenon.obj | retail, string-set bridge, high
 // pdb params: pvBuffer, uiBufferSize, pvCode, uiCodeSize, pvConstantData, uiConstantSize, bRecoverable
 // pdb locals: uiFlags, pkErrors, eResult, pkCode, pcErr, pvBuff, uiLen
-bool FUN_00e98080_shell::NiD3DShaderProgramCreatorAsm_LoadShaderCodeFromBuffer(const char* pvBuffer, unsigned int uiBufferSize, void** pvCode,
+bool NiD3DShaderProgramCreatorAsm::NiD3DShaderProgramCreatorAsm_LoadShaderCodeFromBuffer(const char* pvBuffer, unsigned int uiBufferSize, void** pvCode,
                                       unsigned int* uiCodeSize, void** pvConstantData, unsigned int* uiConstantSize,
                                       int bRecoverable)
 {

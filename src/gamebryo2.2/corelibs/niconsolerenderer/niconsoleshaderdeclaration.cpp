@@ -4,7 +4,7 @@
 #include "../../../../include/BSFadeNode.h"
 #include "../../../../include/NiRenderer.h"
 
-extern void* DAT_010ee70c;
+extern void* NiDX9ShaderDeclaration_vtable;
 
 struct NiD3DVertexDeclaration
 {
@@ -19,7 +19,7 @@ struct NiD3DVertexDeclaration
 };
 
 // @fnv 0x00e76700
-// src: COMMUNITY 0x00e76700
+// src: XBOX_RETAIL_PDB 0x00e76700
 // pdb: NiXenonShaderDeclaration::Create | NiXenonShaderDeclaration.obj | retail, call graph, medium
 // pdb params: pkRenderer, uiMaxStreamEntryCount, uiStreamCount
 // pdb locals: pkShaderDeclaration
@@ -33,7 +33,7 @@ NiD3DVertexDeclaration* NiDX9ShaderDeclaration_Create(NiRenderer* renderer, unsi
     if (pkShaderDeclaration)
     {
         pkShaderDeclaration->Construct();
-        *reinterpret_cast<void**>(pkShaderDeclaration) = &DAT_010ee70c;
+        *reinterpret_cast<void**>(pkShaderDeclaration) = &NiDX9ShaderDeclaration_vtable;
         *reinterpret_cast<void**>(reinterpret_cast<char*>(pkShaderDeclaration) + 0x2c) = 0;
         *reinterpret_cast<void**>(reinterpret_cast<char*>(pkShaderDeclaration) + 0x30) = 0;
         *reinterpret_cast<char*>(reinterpret_cast<char*>(pkShaderDeclaration) + 0x34) = 0;

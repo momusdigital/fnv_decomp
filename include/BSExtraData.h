@@ -8,7 +8,7 @@ public:
     virtual bool Compare(BSExtraData* extra);
 
     BSExtraData(unsigned char type);
-    void* __thiscall FUN_0040ecd0(unsigned int flags);
+    void* __thiscall BSExtraData_ScalarDeletingDestructor(unsigned int flags);
 
     unsigned char cEtype; // src: XBOX_RETAIL_PDB +0x4 (old: type)
     unsigned char unknown05;

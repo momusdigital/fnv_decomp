@@ -8,57 +8,57 @@
 
 // src/fallout_shared/havok/testraplistener.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/testraplistener.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_0062d2f0_shell
+struct GetOffset160_Class
 {
     void* GetOffset160();
 };
-extern int DAT_0104e328;
+extern int hkpCdBodyPairCollector_vtable;
 void* __cdecl _Deallocate(void*);
-extern int DAT_0104e3d0;
-struct FUN_0062d740_shell
+extern int hkpPhantomListener_vtable;
+struct ResetPhantomListenerVtable_Class
 {
     int m_field;
-    void UpdateFields_0062d740();
+    void ResetPhantomListenerVtable();
 };
-struct FUN_0062dee0_shell
+struct ContainsEntryWithFormID_Class
 {
     CombatWorldStateListNode* m_kNode;
-    bool ProcessEntries_0062dee0(int arg);
+    bool ContainsEntryWithFormID(int arg);
 };
-extern int DAT_0104e3f4;
-struct FUN_0062e040_shell
+extern int BSListBase_PAUTriggerEvent_TriggerEntry_vtable;
+struct ConstructTriggerEntryList_Class
 {
-    void SetVirtualTable_0062e040();
+    void ConstructTriggerEntryList();
 };
-struct FUN_0062c700_shell
+struct BSList_TriggerEntry_TriggerEvent
 {
-    void ForwardCall_0062c700();
+    void BSList_TriggerEntry_TriggerEvent_Destruct();
 };
-struct FUN_0062dfe0_shell
+struct BSPointerListBase_TriggerEntry_TriggerEvent_View
 {
-    void FUN_0062dfe0();
+    void BSPointerListBase_TriggerEntry_TriggerEvent();
 };
-struct FUN_0062d710_shell : FUN_0062d740_shell
+struct hkpPhantomListener_View : ResetPhantomListenerVtable_Class
 {
-    void* FUN_0062d710(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_0062e200_shell
+struct ScalarDeletingDestructor_Class
 {
-    void* FUN_0062e200(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-struct FUN_0062e230_shell
+struct hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_Class
 {
     void* hkArrayBase_hkpWorldRayCastOutput_hkArrayBase_hkpWorldRayCastOutput(unsigned int a, unsigned int b, unsigned int c);
     void* hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator(unsigned int a, unsigned int b, unsigned int c);
 };
 
-// Adjustor (this-adjusting) thunk for FUN_0062e3a0: "sub ecx, 0x1c; jmp FUN_0062d870".
+// Adjustor (this-adjusting) thunk for ForwardTrapPhantomListenerSlot0: "sub ecx, 0x1c; jmp ScalarDeletingDestructor".
 // PrimaryBase is the first base (vptr + six int fields = 0x1c bytes); SecondaryBase
 // declares the same virtual; Derived derives from both, redeclares the virtual and
 // defines only its constructor, so the compiler emits the adjusting thunk.
 struct PrimaryBase
 {
-    virtual void* FUN_0062e3a0(unsigned int flags);
+    virtual void* ForwardTrapPhantomListenerSlot0(unsigned int flags);
     int unk04;
     int unk08;
     int unk0C;
@@ -69,21 +69,22 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void* FUN_0062e3a0(unsigned int flags);
+    virtual void* ForwardTrapPhantomListenerSlot0(unsigned int flags);
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x0062e3a0
-    virtual void* FUN_0062e3a0(unsigned int flags);
+// src: GUESS 0x0062e3a0 (confidence: low)
+    virtual void* ForwardTrapPhantomListenerSlot0(unsigned int flags);
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_0062e3b0 {
-// Adjustor thunk for FUN_0062e3b0: "sub ecx, 8; jmp FUN_0062d870".
+namespace fnv_ForwardTrapEntityListenerSlot0 {
+// Adjustor thunk for ForwardTrapEntityListenerSlot0: "sub ecx, 8; jmp ScalarDeletingDestructor".
 //
 // MSVC emits a "this adjusting thunk" in the vtable of a class that inherits
 // the same virtual from two bases: the thunk converts the secondary base
@@ -97,34 +98,35 @@ namespace fnv_0062e3b0 {
 // vtables and the adjusting thunk.
 struct PrimaryBase
 {
-    virtual void FUN_0062e3b0();
+    virtual void ForwardTrapEntityListenerSlot0();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_0062e3b0();
+    virtual void ForwardTrapEntityListenerSlot0();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x0062e3b0
-    virtual void FUN_0062e3b0();
+// src: GUESS 0x0062e3b0 (confidence: low)
+    virtual void ForwardTrapEntityListenerSlot0();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_0062e3b0
+}  // namespace fnv_ForwardTrapEntityListenerSlot0
 
-namespace fnv_0062e3c0 {
-// sub ecx,0x14; jmp FUN_00dffb00
+namespace fnv_ForwardHavokTrapPhantomSlot0 {
+// sub ecx,0x14; jmp ScalarDeletingDestructor
 // MSVC adjustor thunk: a class derives from two bases that both declare the same
 // virtual, so the secondary base's vtable entry is an adjustor thunk that moves
 // `this` back by the size of the primary base (0x14 = vptr + four int fields).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_0062e3c0();
+    virtual void ForwardHavokTrapPhantomSlot0();
     int unk04;
     int unk08;
     int unk0C;
@@ -133,7 +135,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_0062e3c0();
+    virtual void ForwardHavokTrapPhantomSlot0();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -141,9 +143,9 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x0062e3c0
 // src: GUESS 0x0062e3c0 (confidence: low)
-    virtual void AdjustThisAndForward_0062e3c0();
+    virtual void ForwardHavokTrapPhantomSlot0();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_0062e3c0
+}  // namespace fnv_ForwardHavokTrapPhantomSlot0

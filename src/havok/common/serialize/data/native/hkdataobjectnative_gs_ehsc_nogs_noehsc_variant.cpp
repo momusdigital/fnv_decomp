@@ -23,18 +23,18 @@ inline AllocatorType& GetRouterHeap(hkMemoryRouter& router)
 // Unused declarations copied from the parent unit have been removed.
 
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
-struct FUN_00dbc640_class
+struct ScalarDeletingDestructor_Class
 {
     int m_00;
     unsigned short m_04;
 
-    void __thiscall FUN_00dbb3f0();
+    void __thiscall hkDataWorldNative_Destruct();
 
-    FUN_00dbc640_class* __thiscall FUN_00dbc640(int flags);
+    ScalarDeletingDestructor_Class* __thiscall ScalarDeletingDestructor(int flags);
 };
-FUN_00dbc640_class* FUN_00dbc640_class::FUN_00dbc640(int flags)
+ScalarDeletingDestructor_Class* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(int flags)
 {
-    this->FUN_00dbb3f0();
+    this->hkDataWorldNative_Destruct();
 
     if (flags & 1)
     {
@@ -58,13 +58,13 @@ inline void* __cdecl hkReferencedObject::operator new(std::size_t nbytes)
     return b;
 }
 
-extern const char str_010d64dc[];
-extern const char str_010d64d0[];
-extern const char str_010d64bc[];
-extern const char str_010d6394[];
-extern char DAT_010d6334[];
+extern const char str_IsNotRegisteredInTheProvided_010d64dc[];
+extern const char str_Class_010d64d0[];
+extern const char str_IgnoreObjectAt0x_010d64bc[];
+extern const char str_DataNativeHkDataObjectNativeCpp_010d6394[];
+extern char hkDataObjectNative_vtable[];
 
-struct S00dbb260_Rec
+struct hkNativeDataObjectImplCreate_Rec
 {
     int unk00;
     int unk04;
@@ -72,7 +72,7 @@ struct S00dbb260_Rec
     hkClass* unk0C;
 };
 
-struct S00dbb260_World
+struct hkNativeDataObjectImplCreate_World
 {
     virtual void vf00();
     virtual void vf04();
@@ -83,29 +83,29 @@ struct S00dbb260_World
     virtual void vf18();
     virtual void vf1C();
     virtual void vf20();
-    virtual S00dbb260_Rec* vf24(const char* name);
+    virtual hkNativeDataObjectImplCreate_Rec* vf24(const char* name);
 };
 
-struct S00dbb260_Result
+struct hkNativeDataObjectImplCreate_Result
 {
     int vt;
     unsigned short size;
     unsigned short unk06;
     int unk08;
     Pair sub;
-    S00dbb260_World* world;
+    hkNativeDataObjectImplCreate_World* world;
 };
 
 // @fnv 0x00dbb260
-// src: XBOX_PDB 0x00dbb260
+// src: XBOX_RETAIL_PDB 0x00dbb260
 // pdb: hkNativeDataObjectImplCreate | hkDataObjectNative.obj | retail, upstream name already matches, high
 // pdb params: v, w
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) S00dbb260_Result* hkNativeDataObjectImplCreate(Pair* v, S00dbb260_World* w)
+static __declspec(noinline) hkNativeDataObjectImplCreate_Result* hkNativeDataObjectImplCreate(Pair* v, hkNativeDataObjectImplCreate_World* w)
 {
     if (!!v->b)
     {
-        S00dbb260_Rec* a;
+        hkNativeDataObjectImplCreate_Rec* a;
         a = w->vf24(reinterpret_cast<hkClass*>(v->b)->getName());
         if ((bool)a)
         {
@@ -116,26 +116,26 @@ static __declspec(noinline) S00dbb260_Result* hkNativeDataObjectImplCreate(Pair*
             {
                 char j[0x200];
                 hkOstream writer(j, 0x200);
-                writer << str_010d64bc << reinterpret_cast<void*>(v->a) << str_010d64d0
-                       << reinterpret_cast<hkClass*>(v->b)->getName() << str_010d64dc;
-                hkError::s_instance->message(1, 0x1800473A, j, str_010d6394, 0x2C7);
+                writer << str_IgnoreObjectAt0x_010d64bc << reinterpret_cast<void*>(v->a) << str_Class_010d64d0
+                       << reinterpret_cast<hkClass*>(v->b)->getName() << str_IsNotRegisteredInTheProvided_010d64dc;
+                hkError::s_instance->message(1, 0x1800473A, j, str_DataNativeHkDataObjectNativeCpp_010d6394, 0x2C7);
             }
             v->a = 0;
             v->b = 0;
         }
     }
-    S00dbb260_Result* rec;
-    rec = (S00dbb260_Result*)GetRouterHeap<hkMemoryAllocator>(hkMemoryRouter_getInstance()).blockAlloc(0x18);
+    hkNativeDataObjectImplCreate_Result* rec;
+    rec = (hkNativeDataObjectImplCreate_Result*)GetRouterHeap<hkMemoryAllocator>(hkMemoryRouter_getInstance()).blockAlloc(0x18);
     rec->size = 0x18;
     rec->unk06 = 0;
     rec->unk08 = 0;
-    rec->vt = (int)DAT_010d6334;
+    rec->vt = (int)hkDataObjectNative_vtable;
     rec->sub.Imath_Vec2_int_Vec2_int(*v);
     rec->world = w;
     return rec;
 }
 
-S00dbb260_Result* S00dbb260_Entry(Pair* a, S00dbb260_World* w)
+hkNativeDataObjectImplCreate_Result* hkNativeDataObjectImplCreate_Entry(Pair* a, hkNativeDataObjectImplCreate_World* w)
 {
     return hkNativeDataObjectImplCreate(a, w);
 }
@@ -164,13 +164,13 @@ struct WorldDBC
     int unk08;
     hkClass* type;
 };
-extern const char DAT_010d6394[];
-extern const char DAT_010d63bc[];
-extern const char DAT_010d63f8[];
-extern const char DAT_010d6400[];
-extern const char DAT_010d64bc[];
-extern const char DAT_010d64d0[];
-extern const char DAT_010d64dc[];
+extern const char str_DataNativeHkDataObjectNativeCpp[];
+extern const char str_CouldNotFindTheMostDerivedClassFor[];
+extern const char str_At[];
+extern const char str_TheObjectIsReplacedWithHKNULL[];
+extern const char str_IgnoreObjectAt0x[];
+extern const char str_Class[];
+extern const char str_IsNotRegisteredInTheProvided[];
 
 struct ResultDBC
 {
@@ -193,8 +193,8 @@ static __declspec(noinline) ResultDBC getVariantWithMostDerivedClass(hkClass* kl
             {
                 char buffer[512];
                 hkOstream stream(buffer, 512);
-                stream << DAT_010d63bc << klass->getName() << DAT_010d63f8 << object << DAT_010d6400;
-                hkError::s_instance->message(1, 0x3476d70f, buffer, DAT_010d6394, 0x37);
+                stream << str_CouldNotFindTheMostDerivedClassFor << klass->getName() << str_At << object << str_TheObjectIsReplacedWithHKNULL;
+                hkError::s_instance->message(1, 0x3476d70f, buffer, str_DataNativeHkDataObjectNativeCpp, 0x37);
             }
         }
         else
@@ -229,9 +229,9 @@ static __declspec(noinline) NativeDBC* hkNativeDataObjectImplCreate(WorldDBC* v,
             {
                 char buffer[512];
                 hkOstream stream(buffer, 512);
-                stream << DAT_010d64bc << reinterpret_cast<void*>(w->a) << DAT_010d64d0
-                       << reinterpret_cast<hkClass*>(w->b)->getName() << DAT_010d64dc;
-                hkError::s_instance->message(1, 0x1800473a, buffer, DAT_010d6394, 0x2c7);
+                stream << str_IgnoreObjectAt0x << reinterpret_cast<void*>(w->a) << str_Class
+                       << reinterpret_cast<hkClass*>(w->b)->getName() << str_IsNotRegisteredInTheProvided;
+                hkError::s_instance->message(1, 0x1800473a, buffer, str_DataNativeHkDataObjectNativeCpp, 0x2c7);
             }
             w->a = 0;
             w->b = 0;
@@ -247,7 +247,7 @@ struct DescriptorDBC
     ClassLookupDBC* lookup;
 };
 // @fnv 0x00dbc000
-// src: XBOX_PDB 0x00dbc000
+// src: XBOX_RETAIL_PDB 0x00dbc000
 // pdb: hkDataArrayNative::asObject | hkDataObjectNative.obj | retail, upstream name already matches, high
 // pdb params: index
 // pdb locals: v

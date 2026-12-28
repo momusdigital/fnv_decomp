@@ -10,7 +10,7 @@ class B5F750Ref;
 class ArrowProjectile : public MobileObject
 {
 public:
-    int FUN_008ce390();
+    int GetAreaSound();
     ArrowRenderer* GetRenderer();
     B5F750Ref* GetAttachedRef();
     void Detach();

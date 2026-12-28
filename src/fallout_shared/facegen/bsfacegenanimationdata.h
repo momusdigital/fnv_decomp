@@ -39,6 +39,7 @@ float BSFaceGenAnimationData::GetExpressionWeight(BS_FACEGEN_EXPRESSION expressi
     return expression < BS_FACEGEN_EXPRESSION_BS_FG_EXPRESSION_COUNT ? reinterpret_cast<BSFaceGenKeyframeMultiple*>(reinterpret_cast<char*>(this) + 0x74)->BSFaceGenKeyframeMultiple_GetQuantity(expression) : 0.0f;
 }
 // @fnv 0x00649aa0
+// src: XBOX_DEBUG_PDB 0x00649aa0
 // pdb: BSFaceGenAnimationData::GetPhonemeValue | BSFaceGenAnimationData.obj | debug, object-file gap fill, medium
 // pdb params: aePhoneme
 float BSFaceGenAnimationData::GetPhonemeWeight(BS_FACEGEN_PHONEME phoneme)
@@ -46,6 +47,7 @@ float BSFaceGenAnimationData::GetPhonemeWeight(BS_FACEGEN_PHONEME phoneme)
     return phoneme < BS_FACEGEN_PHONEME_BS_FG_PHONEME_COUNT ? reinterpret_cast<BSFaceGenKeyframeMultiple*>(reinterpret_cast<char*>(this) + 0xDC)->BSFaceGenKeyframeMultiple_GetQuantity(phoneme) : 0.0f;
 }
 // @fnv 0x00649b10
+// src: XBOX_DEBUG_PDB 0x00649b10
 // pdb: BSFaceGenAnimationData::GetCustomMorphValue | BSFaceGenAnimationData.obj | debug, object-file gap fill, medium
 // pdb params: aeCustomMorph
 float BSFaceGenAnimationData::GetCustomMorphWeight(BS_FACEGEN_CUSTOM_MORPH morph)

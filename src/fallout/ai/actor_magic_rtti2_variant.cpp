@@ -9,13 +9,13 @@
 #include "../../../include/TESCreature.h"
 #include "../../../include/SettingT_GameSettingCollection_.h"
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting704;
+extern SettingT_GameSettingCollection_ fCombatGiantCreatureReachMult;
 
 struct ActorCreatureStandIn
 {
-    float FUN_0088b850();
+    float GetHandReach();
 // @fnv 0x008d4750
-// src: COMMUNITY 0x008d4750
+// src: XBOX_RETAIL_PDB 0x008d4750
 // pdb: Creature::GetReach | Creature.obj | retail, upstream name already matches, high
 // pdb locals: freach, pcreature
     float Creature_GetReach()
@@ -24,18 +24,18 @@ struct ActorCreatureStandIn
         TESCreature* p = dynamic_cast< ::TESCreature*>(((::Actor*)this)->GetActorBase());
         if (!p)
         {
-            j = FUN_0088b850();
+            j = GetHandReach();
         }
         else
         {
             j = (float)p->ShadowSceneNode_GetDisableLightUpdate();
             if (p->GetCreatureType() == 7)
             {
-                j *= originalRuntimeFloatSetting704.Float()->f;
+                j *= fCombatGiantCreatureReachMult.Float()->f;
             }
         }
         return j;
     }
 };
 
-float (ActorCreatureStandIn::*fnv_008d4750_entry)() = &ActorCreatureStandIn::Creature_GetReach;
+float (ActorCreatureStandIn::*fnv_GetReach_entry)() = &ActorCreatureStandIn::Creature_GetReach;

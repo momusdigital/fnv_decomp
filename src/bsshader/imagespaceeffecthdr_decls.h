@@ -77,11 +77,11 @@ inline ImageSpaceEffect* ImageSpaceManager::GetEffect(int index)
     return reinterpret_cast<NiTArray<ImageSpaceEffect*, NiTMallocInterface<ImageSpaceEffect*> >*>(pEffectList)->m_pBase[index];
 }
 
-extern bool DAT_011f941f;
-extern bool DAT_011f9420;
-extern const float DAT_011add48[];
-extern const float DAT_011add88[];
-extern const float DAT_011ade88[];
+extern bool g_bHDRFormatSupported_011f941f;
+extern bool g_bLowResHDRCapSupported;
+extern const float g_afHdrParamTable64[];
+extern const float g_afHdrParamTable256[];
+extern const float g_afHdrParamTable144[];
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 85
 typedef char shader_param_size[(sizeof(ImageSpaceShaderParam) == 0x88) ? 1 : -1];

@@ -41,19 +41,19 @@ public:
     float Length() const;
 
     PodPoint3& ScaleComponents(float scalar);
-    PodPoint3 FUN_00439e90(const PodPoint3& shift) const;
-    PodPoint3* FUN_00439e90(PodPoint3* output, const PodPoint3* other) const;
+    PodPoint3 ProjectileLaunched_00439e90(const PodPoint3& shift) const;
+    PodPoint3* ProjectileLaunched_00439e90(PodPoint3* output, const PodPoint3* other) const;
     PodPoint3 SubtractIntoVector(const PodPoint3& other) const;
     void SubtractIntoVector();
-    PodPoint3 FUN_004b3800(const PodPoint3& pt) const;
+    PodPoint3 NiPoint3_Cross(const PodPoint3& pt) const;
     void Unitize_004a0c10();
-    float FUN_00457910();
-    float FUN_00457990() const;
-    double FUN_004a7290();
-    PodPoint3* FUN_006815c0();
+    float NiPoint3_UnitizeGetLength();
+    float Length_00457990() const;
+    double BSMultiBound_QShape();
+    PodPoint3* GetItem_Class_006815c0();
     PodPoint3* SetComponents(float x, float y, float z);
-    void FUN_0043d410(float x, int y, int z);
-    char* GetViewerString_00a59af0(const char* text);
+    void UpdateObjectLighting_Class(float x, int y, int z);
+    char* NiPoint3_GetViewerString(const char* text);
 
     static void* operator new[](size_t size);
     static void operator delete[](void* memory);
@@ -63,12 +63,12 @@ public:
 struct Aabb
 {
     __m128 minimum, maximum;
-    Aabb* FUN_00437c10();
+    Aabb* ExtraFollowerSwimBreadcrumb();
 };
 struct HavokTransform
 {
     __m128 rotation0, rotation1, rotation2, translation;
-    HavokTransform* FUN_0056ded0();
+    HavokTransform* hkTransform_View();
 };
 struct Node
 {
@@ -82,25 +82,25 @@ struct WorldObject
 struct CollisionObject
 {
     WorldObject* bhkNiCollisionObject_GetWorldObject();
-    Node* FUN_0044ddc0();
+    Node* GetFlags_0044ddc0_2();
 };
 struct RTTI;
-extern RTTI g_012683c8;
-extern PodPoint3 DAT_011f426c;
+extern RTTI g_kPhantomRTTI9C;
+extern PodPoint3 ZERO_011f426c;
 CollisionObject* FindFirstCollisionObject(Node*);
-void FUN_00458620(PodPoint3* out, const __m128* havokPoint);
-PodPoint3* FUN_004a3760(PodPoint3* out, float scale, const PodPoint3* point);
-float FUN_00476b70(float afMin, float afMax);
+void SetNiPoint3FromHkVector4_00458620(PodPoint3* out, const __m128* havokPoint);
+PodPoint3* ComputePositionAtTime_004a3760(PodPoint3* out, float scale, const PodPoint3* point);
+float RandomFloat_00476b70(float afMin, float afMax);
 bool NiObject_IsKindOf(const RTTI*, WorldObject*);
 NiTransform* HK2NI_00624ad0(NiTransform* out, const HavokTransform* arhkTran);
 // @fnv 0x0062bfb0
-// src: COMMUNITY 0x0062bfb0
+// src: XBOX_RETAIL_PDB 0x0062bfb0
 // pdb: TESHavokUtilities::GetLocalPointWithinCollision | TEShavokUtilities.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: result, pcol, pb, max, abb, low, min, high, nitrans, invtrans, hktrans
 PodPoint3* TESHavokUtilities_GetLocalPointWithinCollision(PodPoint3* out, Node* node)
 {
-    PodPoint3 chosen = DAT_011f426c;
+    PodPoint3 chosen = ZERO_011f426c;
     CollisionObject* collision = FindFirstCollisionObject(node);
     if (collision)
     {
@@ -108,32 +108,32 @@ PodPoint3* TESHavokUtilities_GetLocalPointWithinCollision(PodPoint3* out, Node* 
         if (body)
         {
             Aabb bounds;
-            bounds.FUN_00437c10();
+            bounds.ExtraFollowerSwimBreadcrumb();
             body->bhkRigidBody_GetAabbLocal(&bounds);
             PodPoint3 minimum;
-            minimum.FUN_006815c0();
-            FUN_00458620(&minimum, &bounds.minimum);
+            minimum.GetItem_Class_006815c0();
+            SetNiPoint3FromHkVector4_00458620(&minimum, &bounds.minimum);
             PodPoint3 maximum;
-            maximum.FUN_006815c0();
-            FUN_00458620(&maximum, &bounds.maximum);
+            maximum.GetItem_Class_006815c0();
+            SetNiPoint3FromHkVector4_00458620(&maximum, &bounds.maximum);
             PodPoint3 lower, upper, minTermA, maxTermA, minTermB, maxTermB;
-            FUN_004a3760(&maxTermA, .55f, &maximum)->FUN_00439e90(&upper, FUN_004a3760(&minTermA, .45f, &minimum));
-            FUN_004a3760(&maxTermB, .45f, &maximum)->FUN_00439e90(&lower, FUN_004a3760(&minTermB, .55f, &minimum));
+            ComputePositionAtTime_004a3760(&maxTermA, .55f, &maximum)->ProjectileLaunched_00439e90(&upper, ComputePositionAtTime_004a3760(&minTermA, .45f, &minimum));
+            ComputePositionAtTime_004a3760(&maxTermB, .45f, &maximum)->ProjectileLaunched_00439e90(&lower, ComputePositionAtTime_004a3760(&minTermB, .55f, &minimum));
             PodPoint3 random;
-            chosen = *random.SetComponents(FUN_00476b70(lower.x, upper.x), FUN_00476b70(lower.y, upper.y),
-                                          FUN_00476b70(lower.z, upper.z));
-            if (NiObject_IsKindOf(&g_012683c8, body) || collision->FUN_0044ddc0() != node)
+            chosen = *random.SetComponents(RandomFloat_00476b70(lower.x, upper.x), RandomFloat_00476b70(lower.y, upper.y),
+                                          RandomFloat_00476b70(lower.z, upper.z));
+            if (NiObject_IsKindOf(&g_kPhantomRTTI9C, body) || collision->GetFlags_0044ddc0_2() != node)
             {
                 HavokTransform bodyHavok;
-                bodyHavok.FUN_0056ded0();
+                bodyHavok.hkTransform_View();
                 body->bhkRigidBody_GetTransform(&bodyHavok);
                 NiTransform bodyWorld;
                 HK2NI_00624ad0(&bodyWorld, &bodyHavok);
                 bodyWorld.m_fScale = 1.0f;
                 NiTransform inverse;
-                node->NiAVObject_GetWorldRotate()->FUN_004b4880(inverse);
+                node->NiAVObject_GetWorldRotate()->Invert_004b4880(inverse);
                 PodPoint3 transformed;
-                chosen = *(PodPoint3*)(inverse * bodyWorld).ComputeValue_00524c40((NiPoint3*)&transformed, (const NiPoint3&)chosen);
+                chosen = *(PodPoint3*)(inverse * bodyWorld).position_00524c40((NiPoint3*)&transformed, (const NiPoint3&)chosen);
             }
         }
     }

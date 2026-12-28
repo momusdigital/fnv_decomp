@@ -128,5 +128,5 @@ public:
     void QueueSubBuffer(int, BGSLoadFormBuffer*, int);
     void SaveGameWarningFunction(const char* apMessage, char* varArgs);
     void SetPlayerLocationInvalid_0084cc40(bool);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };

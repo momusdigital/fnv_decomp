@@ -36,7 +36,7 @@ inline void BinaryStreamLoad(NiBinaryStream& kStream, T* pValue, unsigned int ui
     kStream.BinaryRead(pValue, uiNumEls * sizeof(T), &uiComponentSize, 1);
 }
 
-struct S_00cf10f0_Stream
+struct bhkStream_Stream
 {
     int unk00;
     int unk04;
@@ -188,7 +188,7 @@ struct S_00cf10f0_Stream
     NiBinaryStream* unk24c;
 };
 
-struct S_00cf10f0_Tls
+struct bhkStream_Tls
 {
     int unk00;
     int unk04;
@@ -365,17 +365,17 @@ struct S_00cf10f0_Tls
     int unk2b0;
     int ctx;
 };
-__declspec(thread) S_00cf10f0_Tls DAT_tls;
+__declspec(thread) bhkStream_Tls DAT_tls;
 
-struct S_00cf10f0_Ctx
+struct bhkStream_Ctx
 {
     int saved;
-    __forceinline S_00cf10f0_Ctx(int c)
+    __forceinline bhkStream_Ctx(int c)
     {
         saved = DAT_tls.ctx;
         DAT_tls.ctx = c;
     }
-    __forceinline ~S_00cf10f0_Ctx()
+    __forceinline ~bhkStream_Ctx()
     {
         DAT_tls.ctx = saved;
     }
@@ -383,10 +383,10 @@ struct S_00cf10f0_Ctx
 
 hkMemoryRouter* hkMemoryRouter_getInstance() throw();
 
-struct S_00cf10f0_Arr4;
-void __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, S_00cf10f0_Arr4* array, int numElem, int sizeElem);
+struct bhkStream_Arr4;
+void __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, bhkStream_Arr4* array, int numElem, int sizeElem);
 
-struct S_00cf10f0_Arr4
+struct bhkStream_Arr4
 {
     int* m_data;
     int m_iElementCount;
@@ -416,12 +416,13 @@ struct S_00cf10f0_Arr4
 
 // Reads a count from the stream, resets arr, reserves n elements, loads n ints into arr->m_data and returns n*4 bytes.
 // @fnv 0x00cf10f0
+// src: XBOX_RETAIL_PDB 0x00cf10f0
 // pdb: bhkStream::LoadBinary | bhkStream.obj | retail, object-file gap fill, high
 // pdb params: arStream, arArray
 // pdb locals: isize, ielements, tempMemContext, I
-int __cdecl LoadIntArray(S_00cf10f0_Stream* arStream, S_00cf10f0_Arr4* arArray)
+int __cdecl LoadIntArray(bhkStream_Stream* arStream, bhkStream_Arr4* arArray)
 {
-    S_00cf10f0_Ctx guard(0x10);
+    bhkStream_Ctx guard(0x10);
     int n = 0;
     BinaryStreamLoad(*arStream->unk24c, &n, 1);
     arArray->_clearAndDeallocate(hkMemoryRouter_getInstance()->heap());
@@ -432,7 +433,7 @@ int __cdecl LoadIntArray(S_00cf10f0_Stream* arStream, S_00cf10f0_Arr4* arArray)
     return bytes;
 }
 
-namespace fnv_00cf1270 {
+namespace fnv_LoadBinary {
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long value);
 
 extern __declspec(thread) unsigned int g_uiHeapContext;
@@ -470,7 +471,7 @@ struct BlobStream
     NiBinaryStream* istr;
 };
 
-extern char DAT_0102e368[];
+extern char getVtablehkpMoppCode[];
 
 struct __declspec(align(16)) BlobVec
 {
@@ -522,7 +523,7 @@ struct BlobObject
 
     void Init()
     {
-        m_vtbl = DAT_0102e368;
+        m_vtbl = getVtablehkpMoppCode;
         m_usMemSizeAndFlags = 0x30;
         m_sReferenceCount = 1;
         m_data.init();
@@ -532,6 +533,7 @@ struct BlobObject
 };
 
 // @fnv 0x00cf1270
+// src: XBOX_RETAIL_PDB 0x00cf1270
 // pdb: bhkStream::LoadBinary | bhkStream.obj | retail, call graph, high
 // pdb params: arStream, arArray
 // pdb locals: isize, ielements, tempMemContext, I
@@ -565,7 +567,7 @@ int __cdecl ReadBlobObject(BlobStream* arStream, BlobObject** arMoppCode)
     }
     return count;
 }
-}  // namespace fnv_00cf1270
+}  // namespace fnv_LoadBinary
 
 int __cdecl hkSweptTransformUtil_warpTo(int, int, int);
 // @fnv 0x00cf2160
@@ -630,14 +632,14 @@ void ApplyDelta(__m128* apDelta, Obj* apObj)
     apObj->m50 = _mm_add_ps(apObj->m50, vMasked);
 }
 
-extern double DAT_010924a8;
-extern double DAT_0101de30;
-extern double DAT_01011588;
-extern double DAT_01016ff0;
-extern float DAT_01016248;
-extern float DAT_01011d78;
-extern float DAT_01017718;
-extern __declspec(align(16)) float DAT_010ec7f0[4];
+extern double kDouble_0p125;
+extern double kDouble_0p75;
+extern double kDouble_0p5_01011588;
+extern double kDouble_1p5_01016ff0;
+extern float kFloat_0p5_01016248;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_3_01017718;
+extern __declspec(align(16)) float ones_010ec7f0[4];
 
 __forceinline void normalize4(__m128& q)
 {
@@ -655,7 +657,7 @@ __forceinline void normalize4(__m128& q)
     q = _mm_mul_ps(q, _mm_shuffle_ps(nr, nr, 0));
 }
 
-struct FUN_008cd6a0_Class
+struct set_Class
 {
     V4 col0;
     V4 col1;
@@ -673,7 +675,7 @@ __forceinline void interpolate(__m128& dst, __m128 a, __m128 b, float w)
 {
     __m128 wb = _mm_load_ss(&w);
     wb = _mm_shuffle_ps(wb, wb, 0);
-    __m128 other = _mm_sub_ps(_mm_load_ps(DAT_010ec7f0), wb);
+    __m128 other = _mm_sub_ps(_mm_load_ps(ones_010ec7f0), wb);
     dst = _mm_add_ps(_mm_mul_ps(other, a), _mm_mul_ps(wb, b));
 }
 // Clamps time, interpolates and normalizes the rotation quaternions, interpolates com0/com1, then recomputes translation from comLocal and rotation columns.
@@ -682,7 +684,7 @@ __forceinline void interpolate(__m128& dst, __m128 a, __m128 b, float w)
 // pdb: hkSweptTransformUtil::freezeMotionState | hkSweptTransformUtil.obj | retail, call graph, high
 // pdb params: time, motionState
 // pdb locals: t, assertBuf, ostr
-void __cdecl hkSweptTransformUtil_freezeMotionState(float time, FUN_008cd6a0_Class* motionState)
+void __cdecl hkSweptTransformUtil_freezeMotionState(float time, set_Class* motionState)
 {
     float t0 = motionState->com0.q.m128_f32[3];
     if (!(time > t0))
@@ -699,12 +701,12 @@ void __cdecl hkSweptTransformUtil_freezeMotionState(float time, FUN_008cd6a0_Cla
     qDotProduct = _mm_add_ps(_mm_shuffle_ps(qDotProduct, qDotProduct, 0xB1), qDotProduct);
     float fComponentSum;
     _mm_store_ss(&fComponentSum, qDotProduct);
-    double product = DAT_010924a8 * fComponentSum;
+    double product = kDouble_0p125 * fComponentSum;
     motionState->rot1.q = sum;
-    float a = (float)(DAT_0101de30 - product);
-    double halfLen = DAT_01011588 * fComponentSum;
-    float fPolynomial = (float)(a * (DAT_01016ff0 - a * (a * halfLen)));
-    double half = DAT_01016248;
+    float a = (float)(kDouble_0p75 - product);
+    double halfLen = kDouble_0p5_01011588 * fComponentSum;
+    float fPolynomial = (float)(a * (kDouble_1p5_01016ff0 - a * (a * halfLen)));
+    double half = kFloat_0p5_01016248;
     __m128& qScaled = motionState->rot1.q;
     qScaled = _mm_mul_ps(_mm_shuffle_ps(_mm_load_ss(&fPolynomial), _mm_load_ss(&fPolynomial), 0), sum);
 
@@ -723,7 +725,7 @@ void __cdecl hkSweptTransformUtil_freezeMotionState(float time, FUN_008cd6a0_Cla
 
     __m128 qAlpha = _mm_load_ss(&alpha);
     qAlpha = _mm_shuffle_ps(qAlpha, qAlpha, 0);
-    __m128 com = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_load_ps(DAT_010ec7f0), qAlpha), motionState->com0.q),
+    __m128 com = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_load_ps(ones_010ec7f0), qAlpha), motionState->com0.q),
                             _mm_mul_ps(qAlpha, motionState->com1.q));
     motionState->com0.q = com;
     motionState->com0.q.m128_f32[3] = time;
@@ -884,8 +886,8 @@ void __cdecl hkSweptTransformUtil_warpTo(const __m128& apTranslation, const __m1
     ((volatile float*)&obj->m50)[3] = 0.0f;
 }
 
-extern double DAT_010924a8;
-extern double DAT_01016ff0;
+extern double kDouble_0p125;
+extern double kDouble_1p5_01016ff0;
 
 // Inline implementations retained here to preserve this unit's instruction sequences.
 __forceinline hkSimdReal::hkSimdReal(float f)
@@ -920,7 +922,7 @@ __forceinline void hkVector4::setInterpolate4(const hkVector4& a, const hkVector
 {
     __m128 av = a.m_vComponents;
     __m128 weight = t.broadcast();
-    __m128 rest = _mm_sub_ps(_mm_load_ps(DAT_010ec7f0), weight);
+    __m128 rest = _mm_sub_ps(_mm_load_ps(ones_010ec7f0), weight);
     m_vComponents = _mm_add_ps(_mm_mul_ps(rest, av), _mm_mul_ps(weight, b.m_vComponents));
 }
 __forceinline void hkVector4::normalize4()
@@ -929,9 +931,9 @@ __forceinline void hkVector4::normalize4()
     l = _mm_add_ps(_mm_shuffle_ps(l, l, 0x4e), l);
     l = _mm_add_ps(_mm_shuffle_ps(l, l, 0xb1), l);
     __m128 e = _mm_rsqrt_ss(l);
-    __m128 isZero = _mm_cmpeq_ss(l, _mm_set_ss(DAT_01011d78));
-    __m128 three = _mm_sub_ss(_mm_set_ss(DAT_01017718), _mm_mul_ss(_mm_mul_ss(l, e), e));
-    __m128 inv = _mm_andnot_ps(isZero, _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248), e), three));
+    __m128 isZero = _mm_cmpeq_ss(l, _mm_set_ss(g_fZeroE36120_01011d78));
+    __m128 three = _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), _mm_mul_ss(_mm_mul_ss(l, e), e));
+    __m128 inv = _mm_andnot_ps(isZero, _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248), e), three));
     m_vComponents = _mm_mul_ps(_mm_shuffle_ps(inv, inv, 0), m_vComponents);
 }
 
@@ -946,8 +948,8 @@ __forceinline void SetRotatedDirection(hkVector4& out, const hkMatrix3& r, const
 
 struct OutputArg
 {
-    FUN_008cd6a0_Class* ptr;
-    OutputArg(FUN_008cd6a0_Class* p) : ptr(p)
+    set_Class* ptr;
+    OutputArg(set_Class* p) : ptr(p)
     {}
 };
 // Interpolates a swept transform's rotation and position at time t, writing the result into out and adjusting its translation by the local center of mass.
@@ -955,7 +957,7 @@ struct OutputArg
 // src: XBOX_RETAIL_PDB 0x00cf1920
 // pdb: hkSweptTransformUtil::lerp2Rel | hkSweptTransformUtil.obj | retail, object-file gap fill, high
 // pdb params: sweptTrans, r, transformOut
-void __cdecl hkSweptTransformUtil_lerp2Rel(const hkSweptTransform* sweptTrans, float afTime, FUN_008cd6a0_Class* transformOut, ...)
+void __cdecl hkSweptTransformUtil_lerp2Rel(const hkSweptTransform* sweptTrans, float afTime, set_Class* transformOut, ...)
 {
     hkVector4 qResult;
     {
@@ -965,8 +967,8 @@ void __cdecl hkSweptTransformUtil_lerp2Rel(const hkSweptTransform* sweptTrans, f
         q1.m_vComponents = reinterpret_cast<const hkVector4&>(sweptTrans->m_rotation1).m_vComponents;
         qResult.setAdd4(q0, q1);
         float fLengthSquared = qResult.lengthSquared4();
-        float r = (float)(0.75 - DAT_010924a8 * fLengthSquared);
-        r = (float)(r * (DAT_01016ff0 - 0.5 * fLengthSquared * r * r));
+        float r = (float)(0.75 - kDouble_0p125 * fLengthSquared);
+        r = (float)(r * (kDouble_1p5_01016ff0 - 0.5 * fLengthSquared * r * r));
         hkVector4 qhalf;
         qhalf.setMul4(hkSimdReal(r), qResult);
         if (afTime < 0.5f)
@@ -979,13 +981,13 @@ void __cdecl hkSweptTransformUtil_lerp2Rel(const hkSweptTransform* sweptTrans, f
         }
         qResult.normalize4();
     }
-    FUN_008cd6a0_Class* pTransform = transformOut;
+    set_Class* pTransform = transformOut;
     pTransform->hkRotation_set(&qResult);
 
     hkVector4& vTranslation = *((hkVector4*)&pTransform->translation);
     __m128 vTimeWeight = _mm_load_ss(&afTime);
     __m128 vStartPosition = sweptTrans->m_centerOfMass0.m_vComponents;
-    __m128 vOnes = _mm_load_ps(DAT_010ec7f0);
+    __m128 vOnes = _mm_load_ps(ones_010ec7f0);
     vTimeWeight = _mm_shuffle_ps(vTimeWeight, vTimeWeight, 0);
     __m128 vStartTerm = _mm_mul_ps(_mm_sub_ps(vOnes, vTimeWeight), vStartPosition);
     __m128 vEndTerm = _mm_mul_ps(sweptTrans->m_vCenterOfMass1.m_vComponents, vTimeWeight);
@@ -997,23 +999,23 @@ void __cdecl hkSweptTransformUtil_lerp2Rel(const hkSweptTransform* sweptTrans, f
     ((hkVector4*)&pTransform->translation)->sub4(vCenterShift);
 }
 
-extern float DAT_0104da4c;
+extern float LC_EPS;
 
-struct MotionExtR : FUN_008cd6a0_Class
+struct MotionExtR : set_Class
 {
     V4 deltaAngle;
 };
 
 // Computes values from time and com0/com1, then updates rot1, com1, deltaAngle, and translation.
 // @fnv 0x00cf1b10
-// src: XBOX_PDB 0x00cf1b10
+// src: XBOX_RETAIL_PDB 0x00cf1b10
 // pdb: hkSweptTransformUtil::backStepMotionState | hkSweptTransformUtil.obj | retail, upstream name already matches, high
 // pdb params: time, motionState
 // pdb locals: t
-void __cdecl hkSweptTransformUtil_backStepMotionState(float time, FUN_008cd6a0_Class* motionState)
+void __cdecl hkSweptTransformUtil_backStepMotionState(float time, set_Class* motionState)
 {
     float t0 = (time - motionState->com0.q.m128_f32[3]) * motionState->com1.q.m128_f32[3];
-    float w = (DAT_0104da4c < t0) ? t0 : DAT_0104da4c;
+    float w = (LC_EPS < t0) ? t0 : LC_EPS;
 
     __m128 vRot0 = motionState->rot0.q;
     __m128 vRot1 = motionState->rot1.q;

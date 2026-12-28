@@ -9,32 +9,32 @@
 // src/havok/common/serialize/version/hkversionpatchmanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionpatchmanager.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern "C" void* __cdecl hkString_strDup_00cb1410(unsigned int);
-struct FUN_00d479e0_class
+extern "C" void* __cdecl strDup(unsigned int);
+struct hkTypeInfoRegistry_getTypeInfo_Class
 {
     void* GetValue(const void* a, const void* b);
 };
-struct FUN_00d874d0_s
+struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_View
 {
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val);
 };
-struct FUN_00db7d00_class
+struct hkVersionPatchManager_UidFromClassVersion
 {
     void* __thiscall hkVersionPatchManager_UidFromClassVersion_cache(unsigned int name);
 };
 // @fnv 0x00db7d00
-// src: XBOX_PDB 0x00db7d00
+// src: XBOX_RETAIL_PDB 0x00db7d00
 // pdb: hkVersionPatchManager::UidFromClassVersion::cache | hkVersionPatchManager.obj | retail, upstream name already matches, high
 // pdb params: name
-void* __thiscall FUN_00db7d00_class::hkVersionPatchManager_UidFromClassVersion_cache(unsigned int name)
+void* __thiscall hkVersionPatchManager_UidFromClassVersion::hkVersionPatchManager_UidFromClassVersion_cache(unsigned int name)
 {
     if (name)
     {
-        void* p = ((FUN_00d479e0_class*)((char*)this + 0x1c))->GetValue((const void*)name, 0);
+        void* p = ((hkTypeInfoRegistry_getTypeInfo_Class*)((char*)this + 0x1c))->GetValue((const void*)name, 0);
         if (!p)
         {
-            p = hkString_strDup_00cb1410(name);
-            ((FUN_00d874d0_s*)((char*)this + 0x1c))->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((const char*)p, (int)p);
+            p = strDup(name);
+            ((hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_View*)((char*)this + 0x1c))->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((const char*)p, (int)p);
         }
         return p;
     }
@@ -43,7 +43,7 @@ void* __thiscall FUN_00db7d00_class::hkVersionPatchManager_UidFromClassVersion_c
 
 struct DB7DD0Inner
 {
-    void ComputeValue_00db7d60();
+    void hkVersionPatchManager_UidFromClassVersion_get();
 };
 
 struct DB7DD0Outer
@@ -59,7 +59,7 @@ struct DB7DD0Outer
 // src: XBOX_PDB 0x00db7dd0
 void DB7DD0Outer::hkVersionPatchManager_getUid()
 {
-    m_inner->ComputeValue_00db7d60();
+    m_inner->hkVersionPatchManager_UidFromClassVersion_get();
 }
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
@@ -88,10 +88,10 @@ struct DepthLimit
 };
 
 // @fnv 0x00db7e70
-// src: GUESS 0x00db7e70 (confidence: low)
+// src: GUESS 0x00db7e70 (confidence: medium)
 // pdb: findPatchIndexInDependencies | hkVersionPatchManager.obj | retail, object-file run extension, low
 // pdb params: indexToFind, startIndex, incoming, done
-int __cdecl hkMemoryRouter_ProcessEntries_00db7e70(void* apTarget, void* apItem, GraphTable* apTable, DepthLimit* apDepth)
+int __cdecl IsPatchReachableInDependencies(void* apTarget, void* apItem, GraphTable* apTable, DepthLimit* apDepth)
 {
     if (apDepth->FindSlot(apItem) > apDepth->m_iLimit)
     {
@@ -105,7 +105,7 @@ int __cdecl hkMemoryRouter_ProcessEntries_00db7e70(void* apTarget, void* apItem,
             void* pKey = apTable->m_pEntries[iIndex].m_pKey;
             if (apTarget == pKey)
                 return 1;
-            if (hkMemoryRouter_ProcessEntries_00db7e70(apTarget, pKey, apTable, apDepth) != 0)
+            if (IsPatchReachableInDependencies(apTarget, pKey, apTable, apDepth) != 0)
                 return 1;
             iIndex = apTable->m_pEntries[iIndex].m_iNext;
         }
@@ -113,7 +113,7 @@ int __cdecl hkMemoryRouter_ProcessEntries_00db7e70(void* apTarget, void* apItem,
     return 0;
 }
 
-namespace fnv_00db8540 {
+namespace fnv_hkVersionPatchManager {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
 struct ByteTag
@@ -144,7 +144,7 @@ struct TaggedList
     int m_i08;
     int m_i0c;
 
-    void FUN_00d87790(ByteTag ops);
+    void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(ByteTag ops);
 };
 
 struct CreatedObject
@@ -166,7 +166,7 @@ struct PoolHolder
     void ResizeToFit(hkMemoryAllocator* apAllocator, int aiFlag);
 };
 
-struct FUN_00db8540
+struct hkVersionPatchManager
 {
     virtual void v00();
 
@@ -176,12 +176,13 @@ struct FUN_00db8540
     ArrayHeader m_kArray;
     PoolHolder m_kEntryPool;
 
-    FUN_00db8540();
+    hkVersionPatchManager();
 };
 
 // @fnv 0x00db8540
+// src: XBOX_RETAIL_PDB 0x00db8540
 // pdb: hkVersionPatchManager::hkVersionPatchManager | hkVersionPatchManager.obj | retail, object-file gap fill, high
-FUN_00db8540::FUN_00db8540() : m_u06(1)
+hkVersionPatchManager::hkVersionPatchManager() : m_u06(1)
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -194,14 +195,14 @@ FUN_00db8540::FUN_00db8540() : m_u06(1)
     {
         {
             ByteTag kTag;
-            pNew->m_kFirst.FUN_00d87790(kTag);
+            pNew->m_kFirst.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(kTag);
         }
         pNew->m_kArray.m_pData = 0;
         pNew->m_kArray.m_iArrayLength = 0;
         pNew->m_kArray.m_uCapacity = 0x80000000;
         {
             ByteTag kTag;
-            pNew->m_kSecond.FUN_00d87790(kTag);
+            pNew->m_kSecond.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(kTag);
         }
         m_pCreated = pNew;
     }
@@ -210,7 +211,7 @@ FUN_00db8540::FUN_00db8540() : m_u06(1)
         m_pCreated = 0;
     }
 }
-}  // namespace fnv_00db8540
+}  // namespace fnv_hkVersionPatchManager
 
 struct DBA230Entry
 {
@@ -239,19 +240,19 @@ bool DBA230Array::ContainsKey(const unsigned __int64& aullKey)
     return false;
 }
 
-namespace fnv_00dbe710 {
+namespace fnv_getFreeIndex {
 hkMemoryRouter* hkMemoryRouter_getInstance();
 void ResizeAudioStream(hkMemoryAllocator* mem, void* array, int sizeElem);
 
-struct S_00dbe710_Elem
+struct hkSerializeMultiMap_unsigned___int64_int_Elem
 {
     int m_uiFilterValue;
     int m_next;
 };
 
-struct S_00dbe710
+struct hkSerializeMultiMap_unsigned___int64_int
 {
-    S_00dbe710_Elem* m_data;
+    hkSerializeMultiMap_unsigned___int64_int_Elem* m_data;
     int m_iElementCount;
     int m_iCapacityState;
     int unkC;
@@ -262,8 +263,9 @@ struct S_00dbe710
 };
 // Returns a free slot index from the free list, or grows the array via the router's heap and returns the next index.
 // @fnv 0x00dbe710
+// src: XBOX_RETAIL_PDB 0x00dbe710
 // pdb: hkSerializeMultiMap<unsigned __int64,int>::getFreeIndex | hkVersionPatchManager.obj | retail, call graph (shared callers), medium
-int S_00dbe710::AllocateSlot()
+int hkSerializeMultiMap_unsigned___int64_int::AllocateSlot()
 {
     int idx = m_firstFree;
     if (idx != -1)
@@ -278,11 +280,11 @@ int S_00dbe710::AllocateSlot()
     m_iElementCount++;
     return n;
 }
-}  // namespace fnv_00dbe710
+}  // namespace fnv_getFreeIndex
 
 // @fnv 0x00db7cb0
-// src: GUESS 0x00db7cb0 (confidence: low)
-int __cdecl Hkversionpatchmanager_EvaluateValue_00db7cb0(int* values)
+// src: GUESS 0x00db7cb0 (confidence: medium)
+int __cdecl IsValidPatchInfo(int* values)
 {
     if (values[2] == -1)
     {
@@ -317,7 +319,7 @@ int __cdecl Hkversionpatchmanager_EvaluateValue_00db7cb0(int* values)
 // validates it and then hands it to the owner object at this+0x08, which
 // returns the key that is used to ask the index for the next candidate.
 //
-// NOTE: FUN_00db7d60 is only DECLARED in the original translation unit, but
+// NOTE: get is only DECLARED in the original translation unit, but
 // the original code keeps the "key" value in EDX across the call to it (the
 // original callee happens to leave the key in EDX).  To make MSVC 2008 pick
 // the same register the helper is given a stand-in body that does not touch
@@ -343,11 +345,11 @@ struct Owner_t
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
-    int __thiscall ComputeValue_00db7d60(unsigned int a, unsigned int b);
+    int __thiscall hkVersionPatchManager_UidFromClassVersion_get(unsigned int a, unsigned int b);
 };
 
 // src: GUESS 0x00db7d60 (confidence: low)
-__declspec(noinline) int __thiscall Owner_t::ComputeValue_00db7d60(unsigned int a, unsigned int b)
+__declspec(noinline) int __thiscall Owner_t::hkVersionPatchManager_UidFromClassVersion_get(unsigned int a, unsigned int b)
 {
     return (int)a;
 }
@@ -367,7 +369,7 @@ struct Cls_t
     int FindEntry(int a, int b, int c);
 };
 
-// Searches m18 for an index whose entry has unk0C == -1 or, when c is 0, a nonzero unk04 passing FUN_00cb0fa0; returns the index or -1.
+// Searches m18 for an index whose entry has unk0C == -1 or, when c is 0, a nonzero unk04 passing hkString_strCmp; returns the index or -1.
 // @fnv 0x00db7de0
 // pdb: hkVersionPatchManager::findLastPatchIndexForUid | hkVersionPatchManager.obj | retail, object-file run extension, low
 // pdb params: uid, allowRenames
@@ -390,7 +392,7 @@ int Cls_t::FindEntry(int a, int b, int aiFlag)
             }
         }
         unsigned int key = e->unk04;
-        unsigned int r = (unsigned int)m08->ComputeValue_00db7d60(key, e->unk0C);
+        unsigned int r = (unsigned int)m08->hkVersionPatchManager_UidFromClassVersion_get(key, e->unk0C);
         idx = pIndex->hkMapBase_unsigned_int64_unsigned_int64_struct_hkMapOperations_unsigned_int64_getWithDefault((int)r, (int)key, -1, -1);
     }
     return -1;
@@ -448,17 +450,17 @@ void BDBA270Array::_spliceInto(hkMemoryAllocator& kAlloc, int iIndex, int iNumTo
     m_iElementCount = iNewSize;
 }
 
-struct FUN_00dc7fd0_sub
+struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_sub
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    void FUN_00d87790(unsigned int ops);
-    void InitializeFields_00dc9e70();
+    void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(unsigned int ops);
+    void reserve();
 };
 
-struct FUN_00dc7fd0_subw
+struct hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_subw
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -467,41 +469,42 @@ struct FUN_00dc7fd0_subw
     unsigned int unk10;
     unsigned int unk14;
     unsigned int unk18;
-    void FUN_00d87790(unsigned int a);
-    void InitializeFields_00dc9e70();
+    void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(unsigned int a);
+    void reserve();
 };
 
-struct FUN_00dc7fd0_cls
+struct hkDataWorldDict_ObjectTracker
 {
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
     unsigned int m_0c;
-    FUN_00dc7fd0_subw m_10;
+    hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_subw m_10;
     int m_2c;
-    FUN_00dc7fd0_subw m_30;
-    FUN_00dc7fd0_sub m_4c;
-    FUN_00dc7fd0_sub m_5c;
-    FUN_00dc7fd0_sub m_6c;
+    hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_subw m_30;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_sub m_4c;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_sub m_5c;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_sub m_6c;
 
-    FUN_00dc7fd0_cls* Initialize();
-    void FUN_00d87790(unsigned int ops);
+    hkDataWorldDict_ObjectTracker* Initialize();
+    void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(unsigned int ops);
 };
 
 // @fnv 0x00dc7fd0
+// src: XBOX_RETAIL_PDB 0x00dc7fd0
 // pdb: hkDataWorldDict::ObjectTracker::ObjectTracker | hkDataObjectDict.obj | retail, object-file gap fill, high
-FUN_00dc7fd0_cls* FUN_00dc7fd0_cls::Initialize()
+hkDataWorldDict_ObjectTracker* hkDataWorldDict_ObjectTracker::Initialize()
 {
     unsigned char flag = 0;
-    this->FUN_00d87790(*(unsigned int*)&flag);
-    m_10.InitializeFields_00dc9e70();
+    this->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(*(unsigned int*)&flag);
+    m_10.reserve();
     m_2c = 0;
-    m_30.InitializeFields_00dc9e70();
+    m_30.reserve();
     flag = 0;
-    m_4c.FUN_00d87790(*(unsigned int*)&flag);
+    m_4c.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(*(unsigned int*)&flag);
     flag = 0;
-    m_5c.FUN_00d87790(*(unsigned int*)&flag);
-    m_6c.InitializeFields_00dc9e70();
+    m_5c.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(*(unsigned int*)&flag);
+    m_6c.reserve();
     return this;
 }
 
@@ -537,18 +540,19 @@ class DB7F50Map
     int unk0C;
 };
 
-class FUN_00db7f50 : public DB7F50Map
+class DestroyUidFromClassVersion_Class : public DB7F50Map
 {
   public:
-    ~FUN_00db7f50() throw();
+    ~DestroyUidFromClassVersion_Class() throw();
 
     hkArray<void*> m_kEntries;
     DB7F50Map m_kValues;
 };
 
 // @fnv 0x00db7f50
+// src: GUESS 0x00db7f50 (confidence: medium)
 // pdb: hkVersionPatchManager::UidFromClassVersion::~UidFromClassVersion | hkVersionPatchManager.obj | retail, object-file run extension, low
-FUN_00db7f50::~FUN_00db7f50() throw()
+DestroyUidFromClassVersion_Class::~DestroyUidFromClassVersion_Class() throw()
 {
     DB7F50Map* pkValues = &m_kValues;
     bool bValid;
@@ -567,7 +571,7 @@ FUN_00db7f50::~FUN_00db7f50() throw()
 }
 
 class BSAudio;
-namespace fnv_00db83c0 {
+namespace fnv_walkDependencies {
 
 
 namespace fnvc_adapt {
@@ -589,12 +593,12 @@ typedef hkArray<int> hkIntArray;
 }
 __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
 {
-using namespace fnv_00db83c0;
+using namespace fnv_walkDependencies;
 return reinterpret_cast<hkMemoryAllocator&>(audio()->heap());
 }
 template<> __forceinline void hkArrayBase<int>::_pushBack(hkMemoryAllocator& sharedAlloc, int const& e)
 {
-using namespace fnv_00db83c0;
+using namespace fnv_walkDependencies;
 hkMemoryAllocator& alloc = reinterpret_cast<hkMemoryAllocator&>(sharedAlloc);
 
         if (m_iElementCount == (m_iCapacityState & 0x3fffffff))
@@ -603,7 +607,7 @@ hkMemoryAllocator& alloc = reinterpret_cast<hkMemoryAllocator&>(sharedAlloc);
         m_iElementCount++;
     
 }
-namespace fnv_00db83c0 {
+namespace fnv_walkDependencies {
 
 
 struct LocalBuf
@@ -667,9 +671,9 @@ int __cdecl walkDependencies(int curIndex, hkIntArray* order, Graph* incoming, i
     }
     return counter;
 }
-}  // namespace fnv_00db83c0
+}  // namespace fnv_walkDependencies
 
-namespace fnv_00db85e0 {
+namespace fnv_hkVersionPatchManager_00db85e0 {
 namespace fnvc_adapt {
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance();
 }
@@ -726,10 +730,10 @@ class DB85E0ReferencedObject
     short m_sReferenceCount;
 };
 
-class FUN_00db85e0 : public DB85E0ReferencedObject
+class hkVersionPatchManager_View : public DB85E0ReferencedObject
 {
   public:
-    virtual ~FUN_00db85e0() throw();
+    virtual ~hkVersionPatchManager_View() throw();
 
     DB85E0Impl* m_pClassImpl;
     DB85E0IntArray m_ppIndices;
@@ -737,15 +741,16 @@ class FUN_00db85e0 : public DB85E0ReferencedObject
 };
 
 // @fnv 0x00db85e0
+// src: XBOX_RETAIL_PDB 0x00db85e0
 // pdb: hkVersionPatchManager::~hkVersionPatchManager | hkVersionPatchManager.obj | retail, object-file gap fill, high
-FUN_00db85e0::~FUN_00db85e0() throw()
+hkVersionPatchManager_View::~hkVersionPatchManager_View() throw()
 {
     if (m_pClassImpl)
         delete m_pClassImpl;
 }
-}  // namespace fnv_00db85e0
+}  // namespace fnv_hkVersionPatchManager_00db85e0
 
-namespace fnv_00dba1e0 {
+namespace fnv_CreateDBA1E0Object {
 namespace fnvc_adapt {
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance();
 }
@@ -789,11 +794,11 @@ DBA1E0Object* __cdecl CreateDBA1E0Object()
 {
     return new DBA1E0Object();
 }
-}  // namespace fnv_00dba1e0
+}  // namespace fnv_CreateDBA1E0Object
 
-namespace fnv_00db95c0 {
+namespace fnv_preparePatches {
 // Reordered source-vector loop and allocator acquisition; official check pending.
-extern "C" void* __cdecl hkString_strDup_00cb1410(unsigned int);
+extern "C" void* __cdecl strDup(unsigned int);
 void __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, void* array, int numElem, int sizeElem) throw();
 void __cdecl ResizeAudioStream(hkMemoryAllocator* mem, void* array, int sizeElem) throw();
 struct VecP
@@ -904,7 +909,7 @@ struct StrX
     int m_00;
     void SetField00(void* a) throw();
     int TestValue() throw();
-    void Object_DoNothing_00dba660() throw();
+    void DoNothingDataObjectStub() throw();
 };
 struct HelperX
 {
@@ -912,14 +917,14 @@ struct HelperX
     int m_04;
     int m_08;
     void hkDataWorldDict_hkDataWorldDict() throw();
-    void ReleaseStorage_00dc8080() throw();
+    void hkDataWorldDict_Destruct() throw();
     void* hkDataWorldDict_findClass(int a) throw();
     void wrapClass(void* klass) throw();
     void* CreateItem(void* cinfo) throw();
     void hkDataWorldDict_findAllClasses(void* a) throw();
     void RenameClassMember(StrX* klass, int oldName, int newName) throw();
     void addClassMember(StrX* a, int name, int type, int typeName, int tupleCount) throw();
-    void ProcessEntries_00dc7600(StrX* klass, int name) throw();
+    void removeClassMember(StrX* klass, int name) throw();
     void AssignRefCountedSlot(StrX* klass, StrX* parent) throw();
     void ReleaseRef(StrX* klass) throw();
     void hkDataWorldDict_renameClass(StrX* klass, int newName) throw();
@@ -930,14 +935,14 @@ struct MgrA
     int m_00;
     int m_04;
     int m_08;
-    MgrA* ProcessAndReturnValue_00cc01c0(void* a) throw();
+    MgrA* Append(void* a) throw();
     MgrA* WriteInt(int i) throw();
-    void FUN_00cb1600(void* buf, int bufSize) throw();
-    void FUN_00cc00e0() throw();
-    void FUN_00d87790(int a) throw();
+    void hkErrStream_View(void* buf, int bufSize) throw();
+    void hkOstream_View() throw();
+    void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(int a) throw();
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(int a, void* b) throw();
     void* GetValue(int a, int b) throw();
-    void ProcessAndReturnValue_00d87820(int a) throw();
+    void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove(int a) throw();
     int hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator() throw();
     void SetBoolFromThreshold(void* valid, int iterator) throw();
     void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(int a) throw();
@@ -954,8 +959,8 @@ struct MgrB
     int m_04;
     int m_08;
     int m_0c;
-    void FUN_00d87790(MapTag ops) throw();
-    void ProcessAndReturnValue_00d87820(int key) throw();
+    void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(MapTag ops) throw();
+    void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove(int key) throw();
     void FreeBuffer() throw();
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(int key, void* val) throw();
     void* GetValue(int a, int b) throw();
@@ -975,14 +980,14 @@ struct LogSink
     virtual void v2() throw();
     virtual void FUN_v3(int a, int b, void* c, const char* d, int e) throw();
 };
-extern LogSink* DAT_01268360;
+extern LogSink* s_instance_01268360;
 struct VerObj
 {
     virtual void v0() throw();
     virtual void v1() throw();
     virtual int FUN_v2() throw();
-    int FUN_00d47120() throw();
-    int FUN_00d46d40() throw();
+    int GetDescribedVersion() throw();
+    int getName_00d46d40() throw();
 };
 struct Pair5
 {
@@ -1019,7 +1024,7 @@ struct ArgA
     void copyClassFromWorld(int name, HelperX* world) throw();
 };
 // src: GUESS 0x00db7cb0 (confidence: low)
-__declspec(noinline) int __cdecl Hkversionpatchmanager_EvaluateValue_00db7cb0(int* v)
+__declspec(noinline) int __cdecl IsValidPatchInfo(int* v)
 {
     if (v[2] == -1)
     {
@@ -1038,7 +1043,7 @@ __declspec(noinline) int __cdecl Hkversionpatchmanager_EvaluateValue_00db7cb0(in
 int __cdecl setAllDependeciesToDo(Vec16* todo, int classname, int version, void* worldToUpdate, void* man, ObjCB* idxNewSrcFromUid, ObjCB* patchesDone) throw();
 struct Owner8
 {
-    unsigned __int64 ComputeValue_00db7d60(int a, int b) throw();
+    unsigned __int64 hkVersionPatchManager_UidFromClassVersion_get(int a, int b) throw();
 };
 struct This
 {
@@ -1059,7 +1064,7 @@ struct ClassWorld : HelperX
     }
     ~ClassWorld() throw()
     {
-        ReleaseStorage_00dc8080();
+        hkDataWorldDict_Destruct();
     }
 };
 struct PointerMap : ObjCB
@@ -1121,12 +1126,12 @@ int This::hkVersionPatchManager_preparePatches(ArgA* worldToUpdate, ArgA* finalC
     for (p = 0; p < m_10; p++)
     {
         Elem* elem = m_0c[p];
-        int ok = Hkversionpatchmanager_EvaluateValue_00db7cb0((int*)elem);
+        int ok = IsValidPatchInfo((int*)elem);
         if (!ok)
             return 1;
         if (elem->m_08 != -1)
             continue;
-        unsigned __int64 id = m_08->ComputeValue_00db7d60(elem->m_04, elem->m_0c);
+        unsigned __int64 id = m_08->hkVersionPatchManager_UidFromClassVersion_get(elem->m_04, elem->m_0c);
         int idx = oPending.hkMapBase_unsigned_int64_unsigned_int64_struct_hkMapOperations_unsigned_int64_findKey(id);
         if (idx <= oPending.m_iCapacity)
             return 1;
@@ -1198,30 +1203,30 @@ int This::hkVersionPatchManager_preparePatches(ArgA* worldToUpdate, ArgA* finalC
                     VerObj* pVerObj = finalClassesReg->FUN_v4(q1);
                     if (!pVerObj)
                         return 1;
-                    if (pVerObj->FUN_00d47120() != q2)
+                    if (pVerObj->GetDescribedVersion() != q2)
                     {
                         MgrA oErrorStream;
-                        oErrorStream.FUN_00cb1600(&oErr, 0x200);
-                        oErrorStream.ProcessAndReturnValue_00cc01c0((void*)"Found class ")
-                            ->ProcessAndReturnValue_00cc01c0((void*)q1)
-                            ->ProcessAndReturnValue_00cc01c0((void*)" of version ")
-                            ->WriteInt(pVerObj->FUN_00d47120())
-                            ->ProcessAndReturnValue_00cc01c0((void*)", but expected version ")
+                        oErrorStream.hkErrStream_View(&oErr, 0x200);
+                        oErrorStream.Append((void*)"Found class ")
+                            ->Append((void*)q1)
+                            ->Append((void*)" of version ")
+                            ->WriteInt(pVerObj->GetDescribedVersion())
+                            ->Append((void*)", but expected version ")
                             ->WriteInt(q2)
-                            ->ProcessAndReturnValue_00cc01c0((void*)".\nMake sure required patches are registered to update the class ")
-                            ->ProcessAndReturnValue_00cc01c0((void*)q1)
-                            ->ProcessAndReturnValue_00cc01c0((void*)" from version ")
+                            ->Append((void*)".\nMake sure required patches are registered to update the class ")
+                            ->Append((void*)q1)
+                            ->Append((void*)" from version ")
                             ->WriteInt(q2)
-                            ->ProcessAndReturnValue_00cc01c0((void*)" to ")
-                            ->WriteInt(pVerObj->FUN_00d47120())
-                            ->ProcessAndReturnValue_00cc01c0((void*)",\nor update the class definition with the //+version(")
+                            ->Append((void*)" to ")
+                            ->WriteInt(pVerObj->GetDescribedVersion())
+                            ->Append((void*)",\nor update the class definition with the //+version(")
                             ->WriteInt(q2)
-                            ->ProcessAndReturnValue_00cc01c0((void*)") annotation.");
-                        DAT_01268360->FUN_v3(1, 0x3f79ddb1, &oErr, ".\\Version\\hkVersionPatchManager.cpp", 0x2fe);
-                        oErrorStream.FUN_00cc00e0();
+                            ->Append((void*)") annotation.");
+                        s_instance_01268360->FUN_v3(1, 0x3f79ddb1, &oErr, ".\\Version\\hkVersionPatchManager.cpp", 0x2fe);
+                        oErrorStream.hkOstream_View();
                         return 1;
                     }
-                    int hv = pVerObj->FUN_00d46d40();
+                    int hv = pVerObj->getName_00d46d40();
                     if (!world.hkDataWorldDict_findClass(hv))
                         world.wrapClass(pVerObj);
                 }
@@ -1249,7 +1254,7 @@ int This::hkVersionPatchManager_preparePatches(ArgA* worldToUpdate, ArgA* finalC
                         StrX oTmpStr;
                         oTmpStr.SetField00(world.CreateItem(&oCinfo));
                         oStr.m_00 = oTmpStr.m_00;
-                        oTmpStr.Object_DoNothing_00dba660();
+                        oTmpStr.DoNothingDataObjectStub();
                     }
                 }
                 {
@@ -1266,7 +1271,7 @@ int This::hkVersionPatchManager_preparePatches(ArgA* worldToUpdate, ArgA* finalC
                             world.addClassMember(&oStr, pr->m_04[0], pr->m_04[1], pr->m_04[2], pr->m_04[3]);
                             break;
                         case 0:
-                            world.ProcessEntries_00dc7600(&oStr, pr->m_04[0]);
+                            world.removeClassMember(&oStr, pr->m_04[0]);
                             break;
                         case 3:
                             break;
@@ -1276,7 +1281,7 @@ int This::hkVersionPatchManager_preparePatches(ArgA* worldToUpdate, ArgA* finalC
                             int* data5 = pr->m_04;
                             StrX removed;
                             removed.SetField00(world.hkDataWorldDict_findClass(data5[0]));
-                            removed.Object_DoNothing_00dba660();
+                            removed.DoNothingDataObjectStub();
                             break;
                         }
                         case 6: {
@@ -1286,14 +1291,14 @@ int This::hkVersionPatchManager_preparePatches(ArgA* worldToUpdate, ArgA* finalC
                                 StrX oTmpStr;
                                 oTmpStr.SetField00(world.hkDataWorldDict_findClass(data6[0]));
                                 world.AssignRefCountedSlot(&oStr, &oTmpStr);
-                                oTmpStr.Object_DoNothing_00dba660();
+                                oTmpStr.DoNothingDataObjectStub();
                             }
                             else
                             {
                                 StrX oTmpStr;
                                 oTmpStr.SetField00((void*)0);
                                 world.AssignRefCountedSlot(&oStr, &oTmpStr);
-                                oTmpStr.Object_DoNothing_00dba660();
+                                oTmpStr.DoNothingDataObjectStub();
                             }
                         }
                         break;
@@ -1312,7 +1317,7 @@ int This::hkVersionPatchManager_preparePatches(ArgA* worldToUpdate, ArgA* finalC
                         world.hkDataWorldDict_renameClass(&oStr, saved);
                     world.hkDataWorldDict_setClassVersion(&oStr, ce->m_08);
                 }
-                oStr.Object_DoNothing_00dba660();
+                oStr.DoNothingDataObjectStub();
             }
         }
     }
@@ -1324,8 +1329,8 @@ int This::hkVersionPatchManager_preparePatches(ArgA* worldToUpdate, ArgA* finalC
         world.hkDataWorldDict_findAllClasses(&drain);
         MgrB mga;
         MgrB mgb;
-        mga.FUN_00d87790(MapTag());
-        mgb.FUN_00d87790(MapTag());
+        mga.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(MapTag());
+        mgb.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(MapTag());
         int i5;
         for (i5 = 0; i5 < drain.m_iArrayLength; i5++)
         {
@@ -1341,7 +1346,7 @@ int This::hkVersionPatchManager_preparePatches(ArgA* worldToUpdate, ArgA* finalC
             if (mga.GetValue(r, 0))
             {
                 int r2 = ((VObj*)pSource.m_pData[j5])->FUN_v2();
-                mga.ProcessAndReturnValue_00d87820(r2);
+                mga.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove(r2);
             }
         }
         int si = mga.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator();
@@ -1359,9 +1364,9 @@ int This::hkVersionPatchManager_preparePatches(ArgA* worldToUpdate, ArgA* finalC
     }
     return 0;
 }
-}  // namespace fnv_00db95c0
+}  // namespace fnv_preparePatches
 
-extern "C" void* __cdecl hkString_strDup_00cb1410(unsigned int);
+extern "C" void* __cdecl strDup(unsigned int);
 
 struct PatchFactory
 {
@@ -1372,16 +1377,16 @@ struct PatchFactory
     virtual int vf10();
 };
 
-extern PatchFactory* DAT_01268b08;
+extern PatchFactory* g_pkBuiltinTypeRegistryN;
 
-struct FUN_00c90510_Object
+struct hkReferencedObject
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 
-struct FUN_00c905b0_Object
+struct hkReferencedObject_View
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct PatchArray
@@ -1432,7 +1437,7 @@ struct PatchManager
 
 // Applies a patch to a world object, resolving the allocator, running patch operations, and releasing the allocated patch data.
 // @fnv 0x00dba0d0
-// src: XBOX_PDB 0x00dba0d0
+// src: XBOX_RETAIL_PDB 0x00dba0d0
 // pdb: hkVersionPatchManager::applyPatches | hkVersionPatchManager.obj | retail, upstream name already matches, high
 // pdb params: worldToUpdate, finalClassesReg
 // pdb locals: patchInfos
@@ -1440,10 +1445,10 @@ int __thiscall PatchManager::hkVersionPatchManager_applyPatches(int worldToUpdat
 {
     if (finalClassesReg == 0)
     {
-        finalClassesReg = DAT_01268b08->vf10();
+        finalClassesReg = g_pkBuiltinTypeRegistryN->vf10();
     }
 
-    reinterpret_cast<FUN_00c90510_Object*>(finalClassesReg)->FUN_00c90510();
+    reinterpret_cast<hkReferencedObject*>(finalClassesReg)->hkReferencedObject_addReference();
 
     if ((unk1C & 0x7FFFFFFF) == 0 && unk10 != 0)
     {
@@ -1464,7 +1469,7 @@ int __thiscall PatchManager::hkVersionPatchManager_applyPatches(int worldToUpdat
         found = applyPatchesFinally(&patchResult, reinterpret_cast<PatchWorld*>(worldToUpdate));
     }
 
-    reinterpret_cast<FUN_00c905b0_Object*>(finalClassesReg)->FUN_00c905b0();
+    reinterpret_cast<hkReferencedObject_View*>(finalClassesReg)->hkReferencedObject_removeReference();
 
     hkMemoryRouter* holder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* audio = reinterpret_cast<hkMemoryAllocator*>(holder->m_heap);
@@ -1490,7 +1495,7 @@ struct DBA1A0Class
     int unk1C;
 
     int hkVersionPatchManager_recomputePatchDependencies();
-    int __thiscall ProcessAndReturnValue_00dba1a0(int a1);
+    int __thiscall ApplyPatchesWithDependencies(int a1);
 };
 
 extern "C" int fnv_unknown_clobber(int a) throw();
@@ -1504,12 +1509,12 @@ static __declspec(noinline) int applyPatchesFinally(int* worldToUpdate, int patc
     return worldToUpdate[patchInfos] + t;
 }
 
-// Returns 1 when the field checks pass; otherwise calls FUN_00db8000 with this+0xC and a1.
+// Returns 1 when the field checks pass; otherwise calls applyPatchesFinally with this+0xC and a1.
 // @fnv 0x00dba1a0
-// src: GUESS 0x00dba1a0 (confidence: low)
+// src: GUESS 0x00dba1a0 (confidence: medium)
 // pdb: hkVersionPatchManager::applyPatchesDebug | hkVersionPatchManager.obj | retail, object-file run extension, low
 // pdb params: worldToUpdate
-int __thiscall DBA1A0Class::ProcessAndReturnValue_00dba1a0(int aiKey)
+int __thiscall DBA1A0Class::ApplyPatchesWithDependencies(int aiKey)
 {
     if ((unk1C & 0x7FFFFFFF) == 0 && unk10 != 0 && hkVersionPatchManager_recomputePatchDependencies() == 1)
         return 1;
@@ -1533,7 +1538,7 @@ void W::HkVersionPatchManager_UidFromClassVersion_getName_Thunk(Pair pair)
     inner->hkVersionPatchManager_UidFromClassVersion_getName(pair.a, pair.b);
 }
 
-namespace fnv_00dba4d0 {
+namespace fnv_insert {
 
 struct SortedEntry
 {
@@ -1546,21 +1551,21 @@ struct SortedEntry
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void* mem, void* array, unsigned int sizeElem);
 
-struct FUN_00dba4d0_cls
+struct HeapArray_UidItem
 {
     SortedEntry* m_pData;
     int m_iArrayLength;
     unsigned int m_uCapBits;
 
-    void ForwardCall_00dba340(void* allocator, int index, const SortedEntry* value);
+    void InsertSingleElement(void* allocator, int index, const SortedEntry* value);
     void HeapArray_UidItem_insert(const SortedEntry* e);
 };
 
 // @fnv 0x00dba4d0
-// src: XBOX_PDB 0x00dba4d0
+// src: XBOX_RETAIL_PDB 0x00dba4d0
 // pdb: HeapArray<UidItem>::insert | hkVersionPatchManager.obj | retail, object-file gap fill, high
 // pdb params: e
-void FUN_00dba4d0_cls::HeapArray_UidItem_insert(const SortedEntry* e)
+void HeapArray_UidItem::HeapArray_UidItem_insert(const SortedEntry* e)
 {
     for (int i = 0; i < m_iArrayLength; ++i)
     {
@@ -1568,7 +1573,7 @@ void FUN_00dba4d0_cls::HeapArray_UidItem_insert(const SortedEntry* e)
         if (e->m_key < cur.m_key)
         {
             hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
-            ForwardCall_00dba340(pHolder->m_heap, i, e);
+            InsertSingleElement(pHolder->m_heap, i, e);
             return;
         }
     }
@@ -1589,23 +1594,24 @@ void FUN_00dba4d0_cls::HeapArray_UidItem_insert(const SortedEntry* e)
     }
     m_iArrayLength++;
 }
-}  // namespace fnv_00dba4d0
+}  // namespace fnv_insert
 
-namespace fnv_00dba580 {
+namespace fnv_ScalarDeletingDestructor {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00db85e0();
-    CpuObject* FUN_00dba580(unsigned int flags);
+    void hkVersionPatchManager_View();
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00db85e0, then if flags has bit 0 set, releases this object through the allocator with its size, and returns this.
+// Calls hkVersionPatchManager_View, then if flags has bit 0 set, releases this object through the allocator with its size, and returns this.
 // @fnv 0x00dba580
+// src: EXE 0x00dba580
 // pdb: hkVersionPatchManager::`scalar deleting destructor' | hkVersionPatchManager.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dba580(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00db85e0();
+    hkVersionPatchManager_View();
     if (flags & 1)
     {
         hkMemoryRouter* holder = hkMemoryRouter_getInstance();
@@ -1613,49 +1619,49 @@ CpuObject* CpuObject::FUN_00dba580(unsigned int flags)
     }
     return this;
 }
-}  // namespace fnv_00dba580
+}  // namespace fnv_ScalarDeletingDestructor
 
 extern "C" void _ReadWriteBarrier(void);
 void __cdecl ResizeAudioStream(hkMemoryAllocator* mem, void* array, unsigned int sizeElem);
-int __cdecl Hkversionpatchmanager_EvaluateValue_00db7cb0(unsigned int auiValue);
+int __cdecl IsValidPatchInfo(unsigned int auiValue);
 
-struct FUN_00db7ef0_sub
+struct AddPatch_sub
 {
     int unk00;
     int unk04;
-    void ProcessEntries_00cb1e00();
+    void savegprlr();
 };
 
-struct FUN_00db7ef0_list
+struct AddPatch_list
 {
     unsigned int* m_data;
     int m_uiItemCount;
     unsigned int m_capFlags;
 };
 
-struct FUN_00db7ef0_cls
+struct AddPatch_Class
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00db7ef0_list m_kNode;
-    FUN_00db7ef0_sub m_sub;
+    AddPatch_list m_kNode;
+    AddPatch_sub m_sub;
 
-    void UpdateState_00db7ef0(unsigned int auiValue);
+    void AddPatch(unsigned int auiValue);
 };
 
 // @fnv 0x00db7ef0
-// src: GUESS 0x00db7ef0 (confidence: low)
+// src: GUESS 0x00db7ef0 (confidence: medium)
 // pdb: hkVersionPatchManager::addPatch | hkVersionPatchManager.obj | retail, object-file run extension, low
 // pdb params: p
-void FUN_00db7ef0_cls::UpdateState_00db7ef0(unsigned int auiValue)
+void AddPatch_Class::AddPatch(unsigned int auiValue)
 {
-    if (Hkversionpatchmanager_EvaluateValue_00db7cb0(auiValue) == 0)
+    if (IsValidPatchInfo(auiValue) == 0)
     {
         return;
     }
 
-    FUN_00db7ef0_list* pList = &m_kNode;
+    AddPatch_list* pList = &m_kNode;
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     unsigned int uCap = pList->m_capFlags & 0x3fffffffu;
     if (pList->m_uiItemCount == (int)uCap)
@@ -1668,32 +1674,32 @@ void FUN_00db7ef0_cls::UpdateState_00db7ef0(unsigned int auiValue)
     *pSlot = auiValue;
     pList->m_uiItemCount++;
 
-    m_sub.ProcessEntries_00cb1e00();
+    m_sub.savegprlr();
 }
 
-struct S00db94b0_Ref_s
+struct setAllDependeciesToDo_Ref_s
 {
     int unk00;
     int unk04;
 };
 
-struct S00db94b0_Entry_s
+struct setAllDependeciesToDo_Entry_s
 {
     int type;
-    S00db94b0_Ref_s* ref;
+    setAllDependeciesToDo_Ref_s* ref;
 };
 
-struct S00db94b0_Item_s
+struct setAllDependeciesToDo_Item_s
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    S00db94b0_Entry_s* entries;
+    setAllDependeciesToDo_Entry_s* entries;
     int count;
 };
 
-struct S00db94b0_Node_s
+struct setAllDependeciesToDo_Node_s
 {
     virtual void v0();
     virtual void v1();
@@ -1704,28 +1710,28 @@ struct S00db94b0_Node_s
     virtual void v6();
     virtual void v7();
     virtual void v8();
-    virtual S00db94b0_Node_s* v9(int a);
+    virtual setAllDependeciesToDo_Node_s* v9(int a);
 };
 
-struct S00db94b0_Sub_s
+struct setAllDependeciesToDo_Sub_s
 {
     int hkMapBase_unsigned_int64_unsigned_int64_struct_hkMapOperations_unsigned_int64_getWithDefault(unsigned __int64 key, __int64 val);
 };
 
-struct S00db94b0_Owner_s
+struct setAllDependeciesToDo_Owner_s
 {
     int unk00;
     int unk04;
     int unk08;
-    S00db94b0_Item_s** items;
+    setAllDependeciesToDo_Item_s** items;
     int unk10;
     int unk14;
-    S00db94b0_Sub_s sub;
+    setAllDependeciesToDo_Sub_s sub;
 
     unsigned __int64 hkVersionPatchManager_getUid(int a, int b);
 };
 
-struct S00db94b0_Array_s : DBA230Array
+struct HeapArray_UidItem_Array_s : DBA230Array
 {
     bool ContainsKey(const unsigned __int64& key);
     void HeapArray_UidItem_insert(const unsigned __int64& e);
@@ -1733,16 +1739,16 @@ struct S00db94b0_Array_s : DBA230Array
 
 // Builds a key, calls two array methods when t is not 2, and recurses for entries whose type is 6.
 // @fnv 0x00db94b0
-// src: XBOX_PDB 0x00db94b0
+// src: XBOX_RETAIL_PDB 0x00db94b0
 // pdb: setAllDependeciesToDo | hkVersionPatchManager.obj | retail, upstream name already matches, high
 // pdb params: todo, classname, version, worldToUpdate, man, idxNewSrcFromUid, patchesDone
 // pdb locals: p
-extern "C" void __cdecl setAllDependeciesToDo(S00db94b0_Array_s* todo, int classname, int version, S00db94b0_Node_s* worldToUpdate,
-                                     S00db94b0_Owner_s* man, S00db94b0_Sub_s* idxNewSrcFromUid, S00db94b0_Sub_s* patchesDone)
+extern "C" void __cdecl setAllDependeciesToDo(HeapArray_UidItem_Array_s* todo, int classname, int version, setAllDependeciesToDo_Node_s* worldToUpdate,
+                                     setAllDependeciesToDo_Owner_s* man, setAllDependeciesToDo_Sub_s* idxNewSrcFromUid, setAllDependeciesToDo_Sub_s* patchesDone)
 {
     unsigned __int64 key = man->hkVersionPatchManager_getUid(classname, version);
 
-    S00db94b0_Node_s* node = worldToUpdate->v9(classname);
+    setAllDependeciesToDo_Node_s* node = worldToUpdate->v9(classname);
     int idx = -1;
     if (node == 0 || node->v3() != version)
     {
@@ -1771,13 +1777,13 @@ extern "C" void __cdecl setAllDependeciesToDo(S00db94b0_Array_s* todo, int class
         return;
     }
 
-    S00db94b0_Item_s* item = man->items[idx];
+    setAllDependeciesToDo_Item_s* item = man->items[idx];
     for (int i = item->count - 1; i >= 0; i--)
     {
-        S00db94b0_Entry_s* e = &item->entries[i];
+        setAllDependeciesToDo_Entry_s* e = &item->entries[i];
         if (e->type == 6)
         {
-            S00db94b0_Ref_s* ref = e->ref;
+            setAllDependeciesToDo_Ref_s* ref = e->ref;
             setAllDependeciesToDo(todo, ref->unk00, ref->unk04, worldToUpdate, man, idxNewSrcFromUid, patchesDone);
         }
     }
@@ -1802,18 +1808,18 @@ struct VersionUidCache
     } m_vec;
 
     unsigned int __thiscall GetOrSetInt(unsigned int a, unsigned int b);
-    unsigned __int64 ComputeValue_00db7d60(unsigned int a1, int a2);
+    unsigned __int64 hkVersionPatchManager_UidFromClassVersion_get(unsigned int a1, int a2);
 };
 
 extern "C" void _ReadWriteBarrier(void);
 extern "C" void __cdecl ResizeAudioStream(void* mem, void* array, unsigned int sizeElem);
 // Finds item in m_vec via GetOrSetInt; if not found, grows capacity if needed, appends item, and returns index with a2 in high 32 bits.
 // @fnv 0x00db7d60
-// src: GUESS 0x00db7d60 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00db7d60
 // pdb: hkVersionPatchManager::UidFromClassVersion::get | hkVersionPatchManager.obj | retail, call graph, medium
 // pdb params: name, ver
 // pdb locals: cachedName
-unsigned __int64 VersionUidCache::ComputeValue_00db7d60(unsigned int a1, int a2)
+unsigned __int64 VersionUidCache::hkVersionPatchManager_UidFromClassVersion_get(unsigned int a1, int a2)
 {
     unsigned int item = reinterpret_cast<unsigned int>(reinterpret_cast<DB7D00_Shell*>(this)->hkVersionPatchManager_UidFromClassVersion_cache(a1));
     unsigned int uiSize = m_vec.m_uiItemCount;

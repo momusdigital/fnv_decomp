@@ -19,7 +19,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 // Keep the unit's original SIMD lane types: the extra integer lanes in the
 // compiler header change alias analysis across quaternion calls.
 #define _INCLUDED_MM2
-// Exe 0x00ce9880 FUN_00ce9880: retain this LocalM128 view; the CRT type does not reproduce this function.
+// Exe 0x00ce9880 moveRigidBodyPivot: retain this LocalM128 view; the CRT type does not reproduce this function.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 
 extern "C"
@@ -45,7 +45,7 @@ extern "C"
 }
 
 // @fnv 0x00cea7c0
-// src: HAVOK_LIB 0x00cea7c0
+// src: XBOX_RETAIL_PDB 0x00cea7c0
 // pdb: hkaRagdollUtils::reorderAndAlignForRagdoll | hkaRagdollUtils.obj | retail, upstream name already matches, high
 // pdb params: rigidBodiesInOut, constraintsInOut, warnOnAlignment
 int __cdecl hkaRagdollUtils_reorderAndAlignForRagdoll(void* rigidBodiesInOut, void* constraintsInOut, void* warnOnAlignment)
@@ -81,7 +81,7 @@ struct Counter
 extern "C" void __cdecl AssignNodeFlags(int, int, int);
 // Sets unk2c of every item in the container to value, increments counter->unk30 and passes the new count to AssignNodeFlags with c->unk14 and c->unk18.
 // @fnv 0x00ce9fa0
-// src: HAVOK_LIB 0x00ce9fa0
+// src: XBOX_DEBUG_PDB 0x00ce9fa0
 // pdb: hkaRagdollUtils::setCollisionLayer | hkaRagdollUtils.obj | debug, upstream name already matches, high
 // pdb params: ragdoll, layer, collisionFilter
 void __cdecl hkaRagdollUtils_setCollisionLayer(Container* ragdoll, int layer, Counter* collisionFilter)
@@ -111,7 +111,7 @@ struct Obj
     Inner* inner;
 };
 
-extern hkError* DAT_01268360;
+extern hkError* s_instance_01268360;
 
 // Returns true if obj->inner->getSomething() is one of 0,1,2,6,7,8; otherwise optionally reports an unsupported-constraint error and returns false.
 // @fnv 0x00ce9ba0
@@ -139,7 +139,7 @@ static bool _isConstraintSupported(Obj* constraint, bool warnIfNot) throw()
         unsigned int buf[128];
         hkErrStream stream(buf, 512);
         stream << "Unsupported type of constraint in rag doll";
-        DAT_01268360->message(1, 0xabbabf3b, (char*)buf, ".\\Utils\\hkaRagdollUtils.cpp", 129);
+        s_instance_01268360->message(1, 0xabbabf3b, (char*)buf, ".\\Utils\\hkaRagdollUtils.cpp", 129);
     }
     return false;
 }
@@ -182,6 +182,7 @@ struct SourceRecord
 
 // Allocates a 0x30-byte SpawnedObject from the global allocator and initializes it from src's fields, returning Init's result.
 // @fnv 0x00ce9ff0
+// src: XBOX_DEBUG_PDB 0x00ce9ff0
 // pdb: hkaRagdollUtils::copyRagdollInstanceShallow | hkaRagdollUtils.obj | debug, object-file gap fill, medium
 // pdb params: original
 int __cdecl SpawnObjectFromRecord(SourceRecord* pSourceRecord)
@@ -237,29 +238,29 @@ struct ScratchArray
 struct LogText
 {
     int unk00, unk04, unk08;
-    void FUN_00cb1600(void* storage, int length) throw();
+    void hkErrStream_View(void* storage, int length) throw();
     LogText(void* storage, int length) throw()
     {
-        FUN_00cb1600(storage, length);
+        hkErrStream_View(storage, length);
     }
     ~LogText() throw()
     {
-        FUN_00cc00e0();
+        hkOstream_View();
     }
-    LogText* ProcessAndReturnValue_00cc01c0(const char* value) throw();
+    LogText* Append(const char* value) throw();
     LogText* WriteInt(int i) throw();
-    void FUN_00cc00e0() throw();
+    void hkOstream_View() throw();
 };
 extern "C" void __cdecl hkArrayUtil__reserve(HeapAllocator* mem, ScratchArray* array, int numElem, int sizeElem);
-extern "C" const char DAT_010cbde0[];
-extern "C" const char DAT_010cbdec[];
-extern "C" const char DAT_010cbe00[];
-extern "C" const char DAT_010cbd34[];
+extern "C" const char str_Expecting[];
+extern "C" const char str_ConstraintsNot[];
+extern "C" const char str_CanTCreateRagDoll[];
+extern "C" const char str_UtilsHkaRagdollUtilsCpp[];
 struct BSAudio;
-BSAudio* __cdecl _FUN_00c85750() throw();
+BSAudio* __cdecl hkMemoryRouter_getInstance_00c85750() throw();
 static ScratchAllocator* scratchState() throw()
 {
-    return reinterpret_cast<ScratchAllocator*>(_FUN_00c85750());
+    return reinterpret_cast<ScratchAllocator*>(hkMemoryRouter_getInstance_00c85750());
 }
 static int* reserveScratch(int bytes) throw()
 {
@@ -393,7 +394,7 @@ static int findNode(const IntArray* nodes, void* value)
 }
 // Checks link count and endpoint membership, then orders nodes by successor-chain length and reorders links accordingly.
 // @fnv 0x00cea030
-// src: HAVOK_LIB 0x00cea030
+// src: XBOX_RETAIL_PDB 0x00cea030
 // pdb: hkaRagdollUtils::reorderForRagdoll | hkaRagdollUtils.obj | retail, string-set bridge, high
 // pdb params: rigidBodies, constraints
 // pdb locals: numRigidBodies, numConstraints, hierarchy, associatedConstraints, assertBuf, ostr, depths
@@ -408,12 +409,12 @@ extern "C" int __cdecl hkaRagdollUtils_reorderForRagdoll(void* rigidBodies, void
         int messageStorage[128];
         hkErrStream message(messageStorage, 512);
         reinterpret_cast<LogText*>(&message)
-            ->ProcessAndReturnValue_00cc01c0(DAT_010cbde0)
+            ->Append(str_Expecting)
             ->WriteInt(nodeCount - 1)
-            ->ProcessAndReturnValue_00cc01c0(DAT_010cbdec)
+            ->Append(str_ConstraintsNot)
             ->WriteInt(linkCount)
-            ->ProcessAndReturnValue_00cc01c0(DAT_010cbe00);
-        DAT_01268360->message(1, 0xabba54bb, reinterpret_cast<const char*>(messageStorage), DAT_010cbd34, 0x144);
+            ->Append(str_CanTCreateRagDoll);
+        s_instance_01268360->message(1, 0xabba54bb, reinterpret_cast<const char*>(messageStorage), str_UtilsHkaRagdollUtilsCpp, 0x144);
         return 1;
     }
     int nodeBytes;
@@ -478,7 +479,7 @@ extern "C" int __cdecl hkaRagdollUtils_reorderForRagdoll(void* rigidBodies, void
     return 0;
 }
 
-namespace fnv_00ceaf60 {
+namespace fnv_splitRagdollInstanceShallow {
 struct HeapAllocator
 {
     virtual void slot0();
@@ -594,7 +595,7 @@ struct Ragdoll
     ArrayBase<Constraint*> constraints;
     ArrayBase<int> boneMap;
     Skeleton* skeleton;
-    Ragdoll* FUN_00ce2510(const ArrayBase<RigidBody*>&, const ArrayBase<Constraint*>&, Skeleton*,
+    Ragdoll* hkaRagdollInstance_View(const ArrayBase<RigidBody*>&, const ArrayBase<Constraint*>&, Skeleton*,
                           const ArrayBase<int>&) throw();
     __forceinline Skeleton* getSkeleton() const throw()
     {
@@ -614,7 +615,7 @@ struct Ragdoll
 extern "C" void __cdecl MarkHierarchyDescendants(Skeleton*, int, char*, int) throw();
 // Splits a Ragdoll into two output Ragdolls by partitioning bones into hierarchy descendants of source and the rest.
 // @fnv 0x00ceaf60
-// src: HAVOK_LIB 0x00ceaf60
+// src: XBOX_RETAIL_PDB 0x00ceaf60
 // pdb: hkaRagdollUtils::splitRagdollInstanceShallow | hkaRagdollUtils.obj | retail, upstream name already matches, high
 // pdb params: original, splitBone, trunk, branch
 // pdb locals: branchMode, ragdollInstance, mode, rigidBodies, boneToRigidBody, constraints, body, constraint
@@ -654,7 +655,7 @@ void __cdecl hkaRagdollUtils_splitRagdollInstanceShallow(Ragdoll* original, int 
         }
         Ragdoll* result = (Ragdoll*)scratchState()->heap->AllocateMemoryBlock(0x30);
         result->memorySizeAndFlags = 0x30;
-        result = result->FUN_00ce2510(bodies, constraints, original->getSkeleton(), remap);
+        result = result->hkaRagdollInstance_View(bodies, constraints, original->getSkeleton(), remap);
         *outputs[partition] = result;
         HeapAllocator* allocator = scratchState()->heap;
         remap.size = 0;
@@ -667,14 +668,14 @@ void __cdecl hkaRagdollUtils_splitRagdollInstanceShallow(Ragdoll* original, int 
     }
     freeBuffer(scratchState()->heap, mask, maskCapacity);
 }
-}  // namespace fnv_00ceaf60
+}  // namespace fnv_splitRagdollInstanceShallow
 
 extern "C" void _ReadWriteBarrier();
-extern LocalM128 DAT_010c71e0;
-extern LocalM128 DAT_010c7170;
-extern LocalM128 DAT_010c44d0;
-extern LocalM128 DAT_010c4c00;
-extern LocalM128 DAT_010c4c10;
+extern LocalM128 g_rotationOffset_010c71e0;
+extern LocalM128 g_rowMask_010c7170;
+extern LocalM128 negateMask_010c44d0;
+extern LocalM128 negateMask_010c4c00;
+extern LocalM128 g_absMask_010c4c10;
 
 struct hkBoolR
 {
@@ -754,11 +755,11 @@ inline void hkVector4::addMul4(const hkSimdReal& a, const hkVector4& b)
 }
 inline void hkVector4::setNeg4(const hkVector4& a)
 {
-    m_vComponents = _mm_xor_ps(a.m_vComponents, DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(a.m_vComponents, negateMask_010c44d0);
 }
 inline void hkVector4::setNeg3(const hkVector4& a)
 {
-    m_vComponents = _mm_xor_ps(a.m_vComponents, DAT_010c4c00);
+    m_vComponents = _mm_xor_ps(a.m_vComponents, negateMask_010c4c00);
 }
 inline void hkVector4::setCross(const hkVector4& a, const hkVector4& b)
 {
@@ -792,7 +793,7 @@ inline void hkVector4::broadcast(int i)
 __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& a, const hkVector4& b)
 {
     hkVector4 half;
-    half.getQuad() = DAT_010c71e0;
+    half.getQuad() = g_rotationOffset_010c71e0;
     hkVector4 real;
     real.setBroadcast(a.getImag(), 3);
     hkVector4 factor;
@@ -811,7 +812,7 @@ __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& a, const h
 __forceinline void hkVector4::setRotatedInverseDir(const hkQuaternion& a, const hkVector4& b)
 {
     hkVector4 half;
-    half.getQuad() = DAT_010c71e0;
+    half.getQuad() = g_rotationOffset_010c71e0;
     hkVector4 real;
     real.setBroadcast(a.getImag(), 3);
     hkVector4 factor;
@@ -874,14 +875,14 @@ static inline LocalM128 reciprocalQuad(LocalM128 a)
 inline void hkVector4::setReciprocal3(const hkVector4& a)
 {
     hkVector4 one;
-    one.getQuad() = DAT_010c7170;
+    one.getQuad() = g_rowMask_010c7170;
     hkVector4 combined;
     combined.setXYZW(a, one);
     getQuad() = reciprocalQuad(combined.getQuad());
 }
 inline void hkVector4::setXYZ0(const hkVector4& a)
 {
-    m_vComponents = _mm_and_ps(a, DAT_010c4c10);
+    m_vComponents = _mm_and_ps(a, g_absMask_010c4c10);
 }
 // local form of hkQsTransform: 0x00ce9880 needs inline SetProduct/SetConjugate; shared out-of-line operations do not reproduce exe bytes.
 struct hkQsXform
@@ -890,7 +891,7 @@ struct hkQsXform
     hkQuaternion m_rotation;
     hkVector4 m_vScale;
 
-    hkBoolR ProcessAndReturnValue_00ce5120(const hkQsXform& other, float eps) const;
+    hkBoolR IsApproximatelyEqual(const hkQsXform& other, float eps) const;
     void setFromTransformNoScale(const void* transform);
     void CopyRotationAndTranslationToTarget(void* transformOut) const;
 
@@ -927,12 +928,12 @@ struct MassA
     void* unk00;
     void* unk04;
     unsigned char unk08, unk09, unk0a, unk0b;
-    void FUN_00d733e0();
+    void ConstructZeroedEnabledState_Class();
 };
 struct MassB
 {
     hkVector4 unk00;
-    void FUN_00d73410();
+    void ConstructClearedFieldPair_Class();
 };
 struct ErrorIface
 {
@@ -947,8 +948,8 @@ struct ShapeObj
 {
     int unk00;
     unsigned short m_usMemSizeAndFlags;
-    ShapeObj* FUN_00cf5990(void* shape, const hkXform& t);
-    void FUN_00c905b0();
+    ShapeObj* hkReferencedObject_View(void* shape, const hkXform& t);
+    void hkReferencedObject_removeReference();
 };
 struct Body
 {
@@ -1020,8 +1021,8 @@ struct Body
 };
 void __cdecl hkpEntity_RemapSingleEntityCollisionShapes(Body* body, MassA* a, MassB* b);
 
-extern hkQsXform DAT_01268700;
-extern float DAT_01017d00;
+extern hkQsXform g_kIdentityQsTransform;
+extern float kFloat_0p001_01017d00;
 
 static __forceinline SpawnedAllocator& heap(hkMemoryRouter* router)
 {
@@ -1030,17 +1031,17 @@ static __forceinline SpawnedAllocator& heap(hkMemoryRouter* router)
 
 static __forceinline ErrorIface* GetError()
 {
-    return (ErrorIface*)DAT_01268360;
+    return (ErrorIface*)s_instance_01268360;
 }
 
 // @fnv 0x00ce9880
-// src: XBOX_PDB 0x00ce9880
+// src: XBOX_RETAIL_PDB 0x00ce9880
 // pdb: moveRigidBodyPivot | hkaRagdollUtils.obj | retail, upstream name already matches, high
 // pdb params: rigidBody, localFromBone
 // pdb locals: worldFromBone, boneFromLocal, originalCenterOfMassWS, worldFromLocal, wasEnabled, theTransform, options, results, newTransform, newCenterOfMassLS
 static __declspec(noinline) int moveRigidBodyPivot(const hkQsXform& rigidBody, Body* localFromBone)
 {
-    if (rigidBody.ProcessAndReturnValue_00ce5120(DAT_01268700, DAT_01017d00).m_cBooleanValue == 0)
+    if (rigidBody.IsApproximatelyEqual(g_kIdentityQsTransform, kFloat_0p001_01017d00).m_cBooleanValue == 0)
     {
         hkQsXform bodyQs;
         bodyQs.setFromTransformNoScale(&localFromBone->m_kMotionTransform);
@@ -1058,15 +1059,15 @@ static __declspec(noinline) int moveRigidBodyPivot(const hkQsXform& rigidBody, B
             inv.CopyRotationAndTranslationToTarget(&kXform);
             ShapeObj* pShapeObj = (ShapeObj*)heap(hkMemoryRouter_getInstance()).allocate(0x70);
             pShapeObj->m_usMemSizeAndFlags = 0x70;
-            ShapeObj* pTransformedShape = pShapeObj->FUN_00cf5990(shape, kXform);
+            ShapeObj* pTransformedShape = pShapeObj->hkReferencedObject_View(shape, kXform);
             localFromBone->SetCollisionShapeAndKey(pTransformedShape);
-            pTransformedShape->FUN_00c905b0();
+            pTransformedShape->hkReferencedObject_removeReference();
         }
         {
             MassA a;
-            a.FUN_00d733e0();
+            a.ConstructZeroedEnabledState_Class();
             MassB b;
-            b.FUN_00d73410();
+            b.ConstructClearedFieldPair_Class();
             hkpEntity_RemapSingleEntityCollisionShapes(localFromBone, &a, &b);
         }
         GetError()->SetErrorCodeEnabled(0x2ff8c16f, bErrorEnabled);
@@ -1084,7 +1085,7 @@ static __declspec(noinline) int moveRigidBodyPivot(const hkQsXform& rigidBody, B
 volatile int g_inT;
 volatile int g_inBody;
 volatile int g_out;
-void CallTarget_ce9880()
+void moveRigidBodyPivot_00ce9880()
 {
     g_out = moveRigidBodyPivot(*(const hkQsXform*)g_inT, (Body*)g_inBody);
 }

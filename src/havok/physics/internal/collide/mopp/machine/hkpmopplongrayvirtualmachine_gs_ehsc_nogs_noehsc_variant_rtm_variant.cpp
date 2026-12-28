@@ -59,12 +59,12 @@ __forceinline void hkVector4::mul4(const hkSimdReal& s)
 {
     m_vComponents = _mm_mul_ps(_mm_shuffle_ps(s.m_vValue, s.m_vValue, 0), m_vComponents);
 }
-extern "C" __m128 DAT_010ec7f0;
+extern "C" __m128 ones_010ec7f0;
 __forceinline void hkVector4::setInterpolate4(const hkVector4& a, const hkVector4& b,
                                              const hkSimdReal& factor)
 {
     __m128 t = _mm_shuffle_ps(factor.m_vValue, factor.m_vValue, 0);
-    __m128 rest = _mm_sub_ps(DAT_010ec7f0, t);
+    __m128 rest = _mm_sub_ps(ones_010ec7f0, t);
     m_vComponents = _mm_add_ps(_mm_mul_ps(rest, a.m_vComponents), _mm_mul_ps(t, b.m_vComponents));
 }
 
@@ -137,15 +137,15 @@ struct LongRayVm
     int m_iCurrentChunkId;
 
     void hkpMoppLongRayVirtualMachine_queryRayOnTree(const LongRayQueryInt* query, const unsigned char* PC, LongRayQueryFloat* fQuery, int chunkOffset);
-    LongRayBool UpdateState_00dd2df0(const void* collection, const LongRayCode* code, const LongRayInput& input,
+    LongRayBool QueryLongRay(const void* collection, const LongRayCode* code, const LongRayInput& input,
                              void* collector);
 };
 
 // @fnv 0x00dd2df0
-// src: GUESS 0x00dd2df0 (confidence: low)
+// src: GUESS 0x00dd2df0 (confidence: high)
 // pdb: hkpMoppLongRayVirtualMachine::queryLongRay | hkpMoppLongRayVirtualMachine.obj | retail, object-file run extension, low
 // pdb params: collection, code, input, rayResult
-LongRayBool LongRayVm::UpdateState_00dd2df0(const void* collection, const LongRayCode* code, const LongRayInput& input,
+LongRayBool LongRayVm::QueryLongRay(const void* collection, const LongRayCode* code, const LongRayInput& input,
                                     void* collector)
 {
     m_fEarlyOutHitFraction = 1.0f;
@@ -195,10 +195,10 @@ static __forceinline int readTriple(const unsigned char* q)
     y += q[2];
     return y;
 }
-extern "C" __m128 DAT_010ec7f0;
-extern "C" float DAT_01011d78;
-extern "C" const char DAT_010d5100[];
-extern "C" const char DAT_010d7b2c[];
+extern "C" __m128 ones_010ec7f0;
+extern "C" float g_fZeroE36120_01011d78;
+extern "C" const char str_UnknownCommandThisMoppDataHasBeen[];
+extern "C" const char str_CollideMoppMachine[];
 struct BoolResult
 {
     char value;
@@ -227,7 +227,7 @@ struct RayState
     float scale;
     unsigned primitiveOffset;
     unsigned properties[1];
-    void FUN_00dd1f00(const RayState*);
+    void CopyConstructState_Class(const RayState*);
 };
 struct MoppData
 {
@@ -300,9 +300,9 @@ struct ErrorText
     int unk00;
     int unk04;
     void* writer;
-    void FUN_00cb1600(void*, int);
-    void ProcessAndReturnValue_00cc01c0(const char*);
-    void FUN_00cc00e0();
+    void hkErrStream_View(void*, int);
+    void Append(const char*);
+    void hkOstream_View();
 };
 struct ErrorLogger
 {
@@ -311,9 +311,9 @@ struct ErrorLogger
     virtual void unused08();
     virtual int report(int, int, const char*, const char*, int);
 };
-extern "C" ErrorLogger* DAT_01268360;
-extern "C" unsigned char DAT_01269cbd;
-void __cdecl FUN_00df22f0(unsigned char*);
+extern "C" ErrorLogger* s_instance_01268360;
+extern "C" unsigned char g_bMoppLongRayKeyCodeValid;
+void __cdecl ValidateHavokKeyCode(unsigned char*);
 struct MoppMachine
 {
     int unk00;
@@ -344,17 +344,17 @@ struct MoppMachine
     void hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState*, const unsigned char*, RayPair*, int);
 };
 // @fnv 0x00dd1f30
-// src: XBOX_PDB 0x00dd1f30
+// src: XBOX_RETAIL_PDB 0x00dd1f30
 // pdb: hkpMoppLongRayVirtualMachine::queryRayOnTree | hkpMoppLongRayVirtualMachine.obj | retail, string-set bridge, high
 // pdb params: query, PC, fQuery, chunkOffset
 // pdb locals: scaledQuery, leftFloat, ratio, fraction, f, assertBuf, ostr
 void MoppMachine::hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState* state, const unsigned char* code, RayPair* fQuery, int chunkOffset)
 {
     RayState localState;
-    if (!DAT_01269cbd)
+    if (!g_bMoppLongRayKeyCodeValid)
     {
-        FUN_00df22f0(&DAT_01269cbd);
-        if (!DAT_01269cbd)
+        ValidateHavokKeyCode(&g_bMoppLongRayKeyCodeValid);
+        if (!g_bMoppLongRayKeyCodeValid)
             return;
     }
     __assume((reinterpret_cast<unsigned>(fQuery) & 15) == 0);
@@ -618,7 +618,7 @@ void MoppMachine::hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState* st
         case 3:
         case 4: {
             hkVector4 dv;
-            dv.set((float)(int)code[1], (float)(int)code[2], (float)(int)code[3], DAT_01011d78);
+            dv.set((float)(int)code[1], (float)(int)code[2], (float)(int)code[3], g_fZeroE36120_01011d78);
             __m128 d = dv.getQuad();
             float factor = (float)(1 << command);
             fQuery->ends[0].sub4(dv);
@@ -639,7 +639,7 @@ void MoppMachine::hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState* st
             int value = code[1];
             if (state != &localState)
             {
-                localState.FUN_00dd1f00(state);
+                localState.CopyConstructState_Class(state);
                 state = &localState;
             }
             localState.primitiveOffset += value;
@@ -650,7 +650,7 @@ void MoppMachine::hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState* st
             int value = (code[1] << 8) + code[2];
             if (state != &localState)
             {
-                localState.FUN_00dd1f00(state);
+                localState.CopyConstructState_Class(state);
                 state = &localState;
             }
             localState.primitiveOffset += value;
@@ -661,7 +661,7 @@ void MoppMachine::hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState* st
             int value = (((((code[1] << 8) + code[2]) << 8) + code[3]) << 8) + code[4];
             if (state != &localState)
             {
-                localState.FUN_00dd1f00(state);
+                localState.CopyConstructState_Class(state);
                 state = &localState;
             }
             localState.primitiveOffset = value;
@@ -695,7 +695,7 @@ void MoppMachine::hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState* st
             int saved = localState.properties[0];
             if (state != &localState)
             {
-                localState.FUN_00dd1f00(state);
+                localState.CopyConstructState_Class(state);
                 state = &localState;
             }
             localState.properties[0] = saved;
@@ -704,16 +704,16 @@ void MoppMachine::hkpMoppLongRayVirtualMachine_queryRayOnTree(const RayState* st
         default: {
             __declspec(align(16)) char buffer[512];
             ErrorText message;
-            message.FUN_00cb1600(buffer, 512);
-            message.ProcessAndReturnValue_00cc01c0(DAT_010d5100);
-            if (DAT_01268360->report(3, 0x1298fedd, buffer, DAT_010d7b2c, 554))
+            message.hkErrStream_View(buffer, 512);
+            message.Append(str_UnknownCommandThisMoppDataHasBeen);
+            if (s_instance_01268360->report(3, 0x1298fedd, buffer, str_CollideMoppMachine, 554))
             {
                 __debugbreak();
-                message.FUN_00cc00e0();
+                message.hkOstream_View();
             }
             else
             {
-                message.FUN_00cc00e0();
+                message.hkOstream_View();
             }
             continue;
         }

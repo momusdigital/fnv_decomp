@@ -33,17 +33,17 @@ class NiScreenSpaceCamera : public NiCamera
         PrimitiveArray(unsigned short maxSize, unsigned short growBy);
         virtual ~PrimitiveArray() throw();
 
-        void FUN_00a2e620() throw();
+        void RemoveAll() throw();
         void AssignElement(unsigned int index, unsigned int* element) throw();
-        void FUN_00a90980(unsigned int index, unsigned int* element) throw();
+        void SetAt_00a90980(unsigned int index, unsigned int* element) throw();
     };
 
     NiScreenSpaceCamera();
     virtual ~NiScreenSpaceCamera();
 
-    void __thiscall FUN_00a915d0();
-    void* __thiscall FUN_00a91e60(unsigned int flags);
-    NiScreenSpaceCamera* __thiscall NiScreenSpaceCamera_00a91d80();
+    void __thiscall NiScreenSpaceCamera_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
+    NiScreenSpaceCamera* __thiscall NiScreenSpaceCamera_Construct();
 
     PrimitiveArray<void*> m_kObjectPointers;
     PrimitiveArray<float> m_kFloatValues;

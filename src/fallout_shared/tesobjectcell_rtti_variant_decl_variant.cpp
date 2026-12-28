@@ -1,6 +1,6 @@
 
 // src/fallout_shared/tesobjectcell_rtti_variant_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x005434d0: the skeleton of src/fallout_shared/tesobjectcell_rtti_variant.cpp
-// with declarations corrected to what the original code does (tesobjectcell_packet_rtti_variant.h: public: virtual ~TESObjectCELL(); -> public: virtual ~TESObjectCELL(); virtual void Vir; tesobjectcell_packet_rtti_variant.h: TESObjectCELL += bool FUN_005434d0(struct FormGroupQuery* group); bool IsFormTypeBelowThreshold(struct FormGroupQuery* group); unsigned int FUN_00544). Move the function to its real unit once
+// with declarations corrected to what the original code does (tesobjectcell_packet_rtti_variant.h: public: virtual ~TESObjectCELL(); -> public: virtual ~TESObjectCELL(); virtual void Vir; tesobjectcell_packet_rtti_variant.h: TESObjectCELL += bool SavesBefore(struct FormGroupQuery* group); bool IsFormTypeBelowThreshold(struct FormGroupQuery* group); unsigned int FUN_00544). Move the function to its real unit once
 // that unit declares it this way.
 
 // src/fallout_shared/tesobjectcell_rtti_variant.cpp - RTTI variant unit created 2026-10-24 by rtti_variants.py for paused functions whose original code needs
@@ -30,16 +30,16 @@ class DoorCell
   public:
     TESForm* GetOwner();
 };
-extern unsigned int DAT_011ca438;
+extern unsigned int g_pGrassNode;
 class GarbageCollectorObjectPtr
 {
   public:
     NiAVObject* operator->() const;
 };
-class GlobalObject_00633c90 : public GarbageCollectorObjectPtr
+class Init_GlobalObject_00633c90 : public GarbageCollectorObjectPtr
 {
 };
-extern GlobalObject_00633c90 g_011deda4;
+extern Init_GlobalObject_00633c90 g_spWeatherRoot;
 struct InteriorCellData
 {
     char pad[0x20];
@@ -50,7 +50,7 @@ class CellLightingTemplate
   public:
     float TESCombatStyle_GetWeaponMinRangeMult();
 };
-extern BGSLoadedReferenceCollection* DAT_011c95c8;
+extern BGSLoadedReferenceCollection* g_pLoadedReferenceCollection;
 class ActorCause;
 class BSExtraData;
 #include "../../include/RecursiveSpinLock.h"
@@ -219,9 +219,9 @@ class RefView : public TESObjectREFR
 
     void* BGSSaveFormBuffer_GetForm();
     bool TESObjectREFR_GetVisibleDistant();
-    bool FUN_00440da0();  // GetDisabled
+    bool GetDisabled_00440da0_2();  // GetDisabled
     class RefExtra* BSFile_GetDevice();
-    TESObjectCELL* FUN_008d6f30();  // GetParentCell
+    TESObjectCELL* GetParentCell_008d6f30_2();  // GetParentCell
     bool TESObjectREFR_HasScript();
     bool TESObjectREFR_IsActivatingChildren();
     bool TESForm_GetDisabledOrDeleted();
@@ -236,11 +236,11 @@ class RefExtra
 };
 struct RefList
 {
-    void FUN_005ae3d0(RefView*& rpkRef);  // AddHead
+    void AddHead_005ae3d0(RefView*& rpkRef);  // AddHead
     bool BSSimpleList_TESLevSpell_IsInList(RefView*& rpkRef);  // IsInList
 };
-extern RefList DAT_011ca13c;
-extern RefList DAT_011ca144;
+extern RefList g_kAutoWaterReflectedRefList;
+extern RefList g_kHighFlagRefList;
 class CellNavHandler
 {
   public:
@@ -249,53 +249,53 @@ class CellNavHandler
 class CellDataHandler
 {
   public:
-    bool FUN_004516b0();
+    bool GetSaveLoad_004516b0();
 };
-extern CellDataHandler* DAT_011c3f2c;
+extern CellDataHandler* g_dataHandler_011c3f2c_2;
 class CellTES
 {
   public:
-    bool FUN_004511e0(TESObjectCELL* pkCell, int iValue);
+    bool IsCellLoaded(TESObjectCELL* pkCell, int iValue);
     int TES_GetCellPriority(TESObjectCELL* apCell, int apPos, int iB);
 };
-extern CellTES* DAT_011dea10;
+extern CellTES* g_TES_011dea10;
 class CellPlayer
 {
   public:
-    bool FUN_0094df60();
+    bool IsSleepingOrResting_0094df60();
 };
 // IsSleepingOrResting
-extern CellPlayer* DAT_011dea3c;
+extern CellPlayer* g_thePlayer_011dea3c_2;
 class CellSaveLoad
 {
   public:
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
 };
-extern CellSaveLoad* DAT_011de45c;
+extern CellSaveLoad* g_TESSaveLoadGame_011de45c_2;
 class CellModelLoader
 {
   public:
     void ModelLoader_QueueReference(RefView* pkRef, int iCell);
 };
-extern CellModelLoader* DAT_011c3b3c;
+extern CellModelLoader* g_modelLoader_011c3b3c;
 class CellProcessLists
 {
   public:
-    void FUN_0096e870(RefView* pkRef);
+    void AddActorToTempChangeList(RefView* pkRef);
 };
-extern CellProcessLists DAT_011e0e80;
+extern CellProcessLists g_processLists_011e0e80_2;
 class CellNodeMap
 {
   public:
     bool RemoveKey(void* pvNode);
 };
-extern CellNodeMap DAT_011ca0f4;
+extern CellNodeMap g_kQueuedChildAttachMap;
 class CellTaskQueue
 {
   public:
     void TaskQueueInterface_QueueSet3DNull(RefView* pkRef);
 };
-CellTaskQueue* FUN_004537b0();
+CellTaskQueue* GetInstance_004537b0();
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 
 class ReferenceList
@@ -312,13 +312,13 @@ class ReferenceList
     void RemoveAll();
 };
 // Verified native methods use only their typed receiver in ECX.
-ReferenceList* __fastcall GetRefList_009604f0(TESObjectCELL* cell);
-TESObjectCELL* __fastcall FUN_005f36f0(TESWorldSpace* world);
+ReferenceList* __fastcall GetRefs_009604f0(TESObjectCELL* cell);
+TESObjectCELL* __fastcall GetPrevPath_005f36f0(TESWorldSpace* world);
 TESBoundObject* __fastcall BGSSaveFormBuffer_GetForm(TESObjectREFR* reference);
-bool __fastcall FUN_00440d80(const TESObjectREFR* reference);
-bool __fastcall FUN_00440da0(TESObjectREFR* reference);
-bool __fastcall FUN_00477ba0(TESObjectREFR* reference);
-void* __fastcall FUN_00568e50(TESObjectREFR* reference);
+bool __fastcall IsDeleted_00440d80_2(const TESObjectREFR* reference);
+bool __fastcall GetDisabled_00440da0_2(TESObjectREFR* reference);
+bool __fastcall IsDisabled_00477ba0(TESObjectREFR* reference);
+void* __fastcall TESObjectREFR_GetTeleport(TESObjectREFR* reference);
 void __fastcall TESObjectCELL_CellRefLockLeave(TESObjectCELL* cell);
 unsigned int __cdecl GetRandomNumberInRange(int low, int high);
 TESObjectREFR* __cdecl TESObjectCELL_PickRandomTeleportDoorInSpace(TESForm* apDoorSpace, TESForm* apTargetSpace, void* appOutBackUp);
@@ -327,10 +327,10 @@ struct FormGroupQuery
 {
     unsigned int tag, unk04, value, kind;
 };
-extern unsigned int DAT_01187020;
+extern unsigned int kGroupFormType_01187020;
 TESForm* TESForm_GetFormByNumericID(unsigned int);
 // @fnv 0x005434d0
-// src: XBOX_PDB 0x005434d0
+// src: XBOX_RETAIL_PDB 0x005434d0
 // pdb: TESObjectCELL::SavesBefore | TESObjectCELL.obj | retail, vtable slot, high
 // pdb params: apForm
 // pdb locals: bretval, pcellchild, pothercell, bcheckblocks, potherworld, pworld
@@ -339,7 +339,7 @@ bool TESObjectCELL::SavesBefore(FormGroupQuery* apGroupFORM)
 
     bool matched = false;
 
-    if (apGroupFORM && apGroupFORM->tag == DAT_01187020)
+    if (apGroupFORM && apGroupFORM->tag == kGroupFormType_01187020)
     {
 
         switch (apGroupFORM->kind)
@@ -383,7 +383,7 @@ bool TESObjectCELL::SavesBefore(FormGroupQuery* apGroupFORM)
             if (!IsCellInterior())
             {
 
-                if (FUN_005516c0())
+                if (GetPersistentCell_Class())
                     matched = true;
 
                 else if (GetGroupBlockKey() < apGroupFORM->value)
@@ -399,7 +399,7 @@ bool TESObjectCELL::SavesBefore(FormGroupQuery* apGroupFORM)
             if (!IsCellInterior())
             {
 
-                if (FUN_005516c0())
+                if (GetPersistentCell_Class())
                     matched = true;
 
                 else if (GetGroupSubBlockKey() < apGroupFORM->value)

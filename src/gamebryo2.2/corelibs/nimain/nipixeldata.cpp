@@ -19,6 +19,7 @@ __forceinline bool pixelCompressed(int f)
 
 // Initializes pixel format, mipmap levels, faces, per-level widths/heights/offsets, allocates data and copies the level tables.
 // @fnv 0x00a7c190
+// src: XBOX_RETAIL_PDB 0x00a7c190
 // pdb: NiPixelData::NiPixelData | NiPixelData.obj | retail, call graph, high
 NiPixelData::NiPixelData(unsigned int uiWidth, unsigned int uiHeight, const NiPixelFormat& kFormat,
                          unsigned int uiMipmapLevels, unsigned int uiFaces) throw()
@@ -98,8 +99,9 @@ NiPixelData::NiPixelData(unsigned int uiWidth, unsigned int uiHeight, const NiPi
 void __fastcall NiPixelData_dtor(void*);
 
 // @fnv 0x00a7c450
+// src: EXE 0x00a7c450
 // pdb: NiPixelData::`scalar deleting destructor' | NiPixelData.obj | retail, object-file gap fill, high
-void* __fastcall FUN_00a7c450(void* pThis, int, unsigned int flags)
+void* __fastcall ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
     NiPixelData_dtor(pThis);
     if (flags & 1)
@@ -107,11 +109,11 @@ void* __fastcall FUN_00a7c450(void* pThis, int, unsigned int flags)
     return pThis;
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     int pad;
 };
-extern GlobalObjectO2_00a7b610 NiPixelData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a90 (old: DAT_011f4a90/g_011f4a90)
+extern ConstructRtti_GlobalObjectO2 NiPixelData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a90 (old: DAT_011f4a90/g_011f4a90)
 // @fnv 0x00a7c020
 const NiRTTI* NiPixelData::GetRTTI() const
 {
@@ -120,6 +122,7 @@ const NiRTTI* NiPixelData::GetRTTI() const
 
 
 // @fnv 0x00a7bee0
+// src: XBOX_RETAIL_PDB 0x00a7bee0
 // pdb: NiPixelData::RegisterStreamables | NiPixelData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 bool NiPixelData::RegisterStreamables(NiStream& kStream)
@@ -139,7 +142,7 @@ bool NiPixelData::RegisterStreamables(NiStream& kStream)
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-extern int DAT_0109dbb4;
+extern int NiPixelData_vtable;
 // Constructor entry points used by the default and copy initialization paths.
 struct NiObjectInitialization
 {
@@ -153,13 +156,14 @@ struct NiPixelFormatInitialization
 static __forceinline void InitializePixelData(NiPixelData* data)
 {
     reinterpret_cast<NiObjectInitialization*>(data)->Construct();
-    *reinterpret_cast<void**>(data) = &DAT_0109dbb4;
+    *reinterpret_cast<void**>(data) = &NiPixelData_vtable;
     reinterpret_cast<NiPixelFormatInitialization*>(&data->m_kPixelFormat)->Construct();
     data->m_spPalette.value = 0;
 }
 
 // Allocates and initializes the default pixel data object.
 // @fnv 0x00a7c3f0
+// src: XBOX_RETAIL_PDB 0x00a7c3f0
 // pdb: NiPixelData::CreateObject | NiPixelData.obj | retail, object-file gap fill, high
 // pdb locals: pkObject
 void* __cdecl CreateSpawnedPixelData()
@@ -203,6 +207,7 @@ static __forceinline void TransferData(NiStream* stream, const void* bytes, unsi
 
 // Serializes the pixel format, palette, mipmap level/stride/width/height/offset arrays, face count and pixel data through the stream.
 // @fnv 0x00a7c670
+// src: XBOX_RETAIL_PDB 0x00a7c670
 // pdb: NiPixelData::SaveBinary | NiPixelData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: i
@@ -263,6 +268,7 @@ template <class T> static __forceinline void ReadBinaryValue(NiStream& stream, T
 
 // Loads pixel format, mipmap levels, per-mipmap width/height/offset, faces and pixel data from the stream, then allocates and copies them.
 // @fnv 0x00a7c470
+// src: XBOX_RETAIL_PDB 0x00a7c470
 // pdb: NiPixelData::LoadBinary | NiPixelData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: auiOffsetInBytes, auiHeight, auiWidth, uiDestSize, i
@@ -314,7 +320,7 @@ inline void StrArr::AppendReference(char*& element)
     SetAt(uiIndex, element);
 }
 
-struct Base00a5d6e0
+struct NiObject_Base
 {
     void AppendCameraPathEntries(StrArr* pStrings);
 };
@@ -328,12 +334,13 @@ inline unsigned int PixelTotalSize(const NiPixelData* p)
 }
 // Appends the base debug strings plus Width, Height, mipmap level, face count, total and per-face byte sizes to pkStrings.
 // @fnv 0x00a7c820
+// src: XBOX_RETAIL_PDB 0x00a7c820
 // pdb: NiPixelData::GetViewerStrings | NiPixelData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiPixelData::GetViewerStrings(NiViewerStringsArray* strings)
 {
     StrArr* pkStrings = reinterpret_cast<StrArr*>(strings);
-    ((Base00a5d6e0*)this)->AppendCameraPathEntries(pkStrings);
+    ((NiObject_Base*)this)->AppendCameraPathEntries(pkStrings);
     char* pcString = NiViewerStrings_NiGetViewerString_Title(*(char**)&NiPixelData_ms_RTTI);
     pkStrings->AppendReference(pcString);
     pcString = NiGetViewerString_00a7d510("Width", GetWidth());
@@ -374,12 +381,13 @@ static __forceinline void AssignPalette(NiPalettePointer& palette, NiObject* obj
 }
 // Calls the base LinkObject on kStream, then loads m_spPalette from the stream.
 // @fnv 0x00a7be80
+// src: XBOX_RETAIL_PDB 0x00a7be80
 // pdb: NiPixelData::LinkObject | NiPixelData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPixelData::LinkObject(NiStream& kStream)
 {
     reinterpret_cast<RendererDataBase_s*>(this)->LinkObject(kStream);
-    AssignPalette(m_spPalette, kStream.FUN_00a63430());
+    AssignPalette(m_spPalette, kStream.GetLoadedObject_00a63430());
 }
 
 
@@ -393,7 +401,7 @@ void __fastcall TeardownPixelDataBase(NiObject* data);
 void __fastcall NiPixelData_dtor(void* object)
 {
     NiPixelData* data = static_cast<NiPixelData*>(object);
-    *(void* volatile*)data = (void*)&DAT_0109dbb4;
+    *(void* volatile*)data = (void*)&NiPixelData_vtable;
     NiPalette* first = *(NiPalette* volatile*)&data->m_spPalette.value;
     if (first != 0)
     {
@@ -444,6 +452,7 @@ unsigned int NiPixelData::CalculateMipmapLevels(unsigned int width, unsigned int
 
 // Compares pixel format, palette, mipmap dimensions, face count, and pixel data of two NiPixelData objects, returning true only if all match.
 // @fnv 0x00a7bf10
+// src: XBOX_RETAIL_PDB 0x00a7bf10
 // pdb: NiPixelData::IsEqual | NiPixelData.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkPixelData, i
@@ -537,7 +546,7 @@ class NiPalettePtr
 NiPixelData* NiPixelData::NiPixelData_00a7c030(const NiPixelData& kSrc)
 {
     reinterpret_cast<NiObjectInitialization*>(this)->Construct();
-    *reinterpret_cast<void**>(this) = &DAT_0109dbb4;
+    *reinterpret_cast<void**>(this) = &NiPixelData_vtable;
     reinterpret_cast<NiPixelFormatInitialization*>(&m_kPixelFormat)->Construct();
     m_spPalette = NiPalettePointer();
     bNoConvert = false;

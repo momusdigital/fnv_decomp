@@ -32,8 +32,8 @@ class NiShadeProperty : public NiProperty
     int Type();
     int GetShaderType();
     int GetShaderPropertyType();
-    int FUN_00441110();
-    NiObject* CreateClone_00a81480(CloningProcess& cloning);
+    int GetMinLevel_00441110();
+    NiObject* CreateClone(CloningProcess& cloning);
     void NiDitherProperty_LoadBinary(NiStream& stream);
     bool NiCullingProperty_IsEqual(NiObject* object);
     void SaveToStream(NiStream& stream);

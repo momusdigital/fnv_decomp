@@ -12,15 +12,15 @@ class NiD3DVertexShader;
 #include "nid3dpass_types_NiTArray_NiPointer_NiD3DTextureStage__NiTNewInterface_NiPointer_NiD3DTextureStage_____.h"
 #include "nid3dpass_decls.h"
 
-struct __declspec(align(16)) S00b7c750_Matrix
+struct __declspec(align(16)) ShadowLightShader_Matrix
 {
     float m[4][4];
 };
 
-extern "C" S00b7c750_Matrix* __stdcall D3DXMatrixMultiplyTranspose_00ee6dfe(S00b7c750_Matrix* pOut, const S00b7c750_Matrix* pM1,
-                                                    const S00b7c750_Matrix* pM2);  // D3DXMatrixMultiply
+extern "C" ShadowLightShader_Matrix* __stdcall D3DXMatrixMultiplyTranspose_00ee6dfe(ShadowLightShader_Matrix* pOut, const ShadowLightShader_Matrix* pM1,
+                                                    const ShadowLightShader_Matrix* pM2);  // D3DXMatrixMultiply
 
-class S00b7c750_Device
+class ShadowLightShader_Device
 {
   public:
     virtual void vf000();
@@ -120,7 +120,7 @@ class S00b7c750_Device
     virtual long __stdcall SetVertexShaderConstantF(unsigned int uiStart, const float* pVector4, unsigned int ItemUpdateArray);
 };
 
-struct S00b7c750_Renderer
+struct ShadowLightShader_Renderer
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -130,10 +130,10 @@ struct S00b7c750_Renderer
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1C;
-    S00b7c750_Device* m_pkDevice;
+    ShadowLightShader_Device* m_pkDevice;
 };
 
-struct S00b7c750_Globals
+struct ShadowLightShader_Globals
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -158,11 +158,11 @@ struct S00b7c750_Globals
     unsigned int unk50;
     unsigned int unk54;
     unsigned int unk58;
-    S00b7c750_Renderer* m_pOwnerShader;
+    ShadowLightShader_Renderer* m_pOwnerShader;
 };
-extern S00b7c750_Globals* DAT_0126f74c;
+extern ShadowLightShader_Globals* g_pCurrentShaderObject_0126f74c;
 
-class S00b7c750_Camera
+class ShadowLightShader_Camera
 {
   public:
     void NiDX9Renderer_SetModelTransform(unsigned int auiCameraValue, unsigned int uiFlags);
@@ -758,7 +758,7 @@ class S00b7c750_Camera
     unsigned int unk934;
     unsigned int unk938;
     unsigned int unk93C;
-    S00b7c750_Matrix m_kView;
+    ShadowLightShader_Matrix m_kView;
     unsigned int unk980;
     unsigned int unk984;
     unsigned int unk988;
@@ -791,10 +791,10 @@ class S00b7c750_Camera
     unsigned int unk9F4;
     unsigned int unk9F8;
     unsigned int unk9FC;
-    S00b7c750_Matrix m_kProj;
+    ShadowLightShader_Matrix m_kProj;
 };
 
-class FUN_00b7c750_cls
+class ShadowLightShader
 {
   public:
     unsigned int unk00;
@@ -803,21 +803,21 @@ class FUN_00b7c750_cls
     unsigned int unk0C;
     unsigned int unk10;
     unsigned int unk14;
-    S00b7c750_Camera* m_pkAccumulationCamera;
+    ShadowLightShader_Camera* m_pkAccumulationCamera;
 
     long ShadowLightShader_SetupGeometryOpt_WorldViewProj(unsigned int apGeometry, unsigned int aWorld);
 };
 
 // @fnv 0x00b7c750
-// src: COMMUNITY 0x00b7c750
+// src: XBOX_RETAIL_PDB 0x00b7c750
 // pdb: ShadowLightShader::SetupGeometryOpt_WorldViewProj | ShadowLightShader.obj | retail, upstream name already matches, high
 // pdb params: apGeometry, aWorld
 // pdb locals: mat
-long FUN_00b7c750_cls::ShadowLightShader_SetupGeometryOpt_WorldViewProj(unsigned int apGeometry, unsigned int aWorld)
+long ShadowLightShader::ShadowLightShader_SetupGeometryOpt_WorldViewProj(unsigned int apGeometry, unsigned int aWorld)
 {
     m_pkAccumulationCamera->NiDX9Renderer_SetModelTransform(aWorld, 0);
-    S00b7c750_Matrix kViewProj;
+    ShadowLightShader_Matrix kViewProj;
     D3DXMatrixMultiplyTranspose_00ee6dfe(&kViewProj, &m_pkAccumulationCamera->m_kView, &m_pkAccumulationCamera->m_kProj);
-    S00b7c750_Renderer* pkRenderer = DAT_0126f74c->m_pOwnerShader;
+    ShadowLightShader_Renderer* pkRenderer = g_pCurrentShaderObject_0126f74c->m_pOwnerShader;
     return pkRenderer->m_pkDevice->SetVertexShaderConstantF(0, &kViewProj.m[0][0], 4);
 }

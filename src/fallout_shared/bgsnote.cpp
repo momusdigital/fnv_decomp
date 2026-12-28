@@ -60,6 +60,7 @@ TESDescription* BGSNote::GetNoteText()
 }
 
 // @fnv 0x005e8060
+// src: XBOX_RETAIL_PDB 0x005e8060
 // pdb: BGSNote::BGSNote | BGSNote.obj | retail, upstream name already matches, high
 BGSNote::BGSNote()
 {
@@ -101,6 +102,7 @@ void BGSNote::SetNoteType(NOTE_TYPE aeVal)
 }
 
 // @fnv 0x005e8900
+// src: XBOX_RETAIL_PDB 0x005e8900
 // pdb: BGSNote::InitItem | BGSNote.obj | retail, string-set bridge, high
 // pdb locals: plist, plastlist, itempint, pquest, psound, ptopic, pspeaker
 void BGSNote::InitItem()
@@ -173,6 +175,7 @@ void BGSNote::InitItem()
 
 // Reads a NOTE record's chunks from the file, dispatching editor ID, bounds, full name, model, texture, sounds, type, owner quests and type-specific chunks.
 // @fnv 0x005e84e0
+// src: XBOX_RETAIL_PDB 0x005e84e0
 // pdb: BGSNote::Load | BGSNote.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage, itempint, ctype, isize, ptemp, pdesc, pimage
@@ -299,7 +302,7 @@ int BGSNote::GetNoteType()
 
 // Returns the note's sound if its type is NT_SOUND, otherwise returns null.
 // @fnv 0x005e9100
-// src: XBOX_PDB 0x005e9100
+// src: XBOX_DEBUG_PDB 0x005e9100
 // pdb: BGSNote::GetNoteSound | BGSNote.obj | debug, upstream name already matches, high
 TESSound* BGSNote::GetNoteSound()
 {
@@ -321,7 +324,7 @@ TESTexture* BGSNote::GetNoteImage()
 
 // Returns the stored topic when GetNoteType() equals 3, otherwise returns null.
 // @fnv 0x005e9240
-// src: XBOX_PDB 0x005e9240
+// src: XBOX_DEBUG_PDB 0x005e9240
 // pdb: BGSNote::GetNoteTopic | BGSNote.obj | debug, upstream name already matches, high
 TESTopic* BGSNote::GetNoteTopic()
 {
@@ -332,6 +335,7 @@ TESTopic* BGSNote::GetNoteTopic()
 
 
 // @fnv 0x005e9270
+// src: XBOX_DEBUG_PDB 0x005e9270
 // pdb: BGSNote::SetNoteTopic | BGSNote.obj | debug, upstream name already matches, high
 // pdb params: apTopic
 void BGSNote::SetNoteTopic(TESTopic* apTopic)
@@ -342,7 +346,7 @@ void BGSNote::SetNoteTopic(TESTopic* apTopic)
 
 // Returns the stored TESActorBase pointer when GetNoteType() equals 3, otherwise returns null.
 // @fnv 0x005e92a0
-// src: XBOX_PDB 0x005e92a0
+// src: XBOX_DEBUG_PDB 0x005e92a0
 // pdb: BGSNote::GetNoteSpeaker | BGSNote.obj | debug, upstream name already matches, high
 TESActorBase* BGSNote::GetNoteSpeaker()
 {
@@ -354,6 +358,7 @@ TESActorBase* BGSNote::GetNoteSpeaker()
 
 // If GetNoteType() returns 3, stores apSpeaker into a field.
 // @fnv 0x005e92d0
+// src: XBOX_DEBUG_PDB 0x005e92d0
 // pdb: BGSNote::SetNoteSpeaker | BGSNote.obj | debug, upstream name already matches, high
 // pdb params: apSpeaker
 void BGSNote::SetNoteSpeaker(TESActorBase* apSpeaker)
@@ -365,6 +370,7 @@ void BGSNote::SetNoteSpeaker(TESActorBase* apSpeaker)
 
 // Stores the sound when the note type is NT_SOUND.
 // @fnv 0x005e9130
+// src: XBOX_DEBUG_PDB 0x005e9130
 // pdb: BGSNote::SetNoteSound | BGSNote.obj | debug, upstream name already matches, high
 // pdb params: apSound
 void BGSNote::SetNoteSound(TESSound* apSound)
@@ -396,6 +402,7 @@ void BGSNote::SetNoteImage(TESTexture* apTex)
 }
 
 // @fnv 0x005e9200
+// src: XBOX_DEBUG_PDB 0x005e9200
 // pdb: BGSNote::SetNoteText | BGSNote.obj | debug, upstream name already matches, high
 // pdb params: apDesc
 void BGSNote::SetNoteText(TESDescription* apDesc)
@@ -405,6 +412,7 @@ void BGSNote::SetNoteText(TESDescription* apDesc)
 }
 
 // @fnv 0x005e9480
+// src: XBOX_RETAIL_PDB 0x005e9480
 // pdb: BGSNote::LoadGame | BGSNote.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void BGSNote::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -415,6 +423,7 @@ void BGSNote::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x005e94d0
+// src: XBOX_RETAIL_PDB 0x005e94d0
 // pdb: BGSNote::Revert | BGSNote.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void BGSNote::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -425,6 +434,7 @@ void BGSNote::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x005e9300
+// src: XBOX_DEBUG_PDB 0x005e9300
 // pdb: BGSNote::SetHasBeenRead | BGSNote.obj | debug, object-file gap fill, medium
 // pdb params: abRead
 void BGSNote::SetSoundNotePlayed(bool abRead)
@@ -439,6 +449,7 @@ void BGSNote::SetSoundNotePlayed(bool abRead)
 }
 
 // @fnv 0x005e8170
+// src: XBOX_RETAIL_PDB 0x005e8170
 // pdb: BGSNote::~BGSNote | BGSNote.obj | retail, upstream name already matches, high
 BGSNote::~BGSNote()
 {
@@ -446,6 +457,7 @@ BGSNote::~BGSNote()
 }
 
 // @fnv 0x005e8270
+// src: XBOX_RETAIL_PDB 0x005e8270
 // pdb: BGSNote::ClearData | BGSNote.obj | retail, vtable slot, high
 void BGSNote::ClearNoteData()
 {
@@ -469,12 +481,13 @@ void SaveDataChunk(unsigned int, const void*, unsigned int);
 void TESDescription_SaveDescriptionData(void*, unsigned int);
 
 // @fnv 0x005e8300
+// src: XBOX_RETAIL_PDB 0x005e8300
 // pdb: BGSNote::Save | BGSNote.obj | retail, vtable slot, high
 // pdb locals: plist, itempint, pquest, psound, pdesc, pimage, ptopic, pspeaker
 void BGSNote::SaveNote()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::SaveName_00487010();
     TESModel::WriteToBuffer(0x4c444f4d, 0x54444f4d);
     TESTexture::Save(0x4e4f4349);
     BGSPickupPutdownSounds::Save();
@@ -531,6 +544,7 @@ void BGSNote::SaveNote()
 
 // Copies generic components, flags, speaker, type-specific data and owner quests from another BGSNote into this one.
 // @fnv 0x005e8c00
+// src: XBOX_RETAIL_PDB 0x005e8c00
 // pdb: BGSNote::Copy | BGSNote.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: plist, pcopy
@@ -572,6 +586,7 @@ void BGSNote::CopyFrom(const TESForm* apCopy)
 
 // Compares this note against apForm by base data, type-specific data and owner quest lists, returning true when they differ.
 // @fnv 0x005e8d60
+// src: XBOX_RETAIL_PDB 0x005e8d60
 // pdb: BGSNote::Compare | BGSNote.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp, plist, pdesc, pcompdesc, ptexture, pcomptexture, pquest

@@ -16,7 +16,7 @@ struct StoredPosition
     float unk00;
     NiPoint3 position;
 };
-extern "C" double DAT_01012070;
+extern "C" double g_maxLen_01012070;
 extern "C" float __cdecl GetSquaredDistanceToTriangle(const NiPoint3*, const FloatMatrix3*, void*, void*);
 struct CollisionGeometry
 {
@@ -28,7 +28,7 @@ struct CollisionGeometry
     float __thiscall NiSphereTriIntersector_Pseudodistance(const NiPoint3*, const NiPoint3*, float);
 };
 // @fnv 0x00eb5bf0
-// src: GAMEBRYO_LIB 0x00eb5bf0
+// src: XBOX_RETAIL_PDB 0x00eb5bf0
 // pdb: NiSphereTriIntersector::Pseudodistance | NiSphereTriIntersector.obj | retail, upstream name already matches, high
 // pdb params: kV0, kV1, fTime
 // pdb locals: kMTri, kMCenter, fPseudodistance
@@ -43,5 +43,5 @@ float __thiscall CollisionGeometry::NiSphereTriIntersector_Pseudodistance(const 
     adjustedBasis.m01 = scaledTranslation.y + adjustedBasis.m01;
     adjustedBasis.m02 = scaledTranslation.z + adjustedBasis.m02;
     return (float)(GetSquaredDistanceToTriangle(&offsetPoint, &adjustedBasis, &param64, &param68) * scaling -
-                   DAT_01012070);
+                   g_maxLen_01012070);
 }

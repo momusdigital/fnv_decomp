@@ -3,7 +3,7 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 
 
-class FUN_00ee8ac0_cls
+class NiTMapIterator_GetFirstPos_Class
 {
   public:
     virtual void vSlot0();
@@ -16,7 +16,7 @@ class FUN_00ee8ac0_cls
 // src: COMMUNITY 0x00ee8ac0
 // pdb: NiPointer<NiGPUProgramCache::NiGPUProgramDesc>::NiPointer<NiGPUProgramCache::NiGPUProgramDesc> | NiD3DGPUProgramCache.obj | debug, call graph, low
 // pdb params: pObject
-int* FUN_00ee8ac0_cls::NiTMapIterator_GetFirstPos()
+int* NiTMapIterator_GetFirstPos_Class::NiTMapIterator_GetFirstPos()
 {
     unsigned int count = m_uiCount;
     int i = 0;

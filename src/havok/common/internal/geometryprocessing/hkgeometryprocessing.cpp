@@ -10,34 +10,35 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010d9fc4;
+extern int IFunction_VhkVector4_vtable;
 
-struct FUN_00dee620
+struct hkGeometryProcessing_IFunction_hkVector4_float
 {
     void* m_pVTable;
-    __thiscall FUN_00dee620(int testFlag);
+    __thiscall hkGeometryProcessing_IFunction_hkVector4_float(int testFlag);
 };
 
 // @fnv 0x00dee620
+// src: EXE 0x00dee620
 // pdb: hkGeometryProcessing::IFunction<hkVector4,float>::`scalar deleting destructor' | hkGeometryProcessing.obj | retail, vtable slot, high
 // pdb params: this
-__thiscall FUN_00dee620::FUN_00dee620(int aiFlags)
+__thiscall hkGeometryProcessing_IFunction_hkVector4_float::hkGeometryProcessing_IFunction_hkVector4_float(int aiFlags)
 {
-    m_pVTable = &DAT_010d9fc4;
+    m_pVTable = &IFunction_VhkVector4_vtable;
     if (aiFlags & 1)
         Deallocate(this);
 }
 
-extern "C" void __cdecl hkVector4_ProcessEntries_00dedf10(void*, void*, void*, void*, int, int);
-// Forwards the four pointers to FUN_00dedf10 with two trailing int arguments set to 0.
+extern "C" void __cdecl S_generateRandomDistribution(void*, void*, void*, void*, int, int);
+// Forwards the four pointers to S_generateRandomDistribution with two trailing int arguments set to 0.
 // @fnv 0x00dee5f0
 // src: HAVOK_LIB 0x00dee5f0
 void __cdecl hkGeometryProcessing_generateRandomDistribution(void* first, void* second, void* third, void* fourth)
 {
-    hkVector4_ProcessEntries_00dedf10(first, second, third, fourth, 0, 0);
+    S_generateRandomDistribution(first, second, third, fourth, 0, 0);
 }
 
-struct FUN_00dee6b0_Class
+struct GetUnk04_Class
 {
     int unk00;
     float unk04;
@@ -45,28 +46,29 @@ struct FUN_00dee6b0_Class
 };
 // @fnv 0x00dee6b0
 // src: GUESS 0x00dee6b0 (confidence: low)
-float FUN_00dee6b0_Class::GetUnk04(int testFlag)
+float GetUnk04_Class::GetUnk04(int testFlag)
 {
     return unk04;
 }
 
-extern int DAT_010cd664;
+extern int Collector_vtable;
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00dee6c0_cls
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector
 {
     int m_vptr;
 
-    FUN_00dee6c0_cls* FUN_00dee6c0(unsigned char acFlags);
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
-// Sets the vtable pointer and, when acFlags has bit 0 set, frees this 0x40-byte object through the allocator from FUN_00c85750.
+// Sets the vtable pointer and, when acFlags has bit 0 set, frees this 0x40-byte object through the allocator from hkMemoryRouter_getInstance.
 // @fnv 0x00dee6c0
+// src: EXE 0x00dee6c0
 // pdb: hkGeometryProcessingInternals::NearestFeaturePolicy::`scalar deleting destructor' | hkGeometryProcessing.obj | retail, vtable slot, high
-FUN_00dee6c0_cls* FUN_00dee6c0_cls::FUN_00dee6c0(unsigned char acFlags)
+hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector* hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector::ScalarDeletingDestructor(unsigned char acFlags)
 {
-    m_vptr = (int)&DAT_010cd664;
+    m_vptr = (int)&Collector_vtable;
     if (acFlags & 1)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
@@ -78,7 +80,7 @@ FUN_00dee6c0_cls* FUN_00dee6c0_cls::FUN_00dee6c0(unsigned char acFlags)
 
 // Preserve the original SSE storage and its aliasing behavior in geometry helpers.
 namespace geometry_sse {
-// Exe 0x00de94b0 FUN_00de94b0: retain this LocalM128 view; the CRT type changes the matched code.
+// Exe 0x00de94b0 hkVector4_GetPointSegmentSquaredDistance: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -221,7 +223,7 @@ __forceinline float hkVector4::dot3scalar(const hkVector4& a) const
     return result;
 }
 
-extern const hkVector4 DAT_010c7160;
+extern const hkVector4 kFloat_0;
 
 // Computes the squared distance from point a to the segment bc, clamping the projection parameter to [0,1] and storing it in out.
 // @fnv 0x00de94b0
@@ -234,7 +236,7 @@ float __cdecl hkVector4_GetPointSegmentSquaredDistance(const hkVector4& a, const
     vSegmentVec.setSub4(c, b);
     const hkSimdReal fLenSq = vSegmentVec.lengthSquared3();
     const hkSimdReal num =
-        asSharedQuad(_mm_sub_ss(geometryQuad(DAT_010c7160), asGeometryQuad(vSegmentVec.dot3(d1).m_vValue)));
+        asSharedQuad(_mm_sub_ss(geometryQuad(kFloat_0), asGeometryQuad(vSegmentVec.dot3(d1).m_vValue)));
     const float t = num / fLenSq;
     *pfT = t;
     if (t < 0.0f)
@@ -251,8 +253,8 @@ float __cdecl hkVector4_GetPointSegmentSquaredDistance(const hkVector4& a, const
     return v.lengthSquared3();
 }
 
-namespace fnv_00dea810 {
-// Exe 0x00de94b0 FUN_00de94b0: retain this LocalM128 view; the CRT type changes the matched code.
+namespace fnv_hkVector4_FindSupportingVertex {
+// Exe 0x00de94b0 hkVector4_GetPointSegmentSquaredDistance: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -279,7 +281,7 @@ extern "C" LocalM128 _mm_and_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_or_ps(LocalM128, LocalM128);
 #endif
-extern float DAT_0104e148;
+extern float emptyMaximum_0104e148;
 
 struct hkVector4Comparisonq
 {
@@ -321,8 +323,8 @@ struct FourPointsArray
     int m_iElementCount;
 };
 
-extern hkVector4 DAT_010d9fe0;
-extern hkVector4 DAT_010d0fa0;
+extern hkVector4 kSupportVertexIndexStart;
+extern hkVector4 kSupportVertexIndexStep;
 
 static __forceinline void setSupporting(hkVector4& result, float x, float y, float z, float w)
 {
@@ -356,9 +358,9 @@ void __cdecl hkVector4_FindSupportingVertex(const FourPointsArray& rotatedVertic
 {
 
     hkVector4 vBestDot;
-    setSupporting(vBestDot, DAT_0104e148, DAT_0104e148, DAT_0104e148, DAT_0104e148);
+    setSupporting(vBestDot, emptyMaximum_0104e148, emptyMaximum_0104e148, emptyMaximum_0104e148, emptyMaximum_0104e148);
     hkVector4 vCurIndices;
-    supportingQuad(vCurIndices) = supportingQuad(DAT_010d9fe0);
+    supportingQuad(vCurIndices) = supportingQuad(kSupportVertexIndexStart);
     hkVector4 vBestIndices;
     supportingQuad(vBestIndices) = _mm_setzero_ps();
 
@@ -386,7 +388,7 @@ void __cdecl hkVector4_FindSupportingVertex(const FourPointsArray& rotatedVertic
             hkVector4Comparisonq comp = compareLessThan(vBestDot, dot);
             selectSupporting(vBestDot, comp, dot, vBestDot);
             selectSupporting(vBestIndices, comp, vCurIndices, vBestIndices);
-            supportingQuad(vCurIndices) = _mm_add_ps(supportingQuad(vCurIndices), supportingQuad(DAT_010d0fa0));
+            supportingQuad(vCurIndices) = _mm_add_ps(supportingQuad(vCurIndices), supportingQuad(kSupportVertexIndexStep));
             ++p;
         }
     }
@@ -402,11 +404,11 @@ void __cdecl hkVector4_FindSupportingVertex(const FourPointsArray& rotatedVertic
                             supportingQuad(f.m_kVertices[2]).m128_f32[c], 0.0f);
     *(int*)&supportingComponent(supportingVertexOut, 3) = vertexId | 0x3f000000;
 }
-}  // namespace fnv_00dea810
+}  // namespace fnv_hkVector4_FindSupportingVertex
 
-extern GeometryQuad DAT_010c71d0;
+extern GeometryQuad kVectorHalf;
 
-struct FUN_00dee640_cls
+struct UpdateNearestDistance_Class
 {
     int unk00;
     int unk04;
@@ -425,10 +427,10 @@ struct FUN_00dee640_cls
 // @fnv 0x00dee640
 // pdb: hkArrayBase<hkGeometryProcessing::TransposedVectors>::operator[] | hkGeometryProcessing.obj | debug, object-file run extension, low
 // pdb params: i
-float FUN_00dee640_cls::UpdateNearestDistance(void* pair)
+float UpdateNearestDistance_Class::UpdateNearestDistance(void* pair)
 {
     const GeometryQuad* ab = (const GeometryQuad*)pair;
-    GeometryQuad vMidpoint = _mm_mul_ps(_mm_add_ps(ab[0], ab[1]), DAT_010c71d0);
+    GeometryQuad vMidpoint = _mm_mul_ps(_mm_add_ps(ab[0], ab[1]), kVectorHalf);
     GeometryQuad d = _mm_sub_ps(m_vec10, vMidpoint);
     d = _mm_mul_ps(d, d);
     GeometryQuad xy = _mm_add_ss(_mm_shuffle_ps(d, d, 0x55), d);
@@ -442,7 +444,7 @@ float FUN_00dee640_cls::UpdateNearestDistance(void* pair)
     return 1.0f;
 }
 
-extern GeometryQuad DAT_01267e30;
+extern GeometryQuad g_vZero_01267e30;
 
 struct Vertex
 {
@@ -537,10 +539,10 @@ struct Sub08_cls
 
 struct Sub20_cls
 {
-    Triangle* UpdateFields_00e241a0(Triangle* node);
+    Triangle* allocate(Triangle* node);
 };
 
-struct FUN_00e19200_cls
+struct hkgpMesh
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -554,16 +556,16 @@ struct FUN_00e19200_cls
 // src: XBOX_RETAIL_PDB 0x00e19200
 // pdb: hkgpMesh::splitTriangle | hkgpMesh.obj | retail, object-file gap fill, high
 // pdb params: triangle, position, updatePlanes
-void FUN_00e19200_cls::hkgpMesh_splitTriangle(Triangle* triangle, const __m128* position, int updatePlanes)
+void hkgpMesh::hkgpMesh_splitTriangle(Triangle* triangle, const __m128* position, int updatePlanes)
 {
     PendingBlock stBlock;
     stBlock.m_40 = -1;
     stBlock.m_44 = -1;
     Vertex* v = m_08.hkgpAbstractMeshDefinitions_List_hkgpMeshBase_Vertex_hkgpAbstractMeshDefinitions_List_hkgpMeshBase_Vertex_hkgpMeshBase_BaseVertex_hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Vertex_32_hkContainerHeapAllocator_Item_hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Vertex_32_hkContainerHeapAllocator_allocate(&stBlock);
-    v->m_vHitNormal = DAT_01267e30;
+    v->m_vHitNormal = g_vZero_01267e30;
     v->m_vContactPosition = asGeometryQuad(*position);
-    Triangle* pTriangle1 = m_20.UpdateFields_00e241a0(triangle);
-    Triangle* pTriangle2 = m_20.UpdateFields_00e241a0(triangle);
+    Triangle* pTriangle1 = m_20.allocate(triangle);
+    Triangle* pTriangle2 = m_20.allocate(triangle);
     triangle->m_kVertices[0] = v;
     pTriangle1->m_kVertices[1] = v;
     pTriangle2->m_kVertices[2] = v;
@@ -574,7 +576,7 @@ void FUN_00e19200_cls::hkgpMesh_splitTriangle(Triangle* triangle, const __m128* 
     Edge(pTriangle1, 1).bind(Edge(triangle, 2));
 }
 
-namespace fnv_00dea6b0 {
+namespace fnv_hkGeometryProcessing_checkPointInsideTriangle {
 // Checks if point p lies inside triangle abc by verifying the dot product of each edge cross product with the triangle normal is at least tol.
 // @fnv 0x00dea6b0
 // src: XBOX_PDB 0x00dea6b0
@@ -621,10 +623,10 @@ bool __cdecl hkGeometryProcessing_checkPointInsideTriangle(const hkVector4& p, c
     }
     return true;
 }
-}  // namespace fnv_00dea6b0
+}  // namespace fnv_hkGeometryProcessing_checkPointInsideTriangle
 
-extern GeometryQuad DAT_01017d10;
-extern float DAT_01011d78;
+extern GeometryQuad absMask_01017d10;
+extern float g_fZeroE36120_01011d78;
 
 struct CubeVector
 {
@@ -644,7 +646,7 @@ struct CubeVector
     __forceinline int longestAxis() const
     {
         CubeVector magnitude;
-        magnitude.lanes = _mm_and_ps(lanes, DAT_01017d10);
+        magnitude.lanes = _mm_and_ps(lanes, absMask_01017d10);
         const float* p = (const float*)&magnitude.lanes;
         if (p[0] < p[1])
             return p[1] < p[2] ? 2 : 1;
@@ -662,12 +664,12 @@ struct CubeBox
     __forceinline void center(CubeVector& dst) const
     {
         dst.sum(lower, upper);
-        dst.scale(DAT_010c71d0);
+        dst.scale(kVectorHalf);
     }
     __forceinline void extent(CubeVector& dst) const
     {
         dst.difference(upper, lower);
-        dst.scale(DAT_010c71d0);
+        dst.scale(kVectorHalf);
     }
 };
 
@@ -682,14 +684,14 @@ void __cdecl Hkgeometryprocessing_GetCubeBoundsFromLargestExtent(CubeBox* box)
     box->center(center);
     float size = extent.component(extent.longestAxis());
     CubeVector vRadius;
-    vRadius.lanes = geometry_sse::_mm_setr_ps(size, size, size, DAT_01011d78);
+    vRadius.lanes = geometry_sse::_mm_setr_ps(size, size, size, g_fZeroE36120_01011d78);
     box->lower.difference(center, vRadius);
     box->upper.sum(center, vRadius);
 }
 
 #include <math.h>
-__declspec(selectany) extern const float DAT_0104da4c = 1.1920928955078125e-7f;
-extern float DAT_0104da48;
+__declspec(selectany) extern const float LC_EPS = 1.1920928955078125e-7f;
+extern float g_D2E9B0MaxDistance_0104da48;
 
 // Computes the closest distance between two line segments defined by start and end points, writing clamped parameters to the output pointers.
 // @fnv 0x00dea450
@@ -713,7 +715,7 @@ float __cdecl hkVector4_GetClosestSegmentParameters(const hkVector4& firstStart,
     float secondSquare = secondDirection.lengthSquared3();
     float determinant = secondSquare * firstSquare - crossDot * crossDot;
     float magnitude = (float)fabs(determinant);
-    if (magnitude > DAT_0104da4c)
+    if (magnitude > LC_EPS)
     {
         float numerator = firstSquare * secondOffset - crossDot * firstOffset;
         float parameter = -numerator / determinant;
@@ -726,7 +728,7 @@ float __cdecl hkVector4_GetClosestSegmentParameters(const hkVector4& firstStart,
         hkSimdReal squaredLength = firstDirection.lengthSquared3();
         hkSimdReal projected = offset.dot3(firstDirection);
         hkSimdReal s =
-            asSharedQuad(_mm_sub_ss(geometryQuad(DAT_010c7160),
+            asSharedQuad(_mm_sub_ss(geometryQuad(kFloat_0),
                                    _mm_div_ss(asGeometryQuad(projected.m_vValue), asGeometryQuad(squaredLength.m_vValue))));
         float rawFirst = s;
         float firstClamped = rawFirst < 0.0f ? 0.0f : (rawFirst > 1.0f ? 1.0f : rawFirst);
@@ -741,15 +743,15 @@ float __cdecl hkVector4_GetClosestSegmentParameters(const hkVector4& firstStart,
     }
     *secondParameter = 0.0f;
     *firstParameter = 0.0f;
-    return DAT_0104da48;
+    return g_D2E9B0MaxDistance_0104da48;
 }
 
-extern const float DAT_0101622c;
+extern const float kFloat_0p25_0101622c;
 // @fnv 0x00de9b90
-// src: GUESS 0x00de9b90 (confidence: low)
-Vec4 __cdecl Hkgeometryprocessing_ComputeValues_00de9b90(const Vec4& a, const Vec4& b, const Vec4& c, const Vec4& d)
+// src: GUESS 0x00de9b90 (confidence: high)
+Vec4 __cdecl ComputeTetrahedronCentroid(const Vec4& a, const Vec4& b, const Vec4& c, const Vec4& d)
 {
-    GeometryQuad scale = geometry_sse::_mm_load_ss(&DAT_0101622c);
+    GeometryQuad scale = geometry_sse::_mm_load_ss(&kFloat_0p25_0101622c);
     GeometryQuad cv = reinterpret_cast<const GeometryQuad&>(c);
     GeometryQuad dv = reinterpret_cast<const GeometryQuad&>(d);
     GeometryQuad bv = reinterpret_cast<const GeometryQuad&>(b);
@@ -763,7 +765,7 @@ Vec4 __cdecl Hkgeometryprocessing_ComputeValues_00de9b90(const Vec4& a, const Ve
     return result;
 }
 
-extern const float DAT_01012054, DAT_01012068, DAT_0106c2e0;
+extern const float kFloat_m1_01012054, kFloat_1, kFloat_0p333333;
 
 class ScalarValue
 {
@@ -801,7 +803,7 @@ inline ScalarValue operator/(const ScalarValue& x, const ScalarValue& y)
 }
 inline ScalarValue operator-(const ScalarValue& x)
 {
-    return _mm_sub_ss(geometryQuad(DAT_010c7160), x.lanes());
+    return _mm_sub_ss(geometryQuad(kFloat_0), x.lanes());
 }
 
 class GeomVector
@@ -918,7 +920,7 @@ float __cdecl hkGeometryProcessing_squaredDistanceFromPointToLine(const GeomVect
 
 // Computes the squared distance from a point to a triangle, returning the closest normal and optional barycentric weights.
 // @fnv 0x00de9f10
-// src: XBOX_PDB 0x00de9f10
+// src: XBOX_RETAIL_PDB 0x00de9f10
 // pdb: hkGeometryProcessing::squaredDistanceFromPointToTriangle | hkGeometryProcessing.obj | retail, upstream name already matches, high
 // pdb params: p, p0, p1, p2, normalOut, baryOut
 // pdb locals: normals, bary, distances
@@ -937,13 +939,13 @@ float __cdecl hkGeometryProcessing_squaredDistanceFromPointToTriangle(const Geom
         {
             baryOut->set(doubleArea(projected, p1, p2), doubleArea(projected, p2, p0), doubleArea(projected, p0, p1), 0);
             ScalarValue sum = baryOut->sum();
-            if (sum > DAT_0104da4c)
-                baryOut->scale(ScalarValue(DAT_01012068) / sum);
+            if (sum > LC_EPS)
+                baryOut->scale(ScalarValue(kFloat_1) / sum);
             else
-                baryOut->set(DAT_0106c2e0, DAT_0106c2e0, DAT_0106c2e0, 0);
+                baryOut->set(kFloat_0p333333, kFloat_0p333333, kFloat_0p333333, 0);
         }
         if (distance < 0)
-            normalOut.scale(DAT_01012054);
+            normalOut.scale(kFloat_m1_01012054);
         return distance * distance;
     }
     else
@@ -978,7 +980,7 @@ float __cdecl hkGeometryProcessing_squaredDistanceFromPointToTriangle(const Geom
 
 #include <float.h>
 
-inline GeometryQuad S00dea980_cross(GeometryQuad a, GeometryQuad b)
+inline GeometryQuad ComputeTriangleQuality_cross(GeometryQuad a, GeometryQuad b)
 {
     GeometryQuad b_yzx = _mm_shuffle_ps(b, b, 0xc9);
     GeometryQuad a_zxy = _mm_shuffle_ps(a, a, 0xd2);
@@ -989,20 +991,20 @@ inline GeometryQuad S00dea980_cross(GeometryQuad a, GeometryQuad b)
     return _mm_sub_ps(prod2, prod1);
 }
 
-inline GeometryQuad S00dea980_len2m(GeometryQuad v)
+inline GeometryQuad ComputeTriangleQuality_len2m(GeometryQuad v)
 {
     GeometryQuad m = _mm_mul_ps(v, v);
     GeometryQuad s = _mm_add_ss(_mm_shuffle_ps(m, m, 0x55), m);
     return _mm_add_ss(_mm_shuffle_ps(m, m, 0xaa), s);
 }
 
-inline GeometryQuad S00dea980_hadd(GeometryQuad v)
+inline GeometryQuad ComputeTriangleQuality_hadd(GeometryQuad v)
 {
     GeometryQuad s = _mm_add_ss(_mm_shuffle_ps(v, v, 0x55), v);
     return _mm_add_ss(_mm_shuffle_ps(v, v, 0xaa), s);
 }
 
-inline float S00dea980_f(GeometryQuad v)
+inline float ComputeTriangleQuality_f(GeometryQuad v)
 {
     float s;
     _mm_store_ss(&s, v);
@@ -1010,11 +1012,11 @@ inline float S00dea980_f(GeometryQuad v)
 }
 
 // @fnv 0x00dea980
-// src: GUESS 0x00dea980 (confidence: low)
+// src: GUESS 0x00dea980 (confidence: medium)
 // pdb: hkGeometryProcessing::nearestDistanceBetweenLines | hkGeometryProcessing.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkGeometryProcessing::normalToOctahedron
 // pdb params: a0, a1, b0, b1, u, v
-float hkVector4_ProcessAndReturnValue_00dea980(const hkVector4* apFirst, const hkVector4* apSecond, const hkVector4* apThird)
+float ComputeTriangleQuality(const hkVector4* apFirst, const hkVector4* apSecond, const hkVector4* apThird)
 {
     GeometryQuad vFirst = geometryQuad(*apFirst);
     GeometryQuad v1 = geometryQuad(*apSecond);
@@ -1023,50 +1025,50 @@ float hkVector4_ProcessAndReturnValue_00dea980(const hkVector4* apFirst, const h
     GeometryQuad eSecondFirst = _mm_sub_ps(v1, vFirst);
     GeometryQuad eThirdFirst = _mm_sub_ps(v2, vFirst);
 
-    GeometryQuad cr = S00dea980_cross(eSecondFirst, eThirdFirst);
+    GeometryQuad cr = ComputeTriangleQuality_cross(eSecondFirst, eThirdFirst);
 
-    float fCrossLength = S00dea980_f(_mm_sqrt_ss(S00dea980_len2m(cr)));
+    float fCrossLength = ComputeTriangleQuality_f(_mm_sqrt_ss(ComputeTriangleQuality_len2m(cr)));
     float fSqrtThree = (float)sqrt(3.0);
     float num = fSqrtThree * (fCrossLength * 2.0f);
 
-    float fLenSqThirdFirst = S00dea980_f(S00dea980_len2m(eThirdFirst));
-    float fLenSqSecondThird = S00dea980_f(S00dea980_len2m(_mm_sub_ps(v1, v2)));
+    float fLenSqThirdFirst = ComputeTriangleQuality_f(ComputeTriangleQuality_len2m(eThirdFirst));
+    float fLenSqSecondThird = ComputeTriangleQuality_f(ComputeTriangleQuality_len2m(_mm_sub_ps(v1, v2)));
     float fLenSqFirstSecond;
-    _mm_store_ss(&fLenSqFirstSecond, S00dea980_len2m(_mm_sub_ps(vFirst, v1)));
+    _mm_store_ss(&fLenSqFirstSecond, ComputeTriangleQuality_len2m(_mm_sub_ps(vFirst, v1)));
 
     GeometryQuad vLengthsSq = geometry_sse::_mm_setr_ps(fLenSqFirstSecond, fLenSqSecondThird, fLenSqThirdFirst, 0.0f);
-    GeometryQuad vDenominator = S00dea980_hadd(vLengthsSq);
+    GeometryQuad vDenominator = ComputeTriangleQuality_hadd(vLengthsSq);
 
-    if (S00dea980_f(vDenominator) > FLT_EPSILON)
+    if (ComputeTriangleQuality_f(vDenominator) > FLT_EPSILON)
     {
-        return S00dea980_f(_mm_div_ss(geometry_sse::_mm_load_ss(&num), vDenominator));
+        return ComputeTriangleQuality_f(_mm_div_ss(geometry_sse::_mm_load_ss(&num), vDenominator));
     }
 
     return 0.0f;
 }
 
-extern float DAT_01016248;
-extern GeometryQuad DAT_010ec7f0;
+extern float kFloat_0p5_01016248;
+extern GeometryQuad ones_010ec7f0;
 static __forceinline void medianInterpolate(hkVector4& result, const hkVector4& first, const hkVector4& second,
                                             const hkSimdReal& fraction)
 {
     GeometryQuad weight = _mm_shuffle_ps(asGeometryQuad(fraction.m_vValue), asGeometryQuad(fraction.m_vValue), 0);
-    GeometryQuad complement = _mm_sub_ps(DAT_010ec7f0, weight);
+    GeometryQuad complement = _mm_sub_ps(ones_010ec7f0, weight);
     geometryQuad(result) =
         _mm_add_ps(_mm_mul_ps(complement, geometryQuad(first)), _mm_mul_ps(weight, geometryQuad(second)));
 }
-// Interpolates between first and second using a fraction loaded from DAT_01016248.
+// Interpolates between first and second using a fraction loaded from kFloat_0p5_01016248.
 // @fnv 0x00de9b10
 // src: GUESS 0x00de9b10 (confidence: medium)
 hkVector4 __cdecl hkVector4_InterpolateVectorsWithGlobalFraction(const hkVector4& first, const hkVector4& second)
 {
     hkVector4 result;
-    medianInterpolate(result, first, second, hkSimdReal(asSharedQuad(geometry_sse::_mm_load_ss(&DAT_01016248))));
+    medianInterpolate(result, first, second, hkSimdReal(asSharedQuad(geometry_sse::_mm_load_ss(&kFloat_0p5_01016248))));
     return result;
 }
 
 
-extern const float DAT_0106c2e0;
+extern const float kFloat_0p333333;
 
 struct CentroidVector
 {
@@ -1074,12 +1076,12 @@ struct CentroidVector
 };
 
 // @fnv 0x00de9b50
-// src: GUESS 0x00de9b50 (confidence: low)
-CentroidVector __cdecl Hkgeometryprocessing_ComputeValues_00de9b50(const CentroidVector* apCentroidA, const CentroidVector* apCentroidB,
+// src: GUESS 0x00de9b50 (confidence: high)
+CentroidVector __cdecl ComputeTriangleCentroid(const CentroidVector* apCentroidA, const CentroidVector* apCentroidB,
                                     const CentroidVector* apCentroidC)
 {
     GeometryQuad vSum = geometry_sse::_mm_load_ps((const float*)&apCentroidA->value);
-    GeometryQuad scale = geometry_sse::_mm_load_ss(&DAT_0106c2e0);
+    GeometryQuad scale = geometry_sse::_mm_load_ss(&kFloat_0p333333);
     GeometryQuad vb = geometry_sse::_mm_load_ps((const float*)&apCentroidB->value);
 
     vSum = _mm_add_ps(vSum, vb);

@@ -26,14 +26,14 @@ void* __cdecl NiMorphData_GetRTTI()
     return &NiMorphData_ms_RTTI;
 }
 
-extern int DAT_010976fc;
+extern int NiMorphData_vtable;
 void __cdecl _delete(void*, unsigned int);
 // @fnv 0x00a41a00
 // pdb: NiMorphData::`scalar deleting destructor' | NiMorphData.obj | retail, object-file run extension, low
 void* __fastcall DestroyMorphData(NiMorphData* self, int, unsigned int auiFlags)
 {
     void* p = self->m_aMorphTargets;
-    *(void**)self = (void*)&DAT_010976fc;
+    *(void**)self = (void*)&NiMorphData_vtable;
     if (p)
         ((DestroyMorphTargetFn)DestroyMorphTarget)((NiMorphData::MorphTarget*)p, 3);
     ((NiRefObject*)self)->NiRefObject::~NiRefObject();
@@ -63,41 +63,41 @@ void __fastcall RegisterMorphTargetName(NiMorphData::MorphTarget* self, int, NiS
     kStream.RegisterFixedString(self->m_kName);
 }
 
-extern int DAT_0109b220;
+extern int ms_pcEmptyString_0109b220_2;
 // @fnv 0x00a415f0
 NiMorphData::MorphTarget* __fastcall InitializeMorphTarget(NiMorphData::MorphTarget* self)
 {
     self->m_aTargetVerts = 0;
-    *(int*)&self->m_kName = DAT_0109b220;
+    *(int*)&self->m_kName = ms_pcEmptyString_0109b220_2;
     *(volatile float*)&self->m_fLegacyWeight = 0.0f;
     self->m_spLegacyInterpolator.m_pObject = 0;
     return self;
 }
 
-extern MemoryManager DAT_011f6238;
-extern void* DAT_00fdf1c4;
+extern MemoryManager g_memoryManager_011f6238_2;
+extern void* LocalDecrement_00fdf1c4;
 
 typedef int(__stdcall* ReleaseFn_b9415)(int p);
 
 // @fnv 0x00a41610
 void __fastcall ReleaseMorphTarget(NiMorphData::MorphTarget* self)
 {
-    DAT_011f6238.Deallocate(self->m_aTargetVerts);
-    ReleaseFn_b9415 pfnRelease = (ReleaseFn_b9415)DAT_00fdf1c4;
+    g_memoryManager_011f6238_2.Deallocate(self->m_aTargetVerts);
+    ReleaseFn_b9415 pfnRelease = (ReleaseFn_b9415)LocalDecrement_00fdf1c4;
     NiRefObject* pRefItem = (NiRefObject*)self->m_spLegacyInterpolator.m_pObject;
     if (pRefItem != 0)
     {
         if (pfnRelease((int)&pRefItem->m_uiRefCount) == 0)
             pRefItem->DeleteThis();
     }
-    if ((int)self->m_kName.m_kHandle != DAT_0109b220)
+    if ((int)self->m_kName.m_kHandle != ms_pcEmptyString_0109b220_2)
         pfnRelease((int)self->m_kName.m_kHandle - 8);
 }
 
-namespace fnv_00a41660 {
-extern char* DAT_0109b220;
+namespace fnv_DestroyMorphTarget {
+extern char* ms_pcEmptyString_0109b220_2;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-}  // namespace fnv_00a41660
+}  // namespace fnv_DestroyMorphTarget
 
 // @fnv 0x00a41660
 void* __fastcall DestroyMorphTarget(NiMorphData::MorphTarget* self, int, unsigned char flags)
@@ -109,25 +109,25 @@ void* __fastcall DestroyMorphTarget(NiMorphData::MorphTarget* self, int, unsigne
         while (--count >= 0)
         {
             --pEntry;
-            DAT_011f6238.Deallocate(pEntry->m_aTargetVerts);
+            g_memoryManager_011f6238_2.Deallocate(pEntry->m_aTargetVerts);
             NiRefObject* ref = (NiRefObject*)pEntry->m_spLegacyInterpolator.m_pObject;
             if (ref)
             {
-                if (fnv_00a41660::InterlockedDecrement((volatile long*)&ref->m_uiRefCount) == 0)
+                if (fnv_DestroyMorphTarget::InterlockedDecrement((volatile long*)&ref->m_uiRefCount) == 0)
                     ref->DeleteThis();
             }
             char* pName = pEntry->m_kName.m_kHandle;
-            if (pName != fnv_00a41660::DAT_0109b220)
-                fnv_00a41660::InterlockedDecrement((long volatile*)(pName - 8));
+            if (pName != fnv_DestroyMorphTarget::ms_pcEmptyString_0109b220_2)
+                fnv_DestroyMorphTarget::InterlockedDecrement((long volatile*)(pName - 8));
         }
         void* header = (char*)self - 4;
         if (flags & 1)
-            DAT_011f6238.Deallocate(header);
+            g_memoryManager_011f6238_2.Deallocate(header);
         return header;
     }
     ((ReleaseMorphTargetFn)ReleaseMorphTarget)(self);
     if (flags & 1)
-        DAT_011f6238.Deallocate(self);
+        g_memoryManager_011f6238_2.Deallocate(self);
     return self;
 }
 
@@ -156,7 +156,7 @@ static __forceinline unsigned int countBytes(const volatile unsigned int& count)
     return count * 4;
 }
 // @fnv 0x00a417b0
-// src: XBOX_PDB 0x00a417b0
+// src: XBOX_RETAIL_PDB 0x00a417b0
 // pdb: NiPoint3::SaveBinary | BSDecalPVExtraData.obj | retail, upstream name already matches, high
 // pdb params: stream, pkValues, uiNumValues
 void __cdecl NiPoint3_SaveBinary(void* stream, void* pkValues, unsigned int uiNumValues)
@@ -245,6 +245,7 @@ void __fastcall SaveMorphDataBase(NiObject*, int, NiStream&);
 typedef void (__thiscall* SaveMorphDataBaseFn)(NiObject*, NiStream&);
 
 // @fnv 0x00a41d90
+// src: XBOX_RETAIL_PDB 0x00a41d90
 // pdb: NiMorphData::SaveBinary | NiMorphData.obj | retail, object-file gap fill, high
 // pdb params: stream
 // pdb locals: bRelativeTargets, uiI
@@ -327,6 +328,7 @@ inline const char* MorphTargetName(const NiMorphData::MorphTarget* target)
 
 // Appends the base object's strings, the target and vertex counts, a MorphTargets header, and each target's name to pkStrings.
 // @fnv 0x00a41ea0
+// src: XBOX_RETAIL_PDB 0x00a41ea0
 // pdb: NiMorphData::GetViewerStrings | NiMorphData.obj | retail, string-set bridge, high
 // pdb params: pStrings
 // pdb locals: ui, pkTarget
@@ -348,6 +350,7 @@ template <class T> inline unsigned int FNVReadElements(NiBinaryStream& stream, c
 }
 // Reads count unsigned int elements from the input stream via FNVReadElements.
 // @fnv 0x00a41770
+// src: XBOX_RETAIL_PDB 0x00a41770
 // pdb: NiStreamLoadBinary<float> | BSDecalPVExtraData.obj | retail, call graph, high
 // pdb params: kStream, pValue, uiNumEls
 void __cdecl ReadElements(NiStream* kStream, const unsigned int* pValue, unsigned int uiNumEls)
@@ -357,7 +360,7 @@ void __cdecl ReadElements(NiStream* kStream, const unsigned int* pValue, unsigne
 }
 
 extern MemoryManager g_memoryManager;
-template <class T> inline void NiBinIstrLoad_a41940(NiBinaryStream* pkStream, T* pValue, unsigned int uiNumEls)
+template <class T> inline void LoadMorphTarget_00a41940(NiBinaryStream* pkStream, T* pValue, unsigned int uiNumEls)
 {
     unsigned int uiSize = sizeof(T);
     pkStream->BinaryRead(pValue, uiNumEls * uiSize, &uiSize, 1);
@@ -378,9 +381,9 @@ void __fastcall LoadMorphTarget(NiMorphData::MorphTarget* self, int, NiStream& k
     else
         kStream.ReadStringTableEntry(self->m_kName);
     if (kStream.version() >= 0x0A010068 && kStream.version() < 0x14010003)
-        NiBinIstrLoad_a41940(&kStream.Istr(), &self->m_fLegacyWeight, 1);
+        LoadMorphTarget_00a41940(&kStream.Istr(), &self->m_fLegacyWeight, 1);
     self->m_aTargetVerts = new NiPoint3[m_uiScaleCount];
-    NiBinIstrLoad_a41940(&kStream.Istr(), (float*)self->m_aTargetVerts, m_uiScaleCount * 3);
+    LoadMorphTarget_00a41940(&kStream.Istr(), (float*)self->m_aTargetVerts, m_uiScaleCount * 3);
 }
 
 typedef bool (__thiscall* EqualMorphTargetsFn)(NiMorphData::MorphTarget*, NiMorphData::MorphTarget*, unsigned int);

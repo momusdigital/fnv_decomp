@@ -8,38 +8,38 @@
 void hkReferencedObject_lockAll();
 void hkReferencedObject_unlockAll();
 
-struct S_00cf7540_Alloc
+struct AddEntry_Alloc
 {
 };
 
 BSAudio* hkMemoryRouter_getInstance();
-void ResizeAudioStream(S_00cf7540_Alloc* mem, void* array, int sizeElem);
+void ResizeAudioStream(AddEntry_Alloc* mem, void* array, int sizeElem);
 
-struct S_00cf7540_Ref
+struct hkReferencedObject_Ref
 {
     int unk0;
     short m_sReferenceCount;
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 
-struct S_00cf7540_Entry
+struct AddEntry_Entry
 {
-    S_00cf7540_Ref* m_kPointA;
-    S_00cf7540_Ref* m_kPointB;
+    hkReferencedObject_Ref* m_kPointA;
+    hkReferencedObject_Ref* m_kPointB;
     int m_iThirdValue;
     int m_iFourthElementInteger;
 };
 
 template <class T>
-static __forceinline T& S_00cf7540_Array_AllocatePair(hkArrayBase<T>& self)
+static __forceinline T& AddEntry_Array_AllocatePair(hkArrayBase<T>& self)
 {
         BSAudio* router = hkMemoryRouter_getInstance();
         if (self.m_iElementCount == (self.m_iCapacityState & 0x3fffffff))
-            ResizeAudioStream(reinterpret_cast<S_00cf7540_Alloc*>(router->pListener), (&self), sizeof(T));
+            ResizeAudioStream(reinterpret_cast<AddEntry_Alloc*>(router->pListener), (&self), sizeof(T));
         return self.m_data[self.m_iElementCount++];
     }
 
-struct S_00cf7540_World
+struct AddEntry_World
 {
     int unk0;
     int unk4;
@@ -80,33 +80,33 @@ struct S_00cf7540_World
     int unk90;
 };
 
-struct S_00cf7540
+struct AddEntry_Class
 {
     int unk0;
     int unk4;
     int unk8;
-    S_00cf7540_World* unkC;
+    AddEntry_World* unkC;
     int unk10;
     int unk14;
     int unk18;
-    hkArrayBase<S_00cf7540_Entry> m_entries;
+    hkArrayBase<AddEntry_Entry> m_entries;
 
-    void AddEntry(S_00cf7540_Ref* a, S_00cf7540_Ref* b, int c, int d);
+    void AddEntry(hkReferencedObject_Ref* a, hkReferencedObject_Ref* b, int c, int d);
 };
 
-// Appends an entry holding the two refs and two ints to m_entries, increments unkC->unk90, and calls the refs' FUN_00c90510 between EnterTlsGuard and FUN_00c904e0.
+// Appends an entry holding the two refs and two ints to m_entries, increments unkC->unk90, and calls the refs' hkReferencedObject_addReference between EnterTlsGuard and unlockAll.
 // @fnv 0x00cf7540
-void S_00cf7540::AddEntry(S_00cf7540_Ref* pRefA, S_00cf7540_Ref* pRefB, int c, int d)
+void AddEntry_Class::AddEntry(hkReferencedObject_Ref* pRefA, hkReferencedObject_Ref* pRefB, int c, int d)
 {
     hkReferencedObject_lockAll();
     unkC->unk90++;
-    S_00cf7540_Entry& e = S_00cf7540_Array_AllocatePair(m_entries);
+    AddEntry_Entry& e = AddEntry_Array_AllocatePair(m_entries);
     e.m_kPointA = pRefA;
     e.m_kPointB = pRefB;
     e.m_iThirdValue = c;
     e.m_iFourthElementInteger = d;
-    pRefA->FUN_00c90510();
-    pRefB->FUN_00c90510();
+    pRefA->hkReferencedObject_addReference();
+    pRefB->hkReferencedObject_addReference();
     hkReferencedObject_unlockAll();
 }
 
@@ -134,10 +134,10 @@ struct Node
     int m_4c;
 };
 
-extern void __fastcall FUN_00c90510(void* self);
-extern void __fastcall FUN_00c905b0(void* self);
+extern void __fastcall hkReferencedObject_addReference(void* self);
+extern void __fastcall hkReferencedObject_removeReference(void* self);
 
-struct FUN_00c93580_Class
+struct hkpWorld
 {
     int unk00;
     int unk04;
@@ -217,9 +217,9 @@ struct FUN_00c93580_Class
 };
 
 // @fnv 0x00c93580
-// src: HAVOK_LIB 0x00c93580
+// src: XBOX_RETAIL_PDB 0x00c93580
 // pdb: hkpWorld::removeAll | hkpWorld.obj | retail, upstream name already matches, high
-void FUN_00c93580_Class::hkpWorld_removeAll()
+void hkpWorld::hkpWorld_removeAll()
 {
     while (this->m_114 > 0)
         this->hkpWorld_removePhantom(*(int*)this->m_110);
@@ -239,7 +239,7 @@ void FUN_00c93580_Class::hkpWorld_removeAll()
         this->ProcessTarget(&buf, *(int*)this->m_34[0]->m_48);
     }
 
-    FUN_00c90510(this->m_24);
+    hkReferencedObject_addReference(this->m_24);
 
     {
         char buf;
@@ -255,12 +255,12 @@ void FUN_00c93580_Class::hkpWorld_removeAll()
     }
 
     this->hkpWorld_addEntity(this->m_24, 1);
-    FUN_00c905b0(this->m_24);
+    hkReferencedObject_removeReference(this->m_24);
 
     if (this->m_c8 == 0)
     {
         void* e = this->m_28[this->m_2c - 1];
-        extern void __cdecl ClearSlotReference(FUN_00c93580_Class * self, void* e);
+        extern void __cdecl ClearSlotReference(hkpWorld * self, void* e);
         ClearSlotReference(this, e);
         void* e2 = this->m_28[this->m_2c - 1];
         if (e2)
@@ -268,24 +268,25 @@ void FUN_00c93580_Class::hkpWorld_removeAll()
         this->m_2c--;
     }
 
-    extern void __cdecl hkpWorldCallbackUtil_fireWorldRemoveAll(FUN_00c93580_Class * self);
+    extern void __cdecl hkpWorldCallbackUtil_fireWorldRemoveAll(hkpWorld * self);
     hkpWorldCallbackUtil_fireWorldRemoveAll(this);
 }
 
 
 
-struct FUN_00cf75c0
+struct ConstructWorldOperationQueue_Class
 {
     hkArrayBase<int> m_kPointA;
     int unk0c;
     hkArrayBase<int> m_kPointB;
     hkArrayBase<int> m_iThirdValue;
-    FUN_00cf75c0(int v);
+    ConstructWorldOperationQueue_Class(int v);
 };
 
 // Constructor that stores the given int into unk0c and default-initialises the three array members.
 // @fnv 0x00cf75c0
-FUN_00cf75c0::FUN_00cf75c0(int aiValue)
+// src: GUESS 0x00cf75c0 (confidence: medium)
+ConstructWorldOperationQueue_Class::ConstructWorldOperationQueue_Class(int aiValue)
 {
     unk0c = aiValue;
 }
@@ -294,7 +295,7 @@ extern "C" void _ReadWriteBarrier();
 typedef unsigned char Byte;
 typedef unsigned short UShort;
 typedef unsigned int UInt;
-// Exe 0x00cf7c10 FUN_00cf7c10: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cf7c10 PerformThisObjectOperation_Class: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct
@@ -422,8 +423,8 @@ struct Body
     void hkpRigidBody_setPositionAndRotation(const hkVector4&, const hkVector4&);
     void OnTrigger(const hkVector4&);
     void hkpRigidBody_setAngularVelocity(const hkVector4&);
-    void activate_00c9c1d0();
-    void FUN_00c9c240();
+    void Update_00c9c1d0();
+    void deactivate();
     void hkpConstraintCollisionFilter__constraintBreakingCallbackImmediate(Body*, int);
 };
 struct WorldDispatcher
@@ -504,7 +505,7 @@ struct World
     void hkpWorld_updateCollisionFilterOnWorld(int, int);
     void hkpWorld_activateRegion(void*);
 };
-// queued island merge (priority, entity A, entity B, 2 more dwords): sorted by priority, then FUN_00cb5570(world, a, b) merges
+// queued island merge (priority, entity A, entity B, 2 more dwords): sorted by priority, then mergeIslands(world, a, b) merges
 struct IslandMergeRequest
 {
     int priority;
@@ -579,7 +580,7 @@ extern "C" void __cdecl hkpRigidBody_updateBroadphaseAndResetCollisionInformatio
 
 static __forceinline void release(Body* p)
 {
-    FUN_00c905b0(p);
+    hkReferencedObject_removeReference(p);
 }
 static __forceinline Heap* heap()
 {
@@ -790,7 +791,7 @@ void Pending::DrainPendingPhysicsOperations()
             hkVector4 v;
             v.quad = _mm_setr_ps(p->x, p->y, p->z, 0.0f);
             Body* b = p->object;
-            b->activate_00c9c1d0();
+            b->Update_00c9c1d0();
             b->motion.impulse(v);
             release(p->object);
             break;
@@ -799,7 +800,7 @@ void Pending::DrainPendingPhysicsOperations()
             const hkVector4& a = p->point[1];
             const hkVector4& b = p->point[0];
             Body* body = p->object;
-            body->activate_00c9c1d0();
+            body->Update_00c9c1d0();
             body->motion.pointImpulse(a, b);
             freeBlock(p->point, 32);
             release(p->object);
@@ -809,7 +810,7 @@ void Pending::DrainPendingPhysicsOperations()
             hkVector4 v;
             v.quad = _mm_setr_ps(p->x, p->y, p->z, 0.0f);
             Body* b = p->object;
-            b->activate_00c9c1d0();
+            b->Update_00c9c1d0();
             b->motion.angularImpulse(v);
             release(p->object);
             break;
@@ -819,12 +820,12 @@ void Pending::DrainPendingPhysicsOperations()
             freeBlock(p->vector, 32);
             break;
         case 33:
-            p->object->activate_00c9c1d0();
+            p->object->Update_00c9c1d0();
             release(p->object);
             break;
         case 34:
             if (p->object->world == world)
-                p->object->FUN_00c9c240();
+                p->object->deactivate();
             release(p->object);
             break;
         case 35:
@@ -874,7 +875,7 @@ void Pending::DrainPendingPhysicsOperations()
         h->ReturnMemory(todo.data, (todo.capacity & 0x3fffffff) * sizeof(Op));
 }
 
-namespace fnv_00cf75f0 {
+namespace fnv_ClearThreeBuffers {
 struct Allocator
 {
     virtual void vtable_00() = 0;
@@ -950,9 +951,9 @@ void Owner::ClearThreeBuffers()
     second.clear();
     first.clear();
 }
-}  // namespace fnv_00cf75f0
+}  // namespace fnv_ClearThreeBuffers
 
-namespace fnv_00cf7690 {
+namespace fnv_queueOperation {
 struct Alloc
 {
     virtual void V00();
@@ -960,9 +961,9 @@ struct Alloc
 };
 struct Obj
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
-struct FUN_00d1df70
+struct hkReferencedObject_View
 {
     void removeReference();
 };
@@ -1013,8 +1014,9 @@ struct hkpWorldOperationQueue
     void queueOperation(Elem* operation);
 };
 
-// Appends a copy of arg to the vector and, by tag, calls FUN_00c90510 on referenced objects, copying pointer arrays or a 32-byte block for some tags.
+// Appends a copy of arg to the vector and, by tag, calls hkReferencedObject_addReference on referenced objects, copying pointer arrays or a 32-byte block for some tags.
 // @fnv 0x00cf7690
+// src: XBOX_RETAIL_PDB 0x00cf7690
 // pdb: hkpWorldOperationQueue::queueOperation | hkpWorldOperationQueue.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: operation
 // pdb locals: assertBuf, ostr
@@ -1042,20 +1044,20 @@ void hkpWorldOperationQueue::queueOperation(Elem* operation)
     switch (dst->tag)
     {
     case 1:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 2:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 3:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 4:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 5:
-        ((Obj*)dst->f04)->FUN_00c90510();
-        ((Obj*)dst->f08)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
+        ((Obj*)dst->f08)->hkReferencedObject_addReference();
         hkReferencedObject_unlockAll();
         return;
     case 6: {
@@ -1069,7 +1071,7 @@ void hkpWorldOperationQueue::queueOperation(Elem* operation)
         int* end = p + (unsigned short)dst->f08;
         while (p < end)
         {
-            ((Obj*)*p++)->FUN_00c90510();
+            ((Obj*)*p++)->hkReferencedObject_addReference();
         }
     }
         hkReferencedObject_unlockAll();
@@ -1085,26 +1087,26 @@ void hkpWorldOperationQueue::queueOperation(Elem* operation)
         int* end = p + (unsigned short)dst->f08;
         while (p < end)
         {
-            ((Obj*)*p++)->FUN_00c90510();
+            ((Obj*)*p++)->hkReferencedObject_addReference();
         }
     }
         hkReferencedObject_unlockAll();
         return;
     case 8:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 9:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 10:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 11:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 12:
-        ((Obj*)dst->f04)->FUN_00c90510();
-        ((Obj*)dst->f08)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
+        ((Obj*)dst->f08)->hkReferencedObject_addReference();
         {
             VecBase* s = &sub;
             BSAudio* b = hkMemoryRouter_getInstance();
@@ -1123,10 +1125,10 @@ void hkpWorldOperationQueue::queueOperation(Elem* operation)
         hkReferencedObject_unlockAll();
         return;
     case 13:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 14:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 15: {
         int f08v = dst->f08;
@@ -1139,7 +1141,7 @@ void hkpWorldOperationQueue::queueOperation(Elem* operation)
         int* end = p + (unsigned short)dst->f08;
         while (p < end)
         {
-            ((Obj*)*p++)->FUN_00c90510();
+            ((Obj*)*p++)->hkReferencedObject_addReference();
         }
     }
         hkReferencedObject_unlockAll();
@@ -1155,13 +1157,13 @@ void hkpWorldOperationQueue::queueOperation(Elem* operation)
         int* end = p + (unsigned short)dst->f08;
         while (p < end)
         {
-            ((Obj*)*p++)->FUN_00c90510();
+            ((Obj*)*p++)->hkReferencedObject_addReference();
         }
     }
         hkReferencedObject_unlockAll();
         return;
     case 17: {
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         BSAudio* b = hkMemoryRouter_getInstance();
         void* mem = reinterpret_cast<Alloc*>(b->pListener)->V04(0x20);
         int nf08;
@@ -1188,18 +1190,18 @@ void hkpWorldOperationQueue::queueOperation(Elem* operation)
         return;
     }
     case 18:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 19:
-        ((Obj*)dst->f04)->FUN_00c90510();
-        ((Obj*)dst->f08)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
+        ((Obj*)dst->f08)->hkReferencedObject_addReference();
         hkReferencedObject_unlockAll();
         return;
     case 20:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 22:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 23: {
         int f08v = dst->f08;
@@ -1212,62 +1214,62 @@ void hkpWorldOperationQueue::queueOperation(Elem* operation)
         int* end = p + (unsigned short)dst->f08;
         while (p < end)
         {
-            ((Obj*)*p++)->FUN_00c90510();
+            ((Obj*)*p++)->hkReferencedObject_addReference();
         }
     }
         hkReferencedObject_unlockAll();
         return;
     case 24:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 25:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 26:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 27:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 28:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 29:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 30:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         cnt--;
         *(int*)(owner + 0x8c) -= 1;
         hkReferencedObject_unlockAll();
         return;
     case 31:
-        ((FUN_00d1df70*)dst->f04)->removeReference();
+        ((hkReferencedObject_View*)dst->f04)->removeReference();
         cnt--;
         *(int*)(owner + 0x8c) -= 1;
         hkReferencedObject_unlockAll();
         return;
     case 33:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 34:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     case 35:
-        ((Obj*)dst->f04)->FUN_00c90510();
-        ((Obj*)dst->f08)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
+        ((Obj*)dst->f08)->hkReferencedObject_addReference();
         hkReferencedObject_unlockAll();
         return;
     case 36:
-        ((Obj*)dst->f04)->FUN_00c90510();
+        ((Obj*)dst->f04)->hkReferencedObject_addReference();
         break;
     }
     hkReferencedObject_unlockAll();
 }
-}  // namespace fnv_00cf7690
+}  // namespace fnv_queueOperation
 
-namespace fnv_00cf7ae0 {
-struct S_00cf7ae0_Heap
+namespace fnv_executeAllPendingBodyOperations {
+struct hkpWorldOperationQueue_Heap
 {
     virtual void v0();
     virtual void v4();
@@ -1280,15 +1282,15 @@ inline BSAudio& GetMonitorStream()
 {
     return *hkMemoryRouter_getInstance();
 }
-inline S_00cf7ae0_Heap& __fastcall GetStreamHeap(BSAudio& audio)
+inline hkpWorldOperationQueue_Heap& __fastcall GetStreamHeap(BSAudio& audio)
 {
-    return *reinterpret_cast<S_00cf7ae0_Heap*>(audio.pListener);
+    return *reinterpret_cast<hkpWorldOperationQueue_Heap*>(audio.pListener);
 }
-void __cdecl hkArrayUtil__reserve(S_00cf7ae0_Heap*, void* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil__reserve(hkpWorldOperationQueue_Heap*, void* array, int numElem, int sizeElem);
 void __cdecl hkReferencedObject_lockAll();
 void __cdecl hkReferencedObject_unlockAll();
 
-struct S_00cf7ae0_Obj
+struct executeAllPendingBodyOperations_Class
 {
     virtual void v0();
     virtual void v4();
@@ -1296,24 +1298,24 @@ struct S_00cf7ae0_Obj
     virtual void vfnc(void* data, bool* flag);
     void ReleaseReference();
 };
-struct S_00cf7ae0_Entry
+struct hkpWorldOperationQueue_Entry
 {
-    S_00cf7ae0_Obj* data;
-    S_00cf7ae0_Obj* listener;
+    executeAllPendingBodyOperations_Class* data;
+    executeAllPendingBodyOperations_Class* listener;
     int unk8;
     int unkc;
 };
-bool __cdecl hkpWorldBodyOperationQueueSortCmp(const S_00cf7ae0_Entry&, const S_00cf7ae0_Entry&);
-void __cdecl hkAlgorithm_quickSortRecursive_struct_hkpBodyOperationEntry_bool(S_00cf7ae0_Entry* data, int lo, int hi,
-                          bool(__cdecl* cmp)(const S_00cf7ae0_Entry&, const S_00cf7ae0_Entry&));
+bool __cdecl hkpWorldBodyOperationQueueSortCmp(const hkpWorldOperationQueue_Entry&, const hkpWorldOperationQueue_Entry&);
+void __cdecl hkAlgorithm_quickSortRecursive_struct_hkpBodyOperationEntry_bool(hkpWorldOperationQueue_Entry* data, int lo, int hi,
+                          bool(__cdecl* cmp)(const hkpWorldOperationQueue_Entry&, const hkpWorldOperationQueue_Entry&));
 
-struct S_00cf7ae0_Array
+struct hkpWorldOperationQueue_Array
 {
-    S_00cf7ae0_Entry* m_data;
+    hkpWorldOperationQueue_Entry* m_data;
     int m_iElementCount;
     int m_cap;
-    void SwapThreeInts(S_00cf7ae0_Array* other);
-    __forceinline void reserve(S_00cf7ae0_Heap& a, int n)
+    void SwapThreeInts(hkpWorldOperationQueue_Array* other);
+    __forceinline void reserve(hkpWorldOperationQueue_Heap& a, int n)
     {
         int cap = m_cap & 0x3fffffff;
         if (cap < n)
@@ -1322,7 +1324,7 @@ struct S_00cf7ae0_Array
             hkArrayUtil__reserve(&a, this, (n < c2) ? c2 : n, 16);
         }
     }
-    __forceinline void ClearAndRelease(S_00cf7ae0_Heap& a)
+    __forceinline void ClearAndRelease(hkpWorldOperationQueue_Heap& a)
     {
         m_iElementCount = 0;
         if ((m_cap & 0x80000000) == 0)
@@ -1331,7 +1333,7 @@ struct S_00cf7ae0_Array
         m_cap = 0x80000000;
     }
 };
-struct S_00cf7ae0_Owner
+struct hkpWorldOperationQueue_Owner
 {
     int unk00;
     int unk04;
@@ -1371,25 +1373,25 @@ struct S_00cf7ae0_Owner
     int unk8c;
     int unk90;
 };
-struct S_00cf7ae0
+struct hkpWorldOperationQueue_View
 {
     int unk0, unk4, unk8;
-    S_00cf7ae0_Owner* owner;
+    hkpWorldOperationQueue_Owner* owner;
     int unk10, unk14, unk18;
-    S_00cf7ae0_Array pending;
+    hkpWorldOperationQueue_Array pending;
     void hkpWorldOperationQueue_executeAllPendingBodyOperations();
 };
 
-// Drains pending by moving it to a local array, sorting, calling each listener's vfnc on its data, then FUN_00c903b0 on both objects and clearing the local copy.
+// Drains pending by moving it to a local array, sorting, calling each listener's vfnc on its data, then ReleaseReference on both objects and clearing the local copy.
 // @fnv 0x00cf7ae0
-// src: HAVOK_LIB 0x00cf7ae0
+// src: XBOX_RETAIL_PDB 0x00cf7ae0
 // pdb: hkpWorldOperationQueue::executeAllPendingBodyOperations | hkpWorldOperationQueue.obj | retail, upstream name already matches, high
 // pdb locals: ops, updateInfo
-void S_00cf7ae0::hkpWorldOperationQueue_executeAllPendingBodyOperations()
+void hkpWorldOperationQueue_View::hkpWorldOperationQueue_executeAllPendingBodyOperations()
 {
     while (pending.m_iElementCount != 0)
     {
-        S_00cf7ae0_Array localArray;
+        hkpWorldOperationQueue_Array localArray;
         localArray.m_data = 0;
         localArray.m_iElementCount = 0;
         localArray.m_cap = 0x80000000;
@@ -1404,14 +1406,14 @@ void S_00cf7ae0::hkpWorldOperationQueue_executeAllPendingBodyOperations()
         }
         if (n > 0)
         {
-            S_00cf7ae0_Entry* p = localArray.m_data;
+            hkpWorldOperationQueue_Entry* p = localArray.m_data;
             int i = n;
             bool flag;
             do
             {
                 flag = false;
-                S_00cf7ae0_Obj* d = p->data;
-                S_00cf7ae0_Obj* l = p->listener;
+                executeAllPendingBodyOperations_Class* d = p->data;
+                executeAllPendingBodyOperations_Class* l = p->listener;
                 l->vfnc(d, &flag);
                 p++;
             } while (--i != 0);
@@ -1419,11 +1421,11 @@ void S_00cf7ae0::hkpWorldOperationQueue_executeAllPendingBodyOperations()
         hkReferencedObject_lockAll();
         if (n > 0)
         {
-            S_00cf7ae0_Entry* p = localArray.m_data;
+            hkpWorldOperationQueue_Entry* p = localArray.m_data;
             do
             {
-                S_00cf7ae0_Obj* a = p->data;
-                S_00cf7ae0_Obj* b = p->listener;
+                executeAllPendingBodyOperations_Class* a = p->data;
+                executeAllPendingBodyOperations_Class* b = p->listener;
                 a->ReleaseReference();
                 b->ReleaseReference();
                 p++;
@@ -1433,7 +1435,7 @@ void S_00cf7ae0::hkpWorldOperationQueue_executeAllPendingBodyOperations()
         localArray.ClearAndRelease(GetStreamHeap(GetMonitorStream()));
     }
 }
-}  // namespace fnv_00cf7ae0
+}  // namespace fnv_executeAllPendingBodyOperations
 
 #include <string.h>
 extern "C" LocalM128 _mm_and_ps(LocalM128, LocalM128);
@@ -1443,10 +1445,10 @@ extern "C" LocalM128 _mm_set_ps1(float);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 
 extern __declspec(thread) int g_threadMode;
-extern unsigned char DAT_01267b44;
-extern float DAT_01017d00;
-extern LocalM128 DAT_01267e30;
-extern LocalM128 DAT_01017d10;
+extern unsigned char g_bBatchEntityAddEnabled;
+extern float kFloat_0p001_01017d00;
+extern LocalM128 g_vZero_01267e30;
+extern LocalM128 absMask_01017d10;
 
 struct S_Motion
 {
@@ -1560,7 +1562,7 @@ struct S_Motion
     int unk1ac;
     LocalM128 m_1b0;
     LocalM128 m_1c0;
-    void activate_00c9c1d0();
+    void Update_00c9c1d0();
 };
 struct S_Body
 {
@@ -1665,7 +1667,7 @@ struct S_Item
     int unkc8;
     S_Shape* m_cc;
 };
-struct S_Mgr : FUN_00c93580_Class
+struct S_Mgr : hkpWorld
 {
     void hkpWorld_addEntityBatch(S_Item** entityBatch, unsigned int numEntities, int initialActivationState);
     void hkpWorld_findInitialContactPoints(int entities, int numEntities);
@@ -1701,19 +1703,19 @@ static inline const LocalM128& GetLinVel(S_Body* b)
 {
     if (b && b->m_8)
         return b->m_8->m_1b0;
-    return DAT_01267e30;
+    return g_vZero_01267e30;
 }
 
 static inline const LocalM128& GetAngVel(S_Body* b)
 {
     if (b && b->m_8)
         return b->m_8->m_1c0;
-    return DAT_01267e30;
+    return g_vZero_01267e30;
 }
 
 static inline bool AllNear3(const LocalM128& a, const LocalM128& b, const LocalM128& eps)
 {
-    LocalM128 d = _mm_and_ps(_mm_sub_ps(a, b), DAT_01017d10);
+    LocalM128 d = _mm_and_ps(_mm_sub_ps(a, b), absMask_01017d10);
     return (_mm_movemask_ps(_mm_cmple_ps(d, eps)) & 7) == 7;
 }
 
@@ -1759,9 +1761,9 @@ struct S_Owner
     virtual S_Mgr* GetMgr();
     void bhkWorld_AddEntities(S_Item** apEntityA, unsigned int auiNumEntities);
 };
-// For each item clears flag 0x10 on its body (or calls ProcessTarget), updates the first valid shape once, calls FUN_00c905b0, then zeroes the items array.
+// For each item clears flag 0x10 on its body (or calls ProcessTarget), updates the first valid shape once, calls hkReferencedObject_removeReference, then zeroes the items array.
 // @fnv 0x00c674d0
-// src: XBOX_PDB 0x00c674d0
+// src: XBOX_RETAIL_PDB 0x00c674d0
 // pdb: bhkWorld::AddEntities | bhkWorld.obj | retail, upstream name already matches, high
 // pdb params: apEntityA, auiNumEntities
 // pdb locals: pw, tempMemContext, bsplitIsland, ui, pbody, pcol, pisland
@@ -1795,18 +1797,18 @@ void S_Owner::bhkWorld_AddEntities(S_Item** apEntityA, unsigned int auiNumEntiti
                 S_Shape* s = apEntityA[i]->m_cc;
                 if (s && s->m_20 != 0xffff)
                 {
-                    if (DAT_01267b44)
+                    if (g_bBatchEntityAddEnabled)
                         mgr->hkpWorld_findInitialContactPoints(s->m_48, s->m_4c);
                     PropagateStateToChildren(mgr, s);
                     bShapeUpdated = true;
                 }
             }
-            if (!AllNear3(GetLinVel(body), DAT_01267e30, eps.v) || !AllNear3(GetAngVel(body), DAT_01267e30, eps.v))
+            if (!AllNear3(GetLinVel(body), g_vZero_01267e30, eps.v) || !AllNear3(GetAngVel(body), g_vZero_01267e30, eps.v))
             {
                 if (body && body->m_8)
-                    body->m_8->activate_00c9c1d0();
+                    body->m_8->Update_00c9c1d0();
             }
-            FUN_00c905b0(apEntityA[i]);
+            hkReferencedObject_removeReference(apEntityA[i]);
         }
         memset(apEntityA, 0, auiNumEntities * sizeof(S_Item*));
     }

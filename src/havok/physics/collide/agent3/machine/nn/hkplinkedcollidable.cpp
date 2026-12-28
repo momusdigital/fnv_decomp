@@ -7,37 +7,37 @@
 #include "../../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../../include/hkMemoryAllocator.h"
 
-struct FUN_00d08210_Entry
+struct hkpLinkedCollidable_Entry
 {
     void* collisionAgent;
     unsigned short collisionIndices[2];
     unsigned int metadata08, metadata0C, metadata10;
     hkpLinkedCollidable* owner;
 };
-struct FUN_00d08210_Pair
+struct hkpLinkedCollidable_Pair
 {
-    FUN_00d08210_Entry* entry;
+    hkpLinkedCollidable_Entry* entry;
     unsigned int key;
 };
-int __cdecl CompareByNestedValue(const FUN_00d08210_Pair*, const FUN_00d08210_Pair*);
-void __cdecl QuickSortPairs(FUN_00d08210_Pair*, int, int,
-                            int(__cdecl*)(const FUN_00d08210_Pair*, const FUN_00d08210_Pair*));
-struct FUN_00d08210_Collidable : hkpLinkedCollidable
+int __cdecl CompareByNestedValue(const hkpLinkedCollidable_Pair*, const hkpLinkedCollidable_Pair*);
+void __cdecl QuickSortPairs(hkpLinkedCollidable_Pair*, int, int,
+                            int(__cdecl*)(const hkpLinkedCollidable_Pair*, const hkpLinkedCollidable_Pair*));
+struct hkpLinkedCollidable_Collidable : hkpLinkedCollidable
 {
     void hkpLinkedCollidable_sortEntries();
 };
 // @fnv 0x00d08210
 // src: XBOX_RETAIL_PDB 0x00d08210
 // pdb: hkpLinkedCollidable::sortEntries | hkpLinkedCollidable.obj | retail, call graph, high
-void FUN_00d08210_Collidable::hkpLinkedCollidable_sortEntries()
+void hkpLinkedCollidable_Collidable::hkpLinkedCollidable_sortEntries()
 {
     if (m_collisionEntries.m_iElementCount > 1)
-        QuickSortPairs((FUN_00d08210_Pair*)m_collisionEntries.m_data, 0, m_collisionEntries.m_iElementCount - 1,
+        QuickSortPairs((hkpLinkedCollidable_Pair*)m_collisionEntries.m_data, 0, m_collisionEntries.m_iElementCount - 1,
                        CompareByNestedValue);
     for (int index = 0; index < m_collisionEntries.m_iElementCount; ++index)
     {
-        volatile FUN_00d08210_Pair* pair = ((volatile FUN_00d08210_Pair*)m_collisionEntries.m_data) + index;
-        FUN_00d08210_Entry* entry = pair->entry;
+        volatile hkpLinkedCollidable_Pair* pair = ((volatile hkpLinkedCollidable_Pair*)m_collisionEntries.m_data) + index;
+        hkpLinkedCollidable_Entry* entry = pair->entry;
         entry->collisionIndices[this == entry->owner] = (unsigned short)index;
     }
 }

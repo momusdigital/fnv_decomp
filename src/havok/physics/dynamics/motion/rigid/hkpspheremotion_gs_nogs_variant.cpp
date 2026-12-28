@@ -13,8 +13,8 @@
 
 extern "C" __m128 _mm_setzero_ps();
 extern "C" void _mm_store_ps(float* p, __m128 v);
-extern const double DAT_010c9300;
-extern float DAT_0104da4c;
+extern const double g_dD6C180Offset_010c9300;
+extern float LC_EPS;
 // hkpSphereMotion lacks this accessor declaration; this member-only adapter uses its shared layout.
 struct SphereWorldInertiaAccess : public hkpSphereMotion
 {
@@ -26,8 +26,8 @@ void SphereWorldInertiaAccess::hkpSphereMotion_getInertiaWorld(float* out)
 {
     float t = m_inertiaAndMassInv.x;
     float s;
-    if (DAT_010c9300 > t)
-        s = DAT_0104da4c;
+    if (g_dD6C180Offset_010c9300 > t)
+        s = LC_EPS;
     else
         s = t;
     float inv = 1.0f / s;

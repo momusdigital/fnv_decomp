@@ -13,7 +13,7 @@ public:
     ScriptCompiler();
 
     bool CompilePartialScript(Script* script, TESObjectREFR* ownerObject, COMPILER_NAME index, bool flag);
-    bool Compile_005aeb90(Script*, CStringArgument*);
+    bool Compile(Script*, CStringArgument*);
     unsigned int GetNextExpression(CStringArgument*);
     bool VerifyBlocks(CStringArgument*);
     bool ScriptCompiler_CompileLine(Script*, CStringArgument*, ScriptLineBuffer*);

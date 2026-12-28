@@ -46,7 +46,7 @@ class Owner
     MagicTarget* TESObjectREFR_GetMagicTarget();
 };
 // @fnv 0x00575f30
-// src: COMMUNITY 0x00575f30
+// src: XBOX_RETAIL_PDB 0x00575f30
 // pdb: TESObjectREFR::GetMagicTarget | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: ptarget
 MagicTarget* Owner::TESObjectREFR_GetMagicTarget()

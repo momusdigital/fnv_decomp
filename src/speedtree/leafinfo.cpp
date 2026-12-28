@@ -43,12 +43,12 @@ class Scratch_cls
     unsigned int unk4C;
 };
 
-extern int DAT_010173f0;
+extern int npos_010173f0_2;
 
-class FUN_00b2e680_cls
+class CopyConstructLeafInfo_Class
 {
   public:
-    FUN_00b2e680_cls(const FUN_00b2e680_cls& src);
+    CopyConstructLeafInfo_Class(const CopyConstructLeafInfo_Class& src);
 
     unsigned char m_b00;
     // Raw storage avoids default construction before the copy constructor assigns the points.
@@ -60,11 +60,12 @@ class FUN_00b2e680_cls
     float m_p48[3];
 };
 
-// Copies the fields of src into this, delegating the embedded Sub14_cls member to AssignSubstring with DAT_010173f0.
+// Copies the fields of src into this, delegating the embedded Sub14_cls member to AssignSubstring with npos_010173f0_2.
 // @fnv 0x00b2e680
+// src: GUESS 0x00b2e680 (confidence: medium)
 // pdb: CIndexedGeometry::DeleteIndexData | IndexedGeometry.obj | retail, object-file run extension, low
 // pdb locals: i, j
-FUN_00b2e680_cls::FUN_00b2e680_cls(const FUN_00b2e680_cls& src)
+CopyConstructLeafInfo_Class::CopyConstructLeafInfo_Class(const CopyConstructLeafInfo_Class& src)
 {
     Scratch_cls scratch;
     unsigned int tail;
@@ -73,22 +74,22 @@ FUN_00b2e680_cls::FUN_00b2e680_cls(const FUN_00b2e680_cls& src)
     *reinterpret_cast<NiPoint3*>(this->m_p04) = *reinterpret_cast<const NiPoint3*>(src.m_p04);
     this->m_f10 = src.m_f10;
     Sub14_cls* sub = &m_s14;
-    sub->AssignSubstring(&src.m_s14, 0, DAT_010173f0);
+    sub->AssignSubstring(&src.m_s14, 0, npos_010173f0_2);
     *reinterpret_cast<NiPoint3*>(this->m_p30) = *reinterpret_cast<const NiPoint3*>(src.m_p30);
     *reinterpret_cast<NiPoint3*>(this->m_p3c) = *reinterpret_cast<const NiPoint3*>(src.m_p3c);
     *reinterpret_cast<NiPoint3*>(this->m_p48) = *reinterpret_cast<const NiPoint3*>(src.m_p48);
 }
 
-struct S_00b3cf40_Random
+struct CIdvRandom_Random
 {
-    S_00b3cf40_Random();
-    ~S_00b3cf40_Random();
-    float FUN_00b3f130(float lo, float fMax);
+    CIdvRandom_Random();
+    ~CIdvRandom_Random();
+    float GetUniform(float lo, float fMax);
 };
 
-static const float DAT_01022958 = 10000.0f;
+static const float kFloat_10000_01022958 = 10000.0f;
 
-struct S_00b3cf40
+struct Init_Class
 {
     int unk00;
     int unk04;
@@ -119,13 +120,13 @@ struct S_00b3cf40
 // pdb: SIdvLeafInfo::InitTables | LeafInfo.obj | debug, object-file run extension, low
 // pdb params: nNumTextures
 // pdb locals: cDice, pTexCoord, nTotalSize, i, j
-void S_00b3cf40::Init(int size)
+void Init_Class::Init(int size)
 {
     m_iElementCount = size;
     m_iSlotIds = new float[m_uiItemCount];
-    S_00b3cf40_Random rng;
+    CIdvRandom_Random rng;
     for (int iIndex = 0; iIndex < m_uiItemCount; iIndex++)
-        m_iSlotIds[iIndex] = rng.FUN_00b3f130(0.0f, DAT_01022958);
+        m_iSlotIds[iIndex] = rng.GetUniform(0.0f, kFloat_10000_01022958);
 
     m_verts = new float[size * 16];
     float* pfVert = m_verts;

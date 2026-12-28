@@ -211,8 +211,8 @@ public:
     float GetModifierValue(char);
     void ModEssentialDownTimer();
     void ProcessAvoidRadiation_00908f40(void*);
-    void ProcessAccompany_009177a0(Actor*);
-    void ProcessAlarm_0090d240(Actor*);
+    void MiddleHighProcess_ProcessAccompany(Actor*);
+    void LowProcess_ProcessAlarm(Actor*);
     void UpdateTargetAndMovement(Actor*, bool, bool, int);
     void GameModActorValueF(Actor*, int, float);
     bool ShouldStopCombatControllerToFinishPackage(TESPackage*, int);
@@ -227,12 +227,12 @@ public:
     void CreateFollowforEscort(Actor*, TESObjectREFR*, int);
     void InitWornForms(Actor*, bool);
     void ProcessFlee_00909c90(Actor*);
-    void UpdateAlt_0090c360(SpellItem*, float);
+    void UpdateLowProcess(SpellItem*, float);
     void RemoveById(unsigned int);
     NiPoint3 GetControllerPoint(int);
-    unsigned short GetSaveSize_0090f8b0(unsigned int, unsigned int);
-    void LoadGame_0090fd80(unsigned int, unsigned int, unsigned int);
-    void SaveGame_00910450(BGSSaveFormBuffer*);
+    unsigned short LowProcess_GetSaveSize(unsigned int, unsigned int);
+    void LowProcess_LoadGame(unsigned int, unsigned int, unsigned int);
+    void BaseProcess_SaveGame(BGSSaveFormBuffer*);
     void UpdateMoveToTarget(Actor*);
     bool TrySelectTarget(Actor*, TESPackage**);
     void ProcessCombat(Actor*);

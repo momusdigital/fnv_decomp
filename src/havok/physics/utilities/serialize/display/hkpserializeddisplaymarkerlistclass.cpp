@@ -16,7 +16,7 @@ hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
 struct RefElem_t
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct RefBase_cls
@@ -27,7 +27,7 @@ struct RefBase_cls
 };
 
 // pdb: class hkpSerializedDisplayMarkerList, size 0x14, bases: hkReferencedObject, 1 members
-class hkpSerializedDisplayMarkerList : public RefBase_cls // src: EXE 0x010e66fc (vtable; old: FUN_00dff010_cls)
+class hkpSerializedDisplayMarkerList : public RefBase_cls // src: EXE 0x010e66fc (vtable; old: DestroySerializedDisplayMarkerList)
 {
   public:
     int m_i04;
@@ -40,12 +40,13 @@ class hkpSerializedDisplayMarkerList : public RefBase_cls // src: EXE 0x010e66fc
 
 // Releases each element in m_ppData, frees the backing array through the allocator, and resets the count, pointer and capacity before destroying the base.
 // @fnv 0x00dff010
+// src: GUESS 0x00dff010 (confidence: high)
 // pdb: hkpSerializedDisplayMarkerList::~hkpSerializedDisplayMarkerList | hkpSerializedDisplayMarkerListClass.obj | retail, object-file run extension, low
 hkpSerializedDisplayMarkerList::~hkpSerializedDisplayMarkerList() throw()
 {
     for (int i = 0; i < m_iArrayLength; i++)
     {
-        m_markers[i]->FUN_00c905b0();
+        m_markers[i]->hkReferencedObject_removeReference();
     }
 
     hkMemoryRouter* pAudioHolder = hkMemoryRouter_getInstance();
@@ -62,31 +63,32 @@ hkpSerializedDisplayMarkerList::~hkpSerializedDisplayMarkerList() throw()
     this->RefBase_cls::~RefBase_cls();
 }
 
-namespace fnv_00dff080 {
+namespace fnv_ScalarDeletingDestructor {
 BSAudio* hkMemoryRouter_getInstance();
 
-struct FUN_00e05d10_Base
+struct DestroySerializedAgentNnEntry_Base
 {
-    virtual ~FUN_00e05d10_Base();
+    virtual ~DestroySerializedAgentNnEntry_Base();
     unsigned short m_usMemSizeAndFlags;
     unsigned short m_sReferenceCount;
 
     void operator delete(void* p, unsigned int)
     {
-        FUN_00e05d10_Base* b = static_cast<FUN_00e05d10_Base*>(p);
+        DestroySerializedAgentNnEntry_Base* b = static_cast<DestroySerializedAgentNnEntry_Base*>(p);
         hkMemoryRouter_getInstance()->heap().blockFree(p, b->m_usMemSizeAndFlags);
     }
 };
 
-struct FUN_00dff080 : FUN_00e05d10_Base
+struct hkBaseObject : DestroySerializedAgentNnEntry_Base
 {
-    FUN_00dff080(int);
-    virtual ~FUN_00dff080();
+    hkBaseObject(int);
+    virtual ~hkBaseObject();
 };
 
 // Constructor taking an unused int; the body is empty.
 // @fnv 0x00dff080
+// src: EXE 0x00dff080
 // pdb: hkpSerializedDisplayMarkerList::`scalar deleting destructor' | hkpSerializedDisplayMarkerListClass.obj | retail, vtable slot, high
-FUN_00dff080::FUN_00dff080(int)
+hkBaseObject::hkBaseObject(int)
 {}
-}  // namespace fnv_00dff080
+}  // namespace fnv_ScalarDeletingDestructor

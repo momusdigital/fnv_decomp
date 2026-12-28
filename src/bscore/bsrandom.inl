@@ -7,6 +7,7 @@
 #include "bsrandom.h"
 
 // @fnv 0x00476c00
+// src: XBOX_DEBUG_PDB 0x00476c00
 // pdb: BSRandom::QInstance | BGSDestructibleObjectForm.obj | debug, call graph, medium
 inline MersenneTwister* MersenneTwister::GetRandomGenerator()
 {
@@ -15,6 +16,7 @@ inline MersenneTwister* MersenneTwister::GetRandomGenerator()
 }
 
 // @fnv 0x00476b70
+// src: XBOX_RETAIL_PDB 0x00476b70
 // pdb: RandomFloat | BGSDestructibleObjectForm.obj | retail, upstream name already matches, high
 // pdb params: afMin, afMax
 float RandomFloat(float afMin, float afMax)
@@ -23,6 +25,7 @@ float RandomFloat(float afMin, float afMax)
 }
 
 // @fnv 0x005c5420
+// src: XBOX_DEBUG_PDB 0x005c5420
 // pdb: RandomFloat0To1 | TESScriptFunctions.obj | debug, upstream name already matches, high
 float RandomFloat0To1()
 {
@@ -30,6 +33,7 @@ float RandomFloat0To1()
 }
 
 // @fnv 0x004dff00
+// src: XBOX_DEBUG_PDB 0x004dff00
 // pdb: RandomBool | ScreenCustomSplatter.obj | debug, call graph, high
 // pdb params: afPercentTrue
 bool RandomBoolean(float afPercentTrue)
@@ -38,6 +42,7 @@ bool RandomBoolean(float afPercentTrue)
 }
 
 // @fnv 0x004dff60
+// src: XBOX_DEBUG_PDB 0x004dff60
 // pdb: BSRandom::Float0To1 | ScreenCustomSplatter.obj | debug, call graph, medium
 // pdb locals: r
 float MersenneTwister::Float0To1()
@@ -47,6 +52,7 @@ float MersenneTwister::Float0To1()
 }
 
 // @fnv 0x004dff20
+// src: XBOX_DEBUG_PDB 0x004dff20
 // pdb: BSRandom::Bool | ScreenCustomSplatter.obj | debug, call graph, medium
 // pdb params: afPercentTrue
 bool MersenneTwister::Bool(float chance)
@@ -56,10 +62,11 @@ bool MersenneTwister::Bool(float chance)
 
 #include "bsrandom_singleton.h"
 // @fnv 0x0049fef0
+// src: XBOX_DEBUG_PDB 0x0049fef0
 // pdb: BGSDecalManager::GetInstance | BGSDecalManager.obj | debug, call graph, medium
 bsrandom_singleton::MersenneTwister* bsrandom_singleton::MersenneTwister::GetRandomGenerator()
 {
-    if (!DAT_011c57f8)
-        DAT_011c57f8 = new MersenneTwister;
-    return DAT_011c57f8;
+    if (!g_pRandomGenerator)
+        g_pRandomGenerator = new MersenneTwister;
+    return g_pRandomGenerator;
 }

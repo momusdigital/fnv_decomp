@@ -23,13 +23,13 @@ public:
     virtual ~NiPSysEmitterLifeSpanCtlr();
 
     void __thiscall GetTargetFloatValue(float& fValue);
-    void SetTargetFloatValue_00c2b670(float fValue);
+    void SetEmitterLifeSpan(float fValue);
     void CopyMemberData(NiPSysEmitterLifeSpanCtlr* pkDest, void* pvCloning);
-    NiPSysEmitterLifeSpanCtlr* CreateClone_00c2b680(void* pvCloning);
+    NiPSysEmitterLifeSpanCtlr* CreateClone(void* pvCloning);
 };
 
 // @fnv 0x00c2b660
-// src: XBOX_PDB 0x00c2b660
+// src: XBOX_DEBUG_PDB 0x00c2b660
 // pdb: NiPSysEmitterLifeSpanCtlr::GetTargetFloatValue | NiPSysEmitterLifeSpanCtlr.obj | debug, upstream name already matches, high
 // pdb params: fValue
 void __thiscall NiPSysEmitterLifeSpanCtlr::GetTargetFloatValue(float& fValue)
@@ -39,24 +39,24 @@ void __thiscall NiPSysEmitterLifeSpanCtlr::GetTargetFloatValue(float& fValue)
 }
 
 // @fnv 0x00c2b670
-// src: XBOX_PDB 0x00c2b670
-void NiPSysEmitterLifeSpanCtlr::SetTargetFloatValue_00c2b670(float fValue)
+// src: GUESS 0x00c2b670 (confidence: high)
+void NiPSysEmitterLifeSpanCtlr::SetEmitterLifeSpan(float fValue)
 {
     NiPSysModifier* p = m_pkModifier;
     float* f = (float*)((char*)p + 0x48);
     *f = fValue;
 }
 void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr*);
-char* __cdecl _FUN_00a7d330(void*);
-// Appends the string returned by _FUN_00a7d330(g_01202740) to pkStrings, growing the array by its growth step when it is full.
+char* __cdecl NiGetViewerString_00a7d330(void*);
+// Appends the string returned by NiGetViewerString_00a7d330(g_01202740) to pkStrings, growing the array by its growth step when it is full.
 // @fnv 0x00c2b6d0
-// src: XBOX_PDB 0x00c2b6d0
+// src: XBOX_RETAIL_PDB 0x00c2b6d0
 // pdb: NiPSysEmitterLifeSpanCtlr::GetViewerStrings | NiPSysEmitterLifeSpanCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiPSysEmitterLifeSpanCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
-    char* pszStr = _FUN_00a7d330(NiPSysEmitterLifeSpanCtlr_ms_RTTI);
+    char* pszStr = NiGetViewerString_00a7d330(NiPSysEmitterLifeSpanCtlr_ms_RTTI);
     unsigned int uSize = pkStrings->m_usSize;
     unsigned int uCap = pkStrings->m_usMaxSize;
     if (uSize >= uCap)
@@ -67,12 +67,12 @@ void __stdcall NiPSysEmitterLifeSpanCtlr_GetViewerStrings(StrArr* pkStrings)
 }
 
 // @fnv 0x00c2b680
-// src: XBOX_PDB 0x00c2b680
+// src: XBOX_RETAIL_PDB 0x00c2b680
 // pdb: NiPSysEmitterLifeSpanCtlr::CreateClone | NiPSysEmitterLifeSpanCtlr.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPSysEmitterLifeSpanCtlr::IsEqual
 // pdb params: kCloning
 // pdb locals: pkObject
-NiPSysEmitterLifeSpanCtlr* NiPSysEmitterLifeSpanCtlr::CreateClone_00c2b680(void* pvCloning)
+NiPSysEmitterLifeSpanCtlr* NiPSysEmitterLifeSpanCtlr::CreateClone(void* pvCloning)
 {
     NiPSysEmitterLifeSpanCtlr* pkClone = new NiPSysEmitterLifeSpanCtlr;
     CopyMemberData(pkClone, pvCloning);

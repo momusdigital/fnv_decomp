@@ -13,7 +13,7 @@ class BSBatchRenderer__ActivePassList
             return this;
         return 0;
     }
-    void FUN_00b99730();
+    void RemoveHead();
 };
 __forceinline int BSBatchRenderer_Max(int a, int b)
 {

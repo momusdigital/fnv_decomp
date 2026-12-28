@@ -31,9 +31,9 @@ class ImageSpaceModifierInstanceDOF : public ImageSpaceModifierInstanceTemp
     void SetIntensity(float);
 
     void ImageSpaceModifierInstance_SetPermanent(bool);
-    void FUN_0063f790(float);
-    void FUN_0050f9a0(void*);
-    float FUN_0084d030();
+    void SetRadius(float);
+    void SetSpell_0050f9a0(void*);
+    float BSPerformanceTimer_Start();
     void BaseProcess_SetLastTimeProcessed(float);
 
     float fDistance;

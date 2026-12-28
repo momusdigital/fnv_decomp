@@ -19,21 +19,21 @@ int __stdcall hkObjectCopier_areMembersCompatible(const void* a, const void* b)
 }
 
 // @fnv 0x00e049c0
-// src: GUESS 0x00e049c0 (confidence: low)
-int __cdecl Object_ComputeValue_00e049c0(int a, int b)
+// src: GUESS 0x00e049c0 (confidence: high)
+int __cdecl GetMinInt(int a, int b)
 {
     return a < b ? a : b;
 }
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vtable;
 struct Object {
     int* vtable;
-    void SetVirtualTable_00e03160();
+    void ConstructHavokBaseObject();
 };
 // @fnv 0x00e03160
-// src: GUESS 0x00e03160 (confidence: low)
-void Object::SetVirtualTable_00e03160() {
-    vtable = &DAT_0102e388;
+// src: GUESS 0x00e03160 (confidence: medium)
+void Object::ConstructHavokBaseObject() {
+    vtable = &hkBaseObject_vtable;
 }
 
 struct E04A00Allocator;
@@ -96,7 +96,7 @@ void E04A00Registry::AddEntry(void* a, void* b, void* c, void* d)
     m_entries.pushBack(e);
 }
 
-// FUN_00e03100
+// objectCopier_calcCArraySize
 //
 // The object pointer reaches this function in ESI (the compiler passes the
 // argument of the internal-linkage function in the callee-saved register),
@@ -110,10 +110,10 @@ public:
 };
 
 // @fnv 0x00e03100
-// src: GUESS 0x00e03100 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00e03100
 // pdb: objectCopier_calcCArraySize | hkObjectCopier.obj | retail, call graph, medium
 // pdb params: member
-static int Object_ProcessAndReturnValue_00e03100(Obj* apObj) {
+static int objectCopier_calcCArraySize(Obj* apObj) {
     if (apObj->m()) {
         return apObj->m();
     }
@@ -124,11 +124,11 @@ static int Object_ProcessAndReturnValue_00e03100(Obj* apObj) {
 // compiler keeps it (and gives it the register argument convention).
 int keep_alive(Obj* p) {
     int r = p->m();
-    return Object_ProcessAndReturnValue_00e03100(p) + r;
+    return objectCopier_calcCArraySize(p) + r;
 }
 
-struct FUN_00e03120 {
-    virtual ~FUN_00e03120();
+struct hkObjectCopier_View {
+    virtual ~hkObjectCopier_View();
     short unk04;
     short unk06;
     int unk08;
@@ -136,12 +136,12 @@ struct FUN_00e03120 {
     int unk10;
     bool unk14;
 
-    FUN_00e03120(const int* param1, const int* param2, int param3);
+    hkObjectCopier_View(const int* param1, const int* param2, int param3);
 };
 
 // Initializes the object from two int pointers and a third int, setting unk14 by comparing the second byte of the two stored ints.
 // @fnv 0x00e03120
-FUN_00e03120::FUN_00e03120(const int* piFirst, const int* piSecond, int aiValue)
+hkObjectCopier_View::hkObjectCopier_View(const int* piFirst, const int* piSecond, int aiValue)
     : unk06(1)
 {
     unk08 = *piFirst;
@@ -155,7 +155,7 @@ struct Writer {
     void write(const void* data, int elemSize, int count);
 };
 
-extern "C" unsigned int* __cdecl FNV_e03300_arena();
+extern "C" unsigned int* __cdecl FNV_WriteUIntArray_arena();
 
 // Writes count unsigned ints to w; when elemSize is not 4, widens each into a Pair (a=data[i], b=0) from arena memory and writes that instead.
 // @fnv 0x00e03300
@@ -168,7 +168,7 @@ static __declspec(noinline) void WriteUIntArray(const unsigned int* data, int co
         pWriter->write(data, elemSize, count);
         return;
     }
-    unsigned int* pArena = FNV_e03300_arena();
+    unsigned int* pArena = FNV_WriteUIntArray_arena();
     unsigned int base = *pArena;
     *pArena = base + (((unsigned int)count * 8 + 0x7f) & 0xffffff80u);
     Pair* pPairs = (Pair*)base;
@@ -177,7 +177,7 @@ static __declspec(noinline) void WriteUIntArray(const unsigned int* data, int co
         pPairs[i].b = 0;
     }
     pWriter->write(pPairs, elemSize, count);
-    *FNV_e03300_arena() = base;
+    *FNV_WriteUIntArray_arena() = base;
 }
 
 void e03300_driver(Writer* w, int elemSize, const unsigned int* data, int count)
@@ -232,19 +232,19 @@ struct List
 };
 
 int __cdecl hkString_strLen(int);
-int __cdecl FUN_00e03360_ext1(int);
-int __cdecl FUN_00e03360_ext2(VObj* p);
+int __cdecl objectCopierPadUp_ext1(int);
+int __cdecl objectCopierPadUp_ext2(VObj* p);
 
 // Module-local helper: the manager hands it the object it just looked up
 // together with a mode value.
 // src: XBOX_RETAIL_PDB 0x00e03360
 __declspec(noinline) static void objectCopierPadUp(VObj* w, int pad)
 {
-    int k = FUN_00e03360_ext1(pad);
-    FUN_00e03360_ext2(w);
-    FUN_00e03360_ext2(w);
-    FUN_00e03360_ext1(k);
-    FUN_00e03360_ext1(k);
+    int k = objectCopierPadUp_ext1(pad);
+    objectCopierPadUp_ext2(w);
+    objectCopierPadUp_ext2(w);
+    objectCopierPadUp_ext1(k);
+    objectCopierPadUp_ext1(k);
 }
 
 // @fnv 0x00e03e20
@@ -283,9 +283,9 @@ struct Scratch16 {
     unsigned int unk0C;
     void hkOArchive_ctor(unsigned int a, unsigned int b);
     unsigned char* ForwardValueToObject(unsigned int* out);
-    void ReleaseReference_00d60590();
+    void hkOArchive_Destruct();
 };
-struct FUN_00e04920_cls {
+struct hkObjectCopier {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -299,13 +299,13 @@ struct FUN_00e04920_cls {
                      unsigned int klassOut, unsigned int reloc);
 };
 
-// Calls FUN_00e036b0 and FUN_00e03ea0 with a scratch object, then returns whether the byte from ForwardValueToObject is zero.
+// Calls saveBody and saveExtras with a scratch object, then returns whether the byte from ForwardValueToObject is zero.
 // @fnv 0x00e04920
-// src: HAVOK_SRC 0x00e04920
+// src: XBOX_RETAIL_PDB 0x00e04920
 // pdb: hkObjectCopier::copyObject | hkObjectCopier.obj | retail, upstream name already matches, high
 // pdb params: dataIn, klassIn, dataOut, klassOut, reloc
 // pdb locals: oa, ERROR_STRING, assertBuf, ostr
-int FUN_00e04920_cls::hkObjectCopier_copyObject(unsigned int dataIn, unsigned int klassIn,
+int hkObjectCopier::hkObjectCopier_copyObject(unsigned int dataIn, unsigned int klassIn,
                                    unsigned int dataOut, unsigned int klassOut, unsigned int reloc)
 {
     Scratch16 scratch;
@@ -317,11 +317,11 @@ int FUN_00e04920_cls::hkObjectCopier_copyObject(unsigned int dataIn, unsigned in
     objectCopierPadUp(original, 16);
     unsigned char* status = scratch.ForwardValueToObject(&dataIn);
     unsigned int success = (*status == 0);
-    scratch.ReleaseReference_00d60590();
+    scratch.hkOArchive_Destruct();
     return success;
 }
 
-// FUN_00e03360: module-local helper (custom register convention: n in EAX, obj in EDI).
+// objectCopierPadUp: module-local helper (custom register convention: n in EAX, obj in EDI).
 // lets the object fill it, then frees it.
 
 struct HeapAlloc
@@ -344,7 +344,7 @@ struct MemRouter
 
 inline MemRouter& Router() { return reinterpret_cast<MemRouter&>(hkMemoryRouter_getInstance()); }
 void __cdecl hkArrayUtil__reserve(HeapAlloc* mem, void* array, int numElem, int sizeElem);
-extern "C" void* __cdecl FUN_00ec61c0(void* dst, int val, int n);
+extern "C" void* __cdecl _fnv_zlib_memset_00ec61c0(void* dst, int val, int n);
 
 static __forceinline void Construct(char* p, int c)
 {
@@ -353,7 +353,7 @@ static __forceinline void Construct(char* p, int c)
 }
 static __forceinline void Zero(char* p, int c)
 {
-    FUN_00ec61c0(p, 0, c);
+    _fnv_zlib_memset_00ec61c0(p, 0, c);
 }
 
 // pdb: structure Reader, size 0x3c (here 0x4), 6 members
@@ -440,7 +440,7 @@ static __declspec(noinline) void __cdecl objectCopierPadUp(Reader* w, int pad)
     buf.destroyLocal();
 }
 
-void keep_alive_b11425(Reader* obj, int a, int b)
+void keep_alive_00b11425(Reader* obj, int a, int b)
 {
     objectCopierPadUp(obj, a);
     objectCopierPadUp(obj, b + a);
@@ -450,9 +450,9 @@ struct DiagnosticWriter {
     void* vtbl;                                            // +0
     int unk04;                                             // +4
     void* p;                                               // +8
-    void FUN_00cb1600(void* buf, int bufSize);                // (this,buf,size), ret 8
-    void ProcessAndReturnValue_00cc01c0(const char* msg);                    // (this,msg), ret 4
-    void FUN_00cc00e0();                                   // (this), ret
+    void hkErrStream_View(void* buf, int bufSize);                // (this,buf,size), ret 8
+    void Append(const char* msg);                    // (this,msg), ret 4
+    void hkOstream_View();                                   // (this), ret
 };
 
 struct Target {
@@ -466,9 +466,9 @@ struct AssertMgr {
     virtual int v3(int a, unsigned int b, char* c, const char* d, int e);
 };
 
-extern AssertMgr* DAT_01268360;
-extern const char str_010ea3e4[];
-extern const char str_010ea3c8[];
+extern AssertMgr* s_instance_01268360;
+extern const char str_UnknownClassMemberFoundDuringWriteOf_010ea3e4[];
+extern const char str_CopierHkObjectCopierCpp_010ea3c8[];
 
 // Calls WriteSwapped for listed type values, adjusting its integer arguments for cases 12 through 18; other values enter the diagnostic path.
 // @fnv 0x00e03170
@@ -495,11 +495,11 @@ fail:
     {
         unsigned int buf[128];
         DiagnosticWriter w;
-        w.FUN_00cb1600(buf, 0x200);
-        w.ProcessAndReturnValue_00cc01c0(str_010ea3e4);
-        if (DAT_01268360->v3(3, 0x747e1e03u, (char*)buf, str_010ea3c8, 0xfb))
+        w.hkErrStream_View(buf, 0x200);
+        w.Append(str_UnknownClassMemberFoundDuringWriteOf_010ea3e4);
+        if (s_instance_01268360->v3(3, 0x747e1e03u, (char*)buf, str_CopierHkObjectCopierCpp_010ea3c8, 0xfb))
             __debugbreak();
-        w.FUN_00cc00e0();
+        w.hkOstream_View();
         return;
     }
     }
@@ -510,16 +510,16 @@ void target_driver(unsigned int type, unsigned int count, unsigned int size, voi
     writePodArray(count, size, type, target, data);
 }
 
-namespace fnv_00e036b0 {
+namespace fnv_saveBody {
 extern "C" void _ReadWriteBarrier();
 struct Item {
     int f00; int f04; int f08;
     unsigned char type; unsigned char f0d; unsigned char f0e; unsigned char f0f;
     unsigned short f10; unsigned short f12;
     int getName() const { return f00; }
-    int FUN_00d86980();
+    int getSizeInBytes();
     int getCstyleArraySize();
-    void* FUN_00d86930();
+    void* GetMemberEnum();
     void* getClass();
     int hkClassMember_getEnumValue(int memberAddress);
 };
@@ -558,29 +558,29 @@ struct Inner {
 };
 struct InnerHolder { int f00; int f04; int f08; int f0c; Inner* f10; };
 struct Chain {
-    Chain* ProcessAndReturnValue_00cc01c0(const void* s, void* a);
-    Chain* ProcessAndReturnValue_00cc01c0();
-    void FUN_00cc00e0();
+    Chain* Append(const void* s, void* a);
+    Chain* Append();
+    void hkOstream_View();
 };
 struct StrBuf {
     char* data; int size; int capacity;
-    void FUN_00cb1600(void* a, int n);
+    void hkErrStream_View(void* a, int n);
 };
 struct StreamObj {
     EbpObj* hkOArchive_getStreamWriter();
     void WriteInt(int a);
-    void FUN_00d60900(int a);
-    void FUN_00d605b0(int a);
+    void write16(int a);
+    void write8(int a);
     void WriteSwapped(const void* data, unsigned int size, unsigned int count);
     void hkOArchive_writeRaw(const void* data, unsigned int size);
     StreamObj* hkClass_getMemberByName(int v);
-    void* FUN_00d46d40();
+    void* getName_00d46d40();
 };
 struct DescriptorList {
     int unk00; int unk04; int unk08;
-    int FUN_00d46f00();
+    int GetNumMembers();
     Item* getMember(int memberIndex);
-    int FUN_00d470d0();
+    int GetObjectSize();
 };
 struct Host {
     virtual void v00();
@@ -591,34 +591,34 @@ struct Host {
     int f04; int f08;
     unsigned char f0c; unsigned char f0d; unsigned char f0e; unsigned char f0f;
     int f10;
-    StreamObj* FUN_00d46fe0(int v);
+    StreamObj* getMemberByName(int v);
     void hkObjectCopier_writeZero(StreamObj* oa, Item* memberOut);
     int hkObjectCopier_saveBody(StreamObj* dataIn, StreamObj* klassIn, StreamObj* oa, DescriptorList* klassOut);
 };
-extern int DAT_01044c28;
-extern int DAT_010ea4ac;
-extern int DAT_010ea47c;
-extern int DAT_010ea3c8;
-extern int DAT_010ea448;
-int __cdecl Object_ComputeValue_00e049c0(int a, int b);
-int __cdecl hkClass_ProcessEntries_00e03240(DescriptorList* a, Item* it, int i, int e);
+extern int kCurrentDirectoryName;
+extern int kObjectCopierSaveBodyText;
+extern int str_CanTCopyHomogeneousArrayNoHkClassFor;
+extern int str_CopierHkObjectCopierCpp;
+extern int str_UnknownClassMemberFoundDuringWriteOf;
+int __cdecl GetMinInt(int a, int b);
+int __cdecl ApplyMemberDefaultsRecursive(DescriptorList* a, Item* it, int i, int e);
 
 // src: GUESS 0x00e03100 (confidence: low)
-static __declspec(noinline) int Object_ProcessAndReturnValue_00e03100(Item* p) {
+static __declspec(noinline) int objectCopier_calcCArraySize(Item* p) {
     if (p->getCstyleArraySize()) return p->getCstyleArraySize();
     return 1;
 }
 
-extern const char str_010ea3e4[];
+extern const char str_UnknownClassMemberFoundDuringWriteOf_010ea3e4[];
 
 
 struct DiagnosticWriterOrig {
     void* vtbl;
     int unk04;
     void* p;
-    void FUN_00cb1600(void* buf, int size);
-    DiagnosticWriterOrig* ProcessAndReturnValue_00cc01c0(const void* msg);
-    void FUN_00cc00e0();
+    void hkErrStream_View(void* buf, int size);
+    DiagnosticWriterOrig* Append(const void* msg);
+    void hkOstream_View();
 };
 static DiagnosticWriterOrig& wch(DiagnosticWriter& w) { return *(DiagnosticWriterOrig*)&w; }
 
@@ -653,10 +653,10 @@ static __declspec(noinline) void writePodArray(Target* oa, unsigned int mtype, u
     default: {
         unsigned int storage[128];
         DiagnosticWriter w;
-        w.FUN_00cb1600(storage, sizeof(storage));
-        w.ProcessAndReturnValue_00cc01c0((const char*)str_010ea3e4);
-        if (DAT_01268360->v3(3, 0x747e1e03, (char*)storage, (const char*)&DAT_010ea3c8, 0xfb)) __debugbreak();
-        w.FUN_00cc00e0();
+        w.hkErrStream_View(storage, sizeof(storage));
+        w.Append((const char*)str_UnknownClassMemberFoundDuringWriteOf_010ea3e4);
+        if (s_instance_01268360->v3(3, 0x747e1e03, (char*)storage, (const char*)&str_CopierHkObjectCopierCpp, 0xfb)) __debugbreak();
+        w.hkOstream_View();
         return;
     }
     }
@@ -668,7 +668,7 @@ static __declspec(noinline) void WriteUIntArray(int count, const unsigned int* d
         return;
     }
     {
-        unsigned int* arena = FNV_e03300_arena();
+        unsigned int* arena = FNV_WriteUIntArray_arena();
         unsigned int saved = *arena;
         *arena += (count * 8 + 127) & ~127;
         Pair* output = (Pair*)saved;
@@ -677,7 +677,7 @@ static __declspec(noinline) void WriteUIntArray(int count, const unsigned int* d
             output[index].b = 0;
         }
         w->write(output, elemSize, count);
-        *FNV_e03300_arena() = saved;
+        *FNV_WriteUIntArray_arena() = saved;
     }
 }
 
@@ -688,7 +688,7 @@ struct ValueArray { int* data; int size; int capacity; };
 struct Scratch { DiagnosticWriter bad; int out[2]; int pair[2]; int pair2[2]; int buf4[4]; DiagnosticWriter missing; };
 // Iterates descriptor items, compares matching items, dispatches by type, and writes values through the supplied stream.
 // @fnv 0x00e036b0
-// src: XBOX_PDB 0x00e036b0
+// src: XBOX_RETAIL_PDB 0x00e036b0
 // pdb: hkObjectCopier::saveBody | hkObjectCopier.obj | retail, string-set bridge, high
 // pdb params: dataIn, klassIn, oa, klassOut
 // pdb locals: classStart, writer, memberIdx, nameIn, valueOut, assertBuf, ostr, zero, aid, oldBitsUnknown, bitNames, val, newBitsUnknown
@@ -703,7 +703,7 @@ int Host::hkObjectCopier_saveBody(StreamObj* dataIn, StreamObj* klassIn, StreamO
     
     state1.ebp = oa->hkOArchive_getStreamWriter();
     state0.base = state1.ebp->v20();
-    for (state0.index = 0; state0.index < klassOut->FUN_00d46f00(); state0.index++) {
+    for (state0.index = 0; state0.index < klassOut->GetNumMembers(); state0.index++) {
         Item* pItem = klassOut->getMember(state0.index);
         state1.ebp->v1c((int)pItem->f12 + state0.base, 0);
         if (pItem->f10 & 0x400) {
@@ -713,7 +713,7 @@ int Host::hkObjectCopier_saveBody(StreamObj* dataIn, StreamObj* klassIn, StreamO
                 continue;
             }
             if (fl & 1) {
-                hkClass_ProcessEntries_00e03240(klassOut, pItem, state0.index, (int)state1.ebp);
+                ApplyMemberDefaultsRecursive(klassOut, pItem, state0.index, (int)state1.ebp);
                 continue;
             }
         }
@@ -725,28 +725,28 @@ int Host::hkObjectCopier_saveBody(StreamObj* dataIn, StreamObj* klassIn, StreamO
             case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7:
             case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15:
             case 16: case 17: case 31: {
-                int x = Object_ProcessAndReturnValue_00e03100(nb);
-                int y = Object_ProcessAndReturnValue_00e03100(pItem);
-                int v = pItem->FUN_00d86980();
-                writePodArray((Target*)oa, pItem->type, v / y, Object_ComputeValue_00e049c0(x,y), (void*)iSourceOffset);
+                int x = objectCopier_calcCArraySize(nb);
+                int y = objectCopier_calcCArraySize(pItem);
+                int v = pItem->getSizeInBytes();
+                writePodArray((Target*)oa, pItem->type, v / y, GetMinInt(x,y), (void*)iSourceOffset);
                 break;
             }
             case 29: {
-                int x = Object_ProcessAndReturnValue_00e03100(nb);
-                int y = Object_ProcessAndReturnValue_00e03100(pItem);
-                int r = Object_ComputeValue_00e049c0(x, y);
+                int x = objectCopier_calcCArraySize(nb);
+                int y = objectCopier_calcCArraySize(pItem);
+                int r = GetMinInt(x, y);
                 WriteUIntArray(r, (const unsigned int*)iSourceOffset, (Writer*)oa, (int)this->f0c);
                 break;
             }
             case 23: {
                 if (nb->f08 == 0) break;
                 if (pItem->f08 == 0) break;
-                int denominator = Object_ProcessAndReturnValue_00e03100(nb);
-                int u = Object_ProcessAndReturnValue_00e03100(pItem);
-                int iCount = Object_ComputeValue_00e049c0(*(volatile int*)&denominator, u);
-                void* h1 = nb->FUN_00d86930();
-                void* h2 = pItem->FUN_00d86930();
-                int v = nb->FUN_00d86980();
+                int denominator = objectCopier_calcCArraySize(nb);
+                int u = objectCopier_calcCArraySize(pItem);
+                int iCount = GetMinInt(*(volatile int*)&denominator, u);
+                void* h1 = nb->GetMemberEnum();
+                void* h2 = pItem->GetMemberEnum();
+                int v = nb->getSizeInBytes();
                 int iStep = v / denominator;
                 if (iCount <= 0) break;
                 
@@ -760,8 +760,8 @@ int Host::hkObjectCopier_saveBody(StreamObj* dataIn, StreamObj* klassIn, StreamO
                         ((HObj*)h2)->hkClassEnum_getValueOfName(pLookupResult->value, &work.local20);
                     }
                     switch (iStep) {
-                    case 1: oa->FUN_00d605b0(work.local20); break;
-                    case 2: oa->FUN_00d60900(work.local20); break;
+                    case 1: oa->write8(work.local20); break;
+                    case 2: oa->write16(work.local20); break;
                     case 4: oa->WriteInt(work.local20); break;
                     }
                     iSourceOffset += iStep;
@@ -772,7 +772,7 @@ int Host::hkObjectCopier_saveBody(StreamObj* dataIn, StreamObj* klassIn, StreamO
             case 18: break;
             case 19: case 20: case 28: case 32: {
                 int count;
-                int rawCount = Object_ProcessAndReturnValue_00e03100(pItem);
+                int rawCount = objectCopier_calcCArraySize(pItem);
                 scratch.pair[0] = 0; scratch.pair[1] = 0;
                 if (rawCount <= 0) break;
                 count = rawCount;
@@ -792,14 +792,14 @@ int Host::hkObjectCopier_saveBody(StreamObj* dataIn, StreamObj* klassIn, StreamO
                         ebpInt = ((PointerValue*)ebpInt)->object;
                     } else {
                         
-                        scratch.missing.FUN_00cb1600(storage, 0x200);
-                        wch(scratch.missing).ProcessAndReturnValue_00cc01c0((const void*)&DAT_010ea47c)
-                          ->ProcessAndReturnValue_00cc01c0((const void*)klassIn->FUN_00d46d40())
-                          ->ProcessAndReturnValue_00cc01c0((const void*)&DAT_010ea4ac)
-                          ->ProcessAndReturnValue_00cc01c0((const void*)nb->getName())
-                          ->ProcessAndReturnValue_00cc01c0((const void*)&DAT_01044c28);
-                        DAT_01268360->v3(1, 0xabba5a55, (char*)storage, (const char*)&DAT_010ea3c8, 0x1b8);
-                        scratch.missing.FUN_00cc00e0();
+                        scratch.missing.hkErrStream_View(storage, 0x200);
+                        wch(scratch.missing).Append((const void*)&str_CanTCopyHomogeneousArrayNoHkClassFor)
+                          ->Append((const void*)klassIn->getName_00d46d40())
+                          ->Append((const void*)&kObjectCopierSaveBodyText)
+                          ->Append((const void*)nb->getName())
+                          ->Append((const void*)&kCurrentDirectoryName);
+                        s_instance_01268360->v3(1, 0xabba5a55, (char*)storage, (const char*)&str_CopierHkObjectCopierCpp, 0x1b8);
+                        scratch.missing.hkOstream_View();
                         ebpInt = 0;
                     }
                 } else if (pItem->f0d == 0) {
@@ -823,11 +823,11 @@ int Host::hkObjectCopier_saveBody(StreamObj* dataIn, StreamObj* klassIn, StreamO
                 void* h2 = pItem->getClass();
                 if (!h1) break;
                 if (!h2) break;
-                int iRemaining = Object_ComputeValue_00e049c0(Object_ProcessAndReturnValue_00e03100(nb), Object_ProcessAndReturnValue_00e03100(pItem));
+                int iRemaining = GetMinInt(objectCopier_calcCArraySize(nb), objectCopier_calcCArraySize(pItem));
                 int k = 0;
                 if (iRemaining <= 0) break;
                 do {
-                    int v = ((DescriptorList*)h1)->FUN_00d470d0();
+                    int v = ((DescriptorList*)h1)->GetObjectSize();
                     const char* pElementData = (const char*)iSourceOffset + v * k;
                     this->hkObjectCopier_saveBody((StreamObj*)pElementData, (StreamObj*)h1, oa, (DescriptorList*)h2);
                     k++;
@@ -836,7 +836,7 @@ int Host::hkObjectCopier_saveBody(StreamObj* dataIn, StreamObj* klassIn, StreamO
             }
             case 27: {
                 scratch.buf4[0] = 0; scratch.buf4[1] = 0; scratch.buf4[2] = 0; scratch.buf4[3] = 0;
-                int rawCount = Object_ComputeValue_00e049c0(Object_ProcessAndReturnValue_00e03100(nb), Object_ProcessAndReturnValue_00e03100(pItem));
+                int rawCount = GetMinInt(objectCopier_calcCArraySize(nb), objectCopier_calcCArraySize(pItem));
                 if (rawCount <= 0) break;
                 int iRemaining = rawCount;
                 do {
@@ -848,12 +848,12 @@ int Host::hkObjectCopier_saveBody(StreamObj* dataIn, StreamObj* klassIn, StreamO
             case 30: {
                 if (nb->f08 == 0) break;
                 if (pItem->f08 == 0) break;
-                int denominator = Object_ProcessAndReturnValue_00e03100(nb);
-                int u = Object_ProcessAndReturnValue_00e03100(pItem);
-                int iCount = Object_ComputeValue_00e049c0(*(volatile int*)&denominator, u);
-                state1.flagh1 = nb->FUN_00d86930();
-                state0.flagh2 = pItem->FUN_00d86930();
-                int v = nb->FUN_00d86980();
+                int denominator = objectCopier_calcCArraySize(nb);
+                int u = objectCopier_calcCArraySize(pItem);
+                int iCount = GetMinInt(*(volatile int*)&denominator, u);
+                state1.flagh1 = nb->GetMemberEnum();
+                state0.flagh2 = pItem->GetMemberEnum();
+                int v = nb->getSizeInBytes();
                 state1.flagq = v / denominator;
                 int cur = iSourceOffset;
                 if (iCount <= 0) break;
@@ -880,8 +880,8 @@ int Host::hkObjectCopier_saveBody(StreamObj* dataIn, StreamObj* klassIn, StreamO
                         iOrValue |= iAccumulated;
                     }
                     switch (state1.flagq) {
-                    case 1: oa->FUN_00d605b0(iOrValue); break;
-                    case 2: oa->FUN_00d60900(iOrValue); break;
+                    case 1: oa->write8(iOrValue); break;
+                    case 2: oa->write16(iOrValue); break;
                     case 4: oa->WriteInt(iOrValue); break;
                     }
                     cur += state1.flagq;
@@ -899,23 +899,23 @@ int Host::hkObjectCopier_saveBody(StreamObj* dataIn, StreamObj* klassIn, StreamO
             }
             case 22: default: {
                 
-                        scratch.bad.FUN_00cb1600(storage, 0x200);
-                scratch.bad.ProcessAndReturnValue_00cc01c0((const char*)&DAT_010ea448);
-                int iResult = DAT_01268360->v3(3, 0x641e3e03, (char*)storage, (const char*)&DAT_010ea3c8, 0x225);
+                        scratch.bad.hkErrStream_View(storage, 0x200);
+                scratch.bad.Append((const char*)&str_UnknownClassMemberFoundDuringWriteOf);
+                int iResult = s_instance_01268360->v3(3, 0x641e3e03, (char*)storage, (const char*)&str_CopierHkObjectCopierCpp, 0x225);
                 if (iResult) __debugbreak();
-                scratch.bad.FUN_00cc00e0();
+                scratch.bad.hkOstream_View();
                 break;
             }
             }
             } else {
-                hkClass_ProcessEntries_00e03240(klassOut, pItem, state0.index, (int)state1.ebp);
+                ApplyMemberDefaultsRecursive(klassOut, pItem, state0.index, (int)state1.ebp);
             }
         }
     }
     {
         EbpObj* e2 = oa->hkOArchive_getStreamWriter();
-        e2->v1c(klassOut->FUN_00d470d0() + state0.base, 0);
+        e2->v1c(klassOut->GetObjectSize() + state0.base, 0);
     }
     return state0.base;
 }
-}  // namespace fnv_00e036b0
+}  // namespace fnv_saveBody

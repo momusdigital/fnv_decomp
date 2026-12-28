@@ -8,7 +8,7 @@
 // sub ecx,0x30; jmp target  ==  MSVC adjustor thunk (multiple inheritance, primary base size 0x30)
 struct PrimaryBase
 {
-    virtual void FUN_004fe630();
+    virtual void ForwardStaticCollectionModelSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -24,14 +24,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_004fe630();
+    virtual void ForwardStaticCollectionModelSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x004fe630
-    virtual void FUN_004fe630();
+// src: GUESS 0x004fe630 (confidence: low)
+    virtual void ForwardStaticCollectionModelSlot4();
 };
 
 Derived::Derived()

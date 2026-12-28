@@ -10,10 +10,10 @@
 #include "../../include/hkOstream.h"
 #include "../../include/hkVector4.h"
 
-extern const char str_010ecd48[];
-extern const char str_010eccfc[];
-extern const char str_010ecd0c[];
-extern const char str_010eccc8[];
+extern const char str_FloatAttribute[];
+extern const char str_NotFoundIn[];
+extern const char str_AttributeGroup[];
+extern const char str_AttributesHkxAttributeGroupCpp[];
 
 struct VectorAttribute
 {
@@ -24,18 +24,18 @@ struct VectorAttribute
 
 struct AttributeHolder
 {
-    VectorAttribute* Runtime_ForwardCall_00e5c650(const char* name);
-    int ProcessAndReturnValue_00e5ca80(const char* name, unsigned char warn, hkVector4& out);
+    VectorAttribute* FindAnimatedVector(const char* name);
+    int GetVectorAttributeValue(const char* name, unsigned char warn, hkVector4& out);
 };
 
 // @fnv 0x00e5ca80
-// src: GUESS 0x00e5ca80 (confidence: low)
+// src: GUESS 0x00e5ca80 (confidence: high)
 // pdb: hkxAttributeGroup::getVectorValue | hkxAttributeGroup.obj | retail, object-file run extension, low
 // pdb params: name, warnIfNotFound, vectorOut
 // pdb locals: assertBuf, ostr
-int AttributeHolder::ProcessAndReturnValue_00e5ca80(const char* name, unsigned char warn, hkVector4& out)
+int AttributeHolder::GetVectorAttributeValue(const char* name, unsigned char warn, hkVector4& out)
 {
-    VectorAttribute* attr = Runtime_ForwardCall_00e5c650(name);
+    VectorAttribute* attr = FindAnimatedVector(name);
     if (attr)
     {
         out.m_vComponents = attr->m_uiFilterValue->m_vComponents;
@@ -45,8 +45,8 @@ int AttributeHolder::ProcessAndReturnValue_00e5ca80(const char* name, unsigned c
     {
         char assertBuf[512];
         hkOstream ostr(assertBuf, sizeof(assertBuf));
-        ostr << str_010ecd48 << name << str_010eccfc << (const void*)this << str_010ecd0c;
-        hkError::s_instance->message(1, 0xabbaab81, assertBuf, str_010eccc8, 0xa2);
+        ostr << str_FloatAttribute << name << str_NotFoundIn << (const void*)this << str_AttributeGroup;
+        hkError::s_instance->message(1, 0xabbaab81, assertBuf, str_AttributesHkxAttributeGroupCpp, 0xa2);
     }
     return 1;
 }

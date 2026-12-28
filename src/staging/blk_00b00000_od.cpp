@@ -1,5 +1,5 @@
 // Matched operands prove the original import slot named below.
-#define FreeLibrary fnv_Import_CloseHandle_00fdf07c
+#define FreeLibrary g_pfnCloseHandle
 
 #include "../../include/BSThreadCriticalSectionPC.h"
 
@@ -12,127 +12,128 @@
 #include "../../include/BSWin32TaskletManager.h"
 #include "../../include/CountingSemaphore.h"
 
-struct FUN_00b007d0_shell
+struct BSSystemDir
 {
     int BSSystemDir_DoClose();
 };
 
-struct FUN_00b00860_shell
+struct BSSystemDir_Class
 {
     void BSSystemDir_DoClose_Thunk();
 };
 
 // @fnv 0x00b00860
-// src: GUESS 0x00b00860 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00b00860
 // pdb: BSSystemDir::~BSSystemDir | BSSystemDir.obj | debug, call graph, medium
-void FUN_00b00860_shell::BSSystemDir_DoClose_Thunk()
+void BSSystemDir_Class::BSSystemDir_DoClose_Thunk()
 {
-    ((FUN_00b007d0_shell*)this)->BSSystemDir_DoClose();
+    ((BSSystemDir*)this)->BSSystemDir_DoClose();
 }
 
-extern int DAT_010a47b3;
+extern int g_acContentPackageFileName;
 
-struct FUN_00b008e0_class
+struct BSContentPackage
 {
     int* __thiscall BSContentPackage_FileName();
 };
 
 // @fnv 0x00b008e0
-// src: XBOX_PDB 0x00b008e0
+// src: XBOX_DEBUG_PDB 0x00b008e0
 // pdb: BSContentPackage::FileName | BSContentPackage_Xenon.obj | debug, upstream name already matches, high
-int* __thiscall FUN_00b008e0_class::BSContentPackage_FileName()
+int* __thiscall BSContentPackage::BSContentPackage_FileName()
 {
-    return &DAT_010a47b3;
+    return &g_acContentPackageFileName;
 }
 
-struct FUN_00b00950
+struct BSSystemFile_View
 {
     void __thiscall CloseHandleWrapper();
     void __thiscall DoWork();
 };
 
 // @fnv 0x00b00950
+// src: XBOX_DEBUG_PDB 0x00b00950
 // pdb: BSSystemFile::~BSSystemFile | BSSystemFile.obj | debug, call graph, medium
-void __thiscall FUN_00b00950::DoWork()
+void __thiscall BSSystemFile_View::DoWork()
 {
     CloseHandleWrapper();
 }
 
-struct FUN_00b01bc0_class
+struct IsFlag2Clear_Class
 {
     bool __thiscall IsFlag2Clear(int flags, int unused);
 };
 
 // @fnv 0x00b01bc0
-bool __thiscall FUN_00b01bc0_class::IsFlag2Clear(int flags, int unused)
+bool __thiscall IsFlag2Clear_Class::IsFlag2Clear(int flags, int unused)
 {
     return (flags & 2) == 0;
 }
 
-struct FUN_00b01be0_Class
+struct IsFlag4Clear_Class
 {
     bool __thiscall IsFlag4Clear(unsigned int flags, unsigned int unused);
 };
 
 // @fnv 0x00b01be0
-bool __thiscall FUN_00b01be0_Class::IsFlag4Clear(unsigned int flags, unsigned int unused)
+bool __thiscall IsFlag4Clear_Class::IsFlag4Clear(unsigned int flags, unsigned int unused)
 {
     return !(flags & 4);
 }
 
-extern int DAT_010a48e8;
+extern int BSTaskletGroupData_vtable;
 
-struct FUN_00b029a0_class
+struct SetTaskletGroupDataVtable_Class
 {
-    void __thiscall SetVirtualTable_00b029a0();
+    void __thiscall SetTaskletGroupDataVtable();
 };
 
 // @fnv 0x00b029a0
-// src: GUESS 0x00b029a0 (confidence: low)
-void __thiscall FUN_00b029a0_class::SetVirtualTable_00b029a0()
+// src: GUESS 0x00b029a0 (confidence: high)
+void __thiscall SetTaskletGroupDataVtable_Class::SetTaskletGroupDataVtable()
 {
-    *(int**)(this) = &DAT_010a48e8;
+    *(int**)(this) = &BSTaskletGroupData_vtable;
 }
 
-struct FUN_00b18320_Class
+struct GetByteAtOffset4C_Class
 {
     char GetByteAtOffset4C();
 };
 
 // @fnv 0x00b18320
-char FUN_00b18320_Class::GetByteAtOffset4C()
+char GetByteAtOffset4C_Class::GetByteAtOffset4C()
 {
     return ((const char*)this)[0x4c];
 }
 
-struct FUN_00b008f0_class
+struct return_0_2_Class
 {
     int* __thiscall return_0_2();
 };
 
 // @fnv 0x00b008f0
 // src: COMMUNITY 0x00b008f0
-int* __thiscall FUN_00b008f0_class::return_0_2()
+int* __thiscall return_0_2_Class::return_0_2()
 {
     return 0;
 }
 
-extern int DAT_011f8250;
+extern int g_pfnLockedCallback;
 // @fnv 0x00b00970
 // src: GUESS 0x00b00970 (confidence: low)
-void Runtime_SetDAT011f8250(int value)
+void g_pfnLockedCallback_011f8250(int value)
 {
-    DAT_011f8250 = value;
+    g_pfnLockedCallback = value;
 }
 
-extern int DAT_011f8af4;
-extern int DAT_011f8b38[16];
+extern int g_iExitCallbackCount;
+extern int g_apTaskletOnExitCallbacks[16];
 struct TaskletManager
 {
-    int* __thiscall FUN_00b00a00();
+    int* __thiscall BSTaskletManager_QInstance();
 };
 TaskletManager& __cdecl GetTaskletManager();
-// Appends param_1 to the DAT_011f8b38 queue when the manager's field at offset 8 is zero and the queue count is below 16, returning 1 on success and 0 otherwise.
+// Appends param_1 to the g_apTaskletOnExitCallbacks queue when the manager's field at offset 8 is zero and the queue count is below 16, returning 1 on success and 0 otherwise.
 // @fnv 0x00b00da0
 // src: XBOX_RETAIL_PDB 0x00b00da0
 // pdb: BSTaskletManager::RegisterOnExitCallback | BSTaskletManager.obj | retail, object-file gap fill, high
@@ -142,10 +143,10 @@ char BSTaskletManager_RegisterOnExitCallback(int apCallback)
 {
     int* obj = (int*)((char*)&GetTaskletManager() + 8);
     char result;
-    if (*obj == 0 && DAT_011f8af4 < 16)
+    if (*obj == 0 && g_iExitCallbackCount < 16)
     {
-        DAT_011f8b38[DAT_011f8af4] = apCallback;
-        DAT_011f8af4++;
+        g_apTaskletOnExitCallbacks[g_iExitCallbackCount] = apCallback;
+        g_iExitCallbackCount++;
         result = 1;
     }
     else
@@ -155,17 +156,18 @@ char BSTaskletManager_RegisterOnExitCallback(int apCallback)
     return result;
 }
 
-struct FUN_00b130a0
+struct ConstructVectorsAndMatrix_Class
 {
     float a, b, c;
     float d, e, f;
-    FUN_00b130a0();
+    ConstructVectorsAndMatrix_Class();
 };
 // Zeroes the six float members a-f and constructs the matrix at offset 0x1c.
 // @fnv 0x00b130a0
+// src: GUESS 0x00b130a0 (confidence: medium)
 // pdb: std::vector<SIdvBranchInfo const *,std::allocator<SIdvBranchInfo const *> >::operator[] | Branch.obj | debug, call graph (shared callers), medium
 // pdb params: _Pos
-FUN_00b130a0::FUN_00b130a0()
+ConstructVectorsAndMatrix_Class::ConstructVectorsAndMatrix_Class()
 {
     c = 0.0f;
     b = 0.0f;
@@ -177,7 +179,7 @@ FUN_00b130a0::FUN_00b130a0()
     ((Mat3*)((char*)this + 0x1c))->Mat3::Mat3();
 }
 
-struct FUN_00b0cf90_class
+struct AddVector_Class
 {
     float x, y, z;
     float* __thiscall AddVector(float* pDest, const float* pSource);
@@ -186,7 +188,7 @@ struct FUN_00b0cf90_class
 // @fnv 0x00b0cf90
 // pdb: CVec3::operator+ | SpeedTreeRT.obj | debug, call graph, medium
 // pdb params: cVec
-float* FUN_00b0cf90_class::AddVector(float* pDest, const float* pSource)
+float* AddVector_Class::AddVector(float* pDest, const float* pSource)
 {
     float f7 = pSource[0] + x;
     float f1 = pSource[1] + y;
@@ -197,26 +199,27 @@ float* FUN_00b0cf90_class::AddVector(float* pDest, const float* pSource)
     return pDest;
 }
 
-struct FUN_00afeac0_shell
+struct OpenFile_Class
 {
     int __thiscall OpenFile(int arg);
 };
 
-struct FUN_00b00900
+struct BSSystemFile
 {
     int m0;
     int m4;
     int m8;
     char mc;
     int OpenFile(int arg);
-    FUN_00b00900(int apName, int aeAccessMode, int aeOpenMode, char abAllowAsync);
+    BSSystemFile(int apName, int aeAccessMode, int aeOpenMode, char abAllowAsync);
 };
 
 // Initialises the object: stores b, c and d into m4, m8 and mc, then sets m0 from OpenFile(a).
 // @fnv 0x00b00900
+// src: XBOX_DEBUG_PDB 0x00b00900
 // pdb: BSSystemFile::BSSystemFile | BSSystemFile.obj | debug, call graph (shared callers), high
 // pdb params: apName, aeAccessMode, aeOpenMode, abAllowAsync
-FUN_00b00900::FUN_00b00900(int apName, int aeAccessMode, int aeOpenMode, char abAllowAsync)
+BSSystemFile::BSSystemFile(int apName, int aeAccessMode, int aeOpenMode, char abAllowAsync)
 {
     m0 = 0;
     m4 = aeAccessMode;
@@ -225,29 +228,30 @@ FUN_00b00900::FUN_00b00900(int apName, int aeAccessMode, int aeOpenMode, char ab
     m0 = OpenFile(apName);
 }
 
-struct FUN_00b00cf0_vt
+struct OnExit_vt
 {
     virtual void vfn_0();
     virtual void vfn_1();
 };
-struct FUN_00b00cf0_shell
+struct OnExit_Class
 {
     void __thiscall CallVirtualOnAllEntries();
 };
-// Iterates DAT_011f8b38 up to DAT_011f8af4 and calls vfn_1 on each non-null entry.
+// Iterates g_apTaskletOnExitCallbacks up to g_iExitCallbackCount and calls vfn_1 on each non-null entry.
 // @fnv 0x00b00cf0
+// src: XBOX_DEBUG_PDB 0x00b00cf0
 // pdb: BSTaskletManager::OnExit | BSTaskletManager.obj | debug, object-file gap fill, medium
 // pdb locals: i
-void FUN_00b00cf0_shell::CallVirtualOnAllEntries()
+void OnExit_Class::CallVirtualOnAllEntries()
 {
-    for (int i = 0; i < DAT_011f8af4; ++i)
+    for (int i = 0; i < g_iExitCallbackCount; ++i)
     {
-        if (DAT_011f8b38[i])
-            ((FUN_00b00cf0_vt*)DAT_011f8b38[i])->vfn_1();
+        if (g_apTaskletOnExitCallbacks[i])
+            ((OnExit_vt*)g_apTaskletOnExitCallbacks[i])->vfn_1();
     }
 }
 
-struct FUN_00b12b50_class
+struct TransformVector_Class
 {
     float* TransformVector(float* cVec3, const float* src) const;
 };
@@ -256,7 +260,7 @@ struct FUN_00b12b50_class
 // @fnv 0x00b12b50
 // pdb: CRotTransform::operator* | Branch.obj | debug, call graph, high
 // pdb params: cVec3
-float* FUN_00b12b50_class::TransformVector(float* cVec3, const float* src) const
+float* TransformVector_Class::TransformVector(float* cVec3, const float* src) const
 {
     float t0 = src[2] * ((const float*)this)[2] + (src[1] * ((const float*)this)[1] + src[0] * ((const float*)this)[0]);
     float t1 = src[2] * ((const float*)this)[5] + (src[1] * ((const float*)this)[4] + src[0] * ((const float*)this)[3]);
@@ -267,50 +271,51 @@ float* FUN_00b12b50_class::TransformVector(float* cVec3, const float* src) const
     return cVec3;
 }
 
-struct FUN_00b008b0_t
+struct SetM0_Class
 {
     int m0;
-    FUN_00b008b0_t* __thiscall SetM0(int v);
+    SetM0_Class* __thiscall SetM0(int v);
 };
 
 // @fnv 0x00b008b0
 // src: GUESS 0x00b008b0 (confidence: low)
-FUN_00b008b0_t* __thiscall FUN_00b008b0_t::SetM0(int aiValue)
+SetM0_Class* __thiscall SetM0_Class::SetM0(int aiValue)
 {
     m0 = aiValue;
     return this;
 }
 
-extern int DAT_011f8af0;
-extern int DAT_011f8af8[];
+extern int g_iStartupCallbackCount;
+extern int g_apStartupCallbacks[];
 
-struct FUN_00b00c90_vt
+struct BSTaskletManager_vt
 {
     virtual void vfn_0();
     virtual void vfn_1();
 };
 
-// Iterates DAT_011f8af8 up to DAT_011f8af0 and calls vfn_1 on each non-null entry.
+// Iterates g_apStartupCallbacks up to g_iStartupCallbackCount and calls vfn_1 on each non-null entry.
 // @fnv 0x00b00c90
+// src: XBOX_DEBUG_PDB 0x00b00c90
 // pdb: BSTaskletManager::OnStartup | BSTaskletManager.obj | debug, object-file gap fill, medium
 // pdb locals: i
 void __fastcall CallVfn1OnAllEntries(int param_1)
 {
     int iIndex;
-    for (iIndex = 0; iIndex < DAT_011f8af0; iIndex = iIndex + 1)
+    for (iIndex = 0; iIndex < g_iStartupCallbackCount; iIndex = iIndex + 1)
     {
-        if (DAT_011f8af8[iIndex] != 0)
+        if (g_apStartupCallbacks[iIndex] != 0)
         {
-            ((FUN_00b00c90_vt*)DAT_011f8af8[iIndex])->vfn_1();
+            ((BSTaskletManager_vt*)g_apStartupCallbacks[iIndex])->vfn_1();
         }
     }
 }
 
-extern int DAT_011f8af0;
-extern int DAT_011f8af8[16];
+extern int g_iStartupCallbackCount;
+extern int g_apStartupCallbacks[16];
 
 // @fnv 0x00b00d50
-// src: COMMUNITY 0x00b00d50
+// src: XBOX_RETAIL_PDB 0x00b00d50
 // pdb: BSTaskletManager::RegisterOnStartupCallback | BSTaskletManager.obj | retail, upstream name already matches, high
 // pdb params: apCallback
 // pdb locals: bResult
@@ -318,10 +323,10 @@ char BSTaskletManager_RegisterOnStartupCallback(int apCallback)
 {
     char local2;
     int* piVar2 = (int*)((char*)&GetTaskletManager() + 8);
-    if (*piVar2 == 0 && DAT_011f8af0 < 0x10)
+    if (*piVar2 == 0 && g_iStartupCallbackCount < 0x10)
     {
-        DAT_011f8af8[DAT_011f8af0] = apCallback;
-        DAT_011f8af0 = DAT_011f8af0 + 1;
+        g_apStartupCallbacks[g_iStartupCallbackCount] = apCallback;
+        g_iStartupCallbackCount = g_iStartupCallbackCount + 1;
         local2 = 1;
     }
     else
@@ -331,58 +336,59 @@ char BSTaskletManager_RegisterOnStartupCallback(int apCallback)
     return local2;
 }
 
-struct FUN_00b01020
+struct BSFileCache_Class
 {
-    virtual ~FUN_00b01020();
+    virtual ~BSFileCache_Class();
 };
-struct FUN_00b01c20 : public FUN_00b01020
+struct BSWin32FileCache : public BSFileCache_Class
 {
-    virtual ~FUN_00b01c20();
+    virtual ~BSWin32FileCache();
 };
 // @fnv 0x00b01c20
-FUN_00b01c20::~FUN_00b01c20()
+// src: GUESS 0x00b01c20 (confidence: low)
+BSWin32FileCache::~BSWin32FileCache()
 {}
 
-extern int DAT_010a4880;
-extern int DAT_010a48ac;
+extern int BSWin32TaskletManager_vtable;
+extern int BSTaskletManager_vtable;
 extern "C" __declspec(dllimport) void __stdcall FreeLibrary(void*);
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 
-struct FUN_00b01f00_class
+struct DestroyAndFreeLibraries_Class
 {
     void DestroyAndFreeLibraries();
 };
 
 // @fnv 0x00b01f00
-void FUN_00b01f00_class::DestroyAndFreeLibraries()
+void DestroyAndFreeLibraries_Class::DestroyAndFreeLibraries()
 {
-    *(int*)this = (int)&DAT_010a4880;
+    *(int*)this = (int)&BSWin32TaskletManager_vtable;
     FreeLibrary(*(void**)((char*)this + 0x270));
     DeleteCriticalSection((void*)((char*)this + 0x54));
-    *(int*)this = (int)&DAT_010a48ac;
+    *(int*)this = (int)&BSTaskletManager_vtable;
     FreeLibrary(*(void**)((char*)this + 0xc));
 }
 
 extern MemoryManager g_memoryManager;
-struct FUN_00b02970
+struct DeleteThis_Class
 {
-    void FUN_00b02860();
+    void DestroyBSWin32TaskletGroupData();
     void* DeleteThis(unsigned int flags);
 };
 // @fnv 0x00b02970
-void* FUN_00b02970::DeleteThis(unsigned int flags)
+void* DeleteThis_Class::DeleteThis(unsigned int flags)
 {
-    FUN_00b02860();
+    DestroyBSWin32TaskletGroupData();
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
 
-namespace fnv_00b0e7f0 {
+namespace fnv_Clear {
 
 extern MemoryManager _g_memoryManager;
 
-struct FUN_00b0e7f0_class
+struct Clear_Class
 {
     void* unknown[3];
     int m_pBuffer;
@@ -394,7 +400,7 @@ struct FUN_00b0e7f0_class
 
 // Deallocates m_pBuffer through the memory manager if set, then resets m_pBuffer, m_nSize and m_nCapacity to zero.
 // @fnv 0x00b0e7f0
-void FUN_00b0e7f0_class::Clear()
+void Clear_Class::Clear()
 {
     struct Locals
     {
@@ -426,71 +432,72 @@ void FUN_00b0e7f0_class::Clear()
     m_nSize = 0;
     m_nCapacity = 0;
 }
-}  // namespace fnv_00b0e7f0
+}  // namespace fnv_Clear
 
-class FUN_00b004d0_cls
+class DoNothing15_Class
 {
   public:
     void nullsub_328();
 };
 
 // @fnv 0x00b004d0
-// src: COMMUNITY 0x00b004d0
-void FUN_00b004d0_cls::nullsub_328()
+// src: GUESS 0x00b004d0 (confidence: low)
+void DoNothing15_Class::nullsub_328()
 {}
 
-struct FUN_00b00820_tail
+struct BSSystemDir_tail
 {
     unsigned int pendingState;
     unsigned int otherState;
     unsigned __int64 sequence;
 };
-struct FUN_00b00820_shell
+struct BSSystemDir_View
 {
-    FUN_00b00820_shell* BSSystemDir_BSSystemDir(unsigned int apcPath);
-    void FUN_00b006b0(unsigned int value);
+    BSSystemDir_View* BSSystemDir_BSSystemDir(unsigned int apcPath);
+    void SetFullPath(unsigned int value);
 };
 
-// Clears pendingState and sequence at offset 0x248, calls FUN_00b006b0 with value, and returns this.
+// Clears pendingState and sequence at offset 0x248, calls SetFullPath with value, and returns this.
 // @fnv 0x00b00820
-// src: COMMUNITY 0x00b00820
+// src: XBOX_RETAIL_PDB 0x00b00820
 // pdb: BSSystemDir::BSSystemDir | BSSystemDir.obj | retail, upstream name already matches, high
 // pdb params: apcPath
-FUN_00b00820_shell* FUN_00b00820_shell::BSSystemDir_BSSystemDir(unsigned int apcPath)
+BSSystemDir_View* BSSystemDir_View::BSSystemDir_BSSystemDir(unsigned int apcPath)
 {
-    reinterpret_cast<FUN_00b00820_tail*>(reinterpret_cast<char*>(this) + 0x248)->pendingState = 0;
-    reinterpret_cast<FUN_00b00820_tail*>(reinterpret_cast<char*>(this) + 0x248)->sequence = 0;
-    FUN_00b006b0(apcPath);
+    reinterpret_cast<BSSystemDir_tail*>(reinterpret_cast<char*>(this) + 0x248)->pendingState = 0;
+    reinterpret_cast<BSSystemDir_tail*>(reinterpret_cast<char*>(this) + 0x248)->sequence = 0;
+    SetFullPath(apcPath);
     return this;
 }
 
-struct FUN_00b00880_cls
+struct ClearFlag_Class
 {
     int unk00;
     unsigned char m_bFlag;
-    FUN_00b00880_cls* ClearFlag();
+    ClearFlag_Class* ClearFlag();
 };
 
 // @fnv 0x00b00880
-FUN_00b00880_cls* FUN_00b00880_cls::ClearFlag()
+ClearFlag_Class* ClearFlag_Class::ClearFlag()
 {
     m_bFlag = 0;
     return this;
 }
 
-struct FUN_00b008a0_cls
+struct DoNothing16_Class
 {
     int unk00;
     void nullsub_329();
 };
 
 // @fnv 0x00b008a0
-// src: COMMUNITY 0x00b008a0
-void FUN_00b008a0_cls::nullsub_329()
+// src: GUESS 0x00b008a0 (confidence: low)
+void DoNothing16_Class::nullsub_329()
 {}
 
 // If the low byte of _04 is set, obtains a value through virtual slot 0x10 and stores it through result.
 // @fnv 0x00b00a80
+// src: XBOX_RETAIL_PDB 0x00b00a80
 // pdb: BSTaskletManager::CreateTaskGroup | BSTaskletManager.obj | retail, call graph, high
 // pdb params: aResult
 // pdb locals: bResult, pData
@@ -527,7 +534,7 @@ bool __thiscall BSWin32TaskletManager::GetTaskletValue(void* aResult)
     return operationSucceeded;
 }
 
-struct FUN_00b00ae0_class
+struct OpenTaskGroup_Class
 {
     virtual void virtual0();
     virtual void virtual1();
@@ -540,10 +547,10 @@ struct FUN_00b00ae0_class
 };
 // Returns true only if enabled is set and the pointed-to value is non-null and passes virtual5.
 // @fnv 0x00b00ae0
-// src: COMMUNITY 0x00b00ae0
+// src: XBOX_DEBUG_PDB 0x00b00ae0
 // pdb: BSTaskletManager::OpenTaskGroup | BSTaskletManager.obj | debug, upstream name already matches, high
 // pdb params: aGroup
-bool FUN_00b00ae0_class::BSTaskletManager_OpenTaskGroup(void** aGroup)
+bool OpenTaskGroup_Class::BSTaskletManager_OpenTaskGroup(void** aGroup)
 {
     bool flag = enabled;
     {
@@ -555,7 +562,7 @@ bool FUN_00b00ae0_class::BSTaskletManager_OpenTaskGroup(void** aGroup)
     }
 }
 
-class FUN_00b00b40_cls
+class BSTaskletManager_View
 {
   public:
     virtual void v00();
@@ -570,9 +577,10 @@ class FUN_00b00b40_cls
 };
 
 // @fnv 0x00b00b40
+// src: XBOX_DEBUG_PDB 0x00b00b40
 // pdb: BSTaskletManager::AttachTask | BSTaskletManager.obj | debug, call graph, medium
 // pdb params: aGroup, aTask, abLastTask
-bool FUN_00b00b40_cls::TryProcessPair(void** apFirst, void** b, bool abFlag)
+bool BSTaskletManager_View::TryProcessPair(void** apFirst, void** b, bool abFlag)
 {
     bool flagTmp = m_04;
     void* p4;
@@ -635,7 +643,7 @@ void B00C20Pool::BSTaskletManager_DestroyTaskGroup(B00C20Item*& aGroup)
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, long lReleaseCount,
                                                                 long* lpPreviousCount);
 
-class FUN_00b00df0_cls
+class SignalInstanceAvailable_Class
 {
   public:
     virtual void vfn_0();
@@ -660,7 +668,7 @@ class FUN_00b00df0_cls
 // @fnv 0x00b00df0
 // src: XBOX_RETAIL_PDB 0x00b00df0
 // pdb: BSTaskletManager::SignalInstanceAvailable | BSTaskletManager.obj | retail, call graph, high
-void FUN_00b00df0_cls::BSTaskletManager_SignalInstanceAvailable()
+void SignalInstanceAvailable_Class::BSTaskletManager_SignalInstanceAvailable()
 {
     CountingSemaphore* p = &m_08;
     ReleaseSemaphore(p->hSemaphore, 1, 0);
@@ -673,10 +681,10 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long 
                                                                            long comparand);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-extern int DAT_0106c800;
-extern int DAT_0106c814;
+extern int BSWin32TaskletData_vtable;
+extern int BSTaskletData_vtable;
 
-struct FUN_00b00ec0
+struct DestroyBSWin32TaskletData_Class
 {
     int unk00;
     int unk04;
@@ -684,14 +692,15 @@ struct FUN_00b00ec0
     int unk0c;
     long m_10;
 
-    ~FUN_00b00ec0() throw();
+    ~DestroyBSWin32TaskletData_Class() throw();
 };
 
 // @fnv 0x00b00ec0
+// src: GUESS 0x00b00ec0 (confidence: high)
 // pdb: BSXenonTaskletData::~BSXenonTaskletData | BSXenonTaskletData.obj | retail, call graph (shared callers), low
-FUN_00b00ec0::~FUN_00b00ec0() throw()
+DestroyBSWin32TaskletData_Class::~DestroyBSWin32TaskletData_Class() throw()
 {
-    *(void* volatile*)this = (void*)&DAT_0106c800;
+    *(void* volatile*)this = (void*)&BSWin32TaskletData_vtable;
     while (InterlockedCompareExchange(&m_10, 1, 0) != 0)
     {
         Sleep(0);
@@ -701,13 +710,13 @@ FUN_00b00ec0::~FUN_00b00ec0() throw()
         m_08 = 0;
     }
     m_10 = 0;
-    *(void* volatile*)this = (void*)&DAT_0106c814;
+    *(void* volatile*)this = (void*)&BSTaskletData_vtable;
 }
 
 extern "C" __declspec(dllimport) int __stdcall FindFirstFileA(const char* pattern);
 extern "C" __declspec(dllimport) int __stdcall FindClose(int handle);
 
-struct FUN_00b01510_cls
+struct Archive
 {
     virtual void vfn_0();
     virtual void vfn_1();
@@ -720,11 +729,11 @@ struct FUN_00b01510_cls
 };
 
 // @fnv 0x00b01510
-// src: COMMUNITY 0x00b01510
+// src: XBOX_RETAIL_PDB 0x00b01510
 // pdb: Archive::PlatformGetLastWriteTime | Archive_Xenon.obj | retail, upstream name already matches, high
 // pdb params: apResult
 // pdb locals: handle, findData, bResult
-bool FUN_00b01510_cls::Archive_PlatformGetLastWriteTime(int apResult)
+bool Archive::Archive_PlatformGetLastWriteTime(int apResult)
 {
     char data[0x140];
     int handle = FindFirstFileA((const char*)vfn_6(data));
@@ -790,17 +799,17 @@ void B02670Task::CompleteTask()
     }
 }
 
-void FUN_00ec7c56();
-unsigned int Runtime_UpdateState_00b10730(unsigned int a, unsigned int b, unsigned int c);
+void InvalidParameterNoInfoS_00ec7c56();
+unsigned int CopyBytesForward(unsigned int a, unsigned int b, unsigned int c);
 
-struct FUN_00b0e510_pair
+struct erase_pair
 {
     unsigned int m_00;
     unsigned int m_04;
-    unsigned char ProcessEntries_00b10490(FUN_00b0e510_pair* other);
+    unsigned char AreIteratorsNotEqual(erase_pair* other);
 };
 
-struct FUN_00b0e510_tmp
+struct erase_tmp
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -812,7 +821,7 @@ struct FUN_00b0e510_tmp
     unsigned int unk10;
 };
 
-struct FUN_00b0e510_big
+struct erase_big
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -823,7 +832,7 @@ struct FUN_00b0e510_big
     unsigned int unk18;
 };
 
-class FUN_00b0e510_cls
+class erase_Class
 {
   public:
     unsigned int m_00;
@@ -832,25 +841,25 @@ class FUN_00b0e510_cls
     unsigned int m_0c;
     unsigned int m_10;
 
-    FUN_00b0e510_pair* ProcessEntries_00b0e510(FUN_00b0e510_pair* out, unsigned int a0, unsigned int a1, unsigned int a2,
+    erase_pair* erase_00b0e510(erase_pair* out, unsigned int a0, unsigned int a1, unsigned int a2,
                                     unsigned int a3);
 };
 
 // @fnv 0x00b0e510
 // src: GUESS 0x00b0e510 (confidence: low)
-FUN_00b0e510_pair* FUN_00b0e510_cls::ProcessEntries_00b0e510(FUN_00b0e510_pair* out, unsigned int a0, unsigned int a1,
+erase_pair* erase_Class::erase_00b0e510(erase_pair* out, unsigned int a0, unsigned int a1,
                                                   unsigned int a2, unsigned int a3)
 {
-    FUN_00b0e510_pair lo;
-    FUN_00b0e510_pair hi;
+    erase_pair lo;
+    erase_pair hi;
     unsigned int r;
-    FUN_00b0e510_tmp big;
-    FUN_00b0e510_big t;
+    erase_tmp big;
+    erase_big t;
 
     lo.m_00 = 0;
     if (this == 0 || this->m_0c > a1 || a1 > this->m_10)
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     do
     {
@@ -860,16 +869,16 @@ FUN_00b0e510_pair* FUN_00b0e510_cls::ProcessEntries_00b0e510(FUN_00b0e510_pair* 
     hi.m_00 = 0;
     if (this == 0 || this->m_0c > a3 || a3 > this->m_10)
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     do
     {
     } while (0);
     hi.m_00 = this->m_00;
     hi.m_04 = a3;
-    if (lo.ProcessEntries_00b10490(&hi) != 0)
+    if (lo.AreIteratorsNotEqual(&hi) != 0)
     {
-        r = Runtime_UpdateState_00b10730(hi.m_04, this->m_10, lo.m_04);
+        r = CopyBytesForward(hi.m_04, this->m_10, lo.m_04);
         big.unk00 = this->m_10;
         big.unk04 = big.unk00;
         big.unk08 = r;
@@ -880,23 +889,23 @@ FUN_00b0e510_pair* FUN_00b0e510_cls::ProcessEntries_00b0e510(FUN_00b0e510_pair* 
     return out;
 }
 
-extern void __cdecl FUN_00ec7c56();
+extern void __cdecl InvalidParameterNoInfoS_00ec7c56();
 
-struct FUN_00b10490_class
+struct AreIteratorsNotEqual_Class
 {
     int first;
     int second;
-    bool __thiscall ProcessEntries_00b10490(const FUN_00b10490_class* rhs);
+    bool __thiscall AreIteratorsNotEqual(const AreIteratorsNotEqual_Class* rhs);
 };
 
-// Calls FUN_00ec7c56 when first is zero or differs from rhs->first, then returns whether second differs from rhs->second.
+// Calls InvalidParameterNoInfoS_00ec7c56 when first is zero or differs from rhs->first, then returns whether second differs from rhs->second.
 // @fnv 0x00b10490
-// src: GUESS 0x00b10490 (confidence: low)
-bool __thiscall FUN_00b10490_class::ProcessEntries_00b10490(const FUN_00b10490_class* rhs)
+// src: GUESS 0x00b10490 (confidence: high)
+bool __thiscall AreIteratorsNotEqual_Class::AreIteratorsNotEqual(const AreIteratorsNotEqual_Class* rhs)
 {
     if (!((unsigned char)(int)(first != 0) && (unsigned char)(int)(first == rhs->first)))
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     do
     {
@@ -904,17 +913,17 @@ bool __thiscall FUN_00b10490_class::ProcessEntries_00b10490(const FUN_00b10490_c
     return !((unsigned char)(int)(second == rhs->second));
 }
 
-extern "C" MemoryManager DAT_011f6238;
-extern "C" char DAT_010176f8[];
-extern "C" char DAT_01140ef8[];
-extern "C" void __stdcall FUN_00ec7894(void* err2, const char* msg);
+extern "C" MemoryManager g_memoryManager_011f6238_2;
+extern "C" char bad_alloc_std_vtable[];
+extern "C" char g_kBadAllocThrowInfo[];
+extern "C" void __stdcall __CxxThrowException_00ec7894(void* err2, const char* msg);
 
-struct FUN_00b108e0_err
+struct AllocatePoolArray_err
 {
     void* m_vptr;
     unsigned int unk04;
     unsigned int unk08;
-    void FUN_00ec78f1(unsigned int* out);
+    void Init_00ec78f1(unsigned int* out);
 };
 
 // Checks that count * 0x1c does not overflow, reports an error if it does, then allocates count * 0x1c bytes from the pool and returns the pointer.
@@ -930,13 +939,13 @@ void* __cdecl AllocatePoolArray(unsigned int count)
         if (0xffffffffu / count < 0x1c)
         {
             unsigned int tmp = 0;
-            FUN_00b108e0_err err2;
-            err2.FUN_00ec78f1(&tmp);
-            err2.m_vptr = DAT_010176f8;
-            FUN_00ec7894(&err2, DAT_01140ef8);
+            AllocatePoolArray_err err2;
+            err2.Init_00ec78f1(&tmp);
+            err2.m_vptr = bad_alloc_std_vtable;
+            __CxxThrowException_00ec7894(&err2, g_kBadAllocThrowInfo);
         }
     }
-    return DAT_011f6238.Game_DoHeapAlloc(count * 0x1c);
+    return g_memoryManager_011f6238_2.Game_DoHeapAlloc(count * 0x1c);
 }
 
 // Multiplies this 3x3 matrix by rhs and returns the resulting matrix.
@@ -960,7 +969,7 @@ Mat3 Mat3::Multiply(const Mat3& rhs) const
 
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl cos(double);
-extern double DAT_010a4d90;
+extern double kDouble_57p2958;
 struct RotationMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
@@ -974,8 +983,8 @@ struct RotationMatrix
 // pdb locals: t, c, z, s, x, y
 void RotationMatrix::RotateAxisFromIdentity(float fAngle, float cAxis, float afAxisY, float afAxisZ)
 {
-    float cosA = (float)((float)(sin((float)(fAngle / DAT_010a4d90))));
-    float sinA = (float)((float)(cos((float)(fAngle / DAT_010a4d90))));
+    float cosA = (float)((float)(sin((float)(fAngle / kDouble_57p2958))));
+    float sinA = (float)((float)(cos((float)(fAngle / kDouble_57p2958))));
     float zAxis = 1.0f - sinA;
     float xAxis = cAxis, yAxis = afAxisY, oneMinusCosA = afAxisZ;
     m00 = zAxis * xAxis * xAxis + sinA;
@@ -1014,14 +1023,14 @@ struct ScratchResult
 
 struct ScratchHelper
 {
-    ScratchResult* Compute(float* out, FUN_00b0cf90_class* owner, Vec3f* tmp, float scale);
+    ScratchResult* Compute(float* out, AddVector_Class* owner, Vec3f* tmp, float scale);
 };
 
 // @fnv 0x00b13000
-// src: COMMUNITY 0x00b13000
+// src: XBOX_DEBUG_PDB 0x00b13000
 // pdb: VecInterpolate | Branch.obj | debug, upstream name already matches, high
 // pdb params: cStart, cEnd, fPercent
-float* VecInterpolate(float* dst, FUN_00b0cf90_class* pOwner, ScratchHelper* pHelper, float fScale)
+float* VecInterpolate(float* dst, AddVector_Class* pOwner, ScratchHelper* pHelper, float fScale)
 {
     Vec3f blk;
     float c3;
@@ -1037,8 +1046,8 @@ struct Flag
     unsigned char v;
 };
 // @fnv 0x00b17740
-// src: GUESS 0x00b17740 (confidence: low)
-void __cdecl Object_UpdateFields_00b17740(int a, int b, int c, int d)
+// src: GUESS 0x00b17740 (confidence: medium)
+void __cdecl ForwardCopyElements12(int a, int b, int c, int d)
 {
     Flag zero = {};
     unsigned char raw4;
@@ -1065,13 +1074,13 @@ struct BB17790CheckedTag
 {
 };
 
-void __cdecl Object_ProcessEntries_00b17c20(BB17790Iterator kFirst, BB17790Iterator kLast, int* piDest, void* pvAllocator,
+void __cdecl UninitializedCopyElements(BB17790Iterator kFirst, BB17790Iterator kLast, int* piDest, void* pvAllocator,
                           BB17790PtrCategory kCategory, BB17790CheckedTag kChecked);
 
-// Forwards the iterator range, destination pointer and allocator to FUN_00b17c20 along with an uninitialized category and a checked tag.
+// Forwards the iterator range, destination pointer and allocator to UninitializedCopyElements along with an uninitialized category and a checked tag.
 // @fnv 0x00b17790
 // src: GUESS 0x00b17790 (confidence: low)
-void __cdecl Runtime_UpdateState_00b17790(BB17790Iterator kFirst, BB17790Iterator kLast, int* piDest, void* pvAllocator)
+void __cdecl move_short_00b17790(BB17790Iterator kFirst, BB17790Iterator kLast, int* piDest, void* pvAllocator)
 {
     BB17790CheckedTag kChecked = {};
     BB17790PtrCategory kCategorySource4;
@@ -1079,7 +1088,7 @@ void __cdecl Runtime_UpdateState_00b17790(BB17790Iterator kFirst, BB17790Iterato
     BB17790Iterator kLastBase = kLast;
     int* kDest;
     BB17790Iterator kFirstBase3 = kFirst;
-    Object_ProcessEntries_00b17c20(kFirstBase3, kLastBase, piDest, pvAllocator, kCategory, kChecked);
+    UninitializedCopyElements(kFirstBase3, kLastBase, piDest, pvAllocator, kCategory, kChecked);
 }
 
 struct SortEntry
@@ -1135,7 +1144,7 @@ void SortThreeEntries(SortEntry** apFirst, SortEntry** apSecond, SortEntry** apT
     }
 }
 
-struct FUN_00b17e90_cls
+struct ResizeArray_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1147,7 +1156,7 @@ struct FUN_00b17e90_cls
     bool ResizeArray(unsigned int count);
 };
 
-struct FUN_00b17e90_pad
+struct ResizeArray_pad
 {
     unsigned int u00;
     unsigned int u04;
@@ -1185,12 +1194,12 @@ struct FUN_00b17e90_pad
 };
 
 void BxLengthError_Thunk();
-int* Object_AllocateElementStorage_00b16b00(unsigned int count, int zero);
+int* AllocateArrayOfDwords(unsigned int count, int zero);
 
 // @fnv 0x00b17e90
-bool FUN_00b17e90_cls::ResizeArray(unsigned int count)
+bool ResizeArray_Class::ResizeArray(unsigned int count)
 {
-    FUN_00b17e90_pad scratch;
+    ResizeArray_pad scratch;
     unsigned int cap;
     m_0c = 0;
     m_10 = 0;
@@ -1208,7 +1217,7 @@ bool FUN_00b17e90_cls::ResizeArray(unsigned int count)
         }
         else
         {
-            m_0c = Object_AllocateElementStorage_00b16b00(count, 0);
+            m_0c = AllocateArrayOfDwords(count, 0);
             m_10 = m_0c;
             m_14 = m_0c + count;
         }
@@ -1216,40 +1225,41 @@ bool FUN_00b17e90_cls::ResizeArray(unsigned int count)
     return true;
 }
 
-namespace fnv_00b00980 {
+namespace fnv_InvokeLockedCallback {
 #include <windows.h>
 
-extern unsigned int DAT_011f826c;
-extern CRITICAL_SECTION DAT_011f8254;
-void __cdecl FUN_00fdc3f0();
-int __cdecl FUN_00ec658f(void(__cdecl* fn)());
+extern unsigned int g_uiCallbackLockInitFlags;
+extern CRITICAL_SECTION g_kCallbackCriticalSection;
+void __cdecl DestroyCallbackCriticalSection();
+int __cdecl _atexit(void(__cdecl* fn)());
 
 // Initializes the critical section once, then calls the stored callback with a, b, c under the lock, returning 1 if no callback is set.
 // @fnv 0x00b00980
+// src: GUESS 0x00b00980 (confidence: high)
 unsigned char __cdecl CallLockedCallback(int a, int b, int c)
 {
     unsigned char result;
     unsigned char called;
-    if ((DAT_011f826c & 1) == 0)
+    if ((g_uiCallbackLockInitFlags & 1) == 0)
     {
-        DAT_011f826c |= 1;
-        InitializeCriticalSection(&DAT_011f8254);
-        FUN_00ec658f(FUN_00fdc3f0);
+        g_uiCallbackLockInitFlags |= 1;
+        InitializeCriticalSection(&g_kCallbackCriticalSection);
+        _atexit(DestroyCallbackCriticalSection);
     }
-    EnterCriticalSection(&DAT_011f8254);
-    if (DAT_011f8250 != 0)
+    EnterCriticalSection(&g_kCallbackCriticalSection);
+    if (g_pfnLockedCallback != 0)
     {
-        result = reinterpret_cast<unsigned char(__cdecl*)(int, int, int)>(DAT_011f8250)(a, b, c);
+        result = reinterpret_cast<unsigned char(__cdecl*)(int, int, int)>(g_pfnLockedCallback)(a, b, c);
     }
     else
     {
         result = 1;
     }
     called = result;
-    LeaveCriticalSection(&DAT_011f8254);
+    LeaveCriticalSection(&g_kCallbackCriticalSection);
     return called;
 }
-}  // namespace fnv_00b00980
+}  // namespace fnv_InvokeLockedCallback
 
 void* _memmove(void* pDst, const void* pSrc, unsigned int uiSize);
 struct BufferPos
@@ -1257,7 +1267,7 @@ struct BufferPos
     char* pcData;
     unsigned int uiElapsedMilliseconds;
 };
-struct FUN_00b01800_shell
+struct ArchiveFile_ReadFromBuffer_Class
 {
     char pad00[0x10];
     unsigned int m_uiBufferSize;
@@ -1271,7 +1281,7 @@ struct FUN_00b01800_shell
 
 // @fnv 0x00b01800
 // src: COMMUNITY 0x00b01800
-unsigned int FUN_00b01800_shell::ArchiveFile_ReadFromBuffer(void* pDst, unsigned int uiSize)
+unsigned int ArchiveFile_ReadFromBuffer_Class::ArchiveFile_ReadFromBuffer(void* pDst, unsigned int uiSize)
 {
     unsigned int uiDone = 0;
     unsigned int uiAvail = m_uiBufferFill - m_uiBufferPos;
@@ -1360,23 +1370,23 @@ void StripBuilder::BuildStripIndices(unsigned short ausStripId, StripDestination
     }
 }
 
-extern "C" char DAT_010176f8[];
-extern "C" char DAT_01140ef8[];
-extern "C" void __stdcall FUN_00ec7894(void* err2, const char* msg);
+extern "C" char bad_alloc_std_vtable[];
+extern "C" char g_kBadAllocThrowInfo[];
+extern "C" void __stdcall __CxxThrowException_00ec7894(void* err2, const char* msg);
 
 // @fnv 0x00b16b00
-// src: GUESS 0x00b16b00 (confidence: medium)
-int* Object_AllocateElementStorage_00b16b00(unsigned int count, int aiUnused)
+// src: GUESS 0x00b16b00 (confidence: high)
+int* AllocateArrayOfDwords(unsigned int count, int aiUnused)
 {
     if (count <= 0)
         count = 0;
     else if (0xffffffffu / count < 4)
     {
-        FUN_00b108e0_err val;
+        AllocatePoolArray_err val;
         unsigned int err = 0;
-        val.FUN_00ec78f1(&err);
-        val.m_vptr = DAT_010176f8;
-        FUN_00ec7894(&val, DAT_01140ef8);
+        val.Init_00ec78f1(&err);
+        val.m_vptr = bad_alloc_std_vtable;
+        __CxxThrowException_00ec7894(&val, g_kBadAllocThrowInfo);
     }
     return (int*)operator new(count << 2);
 }
@@ -1456,8 +1466,8 @@ struct DirectoryFindData
     char cFileName[260];
     char cAlternateFileName[14];
 };
-extern void*(__stdcall* DAT_00fdf070)(const char* pattern, DirectoryFindData* data);
-extern int(__stdcall* DAT_00fdf068)(void* handle, DirectoryFindData* data);
+extern void*(__stdcall* g_pfnFindFirstFile)(const char* pattern, DirectoryFindData* data);
+extern int(__stdcall* g_pfnFindNextFile)(void* handle, DirectoryFindData* data);
 
 extern MemoryManager g_dirAllocator;
 
@@ -1469,7 +1479,7 @@ extern MemoryManager g_dirAllocator;
 void CollectDirectoryEntries(const char* pattern, const char* path, BSSimpleList<char*>* list)
 {
     DirectoryFindData findData_2;
-    void* hFind9 = DAT_00fdf070(pattern, &findData_2);
+    void* hFind9 = g_pfnFindFirstFile(pattern, &findData_2);
     if (hFind9 != (void*)-1)
     {
         unsigned int dirLen3 = strlen(path);
@@ -1499,14 +1509,14 @@ void CollectDirectoryEntries(const char* pattern, const char* path, BSSimpleList
                     unsigned int u1, u2, u3;
                 }
             }
-        } while (DAT_00fdf068(hFind9, &findData_2));
+        } while (g_pfnFindNextFile(hFind9, &findData_2));
         FindClose((int)hFind9);
     }
 }
 
 // @fnv 0x00b10830
-// src: GUESS 0x00b10830 (confidence: low)
-void __cdecl Runtime_SetVtableAndProcessState_00b10830(unsigned int count)
+// src: GUESS 0x00b10830 (confidence: high)
+void __cdecl AllocateDwordArray(unsigned int count)
 {
     if (count <= 0u)
     {
@@ -1516,14 +1526,14 @@ void __cdecl Runtime_SetVtableAndProcessState_00b10830(unsigned int count)
     {
         if (0xffffffffu / count < 4u)
         {
-            FUN_00b108e0_err value;
+            AllocatePoolArray_err value;
             unsigned int error = 0;
-            value.FUN_00ec78f1(&error);
-            value.m_vptr = (void*)DAT_010176f8;
-            FUN_00ec7894(&value, DAT_01140ef8);
+            value.Init_00ec78f1(&error);
+            value.m_vptr = (void*)bad_alloc_std_vtable;
+            __CxxThrowException_00ec7894(&value, g_kBadAllocThrowInfo);
         }
     }
-    DAT_011f6238.Game_DoHeapAlloc(count << 2);
+    g_memoryManager_011f6238_2.Game_DoHeapAlloc(count << 2);
 }
 
 typedef struct B10C20Elem
@@ -1564,13 +1574,13 @@ B10C20Elem* __cdecl Object_CopyElementRange(B10C20Elem* first, B10C20Elem* last,
     return dest;
 }
 
-struct S_b16cd0
+struct CopyStructArray_Class
 {
     int m0, m4, m8, mc, md, me;
 };
 
 // @fnv 0x00b16cd0
-void __cdecl CopyStructArray(S_b16cd0* apDest, unsigned int auiCount, S_b16cd0* apSource)
+void __cdecl CopyStructArray(CopyStructArray_Class* apDest, unsigned int auiCount, CopyStructArray_Class* apSource)
 {
     void* v14 = (void*)apDest;
     try
@@ -1578,7 +1588,7 @@ void __cdecl CopyStructArray(S_b16cd0* apDest, unsigned int auiCount, S_b16cd0* 
         for (; auiCount > 0; auiCount -= 1, apDest += 1)
         {
             void* v18 = (void*)apDest;
-            S_b16cd0* v1c3 = (S_b16cd0*)v18;
+            CopyStructArray_Class* v1c3 = (CopyStructArray_Class*)v18;
             void* v20;
             if (v1c3)
             {
@@ -1669,7 +1679,7 @@ struct TaskThreadPoolBase
 DWORD __stdcall WorkerThreadProc(void* param);
 DWORD __stdcall MainThreadProc(void* param);
 
-struct FUN_00b01d50 : TaskThreadPoolBase
+struct BSWin32TaskletManager_View : TaskThreadPoolBase
 {
     HANDLE mainThread;
     unsigned int numThreads;
@@ -1690,13 +1700,14 @@ struct FUN_00b01d50 : TaskThreadPoolBase
     // Its constructor is expanded below; avoid an additional out-of-line constructor call.
     int semaphoreStorage[sizeof(CountingSemaphore) / sizeof(int)];
 
-    FUN_00b01d50(unsigned int count);
-    virtual ~FUN_00b01d50();
+    BSWin32TaskletManager_View(unsigned int count);
+    virtual ~BSWin32TaskletManager_View();
 };
 
 // Initializes the thread pool by creating a critical section, a semaphore, and up to six worker threads plus one main thread.
 // @fnv 0x00b01d50
-FUN_00b01d50::FUN_00b01d50(unsigned int count)
+// src: GUESS 0x00b01d50 (confidence: medium)
+BSWin32TaskletManager_View::BSWin32TaskletManager_View(unsigned int count)
 {
     mainThread = 0;
     numThreads = count > 6 ? 6 : count;
@@ -1735,18 +1746,18 @@ FUN_00b01d50::FUN_00b01d50(unsigned int count)
         mainThread = CreateThread(0, 0, MainThreadProc, this, 0, &threadID);
 }
 
-extern int DAT_010a48ac;
+extern int BSTaskletManager_vtable;
 
-struct FUN_00b02720_shell
+struct Init_Class
 {
     void* __thiscall Init();
 };
 
 // Initializes the object's vtable, zeroes two bytes, and creates a semaphore with initial count 0 and maximum count 1.
 // @fnv 0x00b02720
-void* __thiscall FUN_00b02720_shell::Init()
+void* __thiscall Init_Class::Init()
 {
-    *(int*)this = (int)&DAT_010a48ac;
+    *(int*)this = (int)&BSTaskletManager_vtable;
     ((unsigned char*)this)[4] = 0;
     ((unsigned char*)this)[5] = 0;
     int* p = (int*)((char*)this + 8);
@@ -1756,13 +1767,13 @@ void* __thiscall FUN_00b02720_shell::Init()
     return this;
 }
 
-extern int DAT_010a48d8;
-struct FUN_00b027c0
+extern int BSWin32TaskletGroupData_vtable;
+struct ConstructBSWin32TaskletGroupData_Class
 {
     void* vtable;
     char bActive;
     void* pGroup;
-    FUN_00b027c0();
+    ConstructBSWin32TaskletGroupData_Class();
 };
 struct CSFields
 {
@@ -1772,11 +1783,12 @@ struct CSFields
 };
 // Constructor that sets the vtable and bActive, creates a semaphore (max count 1) and a critical section, and zeroes several fields.
 // @fnv 0x00b027c0
-FUN_00b027c0::FUN_00b027c0()
+// src: GUESS 0x00b027c0 (confidence: high)
+ConstructBSWin32TaskletGroupData_Class::ConstructBSWin32TaskletGroupData_Class()
 {
-    vtable = &DAT_010a48e8;
+    vtable = &BSTaskletGroupData_vtable;
     bActive = 1;
-    vtable = &DAT_010a48d8;
+    vtable = &BSWin32TaskletGroupData_vtable;
     CSFields* pCS = (CSFields*)((char*)this + 8);
     pCS->LockCount = 0;
     pCS->Pad1 = 1;
@@ -1801,7 +1813,7 @@ struct B0Vector
     B0Elem* m_pHeadNode;
     B0Elem* m_last;
     B0Elem* m_pFreeList;
-    void ReleaseEntries_00b0ea80();
+    void ReleaseEntries();
 };
 struct B0Locals
 {
@@ -1817,7 +1829,7 @@ struct B0Locals
 // Deallocates the B0Elem node array and resets m_pHeadNode, m_last, and m_pFreeList to null.
 // @fnv 0x00b0ea80
 // src: GUESS 0x00b0ea80 (confidence: medium)
-void B0Vector::ReleaseEntries_00b0ea80()
+void B0Vector::ReleaseEntries()
 {
     if (m_pHeadNode != 0)
     {
@@ -1839,41 +1851,41 @@ void B0Vector::ReleaseEntries_00b0ea80()
     m_pFreeList = 0;
 }
 
-struct FUN_00b10940_cat
+struct ForwardCopyElementRange_cat
 {
     bool unk00;
 };
-struct FUN_00b10940_tag
+struct ForwardCopyElementRange_tag
 {
     bool unk00;
 };
-struct FUN_00b10940_pair
+struct ForwardCopyElementRange_pair
 {
     unsigned int lo;
     unsigned int hi;
 };
 
-void __cdecl Object_CopyElementRange(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, FUN_00b10940_cat a5,
-                          FUN_00b10940_tag a6);
+void __cdecl Object_CopyElementRange(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, ForwardCopyElementRange_cat a5,
+                          ForwardCopyElementRange_tag a6);
 
-// Forwards first, last, dest and al to FUN_00b10c20 along with an uninitialized one-byte tag and a zeroed one-byte kind.
+// Forwards first, last, dest and al to Object_CopyElementRange along with an uninitialized one-byte tag and a zeroed one-byte kind.
 // @fnv 0x00b10940
-// src: GUESS 0x00b10940 (confidence: low)
-void __cdecl Object_UpdateFields_00b10940(unsigned int first, unsigned int last, unsigned int dest, unsigned int al)
+// src: GUESS 0x00b10940 (confidence: medium)
+void __cdecl ForwardCopyElementRange(unsigned int first, unsigned int last, unsigned int dest, unsigned int al)
 {
-    FUN_00b10940_tag kind = {};
-    FUN_00b10940_cat tag;
-    FUN_00b10940_cat iter;
+    ForwardCopyElementRange_tag kind = {};
+    ForwardCopyElementRange_cat tag;
+    ForwardCopyElementRange_cat iter;
     tag = iter;
     unsigned int n = last;
-    FUN_00b10940_pair val;
+    ForwardCopyElementRange_pair val;
     val.lo = first;
     Object_CopyElementRange(val.lo, n, dest, al, tag, kind);
 }
 
-void __cdecl FormHeapFreeAndLog_00401030(int block);
+void __cdecl TESFile_FreeDecompressedBuffer(int block);
 
-struct FUN_00b15600_cls
+struct Tidy_Class
 {
     int unk00;
     int unk04;
@@ -1881,7 +1893,7 @@ struct FUN_00b15600_cls
     int m_0c;
     int m_10;
     int m_14;
-    void ReleaseEntries_00b15600();
+    void Tidy();
 };
 
 struct Rng
@@ -1889,10 +1901,10 @@ struct Rng
     int a;
     int b;
 };
-// If m_0c is set, passes it to FUN_00401030; then zeroes m_0c, m_10 and m_14.
+// If m_0c is set, passes it to FreeDecompressedBuffer; then zeroes m_0c, m_10 and m_14.
 // @fnv 0x00b15600
 // src: GUESS 0x00b15600 (confidence: medium)
-void FUN_00b15600_cls::ReleaseEntries_00b15600()
+void Tidy_Class::Tidy()
 {
     if (!!m_0c)
     {
@@ -1910,7 +1922,7 @@ void FUN_00b15600_cls::ReleaseEntries_00b15600()
         int kCount;
         kCount = (m_14 - m_0c) / 0x18;
         long block = m_0c;
-        FormHeapFreeAndLog_00401030(block);
+        TESFile_FreeDecompressedBuffer(block);
     }
     m_0c = 0;
     m_10 = 0;
@@ -1941,7 +1953,7 @@ struct _WIN32_FIND_DATAA
 __declspec(dllimport) int __stdcall FindFirstFileA(const char*, _WIN32_FIND_DATAA*);
 extern "C" __declspec(dllimport) int __stdcall FindNextFileA(int, _WIN32_FIND_DATAA*);
 extern "C" __declspec(dllimport) int __stdcall CompareFileTime(const _FILETIME*, const _FILETIME*);
-struct FUN_00afd390_class
+struct BSHash_Class
 {
     const char* text;
     unsigned int flags;
@@ -1949,13 +1961,13 @@ struct FUN_00afd390_class
 };
 struct DirectoryArchive
 {
-    bool Archive_FindDirectory(FUN_00afd390_class*, int*, int);
-    bool Archive_InvalidateFile_(int, FUN_00afd390_class*, int);
+    bool Archive_FindDirectory(BSHash_Class*, int*, int);
+    bool Archive_InvalidateFile_(int, BSHash_Class*, int);
     int Archive_InvalidateOlderFilesByPath(const char* apBasePath, const char* apPath, const _FILETIME* apArchiveTime);
 };
-// Recursively walks root plus directory with FindFirstFileA, counting files written after since for which FUN_00afac90 returns true.
+// Recursively walks root plus directory with FindFirstFileA, counting files written after since for which InvalidateFile returns true.
 // @fnv 0x00b01590
-// src: COMMUNITY 0x00b01590
+// src: XBOX_RETAIL_PDB 0x00b01590
 // pdb: Archive::InvalidateOlderFilesByPath | Archive_Xenon.obj | retail, upstream name already matches, high
 // pdb params: apBasePath, apPath, apArchiveTime
 // pdb locals: handle, findData, clength, inumInvalidated, directoryHash, idirectoryIndex, hashPath, ppath, bdirectoryFound, bcontinue, filenameHash
@@ -1968,7 +1980,7 @@ int DirectoryArchive::Archive_InvalidateOlderFilesByPath(const char* apBasePath,
     int state;
     bool current;
     unsigned char result;
-    FUN_00afd390_class meshName3;
+    BSHash_Class meshName3;
     int countB;
     bool value;
     strcpy_s(next, 260, apBasePath);
@@ -1999,7 +2011,7 @@ int DirectoryArchive::Archive_InvalidateOlderFilesByPath(const char* apBasePath,
         {
             if (CompareFileTime(&data5.ftLastWriteTime, apArchiveTime) > 0)
             {
-                FUN_00afd390_class fileName;
+                BSHash_Class fileName;
                 fileName.BSHash_ctor(data5.cFileName, 0);
                 if (Archive_InvalidateFile_(countB, &fileName, 0))
                     count3++;
@@ -2011,7 +2023,7 @@ int DirectoryArchive::Archive_InvalidateOlderFilesByPath(const char* apBasePath,
     return count3;
 }
 
-// Looks up path with DAT_00fdf070, copies the match's last write time into out and closes the handle; returns whether the lookup succeeded.
+// Looks up path with g_pfnFindFirstFile, copies the match's last write time into out and closes the handle; returns whether the lookup succeeded.
 // @fnv 0x00b01b60
 // src: XBOX_RETAIL_PDB 0x00b01b60
 // pdb: FileFinder::PlatformGetFileTime | FileFinder_Xenon.obj | retail, call graph, high
@@ -2021,7 +2033,7 @@ bool FileFinder_PlatformGetFileTime(const char* apFileName, DirFileTime* arFileT
 {
     void* h;
     DirectoryFindData findData;
-    h = DAT_00fdf070(apFileName, &findData);
+    h = g_pfnFindFirstFile(apFileName, &findData);
     if (h != reinterpret_cast<void*>(-1))
     {
         *arFileTime = findData.ftLastWriteTime;
@@ -2036,7 +2048,7 @@ typedef int(__stdcall* FindFirstFileA1Fn)(const char* pattern);
 
 // Checks whether a file matching the given pattern exists by calling FindFirstFileA and closing the handle immediately.
 // @fnv 0x00b01af0
-// src: COMMUNITY 0x00b01af0
+// src: XBOX_RETAIL_PDB 0x00b01af0
 // pdb: FileFinder::PlatformFindSingleFile | FileFinder_Xenon.obj | retail, upstream name already matches, high
 // pdb params: apSearchName
 // pdb locals: bResult, hfile, fileData
@@ -2064,14 +2076,14 @@ typedef void* HANDLE;
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
-struct FUN_00b02920_class
+struct BSWin32TaskletGroupData_WaitForCompletion_Class
 {
     void __thiscall BSWin32TaskletGroupData_WaitForCompletion(int unused);
 };
 
 // @fnv 0x00b02920
 // src: COMMUNITY 0x00b02920
-void __thiscall FUN_00b02920_class::BSWin32TaskletGroupData_WaitForCompletion(int unused)
+void __thiscall BSWin32TaskletGroupData_WaitForCompletion_Class::BSWin32TaskletGroupData_WaitForCompletion(int unused)
 {
     if (*(int*)((char*)this + 0x38) != *(int*)((char*)this + 0x34))
     {

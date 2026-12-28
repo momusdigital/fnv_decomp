@@ -86,43 +86,43 @@ template <typename T, typename A> __forceinline hkArray<T, A>::~hkArray()
     this->m_iCapacityState = 0x80000000;
 }
 
-struct FUN_00e2df60_class
+struct hkMemoryResourceContainer_getName_Class
 {
     int __thiscall hkMemoryResourceContainer_getName(int);
 };
 
 // @fnv 0x00e2df60
 // src: HAVOK_SRC 0x00e2df60
-int __thiscall FUN_00e2df60_class::hkMemoryResourceContainer_getName(int)
+int __thiscall hkMemoryResourceContainer_getName_Class::hkMemoryResourceContainer_getName(int)
 {
     return *(int*)((char*)this + 8) & 0xfffffffe;
 }
 
-extern int DAT_010eb19c;
+extern int hkResourceMap_vtable;
 void __cdecl Deallocate(void*);
-struct FUN_00e2def0_class
+struct InitAndMaybeFree_Class
 {
     void* m_p;
     int __thiscall InitAndMaybeFree(int flags);
 };
 // @fnv 0x00e2def0
 // pdb: hkResourceMap::`scalar deleting destructor' | hkResourceHandle.obj | retail, vtable slot, high
-int __thiscall FUN_00e2def0_class::InitAndMaybeFree(int flags)
+int __thiscall InitAndMaybeFree_Class::InitAndMaybeFree(int flags)
 {
-    m_p = &DAT_010eb19c;
+    m_p = &hkResourceMap_vtable;
     if (flags & 1)
         Deallocate(this);
     return (int)this;
 }
 
-struct FUN_00e2df40_class
+struct hkMemoryResourceHandle_getName_Class
 {
     const char* __thiscall hkMemoryResourceHandle_getName(int);
 };
 
 // @fnv 0x00e2df40
 // src: HAVOK_SRC 0x00e2df40
-const char* __thiscall FUN_00e2df40_class::hkMemoryResourceHandle_getName(int)
+const char* __thiscall hkMemoryResourceHandle_getName_Class::hkMemoryResourceHandle_getName(int)
 {
     int v = *(const int*)(this + 0xc) & 0xfffffffe;
     return v ? reinterpret_cast<const char*>(v) : "null";
@@ -139,113 +139,113 @@ const void* __fastcall hkMemoryResourceHandle_getClass(char* self, int)
     return reinterpret_cast<D481D0RefVariant*>(self + 8)->GetVariantValue();
 }
 
-namespace fnv_00e2df30 {
+namespace fnv_hkMemoryResourceHandle_setObject {
 struct D481D0Class;
 struct D481D0RefVariant
 {
     void set(hkReferencedObject*, D481D0Class const*);
 };
 
-struct FUN_00e2df30_class
+struct hkMemoryResourceHandle_setObject_Class
 {
     void hkMemoryResourceHandle_setObject(hkReferencedObject* obj, D481D0Class const* cls);
 };
 
 // @fnv 0x00e2df30
 // src: HAVOK_SRC 0x00e2df30
-void FUN_00e2df30_class::hkMemoryResourceHandle_setObject(hkReferencedObject* obj, D481D0Class const* cls)
+void hkMemoryResourceHandle_setObject_Class::hkMemoryResourceHandle_setObject(hkReferencedObject* obj, D481D0Class const* cls)
 {
     ((D481D0RefVariant*)((char*)this + 8))->set(obj, cls);
 }
-}  // namespace fnv_00e2df30
+}  // namespace fnv_hkMemoryResourceHandle_setObject
 
-struct FUN_00d479e0_class
+struct hkTypeInfoRegistry_getTypeInfo_Class
 {
     void* GetValue(void const*, int);
 };
 
-struct FUN_00e2df80_obj
+struct hkContainerResourceMap_View
 {
-    virtual int FUN_00e2df80_v00();
-    virtual int FUN_00e2df80_v04();
-    virtual int FUN_00e2df80_v08();
-    virtual int FUN_00e2df80_v0c();
-    virtual int FUN_00e2df80_v10();
-    virtual int FUN_00e2df80_v14();
-    virtual int FUN_00e2df80_v18();
-    virtual int FUN_00e2df80_v1c();
+    virtual int findObjectByName_v00();
+    virtual int findObjectByName_v04();
+    virtual int findObjectByName_v08();
+    virtual int findObjectByName_v0c();
+    virtual int findObjectByName_v10();
+    virtual int findObjectByName_v14();
+    virtual int findObjectByName_v18();
+    virtual int findObjectByName_v1c();
 };
 
-struct FUN_00e2df80_class
+struct findObjectByName_Class
 {
     int __thiscall hkContainerResourceMap_findObjectByName(void* objectName, int* klassOut);
 };
 
 // Clears *out, looks up an object via the helper at this+4, and if found stores its v1c() result in *out and returns its v18() result.
 // @fnv 0x00e2df80
-// src: XBOX_PDB 0x00e2df80
+// src: XBOX_RETAIL_PDB 0x00e2df80
 // pdb: hkContainerResourceMap::findObjectByName | hkResourceHandle.obj | retail, upstream name already matches, high
 // pdb params: objectName, klassOut
-int __thiscall FUN_00e2df80_class::hkContainerResourceMap_findObjectByName(void* objectName, int* klassOut)
+int __thiscall findObjectByName_Class::hkContainerResourceMap_findObjectByName(void* objectName, int* klassOut)
 {
     if (klassOut)
         *klassOut = 0;
-    FUN_00e2df80_obj* obj = (FUN_00e2df80_obj*)((FUN_00d479e0_class*)((char*)this + 4))->GetValue(objectName, 0);
+    hkContainerResourceMap_View* obj = (hkContainerResourceMap_View*)((hkTypeInfoRegistry_getTypeInfo_Class*)((char*)this + 4))->GetValue(objectName, 0);
     if (!obj)
         return 0;
     if (klassOut)
-        *klassOut = obj->FUN_00e2df80_v1c();
-    return obj->FUN_00e2df80_v18();
+        *klassOut = obj->findObjectByName_v1c();
+    return obj->findObjectByName_v18();
 }
 
-extern int DAT_010eb288;
-struct FUN_00e2ea20_class
+extern int hkMemoryResourceHandle_vtable;
+struct hkMemoryResourceHandle_Class_00e2ea20
 {
     int m_p;
     int m_kPointA;
     int m_kPointB;
     hkStringPtr m_h;
-    FUN_00e2ea20_class* hkMemoryResourceHandle_ctor(int flag);
+    hkMemoryResourceHandle_Class_00e2ea20* hkMemoryResourceHandle_ctor(int flag);
 };
 // @fnv 0x00e2ea20
-// src: XBOX_RETAIL_PDB 0x00e2ea20 (was HAVOK_LIB)
+// src: XBOX_RETAIL_PDB 0x00e2ea20
 // pdb: hkMemoryResourceHandle::hkMemoryResourceHandle | hkResourceHandle.obj | retail, object-file gap fill, high
-FUN_00e2ea20_class* FUN_00e2ea20_class::hkMemoryResourceHandle_ctor(int flag)
+hkMemoryResourceHandle_Class_00e2ea20* hkMemoryResourceHandle_Class_00e2ea20::hkMemoryResourceHandle_ctor(int flag)
 {
-    m_p = (int)&DAT_010eb288;
+    m_p = (int)&hkMemoryResourceHandle_vtable;
     m_h.hkStringPtr::hkStringPtr(FinishingFlag(flag));
     return this;
 }
 
-struct S_00e028e0_Base
+struct hkRelocationInfo_Base
 {
-    ~S_00e028e0_Base();
+    ~hkRelocationInfo_Base();
 };
 
-struct FUN_00e2f1e0_class
+struct Destroy_Class
 {
     void* m_p;
-    S_00e028e0_Base m_base;
+    hkRelocationInfo_Base m_base;
     void* __thiscall Destroy(int flags);
 };
 
 // @fnv 0x00e2f1e0
 // pdb: hkContainerResourceMap::`scalar deleting destructor' | hkResourceHandle.obj | retail, vtable slot, high
-void* __thiscall FUN_00e2f1e0_class::Destroy(int flags)
+void* __thiscall Destroy_Class::Destroy(int flags)
 {
-    m_base.~S_00e028e0_Base();
-    m_p = &DAT_010eb19c;
+    m_base.~hkRelocationInfo_Base();
+    m_p = &hkResourceMap_vtable;
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_00e2ea40_class
+struct hkMemoryResourceHandle_Class_00e2ea40
 {
-    virtual void FUN_00e2ea40();
+    virtual void hkMemoryResourceHandle_View();
 };
 
-struct FUN_00e2f210_manager
+struct hkBaseObject_manager
 {
     virtual void unused();
     virtual void unused2();
@@ -254,68 +254,70 @@ struct FUN_00e2f210_manager
 
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
 
-struct FUN_00e2f210_class : public FUN_00e2ea40_class
+struct hkBaseObject_View : public hkMemoryResourceHandle_Class_00e2ea40
 {
     unsigned short m_handle;
-    void* __thiscall FUN_00e2f210(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Runs the base constructor, and if flags has bit 0 set, releases m_handle through the memory router's manager, then returns this.
 // @fnv 0x00e2f210
+// src: EXE 0x00e2f210
 // pdb: hkMemoryResourceHandle::`scalar deleting destructor' | hkResourceHandle.obj | retail, vtable slot, high
-void* FUN_00e2f210_class::FUN_00e2f210(unsigned int flags)
+void* hkBaseObject_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e2ea40_class::FUN_00e2ea40();
+    hkMemoryResourceHandle_Class_00e2ea40::hkMemoryResourceHandle_View();
 
     if (flags & 1)
     {
         hkMemoryRouter* router = _D1A0E0GetMemoryRouter();
-        reinterpret_cast<FUN_00e2f210_manager*>(router->m_heap)->release(this, m_handle);
+        reinterpret_cast<hkBaseObject_manager*>(router->m_heap)->release(this, m_handle);
     }
 
     return this;
 }
 
-namespace fnv_00e2f240 {
-struct FUN_00e2ec00_class
+namespace fnv_ScalarDeletingDestructor {
+struct hkMemoryResourceContainer
 {
     void hkMemoryResourceContainer_dtor();
 };
 
-struct FUN_00e2f240_manager_class
+struct hkBaseObject_manager_class
 {
-    virtual void FUN_00e2f240_virtual_0();
-    virtual void FUN_00e2f240_virtual_1();
-    virtual void __thiscall FUN_00e2f240_free(void*, unsigned short);
+    virtual void ScalarDeletingDestructor_virtual_0();
+    virtual void ScalarDeletingDestructor_virtual_1();
+    virtual void __thiscall ScalarDeletingDestructor_free(void*, unsigned short);
 };
 
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
 
-struct FUN_00e2f240_class : public FUN_00e2ec00_class
+struct ScalarDeletingDestructor_Class : public hkMemoryResourceContainer
 {
     unsigned char m_auiShapeKeys[4];
     unsigned short m_iElementCount;
 
-    void* __thiscall FUN_00e2f240(int flags);
+    void* __thiscall ScalarDeletingDestructor(int flags);
 };
 
 // @fnv 0x00e2f240
+// src: EXE 0x00e2f240
 // pdb: hkMemoryResourceContainer::`scalar deleting destructor' | hkResourceHandle.obj | retail, vtable slot, high
-void* FUN_00e2f240_class::FUN_00e2f240(int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(int flags)
 {
     this->hkMemoryResourceContainer_dtor();
 
     if (flags & 1)
     {
         hkMemoryRouter* router = _D1A0E0GetMemoryRouter();
-        reinterpret_cast<FUN_00e2f240_manager_class*>(router->m_heap)->FUN_00e2f240_free(this, m_iElementCount);
+        reinterpret_cast<hkBaseObject_manager_class*>(router->m_heap)->ScalarDeletingDestructor_free(this, m_iElementCount);
     }
 
     return this;
 }
-}  // namespace fnv_00e2f240
+}  // namespace fnv_ScalarDeletingDestructor
 
-struct FUN_00e2df50_Obj
+struct GetUnk08_Class
 {
     int unk00;
     int unk04;
@@ -326,12 +328,12 @@ struct FUN_00e2df50_Obj
 
 // @fnv 0x00e2df50
 // src: GUESS 0x00e2df50 (confidence: low)
-int FUN_00e2df50_Obj::GetUnk08()
+int GetUnk08_Class::GetUnk08()
 {
     return unk08;
 }
 
-struct FnvCpu_FUN_00e2df70_CpuObject
+struct GetValue_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -346,7 +348,7 @@ struct FnvCpu_FUN_00e2df70_CpuObject
 };
 // @fnv 0x00e2df70
 // src: GUESS 0x00e2df70 (confidence: low)
-int FnvCpu_FUN_00e2df70_CpuObject::GetValue()
+int GetValue_FnvCpu_FUN_CpuObject::GetValue()
 {
     return value;
 }
@@ -373,7 +375,7 @@ struct FNVEntryCollection
     FNVEntry* __thiscall hkMemoryResourceContainer_findContainerByName(const void* containerName, FNVEntry* prevContainer);
 };
 // @fnv 0x00e2dfd0
-// src: HAVOK_SRC 0x00e2dfd0
+// src: XBOX_RETAIL_PDB 0x00e2dfd0
 // pdb: hkMemoryResourceContainer::findContainerByName | hkResourceHandle.obj | retail, upstream name already matches, high
 // pdb params: containerName, prevContainer
 FNVEntry* __thiscall FNVEntryCollection::hkMemoryResourceContainer_findContainerByName(const void* containerName, FNVEntry* prevContainer)
@@ -415,7 +417,7 @@ struct Entry
 void __stdcall hkResourceContainer_findAllResourceRecursively(hkArrayBase<Entry*>*);
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 // @fnv 0x00e2e960
-// src: HAVOK_SRC 0x00e2e960
+// src: XBOX_RETAIL_PDB 0x00e2e960
 // pdb: hkResourceContainer::tryToResolveLinks | hkResourceHandle.obj | retail, vtable slot, high
 // pdb params: map
 // pdb locals: handles
@@ -443,9 +445,9 @@ void __stdcall hkMemoryResourceContainer_tryToResolveLinks(int map)
     }
 }
 
-namespace fnv_00e2ec00 {
-extern "C" int DAT_010eb2c4;
-extern "C" int DAT_0102e388;
+namespace fnv_hkMemoryResourceContainer {
+extern "C" int hkMemoryResourceContainer_vtable;
+extern "C" int hkBaseObject_vtable;
 struct MemoryAllocator
 {
     virtual void Slot00();
@@ -474,7 +476,7 @@ struct AnimationResource
 // pdb: hkMemoryResourceContainer::~hkMemoryResourceContainer | hkResourceHandle.obj | retail, object-file gap fill, high
 void AnimationResource::hkMemoryResourceContainer_dtor()
 {
-    m_ppVirtualMethodTable = &DAT_010eb2c4;
+    m_ppVirtualMethodTable = &hkMemoryResourceContainer_vtable;
     hkMemoryRouter* router = reinterpret_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance());
     int count = m_secondCount;
     MemoryAllocator* allocator = reinterpret_cast<MemoryAllocator*>(router->m_heap);
@@ -514,9 +516,9 @@ void AnimationResource::hkMemoryResourceContainer_dtor()
     m_firstItems = 0;
     m_firstCapacity = 0x80000000;
     m_handle.~hkStringPtr();
-    m_ppVirtualMethodTable = &DAT_0102e388;
+    m_ppVirtualMethodTable = &hkBaseObject_vtable;
 }
-}  // namespace fnv_00e2ec00
+}  // namespace fnv_hkMemoryResourceContainer
 
 inline hkMemoryAllocator& ResourceTempAllocator(hkMemoryRouter* router)
 {
@@ -533,7 +535,7 @@ __forceinline hkStringBuf::hkStringBuf() throw()
 __forceinline hkStringBuf::~hkStringBuf() throw()
 {}
 
-namespace fnv_00e2f090 {
+namespace fnv_hkContainerResourceMap {
 inline hkMemoryAllocator& HeapAllocator(hkMemoryRouter* router)
 {
     return *reinterpret_cast<hkMemoryAllocator*>(router->m_heap);
@@ -549,11 +551,11 @@ class hkNamedTypeE2F0
     virtual const char* getName(hkStringBuf& kBuf) const throw();
 };
 
-}  // namespace fnv_00e2f090
+}  // namespace fnv_hkContainerResourceMap
 
-template <> __forceinline hkArray<fnv_00e2f090::hkNamedTypeE2F0*>::~hkArray()
+template <> __forceinline hkArray<fnv_hkContainerResourceMap::hkNamedTypeE2F0*>::~hkArray()
 {
-    hkMemoryAllocator& alloc = fnv_00e2f090::HeapAllocator(hkMemoryRouter_getInstance());
+    hkMemoryAllocator& alloc = fnv_hkContainerResourceMap::HeapAllocator(hkMemoryRouter_getInstance());
     m_iElementCount = 0;
     if ((m_iCapacityState & 0x80000000) == 0)
         alloc.bufFree(m_data, (m_iCapacityState & 0x3fffffff) * sizeof(m_data[0]));
@@ -561,7 +563,7 @@ template <> __forceinline hkArray<fnv_00e2f090::hkNamedTypeE2F0*>::~hkArray()
     m_iCapacityState = 0x80000000;
 }
 
-namespace fnv_00e2f090 {
+namespace fnv_hkContainerResourceMap {
 
 class hkTypeSourceE2F0
 {
@@ -569,7 +571,7 @@ class hkTypeSourceE2F0
     void hkResourceContainer_findAllResourceRecursively(hkArray<hkNamedTypeE2F0*>& resourcesOut) const throw();
 };
 
-class FUN_00d87790
+class hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator
 {
   public:
     int m_00;
@@ -577,14 +579,14 @@ class FUN_00d87790
     int m_08;
     int m_0c;
 
-    FUN_00d87790(hkBool ops) throw();
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(hkBool ops) throw();
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, const void* val) throw();
 };
 
 template <typename V> class hkStringMapE2F0
 {
   public:
-    FUN_00d87790 m_map;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator m_map;
 
     hkStringMapE2F0(hkBool bIsValid = false) : m_map(bIsValid)
     {}
@@ -594,21 +596,22 @@ template <typename V> class hkStringMapE2F0
     }
 };
 
-class FUN_00e2f090
+class hkContainerResourceMap
 {
   public:
     hkStringMapE2F0<hkNamedTypeE2F0*> m_typeFromName;
 
-    FUN_00e2f090(const hkTypeSourceE2F0* container) throw();
+    hkContainerResourceMap(const hkTypeSourceE2F0* container) throw();
     virtual void V0() throw();
 };
 
 // Collects the named types from pkSource and inserts each type into m_typeFromName keyed by its name.
 // @fnv 0x00e2f090
+// src: XBOX_RETAIL_PDB 0x00e2f090
 // pdb: hkContainerResourceMap::hkContainerResourceMap | hkResourceHandle.obj | retail, object-file gap fill, high
 // pdb params: container
 // pdb locals: handles, buffer
-FUN_00e2f090::FUN_00e2f090(const hkTypeSourceE2F0* container) throw()
+hkContainerResourceMap::hkContainerResourceMap(const hkTypeSourceE2F0* container) throw()
 {
     hkArray<hkNamedTypeE2F0*> kTypes;
     container->hkResourceContainer_findAllResourceRecursively(kTypes);
@@ -624,7 +627,7 @@ FUN_00e2f090::FUN_00e2f090(const hkTypeSourceE2F0* container) throw()
         kBuf.~hkStringBuf();
     }
 }
-}  // namespace fnv_00e2f090
+}  // namespace fnv_hkContainerResourceMap
 
 // Keep the router lookup before the capacity check and the allocator load inside
 // it, as in the original pointer-array append; hkArray::pushBack loads it early.
@@ -669,7 +672,7 @@ class hkNodeE2E2
 
 // Recursively visits nodes returned by vfn_34 and appends nodes returned by vfn_20 to out.
 // @fnv 0x00e2e2e0
-// src: XBOX_PDB 0x00e2e2e0
+// src: XBOX_RETAIL_PDB 0x00e2e2e0
 // pdb: hkResourceContainer::findAllResourceRecursively | hkResourceHandle.obj | retail, upstream name already matches, high
 // pdb params: resourcesOut
 // pdb locals: handle
@@ -704,7 +707,7 @@ class hkNodeE2E3
 
 // Appends this node to out, then recursively appends all descendant child nodes via vfn_34.
 // @fnv 0x00e2e380
-// src: XBOX_PDB 0x00e2e380
+// src: XBOX_RETAIL_PDB 0x00e2e380
 // pdb: hkResourceContainer::findAllContainersRecursively | hkResourceHandle.obj | retail, upstream name already matches, high
 // pdb params: resourcesOut
 void hkNodeE2E3::hkResourceContainer_findAllContainersRecursively(hkArray<hkNodeE2E3*>& resourcesOut)
@@ -714,29 +717,29 @@ void hkNodeE2E3::hkResourceContainer_findAllContainersRecursively(hkArray<hkNode
         child->hkResourceContainer_findAllContainersRecursively(resourcesOut);
 }
 
-struct S00e2e3f0_Pair
+struct hkMemoryResourceHandle_Pair
 {
     hkStringPtr m_kPointA;
     hkStringPtr m_kPointB;
 };
 
-struct S00e2e3f0_Obj
+struct clearExternalLinks_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S00e2e3f0_Pair* m_aiIndexedValues;
+    hkMemoryResourceHandle_Pair* m_aiIndexedValues;
     int m_uiItemCount;
     void hkMemoryResourceHandle_clearExternalLinks();
 };
 
 // @fnv 0x00e2e3f0
-// src: HAVOK_SRC 0x00e2e3f0
+// src: XBOX_RETAIL_PDB 0x00e2e3f0
 // pdb: hkMemoryResourceHandle::clearExternalLinks | hkResourceHandle.obj | retail, upstream name already matches, high
-void S00e2e3f0_Obj::hkMemoryResourceHandle_clearExternalLinks()
+void clearExternalLinks_Class::hkMemoryResourceHandle_clearExternalLinks()
 {
-    S00e2e3f0_Pair* p = m_aiIndexedValues;
+    hkMemoryResourceHandle_Pair* p = m_aiIndexedValues;
     int n = m_uiItemCount;
     for (int i = 0; i < n; i++)
     {
@@ -778,7 +781,7 @@ struct Container839
 };
 // Finds the pair whose name matches name, destroys its strings, decrements size, and copies the last pair into its slot when needed.
 // @fnv 0x00e2e430
-// src: HAVOK_SRC 0x00e2e430
+// src: XBOX_RETAIL_PDB 0x00e2e430
 // pdb: hkMemoryResourceHandle::removeExternalLink | hkResourceHandle.obj | retail, upstream name already matches, high
 // pdb params: memberName
 void Container839::hkMemoryResourceHandle_removeExternalLink(const char* memberName)
@@ -805,8 +808,9 @@ struct C
     int count;
     void RemoveItem(void* resourceHandle);
 };
-// Calls FUN_00c90510 on item and searches items; then calls FUN_00c905b0 on item, and if found releases the slot, decrements count, and copies later entries down.
+// Calls hkReferencedObject_addReference on item and searches items; then calls hkReferencedObject_removeReference on item, and if found releases the slot, decrements count, and copies later entries down.
 // @fnv 0x00e2e670
+// src: XBOX_RETAIL_PDB 0x00e2e670
 // pdb: hkMemoryResourceContainer::destroyResource | hkResourceHandle.obj | retail, vtable slot, high
 // pdb params: resourceHandle
 void C::RemoveItem(void* resourceHandle)
@@ -891,6 +895,7 @@ struct WorldE2E710
 
 // Finds pkObject in m_kThirdFollowingStreamField and removes it from the array if found.
 // @fnv 0x00e2e710
+// src: XBOX_RETAIL_PDB 0x00e2e710
 // pdb: hkMemoryResourceContainer::destroyContainer | hkResourceHandle.obj | retail, vtable slot, high
 // pdb params: container2
 void WorldE2E710::RemoveObject(hkReferencedObject* container2)
@@ -900,7 +905,7 @@ void WorldE2E710::RemoveObject(hkReferencedObject* container2)
         m_kThirdFollowingStreamField.removeAt(iIndex);
 }
 
-struct FUN_00e2e9e0_class
+struct hkMemoryResourceHandle_Class
 {
     void* m_class;
     unsigned short unk04;
@@ -914,16 +919,16 @@ struct FUN_00e2e9e0_class
     void* __thiscall hkMemoryResourceHandle_ctor();
 };
 
-extern int DAT_010eb288;
+extern int hkMemoryResourceHandle_vtable;
 
 // Initializes the object handle, class pointer, reference count, target, and flags, then returns this.
 // @fnv 0x00e2e9e0
 // src: XBOX_RETAIL_PDB 0x00e2e9e0
 // pdb: hkMemoryResourceHandle::hkMemoryResourceHandle | hkResourceHandle.obj | retail, object-file gap fill, high
-void* __thiscall FUN_00e2e9e0_class::hkMemoryResourceHandle_ctor()
+void* __thiscall hkMemoryResourceHandle_Class::hkMemoryResourceHandle_ctor()
 {
     m_handle = 1;
-    m_class = &DAT_010eb288;
+    m_class = &hkMemoryResourceHandle_vtable;
     m_iObjectReferenceCount = 0;
     m_target.Init();
     m_uiStandInValue = 0;
@@ -933,9 +938,9 @@ void* __thiscall FUN_00e2e9e0_class::hkMemoryResourceHandle_ctor()
 }
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C" int DAT_010eb2c4;
+extern "C" int hkMemoryResourceContainer_vtable;
 #else
-extern int DAT_010eb2c4;
+extern int hkMemoryResourceContainer_vtable;
 #endif
 // The shared string header has no const-char constructor; retain its call here.
 void __cdecl hkStringPtr_ctor(hkStringPtr*, const char*);
@@ -949,31 +954,32 @@ struct ResourceArrays
     {}
 };
 
-struct FUN_00e2eb70 : public hkReferencedObject
+struct hkMemoryResourceContainer_Class : public hkReferencedObject
 {
-    FUN_00e2eb70* Init(const char* name) throw();
-    virtual ~FUN_00e2eb70() throw();
+    hkMemoryResourceContainer_Class* Init(const char* name) throw();
+    virtual ~hkMemoryResourceContainer_Class() throw();
     hkStringPtr m_kName;
     ResourceArrays m_arrays;
 };
 
 // Constructs the object, storing pcName in m_kName and initialising m_iValue to 0.
 // @fnv 0x00e2eb70
+// src: XBOX_RETAIL_PDB 0x00e2eb70
 // pdb: hkMemoryResourceContainer::hkMemoryResourceContainer | hkResourceHandle.obj | retail, object-file gap fill, high
 // pdb params: name
-FUN_00e2eb70* FUN_00e2eb70::Init(const char* name) throw()
+hkMemoryResourceContainer_Class* hkMemoryResourceContainer_Class::Init(const char* name) throw()
 {
     m_referenceCount = 1;
-    *reinterpret_cast<void**>(this) = &DAT_010eb2c4;
+    *reinterpret_cast<void**>(this) = &hkMemoryResourceContainer_vtable;
     reinterpret_cast<void (__thiscall*)(hkStringPtr*, const char*)>(hkStringPtr_ctor)(&m_kName, name);
     // MSVC supports explicit construction of this member without a placement-new null check.
     m_arrays.ResourceArrays::ResourceArrays();
     return this;
 }
 
-extern int DAT_010eb2c4;
+extern int hkMemoryResourceContainer_vtable;
 
-struct Item_e2ebc0
+struct hkMemoryResourceContainer_Item
 {
     int unk00;
     int unk04;
@@ -981,12 +987,12 @@ struct Item_e2ebc0
     int unk0c;
 };
 
-struct F_e2ebc0
+struct hkMemoryResourceContainer_View
 {
     int v;
 };
 
-struct FUN_00e2ebc0_class
+struct hkMemoryResourceContainer_Class_00e2ebc0
 {
     int unk00;
     int unk04;
@@ -995,19 +1001,19 @@ struct FUN_00e2ebc0_class
     int unk10;
     int unk14;
     int unk18;
-    Item_e2ebc0** items;
+    hkMemoryResourceContainer_Item** items;
     int itemCount;
-    FUN_00e2ebc0_class* hkMemoryResourceContainer_ctor(F_e2ebc0 flag);
+    hkMemoryResourceContainer_Class_00e2ebc0* hkMemoryResourceContainer_ctor(hkMemoryResourceContainer_View flag);
 };
 
-// Initializes the object by setting unk00 to DAT_010eb2c4, calling FUN_00cb0a70 with flags.v, and back-linking items when flags.v is set.
+// Initializes the object by setting unk00 to hkMemoryResourceContainer_vtable, calling ReturnSelf_Class with flags.v, and back-linking items when flags.v is set.
 // @fnv 0x00e2ebc0
 // src: XBOX_RETAIL_PDB 0x00e2ebc0
 // pdb: hkMemoryResourceContainer::hkMemoryResourceContainer | hkResourceHandle.obj | retail, object-file gap fill, high
 // pdb params: name
-FUN_00e2ebc0_class* FUN_00e2ebc0_class::hkMemoryResourceContainer_ctor(F_e2ebc0 flag)
+hkMemoryResourceContainer_Class_00e2ebc0* hkMemoryResourceContainer_Class_00e2ebc0::hkMemoryResourceContainer_ctor(hkMemoryResourceContainer_View flag)
 {
-    unk00 = (int)&DAT_010eb2c4;
+    unk00 = (int)&hkMemoryResourceContainer_vtable;
     reinterpret_cast<hkStringPtr*>((char*)this + 8)->hkStringPtr::hkStringPtr(FinishingFlag(flag.v));
     if (flag.v)
     {
@@ -1045,7 +1051,7 @@ struct Resource_e2ef
         p->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return p;
     }
-    Resource_e2ef* FUN_00e2eb70(const char* name) throw();
+    Resource_e2ef* hkMemoryResourceContainer_Class(const char* name) throw();
     int unk10, unk14, unk18, unk1C, unk20, unk24;
 };
 
@@ -1091,9 +1097,9 @@ struct Container_e2ef
     Resource_e2ef* hkMemoryResourceContainer_createContainer(const char* name);
 };
 
-// Looks up a resource by name, and if missing, allocates one via FUN_00e2eb70, adds it to m_kResources, sets m_parent, and returns it.
+// Looks up a resource by name, and if missing, allocates one via hkMemoryResourceContainer_Class, adds it to m_kResources, sets m_parent, and returns it.
 // @fnv 0x00e2efe0
-// src: HAVOK_SRC 0x00e2efe0
+// src: XBOX_RETAIL_PDB 0x00e2efe0
 // pdb: hkMemoryResourceContainer::createContainer | hkResourceHandle.obj | retail, upstream name already matches, high
 // pdb params: name
 Resource_e2ef* Container_e2ef::hkMemoryResourceContainer_createContainer(const char* name)
@@ -1101,14 +1107,14 @@ Resource_e2ef* Container_e2ef::hkMemoryResourceContainer_createContainer(const c
     Resource_e2ef* found = findResource(name, 0);
     if (found)
         return found;
-    Resource_e2ef* resource = ((Resource_e2ef*)Resource_e2ef::operator new(sizeof(Resource_e2ef)))->FUN_00e2eb70(name);
+    Resource_e2ef* resource = ((Resource_e2ef*)Resource_e2ef::operator new(sizeof(Resource_e2ef)))->hkMemoryResourceContainer_Class(name);
     AppendResourceReference(m_kResources, hkRefPtr_e2ef<Resource_e2ef>(resource));
     resource->m_parent = this;
     reinterpret_cast<hkReferencedObject*>(resource)->removeReference();
     return resource;
 }
 
-namespace fnv_00e2ea40 {
+namespace fnv_hkMemoryResourceHandle {
 namespace hkE2EA {
 
 template <class T> class ReferenceCountedPointer
@@ -1130,7 +1136,7 @@ struct ExternalLink
 };
 }
 
-namespace FUN_00e2ea40 {
+namespace hkMemoryResourceHandle_View {
 class hkMemoryResourceHandle : public ::hkReferencedObject
 {
   public:
@@ -1143,19 +1149,20 @@ class hkMemoryResourceHandle : public ::hkReferencedObject
 
 // Destructor for hkMemoryResourceHandle; body is empty so members are destroyed by their own destructors.
 // @fnv 0x00e2ea40
+// src: XBOX_RETAIL_PDB 0x00e2ea40
 // pdb: hkMemoryResourceHandle::~hkMemoryResourceHandle | hkResourceHandle.obj | retail, upstream name already matches, high
 hkMemoryResourceHandle::~hkMemoryResourceHandle() throw()
 {}
 }
-}  // namespace fnv_00e2ea40
+}  // namespace fnv_hkMemoryResourceHandle
 
-namespace fnv_00e2eae0 {
-struct FUN_00e2eae0_Result
+namespace fnv_getPath {
+struct hkResourceContainer_Result
 {
     void __thiscall hkResourceContainer_getPath(int* pathOut);
 };
 
-struct FUN_00e2eae0_class
+struct hkResourceContainer
 {
     virtual void* vf00();
     virtual void* vf04();
@@ -1166,16 +1173,16 @@ struct FUN_00e2eae0_class
     virtual void* vf18();
     virtual void* vf1c();
     virtual void* vf20();
-    virtual FUN_00e2eae0_Result* vf24();
+    virtual hkResourceContainer_Result* vf24();
     void __thiscall hkResourceContainer_getPath(int* pathOut);
 };
 
-struct FUN_00d61df0_Obj
+struct AppendString_Class
 {
-    void __thiscall FUN_00d61df0(void* other);
+    void __thiscall AppendString(void* other);
 };
 
-struct FUN_00c85750_Object
+struct hkMemoryRouter_getInstance_Class
 {
     virtual void* vf00();
     virtual void* vf04();
@@ -1184,7 +1191,7 @@ struct FUN_00c85750_Object
     virtual void vf10(void* arg1, int arg2);
 };
 
-extern int DAT_01063cbc;
+extern int kPathSeparator;
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
@@ -1194,9 +1201,9 @@ hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 // pdb: hkResourceContainer::getPath | hkResourceHandle.obj | retail, object-file gap fill, high
 // pdb params: pathOut
 // pdb locals: buffer
-void __thiscall FUN_00e2eae0_class::hkResourceContainer_getPath(int* pathOut)
+void __thiscall hkResourceContainer::hkResourceContainer_getPath(int* pathOut)
 {
-    FUN_00e2eae0_Result* result = vf24();
+    hkResourceContainer_Result* result = vf24();
     if (result != 0)
     {
         result->hkResourceContainer_getPath(pathOut);
@@ -1209,11 +1216,11 @@ void __thiscall FUN_00e2eae0_class::hkResourceContainer_getPath(int* pathOut)
 
     void* value = vf10(&local);
 
-    FUN_00d61df0_Obj* target = (FUN_00d61df0_Obj*)pathOut;
-    target->FUN_00d61df0(&DAT_01063cbc);
-    target->FUN_00d61df0(value);
+    AppendString_Class* target = (AppendString_Class*)pathOut;
+    target->AppendString(&kPathSeparator);
+    target->AppendString(value);
 
-    FUN_00c85750_Object* allocator = reinterpret_cast<FUN_00c85750_Object*>(hkMemoryRouter_getInstance()->m_temp);
+    hkMemoryRouter_getInstance_Class* allocator = reinterpret_cast<hkMemoryRouter_getInstance_Class*>(hkMemoryRouter_getInstance()->m_temp);
     int handle = local.m_string.m_iCapacityState;
     local.m_string.m_iElementCount = 0;
     if ((handle & 0x80000000u) == 0)
@@ -1221,7 +1228,7 @@ void __thiscall FUN_00e2eae0_class::hkResourceContainer_getPath(int* pathOut)
         allocator->vf10(local.m_string.m_data, handle & 0x3fffffff);
     }
 }
-}  // namespace fnv_00e2eae0
+}  // namespace fnv_getPath
 
 struct ExternalLinkPair
 {
@@ -1241,7 +1248,7 @@ struct ExternalLinkHandle : hkResourceHandle
 
 // Appends a new ExternalLinkPair with the given memberName and externalId to the references array, growing capacity if needed.
 // @fnv 0x00e2e040
-// src: HAVOK_SRC 0x00e2e040
+// src: XBOX_RETAIL_PDB 0x00e2e040
 // pdb: hkMemoryResourceHandle::addExternalLink | hkResourceHandle.obj | retail, upstream name already matches, high
 // pdb params: memberName, externalId
 void ExternalLinkHandle::hkMemoryResourceHandle_addExternalLink(const char* memberName, const char* externalId)
@@ -1260,47 +1267,47 @@ void ExternalLinkHandle::hkMemoryResourceHandle_addExternalLink(const char* memb
 }
 
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem) throw();
-struct ObjQ_e2e9e0
+struct hkMemoryResourceHandle_ObjQ
 {
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0c();
     virtual void v10();
-    virtual void FUN_00e2e9e0_v14(void* a);
+    virtual void hkMemoryResourceHandle_Construct_v14(void* a);
     virtual void v18();
     virtual void v1c();
-    virtual void FUN_00e2e9e0_v20(void* a, void* b);
+    virtual void hkMemoryResourceHandle_Construct_v20(void* a, void* b);
     unsigned short m_usMemSizeAndFlags;
     void* hkMemoryResourceHandle_ctor();
 };
-struct FUN_00e2ed00_class
+struct createResource_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    hkArray<ObjQ_e2e9e0*> unk10;
-    ObjQ_e2e9e0* hkMemoryResourceContainer_createResource(void* name, void* object, void* klass);
+    hkArray<hkMemoryResourceHandle_ObjQ*> unk10;
+    hkMemoryResourceHandle_ObjQ* hkMemoryResourceContainer_createResource(void* name, void* object, void* klass);
 };
-// Allocates an ObjQ_e2e9e0, initializes it with p0, p1, p2, and appends it to the hkArray<ObjQ_e2e9e0*> array at unk10.
+// Allocates an hkMemoryResourceHandle_ObjQ, initializes it with p0, p1, p2, and appends it to the hkArray<hkMemoryResourceHandle_ObjQ*> array at unk10.
 // @fnv 0x00e2ed00
-// src: HAVOK_SRC 0x00e2ed00
+// src: XBOX_RETAIL_PDB 0x00e2ed00
 // pdb: hkMemoryResourceContainer::createResource | hkResourceHandle.obj | retail, upstream name already matches, high
 // pdb params: name, object, klass
-ObjQ_e2e9e0* FUN_00e2ed00_class::hkMemoryResourceContainer_createResource(void* name, void* object, void* klass)
+hkMemoryResourceHandle_ObjQ* createResource_Class::hkMemoryResourceContainer_createResource(void* name, void* object, void* klass)
 {
-    ObjQ_e2e9e0* obj = (ObjQ_e2e9e0*)ResourceHeap(*hkMemoryRouter_getInstance()).AllocateMemoryBlock(0x1c);
+    hkMemoryResourceHandle_ObjQ* obj = (hkMemoryResourceHandle_ObjQ*)ResourceHeap(*hkMemoryRouter_getInstance()).AllocateMemoryBlock(0x1c);
     obj->m_usMemSizeAndFlags = 0x1c;
-    obj = (ObjQ_e2e9e0*)obj->hkMemoryResourceHandle_ctor();
-    obj->FUN_00e2e9e0_v14(name);
-    obj->FUN_00e2e9e0_v20(object, klass);
+    obj = (hkMemoryResourceHandle_ObjQ*)obj->hkMemoryResourceHandle_ctor();
+    obj->hkMemoryResourceHandle_Construct_v14(name);
+    obj->hkMemoryResourceHandle_Construct_v20(object, klass);
     ((hkReferencedObject*)obj)->addReference();
-    hkArray<ObjQ_e2e9e0*>* arr = &this->unk10;
+    hkArray<hkMemoryResourceHandle_ObjQ*>* arr = &this->unk10;
     hkMemoryRouter& audio2 = *hkMemoryRouter_getInstance();
     if (arr->m_iElementCount == (arr->m_iCapacityState & 0x3fffffff))
         ResizeAudioStream(audio2.m_heap, arr, 4);
-    ObjQ_e2e9e0** slot = arr->m_data + arr->m_iElementCount;
+    hkMemoryResourceHandle_ObjQ** slot = arr->m_data + arr->m_iElementCount;
     if (slot != 0)
     {
         ((hkReferencedObject*)obj)->addReference();

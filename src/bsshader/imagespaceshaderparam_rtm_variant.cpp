@@ -19,7 +19,7 @@ struct ImageSpaceVertexConstantsView
     float* _pf;
     void SetFloat4At(int aiIndex, float f0, float f1, float f2, float f3);
 };
-struct FUN_00b8a860_shell
+struct SetEntry_Class
 {
     char _pad[0x44];
     float* m_44;
@@ -160,7 +160,7 @@ struct ImageSpaceEffectFourTexturePass
 };
 
 // @fnv 0x00ba4270
-// src: COMMUNITY 0x00ba4270
+// src: XBOX_RETAIL_PDB 0x00ba4270
 // pdb: ImageSpaceEffectBlur::UpdateParams | ImageSpaceEffectBlur.obj | retail, upstream name already matches, high
 // pdb params: pParam
 // pdb locals: ioffset, pparam, iindex, interp, fwidth, iindex2, fheight, i

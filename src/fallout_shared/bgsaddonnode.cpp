@@ -34,13 +34,14 @@ public:
     unsigned char cFlags;
     unsigned char layoutPadding3[1];
 };
-extern unsigned int DAT_011c8054;
+extern unsigned int g_uiMasterParticleSystemCount;
 TESForm* GetFormByID(unsigned int formID);
 int __cdecl Warning(const char* format, ...);
 #include <malloc.h>
 #include <string.h>
 
 // @fnv 0x004f8c50
+// src: XBOX_RETAIL_PDB 0x004f8c50
 // pdb: BGSAddonNode::InitializeData | BGSAddonNode.obj | retail, vtable slot, high
 void BGSAddonNode::ResetFormData()
 {
@@ -50,6 +51,7 @@ void BGSAddonNode::ResetFormData()
 }
 
 // @fnv 0x004f8c90
+// src: XBOX_RETAIL_PDB 0x004f8c90
 // pdb: BGSAddonNode::InitItem | BGSAddonNode.obj | retail, string-set bridge, high
 // pdb locals: itempint
 void BGSAddonNode::InitItem()
@@ -70,6 +72,7 @@ void BGSAddonNode::InitItem()
 }
 
 // @fnv 0x004f8d50
+// src: XBOX_RETAIL_PDB 0x004f8d50
 // pdb: BGSAddonNode::Load | BGSAddonNode.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, isize, pdata, itempint
@@ -134,10 +137,10 @@ bool BGSAddonNode::Load(TESFile* apFile)
             apFile->GetChunkData(reinterpret_cast<char*>(this) + 0x58, 4);
             if (reinterpret_cast<TESFileAccessor_bgsaddonnode*>(apFile)->GetChunkData())
                 reinterpret_cast<AddonNodeData*>(reinterpret_cast<char*>(this) + 0x58)->BSEndian_Thunk();
-            if (FUN_00448bf0())
+            if (Skip())
             {
-                iMasterParticleSystemIndex = DAT_011c8054;
-                ++DAT_011c8054;
+                iMasterParticleSystemIndex = g_uiMasterParticleSystemCount;
+                ++g_uiMasterParticleSystemCount;
             }
             break;
         }
@@ -150,6 +153,7 @@ bool BGSAddonNode::Load(TESFile* apFile)
 }
 
 // @fnv 0x004f8b00
+// src: XBOX_RETAIL_PDB 0x004f8b00
 // pdb: BGSAddonNode::BGSAddonNode | BGSAddonNode.obj | retail, upstream name already matches, high
 BGSAddonNode::BGSAddonNode() : iIndex(-1)
 {
@@ -157,172 +161,175 @@ BGSAddonNode::BGSAddonNode() : iIndex(-1)
     ResetFormData();
 }
 
-extern NiFixedString* DAT_011c8058;
+extern NiFixedString* g_pAddonSoundHandleTag;
 
-// Allocates the "ASH" extra-data name and stores it in DAT_011c8058.
+// Allocates the "ASH" extra-data name and stores it in g_pAddonSoundHandleTag.
 // @fnv 0x004f92e0
-// src: XBOX_RETAIL_PDB 0x004f92e0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x004f92e0
 // pdb: BGSAddonNodeSoundHandleExtra::InitSDM | BGSAddonNode.obj | retail, call graph, high
 void __cdecl BGSAddonNodeSoundHandleExtra_InitSDM()
 {
-    DAT_011c8058 = ::new NiFixedString("ASH");
+    g_pAddonSoundHandleTag = ::new NiFixedString("ASH");
 }
 
 // @fnv 0x004f9230
 // src: XBOX_PDB 0x004f9230
 const NiFixedString& BGSAddonNodeSoundHandleExtra_Tag()
 {
-    return *DAT_011c8058;
+    return *g_pAddonSoundHandleTag;
 }
 
 void _Deallocate(void*);
-struct Proxy_004f8b90
+struct BGSAddonNode_Proxy
 {
-    void FUN_004f8bc0();
-    void* FUN_004f8b90(unsigned int);
+    void BGSAddonNode_View();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x004f8b90
+// src: EXE 0x004f8b90
 // pdb: BGSAddonNode::`scalar deleting destructor' | BGSAddonNode.obj | retail, vtable slot, high
-void* Proxy_004f8b90::FUN_004f8b90(unsigned int flags)
+void* BGSAddonNode_Proxy::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004f8bc0();
+    BGSAddonNode_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 void _delete(void*, unsigned int);
-// Calls FUN_004f9270, deletes this with size 24 when bit 0 of flags is set, and returns this.
+// Calls BGSAddonNodeSoundHandleExtra_Destruct, deletes this with size 24 when bit 0 of flags is set, and returns this.
 // @fnv 0x004f9240
+// src: EXE 0x004f9240
 // pdb: BGSAddonNodeSoundHandleExtra::`scalar deleting destructor' | BGSAddonNode.obj | debug, object-file run extension, low
-void* BGSAddonNodeSoundHandleExtra::FUN_004f9240(unsigned int flags)
+void* BGSAddonNodeSoundHandleExtra::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_004f9270();
+    this->BGSAddonNodeSoundHandleExtra_Destruct();
     if (flags & 1)
         _delete(this, 24);
     return this;
 }
 
-namespace fnv_004f9360 {
-// Calls FUN_004b9900(1) on DAT_011c8058 if it is non-null, then sets DAT_011c8058 to null.
+namespace fnv_KillSDM {
+// Calls NiFixedString_ScalarDtor_004b9900(1) on g_pAddonSoundHandleTag if it is non-null, then sets g_pAddonSoundHandleTag to null.
 // @fnv 0x004f9360
-// src: GUESS 0x004f9360 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x004f9360
 // pdb: BGSAddonNodeSoundHandleExtra::KillSDM | BGSAddonNode.obj | debug, call graph, medium
-void Object_UpdateFields_004f9360()
+void KillSDM()
 {
     NiFixedString* pName;
     {
-        NiFixedString* inner = DAT_011c8058;
+        NiFixedString* inner = g_pAddonSoundHandleTag;
         pName = inner;
         pName ? pName->NiFixedString_ScalarDtor(1) : 0;
     }
-    DAT_011c8058 = 0;
+    g_pAddonSoundHandleTag = 0;
 }
-}  // namespace fnv_004f9360
+}  // namespace fnv_KillSDM
 
-struct FUN_004fc940_cls
+struct GetCastSoundOrEffect_Class
 {
     char _pad[0x4C];
     EffectSetting* fld4C;
     void* GetCastSoundOrEffect();
 };
 // @fnv 0x004fc940
-void* FUN_004fc940_cls::GetCastSoundOrEffect()
+void* GetCastSoundOrEffect_Class::GetCastSoundOrEffect()
 {
     if (fld4C == 0 || ((TESForm*)this)->IsFormInitialized() == 0 || fld4C->GetCastSound() == 0)
         return fld4C;
     return fld4C->GetCastSound();
 }
 
-void TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void AddChunk_00485910(unsigned int, unsigned int);
 void AppendChunk(unsigned int, void*, unsigned int);
 bool TESForm_QEndianSwapOnSave();
-struct S_0048a520
+struct TESModelTextureSwap_View
 {
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct FUN_004855a0
+struct StartForm_Class
 {
     void M();
 };
-struct FUN_00485680
+struct CloseForm_Class
 {
     void M();
 };
-struct FUN_004f8fe0_shell : public BGSAddonNode
+struct Save_Class : public BGSAddonNode
 {
     void BGSAddonNode_SaveAlt();
 };
 // @fnv 0x004f8fe0
-// src: COMMUNITY 0x004f8fe0
+// src: XBOX_RETAIL_PDB 0x004f8fe0
 // pdb: BGSAddonNode::Save | BGSAddonNode.obj | retail, vtable slot, high
 // pdb locals: itempint
-void FUN_004f8fe0_shell::BGSAddonNode_SaveAlt()
+void Save_Class::BGSAddonNode_SaveAlt()
 {
-    reinterpret_cast<::FUN_004855a0*>(this)->M();
-    reinterpret_cast<S_0048a520*>(reinterpret_cast<char*>(this) + 0x30)
+    reinterpret_cast<::StartForm_Class*>(this)->M();
+    reinterpret_cast<TESModelTextureSwap_View*>(reinterpret_cast<char*>(this) + 0x30)
         ->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    TESForm_AddChunk_00485910(0x41544144, iIndex);
+    AddChunk_00485910(0x41544144, iIndex);
     if (pSound)
     {
         unsigned int itempint = pSound->TESForm::GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e53, itempint);
+        AddChunk_00485910(0x4d414e53, itempint);
     }
     if (TESForm_QEndianSwapOnSave())
         reinterpret_cast<AddonNodeData*>(reinterpret_cast<char*>(this) + 0x58)->BSEndian_Thunk();
     AppendChunk(0x4d414e44, reinterpret_cast<char*>(this) + 0x58, 4);
     if (TESForm_QEndianSwapOnSave())
         reinterpret_cast<AddonNodeData*>(reinterpret_cast<char*>(this) + 0x58)->BSEndian_Thunk();
-    reinterpret_cast<::FUN_00485680*>(this)->M();
+    reinterpret_cast<::CloseForm_Class*>(this)->M();
 }
 
-extern "C" NiRTTI g_011c806c;
+extern "C" NiRTTI BGSAddonNodeSoundHandleExtra_ms_RTTI;
 
 // @fnv 0x004f9220
 const NiRTTI* BGSAddonNodeSoundHandleExtra::GetRTTI() const
 {
-    return &g_011c806c;
+    return &BGSAddonNodeSoundHandleExtra_ms_RTTI;
 }
 
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
-struct FUN_004f90a0_shell : BGSAddonNode
+struct Copy_Class : BGSAddonNode
 {
     void CopyFromAddonNode(TESForm* apCopy);
 };
 // @fnv 0x004f90a0
+// src: XBOX_RETAIL_PDB 0x004f90a0
 // pdb: BGSAddonNode::Copy | BGSAddonNode.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void FUN_004f90a0_shell::CopyFromAddonNode(TESForm* apCopy)
+void Copy_Class::CopyFromAddonNode(TESForm* apCopy)
 {
     BGSAddonNode* pcopy = dynamic_cast<BGSAddonNode*>(apCopy);
     if (!pcopy)
         return;
-    ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents(pcopy);
+    ((Copy_Class_005e78f0*)this)->TESForm_CopyAllComponents(pcopy);
     *(unsigned int*)((char*)this + 0x50) = *(unsigned int*)((char*)pcopy + 0x50);
     *(TESSound**)((char*)this + 0x54) = *(TESSound**)((char*)pcopy + 0x54);
     memcpy((char*)this + 0x58, (char*)pcopy + 0x58, 4);
 }
 
-struct FUN_005e79a0_t
+struct Compare_Class
 {
     bool TESForm_CompareAllComponents(TESForm*);
 };
 
-struct FUN_004f9110_shell : BGSAddonNode
+struct Compare_Class_004f9110 : BGSAddonNode
 {
     bool BGSAddonNode_Compare(TESForm* apCompare);
 };
 
 // @fnv 0x004f9110
-// src: XBOX_PDB 0x004f9110
+// src: XBOX_RETAIL_PDB 0x004f9110
 // pdb: BGSAddonNode::Compare | BGSAddonNode.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool FUN_004f9110_shell::BGSAddonNode_Compare(TESForm* apCompare)
+bool Compare_Class_004f9110::BGSAddonNode_Compare(TESForm* apCompare)
 {
     BGSAddonNode* pcomp;
 
@@ -330,7 +337,7 @@ bool FUN_004f9110_shell::BGSAddonNode_Compare(TESForm* apCompare)
     if (!pcomp)
         return true;
 
-    if (reinterpret_cast<FUN_005e79a0_t*>(this)->TESForm_CompareAllComponents(pcomp))
+    if (reinterpret_cast<Compare_Class*>(this)->TESForm_CompareAllComponents(pcomp))
         return true;
 
     if (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x50) !=
@@ -350,6 +357,7 @@ bool FUN_004f9110_shell::BGSAddonNode_Compare(TESForm* apCompare)
 
 // Clears the sound handle before the member and base destructors run.
 // @fnv 0x004f9270
+// src: XBOX_DEBUG_PDB 0x004f9270
 // pdb: BGSAddonNodeSoundHandleExtra::~BGSAddonNodeSoundHandleExtra | BGSAddonNode.obj | debug, upstream name already matches, high
 BGSAddonNodeSoundHandleExtra::~BGSAddonNodeSoundHandleExtra()
 {
@@ -358,16 +366,17 @@ BGSAddonNodeSoundHandleExtra::~BGSAddonNodeSoundHandleExtra()
 
 extern TESDataHandler* g_dataHandler;
 
-class FUN_004f8bc0 : public TESBoundObject, public TESModelTextureSwap
+class BGSAddonNode_View : public TESBoundObject, public TESModelTextureSwap
 {
   public:
-    virtual ~FUN_004f8bc0();
+    virtual ~BGSAddonNode_View();
 };
 
 // Destructor that, when g_dataHandler is set, passes this object to TESDataHandler::RemoveAddonNode as a BGSAddonNode.
 // @fnv 0x004f8bc0
+// src: XBOX_DEBUG_PDB 0x004f8bc0
 // pdb: BGSAddonNode::~BGSAddonNode | BGSAddonNode.obj | debug, object-file gap fill, medium
-FUN_004f8bc0::~FUN_004f8bc0()
+BGSAddonNode_View::~BGSAddonNode_View()
 {
     if (g_dataHandler)
     {
@@ -376,6 +385,7 @@ FUN_004f8bc0::~FUN_004f8bc0()
 }
 
 // @fnv 0x004f91b0
+// src: XBOX_RETAIL_PDB 0x004f91b0
 // pdb: BGSAddonNodeSoundHandleExtra::BGSAddonNodeSoundHandleExtra | BGSAddonNode.obj | retail, upstream name already matches, high
 BGSAddonNodeSoundHandleExtra::BGSAddonNodeSoundHandleExtra() : NiExtraData(BGSAddonNodeSoundHandleExtra_Tag())
 {}

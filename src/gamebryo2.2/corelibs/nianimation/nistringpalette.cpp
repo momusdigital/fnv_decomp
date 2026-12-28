@@ -6,20 +6,20 @@
 #include "../../../../include/NiBinaryStream.h"
 #include "../../../../include/NiStream.h"
 
-extern "C" void* g_011f3f30;
+extern "C" void* g_kNiStringPaletteRTTI;
 
-// Returns the address of the global g_011f3f30.
+// Returns the address of the global g_kNiStringPaletteRTTI.
 // @fnv 0x00a47140
 // src: COMMUNITY 0x00a47140
 void* __cdecl NiStringPalette_GetRTTI()
 {
-    return &g_011f3f30;
+    return &g_kNiStringPaletteRTTI;
 }
 
 void __cdecl _NiFreeAlias(void*);
 void __cdecl _delete(void*, unsigned int);
-extern int DAT_0109832c;
-struct S_00a47190 : NiObject
+extern int NiStringPalette_vtable;
+struct DestroyAndFree_Class : NiObject
 {
     void* m_08;
     int m_0C;
@@ -29,10 +29,10 @@ struct S_00a47190 : NiObject
 // Frees m_08, destroys the NiRefObject base, and deletes this with size 0x14 when flag bit 0 is set.
 // @fnv 0x00a47190
 // pdb: NiStringPalette::`scalar deleting destructor' | NiStringPalette.obj | retail, object-file gap fill, high
-void* S_00a47190::DestroyAndFree(unsigned int auiFlags)
+void* DestroyAndFree_Class::DestroyAndFree(unsigned int auiFlags)
 {
     void* p = m_08;
-    *(void**)this = (void*)&DAT_0109832c;
+    *(void**)this = (void*)&NiStringPalette_vtable;
     _NiFreeAlias(p);
     this->NiRefObject::~NiRefObject();
     if (auiFlags & 1)
@@ -55,7 +55,7 @@ inline NiBinaryStream& NiStream::Istr()
 }
 // Reads uiNumEls bytes into pValue through the stream's input reader and advances the input position by the bytes read.
 // @fnv 0x00a471d0
-// src: XBOX_PDB 0x00a471d0
+// src: XBOX_RETAIL_PDB 0x00a471d0
 // pdb: NiStreamLoadBinary<char> | NiStringPalette.obj | retail, call graph (shared callers), high
 // pdb params: binstream, value, uiNumEls
 void NiStreamLoadBinary_char(NiStream* kStream, unsigned char* pValue, unsigned int uiNumEls)
@@ -90,7 +90,7 @@ template <class T> inline void SerializeValue(NiStream& kStream, const T* pkValu
 {
     WriteBinaryArray(*kStream.GetBinaryStream(), pkValue, uiNumEls);
 }
-struct S_00a47210 : NiObject
+struct WriteToStream_Class : NiObject
 {
     char* m_pcData;
     int unk0C;
@@ -103,7 +103,7 @@ struct S_00a47210 : NiObject
 // pdb note: debug build links it to NiStringPalette::NiStringPalette
 // pdb params: kStream
 // pdb locals: uiStreamedSize
-void S_00a47210::WriteToStream(NiStream& kStream)
+void WriteToStream_Class::WriteToStream(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
     unsigned int uiSize = m_uiSize;
@@ -113,18 +113,18 @@ void S_00a47210::WriteToStream(NiStream& kStream)
     SerializeValue(kStream, m_uiSize);
 }
 
-struct S_00a470c0 : S_00a47190
+struct NiStringPalette : DestroyAndFree_Class
 {
-    bool NiStringPalette_IsEqual(S_00a470c0* pkObject);
+    bool NiStringPalette_IsEqual(NiStringPalette* pkObject);
 };
 
 // Compares this object with another: checks the base comparison, matching m_0C and m_10, then byte-compares m_0C bytes at m_08; returns true if all match.
 // @fnv 0x00a470c0
-// src: GAMEBRYO_LIB 0x00a470c0
+// src: XBOX_RETAIL_PDB 0x00a470c0
 // pdb: NiStringPalette::IsEqual | NiStringPalette.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool S_00a470c0::NiStringPalette_IsEqual(S_00a470c0* pkObject)
+bool NiStringPalette::NiStringPalette_IsEqual(NiStringPalette* pkObject)
 {
     if (IsSameAs(pkObject) && pkObject->m_0C == m_0C && pkObject->m_10 == m_10)
     {
@@ -160,36 +160,36 @@ fail:
     return false;
 }
 
-struct S_00a47150_Obj : NiObject
+struct NiStringPalette_View : NiObject
 {
     void* m_08;
     int m_0C;
     int m_10;
-    S_00a47150_Obj() throw()
+    NiStringPalette_View() throw()
     {
         m_08 = 0;
         m_0C = 0;
         m_10 = 0;
     }
-    virtual ~S_00a47150_Obj() throw();
+    virtual ~NiStringPalette_View() throw();
 };
-// Allocates and constructs a new S_00a47150_Obj via its operator new and returns the pointer.
+// Allocates and constructs a new NiStringPalette_View via its operator new and returns the pointer.
 // @fnv 0x00a47150
-// src: EXE 0x00a47150
+// src: XBOX_RETAIL_PDB 0x00a47150
 // pdb: NiStringPalette::CreateObject | NiStringPalette.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
-S_00a47150_Obj* __cdecl NiStringPalette_CreateObject()
+NiStringPalette_View* __cdecl NiStringPalette_CreateObject()
 {
-    return new S_00a47150_Obj;
+    return new NiStringPalette_View;
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+void* __cdecl NiMalloc_00aa1070(unsigned int size);
 __forceinline void NiBinaryStream::ReadComp(void* data, unsigned int byteCount, unsigned int componentSize)
 {
     unsigned int elementSize = componentSize;
     BinaryRead(data, byteCount, &elementSize, 1);
 }
-class FUN_00a472b0_cls : public NiObject
+class ReadFromStream_Class : public NiObject
 {
   public:
     void* m_pBuf08;
@@ -200,13 +200,13 @@ class FUN_00a472b0_cls : public NiObject
 // @fnv 0x00a472b0
 // pdb: NiStringPalette::LoadBinary | NiStringPalette.obj | retail, object-file run extension, low
 // pdb params: kStream
-void FUN_00a472b0_cls::ReadFromStream(NiStream* stream)
+void ReadFromStream_Class::ReadFromStream(NiStream* stream)
 {
     NiObject::LoadBinary(*stream);
     stream->Istr().ReadComp(&m_uiCount0C, 4, 4);
     if (m_uiCount0C > 0)
     {
-        m_pBuf08 = _NiMalloc_00aa1070(m_uiCount0C);
+        m_pBuf08 = NiMalloc_00aa1070(m_uiCount0C);
         stream->Istr().ReadComp(m_pBuf08, m_uiCount0C, 1);
     }
     stream->Istr().ReadComp(&m_uiExtra10, 4, 4);

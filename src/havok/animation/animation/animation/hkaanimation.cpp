@@ -16,10 +16,10 @@ typedef unsigned int hkUint32;
 void __stdcall nullsub_85(int)
 {}
 
-struct FUN_00cb0c30_s
+struct CopyFrom_Class
 {
     char* m_pcString;
-    void UpdateState_00cb0c30(const FUN_00cb0c30_s& kOther) throw();
+    void CopyFrom_00cb0c30(const CopyFrom_Class& kOther) throw();
 };
 // pdb: class hkaAnnotationTrack, size 0x10, 2 members
 class hkaAnnotationTrack
@@ -28,12 +28,12 @@ class hkaAnnotationTrack
     struct Annotation
     {
         hkReal m_time; // src: XBOX_RETAIL_PDB +0x0 (old: m_uiCommandId)
-        FUN_00cb0c30_s m_text; // src: XBOX_RETAIL_PDB +0x4 (old: m_pText)
+        CopyFrom_Class m_text; // src: XBOX_RETAIL_PDB +0x4 (old: m_pText)
 
         Annotation& operator=(const Annotation& kOther)
         {
             m_time = kOther.m_time;
-            m_text.UpdateState_00cb0c30(kOther.m_text);
+            m_text.CopyFrom_00cb0c30(kOther.m_text);
             return *this;
         }
     };
@@ -41,7 +41,7 @@ class hkaAnnotationTrack
     ~hkaAnnotationTrack();
     hkaAnnotationTrack& operator=(const hkaAnnotationTrack& other);
 
-    FUN_00cb0c30_s m_trackName; // src: XBOX_RETAIL_PDB +0x0 (old: m_kTrackName)
+    CopyFrom_Class m_trackName; // src: XBOX_RETAIL_PDB +0x0 (old: m_kTrackName)
     hkArray<Annotation> m_annotations; // src: XBOX_RETAIL_PDB +0x4 (old: m_kAnnotations)
 };
 class hkaAnimatedReferenceFrame;
@@ -89,6 +89,7 @@ class LocalhkaAnimation : public hkReferencedObject
 static const double kNegOne = -3.402820018375656e+38;
 
 // @fnv 0x00e2f280
+// src: XBOX_RETAIL_PDB 0x00e2f280
 // pdb: hkaAnimation::getNumAnnotations | hkaAnimation.obj | retail, vtable slot, high
 // pdb params: startTime, deltaTime
 int LocalhkaAnimation::CountAnnotationsInRange(float startTime, float deltaTime)
@@ -181,6 +182,7 @@ LocalhkaAnimation::LocalhkaAnimation(const LocalhkaAnimation& other) throw()
 }
 
 // @fnv 0x00e2f3e0
+// src: XBOX_RETAIL_PDB 0x00e2f3e0
 // pdb: hkaAnimation::getAnnotations | hkaAnimation.obj | retail, vtable slot, high
 // pdb params: startTime, deltaTime, annotations, maxNumAnnotations
 hkUint32 LocalhkaAnimation::GetAnnotationsInRange(hkReal startTime, hkReal deltaTime,

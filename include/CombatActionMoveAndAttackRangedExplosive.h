@@ -11,8 +11,8 @@ class CombatActionMoveAndAttackRangedExplosive : public CombatActionAttackRanged
 public:
     CombatActionMoveAndAttackRangedExplosive(COMBAT_ACTION aeType);
 
-    void FUN_0097c470();
+    void RunBaseCombatActionStep();
     bool CombatActionMove_CanExecute(CombatController* apCombatController, CombatWorldStateArray* apWorldStateArray, int aiActionValue);
-    float GetCost_0097c4d0(CombatController* apCombatController, int aiActionValue);
+    float CombatActionMoveAndAttackRangedExplosive_GetCost(CombatController* apCombatController, int aiActionValue);
     void CombatActionActivateCombatItem_GetDebugText(char* apDebugText, unsigned int aiMaxLength, int aiActionValue);
 };

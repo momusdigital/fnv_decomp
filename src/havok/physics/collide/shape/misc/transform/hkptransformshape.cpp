@@ -34,15 +34,16 @@ inline hkpSingleShapeContainer::~hkpSingleShapeContainer()
 // AABB and projection overrides, SetTransform (0x00cf5950), and deletion helper.
 // Child at +0x14 and transform at +0x30 identify all former transform-shape views.
 
-extern const hkClass DAT_01268910;
+extern const hkClass hkpShapeClass;
 
 // @fnv 0x00cf58c0
+// src: XBOX_RETAIL_PDB 0x00cf58c0
 // pdb: hkpTransformShape::calcContentStatistics | hkpTransformShape.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void hkpTransformShape::calcContentStatistics(hkStatisticsCollector* collector, const hkClass* cls) const throw()
 {
     collector->beginObject("ChildShape", m_childShape.m_childShape, 0);
-    hkReferencedObject::calcContentStatistics(collector, &DAT_01268910);
+    hkReferencedObject::calcContentStatistics(collector, &hkpShapeClass);
 }
 
 // @fnv 0x00cf58f0
@@ -52,6 +53,7 @@ const hkpShapeContainer* hkpTransformShape::GetShapeContainer() const
 }
 
 // @fnv 0x00cf5900
+// src: XBOX_RETAIL_PDB 0x00cf5900
 // pdb: hkpTransformShape::calcSizeForSpu | hkpTransformShape.obj | retail, vtable slot, high
 // pdb params: input, spuBufferSizeLeft
 // pdb locals: assertBuf, ostr
@@ -82,8 +84,8 @@ hkpTransformShape* hkpTransformShape::DestroyAndMaybeFree(unsigned int flags) th
     return this;
 }
 
-extern int DAT_010cc41c;
-extern int DAT_010c6fd0;
+extern int hkpTransformShape_vtable;
+extern int hkpSingleShapeContainerD543_vtable;
 
 // @fnv 0x00cf5990
 // pdb: hkpTransformShape::~hkpTransformShape | hkpTransformShape.obj | debug, object-file run extension, low
@@ -92,8 +94,8 @@ int hkpTransformShape::Initialize(hkpShape* child, const hkTransform& transform)
     m_referenceCount = 1;
     m_userData = 0;
     *reinterpret_cast<unsigned int*>(&m_type) = 15;
-    *reinterpret_cast<void**>(this) = &DAT_010cc41c;
-    *reinterpret_cast<void**>(&m_childShape) = &DAT_010c6fd0;
+    *reinterpret_cast<void**>(this) = &hkpTransformShape_vtable;
+    *reinterpret_cast<void**>(&m_childShape) = &hkpSingleShapeContainerD543_vtable;
     m_childShape.m_childShape = child;
     child->addReference();
     SetTransform(transform);
@@ -101,6 +103,7 @@ int hkpTransformShape::Initialize(hkpShape* child, const hkTransform& transform)
 }
 
 // @fnv 0x00cf59e0
+// src: XBOX_RETAIL_PDB 0x00cf59e0
 // pdb: hkpTransformShape::getAabbImpl | hkpTransformShape.obj | retail, vtable slot, high
 // pdb params: localToWorld, tolerance, out
 // pdb locals: worldTshape
@@ -117,6 +120,7 @@ void hkpTransformShape::CalculateAabb(const hkTransform& localToWorld, float tol
 }
 
 // @fnv 0x00cf5a20
+// src: XBOX_RETAIL_PDB 0x00cf5a20
 // pdb: hkpTransformShape::getMaximumProjection | hkpTransformShape.obj | retail, upstream name already matches, high
 // pdb params: direction
 // pdb locals: localProjection, localDir

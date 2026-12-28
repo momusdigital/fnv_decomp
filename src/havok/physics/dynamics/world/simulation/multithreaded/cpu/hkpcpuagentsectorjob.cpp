@@ -7,23 +7,23 @@
 #include "../../../../../../../../include/hkVector4.h"
 #include <string.h>
 
-struct FUN_00d93330 {
+struct UpdateConstraint_Class {
     void __thiscall UpdateConstraint(int);
 };
 // @fnv 0x00d93330
-void __thiscall FUN_00d93330::UpdateConstraint(int v)
+void __thiscall UpdateConstraint_Class::UpdateConstraint(int v)
 {
     ++(*(int*)((char*)this + 0x18));
     *(int*)((char*)this + 0x1c) = v;
 }
 
-struct FUN_00d93340_StandIn {
+struct hkpDeferredConstraintOwner_removeConstraintFromCriticalLockedIsland_Class {
     void hkpDeferredConstraintOwner_removeConstraintFromCriticalLockedIsland(int);
 };
 
 // @fnv 0x00d93340
 // src: HAVOK_LIB 0x00d93340
-void __thiscall FUN_00d93340_StandIn::hkpDeferredConstraintOwner_removeConstraintFromCriticalLockedIsland(int a)
+void __thiscall hkpDeferredConstraintOwner_removeConstraintFromCriticalLockedIsland_Class::hkpDeferredConstraintOwner_removeConstraintFromCriticalLockedIsland(int a)
 {
     *(int*)((char*)this + 0x18) = *(int*)((char*)this + 0x18) - 1;
     *(int*)((char*)this + 0x1c) = a;
@@ -82,7 +82,7 @@ void SimulationIsland::SetFlags(Arg1Struct* a1, unsigned int uiFlags)
 #include <xmmintrin.h>
 #include <windows.h>
 extern "C" void _ReadWriteBarrier();
-extern "C" const char str_010cc54c[], str_010d3e28[], str_010cd440[], str_010d3e14[];
+extern "C" const char str_TtNarrowPhase[], str_EtNarrowPhase[], str_TtNarrowPhaseTOI[], str_EtNarrowPhaseTOI[];
 
 
 struct __declspec(align(16)) AlignedVector { float x, y, z, w; };
@@ -100,7 +100,7 @@ struct Context : Input {
     short field6e;
     void *field70;
     int field74, field78, field7c;
-    void FUN_00cfa7d0(const Input *);
+    void CopyConstructCollisionInput_Class(const Input *);
 };
 // 16-byte hkpPhysicsCommand slot of the per-thread hkpPhysicsCommandQueue (type byte, object, value, extra);
 // AddCommand/RemoveCommand below are its typed forms. Not the console-command Command.
@@ -111,7 +111,7 @@ struct CommandBuffer {
     void hkpFixedSizePhysicsCommandQueue_256_hkpFixedSizePhysicsCommandQueue_256();
     PhysicsCommand *end() { return (PhysicsCommand *)((char *)this + offset + size); }
 };
-extern int DAT_010d3df8, DAT_0102e388;
+extern int hkpDeferredConstraintOwner_vtable, hkBaseObject_vtable;
 struct AddCommand { char type; int object, critical; };
 struct RemoveCommand { char type; int object; };
 struct __declspec(align(16)) Owner {
@@ -228,8 +228,8 @@ struct MonitorRecord { const char *name; unsigned int time, field08; __forceinli
         time = stamp;
     } };
 struct Monitor { int field00; MonitorRecord *end; int field08; MonitorRecord *limit; };
-extern unsigned long DAT_0126835c;
-extern int DAT_01269200;
+extern unsigned long g_pMonitorStream_0126835c;
+extern int g_eOutOfMemoryState_01269200;
 __forceinline void profile(const char *name, unsigned long tlsIndex) {
     Monitor *m = (Monitor *)TlsGetValue(tlsIndex);
     MonitorRecord *p = m->end;
@@ -256,7 +256,7 @@ __forceinline void storeResults(Statistics *s, Owner &owner) {
     }
 }
 // @fnv 0x00d93380
-// src: COMMUNITY 0x00d93380
+// src: XBOX_RETAIL_PDB 0x00d93380
 // pdb: hkCpuAgentSectorJob | hkpCpuAgentSectorJob.obj | retail, upstream name already matches, high
 // pdb params: tl, jobQueue, nextJobOut
 // pdb locals: inputCopy, processOutput, constraintOwner, island, nextEntry, numSectors, assertBuf, ostr
@@ -267,11 +267,11 @@ int hkCpuAgentSectorJob(Globals *tl, Queue *jobQueue, Job *nextJobOut) {
     Context &context = *(Context *)contextStorage;
     (Input &)context = (Input &)tl->input;
     context.allocation = 0;
-    context.FUN_00cfa7d0(&tl->input);
+    context.CopyConstructCollisionInput_Class(&tl->input);
     memcpy(&context.time, &nextJobOut->time, sizeof(context.time));
     Owner owner;
     owner.references = 1;
-    owner.dispatch = &DAT_010d3df8;
+    owner.dispatch = &hkpDeferredConstraintOwner_vtable;
     owner.commands.hkpFixedSizePhysicsCommandQueue_256_hkpFixedSizePhysicsCommandQueue_256();
     Output output;
     output.toi.time = 3.402820018375656e38f;
@@ -282,7 +282,7 @@ int hkCpuAgentSectorJob(Globals *tl, Queue *jobQueue, Job *nextJobOut) {
     if (nextJobOut->type == 13) {
         {
         Island *island = nextJobOut->island; work.savedIsland = island;
-        profile(str_010cc54c, DAT_0126835c);
+        profile(str_TtNarrowPhase, g_pMonitorStream_0126835c);
         int num = nextJobOut->count;
         int index = nextJobOut->sector;
         int remaining = num - 1;
@@ -305,7 +305,7 @@ int hkCpuAgentSectorJob(Globals *tl, Queue *jobQueue, Job *nextJobOut) {
             if (output.toi.time != 3.402820018375656e38) physics->hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock(&output, current, &physics->toiQueue);
             owner.flush();
             current = next; next = prefetched;
-            if (DAT_01269200 == 1) break;
+            if (g_eOutOfMemoryState_01269200 == 1) break;
             if (prefetched) {
                 ++prefetched;
                 if ((char *)prefetched >= end) {
@@ -333,9 +333,9 @@ int hkCpuAgentSectorJob(Globals *tl, Queue *jobQueue, Job *nextJobOut) {
             }
         } else storeResults(nextJobOut->batch->results[nextJobOut->index], owner);
         }
-        profile(str_010d3e28, DAT_0126835c);
+        profile(str_EtNarrowPhase, g_pMonitorStream_0126835c);
     } else {
-        profile(str_010cd440, DAT_0126835c);
+        profile(str_TtNarrowPhaseTOI, g_pMonitorStream_0126835c);
         int start = nextJobOut->stride * (unsigned short)nextJobOut->index;
         for (work.i = 0; work.i < nextJobOut->count; ++work.i) {
             Entry *entry = nextJobOut->entries[start + work.i];
@@ -352,13 +352,13 @@ int hkCpuAgentSectorJob(Globals *tl, Queue *jobQueue, Job *nextJobOut) {
             if (output.end != output.contacts) entry->manager->process(entry->bodyA, entry->bodyB, &context, &output);
             if (output.toi.time != 3.402820018375656e38) tl->physics->hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock(&output, entry, &tl->physics->toiQueue);
             owner.flush();
-            if (DAT_01269200 == 1) break;
+            if (g_eOutOfMemoryState_01269200 == 1) break;
         }
         storeResults(nextJobOut->batch->results[nextJobOut->index], owner);
-        profile(str_010d3e14, DAT_0126835c);
+        profile(str_EtNarrowPhaseTOI, g_pMonitorStream_0126835c);
     }
     int result = jobQueue->ProcessCallback(nextJobOut, nextJobOut, 0);
-    owner.dispatch = &DAT_0102e388;
+    owner.dispatch = &hkBaseObject_vtable;
     if (context.allocation) { Memory *m = hkMemoryRouter_getInstance(); Allocator *a = m->allocator; a->release(context.allocation, 512); }
     return result;
 }

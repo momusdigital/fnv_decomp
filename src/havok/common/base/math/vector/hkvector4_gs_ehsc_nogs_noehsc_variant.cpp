@@ -10,7 +10,7 @@
 #include <math.h>
 
 extern "C" double fabs(double x);
-extern const double DAT_01012070;
+extern const double g_maxLen_01012070;
 
 // hkVector4.h omits the finite/normalization methods at 0x00c7f4e0..0x00c7f5b0; spell out their ABI here.
 // This pointer aggregate keeps the hkBool return buffer on the stack while __fastcall passes hkVector4 in ECX.
@@ -34,7 +34,7 @@ hkBool* __fastcall VectorIsNormalized3(const hkVector4* vector, VectorBoolResult
         len = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xaa), len);
         float lenSq;
         _mm_store_ss(&lenSq, len);
-        float lenZero = (float)(lenSq - DAT_01012070);
+        float lenZero = (float)(lenSq - g_maxLen_01012070);
         hkBool normalized = (float)fabs(lenZero) < eps;
         hkBool* const out = result.value;
         *out = normalized;
@@ -57,7 +57,7 @@ hkBool* __fastcall VectorIsNormalized4(const hkVector4* vector, VectorBoolResult
         __m128 len = _mm_add_ps(_mm_shuffle_ps(sum, sum, 0xb1), sum);
         float lenSq;
         _mm_store_ss(&lenSq, len);
-        float lenZero = (float)(lenSq - DAT_01012070);
+        float lenZero = (float)(lenSq - g_maxLen_01012070);
         hkBool normalized = (float)fabs(lenZero) < eps;
         hkBool* const out = result.value;
         *out = normalized;

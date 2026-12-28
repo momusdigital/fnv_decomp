@@ -76,9 +76,9 @@ void __stdcall CopyStridedElements(char* apDest, char* src, unsigned int stride,
 
 void* __cdecl _memmove(void*, const void*, unsigned int);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-struct VTBL_00e8c0d0 { char _pad[0x30]; int (__stdcall *fn)(void*); };
-struct OBJ_00e8c0d0 { VTBL_00e8c0d0* v; };
-struct S_00e8c0d0
+struct CopyAndRelease_VTBL { char _pad[0x30]; int (__stdcall *fn)(void*); };
+struct CopyAndRelease_Class { CopyAndRelease_VTBL* v; };
+struct NiXenonVertexBufferManager
 {
     char _pad0[0x40];
     void* m_src;
@@ -90,17 +90,17 @@ struct S_00e8c0d0
     bool CopyAndRelease(void* p);
 };
 // @fnv 0x00e8c0d0
-bool S_00e8c0d0::CopyAndRelease(void* apObj)
+bool NiXenonVertexBufferManager::CopyAndRelease(void* apObj)
 {
     _memmove(m_dst, m_src, m_iElementCount);
     m_dst = 0;
     m_iElementCount = 0;
     LeaveCriticalSection(m_cs);
-    OBJ_00e8c0d0* o = (OBJ_00e8c0d0*)apObj;
+    CopyAndRelease_Class* o = (CopyAndRelease_Class*)apObj;
     return o->v->fn(apObj) >= 0;
 }
 
-extern unsigned int DAT_011bf558;
+extern unsigned int g_uiTextureStageSlotCount;
 
 // @fnv 0x00e8c120
 // src: COMMUNITY 0x00e8c120
@@ -136,8 +136,8 @@ void __stdcall NiDX9VertexBufferManager_GenerateVertexParameters(NiGeometryData*
     unsigned int n = p1->m_usDataFlags & 1;
     if (n == 0) {
         n = 1;
-    } else if (n > DAT_011bf558) {
-        n = DAT_011bf558;
+    } else if (n > g_uiTextureStageSlotCount) {
+        n = g_uiTextureStageSlotCount;
     }
     if (n != 0) {
         *flags |= n << 8;
@@ -146,7 +146,7 @@ void __stdcall NiDX9VertexBufferManager_GenerateVertexParameters(NiGeometryData*
     }
 }
 
-struct Holder_e8bff0 {
+struct NiDX9VertexBufferManager_LockVB_Holder {
     virtual void __stdcall slot00() = 0;
     virtual void __stdcall slot04() = 0;
     virtual void __stdcall slot08() = 0;
@@ -161,20 +161,20 @@ struct Holder_e8bff0 {
     virtual int __stdcall read(unsigned int type, unsigned int length, unsigned int* out, unsigned int flags) = 0;
 };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
-void __cdecl _NiFree_00aa10f0(void* p);
-void* __cdecl _NiMalloc_00aa1070(unsigned int n);
-void __cdecl FUN_00ec44d0(void* p, unsigned int out, unsigned int n);
-struct Owner_e8bff0 {
+void __cdecl NiFree_00aa10f0(void* p);
+void* __cdecl NiMalloc_00aa1070(unsigned int n);
+void __cdecl _memmove_00ec44d0(void* p, unsigned int out, unsigned int n);
+struct NiDX9VertexBufferManager_LockVB_Owner {
     void*& Data() { return *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x40); }
     unsigned int& Capacity() { return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x44); }
     unsigned int& Offset() { return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x48); }
     unsigned int& Size() { return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x4c); }
     void* CriticalSection() { return reinterpret_cast<char*>(this) + 0x80; }
-    void* NiDX9VertexBufferManager_LockVB(Holder_e8bff0* source, unsigned int type, unsigned int length, unsigned int flags);
+    void* NiDX9VertexBufferManager_LockVB(NiDX9VertexBufferManager_LockVB_Holder* source, unsigned int type, unsigned int length, unsigned int flags);
 };
 // @fnv 0x00e8bff0
 // src: COMMUNITY 0x00e8bff0
-void* Owner_e8bff0::NiDX9VertexBufferManager_LockVB(Holder_e8bff0* source, unsigned int type, unsigned int length, unsigned int flags) {
+void* NiDX9VertexBufferManager_LockVB_Owner::NiDX9VertexBufferManager_LockVB(NiDX9VertexBufferManager_LockVB_Holder* source, unsigned int type, unsigned int length, unsigned int flags) {
     unsigned int out = 0;
     if (source->read(type, length, &out, flags) < 0)
         return 0;
@@ -182,12 +182,12 @@ void* Owner_e8bff0::NiDX9VertexBufferManager_LockVB(Holder_e8bff0* source, unsig
     Offset() = out;
     Size() = length;
     if (Capacity() < length) {
-        _NiFree_00aa10f0(Data());
-        Data() = _NiMalloc_00aa1070(length);
+        NiFree_00aa10f0(Data());
+        Data() = NiMalloc_00aa1070(length);
         Capacity() = length;
     }
     if ((flags & 0x3000) == 0)
-        FUN_00ec44d0(Data(), out, length);
+        _memmove_00ec44d0(Data(), out, length);
     return Data();
 }
 
@@ -215,12 +215,12 @@ struct VertexRecord {
     VertexBuffer* buffer;
     unsigned int offset, flags, size;
 };
-struct C_00e8f010 {
+struct SetSingleStream_Class {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     unsigned int count;
     unsigned int* strides;
     VertexRecord** records;
-    void FUN_00e8f010(int);
+    void SetSingleStream(int);
 };
 struct Class87d40 { void ForwardActorBaseData(void*, int, int, int, int, int); };
 struct CriticalSection { unsigned int debug, lock, recursion, owner, semaphore, spin; };
@@ -260,7 +260,7 @@ struct Renderer {
     unsigned int unk7c;
     CriticalSection criticalSection;
     void NiDX9VertexBufferManager_GenerateVertexParameters(NiGeometryData*, void*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*, unsigned int*);
-    bool NiDX9VertexBufferManager_AllocateBufferSpace(C_00e8f010*, unsigned int);
+    bool NiDX9VertexBufferManager_AllocateBufferSpace(SetSingleStream_Class*, unsigned int);
     char* NiDX9VertexBufferManager_LockVB(VertexBuffer*, unsigned int, unsigned int, unsigned int);
     void CopyStridedElements(char*, char*, unsigned int, unsigned int, unsigned int);
     VertexRecord* NiDX9VertexBufferManager_PackUntransformedVB(NiGeometryData*, Class87d40*, unsigned int, VertexRecord*, char*);
@@ -283,14 +283,14 @@ VertexRecord* Renderer::NiDX9VertexBufferManager_PackUntransformedVB(NiGeometryD
     NiPoint3* positions = data->m_pkVertex;
     NiPoint3* normals = data->m_pkNormal;
     NiColorA* colors = data->m_pkColor;
-    unsigned int maxTextures = DAT_011bf558;
+    unsigned int maxTextures = g_uiTextureStageSlotCount;
     unsigned int textureCount = data->m_usDataFlags & 1;
     if (textureCount > maxTextures) textureCount = maxTextures;
     unsigned int fvf = 0, stride = 0;
     unsigned int positionOffset, normalOffset, colorOffset, textureOffset, unusedOffset;
     NiDX9VertexBufferManager_GenerateVertexParameters(data, 0, &fvf, &stride, &positionOffset, &unusedOffset, &normalOffset, &colorOffset, &textureOffset);
-    C_00e8f010* bufferData = static_cast<C_00e8f010*>(data->m_pkBuffData);
-    bufferData->FUN_00e8f010(fvf);
+    SetSingleStream_Class* bufferData = static_cast<SetSingleStream_Class*>(data->m_pkBuffData);
+    bufferData->SetSingleStream(fvf);
     if (bufferData->count > 0) bufferData->strides[0] = stride;
     bool unlock = true;
     if (destination) {

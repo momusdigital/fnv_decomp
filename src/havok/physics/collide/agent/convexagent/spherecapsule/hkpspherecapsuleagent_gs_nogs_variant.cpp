@@ -5,42 +5,42 @@
 
 // src/havok/physics/collide/agent/convexagent/spherecapsule/hkpspherecapsuleagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spherecapsule/hkpspherecapsuleagent.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct S_00d3ef70_CdBody;
-struct S_00d3ef70_Input;
-struct S_00d3ef70_Agent;
-struct S_00d3ef70_Collector;
-typedef S_00d3ef70_Agent* (*S_00d3ef70_CreateFunc)(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&,
-                                                   const S_00d3ef70_Input&, void*);
-typedef void (*S_00d3ef70_GetPenetrationsFunc)(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&,
-                                               const S_00d3ef70_Input&, S_00d3ef70_Collector&);
-typedef void (*S_00d3ef70_GetClosestPointsFunc)(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&,
-                                                const S_00d3ef70_Input&, S_00d3ef70_Collector&);
-typedef void (*S_00d3ef70_LinearCastFunc)(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&,
-                                          S_00d3ef70_Collector&, S_00d3ef70_Collector*);
-struct S_00d3ef70_AgentFuncs
+struct hkpSphereCapsuleAgent_CdBody;
+struct hkpSphereCapsuleAgent_Input;
+struct hkpSphereCapsuleAgent_Agent;
+struct hkpSphereCapsuleAgent_Collector;
+typedef hkpSphereCapsuleAgent_Agent* (*registerAgent_CreateFunc)(const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_CdBody&,
+                                                   const hkpSphereCapsuleAgent_Input&, void*);
+typedef void (*registerAgent_GetPenetrationsFunc)(const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_CdBody&,
+                                               const hkpSphereCapsuleAgent_Input&, hkpSphereCapsuleAgent_Collector&);
+typedef void (*registerAgent_GetClosestPointsFunc)(const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_CdBody&,
+                                                const hkpSphereCapsuleAgent_Input&, hkpSphereCapsuleAgent_Collector&);
+typedef void (*registerAgent_LinearCastFunc)(const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_Input&,
+                                          hkpSphereCapsuleAgent_Collector&, hkpSphereCapsuleAgent_Collector*);
+struct hkpSphereCapsuleAgent_AgentFuncs
 {
-    S_00d3ef70_CreateFunc m_pCreateFunc;
-    S_00d3ef70_GetPenetrationsFunc m_pQueryPenetrationsFunc;
-    S_00d3ef70_GetClosestPointsFunc m_getClosestPointsFunc;
-    S_00d3ef70_LinearCastFunc m_pLinearCastFunc;
+    registerAgent_CreateFunc m_pCreateFunc;
+    registerAgent_GetPenetrationsFunc m_pQueryPenetrationsFunc;
+    registerAgent_GetClosestPointsFunc m_getClosestPointsFunc;
+    registerAgent_LinearCastFunc m_pLinearCastFunc;
     bool m_bIsFlipped;
     bool m_bIsPredictive;
 };
-struct S_00d3ef70_Dispatcher
+struct hkpCollisionDispatcher_Dispatcher
 {
-    void registerCollisionAgent(S_00d3ef70_AgentFuncs& f, int typeA, int typeB);
+    void registerCollisionAgent(hkpSphereCapsuleAgent_AgentFuncs& f, int typeA, int typeB);
 };
-S_00d3ef70_Agent* hkpSphereCapsuleAgent_createCapsuleSphereAgent(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, void*);
-void Object_UpdateFields_00d3f040(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
-void Object_ProcessAndReturnValue_00d3f4c0(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
-void Object_UpdateFields_00d3ac80(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&,
-                  S_00d3ef70_Collector*);
-S_00d3ef70_Agent* hkMemoryRouter_getInstance_AllocateAndInitializeObject16(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, void*);
-void hkpSphereCapsuleAgent_staticGetPenetrations(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
-void FUN_00d3ebe0(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
-void Object_ProcessEntries_00daf8e0(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&,
-                  S_00d3ef70_Collector*);
-void hkpSphereCapsuleAgent_registerAgent(S_00d3ef70_Dispatcher* dispatcher);
+hkpSphereCapsuleAgent_Agent* hkpSphereCapsuleAgent_createCapsuleSphereAgent(const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_Input&, void*);
+void staticGetPenetrations(const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_Input&, hkpSphereCapsuleAgent_Collector&);
+void hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_staticGetClosestPoints(const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_Input&, hkpSphereCapsuleAgent_Collector&);
+void CapsuleTriangleLinearCast(const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_Input&, hkpSphereCapsuleAgent_Collector&,
+                  hkpSphereCapsuleAgent_Collector*);
+hkpSphereCapsuleAgent_Agent* hkMemoryRouter_getInstance_AllocateAndInitializeObject16(const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_Input&, void*);
+void hkpSphereCapsuleAgent_staticGetPenetrations(const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_Input&, hkpSphereCapsuleAgent_Collector&);
+void staticGetClosestPoints(const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_Input&, hkpSphereCapsuleAgent_Collector&);
+void D41FD0StaticLinearCast_00daf8e0(const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_CdBody&, const hkpSphereCapsuleAgent_Input&, hkpSphereCapsuleAgent_Collector&,
+                  hkpSphereCapsuleAgent_Collector*);
+void hkpSphereCapsuleAgent_registerAgent(hkpCollisionDispatcher_Dispatcher* dispatcher);
 class InnerCls
 {
   public:
@@ -66,7 +66,7 @@ inline void InnerCls::v5(unsigned short a, int b)
     a;
     b;
 }
-class FUN_00d3e2b0_cls
+class hkpSphereCapsuleAgent
 {
   public:
     virtual void v0(int a);
@@ -89,17 +89,17 @@ struct SmallRecord
     int m_i08;
     unsigned short m_w0C;
 };
-extern char DAT_010cf018[];
+extern char hkpSymmetricAgentLinearCast_VhkpSphereBoxAgent_vtable[];
 hkMemoryRouter* hkMemoryRouter_getInstance();
 void __cdecl hkpSphereCapsuleAgent_createCapsuleSphereAgent(int a, int b, int c, int d);
 void __cdecl hkpSphereCapsuleAgent_staticGetPenetrations(int a, int b, int c, int d);
 void __stdcall hkpSphereCapsuleAgent_getPenetrations(int a, int b, int c, int d);
-extern char DAT_010ce81c;
-struct FUN_00d3f040_tmp
+extern char hkpSymmetricAgentFlipBodyCollector_vtable;
+struct hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_tmp
 {
     const char* str;
     unsigned char flag;
     unsigned int value;
 };
-void __cdecl hkpSphereCapsuleAgent_staticGetPenetrations(unsigned int a, unsigned int b, unsigned int c, FUN_00d3f040_tmp* p);
-void __cdecl Object_UpdateFields_00d3f040(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int a3);
+void __cdecl hkpSphereCapsuleAgent_staticGetPenetrations(unsigned int a, unsigned int b, unsigned int c, hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_tmp* p);
+void __cdecl staticGetPenetrations(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int a3);

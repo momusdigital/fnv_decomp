@@ -6,7 +6,7 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 #include "PlayerCharacter.h"
 #include "../../../include/NiPoint3.h"
-struct FUN_00c6fd20_class
+struct bhkCharacterController_View
 {
     void* m_60c;
     int bhkCharacterController_GetSupportBody();
@@ -40,22 +40,22 @@ class ScalarValue
         return (_mm_shuffle_ps)(value, value, 0);
     }
 };
-extern const ::__m128 DAT_010c7160;
+extern const ::__m128 kFloat_0;
 inline ScalarValue operator-(const ScalarValue& b)
 {
-    return (_mm_sub_ss)(DAT_010c7160, b.Vector4f());
+    return (_mm_sub_ss)(kFloat_0, b.Vector4f());
 }
 // local form of hkVector4: 0x00c6f500 needs ScalarValue inline math and copy calls (shared extent 1263 vs 1302).
-struct __declspec(align(16)) ParticleVectorLocal_00c6f500
+struct __declspec(align(16)) bhkCharacterController_ParticleVectorLocal
 {
     ::__m128 value;
-    ParticleVectorLocal_00c6f500()
+    bhkCharacterController_ParticleVectorLocal()
     {}
-    ParticleVectorLocal_00c6f500(const ParticleVectorLocal_00c6f500& v) : value(v.value)
+    bhkCharacterController_ParticleVectorLocal(const bhkCharacterController_ParticleVectorLocal& v) : value(v.value)
     {}
-    ParticleVectorLocal_00c6f500(const ::__m128& v) : value(v)
+    bhkCharacterController_ParticleVectorLocal(const ::__m128& v) : value(v)
     {}
-    void operator=(const ParticleVectorLocal_00c6f500& v)
+    void operator=(const bhkCharacterController_ParticleVectorLocal& v)
     {
         value = v.value;
     }
@@ -67,7 +67,7 @@ struct __declspec(align(16)) ParticleVectorLocal_00c6f500
     {
         return reinterpret_cast<float*>(&value)[i];
     }
-    __forceinline ScalarValue Dot(const ParticleVectorLocal_00c6f500& v) const
+    __forceinline ScalarValue Dot(const bhkCharacterController_ParticleVectorLocal& v) const
     {
         ::__m128 product = (_mm_mul_ps)(value, v.value);
         ::__m128 first = (_mm_add_ss)((_mm_shuffle_ps)(product, product, 0x55), product);
@@ -112,23 +112,23 @@ struct __declspec(align(16)) ParticleVectorLocal_00c6f500
     {
         value = (_mm_mul_ps)(a.Broadcast(), value);
     }
-    __forceinline void Add(const ParticleVectorLocal_00c6f500& b)
+    __forceinline void Add(const bhkCharacterController_ParticleVectorLocal& b)
     {
         value = (_mm_add_ps)(value, b.value);
     }
-    __forceinline void Sub(const ParticleVectorLocal_00c6f500& b)
+    __forceinline void Sub(const bhkCharacterController_ParticleVectorLocal& b)
     {
         value = (_mm_sub_ps)(value, b.value);
     }
-    __forceinline void Cross(const ParticleVectorLocal_00c6f500& a, const ParticleVectorLocal_00c6f500& b)
+    __forceinline void Cross(const bhkCharacterController_ParticleVectorLocal& a, const bhkCharacterController_ParticleVectorLocal& b)
     {
         ::__m128 lhs = (_mm_mul_ps)((_mm_shuffle_ps)(a.value, a.value, 0xc9), (_mm_shuffle_ps)(b.value, b.value, 0xd2));
         ::__m128 rhs = (_mm_mul_ps)((_mm_shuffle_ps)(a.value, a.value, 0xd2), (_mm_shuffle_ps)(b.value, b.value, 0xc9));
         value = (_mm_sub_ps)(lhs, rhs);
     }
 };
-extern const double DAT_0102fc70, DAT_0109c9e0, DAT_01011588, DAT_0103c7c8, DAT_0101a6b0;
-extern const float DAT_01013ea4, DAT_0101df44;
+extern const double kDouble_20, kDouble_m0p25, kDouble_0p5_01011588, kDouble_0p05, b4225_kCompareConst;
+extern const float kFloat_0p01_01013ea4, kFloat_0p2_0101df44;
 struct __declspec(align(16)) Particle
 {
     unsigned int unk_000;
@@ -439,7 +439,7 @@ struct __declspec(align(16)) Particle
     unsigned int unk_4c4;
     unsigned int unk_4c8;
     unsigned int unk_4cc;
-    ParticleVectorLocal_00c6f500 localDirection;
+    bhkCharacterController_ParticleVectorLocal localDirection;
     unsigned int unk_4e0;
     unsigned int unk_4e4;
     unsigned int unk_4e8;
@@ -448,7 +448,7 @@ struct __declspec(align(16)) Particle
     unsigned int unk_4f4;
     unsigned int unk_4f8;
     unsigned int unk_4fc;
-    ParticleVectorLocal_00c6f500 modifier;
+    bhkCharacterController_ParticleVectorLocal modifier;
     unsigned int unk_510;
     unsigned int unk_514;
     unsigned int unk_518;
@@ -477,7 +477,7 @@ struct __declspec(align(16)) Particle
     unsigned int unk_574;
     unsigned int unk_578;
     unsigned int unk_57c;
-    ParticleVectorLocal_00c6f500 accumulatedImpulse;
+    bhkCharacterController_ParticleVectorLocal accumulatedImpulse;
     unsigned int impulseCount;
     unsigned int unk_594;
     unsigned int unk_598;
@@ -508,13 +508,13 @@ struct __declspec(align(16)) Particle
     unsigned int unk_5fc;
     unsigned int unk_600;
     unsigned int startFrame;
-    __forceinline void AddPush(const ParticleVectorLocal_00c6f500& delta)
+    __forceinline void AddPush(const bhkCharacterController_ParticleVectorLocal& delta)
     {
-        ParticleVectorLocal_00c6f500& sum = accumulatedImpulse;
+        bhkCharacterController_ParticleVectorLocal& sum = accumulatedImpulse;
         sum.Add(delta);
         ++impulseCount;
     }
-    const ParticleVectorLocal_00c6f500* bhkCharacterProxy_GethkPosition() const;
+    const bhkCharacterController_ParticleVectorLocal* bhkCharacterProxy_GethkPosition() const;
     void UpdateMaxVelocity(NiPoint3* direction, float timeStep);
     void UpdateLargestAbsoluteThreshold(float angle, float impactStrength);
 };
@@ -569,13 +569,13 @@ struct Source
     unsigned int unk_0b8;
     unsigned int unk_0bc;
     Particle* particle;
-    void FUN_00c90510();
-    void FUN_00c905b0();
-    const ParticleVectorLocal_00c6f500* hkpCharacterProxy_getLinearVelocity();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
+    const bhkCharacterController_ParticleVectorLocal* hkpCharacterProxy_getLinearVelocity();
 };
-extern void __cdecl FUN_00458620(NiPoint3* result, const ParticleVectorLocal_00c6f500* value);
+extern void __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3* result, const bhkCharacterController_ParticleVectorLocal* value);
 extern float __cdecl BSMIN(float fTargetUpperBound, float value);
-extern float __cdecl BSMAX_00404010(float fTargetUpperBound, float value);
+extern float __cdecl PrjMax_00404010(float fTargetUpperBound, float value);
 struct ParticleController
 {
     unsigned int unk_000;
@@ -983,15 +983,15 @@ struct ControllerPrefix
 };
 struct ControllerOwner : ControllerPrefix, ParticleController
 {
-    const ParticleVectorLocal_00c6f500* bhkCharacterProxy_GethkLinearVelocity() const;
+    const bhkCharacterController_ParticleVectorLocal* bhkCharacterProxy_GethkLinearVelocity() const;
 };
-extern const float DAT_01267bcc;
+extern const float GAME_TO_HAVOK_SCALE_01267bcc;
 __declspec(noinline) void Particle::UpdateMaxVelocity(NiPoint3* direction, float timeStep)
 {
-    ParticleVectorLocal_00c6f500 proposed;
-    proposed.At(0) = direction->x * DAT_01267bcc;
-    proposed.At(1) = direction->y * DAT_01267bcc;
-    proposed.At(2) = direction->z * DAT_01267bcc;
+    bhkCharacterController_ParticleVectorLocal proposed;
+    proposed.At(0) = direction->x * GAME_TO_HAVOK_SCALE_01267bcc;
+    proposed.At(1) = direction->y * GAME_TO_HAVOK_SCALE_01267bcc;
+    proposed.At(2) = direction->z * GAME_TO_HAVOK_SCALE_01267bcc;
     proposed.At(3) = 0.0f;
     proposed.Mul(1.0f / timeStep);
     if (float(proposed.LengthSq()) > float(modifier.LengthSq()))
@@ -1001,25 +1001,25 @@ __declspec(noinline) void Particle::UpdateMaxVelocity(NiPoint3* direction, float
     }
 }
 float __cdecl HK2NI(float);
-__declspec(noinline) void __cdecl FUN_00458620(NiPoint3* result, const ParticleVectorLocal_00c6f500* value)
+__declspec(noinline) void __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3* result, const bhkCharacterController_ParticleVectorLocal* value)
 {
     result->x = HK2NI(float(ScalarValue((_mm_load_ss)(&value->At(0)))));
     result->y = HK2NI(float(ScalarValue((_mm_load_ss)(&value->At(1)))));
     result->z = HK2NI(float(ScalarValue((_mm_load_ss)(&value->At(2)))));
 }
 // @fnv 0x00c6f500
-// src: COMMUNITY 0x00c6f500
+// src: XBOX_RETAIL_PDB 0x00c6f500
 // pdb: bhkCharacterController::characterInteractionCallback | bhkCharacterController.obj | retail, vtable slot, high
 // pdb params: __formal, apOtherProxy, arContact
 // pdb locals: mod, pcc, ip, isizeType, vel, flen, normal, velocity, fdor, toContact, freduce, headOnCheck, fheadOn, curDirection, fspeed, fscale, sideTest
 __declspec(noinline) void __fastcall bhkCharacterListener_characterInteractionCallback_0(ParticleController* self, void*, unsigned int mode, Source* source,
-                                                  const ParticleVectorLocal_00c6f500* transform)
+                                                  const bhkCharacterController_ParticleVectorLocal* transform)
 {
     ControllerOwner* owner;
     Particle* particle = source->particle;
-    source->FUN_00c90510();
+    source->hkReferencedObject_addReference();
     if (self->previousParticle)
-        self->previousParticle->FUN_00c905b0();
+        self->previousParticle->hkReferencedObject_removeReference();
     self->previousParticle = source;
     if (!particle)
         return;
@@ -1029,8 +1029,8 @@ __declspec(noinline) void __fastcall bhkCharacterListener_characterInteractionCa
         return;
     {
         NiPoint3 adjusted;
-        ParticleVectorLocal_00c6f500 ownVelocity = *source->hkpCharacterProxy_getLinearVelocity();
-        ParticleVectorLocal_00c6f500 normal = transform[1];
+        bhkCharacterController_ParticleVectorLocal ownVelocity = *source->hkpCharacterProxy_getLinearVelocity();
+        bhkCharacterController_ParticleVectorLocal normal = transform[1];
         normal.At(2) = 0.0f;
         if (float(normal.LengthSq()) > 0.0f)
             normal.Normalize();
@@ -1039,41 +1039,41 @@ __declspec(noinline) void __fastcall bhkCharacterListener_characterInteractionCa
         ownVelocity.At(2) = 0.0f;
         float speed = ownVelocity.Length();
         if (sizeFlag == 2)
-            speed += DAT_0102fc70;
-        speed *= DAT_0109c9e0;
+            speed += kDouble_20;
+        speed *= kDouble_m0p25;
         normal.Mul(speed);
-        FUN_00458620(&adjusted, &normal);
+        SetNiPoint3FromHkVector4_00458620(&adjusted, &normal);
         particle->AddPush(normal);
         particle->UpdateMaxVelocity(&adjusted, 0.01f);
     }
     if (!(particle->flags & 1u))
         return;
-    ParticleVectorLocal_00c6f500 separation = transform[0];
+    bhkCharacterController_ParticleVectorLocal separation = transform[0];
     separation.Sub(*particle->bhkCharacterProxy_GethkPosition());
     separation.At(2) = 0.0f;
-    ParticleVectorLocal_00c6f500 projection = particle->localDirection;
+    bhkCharacterController_ParticleVectorLocal projection = particle->localDirection;
     projection.At(2) = 0.0f;
     projection.Normalize();
     float along = separation.Dot(projection);
     projection.Mul(along);
-    float scale = float(projection.Length()) / (particle->lifetime * DAT_01011588) - DAT_0103c7c8;
-    ParticleVectorLocal_00c6f500 otherNormal = transform[1];
+    float scale = float(projection.Length()) / (particle->lifetime * kDouble_0p5_01011588) - kDouble_0p05;
+    bhkCharacterController_ParticleVectorLocal otherNormal = transform[1];
     otherNormal.At(2) = 0.0f;
     otherNormal.Normalize();
-    ParticleVectorLocal_00c6f500 current = *owner->bhkCharacterProxy_GethkLinearVelocity();
+    bhkCharacterController_ParticleVectorLocal current = *owner->bhkCharacterProxy_GethkLinearVelocity();
     current.At(2) = 0.0f;
     float angle = 0.0f;
     if (current.NormalizeNonzero())
         angle = -otherNormal.Dot(current);
     scale *= angle;
-    scale = BSMAX_00404010(0.0f, BSMIN(1.0f, scale));
+    scale = PrjMax_00404010(0.0f, BSMIN(1.0f, scale));
     if (scale > 0.0f)
     {
-        ParticleVectorLocal_00c6f500 side;
+        bhkCharacterController_ParticleVectorLocal side;
         side.Cross(separation, projection);
         if (side.At(2) > 0.0f)
-            scale *= DAT_0101a6b0;
+            scale *= b4225_kCompareConst;
         scale *= 2.0f;
-        particle->UpdateLargestAbsoluteThreshold(scale, DAT_0101df44);
+        particle->UpdateLargestAbsoluteThreshold(scale, kFloat_0p2_0101df44);
     }
 }

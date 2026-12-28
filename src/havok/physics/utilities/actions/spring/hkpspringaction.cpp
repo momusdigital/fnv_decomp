@@ -44,13 +44,13 @@ inline hkSimdReal hkVector4::length3() const
 
 // GetMonitorStream is 0x00c85750; the shared router stores its Havok heap allocator at +0x10.
 
-extern int g_unk01269168;
+extern int hkpBinaryActionClass;
 
 // @fnv 0x00cf4ef0
 // src: COMMUNITY 0x00cf4ef0
 int* __cdecl hkpBinaryAction_getClassType()
 {
-    return &g_unk01269168;
+    return &hkpBinaryActionClass;
 }
 
 void* __cdecl _fnv_zlib_memset(void* pvDst, int iValue, unsigned int uiNumBytes);
@@ -114,7 +114,7 @@ struct hkShape120D4F0
     }
 };
 
-class FUN_00d4f000
+class ConstructAndClearByteRange_Class
 {
   public:
     hkShape00D4F0 m_s00;
@@ -125,13 +125,14 @@ class FUN_00d4f000
     hkShapeB0D4F0 m_sB0;
     hkShape120D4F0 m_s120;
 
-    FUN_00d4f000() throw();
+    ConstructAndClearByteRange_Class() throw();
 };
 
 // Constructs the object by initialising its embedded shape members; the zero-fill branch is never taken because pcBegin equals pcEnd.
 // @fnv 0x00d4f000
+// src: GUESS 0x00d4f000 (confidence: low)
 // pdb: hkpWheelConstraintData::`scalar deleting destructor' | hkpWheelConstraintData.obj | debug, object-file run extension, low
-FUN_00d4f000::FUN_00d4f000() throw()
+ConstructAndClearByteRange_Class::ConstructAndClearByteRange_Class() throw()
 {
     char* pcBegin = (char*)&m_sB0;
     char* pcEnd = (char*)&m_sB0;
@@ -139,7 +140,7 @@ FUN_00d4f000::FUN_00d4f000() throw()
         _fnv_zlib_memset(pcBegin, 0, pcEnd - pcBegin);
 }
 
-struct FUN_00cf4d80
+struct hkpBinaryAction_View
 {
     int unk00;
     int unk04;
@@ -166,26 +167,27 @@ struct FUN_00cf4d80
     float m_fDamping;
     bool m_bModifierActive;
     bool m_bEnableState;
-    FUN_00cf4d80(void* entityA, void* entityB, unsigned long userData);
+    hkpBinaryAction_View(void* entityA, void* entityB, unsigned long userData);
 };
-extern int DAT_010d08f4;
-extern float DAT_01013974;
-extern float DAT_0101e2bc;
-struct FUN_00d4d340 : FUN_00cf4d80
+extern int hkpSpringAction_vtable;
+extern float kFloat_1000_01013974;
+extern float kFloat_0p1_0101e2bc;
+struct hkpSpringAction_View : hkpBinaryAction_View
 {
-    FUN_00d4d340(void* entityA, void* entityB, unsigned long userData);
+    hkpSpringAction_View(void* entityA, void* entityB, unsigned long userData);
 };
 // Calls the base constructor, sets the vtable, m_fMass to 1.0, spring constant and damping from globals, and sets both bool flags to true.
 // @fnv 0x00d4d340
+// src: XBOX_RETAIL_PDB 0x00d4d340
 // pdb: hkpSpringAction::hkpSpringAction | hkpSpringAction.obj | retail, call graph (shared callers), high
 // pdb params: flag
-FUN_00d4d340::FUN_00d4d340(void* entityA, void* entityB, unsigned long userData) : FUN_00cf4d80(entityA, entityB, userData)
+hkpSpringAction_View::hkpSpringAction_View(void* entityA, void* entityB, unsigned long userData) : hkpBinaryAction_View(entityA, entityB, userData)
 {
     float* __restrict pf = &m_fSpringConstant;
     m_fMass = 1.0f;
-    *pf = DAT_01013974;
-    *(int* __restrict*)this = &DAT_010d08f4;
-    m_fDamping = DAT_0101e2bc;
+    *pf = kFloat_1000_01013974;
+    *(int* __restrict*)this = &hkpSpringAction_vtable;
+    m_fDamping = kFloat_0p1_0101e2bc;
     *(volatile bool*)&m_bModifierActive = true;
     *(volatile bool*)&m_bEnableState = true;
 }
@@ -221,7 +223,7 @@ void hkpStiffSpringWrapperD4D3::hkpSpringAction_setPositionsInWorldSpace(const h
     m_fSpringRestLength = kDiff.length3();
 }
 
-namespace fnv_00d4d410 {
+namespace fnv_setPositionsInBodySpace {
 
 class hkpStiffSpringWrapperD4D41 : public hkBaseObject
 {
@@ -250,16 +252,16 @@ void hkpStiffSpringWrapperD4D41::hkpSpringAction_setPositionsInBodySpace(const h
     m_kPivotInA = pivotA;
     m_kPivotInB = pivotB;
     hkVector4 kPivotAW;
-    kPivotAW.setTransformedPos_00c7f640(pkA->m_motion.m_kMotionState.m_transform, pivotA);
+    kPivotAW.SetTransformedPoint_00c7f640(pkA->m_motion.m_kMotionState.m_transform, pivotA);
     hkVector4 kPivotBW;
-    kPivotBW.setTransformedPos_00c7f640(pkB->m_motion.m_kMotionState.m_transform, pivotB);
+    kPivotBW.SetTransformedPoint_00c7f640(pkB->m_motion.m_kMotionState.m_transform, pivotB);
     hkVector4 kDiff;
     kDiff.setSub4(kPivotAW, kPivotBW);
     m_fSpringRestLength = kDiff.length3();
 }
-}  // namespace fnv_00d4d410
+}  // namespace fnv_setPositionsInBodySpace
 
-namespace fnv_00d4d4a0 {
+namespace fnv_clone {
 
 struct hkpEntityPairD4A0
 {
@@ -273,18 +275,18 @@ struct hkpCloneArgD4A0
     int m_type;
 };
 
-struct S00d4d4a0_Obj
+struct hkpSpringAction
 {
     static void* operator new(unsigned int size)
     {
-        S00d4d4a0_Obj* memory = reinterpret_cast<S00d4d4a0_Obj*>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+        hkpSpringAction* memory = reinterpret_cast<hkpSpringAction*>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
         memory->m_usMemSizeAndFlags = static_cast<unsigned short>(size);
         return memory;
     }
 
-    S00d4d4a0_Obj* FUN_00d4d340(void* entityA, void* entityB, void* userData);
+    hkpSpringAction* hkpSpringAction_View(void* entityA, void* entityB, void* userData);
 
-    S00d4d4a0_Obj* hkpSpringAction_clone(const hkpCloneArgD4A0& newEntities, const hkpCloneArgD4A0& newPhantoms) const;
+    hkpSpringAction* hkpSpringAction_clone(const hkpCloneArgD4A0& newEntities, const hkpCloneArgD4A0& newPhantoms) const;
 
     unsigned int unk00;
     unsigned short m_usMemSizeAndFlags;
@@ -308,11 +310,11 @@ struct S00d4d4a0_Obj
 
 // Returns null unless argA.m_type is 2 and argB.m_type is 0; else builds a copy on argA's entity pair and copies pivots, rest length, spring, damping and flags.
 // @fnv 0x00d4d4a0
-// src: HAVOK_SRC 0x00d4d4a0
+// src: XBOX_RETAIL_PDB 0x00d4d4a0
 // pdb: hkpSpringAction::clone | hkpSpringAction.obj | retail, upstream name already matches, high
 // pdb params: newEntities, newPhantoms
 // pdb locals: assertBuf, ostr
-S00d4d4a0_Obj* S00d4d4a0_Obj::hkpSpringAction_clone(const hkpCloneArgD4A0& newEntities, const hkpCloneArgD4A0& newPhantoms) const
+hkpSpringAction* hkpSpringAction::hkpSpringAction_clone(const hkpCloneArgD4A0& newEntities, const hkpCloneArgD4A0& newPhantoms) const
 {
     if (newEntities.m_type != 2)
         return 0;
@@ -320,9 +322,9 @@ S00d4d4a0_Obj* S00d4d4a0_Obj::hkpSpringAction_clone(const hkpCloneArgD4A0& newEn
     if (newPhantoms.m_type != 0)
         return 0;
 
-    S00d4d4a0_Obj* clone = new S00d4d4a0_Obj;
+    hkpSpringAction* clone = new hkpSpringAction;
 
-    clone = clone->FUN_00d4d340(newEntities.m_kActorEntries->m_pEntityA, newEntities.m_kActorEntries->m_pEntityB, m_ulUserData);
+    clone = clone->hkpSpringAction_View(newEntities.m_kActorEntries->m_pEntityA, newEntities.m_kActorEntries->m_pEntityB, m_ulUserData);
 
     clone->m_kPivotInA = m_kPivotInA;
     clone->m_kPivotInB = m_kPivotInB;
@@ -334,4 +336,4 @@ S00d4d4a0_Obj* S00d4d4a0_Obj::hkpSpringAction_clone(const hkpCloneArgD4A0& newEn
 
     return clone;
 }
-}  // namespace fnv_00d4d4a0
+}  // namespace fnv_clone

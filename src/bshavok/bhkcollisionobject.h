@@ -14,6 +14,7 @@ const NiRTTI* bhkCollisionObject::GetRTTI() const
 }
 
 // @fnv 0x0043b610
+// src: XBOX_DEBUG_PDB 0x0043b610
 // pdb: bhkCollisionObject::GetbhkCollisionObject | ModelLoader.obj | debug, call graph, medium
 // pdb params: apObject
 // pdb locals: pc
@@ -25,6 +26,7 @@ bhkCollisionObject* bhkCollisionObject::GetFromNiAVObject(NiAVObject* object)
 }
 
 // @fnv 0x004b5a20
+// src: XBOX_DEBUG_PDB 0x004b5a20
 // pdb: bhkCollisionObject::Getbhk | GlobalFunc.obj | debug, call graph, high
 // pdb params: apBody
 // pdb locals: pc

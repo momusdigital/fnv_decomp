@@ -527,42 +527,42 @@ failure:
 
 extern "C" int __cdecl _strlen(const char*);
 extern "C" int __cdecl _sscanf(const char*, const char*, ...);
-int __cdecl FUN_00ec8965(int);
-extern const char* const DAT_01019f08;
+int __cdecl IsSkippedCharacter(int);
+extern const char* const ammoStringFormat;
 
 // @fnv 0x00b37f50
-// src: COMMUNITY 0x00b37f50
+// src: XBOX_RETAIL_PDB 0x00b37f50
 // pdb: NextToken | IdvSpline.obj | retail, upstream name already matches, high
 // pdb params: pInput, pToken
 const char* __cdecl NextToken(const char* pInput, char* pToken)
 {
-    while (FUN_00ec8965((int)*pInput))
+    while (IsSkippedCharacter((int)*pInput))
         pInput++;
     _sscanf(pInput, "%s", pToken);
     return pInput + _strlen(pToken);
 }
 
-unsigned int __cdecl FUN_00ec7c56(void);
-struct Host00b3b050
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
+struct ConstructCheckedIterator_Class_00b3b050
 {
     int m0;
     int m1;
-    Host00b3b050* UpdateState_00b3b050(int a, int* b);
+    ConstructCheckedIterator_Class_00b3b050* ConstructCheckedIterator(int a, int* b);
 };
-// Sets m0 to 0 and m1 to a, calls FUN_00ec7c56 if b is null, then stores *b into m0 and returns this.
+// Sets m0 to 0 and m1 to a, calls InvalidParameterNoInfoS_00ec7c56 if b is null, then stores *b into m0 and returns this.
 // @fnv 0x00b3b050
-// src: GUESS 0x00b3b050 (confidence: low)
-Host00b3b050* Host00b3b050::UpdateState_00b3b050(int aiValue, int* piValue)
+// src: GUESS 0x00b3b050 (confidence: medium)
+ConstructCheckedIterator_Class_00b3b050* ConstructCheckedIterator_Class_00b3b050::ConstructCheckedIterator(int aiValue, int* piValue)
 {
     m0 = 0;
     m1 = aiValue;
     if (piValue == 0)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     m0 = *piValue;
     return this;
 }
 
-struct FUN_00b3c500
+struct ConstructSplinePoint_Class
 {
     float f00;
     float f04;
@@ -570,11 +570,12 @@ struct FUN_00b3c500
     float f0C;
     float f10;
     int i14;
-    FUN_00b3c500(float a, float b);
+    ConstructSplinePoint_Class(float a, float b);
 };
 // Initializes the object from two floats: stores them in f00 and f04, zeroes f08, f0C and f10, and sets i14 to 2.
 // @fnv 0x00b3c500
-FUN_00b3c500::FUN_00b3c500(float afFirst, float afSecond)
+// src: GUESS 0x00b3c500 (confidence: medium)
+ConstructSplinePoint_Class::ConstructSplinePoint_Class(float afFirst, float afSecond)
 {
     f00 = afFirst;
     f04 = afSecond;
@@ -595,17 +596,17 @@ struct Holder0394
     char _pad[0x18];
     Node0394* f18;
     int f1c;
-    void ProcessEntries_00b3a050(Node0394*);
+    void EraseTreeNodes(Node0394*);
     void ResetList();
 };
-// Calls FUN_00b3a050 on f18->f1, then points f18's f1, f0 and f2 links back to f18 and clears f1c.
+// Calls EraseTreeNodes on f18->f1, then points f18's f1, f0 and f2 links back to f18 and clears f1c.
 // @fnv 0x00b39400
 // pdb: std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> >,0> >::end | IdvSpline.obj | debug, object-file run extension, low
 void Holder0394::ResetList()
 {
     int padA;
     int padB;
-    ProcessEntries_00b3a050(f18->f1);
+    EraseTreeNodes(f18->f1);
     f18->f1 = f18;
     f1c = 0;
     {
@@ -622,19 +623,19 @@ struct NodeB
     NodeB* f8;
     unsigned char f2d;
 };
-struct FUN_00b3b810_shell
+struct InitNode_Class
 {
     char _pad[0x18];
     NodeB* f18;
     int f1c;
-    NodeB* ReleaseStorage_00b3b880();
+    NodeB* AllocateHeadNode();
     void InitNode();
 };
-// Gets a node via FUN_00b3b880, sets its byte at 0x2d to 1, points its f0/f4/f8 links at itself, and clears f1c.
+// Gets a node via AllocateHeadNode, sets its byte at 0x2d to 1, points its f0/f4/f8 links at itself, and clears f1c.
 // @fnv 0x00b3b810
-void FUN_00b3b810_shell::InitNode()
+void InitNode_Class::InitNode()
 {
-    f18 = ReleaseStorage_00b3b880();
+    f18 = AllocateHeadNode();
     ((unsigned char*)f18)[0x2d] = 1;
     f18->f4 = f18;
     NodeB* p = f18;
@@ -643,17 +644,17 @@ void FUN_00b3b810_shell::InitNode()
     f1c = 0;
 }
 
-struct FUN_00b3b1d0_shell
+struct _Lrotate_Class
 {
     char _pad[0x18];
     NodeB* f18;
     int f1c;
-    void UpdateState_00b3b1d0(NodeB*);
+    void _Lrotate(NodeB*);
 };
 
 // @fnv 0x00b3b1d0
 // src: GUESS 0x00b3b1d0 (confidence: low)
-void FUN_00b3b1d0_shell::UpdateState_00b3b1d0(NodeB* apNode)
+void _Lrotate_Class::_Lrotate(NodeB* apNode)
 {
     NodeB* pNode = apNode->f8;
 
@@ -685,14 +686,14 @@ void FUN_00b3b1d0_shell::UpdateState_00b3b1d0(NodeB* apNode)
     apNode->f4 = pNode;
 }
 
-struct FUN_00b3b280_owner : FUN_00b3b810_shell
+struct _Rrotate_owner : InitNode_Class
 {
-    void UpdateFields_00b3b280(NodeB* pArg);
+    void _Rrotate(NodeB* pArg);
 };
 
 // @fnv 0x00b3b280
 // src: GUESS 0x00b3b280 (confidence: low)
-void FUN_00b3b280_owner::UpdateFields_00b3b280(NodeB* pNode)
+void _Rrotate_owner::_Rrotate(NodeB* pNode)
 {
     NodeB* pOld = pNode->f0;
     NodeB* pPrev;
@@ -716,27 +717,27 @@ void FUN_00b3b280_owner::UpdateFields_00b3b280(NodeB* pNode)
     pNode->f4 = pOld;
 }
 
-void __cdecl Object_AllocateElementStorage_00b3b540(int, int);
+void __cdecl AllocateNode_00b3b540(int, int);
 
-struct FUN_00b3b9d0_shell
+struct allocate_Class
 {
-    void ProcessState_00b3b9d0(int);
+    void allocate(int);
 };
 
 // @fnv 0x00b3b9d0
 // src: GUESS 0x00b3b9d0 (confidence: low)
-void FUN_00b3b9d0_shell::ProcessState_00b3b9d0(int aiValue)
+void allocate_Class::allocate(int aiValue)
 {
     int local1;
     int local2;
     int local3;
     int local4;
-    Object_AllocateElementStorage_00b3b540(aiValue, 0);
+    AllocateNode_00b3b540(aiValue, 0);
 }
 
-extern "C" char DAT_010a57e8;
-int __cdecl FUN_00ec6da0(const char*, const char*);
-long __cdecl FUN_00eca6d3(const char*);
+extern "C" char str_BezierSpline;
+int __cdecl CompareEvent(const char*, const char*);
+long __cdecl SLStrToLong(const char*);
 struct InputB37
 {
     int pad;
@@ -758,9 +759,9 @@ struct HostB37
     void CIdvBezierSpline_AddControlPoint(VecB37*, VecB37*, float);
     void CIdvBezierSpline_Parse(InputB37*);
 };
-// Parses x, y, z and an optional list of VecB37 pairs with a float from input, then applies each via FUN_00b380e0.
+// Parses x, y, z and an optional list of VecB37 pairs with a float from input, then applies each via AddControlPoint.
 // @fnv 0x00b37cc0
-// src: COMMUNITY 0x00b37cc0
+// src: XBOX_RETAIL_PDB 0x00b37cc0
 // pdb: CIdvBezierSpline::Parse | IdvSpline.obj | retail, string-set bridge, high
 // pdb params: strInput
 // pdb locals: szToken, pInput, nNumControlPoints, i, afControlPoint, fTangentLength, afTangent
@@ -769,7 +770,7 @@ void HostB37::CIdvBezierSpline_Parse(InputB37* strInput)
     const char* _cursor = strInput->capacity >= 16 ? strInput->data.ptr : strInput->data.text;
     char token[256];
     _cursor = NextToken(_cursor, token);
-    if (FUN_00ec6da0(token, &DAT_010a57e8) == 0)
+    if (CompareEvent(token, &str_BezierSpline) == 0)
     {
         _cursor = NextToken(_cursor, token);
         x = (float)atof(token);
@@ -781,7 +782,7 @@ void HostB37::CIdvBezierSpline_Parse(InputB37* strInput)
         if (token[0] == '{')
         {
             _cursor = NextToken(_cursor, token);
-            int count8 = FUN_00eca6d3(token);
+            int count8 = SLStrToLong(token);
             for (int i5 = 0; i5 < count8; i5++)
             {
                 VecB37 second3, first4;
@@ -802,35 +803,35 @@ void HostB37::CIdvBezierSpline_Parse(InputB37* strInput)
     }
 }
 
-struct FUN_0044d6c0_class
+struct std_bad_alloc_bad_alloc_Class
 {
     int m0;
     int m1;
     int m2;
-    void* FUN_00ec78f1(void*** ppArg);
+    void* Init_00ec78f1(void*** ppArg);
 };
 extern "C" __declspec(noreturn) void __stdcall __CxxThrowException(void* pException, void* apThrowInfo);
-extern void* DAT_010176f8;
-extern const char* const DAT_01140ef8;
+extern void* bad_alloc_std_vtable;
+extern const char* const g_kBadAllocThrowInfo;
 // Throws an exception if a*0x30 would overflow an unsigned int, otherwise calls operator new with a*0x30 bytes.
 // @fnv 0x00b3b540
 // src: GUESS 0x00b3b540 (confidence: medium)
-void __cdecl Object_AllocateElementStorage_00b3b540(int aiCount, int aiUnused)
+void __cdecl AllocateNode_00b3b540(int aiCount, int aiUnused)
 {
     if ((unsigned int)aiCount <= 0)
         aiCount = 0;
     else if (-1u / (unsigned int)aiCount < 0x30)
     {
         void** p = 0;
-        FUN_0044d6c0_class e5;
-        e5.FUN_00ec78f1(&p);
-        e5.m0 = (int)&DAT_010176f8;
-        __CxxThrowException(&e5, (void*)&DAT_01140ef8);
+        std_bad_alloc_bad_alloc_Class e5;
+        e5.Init_00ec78f1(&p);
+        e5.m0 = (int)&bad_alloc_std_vtable;
+        __CxxThrowException(&e5, (void*)&g_kBadAllocThrowInfo);
     }
     operator new(aiCount * 0x30);
 }
 
-struct FUN_00b31270
+struct ConstructEmptyIntVector_Class
 {
     int unk00;
     int unk04;
@@ -838,10 +839,10 @@ struct FUN_00b31270
     int unk0c;
     int unk10;
     int unk14;
-    FUN_00b31270();
-    ~FUN_00b31270();
+    ConstructEmptyIntVector_Class();
+    ~ConstructEmptyIntVector_Class();
 };
-struct FUN_00449fd0
+struct std_vector_float_std_allocator_float_View
 {
     int unk00;
     int unk04;
@@ -849,43 +850,44 @@ struct FUN_00449fd0
     int unk0c;
     int unk10;
     int unk14;
-    FUN_00449fd0();
-    ~FUN_00449fd0();
+    std_vector_float_std_allocator_float_View();
+    ~std_vector_float_std_allocator_float_View();
 };
-struct FUN_00b377c0
+struct CIdvBezierSpline_View
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00b31270 m0;
-    FUN_00b31270 m1;
-    FUN_00449fd0 m2;
-    FUN_00b31270 m3;
-    FUN_00b31270 m4;
-    FUN_00b377c0(int a0);
-    void ProcessAndReturnValue_00b1c7a0(int a0);
+    ConstructEmptyIntVector_Class m0;
+    ConstructEmptyIntVector_Class m1;
+    std_vector_float_std_allocator_float_View m2;
+    ConstructEmptyIntVector_Class m3;
+    ConstructEmptyIntVector_Class m4;
+    CIdvBezierSpline_View(int a0);
+    void AssignFrondData(int a0);
 };
 // @fnv 0x00b377c0
+// src: XBOX_DEBUG_PDB 0x00b377c0
 // pdb: CIdvBezierSpline::CIdvBezierSpline | IdvSpline.obj | debug, call graph, medium
 // pdb params: cRight
-FUN_00b377c0::FUN_00b377c0(int a0) : m0(), m1(), m2(), m3(), m4()
+CIdvBezierSpline_View::CIdvBezierSpline_View(int a0) : m0(), m1(), m2(), m3(), m4()
 {
     char buf[0x108];
     int u1;
-    ProcessAndReturnValue_00b1c7a0(a0);
+    AssignFrondData(a0);
 }
 
-unsigned int __cdecl FUN_00ec7c56(void);
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
 
-struct FUN_00b3f130_shell
+struct CIdvRandom
 {
-    float FUN_00b3f130(float, float);
+    float GetUniform(float, float);
 };
 
-struct GlobalObject_00b3f100 : public FUN_00b3f130_shell
+struct CIdvRandom_GlobalObject : public CIdvRandom
 {
-    GlobalObject_00b3f100();
-    ~GlobalObject_00b3f100();
+    CIdvRandom_GlobalObject();
+    ~CIdvRandom_GlobalObject();
 };
 
 struct VecElem
@@ -953,12 +955,12 @@ float SplineSampler::Sample(float a1)
         Sub54& v2 = m_vec;
         if ((unsigned int)idxTmp >= (unsigned int)(v2.m_last - v2.m_pHeadNode))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         VecElem& elem9 = v2.m_pHeadNode[idxTmp];
         val4 = elem9.unk04;
-        static GlobalObject_00b3f100 s_rand;
-        val4 = s_rand.FUN_00b3f130(-unk08 * val4, unk08 * val4);
+        static CIdvRandom_GlobalObject s_rand;
+        val4 = s_rand.GetUniform(-unk08 * val4, unk08 * val4);
     }
     return val4;
 }

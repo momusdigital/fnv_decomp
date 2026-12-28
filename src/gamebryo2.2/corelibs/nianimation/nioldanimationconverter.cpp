@@ -3,21 +3,21 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
-extern char DAT_0109717c[];
+extern char NiPosData_vtable[];
 
-struct FUN_00a5d3a0_cls
+struct NiObject
 {
-    void FUN_00a5d3a0();
+    void NiObject_Class();
 };
 
-struct FUN_00a5f860_cls
+struct Replace_Class
 {
-    void FUN_00a5f860(void* obj);
+    void Replace(void* obj);
 };
 
-struct FUN_00a48fe0_cls
+struct SetKeys_Class
 {
-    void FUN_00a48fe0(unsigned int a1, unsigned int a2, unsigned int a3);
+    void SetKeys(unsigned int a1, unsigned int a2, unsigned int a3);
 };
 
 struct SpawnedObject
@@ -30,7 +30,7 @@ struct SpawnedObject
     unsigned char m_14;
 };
 
-struct FUN_00a42460_cls
+struct NiPoint3Interpolator
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -44,10 +44,10 @@ struct FUN_00a42460_cls
 };
 
 // @fnv 0x00a42460
-// src: COMMUNITY 0x00a42460
+// src: XBOX_RETAIL_PDB 0x00a42460
 // pdb: NiPoint3Interpolator::SetKeys | NiOldAnimationConverter.obj | retail, upstream name already matches, high
 // pdb params: pkKeys, uiNumKeys, eType
-void FUN_00a42460_cls::NiPoint3Interpolator_SetKeys(unsigned int pkKeys, unsigned int uiNumKeys, unsigned int eType)
+void NiPoint3Interpolator::NiPoint3Interpolator_SetKeys(unsigned int pkKeys, unsigned int uiNumKeys, unsigned int eType)
 {
     if (uiNumKeys > 0)
     {
@@ -56,8 +56,8 @@ void FUN_00a42460_cls::NiPoint3Interpolator_SetKeys(unsigned int pkKeys, unsigne
             SpawnedObject* o = (SpawnedObject*)Object_DispatchCommandFour(0x18);
             if (o != 0)
             {
-                ((FUN_00a5d3a0_cls*)o)->FUN_00a5d3a0();
-                o->m_vtbl = (void*)&DAT_0109717c;
+                ((NiObject*)o)->NiObject_Class();
+                o->m_vtbl = (void*)&NiPosData_vtable;
                 o->m_08 = 0;
                 o->m_0c = 0;
                 o->m_10 = 0;
@@ -67,16 +67,16 @@ void FUN_00a42460_cls::NiPoint3Interpolator_SetKeys(unsigned int pkKeys, unsigne
             {
                 o = 0;
             }
-            ((FUN_00a5f860_cls*)&m_18)->FUN_00a5f860(o);
+            ((Replace_Class*)&m_18)->Replace(o);
         }
-        ((FUN_00a48fe0_cls*)m_18)->FUN_00a48fe0(pkKeys, uiNumKeys, eType);
+        ((SetKeys_Class*)m_18)->SetKeys(pkKeys, uiNumKeys, eType);
         m_1c = 0;
     }
     else
     {
         if (m_18 != 0)
         {
-            ((FUN_00a48fe0_cls*)m_18)->FUN_00a48fe0(0, 0, 0);
+            ((SetKeys_Class*)m_18)->SetKeys(0, 0, 0);
         }
     }
 }
@@ -92,14 +92,14 @@ struct LcRTTI
     const LcRTTI* m_pBaseRTTI;
 };
 
-extern LcRTTI DAT_011f36ec;
-extern LcRTTI DAT_011f3e50;
+extern LcRTTI g_kAccumRootControllerRTTI_011f36ec;
+extern LcRTTI g_kA36590NodeRTTI;
 
 struct LcString
 {
     const char* m_kHandle;
 };
-extern LcString DAT_011f49e0;
+extern LcString g_kEmptyFixedString_011f49e0;
 
 struct LcObject
 {
@@ -148,7 +148,7 @@ struct LcKeyData
     {
         return m_usNumB;
     }
-    void FUN_00a4e0b0(void* pkKeys, unsigned int uiElementCount, int eType);
+    void SetPositionKeyStorage(void* pkKeys, unsigned int uiElementCount, int eType);
     void InitFromParams(void* pkKeys, unsigned int uiElementCount, int eType);
 };
 
@@ -170,7 +170,7 @@ struct LcSourceInterp : LcObject
             return m_pUserData->GetNumB();
         return 0;
     }
-    void* FUN_00a3f990(unsigned int& uiElementCount, int& eType, unsigned char& ucSize);
+    void* GetPositionKeys_00a3f990(unsigned int& uiElementCount, int& eType, unsigned char& ucSize);
     void* NiTransformInterpolator_GetScaleData(unsigned int& uiNumKeys, int& eType, unsigned char& ucSize);
 };
 
@@ -286,9 +286,9 @@ extern "C" void __cdecl CreateInterpolator(LcOld* pkOld)
 {
     LcTarget* pkTarget = pkOld->m_pkTarget;
     bool bControllerCreated = false;
-    LcCtlr* pkCtlr = pkTarget->NiObjectNET_GetController(&DAT_011f36ec);
+    LcCtlr* pkCtlr = pkTarget->NiObjectNET_GetController(&g_kAccumRootControllerRTTI_011f36ec);
     LcSourceInterp* pkSrc;
-    if (!pkCtlr || !(pkSrc = pkCtlr->GetInterpolator(0)) || !pkSrc->IsKindOfType(&DAT_011f3e50))
+    if (!pkCtlr || !(pkSrc = pkCtlr->GetInterpolator(0)) || !pkSrc->IsKindOfType(&g_kA36590NodeRTTI))
     {
         bControllerCreated = true;
         pkCtlr = new (Object_DispatchCommandFour(0x38), 0) LcCtlrNew;
@@ -297,7 +297,7 @@ extern "C" void __cdecl CreateInterpolator(LcOld* pkOld)
 
     LcInterp* pkInterp = new (Object_DispatchCommandFour(0x44), 0) LcInterp(0, 0, 0);
     pkInterp->m_i10 = pkOld->m_i38;
-    pkInterp->SetLookAtName(DAT_011f49e0);
+    pkInterp->SetLookAtName(g_kEmptyFixedString_011f49e0);
     if (pkOld->m_uiObjectFlags & 1)
         pkInterp->m_uiObjectFlags |= 1;
     else
@@ -308,7 +308,7 @@ extern "C" void __cdecl CreateInterpolator(LcOld* pkOld)
     if (pkData)
     {
         pkData->IncRefCount();
-        if (pkData->IsKindOfType(&DAT_011f3e50))
+        if (pkData->IsKindOfType(&g_kA36590NodeRTTI))
         {
             if (pkData->GetNumA())
             {
@@ -316,9 +316,9 @@ extern "C" void __cdecl CreateInterpolator(LcOld* pkOld)
                 unsigned int uiElementCount;
                 int eType;
                 unsigned char ucSize;
-                void* pvKeyBuffer = pkData->FUN_00a3f990(uiElementCount, eType, ucSize);
+                void* pvKeyBuffer = pkData->GetPositionKeys_00a3f990(uiElementCount, eType, ucSize);
                 pkKeys->NiPoint3Interpolator_SetKeys(pvKeyBuffer, uiElementCount, eType);
-                pkData->m_pUserData->FUN_00a4e0b0(0, 0, 0);
+                pkData->m_pUserData->SetPositionKeyStorage(0, 0, 0);
                 pkInterp->NiLookAtInterpolator_SetTranslateInterpolator(pkKeys);
             }
             if (pkData->GetNumB())

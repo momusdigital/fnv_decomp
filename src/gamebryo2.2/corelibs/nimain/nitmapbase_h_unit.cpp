@@ -9,7 +9,7 @@
 
 // Stands in for the NiTPointerMap<NiObject *,bool> member (layout_support.h, included first, keeps a non-polymorphic
 // NiTPointerMap of its own); the calls go to NiTMapBase<NiTPointerAllocator<unsigned int>,NiObject *,bool>.
-struct FUN_00b63b10_ObjectMap : NiTMapBase<NiTPointerAllocator<unsigned int>, NiObject*, bool>
+struct BSShaderAccumulator_ObjectMap : NiTMapBase<NiTPointerAllocator<unsigned int>, NiObject*, bool>
 {
     virtual NiTMapItem<NiObject*, bool>* NewItem();
     virtual void DeleteItem(NiTMapItem<NiObject*, bool>* pkItem);
@@ -126,7 +126,7 @@ struct SharedAccumulatorState
     unsigned int unk1a8;
     unsigned int unk1ac;
     unsigned int unk1b0;
-    FUN_00b63b10_ObjectMap sharedObjects;
+    BSShaderAccumulator_ObjectMap sharedObjects;
     unsigned int unk1c4;
     unsigned int unk1c8;
     unsigned int unk1cc;
@@ -148,7 +148,7 @@ struct SharedAccumulatorState
 
 // Locks sharedLock, checks if object is in sharedObjects, adds it if missing, and returns true when it was newly added.
 // @fnv 0x00b63b10
-// src: XBOX_PDB 0x00b63b10
+// src: XBOX_RETAIL_PDB 0x00b63b10
 // pdb: BSShaderAccumulator::AddShared | BSShaderAccumulator.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: badded, bfound

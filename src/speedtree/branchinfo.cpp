@@ -1,7 +1,7 @@
 // src/speedtree/branchinfo.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/speedtree/branchinfo.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_00b3f310_Item
+struct S__Item_WithDtor_Item
 {
     int unk00;
     int unk04;
@@ -36,16 +36,16 @@ struct S_00b3f310_Item
     int unk78;
     int unk7c;
     int unk80;
-    S_00b3f310_Item();
+    S__Item_WithDtor_Item();
 };
-extern float DAT_01017870;
-extern float DAT_01018f5c;
-extern float DAT_01017b78;
-extern float DAT_01016248;
-extern float DAT_0101622c;
-extern float DAT_0101e2bc;
+extern float kFloat_0p3_01017870;
+extern float kFloat_30_01018f5c;
+extern float kFloat_10_01017b78;
+extern float kFloat_0p5_01016248;
+extern float kFloat_0p25_0101622c;
+extern float kFloat_0p1_0101e2bc;
 
-struct FUN_00b3f310
+struct S__Item_WithDtor_Class
 {
     int unk00;
     int unk04;
@@ -70,26 +70,26 @@ struct FUN_00b3f310
     float unk48;
     float unk4c;
     int unk50;
-    S_00b3f310_Item* unk54;
-    S_00b3f310_Item* unk58;
+    S__Item_WithDtor_Item* unk54;
+    S__Item_WithDtor_Item* unk58;
     int unk5c;
-    S_00b3f310_Item* unk60;
-    S_00b3f310_Item* unk64;
-    S_00b3f310_Item* unk68;
-    S_00b3f310_Item* unk6c;
+    S__Item_WithDtor_Item* unk60;
+    S__Item_WithDtor_Item* unk64;
+    S__Item_WithDtor_Item* unk68;
+    S__Item_WithDtor_Item* unk6c;
     int unk70;
-    FUN_00b3f310();
+    S__Item_WithDtor_Class();
 };
 
-// Initialises the object's fields to default values and allocates six S_00b3f310_Item instances into the pointer fields.
+// Initialises the object's fields to default values and allocates six S__Item_WithDtor_Item instances into the pointer fields.
 // @fnv 0x00b3f310
-FUN_00b3f310::FUN_00b3f310()
+S__Item_WithDtor_Class::S__Item_WithDtor_Class()
 {
     unk00 = 6;
     unk04 = 3;
-    unk08 = DAT_01017870;
+    unk08 = kFloat_0p3_01017870;
     unk0c = 1.0f;
-    unk10 = DAT_01017870;
+    unk10 = kFloat_0p3_01017870;
     unk14 = 1.0f;
     unk18 = 1.0f;
     unk1c = 1;
@@ -99,13 +99,13 @@ FUN_00b3f310::FUN_00b3f310()
     unk24 = 1.0f;
     unk28 = 0;
     unk2c = 1.0f;
-    unk30 = DAT_01018f5c;
-    unk34 = DAT_01017b78;
+    unk30 = kFloat_30_01018f5c;
+    unk34 = kFloat_10_01017b78;
     unk38 = 1.0f;
-    unk3c = DAT_01016248;
-    unk40 = DAT_0101622c;
-    unk44 = DAT_01017870;
-    unk48 = DAT_0101e2bc;
+    unk3c = kFloat_0p5_01016248;
+    unk40 = kFloat_0p25_0101622c;
+    unk44 = kFloat_0p3_01017870;
+    unk48 = kFloat_0p1_0101e2bc;
     unk4c = 1.0f;
     unk50 = 0;
     unk54 = 0;
@@ -116,10 +116,10 @@ FUN_00b3f310::FUN_00b3f310()
     unk68 = 0;
     unk6c = 0;
     unk70 = 0;
-    unk58 = new S_00b3f310_Item;
-    unk54 = new S_00b3f310_Item;
-    unk64 = new S_00b3f310_Item;
-    unk6c = new S_00b3f310_Item;
-    unk68 = new S_00b3f310_Item;
-    unk60 = new S_00b3f310_Item;
+    unk58 = new S__Item_WithDtor_Item;
+    unk54 = new S__Item_WithDtor_Item;
+    unk64 = new S__Item_WithDtor_Item;
+    unk6c = new S__Item_WithDtor_Item;
+    unk68 = new S__Item_WithDtor_Item;
+    unk60 = new S__Item_WithDtor_Item;
 }

@@ -9,10 +9,10 @@
 #include <math.h>
 #include <xmmintrin.h>
 // local form of hkVector4: 0x00db4e40 needs the trivial default/copy and reference-returning assignment (shared form: 1207 bytes, exe: 1151).
-struct __declspec(align(16)) SweepVectorLocal_00db4e40
+struct __declspec(align(16)) SweepVectorLocal_SweepVectorLocal
 {
     float x, y, z, w;
-    SweepVectorLocal_00db4e40& operator=(const SweepVectorLocal_00db4e40& o)
+    SweepVectorLocal_SweepVectorLocal& operator=(const SweepVectorLocal_SweepVectorLocal& o)
     {
         *(__m128*)this = *(const __m128*)&o;
         return *this;
@@ -31,7 +31,7 @@ struct SweepObj
 {
     void* unk00;
     void* unk04;
-    SweepVectorLocal_00db4e40* m_items;
+    SweepVectorLocal_SweepVectorLocal* m_items;
     int m_uiItemCount;
     int unk10;
     int unk14;
@@ -47,23 +47,23 @@ struct SweepOut
 {
     float t;
     int unk04, unk08, unk0c;
-    SweepVectorLocal_00db4e40 v;
+    SweepVectorLocal_SweepVectorLocal v;
 };
 
 struct SweepState
 {
-    SweepVectorLocal_00db4e40 r00, r10, r20, r30, r40, r50, r60, r70, r80, r90, ra0, rb0;
-    SweepVectorLocal_00db4e40 n;   // c0
-    SweepVectorLocal_00db4e40 o;   // d0
-    SweepVectorLocal_00db4e40 c;   // e0
-    SweepVectorLocal_00db4e40 a;   // f0
-    SweepVectorLocal_00db4e40 b;   // 100
-    SweepVectorLocal_00db4e40 oa;  // 110
-    SweepVectorLocal_00db4e40 ob;  // 120
+    SweepVectorLocal_SweepVectorLocal r00, r10, r20, r30, r40, r50, r60, r70, r80, r90, ra0, rb0;
+    SweepVectorLocal_SweepVectorLocal n;   // c0
+    SweepVectorLocal_SweepVectorLocal o;   // d0
+    SweepVectorLocal_SweepVectorLocal c;   // e0
+    SweepVectorLocal_SweepVectorLocal a;   // f0
+    SweepVectorLocal_SweepVectorLocal b;   // 100
+    SweepVectorLocal_SweepVectorLocal oa;  // 110
+    SweepVectorLocal_SweepVectorLocal ob;  // 120
 };
 
-void __cdecl hkTransform_setMulInverseMul_UpdateState_00db4b50(SweepObj* obj, float t, SweepState* st);
-float __cdecl Object_ProcessEntries_00db4ca0(SweepObj* obj, float* p, SweepVectorLocal_00db4e40* v, float a, float b, float c, float d, float e,
+void __cdecl InterpolateTransformsForContinuousGsk(SweepObj* obj, float t, SweepState* st);
+float __cdecl SolveHitFractionByFalsePosition(SweepObj* obj, float* p, SweepVectorLocal_SweepVectorLocal* v, float a, float b, float c, float d, float e,
                            SweepOut* out);
 
 static inline __m128 Cross(const __m128& a, const __m128& b)
@@ -90,7 +90,7 @@ static inline __m128 Dot4xyz1(const __m128& a, const __m128& b)
 
 // @fnv 0x00db4e40
 // src: GUESS 0x00db4e40 (confidence: low)
-void __cdecl Object_ProcessEntries_00db4e40(SweepObj* obj, float* p, SweepOut* out)
+void __cdecl SweepVectorLocal(SweepObj* obj, float* p, SweepOut* out)
 {
     float tEnd = 1.0f;
     float tCur = obj->m_80;
@@ -101,11 +101,11 @@ void __cdecl Object_ProcessEntries_00db4e40(SweepObj* obj, float* p, SweepOut* o
     do
     {
         SweepState st;
-        hkTransform_setMulInverseMul_UpdateState_00db4b50(obj, tCur, &st);
+        InterpolateTransformsForContinuousGsk(obj, tCur, &st);
         int i = *(volatile int*)&num;
-        SweepVectorLocal_00db4e40* it = obj->m_items;
+        SweepVectorLocal_SweepVectorLocal* it = obj->m_items;
         float dt = tEnd - tCur;
-        SweepVectorLocal_00db4e40* dst = it;
+        SweepVectorLocal_SweepVectorLocal* dst = it;
         num = 0;
         float margin = obj->m_44 * dt;
         float tNext = tEnd;
@@ -138,12 +138,12 @@ void __cdecl Object_ProcessEntries_00db4e40(SweepObj* obj, float* p, SweepOut* o
                 {
                     float w = it->w;
                     tEnd = w;
-                    tEnd = Object_ProcessEntries_00db4ca0(obj, p, it, tPrev, tCur, w, dist, vel, out);
+                    tEnd = SolveHitFractionByFalsePosition(obj, p, it, tPrev, tCur, w, dist, vel, out);
                 }
             }
             else
             {
-                SweepVectorLocal_00db4e40 tmp = *it;
+                SweepVectorLocal_SweepVectorLocal tmp = *it;
                 *it = *dst;
                 *dst = tmp;
                 dst->w = dist;
@@ -189,25 +189,25 @@ void __cdecl Object_ProcessEntries_00db4e40(SweepObj* obj, float* p, SweepOut* o
 // Adapted from the project's prior contributor draft of 24 October 2026.
 // The same-file caller lets VC2008 reproduce the private register convention.
 
-extern const __m128 DAT_010c44d0;
-extern const __m128 DAT_010ec7f0;
-extern const double DAT_010290f0;
+extern const __m128 negateMask_010c44d0;
+extern const __m128 ones_010ec7f0;
+extern const double kDouble_1p2;
 
 // @fnv 0x00db49b0
 // src: GUESS 0x00db49b0 (confidence: low)
-static __declspec(noinline) float HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues_00db49b0(char* a, char* b, __m128* p, __m128* v0, __m128* v1, __m128* v2, float t)
+static __declspec(noinline) float CalcSeparatingVelocity_00db49b0(char* a, char* b, __m128* p, __m128* v0, __m128* v1, __m128* v2, float t)
 {
     float tmp;
     float d1;
     __m128 vb = *v1;
-    __m128 q = _mm_mul_ps(_mm_xor_ps(*v2, DAT_010c44d0), vb);
+    __m128 q = _mm_mul_ps(_mm_xor_ps(*v2, negateMask_010c44d0), vb);
     tmp = (t - *(float*)(a + 0x4c)) * *(float*)(a + 0x5c);
     __m128 v0x = *v0;
     __m128 qy = _mm_add_ss(_mm_shuffle_ps(q, q, 0x55), q);
     _mm_store_ss(&d1, _mm_add_ss(_mm_shuffle_ps(q, q, 0xaa), qy));
 
     __m128 ev = _mm_set1_ps(tmp);
-    __m128 L = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, ev), *(__m128*)(a + 0x40)),
+    __m128 L = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, ev), *(__m128*)(a + 0x40)),
                           _mm_mul_ps(*(__m128*)(a + 0x50), ev));
     __m128 w = _mm_sub_ps(v0x, L);
     __m128 c = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(*p, *p, 0xc9), _mm_shuffle_ps(w, w, 0xd2)),
@@ -218,11 +218,11 @@ static __declspec(noinline) float HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues
 
     float r = tmp;
     // This ordering also preserves the original unordered comparison behavior.
-    d1 = (float)(((r <= 0) ? r * DAT_010290f0 : r / DAT_010290f0) + d1);
+    d1 = (float)(((r <= 0) ? r * kDouble_1p2 : r / kDouble_1p2) + d1);
 
     tmp = (t - *(float*)(b + 0x4c)) * *(float*)(b + 0x5c);
     ev = _mm_set1_ps(tmp);
-    L = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, ev), *(__m128*)(b + 0x40)),
+    L = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, ev), *(__m128*)(b + 0x40)),
                    _mm_mul_ps(*(__m128*)(b + 0x50), ev));
     w = _mm_sub_ps(v0x, L);
     // Keep one local copy for both shuffles of the second vector.
@@ -236,11 +236,11 @@ static __declspec(noinline) float HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues
     r = tmp;
     if (r >= 0)
     {
-        d1 = (float)(d1 - r * DAT_010290f0);
+        d1 = (float)(d1 - r * kDouble_1p2);
     }
     else
     {
-        d1 = (float)(d1 - r / DAT_010290f0);
+        d1 = (float)(d1 - r / kDouble_1p2);
     }
     return d1;
 }
@@ -255,5 +255,5 @@ volatile float dbTime;
 volatile float dbResult;
 void evaluatePlaneDistance()
 {
-    dbResult = HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues_00db49b0(dbBodyA, dbBodyB, dbPlanes, dbPoint, dbDirection, dbVelocity, dbTime);
+    dbResult = CalcSeparatingVelocity_00db49b0(dbBodyA, dbBodyB, dbPlanes, dbPoint, dbDirection, dbVelocity, dbTime);
 }

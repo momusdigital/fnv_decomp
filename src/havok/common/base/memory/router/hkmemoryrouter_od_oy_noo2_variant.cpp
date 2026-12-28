@@ -5,19 +5,19 @@
 
 // src/havok/common/base/memory/router/hkmemoryrouter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/router/hkmemoryrouter.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00c85690_Allocator
+struct hkMemoryRouter_Allocator
 {
     virtual void unk00();
     virtual void* Allocate(unsigned int size);
 };
-struct FUN_00c85690_Header
+struct hkMemoryRouter_Header
 {
-    FUN_00c85690_Allocator* allocator;
+    hkMemoryRouter_Allocator* allocator;
     unsigned int size;
     int unk08;
     int unk0C;
 };
-void* __cdecl AllocateWithHeader(FUN_00c85690_Allocator* allocator, unsigned int size);
+void* __cdecl AllocateWithHeader(hkMemoryRouter_Allocator* allocator, unsigned int size);
 struct Child
 {
     virtual void ReportDiagnostic();
@@ -98,11 +98,11 @@ struct Holder
 Holder* __cdecl hkMemoryRouter_getInstance();
 
 // @fnv 0x0056d280
-// src: GUESS 0x0056d280 (confidence: medium)
+// src: GUESS 0x0056d280 (confidence: high)
 // pdb: hkpShape::operator new | TESObjectREFR.obj | debug, call graph, high
 // pdb params: nbytes
 // pdb locals: b
-ReturnType* __cdecl Object_AllocateStorage_0056d280(unsigned int nbytes)
+ReturnType* __cdecl AllocateHavokObject(unsigned int nbytes)
 {
     ReturnType* result;
     {

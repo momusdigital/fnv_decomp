@@ -45,7 +45,7 @@ class NiPoint3Interpolator : public NiKeyBasedInterpolator
     void CopyMemberData(NiPoint3Interpolator* pkDest, CloningProcess& kCloning);
     void CopyMemberData(NiPoint3Interpolator* pkDest, void* pvCloning);
     void CloneTo(NiPoint3Interpolator* pkDest, CloningProcess& kCloning);
-    NiPoint3Interpolator* CreateClone_00a49b30(void* kCloning);
+    NiPoint3Interpolator* CreateClone(void* kCloning);
     NiPoint3Interpolator* CreateRangeInterpolator(float fStartTime, float fEndTime);
     void CollapseConstantPosData();
     void SetPoseValue(NiPoint3 kPoseValue);

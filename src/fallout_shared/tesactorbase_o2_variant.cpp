@@ -23,13 +23,13 @@
 #include "tesactorbase_decls.h"
 
 // 005fbfa0 = VC9 adjustor thunk. Recipe (b90180 class of matches): MI dual-slot override,
-// the virtual METHOD named after the claim token FUN_005fbfa0, declared only (never defined)
+// the virtual METHOD named after the claim token ForwardActorBaseModelSlot4, declared only (never defined)
 // so the emitted [thunk] COMDAT is the unique defined symbol carrying the token, and
 // fnvcheck binds its jmp target from the original bytes.
 
 struct ThunkPrim
 {
-    virtual void* FUN_005fbfa0(unsigned int);
+    virtual void* ForwardActorBaseModelSlot4(unsigned int);
     int p04;
     int p08;
     int p0c;
@@ -88,13 +88,14 @@ struct ThunkPrim
 
 struct ThunkSec
 {
-    virtual void* FUN_005fbfa0(unsigned int);
+    virtual void* ForwardActorBaseModelSlot4(unsigned int);
 };
 
 struct ThunkHost : ThunkPrim, ThunkSec
 {
 // @fnv 0x005fbfa0
-    virtual void* FUN_005fbfa0(unsigned int);
+// src: GUESS 0x005fbfa0 (confidence: low)
+    virtual void* ForwardActorBaseModelSlot4(unsigned int);
 };
 
 static ThunkHost g_thunk;

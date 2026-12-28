@@ -77,7 +77,7 @@ public:
     Type getType() const;
     const hkClass* __thiscall getClass() const throw();
     int __thiscall getCstyleArraySize() const throw();
-    const hkVariant* __thiscall getAttribute_00d86960(const char* pcName) const throw();
+    const hkVariant* __thiscall getAttribute(const char* pcName) const throw();
 
     bool flagsAllAreSet(unsigned short usMask) const
     {

@@ -44,7 +44,7 @@ void CFF9B0CleanupListeners(CFF9B0SmallArray* a, CFF9B0SmallArray* b)
 extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 class ContactPointEvent;
 class ContactPointListener
 {
@@ -214,7 +214,7 @@ __forceinline void CaptureTicks833(volatile unsigned int& ticks)
 }
 __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 {
-    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     Timer833* command = (Timer833*)stream->m_end.val();
     if ((char*)command < stream->m_capacityMinus16.val())
     {
@@ -225,9 +225,9 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
         stream->m_end.m_storage = (char*)(command + 1);
     }
 }
-// Invokes HandleContactPointEvent on each non-null contact point listener in world->contactPointListeners, then removes null entries via FUN_00cff9b0.
+// Invokes HandleContactPointEvent on each non-null contact point listener in world->contactPointListeners, then removes null entries via Hkpentitycallbackutil_RemoveNullEntries.
 // @fnv 0x00cfff00
-// src: HAVOK_LIB 0x00cfff00
+// src: XBOX_RETAIL_PDB 0x00cfff00
 // pdb: hkpEntityCallbackUtil::fireContactPointCallbackInternal | hkpEntityCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: entity, event
 void __cdecl hkpEntityCallbackUtil_fireContactPointCallbackInternal(World833* entity, ContactPointEvent* event)
@@ -248,11 +248,11 @@ void __cdecl hkpEntityCallbackUtil_fireContactPointCallbackInternal(World833* en
     Hkpentitycallbackutil_RemoveNullEntries(listeners);
 }
 
-namespace fnv_00d00060 {
+namespace fnv_fireContactConstraintRemovedCallback {
 extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 class ContactPointEvent;
 class ContactPointListener
 {
@@ -424,7 +424,7 @@ __forceinline void CaptureTicks833(volatile unsigned int& ticks)
 }
 __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 {
-    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     Timer833* command = (Timer833*)stream->m_end.val();
     if ((char*)command < stream->m_capacityMinus16.val())
     {
@@ -435,9 +435,9 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
         stream->m_end.m_storage = (char*)(command + 1);
     }
 }
-// Iterates world->contactPointListeners, calls finishedCollisionCallback on each non-null listener, then removes null entries via FUN_00cff9b0.
+// Iterates world->contactPointListeners, calls finishedCollisionCallback on each non-null listener, then removes null entries via Hkpentitycallbackutil_RemoveNullEntries.
 // @fnv 0x00d00060
-// src: HAVOK_LIB 0x00d00060
+// src: XBOX_RETAIL_PDB 0x00d00060
 // pdb: hkpEntityCallbackUtil::fireContactConstraintRemovedCallback | hkpEntityCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: entity, event
 void __cdecl hkpEntityCallbackUtil_fireContactConstraintRemovedCallback(World833* entity, ContactPointEvent* event)
@@ -457,14 +457,14 @@ void __cdecl hkpEntityCallbackUtil_fireContactConstraintRemovedCallback(World833
     }
     Hkpentitycallbackutil_RemoveNullEntries(listeners);
 }
-}  // namespace fnv_00d00060
+}  // namespace fnv_fireContactConstraintRemovedCallback
 
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 
 
 static __forceinline void timerBegin(const char* name, volatile unsigned int& tb)
 {
-    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* cur = stream->m_end.m_storage;
     if (cur < stream->m_capacityMinus16.m_storage)
     {
@@ -479,7 +479,7 @@ static __forceinline void timerBegin(const char* name, volatile unsigned int& tb
 
 static __forceinline void timerEnd(const char* name)
 {
-    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* cur = stream->m_end.m_storage;
     if (cur < stream->m_capacityMinus16.m_storage)
     {
@@ -491,13 +491,13 @@ static __forceinline void timerEnd(const char* name)
     }
 }
 
-struct Class_00cffab0;
+struct hkpEntity;
 
 struct Listener1
 {
     virtual void vfn0() = 0;
     virtual void vfn1() = 0;
-    virtual void vfn2(Class_00cffab0* obj) = 0;
+    virtual void vfn2(hkpEntity* obj) = 0;
 };
 
 struct Listener2
@@ -506,7 +506,7 @@ struct Listener2
     virtual void vfn1() = 0;
     virtual void vfn2() = 0;
     virtual void vfn3() = 0;
-    virtual void vfn4(Class_00cffab0* obj) = 0;
+    virtual void vfn4(hkpEntity* obj) = 0;
 };
 
 struct Listener4
@@ -517,10 +517,10 @@ struct Listener4
     virtual void vfn3() = 0;
     virtual void vfn4() = 0;
     virtual void vfn5() = 0;
-    virtual void vfn6(Class_00cffab0* obj) = 0;
+    virtual void vfn6(hkpEntity* obj) = 0;
 };
 
-struct Container_00cffab0
+struct hkpEntityCallbackUtil_Container
 {
     int unk00;
     int unk04;
@@ -529,7 +529,7 @@ struct Container_00cffab0
 
 
 
-struct Class_00cffab0
+struct hkpEntity
 {
     int unk00;
     int unk04;
@@ -660,20 +660,20 @@ struct Class_00cffab0
     int unk204;
     CFF9B0SmallArray m_smallArray208;
     int unk210;
-    Container_00cffab0* m_container214;
+    hkpEntityCallbackUtil_Container* m_container214;
 
     void hkpEntity_sortConstraintsSlavesDeterministically();
 };
 
 // Calls vfn2 on the container's listeners, then vfn4 / vfn6 on the other listener arrays until each is empty, with UpdateNodeSlotIndices in between.
 // @fnv 0x00cffab0
-// src: HAVOK_LIB 0x00cffab0
+// src: XBOX_RETAIL_PDB 0x00cffab0
 // pdb: hkpEntityCallbackUtil::fireEntityRemoved | hkpEntityCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: entity
 // pdb locals: assertBuf, ostr
-void __cdecl hkpEntityCallbackUtil_fireEntityRemoved(Class_00cffab0* entity)
+void __cdecl hkpEntityCallbackUtil_fireEntityRemoved(hkpEntity* entity)
 {
-    Container_00cffab0* container = entity->m_container214;
+    hkpEntityCallbackUtil_Container* container = entity->m_container214;
     volatile unsigned int tb;
     if (container)
     {
@@ -783,7 +783,7 @@ extern const char g_CFFCF0TimerEnd[];
 
 // Iterates the owner's listener list in reverse and invokes each non-null listener's callback, bracketing each call with timer begin/end markers.
 // @fnv 0x00cffcf0
-// src: HAVOK_LIB 0x00cffcf0
+// src: XBOX_RETAIL_PDB 0x00cffcf0
 // pdb: hkpEntityCallbackUtil::fireEntityShapeSet | hkpEntityCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: entity
 void __cdecl hkpEntityCallbackUtil_fireEntityShapeSet(CFFCF0Owner* entity)
@@ -806,7 +806,7 @@ void __cdecl hkpEntityCallbackUtil_fireEntityShapeSet(CFFCF0Owner* entity)
 
 extern "C" void _ReadWriteBarrier(void);
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
 unsigned __int64 __cdecl __rdtsc(void);
 
@@ -873,7 +873,7 @@ void __cdecl hkpEntityCallbackUtil_fireEntitySetMotionType(TaskOwner* entity)
             {
                 if (pList->m_ppItems[i] != 0)
                 {
-                    hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(DAT_0126835c);
+                    hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(g_pMonitorStream_0126835c);
                     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
                     {
                         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -886,7 +886,7 @@ void __cdecl hkpEntityCallbackUtil_fireEntitySetMotionType(TaskOwner* entity)
 
                     pList->m_ppItems[i]->vtbl10(entity);
 
-                    pBuf = (hkMonitorStream*)pfnTls(DAT_0126835c);
+                    pBuf = (hkMonitorStream*)pfnTls(g_pMonitorStream_0126835c);
                     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
                     {
                         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -903,7 +903,7 @@ void __cdecl hkpEntityCallbackUtil_fireEntitySetMotionType(TaskOwner* entity)
     }
 }
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 extern "C" void _ReadWriteBarrier(void);
 
 unsigned __int64 __cdecl __rdtsc(void);
@@ -970,7 +970,7 @@ void __cdecl hkpEntityCallbackUtil_fireEntityDeleted(ProfOwner* entity)
             {
                 if (pList->m_ppItems[i] != 0)
                 {
-                    hkMonitorStream* pBuf = (hkMonitorStream*)pfnTlsGetValue(DAT_0126835c);
+                    hkMonitorStream* pBuf = (hkMonitorStream*)pfnTlsGetValue(g_pMonitorStream_0126835c);
                     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
                     {
                         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -981,7 +981,7 @@ void __cdecl hkpEntityCallbackUtil_fireEntityDeleted(ProfOwner* entity)
                         pBuf->m_end.m_storage = reinterpret_cast<char*>(pRec + 1);
                     }
                     pList->m_ppItems[i]->vtbl14(entity);
-                    hkMonitorStream* pBuf2 = (hkMonitorStream*)pfnTlsGetValue(DAT_0126835c);
+                    hkMonitorStream* pBuf2 = (hkMonitorStream*)pfnTlsGetValue(g_pMonitorStream_0126835c);
                     if (pBuf2->m_end.m_storage < pBuf2->m_capacityMinus16.m_storage)
                     {
                         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf2->m_end.m_storage);
@@ -1000,9 +1000,9 @@ void __cdecl hkpEntityCallbackUtil_fireEntityDeleted(ProfOwner* entity)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern unsigned long DAT_0126835c;
-extern char DAT_010cca44[];
-extern char DAT_010c41f8[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern char str_TtcpAddCb[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 struct TimerEntry
 {
     const char* m_name;
@@ -1011,7 +1011,7 @@ struct TimerEntry
 };
 static inline void TimerWriteV(const char* name, volatile unsigned int& t)
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (s->m_end.val() < s->m_capacityMinus16.val())
     {
         TimerEntry* h = (TimerEntry*)s->m_end.val();
@@ -1057,9 +1057,9 @@ struct ListenerOwner
     int m_1e0, m_1e4, m_1e8, m_1ec, m_1f0, m_1f4, m_1f8, m_1fc;
     CFF9B0SmallArray m_kListeners;
 };
-// Sets event->m_pObservedSource to owner, calls callback on each non-null listener in reverse with timers, then calls FUN_00cff9b0 to remove null entries.
+// Sets event->m_pObservedSource to owner, calls callback on each non-null listener in reverse with timers, then calls Hkpentitycallbackutil_RemoveNullEntries to remove null entries.
 // @fnv 0x00d00110
-// src: HAVOK_LIB 0x00d00110
+// src: XBOX_RETAIL_PDB 0x00d00110
 // pdb: hkpEntityCallbackUtil::fireContactPointAddedInternal | hkpEntityCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: entity, event
 void __cdecl hkpEntityCallbackUtil_fireContactPointAddedInternal(ListenerOwner* entity, ListenerEvent* event)
@@ -1072,9 +1072,9 @@ void __cdecl hkpEntityCallbackUtil_fireContactPointAddedInternal(ListenerOwner* 
         {
             volatile unsigned int t1;
             volatile unsigned int uiTimerEnd;
-            TimerWriteV(DAT_010cca44, t1);
+            TimerWriteV(str_TtcpAddCb, t1);
             ((ContactListener*)kListeners.m_data[i])->callback(event);
-            TimerWriteV(DAT_010c41f8, uiTimerEnd);
+            TimerWriteV(g_CFFCF0TimerEnd_010c41f8, uiTimerEnd);
         }
     }
     Hkpentitycallbackutil_RemoveNullEntries(kListeners);
@@ -1239,9 +1239,9 @@ struct CManager
     int unk1FC;
     CFF9B0SmallArray m_kListeners;
 };
-// Sets ev->m_pOwnerObject to mgr, iterates mgr->m_kListeners in reverse calling m05 on each CListener with ev, then calls FUN_00cff9b0 on the listener array.
+// Sets ev->m_pOwnerObject to mgr, iterates mgr->m_kListeners in reverse calling m05 on each CListener with ev, then calls Hkpentitycallbackutil_RemoveNullEntries on the listener array.
 // @fnv 0x00d001c0
-// src: HAVOK_LIB 0x00d001c0
+// src: XBOX_RETAIL_PDB 0x00d001c0
 // pdb: hkpEntityCallbackUtil::fireContactPointRemovedInternal | hkpEntityCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: entity, event
 void hkpEntityCallbackUtil_fireContactPointRemovedInternal(CManager* entity, CEvent* event)
@@ -1287,7 +1287,7 @@ void hkpEntityCallbackUtil_fireContactPointRemovedInternal(CManager* entity, CEv
     Hkpentitycallbackutil_RemoveNullEntries(*list);
 }
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 // string literals used inline
 // (see below)
 
@@ -1295,22 +1295,22 @@ unsigned __int64 __cdecl __rdtsc(void);
 
 
 
-class ListItem_cffa00
+class hkpEntityCallbackUtil_ListItem
 {
   public:
     virtual void vtbl00(void);
     virtual void vtbl04(void* pOwner);
 };
 
-struct ItemList_cffa00
+struct hkpEntityCallbackUtil_ItemList
 {
     DWORD unk00;
     DWORD unk04;
-    ListItem_cffa00** m_ppItems;
+    hkpEntityCallbackUtil_ListItem** m_ppItems;
     WORD m_wCount;
 };
 
-struct ProfOwner_cffa00
+struct hkpEntityCallbackUtil_ProfOwner
 {
     DWORD unk000, unk004, unk008, unk00C, unk010, unk014, unk018, unk01C;
     DWORD unk020, unk024, unk028, unk02C, unk030, unk034, unk038, unk03C;
@@ -1329,19 +1329,19 @@ struct ProfOwner_cffa00
     DWORD unk1C0, unk1C4, unk1C8, unk1CC, unk1D0, unk1D4, unk1D8, unk1DC;
     DWORD unk1E0, unk1E4, unk1E8, unk1EC, unk1F0, unk1F4, unk1F8, unk1FC;
     DWORD unk200, unk204, unk208, unk20C, unk210;
-    ItemList_cffa00* m_pItems;
+    hkpEntityCallbackUtil_ItemList* m_pItems;
 };
 
 // Iterates pOwner->m_pItems in reverse, writing TtentAddCb/Et rdtsc ticks to the TLS hkMonitorStream and calling vtbl04 on each item.
 // @fnv 0x00cffa00
-// src: HAVOK_LIB 0x00cffa00
+// src: XBOX_RETAIL_PDB 0x00cffa00
 // pdb: hkpEntityCallbackUtil::fireEntityAdded | hkpEntityCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: entity
 // pdb locals: assertBuf, ostr
-void __cdecl hkpEntityCallbackUtil_fireEntityAdded(ProfOwner_cffa00* entity)
+void __cdecl hkpEntityCallbackUtil_fireEntityAdded(hkpEntityCallbackUtil_ProfOwner* entity)
 {
     LPVOID(WINAPI * pfnTlsGetValue)(DWORD) = TlsGetValue;
-    ItemList_cffa00* pList = entity->m_pItems;
+    hkpEntityCallbackUtil_ItemList* pList = entity->m_pItems;
     int i;
     volatile DWORD ticks[2];
 
@@ -1354,7 +1354,7 @@ void __cdecl hkpEntityCallbackUtil_fireEntityAdded(ProfOwner_cffa00* entity)
             {
                 if (pList->m_ppItems[i] != 0)
                 {
-                    hkMonitorStream* pBuf = (hkMonitorStream*)pfnTlsGetValue(DAT_0126835c);
+                    hkMonitorStream* pBuf = (hkMonitorStream*)pfnTlsGetValue(g_pMonitorStream_0126835c);
                     if (pBuf->m_end.val() < pBuf->m_capacityMinus16.val())
                     {
                         hkMonitorStream::TimerCommand* pRec = (hkMonitorStream::TimerCommand*)pBuf->m_end.val();
@@ -1365,7 +1365,7 @@ void __cdecl hkpEntityCallbackUtil_fireEntityAdded(ProfOwner_cffa00* entity)
                         pBuf->m_end.m_storage = (char*)(pRec + 1);
                     }
                     pList->m_ppItems[i]->vtbl04(entity);
-                    hkMonitorStream* pBuf2 = (hkMonitorStream*)pfnTlsGetValue(DAT_0126835c);
+                    hkMonitorStream* pBuf2 = (hkMonitorStream*)pfnTlsGetValue(g_pMonitorStream_0126835c);
                     if (pBuf2->m_end.val() < pBuf2->m_capacityMinus16.val())
                     {
                         hkMonitorStream::TimerCommand* pRec = (hkMonitorStream::TimerCommand*)pBuf2->m_end.val();
@@ -1381,7 +1381,7 @@ void __cdecl hkpEntityCallbackUtil_fireEntityAdded(ProfOwner_cffa00* entity)
     }
 }
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 unsigned __int64 __cdecl __rdtsc(void);
 struct TraceTick
 {
@@ -1407,7 +1407,7 @@ struct ItemTable
 };
 // Iterates the owner's item table in reverse, calling each item's v04 with apParam and recording TtNewCollCb and Et profiler ticks.
 // @fnv 0x00cfffb0
-// src: HAVOK_LIB 0x00cfffb0
+// src: XBOX_RETAIL_PDB 0x00cfffb0
 // pdb: hkpEntityCallbackUtil::fireContactConstraintAddedCallback | hkpEntityCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: entity, event
 void __cdecl hkpEntityCallbackUtil_fireContactConstraintAddedCallback(void* entity, void* event)
@@ -1424,7 +1424,7 @@ void __cdecl hkpEntityCallbackUtil_fireContactConstraintAddedCallback(void* enti
         {
             if (pItemTable->m_ppItems[i] != 0)
             {
-                hkMonitorStream* pBuf = (hkMonitorStream*)pfnTlsGetValue(DAT_0126835c);
+                hkMonitorStream* pBuf = (hkMonitorStream*)pfnTlsGetValue(g_pMonitorStream_0126835c);
                 if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
                 {
                     hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -1437,7 +1437,7 @@ void __cdecl hkpEntityCallbackUtil_fireContactConstraintAddedCallback(void* enti
 
                 pItemTable->m_ppItems[i]->v04(event);
 
-                hkMonitorStream* pBuf2 = (hkMonitorStream*)pfnTlsGetValue(DAT_0126835c);
+                hkMonitorStream* pBuf2 = (hkMonitorStream*)pfnTlsGetValue(g_pMonitorStream_0126835c);
                 if (pBuf2->m_end.m_storage < pBuf2->m_capacityMinus16.m_storage)
                 {
                     hkMonitorStream::TimerCommand* pRec2 = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf2->m_end.m_storage);
@@ -1454,8 +1454,8 @@ void __cdecl hkpEntityCallbackUtil_fireContactConstraintAddedCallback(void* enti
     Hkpentitycallbackutil_RemoveNullEntries(*(CFF9B0SmallArray*)pItemTable);
 }
 
-extern DWORD DAT_0126835c;
-extern LPVOID(WINAPI* DAT_00fdf044)(DWORD);
+extern DWORD g_pMonitorStream_0126835c;
+extern LPVOID(WINAPI* g_pfnTlsGetValue)(DWORD);
 unsigned __int64 __cdecl __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
 struct TaskContext
@@ -1475,12 +1475,12 @@ class TaskObjV7
     virtual void v05(void);
     virtual void v06(TaskContext* pContext);
 };
-extern const char str_010cca5c[];
-extern const char str_010c41f8[];
+extern const char str_TtcpProCb[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 typedef CFF9B0SmallArray TaskArray;
-// Stores pOwner in pContext, calls v06(pContext) on each non-null entry of the array at pOwner+0x200 in reverse with profiler records, then calls FUN_00cff9b0.
+// Stores pOwner in pContext, calls v06(pContext) on each non-null entry of the array at pOwner+0x200 in reverse with profiler records, then calls Hkpentitycallbackutil_RemoveNullEntries.
 // @fnv 0x00d00270
-// src: HAVOK_LIB 0x00d00270
+// src: XBOX_RETAIL_PDB 0x00d00270
 // pdb: hkpEntityCallbackUtil::fireContactProcessInternal | hkpEntityCallbackUtil.obj | retail, string-set bridge, high
 // pdb params: entity, event
 void __cdecl hkpEntityCallbackUtil_fireContactProcessInternal(void* entity, TaskContext* event)
@@ -1492,16 +1492,16 @@ void __cdecl hkpEntityCallbackUtil_fireContactProcessInternal(void* entity, Task
     int i = (int)pArr->m_iElementCount - 1;
     if (i >= 0)
     {
-        LPVOID(WINAPI * pfnTls)(DWORD) = DAT_00fdf044;
+        LPVOID(WINAPI * pfnTls)(DWORD) = g_pfnTlsGetValue;
         do
         {
             if (pArr->m_data[i] != 0)
             {
-                hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(DAT_0126835c);
+                hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(g_pMonitorStream_0126835c);
                 hkMonitorStream::TimerCommand* cur = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
                 if (reinterpret_cast<char*>(cur) < pBuf->m_capacityMinus16.m_storage)
                 {
-                    cur->m_commandAndMonitor = str_010cca5c;
+                    cur->m_commandAndMonitor = str_TtcpProCb;
                     _ReadWriteBarrier();
                     volatile DWORD dwStartTick = (DWORD)__rdtsc();
                     cur->m_time0 = dwStartTick;
@@ -1509,11 +1509,11 @@ void __cdecl hkpEntityCallbackUtil_fireContactProcessInternal(void* entity, Task
                     pBuf->m_end.m_storage = reinterpret_cast<char*>(cur);
                 }
                 ((TaskObjV7*)pArr->m_data[i])->v06(event);
-                pBuf = (hkMonitorStream*)pfnTls(DAT_0126835c);
+                pBuf = (hkMonitorStream*)pfnTls(g_pMonitorStream_0126835c);
                 cur = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
                 if (reinterpret_cast<char*>(cur) < pBuf->m_capacityMinus16.m_storage)
                 {
-                    cur->m_commandAndMonitor = str_010c41f8;
+                    cur->m_commandAndMonitor = g_CFFCF0TimerEnd_010c41f8_2;
                     _ReadWriteBarrier();
                     *pEndTick = (DWORD)__rdtsc();
                     cur->m_time0 = *pEndTick;

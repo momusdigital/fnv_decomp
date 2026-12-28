@@ -30,13 +30,13 @@ unsigned int NiSkinPartition::Partition::GetStripLengthSum()
     return sum;
 }
 
-const void* g_011f5b1c;
+const void* g_kSkinPartitionRTTI_011f5b1c;
 
 // @fnv 0x00a820d0
 // src: COMMUNITY 0x00a820d0
 const void* __cdecl NiSkinPartition_GetRTTI()
 {
-    return &g_011f5b1c;
+    return &g_kSkinPartitionRTTI_011f5b1c;
 }
 
 // @fnv 0x00a82600
@@ -72,7 +72,7 @@ bool Holder::ContainsSortedSubset(const Holder* pkOther)
     return true;
 }
 
-extern int DAT_0109e47c;
+extern int NiSkinPartition_vtable;
 struct P03MM
 {
     void __thiscall _DeallocateAlias(void* apMem);
@@ -82,14 +82,14 @@ struct S : NiRefObject
 {
     int f8;
     void* fC;
-    void __thiscall SetVtableAndProcessState_00a824d0();
+    void __thiscall DestroySkinPartition();
 };
 // @fnv 0x00a824d0
-// src: GUESS 0x00a824d0 (confidence: low)
+// src: GUESS 0x00a824d0 (confidence: high)
 // pdb: NiSkinPartition::~NiSkinPartition | NiSkinPartition.obj | retail, object-file run extension, low
-void __thiscall S::SetVtableAndProcessState_00a824d0()
+void __thiscall S::DestroySkinPartition()
 {
-    *(void**)this = (void*)&DAT_0109e47c;
+    *(void**)this = (void*)&NiSkinPartition_vtable;
     if (NiRenderer::ms_pRenderer)
         ((void(__thiscall*)(NiRenderer*, void*))(*(void***)NiRenderer::ms_pRenderer)[64])(NiRenderer::ms_pRenderer,
                                                                                           this);
@@ -148,7 +148,7 @@ __declspec(nothrow) __forceinline NiTPointerMap<unsigned int, float>::~NiTPointe
 __declspec(nothrow) void* __cdecl NiMalloc(unsigned int);
 __declspec(nothrow) void __cdecl NiFreeAlias(void*);
 
-struct FUN_00a82710_shell
+struct NiTSet_UInt16_Add_Class
 {
     void* m_p;
     unsigned int m_iElementCount;
@@ -161,7 +161,7 @@ struct FUN_00a82710_shell
 // pdb: NiTSet<unsigned short,NiTMallocInterface<unsigned short> >::Realloc | NiSkinPartition.obj | retail, call graph (shared callers), low
 // pdb params: uiNewSize
 // pdb locals: pNewBase, i
-void FUN_00a82710_shell::NiTSet_UInt16_Add(unsigned int n)
+void NiTSet_UInt16_Add_Class::NiTSet_UInt16_Add(unsigned int n)
 {
     if (n != m_iElementCount)
     {
@@ -180,7 +180,7 @@ void FUN_00a82710_shell::NiTSet_UInt16_Add(unsigned int n)
     }
 }
 
-struct FUN_00a82890_shell
+struct ContainsAllIndexedTriples_Class
 {
     char __thiscall ContainsAllValues(void*);
     char __thiscall ContainsAllIndexedTriples(const unsigned short* a, const void* b);
@@ -189,7 +189,7 @@ struct FUN_00a82890_shell
 // Calls ContainsAllValues on three offsets into b taken from a, returning 0 if any call fails and 1 otherwise.
 // @fnv 0x00a82890
 // src: GUESS 0x00a82890 (confidence: medium)
-char __thiscall FUN_00a82890_shell::ContainsAllIndexedTriples(const unsigned short* a, const void* apBase)
+char __thiscall ContainsAllIndexedTriples_Class::ContainsAllIndexedTriples(const unsigned short* a, const void* apBase)
 {
     for (unsigned int i = 0; i < 3; ++i)
         if (!ContainsAllValues((char*)apBase + a[i] * 12))
@@ -198,16 +198,16 @@ char __thiscall FUN_00a82890_shell::ContainsAllIndexedTriples(const unsigned sho
 }
 
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00a82c70_holder
+struct DestroyIfFlagged_holder
 {
-    void SetVtableAndProcessState_00a824d0();
+    void DestroySkinPartition();
     void* DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_00a824d0, then deletes this with size 0x10 when bit 0 of a is set, and returns this.
+// Calls DestroySkinPartition, then deletes this with size 0x10 when bit 0 of a is set, and returns this.
 // @fnv 0x00a82c70
-void* FUN_00a82c70_holder::DestroyIfFlagged(unsigned int auiFlags)
+void* DestroyIfFlagged_holder::DestroyIfFlagged(unsigned int auiFlags)
 {
-    SetVtableAndProcessState_00a824d0();
+    DestroySkinPartition();
     if (auiFlags & 1)
         _delete(this, 0x10);
     return this;
@@ -221,7 +221,7 @@ struct C082d30
     void NiTSet_UInt16_Add(unsigned int);
     void AppendMatchingIndices(int, int*, unsigned int);
 };
-// Scans the first c entries of b and appends the index of each entry equal to a to f0, growing the buffer via FUN_00a82710 when full.
+// Scans the first c entries of b and appends the index of each entry equal to a to f0, growing the buffer via NiTSet_UInt16_Add when full.
 // @fnv 0x00a82d30
 // pdb: NiSkinPartition::TriangleSet::AddTriangles | NiSkinPartition.obj | retail, object-file run extension, low
 // pdb params: uiPartition, puiTriangleToPartition, uiTriangles
@@ -258,20 +258,20 @@ struct MyCls
     Dummy13 _0c;
     int _40;
     int _44;
-    void _Call_a5d3a0();
+    void NiObject_Call();
     void NiSkinData_ComputeBoneBounds(int);
     MyCls* InitFromData(int, int, const Dummy13&, int);
 };
-extern int DAT_0109e574;
+extern int NiSkinData_vtable;
 int __cdecl NiSkinData_ComputeBoneBounds();
-// Initialises the object: sets the vtable, clears _08, copies a3 into _0c, stores a2 and a1, then calls FUN_00a853c0(a4) and returns this.
+// Initialises the object: sets the vtable, clears _08, copies a3 into _0c, stores a2 and a1, then calls ComputeBoneBounds(a4) and returns this.
 // @fnv 0x00a854c0
 // pdb: NiSkinData::NiSkinData | NiSkinData.obj | retail, object-file run extension, low
 // pdb params: uiBones, pkBoneData, kRootParentToSkin, pkVerts
 MyCls* MyCls::InitFromData(int a1, int a2, const Dummy13& aData, int a4)
 {
-    _Call_a5d3a0();
-    vf = (void*)&DAT_0109e574;
+    NiObject_Call();
+    vf = (void*)&NiSkinData_vtable;
     _08 = 0;
     _0c = aData;
     _40 = a2;
@@ -283,12 +283,12 @@ MyCls* MyCls::InitFromData(int a1, int a2, const Dummy13& aData, int a4)
 void* __cdecl _NiMalloc(unsigned int);
 void __cdecl _NiFree(void*);
 
-struct FUN_00a826b0_shell
+struct SetCapacity_Class
 {
     void* m_p;
     unsigned int m_uiItemCount;
     unsigned int m_uiBufferCapacity;
-    void ReleaseStorage_00a826b0(unsigned int n);
+    void SetCapacity(unsigned int n);
 };
 
 // @fnv 0x00a826b0
@@ -296,7 +296,7 @@ struct FUN_00a826b0_shell
 // pdb: NiTSet<NiSkinPartition::Interaction,NiTMallocInterface<NiSkinPartition::Interaction> >::Realloc | NiSkinPartition.obj | retail, object-file run extension, low
 // pdb params: uiNewSize
 // pdb locals: pNewBase, i
-void FUN_00a826b0_shell::ReleaseStorage_00a826b0(unsigned int n)
+void SetCapacity_Class::SetCapacity(unsigned int n)
 {
     if (n == m_uiItemCount)
         return;
@@ -326,7 +326,7 @@ void FUN_00a826b0_shell::ReleaseStorage_00a826b0(unsigned int n)
     m_uiItemCount = n;
 }
 
-struct FUN_00a81ff0_elem
+struct NiSkinPartition_Partition_elem
 {
     int m_00;
     int m_04;
@@ -339,21 +339,21 @@ struct FUN_00a81ff0_elem
     int m_20;
     int m_24;
     int m_28;
-    bool NiSkinPartition_Partition_IsEqual(const FUN_00a81ff0_elem* kPartition);
+    bool NiSkinPartition_Partition_IsEqual(const NiSkinPartition_Partition_elem* kPartition);
 };
 
-struct FUN_00a81ff0_cls
+struct NiObject_View
 {
     int m_00;
     int m_04;
     unsigned int m_uiItemCount;
-    FUN_00a81ff0_elem* m_pElements;
-    bool IsSameAs(const FUN_00a81ff0_cls* pObject);
-    bool Equals(const FUN_00a81ff0_cls* other);
+    NiSkinPartition_Partition_elem* m_pElements;
+    bool IsSameAs(const NiObject_View* pObject);
+    bool Equals(const NiObject_View* other);
 };
 
 // @fnv 0x00a81ff0
-bool FUN_00a81ff0_cls::Equals(const FUN_00a81ff0_cls* other)
+bool NiObject_View::Equals(const NiObject_View* other)
 {
     if (!IsSameAs(other))
         return false;
@@ -363,11 +363,11 @@ bool FUN_00a81ff0_cls::Equals(const FUN_00a81ff0_cls* other)
     unsigned int i = 0;
     if (count > 0)
     {
-        FUN_00a81ff0_elem* a = m_pElements;
+        NiSkinPartition_Partition_elem* a = m_pElements;
         int iOffset = (int)other->m_pElements - (int)m_pElements;
         do
         {
-            if (!a->NiSkinPartition_Partition_IsEqual((FUN_00a81ff0_elem*)((int)a + iOffset)))
+            if (!a->NiSkinPartition_Partition_IsEqual((NiSkinPartition_Partition_elem*)((int)a + iOffset)))
                 return false;
             i++;
             a++;
@@ -633,7 +633,7 @@ struct ItemSet
     unsigned int m_uiItemCount;
 };
 
-// Scans the item set for an entry whose flags byte equals key and whose FUN_00a82890 check succeeds, marking it and returning its index, or -1 if none match.
+// Scans the item set for an entry whose flags byte equals key and whose ContainsAllIndexedTriples check succeeds, marking it and returning its index, or -1 if none match.
 // @fnv 0x00a82c90
 int __cdecl FindMatchingItem(ItemSet* pItemSet, const unsigned short* a2, const void* a3, unsigned char* flags,
                              unsigned char key)
@@ -643,7 +643,7 @@ int __cdecl FindMatchingItem(ItemSet* pItemSet, const unsigned short* a2, const 
         if (flags[i] == key)
         {
             void*& pItem = pItemSet->m_items[i];
-            if (((FUN_00a82890_shell*)pItem)->ContainsAllIndexedTriples(a2, a3))
+            if (((ContainsAllIndexedTriples_Class*)pItem)->ContainsAllIndexedTriples(a2, a3))
             {
                 flags[i] = 1;
                 return (int)i;
@@ -653,19 +653,20 @@ int __cdecl FindMatchingItem(ItemSet* pItemSet, const unsigned short* a2, const 
     return -1;
 }
 
-// FUN_00a833a0 : constructor of a three-dword value object; zeroes all members.
+// ZeroThreeFields : constructor of a three-dword value object; zeroes all members.
 
-struct FUN_00a833a0_cls
+struct ZeroThreeFields_Class
 {
     int m_i00;
     int m_i04;
     int m_i08;
 
-    FUN_00a833a0_cls();
+    ZeroThreeFields_Class();
 };
 
 // @fnv 0x00a833a0
-FUN_00a833a0_cls::FUN_00a833a0_cls()
+// src: GUESS 0x00a833a0 (confidence: low)
+ZeroThreeFields_Class::ZeroThreeFields_Class()
 {
     m_i00 = 0;
     m_i04 = 0;
@@ -705,7 +706,7 @@ struct PartitionCompare : NiSkinPartition::Partition
     bool NiSkinPartition_Partition_IsEqual(const PartitionCompare* kPartition);
 };
 // @fnv 0x00a81c90
-// src: GAMEBRYO_LIB 0x00a81c90
+// src: XBOX_DEBUG_PDB 0x00a81c90
 // pdb: NiSkinPartition::Partition::IsEqual | NiSkinPartition.obj | debug, upstream name already matches, high
 // pdb params: kPartition
 // pdb locals: uiInteractions, uiStripLengthSum
@@ -1188,7 +1189,7 @@ class SkinPartitionOwner : public SkinObjectBase
 
 // Appends the RTTI name and one line per partition listing its bone count to the viewer strings array.
 // @fnv 0x00a846e0
-// src: XBOX_PDB 0x00a846e0
+// src: XBOX_RETAIL_PDB 0x00a846e0
 // pdb: NiSkinPartition::GetViewerStrings | NiSkinPartition.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: ui, strpartInfo
@@ -1293,29 +1294,29 @@ void PartitionSave::WriteToStream(NiStream& kStream)
     }
 }
 
-struct Skp_00a828d0_pair
+struct PopulateSkinData_Skp_pair
 {
     unsigned int key;
     float weight;
 };
-struct Skp_00a828d0_grp
+struct PopulateSkinData_Skp_grp
 {
-    Skp_00a828d0_pair* items;
+    PopulateSkinData_Skp_pair* items;
     unsigned int unk04;
     unsigned int count;
 };
-struct Skp_00a828d0_src
+struct PopulateSkinData_Skp_src
 {
     unsigned short* data;
     unsigned int unk04;
     unsigned int count;
 };
 
-struct Skp_00a828d0_cls : NiSkinPartition::Partition
+struct PopulateSkinData_Skp_cls : NiSkinPartition::Partition
 {
     unsigned short* SplitTriangles(GeomData* pkData, void* pkSet);
     void ExpandTriangles(void* pkSet, void* pkSource, unsigned short* pusRemap);
-    void PopulateSkinData(GeomData* pkData, Skp_00a828d0_src* pkSrc, void* pkSet, Skp_00a828d0_grp* pkGroups,
+    void PopulateSkinData(GeomData* pkData, PopulateSkinData_Skp_src* pkSrc, void* pkSet, PopulateSkinData_Skp_grp* pkGroups,
                           bool bWeights, bool bZeroPalette, unsigned char ucBonesPerVertex, unsigned int uiBones);
 };
 
@@ -1324,8 +1325,8 @@ void __cdecl FreeBlock(void* p);
 
 // Fills bone palette, vertex weights and bone indices from pkSrc and pkGroups, splitting and expanding triangles via SplitTriangles and ExpandTriangles.
 // @fnv 0x00a828d0
-void Skp_00a828d0_cls::PopulateSkinData(GeomData* pkData, Skp_00a828d0_src* pkSrc, void* pkSet,
-                                        Skp_00a828d0_grp* pkGroups, bool bWeights, bool bZeroPalette,
+void PopulateSkinData_Skp_cls::PopulateSkinData(GeomData* pkData, PopulateSkinData_Skp_src* pkSrc, void* pkSet,
+                                        PopulateSkinData_Skp_grp* pkGroups, bool bWeights, bool bZeroPalette,
                                         unsigned char ucBonesPerVertex, unsigned int uiBones)
 {
     int n = (int)pkSrc->count;
@@ -1360,12 +1361,12 @@ void Skp_00a828d0_cls::PopulateSkinData(GeomData* pkData, Skp_00a828d0_src* pkSr
         unsigned char* tmpP = (unsigned char*)AllocBlock(m_usBonesPerVertex);
         for (s = 0; s < m_usVertices; ++s)
         {
-            Skp_00a828d0_grp* g = &pkGroups[m_pusVertexMap[s]];
+            PopulateSkinData_Skp_grp* g = &pkGroups[m_pusVertexMap[s]];
             float* pW = tmpW;
             unsigned char* pP = tmpP;
             for (j = 0; j < g->count; ++j)
             {
-                Skp_00a828d0_pair* it = &g->items[j];
+                PopulateSkinData_Skp_pair* it = &g->items[j];
                 *pW++ = it->weight;
                 *pP++ = (unsigned char)((unsigned int*)pkSet)[it->key];
             }
@@ -1403,7 +1404,7 @@ void Skp_00a828d0_cls::PopulateSkinData(GeomData* pkData, Skp_00a828d0_src* pkSr
         float* outW = m_pfWeights;
         for (s = 0; s < m_usVertices; ++s)
         {
-            Skp_00a828d0_grp* g = &pkGroups[m_pusVertexMap[s]];
+            PopulateSkinData_Skp_grp* g = &pkGroups[m_pusVertexMap[s]];
             for (j = 0; j < pkSrc->count; ++j)
             {
                 float w;
@@ -1469,7 +1470,7 @@ struct PartitionLoader : NiSkinPartition::Partition
 
 // Reads skin partition vertex, triangle, strip, weight and bone palette data from kStream, allocating buffers as needed.
 // @fnv 0x00a82d90
-// src: COMMUNITY 0x00a82d90
+// src: XBOX_RETAIL_PDB 0x00a82d90
 // pdb: NiSkinPartition::Partition::LoadBinary | NiSkinPartition.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bHasWeights, bHasList, bHasPalette, uiListLen, uiInteractions, bHasMap
@@ -1551,14 +1552,14 @@ void PartitionLoader::NiSkinPartition_Partition_LoadBinary(NiStream& kStream)
     }
 }
 
-class FUN_00a89af0_helper
+class LinkObject_helper
 {
   public:
     void nullsub_3(NiStream& kStream);
 };
 
 
-class SaverA83C : public FUN_00a89af0_helper
+class SaverA83C : public LinkObject_helper
 {
   public:
     int m_unk00[2];
@@ -1570,7 +1571,7 @@ class SaverA83C : public FUN_00a89af0_helper
 
 // Calls the base serialization method, writes m_uiCount, then serializes each partition.
 // @fnv 0x00a83ce0
-// src: XBOX_PDB 0x00a83ce0
+// src: XBOX_RETAIL_PDB 0x00a83ce0
 // pdb: NiSkinPartition::SaveBinary | NiSkinPartition.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: i
@@ -1675,7 +1676,7 @@ __declspec(nothrow) void* __cdecl NiMalloc(unsigned int);
 __declspec(nothrow) void __cdecl NiFreeAlias(void*);
 extern MemoryManager _g_memoryManager;
 int __cdecl NiSkinData_BoneVertData_Compare(const unsigned short*, const unsigned short*);
-void __cdecl FUN_00ec6f20(void*, unsigned int, unsigned int,
+void __cdecl SortArray(void*, unsigned int, unsigned int,
                           int(__cdecl*)(const unsigned short*, const unsigned short*));
 template <class T> struct BoneArray
 {
@@ -1759,7 +1760,7 @@ public:
     unsigned int m_pRayCursor;
 
     void Realloc(unsigned int);
-    void ProcessEntries_00a56e60(unsigned int ItemUpdateArray);
+    void GrowUpdateTaskPool(unsigned int ItemUpdateArray);
     unsigned int Find(Item* item);
     int Find(unsigned int value);
     void Add(Item* item);
@@ -1802,7 +1803,7 @@ void __stdcall NiSkinPartition_CreateInitialBoneSets(ScriptProgram* pkTriData, B
                                     set->Add(bone);
                             }
                         }
-                        FUN_00ec6f20(set->data, set->count, 2, NiSkinData_BoneVertData_Compare);
+                        SortArray(set->data, set->count, 2, NiSkinData_BoneVertData_Compare);
                     }
                 }
                 if (!found)
@@ -1818,7 +1819,7 @@ void __stdcall NiSkinPartition_CreateInitialBoneSets(ScriptProgram* pkTriData, B
                                 set->Add(bone);
                         }
                     }
-                    FUN_00ec6f20(set->data, set->count, 2, NiSkinData_BoneVertData_Compare);
+                    SortArray(set->data, set->count, 2, NiSkinData_BoneVertData_Compare);
                     kBoneSets->Add(set);
                 }
             }
@@ -1847,7 +1848,7 @@ void __stdcall NiSkinPartition_CreateInitialBoneSets(ScriptProgram* pkTriData, B
                         }
                     }
                 }
-                FUN_00ec6f20(set->data, set->count, 2, NiSkinData_BoneVertData_Compare);
+                SortArray(set->data, set->count, 2, NiSkinData_BoneVertData_Compare);
                 unsigned int index = 0;
                 while (index < kBoneSets->count)
                 {
@@ -2034,8 +2035,8 @@ namespace SkinWeights {
 
 extern "C" __declspec(nothrow) void* __cdecl NiMalloc(unsigned int);
 extern "C" __declspec(nothrow) void __cdecl NiFreeAlias(void*);
-__declspec(nothrow) void* FUN_00ec61c0(void*, int, unsigned int) throw();
-extern const float DAT_01016970;
+__declspec(nothrow) void* _fnv_zlib_memset_00ec61c0(void*, int, unsigned int) throw();
+extern const float g_fPrjMaxDistance_01016970;
 
 struct Weight
 {
@@ -2043,7 +2044,7 @@ struct Weight
     float weight;
 };
 int CompareFloatDescending(const void*, const void*);
-__declspec(nothrow) void FUN_00ec6f20(void*, unsigned int, unsigned int, int (*)(const void*, const void*)) throw();
+__declspec(nothrow) void SortArray(void*, unsigned int, unsigned int, int (*)(const void*, const void*)) throw();
 
 struct Group
 {
@@ -2250,7 +2251,7 @@ bool Processor::NiSkinPartition_RemoveExcessInteractions(Geometry* pkTriData, un
                 for (;;)
                 {
                     void* position = map.GetFirstPos();
-                    float least = DAT_01016970;
+                    float least = g_fPrjMaxDistance_01016970;
                     unsigned int remove = 0;
                     do
                     {
@@ -2319,7 +2320,7 @@ bool Processor::NiSkinPartition_RemoveExcessInteractions(Geometry* pkTriData, un
         Group* group = &pkVertexInteraction[corner];
         if (group->count > ucBonesPerVertex)
         {
-            FUN_00ec6f20(group->entries, group->count, 8, CompareFloatDescending);
+            SortArray(group->entries, group->count, 8, CompareFloatDescending);
             group->count = ucBonesPerVertex;
             group->NormalizeWeights();
         }

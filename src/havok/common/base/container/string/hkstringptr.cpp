@@ -19,12 +19,12 @@ char* __cdecl hkString_strDup(const char* aString, void* apAllocator)
     return p;
 }
 
-extern void* g_01268358;
+extern void* g_pEmptyStringData;
 
 // @fnv 0x00cb0a60
 hkStringPtr::hkStringPtr() throw()
 {
-    m_stringAndFlag = static_cast<const char*>(g_01268358);
+    m_stringAndFlag = static_cast<const char*>(g_pEmptyStringData);
 }
 
 int __cdecl hkMemoryRouter_easyFree(int, int);
@@ -39,7 +39,7 @@ int __cdecl hkString_strLen(const char* s);
 
 // Writes the string s to w, or the literal "(null)" when s is null.
 // @fnv 0x00cc0080
-// src: HAVOK_LIB 0x00cc0080
+// src: XBOX_RETAIL_PDB 0x00cc0080
 // pdb: writeString | hkOStream.obj | retail, upstream name already matches, high
 // pdb params: sb, s
 static __declspec(noinline) void writeString(hkStreamWriter* sb, const char* s)
@@ -52,7 +52,7 @@ static __declspec(noinline) void writeString(hkStreamWriter* sb, const char* s)
 
 volatile int g_wcc0;
 volatile int g_scc0;
-void CallTarget_cc0080()
+void writeString_00cc0080()
 {
     hkStreamWriter* w = (hkStreamWriter*)g_wcc0;
     const char* s = (const char*)g_scc0;
@@ -62,13 +62,13 @@ void CallTarget_cc0080()
 
 // @fnv 0x00cc01c0
 // src: GUESS 0x00cc01c0 (confidence: low)
-__declspec(nothrow) hkOstream& hkOstream::ProcessAndReturnValue_00cc01c0(const char* text) throw()
+__declspec(nothrow) hkOstream& hkOstream::Append(const char* text) throw()
 {
     writeString(m_writer, text);
     return *this;
 }
 
-namespace fnv_00cb11b0 {
+namespace fnv_hkString_strNdup {
 // unit_ff4bdaca3856.cpp
 
 extern "C"
@@ -92,4 +92,4 @@ void* __cdecl hkString_strNdup(void* apSrc, int anMaxLen, void* p3)
     ((char*)buf)[len] = 0;
     return buf;
 }
-}  // namespace fnv_00cb11b0
+}  // namespace fnv_hkString_strNdup

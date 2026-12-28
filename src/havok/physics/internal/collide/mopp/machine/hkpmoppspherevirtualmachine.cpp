@@ -9,13 +9,13 @@ extern "C" void __debugbreak();
 struct MoppState { int axis[3]; int radius; int origin[3]; int offset; int shift; int properties[1]; };
 MemoryManager* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void*,HitArray*,int);
-extern unsigned char DAT_0126efbb;
+extern unsigned char g_bMoppSphereKeyCodeValid;
 void __cdecl ValidateHavokKeyCode(unsigned char*);
 struct FmtObj {
     int unk00, unk04, unk08;
-    void FUN_00cb1600(char* buf, int bufSize);
-    void ProcessAndReturnValue_00cc01c0(void* s);
-    void FUN_00cc00e0();
+    void hkErrStream_View(char* buf, int bufSize);
+    void Append(void* s);
+    void hkOstream_View();
 };
 struct Reporter {
     virtual void v0();
@@ -23,26 +23,26 @@ struct Reporter {
     virtual void v8();
     virtual int Report(int a, unsigned int b, char* c, void* d, int e);
 };
-extern Reporter* DAT_01268360;
+extern Reporter* s_instance_01268360;
 
 __forceinline void reportCorruption() {
     unsigned int buffer[128];
     FmtObj stream;
-    stream.FUN_00cb1600(reinterpret_cast<char*>(buffer), sizeof(buffer));
-    stream.ProcessAndReturnValue_00cc01c0("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
-    if (DAT_01268360->Report(3, 0x1298feddu, reinterpret_cast<char*>(buffer), ".\\Collide\\Mopp\\Machine\\hkpMoppSphereVirtualMachine.cpp", 292))
+    stream.hkErrStream_View(reinterpret_cast<char*>(buffer), sizeof(buffer));
+    stream.Append("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
+    if (s_instance_01268360->Report(3, 0x1298feddu, reinterpret_cast<char*>(buffer), ".\\Collide\\Mopp\\Machine\\hkpMoppSphereVirtualMachine.cpp", 292))
         __debugbreak();
-    stream.FUN_00cc00e0();
+    stream.hkOstream_View();
 }
 struct MoppMachine { HitArray* hits; int unk04,unk08,unk0c; int axis[3]; int radius; void hkpMoppSphereVirtualMachine_querySphereOnTree(MoppState*, const unsigned char*); };
 // @fnv 0x00e64870
-// src: HAVOK_LIB 0x00e64870
+// src: XBOX_RETAIL_PDB 0x00e64870
 // pdb: hkpMoppSphereVirtualMachine::querySphereOnTree | hkpMoppSphereVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: query, PC
 // pdb locals: scaledQuery, assertBuf, ostr
 void MoppMachine::hkpMoppSphereVirtualMachine_querySphereOnTree(MoppState* query, const unsigned char* PC) {
     MoppState local;
-    if (!DAT_0126efbb) { ValidateHavokKeyCode(&DAT_0126efbb); if (!DAT_0126efbb) return; }
+    if (!g_bMoppSphereKeyCodeValid) { ValidateHavokKeyCode(&g_bMoppSphereKeyCodeValid); if (!g_bMoppSphereKeyCodeValid) return; }
     int hit = 0;
     for (;;) {
         unsigned command = *PC;
@@ -264,7 +264,7 @@ struct xSphereMachine : MoppMachine {
 };
 
 // @fnv 0x00e64f00
-// src: HAVOK_LIB 0x00e64f00
+// src: XBOX_RETAIL_PDB 0x00e64f00
 // pdb: hkpMoppSphereVirtualMachine::querySphere | hkpMoppSphereVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: code, sphere, primitiveResults
 // pdb locals: query

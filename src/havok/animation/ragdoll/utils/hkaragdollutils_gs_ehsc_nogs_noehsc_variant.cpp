@@ -16,7 +16,7 @@ extern "C"
 }
 
 // @fnv 0x00cea7c0
-// src: HAVOK_LIB 0x00cea7c0
+// src: XBOX_RETAIL_PDB 0x00cea7c0
 // pdb: hkaRagdollUtils::reorderAndAlignForRagdoll | hkaRagdollUtils.obj | retail, upstream name already matches, high
 // pdb params: rigidBodiesInOut, constraintsInOut, warnOnAlignment
 int __cdecl hkaRagdollUtils_reorderAndAlignForRagdoll(void* rigidBodiesInOut, void* constraintsInOut, void* warnOnAlignment)
@@ -113,17 +113,17 @@ struct StringRef
     const char* text;
     StringRef() throw()
     {
-        FUN_00cb0a60();
+        Init_Class_00cb0a60();
     }
-    void FUN_00cb0a60() throw();
-    void UpdateState_00cb0c10(const char*) throw();
-    void UpdateState_00cb0c30(const void*) throw();
+    void Init_Class_00cb0a60() throw();
+    void Assign(const char*) throw();
+    void CopyFrom_00cb0c30(const void*) throw();
 };
 struct Bone
 {
     StringRef name;
     bool lockTranslation;
-    void Object_UpdateFields_00cb0c00() throw();
+    void release_00cb0c00() throw();
 };
 struct Quaternion
 {
@@ -135,12 +135,12 @@ struct Quaternion
     __declspec(noinline) void setMul(const Quaternion*, const Quaternion*) throw();
 };
 
-extern unsigned int DAT_011c16bc;
-extern "C" void __fastcall FUN_00ec408c(unsigned int);
+extern unsigned int g_uiSharedDword;
+extern "C" void __fastcall CheckSecurityCookie(unsigned int);
 // src: COMMUNITY 0x00c66320
 void Quaternion::setMul(const Quaternion* first, const Quaternion* second) throw()
 {
-    unsigned int cookie = DAT_011c16bc;
+    unsigned int cookie = g_uiSharedDword;
     __m128 a = first->value;
     __m128 b = second->value;
     __m128 cross = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(a, a, 0xc9), _mm_shuffle_ps(b, b, 0xd2)),
@@ -153,7 +153,7 @@ void Quaternion::setMul(const Quaternion* first, const Quaternion* second) throw
     sum = _mm_add_ss(_mm_shuffle_ps(product, product, 0xaa), sum);
     __m128 scalar = _mm_sub_ps(product, _mm_shuffle_ps(sum, sum, 0));
     value = _mm_shuffle_ps(xyz, _mm_unpackhi_ps(xyz, scalar), 0xc4);
-    FUN_00ec408c(cookie);
+    CheckSecurityCookie(cookie);
 }
 // hkQsTransform layout (translation, quaternion, scale; 0x00ce5070 = hkQsTransform::setFromTransform) over this unit's raw __m128/Quaternion stand-ins.
 struct RagdollQsTransform
@@ -171,11 +171,11 @@ struct RagdollQsTransform
     }
     void setFromTransformNoScale(const RagdollQsTransform*) throw();
 };
-extern const __m128 DAT_010c71e0;
-extern const __m128 DAT_010c7170;
-extern const __m128 DAT_010c44d0;
-extern const __m128 DAT_010c4c00;
-extern const __m128 DAT_010c4c10;
+extern const __m128 g_rotationOffset_010c71e0;
+extern const __m128 g_rowMask_010c7170;
+extern const __m128 negateMask_010c44d0;
+extern const __m128 negateMask_010c4c00;
+extern const __m128 g_absMask_010c4c10;
 void __cdecl hkArrayUtil__reserve(SpawnedAllocator*, void*, int, int) throw();
 struct SimdVector
 {
@@ -200,7 +200,7 @@ static __forceinline void composeTransforms(RagdollQsTransform& destination, con
     __m128 crossForward =
         _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(qForward, qForward, 0xc9), _mm_shuffle_ps(vForward, vForward, 0xd2)),
                    _mm_mul_ps(_mm_shuffle_ps(qForward, qForward, 0xd2), _mm_shuffle_ps(vForward, vForward, 0xc9)));
-    __m128 tForward = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(wForward, wForward), DAT_010c71e0), vForward);
+    __m128 tForward = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(wForward, wForward), g_rotationOffset_010c71e0), vForward);
     crossForward = _mm_mul_ps(crossForward, wForward);
     tForward = _mm_add_ps(tForward, _mm_mul_ps(_mm_shuffle_ps(dForward, dForward, 0), qForward));
     tForward = _mm_add_ps(crossForward, tForward);
@@ -242,7 +242,7 @@ static __forceinline void destroyBones(Bone* bone, int count) throw()
 {
     for (int i = 0; i < count; ++i)
     {
-        bone->Object_UpdateFields_00cb0c00();
+        bone->release_00cb0c00();
         ++bone;
     }
 }
@@ -252,7 +252,7 @@ static __forceinline void constructBones(Bone* bone, int count) throw()
     {
         if (bone)
         {
-            bone->name.FUN_00cb0a60();
+            bone->name.Init_Class_00cb0a60();
             bone->lockTranslation = false;
         }
     }
@@ -264,7 +264,7 @@ template <> __forceinline void ArrayLocalForm<Bone>::SetSizeAndGrow(int count) t
     constructBones(data + size, count - size);
     size = count;
 }
-extern unsigned int DAT_010c4dec;
+extern unsigned int hkaSkeleton_vtable;
 struct SkeletonHeader
 {
     const void* vtable;
@@ -272,7 +272,7 @@ struct SkeletonHeader
     unsigned short references;
     __forceinline SkeletonHeader() throw() : references(1), memorySize(0x48)
     {
-        vtable = &DAT_010c4dec;
+        vtable = &hkaSkeleton_vtable;
     }
 };
 struct Skeleton : SkeletonHeader
@@ -382,7 +382,7 @@ struct ConstraintList
 };
 
 // @fnv 0x00ceb2c0
-// src: COMMUNITY 0x00ceb2c0
+// src: XBOX_RETAIL_PDB 0x00ceb2c0
 // pdb: hkaRagdollUtils::constructSkeletonForRagdoll | hkaRagdollUtils.obj | retail, string-set bridge, high
 // pdb params: rigidBodies, constraints
 // pdb locals: assertBuf, ostr, parentWorldTransform, boneWorldTransform
@@ -427,20 +427,20 @@ Skeleton* __cdecl hkaRagdollUtils_constructSkeletonForRagdoll(BodyList* rigidBod
             __m128 cross = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0xc9), _mm_shuffle_ps(q, q, 0xd2)),
                                       _mm_mul_ps(_mm_shuffle_ps(v, v, 0xd2), _mm_shuffle_ps(q, q, 0xc9)));
             cross = _mm_mul_ps(cross, w);
-            SimdVector t = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), DAT_010c71e0), v);
+            SimdVector t = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), g_rotationOffset_010c71e0), v);
             t = _mm_add_ps(t, _mm_mul_ps(_mm_shuffle_ps(d, d, 0), q));
             t = _mm_add_ps(cross, t);
             RagdollQsTransform inversePose;
             t = _mm_add_ps(t, t);
-            t = _mm_xor_ps(t, DAT_010c44d0);
+            t = _mm_xor_ps(t, negateMask_010c44d0);
             inversePose.translation = t;
-            inversePose.rotation.value = _mm_xor_ps(q, DAT_010c4c00);
+            inversePose.rotation.value = _mm_xor_ps(q, negateMask_010c4c00);
             __m128 scale = parentPose.scale;
-            __m128 scaleWithOne = _mm_shuffle_ps(scale, _mm_unpackhi_ps(scale, DAT_010c7170), 0xc4);
+            __m128 scaleWithOne = _mm_shuffle_ps(scale, _mm_unpackhi_ps(scale, g_rowMask_010c7170), 0xc4);
             __m128 reciprocal = _mm_rcp_ps(scaleWithOne);
             __m128 inverseScale = _mm_and_ps(_mm_sub_ps(_mm_add_ps(reciprocal, reciprocal),
                                                         _mm_mul_ps(_mm_mul_ps(reciprocal, scaleWithOne), reciprocal)),
-                                             DAT_010c4c10);
+                                             g_absMask_010c4c10);
             inversePose.scale = inverseScale;
             composeTransforms(output, inversePose, childPose);
         }
@@ -450,7 +450,7 @@ Skeleton* __cdecl hkaRagdollUtils_constructSkeletonForRagdoll(BodyList* rigidBod
         }
         const char* name = reinterpret_cast<const char*>(reinterpret_cast<unsigned int>(body->name) & ~1u);
         if (name)
-            currentBone.name.UpdateState_00cb0c10(name);
+            currentBone.name.Assign(name);
         else
         {
             int buffer[128];
@@ -462,6 +462,6 @@ Skeleton* __cdecl hkaRagdollUtils_constructSkeletonForRagdoll(BodyList* rigidBod
         currentBone.lockTranslation = i != 0;
     }
     if (result->bones.size > 0)
-        result->name.UpdateState_00cb0c30(result->bones.data);
+        result->name.CopyFrom_00cb0c30(result->bones.data);
     return result;
 }

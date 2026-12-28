@@ -30,13 +30,13 @@ struct DA6E60Input
 
 void __cdecl hkAgent1nMachine_UpdateShapeCollectionFilter(int context, DA6E60Input* input);
 
-// Reads the collidable's shape type, fills a DA6E60Input from the arguments, and passes it to FUN_00da48e0 with the context.
+// Reads the collidable's shape type, fills a DA6E60Input from the arguments, and passes it to hkAgent1nMachine_UpdateShapeCollectionFilter with the context.
 // @fnv 0x00da6e60
-// src: GUESS 0x00da6e60 (confidence: low)
+// src: GUESS 0x00da6e60 (confidence: high)
 // pdb: hkListAgent3::updateFilter | hkpListAgent3.obj | retail, object-file run extension, low
 // pdb params: entry, agentData, bodyA, bodyB, input, mgr, constraintOwner
 // pdb locals: vin
-void __cdecl Object_UpdateFields_00da6e60(int unused, int context, int a, DA6E60Collidable* collidable, int b, int c, int d)
+void __cdecl UpdateShapeCollectionFilter(int unused, int context, int a, DA6E60Collidable* collidable, int b, int c, int d)
 {
     int shapeType = collidable->m_pCollisionShape->getType();
     DA6E60Input input;
@@ -51,7 +51,7 @@ void __cdecl Object_UpdateFields_00da6e60(int unused, int context, int a, DA6E60
 
 void __cdecl _hkAgent1nMachine_WarpTime(int a1, float a2, float a3, int a4);
 
-// Calls FUN_00da35f0 with unk08, unk0C, unk10 and unk14, dropping unk04.
+// Calls _hkAgent1nMachine_WarpTime with unk08, unk0C, unk10 and unk14, dropping unk04.
 // @fnv 0x00da6e30
 // src: GUESS 0x00da6e30 (confidence: medium)
 void __cdecl Hkplistagent3_HkAgent1nMachine_WarpTime_Thunk(int aiUnused, int aiArg1, float afArg2, float afArg3, int aiArg4)
@@ -60,7 +60,7 @@ void __cdecl Hkplistagent3_HkAgent1nMachine_WarpTime_Thunk(int aiUnused, int aiA
 }
 
 // 0x00da6de0: virtual call at vtable +0x18 with a type-name string, then
-// FUN_00d97250(a3, this, this), then tail call to vtable +0x1c.
+// calc1nStatistics(a3, this, this), then tail call to vtable +0x1c.
 struct hkListAgent3
 {
     virtual void v00();
@@ -77,7 +77,7 @@ extern const char g_hkListAgent3_typeName[];
 
 extern void __cdecl hkpAgentMachineUtil_calc1nStatistics(int agentTrack, int input, void* collector);
 
-// Calls self->v18 with the hkListAgent3 type name, then FUN_00d97250 with a2, a3 and self, and returns self->v1c().
+// Calls self->v18 with the hkListAgent3 type name, then calc1nStatistics with a2, a3 and self, and returns self->v1c().
 // @fnv 0x00da6de0
 // src: XBOX_RETAIL_PDB 0x00da6de0
 // pdb: hkListAgent3::calcStatistics | hkpListAgent3.obj | retail, string-set bridge, high

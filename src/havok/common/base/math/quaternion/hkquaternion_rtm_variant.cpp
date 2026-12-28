@@ -8,7 +8,7 @@
    Only submit the TARGET definition and any genuinely missing declarations that are required
    for compilation. Do not write or repeat packet-declarations, nor any headers that might
    be present in the checker's context. */
-class FUN_005611c0_t
+class hkQuaternion_View
 {
   public:
     void hkQuaternion_normalize();
@@ -17,7 +17,7 @@ class FUN_005611c0_t
 static float g_sink2550;
 extern "C" double cb2550_clobber(double x);
 // src: COMMUNITY 0x00cb2550
-static __declspec(noinline) void quaternionFromRotatation(FUN_005611c0_t* quatOut, float* r)
+static __declspec(noinline) void quaternionFromRotatation(hkQuaternion_View* quatOut, float* r)
 {
     float s = r[0] * r[1];
     s = (float)cb2550_clobber(s);
@@ -28,7 +28,7 @@ static __declspec(noinline) void quaternionFromRotatation(FUN_005611c0_t* quatOu
 }
 #include <xmmintrin.h>
 #include <math.h>
-struct FUN_00cb24c0_cls
+struct isOk_Class
 {
     __m128 m_00;
     void hkVector4_isOk4(unsigned char* flag);
@@ -50,7 +50,7 @@ struct SubObj
 
     void CallSub(Block64* p);
 };
-__declspec(align(16)) struct FUN_00cf5950_cls
+__declspec(align(16)) struct CopyBlock_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -65,7 +65,7 @@ __declspec(align(16)) struct FUN_00cf5950_cls
 
     void CopyBlock(Block64* src);
 };
-struct S00cb2550_V4
+struct quaternionFromRotatation_V4
 {
     union
     {
@@ -73,7 +73,7 @@ struct S00cb2550_V4
         float v[4];
     };
 };
-struct S00cb2550_Rot
+struct quaternionFromRotatation_Rot
 {
     float m[3][4];
     float operator()(int r, int c) const
@@ -81,14 +81,14 @@ struct S00cb2550_Rot
         return m[c][r];
     }
 };
-struct S00cb2550_Quat
+struct quaternionFromRotatation_Quat
 {
-    S00cb2550_V4 q;
+    quaternionFromRotatation_V4 q;
 };
-static void quaternionFromRotatation(S00cb2550_Quat* quatOut, const S00cb2550_Rot& r);
-void S00cb2550_caller(S00cb2550_Quat* q, const S00cb2550_Rot& r);
+static void quaternionFromRotatation(quaternionFromRotatation_Quat* quatOut, const quaternionFromRotatation_Rot& r);
+void quaternionFromRotatation_caller(quaternionFromRotatation_Quat* q, const quaternionFromRotatation_Rot& r);
 
-__declspec(align(16)) struct FUN_00cb2450_cls
+__declspec(align(16)) struct hkQuaternion
 {
     __m128 m_00;
     void hkQuaternion_setAxisAngle(__m128* axis, float angle);
@@ -100,11 +100,11 @@ struct LFrame
     volatile float s;
 };
 // @fnv 0x00cb2450
-// src: XBOX_PDB 0x00cb2450
+// src: XBOX_RETAIL_PDB 0x00cb2450
 // pdb: hkQuaternion::setAxisAngle | hkQuaternion.obj | retail, upstream name already matches, high
 // pdb params: axis, angle
 // pdb locals: assertBuf, ostr
-void FUN_00cb2450_cls::hkQuaternion_setAxisAngle(__m128* axis, float angle)
+void hkQuaternion::hkQuaternion_setAxisAngle(__m128* axis, float angle)
 {
     LFrame f;
     f.x = (float)(angle * 0.5);

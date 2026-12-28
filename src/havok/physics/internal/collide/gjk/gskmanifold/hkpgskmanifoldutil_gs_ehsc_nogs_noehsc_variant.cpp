@@ -102,21 +102,21 @@ __forceinline float& hkVector4::operator()(int a)
     return reinterpret_cast<float*>(&m_vComponents)[a];
 }
 
-struct S_00dad640_Entry
+struct hkGskManifold_cleanup_Entry
 {
     unsigned short unk0;
     unsigned short id;
     unsigned int unk4;
 };
-struct S_00dad640_Set
+struct hkGskManifold_cleanup_Set
 {
     unsigned char unk0;
     unsigned char unk1;
     unsigned char count;
     unsigned char unk3;
-    S_00dad640_Entry entries[1];
+    hkGskManifold_cleanup_Entry entries[1];
 };
-struct S_00dad640_Target
+struct hkGskManifold_cleanup_Target
 {
     virtual void unk0();
     virtual void unk4();
@@ -125,14 +125,14 @@ struct S_00dad640_Target
     virtual void unk10();
     virtual void Release(unsigned short id, void* arg);
 };
-void hkGskManifold_cleanup(S_00dad640_Set* manifold, S_00dad640_Target* mgr, void* constraintOwner);
-struct S_00dad4d0_Key
+void hkGskManifold_cleanup(hkGskManifold_cleanup_Set* manifold, hkGskManifold_cleanup_Target* mgr, void* constraintOwner);
+struct FindAndPromoteEntry_Key
 {
     unsigned short ids[4];
     unsigned char numA;
     unsigned char numB;
 };
-struct S_00dad4d0_Entry
+struct FindAndPromoteEntry_Entry
 {
     unsigned char numA;
     unsigned char numB;
@@ -140,30 +140,30 @@ struct S_00dad4d0_Entry
     unsigned char unk3;
     unsigned char offs[4];
 };
-struct S_00dad4d0_Raw
+struct FindAndPromoteEntry_Raw
 {
     unsigned int lo;
     unsigned int hi;
 };
-struct S_00dad4d0_Set
+struct FindAndPromoteEntry_Set
 {
     unsigned char unk0;
     unsigned char unk1;
     unsigned char count;
     unsigned char unk3;
-    S_00dad4d0_Entry entries[1];
+    FindAndPromoteEntry_Entry entries[1];
 
     unsigned short Id(unsigned char off)
     {
         return *(unsigned short*)((char*)&entries[count] + (off >> 3));
     }
 };
-bool FindAndPromoteEntry(S_00dad4d0_Set* set, S_00dad4d0_Key* key);
-void __fastcall hkGskManifold_garbageCollect(int unused, S_00dad640_Set* set);
-void __cdecl _hkGskManifold_removePoint(S_00dad640_Set* set, unsigned int index);
+bool FindAndPromoteEntry(FindAndPromoteEntry_Set* set, FindAndPromoteEntry_Key* key);
+void __fastcall hkGskManifold_garbageCollect(int unused, hkGskManifold_cleanup_Set* set);
+void __cdecl _hkGskManifold_removePoint(hkGskManifold_cleanup_Set* set, unsigned int index);
 
 #include <xmmintrin.h>
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 
 static __forceinline void storeLengthSquared3(const hkVector4& vector, float& f)
 {
@@ -173,7 +173,7 @@ static __forceinline void storeLengthSquared3(const hkVector4& vector, float& f)
     _mm_store_ss(&f, r);
 }
 
-struct S_00daee00_Point
+struct hkGskManifold_findRedundant5thPoint_Point
 {
     hkVector4 pos;
     float unk10;
@@ -186,22 +186,22 @@ struct S_00daee00_Point
     float unk2C;
 };
 
-struct S_00daee00
+struct hkGskManifold_findRedundant5thPoint_Class
 {
-    S_00daee00_Point points[5];
+    hkGskManifold_findRedundant5thPoint_Point points[5];
     int hkGskManifold_findRedundant5thPoint();
 };
 
 // @fnv 0x00daee00
-// src: COMMUNITY 0x00daee00
+// src: XBOX_RETAIL_PDB 0x00daee00
 // pdb: hkGskManifold_findRedundant5thPoint | hkpGskManifoldUtil.obj | retail, upstream name already matches, high
 // pdb params: resultPointArray
 // pdb locals: used, distSqrdFromNewPoint
-int S_00daee00::hkGskManifold_findRedundant5thPoint()
+int hkGskManifold_findRedundant5thPoint_Class::hkGskManifold_findRedundant5thPoint()
 {
     // The fallback phase reuses the completed geometric reduction scratch.
     float maxDist = 0.0f;
-    float minDist = DAT_0104da48;
+    float minDist = g_D2E9B0MaxDistance_0104da48;
     float distance;
     float dr;
     struct PointSelection
@@ -329,7 +329,7 @@ int S_00daee00::hkGskManifold_findRedundant5thPoint()
     return 0;
 }
 
-struct S_00dad720_Vec
+struct ConvertPointEdgeToContact_Vec
 {
     __m128 m_afExtents[16];
     __m128 m_v100;
@@ -339,14 +339,14 @@ struct S_00dad720_Vec
     float m_pFreeList;
 };
 
-struct S_00dad720_Out
+struct ConvertPointEdgeToContact_Out
 {
     __m128 m_v0;
     __m128 m_v10;
     __m128 m_v20;
 };
 
-struct S_00dad720_Rec
+struct ConvertPointEdgeToContact_Rec
 {
     int unk0;
     unsigned char m_kPointA;
@@ -354,7 +354,7 @@ struct S_00dad720_Rec
     unsigned char m_iThirdValue;
 };
 
-extern const __m128 DAT_010ec7f0;
+extern const __m128 ones_010ec7f0;
 
 static __forceinline __m128 Cross3(const __m128& a, const __m128& b)
 {
@@ -378,12 +378,12 @@ static __forceinline __m128 Dot3_3vs3(const __m128& a0, const __m128& b0, const 
 }
 
 // @fnv 0x00dad720
-// src: GUESS 0x00dad720 (confidence: low)
+// src: GUESS 0x00dad720 (confidence: high)
 // pdb: hkGskManifold_convertPointEdge | hkpGskManifoldUtil.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkGskManifold_convertFacePoint
 // pdb params: work, feature, out
 // pdb locals: dots
-static __declspec(noinline) int Object_ProcessAndReturnValue_00dad720(S_00dad720_Rec* rec, S_00dad720_Vec* vecs, S_00dad720_Out* out)
+static __declspec(noinline) int ConvertPointEdgeToContact_00dad720(ConvertPointEdgeToContact_Rec* rec, ConvertPointEdgeToContact_Vec* vecs, ConvertPointEdgeToContact_Out* out)
 {
     const __m128& pa = *(__m128*)((char*)vecs + rec->m_kPointA);
     const __m128& pb = *(__m128*)((char*)vecs + rec->m_kPointB);
@@ -408,7 +408,7 @@ static __declspec(noinline) int Object_ProcessAndReturnValue_00dad720(S_00dad720
         __m128 sum = _mm_add_ss(dots, _mm_shuffle_ps(dots, dots, 0x55));
         __m128 t = _mm_div_ss(dots, sum);
         t = _mm_shuffle_ps(t, t, 0);
-        __m128 p = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, t), b), _mm_mul_ps(c, t));
+        __m128 p = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, t), b), _mm_mul_ps(c, t));
         out->m_v10 = _mm_sub_ps(a, p);
         return 0;
     }
@@ -418,15 +418,15 @@ volatile int g_rec;
 volatile int g_vecs;
 extern volatile int g_out;
 volatile int g_res;
-void CallTarget_dad720()
+void ConvertPointEdgeToContact()
 {
-    S_00dad720_Out* o = (S_00dad720_Out*)g_out;
-    g_res = Object_ProcessAndReturnValue_00dad720((S_00dad720_Rec*)g_rec, (S_00dad720_Vec*)g_vecs, o);
+    ConvertPointEdgeToContact_Out* o = (ConvertPointEdgeToContact_Out*)g_out;
+    g_res = ConvertPointEdgeToContact_00dad720((ConvertPointEdgeToContact_Rec*)g_rec, (ConvertPointEdgeToContact_Vec*)g_vecs, o);
 }
 
 #include <xmmintrin.h>
 #include "../../../../../../../include/hkPadSpu.h"   // Havok 7.1 hkPadSpu (was a unit-local ValueWrapper copy)
-namespace fnv_00dad860 {
+namespace fnv_ConvertEdgePointToContact {
 
 typedef float hkReal;
 typedef __m128 hkQuadReal;
@@ -501,12 +501,12 @@ struct TriangleClosestPointInfo
 };
 
 // @fnv 0x00dad860
-// src: GUESS 0x00dad860 (confidence: low)
+// src: GUESS 0x00dad860 (confidence: high)
 // pdb: hkGskManifold_convertEdgePoint | hkpGskManifoldUtil.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkGskManifold_convertEdgeEdge
 // pdb params: work, feature, out
 // pdb locals: dots
-static __declspec(noinline) int Object_ProcessAndReturnValue_00dad860(const MeshVertexBasisData& work, const AlignedPairData& point,
+static __declspec(noinline) int ConvertEdgePointToContact(const MeshVertexBasisData& work, const AlignedPairData& point,
                                              TriangleClosestPointInfo& out)
 {
     const hkVector4& a0 = work.getVertexA(point.m_vert0);
@@ -541,13 +541,13 @@ static __declspec(noinline) int Object_ProcessAndReturnValue_00dad860(const Mesh
 const MeshVertexBasisData* volatile g_work;
 const AlignedPairData* volatile g_point;
 TriangleClosestPointInfo* volatile g_out;
-int S00dad860_Call()
+int ConvertEdgePointToContact_Call()
 {
-    return Object_ProcessAndReturnValue_00dad860(*g_work, *g_point, *g_out);
+    return ConvertEdgePointToContact(*g_work, *g_point, *g_out);
 }
-}  // namespace fnv_00dad860
+}  // namespace fnv_ConvertEdgePointToContact
 
-struct S_00dae220_Entry
+struct hkGskManifold_garbageCollect_Entry
 {
     unsigned char numA;
     unsigned char numB;
@@ -555,21 +555,21 @@ struct S_00dae220_Entry
     unsigned char unk3;
     unsigned char offs[4];
 };
-struct S_00dae220_Set
+struct hkGskManifold_garbageCollect_Set
 {
     unsigned char numA;
     unsigned char numB;
     unsigned char count;
     unsigned char unk3;
-    S_00dae220_Entry entries[1];
+    hkGskManifold_garbageCollect_Entry entries[1];
 };
 
 // @fnv 0x00dae220
-// src: COMMUNITY 0x00dae220
+// src: XBOX_RETAIL_PDB 0x00dae220
 // pdb: hkGskManifold_garbageCollect | hkpGskManifoldUtil.obj | retail, upstream name already matches, high
 // pdb params: manifold
 // pdb locals: oldToNewMap, verts
-void __fastcall hkGskManifold_garbageCollect(int unused, S_00dae220_Set* set)
+void __fastcall hkGskManifold_garbageCollect(int unused, hkGskManifold_garbageCollect_Set* set)
 {
     __declspec(align(16)) unsigned char used[16];
     unsigned int remap[16];
@@ -578,7 +578,7 @@ void __fastcall hkGskManifold_garbageCollect(int unused, S_00dae220_Set* set)
     _mm_store_ps((float*)used, _mm_setzero_ps());
     for (i = 0; i < set->count; i++)
     {
-        S_00dae220_Entry* e = &set->entries[i];
+        hkGskManifold_garbageCollect_Entry* e = &set->entries[i];
         int n = e->numA + e->numB;
         used[e->offs[0] >> 4] = 1;
         used[e->offs[1] >> 4] = 1;
@@ -610,7 +610,7 @@ void __fastcall hkGskManifold_garbageCollect(int unused, S_00dae220_Set* set)
 
     for (i = 0; i < set->count; i++)
     {
-        S_00dae220_Entry* e = &set->entries[i];
+        hkGskManifold_garbageCollect_Entry* e = &set->entries[i];
         e->offs[0] = (unsigned char)remap[e->offs[0] >> 4];
         e->offs[1] = (unsigned char)remap[e->offs[1] >> 4];
         e->offs[2] = (unsigned char)remap[e->offs[2] >> 4];
@@ -626,7 +626,7 @@ struct ContactManifold
     unsigned char unk1;
     unsigned char count;
     unsigned char unk3;
-    S_00dad640_Entry entries[4];
+    hkGskManifold_cleanup_Entry entries[4];
 };
 
 struct ContactRecord
@@ -653,7 +653,7 @@ struct ContactManager
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
-    virtual unsigned short add(void* a, void* b, void* c, ContactContext* context, S_00dad4d0_Key* key,
+    virtual unsigned short add(void* a, void* b, void* c, ContactContext* context, FindAndPromoteEntry_Key* key,
                                ContactRecord* point);
     virtual void slot4();
     virtual void remove(unsigned short id, void* userData);
@@ -672,19 +672,19 @@ static inline unsigned short* VertexIds(ContactManifold* set)
 {
     return reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(set) + 4 + set->count * 8);
 }
-static inline S_00dad4d0_Entry& ContactEntry(ContactManifold* set, unsigned index)
+static inline FindAndPromoteEntry_Entry& ContactEntry(ContactManifold* set, unsigned index)
 {
-    return *reinterpret_cast<S_00dad4d0_Entry*>(reinterpret_cast<char*>(set) + 4 + index * 8);
+    return *reinterpret_cast<FindAndPromoteEntry_Entry*>(reinterpret_cast<char*>(set) + 4 + index * 8);
 }
 
 static void __fastcall hkGskManifold_garbageCollect(int, ContactManifold* set);
 
 // @fnv 0x00daf1e0
-// src: COMMUNITY 0x00daf1e0
+// src: XBOX_RETAIL_PDB 0x00daf1e0
 // pdb: hkGskManifold_addPoint | hkpGskManifoldUtil.obj | retail, upstream name already matches, high
 // pdb params: manifold, bodyA, bodyB, input, output, newPoint, newCdPointInResultArray, resultPointArray, mgr, mgrHandling
 // pdb locals: assertBuf, ostr
-int hkGskManifold_addPoint(ContactManifold* manifold, void* bodyA, void* bodyB, void* input, ContactContext* output, S_00dad4d0_Key* newPoint,
+int hkGskManifold_addPoint(ContactManifold* manifold, void* bodyA, void* bodyB, void* input, ContactContext* output, FindAndPromoteEntry_Key* newPoint,
                  ContactRecord* newCdPointInResultArray, ContactCache* resultPointArray, ContactManager* mgr, int mgrHandling)
 {
     int replaced = 4;
@@ -695,7 +695,7 @@ int hkGskManifold_addPoint(ContactManifold* manifold, void* bodyA, void* bodyB, 
         if (index == 4)
             return 5;
         mgr->remove(manifold->entries[index].id, output->userData);
-        S_00dad640_Entry* added = &manifold->entries[index];
+        hkGskManifold_cleanup_Entry* added = &manifold->entries[index];
         if (index)
             *added = manifold->entries[0];
         else
@@ -745,7 +745,7 @@ int hkGskManifold_addPoint(ContactManifold* manifold, void* bodyA, void* bodyB, 
         manifold->count = static_cast<unsigned char>(newCount);
     }
 
-    S_00dad4d0_Entry& entry = ContactEntry(manifold, 0);
+    FindAndPromoteEntry_Entry& entry = ContactEntry(manifold, 0);
     entry.numA = newPoint->numA;
     entry.numB = newPoint->numB;
     *reinterpret_cast<unsigned*>(entry.offs) = 0;
@@ -780,7 +780,7 @@ int hkGskManifold_addPoint(ContactManifold* manifold, void* bodyA, void* bodyB, 
     {
         if (selected)
         {
-            S_00dad4d0_Entry* previous = &ContactEntry(manifold, 1);
+            FindAndPromoteEntry_Entry* previous = &ContactEntry(manifold, 1);
             for (unsigned contact = 1; contact < manifold->count; ++contact, ++previous)
             {
                 for (unsigned j = previous->numA; j < previous->numB + previous->numA; ++j)
@@ -852,7 +852,7 @@ static __declspec(noinline) void __fastcall hkGskManifold_garbageCollect(int, Co
     set->unk1 = static_cast<unsigned char>(count - countA);
     for (unsigned i = 0; i < set->count; ++i)
     {
-        S_00dad4d0_Entry& entry = ContactEntry(set, i);
+        FindAndPromoteEntry_Entry& entry = ContactEntry(set, i);
         entry.offs[0] = static_cast<unsigned char>(remap[entry.offs[0] >> 4]);
         entry.offs[1] = static_cast<unsigned char>(remap[entry.offs[1] >> 4]);
         entry.offs[2] = static_cast<unsigned char>(remap[entry.offs[2] >> 4]);

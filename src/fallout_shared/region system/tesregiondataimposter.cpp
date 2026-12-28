@@ -19,6 +19,7 @@ bool TESRegionDataImposter::AddImposter(TESObjectREFR* ref)
 }
 
 // @fnv 0x004f2190
+// src: XBOX_RETAIL_PDB 0x004f2190
 // pdb: TESRegionDataImposter::LoadRegionDataImposter | TESRegionDataImposter.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: tmpArray, entrySize, uicount, uisize, i, nID
@@ -57,6 +58,7 @@ bool TESRegionDataImposter::ReadRegionData(TESFile* apFile)
 
 // Walks the imposter's reference list, resolving each stored form ID to a TESObjectREFR and removing entries that fail to resolve.
 // @fnv 0x004f2290
+// src: XBOX_RETAIL_PDB 0x004f2290
 // pdb: TESRegionDataImposter::InitItem | TESRegionDataImposter.obj | retail, upstream name already matches, high
 // pdb params: apOwner
 // pdb locals: pImposter, nID, pList, pownerFile
@@ -92,7 +94,7 @@ void TESRegionDataImposter::InitItem(TESForm* apOwner)
     }
 }
 
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
     void RemoveAll();
 };
@@ -101,11 +103,12 @@ struct List_009e03e0
 // pdb: TESRegionDataImposter::ClearImposterList | TESRegionDataImposter.obj | debug, object-file run extension, low
 bool TESRegionDataImposter::ClearList()
 {
-    ((List_009e03e0*)((TESTopicInfoData*)this)->GetLinkToList())->RemoveAll();
+    ((DetailedActorPathHandler_List*)((TESTopicInfoData*)this)->GetLinkToList())->RemoveAll();
     return true;
 }
 
 // @fnv 0x004f2450
+// src: XBOX_DEBUG_PDB 0x004f2450
 // pdb: TESRegionDataImposter::BlendInto | TESRegionDataImposter.obj | debug, vtable slot, medium
 // pdb params: apRegionData, aiTotalBlending
 // pdb locals: pdataIn
@@ -118,6 +121,7 @@ void TESRegionDataImposter::SetFromData(const TESRegionData* apRegionData, unsig
 
 // Allocates a copy of this region data.
 // @fnv 0x004f23d0
+// src: XBOX_RETAIL_PDB 0x004f23d0
 // pdb: TESRegionDataImposter::Copy | TESRegionDataImposter.obj | retail, vtable slot, high
 // pdb locals: pdata
 TESRegionData* TESRegionDataImposter::Clone()
@@ -127,36 +131,38 @@ TESRegionData* TESRegionDataImposter::Clone()
 }
 
 // @fnv 0x004f2040
+// src: XBOX_DEBUG_PDB 0x004f2040
 // pdb: TESRegionDataImposter::~TESRegionDataImposter | TESRegionDataImposter.obj | debug, upstream name already matches, high
 TESRegionDataImposter::~TESRegionDataImposter()
 {
     ClearList();
 }
 
-void __cdecl TESForm_AddChunkArray_00485710(unsigned int, unsigned int*, unsigned int);
-struct FUN_004f20b0_elem
+void __cdecl AddChunkArray(unsigned int, unsigned int*, unsigned int);
+struct TESRegionDataImposter_elem
 {
     unsigned int Probe();
 };
-struct FUN_004f20b0_node
+struct TESRegionDataImposter_node
 {
-    FUN_004f20b0_elem** GetItem();
-    FUN_004f20b0_node* GetNext();
+    TESRegionDataImposter_elem** GetItem();
+    TESRegionDataImposter_node* GetNext();
     int GetSize();
-    FUN_004f20b0_elem* item;
-    FUN_004f20b0_node* next;
+    TESRegionDataImposter_elem* item;
+    TESRegionDataImposter_node* next;
 };
 // @fnv 0x004f20b0
+// src: XBOX_RETAIL_PDB 0x004f20b0
 // pdb: TESRegionDataImposter::Save | TESRegionDataImposter.obj | retail, upstream name already matches, high
 // pdb locals: tmpImposter, uicount, tmpArray, tmpList, i, nID
 void TESRegionDataImposter::Save()
 {
     TESRegionData::Save();
-    FUN_004f20b0_elem* pElem = 0;
-    int count = ((FUN_004f20b0_node*)&imposters)->GetSize();
+    TESRegionDataImposter_elem* pElem = 0;
+    int count = ((TESRegionDataImposter_node*)&imposters)->GetSize();
     if (count)
     {
-        FUN_004f20b0_node* pNode = (FUN_004f20b0_node*)&imposters;
+        TESRegionDataImposter_node* pNode = (TESRegionDataImposter_node*)&imposters;
         unsigned int* pProbes = new unsigned int[count];
         for (unsigned int iIndex = 0; pNode && iIndex < (unsigned int)count; iIndex++)
         {
@@ -165,20 +171,20 @@ void TESRegionDataImposter::Save()
             pProbes[iIndex] = v2;
             pNode = pNode->GetNext();
         }
-        TESForm_AddChunkArray_00485710(0x44494452, pProbes, count);
+        AddChunkArray(0x44494452, pProbes, count);
         delete pProbes;
     }
 }
 
 struct ContNode;
-ContNode* __fastcall FUN_00726070(ContNode*);
+ContNode* __fastcall BSstrcat_00726070(ContNode*);
 struct Item4f11
 {
     bool TESRegionPointList_Validate(int);
 };
 struct Node4f11
 {
-    Item4f11** FUN_006815c0();
+    Item4f11** GetItem_Class_006815c0();
 };
 struct Head4f11
 {
@@ -194,9 +200,9 @@ class Obj4f11
     bool TESRegion_Validate();
 };
 
-// Returns false if m_pNext or m_pHead is null, m_pHead->FUN_004f3610() fails, or any node's item fails FUN_004f81e0(1); otherwise true.
+// Returns false if m_pNext or m_pHead is null, m_pHead->CheckAllActionStates() fails, or any node's item fails Validate(1); otherwise true.
 // @fnv 0x004f11e0
-// src: XBOX_PDB 0x004f11e0
+// src: XBOX_RETAIL_PDB 0x004f11e0
 // pdb: TESRegion::Validate | TESRegion.obj | retail, upstream name already matches, high
 // pdb locals: pcheck
 bool Obj4f11::TESRegion_Validate()
@@ -206,58 +212,58 @@ bool Obj4f11::TESRegion_Validate()
         return false;
     if (!m_pHead->CheckAllActionStates())
         return false;
-    while (pNode && *((Node4f11*)pNode)->FUN_006815c0())
+    while (pNode && *((Node4f11*)pNode)->GetItem_Class_006815c0())
     {
-        if (!(*((Node4f11*)pNode)->FUN_006815c0())->TESRegionPointList_Validate(1))
+        if (!(*((Node4f11*)pNode)->GetItem_Class_006815c0())->TESRegionPointList_Validate(1))
             return false;
-        pNode = FUN_00726070(pNode);
+        pNode = BSstrcat_00726070(pNode);
     }
     return true;
 }
 
 struct Callees
 {
-    void FUN_0096a2d0();
-    void* FUN_00413f40();
-    void FUN_00470470();
-    void* FUN_006815c0();
-    void FUN_00905820(void* item);
-    void* FUN_00726070();
+    void BSSimpleList_VATS_COMMAND_View();
+    void* GetName_Class();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
+    void* GetItem_Class_006815c0();
+    void AddTail_00905820(void* item);
+    void* BSstrcat_00726070();
 };
 
-void Callees::FUN_0096a2d0()
+void Callees::BSSimpleList_VATS_COMMAND_View()
 {}
-void* Callees::FUN_00413f40()
+void* Callees::GetName_Class()
 {
     return 0;
 }
-void Callees::FUN_00470470()
+void Callees::BSSimpleList_VATS_COMMAND_RemoveAll()
 {}
-void* Callees::FUN_006815c0()
+void* Callees::GetItem_Class_006815c0()
 {
     return 0;
 }
-void Callees::FUN_00905820(void* /*item*/)
+void Callees::AddTail_00905820(void* /*item*/)
 {}
-void* Callees::FUN_00726070()
+void* Callees::BSstrcat_00726070()
 {
     return 0;
 }
 
-// Calls FUN_00470470 on the result of this->FUN_00413f40(); if param's GetType() is 8, traverses its list and passes each node's item to imposters.
+// Calls BSSimpleList_VATS_COMMAND_RemoveAll on the result of this->GetName_Class(); if param's GetType() is 8, traverses its list and passes each node's item to imposters.
 // @fnv 0x004f1f70
 TESRegionDataImposter::TESRegionDataImposter(const TESRegionDataImposter* param) : TESRegionData(*param)
 {
-    ((Callees*)((Callees*)this)->FUN_00413f40())->FUN_00470470();
+    ((Callees*)((Callees*)this)->GetName_Class())->BSSimpleList_VATS_COMMAND_RemoveAll();
 
     const void* refr = param;
     if (((TESRegionData*)refr)->GetType() == 8)
     {
-        void* node = ((Callees*)refr)->FUN_00413f40();
+        void* node = ((Callees*)refr)->GetName_Class();
         while (node != 0)
         {
-            ((Callees*)&imposters)->FUN_00905820(((Callees*)node)->FUN_006815c0());
-            node = ((Callees*)node)->FUN_00726070();
+            ((Callees*)&imposters)->AddTail_00905820(((Callees*)node)->GetItem_Class_006815c0());
+            node = ((Callees*)node)->BSstrcat_00726070();
         }
     }
 }

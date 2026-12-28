@@ -21,6 +21,7 @@
 
 // Iterates the obstacle list, looks up each rigid body's ObstacleData, skips ones already in the active list, and adds the rest to its head.
 // @fnv 0x006c49e0
+// src: XBOX_RETAIL_PDB 0x006c49e0
 // pdb: NavMeshObstacleManager::ProcessActivatedObstacles | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb locals: iobstacleToAddCount, i, prb, spObstacle
 void NavMeshObstacleManager::ProcessActivatedObstacles()
@@ -42,6 +43,7 @@ void NavMeshObstacleManager::ProcessActivatedObstacles()
 
 // Stores the obstacle pointer, task type and navmesh pointer into the object's fields.
 // @fnv 0x006c7d70
+// src: XBOX_DEBUG_PDB 0x006c7d70
 // pdb: ObstacleTaskNavMeshOperation::ObstacleTaskNavMeshOperation | NavMeshObstacleTask.obj | debug, call graph, high
 // pdb params: apObstacle, aeType, aspNavMesh
 ObstacleTask::ObstacleTask(const NiPointer<ObstacleData>& apObstacle, OBSTACLE_TASK_TYPE aeType, const NavMeshPtr& aspNavMesh)
@@ -52,11 +54,11 @@ ObstacleTask::ObstacleTask(const NiPointer<ObstacleData>& apObstacle, OBSTACLE_T
     apSearchNavMesh = aspNavMesh;
 }
 
-extern int DAT_010159d4;
+extern int BSSimpleArray_VNavMeshPtr_vtable;
 
-struct Dummy0042f800
+struct BSSimpleArray_NiPoint3_1024_Dummy
 {
-    void FUN_0042fcb0(int, int);
+    void InitialSetup(int, int);
 };
 
 // @fnv 0x0049f1c0
@@ -64,26 +66,26 @@ struct Dummy0042f800
 // pdb: BSSimpleArray<NiPoint3,1024>::BSSimpleArray<NiPoint3,1024> | BGSAutoWater.obj | debug, call graph, high
 void* __fastcall BSSimpleArray_NiPoint3_1024_ctor(int** aiInitialSize)
 {
-    *aiInitialSize = &DAT_010159d4;
-    reinterpret_cast<Dummy0042f800*>(aiInitialSize)->FUN_0042fcb0(0, 0);
+    *aiInitialSize = &BSSimpleArray_VNavMeshPtr_vtable;
+    reinterpret_cast<BSSimpleArray_NiPoint3_1024_Dummy*>(aiInitialSize)->InitialSetup(0, 0);
     return aiInitialSize;
 }
 
 typedef char _sizecheck_NavMeshTriangle[sizeof(NavMeshTriangle) == 16 ? 1 : -1];
-struct FUN_006a5ec0_shell : public NavMeshTriangle
+struct NavMeshTriangle_View : public NavMeshTriangle
 {
     bool NavMeshTriangle_IsWater();
 };
 
 // @fnv 0x006a5ec0
-// src: XBOX_PDB 0x006a5ec0
+// src: XBOX_DEBUG_PDB 0x006a5ec0
 // pdb: NavMeshTriangle::IsWater | NavMeshRender.obj | debug, upstream name already matches, high
-bool FUN_006a5ec0_shell::NavMeshTriangle_IsWater()
+bool NavMeshTriangle_View::NavMeshTriangle_IsWater()
 {
     return GetFlag(0x200);
 }
 
-struct FUN_006a5b30_shell
+struct GetTripleShorts_Class
 {
     short m_uiX;
     short m_uiY;
@@ -93,14 +95,14 @@ struct FUN_006a5b30_shell
 
 // Copies the three short fields of this object into the three output pointers.
 // @fnv 0x006a5b30
-void __thiscall FUN_006a5b30_shell::GetTripleShorts(short* pFirst, short* pSecond, short* pThird)
+void __thiscall GetTripleShorts_Class::GetTripleShorts(short* pFirst, short* pSecond, short* pThird)
 {
     *pFirst = this->m_uiX;
     *pSecond = this->m_uiY;
     *pThird = this->m_uiZ;
 }
 
-struct FUN_006a5b70_shell
+struct GetTris_Class
 {
     short m_00;
     short m_02;
@@ -114,26 +116,26 @@ struct FUN_006a5b70_shell
 // Copies the shell's m_06, m_08 and m_0A shorts into the three output pointers.
 // @fnv 0x006a5b70
 // src: COMMUNITY 0x006a5b70
-void FUN_006a5b70_shell::NavMeshTriangle_GetSides(short* a, short* b, short* c)
+void GetTris_Class::NavMeshTriangle_GetSides(short* a, short* b, short* c)
 {
     *a = m_06;
     *b = m_08;
     *c = m_0A;
 }
 
-extern float runtimeInitializationFloat369;
-// Clamps a to 0xF and returns it multiplied by runtimeInitializationFloat369.
+extern float kFloat_16_0106b4b8;
+// Clamps a to 0xF and returns it multiplied by kFloat_16_0106b4b8.
 // @fnv 0x006a5af0
 float ScaleClampedValue(unsigned int auiValue)
 {
     if (auiValue > 0xF)
         auiValue = 0xF;
-    return auiValue * runtimeInitializationFloat369;
+    return auiValue * kFloat_16_0106b4b8;
 }
 
 
 
-extern GO g_011d6e5c;
+extern GO xspNavRoot_011d6e5c;
 
 struct PaddedBooleanState
 {
@@ -144,7 +146,7 @@ struct PaddedBooleanState
 };
 
 // @fnv 0x006a36e0
-// src: COMMUNITY 0x006a36e0
+// src: XBOX_RETAIL_PDB 0x006a36e0
 // pdb: NavMeshRender::SetDraw | NavMeshRender.obj | retail, upstream name already matches, high
 // pdb params: abDraw
 // pdb locals: UpdateData
@@ -152,18 +154,18 @@ void PaddedBooleanState::NavMeshRender_SetDraw(bool abDraw)
 {
     if (abDraw)
     {
-        reinterpret_cast<NiAVObject*>(static_cast<const GO&>(g_011d6e5c).operator unsigned int())->UpdateSceneObject();
+        reinterpret_cast<NiAVObject*>(static_cast<const GO&>(xspNavRoot_011d6e5c).operator unsigned int())->UpdateSceneObject();
 
         NiUpdateData UpdateData(0.0f, false, false);
-        reinterpret_cast<NiNode*>(static_cast<const GO&>(g_011d6e5c).operator unsigned int())->Update(UpdateData);
+        reinterpret_cast<NiNode*>(static_cast<const GO&>(xspNavRoot_011d6e5c).operator unsigned int())->Update(UpdateData);
     }
     else
     {
-        reinterpret_cast<NiNode*>(static_cast<const GO&>(g_011d6e5c).operator unsigned int())->NiNode_RemoveAllChildren();
-        reinterpret_cast<NiAVObject*>(static_cast<const GO&>(g_011d6e5c).operator unsigned int())->UpdateSceneObject();
+        reinterpret_cast<NiNode*>(static_cast<const GO&>(xspNavRoot_011d6e5c).operator unsigned int())->NiNode_RemoveAllChildren();
+        reinterpret_cast<NiAVObject*>(static_cast<const GO&>(xspNavRoot_011d6e5c).operator unsigned int())->UpdateSceneObject();
 
         NiUpdateData UpdateData(0.0f, false, false);
-        reinterpret_cast<NiNode*>(static_cast<const GO&>(g_011d6e5c).operator unsigned int())->Update(UpdateData);
+        reinterpret_cast<NiNode*>(static_cast<const GO&>(xspNavRoot_011d6e5c).operator unsigned int())->Update(UpdateData);
 
         reinterpret_cast<NiTPointerMap<NiNode*, NiNode*>*>(reinterpret_cast<char*>(this) + 0x200)->RemoveAll();
     }
@@ -171,7 +173,7 @@ void PaddedBooleanState::NavMeshRender_SetDraw(bool abDraw)
     m_bState = abDraw;
 }
 
-namespace fnv_006a5ca0 {
+namespace fnv_UpdateRenderOnlyNavMeshes {
 struct CellH
 {
     int GetCellGridX();
@@ -183,7 +185,7 @@ struct DoorH
     void* GetParentWorldSpace();
 };
 
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
     int* Int();
 };
@@ -195,14 +197,14 @@ struct PaddedBooleanState
     void NavMeshRender_UpdateRenderOnlyNavMeshes();
 };
 
-bool __fastcall FUN_00425fd0(TESObjectCELL* cell);
+bool __fastcall GetSeenData(TESObjectCELL* cell);
 int __cdecl NavMeshRender_GetSingleton(void);
 
-GlobalObject_0045cfe0 g_011c63cc;
+ConstructIntSetting_GlobalObject uGridsToLoad;
 int g_TES;
 
 // @fnv 0x006a5ca0
-// src: COMMUNITY 0x006a5ca0
+// src: XBOX_RETAIL_PDB 0x006a5ca0
 // pdb: NavMeshRender::UpdateRenderOnlyNavMeshes | NavMeshRender.obj | retail, upstream name already matches, high
 // pdb locals: pcell, d, x, y, pgridCell
 void PaddedBooleanState::NavMeshRender_UpdateRenderOnlyNavMeshes()
@@ -217,9 +219,9 @@ void PaddedBooleanState::NavMeshRender_UpdateRenderOnlyNavMeshes()
     pcellVal = reinterpret_cast<TES*>(g_TES)->GetDetailedActorPathHandler();
     if (pcellVal)
     {
-        if (!FUN_00425fd0(pcellVal))
+        if (!GetSeenData(pcellVal))
         {
-            d8 = (g_011c63cc.Int()[0] - 1) / 2;
+            d8 = (uGridsToLoad.Int()[0] - 1) / 2;
             x9 = reinterpret_cast<CellH*>(pcellVal)->GetCellGridX() - d8;
             for (; x9 <= reinterpret_cast<CellH*>(pcellVal)->GetCellGridX() + d8; ++x9)
             {
@@ -239,7 +241,7 @@ void PaddedBooleanState::NavMeshRender_UpdateRenderOnlyNavMeshes()
     }
     NavMeshRender_SetDraw(true);
 }
-}  // namespace fnv_006a5ca0
+}  // namespace fnv_UpdateRenderOnlyNavMeshes
 
 struct Pt3X
 {
@@ -350,12 +352,12 @@ struct NavTriX
     bool EdgeHasExtraInfo(int aiEdge);
     void GetEdgeCoverData(unsigned short ausEdge, unsigned short* apusCover, bool* apbLeft, bool* apbRight);
 };
-// NavMesh::FUN_00691640 returns AvoidSphere; 0x004a7bd0/0x006815c0 match its radius/center accessors in pathsmootherpov.cpp.
+// NavMesh::NavMesh_GetAvoidNode returns AvoidSphere; 0x004a7bd0/0x006815c0 match its radius/center accessors in pathsmootherpov.cpp.
 class AvoidSphere
 {
 public:
     float GetRadius() const;
-    const NiPoint3& FUN_006815c0();
+    const NiPoint3& GetItem_Class_006815c0();
 };
 struct NavInfoX
 {
@@ -491,7 +493,7 @@ extern bool xbShowCover;
 extern float xfCoverWidth, xfCoverScale, xfCoverOffset, xfCoverWidth2;
 // Builds and attaches a navmesh debug render node for the cell: lines, cover lines, triangles and spheres, then updates the nav root if requested.
 // @fnv 0x006a37a0
-// src: XBOX_PDB 0x006a37a0
+// src: XBOX_RETAIL_PDB 0x006a37a0
 // pdb: NavMeshRender::AddDrawOnlyNavMeshes | NavMeshRender.obj | retail, upstream name already matches, high
 // pdb params: apCell, abUpdate
 // pdb locals: inavmeshes, cellNode, spnavmesh, pnavMeshes, i, ivertSize, edgeConnectionList, bdisabledMesh, icopy, pedgeVerts, spconnections, ptriVerts, ptriColors, sptriangles, ptriList, connectConnectionList, spLinesShaderProp, splines, spShaderProp, itriSize, triVertList, edgeVertList, edgeColorList, connectColorList ...
@@ -832,7 +834,7 @@ void NavRenderX::NavMeshRender_AddDrawOnlyNavMeshes(CellX* apCell, bool abUpdate
             NiPointer<AlphaX> qmgeiw(new AlphaX());
             ((AlphaX*)qmgeiw)->SetAlphaBlending(true);
             ((NiAVObject*)qFwpo)->AttachProperty(qmgeiw);
-            ((NiAVObject*)qFwpo)->NiAVObject_SetTranslate(const_cast<NiPoint3*>(&qsCroYH->FUN_006815c0()));
+            ((NiAVObject*)qFwpo)->NiAVObject_SetTranslate(const_cast<NiPoint3*>(&qsCroYH->GetItem_Class_006815c0()));
             reinterpret_cast<NiNode*>(static_cast<NodeX*>(qAhbO))->AttachChildInAvailableSlot(qFwpo, true);
         }
         reinterpret_cast<NiNode*>(static_cast<NodeX*>(qAhbO))->AttachChildInAvailableSlot(qrzAir, true);
@@ -873,11 +875,11 @@ void RenderTask::UpdateChildByKey(int key)
     WorldPointer child(0);
     if (reinterpret_cast<QueryQueue*>(reinterpret_cast<char*>(this) + 0x200)->NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_GetAt(key, &child))
     {
-        reinterpret_cast<NiNode*>(static_cast<unsigned int>(static_cast<const GO&>(g_011d6e5c)))
+        reinterpret_cast<NiNode*>(static_cast<unsigned int>(static_cast<const GO&>(xspNavRoot_011d6e5c)))
             ->RemoveObject(reinterpret_cast<NiAVObject*>(static_cast<unsigned int>(static_cast<const GO&>(child))));
         NiUpdateData updateData(0.0f, false, false);
-        reinterpret_cast<NiAVObject*>(static_cast<unsigned int>(static_cast<const GO&>(g_011d6e5c)))->Update(updateData);
-        reinterpret_cast<NiAVObject*>(static_cast<unsigned int>(static_cast<const GO&>(g_011d6e5c)))->UpdateSceneObject();
+        reinterpret_cast<NiAVObject*>(static_cast<unsigned int>(static_cast<const GO&>(xspNavRoot_011d6e5c)))->Update(updateData);
+        reinterpret_cast<NiAVObject*>(static_cast<unsigned int>(static_cast<const GO&>(xspNavRoot_011d6e5c)))->UpdateSceneObject();
         reinterpret_cast<QueryQueue*>(reinterpret_cast<char*>(this) + 0x200)->RemoveKey(key);
     }
 }

@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define Save Save_fnv_00c3a950
+#define Save BSStream_Save
 
 // fallout_shared/modelloader.cpp: DelStandIn, QueuedTreeModel, ModelLoader, QueuedHelmet and more (493 functions)
 
@@ -187,14 +187,14 @@ class TaskQueueInterface
 // Retained: include/ModelLoader.h does not exist. External operations share this receiver.
 class Model;
 template <class T> struct NiPointer;
-namespace fnv_0043baf0 { struct FUN_0043baf0; }
+namespace fnv_ConstructLoadedFile { struct ConstructLoadedFile_Class; }
 class Task43E;
 // pdb: class ModelLoader, size 0x30 (here 0x1), 12 members
 class ModelLoader
 {
   public:
     bool EnqueueFile(const char*, IO_TASK_PRIORITY, QueuedFile*);
-    bool DispatchVirtualCall(char*, fnv_0043baf0::FUN_0043baf0*);
+    bool DispatchVirtualCall(char*, fnv_ConstructLoadedFile::ConstructLoadedFile_Class*);
     void ForwardToVTableSlot(BSFileEntry*);
     bool GetModel(char*, NiPointer<Model>&);
     void LoadModel(const char*, NiPointer<Model>&);
@@ -208,8 +208,8 @@ class ModelLoader
     void UpdateModelNode(NiNode*);
     void LockFreeStringMap_Model_LockFreeStringMapIterator_dtor();
     void LockFreeStringMap_KFModel_LockFreeStringMapIterator_dtor();
-    void Object_SetVirtualTable_00449940();
-    void Object_SetVirtualTable_004499a0();
+    void ConstructLockFreeMapIterator();
+    void ConstructLockFreeMapIteratorVariantA();
 };
 
 
@@ -251,14 +251,14 @@ struct ModelLoaderIOOperations
     void IOManager_RequeueTask(void*, int);
     void BSTaskManager_int64_ForceSignal();
     void EffectSetting_SetLight(void*);
-    void FUN_004febb0(void*);
-    void FUN_00442a80(void*);
+    void SetLoopingSound(void*);
+    void SetEffectShader(void*);
     void MobileObject_SetTalkingActivatorRef(void*);
-    void FUN_004febd0(void*);
+    void SetEnchantEffectShader(void*);
     void SetWaterForm(void*);
 };
 
-extern IOManager* DAT_01202d98;
+extern IOManager* reloadAudio_01202d98;
 extern ModelLoader* g_modelLoader;
 
 class KFModel;
@@ -266,7 +266,7 @@ class NiFixedString;
 
 
 const NiFixedString& BSXFlags_Tag();
-extern NiFixedString* DAT_01202ddc;
+extern NiFixedString* g_pkBSXFixedString;
 
 
 // REVIEW PROPOSAL ONLY. Include within the existing modelloader.cpp TU if approved.
@@ -388,6 +388,7 @@ typedef char modelloader_selector_texture_size[(sizeof(TESModelTextureSwap::Text
 #include "../../include/BackgroundCloneThread.h"
 
 // @fnv 0x00441800
+// src: XBOX_DEBUG_PDB 0x00441800
 // pdb: QueuedCharacter::Attach | ModelLoader.obj | debug, upstream name already matches, high
 void QueuedCharacter::Attach()
 {
@@ -395,6 +396,7 @@ void QueuedCharacter::Attach()
 }
 
 // @fnv 0x00441c30
+// src: XBOX_DEBUG_PDB 0x00441c30
 // pdb: QueuedPlayer::Attach | ModelLoader.obj | debug, upstream name already matches, high
 void QueuedPlayer::Attach()
 {
@@ -403,6 +405,7 @@ void QueuedPlayer::Attach()
 
 // Returns the archive's file index plus 4 when the queued texture's archive is found, otherwise 0.
 // @fnv 0x0043bfe0
+// src: XBOX_RETAIL_PDB 0x0043bfe0
 // pdb: QueuedTexture::GetFileIndex | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: pArchive
 unsigned char QueuedTexture::GetFileIndex()
@@ -418,6 +421,7 @@ unsigned char QueuedTexture::GetFileIndex()
 
 // Returns the archive's file index plus 4 when the archive is found, otherwise returns 1.
 // @fnv 0x006fc440
+// src: XBOX_RETAIL_PDB 0x006fc440
 // pdb: BGSTerrainChunkLoadTask::GetFileIndex | BGSTerrainChunk.obj | retail, upstream name already matches, high
 // pdb locals: pArchive
 unsigned char BGSTerrainChunkLoadTask::GetFileIndex()
@@ -432,6 +436,7 @@ unsigned char BGSTerrainChunkLoadTask::GetFileIndex()
 }
 
 // @fnv 0x00446500
+// src: XBOX_RETAIL_PDB 0x00446500
 // pdb: ModelLoader::QueueKFList | ModelLoader.obj | retail, call graph (shared callers), high
 // pdb params: apKFList, aePriority, apParent, apBasePath
 // pdb locals: pfileList, pfileName, pfileNameCopy, pfullName
@@ -467,6 +472,7 @@ void ModelLoader::QueueFileList(BSSimpleList<const char*>* apKFList, IO_TASK_PRI
 
 // If the NiPointer<QueuedFile> at offset 0xC is null, calls Signal on the object at that offset.
 // @fnv 0x00442600
+// src: XBOX_DEBUG_PDB 0x00442600
 // pdb: BSTaskThread::SignalSemaphore | ModelLoader.obj | debug, call graph, medium
 void ModelLoader::ProcessQueuedFile()
 {
@@ -475,6 +481,7 @@ void ModelLoader::ProcessQueuedFile()
 }
 
 // @fnv 0x0043aaf0
+// src: XBOX_RETAIL_PDB 0x0043aaf0
 // pdb: Model::Model | ModelLoader.obj | retail, call graph (shared callers), high
 // pdb params: apFilename, apStream, abPrepareObject, abFaceGenModel
 Model::Model(const char* apFilename, BSStream* apStream, bool abPrepareObject, bool abFaceGenModel) : spObject3D(0)
@@ -485,6 +492,7 @@ Model::Model(const char* apFilename, BSStream* apStream, bool abPrepareObject, b
 
 // Clears node, then deletes the owned data pointer and leaves owned unchanged.
 // @fnv 0x0043ab70
+// src: XBOX_RETAIL_PDB 0x0043ab70
 // pdb: Model::~Model | ModelLoader.obj | retail, upstream name already matches, high
 Model::~Model()
 {
@@ -500,6 +508,7 @@ void ModelLoader::UpdateLoadingStatusCallback()
 }
 
 // @fnv 0x0043ca10
+// src: XBOX_DEBUG_PDB 0x0043ca10
 // pdb: QueuedModel::GenerateKey | ModelLoader.obj | debug, upstream name already matches, high
 void QueuedModel::GenerateKey()
 {
@@ -510,10 +519,11 @@ void QueuedModel::GenerateKey()
 // @fnv 0x00441e10
 void QueuedKF::DispatchToManager()
 {
-    DAT_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
+    reloadAudio_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
 }
 
 // @fnv 0x0043e770
+// src: XBOX_DEBUG_PDB 0x0043e770
 // pdb: QueuedAnimIdle::CheckFinished | ModelLoader.obj | debug, vtable slot, medium
 void QueuedAnimIdle::OnChildCompletion()
 {
@@ -522,6 +532,7 @@ void QueuedAnimIdle::OnChildCompletion()
 }
 
 // @fnv 0x0043ec20
+// src: XBOX_RETAIL_PDB 0x0043ec20
 // pdb: QueuedHead::QueueMe | ModelLoader.obj | retail, vtable slot, high
 void QueuedHead::DispatchToManager()
 {
@@ -532,6 +543,7 @@ void QueuedHead::DispatchToManager()
 
 // Retrieves the spell list from the TESSpellList at offset 0x34 and passes it to vfn_30.
 // @fnv 0x0043cb10
+// src: XBOX_DEBUG_PDB 0x0043cb10
 // pdb: QueuedModel::QueueMe | ModelLoader.obj | debug, vtable slot, medium
 // pdb locals: plist
 void QueuedModel::DispatchToManager()
@@ -543,19 +555,21 @@ void QueuedModel::DispatchToManager()
 }
 
 // @fnv 0x0043ec60
+// src: XBOX_DEBUG_PDB 0x0043ec60
 // pdb: QueuedHead::CheckFinished | ModelLoader.obj | debug, vtable slot, medium
 void QueuedHead::OnChildCompletion()
 {
     if (QueuedFile_GetAllChildrenFinished())
     {
         if (reinterpret_cast<NiTPointerMap<unsigned int, BSSoundHandle*>*>(this)->IsEmpty())
-            DAT_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
+            reloadAudio_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
         else
             NotifyParents();
     }
 }
 
 // @fnv 0x0043e7b0
+// src: XBOX_RETAIL_PDB 0x0043e7b0
 // pdb: QueuedAnimIdle::PostProcess | ModelLoader.obj | retail, vtable slot, high
 void QueuedAnimIdle::ProcessLoadedAnimIdle()
 {
@@ -583,13 +597,14 @@ void ModelLoader::UpdateReferenceNode(TESObjectREFR* reference, NiNode* node)
         if (extra && reference)
         {
             NiExtraData* addon = extra;
-            if (addon->FUN_00448a40() && !reference->TESForm_GetFireOff())
+            if (addon->BSXFlags_QAddon() && !reference->TESForm_GetFireOff())
                 UpdateModelNode(node);
         }
     }
 }
 
 // @fnv 0x0043ca30
+// src: XBOX_DEBUG_PDB 0x0043ca30
 // pdb: QueuedModel::CheckFinished | ModelLoader.obj | debug, vtable slot, medium
 void QueuedModel::OnChildCompletion()
 {
@@ -598,7 +613,7 @@ void QueuedModel::OnChildCompletion()
     else if (QueuedFile_GetAllChildrenFinished())
     {
         if (reinterpret_cast<NiTPointerMap<unsigned int, BSSoundHandle*>*>(this)->IsEmpty())
-            DAT_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
+            reloadAudio_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
         else
             NotifyParents();
     }
@@ -615,30 +630,30 @@ NiRenderer* NiXenonRenderer_GetRenderer()
 // src: XBOX_PDB 0x00448a80
 const NiFixedString& BSXFlags_Tag()
 {
-    return *DAT_01202ddc;
+    return *g_pkBSXFixedString;
 }
 
 // @fnv 0x0043c490
-// src: XBOX_PDB 0x0043c490
+// src: XBOX_DEBUG_PDB 0x0043c490
 // pdb: NiAVObject::GetTranslate | Animation.obj | debug, call graph, medium
-NiPoint3& NiAVObject::GetTranslate_0043c490()
+NiPoint3& NiAVObject::NiAVObject_GetTranslate()
 {
     return *reinterpret_cast<NiPoint3*>(reinterpret_cast<char*>(this) + 0x58);
 }
 
 // @fnv 0x0043c470
 // src: GUESS 0x0043c470 (confidence: low)
-int NiAVObject::EvaluateValue_0043c470()
+int NiAVObject::GetByteAt3_0043c470()
 {
     return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 3);
 }
 
 // @fnv 0x00441b80
-// src: GUESS 0x00441b80 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00441b80
 // pdb: QueuedPlayer::~QueuedPlayer | ModelLoader.obj | debug, object-file gap fill, medium
-void QueuedReference::ForwardCall_00441b80()
+void QueuedReference::QueuedPlayer_Destruct()
 {
-    FUN_004414f0();
+    QueuedCharacter_Class();
 }
 
 // @fnv 0x004431d0
@@ -646,7 +661,7 @@ void QueuedReference::ForwardCall_00441b80()
 // pdb: LockFreeStringMap<Model *>::LockFreeStringMapIterator::~LockFreeStringMapIterator | ModelLoader.obj | debug, call graph (shared callers), high
 void ModelLoader::LockFreeStringMap_Model_LockFreeStringMapIterator_dtor()
 {
-    Object_SetVirtualTable_00449940();
+    ConstructLockFreeMapIterator();
 }
 
 // @fnv 0x00443220
@@ -654,10 +669,11 @@ void ModelLoader::LockFreeStringMap_Model_LockFreeStringMapIterator_dtor()
 // pdb: LockFreeStringMap<KFModel *>::LockFreeStringMapIterator::~LockFreeStringMapIterator | ModelLoader.obj | debug, call graph, high
 void ModelLoader::LockFreeStringMap_KFModel_LockFreeStringMapIterator_dtor()
 {
-    Object_SetVirtualTable_004499a0();
+    ConstructLockFreeMapIteratorVariantA();
 }
 
 // @fnv 0x004491f0
+// src: XBOX_DEBUG_PDB 0x004491f0
 // pdb: BSTaskManager<__int64>::GetQueuedCount | ModelLoader.obj | debug, object-file gap fill, medium
 NiNode* NiAVObject::GetParentNode()
 {
@@ -671,6 +687,7 @@ unsigned char IOTask::GetPriorityFromKey(__int64& key)
 }
 
 // @fnv 0x00448a40
+// src: XBOX_DEBUG_PDB 0x00448a40
 // pdb: BSXFlags::QAddon | ModelLoader.obj | debug, call graph, medium
 bool BSXFlags::GetAddon() const
 {
@@ -685,6 +702,7 @@ bool BGSSaveLoadGame::GetInitingForms() const
 
 // Returns the TESBipedModelForm for an ARMO, ARMA or CLOT form, or null for other or null forms.
 // @fnv 0x00480db0
+// src: XBOX_DEBUG_PDB 0x00480db0
 // pdb: TESBipedModelForm::GetFormAsBipedModel | TESBipedModelForm.obj | debug, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: pbiped, parmo, parma, pclot
@@ -746,9 +764,9 @@ void TESObjectACTI::SetActivateSound(TESSound* sound)
 int __cdecl BSvsprintf(char*, const char*, char*);
 
 
-// Formats fmt with args into a 1024-byte buffer via FUN_00407000, stores the result in the string, and returns the formatting result.
+// Formats fmt with args into a 1024-byte buffer via BSvsprintf, stores the result in the string, and returns the formatting result.
 // @fnv 0x00406f90
-// src: XBOX_PDB 0x00406f90
+// src: XBOX_DEBUG_PDB 0x00406f90
 // pdb: BSStringT<char>::VSPrintF | EffectItemList.obj | debug, call graph (shared callers), high
 // pdb params: apFormat, aList
 // pdb locals: pstring, ires
@@ -762,7 +780,7 @@ template <> int BSStringT<char>::VSPrintF(const char* apFormat, va_list aList)
     return res;
 }
 
-struct FUN_0043acb0_shell : public Model
+struct Model_View : public Model
 {
     void ReleaseScriptRunLock();
 };
@@ -771,14 +789,15 @@ void __cdecl FinishScriptRunLock(void*);
 
 // If the reference count at offset 8 is positive, calls FinishScriptRunLock with that field's address.
 // @fnv 0x0043acb0
+// src: XBOX_DEBUG_PDB 0x0043acb0
 // pdb: Model::DecManualRefCount | ModelLoader.obj | debug, call graph, medium
-void FUN_0043acb0_shell::ReleaseScriptRunLock()
+void Model_View::ReleaseScriptRunLock()
 {
     if (*(int*)((char*)this + 8) > 0)
         FinishScriptRunLock((char*)this + 8);
 }
 
-namespace fnv_0043b1b0 {
+namespace fnv_BSstrnicmp {
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 779
@@ -787,24 +806,25 @@ typedef char _sizecheck_NiFixedString[sizeof(NiFixedString) == 4 ? 1 : -1];
 #line 780
 
 const char* __cdecl NiGlobalStringTable_GetString(const void*);
-}  // namespace fnv_0043b1b0
+}  // namespace fnv_BSstrnicmp
 
 // @fnv 0x0043b1b0
+// src: XBOX_DEBUG_PDB 0x0043b1b0
 // pdb: BSstrnicmp | ModelLoader.obj | debug, call graph, medium
 // pdb params: apString1, apString2, aiCount
 NiFixedString::operator const char*() const
 {
-    return fnv_0043b1b0::NiGlobalStringTable_GetString(this);
+    return fnv_BSstrnicmp::NiGlobalStringTable_GetString(this);
 }
 
-int __fastcall _ref_0084e3a0(const void*);
+int __fastcall GetFormID_0084e3a0(const void*);
 
 // @fnv 0x0043b1e0
 // src: XBOX_DEBUG_PDB 0x0043b1e0
 // pdb: NiStream::GetObjectCount | ModelLoader.obj | debug, call graph, high
 unsigned int BSStream::NiStream_GetObjectCount()
 {
-    return _ref_0084e3a0(reinterpret_cast<const char*>(this) + 0x21c);
+    return GetFormID_0084e3a0(reinterpret_cast<const char*>(this) + 0x21c);
 }
 
 // Returns the string stored at index i in the arr array.
@@ -818,16 +838,16 @@ NiNode* BSStream::NiStream_GetObjectAt(unsigned int i)
         static_cast<const char*>(reinterpret_cast<BSSimpleArray<BSStringT<char>, 1024>*>(reinterpret_cast<char*>(this) + 0x21c)->GetAt(i))));
 }
 
-namespace fnv_0043b230 {
+namespace fnv_GetControllers {
 
 // @fnv 0x0043b230
-// src: COMMUNITY 0x0043b230
+// src: XBOX_DEBUG_PDB 0x0043b230
 // pdb: NiObjectNET::GetControllers | ModelLoader.obj | debug, upstream name already matches, high
 const char* __fastcall NiObjectNET_GetControllers(const char* pThis)
 {
     return *(const BSStringT<char>*)(pThis + 0x0c);
 }
-}  // namespace fnv_0043b230
+}  // namespace fnv_GetControllers
 
 // pdb: class CFilter, size 0x4, 1 members
 struct CFilter
@@ -853,47 +873,48 @@ struct CFilter
     unsigned int iFilter;
 };
 typedef char _sizecheck_CFilter[sizeof(CFilter) == 4 ? 1 : -1];
-struct FUN_0043b4d0_shell : public CFilter
+struct CFilter_GetLayer_Class : public CFilter
 {
     int CFilter_GetLayer();
 };
 
 // @fnv 0x0043b4d0
 // src: XBOX_PDB 0x0043b4d0
-int FUN_0043b4d0_shell::CFilter_GetLayer()
+int CFilter_GetLayer_Class::CFilter_GetLayer()
 {
     return iFilter & 0x7f;
 }
 
-struct Col_0043b4f0
+struct hkpCollidable_Col
 {
     int hkpCollidable_getCollisionFilterInfo();
 };
-struct W_0043b4f0
+struct bhkWorldObject_W
 {
-    Col_0043b4f0* GetSourceFilesFromObject();
+    hkpCollidable_Col* GetSourceFilesFromObject();
     FormChangeMask* bhkWorldObject_GetCollisionFilter(FormChangeMask* result);
 };
 // @fnv 0x0043b4f0
+// src: XBOX_DEBUG_PDB 0x0043b4f0
 // pdb: bhkWorldObject::GetCollisionFilter | ModelLoader.obj | debug, upstream name already matches, high
 // pdb locals: pc
 // Use explicit return storage to preserve the original ABI with the shared mask destructor.
 // src: COMMUNITY 0x0043b4f0
-FormChangeMask* W_0043b4f0::bhkWorldObject_GetCollisionFilter(FormChangeMask* result)
+FormChangeMask* bhkWorldObject_W::bhkWorldObject_GetCollisionFilter(FormChangeMask* result)
 {
-    Col_0043b4f0* pc = GetSourceFilesFromObject();
+    hkpCollidable_Col* pc = GetSourceFilesFromObject();
     result->FormChangeMask::FormChangeMask(pc ? pc->hkpCollidable_getCollisionFilterInfo() : 0);
     return result;
 }
 
-unsigned int __fastcall FUN_0044ddc0(void*);
+unsigned int __fastcall GetFlags_0044ddc0_2(void*);
 
 // @fnv 0x0043b540
-// src: XBOX_PDB 0x0043b540
+// src: XBOX_DEBUG_PDB 0x0043b540
 // pdb: hkpCollidable::getCollisionFilterInfo | ModelLoader.obj | debug, upstream name already matches, high
 unsigned int __fastcall hkpCollidable_getCollisionFilterInfo(char* pThis)
 {
-    return FUN_0044ddc0((hkpTypedBroadPhaseHandle*)(pThis + 0x14));
+    return GetFlags_0044ddc0_2((hkpTypedBroadPhaseHandle*)(pThis + 0x14));
 }
 
 // pdb: class LoadedFile, size 0x10, bases: NiMemObject, 5 members
@@ -915,17 +936,17 @@ struct LoadedFile : public NiMemObject
 typedef char _sizecheck_LoadedFile[sizeof(LoadedFile) == 16 ? 1 : -1];
 #endif
 #line 906
-struct FUN_0043bb80_shell : public LoadedFile
+struct LoadedFile_View : public LoadedFile
 {
     void LoadedFile_dtor();
 };
 
-struct _ModelLoaderStub00448370
+struct ModelLoader_RemoveLoadedFileFromMap_ModelLoaderStub
 {
     void ModelLoader_RemoveLoadedFileFromMap(char*);
 };
 
-struct _LogStub0043bd00
+struct BSCoreMessage_GetInstance_LogStub
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -938,13 +959,13 @@ struct _LogStub0043bd00
 void __cdecl _FNV_Warning(const char*, ...);
 int __cdecl _sprintf(char*, const char*, ...);
 bool __cdecl IsHeapLoggerPresent();
-_LogStub0043bd00* __cdecl BSCoreMessage_GetInstance();
+BSCoreMessage_GetInstance_LogStub* __cdecl BSCoreMessage_GetInstance();
 
 // @fnv 0x0043bb80
 // src: XBOX_RETAIL_PDB 0x0043bb80
 // pdb: LoadedFile::~LoadedFile | ModelLoader.obj | retail, string-set bridge, high
 // pdb locals: pmessage
-void FUN_0043bb80_shell::LoadedFile_dtor()
+void LoadedFile_View::LoadedFile_dtor()
 {
     if (!bFileUsed && bInLoadedFileMap)
     {
@@ -953,7 +974,7 @@ void FUN_0043bb80_shell::LoadedFile_dtor()
     }
     if (bInLoadedFileMap)
     {
-        reinterpret_cast<_ModelLoaderStub00448370*>(g_modelLoader)->ModelLoader_RemoveLoadedFileFromMap(pFileName);
+        reinterpret_cast<ModelLoader_RemoveLoadedFileFromMap_ModelLoaderStub*>(g_modelLoader)->ModelLoader_RemoveLoadedFileFromMap(pFileName);
     }
     if (*reinterpret_cast<int*>(this) != 0)
     {
@@ -972,77 +993,78 @@ void FUN_0043bb80_shell::LoadedFile_dtor()
 int __cdecl InitScriptRunLock(void*);
 
 // @fnv 0x0043be10
-// src: XBOX_PDB 0x0043be10
+// src: XBOX_DEBUG_PDB 0x0043be10
 // pdb: QueuedChildren::AddFinishedChild | ModelLoader.obj | debug, upstream name already matches, high
 int __fastcall QueuedChildren_AddFinishedChild(char* pThis)
 {
     return InitScriptRunLock(pThis + 0x10);
 }
 
-struct FUN_0043bef0 : QueuedFileEntry
+struct ConstructQueuedReplacementKFList_Class : QueuedFileEntry
 {
     GO g;
     char flag;
-    FUN_0043bef0(NiNode* n, int a);
-    virtual ~FUN_0043bef0();
+    ConstructQueuedReplacementKFList_Class(NiNode* n, int a);
+    virtual ~ConstructQueuedReplacementKFList_Class();
     void SetFieldCToFive();
 };
 // @fnv 0x0043bef0
+// src: GUESS 0x0043bef0 (confidence: medium)
 // pdb: QueuedReplacementKFList::QueuedReplacementKFList | ModelLoader.obj | retail, object-file run extension, low
 // pdb note: debug build links it to QueuedTexture::QueuedTexture
 // pdb params: apAnim, aePriority
-FUN_0043bef0::FUN_0043bef0(NiNode* apNode, int aiArg) : QueuedFileEntry(aiArg), g(0)
+ConstructQueuedReplacementKFList_Class::ConstructQueuedReplacementKFList_Class(NiNode* apNode, int aiArg) : QueuedFileEntry(aiArg), g(0)
 {
     flag = 0;
     ((NiPointer<NiNode>*)&g)->operator=(apNode);
     SetFieldCToFive();
 }
 
-struct ML_0043c050
+struct ModelLoader_ML
 {
     bool InsertQueuedTexture(BSFileEntry*, void*);
     bool IsLoadTexturesDegraded();
 };
-struct Q_0043c050 : public QueuedTexture
+struct QueuedTexture_Q : public QueuedTexture
 {
     bool QueuedTexture_SetLoadDegraded(bool);
     void QueuedTexture_SetInQueuedTextureMap(bool);
     void QueuedTexture_QueueMe();
 };
 // @fnv 0x0043c050
-// src: XBOX_PDB 0x0043c050
+// src: XBOX_RETAIL_PDB 0x0043c050
 // pdb: QueuedTexture::QueueMe | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: bresult
-void Q_0043c050::QueuedTexture_QueueMe()
+void QueuedTexture_Q::QueuedTexture_QueueMe()
 {
     if (GetFileEntry())
     {
-        bool bresult = reinterpret_cast<ML_0043c050*>(g_modelLoader)->InsertQueuedTexture(GetFileEntry(), this);
+        bool bresult = reinterpret_cast<ModelLoader_ML*>(g_modelLoader)->InsertQueuedTexture(GetFileEntry(), this);
         QueuedTexture_SetInQueuedTextureMap(bresult);
     }
-    if (reinterpret_cast<ML_0043c050*>(g_modelLoader)->IsLoadTexturesDegraded())
+    if (reinterpret_cast<ModelLoader_ML*>(g_modelLoader)->IsLoadTexturesDegraded())
         QueuedTexture_SetLoadDegraded(true);
-    DAT_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
+    reloadAudio_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
 }
 
-struct FUN_0043c100_shell : public QueuedTexture
+struct SetInQueuedTextureMap_Class : public QueuedTexture
 {
     void QueuedTexture_SetInQueuedTextureMap(bool);
 };
 
 void __cdecl MLSetFlag_4(bool, void*);
 
-// Forwards abValue and the object's field at offset 0x34 to FUN_0044aea0.
+// Forwards abValue and the object's field at offset 0x34 to MLSetFlag_4.
 // @fnv 0x0043c100
-// src: COMMUNITY 0x0043c100
+// src: XBOX_DEBUG_PDB 0x0043c100
 // pdb: QueuedTexture::SetInQueuedTextureMap | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_0043c100_shell::QueuedTexture_SetInQueuedTextureMap(bool abValue)
+void SetInQueuedTextureMap_Class::QueuedTexture_SetInQueuedTextureMap(bool abValue)
 {
     MLSetFlag_4(abValue, reinterpret_cast<char*>(this) + 0x34);
 }
 
-struct FUN_0043c130_shell : public ModelLoader
+struct IsLoadTexturesDegraded_Class : public ModelLoader
 {
     bool IsLoadTexturesDegraded();
 };
@@ -1057,12 +1079,12 @@ extern __declspec(thread) TLSData g_tlsData;
 
 // Returns the thread-local flag that indicates whether textures are being loaded in degraded mode.
 // @fnv 0x0043c130
-bool FUN_0043c130_shell::IsLoadTexturesDegraded()
+bool IsLoadTexturesDegraded_Class::IsLoadTexturesDegraded()
 {
     return g_tlsData.bLoadTexturesDegraded;
 }
 
-struct FUN_0043c3d0_shell : public QueuedTexture
+struct GetLoadDegraded_Class : public QueuedTexture
 {
     bool QueuedTexture_GetLoadDegraded();
 };
@@ -1070,25 +1092,25 @@ struct FUN_0043c3d0_shell : public QueuedTexture
 bool __cdecl MLGetFlag_2(unsigned char);
 
 // @fnv 0x0043c3d0
-// src: COMMUNITY 0x0043c3d0
+// src: XBOX_DEBUG_PDB 0x0043c3d0
 // pdb: QueuedTexture::GetLoadDegraded | ModelLoader.obj | debug, upstream name already matches, high
-bool FUN_0043c3d0_shell::QueuedTexture_GetLoadDegraded()
+bool GetLoadDegraded_Class::QueuedTexture_GetLoadDegraded()
 {
     return MLGetFlag_2(*(unsigned char*)((char*)this + 0x34));
 }
 
-struct _TLS_0043c3f0
+struct NiTexture_SetLoadMethod_TLS
 {
     char _pad[0x29c];
     unsigned int val;
 };
-extern __declspec(thread) _TLS_0043c3f0 _tls_0043c3f0;
+extern __declspec(thread) NiTexture_SetLoadMethod_TLS NiTexture_SetLoadMethod_0043c3f0;
 
 // @fnv 0x0043c3f0
 // src: COMMUNITY 0x0043c3f0
 void __cdecl NiTexture_SetLoadMethod(unsigned int aiLoadMethod)
 {
-    _tls_0043c3f0.val = aiLoadMethod;
+    NiTexture_SetLoadMethod_0043c3f0.val = aiLoadMethod;
 }
 
 // @fnv 0x0043c410
@@ -1104,30 +1126,30 @@ class BSFileEntryMap
   public:
     void BSEntryMap_GetAt(NiNode*, NiPointer<NiNode>&);
 };
-BSFileEntryMap* DAT_011f4468;
+BSFileEntryMap* g_pTexturePaletteNodeMap;
 
 // @fnv 0x0043c4c0
 void GetNodePointer(NiNode* apNode, NiPointer<NiNode>& apNodePtr)
 {
     apNodePtr = 0;
-    DAT_011f4468->BSEntryMap_GetAt(apNode, apNodePtr);
+    g_pTexturePaletteNodeMap->BSEntryMap_GetAt(apNode, apNodePtr);
 }
 
 int __cdecl BSEntryMap_KeyToHashIndex(int);
 
-struct FUN_0043c4f0_shell
+struct BSEntryMap
 {
     void GetByKey(int, int, int);
     void BSEntryMap_GetAt(int apEntry, int arValue);
 };
 
-// Computes a value from a1 via FUN_0043c530, then calls GetByKey with that value, a1 and a2.
+// Computes a value from a1 via BSEntryMap_KeyToHashIndex, then calls GetByKey with that value, a1 and a2.
 // @fnv 0x0043c4f0
-// src: COMMUNITY 0x0043c4f0
+// src: XBOX_RETAIL_PDB 0x0043c4f0
 // pdb: BSEntryMap::GetAt | BSTexturePalette.obj | retail, upstream name already matches, high
 // pdb params: apEntry, arValue
 // pdb locals: iindex
-void FUN_0043c4f0_shell::BSEntryMap_GetAt(int apEntry, int arValue)
+void BSEntryMap::BSEntryMap_GetAt(int apEntry, int arValue)
 {
     int v = BSEntryMap_KeyToHashIndex(apEntry);
     GetByKey(v, apEntry, arValue);
@@ -1140,19 +1162,20 @@ unsigned int __cdecl BSEntryMap_KeyToHashIndex(unsigned int uiValue)
     return (uiValue >> 4) % 1001;
 }
 
-struct FUN_0043c610_shell : public QueuedFile
+struct Finish_Class_0043c610 : public QueuedFile
 {
     void RunVirtualMethod28();
 };
 
 // @fnv 0x0043c610
+// src: XBOX_DEBUG_PDB 0x0043c610
 // pdb: QueuedFile::Finish | ModelLoader.obj | debug, vtable slot, medium
-void FUN_0043c610_shell::RunVirtualMethod28()
+void Finish_Class_0043c610::RunVirtualMethod28()
 {
     (*(void(__thiscall**)(QueuedFile*))(*(int*)this + 0x28))(this);
 }
 
-struct FUN_0043c630_shell : public QueuedTexture
+struct GetInQueuedTextureMap_Class : public QueuedTexture
 {
     bool QueuedTexture_GetInQueuedTextureMap();
 };
@@ -1160,89 +1183,90 @@ struct FUN_0043c630_shell : public QueuedTexture
 bool __cdecl MLGetFlag_4(unsigned char);
 
 // @fnv 0x0043c630
-// src: COMMUNITY 0x0043c630
+// src: XBOX_DEBUG_PDB 0x0043c630
 // pdb: QueuedTexture::GetInQueuedTextureMap | ModelLoader.obj | debug, upstream name already matches, high
-bool FUN_0043c630_shell::QueuedTexture_GetInQueuedTextureMap()
+bool GetInQueuedTextureMap_Class::QueuedTexture_GetInQueuedTextureMap()
 {
     return MLGetFlag_4(*((unsigned char*)this + 0x34));
 }
 
 void __cdecl SetFlagBit0(unsigned char, void*);
 
-struct FUN_0043c7a0_arg
+struct QueuedModel_arg
 {
     unsigned char val;
 };
 
 // Passes arg.val and the address pThis+0x3c to SetFlagBit0.
 // @fnv 0x0043c7a0
-// src: XBOX_PDB 0x0043c7a0
+// src: XBOX_DEBUG_PDB 0x0043c7a0
 // pdb: QueuedModel::SetPrepareAfterLoad | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void __fastcall QueuedModel_SetPrepareAfterLoad(char* pThis, FUN_0043c7a0_arg aByteArg)
+void __fastcall QueuedModel_SetPrepareAfterLoad(char* pThis, QueuedModel_arg aByteArg)
 {
     SetFlagBit0(aByteArg.val, pThis + 0x3c);
 }
 
 void __cdecl MLSetFlag_2(unsigned char, void*);
 
-struct FUN_0043c7d0_shell
+struct SetAddRefCount_Class
 {
     void QueuedModel_SetAddRefCount(unsigned char abValue);
 };
 
 // @fnv 0x0043c7d0
-// src: XBOX_PDB 0x0043c7d0
+// src: XBOX_DEBUG_PDB 0x0043c7d0
 // pdb: QueuedModel::SetAddRefCount | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_0043c7d0_shell::QueuedModel_SetAddRefCount(unsigned char abValue)
+void SetAddRefCount_Class::QueuedModel_SetAddRefCount(unsigned char abValue)
 {
     MLSetFlag_2(abValue, (char*)this + 0x3c);
 }
 
-void __fastcall Object_ReleaseReferencedObject_0044b160(void*);
+void __fastcall NiPointer_LoadedFile_Destruct(void*);
 
-struct _Mem_00441d20
+struct QueuedFileLoad_Mem
 {
     int a;
-    ~_Mem_00441d20()
+    ~QueuedFileLoad_Mem()
     {
-        Object_ReleaseReferencedObject_0044b160(this);
+        NiPointer_LoadedFile_Destruct(this);
     }
 };
 
-struct FUN_0043c830 : QueuedFileEntry
+struct QueuedModel_Class : QueuedFileEntry
 {
-    _Mem_00441d20 m;
+    QueuedFileLoad_Mem m;
     int b;
-    ~FUN_0043c830();
+    ~QueuedModel_Class();
 };
 
-// Destructor for FUN_0043c830; destroys its _Mem_00441d20 member and QueuedFileEntry base.
+// Destructor for QueuedModel_Class; destroys its QueuedFileLoad_Mem member and QueuedFileEntry base.
 // @fnv 0x0043c830
+// src: XBOX_DEBUG_PDB 0x0043c830
 // pdb: QueuedModel::~QueuedModel | ModelLoader.obj | debug, call graph (shared callers), high
-FUN_0043c830::~FUN_0043c830()
+QueuedModel_Class::~QueuedModel_Class()
 {}
 
-struct FUN_0043caa0_shell : public QueuedFile
+struct GetAllChildrenFinished_Class : public QueuedFile
 {
     bool QueuedFile_GetAllChildrenFinished();
 };
 
-unsigned int __fastcall FUN_0044ddc0(void*);
+unsigned int __fastcall GetFlags_0044ddc0_2(void*);
 unsigned int __fastcall TESMain_GetThread(void*);
 
 // @fnv 0x0043caa0
-// src: XBOX_PDB 0x0043caa0
+// src: XBOX_DEBUG_PDB 0x0043caa0
 // pdb: QueuedFile::GetAllChildrenFinished | ModelLoader.obj | debug, upstream name already matches, high
-bool FUN_0043caa0_shell::QueuedFile_GetAllChildrenFinished()
+bool GetAllChildrenFinished_Class::QueuedFile_GetAllChildrenFinished()
 {
     return *(void**)((char*)this + 0x20)
-               ? FUN_0044ddc0(*(void**)((char*)this + 0x20)) == TESMain_GetThread(*(void**)((char*)this + 0x20))
+               ? GetFlags_0044ddc0_2(*(void**)((char*)this + 0x20)) == TESMain_GetThread(*(void**)((char*)this + 0x20))
                : true;
 }
 
-struct FUN_0043caf0_shell : public QueuedModel
+struct GetFinishedQueuing_Class : public QueuedModel
 {
     bool QueuedModel_GetFinishedQueuing();
 };
@@ -1250,14 +1274,14 @@ struct FUN_0043caf0_shell : public QueuedModel
 bool __cdecl MLGetFlag_4(unsigned char);
 
 // @fnv 0x0043caf0
-// src: XBOX_PDB 0x0043caf0
+// src: XBOX_DEBUG_PDB 0x0043caf0
 // pdb: QueuedModel::GetFinishedQueuing | ModelLoader.obj | debug, upstream name already matches, high
-bool FUN_0043caf0_shell::QueuedModel_GetFinishedQueuing()
+bool GetFinishedQueuing_Class::QueuedModel_GetFinishedQueuing()
 {
     return MLGetFlag_4(*((unsigned char*)this + 0x3c));
 }
 
-struct FUN_0043cc60_shell : public IOTask
+struct GetIOTaskPriority_Class : public IOTask
 {
     int IOTask_GetIOTaskPriority();
 };
@@ -1265,44 +1289,44 @@ struct FUN_0043cc60_shell : public IOTask
 unsigned char __fastcall IOTask_GetPriority(void*);
 
 // @fnv 0x0043cc60
-// src: XBOX_PDB 0x0043cc60
+// src: XBOX_DEBUG_PDB 0x0043cc60
 // pdb: IOTask::GetIOTaskPriority | ModelLoader.obj | debug, upstream name already matches, high
-int FUN_0043cc60_shell::IOTask_GetIOTaskPriority()
+int GetIOTaskPriority_Class::IOTask_GetIOTaskPriority()
 {
     return IOTask_GetPriority(this);
 }
 
-struct FUN_0043cc80_shell : public IOTask
+struct GetPriority_Class : public IOTask
 {
     unsigned char IOTask_GetPriority();
 };
 
 // @fnv 0x0043cc80
-// src: XBOX_PDB 0x0043cc80
+// src: XBOX_DEBUG_PDB 0x0043cc80
 // pdb: IOTask::GetPriority | ModelLoader.obj | debug, upstream name already matches, high
-unsigned char FUN_0043cc80_shell::IOTask_GetPriority()
+unsigned char GetPriority_Class::IOTask_GetPriority()
 {
     return GetPriorityFromKey(*(__int64*)((char*)this + 0x10));
 }
 
-struct FUN_0043ccc0_shell : public QueuedModel
+struct SetFinishedQueuing_Class : public QueuedModel
 {
     void QueuedModel_SetFinishedQueuing(bool);
 };
 
 void __cdecl MLSetFlag_4(bool, void*);
 
-// Passes abValue and the address of the object's 0x3c offset to FUN_0044aea0.
+// Passes abValue and the address of the object's 0x3c offset to MLSetFlag_4.
 // @fnv 0x0043ccc0
-// src: XBOX_PDB 0x0043ccc0
+// src: XBOX_DEBUG_PDB 0x0043ccc0
 // pdb: QueuedModel::SetFinishedQueuing | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_0043ccc0_shell::QueuedModel_SetFinishedQueuing(bool abValue)
+void SetFinishedQueuing_Class::QueuedModel_SetFinishedQueuing(bool abValue)
 {
     MLSetFlag_4(abValue, (char*)this + 0x3c);
 }
 
-struct FUN_0043cf40_shell : public QueuedModel
+struct GetPrepareAfterLoad_Class : public QueuedModel
 {
     bool QueuedModel_GetPrepareAfterLoad();
 };
@@ -1310,14 +1334,14 @@ struct FUN_0043cf40_shell : public QueuedModel
 bool __cdecl MLGetFlag_1(unsigned char);
 
 // @fnv 0x0043cf40
-// src: COMMUNITY 0x0043cf40
+// src: XBOX_DEBUG_PDB 0x0043cf40
 // pdb: QueuedModel::GetPrepareAfterLoad | ModelLoader.obj | debug, upstream name already matches, high
-bool FUN_0043cf40_shell::QueuedModel_GetPrepareAfterLoad()
+bool GetPrepareAfterLoad_Class::QueuedModel_GetPrepareAfterLoad()
 {
     return MLGetFlag_1(*((unsigned char*)this + 0x3c));
 }
 
-struct FUN_0043cf60_shell : public QueuedModel
+struct SetAlreadyInModelMap_Class : public QueuedModel
 {
     void QueuedModel_SetAlreadyInModelMap(bool);
 };
@@ -1325,15 +1349,15 @@ struct FUN_0043cf60_shell : public QueuedModel
 void __cdecl SetFlag8(bool, void*);
 
 // @fnv 0x0043cf60
-// src: COMMUNITY 0x0043cf60
+// src: XBOX_DEBUG_PDB 0x0043cf60
 // pdb: QueuedModel::SetAlreadyInModelMap | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_0043cf60_shell::QueuedModel_SetAlreadyInModelMap(bool abValue)
+void SetAlreadyInModelMap_Class::QueuedModel_SetAlreadyInModelMap(bool abValue)
 {
     SetFlag8(abValue, (char*)this + 0x3c);
 }
 
-struct FUN_0043cf90_shell : public QueuedModel
+struct GetForceLoad_Class : public QueuedModel
 {
     bool QueuedModel_GetForceLoad();
 };
@@ -1341,14 +1365,14 @@ struct FUN_0043cf90_shell : public QueuedModel
 bool __cdecl Object_IsMask0x10Set(unsigned char);
 
 // @fnv 0x0043cf90
-// src: COMMUNITY 0x0043cf90
+// src: XBOX_DEBUG_PDB 0x0043cf90
 // pdb: QueuedModel::GetForceLoad | ModelLoader.obj | debug, upstream name already matches, high
-bool FUN_0043cf90_shell::QueuedModel_GetForceLoad()
+bool GetForceLoad_Class::QueuedModel_GetForceLoad()
 {
     return Object_IsMask0x10Set(*((unsigned char*)this + 0x3c));
 }
 
-struct FUN_0043cfb0_shell : public QueuedModel
+struct GetFaceGenModel_Class : public QueuedModel
 {
     bool QueuedModel_GetFaceGenModel();
 };
@@ -1356,14 +1380,14 @@ struct FUN_0043cfb0_shell : public QueuedModel
 bool __cdecl Object_IsMask0x20Set(unsigned char);
 
 // @fnv 0x0043cfb0
-// src: COMMUNITY 0x0043cfb0
+// src: XBOX_DEBUG_PDB 0x0043cfb0
 // pdb: QueuedModel::GetFaceGenModel | ModelLoader.obj | debug, upstream name already matches, high
-bool FUN_0043cfb0_shell::QueuedModel_GetFaceGenModel()
+bool GetFaceGenModel_Class::QueuedModel_GetFaceGenModel()
 {
     return Object_IsMask0x20Set(*((unsigned char*)this + 0x3c));
 }
 
-struct FUN_0043d490_shell : public QueuedModel
+struct GetAddRefCount_Class : public QueuedModel
 {
     bool QueuedModel_GetAddRefCount();
 };
@@ -1371,35 +1395,35 @@ struct FUN_0043d490_shell : public QueuedModel
 bool __cdecl MLGetFlag_2(unsigned char);
 
 // @fnv 0x0043d490
-// src: XBOX_PDB 0x0043d490
+// src: XBOX_DEBUG_PDB 0x0043d490
 // pdb: QueuedModel::GetAddRefCount | ModelLoader.obj | debug, upstream name already matches, high
-bool FUN_0043d490_shell::QueuedModel_GetAddRefCount()
+bool GetAddRefCount_Class::QueuedModel_GetAddRefCount()
 {
     return MLGetFlag_2(*((unsigned char*)this + 0x3c));
 }
 
-struct FUN_0043d4b0_shell : public QueuedModel
+struct QueuedModel_GetCachedModel_Class : public QueuedModel
 {
     bool QueuedModel_GetCachedModel();
 };
 
-bool __cdecl HasFlag8_0044af20(unsigned char);
+bool __cdecl HasFlag8(unsigned char);
 
 // @fnv 0x0043d4b0
 // src: COMMUNITY 0x0043d4b0
-bool FUN_0043d4b0_shell::QueuedModel_GetCachedModel()
+bool QueuedModel_GetCachedModel_Class::QueuedModel_GetCachedModel()
 {
-    return HasFlag8_0044af20(*((unsigned char*)this + 0x3c));
+    return HasFlag8(*((unsigned char*)this + 0x3c));
 }
 
-struct FUN_0043dbb0_shell : public IOTask
+struct SetRequestParams_Class : public IOTask
 {
     void SetRequestParams(char, unsigned int, unsigned char, unsigned short);
 };
 
 // Packs file index, offset, priority and counter into a 64-bit value stored at offset 0x10 of this object.
 // @fnv 0x0043dbb0
-void FUN_0043dbb0_shell::SetRequestParams(char acFileIndex, unsigned int aiOffset, unsigned char acPriority,
+void SetRequestParams_Class::SetRequestParams(char acFileIndex, unsigned int aiOffset, unsigned char acPriority,
                                           unsigned short asCounter)
 {
     *reinterpret_cast<__int64*>(reinterpret_cast<char*>(this) + 0x10) =
@@ -1407,38 +1431,38 @@ void FUN_0043dbb0_shell::SetRequestParams(char acFileIndex, unsigned int aiOffse
         (static_cast<__int64>(acPriority) << 16) | static_cast<__int64>(asCounter);
 }
 
-namespace fnv_0043dc10 {
-struct FUN_0043dc10_shell : public IOTask
+namespace fnv_GetNextCounter {
+struct GetNextCounter_Class : public IOTask
 {
     unsigned short IOTask_GetNextCounter();
 };
 
 unsigned short __cdecl InitScriptRunLock(void*);
-extern int DAT_01202d9c;
+extern int g_iQueuedFileSerial;
 
 // @fnv 0x0043dc10
-// src: XBOX_PDB 0x0043dc10
+// src: XBOX_DEBUG_PDB 0x0043dc10
 // pdb: IOTask::GetNextCounter | ModelLoader.obj | debug, upstream name already matches, high
-unsigned short FUN_0043dc10_shell::IOTask_GetNextCounter()
+unsigned short GetNextCounter_Class::IOTask_GetNextCounter()
 {
-    return InitScriptRunLock(&DAT_01202d9c);
+    return InitScriptRunLock(&g_iQueuedFileSerial);
 }
-}  // namespace fnv_0043dc10
+}  // namespace fnv_GetNextCounter
 
-struct FUN_0043dc30_shell : public IOTask
+struct InitScriptRunLockTask_Class : public IOTask
 {
     unsigned int InitScriptRunLockTask();
 };
 
-extern int DAT_01202da0;
+extern int g_iScriptRunTaskCounter;
 int __cdecl InitScriptRunLock(void*);
 
 // @fnv 0x0043dc30
 // pdb: BSAtomicIncrement | ModelLoader.obj | debug, object-file run extension, low
 // pdb params: ai32Value
-unsigned int FUN_0043dc30_shell::InitScriptRunLockTask()
+unsigned int InitScriptRunLockTask_Class::InitScriptRunLockTask()
 {
-    return InitScriptRunLock(&DAT_01202da0);
+    return InitScriptRunLock(&g_iScriptRunTaskCounter);
 }
 
 struct MagicItem;
@@ -1450,48 +1474,50 @@ typedef char _sizecheck_QueuedMagicItem[sizeof(QueuedMagicItem) == 48 ? 1 : -1];
 #line 1435
 
 void __fastcall PreloadModels(MagicItem*);
-unsigned int __fastcall FUN_0044ddc0(void*);
+unsigned int __fastcall GetFlags_0044ddc0_2(void*);
 
 // @fnv 0x0043e080
+// src: XBOX_RETAIL_PDB 0x0043e080
 // pdb: QueuedMagicItem::CheckFinished | ModelLoader.obj | retail, vtable slot, high
 void QueuedMagicItem::OnChildCompletion()
 {
     if (reinterpret_cast<IOTask*>(this)->BSTask_int64_GetTaskFinished() && reinterpret_cast<IOTask*>(this)->QueuedFile_GetAllChildrenFinished())
     {
         PreloadModels(pMagicItem);
-        if (FUN_0044ddc0(this) == 0)
+        if (GetFlags_0044ddc0_2(this) == 0)
         {
             delete this;
         }
     }
 }
 
-namespace fnv_0043e1b0 {
-void __fastcall Object_ReleaseReferencedObject_0044b160(void*);
+namespace fnv_QueuedKF_0043e1b0 {
+void __fastcall NiPointer_LoadedFile_Destruct(void*);
 
-struct _Mem_00441d20
+struct QueuedFileLoad_Mem
 {
     int a;
-    ~_Mem_00441d20()
+    ~QueuedFileLoad_Mem()
     {
-        Object_ReleaseReferencedObject_0044b160(this);
+        NiPointer_LoadedFile_Destruct(this);
     }
 };
 
-struct FUN_0043e1b0 : QueuedFileEntry
+struct QueuedKF_Class : QueuedFileEntry
 {
-    _Mem_00441d20 m;
+    QueuedFileLoad_Mem m;
     int b;
-    ~FUN_0043e1b0();
+    ~QueuedKF_Class();
 };
 
 // @fnv 0x0043e1b0
+// src: XBOX_DEBUG_PDB 0x0043e1b0
 // pdb: QueuedKF::~QueuedKF | ModelLoader.obj | debug, call graph (shared callers), high
-FUN_0043e1b0::~FUN_0043e1b0()
+QueuedKF_Class::~QueuedKF_Class()
 {}
-}  // namespace fnv_0043e1b0
+}  // namespace fnv_QueuedKF_0043e1b0
 
-struct FUN_0043e480_shell : public QueuedKF
+struct SetAlreadyInKFMap_Class : public QueuedKF
 {
     void QueuedKF_SetAlreadyInKFMap(bool);
 };
@@ -1499,15 +1525,15 @@ struct FUN_0043e480_shell : public QueuedKF
 void __cdecl SetFlagBit0(bool, void*);
 
 // @fnv 0x0043e480
-// src: XBOX_PDB 0x0043e480
+// src: XBOX_DEBUG_PDB 0x0043e480
 // pdb: QueuedKF::SetAlreadyInKFMap | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_0043e480_shell::QueuedKF_SetAlreadyInKFMap(bool abValue)
+void SetAlreadyInKFMap_Class::QueuedKF_SetAlreadyInKFMap(bool abValue)
 {
     SetFlagBit0(abValue, (char*)this + 0x34);
 }
 
-namespace fnv_0043e4b0 {
+namespace fnv_Finish_0043e4b0 {
 struct KFModelLookup
 {
     KFModel* ModelLoader_FindKFModel(const char*);
@@ -1517,7 +1543,7 @@ struct LoaderStandIn : KFModelLookup
 {
     unsigned char CallVirtWithLocal(Tile*, const char*);
 };
-struct QK_0043e4b0
+struct QueuedKF_QK
 {
     char pad[0x30];
     BSStringT<char> name;
@@ -1526,9 +1552,9 @@ struct QK_0043e4b0
     void QueuedKF_Finish();
 };
 // @fnv 0x0043e4b0
-// src: XBOX_PDB 0x0043e4b0
+// src: XBOX_RETAIL_PDB 0x0043e4b0
 // pdb: QueuedKF::Finish | ModelLoader.obj | retail, upstream name already matches, high
-void QK_0043e4b0::QueuedKF_Finish()
+void QueuedKF_QK::QueuedKF_Finish()
 {
     if (name && !QueuedKF_GetAlreadyInKFMap() &&
         !reinterpret_cast<LoaderStandIn*>(g_modelLoader)->CallVirtWithLocal(reinterpret_cast<const Tile*>(this)->GetParent(), name))
@@ -1538,9 +1564,9 @@ void QK_0043e4b0::QueuedKF_Finish()
     }
     RunVirtualMethod28();
 }
-}  // namespace fnv_0043e4b0
+}  // namespace fnv_Finish_0043e4b0
 
-struct FUN_0043e530_shell : public QueuedTexture
+struct GetAlreadyInKFMap_Class : public QueuedTexture
 {
     bool QueuedKF_GetAlreadyInKFMap();
 };
@@ -1548,31 +1574,31 @@ struct FUN_0043e530_shell : public QueuedTexture
 bool __cdecl MLGetFlag_1(unsigned char);
 
 // @fnv 0x0043e530
-// src: XBOX_PDB 0x0043e530
+// src: XBOX_DEBUG_PDB 0x0043e530
 // pdb: QueuedKF::GetAlreadyInKFMap | ModelLoader.obj | debug, upstream name already matches, high
-bool FUN_0043e530_shell::QueuedKF_GetAlreadyInKFMap()
+bool GetAlreadyInKFMap_Class::QueuedKF_GetAlreadyInKFMap()
 {
     return MLGetFlag_1(*((unsigned char*)this + 0x34));
 }
 
 struct TESObjectANIO;
-struct FUN_0043e750_shell : public AnimIdle
+struct GetObjectANIO_Class : public AnimIdle
 {
     TESObjectANIO* GetObjectANIO(int);
 };
 
 // @fnv 0x0043e750
-TESObjectANIO* FUN_0043e750_shell::GetObjectANIO(int aiIndex)
+TESObjectANIO* GetObjectANIO_Class::GetObjectANIO(int aiIndex)
 {
     return ((TESObjectANIO**)((char*)this + 0x1c))[aiIndex];
 }
 
-struct FUN_0043e810_shell : public ModelLoader
+struct RemoveAnimIdleFromMap_Class : public ModelLoader
 {
     void ModelLoader_RemoveAnimIdleFromMap(AnimIdle*);
 };
 
-struct Vtbl0043e810
+struct ModelLoader_Vtbl
 {
     virtual void v0();
     virtual void v1();
@@ -1587,59 +1613,59 @@ struct Vtbl0043e810
 // src: XBOX_DEBUG_PDB 0x0043e810
 // pdb: ModelLoader::RemoveAnimIdleFromMap | ModelLoader.obj | debug, call graph (shared callers), high
 // pdb params: apAnimIdle
-void FUN_0043e810_shell::ModelLoader_RemoveAnimIdleFromMap(AnimIdle* apAnimIdle)
+void RemoveAnimIdleFromMap_Class::ModelLoader_RemoveAnimIdleFromMap(AnimIdle* apAnimIdle)
 {
-    (*reinterpret_cast<Vtbl0043e810**>(reinterpret_cast<char*>(this) + 0x10))->v5(apAnimIdle);
+    (*reinterpret_cast<ModelLoader_Vtbl**>(reinterpret_cast<char*>(this) + 0x10))->v5(apAnimIdle);
 }
 
-namespace fnv_0043fad0 {
+namespace fnv_GetSkinInstance {
 
 // @fnv 0x0043fad0
-// src: XBOX_PDB 0x0043fad0
+// src: XBOX_DEBUG_PDB 0x0043fad0
 // pdb: NiGeometry::GetSkinInstance | ModelLoader.obj | debug, upstream name already matches, high
 const char* __fastcall NiGeometry_GetSkinInstance(const char* pThis)
 {
     return *(const BSStringT<char>*)(pThis + 0xbc);
 }
-}  // namespace fnv_0043fad0
+}  // namespace fnv_GetSkinInstance
 
-extern ProcessLists g_011d5a44;
+extern ProcessLists bUseFaceGenHeads;
 
 // @fnv 0x0043faf0
-// src: XBOX_PDB 0x0043faf0
+// src: XBOX_DEBUG_PDB 0x0043faf0
 // pdb: BSFaceGenManager::GetUseFaceGenHeads | ModelLoader.obj | debug, upstream name already matches, high
 unsigned char BSFaceGenManager_GetUseFaceGenHeads()
 {
-    return *g_011d5a44.GetLifeStateControlFlag();
+    return *bUseFaceGenHeads.GetLifeStateControlFlag();
 }
 
-struct FUN_00440490_shell : public NiAVObject
+struct NiAVObject_View : public NiAVObject
 {
     void NiAVObject_SetScale(float);
 };
 
 float __cdecl NiAbs_00408820(float);
 
-// Stores the result of FUN_00408820(fScale) into the float at offset 0x64 of this object.
+// Stores the result of NiAbs(fScale) into the float at offset 0x64 of this object.
 // @fnv 0x00440490
-// src: XBOX_PDB 0x00440490
+// src: XBOX_DEBUG_PDB 0x00440490
 // pdb: NiAVObject::SetScale | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: fScale
-void FUN_00440490_shell::NiAVObject_SetScale(float fScale)
+void NiAVObject_View::NiAVObject_SetScale(float fScale)
 {
     *(float*)((char*)this + 0x64) = NiAbs_00408820(fScale);
 }
 
-struct FUN_004405b0_S
+struct IOTask_View
 {
     void IOTask_SetPriority(unsigned char);
     void IOTask_SetIOTaskPriority(unsigned char aePriority);
 };
 // @fnv 0x004405b0
-// src: COMMUNITY 0x004405b0
+// src: XBOX_DEBUG_PDB 0x004405b0
 // pdb: IOTask::SetIOTaskPriority | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: aePriority
-void FUN_004405b0_S::IOTask_SetIOTaskPriority(unsigned char aePriority)
+void IOTask_View::IOTask_SetIOTaskPriority(unsigned char aePriority)
 {
     IOTask_SetPriority(aePriority);
 }
@@ -1649,7 +1675,7 @@ struct BCT
 {
     void BackgroundCloneThread_AddQueuedReference(QR2*);
 };
-struct FUN_004408d0_S
+struct AddBackgroundCloneReference_Class
 {
     char pad[0x28];
     BCT* t;
@@ -1659,7 +1685,7 @@ struct FUN_004408d0_S
 // src: XBOX_DEBUG_PDB 0x004408d0
 // pdb: ModelLoader::AddBackgroundCloneReference | ModelLoader.obj | debug, call graph, high
 // pdb params: apQueuedReference
-void FUN_004408d0_S::ModelLoader_AddBackgroundCloneReference(QR2* apQueuedReference)
+void AddBackgroundCloneReference_Class::ModelLoader_AddBackgroundCloneReference(QR2* apQueuedReference)
 {
     t->BackgroundCloneThread_AddQueuedReference(apQueuedReference);
 }
@@ -1667,6 +1693,7 @@ void FUN_004408d0_S::ModelLoader_AddBackgroundCloneReference(QR2* apQueuedRefere
 void __cdecl FinishScriptRunLock(void*);
 
 // @fnv 0x00440a10
+// src: XBOX_DEBUG_PDB 0x00440a10
 // pdb: TESObjectCELL::DecQueuedRefCount | ModelLoader.obj | debug, object-file gap fill, medium
 void __fastcall FinishScriptRunLockAndReset(char* pThis)
 {
@@ -1679,6 +1706,7 @@ void __cdecl FinishScriptRunLock(void*);
 
 // Calls FinishScriptRunLock on pThis+0xa0, then clamps the int at pThis+0xa0 to 0 if it is negative.
 // @fnv 0x00440a50
+// src: XBOX_DEBUG_PDB 0x00440a50
 // pdb: TESObjectCELL::DecCriticalQueuedRefCount | ModelLoader.obj | debug, object-file gap fill, medium
 void __fastcall FinishScriptRun(char* pThis)
 {
@@ -1689,28 +1717,28 @@ void __fastcall FinishScriptRun(char* pThis)
     }
 }
 
-extern int DAT_01016ca4;
+extern int QueuedActor_vtable;
 struct S4411
 {
-    void FUN_0043fd40(int, int);
-    S4411* SetVtableAndProcessState_004411d0(int a, int b);
+    void QueuedReference_View(int, int);
+    S4411* QueuedActor_Construct(int a, int b);
 };
-// Calls FUN_0043fd40 with the two arguments, sets the object's first field to point at DAT_01016ca4, and returns this.
+// Calls QueuedReference_View with the two arguments, sets the object's first field to point at QueuedActor_vtable, and returns this.
 // @fnv 0x004411d0
-// src: GUESS 0x004411d0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x004411d0
 // pdb: QueuedActor::QueuedActor | ModelLoader.obj | debug, call graph, medium
 // pdb params: apRef, aePriority
-S4411* S4411::SetVtableAndProcessState_004411d0(int aiArg1, int aiArg2)
+S4411* S4411::QueuedActor_Construct(int aiArg1, int aiArg2)
 {
-    FUN_0043fd40(aiArg1, aiArg2);
-    *reinterpret_cast<int**>(this) = &DAT_01016ca4;
+    QueuedReference_View(aiArg1, aiArg2);
+    *reinterpret_cast<int**>(this) = &QueuedActor_vtable;
     return this;
 }
 
-__declspec(thread) char _tls_pad_00441290[0x25c];
-__declspec(thread) bool _tls_var_00441290;
+__declspec(thread) char SetTlsFlag_00441290[0x25c];
+__declspec(thread) bool SetTlsFlag_00441290_2;
 
-struct _FUN_00441290_shell
+struct SetTlsFlag_Class
 {
     bool SetTlsFlag(bool bVal);
 };
@@ -1719,73 +1747,74 @@ struct _FUN_00441290_shell
 // @fnv 0x00441290
 // pdb: QueuedCharacter::AttachHeadParts | ModelLoader.obj | retail, object-file run extension, low
 // pdb locals: pcharacter, pbiped
-bool _FUN_00441290_shell::SetTlsFlag(bool abValue)
+bool SetTlsFlag_Class::SetTlsFlag(bool abValue)
 {
-    bool bOld = _tls_var_00441290;
-    _tls_var_00441290 = abValue;
+    bool bOld = SetTlsFlag_00441290_2;
+    SetTlsFlag_00441290_2 = abValue;
     return bOld;
 }
 
-extern int DAT_01016cec;
+extern int QueuedCharacter_vtable;
 
-struct FUN_004411d0
+struct QueuedActor_Class
 {
-    FUN_004411d0(int, int);
-    ~FUN_004411d0();
+    QueuedActor_Class(int, int);
+    ~QueuedActor_Class();
 };
 
-struct GlobalObject_00528cb0
+struct ImageSpaceManager_GlobalObject
 {
     int m_val;
-    GlobalObject_00528cb0(int);
-    ~GlobalObject_00528cb0();
+    ImageSpaceManager_GlobalObject(int);
+    ~ImageSpaceManager_GlobalObject();
 };
 
-struct FUN_00441440 : public FUN_004411d0
+struct QueuedCharacter_View : public QueuedActor_Class
 {
     void* vftable;
     char pad[0x3c];
-    GlobalObject_00528cb0 m_40;
-    GlobalObject_00528cb0 m_44;
+    ImageSpaceManager_GlobalObject m_40;
+    ImageSpaceManager_GlobalObject m_44;
 
-    FUN_00441440(int apRef, int aePriority);
+    QueuedCharacter_View(int apRef, int aePriority);
 };
 
-// Constructs the object: calls the base constructor, sets the vftable to DAT_01016cec, and initializes m_40 and m_44 to 0.
+// Constructs the object: calls the base constructor, sets the vftable to QueuedCharacter_vtable, and initializes m_40 and m_44 to 0.
 // @fnv 0x00441440
+// src: XBOX_DEBUG_PDB 0x00441440
 // pdb: QueuedCharacter::QueuedCharacter | ModelLoader.obj | debug, call graph, high
 // pdb params: apRef, aePriority
-FUN_00441440::FUN_00441440(int apRef, int aePriority) : FUN_004411d0(apRef, aePriority), vftable(&DAT_01016cec), m_40(0), m_44(0)
+QueuedCharacter_View::QueuedCharacter_View(int apRef, int aePriority) : QueuedActor_Class(apRef, aePriority), vftable(&QueuedCharacter_vtable), m_40(0), m_44(0)
 {}
 
-extern __declspec(thread) void* DAT_00441780_264;
-extern __declspec(thread) void* DAT_00441780_260;
+extern __declspec(thread) void* TESObjectREFR_SetBackgroundLoadingRef_264;
+extern __declspec(thread) void* TESObjectREFR_SetBackgroundLoadingRef_260;
 
-// Stores apRef and ap3D into the thread-local pointers DAT_00441780_264 and DAT_00441780_260.
+// Stores apRef and ap3D into the thread-local pointers TESObjectREFR_SetBackgroundLoadingRef_264 and TESObjectREFR_SetBackgroundLoadingRef_260.
 // @fnv 0x00441780
 // src: COMMUNITY 0x00441780
 void __cdecl TESObjectREFR_SetBackgroundLoadingRef(void* apRef, void* ap3D)
 {
-    DAT_00441780_264 = apRef;
-    DAT_00441780_260 = ap3D;
+    TESObjectREFR_SetBackgroundLoadingRef_264 = apRef;
+    TESObjectREFR_SetBackgroundLoadingRef_260 = ap3D;
 }
 
-struct _TLS_Pad_004417c0
+struct TESObjectREFR_ClearBackgroundLoadingRef_TLS_Pad
 {
     char pad[0x260];
     int v260;
     int v264;
 };
 
-__declspec(thread) _TLS_Pad_004417c0 tls_004417c0;
+__declspec(thread) TESObjectREFR_ClearBackgroundLoadingRef_TLS_Pad TESObjectREFR_ClearBackgroundLoadingRef_004417c0;
 
 // Clears the two int fields at offsets 0x260 and 0x264 in the thread-local block.
 // @fnv 0x004417c0
 // src: COMMUNITY 0x004417c0
 void TESObjectREFR_ClearBackgroundLoadingRef()
 {
-    tls_004417c0.v264 = 0;
-    tls_004417c0.v260 = 0;
+    TESObjectREFR_ClearBackgroundLoadingRef_004417c0.v264 = 0;
+    TESObjectREFR_ClearBackgroundLoadingRef_004417c0.v260 = 0;
 }
 
 #include "../../include/MEM_CONTEXT.h"
@@ -1803,9 +1832,9 @@ struct TESAttackDamageForm_1
 
 void __fastcall AttachHeadAndFaceParts(void* pThis);
 
-// Frees the object under a memory context, then calls AttachHeadAndFaceParts if FUN_005d8710 returns null.
+// Frees the object under a memory context, then calls AttachHeadAndFaceParts if GetVATSLight returns null.
 // @fnv 0x00441820
-// src: XBOX_PDB 0x00441820
+// src: XBOX_RETAIL_PDB 0x00441820
 // pdb: QueuedCharacter::FinishAttach | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext
 void __fastcall QueuedCharacter_FinishAttach(char* apObject)
@@ -1868,7 +1897,7 @@ class bhkCharacterController;
 class bhkRagdollController;
 class bhkRigidBody;
 class hkpRigidBody;
-namespace fnv_004418b0 {
+namespace fnv_AttachHeadAndFaceParts {
 
 
 struct Animation;
@@ -1897,7 +1926,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_004418b0_shell : public QueuedCharacter
+struct AttachHeadAndFaceParts_Class : public QueuedCharacter
 {
     void AttachHeadAndFaceParts();
 };
@@ -1927,7 +1956,7 @@ void __fastcall ApplyQueuedModels(const char* pFace);
 // pdb: QueuedCreature::QueuedCreature | ModelLoader.obj | retail, object-file run extension, low
 // pdb note: debug build links it to QueuedCharacter::AttachHeadParts
 // pdb params: apRef, aePriority
-void FUN_004418b0_shell::AttachHeadAndFaceParts()
+void AttachHeadAndFaceParts_Class::AttachHeadAndFaceParts()
 {
     TESObjectREFR* pcharacter = *reinterpret_cast<TESObjectREFR**>(reinterpret_cast<char*>(this) + 0x28);
     Biped* pbiped = reinterpret_cast<TESObjectREFR_Helper*>(pcharacter)->GetBipedComponent();
@@ -1948,53 +1977,54 @@ void FUN_004418b0_shell::AttachHeadAndFaceParts()
             ->Attach();
     }
 }
-}  // namespace fnv_004418b0
+}  // namespace fnv_AttachHeadAndFaceParts
 
-extern int DAT_01016d7c;
+extern int QueuedPlayer_vtable;
 struct PlayerCharacter;
 extern PlayerCharacter* pPlayer;
 struct S1b20
 {
-    void FUN_00441440(PlayerCharacter*, int);
+    void QueuedCharacter_View(PlayerCharacter*, int);
     S1b20* QueuedPlayer_ctor(int aePriority);
 };
-// Calls FUN_00441440 with pPlayer and a, sets the first field of this to point at DAT_01016d7c, and returns this.
+// Calls QueuedCharacter_View with pPlayer and a, sets the first field of this to point at QueuedPlayer_vtable, and returns this.
 // @fnv 0x00441b20
 // src: XBOX_DEBUG_PDB 0x00441b20
 // pdb: QueuedPlayer::QueuedPlayer | ModelLoader.obj | debug, call graph, high
 // pdb params: aePriority
 S1b20* S1b20::QueuedPlayer_ctor(int aePriority)
 {
-    FUN_00441440(pPlayer, aePriority);
-    *reinterpret_cast<int**>(this) = &DAT_01016d7c;
+    QueuedCharacter_View(pPlayer, aePriority);
+    *reinterpret_cast<int**>(this) = &QueuedPlayer_vtable;
     return this;
 }
 
-namespace fnv_00441d20 {
-void __fastcall Object_ReleaseReferencedObject_0044b160(void*);
+namespace fnv_QueuedFileLoad_00441d20 {
+void __fastcall NiPointer_LoadedFile_Destruct(void*);
 
-struct _Mem_00441d20
+struct QueuedFileLoad_Mem
 {
     int a;
-    ~_Mem_00441d20()
+    ~QueuedFileLoad_Mem()
     {
-        Object_ReleaseReferencedObject_0044b160(this);
+        NiPointer_LoadedFile_Destruct(this);
     }
 };
 
-struct FUN_00441d20 : QueuedFileEntry
+struct QueuedFileLoad_Class : QueuedFileEntry
 {
-    _Mem_00441d20 m;
+    QueuedFileLoad_Mem m;
     int b;
-    ~FUN_00441d20();
+    ~QueuedFileLoad_Class();
 };
 
 // Destructor: destroys the embedded member and then the base subobject.
 // @fnv 0x00441d20
+// src: XBOX_DEBUG_PDB 0x00441d20
 // pdb: QueuedFileLoad::~QueuedFileLoad | ModelLoader.obj | debug, object-file gap fill, medium
-FUN_00441d20::~FUN_00441d20()
+QueuedFileLoad_Class::~QueuedFileLoad_Class()
 {}
-}  // namespace fnv_00441d20
+}  // namespace fnv_QueuedFileLoad_00441d20
 
 struct BSSemaphore_
 {
@@ -2008,7 +2038,7 @@ void __fastcall BSTaskThread_WaitTask(char* this_ptr)
     ((BSSemaphore_*)(this_ptr + 0xc))->Wait();
 }
 
-struct FUN_00442510_Cl
+struct BSTaskThread_Cl
 {
     char pad[0x18];
     CountingSemaphore sem;
@@ -2016,22 +2046,23 @@ struct FUN_00442510_Cl
 };
 
 // @fnv 0x00442510
-// src: COMMUNITY 0x00442510
+// src: XBOX_DEBUG_PDB 0x00442510
 // pdb: BSTaskThread::WaitPauseSemaphore | ModelLoader.obj | debug, object-file gap fill, medium
-void __fastcall BSTaskThread_WaitPause(FUN_00442510_Cl* pThis)
+void __fastcall BSTaskThread_WaitPause(BSTaskThread_Cl* pThis)
 {
-    reinterpret_cast<void (CountingSemaphore::*)()>(&FUN_00442510_Cl::Wait);
-    ((FUN_00442510_Cl*)((char*)pThis + 0x18))->Wait();
+    reinterpret_cast<void (CountingSemaphore::*)()>(&BSTaskThread_Cl::Wait);
+    ((BSTaskThread_Cl*)((char*)pThis + 0x18))->Wait();
 }
 
 // @fnv 0x00442530
+// src: XBOX_DEBUG_PDB 0x00442530
 // pdb: BSTaskThread::SignalPauseSemaphore | ModelLoader.obj | debug, object-file gap fill, medium
 void __fastcall SignalAtOffset18(char* this_ptr)
 {
     ((CountingSemaphore*)(this_ptr + 0x18))->Signal();
 }
 
-struct FUN_00442550_shell : public CountingSemaphore
+struct BSSemaphore : public CountingSemaphore
 {
     int ReleaseAndInitScriptRunLock();
 };
@@ -2041,24 +2072,25 @@ __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, long lRel
 
 // Releases the semaphore stored at this+4 by one count, then calls InitScriptRunLock with this and returns its result.
 // @fnv 0x00442550
+// src: XBOX_DEBUG_PDB 0x00442550
 // pdb: BSSemaphore::Signal | ModelLoader.obj | debug, call graph, medium
 // pdb locals: iret
-int FUN_00442550_shell::ReleaseAndInitScriptRunLock()
+int BSSemaphore::ReleaseAndInitScriptRunLock()
 {
     ReleaseSemaphore(*(void**)((char*)this + 4), 1, 0);
     return InitScriptRunLock(this);
 }
 
-namespace fnv_00442580 {
-struct GlobalObject_00528cb0
+namespace fnv_AddQueuedReference {
+struct ImageSpaceManager_GlobalObject
 {
     int v;
-    GlobalObject_00528cb0(int);
-    ~GlobalObject_00528cb0();
+    ImageSpaceManager_GlobalObject(int);
+    ~ImageSpaceManager_GlobalObject();
 };
 struct Sub
 {
-    void LockFreeQueue_NiPointer_IOTask_Push(GlobalObject_00528cb0*);
+    void LockFreeQueue_NiPointer_IOTask_Push(ImageSpaceManager_GlobalObject*);
 };
 struct ML2
 {
@@ -2068,26 +2100,26 @@ struct ML2
     void BackgroundCloneThread_AddQueuedReference(int apQueuedReference);
 };
 // @fnv 0x00442580
-// src: XBOX_PDB 0x00442580
+// src: XBOX_RETAIL_PDB 0x00442580
 // pdb: BackgroundCloneThread::AddQueuedReference | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apQueuedReference
 void ML2::BackgroundCloneThread_AddQueuedReference(int apQueuedReference)
 {
     {
-        GlobalObject_00528cb0 g(apQueuedReference);
+        ImageSpaceManager_GlobalObject g(apQueuedReference);
         p->LockFreeQueue_NiPointer_IOTask_Push(&g);
     }
     ProcessQueuedFile();
 }
-}  // namespace fnv_00442580
+}  // namespace fnv_AddQueuedReference
 
-struct FUN_00443190_shell : public Model
+struct GetCombinedValue_Class_00443190_2 : public Model
 {
     int GetCombinedValue();
 };
 
 // @fnv 0x00443190
-int FUN_00443190_shell::GetCombinedValue()
+int GetCombinedValue_Class_00443190_2::GetCombinedValue()
 {
     return *(int*)((char*)this + 4) + *(int*)((char*)this + 8);
 }
@@ -2111,24 +2143,24 @@ void __fastcall InitScriptRunLockForObject(char* pThis)
 int __cdecl InitScriptRunLock(void*);
 
 // @fnv 0x00444ce0
-// src: COMMUNITY 0x00444ce0
+// src: XBOX_DEBUG_PDB 0x00444ce0
 // pdb: TESObjectCELL::IncCriticalQueuedRefCount | ModelLoader.obj | debug, upstream name already matches, high
 void __fastcall TESObjectCELL_IncCriticalQueuedRefCount(char* pThis)
 {
     InitScriptRunLock(pThis + 0xa0);
 }
 
-struct FUN_00444ed0_shell : public TESObjectREFR
+struct IsMarker_Class : public TESObjectREFR
 {
     bool TESObjectREFR_IsMarker();
 };
 
 // Reads a TESObject pointer from the file name and, if non-null, calls its virtual function at offset 0x154, returning the result or false.
 // @fnv 0x00444ed0
-// src: XBOX_PDB 0x00444ed0
+// src: XBOX_DEBUG_PDB 0x00444ed0
 // pdb: TESObjectREFR::IsMarker | ModelLoader.obj | debug, upstream name already matches, high
 // pdb locals: po
-bool FUN_00444ed0_shell::TESObjectREFR_IsMarker()
+bool IsMarker_Class::TESObjectREFR_IsMarker()
 {
     TESObject* pObject = *reinterpret_cast<TESObject* const*>(reinterpret_cast<TESFile*>(this)->GetName());
     return pObject ? (reinterpret_cast<bool(__thiscall**)(TESObject*)>(*reinterpret_cast<void***>(pObject))[0x154 / 4])(
@@ -2136,7 +2168,7 @@ bool FUN_00444ed0_shell::TESObjectREFR_IsMarker()
                    : false;
 }
 
-struct FUN_00445300_shell : public ModelLoader
+struct ReleaseModel_Class : public ModelLoader
 {
     void ModelLoader_ReleaseModel(char*, bool, unsigned int);
 };
@@ -2157,11 +2189,11 @@ struct ModelMapHolder
     ModelMapStub* m_pLoadedModelMap;
 };
 // @fnv 0x00445300
-// src: XBOX_PDB 0x00445300
+// src: XBOX_RETAIL_PDB 0x00445300
 // pdb: ModelLoader::ReleaseModel | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apModelFileName, abDeleteIfUnreferenced, aiNumDecrements
 // pdb locals: pmodel
-void FUN_00445300_shell::ModelLoader_ReleaseModel(char* apModelFileName, bool abDeleteIfUnreferenced, unsigned int aiNumDecrements)
+void ReleaseModel_Class::ModelLoader_ReleaseModel(char* apModelFileName, bool abDeleteIfUnreferenced, unsigned int aiNumDecrements)
 {
     Model* pmodel = 0;
     if (((ModelMapHolder*)this)->m_pLoadedModelMap->Lookup(apModelFileName, &pmodel))
@@ -2177,22 +2209,22 @@ void FUN_00445300_shell::ModelLoader_ReleaseModel(char* apModelFileName, bool ab
 
 void __cdecl MLSetFlag_16(unsigned char, void*);
 
-struct FUN_00447190_dummy
+struct QueuedModel_dummy
 {
     void QueuedModel_SetForceLoad(unsigned char abValue);
 };
 
-// Calls FUN_0044af70 with arg1 and a pointer to this object at offset 0x3c.
+// Calls MLSetFlag_16 with arg1 and a pointer to this object at offset 0x3c.
 // @fnv 0x00447190
-// src: XBOX_PDB 0x00447190
+// src: XBOX_DEBUG_PDB 0x00447190
 // pdb: QueuedModel::SetForceLoad | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_00447190_dummy::QueuedModel_SetForceLoad(unsigned char abValue)
+void QueuedModel_dummy::QueuedModel_SetForceLoad(unsigned char abValue)
 {
     MLSetFlag_16(abValue, (char*)this + 0x3c);
 }
 
-struct FUN_004472a0_shell : public ModelLoader
+struct FindModel_Class : public ModelLoader
 {
     bool ModelLoader_FindModel(char*, void*);
 };
@@ -2216,17 +2248,17 @@ struct ModelLoaderAccess
 
 // Clears output, asks the loader for the model named by filename, and stores it in output if found; returns whether it succeeded.
 // @fnv 0x004472a0
-// src: XBOX_PDB 0x004472a0
+// src: XBOX_RETAIL_PDB 0x004472a0
 // pdb: ModelLoader::FindModel | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apFilename, aspOutModel
 // pdb locals: pmodel
-bool FUN_004472a0_shell::ModelLoader_FindModel(char* apFilename, void* aspOutModel)
+bool FindModel_Class::ModelLoader_FindModel(char* apFilename, void* aspOutModel)
 {
-    ((GO*)aspOutModel)->FUN_0044aed0(0);
+    ((GO*)aspOutModel)->AssignRefCountedPointer_0044aed0(0);
     void* pmodel = 0;
     if (((ModelLoaderAccess*)this)->m_pLoadedModelMap->Get(apFilename, &pmodel))
     {
-        ((GO*)aspOutModel)->FUN_0044aed0(pmodel);
+        ((GO*)aspOutModel)->AssignRefCountedPointer_0044aed0(pmodel);
         return true;
     }
     return false;
@@ -2279,26 +2311,26 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00447950_shell : public ModelLoader
+struct IsFileQueuedForCell_Class : public ModelLoader
 {
     bool ModelLoader_IsFileQueuedForCell(TESObjectCELL*);
 };
 
 
-// Returns true if apCell is non-null and its InterfaceManager FUN_004fd400 result is greater than zero.
+// Returns true if apCell is non-null and its InterfaceManager GetAVEffect result is greater than zero.
 // @fnv 0x00447950
-// src: XBOX_PDB 0x00447950
+// src: XBOX_DEBUG_PDB 0x00447950
 // pdb: ModelLoader::IsFileQueuedForCell | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: apCell
-bool FUN_00447950_shell::ModelLoader_IsFileQueuedForCell(TESObjectCELL* apCell)
+bool IsFileQueuedForCell_Class::ModelLoader_IsFileQueuedForCell(TESObjectCELL* apCell)
 {
     if (apCell && reinterpret_cast<int>(reinterpret_cast<InterfaceManager*>(apCell)->GetAVEffect()) > 0)
         return true;
     return false;
 }
 
-namespace fnv_00448920 {
-struct FUN_00448920_shell : public ModelLoader
+namespace fnv_TryAndRemoveModel {
+struct TryAndRemoveModel_Class : public ModelLoader
 {
     void ModelLoader_TryAndRemoveModel(Model*, char*);
 };
@@ -2328,11 +2360,11 @@ struct BGSSaveLoadGameAccess : public BGSSaveLoadGame
 };
 
 // @fnv 0x00448920
-// src: XBOX_PDB 0x00448920
+// src: XBOX_RETAIL_PDB 0x00448920
 // pdb: ModelLoader::TryAndRemoveModel | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apModel, apModelFileName
 // pdb locals: bremoveFromMap
-void FUN_00448920_shell::ModelLoader_TryAndRemoveModel(Model* apModel, char* apModelFileName)
+void TryAndRemoveModel_Class::ModelLoader_TryAndRemoveModel(Model* apModel, char* apModelFileName)
 {
     if (GetCombinedValue(apModel) == 0)
     {
@@ -2351,9 +2383,9 @@ void FUN_00448920_shell::ModelLoader_TryAndRemoveModel(Model* apModel, char* apM
         }
     }
 }
-}  // namespace fnv_00448920
+}  // namespace fnv_TryAndRemoveModel
 
-struct FUN_00448a60_struct
+struct GetFlags_struct
 {
     unsigned int pad[3];
     unsigned int val;
@@ -2361,7 +2393,7 @@ struct FUN_00448a60_struct
 };
 
 // @fnv 0x00448a60
-unsigned int FUN_00448a60_struct::GetMaskedValue(unsigned int mask)
+unsigned int GetFlags_struct::GetMaskedValue(unsigned int mask)
 {
     return val & mask;
 }
@@ -2382,44 +2414,44 @@ __int64* __fastcall ClearPair(__int64* param_1)
 }
 
 __int64 __cdecl BSPrecisionTimer_GetTimer();
-extern float DAT_011ac39c;
+extern float g_fTimerTicksPerMillisecond;
 
-struct FUN_00448e30_this
+struct BSPrecisionTimer
 {
     __int64 a;
     __int64 b;
     void BSPrecisionTimer_Reset(float afTargetTime);
 };
 
-// Stores the result of FUN_00aa4d80 in a and f multiplied by DAT_011ac39c in b.
+// Stores the result of GetTimer in a and f multiplied by g_fTimerTicksPerMillisecond in b.
 // @fnv 0x00448e30
 // src: XBOX_RETAIL_PDB 0x00448e30
 // pdb: BSPrecisionTimer::Reset | ModelLoader.obj | retail, call graph, high
 // pdb params: afTargetTime
-void FUN_00448e30_this::BSPrecisionTimer_Reset(float afTargetTime)
+void BSPrecisionTimer::BSPrecisionTimer_Reset(float afTargetTime)
 {
     a = BSPrecisionTimer_GetTimer();
-    b = (__int64)(afTargetTime * DAT_011ac39c);
+    b = (__int64)(afTargetTime * g_fTimerTicksPerMillisecond);
 }
 
 __int64 __cdecl BSPrecisionTimer_GetTimer();
 
 // @fnv 0x00448e70
-// src: COMMUNITY 0x00448e70
+// src: XBOX_RETAIL_PDB 0x00448e70
 // pdb: BSPrecisionTimer::Check | ModelLoader.obj | retail, upstream name already matches, high
 bool __fastcall BSPrecisionTimer_Check(__int64* pThis)
 {
     return (BSPrecisionTimer_GetTimer() - pThis[0]) > pThis[1];
 }
 
-namespace fnv_00448f50 {
+namespace fnv_RemoveQueuedTextureFromMap {
 typedef char _sizecheck_BSFileEntry[sizeof(BSFileEntry) == 16 ? 1 : -1];
-struct FUN_00448f50_shell : public ModelLoader
+struct RemoveQueuedTextureFromMap_Class : public ModelLoader
 {
     void ModelLoader_RemoveQueuedTextureFromMap(BSFileEntry*);
 };
 
-struct _DummyVTable_00448f50
+struct ModelLoader_DummyVTable
 {
     virtual void v0();
     virtual void v1();
@@ -2434,11 +2466,11 @@ struct _DummyVTable_00448f50
 // src: XBOX_DEBUG_PDB 0x00448f50
 // pdb: ModelLoader::RemoveQueuedTextureFromMap | ModelLoader.obj | debug, call graph (shared callers), high
 // pdb params: apFileEntry
-void FUN_00448f50_shell::ModelLoader_RemoveQueuedTextureFromMap(BSFileEntry* apFileEntry)
+void RemoveQueuedTextureFromMap_Class::ModelLoader_RemoveQueuedTextureFromMap(BSFileEntry* apFileEntry)
 {
-    (*reinterpret_cast<_DummyVTable_00448f50**>(reinterpret_cast<char*>(this) + 0x20))->v5(apFileEntry);
+    (*reinterpret_cast<ModelLoader_DummyVTable**>(reinterpret_cast<char*>(this) + 0x20))->v5(apFileEntry);
 }
-}  // namespace fnv_00448f50
+}  // namespace fnv_RemoveQueuedTextureFromMap
 
 // @fnv 0x00449050
 // src: COMMUNITY 0x00449050
@@ -2459,20 +2491,20 @@ int __cdecl ModelLoader_GetArchiveTypeIndexForIOFileIndex(int aeIOFileIndex)
     }
 }
 
-extern int DAT_01017138;
-extern int DAT_011c3b38;
+extern int BSTask__J_vtable;
+extern int g_iLiveTaskCount;
 int __cdecl InitScriptRunLock(void*);
 
 // @fnv 0x00449090
-// src: EXE 0x00449090
+// src: XBOX_DEBUG_PDB 0x00449090
 // pdb: BSTask<__int64>::BSTask<__int64> | ModelLoader.obj | debug, call graph, medium
 void* __fastcall BSTask_int64_BSTask(void* apObject)
 {
-    *((void**)apObject) = &DAT_01017138;
+    *((void**)apObject) = &BSTask__J_vtable;
     *((int*)((char*)apObject + 8)) = 0;
     *((int*)((char*)apObject + 0xc)) = 0;
     *((__int64*)((char*)apObject + 0x10)) = 0;
-    InitScriptRunLock(&DAT_011c3b38);
+    InitScriptRunLock(&g_iLiveTaskCount);
     return apObject;
 }
 
@@ -2498,17 +2530,17 @@ void __fastcall SetFieldCToFive(char* pObject)
 
 bool __cdecl CompareAndSwapEx(void*, int, int);
 
-struct FUN_00449190_cls
+struct BSTask___int64
 {
     bool BSTask_int64_SwitchState(int eCurrentState, int eNewState);
 };
 
-// Calls FUN_004491c0 with a pointer to this object's field at offset 0xc, passing the new state and current state.
+// Calls CompareAndSwapEx with a pointer to this object's field at offset 0xc, passing the new state and current state.
 // @fnv 0x00449190
 // src: XBOX_DEBUG_PDB 0x00449190
 // pdb: BSTask<__int64>::SwitchState | ModelLoader.obj | debug, call graph (shared callers), high
 // pdb params: eCurrentState, eNewState
-bool FUN_00449190_cls::BSTask_int64_SwitchState(int eCurrentState, int eNewState)
+bool BSTask___int64::BSTask_int64_SwitchState(int eCurrentState, int eNewState)
 {
     return CompareAndSwapEx((char*)this + 0xc, eNewState, eCurrentState);
 }
@@ -2523,7 +2555,7 @@ class ModelloaderInterfaceView
 };
 
 // @fnv 0x004491c0
-// src: XBOX_PDB 0x004491c0
+// src: XBOX_DEBUG_PDB 0x004491c0
 // pdb: CompareAndSwapEx | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: apDestination, aiExchange, aiCompare
 // pdb locals: bresult
@@ -2534,23 +2566,23 @@ bool __cdecl CompareAndSwapEx(long volatile* apDestination, long aiExchange, lon
     return res;
 }
 
-struct E_00449210
+struct LockFreeQueue_NiPointer_QueuedReference_E
 {
     void LockFreeQueue_NiPointer_IOTask_Push(int);
 };
-struct C_00449210
+struct LockFreePriorityQueue_NiPointer_IOTask
 {
     virtual void v0();
     virtual void v1();
-    E_00449210** arr;
+    LockFreeQueue_NiPointer_QueuedReference_E** arr;
     void LockFreePriorityQueue_NiPointer_IOTask_Push(int idx, int val);
 };
-// Calls FUN_00449240 on the element at idx with val, then calls v1().
+// Calls Push on the element at idx with val, then calls v1().
 // @fnv 0x00449210
-// src: XBOX_PDB 0x00449210
+// src: XBOX_DEBUG_PDB 0x00449210
 // pdb: LockFreePriorityQueue<NiPointer<IOTask> >::Push | ModelLoader.obj | debug, call graph, medium
 // pdb params: aiPriority, aData
-void C_00449210::LockFreePriorityQueue_NiPointer_IOTask_Push(int aiIndex, int val)
+void LockFreePriorityQueue_NiPointer_IOTask::LockFreePriorityQueue_NiPointer_IOTask_Push(int aiIndex, int val)
 {
     arr[aiIndex]->LockFreeQueue_NiPointer_IOTask_Push(val);
     v1();
@@ -2567,7 +2599,7 @@ struct Q449
     R449* LockFreeMap_GetInterface_0(void*);
     bool LockFreeQueue_NiPointer_IOTask_Pop(void*);
 };
-// Locks the object, calls Pop on the result of FUN_00449f80(arData), unlocks, and returns that bool.
+// Locks the object, calls Pop on the result of LockFreeMap_GetInterface_0(arData), unlocks, and returns that bool.
 // @fnv 0x00449280
 // src: COMMUNITY 0x00449280
 bool Q449::LockFreeQueue_NiPointer_IOTask_Pop(void* arData)
@@ -2578,46 +2610,46 @@ bool Q449::LockFreeQueue_NiPointer_IOTask_Pop(void* arData)
     return bResult;
 }
 
-extern int DAT_0101732c;
+extern int _LockFreeStringMap_PAVKFModel_vtable;
 
-struct FUN_004492c0_shell
+struct LockFreeCaseInsensitiveStringMap_Model
 {
     int vtbl;
-    void FUN_0044c270(int a, int b, int c);
-    FUN_004492c0_shell* LockFreeCaseInsensitiveStringMap_Model_LockFreeCaseInsensitiveStringMap(int a, int b, int c);
+    void ConstructLockFreeMap_Class(int a, int b, int c);
+    LockFreeCaseInsensitiveStringMap_Model* LockFreeCaseInsensitiveStringMap_Model_LockFreeCaseInsensitiveStringMap(int a, int b, int c);
 };
 
-// Calls FUN_0044c270 with the three arguments, sets vtbl to &DAT_0101732c, and returns this.
+// Calls ConstructLockFreeMap_Class with the three arguments, sets vtbl to &_LockFreeStringMap_PAVKFModel_vtable, and returns this.
 // @fnv 0x004492c0
-// src: EXE 0x004492c0
+// src: XBOX_DEBUG_PDB 0x004492c0
 // pdb: LockFreeCaseInsensitiveStringMap<Model *>::LockFreeCaseInsensitiveStringMap<Model *> | ModelLoader.obj | debug, call graph, medium
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
-FUN_004492c0_shell* FUN_004492c0_shell::LockFreeCaseInsensitiveStringMap_Model_LockFreeCaseInsensitiveStringMap(int a, int b, int c)
+LockFreeCaseInsensitiveStringMap_Model* LockFreeCaseInsensitiveStringMap_Model::LockFreeCaseInsensitiveStringMap_Model_LockFreeCaseInsensitiveStringMap(int a, int b, int c)
 {
-    FUN_0044c270(a, b, c);
-    vtbl = (int)&DAT_0101732c;
+    ConstructLockFreeMap_Class(a, b, c);
+    vtbl = (int)&_LockFreeStringMap_PAVKFModel_vtable;
     return this;
 }
 
-struct FUN_00449500_shell
+struct LockFreeStringMap_Model_CopyKey_Class
 {
     void LockFreeStringMap_Model_CopyKey(const char* param_1, char** param_2);
 };
 
 // @fnv 0x00449500
 // src: COMMUNITY 0x00449500
-void FUN_00449500_shell::LockFreeStringMap_Model_CopyKey(const char* param_1, char** param_2)
+void LockFreeStringMap_Model_CopyKey_Class::LockFreeStringMap_Model_CopyKey(const char* param_1, char** param_2)
 {
     TaskQueueInterface::CopyStringToBuffer(*param_2, 0x100, param_1);
 }
 
-namespace fnv_00449530 {
+namespace fnv_LockFreeMap_char_const_T_Data_Lookup {
 
 struct R530
 {
     bool InvokeWithArgs();
 };
-struct FUN_00449530_S
+struct LockFreeMap_char_const_T_Data_Lookup_Class
 {
     char pad[0x20];
     RecursiveSpinLock lock;
@@ -2626,16 +2658,16 @@ struct FUN_00449530_S
 };
 // @fnv 0x00449530
 // src: COMMUNITY 0x00449530
-bool FUN_00449530_S::LockFreeMap_char_const_T_Data_Lookup(int a, int b)
+bool LockFreeMap_char_const_T_Data_Lookup_Class::LockFreeMap_char_const_T_Data_Lookup(int a, int b)
 {
     lock.Lock(0);
     bool r = LockFreeMap_GetInterface_0(a, b)->InvokeWithArgs();
     lock.Unlock();
     return r;
 }
-}  // namespace fnv_00449530
+}  // namespace fnv_LockFreeMap_char_const_T_Data_Lookup
 
-namespace fnv_00449580 {
+namespace fnv_LockFreeMap_char_const_T_Data_SetAtAlt {
 
 struct R449b
 {
@@ -2659,9 +2691,9 @@ bool Q449b::LockFreeMap_char_const_T_Data_SetAtAlt(void* a, void* b, bool c)
     lock.Unlock();
     return bResult;
 }
-}  // namespace fnv_00449580
+}  // namespace fnv_LockFreeMap_char_const_T_Data_SetAtAlt
 
-namespace fnv_004495d0 {
+namespace fnv_LockFreeMap_char_const_T_Data_RemoveAt {
 
 struct R449
 {
@@ -2686,187 +2718,187 @@ bool Q449::LockFreeMap_char_const_T_Data_RemoveAt(void* arData)
     lock.Unlock();
     return bResult;
 }
-}  // namespace fnv_004495d0
+}  // namespace fnv_LockFreeMap_char_const_T_Data_RemoveAt
 
-void __fastcall FUN_0044a040(void*);
+void __fastcall vector_float_std_allocator_float_Class(void*);
 
 // @fnv 0x00449680
 // src: XBOX_DEBUG_PDB 0x00449680
 // pdb: FR2MatrixVTC<float>::~FR2MatrixVTC<float> | ModelLoader.obj | debug, call graph (shared callers), high
 void __fastcall FR2MatrixVTC_float_dtor(void* p)
 {
-    FUN_0044a040(p);
+    vector_float_std_allocator_float_Class(p);
 }
 
-namespace fnv_004496a0 {
-extern int DAT_0101732c;
+namespace fnv_LockFreeCaseInsensitiveStringMap_KFModel {
+extern int _LockFreeStringMap_PAVKFModel_vtable;
 
-struct FUN_004496a0_shell
+struct LockFreeCaseInsensitiveStringMap_KFModel
 {
     int vtbl;
-    void FUN_0044c270(int a, int b, int c);
-    FUN_004496a0_shell* LockFreeCaseInsensitiveStringMap_KFModel_LockFreeCaseInsensitiveStringMap(int a, int b, int c);
+    void ConstructLockFreeMap_Class(int a, int b, int c);
+    LockFreeCaseInsensitiveStringMap_KFModel* LockFreeCaseInsensitiveStringMap_KFModel_LockFreeCaseInsensitiveStringMap(int a, int b, int c);
 };
 
-// Calls FUN_0044c270 with the three arguments, sets vtbl to &DAT_0101732c, and returns this.
+// Calls ConstructLockFreeMap_Class with the three arguments, sets vtbl to &_LockFreeStringMap_PAVKFModel_vtable, and returns this.
 // @fnv 0x004496a0
-// src: EXE 0x004496a0
+// src: XBOX_DEBUG_PDB 0x004496a0
 // pdb: LockFreeCaseInsensitiveStringMap<KFModel *>::LockFreeCaseInsensitiveStringMap<KFModel *> | ModelLoader.obj | debug, call graph, medium
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
-FUN_004496a0_shell* FUN_004496a0_shell::LockFreeCaseInsensitiveStringMap_KFModel_LockFreeCaseInsensitiveStringMap(int a, int b, int c)
+LockFreeCaseInsensitiveStringMap_KFModel* LockFreeCaseInsensitiveStringMap_KFModel::LockFreeCaseInsensitiveStringMap_KFModel_LockFreeCaseInsensitiveStringMap(int a, int b, int c)
 {
-    FUN_0044c270(a, b, c);
-    vtbl = (int)&DAT_0101732c;
+    ConstructLockFreeMap_Class(a, b, c);
+    vtbl = (int)&_LockFreeStringMap_PAVKFModel_vtable;
     return this;
 }
-}  // namespace fnv_004496a0
+}  // namespace fnv_LockFreeCaseInsensitiveStringMap_KFModel
 
-int __cdecl FUN_00ec6da0(const char*, const char*);
+int __cdecl CompareEvent(const char*, const char*);
 
-struct FUN_004496d0_shell
+struct IsGreaterOrEqual_Class
 {
     bool IsGreaterOrEqual(const char* a, const char* b);
 };
 
-// Returns whether the result of FUN_00ec6da0(a, b) is greater than or equal to zero.
+// Returns whether the result of CompareEvent(a, b) is greater than or equal to zero.
 // @fnv 0x004496d0
-bool FUN_004496d0_shell::IsGreaterOrEqual(const char* pcLeft, const char* pcRight)
+bool IsGreaterOrEqual_Class::IsGreaterOrEqual(const char* pcLeft, const char* pcRight)
 {
-    return FUN_00ec6da0(pcLeft, pcRight) >= 0;
+    return CompareEvent(pcLeft, pcRight) >= 0;
 }
 
-namespace fnv_004497c0 {
-extern int DAT_0101732c;
+namespace fnv_LockFreeCaseInsensitiveStringMap_LoadedFile {
+extern int _LockFreeStringMap_PAVKFModel_vtable;
 
-struct FUN_004497c0_shell
+struct LockFreeCaseInsensitiveStringMap_LoadedFile
 {
     int vtbl;
-    void FUN_0044c270(int a, int b, int c);
-    FUN_004497c0_shell* LockFreeCaseInsensitiveStringMap_LoadedFile_ctor(int aiMaxThreads, int aiNumBuckets, int aiDeleteBatchSize);
+    void ConstructLockFreeMap_Class(int a, int b, int c);
+    LockFreeCaseInsensitiveStringMap_LoadedFile* LockFreeCaseInsensitiveStringMap_LoadedFile_ctor(int aiMaxThreads, int aiNumBuckets, int aiDeleteBatchSize);
 };
 
-// Calls FUN_0044c270 with the three arguments, sets vtbl to &DAT_0101732c, and returns this.
+// Calls ConstructLockFreeMap_Class with the three arguments, sets vtbl to &_LockFreeStringMap_PAVKFModel_vtable, and returns this.
 // @fnv 0x004497c0
-// src: XBOX_DEBUG_PDB 0x004497c0 (was EXE)
+// src: XBOX_DEBUG_PDB 0x004497c0
 // pdb: LockFreeCaseInsensitiveStringMap<LoadedFile *>::LockFreeCaseInsensitiveStringMap<LoadedFile *> | ModelLoader.obj | debug, call graph, high
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
-FUN_004497c0_shell* FUN_004497c0_shell::LockFreeCaseInsensitiveStringMap_LoadedFile_ctor(int aiMaxThreads, int aiNumBuckets, int aiDeleteBatchSize)
+LockFreeCaseInsensitiveStringMap_LoadedFile* LockFreeCaseInsensitiveStringMap_LoadedFile::LockFreeCaseInsensitiveStringMap_LoadedFile_ctor(int aiMaxThreads, int aiNumBuckets, int aiDeleteBatchSize)
 {
-    FUN_0044c270(aiMaxThreads, aiNumBuckets, aiDeleteBatchSize);
-    vtbl = (int)&DAT_0101732c;
+    ConstructLockFreeMap_Class(aiMaxThreads, aiNumBuckets, aiDeleteBatchSize);
+    vtbl = (int)&_LockFreeStringMap_PAVKFModel_vtable;
     return this;
 }
-}  // namespace fnv_004497c0
+}  // namespace fnv_LockFreeCaseInsensitiveStringMap_LoadedFile
 
-int __cdecl FUN_00ec6da0(const char* a, const char* b);
+int __cdecl CompareEvent(const char* a, const char* b);
 
-struct FUN_00449880_Class
+struct LockFreeStringMap_Model_IsKeyEqual_Class
 {
     bool LockFreeStringMap_Model_IsKeyEqual(const char* a, const char* b);
 };
 
-// Returns true when the comparison of the two strings via FUN_00ec6da0 yields zero.
+// Returns true when the comparison of the two strings via CompareEvent yields zero.
 // @fnv 0x00449880
 // src: COMMUNITY 0x00449880
-bool FUN_00449880_Class::LockFreeStringMap_Model_IsKeyEqual(const char* pcStringA, const char* pcStringB)
+bool LockFreeStringMap_Model_IsKeyEqual_Class::LockFreeStringMap_Model_IsKeyEqual(const char* pcStringA, const char* pcStringB)
 {
-    return FUN_00ec6da0(pcStringA, pcStringB) == 0;
+    return CompareEvent(pcStringA, pcStringB) == 0;
 }
 
-extern int DAT_01017288;
+extern int LockFreeStringMapIterator_vtable;
 void __fastcall LockFreeMap_char_const_Model_LockFreeMapIterator_LockFreeMapIterator(void*);
 
 // @fnv 0x004498e0
-// src: GUESS 0x004498e0 (confidence: low)
-void* __fastcall Object_ProcessAndReturnValue_004498e0(void* apObject)
+// src: GUESS 0x004498e0 (confidence: high)
+void* __fastcall ConstructModelMapIterator(void* apObject)
 {
     LockFreeMap_char_const_Model_LockFreeMapIterator_LockFreeMapIterator(apObject);
-    *reinterpret_cast<void**>(apObject) = &DAT_01017288;
+    *reinterpret_cast<void**>(apObject) = &LockFreeStringMapIterator_vtable;
     *reinterpret_cast<void**>(reinterpret_cast<char*>(apObject) + 8) =
         reinterpret_cast<void*>(reinterpret_cast<char*>(apObject) + 0x10);
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(apObject) + 0x10) = 0;
     return apObject;
 }
 
-extern int DAT_01017294;
+extern int LockFreeMapIterator_vtable;
 
 // @fnv 0x00449940
-// src: GUESS 0x00449940 (confidence: low)
-void __fastcall Object_SetVirtualTable_00449940(void** apOut)
+// src: GUESS 0x00449940 (confidence: medium)
+void __fastcall ConstructLockFreeMapIterator(void** apOut)
 {
-    *apOut = &DAT_01017294;
+    *apOut = &LockFreeMapIterator_vtable;
 }
 
-void __fastcall FUN_0044cbb0(void* pThis);
-extern int DAT_010172a0;
+void __fastcall ConstructLockFreeMapIteratorA(void* pThis);
+extern int LockFreeStringMapIterator_vtable_010172a0;
 
 // @fnv 0x00449960
-// src: GUESS 0x00449960 (confidence: low)
-void* __fastcall Object_InitializeFields_00449960(char* pThis)
+// src: GUESS 0x00449960 (confidence: high)
+void* __fastcall ConstructKFModelMapIterator(char* pThis)
 {
-    FUN_0044cbb0(pThis);
-    *reinterpret_cast<int**>(pThis) = &DAT_010172a0;
+    ConstructLockFreeMapIteratorA(pThis);
+    *reinterpret_cast<int**>(pThis) = &LockFreeStringMapIterator_vtable_010172a0;
     *reinterpret_cast<char**>(pThis + 8) = pThis + 0x10;
     pThis[0x10] = 0;
     return pThis;
 }
 
-extern int DAT_010172ac;
+extern int LockFreeMapIterator_vtable_010172ac;
 
 // @fnv 0x004499a0
-// src: GUESS 0x004499a0 (confidence: low)
-void __fastcall Object_SetVirtualTable_004499a0(int** ppTarget)
+// src: GUESS 0x004499a0 (confidence: medium)
+void __fastcall ConstructLockFreeMapIteratorVariantA(int** ppTarget)
 {
-    *ppTarget = &DAT_010172ac;
+    *ppTarget = &LockFreeMapIterator_vtable_010172ac;
 }
 
-extern int DAT_010172b8;
+extern int LockFreeMapIterator_vtable_010172b8;
 
 // @fnv 0x004499c0
-// src: GUESS 0x004499c0 (confidence: low)
-void __fastcall Object_SetVirtualTable_004499c0(void* pThis)
+// src: GUESS 0x004499c0 (confidence: medium)
+void __fastcall ConstructLockFreeMapIteratorVariantB(void* pThis)
 {
-    *(int**)pThis = &DAT_010172b8;
+    *(int**)pThis = &LockFreeMapIterator_vtable_010172b8;
 }
 
-extern int DAT_010172c4;
+extern int LockFreeMapIterator_vtable_010172c4;
 
 // @fnv 0x004499e0
-// src: GUESS 0x004499e0 (confidence: low)
-void __fastcall Object_SetVirtualTable_004499e0(void* pThis)
+// src: GUESS 0x004499e0 (confidence: medium)
+void __fastcall ConstructLockFreeMapIteratorVariantC(void* pThis)
 {
-    *(int**)pThis = &DAT_010172c4;
+    *(int**)pThis = &LockFreeMapIterator_vtable_010172c4;
 }
 
-extern int DAT_010172d0;
+extern int LockFreeMapIterator_vtable_010172d0;
 
 // @fnv 0x00449a00
-// src: GUESS 0x00449a00 (confidence: low)
-void __fastcall Object_SetVirtualTable_00449a00(int** appTarget)
+// src: GUESS 0x00449a00 (confidence: medium)
+void __fastcall ConstructLockFreeMapIteratorVariantD(int** appTarget)
 {
-    *appTarget = &DAT_010172d0;
+    *appTarget = &LockFreeMapIterator_vtable_010172d0;
 }
 
-namespace fnv_00449f50 {
-extern int DAT_0101732c;
+namespace fnv_LockFreeStringMap_Model_LockFreeStringMap {
+extern int _LockFreeStringMap_PAVKFModel_vtable;
 
-struct FUN_00449f50_shell
+struct LockFreeStringMap_Model_LockFreeStringMap_Class
 {
     int vtbl;
-    void FUN_0044c270(int a, int b, int c);
-    FUN_00449f50_shell* LockFreeStringMap_Model_LockFreeStringMap(int a, int b, int c);
+    void ConstructLockFreeMap_Class(int a, int b, int c);
+    LockFreeStringMap_Model_LockFreeStringMap_Class* LockFreeStringMap_Model_LockFreeStringMap(int a, int b, int c);
 };
 
-// Calls FUN_0044c270 with the three arguments, sets vtbl to &DAT_0101732c, and returns this.
+// Calls ConstructLockFreeMap_Class with the three arguments, sets vtbl to &_LockFreeStringMap_PAVKFModel_vtable, and returns this.
 // @fnv 0x00449f50
 // src: EXE 0x00449f50
-FUN_00449f50_shell* FUN_00449f50_shell::LockFreeStringMap_Model_LockFreeStringMap(int aiArg1, int aiArg2, int aiArg3)
+LockFreeStringMap_Model_LockFreeStringMap_Class* LockFreeStringMap_Model_LockFreeStringMap_Class::LockFreeStringMap_Model_LockFreeStringMap(int aiArg1, int aiArg2, int aiArg3)
 {
-    FUN_0044c270(aiArg1, aiArg2, aiArg3);
-    vtbl = (int)&DAT_0101732c;
+    ConstructLockFreeMap_Class(aiArg1, aiArg2, aiArg3);
+    vtbl = (int)&_LockFreeStringMap_PAVKFModel_vtable;
     return this;
 }
-}  // namespace fnv_00449f50
+}  // namespace fnv_LockFreeStringMap_Model_LockFreeStringMap
 
 void __fastcall ThreadSpecificInterfaceManager_GetInterface(int pThis, int edx, void* pArg);
 
@@ -2877,49 +2909,49 @@ void __fastcall LockFreeMap_GetInterface_0(int* pThis)
     reinterpret_cast<void(__thiscall*)(int, void*)>(&ThreadSpecificInterfaceManager_GetInterface)(pThis[5], pThis);
 }
 
-namespace fnv_00449fa0 {
-extern int DAT_0101732c;
+namespace fnv_ConstructWithVtbl {
+extern int _LockFreeStringMap_PAVKFModel_vtable;
 
-struct FUN_00449fa0_shell
+struct ConstructWithVtbl_Class
 {
     int vtbl;
-    void FUN_0044c270(int a, int b, int c);
-    FUN_00449fa0_shell* ConstructWithVtbl(int a, int b, int c);
+    void ConstructLockFreeMap_Class(int a, int b, int c);
+    ConstructWithVtbl_Class* ConstructWithVtbl(int a, int b, int c);
 };
 
-// Calls FUN_0044c270 with the three arguments, sets vtbl to &DAT_0101732c, and returns this.
+// Calls ConstructLockFreeMap_Class with the three arguments, sets vtbl to &_LockFreeStringMap_PAVKFModel_vtable, and returns this.
 // @fnv 0x00449fa0
 // pdb: LockFreeMap<char const *,KFModel *>::GetInterface | ModelLoader.obj | debug, object-file run extension, low
-FUN_00449fa0_shell* FUN_00449fa0_shell::ConstructWithVtbl(int aiArg1, int aiArg2, int aiArg3)
+ConstructWithVtbl_Class* ConstructWithVtbl_Class::ConstructWithVtbl(int aiArg1, int aiArg2, int aiArg3)
 {
-    FUN_0044c270(aiArg1, aiArg2, aiArg3);
-    vtbl = (int)&DAT_0101732c;
+    ConstructLockFreeMap_Class(aiArg1, aiArg2, aiArg3);
+    vtbl = (int)&_LockFreeStringMap_PAVKFModel_vtable;
     return this;
 }
-}  // namespace fnv_00449fa0
+}  // namespace fnv_ConstructWithVtbl
 
-namespace fnv_0044a100 {
-extern int DAT_0101732c;
+namespace fnv_LockFreeStringMap_LoadedFile_LockFreeStringMap {
+extern int _LockFreeStringMap_PAVKFModel_vtable;
 
-struct FUN_0044a100_shell
+struct LockFreeStringMap_LoadedFile_LockFreeStringMap_Class
 {
     int vtbl;
-    void FUN_0044c270(int a, int b, int c);
-    FUN_0044a100_shell* LockFreeStringMap_LoadedFile_LockFreeStringMap(int a, int b, int c);
+    void ConstructLockFreeMap_Class(int a, int b, int c);
+    LockFreeStringMap_LoadedFile_LockFreeStringMap_Class* LockFreeStringMap_LoadedFile_LockFreeStringMap(int a, int b, int c);
 };
 
-// Calls FUN_0044c270 with the three arguments, sets vtbl to &DAT_0101732c, and returns this.
+// Calls ConstructLockFreeMap_Class with the three arguments, sets vtbl to &_LockFreeStringMap_PAVKFModel_vtable, and returns this.
 // @fnv 0x0044a100
 // src: EXE 0x0044a100
 // pdb: LockFreeStringMap<LoadedFile *>::LockFreeStringMap<LoadedFile *> | ModelLoader.obj | debug, object-file run extension, low
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
-FUN_0044a100_shell* FUN_0044a100_shell::LockFreeStringMap_LoadedFile_LockFreeStringMap(int aiArg1, int aiArg2, int aiArg3)
+LockFreeStringMap_LoadedFile_LockFreeStringMap_Class* LockFreeStringMap_LoadedFile_LockFreeStringMap_Class::LockFreeStringMap_LoadedFile_LockFreeStringMap(int aiArg1, int aiArg2, int aiArg3)
 {
-    FUN_0044c270(aiArg1, aiArg2, aiArg3);
-    vtbl = (int)&DAT_0101732c;
+    ConstructLockFreeMap_Class(aiArg1, aiArg2, aiArg3);
+    vtbl = (int)&_LockFreeStringMap_PAVKFModel_vtable;
     return this;
 }
-}  // namespace fnv_0044a100
+}  // namespace fnv_LockFreeStringMap_LoadedFile_LockFreeStringMap
 
 struct V130
 {
@@ -2949,22 +2981,22 @@ void S130::LockFreeMapInterface_SetAt_0(int a, int aiArg, unsigned char c)
     InsertOrReplaceNode(p->v9(a, a, aiArg, c));
 }
 
-struct _Out_0044a170
+struct SetIteratorDataAndOwner_Out
 {
     void FaceGenData_Iterator_Set(int d, void* self);
 };
 
-struct _Dummy_0044a170
+struct SetIteratorDataAndOwner_Dummy
 {
     int a, b, c, d;
-    _Out_0044a170* SetIteratorDataAndOwner(_Out_0044a170* out);
+    SetIteratorDataAndOwner_Out* SetIteratorDataAndOwner(SetIteratorDataAndOwner_Out* out);
 };
 
 // @fnv 0x0044a170
 // src: GUESS 0x0044a170 (confidence: medium)
 // pdb: LockFreeQueue<NiPointer<IOTask> >::Push | ModelLoader.obj | debug, object-file run extension, low
 // pdb params: aData
-_Out_0044a170* _Dummy_0044a170::SetIteratorDataAndOwner(_Out_0044a170* out)
+SetIteratorDataAndOwner_Out* SetIteratorDataAndOwner_Dummy::SetIteratorDataAndOwner(SetIteratorDataAndOwner_Out* out)
 {
     out->FaceGenData_Iterator_Set(this->d, this);
     return out;
@@ -2973,7 +3005,7 @@ _Out_0044a170* _Dummy_0044a170::SetIteratorDataAndOwner(_Out_0044a170* out)
 void __cdecl CallWithScaledArg(NiAVObject*, int, int);
 
 // @fnv 0x0044adf0
-// src: XBOX_PDB 0x0044adf0
+// src: XBOX_DEBUG_PDB 0x0044adf0
 // pdb: NiStreamSaveBinary<unsigned int> | ModelLoader.obj | debug, call graph (shared callers), high
 // pdb params: kStream, value
 void __cdecl NiStreamSaveBinary_unsigned_int(MiddleHighProcess* kStream, int value)
@@ -2988,6 +3020,7 @@ struct WaitableObject
 };
 
 // @fnv 0x0044aed0
+// src: GUESS 0x0044aed0 (confidence: high)
 // pdb: NiPointer<Model>::operator= | ModelLoader.obj | debug, call graph (shared callers), high
 // pdb params: pObject
 template <> NiPointer<WaitableObject>& NiPointer<WaitableObject>::operator=(WaitableObject* pObject)
@@ -3005,7 +3038,7 @@ template <> NiPointer<WaitableObject>& NiPointer<WaitableObject>::operator=(Wait
 
 class NiControllerSequence;
 class TESAnimGroup;
-namespace fnv_0044b010 {
+namespace fnv_IncRefCount {
 struct KFModel
 {
     void InitSequence(char*);
@@ -3035,7 +3068,7 @@ struct KFModel
 typedef char _sizecheck_KFModel[sizeof(KFModel) == 28 ? 1 : -1];
 #endif
 #line 3018
-struct FUN_0044b010_shell : public KFModel
+struct IncRefCount_Class : public KFModel
 {
     void KFModel_IncRefCount();
 };
@@ -3043,17 +3076,17 @@ struct FUN_0044b010_shell : public KFModel
 int __cdecl InitScriptRunLock(void*);
 
 // @fnv 0x0044b010
-// src: XBOX_PDB 0x0044b010
+// src: XBOX_DEBUG_PDB 0x0044b010
 // pdb: KFModel::IncRefCount | ModelLoader.obj | debug, upstream name already matches, high
-void FUN_0044b010_shell::KFModel_IncRefCount()
+void IncRefCount_Class::KFModel_IncRefCount()
 {
     InitScriptRunLock(&pListSequence);
 }
-}  // namespace fnv_0044b010
+}  // namespace fnv_IncRefCount
 
 class NiControllerSequence;
 class TESAnimGroup;
-namespace fnv_0044b050 {
+namespace fnv_DecRefCount {
 struct KFModel
 {
     void InitSequence(char*);
@@ -3083,7 +3116,7 @@ struct KFModel
 typedef char _sizecheck_KFModel[sizeof(KFModel) == 28 ? 1 : -1];
 #endif
 #line 3062
-struct FUN_0044b050_shell : public KFModel
+struct DecRefCount_Class : public KFModel
 {
     void KFModel_DecRefCount();
 };
@@ -3091,18 +3124,18 @@ struct FUN_0044b050_shell : public KFModel
 void __cdecl FinishScriptRunLock(void*);
 
 // @fnv 0x0044b050
-// src: XBOX_PDB 0x0044b050
+// src: XBOX_DEBUG_PDB 0x0044b050
 // pdb: KFModel::DecRefCount | ModelLoader.obj | debug, upstream name already matches, high
-void FUN_0044b050_shell::KFModel_DecRefCount()
+void DecRefCount_Class::KFModel_DecRefCount()
 {
     FinishScriptRunLock(&this->pListSequence);
 }
-}  // namespace fnv_0044b050
+}  // namespace fnv_DecRefCount
 
-struct FUN_0044b0c0_holder
+struct NiPointer_LoadedFile_holder
 {
     LoadedFile* m_pObject;
-    FUN_0044b0c0_holder* NiPointer_LoadedFile_ctor(LoadedFile* pObject);
+    NiPointer_LoadedFile_holder* NiPointer_LoadedFile_ctor(LoadedFile* pObject);
 };
 
 // Stores pObject in m_pObject and increments its reference count when non-null, then returns this.
@@ -3110,7 +3143,7 @@ struct FUN_0044b0c0_holder
 // src: XBOX_DEBUG_PDB 0x0044b0c0
 // pdb: NiPointer<LoadedFile>::NiPointer<LoadedFile> | ModelLoader.obj | debug, call graph, high
 // pdb params: pObject
-FUN_0044b0c0_holder* FUN_0044b0c0_holder::NiPointer_LoadedFile_ctor(LoadedFile* pObject)
+NiPointer_LoadedFile_holder* NiPointer_LoadedFile_holder::NiPointer_LoadedFile_ctor(LoadedFile* pObject)
 {
     m_pObject = pObject;
     if (m_pObject != 0)
@@ -3118,7 +3151,7 @@ FUN_0044b0c0_holder* FUN_0044b0c0_holder::NiPointer_LoadedFile_ctor(LoadedFile* 
     return this;
 }
 
-namespace fnv_0044b0f0 {
+namespace fnv_IncRefCount_0044b0f0 {
 
 struct LoadedFile : public NiMemObject
 {
@@ -3138,7 +3171,7 @@ struct LoadedFile : public NiMemObject
 typedef char _sizecheck_LoadedFile[sizeof(LoadedFile) == 16 ? 1 : -1];
 #endif
 #line 3113
-struct FUN_0044b0f0_shell : public LoadedFile
+struct IncRefCount_Class_0044b0f0 : public LoadedFile
 {
     void LoadedFile_IncRefCount();
 };
@@ -3147,9 +3180,9 @@ extern RecursiveLock LoadedFile_LSAccessCrit; // src: XBOX_RETAIL_PDB 0x011c3b6c
 bool __fastcall BSCriticalSection_TryLock(RecursiveLock*);
 
 // @fnv 0x0044b0f0
-// src: COMMUNITY 0x0044b0f0
+// src: XBOX_RETAIL_PDB 0x0044b0f0
 // pdb: LoadedFile::IncRefCount | ModelLoader.obj | retail, upstream name already matches, high
-void FUN_0044b0f0_shell::LoadedFile_IncRefCount()
+void IncRefCount_Class_0044b0f0::LoadedFile_IncRefCount()
 {
     while (!BSCriticalSection_TryLock(&LoadedFile_LSAccessCrit))
     {
@@ -3157,15 +3190,15 @@ void FUN_0044b0f0_shell::LoadedFile_IncRefCount()
     InitScriptRunLock(this);
     LoadedFile_LSAccessCrit.Leave();
 }
-}  // namespace fnv_0044b0f0
+}  // namespace fnv_IncRefCount_0044b0f0
 
-struct FUN_0044b160_obj
+struct NiPointer_LoadedFile_View
 {
     void Model_DecRefCount();
 };
 void __fastcall Model_DecRefCount(void*);
 
-struct FUN_0044b160_ptr
+struct NiPointer_LoadedFile_ptr
 {
     struct Target
     {
@@ -3173,18 +3206,18 @@ struct FUN_0044b160_ptr
     }* m_pObject;
 };
 
-void __fastcall Model_DecRefCount(FUN_0044b160_ptr::Target*);
+void __fastcall Model_DecRefCount(NiPointer_LoadedFile_ptr::Target*);
 
 // @fnv 0x0044b160
-// src: GUESS 0x0044b160 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x0044b160
 // pdb: NiPointer<LoadedFile>::~NiPointer<LoadedFile> | ModelLoader.obj | debug, call graph, medium
-void __fastcall Object_ReleaseReferencedObject_0044b160(FUN_0044b160_ptr* _this)
+void __fastcall NiPointer_LoadedFile_Destruct(NiPointer_LoadedFile_ptr* _this)
 {
     if (_this->m_pObject)
         Model_DecRefCount(_this->m_pObject);
 }
 
-namespace fnv_0044b180 {
+namespace fnv_DecRefCount_0044b180 {
 
 struct LoadedFile : public NiMemObject
 {
@@ -3204,25 +3237,25 @@ struct LoadedFile : public NiMemObject
 typedef char _sizecheck_LoadedFile[sizeof(LoadedFile) == 16 ? 1 : -1];
 #endif
 #line 3175
-struct FUN_0044b180_shell : public LoadedFile
+struct DecRefCount_Class_0044b180 : public LoadedFile
 {
     void LoadedFile_DecRefCount();
 };
 
-struct GlobalObject_0044fae0
+struct BSCriticalSection_GlobalObject
 {
     bool BSCriticalSection_TryLock();
     void Leave();
 };
-extern GlobalObject_0044fae0 LoadedFile_LSAccessCrit; // src: XBOX_RETAIL_PDB 0x011c3b6c (old: g_011c3b6c)
+extern BSCriticalSection_GlobalObject LoadedFile_LSAccessCrit; // src: XBOX_RETAIL_PDB 0x011c3b6c (old: g_011c3b6c)
 struct Del44b
 {
-    int FUN_0044b1f0(int);
+    int DeleteLoadedFile(int);
 };
 // @fnv 0x0044b180
-// src: XBOX_PDB 0x0044b180
+// src: XBOX_RETAIL_PDB 0x0044b180
 // pdb: LoadedFile::DecRefCount | ModelLoader.obj | retail, upstream name already matches, high
-void FUN_0044b180_shell::LoadedFile_DecRefCount()
+void DecRefCount_Class_0044b180::LoadedFile_DecRefCount()
 {
     while (!LoadedFile_LSAccessCrit.BSCriticalSection_TryLock())
     {
@@ -3238,12 +3271,12 @@ void FUN_0044b180_shell::LoadedFile_DecRefCount()
         } d;
         d.doomed = (Del44b*)this;
         d.object = d.doomed;
-        d.object ? d.object->FUN_0044b1f0(1) : 0;
+        d.object ? d.object->DeleteLoadedFile(1) : 0;
     }
 }
-}  // namespace fnv_0044b180
+}  // namespace fnv_DecRefCount_0044b180
 
-void __fastcall FUN_0044b2e0(void* pThis);
+void __fastcall BSFaceGenModelMeshData(void* pThis);
 
 // @fnv 0x0044b2c0
 // src: XBOX_DEBUG_PDB 0x0044b2c0
@@ -3252,7 +3285,7 @@ void __fastcall NiPointer_BSFaceGenModelMeshData_dtor(void** pThis)
 {
     if (*pThis)
     {
-        FUN_0044b2e0(*pThis);
+        BSFaceGenModelMeshData(*pThis);
     }
 }
 
@@ -3268,7 +3301,7 @@ void __fastcall BSTask_int64_DecRefCount_ReleaseTaskReference(void** apObject)
     }
 }
 
-namespace fnv_0044dd60 {
+namespace fnv_BSTask_int64_DecRefCount {
 int __cdecl FinishScriptRunLock(void*);
 
 struct VirtualDeletable
@@ -3287,7 +3320,7 @@ void __fastcall BSTask_int64_DecRefCount(VirtualDeletable* apObject)
         delete apObject;
     }
 }
-}  // namespace fnv_0044dd60
+}  // namespace fnv_BSTask_int64_DecRefCount
 
 // @fnv 0x0044faa0
 // src: XBOX_PDB 0x0044faa0
@@ -3299,25 +3332,25 @@ void* __fastcall SettingCollectionList_Setting_Head(char* this_ptr)
 
 struct RefT
 {
-    void _ref_00726070();
+    void BSstrcat_00726070_2();
 };
-struct FUN_0044fac0_S
+struct SettingCollectionList_Setting_View
 {
     void SettingCollectionList_Setting_Next(RefT* apList);
 };
 // @fnv 0x0044fac0
-// src: XBOX_PDB 0x0044fac0
+// src: XBOX_DEBUG_PDB 0x0044fac0
 // pdb: SettingCollectionList<Setting>::Next | ModelLoader.obj | debug, call graph, high
 // pdb params: apList
-void FUN_0044fac0_S::SettingCollectionList_Setting_Next(RefT* apList)
+void SettingCollectionList_Setting_View::SettingCollectionList_Setting_Next(RefT* apList)
 {
-    apList->_ref_00726070();
+    apList->BSstrcat_00726070_2();
 }
 
 __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
 
 // @fnv 0x0044fae0
-// src: GUESS 0x0044fae0 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x0044fae0
 // pdb: BSCriticalSection::BSCriticalSection | ModelLoader.obj | debug, call graph (shared callers), medium
 void* __fastcall Object_InitializeCriticalSection_Thunk(void* apCriticalSection)
 {
@@ -3326,7 +3359,7 @@ void* __fastcall Object_InitializeCriticalSection_Thunk(void* apCriticalSection)
 }
 
 class NiObject;
-namespace fnv_0045bad0 {
+namespace fnv_IsExactKindOf {
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 3299
@@ -3334,22 +3367,22 @@ typedef char _sizecheck_NiRTTI[sizeof(NiRTTI) == 8 ? 1 : -1];
 #endif
 #line 3300
 
-struct FUN_0045baf0_helper
+struct IsEqual_helper
 {
     bool IsEqual(const NiRTTI*) const;
 };
 
 // @fnv 0x0045bad0
-// src: XBOX_PDB 0x0045bad0
+// src: XBOX_RETAIL_PDB 0x0045bad0
 // pdb: NiObject::IsExactKindOf | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: pkRTTI, pkObject
 bool __cdecl NiObject_IsExactKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
 {
     if (!pkObject)
         return false;
-    return ((const FUN_0045baf0_helper*)pkObject)->IsEqual(pkRTTI);
+    return ((const IsEqual_helper*)pkObject)->IsEqual(pkRTTI);
 }
-}  // namespace fnv_0045bad0
+}  // namespace fnv_IsExactKindOf
 
 struct Item
 {
@@ -3357,8 +3390,8 @@ struct Item
 };
 struct LNode
 {
-    Item** _ref_006815c0();
-    LNode* _ref_00726070();
+    Item** GetItem_ref_006815c0();
+    LNode* BSstrcat_00726070_2();
 };
 
 // Walks the TESObjectANIO list and returns the item matching a, skipping the first n matches; returns 0 if none found.
@@ -3367,7 +3400,7 @@ Item* TESDataHandler::FindNthMatchingItem(void* a, int aiSkipCount)
 {
     Item* item = 0;
     LNode* node = reinterpret_cast<LNode*>(GetTESObjectANIOList());
-    while (node && (item = *node->_ref_006815c0()))
+    while (node && (item = *node->GetItem_ref_006815c0()))
     {
         if (item->IsFieldEqual(a))
         {
@@ -3376,24 +3409,24 @@ Item* TESDataHandler::FindNthMatchingItem(void* a, int aiSkipCount)
             else
                 aiSkipCount = aiSkipCount - 1;
         }
-        node = node->_ref_00726070();
+        node = node->BSstrcat_00726070_2();
     }
     return 0;
 }
 
-struct S_004a0e10
+struct NiRenderer_View
 {
     char pad[0x208];
     unsigned char f208;
     bool NiRenderer_GetInsideFrameState();
     bool NiRenderer_Check_RenderTargetGroupActive(int pcCallingFunction, unsigned char bExpectedValue);
 };
-// Returns false if FUN_004a0e50 fails; otherwise returns whether f208 equals b.
+// Returns false if NiRenderer_GetInsideFrameState fails; otherwise returns whether f208 equals b.
 // @fnv 0x004a0e10
-// src: COMMUNITY 0x004a0e10
+// src: XBOX_DEBUG_PDB 0x004a0e10
 // pdb: NiRenderer::Check_RenderTargetGroupActive | BGSDecalManager.obj | debug, upstream name already matches, high
 // pdb params: pcCallingFunction, bExpectedValue
-bool S_004a0e10::NiRenderer_Check_RenderTargetGroupActive(int pcCallingFunction, unsigned char bExpectedValue)
+bool NiRenderer_View::NiRenderer_Check_RenderTargetGroupActive(int pcCallingFunction, unsigned char bExpectedValue)
 {
     if (!NiRenderer_GetInsideFrameState())
         return false;
@@ -3402,30 +3435,30 @@ bool S_004a0e10::NiRenderer_Check_RenderTargetGroupActive(int pcCallingFunction,
     return false;
 }
 
-namespace fnv_004a8a90 {
+namespace fnv_GetNext {
 
 // @fnv 0x004a8a90
-// src: XBOX_PDB 0x004a8a90
+// src: XBOX_DEBUG_PDB 0x004a8a90
 // pdb: NiTimeController::GetNext | ModelLoader.obj | debug, upstream name already matches, high
 const char* __fastcall NiTimeController_GetNext(char* apObject)
 {
     return *(const BSStringT<char>*)(apObject + 0x30);
 }
-}  // namespace fnv_004a8a90
+}  // namespace fnv_GetNext
 
-struct AC_0042f730
+struct ActorCause_AC
 {
     void ActorCause_IncRefCount();
 };
-struct S_0042f730
+struct NiPointer_ActorCause
 {
-    AC_0042f730* m_pObject;
-    S_0042f730* SetObjectAndAddReference(AC_0042f730* pObject);
+    ActorCause_AC* m_pObject;
+    NiPointer_ActorCause* SetObjectAndAddReference(ActorCause_AC* pObject);
 };
-// Stores pObject in m_pObject and, if it is non-null, calls FUN_0044bbc0 on it; returns this.
+// Stores pObject in m_pObject and, if it is non-null, calls IncRefCount on it; returns this.
 // @fnv 0x00528cb0
 // src: GUESS 0x00528cb0 (confidence: high)
-S_0042f730* S_0042f730::SetObjectAndAddReference(AC_0042f730* pObject)
+NiPointer_ActorCause* NiPointer_ActorCause::SetObjectAndAddReference(ActorCause_AC* pObject)
 {
     m_pObject = pObject;
     if (m_pObject)
@@ -3433,28 +3466,28 @@ S_0042f730* S_0042f730::SetObjectAndAddReference(AC_0042f730* pObject)
     return this;
 }
 
-namespace fnv_00537bd0 {
+namespace fnv_GetStringAtOffset {
 
 // @fnv 0x00537bd0
 const char* __fastcall GetStringAtOffset(const char* pThis)
 {
     return *(const BSStringT<char>*)(pThis + 0x78);
 }
-}  // namespace fnv_00537bd0
+}  // namespace fnv_GetStringAtOffset
 
-namespace fnv_005495f0 {
+namespace fnv_GetModelData {
 
 // @fnv 0x005495f0
-// src: XBOX_PDB 0x005495f0
+// src: XBOX_DEBUG_PDB 0x005495f0
 // pdb: NiGeometry::GetModelData | ModelLoader.obj | debug, upstream name already matches, high
 const char* __fastcall NiGeometry_GetModelData(const char* pThis)
 {
     return *(const BSStringT<char>*)(pThis + 0xb8);
 }
-}  // namespace fnv_005495f0
+}  // namespace fnv_GetModelData
 
 // @fnv 0x00559450
-// src: GUESS 0x00559450 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00559450
 // pdb: ImageSpaceManager::RenderEffect | ImageSpaceManager.obj | retail, call graph, medium
 // pdb params: aiEffect, apRenderer, apSourceBuffer, apDestinationBuffer, apParam, abEndFrame
 // pdb locals: tempMemContext, peffect
@@ -3463,15 +3496,15 @@ int __fastcall Modelloader_GetReferencedThis(int* pThis)
     return *pThis;
 }
 
-struct FUN_005d8710_shell : public QueuedReference
+struct VATS_View : public QueuedReference
 {
     NiAVObject* VATS_GetVATSLight();
 };
 
 // @fnv 0x005d8710
-// src: XBOX_PDB 0x005d8710
+// src: XBOX_DEBUG_PDB 0x005d8710
 // pdb: VATS::GetVATSLight | TESScriptFunctions.obj | debug, upstream name already matches, high
-NiAVObject* FUN_005d8710_shell::VATS_GetVATSLight()
+NiAVObject* VATS_View::VATS_GetVATSLight()
 {
     return *(NiPointer<NiAVObject>*)((char*)this + 0x34);
 }
@@ -3482,13 +3515,13 @@ unsigned int BSFileEntry::Size()
     return iSize & 0x3fffffff;
 }
 
-NiRTTI* __fastcall _ref_00726070(NiRTTI*);
+NiRTTI* __fastcall BSstrcat_00726070_2(NiRTTI*);
 struct NiObject_b
 {
     virtual void v0();
     virtual void v1();
     virtual NiRTTI* GetRTTI();
-    bool NiObject_IsKindOf_006532c0(const NiRTTI* pkRTTI);
+    bool IsKindOfType(const NiRTTI* pkRTTI);
 };
 // Walks the RTTI chain from GetRTTI() and returns true if pkRTTI is found, otherwise false.
 // @fnv 0x006532c0
@@ -3496,36 +3529,36 @@ struct NiObject_b
 // pdb: BSFaceGenMorphData::IsKindOf | BSFaceGenManager.obj | debug, object-file run extension, low
 // pdb params: pkRTTI
 // pdb locals: pkTmp
-bool NiObject_b::NiObject_IsKindOf_006532c0(const NiRTTI* pkRTTI)
+bool NiObject_b::IsKindOfType(const NiRTTI* pkRTTI)
 {
     const NiRTTI* pkThis = GetRTTI();
     while (pkThis)
     {
         if (pkThis == pkRTTI)
             return true;
-        pkThis = _ref_00726070(const_cast<NiRTTI*>(pkThis));
+        pkThis = BSstrcat_00726070_2(const_cast<NiRTTI*>(pkThis));
     }
     return false;
 }
 
 class NiCollisionObject;
-namespace fnv_006838b0 {
-struct FUN_006838b0_shell : public NiAVObject
+namespace fnv_GetCollisionObject {
+struct GetCollisionObject_Class : public NiAVObject
 {
     NiCollisionObject* NiAVObject_GetCollisionObject();
 };
 
 
 // @fnv 0x006838b0
-// src: COMMUNITY 0x006838b0
+// src: XBOX_DEBUG_PDB 0x006838b0
 // pdb: NiAVObject::GetCollisionObject | ModelLoader.obj | debug, upstream name already matches, high
-NiCollisionObject* FUN_006838b0_shell::NiAVObject_GetCollisionObject()
+NiCollisionObject* GetCollisionObject_Class::NiAVObject_GetCollisionObject()
 {
     return (NiCollisionObject*)((const BSStringT<char>*)((const char*)this + 0x1c))->operator const char*();
 }
-}  // namespace fnv_006838b0
+}  // namespace fnv_GetCollisionObject
 
-struct Dummy_0069b080
+struct IsEmpty_Dummy
 {
     int pad0;
     int pad1;
@@ -3535,23 +3568,23 @@ struct Dummy_0069b080
 };
 
 // @fnv 0x0069b080
-bool __fastcall IsFieldCZero(Dummy_0069b080* pThis)
+bool __fastcall IsFieldCZero(IsEmpty_Dummy* pThis)
 {
     return pThis->field_c == 0;
 }
 
-namespace fnv_006fa820 {
+namespace fnv_GetWorldObject {
 
 // @fnv 0x006fa820
-// src: XBOX_PDB 0x006fa820
+// src: XBOX_DEBUG_PDB 0x006fa820
 // pdb: bhkNiCollisionObject::GetWorldObject | BGSSceneInfo.obj | debug, upstream name already matches, high
 const char* __fastcall bhkNiCollisionObject_GetWorldObject(const char* pThis)
 {
     return *(const BSStringT<char>*)(pThis + 0x10);
 }
-}  // namespace fnv_006fa820
+}  // namespace fnv_GetWorldObject
 
-struct QH_0092c820
+struct Model_QH
 {
     void BSTask_int64_DecRefCount();
     void Model_IncManualRefCount();
@@ -3566,15 +3599,15 @@ NP& NP::operator=(const NP& aOther)
     if (p != aOther.p)
     {
         if (p)
-            reinterpret_cast<QH_0092c820*>(p)->BSTask_int64_DecRefCount();
+            reinterpret_cast<Model_QH*>(p)->BSTask_int64_DecRefCount();
         p = aOther.p;
         if (p)
-            reinterpret_cast<QH_0092c820*>(p)->Model_IncManualRefCount();
+            reinterpret_cast<Model_QH*>(p)->Model_IncManualRefCount();
     }
     return *this;
 }
 
-struct FUN_0092c870_shell : public Model
+struct IncManualRefCount_Class : public Model
 {
     void Model_IncManualRefCount();
 };
@@ -3582,22 +3615,22 @@ struct FUN_0092c870_shell : public Model
 int __cdecl InitScriptRunLock(void*);
 
 // @fnv 0x0092c870
-// src: XBOX_PDB 0x0092c870
+// src: XBOX_DEBUG_PDB 0x0092c870
 // pdb: Model::IncManualRefCount | ModelLoader.obj | debug, upstream name already matches, high
-void FUN_0092c870_shell::Model_IncManualRefCount()
+void IncManualRefCount_Class::Model_IncManualRefCount()
 {
     InitScriptRunLock((char*)this + 8);
 }
 
-struct FUN_00ad8570_S
+struct BSAudio_View
 {
     void BSAudio_StopMovingSounds(int apObj, float afFadeSeconds, int aiFlags);
 };
 // @fnv 0x00ad8570
-// src: XBOX_PDB 0x00ad8570
+// src: XBOX_RETAIL_PDB 0x00ad8570
 // pdb: BSAudio::StopMovingSounds | BSAudio.obj | retail, upstream name already matches, high
 // pdb params: apObj, afFadeSeconds, aiFlags
-void FUN_00ad8570_S::BSAudio_StopMovingSounds(int apObj, float afFadeSeconds, int aiFlags)
+void BSAudio_View::BSAudio_StopMovingSounds(int apObj, float afFadeSeconds, int aiFlags)
 {
     BSAudioManager::GetRandomGenerator().BSAudioManager_StopMovingSounds(apObj, afFadeSeconds, aiFlags);
 }
@@ -3606,7 +3639,7 @@ void __cdecl WildCard_MakeString(void*, int);
 int __cdecl WildCard_RecMatch(void*, void*);
 
 // @fnv 0x00af3bd0
-// src: COMMUNITY 0x00af3bd0
+// src: XBOX_RETAIL_PDB 0x00af3bd0
 // pdb: WildCard::Match | WildCard.obj | retail, upstream name already matches, high
 // pdb params: apString, apPattern
 // pdb locals: cppat, cpfile
@@ -3622,15 +3655,15 @@ int WildCard_Match(int apString, int apPattern)
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 // @fnv 0x00c3f8a0
-// src: COMMUNITY 0x00c3f8a0
+// src: XBOX_DEBUG_PDB 0x00c3f8a0
 // pdb: LockFreeQueue<NiPointer<IOTask> >::DecrementCount | IOManager.obj | debug, vtable slot, medium
 long __fastcall LockFreeMap_int64_NiPointer_BSTask_int64_DecrementCount(char* pObject)
 {
     return InterlockedDecrement((volatile long*)(pObject + 0x18));
 }
 
-namespace fnv_0043c550 {
-struct FUN_0043c550_shell : public QueuedTexture
+namespace fnv_Finish {
+struct Finish_Class_0043c550 : public QueuedTexture
 {
     void ApplyQueuedTexture();
 };
@@ -3651,8 +3684,9 @@ struct HM
     void ModelLoader_RemoveQueuedTextureFromMap(BSFileEntry*);
 };
 // @fnv 0x0043c550
+// src: XBOX_RETAIL_PDB 0x0043c550
 // pdb: QueuedTexture::Finish | ModelLoader.obj | retail, vtable slot, high
-void FUN_0043c550_shell::ApplyQueuedTexture()
+void Finish_Class_0043c550::ApplyQueuedTexture()
 {
     if (!((H0*)this)->QueuedKF_GetAlreadyInKFMap() && (const char*)(*(BSStringT<char>*)((char*)this + 0x30)))
     {
@@ -3669,7 +3703,7 @@ void FUN_0043c550_shell::ApplyQueuedTexture()
     }
     ((H0*)this)->RunVirtualMethod28();
 }
-}  // namespace fnv_0043c550
+}  // namespace fnv_Finish
 
 struct UW
 {
@@ -3681,7 +3715,7 @@ struct BW
 };
 // Sets or clears bit f.v in the bit array at self+0x20 and resets the value at self+0x38 when the bit changes.
 // @fnv 0x00441130
-// src: XBOX_PDB 0x00441130
+// src: XBOX_DEBUG_PDB 0x00441130
 // pdb: BSShaderProperty::SetFlag | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: aiFlag, abSetFlag
 // pdb locals: uiindex, uibit, uimask
@@ -3704,8 +3738,8 @@ void __fastcall BSShaderProperty_SetFlag(char* aiFlag, UW abSetFlag, BW abSet)
     }
 }
 
-struct Struct_008b7b70;
-bool __fastcall Actor_IsCrippled(Struct_008b7b70*);
+struct Actor_Struct;
+bool __fastcall Actor_IsCrippled(Actor_Struct*);
 struct PC7d;
 extern PC7d* g_thePlayer;
 struct A9
@@ -3723,7 +3757,7 @@ struct MLa
     bool SetTlsFlag(bool);
 };
 // @fnv 0x00441200
-// src: XBOX_PDB 0x00441200
+// src: XBOX_RETAIL_PDB 0x00441200
 // pdb: QueuedActor::QueueMe | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: pactor
 void __fastcall QueuedActor_QueueMe(char* self)
@@ -3734,7 +3768,7 @@ void __fastcall QueuedActor_QueueMe(char* self)
     b = ((MLa*)g_modelLoader)->IsLoadTexturesDegraded();
     if ((void*)a != g_thePlayer && !((A9*)a)->Actor_CheckHighDetail())
         ((MLa*)g_modelLoader)->SetTlsFlag(true);
-    if (Actor_IsCrippled((Struct_008b7b70*)a))
+    if (Actor_IsCrippled((Actor_Struct*)a))
         ((A9*)a)->Actor_QueueReplacementLocomotion(1, self);
     ((Hx*)self)->QueuedReference_QueueMe();
     ((MLa*)g_modelLoader)->SetTlsFlag(b);
@@ -3744,18 +3778,19 @@ void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_0043be30(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls the destructor on this object, frees it when flags has bit 0 set, and returns this.
 // @fnv 0x0043be30
+// src: EXE 0x0043be30
 // pdb: QueuedTexture::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* DelStandIn::FUN_0043be30(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -3763,277 +3798,289 @@ void* DelStandIn::FUN_0043be30(unsigned int flags)
 }
 
 namespace p07 {
-struct FUN_0043bf80 : QueuedFileEntry
+struct DestroyQueuedFileEntrySubclass_Class : QueuedFileEntry
 {
     NP np;
-    virtual ~FUN_0043bf80();
+    virtual ~DestroyQueuedFileEntrySubclass_Class();
 };
 // Destructor for the object; destroys the embedded NP member and the base subobject.
 // @fnv 0x0043bf80
+// src: GUESS 0x0043bf80 (confidence: low)
 // pdb: Model::ModManualRefCount | ModelLoader.obj | retail, object-file run extension, low
 // pdb note: debug build links it to QueuedTexture::~QueuedTexture
 // pdb params: aiVal
 // pdb locals: iCount
-FUN_0043bf80::~FUN_0043bf80()
+DestroyQueuedFileEntrySubclass_Class::~DestroyQueuedFileEntrySubclass_Class()
 {}
 }
 
-namespace fnv_0043c800 {
+namespace fnv_ScalarDeletingDestructor {
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_0043c800(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls the destructor on this object, frees it when flags has bit 0 set, and returns the object pointer.
 // @fnv 0x0043c800
+// src: EXE 0x0043c800
 // pdb: QueuedModel::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* DelStandIn::FUN_0043c800(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
-}  // namespace fnv_0043c800
+}  // namespace fnv_ScalarDeletingDestructor
 
 // Destructor that calls DestroyObject before destroying the stream object.
 // @fnv 0x0043d090
+// src: XBOX_RETAIL_PDB 0x0043d090
 // pdb: BSStream::~BSStream | ModelLoader.obj | retail, upstream name already matches, high
 BSStream::~BSStream()
 {
     DestroyObject();
 }
 
-namespace fnv_0043e180 {
+namespace fnv_ScalarDeletingDestructor_0043e180 {
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_0043e180(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls the destructor on this object, frees it when flags has bit 0 set, and returns the object pointer.
 // @fnv 0x0043e180
+// src: EXE 0x0043e180
 // pdb: QueuedKF::`scalar deleting destructor' | ModelLoader.obj | debug, vtable slot, medium
-void* DelStandIn::FUN_0043e180(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
-}  // namespace fnv_0043e180
+}  // namespace fnv_ScalarDeletingDestructor_0043e180
 
-namespace fnv_0043e600 {
+namespace fnv_ScalarDeletingDestructor_0043e600 {
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_0043e600(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls the destructor on this, then frees this when flags has bit 0 set, and returns this.
 // @fnv 0x0043e600
+// src: EXE 0x0043e600
 // pdb: QueuedAnimIdle::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* DelStandIn::FUN_0043e600(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
-}  // namespace fnv_0043e600
+}  // namespace fnv_ScalarDeletingDestructor_0043e600
 
-namespace fnv_0043e630 {
+namespace fnv_QueuedAnimIdle {
 
 namespace p07 {
-struct FUN_0043e1b0
+struct QueuedKF_Class
 {
     char pad[0x3c];
-    ~FUN_0043e1b0();
+    ~QueuedKF_Class();
 };
-struct FUN_0043e630 : FUN_0043e1b0
+struct QueuedAnimIdle_Class : QueuedKF_Class
 {
     NP np;
-    ~FUN_0043e630();
+    ~QueuedAnimIdle_Class();
 };
 // @fnv 0x0043e630
+// src: XBOX_DEBUG_PDB 0x0043e630
 // pdb: QueuedAnimIdle::~QueuedAnimIdle | ModelLoader.obj | debug, object-file gap fill, medium
-FUN_0043e630::~FUN_0043e630()
+QueuedAnimIdle_Class::~QueuedAnimIdle_Class()
 {}
 }
-}  // namespace fnv_0043e630
+}  // namespace fnv_QueuedAnimIdle
 
-namespace fnv_0043eb80 {
+namespace fnv_ScalarDeletingDestructor_0043eb80 {
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_0043eb80(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls the destructor on this, then frees this when bit 0 of flags is set, and returns this.
 // @fnv 0x0043eb80
+// src: EXE 0x0043eb80
 // pdb: QueuedHead::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* DelStandIn::FUN_0043eb80(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
-}  // namespace fnv_0043eb80
+}  // namespace fnv_ScalarDeletingDestructor_0043eb80
 
-namespace fnv_004414c0 {
+namespace fnv_ScalarDeletingDestructor_004414c0 {
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_004414c0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls the destructor on this, then frees this when flags has bit 0 set, and returns this.
 // @fnv 0x004414c0
+// src: EXE 0x004414c0
 // pdb: QueuedCharacter::`scalar deleting destructor' | ModelLoader.obj | debug, vtable slot, medium
-void* DelStandIn::FUN_004414c0(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
-}  // namespace fnv_004414c0
+}  // namespace fnv_ScalarDeletingDestructor_004414c0
 
-namespace fnv_004414f0 {
-struct GlobalObject_00528cb0
+namespace fnv_QueuedCharacter {
+struct ImageSpaceManager_GlobalObject
 {
-    ~GlobalObject_00528cb0();
+    ~ImageSpaceManager_GlobalObject();
     void* p;
 };
-struct FUN_00440eb0
+struct QueuedActor_View
 {
-    ~FUN_00440eb0();
+    ~QueuedActor_View();
     char pad[0x40];
 };
-struct FUN_004414f0 : public FUN_00440eb0
+struct QueuedCharacter_Class : public QueuedActor_View
 {
-    GlobalObject_00528cb0 a;
-    GlobalObject_00528cb0 b;
-    ~FUN_004414f0();
+    ImageSpaceManager_GlobalObject a;
+    ImageSpaceManager_GlobalObject b;
+    ~QueuedCharacter_Class();
 };
 
 // @fnv 0x004414f0
+// src: XBOX_DEBUG_PDB 0x004414f0
 // pdb: QueuedCharacter::~QueuedCharacter | ModelLoader.obj | debug, object-file gap fill, medium
-FUN_004414f0::~FUN_004414f0()
+QueuedCharacter_Class::~QueuedCharacter_Class()
 {}
-}  // namespace fnv_004414f0
+}  // namespace fnv_QueuedCharacter
 
-namespace fnv_00441b50 {
+namespace fnv_ScalarDeletingDestructor_00441b50 {
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_00441b50(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the destructor on this object, then frees it via Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00441b50
+// src: EXE 0x00441b50
 // pdb: QueuedPlayer::`scalar deleting destructor' | ModelLoader.obj | debug, vtable slot, medium
-void* DelStandIn::FUN_00441b50(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
-}  // namespace fnv_00441b50
+}  // namespace fnv_ScalarDeletingDestructor_00441b50
 
-namespace fnv_00442010 {
+namespace fnv_ScalarDeletingDestructor_00442010 {
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_00442010(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the destructor on this, then frees this via Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00442010
+// src: EXE 0x00442010
 // pdb: QueuedFaceGenFile::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* DelStandIn::FUN_00442010(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
-}  // namespace fnv_00442010
+}  // namespace fnv_ScalarDeletingDestructor_00442010
 
-namespace fnv_00442040 {
+namespace fnv_QueuedFaceGenFile {
 struct NiPtrNode_S
 {
     ~NiPtrNode_S();
     void* m_pObject;
 };
-struct FUN_0044b2c0
+struct NiPointer_BSFaceGenModelMeshData_View
 {
-    ~FUN_0044b2c0();
+    ~NiPointer_BSFaceGenModelMeshData_View();
     void* p;
 };
-struct FUN_00441d20
+struct QueuedFileLoad_Class
 {
-    ~FUN_00441d20();
+    ~QueuedFileLoad_Class();
     char pad[0x38];
 };
-struct FUN_00442040 : public FUN_00441d20
+struct QueuedFaceGenFile_Class : public QueuedFileLoad_Class
 {
     NiPtrNode_S a;
-    FUN_0044b2c0 b;
-    ~FUN_00442040();
+    NiPointer_BSFaceGenModelMeshData_View b;
+    ~QueuedFaceGenFile_Class();
 };
 
-// Destructor for the object; the compiler-generated member destructors run for the embedded NiPtrNode_S and FUN_0044b2c0 members.
+// Destructor for the object; the compiler-generated member destructors run for the embedded NiPtrNode_S and NiPointer_BSFaceGenModelMeshData_View members.
 // @fnv 0x00442040
+// src: XBOX_DEBUG_PDB 0x00442040
 // pdb: QueuedFaceGenFile::~QueuedFaceGenFile | ModelLoader.obj | debug, object-file gap fill, medium
-FUN_00442040::~FUN_00442040()
+QueuedFaceGenFile_Class::~QueuedFaceGenFile_Class()
 {}
-}  // namespace fnv_00442040
+}  // namespace fnv_QueuedFaceGenFile
 
-namespace fnv_004431f0 {
+namespace fnv_Model_ScalarDtor {
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
@@ -4045,20 +4092,20 @@ struct DelStandIn
 // pdb: Model::`scalar deleting destructor' | ModelLoader.obj | debug, call graph (shared callers), high
 void* DelStandIn::Model_ScalarDtor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
-}  // namespace fnv_004431f0
+}  // namespace fnv_Model_ScalarDtor
 
-namespace fnv_00443240 {
+namespace fnv_KFModel_ScalarDtor {
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
@@ -4070,65 +4117,66 @@ struct DelStandIn
 // pdb: KFModel::`scalar deleting destructor' | ModelLoader.obj | debug, call graph, high
 void* DelStandIn::KFModel_ScalarDtor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
-}  // namespace fnv_00443240
+}  // namespace fnv_KFModel_ScalarDtor
 
-struct FUN_00449fd0
+struct std_vector_float_std_allocator_float_View
 {
-    FUN_00449fd0();
-    ~FUN_00449fd0();
+    std_vector_float_std_allocator_float_View();
+    ~std_vector_float_std_allocator_float_View();
     char pad[0x18];
 };
-struct FUN_00449610 : public FUN_00449fd0
+struct std_vector_float_std_allocator_float : public std_vector_float_std_allocator_float_View
 {
     void* p18;
     void* p1c;
-    FUN_00449610();
+    std_vector_float_std_allocator_float();
     void std_vector_float_std_allocator_float_clear();
 };
 
-// Initializes p18 and p1c to null, then calls FUN_0044a0a0.
+// Initializes p18 and p1c to null, then calls clear.
 // @fnv 0x00449610
 // pdb: FR2MatrixVTC<float>::FR2MatrixVTC<float> | ModelLoader.obj | debug, object-file run extension, low
-FUN_00449610::FUN_00449610()
+std_vector_float_std_allocator_float::std_vector_float_std_allocator_float()
 {
     p18 = 0;
     p1c = 0;
     std_vector_float_std_allocator_float_clear();
 }
 
-namespace fnv_00449fd0 {
-struct _ref_006815c0
+namespace fnv_vector_float_std_allocator_float {
+struct GetItem_ref_006815c0
 {
     void* p;
-    _ref_006815c0();
-    _ref_006815c0(const _ref_006815c0&);
+    GetItem_ref_006815c0();
+    GetItem_ref_006815c0(const GetItem_ref_006815c0&);
 };
-struct FUN_0065d3a0
+struct ConstructVectorWithAllocator_Class
 {
     void* data[4];
-    FUN_0065d3a0(_ref_006815c0 arg);
-    ~FUN_0065d3a0();
+    ConstructVectorWithAllocator_Class(GetItem_ref_006815c0 arg);
+    ~ConstructVectorWithAllocator_Class();
 };
-struct FUN_00449fd0 : public FUN_0065d3a0
+struct std_vector_float_std_allocator_float_View : public ConstructVectorWithAllocator_Class
 {
-    FUN_00449fd0();
+    std_vector_float_std_allocator_float_View();
     void InitializeElementStorage(int);
 };
 
-// Constructs the base with a default reference and initializes the object by calling FUN_0044a240 with 0.
+// Constructs the base with a default reference and initializes the object by calling InitializeElementStorage with 0.
 // @fnv 0x00449fd0
+// src: XBOX_DEBUG_PDB 0x00449fd0
 // pdb: std::vector<float,std::allocator<float> >::vector<float,std::allocator<float> > | ModelLoader.obj | debug, call graph, medium
-FUN_00449fd0::FUN_00449fd0() : FUN_0065d3a0(_ref_006815c0())
+std_vector_float_std_allocator_float_View::std_vector_float_std_allocator_float_View() : ConstructVectorWithAllocator_Class(GetItem_ref_006815c0())
 {
     InitializeElementStorage(0);
 }
-}  // namespace fnv_00449fd0
+}  // namespace fnv_vector_float_std_allocator_float
 
 struct ConstIterStandIn
 {
@@ -4148,9 +4196,9 @@ struct VecStandIn
     FaceGenImageView std_vector_float_std_allocator_float_erase(ConstIterStandIn, ConstIterStandIn);
     void std_vector_float_std_allocator_float_clear();
 };
-// Calls FUN_0044a1a0 with the results of _Doraise and CallWithSelf, discarding the returned iterator.
+// Calls std_vector_float_std_allocator_float_erase with the results of _Doraise and CallWithSelf, discarding the returned iterator.
 // @fnv 0x0044a0a0
-// src: COMMUNITY 0x0044a0a0
+// src: XBOX_DEBUG_PDB 0x0044a0a0
 // pdb: std::vector<float,std::allocator<float> >::clear | ModelLoader.obj | debug, call graph, high
 void VecStandIn::std_vector_float_std_allocator_float_clear()
 {
@@ -4191,24 +4239,25 @@ EraseRangeIterator IteratorRangeStorage::std_vector_float_std_allocator_float_er
     return r1;
 }
 
-namespace fnv_0043abf0 {
+namespace fnv_ConstructModel {
 void* __cdecl operator new(unsigned int);
 unsigned int __cdecl BSStringLength(char const*);
 
-struct FUN_0043abf0
+struct ConstructModel_Class
 {
     char* m_str;
     int m_iWordAt04;
     int m_8;
     NP m_ptr;
 
-    FUN_0043abf0(const char* apStr, void* apPtr);
+    ConstructModel_Class(const char* apStr, void* apPtr);
 };
 
 // @fnv 0x0043abf0
+// src: GUESS 0x0043abf0 (confidence: medium)
 // pdb: Model::Model | ModelLoader.obj | retail, object-file run extension, low
 // pdb params: apFilename, apStream, abPrepareObject, abFaceGenModel
-FUN_0043abf0::FUN_0043abf0(const char* apStr, void* apPtr) : m_ptr(0)
+ConstructModel_Class::ConstructModel_Class(const char* apStr, void* apPtr) : m_ptr(0)
 {
     unsigned int len = BSStringLength(apStr) + 1;
     m_str = new char[len];
@@ -4217,27 +4266,28 @@ FUN_0043abf0::FUN_0043abf0(const char* apStr, void* apPtr) : m_ptr(0)
     m_iWordAt04 = 0;
     m_8 = 0;
 }
-}  // namespace fnv_0043abf0
+}  // namespace fnv_ConstructModel
 
-namespace fnv_0043baf0 {
+namespace fnv_ConstructLoadedFile {
 void* __cdecl operator new(unsigned int);
 unsigned int __cdecl BSStringLength(const char*);
-struct FUN_0043baf0;
+struct ConstructLoadedFile_Class;
 
-struct FUN_0043baf0
+struct ConstructLoadedFile_Class
 {
     int field0;
     char* pName;
     int arg;
     char flag;
     char flag2;
-    FUN_0043baf0(const char*, int);
+    ConstructLoadedFile_Class(const char*, int);
 };
 // @fnv 0x0043baf0
+// src: GUESS 0x0043baf0 (confidence: medium)
 // pdb: LoadedFile::LoadedFile | ModelLoader.obj | retail, object-file run extension, low
 // pdb params: apFileName, apFile
 // pdb locals: ifileNameLength
-FUN_0043baf0::FUN_0043baf0(const char* name, int aiArg)
+ConstructLoadedFile_Class::ConstructLoadedFile_Class(const char* name, int aiArg)
 {
     unsigned int len;
     char* buf;
@@ -4250,68 +4300,70 @@ FUN_0043baf0::FUN_0043baf0(const char* name, int aiArg)
     flag2 = 0;
     field0 = 0;
 }
-}  // namespace fnv_0043baf0
+}  // namespace fnv_ConstructLoadedFile
 
-namespace fnv_0043bd10 {
+namespace fnv_ConstructQueuedTexture {
 bool __cdecl CleanPath(const char*, char*, unsigned int);
 
-struct FUN_0043bd10 : public QueuedFileEntry
+struct ConstructQueuedTexture_Class : public QueuedFileEntry
 {
     GO go;
     bool flag;
-    FUN_0043bd10(const char* apFileName, int aePriority);
-    virtual ~FUN_0043bd10();
+    ConstructQueuedTexture_Class(const char* apFileName, int aePriority);
+    virtual ~ConstructQueuedTexture_Class();
 };
 // @fnv 0x0043bd10
+// src: GUESS 0x0043bd10 (confidence: high)
 // pdb: QueuedTexture::QueuedTexture | ModelLoader.obj | debug, object-file run extension, low
 // pdb params: apFileName, aePriority
 // pdb locals: pstandardPath
-FUN_0043bd10::FUN_0043bd10(const char* apFileName, int aePriority) : QueuedFileEntry(aePriority), go(0)
+ConstructQueuedTexture_Class::ConstructQueuedTexture_Class(const char* apFileName, int aePriority) : QueuedFileEntry(aePriority), go(0)
 {
     char szStandardPath[260];
     flag = false;
     CleanPath(apFileName, szStandardPath, 260);
-    SetFileName_00c3cee0(szStandardPath);
+    QueuedFileEntry_SetFileName(szStandardPath);
     LookupFileEntryByArchive(1);
 }
-}  // namespace fnv_0043bd10
+}  // namespace fnv_ConstructQueuedTexture
 
-namespace fnv_0043be60 {
+namespace fnv_QueuedTexture {
 struct GeometryRelatedType;
 
-struct FUN_0043be60 : public QueuedFileEntry
+struct QueuedTexture_View : public QueuedFileEntry
 {
     GO go;
     char flag;
-    FUN_0043be60(GeometryRelatedType*, int);
+    QueuedTexture_View(GeometryRelatedType*, int);
 };
 // @fnv 0x0043be60
+// src: XBOX_DEBUG_PDB 0x0043be60
 // pdb: QueuedTexture::QueuedTexture | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: apFileEntry, aePriority
-FUN_0043be60::FUN_0043be60(GeometryRelatedType* shader, int arg) : QueuedFileEntry(arg), go(0)
+QueuedTexture_View::QueuedTexture_View(GeometryRelatedType* shader, int arg) : QueuedFileEntry(arg), go(0)
 {
     flag = 0;
     SetFileEntry(reinterpret_cast<::BSFileEntry*>(shader));
 }
-}  // namespace fnv_0043be60
+}  // namespace fnv_QueuedTexture
 
-namespace fnv_0043c6e0 {
+namespace fnv_QueuedModel {
 // Use the model pointer so exception unwinding releases Model, not NiAVObject.
-extern int DAT_01016890;
+extern int QueuedModel_vtable;
 
-struct FUN_0043c7d0_shell
+struct SetAddRefCount_Class
 {
     void QueuedModel_SetAddRefCount(unsigned char);
 };
 
-struct FUN_0043c7a0_arg
+struct QueuedModel_arg
 {
     unsigned char b;
 };
 
-void __fastcall QueuedModel_SetPrepareAfterLoad(char*, FUN_0043c7a0_arg);
+void __fastcall QueuedModel_SetPrepareAfterLoad(char*, QueuedModel_arg);
 
-struct FUN_0043c6e0 : QueuedFileEntry
+struct QueuedModel_View : QueuedFileEntry
 {
     NiPointer<Model> m_go;
     int m_34;
@@ -4319,41 +4371,42 @@ struct FUN_0043c6e0 : QueuedFileEntry
     char m_3c;
     float m_40;
 
-    FUN_0043c6e0(const char* apFileName, int aePriority, int aeLODFadeMult, FUN_0043c7a0_arg abPrepareAfterLoad, unsigned char bAddRefCount);
-    virtual ~FUN_0043c6e0();
+    QueuedModel_View(const char* apFileName, int aePriority, int aeLODFadeMult, QueuedModel_arg abPrepareAfterLoad, unsigned char bAddRefCount);
+    virtual ~QueuedModel_View();
 };
 
 // @fnv 0x0043c6e0
+// src: XBOX_DEBUG_PDB 0x0043c6e0
 // pdb: QueuedModel::QueuedModel | ModelLoader.obj | debug, call graph (shared callers), high
 // pdb params: apFileName, aePriority, aeLODFadeMult, abPrepareAfterLoad, bAddRefCount
-FUN_0043c6e0::FUN_0043c6e0(const char* apFileName, int aePriority, int aeLODFadeMult, FUN_0043c7a0_arg abPrepareAfterLoad, unsigned char bAddRefCount) : QueuedFileEntry(aePriority), m_go(0)
+QueuedModel_View::QueuedModel_View(const char* apFileName, int aePriority, int aeLODFadeMult, QueuedModel_arg abPrepareAfterLoad, unsigned char bAddRefCount) : QueuedFileEntry(aePriority), m_go(0)
 {
     m_34 = 0;
     m_38 = aeLODFadeMult;
     m_3c = 0;
-    SetFileName_00c3cee0(apFileName);
+    QueuedFileEntry_SetFileName(apFileName);
     LookupFileEntryByArchive(0);
     QueuedModel_SetPrepareAfterLoad((char*)this, abPrepareAfterLoad);
-    ((FUN_0043c7d0_shell*)this)->QueuedModel_SetAddRefCount(bAddRefCount);
+    ((SetAddRefCount_Class*)this)->QueuedModel_SetAddRefCount(bAddRefCount);
     m_40 = 0.0f;
 }
-}  // namespace fnv_0043c6e0
+}  // namespace fnv_QueuedModel
 
-namespace fnv_0043c890 {
+namespace fnv_QueuedModel_0043c890 {
 // Use the model pointer so exception unwinding releases Model, not NiAVObject.
-extern int DAT_01016890;
+extern int QueuedModel_vtable;
 
-struct FUN_0043c7d0_shell
+struct SetAddRefCount_Class
 {
     void QueuedModel_SetAddRefCount(unsigned char);
 };
 
-struct FUN_0043c7a0_arg
+struct QueuedModel_arg
 {
     unsigned char b;
 };
 
-void __fastcall QueuedModel_SetPrepareAfterLoad(char*, FUN_0043c7a0_arg);
+void __fastcall QueuedModel_SetPrepareAfterLoad(char*, QueuedModel_arg);
 
 struct QueuedModelParam
 {
@@ -4365,7 +4418,7 @@ struct QueuedModelParam
     virtual const char* vfn5();
 };
 
-struct FUN_0043c890 : QueuedFileEntry
+struct QueuedModel_Class_0043c890 : QueuedFileEntry
 {
     NiPointer<Model> m_go;
     QueuedModelParam* m_34;
@@ -4373,85 +4426,88 @@ struct FUN_0043c890 : QueuedFileEntry
     char m_3c;
     float m_40;
 
-    FUN_0043c890(QueuedModelParam* apModel, int aePriority, int aeLODFadeMult, FUN_0043c7a0_arg abPrepareAfterLoad, unsigned char bAddRefCount);
-    virtual ~FUN_0043c890();
+    QueuedModel_Class_0043c890(QueuedModelParam* apModel, int aePriority, int aeLODFadeMult, QueuedModel_arg abPrepareAfterLoad, unsigned char bAddRefCount);
+    virtual ~QueuedModel_Class_0043c890();
 };
 
 // @fnv 0x0043c890
+// src: XBOX_DEBUG_PDB 0x0043c890
 // pdb: QueuedModel::QueuedModel | ModelLoader.obj | debug, call graph (shared callers), high
 // pdb params: apModel, aePriority, aeLODFadeMult, abPrepareAfterLoad, bAddRefCount
-FUN_0043c890::FUN_0043c890(QueuedModelParam* apModel, int aePriority, int aeLODFadeMult, FUN_0043c7a0_arg abPrepareAfterLoad,
+QueuedModel_Class_0043c890::QueuedModel_Class_0043c890(QueuedModelParam* apModel, int aePriority, int aeLODFadeMult, QueuedModel_arg abPrepareAfterLoad,
                            unsigned char bAddRefCount)
     : QueuedFileEntry(aePriority), m_go(0)
 {
     m_34 = apModel;
     m_38 = aeLODFadeMult;
     m_3c = 0;
-    SetFileName_00c3cee0(apModel->vfn5());
+    QueuedFileEntry_SetFileName(apModel->vfn5());
     LookupFileEntryByArchive(0);
     QueuedModel_SetPrepareAfterLoad((char*)this, abPrepareAfterLoad);
-    ((FUN_0043c7d0_shell*)this)->QueuedModel_SetAddRefCount(bAddRefCount);
+    ((SetAddRefCount_Class*)this)->QueuedModel_SetAddRefCount(bAddRefCount);
     m_40 = 0.0f;
 }
-}  // namespace fnv_0043c890
+}  // namespace fnv_QueuedModel_0043c890
 
-namespace fnv_0043e0f0 {
-extern int _data_011c16bc;
-struct FUN_0044afe0
+namespace fnv_QueuedKF {
+extern int g_uiSharedDword;
+struct NiPointer_KFModel_View
 {
     int v;
-    FUN_0044afe0(int);
-    ~FUN_0044afe0();
+    NiPointer_KFModel_View(int);
+    ~NiPointer_KFModel_View();
 };
 
-struct FUN_0043e0f0 : public QueuedFileEntry
+struct QueuedKF_View : public QueuedFileEntry
 {
-    FUN_0044afe0 m;
+    NiPointer_KFModel_View m;
     bool flag;
-    FUN_0043e0f0(const char* apFileName, int aePriority);
+    QueuedKF_View(const char* apFileName, int aePriority);
 };
 
 // @fnv 0x0043e0f0
+// src: XBOX_RETAIL_PDB 0x0043e0f0
 // pdb: QueuedKF::QueuedKF | ModelLoader.obj | retail, call graph, high
 // pdb params: apFileName, aePriority
-FUN_0043e0f0::FUN_0043e0f0(const char* apFileName, int aePriority) : QueuedFileEntry(aePriority), m(0)
+QueuedKF_View::QueuedKF_View(const char* apFileName, int aePriority) : QueuedFileEntry(aePriority), m(0)
 {
     flag = false;
-    SetFileName_00c3cee0(apFileName);
+    QueuedFileEntry_SetFileName(apFileName);
     LookupFileEntryByArchive(0);
 }
-}  // namespace fnv_0043e0f0
+}  // namespace fnv_QueuedKF
 
-namespace fnv_0043e210 {
-extern int _data_011c16bc;
+namespace fnv_ConstructQueuedKF {
+extern int g_uiSharedDword;
 void __fastcall SetFieldCToFive(char*);
-struct FUN_0044afe0
+struct NiPointer_KFModel_View
 {
     int v;
-    FUN_0044afe0(int);
-    ~FUN_0044afe0();
+    NiPointer_KFModel_View(int);
+    ~NiPointer_KFModel_View();
 };
 
-struct FUN_0043e210 : public QueuedFileEntry
+struct ConstructQueuedKF_Class : public QueuedFileEntry
 {
-    FUN_0044afe0 m;
+    NiPointer_KFModel_View m;
     bool flag;
-    FUN_0043e210(KFModel* apKF, int aePriority);
+    ConstructQueuedKF_Class(KFModel* apKF, int aePriority);
 };
 
 // Initializes the base with aePriority, clears m and flag, stores apKF into m, then calls SetFieldCToFive on this.
 // @fnv 0x0043e210
+// src: GUESS 0x0043e210 (confidence: high)
 // pdb: QueuedKF::QueuedKF | ModelLoader.obj | debug, object-file run extension, low
 // pdb params: apKFModel, aePriority
-FUN_0043e210::FUN_0043e210(KFModel* apKF, int aePriority) : QueuedFileEntry(aePriority), m(0)
+ConstructQueuedKF_Class::ConstructQueuedKF_Class(KFModel* apKF, int aePriority) : QueuedFileEntry(aePriority), m(0)
 {
     flag = false;
     ((NiPointer<KFModel>*)&m)->operator=(apKF);
     SetFieldCToFive((char*)this);
 }
-}  // namespace fnv_0043e210
+}  // namespace fnv_ConstructQueuedKF
 
-namespace fnv_0043eaf0 {
+namespace fnv_QueuedHead {
 struct QueuedFileBase
 {
     char pad[0x24];
@@ -4460,20 +4516,21 @@ struct QueuedFileBase
     virtual void vf();
 };
 
-struct FUN_0043eaf0 : public QueuedFileBase
+struct QueuedHead_View : public QueuedFileBase
 {
     int owner;
     GO spA;
     GO spB;
-    FUN_0043eaf0(int, int);
+    QueuedHead_View(int, int);
 };
 // Constructs a QueuedFileBase from b, stores a in owner, and default-constructs spA and spB with 0.
 // @fnv 0x0043eaf0
+// src: XBOX_DEBUG_PDB 0x0043eaf0
 // pdb: QueuedHead::QueuedHead | ModelLoader.obj | debug, call graph, high
 // pdb params: apNPC, aePriority
-FUN_0043eaf0::FUN_0043eaf0(int apNPC, int aePriority) : QueuedFileBase(aePriority), owner(apNPC), spA(0), spB(0)
+QueuedHead_View::QueuedHead_View(int apNPC, int aePriority) : QueuedFileBase(aePriority), owner(apNPC), spA(0), spB(0)
 {}
-}  // namespace fnv_0043eaf0
+}  // namespace fnv_QueuedHead
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -4482,7 +4539,7 @@ class BSFaceGenNiNode;
 class NiCullingProcess;
 class NiObject;
 class NiUpdateData;
-namespace fnv_0043ecb0 {
+namespace fnv_Run_0043ecb0 {
 
 struct IncompleteStruct;
 struct ReactionInfo;
@@ -4494,13 +4551,13 @@ struct blob48
 };
 
 typedef char _sizecheck_AutoMemContext[sizeof(AutoMemContext) == 4 ? 1 : -1];
-struct FUN_0043ecb0_shell : public QueuedHead
+struct Run_Class_0043ecb0 : public QueuedHead
 {
     void QueuedHead_Run();
 };
 
-int __fastcall GetHavokWorldObjectCountInSceneGraph_0084e3a0(const void*);
-void* __fastcall FUN_00726070(void*);
+int __fastcall GetFormID_0084e3a0_2(const void*);
+void* __fastcall BSstrcat_00726070(void*);
 void __cdecl BSFaceGenManager_LockFaceGenAccess();
 void __cdecl BSFaceGenManager_UnlockFaceGenAccess();
 
@@ -4512,10 +4569,10 @@ struct HeadLayout
     NP biped;
 };
 // @fnv 0x0043ecb0
-// src: XBOX_PDB 0x0043ecb0
+// src: XBOX_RETAIL_PDB 0x0043ecb0
 // pdb: QueuedHead::Run | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext, pskinnedNode, pbipedNode, prace
-void FUN_0043ecb0_shell::QueuedHead_Run()
+void Run_Class_0043ecb0::QueuedHead_Run()
 {
     BSFaceGenManager_LockFaceGenAccess();
     AutoMemHelper tempMemContext(0x37, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0x5f9);
@@ -4526,68 +4583,69 @@ void FUN_0043ecb0_shell::QueuedHead_Run()
     ((HeadLayout*)this)->npc->InitHead(&pskinnedNode, &pbipedNode3);
     ((HeadLayout*)this)->skinned = (void*)pskinnedNode;
     ((HeadLayout*)this)->biped = (void*)pbipedNode3;
-    if (GetHavokWorldObjectCountInSceneGraph_0084e3a0(((HeadLayout*)this)->npc) == 7)
+    if (GetFormID_0084e3a0_2(((HeadLayout*)this)->npc) == 7)
     {
-        TESRace* prace = (TESRace*)FUN_00726070((char*)((HeadLayout*)this)->npc + 0x10c);
+        TESRace* prace = (TESRace*)BSstrcat_00726070((char*)((HeadLayout*)this)->npc + 0x10c);
         prace->ClearFaceGenUndo();
     }
     BSFaceGenManager_UnlockFaceGenAccess();
 }
-}  // namespace fnv_0043ecb0
+}  // namespace fnv_Run_0043ecb0
 
 typedef char _sizecheck_AutoMemContext[sizeof(AutoMemContext) == 4 ? 1 : -1];
-struct FUN_00441ba0_shell : public QueuedPlayer
+struct QueuedPlayer_View : public QueuedPlayer
 {
     void QueuedPlayer_QueueModels();
 };
 
 struct PC7d
 {
-    void LoadIdleAnimations(IO_TASK_PRIORITY, FUN_00441ba0_shell*);
+    void LoadIdleAnimations(IO_TASK_PRIORITY, QueuedPlayer_View*);
 };
 extern PC7d* g_thePlayer;
-extern int _data_011c16bc;
+extern int g_uiSharedDword;
 
-struct Q441560
+struct QueuedCharacter_Q
 {
     void LoadBipedModel();
 };
 
 // @fnv 0x00441ba0
-// src: XBOX_PDB 0x00441ba0
+// src: XBOX_RETAIL_PDB 0x00441ba0
 // pdb: QueuedPlayer::QueueModels | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext
-void FUN_00441ba0_shell::QueuedPlayer_QueueModels()
+void QueuedPlayer_View::QueuedPlayer_QueueModels()
 {
     AutoMemHelper tempMemContext(*(int*)((char*)this + 0x18), true,
                                  "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0x94e);
     g_thePlayer->LoadIdleAnimations(((IOTask*)this)->IOTask_GetIOTaskPriority(), this);
-    ((Q441560*)this)->LoadBipedModel();
+    ((QueuedCharacter_Q*)this)->LoadBipedModel();
 }
 
-namespace fnv_00441d80 {
-extern int _data_011c16bc;
+namespace fnv_QueuedFileLoad_00441d80 {
+extern int g_uiSharedDword;
 void __fastcall SetFieldCToFive(char*);
 
-struct FUN_00441d80 : public QueuedFileEntry
+struct QueuedFileLoad_Class_00441d80 : public QueuedFileEntry
 {
     NiPointer<LoadedFile> m_pLoadedFile;
     int m_iLoadPriority;
-    FUN_00441d80(LoadedFile* apFile, int aePriority);
+    QueuedFileLoad_Class_00441d80(LoadedFile* apFile, int aePriority);
 };
 
 // @fnv 0x00441d80
+// src: XBOX_DEBUG_PDB 0x00441d80
 // pdb: QueuedFileLoad::QueuedFileLoad | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: apLoadedFile, aePriority
-FUN_00441d80::FUN_00441d80(LoadedFile* apFile, int aePriority) : QueuedFileEntry(aePriority), m_pLoadedFile(0)
+QueuedFileLoad_Class_00441d80::QueuedFileLoad_Class_00441d80(LoadedFile* apFile, int aePriority) : QueuedFileEntry(aePriority), m_pLoadedFile(0)
 {
     m_iLoadPriority = 3;
     m_pLoadedFile = apFile;
     SetFieldCToFive((char*)this);
 }
-}  // namespace fnv_00441d80
+}  // namespace fnv_QueuedFileLoad_00441d80
 
-namespace fnv_00441f80 {
+namespace fnv_ConstructQueuedFaceGenFile {
 struct QueuedFileLoadBase
 {
     char pad[0x34];
@@ -4603,21 +4661,22 @@ struct MeshPtr
 };
 // Retained: QueuedFaceGenFile.h lacks the file-name/priority/index constructor
 // and uses byte arrays instead of the owning object/mesh members.
-struct FUN_00441f80 : public QueuedFileLoadBase
+struct QueuedFaceGenFile_View : public QueuedFileLoadBase
 {
     GO m_kObject;
     MeshPtr m_pMesh;
-    FUN_00441f80(int, int, int);
+    QueuedFaceGenFile_View(int, int, int);
 };
 // Constructs a QueuedFileLoadBase with the given arguments and initialises its two member objects to zero.
 // @fnv 0x00441f80
+// src: GUESS 0x00441f80 (confidence: medium)
 // pdb: QueuedFaceGenFile::~QueuedFaceGenFile | ModelLoader.obj | retail, object-file run extension, low
 // pdb note: debug build links it to QueuedFaceGenFile::QueuedFaceGenFile
-FUN_00441f80::FUN_00441f80(int a, int b, int c) : QueuedFileLoadBase(a, b, c), m_kObject(0), m_pMesh(0)
+QueuedFaceGenFile_View::QueuedFaceGenFile_View(int a, int b, int c) : QueuedFileLoadBase(a, b, c), m_kObject(0), m_pMesh(0)
 {}
-}  // namespace fnv_00441f80
+}  // namespace fnv_ConstructQueuedFaceGenFile
 
-extern int DAT_01016e50;
+extern int BackgroundCloneThread_vtable;
 
 void* __cdecl operator new(unsigned int);
 
@@ -4625,6 +4684,7 @@ void* __cdecl operator new(unsigned int);
 
 // Constructs a BackgroundCloneThread task manager thread, initializing its state and allocating a lock-free queue sized by aiMaxThreads.
 // @fnv 0x004421d0
+// src: XBOX_RETAIL_PDB 0x004421d0
 // pdb: BackgroundCloneThread::BackgroundCloneThread | ModelLoader.obj | retail, string-set bridge, high
 // pdb params: aiMaxThreads
 BackgroundCloneThread::BackgroundCloneThread(unsigned int aiMaxThreads) : BSTaskThread(3, "BackgroundCloneThread")
@@ -4634,7 +4694,7 @@ BackgroundCloneThread::BackgroundCloneThread(unsigned int aiMaxThreads) : BSTask
     pCloneReferencesQueue = (Q449*)new LockFreeQueue<NiPointer<QueuedReference> >(aiMaxThreads, 8);
 }
 
-extern int _data_011c16bc;
+extern int g_uiSharedDword;
 struct QueueObj
 {
     int state;
@@ -4643,13 +4703,13 @@ struct QueueObj
 };
 struct QueueModelHolder
 {
-    void ModelLoader_QueueModel_00443dc0(int, QueueObj*, int, int, int, bool, bool, bool, float);
+    void QueueModel(int, QueueObj*, int, int, int, bool, bool, bool, float);
     void ModelLoader_QueueModel(int apModel, int aePriority, int apParent, int aeLODFadeMult, bool abPrepareAfterLoad, bool abAddRefCount, bool abFaceGenModel);
 };
 
-// Constructs a QueueObj with state 0 and forwards it with the model and flags to FUN_00443dc0 using a zero float.
+// Constructs a QueueObj with state 0 and forwards it with the model and flags to QueueModel using a zero float.
 // @fnv 0x00443d30
-// src: XBOX_PDB 0x00443d30
+// src: XBOX_RETAIL_PDB 0x00443d30
 // pdb: ModelLoader::QueueModel | ModelLoader.obj | retail, call graph (shared callers), high
 // pdb params: apModel, aePriority, apParent, aeLODFadeMult, abPrepareAfterLoad, abAddRefCount, abFaceGenModel
 // pdb locals: spqueuedModel
@@ -4657,14 +4717,14 @@ void QueueModelHolder::ModelLoader_QueueModel(int apModel, int aePriority, int a
                                     bool abFaceGenModel)
 {
     QueueObj spqueuedModel(0);
-    ModelLoader_QueueModel_00443dc0(apModel, &spqueuedModel, aePriority, apParent, aeLODFadeMult, abPrepareAfterLoad, abAddRefCount, abFaceGenModel, 0.0f);
+    QueueModel(apModel, &spqueuedModel, aePriority, apParent, aeLODFadeMult, abPrepareAfterLoad, abAddRefCount, abFaceGenModel, 0.0f);
 }
 
 class MagicItem;
 class TESEffectShader;
 class TESObjectLIGH;
 class TESSound;
-namespace fnv_00444f10 {
+namespace fnv_QueueMagicItem {
 
 struct blob8
 {
@@ -4682,33 +4742,33 @@ typedef char _sizecheck_TESDescription[sizeof(TESDescription) == 8 ? 1 : -1];
 typedef char _sizecheck_EffectSetting[sizeof(EffectSetting) == 176 ? 1 : -1];
 #endif
 #line 4641
-struct FUN_00444f10_shell : public ModelLoader
+struct QueueMagicItem_Class : public ModelLoader
 {
     void ModelLoader_QueueMagicItem(MagicItem*, EffectSetting*, int);
 };
 
-struct GlobalObject_00528cb0Ptr
+struct SetObjectAndAddReference_GlobalObject_Ptr
 {
-    GlobalObject_00528cb0Ptr(QueuedMagicItem*);
-    ~GlobalObject_00528cb0Ptr();
+    SetObjectAndAddReference_GlobalObject_Ptr(QueuedMagicItem*);
+    ~SetObjectAndAddReference_GlobalObject_Ptr();
     operator QueuedMagicItem*() const;
     QueuedMagicItem* p;
 };
 
 // @fnv 0x00444f10
-// src: COMMUNITY 0x00444f10
+// src: XBOX_RETAIL_PDB 0x00444f10
 // pdb: ModelLoader::QueueMagicItem | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apMagicItem, apAVEffectSetting, aePriority
 // pdb locals: spqueuedMagicItem
-void FUN_00444f10_shell::ModelLoader_QueueMagicItem(MagicItem* apMagicItem, EffectSetting* apAVEffectSetting, int aePriority)
+void QueueMagicItem_Class::ModelLoader_QueueMagicItem(MagicItem* apMagicItem, EffectSetting* apAVEffectSetting, int aePriority)
 {
     if (!apMagicItem || !apAVEffectSetting)
         return;
-    GlobalObject_00528cb0Ptr spqueuedMagicItem(
+    SetObjectAndAddReference_GlobalObject_Ptr spqueuedMagicItem(
         new QueuedMagicItem(reinterpret_cast<::MagicItem*>(apMagicItem), apAVEffectSetting, (IO_TASK_PRIORITY)aePriority));
     ((QueuedMagicItem*)spqueuedMagicItem)->DispatchToManager();
 }
-}  // namespace fnv_00444f10
+}  // namespace fnv_QueueMagicItem
 
 struct PackedRecordData;
 
@@ -4774,7 +4834,7 @@ typedef char _sizecheck_ActorValueOwner[sizeof(ActorValueOwner) == 4 ? 1 : -1];
 typedef char _sizecheck_TESRaceForm[sizeof(TESRaceForm) == 8 ? 1 : -1];
 #endif
 #line 4701
-struct FUN_00444fe0_shell : public ModelLoader
+struct QueueHead_Class : public ModelLoader
 {
     void ModelLoader_QueueHead(TESNPC*, void*, int, QueuedFile*);
 };
@@ -4807,11 +4867,11 @@ struct QHeadPtrDest
 };
 // Creates a QHeadLocal for apNPC at aePriority, sets its parent to apParent, runs its vfn_20, and assigns it into aspQueuedHead.
 // @fnv 0x00444fe0
-// src: XBOX_PDB 0x00444fe0
+// src: XBOX_RETAIL_PDB 0x00444fe0
 // pdb: ModelLoader::QueueHead | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apNPC, aspQueuedHead, aePriority, apParent
 // pdb locals: spqueuedHead
-void FUN_00444fe0_shell::ModelLoader_QueueHead(TESNPC* apNPC, void* aspQueuedHead, int aePriority, QueuedFile* apParent)
+void QueueHead_Class::ModelLoader_QueueHead(TESNPC* apNPC, void* aspQueuedHead, int aePriority, QueuedFile* apParent)
 {
     QHeadPtr spqueuedHead(new QHeadLocal(apNPC, aePriority));
     ((QHeadLocal*)spqueuedHead)->SetParent(apParent);
@@ -4850,7 +4910,7 @@ struct IdleMap
     virtual void v3();
     virtual bool Insert(void*, QIdlePtr*, int);
 };
-struct FUN_00445200_holder : public ModelLoader
+struct QueueAnimIdle_holder : public ModelLoader
 {
     void* a;
     void* b;
@@ -4865,7 +4925,7 @@ struct FUN_00445200_holder : public ModelLoader
 // pdb: ModelLoader::QueueAnimIdle | ModelLoader.obj | retail, object-file run extension, high
 // pdb params: apFilename, apAnimIdle, aePriority, apQueuedForRef
 // pdb locals: spqueuedAnimIdle
-void* FUN_00445200_holder::ModelLoader_QueueAnimIdle(void* apFilename, void* apAnimIdle, int aePriority, void* apQueuedForRef)
+void* QueueAnimIdle_holder::ModelLoader_QueueAnimIdle(void* apFilename, void* apAnimIdle, int aePriority, void* apQueuedForRef)
 {
     QIdlePtr spqueuedIdle(new QIdle(apFilename, aePriority, apAnimIdle, apQueuedForRef));
     if (m_pQueuedAnimIdleMap->Insert(apAnimIdle, &spqueuedIdle, 0))
@@ -4877,7 +4937,7 @@ void* FUN_00445200_holder::ModelLoader_QueueAnimIdle(void* apFilename, void* apA
 
 class NiControllerSequence;
 class TESAnimGroup;
-namespace fnv_004471c0 {
+namespace fnv_LoadKF {
 struct KFModel
 {
     void InitSequence(char*);
@@ -4907,7 +4967,7 @@ struct KFModel
 typedef char _sizecheck_KFModel[sizeof(KFModel) == 28 ? 1 : -1];
 #endif
 #line 4830
-struct FUN_004471c0_shell : public ModelLoader
+struct LoadKF_Class : public ModelLoader
 {
     KFModel* LoadKFModel(char*);
 };
@@ -4927,10 +4987,11 @@ struct KFMap
 };
 int __fastcall KFModel_GetRefCount(KFModel*);
 // @fnv 0x004471c0
+// src: XBOX_RETAIL_PDB 0x004471c0
 // pdb: ModelLoader::LoadKF | ModelLoader.obj | retail, string-set bridge, high
 // pdb params: apFilename
 // pdb locals: pkfModel, tempAutoEvent, queuedKF
-KFModel* FUN_004471c0_shell::LoadKFModel(char* apFilename)
+KFModel* LoadKF_Class::LoadKFModel(char* apFilename)
 {
     Flt autoEvent3;
     KFModel* pkfModel2 = 0;
@@ -4950,9 +5011,9 @@ KFModel* FUN_004471c0_shell::LoadKFModel(char* apFilename)
         ((QueuedChildren*)pkfModel2)->AddFinishedChild();
     return pkfModel2;
 }
-}  // namespace fnv_004471c0
+}  // namespace fnv_LoadKF
 
-struct FUN_00447850_shell : public ModelLoader
+struct CopyFilenameList_Class : public ModelLoader
 {
     void* ModelLoader_CopyFilenameList(void*, void*);
 };
@@ -4963,16 +5024,16 @@ struct StrList
 {
     StrList();
     void AddHead(char**);
-    const char** FUN_006815c0();
-    StrList* FUN_00726070();
+    const char** GetItem_Class_006815c0();
+    StrList* BSstrcat_00726070();
     int pad[2];
 };
 // @fnv 0x00447850
-// src: COMMUNITY 0x00447850
+// src: XBOX_RETAIL_PDB 0x00447850
 // pdb: ModelLoader::CopyFilenameList | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apList, apDestList
 // pdb locals: plist, pbaseList, ptmpFilename, ifilenameLen, pfilename
-void* FUN_00447850_shell::ModelLoader_CopyFilenameList(void* apList, void* apDestList)
+void* CopyFilenameList_Class::ModelLoader_CopyFilenameList(void* apList, void* apDestList)
 {
     StrList* pList = (StrList*)apList;
     StrList* pBaseList = (StrList*)apDestList;
@@ -4980,25 +5041,25 @@ void* FUN_00447850_shell::ModelLoader_CopyFilenameList(void* apList, void* apDes
         pBaseList = new StrList;
     while (pList)
     {
-        const char* pfilename = *pList->FUN_006815c0();
+        const char* pfilename = *pList->GetItem_Class_006815c0();
         int ifilenameLen = BSStringLength(pfilename) + 1;
         char* ptmpFilename = new char[ifilenameLen];
         TaskQueueInterface::CopyStringToBuffer(ptmpFilename, ifilenameLen, pfilename);
         pBaseList->AddHead(&ptmpFilename);
-        pList = pList->FUN_00726070();
+        pList = pList->BSstrcat_00726070();
     }
     return pBaseList;
 }
 
-namespace fnv_00448c10 {
+namespace fnv_ReleaseAllObjects {
 struct Flt
 {
     operator unsigned int() const;
 };
-struct GlobalObject_00528cb0 : public Flt
+struct ImageSpaceManager_GlobalObject : public Flt
 {
-    GlobalObject_00528cb0(int);
-    ~GlobalObject_00528cb0();
+    ImageSpaceManager_GlobalObject(int);
+    ~ImageSpaceManager_GlobalObject();
     void* pObj;
 };
 struct Obj
@@ -5011,11 +5072,11 @@ struct Obj
     virtual void Release();
 };
 
-// Iterates the container at self+0x1c via FUN_00449280, calling Release on each object until the iterator is empty, then returns true.
+// Iterates the container at self+0x1c via LockFreeQueue_NiPointer_IOTask_Pop, calling Release on each object until the iterator is empty, then returns true.
 // @fnv 0x00448c10
 bool __fastcall ReleaseAllObjects(char* self)
 {
-    GlobalObject_00528cb0 iter(0);
+    ImageSpaceManager_GlobalObject iter(0);
     ((Q449*)*(void**)(self + 0x1c))->LockFreeQueue_NiPointer_IOTask_Pop(&iter);
     while (iter)
     {
@@ -5024,20 +5085,20 @@ bool __fastcall ReleaseAllObjects(char* self)
     }
     return true;
 }
-}  // namespace fnv_00448c10
+}  // namespace fnv_ReleaseAllObjects
 
-namespace fnv_00448ed0 {
+namespace fnv_AddQueuedTextureToMap {
 typedef char _sizecheck_BSFileEntry[sizeof(BSFileEntry) == 16 ? 1 : -1];
-struct FUN_00448ed0_shell : public ModelLoader
+struct AddQueuedTextureToMap_Class : public ModelLoader
 {
     bool InsertQueuedTexture(BSFileEntry*, QueuedTexture*);
 };
 
-struct GlobalObject_00528cb0
+struct ImageSpaceManager_GlobalObject
 {
     int value;
-    GlobalObject_00528cb0(int);
-    ~GlobalObject_00528cb0();
+    ImageSpaceManager_GlobalObject(int);
+    ~ImageSpaceManager_GlobalObject();
 };
 struct QueuedTextureMapStandIn
 {
@@ -5045,33 +5106,34 @@ struct QueuedTextureMapStandIn
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual bool Insert(BSFileEntry*, GlobalObject_00528cb0*, int);
+    virtual bool Insert(BSFileEntry*, ImageSpaceManager_GlobalObject*, int);
 };
-// Wraps apQueuedTexture in a GlobalObject_00528cb0 and inserts apFileEntry with it into the map at this+0x20, returning the insert result.
+// Wraps apQueuedTexture in a ImageSpaceManager_GlobalObject and inserts apFileEntry with it into the map at this+0x20, returning the insert result.
 // @fnv 0x00448ed0
+// src: XBOX_DEBUG_PDB 0x00448ed0
 // pdb: ModelLoader::AddQueuedTextureToMap | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: apFileEntry, apQueuedTexture
 // pdb locals: bresult
-bool FUN_00448ed0_shell::InsertQueuedTexture(BSFileEntry* apFileEntry, QueuedTexture* apQueuedTexture)
+bool AddQueuedTextureToMap_Class::InsertQueuedTexture(BSFileEntry* apFileEntry, QueuedTexture* apQueuedTexture)
 {
     bool bresult;
     {
-        GlobalObject_00528cb0 obj((int)apQueuedTexture);
+        ImageSpaceManager_GlobalObject obj((int)apQueuedTexture);
         bresult = (*(QueuedTextureMapStandIn**)((char*)this + 0x20))->Insert(apFileEntry, &obj, 0);
     }
     return bresult;
 }
-}  // namespace fnv_00448ed0
+}  // namespace fnv_AddQueuedTextureToMap
 
-namespace fnv_00448f80 {
+namespace fnv_GetQueuedTextureFromMap {
 struct Flt
 {
     operator unsigned int() const;
 };
-struct GlobalObject_00528cb0 : public Flt
+struct ImageSpaceManager_GlobalObject : public Flt
 {
-    GlobalObject_00528cb0(int);
-    ~GlobalObject_00528cb0();
+    ImageSpaceManager_GlobalObject(int);
+    ~ImageSpaceManager_GlobalObject();
     void* pObj;
 };
 struct Target
@@ -5088,24 +5150,24 @@ struct Holder
 };
 
 // @fnv 0x00448f80
-// src: COMMUNITY 0x00448f80
+// src: XBOX_RETAIL_PDB 0x00448f80
 // pdb: ModelLoader::GetQueuedTextureFromMap | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apFileEntry
 // pdb locals: sptexture
 unsigned int Holder::ModelLoader_GetQueuedTextureFromMap(void* apFileEntry)
 {
-    GlobalObject_00528cb0 iter(0);
+    ImageSpaceManager_GlobalObject iter(0);
     if (pTarget->Test(apFileEntry, &iter))
     {
         return iter;
     }
     return 0;
 }
-}  // namespace fnv_00448f80
+}  // namespace fnv_GetQueuedTextureFromMap
 
 struct VecAllocBase
 {
-    int* ForwardCall_0044abd0(unsigned int);
+    int* allocate(unsigned int);
 };
 void __cdecl ThrowVectorTooLong();
 struct VecAlloc
@@ -5139,7 +5201,7 @@ bool VecAlloc::InitializeElementStorage(unsigned int n)
         }
         else
         {
-            pBegin = ((VecAllocBase*)((char*)this + 8))->ForwardCall_0044abd0(n);
+            pBegin = ((VecAllocBase*)((char*)this + 8))->allocate(n);
             pCur = pBegin;
             pEnd = pBegin + n;
         }
@@ -5147,7 +5209,7 @@ bool VecAlloc::InitializeElementStorage(unsigned int n)
     return true;
 }
 
-namespace fnv_006502f0 {
+namespace fnv_GetAt {
 
 struct Flt
 {
@@ -5167,7 +5229,7 @@ struct TESObjectREFR_GetFlags_Helper
 };
 struct FlagSink
 {
-    void ProcessAndReturnValue_0044b300(unsigned int);
+    void AssignFaceGenMeshData(unsigned int);
 };
 void __cdecl BSFaceGenManager_LockFaceGenAccess();
 void __cdecl BSFaceGenManager_UnlockFaceGenAccess();
@@ -5180,6 +5242,7 @@ struct GetAtArgs
 
 // Looks up args.apcKey in the map at self+4, stores the found entry's model pointer and passes its flags to args.out, returning whether the lookup succeeded.
 // @fnv 0x006502f0
+// src: XBOX_RETAIL_PDB 0x006502f0
 // pdb: BSFaceGenModelMap::GetAt | BSFaceGenManager.obj | retail, object-file run extension, high
 // pdb params: apcKey, aspModel
 // pdb locals: spentry, bres
@@ -5191,17 +5254,17 @@ bool __fastcall LookupModelAndGetFlags(Map62d0* self, GetAtArgs aLookupArgs)
     if (((Map62d0*)((char*)self + 4))->NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_GetAt((unsigned int)aLookupArgs.apcKey, entry))
     {
         *aLookupArgs.aspModel = (void*)((unsigned int)*(Flt*)&entry + 8);
-        aLookupArgs.out->ProcessAndReturnValue_0044b300(
+        aLookupArgs.out->AssignFaceGenMeshData(
             ((TESObjectREFR_GetFlags_Helper*)(unsigned int)*(Flt*)aLookupArgs.aspModel)->GetFlags());
         bFound = true;
     }
     BSFaceGenManager_UnlockFaceGenAccess();
     return bFound;
 }
-}  // namespace fnv_006502f0
+}  // namespace fnv_GetAt
 
 // @fnv 0x0043b1d0
-// src: XBOX_PDB 0x0043b1d0
+// src: XBOX_DEBUG_PDB 0x0043b1d0
 // pdb: NiGlobalStringTable::GetString | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: kHandle
 int __cdecl NiGlobalStringTable_GetString(int* kHandle)
@@ -5210,39 +5273,39 @@ int __cdecl NiGlobalStringTable_GetString(int* kHandle)
 }
 
 struct AbstractHeapLogger;
-extern AbstractHeapLogger* DAT_011f6388;
+extern AbstractHeapLogger* g_pHeapLogger;
 
 // @fnv 0x0043bce0
 bool IsHeapLoggerPresent()
 {
-    return DAT_011f6388 != 0;
+    return g_pHeapLogger != 0;
 }
 
-namespace fnv_0043bd00 {
+namespace fnv_BSCoreMessage_GetInstance {
 struct AbstractHeapLogger;
-extern AbstractHeapLogger* DAT_011f6388;
+extern AbstractHeapLogger* g_pHeapLogger;
 
 // @fnv 0x0043bd00
 // src: COMMUNITY 0x0043bd00
 AbstractHeapLogger* BSCoreMessage_GetInstance()
 {
-    return DAT_011f6388;
+    return g_pHeapLogger;
 }
-}  // namespace fnv_0043bd00
+}  // namespace fnv_BSCoreMessage_GetInstance
 
 void _Deallocate(void*);
 
-struct FUN_0051d400_shell
+struct DestroyTreeBillboardData_Class
 {
-    void ReleaseStorage_0051d400();
+    void DestroyTreeBillboardData();
     void* DeleteIfFlagged(unsigned int flags);
 };
 
 // @fnv 0x0043d640
 // pdb: TREE_BILLBOARD_DATA::`scalar deleting destructor' | ModelLoader.obj | debug, object-file gap fill, medium
-void* FUN_0051d400_shell::DeleteIfFlagged(unsigned int flags)
+void* DestroyTreeBillboardData_Class::DeleteIfFlagged(unsigned int flags)
 {
-    ReleaseStorage_0051d400();
+    DestroyTreeBillboardData();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -5252,6 +5315,7 @@ void QueuedTreeBillboard::ApplyQueuedTexture()
 {}
 
 // @fnv 0x0043d670
+// src: XBOX_RETAIL_PDB 0x0043d670
 // pdb: QueuedTreeBillboard::Finish | ModelLoader.obj | retail, vtable slot, high
 void QueuedTreeBillboard::QueueForPostProcess()
 {
@@ -5262,26 +5326,26 @@ void QueuedTreeBillboard::QueueForPostProcess()
 struct FaceGenPaletteBase
 {
     ~FaceGenPaletteBase();
-    void ForwardCall_0043dc50();
+    void DestroyPaletteBase();
 };
 
 // @fnv 0x0043dc50
-// src: GUESS 0x0043dc50 (confidence: low)
+// src: GUESS 0x0043dc50 (confidence: medium)
 // pdb: QueuedMagicItem::~QueuedMagicItem | ModelLoader.obj | debug, object-file run extension, low
-void FaceGenPaletteBase::ForwardCall_0043dc50()
+void FaceGenPaletteBase::DestroyPaletteBase()
 {
     FaceGenPaletteBase::~FaceGenPaletteBase();
 }
 
 // @fnv 0x0043eff0
-// src: XBOX_PDB 0x0043eff0
+// src: XBOX_DEBUG_PDB 0x0043eff0
 // pdb: QueuedHelmet::PostProcess | ModelLoader.obj | debug, upstream name already matches, high
 void QueuedHelmet::PostProcess()
 {
     ApplyQueuedModels();
 }
 
-struct FUN_0043f010
+struct Compute_Class
 {
     char m_auiShapeKeys[0x2b0];
     NiRenderer* m_field;
@@ -5289,63 +5353,65 @@ struct FUN_0043f010
 };
 
 // @fnv 0x0043f010
-NiRenderer* FUN_0043f010::Get()
+NiRenderer* Compute_Class::Get()
 {
     return m_field;
 }
 
-namespace fnv_0043f1f0 {
+namespace fnv_SetFinishedQueuing {
 extern "C"
 {
     void __cdecl SetFlagBit0(unsigned char, void*);
 }
 
-struct FUN_0043f1f0_class
+struct SetFinishedQueuing_Class_0043f1f0
 {
     void __thiscall QueuedHelmet_SetFinishedQueuing(unsigned char abValue);
 };
 
 // @fnv 0x0043f1f0
-// src: XBOX_PDB 0x0043f1f0
+// src: XBOX_DEBUG_PDB 0x0043f1f0
 // pdb: QueuedHelmet::SetFinishedQueuing | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void __thiscall FUN_0043f1f0_class::QueuedHelmet_SetFinishedQueuing(unsigned char abValue)
+void __thiscall SetFinishedQueuing_Class_0043f1f0::QueuedHelmet_SetFinishedQueuing(unsigned char abValue)
 {
     SetFlagBit0(abValue, (void*)((char*)this + 0x120));
 }
-}  // namespace fnv_0043f1f0
+}  // namespace fnv_SetFinishedQueuing
 
 void __cdecl _Deallocate(void*);
 
-// Calls FUN_004406b0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls AttachDistant3DTask_Class, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00440680
+// src: EXE 0x00440680
 // pdb: AttachDistant3DTask::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* AttachDistant3DTask::FUN_00440680(unsigned int flags)
+void* AttachDistant3DTask::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004406b0();
+    AttachDistant3DTask_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_00441980_Class
+struct QueuedCreature_Class
 {
-    void ForwardCall_00440eb0();
-    void DoNothing_00441980();
+    void QueuedActor_Destruct();
+    void QueuedCreature_Destruct();
 };
 
 // @fnv 0x00441980
-// src: GUESS 0x00441980 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x00441980
 // pdb: QueuedCreature::~QueuedCreature | ModelLoader.obj | debug, object-file gap fill, medium
-void FUN_00441980_Class::DoNothing_00441980()
+void QueuedCreature_Class::QueuedCreature_Destruct()
 {
-    ForwardCall_00440eb0();
+    QueuedActor_Destruct();
 }
 
-// Calls FUN_004422c0, then deletes this if flags has bit 0 set, and returns this.
+// Calls BackgroundCloneThread::~BackgroundCloneThread, then deletes this if flags has bit 0 set, and returns this.
 // @fnv 0x00442290
+// src: EXE 0x00442290
 // pdb: BackgroundCloneThread::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* BackgroundCloneThread::FUN_00442290(unsigned int flags)
+void* BackgroundCloneThread::BSTaskThread_ScalarDeletingDestructor(unsigned int flags)
 {
     this->BackgroundCloneThread::~BackgroundCloneThread();
     if (flags & 1)
@@ -5353,7 +5419,7 @@ void* BackgroundCloneThread::FUN_00442290(unsigned int flags)
     return this;
 }
 
-struct FUN_00442630Class
+struct BackgroundCloneThread_SetExiting_Class
 {
     char m_auiShapeKeys[0x30];
     char m_flag;
@@ -5361,100 +5427,104 @@ struct FUN_00442630Class
 };
 // @fnv 0x00442630
 // src: COMMUNITY 0x00442630
-void FUN_00442630Class::BackgroundCloneThread_SetExiting()
+void BackgroundCloneThread_SetExiting_Class::BackgroundCloneThread_SetExiting()
 {
     m_flag = 1;
 }
 
 // @fnv 0x00446a40
-// src: XBOX_PDB 0x00446a40
+// src: XBOX_DEBUG_PDB 0x00446a40
 // pdb: QueuedReplacementKFList::CheckFinished | ModelLoader.obj | debug, upstream name already matches, high
 void QueuedReplacementKFList::CheckFinished()
 {
     IOTask::NotifyParents();
 }
 
-struct FUN_00449170_Class
+struct BSTask_int64_SetTaskCanceled_Class
 {
     void BSTask_int64_SetTaskCanceled();
 };
 
 // @fnv 0x00449170
 // src: XBOX_PDB 0x00449170
-void FUN_00449170_Class::BSTask_int64_SetTaskCanceled()
+void BSTask_int64_SetTaskCanceled_Class::BSTask_int64_SetTaskCanceled()
 {
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xC) = 6;
 }
 
-struct FUN_00449a20_cls
+struct BSTask___int64_View
 {
-    void DoNothing_004490e0();
-    void* FUN_00449a20(unsigned int flags);
+    void BSTask___int64_Destruct();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 void _Deallocate(void* p);
 
-// Calls FUN_004490e0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BSTask___int64::~BSTask___int64, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00449a20
+// src: EXE 0x00449a20
 // pdb: BSTask<__int64>::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* FUN_00449a20_cls::FUN_00449a20(unsigned int flags)
+void* BSTask___int64_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    DoNothing_004490e0();
+    BSTask___int64_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 void __cdecl _Deallocate(void*);
-void __fastcall Object_SetVirtualTable_004499c0(void*);
+void __fastcall ConstructLockFreeMapIteratorVariantB(void*);
 
-struct FUN_00449ba0Class
+struct LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapIterator
 {
-    void* FUN_00449ba0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00449ba0
+// src: EXE 0x00449ba0
 // pdb: LockFreeMap<TESObjectREFR *,NiPointer<QueuedReference> >::LockFreeMapIterator::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* FUN_00449ba0Class::FUN_00449ba0(unsigned int flags)
+void* LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapIterator::ScalarDeletingDestructor(unsigned int flags)
 {
-    Object_SetVirtualTable_004499c0(this);
+    ConstructLockFreeMapIteratorVariantB(this);
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-void __fastcall Object_SetVirtualTable_004499e0(void*);
+void __fastcall ConstructLockFreeMapIteratorVariantC(void*);
 void __cdecl _Deallocate(void*);
 
-struct FUN_00449bd0_Class
+struct LockFreeMap_AnimIdle_NiPointer_QueuedAnimIdle_LockFreeMapIterator
 {
-    void* FUN_00449bd0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_004499e0 on this, then deallocates this when flags has bit 0 set, and returns this.
+// Calls ConstructLockFreeMapIteratorVariantC on this, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00449bd0
+// src: EXE 0x00449bd0
 // pdb: LockFreeMap<AnimIdle *,NiPointer<QueuedAnimIdle> >::LockFreeMapIterator::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* FUN_00449bd0_Class::FUN_00449bd0(unsigned int flags)
+void* LockFreeMap_AnimIdle_NiPointer_QueuedAnimIdle_LockFreeMapIterator::ScalarDeletingDestructor(unsigned int flags)
 {
-    Object_SetVirtualTable_004499e0(this);
+    ConstructLockFreeMapIteratorVariantC(this);
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-void __fastcall Object_SetVirtualTable_00449a00(int**);
+void __fastcall ConstructLockFreeMapIteratorVariantD(int**);
 void __cdecl _Deallocate(void*);
 
-struct FUN_00449c00_class
+struct LockFreeMap_TESObjectREFR_NiPointer_QueuedHelmet_LockFreeMapIterator
 {
-    void* FUN_00449c00(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00449c00
+// src: EXE 0x00449c00
 // pdb: LockFreeMap<TESObjectREFR *,NiPointer<QueuedHelmet> >::LockFreeMapIterator::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* FUN_00449c00_class::FUN_00449c00(unsigned int flags)
+void* LockFreeMap_TESObjectREFR_NiPointer_QueuedHelmet_LockFreeMapIterator::ScalarDeletingDestructor(unsigned int flags)
 {
-    Object_SetVirtualTable_00449a00((int**)this);
+    ConstructLockFreeMapIteratorVariantD((int**)this);
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -5463,52 +5533,52 @@ void* FUN_00449c00_class::FUN_00449c00(unsigned int flags)
 NiRenderer* NiXenonRenderer_GetRenderer();
 const NiFixedString& BSXFlags_Tag();
 
-struct FUN_00449d40_class
+struct DestroyCaseInsensitiveKFModelMap_Class
 {
-    void __thiscall FUN_00449d60();
-    void __thiscall ForwardCall_00449d40();
+    void __thiscall DestroyKFModelStringMap_Class();
+    void __thiscall DestroyCaseInsensitiveKFModelMap();
 };
 
 // @fnv 0x00449d40
-// src: GUESS 0x00449d40 (confidence: low)
-void __thiscall FUN_00449d40_class::ForwardCall_00449d40()
+// src: GUESS 0x00449d40 (confidence: medium)
+void __thiscall DestroyCaseInsensitiveKFModelMap_Class::DestroyCaseInsensitiveKFModelMap()
 {
-    FUN_00449d60();
+    DestroyKFModelStringMap_Class();
 }
 
 NiRenderer* NiXenonRenderer_GetRenderer();
 const NiFixedString& BSXFlags_Tag();
 
-struct FUN_00449ea0_cls
+struct DestroyCaseInsensitiveStringMap_Class
 {
-    void FUN_00449ec0();
-    void ForwardCall_00449ea0();
+    void DestroyBaseStringMap_Class();
+    void DestroyCaseInsensitiveStringMap();
 };
 
 // @fnv 0x00449ea0
 // src: GUESS 0x00449ea0 (confidence: low)
-void FUN_00449ea0_cls::ForwardCall_00449ea0()
+void DestroyCaseInsensitiveStringMap_Class::DestroyCaseInsensitiveStringMap()
 {
-    FUN_00449ec0();
+    DestroyBaseStringMap_Class();
 }
 
-extern unsigned char DAT_01202df0;
+extern unsigned char g_bPauseSleepEnabled;
 
 // @fnv 0x0044ada0
 // src: COMMUNITY 0x0044ada0
 void BSTaskThread_SetPauseSleepEnabled(unsigned char value)
 {
-    DAT_01202df0 = value;
+    g_bPauseSleepEnabled = value;
 }
 
-namespace fnv_0044ae10 {
+namespace fnv_MLGetFlag_1 {
 // @fnv 0x0044ae10
 // src: XBOX_PDB 0x0044ae10
 unsigned char MLGetFlag_1(unsigned char a)
 {
     return (a & 1) != 0;
 }
-}  // namespace fnv_0044ae10
+}  // namespace fnv_MLGetFlag_1
 
 // Sets or clears bit 0 of the byte pointed to by p according to flag.
 // @fnv 0x0044ae20
@@ -5520,14 +5590,14 @@ void SetFlagBit0(bool abSet, unsigned char* p)
         *p &= 0xfffffffe;
 }
 
-namespace fnv_0044ae50 {
+namespace fnv_MLGetFlag_2 {
 // @fnv 0x0044ae50
 // src: XBOX_PDB 0x0044ae50
 unsigned char __cdecl MLGetFlag_2(unsigned char a)
 {
     return (a & 2) != 0;
 }
-}  // namespace fnv_0044ae50
+}  // namespace fnv_MLGetFlag_2
 
 // @fnv 0x0044ae60
 // src: XBOX_PDB 0x0044ae60
@@ -5539,14 +5609,14 @@ void MLSetFlag_2(bool bSet, unsigned char* pFlags)
         *pFlags &= 0xfffffffd;
 }
 
-namespace fnv_0044ae90 {
+namespace fnv_MLGetFlag_4 {
 // @fnv 0x0044ae90
 // src: XBOX_PDB 0x0044ae90
 char MLGetFlag_4(unsigned char param_1)
 {
     return (param_1 & 4) != 0;
 }
-}  // namespace fnv_0044ae90
+}  // namespace fnv_MLGetFlag_4
 
 // @fnv 0x0044aea0
 // src: XBOX_PDB 0x0044aea0
@@ -5559,14 +5629,14 @@ void MLSetFlag_4(bool abSet, unsigned char* flags)
         *flags = *flags & 0xfffffffb;
 }
 
-namespace fnv_0044af20 {
+namespace fnv_HasFlag8 {
 // @fnv 0x0044af20
 // src: COMMUNITY 0x0044af20
-char HasFlag8_0044af20(unsigned char a)
+char HasFlag8(unsigned char a)
 {
     return (a & 8) != 0;
 }
-}  // namespace fnv_0044af20
+}  // namespace fnv_HasFlag8
 
 // Sets or clears bit 3 (0x8) in the byte pointed to by param2 according to param1.
 // @fnv 0x0044af30
@@ -5578,14 +5648,14 @@ void SetFlag8(unsigned char param1, unsigned char* param2)
         *param2 &= 0xfffffff7;
 }
 
-namespace fnv_0044af60 {
+namespace fnv_Object_IsMask0x10Set {
 // @fnv 0x0044af60
 // src: GUESS 0x0044af60 (confidence: medium)
 char Object_IsMask0x10Set(unsigned char a)
 {
     return (a & 0x10) != 0;
 }
-}  // namespace fnv_0044af60
+}  // namespace fnv_Object_IsMask0x10Set
 
 // Sets or clears bit 0x10 in the byte pointed to by pByte according to bFlag.
 // @fnv 0x0044af70
@@ -5608,7 +5678,7 @@ void SetFlag20(unsigned char abSet, unsigned char* pFlags)
         *pFlags &= 0xFFFFFFDF;
 }
 
-namespace fnv_0044b030 {
+namespace fnv_NiPointer_KFModel_0044b030 {
 struct KFModel
 {
     KFModel* vtable;
@@ -5617,40 +5687,41 @@ struct KFModel
 };
 
 // @fnv 0x0044b030
-// src: GUESS 0x0044b030 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x0044b030
 // pdb: NiPointer<KFModel>::~NiPointer<KFModel> | ModelLoader.obj | debug, call graph, medium
 void KFModel::ReleaseKFModelReference()
 {
     if (vtable)
         vtable->KFModel_DecRefCount();
 }
-}  // namespace fnv_0044b030
+}  // namespace fnv_NiPointer_KFModel_0044b030
 
 int __cdecl InitScriptRunLock(void*);
 
-struct FUN_0044b2a0_Class
+struct BSFaceGenModelMeshData_View
 {
     void __thiscall InitScriptRunLock_Thunk();
 };
 
 // @fnv 0x0044b2a0
-// src: GUESS 0x0044b2a0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x0044b2a0
 // pdb: BSFaceGenModelMeshData::IncRefCount | ModelLoader.obj | debug, object-file gap fill, medium
-void __thiscall FUN_0044b2a0_Class::InitScriptRunLock_Thunk()
+void __thiscall BSFaceGenModelMeshData_View::InitScriptRunLock_Thunk()
 {
     InitScriptRunLock((char*)this + 0x20);
 }
 
 void __cdecl FinishScriptRunLock(void*);
 
-struct FUN_0044b2e0
+struct BSFaceGenModelMeshData
 {
     void Method(void);
 };
 
 // @fnv 0x0044b2e0
+// src: XBOX_DEBUG_PDB 0x0044b2e0
 // pdb: BSFaceGenModelMeshData::DecRefCount | ModelLoader.obj | debug, object-file gap fill, medium
-void __thiscall FUN_0044b2e0::Method(void)
+void __thiscall BSFaceGenModelMeshData::Method(void)
 {
     FinishScriptRunLock((char*)this + 0x20);
 }
@@ -5662,27 +5733,28 @@ bool __fastcall LockFreeMap_MarkedPointer_GetMark(int* piValue)
     return (*piValue & 1) ? true : false;
 }
 
-extern unsigned char DAT_011dea2a;
+extern unsigned char g_bSceneIsComplex;
 
 // @fnv 0x00525420
 // src: XBOX_PDB 0x00525420
 unsigned char Main_GetSceneIsComplex()
 {
-    return DAT_011dea2a;
+    return g_bSceneIsComplex;
 }
 
 void __cdecl BSSleep(unsigned long);
 int __cdecl BSAtomicCompareExchange(long volatile*, long, long);
-struct FUN_0043b410_class
+struct ModManualRefCount_Class
 {
     void AtomicAdd(int a);
 };
-// Atomically adds a to the pointer stored at this+8, retrying with FUN_0040fca0(0) until the compare-and-swap succeeds.
+// Atomically adds a to the pointer stored at this+8, retrying with BSSleep(0) until the compare-and-swap succeeds.
 // @fnv 0x0043b410
+// src: XBOX_DEBUG_PDB 0x0043b410
 // pdb: Model::ModManualRefCount | ModelLoader.obj | debug, call graph, medium
 // pdb params: aiVal
 // pdb locals: iCount
-void FUN_0043b410_class::AtomicAdd(int aiDelta)
+void ModManualRefCount_Class::AtomicAdd(int aiDelta)
 {
     long volatile* p = *(long volatile**)((char*)this + 8);
     while (BSAtomicCompareExchange((long volatile*)((char*)this + 8), (long)p, (long)p + aiDelta) != (long)p)
@@ -5699,6 +5771,7 @@ unsigned int BSFileEntry::Offset()
 }
 
 // @fnv 0x0043db00
+// src: XBOX_DEBUG_PDB 0x0043db00
 // pdb: QueuedTreeModel::GetDescription | ModelLoader.obj | debug, unique string literal, high
 // pdb params: apDescription, aiBufferSize
 bool QueuedTreeModel::GetTreeModelDescription(char* apDescription, unsigned int aiBufferSize)
@@ -5713,9 +5786,9 @@ class Flt
 };
 
 // @fnv 0x0043e940
-// src: XBOX_PDB 0x0043e940
+// src: XBOX_RETAIL_PDB 0x0043e940
 // pdb: QueuedReplacementKF::Finish | ModelLoader.obj | retail, vtable slot, high
-void QueuedReplacementKF::Finish_0043e940()
+void QueuedReplacementKF::QueuedReplacementKF_Finish()
 {
     QueuedKF_Finish();
     if (((Flt*)((char*)this + 0x30))->operator unsigned int())
@@ -5731,131 +5804,135 @@ void QueuedReplacementKF::Finish_0043e940()
     }
 }
 
-namespace fnv_0043ea00 {
+namespace fnv_GetDescription_0043ea00 {
 
-}  // namespace fnv_0043ea00
+}  // namespace fnv_GetDescription_0043ea00
 
-struct FUN_00440640_shell
+struct IOTask_Class
 {
-    void ForwardCall_00440640();
-    void* FUN_00440610(unsigned int flags);
+    void IOTask_Destruct();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 void _Deallocate(void*);
 
-// Calls FUN_00440640, then deallocates this if flags has bit 0 set, and returns this.
+// Calls IOTask_View, then deallocates this if flags has bit 0 set, and returns this.
 // @fnv 0x00440610
+// src: EXE 0x00440610
 // pdb: IOTask::`scalar deleting destructor' | ModelLoader.obj | debug, vtable slot, medium
-void* FUN_00440640_shell::FUN_00440610(unsigned int flags)
+void* IOTask_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    ForwardCall_00440640();
+    IOTask_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_00440e30_This
+struct TESForm_GetFormTypeString_Class
 {
     NiNode* TESForm_GetFormTypeString();
 };
 
-extern unsigned char DAT_1187004[];
+extern unsigned char g_aFormTypeDescriptionTable[];
 
 // @fnv 0x00440e30
 // src: XBOX_PDB 0x00440e30
-NiNode* FUN_00440e30_This::TESForm_GetFormTypeString()
+NiNode* TESForm_GetFormTypeString_Class::TESForm_GetFormTypeString()
 {
-    return *(NiNode**)(DAT_1187004 + (*(unsigned char*)((char*)this + 4)) * 0xc);
+    return *(NiNode**)(g_aFormTypeDescriptionTable + (*(unsigned char*)((char*)this + 4)) * 0xc);
 }
 
-namespace fnv_00440e80 {
-struct FUN_00441980_Class
+namespace fnv_ScalarDeletingDestructor_00440e80 {
+struct QueuedCreature_Class
 {
-    void ForwardCall_00440eb0(void);
-    void* FUN_00440e80(unsigned int flags);
+    void QueuedActor_Destruct(void);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 void _Deallocate(void* p);
-// Calls FUN_00440eb0, then deallocates this if flags has bit 0 set, and returns this.
+// Calls QueuedActor_View, then deallocates this if flags has bit 0 set, and returns this.
 // @fnv 0x00440e80
-void* FUN_00441980_Class::FUN_00440e80(unsigned int flags)
+// src: EXE 0x00440e80
+void* QueuedCreature_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    ForwardCall_00440eb0();
+    QueuedActor_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00440e80
+}  // namespace fnv_ScalarDeletingDestructor_00440e80
 
-namespace fnv_00441950 {
-struct FUN_00441980_Class
+namespace fnv_ScalarDeletingDestructor_00441950 {
+struct QueuedCreature_Class
 {
-    void DoNothing_00441980(void);
-    void* FUN_00441950(unsigned int flags);
+    void QueuedCreature_Destruct(void);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // src: GUESS 0x00441980 (confidence: high)
-void FUN_00441980_Class::DoNothing_00441980(void)
+void QueuedCreature_Class::QueuedCreature_Destruct(void)
 {}
 
 extern "C" void __cdecl _Deallocate(void*);
 
-// Calls FUN_00441980, then deallocates this when flags has bit 0 set, and returns this.
+// Calls QueuedCreature::~QueuedCreature, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00441950
+// src: EXE 0x00441950
 // pdb: QueuedCreature::`scalar deleting destructor' | ModelLoader.obj | debug, vtable slot, medium
-void* FUN_00441980_Class::FUN_00441950(unsigned int flags)
+void* QueuedCreature_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    DoNothing_00441980();
+    QueuedCreature_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00441950
+}  // namespace fnv_ScalarDeletingDestructor_00441950
 
 void __cdecl SetFlag20(unsigned char, unsigned char*);
 
-struct FUN_00443ff0Class
+struct SetFaceGenModel_Class
 {
     void __thiscall QueuedModel_SetFaceGenModel(unsigned char abValue);
 };
 
 // Calls SetFlag20 with arg and the byte pointer at offset 0x3c of this object.
 // @fnv 0x00443ff0
-// src: XBOX_PDB 0x00443ff0
+// src: XBOX_DEBUG_PDB 0x00443ff0
 // pdb: QueuedModel::SetFaceGenModel | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void __thiscall FUN_00443ff0Class::QueuedModel_SetFaceGenModel(unsigned char abValue)
+void __thiscall SetFaceGenModel_Class::QueuedModel_SetFaceGenModel(unsigned char abValue)
 {
     SetFlag20(abValue, (unsigned char*)this + 0x3c);
 }
 
-namespace fnv_00446a10 {
+namespace fnv_ScalarDeletingDestructor_00446a10 {
 struct FaceGenPaletteBase
 {
-    void ForwardCall_0043dc50(void);
-    void* FUN_00446a10(unsigned int flags);
+    void DestroyPaletteBase(void);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 void _Deallocate(void* p);
 
-// Calls FUN_0043dc50, then deallocates this when flags has bit 0 set, and returns this.
+// Calls DestroyPaletteBase, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00446a10
-void* FaceGenPaletteBase::FUN_00446a10(unsigned int flags)
+// src: EXE 0x00446a10
+void* FaceGenPaletteBase::ScalarDeletingDestructor(unsigned int flags)
 {
-    ForwardCall_0043dc50();
+    DestroyPaletteBase();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00446a10
+}  // namespace fnv_ScalarDeletingDestructor_00446a10
 
-struct FUN_00449920Class
+struct ClearIteratorByteAt10_Class
 {
-    void UpdateFields_00449920();
+    void ClearIteratorByteAt10();
 };
 
 // @fnv 0x00449920
 // src: GUESS 0x00449920 (confidence: low)
-void FUN_00449920Class::UpdateFields_00449920()
+void ClearIteratorByteAt10_Class::ClearIteratorByteAt10()
 {
     ((char*)this)[0x10] = 0;
 }
@@ -5865,16 +5942,17 @@ const NiFixedString& BSXFlags_Tag();
 
 extern void _Deallocate(void*);
 
-struct FUN_00449a50_StandIn
+struct ScalarDeletingDestructor_Class
 {
     void CallBaseMethod();
-    void* FUN_00449a50(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls CallBaseMethod, then frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00449a50
+// src: EXE 0x00449a50
 // pdb: LockFreeCaseInsensitiveStringMap<Model *>::`scalar deleting destructor' | ModelLoader.obj | debug, object-file gap fill, medium
-void* FUN_00449a50_StandIn::FUN_00449a50(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
     CallBaseMethod();
     if (flags & 1)
@@ -5882,129 +5960,132 @@ void* FUN_00449a50_StandIn::FUN_00449a50(unsigned int flags)
     return this;
 }
 
-namespace fnv_00449a80 {
-struct FUN_00449d40_class
+namespace fnv_LockFreeCaseInsensitiveStringMap_KFModel_Destroy {
+struct DestroyCaseInsensitiveKFModelMap_Class
 {
-    void ForwardCall_00449d40();
+    void DestroyCaseInsensitiveKFModelMap();
     void* LockFreeCaseInsensitiveStringMap_KFModel_Destroy(unsigned int flags);
 };
 void _Deallocate(void*);
 
-// Calls FUN_00449d40, then frees this object with _Deallocate when flags has bit 0 set, and returns this.
+// Calls DestroyCaseInsensitiveKFModelMap, then frees this object with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00449a80
 // src: COMMUNITY 0x00449a80
 // pdb: LockFreeCaseInsensitiveStringMap<KFModel *>::`scalar deleting destructor' | ModelLoader.obj | debug, object-file gap fill, medium
-void* FUN_00449d40_class::LockFreeCaseInsensitiveStringMap_KFModel_Destroy(unsigned int flags)
+void* DestroyCaseInsensitiveKFModelMap_Class::LockFreeCaseInsensitiveStringMap_KFModel_Destroy(unsigned int flags)
 {
-    ForwardCall_00449d40();
+    DestroyCaseInsensitiveKFModelMap();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00449a80
+}  // namespace fnv_LockFreeCaseInsensitiveStringMap_KFModel_Destroy
 
-namespace fnv_00449ae0 {
+namespace fnv_DestroyModelLoader {
 extern void* __cdecl _Deallocate(void*);
 
-struct FUN_00449ae0_Class
+struct DestroyModelLoader_Class
 {
     void* __thiscall DestroyModelLoader(unsigned int flags);
 };
 
 // @fnv 0x00449ae0
 // pdb: LockFreeStringMap<Model *>::LockFreeStringMapIterator::`scalar deleting destructor' | ModelLoader.obj | debug, vtable slot, medium
-void* __thiscall FUN_00449ae0_Class::DestroyModelLoader(unsigned int flags)
+void* __thiscall DestroyModelLoader_Class::DestroyModelLoader(unsigned int flags)
 {
     ((ModelLoader*)this)->LockFreeStringMap_Model_LockFreeStringMapIterator_dtor();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00449ae0
+}  // namespace fnv_DestroyModelLoader
 
-void __fastcall Object_SetVirtualTable_00449940(void**);
+void __fastcall ConstructLockFreeMapIterator(void**);
 
-struct FUN_00449b10_Class
+struct LockFreeMap_char_const_Model_LockFreeMapIterator
 {
-    void* __thiscall FUN_00449b10(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 void __cdecl _Deallocate(void*);
 
 // @fnv 0x00449b10
+// src: EXE 0x00449b10
 // pdb: LockFreeMap<char const *,Model *>::LockFreeMapIterator::`scalar deleting destructor' | ModelLoader.obj | debug, vtable slot, medium
-void* __thiscall FUN_00449b10_Class::FUN_00449b10(unsigned int flags)
+void* __thiscall LockFreeMap_char_const_Model_LockFreeMapIterator::ScalarDeletingDestructor(unsigned int flags)
 {
-    Object_SetVirtualTable_00449940((void**)this);
+    ConstructLockFreeMapIterator((void**)this);
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_00449c50_class
+struct DestroyModelStringMap_Class_00449c50
 {
-    int __thiscall FUN_00449c50();
+    int __thiscall DestroyModelStringMap_Class();
 };
 
-struct FUN_00449c30_class : FUN_00449c50_class
+struct DestroyCaseInsensitiveModelMap_Class : DestroyModelStringMap_Class_00449c50
 {
     int __thiscall CallBaseMethod();
 };
 
 // @fnv 0x00449c30
+// src: GUESS 0x00449c30 (confidence: medium)
 // pdb: LockFreeCaseInsensitiveStringMap<Model *>::~LockFreeCaseInsensitiveStringMap<Model *> | ModelLoader.obj | debug, object-file run extension, low
-int __thiscall FUN_00449c30_class::CallBaseMethod()
+int __thiscall DestroyCaseInsensitiveModelMap_Class::CallBaseMethod()
 {
-    return FUN_00449c50();
+    return DestroyModelStringMap_Class();
 }
 
-namespace fnv_00449f20 {
-struct FUN_00449ea0_cls
+namespace fnv_ScalarDeletingDestructor_00449f20 {
+struct DestroyCaseInsensitiveStringMap_Class
 {
-    void FUN_00449ec0();
-    void* __thiscall FUN_00449f20(unsigned int flags);
+    void DestroyBaseStringMap_Class();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 extern "C" void* __cdecl _Deallocate(void*);
 
 // @fnv 0x00449f20
-void* __thiscall FUN_00449ea0_cls::FUN_00449f20(unsigned int flags)
+// src: EXE 0x00449f20
+void* __thiscall DestroyCaseInsensitiveStringMap_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00449ea0_cls::FUN_00449ec0();
+    DestroyCaseInsensitiveStringMap_Class::DestroyBaseStringMap_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00449f20
+}  // namespace fnv_ScalarDeletingDestructor_00449f20
 
-namespace fnv_0044afa0 {
+namespace fnv_Object_IsMask0x20Set {
 // @fnv 0x0044afa0
 // src: GUESS 0x0044afa0 (confidence: medium)
 char Object_IsMask0x20Set(unsigned char param_1)
 {
     return (param_1 & 0x20) != 0;
 }
-}  // namespace fnv_0044afa0
+}  // namespace fnv_Object_IsMask0x20Set
 
-namespace fnv_0044b270 {
-struct FUN_0044b2a0_Class
+namespace fnv_NiPointer_BSFaceGenModelMeshData {
+struct BSFaceGenModelMeshData_View
 {
     void InitScriptRunLock_Thunk(void);
 };
 
-class FUN_0044b270_Class
+class NiPointer_BSFaceGenModelMeshData_Class
 {
   public:
-    FUN_0044b2a0_Class* m_pData;
-    FUN_0044b270_Class* NiPointer_BSFaceGenModelMeshData_ctor(FUN_0044b2a0_Class* pObject);
+    BSFaceGenModelMeshData_View* m_pData;
+    NiPointer_BSFaceGenModelMeshData_Class* NiPointer_BSFaceGenModelMeshData_ctor(BSFaceGenModelMeshData_View* pObject);
 };
 
-// Stores the given object in m_pData and, if it is non-null, calls its FUN_0044b2a0 method; returns this.
+// Stores the given object in m_pData and, if it is non-null, calls its IncRefCount method; returns this.
 // @fnv 0x0044b270
 // src: XBOX_DEBUG_PDB 0x0044b270
 // pdb: NiPointer<BSFaceGenModelMeshData>::NiPointer<BSFaceGenModelMeshData> | ModelLoader.obj | debug, call graph, high
 // pdb params: pObject
-FUN_0044b270_Class* FUN_0044b270_Class::NiPointer_BSFaceGenModelMeshData_ctor(FUN_0044b2a0_Class* pObject)
+NiPointer_BSFaceGenModelMeshData_Class* NiPointer_BSFaceGenModelMeshData_Class::NiPointer_BSFaceGenModelMeshData_ctor(BSFaceGenModelMeshData_View* pObject)
 {
     m_pData = pObject;
     if (m_pData != 0)
@@ -6013,23 +6094,24 @@ FUN_0044b270_Class* FUN_0044b270_Class::NiPointer_BSFaceGenModelMeshData_ctor(FU
     }
     return this;
 }
-}  // namespace fnv_0044b270
+}  // namespace fnv_NiPointer_BSFaceGenModelMeshData
 
-extern int DAT_010172b8;
+extern int LockFreeMapIterator_vtable_010172b8;
 
-struct FUN_0044cc10
+struct ConstructLockFreeMapIterator_Class
 {
     int* m_iWordAt00;
     int m_iWordAt04;
     int m_8;
     char m_iThirdValue;
-    FUN_0044cc10();
+    ConstructLockFreeMapIterator_Class();
 };
 
 // @fnv 0x0044cc10
-FUN_0044cc10::FUN_0044cc10()
+// src: GUESS 0x0044cc10 (confidence: high)
+ConstructLockFreeMapIterator_Class::ConstructLockFreeMapIterator_Class()
 {
-    m_iWordAt00 = &DAT_010172b8;
+    m_iWordAt00 = &LockFreeMapIterator_vtable_010172b8;
     m_iWordAt04 = 0;
     m_8 = 0;
     m_iThirdValue = 0;
@@ -6041,40 +6123,40 @@ int __fastcall ClearLowBit(int* piValue)
     return *piValue & 0xfffffffe;
 }
 
-struct FUN_0044df00Class
+struct ForwardClearLowBit_Class
 {
     void __thiscall ClearLowBit();
     void __thiscall ClearLowBit_Thunk();
 };
 
 // @fnv 0x0044df00
-// src: GUESS 0x0044df00 (confidence: medium)
-void __thiscall FUN_0044df00Class::ClearLowBit_Thunk()
+// src: GUESS 0x0044df00 (confidence: high)
+void __thiscall ForwardClearLowBit_Class::ClearLowBit_Thunk()
 {
     ClearLowBit();
 }
 
 void __cdecl MLSetFlag_2(unsigned char, void*);
-struct FUN_0043c0d0_class
+struct SetLoadDegraded_Class
 {
     void __thiscall QueuedTexture_SetLoadDegraded(unsigned char);
 };
-// Passes a to FUN_0044ae60 together with the pointer at this+0x34.
+// Passes a to MLSetFlag_2 together with the pointer at this+0x34.
 // @fnv 0x0043c0d0
 // src: XBOX_DEBUG_PDB 0x0043c0d0
 // pdb: QueuedTexture::SetLoadDegraded | ModelLoader.obj | debug, call graph (shared callers), high
 // pdb params: abValue
-void __thiscall FUN_0043c0d0_class::QueuedTexture_SetLoadDegraded(unsigned char abValue)
+void __thiscall SetLoadDegraded_Class::QueuedTexture_SetLoadDegraded(unsigned char abValue)
 {
     MLSetFlag_2(abValue, reinterpret_cast<char*>(this) + 0x34);
 }
 
-namespace fnv_0043c960 {
+namespace fnv_ConstructQueuedModel {
 // Use the model pointer so exception unwinding releases Model, not NiAVObject.
 
 void __fastcall SetFieldCToFive(char*);
 
-struct FUN_0043c960 : QueuedFileEntry
+struct ConstructQueuedModel_Class : QueuedFileEntry
 {
     NiPointer<Model> m_go;
     int m_field34;
@@ -6082,51 +6164,52 @@ struct FUN_0043c960 : QueuedFileEntry
     char m_field3c;
     float m_field40;
 
-    FUN_0043c960(void* param1, int param2);
-    virtual ~FUN_0043c960();
+    ConstructQueuedModel_Class(void* param1, int param2);
+    virtual ~ConstructQueuedModel_Class();
 };
 
 // @fnv 0x0043c960
+// src: GUESS 0x0043c960 (confidence: high)
 // pdb: QueuedModel::QueuedModel | ModelLoader.obj | debug, object-file run extension, low
 // pdb params: apModel, aePriority
-FUN_0043c960::FUN_0043c960(void* param1, int param2) : QueuedFileEntry(param2), m_go(0), m_field34(0), m_field38(0), m_field3c(0)
+ConstructQueuedModel_Class::ConstructQueuedModel_Class(void* param1, int param2) : QueuedFileEntry(param2), m_go(0), m_field34(0), m_field38(0), m_field3c(0)
 {
-    reinterpret_cast<::GO*>(&m_go)->FUN_0044aed0(param1);
+    reinterpret_cast<::GO*>(&m_go)->AssignRefCountedPointer_0044aed0(param1);
     SetFieldCToFive((char*)this);
     m_field40 = 0.0f;
 }
-}  // namespace fnv_0043c960
+}  // namespace fnv_ConstructQueuedModel
 
-namespace fnv_0043e880 {
+namespace fnv_GetDescription {
 
-struct FUN_0043e880_Class
+struct GetDescription_Class
 {
     bool QueuedAnimIdle_GetDescription(char* apDescription, unsigned int aiBufferSize);
 };
 
-// Forwards the description and buffer size to FUN_00c3d0e0 with the "AnimIdle" tag and returns its result.
+// Forwards the description and buffer size to GetDescription with the "AnimIdle" tag and returns its result.
 // @fnv 0x0043e880
-// src: XBOX_PDB 0x0043e880
+// src: XBOX_DEBUG_PDB 0x0043e880
 // pdb: QueuedAnimIdle::GetDescription | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: apDescription, aiBufferSize
-bool FUN_0043e880_Class::QueuedAnimIdle_GetDescription(char* apDescription, unsigned int aiBufferSize)
+bool GetDescription_Class::QueuedAnimIdle_GetDescription(char* apDescription, unsigned int aiBufferSize)
 {
     return reinterpret_cast<QueuedTreeModel*>(this)->QueuedFileEntry_GetDescription(apDescription, aiBufferSize, "AnimIdle");
 }
-}  // namespace fnv_0043e880
+}  // namespace fnv_GetDescription
 
-struct FUN_0043e920_class
+struct QueuedReplacementKF_Class_0043e920
 {
-    void FUN_0043e1b0();
-    void DoNothing_0043e920();
+    void QueuedKF_Class();
+    void QueuedReplacementKF_Destruct();
 };
 
 // @fnv 0x0043e920
-// src: GUESS 0x0043e920 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x0043e920
 // pdb: QueuedReplacementKF::~QueuedReplacementKF | ModelLoader.obj | debug, object-file gap fill, medium
-void FUN_0043e920_class::DoNothing_0043e920()
+void QueuedReplacementKF_Class_0043e920::QueuedReplacementKF_Destruct()
 {
-    FUN_0043e1b0();
+    QueuedKF_Class();
 }
 
 // @fnv 0x0043e990
@@ -6135,69 +6218,70 @@ void QueuedReplacementKF::IncrementCounter()
     *(int*)((char*)this + 0x2c) = *(int*)((char*)this + 0x2c) + 1;
 }
 
-namespace fnv_0043fc10 {
+namespace fnv_GetDescription_0043fc10 {
 
 extern "C" int __cdecl _sprintf_s(char* apDest, unsigned int aiSize, const char* apFormat, ...);
 
 // Writes a formatted "Queued helmet for biped anim %08X" string using m_28 into apDescription and returns true.
 
-}  // namespace fnv_0043fc10
+}  // namespace fnv_GetDescription_0043fc10
 
-namespace fnv_00440e50 {
-extern int DAT_01016c5c;
+namespace fnv_InitWithGlobal {
+extern int QueuedTree_vtable;
 struct S4411
 {
-    void FUN_0043fd40(int apRef, int aePriority);
+    void QueuedReference_View(int apRef, int aePriority);
     void* InitWithGlobal(int a, int b);
 };
-// Calls FUN_0043fd40 with the two arguments, stores the address of DAT_01016c5c at the start of this, and returns this.
+// Calls QueuedReference_View with the two arguments, stores the address of QueuedTree_vtable at the start of this, and returns this.
 // @fnv 0x00440e50
 void* S4411::InitWithGlobal(int aiArg1, int aiArg2)
 {
-    FUN_0043fd40(aiArg1, aiArg2);
-    *reinterpret_cast<int**>(this) = &DAT_01016c5c;
+    QueuedReference_View(aiArg1, aiArg2);
+    *reinterpret_cast<int**>(this) = &QueuedTree_vtable;
     return this;
 }
-}  // namespace fnv_00440e50
+}  // namespace fnv_InitWithGlobal
 
-struct FUN_00440eb0_class
+struct QueuedActor_Class_00440eb0
 {
-    void FUN_0043fe40();
-    void ForwardCall_00440eb0();
+    void QueuedReference_Destruct();
+    void QueuedActor_Destruct();
 };
 
 // @fnv 0x00440eb0
-// src: GUESS 0x00440eb0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00440eb0
 // pdb: QueuedActor::~QueuedActor | ModelLoader.obj | debug, call graph, medium
-void FUN_00440eb0_class::ForwardCall_00440eb0()
+void QueuedActor_Class_00440eb0::QueuedActor_Destruct()
 {
-    FUN_0043fe40();
+    QueuedReference_Destruct();
 }
 
-namespace fnv_00441920 {
-extern int DAT_01016d34;
-struct FUN_004411d0
+namespace fnv_QueuedCreature {
+extern int QueuedCreature_vtable;
+struct QueuedActor_Class
 {
     int* m_vft;
     int m_kPointA;
     int m_kPointB;
-    FUN_004411d0(int a, int b);
+    QueuedActor_Class(int a, int b);
 };
-struct FUN_00441920 : FUN_004411d0
+struct QueuedCreature : QueuedActor_Class
 {
-    FUN_00441920(int apRef, int aePriority);
+    QueuedCreature(int apRef, int aePriority);
 };
-// Constructs the object by forwarding a and b to the base constructor and setting m_vft to DAT_01016d34.
+// Constructs the object by forwarding a and b to the base constructor and setting m_vft to QueuedCreature_vtable.
 // @fnv 0x00441920
+// src: XBOX_DEBUG_PDB 0x00441920
 // pdb: QueuedCreature::QueuedCreature | ModelLoader.obj | debug, call graph, high
 // pdb params: apRef, aePriority
-FUN_00441920::FUN_00441920(int apRef, int aePriority) : FUN_004411d0(apRef, aePriority)
+QueuedCreature::QueuedCreature(int apRef, int aePriority) : QueuedActor_Class(apRef, aePriority)
 {
-    m_vft = &DAT_01016d34;
+    m_vft = &QueuedCreature_vtable;
 }
-}  // namespace fnv_00441920
+}  // namespace fnv_QueuedCreature
 
-namespace fnv_00441c50 {
+namespace fnv_QueuedFileLoad {
 
 struct LoadedFile;
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
@@ -6215,109 +6299,111 @@ typedef char _sizecheck_QueuedFileLoad[sizeof(QueuedFileLoad) == 56 ? 1 : -1];
 int __cdecl ModelLoader_GetArchiveTypeIndexForIOFileIndex(int);
 // Retained: QueuedFileLoad.h lacks the file-name/priority/index constructor
 // and an owning loaded-file member for its constructor/destructor unwind paths.
-struct FUN_00441c50 : QueuedFileEntry
+struct QueuedFileLoad_View : QueuedFileEntry
 {
     NiPointer<LoadedFile> sp;
     int m_iLoadPriority;
-    FUN_00441c50(char const*, int, int);
+    QueuedFileLoad_View(char const*, int, int);
 };
 // @fnv 0x00441c50
+// src: XBOX_DEBUG_PDB 0x00441c50
 // pdb: QueuedFileLoad::QueuedFileLoad | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: apFileName, aePriority, aeFileIndex
-FUN_00441c50::FUN_00441c50(char const* a, int b, int c)
+QueuedFileLoad_View::QueuedFileLoad_View(char const* a, int b, int c)
     : QueuedFileEntry(b), sp((LoadedFile*)0), m_iLoadPriority(c)
 {
-    SetFileName_00c3cee0(a);
+    QueuedFileEntry_SetFileName(a);
     LookupFileEntryByArchive(ModelLoader_GetArchiveTypeIndexForIOFileIndex(m_iLoadPriority));
 }
-}  // namespace fnv_00441c50
+}  // namespace fnv_QueuedFileLoad
 
-namespace fnv_00442130 {
-struct FUN_00441d80
+namespace fnv_QueuedFaceGenFile_00442130 {
+struct QueuedFileLoad_Class_00441d80
 {
-    FUN_00441d80(int, int);
-    ~FUN_00441d80();
+    QueuedFileLoad_Class_00441d80(int, int);
+    ~QueuedFileLoad_Class_00441d80();
     virtual void vfunc();
     char pad[0x34];
 };
 
-struct FUN_0044b270
+struct NiPointer_BSFaceGenModelMeshData
 {
-    FUN_0044b270(int);
-    ~FUN_0044b270();
-    void ProcessAndReturnValue_0044b300(void*);
+    NiPointer_BSFaceGenModelMeshData(int);
+    ~NiPointer_BSFaceGenModelMeshData();
+    void AssignFaceGenMeshData(void*);
 };
 
-struct FUN_00442130 : FUN_00441d80
+struct QueuedFaceGenFile_Class_00442130 : QueuedFileLoad_Class_00441d80
 {
     GO m_model;
-    FUN_0044b270 m_meshData;
+    NiPointer_BSFaceGenModelMeshData m_meshData;
 
-    FUN_00442130(void* apModel, void* apMeshData);
-    virtual ~FUN_00442130();
+    QueuedFaceGenFile_Class_00442130(void* apModel, void* apMeshData);
+    virtual ~QueuedFaceGenFile_Class_00442130();
 };
 
-// Constructs the object with base parameters 0 and 5, assigns apModel to m_model and passes apMeshData to m_meshData.FUN_0044b300.
+// Constructs the object with base parameters 0 and 5, assigns apModel to m_model and passes apMeshData to m_meshData.AssignFaceGenMeshData.
 // @fnv 0x00442130
+// src: XBOX_DEBUG_PDB 0x00442130
 // pdb: QueuedFaceGenFile::QueuedFaceGenFile | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: apModel, apMeshData
-FUN_00442130::FUN_00442130(void* apModel, void* apMeshData) : FUN_00441d80(0, 5), m_model(0), m_meshData(0)
+QueuedFaceGenFile_Class_00442130::QueuedFaceGenFile_Class_00442130(void* apModel, void* apMeshData) : QueuedFileLoad_Class_00441d80(0, 5), m_model(0), m_meshData(0)
 {
     m_model = apModel;
-    m_meshData.ProcessAndReturnValue_0044b300(apMeshData);
+    m_meshData.AssignFaceGenMeshData(apMeshData);
 }
-}  // namespace fnv_00442130
+}  // namespace fnv_QueuedFaceGenFile_00442130
 
-struct FUN_00444d00_Class
+struct Projectile_IsFlagSet_Class
 {
     bool __thiscall Projectile_IsFlagSet(int mask);
 };
 
 // @fnv 0x00444d00
 // src: XBOX_PDB 0x00444d00
-bool __thiscall FUN_00444d00_Class::Projectile_IsFlagSet(int mask)
+bool __thiscall Projectile_IsFlagSet_Class::Projectile_IsFlagSet(int mask)
 {
     return (*(int*)((char*)this + 0xC8) & mask) ? true : false;
 }
 
-namespace fnv_00446f70 {
-struct FUN_00442510_Cl
+namespace fnv_Pause {
+struct BSTaskThread_Cl
 {
     void BSTaskThread_WaitPause();
 };
 
-struct FUN_00446f70_Cl : ModelLoader
+struct Pause_Cl : ModelLoader
 {
     void BSTaskThread_Sleep();
 };
 
 // @fnv 0x00446f70
-// src: COMMUNITY 0x00446f70
+// src: XBOX_DEBUG_PDB 0x00446f70
 // pdb: BSTaskThread::Pause | ModelLoader.obj | debug, object-file gap fill, medium
-void FUN_00446f70_Cl::BSTaskThread_Sleep()
+void Pause_Cl::BSTaskThread_Sleep()
 {
     ProcessQueuedFile();
-    ((FUN_00442510_Cl*)this)->BSTaskThread_WaitPause();
+    ((BSTaskThread_Cl*)this)->BSTaskThread_WaitPause();
 }
-}  // namespace fnv_00446f70
+}  // namespace fnv_Pause
 
 void __fastcall SignalAtOffset18(char*);
 
-struct FUN_00446ff0 : ModelLoader
+struct BSTaskThread_View : ModelLoader
 {
     void ProcessQueuedFileAndSignal();
 };
 
 // @fnv 0x00446ff0
-// src: GUESS 0x00446ff0 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x00446ff0
 // pdb: BSTaskThread::Resume | ModelLoader.obj | debug, object-file gap fill, medium
-void FUN_00446ff0::ProcessQueuedFileAndSignal()
+void BSTaskThread_View::ProcessQueuedFileAndSignal()
 {
     ProcessQueuedFile();
     SignalAtOffset18(reinterpret_cast<char*>(this));
 }
 
-struct FUN_00448a20_class
+struct TESForm_GetFireOff_Class
 {
     int a;
     int b;
@@ -6326,80 +6412,81 @@ struct FUN_00448a20_class
 };
 // @fnv 0x00448a20
 // src: XBOX_PDB 0x00448a20
-bool FUN_00448a20_class::TESForm_GetFireOff() const
+bool TESForm_GetFireOff_Class::TESForm_GetFireOff() const
 {
     return (c & 0x80) ? true : false;
 }
 
-namespace fnv_00449030 {
-struct FUN_00442630Class
+namespace fnv_SetCloneThreadExiting {
+struct BackgroundCloneThread_SetExiting_Class
 {
     void BackgroundCloneThread_SetExiting(void);
 };
 
-struct FUN_00449030Class
+struct SetCloneThreadExiting_Class
 {
     char pad[0x28];
-    FUN_00442630Class* m_p;
+    BackgroundCloneThread_SetExiting_Class* m_p;
     void CallMemberFunction(void);
 };
 
 // @fnv 0x00449030
+// src: GUESS 0x00449030 (confidence: high)
 // pdb: ModelLoader::SetExiting | ModelLoader.obj | debug, object-file run extension, low
-void FUN_00449030Class::CallMemberFunction(void)
+void SetCloneThreadExiting_Class::CallMemberFunction(void)
 {
     m_p->BackgroundCloneThread_SetExiting();
 }
-}  // namespace fnv_00449030
+}  // namespace fnv_SetCloneThreadExiting
 
-namespace fnv_004490e0 {
-extern int DAT_01017138;
-extern int DAT_011c3b38;
+namespace fnv_BSTask___int64 {
+extern int BSTask__J_vtable;
+extern int g_iLiveTaskCount;
 int __cdecl FinishScriptRunLock(void*);
 
-struct FUN_004490e0_Class
+struct BSTask___int64_Class
 {
     void* m_p;
-    void DoNothing_004490e0();
+    void BSTask___int64_Destruct();
 };
 
-// Points m_p at DAT_01017138 and calls FinishScriptRunLock on DAT_011c3b38.
+// Points m_p at BSTask__J_vtable and calls FinishScriptRunLock on g_iLiveTaskCount.
 // @fnv 0x004490e0
-// src: GUESS 0x004490e0 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x004490e0
 // pdb: BSTask<__int64>::~BSTask<__int64> | ModelLoader.obj | debug, call graph (shared callers), medium
-void FUN_004490e0_Class::DoNothing_004490e0()
+void BSTask___int64_Class::BSTask___int64_Destruct()
 {
-    m_p = &DAT_01017138;
-    FinishScriptRunLock(&DAT_011c3b38);
+    m_p = &BSTask__J_vtable;
+    FinishScriptRunLock(&g_iLiveTaskCount);
 }
-}  // namespace fnv_004490e0
+}  // namespace fnv_BSTask___int64
 
-struct FUN_0044ee20_class
+struct GetElementAddress_Class
 {
     int GetElementAddress(int index);
 };
 
 // @fnv 0x0044ee20
-int FUN_0044ee20_class::GetElementAddress(int index)
+int GetElementAddress_Class::GetElementAddress(int index)
 {
     return *(int*)((char*)this + 0xc) + index * 4;
 }
 
-struct FUN_00905330
+struct BSSimpleList_VATS_COMMAND
 {
     void __thiscall Remove(void*);
 };
-struct FUN_0044f870
+struct SettingCollectionList_Setting
 {
     void __thiscall Remove_Thunk(void* apSetting);
 };
 // @fnv 0x0044f870
-// src: GUESS 0x0044f870 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x0044f870
 // pdb: SettingCollectionList<Setting>::Remove | ModelLoader.obj | retail, vtable slot, high
 // pdb params: apSetting
-void __thiscall FUN_0044f870::Remove_Thunk(void* apSetting)
+void __thiscall SettingCollectionList_Setting::Remove_Thunk(void* apSetting)
 {
-    ((FUN_00905330*)((char*)this + 0x10c))->Remove(&apSetting);
+    ((BSSimpleList_VATS_COMMAND*)((char*)this + 0x10c))->Remove(&apSetting);
 }
 
 // Stores the tagged pointer, updates its flag, and returns this.
@@ -6414,7 +6501,7 @@ void* GO::SetTaggedPointer(bool abFlag, void* apValue)
     return this;
 }
 
-namespace fnv_0043b640 {
+namespace fnv_KFModel {
 
 struct Flt
 {
@@ -6424,22 +6511,23 @@ unsigned int __cdecl _BSStringLength(const char*);
 void __cdecl _FNV_Warning(const char*, ...);
 void __cdecl AssignNewObjectFromValue(void*, int, GO*);
 
-struct FUN_0043b640
+struct KFModel_View
 {
     char* pFilename;
     GO pListSequence;
     GO m_spAnimGroup;
     int BackgroundTask;
     int m_iActualRefCount;
-    FUN_0043b640(const char* apFilename, void* apStream);
+    KFModel_View(const char* apFilename, void* apStream);
     void KFModel_InitSequence(const char*);
 };
 
 // @fnv 0x0043b640
+// src: XBOX_RETAIL_PDB 0x0043b640
 // pdb: KFModel::KFModel | ModelLoader.obj | retail, string-set bridge, high
 // pdb params: apFilename, apStream
 // pdb locals: ifileVersion, uilen
-FUN_0043b640::FUN_0043b640(const char* apFilename, void* apStream)
+KFModel_View::KFModel_View(const char* apFilename, void* apStream)
     : pListSequence(0), m_spAnimGroup(0), BackgroundTask(0), m_iActualRefCount(0)
 {
     m_spAnimGroup = 0;
@@ -6456,9 +6544,9 @@ FUN_0043b640::FUN_0043b640(const char* apFilename, void* apStream)
         _FNV_Warning("ANIMATION: Could not create ControllerManager Sequence for \"%s\".\r\n", pFilename);
     }
 }
-}  // namespace fnv_0043b640
+}  // namespace fnv_KFModel
 
-namespace fnv_0043cb50 {
+namespace fnv_QueueMe {
 
 struct FileFormCollection;
 
@@ -6479,32 +6567,32 @@ struct DistantTreeTextureInfo
 typedef char _sizecheck_TEX_SWAP[sizeof(DistantTreeTextureInfo) == 136 ? 1 : -1];
 #endif
 #line 6386
-struct FUN_0043cb50_shell : public QueuedModel
+struct QueueMe_Class_0043cb50 : public QueuedModel
 {
     void QueueTextureFiles(FileEntryList*);
 };
 
-struct FUN_00978890_m
+struct MuzzleFlash_m
 {
     unsigned char GetKey();
-    BSFileEntry** _ref_00726070();
+    BSFileEntry** BSstrcat_00726070_2();
 };
 struct Loader_S
 {
     void QueueTextureFile(BSFileEntry*, int, QueuedFile*);
 };
 
-struct SwapNode_0043cb50
+struct QueuedModel_SwapNode
 {
-    DistantTreeTextureInfo** _ref_006815c0();
-    SwapNode_0043cb50* _ref_00726070();
+    DistantTreeTextureInfo** GetItem_ref_006815c0();
+    QueuedModel_SwapNode* BSstrcat_00726070_2();
 };
 // 0x00500940 returns this+0x18; this receiver is the texture-swap component returned by model slot 0x1C.
 struct TextureSwapListAccess
 {
-    SwapNode_0043cb50* GetHeader();
+    QueuedModel_SwapNode* GetHeader();
 };
-struct ModelV_0043cb50
+struct QueuedModel_ModelV
 {
     virtual void v00();
     virtual void v04();
@@ -6515,22 +6603,23 @@ struct ModelV_0043cb50
     virtual void v18();
     virtual TextureSwapListAccess* GetTextureSwap();
 };
-struct FUN_0043ccc0_shell
+struct SetFinishedQueuing_Class
 {
     void QueuedModel_SetFinishedQueuing(bool);
 };
 
 // @fnv 0x0043cb50
+// src: XBOX_RETAIL_PDB 0x0043cb50
 // pdb: QueuedModel::QueueMe | ModelLoader.obj | retail, vtable slot, high
 // pdb locals: plist
-void FUN_0043cb50_shell::QueueTextureFiles(FileEntryList* apTextureList)
+void QueueMe_Class_0043cb50::QueueTextureFiles(FileEntryList* apTextureList)
 {
     if (apTextureList)
     {
-        unsigned int itextureCount = ((FUN_00978890_m*)apTextureList)->GetKey();
+        unsigned int itextureCount = ((MuzzleFlash_m*)apTextureList)->GetKey();
         if (itextureCount)
         {
-            BSFileEntry** papFileEntries = ((FUN_00978890_m*)apTextureList)->_ref_00726070();
+            BSFileEntry** papFileEntries = ((MuzzleFlash_m*)apTextureList)->BSstrcat_00726070_2();
             for (unsigned int i = 0; i < itextureCount; i++)
             {
                 if (papFileEntries[i])
@@ -6538,25 +6627,25 @@ void FUN_0043cb50_shell::QueueTextureFiles(FileEntryList* apTextureList)
             }
         }
     }
-    if (*(ModelV_0043cb50**)((char*)this + 0x34))
+    if (*(QueuedModel_ModelV**)((char*)this + 0x34))
     {
-        TextureSwapListAccess* ptextureSwap = (*(ModelV_0043cb50**)((char*)this + 0x34))->GetTextureSwap();
+        TextureSwapListAccess* ptextureSwap = (*(QueuedModel_ModelV**)((char*)this + 0x34))->GetTextureSwap();
         if (ptextureSwap)
         {
-            SwapNode_0043cb50* pSwapNode = ptextureSwap->GetHeader();
+            QueuedModel_SwapNode* pSwapNode = ptextureSwap->GetHeader();
             while (pSwapNode)
             {
-                DistantTreeTextureInfo* pswap = *pSwapNode->_ref_006815c0();
+                DistantTreeTextureInfo* pswap = *pSwapNode->GetItem_ref_006815c0();
                 if (pswap && pswap->m_pTextureSet)
                     pswap->m_pTextureSet->QueueTextureSet(IOTask_GetIOTaskPriority(), this, false);
-                pSwapNode = pSwapNode->_ref_00726070();
+                pSwapNode = pSwapNode->BSstrcat_00726070_2();
             }
         }
     }
-    ((FUN_0043ccc0_shell*)this)->QueuedModel_SetFinishedQueuing(true);
+    ((SetFinishedQueuing_Class*)this)->QueuedModel_SetFinishedQueuing(true);
     OnChildCompletion();
 }
-}  // namespace fnv_0043cb50
+}  // namespace fnv_QueueMe
 
 class NiBinaryStream;
 class NiObject;
@@ -6564,7 +6653,7 @@ class NiObjectNET;
 class NiPoint2;
 class NiSearchPath;
 class NiTexture;
-namespace fnv_0043e2a0 {
+namespace fnv_Run_0043e2a0 {
 
 
 struct NiObjectGroup;
@@ -6580,7 +6669,7 @@ struct blob308
 {
     char b[308];
 };
-struct FUN_0043e2a0_shell : public QueuedKF
+struct Run_Class_0043e2a0 : public QueuedKF
 {
     void QueuedKF_Run();
 };
@@ -6597,23 +6686,23 @@ struct KFModelLookup
 {
     KFModel* ModelLoader_FindKFModel(const char*);
 };
-struct FUN_0043e480_shell
+struct SetAlreadyInKFMap_Class
 {
     void QueuedKF_SetAlreadyInKFMap(bool);
 };
-struct FUN_0043b640
+struct KFModel_View
 {
     char data[0x14];
-    FUN_0043b640(void*, BSStream*);
+    KFModel_View(void*, BSStream*);
 };
 void _FNV_Warning(const char*, ...);
 
 // Looks up a KFModel by name; if not found, opens the file and loads it into a new KFModel, warning on failure.
 // @fnv 0x0043e2a0
-// src: XBOX_PDB 0x0043e2a0
+// src: XBOX_RETAIL_PDB 0x0043e2a0
 // pdb: QueuedKF::Run | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: kstream, pfile, tempMemContext
-void FUN_0043e2a0_shell::QueuedKF_Run()
+void Run_Class_0043e2a0::QueuedKF_Run()
 {
     AutoMemHelper tempMemContext(0x33, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp",
                                  0x529);
@@ -6621,17 +6710,17 @@ void FUN_0043e2a0_shell::QueuedKF_Run()
         ((KFModelLookup*)g_modelLoader)->ModelLoader_FindKFModel((const char*)((Proc_S*)this)->GetNext());
     if (*(Flt*)((char*)this + 0x30))
     {
-        ((FUN_0043e480_shell*)this)->QueuedKF_SetAlreadyInKFMap(true);
+        ((SetAlreadyInKFMap_Class*)this)->QueuedKF_SetAlreadyInKFMap(true);
         return;
     }
     BSFile* pfile = reinterpret_cast<QueuedFileEntry*>(this)->GetFile(0, 1);
     BSStream kstream;
     if (pfile && ((NiStream*)&kstream)->BSStream_Load((const char*)((Proc_S*)this)->GetNext(), pfile))
-        *(NiPointer<KFModel>*)((char*)this + 0x30) = (KFModel*)new FUN_0043b640(((Proc_S*)this)->GetNext(), &kstream);
+        *(NiPointer<KFModel>*)((char*)this + 0x30) = (KFModel*)new KFModel_View(((Proc_S*)this)->GetNext(), &kstream);
     else
         _FNV_Warning("MODEL ERROR: Could not %s file '%s'.", pfile ? "load" : "find", ((Proc_S*)this)->GetNext());
 }
-}  // namespace fnv_0043e2a0
+}  // namespace fnv_Run_0043e2a0
 
 struct Inner5
 {
@@ -6650,6 +6739,7 @@ struct Holder14
 };
 // Calls f5 on the Inner5 object stored in p, passing a through.
 // @fnv 0x0043ea90
+// src: XBOX_DEBUG_PDB 0x0043ea90
 // pdb: ModelLoader::RemoveReplacementKFListFromMap | ModelLoader.obj | debug, call graph, medium
 // pdb params: apAnim
 void Holder14::ForwardToInner(int aiValue)
@@ -6657,7 +6747,7 @@ void Holder14::ForwardToInner(int aiValue)
     p->f5(aiValue);
 }
 
-struct VirtObj0043fb50
+struct ModelLoader_VirtObj
 {
     virtual void f0();
     virtual void f1();
@@ -6666,22 +6756,23 @@ struct VirtObj0043fb50
     virtual void f4();
     virtual void f5(int);
 };
-struct Standin0043fb50
+struct RemoveHelmetFromMap_Class
 {
     char _pad[0x18];
-    VirtObj0043fb50* m_18;
+    ModelLoader_VirtObj* m_18;
     void DispatchToVirtual(int);
 };
 // Forwards the integer argument to the virtual method f5 of the object stored at m_18.
 // @fnv 0x0043fb50
+// src: XBOX_DEBUG_PDB 0x0043fb50
 // pdb: ModelLoader::RemoveHelmetFromMap | ModelLoader.obj | debug, call graph, medium
 // pdb params: apRef
-void Standin0043fb50::DispatchToVirtual(int aiValue)
+void RemoveHelmetFromMap_Class::DispatchToVirtual(int aiValue)
 {
     m_18->f5(aiValue);
 }
 
-namespace fnv_0043fed0 {
+namespace fnv_QueueMe_0043fed0 {
 
 typedef char _sizecheck_AutoMemContext[sizeof(AutoMemContext) == 4 ? 1 : -1];
 struct ReferenceIntersectionData
@@ -6696,7 +6787,7 @@ struct ReferenceIntersectionData
 typedef char _sizecheck_REF_DECAL_DATA[sizeof(ReferenceIntersectionData) == 28 ? 1 : -1];
 #endif
 #line 6599
-struct FUN_0043fed0_shell : public QueuedReference
+struct QueueMe_Class_0043fed0 : public QueuedReference
 {
     void QueuedReference_QueueMe();
 };
@@ -6842,28 +6933,28 @@ struct QRV
 
 struct DecalList
 {
-    bool FUN_008256d0();
-    ReferenceIntersectionData** FUN_006815c0();
-    DecalList* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    ReferenceIntersectionData** GetItem_Class_006815c0();
+    DecalList* BSstrcat_00726070();
 };
-struct FUN_0041f050_shell
+struct GetDecalRefs_Class
 {
     DecalList* ExtraDataList_GetDecalRefs();
 };
 
-struct FUN_0043cc80_shell
+struct GetPriority_Class
 {
     unsigned char IOTask_GetPriority();
 };
-struct Dummy_0069b080;
-bool __fastcall IsFieldCZero(Dummy_0069b080*);
+struct IsEmpty_Dummy;
+bool __fastcall IsFieldCZero(IsEmpty_Dummy*);
 void __fastcall SetFieldCToFive(char*);
 
 // @fnv 0x0043fed0
-// src: XBOX_PDB 0x0043fed0
+// src: XBOX_RETAIL_PDB 0x0043fed0
 // pdb: QueuedReference::QueueMe | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: bloadTexturesDegraded, tempMemContext, pdecallist, pdata, ptexset
-void FUN_0043fed0_shell::QueuedReference_QueueMe()
+void QueueMe_Class_0043fed0::QueuedReference_QueueMe()
 {
     AutoMemHelper tempMemContext(*(int*)((char*)this + 0x18), true,
                                  "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0x72a);
@@ -6873,26 +6964,26 @@ void FUN_0043fed0_shell::QueuedReference_QueueMe()
         ((QRV*)this)->v12();
     if ((*(RefV**)((char*)this + 0x28)))
     {
-        pdecallist = ((FUN_0041f050_shell*)(*(RefV**)((char*)this + 0x28))->BSFile_GetDevice())->ExtraDataList_GetDecalRefs();
-        while (pdecallist && !pdecallist->FUN_008256d0())
+        pdecallist = ((GetDecalRefs_Class*)(*(RefV**)((char*)this + 0x28))->BSFile_GetDevice())->ExtraDataList_GetDecalRefs();
+        while (pdecallist && !pdecallist->IsEmpty_Class_008256d0())
         {
-            ReferenceIntersectionData* pdata = *pdecallist->FUN_006815c0();
-            pdecallist = pdecallist->FUN_00726070();
+            ReferenceIntersectionData* pdata = *pdecallist->GetItem_Class_006815c0();
+            pdecallist = pdecallist->BSstrcat_00726070();
             if (pdata->m_pHitReference && reinterpret_cast<TESObjectREFR*>(pdata->m_pHitReference)->GetObjectReference()->GetFormType() == 4)
             {
                 BGSTextureSet* ptexset = (BGSTextureSet*)reinterpret_cast<TESObjectREFR*>(pdata->m_pHitReference)->GetObjectReference();
-                ptexset->QueueTextureSet(((FUN_0043cc80_shell*)this)->IOTask_GetPriority(), this, false);
+                ptexset->QueueTextureSet(((GetPriority_Class*)this)->IOTask_GetPriority(), this, false);
             }
         }
     }
     ((QRV*)this)->v11();
-    if (IsFieldCZero((Dummy_0069b080*)this))
+    if (IsFieldCZero((IsEmpty_Dummy*)this))
         SetFieldCToFive((char*)this);
     ((QRV*)this)->v10();
 }
-}  // namespace fnv_0043fed0
+}  // namespace fnv_QueueMe_0043fed0
 
-namespace fnv_00440050 {
+namespace fnv_QueueModels {
 
 typedef char _sizecheck_AutoMemContext[sizeof(AutoMemContext) == 4 ? 1 : -1];
 
@@ -6911,48 +7002,48 @@ struct TESModelV
     virtual char* GetModelFileName();
 };
 
-struct FUN_00571630_shell
+struct GetTESModel_Class
 {
-    TESModelV* FUN_00571630();
+    TESModelV* GetTESModel();
 };
-struct FUN_007af430_shell
+struct BGSSaveFormBuffer_GetForm_Class
 {
     void* BGSSaveFormBuffer_GetForm();
 };
-struct FUN_00444dc0_shell
+struct QueueBoundObject_Class_00444dc0
 {
     void ModelLoader_QueueBoundObject(void*, void*, int, void*, void*);
 };
-struct FUN_004472a0_shell
+struct FindModel_Class
 {
     bool ModelLoader_FindModel(char*, void*);
 };
-struct FUN_00477640_shell
+struct BGSDestructibleObjectForm_View
 {
     void QueueFiles(void*, int, void*);
 };
-FUN_00477640_shell* BGSDestructibleObjectForm_GetDestructionForm(void*);
+BGSDestructibleObjectForm_View* BGSDestructibleObjectForm_GetDestructionForm(void*);
 
 // Loads the model via g_modelLoader, resolves the model file name, and runs the destructor task if present.
 
-}  // namespace fnv_00440050
+}  // namespace fnv_QueueModels
 
 struct IOTaskHack
 {
     void IOTask_Requeue(int aeNewPriority);
 };
-// Forwards this task and a1 to the IOManager at DAT_01202d98 via FUN_00c3df40.
+// Forwards this task and a1 to the IOManager at reloadAudio_01202d98 via RequeueTask.
 // @fnv 0x00440660
-// src: XBOX_PDB 0x00440660
+// src: XBOX_DEBUG_PDB 0x00440660
 // pdb: IOTask::Requeue | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: aeNewPriority
 void IOTaskHack::IOTask_Requeue(int aeNewPriority)
 {
-    ((ModelLoaderIOOperations*)DAT_01202d98)->IOManager_RequeueTask(this, aeNewPriority);
+    ((ModelLoaderIOOperations*)reloadAudio_01202d98)->IOManager_RequeueTask(this, aeNewPriority);
 }
 
-namespace fnv_00440780 {
-struct FUN_00440780_shell : public QueuedReference
+namespace fnv_CheckFinished {
+struct CheckFinished_Class : public QueuedReference
 {
     void QueuedReference_CheckFinished();
 };
@@ -6972,13 +7063,13 @@ struct RefA
 {
     NiAVObject* GetReferenceType();
 };
-struct FUN_004408d0_S
+struct AddBackgroundCloneReference_Class
 {
     void ModelLoader_AddBackgroundCloneReference(void*);
 };
 bool __fastcall BSTask_int64_GetTaskFinished(int*);
 bool __fastcall BSTask_int64_GetTaskCanceled(int*);
-struct VRef_00440780
+struct QueuedReference_VRef
 {
     virtual void v0();
     virtual void v1();
@@ -7120,34 +7211,34 @@ struct VRef_00440780
     virtual bool v137();
 };
 // @fnv 0x00440780
-// src: XBOX_PDB 0x00440780
+// src: XBOX_RETAIL_PDB 0x00440780
 // pdb: QueuedReference::CheckFinished | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: bbackgroundClone
-void FUN_00440780_shell::QueuedReference_CheckFinished()
+void CheckFinished_Class::QueuedReference_CheckFinished()
 {
-    if (fnv_00440780::BSTask_int64_GetTaskFinished((int*)this) && ((IOTask*)this)->QueuedFile_GetAllChildrenFinished() && !fnv_00440780::BSTask_int64_GetTaskCanceled((int*)this))
+    if (fnv_CheckFinished::BSTask_int64_GetTaskFinished((int*)this) && ((IOTask*)this)->QueuedFile_GetAllChildrenFinished() && !fnv_CheckFinished::BSTask_int64_GetTaskCanceled((int*)this))
     {
         if (*(Flt*)((char*)this + 0x2c) && !*(Flt*)((char*)this + 0x30))
             ((GO*)((char*)this + 0x30))
-                ->FUN_0044aed0(((CtlV*)(unsigned int)*(Flt*)((char*)this + 0x2c))->GetNext());
+                ->AssignRefCountedPointer_0044aed0(((CtlV*)(unsigned int)*(Flt*)((char*)this + 0x2c))->GetNext());
         bool bbackgroundClone = false;
         if (*(Flt*)((char*)this + 0x30) && *(TESObjectREFR**)((char*)this + 0x28) != g_thePlayer &&
             g_TES->IsCellBuffered(((::TESObjectREFR*)*(TESObjectREFR**)((char*)this + 0x28))->GetParentCell(), false) &&
             g_TES->IsRefUsable((TESObjectREFR*)*(TESObjectREFR**)((char*)this + 0x28)) &&
             !((RefA*)*(TESObjectREFR**)((char*)this + 0x28))->GetReferenceType())
             bbackgroundClone = true;
-        if ((*(VRef_00440780**)((char*)this + 0x28))->v137() || (*(VRef_00440780**)((char*)this + 0x28))->v136())
+        if ((*(QueuedReference_VRef**)((char*)this + 0x28))->v137() || (*(QueuedReference_VRef**)((char*)this + 0x28))->v136())
             bbackgroundClone = false;
         if (bbackgroundClone)
-            ((FUN_004408d0_S*)g_modelLoader)->ModelLoader_AddBackgroundCloneReference(this);
+            ((AddBackgroundCloneReference_Class*)g_modelLoader)->ModelLoader_AddBackgroundCloneReference(this);
         else
             ((IOTask*)this)->AddToPostProcessQueue();
     }
 }
-}  // namespace fnv_00440780
+}  // namespace fnv_CheckFinished
 
-namespace fnv_00440a90 {
-struct FUN_00440a90_shell : public QueuedReference
+namespace fnv_BackgroundClone {
+struct BackgroundClone_Class : public QueuedReference
 {
     bool QueuedReference_BackgroundClone();
 };
@@ -7296,10 +7387,10 @@ struct QRView
     GO spClone;
 };
 // @fnv 0x00440a90
-// src: XBOX_PDB 0x00440a90
+// src: XBOX_RETAIL_PDB 0x00440a90
 // pdb: QueuedReference::BackgroundClone | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext, bresult
-bool FUN_00440a90_shell::QueuedReference_BackgroundClone()
+bool BackgroundClone_Class::QueuedReference_BackgroundClone()
 {
     bool bresult = false;
     AutoMemHelper tempMemContext(((QRView*)this)->iMemCtx, true,
@@ -7319,10 +7410,10 @@ bool FUN_00440a90_shell::QueuedReference_BackgroundClone()
     }
     return bresult;
 }
-}  // namespace fnv_00440a90
+}  // namespace fnv_BackgroundClone
 
-namespace fnv_00440ba0 {
-struct FUN_00440ba0_shell : public QueuedReference
+namespace fnv_Attach_00440ba0 {
+struct Attach_Class : public QueuedReference
 {
     void QueuedReference_Attach();
 };
@@ -7339,11 +7430,11 @@ struct Flt
     operator unsigned int();
 };
 
-struct FUN_004409e0_shell
+struct RemoveReferenceFromMap_Class
 {
     void ModelLoader_RemoveReferenceFromMap(TESObjectREFR* ref);
 };
-struct FUN_00572350_shell
+struct Is3DCritical_Class
 {
     bool TESObjectREFR_Is3DCritical();
 };
@@ -7353,14 +7444,14 @@ bool __fastcall BSTask_int64_GetTaskCanceled(int* p);
 
 // Processes a queued reference: skips deleted/disabled refs, updates the model loader and cell reference lock, then releases the cell lock.
 // @fnv 0x00440ba0
-// src: XBOX_PDB 0x00440ba0
+// src: XBOX_RETAIL_PDB 0x00440ba0
 // pdb: QueuedReference::Attach | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext, bdisabled
-void FUN_00440ba0_shell::QueuedReference_Attach()
+void Attach_Class::QueuedReference_Attach()
 {
     AutoMemHelper tempMemContext(*(int*)((char*)this + 0x18), true,
                                  "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0x804);
-    if (fnv_00440ba0::BSTask_int64_GetTaskCanceled((int*)this))
+    if (fnv_Attach_00440ba0::BSTask_int64_GetTaskCanceled((int*)this))
         return;
     bool bdisabled = false;
     bdisabled = ((RefH*)*(TESObjectREFR**)((char*)this + 0x28))->GetDisabled() ||
@@ -7380,26 +7471,26 @@ void FUN_00440ba0_shell::QueuedReference_Attach()
             (TESObjectREFR*)*(TESObjectREFR**)((char*)this + 0x28),
             (TESObjectCELL*)((BSOcclusionPlane*)*(TESObjectREFR**)((char*)this + 0x28))->GetCullResult(), reinterpret_cast<QueuedReference*>(this), false);
     }
-    ((FUN_004409e0_shell*)g_modelLoader)->ModelLoader_RemoveReferenceFromMap(*(TESObjectREFR**)((char*)this + 0x28));
+    ((RemoveReferenceFromMap_Class*)g_modelLoader)->ModelLoader_RemoveReferenceFromMap(*(TESObjectREFR**)((char*)this + 0x28));
     if (((BSOcclusionPlane*)*(TESObjectREFR**)((char*)this + 0x28))->GetCullResult())
     {
         FinishScriptRunLockAndReset(
             (char*)((BSOcclusionPlane*)*(TESObjectREFR**)((char*)this + 0x28))->GetCullResult());
-        if (((FUN_00572350_shell*)*(TESObjectREFR**)((char*)this + 0x28))->TESObjectREFR_Is3DCritical())
+        if (((Is3DCritical_Class*)*(TESObjectREFR**)((char*)this + 0x28))->TESObjectREFR_Is3DCritical())
             FinishScriptRun((char*)((BSOcclusionPlane*)*(TESObjectREFR**)((char*)this + 0x28))->GetCullResult());
         ((TESObjectCELL*)((BSOcclusionPlane*)*(TESObjectREFR**)((char*)this + 0x28))->GetCullResult())
             ->CellRefLockLeave();
     }
 }
-}  // namespace fnv_00440ba0
+}  // namespace fnv_Attach_00440ba0
 
-namespace fnv_004412e0 {
+namespace fnv_QueueModels_004412e0 {
 
 struct TESObjectREFR_GetFlags_Helper
 {
     unsigned int CallGetFlags();
 };
-struct FUN_006a7ad0_shell
+struct BSSimpleArray_NiAVObject_1024_GetAt_Class
 {
     unsigned int& BSSimpleArray_NiAVObject_1024_GetAt(int);
 };
@@ -7411,14 +7502,14 @@ struct DismembermentPart
 
 ExtraDataList* __fastcall BSFile_GetDevice(TESObjectREFR*);
 
-struct FUN_00444d40_shell
+struct QueueBoundObject_Class_00444d40_2
 {
     void ModelLoader_QueueBoundObject(unsigned int, IO_TASK_PRIORITY, QueuedActor*, Actor*);
 };
 
-// Queues model-loader tasks for each dismembered limb part of the actor's extra data, then calls FUN_00440050.
+// Queues model-loader tasks for each dismembered limb part of the actor's extra data, then calls QueueModels.
 
-}  // namespace fnv_004412e0
+}  // namespace fnv_QueueModels_004412e0
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -7431,7 +7522,7 @@ class TESAmmo;
 class TESFaction;
 class TESLevItem;
 class TESObjectLIGH;
-namespace fnv_00441560 {
+namespace fnv_QueueModels_00441560 {
 struct PackedRecordData;
 
 struct BipedAnimObject;
@@ -7571,28 +7662,28 @@ typedef char _sizecheck_TESRaceForm[sizeof(TESRaceForm) == 8 ? 1 : -1];
 #line 7436
 
 typedef char _sizecheck_AutoMemContext[sizeof(AutoMemContext) == 4 ? 1 : -1];
-struct FUN_00441560_shell : public QueuedCharacter
+struct QueueModels_Class : public QueuedCharacter
 {
     void LoadBipedModel();
 };
 
-struct N_008c48d0
+struct AddTarget_Class
 {
     void* GetNext();
 };
-struct FUN_006055f0_shell
+struct TESNPC_View
 {
     BipedAnim* CreateBipedAnim(TESObjectREFR*);
 };
-struct FUN_004abd30_shell
+struct BipedAnim_View
 {
     void QueueBipedParts(int, void*, void*);
 };
-struct FUN_00444fe0_shell
+struct QueueHead_Class
 {
     void ModelLoader_QueueHead(TESNPC*, void*, int, QueuedFile*);
 };
-struct FUN_00445a10_shell
+struct QueueAnimations_Class
 {
     void ModelLoader_QueueAnimations(TESModel*, int, void*, TESObjectREFR*, int, int);
 };
@@ -7726,38 +7817,39 @@ struct RefVtbl
 
 // Loads the queued character's biped anim and NPC model via the model loader, then finishes the task.
 // @fnv 0x00441560
+// src: XBOX_RETAIL_PDB 0x00441560
 // pdb: QueuedCharacter::QueueModels | ModelLoader.obj | retail, vtable slot, high
 // pdb locals: pbipedAnim, pnpc, pmodel, tempMemContext
-void FUN_00441560_shell::LoadBipedModel()
+void QueueModels_Class::LoadBipedModel()
 {
     BipedAnim* pbipedAnim;
     TESNPC* pnpc;
     TESModel* pmodel;
     AutoMemHelper tempMemContext(*(int*)((char*)this + 0x18), true,
                                  "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0x8ca);
-    pnpc = (TESNPC*)(*(N_008c48d0**)((char*)this + 0x28))->GetNext();
+    pnpc = (TESNPC*)(*(AddTarget_Class**)((char*)this + 0x28))->GetNext();
     pbipedAnim = (*(RefVtbl**)((char*)this + 0x28))->GetBipedAnim();
     if (!pbipedAnim)
     {
-        pbipedAnim = ((FUN_006055f0_shell*)pnpc)->CreateBipedAnim(*(TESObjectREFR**)((char*)this + 0x28));
+        pbipedAnim = ((TESNPC_View*)pnpc)->CreateBipedAnim(*(TESObjectREFR**)((char*)this + 0x28));
     }
     if (pbipedAnim)
     {
         pnpc->RebuildHeadModel(*(TESObjectREFR**)((char*)this + 0x28), static_cast<void*>(pbipedAnim), 0);
-        ((FUN_004abd30_shell*)pbipedAnim)->QueueBipedParts(((IOTask*)this)->IOTask_GetIOTaskPriority(), (char*)this + 0x44, this);
-        ((FUN_00444fe0_shell*)g_modelLoader)
+        ((BipedAnim_View*)pbipedAnim)->QueueBipedParts(((IOTask*)this)->IOTask_GetIOTaskPriority(), (char*)this + 0x44, this);
+        ((QueueHead_Class*)g_modelLoader)
             ->ModelLoader_QueueHead(pnpc, (char*)this + 0x40, ((IOTask*)this)->IOTask_GetIOTaskPriority(), (QueuedFile*)this);
     }
     pmodel = reinterpret_cast<TESModel*>(static_cast<TESModel*>(pnpc));
-    ((FUN_00445a10_shell*)g_modelLoader)
+    ((QueueAnimations_Class*)g_modelLoader)
         ->ModelLoader_QueueAnimations(pmodel, ((IOTask*)this)->IOTask_GetIOTaskPriority(), this, *(TESObjectREFR**)((char*)this + 0x28), 0,
                                0);
     reinterpret_cast<QueuedActor*>(this)->QueueDismemberedLimbLoads();
 }
-}  // namespace fnv_00441560
+}  // namespace fnv_QueueModels_00441560
 
 class NiBinaryStream;
-namespace fnv_00441e40 {
+namespace fnv_Run_00441e40 {
 
 struct LoadedFile;
 
@@ -7797,7 +7889,7 @@ struct Flt
 {
     operator unsigned int();
 };
-struct FUN_004483a0_t
+struct GetLoadedFileFromMap_Class_004483a0
 {
     LoadedFile* GetHolderValue(void*);
 };
@@ -7814,9 +7906,9 @@ void _FNV_Warning(const char*, ...);
 
 // Loads the next queued file via the model loader; if none, opens the file by index and creates a LoadedFile, otherwise warns.
 
-}  // namespace fnv_00441e40
+}  // namespace fnv_Run_00441e40
 
-namespace fnv_00442350 {
+namespace fnv_ThreadUpdate {
 int __cdecl InitScriptRunLock(void*);
 int __cdecl FinishScriptRunLock(void*);
 // Exe 0x00442350: unit-local Interface view; declarations and layout are preserved.
@@ -7825,12 +7917,12 @@ struct ModelloaderInterfaceView
     static void __cdecl PrintDebugMessage();
 };
 void __fastcall BSTaskThread_WaitTask(char*);
-struct FUN_00442510_Cl;
-void __fastcall BSTaskThread_WaitPause(FUN_00442510_Cl*);
+struct BSTaskThread_Cl;
+void __fastcall BSTaskThread_WaitPause(BSTaskThread_Cl*);
 void __fastcall SignalAtOffset18(char*);
 bool __fastcall BSTask_int64_GetTaskCanceled(int*);
-int __fastcall _ref_0084e3a0(void*);
-struct FUN_00449190_cls
+int __fastcall GetFormID_0084e3a0(void*);
+struct BSTask___int64
 {
     bool BSTask_int64_SwitchState(int, int);
 };
@@ -7863,50 +7955,51 @@ struct VTask
     virtual bool NeedsPostProcess();
 };
 
-}  // namespace fnv_00442350
+}  // namespace fnv_ThreadUpdate
 
 // @fnv 0x00442350
+// src: XBOX_RETAIL_PDB 0x00442350
 // pdb: BackgroundCloneThread::ThreadUpdate | ModelLoader.obj | retail, vtable slot, high
 // pdb locals: spqueuedReference, estate, pqueuedRef
 void BackgroundCloneThread::RunBackgroundClone()
 {
     while (bExit != true)
     {
-        fnv_00442350::BSTaskThread_WaitTask((char*)this);
-        fnv_00442350::InitScriptRunLock((char*)this + 0x34);
-        fnv_00442350::QHeadPtr spqueuedReference(0);
+        fnv_ThreadUpdate::BSTaskThread_WaitTask((char*)this);
+        fnv_ThreadUpdate::InitScriptRunLock((char*)this + 0x34);
+        fnv_ThreadUpdate::QHeadPtr spqueuedReference(0);
         pCloneReferencesQueue->LockFreeQueue_NiPointer_IOTask_Pop(&spqueuedReference);
-        if (*(fnv_00442350::Flt*)&spqueuedReference)
+        if (*(fnv_ThreadUpdate::Flt*)&spqueuedReference)
         {
-            while (*(fnv_00442350::Flt*)&spqueuedReference)
+            while (*(fnv_ThreadUpdate::Flt*)&spqueuedReference)
             {
-                fnv_00442350::BSTaskThread_WaitPause((fnv_00442350::FUN_00442510_Cl*)this);
-                fnv_00442350::ModelloaderInterfaceView::PrintDebugMessage();
-                QueuedReference* pqueuedRef = (QueuedReference*)(unsigned int)*(fnv_00442350::Flt*)&spqueuedReference;
-                int estate = fnv_00442350::_ref_0084e3a0(pqueuedRef);
-                if (!fnv_00442350::BSTask_int64_GetTaskCanceled((int*)pqueuedRef) && ((fnv_00442350::FUN_00449190_cls*)pqueuedRef)->BSTask_int64_SwitchState(estate, 3))
+                fnv_ThreadUpdate::BSTaskThread_WaitPause((fnv_ThreadUpdate::BSTaskThread_Cl*)this);
+                fnv_ThreadUpdate::ModelloaderInterfaceView::PrintDebugMessage();
+                QueuedReference* pqueuedRef = (QueuedReference*)(unsigned int)*(fnv_ThreadUpdate::Flt*)&spqueuedReference;
+                int estate = fnv_ThreadUpdate::GetFormID_0084e3a0(pqueuedRef);
+                if (!fnv_ThreadUpdate::BSTask_int64_GetTaskCanceled((int*)pqueuedRef) && ((fnv_ThreadUpdate::BSTask___int64*)pqueuedRef)->BSTask_int64_SwitchState(estate, 3))
                 {
-                    if (((fnv_00442350::VTask*)pqueuedRef)->NeedsPostProcess())
+                    if (((fnv_ThreadUpdate::VTask*)pqueuedRef)->NeedsPostProcess())
                         ((IOTask*)pqueuedRef)->AddToPostProcessQueue();
-                    ((fnv_00442350::FUN_00449190_cls*)pqueuedRef)->BSTask_int64_SwitchState(3, 5);
+                    ((fnv_ThreadUpdate::BSTask___int64*)pqueuedRef)->BSTask_int64_SwitchState(3, 5);
                 }
                 pCloneReferencesQueue->LockFreeQueue_NiPointer_IOTask_Pop(&spqueuedReference);
-                fnv_00442350::ModelloaderInterfaceView::PrintDebugMessage();
-                fnv_00442350::SignalAtOffset18((char*)this);
+                fnv_ThreadUpdate::ModelloaderInterfaceView::PrintDebugMessage();
+                fnv_ThreadUpdate::SignalAtOffset18((char*)this);
             }
         }
         else
         {
-            fnv_00442350::BSTaskThread_WaitPause((fnv_00442350::FUN_00442510_Cl*)this);
-            fnv_00442350::SignalAtOffset18((char*)this);
+            fnv_ThreadUpdate::BSTaskThread_WaitPause((fnv_ThreadUpdate::BSTaskThread_Cl*)this);
+            fnv_ThreadUpdate::SignalAtOffset18((char*)this);
         }
-        fnv_00442350::FinishScriptRunLock((char*)this + 0x34);
+        fnv_ThreadUpdate::FinishScriptRunLock((char*)this + 0x34);
     }
 }
 
-namespace fnv_00443540 {
+namespace fnv_ReuseQueuedTexture {
 typedef char _sizecheck_BSFileEntry[sizeof(BSFileEntry) == 16 ? 1 : -1];
-struct FUN_00443540_shell : public ModelLoader
+struct ReuseQueuedTexture_Class : public ModelLoader
 {
     bool ModelLoader_ReuseQueuedTexture(BSFileEntry*, int, QueuedFile*);
 };
@@ -7924,19 +8017,19 @@ struct QueueObj : Flt
 {
     QueueObj(int);
 };
-struct S_00448f80
+struct ModelLoader_View
 {
     int ModelLoader_GetQueuedTextureFromMap(BSFileEntry*);
 };
-struct S_0084e3a0
+struct GetFormID_Class
 {
-    int _ref_0084e3a0();
+    int GetFormID_0084e3a0();
 };
-struct FUN_00449190_cls
+struct BSTask___int64
 {
     bool BSTask_int64_SwitchState(int, int);
 };
-struct FUN_0043c3d0_shell
+struct GetLoadDegraded_Class
 {
     bool QueuedTexture_GetLoadDegraded();
 };
@@ -7944,15 +8037,15 @@ struct MLa
 {
     bool IsLoadTexturesDegraded();
 };
-struct Q_0043c050
+struct QueuedTexture_Q
 {
     bool QueuedTexture_SetLoadDegraded(bool);
 };
-struct S_00c3c7e0
+struct QueuedFile_View
 {
     void QueuedFile_AddAdditionalParent(QueuedFile*);
 };
-struct V_00443540
+struct ModelLoader_V
 {
     virtual void v0();
     virtual void v1();
@@ -7965,40 +8058,40 @@ struct V_00443540
 };
 
 // @fnv 0x00443540
-// src: COMMUNITY 0x00443540
+// src: XBOX_RETAIL_PDB 0x00443540
 // pdb: ModelLoader::ReuseQueuedTexture | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apTextureFileEntry, aePriority, apParent
 // pdb locals: spexistingQueuedTexture, estate
-bool FUN_00443540_shell::ModelLoader_ReuseQueuedTexture(BSFileEntry* apTextureFileEntry, int aePriority, QueuedFile* apParent)
+bool ReuseQueuedTexture_Class::ModelLoader_ReuseQueuedTexture(BSFileEntry* apTextureFileEntry, int aePriority, QueuedFile* apParent)
 {
-    QueueObj spexistingQueuedTexture(((S_00448f80*)this)->ModelLoader_GetQueuedTextureFromMap(apTextureFileEntry));
+    QueueObj spexistingQueuedTexture(((ModelLoader_View*)this)->ModelLoader_GetQueuedTextureFromMap(apTextureFileEntry));
     if (spexistingQueuedTexture)
     {
-        int estate = ((S_0084e3a0*)(unsigned int)spexistingQueuedTexture)->_ref_0084e3a0();
-        if (estate < 3 && ((FUN_00449190_cls*)(unsigned int)spexistingQueuedTexture)->BSTask_int64_SwitchState(estate, 2))
+        int estate = ((GetFormID_Class*)(unsigned int)spexistingQueuedTexture)->GetFormID_0084e3a0();
+        if (estate < 3 && ((BSTask___int64*)(unsigned int)spexistingQueuedTexture)->BSTask_int64_SwitchState(estate, 2))
         {
-            if (((FUN_0043c3d0_shell*)(unsigned int)spexistingQueuedTexture)->QueuedTexture_GetLoadDegraded() &&
+            if (((GetLoadDegraded_Class*)(unsigned int)spexistingQueuedTexture)->QueuedTexture_GetLoadDegraded() &&
                 !((MLa*)this)->IsLoadTexturesDegraded())
-                ((Q_0043c050*)(unsigned int)spexistingQueuedTexture)->QueuedTexture_SetLoadDegraded(false);
+                ((QueuedTexture_Q*)(unsigned int)spexistingQueuedTexture)->QueuedTexture_SetLoadDegraded(false);
             if (apParent)
-                ((S_00c3c7e0*)(unsigned int)spexistingQueuedTexture)->QueuedFile_AddAdditionalParent(apParent);
-            if (((FUN_00449190_cls*)(unsigned int)spexistingQueuedTexture)->BSTask_int64_SwitchState(2, estate))
+                ((QueuedFile_View*)(unsigned int)spexistingQueuedTexture)->QueuedFile_AddAdditionalParent(apParent);
+            if (((BSTask___int64*)(unsigned int)spexistingQueuedTexture)->BSTask_int64_SwitchState(2, estate))
             {
                 if (((IOTask*)(unsigned int)spexistingQueuedTexture)->IOTask_GetIOTaskPriority() > aePriority)
-                    ((V_00443540*)(unsigned int)spexistingQueuedTexture)->SetPriority(aePriority);
+                    ((ModelLoader_V*)(unsigned int)spexistingQueuedTexture)->SetPriority(aePriority);
                 else
-                    ((ModelLoaderIOOperations*)DAT_01202d98)->BSTaskManager_int64_ForceSignal();
+                    ((ModelLoaderIOOperations*)reloadAudio_01202d98)->BSTaskManager_int64_ForceSignal();
                 return true;
             }
         }
     }
     return false;
 }
-}  // namespace fnv_00443540
+}  // namespace fnv_ReuseQueuedTexture
 
 class NiControllerSequence;
 class TESAnimGroup;
-namespace fnv_004446a0 {
+namespace fnv_QueueKF {
 struct KFModel
 {
     void InitSequence(char*);
@@ -8028,7 +8121,7 @@ struct KFModel
 typedef char _sizecheck_KFModel[sizeof(KFModel) == 28 ? 1 : -1];
 #endif
 #line 7879
-struct FUN_004446a0_shell : public ModelLoader
+struct QueueKF_Class : public ModelLoader
 {
     bool QueueKFModelLoad(char*, int, QueuedFile*);
 };
@@ -8041,23 +8134,23 @@ struct QHeadLocal
 {
     void SetParent(QueuedFile*);
 };
-namespace FUN_00528cb0 {
-struct FUN_0044cbf0
+namespace SetObjectAndAddReference_Class {
+struct BSTask_int64_DecRefCount_ReleaseTaskReference_Class
 {
     void* p;
-    FUN_0044cbf0(void*);
-    ~FUN_0044cbf0();
+    BSTask_int64_DecRefCount_ReleaseTaskReference_Class(void*);
+    ~BSTask_int64_DecRefCount_ReleaseTaskReference_Class();
 };
 }
-struct FUN_0043e210
+struct ConstructQueuedKF_Class
 {
     unsigned int pad[14];
-    FUN_0043e210(KFModel*, int);
+    ConstructQueuedKF_Class(KFModel*, int);
 };
-struct FUN_0043e0f0
+struct QueuedKF_View
 {
     unsigned int pad[14];
-    FUN_0043e0f0(char*, int);
+    QueuedKF_View(char*, int);
 };
 struct KFMapStand
 {
@@ -8066,31 +8159,32 @@ struct KFMapStand
     virtual bool Get(char*, KFModel**);
 };
 // @fnv 0x004446a0
+// src: XBOX_RETAIL_PDB 0x004446a0
 // pdb: ModelLoader::QueueKF | ModelLoader.obj | retail, object-file run extension, high
 // pdb params: apKFFileName, aePriority, apParent
 // pdb locals: pkfModel, spqueuedKF
-bool FUN_004446a0_shell::QueueKFModelLoad(char* apKFFileName, int aePriority, QueuedFile* apParent)
+bool QueueKF_Class::QueueKFModelLoad(char* apKFFileName, int aePriority, QueuedFile* apParent)
 {
     KFModel* pkfModel = 0;
     if (((KFMapStand**)this)[1]->Get(apKFFileName, &pkfModel))
     {
         if (apParent)
         {
-            FUN_00528cb0::FUN_0044cbf0 spqueuedKF(new FUN_0043e210(pkfModel, aePriority));
+            SetObjectAndAddReference_Class::BSTask_int64_DecRefCount_ReleaseTaskReference_Class spqueuedKF(new ConstructQueuedKF_Class(pkfModel, aePriority));
             ((QHeadLocal*)(unsigned int)*(Flt*)&spqueuedKF)->SetParent(apParent);
             ((QueuedFile*)(unsigned int)*(Flt*)&spqueuedKF)->OnChildCompletion();
             return true;
         }
         return false;
     }
-    FUN_00528cb0::FUN_0044cbf0 spqueuedKF(new FUN_0043e0f0(apKFFileName, aePriority));
+    SetObjectAndAddReference_Class::BSTask_int64_DecRefCount_ReleaseTaskReference_Class spqueuedKF(new QueuedKF_View(apKFFileName, aePriority));
     ((QHeadLocal*)(unsigned int)*(Flt*)&spqueuedKF)->SetParent(apParent);
     ((QueuedFile*)(unsigned int)*(Flt*)&spqueuedKF)->DispatchToManager();
     return true;
 }
-}  // namespace fnv_004446a0
+}  // namespace fnv_QueueKF
 
-namespace fnv_00444dc0 {
+namespace fnv_QueueBoundObject {
 
 struct QHeadPtr
 {
@@ -8107,18 +8201,18 @@ struct QHeadPtrDest
 };
 struct QueueModelHolder
 {
-    void ModelLoader_QueueModel_00443dc0(int, QueueObj*, int, int, int, bool, bool, bool, float);
+    void QueueModel(int, QueueObj*, int, int, int, bool, bool, bool, float);
 };
-struct FUN_00444dc0_ref
+struct TESObjectREFR_ref
 {
     bool TESObjectREFR_GetVisibleDistant();
     bool TESObjectREFR_IsMarker();
     bool TESObjectREFR_GetIsImposter();
 };
-struct FUN_00444dc0_t
+struct QueueBoundObject_Class
 {
-    int ModelLoader_GetModelForBoundObject(TESObject*, FUN_00444dc0_ref*);
-    void ModelLoader_QueueBoundObject(TESObject* apBoundObject, QHeadPtrDest* aspQueuedModel, int aePriority, int apParent, FUN_00444dc0_ref* apQueuedForRef);
+    int ModelLoader_GetModelForBoundObject(TESObject*, TESObjectREFR_ref*);
+    void ModelLoader_QueueBoundObject(TESObject* apBoundObject, QHeadPtrDest* aspQueuedModel, int aePriority, int apParent, TESObjectREFR_ref* apQueuedForRef);
 };
 // Computes a handle and LOD for apObject, queues a model load with fade distance, and assigns the queued handle to apDest.
 // @fnv 0x00444dc0
@@ -8126,8 +8220,8 @@ struct FUN_00444dc0_t
 // pdb: ModelLoader::QueueBoundObject | ModelLoader.obj | retail, call graph (shared callers), high
 // pdb params: apBoundObject, aePriority, apParent, apQueuedForRef
 // pdb locals: spqueuedModel
-void FUN_00444dc0_t::ModelLoader_QueueBoundObject(TESObject* apBoundObject, QHeadPtrDest* aspQueuedModel, int aePriority, int apParent,
-                                         FUN_00444dc0_ref* apQueuedForRef)
+void QueueBoundObject_Class::ModelLoader_QueueBoundObject(TESObject* apBoundObject, QHeadPtrDest* aspQueuedModel, int aePriority, int apParent,
+                                         TESObjectREFR_ref* apQueuedForRef)
 {
     int iHandle = ModelLoader_GetModelForBoundObject(apBoundObject, apQueuedForRef);
     int iLOD = TES::GetModelResourceType(reinterpret_cast<TESObject*>(apBoundObject));
@@ -8137,13 +8231,13 @@ void FUN_00444dc0_t::ModelLoader_QueueBoundObject(TESObject* apBoundObject, QHea
     float fFadeDist = 0.0f;
     if (apQueuedForRef && apQueuedForRef->TESObjectREFR_GetIsImposter())
         fFadeDist = 3.402823466e+38F;
-    ((QueueModelHolder*)g_modelLoader)->ModelLoader_QueueModel_00443dc0(iHandle, &kQueued, aePriority, apParent, iLOD, true, false, false, fFadeDist);
+    ((QueueModelHolder*)g_modelLoader)->QueueModel(iHandle, &kQueued, aePriority, apParent, iLOD, true, false, false, fFadeDist);
     aspQueuedModel->Assign(kQueued);
 }
-}  // namespace fnv_00444dc0
+}  // namespace fnv_QueueBoundObject
 
-namespace fnv_00447080 {
-struct FUN_00447080_shell : public ModelLoader
+namespace fnv_LoadFile {
+struct LoadFile_Class : public ModelLoader
 {
     NiNode* ModelLoader_LoadFile(char*, int, bool, bool, bool, bool);
 };
@@ -8152,33 +8246,33 @@ struct Flt
 {
     operator unsigned int();
 };
-namespace FUN_0043c6e0 {
-struct FUN_0043c830
+namespace QueuedModel_View {
+struct QueuedModel_Class
 {
     unsigned int pad[0xc];
     Flt model;
     unsigned int pad2[5];
-    FUN_0043c830(char*, int, int, bool, int);
-    ~FUN_0043c830();
+    QueuedModel_Class(char*, int, int, bool, int);
+    ~QueuedModel_Class();
 };
 }
-struct FUN_00443ff0Class
+struct SetFaceGenModel_Class
 {
     void QueuedModel_SetFaceGenModel(unsigned char);
 };
-struct FUN_00447190_dummy
+struct QueuedModel_dummy
 {
     void QueuedModel_SetForceLoad(unsigned char);
 };
-struct FUN_0043ccf0_s
+struct Run_Class
 {
     void QueuedModel_Run();
 };
-struct FUN_0043d180_s
+struct Finish_Class
 {
     void QueuedModel_Finish();
 };
-struct FUN_00443190_s
+struct GetCombinedValue_Class
 {
     int GetCombinedValue();
 };
@@ -8186,7 +8280,7 @@ struct ObjA
 {
     void Model_IncManualRefCount();
 };
-struct FUN_0043b230_s
+struct NiObjectNET_View
 {
     NiNode* NiObjectNET_GetControllers();
 };
@@ -8198,24 +8292,24 @@ struct ModelMapStand
     virtual bool Get(char*, Model**);
 };
 // @fnv 0x00447080
-// src: XBOX_PDB 0x00447080
+// src: XBOX_RETAIL_PDB 0x00447080
 // pdb: ModelLoader::LoadFile | ModelLoader.obj | retail, string-set bridge, high
 // pdb params: apFilename, aeLODFadeMult, abPrepareObject, abSuppressWarning, abFaceGenModel, abDontIncrementRefCount
 // pdb locals: pmodel, tempAutoEvent, queuedModel
-NiNode* FUN_00447080_shell::ModelLoader_LoadFile(char* apFilename, int aeLODFadeMult, bool abPrepareObject,
+NiNode* LoadFile_Class::ModelLoader_LoadFile(char* apFilename, int aeLODFadeMult, bool abPrepareObject,
                                          bool abSuppressWarning, bool abFaceGenModel, bool abDontIncrementRefCount)
 {
     Model* pmodel = 0;
     if (!(*(ModelMapStand**)this)->Get(apFilename, &pmodel))
     {
-        FUN_0043c6e0::FUN_0043c830 queuedModel(apFilename, 0, aeLODFadeMult, abPrepareObject, 0);
-        reinterpret_cast<FUN_00443ff0Class*>(&queuedModel)->QueuedModel_SetFaceGenModel(abFaceGenModel);
-        reinterpret_cast<FUN_00447190_dummy*>(&queuedModel)->QueuedModel_SetForceLoad(1);
-        reinterpret_cast<FUN_0043ccf0_s*>(&queuedModel)->QueuedModel_Run();
-        reinterpret_cast<FUN_0043d180_s*>(&queuedModel)->QueuedModel_Finish();
+        QueuedModel_View::QueuedModel_Class queuedModel(apFilename, 0, aeLODFadeMult, abPrepareObject, 0);
+        reinterpret_cast<SetFaceGenModel_Class*>(&queuedModel)->QueuedModel_SetFaceGenModel(abFaceGenModel);
+        reinterpret_cast<QueuedModel_dummy*>(&queuedModel)->QueuedModel_SetForceLoad(1);
+        reinterpret_cast<Run_Class*>(&queuedModel)->QueuedModel_Run();
+        reinterpret_cast<Finish_Class*>(&queuedModel)->QueuedModel_Finish();
         pmodel = (Model*)(unsigned int)queuedModel.model;
     }
-    else if (!reinterpret_cast<FUN_00443190_s*>(pmodel)->GetCombinedValue())
+    else if (!reinterpret_cast<GetCombinedValue_Class*>(pmodel)->GetCombinedValue())
     {
         Warning_005b5e40("MODELS: LoadFile retrieved model %s with a zero ref count", apFilename);
     }
@@ -8223,24 +8317,24 @@ NiNode* FUN_00447080_shell::ModelLoader_LoadFile(char* apFilename, int aeLODFade
     {
         if (!abDontIncrementRefCount)
             reinterpret_cast<ObjA*>(pmodel)->Model_IncManualRefCount();
-        return reinterpret_cast<FUN_0043b230_s*>(pmodel)->NiObjectNET_GetControllers();
+        return reinterpret_cast<NiObjectNET_View*>(pmodel)->NiObjectNET_GetControllers();
     }
     return 0;
 }
-}  // namespace fnv_00447080
+}  // namespace fnv_LoadFile
 
-namespace fnv_00447a40 {
-struct FUN_00447a40_shell : public ModelLoader
+namespace fnv_QueueFaceGenFile {
+struct QueueFaceGenFile_Class : public ModelLoader
 {
     void ModelLoader_QueueFaceGenFile(char*, int, QueuedFile*, int);
 };
 
 struct LoadedFile;
-struct FUN_0044b160 : public NiPointer<LoadedFile>
+struct NiPointer_LoadedFile : public NiPointer<LoadedFile>
 {
-    FUN_0044b160(LoadedFile* pObject) : NiPointer<LoadedFile>(pObject)
+    NiPointer_LoadedFile(LoadedFile* pObject) : NiPointer<LoadedFile>(pObject)
     {}
-    ~FUN_0044b160();
+    ~NiPointer_LoadedFile();
 };
 struct QueueObj
 {
@@ -8261,47 +8355,47 @@ struct QHeadLocal
 {
     void SetParent(QueuedFile*);
 };
-struct FUN_004483a0_S
+struct GetLoadedFileFromMap_Class
 {
     LoadedFile* GetHolderValue(const char*);
 };
-struct FUN_004420b0
+struct QueuedFaceGenFile_Class_004420b0
 {
-    FUN_004420b0(unsigned int, int);
+    QueuedFaceGenFile_Class_004420b0(unsigned int, int);
     char pad[0x40];
 };
-struct FUN_00441f80
+struct QueuedFaceGenFile_View
 {
-    FUN_00441f80(const char*, int, int);
+    QueuedFaceGenFile_View(const char*, int, int);
     char pad[0x40];
 };
 
-// Loads the file via GetHolderValue; if loaded, queues a FUN_004420b0 task with the parent, otherwise queues a FUN_00441f80 task and sets its parent.
+// Loads the file via GetHolderValue; if loaded, queues a QueuedFaceGenFile_Class_004420b0 task with the parent, otherwise queues a QueuedFaceGenFile_View task and sets its parent.
 // @fnv 0x00447a40
-// src: COMMUNITY 0x00447a40
+// src: XBOX_RETAIL_PDB 0x00447a40
 // pdb: ModelLoader::QueueFaceGenFile | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apFileName, aePriority, apParent, aeFileIndex
 // pdb locals: spqueuedFaceGenFile, spLoadedFile
-void FUN_00447a40_shell::ModelLoader_QueueFaceGenFile(char* apFileName, int aePriority, QueuedFile* apParent, int aeFileIndex)
+void QueueFaceGenFile_Class::ModelLoader_QueueFaceGenFile(char* apFileName, int aePriority, QueuedFile* apParent, int aeFileIndex)
 {
-    FUN_0044b160 m_pLoadedFile(((FUN_004483a0_S*)this)->GetHolderValue(apFileName));
+    NiPointer_LoadedFile m_pLoadedFile(((GetLoadedFileFromMap_Class*)this)->GetHolderValue(apFileName));
     if (*(Flt*)&m_pLoadedFile)
     {
         if (apParent)
         {
-            QHeadPtr spqueuedFaceGenFile((int)new FUN_004420b0(*(Flt*)&m_pLoadedFile, aePriority));
+            QHeadPtr spqueuedFaceGenFile((int)new QueuedFaceGenFile_Class_004420b0(*(Flt*)&m_pLoadedFile, aePriority));
             ((QHeadLocal*)(unsigned int)*(Flt*)&spqueuedFaceGenFile)->SetParent(apParent);
             ((QueuedFile*)(unsigned int)*(Flt*)&spqueuedFaceGenFile)->OnChildCompletion();
         }
         return;
     }
-    QHeadPtr spqueuedFaceGenFile((int)new FUN_00441f80(apFileName, aePriority, aeFileIndex));
+    QHeadPtr spqueuedFaceGenFile((int)new QueuedFaceGenFile_View(apFileName, aePriority, aeFileIndex));
     ((QHeadLocal*)(unsigned int)*(Flt*)&spqueuedFaceGenFile)->SetParent(apParent);
     ((QueuedFile*)(unsigned int)*(Flt*)&spqueuedFaceGenFile)->DispatchToManager();
 }
-}  // namespace fnv_00447a40
+}  // namespace fnv_QueueFaceGenFile
 
-struct Virt00448370
+struct ModelLoader_RemoveLoadedFileFromMap_Virt
 {
     virtual void f0();
     virtual void f1();
@@ -8310,10 +8404,10 @@ struct Virt00448370
     virtual void f4();
     virtual void f5(int);
 };
-struct Stand00448370
+struct ModelLoader_RemoveLoadedFileFromMap_Stand
 {
     char _pad[0x24];
-    Virt00448370* field24;
+    ModelLoader_RemoveLoadedFileFromMap_Virt* field24;
     void __thiscall ModelLoader_RemoveLoadedFileFromMap(int);
 };
 // Calls the virtual method f5 on field24, passing a through.
@@ -8323,38 +8417,38 @@ struct Stand00448370
 // pdb note: debug build links it to ModelLoader::RemoveLoadedFileFromMap
 // pdb params: apModelFileName, apModel
 // pdb locals: bresult
-void __thiscall Stand00448370::ModelLoader_RemoveLoadedFileFromMap(int aiValue)
+void __thiscall ModelLoader_RemoveLoadedFileFromMap_Stand::ModelLoader_RemoveLoadedFileFromMap(int aiValue)
 {
     field24->f5(aiValue);
 }
 
-namespace fnv_00448cc0 {
-struct GlobalObject_00448e00
+namespace fnv_ProcessQueuedTasks {
+struct ClearPair_GlobalObject
 {
-    GlobalObject_00448e00();
+    ClearPair_GlobalObject();
     __int64 iStart;
     __int64 iEnd;
 };
-struct FUN_00448e30_this
+struct BSPrecisionTimer
 {
     void BSPrecisionTimer_Reset(float);
 };
 bool __fastcall IsNotStateSix(int);
 bool __fastcall BSPrecisionTimer_Check(__int64*);
-extern float DAT_01017130;
-struct FUN_004499c0
+extern float kFloat_100000;
+struct ConstructLockFreeMapIteratorVariantB_Class
 {
-    ~FUN_004499c0();
+    ~ConstructLockFreeMapIteratorVariantB_Class();
     void* p0;
     void* p1;
     void* p2;
     void* p3;
 };
-struct FUN_0044cc10 : public FUN_004499c0
+struct ConstructLockFreeMapIterator_Class : public ConstructLockFreeMapIteratorVariantB_Class
 {
-    FUN_0044cc10();
+    ConstructLockFreeMapIterator_Class();
 };
-struct FUN_006ebde0_shell
+struct LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished_Class
 {
     bool LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished();
 };
@@ -8371,7 +8465,7 @@ struct Flt
 {
     operator unsigned int();
 };
-struct QueuedTask_00448cc0
+struct ProcessQueuedTasks_QueuedTask
 {
     virtual void v00();
     virtual void v04();
@@ -8383,68 +8477,68 @@ struct QueuedTask_00448cc0
     virtual void v1c();
     virtual void Run();
 };
-struct Queue_00448cc0
+struct ProcessQueuedTasks_Queue
 {
-    bool ProcessIteration(FUN_0044cc10*, int*, QueueObj*, bool);
+    bool ProcessIteration(ConstructLockFreeMapIterator_Class*, int*, QueueObj*, bool);
 };
-struct ModelLoaderStand_00448cc0
+struct ProcessQueuedTasks_ModelLoaderStand
 {
     char pad[0xc];
-    Queue_00448cc0* m_pPrimaryTaskProcessor;
+    ProcessQueuedTasks_Queue* m_pPrimaryTaskProcessor;
     bool ProcessQueuedTasks();
 };
 
 // Initializes a timer, then repeatedly dequeues tasks and runs them until the queue is empty or the timer expires; returns whether the queue is empty.
 // @fnv 0x00448cc0
-bool ModelLoaderStand_00448cc0::ProcessQueuedTasks()
+bool ProcessQueuedTasks_ModelLoaderStand::ProcessQueuedTasks()
 {
-    GlobalObject_00448e00 kTimer;
-    if (IsNotStateSix((int)DAT_01202d98))
-        ((FUN_00448e30_this*)&kTimer)->BSPrecisionTimer_Reset(DAT_01017130);
+    ClearPair_GlobalObject kTimer;
+    if (IsNotStateSix((int)reloadAudio_01202d98))
+        ((BSPrecisionTimer*)&kTimer)->BSPrecisionTimer_Reset(kFloat_100000);
     else
-        ((FUN_00448e30_this*)&kTimer)->BSPrecisionTimer_Reset(5.0f);
+        ((BSPrecisionTimer*)&kTimer)->BSPrecisionTimer_Reset(5.0f);
     {
-        FUN_0044cc10 kTaskList;
-        while (!((FUN_006ebde0_shell*)&kTaskList)->LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished() && !BSPrecisionTimer_Check((__int64*)&kTimer))
+        ConstructLockFreeMapIterator_Class kTaskList;
+        while (!((LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished_Class*)&kTaskList)->LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished() && !BSPrecisionTimer_Check((__int64*)&kTimer))
         {
             int iCount = 0;
             QueueObj kTask(0);
             if (m_pPrimaryTaskProcessor->ProcessIteration(&kTaskList, &iCount, &kTask, true))
-                ((QueuedTask_00448cc0*)(unsigned int)*(Flt*)&kTask)->Run();
+                ((ProcessQueuedTasks_QueuedTask*)(unsigned int)*(Flt*)&kTask)->Run();
         }
-        return ((FUN_006ebde0_shell*)&kTaskList)->LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished();
+        return ((LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished_Class*)&kTaskList)->LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished();
     }
 }
-}  // namespace fnv_00448cc0
+}  // namespace fnv_ProcessQueuedTasks
 
-namespace fnv_0044afe0 {
+namespace fnv_NiPointer_KFModel {
 struct KFModel
 {
     void KFModel_IncRefCount(void);
 };
-struct S0044afe0
+struct NiPointer_KFModel
 {
     KFModel* p;
-    S0044afe0* SetRetainedKFModel(KFModel* a);
+    NiPointer_KFModel* SetRetainedKFModel(KFModel* a);
 };
-// Stores the given KFModel pointer in p and, if it is non-null, calls its FUN_0044b010 method; returns this.
+// Stores the given KFModel pointer in p and, if it is non-null, calls its IncRefCount method; returns this.
 // @fnv 0x0044afe0
-// src: GUESS 0x0044afe0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x0044afe0
 // pdb: NiPointer<KFModel>::NiPointer<KFModel> | ModelLoader.obj | debug, call graph, medium
 // pdb params: pObject
-S0044afe0* S0044afe0::SetRetainedKFModel(KFModel* apModel)
+NiPointer_KFModel* NiPointer_KFModel::SetRetainedKFModel(KFModel* apModel)
 {
     p = apModel;
     if (p != 0)
         p->KFModel_IncRefCount();
     return this;
 }
-}  // namespace fnv_0044afe0
+}  // namespace fnv_NiPointer_KFModel
 
-namespace fnv_00528ce0 {
+namespace fnv_LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt {
 bool __cdecl CompareAndSwapEx(void*, int, int);
 int __fastcall ClearLowBit(int*);
-struct FUN_0044df00Class
+struct ForwardClearLowBit_Class
 {
     char* ClearLowBit_Thunk();
 };
@@ -8472,18 +8566,18 @@ struct V40
     virtual void f0f();
     virtual void f10();
 };
-struct FUN_00528ce0_shell
+struct LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt_Class
 {
     V40* pObject;
-    bool LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt_00528ce0(void* apA, void* apB);
+    bool LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt(void* apA, void* apB);
     bool ProcessNode(void* apA, void* apB);
-    void FUN_005292a0(int);
+    void SetRace_Class(int);
     void LockFreeMap_LockFreeMapInterface_ClearReferencedNodes();
 };
 
 // @fnv 0x00528ce0
 // src: COMMUNITY 0x00528ce0
-bool FUN_00528ce0_shell::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt_00528ce0(void* apA, void* apB)
+bool LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt_Class::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt(void* apA, void* apB)
 {
     bool bResult = false;
     while (1)
@@ -8499,12 +8593,12 @@ bool FUN_00528ce0_shell::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_Loc
             unsigned int kNew;
             reinterpret_cast<GO*>(&kOld)->SetTaggedPointer(false, (void*)ClearLowBit((int*)((char*)this + 0x18)));
             reinterpret_cast<GO*>(&kNew)->SetTaggedPointer(true, (void*)ClearLowBit((int*)((char*)this + 0x18)));
-            if (!CompareAndSwapEx(((FUN_0044df00Class*)((char*)this + 0x14))->ClearLowBit_Thunk() + 8,
+            if (!CompareAndSwapEx(((ForwardClearLowBit_Class*)((char*)this + 0x14))->ClearLowBit_Thunk() + 8,
                               (unsigned int)*(Flt*)&kNew, (unsigned int)*(Flt*)&kOld))
                 continue;
             reinterpret_cast<GO*>(&kCur)->SetTaggedPointer(false, (void*)ClearLowBit((int*)((char*)this + 0x14)));
             if (CompareAndSwapEx(*(void**)((char*)this + 0x10), (unsigned int)*(Flt*)&kOld, (unsigned int)*(Flt*)&kCur))
-                FUN_005292a0(ClearLowBit((int*)((char*)this + 0x14)));
+                SetRace_Class(ClearLowBit((int*)((char*)this + 0x14)));
             else
                 ProcessNode(apA, apB);
             pObject->f10();
@@ -8515,19 +8609,19 @@ bool FUN_00528ce0_shell::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_Loc
     LockFreeMap_LockFreeMapInterface_ClearReferencedNodes();
     return bResult;
 }
-}  // namespace fnv_00528ce0
+}  // namespace fnv_LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt
 
-namespace fnv_00443270 {
-struct FUN_006ebde0_shell
+namespace fnv_OutputModelMapContents {
+struct LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished_Class
 {
     bool LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished();
 };
-struct FUN_00443190_shell
+struct GetCombinedValue_Class_00443190_2
 {
     int GetCombinedValue();
 };
 int __fastcall KFModel_GetRefCount(int*);
-int __fastcall _ref_0084e3a0(void*);
+int __fastcall GetFormID_0084e3a0(void*);
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 void __cdecl _FNV_Warning(const char*, ...);
 unsigned int __cdecl _strlen(const char*);
@@ -8536,25 +8630,25 @@ struct Flt
 {
     operator unsigned int();
 };
-struct FUN_004431d0
+struct LockFreeStringMap_Model__LockFreeStringMapIterator
 {
     char m_buf[0x10c];
-    ~FUN_004431d0();
+    ~LockFreeStringMap_Model__LockFreeStringMapIterator();
 };
-struct FUN_004498e0 : FUN_004431d0
+struct ConstructModelMapIterator_Class : LockFreeStringMap_Model__LockFreeStringMapIterator
 {
-    FUN_004498e0();
+    ConstructModelMapIterator_Class();
 };
-struct FUN_00443220
+struct LockFreeStringMap_KFModel__LockFreeStringMapIterator
 {
     char m_buf[0x110];
-    ~FUN_00443220();
+    ~LockFreeStringMap_KFModel__LockFreeStringMapIterator();
 };
-struct FUN_00449960 : FUN_00443220
+struct ConstructKFModelMapIterator_Class : LockFreeStringMap_KFModel__LockFreeStringMapIterator
 {
-    FUN_00449960();
+    ConstructKFModelMapIterator_Class();
 };
-struct Map_443270
+struct LockFreeMap_PathingRequest_PathingTaskData_Map
 {
     virtual void v00();
     virtual void v04();
@@ -8576,7 +8670,7 @@ struct Map_443270
     virtual int GetCount();
     bool LockFreeMap_PathingRequest_PathingTaskData_GetNext(void* arIterator, const char** arKey, void** arData, int abSwitchBuckets);
 };
-struct File_443270
+struct ModelLoader_File
 {
     virtual void v00();
     virtual void v04();
@@ -8598,34 +8692,34 @@ struct File_443270
     virtual void v44();
     virtual void Write(const char*, unsigned int);
 };
-struct FUN_00443270_shell
+struct OutputModelMapContents_Class
 {
-    Map_443270* m_pModels;
-    Map_443270* m_pAnims;
-    void ModelLoader_OutputModelMapContents(File_443270* apFile, bool abShowZeroCountModels);
+    LockFreeMap_PathingRequest_PathingTaskData_Map* m_pModels;
+    LockFreeMap_PathingRequest_PathingTaskData_Map* m_pAnims;
+    void ModelLoader_OutputModelMapContents(ModelLoader_File* apFile, bool abShowZeroCountModels);
 };
 // Iterates the model and animation maps, formats each entry's counts into a line, logs it via _FNV_Warning and optionally writes it to pFile.
 // @fnv 0x00443270
-// src: XBOX_PDB 0x00443270
+// src: XBOX_RETAIL_PDB 0x00443270
 // pdb: ModelLoader::OutputModelMapContents | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apFile, abShowZeroCountModels
 // pdb locals: iterator, pfileName, pmodel, buf, pkfModel, textline
-void FUN_00443270_shell::ModelLoader_OutputModelMapContents(File_443270* apFile, bool abShowZeroCountModels)
+void OutputModelMapContents_Class::ModelLoader_OutputModelMapContents(ModelLoader_File* apFile, bool abShowZeroCountModels)
 {
     if (m_pModels->GetCount())
     {
-        FUN_004498e0 kIter;
-        while (!((FUN_006ebde0_shell*)&kIter)->LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished())
+        ConstructModelMapIterator_Class kIter;
+        while (!((LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished_Class*)&kIter)->LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished())
         {
             const char* pKey = 0;
             void* pVal = 0;
             if (m_pModels->LockFreeMap_PathingRequest_PathingTaskData_GetNext(&kIter, &pKey, &pVal, 1))
             {
-                if (((FUN_00443190_shell*)pVal)->GetCombinedValue() > 0 || abShowZeroCountModels)
+                if (((GetCombinedValue_Class_00443190_2*)pVal)->GetCombinedValue() > 0 || abShowZeroCountModels)
                 {
                     char acBuf[1024];
                     _sprintf_s(acBuf, 1024, "MODELS:\t%3d\t%3d\t%3d\t%s\r\n",
-                               ((FUN_00443190_shell*)pVal)->GetCombinedValue(), ((GridArray*)pVal)->GetCenterX(),
+                               ((GetCombinedValue_Class_00443190_2*)pVal)->GetCombinedValue(), ((GridArray*)pVal)->GetCenterX(),
                                ((GridArray*)pVal)->m_fCenterY(), pKey);
                     _FNV_Warning(acBuf);
                     if (apFile)
@@ -8636,8 +8730,8 @@ void FUN_00443270_shell::ModelLoader_OutputModelMapContents(File_443270* apFile,
     }
     if (m_pAnims->GetCount())
     {
-        FUN_00449960 kIter2;
-        while (!((FUN_006ebde0_shell*)&kIter2)->LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished())
+        ConstructKFModelMapIterator_Class kIter2;
+        while (!((LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished_Class*)&kIter2)->LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished())
         {
             const char* pKey2 = 0;
             void* pVal2 = 0;
@@ -8646,7 +8740,7 @@ void FUN_00443270_shell::ModelLoader_OutputModelMapContents(File_443270* apFile,
                 if (KFModel_GetRefCount((int*)pVal2) > 0)
                 {
                     BSStringT<char> kStr;
-                    kStr.PrintfString("ANIMATION:\t%3d\t%3d\t%3d\t%s\r\n", KFModel_GetRefCount((int*)pVal2), _ref_0084e3a0(pVal2),
+                    kStr.PrintfString("ANIMATION:\t%3d\t%3d\t%3d\t%s\r\n", KFModel_GetRefCount((int*)pVal2), GetFormID_0084e3a0(pVal2),
                                  ((BSAudio*)pVal2)->GetAudioBackendData(), pKey2);
                     _FNV_Warning((const char*)(unsigned int)*(Flt*)&kStr);
                     if (apFile)
@@ -8656,7 +8750,7 @@ void FUN_00443270_shell::ModelLoader_OutputModelMapContents(File_443270* apFile,
         }
     }
 }
-}  // namespace fnv_00443270
+}  // namespace fnv_OutputModelMapContents
 
 // pdb: class FileFinder, size 0x10 (here 0x1), 1 members
 struct FileFinder
@@ -8665,6 +8759,7 @@ struct FileFinder
 };
 NiFile* __cdecl ArchiveManager_GetFileByFileEntry(int, int, int, int);
 // @fnv 0x00c3cff0
+// src: XBOX_RETAIL_PDB 0x00c3cff0
 // pdb: QueuedFileEntry::GetFile | QueuedFiles.obj | retail, upstream name already matches, high
 // pdb params: aeArchiveTypeIndex, aeArchiveType
 // pdb locals: pfile, plookupFileName
@@ -8691,6 +8786,7 @@ struct TextureCancellationOperations : QueuedTexture
 };
 
 // @fnv 0x0043c650
+// src: XBOX_RETAIL_PDB 0x0043c650
 // pdb: QueuedTexture::Cancel | ModelLoader.obj | retail, vtable slot, high
 // pdb params: aePreviousState, apTaskOwner
 void TextureCancellationOperations::CancelTexture(int aePreviousState, void* apTaskOwner)
@@ -8698,15 +8794,15 @@ void TextureCancellationOperations::CancelTexture(int aePreviousState, void* apT
     QueuedFile_Cancel(aePreviousState, reinterpret_cast<RefObj*>(apTaskOwner));
     if (GetFileEntry())
     {
-        if (reinterpret_cast<FUN_0043c630_shell*>(this)->QueuedTexture_GetInQueuedTextureMap())
+        if (reinterpret_cast<GetInQueuedTextureMap_Class*>(this)->QueuedTexture_GetInQueuedTextureMap())
         {
-            reinterpret_cast<FUN_0043c100_shell*>(this)->QueuedTexture_SetInQueuedTextureMap(false);
+            reinterpret_cast<SetInQueuedTextureMap_Class*>(this)->QueuedTexture_SetInQueuedTextureMap(false);
             g_modelLoader->ForwardToVTableSlot(GetFileEntry());
         }
     }
 }
 
-struct FUN_00449130_s
+struct BSTask_int64_GetTaskCanceled_Class
 {
     bool __fastcall BSTask_int64_GetTaskCanceled();
 };
@@ -8714,52 +8810,52 @@ struct Flt_s
 {
     operator unsigned int();
 };
-struct FUN_0043ea30_s
+struct NotifyChildFinishedPostProcessing_Class
 {
     void QueuedReplacementKFList_NotifyChildFinishedPostProcessing();
 };
-struct FUN_00490fa0_s
+struct Animation_View
 {
     void Animation_QueueReplacementAnimation(unsigned int);
 };
-struct FUN_0043e9b0_s
+struct QueuedReplacementKF_View
 {
     void QueuedReplacementKF_PostProcess();
 };
 // @fnv 0x0043e9b0
-// src: XBOX_PDB 0x0043e9b0
+// src: XBOX_RETAIL_PDB 0x0043e9b0
 // pdb: QueuedReplacementKF::PostProcess | ModelLoader.obj | retail, upstream name already matches, high
-void FUN_0043e9b0_s::QueuedReplacementKF_PostProcess()
+void QueuedReplacementKF_View::QueuedReplacementKF_PostProcess()
 {
-    if (!((FUN_00449130_s*)this)->BSTask_int64_GetTaskCanceled())
+    if (!((BSTask_int64_GetTaskCanceled_Class*)this)->BSTask_int64_GetTaskCanceled())
     {
-        ((FUN_00490fa0_s*)*(void**)((char*)this + 0x38))->Animation_QueueReplacementAnimation((unsigned int)*(Flt_s*)((char*)this + 0x30));
+        ((Animation_View*)*(void**)((char*)this + 0x38))->Animation_QueueReplacementAnimation((unsigned int)*(Flt_s*)((char*)this + 0x30));
         if (*(void**)((char*)this + 0x3c))
-            ((FUN_0043ea30_s*)*(void**)((char*)this + 0x3c))->QueuedReplacementKFList_NotifyChildFinishedPostProcessing();
+            ((NotifyChildFinishedPostProcessing_Class*)*(void**)((char*)this + 0x3c))->QueuedReplacementKFList_NotifyChildFinishedPostProcessing();
     }
 }
 
-namespace fnv_0043ea30 {
+namespace fnv_NotifyChildFinishedPostProcessing {
 struct Holder14
 {
     void ForwardToInner(int);
 };
-struct FUN_0043ea30_shell : IOTask
+struct NotifyChildFinishedPostProcessing_Class_0043ea30 : IOTask
 {
     void QueuedReplacementKFList_NotifyChildFinishedPostProcessing();
 };
 // @fnv 0x0043ea30
-// src: XBOX_PDB 0x0043ea30
+// src: XBOX_DEBUG_PDB 0x0043ea30
 // pdb: QueuedReplacementKFList::NotifyChildFinishedPostProcessing | ModelLoader.obj | debug, upstream name already matches, high
-void FUN_0043ea30_shell::QueuedReplacementKFList_NotifyChildFinishedPostProcessing()
+void NotifyChildFinishedPostProcessing_Class_0043ea30::QueuedReplacementKFList_NotifyChildFinishedPostProcessing()
 {
     ((int*)this)[12]++;
     if (BSTask_int64_GetTaskFinished() && QueuedFile_GetAllChildrenFinished() && ((int*)this)[11] == ((int*)this)[12])
         ((Holder14*)g_modelLoader)->ForwardToInner(((int*)this)[10]);
 }
-}  // namespace fnv_0043ea30
+}  // namespace fnv_NotifyChildFinishedPostProcessing
 
-namespace fnv_0043f240 {
+namespace fnv_Run_0043f240 {
 
 struct BipedAnim
 {
@@ -8769,36 +8865,37 @@ struct BipedAnim
 
 bool __fastcall BSTask_int64_GetTaskCanceled(int*);
 
-}  // namespace fnv_0043f240
+}  // namespace fnv_Run_0043f240
 
-namespace fnv_00440710 {
-extern int _data_011c16bc;
+namespace fnv_QueueAttachDistant3DTask {
+extern int g_uiSharedDword;
 struct QueueObj
 {
     int x;
     QueueObj(int);
     ~QueueObj();
 };
-struct E_00449210
+struct LockFreeQueue_NiPointer_QueuedReference_E
 {
     void LockFreeQueue_NiPointer_IOTask_Push(QueueObj*);
 };
-struct FUN_00440710_t
+struct QueueAttachDistant3DTask_Class
 {
     int p0, p1, p2, p3, p4, p5, p6;
-    E_00449210* q;
+    LockFreeQueue_NiPointer_QueuedReference_E* q;
     void DispatchToQueue(int a);
 };
-// Constructs a QueueObj from a and passes its address to q->FUN_00449240.
+// Constructs a QueueObj from a and passes its address to q->Push.
 // @fnv 0x00440710
+// src: XBOX_DEBUG_PDB 0x00440710
 // pdb: ModelLoader::QueueAttachDistant3DTask | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: apTask
-void FUN_00440710_t::DispatchToQueue(int aiValue)
+void QueueAttachDistant3DTask_Class::DispatchToQueue(int aiValue)
 {
     QueueObj o(aiValue);
     q->LockFreeQueue_NiPointer_IOTask_Push(&o);
 }
-}  // namespace fnv_00440710
+}  // namespace fnv_QueueAttachDistant3DTask
 
 struct Loader_S
 {
@@ -8807,7 +8904,7 @@ struct Loader_S
 };
 // Calls ReleaseAllObjects and ProcessQueuedTasks on g_modelLoader and returns 1 only if both return nonzero.
 // @fnv 0x00446e40
-// src: COMMUNITY 0x00446e40
+// src: XBOX_RETAIL_PDB 0x00446e40
 // pdb: ModelLoader::UpdateSecondaryQueueCallback | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: bresult2, bresult1
 char ModelLoader_UpdateSecondaryQueueCallback()
@@ -8819,19 +8916,20 @@ char ModelLoader_UpdateSecondaryQueueCallback()
     return (a && b) ? 1 : 0;
 }
 
-struct S_0044dbc0
+struct InterfacedClass_View
 {
-    virtual ~S_0044dbc0();
+    virtual ~InterfacedClass_View();
 };
-struct FUN_00449c50 : S_0044dbc0
+struct DestroyModelStringMap_Class : InterfacedClass_View
 {
     void ClearBucketsAndRecreateManager(int);
-    virtual ~FUN_00449c50();
+    virtual ~DestroyModelStringMap_Class();
 };
-// Destructor that calls FUN_0044c480 with argument 1.
+// Destructor that calls ClearBucketsAndRecreateManager_Class with argument 1.
 // @fnv 0x00449c50
+// src: GUESS 0x00449c50 (confidence: medium)
 // pdb: LockFreeStringMap<Model *>::~LockFreeStringMap<Model *> | ModelLoader.obj | debug, object-file run extension, low
-FUN_00449c50::~FUN_00449c50()
+DestroyModelStringMap_Class::~DestroyModelStringMap_Class()
 {
     ClearBucketsAndRecreateManager(1);
 }
@@ -8841,7 +8939,7 @@ struct TESObjectREFR_GetFlags_Helper
     unsigned int CallGetFlags();
 };
 
-struct FUN_00449cb0_Helper
+struct ComputeNameHash_Helper
 {
     unsigned int ComputeNameHash(char* name);
 };
@@ -8851,7 +8949,7 @@ struct FUN_00449cb0_Helper
 // pdb: LockFreeStringMap<Model *>::GetBucketForKey | ModelLoader.obj | debug, object-file run extension, low
 // pdb params: apKey
 // pdb locals: ihash
-unsigned int FUN_00449cb0_Helper::ComputeNameHash(char* name)
+unsigned int ComputeNameHash_Helper::ComputeNameHash(char* name)
 {
     unsigned int hash = 0;
     while (*name)
@@ -8862,73 +8960,75 @@ unsigned int FUN_00449cb0_Helper::ComputeNameHash(char* name)
     return hash % ((TESObjectREFR_GetFlags_Helper*)((TESObjectREFR*)this))->CallGetFlags();
 }
 
-struct FUN_0044c480
+struct ClearBucketsAndRecreateManager_Class
 {
-    virtual ~FUN_0044c480();
-    void FUN_0044c3f0(int);
+    virtual ~ClearBucketsAndRecreateManager_Class();
+    void DestroyLockFreeMap_Class(int);
 };
 
-struct FUN_00449d60 : FUN_0044c480
+struct DestroyKFModelStringMap_Class : ClearBucketsAndRecreateManager_Class
 {
-    virtual ~FUN_00449d60();
+    virtual ~DestroyKFModelStringMap_Class();
 };
 
-// Destructor that calls FUN_0044c3f0 with 1.
+// Destructor that calls DestroyLockFreeMap_Class with 1.
 // @fnv 0x00449d60
-FUN_00449d60::~FUN_00449d60()
+// src: GUESS 0x00449d60 (confidence: medium)
+DestroyKFModelStringMap_Class::~DestroyKFModelStringMap_Class()
 {
-    FUN_0044c3f0(1);
+    DestroyLockFreeMap_Class(1);
 }
 
-namespace fnv_00449ec0 {
-extern int DAT_0101737c;
-struct FUN_0044c480
+namespace fnv_DestroyBaseStringMap {
+extern int _LockFreeStringMap_PAVLoadedFile_vtable;
+struct ClearBucketsAndRecreateManager_Class
 {
-    virtual ~FUN_0044c480();
+    virtual ~ClearBucketsAndRecreateManager_Class();
     void M(bool);
 };
-struct FUN_00449ec0 : FUN_0044c480
+struct DestroyBaseStringMap_Class : ClearBucketsAndRecreateManager_Class
 {
-    virtual ~FUN_00449ec0();
+    virtual ~DestroyBaseStringMap_Class();
 };
 // Destructor that calls M(true) on the base class.
 // @fnv 0x00449ec0
-FUN_00449ec0::~FUN_00449ec0()
+// src: GUESS 0x00449ec0 (confidence: low)
+DestroyBaseStringMap_Class::~DestroyBaseStringMap_Class()
 {
     M(true);
 }
-}  // namespace fnv_00449ec0
+}  // namespace fnv_DestroyBaseStringMap
 
-namespace fnv_0044b300 {
-struct FUN_0044b2a0_Class
+namespace fnv_AssignFaceGenMeshData {
+struct BSFaceGenModelMeshData_View
 {
     void InitScriptRunLock_Thunk();
 };
-void __fastcall FUN_0044b2e0(void*);
-struct FUN_0044b300_Class
+void __fastcall BSFaceGenModelMeshData(void*);
+struct AssignFaceGenMeshData_Class
 {
-    FUN_0044b2a0_Class* m_pObject;
-    FUN_0044b300_Class* ProcessAndReturnValue_0044b300(FUN_0044b2a0_Class* value);
+    BSFaceGenModelMeshData_View* m_pObject;
+    AssignFaceGenMeshData_Class* AssignFaceGenMeshData(BSFaceGenModelMeshData_View* value);
 };
 // @fnv 0x0044b300
-// src: GUESS 0x0044b300 (confidence: low)
+// src: GUESS 0x0044b300 (confidence: high)
 // pdb: NiPointer<BSFaceGenModelMeshData>::operator= | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: pObject
-FUN_0044b300_Class* FUN_0044b300_Class::ProcessAndReturnValue_0044b300(FUN_0044b2a0_Class* apObject)
+AssignFaceGenMeshData_Class* AssignFaceGenMeshData_Class::AssignFaceGenMeshData(BSFaceGenModelMeshData_View* apObject)
 {
     if (m_pObject != apObject)
     {
         if (m_pObject)
-            FUN_0044b2e0(m_pObject);
+            BSFaceGenModelMeshData(m_pObject);
         m_pObject = apObject;
         if (m_pObject)
             m_pObject->InitScriptRunLock_Thunk();
     }
     return this;
 }
-}  // namespace fnv_0044b300
+}  // namespace fnv_AssignFaceGenMeshData
 
-namespace fnv_005292a0 {
+namespace fnv_SetRace {
 struct QIdlePtr
 {
     QIdlePtr& operator=(void*);
@@ -8938,14 +9038,14 @@ struct ModelLoaderDeletedNodeScanCall
 { // Local call-only form of LockFreeMap<K,T>::DeletedNodeScanner: 0x005292a0 calls 0x0044f070, but this erased queue does not identify its K/T specialization.
     void ScanForDeletedNodes();
 };
-struct FUN_005292a0
+struct SetRace_Class
 {
     unsigned int f0, f4, f8, fc, f10, f14, f18, f1c;
     unsigned int f20;
     void SetRace(unsigned int race);
 };
 // @fnv 0x005292a0
-void FUN_005292a0::SetRace(unsigned int race)
+void SetRace_Class::SetRace(unsigned int race)
 {
     ((QIdlePtr*)(race + 4))->operator=(0);
     ((TESRaceForm*)race)->Initialize(f1c);
@@ -8954,31 +9054,31 @@ void FUN_005292a0::SetRace(unsigned int race)
     if (f20 == (unsigned int)((BSAudio*)*(unsigned int*)this)->GetAudioBackendData())
         ((ModelLoaderDeletedNodeScanCall*)this)->ScanForDeletedNodes();
 }
-}  // namespace fnv_005292a0
+}  // namespace fnv_SetRace
 
-namespace fnv_00666510 {
+namespace fnv_AddRace {
 
-struct FUN_0044f200_Class
+struct DrainFilteredQueue_Class
 {
     void FilterListByQueueData();
 };
-struct FUN_00666510_Class
+struct AddRace_Class
 {
     void AddRace(TESRaceForm* pRace);
 };
 // @fnv 0x00666510
-void FUN_00666510_Class::AddRace(TESRaceForm* pRace)
+void AddRace_Class::AddRace(TESRaceForm* pRace)
 {
     *(unsigned int*)((char*)pRace + 4) = 0;
     pRace->Initialize(*(unsigned int*)((char*)this + 0x1c));
     *(TESRaceForm**)((char*)this + 0x1c) = pRace;
     *(unsigned int*)((char*)this + 0x20) += 1;
     if (*(unsigned int*)((char*)this + 0x20) == (unsigned int)(*(BSAudio**)((char*)this))->GetAudioBackendData())
-        ((FUN_0044f200_Class*)this)->FilterListByQueueData();
+        ((DrainFilteredQueue_Class*)this)->FilterListByQueueData();
 }
-}  // namespace fnv_00666510
+}  // namespace fnv_AddRace
 
-namespace fnv_009052e0 {
+namespace fnv_AssignRetainedObject {
 struct KFModel
 {
     void KFModel_IncRefCount();
@@ -8987,13 +9087,13 @@ struct KFModel
 struct KFModelPtr
 {
     KFModel* p;
-    KFModel* AssignRetainedObject_009052e0(const KFModelPtr& other);
+    KFModel* AssignRetainedObject(const KFModelPtr& other);
 };
 // @fnv 0x009052e0
 // src: GUESS 0x009052e0 (confidence: medium)
 // pdb: NiPointer<KFModel>::operator= | HighProcess.obj | debug, call graph, medium
 // pdb params: ptr
-KFModel* KFModelPtr::AssignRetainedObject_009052e0(const KFModelPtr& other)
+KFModel* KFModelPtr::AssignRetainedObject(const KFModelPtr& other)
 {
     if (p != other.p)
     {
@@ -9005,10 +9105,11 @@ KFModel* KFModelPtr::AssignRetainedObject_009052e0(const KFModelPtr& other)
     }
     return (KFModel*)this;
 }
-}  // namespace fnv_009052e0
+}  // namespace fnv_AssignRetainedObject
 
 // Opens the file at apPath with NiFile::GetFile, saves the stream to it, deletes the file object and returns whether the save succeeded.
 // @fnv 0x00c3a950
+// src: XBOX_RETAIL_PDB 0x00c3a950
 // pdb: BSStream::Save | BSStream.obj | retail, vtable slot, high
 // pdb params: apFileName
 // pdb locals: bres, pfile
@@ -9028,8 +9129,9 @@ void __cdecl _Deallocate(void*);
 
 // Destroys the BSStream, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0043d150
+// src: EXE 0x0043d150
 // pdb: BSStream::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* BSStream::FUN_0043d150(unsigned int flags)
+void* BSStream::ScalarDeletingDestructor(unsigned int flags)
 {
     this->BSStream::~BSStream();
     if (flags & 1)
@@ -9037,13 +9139,13 @@ void* BSStream::FUN_0043d150(unsigned int flags)
     return this;
 }
 
-namespace fnv_0043d8c0 {
+namespace fnv_ScalarDeletingDestructor_0043d8c0 {
 
 void _Deallocate(void*);
 
-}  // namespace fnv_0043d8c0
+}  // namespace fnv_ScalarDeletingDestructor_0043d8c0
 
-namespace fnv_0043d910 {
+namespace fnv_QueueMe_0043d910 {
 struct FNStub
 {
     virtual void vfn_00();
@@ -9063,9 +9165,9 @@ struct ModelLoaderQueueTexture : ModelLoader
 
 bool __cdecl CleanPath(const char*, char*, unsigned int);
 
-}  // namespace fnv_0043d910
+}  // namespace fnv_QueueMe_0043d910
 
-namespace fnv_0043da00 {
+namespace fnv_Run {
 // BSTreeManager.h does not yet declare this external operation. This declaration-only
 // adapter supplies its member-call ABI without duplicating the manager's layout.
 struct ModelLoaderTreeOperations
@@ -9075,37 +9177,38 @@ struct ModelLoaderTreeOperations
 
 typedef AutoMemHelper AutoMemContext;
 
-BSTreeManager* DAT_011d5c48;
+BSTreeManager* g_pBSTreeManager;
 
-// Looks up a BSTreeNode by pRef and pTree via DAT_011d5c48 and passes it to FUN_00665b80 with pRef, inside an AutoMemContext scope.
+// Looks up a BSTreeNode by pRef and pTree via g_pBSTreeManager and passes it to AddBackgroundLoadedTree with pRef, inside an AutoMemContext scope.
 
-}  // namespace fnv_0043da00
+}  // namespace fnv_Run
 
-namespace fnv_0043e8f0 {
+namespace fnv_ScalarDeletingDestructor_0043e8f0 {
 void __cdecl _Deallocate(void* ptr);
 
-class FUN_0043e920_class
+class QueuedReplacementKF_Class_0043e920
 {
   public:
-    void DoNothing_0043e920();
-    void* FUN_0043e8f0(unsigned int flags);
+    void QueuedReplacementKF_Destruct();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // src: GUESS 0x0043e920 (confidence: high)
-void FUN_0043e920_class::DoNothing_0043e920()
+void QueuedReplacementKF_Class_0043e920::QueuedReplacementKF_Destruct()
 {}
 
-// Calls FUN_0043e920, deallocates this when flags has bit 0 set, and returns this.
+// Calls QueuedReplacementKF::~QueuedReplacementKF, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0043e8f0
+// src: EXE 0x0043e8f0
 // pdb: QueuedReplacementKF::`scalar deleting destructor' | ModelLoader.obj | debug, vtable slot, medium
-void* FUN_0043e920_class::FUN_0043e8f0(unsigned int flags)
+void* QueuedReplacementKF_Class_0043e920::ScalarDeletingDestructor(unsigned int flags)
 {
-    DoNothing_0043e920();
+    QueuedReplacementKF_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_0043e8f0
+}  // namespace fnv_ScalarDeletingDestructor_0043e8f0
 
 struct FNStub
 {
@@ -9117,6 +9220,7 @@ int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 
 // Formats "Queued head for NPC %s" into apDescription using the full name of the object at this+0x28, and returns true.
 // @fnv 0x0043eed0
+// src: XBOX_RETAIL_PDB 0x0043eed0
 // pdb: QueuedHead::GetDescription | ModelLoader.obj | retail, string-set bridge, high
 // pdb params: apDescription, aiBufferSize
 bool QueuedHead::GetQueuedHeadDescription(char* apDescription, unsigned int aiBufferSize)
@@ -9129,15 +9233,15 @@ bool QueuedHead::GetQueuedHeadDescription(char* apDescription, unsigned int aiBu
     return true;
 }
 
-namespace fnv_0043f030 {
+namespace fnv_ScalarDeletingDestructor_0043f030 {
 
 void __cdecl _Deallocate(void* ptr);
 
-}  // namespace fnv_0043f030
+}  // namespace fnv_ScalarDeletingDestructor_0043f030
 
-namespace fnv_0043f2b0 {
+namespace fnv_Finish_0043f2b0 {
 
-class FUN_0043c610_shell
+class Finish_Class_0043c610
 {
   public:
     void RunVirtualMethod28();
@@ -9145,69 +9249,71 @@ class FUN_0043c610_shell
 
 bool __fastcall BSTask_int64_GetTaskCanceled(int*);
 
-// If the object at offset 0x1c is zero and FUN_00449130 returns false, adds this to the post-process queue, then calls RunVirtualMethod28.
+// If the object at offset 0x1c is zero and BSTask_int64_GetTaskCanceled returns false, adds this to the post-process queue, then calls RunVirtualMethod28.
 
-}  // namespace fnv_0043f2b0
+}  // namespace fnv_Finish_0043f2b0
 
-namespace fnv_0043fb80 {
+namespace fnv_Attach_0043fb80 {
 
-struct FUN_004aeb20_holder
+struct AttachFaceGenModel_holder
 {
     void AttachFaceGenModel(BSFaceGenModel*, NiNode*, BIPED_OBJECT);
 };
 
-struct BipedAnim : public FUN_004aeb20_holder
+struct BipedAnim : public AttachFaceGenModel_holder
 {
 };
 
-struct Standin0043fb50
+struct RemoveHelmetFromMap_Class
 {
     void DispatchToVirtual(int);
 };
 
-}  // namespace fnv_0043fb80
+}  // namespace fnv_Attach_0043fb80
 
-namespace fnv_0043fe10 {
+namespace fnv_ScalarDeletingDestructor_0043fe10 {
 void _Deallocate(void*);
 
-struct FUN_00440eb0_class
+struct QueuedActor_Class_00440eb0
 {
-    void FUN_0043fe40(void);
-    void* FUN_0043fe10(unsigned int flags);
+    void QueuedReference_Destruct(void);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x0043fe10
+// src: EXE 0x0043fe10
 // pdb: QueuedReference::`scalar deleting destructor' | ModelLoader.obj | debug, vtable slot, medium
-void* FUN_00440eb0_class::FUN_0043fe10(unsigned int flags)
+void* QueuedActor_Class_00440eb0::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0043fe40();
+    QueuedReference_Destruct();
 
     if (flags & 1)
         _Deallocate(this);
 
     return this;
 }
-}  // namespace fnv_0043fe10
+}  // namespace fnv_ScalarDeletingDestructor_0043fe10
 
 void __cdecl _Deallocate(void*);
 
 // @fnv 0x00441cf0
+// src: EXE 0x00441cf0
 // pdb: QueuedFileLoad::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* QueuedFileLoad::FUN_00441cf0(unsigned int flags)
+void* QueuedFileLoad::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00441d20();
+    QueuedFileLoad_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-namespace fnv_00446990 {
+namespace fnv_GetObjectFlags {
 struct TESObjectREFR_GetFlags_Helper
 {
     unsigned int CallGetFlags();
 };
 
-struct FUN_00446990_StandIn
+struct GetObjectFlags_Class
 {
     unsigned int m_iFadeNodeMode[8];
     TESObjectREFR* m_pObject;
@@ -9218,16 +9324,16 @@ struct FUN_00446990_StandIn
 // Returns the flags of m_pObject via CallGetFlags, or 0 when m_pObject is null.
 // @fnv 0x00446990
 // pdb: QueuedFile::GetChildCount | ModelLoader.obj | debug, object-file run extension, low
-unsigned int FUN_00446990_StandIn::GetObjectFlags()
+unsigned int GetObjectFlags_Class::GetObjectFlags()
 {
     return m_pObject ? reinterpret_cast<TESObjectREFR_GetFlags_Helper*>(m_pObject)->CallGetFlags() : 0;
 }
-}  // namespace fnv_00446990
+}  // namespace fnv_GetObjectFlags
 
-namespace fnv_00449ab0 {
-struct FUN_00449ea0_cls
+namespace fnv_LockFreeCaseInsensitiveStringMap_LoadedFile_Destroy {
+struct DestroyCaseInsensitiveStringMap_Class
 {
-    void ForwardCall_00449ea0(void);
+    void DestroyCaseInsensitiveStringMap(void);
     void* LockFreeCaseInsensitiveStringMap_LoadedFile_Destroy(unsigned int flags);
 };
 
@@ -9236,79 +9342,82 @@ void _Deallocate(void* p);
 // @fnv 0x00449ab0
 // src: COMMUNITY 0x00449ab0
 // pdb: LockFreeCaseInsensitiveStringMap<LoadedFile *>::`scalar deleting destructor' | ModelLoader.obj | debug, object-file gap fill, medium
-void* FUN_00449ea0_cls::LockFreeCaseInsensitiveStringMap_LoadedFile_Destroy(unsigned int flags)
+void* DestroyCaseInsensitiveStringMap_Class::LockFreeCaseInsensitiveStringMap_LoadedFile_Destroy(unsigned int flags)
 {
-    ForwardCall_00449ea0();
+    DestroyCaseInsensitiveStringMap();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00449ab0
+}  // namespace fnv_LockFreeCaseInsensitiveStringMap_LoadedFile_Destroy
 
-void __fastcall Object_SetVirtualTable_004499a0(int**);
+void __fastcall ConstructLockFreeMapIteratorVariantA(int**);
 void __cdecl _Deallocate(void*);
 
-struct FUN_00449b70_Class
+struct LockFreeMap_char_const_KFModel_LockFreeMapIterator
 {
-    void* FUN_00449b70(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00449b70
+// src: EXE 0x00449b70
 // pdb: LockFreeMap<char const *,KFModel *>::LockFreeMapIterator::`scalar deleting destructor' | ModelLoader.obj | debug, vtable slot, medium
-void* FUN_00449b70_Class::FUN_00449b70(unsigned int flags)
+void* LockFreeMap_char_const_KFModel_LockFreeMapIterator::ScalarDeletingDestructor(unsigned int flags)
 {
-    Object_SetVirtualTable_004499a0((int**)this);
+    ConstructLockFreeMapIteratorVariantA((int**)this);
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-namespace fnv_00449d10 {
-struct FUN_00449c50
+namespace fnv_ScalarDeletingDestructor_00449d10 {
+struct DestroyModelStringMap_Class
 {
-    virtual ~FUN_00449c50();
-    FUN_00449c50* FUN_00449d10(unsigned int flags);
+    virtual ~DestroyModelStringMap_Class();
+    DestroyModelStringMap_Class* ScalarDeletingDestructor(unsigned int flags);
 };
 
 void _Deallocate(void* ptr);
 
-FUN_00449c50::~FUN_00449c50()
+DestroyModelStringMap_Class::~DestroyModelStringMap_Class()
 {}
 
 // Runs the destructor and, when bit 0 of flags is set, deallocates this object; returns this.
 // @fnv 0x00449d10
-FUN_00449c50* FUN_00449c50::FUN_00449d10(unsigned int flags)
+// src: EXE 0x00449d10
+DestroyModelStringMap_Class* DestroyModelStringMap_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00449c50::~FUN_00449c50();
+    DestroyModelStringMap_Class::~DestroyModelStringMap_Class();
 
     if (flags & 1)
         _Deallocate(this);
 
     return this;
 }
-}  // namespace fnv_00449d10
+}  // namespace fnv_ScalarDeletingDestructor_00449d10
 
-namespace fnv_00449e70 {
-struct FUN_00449d60
+namespace fnv_ScalarDeletingDestructor_00449e70 {
+struct DestroyKFModelStringMap_Class
 {
-    virtual ~FUN_00449d60();
-    void* FUN_00449e70(unsigned int flags);
+    virtual ~DestroyKFModelStringMap_Class();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 void __cdecl _Deallocate(void* ptr);
 
 // Runs the destructor, frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00449e70
-void* FUN_00449d60::FUN_00449e70(unsigned int flags)
+// src: EXE 0x00449e70
+void* DestroyKFModelStringMap_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_00449d60::~FUN_00449d60();
+    this->DestroyKFModelStringMap_Class::~DestroyKFModelStringMap_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_00449e70
+}  // namespace fnv_ScalarDeletingDestructor_00449e70
 
-struct FUN_0044adb0_class
+struct BSTaskManager_int64_ForceSignal_Class
 {
     unsigned char pad[0x4c];
     unsigned int count;
@@ -9320,7 +9429,7 @@ struct FUN_0044adb0_class
 // @fnv 0x0044adb0
 // src: COMMUNITY 0x0044adb0
 // pdb: NiPointer<NiObject>::~NiPointer<NiObject> | ModelLoader.obj | debug, object-file run extension, low
-void FUN_0044adb0_class::BSTaskManager_int64_ForceSignal()
+void BSTaskManager_int64_ForceSignal_Class::BSTaskManager_int64_ForceSignal()
 {
     for (unsigned int i = 0; i < count; ++i)
     {
@@ -9332,7 +9441,7 @@ void FUN_0044adb0_class::BSTaskManager_int64_ForceSignal()
 InterfacedClass::InterfacedClass()
 {}
 
-namespace fnv_00906320 {
+namespace fnv_LockFreeMap_T_Key_NiPointer_IOTask_Remove {
 
 class QHeadPtr
 {
@@ -9340,41 +9449,41 @@ class QHeadPtr
     ~QHeadPtr();
 };
 
-class FUN_009066d0_Class
+class LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_Remove_Class
 {
   public:
     bool LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_Remove();
 };
 
-struct FUN_00906320_Class
+struct LockFreeMap_T_Key_NiPointer_IOTask_Remove_Class
 {
     unsigned char _padding[0x20];
     RecursiveSpinLock _spinLock;
 
-    FUN_009066d0_Class* LockFreeMap_GetInterface_0(int*, QHeadPtr*);
+    LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_Remove_Class* LockFreeMap_GetInterface_0(int*, QHeadPtr*);
     bool LockFreeMap_T_Key_NiPointer_IOTask_Remove(int*, QHeadPtr);
 };
 
-// Locks the spin lock, calls FUN_009066d0 on the object returned by FUN_00449f80, unlocks, and returns the result.
+// Locks the spin lock, calls LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_Remove on the object returned by LockFreeMap_GetInterface_0, unlocks, and returns the result.
 // @fnv 0x00906320
 // src: COMMUNITY 0x00906320
-bool FUN_00906320_Class::LockFreeMap_T_Key_NiPointer_IOTask_Remove(int* a, QHeadPtr q)
+bool LockFreeMap_T_Key_NiPointer_IOTask_Remove_Class::LockFreeMap_T_Key_NiPointer_IOTask_Remove(int* a, QHeadPtr q)
 {
     _spinLock.Lock(0);
     bool result = LockFreeMap_GetInterface_0(a, &q)->LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_Remove();
     _spinLock.Unlock();
     return result;
 }
-}  // namespace fnv_00906320
+}  // namespace fnv_LockFreeMap_T_Key_NiPointer_IOTask_Remove
 
-struct FUN_009157c0
+struct DestroyQueuedHeadPointer_Class
 {
     void Method(void);
 };
 
 void _Deallocate(void* p);
 
-struct FUN_00915790
+struct QueuedItem_View
 {
     void* QueuedItem_ScalarDtor(unsigned int flags);
 };
@@ -9383,26 +9492,26 @@ struct FUN_00915790
 // @fnv 0x00915790
 // src: XBOX_DEBUG_PDB 0x00915790
 // pdb: QueuedItem::`scalar deleting destructor' | MiddleHighProcess.obj | debug, call graph, high
-void* FUN_00915790::QueuedItem_ScalarDtor(unsigned int flags)
+void* QueuedItem_View::QueuedItem_ScalarDtor(unsigned int flags)
 {
-    ((FUN_009157c0*)this)->Method();
+    ((DestroyQueuedHeadPointer_Class*)this)->Method();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-namespace fnv_00449dc0 {
+namespace fnv_LockFreeStringMap_Model_GenerateKey {
 
 unsigned int _BSStringLength(char const*);
 
-struct FUN_00449dc0_Class
+struct LockFreeStringMap_Model_GenerateKey_Class
 {
     char* LockFreeStringMap_Model_GenerateKey(char const*);
 };
 
 // @fnv 0x00449dc0
 // src: COMMUNITY 0x00449dc0
-char* FUN_00449dc0_Class::LockFreeStringMap_Model_GenerateKey(char const* apString)
+char* LockFreeStringMap_Model_GenerateKey_Class::LockFreeStringMap_Model_GenerateKey(char const* apString)
 {
     AutoMemHelper helper(6, true, "d:\\_fallout3\\platforms\\common\\code\\bsmain\\ThreadSafeStructures.h", 0x1d7);
 
@@ -9412,15 +9521,15 @@ char* FUN_00449dc0_Class::LockFreeStringMap_Model_GenerateKey(char const* apStri
     TaskQueueInterface::CopyStringToBuffer(result2, length, apString);
     return result2;
 }
-}  // namespace fnv_00449dc0
+}  // namespace fnv_LockFreeStringMap_Model_GenerateKey
 
-namespace fnv_009066d0 {
-struct FUN_0044df00Class
+namespace fnv_LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_Remove {
+struct ForwardClearLowBit_Class
 {
     int ClearLowBit_Thunk();
 };
 
-struct FUN_00529000_Class
+struct LockFreeMap_LockFreeMapInterface_ClearReferencedNodes_Class_00529000
 {
     void LockFreeMap_LockFreeMapInterface_ClearReferencedNodes();
 };
@@ -9428,21 +9537,21 @@ struct FUN_00529000_Class
 int __fastcall ClearLowBit(int*);
 bool __cdecl CompareAndSwapEx(void*, int, int);
 
-struct FUN_009066d0_Class : public FUN_00529000_Class
+struct LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_Remove_Class : public LockFreeMap_LockFreeMapInterface_ClearReferencedNodes_Class_00529000
 {
     char pad[0x0F];
     void* member10;
-    FUN_0044df00Class member14;
+    ForwardClearLowBit_Class member14;
     int* member18;
 
     bool LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_Remove(int, int);
     bool LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_FindValue(int, int);
-    void FUN_005292a0(int);
+    void SetRace_Class(int);
 };
 
 // @fnv 0x009066d0
 // src: COMMUNITY 0x009066d0
-bool FUN_009066d0_Class::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_Remove(int arg1, int arg2)
+bool LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_Remove_Class::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_Remove(int arg1, int arg2)
 {
     bool result = false;
 
@@ -9472,7 +9581,7 @@ bool FUN_009066d0_Class::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_Loc
 
         if (CompareAndSwapEx(member10, reinterpret_cast<GO*>(&go3)->operator unsigned int(), reinterpret_cast<GO*>(&go1)->operator unsigned int()))
         {
-            FUN_005292a0(ClearLowBit((int*)&member14));
+            SetRace_Class(ClearLowBit((int*)&member14));
         }
         else
         {
@@ -9486,7 +9595,7 @@ bool FUN_009066d0_Class::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_Loc
     LockFreeMap_LockFreeMapInterface_ClearReferencedNodes();
     return result;
 }
-}  // namespace fnv_009066d0
+}  // namespace fnv_LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_Remove
 
 class B43D100Object
 {
@@ -9496,6 +9605,7 @@ class B43D100Object
 
 // Deletes the owned B43D100Object and clears the pointer to null.
 // @fnv 0x0043d100
+// src: XBOX_DEBUG_PDB 0x0043d100
 // pdb: BSStream::KillObjectRefMap | ModelLoader.obj | debug, call graph, medium
 void BSStream::DestroyObject()
 {
@@ -9506,15 +9616,15 @@ void BSStream::DestroyObject()
 // Constructor-like thiscall with 3 stack args: calls a base routine with two
 // args, stores the class vtable pointer, stores the third arg at +0x38, returns this.
 
-extern char DAT_0101698c[];
+extern char QueuedTreeBillboard_vtable[];
 
-struct FUN_0043bd10_base
+struct ConstructQueuedTexture_base
 {
-    void FUN_0043bd10(int a1, int a2);
+    void ConstructQueuedTexture_Class(int a1, int a2);
 };
 
 // Retained: QueuedTreeBillboard.h lacks the three-argument constructor.
-struct FUN_0043d540_cls : FUN_0043bd10_base
+struct QueuedTreeBillboard_Class : ConstructQueuedTexture_base
 {
     void* m_pVTable;
     int unk04;
@@ -9532,36 +9642,36 @@ struct FUN_0043d540_cls : FUN_0043bd10_base
     int unk34;
     int m_iValue38;
 
-    FUN_0043d540_cls* InitializeFields_0043d540(int a1, int a2, int a3);
+    QueuedTreeBillboard_Class* QueuedTreeBillboard_Construct(int a1, int a2, int a3);
 };
 
-// Calls the base constructor with a1 and a2, sets the vtable pointer to DAT_0101698c, stores a3 in m_iValue38, and returns this.
+// Calls the base constructor with a1 and a2, sets the vtable pointer to QueuedTreeBillboard_vtable, stores a3 in m_iValue38, and returns this.
 // @fnv 0x0043d540
-// src: GUESS 0x0043d540 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0043d540
 // pdb: QueuedTreeBillboard::QueuedTreeBillboard | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: apFileName, aePriority, apBillboardData
-FUN_0043d540_cls* FUN_0043d540_cls::InitializeFields_0043d540(int a1, int a2, int aiValue)
+QueuedTreeBillboard_Class* QueuedTreeBillboard_Class::QueuedTreeBillboard_Construct(int a1, int a2, int aiValue)
 {
-    FUN_0043bd10(a1, a2);
-    m_pVTable = (void*)DAT_0101698c;
+    ConstructQueuedTexture_Class(a1, a2);
+    m_pVTable = (void*)QueuedTreeBillboard_vtable;
     m_iValue38 = aiValue;
     return this;
 }
 
-class Sub_0043d5b0
+class QueuedTreeBillboard_Sub
 {
   public:
     unsigned int m_00;
     int Release(unsigned int flags);
 };
 
-class Base_0043d5b0
+class QueuedTreeBillboard_Base
 {
   public:
-    virtual ~Base_0043d5b0();
+    virtual ~QueuedTreeBillboard_Base();
 };
 
-class FUN_0043d5b0_cls : public Base_0043d5b0
+class QueuedTreeBillboard_Class_0043d5b0 : public QueuedTreeBillboard_Base
 {
   public:
     unsigned int unk04;
@@ -9577,17 +9687,18 @@ class FUN_0043d5b0_cls : public Base_0043d5b0
     unsigned int unk2c;
     unsigned int unk30;
     unsigned int unk34;
-    Sub_0043d5b0* m_38;
-    virtual ~FUN_0043d5b0_cls();
+    QueuedTreeBillboard_Sub* m_38;
+    virtual ~QueuedTreeBillboard_Class_0043d5b0();
 };
 
-// Destructor that releases the Sub_0043d5b0 stored in m_38 with flag 1 if it is non-null.
+// Destructor that releases the QueuedTreeBillboard_Sub stored in m_38 with flag 1 if it is non-null.
 // @fnv 0x0043d5b0
+// src: XBOX_DEBUG_PDB 0x0043d5b0
 // pdb: QueuedTreeBillboard::~QueuedTreeBillboard | ModelLoader.obj | debug, object-file gap fill, medium
-FUN_0043d5b0_cls::~FUN_0043d5b0_cls()
+QueuedTreeBillboard_Class_0043d5b0::~QueuedTreeBillboard_Class_0043d5b0()
 {
-    Sub_0043d5b0* copy;
-    Sub_0043d5b0* tmp;
+    QueuedTreeBillboard_Sub* copy;
+    QueuedTreeBillboard_Sub* tmp;
     copy = m_38;
     tmp = copy;
     tmp != 0 ? tmp->Release(1) : 0;
@@ -9614,7 +9725,7 @@ class Obj43D730
 };
 
 // @fnv 0x0043d730
-// src: XBOX_PDB 0x0043d730
+// src: XBOX_DEBUG_PDB 0x0043d730
 // pdb: QueuedTreeBillboard::PostProcess | ModelLoader.obj | debug, upstream name already matches, high
 void Obj43D730::QueuedTreeBillboard_PostProcess()
 {
@@ -9682,6 +9793,7 @@ class D750Batch
 };
 
 // @fnv 0x0043d750
+// src: XBOX_RETAIL_PDB 0x0043d750
 // pdb: QueuedTreeBillboard::CreateBillboard | ModelLoader.obj | retail, vtable slot, high
 // pdb locals: pnode, param
 void D750Batch::CreateAndProcessObject()
@@ -9699,10 +9811,10 @@ void D750Batch::CreateAndProcessObject()
     }
 }
 
-extern int DAT_010169d4;
+extern int QueuedTreeModel_vtable;
 
 // Retained: QueuedTreeModel.h lacks this four-argument constructor.
-class FUN_0043d850_cls
+class QueuedTreeModel_Class
 {
   public:
     void* m_ppVirtualMethodTable;
@@ -9726,18 +9838,18 @@ class FUN_0043d850_cls
     unsigned int m_48;
     void* m_4c;
 
-    void FUN_0043c890(void* apModel, unsigned int aePriority, unsigned int aeLODFadeMult, int abPrepareAfterLoad, int bAddRefCount);
-    FUN_0043d850_cls* QueuedTreeModel_QueuedTreeModel(unsigned int apRef, void* apTree, unsigned int aePriority, unsigned int aeLODFadeMult);
+    void QueuedModel_Class_0043c890(void* apModel, unsigned int aePriority, unsigned int aeLODFadeMult, int abPrepareAfterLoad, int bAddRefCount);
+    QueuedTreeModel_Class* QueuedTreeModel_QueuedTreeModel(unsigned int apRef, void* apTree, unsigned int aePriority, unsigned int aeLODFadeMult);
 };
 
 // @fnv 0x0043d850
-// src: EXE 0x0043d850
+// src: XBOX_DEBUG_PDB 0x0043d850
 // pdb: QueuedTreeModel::QueuedTreeModel | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: apRef, apTree, aePriority, aeLODFadeMult
-FUN_0043d850_cls* FUN_0043d850_cls::QueuedTreeModel_QueuedTreeModel(unsigned int apRef, void* apTree, unsigned int aePriority, unsigned int aeLODFadeMult)
+QueuedTreeModel_Class* QueuedTreeModel_Class::QueuedTreeModel_QueuedTreeModel(unsigned int apRef, void* apTree, unsigned int aePriority, unsigned int aeLODFadeMult)
 {
-    FUN_0043c890((apTree != 0) ? (void*)((char*)apTree + 0x30) : 0, aePriority, aeLODFadeMult, 1, 0);
-    m_ppVirtualMethodTable = (void*)&DAT_010169d4;
+    QueuedModel_Class_0043c890((apTree != 0) ? (void*)((char*)apTree + 0x30) : 0, aePriority, aeLODFadeMult, 1, 0);
+    m_ppVirtualMethodTable = (void*)&QueuedTreeModel_vtable;
     m_48 = apRef;
     m_4c = apTree;
     m_18 = 0x1e;
@@ -9749,7 +9861,7 @@ FUN_0043d850_cls* FUN_0043d850_cls::QueuedTreeModel_QueuedTreeModel(unsigned int
 // The object keeps a pointer to the pending change record at +0x48.
 // The method first hands the two arguments to the internal state updater
 // and then, once the update counter reaches 4, notifies the global
-// listener (DAT_011d5c48) about the pending record.
+// listener (g_pBSTreeManager) about the pending record.
 
 class SaveGameChange;  // opaque record type
 
@@ -9760,9 +9872,9 @@ class SaveGameListener
 };
 
 // Global listener instance (defined elsewhere in the game).
-extern SaveGameListener* DAT_011d5c48;
+extern SaveGameListener* g_pBSTreeManager;
 
-struct FUN_0043dac0_cls
+struct QueuedTreeModel_View
 {
     unsigned int unk0000;
     unsigned int unk0004;
@@ -9789,17 +9901,18 @@ struct FUN_0043dac0_cls
     void UpdateStateAndNotify(int aePreviousState, int apTaskOwner);
 };
 
-// Calls UpdateState with aIndex and aFlags, then notifies DAT_011d5c48 with m_48 when aIndex is at least 4.
+// Calls UpdateState with aIndex and aFlags, then notifies g_pBSTreeManager with m_48 when aIndex is at least 4.
 // @fnv 0x0043dac0
+// src: XBOX_RETAIL_PDB 0x0043dac0
 // pdb: QueuedTreeModel::Cancel | ModelLoader.obj | retail, vtable slot, high
 // pdb params: aePreviousState, apTaskOwner
-void FUN_0043dac0_cls::UpdateStateAndNotify(int aePreviousState, int apTaskOwner)
+void QueuedTreeModel_View::UpdateStateAndNotify(int aePreviousState, int apTaskOwner)
 {
     UpdateState(aePreviousState, apTaskOwner);
 
     if (aePreviousState >= 4)
     {
-        DAT_011d5c48->Notify(m_48);
+        g_pBSTreeManager->Notify(m_48);
     }
 }
 
@@ -9826,11 +9939,11 @@ class B43E8B0Base
 
 // Retained: QueuedReplacementKF.h lacks the four-argument constructor and
 // the derived fields at 0x38/0x3C.
-class FUN_0043e8b0_cls : public B43E8B0Base
+class QueuedReplacementKF_Class : public B43E8B0Base
 {
   public:
-    FUN_0043e8b0_cls(int iArg1, int iArg2, int iValue38, int iValue3C);
-    virtual ~FUN_0043e8b0_cls();
+    QueuedReplacementKF_Class(int iArg1, int iArg2, int iValue38, int iValue3C);
+    virtual ~QueuedReplacementKF_Class();
 
     int m_iValue38;
     int m_iValue3C;
@@ -9838,9 +9951,10 @@ class FUN_0043e8b0_cls : public B43E8B0Base
 
 // Base constructor runs with iArg1 and iArg2, then stores iValue38 and iValue3C into m_iValue38 and m_iValue3C.
 // @fnv 0x0043e8b0
+// src: XBOX_DEBUG_PDB 0x0043e8b0
 // pdb: QueuedReplacementKF::QueuedReplacementKF | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: apFileName, aePriority, apAnim, apOwner
-FUN_0043e8b0_cls::FUN_0043e8b0_cls(int iArg1, int iArg2, int iValue38, int iValue3C) : B43E8B0Base(iArg1, iArg2)
+QueuedReplacementKF_Class::QueuedReplacementKF_Class(int iArg1, int iArg2, int iValue38, int iValue3C) : B43E8B0Base(iArg1, iArg2)
 {
     m_iValue38 = iValue38;
     m_iValue3C = iValue3C;
@@ -9883,7 +9997,7 @@ struct SaveLoadElemB
     ~SaveLoadElemB();
 };
 
-class FUN_0043ef10 : public SaveLoadBase
+class QueuedHelmet_View : public SaveLoadBase
 {
   public:
     SaveLoadTarget* m_pFlagTarget;
@@ -9893,15 +10007,16 @@ class FUN_0043ef10 : public SaveLoadBase
     unsigned int m_11c;
     unsigned char m_120;
 
-    FUN_0043ef10(SaveLoadTarget* target, unsigned int flags, unsigned int unused);
-    virtual ~FUN_0043ef10();
+    QueuedHelmet_View(SaveLoadTarget* target, unsigned int flags, unsigned int unused);
+    virtual ~QueuedHelmet_View();
 };
 
 // Initializes the base with flags, stores the target pointer, clears m_120, and sets m_11c to the target's Compute() result.
 // @fnv 0x0043ef10
+// src: XBOX_DEBUG_PDB 0x0043ef10
 // pdb: QueuedHelmet::QueuedHelmet | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: apBipedAnim, aePriority, aeBipedObject
-FUN_0043ef10::FUN_0043ef10(SaveLoadTarget* target, unsigned int flags, unsigned int unused)
+QueuedHelmet_View::QueuedHelmet_View(SaveLoadTarget* target, unsigned int flags, unsigned int unused)
     : SaveLoadBase(flags), m_pFlagTarget(target)
 {
     m_120 = 0;
@@ -9913,19 +10028,19 @@ struct SpawnedCallee
     void SetObjectAndAddReference(void* pObject);
 };
 
-struct FUN_0043f060_cls : public SpawnedCallee
+struct ClearReferencedObject_Class : public SpawnedCallee
 {
-    void ForwardCall_0043f060();
+    void ClearReferencedObject();
 };
 
 // @fnv 0x0043f060
-// src: GUESS 0x0043f060 (confidence: low)
-void FUN_0043f060_cls::ForwardCall_0043f060()
+// src: GUESS 0x0043f060 (confidence: medium)
+void ClearReferencedObject_Class::ClearReferencedObject()
 {
     SetObjectAndAddReference(0);
 }
 
-class FUN_0043f220_cls
+class GetEntryAt_Class
 {
   public:
     int unk00;
@@ -9933,13 +10048,13 @@ class FUN_0043f220_cls
 };
 
 // @fnv 0x0043f220
-void* FUN_0043f220_cls::GetEntryAt(int aiIndex)
+void* GetEntryAt_Class::GetEntryAt(int aiIndex)
 {
     return (char*)this + aiIndex * 16 + 0x2c;
 }
 
-namespace fnv_0043fb10 {
-struct VirtObj0043fb50
+namespace fnv_Cancel {
+struct ModelLoader_VirtObj
 {
     virtual void f0();
     virtual void f1();
@@ -9949,33 +10064,34 @@ struct VirtObj0043fb50
     virtual void f5(int);
 };
 
-struct Standin0043fb50
+struct RemoveHelmetFromMap_Class
 {
     char _pad[0x18];
-    VirtObj0043fb50* m_18;
+    ModelLoader_VirtObj* m_18;
     void DispatchToVirtual(int);
 };
 
-struct Host0043fb10
+struct Cancel_Class
 {
     char _pad[0x11c];
-    Standin0043fb50* m_11c;
+    RemoveHelmetFromMap_Class* m_11c;
     void QueuedFile_Cancel(int, int);
     void CallWithArgsAndForwardMember(int aePreviousState, int apTaskOwner);
 };
 
-extern Standin0043fb50* g_11c3b3c;
+extern RemoveHelmetFromMap_Class* g_11c3b3c;
 
-// Calls FUN_00c3cb70 with a and b, then calls DispatchToVirtual on g_11c3b3c passing m_11c.
+// Calls Cancel with a and b, then calls DispatchToVirtual on g_11c3b3c passing m_11c.
 // @fnv 0x0043fb10
+// src: XBOX_RETAIL_PDB 0x0043fb10
 // pdb: QueuedHelmet::Cancel | ModelLoader.obj | retail, vtable slot, high
 // pdb params: aePreviousState, apTaskOwner
-void Host0043fb10::CallWithArgsAndForwardMember(int aePreviousState, int apTaskOwner)
+void Cancel_Class::CallWithArgsAndForwardMember(int aePreviousState, int apTaskOwner)
 {
     QueuedFile_Cancel(aePreviousState, apTaskOwner);
     g_11c3b3c->DispatchToVirtual((int)m_11c);
 }
-}  // namespace fnv_0043fb10
+}  // namespace fnv_Cancel
 
 struct SpawnedBase
 {
@@ -10007,7 +10123,7 @@ struct ModelLoaderSubObjB
     ~ModelLoaderSubObjB();
 };
 
-struct FUN_0043fd40 : SpawnedBase
+struct QueuedReference_View : SpawnedBase
 {
     int m_28;
     ModelLoaderSubObjA m_2c;
@@ -10015,15 +10131,16 @@ struct FUN_0043fd40 : SpawnedBase
     NiPointer<NiNode> m_34;
     ModelLoaderSubObjA m_38;
 
-    FUN_0043fd40(int apRef, int aePriority);
-    virtual ~FUN_0043fd40();
+    QueuedReference_View(int apRef, int aePriority);
+    virtual ~QueuedReference_View();
 };
 
 // Constructs a SpawnedBase-derived object, storing a1 in m_28 and initializing the four sub-objects to 0.
 // @fnv 0x0043fd40
+// src: XBOX_DEBUG_PDB 0x0043fd40
 // pdb: QueuedReference::QueuedReference | ModelLoader.obj | debug, call graph (shared callers), high
 // pdb params: apRef, aePriority
-FUN_0043fd40::FUN_0043fd40(int apRef, int aePriority) : SpawnedBase(aePriority), m_28(apRef), m_2c(0), m_30(0), m_34(0), m_38(0)
+QueuedReference_View::QueuedReference_View(int apRef, int aePriority) : SpawnedBase(aePriority), m_28(apRef), m_2c(0), m_30(0), m_34(0), m_38(0)
 {}
 
 class Base_b4619
@@ -10064,20 +10181,21 @@ class SubC_b4619
     ~SubC_b4619();
 };
 
-class FUN_0043fe40_cls : public Base_b4619
+class QueuedReference_Class : public Base_b4619
 {
   public:
     Sub4_b4619 m_2c;
     SubB_b4619 m_30;
     SubC_b4619 m_34;
     Sub4_b4619 m_38;
-    ~FUN_0043fe40_cls();
+    ~QueuedReference_Class();
 };
 
-// Destructor for FUN_0043fe40_cls; destroys its Base_b4619 base and the Sub4_b4619, SubB_b4619 and SubC_b4619 members.
+// Destructor for QueuedReference_Class; destroys its Base_b4619 base and the Sub4_b4619, SubB_b4619 and SubC_b4619 members.
 // @fnv 0x0043fe40
+// src: XBOX_DEBUG_PDB 0x0043fe40
 // pdb: QueuedReference::~QueuedReference | ModelLoader.obj | debug, object-file gap fill, medium
-FUN_0043fe40_cls::~FUN_0043fe40_cls()
+QueuedReference_Class::~QueuedReference_Class()
 {}
 
 
@@ -10125,6 +10243,7 @@ struct AttachTaskStub
 };
 
 // @fnv 0x00440190
+// src: XBOX_RETAIL_PDB 0x00440190
 // pdb: QueuedReference::UseDistant3D | ModelLoader.obj | retail, vtable slot, high
 // pdb locals: ptempnode, pdistantFile, spmodel, pclone, pkiller
 void AttachTaskStub::AttachModelFromSource()
@@ -10181,21 +10300,22 @@ struct B4404C0Handle
     void Set(int iValue);
 };
 
-class FUN_004404c0 : public B4404C0Task
+class AttachDistant3DTask_View : public B4404C0Task
 {
   public:
     void* m_pvTarget;
     B4404C0Handle m_kHandle;
 
-    FUN_004404c0(void* pvTarget, int iHandle);
-    virtual ~FUN_004404c0();
+    AttachDistant3DTask_View(void* pvTarget, int iHandle);
+    virtual ~AttachDistant3DTask_View();
 };
 
 // Constructs a critical-priority task storing the target pointer and setting the handle to the given value.
 // @fnv 0x004404c0
+// src: XBOX_DEBUG_PDB 0x004404c0
 // pdb: AttachDistant3DTask::AttachDistant3DTask | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: apRef, apNode
-FUN_004404c0::FUN_004404c0(void* pvTarget, int iHandle) : B4404C0Task(B4404C0_PRIORITY_CRITICAL)
+AttachDistant3DTask_View::AttachDistant3DTask_View(void* pvTarget, int iHandle) : B4404C0Task(B4404C0_PRIORITY_CRITICAL)
 {
     m_pvTarget = pvTarget;
     m_kHandle.Set(iHandle);
@@ -10242,16 +10362,17 @@ class SaveSub_b3799
 
 // Retained: AttachDistant3DTask.h omits its target/handle members and
 // constructor; the handle destructor and original base unwind are required here.
-class FUN_004406b0 : public SaveBase_b3799
+class AttachDistant3DTask_Class : public SaveBase_b3799
 {
   public:
     SaveSub_b3799 m_1c;
-    ~FUN_004406b0();
+    ~AttachDistant3DTask_Class();
 };
 
 // @fnv 0x004406b0
+// src: XBOX_DEBUG_PDB 0x004406b0
 // pdb: AttachDistant3DTask::~AttachDistant3DTask | ModelLoader.obj | debug, object-file gap fill, medium
-FUN_004406b0::~FUN_004406b0()
+AttachDistant3DTask_Class::~AttachDistant3DTask_Class()
 {}
 
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
@@ -10368,6 +10489,7 @@ class B40DC0Task
 
 // If the task is not complete, formats the queued ref's editor ID, form ID and base object type name into pcBuffer and returns true; otherwise returns false.
 // @fnv 0x00440dc0
+// src: XBOX_RETAIL_PDB 0x00440dc0
 // pdb: QueuedReference::GetDescription | ModelLoader.obj | retail, string-set bridge, high
 // pdb params: apDescription, aiBufferSize
 bool B40DC0Task::FormatQueuedRefDescription(char* apDescription, unsigned int aiBufferSize)
@@ -10394,25 +10516,25 @@ struct Node1
 };
 struct Node2
 {
-    Node3* FUN_0043b4a0(int);
+    Node3* NiNode_GetAt(int);
 };
 struct Node3
 {
     Node4* NiGeometry_GetModelData();
-    Node5* FUN_00a59d30(int);
+    Node5* NiAVObject_GetProperty(int);
 };
 struct Node4
 {
-    void FUN_00a67050(int);
+    void NiGeometryData_SetConsistency(int);
     void SetByteAtOffset38(int);
-    void FUN_004410f0(int);
+    void SetCompressFlags_004410f0(int);
 };
 struct Node5
 {
-    int FUN_00441110();
+    int GetMinLevel_00441110();
     void BSShaderProperty_SetFlag(int, int);
 };
-void __cdecl FUN_00b57e30(Node3*, int, int);
+void __cdecl PrepareObject(Node3*, int, int);
 struct Owner
 {
     virtual void vfn_00();
@@ -10442,7 +10564,7 @@ struct Owner
     void QueuedTree_UseDistant3D();
 };
 // @fnv 0x00440fd0
-// src: XBOX_PDB 0x00440fd0
+// src: XBOX_RETAIL_PDB 0x00440fd0
 // pdb: QueuedTree::UseDistant3D | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: ptempnode, ptree, pgeom, pgeomData, pprop
 void Owner::QueuedTree_UseDistant3D()
@@ -10451,14 +10573,14 @@ void Owner::QueuedTree_UseDistant3D()
     Node2* node2 = node1->CreateBillboardSceneObject(0);
     if (node2)
     {
-        Node3* node3 = node2->FUN_0043b4a0(0);
+        Node3* node3 = node2->NiNode_GetAt(0);
         Node4* status = node3->NiGeometry_GetModelData();
-        status->FUN_00a67050(0x4000);
+        status->NiGeometryData_SetConsistency(0x4000);
         status->SetByteAtOffset38(0x11);
-        status->FUN_004410f0(1);
-        FUN_00b57e30(node3, 0, 0);
-        Node5* action = (node3->FUN_00a59d30(3) == 0 ? false : node3->FUN_00a59d30(3)->FUN_00441110() == 0xb)
-                            ? node3->FUN_00a59d30(3)
+        status->SetCompressFlags_004410f0(1);
+        PrepareObject(node3, 0, 0);
+        Node5* action = (node3->NiAVObject_GetProperty(3) == 0 ? false : node3->NiAVObject_GetProperty(3)->GetMinLevel_00441110() == 0xb)
+                            ? node3->NiAVObject_GetProperty(3)
                             : 0;
         if (action)
         {
@@ -10469,7 +10591,7 @@ void Owner::QueuedTree_UseDistant3D()
     }
 }
 
-namespace fnv_004420b0 {
+namespace fnv_QueuedFaceGenFile_004420b0 {
 struct SpawnedBase
 {
     virtual ~SpawnedBase();
@@ -10504,21 +10626,22 @@ struct ModelLoaderSubObjB
     ~ModelLoaderSubObjB();
 };
 
-struct FUN_004420b0 : SpawnedBase
+struct QueuedFaceGenFile_Class_004420b0 : SpawnedBase
 {
     ModelLoaderSubObjA m_kPointA;
     ModelLoaderSubObjB m_kPointB;
 
-    FUN_004420b0(int a1, int a2);
-    virtual ~FUN_004420b0();
+    QueuedFaceGenFile_Class_004420b0(int a1, int a2);
+    virtual ~QueuedFaceGenFile_Class_004420b0();
 };
 
 // @fnv 0x004420b0
+// src: XBOX_DEBUG_PDB 0x004420b0
 // pdb: QueuedFaceGenFile::QueuedFaceGenFile | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: apLoadedFile, aePriority
-FUN_004420b0::FUN_004420b0(int a1, int a2) : SpawnedBase(a1, a2), m_kPointA(0), m_kPointB(0)
+QueuedFaceGenFile_Class_004420b0::QueuedFaceGenFile_Class_004420b0(int a1, int a2) : SpawnedBase(a1, a2), m_kPointA(0), m_kPointB(0)
 {}
-}  // namespace fnv_004420b0
+}  // namespace fnv_QueuedFaceGenFile_004420b0
 
 class C4422C0Object
 {
@@ -10527,25 +10650,26 @@ class C4422C0Object
 };
 
 // @fnv 0x004422c0
+// src: XBOX_DEBUG_PDB 0x004422c0
 // pdb: BackgroundCloneThread::~BackgroundCloneThread | ModelLoader.obj | debug, upstream name already matches, high
 BackgroundCloneThread::~BackgroundCloneThread()
 {
     delete (C4422C0Object*)pCloneReferencesQueue;
 }
 
-struct FUN_00444540_Scope
+struct ModelLoader_Scope
 {
     unsigned int m_00;
-    FUN_00444540_Scope(int mode);
-    ~FUN_00444540_Scope();
+    ModelLoader_Scope(int mode);
+    ~ModelLoader_Scope();
 };
 
-class FUN_00444540_cls
+class QueueTreeModel_Class_00444540
 {
   public:
     unsigned int m_00;
     void ModelLoader_QueueTreeModel(unsigned int apRef, unsigned int apTree, unsigned int aePriority, unsigned int apParent, unsigned int aeLODFadeMult);
-    void Dispatch(unsigned int apRef, unsigned int apTree, FUN_00444540_Scope& aspQueuedModel, unsigned int aePriority, unsigned int apParent,
+    void Dispatch(unsigned int apRef, unsigned int apTree, ModelLoader_Scope& aspQueuedModel, unsigned int aePriority, unsigned int apParent,
                   unsigned int aeLODFadeMult);
 };
 
@@ -10555,15 +10679,15 @@ class FUN_00444540_cls
 // pdb: ModelLoader::QueueTreeModel | ModelLoader.obj | debug, call graph, high
 // pdb params: apRef, apTree, aePriority, apParent, aeLODFadeMult
 // pdb locals: spqueuedModel
-void FUN_00444540_cls::ModelLoader_QueueTreeModel(unsigned int apRef, unsigned int apTree, unsigned int aePriority, unsigned int apParent, unsigned int aeLODFadeMult)
+void QueueTreeModel_Class_00444540::ModelLoader_QueueTreeModel(unsigned int apRef, unsigned int apTree, unsigned int aePriority, unsigned int apParent, unsigned int aeLODFadeMult)
 {
-    FUN_00444540_Scope scope(0);
+    ModelLoader_Scope scope(0);
     Dispatch(apRef, apTree, scope, aePriority, apParent, aeLODFadeMult);
 }
 
-struct S_004445c0_Obj
+struct QueueTreeModel_Class
 {
-    S_004445c0_Obj(int apRef, int apTree, int aePriority, int aeLODFadeMult);
+    QueueTreeModel_Class(int apRef, int apTree, int aePriority, int aeLODFadeMult);
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -10573,7 +10697,7 @@ struct S_004445c0_Obj
     virtual void v6();
     virtual void v7();
     virtual void v8();
-    void FUN_00443aa0(int a);
+    void SetParent(int a);
     int unk04;
     int unk08;
     int unk0c;
@@ -10594,33 +10718,33 @@ struct S_004445c0_Obj
     int unk48;
     int unk4c;
 };
-struct S_004445c0_Ptr
+struct ModelLoader_Ptr
 {
-    S_004445c0_Obj* m_pObject;
-    S_004445c0_Ptr(S_004445c0_Obj* p);
-    ~S_004445c0_Ptr();
-    S_004445c0_Obj* operator->() const;
+    QueueTreeModel_Class* m_pObject;
+    ModelLoader_Ptr(QueueTreeModel_Class* p);
+    ~ModelLoader_Ptr();
+    QueueTreeModel_Class* operator->() const;
 };
-struct S_004445c0_Dest
+struct ModelLoader_Dest
 {
-    S_004445c0_Ptr& FUN_0092c820(const S_004445c0_Ptr& p);
+    ModelLoader_Ptr& Assign(const ModelLoader_Ptr& p);
 };
-struct S_004445c0_This
+struct QueueTreeModel_Class_004445c0
 {
-    void ModelLoader_QueueTreeModel(int apRef, int apTree, S_004445c0_Dest* aspQueuedModel, int aePriority, int apParent, int aeLODFadeMult);
+    void ModelLoader_QueueTreeModel(int apRef, int apTree, ModelLoader_Dest* aspQueuedModel, int aePriority, int apParent, int aeLODFadeMult);
 };
-// Allocates an object from the given arguments, calls FUN_00443aa0 and v8 on it, then passes it to FUN_0092c820 on the destination.
+// Allocates an object from the given arguments, calls SetParent and v8 on it, then passes it to Assign on the destination.
 // @fnv 0x004445c0
-// src: XBOX_PDB 0x004445c0
+// src: XBOX_RETAIL_PDB 0x004445c0
 // pdb: ModelLoader::QueueTreeModel | ModelLoader.obj | retail, object-file run extension, high
 // pdb params: apRef, apTree, aePriority, apParent, aeLODFadeMult
 // pdb locals: spqueuedModel
-void S_004445c0_This::ModelLoader_QueueTreeModel(int apRef, int apTree, S_004445c0_Dest* aspQueuedModel, int aePriority, int apParent, int aeLODFadeMult)
+void QueueTreeModel_Class_004445c0::ModelLoader_QueueTreeModel(int apRef, int apTree, ModelLoader_Dest* aspQueuedModel, int aePriority, int apParent, int aeLODFadeMult)
 {
-    S_004445c0_Ptr sp(new S_004445c0_Obj(apRef, apTree, aePriority, aeLODFadeMult));
-    sp->FUN_00443aa0(apParent);
+    ModelLoader_Ptr sp(new QueueTreeModel_Class(apRef, apTree, aePriority, aeLODFadeMult));
+    sp->SetParent(apParent);
     sp->v8();
-    aspQueuedModel->FUN_0092c820(sp);
+    aspQueuedModel->Assign(sp);
 }
 
 struct Obj3D
@@ -10646,7 +10770,7 @@ struct RefPtr
 };
 struct Base3D
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct Proc
 {
@@ -10658,7 +10782,7 @@ struct Ref
     char pad[0x224];
     bool Projectile_IsFlagSet(int);
     Base3D* BGSSaveFormBuffer_GetForm();
-    Proc* FUN_008d6f30();
+    Proc* GetParentCell_008d6f30_2();
     bool TESObjectREFR_Is3DCritical();
 };
 struct RefV
@@ -10813,7 +10937,7 @@ struct Queue
 struct Mgr
 {
     bool BGSSaveLoadGame_GetSaveGameLoading();
-    bool FUN_00444d20();
+    bool GetInitingForms();
 };
 struct G1
 {
@@ -10850,11 +10974,11 @@ struct TaskE
     void* operator new(unsigned int);
 };
 
-int FUN_0040fc90();
+int gm_GetCurrentThreadId_0040fc90();
 bool Interface_IsInMenuMode();
-extern Mgr* DAT_011ddf38;
-extern Ref* DAT_011dea3c;
-extern G1* DAT_011dea0c;
+extern Mgr* g_BGSSaveLoadGame_011ddf38;
+extern Ref* g_thePlayer_011dea3c_2;
+extern G1* g_osGlobals_011dea0c;
 
 struct ML
 {
@@ -10866,15 +10990,15 @@ struct ML
 
 // Checks manager and ref state, updates or creates a queued load task for ref, then adds it to q8 and optionally qc.
 // @fnv 0x00444850
-// src: XBOX_PDB 0x00444850
+// src: XBOX_RETAIL_PDB 0x00444850
 // pdb: ModelLoader::QueueReference | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apRef, aePriority, abAllowQueueReferenceQueuing
 // pdb locals: tempMemContext, tempAutoEvent, spqueuedReference, pproj, eoldPriority, bqueueReferenceToQueue
 void ML::ModelLoader_QueueReference(Ref* apRef, int aePriority, bool abAllowQueueReferenceQueuing)
 {
-    if (DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading() && !DAT_011ddf38->FUN_00444d20())
+    if (g_BGSSaveLoadGame_011ddf38->BGSSaveLoadGame_GetSaveGameLoading() && !g_BGSSaveLoadGame_011ddf38->GetInitingForms())
         return;
-    if (apRef->BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0xd)
+    if (apRef->BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 0xd)
         return;
     if (((RefV*)apRef)->IsX())
     {
@@ -10891,14 +11015,14 @@ void ML::ModelLoader_QueueReference(Ref* apRef, int aePriority, bool abAllowQueu
         return;
     }
     AutoMemHelper memCtx(0x31, 1, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0xc4e);
-    if (apRef == DAT_011dea3c)
+    if (apRef == g_thePlayer_011dea3c_2)
     {
         AutoMemHelper c2(0x34, 1, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0xc53);
         p.AssignTaskReference(new TaskA(aePriority));
     }
     else
     {
-        switch (apRef->BGSSaveFormBuffer_GetForm()->FUN_00401170())
+        switch (apRef->BGSSaveFormBuffer_GetForm()->GetFormType_00401170())
         {
         case 0x25: {
             p.AssignTaskReference(new TaskB(apRef, aePriority));
@@ -10923,17 +11047,17 @@ void ML::ModelLoader_QueueReference(Ref* apRef, int aePriority, bool abAllowQueu
     if (q8->Add(apRef, &p, false))
     {
         bool b = false;
-        if (abAllowQueueReferenceQueuing && FUN_0040fc90() == DAT_011dea0c->TESMain_GetThread() && !Interface_IsInMenuMode())
+        if (abAllowQueueReferenceQueuing && gm_GetCurrentThreadId_0040fc90() == g_osGlobals_011dea0c->TESMain_GetThread() && !Interface_IsInMenuMode())
             b = true;
         if (b)
             qc->Add(apRef, &p, true);
         else
             p.Modelloader_GetReferencedThis()->Y();
-        if (apRef->FUN_008d6f30())
+        if (apRef->GetParentCell_008d6f30_2())
         {
-            apRef->FUN_008d6f30()->InitScriptRunLockForObject();
+            apRef->GetParentCell_008d6f30_2()->InitScriptRunLockForObject();
             if (apRef->TESObjectREFR_Is3DCritical())
-                apRef->FUN_008d6f30()->TESObjectCELL_IncCriticalQueuedRefCount();
+                apRef->GetParentCell_008d6f30_2()->TESObjectCELL_IncCriticalQueuedRefCount();
         }
     }
     else
@@ -10942,7 +11066,7 @@ void ML::ModelLoader_QueueReference(Ref* apRef, int aePriority, bool abAllowQueu
     }
 }
 
-namespace fnv_00445370 {
+namespace fnv_ReleaseKF {
 class TargetObj
 {
   public:
@@ -10958,9 +11082,9 @@ class TargetObj
     int KFModel_ScalarDtor(int a);
 };
 
-extern TargetObj* DAT_011ddf38;
+extern TargetObj* g_BGSSaveLoadGame_011ddf38;
 
-class FUN_00445370_cls
+class ReleaseKF_Class
 {
   public:
     void* m_00;
@@ -10979,17 +11103,17 @@ class FUN_00445370_cls
 };
 
 // @fnv 0x00445370
-// src: XBOX_PDB 0x00445370
+// src: XBOX_RETAIL_PDB 0x00445370
 // pdb: ModelLoader::ReleaseKF | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apKFFileName, abDeleteIfUnreferenced
 // pdb locals: pkfModel
-void FUN_00445370_cls::ModelLoader_ReleaseKF(unsigned int apKFFileName, bool abDeleteIfUnreferenced)
+void ReleaseKF_Class::ModelLoader_ReleaseKF(unsigned int apKFFileName, bool abDeleteIfUnreferenced)
 {
     TargetObj* p = 0;
     if (this->m_04->v08(apKFFileName, &p))
     {
         p->FinishScriptRunLockIfActive();
-        if (DAT_011ddf38 != 0 && DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
+        if (g_BGSSaveLoadGame_011ddf38 != 0 && g_BGSSaveLoadGame_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
         {
             abDeleteIfUnreferenced = false;
             this->m_2c = 1;
@@ -11006,16 +11130,16 @@ void FUN_00445370_cls::ModelLoader_ReleaseKF(unsigned int apKFFileName, bool abD
         }
     }
 }
-}  // namespace fnv_00445370
+}  // namespace fnv_ReleaseKF
 
-struct AC_0042f730;
-extern IOManager* DAT_01202d98;
+struct ActorCause_AC;
+extern IOManager* reloadAudio_01202d98;
 
 class SaveTmp_b9539
 {
   public:
-    AC_0042f730* m_pObject;
-    SaveTmp_b9539(AC_0042f730* pObject);
+    ActorCause_AC* m_pObject;
+    SaveTmp_b9539(ActorCause_AC* pObject);
     ~SaveTmp_b9539();
     int Get(int n);
 };
@@ -11041,7 +11165,7 @@ class SaveOwner_b9539
 };
 
 // @fnv 0x004454d0
-// src: COMMUNITY 0x004454d0
+// src: XBOX_RETAIL_PDB 0x004454d0
 // pdb: ModelLoader::CancelAnimIdle | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apAnimIdle
 // pdb locals: spqueuedAnimIdle
@@ -11050,29 +11174,29 @@ void SaveOwner_b9539::ModelLoader_CancelAnimIdle(int apAnimIdle)
     SaveTmp_b9539 tmp(0);
     if (this->m_10->v2(apAnimIdle, &tmp))
     {
-        DAT_01202d98->BSTaskManager_CancelTask(tmp.Get(0));
+        reloadAudio_01202d98->BSTaskManager_CancelTask(tmp.Get(0));
     }
 }
 
-class B445670Cell;
+class ModelLoader_Cell;
 
-class B445670Ref
+class ModelLoader_Ref
 {
   public:
-    B445670Cell* GetParentCell();
+    ModelLoader_Cell* GetParentCell();
 };
 
-class B445670Cell
+class ModelLoader_Cell
 {
   public:
     void* GetLoadedData();
 };
 
-class B445670Iterator
+class ModelLoader_Iterator
 {
   public:
-    B445670Iterator();
-    ~B445670Iterator();
+    ModelLoader_Iterator();
+    ~ModelLoader_Iterator();
     bool IsDone();
 
     int m_iIndex;
@@ -11081,48 +11205,48 @@ class B445670Iterator
     void* m_pvCurrent;
 };
 
-class B445670Handle
+class ModelLoader_Handle
 {
   public:
-    B445670Handle(void* pvObject);
-    ~B445670Handle();
+    ModelLoader_Handle(void* pvObject);
+    ~ModelLoader_Handle();
 
     void* m_pvObject;
 };
 
-class B445670Table
+class LockFreeMap_MobileObject_NiPointer_LipTask_Table
 {
   public:
-    bool AdvanceRequest(B445670Iterator* arIterator, B445670Ref** arKey, B445670Handle* arData, int abSwitchBuckets);
+    bool AdvanceRequest(ModelLoader_Iterator* arIterator, ModelLoader_Ref** arKey, ModelLoader_Handle* arData, int abSwitchBuckets);
 };
 
-class B445670Loader
+class ModelLoader_Loader
 {
   public:
-    void ModelLoader_CancelReference(B445670Ref* apRef);
-    void ModelLoader_CancelReferencesForCell(B445670Cell* apCell);
+    void ModelLoader_CancelReference(ModelLoader_Ref* apRef);
+    void ModelLoader_CancelReferencesForCell(ModelLoader_Cell* apCell);
 
     int unk00;
     int unk04;
-    B445670Table* m_pkTable;
+    LockFreeMap_MobileObject_NiPointer_LipTask_Table* m_pkTable;
 };
 
-// Iterates the table and calls FUN_00445570 on each ref whose parent cell is pkCell, after checking the cell has loaded data.
+// Iterates the table and calls CancelReference on each ref whose parent cell is pkCell, after checking the cell has loaded data.
 // @fnv 0x00445670
-// src: XBOX_PDB 0x00445670
+// src: XBOX_RETAIL_PDB 0x00445670
 // pdb: ModelLoader::CancelReferencesForCell | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apCell
 // pdb locals: iterator, pref, spqueuedReference
-void B445670Loader::ModelLoader_CancelReferencesForCell(B445670Cell* apCell)
+void ModelLoader_Loader::ModelLoader_CancelReferencesForCell(ModelLoader_Cell* apCell)
 {
     if (!apCell || !apCell->GetLoadedData())
         return;
 
-    B445670Iterator kIter;
+    ModelLoader_Iterator kIter;
     while (!kIter.IsDone())
     {
-        B445670Ref* pkRef = 0;
-        B445670Handle kHandle2(0);
+        ModelLoader_Ref* pkRef = 0;
+        ModelLoader_Handle kHandle2(0);
         if (m_pkTable->AdvanceRequest(&kIter, &pkRef, &kHandle2, 1))
         {
             if (pkRef->GetParentCell() == apCell)
@@ -11131,20 +11255,20 @@ void B445670Loader::ModelLoader_CancelReferencesForCell(B445670Cell* apCell)
     }
 }
 
-int FUN_00406d30(char* dst, unsigned int size, const char* src);
+int BSstrcpy(char* dst, unsigned int size, const char* src);
 char* strrchr_0040ab30(char* str, int ch);
 
 // TESModelList accessors not yet declared by its shared header.
 struct CreatureData114
 {
-    int FUN_00717e50();
+    int GetPosition_00717e50();
     int GetOffsetC();
 };
 
 struct ItemEntry
 {
     ~ItemEntry();
-    int FUN_0044ddc0(int a, int b, void* ref);
+    int GetFlags_0044ddc0_2(int a, int b, void* ref);
     int unk00;
 };
 
@@ -11156,7 +11280,7 @@ struct ModelLoaderHelper445
 };
 
 // @fnv 0x004457d0
-// src: COMMUNITY 0x004457d0
+// src: XBOX_RETAIL_PDB 0x004457d0
 // pdb: ModelLoader::QueueCreatureParts | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apModel, aePriority, apParent, apQueuedForRef
 // pdb locals: pcreature, pcreatureFileList, plastSlash, ppath, pitem, pic, fval
@@ -11166,8 +11290,8 @@ void ModelLoaderHelper445::ModelLoader_QueueCreatureParts(TESModel* apModel, int
     char path[0x104];
     if (creature)
     {
-        int node = reinterpret_cast<CreatureData114*>(reinterpret_cast<char*>(&creature->nifFilenames) - sizeof(void*))->FUN_00717e50();
-        FUN_00406d30(path, 0x104, apModel->GetModelFilePath());
+        int node = reinterpret_cast<CreatureData114*>(reinterpret_cast<char*>(&creature->nifFilenames) - sizeof(void*))->GetPosition_00717e50();
+        BSstrcpy(path, 0x104, apModel->GetModelFilePath());
         char* slash = strrchr_0040ab30(path, '\\');
         if (slash)
         {
@@ -11181,13 +11305,13 @@ void ModelLoaderHelper445::ModelLoader_QueueCreatureParts(TESModel* apModel, int
             ItemEntry* entry = changes->SelectBestWeapon(creature, &count, 6, 0);
             if (entry)
             {
-                ModelLoader_QueueBoundObject(entry->FUN_0044ddc0(aePriority, apParent, apQueuedForRef));
+                ModelLoader_QueueBoundObject(entry->GetFlags_0044ddc0_2(aePriority, apParent, apQueuedForRef));
                 delete entry;
             }
             entry = changes->GetBestAmmo(creature, 0);
             if (entry)
             {
-                ModelLoader_QueueBoundObject(entry->FUN_0044ddc0(aePriority, apParent, apQueuedForRef));
+                ModelLoader_QueueBoundObject(entry->GetFlags_0044ddc0_2(aePriority, apParent, apQueuedForRef));
                 delete entry;
             }
         }
@@ -11212,6 +11336,7 @@ struct ModelLoaderKFList : public ModelLoader
 
 // Walks a list of names, optionally prefixes each into a path buffer, and queues each KF path either via owner tasks or directly.
 // @fnv 0x004463b0
+// src: XBOX_RETAIL_PDB 0x004463b0
 // pdb: ModelLoader::QueueModelList | ModelLoader.obj | retail, call graph (shared callers), medium
 // pdb params: apModelList, apTextureListArray, aePriority, apParent, apBasePath
 // pdb locals: icount, pfileList, pfileName, pfullName
@@ -11260,10 +11385,10 @@ unsigned int IndexedValueTable::GetValueAt(unsigned int index)
     return index < count ? values[index] : 0;
 }
 
-class FUN_004469c0_base
+class ConstructQueuedLoadWithValue_base
 {
   public:
-    FUN_004469c0_base(unsigned int);
+    ConstructQueuedLoadWithValue_base(unsigned int);
     virtual void vfn_00();
     virtual void vfn_04();
     virtual void vfn_08();
@@ -11272,10 +11397,10 @@ class FUN_004469c0_base
     unsigned int unk04[9];
 };
 
-class FUN_004469c0 : public FUN_004469c0_base
+class QueuedReplacementKFList_View : public ConstructQueuedLoadWithValue_base
 {
   public:
-    FUN_004469c0(unsigned int a, unsigned int b);
+    QueuedReplacementKFList_View(unsigned int a, unsigned int b);
     unsigned int m_28;
     unsigned int m_2c;
     unsigned int m_30;
@@ -11283,14 +11408,15 @@ class FUN_004469c0 : public FUN_004469c0_base
 
 // Constructs the object, forwarding b to the base constructor and initializing m_28 with a while zeroing m_2c and m_30.
 // @fnv 0x004469c0
-FUN_004469c0::FUN_004469c0(unsigned int auiValue, unsigned int auiBaseArg) : FUN_004469c0_base(auiBaseArg)
+// src: GUESS 0x004469c0 (confidence: low)
+QueuedReplacementKFList_View::QueuedReplacementKFList_View(unsigned int auiValue, unsigned int auiBaseArg) : ConstructQueuedLoadWithValue_base(auiBaseArg)
 {
     m_28 = auiValue;
     m_2c = 0;
     m_30 = 0;
 }
 
-class FUN_00448330_Target
+class ModelLoader_Target
 {
   public:
     virtual void vfn_00();
@@ -11300,25 +11426,26 @@ class FUN_00448330_Target
     virtual unsigned char vfn_10(unsigned int a1, unsigned int* pa2, bool flag);
 };
 
-class FUN_00448330_cls
+class AddLoadedFileToMap_Class
 {
   public:
     unsigned int unk00[9];
-    FUN_00448330_Target* m_pFlagTarget;
+    ModelLoader_Target* m_pFlagTarget;
     unsigned char DispatchVirtualCall(unsigned int a1, unsigned int a2);
 };
 
 // @fnv 0x00448330
+// src: XBOX_DEBUG_PDB 0x00448330
 // pdb: ModelLoader::AddLoadedFileToMap | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb params: apFileName, apLoadedFile
 // pdb locals: bresult
-unsigned char FUN_00448330_cls::DispatchVirtualCall(unsigned int auiArg, unsigned int a2)
+unsigned char AddLoadedFileToMap_Class::DispatchVirtualCall(unsigned int auiArg, unsigned int a2)
 {
     unsigned char r = m_pFlagTarget->vfn_10(auiArg, &a2, false);
     return r;
 }
 
-class FUN_004483a0_holder
+class GetLoadedFileFromMap_holder
 {
   public:
     virtual void vfn_00();
@@ -11326,7 +11453,7 @@ class FUN_004483a0_holder
     virtual bool vfn_08(unsigned int arg, unsigned int* out);
 };
 
-class FUN_004483a0_cls
+class GetLoadedFileFromMap_Class_004483a0_2
 {
   public:
     unsigned int unk00;
@@ -11338,16 +11465,17 @@ class FUN_004483a0_cls
     unsigned int unk18;
     unsigned int unk1C;
     unsigned int unk20;
-    FUN_004483a0_holder* m_pHolder;
+    GetLoadedFileFromMap_holder* m_pHolder;
     unsigned int GetHolderValue(unsigned int apFileName);
 };
 
 // Calls m_pHolder->vfn_08 with arg and an output slot, returning the output value if it succeeds, otherwise 0.
 // @fnv 0x004483a0
+// src: XBOX_RETAIL_PDB 0x004483a0
 // pdb: ModelLoader::GetLoadedFileFromMap | ModelLoader.obj | retail, call graph, high
 // pdb params: apFileName
 // pdb locals: ploadedFile
-unsigned int FUN_004483a0_cls::GetHolderValue(unsigned int apFileName)
+unsigned int GetLoadedFileFromMap_Class_004483a0_2::GetHolderValue(unsigned int apFileName)
 {
     unsigned int out = 0;
     if (m_pHolder->vfn_08(apFileName, &out))
@@ -11366,13 +11494,13 @@ class B449Map
 {
   public:
     B449Entry* LockFreeMap_GetInterface_0(void* pKey, int iIndex);
-    bool UpdateState_004498b0(void* pKey, int iIndex);
+    bool InvokeInterfaceForKey(void* pKey, int iIndex);
 };
 
 // Looks up the entry for pKey and iIndex and returns the result of its InvokeWithArgs check.
 // @fnv 0x004498b0
 // src: GUESS 0x004498b0 (confidence: low)
-bool B449Map::UpdateState_004498b0(void* pKey, int iIndex)
+bool B449Map::InvokeInterfaceForKey(void* pKey, int iIndex)
 {
     bool bResult = LockFreeMap_GetInterface_0(pKey, iIndex)->InvokeWithArgs();
     return bResult;
@@ -11402,7 +11530,7 @@ struct TaskProcessor
 };
 
 // @fnv 0x0044ac40
-// src: COMMUNITY 0x0044ac40
+// src: XBOX_RETAIL_PDB 0x0044ac40
 // pdb: BSTaskManager<__int64>::CancelTask | ModelLoader.obj | retail, call graph (shared callers), high
 // pdb params: apTask, apTaskOwner
 // pdb locals: tempAutoEvent, estate
@@ -11501,7 +11629,7 @@ struct Obj44
     bool TryInsertAndFinish(int a, int b);
 };
 
-// Loops calling TryInsert, compares entries via FUN_004491c0, calls Finish or TryInsert again, then Release and returns whether it succeeded.
+// Loops calling TryInsert, compares entries via CompareAndSwapEx, calls Finish or TryInsert again, then Release and returns whether it succeeded.
 // @fnv 0x0044d3f0
 bool Obj44::TryInsertAndFinish(int aiFirst, int aiSecond)
 {
@@ -11529,32 +11657,33 @@ bool Obj44::TryInsertAndFinish(int aiFirst, int aiSecond)
     return result2;
 }
 
-class FUN_0044df40_PtrHolder
+class ConstructValueAndPointer_PtrHolder
 {
   public:
     unsigned int m_00;
-    FUN_0044df40_PtrHolder(unsigned int init);
-    ~FUN_0044df40_PtrHolder();
+    ConstructValueAndPointer_PtrHolder(unsigned int init);
+    ~ConstructValueAndPointer_PtrHolder();
     void Assign(const void* p);
 };
 
-class FUN_0044df40_Plain
+class ConstructValueAndPointer_Plain
 {
   public:
-    FUN_0044df40_Plain();
+    ConstructValueAndPointer_Plain();
 };
 
-class FUN_0044df40_cls
+class ConstructValueAndPointer_Class
 {
   public:
     unsigned int m_00;
-    FUN_0044df40_PtrHolder m_04;
-    FUN_0044df40_Plain m_08;
-    FUN_0044df40_cls(unsigned int a1, const void* a2);
+    ConstructValueAndPointer_PtrHolder m_04;
+    ConstructValueAndPointer_Plain m_08;
+    ConstructValueAndPointer_Class(unsigned int a1, const void* a2);
 };
 
 // @fnv 0x0044df40
-FUN_0044df40_cls::FUN_0044df40_cls(unsigned int uiValue, const void* pPointer) : m_04(0), m_08()
+// src: GUESS 0x0044df40 (confidence: low)
+ConstructValueAndPointer_Class::ConstructValueAndPointer_Class(unsigned int uiValue, const void* pPointer) : m_04(0), m_08()
 {
     m_00 = uiValue;
     m_04.Assign(pPointer);
@@ -11564,8 +11693,8 @@ class LoaderNode;
 class LoaderEntryA;
 class LoaderEntryB;
 
-extern unsigned char DAT_011f36bc;
-extern unsigned char DAT_011f36e4;
+extern unsigned char resetControllerRTTI_011f36bc;
+extern unsigned char resetOtherRTTI;
 
 void* __cdecl NiObject_DynamicCast(void* key, LoaderNode* node);
 
@@ -11587,24 +11716,24 @@ class LoaderNode
     LoaderNode* Next();
 };
 
-class FUN_004f05c0_cls
+class ApplyFlagsToEntries_Class
 {
   public:
     LoaderNode* First();
     void ApplyFlagsToEntries(unsigned int flags);
 };
 
-// Iterates the node list from First(), looks up two entries per node via FUN_00653270 and calls Method(flags) on each non-null entry.
+// Iterates the node list from First(), looks up two entries per node via DynamicCast and calls Method(flags) on each non-null entry.
 // @fnv 0x004f05c0
 // pdb: BSBipNode::RemoveObject | BSBipNode.obj | debug, object-file run extension, low
 // pdb params: apObject
 // pdb locals: pkControl, pmtt, pmt
-void FUN_004f05c0_cls::ApplyFlagsToEntries(unsigned int flags)
+void ApplyFlagsToEntries_Class::ApplyFlagsToEntries(unsigned int flags)
 {
     for (LoaderNode* node = First(); node != 0; node = node->Next())
     {
-        LoaderEntryA* a = (LoaderEntryA*)NiObject_DynamicCast(&DAT_011f36bc, node);
-        LoaderEntryB* b = (LoaderEntryB*)NiObject_DynamicCast(&DAT_011f36e4, node);
+        LoaderEntryA* a = (LoaderEntryA*)NiObject_DynamicCast(&resetControllerRTTI_011f36bc, node);
+        LoaderEntryB* b = (LoaderEntryB*)NiObject_DynamicCast(&resetOtherRTTI, node);
         if (a != 0)
         {
             a->Method(flags);
@@ -11640,19 +11769,19 @@ class QueueSubmitter
     void Submit(void* apTask);
 };
 
-class FUN_00527fc0_cls
+class ExteriorCellLoader
 {
   public:
     bool Step(QueueCursor* arIterator, int* arKey, QueueSlot* arData, int abSwitchBuckets);
     void ExteriorCellLoader_ClearData();
 };
 
-// Iterates the cursor until it reaches the end, calling Step on each slot and submitting the taken item through the submitter at DAT_01202d98 when Step succeeds.
+// Iterates the cursor until it reaches the end, calling Step on each slot and submitting the taken item through the submitter at reloadAudio_01202d98 when Step succeeds.
 // @fnv 0x00527fc0
 // src: XBOX_DEBUG_PDB 0x00527fc0
 // pdb: ExteriorCellLoader::ClearData | ExteriorCellLoader.obj | debug, call graph (shared callers), high
 // pdb locals: iterator, ikey, sptask
-void FUN_00527fc0_cls::ExteriorCellLoader_ClearData()
+void ExteriorCellLoader::ExteriorCellLoader_ClearData()
 {
     unsigned int pad[3];
     {
@@ -11663,21 +11792,21 @@ void FUN_00527fc0_cls::ExteriorCellLoader_ClearData()
             QueueSlot slot7(0);
             if (this->Step(&cursor, &index, &slot7, 1))
             {
-                reinterpret_cast<QueueSubmitter*>(DAT_01202d98)->Submit(slot7.Take(0));
+                reinterpret_cast<QueueSubmitter*>(reloadAudio_01202d98)->Submit(slot7.Take(0));
             }
         }
     }
 }
 
-class AC_00528080_obj;
+class IsQueuedQ_AC_obj;
 
 unsigned int __cdecl PackShortPair(unsigned short, unsigned short);
 
 class SaveLoadCallLocal
 {
   public:
-    AC_00528080_obj* m_pObject;
-    SaveLoadCallLocal(AC_00528080_obj* pObject);
+    IsQueuedQ_AC_obj* m_pObject;
+    SaveLoadCallLocal(IsQueuedQ_AC_obj* pObject);
     ~SaveLoadCallLocal();
 };
 
@@ -11702,7 +11831,7 @@ bool SaveLoadCallerShell::CallSaveLoadWithHandle(unsigned short ausValue1, unsig
     return this->v2(handle, &local);
 }
 
-class FUN_00529000_cls
+class LockFreeMap_LockFreeMapInterface_ClearReferencedNodes_Class
 {
   public:
     void* unk00;
@@ -11715,37 +11844,37 @@ class FUN_00529000_cls
 // Sets the three unsigned int values pointed to by m_04, m_08 and m_0C to zero.
 // @fnv 0x00529000
 // src: COMMUNITY 0x00529000
-void FUN_00529000_cls::LockFreeMap_LockFreeMapInterface_ClearReferencedNodes()
+void LockFreeMap_LockFreeMapInterface_ClearReferencedNodes_Class::LockFreeMap_LockFreeMapInterface_ClearReferencedNodes()
 {
     *m_04 = 0;
     *m_08 = 0;
     *m_0C = 0;
 }
 
-struct Z_00626c50
+struct bhkWorldObject_Z
 {
     void bhkWorldObject_GetCollisionFilter();
 };
 
-struct Y_00626c50
+struct bhkWorldObject_Y
 {
     void bhkWorldObject_SetCollisionFilter();
 };
 
-struct Mgr_00626c50
+struct ImageSpaceManager_Mgr
 {
     unsigned int unk00;
     unsigned int unk04;
     void* Modelloader_GetReferencedThis(unsigned int key);
 };
 
-struct Local_00626c50
+struct HitCaster_Local
 {
     unsigned int v;
     void CFilter_SetGroup(unsigned int a);
 };
 
-struct FUN_00626c50_cls
+struct HitCaster
 {
     unsigned int unk000;
     unsigned int unk004;
@@ -11979,24 +12108,24 @@ struct FUN_00626c50_cls
     unsigned int unk394;
     unsigned int unk398;
     unsigned int unk39C;
-    Mgr_00626c50 m_3a0;
+    ImageSpaceManager_Mgr m_3a0;
     unsigned int m_3a8;
     void HitCaster_SetShapeGroup(unsigned int aiGroup);
 };
 
-// Stores a1 in m_3a8, passes it to local.FUN_0059ce80, and calls FUN_0043b4f0/FUN_00626cb0 on objects obtained from m_3a0.FUN_00559450.
+// Stores a1 in m_3a8, passes it to local.CFilter_SetGroup, and calls GetCollisionFilter/SetCollisionFilter on objects obtained from m_3a0.ImageSpaceManager.
 // @fnv 0x00626c50
-// src: XBOX_PDB 0x00626c50
+// src: XBOX_RETAIL_PDB 0x00626c50
 // pdb: HitCaster::SetShapeGroup | HitCaster.obj | retail, upstream name already matches, high
 // pdb params: aiGroup
 // pdb locals: ifilter
-void FUN_00626c50_cls::HitCaster_SetShapeGroup(unsigned int aiGroup)
+void HitCaster::HitCaster_SetShapeGroup(unsigned int aiGroup)
 {
-    Local_00626c50 local;
-    reinterpret_cast<Z_00626c50*>(m_3a0.Modelloader_GetReferencedThis((unsigned int)&local))->bhkWorldObject_GetCollisionFilter();
+    HitCaster_Local local;
+    reinterpret_cast<bhkWorldObject_Z*>(m_3a0.Modelloader_GetReferencedThis((unsigned int)&local))->bhkWorldObject_GetCollisionFilter();
     local.CFilter_SetGroup(aiGroup);
     m_3a8 = aiGroup;
-    reinterpret_cast<Y_00626c50*>(m_3a0.Modelloader_GetReferencedThis(local.v))->bhkWorldObject_SetCollisionFilter();
+    reinterpret_cast<bhkWorldObject_Y*>(m_3a0.Modelloader_GetReferencedThis(local.v))->bhkWorldObject_SetCollisionFilter();
 }
 
 class C1C50Filter
@@ -12029,7 +12158,7 @@ class C1C50WorldObject
 
 // Sets the layer on the filter obtained from GetHkObject, stores it in m_uiLayer, and writes the filter back.
 // @fnv 0x00631c50
-// src: XBOX_PDB 0x00631c50
+// src: XBOX_RETAIL_PDB 0x00631c50
 // pdb: ViewCaster::SetShapeGroup | ViewCaster.obj | retail, upstream name already matches, high
 // pdb params: aiGroup
 // pdb locals: ifilter
@@ -12053,7 +12182,7 @@ struct QueryObject
 };
 extern "C" void __cdecl BSTexturePalette_RemoveTexture_0(char*);
 // @fnv 0x006570e0
-// src: COMMUNITY 0x006570e0
+// src: XBOX_RETAIL_PDB 0x006570e0
 // pdb: BSFaceGenManager::ClearBodyTexturesFromPalette | BSFaceGenManager.obj | retail, upstream name already matches, high
 // pdb params: apNPC
 // pdb locals: pfullModTextureFileName, modTextureName
@@ -12119,7 +12248,7 @@ struct Worker
     bool AdvanceState(int, int);
 };
 bool __cdecl CompareAndSwapEx(int*, int, int);
-// Loops while ProcessNodeChain holds, compares pending/current state values via FUN_004491c0, updates the controller and returns whether a step succeeded.
+// Loops while ProcessNodeChain holds, compares pending/current state values via CompareAndSwapEx, updates the controller and returns whether a step succeeded.
 // @fnv 0x00666080
 bool Worker::AdvanceState(int aiArg1, int aiArg2)
 {
@@ -12151,7 +12280,7 @@ bool Worker::AdvanceState(int aiArg1, int aiArg2)
     return result;
 }
 
-struct FUN_006ec830_target
+struct InvokeWithArgs_target
 {
     virtual void v00();
     virtual void v01();
@@ -12165,25 +12294,25 @@ struct FUN_006ec830_target
     virtual int Call(int a, int b, int c);
 };
 
-struct FUN_006ec830_cls
+struct InvokeWithArgs_Class
 {
-    FUN_006ec830_target* m_00;
-    int UpdateState_006ec9b0(int p);
+    InvokeWithArgs_target* m_00;
+    int GetNextMapEntry(int p);
     int InvokeWithArgs(int a1, int a2);
 };
 
-// Calls the virtual Call method on m_00 with a1 twice and a2, then passes the result to FUN_006ec9b0 and returns it.
+// Calls the virtual Call method on m_00 with a1 twice and a2, then passes the result to GetNextMapEntry and returns it.
 // @fnv 0x006ec830
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::SetAt | PathManager.obj | debug, object-file run extension, low
 // pdb params: aKey, aData, abReplaceExisting
 // pdb locals: bResult
-int FUN_006ec830_cls::InvokeWithArgs(int aiArg1, int aiArg2)
+int InvokeWithArgs_Class::InvokeWithArgs(int aiArg1, int aiArg2)
 {
-    return UpdateState_006ec9b0(m_00->Call(aiArg1, aiArg1, aiArg2));
+    return GetNextMapEntry(m_00->Call(aiArg1, aiArg1, aiArg2));
 }
 
-namespace fnv_00906af0 {
-struct QH_0092c820
+namespace fnv_ProcessEntry {
+struct Model_QH
 {
     void BSTask_int64_DecRefCount();
     void Model_IncManualRefCount();
@@ -12280,11 +12409,11 @@ bool QueueWalker::ProcessEntry(int index, int arg, NP* dest)
     Finish();
     return result;
 }
-}  // namespace fnv_00906af0
+}  // namespace fnv_ProcessEntry
 
-extern "C" int __cdecl FUN_00aa1a20(unsigned int, unsigned int, unsigned int);
+extern "C" int __cdecl NiFile_GetFile(unsigned int, unsigned int, unsigned int);
 extern "C" void __cdecl NormalizePathSeparators(void*);
-extern "C" void __cdecl FUN_00ec65a6(void*, unsigned int, unsigned int);
+extern "C" void __cdecl _strcpy_s_00ec65a6(void*, unsigned int, unsigned int);
 
 class SpawnedObject
 {
@@ -12293,7 +12422,7 @@ class SpawnedObject
 };
 
 // @fnv 0x00c3a8a0
-// src: XBOX_PDB 0x00c3a8a0
+// src: XBOX_RETAIL_PDB 0x00c3a8a0
 // pdb: BSStream::Load | BSStream.obj | retail, upstream name already matches, high
 // pdb params: apFileName, apFile
 // pdb locals: bres
@@ -12301,13 +12430,13 @@ bool NiStream::BSStream_Load(const char* apFileName, BSFile* apFile)
 {
     if (apFile == 0)
     {
-        apFile = (BSFile*)FUN_00aa1a20((unsigned int)apFileName, 0, 0x2800);
+        apFile = (BSFile*)NiFile_GetFile((unsigned int)apFileName, 0, 0x2800);
     }
     bool result = false;
     if (apFile != 0)
     {
         void* e = m_acFileName;
-        FUN_00ec65a6(e, 0x104, (unsigned int)apFileName);
+        _strcpy_s_00ec65a6(e, 0x104, (unsigned int)apFileName);
         NormalizePathSeparators(m_acFileName);
         result = NiStream::Load((NiBinaryStream*)apFile);
         SpawnedObject* p1 = (SpawnedObject*)apFile;
@@ -12317,13 +12446,13 @@ bool NiStream::BSStream_Load(const char* apFileName, BSFile* apFile)
     return result;
 }
 
-// FUN_0043ace0 worker2 a2run3 A1: NiSortAdjustNode drop m_a8 (pack NiMemObject is 1B, +4 align -> 42 fields = 0xac alloc like ORIG)
+// InitModel worker2 a2run3 A1: NiSortAdjustNode drop m_a8 (pack NiMemObject is 1B, +4 align -> 42 fields = 0xac alloc like ORIG)
 int __cdecl BSstrlen(const char*);
 void* __cdecl FormHeap_Allocate(unsigned int);
-int __cdecl FUN_00406d30(char*, unsigned int, const char*);
+int __cdecl BSstrcpy(char*, unsigned int, const char*);
 void __fastcall BSStream_FreeAllObjects(void*);
-void* __fastcall FUN_00413f40(void*);
-void* __fastcall FUN_0043b1b0(void*);
+void* __fastcall GetName_Class(void*);
+void* __fastcall BSstrnicmp(void*);
 bool __cdecl WildCard_Match(int, const char*);
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 void __cdecl RemoveEditorMarkers(void*);
@@ -12337,26 +12466,26 @@ unsigned int __cdecl NiVertexColorProperty_GetType();
 void* __cdecl NiVertexColorProperty_GetDefault();
 int __cdecl Warning_005b5e40(const char*, ...);
 bool __cdecl HasMorpherController(void*);
-void __cdecl FUN_00b57e30(void*, unsigned char, unsigned char);
-extern char DAT_0101667c[];
-extern char DAT_0101666c[];
-extern char DAT_01016618[];
-extern char DAT_010165c8[];
-extern unsigned char DAT_01185520;
-extern int DAT_011f36ac;
+void __cdecl PrepareObject(void*, unsigned char, unsigned char);
+extern char str_MeshesMarkerErrorNIF[];
+extern char str_Bip0909[];
+extern char str_MODELSReexportToGetRidOfTheZBuffer_01016618[];
+extern char str_MODELSReexportToGetRidOfTheZBuffer[];
+extern unsigned char g_bModelInitFlag;
+extern int controllerType_011f36ac;
 
 struct SubRef
 {
-    void FUN_0066b0d0(void*);
+    void Reset_Class_0066b0d0(void*);
 };
 struct SortObj
 {
-    SortObj* FUN_00a5ecb0(unsigned int);
+    SortObj* NiNode_Class(unsigned int);
 };
 
 struct PropObj
 {
-    void* FUN_00a59d30(unsigned int);
+    void* NiAVObject_GetProperty(unsigned int);
     void NiAVObject_RemoveProperty(unsigned int);
 };
 struct Cls260
@@ -12518,7 +12647,7 @@ struct ThisS
 
 // Copies a0 into m_buf, builds m_sub from a1's elements (wrapping in a NiSortAdjustNode when needed), and applies property/control updates.
 // @fnv 0x0043ace0
-// src: XBOX_PDB 0x0043ace0
+// src: XBOX_RETAIL_PDB 0x0043ace0
 // pdb: Model::InitModel | ModelLoader.obj | retail, string-set bridge, high
 // pdb params: apFilename, apStream, abPrepareObject, abFaceGenModel
 // pdb locals: pNewObject, pmessage, iFilenameLen, bLoaded, pname, iChild, iIndex, pChild, pprop, bshowWarning, pman, pcon, ppal, pzBuf, pvertColor, bskipprecache
@@ -12561,11 +12690,11 @@ void ThisS::Model_InitModel(const char* apFilename, BSStream* apStream, unsigned
                                                                     count = BSstrlen(apFilename) + 1;
                                                                     c = (char*)FormHeap_Allocate(count);
                                                                     m_buf = c;
-                                                                    FUN_00406d30(m_buf, count, apFilename);
+                                                                    BSstrcpy(m_buf, count, apFilename);
                                                                     if (apStream->NiStream_GetObjectCount() == 0)
                                                                     {
                                                                         BSStream_FreeAllObjects(apStream);
-                                                                        if (!((Arg1V*)apStream)->v60(DAT_0101667c, 0))
+                                                                        if (!((Arg1V*)apStream)->v60(str_MeshesMarkerErrorNIF, 0))
                                                                         {
                                                                             m_buf = 0;
                                                                             return;
@@ -12575,18 +12704,18 @@ void ThisS::Model_InitModel(const char* apFilename, BSStream* apStream, unsigned
                                                                     q = false;
                                                                     if (elem != 0 && elem->v0c() != 0)
                                                                     {
-                                                                        x1 = FUN_0043b1b0(FUN_00413f40(elem));
+                                                                        x1 = BSstrnicmp(GetName_Class(elem));
                                                                         if (x1 != 0 &&
-                                                                            WildCard_Match((int)x1, DAT_0101666c))
+                                                                            WildCard_Match((int)x1, str_Bip0909))
                                                                         {
-                                                                            m_sub.FUN_0066b0d0(
+                                                                            m_sub.Reset_Class_0066b0d0(
                                                                                 (SortObj*)new NiSortAdjustNode(0));
                                                                             ((BigV*)Modelloader_GetReferencedThis((int*)&m_sub))
                                                                                 ->vF8(0, elem);
                                                                         }
                                                                         else
                                                                         {
-                                                                            m_sub.FUN_0066b0d0(elem);
+                                                                            m_sub.Reset_Class_0066b0d0(elem);
                                                                         }
                                                                         q = true;
                                                                     }
@@ -12607,7 +12736,7 @@ void ThisS::Model_InitModel(const char* apFilename, BSStream* apStream, unsigned
                                                                                     pForm = elem;
                                                                                     if (Modelloader_GetReferencedThis((int*)&m_sub) == 0)
                                                                                     {
-                                                                                        m_sub.FUN_0066b0d0(
+                                                                                        m_sub.Reset_Class_0066b0d0(
                                                                                             (SortObj*)new NiSortAdjustNode(
                                                                                                 0));
                                                                                     }
@@ -12621,23 +12750,23 @@ void ThisS::Model_InitModel(const char* apFilename, BSStream* apStream, unsigned
                                                                     if (q)
                                                                     {
                                                                         RemoveEditorMarkers((void*)Modelloader_GetReferencedThis((int*)&m_sub));
-                                                                        if (DAT_01185520)
+                                                                        if (g_bModelInitFlag)
                                                                         {
                                                                             z = NiObjectNET_GetControllers(
                                                                                 (void*)Modelloader_GetReferencedThis((int*)&m_sub));
-                                                                            ctrlObj = NiObject_DynamicCast(&DAT_011f36ac, z);
+                                                                            ctrlObj = NiObject_DynamicCast(&controllerType_011f36ac, z);
                                                                             if (ctrlObj != 0)
                                                                             {
                                                                                 prop = GetStringAtOffset(ctrlObj);
                                                                                 if (prop != 0)
                                                                                 {
-                                                                                    if (FUN_0043b1b0(FUN_00413f40(
+                                                                                    if (BSstrnicmp(GetName_Class(
                                                                                             (void*)Modelloader_GetReferencedThis(
                                                                                                 (int*)&m_sub))) != 0)
                                                                                     {
                                                                                         ((CtrlV*)prop)
                                                                                             ->v90(
-                                                                                                FUN_00413f40(
+                                                                                                GetName_Class(
                                                                                                     (void*)Modelloader_GetReferencedThis(
                                                                                                         (int*)&m_sub)),
                                                                                                 0);
@@ -12648,7 +12777,7 @@ void ThisS::Model_InitModel(const char* apFilename, BSStream* apStream, unsigned
                                                                         flagB = false;
                                                                         MessageHandler_IncDisableWarningCount(true);
                                                                         tmp = ((PropObj*)Modelloader_GetReferencedThis((int*)&m_sub))
-                                                                                  ->FUN_00a59d30(NiZBufferProperty_GetType());
+                                                                                  ->NiAVObject_GetProperty(NiZBufferProperty_GetType());
                                                                         if (tmp != 0)
                                                                         {
                                                                             pPropA = tmp;
@@ -12662,7 +12791,7 @@ void ThisS::Model_InitModel(const char* apFilename, BSStream* apStream, unsigned
                                                                             }
                                                                         }
                                                                         tmp = ((PropObj*)Modelloader_GetReferencedThis((int*)&m_sub))
-                                                                                  ->FUN_00a59d30(NiVertexColorProperty_GetType());
+                                                                                  ->NiAVObject_GetProperty(NiVertexColorProperty_GetType());
                                                                         if (0 != tmp)
                                                                         {
                                                                             pPropB = tmp;
@@ -12679,13 +12808,13 @@ void ThisS::Model_InitModel(const char* apFilename, BSStream* apStream, unsigned
                                                                         {
                                                                             if (((char*)apStream)[8])
                                                                             {
-                                                                                Warning_005b5e40(DAT_01016618,
+                                                                                Warning_005b5e40(str_MODELSReexportToGetRidOfTheZBuffer_01016618,
                                                                                              (char*)apStream + 8,
                                                                                              apFilename);
                                                                             }
                                                                             else
                                                                             {
-                                                                                Warning_005b5e40(DAT_010165c8, apFilename);
+                                                                                Warning_005b5e40(str_MODELSReexportToGetRidOfTheZBuffer, apFilename);
                                                                             }
                                                                         }
                                                                         MessageHandler_IncDisableWarningCount(false);
@@ -12697,7 +12826,7 @@ void ThisS::Model_InitModel(const char* apFilename, BSStream* apStream, unsigned
                                                                             {
                                                                                 flagC = true;
                                                                             }
-                                                                            FUN_00b57e30(
+                                                                            PrepareObject(
                                                                                 (void*)Modelloader_GetReferencedThis((int*)&m_sub), abFaceGenModel,
                                                                                 flagC);
                                                                         }
@@ -12720,20 +12849,20 @@ void ThisS::Model_InitModel(const char* apFilename, BSStream* apStream, unsigned
     }
 }
 
-extern int DAT_010169d4;
+extern int QueuedTreeModel_vtable;
 
-struct FUN_0043d8f0_Class : public FUN_0043c830
+struct QueuedTreeModel_Class_0043d8f0 : public QueuedModel_Class
 {
-    void SetVtableAndProcessState_0043d8f0();
+    void QueuedTreeModel_Destruct();
 };
 
 // @fnv 0x0043d8f0
-// src: GUESS 0x0043d8f0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0043d8f0
 // pdb: QueuedTreeModel::~QueuedTreeModel | ModelLoader.obj | debug, object-file gap fill, medium
-void FUN_0043d8f0_Class::SetVtableAndProcessState_0043d8f0()
+void QueuedTreeModel_Class_0043d8f0::QueuedTreeModel_Destruct()
 {
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_010169d4);
-    this->FUN_0043c830::~FUN_0043c830();
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&QueuedTreeModel_vtable);
+    this->QueuedModel_Class::~QueuedModel_Class();
 }
 
 namespace ModelResources {
@@ -12743,7 +12872,7 @@ struct Entry;
 struct Model
 {
     unsigned int value;
-    unsigned int FUN_0048cee0();
+    unsigned int GetModelLength();
 };
 struct Prefix18
 {
@@ -12756,15 +12885,15 @@ struct Prefix18
 };
 struct Source : Prefix18, Model
 {
-    bool FUN_00408a20();
-    void FUN_00408970();
+    bool HasNoAssociatedActorValue();
+    void QueueAssociatedItem();
 };
 struct Link
 {
     unsigned int value;
-    bool FUN_008256d0();
-    Entry** FUN_006815c0();
-    Link* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    Entry** GetItem_Class_006815c0();
+    Link* BSstrcat_00726070();
 };
 struct Prefix4
 {
@@ -12784,12 +12913,12 @@ struct ListOwner : PrefixC, Iterator
 };
 struct List
 {
-    void FUN_00470470();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
     ~List();
 };
 struct Form
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct WeaponPrefix : Form
 {
@@ -12856,15 +12985,15 @@ struct Misc : Form
 struct Reference
 {
     bool IsArchetypeFlagSet();
-    bool FUN_004088a0();
-    Form* FUN_005f5f80();
-    bool IsFlagSet_00403e60(unsigned int);
-    bool FUN_00408880();
-    void FUN_00408790();
+    bool UsesAssociatedActorValue();
+    Form* GetInterval_005f5f80();
+    bool EffectSetting_IsFlagSet(unsigned int);
+    bool HasEffectID();
+    void QueueEffectCounter();
 };
 struct Entry
 {
-    Reference* FUN_00825c00();
+    Reference* GetSection_00825c00();
 };
 struct Manager
 {
@@ -12872,7 +13001,7 @@ struct Manager
     void QueueKFPathsFromList(List*, int, void*, Main*, int);
     void ModelLoader_QueueAnimations(Model*, void*, Main*, int, int, int);
 };
-extern Manager* DAT_011c3b3c;
+extern Manager* g_modelLoader_011c3b3c;
 void* TES_GetLODMult(Form*);
 void MagicItem_IncrementGlobalCounter();
 struct Main
@@ -12905,74 +13034,75 @@ struct Main
 };
 // Loads the source model if needed, then walks the owner's entries and dispatches weapon, armor, misc and creature models to the manager before completing.
 // @fnv 0x0043dc70
+// src: XBOX_RETAIL_PDB 0x0043dc70
 // pdb: QueuedMagicItem::QueueMe | ModelLoader.obj | retail, vtable slot, high
 // pdb locals: plist, beffectModelQueued, pitem, pes, pform, pweapon, parmor, modelList, pnpc, pcreature
 void Main::UpdateModels()
 {
     bool loaded = false;
-    if (source->FUN_0048cee0() > 0 && !source->FUN_00408a20())
+    if (source->GetModelLength() > 0 && !source->HasNoAssociatedActorValue())
     {
-        DAT_011c3b3c->ModelLoader_QueueModel(static_cast<Model*>(source), IOTask_GetIOTaskPriority(), this, 0, 1, 0, 0);
+        g_modelLoader_011c3b3c->ModelLoader_QueueModel(static_cast<Model*>(source), IOTask_GetIOTaskPriority(), this, 0, 1, 0, 0);
         loaded = true;
     }
-    source->FUN_00408970();
+    source->QueueAssociatedItem();
     Iterator* iterator = static_cast<Iterator*>(owner);
-    if (!iterator->FUN_008256d0())
+    if (!iterator->IsEmpty_Class_008256d0())
         while (iterator)
         {
-            Entry* entry = *iterator->FUN_006815c0();
-            Reference* reference = entry->FUN_00825c00();
-            if (reference->IsArchetypeFlagSet() && (!loaded || !reference->FUN_004088a0()))
+            Entry* entry = *iterator->GetItem_Class_006815c0();
+            Reference* reference = entry->GetSection_00825c00();
+            if (reference->IsArchetypeFlagSet() && (!loaded || !reference->UsesAssociatedActorValue()))
             {
-                Form* form = reference->FUN_005f5f80();
+                Form* form = reference->GetInterval_005f5f80();
                 if (form)
                 {
-                    if (reference->IsFlagSet_00403e60(0x10000))
+                    if (reference->EffectSetting_IsFlagSet(0x10000))
                     {
-                        if (form->FUN_00401170() == 40)
+                        if (form->GetFormType_00401170() == 40)
                         {
                             Weapon* weapon = (Weapon*)form;
-                            if (weapon->FUN_0048cee0() > 0)
-                                DAT_011c3b3c->ModelLoader_QueueModel(static_cast<Model*>(weapon), IOTask_GetIOTaskPriority(), this,
+                            if (weapon->GetModelLength() > 0)
+                                g_modelLoader_011c3b3c->ModelLoader_QueueModel(static_cast<Model*>(weapon), IOTask_GetIOTaskPriority(), this,
                                                            TES_GetLODMult(weapon), 1, 0, 0);
                         }
                     }
-                    else if (reference->IsFlagSet_00403e60(0x20000))
+                    else if (reference->EffectSetting_IsFlagSet(0x20000))
                     {
-                        if (form->FUN_00401170() == 24)
+                        if (form->GetFormType_00401170() == 24)
                         {
                             Armor* armor = (Armor*)form;
-                            DAT_011c3b3c->ModelLoader_QueueModel(armor->models.GetBipedModel(0), IOTask_GetIOTaskPriority(), this,
+                            g_modelLoader_011c3b3c->ModelLoader_QueueModel(armor->models.GetBipedModel(0), IOTask_GetIOTaskPriority(), this,
                                                        TES_GetLODMult(armor), 1, 0, 0);
-                            DAT_011c3b3c->ModelLoader_QueueModel(armor->models.GetBipedModel(1), IOTask_GetIOTaskPriority(), this,
+                            g_modelLoader_011c3b3c->ModelLoader_QueueModel(armor->models.GetBipedModel(1), IOTask_GetIOTaskPriority(), this,
                                                        TES_GetLODMult(armor), 1, 0, 0);
                         }
                     }
-                    else if (reference->IsFlagSet_00403e60(0x40000))
+                    else if (reference->EffectSetting_IsFlagSet(0x40000))
                     {
-                        if (form->FUN_00401170() == 42)
+                        if (form->GetFormType_00401170() == 42)
                         {
                             Misc* miscSlot0 = (Misc*)form;
                             List* listSlot0 = miscSlot0->CollectModelPaths(1, 1);
-                            DAT_011c3b3c->QueueKFPathsFromList(listSlot0, 0, IOTask_GetIOTaskPriority(), this, 0);
-                            listSlot0->FUN_00470470();
+                            g_modelLoader_011c3b3c->QueueKFPathsFromList(listSlot0, 0, IOTask_GetIOTaskPriority(), this, 0);
+                            listSlot0->BSSimpleList_VATS_COMMAND_RemoveAll();
                             delete listSlot0;
                         }
-                        else if (form->FUN_00401170() == 43)
+                        else if (form->GetFormType_00401170() == 43)
                         {
                             TESCreature* creature = reinterpret_cast<TESCreature*>(form);
-                            DAT_011c3b3c->ModelLoader_QueueAnimations(reinterpret_cast<Model*>(static_cast<TESModel*>(creature)), IOTask_GetIOTaskPriority(), this, 0,
+                            g_modelLoader_011c3b3c->ModelLoader_QueueAnimations(reinterpret_cast<Model*>(static_cast<TESModel*>(creature)), IOTask_GetIOTaskPriority(), this, 0,
                                                                1, 1);
-                            DAT_011c3b3c->ModelLoader_QueueModel(reinterpret_cast<Model*>(static_cast<TESModel*>(creature)), IOTask_GetIOTaskPriority(), this,
+                            g_modelLoader_011c3b3c->ModelLoader_QueueModel(reinterpret_cast<Model*>(static_cast<TESModel*>(creature)), IOTask_GetIOTaskPriority(), this,
                                                        TES_GetLODMult(reinterpret_cast<Form*>(creature)), 1, 0, 0);
                         }
                     }
                 }
-                if (!reference->FUN_00408880() && !reference->FUN_004088a0() && reference->IsFlagSet_00403e60(0x40000))
+                if (!reference->HasEffectID() && !reference->UsesAssociatedActorValue() && reference->EffectSetting_IsFlagSet(0x40000))
                     MagicItem_IncrementGlobalCounter();
-                reference->FUN_00408790();
+                reference->QueueEffectCounter();
             }
-            iterator = static_cast<Iterator*>(iterator->FUN_00726070());
+            iterator = static_cast<Iterator*>(iterator->BSstrcat_00726070());
         }
     SetFieldCToFive();
     Complete();
@@ -13032,6 +13162,7 @@ class Task43E
 };
 
 // @fnv 0x0043e690
+// src: XBOX_RETAIL_PDB 0x0043e690
 // pdb: QueuedAnimIdle::QueueMe | ModelLoader.obj | retail, vtable slot, high
 // pdb locals: i
 void Task43E::LoadModelsAndFinish()
@@ -13048,23 +13179,23 @@ void Task43E::LoadModelsAndFinish()
     Finish();
 }
 
-struct FUN_0043e840_shell : public ModelLoader
+struct Cancel_Class_0043e840 : public ModelLoader
 {
     void QueuedFile_Cancel(int, int);
     void QueuedAnimIdle_Cancel(int aePreviousState, int apTaskOwner);
 };
-// Calls FUN_00c3cb70 with the two arguments, then passes the queued file at this+0x3c to g_modelLoader->DispatchAnimIdle.
+// Calls Cancel with the two arguments, then passes the queued file at this+0x3c to g_modelLoader->DispatchAnimIdle.
 // @fnv 0x0043e840
-// src: XBOX_PDB 0x0043e840
+// src: XBOX_RETAIL_PDB 0x0043e840
 // pdb: QueuedAnimIdle::Cancel | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: aePreviousState, apTaskOwner
-void FUN_0043e840_shell::QueuedAnimIdle_Cancel(int aePreviousState, int apTaskOwner)
+void Cancel_Class_0043e840::QueuedAnimIdle_Cancel(int aePreviousState, int apTaskOwner)
 {
     QueuedFile_Cancel(aePreviousState, apTaskOwner);
     g_modelLoader->DispatchAnimIdle((QueuedFile*)Modelloader_GetReferencedThis((int*)((char*)this + 0x3c)));
 }
 
-struct FUN_0043eac0_class
+struct Cancel_Class_0043eac0
 {
     int unk00;
     int unk04;
@@ -13082,19 +13213,20 @@ struct FUN_0043eac0_class
     void __thiscall ForwardToHolder(int aePreviousState, int apTaskOwner);
 };
 
-extern Holder14* DAT_011c3b3c;
+extern Holder14* g_modelLoader_011c3b3c;
 
-// Calls FUN_00c3cb70 with the two arguments, then calls ForwardToInner on DAT_011c3b3c passing unk28.
+// Calls Cancel with the two arguments, then calls ForwardToInner on g_modelLoader_011c3b3c passing unk28.
 // @fnv 0x0043eac0
+// src: XBOX_RETAIL_PDB 0x0043eac0
 // pdb: QueuedReplacementKFList::Cancel | ModelLoader.obj | retail, vtable slot, high
 // pdb params: aePreviousState, apTaskOwner
-void __thiscall FUN_0043eac0_class::ForwardToHolder(int aePreviousState, int apTaskOwner)
+void __thiscall Cancel_Class_0043eac0::ForwardToHolder(int aePreviousState, int apTaskOwner)
 {
     QueuedFile_Cancel(aePreviousState, apTaskOwner);
-    DAT_011c3b3c->ForwardToInner(unk28);
+    g_modelLoader_011c3b3c->ForwardToInner(unk28);
 }
 
-namespace fnv_0043ed90 {
+namespace fnv_Attach {
 struct RefActor;
 struct LoadedNode
 {
@@ -13170,9 +13302,9 @@ struct AnimationManager
 struct RefActor
 {
     AnimationManager* BGSSaveFormBuffer_GetForm();
-    const char* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    const char* GetFormID_0084e3a0_2();
 };
-extern RefActor* DAT_011dea3c;
+extern RefActor* g_thePlayer_011dea3c_2;
 void __cdecl SetReferenceIDOnScenegraph(LoadedNode*, const char*);
 struct AttachTask
 {
@@ -13192,7 +13324,7 @@ struct AttachTask
     void QueuedHead_Attach(RefActor* apRef, int apBipedAnim);
 };
 // @fnv 0x0043ed90
-// src: XBOX_PDB 0x0043ed90
+// src: XBOX_RETAIL_PDB 0x0043ed90
 // pdb: QueuedHead::Attach | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apRef, apBipedAnim
 // pdb locals: pnpc, tempMemContext
@@ -13202,18 +13334,18 @@ void AttachTask::QueuedHead_Attach(RefActor* apRef, int apBipedAnim)
                              "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0x613);
     AnimationManager* scope = apRef->BGSSaveFormBuffer_GetForm();
     scope->AttachHead(apRef, apBipedAnim, first.Modelloader_GetReferencedThis(), second.Modelloader_GetReferencedThis());
-    if (apRef != DAT_011dea3c)
+    if (apRef != g_thePlayer_011dea3c_2)
     {
-        SetReferenceIDOnScenegraph(first.Modelloader_GetReferencedThis(), apRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        SetReferenceIDOnScenegraph(first.Modelloader_GetReferencedThis(), apRef->GetFormID_0084e3a0_2());
         if (second.Modelloader_GetReferencedThis())
-            SetReferenceIDOnScenegraph(second.Modelloader_GetReferencedThis(), apRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            SetReferenceIDOnScenegraph(second.Modelloader_GetReferencedThis(), apRef->GetFormID_0084e3a0_2());
     }
     if (second.Modelloader_GetReferencedThis())
         second.Modelloader_GetReferencedThis()->owner = apRef;
     if (first.Modelloader_GetReferencedThis())
         first.Modelloader_GetReferencedThis()->owner = apRef;
 }
-}  // namespace fnv_0043ed90
+}  // namespace fnv_Attach
 
 struct SaveItem
 {
@@ -13223,7 +13355,7 @@ struct SaveItem
 
 struct SaveSub
 {
-    bool FUN_004ae8a0(int aeBipedObject);
+    bool IsFaceGenObject(int aeBipedObject);
     SaveItem* GetEntryAt(int index);
 };
 
@@ -13234,7 +13366,7 @@ struct SaveHolder
 
 extern QueueModelHolder* g_QueueHolder;
 
-class FUN_0043f120_cls
+class QueueMe_Class
 {
   public:
     virtual void vfn_00();
@@ -13265,17 +13397,17 @@ class FUN_0043f120_cls
 };
 
 // @fnv 0x0043f120
-// src: XBOX_PDB 0x0043f120
+// src: XBOX_RETAIL_PDB 0x0043f120
 // pdb: QueuedHelmet::QueueMe | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: n, pmodel
-void FUN_0043f120_cls::QueuedHelmet_QueueMe()
+void QueueMe_Class::QueuedHelmet_QueueMe()
 {
     for (int i = 0; i < 20; i++)
     {
-        if (m_28->FUN_004ae8a0(i))
+        if (m_28->IsFaceGenObject(i))
         {
             unsigned int v = m_28->GetEntryAt(i)->m_04;
-            g_QueueHolder->ModelLoader_QueueModel_00443dc0(v, (QueueObj*)&m_2c[i], IOTask_GetIOTaskPriority(), (int)this, 3, true, true, true, 0.0f);
+            g_QueueHolder->QueueModel(v, (QueueObj*)&m_2c[i], IOTask_GetIOTaskPriority(), (int)this, 3, true, true, true, 0.0f);
             reinterpret_cast<SaveHolder*>(g_QueueHolder)->ModelLoader_QueueEGMFile(v, IOTask_GetIOTaskPriority(), (int)this, -1);
         }
     }
@@ -13297,7 +13429,7 @@ struct FnvSceneNode
     FnvSceneNode* NiGeometry_GetSkinInstance();
     FnvSceneNode* NiGeometry_GetModelData();
     FnvSceneNode* NiGeometry_GetModelData(void*);
-    void FUN_00a5d510();
+    void CreateDeepCopy();
     virtual void vfn1c();
     virtual void vfn20();
     virtual void vfn24();
@@ -13349,20 +13481,20 @@ struct FnvSceneNode
     virtual void vfnDC();
     virtual void vfnE0();
     virtual void vfnE4(void*);
-    void SetRotate_0043fa80(const NiMatrix3&);  // NiAVObject: set local rotation
-    FnvSceneNode* NiAVObject_GetRotate_006a9540(void*, void*);
+    void NiPointer_NiGeometryData_Destruct(const NiMatrix3&);  // NiAVObject: set local rotation
+    FnvSceneNode* NiAVObject_GetLocalTransform(void*, void*);
     bool ApplyMorphs(void*, FnvSceneNode*, int);
-    void FUN_00603ad0(void*);
+    void GetFaceCoord(void*);
 };
 struct FnvRenderSelector
 {
     FnvRenderSelector* BGSSaveFormBuffer_GetForm();
-    int FUN_00401170();
-    void FUN_00603ad0(void*);
+    int GetFormType_00401170();
+    void GetFaceCoord(void*);
 };
 struct FnvMaster
 {
-    FnvRenderSelector* FUN_0043f010();
+    FnvRenderSelector* Compute_Class();
     FnvSceneNode* NiTimeController_GetNext();
     FnvSceneNode* BipedAnim_LoadFaceGenModel(int);
     FnvSceneNode* LoadSlotObject();
@@ -13371,13 +13503,13 @@ struct FnvRefPtr
 {
     FnvSceneNode* value;
     FnvSceneNode* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(FnvSceneNode*);
-    void FUN_0066b0d0(FnvSceneNode*, FnvSceneNode*, FnvSceneNode*, int);
+    void Reset_Class_0066b0d0(FnvSceneNode*);
+    void Reset_Class_0066b0d0(FnvSceneNode*, FnvSceneNode*, FnvSceneNode*, int);
 };
 struct FnvList
 {
-    unsigned int FUN_0043b480();
-    FnvSceneNode* FUN_0043b4a0(unsigned int);
+    unsigned int GetArrayCount();
+    FnvSceneNode* NiNode_GetAt(unsigned int);
 };
 struct FnvLink
 {
@@ -13395,7 +13527,7 @@ struct FnvHandle
     FnvHandle(FnvSceneNode*);
     ~FnvHandle();
     FnvSceneNode* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(FnvSceneNode*);
+    void Reset_Class_0066b0d0(FnvSceneNode*);
 };
 struct FnvEntry
 {
@@ -13405,13 +13537,13 @@ struct FnvEntry
 };
 struct FnvGeometry
 {
-    const NiMatrix3& NiAVObject_GetRotate_006a9540();  // NiAVObject: local rotation (this+0x34)
+    const NiMatrix3& NiAVObject_GetLocalTransform();  // NiAVObject: local rotation (this+0x34)
 };
-extern "C" const char DAT_01016840[];
-extern "C" float DAT_01016b78;
+extern "C" const char str_DFallout3PlatformsCommonCodeFallout[];
+extern "C" float kFloat_m1p5708;
 
-extern "C" void __cdecl FUN_00ec782f(FnvEntry*, unsigned, unsigned, void*, void*);
-extern "C" void __cdecl FUN_00ec5fce(FnvEntry*, unsigned, unsigned, void*);
+extern "C" void __cdecl FUN_ehvec_ctor(FnvEntry*, unsigned, unsigned, void*, void*);
+extern "C" void __cdecl DestroyArrayElements(FnvEntry*, unsigned, unsigned, void*);
 
 struct FnvQueueManager
 {
@@ -13454,7 +13586,7 @@ struct FnvRoot
 };
 
 // @fnv 0x0043f2f0
-// src: XBOX_PDB 0x0043f2f0
+// src: XBOX_RETAIL_PDB 0x0043f2f0
 // pdb: QueuedHelmet::CheckFinished | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: spTempObject, tempMemContext, n, bskin, i, ptri, pobj, pskin, pfgmodel, pnpc, spdata, fgcoord, matrot
 void FnvRoot::QueuedHelmet_CheckFinished()
@@ -13466,31 +13598,31 @@ void FnvRoot::QueuedHelmet_CheckFinished()
     }
     if (QueuedFile_GetAllChildrenFinished() && IsFieldCZero())
     {
-        DAT_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
+        reloadAudio_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
         return;
     }
 
-    FnvGuard fileAccess(0x32, true, DAT_01016840, 0x690);
+    FnvGuard fileAccess(0x32, true, str_DFallout3PlatformsCommonCodeFallout, 0x690);
     {
         FnvHandle current(0);
-        if (BSTask_int64_GetTaskFinished() && QueuedFile_GetAllChildrenFinished() && !BSTask_int64_GetTaskCanceled() && (void*)p11c != DAT_011dea3c)
+        if (BSTask_int64_GetTaskFinished() && QueuedFile_GetAllChildrenFinished() && !BSTask_int64_GetTaskCanceled() && (void*)p11c != g_thePlayer_011dea3c_2)
         {
             for (int index = 0; index < 20; ++index)
             {
                 if (references[index].Modelloader_GetReferencedThis() && references[index].Modelloader_GetReferencedThis()->NiTimeController_GetNext() &&
                     references[index].Modelloader_GetReferencedThis()->NiTimeController_GetNext()->NiObjectNET_GetControllers())
                 {
-                    children[index].FUN_0066b0d0(master28->LoadSlotObject(), attachments[index].Modelloader_GetReferencedThis(),
+                    children[index].Reset_Class_0066b0d0(master28->LoadSlotObject(), attachments[index].Modelloader_GetReferencedThis(),
                                                  references[index].Modelloader_GetReferencedThis()->NiTimeController_GetNext()->NiObjectNET_GetControllers(),
                                                  index);
                     if (children[index].Modelloader_GetReferencedThis())
                     {
                         bool found = false;
-                        for (unsigned int i = 0; i < ((FnvList*)children[index].Modelloader_GetReferencedThis())->FUN_0043b480(); ++i)
+                        for (unsigned int i = 0; i < ((FnvList*)children[index].Modelloader_GetReferencedThis())->GetArrayCount(); ++i)
                         {
                             FnvSceneNode* linkedNode;
                             {
-                                FnvSceneNode* node = ((FnvList*)children[index].Modelloader_GetReferencedThis())->FUN_0043b4a0(i);
+                                FnvSceneNode* node = ((FnvList*)children[index].Modelloader_GetReferencedThis())->NiNode_GetAt(i);
                                 if (!node || !node->vfn18())
                                     continue;
                                 {
@@ -13511,28 +13643,28 @@ void FnvRoot::QueuedHelmet_CheckFinished()
                                                          : master28->BipedAnim_LoadFaceGenModel(index);
                             if (fallback)
                             {
-                                for (unsigned int j = 0; j < ((FnvList*)children[index].Modelloader_GetReferencedThis())->FUN_0043b480();
+                                for (unsigned int j = 0; j < ((FnvList*)children[index].Modelloader_GetReferencedThis())->GetArrayCount();
                                      ++j)
                                 {
-                                    FnvSceneNode* node = ((FnvList*)children[index].Modelloader_GetReferencedThis())->FUN_0043b4a0(j);
+                                    FnvSceneNode* node = ((FnvList*)children[index].Modelloader_GetReferencedThis())->NiNode_GetAt(j);
                                     {
                                         FnvSceneNode* geometry = node;
-                                        if (geometry && geometry->NiGeometry_GetModelData() && master28->FUN_0043f010() &&
-                                            master28->FUN_0043f010()->BGSSaveFormBuffer_GetForm() &&
-                                            master28->FUN_0043f010()->BGSSaveFormBuffer_GetForm()->FUN_00401170() == 42)
+                                        if (geometry && geometry->NiGeometry_GetModelData() && master28->Compute_Class() &&
+                                            master28->Compute_Class()->BGSSaveFormBuffer_GetForm() &&
+                                            master28->Compute_Class()->BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 42)
                                         {
-                                            FnvRenderSelector* a = master28->FUN_0043f010()->BGSSaveFormBuffer_GetForm();
+                                            FnvRenderSelector* a = master28->Compute_Class()->BGSSaveFormBuffer_GetForm();
                                             FnvEntry p[4];   // Resource entries for the selected geometry.
                                             FnvHandle h(0);  // Retains the active scene object.
-                                            geometry->NiGeometry_GetModelData(&current.object)->FUN_00a5d510();
-                                            h.FUN_0066b0d0(current.Modelloader_GetReferencedThis());
+                                            geometry->NiGeometry_GetModelData(&current.object)->CreateDeepCopy();
+                                            h.Reset_Class_0066b0d0(current.Modelloader_GetReferencedThis());
                                             geometry->vfnE4(h.Modelloader_GetReferencedThis());
-                                            a->FUN_00603ad0(p);
+                                            a->GetFaceCoord(p);
                                             if (!BSFaceGenManager_GetUseFaceGenHeads() || fallback->ApplyMorphs(p, geometry, 0))
                                             {
                                                 NiMatrix3 matForward;
-                                                matForward.MakeYRotation(DAT_01016b78);
-                                                geometry->SetRotate_0043fa80(((FnvGeometry*)geometry)->NiAVObject_GetRotate_006a9540() * matForward);
+                                                matForward.MakeYRotation(kFloat_m1p5708);
+                                                geometry->NiPointer_NiGeometryData_Destruct(((FnvGeometry*)geometry)->NiAVObject_GetLocalTransform() * matForward);
                                             }
                                         }
                                     }
@@ -13550,7 +13682,7 @@ void FnvRoot::QueuedHelmet_CheckFinished()
 struct AttachNode
 {
     void NiAVObject_SetTranslate(const NiPoint3* pkPos);
-    void SetRotate_0043fa80(const NiMatrix3& kRot);
+    void NiPointer_NiGeometryData_Destruct(const NiMatrix3& kRot);
     void NiAVObject_SetScale(float fScale);
 };
 struct ActorV_S
@@ -13703,7 +13835,7 @@ struct AttachLoader
 {
     void DispatchToQueue(QueuedFile* pkTask);
 };
-struct FUN_00440310_shell : QueuedReference
+struct AttachDistant3D_Class : QueuedReference
 {
     AttachRef* m_pkRef;
     char pad2c[0xc];
@@ -13711,13 +13843,13 @@ struct FUN_00440310_shell : QueuedReference
     void QueuedReference_AttachDistant3D(AttachNode* apNode);
 };
 // @fnv 0x00440310
-// src: XBOX_PDB 0x00440310
+// src: XBOX_RETAIL_PDB 0x00440310
 // pdb: QueuedReference::AttachDistant3D | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apNode
-void FUN_00440310_shell::QueuedReference_AttachDistant3D(AttachNode* apNode)
+void AttachDistant3D_Class::QueuedReference_AttachDistant3D(AttachNode* apNode)
 {
     apNode->NiAVObject_SetTranslate(m_pkRef->GetPos());
-    apNode->SetRotate_0043fa80(m_pkRef->TESObjectREFR_GetOrientation());
+    apNode->NiPointer_NiGeometryData_Destruct(m_pkRef->TESObjectREFR_GetOrientation());
     apNode->NiAVObject_SetScale(((ActorV_S*)m_pkRef)->GetScale());
     if (TESMain_GetThread(g_osGlobals) == gm_GetCurrentThreadId())
     {
@@ -13727,12 +13859,12 @@ void FUN_00440310_shell::QueuedReference_AttachDistant3D(AttachNode* apNode)
     }
     else
     {
-        m_spTask = (QueuedFile*)new FUN_004404c0(m_pkRef, (int)apNode);
+        m_spTask = (QueuedFile*)new AttachDistant3DTask_View(m_pkRef, (int)apNode);
         ((AttachLoader*)g_modelLoader)->DispatchToQueue(m_spTask);
     }
 }
 
-namespace fnv_004408f0 {
+namespace fnv_Cancel_004408f0 {
 class SLNode;
 class SLObj28
 {
@@ -13871,9 +14003,9 @@ class SLHelper
     void Callee4(SLObj28*);
 };
 
-extern SLHelper* DAT_011c3b3c;
+extern SLHelper* g_modelLoader_011c3b3c;
 
-class FUN_004408f0_cls
+class Cancel_Class_004408f0
 {
   public:
     int m_00;
@@ -13896,10 +14028,10 @@ class FUN_004408f0_cls
 };
 
 // @fnv 0x004408f0
-// src: XBOX_PDB 0x004408f0
+// src: XBOX_RETAIL_PDB 0x004408f0
 // pdb: QueuedReference::Cancel | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: aePreviousState, apTaskOwner
-void FUN_004408f0_cls::QueuedReference_Cancel(int aePreviousState, int apTaskOwner)
+void Cancel_Class_004408f0::QueuedReference_Cancel(int aePreviousState, int apTaskOwner)
 {
     if (Modelloader_GetReferencedThis((int*)&m_38) != 0)
     {
@@ -13912,7 +14044,7 @@ void FUN_004408f0_cls::QueuedReference_Cancel(int aePreviousState, int apTaskOwn
         ((SLNode*)&m_34)->Callee3(0);
         m_28->v1cc(0, 0);
     }
-    DAT_011c3b3c->Callee4(m_28);
+    g_modelLoader_011c3b3c->Callee4(m_28);
     if (m_28->Get() != 0)
     {
         FinishScriptRunLockAndReset((char*)m_28->Get());
@@ -13922,7 +14054,7 @@ void FUN_004408f0_cls::QueuedReference_Cancel(int aePreviousState, int apTaskOwn
         }
     }
 }
-}  // namespace fnv_004408f0
+}  // namespace fnv_Cancel_004408f0
 
 class B440ED0Form;
 
@@ -13968,7 +14100,7 @@ class B440ED0Task
 
 // Resolves the task's reference to a form, derives a load type from it, and submits the reference to the model loader with the task's priority.
 // @fnv 0x00440ed0
-// src: XBOX_PDB 0x00440ed0
+// src: XBOX_RETAIL_PDB 0x00440ed0
 // pdb: QueuedTree::QueueModels | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: eLODFadeMult, tempMemContext, ptree, pobj
 void B440ED0Task::QueuedTree_QueueModels()
@@ -13985,15 +14117,15 @@ void B440ED0Task::QueuedTree_QueueModels()
     g_pkB440ED0ModelLoader->ModelLoader_QueueTreeModel(m_pkReference, pkForm, GetPriority(), this, iType);
 }
 
-class B441420Info;
+class ExtraDismemberedLimbs_Info;
 
-class B441420Array
+class ExtraDismemberedLimbs_Array
 {
   public:
-    B441420Info*& GetAt(int iIndex);
+    ExtraDismemberedLimbs_Info*& GetAt(int iIndex);
 };
 
-class B441420Owner
+class ExtraDismemberedLimbs_Owner
 {
   public:
     int unk00;
@@ -14004,16 +14136,16 @@ class B441420Owner
     int unk14;
     int unk18;
     int unk1C;
-    B441420Array m_kInfos;
+    ExtraDismemberedLimbs_Array m_kInfos;
 
-    B441420Info* ExtraDismemberedLimbs_GetDismemberedLimb(int aiIndex);
+    ExtraDismemberedLimbs_Info* ExtraDismemberedLimbs_GetDismemberedLimb(int aiIndex);
 };
 
 // @fnv 0x00441420
 // src: XBOX_DEBUG_PDB 0x00441420
 // pdb: ExtraDismemberedLimbs::GetDismemberedLimb | ModelLoader.obj | debug, call graph, high
 // pdb params: aiIndex
-B441420Info* B441420Owner::ExtraDismemberedLimbs_GetDismemberedLimb(int aiIndex)
+ExtraDismemberedLimbs_Info* ExtraDismemberedLimbs_Owner::ExtraDismemberedLimbs_GetDismemberedLimb(int aiIndex)
 {
     return m_kInfos.GetAt(aiIndex);
 }
@@ -14095,9 +14227,9 @@ struct MLParentCell : MLCellBase
     int unk0D0;
     int unk0D4;
     int unk0D8;
-    bool FUN_005f1590(MLActor* apRef);
+    bool ShouldRunInitDefaultWorn(MLActor* apRef);
     void TESCreature_InitWorn(MLActor* apRef);
-    void FUN_005f9e00(MLActor* apActor, bool abFlag1, bool abFlag2, bool abFlag3);
+    void TESCreature_InitDefaultWorn(MLActor* apActor, bool abFlag1, bool abFlag2, bool abFlag3);
 };
 
 struct MLParentCellEx : MLParentCell, MLAttachTarget
@@ -14135,6 +14267,7 @@ struct MLLoadTask
 };
 
 // @fnv 0x004419a0
+// src: XBOX_RETAIL_PDB 0x004419a0
 // pdb: QueuedCreature::QueueModels | ModelLoader.obj | retail, vtable slot, high
 // pdb locals: pcreature, pmodel, tempMemContext, pactor, bwearweapon, brunInitDefaultWorn, ppack
 void MLLoadTask::ProcessLoadTask()
@@ -14148,11 +14281,11 @@ void MLLoadTask::ProcessLoadTask()
     if (pPackage9 && pPackage9->GetForceUnequipWeapon())
         bUnequipB = false;
 
-    bool m_bHeaderParsed = pCell4->FUN_005f1590(pActor);
+    bool m_bHeaderParsed = pCell4->ShouldRunInitDefaultWorn(pActor);
     if (!m_bHeaderParsed)
         pCell4->TESCreature_InitWorn(pActor);
     else
-        pCell4->FUN_005f9e00(pActor, true, bUnequipB, false);
+        pCell4->TESCreature_InitDefaultWorn(pActor, true, bUnequipB, false);
 
     MLAttachTarget* pTarget5 = pCell4;
     g_pMLModelLoader->ModelLoader_QueueAnimations(pTarget5, GetPriority(), this, pActor, true, false);
@@ -14344,12 +14477,12 @@ struct ShellTask28
 {
     void BSTaskThread_StartThread();
 };
-void FUN_00446e30();
+void UpdateLoadingStatusCallback_00446e30();
 void ModelLoader_LoadQueuedPriorityCallback();
 void ModelLoader_GetExternalCountCallback();
 void ModelLoader_PauseCallback();
 void ModelLoader_ResumeCallback();
-struct Mgr442650
+struct ModelLoader_Mgr
 {
     void* m_00;
     void* m_04;
@@ -14363,12 +14496,12 @@ struct Mgr442650
     void* m_24;
     BackgroundCloneThread* m_28;
     char m_2c;
-    Mgr442650* ModelLoader_ModelLoader();
+    ModelLoader_Mgr* ModelLoader_ModelLoader();
 };
 // @fnv 0x00442650
-// src: COMMUNITY 0x00442650
+// src: XBOX_RETAIL_PDB 0x00442650
 // pdb: ModelLoader::ModelLoader | ModelLoader.obj | retail, upstream name already matches, high
-Mgr442650* Mgr442650::ModelLoader_ModelLoader()
+ModelLoader_Mgr* ModelLoader_Mgr::ModelLoader_ModelLoader()
 {
     m_00 = new Cls492c0(10, 1009, 12);
     m_04 = new Cls496a0(10, 1009, 12);
@@ -14383,14 +14516,14 @@ Mgr442650* Mgr442650::ModelLoader_ModelLoader()
     m_28 = new BackgroundCloneThread(10);
     ((ShellTask28*)m_28)->BSTaskThread_StartThread();
     m_2c = 0;
-    if (DAT_01202d98)
+    if (reloadAudio_01202d98)
     {
-        ((ModelLoaderIOOperations*)DAT_01202d98)->EffectSetting_SetLight((void*)FUN_00446e30);
-        ((ModelLoaderIOOperations*)DAT_01202d98)->FUN_004febb0((void*)ModelLoader_UpdateSecondaryQueueCallback);
-        ((ModelLoaderIOOperations*)DAT_01202d98)->FUN_00442a80((void*)ModelLoader_LoadQueuedPriorityCallback);
-        ((ModelLoaderIOOperations*)DAT_01202d98)->MobileObject_SetTalkingActivatorRef((void*)ModelLoader_GetExternalCountCallback);
-        ((ModelLoaderIOOperations*)DAT_01202d98)->FUN_004febd0((void*)ModelLoader_PauseCallback);
-        ((ModelLoaderIOOperations*)DAT_01202d98)->SetWaterForm((void*)ModelLoader_ResumeCallback);
+        ((ModelLoaderIOOperations*)reloadAudio_01202d98)->EffectSetting_SetLight((void*)UpdateLoadingStatusCallback_00446e30);
+        ((ModelLoaderIOOperations*)reloadAudio_01202d98)->SetLoopingSound((void*)ModelLoader_UpdateSecondaryQueueCallback);
+        ((ModelLoaderIOOperations*)reloadAudio_01202d98)->SetEffectShader((void*)ModelLoader_LoadQueuedPriorityCallback);
+        ((ModelLoaderIOOperations*)reloadAudio_01202d98)->MobileObject_SetTalkingActivatorRef((void*)ModelLoader_GetExternalCountCallback);
+        ((ModelLoaderIOOperations*)reloadAudio_01202d98)->SetEnchantEffectShader((void*)ModelLoader_PauseCallback);
+        ((ModelLoaderIOOperations*)reloadAudio_01202d98)->SetWaterForm((void*)ModelLoader_ResumeCallback);
     }
     return this;
 }
@@ -14410,20 +14543,20 @@ struct QTask444
     virtual void Queue8();
     virtual void v009();
     virtual void QueueA();
-    void FUN_00443aa0(QueuedFile* pkParent);
+    void SetParent(QueuedFile* pkParent);
     void QueuedModel_SetFaceGenModel(bool abValue);
 };
 
-struct FUN_0043c960
+struct ConstructQueuedModel_Class
 {
     char pad[0x48];
-    FUN_0043c960(QEntry444* pkEntry, int iPriority);
+    ConstructQueuedModel_Class(QEntry444* pkEntry, int iPriority);
 };
 
-struct FUN_0043c6e0
+struct QueuedModel_View
 {
     char pad[0x48];
-    FUN_0043c6e0(int apFileName, int aePriority, int aeLODFadeMult, bool abPrepareAfterLoad, bool bAddRefCount);
+    QueuedModel_View(int apFileName, int aePriority, int aeLODFadeMult, bool abPrepareAfterLoad, bool bAddRefCount);
 };
 
 struct QPtr444
@@ -14433,7 +14566,7 @@ struct QPtr444
 
 struct QOut444
 {
-    void FUN_0092c820(const GlobalObject_00528cb0& kPtr);
+    void Assign(const ImageSpaceManager_GlobalObject& kPtr);
     void AssignTaskReference(QueuedFile* pkFile);
 };
 
@@ -14449,7 +14582,7 @@ struct QMap444
     virtual bool GetAt(int iKey, QEntry444** ppkEntry);
 };
 
-struct FUN_004440d0_shell
+struct QueueModel_Class
 {
     QMap444* m_pTaskMap;
 
@@ -14458,10 +14591,11 @@ struct FUN_004440d0_shell
 };
 
 // @fnv 0x004440d0
+// src: XBOX_DEBUG_PDB 0x004440d0
 // pdb: ModelLoader::QueueModel | ModelLoader.obj | debug, call graph, medium
 // pdb params: apModelFileName, aspQueuedModel, aePriority, apParent, aeLODFadeMult, abPrepareAfterLoad, abAddRefCount, abFaceGenModel
 // pdb locals: pmodel, spqueuedModel
-void FUN_004440d0_shell::QueueTaskByKey(int iKey, QOut444& kOut, int iPriority, QueuedFile* pkParent, int iExtra,
+void QueueModel_Class::QueueTaskByKey(int iKey, QOut444& kOut, int iPriority, QueuedFile* pkParent, int iExtra,
                                         bool bFlagA, bool bFlagB, bool bFlagC)
 {
     QEntry444* pkEntry = 0;
@@ -14471,23 +14605,23 @@ void FUN_004440d0_shell::QueueTaskByKey(int iKey, QOut444& kOut, int iPriority, 
             pkEntry->Model_IncManualRefCount();
         if (pkParent)
         {
-            GlobalObject_00528cb0 kTask((int)new FUN_0043c960(pkEntry, iPriority));
-            ((QPtr444*)&kTask)->Modelloader_GetReferencedThis()->FUN_00443aa0(pkParent);
+            ImageSpaceManager_GlobalObject kTask((int)new ConstructQueuedModel_Class(pkEntry, iPriority));
+            ((QPtr444*)&kTask)->Modelloader_GetReferencedThis()->SetParent(pkParent);
             ((QPtr444*)&kTask)->Modelloader_GetReferencedThis()->QueueA();
-            kOut.FUN_0092c820(kTask);
+            kOut.Assign(kTask);
             return;
         }
         kOut.AssignTaskReference(0);
         return;
     }
-    GlobalObject_00528cb0 kNewTask((int)new FUN_0043c6e0(iKey, iPriority, iExtra, bFlagA, bFlagB));
+    ImageSpaceManager_GlobalObject kNewTask((int)new QueuedModel_View(iKey, iPriority, iExtra, bFlagA, bFlagB));
     ((QPtr444*)&kNewTask)->Modelloader_GetReferencedThis()->QueuedModel_SetFaceGenModel(bFlagC);
-    ((QPtr444*)&kNewTask)->Modelloader_GetReferencedThis()->FUN_00443aa0(pkParent);
+    ((QPtr444*)&kNewTask)->Modelloader_GetReferencedThis()->SetParent(pkParent);
     ((QPtr444*)&kNewTask)->Modelloader_GetReferencedThis()->Queue8();
-    kOut.FUN_0092c820(kNewTask);
+    kOut.Assign(kNewTask);
 }
 
-namespace fnv_00444350 {
+namespace fnv_QueueModel_00444350 {
 struct QFile444
 {
     virtual void v0();
@@ -14551,16 +14685,16 @@ struct QMap444
 struct HeadLoader444
 {
     QMap444* pMap;
-    void ModelLoader_QueueModel_00444350(void* apKey, int aiArg2, QPtr444* apOut, int aePriority, QFile444* apParent, void* apNPC,
+    void QueueModel(void* apKey, int aiArg2, QPtr444* apOut, int aePriority, QFile444* apParent, void* apNPC,
                       bool abA, bool abB, bool abFlag);
 };
 
 // @fnv 0x00444350
-// src: XBOX_PDB 0x00444350
+// src: XBOX_DEBUG_PDB 0x00444350
 // pdb: ModelLoader::QueueModel | ModelLoader.obj | debug, call graph, medium
 // pdb params: apModelFileName, apTextureList, aspQueuedModel, aePriority, apParent, aeLODFadeMult, abPrepareAfterLoad, abAddRefCount, abFaceGenModel
 // pdb locals: pmodel, spqueuedModel
-void HeadLoader444::ModelLoader_QueueModel_00444350(void* apKey, int aiArg2, QPtr444* apOut, int aePriority, QFile444* apParent,
+void HeadLoader444::QueueModel(void* apKey, int aiArg2, QPtr444* apOut, int aePriority, QFile444* apParent,
                                  void* apNPC, bool abA, bool abB, bool abFlag)
 {
     QEntry444* pEntry = 0;
@@ -14585,23 +14719,23 @@ void HeadLoader444::ModelLoader_QueueModel_00444350(void* apKey, int aiArg2, QPt
     spNew->SetPriority(aiArg2);
     *apOut = spNew;
 }
-}  // namespace fnv_00444350
+}  // namespace fnv_QueueModel_00444350
 
-struct S_00444d40_Class
+struct QueueBoundObject_Class_00444d40
 {
-    void ModelLoader_QueueBoundObject(int apBoundObject, GlobalObject_00528cb0* aspQueuedModel, int aePriority, int apParent, int apQueuedForRef);
+    void ModelLoader_QueueBoundObject(int apBoundObject, ImageSpaceManager_GlobalObject* aspQueuedModel, int aePriority, int apParent, int apQueuedForRef);
 
     void ModelLoader_QueueBoundObject(int apBoundObject, int aePriority, int apParent, int apQueuedForRef);
 };
 
 // @fnv 0x00444d40
-// src: XBOX_PDB 0x00444d40
+// src: XBOX_RETAIL_PDB 0x00444d40
 // pdb: ModelLoader::QueueBoundObject | ModelLoader.obj | retail, call graph (shared callers), high
 // pdb params: apBoundObject, aePriority, apParent, apQueuedForRef
 // pdb locals: spqueuedModel
-void S_00444d40_Class::ModelLoader_QueueBoundObject(int apBoundObject, int aePriority, int apParent, int apQueuedForRef)
+void QueueBoundObject_Class_00444d40::ModelLoader_QueueBoundObject(int apBoundObject, int aePriority, int apParent, int apQueuedForRef)
 {
-    GlobalObject_00528cb0 local(0);
+    ImageSpaceManager_GlobalObject local(0);
 
     ModelLoader_QueueBoundObject(apBoundObject, &local, aePriority, apParent, apQueuedForRef);
 }
@@ -14630,7 +14764,7 @@ struct QHelmetDest
     void Assign(const QHelmetPtr&);
 };
 
-struct FUN_004450c0_holder : public ModelLoader
+struct ModelLoader_holder : public ModelLoader
 {
     void* unk00;
     void* unk04;
@@ -14640,16 +14774,16 @@ struct FUN_004450c0_holder : public ModelLoader
     void* unk14;
     QHelmetQueue* m_pPrimaryTaskProcessor;
 
-    void ModelLoader_QueueHelmet(FUN_0043f010* apBipedAnim, QHelmetDest* aspQueuedHelmet, int aePriority, QueuedFile* apParent, int aeBipedObject);
+    void ModelLoader_QueueHelmet(Compute_Class* apBipedAnim, QHelmetDest* aspQueuedHelmet, int aePriority, QueuedFile* apParent, int aeBipedObject);
 };
 
 // Looks up a queued helmet for a1's renderer, creates and adds one if missing, then assigns it to a2.
 // @fnv 0x004450c0
-// src: XBOX_PDB 0x004450c0
+// src: XBOX_RETAIL_PDB 0x004450c0
 // pdb: ModelLoader::QueueHelmet | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apBipedAnim, aspQueuedHelmet, aePriority, apParent, aeBipedObject
 // pdb locals: spqueuedHelmet
-void FUN_004450c0_holder::ModelLoader_QueueHelmet(FUN_0043f010* apBipedAnim, QHelmetDest* aspQueuedHelmet, int aePriority, QueuedFile* apParent, int aeBipedObject)
+void ModelLoader_holder::ModelLoader_QueueHelmet(Compute_Class* apBipedAnim, QHelmetDest* aspQueuedHelmet, int aePriority, QueuedFile* apParent, int aeBipedObject)
 {
     QHelmetPtr ptr(0);
     if (!this->m_pPrimaryTaskProcessor->Lookup(apBipedAnim->Get(), &ptr))
@@ -14668,16 +14802,16 @@ void FUN_004450c0_holder::ModelLoader_QueueHelmet(FUN_0043f010* apBipedAnim, QHe
     aspQueuedHelmet->Assign(ptr);
 }
 
-struct FUN_00445430_obj
+struct CancelReplacementKFList_Class_00445430
 {
     virtual void v0();
     virtual void v1();
     virtual bool v2(unsigned int a1, void* pGuard);
 };
 
-struct LoadScopeGuard : public S_0042f730
+struct LoadScopeGuard : public NiPointer_ActorCause
 {
-    LoadScopeGuard(AC_0042f730* p)
+    LoadScopeGuard(ActorCause_AC* p)
     {
         SetObjectAndAddReference(p);
     }
@@ -14685,14 +14819,14 @@ struct LoadScopeGuard : public S_0042f730
     ~LoadScopeGuard();
 };
 
-struct FUN_00445430_cls
+struct CancelReplacementKFList_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
-    FUN_00445430_obj* m_14;
+    CancelReplacementKFList_Class_00445430* m_14;
     void ModelLoader_CancelReplacementKFList(unsigned int apAnim);
 };
 
@@ -14703,28 +14837,28 @@ LoadScopeGuard::~LoadScopeGuard()
 }
 
 // @fnv 0x00445430
-// src: COMMUNITY 0x00445430
+// src: XBOX_RETAIL_PDB 0x00445430
 // pdb: ModelLoader::CancelReplacementKFList | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apAnim
 // pdb locals: spqueuedReplacementKFList
-void FUN_00445430_cls::ModelLoader_CancelReplacementKFList(unsigned int apAnim)
+void CancelReplacementKFList_Class::ModelLoader_CancelReplacementKFList(unsigned int apAnim)
 {
     LoadScopeGuard guard(0);
     if (m_14->v2(apAnim, &guard))
     {
-        DAT_01202d98->BSTaskManager_CancelTask(guard.Modelloader_GetReferencedThis(0));
+        reloadAudio_01202d98->BSTaskManager_CancelTask(guard.Modelloader_GetReferencedThis(0));
     }
 }
 
-namespace fnv_00445570 {
-struct FUN_00445570_obj
+namespace fnv_CancelReference {
+struct CancelReference_Class_00445570
 {
     virtual void v0();
     virtual void v1();
     virtual bool v2(unsigned int a1, void* pGuard);
 };
 
-struct FUN_00445570_obj2
+struct ModelLoader_obj2
 {
     virtual void v0();
     virtual void v1();
@@ -14734,9 +14868,9 @@ struct FUN_00445570_obj2
     virtual void v5(unsigned int a1);
 };
 
-struct LoadScopeGuard : public S_0042f730
+struct LoadScopeGuard : public NiPointer_ActorCause
 {
-    LoadScopeGuard(AC_0042f730* p)
+    LoadScopeGuard(ActorCause_AC* p)
     {
         SetObjectAndAddReference(p);
     }
@@ -14744,15 +14878,15 @@ struct LoadScopeGuard : public S_0042f730
     ~LoadScopeGuard();
 };
 
-struct FUN_00445570_cls
+struct CancelReference_Class
 {
     int unk00;
     int unk04;
-    FUN_00445570_obj* m_08;
-    FUN_00445570_obj2* m_0c;
+    CancelReference_Class_00445570* m_08;
+    ModelLoader_obj2* m_0c;
     int unk10;
     int unk14;
-    FUN_00445570_obj* m_18;
+    CancelReference_Class_00445570* m_18;
     void ModelLoader_CancelReference(unsigned int apRef);
 };
 
@@ -14763,25 +14897,25 @@ LoadScopeGuard::~LoadScopeGuard()
 }
 
 // @fnv 0x00445570
-// src: XBOX_PDB 0x00445570
+// src: XBOX_RETAIL_PDB 0x00445570
 // pdb: ModelLoader::CancelReference | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: spqueuedHelmet, spqueuedReference
-void FUN_00445570_cls::ModelLoader_CancelReference(unsigned int apRef)
+void CancelReference_Class::ModelLoader_CancelReference(unsigned int apRef)
 {
     LoadScopeGuard guardA(0);
     if (m_08->v2(apRef, &guardA))
     {
-        DAT_01202d98->BSTaskManager_CancelTask(guardA.Modelloader_GetReferencedThis(0));
+        reloadAudio_01202d98->BSTaskManager_CancelTask(guardA.Modelloader_GetReferencedThis(0));
         m_0c->v5(apRef);
     }
     LoadScopeGuard guardB(0);
     if (m_18->v2(apRef, &guardB))
     {
-        DAT_01202d98->BSTaskManager_CancelTask(guardB.Modelloader_GetReferencedThis(0));
+        reloadAudio_01202d98->BSTaskManager_CancelTask(guardB.Modelloader_GetReferencedThis(0));
     }
 }
-}  // namespace fnv_00445570
+}  // namespace fnv_CancelReference
 
 int ModelLoaderStrcpyS(char*, unsigned int, const char*);
 int ModelLoaderStrcatS(char*, unsigned int, const char*);
@@ -14808,12 +14942,12 @@ struct Weapon445
 };
 
 extern int weaponAnimTypes[];
-extern const char* DAT_011977a4[];
+extern const char* xg_IdleNames[];
 struct AnimManager445
 {
     void* Load(char*, int, AnimList*);
 };
-extern AnimManager445* DAT_011cb6a0;
+extern AnimManager445* g_pSvc_011cb6a0;
 struct GlobalLoader445
 {
     void Register(void*);
@@ -14859,7 +14993,7 @@ void AnimLoader445::ModelLoader_QueueAnimations(TESModel* apModel, int aePriorit
                 if (actorCast && reinterpret_cast<Weapon445*>(actorCast->GetActiveWeapon()))
                 {
                     const char* p;
-                    p = DAT_011977a4[weaponAnimTypes[reinterpret_cast<Weapon445*>(actorCast->GetActiveWeapon())->GetType()]];
+                    p = xg_IdleNames[weaponAnimTypes[reinterpret_cast<Weapon445*>(actorCast->GetActiveWeapon())->GetType()]];
                     if (p && *p)
                     {
                         sprintf(extraList, "\\%sHolster.KF", p);
@@ -14912,7 +15046,7 @@ void AnimLoader445::ModelLoader_QueueAnimations(TESModel* apModel, int aePriorit
                     ModelLoaderStrcpyS(directorySlash, 260 - (directorySlash - b) - 1, "\\Locomotion\\Male\\IdleAnims");
                 AnimList* idleAnimations;
                 idleAnimations = new AnimList;
-                ((GlobalLoader445*)g_modelLoader)->Register(DAT_011cb6a0->Load(b, loadFlags, idleAnimations));
+                ((GlobalLoader445*)g_modelLoader)->Register(g_pSvc_011cb6a0->Load(b, loadFlags, idleAnimations));
                 QueueList(idleAnimations, aePriority, apParent, 0);
                 delete idleAnimations;
             }
@@ -14962,7 +15096,7 @@ struct Task
     virtual void Queue();
     virtual void v24();
     virtual void Finish();
-    void FUN_00443aa0(Task*);
+    void SetParent(Task*);
     void SetFieldCToFive();
     unsigned int GetObjectFlags();
 };
@@ -15012,9 +15146,9 @@ struct Ptr
 };
 struct Paths
 {
-    const char** FUN_006815c0();
-    Paths* FUN_00726070();
-    void FUN_0063f7b0();
+    const char** GetItem_Class_006815c0();
+    Paths* BSstrcat_00726070();
+    void RemoveHead();
 };
 struct Owner
 {
@@ -15054,14 +15188,14 @@ void Loader::ModelLoader_QueueReplacementKFList(Paths* apKFList, Owner* apAnim, 
     if (!apKFList || !apAnim)
         return;
     Paths* node = apKFList;
-    if (node && *node->FUN_006815c0())
+    if (node && *node->GetItem_Class_006815c0())
     {
         AutoMemContext memory((MEM_CONTEXT)0x33, true,
                                 "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0xe9f);
         Ptr group(0);
         while (node)
         {
-            const char* entry = *node->FUN_006815c0();
+            const char* entry = *node->GetItem_Class_006815c0();
             if (entry)
             {
                 const char* h = entry;
@@ -15082,18 +15216,18 @@ void Loader::ModelLoader_QueueReplacementKFList(Paths* apKFList, Owner* apAnim, 
                         group.Set(new Group(apAnim, aePriority));
                     }
                     Ptr i(new File(h, aePriority, apAnim, group.Get()));
-                    i.Get()->FUN_00443aa0(group.Get());
+                    i.Get()->SetParent(group.Get());
                     i.Get()->Queue();
                 }
                 delete entry;
-                node->FUN_0063f7b0();
+                node->RemoveHead();
             }
             else
-                node = node->FUN_00726070();
+                node = node->BSstrcat_00726070();
         }
         if (group.Get() && group.Get()->GetObjectFlags() > 0)
         {
-            group.Get()->FUN_00443aa0(apParent);
+            group.Get()->SetParent(apParent);
             groups->Insert(apAnim, &group, 1);
             group.Get()->SetFieldCToFive();
             group.Get()->Finish();
@@ -15104,39 +15238,39 @@ void Loader::ModelLoader_QueueReplacementKFList(Paths* apKFList, Owner* apAnim, 
 }
 }
 
-namespace fnv_00447330 {
-struct FUN_00447300_shell : public ModelLoader
+namespace fnv_BuildKFFileList {
+struct MakeList_Class : public ModelLoader
 {
-    void* FUN_00447300(char*, char*, void*);
+    void* MakeList(char*, char*, void*);
 };
-struct KFGlobal447330
+struct TESIdleManager_KFGlobal
 {
-    void* FUN_00600700(char*, int);
+    void* GetRootFilenameList(char*, int);
     void AddRootIdleArray(char*, void*, int);
 };
-extern KFGlobal447330* DAT_011cb6a0;
-struct KFList447330
+extern TESIdleManager_KFGlobal* g_pSvc_011cb6a0;
+struct ModelLoader_KFList
 {
-    ~KFList447330();
-    bool _ref_008256d0();
-    char** _ref_006815c0();
-    void _ref_0063f7b0();
+    ~ModelLoader_KFList();
+    bool IsEmpty_008256d0();
+    char** GetItem_ref_006815c0();
+    void RemoveHead_0063f7b0();
 };
 char* __cdecl strrchr_0040ab30(char*, int);
 int __cdecl ModelLoaderStrcpyS(char*, unsigned int, const char*);
 void __cdecl _Deallocate(void*);
 
-struct FUN_00447330_shell : public ModelLoader
+struct BuildKFFileList_Class : public ModelLoader
 {
     void* ModelLoader_BuildKFFileList(char* apBaseFilename, bool abAddLocomotion, bool abAddMTAnims, int aeWeaponGroup);
 };
 
 // @fnv 0x00447330
-// src: COMMUNITY 0x00447330
+// src: XBOX_RETAIL_PDB 0x00447330
 // pdb: ModelLoader::BuildKFFileList | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apBaseFilename, abAddLocomotion, abAddMTAnims, aeWeaponGroup
 // pdb locals: plist, tempMemContext, searchName, pslash, n, plocomotionSlash, plocomotionBase, phurtList, pfilename
-void* FUN_00447330_shell::ModelLoader_BuildKFFileList(char* apBaseFilename, bool abAddLocomotion, bool abAddMTAnims, int aeWeaponGroup)
+void* BuildKFFileList_Class::ModelLoader_BuildKFFileList(char* apBaseFilename, bool abAddLocomotion, bool abAddMTAnims, int aeWeaponGroup)
 {
     AutoMemHelper helper2(0x33, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp",
                           0x108e);
@@ -15144,7 +15278,7 @@ void* FUN_00447330_shell::ModelLoader_BuildKFFileList(char* apBaseFilename, bool
     char buf6[260];
     char* p;
     void* res3;
-    if (DAT_011cb6a0 != 0 && DAT_011cb6a0->FUN_00600700(apBaseFilename, 0) != 0)
+    if (g_pSvc_011cb6a0 != 0 && g_pSvc_011cb6a0->GetRootFilenameList(apBaseFilename, 0) != 0)
     {
         retVal_2 = 0;
         if (aeWeaponGroup == 12)
@@ -15154,22 +15288,22 @@ void* FUN_00447330_shell::ModelLoader_BuildKFFileList(char* apBaseFilename, bool
             {
                 if (retVal_2 != 0)
                 {
-                    ((FUN_00447850_shell*)this)->ModelLoader_CopyFilenameList(DAT_011cb6a0->FUN_00600700(apBaseFilename, i5), retVal_2);
+                    ((CopyFilenameList_Class*)this)->ModelLoader_CopyFilenameList(g_pSvc_011cb6a0->GetRootFilenameList(apBaseFilename, i5), retVal_2);
                 }
                 else
                 {
-                    retVal_2 = ((FUN_00447850_shell*)this)->ModelLoader_CopyFilenameList(DAT_011cb6a0->FUN_00600700(apBaseFilename, i5), 0);
+                    retVal_2 = ((CopyFilenameList_Class*)this)->ModelLoader_CopyFilenameList(g_pSvc_011cb6a0->GetRootFilenameList(apBaseFilename, i5), 0);
                 }
             }
         }
         else if (aeWeaponGroup != 0 && abAddMTAnims)
         {
-            retVal_2 = ((FUN_00447850_shell*)this)->ModelLoader_CopyFilenameList(DAT_011cb6a0->FUN_00600700(apBaseFilename, 0), 0);
-            ((FUN_00447850_shell*)this)->ModelLoader_CopyFilenameList(DAT_011cb6a0->FUN_00600700(apBaseFilename, aeWeaponGroup), retVal_2);
+            retVal_2 = ((CopyFilenameList_Class*)this)->ModelLoader_CopyFilenameList(g_pSvc_011cb6a0->GetRootFilenameList(apBaseFilename, 0), 0);
+            ((CopyFilenameList_Class*)this)->ModelLoader_CopyFilenameList(g_pSvc_011cb6a0->GetRootFilenameList(apBaseFilename, aeWeaponGroup), retVal_2);
         }
         else
         {
-            retVal_2 = ((FUN_00447850_shell*)this)->ModelLoader_CopyFilenameList(DAT_011cb6a0->FUN_00600700(apBaseFilename, aeWeaponGroup), 0);
+            retVal_2 = ((CopyFilenameList_Class*)this)->ModelLoader_CopyFilenameList(g_pSvc_011cb6a0->GetRootFilenameList(apBaseFilename, aeWeaponGroup), 0);
         }
         return retVal_2;
     }
@@ -15181,12 +15315,12 @@ void* FUN_00447330_shell::ModelLoader_BuildKFFileList(char* apBaseFilename, bool
         return 0;
     }
     ModelLoaderStrcpyS(p, 260 - (p - buf6), "\\*.KF");
-    res3 = ((FUN_00447300_shell*)this)->FUN_00447300(buf6, apBaseFilename, 0);
+    res3 = ((MakeList_Class*)this)->MakeList(buf6, apBaseFilename, 0);
     if (abAddLocomotion && BSStringLength(apBaseFilename))
     {
         char buf3[260];
         char* pA;
-        KFList447330* res4;
+        ModelLoader_KFList* res4;
         ModelLoaderStrcpyS(buf3, 260, apBaseFilename);
         pA = strrchr_0040ab30(buf3, '\\');
         if (pA != 0)
@@ -15196,33 +15330,33 @@ void* FUN_00447330_shell::ModelLoader_BuildKFFileList(char* apBaseFilename, bool
             ModelLoaderStrcpyS(p, 260 - (p - buf6), "\\Locomotion\\*.KF");
             if (res3 == 0)
             {
-                res3 = ((FUN_00447300_shell*)this)->FUN_00447300(buf6, buf3, 0);
+                res3 = ((MakeList_Class*)this)->MakeList(buf6, buf3, 0);
             }
             else
             {
-                ((FUN_00447300_shell*)this)->FUN_00447300(buf6, buf3, res3);
+                ((MakeList_Class*)this)->MakeList(buf6, buf3, res3);
             }
             ModelLoaderStrcatS(pA, 260 - (pA - buf3), "Hurt\\");
             ModelLoaderStrcatS(pA, 260 - (pA - buf3), "IdleAnims");
             ModelLoaderStrcpyS(p, 260 - (p - buf6), "\\Locomotion\\Hurt\\*.KF");
-            res4 = (KFList447330*)((FUN_00447300_shell*)this)->FUN_00447300(buf6, buf3, 0);
+            res4 = (ModelLoader_KFList*)((MakeList_Class*)this)->MakeList(buf6, buf3, 0);
             if (res4 != 0)
             {
-                DAT_011cb6a0->AddRootIdleArray(buf3, res4, 1);
-                while (!res4->_ref_008256d0())
+                g_pSvc_011cb6a0->AddRootIdleArray(buf3, res4, 1);
+                while (!res4->IsEmpty_008256d0())
                 {
-                    char* head = *res4->_ref_006815c0();
+                    char* head = *res4->GetItem_ref_006815c0();
                     delete head;
-                    res4->_ref_0063f7b0();
+                    res4->RemoveHead_0063f7b0();
                 }
                 delete res4;
             }
         }
     }
-    DAT_011cb6a0->AddRootIdleArray(apBaseFilename, res3, 0);
+    g_pSvc_011cb6a0->AddRootIdleArray(apBaseFilename, res3, 0);
     return res3;
 }
-}  // namespace fnv_00447330
+}  // namespace fnv_BuildKFFileList
 
 struct MeshSource
 {
@@ -15270,7 +15404,7 @@ struct MeshCache
 {
     bool LookupModelAndGetFlags(const char*, NodeHandle*, DataHandle*);
 };
-MeshCache* FUN_00652110();
+MeshCache* GetModelMap_00652110();
 void BuildEgmFilename(MeshName*, const char*, int);
 struct MeshTask
 {
@@ -15311,15 +15445,15 @@ struct TaskHandle
     operator MeshTask*() const;
     MeshTask* operator->() const;
 };
-int FUN_00406d30(char*, unsigned int, const char*);
-int FUN_00406d50(char*, unsigned int, const char*);
+int BSstrcpy(char*, unsigned int, const char*);
+int strcat_s_00406d50(char*, unsigned int, const char*);
 void* operator new(unsigned int);
 struct MeshLoader
 {
     void ModelLoader_QueueFaceGenFile(const char*, int, void*, int);
     void ModelLoader_QueueEGMFile(MeshSource*, int, void*, int);
 };
-// Builds a Meshes\ path from source->Path(), looks up cached mesh data for each variant and queues a MeshTask, otherwise loads it via FUN_00447a40.
+// Builds a Meshes\ path from source->Path(), looks up cached mesh data for each variant and queues a MeshTask, otherwise loads it via QueueFaceGenFile.
 // @fnv 0x00447bf0
 // src: XBOX_RETAIL_PDB 0x00447bf0
 // pdb: ModelLoader::QueueEGMFile | ModelLoader.obj | retail, object-file run extension, high
@@ -15330,15 +15464,15 @@ void MeshLoader::ModelLoader_QueueEGMFile(MeshSource* apModel, int aePriority, v
     NodeHandle node2(0);
     DataHandle data7(0);
     char path2[260];
-    FUN_00406d30(path2, 260, "Meshes\\");
-    FUN_00406d50(path2, 260, apModel->Path());
+    BSstrcpy(path2, 260, "Meshes\\");
+    strcat_s_00406d50(path2, 260, apModel->Path());
     if (aiHeadPart == 9)
     {
         for (int index = 0; index < 2; index++)
         {
             MeshName name;
             BuildEgmFilename(&name, path2, index);
-            if (FUN_00652110() && FUN_00652110()->LookupModelAndGetFlags(name, &node2, &data7) && node2 && data7 &&
+            if (GetModelMap_00652110() && GetModelMap_00652110()->LookupModelAndGetFlags(name, &node2, &data7) && node2 && data7 &&
                 ((ModelLoaderCacheData*)data7)->ready)
             {
                 if (apParent)
@@ -15356,7 +15490,7 @@ void MeshLoader::ModelLoader_QueueEGMFile(MeshSource* apModel, int aePriority, v
     {
         MeshName other5;
         BuildEgmFilename(&other5, path2, -1);
-        if (FUN_00652110() && FUN_00652110()->LookupModelAndGetFlags(other5, &node2, &data7) && node2 && data7 &&
+        if (GetModelMap_00652110() && GetModelMap_00652110()->LookupModelAndGetFlags(other5, &node2, &data7) && node2 && data7 &&
             ((ModelLoaderCacheData*)data7)->ready)
         {
             if (apParent)
@@ -15406,8 +15540,8 @@ struct ModelFormLookup
 {
     ModelForm* Find(unsigned int id);
 };
-extern ModelFormLookup* DAT_011c3f2c;
-extern int DAT_01202de8;
+extern ModelFormLookup* g_dataHandler_011c3f2c_2;
+extern int BSValueNode_ms_RTTI_01202de8;
 bool __cdecl NiObject_IsKindOf(const void* type, const RecursiveModelNode* node);
 
 struct RecursiveModelLoader
@@ -15423,10 +15557,10 @@ void RecursiveModelLoader::LoadModelTree(RecursiveModelNode* node)
 {
     if (!node)
         return;
-    if (NiObject_IsKindOf(&DAT_01202de8, node))
+    if (NiObject_IsKindOf(&BSValueNode_ms_RTTI_01202de8, node))
     {
         RecursiveModelNode* object = node;
-        ModelForm* form = DAT_011c3f2c->Find(object->GetFormID());
+        ModelForm* form = g_dataHandler_011c3f2c_2->Find(object->GetFormID());
         if (form && !form->Skip())
         {
             Model* model = 0;
@@ -15469,13 +15603,13 @@ struct Q449_b
     int unk1c;
     RecursiveSpinLock lock;
     R449_b* LockFreeMap_GetInterface_0(void* a1, int* a2);
-    bool ProcessAndReturnValue_00449700(void* a1, int a2);
+    bool InsertUnderLock(void* a1, int a2);
 };
 
-// Locks the lock, calls FUN_00449f80 with a1 and a2, invokes TryInsertAndFinish on the result, unlocks, and returns that bool.
+// Locks the lock, calls LockFreeMap_GetInterface_0 with a1 and a2, invokes TryInsertAndFinish on the result, unlocks, and returns that bool.
 // @fnv 0x00449700
-// src: GUESS 0x00449700 (confidence: low)
-bool Q449_b::ProcessAndReturnValue_00449700(void* a1, int iValue)
+// src: GUESS 0x00449700 (confidence: medium)
+bool Q449_b::InsertUnderLock(void* a1, int iValue)
 {
     lock.Lock(0);
     bool res = LockFreeMap_GetInterface_0(a1, &iValue)->TryInsertAndFinish();
@@ -15551,7 +15685,7 @@ struct Traversal : Worker
 // @fnv 0x0044e820
 bool Traversal::FindKeyInTraversal(int index, const int* key)
 {
-    int* head = reinterpret_cast<int*>(reinterpret_cast<FUN_0044ee20_class*>(controller)->GetElementAddress(index));
+    int* head = reinterpret_cast<int*>(reinterpret_cast<GetElementAddress_Class*>(controller)->GetElementAddress(index));
     while (true)
     {
         bool initial = false;
@@ -15635,7 +15769,7 @@ class B44F890Collection
 };
 
 // @fnv 0x0044f890
-// src: XBOX_PDB 0x0044f890
+// src: XBOX_RETAIL_PDB 0x0044f890
 // pdb: SettingCollectionList<Setting>::GetViewerStrings | ModelLoader.obj | retail, vtable slot, high
 // pdb params: apStringsA
 // pdb locals: I, pcur, tempMemContext
@@ -15653,42 +15787,42 @@ int B44F890Collection::SettingCollectionList_Setting_GetViewerStrings(int apStri
     return iCount;
 }
 
-struct FUN_00490fa0_lk
+struct Animation_lk
 {
-    FUN_00490fa0_lk(int v);
-    ~FUN_00490fa0_lk();
+    Animation_lk(int v);
+    ~Animation_lk();
     int v;
 };
 
-struct FUN_00490fa0_src
+struct TESRegionDataMap_src
 {
-    int FUN_005585e0();
+    int GetMapName();
 };
 
-struct FUN_00490fa0_dst
+struct Animation_dst
 {
-    void FUN_00905820(FUN_00490fa0_src** pp);
+    void AddTail_00905820(TESRegionDataMap_src** pp);
 };
 
-class FUN_00490fa0_cls
+class QueueReplacementAnimation_Class
 {
   public:
-    void Animation_QueueReplacementAnimation(FUN_00490fa0_src* apKFModel);
+    void Animation_QueueReplacementAnimation(TESRegionDataMap_src* apKFModel);
 };
 
 // @fnv 0x00490fa0
-// src: XBOX_PDB 0x00490fa0
+// src: XBOX_RETAIL_PDB 0x00490fa0
 // pdb: Animation::QueueReplacementAnimation | Animation.obj | retail, upstream name already matches, high
 // pdb params: apKFModel
 // pdb locals: spanimGroup
-void FUN_00490fa0_cls::Animation_QueueReplacementAnimation(FUN_00490fa0_src* apKFModel)
+void QueueReplacementAnimation_Class::Animation_QueueReplacementAnimation(TESRegionDataMap_src* apKFModel)
 {
-    FUN_00490fa0_lk lk(apKFModel->FUN_005585e0());
+    Animation_lk lk(apKFModel->GetMapName());
     if (Modelloader_GetReferencedThis((int*)&lk) == 0)
         return;
     QueuedChildren_AddFinishedChild((char*)apKFModel);
     QueuedChildren_AddFinishedChild((char*)apKFModel);
-    reinterpret_cast<FUN_00490fa0_dst*>((char*)this + 0x104)->FUN_00905820(&apKFModel);
+    reinterpret_cast<Animation_dst*>((char*)this + 0x104)->AddTail_00905820(&apKFModel);
 }
 
 struct SearchController
@@ -15720,10 +15854,10 @@ struct SearchWorker
     int* state;
     NodeLink current;
     NodeLink pending;
-    void FUN_005292a0(SyncNode*);
+    void SetRace_Class(SyncNode*);
     bool ProcessNode(int key, int output);
 };
-// Walks the node chain from controller->GetElementAddress(key), validating links and calling controller->Accept/Finish or FUN_005292a0 on each node.
+// Walks the node chain from controller->GetElementAddress(key), validating links and calling controller->Accept/Finish or SetRace_Class on each node.
 // @fnv 0x00529030
 bool SearchWorker::ProcessNode(int key, int output)
 {
@@ -15772,7 +15906,7 @@ bool SearchWorker::ProcessNode(int key, int output)
                 StateValue desired;
                 desired.SetTaggedPointer(false, pending.ClearLowBit());
                 if (CompareAndSwapEx(state, desired.Modelloader_GetReferencedThis(), h.Modelloader_GetReferencedThis()))
-                    FUN_005292a0(current.ClearLowBit());
+                    SetRace_Class(current.ClearLowBit());
                 else
                 {
                     p = true;
@@ -16798,20 +16932,20 @@ struct BaseState3
 
 extern Save3* g_BGSSaveLoadGame;
 extern Load3* g_TESSaveLoadGame;
-extern World3 DAT_011e0e80;
-extern Vats3 DAT_011f2250;
+extern World3 g_processLists_011e0e80_2;
+extern Vats3 actorVats_011f2250;
 extern Ref3* _g_thePlayer;
 void FNV_Warning(const char*, ...);
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
-Queue3* FUN_004537b0();
-Scene3* FUN_00450b80(int);
+Queue3* GetInstance_004537b0();
+Scene3* GetShadowSceneNodeForIndex_00450b80(int);
 BaseState3* BGSDestructibleObjectForm_GetDestructionForm(Form3*);
 void TESObjectREFR_RemoveSounds(Obj3*);
 bool TESObjectREFR_HasAddonFlags(Obj3*);
 void TESObjectREFR_RemoveAddonNodes(Obj3*);
 int ArrowProjectile_GetArrowCount();
 void ArrowProjectile_DeleteAttachedArrows(Ref3*, bool);
-void GarbageCollector_Add_00868660(Obj3*);
+void Add_00868660(Obj3*);
 void NiObjectGarbage_Add(Obj3*);
 void bhkNiCollisionObject_ResetSim(Obj3*, bool);
 Audio3* BSAudio_QInstance();
@@ -16819,7 +16953,7 @@ Nav3* GetNav3();
 void baseNotify3(Form3*, Ref3*);
 // Swaps the reference's 3D object for replacement, detaching and cleaning up the old one and attaching the new one with its saved transform.
 // @fnv 0x005702e0
-// src: XBOX_PDB 0x005702e0
+// src: XBOX_RETAIL_PDB 0x005702e0
 // pdb: TESObjectREFR::Set3D | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: apObject, abTestProcessLevel
 // pdb locals: pParent, translation, pprimitive, rotation, sp3D, pactor, scale, pprocess, tempstring, ptemp, bprimitive, bmovingsound, bhasAddonFlags, pfadenode, savedHavokData, bsaveAnim, savedAnimation, pmob, pcon, pproc, pmhigh, UpdateData
@@ -16879,7 +17013,7 @@ void Ref3::TESObjectREFR_Set3D(Obj3* apObject, bool abTestProcessLevel)
             if (!(Temporary() && base && base->Type() == 0x25))
             {
                 if (AILinearTaskThreadManager_ShouldQueue3DTask())
-                    FUN_004537b0()->Detach(oldVar);
+                    GetInstance_004537b0()->Detach(oldVar);
                 else
                     parentTmp->Detach(oldVar);
             }
@@ -16887,9 +17021,9 @@ void Ref3::TESObjectREFR_Set3D(Obj3* apObject, bool abTestProcessLevel)
             rotation4 = ((Obj3*)oldVar)->Rotation();
             scale4 = ((Obj3*)oldVar)->Scale();
         }
-        FUN_00450b80(0)->RemoveObject(oldVar);
+        GetShadowSceneNodeForIndex_00450b80(0)->RemoveObject(oldVar);
         if (IsSpecial())
-            FUN_00450b80(0)->RemoveSpecial(oldVar);
+            GetShadowSceneNodeForIndex_00450b80(0)->RemoveSpecial(oldVar);
         if (!apObject)
         {
             bool cleaned = false;
@@ -16902,7 +17036,7 @@ void Ref3::TESObjectREFR_Set3D(Obj3* apObject, bool abTestProcessLevel)
             if (((Obj3*)oldVar)->HasCollision())
                 TESObjectREFR_RemoveSounds(((Obj3*)oldVar)->AsNode());
             CleanupState();
-            DAT_011f2250.Remove(this);
+            actorVats_011f2250.Remove(this);
             if (!IsDeleted() && g_BGSSaveLoadGame->GetAllowChanges())
             {
                 if (g_BGSSaveLoadGame->Has(this, Flags3(4)))
@@ -16965,7 +17099,7 @@ void Ref3::TESObjectREFR_Set3D(Obj3* apObject, bool abTestProcessLevel)
         }
         if (!cell || !cell->TESObjectCELL_GetUnloading())
         {
-            DAT_011e0e80.Remove(this);
+            g_processLists_011e0e80_2.Remove(this);
             if (ArrowProjectile_GetArrowCount() > 0)
                 ArrowProjectile_DeleteAttachedArrows(this, true);
         }
@@ -16977,7 +17111,7 @@ void Ref3::TESObjectREFR_Set3D(Obj3* apObject, bool abTestProcessLevel)
                 Proc3* high = process;
                 high->ClearE(0);
             }
-            GarbageCollector_Add_00868660(oldVar);
+            Add_00868660(oldVar);
         }
         else
             NiObjectGarbage_Add(oldVar);
@@ -17055,7 +17189,7 @@ bool Worker::ProcessNodeChain(int a1, int a2)
     StateValue svB;
     int nodeVal;
     StateValue svC2;
-    head7 = ((FUN_0044ee20_class*)controller)->GetElementAddress(a1);
+    head7 = ((GetElementAddress_Class*)controller)->GetElementAddress(a1);
     while (1)
     {
         flag_ = 0;
@@ -17117,51 +17251,51 @@ bool Worker::ProcessNodeChain(int a1, int a2)
 }
 
 struct MatchNode;
-struct FUN_006ecba0
+struct ImageSpaceManager
 {
     MatchNode* value;
     MatchNode* ClearLowBit();
     MatchNode* ClearLowBit_Thunk();
     unsigned int Modelloader_GetReferencedThis();
     bool LockFreeMap_MarkedPointer_GetMark();
-    FUN_006ecba0(bool, MatchNode*);
+    ImageSpaceManager(bool, MatchNode*);
 };
-struct FUN_0044e370
+struct ConstructModelReference_Class
 {
     void* value;
-    FUN_0044e370(void*);
-    ~FUN_0044e370();
+    ConstructModelReference_Class(void*);
+    ~ConstructModelReference_Class();
     bool LightRefData_IsEqual(void*);
 };
 struct MatchNode
 {
     MatchNode* value;
     void* payload;
-    FUN_006ecba0 next;
+    ImageSpaceManager next;
 };
 struct MatchMap
 {
-    FUN_006ecba0* GetElementAddress(unsigned int);
+    ImageSpaceManager* GetElementAddress(unsigned int);
 };
 void __cdecl ProgramFlow();
-bool __cdecl CompareAndSwapEx(FUN_006ecba0*, unsigned int, unsigned int);
+bool __cdecl CompareAndSwapEx(ImageSpaceManager*, unsigned int, unsigned int);
 struct MatchOwner
 {
     MatchMap* map;
     MatchNode** hazardNext;
     MatchNode** hazardCurrent;
     MatchNode** hazardRemoved;
-    FUN_006ecba0* cursor;
-    FUN_006ecba0 current;
-    FUN_006ecba0 next;
-    void FUN_005292a0(MatchNode*);
+    ImageSpaceManager* cursor;
+    ImageSpaceManager current;
+    ImageSpaceManager next;
+    void SetRace_Class(MatchNode*);
     bool LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_FindValue(unsigned int key, void* output);
 };
 // @fnv 0x00906820
 // src: COMMUNITY 0x00906820
 bool MatchOwner::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_FindValue(unsigned int key, void* output)
 {
-    FUN_006ecba0* bucket = map->GetElementAddress(key);
+    ImageSpaceManager* bucket = map->GetElementAddress(key);
     while (true)
     {
         bool first = false;
@@ -17169,7 +17303,7 @@ bool MatchOwner::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMap
         current = *cursor;
         *hazardCurrent = current.ClearLowBit();
         ProgramFlow();
-        FUN_006ecba0 retry(false, current.ClearLowBit());
+        ImageSpaceManager retry(false, current.ClearLowBit());
         if (cursor->Modelloader_GetReferencedThis() != retry.Modelloader_GetReferencedThis())
             continue;
         while (true)
@@ -17184,8 +17318,8 @@ bool MatchOwner::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMap
                 first = true;
                 break;
             }
-            FUN_0044e370 observed(&current.ClearLowBit()->payload);
-            FUN_006ecba0 ref(false, current.ClearLowBit());
+            ConstructModelReference_Class observed(&current.ClearLowBit()->payload);
+            ImageSpaceManager ref(false, current.ClearLowBit());
             if (cursor->Modelloader_GetReferencedThis() != ref.Modelloader_GetReferencedThis())
             {
                 first = true;
@@ -17201,10 +17335,10 @@ bool MatchOwner::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMap
             }
             else
             {
-                FUN_006ecba0 replacement(false, next.ClearLowBit());
+                ImageSpaceManager replacement(false, next.ClearLowBit());
                 if (CompareAndSwapEx(cursor, replacement.Modelloader_GetReferencedThis(), ref.Modelloader_GetReferencedThis()))
                 {
-                    FUN_005292a0(current.ClearLowBit());
+                    SetRace_Class(current.ClearLowBit());
                 }
                 else
                 {
@@ -17223,7 +17357,7 @@ bool MatchOwner::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMap
 
 __declspec(dllimport) long __stdcall InterlockedIncrement(long* lAddend);
 
-struct FUN_00ae78e0_Class
+struct ReleaseSemaphoreAndIncrement_Class
 {
     struct SUB
     {
@@ -17242,7 +17376,7 @@ struct FUN_00ae78e0_Class
 // pdb: BSSemaphore::Signal | ModelLoader.obj | retail, call graph, low
 // pdb note: debug build links it to BSAudioManagerThread::Resume
 // pdb locals: iret
-void FUN_00ae78e0_Class::ReleaseSemaphoreAndIncrement()
+void ReleaseSemaphoreAndIncrement_Class::ReleaseSemaphoreAndIncrement()
 {
     if (unk48 != 0)
     {
@@ -17252,29 +17386,29 @@ void FUN_00ae78e0_Class::ReleaseSemaphoreAndIncrement()
     }
 }
 
-namespace fnv_0043fc40 {
-struct FUN_0043fcd0_t
+namespace fnv_PostProcess {
+struct TESObjectREFR_View
 {
     NiAVObject* TESObjectREFR_Get3D();
 };
 
-class FUN_00565210_shell
+class SetHasTemp3D_Class
 {
   public:
     void TESObjectREFR_SetHasTemp3D(bool);
 };
-struct FUN_00570f70_t
+struct Set3DSimple_Class
 {
     void TESObjectREFR_Set3DSimple(const char*);
 };
-struct FUN_00451ef0_t
+struct TES_View
 {
     void TES_AttachModel(TESObjectREFR*, int, int, int);
 };
 extern int g_TES;
 bool __fastcall BSTask_int64_GetTaskCanceled(int*);
 
-class FUN_0043fc40_t
+class PostProcess_Class
 {
   public:
     char _pad[0x18];
@@ -17284,27 +17418,27 @@ class FUN_0043fc40_t
 };
 
 // @fnv 0x0043fc40
-// src: XBOX_PDB 0x0043fc40
+// src: XBOX_RETAIL_PDB 0x0043fc40
 // pdb: AttachDistant3DTask::PostProcess | ModelLoader.obj | retail, upstream name already matches, high
-void FUN_0043fc40_t::AttachDistant3DTask_PostProcess()
+void PostProcess_Class::AttachDistant3DTask_PostProcess()
 {
-    if (!BSTask_int64_GetTaskCanceled((int*)this) && m_pReference && !((FUN_0043fcd0_t*)m_pReference)->TESObjectREFR_Get3D())
+    if (!BSTask_int64_GetTaskCanceled((int*)this) && m_pReference && !((TESObjectREFR_View*)m_pReference)->TESObjectREFR_Get3D())
     {
-        ((FUN_00570f70_t*)m_pReference)->TESObjectREFR_Set3DSimple(m_kName);
-        ((FUN_00451ef0_t*)g_TES)->TES_AttachModel(m_pReference, ((BSOcclusionPlane*)m_pReference)->GetCullResult(), 0, 0);
-        ((FUN_00565210_shell*)m_pReference)->TESObjectREFR_SetHasTemp3D(true);
+        ((Set3DSimple_Class*)m_pReference)->TESObjectREFR_Set3DSimple(m_kName);
+        ((TES_View*)g_TES)->TES_AttachModel(m_pReference, ((BSOcclusionPlane*)m_pReference)->GetCullResult(), 0, 0);
+        ((SetHasTemp3D_Class*)m_pReference)->TESObjectREFR_SetHasTemp3D(true);
     }
     else
     {
         *(NiPointer<NiNode>*)&m_kName = (NiNode*)0;
     }
 }
-}  // namespace fnv_0043fc40
+}  // namespace fnv_PostProcess
 
 // DestroyAllStreams
 struct MyAVObject : NiAVObject
 {
-    bool IsPowerAttack_005f26c0();
+    bool IsPowerAttack();
 };
 
 struct ModelEntry
@@ -17376,8 +17510,8 @@ struct StreamObj
 };
 
 void __cdecl _FNV_Warning(const char*, ...);
-extern const char DAT_01016ea0[];
-extern const char DAT_01016e70[];
+extern const char str_MODELSModelLoaderStillContainsNIF[];
+extern const char str_ANIMATIONModelLoaderStillHasKFFiles[];
 
 struct Self
 {
@@ -17420,7 +17554,7 @@ void Self::ModelLoader_dtor()
             }
         }
         if (a_count > 0)
-            _FNV_Warning(DAT_01016ea0, a_count);
+            _FNV_Warning(str_MODELSModelLoaderStillContainsNIF, a_count);
     }
 
     IterB iterB;
@@ -17430,7 +17564,7 @@ void Self::ModelLoader_dtor()
         KFModelEntry* t = 0;
         if (m_04->LockFreeMap_PathingRequest_PathingTaskData_GetNext(&iterB, &c, &t, 1) && t)
         {
-            if (!t->GetNode() || t->GetNode()->IsPowerAttack_005f26c0())
+            if (!t->GetNode() || t->GetNode()->IsPowerAttack())
             {
                 m_04->processEntry(c);
                 delete t;
@@ -17454,7 +17588,7 @@ void Self::ModelLoader_dtor()
             }
         }
         if (countC > 0)
-            _FNV_Warning(DAT_01016e70, countC);
+            _FNV_Warning(str_ANIMATIONModelLoaderStillHasKFFiles, countC);
     }
 
     delete m_00;
@@ -17470,12 +17604,12 @@ void Self::ModelLoader_dtor()
     delete m_24;
 }
 
-namespace fnv_0043d180 {
-extern "C" char DAT_01016840;
-extern "C" char DAT_011c63cc;
-extern "C" char DAT_011c3be4;
-extern "C" char DAT_011c3bb8;
-extern "C" char DAT_011c3b3c;
+namespace fnv_Finish_0043d180 {
+extern "C" char str_DFallout3PlatformsCommonCodeFallout;
+extern "C" char uGridsToLoad_011c63cc;
+extern "C" char fLODBoundRadiusMult;
+extern "C" char fLODFadeOutPercent;
+extern "C" char g_modelLoader_011c3b3c;
 struct Guard43
 {
     int x;
@@ -17485,17 +17619,17 @@ struct Guard43
 struct Update43
 {
     int data[3];
-    void FUN_0043d410(float, bool, bool);
+    void UpdateObjectLighting_Class(float, bool, bool);
 };
 struct Bound43
 {
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };
 struct Fade43
 {
     void NiAVObject_Update(const Update43&);
     Bound43& NiAVObject_GetWorldBound();
-    void FUN_00b4dfd0(float, float);
+    void SetRange(float, float);
     void BSFadeNode_SetLODMultType(int);
 };
 struct Obj43
@@ -17533,18 +17667,18 @@ struct C43
     bool QueuedModel_GetAddRefCount();
     bool QueuedModel_GetCachedModel();
     float QueuedModel_GetOverriddenVisualDistance();
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
     void RunVirtualMethod28();
     void QueuedModel_Finish();
 };
 // Updates the fade node of the model's object: recomputes range from settings and radius, applies fade and field38, and reloads the model if needed.
 // @fnv 0x0043d180
-// src: XBOX_PDB 0x0043d180
+// src: XBOX_RETAIL_PDB 0x0043d180
 // pdb: QueuedModel::Finish | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext, pfadeNode, fboundRad, UpdateData, fmaxDist, ftotalDist, fboundSize
 void C43::QueuedModel_Finish()
 {
-    Guard43 guard(field18, true, &DAT_01016840, 997);
+    Guard43 guard(field18, true, &str_DFallout3PlatformsCommonCodeFallout, 997);
     if (ptr.Modelloader_GetReferencedThis())
     {
         if (QueuedModel_GetAddRefCount())
@@ -17555,27 +17689,27 @@ void C43::QueuedModel_Finish()
             if (node2)
             {
                 Update43 update4;
-                update4.FUN_0043d410(0.0f, false, false);
+                update4.UpdateObjectLighting_Class(0.0f, false, false);
                 node2->NiAVObject_Update(update4);
-                float radius = node2->NiAVObject_GetWorldBound().FUN_0084d030();
+                float radius = node2->NiAVObject_GetWorldBound().BSPerformanceTimer_Start();
                 if (radius < 0.0010000000474974513)
                     radius = TESObjectREFR_GetBoundMax(ptr.Modelloader_GetReferencedThis()->NiObjectNET_GetControllers()).z * 0.5;
                 float maximum = 3.402823466e+38f;
-                maximum = (*reinterpret_cast<unsigned int*>(reinterpret_cast<Setting*>(&DAT_011c63cc)->Setting_Int()) << 12) * 0.5 - (radius + 2048.0);
-                float scaled5 = radius * *((Setting*)&DAT_011c3be4)->Setting_Float_00403e20();
+                maximum = (*reinterpret_cast<unsigned int*>(reinterpret_cast<Setting*>(&uGridsToLoad_011c63cc)->Setting_Int()) << 12) * 0.5 - (radius + 2048.0);
+                float scaled5 = radius * *((Setting*)&fLODBoundRadiusMult)->Float_00403e20();
                 float range = radius != 0.0 && scaled5 < maximum ? scaled5 : maximum;
                 if (QueuedModel_GetOverriddenVisualDistance() != 0.0)
                     range = QueuedModel_GetOverriddenVisualDistance();
-                node2->FUN_00b4dfd0(range * *((Setting*)&DAT_011c3bb8)->Setting_Float_00403e20(), range);
+                node2->SetRange(range * *((Setting*)&fLODFadeOutPercent)->Float_00403e20(), range);
                 node2->BSFadeNode_SetLODMultType(field38);
             }
-            if (!(*(Loader43**)&DAT_011c3b3c)->CallFoo(FUN_0045cd60(), ptr.Modelloader_GetReferencedThis()))
-                (*(Loader43**)&DAT_011c3b3c)->ModelLoader_FindModel(FUN_0045cd60(), ptr);
+            if (!(*(Loader43**)&g_modelLoader_011c3b3c)->CallFoo(GetNext_0045cd60(), ptr.Modelloader_GetReferencedThis()))
+                (*(Loader43**)&g_modelLoader_011c3b3c)->ModelLoader_FindModel(GetNext_0045cd60(), ptr);
         }
     }
     RunVirtualMethod28();
 }
-}  // namespace fnv_0043d180
+}  // namespace fnv_Finish_0043d180
 
 class NodePointer
 {
@@ -17620,8 +17754,9 @@ class TextureLoader
     bool ModelLoader_ReuseQueuedTexture(BSFileEntry*, int, QueuedFile*);
     bool QueueTextureLoad(BSFileEntry*, int, QueuedFile*);
 };
-// Loads the file's node; if it is a usable model it queues a TextureTask for the node, otherwise falls back to FUN_00443540 or queues a TextureTask for the file.
+// Loads the file's node; if it is a usable model it queues a TextureTask for the node, otherwise falls back to ReuseQueuedTexture or queues a TextureTask for the file.
 // @fnv 0x00443af0
+// src: XBOX_RETAIL_PDB 0x00443af0
 // pdb: ModelLoader::QueueTexture | ModelLoader.obj | retail, call graph (shared callers), high
 // pdb params: apTextureFileName, aePriority, apParent
 // pdb locals: sptexture, directoryHash, pfileEntry, pstandardPath, spqueuedTexture, fileHash, bqueueAnyway
@@ -17654,7 +17789,7 @@ bool TextureLoader::QueueTextureLoad(BSFileEntry* apTextureFileEntry, int aePrio
     return true;
 }
 
-namespace fnv_00443dc0 {
+namespace fnv_QueueModel {
 class QHeadLocal
 {
   public:
@@ -17674,7 +17809,7 @@ class QueueObj
     virtual void dc();
     virtual void d10();
     virtual void* d14(QHeadLocal** out);
-    void FUN_0092c820(NiPointer<QNewFile>& p);
+    void Assign(NiPointer<QNewFile>& p);
     void AssignTaskReference(QNewFile* p);
 };
 
@@ -17712,15 +17847,15 @@ class QueueModelHolder
 {
   public:
     QHolderObj* m_pHolder;
-    void ModelLoader_QueueModel_00443dc0(int apModel, QueueObj* aspQueuedModel, int aePriority, int apParent, int aeLODFadeMult, bool abPrepareAfterLoad, bool abAddRefCount, bool abFaceGenModel, float afOverriddenVisualDistance);
+    void QueueModel(int apModel, QueueObj* aspQueuedModel, int aePriority, int apParent, int aeLODFadeMult, bool abPrepareAfterLoad, bool abAddRefCount, bool abFaceGenModel, float afOverriddenVisualDistance);
 };
 
 // @fnv 0x00443dc0
-// src: XBOX_PDB 0x00443dc0
+// src: XBOX_RETAIL_PDB 0x00443dc0
 // pdb: ModelLoader::QueueModel | ModelLoader.obj | retail, call graph (shared callers), high
 // pdb params: apModel, aePriority, apParent, aeLODFadeMult, abPrepareAfterLoad, abAddRefCount, abFaceGenModel
 // pdb locals: spqueuedModel
-void QueueModelHolder::ModelLoader_QueueModel_00443dc0(int apModel, QueueObj* aspQueuedModel, int aePriority, int apParent, int aeLODFadeMult, bool abPrepareAfterLoad, bool abAddRefCount,
+void QueueModelHolder::QueueModel(int apModel, QueueObj* aspQueuedModel, int aePriority, int apParent, int aeLODFadeMult, bool abPrepareAfterLoad, bool abAddRefCount,
                                     bool abFaceGenModel, float afOverriddenVisualDistance)
 {
     QHeadLocal* pHead = 0;
@@ -17736,7 +17871,7 @@ void QueueModelHolder::ModelLoader_QueueModel_00443dc0(int apModel, QueueObj* as
             ((QNewFile*)sp)->TESQuest_SetScriptProcessingDelay(afOverriddenVisualDistance);
             ((QNewFile*)sp)->SetParent((QNewFile*)apParent);
             ((QNewFile*)sp)->v28();
-            aspQueuedModel->FUN_0092c820(sp);
+            aspQueuedModel->Assign(sp);
             return;
         }
         aspQueuedModel->AssignTaskReference(0);
@@ -17747,12 +17882,12 @@ void QueueModelHolder::ModelLoader_QueueModel_00443dc0(int apModel, QueueObj* as
     ((QNewFile*)sp)->SetParent((QNewFile*)apParent);
     ((QNewFile*)sp)->QueuedModel_SetFaceGenModel(abFaceGenModel);
     ((QNewFile*)sp)->v20();
-    aspQueuedModel->FUN_0092c820(sp);
+    aspQueuedModel->Assign(sp);
 }
-}  // namespace fnv_00443dc0
+}  // namespace fnv_QueueModel
 
-namespace fnv_00448080 {
-extern "C" char DAT_01016fac;
+namespace fnv_QueueTRIFile {
+extern "C" char str_Meshes;
 struct Task448
 {
     virtual void v0();
@@ -17766,7 +17901,7 @@ struct Task448
     virtual void v8();
     virtual void v9();
     virtual void v10();
-    void FUN_00443aa0(void*);
+    void SetParent(void*);
     Task448(void*, void*);
     char data[60];
 };
@@ -17803,9 +17938,9 @@ struct Manager448
 {
     bool LookupModelAndGetFlags(void*, Ref448*, RefB448*);
 };
-Manager448* FUN_00652110();
-int FUN_00406d30(char*, unsigned int, const char*);
-int FUN_00406d50(char*, unsigned int, const char*);
+Manager448* GetModelMap_00652110();
+int BSstrcpy(char*, unsigned int, const char*);
+int strcat_s_00406d50(char*, unsigned int, const char*);
 void BuildEgmFilename(String448*, char*, int);
 void BuildTriPathAndSet(String448*, char*, int);
 struct Owner448
@@ -17823,17 +17958,17 @@ void Owner448::ModelLoader_QueueTRIFile(Task448* apModel, int aePriority, void* 
     Ref448 a(0);
     RefB448 b(0);
     char pathX[260];
-    FUN_00406d30(pathX, 260, &DAT_01016fac);
-    FUN_00406d50(pathX, 260, apModel->v5());
+    BSstrcpy(pathX, 260, &str_Meshes);
+    strcat_s_00406d50(pathX, 260, apModel->v5());
     String448 s3;
     BuildEgmFilename(&s3, pathX, -1);
-    if (FUN_00652110() && FUN_00652110()->LookupModelAndGetFlags(s3.Modelloader_GetReferencedThis(), &a, &b) && a.Modelloader_GetReferencedThis() &&
+    if (GetModelMap_00652110() && GetModelMap_00652110()->LookupModelAndGetFlags(s3.Modelloader_GetReferencedThis(), &a, &b) && a.Modelloader_GetReferencedThis() &&
         b.Modelloader_GetReferencedThis())
     {
         if (apParent)
         {
             Head448 h3(new Task448(a.Modelloader_GetReferencedThis(), b.Modelloader_GetReferencedThis()));
-            h3.Modelloader_GetReferencedThis()->FUN_00443aa0(apParent);
+            h3.Modelloader_GetReferencedThis()->SetParent(apParent);
             h3.Modelloader_GetReferencedThis()->v10();
         }
         return;
@@ -17842,21 +17977,21 @@ void Owner448::ModelLoader_QueueTRIFile(Task448* apModel, int aePriority, void* 
     BuildTriPathAndSet(&t2, pathX, -1);
     ModelLoader_QueueFaceGenFile(t2.Modelloader_GetReferencedThis(), aePriority, apParent, 1);
 }
-}  // namespace fnv_00448080
+}  // namespace fnv_QueueTRIFile
 
-namespace fnv_00448620 {
+namespace fnv_ClearUnusedModels {
 struct FUN_0045585e0_t;
-struct FUN_004498e0_t;
-struct FUN_00449960_t;
+struct ConstructModelMapIterator_Class_004498e0;
+struct ConstructKFModelMapIterator_Class_00449960;
 
-struct FUN_00443190_t
+struct GetCombinedValue_Class_00443190
 {
-    ~FUN_00443190_t();
+    ~GetCombinedValue_Class_00443190();
     int GetCombinedValue();
 };
-struct FUN_004431b0_t
+struct TESRegionDataMap
 {
-    ~FUN_004431b0_t();
+    ~TESRegionDataMap();
     int KFModel_GetRefCount();
     FUN_0045585e0_t* GetSkinData();
 };
@@ -17865,7 +18000,7 @@ struct FUN_0045585e0_t
     int GetType();
 };
 
-struct FUN_0044c640_host
+struct LockFreeMap_PathingRequest_PathingTaskData
 {
     virtual void v0();
     virtual void v1();
@@ -17873,60 +18008,60 @@ struct FUN_0044c640_host
     virtual void v3();
     virtual void v4();
     virtual void v5(int);
-    bool LockFreeMap_PathingRequest_PathingTaskData_GetNext(FUN_004498e0_t*, int*, FUN_00443190_t**, int);
-    bool LockFreeMap_PathingRequest_PathingTaskData_GetNext(FUN_00449960_t*, int*, FUN_004431b0_t**, int);
+    bool LockFreeMap_PathingRequest_PathingTaskData_GetNext(ConstructModelMapIterator_Class_004498e0*, int*, GetCombinedValue_Class_00443190**, int);
+    bool LockFreeMap_PathingRequest_PathingTaskData_GetNext(ConstructKFModelMapIterator_Class_00449960*, int*, TESRegionDataMap**, int);
 };
 
-struct FUN_0042ce10_t
+struct BGSSaveLoadGame_GetSaveGameLoading_Class
 {
     bool BGSSaveLoadGame_GetSaveGameLoading();
 };
 
-struct FUN_004498e0_t
+struct ConstructModelMapIterator_Class_004498e0
 {
-    FUN_004498e0_t();
-    ~FUN_004498e0_t();
+    ConstructModelMapIterator_Class_004498e0();
+    ~ConstructModelMapIterator_Class_004498e0();
     bool LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished();
     char pad[0x10c];
 };
 
-struct FUN_00449960_t
+struct ConstructKFModelMapIterator_Class_00449960
 {
-    FUN_00449960_t();
-    ~FUN_00449960_t();
+    ConstructKFModelMapIterator_Class_00449960();
+    ~ConstructKFModelMapIterator_Class_00449960();
     bool LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished();
     char pad[0x110];
 };
 
-extern "C" FUN_0042ce10_t* DAT_011ddf38;
+extern "C" BGSSaveLoadGame_GetSaveGameLoading_Class* g_BGSSaveLoadGame_011ddf38;
 
-struct FUN_00448620_cls
+struct ClearUnusedModels_Class
 {
-    FUN_0044c640_host* p0;
-    FUN_0044c640_host* p4;
+    LockFreeMap_PathingRequest_PathingTaskData* p0;
+    LockFreeMap_PathingRequest_PathingTaskData* p4;
     char pad[0x24];
     bool b2c;
     void ModelLoader_ClearUnusedModels(bool);
 };
 
 // @fnv 0x00448620
-// src: XBOX_PDB 0x00448620
+// src: XBOX_RETAIL_PDB 0x00448620
 // pdb: ModelLoader::ClearUnusedModels | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: abMemoryPass
 // pdb locals: tempAutoEvent, iterator, pmodel, pfileName, pkfModel, bremove
-void FUN_00448620_cls::ModelLoader_ClearUnusedModels(bool abMemoryPass)
+void ClearUnusedModels_Class::ModelLoader_ClearUnusedModels(bool abMemoryPass)
 {
-    if (!abMemoryPass && DAT_011ddf38 != 0 && DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
+    if (!abMemoryPass && g_BGSSaveLoadGame_011ddf38 != 0 && g_BGSSaveLoadGame_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
     {
         b2c = true;
         return;
     }
     if (p0 != 0)
     {
-        FUN_004498e0_t entryA;
+        ConstructModelMapIterator_Class_004498e0 entryA;
         while (!entryA.LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished())
         {
-            FUN_00443190_t* v12c = 0;
+            GetCombinedValue_Class_00443190* v12c = 0;
             int v128 = 0;
             if (p0->LockFreeMap_PathingRequest_PathingTaskData_GetNext(&entryA, &v128, &v12c, 1) && v12c != 0 && !v12c->GetCombinedValue())
             {
@@ -17937,10 +18072,10 @@ void FUN_00448620_cls::ModelLoader_ClearUnusedModels(bool abMemoryPass)
     }
     if (p4 != 0)
     {
-        FUN_00449960_t entryB;
+        ConstructKFModelMapIterator_Class_00449960 entryB;
         while (!entryB.LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished())
         {
-            FUN_004431b0_t* pEntryB = 0;
+            TESRegionDataMap* pEntryB = 0;
             int iIndexB = 0;
             if (p4->LockFreeMap_PathingRequest_PathingTaskData_GetNext(&entryB, &iIndexB, &pEntryB, 1) && pEntryB != 0 && !pEntryB->KFModel_GetRefCount())
             {
@@ -17958,9 +18093,9 @@ void FUN_00448620_cls::ModelLoader_ClearUnusedModels(bool abMemoryPass)
     }
     b2c = false;
 }
-}  // namespace fnv_00448620
+}  // namespace fnv_ClearUnusedModels
 
-namespace fnv_004436c0 {
+namespace fnv_QueueTexture {
 struct NiObjQ
 {
     virtual void v00();
@@ -17974,7 +18109,7 @@ struct NiObjQ
     virtual void v20();
     virtual void v24();
     virtual void v28();
-    void FUN_00443aa0(void* p);
+    void SetParent(void* p);
     int NiTexture_GetTextureQualityLevel();
 };
 struct SPBaseQ
@@ -17982,42 +18117,42 @@ struct SPBaseQ
     NiObjQ* m_p;
     NiObjQ* Modelloader_GetReferencedThis();
 };
-struct FUN_00633c90 : SPBaseQ
+struct Init_Class_00633c90 : SPBaseQ
 {
-    FUN_00633c90(NiObjQ* p);
-    ~FUN_00633c90();
+    Init_Class_00633c90(NiObjQ* p);
+    ~Init_Class_00633c90();
 };
-struct FUN_00528cb0 : SPBaseQ
+struct SetObjectAndAddReference_Class : SPBaseQ
 {
-    FUN_00528cb0(NiObjQ* p);
-    ~FUN_00528cb0();
-    FUN_00528cb0& AssignTaskReference(NiObjQ* p);
+    SetObjectAndAddReference_Class(NiObjQ* p);
+    ~SetObjectAndAddReference_Class();
+    SetObjectAndAddReference_Class& AssignTaskReference(NiObjQ* p);
 };
-struct FUN_0043bef0 : NiObjQ
-{
-    char pad[0x34];
-    FUN_0043bef0(NiObjQ* p, void* q);
-};
-struct FUN_0043be60 : NiObjQ
+struct ConstructQueuedReplacementKFList_Class : NiObjQ
 {
     char pad[0x34];
-    FUN_0043be60(void* p, void* q);
+    ConstructQueuedReplacementKFList_Class(NiObjQ* p, void* q);
 };
-struct FUN_0043bd10 : NiObjQ
+struct QueuedTexture_View : NiObjQ
 {
     char pad[0x34];
-    FUN_0043bd10(const char* p, void* q);
+    QueuedTexture_View(void* p, void* q);
 };
-struct FUN_006815c0
+struct ConstructQueuedTexture_Class : NiObjQ
+{
+    char pad[0x34];
+    ConstructQueuedTexture_Class(const char* p, void* q);
+};
+struct GetItem_Class_006815c0
 {
     int m0, m4;
-    FUN_006815c0();
+    GetItem_Class_006815c0();
 };
-void __cdecl FindTextureByPath(const char* s, FUN_00633c90* p);
-void __cdecl FUN_00af4200(const char* apInPath, char* buf, unsigned int aiOutSize);
-void __cdecl HashPathComponents(char* buf, FUN_006815c0* a, FUN_006815c0* b);
-void* __cdecl FindFileEntryInArchives(int n, FUN_006815c0* a, FUN_006815c0* b, char* buf);
-class FUN_004436c0_Class
+void __cdecl FindTextureByPath(const char* s, Init_Class_00633c90* p);
+void __cdecl StandardizeTexturePath(const char* apInPath, char* buf, unsigned int aiOutSize);
+void __cdecl HashPathComponents(char* buf, GetItem_Class_006815c0* a, GetItem_Class_006815c0* b);
+void* __cdecl FindFileEntryInArchives(int n, GetItem_Class_006815c0* a, GetItem_Class_006815c0* b, char* buf);
+class QueueTexture_Class
 {
   public:
     bool IsLoadTexturesDegraded();
@@ -18026,13 +18161,14 @@ class FUN_004436c0_Class
 };
 // Looks up pcName, then either configures a found object or searches archives and constructs another object.
 // @fnv 0x004436c0
+// src: XBOX_RETAIL_PDB 0x004436c0
 // pdb: ModelLoader::QueueTexture | ModelLoader.obj | retail, call graph (shared callers), medium
 // pdb note: debug build links it to BSShaderBloodSplatterProperty::LoadTexture
 // pdb params: apTextureFileName, aePriority, apParent
 // pdb locals: sptexture, directoryHash, pfileEntry, pstandardPath, spqueuedTexture, fileHash, bqueueAnyway
-bool FUN_004436c0_Class::LoadTexture(const char* pcName, void* p2, void* p3)
+bool QueueTexture_Class::LoadTexture(const char* pcName, void* p2, void* p3)
 {
-    FUN_00633c90 spA5(0);
+    Init_Class_00633c90 spA5(0);
     FindTextureByPath(pcName, &spA5);
     if (spA5.Modelloader_GetReferencedThis())
     {
@@ -18043,8 +18179,8 @@ bool FUN_004436c0_Class::LoadTexture(const char* pcName, void* p2, void* p3)
         {
             if (p3)
             {
-                FUN_00528cb0 spB4(new FUN_0043bef0(spA5.Modelloader_GetReferencedThis(), p2));
-                spB4.Modelloader_GetReferencedThis()->FUN_00443aa0(p3);
+                SetObjectAndAddReference_Class spB4(new ConstructQueuedReplacementKFList_Class(spA5.Modelloader_GetReferencedThis(), p2));
+                spB4.Modelloader_GetReferencedThis()->SetParent(p3);
                 spB4.Modelloader_GetReferencedThis()->v28();
                 return true;
             }
@@ -18052,30 +18188,30 @@ bool FUN_004436c0_Class::LoadTexture(const char* pcName, void* p2, void* p3)
         }
     }
     char acPath7[0x104];
-    FUN_00af4200(pcName, acPath7, 0x104);
-    FUN_006815c0 kA;
-    FUN_006815c0 kB;
+    StandardizeTexturePath(pcName, acPath7, 0x104);
+    GetItem_Class_006815c0 kA;
+    GetItem_Class_006815c0 kB;
     HashPathComponents(acPath7, &kA, &kB);
     void* pRes_ = FindFileEntryInArchives(1, &kA, &kB, acPath7);
     if (pRes_ && ModelLoader_ReuseQueuedTexture(pRes_, p2, p3))
         return true;
-    FUN_00528cb0 spC4(0);
+    SetObjectAndAddReference_Class spC4(0);
     if (pRes_)
     {
-        spC4.AssignTaskReference(new FUN_0043be60(pRes_, p2));
-        reinterpret_cast<QueuedFileEntry*>(spC4.Modelloader_GetReferencedThis())->SetFileName_00c3cee0(acPath7);
+        spC4.AssignTaskReference(new QueuedTexture_View(pRes_, p2));
+        reinterpret_cast<QueuedFileEntry*>(spC4.Modelloader_GetReferencedThis())->QueuedFileEntry_SetFileName(acPath7);
     }
     else
     {
-        spC4.AssignTaskReference(new FUN_0043bd10(pcName, p2));
+        spC4.AssignTaskReference(new ConstructQueuedTexture_Class(pcName, p2));
     }
-    spC4.Modelloader_GetReferencedThis()->FUN_00443aa0(p3);
+    spC4.Modelloader_GetReferencedThis()->SetParent(p3);
     spC4.Modelloader_GetReferencedThis()->v20();
     return true;
 }
-}  // namespace fnv_004436c0
+}  // namespace fnv_QueueTexture
 
-namespace fnv_00447980 {
+namespace fnv_RunIdleTask {
 struct QIdle
 {
     virtual void v00();
@@ -18096,10 +18232,10 @@ class QIdlePtr
     operator QIdle*() const;
     QIdle* m_p;
 };
-class FUN_0043d540 : public QIdle
+class QueuedTreeBillboard_View : public QIdle
 {
   public:
-    FUN_0043d540(int a, int b, int c);
+    QueuedTreeBillboard_View(int a, int b, int c);
     void* operator new(unsigned int);
     unsigned int unk[15];
 };
@@ -18108,19 +18244,19 @@ class OwnerX
   public:
     void RunIdleTask(int a, int c);
 };
-// Creates a FUN_0043d540 idle task with the given parameters and immediately runs it via QIdle::Run.
+// Creates a QueuedTreeBillboard_View idle task with the given parameters and immediately runs it via QIdle::Run.
 // @fnv 0x00447980
 // pdb: ModelLoader::QueueTreeBillboard | ModelLoader.obj | debug, object-file run extension, low
 // pdb params: apFilename, apBillboardData
 // pdb locals: spqueuedTreeBillboard
 void OwnerX::RunIdleTask(int aiParam1, int aiParam3)
 {
-    QIdlePtr spIdle(new FUN_0043d540(aiParam1, 4, aiParam3));
+    QIdlePtr spIdle(new QueuedTreeBillboard_View(aiParam1, 4, aiParam3));
     ((QIdle*)spIdle)->Run();
 }
-}  // namespace fnv_00447980
+}  // namespace fnv_RunIdleTask
 
-namespace fnv_004492f0 {
+namespace fnv_GetLowercaseKey {
 
 template <class T> unsigned int BSStringLength(const T* p);
 extern "C" int __cdecl tolower(int);
@@ -18144,13 +18280,13 @@ char* StrMapX::GetLowercaseKey(const char* pKey)
     *pDst = 0;
     return pCopy;
 }
-}  // namespace fnv_004492f0
+}  // namespace fnv_GetLowercaseKey
 
 struct NodeX;
 struct PtrX
 {
     void AssignTaskReference(void* p);
-    void FUN_0092c820(PtrX* p);
+    void Assign(PtrX* p);
 };
 struct NodeX
 {
@@ -18200,7 +18336,7 @@ bool QueueX::Pop(PtrX& kOut)
             CompareAndSwapEx(&m_pkList->m_pkTail, pkNext, pkTail);
             continue;
         }
-        kOut.FUN_0092c820(&pkNext->m_kData);
+        kOut.Assign(&pkNext->m_kData);
         if (CompareAndSwapEx(&m_pkList->m_pkHead, pkNext, pkHead))
         {
             m_pkList->Vc();
@@ -18274,22 +18410,23 @@ class QIdleBase
     ~QIdleBase();
 };
 
-struct FUN_0043e580 : QIdleBase
+struct QueuedAnimIdle_View : QIdleBase
 {
     virtual void v00();
     virtual void v04();
     void* m_38;
     QIdleRef m_3c;
 
-    FUN_0043e580(void* first, int second, QIdle* third, void* fourth);
+    QueuedAnimIdle_View(void* first, int second, QIdle* third, void* fourth);
 };
 
 // Initializes QIdleBase from first and second, then m_38 from fourth and m_3c from third.
 // @fnv 0x0043e580
+// src: GUESS 0x0043e580 (confidence: medium)
 // pdb: QueuedKF::`scalar deleting destructor' | ModelLoader.obj | retail, object-file run extension, low
 // pdb note: debug build links it to QueuedAnimIdle::QueuedAnimIdle
 // pdb params: this
-FUN_0043e580::FUN_0043e580(void* apBase, int second, QIdle* apIdle, void* fourth)
+QueuedAnimIdle_View::QueuedAnimIdle_View(void* apBase, int second, QIdle* apIdle, void* fourth)
     : QIdleBase(apBase, second), m_38(fourth), m_3c(apIdle)
 {}
 
@@ -18332,29 +18469,30 @@ class LoaderMgr : public BaseTaskMgr
 };
 
 // @fnv 0x0043f080
+// src: GUESS 0x0043f080 (confidence: low)
 // pdb: QueuedHelmet::~QueuedHelmet | ModelLoader.obj | debug, object-file run extension, low
 LoaderMgr::~LoaderMgr()
 {}
 
-namespace fnv_00440640 {
-struct FUN_00449a20_cls
+namespace fnv_IOTask {
+struct BSTask___int64_View
 {
-    void DoNothing_004490e0();
-    void ForwardCall_00440640();
+    void BSTask___int64_Destruct();
+    void IOTask_Destruct();
 };
 
 // src: GUESS 0x004490e0 (confidence: high)
-void FUN_00449a20_cls::DoNothing_004490e0()
+void BSTask___int64_View::BSTask___int64_Destruct()
 {}
 
 // @fnv 0x00440640
-// src: GUESS 0x00440640 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00440640
 // pdb: IOTask::~IOTask | ModelLoader.obj | debug, object-file gap fill, medium
-void FUN_00449a20_cls::ForwardCall_00440640()
+void BSTask___int64_View::IOTask_Destruct()
 {
-    DoNothing_004490e0();
+    BSTask___int64_Destruct();
 }
-}  // namespace fnv_00440640
+}  // namespace fnv_IOTask
 
 #include <ctype.h>
 struct LockFreeCaseInsensitiveStringMap_t
@@ -18362,7 +18500,7 @@ struct LockFreeCaseInsensitiveStringMap_t
     void LockFreeMap_char_const_T_Data_Lookup(const char* apKey, void* apValue);
     void LockFreeCaseInsensitiveStringMap_Model_GetAt(const char* apKey, void* apValue);
 };
-// Lowercases apKey into acLowerKey and calls FUN_00449530 with the lowercased key and apValue.
+// Lowercases apKey into acLowerKey and calls LockFreeMap_char_const_T_Data_Lookup with the lowercased key and apValue.
 // @fnv 0x004493d0
 // src: COMMUNITY 0x004493d0
 void LockFreeCaseInsensitiveStringMap_t::LockFreeCaseInsensitiveStringMap_Model_GetAt(const char* apKey, void* apValue)
@@ -18377,13 +18515,13 @@ void LockFreeCaseInsensitiveStringMap_t::LockFreeCaseInsensitiveStringMap_Model_
     LockFreeMap_char_const_T_Data_Lookup(acLowerKey, apValue);
 }
 
-namespace fnv_00449460 {
+namespace fnv_LockFreeCaseInsensitiveStringMap_Model_SetAtAlt {
 struct LockFreeCaseInsensitiveStringMap_t
 {
     void LockFreeMap_char_const_T_Data_SetAtAlt(const char* apKey, void* apValue, bool abFlag);
     void LockFreeCaseInsensitiveStringMap_Model_SetAtAlt(const char* apKey, void* apValue, bool abFlag);
 };
-// Lowercases apKey into a 1000-byte buffer and forwards it with apValue and abFlag to FUN_00449580.
+// Lowercases apKey into a 1000-byte buffer and forwards it with apValue and abFlag to LockFreeMap_char_const_T_Data_SetAtAlt.
 // @fnv 0x00449460
 // src: COMMUNITY 0x00449460
 void LockFreeCaseInsensitiveStringMap_t::LockFreeCaseInsensitiveStringMap_Model_SetAtAlt(const char* apKey, void* apValue, bool abFlag)
@@ -18397,16 +18535,17 @@ void LockFreeCaseInsensitiveStringMap_t::LockFreeCaseInsensitiveStringMap_Model_
     *pDest = 0;
     LockFreeMap_char_const_T_Data_SetAtAlt(acLowerKey, apValue, abFlag);
 }
-}  // namespace fnv_00449460
+}  // namespace fnv_LockFreeCaseInsensitiveStringMap_Model_SetAtAlt
 
-namespace fnv_00449750 {
+namespace fnv_GetBucketIndex {
 struct LockFreeCaseInsensitiveStringMap_t
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     unsigned int GetBucketIndex(const char* apKey);
 };
-// Computes a case-insensitive hash of apKey and returns it modulo the table size from FUN_0044ddc0.
+// Computes a case-insensitive hash of apKey and returns it modulo the table size from GetFlags_0044ddc0_2.
 // @fnv 0x00449750
+// src: XBOX_DEBUG_PDB 0x00449750
 // pdb: D3DXShader::CompilerHeap::GetBucketIndex | main.obj | debug, upstream name already matches, high; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): cb
 unsigned int LockFreeCaseInsensitiveStringMap_t::GetBucketIndex(const char* apKey)
@@ -18416,17 +18555,17 @@ unsigned int LockFreeCaseInsensitiveStringMap_t::GetBucketIndex(const char* apKe
     {
         uiHash = (uiHash << 5) + uiHash + tolower(*apKey++);
     }
-    return uiHash % FUN_0044ddc0();
+    return uiHash % GetFlags_0044ddc0_2();
 }
-}  // namespace fnv_00449750
+}  // namespace fnv_GetBucketIndex
 
-namespace fnv_004497f0 {
+namespace fnv_LockFreeCaseInsensitiveStringMap_Model_RemoveAt {
 struct LockFreeCaseInsensitiveStringMap_t
 {
     void LockFreeMap_char_const_T_Data_RemoveAt(const char* apKey);
     void LockFreeCaseInsensitiveStringMap_Model_RemoveAt(const char* apKey);
 };
-// Lowercases apKey into acLowerKey and calls FUN_004495d0 with the lowercased key.
+// Lowercases apKey into acLowerKey and calls LockFreeMap_char_const_T_Data_RemoveAt with the lowercased key.
 // @fnv 0x004497f0
 // src: COMMUNITY 0x004497f0
 // pdb: LockFreeCaseInsensitiveStringMap<LoadedFile *>::GetBucketForKey | ModelLoader.obj | debug, object-file run extension, low
@@ -18443,59 +18582,60 @@ void LockFreeCaseInsensitiveStringMap_t::LockFreeCaseInsensitiveStringMap_Model_
     *pDest = 0;
     LockFreeMap_char_const_T_Data_RemoveAt(acLowerKey);
 }
-}  // namespace fnv_004497f0
+}  // namespace fnv_LockFreeCaseInsensitiveStringMap_Model_RemoveAt
 
 namespace reference_queue_types {
-namespace FUN_00528cb0 {
-struct FUN_0044cbf0
+namespace SetObjectAndAddReference_Class {
+struct BSTask_int64_DecRefCount_ReleaseTaskReference_Class
 {
     void* p;
-    FUN_0044cbf0(void*);
-    ~FUN_0044cbf0();
+    BSTask_int64_DecRefCount_ReleaseTaskReference_Class(void*);
+    ~BSTask_int64_DecRefCount_ReleaseTaskReference_Class();
 };
 }
 }
 
-struct FUN_00445750_map
+struct ModelLoader_map
 {
     virtual void v0();
     virtual void v1();
-    virtual bool Lookup(void* r, reference_queue_types::FUN_00528cb0::FUN_0044cbf0* out);
+    virtual bool Lookup(void* r, reference_queue_types::SetObjectAndAddReference_Class::BSTask_int64_DecRefCount_ReleaseTaskReference_Class* out);
 };
 
-struct FUN_00445750_arg
+struct ModelLoader_arg
 {
     void* r;
 };
 
 // @fnv 0x00445750
+// src: XBOX_RETAIL_PDB 0x00445750
 // @fnv 0x00445750
-// src: XBOX_PDB 0x00445750
+// src: XBOX_RETAIL_PDB 0x00445750
 // pdb: ModelLoader::IsReferenceQueued | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: spqueuedReference
 // pdb: ModelLoader::IsReferenceQueued | ModelLoader.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: spqueuedReference
-bool __fastcall ModelLoader_IsReferenceQueued(char* this_ptr, FUN_00445750_arg a)
+bool __fastcall ModelLoader_IsReferenceQueued(char* this_ptr, ModelLoader_arg a)
 {
-    reference_queue_types::FUN_00528cb0::FUN_0044cbf0 g(0);
-    return (*(FUN_00445750_map**)(this_ptr + 8))->Lookup(a.r, &g);
+    reference_queue_types::SetObjectAndAddReference_Class::BSTask_int64_DecRefCount_ReleaseTaskReference_Class g(0);
+    return (*(ModelLoader_map**)(this_ptr + 8))->Lookup(a.r, &g);
 }
 
 // HighProcess_MLd model-file loader
 extern "C" unsigned int __BSStringLength(const char*);
-extern "C" void ref_005b5e40(const char*, ...);
-extern "C" int DAT_011f94c0;
-extern "C" const char DAT_01016840[];
-extern "C" const char DAT_010168c4[];
-extern "C" const char DAT_010168ec[];
-extern "C" const char DAT_010168f4[];
+extern "C" void Warning(const char*, ...);
+extern "C" int g_iQueuedModelProcessLevel;
+extern "C" const char str_DFallout3PlatformsCommonCodeFallout[];
+extern "C" const char str_MODELERRORCouldNotFile[];
+extern "C" const char str_Find[];
+extern "C" const char str_Load[];
 
 class NiPointerShell_MLd
 {
   public:
-    unsigned int _ref_00726070();
+    unsigned int BSstrcat_00726070_2();
 };
 
 struct Blob16
@@ -18531,13 +18671,13 @@ class HighProcess_MLd
 class SetterHelper_MLd
 {
   public:
-    void FUN_0044aed0(void*);
+    void AssignRefCountedPointer_0044aed0(void*);
 };
 
 
 extern ModelLoader* g_pModelLoader;
 
-class FUN_0043ccf0_shell
+class Run_Class_0043ccf0
 {
   public:
     void QueuedModel_Run();
@@ -18549,44 +18689,44 @@ class FUN_0043ccf0_shell
 
 // Loads the named model, checks the pointer at offset 0x30, then tries stream loading and may assign a new Model.
 // @fnv 0x0043ccf0
-// src: XBOX_PDB 0x0043ccf0
+// src: XBOX_RETAIL_PDB 0x0043ccf0
 // pdb: QueuedModel::Run | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext, kstream, pfile
-void FUN_0043ccf0_shell::QueuedModel_Run()
+void Run_Class_0043ccf0::QueuedModel_Run()
 {
-    AutoMemHelper mem5(m_field18, 1, DAT_01016840, 0x3b8);
+    AutoMemHelper mem5(m_field18, 1, str_DFallout3PlatformsCommonCodeFallout, 0x3b8);
 
     if (__BSStringLength((const char*)((HighProcess_MLd*)this)->GetProcessLevel()) > 0)
     {
         g_pModelLoader->LoadModel((const char*)((HighProcess_MLd*)this)->GetProcessLevel(),
                                   *(NiPointer<Model>*)&m_model30);
-        if (((NiPointerShell_MLd*)((char*)this + 0x30))->_ref_00726070() != 0)
+        if (((NiPointerShell_MLd*)((char*)this + 0x30))->BSstrcat_00726070_2() != 0)
         {
-            ((FUN_0043cf60_shell*)this)->QueuedModel_SetAlreadyInModelMap(true);
+            ((SetAlreadyInModelMap_Class*)this)->QueuedModel_SetAlreadyInModelMap(true);
             return;
         }
 
         void* pFile5 = reinterpret_cast<QueuedFileEntry*>(this)->GetFile(0, true);
         BSStream stream;
 
-        DAT_011f94c0 = ((HighProcess_MLd*)this)->GetProcessLevel();
+        g_iQueuedModelProcessLevel = ((HighProcess_MLd*)this)->GetProcessLevel();
 
         if ((pFile5 != 0 && ((NiStream*)&stream)
                                 ->BSStream_Load((const char*)((HighProcess_MLd*)this)->GetProcessLevel(), (BSFile*)pFile5)) ||
-            ((FUN_0043cf90_shell*)this)->QueuedModel_GetForceLoad())
+            ((GetForceLoad_Class*)this)->QueuedModel_GetForceLoad())
         {
             ((SetterHelper_MLd*)((char*)this + 0x30))
-                ->FUN_0044aed0(new Model((const char*)((HighProcess_MLd*)this)->GetProcessLevel(), (BSStream*)&stream,
-                                         ((FUN_0043cf40_shell*)this)->QueuedModel_GetPrepareAfterLoad(),
-                                         ((FUN_0043cfb0_shell*)this)->QueuedModel_GetFaceGenModel()));
+                ->AssignRefCountedPointer_0044aed0(new Model((const char*)((HighProcess_MLd*)this)->GetProcessLevel(), (BSStream*)&stream,
+                                         ((GetPrepareAfterLoad_Class*)this)->QueuedModel_GetPrepareAfterLoad(),
+                                         ((GetFaceGenModel_Class*)this)->QueuedModel_GetFaceGenModel()));
         }
         else
         {
-            ref_005b5e40(DAT_010168c4, pFile5 ? DAT_010168f4 : DAT_010168ec,
+            Warning(str_MODELERRORCouldNotFile, pFile5 ? str_Load : str_Find,
                          (const char*)((HighProcess_MLd*)this)->GetProcessLevel());
         }
 
-        DAT_011f94c0 = 0;
+        g_iQueuedModelProcessLevel = 0;
     }
 }
 
@@ -18614,7 +18754,7 @@ struct SemaphoreWaitReceiver
 
 // Blocks indefinitely on m_pSemaphore via WaitForSingleObject, then releases the script run lock with FinishScriptRunLock.
 // @fnv 0x004424e0
-// src: COMMUNITY 0x004424e0
+// src: XBOX_RETAIL_PDB 0x004424e0
 // pdb: BSSemaphore::Wait | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: iret
 void SemaphoreWaitReceiver::BSSemaphore_Wait()
@@ -18623,12 +18763,12 @@ void SemaphoreWaitReceiver::BSSemaphore_Wait()
     FinishScriptRunLock(this);
 }
 
-class FUN_00c3b970_cls
+class AssignReferencedObject_Class
 {
   public:
     NiRefObject* m_pReferencedObject;
 
-    FUN_00c3b970_cls& AssignReferencedObject(NiRefObject* obj);
+    AssignReferencedObject_Class& AssignReferencedObject(NiRefObject* obj);
 };
 
 // Swaps the referenced object, releasing the old reference and acquiring a new one when the pointer changes.
@@ -18636,7 +18776,7 @@ class FUN_00c3b970_cls
 // src: GUESS 0x00c3b970 (confidence: high)
 // pdb: NiPointer<BSNodeReferences>::operator= | BSStream.obj | debug, call graph, medium
 // pdb params: pObject
-FUN_00c3b970_cls& FUN_00c3b970_cls::AssignReferencedObject(NiRefObject* apRefObject)
+AssignReferencedObject_Class& AssignReferencedObject_Class::AssignReferencedObject(NiRefObject* apRefObject)
 {
     NiRefObject* pOldRefObject;
     NiRefObject* pNewRefObject;
@@ -18660,7 +18800,7 @@ FUN_00c3b970_cls& FUN_00c3b970_cls::AssignReferencedObject(NiRefObject* apRefObj
     return *this;
 }
 
-NiNode* __fastcall FUN_0059bb30(NiAVObject* object);
+NiNode* __fastcall GetThreadID_0059bb30(NiAVObject* object);
 
 struct ParentByteQuery : NiAVObject
 {
@@ -18668,14 +18808,14 @@ struct ParentByteQuery : NiAVObject
     int NiTexture_GetTextureQualityLevel();
 };
 
-// Returns FUN_0043c470() on the parent returned by FUN_0059bb30, or 0 if no parent exists.
+// Returns GetByteAt3() on the parent returned by GetThreadID_0059bb30, or 0 if no parent exists.
 // @fnv 0x0043c430
 // src: COMMUNITY 0x0043c430
 int ParentByteQuery::NiTexture_GetTextureQualityLevel()
 
 {
 
-    return FUN_0059bb30(this) ? reinterpret_cast<NiAVObject*>(&FUN_0059bb30(this)->GetTranslate_0043c490())->EvaluateValue_0043c470() : 0;
+    return GetThreadID_0059bb30(this) ? reinterpret_cast<NiAVObject*>(&GetThreadID_0059bb30(this)->NiAVObject_GetTranslate())->GetByteAt3_0043c470() : 0;
 }
 
 struct CharacterClone : public QueuedCharacter
@@ -18689,23 +18829,23 @@ struct CloneObjectAccessor
     void* VATS_GetVATSLight();
 };
 void __fastcall AttachHeadAndFaceParts(void*);
-struct Helper_00440a90
+struct QueuedReference_Helper
 {
     bool QueuedReference_BackgroundClone();
 };
 void __cdecl TESObjectREFR_SetBackgroundLoadingRef(void*, void*);
 void __cdecl TESObjectREFR_ClearBackgroundLoadingRef();
 
-// Creates an AutoMemContext, checks a helper and clone accessor, then calls FUN_00441780, FUN_004418b0 and FUN_004417c0 when both checks pass.
+// Creates an AutoMemContext, checks a helper and clone accessor, then calls TESObjectREFR_SetBackgroundLoadingRef, AttachHeadAndFaceParts and TESObjectREFR_ClearBackgroundLoadingRef when both checks pass.
 // @fnv 0x004416c0
-// src: XBOX_PDB 0x004416c0
+// src: XBOX_RETAIL_PDB 0x004416c0
 // pdb: QueuedCharacter::BackgroundClone | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext, bresult
 bool CharacterClone::QueuedCharacter_BackgroundClone()
 {
     AutoMemContext tempMemContext(
         eContext, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0x8e4);
-    bool bresult = ((Helper_00440a90*)this)->QueuedReference_BackgroundClone();
+    bool bresult = ((QueuedReference_Helper*)this)->QueuedReference_BackgroundClone();
     if (bresult && ((CloneObjectAccessor*)this)->VATS_GetVATSLight())
     {
         TESObjectREFR_SetBackgroundLoadingRef(cloneTarget, ((CloneObjectAccessor*)this)->VATS_GetVATSLight());
@@ -18739,9 +18879,9 @@ struct ReceiverArgument
     void* value;
 };
 
-// Locks the receiver, calls FUN_0044cd40 on the result of FUN_00449f80 with argument.value, then unlocks the receiver.
+// Locks the receiver, calls Enqueue on the result of LockFreeMap_GetInterface_0 with argument.value, then unlocks the receiver.
 // @fnv 0x00449240
-// src: COMMUNITY 0x00449240
+// src: XBOX_DEBUG_PDB 0x00449240
 // pdb: LockFreeQueue<NiPointer<QueuedReference> >::Push | ModelLoader.obj | debug, call graph, medium
 // pdb params: aData
 void __fastcall LockFreeQueue_NiPointer_IOTask_Push(LockedReceiver* receiver, ReceiverArgument argument)
@@ -18755,13 +18895,14 @@ void _Deallocate(void*);
 
 struct ModelLoaderDeleteEntry449 : public ModelLoader
 {
-    void* FUN_00449b40(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00443220, deallocates this when bit 0 of flags is set, and returns this.
+// Calls LockFreeStringMap_KFModel__LockFreeStringMapIterator, deallocates this when bit 0 of flags is set, and returns this.
 // @fnv 0x00449b40
+// src: EXE 0x00449b40
 // pdb: LockFreeStringMap<KFModel *>::LockFreeStringMapIterator::`scalar deleting destructor' | ModelLoader.obj | debug, vtable slot, medium
-void* ModelLoaderDeleteEntry449::FUN_00449b40(unsigned int flags)
+void* ModelLoaderDeleteEntry449::ScalarDeletingDestructor(unsigned int flags)
 {
     this->LockFreeStringMap_KFModel_LockFreeStringMapIterator_dtor();
     if (flags & 1)
@@ -18769,58 +18910,60 @@ void* ModelLoaderDeleteEntry449::FUN_00449b40(unsigned int flags)
     return this;
 }
 
-struct FUN_0065cfb0
+struct ClearIteratorBase_Class
 {
-    ~FUN_0065cfb0();
+    ~ClearIteratorBase_Class();
     unsigned int state;
 };
 struct CleanupReceiver
 {
-    void FUN_0065f240();
+    void Tidy_Class_0065f240();
 };
-struct FUN_0044a040 : public FUN_0065cfb0
+struct vector_float_std_allocator_float_Class : public ClearIteratorBase_Class
 {
-    ~FUN_0044a040();
+    ~vector_float_std_allocator_float_Class();
 };
-// Calls FUN_0065f240 on the current object.
+// Calls Tidy_Class_0065f240 on the current object.
 // @fnv 0x0044a040
+// src: XBOX_DEBUG_PDB 0x0044a040
 // pdb: std::vector<float,std::allocator<float> >::~vector<float,std::allocator<float> > | ModelLoader.obj | debug, object-file gap fill, medium
-FUN_0044a040::~FUN_0044a040()
+vector_float_std_allocator_float_Class::~vector_float_std_allocator_float_Class()
 {
-    ((CleanupReceiver*)this)->FUN_0065f240();
+    ((CleanupReceiver*)this)->Tidy_Class_0065f240();
 }
 
 // Implementations using the shared class declarations.
 // @fnv 0x0043d820
-// src: XBOX_PDB 0x0043d820
+// src: XBOX_DEBUG_PDB 0x0043d820
 // pdb: QueuedTreeBillboard::GetDescription | ModelLoader.obj | debug, unique string literal, high
 // pdb params: apDescription, aiBufferSize
-bool QueuedTreeBillboard::GetDescription_0043d820(char* apDescription, unsigned int aiBufferSize)
+bool QueuedTreeBillboard::QueuedTreeBillboard_GetDescription(char* apDescription, unsigned int aiBufferSize)
 {
     return QueuedFileEntry_GetDescription(apDescription, aiBufferSize, "Tree Billboard");
 }
 
 // @fnv 0x0043d580
+// src: EXE 0x0043d580
 // pdb: QueuedTreeBillboard::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* __thiscall QueuedTreeBillboard::FUN_0043d580(unsigned int flags)
+void* __thiscall QueuedTreeBillboard::BSTask___int64_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0043d5b0();
+    QueuedTreeBillboard_Destruct();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
 // @fnv 0x0043ea00
-// src: XBOX_PDB 0x0043ea00
+// src: XBOX_DEBUG_PDB 0x0043ea00
 // pdb: QueuedReplacementKF::GetDescription | ModelLoader.obj | debug, unique string literal, high
 // pdb params: apDescription, aiBufferSize
-bool __thiscall QueuedReplacementKF::GetDescription_0043ea00(char* apDescription, unsigned int aiBufferSize)
+bool __thiscall QueuedReplacementKF::QueuedReplacementKF_GetDescription(char* apDescription, unsigned int aiBufferSize)
 {
     return reinterpret_cast<QueuedFileEntry*>(this)->GetDescription(apDescription, aiBufferSize, "Replacement KF");
 }
 
 // @fnv 0x0043c6b0
-// src: XBOX_PDB 0x0043c6b0
+// src: XBOX_DEBUG_PDB 0x0043c6b0
 // pdb: QueuedTexture::GetDescription | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: apDescription, aiBufferSize
 bool QueuedTreeModel::QueuedTexture_GetDescription(char* apDescription, unsigned int aiBufferSize)
@@ -18829,7 +18972,7 @@ bool QueuedTreeModel::QueuedTexture_GetDescription(char* apDescription, unsigned
 }
 
 // @fnv 0x0043d510
-// src: XBOX_PDB 0x0043d510
+// src: XBOX_DEBUG_PDB 0x0043d510
 // pdb: QueuedModel::GetDescription | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: apDescription, aiBufferSize
 bool QueuedTreeModel::QueuedModel_GetDescription(char* apDescription, unsigned int aiBufferSize)
@@ -18838,7 +18981,7 @@ bool QueuedTreeModel::QueuedModel_GetDescription(char* apDescription, unsigned i
 }
 
 // @fnv 0x0043e550
-// src: XBOX_PDB 0x0043e550
+// src: XBOX_DEBUG_PDB 0x0043e550
 // pdb: QueuedKF::GetDescription | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: apDescription, aiBufferSize
 bool QueuedTreeModel::QueuedKF_GetDescription(char* apDescription, unsigned int aiBufferSize)
@@ -18847,15 +18990,17 @@ bool QueuedTreeModel::QueuedKF_GetDescription(char* apDescription, unsigned int 
 }
 
 // @fnv 0x0043fc10
+// src: XBOX_RETAIL_PDB 0x0043fc10
 // pdb: QueuedHelmet::GetDescription | ModelLoader.obj | retail, string-set bridge, high
 // pdb params: apDescription, aiBufferSize
 bool QueuedHelmet::FormatQueuedHelmetDescription(char* apDescription, unsigned int aiBufferSize)
 {
-    fnv_0043fc10::_sprintf_s(apDescription, aiBufferSize, "Queued helmet for biped anim %08X", pBipedAnim);
+    fnv_GetDescription_0043fc10::_sprintf_s(apDescription, aiBufferSize, "Queued helmet for biped anim %08X", pBipedAnim);
     return true;
 }
 
 // @fnv 0x004412e0
+// src: XBOX_RETAIL_PDB 0x004412e0
 // pdb: QueuedActor::QueueModels | ModelLoader.obj | retail, call graph (shared callers), high
 // pdb locals: pextraLimbs, tempMemContext, pactor, epriority, i, pdismemberedLimb, j, pboundObject
 void QueuedActor::QueueDismemberedLimbLoads()
@@ -18865,18 +19010,18 @@ void QueuedActor::QueueDismemberedLimbLoads()
                                  "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0x8a2);
     Actor* pactor = *(Actor**)((char*)this + 0x28);
     pactor->PreloadPermanentMagic();
-    pextraLimbs = fnv_004412e0::BSFile_GetDevice((TESObjectREFR*)pactor)->GetDismemberedLimbs();
+    pextraLimbs = fnv_QueueModels_004412e0::BSFile_GetDevice((TESObjectREFR*)pactor)->GetDismemberedLimbs();
     if (pextraLimbs)
     {
         IO_TASK_PRIORITY epriority = ((IOTask*)this)->IOTask_GetIOTaskPriority();
-        for (unsigned int i = 0; i < ((fnv_004412e0::TESObjectREFR_GetFlags_Helper*)&pextraLimbs->parts)->CallGetFlags(); i++)
+        for (unsigned int i = 0; i < ((fnv_QueueModels_004412e0::TESObjectREFR_GetFlags_Helper*)&pextraLimbs->parts)->CallGetFlags(); i++)
         {
-            fnv_004412e0::DismembermentPart* pdismemberedLimb = reinterpret_cast<fnv_004412e0::DismembermentPart*>(pextraLimbs->GetDismemberedLimb(i));
-            for (unsigned int j = 0; j < ((fnv_004412e0::TESObjectREFR_GetFlags_Helper*)&pdismemberedLimb->parts)->CallGetFlags();
+            fnv_QueueModels_004412e0::DismembermentPart* pdismemberedLimb = reinterpret_cast<fnv_QueueModels_004412e0::DismembermentPart*>(pextraLimbs->GetDismemberedLimb(i));
+            for (unsigned int j = 0; j < ((fnv_QueueModels_004412e0::TESObjectREFR_GetFlags_Helper*)&pdismemberedLimb->parts)->CallGetFlags();
                  j++)
             {
-                unsigned int uiBoundObject = ((fnv_004412e0::FUN_006a7ad0_shell*)&pdismemberedLimb->parts)->BSSimpleArray_NiAVObject_1024_GetAt(j);
-                ((fnv_004412e0::FUN_00444d40_shell*)g_modelLoader)
+                unsigned int uiBoundObject = ((fnv_QueueModels_004412e0::BSSimpleArray_NiAVObject_1024_GetAt_Class*)&pdismemberedLimb->parts)->BSSimpleArray_NiAVObject_1024_GetAt(j);
+                ((fnv_QueueModels_004412e0::QueueBoundObject_Class_00444d40_2*)g_modelLoader)
                     ->ModelLoader_QueueBoundObject(uiBoundObject, epriority, this, *(Actor**)((char*)this + 0x28));
             }
         }
@@ -18885,30 +19030,33 @@ void QueuedActor::QueueDismemberedLimbLoads()
 }
 
 // @fnv 0x0043f240
+// src: XBOX_RETAIL_PDB 0x0043f240
 // pdb: QueuedHelmet::Run | ModelLoader.obj | retail, vtable slot, high
 // pdb locals: n
 void QueuedHelmet::UpdateFaceGenModels()
 {
     for (int i = 0; i < 20; i++)
     {
-        if (reinterpret_cast<fnv_0043f240::BipedAnim*>(pBipedAnim)->IsSlotHidden(i) && !fnv_0043f240::BSTask_int64_GetTaskCanceled((int*)this))
-            *(GO*)((char*)this + 0x7c + i * 4) = (void*)reinterpret_cast<fnv_0043f240::BipedAnim*>(pBipedAnim)->GetFaceGenModelForSlot(i);
+        if (reinterpret_cast<fnv_Run_0043f240::BipedAnim*>(pBipedAnim)->IsSlotHidden(i) && !fnv_Run_0043f240::BSTask_int64_GetTaskCanceled((int*)this))
+            *(GO*)((char*)this + 0x7c + i * 4) = (void*)reinterpret_cast<fnv_Run_0043f240::BipedAnim*>(pBipedAnim)->GetFaceGenModelForSlot(i);
     }
 }
 
 // @fnv 0x0043d8c0
+// src: EXE 0x0043d8c0
 // pdb: QueuedTreeModel::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* QueuedTreeModel::FUN_0043d8c0(unsigned int flags)
+void* QueuedTreeModel::ScalarDeletingDestructor_0043d8c0(unsigned int flags)
 {
-    this->SetVtableAndProcessState_0043d8f0();
+    this->QueuedTreeModel_Destruct();
 
     if (flags & 1)
-        fnv_0043d8c0::_Deallocate(this);
+        fnv_ScalarDeletingDestructor_0043d8c0::_Deallocate(this);
 
     return this;
 }
 
 // @fnv 0x0043d910
+// src: XBOX_RETAIL_PDB 0x0043d910
 // pdb: QueuedTreeModel::QueueMe | ModelLoader.obj | retail, vtable slot, high
 // pdb locals: pfilename, pbasefilename
 void QueuedTreeModel::QueueTreeModelLoad()
@@ -18924,9 +19072,9 @@ void QueuedTreeModel::QueueTreeModelLoad()
         {
             char pbasefilename[260];
 
-            fnv_0043d910::CleanPath(pfilename, pbasefilename, 0x104);
+            fnv_QueueMe_0043d910::CleanPath(pfilename, pbasefilename, 0x104);
 
-            reinterpret_cast<fnv_0043d910::ModelLoaderQueueTexture*>(g_modelLoader)
+            reinterpret_cast<fnv_QueueMe_0043d910::ModelLoaderQueueTexture*>(g_modelLoader)
                 ->QueueModelFilePath(pbasefilename, this->IOTask_GetIOTaskPriority(), reinterpret_cast<QueuedFile*>(this));
         }
     }
@@ -18935,47 +19083,49 @@ void QueuedTreeModel::QueueTreeModelLoad()
 }
 
 // @fnv 0x0043da00
-// src: XBOX_PDB 0x0043da00
+// src: XBOX_RETAIL_PDB 0x0043da00
 // pdb: QueuedTreeModel::Run | ModelLoader.obj | retail, vtable slot, high
 // pdb locals: ptreeNode, tempMemContext
-void QueuedTreeModel::Run_0043da00()
+void QueuedTreeModel::QueuedTreeModel_Run()
 {
     BSTreeNode* ptreeNode;
     AutoMemHelper tempMemContext(0x1e, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp",
                                   0x476);
 
-    ptreeNode = fnv_0043da00::DAT_011d5c48->CreateTreeInstance(reinterpret_cast<int>(pRef), reinterpret_cast<int>(pTree));
-    reinterpret_cast<fnv_0043da00::ModelLoaderTreeOperations*>(fnv_0043da00::DAT_011d5c48)
+    ptreeNode = fnv_Run::g_pBSTreeManager->CreateTreeInstance(reinterpret_cast<int>(pRef), reinterpret_cast<int>(pTree));
+    reinterpret_cast<fnv_Run::ModelLoaderTreeOperations*>(fnv_Run::g_pBSTreeManager)
         ->BSTreeManager_AddBackgroundLoadedTree(reinterpret_cast<int>(pRef), ptreeNode);
 }
 
 // @fnv 0x0043f030
+// src: EXE 0x0043f030
 // pdb: QueuedHelmet::`scalar deleting destructor' | ModelLoader.obj | retail, vtable slot, high
-void* QueuedHelmet::FUN_0043f030(unsigned int flags)
+void* QueuedHelmet::ScalarDeletingDestructor_0043f030(unsigned int flags)
 {
-    FUN_0043f080();
+    DestroyLoaderManager();
 
     if (flags & 1)
-        fnv_0043f030::_Deallocate(this);
+        fnv_ScalarDeletingDestructor_0043f030::_Deallocate(this);
 
     return this;
 }
 
 // @fnv 0x0043f2b0
-// src: XBOX_PDB 0x0043f2b0
+// src: XBOX_RETAIL_PDB 0x0043f2b0
 // pdb: QueuedHelmet::Finish | ModelLoader.obj | retail, vtable slot, high
-void QueuedHelmet::Finish_0043f2b0()
+void QueuedHelmet::QueuedHelmet_Finish()
 {
     if (!reinterpret_cast<GO*>(reinterpret_cast<char*>(this) + 0x1c)->operator unsigned int() &&
-        !fnv_0043f2b0::BSTask_int64_GetTaskCanceled(reinterpret_cast<int*>(this)))
+        !fnv_Finish_0043f2b0::BSTask_int64_GetTaskCanceled(reinterpret_cast<int*>(this)))
     {
         reinterpret_cast<IOTask*>(this)->AddToPostProcessQueue();
     }
 
-    reinterpret_cast<fnv_0043f2b0::FUN_0043c610_shell*>(this)->RunVirtualMethod28();
+    reinterpret_cast<fnv_Finish_0043f2b0::Finish_Class_0043c610*>(this)->RunVirtualMethod28();
 }
 
 // @fnv 0x0043fb80
+// src: XBOX_DEBUG_PDB 0x0043fb80
 // pdb: QueuedHelmet::Attach | ModelLoader.obj | debug, object-file gap fill, medium
 // pdb locals: n
 void QueuedHelmet::ApplyQueuedModels()
@@ -18985,40 +19135,41 @@ void QueuedHelmet::ApplyQueuedModels()
     {
         if (spClonedHelmetNode[n].operator unsigned int() != 0)
         {
-            reinterpret_cast<fnv_0043fb80::BipedAnim*>(pBipedAnim)->AttachFaceGenModel(
+            reinterpret_cast<fnv_Attach_0043fb80::BipedAnim*>(pBipedAnim)->AttachFaceGenModel(
                 reinterpret_cast<BSFaceGenModel*>(spHelmetFaceGenModel[n].operator unsigned int()),
                 reinterpret_cast<NiNode*>(spClonedHelmetNode[n].operator unsigned int()),
                 static_cast<BIPED_OBJECT>(n));
         }
     }
 
-    reinterpret_cast<fnv_0043fb80::Standin0043fb50*>(g_modelLoader)->DispatchToVirtual(pRef);
+    reinterpret_cast<fnv_Attach_0043fb80::RemoveHelmetFromMap_Class*>(g_modelLoader)->DispatchToVirtual(pRef);
 }
 
 // @fnv 0x00440050
-// src: XBOX_PDB 0x00440050
+// src: XBOX_RETAIL_PDB 0x00440050
 // pdb: QueuedReference::QueueModels | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: ptesModel, tempMemContext, pobj, pdestruct
 void QueuedActor::QueuedReference_QueueModels()
 {
-    fnv_00440050::TESModelV* ptesModel;
+    fnv_QueueModels::TESModelV* ptesModel;
     AutoMemHelper tempMemContext(*(int*)((char*)this + 0x18), true,
                                  "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0x752);
-    void* pobj = ((fnv_00440050::FUN_007af430_shell*)*(void**)((char*)this + 0x28))->BGSSaveFormBuffer_GetForm();
-    ptesModel = ((fnv_00440050::FUN_00571630_shell*)*(void**)((char*)this + 0x28))->FUN_00571630();
+    void* pobj = ((fnv_QueueModels::BGSSaveFormBuffer_GetForm_Class*)*(void**)((char*)this + 0x28))->BGSSaveFormBuffer_GetForm();
+    ptesModel = ((fnv_QueueModels::GetTESModel_Class*)*(void**)((char*)this + 0x28))->GetTESModel();
     if (!ptesModel || !*ptesModel->GetModelFileName())
         return;
-    ((fnv_00440050::FUN_00444dc0_shell*)g_modelLoader)
+    ((fnv_QueueModels::QueueBoundObject_Class_00444dc0*)g_modelLoader)
         ->ModelLoader_QueueBoundObject(pobj, (char*)this + 0x2c, ((IOTask*)this)->IOTask_GetIOTaskPriority(), this,
                               *(void**)((char*)this + 0x28));
-    if (!*(fnv_00440050::Flt*)((char*)this + 0x2c))
-        ((fnv_00440050::FUN_004472a0_shell*)g_modelLoader)->ModelLoader_FindModel(ptesModel->GetModelFileName(), (char*)this + 0x30);
-    fnv_00440050::FUN_00477640_shell* pdestruct = fnv_00440050::BGSDestructibleObjectForm_GetDestructionForm(pobj);
+    if (!*(fnv_QueueModels::Flt*)((char*)this + 0x2c))
+        ((fnv_QueueModels::FindModel_Class*)g_modelLoader)->ModelLoader_FindModel(ptesModel->GetModelFileName(), (char*)this + 0x30);
+    fnv_QueueModels::BGSDestructibleObjectForm_View* pdestruct = fnv_QueueModels::BGSDestructibleObjectForm_GetDestructionForm(pobj);
     if (pdestruct)
         pdestruct->QueueFiles(pobj, ((IOTask*)this)->IOTask_GetIOTaskPriority(), this);
 }
 
 // @fnv 0x00441e40
+// src: XBOX_RETAIL_PDB 0x00441e40
 // pdb: QueuedFileLoad::Run | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: pfile, tempMemContext
 void QueuedFileLoad::Run()
@@ -19026,13 +19177,13 @@ void QueuedFileLoad::Run()
     BSFile* pfile;
     AutoMemHelper tempMemContext(*(int*)((char*)this + 0x18), true,
                                  "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0x976);
-    *(NiPointer<fnv_00441e40::LoadedFile>*)spLoadedFile =
-        ((fnv_00441e40::FUN_004483a0_t*)g_modelLoader)->GetHolderValue(((fnv_00441e40::Proc_S*)this)->GetNext());
-    if (*(fnv_00441e40::Flt*)spLoadedFile)
+    *(NiPointer<fnv_Run_00441e40::LoadedFile>*)spLoadedFile =
+        ((fnv_Run_00441e40::GetLoadedFileFromMap_Class_004483a0*)g_modelLoader)->GetHolderValue(((fnv_Run_00441e40::Proc_S*)this)->GetNext());
+    if (*(fnv_Run_00441e40::Flt*)spLoadedFile)
         return;
-    pfile = GetFile(fnv_00441e40::ModelLoader_GetArchiveTypeIndexForIOFileIndex(m_iLoadPriority), 0xffff);
+    pfile = GetFile(fnv_Run_00441e40::ModelLoader_GetArchiveTypeIndexForIOFileIndex(m_iLoadPriority), 0xffff);
     if (pfile)
-        *(NiPointer<fnv_00441e40::LoadedFile>*)spLoadedFile = (fnv_00441e40::LoadedFile*)new fnv_00441e40::LoadedFile(((fnv_00441e40::Proc_S*)this)->GetNext(), pfile);
+        *(NiPointer<fnv_Run_00441e40::LoadedFile>*)spLoadedFile = (fnv_Run_00441e40::LoadedFile*)new fnv_Run_00441e40::LoadedFile(((fnv_Run_00441e40::Proc_S*)this)->GetNext(), pfile);
     else
-        fnv_00441e40::_FNV_Warning("MODELS: Could not get file for %s.", ((fnv_00441e40::Proc_S*)this)->GetNext());
+        fnv_Run_00441e40::_FNV_Warning("MODELS: Could not get file for %s.", ((fnv_Run_00441e40::Proc_S*)this)->GetNext());
 }

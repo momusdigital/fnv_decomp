@@ -7,6 +7,6 @@
 extern NiFixedString EmptyFS;
 
 extern void* NiPSysModifierCtlr_vtable[];
-extern void* DAT_012027c8;
+extern void* NiPSysModifierCtlr_ms_RTTI;
 
 #endif

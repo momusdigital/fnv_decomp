@@ -27,8 +27,8 @@ struct Lst
 };
 int __fastcall NiD3D10ShaderProgramFactory_GetFirstProgramDirectory(Lst* l, int, Nd** pos);
 void NiD3DShaderProgramFactory__SDMInit();
-extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
-void __cdecl UpdateFields_00e93e00();
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
+void __cdecl DestroyShaderProgramFactory_00e93e00();
 struct P03MM
 {
     void* __thiscall Allocate(unsigned int size);
@@ -36,12 +36,12 @@ struct P03MM
 extern P03MM g_memoryManager;
 extern "C" void* __cdecl _NiMalloc(unsigned int size);
 extern "C" void* __cdecl _fnv_zlib_memset(void* dst, int value, unsigned int size);
-extern int DAT_010f0eb0;
-extern int DAT_010f0f50;
+extern int NiTMapBase_V_NiTPointerAllocator_I_vtable_010f0eb0;
+extern int NiTStringPointerMap_PAVNiD3DShaderProgramCreator_vtable;
 void CreateCreatorMap();
 
 #include "../../../../include/RecursiveSpinLock.h"
-extern RecursiveSpinLock g_011c5f80;
+extern RecursiveSpinLock ms_kPoolState_011c5f80;
 template <class T> struct PoolAllocatorBase
 {
     struct LinkedListEntry
@@ -51,22 +51,22 @@ template <class T> struct PoolAllocatorBase
     };
     static LinkedListEntry* ms_pFreeList;
 };
-struct FUN_0045cee0_shell
+struct NiTPointerAllocator_unsigned_int
 {
     void __thiscall NiTPointerAllocator_unsigned_int_Deallocate(void*);
 };
 // @fnv 0x0045cee0
-// src: XBOX_PDB 0x0045cee0
+// src: XBOX_RETAIL_PDB 0x0045cee0
 // pdb: NiTPointerAllocator<unsigned int>::Deallocate | TES.obj | retail, call graph (shared callers), medium
 // pdb params: pkDel
 // pdb locals: pDel
-void __thiscall FUN_0045cee0_shell::NiTPointerAllocator_unsigned_int_Deallocate(void* pkItem)
+void __thiscall NiTPointerAllocator_unsigned_int::NiTPointerAllocator_unsigned_int_Deallocate(void* pkItem)
 {
-    g_011c5f80.Lock(0);
+    ms_kPoolState_011c5f80.Lock(0);
     PoolAllocatorBase<unsigned int>::LinkedListEntry* pkNode =
         (PoolAllocatorBase<unsigned int>::LinkedListEntry*)pkItem;
     pkNode->m_iData = 0;
     pkNode->m_pkNext = PoolAllocatorBase<unsigned int>::ms_pFreeList;
     PoolAllocatorBase<unsigned int>::ms_pFreeList = pkNode;
-    g_011c5f80.Unlock();
+    ms_kPoolState_011c5f80.Unlock();
 }

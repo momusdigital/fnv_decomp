@@ -13,18 +13,18 @@
 
 
 // Canonical placeholder for the runtime copy routine at 0x00ec7230 (_memmove is 0x00ec44d0).
-void* __cdecl FUN_00ec7230(void*, const void*, unsigned int);
+void* __cdecl CopyMemoryBlock(void*, const void*, unsigned int);
 extern "C" void* __cdecl bsearch(const void*, const void*, unsigned int, unsigned int, BSSimpleArrayCompare);
 
-extern unsigned int DAT_0106c264;
-extern unsigned int DAT_0106f798;
-extern unsigned int DAT_01073e50;
+extern unsigned int BSSimpleArray_PAV_AStarNode_PBVNavMeshInfo_vtable;
+extern unsigned int BSSimpleArray_PAVTile_vtable;
+extern unsigned int BSSimpleArray_UEffectItemData_vtable;
 class BSSimpleArrayPacketEffect
 {
   public:
-    void FUN_007883b0(unsigned int, bool);
+    void RecordRequestedSize_Class(unsigned int, bool);
 };
-extern unsigned int DAT_0109504c;
+extern unsigned int BSSimpleArray_PAUsPrintData_DebugText_vtable;
 class BSSimpleArrayPacketDebug
 {
   public:
@@ -40,12 +40,12 @@ class PacketNodeRecord
 class BSSimpleArrayPacketNode
 {
   public:
-    void FUN_006d0510(unsigned int);
+    void DeleteArrayElementObject(unsigned int);
 };
 class BSSimpleArrayPacketReserve
 {
   public:
-    unsigned int FUN_00761540();
+    unsigned int ReserveIndex();
 };
 
 #include <stddef.h>

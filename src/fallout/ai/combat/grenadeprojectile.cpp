@@ -20,6 +20,7 @@ bool GrenadeProjectile::IsProximityTriggered()
 
 // Constructs the object via the base constructor with abFlag, clears bFlag150, and sets the form type to 0x3e.
 // @fnv 0x009b3fa0
+// src: XBOX_DEBUG_PDB 0x009b3fa0
 // pdb: GrenadeProjectile::GrenadeProjectile | GrenadeProjectile.obj | debug, call graph, medium
 // pdb params: abAdd
 GrenadeProjectile::GrenadeProjectile(bool abFlag) : Projectile(abFlag)
@@ -28,9 +29,9 @@ GrenadeProjectile::GrenadeProjectile(bool abFlag) : Projectile(abFlag)
     SetFormType(0x3e);
 }
 
-// Calls FUN_009c43e0 with the given arguments, then invokes HandleTracer, returning the result of the first call.
+// Calls TurnOff with the given arguments, then invokes HandleTracer, returning the result of the first call.
 // @fnv 0x009b4700
-// src: COMMUNITY 0x009b4700
+// src: XBOX_RETAIL_PDB 0x009b4700
 // pdb: GrenadeProjectile::TurnOff | GrenadeProjectile.obj | retail, upstream name already matches, high
 // pdb params: apActionActor, abSilent
 // pdb locals: bsuccess
@@ -43,7 +44,7 @@ bool GrenadeProjectile::TurnOff(int apActionActor, bool abSilent)
 
 extern double _gModifierZero;
 // @fnv 0x009b4c70
-// src: COMMUNITY 0x009b4c70
+// src: XBOX_RETAIL_PDB 0x009b4c70
 // pdb: GrenadeProjectile::ReportHavokDeactivation | GrenadeProjectile.obj | retail, upstream name already matches, high
 void GrenadeProjectile::ReportHavokDeactivation()
 {
@@ -56,12 +57,12 @@ void GrenadeProjectile::ReportHavokDeactivation()
 }
 
 // @fnv 0x009b4d10
-// src: COMMUNITY 0x009b4d10
+// src: XBOX_RETAIL_PDB 0x009b4d10
 // pdb: GrenadeProjectile::Revert | GrenadeProjectile.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void __thiscall GrenadeProjectile::RevertBGS_009b4d10(BGSLoadFormBuffer* apLoadGameBuffer)
+void __thiscall GrenadeProjectile::GrenadeProjectile_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::RevertBGS_009c58e0(apLoadGameBuffer);
+    Projectile::Projectile_Revert(apLoadGameBuffer);
     bFlag150 = 0;
 }
 
@@ -75,6 +76,7 @@ extern TESObjectREFR* __cdecl GetReferenceFromNiAVObject(NiAVObject*);
 
 // If a1 is set and its object resolves, gets the reference and its source file list, then calls virtual slot 203 with them.
 // @fnv 0x009b4bf0
+// src: XBOX_RETAIL_PDB 0x009b4bf0
 // pdb: GrenadeProjectile::ReportCollision | GrenadeProjectile.obj | retail, object-file run extension, high
 // pdb params: arEvent
 // pdb locals: pbodyA, pcolA, ikey, prefA, contactNormal, pcollidable, prefB, pavA, contactPoint, pavB, pcollidee, pbodyB, pcolB
@@ -99,14 +101,16 @@ void GrenadeProjectile::DispatchReferenceSourceFiles(ObjHelper* pObjHelper, void
 
 // Enables or disables the node returned by GetNiNode based on whether flag 0x200 is set.
 // @fnv 0x009b46c0
+// src: XBOX_RETAIL_PDB 0x009b46c0
 // pdb: GrenadeProjectile::Process3D | GrenadeProjectile.obj | retail, vtable slot, high
 void GrenadeProjectile::SetLightEnabled()
 {
-    TESObjectREFR_SetLight_005726e0(GetNiNode(), !Projectile_IsFlagSet(0x200));
+    SetLight(GetNiNode(), !Projectile_IsFlagSet(0x200));
 }
 
 // Constructs the base object, clears bFlag150, and sets the form type to 0x3e.
 // @fnv 0x009b4020
+// src: XBOX_DEBUG_PDB 0x009b4020
 // pdb: GrenadeProjectile::GrenadeProjectile | GrenadeProjectile.obj | debug, object-file gap fill, medium
 // pdb params: apProjectileBase, apShooter, apFromWeapon, aOrigin, afZAngle, afXAngle
 GrenadeProjectile::GrenadeProjectile(void* a1, void* a2, void* a3, NiPoint3 aPoint, float a5, float a6)
@@ -119,20 +123,20 @@ GrenadeProjectile::GrenadeProjectile(void* a1, void* a2, void* a3, NiPoint3 aPoi
 struct hkVector4;
 // The shared header does not declare the game's out-of-line scene-object accessor.
 NiAVObject* __fastcall GetCollisionSceneObject(bhkCollisionObject*);
-struct FUN_00624020_Class
+struct GetLastNode_Class
 {
-    FUN_00624020_Class* GetLastNode();
+    GetLastNode_Class* GetLastNode();
 };
 struct GPCdBody
 {
-    void* _ref_006815c0();
+    void* GetItem_ref_006815c0();
 };
 void* __cdecl hkpGetRigidBody(const void*);
 NiPoint3& __cdecl SetNiPoint3FromHkVector4(NiPoint3&, const hkVector4&);
 struct GPContact
 {
-    FUN_00624020_Class* pBodyA;
-    FUN_00624020_Class* pBodyB;
+    GetLastNode_Class* pBodyA;
+    GetLastNode_Class* pBodyB;
     int pad08, pad0c;
     GPCdBody* pPoint;
     int pad14, pad18, pad1c;
@@ -281,6 +285,7 @@ struct GPRefVt
 };
 // Resolves the reference behind each contact body, picks the hit target and position/normal, calls HandleHit, and flags the contact when both bodies are present.
 // @fnv 0x009b4950
+// src: XBOX_RETAIL_PDB 0x009b4950
 // pdb: GrenadeProjectile::ReportCollision | GrenadeProjectile.obj | retail, object-file run extension, high
 // pdb params: arEvent
 // pdb locals: pbodyA, pcolA, ikey, prefA, contactNormal, pcollidable, prefB, pavA, contactPoint, pavB, pcollidee, pbodyB, pcolB
@@ -302,7 +307,7 @@ void GrenadeProjectile::HandleContactHit(GPContact* arEvent)
     if (pRefA_ && ((GPRefVt*)pRefA_)->Unk_89b())
     {
         kPTarget = pRefB;
-        SetNiPoint3FromHkVector4(kPos, *(const hkVector4*)arEvent->pPoint->_ref_006815c0());
+        SetNiPoint3FromHkVector4(kPos, *(const hkVector4*)arEvent->pPoint->GetItem_ref_006815c0());
         SetNiPoint3FromHkVector4(_kNormal, *(const hkVector4*)((TESForm*)arEvent->pPoint)->GetSourceFiles());
         ((NiColor*)&_kNormal)->operator*=(-1.0f);
         iShapeKey = (int)arEvent->pBodyB->GetLastNode();
@@ -324,6 +329,7 @@ void GrenadeProjectile::HandleContactHit(GPContact* arEvent)
 
 // Sets projectile flags based on the 0x400 test and owner cell checks, then calls FinishSetup.
 // @fnv 0x009b40d0
+// src: XBOX_DEBUG_PDB 0x009b40d0
 // pdb: GrenadeProjectile::Initialize | GrenadeProjectile.obj | debug, object-file gap fill, medium
 void GrenadeProjectile::InitProjectileFlags()
 {
@@ -339,7 +345,7 @@ void GrenadeProjectile::InitProjectileFlags()
     }
 
     SetProjFlag(0x2000,
-                (GetProjectileBase()->GetHasExplosion() && !GetProjectileBase()->FUN_00975300() && !GetProjectileBase()->GetHasExplosionDetonates_005de080()) ? true : false);
+                (GetProjectileBase()->GetHasExplosion() && !GetProjectileBase()->BGSProjectile_GetHasExplosionAltTrigger() && !GetProjectileBase()->BGSProjectile_GetHasExplosionDetonates()) ? true : false);
     SetProjFlag(0x8000, true);
     SetProjFlag(0x40000, true);
     FinishSetup();
@@ -786,9 +792,9 @@ struct Ref
 
     bool TESForm_GetDisabledOrDeleted();
 
-    bool FUN_00477ba0();
+    bool IsDisabled_00477ba0();
 
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
 
     unsigned short GetShortAtOffset1C0();
 
@@ -826,11 +832,11 @@ struct HitList
 
     HitList* next;
 
-    bool FUN_008256d0();
+    bool IsEmpty_Class_008256d0();
 
-    Hit** FUN_006815c0();
+    Hit** GetItem_Class_006815c0();
 
-    HitList* FUN_00726070();
+    HitList* BSstrcat_00726070();
 };
 
 struct ContactHelper
@@ -890,26 +896,26 @@ struct EventStatus
 
     bool GetHasExplosion();
 
-    bool FUN_00975300();
+    bool BGSProjectile_GetHasExplosionAltTrigger();
 
-    bool GetHasExplosionDetonates_005de080();
+    bool BGSProjectile_GetHasExplosionDetonates();
 };
 
-extern Ref* DAT_011dea3c;
+extern Ref* g_thePlayer_011dea3c_2;
 
-extern Ref* DAT_011f21e8;
+extern Ref* xpSpecialA;
 
-extern Ref* DAT_011f21ec;
+extern Ref* xpSpecialB;
 
-extern float DAT_0102918c;
+extern float kFloat_8_0102918c;
 
-extern double DAT_01012060;
+extern double _gModifierZero_01012060;
 
 struct TargetSettings
 {
     bool VATS_IsInVats();
 };
-extern TargetSettings DAT_011f2250;
+extern TargetSettings actorVats_011f2250;
 
 extern void __cdecl FalloutAudio_MysteriousStrangerKillsTarget();
 
@@ -920,7 +926,7 @@ struct FormID
     Ref* TESDataHandler_GetWorldSpaceList();
 };
 
-extern LoadedProjectile* __cdecl FUN_009b4d90();
+extern LoadedProjectile* __cdecl ConstructHitData_Class();
 
 extern void __cdecl InitFromObjects(Ref*, int, Ref*, int, Ref*);
 
@@ -1005,7 +1011,7 @@ struct ImpactProjectile : Ref
 
     Ref* Sky_GetMode();
 
-    EventStatus* FUN_004181e0();
+    EventStatus* Actor_GetActorBase();
 
     void NotifyActorIfEligible(Ref*, int);
 
@@ -1018,6 +1024,7 @@ struct ImpactProjectile : Ref
 
 // Iterates the hit list, applies impact effects to each hit's target, and marks the projectile as impacted.
 // @fnv 0x009c1b70
+// src: XBOX_RETAIL_PDB 0x009c1b70
 // pdb: Projectile::ProcessImpacts | Projectile.obj | retail, vtable slot, high
 // pdb locals: btargetWasAlive, bprocessed, tempAutoEvent, impactList, b3dSwitched, pdata, pcollidee, pobj3D, pshooterActor, pbody, fextraDamage, fdamage, spdata, ptargetActor, ptargetCollidable
 bool ImpactProjectile::ProcessHits()
@@ -1027,23 +1034,23 @@ bool ImpactProjectile::ProcessHits()
 
     bool inverse = false;
 
-    if (!impacted90 && !list88.FUN_008256d0())
+    if (!impacted90 && !list88.IsEmpty_Class_008256d0())
     {
 
         HitList* node = &list88;
 
-        while (node && !node->FUN_008256d0())
+        while (node && !node->IsEmpty_Class_008256d0())
         {
 
-            Hit* hit = *node->FUN_006815c0();
+            Hit* hit = *node->GetItem_Class_006815c0();
 
-            node = node->FUN_00726070();
+            node = node->BSstrcat_00726070();
 
             bool aChanged = false;
 
             Ref* aTarget = hit->reference;
 
-            if (aTarget && GetFieldDC() > DAT_01012060 && hit->valid29)
+            if (aTarget && GetFieldDC() > _gModifierZero_01012060 && hit->valid29)
             {
 
                 int oldState = hit->reference->TESObjectREFR_Get3D();
@@ -1070,7 +1077,7 @@ bool ImpactProjectile::ProcessHits()
 
                     float jump = 0.0f;
 
-                    if (attacker && attacker->IsValidTarget() && DAT_011f2250.VATS_IsInVats() && Sky_GetMode())
+                    if (attacker && attacker->IsValidTarget() && actorVats_011f2250.VATS_IsInVats() && Sky_GetMode())
 
                         jump = (float)Sky_GetMode()->GetShortAtOffset1C0();
 
@@ -1094,29 +1101,29 @@ bool ImpactProjectile::ProcessHits()
                         hit->reference->ApplyTime(delay, 0);
                     }
 
-                    if (aTarget->FUN_00477ba0() && Projectile_GetShooter() == DAT_011dea3c)
+                    if (aTarget->IsDisabled_00477ba0() && Projectile_GetShooter() == g_thePlayer_011dea3c_2)
 
-                        DAT_011dea3c->SetEffectValue(10, DAT_0102918c, 0);
+                        g_thePlayer_011dea3c_2->SetEffectValue(10, kFloat_8_0102918c, 0);
                 }
 
                 if (oldState != aTarget->TESObjectREFR_Get3D())
                     aChanged = true;
             }
 
-            if (!aTarget || !(aTarget->FUN_0044ddc0() & 0x20))
+            if (!aTarget || !(aTarget->GetFlags_0044ddc0_2() & 0x20))
             {
 
-                if (!FUN_004181e0()->GetHasExplosion() || FUN_004181e0()->FUN_00975300() || FUN_004181e0()->GetHasExplosionDetonates_005de080())
+                if (!Actor_GetActorBase()->GetHasExplosion() || Actor_GetActorBase()->BGSProjectile_GetHasExplosionAltTrigger() || Actor_GetActorBase()->BGSProjectile_GetHasExplosionDetonates())
                 {
 
                     if (!aChanged)
                     {
 
-                        if (DAT_011f21e8 && DAT_011f21e8 == Projectile_GetShooter() && aTarget && aTarget->IsActor())
+                        if (xpSpecialA && xpSpecialA == Projectile_GetShooter() && aTarget && aTarget->IsActor())
 
                             FalloutAudio_MysteriousStrangerKillsTarget();
 
-                        if (DAT_011f21ec && DAT_011f21ec == Projectile_GetShooter() && aTarget && aTarget->IsActor() &&
+                        if (xpSpecialB && xpSpecialB == Projectile_GetShooter() && aTarget && aTarget->IsActor() &&
                             aTarget->CheckFlag(0) && inverse)
 
                             FalloutAudio_MysteriousStrangerKillsTarget();

@@ -8,6 +8,7 @@
 #include "../../../../include/StrArr.h"
 // Loads the modifier's base data, then four fields and, for stream version above 16, one more field from the stream.
 // @fnv 0x00c2a530
+// src: XBOX_RETAIL_PDB 0x00c2a530
 // pdb: NiPSysGrowFadeModifier::LoadBinary | NiPSysGrowFadeModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysGrowFadeModifier::LoadBinary(NiStream& kStream)
@@ -21,45 +22,46 @@ void NiPSysGrowFadeModifier::LoadBinary(NiStream& kStream)
         NiBinaryStreamLoad(*kStream.m_pkIstr, &m_fBaseScale);
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_012026f8;
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 g_kNiPSysGrowFadeModifierRTTI;
 
 // @fnv 0x00c2a360
 // src: COMMUNITY 0x00c2a360
-GlobalObjectO2_00a7b610* __cdecl NiPSysGrowFadeModifier_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl NiPSysGrowFadeModifier_GetRTTI()
 {
-    return &g_012026f8;
+    return &g_kNiPSysGrowFadeModifierRTTI;
 }
 
-void __cdecl FUN_00c31750();
+void __cdecl DestroyPSysModifier();
 void __cdecl operator delete(void*, unsigned int);
-struct FUN_00c2a370_shell : NiPSysGrowFadeModifier
+struct NiRefObject_View : NiPSysGrowFadeModifier
 {
-    FUN_00c2a370_shell* FUN_00c2a370(unsigned int flags);
+    NiRefObject_View* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00c31750, then deletes this with operator delete when flags has bit 0 set, and returns this.
+// Calls DestroyPSysModifier, then deletes this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c2a370
-FUN_00c2a370_shell* FUN_00c2a370_shell::FUN_00c2a370(unsigned int flags)
+// src: EXE 0x00c2a370
+NiRefObject_View* NiRefObject_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c31750();
+    DestroyPSysModifier();
     if (flags & 1)
         operator delete(this, 0x2c);
     return this;
 }
 
-struct FUN_00c2a2f0_shell : NiPSysGrowFadeModifier
+struct IsEqual_Class : NiPSysGrowFadeModifier
 {
     bool NiPSysGrowFadeModifier_IsEqual(NiObject* pkObject);
 };
 
 // @fnv 0x00c2a2f0
-// src: XBOX_PDB 0x00c2a2f0
+// src: XBOX_RETAIL_PDB 0x00c2a2f0
 // pdb: NiPSysGrowFadeModifier::IsEqual | NiPSysGrowFadeModifier.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool FUN_00c2a2f0_shell::NiPSysGrowFadeModifier_IsEqual(NiObject* pkObject)
+bool IsEqual_Class::NiPSysGrowFadeModifier_IsEqual(NiObject* pkObject)
 {
-    FUN_00c2a2f0_shell* pkDest = (FUN_00c2a2f0_shell*)pkObject;
+    IsEqual_Class* pkDest = (IsEqual_Class*)pkObject;
     if (NiPSysModifier::IsEqual(pkObject) && m_fGrowTime == pkDest->m_fGrowTime &&
         m_usGrowGeneration == pkDest->m_usGrowGeneration && m_fFadeTime == pkDest->m_fFadeTime &&
         m_fBaseScale == pkDest->m_fBaseScale && m_usFadeGeneration == pkDest->m_usFadeGeneration)
@@ -67,9 +69,9 @@ bool FUN_00c2a2f0_shell::NiPSysGrowFadeModifier_IsEqual(NiObject* pkObject)
     return false;
 }
 
-extern float DAT_010c09c0;
+extern float kFloat_0p0001;
 
-struct ParticleInfo_00c2a390
+struct ComputeParticleScales_ParticleInfo
 {
     float unk00;
     float unk04;
@@ -80,7 +82,7 @@ struct ParticleInfo_00c2a390
     unsigned short generation;
     unsigned short unk1a;
 };
-struct ParticleData_00c2a390
+struct ComputeParticleScales_ParticleData
 {
     unsigned int unk00, unk04, unk08, unk0c;
     unsigned int unk10, unk14, unk18, unk1c;
@@ -91,11 +93,11 @@ struct ParticleData_00c2a390
     unsigned short maxCount;
     float* scales;
     unsigned int unk58, unk5c, unk60, unk64, unk68, unk6c;
-    ParticleInfo_00c2a390* particles;
+    ComputeParticleScales_ParticleInfo* particles;
 };
-struct FUN_00c2a390_shell : NiPSysGrowFadeModifier
+struct ComputeParticleScales_Class : NiPSysGrowFadeModifier
 {
-    void ComputeParticleScales(unsigned int, ParticleData_00c2a390*);
+    void ComputeParticleScales(unsigned int, ComputeParticleScales_ParticleData*);
 };
 
 // For each active particle, computes a fade/grow ratio from age and lifespan and writes the clamped scale into data->scales.
@@ -103,12 +105,12 @@ struct FUN_00c2a390_shell : NiPSysGrowFadeModifier
 // pdb: NiPSysGrowFadeModifier::Update | NiPSysGrowFadeModifier.obj | debug, object-file run extension, low
 // pdb params: fTime, pkData
 // pdb locals: finvBaseScale, us, pkCurrentParticle, fTimeLeft, fFade, fScale, fGrow
-void FUN_00c2a390_shell::ComputeParticleScales(unsigned int, ParticleData_00c2a390* data)
+void ComputeParticleScales_Class::ComputeParticleScales(unsigned int, ComputeParticleScales_ParticleData* data)
 {
     float scaleRange = 1.0f - m_fBaseScale;
     for (unsigned short i = 0; i < data->activeCount; ++i)
     {
-        const ParticleInfo_00c2a390& particle = data->particles[i];
+        const ComputeParticleScales_ParticleInfo& particle = data->particles[i];
         float fade = 1.0f;
         if (particle.generation == m_usGrowGeneration && particle.age < m_fGrowTime && m_fGrowTime != 0.0f)
         {
@@ -123,9 +125,9 @@ void FUN_00c2a390_shell::ComputeParticleScales(unsigned int, ParticleData_00c2a3
         }
         float ratio = grow > fade ? fade : grow;
         float scale = ratio * scaleRange + m_fBaseScale;
-        if (scale < DAT_010c09c0)
+        if (scale < kFloat_0p0001)
         {
-            scale = DAT_010c09c0;
+            scale = kFloat_0p0001;
         }
         data->scales[i] = scale;
     }
@@ -137,16 +139,17 @@ template <class T> inline void NiBinaryStreamSave(NiBinaryStream& stream, T* val
     stream.m_uiAbsoluteCurrentPos += stream.m_pfnWrite(&stream, value, sizeof(T), &size, 1);
 }
 
-struct FUN_00c2a610_cls : NiPSysGrowFadeModifier
+struct NiPSysGrowFadeModifier_View : NiPSysGrowFadeModifier
 {
     void LoadGrowFadeModifier(NiStream& kStream);
 };
 
 // Saves the base modifier and the five grow/fade fields to the output stream.
 // @fnv 0x00c2a610
+// src: XBOX_RETAIL_PDB 0x00c2a610
 // pdb: NiPSysGrowFadeModifier::SaveBinary | NiPSysGrowFadeModifier.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void FUN_00c2a610_cls::LoadGrowFadeModifier(NiStream& kStream)
+void NiPSysGrowFadeModifier_View::LoadGrowFadeModifier(NiStream& kStream)
 {
     NiPSysModifier::SaveBinary(kStream);
     NiBinaryStreamSave(*kStream.m_pkOstr, &m_fGrowTime);
@@ -156,8 +159,8 @@ void FUN_00c2a610_cls::LoadGrowFadeModifier(NiStream& kStream)
     NiBinaryStreamSave(*kStream.m_pkOstr, &m_fBaseScale);
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_012026f8;
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 g_kNiPSysGrowFadeModifierRTTI;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(char* pcText);
 char* __cdecl NiGetViewerString_00a7d550(const char* pcName, float fValue);
 char* __cdecl NiGetViewerString_00a7d490(const char* pcPrefix, unsigned short usValue);
@@ -174,17 +177,18 @@ struct NiPSysModifierViewerStrings : NiPSysModifier
 {
     void GetViewerStrings(StrArr* pkStrings);
 };
-struct FUN_00c2a6e0_shell : NiPSysGrowFadeModifier
+struct GetViewerStrings_Class : NiPSysGrowFadeModifier
 {
     void AppendGrowFadeModifierStrings(StrArr* pkStrings);
 };
 // @fnv 0x00c2a6e0
+// src: XBOX_RETAIL_PDB 0x00c2a6e0
 // pdb: NiPSysGrowFadeModifier::GetViewerStrings | NiPSysGrowFadeModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void FUN_00c2a6e0_shell::AppendGrowFadeModifierStrings(StrArr* pkStrings)
+void GetViewerStrings_Class::AppendGrowFadeModifierStrings(StrArr* pkStrings)
 {
     ((NiPSysModifierViewerStrings*)this)->GetViewerStrings(pkStrings);
-    char* pcString = NiViewerStrings_NiGetViewerString_Title(*(char**)&g_012026f8);
+    char* pcString = NiViewerStrings_NiGetViewerString_Title(*(char**)&g_kNiPSysGrowFadeModifierRTTI);
     pkStrings->AppendReference(pcString);
     pcString = NiGetViewerString_00a7d550("Grow Time", m_fGrowTime);
     pkStrings->AppendReference(pcString);
@@ -224,7 +228,7 @@ class A4b0Cls : public NiPSysModifier
 };
 // Allocates an A4b0Cls, copies the base modifier and grow/fade fields, and returns it.
 // @fnv 0x00c2a4b0
-// src: XBOX_PDB 0x00c2a4b0
+// src: XBOX_RETAIL_PDB 0x00c2a4b0
 // pdb: NiPSysGrowFadeModifier::CreateClone | NiPSysGrowFadeModifier.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject

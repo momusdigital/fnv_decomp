@@ -7,16 +7,16 @@
 // src/gamebryo2.2/corelibs/niparticle/nipsysgravitystrengthctlr.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysgravitystrengthctlr.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern "C" void* g_01202700;
+extern "C" void* g_kNiPSysGravityStrengthCtlrRTTI;
 
 // @fnv 0x00c2a8a0
 // src: COMMUNITY 0x00c2a8a0
 void* __cdecl NiPSysGravityStrengthCtlr_GetRTTI()
 {
-    return &g_01202700;
+    return &g_kNiPSysGravityStrengthCtlrRTTI;
 }
 
-extern NiRTTI g_01202548;
+extern NiRTTI g_kNiPSysGravityModifierRTTI;
 inline bool NiObject::IsKindOfType(const NiRTTI* pkRTTI) const
 {
     const NiRTTI* pkMy = GetRTTI();
@@ -30,9 +30,9 @@ inline bool NiObject::IsKindOfType(const NiRTTI* pkRTTI) const
     } while (pkMy);
     return false;
 }
-struct B00c1bff0
+struct NiPSysEmitterCtlr_View
 {
-    void* FUN_00c1b0f0(void*);
+    void* GetModifier_00c1b0f0(void*);
 };
 struct BaseStandIn
 {
@@ -46,7 +46,7 @@ struct NiPSysGravityStrengthCtlr : BaseStandIn
     bool InterpTargetIsCorrectType(NiObjectNET*);
 };
 // @fnv 0x00c2a910
-// src: XBOX_PDB 0x00c2a910
+// src: XBOX_RETAIL_PDB 0x00c2a910
 // pdb: NiPSysGravityStrengthCtlr::InterpTargetIsCorrectType | NiPSysGravityStrengthCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkTarget
 // pdb locals: pkModifier
@@ -54,35 +54,35 @@ bool NiPSysGravityStrengthCtlr::InterpTargetIsCorrectType(NiObjectNET* pkTarget)
 {
     if (!BaseStandIn::IsTargetParticleSystem(pkTarget))
         return false;
-    NiPSysModifier* pkModifier = (NiPSysModifier*)((B00c1bff0*)pkTarget)->FUN_00c1b0f0((void*)&m_p38);
+    NiPSysModifier* pkModifier = (NiPSysModifier*)((NiPSysEmitterCtlr_View*)pkTarget)->GetModifier_00c1b0f0((void*)&m_p38);
     if (!pkModifier)
         return false;
-    return pkModifier->IsKindOfType(&g_01202548);
+    return pkModifier->IsKindOfType(&g_kNiPSysGravityModifierRTTI);
 }
 
-namespace fnv_00c2a960 {
+namespace fnv_ScalarDeletingDestructor {
 void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr*);
-char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_00a7d330(void*);
 struct NiPSysGravityStrengthCtlr
 {
-    void GetViewerStrings_00c2a960(StrArr*);
+    void ScalarDeletingDestructor(StrArr*);
 };
-// Appends the string returned by _FUN_00a7d330(g_01202700) to pkStrings, growing the array if it is full.
+// Appends the string returned by NiGetViewerString_00a7d330(g_kNiPSysGravityStrengthCtlrRTTI) to pkStrings, growing the array if it is full.
 // @fnv 0x00c2a960
-// src: XBOX_PDB 0x00c2a960
+// src: EXE 0x00c2a960
 // pdb: NiPSysGravityStrengthCtlr::GetViewerStrings | NiPSysGravityStrengthCtlr.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPSysGravityStrengthCtlr::GetTargetFloatValue
 // pdb params: pkStrings
-void NiPSysGravityStrengthCtlr::GetViewerStrings_00c2a960(StrArr* pkStrings)
+void NiPSysGravityStrengthCtlr::ScalarDeletingDestructor(StrArr* pkStrings)
 {
     NiPSysModifierFloatCtlr_GetViewerStrings(pkStrings);
-    char* pStr = _FUN_00a7d330(g_01202700);
+    char* pStr = NiGetViewerString_00a7d330(g_kNiPSysGravityStrengthCtlrRTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
     pkStrings->SetAt(uiSize, pStr);
 }
-}  // namespace fnv_00c2a960
+}  // namespace fnv_ScalarDeletingDestructor
 
 class C2A8C0CloningProcess;
 
@@ -123,7 +123,7 @@ class C2A8C0Object : public C2A8C0Base
 };
 
 // @fnv 0x00c2a8c0
-// src: XBOX_PDB 0x00c2a8c0
+// src: XBOX_RETAIL_PDB 0x00c2a8c0
 // pdb: NiPSysGravityStrengthCtlr::CreateClone | NiPSysGravityStrengthCtlr.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject

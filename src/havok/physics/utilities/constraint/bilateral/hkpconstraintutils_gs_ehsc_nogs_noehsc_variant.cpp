@@ -42,13 +42,13 @@ struct CloneDataA : CloneDataBase
     Block5 unk80;
     Block5b unk94;
     Block5 unka8;
-    CloneDataA* FUN_00d4f2a0();
+    CloneDataA* hkpRagdollLimitsData();
     void hkpRagdollLimitsData_setConeLimitStabilization(hkBool flag);
 };
 struct CloneDataB : CloneDataBase
 {
     Block5 unk80;
-    CloneDataB* FUN_00d52fc0();
+    CloneDataB* hkpHingeLimitsData();
 };
 struct SourceDataHeader
 {
@@ -92,7 +92,7 @@ struct Instance : hkReferencedObject
     void* unk14;
     void* unk18;
     unsigned char unk1c;
-    Instance* FUN_00cf3ea0(void* entityA, void* entityB, CloneDataBase* data, int priority);
+    Instance* hkpConstraintInstance_View(void* entityA, void* entityB, CloneDataBase* data, int priority);
 };
 inline void* hkAlloc(int size)
 {
@@ -109,7 +109,7 @@ class FnvSink
     virtual void Slot2() throw();
     virtual void Write(int level, unsigned int hash, const char* msg, const char* file, int line) throw();
 };
-extern FnvSink* DAT_01268360;
+extern FnvSink* s_instance_01268360;
 class MsgWriter
 {
   public:
@@ -183,7 +183,7 @@ struct FnvHolder2 : FnvHolder
 struct Conv
 {
     LocalM128 m;
-    void setTransformedPos_00c7f640(LocalM128* src, LocalM128* arg);
+    void SetTransformedPoint_00c7f640(LocalM128* src, LocalM128* arg);
 };
 
 // Constraint pivots followed by their transformed positions.
@@ -209,12 +209,12 @@ using ::_mm_store_ss;
 
 extern "C"
 {
-    const LocalM128 DAT_010ec7f0 = {{1.0f, 1.0f, 1.0f, 1.0f}};
-    const float DAT_010959f4 = 1e-6f;
+    const LocalM128 ones_010ec7f0 = {{1.0f, 1.0f, 1.0f, 1.0f}};
+    const float kFloat_1em06 = 1e-6f;
 }
 
 // @fnv 0x00e5af80
-// src: XBOX_PDB 0x00e5af80
+// src: XBOX_RETAIL_PDB 0x00e5af80
 // pdb: hkpConstraintUtils::checkAndFixConstraint | hkpConstraintUtils.obj | retail, upstream name already matches, high
 // pdb params: constraint, maxAllowedError, relativeFixupOnError
 // pdb locals: parentPivotInWorld, childPivotInChild, childPivotInWorld, parentPivotInParent, assertBuf, ostr, newChildPositionInWorld
@@ -233,19 +233,19 @@ bool* hkpConstraintUtils_checkAndFixConstraint(bool* out, FnvHolder2* h, float t
             LocalM128 hi = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xaa), lo);
             _mm_store_ss(&d, hi);
         }
-        if (d > DAT_010959f4)
+        if (d > kFloat_1em06)
         {
             char buf[0x200];
             MsgWriter w;
             w.Init(buf, 0x200);
             w.Append("Pivot of child rigid body (A) is expected to be aligned with the constraint at setup time.");
-            DAT_01268360->Write(1, 0xabba5dffu, buf, ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 285);
+            s_instance_01268360->Write(1, 0xabba5dffu, buf, ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 285);
             w.Finish();
         }
         b = h->unk18;
         a = h->unk14;
-        v.cb.setTransformedPos_00c7f640(&b->unkf0, &v.vb);
-        v.ca.setTransformedPos_00c7f640(&a->unkf0, &v.va);
+        v.cb.SetTransformedPoint_00c7f640(&b->unkf0, &v.vb);
+        v.ca.SetTransformedPoint_00c7f640(&a->unkf0, &v.va);
         {
             LocalM128 cbv = v.cb.m;
             LocalM128 cav = v.ca.m;
@@ -259,7 +259,7 @@ bool* hkpConstraintUtils_checkAndFixConstraint(bool* out, FnvHolder2* h, float t
         {
             {
                 LocalM128 t2v = _mm_set_ps1(t2);
-                LocalM128 r = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, t2v), v.cb.m),
+                LocalM128 r = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, t2v), v.cb.m),
                                       _mm_mul_ps(_mm_load_ps(b->unk120.m128_f32), t2v));
                 a->hkpRigidBody_setPosition(&r);
             }

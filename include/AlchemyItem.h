@@ -38,7 +38,7 @@ public:
     bool CombatController_IsSearching();
     void SetSound(TESSound* sound);
     unsigned int GetFieldC8();
-    void FUN_00874460(SpellItem* item);
+    void SetCompoundFrustum_00874460(SpellItem* item);
 
     union
     {

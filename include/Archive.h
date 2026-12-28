@@ -13,14 +13,14 @@ class BSFileEntry;
 // code), destructor 0x0044fb00 (DeleteCriticalSection), 0x18 bytes. Archive's constructor (0x00af7eb0) has an
 // EH state for it at +0x19c (unwind funclet 0x00f2351f calls 0x0044fb00). The same pair is used by other game
 // classes (ImpactSound::ImpactTimer, ObstacleManagerBase among them); the real name is not known.
-class FUN_0044fae0_CriticalSection
+class BSCriticalSection_CriticalSection
 {
 public:
-    FUN_0044fae0_CriticalSection()
+    BSCriticalSection_CriticalSection()
     {
         InitializeCriticalSection(&m_kCriticalSection);
     }
-    ~FUN_0044fae0_CriticalSection();
+    ~BSCriticalSection_CriticalSection();
 
     CRITICAL_SECTION m_kCriticalSection;
 };
@@ -63,13 +63,13 @@ public:
     }
     bool IsFlag();
     // 0x00af9bf0: finds the folder and file indices of a directory/file hash pair.
-    bool FindFile_00af9bf0(int arDirHash, int arFileHash, int* apFolderIndex, int apFileIndex, int apFileName);
+    bool FindFile(int arDirHash, int arFileHash, int* apFolderIndex, int apFileIndex, int apFileName);
     // 0x00afa6e0: returns the file record of a directory/file hash pair, or 0.
     int GetFileEntryForFile(int arDirectoryHash, int arFileNameHash, int apFileName);
     ArchiveFile* GetFileByFileEntry(BSFileEntry*, unsigned int, unsigned int);
     const char* Archive_GetFileNameForFileEntry(ArchiveFileEntry* apFileEntry);
     int Archive_GetFileString(int, unsigned int);
-    void FUN_00865e50(void* apData, unsigned int aSize, int aFlags);
+    void SaveData_00865e50(void* apData, unsigned int aSize, int aFlags);
     // 0x00af8f10: (re)reads the name table; called on every archive of the global archive list (0x00af59f0).
     void ReloadFilenamesAndIndices();
     // 0x00afd020: whether the names are to be cached (global switches, archive flags 0x80/8/0x10/0x20,
@@ -111,7 +111,7 @@ public:
     unsigned int m_uiFileNamesOffset;     // +0x190 file position of the file name block
     unsigned int m_uiCacheIndex;          // +0x194 -1 from the constructor
     unsigned int m_uiCacheOffset;         // +0x198 -1 from the constructor
-    FUN_0044fae0_CriticalSection m_kLock; // +0x19c
+    BSCriticalSection_CriticalSection m_kLock; // +0x19c
     // +0x1b4 status: 1 bad header, 8 header only, 0x10 directory names cached, 0x20 file names cached
     unsigned char m_ucStatus;
     unsigned char unk1B5;

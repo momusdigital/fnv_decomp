@@ -21,7 +21,7 @@ struct Arr
 {
     unsigned int GetSize();
 };
-struct FUN_0096aca0_shell : Arr
+struct ResizeAndClear_Class : Arr
 {
     void ResizeAndClear(int b);
 };
@@ -35,8 +35,8 @@ struct PrimitiveStringArray
     virtual ~PrimitiveStringArray();
     void** data_at_04;
     unsigned short capacity_at_08, size_at_0a, used_at_0c, growth_at_0e;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, void*&);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int);
+    void SetAt_0096ae90(unsigned int, void*&);
 };
 struct MemoryContextScope
 {
@@ -71,7 +71,7 @@ struct HavokOperation
     void bhkDashpotAction_GetViewerStrings(PrimitiveStringArray*);
 };
 // @fnv 0x00cc4070
-// src: XBOX_PDB 0x00cc4070
+// src: XBOX_RETAIL_PDB 0x00cc4070
 // pdb: bhkDashpotAction::GetViewerStrings | bhkDashpotAction.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: tempMemContext, ci
@@ -82,8 +82,8 @@ void HavokOperation::bhkDashpotAction_GetViewerStrings(PrimitiveStringArray* apS
     void* entry = NiViewerStrings_NiGetViewerString_Title(bhkDashpotAction_ms_RTTI);
     unsigned int index = apStrings->size_at_0a;
     if (index >= apStrings->capacity_at_08)
-        apStrings->FUN_0096ad30(index + apStrings->growth_at_0e);
-    apStrings->FUN_0096ae90(index, entry);
+        apStrings->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(index + apStrings->growth_at_0e);
+    apStrings->SetAt_0096ae90(index, entry);
     OperationParameters parameters = {0, 0, 0, {0, 0, 0, 0}, {0, 0, 0, 0}, 0.1f, 0.01f};
     bhkDashpotAction_CopyCinfo(&parameters);
 }

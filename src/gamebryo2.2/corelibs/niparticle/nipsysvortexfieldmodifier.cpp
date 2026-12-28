@@ -10,46 +10,46 @@
 #include "../../../../include/NiTPointerMap.h"
 #include "../../../../include/StrArr.h"
 
-extern "C" void* g_01202688;
+extern "C" void* g_kNiPSysFieldModifierRTTI;
 
 // @fnv 0x00c26810
 // src: COMMUNITY 0x00c26810
 void* __cdecl NiPSysVortexFieldModifier_GetRTTI()
 {
-    return &g_01202688;
+    return &g_kNiPSysFieldModifierRTTI;
 }
 
 // pdb: class NiPSysVortexFieldModifier, size 0x3c, bases: NiPSysFieldModifier, 1 members
 struct NiPSysVortexFieldModifier : NiPSysFieldModifier
 {
     NiColor m_kDirection; // src: XBOX_RETAIL_PDB +0x30 (old: m_kFogTint)
-    void LoadBinary_00c267d0(NiStream& stream);
+    void NiObject_LoadBinary(NiStream& stream);
 };
 // @fnv 0x00c267d0
-// src: XBOX_PDB 0x00c267d0
+// src: XBOX_RETAIL_PDB 0x00c267d0
 // pdb: NiPSysGravityFieldModifier::RegisterStreamables | NiPSysGravityFieldModifier.obj | debug, object-file run extension, low
 // pdb params: kStream
-void NiPSysVortexFieldModifier::LoadBinary_00c267d0(NiStream& stream)
+void NiPSysVortexFieldModifier::NiObject_LoadBinary(NiStream& stream)
 {
     NiPSysFieldModifier::LoadBinary(stream);
     ((NiColor*)((char*)this + 0x30))->LoadBinary(stream);
 }
 
-void __cdecl FUN_00c31750();
+void __cdecl DestroyPSysModifier();
 void __cdecl operator delete(void*, unsigned int);
 
-struct FUN_00c26920_shell
+struct DestroyIfFlagged_Class
 {
-    FUN_00c26920_shell* __thiscall DestroyIfFlagged(int a);
+    DestroyIfFlagged_Class* __thiscall DestroyIfFlagged(int a);
 };
 
-// Calls FUN_00c31750, then deletes this with size 0x3c when bit 0 of a is set, and returns this.
+// Calls DestroyPSysModifier, then deletes this with size 0x3c when bit 0 of a is set, and returns this.
 // @fnv 0x00c26920
 // pdb: NiPSysVortexFieldModifier::LoadBinary | NiPSysVortexFieldModifier.obj | retail, object-file run extension, low
 // pdb params: kStream
-FUN_00c26920_shell* __thiscall FUN_00c26920_shell::DestroyIfFlagged(int a)
+DestroyIfFlagged_Class* __thiscall DestroyIfFlagged_Class::DestroyIfFlagged(int a)
 {
-    FUN_00c31750();
+    DestroyPSysModifier();
     if (a & 1)
         operator delete(this, 0x3c);
     return this;
@@ -81,6 +81,7 @@ struct ParticleDragCloneOwner : NiPSysModifier
 };
 // Calls NiPSysModifier::ProcessClone, then remaps the drag object through the clone map, falling back to the original pointer.
 // @fnv 0x00c2c110
+// src: XBOX_RETAIL_PDB 0x00c2c110
 // pdb: NiPSysDragModifier::CreateClone | NiPSysDragModifier.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPSysDragModifier::NiPSysDragModifier
 // pdb params: kCloning
@@ -103,16 +104,16 @@ void ParticleDragCloneOwner::RemapDragObject(CloningProcess& aCloneProcess)
     }
 }
 
-char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_00a7d330(void*);
 
-extern void* _g_01202688;
+extern void* g_kNiPSysFieldModifierRTTI_01202688;
 
 struct C27A30Base
 {
-    void FUN_00c322b0(StrArr*);
+    void GetViewerStrings(StrArr*);
 };
 
-struct FUN_00c27060_shell : C27A30Base
+struct AppendNameAndDirection_Class : C27A30Base
 {
     void AppendNameAndDirection(StrArr* pkStrings);
 };
@@ -120,15 +121,15 @@ struct FUN_00c27060_shell : C27A30Base
 // @fnv 0x00c27060
 // pdb: NiPSysVortexFieldModifier::GetViewerStrings | NiPSysVortexFieldModifier.obj | retail, object-file run extension, low
 // pdb params: pkStrings
-void FUN_00c27060_shell::AppendNameAndDirection(StrArr* pkStrings)
+void AppendNameAndDirection_Class::AppendNameAndDirection(StrArr* pkStrings)
 {
-    FUN_00c322b0(pkStrings);
-    char* pcStr = _FUN_00a7d330(_g_01202688);
+    GetViewerStrings(pkStrings);
+    char* pcStr = NiGetViewerString_00a7d330(g_kNiPSysFieldModifierRTTI_01202688);
     unsigned int uiIdx = pkStrings->m_usSize;
     if (uiIdx >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(pkStrings->m_usGrowBy + uiIdx);
     pkStrings->SetAt(uiIdx, pcStr);
-    pcStr = ((NiPoint3*)((char*)this + 0x30))->GetViewerString_00a59af0("Direction");
+    pcStr = ((NiPoint3*)((char*)this + 0x30))->NiPoint3_GetViewerString("Direction");
     uiIdx = pkStrings->m_usSize;
     if (uiIdx >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(pkStrings->m_usGrowBy + uiIdx);
@@ -142,7 +143,7 @@ struct CloneVec3
     int z;
 };
 
-extern "C" CloneVec3 DAT_011f426c;
+extern "C" CloneVec3 ZERO_011f426c;
 
 struct CloneItemBase
 {
@@ -156,7 +157,7 @@ struct CloneItem : CloneItemBase
     void* operator new(unsigned int) throw();
     CloneItem() throw()
     {
-        m_30 = DAT_011f426c;
+        m_30 = ZERO_011f426c;
     }
     virtual void Vfn0();
     CloneVec3 m_30;
@@ -170,9 +171,9 @@ struct CloneHost
     CloneItem* NiPSysVortexFieldModifier_CreateClone(int kCloning);
 };
 
-// Allocates a CloneItem, passes it with a to FUN_00c32020, copies m_30 into the item's m_30, and returns it.
+// Allocates a CloneItem, passes it with a to CopyMembers, copies m_30 into the item's m_30, and returns it.
 // @fnv 0x00c26940
-// src: XBOX_PDB 0x00c26940
+// src: XBOX_RETAIL_PDB 0x00c26940
 // pdb: NiPSysVortexFieldModifier::CreateClone | NiPSysVortexFieldModifier.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -210,7 +211,7 @@ struct Pt_c268
         return x * o.x + y * o.y + z * o.z;
     }
     // The game helper forms the unit cross product with this vector as receiver.
-    Pt_c268 FUN_0053d1a0(const Pt_c268& pt) const;
+    Pt_c268 NiPoint3_UnitCross(const Pt_c268& pt) const;
     Pt_c268& operator-=(const Pt_c268& o)
     {
         x -= o.x;
@@ -223,14 +224,14 @@ extern const Pt_c268 _NiPoint3_ZERO;
 
 // @fnv 0x00c26820
 // src: GUESS 0x00c26820 (confidence: low)
-Pt_c268 __stdcall Object_ProcessAndReturnValue_00c26820(const Pt_c268& origin, const Pt_c268& direction, const Pt_c268& point)
+Pt_c268 __stdcall ComputeForce_00c26820(const Pt_c268& origin, const Pt_c268& direction, const Pt_c268& point)
 {
     Pt_c268 vDifference = point - origin;
     float dot = vDifference * direction;
     vDifference -= direction * dot;
     if (vDifference.x == _NiPoint3_ZERO.x && vDifference.y == _NiPoint3_ZERO.y && vDifference.z == _NiPoint3_ZERO.z)
         return vDifference;
-    return direction.FUN_0053d1a0(vDifference);
+    return direction.NiPoint3_UnitCross(vDifference);
 }
 
 #include <math.h>
@@ -318,7 +319,7 @@ struct VortexModifier
     int unk2c;
     NiPoint3 m_kLightVector;
 
-    NiPoint3 Object_ProcessAndReturnValue_00c26820(const NiPoint3& akStart, const NiPoint3& kDirection, const NiPoint3& kPoint);
+    NiPoint3 ComputeForce_00c26820(const NiPoint3& akStart, const NiPoint3& kDirection, const NiPoint3& kPoint);
     void ApplyVortexVelocityWithinDistance(float fTime, PSysData* pkData);
 };
 
@@ -336,7 +337,7 @@ void VortexModifier::ApplyVortexVelocityWithinDistance(float fTime, PSysData* pk
     {
         NiTransform kPSys;
         kPSys = m_pkTarget->m_kWorldSpaceTransform;
-        kPSys.FUN_004b4880(kInvPSys);
+        kPSys.Invert_004b4880(kInvPSys);
     }
     {
         NiTransform kFieldToPSys = kInvPSys * kField;
@@ -355,7 +356,7 @@ void VortexModifier::ApplyVortexVelocityWithinDistance(float fTime, PSysData* pk
                 float fDistance = static_cast<const NiPoint3&>(kParticlePosition - (*(NiPoint3*)&kFieldToPSys.m_Translate)).Length();  // the inline const body, as the stand-in had only that one
                 if (fDistance != 0.0f && fDistance <= fMaxDistanceSqr)
                 {
-                    NiPoint3 kDeltaV = Object_ProcessAndReturnValue_00c26820(kPosition, kDirection, kParticlePosition);
+                    NiPoint3 kDeltaV = ComputeForce_00c26820(kPosition, kDirection, kParticlePosition);
                     kDeltaV *= m_fInfluence * fDeltaT;
                     pkCurrentParticle->m_kValue += kDeltaV;
                 }
@@ -364,7 +365,7 @@ void VortexModifier::ApplyVortexVelocityWithinDistance(float fTime, PSysData* pk
     }
 }
 
-namespace fnv_00c26c00 {
+namespace fnv_ApplyParticleForces {
 typedef Pt_c268 NiPoint3;
 inline NiPoint3& operator+=(NiPoint3& a, NiPoint3 b)
 {
@@ -499,8 +500,8 @@ void ForceOwner::ApplyParticleForces(float delta, ParticleList* list)
     transformA = node10->transform;
     NiTransform combined;
     NiTransform* pA = &transformA;
-    pA->FUN_004b4880(combined);
-    combined.FUN_0062c250(pA, transformB);
+    pA->Invert_004b4880(combined);
+    combined.Multiply_0062c250(pA, transformB);
     NiPoint3 axis = RotMul(&transformA.m_Rotate.m_pEntry[0][0], m_dir);
     NiPoint3 origin = (*(NiPoint3*)&transformA.m_Translate);
     ((NormVec3*)&axis)->Unitize_004a0c10();
@@ -521,9 +522,9 @@ void ForceOwner::ApplyParticleForces(float delta, ParticleList* list)
         }
     }
 }
-}  // namespace fnv_00c26c00
+}  // namespace fnv_ApplyParticleForces
 
-namespace fnv_00c2c170 {
+namespace fnv_Update {
 struct AirVector
 {
     float x, y, z;
@@ -600,7 +601,7 @@ struct AirField
 };
 // Updates each particle's velocity along the normalized axis, with distance falloff above nearDistance and a time-based scale.
 // @fnv 0x00c2c170
-// src: XBOX_PDB 0x00c2c170
+// src: XBOX_RETAIL_PDB 0x00c2c170
 // pdb: NiPSysDragModifier::Update | NiPSysDragModifier.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkData
 // pdb locals: kDragAxis, kPosition, fRangeDifference, fLenSquared, kDrag, kInvPSys, kPSys, kDragToPSys, us, kParticlePosition, pkCurrentParticle, fDeltaT, fProj, fDistance, fPercentage, fDifference
@@ -617,10 +618,10 @@ void AirField::NiPSysDragModifier_Update(float fTime, const AirParticles* pkData
     NiTransform transform;
     transform = owner->world;
     NiTransform inverse;
-    transform.FUN_004b4880(inverse);
-    inverse.FUN_0062c250(&transform, fieldWorld);
+    transform.Invert_004b4880(inverse);
+    inverse.Multiply_0062c250(&transform, fieldWorld);
     AirVector axis;
-    axis = (const AirVector&)((Mat3*)&transform)->FUN_004b4500(*(NiPoint3*)&direction);
+    axis = (const AirVector&)((Mat3*)&transform)->Transform_004b4500(*(NiPoint3*)&direction);
     axis.Unitize_004a0c10();
     float axisSquared = axis.SquaredLength();
     float range = farDistance - nearDistance;
@@ -654,4 +655,4 @@ void AirField::NiPSysDragModifier_Update(float fTime, const AirParticles* pkData
         }
     }
 }
-}  // namespace fnv_00c2c170
+}  // namespace fnv_Update

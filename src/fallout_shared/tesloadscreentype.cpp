@@ -6,6 +6,7 @@
 
 // Reads the record header and chunks (EDID, OBND, DATA) from file, applies endian conversion to data, and returns true.
 // @fnv 0x005a72f0
+// src: XBOX_RETAIL_PDB 0x005a72f0
 // pdb: TESLoadScreenType::Load | TESLoadScreenType.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage
@@ -42,6 +43,7 @@ bool TESLoadScreenType::LoadForm(TESFile* apFile)
 void* __cdecl __memcpy(void* dst, const void* src, unsigned int size);
 
 // @fnv 0x005a7690
+// src: XBOX_RETAIL_PDB 0x005a7690
 // pdb: TESLoadScreenType::Copy | TESLoadScreenType.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pmisc
@@ -59,6 +61,7 @@ void TESLoadScreenType::CopyFrom(const TESForm* apCopy)
 bool __cdecl TESForm_QEndianSwapOnSave();
 // Saves the form data, converting its byte order before and after writing when required.
 // @fnv 0x005a7630
+// src: XBOX_RETAIL_PDB 0x005a7630
 // pdb: TESLoadScreenType::Save | TESLoadScreenType.obj | retail, vtable slot, high
 void TESLoadScreenType::SaveForm()
 {
@@ -74,6 +77,7 @@ void TESLoadScreenType::SaveForm()
 int __cdecl _memcmp(const void*, const void*, unsigned int);
 // Compares the form data and inherited fields, returning true when either differs or the cast fails.
 // @fnv 0x005a76f0
+// src: XBOX_RETAIL_PDB 0x005a76f0
 // pdb: TESLoadScreenType::Compare | TESLoadScreenType.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -90,6 +94,7 @@ bool TESLoadScreenType::Compare(TESForm* apCompare)
 }
 
 // @fnv 0x005a72d0
+// src: XBOX_DEBUG_PDB 0x005a72d0
 // pdb: TESLoadScreenType::~TESLoadScreenType | TESLoadScreenType.obj | debug, upstream name already matches, high
 TESLoadScreenType::~TESLoadScreenType()
 {}
@@ -124,8 +129,9 @@ struct LoadScreenTypeData_FUN
     int unk54;
     void SwapEndianFields();
 };
-// Byte-swaps every integer field of the structure by calling FUN_00401080 on each member.
+// Byte-swaps every integer field of the structure by calling BSEndian on each member.
 // @fnv 0x005a7400
+// src: XBOX_RETAIL_PDB 0x005a7400
 // pdb: LoadScreenType_Data::Endian | TESLoadScreenType.obj | retail, call graph, high
 void LoadScreenTypeData_FUN::SwapEndianFields()
 {

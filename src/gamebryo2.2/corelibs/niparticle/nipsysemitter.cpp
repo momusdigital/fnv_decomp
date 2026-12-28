@@ -21,6 +21,7 @@ inline void ReadFloat(NiStream& s, float& f)
 }
 
 // @fnv 0x00c223b0
+// src: XBOX_RETAIL_PDB 0x00c223b0
 // pdb: NiPSysEmitter::LoadBinary | NiPSysEmitter.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysEmitter::LoadBinary(NiStream& kStream)
@@ -40,146 +41,147 @@ void NiPSysEmitter::LoadBinary(NiStream& kStream)
     ReadFloat(kStream, m_fLifeSpanVar);
 }
 
-void __cdecl FUN_00c31750(void);
+void __cdecl DestroyPSysModifier(void);
 void __cdecl _delete(void*, unsigned int);
 
-struct FUN_00c220a0_shell
+struct NiRefObject_View
 {
-    void* __thiscall FUN_00c220a0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00c220a0
-void* __thiscall FUN_00c220a0_shell::FUN_00c220a0(unsigned int flags)
+// src: EXE 0x00c220a0
+void* __thiscall NiRefObject_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c31750();
+    DestroyPSysModifier();
     if (flags & 1)
         _delete(this, 0x54);
     return this;
 }
 
-struct FUN_00c21fd0_shell : public NiPSysEmitter
+struct NiPSysEmitter_GetRTTI_Class : public NiPSysEmitter
 {
     void* NiPSysEmitter_GetRTTI();
 };
 
-extern char const* const g_01202500_arg1;
+extern char const* const g_kPrecipitationParticleRTTI_0_arg1;
 
 // @fnv 0x00c21fd0
 // src: COMMUNITY 0x00c21fd0
-void* __thiscall FUN_00c21fd0_shell::NiPSysEmitter_GetRTTI()
+void* __thiscall NiPSysEmitter_GetRTTI_Class::NiPSysEmitter_GetRTTI()
 {
-    return (void*)&g_01202500_arg1;
+    return (void*)&g_kPrecipitationParticleRTTI_0_arg1;
 }
 
 
-struct Base00c319e0
+struct NiPSysModifier_Base
 {
-    void FUN_00c319e0(StrArr*);
+    void NiPSysModifier_GetViewerStrings(StrArr*);
 };
 
-struct FUN_00a69720_shell
+struct NiColorA_View
 {
     char* ToString(char const*);
 };
 
-char* __cdecl _FUN_00a7d330(char const*);
+char* __cdecl NiGetViewerString_00a7d330(char const*);
 char* __cdecl NiGetViewerString_00a7d550(char const*, float);
 
-extern char const str_01044b18[];
-extern char const str_010bdf30[];
-extern char const str_010bdf44[];
-extern char const str_010bdf50[];
-extern char const str_010bdf64[];
-extern char const str_010bdf74[];
-extern char const str_010bdf84[];
-extern char const str_010bdf9c[];
-extern char const str_010bdfac[];
-extern char const str_010bdfc4[];
-extern char const str_010bdfd0[];
+extern char const str_Speed[];
+extern char const str_LifeSpanVariation[];
+extern char const str_LifeSpan[];
+extern char const str_RadiusVariation[];
+extern char const str_InitialRadius[];
+extern char const str_InitialColor[];
+extern char const str_PlanarAngleVariation[];
+extern char const str_PlanarAngle[];
+extern char const str_DeclinationVariation[];
+extern char const str_Declination[];
+extern char const str_SpeedVariation[];
 
-struct FUN_00c22780_shell : public Base00c319e0
+struct GetViewerStrings_Class : public NiPSysModifier_Base
 {
     void NiPSysEmitter_GetViewerStrings(StrArr* pkStrings);
 };
 
 // @fnv 0x00c22780
-// src: XBOX_PDB 0x00c22780
+// src: XBOX_RETAIL_PDB 0x00c22780
 // pdb: NiPSysEmitter::GetViewerStrings | NiPSysEmitter.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void FUN_00c22780_shell::NiPSysEmitter_GetViewerStrings(StrArr* pkStrings)
+void GetViewerStrings_Class::NiPSysEmitter_GetViewerStrings(StrArr* pkStrings)
 {
     char* pString;
     unsigned int index;
 
-    Base00c319e0::FUN_00c319e0(pkStrings);
+    NiPSysModifier_Base::NiPSysModifier_GetViewerStrings(pkStrings);
 
-    pString = _FUN_00a7d330(g_01202500_arg1);
+    pString = NiGetViewerString_00a7d330(g_kPrecipitationParticleRTTI_0_arg1);
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_01044b18, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x18));
+    pString = NiGetViewerString_00a7d550(str_Speed, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x18));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdfd0, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x1c));
+    pString = NiGetViewerString_00a7d550(str_SpeedVariation, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x1c));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdfc4, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x20));
+    pString = NiGetViewerString_00a7d550(str_Declination, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x20));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdfac, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x24));
+    pString = NiGetViewerString_00a7d550(str_DeclinationVariation, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x24));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdf9c, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x28));
+    pString = NiGetViewerString_00a7d550(str_PlanarAngle, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x28));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdf84, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x2c));
+    pString = NiGetViewerString_00a7d550(str_PlanarAngleVariation, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x2c));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = reinterpret_cast<FUN_00a69720_shell*>(reinterpret_cast<char*>(this) + 0x30)->ToString(str_010bdf74);
+    pString = reinterpret_cast<NiColorA_View*>(reinterpret_cast<char*>(this) + 0x30)->ToString(str_InitialColor);
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdf64, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x40));
+    pString = NiGetViewerString_00a7d550(str_InitialRadius, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x40));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdf50, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x44));
+    pString = NiGetViewerString_00a7d550(str_RadiusVariation, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x44));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdf44, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x48));
+    pString = NiGetViewerString_00a7d550(str_LifeSpan, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x48));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
     pkStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_00a7d550(str_010bdf30, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x4c));
+    pString = NiGetViewerString_00a7d550(str_LifeSpanVariation, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x4c));
     index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(index + pkStrings->m_usGrowBy);
@@ -188,17 +190,17 @@ void FUN_00c22780_shell::NiPSysEmitter_GetViewerStrings(StrArr* pkStrings)
 
 // Equals: thiscall bool compare of two objects (float fields + sub-object)
 
-class FUN_00c226a0_sub
+class NiPSysEmitter_sub
 {
   public:
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
-    bool unk4a4c90(FUN_00c226a0_sub* other);
+    bool NotEqual(NiPSysEmitter_sub* other);
 };
 
-class FUN_00c226a0_cls
+class NiPSysEmitter_View
 {
   public:
     unsigned int unk00;
@@ -213,45 +215,46 @@ class FUN_00c226a0_cls
     float m_24;
     float m_28;
     float m_2c;
-    FUN_00c226a0_sub m_30;
+    NiPSysEmitter_sub m_30;
     float m_40;
     float m_44;
     float m_48;
     float m_4c;
-    bool unk00c31830(FUN_00c226a0_cls* other);
-    bool Equals(FUN_00c226a0_cls* pkObject);
+    bool IsEqual(NiPSysEmitter_View* other);
+    bool Equals(NiPSysEmitter_View* pkObject);
 };
 
 // @fnv 0x00c226a0
+// src: XBOX_RETAIL_PDB 0x00c226a0
 // pdb: NiPSysEmitter::IsEqual | NiPSysEmitter.obj | retail, object-file gap fill, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool FUN_00c226a0_cls::Equals(FUN_00c226a0_cls* pkObject)
+bool NiPSysEmitter_View::Equals(NiPSysEmitter_View* pkObject)
 {
-    if (unk00c31830(pkObject) && pkObject->m_18 == m_18 && pkObject->m_1c == m_1c && pkObject->m_20 == m_20 &&
-        pkObject->m_24 == m_24 && pkObject->m_28 == m_28 && pkObject->m_2c == m_2c && !pkObject->m_30.unk4a4c90(&m_30) &&
+    if (IsEqual(pkObject) && pkObject->m_18 == m_18 && pkObject->m_1c == m_1c && pkObject->m_20 == m_20 &&
+        pkObject->m_24 == m_24 && pkObject->m_28 == m_28 && pkObject->m_2c == m_2c && !pkObject->m_30.NotEqual(&m_30) &&
         pkObject->m_40 == m_40 && pkObject->m_44 == m_44 && pkObject->m_48 == m_48 && pkObject->m_4c == m_4c)
         return true;
     return false;
 }
 
 // @fnv 0x00d070a0
-// src: COMMUNITY 0x00d070a0
+// src: XBOX_RETAIL_PDB 0x00d070a0
 void __stdcall ThisCall_Nullsub_2Ints(int, int)
 {}
 
-extern int __cdecl FUN_00ecadb8();
-extern unsigned short DAT_010be248;
-extern float DAT_011aeae8;
-extern float DAT_011f4ae0[];
-extern float DAT_011f52e0[];
+extern int __cdecl GetRandomNumber_00ecadb8();
+extern unsigned short kInvalidParticleIndex;
+extern float kNiTwoPi;
+extern float g_fCosTable[];
+extern float g_fSinTable[];
 inline float RandomFloat0To1()
 {
-    return (float)(FUN_00ecadb8() / 32767.0);
+    return (float)(GetRandomNumber_00ecadb8() / 32767.0);
 }
 inline float NiSymmetricRandom()
 {
-    return (float)(2.0 * FUN_00ecadb8() / 32767.0 - 1.0);
+    return (float)(2.0 * GetRandomNumber_00ecadb8() / 32767.0 - 1.0);
 }
 inline NiPoint3::NiPoint3(float fX, float fY, float fZ)
 {
@@ -284,14 +287,14 @@ class Emitter : public NiPSysEmitter
 };
 inline float NiFastSin(float fAngleDifference)
 {
-    return DAT_011f52e0[(int)(fAngleDifference * (512.0 / DAT_011aeae8)) & 511];
+    return g_fSinTable[(int)(fAngleDifference * (512.0 / kNiTwoPi)) & 511];
 }
 inline float NiFastCos(float fAngleDifference)
 {
-    return DAT_011f4ae0[(int)(fAngleDifference * (512.0 / DAT_011aeae8)) & 511];
+    return g_fCosTable[(int)(fAngleDifference * (512.0 / kNiTwoPi)) & 511];
 }
 // @fnv 0x00c220c0
-// src: XBOX_PDB 0x00c220c0
+// src: XBOX_RETAIL_PDB 0x00c220c0
 // pdb: NiPSysEmitter::EmitParticles | NiPSysEmitter.obj | retail, upstream name already matches, high
 // pdb params: fTime, usNumParticles, pfAges
 // pdb locals: pkVertex, pucTextureIndex, pkData, pfSize, pfRadii, pkColor, ucsubTexCount, us, fAge, kDir, fSinDec, fPlan, fLifeSpan, fDec, usNewIndex, pkNewParticle, fSpeed
@@ -311,7 +314,7 @@ void Emitter::NiPSysEmitter_EmitParticles(float fTime, unsigned short usNumParti
         if (m_fFirstFloatValue > fLifeSpan)
             continue;
         unsigned short usNew = pkData->GetParticleVertexCount();
-        if (usNew == DAT_010be248)
+        if (usNew == kInvalidParticleIndex)
             break;
         Point3ParameterData* pkInfo = &pkData->m_pkParticleInfo[usNew];
         float fSpeed = m_fSpeed + (RandomFloat0To1() - 0.5) * m_fSpeedVar;
@@ -331,13 +334,13 @@ void Emitter::NiPSysEmitter_EmitParticles(float fTime, unsigned short usNumParti
         if (pfSizes)
             pfSizes[usNew] = 1.0f;
         if (pucTex)
-            pucTex[usNew] = FUN_00ecadb8() % ucTexCount;
+            pucTex[usNew] = GetRandomNumber_00ecadb8() % ucTexCount;
         pkInfo->m_fZValue = fTime - pkInfo->m_fXValue;
         m_pkTarget->InitializeNewParticle(usNew);
     }
 }
 
-char* __cdecl FUN_00a5b690(const char* pcString);
+char* __cdecl NiGlobalStringTable_AddString(const char* pcString);
 
 extern char* g_pcC21FE0NullString;
 
@@ -364,49 +367,49 @@ NiPSysEmitter::NiPSysEmitter(const char* pcName, unsigned int uiOrder, float fEm
 
 struct EmitterColorWriter
 {
-    void FUN_00a698a0(NiStream& stream);
+    void SaveBinary(NiStream& stream);
 };
-struct S_00c22530_BinaryStream : NiBinaryStream
+struct NiPSysEmitter_BinaryStream : NiBinaryStream
 {
 
 };
-struct S_00c22530_Stream : NiStream
+struct NiPSysEmitter_Stream : NiStream
 {
 
 };
-inline void S_00c22530_BinaryRead(S_00c22530_BinaryStream* b, void* p)
+inline void SaveBinary_BinaryRead(NiPSysEmitter_BinaryStream* b, void* p)
 {
     unsigned int size = 4;
-    typedef unsigned int(__cdecl* ReadElement)(S_00c22530_BinaryStream*, void*, unsigned int, unsigned int*, unsigned int);
+    typedef unsigned int(__cdecl* ReadElement)(NiPSysEmitter_BinaryStream*, void*, unsigned int, unsigned int*, unsigned int);
     unsigned int got = (*reinterpret_cast<ReadElement*>(reinterpret_cast<char*>(b) + 0xc))(b, p, 4, &size, 1);
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(b) + 4) += got;
 }
-inline void S_00c22530_ReadFloat(S_00c22530_Stream& s, float& f)
+inline void SaveBinary_ReadFloat(NiPSysEmitter_Stream& s, float& f)
 {
-    S_00c22530_BinaryRead(*reinterpret_cast<S_00c22530_BinaryStream**>(reinterpret_cast<char*>(&s) + 0x250), &f);
+    SaveBinary_BinaryRead(*reinterpret_cast<NiPSysEmitter_BinaryStream**>(reinterpret_cast<char*>(&s) + 0x250), &f);
 }
-struct S_00c22530_Emitter : NiPSysEmitter
+struct NiPSysModifier_Emitter : NiPSysEmitter
 {
-    void FUN_00c31950(NiStream& kStream);
-    void NiPSysEmitter_SaveBinary(S_00c22530_Stream& kStream);
+    void NiPSysModifier_SaveBinary(NiStream& kStream);
+    void NiPSysEmitter_SaveBinary(NiPSysEmitter_Stream& kStream);
 };
-// Calls FUN_00c31950, then reads emitter fields and particle color from the stream.
+// Calls NiPSysModifier_SaveBinary, then reads emitter fields and particle color from the stream.
 // @fnv 0x00c22530
-// src: XBOX_PDB 0x00c22530
+// src: XBOX_RETAIL_PDB 0x00c22530
 // pdb: NiPSysEmitter::SaveBinary | NiPSysEmitter.obj | retail, upstream name already matches, high
 // pdb params: kStream
-void S_00c22530_Emitter::NiPSysEmitter_SaveBinary(S_00c22530_Stream& kStream)
+void NiPSysModifier_Emitter::NiPSysEmitter_SaveBinary(NiPSysEmitter_Stream& kStream)
 {
-    FUN_00c31950(kStream);
-    S_00c22530_ReadFloat(kStream, m_fSpeed);
-    S_00c22530_ReadFloat(kStream, m_fSpeedVar);
-    S_00c22530_ReadFloat(kStream, m_fDeclination);
-    S_00c22530_ReadFloat(kStream, m_fDeclinationVar);
-    S_00c22530_ReadFloat(kStream, m_fPlanarAngle);
-    S_00c22530_ReadFloat(kStream, m_fPlanarAngleVar);
-    reinterpret_cast<EmitterColorWriter*>(&m_kInitialColor)->FUN_00a698a0(kStream);
-    S_00c22530_ReadFloat(kStream, m_fInitialRadius);
-    S_00c22530_ReadFloat(kStream, m_fRadiusVar);
-    S_00c22530_ReadFloat(kStream, m_fLifeSpan);
-    S_00c22530_ReadFloat(kStream, m_fLifeSpanVar);
+    NiPSysModifier_SaveBinary(kStream);
+    SaveBinary_ReadFloat(kStream, m_fSpeed);
+    SaveBinary_ReadFloat(kStream, m_fSpeedVar);
+    SaveBinary_ReadFloat(kStream, m_fDeclination);
+    SaveBinary_ReadFloat(kStream, m_fDeclinationVar);
+    SaveBinary_ReadFloat(kStream, m_fPlanarAngle);
+    SaveBinary_ReadFloat(kStream, m_fPlanarAngleVar);
+    reinterpret_cast<EmitterColorWriter*>(&m_kInitialColor)->SaveBinary(kStream);
+    SaveBinary_ReadFloat(kStream, m_fInitialRadius);
+    SaveBinary_ReadFloat(kStream, m_fRadiusVar);
+    SaveBinary_ReadFloat(kStream, m_fLifeSpan);
+    SaveBinary_ReadFloat(kStream, m_fLifeSpanVar);
 }

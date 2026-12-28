@@ -24,7 +24,7 @@ struct C69FC0Packet
 };
 C69FC0State* __cdecl GetExtraDataChecked(int apObject);
 void __cdecl bhkWorld_DoObjectRec(int apObject, C69FC0Packet* arData, unsigned int apFunc);
-extern unsigned int DAT_011afebc;
+extern unsigned int g_pfnAdjustForceAddCountCallback;
 
 static inline unsigned int C69FC0IsEnabled(int object)
 {
@@ -33,7 +33,7 @@ static inline unsigned int C69FC0IsEnabled(int object)
 }
 
 // @fnv 0x00c69fc0
-// src: COMMUNITY 0x00c69fc0
+// src: XBOX_RETAIL_PDB 0x00c69fc0
 // pdb: bhkWorld::AdjustForceAddCount | bhkWorld.obj | retail, object-file gap fill, high
 // pdb params: apObject, abIncrement, abRecurse, abForce
 // pdb locals: bres, recData
@@ -50,8 +50,8 @@ bool __cdecl _bhkWorld_AdjustForceAddCount(int apObject, unsigned char abIncreme
             kPacket.mode = abRecurse;
             kPacket.opcode = 0xd;
             kPacket.selection = abIncrement != 0;
-            if (DAT_011afebc)
-                bhkWorld_DoObjectRec(apObject, &kPacket, DAT_011afebc);
+            if (g_pfnAdjustForceAddCountCallback)
+                bhkWorld_DoObjectRec(apObject, &kPacket, g_pfnAdjustForceAddCountCallback);
         }
     }
     return bResult;

@@ -27,8 +27,8 @@ public:
     virtual void vf06();
     virtual void vf07();
 
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 
     hkpSimulationIsland* GetSimulationIsland();
     void setSimulationIsland(hkpSimulationIsland* island);

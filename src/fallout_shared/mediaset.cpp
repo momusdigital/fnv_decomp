@@ -10,6 +10,7 @@
 #include "../../include/TES.h"
 
 // @fnv 0x00598a70
+// src: XBOX_RETAIL_PDB 0x00598a70
 // pdb: MediaSet::InitItem | MediaSet.obj | retail, string-set bridge, high
 // pdb locals: itempInt
 void MediaSet::InitItem()
@@ -44,6 +45,7 @@ void MediaSet::InitItem()
 
 // Resets six entries, then zeroes two sound members.
 // @fnv 0x00599bd0
+// src: XBOX_RETAIL_PDB 0x00599bd0
 // pdb: MediaSet::ClearData | MediaSet.obj | retail, upstream name already matches, high
 void MediaSet::ClearData()
 {
@@ -58,6 +60,7 @@ void MediaSet::ClearData()
 }
 
 // @fnv 0x00599b30
+// src: XBOX_RETAIL_PDB 0x00599b30
 // pdb: MediaSet::InitializeData | MediaSet.obj | retail, vtable slot, high
 void MediaSet::ResetFormData()
 {
@@ -76,6 +79,7 @@ void MediaSet::ResetFormData()
 }
 
 // @fnv 0x00597990
+// src: XBOX_RETAIL_PDB 0x00597990
 // pdb: MediaSet::Update | MediaSet.obj | retail, upstream name already matches, high
 // pdb params: ticks, abInCombat, pController
 bool MediaSet::Update(unsigned int ticks, bool abInCombat, MediaLocationController* pController)
@@ -96,7 +100,7 @@ bool MediaSet::Update(unsigned int ticks, bool abInCombat, MediaLocationControll
     }
     else if (!pController && Type == INCIDENTAL)
     {
-        if (DAT_011ca9fc > ticks)
+        if (g_uiMusicNextChangeTick > ticks)
             return true;
         UpdateIncidental(ticks);
     }
@@ -108,6 +112,7 @@ bool MediaSet::Update(unsigned int ticks, bool abInCombat, MediaLocationControll
 }
 
 // @fnv 0x00597610
+// src: XBOX_RETAIL_PDB 0x00597610
 // pdb: MediaSet::MediaSet | MediaSet.obj | retail, upstream name already matches, high
 MediaSet::MediaSet()
 {
@@ -125,7 +130,7 @@ MediaSet::MediaSet()
     fFour = 0.0f;
     pSoundOne = 0;
     pSoundTwo = 0;
-    DAT_011ca9fc = 0;
+    g_uiMusicNextChangeTick = 0;
     uiLoopUpdate = 0;
     uiSeekTime = 0;
     bStarted = false;
@@ -216,7 +221,7 @@ bool MediaSet::UpdateLayerLocation(unsigned int time, bool force, MediaLocationC
         }
         if (!(bPlaying && bInCombat == force && bIsDay == controller->GetByteAtOffset55() &&
               cCurrentLayer == cLayer) &&
-                DAT_011dd37c < time ||
+                g_uiMediaLocationNextCheckTick < time ||
             a)
         {
             MediaSetEntry* pLayer = 0;
@@ -250,7 +255,7 @@ bool MediaSet::UpdateLayerLocation(unsigned int time, bool force, MediaLocationC
             }
             if (pLayer)
             {
-                DAT_011dd37c = static_cast<unsigned int>(time + fOne * 1000.0);
+                g_uiMediaLocationNextCheckTick = static_cast<unsigned int>(time + fOne * 1000.0);
                 unsigned int uiElapsedMilliseconds = 0;
                 if (FalloutAudioMedia_MediaGetPosition(MEDIATYPE_MEDIA_LOCATION) && !a)
                     uiElapsedMilliseconds = time - FalloutAudioMedia_MediaGetPosition(MEDIATYPE_MEDIA_LOCATION);
@@ -276,20 +281,21 @@ bool MediaSet::UpdateLayerLocation(unsigned int time, bool force, MediaLocationC
     return bReturn;
 }
 
-extern float const runtimeFloatSettingDefault313;
+extern float const kFloat_m6_0103395c;
 
 // Clears the name and restores the attenuation and percentage defaults.
 // @fnv 0x00597850
+// src: XBOX_DEBUG_PDB 0x00597850
 // pdb: MediaSet::MediaLayer::Clear | MediaSet.obj | debug, call graph, medium
 void MediaSetEntry::Reset()
 {
     Name.Set(0, 0);
-    Attenuation = runtimeFloatSettingDefault313;
+    Attenuation = kFloat_m6_0103395c;
     Percent = 100.0f;
 }
 
 // @fnv 0x007d9ec0
-// src: GUESS 0x007d9ec0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x007d9ec0
 // pdb: MediaSet::MediaLayer::~MediaLayer | MediaSet.obj | debug, call graph, medium
 void __fastcall BSStringT_BSStringT_Thunk(BSStringT<char>* apString)
 {
@@ -307,7 +313,7 @@ struct MediaSetLoad : public MediaSet
 
 // Reads a MediaSet record from the file, handling EDID, OBND, FULL, type, name, attenuation, percent, sound and float chunks, then returns true.
 // @fnv 0x00598bc0
-// src: XBOX_PDB 0x00598bc0
+// src: XBOX_RETAIL_PDB 0x00598bc0
 // pdb: MediaSet::Load | MediaSet.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: itempint, chunkid, pMessage, cSize, tF, stemp
@@ -502,6 +508,7 @@ struct MediaSetLifetime
 void _Deallocate(void*);
 // Destroys the media set, optionally deallocates it, and returns its address.
 // @fnv 0x00597880
+// src: EXE 0x00597880
 // pdb: MediaSet::`scalar deleting destructor' | MediaSet.obj | retail, vtable slot, high
 void* MediaSetLifetime::Destroy(unsigned int flags)
 {
@@ -525,6 +532,7 @@ struct MediaSetEntryOperations
 };
 
 // @fnv 0x00599780
+// src: XBOX_RETAIL_PDB 0x00599780
 // pdb: MediaSet::MediaLayer::MediaLayer | MediaSet.obj | retail, object-file run extension, high; the copy constructor (??0MediaLayer@MediaSet@@QAA@ABU01@@Z); 0x005977d0 is the default constructor
 MediaSetEntry* MediaSetEntryOperations::MediaSet_MediaLayer_ctor(const MediaSetEntry& other) // src: XBOX_RETAIL_PDB 0x00599780
 {
@@ -546,17 +554,18 @@ struct MediaFormWriter
 
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
-void __cdecl _FUN_00485910(unsigned int, unsigned int);
-void __cdecl _FUN_00485910(unsigned int, float);
+void __cdecl AddChunk(unsigned int, unsigned int);
+void __cdecl AddChunk(unsigned int, float);
 
 // @fnv 0x005991b0
+// src: XBOX_RETAIL_PDB 0x005991b0
 // pdb: MediaSet::Save | MediaSet.obj | retail, vtable slot, high
 void MediaSet::SaveMediaSet()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::SaveName_00487010();
 
-    _FUN_00485910(0x314d414e, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x44));
+    AddChunk(0x314d414e, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x44));
 
     if (reinterpret_cast<S7010*>(reinterpret_cast<char*>(this) + 0x48)->Length() > 0)
     {
@@ -606,36 +615,36 @@ void MediaSet::SaveMediaSet()
                      reinterpret_cast<S7010*>(reinterpret_cast<char*>(this) + 0x98)->Length() + 1);
     }
 
-    _FUN_00485910(0x384d414e, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x50));
-    _FUN_00485910(0x394d414e, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x60));
-    _FUN_00485910(0x304d414e, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x70));
-    _FUN_00485910(0x4d414e41, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x80));
-    _FUN_00485910(0x4d414e42, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x90));
-    _FUN_00485910(0x4d414e43, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xa0));
-    _FUN_00485910(0x4d414e4a, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x54));
-    _FUN_00485910(0x4d414e4b, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x64));
-    _FUN_00485910(0x4d414e4c, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x74));
-    _FUN_00485910(0x4d414e4d, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x84));
-    _FUN_00485910(0x4d414e4e, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x94));
-    _FUN_00485910(0x4d414e4f, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xa4));
+    AddChunk(0x384d414e, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x50));
+    AddChunk(0x394d414e, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x60));
+    AddChunk(0x304d414e, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x70));
+    AddChunk(0x4d414e41, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x80));
+    AddChunk(0x4d414e42, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x90));
+    AddChunk(0x4d414e43, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xa0));
+    AddChunk(0x4d414e4a, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x54));
+    AddChunk(0x4d414e4b, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x64));
+    AddChunk(0x4d414e4c, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x74));
+    AddChunk(0x4d414e4d, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x84));
+    AddChunk(0x4d414e4e, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x94));
+    AddChunk(0x4d414e4f, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xa4));
 
     TESForm_AddChunk_3(0x4d414e50, *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0xa8));
 
-    _FUN_00485910(0x4d414e44, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xac));
-    _FUN_00485910(0x4d414e45, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xb0));
-    _FUN_00485910(0x4d414e46, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xb4));
-    _FUN_00485910(0x4d414e47, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xb8));
+    AddChunk(0x4d414e44, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xac));
+    AddChunk(0x4d414e45, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xb0));
+    AddChunk(0x4d414e46, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xb4));
+    AddChunk(0x4d414e47, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xb8));
 
     if (*reinterpret_cast<TESSound**>(reinterpret_cast<char*>(this) + 0xbc))
     {
-        _FUN_00485910(0x4d414e48,
+        AddChunk(0x4d414e48,
                       reinterpret_cast<TESSound*>(*reinterpret_cast<TESSound**>(reinterpret_cast<char*>(this) + 0xbc))
                           ->GetFormID());
     }
 
     if (*reinterpret_cast<TESSound**>(reinterpret_cast<char*>(this) + 0xc0))
     {
-        _FUN_00485910(0x4d414e49,
+        AddChunk(0x4d414e49,
                       reinterpret_cast<TESSound*>(*reinterpret_cast<TESSound**>(reinterpret_cast<char*>(this) + 0xc0))
                           ->GetFormID());
     }
@@ -645,6 +654,7 @@ void MediaSet::SaveMediaSet()
 }
 
 // @fnv 0x005978b0
+// src: XBOX_RETAIL_PDB 0x005978b0
 // pdb: MediaSet::~MediaSet | MediaSet.obj | retail, upstream name already matches, high
 MediaSet::~MediaSet()
 {}
@@ -662,12 +672,13 @@ struct MediaSetBattle : public MediaSet
 };
 
 // @fnv 0x00598890
+// src: XBOX_RETAIL_PDB 0x00598890
 // pdb: MediaSet::UpdateIncidentals | MediaSet.obj | retail, object-file run extension, high
 // pdb params: ticks
 // pdb locals: bDay, psky
 bool MediaSetBattle::UpdateBattleMusic(unsigned int ticks)
 {
-    if (ticks <= DAT_011ca9fc)
+    if (ticks <= g_uiMusicNextChangeTick)
     {
         return true;
     }
@@ -678,13 +689,13 @@ bool MediaSetBattle::UpdateBattleMusic(unsigned int ticks)
     if (m_bConditionWasTrue)
     {
         BSAudio::GetSingleton()->GetSoundHandleByFormID(pSoundOne->GetFormID(), 0x901).Play(false);
-        DAT_011ca9fc =
+        g_uiMusicNextChangeTick =
             GetRandomNumberInRange((int)(fOne * 1000.0), (int)(fThree * 1000.0)) + ticks;
     }
     else
     {
         BSAudio::GetSingleton()->GetSoundHandleByFormID(pSoundTwo->GetFormID(), 0x901).Play(false);
-        DAT_011ca9fc =
+        g_uiMusicNextChangeTick =
             GetRandomNumberInRange((int)(fTwo * 1000.0), (int)(fFour * 1000.0)) + ticks;
     }
     return true;
@@ -710,6 +721,7 @@ struct MediaFormCopyOperation
 
 // Copies Type, six layer entries and several scalar fields from another MediaSet, then calls CopyBase.
 // @fnv 0x00599550
+// src: XBOX_RETAIL_PDB 0x00599550
 // pdb: MediaSet::Copy | MediaSet.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -746,15 +758,16 @@ struct TextValue
 };
 struct StringRecord
 {
-    void FUN_004037f0(TextValue*);
+    void Set(TextValue*);
     void SetValues(TextValue value, float firstValue, float secondValue);
 };
 // @fnv 0x00599700
+// src: XBOX_DEBUG_PDB 0x00599700
 // pdb: MediaSet::MediaLayer::Copy | MediaSet.obj | debug, call graph, high
 // pdb params: l
 void StringRecord::SetValues(TextValue aTextValue, float afFirst, float afSecond)
 {
-    FUN_004037f0(aTextValue.Modelloader_GetReferencedThis(0));
+    Set(aTextValue.Modelloader_GetReferencedThis(0));
     reinterpret_cast<MediaSetEntry*>(this)->Attenuation = afFirst;
     reinterpret_cast<MediaSetEntry*>(this)->Percent = afSecond;
 }
@@ -763,7 +776,7 @@ struct LayerInfo : MediaSetEntry
 {
 
     const char* __thiscall Modelloader_GetReferencedThis(unsigned int index);
-    int __thiscall FUN_00408a80(const char* text);
+    int __thiscall BSStringT_char_StrCmp(const char* text);
     bool __thiscall MediaSet_MediaLayer_Compare(LayerInfo l);
 };
 // @fnv 0x00599a50
@@ -776,7 +789,7 @@ bool LayerInfo::MediaSet_MediaLayer_Compare(LayerInfo l)
         return true;
     if (Percent != l.Percent)
         return true;
-    if (FUN_00408a80(l.Modelloader_GetReferencedThis(0)))
+    if (BSStringT_char_StrCmp(l.Modelloader_GetReferencedThis(0)))
         return false;
     return true;
 }
@@ -787,6 +800,7 @@ struct MediaSetNameHolder : public TESForm, public TESFullName
 };
 
 // @fnv 0x00599d00
+// src: XBOX_DEBUG_PDB 0x00599d00
 // pdb: TESAmmoEffect::~TESAmmoEffect | TESAmmoEffect.obj | debug, object-file gap fill, medium
 MediaSetNameHolder::~MediaSetNameHolder()
 {}
@@ -796,8 +810,8 @@ bool __cdecl FalloutAudioMedia_MediaIsPlaying(unsigned long, bool);
 unsigned int __cdecl FalloutAudioMedia_MediaGetDuration(unsigned long);
 void __cdecl StartFade(int, int);
 void __cdecl PlayAudioMedia(int, const char*, unsigned int, bool, bool, float, unsigned int);
-void __cdecl FUN_008304c0();
-extern unsigned int DAT_011ca9fc;
+void __cdecl MediaPlay();
+extern unsigned int g_uiMusicNextChangeTick;
 
 // @fnv 0x00598060
 // pdb: MediaSet::UpdateLocation | MediaSet.obj | retail, call graph, low
@@ -818,7 +832,7 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
     b4 = reinterpret_cast<TESObjectREFR*>(apCtrl)->GetScale() < 100.0;
     if (this->bInCombat == 0 && abEnabled)
     {
-        DAT_011dd37c = 0;
+        g_uiMediaLocationNextCheckTick = 0;
     }
     local7 = FalloutAudioMedia_MediaGetDuration(2);
     flagDTmp = false;
@@ -840,7 +854,7 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
     }
     if (!((b2 && this->bInCombat == abEnabled && this->bInTension == GetControllerCondition(apCtrl) &&
            ((char)this->cCurrentLayer == (char)b4 || (char)this->cCurrentLayer != 0)) ||
-          DAT_011dd37c >= auiTime) ||
+          g_uiMediaLocationNextCheckTick >= auiTime) ||
         flagDTmp)
     {
     body:
@@ -849,7 +863,7 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
         {
             if (this->pSoundOne != 0 && !this->bStarted)
             {
-                BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0((int)this->pSoundOne->TESForm::GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x901).Play(false);
+                BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID((int)this->pSoundOne->TESForm::GetFormID_0084e3a0_2(), 0x901).Play(false);
             }
             ptrLocal = &this->pMLOne;
             this->bStarted = 1;
@@ -858,7 +872,7 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
         {
             if (this->bStarted && this->pSoundTwo != 0)
             {
-                BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0((int)this->pSoundTwo->TESForm::GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x901).Play(false);
+                BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID((int)this->pSoundTwo->TESForm::GetFormID_0084e3a0_2(), 0x901).Play(false);
             }
             ptrLocal = &this->pMLThree;
             this->bStarted = 0;
@@ -867,17 +881,17 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
         {
             if (this->bStarted && this->pSoundTwo != 0)
             {
-                BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0((int)this->pSoundTwo->TESForm::GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x901).Play(false);
+                BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID((int)this->pSoundTwo->TESForm::GetFormID_0084e3a0_2(), 0x901).Play(false);
             }
             ptrLocal = &this->pMLTwo;
             this->bStarted = 0;
         }
         if (ptrLocal != 0)
         {
-            DAT_011dd37c = auiTime;
+            g_uiMediaLocationNextCheckTick = auiTime;
             if (!abEnabled)
             {
-                DAT_011dd37c = (unsigned int)(this->fOne * 1000.0 + (double)DAT_011dd37c);
+                g_uiMediaLocationNextCheckTick = (unsigned int)(this->fOne * 1000.0 + (double)g_uiMediaLocationNextCheckTick);
             }
             local4 = 0;
             if (FalloutAudioMedia_MediaGetPosition((MEDIATYPE)3) != 0 && !flagDTmp)
@@ -893,7 +907,7 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
                 PlayAudioMedia(3, ptrLocal->Name.String(), (unsigned int)(this->fThree * 1000.0), true, true,
                                ptrLocal->Attenuation, (unsigned int)local4);
             }
-            FUN_008304c0();
+            MediaPlay();
         }
         else
         {
@@ -908,7 +922,7 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
     {
         if ((char)b4 == 0)
         {
-            if (auiTime > DAT_011ca9fc)
+            if (auiTime > g_uiMusicNextChangeTick)
             {
                 if (this->bStarted == 0)
                 {
@@ -924,12 +938,12 @@ bool MediaSet::PointLocation(unsigned int auiTime, bool abEnabled, MediaLocation
     return retVal;
 }
 
-namespace fnv_00598550 {
+namespace fnv_UpdateBattle {
 struct DungeonController
 {
-    void FUN_007037c0(unsigned int);
+    void BGSMenuPacker_RecomputePacking(unsigned int);
 };
-extern DungeonController* DAT_011dd374;
+extern DungeonController* g_pActiveMediaLocationController;
 bool FalloutAudioMedia_MediaIsPlaying(unsigned long, bool);
 unsigned int FalloutAudioMedia_MediaGetDuration(unsigned long);
 void FalloutAudioMedia_MediaPause();
@@ -939,8 +953,9 @@ struct DungeonMediaSet : MediaSet
 {
     bool UpdatePlayback(bool bInCombat, unsigned int ticks, int mType);
 };
-// Starts, refreshes or fades the media set's audio based on active, time and mediaType, updating DAT_011ca9fc and the playing flag.
+// Starts, refreshes or fades the media set's audio based on active, time and mediaType, updating g_uiMusicNextChangeTick and the playing flag.
 // @fnv 0x00598550
+// src: XBOX_RETAIL_PDB 0x00598550
 // pdb: MediaSet::UpdateBattle | MediaSet.obj | retail, call graph, high
 // pdb params: bInCombat, ticks, mType
 // pdb locals: bIsLoaded, dur, bShouldPlayIntro, bShouldPlayOutro
@@ -955,7 +970,7 @@ bool DungeonMediaSet::UpdatePlayback(bool bInCombat, unsigned int ticks, int mTy
         {
             if (pSoundOne && !bStarted)
                 BSAudio::GetSingleton()->GetSoundHandleByFormID(pSoundOne->GetFormID(), 0x901).Play(false);
-            DAT_011ca9fc = ticks - 1;
+            g_uiMusicNextChangeTick = ticks - 1;
             bStarted = true;
             FalloutAudioMedia::PlayMedia((MEDIATYPE)mType, pMLOne.Name.String(),
                                          (unsigned int)(fTwo * 1000.0), true, true,
@@ -963,19 +978,19 @@ bool DungeonMediaSet::UpdatePlayback(bool bInCombat, unsigned int ticks, int mTy
             FalloutAudioMedia::EndMediaUpdate();
             FalloutAudioMedia_MediaPause();
         }
-        if (ticks > DAT_011ca9fc + fOne)
+        if (ticks > g_uiMusicNextChangeTick + fOne)
         {
             ResetThreadFlags();
             bStarted = true;
         }
         unsigned int length = FalloutAudioMedia_MediaGetDuration(mType);
-        if (length && ticks > DAT_011ca9fc + length - 1000)
+        if (length && ticks > g_uiMusicNextChangeTick + length - 1000)
         {
             FalloutAudioMedia::PlayMedia((MEDIATYPE)mType, pMLOne.Name.String(),
                                          (unsigned int)(fTwo * 1000.0), true, true,
                                          pMLOne.Attenuation, 0);
             FalloutAudioMedia::EndMediaUpdate();
-            DAT_011ca9fc = ticks;
+            g_uiMusicNextChangeTick = ticks;
         }
     }
     else
@@ -990,15 +1005,15 @@ bool DungeonMediaSet::UpdatePlayback(bool bInCombat, unsigned int ticks, int mTy
         {
             if (pSoundTwo)
                 BSAudio::GetSingleton()->GetSoundHandleByFormID(pSoundTwo->GetFormID(), 0x901).Play(false);
-            DAT_011ca9fc = ticks + fThree * 1000.0;
-            if (DAT_011dd374)
-                DAT_011dd374->FUN_007037c0(DAT_011ca9fc);
+            g_uiMusicNextChangeTick = ticks + fThree * 1000.0;
+            if (g_pActiveMediaLocationController)
+                g_pActiveMediaLocationController->BGSMenuPacker_RecomputePacking(g_uiMusicNextChangeTick);
             bStarted = false;
         }
     }
     return bInCombat;
 }
-}  // namespace fnv_00598550
+}  // namespace fnv_UpdateBattle
 
 struct MediaLayerCompare
 {
@@ -1015,6 +1030,7 @@ struct MediaSetCompare : MediaSet
 
 // Compares this MediaSet with form cast to MediaSet: returns true if any layer, scalar field or base comparison differs.
 // @fnv 0x005997c0
+// src: XBOX_RETAIL_PDB 0x005997c0
 // pdb: MediaSet::Compare | MediaSet.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp

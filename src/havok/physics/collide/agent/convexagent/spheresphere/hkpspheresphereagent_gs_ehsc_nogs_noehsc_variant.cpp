@@ -7,7 +7,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C" void __cdecl hkpSphereSphereAgent_staticGetPenetrations(void* bodyA, void* bodyB, void* input, void* collector);
 void __stdcall hkpSphereSphereAgent_getPenetrations(void* a, void* c, void* b, void* d);
-struct S_00d3f660_Owner
+struct hkpSphereSphereAgent_Owner
 {
     virtual void v0();
     virtual void v1();
@@ -16,11 +16,11 @@ struct S_00d3f660_Owner
     virtual void v4();
     virtual void Release(unsigned short id, void* arg);
 };
-struct S_00d3f660
+struct hkpSphereSphereAgent
 {
-    virtual ~S_00d3f660();
+    virtual ~hkpSphereSphereAgent();
     int unk4;
-    S_00d3f660_Owner* unk8;
+    hkpSphereSphereAgent_Owner* unk8;
     unsigned short unkC;
     void ReleaseAndDelete(void* constraintOwner);
 };
@@ -29,7 +29,7 @@ struct S_00d3f660
 #include <windows.h>
 unsigned __int64 __cdecl __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
 struct SRadius
 {
@@ -100,12 +100,12 @@ struct SListener
     virtual void v04(SProxy* a, SProxy* b) = 0;
 };
 // @fnv 0x00d3f6a0
-// src: XBOX_PDB 0x00d3f6a0
+// src: XBOX_RETAIL_PDB 0x00d3f6a0
 // pdb: hkpSphereSphereAgent::staticGetPenetrations | hkpSphereSphereAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 extern "C" void __cdecl hkpSphereSphereAgent_staticGetPenetrations(void* bodyA, void* bodyB, void* input, void* collector)
 {
-    STraceBuf* pBuf = (STraceBuf*)TlsGetValue(DAT_0126835c);
+    STraceBuf* pBuf = (STraceBuf*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->unk04 < pBuf->unk0C)
     {
         STraceRec* pRec = pBuf->unk04;
@@ -127,7 +127,7 @@ extern "C" void __cdecl hkpSphereSphereAgent_staticGetPenetrations(void* bodyA, 
     {
         ((SListener*)collector)->v04(pA, pB);
     }
-    STraceBuf* pBuf2 = (STraceBuf*)TlsGetValue(DAT_0126835c);
+    STraceBuf* pBuf2 = (STraceBuf*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf2->unk04 < pBuf2->unk0C)
     {
         STraceRec* pRec2 = pBuf2->unk04;

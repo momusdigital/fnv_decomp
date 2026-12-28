@@ -8,6 +8,7 @@ extern "C" size_t __cdecl strlen(const char*);
 
 // Allocates len+5 bytes and formats "%s = %c" from str and c into the new buffer, returning it.
 // @fnv 0x00a7d3d0
+// src: XBOX_RETAIL_PDB 0x00a7d3d0
 // pdb: NiGetViewerString | NiViewerStrings.obj | retail, string-set bridge, high
 // pdb params: pcRttiName
 // pdb locals: pcString, uiLen
@@ -26,7 +27,7 @@ void* __cdecl NiMalloc(unsigned int size);
 
 // Allocates a buffer sized from strlen(name) plus 0xf and writes "%s = %d" with name and value into it, returning the buffer.
 // @fnv 0x00a7d4d0
-// src: XBOX_PDB 0x00a7d4d0
+// src: XBOX_RETAIL_PDB 0x00a7d4d0
 // pdb: NiGetViewerString | NiViewerStrings.obj | retail, string-set bridge, high
 // pdb params: pcRttiName
 // pdb locals: pcString, uiLen
@@ -38,13 +39,13 @@ char* __cdecl NiGetViewerString_00a7d4d0(const char* pcPrefix, int iValue)
     return buf;
 }
 
-namespace fnv_00a7d5e0 {
+namespace fnv_NiGetViewerString {
 int __cdecl NiSprintf(char*, unsigned int, char const*, ...);
 void* _NiMalloc(unsigned int);
 
 // Allocates a buffer and formats "name = value" (or "name = NULL" when value is null), returning the buffer.
 // @fnv 0x00a7d5e0
-// src: XBOX_PDB 0x00a7d5e0
+// src: XBOX_RETAIL_PDB 0x00a7d5e0
 // pdb: NiGetViewerString | NiViewerStrings.obj | retail, string-set bridge, high
 // pdb params: pcRttiName
 // pdb locals: pcString, uiLen
@@ -65,11 +66,11 @@ char* NiGetViewerString_00a7d5e0(char const* pcPrefix, char const* pcValue)
         return buf;
     }
 }
-}  // namespace fnv_00a7d5e0
+}  // namespace fnv_NiGetViewerString
 
 // Allocates strlen(str)+9 bytes with NiMalloc and formats "--- %s ---" into it, returning the buffer.
 // @fnv 0x00a7d330
-// src: COMMUNITY 0x00a7d330
+// src: XBOX_RETAIL_PDB 0x00a7d330
 // pdb: NiGetViewerString | NiViewerStrings.obj | retail, string-set bridge, high
 // pdb params: pcRttiName
 // pdb locals: pcString, uiLen
@@ -83,7 +84,7 @@ char* NiViewerStrings_NiGetViewerString_Title(const char* pcText)
 
 // Allocates a buffer sized to the name plus 9 and formats it as "name = true" or "name = false" depending on value, returning the buffer.
 // @fnv 0x00a7d370
-// src: XBOX_PDB 0x00a7d370
+// src: XBOX_RETAIL_PDB 0x00a7d370
 // pdb: NiGetViewerString | NiViewerStrings.obj | retail, string-set bridge, high
 // pdb params: pcRttiName
 // pdb locals: pcString, uiLen
@@ -100,7 +101,7 @@ char* NiGetViewerString(const char* pcPrefix, bool bValue)
 
 // Formats str and value into a newly allocated buffer as "%s = %u" and returns it.
 // @fnv 0x00a7d410
-// src: XBOX_PDB 0x00a7d410
+// src: XBOX_RETAIL_PDB 0x00a7d410
 // pdb: NiGetViewerString | NiViewerStrings.obj | retail, call graph, high
 // pdb params: pcRttiName
 // pdb locals: pcString, uiLen
@@ -116,7 +117,7 @@ void* __cdecl _NiMalloc(unsigned int);
 int __cdecl _NiSprintf(char*, unsigned int, const char*, ...);
 // Allocates a buffer sized to the string plus 10, formats "str = value" into it with _NiSprintf, and returns the buffer.
 // @fnv 0x00a7d450
-// src: XBOX_PDB 0x00a7d450
+// src: XBOX_RETAIL_PDB 0x00a7d450
 // pdb: NiGetViewerString | NiViewerStrings.obj | retail, string-set bridge, high
 // pdb params: pcRttiName
 // pdb locals: pcString, uiLen
@@ -130,7 +131,7 @@ char* __cdecl NiGetViewerString_00a7d450(const char* pcPrefix, short sValue)
 
 // Allocates a buffer sized for name plus 9 bytes and writes "name = value" into it with the given unsigned short value, returning the buffer.
 // @fnv 0x00a7d490
-// src: XBOX_PDB 0x00a7d490
+// src: XBOX_RETAIL_PDB 0x00a7d490
 // pdb: NiGetViewerString | NiViewerStrings.obj | retail, string-set bridge, high
 // pdb params: pcRttiName
 // pdb locals: pcString, uiLen
@@ -146,7 +147,7 @@ void* __cdecl _NiMalloc(unsigned int);
 int __cdecl _NiSprintf(char*, unsigned int, const char*, ...);
 // Allocates a buffer sized to the string length plus 14 and formats "%s = %u" from the string and unsigned value into it, returning the buffer.
 // @fnv 0x00a7d510
-// src: XBOX_PDB 0x00a7d510
+// src: XBOX_DEBUG_PDB 0x00a7d510
 // pdb: NiGetViewerString | NiViewerStrings.obj | debug, call graph, medium
 // pdb params: pcPrefix, uiValue
 // pdb locals: pcString, uiLen
@@ -160,7 +161,7 @@ char* __cdecl NiGetViewerString_00a7d510(const char* a, unsigned int uiValue)
 
 // Allocates a buffer sized to str plus 20 bytes and writes "str = val" into it with %g formatting, returning the buffer.
 // @fnv 0x00a7d550
-// src: XBOX_PDB 0x00a7d550
+// src: XBOX_RETAIL_PDB 0x00a7d550
 // pdb: NiGetViewerString | NiViewerStrings.obj | retail, string-set bridge, high
 // pdb params: pcRttiName
 // pdb locals: pcString, uiLen
@@ -176,7 +177,7 @@ void* __cdecl _NiMalloc(unsigned int);
 int __cdecl _NiSprintf(char*, unsigned int, const char*, ...);
 // Allocates a buffer sized to the name plus 16 bytes and formats "name = pointer" into it, returning the buffer.
 // @fnv 0x00a7d5a0
-// src: XBOX_PDB 0x00a7d5a0
+// src: XBOX_RETAIL_PDB 0x00a7d5a0
 // pdb: NiGetViewerString | NiViewerStrings.obj | retail, string-set bridge, high
 // pdb params: pcRttiName
 // pdb locals: pcString, uiLen

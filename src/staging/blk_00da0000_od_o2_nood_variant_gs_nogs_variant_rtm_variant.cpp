@@ -41,24 +41,24 @@ class ScratchOwner
     void hkpCollisionDispatcher_registerAgent3(ScratchBlock* f, int typeA, int typeB);
 };
 void __cdecl hkListAgent3_registerAgent3(ScratchOwner* dispatcher);
-struct S00da0780_Member
+struct getVtablehkLocalFrameGroup_Member
 {
-    S00da0780_Member(FinishingFlag flag);  // FUN_00cb0a70
+    getVtablehkLocalFrameGroup_Member(FinishingFlag flag);  // ReturnSelf_Class
     int m_iWordAt00;
 };
-class __declspec(align(16)) S00da0780_Object
+class __declspec(align(16)) hkLocalFrameGroup
 {
   public:
-    S00da0780_Object(FinishingFlag flag) : m_kMember(flag)
+    hkLocalFrameGroup(FinishingFlag flag) : m_kMember(flag)
     {}
     virtual void vf00();
     int unk04;
-    S00da0780_Member m_kMember;
+    getVtablehkLocalFrameGroup_Member m_kMember;
     int unk0C;
 };
 const void* __cdecl getVtablehkLocalFrameGroup();
 #include <xmmintrin.h>
-__declspec(align(16)) struct FUN_00da7180_cls
+__declspec(align(16)) struct AssignFields_Class
 {
     __m128 m_v00;
     __m128 m_v10;
@@ -68,18 +68,18 @@ __declspec(align(16)) struct FUN_00da7180_cls
     unsigned int m_i2C;
     unsigned int m_i30;
 
-    FUN_00da7180_cls* AssignFields_00da7180(const FUN_00da7180_cls* src);
+    AssignFields_Class* AssignFields(const AssignFields_Class* src);
 };
 
 extern char g_initFlag;
 void __cdecl ValidateHavokKeyCode(char*);
 
-class S00da8180_Lane
+class S_AabbCastMachine_Lane
 {
   public:
-    S00da8180_Lane(const __m128& x) : m_vValue(x)
+    S_AabbCastMachine_Lane(const __m128& x) : m_vValue(x)
     {}
-    S00da8180_Lane(float x)
+    S_AabbCastMachine_Lane(float x)
     {
         m_vValue = ::_mm_load_ss(&x);
     }
@@ -102,16 +102,16 @@ class S00da8180_Lane
     __m128 m_vValue;
 };
 
-class S00da8180_Quad4
+class S_AabbCastMachine_Quad4
 {
   public:
-    S00da8180_Quad4()
+    S_AabbCastMachine_Quad4()
     {}
-    S00da8180_Quad4(const S00da8180_Quad4& v)
+    S_AabbCastMachine_Quad4(const S_AabbCastMachine_Quad4& v)
     {
         m_vComponents = v.m_vComponents;
     }
-    void operator=(const S00da8180_Quad4& v)
+    void operator=(const S_AabbCastMachine_Quad4& v)
     {
         m_vComponents = v.m_vComponents;
     }
@@ -119,19 +119,19 @@ class S00da8180_Quad4
     {
         m_vComponents = ::_mm_setzero_ps();
     }
-    __forceinline void setSub4(const S00da8180_Quad4& a, const S00da8180_Quad4& b)
+    __forceinline void setSub4(const S_AabbCastMachine_Quad4& a, const S_AabbCastMachine_Quad4& b)
     {
         m_vComponents = ::_mm_sub_ps(a.m_vComponents, b.m_vComponents);
     }
-    __forceinline void setMul4(const S00da8180_Lane& r, const S00da8180_Quad4& v)
+    __forceinline void setMul4(const S_AabbCastMachine_Lane& r, const S_AabbCastMachine_Quad4& v)
     {
         m_vComponents = ::_mm_mul_ps(r.broadcast(), v.m_vComponents);
     }
-    __forceinline void mul4(const S00da8180_Lane& s)
+    __forceinline void mul4(const S_AabbCastMachine_Lane& s)
     {
         m_vComponents = ::_mm_mul_ps(s.broadcast(), m_vComponents);
     }
-    __forceinline S00da8180_Lane horizontalAdd3() const
+    __forceinline S_AabbCastMachine_Lane horizontalAdd3() const
     {
         __m128 xy = ::_mm_add_ss(::_mm_shuffle_ps(m_vComponents, m_vComponents, 0x55), m_vComponents);
         return ::_mm_add_ss(::_mm_shuffle_ps(m_vComponents, m_vComponents, 0xaa), xy);
@@ -149,42 +149,42 @@ class S00da8180_Quad4
     __m128 m_vComponents;
 };
 
-struct S00da8180_MoppCodeInfo
+struct S_AabbCastMachine_MoppCodeInfo
 {
-    S00da8180_Quad4 m_offset;
+    S_AabbCastMachine_Quad4 m_offset;
     inline float getScale() const
     {
         return m_offset(3);
     }
 };
 
-struct S00da8180_MoppCode
+struct S_AabbCastMachine_MoppCode
 {
     int m_ppVirtualMethodTable;
     int m_refs;
     int m_pad08;
     int m_pad0c;
-    S00da8180_MoppCodeInfo m_info;
+    S_AabbCastMachine_MoppCodeInfo m_info;
     const unsigned char* m_data;
     int m_iElementCount;
     int m_pRayCursor;
 };
 
-struct S00da8180_MoppShape
+struct S_AabbCastMachine_MoppShape
 {
     int m_ppVirtualMethodTable;
     int m_refs;
     int m_ulUserData;
     int m_type;
     int m_pShapeCollection;
-    const S00da8180_MoppCode* m_pMoppCode;
-    inline const S00da8180_MoppCode* getMoppCode() const
+    const S_AabbCastMachine_MoppCode* m_pMoppCode;
+    inline const S_AabbCastMachine_MoppCode* getMoppCode() const
     {
         return m_pMoppCode;
     }
 };
 
-struct S00da8180_CastShape
+struct S_AabbCastMachine_CastShape
 {
     int m_ppVirtualMethodTable;
     int m_refs;
@@ -196,7 +196,7 @@ struct S00da8180_CastShape
     }
 };
 
-struct S00da8180_CastBody
+struct S_AabbCastMachine_CastBody
 {
     const void* m_pCollisionShape;
     inline const void* getShape() const
@@ -207,18 +207,18 @@ struct S00da8180_CastBody
 
 struct __declspec(align(16)) AabbCastInput
 {
-    S00da8180_Quad4 m_vFrom;
-    S00da8180_Quad4 m_vTo;
-    S00da8180_Quad4 m_vHalfExtents;
+    S_AabbCastMachine_Quad4 m_vFrom;
+    S_AabbCastMachine_Quad4 m_vTo;
+    S_AabbCastMachine_Quad4 m_vHalfExtents;
     int m_pad30;
-    const S00da8180_CastBody* m_pFirstCastBody;
-    const S00da8180_CastBody* m_pSecondCastBody;
+    const S_AabbCastMachine_CastBody* m_pFirstCastBody;
+    const S_AabbCastMachine_CastBody* m_pSecondCastBody;
 };
 
 struct __declspec(align(16)) MachineVectorIndexRecord
 {
-    S00da8180_Quad4 m_offset;
-    S00da8180_Quad4 SetCenterPosition;
+    S_AabbCastMachine_Quad4 m_offset;
+    S_AabbCastMachine_Quad4 SetCenterPosition;
     float m_fValueAtOffset20;
     int m_iValueAtOffset04;
     float m_FtoBoxRatio;
@@ -228,18 +228,18 @@ struct __declspec(align(16)) MachineVectorIndexRecord
 
 struct __declspec(align(16)) Vector4Pair
 {
-    S00da8180_Quad4 m_vFrom;
-    S00da8180_Quad4 m_vTo;
+    S_AabbCastMachine_Quad4 m_vFrom;
+    S_AabbCastMachine_Quad4 m_vTo;
 };
 
-class S00da8180_AabbCastMachine
+class hkpMoppAabbCastVirtualMachine_AabbCastMachine
 {
   public:
     int m_pad00;
     int m_pad04;
     int m_pad08;
     int m_pad0c;
-    const S00da8180_MoppCode* m_pMoppCode;
+    const S_AabbCastMachine_MoppCode* m_pMoppCode;
     float m_vRayDirectionVector;
     int m_iRayDirectionIndex;
     float m_fEarlyOutHitFraction;
@@ -250,13 +250,13 @@ class S00da8180_AabbCastMachine
     int m_isStartQuery;
 
     void hkpMoppAabbCastVirtualMachine_queryRayOnTree(const MachineVectorIndexRecord* query, const unsigned char* pc, Vector4Pair* fQuery, int level);
-    void ProcessAndReturnValue_00da8180(const AabbCastInput& input, void* castCollector, void* startCollector);
+    void S_AabbCastMachine(const AabbCastInput& input, void* castCollector, void* startCollector);
 };
 
 extern void visitLevel(int);
 
 // src: XBOX_RETAIL_PDB 0x00da71c0
-__declspec(noinline) void S00da8180_AabbCastMachine::hkpMoppAabbCastVirtualMachine_queryRayOnTree(const MachineVectorIndexRecord* query,
+__declspec(noinline) void hkpMoppAabbCastVirtualMachine_AabbCastMachine::hkpMoppAabbCastVirtualMachine_queryRayOnTree(const MachineVectorIndexRecord* query,
                                                                   const unsigned char* pc, Vector4Pair* fQuery,
                                                                   int level)
 {
@@ -275,7 +275,7 @@ __declspec(noinline) void S00da8180_AabbCastMachine::hkpMoppAabbCastVirtualMachi
 // pdb: hkpMoppAabbCastVirtualMachine::aabbCast | hkpMoppAabbCastVirtualMachine.obj | retail, object-file run extension, low
 // pdb params: input, castCollector, startCollector
 // pdb locals: query, fQuery
-void S00da8180_AabbCastMachine::ProcessAndReturnValue_00da8180(const AabbCastInput& input, void* castCollector, void* startCollector)
+void hkpMoppAabbCastVirtualMachine_AabbCastMachine::S_AabbCastMachine(const AabbCastInput& input, void* castCollector, void* startCollector)
 {
     if (!g_initFlag)
     {
@@ -286,11 +286,11 @@ void S00da8180_AabbCastMachine::ProcessAndReturnValue_00da8180(const AabbCastInp
         }
     }
     m_pRayCastInput = &input;
-    const S00da8180_MoppShape* bvB = static_cast<const S00da8180_MoppShape*>(input.m_pSecondCastBody->getShape());
+    const S_AabbCastMachine_MoppShape* bvB = static_cast<const S_AabbCastMachine_MoppShape*>(input.m_pSecondCastBody->getShape());
     m_pMoppCode = bvB->getMoppCode();
     m_pPointCollector = castCollector;
     m_startCollector = startCollector;
-    m_iRayDirectionIndex = static_cast<const S00da8180_CastShape*>(input.m_pFirstCastBody->getShape())->getType();
+    m_iRayDirectionIndex = static_cast<const S_AabbCastMachine_CastShape*>(input.m_pFirstCastBody->getShape())->getType();
     m_fEarlyOutHitFraction = 1.0f;
     m_refEarlyOutHitFraction = m_fEarlyOutHitFraction;
     const unsigned char* programCounter = &m_pMoppCode->m_data[0];

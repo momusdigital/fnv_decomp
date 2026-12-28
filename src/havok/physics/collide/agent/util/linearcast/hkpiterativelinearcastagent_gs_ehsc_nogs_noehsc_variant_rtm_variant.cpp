@@ -98,9 +98,9 @@ struct IterativeSweep_hkpCdPointCollector
     float m_fEarlyOutDistance;
 };
 
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 
-extern char DAT_010cebe0;
+extern char hkpSimpleClosestContactCollector_vtable;
 struct __declspec(align(16)) IterativeSweep_hkpSimpleClosestContactCollector
 {
     void* m_ppVirtualMethodTable;
@@ -109,8 +109,8 @@ struct __declspec(align(16)) IterativeSweep_hkpSimpleClosestContactCollector
     IterativeSweep_hkContactPoint m_kHitPoint;
     __forceinline IterativeSweep_hkpSimpleClosestContactCollector()
     {
-        m_fEarlyOutDistance = m_kHitPoint.m_vSeparatingNormal.w = DAT_0104da48;
-        m_ppVirtualMethodTable = &DAT_010cebe0;
+        m_fEarlyOutDistance = m_kHitPoint.m_vSeparatingNormal.w = g_D2E9B0MaxDistance_0104da48;
+        m_ppVirtualMethodTable = &hkpSimpleClosestContactCollector_vtable;
         m_bHit = false;
     }
 };
@@ -299,7 +299,7 @@ __forceinline IterativeSweep_hkpLinearCastFunc IterativeSweep_getLinearCastFunc(
 // pdb: hkpIterativeLinearCastAgent::staticLinearCast | hkpIterativeLinearCastAgent.obj | retail, object-file run extension, low
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: in2, startPointCollector, event, currentFraction, assertBuf, ostr, checkPointCollector, ms, bodyACopy
-void Object_ProcessEntries_00daf8e0(const IterativeSweep_hkpCdBody* bodyA, const IterativeSweep_hkpCdBody* bodyB,
+void D41FD0StaticLinearCast_00daf8e0(const IterativeSweep_hkpCdBody* bodyA, const IterativeSweep_hkpCdBody* bodyB,
                   const IterativeSweep_hkpLinearCastCollisionInput* input,
                   IterativeSweep_hkpCdPointCollector* castCollector, IterativeSweep_hkpCdPointCollector* startCollector)
 {
@@ -363,9 +363,9 @@ void Object_ProcessEntries_00daf8e0(const IterativeSweep_hkpCdBody* bodyA, const
 
     while (--iterations >= 0)
     {
-        projectedDistance.m_kHitPoint.m_vSeparatingNormal.w = DAT_0104da48;
+        projectedDistance.m_kHitPoint.m_vSeparatingNormal.w = g_D2E9B0MaxDistance_0104da48;
         projectedDistance.m_bHit = false;
-        projectedDistance.m_fEarlyOutDistance = DAT_0104da48;
+        projectedDistance.m_fEarlyOutDistance = g_D2E9B0MaxDistance_0104da48;
 
         IterativeSweep_hkVector4 hitDist;
         hitDist.SetAllComponents(localTransform);

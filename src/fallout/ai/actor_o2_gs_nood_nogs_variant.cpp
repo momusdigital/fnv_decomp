@@ -14,7 +14,7 @@
 #include "../../../include/hkaSkeleton.h"
 
 #include <xmmintrin.h>
-extern const __m128 DAT_010c71e0;
+extern const __m128 g_rotationOffset_010c71e0;
 
 
 __forceinline hkSimdReal::hkSimdReal(const __m128& value)
@@ -64,7 +64,7 @@ __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& quat, cons
     const hkVector4& imag = reinterpret_cast<const hkVector4&>(quat);
     qreal.setBroadcast3(imag);
     hkVector4 q2minus1;
-    q2minus1.m_vComponents = _mm_add_ps(_mm_mul_ps(qreal.m_vComponents, qreal.m_vComponents), DAT_010c71e0);
+    q2minus1.m_vComponents = _mm_add_ps(_mm_mul_ps(qreal.m_vComponents, qreal.m_vComponents), g_rotationOffset_010c71e0);
     hkVector4 ret;
     ret.setMul4(q2minus1, direction);
     hkVector4 imagDotDir;
@@ -86,8 +86,8 @@ void hkVector4::SetTransformedPoint(const hkQsTransform& a, const hkVector4& b)
     setAdd4(a.m_vTranslation, *this);
 }
 
-namespace fnv_00cda340 {
-extern hkVector4 DAT_010c71e0;
+namespace fnv_syncModelSpace {
+extern hkVector4 g_rotationOffset_010c71e0;
 
 __forceinline void SetRotatedDirection(hkVector4& out, const hkQuaternion& quat, const hkVector4& direction)
 {
@@ -95,7 +95,7 @@ __forceinline void SetRotatedDirection(hkVector4& out, const hkQuaternion& quat,
     const __m128 q = imag.m_vComponents;
     const __m128 d = direction.m_vComponents;
     __m128 qreal = _mm_shuffle_ps(q, q, 0xff);
-    __m128 ret = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(qreal, qreal), DAT_010c71e0.m_vComponents), d);
+    __m128 ret = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(qreal, qreal), g_rotationOffset_010c71e0.m_vComponents), d);
     const __m128 imagDotDir = imag.dot3(direction).m_vValue;
     ret = _mm_add_ps(ret, _mm_mul_ps(_mm_shuffle_ps(imagDotDir, imagDotDir, 0), q));
     __m128 cross = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(d, d, 0xd2), _mm_shuffle_ps(q, q, 0xc9)),
@@ -122,7 +122,7 @@ struct SkeletonPoseData
 };
 
 // @fnv 0x00cda340
-// src: COMMUNITY 0x00cda340
+// src: XBOX_RETAIL_PDB 0x00cda340
 // pdb: hkaPose::syncModelSpace | hkaPose.obj | retail, upstream name already matches, high
 // pdb locals: numBones, assertBuf, ostr
 void SkeletonPoseData::hkaPose_syncModelSpace()
@@ -159,4 +159,4 @@ void SkeletonPoseData::hkaPose_syncModelSpace()
     }
     m_bPoseFlag = true;
 }
-}  // namespace fnv_00cda340
+}  // namespace fnv_syncModelSpace

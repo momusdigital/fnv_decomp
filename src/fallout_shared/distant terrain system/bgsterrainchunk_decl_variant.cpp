@@ -18,11 +18,11 @@
 
 // src/fallout_shared/distant terrain system/bgsterrainchunk.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/distant terrain system/bgsterrainchunk.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_006fa840_shell
+struct GetByteAt5D_Class
 {
     unsigned char GetByteAt5D();
 };
-struct FUN_006fb150_shell
+struct GetByteAtOffset5C_Class
 {
     unsigned char GetByteAtOffset5C();
 };
@@ -30,18 +30,18 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct FUN_006fb6e0_shell
+struct BGSTerrainChunk_View
 {
     void BGSTerrainChunk_Hide();
 };
-struct FUN_006fb940_shell
+struct BSShaderPPLightingProperty_SetLODTexParams_Class
 {
     void BSShaderPPLightingProperty_SetLODTexParams(float a, float b, float c);
 };
 extern int _sprintf_s(char*, unsigned int, const char*, ...);
 extern "C" void __cdecl UpdateListItems();
 void __cdecl BGSTerrainManager_ShowMinimumDetail();
-struct FakeWorld006faad0
+struct BGSTerrainChunkLoadTask_FakeWorld
 {
     virtual const char* f0();
     virtual const char* f1();
@@ -121,7 +121,7 @@ struct FakeWorld006faad0
     virtual const char* f75();
     virtual const char* GetStr();
 };
-void BGSTerrainChunkLoadTask_ctor(char* apChunk, FakeWorld006faad0* apWorld, int aiX, short aiY, short aiLevel);
+void BGSTerrainChunkLoadTask_ctor(char* apChunk, BGSTerrainChunkLoadTask_FakeWorld* apWorld, int aiX, short aiY, short aiLevel);
 int __cdecl _sprintf(char*, const char*, ...);
 struct FakeFab
 {
@@ -204,17 +204,17 @@ struct FakeFab
     virtual const char* GetStr();
 };
 void __cdecl BGSTerrainChunk_BuildChunkNormalTextureFileName(char* apOutput, FakeFab* apWorld, int aiLevel, short asCellX, short asCellY);
-struct FUN_006fb760_shell
+struct Show_Class
 {
     void BGSTerrainChunk_Show();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_006fbfe0_shell
+struct GetFlagOrValue_Class
 {
     unsigned int GetFlagOrValue();
 };
 class BSSoundHandle;
-extern IOManager* DAT_01202d98;
+extern IOManager* reloadAudio_01202d98;
 struct FakeObj
 {
     virtual void v0();
@@ -298,35 +298,35 @@ struct FakeObj
 int __cdecl _sprintf(char*, const char*, ...);
 void __cdecl BGSTerrainChunk_BuildChunkDiffuseTextureFileName(char* apOutput, FakeObj* apWorld, int aiLevel, short asCellX, short asCellY);
 struct GO;
-struct FUN_006fea10_Class
+struct CheckMeshSolid_Class
 {
     unsigned char BGSTerrainNode_CheckMeshSolidUnderMe(bool);
 };
 struct SoundListView
 {
-    bool _ref_008256d0();
-    GO** _ref_006815c0();
-    SoundListView* _ref_00726070();
+    bool IsEmpty_008256d0();
+    GO** GetItem_ref_006815c0();
+    SoundListView* BSstrcat_00726070_2();
 };
-extern SoundListView g_011d8624;
+extern SoundListView g_kSelfRegisteredList;
 void UpdateSoundListItems();
 // pdb: class ModelLoader, size 0x30 (here 0x1), 12 members
 struct ModelLoader
 {
     void QueueModelFilePath(const char*, int, QueuedFile*);
 };
-struct FUN_0043cc60_shell
+struct GetIOTaskPriority_Class
 {
     int IOTask_GetIOTaskPriority();
 };
 extern ModelLoader* g_modelLoader;
 void __cdecl BGSTerrainChunk_BuildChunkDiffuseTextureFileName(char*, FakeObj*, int, short, short);
-extern "C" char DAT_011d85ec;
-// NiPoint3: FUN_00439680 at 0x00439680 takes const NiPoint3& in Bound and bgsautowater.
-struct FUN_0043d410
+extern "C" char g_iTerrainChunkCount;
+// NiPoint3: BSMultiBound_SetHalfExtents at 0x00439680 takes const NiPoint3& in Bound and bgsautowater.
+struct UpdateObjectLighting_Class
 {
     int a, b, c;
-    FUN_0043d410(float, bool, bool);
+    UpdateObjectLighting_Class(float, bool, bool);
 };
 struct TESObjectDoorController
 {
@@ -337,21 +337,21 @@ struct Obj006fac;
 struct Ref006fac
 {
     Obj006fac* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(void*);
+    void Reset_Class_0066b0d0(void*);
     int data;
 };
 struct Obj006fac
 {
     Obj006fac* Modelloader_GetReferencedThis();
     Obj006fac* BGSTerrainManager_GetLODLandRoot();
-    Obj006fac* FUN_006629f0();
+    Obj006fac* GetAnimationData();
     Obj006fac* NiObjectNET_GetControllers();
     NiPoint3& GetOffsetC();
-    NiPoint3& FUN_00500940();
+    NiPoint3& GetHeader_00500940();
     float GetFieldCC();
-    void FUN_00439920(void*);
+    void SetAnimationData(void*);
     void UpdateProperties();
-    void NiAVObject_Update(const FUN_0043d410&);
+    void NiAVObject_Update(const UpdateObjectLighting_Class&);
     unsigned char GetByteAtOffset5C();
     unsigned char GetByteAt5D();
     virtual void v0();
@@ -411,10 +411,10 @@ struct Obj006fac
     virtual void v54();
     virtual void attach(Obj006fac*, int);
 };
-struct FUN_00c37ec0 : TESObjectDoorController
+struct BSMultiBoundAABB : TESObjectDoorController
 {
     int pad[8];
-    FUN_00c37ec0();
+    BSMultiBoundAABB();
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -464,10 +464,10 @@ struct FUN_00c37ec0 : TESObjectDoorController
     virtual void position(const NiPoint3&);
     void BSMultiBound_SetHalfExtents(const NiPoint3&);
 };
-struct FUN_00c46970 : TESObjectDoorController
+struct BSFaceGenNiNode_View : TESObjectDoorController
 {
     int pad[45];
-    FUN_00c46970();
+    BSFaceGenNiNode_View();
 };
 struct Target006fac
 {
@@ -494,9 +494,9 @@ struct B5D0Item
 };
 struct B5D0List
 {
-    bool FUN_008256d0();
-    B5D0Item** FUN_006815c0();
-    B5D0List* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    B5D0Item** GetItem_Class_006815c0();
+    B5D0List* BSstrcat_00726070();
 };
 void __cdecl UpdateListItems();
 struct PropState
@@ -574,7 +574,7 @@ struct PropState
     virtual void* v70(NiGeometry*, NiProperty*);
 };
 int NiShadeProperty_GetType();
-void __cdecl FUN_00b57e30(NiGeometry*, int, int);
+void __cdecl PrepareObject(NiGeometry*, int, int);
 NiRenderer* NiXenonRenderer_GetRenderer();
 class TerrainChunk
 {
@@ -613,6 +613,7 @@ struct FinalObject
 
 void BGSTerrainChunkLoadTask_ctor(char*, TESWorldSpace*, int, short, short);
 // @fnv 0x006fb980
+// src: GUESS 0x006fb980 (confidence: high)
 // pdb: BGSTerrainChunk::ShowNormalDetail | BGSTerrainChunk.obj | retail, object-file run extension, low
 // pdb locals: pkList, item
 BGSTerrainChunkLoadTask::BGSTerrainChunkLoadTask(void* block, TESWorldSpace* space, int x, int y, int level)
@@ -621,6 +622,6 @@ BGSTerrainChunkLoadTask::BGSTerrainChunkLoadTask(void* block, TESWorldSpace* spa
 {
     char fileName[260];
     BGSTerrainChunkLoadTask_ctor(fileName, world, level, (short)x, (short)y);
-    SetFileName_00c3cee0(fileName + 5);
+    QueuedFileEntry_SetFileName(fileName + 5);
     LookupFileEntryByArchive(0);
 }

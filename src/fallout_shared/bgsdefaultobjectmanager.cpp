@@ -12,6 +12,7 @@
 
 // Zeroes the default object array with memset.
 // @fnv 0x0058d840
+// src: XBOX_DEBUG_PDB 0x0058d840
 // pdb: BGSDefaultObjectManager::InitializeData | BGSDefaultObjectManager.obj | debug, call graph, high
 void BGSDefaultObjectManager::ResetFormData()
 {
@@ -19,6 +20,7 @@ void BGSDefaultObjectManager::ResetFormData()
 }
 
 // @fnv 0x0058db10
+// src: XBOX_RETAIL_PDB 0x0058db10
 // pdb: BGSDefaultObjectManager::GetDefaultObject | BGSDefaultObjectManager.obj | retail, call graph (shared callers), high
 // pdb params: aeObject
 TESForm* BGSDefaultObjectManager::GetDefaultObjectByIndex(DEFAULT_OBJECT aeObject)
@@ -30,6 +32,7 @@ TESForm* BGSDefaultObjectManager::GetDefaultObjectByIndex(DEFAULT_OBJECT aeObjec
 
 // Returns the singleton BGSDefaultObjectManager, allocating it with new if it has not been created yet.
 // @fnv 0x0058d680
+// src: XBOX_RETAIL_PDB 0x0058d680
 // pdb: BGSDefaultObjectManager::Instance | BGSDefaultObjectManager.obj | retail, upstream name already matches, high
 BGSDefaultObjectManager* BGSDefaultObjectManager::Instance()
 {
@@ -42,6 +45,7 @@ BGSDefaultObjectManager* BGSDefaultObjectManager::Instance()
 
 // Reads a TESFile record of form type 100, loads the DATA chunk into the default object array and byte-swaps it when endian conversion is required.
 // @fnv 0x0058d920
+// src: XBOX_RETAIL_PDB 0x0058d920
 // pdb: BGSDefaultObjectManager::Load | BGSDefaultObjectManager.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, i
@@ -75,6 +79,7 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile)
 #include "bgsdefaultobjectmanager_decls.h"
 // If not yet initialized, resolves each of the 34 default object IDs to a form, clears mismatched types, warns on failures, then marks the manager initialized.
 // @fnv 0x0058da10
+// src: XBOX_RETAIL_PDB 0x0058da10
 // pdb: BGSDefaultObjectManager::InitItem | BGSDefaultObjectManager.obj | retail, string-set bridge, high
 // pdb locals: i, itempint
 void BGSDefaultObjectManager::InitItem()
@@ -88,16 +93,17 @@ void BGSDefaultObjectManager::InitItem()
         {
             TESForm::RemapFormIDForFile(uiFormId, GetFile(-1));
             m_apDefaultObjects[i] = TESForm::GetFormByID(uiFormId);
-            if (m_apDefaultObjects[i] && m_apDefaultObjects[i]->GetFormType() != DAT_0118c360[i].type)
+            if (m_apDefaultObjects[i] && m_apDefaultObjects[i]->GetFormType() != g_aDefaultObjectInfoTable[i].type)
                 m_apDefaultObjects[i] = 0;
             if (!m_apDefaultObjects[i])
-                Warning("Unable to find valid '%s' default object for ID (%08X).", DAT_0118c360[i].name, uiFormId);
+                Warning("Unable to find valid '%s' default object for ID (%08X).", g_aDefaultObjectInfoTable[i].name, uiFormId);
         }
     }
     SetInitializationState(true);
 }
 
 // @fnv 0x0068eb80
+// src: XBOX_RETAIL_PDB 0x0068eb80
 // pdb: NavMesh::NavMesh | NavMesh.obj | retail, upstream name already matches, high
 NavMesh::NavMesh() : POVs(37)
 {
@@ -109,6 +115,7 @@ NavMesh::NavMesh() : POVs(37)
 
 // Deletes the BGSDefaultObjectManager singleton instance and clears its pointer if it is set.
 // @fnv 0x0058d710
+// src: XBOX_DEBUG_PDB 0x0058d710
 // pdb: BGSDefaultObjectManager::ReleaseInstance | BGSDefaultObjectManager.obj | debug, object-file gap fill, medium
 void DestroyDefaultObjectManager()
 {
@@ -120,6 +127,7 @@ void DestroyDefaultObjectManager()
 }
 
 // @fnv 0x0058d760
+// src: XBOX_RETAIL_PDB 0x0058d760
 // pdb: BGSDefaultObjectManager::BGSDefaultObjectManager | BGSDefaultObjectManager.obj | retail, upstream name already matches, high
 BGSDefaultObjectManager::BGSDefaultObjectManager() : TESForm()
 {
@@ -130,13 +138,15 @@ BGSDefaultObjectManager::BGSDefaultObjectManager() : TESForm()
 }
 
 // @fnv 0x0058d820
+// src: XBOX_DEBUG_PDB 0x0058d820
 // pdb: BGSDefaultObjectManager::~BGSDefaultObjectManager | BGSDefaultObjectManager.obj | debug, upstream name already matches, high
 BGSDefaultObjectManager::~BGSDefaultObjectManager()
 {
 }
 
-void __cdecl TESForm_AddChunkArray_00485710(unsigned int, unsigned int*, unsigned int);
+void __cdecl AddChunkArray(unsigned int, unsigned int*, unsigned int);
 // @fnv 0x0058d870
+// src: XBOX_RETAIL_PDB 0x0058d870
 // pdb: BGSDefaultObjectManager::Save | BGSDefaultObjectManager.obj | retail, upstream name already matches, high
 // pdb locals: pidarray, i
 void BGSDefaultObjectManager::Save()
@@ -151,6 +161,6 @@ void BGSDefaultObjectManager::Save()
         else
             pidarray4[i] = 0;
     }
-    TESForm_AddChunkArray_00485710(0x41544144, pidarray4, 34);
+    AddChunkArray(0x41544144, pidarray4, 34);
     FinishFormRecord();
 }

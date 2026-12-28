@@ -7,7 +7,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "../../../../../include/hkxMeshSection.h"
 #include "../../../../../include/hkxIndexBuffer.h"
-extern int DAT_010e9b7c;
+extern int hkxMeshSection_vtable;
 struct IndexArray
 {
     void* m_data;
@@ -16,7 +16,7 @@ struct IndexArray
     IndexArray() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
     {}
 };
-struct FUN_00e61720
+struct ConstructMeshSection_Class
 {
     void* m_vptr;
     unsigned short m_usMemSizeAndFlags;
@@ -25,8 +25,8 @@ struct FUN_00e61720
     IndexArray m_kIndexBuffers;
     void* m_iMaterialIndex;
     IndexArray m_kUserChannels;
-    FUN_00e61720(void* arg);
-    void UpdateState_00e61770(void* arg);
+    ConstructMeshSection_Class(void* arg);
+    void AssignMeshSection(void* arg);
 };
 inline void* operator new(unsigned int, void* p)
 {
@@ -144,7 +144,7 @@ class hkxMaterialE6;
 class hkxMeshSectionE6 : public hkReferencedObjectE6
 {
   public:
-    hkxMeshSectionE6& UpdateState_00e61770(const hkxMeshSectionE6& o);
+    hkxMeshSectionE6& AssignMeshSection(const hkxMeshSectionE6& o);
     hkRefPtrE6<hkReferencedObjectE6> m_pMeshVertexBuffer;
     hkArrayE6<hkRefPtrE6<hkReferencedObjectE6> > m_kIndexBuffers;
     hkRefPtrE6<hkReferencedObjectE6> m_iMaterialIndex;
@@ -200,7 +200,7 @@ class hkErrorData
     virtual int message(int type, int id, const char* desc, const char* file, int line) throw();
 };
 
-extern hkErrorData* DAT_01268360;
+extern hkErrorData* s_instance_01268360;
 
 static inline void PushBackTriangle(hkArray<hkGeometryTriangle>& arr, const hkGeometryTriangle& t)
 {
@@ -218,7 +218,7 @@ class hkxMeshSectionImpl : public hkxMeshSection
 };
 
 // @fnv 0x00e61530
-// src: XBOX_PDB 0x00e61530
+// src: XBOX_RETAIL_PDB 0x00e61530
 // pdb: hkxMeshSection::appendGeometry | hkxMeshSection.obj | retail, string-set bridge, high
 // pdb params: geometryInOut, materialIndex
 // pdb locals: newTriangle, assertBuf, ostr
@@ -270,7 +270,7 @@ void hkxMeshSectionImpl::hkxMeshSection_appendGeometry(hkGeometryData& geometryI
                 char buf[512];
                 hkErrStreamData ostr(buf, sizeof(buf));
                 ostr << "Unsupported index buffer type - Ignoring";
-                DAT_01268360->message(1, 0xabbaa883, buf, ".\\Mesh\\hkxMeshSection.cpp", 141);
+                s_instance_01268360->message(1, 0xabbaa883, buf, ".\\Mesh\\hkxMeshSection.cpp", 141);
             }
                 ci = numIndices;
                 continue;

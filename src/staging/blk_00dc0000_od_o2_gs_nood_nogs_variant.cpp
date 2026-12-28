@@ -53,19 +53,19 @@ template <class T> static __forceinline void AddBack(hkArray<T>* a, const T& t)
     a->m_iElementCount++;
 }
 
-extern int __cdecl Object_ProcessAndReturnValue_00dd6380(hkArray<hkVector4>* planes, int skip1, int skip2, int plane, hkContactPoint* contact);
+extern int __cdecl S_PointResult(hkArray<hkVector4>* planes, int skip1, int skip2, int plane, hkContactPoint* contact);
 
-extern float DAT_0104da48;
-extern float DAT_0109afc4;
-extern double DAT_01032980;
-extern __m128 DAT_010c7160;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern float kFloat_1em08;
+extern double kDouble_0p0001;
+extern __m128 kFloat_0;
 
 // @fnv 0x00dd66d0
-// src: GUESS 0x00dd66d0 (confidence: low)
-hkBool __cdecl hkBool_ProcessEntries_00dd66d0(const hkVector4* direction, hkArray<hkVector4>* planes, int skip1, int skip2,
+// src: GUESS 0x00dd66d0 (confidence: medium)
+hkBool __cdecl FindNearestPlaneExitContacts(const hkVector4* direction, hkArray<hkVector4>* planes, int skip1, int skip2,
                             hkVector4* position, hkArray<hkContactPoint>* contacts)
 {
-    float best = DAT_0104da48;
+    float best = g_D2E9B0MaxDistance_0104da48;
     bool found = false;
     for (int i = 0; i < planes->m_iElementCount; i++)
     {
@@ -75,23 +75,23 @@ hkBool __cdecl hkBool_ProcessEntries_00dd66d0(const hkVector4* direction, hkArra
         __m128 denomv = _mm_add_ss(_mm_shuffle_ps(products, products, 0xaa),
                                    _mm_add_ss(_mm_shuffle_ps(products, products, 0x55), products));
         float denom = hkSimdReal(denomv);
-        if (DAT_0109afc4 < denom)
+        if (kFloat_1em08 < denom)
         {
             position->m_vComponents.m128_f32[3] = 1.0f;
             __m128 dot = _mm_mul_ps(planes->m_data[i].m_vComponents, position->m_vComponents);
             __m128 sum = _mm_add_ps(_mm_shuffle_ps(dot, dot, 0x4e), dot);
             sum = _mm_add_ps(_mm_shuffle_ps(sum, sum, 0xb1), sum);
-            float num = hkSimdReal(_mm_sub_ss(DAT_010c7160, sum));
+            float num = hkSimdReal(_mm_sub_ss(kFloat_0, sum));
             float absDenom = (float)fabs(denom);
             float dist = num / absDenom;
-            if (dist < best + DAT_01032980)
+            if (dist < best + kDouble_0p0001)
             {
                 hkContactPoint contact;
-                if (Object_ProcessAndReturnValue_00dd6380(planes, skip1, skip2, i, &contact) == 0)
+                if (S_PointResult(planes, skip1, skip2, i, &contact) == 0)
                 {
                     found = true;
                     float diff = dist - best;
-                    if ((float)fabs(diff) < DAT_01032980)
+                    if ((float)fabs(diff) < kDouble_0p0001)
                     {
                         AddBack(contacts, contact);
                     }
@@ -120,7 +120,7 @@ static inline float Dot3(__m128 a, __m128 b)
 }
 
 // @fnv 0x00ddd5a0
-// src: COMMUNITY 0x00ddd5a0
+// src: XBOX_RETAIL_PDB 0x00ddd5a0
 // pdb: hkpMeshWeldingUtility::calcAngleForEdge | hkpMeshWeldingUtility.obj | retail, upstream name already matches, high
 // pdb params: edgeNormal, edgeOrtho, triangleNormal
 void __cdecl hkpMeshWeldingUtility_calcAngleForEdge(const float* edgeNormal, const float* edgeOrtho, const float* triangleNormal)
@@ -131,11 +131,11 @@ void __cdecl hkpMeshWeldingUtility_calcAngleForEdge(const float* edgeNormal, con
     Atan2(fB, fA);
 }
 
-extern __m128 DAT_010c44d0;
+extern __m128 negateMask_010c44d0;
 
 // @fnv 0x00dd2fd0
-// src: GUESS 0x00dd2fd0 (confidence: low)
-static __declspec(noinline) void hkSimdReal_ComputeValues_00dd2fd0(hkSimdReal* self, __m128* out, __m128* a1, __m128* a2)
+// src: GUESS 0x00dd2fd0 (confidence: medium)
+static __declspec(noinline) void ComputeInterpolationWeights(hkSimdReal* self, __m128* out, __m128* a1, __m128* a2)
 {
     __m128 d = _mm_sub_ps(*a1, self->m_vValue);
     __m128 r = _mm_rcp_ps(d);
@@ -143,10 +143,10 @@ static __declspec(noinline) void hkSimdReal_ComputeValues_00dd2fd0(hkSimdReal* s
     r = _mm_sub_ps(_mm_add_ps(r, r), t);
     *a2 = _mm_mul_ps(*a1, r);
     *out = _mm_mul_ps(self->m_vValue, r);
-    *out = _mm_xor_ps(*out, DAT_010c44d0);
+    *out = _mm_xor_ps(*out, negateMask_010c44d0);
 }
 
-void S00dd2fd0_wrap(hkSimdReal* self, __m128* out, __m128* a1, __m128* a2)
+void ComputeInterpolationWeights_wrap(hkSimdReal* self, __m128* out, __m128* a1, __m128* a2)
 {
-    hkSimdReal_ComputeValues_00dd2fd0(self, out, a1, a2);
+    ComputeInterpolationWeights(self, out, a1, a2);
 }

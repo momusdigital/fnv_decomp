@@ -11,7 +11,7 @@ struct DAFc80
     void hkpFlagCdBodyPairCollector_addCdBodyPair(int bodyA, int bodyB);
 };
 // @fnv 0x00dafc80
-// src: XBOX_PDB 0x00dafc80
+// src: XBOX_DEBUG_PDB 0x00dafc80
 // pdb: hkpFlagCdBodyPairCollector::addCdBodyPair | hkpFlagCdBodyPairCollector.obj | debug, upstream name already matches, high
 // pdb params: bodyA, bodyB
 // pdb locals: assertBuf, ostr
@@ -22,15 +22,16 @@ void DAFc80::hkpFlagCdBodyPairCollector_addCdBodyPair(int bodyA, int bodyB)
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00d34900
+struct hkpCdBodyPairCollector
 {
     int m_i04;
 
-    FUN_00d34900();
+    hkpCdBodyPairCollector();
 
 // @fnv 0x00d34900
+// src: EXE 0x00d34900
 // pdb: hkpFlagCdBodyPairCollector::`scalar deleting destructor' | hkpConvexListAgent.obj | debug, vtable slot, medium
-    virtual ~FUN_00d34900()
+    virtual ~hkpCdBodyPairCollector()
     {}
 
     static void operator delete(void* apMemory)
@@ -39,11 +40,11 @@ struct FUN_00d34900
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
         typedef void (__thiscall* FreeFunction)(hkMemoryAllocator*, void*, unsigned int);
         FreeFunction pFree = reinterpret_cast<FreeFunction>((*reinterpret_cast<void***>(pAllocator))[2]);
-        pFree(pAllocator, apMemory, sizeof(FUN_00d34900));
+        pFree(pAllocator, apMemory, sizeof(hkpCdBodyPairCollector));
     }
 };
 
-FUN_00d34900::FUN_00d34900()
+hkpCdBodyPairCollector::hkpCdBodyPairCollector()
 {
     m_i04 = 0;
 }

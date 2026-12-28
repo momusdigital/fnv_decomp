@@ -12,8 +12,8 @@
 #include "../../../../../../include/hkQsTransform.h"
 #include "../../../../../../include/hkaInterleavedUncompressedAnimation.h"
 
-extern const __m128 DAT_010c7160;
-extern const __m128 DAT_010ec7f0;
+extern const __m128 kFloat_0;
+extern const __m128 ones_010ec7f0;
 
 __forceinline hkSimdReal::hkSimdReal(const __m128& x) : m_vValue(x)
 {}
@@ -40,7 +40,7 @@ __forceinline const __m128& hkSimdReal::getQuad() const
 
 inline hkSimdReal operator-(const hkSimdReal& r)
 {
-    return _mm_sub_ss(DAT_010c7160, r.getQuad());
+    return _mm_sub_ss(kFloat_0, r.getQuad());
 }
 
 __forceinline void hkVector4::setMul4(const hkSimdReal& r, const hkVector4& x)
@@ -54,7 +54,7 @@ __forceinline void hkVector4::addMul4(const hkSimdReal& r, const hkVector4& v1)
 __forceinline void hkVector4::setInterpolate4(const hkVector4& v0, const hkVector4& v1, const hkSimdReal& _t)
 {
     __m128 t = _t.broadcast();
-    __m128 s = _mm_sub_ps(DAT_010ec7f0, t);
+    __m128 s = _mm_sub_ps(ones_010ec7f0, t);
     m_vComponents = _mm_add_ps(_mm_mul_ps(s, v0.m_vComponents), _mm_mul_ps(v1.m_vComponents, t));
 }
 inline hkSimdReal hkVector4::dot4(const hkVector4& x) const
@@ -81,7 +81,7 @@ __forceinline hkQsTransform::hkQsTransform(const hkQsTransform& t)
 __forceinline void hkQsTransform::setInterpolate4(const hkQsTransform& a, const hkQsTransform& b, hkSimdRealParameter t)
 {
     const __m128 ts = t.broadcast();
-    m_vScale.m_vComponents = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, ts), a.m_vScale.m_vComponents),
+    m_vScale.m_vComponents = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, ts), a.m_vScale.m_vComponents),
                                         _mm_mul_ps(ts, b.m_vScale.m_vComponents));
     m_vTranslation.setInterpolate4(a.m_vTranslation, b.m_vTranslation, t);
 
@@ -95,23 +95,23 @@ __forceinline void hkQsTransform::setInterpolate4(const hkQsTransform& a, const 
     v.setMul4(hkSimdReal(signedT), reinterpret_cast<const hkVector4&>(b.m_rotation));
     v.addMul4(hkSimdReal(oneMinusT), reinterpret_cast<const hkVector4&>(a.m_rotation));
     reinterpret_cast<hkVector4&>(out) = v;
-    out.normalize_005611c0();
+    out.hkQuaternion_normalize();
 
     m_rotation = out;
 }
 
-struct S00e3f9b0_Anim : public hkaInterleavedUncompressedAnimation
+struct hkaAnimation_Anim : public hkaInterleavedUncompressedAnimation
 {
     void hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const;
     void hkaInterleavedUncompressedAnimation_sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks, hkQsTransform* transformTracksOut) const;
 };
 
 // @fnv 0x00e3f9b0
-// src: HAVOK_SRC 0x00e3f9b0
+// src: XBOX_RETAIL_PDB 0x00e3f9b0
 // pdb: hkaInterleavedUncompressedAnimation::sampleIndividualTransformTracks | hkaInterleavedUncompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: time, tracks, numTracks, transformTracksOut
 // pdb locals: frame, delta
-void S00e3f9b0_Anim::hkaInterleavedUncompressedAnimation_sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks,
+void hkaAnimation_Anim::hkaInterleavedUncompressedAnimation_sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks,
                                   hkQsTransform* transformTracksOut) const
 {
     int frame;

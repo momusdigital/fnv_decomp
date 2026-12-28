@@ -42,6 +42,7 @@ void BSShaderTextureSet::GetTexture(BSShaderProperty::TextureTypeEnum textureTyp
 }
 
 // @fnv 0x00ba88d0
+// src: XBOX_RETAIL_PDB 0x00ba88d0
 // pdb: BSShaderTextureSet::LoadBinary | BSShaderTextureSet.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: index, pcstring, count, i
@@ -68,6 +69,7 @@ void BSShaderTextureSet::LoadBinary(NiStream& kStream)
 }
 
 // @fnv 0x00ba89e0
+// src: XBOX_DEBUG_PDB 0x00ba89e0
 // pdb: BSShaderTextureSet::SetTextureFilename | BSShaderTextureSet.obj | debug, vtable slot, medium
 // pdb params: aiType, apFilename
 void BSShaderTextureSet::SetTexture(BSShaderProperty::TextureTypeEnum aiType, const char* apFilename)
@@ -76,6 +78,7 @@ void BSShaderTextureSet::SetTexture(BSShaderProperty::TextureTypeEnum aiType, co
 }
 
 // @fnv 0x00ba87e0
+// src: XBOX_RETAIL_PDB 0x00ba87e0
 // pdb: BSShaderTextureSet::GetTexture | BSShaderTextureSet.obj | retail, upstream name already matches, high
 // pdb params: aiType, aspTexture
 // pdb locals: sptexture, pcfilename
@@ -84,20 +87,20 @@ const char* BSShaderTextureSet::GetTexture(BSShaderProperty::TextureTypeEnum tex
     return reinterpret_cast<BSStringT<char>*>(names)[textureType].pString;
 }
 
-void __cdecl _MyHelper00a5d2f0(int a);
+void __cdecl NiObject_RegisterStreamables(int a);
 // @fnv 0x00a81fe0
-// src: XBOX_PDB 0x00a81fe0
+// src: XBOX_DEBUG_PDB 0x00a81fe0
 // pdb: BSTextureSet::RegisterStreamables | BSShaderTextureSet.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl BSTextureSet_RegisterStreamables(int kStream)
 {
-    _MyHelper00a5d2f0(kStream);
+    NiObject_RegisterStreamables(kStream);
 }
 
 void nullsub_3();
 
 // @fnv 0x00a724d0
-// src: COMMUNITY 0x00a724d0
+// src: XBOX_DEBUG_PDB 0x00a724d0
 // pdb: NiInterpolator::LinkObject | NiInterpolator.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiInterpolator_LinkObject()
@@ -113,6 +116,7 @@ template <class T> inline void NiStreamSaveBinaryBA89(NiBinaryStream* pkStream, 
 
 // Links the object into the stream, writes the texture count 6, and writes each of the six texture name strings to the stream.
 // @fnv 0x00ba8970
+// src: XBOX_RETAIL_PDB 0x00ba8970
 // pdb: BSShaderTextureSet::SaveBinary | BSShaderTextureSet.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: i

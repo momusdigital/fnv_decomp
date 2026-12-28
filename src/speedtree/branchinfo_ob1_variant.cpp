@@ -5,7 +5,7 @@
 
 // src/speedtree/branchinfo.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/speedtree/branchinfo.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct S_00b3f310_Item
+struct S__Item_WithDtor_Item
 {
     int unk00;
     int unk04;
@@ -40,15 +40,15 @@ struct S_00b3f310_Item
     int unk78;
     int unk7c;
     int unk80;
-    S_00b3f310_Item();
+    S__Item_WithDtor_Item();
 };
-extern float DAT_01017870;
-extern float DAT_01018f5c;
-extern float DAT_01017b78;
-extern float DAT_01016248;
-extern float DAT_0101622c;
-extern float DAT_0101e2bc;
-struct FUN_00b3f310
+extern float kFloat_0p3_01017870;
+extern float kFloat_30_01018f5c;
+extern float kFloat_10_01017b78;
+extern float kFloat_0p5_01016248;
+extern float kFloat_0p25_0101622c;
+extern float kFloat_0p1_0101e2bc;
+struct S__Item_WithDtor_Class
 {
     int unk00;
     int unk04;
@@ -73,40 +73,40 @@ struct FUN_00b3f310
     float unk48;
     float unk4c;
     int unk50;
-    S_00b3f310_Item* unk54;
-    S_00b3f310_Item* unk58;
+    S__Item_WithDtor_Item* unk54;
+    S__Item_WithDtor_Item* unk58;
     int unk5c;
-    S_00b3f310_Item* unk60;
-    S_00b3f310_Item* unk64;
-    S_00b3f310_Item* unk68;
-    S_00b3f310_Item* unk6c;
+    S__Item_WithDtor_Item* unk60;
+    S__Item_WithDtor_Item* unk64;
+    S__Item_WithDtor_Item* unk68;
+    S__Item_WithDtor_Item* unk6c;
     int unk70;
-    FUN_00b3f310();
+    S__Item_WithDtor_Class();
 };
 
-struct S_00b3f310_Item_WithDtor : S_00b3f310_Item
+struct S__Item_WithDtor_Item_WithDtor : S__Item_WithDtor_Item
 {
-    ~S_00b3f310_Item_WithDtor();
+    ~S__Item_WithDtor_Item_WithDtor();
 };
 
-struct FUN_00b3f310_Host : FUN_00b3f310
+struct S__Item_WithDtor_Class_00b3f310 : S__Item_WithDtor_Class
 {
     void DeleteOwnedItems();
 };
 
 // @fnv 0x00b3f620
 // src: GUESS 0x00b3f620 (confidence: medium)
-void FUN_00b3f310_Host::DeleteOwnedItems()
+void S__Item_WithDtor_Class_00b3f310::DeleteOwnedItems()
 {
-    delete (S_00b3f310_Item_WithDtor*)unk58;
-    delete (S_00b3f310_Item_WithDtor*)unk5c;
-    delete (S_00b3f310_Item_WithDtor*)unk54;
-    delete (S_00b3f310_Item_WithDtor*)unk50;
-    delete (S_00b3f310_Item_WithDtor*)unk6c;
-    delete (S_00b3f310_Item_WithDtor*)unk64;
-    delete (S_00b3f310_Item_WithDtor*)unk68;
-    delete (S_00b3f310_Item_WithDtor*)unk60;
-    delete (S_00b3f310_Item_WithDtor*)unk70;
+    delete (S__Item_WithDtor_Item_WithDtor*)unk58;
+    delete (S__Item_WithDtor_Item_WithDtor*)unk5c;
+    delete (S__Item_WithDtor_Item_WithDtor*)unk54;
+    delete (S__Item_WithDtor_Item_WithDtor*)unk50;
+    delete (S__Item_WithDtor_Item_WithDtor*)unk6c;
+    delete (S__Item_WithDtor_Item_WithDtor*)unk64;
+    delete (S__Item_WithDtor_Item_WithDtor*)unk68;
+    delete (S__Item_WithDtor_Item_WithDtor*)unk60;
+    delete (S__Item_WithDtor_Item_WithDtor*)unk70;
 
     unk58 = 0;
     unk5c = 0;
@@ -119,30 +119,30 @@ void FUN_00b3f310_Host::DeleteOwnedItems()
     unk70 = 0;
 }
 
-struct FUN_0044a4c0
+struct CIdvFilename
 {
     int iAl;
     char acBuf[16];
     int iSize;
     int iRes;
-    FUN_0044a4c0(const char* s);
-    FUN_0044a4c0(const FUN_0044a4c0& r);
-    ~FUN_0044a4c0()
+    CIdvFilename(const char* s);
+    CIdvFilename(const CIdvFilename& r);
+    ~CIdvFilename()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
-    void fopen_0044a730(bool b, unsigned n);
+    void _Tidy_0044a730(bool b, unsigned n);
 };
-struct FUN_00b096a0
+struct ConstructRuntimeError_Class
 {
     int aiBase[9];
-    FUN_00b096a0(const FUN_0044a4c0& s);
-    virtual ~FUN_00b096a0();
+    ConstructRuntimeError_Class(const CIdvFilename& s);
+    virtual ~ConstructRuntimeError_Class();
 };
-struct FUN_00b09480 : FUN_00b096a0
+struct IdvFileError_View : ConstructRuntimeError_Class
 {
-    FUN_00b09480(const FUN_0044a4c0& msg, bool bErrno);
-    virtual ~FUN_00b09480();
+    IdvFileError_View(const CIdvFilename& msg, bool bErrno);
+    virtual ~IdvFileError_View();
 };
 struct ByteVec
 {
@@ -151,7 +151,7 @@ struct ByteVec
     int i8;
     char* pFirst;
     char* pLast;
-    unsigned char& FUN_00b15170(unsigned n);
+    unsigned char& D3DXShader_CFragmentRegisterAllocator(unsigned n);
 };
 struct Parser
 {
@@ -196,7 +196,7 @@ BranchQ* SIdvBranchInfo_Parse(Parser* cFile)
     BranchQ* pBranch = new BranchQ;
     int iToken = cFile->GetNextElement();
     if (iToken != 0x3f8)
-        throw FUN_00b09480("malformed branch data", false);
+        throw IdvFileError_View("malformed branch data", false);
     iToken = cFile->GetNextElement();
     do
     {
@@ -251,13 +251,13 @@ BranchQ* SIdvBranchInfo_Parse(Parser* cFile)
             pBranch->afF[4] = cFile->CTreeFileAccess_ParseFloat();
             break;
         case 0x177f:
-            pBranch->bA = cFile->kData.FUN_00b15170(cFile->uiPos++) != 0;
+            pBranch->bA = cFile->kData.D3DXShader_CFragmentRegisterAllocator(cFile->uiPos++) != 0;
             break;
         case 0x1780:
-            pBranch->bB = cFile->kData.FUN_00b15170(cFile->uiPos++) != 0;
+            pBranch->bB = cFile->kData.D3DXShader_CFragmentRegisterAllocator(cFile->uiPos++) != 0;
             break;
         default:
-            throw FUN_00b09480("malformed general branch information", false);
+            throw IdvFileError_View("malformed general branch information", false);
         }
         iToken = cFile->GetNextElement();
     } while (iToken != 0x3f9);

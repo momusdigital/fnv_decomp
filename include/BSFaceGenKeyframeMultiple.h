@@ -33,11 +33,11 @@ public:
 
     void CopyFromKeyframe(BSFaceGenKeyframe* keyframe);
     bool DiffersFrom(BSFaceGenKeyframe* keyframe);
-    BSFaceGenKeyframeMultiple* CreateCopy_0064f530();
+    BSFaceGenKeyframeMultiple* CreateCopy();
     bool BlendWith(BSFaceGenKeyframe* apSource1, BSFaceGenKeyframe* apSource2, float afBlend);
     bool BlendFrom(BSFaceGenKeyframe* apSource, float afBlend, bool abMergeZeroes, bool abClearValueIfNoUpdate);
     bool Interpolate(float afTime, BSFaceGenKeyframe* apTarget);
-    bool IsEmpty_0064f7e0();
+    bool IsKeyframeEmpty();
     float BSFaceGenKeyframeMultiple_GetQuantity(unsigned int quantity);
     unsigned int GetCount();
     float GetQuantity(unsigned int quantity);

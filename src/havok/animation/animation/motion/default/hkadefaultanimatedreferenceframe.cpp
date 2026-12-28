@@ -2,7 +2,7 @@
 // src/havok/animation/animation/motion/default/hkadefaultanimatedreferenceframe.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/motion/default/hkadefaultanimatedreferenceframe.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00e41080_Obj
+struct GetUnk30_Class
 {
     int unk00;
     int unk04;
@@ -23,7 +23,7 @@ struct FUN_00e41080_Obj
 
 // Returns the float stored at offset 0x30 of this object.
 // @fnv 0x00e41080
-float __thiscall FUN_00e41080_Obj::GetUnk30()
+float __thiscall GetUnk30_Class::GetUnk30()
 {
     return unk30;
 }
@@ -49,9 +49,9 @@ struct E41090Bool
     }
 };
 
-struct FUN_00e41090
+struct ConstructAnimatedReferenceFrame_Class
 {
-    FUN_00e41090();
+    ConstructAnimatedReferenceFrame_Class();
 
     int unk00;
     int unk04;
@@ -69,7 +69,8 @@ struct FUN_00e41090
 };
 
 // @fnv 0x00e41090
-FUN_00e41090::FUN_00e41090()
+// src: GUESS 0x00e41090 (confidence: medium)
+ConstructAnimatedReferenceFrame_Class::ConstructAnimatedReferenceFrame_Class()
 {
     unk00 = 0;
     unk04 = 0;

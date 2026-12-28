@@ -10,8 +10,8 @@
 #include "../../include/TESNPC.h"
 #include "../../include/TESPackage.h"
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting326;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting314;
+extern SettingT_GameSettingCollection_ fAVDSkillPrimaryBonusMult;
+extern SettingT_GameSettingCollection_ fAVDSkillLuckBonusMult;
 float __cdecl floorf(float);
 float __cdecl ceilf(float);
 class AIFormulas
@@ -27,44 +27,45 @@ namespace ActorValue
 
 // Returns base plus the attribute and luck contributions, each scaled by a runtime float setting and passed through a helper.
 // @fnv 0x00643c20
+// src: XBOX_RETAIL_PDB 0x00643c20
 // pdb: AiFormulas::CalculateDerivedSkillValue | AiFormulas.obj | retail, object-file run extension, high
 // pdb params: afSkillBase, afPrimaryAttribute, afLuck
 // pdb locals: fresult
 float __cdecl AIFormulas::CalculateSkillValue(float afSkillBase, float afPrimaryAttribute, float afLuck)
 {
     float result = afSkillBase;
-    result += floorf(afPrimaryAttribute * originalRuntimeFloatSetting326.Float()->f);
-    result += ceilf(afLuck * originalRuntimeFloatSetting314.Float()->f);
+    result += floorf(afPrimaryAttribute * fAVDSkillPrimaryBonusMult.Float()->f);
+    result += ceilf(afLuck * fAVDSkillLuckBonusMult.Float()->f);
     return result;
 }
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting293;
+extern SettingT_GameSettingCollection_ fDetectionLargeActorThreshold;
 
 // Returns 1 if afHeightOrLength is not above the runtime float setting, otherwise the integer quotient of afHeightOrLength divided by that setting.
 // @fnv 0x00642e80
-// src: XBOX_PDB 0x00642e80
+// src: XBOX_DEBUG_PDB 0x00642e80
 // pdb: AiFormulas::GetActorDetectionSize | AiFormulas.obj | debug, upstream name already matches, high
 // pdb params: afHeightOrLength
 // pdb locals: iresult
 int __cdecl AiFormulas_GetActorDetectionSize(float afHeightOrLength)
 {
     int iresult = 1;
-    if (afHeightOrLength > originalRuntimeFloatSetting293.Float()->f)
+    if (afHeightOrLength > fDetectionLargeActorThreshold.Float()->f)
     {
-        iresult = static_cast<int>(afHeightOrLength / originalRuntimeFloatSetting293.Float()->f);
+        iresult = static_cast<int>(afHeightOrLength / fDetectionLargeActorThreshold.Float()->f);
     }
     return iresult;
 }
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting277;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting272;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting268;
-extern SettingT_GameSettingCollection_* DAT_0119b194[];
-extern SettingT_GameSettingCollection_* DAT_0119b1ac[];
+extern SettingT_GameSettingCollection_ fSandboxDurationRangeMult;
+extern SettingT_GameSettingCollection_ fSandboxEnergyMult;
+extern SettingT_GameSettingCollection_ fSandboxDurationBase;
+extern SettingT_GameSettingCollection_* g_apSandboxDurationSettingTable[];
+extern SettingT_GameSettingCollection_* g_apSandboxEnergyMultSettingTable[];
 float __cdecl RandomFloat(float, float);
 // Computes a base duration from settings scaled by energy level and proc index, then returns a random duration within a jittered min/max range.
 // @fnv 0x006435c0
-// src: COMMUNITY 0x006435c0
+// src: XBOX_RETAIL_PDB 0x006435c0
 // pdb: AiFormulas::ComputeRandomSandboxSubProcessDuration | AiFormulas.obj | retail, upstream name already matches, high
 // pdb params: aiEngergyLevel, aiProcIndex
 // pdb locals: fenergyMult, fdurationMax, fdurationMin, fbaseDuration, fenergy, fduration
@@ -77,48 +78,49 @@ float AiFormulas_ComputeRandomSandboxSubProcessDuration(int aiEngergyLevel, int 
     float fenergy;
     float fduration;
     fenergy = (float)aiEngergyLevel;
-    fbaseDuration = originalRuntimeFloatSetting268.Float()->f * DAT_0119b194[aiProcIndex]->Float()->f;
-    fenergyMult = originalRuntimeFloatSetting272.Float()->f * DAT_0119b1ac[aiProcIndex]->Float()->f;
+    fbaseDuration = fSandboxDurationBase.Float()->f * g_apSandboxDurationSettingTable[aiProcIndex]->Float()->f;
+    fenergyMult = fSandboxEnergyMult.Float()->f * g_apSandboxEnergyMultSettingTable[aiProcIndex]->Float()->f;
     fbaseDuration = (1 + fenergy * fenergyMult) * fbaseDuration;
-    fdurationMin = (1 - originalRuntimeFloatSetting277.Float()->f) * fbaseDuration;
-    fdurationMax = (1 + originalRuntimeFloatSetting277.Float()->f) * fbaseDuration;
+    fdurationMin = (1 - fSandboxDurationRangeMult.Float()->f) * fbaseDuration;
+    fdurationMax = (1 + fSandboxDurationRangeMult.Float()->f) * fbaseDuration;
     fduration = RandomFloat(fdurationMin, fdurationMax);
     return fduration;
 }
 
-extern int DAT_0119b144[];
-extern SettingT_GameSettingCollection_* DAT_0119b17c[];
+extern int g_aiSkillPrimaryAttributeTable[];
+extern SettingT_GameSettingCollection_* RTTI_Sun[];
 
-// Looks up the primary attribute and base value for a skill index from DAT_0119b144 and the setting table DAT_0119b17c, writing them to the output pointers.
+// Looks up the primary attribute and base value for a skill index from g_aiSkillPrimaryAttributeTable and the setting table RTTI_Sun, writing them to the output pointers.
 // @fnv 0x00643bf0
+// src: XBOX_DEBUG_PDB 0x00643bf0
 // pdb: AiFormulas::AVGetDerivedSkillPrimaryAttributeAndBase | AiFormulas.obj | debug, call graph (shared callers), medium
 // pdb params: aiSkill, aiPrimaryAttribute, afBase
 void __cdecl GetSkillAttributeAndBase(int aiSkill, int* aiPrimaryAttribute, float* afBase)
 {
-    *aiPrimaryAttribute = DAT_0119b144[aiSkill];
-    *afBase = DAT_0119b17c[aiSkill]->Float()->f;
+    *aiPrimaryAttribute = g_aiSkillPrimaryAttributeTable[aiSkill];
+    *afBase = RTTI_Sun[aiSkill]->Float()->f;
 }
 
-void __cdecl FUN_00ec6f20(int a, int b, int c, int d);
-struct FUN_006c8980_stand
+void __cdecl SortArray(int a, int b, int c, int d);
+struct BSSimpleArray_Sort_0_stand
 {
     int pad;
     int a;
     int b;
     void BSSimpleArray_Sort_0(int fn);
 };
-// Calls FUN_00ec6f20 with the object's a and b fields, 0x10 and fn.
+// Calls SortArray with the object's a and b fields, 0x10 and fn.
 // @fnv 0x006c8980
 // src: COMMUNITY 0x006c8980
-void FUN_006c8980_stand::BSSimpleArray_Sort_0(int fn)
+void BSSimpleArray_Sort_0_stand::BSSimpleArray_Sort_0(int fn)
 {
-    FUN_00ec6f20(a, b, 0x10, fn);
+    SortArray(a, b, 0x10, fn);
 }
 
 void __cdecl AiFormulas_CalculateDerivedFatigue(int*, float);
 
 // @fnv 0x00643820
-// src: COMMUNITY 0x00643820
+// src: XBOX_RETAIL_PDB 0x00643820
 // pdb: AiFormulas::AVDeriveFatigue | AiFormulas.obj | retail, upstream name already matches, high
 // pdb params: apActor, aiWhich
 // pdb locals: fendurance
@@ -129,22 +131,22 @@ void __cdecl AiFormulas_AVDeriveFatigue(int* pObj)
     AiFormulas_CalculateDerivedFatigue(pObj, result);
 }
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting310;
+extern SettingT_GameSettingCollection_ fAVDDefaultBodyPartCondition;
 
 // @fnv 0x00643a50
-// src: COMMUNITY 0x00643a50
+// src: XBOX_DEBUG_PDB 0x00643a50
 // pdb: AiFormulas::AVDeriveBodyPartCondition | AiFormulas.obj | debug, upstream name already matches, high
 // pdb params: apActor, aiWhich
 float AiFormulas_AVDeriveBodyPartCondition()
 {
-    return originalRuntimeFloatSetting310.Float()->f;
+    return fAVDDefaultBodyPartCondition.Float()->f;
 }
 
 float __cdecl AiFormulas_AVDeriveSkill(ActorValueOwner*, int, bool);
 
 // Calls GetSkillValue with arg2, arg3 and false, returning the resulting float.
 // @fnv 0x00643bd0
-// src: COMMUNITY 0x00643bd0
+// src: XBOX_DEBUG_PDB 0x00643bd0
 // pdb: AiFormulas::AVDeriveSkill | AiFormulas.obj | debug, object-file gap fill, medium; the 2-argument overload; 0x00643c90 is the 3-argument one
 // pdb params: apActor, aiWhich
 // pdb locals: fresult
@@ -154,44 +156,45 @@ float __cdecl callback4C(void* arg2, int arg3)
     return result;
 }
 
-extern SettingT_GameSettingCollection_ g_011cd48c;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting154;
-extern SettingT_GameSettingCollection_ g_011cd8e4;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting157;
-extern SettingT_GameSettingCollection_ g_011cda88;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting153;
-extern SettingT_GameSettingCollection_ g_011cdef8;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting156;
+extern SettingT_GameSettingCollection_ fPickPocketTargetSkillBase;
+extern SettingT_GameSettingCollection_ fPickPocketAmountMult;
+extern SettingT_GameSettingCollection_ fPickPocketActorSkillMult;
+extern SettingT_GameSettingCollection_ fPickPocketMaxChance;
+extern SettingT_GameSettingCollection_ fPickPocketAmountBase;
+extern SettingT_GameSettingCollection_ fPickPocketTargetSkillMult;
+extern SettingT_GameSettingCollection_ fPickPocketActorSkillBase;
+extern SettingT_GameSettingCollection_ fPickPocketMinChance;
 
 // Computes a weighted sum of three inputs using float settings, truncates it to int, and clamps it between two setting bounds.
 // @fnv 0x00643400
+// src: XBOX_DEBUG_PDB 0x00643400
 // pdb: AiFormulas::ComputePickpocketSuccess | AiFormulas.obj | debug, call graph, medium
 // pdb params: aiSneakSkillModed, aiTargetSneakModed, fAmountofItem
 // pdb locals: factorsneak, result, ftargetsneak, famount
 int __cdecl ComputeClampedSettingSum(int aiFirst, int aiSecond, float afThird)
 {
     int iresult = 0;
-    float fTerm1 = g_011cdef8.Float()->f + g_011cd8e4.Float()->f * aiFirst;
-    float fTerm2 = g_011cd48c.Float()->f + originalRuntimeFloatSetting153.Float()->f * aiSecond;
-    float fTerm3 = g_011cda88.Float()->f + originalRuntimeFloatSetting154.Float()->f * afThird;
+    float fTerm1 = fPickPocketActorSkillBase.Float()->f + fPickPocketActorSkillMult.Float()->f * aiFirst;
+    float fTerm2 = fPickPocketTargetSkillBase.Float()->f + fPickPocketTargetSkillMult.Float()->f * aiSecond;
+    float fTerm3 = fPickPocketAmountBase.Float()->f + fPickPocketAmountMult.Float()->f * afThird;
     iresult = (int)(fTerm1 + fTerm2 + fTerm3);
-    if (iresult < originalRuntimeFloatSetting156.Float()->f)
-        iresult = (int)originalRuntimeFloatSetting156.Float()->f;
-    else if (iresult > originalRuntimeFloatSetting157.Float()->f)
-        iresult = (int)originalRuntimeFloatSetting157.Float()->f;
+    if (iresult < fPickPocketMinChance.Float()->f)
+        iresult = (int)fPickPocketMinChance.Float()->f;
+    else if (iresult > fPickPocketMaxChance.Float()->f)
+        iresult = (int)fPickPocketMaxChance.Float()->f;
     return iresult;
 }
 
-namespace fnv_00643a70 {
-extern SettingT_GameSettingCollection_ g_011cd4d8;
-extern SettingT_GameSettingCollection_ g_011cd360;
-extern SettingT_GameSettingCollection_ g_011cda10;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting311;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting312;
+namespace fnv_AVDeriveHealingRate {
+extern SettingT_GameSettingCollection_ fAVDHealRateEndurance6Bonus;
+extern SettingT_GameSettingCollection_ fAVDHealRateEndurance7Bonus;
+extern SettingT_GameSettingCollection_ fAVDHealRateEndurance8Bonus;
+extern SettingT_GameSettingCollection_ fAVDHealRateEndurance9Bonus;
+extern SettingT_GameSettingCollection_ fAVDHealRateEndurance10Bonus;
 
 // Reads actor value index 7 and returns the float from one of five settings based on the value (6-10), otherwise 0.
 // @fnv 0x00643a70
-// src: COMMUNITY 0x00643a70
+// src: XBOX_RETAIL_PDB 0x00643a70
 // pdb: AiFormulas::AVDeriveHealingRate | AiFormulas.obj | retail, upstream name already matches, high
 // pdb params: apActor, aiWhich
 // pdb locals: fresult
@@ -201,45 +204,45 @@ float __cdecl AiFormulas_AVDeriveHealingRate(ActorValueOwner* apActor)
     switch (apActor->GetActorValueAsInteger(7))
     {
     case 6:
-        fresult = g_011cd4d8.Float()->f;
+        fresult = fAVDHealRateEndurance6Bonus.Float()->f;
         break;
     case 7:
-        fresult = g_011cd360.Float()->f;
+        fresult = fAVDHealRateEndurance7Bonus.Float()->f;
         break;
     case 8:
-        fresult = g_011cda10.Float()->f;
+        fresult = fAVDHealRateEndurance8Bonus.Float()->f;
         break;
     case 9:
-        fresult = originalRuntimeFloatSetting311.Float()->f;
+        fresult = fAVDHealRateEndurance9Bonus.Float()->f;
         break;
     case 10:
-        fresult = originalRuntimeFloatSetting312.Float()->f;
+        fresult = fAVDHealRateEndurance10Bonus.Float()->f;
         break;
     }
     return fresult;
 }
-}  // namespace fnv_00643a70
+}  // namespace fnv_AVDeriveHealingRate
 
-extern SettingT_GameSettingCollection_ g_011cd550;
-extern SettingT_GameSettingCollection_ g_011cd7f0;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting155;
+extern SettingT_GameSettingCollection_ fAIEnergyLevelBase;
+extern SettingT_GameSettingCollection_ fAIEngergyLevelMult;
+extern SettingT_GameSettingCollection_ fAIMaxWanderTime;
 // Computes a value from two float settings scaled by a, subtracts it from another setting, and halves the result.
 // @fnv 0x006434f0
-// src: COMMUNITY 0x006434f0
+// src: XBOX_DEBUG_PDB 0x006434f0
 // pdb: AiFormulas::ComputeTimeTillNextWander | AiFormulas.obj | debug, upstream name already matches, high
 // pdb params: aiEngergyLevel, afFatiguePercent
 // pdb locals: fenergylevel
 float AiFormulas_ComputeTimeTillNextWander(int aiValue)
 {
-    float fResult = g_011cd550.Float()->f + g_011cd7f0.Float()->f * aiValue;
-    fResult = (originalRuntimeFloatSetting155.Float()->f - fResult) / 2.0;
+    float fResult = fAIEnergyLevelBase.Float()->f + fAIEngergyLevelMult.Float()->f * aiValue;
+    fResult = (fAIMaxWanderTime.Float()->f - fResult) / 2.0;
     return fResult;
 }
 
-namespace fnv_00643670 {
+namespace fnv_AVDeriveHealth {
 void __cdecl AiFormulas_CalculateDerivedHealth(ActorValueOwner*, float);
 // @fnv 0x00643670
-// src: COMMUNITY 0x00643670
+// src: XBOX_RETAIL_PDB 0x00643670
 // pdb: AiFormulas::AVDeriveHealth | AiFormulas.obj | retail, upstream name already matches, high
 // pdb params: apActor, aiWhich
 // pdb locals: fendurance
@@ -249,45 +252,45 @@ void __cdecl AiFormulas_AVDeriveHealth(ActorValueOwner* p)
     f = ActorValue::ClampValue((ActorValue::Index)7, f);
     AiFormulas_CalculateDerivedHealth(p, f);
 }
-}  // namespace fnv_00643670
+}  // namespace fnv_AVDeriveHealth
 
-namespace fnv_006439d0 {
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting306;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting307;
+namespace fnv_AVDeriveActionPoints {
+extern SettingT_GameSettingCollection_ fAVDActionPointsMult;
+extern SettingT_GameSettingCollection_ fAVDActionPointsBase;
 // @fnv 0x006439d0
-// src: COMMUNITY 0x006439d0
+// src: XBOX_RETAIL_PDB 0x006439d0
 // pdb: AiFormulas::AVDeriveActionPoints | AiFormulas.obj | retail, upstream name already matches, high
 // pdb params: apActor, aiWhich
 float AiFormulas_AVDeriveActionPoints(ActorValueOwner* apActorValueOwner)
 {
     return (float)((double)apActorValueOwner->GetActorValueFloatByIndex((ActorValue::Index)10) *
-                       originalRuntimeFloatSetting306.Float()->f +
-                   originalRuntimeFloatSetting307.Float()->f);
+                       fAVDActionPointsMult.Float()->f +
+                   fAVDActionPointsBase.Float()->f);
 }
-}  // namespace fnv_006439d0
+}  // namespace fnv_AVDeriveActionPoints
 
-namespace fnv_00643a10 {
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting308;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting309;
+namespace fnv_AVDeriveCarryWeight {
+extern SettingT_GameSettingCollection_ fAVDCarryWeightMult;
+extern SettingT_GameSettingCollection_ fAVDCarryWeightsBase;
 // @fnv 0x00643a10
-// src: COMMUNITY 0x00643a10
+// src: XBOX_RETAIL_PDB 0x00643a10
 // pdb: AiFormulas::AVDeriveCarryWeight | AiFormulas.obj | retail, upstream name already matches, high
 // pdb params: apActor, aiWhich
 float AiFormulas_AVDeriveCarryWeight(ActorValueOwner* pActorValueOwner)
 {
     return (double)pActorValueOwner->GetActorValueFloatByIndex((ActorValue::Index)5) *
-               originalRuntimeFloatSetting308.Float()->f +
-           originalRuntimeFloatSetting309.Float()->f;
+               fAVDCarryWeightMult.Float()->f +
+           fAVDCarryWeightsBase.Float()->f;
 }
-}  // namespace fnv_00643a10
+}  // namespace fnv_AVDeriveCarryWeight
 
-namespace fnv_00643b50 {
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting313;
-extern SettingT_GameSettingCollection_ g_011cd12c;
-extern double _DAT_01012060;
+namespace fnv_AVDeriveFromPrimary {
+extern SettingT_GameSettingCollection_ fAVDMeleeDamageStrengthOffset;
+extern SettingT_GameSettingCollection_ fAVDMeleeDamageStrengthMult;
+extern double _gModifierZero_01012060_2;
 
 // @fnv 0x00643b50
-// src: COMMUNITY 0x00643b50
+// src: XBOX_RETAIL_PDB 0x00643b50
 // pdb: AiFormulas::AVDeriveFromPrimary | AiFormulas.obj | retail, upstream name already matches, high
 // pdb params: apActor, aiWhich
 // pdb locals: fresult, fbonus
@@ -299,10 +302,10 @@ float AiFormulas_AVDeriveFromPrimary(ActorValueOwner* apActor, int aiWhich)
     {
     case 17: {
         float fClampedValue = floorf(static_cast<float>(
-            ((static_cast<double>(apActor->GetActorValueFloatByIndex(5)) + originalRuntimeFloatSetting313.Float()->f) *
-             g_011cd12c.Float()->f)));
+            ((static_cast<double>(apActor->GetActorValueFloatByIndex(5)) + fAVDMeleeDamageStrengthOffset.Float()->f) *
+             fAVDMeleeDamageStrengthMult.Float()->f)));
 
-        if (fClampedValue > _DAT_01012060)
+        if (fClampedValue > _gModifierZero_01012060_2)
             fResult += fClampedValue;
         break;
     }
@@ -310,9 +313,9 @@ float AiFormulas_AVDeriveFromPrimary(ActorValueOwner* apActor, int aiWhich)
 
     return fResult;
 }
-}  // namespace fnv_00643b50
+}  // namespace fnv_AVDeriveFromPrimary
 
-namespace fnv_00643540 {
+namespace fnv_GetSettingPairValues {
 struct SettingSlot16
 {
     SettingT_GameSettingCollection_* m_00;
@@ -321,10 +324,10 @@ struct SettingSlot16
     SettingT_GameSettingCollection_* m_0c;
 };
 
-extern SettingSlot16 DAT_011cd680[];
+extern SettingSlot16 g_aSettingValuePairTable[];
 
 float __cdecl AiFormulas_RandomHour(float afMin, float afMax);
-float __cdecl FUN_00476b70(float afMin, float afMax);
+float __cdecl RandomFloat_00476b70(float afMin, float afMax);
 
 // Reads four floats from the setting slot at aiIndex, combines the first two into afOutA and the last two into afOutB.
 // @fnv 0x00643540
@@ -333,17 +336,17 @@ float __cdecl FUN_00476b70(float afMin, float afMax);
 // pdb locals: settings
 void __cdecl GetSettingPairValues(int aiIndex, float* afOutA, float* afOutB)
 {
-    SettingSlot16* slot = &DAT_011cd680[aiIndex];
+    SettingSlot16* slot = &g_aSettingValuePairTable[aiIndex];
     *afOutA = AiFormulas_RandomHour(slot->m_00->Float()->f, slot->m_04->Float()->f);
-    *afOutB = FUN_00476b70(slot->m_08->Float()->f, slot->m_0c->Float()->f);
+    *afOutB = RandomFloat_00476b70(slot->m_08->Float()->f, slot->m_0c->Float()->f);
 }
-}  // namespace fnv_00643540
+}  // namespace fnv_GetSettingPairValues
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting295;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting294;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting298;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting297;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting296;
+extern SettingT_GameSettingCollection_ fAVDHealthEnduranceOffset;
+extern SettingT_GameSettingCollection_ fAVDHealthEnduranceMult;
+extern SettingT_GameSettingCollection_ fAVDNPCHealthEnduranceOffset;
+extern SettingT_GameSettingCollection_ fAVDNPCHealthEnduranceMult;
+extern SettingT_GameSettingCollection_ fAVDHealthLevelMult;
 // The shared Actor header does not declare the no-argument method at 0x0087f4e0.
 // Its sole this pointer uses ECX under both thiscall and one-argument fastcall.
 bool __fastcall ActorIsStub(Actor* actor);
@@ -369,11 +372,11 @@ float __cdecl AiFormulas_CalculateDerivedHealth(ActorValueOwner* apActor, float 
     bool b3 = pActor2->IsPlayerRef();
     if (b3)
     {
-        fResult = (afEndurance + originalRuntimeFloatSetting295.Float()->f) * originalRuntimeFloatSetting294.Float()->f;
+        fResult = (afEndurance + fAVDHealthEnduranceOffset.Float()->f) * fAVDHealthEnduranceMult.Float()->f;
     }
     else if (b4)
     {
-        fResult = (afEndurance + originalRuntimeFloatSetting298.Float()->f) * originalRuntimeFloatSetting297.Float()->f;
+        fResult = (afEndurance + fAVDNPCHealthEnduranceOffset.Float()->f) * fAVDNPCHealthEnduranceMult.Float()->f;
     }
     if (ActorIsStub(pActor2) && b4 && !b3)
     {
@@ -382,39 +385,39 @@ float __cdecl AiFormulas_CalculateDerivedHealth(ActorValueOwner* apActor, float 
     }
     else if (b3 && pActor2->GetActorValueOwnerType() > 0)
     {
-        fResult += (pActor2->GetActorValueOwnerType() - 1) * originalRuntimeFloatSetting296.Float()->f;
+        fResult += (pActor2->GetActorValueOwnerType() - 1) * fAVDHealthLevelMult.Float()->f;
     }
     return fResult;
 }
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting86;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting151;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting152;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting99;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting100;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting98;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting97;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting150;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting101;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting87;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting102;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting90;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting88;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting91;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting93;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting95;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting96;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting92;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting89;
-extern SettingT_GameSettingCollection_ g_011cdc80;
-extern SettingT_GameSettingCollection_ g_011cd080;
-extern SettingT_GameSettingCollection_ g_011cdb84;
-extern SettingT_GameSettingCollection_ g_011cdeec;
-extern SettingT_GameSettingCollection_ g_011cd310;
-extern SettingT_GameSettingCollection_ g_011cd8c0, g_011cd13c, g_011cd4c0;
-int BSMAX_00647b70(int, int);
-float BSMAX_00404010(float, float);
-double FUN_00ec9ac0(double, double);
+extern SettingT_GameSettingCollection_ fSneakBaseValue;
+extern SettingT_GameSettingCollection_ fSneakAmbushTargetMod;
+extern SettingT_GameSettingCollection_ fSneakAmbushNonTargetMod;
+extern SettingT_GameSettingCollection_ fSneakPerceptionSkillMin;
+extern SettingT_GameSettingCollection_ fSneakPerceptionSkillMax;
+extern SettingT_GameSettingCollection_ fSneakAlertMod;
+extern SettingT_GameSettingCollection_ fSneakSleepBonus;
+extern SettingT_GameSettingCollection_ fSneakCombatMod;
+extern SettingT_GameSettingCollection_ fSneakExteriorDistanceMult;
+extern SettingT_GameSettingCollection_ fSneakMaxDistance;
+extern SettingT_GameSettingCollection_ fSneakDistanceAttenuationExponent;
+extern SettingT_GameSettingCollection_ fSneakSoundLosMult;
+extern SettingT_GameSettingCollection_ fSneakBootWeightBase;
+extern SettingT_GameSettingCollection_ fSneakRunningMult;
+extern SettingT_GameSettingCollection_ fSneakSoundsMult;
+extern SettingT_GameSettingCollection_ fSneakLightMoveMult;
+extern SettingT_GameSettingCollection_ fSneakLightRunMult;
+extern SettingT_GameSettingCollection_ fSneakLightMult;
+extern SettingT_GameSettingCollection_ fSneakSkillMult;
+extern SettingT_GameSettingCollection_ fSneakBootWeightMult;
+extern SettingT_GameSettingCollection_ fSneakActionMult;
+extern SettingT_GameSettingCollection_ fDetectionSneakLightMod;
+extern SettingT_GameSettingCollection_ fDetectionLargeActorSizeMult;
+extern SettingT_GameSettingCollection_ fSneakStealthBoyMult;
+extern SettingT_GameSettingCollection_ iSneakStartBonus, iSneakLevelBonus, iSneakStartBonusLevelPenatly;
+int MaxI_00647b70(int, int);
+float PrjMax_00404010(float, float);
+double Power_00ec9ac0(double, double);
 // @fnv 0x00642ed0
 // pdb: AiFormulas::GetActorDetectedTarget | AiFormulas.obj | debug, object-file run extension, low
 // pdb params: aiPercepA, aiSneakB, aiLineofSite, aiVisual, afDistance, aiLightLevelB, aiBlindess, abInvisibilityB, aiBootweightB, abMovingB, abSneakingB, abRunning, absleeping, abAlert, aiActionSound, aiTargetSize, bExterior, abInCombat, aiAmbushValue, afSoundSubtotal, afVisualSubtotal, afSkillSubtotal, iLevelA, iLevelB, iArmorB
@@ -456,12 +459,12 @@ int __cdecl ComputeDamageResult(int aiLevel, int aiBaseDamage, int a10, int aiDa
     float level5;
 
     result7 = 0;
-    fTotal4 = originalRuntimeFloatSetting86.Float()->f;
+    fTotal4 = fSneakBaseValue.Float()->f;
     base14 = aiBaseDamage;
-    extra6 = *g_011cd8c0.Setting_Int();
-    base14 += *g_011cd13c.Setting_Int() * (a64 - a60);
-    extra6 -= a64 * *g_011cd4c0.Setting_Int();
-    base14 += BSMAX_00647b70(extra6, 0);
+    extra6 = *iSneakStartBonus.Setting_Int();
+    base14 += *iSneakLevelBonus.Setting_Int() * (a64 - a60);
+    extra6 -= a64 * *iSneakStartBonusLevelPenatly.Setting_Int();
+    base14 += MaxI_00647b70(extra6, 0);
     base14 -= aiPenalty;
     flag6 = 0;
     flagVal5 = 0;
@@ -474,15 +477,15 @@ int __cdecl ComputeDamageResult(int aiLevel, int aiBaseDamage, int a10, int aiDa
         flag4c_2 = 1;
     bonusA = 0.0f;
     if (aiBonusType == 1)
-        bonusA = originalRuntimeFloatSetting151.Float()->f;
+        bonusA = fSneakAmbushTargetMod.Float()->f;
     else if (aiBonusType == 2.0)
-        bonusA = originalRuntimeFloatSetting152.Float()->f;
+        bonusA = fSneakAmbushNonTargetMod.Float()->f;
     fScaleTmp =
-        originalRuntimeFloatSetting99.Float()->f +
-        (originalRuntimeFloatSetting100.Float()->f - originalRuntimeFloatSetting99.Float()->f) * (aiLevel / 10.0f);
-    fScaleTmp *= 1.0 + flag6 * originalRuntimeFloatSetting98.Float()->f +
-                 flagVal5 * originalRuntimeFloatSetting97.Float()->f +
-                 flag4c_2 * originalRuntimeFloatSetting150.Float()->f + bonusA;
+        fSneakPerceptionSkillMin.Float()->f +
+        (fSneakPerceptionSkillMax.Float()->f - fSneakPerceptionSkillMin.Float()->f) * (aiLevel / 10.0f);
+    fScaleTmp *= 1.0 + flag6 * fSneakAlertMod.Float()->f +
+                 flagVal5 * fSneakSleepBonus.Float()->f +
+                 flag4c_2 * fSneakCombatMod.Float()->f + bonusA;
     damage = aiDamage;
     if (a24)
         damage = 0;
@@ -498,33 +501,33 @@ int __cdecl ComputeDamageResult(int aiLevel, int aiBaseDamage, int a10, int aiDa
     flag2cB = 0;
     if (abApplyAttackBonus)
         flag2cB = 1;
-    maximum3 = abMaxHealth ? originalRuntimeFloatSetting101.Float()->f * originalRuntimeFloatSetting87.Float()->f
-                           : originalRuntimeFloatSetting87.Float()->f;
-    ratio2 = BSMAX_00404010((maximum3 - afCurrentHealth) / maximum3, 0.0f);
-    ratio2 = FUN_00ec9ac0(ratio2, originalRuntimeFloatSetting102.Float()->f);
+    maximum3 = abMaxHealth ? fSneakExteriorDistanceMult.Float()->f * fSneakMaxDistance.Float()->f
+                           : fSneakMaxDistance.Float()->f;
+    ratio2 = PrjMax_00404010((maximum3 - afCurrentHealth) / maximum3, 0.0f);
+    ratio2 = Power_00ec9ac0(ratio2, fSneakDistanceAttenuationExponent.Float()->f);
     adjusted = ratio2;
     if (!flagA && aiBonusType != 1)
-        adjusted = ratio2 * originalRuntimeFloatSetting90.Float()->f;
-    attackVal = flag2cB * (originalRuntimeFloatSetting88.Float()->f + g_011cdc80.Float()->f * a28);
+        adjusted = ratio2 * fSneakSoundLosMult.Float()->f;
+    attackVal = flag2cB * (fSneakBootWeightBase.Float()->f + fSneakBootWeightMult.Float()->f * a28);
     multiplier9 = 1.0f;
     if (flag3)
-        multiplier9 = originalRuntimeFloatSetting91.Float()->f;
+        multiplier9 = fSneakRunningMult.Float()->f;
     attackVal *= multiplier9;
-    count101 = (int)g_011cd080.Float()->f * aiCount;
-    first3 = BSMAX_00404010(adjusted * originalRuntimeFloatSetting93.Float()->f * (count101 + attackVal), 0.0f);
+    count101 = (int)fSneakActionMult.Float()->f * aiCount;
+    first3 = PrjMax_00404010(adjusted * fSneakSoundsMult.Float()->f * (count101 + attackVal), 0.0f);
     *apFirstDamage = first3;
     factors4 =
-        1.0 + flag2cB * originalRuntimeFloatSetting95.Float()->f + flag3 * originalRuntimeFloatSetting96.Float()->f;
-    level5 = (g_011cdb84.Float()->f + a1c) * originalRuntimeFloatSetting92.Float()->f;
+        1.0 + flag2cB * fSneakLightMoveMult.Float()->f + flag3 * fSneakLightRunMult.Float()->f;
+    level5 = (fDetectionSneakLightMod.Float()->f + a1c) * fSneakLightMult.Float()->f;
     percentTmp = (100 - aiPercent) / 100;
-    repeats4 = aiRepeats <= 1 ? 1.0 : 1.0 + (aiRepeats - 1.0) * g_011cdeec.Float()->f;
-    secondary8 = BSMAX_00404010(damage * ratio2 * factors4 * level5 * percentTmp * repeats4, 0.0f);
+    repeats4 = aiRepeats <= 1 ? 1.0 : 1.0 + (aiRepeats - 1.0) * fDetectionLargeActorSizeMult.Float()->f;
+    secondary8 = PrjMax_00404010(damage * ratio2 * factors4 * level5 * percentTmp * repeats4, 0.0f);
     if (a24)
-        secondary8 *= g_011cd310.Float()->f;
+        secondary8 *= fSneakStealthBoyMult.Float()->f;
     *apSecondaryDamage = secondary8;
     deduction2 = base14 * flagVal9;
     weighted9 = fScaleTmp * ratio2;
-    third_2 = originalRuntimeFloatSetting89.Float()->f * (weighted9 - deduction2);
+    third_2 = fSneakSkillMult.Float()->f * (weighted9 - deduction2);
     *apThirdDamage = third_2;
     fTotal4 = fTotal4 + first3 + secondary8 + third_2;
     if (fTotal4 < 1.0 && fTotal4 > 0.0)
@@ -534,11 +537,12 @@ int __cdecl ComputeDamageResult(int aiLevel, int aiBaseDamage, int a10, int aiDa
     return result7;
 }
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting327;
+extern SettingT_GameSettingCollection_ fAVDTagSkillBonus;
 bool __cdecl ActorValue_IsSkill(int);
 void __cdecl GetSkillAttributeAndBase(int aiSkill, int* aiPrimaryAttribute, float* afBase);
 float __cdecl CalcSkillBase(float, float, float);
 // @fnv 0x00643c90
+// src: XBOX_RETAIL_PDB 0x00643c90
 // pdb: AiFormulas::AVDeriveSkill | AiFormulas.obj | retail, object-file run extension, high; the 3-argument overload AVDeriveSkill(ActorValueOwner*, ActorValue::Index, bool) at 0x82448f20; 0x00643bd0 is the 2-argument one
 // pdb params: apActor, aiWhich, abBaseDerivation
 // pdb locals: fresult, btagSkill, iprimaryAttribute, pform, preference
@@ -578,7 +582,7 @@ float __cdecl AiFormulas_AVDeriveSkill(ActorValueOwner* apActor, int aiWhich, bo
                 TESNPC* pNPC = (TESNPC*)pForm;
                 if (pNPC->GetClass() && pNPC->GetClass()->IsTagSkill((ActorValue::Index)aiWhich))
                 {
-                    fResult += originalRuntimeFloatSetting327.Float()->f;
+                    fResult += fAVDTagSkillBonus.Float()->f;
                 }
             }
         }
@@ -586,7 +590,7 @@ float __cdecl AiFormulas_AVDeriveSkill(ActorValueOwner* apActor, int aiWhich, bo
     return fResult;
 }
 
-namespace fnv_00643ff0 {
+namespace fnv_GetFollowerOffset {
 struct ExtraData
 {
     ExtraFollower* ExtraDataList_GetFollowerExtra();
@@ -609,11 +613,11 @@ struct FollowerArray
     ~FollowerArray();
     FollowerEntry& GetElementAddress16(unsigned int);
     void BSSimpleArray_Sort_0(int(__cdecl*)(const void*, const void*));
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
 };
-extern SettingT_GameSettingCollection_ g_011cde98;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting291;
-float __cdecl BSMAX_00404010(float, float);
+extern SettingT_GameSettingCollection_ iAIDistanceRadiusMinLocation;
+extern SettingT_GameSettingCollection_ fFollowSpaceBetweenFollowers;
+float __cdecl PrjMax_00404010(float, float);
 
 // Builds a sorted list of the leader's followers whose current package is type 1 and returns the accumulated spacing offset up to the given actor.
 // @fnv 0x00643ff0
@@ -653,9 +657,9 @@ float __cdecl GetFollowerOffset(Actor* actor, Actor* leader)
                     FollowerEntry& entry = followerList.GetElementAddress16(index);
                     entry.actor = follower;
                     entry.distance = (*static_cast<const Actor*>(leader)->GetPos() -
-                                      *static_cast<const Actor*>(follower)->GetPos()).FUN_004a7290();
-                    entry.spacing = (float)*g_011cde98.Setting_Int();
-                    entry.radius = follower->FUN_008be1b0();
+                                      *static_cast<const Actor*>(follower)->GetPos()).BSMultiBound_QShape();
+                    entry.spacing = (float)*iAIDistanceRadiusMinLocation.Setting_Int();
+                    entry.radius = follower->Actor_GetRadius();
                     entry.spacing = package->GetPackageResult(actor, false);
                     ++index;
                 }
@@ -663,13 +667,13 @@ float __cdecl GetFollowerOffset(Actor* actor, Actor* leader)
             }
             followerList.BSSimpleArray_Sort_0(CompareObjects);
             float distance = 0.0f;
-            for (index = 0; index < followerList.FUN_0044ddc0(); ++index)
+            for (index = 0; index < followerList.GetFlags_0044ddc0_2(); ++index)
             {
                 FollowerEntry& entry = followerList.GetElementAddress16(index);
                 if (index > 0)
                     distance += followerList.GetElementAddress16(index - 1).radius + entry.radius +
-                                originalRuntimeFloatSetting291.Float()->f;
-                distance = BSMAX_00404010(distance, entry.spacing);
+                                fFollowSpaceBetweenFollowers.Float()->f;
+                distance = PrjMax_00404010(distance, entry.spacing);
                 if (followerList.GetElementAddress16(index).actor == actor)
                 {
                     offset = distance - followerList.GetElementAddress16(index).spacing;
@@ -680,31 +684,31 @@ float __cdecl GetFollowerOffset(Actor* actor, Actor* leader)
     }
     return offset;
 }
-}  // namespace fnv_00643ff0
+}  // namespace fnv_GetFollowerOffset
 
-extern "C" SettingT_GameSettingCollection_ g_011cdee0;
-extern "C" SettingT_GameSettingCollection_ g_011cdb48;
+extern "C" SettingT_GameSettingCollection_ fAVDCritLuckBase;
+extern "C" SettingT_GameSettingCollection_ fAVDCritLuckMult;
 // Returns the sum of a base setting value and the owner's actor value 11 multiplied by another setting value.
 // @fnv 0x00643b10
-// src: COMMUNITY 0x00643b10
+// src: XBOX_RETAIL_PDB 0x00643b10
 // pdb: AiFormulas::AVDeriveCriticalChance | AiFormulas.obj | retail, upstream name already matches, high
 // pdb params: apActor, aiWhich
 // pdb locals: fresult
 float __cdecl AiFormulas_AVDeriveCriticalChance(ActorValueOwner* apActorValueOwner)
 {
-    float result = g_011cdee0.Float()->f + apActorValueOwner->GetActorValueFloatByIndex(11) * g_011cdb48.Float()->f;
+    float result = fAVDCritLuckBase.Float()->f + apActorValueOwner->GetActorValueFloatByIndex(11) * fAVDCritLuckMult.Float()->f;
     return result;
 }
 
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting300;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting301;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting302;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting303;
-extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting304;
+extern SettingT_GameSettingCollection_ fAVDFatigueBase;
+extern SettingT_GameSettingCollection_ fAVDFatigueEnduranceMult;
+extern SettingT_GameSettingCollection_ fAVDFatigueLevelMult;
+extern SettingT_GameSettingCollection_ fAVDNPCFatigueBase;
+extern SettingT_GameSettingCollection_ fAVDNPCFatigueEnduranceMult;
 
 // Computes a float result from afValue and runtime settings based on actor traits, level, and a shell check.
 // @fnv 0x00643870
-// src: COMMUNITY 0x00643870
+// src: XBOX_RETAIL_PDB 0x00643870
 // pdb: AiFormulas::CalculateDerivedFatigue | AiFormulas.obj | retail, upstream name already matches, high
 // pdb params: apActor, afEndurance
 // pdb locals: bpc, bnpc, fresult, pactor, pnpc
@@ -717,11 +721,11 @@ float __cdecl AiFormulas_CalculateDerivedFatigue(ActorValueOwner* apActor, float
 
     if (bHasSpecial3)
     {
-        fResult = originalRuntimeFloatSetting300.Float()->f + afEndurance * originalRuntimeFloatSetting301.Float()->f;
+        fResult = fAVDFatigueBase.Float()->f + afEndurance * fAVDFatigueEnduranceMult.Float()->f;
     }
     else if (bHasTrait4)
     {
-        fResult = originalRuntimeFloatSetting303.Float()->f + afEndurance * originalRuntimeFloatSetting304.Float()->f;
+        fResult = fAVDNPCFatigueBase.Float()->f + afEndurance * fAVDNPCFatigueEnduranceMult.Float()->f;
     }
 
     if (ActorIsStub(pActor2) && bHasTrait4 && !bHasSpecial3)
@@ -733,7 +737,7 @@ float __cdecl AiFormulas_CalculateDerivedFatigue(ActorValueOwner* apActor, float
     {
         if (pActor2->GetActorValueOwnerType() > 0)
         {
-            fResult = (double)(pActor2->GetActorValueOwnerType() - 1) * originalRuntimeFloatSetting302.Float()->f + fResult;
+            fResult = (double)(pActor2->GetActorValueOwnerType() - 1) * fAVDFatigueLevelMult.Float()->f + fResult;
         }
     }
 

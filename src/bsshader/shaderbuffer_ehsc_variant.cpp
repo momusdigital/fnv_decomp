@@ -19,15 +19,15 @@ class ShaderBufferCollection
 };
 extern MemoryManager g_memoryManager;
 void InitializeShaderBufferTables();
-struct FUN_00aa4060_Manager
+struct MemoryManager_Manager
 {
     void* MemoryManager_Deallocate(void* apMem);
 };
-extern FUN_00aa4060_Manager DAT_011f6238;
-extern void* DAT_010ef53c;
-extern void FUN_0045cec0(void* object);
-extern void __stdcall FUN_00ec5fce(void* base, unsigned int elementSize, unsigned int count, void (*destructor)(void*));
-struct FUN_00b7e2b0_Class
+extern MemoryManager_Manager g_memoryManager_011f6238_2;
+extern void* NiTArray_V_NiPointer_VNiShaderConstantMapEntry_vtable;
+extern void ImageSpaceManager_View(void* object);
+extern void __stdcall DestroyArrayElements(void* base, unsigned int elementSize, unsigned int count, void (*destructor)(void*));
+struct Destroy_Class
 {
     void* unk00;
     void* unk04;
@@ -35,7 +35,7 @@ struct FUN_00b7e2b0_Class
     void* Destroy(unsigned char flags);
 };
 
-struct S00b7fd90_Alloc
+struct MemoryManager_Alloc
 {
     void* Game_DoHeapAlloc(unsigned int uiSize);
 };
@@ -111,15 +111,15 @@ struct Thing_b9704
     Thing_b9704(unsigned int a1, unsigned int apData, Thing_b9704* aiSize);
     static void* operator new(unsigned int size)
     {
-        return ((S00b7fd90_Alloc*)&DAT_011f6238)->Game_DoHeapAlloc(size);
+        return ((MemoryManager_Alloc*)&g_memoryManager_011f6238_2)->Game_DoHeapAlloc(size);
     }
     static void operator delete(void* p)
     {
-        DAT_011f6238.MemoryManager_Deallocate(p);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(p);
     }
 };
 
-struct S00b7fd90_cls
+struct ShaderBufferCreator
 {
     unsigned int m_000;
     Thing_b9704** m_pBase;
@@ -133,11 +133,11 @@ struct S00b7fd90_cls
 };
 
 // @fnv 0x00b7fd90
-// src: COMMUNITY 0x00b7fd90
+// src: XBOX_RETAIL_PDB 0x00b7fd90
 // pdb: ShaderBufferCreator::Add | ShaderBuffer.obj | retail, upstream name already matches, high
 // pdb params: apName, apShader, aiSize
 // pdb locals: pdata
-void S00b7fd90_cls::ShaderBufferCreator_Add(unsigned int apName, unsigned int apShader, Thing_b9704* aiSize)
+void ShaderBufferCreator::ShaderBufferCreator_Add(unsigned int apName, unsigned int apShader, Thing_b9704* aiSize)
 {
     aiSize = new Thing_b9704(apName, apShader, aiSize);
     unsigned int index = m_usSize;

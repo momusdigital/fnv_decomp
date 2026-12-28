@@ -14,8 +14,8 @@ typedef char _sizecheck_VATS_COMMAND[sizeof(VATSCommand) == 40 ? 1 : -1];
 #endif
 #line 12
 struct PlayerCharacter;
-extern PlayerCharacter* DAT_011f21f0;
-struct FUN_00498910_shell
+extern PlayerCharacter* g_pkPlayer9c9_011f21f0;
+struct SpecialIdleFree_Class
 {
     void Animation_SpecialIdleFree(bool, bool);
 };
@@ -28,9 +28,9 @@ struct StandIn
 {
     void* VATS_COMMAND_ScalarDtor(unsigned int);
 };
-extern float DAT_011afe74;
-extern float DAT_011afe78;
-extern unsigned char DAT_012677cc;
+extern float g_fMaxPickTimeNormal;
+extern float g_fMaxPickTimeVATS;
+extern unsigned char g_bVATSReplayActive;
 float __cdecl bhkWorld_GetMaxPickTime();
 struct SoundListEntry;
 struct SoundListView
@@ -40,21 +40,21 @@ struct SoundListView
 };
 struct ListHolder
 {
-    bool _ref_008256d0();
-    void* _ref_006815c0();
+    bool IsEmpty_008256d0();
+    void* GetItem_ref_006815c0();
     void* VATS_GetCurrentAction();
 };
 struct MyList
 {
-    bool _ref_008256d0();
-    MyList* _ref_00726070();
-    VATSCommand** _ref_006815c0();
+    bool IsEmpty_008256d0();
+    MyList* BSstrcat_00726070_2();
+    VATSCommand** GetItem_ref_006815c0();
     VATSCommand* VATS_GetLastAction();
 };
 float __cdecl bhkWorld_GetMaxPickTime();
-extern float DAT_012677c4;
+extern float g_fAccumulatedPickTime;
 bool __cdecl bhkWorld_GetPickTimeOverMax();
-struct FUN_009c9900_shell
+struct SetByteAt76_Class
 {
     void SetByteAt76(unsigned char param_2);
 };
@@ -62,7 +62,7 @@ struct Helper62d0
 {
     Helper62d0& operator=(void const*);
 };
-struct FUN_009d9ec0_shell
+struct PathingRequestLOS
 {
     void AssignAtOffsetB0(void* p);
 };
@@ -336,7 +336,7 @@ class PackageL8
     RefL8* m_pkTarget;
 };
 
-void __cdecl FUN_00c82870(int iLayer, unsigned __int64 ulMask);
+void __cdecl SetTargetMaskForSelection(int iLayer, unsigned __int64 ulMask);
 void* __cdecl bhkCollisionFilter_GetNewSystemGroup();
 void* __cdecl GetAVObjectForCollidable(void* aphkCol);
 RefL8* __cdecl TESObjectREFR_FindReferenceFor3D(void* pvCollidable);
@@ -348,7 +348,7 @@ class CheckerL8
 };
 
 // @fnv 0x009c8f20
-// src: COMMUNITY 0x009c8f20
+// src: XBOX_RETAIL_PDB 0x009c8f20
 // pdb: VATS::GetLineOfSight | VATS.obj | retail, upstream name already matches, high
 // pdb params: apCommand
 // pdb locals: aLocation, collector, pw, pactorTarget, fltr, uimultiLayer, apTarget, targetLocation, bpickResult, pd, i, pav, pref, point
@@ -363,7 +363,7 @@ bool CheckerL8::VATS_GetLineOfSight(PackageL8* apCommand)
     if (!pkWorld)
         return false;
     unsigned int uiMask = 0x26206;
-    FUN_00c82870(0x27, uiMask);
+    SetTargetMaskForSelection(0x27, uiMask);
     NiPoint3L8 kFrom = *g_pkPlayerL8->GetPos();
     NiPoint3L8 kTo = *pkTarget->GetPos();
     kFrom.z += 60.0;

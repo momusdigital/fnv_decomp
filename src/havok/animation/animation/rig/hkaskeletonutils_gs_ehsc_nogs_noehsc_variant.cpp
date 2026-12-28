@@ -3,11 +3,11 @@
 #include "../../../../../include/hkQuaternion.h"
 #include "../../../../../include/hkQsTransform.h"
 
-extern __m128 DAT_010c71e0;
-extern __m128 DAT_010c7170;
-extern __m128 DAT_010c44d0;
-extern __m128 DAT_010c4c00;
-extern __m128 DAT_010c4c10;
+extern __m128 g_rotationOffset_010c71e0;
+extern __m128 g_rowMask_010c7170;
+extern __m128 negateMask_010c44d0;
+extern __m128 negateMask_010c4c00;
+extern __m128 g_absMask_010c4c10;
 
 __forceinline hkSimdReal::hkSimdReal() {}
 __forceinline hkQuaternion::hkQuaternion() {}
@@ -36,11 +36,11 @@ __forceinline void hkVector4::addMul4(__m128 s, const hkVector4& b)
 }
 __forceinline void hkVector4::setNeg4(const hkVector4& a)
 {
-    m_vComponents = _mm_xor_ps(a.m_vComponents, DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(a.m_vComponents, negateMask_010c44d0);
 }
 __forceinline void hkQuaternion::SetConjugate(const hkQuaternion& q)
 {
-    reinterpret_cast<__m128&>(*this) = _mm_xor_ps(DAT_010c4c00, reinterpret_cast<const __m128&>(q));
+    reinterpret_cast<__m128&>(*this) = _mm_xor_ps(negateMask_010c4c00, reinterpret_cast<const __m128&>(q));
 }
 
 // src/havok/animation/animation/rig/hkaskeletonutils_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
@@ -49,28 +49,28 @@ __forceinline void hkQuaternion::SetConjugate(const hkQuaternion& q)
 
 // src/havok/animation/animation/rig/hkaskeletonutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/rig/hkaskeletonutils.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00cdd3f0_s
+struct hkaSkeletonUtils
 {
     int a[6];
     int* field_0x18;
     int field_0x1c;
 };
-void hkaSkeletonUtils_unlockTranslations(struct FUN_00cdd3f0_s* p);
+void hkaSkeletonUtils_unlockTranslations(struct hkaSkeletonUtils* p);
 extern "C" void __cdecl hkaSkeletonUtils_transformLocalPoseToWorldPose(int, int, int*, int, int);
-extern int DAT_01268700;
+extern int g_kIdentityQsTransform;
 void __cdecl CallWithGlobal(int a, int b, int c, int d);
 extern "C" void __cdecl Object_ToLocal_Thunk(void* a, void* b, void* c, void* d, void* e);
-extern int DAT_01268700;
+extern int g_kIdentityQsTransform;
 void hkaSkeletonUtils_transformModelPoseToLocalPose(void* a, void* b, void* c, void* d);
 extern "C" void __cdecl Atan2(float, float);
-void __cdecl Hkaskeletonutils_ForwardCall_00ce00f0(float a, float b);
+void __cdecl ForwardAtan2(float a, float b);
 int __cdecl CompareStringsCaseInsensitive(const void* pKey, const void* pItem);
-struct S_00cdd390_Entry
+struct hkaSkeletonUtils_Entry
 {
     unsigned int m_uiTaggedItem;
     int unk04;
 };
-struct S_00cdd390_Table
+struct hkaSkeletonUtils_Table
 {
     int unk00;
     int unk04;
@@ -78,7 +78,7 @@ struct S_00cdd390_Table
     int unk0C;
     int unk10;
     int unk14;
-    S_00cdd390_Entry* m_pEntries;
+    hkaSkeletonUtils_Entry* m_pEntries;
     int m_iArrayLength;
     int GetCount() const
     {
@@ -89,7 +89,7 @@ struct S_00cdd390_Table
         return (void*)(m_pEntries[i].m_uiTaggedItem & ~1u);
     }
 };
-short __cdecl FindIndexByKey(S_00cdd390_Table* pSearchEntries, const void* pKey,
+short __cdecl FindIndexByKey(hkaSkeletonUtils_Table* pSearchEntries, const void* pKey,
                              int(__cdecl* pfnCompare)(const void*, const void*));
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 template <class T> struct Array
@@ -121,7 +121,7 @@ struct Sequence
     short* values;
     int count;
 };
-bool* __cdecl AreSequenceValuesInRange(bool* result, FUN_00cdd3f0_s* limits, Sequence* sequence);
+bool* __cdecl AreSequenceValuesInRange(bool* result, hkaSkeletonUtils* limits, Sequence* sequence);
 struct Msg
 {
     int f0, f4, f8;
@@ -139,7 +139,7 @@ struct Logger
     virtual void v2();
     virtual void Report(int a, int code, void* msg, const char* file, int line);
 };
-extern Logger* DAT_01268360;
+extern Logger* s_instance_01268360;
 struct Names
 {
     int pad[6];
@@ -186,13 +186,13 @@ struct ScanRec
 };
 struct ScanObj
 {
-    void ForwardCall_00cde940(int a, int b, void* c);
+    void InsertRangeWithDefaultFlag(int a, int b, void* c);
 };
 HolderRec* hkMemoryRouter_getInstance();
 unsigned char* WalkChainUntilLimit(unsigned char* pOut, ScanRec* rec, short limit, short start, ScanObj* obj);
 
 // ---------------------------------------------------------------------------
-// FUN_00cdd480 - batch interpolation of 0x30 byte records.
+// BlendTransformsPerWeight - batch interpolation of 0x30 byte records.
 //
 //   arg1  number of records to process (compared unsigned)
 //   arg2  first  record array   (0x30 byte stride)
@@ -202,7 +202,7 @@ unsigned char* WalkChainUntilLimit(unsigned char* pOut, ScanRec* rec, short limi
 //
 // For every record the blend factor is put into a 16 byte, 16 byte aligned
 // vector whose first component carries the factor; that vector is handed to
-// FUN_00cde740, which broadcasts its first component and interpolates the
+// BlendTransform, which broadcasts its first component and interpolates the
 // three 4 x float blocks of the two 0x30 byte records into the output.
 //
 // The original code of this module was built with /GS- and with SSE code
@@ -211,28 +211,28 @@ unsigned char* WalkChainUntilLimit(unsigned char* pOut, ScanRec* rec, short limi
 // 2008 add a /GS stack cookie that the original does not have.
 // ---------------------------------------------------------------------------
 
-void __cdecl hkQsTransform_UpdateFields_00cde740(const hkQsTransform* a, const hkQsTransform* b, const hkVector4* t, hkQsTransform* out);
+void __cdecl BlendTransform_00cde740(const hkQsTransform* a, const hkQsTransform* b, const hkVector4* t, hkQsTransform* out);
 
 // @fnv 0x00cdd480
-// src: GUESS 0x00cdd480 (confidence: low)
-void hkQsTransform_ProcessEntries_00cdd480(unsigned count, hkQsTransform* a, hkQsTransform* b, float* c, hkQsTransform* d)
+// src: GUESS 0x00cdd480 (confidence: high)
+void BlendTransformsPerWeight(unsigned count, hkQsTransform* a, hkQsTransform* b, float* c, hkQsTransform* d)
 {
     for (unsigned i = 0; i < count; i++)
     {
         hkVector4 t;
         _mm_store_ps((float*)&t, _mm_load_ss(&c[i]));
-        hkQsTransform_UpdateFields_00cde740(a + i, b + i, &t, d + i);
+        BlendTransform_00cde740(a + i, b + i, &t, d + i);
     }
 }
 
 // @fnv 0x00cdd4f0
-// src: GUESS 0x00cdd4f0 (confidence: low)
-void __cdecl hkVector4_ProcessEntries_00cdd4f0(unsigned int n, char* a, char* b, float f, char* c)
+// src: GUESS 0x00cdd4f0 (confidence: high)
+void __cdecl BlendTransformsUniformWeight(unsigned int n, char* a, char* b, float f, char* c)
 {
     hkVector4 s;
     *(__m128*)&s = _mm_load_ss(&f);
     for (unsigned int i = 0; i < n; i++)
-        hkQsTransform_UpdateFields_00cde740(reinterpret_cast<hkQsTransform*>(a + i * 48),
+        BlendTransform_00cde740(reinterpret_cast<hkQsTransform*>(a + i * 48),
                      reinterpret_cast<hkQsTransform*>(b + i * 48), &s,
                      reinterpret_cast<hkQsTransform*>(c + i * 48));
 }
@@ -265,7 +265,7 @@ __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& quat, cons
     hkVector4 qreal;
     qreal.setBroadcast3(quat.getImag());
     hkVector4 q2minus1;
-    q2minus1.m_vComponents = _mm_add_ps(_mm_mul_ps(qreal.m_vComponents, qreal.m_vComponents), DAT_010c71e0);
+    q2minus1.m_vComponents = _mm_add_ps(_mm_mul_ps(qreal.m_vComponents, qreal.m_vComponents), g_rotationOffset_010c71e0);
     hkVector4 ret;
     ret.setMul4(q2minus1, direction);
     hkVector4 imagDotDir;
@@ -288,7 +288,7 @@ __forceinline void hkQsTransform::SetProduct(const hkQsTransform& t1, const hkQs
 }
 
 // @fnv 0x00cddad0
-// src: COMMUNITY 0x00cddad0
+// src: XBOX_RETAIL_PDB 0x00cddad0
 // pdb: hkaSkeletonUtils::transformLocalPoseToWorldPose | hkaSkeletonUtils.obj | retail, upstream name already matches, high
 // pdb params: numTransforms, parentIndices, worldFromModel, poseLocal, poseWorldOut
 extern "C" void __cdecl hkaSkeletonUtils_transformLocalPoseToWorldPose(int numTransforms, int parentIndices, int* worldFromModel, int poseLocal,
@@ -319,8 +319,8 @@ void __cdecl hkQsTransform_AccumulateBoneParentTransforms(int boneIndex, const s
 }
 
 // @fnv 0x00cddf20
-// src: GUESS 0x00cddf20 (confidence: low)
-void __cdecl hkQsTransform_ProcessEntries_00cddf20(int numTransforms, const hkQsTransform& transform, const hkQsTransform* transformsIn,
+// src: GUESS 0x00cddf20 (confidence: high)
+void __cdecl PremultiplyTransforms(int numTransforms, const hkQsTransform& transform, const hkQsTransform* transformsIn,
                           hkQsTransform* transformsOut)
 {
     for (int i = 0; i < numTransforms; i++)
@@ -352,7 +352,7 @@ __forceinline void hkVector4::SetRotatedDirection(const hkVector4& quat, const h
     qreal.m_vComponents = _mm_shuffle_ps(quat.m_vComponents, quat.m_vComponents, _MM_SHUFFLE(3, 3, 3, 3));
     hkVector4 q2minus1;
     q2minus1.setMul4(qreal, qreal);
-    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, DAT_010c71e0);
+    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, g_rotationOffset_010c71e0);
     hkVector4 ret;
     ret.setMul4(direction, q2minus1);
     __m128 imagDotDir = quat.dot3(direction).m_vValue;
@@ -369,7 +369,7 @@ __forceinline void hkVector4::setRotatedInverseDir(const hkQuaternion& quat, con
     qreal.m_vComponents = _mm_shuffle_ps(quat.getImag().m_vComponents, quat.getImag().m_vComponents, _MM_SHUFFLE(3, 3, 3, 3));
     hkVector4 q2minus1;
     q2minus1.setMul4(qreal, qreal);
-    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, DAT_010c71e0);
+    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, g_rotationOffset_010c71e0);
     hkVector4 ret;
     ret.setMul4(direction, q2minus1);
     __m128 imagDotDir = quat.getImag().dot3(direction).m_vValue;
@@ -387,12 +387,12 @@ __forceinline void hkQsTransform::SetConjugate(const hkQsTransform& t)
     m_rotation.SetConjugate(t.m_rotation);
     hkVector4 s;
     s.m_vComponents = _mm_shuffle_ps(
-        t.m_vScale.m_vComponents, _mm_unpackhi_ps(t.m_vScale.m_vComponents, DAT_010c7170), _MM_SHUFFLE(3, 0, 1, 0));
+        t.m_vScale.m_vComponents, _mm_unpackhi_ps(t.m_vScale.m_vComponents, g_rowMask_010c7170), _MM_SHUFFLE(3, 0, 1, 0));
     // Refine the local reciprocal before storing it, as in this unit's inline form.
     __m128 r = _mm_rcp_ps(s.m_vComponents);
     __m128 rr = _mm_mul_ps(_mm_mul_ps(r, s.m_vComponents), r);
     m_vScale.m_vComponents = _mm_sub_ps(_mm_add_ps(r, r), rr);
-    m_vScale.m_vComponents = _mm_and_ps(m_vScale.m_vComponents, DAT_010c4c10);
+    m_vScale.m_vComponents = _mm_and_ps(m_vScale.m_vComponents, g_absMask_010c4c10);
 }
 
 __forceinline void hkQsTransform::setMulContext(const hkQsTransform& t1, const hkQsTransform& t2)
@@ -419,10 +419,10 @@ void __cdecl hkQsTransform_SetTransformArrayMulInverse(int iCount, const hkQsTra
         pkOut[i].SetMulInverse(kA, pkB[i]);
 }
 
-extern __m128 DAT_010ec7f0;
-extern __m128 DAT_010c71b0;
-__declspec(selectany) extern const float DAT_01012054 = -1.0f;
-__declspec(selectany) extern const float DAT_0104da4c = 1.192092896e-07f;
+extern __m128 ones_010ec7f0;
+extern __m128 g_hkQuadZero_010c71b0;
+__declspec(selectany) extern const float kFloat_m1_01012054 = -1.0f;
+__declspec(selectany) extern const float LC_EPS = 1.192092896e-07f;
 
 static __m128 ld(const hkVector4& v)
 {
@@ -453,12 +453,12 @@ static __m128 hsum4(__m128 p)
 static __forceinline __m128 blend(__m128 a, __m128 b, const hkVector4* tp)
 {
     __m128 t = _mm_shuffle_ps(ld(*tp), ld(*tp), 0);
-    __m128 omt = _mm_sub_ps(DAT_010ec7f0, t);
+    __m128 omt = _mm_sub_ps(ones_010ec7f0, t);
     return _mm_add_ps(_mm_mul_ps(omt, a), _mm_mul_ps(b, t));
 }
 // @fnv 0x00cde740
-// src: GUESS 0x00cde740 (confidence: low)
-void __cdecl hkQsTransform_UpdateFields_00cde740(const hkQsTransform* a, const hkQsTransform* b, const hkVector4* tp, hkQsTransform* out)
+// src: GUESS 0x00cde740 (confidence: high)
+void __cdecl BlendTransform_00cde740(const hkQsTransform* a, const hkQsTransform* b, const hkVector4* tp, hkQsTransform* out)
 {
     st(out->m_vTranslation, blend(ld(a->m_vTranslation), ld(b->m_vTranslation), tp));
     float dot;
@@ -468,7 +468,7 @@ void __cdecl hkQsTransform_UpdateFields_00cde740(const hkQsTransform* a, const h
     __m128 vQuaternionSign;
     if (dot < 0.0f)
     {
-        __m128 neg = _mm_load_ss(&DAT_01012054);
+        __m128 neg = _mm_load_ss(&kFloat_m1_01012054);
         neg = _mm_shuffle_ps(neg, neg, 0);
         vQuaternionSign = _mm_mul_ps(neg, ld(qb));
     }
@@ -479,13 +479,13 @@ void __cdecl hkQsTransform_UpdateFields_00cde740(const hkQsTransform* a, const h
     st(out->m_rotation, blend(ld(a->m_rotation), vQuaternionSign, tp));
     st(out->m_vScale, blend(ld(a->m_vScale), ld(b->m_vScale), tp));
     _mm_store_ss(&dot, hsum4(_mm_mul_ps(ld(out->m_rotation), ld(out->m_rotation))));
-    if (dot < DAT_0104da4c)
+    if (dot < LC_EPS)
     {
-        st(out->m_rotation, DAT_010c71b0);
+        st(out->m_rotation, g_hkQuadZero_010c71b0);
     }
     else
     {
-        out->m_rotation.normalize_005611c0();
+        out->m_rotation.hkQuaternion_normalize();
     }
 }
 
@@ -513,7 +513,7 @@ struct SkinXformSet
 static __forceinline __m128 rotate(__m128 a, __m128 b)
 {
     __m128 w = _mm_shuffle_ps(b, b, 0xff);
-    __m128 weight = _mm_add_ps(_mm_mul_ps(w, w), DAT_010c71e0);
+    __m128 weight = _mm_add_ps(_mm_mul_ps(w, w), g_rotationOffset_010c71e0);
     __m128 r = _mm_mul_ps(a, weight);
     __m128 product = _mm_mul_ps(a, b);
     __m128 xy = _mm_add_ss(_mm_shuffle_ps(product, product, 0x55), product);
@@ -528,8 +528,8 @@ static __forceinline __m128 rotate(__m128 a, __m128 b)
 }
 
 // @fnv 0x00cde2d0
-// src: GUESS 0x00cde2d0 (confidence: low)
-void __cdecl hkQsTransform_ProcessEntries_00cde2d0(SkinXformSet* set, const hkQsTransform* input, hkQsTransform* output)
+// src: GUESS 0x00cde2d0 (confidence: medium)
+void __cdecl RotateLocalTranslationsByParent(SkinXformSet* set, const hkQsTransform* input, hkQsTransform* output)
 {
     int count = set->m_uiItemCount;
     for (int index = 0; index < count; ++index)

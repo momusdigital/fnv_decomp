@@ -23,7 +23,7 @@ public:
     void BaseFormRecord(BaseFormComponent* apCopyFC);
     bool IsEqualToBase(BaseFormComponent* apCompareFC);
     void Save();
-    void Save_00482cb0();
+    void TESDescription_Save();
     static void LoadDescriptionAtOffset(TESDescription* description, int offset);
     static void ReadDescriptionFromFile(TESDescription* apDesc, TESFile* apFile);
     static unsigned int GetDescriptionLength(TESForm* form);

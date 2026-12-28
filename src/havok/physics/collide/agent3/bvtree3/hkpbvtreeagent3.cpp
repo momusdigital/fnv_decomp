@@ -1,4 +1,4 @@
-void __cdecl Object_ForwardCall_00d2d460(int, int, int);
+void __cdecl ForwardToSectorEntries(int, int, int);
 extern "C" void __cdecl Object_HkAgent1nMachine_Destroy_Thunk(void*);
 
 
@@ -11,8 +11,8 @@ void __fastcall CallWithValueSource(void* self, int, int, int);
 void __fastcall hkBvTreeAgent3_calcStatistics(void* entry, int, int, int);
 void __fastcall Object__hkAgent1nMachine_WarpTime_Thunk(void* self, int, int, int);
 // @fnv 0x00d2d9d0
-// src: GUESS 0x00d2d9d0 (confidence: low)
-void hkBvTreeAgent3_process_UpdateState_00d2d9d0(void* pObject)
+// src: GUESS 0x00d2d9d0 (confidence: high)
+void InitBvTreeAgent3Functions(void* pObject)
 {
     *(void**)pObject = (void*)&InitAndReturnTail;
     *(void**)((char*)pObject + 0x2c) = (void*)&hkBvTreeAgent3_process;
@@ -23,7 +23,7 @@ void hkBvTreeAgent3_process_UpdateState_00d2d9d0(void* pObject)
     *(int*)((char*)pObject + 0x14) = 0;
     *(void**)((char*)pObject + 0x18) = (void*)&CallWithValueSource;
     *(void**)((char*)pObject + 0x1c) = (void*)&hkBvTreeAgent3_calcStatistics;
-    *(int*)((char*)pObject + 0x20) = (int)&Object_ForwardCall_00d2d460;
+    *(int*)((char*)pObject + 0x20) = (int)&ForwardToSectorEntries;
     *(void**)((char*)pObject + 0x24) = (void*)&Object__hkAgent1nMachine_WarpTime_Thunk;
     *(int*)((char*)pObject + 4) = (int)&Object_HkAgent1nMachine_Destroy_Thunk;
     *(char*)((char*)pObject + 0x30) = 1;
@@ -48,7 +48,7 @@ struct Hkpbvtreeagent3InterfaceView
 };
 // @fnv 0x00d2d4b0
 // src: GUESS 0x00d2d4b0 (confidence: low)
-void Hkpbvtreeagent3_ForwardCall_00d2d4b0(Hkpbvtreeagent3InterfaceView** a)
+void GetContainerFromBody_00d2d4b0(Hkpbvtreeagent3InterfaceView** a)
 {
     (*a)->f4();
 }
@@ -122,7 +122,7 @@ struct CallBuf
 
 void __cdecl hkAgent1nMachine_UpdateShapeCollectionFilter(void* a, void* b);
 
-// Calls f4 on the ValueSource, fills a CallBuf with the arguments and result, then passes it to FUN_00da48e0 with p2.
+// Calls f4 on the ValueSource, fills a CallBuf with the arguments and result, then passes it to hkAgent1nMachine_UpdateShapeCollectionFilter with p2.
 // @fnv 0x00d2d3e0
 // pdb: hkBvTreeAgent3::updateFilter | hkpBvTreeAgent3.obj | retail, object-file run extension, low
 // pdb params: entry, agentData, bodyA, bodyB, input, mgr, constraintOwner
@@ -196,9 +196,9 @@ struct Agent
 };
 
 extern "C" void __cdecl hkpAgentMachineUtil_calc1nStatistics(int, int, void*);
-extern "C" void __cdecl hkpAgent1nSector_ProcessEntries_00da3510(int, int);
+extern "C" void __cdecl InvalidateAgentSeparationCaches(int, int);
 
-// Calls p->f6 with the type name hkBvTreeAgent3, then FUN_00d97250 with a2, a3 and p, then p->f7().
+// Calls p->f6 with the type name hkBvTreeAgent3, then calc1nStatistics with a2, a3 and p, then p->f7().
 // @fnv 0x00d2d430
 // src: XBOX_RETAIL_PDB 0x00d2d430
 // pdb: hkBvTreeAgent3::calcStatistics | hkpBvTreeAgent3.obj | retail, string-set bridge, high
@@ -211,35 +211,35 @@ void __cdecl hkBvTreeAgent3_calcStatistics(int entry, int agentData, int input, 
 }
 
 // src: GUESS 0x00d2d460 (confidence: low)
-void __cdecl Object_ForwardCall_00d2d460(int a, int b, int c)
+void __cdecl ForwardToSectorEntries(int a, int b, int c)
 {
-    hkpAgent1nSector_ProcessEntries_00da3510(b, c);
+    InvalidateAgentSeparationCaches(b, c);
 }
 
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" const char str_010ce7ec[];
-extern "C" const char str_010ce7e0[];
-extern "C" const char str_010ce7d4[];
-extern "C" const char str_01076f38[];
+extern "C" const char str_LtBvTree3[];
+extern "C" const char str_StQueryTree[];
+extern "C" const char str_StNarrow[];
+extern "C" const char str_Lt_01076f38[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 
-struct S00d2d890_Rec
+struct hkBvTreeAgent3_Rec
 {
     const char* name;
     unsigned int stamp;
     unsigned int unk08;
     const char* tag;
 };
-struct S00d2d890_Buf
+struct hkBvTreeAgent3_Buf
 {
     int unk00;
     char* cur;
     int unk08;
     char* end;
 };
-struct __declspec(align(16)) S00d2d890_Local
+struct __declspec(align(16)) hkTransform_Local
 {
     int b00;
     int b01;
@@ -257,11 +257,11 @@ struct __declspec(align(16)) S00d2d890_Local
     int b0d;
     int b0e;
     int b0f;
-    S00d2d890_Local()
+    hkTransform_Local()
     {}
     void hkTransform_setInverse(void* t);
 };
-struct S00d2d890_Hits
+struct hkBvTreeAgent3_Hits
 {
     int q000;
     int q001;
@@ -392,13 +392,13 @@ struct S00d2d890_Hits
     int q07e;
     int q07f;
 };
-struct S00d2d890_Rec3
+struct hkBvTreeAgent3_Rec3
 {
     const char* name;
     unsigned int stamp;
     unsigned int unk08;
 };
-struct S00d2d890_Obj
+struct hkBvTreeAgent3_View
 {
     int unk00;
     int unk04;
@@ -406,25 +406,25 @@ struct S00d2d890_Obj
     int unk0c;
 };
 char** hkMemoryRouter_getInstance();
-int hkBvTreeAgent3_calcAabbAndQueryTree(int a, int b, S00d2d890_Local* l, void* c, int d, int e, char* f, int g);
-int Hkpbvtreeagent3_ForwardCall_00d2d4b0(int a, S00d2d890_Hits* h);
+int hkBvTreeAgent3_calcAabbAndQueryTree(int a, int b, hkTransform_Local* l, void* c, int d, int e, char* f, int g);
+int GetContainerFromBody_00d2d4b0(int a, hkBvTreeAgent3_Hits* h);
 int hkAgent1nMachine_Process(int a, void* b, int c, char* d, int e);
 
-// Takes 0x4000 bytes from an arena, calls FUN_00d2d4f0, FUN_00d2d4b0 and FUN_00da4aa0 between timing markers, restores the arena and returns child + 0x10.
+// Takes 0x4000 bytes from an arena, calls calcAabbAndQueryTree, GetContainerFromBody and hkAgent1nMachine_Process between timing markers, restores the arena and returns child + 0x10.
 // @fnv 0x00d2d890
-// src: HAVOK_LIB 0x00d2d890
+// src: XBOX_RETAIL_PDB 0x00d2d890
 // pdb: hkBvTreeAgent3::process | hkpBvTreeAgent3.obj | retail, upstream name already matches, high
 // pdb params: input, entry, agentData, separatingNormal, output
 // pdb locals: bTa, assertBuf, ostr
 char* __cdecl hkBvTreeAgent3_process(char* input, int entry, char* agentData, int separatingNormal, int output)
 {
     volatile unsigned int tb;
-    S00d2d890_Buf* t = (S00d2d890_Buf*)TlsGetValue(DAT_0126835c);
+    hkBvTreeAgent3_Buf* t = (hkBvTreeAgent3_Buf*)TlsGetValue(g_pMonitorStream_0126835c);
     if (t->cur < t->end)
     {
-        S00d2d890_Rec* r = (S00d2d890_Rec*)t->cur;
-        r->name = str_010ce7ec;
-        r->tag = str_010ce7e0;
+        hkBvTreeAgent3_Rec* r = (hkBvTreeAgent3_Rec*)t->cur;
+        r->name = str_LtBvTree3;
+        r->tag = str_StQueryTree;
         _ReadWriteBarrier();
         tb = (unsigned int)__rdtsc();
         r->stamp = tb;
@@ -433,21 +433,21 @@ char* __cdecl hkBvTreeAgent3_process(char* input, int entry, char* agentData, in
     char** arena = hkMemoryRouter_getInstance();
     char* mark = *arena;
     *arena = mark + 0x4000;
-    S00d2d890_Local loc;
+    hkTransform_Local loc;
     loc.hkTransform_setInverse(input + 0x20);
-    S00d2d890_Hits hits;
+    hkBvTreeAgent3_Hits hits;
     int c = *(int*)(input + 0xc);
     int p1 = *(int*)(input + 4);
     int p0 = *(int*)input;
     int numHits = hkBvTreeAgent3_calcAabbAndQueryTree(p0, p1, &loc, input + 0x70, c, 0, mark, 0x1000);
     int tree = *(int*)(input + 4);
-    int r4b = Hkpbvtreeagent3_ForwardCall_00d2d4b0(tree, &hits);
+    int r4b = GetContainerFromBody_00d2d4b0(tree, &hits);
 
-    t = (S00d2d890_Buf*)TlsGetValue(DAT_0126835c);
+    t = (hkBvTreeAgent3_Buf*)TlsGetValue(g_pMonitorStream_0126835c);
     if (t->cur < t->end)
     {
-        S00d2d890_Rec3* r = (S00d2d890_Rec3*)t->cur;
-        r->name = str_010ce7d4;
+        hkBvTreeAgent3_Rec3* r = (hkBvTreeAgent3_Rec3*)t->cur;
+        r->name = str_StNarrow;
         _ReadWriteBarrier();
         tb = (unsigned int)__rdtsc();
         r->stamp = tb;
@@ -455,11 +455,11 @@ char* __cdecl hkBvTreeAgent3_process(char* input, int entry, char* agentData, in
     }
     char* cond = numHits < 0 ? 0 : mark;
     hkAgent1nMachine_Process((int)agentData, input, (*(volatile int*)&r4b), cond, output);
-    t = (S00d2d890_Buf*)TlsGetValue(DAT_0126835c);
+    t = (hkBvTreeAgent3_Buf*)TlsGetValue(g_pMonitorStream_0126835c);
     if (t->cur < t->end)
     {
-        S00d2d890_Rec3* r = (S00d2d890_Rec3*)t->cur;
-        r->name = str_01076f38;
+        hkBvTreeAgent3_Rec3* r = (hkBvTreeAgent3_Rec3*)t->cur;
+        r->name = str_Lt_01076f38;
         _ReadWriteBarrier();
         tb = (unsigned int)__rdtsc();
         r->stamp = tb;
@@ -469,13 +469,13 @@ char* __cdecl hkBvTreeAgent3_process(char* input, int entry, char* agentData, in
     return agentData + 0x10;
 }
 
-struct FUN_00cfbd60_Obj
+struct hkpCollisionDispatcher
 {
     void hkpCollisionDispatcher_registerAgent3(void* f, int typeA, int typeB);
 };
-__declspec(noinline) void hkBvTreeAgent3_process_UpdateState_00d2d9d0(void* pObject);
+__declspec(noinline) void InitBvTreeAgent3Functions(void* pObject);
 
-struct __declspec(align(16)) S_00d2da20_AgentFuncs
+struct __declspec(align(16)) hkBvTreeAgent3_AgentFuncs
 {
     void* m_pCreateFunc;
     int unk04;
@@ -492,7 +492,7 @@ struct __declspec(align(16)) S_00d2da20_AgentFuncs
     bool m_bIsFlipped;
     bool m_bIsPredictive;
     bool unk32;
-    S_00d2da20_AgentFuncs()
+    hkBvTreeAgent3_AgentFuncs()
     {
         m_bIsFlipped = false;
         m_bIsPredictive = false;
@@ -505,15 +505,15 @@ struct __declspec(align(16)) S_00d2da20_AgentFuncs
     }
 };
 
-// Builds an S_00d2da20_AgentFuncs with FUN_00d2d9d0, then passes it to target->FUN_00cfbd60 with -1 and 8.
+// Builds an hkBvTreeAgent3_AgentFuncs with InitBvTreeAgent3Functions, then passes it to target->registerAgent3 with -1 and 8.
 // @fnv 0x00d2da20
-// src: HAVOK_LIB 0x00d2da20
+// src: XBOX_RETAIL_PDB 0x00d2da20
 // pdb: hkBvTreeAgent3::registerAgent3 | hkpBvTreeAgent3.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: f
-void hkBvTreeAgent3_registerAgent3(FUN_00cfbd60_Obj* dispatcher)
+void hkBvTreeAgent3_registerAgent3(hkpCollisionDispatcher* dispatcher)
 {
-    S_00d2da20_AgentFuncs agentFuncs;
-    hkBvTreeAgent3_process_UpdateState_00d2d9d0(&agentFuncs);
+    hkBvTreeAgent3_AgentFuncs agentFuncs;
+    InitBvTreeAgent3Functions(&agentFuncs);
     dispatcher->hkpCollisionDispatcher_registerAgent3(&agentFuncs, -1, 8);
 }

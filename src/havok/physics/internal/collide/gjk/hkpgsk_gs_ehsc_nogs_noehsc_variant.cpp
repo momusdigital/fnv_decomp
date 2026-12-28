@@ -42,7 +42,7 @@ class Comparison;
 class Transform;
 class hkRotation;
 
-class SimplexVectorCallLocal_00daa7e0
+class hkpGsk_SimplexVectorCallLocal
 {
 public:
     union
@@ -57,11 +57,11 @@ public:
         };
     };
 
-    __forceinline SimplexVectorCallLocal_00daa7e0() {}
-    __forceinline SimplexVectorCallLocal_00daa7e0(const SimplexVectorCallLocal_00daa7e0& vector) : q(vector.q) {}
-    __forceinline SimplexVectorCallLocal_00daa7e0(const __m128& vector) : q(vector) {}
-    SimplexVectorCallLocal_00daa7e0(float x, float y, float z);
-    __forceinline SimplexVectorCallLocal_00daa7e0& operator=(const SimplexVectorCallLocal_00daa7e0& vector)
+    __forceinline hkpGsk_SimplexVectorCallLocal() {}
+    __forceinline hkpGsk_SimplexVectorCallLocal(const hkpGsk_SimplexVectorCallLocal& vector) : q(vector.q) {}
+    __forceinline hkpGsk_SimplexVectorCallLocal(const __m128& vector) : q(vector) {}
+    hkpGsk_SimplexVectorCallLocal(float x, float y, float z);
+    __forceinline hkpGsk_SimplexVectorCallLocal& operator=(const hkpGsk_SimplexVectorCallLocal& vector)
     {
         q = vector.q;
         return *this;
@@ -71,9 +71,9 @@ public:
         q = vector;
     }
     operator __m128() const;
-    SimplexVectorCallLocal_00daa7e0 operator*(float value) const;
-    SimplexVectorCallLocal_00daa7e0 operator+(const SimplexVectorCallLocal_00daa7e0& vector) const;
-    SimplexVectorCallLocal_00daa7e0 operator-() const;
+    hkpGsk_SimplexVectorCallLocal operator*(float value) const;
+    hkpGsk_SimplexVectorCallLocal operator+(const hkpGsk_SimplexVectorCallLocal& vector) const;
+    hkpGsk_SimplexVectorCallLocal operator-() const;
     float& operator()(int index);
     const float& operator()(int index) const;
     __m128& packet();
@@ -82,35 +82,35 @@ public:
     void set(float x, float y, float z, float w = 0.0f);
     void zero();
     void setZero4();
-    void subtract(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b);
-    void sub(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b);
-    void setSub(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b);
-    void setSub4(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b);
-    void add(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b);
-    void setAdd(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b);
-    void setAdd4(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b);
-    void add4(const SimplexVectorCallLocal_00daa7e0& vector);
-    void mul(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b);
-    void mul4(const SimplexVectorCallLocal_00daa7e0& vector);
+    void subtract(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b);
+    void sub(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b);
+    void setSub(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b);
+    void setSub4(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b);
+    void add(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b);
+    void setAdd(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b);
+    void setAdd4(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b);
+    void add4(const hkpGsk_SimplexVectorCallLocal& vector);
+    void mul(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b);
+    void mul4(const hkpGsk_SimplexVectorCallLocal& vector);
     void mul4(const Scalar& scalar);
     void multiply(const Scalar& scalar);
     void scale(const Scalar& scalar);
-    void product(const Scalar& scalar, const SimplexVectorCallLocal_00daa7e0& vector);
-    void cross(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b);
-    void setCross(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b);
-    void negate(const SimplexVectorCallLocal_00daa7e0& vector);
-    void setNeg4(const SimplexVectorCallLocal_00daa7e0& vector);
-    void addMul(const SimplexVectorCallLocal_00daa7e0& a, __m128 scale, const SimplexVectorCallLocal_00daa7e0& b);
-    void setAddMul4(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b, const Scalar& scalar);
-    void interpolate(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b, const Scalar& t);
-    void setInterpolate4(const SimplexVectorCallLocal_00daa7e0& a, const SimplexVectorCallLocal_00daa7e0& b, const Scalar& t);
-    void Interpolate(const SimplexVectorCallLocal_00daa7e0& oldValue, const SimplexVectorCallLocal_00daa7e0& newValue, float factor);
-    void SetTransformedPoint(const Transform& transform, const SimplexVectorCallLocal_00daa7e0& point);
+    void product(const Scalar& scalar, const hkpGsk_SimplexVectorCallLocal& vector);
+    void cross(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b);
+    void setCross(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b);
+    void negate(const hkpGsk_SimplexVectorCallLocal& vector);
+    void setNeg4(const hkpGsk_SimplexVectorCallLocal& vector);
+    void addMul(const hkpGsk_SimplexVectorCallLocal& a, __m128 scale, const hkpGsk_SimplexVectorCallLocal& b);
+    void setAddMul4(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b, const Scalar& scalar);
+    void interpolate(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b, const Scalar& t);
+    void setInterpolate4(const hkpGsk_SimplexVectorCallLocal& a, const hkpGsk_SimplexVectorCallLocal& b, const Scalar& t);
+    void Interpolate(const hkpGsk_SimplexVectorCallLocal& oldValue, const hkpGsk_SimplexVectorCallLocal& newValue, float factor);
+    void SetTransformedPoint(const Transform& transform, const hkpGsk_SimplexVectorCallLocal& point);
 
     Scalar getSimdAt(int index) const;
-    Scalar dot(const SimplexVectorCallLocal_00daa7e0& vector) const;
-    Scalar dot3(const SimplexVectorCallLocal_00daa7e0& vector) const;
-    float DotProduct(const SimplexVectorCallLocal_00daa7e0& vector);
+    Scalar dot(const hkpGsk_SimplexVectorCallLocal& vector) const;
+    Scalar dot3(const hkpGsk_SimplexVectorCallLocal& vector) const;
+    float DotProduct(const hkpGsk_SimplexVectorCallLocal& vector);
     Scalar sum() const;
     Scalar norm() const;
     Scalar lengthSquared3() const;
@@ -126,21 +126,21 @@ public:
     float GetAngle();
 
     void SetComponents(float x, float y, float z);
-    SimplexVectorCallLocal_00daa7e0 SubtractIntoVector(const SimplexVectorCallLocal_00daa7e0& vector);
-    SimplexVectorCallLocal_00daa7e0 FUN_00439e90(const SimplexVectorCallLocal_00daa7e0& vector);
+    hkpGsk_SimplexVectorCallLocal SubtractIntoVector(const hkpGsk_SimplexVectorCallLocal& vector);
+    hkpGsk_SimplexVectorCallLocal ProjectileLaunched_00439e90(const hkpGsk_SimplexVectorCallLocal& vector);
     void ScaleComponents(float value);
     void Unitize_004a0c10();
-    void normalize_005611c0();
-    void setMul(const SimplexVectorCallLocal_00daa7e0* a, const SimplexVectorCallLocal_00daa7e0* b);
-    void setMulInverse(const SimplexVectorCallLocal_00daa7e0* a, const SimplexVectorCallLocal_00daa7e0* b);
-    void hkQuaternion_getAxis(SimplexVectorCallLocal_00daa7e0* vector);
-    void setTransformedPos_00c7f640(const Transform& transform, const SimplexVectorCallLocal_00daa7e0& point);
-    void hkQuaternion_setAxisAngle(const SimplexVectorCallLocal_00daa7e0* vector, float value);
-    void FUN_00cb26e0(const hkRotation* rotation);
+    void hkQuaternion_normalize();
+    void setMul(const hkpGsk_SimplexVectorCallLocal* a, const hkpGsk_SimplexVectorCallLocal* b);
+    void setMulInverse(const hkpGsk_SimplexVectorCallLocal* a, const hkpGsk_SimplexVectorCallLocal* b);
+    void hkQuaternion_getAxis(hkpGsk_SimplexVectorCallLocal* vector);
+    void SetTransformedPoint_00c7f640(const Transform& transform, const hkpGsk_SimplexVectorCallLocal& point);
+    void hkQuaternion_setAxisAngle(const hkpGsk_SimplexVectorCallLocal* vector, float value);
+    void SetFromRotation_00cb26e0(const hkRotation* rotation);
 
-    template <int I> void splat(const SimplexVectorCallLocal_00daa7e0& vector);
+    template <int I> void splat(const hkpGsk_SimplexVectorCallLocal& vector);
 
-    static const SimplexVectorCallLocal_00daa7e0& getZero();
+    static const hkpGsk_SimplexVectorCallLocal& getZero();
 };
 
 #include "../../../../../../include/Transform.h"
@@ -151,44 +151,44 @@ struct PlainVector
 
 struct SolverOutput
 {
-    SimplexVectorCallLocal_00daa7e0 normal;
-    SimplexVectorCallLocal_00daa7e0 point;
+    hkpGsk_SimplexVectorCallLocal normal;
+    hkpGsk_SimplexVectorCallLocal point;
     float distance;
 };
 
-extern const float runtimeFloatSettingDefault726;
+extern const float kFloat_0p0001_010141cc;
 
-int __cdecl hkCalculatePenetrationDepth(void*, void*, const Transform*, float, SimplexVectorCallLocal_00daa7e0*, SimplexVectorCallLocal_00daa7e0*, SimplexVectorCallLocal_00daa7e0*, int, SolverOutput*);
+int __cdecl hkCalculatePenetrationDepth(void*, void*, const Transform*, float, hkpGsk_SimplexVectorCallLocal*, hkpGsk_SimplexVectorCallLocal*, hkpGsk_SimplexVectorCallLocal*, int, SolverOutput*);
 
-void __cdecl hkLineSegmentUtil_closestLineSegLineSeg(SimplexVectorCallLocal_00daa7e0*, SimplexVectorCallLocal_00daa7e0*, SimplexVectorCallLocal_00daa7e0*, SimplexVectorCallLocal_00daa7e0*, SimplexVectorCallLocal_00daa7e0*);
+void __cdecl hkLineSegmentUtil_closestLineSegLineSeg(hkpGsk_SimplexVectorCallLocal*, hkpGsk_SimplexVectorCallLocal*, hkpGsk_SimplexVectorCallLocal*, hkpGsk_SimplexVectorCallLocal*, hkpGsk_SimplexVectorCallLocal*);
 
 struct Simplex
 {
 
     int countA, countB, unk08, unk0c, unk10, status, unk18, unk1c;
 
-    SimplexVectorCallLocal_00daa7e0 a[4];
+    hkpGsk_SimplexVectorCallLocal a[4];
 
-    SimplexVectorCallLocal_00daa7e0 unk60, unk70, unk80, unk90;
+    hkpGsk_SimplexVectorCallLocal unk60, unk70, unk80, unk90;
 
-    SimplexVectorCallLocal_00daa7e0 verticesB[8];
+    hkpGsk_SimplexVectorCallLocal verticesB[8];
 
-    SimplexVectorCallLocal_00daa7e0 result, axis;
+    hkpGsk_SimplexVectorCallLocal result, axis;
 
     void hkpGsk_reduceDimensionExtended();
 
     void hkpGsk_processEdgeTriangle(void*, void*, const Transform*);
 };
 
-static __forceinline SimplexVectorCallLocal_00daa7e0 copyVector(const PlainVector& p)
+static __forceinline hkpGsk_SimplexVectorCallLocal copyVector(const PlainVector& p)
 {
-    SimplexVectorCallLocal_00daa7e0 v;
+    hkpGsk_SimplexVectorCallLocal v;
     reinterpret_cast<PlainVector&>(v.q) = p;
     return v;
 }
 
 // @fnv 0x00daa7e0
-// src: XBOX_PDB 0x00daa7e0
+// src: XBOX_RETAIL_PDB 0x00daa7e0
 // pdb: hkpGsk::processEdgeTriangle | hkpGsk.obj | retail, upstream name already matches, high
 // pdb params: vertexA, vertexB, dimA, dimB, comingFromEdgeEdge, supportType
 // pdb locals: edge1, edge0, pointOnSurface, result0, result1, edgeA, oldDots
@@ -243,7 +243,7 @@ void Simplex::hkpGsk_processEdgeTriangle(void* arg1, void* arg2, const Transform
     else
     {
 
-        SimplexVectorCallLocal_00daa7e0 v = copyVector(reinterpret_cast<const PlainVector&>(a[0].q));
+        hkpGsk_SimplexVectorCallLocal v = copyVector(reinterpret_cast<const PlainVector&>(a[0].q));
         a[countA] = v;
         a[countA + 1] = v;
 
@@ -258,13 +258,13 @@ void Simplex::hkpGsk_processEdgeTriangle(void* arg1, void* arg2, const Transform
         count = 1;
     }
 
-    SimplexVectorCallLocal_00daa7e0 differences[4];
+    hkpGsk_SimplexVectorCallLocal differences[4];
     SolverOutput output;
 
     for (int i = 0; i < count; ++i)
         differences[i].q = _mm_sub_ps(a[i].q, verticesB[i].q);
 
-    if (hkCalculatePenetrationDepth(arg1, arg2, transform, runtimeFloatSettingDefault726, a, verticesB + 4, differences, count,
+    if (hkCalculatePenetrationDepth(arg1, arg2, transform, kFloat_0p0001_010141cc, a, verticesB + 4, differences, count,
                         &output) == 1)
     {
 
@@ -306,13 +306,13 @@ void Simplex::hkpGsk_processEdgeTriangle(void* arg1, void* arg2, const Transform
         verticesB[4 + 0] = verticesB[4 + countB];
     }
 
-    SimplexVectorCallLocal_00daa7e0 tx = copyVector(reinterpret_cast<const PlainVector&>(transform->r[0])),
+    hkpGsk_SimplexVectorCallLocal tx = copyVector(reinterpret_cast<const PlainVector&>(transform->r[0])),
            ty = copyVector(reinterpret_cast<const PlainVector&>(transform->r[1])),
            tz = copyVector(reinterpret_cast<const PlainVector&>(transform->r[2])),
            tw = copyVector(reinterpret_cast<const PlainVector&>(transform->r[3]));
 
     int j = countB - 1;
-    SimplexVectorCallLocal_00daa7e0* cursor = &verticesB[4 + j];
+    hkpGsk_SimplexVectorCallLocal* cursor = &verticesB[4 + j];
     do
     {
 
@@ -335,7 +335,7 @@ void Simplex::hkpGsk_processEdgeTriangle(void* arg1, void* arg2, const Transform
     if (countA == 2 && countB == 2)
     {
 
-        SimplexVectorCallLocal_00daa7e0 da, db;
+        hkpGsk_SimplexVectorCallLocal da, db;
 
         da.q = _mm_sub_ps(a[1].q, a[0].q);
 

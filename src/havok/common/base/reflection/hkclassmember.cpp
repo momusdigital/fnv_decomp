@@ -9,32 +9,32 @@
 
 // @fnv 0x00d86960
 // src: HAVOK_LIB 0x00d86960
-const hkVariant* hkClassMember::getAttribute_00d86960(const char* name) const throw()
+const hkVariant* hkClassMember::getAttribute(const char* name) const throw()
 {
     if (m_attributes)
         return m_attributes->getAttribute(name);
     return 0;
 }
 
-extern char DAT_011b6ab0;
+extern char g_akClassMemberTypeProperties;
 
 // @fnv 0x00d868a0
 // src: XBOX_PDB 0x00d868a0
 char* __cdecl hkClassMember_getClassMemberTypeProperties(int index)
 {
-    return &DAT_011b6ab0 + index * 12;
+    return &g_akClassMemberTypeProperties + index * 12;
 }
 
-int __cdecl FUN_00d86980();
+int __cdecl getSizeInBytes();
 
-// Stores v into p as a char, short or int depending on the size returned by FUN_00d86980.
+// Stores v into p as a char, short or int depending on the size returned by getSizeInBytes.
 // @fnv 0x00d86bc0
-// src: HAVOK_LIB 0x00d86bc0
+// src: XBOX_RETAIL_PDB 0x00d86bc0
 // pdb: hkClassMember::setEnumValue | hkClassMember.obj | retail, upstream name already matches, high
 // pdb params: memberAddress, value
 void __stdcall hkClassMember_setEnumValue(int memberAddress, int value)
 {
-    switch (FUN_00d86980())
+    switch (getSizeInBytes())
     {
     case 1:
         *(char*)memberAddress = (char)value;
@@ -84,20 +84,20 @@ hkClassEnum* __fastcall GetMemberEnum(const hkClassMember* member)
     return member->m_enum;
 }
 
-struct FUN_00dba990_Obj
+struct S__Target_Class
 {
-    int ForwardCall_00dba990();
+    int S__Target();
 };
 
 // The shared header lacks the setter; this call type supplies its original ECX this argument.
 typedef void (__thiscall* MemberValueSetter)(hkClassMember*, int, int);
 
 // @fnv 0x00dc1bf0
-// src: GUESS 0x00dc1bf0 (confidence: low)
+// src: GUESS 0x00dc1bf0 (confidence: medium)
 // pdb: Copier::fillNativeEnumMember | hkDataObjectUtil.obj | retail, object-file run extension, low
 // pdb params: address, member, value, klass
 // pdb locals: assertBuf, ostr
-unsigned int __stdcall hkClassMember_UpdateState_00dc1bf0(int aiArg, int pMember, int pSource, int aiUnused)
+unsigned int __stdcall SetEnumMemberValue(int aiArg, int pMember, int pSource, int aiUnused)
 {
     hkClassMember* member = (hkClassMember*)pMember;
     unsigned int type = member->m_type;
@@ -107,14 +107,14 @@ unsigned int __stdcall hkClassMember_UpdateState_00dc1bf0(int aiArg, int pMember
     case 0x18:
         if (member->m_enum != 0)
         {
-            int result = ((FUN_00dba990_Obj*)pSource)->ForwardCall_00dba990();
+            int result = ((S__Target_Class*)pSource)->S__Target();
             ((MemberValueSetter)&hkClassMember_setEnumValue)(member, aiArg, result);
         }
         return 0;
     case 0x1f:
         if (member->m_enum != 0)
         {
-            ((MemberValueSetter)&hkClassMember_setEnumValue)(member, aiArg, ((FUN_00dba990_Obj*)pSource)->ForwardCall_00dba990());
+            ((MemberValueSetter)&hkClassMember_setEnumValue)(member, aiArg, ((S__Target_Class*)pSource)->S__Target());
         }
         return 0;
     }
@@ -133,6 +133,7 @@ int __fastcall GetNumMembers(const hkClass* klass);
 
 // Returns the memory alignment of this class member, derived from its type, struct member alignments, or explicit ALIGN_8/ALIGN_16 flags.
 // @fnv 0x00d86a90
+// src: XBOX_RETAIL_PDB 0x00d86a90
 // pdb: hkClassMember::getAlignment | hkClassMember.obj | retail, call graph, medium
 int __fastcall GetMemberAlignment(const hkClassMember* member)
 {
@@ -153,7 +154,7 @@ int __fastcall GetMemberAlignment(const hkClassMember* member)
     }
     else
     {
-        align = ((const NativeTypePropertyD86A*)&DAT_011b6ab0)[type].m_usFlags;
+        align = ((const NativeTypePropertyD86A*)&g_akClassMemberTypeProperties)[type].m_usFlags;
     }
 
     if (member->m_flags & (hkClassMember::ALIGN_8 | hkClassMember::ALIGN_16))
@@ -171,24 +172,24 @@ struct TypeDescription
     const char* displayName;
     int size;
 };
-extern TypeDescription DAT_011b6ab4[];
-extern const char str_010d3a74[];
+extern TypeDescription g_aClassMemberTypeTable[];
+extern const char kTypeNameWithArgumentFormat[];
 struct TypeNameOutput
 {
-    void FUN_00d61c10(const char*);
+    void AssignString(const char*);
 };
 extern void __cdecl hkStringBuf_printf(TypeNameOutput*, const char*, const char*, const char*);
-// Writes the selected type name to output, calling FUN_00d61d00 with that name and detail when detail is non-null.
+// Writes the selected type name to output, calling printf with that name and detail when detail is non-null.
 // @fnv 0x00d868e0
-// src: HAVOK_LIB 0x00d868e0
+// src: XBOX_DEBUG_PDB 0x00d868e0
 // pdb: getSimpleTypeName | hkClassMember.obj | debug, upstream name already matches, high
 // pdb params: type, nelem, ret
 static __declspec(noinline) void getSimpleTypeName(TypeNameOutput* output, const char* nelem, int ret)
 {
     if (!nelem)
-        output->FUN_00d61c10(DAT_011b6ab4[ret].name);
+        output->AssignString(g_aClassMemberTypeTable[ret].name);
     else
-        hkStringBuf_printf(output, str_010d3a74, DAT_011b6ab4[ret].name, nelem);
+        hkStringBuf_printf(output, kTypeNameWithArgumentFormat, g_aClassMemberTypeTable[ret].name, nelem);
 }
 void formatTypeName(TypeNameOutput* output, const char* detail, int type)
 {
@@ -214,11 +215,12 @@ int __fastcall GetObjectSize(const hkClass* klass);
 
 static inline const TypeProps_d869* typeProps_d869()
 {
-    return (const TypeProps_d869*)&DAT_011b6ab0;
+    return (const TypeProps_d869*)&g_akClassMemberTypeProperties;
 }
 
 // For handled types, multiplies the selected type-property value or referenced class alignment by the member count; otherwise returns -1.
 // @fnv 0x00d86980
+// src: XBOX_RETAIL_PDB 0x00d86980
 // pdb: hkClassMember::getSizeInBytes | hkClassMember.obj | retail, call graph (shared callers), medium
 int __fastcall GetMemberSize(const hkClassMember* member)
 {

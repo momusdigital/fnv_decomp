@@ -49,8 +49,8 @@ public:
 
     void CopyCommonData(TESForm* src);
     void CopyFromForm(TESForm* apCopy);
-    void Save_0058ac10();
-    bool Compare_0058a750(TESForm* apCompare);
+    void BGSCameraPath_Save();
+    bool BGSCameraPath_Compare(TESForm* apCompare);
     TESForm* CreateDuplicateForm(bool abCreateEditorID, CameraPathMap* apCopyMap);
     TESForm* CreateBaseClone(bool abCreateEditorID, CameraPathMap* apCopyMap);
 
@@ -58,9 +58,9 @@ public:
     bool IsFlag80Set();
     bool GetZoomDefault();
     bool GetZoomDisable();
-    bool FUN_00440d80();
-    CameraResponse* FUN_00500940(unsigned int context, unsigned int flags);
-    CameraFlag* FUN_00891170();
+    bool IsDeleted_00440d80_2();
+    CameraResponse* GetHeader_00500940(unsigned int context, unsigned int flags);
+    CameraFlag* GetFilename();
     BGSCameraPath* GetCameraPathToPlay(unsigned int apActionRef, unsigned int apTargetRef);
 
     BGSCameraPath* GetParentPath();

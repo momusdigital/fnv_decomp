@@ -20,7 +20,7 @@ class TESFileGetChunkData : public TESFile
     bool GetChunkData();
 };
 
-extern TESWaterForm* DAT_011ca53c;
+extern TESWaterForm* g_pDefaultWaterForm;
 TESForm* GetFormByID(unsigned int formID);
 
 #endif

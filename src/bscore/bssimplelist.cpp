@@ -26,6 +26,7 @@ template <class T> BSSimpleList<T>::BSSimpleList() : m_item(0), m_pkNext(0)
 
 // Initializes m_item from item and sets m_pkNext to null.
 // @fnv 0x00470440
+// src: GUESS 0x00470440 (confidence: high)
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,TESForm *,bool>::`scalar deleting destructor' | TESDataHandler.obj | debug, object-file run extension, low
 template <class T> BSSimpleList<T>::BSSimpleList(T& item) : m_item(item), m_pkNext(0)
 {}
@@ -55,6 +56,7 @@ template <class T> T& BSSimpleList<T>::GetItem()
 }
 
 // @fnv 0x00726070
+// src: XBOX_DEBUG_PDB 0x00726070
 // pdb: BSstrcat | EffectItemList.obj | debug, call graph, medium
 // pdb params: apString1, aiSize, apString2
 template <class T> BSSimpleList<T>* BSSimpleList<T>::GetNext()
@@ -72,6 +74,7 @@ template <class T> bool BSSimpleList<T>::IsEmpty()
 
 // Deletes every node after this one, then clears this node's m_item and next pointer.
 // @fnv 0x00470470
+// src: XBOX_RETAIL_PDB 0x00470470
 // pdb: BSSimpleList<VATS_COMMAND *>::RemoveAll | VATS.obj | retail, call graph, medium
 // pdb locals: pkSave
 template <class T> void BSSimpleList<T>::RemoveAll()
@@ -87,6 +90,7 @@ template <class T> void BSSimpleList<T>::RemoveAll()
 }
 
 // @fnv 0x0046ffb0
+// src: GUESS 0x0046ffb0 (confidence: high)
 template <class T> BSSimpleList<T>::~BSSimpleList()
 {
     RemoveAll();
@@ -130,13 +134,13 @@ struct ListX
 {
     ~ListX();
 };
-struct W004702f0 : ListX
+struct scalar_deleting_dtor_W : ListX
 {
-    W004702f0* FUN_004702f0(unsigned int flags);
+    scalar_deleting_dtor_W* scalar_deleting_dtor_Class(unsigned int flags);
 };
 // Destroys the BSSimpleList base subobject and frees the object memory when the low bit of flags is set.
 // @fnv 0x004702f0
-W004702f0* W004702f0::FUN_004702f0(unsigned int flags)
+scalar_deleting_dtor_W* scalar_deleting_dtor_W::scalar_deleting_dtor_Class(unsigned int flags)
 {
     ListX::~ListX();
     if (flags & 1)
@@ -146,16 +150,17 @@ W004702f0* W004702f0::FUN_004702f0(unsigned int flags)
     return this;
 }
 
-struct FUN_004818b0
+struct TESContainer
 {
     unsigned int a;
     void* b;
     void* c;
-    FUN_004818b0();
+    TESContainer();
 };
 // @fnv 0x004818b0
+// src: XBOX_DEBUG_PDB 0x004818b0
 // pdb: TESContainer::GetFirstContainerObject | TESContainer.obj | debug, object-file gap fill, medium
-FUN_004818b0::FUN_004818b0()
+TESContainer::TESContainer()
 {
     a = 1;
     b = 0;
@@ -193,32 +198,32 @@ bool ObsList::BSSimpleList_NiRefObjectPtr_IsEmpty()
 
 void* __cdecl operator new(unsigned int);
 
-struct B006815c0
+struct NiMatrix3_View
 {
     float x;
     float y;
-    B006815c0();
+    NiMatrix3_View();
 };
-struct FUN_004f7680 : public SL
+struct ConstructPointBounds_Class : public SL
 {
     void* m_pScaleResult;
     bool m_bOwnsPointMemory;
     char pad0d[3];
-    B006815c0 m_kMinimums;
-    B006815c0 Maximums;
+    NiMatrix3_View m_kMinimums;
+    NiMatrix3_View Maximums;
     unsigned int m_uiDistanceInsideAtMax;
     unsigned int iCount;
 
-    FUN_004f7680(bool abOwnsPointMemory);
+    ConstructPointBounds_Class(bool abOwnsPointMemory);
 };
 
-struct FUN_004bc550_t
+struct ItemChange
 {
     SL* m_00;
     void* m_04;
     int m_08;
 
-    FUN_004bc550_t* ItemChange_ctor(int apObject, void* aiNumber);
+    ItemChange* ItemChange_ctor(int apObject, void* aiNumber);
 };
 
 // Initialises the object by storing a1 in m_08, allocating a new SL into m_00, and storing a2 in m_04.
@@ -226,7 +231,7 @@ struct FUN_004bc550_t
 // src: XBOX_RETAIL_PDB 0x004bc550
 // pdb: ItemChange::ItemChange | InventoryChanges.obj | retail, call graph, high
 // pdb params: apObject, aiNumber
-FUN_004bc550_t* FUN_004bc550_t::ItemChange_ctor(int apObject, void* aiNumber)
+ItemChange* ItemChange::ItemChange_ctor(int apObject, void* aiNumber)
 {
     m_08 = apObject;
     m_00 = new SL();
@@ -240,17 +245,18 @@ struct V3
     V3();
 };
 extern V3 _NiPoint3_ZERO;
-struct FUN_004d9330
+struct RagDollData_View
 {
     char c;
     void* p;
     V3 v;
-    FUN_004d9330();
+    RagDollData_View();
 };
 // Initializes c to 0, p to null, and v to _NiPoint3_ZERO.
 // @fnv 0x004d9330
+// src: XBOX_DEBUG_PDB 0x004d9330
 // pdb: RagDollData::RagDollData | RagDollData.obj | debug, call graph, medium
-FUN_004d9330::FUN_004d9330()
+RagDollData_View::RagDollData_View()
 {
     c = 0;
     p = 0;
@@ -260,8 +266,8 @@ FUN_004d9330::FUN_004d9330()
 struct GObj;
 struct GNode
 {
-    GObj** _ref_006815c0();
-    GNode* _ref_00726070();
+    GObj** GetItem_ref_006815c0();
+    GNode* BSstrcat_00726070_2();
 };
 struct GList
 {
@@ -269,7 +275,7 @@ struct GList
 };
 // Walks nodes from this pointer and returns the first object whose vtable slot 4 returns key, or null if none match.
 // @fnv 0x004f35b0
-// src: COMMUNITY 0x004f35b0
+// src: XBOX_RETAIL_PDB 0x004f35b0
 // pdb: TESRegionDataList::Find | TESRegionDataList.obj | retail, upstream name already matches, high
 // pdb params: aFind
 // pdb locals: pcurrent, pcheck
@@ -279,26 +285,27 @@ GObj* GList::TESRegionDataList_Find(int aFind)
     GObj* pObj = 0;
     while (node)
     {
-        pObj = *node->_ref_006815c0();
+        pObj = *node->GetItem_ref_006815c0();
         if (pObj && reinterpret_cast<int(__thiscall*)(GObj*)>((*reinterpret_cast<void***>(pObj))[4])(pObj) == aFind)
             return pObj;
-        node = node->_ref_00726070();
+        node = node->BSstrcat_00726070_2();
     }
     return 0;
 }
 
-extern float _DAT_01015f5c;
+extern float g_fMaxFallDistance80F;
 
 // @fnv 0x004f7680
-FUN_004f7680::FUN_004f7680(bool abOwnsPointMemory)
+// src: GUESS 0x004f7680 (confidence: medium)
+ConstructPointBounds_Class::ConstructPointBounds_Class(bool abOwnsPointMemory)
 {
     m_bOwnsPointMemory = abOwnsPointMemory;
     m_uiDistanceInsideAtMax = 0x400;
     iCount = 0;
     m_kMinimums.y = 3.4028234663852886e+38f;
     m_kMinimums.x = 3.4028234663852886e+38f;
-    Maximums.y = _DAT_01015f5c;
-    Maximums.x = _DAT_01015f5c;
+    Maximums.y = g_fMaxFallDistance80F;
+    Maximums.x = g_fMaxFallDistance80F;
     m_pScaleResult = 0;
 }
 
@@ -308,7 +315,7 @@ struct CondS
     CondS();
     ~CondS();
 };
-struct FUN_00500960
+struct TERMINAL_MENU_ITEM
 {
     StrMem ResponseText;
     StrMem m_kMenuText;
@@ -318,19 +325,20 @@ struct FUN_00500960
     void* m_pTerminal;
     char cFlags;
 
-    FUN_00500960();
+    TERMINAL_MENU_ITEM();
 };
 
-struct FUN_00500910 : StrMem
+struct SCRIPT_REFERENCED_OBJECT : StrMem
 {
     unsigned int a;
     unsigned int b;
-    FUN_00500910();
+    SCRIPT_REFERENCED_OBJECT();
 };
-// Constructor for FUN_00500910 that zero-initializes the two unsigned int members a and b.
+// Constructor for SCRIPT_REFERENCED_OBJECT that zero-initializes the two unsigned int members a and b.
 // @fnv 0x00500910
+// src: XBOX_DEBUG_PDB 0x00500910
 // pdb: SCRIPT_REFERENCED_OBJECT::SCRIPT_REFERENCED_OBJECT | BGSTerminal.obj | debug, call graph, high
-FUN_00500910::FUN_00500910()
+SCRIPT_REFERENCED_OBJECT::SCRIPT_REFERENCED_OBJECT()
 {
     a = 0;
     b = 0;
@@ -338,8 +346,9 @@ FUN_00500910::FUN_00500910()
 
 // Calls two script methods, clears header byte 0x10, and sets m_pNote, m_pTerminal, and cFlags to zero.
 // @fnv 0x00500960
+// src: XBOX_DEBUG_PDB 0x00500960
 // pdb: TERMINAL_MENU_ITEM::TERMINAL_MENU_ITEM | BGSTerminal.obj | debug, call graph, medium
-FUN_00500960::FUN_00500960()
+TERMINAL_MENU_ITEM::TERMINAL_MENU_ITEM()
 {
     m_kScript.SetInitializationState(false);
     m_kScript.NotifySaveLoadGameOfFormChange();
@@ -349,17 +358,18 @@ FUN_00500960::FUN_00500960()
     cFlags = 0;
 }
 
-struct FUN_00513d60
+struct TutorialMenu
 {
     void* a;
     bool b;
     void* c;
-    FUN_00513d60();
+    TutorialMenu();
 };
 // Initializes the struct's pointer and boolean members to null and false.
 // @fnv 0x00513d60
+// src: XBOX_DEBUG_PDB 0x00513d60
 // pdb: OLD_OBJ_ARMO::Endian | TESObjectARMO.obj | debug, object-file gap fill, medium
-FUN_00513d60::FUN_00513d60()
+TutorialMenu::TutorialMenu()
 {
     a = 0;
     b = false;
@@ -368,10 +378,10 @@ FUN_00513d60::FUN_00513d60()
 
 void* __cdecl operator new(unsigned int);
 
-struct FUN_006317f0
+struct ConstructNiPointerListNode_Class
 {
     char pad[8];
-    FUN_006317f0(const void*);
+    ConstructNiPointerListNode_Class(const void*);
 };
 
 struct TargetClass
@@ -384,7 +394,7 @@ struct TargetClass
 
 // Appends a NiNode reference to the end of the linked list, reusing an empty slot or allocating a new node.
 // @fnv 0x0052a9b0
-// src: COMMUNITY 0x0052a9b0
+// src: XBOX_RETAIL_PDB 0x0052a9b0
 // pdb: BSSimpleList<NiPointer<BSTempEffect> >::AddTail | BSTempEffectSimpleDecal.obj | retail, call graph (shared callers), medium
 // pdb params: item
 // pdb locals: pkCur
@@ -399,7 +409,7 @@ void TargetClass::BSSimpleList_NiRefObjectPtr_AddTail(const NiPointer<NiNode>& i
 
     if (pkCur->m_item != 0)
     {
-        pkCur->m_pkNext = (TargetClass*)new FUN_006317f0(&item);
+        pkCur->m_pkNext = (TargetClass*)new ConstructNiPointerListNode_Class(&item);
     }
     else
     {
@@ -407,15 +417,16 @@ void TargetClass::BSSimpleList_NiRefObjectPtr_AddTail(const NiPointer<NiNode>& i
     }
 }
 
-struct FUN_00590b60
+struct MESSAGEBOX_BUTTON
 {
     StrMem a;
     CondS b;
-    FUN_00590b60();
+    MESSAGEBOX_BUTTON();
 };
 // @fnv 0x00590b60
+// src: XBOX_DEBUG_PDB 0x00590b60
 // pdb: MESSAGEBOX_BUTTON::MESSAGEBOX_BUTTON | BGSMessage.obj | debug, call graph, high
-FUN_00590b60::FUN_00590b60()
+MESSAGEBOX_BUTTON::MESSAGEBOX_BUTTON()
 {}
 
 struct TESForm;
@@ -432,8 +443,8 @@ typedef char _sizecheck_ACTION_OBJECT[sizeof(FormFlagRecord) == 8 ? 1 : -1];
 
 struct ActNode
 {
-    FormFlagRecord** _ref_006815c0();
-    ActNode* _ref_00726070();
+    FormFlagRecord** GetItem_ref_006815c0();
+    ActNode* BSstrcat_00726070_2();
 };
 struct ActList
 {
@@ -456,14 +467,14 @@ FormFlagRecord* ActList::ScriptLocals_GetActionObject(TESForm* form, bool create
     FormFlagRecord* empty4;
     ActNode* cur = head;
     empty4 = 0;
-    while (cur && *cur->_ref_006815c0())
+    while (cur && *cur->GetItem_ref_006815c0())
     {
-        FormFlagRecord* obj = *cur->_ref_006815c0();
+        FormFlagRecord* obj = *cur->GetItem_ref_006815c0();
         if (obj->pForm == form)
             return obj;
         if (obj->pForm == 0)
             empty4 = obj;
-        cur = cur->_ref_00726070();
+        cur = cur->BSstrcat_00726070_2();
     }
     if (create)
         return empty4;
@@ -488,36 +499,38 @@ bool RefList::BSSimpleList_TESLevSpell_IsInList(void** item)
     return pNode != 0;
 }
 
-struct FUN_005fcf10
+struct RANK_DATA
 {
     StrMem a;
     StrMem b;
     TESTexture t;
-    FUN_005fcf10();
+    RANK_DATA();
 };
 // @fnv 0x005fcf10
+// src: XBOX_DEBUG_PDB 0x005fcf10
 // pdb: RANK_DATA::RANK_DATA | TESFaction.obj | debug, object-file gap fill, medium
-FUN_005fcf10::FUN_005fcf10()
+RANK_DATA::RANK_DATA()
 {}
 
-struct Dummy_0061bf20
+struct BSSimpleArray_NavMeshSearchLink_1024_Dummy
 {
     char b[0x10];
 };
-Dummy_0061bf20* __fastcall ConstructDummy(Dummy_0061bf20*);
-struct FUN_00619740
+BSSimpleArray_NavMeshSearchLink_1024_Dummy* __fastcall ConstructDummy(BSSimpleArray_NavMeshSearchLink_1024_Dummy*);
+struct QUEST_INFO
 {
     void* pQuest;
     TopicInfoArray arr;
-    Dummy_0061bf20 d;
+    BSSimpleArray_NavMeshSearchLink_1024_Dummy d;
     void* m_pAlternateQuest;
     bool bInitialized;
-    FUN_00619740();
+    QUEST_INFO();
 };
 // Constructs the embedded dummy, sets both quest pointers to null, and clears the initialized flag.
 // @fnv 0x00619740
+// src: XBOX_DEBUG_PDB 0x00619740
 // pdb: QUEST_INFO::QUEST_INFO | TESTopic.obj | debug, object-file gap fill, medium
-FUN_00619740::FUN_00619740()
+QUEST_INFO::QUEST_INFO()
 {
     ConstructDummy(&d);
     pQuest = 0;
@@ -525,13 +538,13 @@ FUN_00619740::FUN_00619740()
     bInitialized = false;
 }
 
-namespace fnv_00631540 {
+namespace fnv_AddHead {
 void* __cdecl operator new(unsigned int);
 
-struct FUN_006317f0
+struct ConstructNiPointerListNode_Class
 {
     char pad[8];
-    FUN_006317f0(const void*);
+    ConstructNiPointerListNode_Class(const void*);
 };
 
 struct TargetClass
@@ -543,7 +556,7 @@ struct TargetClass
 };
 
 // @fnv 0x00631540
-// src: XBOX_PDB 0x00631540
+// src: XBOX_DEBUG_PDB 0x00631540
 // pdb: BSSimpleList<NiPointer<bhkEntity> >::AddHead | TESWaterListener.obj | debug, call graph, medium
 // pdb params: item
 // pdb locals: pkTmp
@@ -554,7 +567,7 @@ void TargetClass::BSSimpleList_NiPointer_bhkAction_AddHead(const NiPointer<NiNod
 
     if (m_item != 0)
     {
-        TargetClass* pkTmp = (TargetClass*)new FUN_006317f0(this);
+        TargetClass* pkTmp = (TargetClass*)new ConstructNiPointerListNode_Class(this);
         pkTmp->m_pkNext = m_pkNext;
         m_pkNext = pkTmp;
         m_item = item;
@@ -564,7 +577,7 @@ void TargetClass::BSSimpleList_NiPointer_bhkAction_AddHead(const NiPointer<NiNod
         m_item = item;
     }
 }
-}  // namespace fnv_00631540
+}  // namespace fnv_AddHead
 
 struct ListReader
 {
@@ -613,38 +626,39 @@ void ListReader::BSSimpleList_NiPointer_bhkAction_Remove(const NiPointer<NiNode>
     }
 }
 
-namespace fnv_006317f0 {
-struct FUN_006317f0 : NiPointer<NiNode>
+namespace fnv_ConstructNiPointerListNode {
+struct ConstructNiPointerListNode_Class : NiPointer<NiNode>
 {
     void* next;
-    FUN_006317f0(const NiPointer<NiNode>&);
+    ConstructNiPointerListNode_Class(const NiPointer<NiNode>&);
 };
 // @fnv 0x006317f0
+// src: GUESS 0x006317f0 (confidence: high)
 // pdb: BSSimpleArray<hkpCollidable const *,1024>::~BSSimpleArray<hkpCollidable const *,1024> | TESWaterListener.obj | debug, object-file run extension, low
-FUN_006317f0::FUN_006317f0(const NiPointer<NiNode>& p) : NiPointer<NiNode>(p)
+ConstructNiPointerListNode_Class::ConstructNiPointerListNode_Class(const NiPointer<NiNode>& p) : NiPointer<NiNode>(p)
 {
     next = 0;
 }
-}  // namespace fnv_006317f0
+}  // namespace fnv_ConstructNiPointerListNode
 
-namespace fnv_0066e590 {
-struct B006815c0
+namespace fnv_ConstructDetectionState {
+struct NiMatrix3_View
 {
     char pad[12];
-    B006815c0();
+    NiMatrix3_View();
 };
 
 
 
 CombatTargetTimestamp* __fastcall CombatTargetTimestamp_ClearTimeStamp(CombatTargetTimestamp*);
-extern float DAT_010673a0;
+extern float kFloat_3p40282e38;
 
-struct FUN_0066e590
+struct ConstructDetectionState_Class
 {
     void* pActor;
     int m_eDetectionLevel;
     int iLevel;
-    B006815c0 m_kActorPosition;
+    NiMatrix3_View m_kActorPosition;
     char m_abyActorState[4];
     bool b360view;
     bool m_bCombatState;
@@ -652,16 +666,17 @@ struct FUN_0066e590
     bool m_bIsDetected;
     int m_iDetectionValue;
 
-    FUN_0066e590();
+    ConstructDetectionState_Class();
 };
 
 // Initializes actor reference, position, detection flags, and sets the timestamp to negative global time.
 // @fnv 0x0066e590
+// src: GUESS 0x0066e590 (confidence: medium)
 // pdb: ActorCause::SaveGame | ActorCause.obj | retail, object-file run extension, low
 // pdb note: debug build links it to DetectionState::DetectionState
 // pdb params: apSaveGameBuffer
 // pdb locals: plist, isaveGameBufferPos, isaveGameCount, pdetectionState
-FUN_0066e590::FUN_0066e590()
+ConstructDetectionState_Class::ConstructDetectionState_Class()
 {
     CombatTargetTimestamp_ClearTimeStamp((CombatTargetTimestamp*)m_abyActorState);
     pActor = 0;
@@ -670,15 +685,15 @@ FUN_0066e590::FUN_0066e590()
     m_bIsDetected = true;
     iLevel = -100;
     *(NiPoint3*)&m_kActorPosition = NiPoint3::ZERO;
-    CombatTargetTimestamp timeStamp(-DAT_010673a0);
+    CombatTargetTimestamp timeStamp(-kFloat_3p40282e38);
     *(CombatTargetTimestamp*)m_abyActorState = timeStamp;
     b360view = false;
     m_bCombatState = false;
     m_iDetectionValue = -100;
 }
-}  // namespace fnv_0066e590
+}  // namespace fnv_ConstructDetectionState
 
-struct FUN_007653f0_class
+struct BSSimpleList_ShellSort_Class
 {
     void BSSimpleList_ShellSort(void** apArray, int(__cdecl* apCompareFn)(const void*, const void*), int aiCount);
 };
@@ -686,7 +701,7 @@ struct FUN_007653f0_class
 // Sorts apArray in place using a shell sort algorithm with a compare function apCompareFn over aiCount elements.
 // @fnv 0x007653f0
 // src: COMMUNITY 0x007653f0
-void FUN_007653f0_class::BSSimpleList_ShellSort(void** apArray, int(__cdecl* apCompareFn)(const void*, const void*), int aiCount)
+void BSSimpleList_ShellSort_Class::BSSimpleList_ShellSort(void** apArray, int(__cdecl* apCompareFn)(const void*, const void*), int aiCount)
 {
     int igap = 0;
     int ileft = 0;
@@ -735,12 +750,12 @@ void FlagS::ListBox_ItemChange_SetFlag(unsigned int bit, bool on)
 struct Date
 {
     virtual ~Date();
-    void* FUN_007b3fa0(unsigned int flags);
+    void* DeleteThis_Class(unsigned int flags);
 };
 void __cdecl Deallocate(void*);
 // Destroys the Date object and, if the low bit of flags is set, frees the object memory via Deallocate, returning the original this pointer.
 // @fnv 0x007b3fa0
-void* Date::FUN_007b3fa0(unsigned int flags)
+void* Date::DeleteThis_Class(unsigned int flags)
 {
     this->Date::~Date();
     if (flags & 1)
@@ -750,7 +765,7 @@ void* Date::FUN_007b3fa0(unsigned int flags)
 
 struct Cur
 {
-    int* _ref_006815c0();
+    int* GetItem_ref_006815c0();
 };
 struct TopicS
 {
@@ -760,11 +775,12 @@ struct TopicS
 };
 // Sets cur to the address at offset 0xC and returns whether it and its referenced integer are nonzero.
 // @fnv 0x0083e0c0
+// src: XBOX_DEBUG_PDB 0x0083e0c0
 // pdb: MenuTopic::FirstResponse | MenuTopic.obj | debug, call graph, medium
 bool TopicS::HasCur()
 {
     cur = reinterpret_cast<Cur*>(reinterpret_cast<char*>(this) + 0xc);
-    return (cur && *cur->_ref_006815c0() != 0) ? 1 : 0;
+    return (cur && *cur->GetItem_ref_006815c0() != 0) ? 1 : 0;
 }
 
 extern "C" void* __cdecl _alloca(size_t);
@@ -857,7 +873,7 @@ struct ItemChangeListNode
 
 // Removes a matching node; when it is the head, copies its successor into the head or clears the head, and otherwise unlinks and deletes it.
 // @fnv 0x00905330
-// src: GUESS 0x00905330 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00905330
 // pdb: BSSimpleList<VATS_COMMAND *>::Remove | VATS.obj | retail, call graph, medium
 // pdb params: item
 // pdb locals: pkSecond, pkFirst
@@ -900,74 +916,74 @@ void ItemChangeListNode::RemoveMatchingItem(InventoryStackRecord* const& item)
 
 void __cdecl _Deallocate(void*);
 
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
-    ~List_009e03e0();
-    void** _ref_006815c0();
-    void _ref_0063f7b0();
+    ~DetailedActorPathHandler_List();
+    void** GetItem_ref_006815c0();
+    void RemoveHead_0063f7b0();
 };
 
-struct FUN_00967290_struct
+struct PlayerCharacter_struct
 {
     char pad[0xd48];
-    List_009e03e0* m_kNode;
+    DetailedActorPathHandler_List* m_kNode;
 
     void PlayerCharacter_FreeCompassTargets();
 };
 
 // @fnv 0x00967290
-// src: COMMUNITY 0x00967290
+// src: XBOX_DEBUG_PDB 0x00967290
 // pdb: PlayerCharacter::ClearListofPerceivedActors | PlayerCharacter.obj | debug, object-file gap fill, medium
 // pdb locals: pact
-void FUN_00967290_struct::PlayerCharacter_FreeCompassTargets()
+void PlayerCharacter_struct::PlayerCharacter_FreeCompassTargets()
 {
     if (m_kNode)
     {
         void* item = 0;
-        while (m_kNode && *m_kNode->_ref_006815c0())
+        while (m_kNode && *m_kNode->GetItem_ref_006815c0())
         {
-            item = *m_kNode->_ref_006815c0();
+            item = *m_kNode->GetItem_ref_006815c0();
             void* pItem = item;
             _Deallocate(pItem);
-            m_kNode->_ref_0063f7b0();
+            m_kNode->RemoveHead_0063f7b0();
         }
         delete m_kNode;
         m_kNode = 0;
     }
 }
 
-struct S_00aa3e40
+struct MemoryManager
 {
     void* Game_DoHeapAlloc(unsigned int n);
 };
 
-extern S_00aa3e40 DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 
-struct S_00a0c7c0_Node
+struct AddToHead_Node
 {
     void* m_item;
-    S_00a0c7c0_Node* m_pkNext;
+    AddToHead_Node* m_pkNext;
 };
 
-struct S_00a0c7c0_List
+struct AddToHead_List
 {
     void* m_item;
-    S_00a0c7c0_Node* m_pkNext;
+    AddToHead_Node* m_pkNext;
 
     void AddToHead(void** arg);
 };
 
 // Prepends the item pointed to by apItem to the front of this linked list, allocating a new node when the list is not empty.
 // @fnv 0x00a0c7c0
-void S_00a0c7c0_List::AddToHead(void** apItem)
+void AddToHead_List::AddToHead(void** apItem)
 {
     if (!*apItem)
         return;
     if (m_item)
     {
-        S_00a0c7c0_Node* p2 = (S_00a0c7c0_Node*)DAT_011f6238.Game_DoHeapAlloc(8);
-        S_00a0c7c0_Node* a = p2 ? (p2->m_item = m_item, p2->m_pkNext = 0, p2) : 0;
-        S_00a0c7c0_Node* b5 = a;
+        AddToHead_Node* p2 = (AddToHead_Node*)g_memoryManager_011f6238_2.Game_DoHeapAlloc(8);
+        AddToHead_Node* a = p2 ? (p2->m_item = m_item, p2->m_pkNext = 0, p2) : 0;
+        AddToHead_Node* b5 = a;
         b5->m_pkNext = m_pkNext;
         m_pkNext = b5;
         m_item = *apItem;
@@ -1023,7 +1039,7 @@ struct ModifierActorValueView
 
 struct ModifierRoutingList : BSSimpleList<ModifierEntryView*>
 {
-    void FUN_00937280(char, ModifierEntryView*);
+    void AddFastModifier(char, ModifierEntryView*);
     void ModifierList_AddModifier(ModifierEntryView* apModifier);
 };
 
@@ -1033,7 +1049,7 @@ ActorValueInfo* __cdecl GetActorValueInfo(Index);
 
 // Looks up the modifier key; calls the other routing method when info has bit 0 set, otherwise adds the entry at the head.
 // @fnv 0x00937380
-// src: XBOX_PDB 0x00937380
+// src: XBOX_RETAIL_PDB 0x00937380
 // pdb: ModifierList::AddModifier | ModifierList.obj | retail, upstream name already matches, high
 // pdb params: apModifier
 // pdb locals: pavInfo, ckey
@@ -1044,7 +1060,7 @@ void ModifierRoutingList::ModifierList_AddModifier(ModifierEntryView* apModifier
     char key = apModifier->TESTextureList_GetTextureCount();
     ActorValueInfo* info = ActorValue::GetActorValueInfo(static_cast<ActorValue::Index>(key));
     if (info && (reinterpret_cast<ModifierActorValueView*>(info)->flags & 1))
-        FUN_00937280(key, apModifier);
+        AddFastModifier(key, apModifier);
     else
         AddHead(apModifier);
 }

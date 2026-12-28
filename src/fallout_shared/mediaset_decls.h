@@ -29,9 +29,9 @@ class FalloutAudioMedia
 };
 unsigned int FalloutAudioMedia_MediaGetSubDuration(MEDIATYPE);
 unsigned int FalloutAudioMedia_MediaGetPosition(MEDIATYPE);
-extern unsigned int DAT_011dd37c;
+extern unsigned int g_uiMediaLocationNextCheckTick;
 
-extern unsigned int DAT_011ca9fc;
+extern unsigned int g_uiMusicNextChangeTick;
 
 int Warning(const char* format, ...);
 

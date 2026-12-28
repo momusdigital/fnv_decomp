@@ -10,16 +10,16 @@
 #include "../../../../include/NiPoint3.h"
 #include "../../../../include/Vec4.h"
 
-extern int DAT_0126fa68;
-extern int DAT_0126fa6c;
-extern int DAT_0126fa70;
-extern int DAT_0126fa74;
-extern float DAT_0126fa78;
+extern int g_kFastConvertSphereBV;
+extern int g_fFastSphereCenterX;
+extern int g_fFastSphereCenterY;
+extern int g_fFastSphereCenterZ;
+extern float g_fFastSphereRadius;
 int* __cdecl NiCollisionConvert_ConvertToSphereBV_Fast(float fRadius, int* kCenter);
 
 __forceinline Vec4::Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d)
 {}
-extern double DAT_01017cf8;
+extern double kDouble_1em06;
 struct PairB
 {
     unsigned char a;
@@ -43,7 +43,7 @@ inline NiPoint3 NiPoint3::operator*(float s) const
 inline void NiPoint3::Unitize_004a0c10()
 {
     float len = Length();
-    if (len > DAT_01017cf8)
+    if (len > kDouble_1em06)
     {
         float inv = 1.0f / len;
         x *= inv;
@@ -77,7 +77,7 @@ struct Sub
     int u38;
     int u3c;
     struct PairB* m40;
-    short* FUN_00a7b850();
+    short* GetTriangleList_00a7b850();
     __forceinline Pt* GetVertices()
     {
         return m20;
@@ -158,7 +158,7 @@ struct Obj
     }
     __forceinline short* GetIndices()
     {
-        return GetMesh()->FUN_00a7b850();
+        return GetMesh()->GetTriangleList_00a7b850();
     }
 };
 struct VObj
@@ -167,14 +167,14 @@ struct VObj
     virtual void vtbl001();
     virtual int vt08();
 };
-extern float DAT_010500cc;
-extern Vec4 DAT_011a9be0;
-extern NiPoint3 DAT_011f426c;
-extern int DAT_012030b0;
+extern float kFloat_2500_010500cc;
+extern Vec4 g_defaultImageSpaceParam;
+extern NiPoint3 ZERO_011f426c;
+extern int BSPortal_ms_RTTI;
 struct FloatMatrix3
 {
     Pt rows[3];
-    NiPoint3 FUN_004b4500(const NiPoint3* p);
+    NiPoint3 Transform_004b4500(const NiPoint3* p);
 };
 extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
 struct Host
@@ -234,7 +234,7 @@ struct Host
     {
         if (this == 0)
             return false;
-        return ((VObj*)this)->vt08() == (int)&DAT_012030b0;
+        return ((VObj*)this)->vt08() == (int)&BSPortal_ms_RTTI;
     }
     void BSOcclusionPlane_MakeDebugGeom(Pt akViewPoint, Obj* apLines, Obj* apShape, Vec4 akBaseColor, unsigned char abWithinFrustum);
 };
@@ -255,8 +255,8 @@ inline void Host::BSOcclusionPlane_GetVertices(Pt* apPoints)
         const Pt* origin = &center;
         Pt side(halfWidth, 0.0f, 0.0f);
         Pt up(0.0f, 0.0f, halfHeight);
-        side = rotation->FUN_004b4500(&side);
-        up = rotation->FUN_004b4500(&up);
+        side = rotation->Transform_004b4500(&side);
+        up = rotation->Transform_004b4500(&up);
         output[3] = (*origin - side) + up;
         output[2] = (*origin - side) - up;
         output[1] = (*origin + side) - up;
@@ -266,7 +266,7 @@ inline void Host::BSOcclusionPlane_GetVertices(Pt* apPoints)
     }
 }
 // @fnv 0x00c34ad0
-// src: XBOX_PDB 0x00c34ad0
+// src: XBOX_DEBUG_PDB 0x00c34ad0
 // pdb: BSOcclusionPlane::MakeDebugGeom | BSOcclusionPlane.obj | debug, upstream name already matches, high
 // pdb params: akViewPoint, apLines, apShape, akBaseColor, abWithinFrustum
 // pdb locals: iaddtris, kpoints, klinecolor, ilastindex, ktemp, kpvert, kdisabledlinecolor, kpconn, ktriconn, i, kconn, kcolor, kpcol, kpflag, iaddlines, ktangent
@@ -279,16 +279,16 @@ void Host::BSOcclusionPlane_MakeDebugGeom(Pt akViewPoint, Obj* apLines, Obj* apS
     BSOcclusionPlane_GetVertices(aCorners);
     tmp4c = (&aCorners[0])->operator-(akViewPoint);
     tmp4c.Unitize_004a0c10();
-    aCorners[4] = (&aCorners[0])->operator+((&tmp4c)->operator*(DAT_010500cc));
+    aCorners[4] = (&aCorners[0])->operator+((&tmp4c)->operator*(kFloat_2500_010500cc));
     tmp4c = (&aCorners[1])->operator-(akViewPoint);
     tmp4c.Unitize_004a0c10();
-    aCorners[5] = (&aCorners[1])->operator+((&tmp4c)->operator*(DAT_010500cc));
+    aCorners[5] = (&aCorners[1])->operator+((&tmp4c)->operator*(kFloat_2500_010500cc));
     tmp4c = (&aCorners[2])->operator-(akViewPoint);
     tmp4c.Unitize_004a0c10();
-    aCorners[6] = (&aCorners[2])->operator+((&tmp4c)->operator*(DAT_010500cc));
+    aCorners[6] = (&aCorners[2])->operator+((&tmp4c)->operator*(kFloat_2500_010500cc));
     tmp4c = (&aCorners[3])->operator-(akViewPoint);
     tmp4c.Unitize_004a0c10();
-    aCorners[7] = (&aCorners[3])->operator+((&tmp4c)->operator*(DAT_010500cc));
+    aCorners[7] = (&aCorners[3])->operator+((&tmp4c)->operator*(kFloat_2500_010500cc));
     unsigned short t13[8][2];
     t13[0][0] = 0;
     t13[0][1] = 1;
@@ -341,7 +341,7 @@ void Host::BSOcclusionPlane_MakeDebugGeom(Pt akViewPoint, Obj* apLines, Obj* apS
     Vec4 colorA(Vec4::Uninitialized);
     Vec4 colorB(Vec4::Uninitialized);
     colObj = akBaseColor;
-    colorA = DAT_011a9be0;
+    colorA = g_defaultImageSpaceParam;
     colorA.x = colObj.w;
     colorA.y = colObj.w;
     colorA.z = colObj.w;
@@ -373,7 +373,7 @@ void Host::BSOcclusionPlane_MakeDebugGeom(Pt akViewPoint, Obj* apLines, Obj* apS
     }
     if (IsType())
     {
-        Pt vec128 = DAT_011f426c;
+        Pt vec128 = ZERO_011f426c;
         GetColumn(1, vec128);
         pVertsTmp[idx46 * 2] = (&aCorners[0])->operator+((&vec128)->operator*(30.0f));
         colors8[idx46 * 2] = colorA;

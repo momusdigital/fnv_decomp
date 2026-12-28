@@ -21,7 +21,7 @@
 
 #include "bgsprojectile_decls.h"
 
-// Adjustor thunk for FUN_004fe250: "sub ecx, 0x3c; jmp DestroyIfFlagged".
+// Adjustor thunk for ForwardBaseProjectileModelSlot4: "sub ecx, 0x3c; jmp DestroyIfFlagged".
 //
 // This is the MSVC "this adjusting thunk" emitted for a virtual function that a
 // class inherits from a secondary base: the thunk converts the secondary base
@@ -35,7 +35,7 @@
 // compiler emit the vtables and the adjusting thunk.
 struct PrimaryBase
 {
-    virtual void FUN_004fe250();
+    virtual void ForwardBaseProjectileModelSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -54,14 +54,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_004fe250();
+    virtual void ForwardBaseProjectileModelSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x004fe250
-    virtual void FUN_004fe250();
+// src: GUESS 0x004fe250 (confidence: low)
+    virtual void ForwardBaseProjectileModelSlot4();
 };
 
 Derived::Derived()

@@ -7,8 +7,8 @@
 
 #include "../../include/layout_support.h"
 
-extern unsigned char DAT_011f4a54;
-extern int DAT_011f4a50;
+extern unsigned char g_bProcessorIdentified;
+extern int g_iProcessorType;
 
 int __cdecl NiTransformVectorsPentium();
 int __cdecl NiTransformPointsPentium();
@@ -24,11 +24,11 @@ void __cdecl NiProcessorSpecificCode_SetPointTransformFunction(int);
 // pdb params: kCam
 void __cdecl NiProcessorSpecificCode_OptimizeMainEngineForProcessor()
 {
-    if (DAT_011f4a54 == 0)
+    if (g_bProcessorIdentified == 0)
         NiProcessorSpecificCode_IdentifyProcessor();
     NiProcessorSpecificCode_SetPointTransformFunction((int)NiProcessorSpecificCode_TransformPointsBasic);
     NiProcessorSpecificCode_SetVectorTransformFunction((int)NiProcessorSpecificCode_TransformVectorsBasic);
-    int count = DAT_011f4a50;
+    int count = g_iProcessorType;
     if (count > 0)
     {
         if (count > 6)
@@ -84,55 +84,55 @@ void NiProcessorSpecificCode_TransformVectorsBasic(unsigned short ausCount, cons
     }
 }
 
-extern unsigned char DAT_011f4a54;
-extern int DAT_011f4a50;
-extern int DAT_011f4a58;
+extern unsigned char g_bProcessorIdentified;
+extern int g_iProcessorType;
+extern int g_iCpuidResult;
 
-// Detects the CPU feature level by querying CPUID and stores the result in DAT_011f4a50, setting DAT_011f4a54 to 1 on entry.
+// Detects the CPU feature level by querying CPUID and stores the result in g_iProcessorType, setting g_bProcessorIdentified to 1 on entry.
 // @fnv 0x00a74a10
 // src: COMMUNITY 0x00a74a10
 void NiProcessorSpecificCode_IdentifyProcessor()
 {
-    DAT_011f4a54 = 1;
+    g_bProcessorIdentified = 1;
     __try {
-        fnv_CpuidMaxExtended(DAT_011f4a58);
+        fnv_CpuidMaxExtended(g_iCpuidResult);
     } __except (1) {
-        DAT_011f4a50 = 0;
+        g_iProcessorType = 0;
         return;
     }
-    if (DAT_011f4a58 & 0x80000000) {
+    if (g_iCpuidResult & 0x80000000) {
         __try {
-            fnv_CpuidLegacyExtended(DAT_011f4a58);
+            fnv_CpuidLegacyExtended(g_iCpuidResult);
         } __except (1) {
-            DAT_011f4a58 = 0;
+            g_iCpuidResult = 0;
         }
-        if (DAT_011f4a58 & 0x80000000) {
-            DAT_011f4a50 = 6;
+        if (g_iCpuidResult & 0x80000000) {
+            g_iProcessorType = 6;
             return;
         }
     }
     __try {
-        fnv_CpuidFeatures(DAT_011f4a58);
+        fnv_CpuidFeatures(g_iCpuidResult);
     } __except (1) {
-        DAT_011f4a50 = 0;
+        g_iProcessorType = 0;
         return;
     }
-    if ((DAT_011f4a58 & 0x800000) == 0) {
-        if ((DAT_011f4a58 & 0x8000) == 0) {
-            DAT_011f4a50 = 1;
+    if ((g_iCpuidResult & 0x800000) == 0) {
+        if ((g_iCpuidResult & 0x8000) == 0) {
+            g_iProcessorType = 1;
             return;
         } else {
-            DAT_011f4a50 = 3;
+            g_iProcessorType = 3;
             return;
         }
     } else {
-        if ((DAT_011f4a58 & 0x8000) == 0) {
-            DAT_011f4a50 = 2;
+        if ((g_iCpuidResult & 0x8000) == 0) {
+            g_iProcessorType = 2;
             return;
         } else {
-            DAT_011f4a50 = 4;
+            g_iProcessorType = 4;
         }
     }
-    if ((DAT_011f4a58 & 0x2000000) == 0) return;
-    DAT_011f4a50 = 5;
+    if ((g_iCpuidResult & 0x2000000) == 0) return;
+    g_iProcessorType = 5;
 }

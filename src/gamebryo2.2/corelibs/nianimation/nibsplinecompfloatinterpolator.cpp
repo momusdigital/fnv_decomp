@@ -13,6 +13,7 @@ inline void NiBinaryStream::Read(float* values)
 }
 
 // @fnv 0x00a51660
+// src: XBOX_RETAIL_PDB 0x00a51660
 // pdb: NiBSplineCompFloatInterpolator::LoadBinary | NiBSplineCompFloatInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiBSplineCompFloatInterpolator::LoadBinary(NiStream& kStream)
@@ -21,26 +22,26 @@ void NiBSplineCompFloatInterpolator::LoadBinary(NiStream& kStream)
     kStream.m_pkIstr->Read(m_afCompScalars);
 }
 
-extern int g_011f401c;
+extern int g_kBSplineCompFloatInterpolatorRTTI;
 
 // @fnv 0x00a51520
 // src: COMMUNITY 0x00a51520
 int* __cdecl NiBSplineCompFloatInterpolator_GetRTTI()
 {
-    return &g_011f401c;
+    return &g_kBSplineCompFloatInterpolatorRTTI;
 }
 
-struct FUN_00a52d20_shell
+struct NiBoolInterpolator_View
 {
     int* m_p;
     int __thiscall NiBoolInterpolator_GetKeys(int* uiNumKeys, int* eType, char* ucSize);
 };
 
 // @fnv 0x00a52d20
-// src: COMMUNITY 0x00a52d20
+// src: XBOX_DEBUG_PDB 0x00a52d20
 // pdb: NiBoolInterpolator::GetKeys | NiPSysEmitterCtlr.obj | debug, upstream name already matches, high
 // pdb params: uiNumKeys, eType, ucSize
-int __thiscall FUN_00a52d20_shell::NiBoolInterpolator_GetKeys(int* uiNumKeys, int* eType, char* ucSize)
+int __thiscall NiBoolInterpolator_View::NiBoolInterpolator_GetKeys(int* uiNumKeys, int* eType, char* ucSize)
 {
     int* p = *(int**)((char*)this + 0x10);
     if (p)
@@ -59,9 +60,10 @@ int __thiscall FUN_00a52d20_shell::NiBoolInterpolator_GetKeys(int* uiNumKeys, in
 // The unused fastcall register lets these free functions implement the original
 // member ABI. Call through a thiscall pointer so callers pass only ECX and stack arguments.
 void __fastcall NiBSplineInterpolator_ctor(NiBSplineInterpolator* self, int, int a, int b);
-extern int DAT_010997f4;
+extern int NiBSplineFloatInterpolator_vtable;
 
 // @fnv 0x00a509f0
+// src: XBOX_RETAIL_PDB 0x00a509f0
 // pdb: NiBSplineFloatInterpolator::NiBSplineFloatInterpolator | NiBSplineFloatInterpolator.obj | retail, call graph, medium
 // pdb note: debug build links it to NiBSplinePoint3Interpolator::`scalar deleting destructor'
 // pdb params: pkData, kFloatCPHandle, pkBasisData
@@ -69,12 +71,12 @@ NiBSplineFloatInterpolator* __fastcall InitializeFloatInterpolator(NiBSplineFloa
                                                                   int a, int b, int c)
 {
     reinterpret_cast<void (__thiscall*)(NiBSplineInterpolator*, int, int)>(NiBSplineInterpolator_ctor)(self, a, c);
-    *(int*)self = (int)&DAT_010997f4;
+    *(int*)self = (int)&NiBSplineFloatInterpolator_vtable;
     self->m_kFloatCPHandle = b;
     return self;
 }
 
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_00a7d330(const char*);
 void __fastcall SerializeToStrings(NiBSplineFloatInterpolator* self, int, StrArr* strings);
 
 // @fnv 0x00a516e0
@@ -83,7 +85,7 @@ void __fastcall SerializeToStrings(NiBSplineFloatInterpolator* self, int, StrArr
 void __fastcall AppendString(NiBSplineCompFloatInterpolator* self, int, StrArr* pkStrings)
 {
     reinterpret_cast<void (__thiscall*)(NiBSplineFloatInterpolator*, StrArr*)>(SerializeToStrings)(self, pkStrings);
-    char* pszString = _FUN_00a7d330((const char*)g_011f401c);
+    char* pszString = NiGetViewerString_00a7d330((const char*)g_kBSplineCompFloatInterpolatorRTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMax = pkStrings->m_usMaxSize;
     if (uiSize >= uiMax)
@@ -152,12 +154,12 @@ bool __fastcall EvaluateAtTime(NiBSplineCompFloatInterpolator* self, int, float 
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 static const float kMaxCompScalar = 3.402823466e+38F;
-extern int DAT_01099b2c;
+extern int NiBSplineCompFloatInterpolator_vtable;
 
 inline void InitializeCompFloatInterpolator(NiBSplineCompFloatInterpolator* self)
 {
     reinterpret_cast<NiBSplineFloatInterpolator* (__thiscall*)(NiBSplineFloatInterpolator*, int, int, int)>(InitializeFloatInterpolator)(self, 0, 0xffff, 0);
-    *(int*)self = (int)&DAT_01099b2c;
+    *(int*)self = (int)&NiBSplineCompFloatInterpolator_vtable;
     float* pfScalars = self->m_afCompScalars;
     pfScalars[0] = kMaxCompScalar;
     pfScalars[1] = kMaxCompScalar;
@@ -188,7 +190,7 @@ NiBSplineCompFloatInterpolator* __fastcall CloneCompFloatInterpolator(NiBSplineC
 }
 
 // @fnv 0x00a51620
-// src: EXE 0x00a51620
+// src: XBOX_RETAIL_PDB 0x00a51620
 // pdb: NiBSplineCompFloatInterpolator::CreateObject | NiBSplineCompFloatInterpolator.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator_CreateObject()

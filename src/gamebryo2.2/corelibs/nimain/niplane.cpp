@@ -29,6 +29,7 @@ NiPlane::NiPlane()
 
 // Loads the sphere's center and radius from the given stream.
 // @fnv 0x00a69ac0
+// src: XBOX_RETAIL_PDB 0x00a69ac0
 // pdb: NiSphere::LoadBinary | NiSphere.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiSphere::LoadBinary(NiStream& kStream)
@@ -39,6 +40,7 @@ void NiSphere::LoadBinary(NiStream& kStream)
 
 // Saves the sphere's center and radius to the stream's output.
 // @fnv 0x00eb5410
+// src: XBOX_RETAIL_PDB 0x00eb5410
 // pdb: NiSphere::SaveBinary | NiSphere.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiSphere::SaveBinary(NiStream& kStream)

@@ -9,20 +9,20 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 struct Container { int ClearValue(void* value); };
 struct Owner { int ClearAdjustedValue(Container* container); };
-struct FUN_00dd9380_StandIn {
+struct hkProcessFactory {
     int hkProcessFactory_registerProcess(const char* viewerName, void* creationFunction);
 };
-extern FUN_00dd9380_StandIn* DAT_01269cd0;
-extern int DAT_01269028;
-extern char DAT_010c65b0;
+extern hkProcessFactory* hkProcessFactory_registerProcess_01269cd0;
+extern int g_iBroadphaseViewerTag;
+extern char str_Broadphase;
 void hkpBroadphaseViewer_create();
 void __cdecl hkpBroadphaseViewer_registerViewer();
-extern int DAT_01269028;
-int Object_GetDAT_01269028_00d6ad60();
+extern int g_iBroadphaseViewerTag;
+int Object_Getg_iBroadphaseViewerTag_00d6ad60();
 struct Target {
     void hkpWorld_addWorldPostSimulationListener(void* worldListener);
 };
-struct FUN_00d6a8e0_cls {
+struct hkpPhysicsContextWorldListener {
     int unk00;
     int unk04;
     int unk08;
@@ -35,7 +35,7 @@ struct FUN_00d6a8e0_cls {
     void CallTargetWithSelfOffset(Target* apTarget);
 };
 // ---------------------------------------------------------------------------
-// FUN_00d6a940  (0x00d6a940, 112 bytes) - the constructor of the game's
+// hkpBroadphaseViewer  (0x00d6a940, 112 bytes) - the constructor of the game's
 // hkpBroadphaseViewer.
 //
 //   8b442404          mov eax,[esp+4]        ; the ctor argument
@@ -55,7 +55,7 @@ struct FUN_00d6a8e0_cls {
 //   8b4624            mov eax,[esi+0x24]     ; the shape list of the world
 //   3bc7 741f         cmp eax,edi / je end
 //   397870 7e1a       cmp [eax+0x70],edi / jle end
-//   ...loop: for each shape, shape->FUN_00c93920(this+0x28)
+//   ...loop: for each shape, shape->addWorldPostSimulationListener(this+0x28)
 //   5f 8bc6 5e 5b     pop edi / mov eax,esi / pop esi / pop ebx
 //   c20400            ret 4
 //
@@ -120,13 +120,13 @@ struct WorldViewerBase : PrimBase, ProcBase, CtxListenerBase {
 };
 // hkpBroadphaseViewer itself (the class is named after the function so that
 // its constructor's decorated name carries the tag the checker looks for)
-struct FUN_00d6a940 : WorldViewerBase, PostSimListener {
+struct hkpBroadphaseViewer : WorldViewerBase, PostSimListener {
     int unk2c;                     // +0x2c
     int unk30;                     // +0x30
     int unk34;                     // +0x34
-    FUN_00d6a940(void* a);
+    hkpBroadphaseViewer(void* a);
 private:
-    ~FUN_00d6a940();               // never defined: keeps a second tagged
+    ~hkpBroadphaseViewer();               // never defined: keeps a second tagged
                                    // symbol out of the object file
 };
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
@@ -215,35 +215,35 @@ struct TailBase {
 struct SubObject {
     virtual ~SubObject() {}
 };
-struct FUN_00d6ac40_cls : PrimaryBase, MidBase, TailBase, SubObject {
+struct hkpBroadphaseViewer_Class : PrimaryBase, MidBase, TailBase, SubObject {
     SpawnedItem* m_pData;
     int m_iField30;
     unsigned int m_uiObjectFlags;
 
-    ~FUN_00d6ac40_cls() throw();
+    ~hkpBroadphaseViewer_Class() throw();
 };
 struct D6AD80Primary {
     virtual void vfunc00();
-    virtual void AdjustThisAndForward_00d6ad80();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
 };
 struct D6AD80Secondary {
-    virtual void AdjustThisAndForward_00d6ad80();
+    virtual void ScalarDeletingDestructor();
 };
 struct D6AD80Object : D6AD80Primary, D6AD80Secondary {
     D6AD80Object();
 
 // @fnv 0x00d6ad80
-// src: GUESS 0x00d6ad80 (confidence: low)
-    virtual void AdjustThisAndForward_00d6ad80();
+// src: EXE 0x00d6ad80
+    virtual void ScalarDeletingDestructor();
 };
 D6AD80Object::D6AD80Object()
 {
 }
 struct D6AD90Primary {
     virtual void vfunc00();
-    virtual void FUN_00d6ad90();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
     int unk08;
@@ -256,40 +256,41 @@ struct D6AD90Primary {
     int unk24;
 };
 struct D6AD90Secondary {
-    virtual void FUN_00d6ad90();
+    virtual void ScalarDeletingDestructor();
 };
 struct D6AD90Object : D6AD90Primary, D6AD90Secondary {
     D6AD90Object();
 
 // @fnv 0x00d6ad90
-    virtual void FUN_00d6ad90();
+// src: EXE 0x00d6ad90
+    virtual void ScalarDeletingDestructor();
 };
 D6AD90Object::D6AD90Object()
 {
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 
-struct S00d6a9b0_Rec
+struct hkpBroadphaseViewer_Rec
 {
     const char* m_pName;
     unsigned int m_uTick;
     unsigned int unk08;
 };
 
-struct S00d6a9b0_Prof
+struct hkpBroadphaseViewer_Prof
 {
     int unk00;
-    S00d6a9b0_Rec* m_pCur;
+    hkpBroadphaseViewer_Rec* m_pCur;
     int unk08;
-    S00d6a9b0_Rec* m_pRecordEnd;
+    hkpBroadphaseViewer_Rec* m_pRecordEnd;
 };
 
-static inline void S00d6a9b0_Mark(const char* name)
+static inline void postSimulationCallback_Mark(const char* name)
 {
-    S00d6a9b0_Prof* p = (S00d6a9b0_Prof*)TlsGetValue(DAT_0126835c);
-    S00d6a9b0_Rec* r = p->m_pCur;
+    hkpBroadphaseViewer_Prof* p = (hkpBroadphaseViewer_Prof*)TlsGetValue(g_pMonitorStream_0126835c);
+    hkpBroadphaseViewer_Rec* r = p->m_pCur;
     if (r < p->m_pRecordEnd)
     {
         r->m_pName = name;
@@ -309,23 +310,23 @@ static inline hkMemoryAllocator& __fastcall GetAudioAllocator(hkMemoryRouter* ho
     return *reinterpret_cast<hkMemoryAllocator*>(holder->m_heap);
 }
 
-static inline hkMemoryAllocator& S00d6a9b0_heap()
+static inline hkMemoryAllocator& postSimulationCallback_heap()
 {
     return GetAudioAllocator(hkMemoryRouter_getInstance());
 }
 void __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, void* array, int numElem, int sizeElem);
 
 template <typename T>
-struct S00d6a9b0_Arr
+struct hkpBroadphaseViewer_Arr
 {
     T* m_data;
     int m_iElementCount;
     int m_capFlags;
 
-    S00d6a9b0_Arr() : m_data(0), m_iElementCount(0), m_capFlags((int)0x80000000) {}
-    ~S00d6a9b0_Arr()
+    hkpBroadphaseViewer_Arr() : m_data(0), m_iElementCount(0), m_capFlags((int)0x80000000) {}
+    ~hkpBroadphaseViewer_Arr()
     {
-        hkMemoryAllocator& a = S00d6a9b0_heap();
+        hkMemoryAllocator& a = postSimulationCallback_heap();
         m_iElementCount = 0;
         if ((m_capFlags & 0x80000000) == 0)
             a.bufFree(m_data, (m_capFlags & 0x3fffffff) * sizeof(T));
@@ -340,7 +341,7 @@ struct S00d6a9b0_Arr
     }
     void reserve(int n)
     {
-        hkMemoryAllocator& a = S00d6a9b0_heap();
+        hkMemoryAllocator& a = postSimulationCallback_heap();
         int cap = m_capFlags & 0x3fffffff;
         if (cap < n)
         {
@@ -351,51 +352,51 @@ struct S00d6a9b0_Arr
     }
 };
 
-struct __declspec(align(16)) S00d6a9b0_Vec
+struct __declspec(align(16)) hkpBroadphaseViewer_Vec
 {
     float x, y, z, w;
 };
 
-struct __declspec(align(16)) S00d6a9b0_Cap
+struct __declspec(align(16)) hkpBroadphaseViewer_Cap
 {
     int n;
 };
 
-struct S00d6a9b0_Blk
+struct hkpBroadphaseViewer_Blk
 {
-    S00d6a9b0_Vec m_kMinimumCorner;
-    S00d6a9b0_Vec m_kMaximumCorner;
+    hkpBroadphaseViewer_Vec m_kMinimumCorner;
+    hkpBroadphaseViewer_Vec m_kMaximumCorner;
 };
 
 template <typename T>
-static inline void S00d6a9b0_destruct(T* t, int n)
+static inline void postSimulationCallback_destruct(T* t, int n)
 {
     for (int i = 0; i < n; i++)
         t[i].v00(0);
 }
 
 template <typename T>
-static inline void S00d6a9b0_construct(T* t, int n)
+static inline void postSimulationCallback_construct(T* t, int n)
 {
     for (int i = 0; i < n; i++)
     {
         T* p = t + i;
         if (p)
-            p->FUN_00de1210();
+            p->hkDisplayAABB();
     }
 }
 
 template <typename T>
-__forceinline void S00d6a9b0_Arr<T>::SetSizeAndGrow(int n)
+__forceinline void hkpBroadphaseViewer_Arr<T>::SetSizeAndGrow(int n)
 {
     reserve(n);
-    S00d6a9b0_destruct(m_data + n, m_iElementCount - n);
-    S00d6a9b0_construct(m_data + m_iElementCount, n - m_iElementCount);
+    postSimulationCallback_destruct(m_data + n, m_iElementCount - n);
+    postSimulationCallback_construct(m_data + m_iElementCount, n - m_iElementCount);
     m_iElementCount = n;
 }
 
 template <typename T>
-static __forceinline T* S00d6a9b0_bufAlloc(hkMemoryAllocator& a, int n, int& nbytes)
+static __forceinline T* postSimulationCallback_bufAlloc(hkMemoryAllocator& a, int n, int& nbytes)
 {
     int req = n * (int)sizeof(T);
     T* p = (T*)a.bufAlloc(req);
@@ -403,14 +404,14 @@ static __forceinline T* S00d6a9b0_bufAlloc(hkMemoryAllocator& a, int n, int& nby
     return p;
 }
 
-struct S00d6a9b0_Req : S00d6a9b0_Arr<S00d6a9b0_Blk>
+struct hkpBroadphaseViewer_Req : hkpBroadphaseViewer_Arr<hkpBroadphaseViewer_Blk>
 {
-    __forceinline S00d6a9b0_Req(int n)
+    __forceinline hkpBroadphaseViewer_Req(int n)
     {
         int nbytes;
-        S00d6a9b0_Blk* p = S00d6a9b0_bufAlloc<S00d6a9b0_Blk>(S00d6a9b0_heap(), n, nbytes);
-        S00d6a9b0_Cap c;
-        c.n = nbytes / (int)sizeof(S00d6a9b0_Blk);
+        hkpBroadphaseViewer_Blk* p = postSimulationCallback_bufAlloc<hkpBroadphaseViewer_Blk>(postSimulationCallback_heap(), n, nbytes);
+        hkpBroadphaseViewer_Cap c;
+        c.n = nbytes / (int)sizeof(hkpBroadphaseViewer_Blk);
         if (c.n == 0)
             c.n = (int)0x80000000;
         m_data = p;
@@ -418,18 +419,18 @@ struct S00d6a9b0_Req : S00d6a9b0_Arr<S00d6a9b0_Blk>
     }
 };
 
-struct S00d6a9b0_Item
+struct hkpBroadphaseViewer_Item
 {
     virtual void v00(int flags);
     int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
     int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
     int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c;
-    void FUN_00de1210();
+    void hkDisplayAABB();
     void hkDisplayAABB_setExtents(void* a, void* b);
 };
 
-struct S00d6a9b0_Sub
+struct hkpBroadphaseViewer_Sub
 {
     virtual void p00(); virtual void p04(); virtual void p08(); virtual void p0c();
     virtual void p10(); virtual void p14(); virtual void p18(); virtual void p1c();
@@ -438,15 +439,15 @@ struct S00d6a9b0_Sub
     virtual void Run(void* params);
 };
 
-struct S00d6a9b0_Ctx
+struct hkpBroadphaseViewer_Ctx
 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
     int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54;
-    S00d6a9b0_Sub* m_58;
+    hkpBroadphaseViewer_Sub* m_58;
 };
 
-struct S00d6a9b0_Owner
+struct hkpBroadphaseViewer_Owner
 {
     virtual void o00(); virtual void o04(); virtual void o08(); virtual void o0c();
     virtual void o10(); virtual void o14(); virtual void o18(); virtual void o1c();
@@ -455,45 +456,45 @@ struct S00d6a9b0_Owner
     virtual void Fill(void* out, unsigned int mask, int zero, int flags);
 };
 
-extern int DAT_01269028;
+extern int g_iBroadphaseViewerTag;
 
-struct S00d6a9b0_Obj
+struct hkpBroadphaseViewer_View
 {
     int unk00;
-    S00d6a9b0_Arr<S00d6a9b0_Item> m_aiIndexedValues;
+    hkpBroadphaseViewer_Arr<hkpBroadphaseViewer_Item> m_aiIndexedValues;
 
-    void hkpBroadphaseViewer_postSimulationCallback(S00d6a9b0_Ctx* world);
+    void hkpBroadphaseViewer_postSimulationCallback(hkpBroadphaseViewer_Ctx* world);
 };
 
-struct ViewerPrefix { S00d6a9b0_Owner* m_pOwnerObject; int unk04; int unk08; int unk0c; };
-struct WholeViewer : ViewerPrefix, S00d6a9b0_Obj {};
+struct ViewerPrefix { hkpBroadphaseViewer_Owner* m_pOwnerObject; int unk04; int unk08; int unk0c; };
+struct WholeViewer : ViewerPrefix, hkpBroadphaseViewer_View {};
 
 // @fnv 0x00d6a9b0
-// src: HAVOK_LIB 0x00d6a9b0
+// src: XBOX_RETAIL_PDB 0x00d6a9b0
 // pdb: hkpBroadphaseViewer::postSimulationCallback | hkpBroadphaseViewer.obj | retail, string-set bridge, high
 // pdb params: world
 // pdb locals: displayGeometries, allAabbs
-void S00d6a9b0_Obj::hkpBroadphaseViewer_postSimulationCallback(S00d6a9b0_Ctx* world)
+void hkpBroadphaseViewer_View::hkpBroadphaseViewer_postSimulationCallback(hkpBroadphaseViewer_Ctx* world)
 {
-    S00d6a9b0_Mark("TthkpBroadphaseViewer");
+    postSimulationCallback_Mark("TthkpBroadphaseViewer");
 
-    S00d6a9b0_Req req(0x400);
+    hkpBroadphaseViewer_Req req(0x400);
     req.m_iElementCount = 0x400;
     world->m_58->Run(&req);
 
     if (req.m_iElementCount > m_aiIndexedValues.m_iElementCount)
         m_aiIndexedValues.SetSizeAndGrow(req.m_iElementCount);
 
-    S00d6a9b0_Arr<S00d6a9b0_Item*> ptrs;
+    hkpBroadphaseViewer_Arr<hkpBroadphaseViewer_Item*> ptrs;
     ptrs.setSizePod(req.m_iElementCount);
     for (int k = req.m_iElementCount - 1; k >= 0; k--)
     {
-        S00d6a9b0_Blk* b = req.m_data + k;
+        hkpBroadphaseViewer_Blk* b = req.m_data + k;
         m_aiIndexedValues.m_data[k].hkDisplayAABB_setExtents(&b->m_kMinimumCorner, &b->m_kMaximumCorner);
         ptrs.m_data[k] = m_aiIndexedValues.m_data + k;
     }
 
-    static_cast<WholeViewer*>(this)->m_pOwnerObject->Fill(&ptrs, 0xffff0000, 0, DAT_01269028);
+    static_cast<WholeViewer*>(this)->m_pOwnerObject->Fill(&ptrs, 0xffff0000, 0, g_iBroadphaseViewerTag);
 
-    S00d6a9b0_Mark("Et");
+    postSimulationCallback_Mark("Et");
 }

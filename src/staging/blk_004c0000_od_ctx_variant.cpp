@@ -28,7 +28,7 @@
 #include "../../include/NiStream.h"
 #include "../../include/NiUpdateData.h"
 
-struct FUN_004dfdd0_StandIn
+struct InitIdentity_Class
 {
     float m_f0;
     float m_f4;
@@ -41,18 +41,18 @@ struct FUN_004dfdd0_StandIn
     float m_f20;
     void InitIdentity();
 };
-struct FUN_004d4e10_StandIn
+struct DestroyIfFlagged_Class
 {
-    void FUN_004d4eb0();
+    void NiTMap_TESObject_bool();
     void* DestroyIfFlagged(unsigned int flags);
 };
 void __cdecl ClearGlobalArray();
-struct FUN_004d5d40_Class
+struct ClearSharedArray_Class
 {
     void __thiscall ClearGlobalArray_Thunk();
 };
-extern void(__stdcall* DAT_00fdf28c)(void*, int, int, int);
-struct FUN_004d7490_Class
+extern void(__stdcall* g_pfnSendMessage)(void*, int, int, int);
+struct NiTreeCtrl_DestroyTree_Class
 {
     void NiTreeCtrl_DestroyTree();
 };
@@ -61,11 +61,11 @@ struct BlkOffset08View
 {
     unsigned int GetFlags();
 };
-struct FUN_004d7d50_StandIn
+struct NiParticleSystem
 {
     unsigned int __thiscall NiParticleSystem_GetModifierCount();
 };
-struct FUN_004d8510_StandIn
+struct bhkBinaryAction
 {
     void GetResultValue(int);
     void bhkBinaryAction_GetRigidBodyB();
@@ -74,20 +74,20 @@ struct TESObjectREFR;
 struct bhkShape;
 bhkShape* __cdecl bhkShape_Getbhk(void*);
 void* GetLocalSubValue(TESObjectREFR* p, int a);
-struct FUN_004d85a0_Class
+struct bhkListShape
 {
     void* GetLocalSubValue(int a);
     void* bhkListShape_GetChildShape(int aiAt);
 };
-struct FUN_004d8670_Class
+struct GetListNext_Class
 {
     BSSimpleList<int>* GetListNext();
 };
-struct FUN_004d8a00_Class
+struct GetField3C_Class
 {
     unsigned short GetField3C();
 };
-struct FUN_004d8a20_Class
+struct GetEntry_Class
 {
     int m_f0;
     int m_f4;
@@ -106,73 +106,73 @@ struct FUN_004d8a20_Class
     int* m_p38;
     int GetEntry(unsigned short index);
 };
-extern int DAT_01020fe4;
-struct FUN_004d8fa0_StandIn
+extern int _NiTMap_PAVNiAVObject_vtable;
+struct NiTMap_NiAVObject_TREEITEM_NiTMap_Class_004d8fa0
 {
     int m_p;
     void NiTMapBase_DFALL_NiTMapItem_NiAVObject_TREEITEM_NiAVObject_TREEITEM_NiTMapBase_DFALL_NiTMapItem_NiAVObject_TREEITEM_NiAVObject_TREEITEM(int a);
-    FUN_004d8fa0_StandIn* NiTMap_NiAVObject_TREEITEM_NiTMap(int a);
+    NiTMap_NiAVObject_TREEITEM_NiTMap_Class_004d8fa0* NiTMap_NiAVObject_TREEITEM_NiTMap(int a);
 };
-struct FUN_004d9190_Class
+struct NiTPrimitiveArray_char
 {
-    void __thiscall FUN_004d91b0();
-    void __thiscall ForwardCall_004d9190();
+    void __thiscall NiTArray_char_NiTMallocInterface_char_Destruct();
+    void __thiscall NiTPrimitiveArray_char_Destruct();
 };
-struct FUN_004dc020_Class
+struct D3DDevice
 {
     unsigned int m_p288;
     unsigned int NiXenonRenderer_GetD3DDevice();
 };
-struct FUN_004dc1c0_Class
+struct HasNonZeroValue_Class
 {
     int m_i0;
     int m_i4;
     char HasNonZeroValue();
 };
-extern char DAT_011c6fc8;
+extern char g_acCopiedString;
 void __cdecl ___insecure_strcpy(char* dst, const char* src);
 void __cdecl CopyStringToGlobal(const char* src);
 struct Arr
 {
     unsigned int GetSize();
 };
-struct FUN_004dcce0_Class
+struct NiDX9AdapterDesc_GetModeCount_Class
 {
     void NiDX9AdapterDesc_GetModeCount();
 };
-struct FUN_004dcd60_Class
+struct GetByteAt140_Class
 {
     unsigned char GetByteAt140();
 };
-struct FUN_004dd220_Class
+struct GetField5C8_Class
 {
     unsigned int GetField5C8();
 };
 void* __stdcall Object_AllocateStorage(unsigned int size);
 void __stdcall ClearAndFreePointer(void*);
-int __cdecl Object_ProcessAndReturnValue_004dd2a0(void* p);
-struct FUN_004de290_StandIn
+int __cdecl ClearPointerAndReturnTrue(void* p);
+struct SetValue_Class
 {
     float m_f0;
     float m_f4;
-    FUN_004de290_StandIn* SetValue(float);
+    SetValue_Class* SetValue(float);
 };
-struct FUN_004de2b0_StandIn
+struct SetCharAtOffset4_Class
 {
-    FUN_004de2b0_StandIn* __thiscall SetCharAtOffset4(char c);
+    SetCharAtOffset4_Class* __thiscall SetCharAtOffset4(char c);
 };
-extern unsigned char DAT_011c77e9;
-extern float DAT_011c77ec;
-char Object_ComputeValue_004def00(float f, char c);
-struct GlobalObject_004aff00
+extern unsigned char g_bCustomSplatterFadeByTime;
+extern float g_fCustomSplatterFadeStart;
+char SetSplatterValueAndFlag(float f, char c);
+struct NiTObjectArray_NiPointer_NiAVObject_GlobalObject
 {
     void RemoveAll();
 };
-struct FUN_004def90_Class
+struct NiNode_View
 {
     void NiNode_RemoveAllChildren();
 };
-struct FUN_004dfe80_Class
+struct SetSlotValue_Class
 {
     GO m_p[12];
     void SetSlotValue(int index, void* value);
@@ -181,80 +181,80 @@ struct MersenneTwister
 {
     static MersenneTwister* GetRandomGenerator();
 };
-struct FUN_004dfec0_StandIn
+struct BSRandom_View
 {
     void BSRandom_FloatNeg1To1();
 };
 void RandomFloatNeg1To1();
 void _NiFreeAlias(void*);
-struct FUN_004d4f10_StandIn : public NiTPointerMap<int, int>
+struct NiTMapBase_DFALL_NiTMapItem_TESObject_bool_TESObject_bool_View : public NiTPointerMap<int, int>
 {
     void NiTMapBase_DFALL_NiTMapItem_TESObject_bool_TESObject_bool_dtor();
 };
 extern "C" void NiFreeAlias(void*);
-extern int DAT_01021004;
-struct FUN_004d90d0_Class
+extern int NiTMapBase_V_DFALL_V_NiTMapItem_PAVNiAVObject_vtable;
+struct DestroyAVObjectMapBase_Class_004d90d0
 {
     void* m_p0;
     void* m_p4;
     void* m_p8;
-    void UpdateState_004d90d0();
+    void DestroyAVObjectMapBase();
 };
 void Deallocate(void*);
-struct FUN_004d8fd0_Class
+struct Destroy_Class
 {
-    void __thiscall FUN_004d9070();
+    void __thiscall DestroyAndDeleteAllEntries_Class();
     void* __thiscall Destroy(unsigned int flags);
 };
 void __cdecl Deallocate(void* p);
-struct FUN_004d9160_Class : public FUN_004d9190_Class
+struct NiTArray_char_NiTMallocInterface_char : public NiTPrimitiveArray_char
 {
-    void* FUN_004d9160(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-extern int DAT_01020924;
-struct FUN_004d4e40_Holder
+extern int _NiTMap_PAVTESObject_vtable;
+struct ConstructObjectMapBase_Holder
 {
-    void __thiscall FUN_004d4e40(unsigned int);
+    void __thiscall ConstructObjectMapBase(unsigned int);
 };
-struct FUN_004d4de0_Class
+struct NiTMap_TESObject_bool_View
 {
     void* __thiscall NiTMap_TESObject_bool_ctor(unsigned int);
 };
 extern "C" void* __cdecl NiMalloc(unsigned int size);
 extern "C" void* __cdecl memset(void* dest, int value, size_t count);
-extern int DAT_01020944;
-struct FUN_004d4e40_Class
+extern int NiTMapBase_V_DFALL_V_NiTMapItem_PAVTESObject_vtable;
+struct ConstructObjectMapBase_Class
 {
     void* m_pVT;
     unsigned int m_uiSize;
     void* m_pData;
     unsigned int m_uiCount;
-    FUN_004d4e40_Class(unsigned int size);
+    ConstructObjectMapBase_Class(unsigned int size);
 };
 void __cdecl _Deallocate(void*);
-struct FUN_004d4f40_StandIn
+struct ScalarDeletingDestructor_Class_004d4f40
 {
-    void* __thiscall FUN_004d4f40(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_004d5c20_Base
+struct DeleteOwnedStatObject_Base
 {
     virtual int __thiscall FUN_000(int);
 };
-struct FUN_004d5c20_StandIn
+struct DeleteOwnedStatObject_Class
 {
-    FUN_004d5c20_Base* m_p0;
-    void __thiscall UpdateFields_004d5c20();
+    DeleteOwnedStatObject_Base* m_p0;
+    void __thiscall DeleteOwnedStatObject();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_004d5dd0_Class
+struct DeleteMiscStat_Class
 {
-    void __thiscall UpdateFields_004d5c20();
-    void* __thiscall FUN_004d5dd0(unsigned int);
+    void __thiscall DeleteOwnedStatObject();
+    void* __thiscall DeleteMiscStat(unsigned int);
 };
-extern void* DAT_011c6d50[43];
+extern void* g_apMiscStats[43];
 void __cdecl MiscStatManager_Revert(void);
-extern void*(__stdcall* DAT_00fdf020)(void*, int, int, int, int, int, int);
-struct FUN_004d6490_Class
+extern void*(__stdcall* g_pfnImageList_LoadImage)(void*, int, int, int, int, int, int);
+struct NiTreeCtrl_SetImageList_Class
 {
     void* m_p0;
     void* m_p4;
@@ -264,108 +264,108 @@ struct FUN_004d6490_Class
     void* m_p14;
     void __thiscall NiTreeCtrl_SetImageList();
 };
-extern void(__stdcall* DAT_00fdf290)(void*);
-struct FUN_004d7440_Class
+extern void(__stdcall* g_pfnDestroyWindow)(void*);
+struct NiTreeCtrl_DestroyWindows_Class
 {
     char _0[8];
     void* p8;
     void* pC;
     void __thiscall NiTreeCtrl_DestroyWindows();
 };
-extern int(__cdecl* DAT_011c6f18)(int, int, int, int);
+extern int(__cdecl* g_pfnTreeCtrlCallback)(int, int, int, int);
 int __cdecl NiTreeCtrl_Callback(int a, int b, int c, int d);
 void* __cdecl bhkEntity_Getbhk(void const*);
-struct FUN_004d8560_Inner
+struct GetInnerVirtualResult_Inner
 {
     virtual void f0();
     virtual void* f1();
 };
-struct FUN_004d8560_Outer
+struct GetInnerVirtualResult_Outer
 {
     char _0[0x10];
-    FUN_004d8560_Inner _10;
+    GetInnerVirtualResult_Inner _10;
 };
-// 0x004ae750 also binds bhkWorldObject::FUN_004ae750; 0x004d8560 queries its physics-object interface.
+// 0x004ae750 also binds bhkWorldObject::Bipedanim_GetReferenceFlagsOrZero; 0x004d8560 queries its physics-object interface.
 struct NullablePhysicsObjectAccess
 {
-    FUN_004d8560_Outer* GetLocalData();
+    GetInnerVirtualResult_Outer* GetLocalData();
 };
-struct FUN_004d8560_StandIn
+struct GetInnerVirtualResult_Class
 {
     void* __thiscall GetInnerVirtualResult();
 };
 void* __cdecl NiMalloc(unsigned int size);
 void* __cdecl memset(void* dest, int value, unsigned int count);
-struct FUN_004d8fa0_Class
+struct NiTMap_NiAVObject_TREEITEM_NiTMap_Class
 {
     int* m_p0;
     unsigned int m_i4;
     void* m_p8;
     unsigned int m_iC;
-    FUN_004d8fa0_Class* NiTMapBase_DFALL_NiTMapItem_NiAVObject_TREEITEM_NiAVObject_TREEITEM_NiTMapBase_DFALL_NiTMapItem_NiAVObject_TREEITEM_NiAVObject_TREEITEM(unsigned int size);
+    NiTMap_NiAVObject_TREEITEM_NiTMap_Class* NiTMapBase_DFALL_NiTMapItem_NiAVObject_TREEITEM_NiAVObject_TREEITEM_NiTMapBase_DFALL_NiTMapItem_NiAVObject_TREEITEM_NiAVObject_TREEITEM(unsigned int size);
 };
 void __cdecl _Deallocate(void*);
-struct FUN_004d9130_Class
+struct NiTMapBase_DFALL_NiTMapItem_NiAVObject__TREEITEM_NiAVObject__TREEITEM
 {
-    void* __thiscall FUN_004d9130(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl _Deallocate(void*);
-struct FUN_004d91e0_Class : public FUN_004d9190_Class
+struct ScalarDeletingDestructor_Class : public NiTPrimitiveArray_char
 {
-    void* __thiscall FUN_004d91e0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void Deallocate(void* p);
-struct FUN_004d9380_Class
+struct RagDollData_View
 {
     char m_p0;
     void* m_p4;
     void __thiscall FreeAndClear();
 };
-extern unsigned char DAT_011f4508;
+extern unsigned char g_bMipmapByDefault;
 void NiTexture_SetMipmapByDefault(unsigned char value);
-extern bool DAT_011a9594;
+extern bool g_bUsePreloading;
 void NiSourceTexture_SetUsePreloading(bool value);
-extern unsigned char DAT_011f9180;
+extern unsigned char g_bUseRefractionShader;
 void BSShaderManager_EnableUseRefractionShader(unsigned char value);
-extern int DAT_011f91c0;
-extern int DAT_011f948c;
+extern int _fnv_particle_shader_renderer_level_011f91c0;
+extern int g_uiPixelShaderModelOffset;
 unsigned int __cdecl BSStringCapacityMaximum(unsigned int a, unsigned int b);
-unsigned int __cdecl FUN_0042f5a0(unsigned int a, unsigned int b);
+unsigned int __cdecl SpanIndex_0042f5a0(unsigned int a, unsigned int b);
 void __cdecl SetBSStringCapacity(unsigned int a);
-extern int DAT_011f916c;
+extern int g_uiAccumulatorCount;
 void __cdecl BSShaderManager_SetMaxShadowMaps(int value);
 struct TgtOps
 {
     void* GetPosition();
 };
-struct FUN_004dc120_StandIn
+struct NiXAdapaterDesc_GetDeviceCaps_Class
 {
     TgtOps* __thiscall NiDX9AdapterDesc_GetDevice(int a);
-    void* __thiscall NiXAdapaterDesc_GetDeviceCaps_004dc120(int a);
+    void* __thiscall NiXAdapaterDesc_GetDeviceCaps(int a);
 };
-struct FUN_004dc160_StandIn
+struct NiDX9AdapterDesc_GetDevice_Class
 {
     unsigned int NiDX9AdapterDesc_GetDevice(int a);
 };
-struct GlobalObject_004a4a40
+struct ConstructRendererIntSetting_GlobalObject
 {
     int GetCellStandValue();
 };
-extern GlobalObject_004a4a40 g_011c738c;
+extern ConstructRendererIntSetting_GlobalObject iAdapter;
 int __cdecl TESRenderer_GetAdapterIndex();
 struct CellStand
 {
     int GetCellStandValue();
 };
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
     CellStand m_cell;
 };
-extern GlobalObject_0045cfe0 g_011c7100;
+extern ConstructIntSetting_GlobalObject iNPatches;
 void __cdecl TESRenderer_GetNPatchSegments();
 extern float g_fGRGamma;
-extern float DAT_011ad83c;
-extern char DAT_011c6fb8;
+extern float g_fGamma;
+extern char g_bGRGammaDirty;
 extern double _gModifierZero;
 void __cdecl Renderer_SetGamma(float value);
 struct Flt
@@ -377,32 +377,32 @@ struct Date
 {
     ~Date();
 };
-extern NiPointer<NiNode> g_011dee84;
+extern NiPointer<NiNode> g_spInterfaceSceneGraph;
 void InterfaceSceneGraph_Destroy();
 extern "C" unsigned char __cdecl TESRenderer_GetFullScreen(void);
-struct S0042fa20
+struct NavMeshPtr_View
 {
-    S0042fa20* ProcessAndReturnValue_0045ce80(int);
+    NavMeshPtr_View* SetValue_0045ce80(int);
 };
-extern S0042fa20 g_011c75d4;
-extern S0042fa20 g_011c7654;
+extern NavMeshPtr_View Renderer_iLocationX;
+extern NavMeshPtr_View Renderer_iLocationY;
 void __cdecl TESRenderer_Reposition(int a, int b);
-struct FUN_004dcd30_Class
+struct NiDX9AdapterDesc_CanDeviceRenderWindowed_Class
 {
-    FUN_004dcd60_Class* __thiscall NiDX9AdapterDesc_GetDevice(int p);
+    GetByteAt140_Class* __thiscall NiDX9AdapterDesc_GetDevice(int p);
     unsigned char __thiscall NiDX9AdapterDesc_CanDeviceRenderWindowed(int p);
 };
 struct G7d1
 {
     bool GetBoolValue();
 };
-extern G7d1 g_011c726c;
+extern G7d1 Renderer_bUseShaders;
 void TESRenderer_GetUseShaders();
 struct MyArr_GetAt
 {
     unsigned int* GetAt(int);
 };
-struct FUN_004dcdf0_Class
+struct GetElementOrZero_Class
 {
     int _0;
     union
@@ -417,7 +417,7 @@ __pragma(comment(linker, "/alternatename:?GetAt@MyArr_GetAt@@QAEPAIH@Z=?GetAt@Ar
 // src: GUESS 0x004dcdf0 (confidence: high)
 // pdb: Renderer::Reposition | Renderer.obj | debug, object-file run extension, low
 // pdb params: aiX, aiY
-    unsigned int __thiscall FUN_004dcdf0_Class::GetElementOrZero(unsigned int index)
+    unsigned int __thiscall GetElementOrZero_Class::GetElementOrZero(unsigned int index)
 {
     if (index < _4.a.GetSize())
         return *(_4.m.GetAt((int)index));
@@ -425,39 +425,39 @@ __pragma(comment(linker, "/alternatename:?GetAt@MyArr_GetAt@@QAEPAIH@Z=?GetAt@Ar
 }
 void __stdcall ClearAndFreePointer(void* p);
 void __cdecl _Deallocate(void*);
-struct FUN_004de550_StandIn
+struct SettingCollection_Setting
 {
-    void __thiscall ForwardCall_0045d240();
-    void* __thiscall FUN_004de550(unsigned int);
+    void __thiscall ForwardToBaseCleanup();
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
-extern NiPointer<NiTexture> DAT_011c7804[];
-bool __cdecl Runtime_EvaluateValue_004deed0(char const* a, unsigned char b);
-struct FUN_004d4f70
+extern NiPointer<NiTexture> g_spDebrisNormalMap_011c7804[];
+bool __cdecl SetCustomSplatterTexture(char const* a, unsigned char b);
+struct ConstructSpectrumBuffers_Class
 {
     unsigned int m_uiCount;
     int m_iParam;
     float** m_ppfA;
     float** m_ppfB;
 
-    FUN_004d4f70(unsigned int ItemUpdateArray, int iParam);
+    ConstructSpectrumBuffers_Class(unsigned int ItemUpdateArray, int iParam);
 };
-extern "C" void __cdecl FormHeapFreeAndLog_00401030(void*);
-struct FUN_004d5080_Class
+extern "C" void __cdecl TESFile_FreeDecompressedBuffer(void*);
+struct FreeSpectrumBuffers_Class
 {
     void* unk00;
     void* unk04;
     void* unk08;
     void* unk0C;
 
-    void __thiscall ReleaseStorage_004d5080();
+    void __thiscall FreeSpectrumBuffers();
 };
-struct GlobalObject_0044f440
+struct ConstructRegisteredFloatSetting_GlobalObject
 {
     float* Float();
 };
-extern GlobalObject_0044f440 g_011c6528;
-extern GlobalObject_0044f440 g_011c6534;
-extern GlobalObject_0044f440 g_011c651c;
+extern ConstructRegisteredFloatSetting_GlobalObject fDialogueHeadPitchExaggeration;
+extern ConstructRegisteredFloatSetting_GlobalObject fDialogueHeadRollExaggeration;
+extern ConstructRegisteredFloatSetting_GlobalObject fDialogueHeadYawExaggeration;
 struct Buf
 {
     unsigned int m0;
@@ -468,40 +468,40 @@ struct Buf
     ~Buf();
 };
 void* ReadBufFromMemory(char* a1, unsigned int a2);
-extern double DAT_010209a8;
-struct FUN_004d5a90_Class
+extern double kDouble_0p0333333;
+struct GetNegativeMagnitude_Class
 {
     int m_i0;
     int m_i4;
     float GetNegativeMagnitude();
 };
 extern "C" int __cdecl sprintf_s(char* destination, unsigned int size, const char* format, ...);
-extern const char DAT_01020d58[];
-struct FUN_0040c150
+extern const char str_SMiscStat[];
+struct SettingT_GameSettingCollection
 {
     int value0;
     int value4;
     int value8;
-    FUN_0040c150(char* text, int index);
+    SettingT_GameSettingCollection(char* text, int index);
 };
-struct FUN_004d5b60
+struct MiscStatManager
 {
-    FUN_0040c150* object;
+    SettingT_GameSettingCollection* object;
     int value;
-    FUN_004d5b60(int index, int number, int extra);
+    MiscStatManager(int index, int number, int extra);
 };
-extern void* DAT_011c6d50[43];
+extern void* g_apMiscStats[43];
 extern "C" void* __cdecl memset(void* dest, int value, unsigned int count);
 void __cdecl ClearGlobalArray(void);
 int __cdecl StatsMenu_GetClassStatic();
-extern int DAT_011f36f4;
-extern int DAT_011f36f8;
+extern int g_pCurrentTreeCtrl;
+extern int g_pPreviousTreeCtrl;
 void __cdecl _Deallocate(void* p);
-struct FUN_004d9070
+struct DestroyAndDeleteAllEntries_Class
 {
-    ~FUN_004d9070();
+    ~DestroyAndDeleteAllEntries_Class();
 };
-struct FUN_004d62a0_Class
+struct DestroyNiTreeCtrl_Class
 {
     int m_00;
     int m_04;
@@ -509,7 +509,7 @@ struct FUN_004d62a0_Class
     int m_0C;
     int m_10;
     int m_14;
-    FUN_004d9070 m_18;
+    DestroyAndDeleteAllEntries_Class m_18;
     int m_1C;
     int m_20;
     int m_24;
@@ -519,7 +519,7 @@ struct FUN_004d62a0_Class
     void __thiscall NiTreeCtrl_DestroyTree();
     void __thiscall NiTreeCtrl_DestroyImageList();
     void __thiscall NiTreeCtrl_DestroyWindows();
-    ~FUN_004d62a0_Class();
+    ~DestroyNiTreeCtrl_Class();
 };
 struct InitCommonControls4d63
 {
@@ -546,16 +546,16 @@ struct WndClass4d63
     const char* lpszMenuName;
     const char* lpszClassName;
 };
-extern int(__stdcall* DAT_00fdf024)(InitCommonControls4d63*);
-extern void*(__stdcall* DAT_00fdf280)(void*, const char*);
-extern void*(__stdcall* DAT_00fdf2a0)(void*, const char*);
-extern void*(__stdcall* DAT_00fdf03c)(int);
-extern unsigned short(__stdcall* DAT_00fdf2b4)(const WndClass4d63*);
-extern void*(__stdcall* DAT_00fdf2b8)(unsigned long, const char*, const char*, unsigned long, int, int, int, int, void*,
+extern int(__stdcall* g_pfnInitCommonControlsEx)(InitCommonControls4d63*);
+extern void*(__stdcall* g_pfnLoadIcon)(void*, const char*);
+extern void*(__stdcall* g_pfnLoadCursor)(void*, const char*);
+extern void*(__stdcall* g_pfnGetStockObject)(int);
+extern unsigned short(__stdcall* g_pfnRegisterClass)(const WndClass4d63*);
+extern void*(__stdcall* g_pfnCreateWindowEx)(unsigned long, const char*, const char*, unsigned long, int, int, int, int, void*,
                                       void*, void*, void*);
-extern int(__stdcall* DAT_00fdf2bc)(void*, Rect4d63*);
+extern int(__stdcall* g_pfnGetClientRect)(void*, Rect4d63*);
 const char* PrepareScriptMessage(const char* pcText, bool bFlag);
-extern char DAT_01189338[];
+extern char g_acTreeWindowClassName[];
 long __stdcall NiTreeCtrl_WindowProcedure(void* hWnd, unsigned int auiMessage, unsigned int wParam, long lParam);
 struct TreeCtrl4d63
 {
@@ -570,12 +570,12 @@ struct TreeCtrl4d63
 struct ClearMap64
 {
     int unk00;
-    void __thiscall FUN_00438af0();
+    void __thiscall RemoveAll_00438af0();
 };
 const char* __cdecl ConvertFromUni(const char* value, bool format);
 typedef int(__stdcall* SendMessageResult64)(void*, int, int, int);
-extern void(__stdcall* DAT_00fdf288)(void*, int);
-extern void(__stdcall* DAT_00fdf284)(void*);
+extern void(__stdcall* g_pfnShowWindow)(void*, int);
+extern void(__stdcall* g_pfnUpdateWindow)(void*);
 struct Header64
 {
     int primary, secondary, tertiary, unused0c, unused10, unused14;
@@ -607,17 +607,17 @@ struct Owner64
     void __thiscall NiTreeCtrl_CreateTreeRecursive(int a, int b);
     void __thiscall NiTreeCtrl_CreateTree(int value, const char* text);
 };
-extern void(__stdcall* DAT_00fdf01c)(void*);
-struct FUN_004d7470_StandIn
+extern void(__stdcall* g_pfnImageList_Destroy)(void*);
+struct NiTreeCtrl_DestroyImageList_Class
 {
     char _0[20];
     void* p14;
     void __thiscall NiTreeCtrl_DestroyImageList();
 };
-extern char DAT_011c6e10;
+extern char g_acTreeItemText;
 void __cdecl ourMemset(void* destination, int pNodeValue, unsigned int size);
 typedef int(__stdcall* SendTreeMessage)(void*, int, int, int);
-struct FUN_004d74c0_Item
+struct ExpandTreeItemsRecursively_Item
 {
     unsigned int mask;
     int handle;
@@ -635,15 +635,15 @@ struct FUN_004d74c0_Item
     int expandedImage;
 };
 void __cdecl ExpandTreeItemsRecursively(void* tree, int startingItem, int expandFlags);
-int FUN_00406d30(char* pcDest, unsigned int uiSize, const char* pcSrc);
-int FUN_00406d50(char* pcDest, unsigned int uiSize, const char* pcSrc);
+int BSstrcpy(char* pcDest, unsigned int uiSize, const char* pcSrc);
+int strcat_s_00406d50(char* pcDest, unsigned int uiSize, const char* pcSrc);
 int TreeCtrlCallback(NiObject* pkObject, int iType, int iCommand);
-extern const NiRTTI DAT_012024e0;
+extern const NiRTTI g_SceneNodeTypeRTTI;
 const char* __cdecl PrepareScriptMessage(const char* msg, bool flag);
 class BGSAddonNode;
-struct Holder_004d9100 : public NiTArray<BGSAddonNode*, NiTMallocInterface<BGSAddonNode*> >
+struct NiTPrimitiveArray_char_Holder : public NiTArray<BGSAddonNode*, NiTMallocInterface<BGSAddonNode*> >
 {
-    Holder_004d9100(int a, int b);
+    NiTPrimitiveArray_char_Holder(int a, int b);
 };
 struct NiTArray_Layout;
 void __fastcall NiTArray_char_NiTMallocInterface_char_RemoveAll(NiTArray_Layout*);
@@ -678,7 +678,7 @@ struct ItemClass
     virtual void vfn_54();
     virtual void vfn_58();
     virtual void vfn_5c();
-    virtual void FillHolders(Holder_004d9100* holder);
+    virtual void FillHolders(NiTPrimitiveArray_char_Holder* holder);
 };
 struct MsgStruct
 {
@@ -700,11 +700,11 @@ struct MsgStruct
     int unk3C;
 };
 void __cdecl BSstrncpy(char* apString1, const char* apString2, unsigned int aiLen);
-struct ObjClass : public FUN_004d7d50_StandIn
+struct ObjClass : public NiParticleSystem
 {
     ItemClass* __thiscall GetByIndex(unsigned int);
 };
-typedef int(__stdcall* DAT_00fdf28c_fn)(void*, int, int, void*);
+typedef int(__stdcall* g_pfnSendMessage_fn)(void*, int, int, void*);
 struct HostClass
 {
     int unk00;
@@ -713,8 +713,8 @@ struct HostClass
     void* unk0C;
     void __thiscall SendModifierMessages(int a1, NiObject* a2);
 };
-extern "C" char DAT_01267b70;
-extern "C" char DAT_01020ebc;
+extern "C" char bhkNiCollisionObject_ms_RTTI;
+extern "C" char str_Havok;
 struct Node7
 {
     virtual void v0();
@@ -744,13 +744,13 @@ struct Node7
     virtual void v24(void*);
     void* bhkNiCollisionObject_GetWorldObject();
 };
-struct FUN_004d9100
+struct NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map
 {
-    FUN_004d9100(int, int);
-    virtual ~FUN_004d9100();
+    NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map(int, int);
+    virtual ~NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map();
     char pad[12];
     unsigned GetShortAtOffsetA();
-    char** FUN_00877a30(unsigned);
+    char** NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned);
     void NiTArray_char_NiTMallocInterface_char_RemoveAll();
 };
 Node7* __cdecl NiObject_DynamicCast(void*, Node7*);
@@ -774,11 +774,11 @@ struct C7
     void BuildTreeItems(void*, void*);
     void AddChildTreeItem(void* parent, Node7* node);
 };
-struct FUN_0062e150_Obj
+struct GetElementPointer16_Class
 {
     int* GetElementPointer16(int a1);
 };
-struct FUN_004d8610_cls
+struct GetSubValue_Class
 {
     int unk00;
     int unk04;
@@ -786,7 +786,7 @@ struct FUN_004d8610_cls
     int unk0C;
     int unk10;
     int unk14;
-    FUN_0062e150_Obj sub18;
+    GetElementPointer16_Class sub18;
     int GetSubValue(int arg);
 };
 struct TreeItem4d86
@@ -818,9 +818,9 @@ struct Palette4d86;
 struct Object4d86
 {
     Palette4d86* GetStringAtOffset();
-    unsigned int GetSequenceCount_00495d00();
+    unsigned int NiControllerManager_GetSequenceCount();
     // 0x00495d20 binds NiControllerManager::GetSequenceAt; the sequence state getter is 0x008041a0.
-    NiControllerSequence* GetSequenceAt_00495d20(unsigned int uiIndex);
+    NiControllerSequence* NiControllerManager_GetSequenceAt(unsigned int uiIndex);
 };
 struct TreeCtrl4d86
 {
@@ -856,11 +856,11 @@ struct TreeInsert4d88
     TreeItem4d88 item;
 };
 typedef void*(__stdcall* SendMessage4d88)(void*, int, int, int);
-extern const char DAT_01020f14[];
+extern const char str_NiBlendTransformInterps[];
 const char* PrepareScriptMessage(const char* pcText, bool bFlag);
 struct Target4d88
 {
-    const char** FUN_00413f40();
+    const char** GetName_Class();
 };
 struct Interp4d88;
 struct BlendInterp4d88
@@ -878,58 +878,58 @@ struct TreeCtrl4d88
     void AddNameItems(void* hParent, Interp4d88* pkInterp);
     void AddBlendInterpTreeItems(void* hParent, BlendInterp4d88* pkBlend);
 };
-void* __cdecl FUN_0096afc0(unsigned int size);
-struct FUN_004d9210
+void* __cdecl Allocate_0096afc0(unsigned int size);
+struct ConstructGrowableArray_Class
 {
-    virtual ~FUN_004d9210();
+    virtual ~ConstructGrowableArray_Class();
     void* m_pBase;
     unsigned short m_usMaxSize;
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    FUN_004d9210(unsigned short capacity, unsigned short growBy);
+    ConstructGrowableArray_Class(unsigned short capacity, unsigned short growBy);
 };
 class DepthDevice;
-extern DepthDevice* DAT_0126f0d8;
+extern DepthDevice* g_pkE6EC20Device_0126f0d8;
 unsigned int __cdecl NiDX9Renderer_GetDirect3D();
 unsigned char __cdecl BSShaderManager_GetUseRefractionShader();
-extern int DAT_011f94b8;
+extern int g_iAlphaToCoverageMode;
 int __cdecl BSRenderState_GetGPUVendor();
-extern char* DAT_01202fa0;
+extern char* g_acMessageFileBasePath;
 char** BSUtilities_GetPersonalPath();
-extern int DAT_011c6fbc;
+extern int g_hRenderWindow;
 int __cdecl TESRenderer_GetHWND();
-extern unsigned int DAT_0118947c;
+extern unsigned int g_uiScreenWidth;
 unsigned int __cdecl Renderer_GetScreenWidth();
-extern int DAT_01189480;
+extern int g_uiScreenHeight;
 int __cdecl Renderer_GetScreenHeight();
-extern unsigned int DAT_01189478;
+extern unsigned int g_uiRendererInitFlags;
 unsigned int __cdecl TESRenderer_GetFlags();
-extern int DAT_011c70d4;
+extern int g_iDeviceType;
 int TESRenderer_GetDeviceType();
-extern int DAT_011c70d8;
+extern int g_iSwapEffect;
 int __cdecl TESRenderer_GetSwapEffect();
-extern int DAT_01189464;
+extern int g_iBackBufferCount;
 int __cdecl TESRenderer_GetBackBufferCount();
-extern int DAT_011c70d0;
+extern int g_iRefreshRate;
 int TESRenderer_GetRefreshRate();
-extern int DAT_01189470;
+extern int g_iFrameBufferFormat;
 int __cdecl TESRenderer_GetFrameBufferFormat();
-extern int DAT_01189474;
+extern int g_iDepthStencilFormat;
 int __cdecl TESRenderer_GetDepthStencilFormat();
-extern int DAT_011c70cc;
+extern int g_iMultiSampleLevel;
 int __cdecl TESRenderer_GetFrameBufferMode();
-extern int DAT_011c6fb0;
+extern int g_iPresentInterval;
 int __cdecl TESRenderer_GetPresentInterval();
-extern "C" void* DAT_011c74b8;
+extern "C" void* g_kBackgroundColor;
 void* __cdecl BSShaderManager_kBackgroundColor_Get();
 unsigned int __cdecl MapIndexToValue(unsigned int value);
-extern int DAT_01189468;
+extern int g_uiPixelShaderVersion;
 int __cdecl TESRenderer_GetPixelShaderVersion();
-extern int DAT_0118946c;
+extern int g_uiVertexShaderVersion;
 int __cdecl TESRenderer_GetVertexShaderVersion();
-extern float DAT_01189490;
+extern float g_fDisplayHeight;
 float Get_720();
 struct DisplayDevice4de1
 {
@@ -958,44 +958,44 @@ struct DisplayInfo4de1
     int iRectRight;
     int iRectBottom;
 };
-extern int(__stdcall* DAT_00fdf2f0)(const char*, unsigned long, DisplayDevice4de1*, unsigned long);
+extern int(__stdcall* g_pfnEnumDisplayDevices)(const char*, unsigned long, DisplayDevice4de1*, unsigned long);
 int __cdecl Display_QueryEyefinityInfo(int iPrimaryDisplay, EyefinityInfo4de1* pkInfo, int* piNumTargets,
                          DisplayInfo4de1** ppkTargets);
-int __cdecl FUN_00ec9d4a(const char* pcFormat, ...);
-extern bool DAT_01189484;
-extern float DAT_01189488;
-extern float DAT_0118948c;
-extern float DAT_01189490;
-extern "C" float DAT_01189494;
-extern float DAT_01189498;
-extern bool DAT_011c70ed;
-extern bool DAT_011c70ee;
-extern bool DAT_011c70ef;
-extern float DAT_011c70f0;
+int __cdecl PrintFormattedMessage(const char* pcFormat, ...);
+extern bool g_bAllowEyefinity;
+extern float g_fDisplayAspectRatio;
+extern float g_fDisplayWidth_0118948c;
+extern float g_fDisplayHeight;
+extern "C" float g_fCenterDisplayWidth;
+extern float g_fCenterDisplayHeight;
+extern bool g_bEyefinityActive;
+extern bool g_bEyefinitySingleSurface;
+extern bool g_bEyefinityTripleWide;
+extern float g_fInterfaceDisplayWidth;
 void InitEyefinityDisplayInfo();
-struct FUN_004de2d0_StandIn : FUN_004de2b0_StandIn
+struct Setting_SetValueB_Class : SetCharAtOffset4_Class
 {
-    FUN_004de2b0_StandIn* __thiscall Setting_SetValueB(char c);
+    SetCharAtOffset4_Class* __thiscall Setting_SetValueB(char c);
 };
-extern "C" void __cdecl FormHeapFreeAndLog_00401030(void*);
-struct FUN_004de3f0_Class
+extern "C" void __cdecl TESFile_FreeDecompressedBuffer(void*);
+struct Setting_View
 {
-    void __thiscall FUN_004de420();
-    void* __thiscall FUN_004de3f0(int flags);
+    void __thiscall DestroyINIPrefSetting();
+    void* __thiscall ScalarDeletingDestructor(int flags);
 };
-extern char DAT_011c77e8;
-extern void* DAT_011c7810;
-extern void* DAT_011c781c;
-struct FUN_00559450_Helper
+extern char g_bCustomSplatterEnabled;
+extern void* g_spSplatterRoot_011c7810;
+extern void* g_spCustomSplatterCamera;
+struct ImageSpaceManager_Helper
 {
     void* Modelloader_GetReferencedThis();
 };
-struct FUN_0066b0d0_Helper
+struct NiNode_Helper
 {
     void NiNode_RemoveAllChildren();
-    void FUN_0066b0d0(int);
+    void Reset_Class_0066b0d0(int);
 };
-void Object_ProcessEntries_004def20();
+void ClearScreenSplatterResources();
 void* __cdecl operator new(unsigned int uiSize);
 void __cdecl operator delete(void* pvMem);
 class C4DF040Object
@@ -1269,24 +1269,24 @@ float __cdecl C4DF040RandomFloat(float afMin, float afMax);
 bool __cdecl C4DF040RandomChance(float afPercentTrue);
 void __cdecl C4DF040UpdateProperties(C4DF040TriShape* apObject, int abFaceGenModel, int abSkipPreCache);
 C4DF040Node* __cdecl CreateDebrisNode(unsigned int ItemUpdateArray, float fWidthScale, float fHeightScale);
-extern double DAT_010229b8;
-extern double DAT_01012070;
-struct FUN_004dfec0_Class
+extern double kDouble_4p65661em10;
+extern double g_maxLen_01012070;
+struct BSRandom
 {
     unsigned int BSRandom_UnsignedInt();
     float BSRandom_FloatNeg1To1();
 };
-class FUN_004d4f10
+class NiTMapBase_DFALL_NiTMapItem_TESObject_bool_TESObject_bool
 {
   public:
-    virtual ~FUN_004d4f10();
+    virtual ~NiTMapBase_DFALL_NiTMapItem_TESObject_bool_TESObject_bool();
 
-    void FUN_00438af0();
+    void RemoveAll_00438af0();
 };
-class FUN_004d4eb0 : public FUN_004d4f10
+class NiTMap_TESObject_bool : public NiTMapBase_DFALL_NiTMapItem_TESObject_bool_TESObject_bool
 {
   public:
-    virtual ~FUN_004d4eb0();
+    virtual ~NiTMap_TESObject_bool();
 };
 struct SavedSettingValue
 {
@@ -1297,7 +1297,7 @@ void __cdecl MiscStatManager_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 class ListT
 {
   public:
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     void* Modelloader_GetReferencedThis();
     ListT* NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetNext(void**);
 };
@@ -1357,11 +1357,11 @@ class Owner
     ListT kList;
     void* GetByIndex(unsigned int idx);
 };
-struct FUN_004d91b0_Class
+struct NiTArray_char_NiTMallocInterface_char_View
 {
     virtual void v00();
     void* pData;
-    ~FUN_004d91b0_Class();
+    ~NiTArray_char_NiTMallocInterface_char_View();
 };
 struct DoorTeleportLoadData
 {
@@ -1370,68 +1370,68 @@ struct DoorTeleportLoadData
     float rotationX, rotationY, rotationZ;
     DoorTeleportLoadData();
 };
-struct FUN_008579e0_shell
+struct LoadGameDataOLD_Class
 {
     void TESSaveLoadGame_LoadGameDataOLD(void*, unsigned int);
 };
-extern FUN_008579e0_shell* g_TESSaveLoadGame;
+extern LoadGameDataOLD_Class* g_TESSaveLoadGame;
 struct DoorTeleportArray
 {
     unsigned char count;
     DoorTeleportLoadData* entries;
     void RagDollData_LoadGame();
 };
-extern int DAT_011c70e0;
-extern int DAT_011c70e4;
-extern bool DAT_011c70eb;
-extern int DAT_011c6fbc;
+extern int g_iRequestedScreenWidth;
+extern int g_iRequestedScreenHeight;
+extern bool g_bStretchDebugTextWidth;
+extern int g_hRenderWindow;
 struct OutT
 {
     int x;
     int y;
 };
-extern int(__stdcall* DAT_00fdf2ec)(int, int);
-extern int(__stdcall* DAT_00fdf2e8)(unsigned int, int);
-extern int(__stdcall* DAT_00fdf310)(OutT*, int, int);
-extern int(__stdcall* DAT_00fdf2a4)(unsigned int, int, int);
+extern int(__stdcall* g_pfnGetClassLong)(int, int);
+extern int(__stdcall* g_pfnGetWindowLong)(unsigned int, int);
+extern int(__stdcall* g_pfnAdjustWindowRect)(OutT*, int, int);
+extern int(__stdcall* g_pfnSetWindowPos)(unsigned int, int, int);
 unsigned int Renderer_GetNIRenderer();
-struct FUN_004dc540_shell
+struct NiTexturingProperty_Map
 {
     void NiTexturingProperty_Map_SetTexture(NiAVObject*);
 };
-extern BGSMoviePlayer* DAT_0126fac4;
+extern BGSMoviePlayer* reloadRuntime;
 extern BSAudio* g_osGlobals;
-struct FUN_00b7b930_Ctx
+struct BSShaderAccumulator_Ctx
 {
     void BSShaderAccumulator_ClearAllQueries();
 };
-FUN_00b7b930_Ctx* BSShaderManager_GetAccumulator();
+BSShaderAccumulator_Ctx* BSShaderManager_GetAccumulator();
 struct GO45
 {
-    void ProcessAndReturnValue_0045ce80(int);
-    int FUN_004503f0();
+    void SetValue_0045ce80(int);
+    int GetCellStandValue();
 };
-extern GlobalObject_004a4a40 g_011c73dc;
-extern GlobalObject_004a4a40 g_011c718c;
+extern ConstructRendererIntSetting_GlobalObject Renderer_iINIScreenWidth;
+extern ConstructRendererIntSetting_GlobalObject Renderer_iINIScreenHeight;
 struct S45a
 {
-    int FUN_004503f0(int, int, int);
+    int GetCellStandValue(int, int, int);
 };
 struct S45b
 {
-    int FUN_004503f0(int);
+    int GetCellStandValue(int);
 };
-class GlobalObject_00633c90
+class Init_GlobalObject_00633c90
 {
   public:
-    FUN_004dc540_shell* Modelloader_GetReferencedThis();
+    NiTexturingProperty_Map* Modelloader_GetReferencedThis();
 };
-extern GlobalObject_00633c90 g_011c73b4;
-struct FUN_00558310_node
+extern Init_GlobalObject_00633c90 g_spGRRenderer_011c73b4;
+struct BSSceneGraph_node
 {
     void BSSceneGraph_UpdateCameraFOV();
 };
-FUN_00558310_node* Main_GetWorldSceneGraph();
+BSSceneGraph_node* Main_GetWorldSceneGraph();
 class E73shell
 {
   public:
@@ -1450,25 +1450,25 @@ void BSTexturePalette_RemoveAll();
 void BSShaderManager_Reinitialize();
 void TESMain_CreateMenuRootNode();
 void CreateMenuRootNode3D();
-void FUN_007022c0();
+void RefreshInterfaceState_007022c0();
 void Interface_CreateMainMenu();
 void __cdecl CopyStringToGlobal(const char* src);
 void RecreateRenderDevice();
-extern bool DAT_011c70ed;
+extern bool g_bEyefinityActive;
 bool __cdecl is_bEyeFinity();
-extern float g_0118948c;
+extern float g_fDisplayWidth;
 float Get_1280();
-extern float DAT_01189498;
+extern float g_fCenterDisplayHeight;
 float __cdecl Get_720_();
-struct FUN_004dfe30_Class
+struct AddPointComponents_Class
 {
     float x;
     float y;
 
-    FUN_004dfe30_Class();
-    FUN_004dfe30_Class __thiscall AddPointComponents(const FUN_004dfe30_Class& kPt) const;
+    AddPointComponents_Class();
+    AddPointComponents_Class __thiscall AddPointComponents(const AddPointComponents_Class& kPt) const;
 };
-struct FUN_004d8610_StandIn
+struct GetSubValue_Class_004d8610
 {
     void* GetSubValue(int);
 };
@@ -1486,7 +1486,7 @@ class PropertyList
     PropertyValue& GetNext(void*& position);
 };
 
-namespace fnv_004d66d0 {
+namespace fnv_NiTreeCtrl_CreateTreeRecursive {
 class ViewerStrings
 {
   public:
@@ -1498,17 +1498,17 @@ class ViewerStrings
     const char*& GetAt(unsigned int index);
     void RemoveAll();
 };
-extern NiRTTI DAT_011f4a18;
-extern NiRTTI DAT_011f4a28;
-extern NiRTTI DAT_011f36ac;
-extern NiRTTI DAT_011f36bc;
-extern NiObject* DAT_011f36f4;
-extern NiObject* DAT_011f36f8;
+extern NiRTTI g_CameraNodeChildRTTI;
+extern NiRTTI NiLight_ms_RTTI;
+extern NiRTTI controllerType_011f36ac;
+extern NiRTTI resetControllerRTTI_011f36bc;
+extern NiObject* g_pCurrentTreeCtrl;
+extern NiObject* g_pPreviousTreeCtrl;
 bool NiObject_IsKindOf(const NiRTTI*, NiAVObject*);
 NiObject* NiObject_DynamicCast(const NiRTTI*, NiObject*);
 const char* PrepareScriptMessage(const char*, bool);
 int __cdecl sprintf_s(char*, unsigned int, const char*, ...);
-int __cdecl FUN_00406d50(char*, unsigned int, const char*);
+int __cdecl strcat_s_00406d50(char*, unsigned int, const char*);
 void BSstrncpy(char*, const char*, unsigned int);
 struct TreeItemFields
 {
@@ -1577,21 +1577,21 @@ void ObjectTree::NiTreeCtrl_CreateTreeRecursive(void* parent, NiAVObject* object
                         treeItem.parent = parent;
                         treeItem.item.data = object;
                         sprintf_s(label, 260, "%s \"%s\" (%.0f,%.0f,%.0f)", object->GetRTTI()->GetName(),
-                                  object->GetName().m_kHandle, object->GetTranslate_0043c490().x, object->GetTranslate_0043c490().y,
-                                  object->GetTranslate_0043c490().z);
+                                  object->GetName().m_kHandle, object->NiAVObject_GetTranslate().x, object->NiAVObject_GetTranslate().y,
+                                  object->NiAVObject_GetTranslate().z);
                         if (object->GetFloatAt64() != 1.0)
                         {
                             sprintf_s(scale, 260, " Scale %.1f", object->GetFloatAt64());
-                            FUN_00406d50(label, 260, scale);
+                            strcat_s_00406d50(label, 260, scale);
                         }
-                        if (object->GetAppCulled_00456610())
-                            FUN_00406d50(label, 260, " Culled");
+                        if (object->NiAVObject_GetAppCulled())
+                            strcat_s_00406d50(label, 260, " Culled");
                         treeItem.item.text = PrepareScriptMessage(label, false);
                         if (object->IsSceneNode())
                             treeItem.item.image = 3;
-                        else if (NiObject_IsKindOf(&DAT_011f4a18, object))
+                        else if (NiObject_IsKindOf(&g_CameraNodeChildRTTI, object))
                             treeItem.item.image = 1;
-                        else if (NiObject_IsKindOf(&DAT_011f4a28, object))
+                        else if (NiObject_IsKindOf(&NiLight_ms_RTTI, object))
                             treeItem.item.image = 2;
                         else
                             treeItem.item.image = 4;
@@ -1615,12 +1615,12 @@ void ObjectTree::NiTreeCtrl_CreateTreeRecursive(void* parent, NiAVObject* object
                         }
                         strings->RemoveAll();
                         hasPropertyControllers = false;
-                        if (!object->FUN_00430830().NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
+                        if (!object->GetAngleOnReference_00430830().NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
                         {
-                            void* position = object->FUN_00430830().GetHeadPos();
+                            void* position = object->GetAngleOnReference_00430830().GetHeadPos();
                             while (position)
                             {
-                                NiObjectNET* property = object->FUN_00430830().GetNext(position).Modelloader_GetReferencedThis();
+                                NiObjectNET* property = object->GetAngleOnReference_00430830().GetNext(position).Modelloader_GetReferencedThis();
                                 NiTimeController* propertyController = property->GetControllers();
                                 if (propertyController)
                                 {
@@ -1660,16 +1660,16 @@ void ObjectTree::NiTreeCtrl_CreateTreeRecursive(void* parent, NiAVObject* object
                                             SendMessageA(tree, 0x1100, 0, (LPARAM)&treeItem);
                                         }
                                         strings->RemoveAll();
-                                        typedController = NiObject_DynamicCast(&DAT_011f36ac, extra);
+                                        typedController = NiObject_DynamicCast(&controllerType_011f36ac, extra);
                                         if (typedController)
                                         {
-                                            DAT_011f36f8 = DAT_011f36f4;
-                                            DAT_011f36f4 = typedController;
+                                            g_pPreviousTreeCtrl = g_pCurrentTreeCtrl;
+                                            g_pCurrentTreeCtrl = typedController;
                                             PopulateObjectTree(treeItem.parent, typedController);
                                         }
                                         else
                                         {
-                                            NiObject* otherController = NiObject_DynamicCast(&DAT_011f36bc, extra);
+                                            NiObject* otherController = NiObject_DynamicCast(&resetControllerRTTI_011f36bc, extra);
                                             if (otherController)
                                                 AddBlendInterpTreeItems(treeItem.parent, otherController);
                                         }
@@ -1679,10 +1679,10 @@ void ObjectTree::NiTreeCtrl_CreateTreeRecursive(void* parent, NiAVObject* object
                             }
                             if (hasPropertyControllers)
                             {
-                                void* position = object->FUN_00430830().GetHeadPos();
+                                void* position = object->GetAngleOnReference_00430830().GetHeadPos();
                                 while (position)
                                 {
-                                    NiObjectNET* property = object->FUN_00430830().GetNext(position).Modelloader_GetReferencedThis();
+                                    NiObjectNET* property = object->GetAngleOnReference_00430830().GetNext(position).Modelloader_GetReferencedThis();
                                     NiTimeController* propertyController = property->GetControllers();
                                     while (propertyController)
                                     {
@@ -1709,17 +1709,17 @@ void ObjectTree::NiTreeCtrl_CreateTreeRecursive(void* parent, NiAVObject* object
                                                     SendMessageA(tree, 0x1100, 0, (LPARAM)&treeItem);
                                                 }
                                                 strings->RemoveAll();
-                                                typedController = NiObject_DynamicCast(&DAT_011f36ac, propertyController);
+                                                typedController = NiObject_DynamicCast(&controllerType_011f36ac, propertyController);
                                                 if (typedController)
                                                 {
-                                                    DAT_011f36f8 = DAT_011f36f4;
-                                                    DAT_011f36f4 = typedController;
+                                                    g_pPreviousTreeCtrl = g_pCurrentTreeCtrl;
+                                                    g_pCurrentTreeCtrl = typedController;
                                                     PopulateObjectTree(treeItem.parent, typedController);
                                                 }
                                                 else
                                                 {
                                                     NiObject* otherController =
-                                                        NiObject_DynamicCast(&DAT_011f36bc, propertyController);
+                                                        NiObject_DynamicCast(&resetControllerRTTI_011f36bc, propertyController);
                                                     if (otherController)
                                                         AddBlendInterpTreeItems(treeItem.parent, otherController);
                                                 }
@@ -1731,17 +1731,17 @@ void ObjectTree::NiTreeCtrl_CreateTreeRecursive(void* parent, NiAVObject* object
                             }
                         }
                         SendModifierMessages(parent, object);
-                        if (!object->FUN_00430830().NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
+                        if (!object->GetAngleOnReference_00430830().NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
                         {
                             treeItem.item.text = PrepareScriptMessage("Properties", false);
                             treeItem.item.image = 5;
                             treeItem.item.selectedImage = treeItem.item.image;
                             treeItem.parent = parent;
                             void* propertiesItem = (void*)SendMessageA(tree, 0x1100, 0, (LPARAM)&treeItem);
-                            void* position = object->FUN_00430830().GetHeadPos();
+                            void* position = object->GetAngleOnReference_00430830().GetHeadPos();
                             while (position)
                             {
-                                NiObjectNET* property = object->FUN_00430830().GetNext(position).Modelloader_GetReferencedThis();
+                                NiObjectNET* property = object->GetAngleOnReference_00430830().GetNext(position).Modelloader_GetReferencedThis();
                                 {
                                     unsigned int j;
                                     {
@@ -1791,9 +1791,9 @@ void ObjectTree::NiTreeCtrl_CreateTreeRecursive(void* parent, NiAVObject* object
                         if (object->IsSceneNode())
                         {
                             NiNode* node = (NiNode*)object;
-                            for (unsigned int j = 0; j < node->FUN_0043b480(); j++)
+                            for (unsigned int j = 0; j < node->GetArrayCount(); j++)
                             {
-                                NiAVObject* child = node->FUN_0043b4a0(j);
+                                NiAVObject* child = node->NiNode_GetAt(j);
                                 if (child)
                                     NiTreeCtrl_CreateTreeRecursive(parent, child);
                             }
@@ -1804,4 +1804,4 @@ void ObjectTree::NiTreeCtrl_CreateTreeRecursive(void* parent, NiAVObject* object
         }
     }
 }
-}  // namespace fnv_004d66d0
+}  // namespace fnv_NiTreeCtrl_CreateTreeRecursive

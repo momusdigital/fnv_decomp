@@ -11,7 +11,7 @@ public:
     CombatActionAttackRangedExplosive(COMBAT_ACTION aeType);
 
     void CombatActionAttackRanged_AddProcedureToController(CombatController* apCombatController, int aiActionValue);
-    float GetCost_0097b240(CombatController* apCombatController, int aiActionValue);
+    float CombatActionAttackRangedExplosive_GetCost(CombatController* apCombatController, int aiActionValue);
 
     static void __cdecl Execute(int, CombatAction*);
 };

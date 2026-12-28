@@ -10,8 +10,8 @@ extern "C"
     void* __cdecl hkMemoryRouter_getInstance(void);
     void __cdecl hkMemoryRouter_easyFree(void*, void*);
 }
-extern int DAT_0102e388;
-extern void* DAT_010ea5b4;
+extern int hkBaseObject_vtable;
+extern void* hkpMoppCodeGenerator_vtable;
 inline hkThreadMemory& GetMoppMemoryRouter()
 {
     return *static_cast<hkThreadMemory*>(hkMemoryRouter_getInstance());
@@ -43,14 +43,14 @@ struct SomeClass
     hkArray<unsigned __int64> buffer;
     void hkpMoppCodeGenerator_dtor();
 };
-// Resets the vtable, frees unk10 through the allocator if set, clears buffer, then sets the vtable to DAT_0102e388.
+// Resets the vtable, frees unk10 through the allocator if set, clears buffer, then sets the vtable to hkBaseObject_vtable.
 // @fnv 0x00e06650
 // src: XBOX_RETAIL_PDB 0x00e06650
 // pdb: hkpMoppCodeGenerator::~hkpMoppCodeGenerator | hkpMoppCodeGenerator.obj | retail, call graph (shared callers), high
 void SomeClass::hkpMoppCodeGenerator_dtor()
 {
     void* p = unk10;
-    vtable = &DAT_010ea5b4;
+    vtable = &hkpMoppCodeGenerator_vtable;
     if (p)
     {
         void* q = hkMemoryRouter_getInstance();
@@ -59,7 +59,7 @@ void SomeClass::hkpMoppCodeGenerator_dtor()
     void* s = hkMemoryRouter_getInstance();
     void* t = *(void**)((char*)s + 0x10);
     buffer._clearAndDeallocate(*static_cast<hkMemoryAllocator*>(t));
-    vtable = &DAT_0102e388;
+    vtable = &hkBaseObject_vtable;
 }
 
 char* __cdecl AllocateWithHeader(hkMemoryAllocator* alloc, int numBytes);
@@ -79,6 +79,7 @@ struct E06490Stack
 };
 
 // @fnv 0x00e06490
+// src: XBOX_RETAIL_PDB 0x00e06490
 // pdb: hkpMoppCodeGenerator::resize | hkpMoppCodeGenerator.obj | retail, call graph, high
 void E06490Stack::GrowBuffer()
 {
@@ -95,11 +96,11 @@ void E06490Stack::GrowBuffer()
 
 void* __cdecl hkAllocateE06(hkMemory* pkHeap, int iNumBytes) throw();
 
-class FUN_00e065f0 : public hkReferencedObject
+class hkpMoppCodeGenerator_View : public hkReferencedObject
 {
   public:
-    FUN_00e065f0(int size);
-    virtual ~FUN_00e065f0();
+    hkpMoppCodeGenerator_View(int size);
+    virtual ~hkpMoppCodeGenerator_View();
 
     int m_uiLogicalSize;
     int m_iUsed;
@@ -108,9 +109,10 @@ class FUN_00e065f0 : public hkReferencedObject
 };
 
 // @fnv 0x00e065f0
+// src: XBOX_RETAIL_PDB 0x00e065f0
 // pdb: hkpMoppCodeGenerator::hkpMoppCodeGenerator | hkpMoppCodeGenerator.obj | retail, call graph, high
 // pdb params: size
-FUN_00e065f0::FUN_00e065f0(int size)
+hkpMoppCodeGenerator_View::hkpMoppCodeGenerator_View(int size)
 {
     hkMemory* pkHeap = hkThreadMemory::GetMonitorStream()->m_pMemoryAllocator;
     m_pData = hkAllocateE06(pkHeap, size);
@@ -166,34 +168,34 @@ __forceinline void* __cdecl hkReferencedObject::operator new(std::size_t n)
 
 __forceinline void hkReferencedObject::operator delete(void*) {}
 
-struct S_00e064f0_Obj : hkReferencedObject
+struct hkpMoppCode : hkReferencedObject
 {
     int unk08, unk0C;
     __m128 m10;
     hkArray<char> m_aiIndexedValues;
     char m2c;
-    S_00e064f0_Obj() throw()
+    hkpMoppCode() throw()
     {
         m10 = _mm_setzero_ps();
         m2c = 2;
     }
-    virtual ~S_00e064f0_Obj() throw();
+    virtual ~hkpMoppCode() throw();
 };
 
-struct FUN_00e064f0_class
+struct hkpMoppCodeGenerator
 {
     int unk00, unk04, unk08, unk0C, unk10;
-    S_00e064f0_Obj* hkpMoppCodeGenerator_compileCode();
+    hkpMoppCode* hkpMoppCodeGenerator_compileCode();
 };
 
-// Allocates an S_00e064f0_Obj, copies unk0C bytes from unk08+(unk10-unk0C) into its array, frees unk10, clears unk10 and unk0C, and sets unk08 to the old count.
+// Allocates an hkpMoppCode, copies unk0C bytes from unk08+(unk10-unk0C) into its array, frees unk10, clears unk10 and unk0C, and sets unk08 to the old count.
 // @fnv 0x00e064f0
 // src: XBOX_RETAIL_PDB 0x00e064f0
 // pdb: hkpMoppCodeGenerator::compileCode | hkpMoppCodeGenerator.obj | retail, object-file gap fill, high
-S_00e064f0_Obj* FUN_00e064f0_class::hkpMoppCodeGenerator_compileCode()
+hkpMoppCode* hkpMoppCodeGenerator::hkpMoppCodeGenerator_compileCode()
 {
     int n = unk0C;
-    S_00e064f0_Obj* pNewObj = new S_00e064f0_Obj;
+    hkpMoppCode* pNewObj = new hkpMoppCode;
     pNewObj->m_aiIndexedValues.reserveExactly(n);
     pNewObj->m_aiIndexedValues.setSize(n);
     hkString_memCpy(pNewObj->m_aiIndexedValues.m_data, (char*)unk08 + (unk10 - unk0C), n);
@@ -205,18 +207,19 @@ S_00e064f0_Obj* FUN_00e064f0_class::hkpMoppCodeGenerator_compileCode()
     return pNewObj;
 }
 
-namespace fnv_00e066c0 {
+namespace fnv_ScalarDeletingDestructor {
 struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
     void hkpMoppCodeGenerator_dtor();
-    CpuObject* FUN_00e066c0(unsigned int flags);
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00e06650, then if the low bit of flags is set, invokes the global CpuAllocator with this and size, and returns this.
+// Calls hkpMoppCodeGenerator::~hkpMoppCodeGenerator, then if the low bit of flags is set, invokes the global CpuAllocator with this and size, and returns this.
 // @fnv 0x00e066c0
+// src: EXE 0x00e066c0
 // pdb: hkpMoppCodeGenerator::`scalar deleting destructor' | hkpMoppCodeGenerator.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00e066c0(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
     hkpMoppCodeGenerator_dtor();
     if (flags & 1)
@@ -226,4 +229,4 @@ CpuObject* CpuObject::FUN_00e066c0(unsigned int flags)
     }
     return this;
 }
-}  // namespace fnv_00e066c0
+}  // namespace fnv_ScalarDeletingDestructor

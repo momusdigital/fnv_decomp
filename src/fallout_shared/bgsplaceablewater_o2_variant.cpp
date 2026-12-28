@@ -5,30 +5,30 @@
 #include "bgsplaceablewater_decls.h"
 #include "bgsplaceablewater_types_BGSPlaceableWater.h"
 #include <malloc.h>
-struct FUN_004fc380_shell : public BGSPlaceableWater
+struct SetReflectsLand_Class : public BGSPlaceableWater
 {
     void BGSPlaceableWater_SetReflectsLand(bool);
 };
-struct FUN_004fc990_t
+struct BGSPlaceableWater_View
 {
     void __thiscall BGSPlaceableWater_SetFlag(int, bool);
 };
-struct FUN_004fc790_shell
+struct Reset_Class
 {
     unsigned short m0;
     unsigned int m4;
-    FUN_004fc790_shell* Reset();
+    Reset_Class* Reset();
 };
-struct FUN_004fc420_shell : public BGSPlaceableWater
+struct EnableUnderwaterFoggingPass_Class : public BGSPlaceableWater
 {
     void BGSPlaceableWater_SetUnderwaterFog(bool);
 };
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void __thiscall TESForm_CopyAllComponents(TESForm*);
 };
 void* __cdecl __memcpy(void*, const void*, unsigned int);
-struct FUN_004fc860_shell : public BGSPlaceableWater
+struct Copy_Class : public BGSPlaceableWater
 {
     void BGSPlaceableWater_Copy(TESForm* apCopy);
 };
@@ -37,7 +37,7 @@ struct FUN_004fc860_shell : public BGSPlaceableWater
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x30).
 struct PrimaryBase
 {
-    virtual void FUN_004fcbf0();
+    virtual void ForwardPlaceableWaterModelSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -53,14 +53,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_004fcbf0();
+    virtual void ForwardPlaceableWaterModelSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x004fcbf0
-    virtual void FUN_004fcbf0();
+// src: GUESS 0x004fcbf0 (confidence: low)
+    virtual void ForwardPlaceableWaterModelSlot4();
 };
 
 Derived::Derived()

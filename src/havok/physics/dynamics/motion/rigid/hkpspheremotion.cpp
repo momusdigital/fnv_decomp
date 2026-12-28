@@ -89,7 +89,7 @@ template <class T> inline T hkMax2(T x, T y)
 
 // Stores the reciprocal of the largest diagonal inertia component into m_kInertiaAndMassInv for the sphere motion.
 // @fnv 0x00d1e290
-// src: HAVOK_SRC 0x00d1e290
+// src: XBOX_DEBUG_PDB 0x00d1e290
 // pdb: hkpSphereMotion::setInertiaLocal | hkpSphereMotion.obj | debug, upstream name already matches, high
 // pdb params: inertia
 // pdb locals: assertBuf, ostr
@@ -181,16 +181,16 @@ void hkpSphereMotion::ComputeVelocityAndInverseVirtualMass(const hkVector4& kPos
     fInvVirtMassOut = m_inertiaAndMassInv(0) * kRel.lengthSquared3() + m_inertiaAndMassInv(3);
 }
 
-extern double DAT_010c9300;
-extern float DAT_0104da4c;
+extern double g_dD6C180Offset_010c9300;
+extern float LC_EPS;
 
-// Reads m_kInertiaAndMassInv.x (replaced by DAT_0104da4c if below DAT_010c9300) and writes a matrix at out with its reciprocal on the diagonal, zeros elsewhere.
+// Reads m_kInertiaAndMassInv.x (replaced by LC_EPS if below g_dD6C180Offset_010c9300) and writes a matrix at out with its reciprocal on the diagonal, zeros elsewhere.
 // @fnv 0x00d1e1d0
 // src: HAVOK_SRC 0x00d1e1d0
 void hkpSphereMotion::getInertiaLocal(int out)
 {
     hkReal x = m_inertiaAndMassInv.x;
-    hkReal y = (double)x < DAT_010c9300 ? DAT_0104da4c : x;
+    hkReal y = (double)x < g_dD6C180Offset_010c9300 ? LC_EPS : x;
     hkMatrix3* p0 = (hkMatrix3*)(*(volatile int*)&out);
     float* p = reinterpret_cast<float*>(p0);
     hkReal inv = 1.0f / y;
@@ -204,7 +204,7 @@ void hkpSphereMotion::getInertiaLocal(int out)
 
 // Writes a diagonal hkMatrix3 with m_kInertiaAndMassInv.x on the diagonal and zeros elsewhere into out.
 // @fnv 0x00d1e3d0
-// src: GUESS 0x00d1e390 (confidence: medium)
+// src: GUESS 0x00d1e3d0 (confidence: high)
 void hkpSphereMotion::GetDiagonalInverseInertia(hkMatrix3* out) const
 {
     float inverse = m_inertiaAndMassInv.x;

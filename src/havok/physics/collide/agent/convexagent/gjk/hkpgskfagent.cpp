@@ -16,16 +16,16 @@ inline void* __cdecl operator new(std::size_t, GskAgentStorage storage) { return
 inline hkpCollisionDispatcher::CollisionAgentFunctionTable::CollisionAgentFunctionTable() {}
 
 void __cdecl TestGsk();
-void __cdecl FUN_00dac450();
-void __cdecl Object_ProcessEntries_00daf8e0();
+void __cdecl staticGetClosestPoints();
+void __cdecl D41FD0StaticLinearCast_00daf8e0();
 
 // @fnv 0x00dacc70
 __declspec(noinline) void __cdecl hkpGskfAgent::InitAgentFunc(hkpCollisionDispatcher::CollisionAgentFunctionTable& f)
 {
     f.m_pCreateFunc = m_pVirtualFunction0;
     f.m_pQueryPenetrationsFunc = (hkpCollisionDispatcher::GetPenetrationsFunc)TestGsk;
-    f.m_pGetPenetrationsFunc = (hkpCollisionDispatcher::GetClosestPointsFunc)FUN_00dac450;
-    f.m_pLinearCastFunc = (hkpCollisionDispatcher::LinearCastFunc)Object_ProcessEntries_00daf8e0;
+    f.m_pGetPenetrationsFunc = (hkpCollisionDispatcher::GetClosestPointsFunc)staticGetClosestPoints;
+    f.m_pLinearCastFunc = (hkpCollisionDispatcher::LinearCastFunc)D41FD0StaticLinearCast_00daf8e0;
     f.m_bIsFlipped = false;
     f.m_bIsPredictive = false;
 }
@@ -33,6 +33,7 @@ __declspec(noinline) void __cdecl hkpGskfAgent::InitAgentFunc(hkpCollisionDispat
 void __cdecl hkGskManifold_cleanup(void*, void*, void*);
 
 // @fnv 0x00dacaf0
+// src: XBOX_RETAIL_PDB 0x00dacaf0
 // pdb: hkpGskfAgent::cleanup | hkpGskfAgent.obj | retail, upstream name already matches, high
 // pdb params: constraintOwner
 void hkpGskfAgent::cleanup(hkpConstraintOwner& constraintOwner)
@@ -44,6 +45,7 @@ void hkpGskfAgent::cleanup(hkpConstraintOwner& constraintOwner)
 void __cdecl _hkGskManifold_removePoint(void*, int);
 
 // @fnv 0x00dacb20
+// src: GUESS 0x00dacb20 (confidence: high)
 void hkpGskfAgent::removePoint(hkContactPointId id)
 {
     int count = m_kContactManifold.m_usNumContactPoints;
@@ -81,6 +83,7 @@ void hkpGskfAgent::CommitPotentialContactPoint(hkContactPointId value)
 }
 
 // @fnv 0x00dacbd0
+// src: XBOX_RETAIL_PDB 0x00dacbd0
 // pdb: hkpGskfAgent::hkpGskfAgent | hkpGskfAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, mgr
 __declspec(noinline) hkpGskfAgent::hkpGskfAgent(const hkpCdBody& bodyA, const hkpCdBody& bodyB, hkpContactMgr* mgr) : hkpGskBaseAgent(bodyA, bodyB, mgr)

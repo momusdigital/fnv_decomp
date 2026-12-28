@@ -29,7 +29,7 @@ struct SpawnSource
     int unk00, unk04, unk08, unk0C;
     float m_fVectorY, m_fVectorZ, m_fScalarPart, m_fVectorX;
 };
-extern float DAT_010c72bc;
+extern float g_fConvexRadiusCCD_010c72bc;
 struct SpawnedRefObject
 {
     void* m_pVtbl;
@@ -42,12 +42,9 @@ struct SpawnedRefObject
         b->m_usMemSizeAndFlags = (unsigned short)n;
         return b;
     }
-    static void operator delete(void* p, unsigned int n)
-    {
-        hkMemoryRouter::getInstance().m_heap->blockFree(p, n);
-    }
+    static void operator delete(void* p);
     SpawnedRefObject(const hkVector4&, float);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct SpawnOwner
 {
@@ -99,22 +96,22 @@ struct SpawnOwner
     virtual void v45();
     virtual void v46();
     virtual void v47(SpawnSource*);
-    void bhkBoxShape_Init_00ca0190(SpawnSource*);
+    void bhkBoxShape_Init(SpawnSource*);
 };
 // @fnv 0x00ca0190
-// src: XBOX_PDB 0x00ca0190
+// src: XBOX_RETAIL_PDB 0x00ca0190
 // pdb: bhkBoxShape::Init | bhkBoxShape.obj | retail, vtable slot, high
 // pdb params: arExt
 // pdb locals: ci
-void SpawnOwner::bhkBoxShape_Init_00ca0190(SpawnSource* arInfo)
+void SpawnOwner::bhkBoxShape_Init(SpawnSource* arInfo)
 {
     ThreadStateGuard kGuard;
     // Keep the SIMD temporary: VC9 /GS omits the original cookie for a shared hkVector4 temporary.
     SpawnedRefObject* pObject = new SpawnedRefObject(
         reinterpret_cast<const hkVector4&>(static_cast<const __m128&>(
             _mm_setr_ps(arInfo->m_fVectorY, arInfo->m_fVectorZ, arInfo->m_fScalarPart, arInfo->m_fVectorX))),
-        DAT_010c72bc);
+        g_fConvexRadiusCCD_010c72bc);
     v35(pObject);
-    pObject->FUN_00c905b0();
+    pObject->hkReferencedObject_removeReference();
     v47(arInfo);
 }

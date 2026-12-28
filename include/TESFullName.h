@@ -40,8 +40,8 @@ public:
     void* GetFullNameString();
     unsigned int GetModelLength() const;
     int GetLength() const;
-    void Save_00487010();
-    void FUN_00402d00();
+    void SaveName_00487010();
+    void TESFullName_Class();
 
     BSStringT<char> m_kName;
 };

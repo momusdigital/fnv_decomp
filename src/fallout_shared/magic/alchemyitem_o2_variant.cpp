@@ -3,12 +3,12 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 
 
-// sub ecx,0x30; jmp FUN_004029b0
+// sub ecx,0x30; jmp IsAutoCalc
 // MSVC adjustor thunk: a derived class overrides a virtual declared by two bases;
 // the secondary-base vtable entry is a thunk that moves 'this' back by the primary base size.
 struct PrimaryBase
 {
-    virtual void FUN_00403a50();
+    virtual void ForwardAlchemyMagicItemSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -24,14 +24,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00403a50();
+    virtual void ForwardAlchemyMagicItemSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00403a50
-    virtual void FUN_00403a50();
+// src: GUESS 0x00403a50 (confidence: low)
+    virtual void ForwardAlchemyMagicItemSlot4();
 };
 
 Derived::Derived()
@@ -41,7 +42,7 @@ Derived::Derived()
 // bases declare, so the secondary base's vtable gets a thunk that moves `this` back by the primary base size (0x4c).
 struct AdjustPrimaryBase
 {
-    virtual void AdjustThisAndForward_00403a60();
+    virtual void ForwardAlchemyModelSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -64,7 +65,7 @@ struct AdjustPrimaryBase
 
 struct AdjustSecondaryBase
 {
-    virtual void AdjustThisAndForward_00403a60();
+    virtual void ForwardAlchemyModelSlot4();
 };
 
 struct AdjustDerived : AdjustPrimaryBase, AdjustSecondaryBase
@@ -72,7 +73,7 @@ struct AdjustDerived : AdjustPrimaryBase, AdjustSecondaryBase
     AdjustDerived();
 // @fnv 0x00403a60
 // src: GUESS 0x00403a60 (confidence: low)
-    virtual void AdjustThisAndForward_00403a60();
+    virtual void ForwardAlchemyModelSlot4();
 };
 
 AdjustDerived::AdjustDerived()

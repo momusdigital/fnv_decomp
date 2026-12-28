@@ -5,7 +5,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #include <xmmintrin.h>
-__declspec(align(16)) struct FUN_00dd4a50_cls
+__declspec(align(16)) struct CopyQueryState_Class
 {
     __m128 m_v00;
     unsigned int m_i10;
@@ -16,13 +16,13 @@ __declspec(align(16)) struct FUN_00dd4a50_cls
     unsigned int m_i30;
     unsigned int m_i34;
 
-    FUN_00dd4a50_cls* InitializeFields_00dd4a50(const FUN_00dd4a50_cls* src);
+    CopyQueryState_Class* CopyQueryState(const CopyQueryState_Class* src);
 };
 
 // Copies m_v00, m_i10, m_v20, m_i30 and m_i34 from src into this and returns this.
 // @fnv 0x00dd4a50
-// src: GUESS 0x00dd4a50 (confidence: low)
-FUN_00dd4a50_cls* FUN_00dd4a50_cls::InitializeFields_00dd4a50(const FUN_00dd4a50_cls* src)
+// src: GUESS 0x00dd4a50 (confidence: medium)
+CopyQueryState_Class* CopyQueryState_Class::CopyQueryState(const CopyQueryState_Class* src)
 {
     m_v00 = src->m_v00;
     m_i10 = src->m_i10;
@@ -32,26 +32,26 @@ FUN_00dd4a50_cls* FUN_00dd4a50_cls::InitializeFields_00dd4a50(const FUN_00dd4a50
     return this;
 }
 
-struct S00dd4a90_Vector
+struct CopyRotationsAndExtraVector_Vector
 {
-    S00dd4a90_Vector& operator=(const S00dd4a90_Vector& v) { m_vComponents = v.m_vComponents; return *this; }
+    CopyRotationsAndExtraVector_Vector& operator=(const CopyRotationsAndExtraVector_Vector& v) { m_vComponents = v.m_vComponents; return *this; }
     __m128 m_vComponents;
 };
 
-struct S00dd4a90_Vec4
+struct CopyRotationsAndExtraVector_Vec4
 {
     float x, y, z, w;
 };
 
-struct S00dd4a90_Rotation
+struct CopyRotationsAndExtraVector_Rotation
 {
-    S00dd4a90_Vector m_cols[3];
+    CopyRotationsAndExtraVector_Vector m_cols[3];
 };
 
 struct RayBundleCopy
 {
-    S00dd4a90_Rotation m_kLocalRotations[2];
-    S00dd4a90_Vec4 m_extra;
+    CopyRotationsAndExtraVector_Rotation m_kLocalRotations[2];
+    CopyRotationsAndExtraVector_Vec4 m_extra;
     RayBundleCopy& CopyRotationsAndExtraVector(const RayBundleCopy& rhs);
 };
 

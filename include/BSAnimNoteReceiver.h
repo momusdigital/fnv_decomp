@@ -9,8 +9,8 @@ public:
     virtual ~BSAnimNoteReceiver();
     virtual void vf01();
 
-    void __thiscall FUN_004b0480();
-    void* __thiscall FUN_004b0580(unsigned int flags);
+    void __thiscall DestroyAndFreeElements();
+    void* __thiscall IBSAnimNoteReceiver_ScalarDeletingDestructor(unsigned int flags);
     void __thiscall DispatchNoteToReceivers(void* apNote);
 
     void* unk04;

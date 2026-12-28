@@ -2,6 +2,7 @@
 
 #include "simplebillboard_decls.h"
 // @fnv 0x00b27080
+// src: XBOX_RETAIL_PDB 0x00b27080
 // pdb: CSimpleBillboard::ComputeUnitBillboard | SimpleBillboard.obj | retail, call graph, medium
 // pdb params: pCameraDir
 // pdb locals: cTrans, cAdjustedDirection, fAzimuth
@@ -27,7 +28,7 @@ void SimpleBillboard::CalculateBillboardTransform(const float* afPosition)
     frame.cCamera.x = afPosition[0];
     frame.cCamera.y = afPosition[1];
     frame.cCamera.z = afPosition[2];
-    frame.fAngleDifference = atan2(frame.cCamera[1], frame.cCamera[0]) * DAT_010a4d90;
+    frame.fAngleDifference = atan2(frame.cCamera[1], frame.cCamera[0]) * kDouble_57p2958;
     static CVec3 c0(0.0f, 0.5f, 1.0f);
     static CVec3 c1(0.0f, -0.5f, 1.0f);
     static CVec3 c2(0.0f, -0.5f, 0.0f);
@@ -47,9 +48,9 @@ void SimpleBillboard::CalculateBillboardTransform(const float* afPosition)
     frame.cRot.m_fComponents[2][1] = 0.0f;
     frame.cRot.m_fComponents[2][2] = 1.0f;
     frame.cRot.CRotTransform_RotateY(frame.fAngleDifference);
-    DAT_011f8d08 = corners[0] * frame.cRot;
-    DAT_011f8d14 = corners[1] * frame.cRot;
-    DAT_011f8d20 = corners[2] * frame.cRot;
-    DAT_011f8d2c = corners[3] * frame.cRot;
+    g_akBasisC780 = corners[0] * frame.cRot;
+    g_kBillboardCorner1 = corners[1] * frame.cRot;
+    g_kBillboardCorner2 = corners[2] * frame.cRot;
+    g_kBillboardCorner3 = corners[3] * frame.cRot;
     ReserveBillboardWorkspace();
 }

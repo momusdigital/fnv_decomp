@@ -6,7 +6,7 @@
 
 struct PrimaryBase
 {
-    virtual void FUN_005fbf90();
+    virtual void ForwardActorBaseAIFormSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -46,23 +46,24 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_005fbf90();
+    virtual void ForwardActorBaseAIFormSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x005fbf90
-    virtual void FUN_005fbf90();
+// src: GUESS 0x005fbf90 (confidence: low)
+    virtual void ForwardActorBaseAIFormSlot4();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_005fbfc0 {
+namespace fnv_ForwardActorBaseAIFormSlot6 {
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_005fbfc0();
+    virtual void ForwardActorBaseAIFormSlot6();
     int unk04;
     int unk08;
     int unk0C;
@@ -102,7 +103,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_005fbfc0();
+    virtual void ForwardActorBaseAIFormSlot6();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -110,17 +111,17 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x005fbfc0
 // src: GUESS 0x005fbfc0 (confidence: low)
-    virtual void AdjustThisAndForward_005fbfc0();
+    virtual void ForwardActorBaseAIFormSlot6();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_005fbfc0
+}  // namespace fnv_ForwardActorBaseAIFormSlot6
 
-namespace fnv_005fc000 {
+namespace fnv_ForwardActorBaseAIFormSlot5 {
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_005fc000();
+    virtual void ForwardActorBaseAIFormSlot5();
     int unk04;
     int unk08;
     int unk0C;
@@ -160,7 +161,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_005fc000();
+    virtual void ForwardActorBaseAIFormSlot5();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -168,9 +169,9 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x005fc000
 // src: GUESS 0x005fc000 (confidence: low)
-    virtual void AdjustThisAndForward_005fc000();
+    virtual void ForwardActorBaseAIFormSlot5();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_005fc000
+}  // namespace fnv_ForwardActorBaseAIFormSlot5

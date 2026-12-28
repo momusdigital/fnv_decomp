@@ -4,7 +4,7 @@
 // src/havok/physics/utilities/visualdebugger/viewer/dynamics/constraint/drawer/hkpwheeldrawer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/constraint/drawer/hkpwheeldrawer.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00de71d0 FUN_00de71d0: retain this LocalM128 view; the CRT type changes the matched code.
+// Exe 0x00de71d0 DrawWheelConstraint: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct
@@ -42,7 +42,7 @@ struct Sub
 };
 struct Ops
 {
-    void setTransformedPos_00c7f640(const Matrix* p, const LocalM128* q);
+    void SetTransformedPoint_00c7f640(const Matrix* p, const LocalM128* q);
     void hkVector4_setRotatedDir(const LocalM128* quat, const LocalM128* direction);
 };
 struct Ex
@@ -85,7 +85,7 @@ struct DrawObject
     LocalM128 unka0;
     LocalM128 unkb0;
     LocalM128 mc0;
-    void ComputeValues_00de71d0(Input* a, Dbg* dbg, int p3, int p4);
+    void DrawWheelConstraint(Input* a, Dbg* dbg, int p3, int p4);
 };
 
 static inline LocalM128 bc(const float& s)
@@ -95,8 +95,8 @@ static inline LocalM128 bc(const float& s)
 }
 
 // @fnv 0x00de71d0
-// src: GUESS 0x00de71d0 (confidence: low)
-void DrawObject::ComputeValues_00de71d0(Input* a, Dbg* dbg, int p3, int p4)
+// src: GUESS 0x00de71d0 (confidence: high)
+void DrawObject::DrawWheelConstraint(Input* a, Dbg* dbg, int p3, int p4)
 {
     Body* b = a->body;
     Matrix t0, t1;
@@ -104,8 +104,8 @@ void DrawObject::ComputeValues_00de71d0(Input* a, Dbg* dbg, int p3, int p4)
 
     ((Sub*)&mc0)->hkpPrimitiveDrawer_setDisplayHandler(dbg);
     ((Ex*)this)->hkpConstraintDrawer_updateCommonParameters(a, &t0, &t1);
-    ((Ops*)&m50)->setTransformedPos_00c7f640(&t0, &b->v90);
-    ((Ops*)&m40)->setTransformedPos_00c7f640(&t1, &b->v50);
+    ((Ops*)&m50)->SetTransformedPoint_00c7f640(&t0, &b->v90);
+    ((Ops*)&m40)->SetTransformedPoint_00c7f640(&t1, &b->v50);
     ((Ex*)this)->hkpConstraintDrawer_drawBodyFrames(p3, p4);
     ((Ex*)this)->hkpConstraintDrawer_drawPivots(p3, p4);
     dbg->Line(&m40, &m50, 0xffff0000, p3, p4);

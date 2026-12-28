@@ -3,7 +3,7 @@
 
 extern "C" int __cdecl _fclose(void*);
 
-struct FUN_00d2be50
+struct Close_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -13,7 +13,7 @@ struct FUN_00d2be50
 };
 
 // @fnv 0x00d2be50
-void FUN_00d2be50::Close()
+void Close_Class::Close()
 {
     if (m_8 && m_iThirdValue)
         _fclose(m_8);

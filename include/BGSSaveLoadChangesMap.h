@@ -18,7 +18,7 @@ public:
     void Initialize(unsigned int hashSize);
     void NiTPointerMap_unsigned_int_BGSFormChanges_NiTPointerMap(unsigned int hashSize);
     FormChangeRecord* GetChanges(unsigned int formID);
-    FormChangeRecord* FUN_009a4250(unsigned int formID);
+    FormChangeRecord* BGSSaveLoadChangesMap_GetChanges(unsigned int formID);
     bool CheckChangeFlags(unsigned int aiFormID, FormChangeMask aiChangeFlags);
     void AddChangeFlags(unsigned int aiFormID, FormChangeMask aiChangeFlags);
     void SetChangeFlags(unsigned int aiFormID, FormChangeMask aiChangeFlags);
@@ -28,6 +28,6 @@ public:
     bool RemoveAt(unsigned int formID);
     void SetAt(unsigned int formID, FormChangeRecord* changes);
     void Clear();
-    void FUN_00845c00();
+    void NiTPointerMap_unsigned_int_BGSFormChanges();
     void Deallocate(void* block);
 };

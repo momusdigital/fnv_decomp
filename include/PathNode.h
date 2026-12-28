@@ -12,7 +12,7 @@ public:
     int edge;
 
     PathNode(const PathNode*);
-    void FUN_005ae3d0(char* const& value);
+    void AddHead_005ae3d0(char* const& value);
     PathQuery* PathingSolution_GetLastVirtualNode();
     float GetHeuristic();
 };

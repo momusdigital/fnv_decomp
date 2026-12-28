@@ -10,5 +10,5 @@ public:
     virtual ~TESKey();
 
     void* Destroy(unsigned int flags);
-    void FUN_0050a6a0();
+    void TESKey_Destruct();
 };

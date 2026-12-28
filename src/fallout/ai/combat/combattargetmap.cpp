@@ -19,7 +19,7 @@ public:
     ~CombatThreatRecord_combattargetmap();
     bool IsXLessThan(float);
     void LoadGame(BGSLoadGameBuffer*);
-    void __thiscall SetVtableAndProcessState_009a5e50();
+    void __thiscall NiTMapBase_DFALL_NiTMapItem_unsigned_int_CombatThreat_unsigned_int_CombatThreat_Destruct();
 };
 #include "../../../../include/DummyPointerMap.h"
 #include "../../../../include/GO.h"
@@ -51,7 +51,7 @@ void CombatTargetMap::CombatThreatMap_UpdateThreats()
     }
 }
 
-struct _Node_006f99e0
+struct ImpactImpactMap_NewItem_Node
 {
     int a, b, c;
 };
@@ -60,25 +60,26 @@ struct _Node_006f99e0
 // src: COMMUNITY 0x006f99e0
 void* __fastcall ImpactImpactMap_NewItem(void* _this)
 {
-    return new _Node_006f99e0;
+    return new ImpactImpactMap_NewItem_Node;
 }
 
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_009a3ec0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the destructor, then frees this object when flags has bit 0 set, and returns this.
 // @fnv 0x009a3ec0
+// src: EXE 0x009a3ec0
 // pdb: CombatTargetMap::`scalar deleting destructor' | CombatTargetMap.obj | retail, vtable slot, high
-void* DelStandIn::FUN_009a3ec0(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -86,81 +87,84 @@ void* DelStandIn::FUN_009a3ec0(unsigned int flags)
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_009a3fb0_shell
+struct DeleteCombatTargetData_Class
 {
-    void FUN_009a3db0();
-    void* FUN_009a3fb0(unsigned int);
+    void DestroyAndDetachAttachedObject();
+    void* DeleteCombatTargetData(unsigned int);
 };
-// Calls FUN_009a3db0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls DestroyAndDetachAttachedObject, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x009a3fb0
+// src: GUESS 0x009a3fb0 (confidence: medium)
 // pdb: CombatTargetData::`scalar deleting destructor' | CombatTargetMap.obj | debug, object-file gap fill, medium
-void* FUN_009a3fb0_shell::FUN_009a3fb0(unsigned int flags)
+void* DeleteCombatTargetData_Class::DeleteCombatTargetData(unsigned int flags)
 {
-    FUN_009a3db0();
+    DestroyAndDetachAttachedObject();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_009a42f0
+struct ConstructActorArray_Class
 {
     int _pad[4];
-    FUN_009a42f0(int, int);
-    ~FUN_009a42f0();
+    ConstructActorArray_Class(int, int);
+    ~ConstructActorArray_Class();
 };
-struct FUN_009a40c0 : FUN_009a42f0
+struct CombatTargetData_View : ConstructActorArray_Class
 {
     GO m;
-    FUN_009a40c0();
+    CombatTargetData_View();
 };
-// Initializes the FUN_009a42f0 base with (5, 0) and constructs member m with 0.
+// Initializes the ConstructActorArray_Class base with (5, 0) and constructs member m with 0.
 // @fnv 0x009a40c0
+// src: XBOX_DEBUG_PDB 0x009a40c0
 // pdb: CombatTargetData::CombatTargetData | CombatTargetMap.obj | debug, call graph, medium
-FUN_009a40c0::FUN_009a40c0() : FUN_009a42f0(5, 0), m(0)
+CombatTargetData_View::CombatTargetData_View() : ConstructActorArray_Class(5, 0), m(0)
 {}
 
-namespace fnv_009a3fe0 {
+namespace fnv_AddTargetAttacker {
 void* __cdecl operator new(unsigned int);
 
-// Unit-local view of BSSimpleArray for 0x009a3fe0 (namespace fnv_009a3fe0): built on the shared BSSimpleArray, that code does not compile or does not match.
-template <typename T, int N> struct BSSimpleArray_009a3fe0
+// Unit-local view of BSSimpleArray for 0x009a3fe0 (namespace fnv_AddTargetAttacker): built on the shared BSSimpleArray, that code does not compile or does not match.
+template <typename T, int N> struct CombatTargetMap_BSSimpleArray
 {
     unsigned int Add(T&);
 };
 
-struct FUN_009a40c0 : BSSimpleArray_009a3fe0<void*, 1024>
+struct CombatTargetData_View : CombatTargetMap_BSSimpleArray<void*, 1024>
 {
     char pad[0x14];
-    FUN_009a40c0();
+    CombatTargetData_View();
 };
 
-struct FUN_009a3fe0_struct : DummyPointerMap
+struct CombatTargetMap_struct : DummyPointerMap
 {
     void AddAttackerToTarget(void* apTarget, void* apAttacker);
 };
 
-extern const char str_0108e208[];
+extern const char str_DFallout3PlatformsCommonCodeFallout_0108e208[];
 
 // Looks up or creates a per-target data array and adds the attacker pointer to it.
 // @fnv 0x009a3fe0
+// src: XBOX_DEBUG_PDB 0x009a3fe0
 // pdb: CombatTargetMap::AddTargetAttacker | CombatTargetMap.obj | debug, unique string literal, high
 // pdb params: apTarget, apAttacker
 // pdb locals: ptargetData, tempMemContext
-void FUN_009a3fe0_struct::AddAttackerToTarget(void* apTarget, void* apAttacker)
+void CombatTargetMap_struct::AddAttackerToTarget(void* apTarget, void* apAttacker)
 {
-    FUN_009a40c0* ptargetData;
-    AutoMemHelper tempMemContext(0x2b, true, str_0108e208, 0x7c);
+    CombatTargetData_View* ptargetData;
+    AutoMemHelper tempMemContext(0x2b, true, str_DFallout3PlatformsCommonCodeFallout_0108e208, 0x7c);
     ptargetData = 0;
     if (!GetAt((unsigned int)apTarget, (unsigned int&)ptargetData))
     {
-        ptargetData = new FUN_009a40c0;
+        ptargetData = new CombatTargetData_View;
         SetAt((unsigned int)apTarget, (unsigned int)ptargetData);
     }
     ptargetData->Add(apAttacker);
 }
-}  // namespace fnv_009a3fe0
+}  // namespace fnv_AddTargetAttacker
 
-extern void* DAT_0108e1e8;
+extern void* CombatTargetMap_vtable;
 
 struct ActorCombatTargetData;
 
@@ -169,22 +173,23 @@ struct MyMap
     void RemoveAll();
 };
 
-struct FUN_009a4420
+struct NiTMap_Actor_CombatTargetData
 {
     virtual void dummy();
-    ~FUN_009a4420();
+    ~NiTMap_Actor_CombatTargetData();
 };
 
-struct FUN_009a3ef0 : public FUN_009a4420
+struct CombatTargetMap_View : public NiTMap_Actor_CombatTargetData
 {
-    ~FUN_009a3ef0();
+    ~CombatTargetMap_View();
 };
 
-// Destructor that iterates the map, calls FUN_009a3fb0 on each BGSReconstructFormsInFileMap value, then calls RemoveAll.
+// Destructor that iterates the map, calls DeleteCombatTargetData on each BGSReconstructFormsInFileMap value, then calls RemoveAll.
 // @fnv 0x009a3ef0
+// src: XBOX_DEBUG_PDB 0x009a3ef0
 // pdb: CombatTargetMap::~CombatTargetMap | CombatTargetMap.obj | debug, object-file gap fill, medium
 // pdb locals: it, ptargetData, ptarget
-FUN_009a3ef0::~FUN_009a3ef0()
+CombatTargetMap_View::~CombatTargetMap_View()
 {
     void* it = ((BGSReconstructFormsInAllFilesMap*)this)->GetFirstPos();
     while (it)
@@ -196,7 +201,7 @@ FUN_009a3ef0::~FUN_009a3ef0()
         {
             ActorCombatTargetData* t1 = ptargetData;
             ActorCombatTargetData* t2 = t1;
-            t2 ? ((FUN_009a3fb0_shell*)t2)->FUN_009a3fb0(1) : 0;
+            t2 ? ((DeleteCombatTargetData_Class*)t2)->DeleteCombatTargetData(1) : 0;
         }
     }
     ((MyMap*)this)->RemoveAll();

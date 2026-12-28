@@ -20,6 +20,7 @@
 #include "../../include/TESFile.h"
 
 // @fnv 0x00506510
+// src: XBOX_RETAIL_PDB 0x00506510
 // pdb: EffectShaderData::Initialize | TESEffectShader.obj | retail, upstream name already matches, high
 void EffectShaderData::Initialize()
 {
@@ -98,6 +99,7 @@ void EffectShaderData::Initialize()
 }
 
 // @fnv 0x00505db0
+// src: XBOX_DEBUG_PDB 0x00505db0
 // pdb: TESEffectShader::InitializeData | TESEffectShader.obj | debug, object-file gap fill, medium
 void TESEffectShader::ResetFormData()
 {
@@ -105,6 +107,7 @@ void TESEffectShader::ResetFormData()
 }
 
 // @fnv 0x00505dd0
+// src: XBOX_RETAIL_PDB 0x00505dd0
 // pdb: TESEffectShader::InitItem | TESEffectShader.obj | retail, upstream name already matches, high
 // pdb locals: itempInt
 void TESEffectShader::InitItem()
@@ -123,6 +126,7 @@ void TESEffectShader::InitItem()
 extern "C" void* __cdecl _alloca(size_t size);
 
 // @fnv 0x00505e70
+// src: XBOX_RETAIL_PDB 0x00505e70
 // pdb: TESEffectShader::Load | TESEffectShader.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: echunkid, formid, pMessage
@@ -176,21 +180,22 @@ bool TESEffectShader::Load(TESFile* apFile)
 }
 
 // @fnv 0x00507040
-// src: XBOX_PDB 0x00507040
+// src: XBOX_DEBUG_PDB 0x00507040
 // pdb: TESEffectShader::IsFlagSet | TESEffectShader.obj | debug, call graph (shared callers), high
 // pdb params: aeFlag
-bool TESEffectShader::IsFlagSet_00507040(unsigned int aeFlag)
+bool TESEffectShader::IsFlagSet(unsigned int aeFlag)
 {
     return *(unsigned char*)GetData() & aeFlag;
 }
 
-struct FUN_005050b0 : TESForm
+struct TESCombatStyle_View : TESForm
 {
-    ~FUN_005050b0();
+    ~TESCombatStyle_View();
 };
 // @fnv 0x005050b0
+// src: XBOX_DEBUG_PDB 0x005050b0
 // pdb: TESCombatStyle::~TESCombatStyle | TESCombatStyle.obj | debug, object-file gap fill, medium
-FUN_005050b0::~FUN_005050b0()
+TESCombatStyle_View::~TESCombatStyle_View()
 {}
 
 // @fnv 0x00506370
@@ -214,7 +219,7 @@ TESTexture* TESEffectShader::GetFieldAt164()
 extern "C" void __cdecl ParticleShader_Stop(NiAVObject*, ParticleShaderProperty*);
 
 // @fnv 0x00507810
-// src: COMMUNITY 0x00507810
+// src: XBOX_DEBUG_PDB 0x00507810
 // pdb: TESEffectShader::StopParticleShader | TESEffectShader.obj | debug, upstream name already matches, high
 // pdb params: apTargetObject, apProp
 void TESEffectShader::StopParticleShader(NiAVObject* apTargetObject, ParticleShaderProperty* apProp)
@@ -245,14 +250,14 @@ class ParticleShaderProperty
     void ParticleShaderProperty_SetLifetimeVar(float);
     void SkyShaderProperty_SetBlendValue(float);
     void bhkCharacterControllerCinfo_SetAcrobatics(float);
-    void FUN_006e29d0(float);
+    void SetGoalZDelta(float);
     void SetData(NiPoint3);
     void ParticleShaderProperty_SetAcceleration(NiPoint3);
     void LowProcess_SetDeathTime(float);
     void bhkCharacterControllerCinfo_SetScale(float);
     void PathingRequestClosePoint_SetMinDistance(float);
-    void SetMaxDistance_006e5ee0(float);
-    void FUN_00507780(float);
+    void SetFadeAmount(float);
+    void SetBoltsRadiusStrength_Class(float);
     void SetBoltSmallWidth(float);
     void BoltShaderProperty_SetSegmentVariance(float);
     void SetPoint(Color);
@@ -261,12 +266,12 @@ class ParticleShaderProperty
     void PathingRequestCoveredMove_SetAttackerHeight(float);
     void PathingRequestCoveredMove_SetAttackerSneakHeight(float);
     void PathingRequestCoveredMove_SetAttackerHealth(float);
-    void SetFieldAtOffsetF4_005076e0(float);
+    void SetFieldAtOffsetF4(float);
     void NiCamera_SetMinNearPlaneDist(float);
     void NiCamera_SetMaxFarNearRatio(float);
-    void SetFieldAtOffset100_00507720(float);
+    void SetFieldAtOffset100(float);
     void PathingRequestCoveredMove_SetCombatCoverSearchInfo(int);
-    void FUN_00505e50(int);
+    void SetCurrentIdle(int);
     void ParticleShaderProperty_SetBlendOp(int);
     void ParticleShaderProperty_SetZTestFunc(int);
 };
@@ -290,6 +295,7 @@ ParticleShaderProperty* TESEffectShader::CreateParticleShaderProperty(NiAVObject
 }
 
 // @fnv 0x00505d20
+// src: XBOX_DEBUG_PDB 0x00505d20
 // pdb: TESEffectShader::~TESEffectShader | TESEffectShader.obj | debug, upstream name already matches, high
 TESEffectShader::~TESEffectShader()
 {}
@@ -297,6 +303,7 @@ TESEffectShader::~TESEffectShader()
 void __cdecl _memcpy(void* dst, const void* src, unsigned int n);
 // Copies a TESEffectShader's data, base component and three textures into this object after a dynamic_cast check.
 // @fnv 0x005062a0
+// src: XBOX_RETAIL_PDB 0x005062a0
 // pdb: TESEffectShader::Copy | TESEffectShader.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -315,6 +322,7 @@ void TESEffectShader::CopyFrom(const TESForm* apCopy)
 int __cdecl _memcmp(const void*, const void*, unsigned int);
 // Compares this effect shader with apCompare: returns true if apCompare is not a TESEffectShader or any component or the shader data differs.
 // @fnv 0x005063d0
+// src: XBOX_RETAIL_PDB 0x005063d0
 // pdb: TESEffectShader::Compare | TESEffectShader.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -337,16 +345,17 @@ bool TESEffectShader::Compare(TESForm* apCompare)
     return false;
 }
 
-struct FUN_0048e370_obj
+struct Save_Class
 {
     void TESTexture_Save(unsigned int);
 };
 
 void TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 
-bool _FUN_00401500();
+bool TESForm_QEndianSwapOnSave_00401500();
 
 // @fnv 0x005060f0
+// src: XBOX_RETAIL_PDB 0x005060f0
 // pdb: TESEffectShader::Save | TESEffectShader.obj | retail, vtable slot, high
 // pdb locals: psaveAddon
 void TESEffectShader::SaveForm()
@@ -360,7 +369,7 @@ void TESEffectShader::SaveForm()
     }
     else
     {
-        reinterpret_cast<FUN_0048e370_obj*>(reinterpret_cast<char*>(this) + 0x14c)->TESTexture_Save(0x4e4f4349);
+        reinterpret_cast<Save_Class*>(reinterpret_cast<char*>(this) + 0x14c)->TESTexture_Save(0x4e4f4349);
     }
 
     if (reinterpret_cast<TESModel*>(reinterpret_cast<char*>(this) + 0x158)->GetModelLength() == 0)
@@ -370,7 +379,7 @@ void TESEffectShader::SaveForm()
     }
     else
     {
-        reinterpret_cast<FUN_0048e370_obj*>(reinterpret_cast<char*>(this) + 0x158)->TESTexture_Save(0x324f4349);
+        reinterpret_cast<Save_Class*>(reinterpret_cast<char*>(this) + 0x158)->TESTexture_Save(0x324f4349);
     }
 
     if (reinterpret_cast<TESModel*>(reinterpret_cast<char*>(this) + 0x164)->GetModelLength() == 0)
@@ -380,7 +389,7 @@ void TESEffectShader::SaveForm()
     }
     else
     {
-        reinterpret_cast<FUN_0048e370_obj*>(reinterpret_cast<char*>(this) + 0x164)->TESTexture_Save(0x374d414e);
+        reinterpret_cast<Save_Class*>(reinterpret_cast<char*>(this) + 0x164)->TESTexture_Save(0x374d414e);
     }
 
     BGSDebris* psaveAddon = Data.pAddonModels;
@@ -390,14 +399,14 @@ void TESEffectShader::SaveForm()
             ? reinterpret_cast<BGSDebris*>(Data.pAddonModels->GetFormID())
             : 0;
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
     {
         Data.Endian();
     }
 
     TESForm::TESForm___SaveData(&Data, sizeof(Data));
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
     {
         Data.Endian();
     }
@@ -408,13 +417,14 @@ void TESEffectShader::SaveForm()
 }
 
 // @fnv 0x005064d0
+// src: XBOX_DEBUG_PDB 0x005064d0
 // pdb: EffectShaderData::EffectShaderData | TESEffectShader.obj | debug, upstream name already matches, high
 EffectShaderData::EffectShaderData()
 {
     Initialize();
 }
 
-struct FUN_005074e0_vec4
+struct DivideByScalar_vec4
 {
     float x;
     float y;
@@ -422,18 +432,18 @@ struct FUN_005074e0_vec4
     float w;
 };
 
-class FUN_005074e0_cls
+class DivideByScalar_Class
 {
   public:
-    FUN_005074e0_vec4 m_v;
-    FUN_005074e0_vec4* DivideByScalar(FUN_005074e0_vec4* out, float s);
+    DivideByScalar_vec4 m_v;
+    DivideByScalar_vec4* DivideByScalar(DivideByScalar_vec4* out, float s);
 };
 
 // Copies m_v into a local vector, divides each of its four components by s, stores the result in out and returns out.
 // @fnv 0x005074e0
-FUN_005074e0_vec4* FUN_005074e0_cls::DivideByScalar(FUN_005074e0_vec4* out, float s)
+DivideByScalar_vec4* DivideByScalar_Class::DivideByScalar(DivideByScalar_vec4* out, float s)
 {
-    FUN_005074e0_vec4 vDivided = m_v;
+    DivideByScalar_vec4 vDivided = m_v;
     vDivided.x = vDivided.x / s;
     vDivided.y = vDivided.y / s;
     vDivided.z = vDivided.z / s;
@@ -467,12 +477,12 @@ void TESEffectShader::StartTextureShader(NiAVObject* apObject, BSShaderPPLightin
         {
             NiProperty* pProp = apObject->GetProperty(3);
             ShaderPropStub* pShader;
-            if ((pShader = (!pProp ? 0 : (pProp->FUN_00441110() >= 8 && pProp->FUN_00441110() <= 12))
+            if ((pShader = (!pProp ? 0 : (pProp->GetMinLevel_00441110() >= 8 && pProp->GetMinLevel_00441110() <= 12))
                                ? (ShaderPropStub*)pProp
                                : 0) != 0)
             {
                 bool bApply = true;
-                if (IsFlagSet_00507040(0x20))
+                if (IsFlagSet(0x20))
                 {
                     NiPropStub* pNameProp = reinterpret_cast<NiPropStub*>(apObject->GetProperty(2));
                     if (!(const char*)pNameProp->GetName() || BSstrcmp(pNameProp->GetName(), "skin"))
@@ -491,40 +501,40 @@ void TESEffectShader::StartTextureShader(NiAVObject* apObject, BSShaderPPLightin
             NiNode* pNode = apObject->IsSceneNode();
             if (pNode)
             {
-                for (unsigned int i = 0; i < pNode->FUN_0043b480(); i++)
+                for (unsigned int i = 0; i < pNode->GetArrayCount(); i++)
                 {
-                    StartTextureShader(pNode->FUN_0043b4a0(i), apTexEffectData);
+                    StartTextureShader(pNode->NiNode_GetAt(i), apTexEffectData);
                 }
             }
         }
     }
 }
 
-struct S_00507c90_Ptr;
-struct S_00507c90_Item
+struct ClearItemRef_Ptr;
+struct BSShaderPPLightingProperty_Item
 {
-    int FUN_00441110();
-    S_00507c90_Ptr* FOPipboyManager_Get3rdPersonPipboyRoot();
-    void AssignRefObj(S_00507c90_Ptr* apData);
+    int GetMinLevel_00441110();
+    ClearItemRef_Ptr* FOPipboyManager_Get3rdPersonPipboyRoot();
+    void AssignRefObj(ClearItemRef_Ptr* apData);
 };
-struct S_00507c90_Cls
+struct ClearItemRef_Class
 {
-    void ClearItemRef(NiAVObject* obj, S_00507c90_Ptr* ref);
+    void ClearItemRef(NiAVObject* obj, ClearItemRef_Ptr* ref);
 };
 // Recursively walks obj's list, and for items whose value is 8..12 clears the reference if it equals ref.
 // @fnv 0x00507c90
 // pdb: TESEffectShader::StopTextureShader | TESEffectShader.obj | retail, object-file run extension, low
 // pdb params: apObject, apTexEffectData
 // pdb locals: pbsprop, pprop, pnode, i
-void S_00507c90_Cls::ClearItemRef(NiAVObject* obj, S_00507c90_Ptr* ref)
+void ClearItemRef_Class::ClearItemRef(NiAVObject* obj, ClearItemRef_Ptr* ref)
 {
     if (obj)
     {
         if (obj->IsGeometry())
         {
-            S_00507c90_Item* t_ = reinterpret_cast<S_00507c90_Item*>(obj->GetProperty(3));
-            S_00507c90_Item* s;
-            if ((s = (!t_ ? 0 : (t_->FUN_00441110() >= 8 && t_->FUN_00441110() <= 12)) ? t_ : 0) != 0)
+            BSShaderPPLightingProperty_Item* t_ = reinterpret_cast<BSShaderPPLightingProperty_Item*>(obj->GetProperty(3));
+            BSShaderPPLightingProperty_Item* s;
+            if ((s = (!t_ ? 0 : (t_->GetMinLevel_00441110() >= 8 && t_->GetMinLevel_00441110() <= 12)) ? t_ : 0) != 0)
             {
                 if (s->FOPipboyManager_Get3rdPersonPipboyRoot() == ref)
                     s->AssignRefObj(0);
@@ -535,8 +545,8 @@ void S_00507c90_Cls::ClearItemRef(NiAVObject* obj, S_00507c90_Ptr* ref)
             NiNode* list = obj->IsSceneNode();
             if (list)
             {
-                for (unsigned int i2 = 0; i2 < (unsigned int)list->FUN_0043b480(); i2++)
-                    ClearItemRef(list->FUN_0043b4a0(i2), ref);
+                for (unsigned int i2 = 0; i2 < (unsigned int)list->GetArrayCount(); i2++)
+                    ClearItemRef(list->NiNode_GetAt(i2), ref);
             }
         }
     }
@@ -561,14 +571,14 @@ void TESEffectShader::CopySettingsTo(ParticleShaderProperty* apDestination, NiSo
     apDestination->ParticleShaderProperty_SetLifetimeVar(Data.fParticleLifeVar);
     apDestination->SkyShaderProperty_SetBlendValue(Data.fParticleNormalSpeed);
     apDestination->bhkCharacterControllerCinfo_SetAcrobatics(Data.fParticleNormalAcc);
-    apDestination->FUN_006e29d0(Data.fParticleNormalSpeedVar);
+    apDestination->SetGoalZDelta(Data.fParticleNormalSpeedVar);
     apDestination->SetData(Data.ParticleVelocity);
     apDestination->ParticleShaderProperty_SetAcceleration(Data.ParticleAcceleration);
     apDestination->LowProcess_SetDeathTime(Data.fParticleRotate);
     apDestination->bhkCharacterControllerCinfo_SetScale(Data.fParticleRotateVar);
     apDestination->PathingRequestClosePoint_SetMinDistance(Data.fParticleRotateSpeed);
-    apDestination->SetMaxDistance_006e5ee0(Data.fParticleRotateSpeedVar);
-    apDestination->FUN_00507780(Data.iParticleTextureCountX);
+    apDestination->SetFadeAmount(Data.fParticleRotateSpeedVar);
+    apDestination->SetBoltsRadiusStrength_Class(Data.iParticleTextureCountX);
     apDestination->SetBoltSmallWidth(Data.iParticleTextureCountY);
     apDestination->BoltShaderProperty_SetSegmentVariance(Data.fExplosionSpeed);
     Color color1 = Color((unsigned char)(Data.iParticleColor1 & 255),
@@ -592,12 +602,12 @@ void TESEffectShader::CopySettingsTo(ParticleShaderProperty* apDestination, NiSo
     apDestination->PathingRequestCoveredMove_SetAttackerHeight(Data.fParticleColor1Time);
     apDestination->PathingRequestCoveredMove_SetAttackerSneakHeight(Data.fParticleColor2Time);
     apDestination->PathingRequestCoveredMove_SetAttackerHealth(Data.fParticleColor3Time);
-    apDestination->SetFieldAtOffsetF4_005076e0(Data.fParticleScale1);
+    apDestination->SetFieldAtOffsetF4(Data.fParticleScale1);
     apDestination->NiCamera_SetMinNearPlaneDist(Data.fParticleScale2);
     apDestination->NiCamera_SetMaxFarNearRatio(Data.fParticleScale1Time);
-    apDestination->SetFieldAtOffset100_00507720(Data.fParticleScale2Time);
+    apDestination->SetFieldAtOffset100(Data.fParticleScale2Time);
     apDestination->PathingRequestCoveredMove_SetCombatCoverSearchInfo(Data.eParticleBlendModeSource);
-    apDestination->FUN_00505e50(Data.eParticleBlendModeDest);
+    apDestination->SetCurrentIdle(Data.eParticleBlendModeDest);
     apDestination->ParticleShaderProperty_SetBlendOp(Data.eParticleBlendOperation);
     apDestination->ParticleShaderProperty_SetZTestFunc(Data.eParticleZTestFunction);
 }
@@ -658,7 +668,7 @@ BSShaderPPLightingProperty::TextureEffectData* TESEffectShader::CreateEffectData
     data2->unk4c = 0.0f;
     data2->unk50 = 0.0f;
     data2->scale = GetEffectShaderScale(this);
-    data2->diameter = scene->GetBound().FUN_0084d030() * 2.0f;
+    data2->diameter = scene->GetBound().BSPerformanceTimer_Start() * 2.0f;
     data2->unk5c = reinterpret_cast<ShaderSource*>(this)->Mode();
     data2->unk60 = reinterpret_cast<ShaderSource*>(this)->Value60();
     data2->unk64 = reinterpret_cast<ShaderSource*>(this)->Value64();
@@ -666,7 +676,7 @@ BSShaderPPLightingProperty::TextureEffectData* TESEffectShader::CreateEffectData
     data2->root = root;
     data2->target = target;
     data2->unk70 = (unsigned int)GetEffectShaderCount(this);
-    if (IsFlagSet_00507040(16))
+    if (IsFlagSet(16))
     {
         data2->edge.x += -1.0;
         data2->edge.y += -1.0;
@@ -687,7 +697,7 @@ struct ShaderState
     int unk54, unk58, unk5c, unk60, unk64, unk68, unk6c;
     unsigned int alpha;
 };
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl PrjMax_00404010(float, float);
 float __cdecl BSMIN(float, float);
 float __cdecl LinearInterpolate(float, float, float, float, float);
 struct ShaderUpdate
@@ -713,14 +723,14 @@ void ShaderUpdate::UpdateShaderState(ShaderState* state, float delta, float dura
         state->baseFill.w = UpdateFill(state->baseFill.w, delta, duration, mode);
         state->fill = state->baseFill;
         state->fill.w = FillPulse(time) * state->fill.w + state->fill.w;
-        state->fill.w = BSMIN(1.0f, BSMAX_00404010(0.0f, state->fill.w));
+        state->fill.w = BSMIN(1.0f, PrjMax_00404010(0.0f, state->fill.w));
         state->baseEdge.w = UpdateEdge(state->baseEdge.w, delta, duration, mode);
         state->edge = state->baseEdge;
         state->edge.w = EdgePulse(time) * state->edge.w + state->edge.w;
-        state->edge.w = BSMIN(1.0f, BSMAX_00404010(0.0f, state->edge.w));
+        state->edge.w = BSMIN(1.0f, PrjMax_00404010(0.0f, state->edge.w));
         state->u = USpeed() * delta + state->u;
         state->v = VSpeed() * delta + state->v;
-        float boundedTime = BSMIN(StartTime(), BSMAX_00404010(EndTime(), time));
+        float boundedTime = BSMIN(StartTime(), PrjMax_00404010(EndTime(), time));
         state->alpha = (unsigned int)LinearInterpolate(StartAlpha(), EndAlpha(), EndTime(), StartTime(), boundedTime);
     }
 }
@@ -731,6 +741,7 @@ struct SwapFlag
 };
 extern "C" void __cdecl BSEndian_00401080(void* field, bool reverseBytes);
 // @fnv 0x00506850
+// src: XBOX_RETAIL_PDB 0x00506850
 // pdb: EffectShaderData::Endian | TESEffectShader.obj | retail, upstream name already matches, high
 void EffectShaderData::Endian()
 {

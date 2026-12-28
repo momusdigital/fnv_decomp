@@ -27,9 +27,9 @@ public:
     void ListBox_enum_ActorValue_Index_UpdateHighlightBoxPos();
     void ListBox_enum_MiscStatManager_MiscStatID_UpdateHighlightBoxPos();
     void ListBox_ItemChange_ScrollToHighlight();
-    void UpdateHighlightTraits_007a73e0();
+    void ListBox_TESObjectREFR_UpdateHighlightBoxPos();
     __declspec(dllexport) void UpdateHighlight();
-    void UpdateState_0072c2b0();
+    void UpdateHighlightBoxPos();
 };
 // HighlightTile_recipemenu: local type (was include/HighlightTile.h, which had no evidence of one real class); its methods are 0x00700320 Tile::Set, 0x0071aa60 Tile::SetSpeechChallengeFailure, 0x0071aa80 Tile::ShouldPaintRed, 0x00a00f30 Tile::GetValue
 // HighlightValue_recipemenu: local type (was include/HighlightValue.h, which had no evidence of one real class); its methods are 0x00a09130 Tile::Value::AddRefValueAction, 0x00a09410 Tile::Value::SetFloat
@@ -46,14 +46,14 @@ class HighlightTile_recipemenu
 {
 public:
     HighlightTile_recipemenu* Tile_GetChildByName(const char* name);
-    void SetSpeechChallengeFailure_0071aa60(bool value);
+    void SetEnabled_0071aa60(bool value);
     void Tile_SetChangeFlag(int flags);
     bool GetSpeechChallengeFailure();
-    float FUN_00a011b0(int trait);
+    float GetFloat_00a011b0(int trait);
     void Tile_Set(int trait, float value, bool propagate);
     void SetTraitAndReset(int trait, float value);
     HighlightValue_recipemenu* Tile_GetValue(int property);
-    bool FUN_0071aa80();
+    bool GetSpeechChallengeFailure_0071aa80();
     HighlightTile_recipemenu* GetValue(int trait);
     void Link(int aiActionType, HighlightTile_recipemenu* apSourceTile, int aeSourceTrait);
     void Update(int trait);
@@ -82,20 +82,20 @@ public:
 
 
 // @fnv 0x00726f00
-// src: COMMUNITY 0x00726f00
-int RecipeMenu::GetMenuID_00726f00()
+// src: EXE 0x00726f00
+int RecipeMenu::Menu_ScalarDeletingDestructor()
 {
     return 0x435;
 }
 
 
-BSSimpleArray<unsigned int> g_011d8f08;
+BSSimpleArray<unsigned int> g_kCMSorter_011d8f08;
 
 // @fnv 0x00726f10
 // src: COMMUNITY 0x00726f10
 BSSimpleArray<unsigned int>* RecipeMenu_GetFilterList()
 {
-    return &g_011d8f08;
+    return &g_kCMSorter_011d8f08;
 }
 
 struct WeatherEntry;
@@ -105,39 +105,40 @@ struct BSSimpleList_WeatherEntry
     void __thiscall Sort(int(__cdecl*)(WeatherEntry*, WeatherEntry*)) const;
 };
 
-struct FUN_0072b580_shell
+struct ListBox_TESConditionItem_View
 {
     int m_auiShapeKeys;
     BSSimpleList_WeatherEntry m_kNode;
-    void __thiscall SortWeatherEntries_0072b580(int(__cdecl*)(WeatherEntry*, WeatherEntry*));
-    void __thiscall UpdateEntryMetrics_0072c700();
+    void __thiscall Sort(int(__cdecl*)(WeatherEntry*, WeatherEntry*));
+    void __thiscall Synchronize();
 };
 
-// Sorts the weather entry list using the given comparison function, then calls FUN_0072c700.
+// Sorts the weather entry list using the given comparison function, then calls Synchronize.
 // @fnv 0x0072b580
-// src: GUESS 0x0072b580 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x0072b580
 // pdb: ListBox<TESConditionItem *>::Sort | RecipeMenu.obj | retail, vtable slot, high
 // pdb params: apCompareFn
-void __thiscall FUN_0072b580_shell::SortWeatherEntries_0072b580(int(__cdecl* apCompareFn)(WeatherEntry*, WeatherEntry*))
+void __thiscall ListBox_TESConditionItem_View::Sort(int(__cdecl* apCompareFn)(WeatherEntry*, WeatherEntry*))
 {
     m_kNode.Sort(apCompareFn);
-    UpdateEntryMetrics_0072c700();
+    Synchronize();
 }
 
-struct FUN_0072b9c0_shell
+struct ScalarDeletingDestructor_Class
 {
-    void* FUN_0072b9c0(unsigned int flags);
-    void FUN_00729a70();
+    void* ScalarDeletingDestructor(unsigned int flags);
+    void ListBox_TESRecipe_View();
 };
 
 void __cdecl _Deallocate(void*);
 
-// Calls FUN_00729a70, then deallocates this when flags has bit 0 set, and returns this.
+// Calls ListBox_TESRecipe_View, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0072b9c0
+// src: EXE 0x0072b9c0
 // pdb: ListBox<TESRecipe *>::`scalar deleting destructor' | RecipeMenu.obj | retail, vtable slot, high
-void* FUN_0072b9c0_shell::FUN_0072b9c0(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00729a70();
+    ListBox_TESRecipe_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -145,6 +146,7 @@ void* FUN_0072b9c0_shell::FUN_0072b9c0(unsigned int flags)
 
 
 // @fnv 0x0072ba80
+// src: XBOX_DEBUG_PDB 0x0072ba80
 // pdb: BSSimpleArray<CombatSearchDoor,1024>::_DestructItems | CombatGroup.obj | debug, call graph, medium
 // pdb params: apFirstAddr, aiCount
 // pdb locals: i
@@ -157,41 +159,42 @@ void BSSimpleArray<unsigned int>::ReleaseElements(unsigned int* apFirstAddr, uns
 }
 
 // @fnv 0x00726f20
+// src: EXE 0x00726f20
 // pdb: RecipeMenu::`scalar deleting destructor' | RecipeMenu.obj | retail, vtable slot, high
-void* __thiscall RecipeMenu::FUN_00726f20(unsigned int flags)
+void* __thiscall RecipeMenu::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00726f50();
+    RecipeMenu_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-extern int DAT_011d8e90;
-extern char DAT_011d8ea4;
+extern int g_pCMPlayer_011d8e90;
+extern char g_bRecipeUpdateForced;
 
-struct FUN_00727680_shell
+struct UpdateLists_Class
 {
     void __thiscall RecipeMenu_UpdateLists(int, int);
 };
 
-// If abNow is set, calls PopulateChallengeList on DAT_011d8e90 when non-null and clears DAT_011d8ea4; otherwise sets DAT_011d8ea4 to 1.
+// If abNow is set, calls PopulateChallengeList on g_pCMPlayer_011d8e90 when non-null and clears g_bRecipeUpdateForced; otherwise sets g_bRecipeUpdateForced to 1.
 // @fnv 0x00728a30
-// src: COMMUNITY 0x00728a30
+// src: XBOX_RETAIL_PDB 0x00728a30
 // pdb: RecipeMenu::ForceRecipeUpdate | RecipeMenu.obj | retail, upstream name already matches, high
 // pdb params: abNow
 void __cdecl RecipeMenu_ForceRecipeUpdate(bool abNow)
 {
     if (abNow)
     {
-        if (DAT_011d8e90 != 0)
+        if (g_pCMPlayer_011d8e90 != 0)
         {
-            reinterpret_cast<FUN_00727680_shell*>(DAT_011d8e90)->RecipeMenu_UpdateLists(0, 0);
+            reinterpret_cast<UpdateLists_Class*>(g_pCMPlayer_011d8e90)->RecipeMenu_UpdateLists(0, 0);
         }
-        DAT_011d8ea4 = 0;
+        g_bRecipeUpdateForced = 0;
     }
     else
     {
-        DAT_011d8ea4 = 1;
+        g_bRecipeUpdateForced = 1;
     }
 }
 
@@ -202,6 +205,7 @@ struct FNStub
 int __cdecl _mbscmp(unsigned char const*, unsigned char const*);
 // Compares the full names of two WeatherEntry objects via GetFullName and _mbscmp, returning the comparison result.
 // @fnv 0x007278c0
+// src: XBOX_DEBUG_PDB 0x007278c0
 // pdb: RecipeMenu::FilterSortFunction | RecipeMenu.obj | debug, object-file gap fill, medium
 // pdb params: apPtr1, apPtr2
 // pdb locals: pcat1, pname2, iresult, pcat2, pname1
@@ -229,22 +233,23 @@ int __cdecl CompareWeatherEntryNames(WeatherEntry* apEntryA, WeatherEntry* apEnt
     }
 }
 
-extern int DAT_0119fbf4;
-// Returns false if DAT_0119fbf4 is -1; otherwise returns true when the challenge's threshold differs from the array element at that index.
+extern int g_iRecipeFilterIndex;
+// Returns false if g_iRecipeFilterIndex is -1; otherwise returns true when the challenge's threshold differs from the array element at that index.
 // @fnv 0x00728d60
+// src: XBOX_DEBUG_PDB 0x00728d60
 // pdb: RecipeMenu::FilterModeFunc | RecipeMenu.obj | debug, object-file gap fill, medium
 // pdb params: apRecipe
 bool IsThresholdDifferent(TESChallenge* apChallenge)
 {
-    if (DAT_0119fbf4 == -1)
+    if (g_iRecipeFilterIndex == -1)
         return false;
-    else if (apChallenge->GetThreshold() != (int)((BSSimpleArray<unsigned int>*)RecipeMenu_GetFilterList())->GetAt(DAT_0119fbf4))
+    else if (apChallenge->GetThreshold() != (int)((BSSimpleArray<unsigned int>*)RecipeMenu_GetFilterList())->GetAt(g_iRecipeFilterIndex))
         return true;
     return false;
 }
 
-void __cdecl FUN_00ec6f20(int, int, int, int);
-struct FUN_00729970_shell
+void __cdecl SortArray(int, int, int, int);
+struct BSSimpleArray_TESRecipeCategory_1024
 {
     int m_kPointA;
     int m_kPointB;
@@ -252,25 +257,25 @@ struct FUN_00729970_shell
     void __thiscall BSSimpleArray_Sort(int apFunc);
 };
 // @fnv 0x00729970
-// src: COMMUNITY 0x00729970
+// src: XBOX_DEBUG_PDB 0x00729970
 // pdb: BSSimpleArray<TESRecipeCategory *,1024>::QuickSort | RecipeMenu.obj | debug, call graph, high
 // pdb params: apFunc
-void __thiscall FUN_00729970_shell::BSSimpleArray_Sort(int apFunc)
+void __thiscall BSSimpleArray_TESRecipeCategory_1024::BSSimpleArray_Sort(int apFunc)
 {
-    FUN_00ec6f20(m_kPointB, m_iThirdValue, 4, apFunc);
+    SortArray(m_kPointB, m_iThirdValue, 4, apFunc);
 }
 
-struct FUN_00729fb0_shell
+struct Sort_Class
 {
     void __thiscall ListBox_TESRecipe_Synchronize();
     void __thiscall SortWeatherEntriesAndRebuildMenu(int(__cdecl*)(WeatherEntry*, WeatherEntry*));
 };
 // Sorts the WeatherEntry list at this+4 using cmp, then calls BuildMenuEntries.
 // @fnv 0x00729fb0
-// src: GUESS 0x00729fb0 (confidence: high)
+// src: XBOX_RETAIL_PDB 0x00729fb0
 // pdb: ListBox<TESRecipe *>::Sort | RecipeMenu.obj | retail, vtable slot, high
 // pdb params: apCompareFn
-void __thiscall FUN_00729fb0_shell::SortWeatherEntriesAndRebuildMenu(int(__cdecl* apCompareFn)(WeatherEntry*, WeatherEntry*))
+void __thiscall Sort_Class::SortWeatherEntriesAndRebuildMenu(int(__cdecl* apCompareFn)(WeatherEntry*, WeatherEntry*))
 {
     ((const BSSimpleList_WeatherEntry*)((char*)this + 4))->Sort(apCompareFn);
     ListBox_TESRecipe_Synchronize();
@@ -281,64 +286,65 @@ struct RecipeWeatherList
 {
     void __thiscall Sort(int(__cdecl*)(WeatherEntry*, WeatherEntry*));
 };
-struct FUN_0072add0_shell
+struct Sort_Class_0072add0
 {
     int m_auiShapeKeys;
     RecipeWeatherList m_kNode;
     void __thiscall SortListAndProcessSlots(int(__cdecl*)(WeatherEntry*, WeatherEntry*));
 };
-struct FUN_0072c130_shell
+struct Synchronize_Class_0072c130
 {
     void __thiscall ProcessSlots();
 };
 // Sorts the list at offset 4 using the given comparator, then calls ProcessSlots on this object.
 // @fnv 0x0072add0
-// src: GUESS 0x0072add0 (confidence: high)
+// src: XBOX_RETAIL_PDB 0x0072add0
 // pdb: ListBox<TESRecipeComponent *>::Sort | RecipeMenu.obj | retail, vtable slot, high
 // pdb params: apCompareFn
-void __thiscall FUN_0072add0_shell::SortListAndProcessSlots(int(__cdecl* apCompareFn)(WeatherEntry*, WeatherEntry*))
+void __thiscall Sort_Class_0072add0::SortListAndProcessSlots(int(__cdecl* apCompareFn)(WeatherEntry*, WeatherEntry*))
 {
     ((RecipeWeatherList*)((char*)this + 4))->Sort(apCompareFn);
-    ((FUN_0072c130_shell*)this)->ProcessSlots();
+    ((Synchronize_Class_0072c130*)this)->ProcessSlots();
 }
 
-void __cdecl FUN_0072a890(void*);
-struct FUN_0072b9f0_shell
+void __cdecl ListBox_TESRecipeComponent_Destruct(void*);
+struct DestroyIfFlagged_Class
 {
-    void __thiscall FUN_0072a890();
+    void __thiscall ListBox_TESRecipeComponent_Destruct();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
 };
-// Calls FUN_0072a890, then deallocates this if bit 0 of flags is set, and returns this.
+// Calls ListBox_TESRecipeComponent_Destruct, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x0072b9f0
 // pdb: ListBox<TESRecipeComponent *>::`scalar deleting destructor' | RecipeMenu.obj | retail, vtable slot, high
-void* __thiscall FUN_0072b9f0_shell::DestroyIfFlagged(unsigned int flags)
+void* __thiscall DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_0072a890();
+    ListBox_TESRecipeComponent_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-void __cdecl FUN_0072b2e0(void*);
+void __cdecl ListBox_TESConditionItem(void*);
 
-struct FUN_0072ba20_shell
+struct ScalarDeletingDestructor_Class_0072ba20
 {
-    void __thiscall FUN_0072b2e0();
-    void* __thiscall FUN_0072ba20(unsigned int flags);
+    void __thiscall ListBox_TESConditionItem();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_0072b2e0, then frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls ListBox_TESConditionItem, then frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x0072ba20
+// src: EXE 0x0072ba20
 // pdb: ListBox<TESConditionItem *>::`scalar deleting destructor' | RecipeMenu.obj | retail, vtable slot, high
-void* __thiscall FUN_0072ba20_shell::FUN_0072ba20(unsigned int flags)
+void* __thiscall ScalarDeletingDestructor_Class_0072ba20::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0072b2e0();
+    ListBox_TESConditionItem();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_0072ba50_shell
+struct GetLastItem_Class
 {
     void* m_vt;
     int m_auiShapeKeys;
@@ -347,48 +353,49 @@ struct FUN_0072ba50_shell
 };
 // Calls the virtual function at vtable slot 5 with this and the value returned by GetFilteredCount(0) minus one.
 // @fnv 0x0072ba50
-// src: XBOX_PDB 0x0072ba50
+// src: XBOX_DEBUG_PDB 0x0072ba50
 // pdb: ListBox<TESRecipe *>::GetLastItem | RecipeMenu.obj | debug, call graph, medium
-void __thiscall FUN_0072ba50_shell::ListBox_TESRecipe_GetLastItem()
+void __thiscall GetLastItem_Class::ListBox_TESRecipe_GetLastItem()
 {
     ((void(__thiscall*)(void*, int))(*(int**)this)[5])(this, GetFilteredCount(0) - 1);
 }
 
-struct Unk_7879c0
+struct ListBox_BGSPerk_Unk
 {
-    virtual ~Unk_7879c0();
+    virtual ~ListBox_BGSPerk_Unk();
 };
-struct FUN_00724090_shell
+struct ScalarDeletingDestructor_Class_00724090
 {
-    ~FUN_00724090_shell();
+    ~ScalarDeletingDestructor_Class_00724090();
 };
 struct ListX
 {
     ~ListX();
 };
-extern int DAT_011d9fdc;
-struct FUN_00784bf0 : Menu
+extern int g_pLevelUpMenu;
+struct LevelUpMenu_View : Menu
 {
     char m_auiShapeKeys[0x3c];
-    FUN_00724090_shell m_kPointA;
+    ScalarDeletingDestructor_Class_00724090 m_kPointA;
     char m_pAuxiliaryObject[0x2c];
-    Unk_7879c0 m_kPointB;
+    ListBox_BGSPerk_Unk m_kPointB;
     char m_pad3[0x2c];
     ListX m_iThirdValue;
-    ~FUN_00784bf0();
+    ~LevelUpMenu_View();
 };
-// Destructor that clears the global DAT_011d9fdc flag to 0.
+// Destructor that clears the global g_pLevelUpMenu flag to 0.
 // @fnv 0x00784bf0
+// src: XBOX_DEBUG_PDB 0x00784bf0
 // pdb: LevelUpMenu::~LevelUpMenu | LevelUpMenu.obj | debug, object-file gap fill, medium
-FUN_00784bf0::~FUN_00784bf0()
+LevelUpMenu_View::~LevelUpMenu_View()
 {
-    DAT_011d9fdc = 0;
+    g_pLevelUpMenu = 0;
 }
 
 int __cdecl GetTileValueID(char const*, int);
-extern int DAT_011d8f4c;
-extern int DAT_011d8f50;
-struct FUN_0072bab0_shell
+extern int numFiltered_011d8f4c;
+extern int g_iDeclaredOnlyValue;
+struct NumUnfiltered_Class
 {
     int m_auiShapeKeys;
     int m_pAuxiliaryObject;
@@ -398,32 +405,34 @@ struct FUN_0072bab0_shell
 };
 // Returns the VATS menu's count minus the float value read from m_tile for the _num_filtered setting.
 // @fnv 0x0072bab0
+// src: XBOX_RETAIL_PDB 0x0072bab0
 // pdb: ListBox<TESRecipe *>::NumUnfiltered | RecipeMenu.obj | retail, call graph (shared callers), high
-int __thiscall FUN_0072bab0_shell::GetFilteredCount()
+int __thiscall NumUnfiltered_Class::GetFilteredCount()
 {
     static int numFiltered = GetTileValueID("_num_filtered", -1);
     return ((VATSMenu*)this)->GetSelectedTargetIndex() - (unsigned int)m_tile->GetFloat(numFiltered);
 }
 
 
-extern char DAT_011d8ea5;
+extern char g_bRecipeHandlingGamepad;
 
-struct FUN_00728420_shell
+struct DoGamepad_Class
 {
-    virtual void FUN_00728420_v00() = 0;
-    virtual void FUN_00728420_v04() = 0;
-    virtual void FUN_00728420_v08() = 0;
-    virtual void FUN_00728420_v0c(int value1, int value2) = 0;
-    virtual void FUN_00728420_v10(int value1, int value2) = 0;
+    virtual void DoGamepad_v00() = 0;
+    virtual void DoGamepad_v04() = 0;
+    virtual void DoGamepad_v08() = 0;
+    virtual void DoGamepad_v0c(int value1, int value2) = 0;
+    virtual void DoGamepad_v10(int value1, int value2) = 0;
 
     bool HandleMenuButton(int aiButton, float afValue);
 };
 
 // @fnv 0x00728420
+// src: XBOX_RETAIL_PDB 0x00728420
 // pdb: RecipeMenu::DoGamepad | RecipeMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 // pdb locals: bresult
-bool FUN_00728420_shell::HandleMenuButton(int aiButton, float afValue)
+bool DoGamepad_Class::HandleMenuButton(int aiButton, float afValue)
 {
     bool bHandled = false;
 
@@ -433,19 +442,19 @@ bool FUN_00728420_shell::HandleMenuButton(int aiButton, float afValue)
         {
         case 3:
         case 4:
-            this->FUN_00728420_v0c((aiButton - 4) ? 2 : 0, 0);
+            this->DoGamepad_v0c((aiButton - 4) ? 2 : 0, 0);
             bHandled = true;
             break;
 
         case 14:
-            this->FUN_00728420_v10(6, 0);
-            DAT_011d8ea5 = 1;
+            this->DoGamepad_v10(6, 0);
+            g_bRecipeHandlingGamepad = 1;
             bHandled = true;
             break;
 
         case 13:
-            this->FUN_00728420_v10(3, 0);
-            DAT_011d8ea5 = 0;
+            this->DoGamepad_v10(3, 0);
+            g_bRecipeHandlingGamepad = 0;
             bHandled = true;
             break;
 
@@ -459,17 +468,18 @@ bool FUN_00728420_shell::HandleMenuButton(int aiButton, float afValue)
 
 int __cdecl RecipeMenu_CanMakeRecipe(void* apRecipe);
 
-struct FUN_00728c10_entry
+struct RecipeMenu_entry
 {
     char m_auiShapeKeys[4];
     void* m_pRecipe;
 };
 
 // @fnv 0x00728c10
+// src: XBOX_DEBUG_PDB 0x00728c10
 // pdb: RecipeMenu::SortFunc | RecipeMenu.obj | debug, object-file gap fill, medium
 // pdb params: apItem1, apItem2
 // pdb locals: pname2, iresult, pname1
-int __cdecl CompareRecipes(FUN_00728c10_entry* pLeftEntry, FUN_00728c10_entry* pRightEntry)
+int __cdecl CompareRecipes(RecipeMenu_entry* pLeftEntry, RecipeMenu_entry* pRightEntry)
 {
     int leftName;
     char const* leftCanMake;
@@ -505,13 +515,13 @@ int __cdecl CompareRecipes(FUN_00728c10_entry* pLeftEntry, FUN_00728c10_entry* p
     return rightCanMake;
 }
 
-struct FUN_007240c0
+struct ListBoxBase_View
 {
     int m_auiShapeKeys;
-    FUN_007240c0();
+    ListBoxBase_View();
 };
 
-FUN_007240c0::FUN_007240c0()
+ListBoxBase_View::ListBoxBase_View()
 {}
 
 
@@ -543,7 +553,7 @@ ListBox<TESQuest*>::ListBox()
 }
 
 
-struct FUN_0072bc30_shell
+struct IsEnabled_Class
 {
     int m_auiShapeKeys[3];
     Tile* m_tile;
@@ -553,9 +563,9 @@ struct FUN_0072bc30_shell
 
 // Returns true if m_tile is set and its enabled check passes for the cached "_enabled" trait index.
 // @fnv 0x0072bc30
-// src: GUESS 0x0072bc30 (confidence: high)
+// src: XBOX_RETAIL_PDB 0x0072bc30
 // pdb: ListBox<TESRecipe *>::IsEnabled | RecipeMenu.obj | retail, call graph (shared callers), high
-bool __thiscall FUN_0072bc30_shell::HasEnabledTrait()
+bool __thiscall IsEnabled_Class::HasEnabledTrait()
 {
     static int trait = GetTileValueID("_enabled", -1);
 
@@ -564,67 +574,67 @@ bool __thiscall FUN_0072bc30_shell::HasEnabledTrait()
 
 
 
-struct FUN_00728a70_shell
+struct DoIdle_Class
 {
     void __thiscall RecipeMenu_DoIdle();
 };
 
 void __cdecl BSClamp_float(float& value, float minimum, float maximum);
 
-extern float DAT_0106f498;
-extern float DAT_0106f49c;
-extern unsigned char DAT_0119fbf0;
-extern unsigned char DAT_011d8ea6;
-extern Tile* DAT_011d8eac;
-extern Tile* DAT_011d8eb0;
-extern float DAT_011d8eb8;
-extern unsigned int DAT_011d8ebc;
+extern float kFloat_m230;
+extern float kFloat_485;
+extern unsigned char g_bRecipeMenuIdleEnabled;
+extern unsigned char g_bRecipeGlowFadingUp;
+extern Tile* g_pRecipeGlowTile_0;
+extern Tile* g_pRecipeGlowTile_1;
+extern float g_fRecipeGlowValue;
+extern unsigned int g_uiRecipeGlowLastTime;
 
 GameTimerRecord g_timeGlobal;
 
 // @fnv 0x00728a70
-// src: XBOX_PDB 0x00728a70
+// src: XBOX_RETAIL_PDB 0x00728a70
 // pdb: RecipeMenu::DoIdle | RecipeMenu.obj | retail, upstream name already matches, high
-void FUN_00728a70_shell::RecipeMenu_DoIdle()
+void DoIdle_Class::RecipeMenu_DoIdle()
 {
-    if ((unsigned char)DAT_011d8ea4 == 1)
+    if ((unsigned char)g_bRecipeUpdateForced == 1)
         RecipeMenu_ForceRecipeUpdate(true);
 
-    if (DAT_0119fbf0)
+    if (g_bRecipeMenuIdleEnabled)
     {
         unsigned int deltaTime;
         unsigned int brightnessValue;
-        float stepValue = DAT_0106f49c;
-        float currentValue = DAT_0106f498;
+        float stepValue = kFloat_485;
+        float currentValue = kFloat_m230;
         float maximumValue = 0.25f;
-        float minimumValue = DAT_011d8eb8;
+        float minimumValue = g_fRecipeGlowValue;
         float currentTime;
 
         BSClamp_float(minimumValue, 0.0f, 255.0f);
         currentTime = 255.0 - minimumValue;
         BSClamp_float(currentTime, 0.0f, 255.0f);
 
-        if (DAT_011d8eb0 != 0 && DAT_011d8eac != 0)
+        if (g_pRecipeGlowTile_1 != 0 && g_pRecipeGlowTile_0 != 0)
         {
-            reinterpret_cast<Tile*>(DAT_011d8eb0)->Set(4009, currentTime, true);
-            reinterpret_cast<Tile*>(DAT_011d8eac)->Set(4009, minimumValue, true);
+            reinterpret_cast<Tile*>(g_pRecipeGlowTile_1)->Set(4009, currentTime, true);
+            reinterpret_cast<Tile*>(g_pRecipeGlowTile_0)->Set(4009, minimumValue, true);
         }
 
         deltaTime = g_timeGlobal.GetTime();
-        brightnessValue = deltaTime - DAT_011d8ebc;
-        DAT_011d8ebc = deltaTime;
+        brightnessValue = deltaTime - g_uiRecipeGlowLastTime;
+        g_uiRecipeGlowLastTime = deltaTime;
 
-        if (DAT_011d8ea6)
-            DAT_011d8eb8 -= brightnessValue * maximumValue;
+        if (g_bRecipeGlowFadingUp)
+            g_fRecipeGlowValue -= brightnessValue * maximumValue;
         else
-            DAT_011d8eb8 += brightnessValue * maximumValue;
+            g_fRecipeGlowValue += brightnessValue * maximumValue;
 
-        BSClamp_float(DAT_011d8eb8, currentValue, stepValue);
+        BSClamp_float(g_fRecipeGlowValue, currentValue, stepValue);
 
-        if (DAT_011d8eb8 >= stepValue)
-            DAT_011d8ea6 = 1;
-        if (DAT_011d8eb8 <= currentValue)
-            DAT_011d8ea6 = 0;
+        if (g_fRecipeGlowValue >= stepValue)
+            g_bRecipeGlowFadingUp = 1;
+        if (g_fRecipeGlowValue <= currentValue)
+            g_bRecipeGlowFadingUp = 0;
     }
 }
 
@@ -679,13 +689,13 @@ struct SubC_b4821
 
 struct GlobalHolder_b4821
 {
-    void FUN_0046fb20();
+    void ClearRecipeContainer();
 };
 
-extern GlobalHolder_b4821* DAT_011c3f2c;
-extern int DAT_011d8e90;
+extern GlobalHolder_b4821* g_dataHandler_011c3f2c_2;
+extern int g_pCMPlayer_011d8e90;
 
-struct FUN_00726f50_cls : RecipeBase_b4821
+struct RecipeMenu_Class : RecipeBase_b4821
 {
     int unk04;
     int unk08;
@@ -716,16 +726,17 @@ struct FUN_00726f50_cls : RecipeBase_b4821
     SubA_b4821 m_6c;
     SubB_b4821 m_a0;
     SubC_b4821 m_d0;
-    virtual ~FUN_00726f50_cls();
+    virtual ~RecipeMenu_Class();
 };
 
-// Calls FUN_0046fb20 on DAT_011c3f2c and sets DAT_011d8e90 to 0 during destruction.
+// Calls ClearRecipeContainer on g_dataHandler_011c3f2c_2 and sets g_pCMPlayer_011d8e90 to 0 during destruction.
 // @fnv 0x00726f50
+// src: XBOX_DEBUG_PDB 0x00726f50
 // pdb: RecipeMenu::~RecipeMenu | RecipeMenu.obj | debug, object-file gap fill, medium
-FUN_00726f50_cls::~FUN_00726f50_cls()
+RecipeMenu_Class::~RecipeMenu_Class()
 {
-    DAT_011c3f2c->FUN_0046fb20();
-    DAT_011d8e90 = 0;
+    g_dataHandler_011c3f2c_2->ClearRecipeContainer();
+    g_pCMPlayer_011d8e90 = 0;
 }
 
 struct FNVVirtualTarget
@@ -734,47 +745,47 @@ struct FNVVirtualTarget
 };
 struct FNVAuxController
 {
-    FNVVirtualTarget* FUN_008d8520();
+    FNVVirtualTarget* BSShaderNoLightingProperty_GetBaseTexture();
     void PlayerCharacter_UpdatePlayer3d();
 };
-extern FNVAuxController* DAT_011dea3c;
-extern int DAT_011d8e90;
+extern FNVAuxController* g_thePlayer_011dea3c_2;
+extern int g_pCMPlayer_011d8e90;
 struct FNVMenuAction
 {
-    void FUN_00700320(int id, int value);
+    void Set_00700320(int id, int value);
 };
 struct FNVRecipeMenu
 {
     int field00;
     FNVMenuAction* action;
-    void FUN_00a1d910();
+    void StartFadeOut();
 };
 void __cdecl DialogMenu_ServiceEnd(int apTopic);
 
 // @fnv 0x00727430
-// src: XBOX_PDB 0x00727430
+// src: XBOX_RETAIL_PDB 0x00727430
 // pdb: RecipeMenu::Close | RecipeMenu.obj | retail, upstream name already matches, high
 // pdb locals: ptopic
 void __cdecl RecipeMenu_Close()
 {
-    if (DAT_011d8e90 != 0)
+    if (g_pCMPlayer_011d8e90 != 0)
     {
-        FNVVirtualTarget* target = DAT_011dea3c->FUN_008d8520();
+        FNVVirtualTarget* target = g_thePlayer_011dea3c_2->BSShaderNoLightingProperty_GetBaseTexture();
         if (target->vtable[0x474 / 4](target, 1))
         {
-            DAT_011dea3c->PlayerCharacter_UpdatePlayer3d();
+            g_thePlayer_011dea3c_2->PlayerCharacter_UpdatePlayer3d();
         }
 
         int value = 0;
         DialogMenu_ServiceEnd(value);
-        ((FNVRecipeMenu*)DAT_011d8e90)->action->FUN_00700320(0x1772, 1);
-        ((FNVRecipeMenu*)DAT_011d8e90)->FUN_00a1d910();
+        ((FNVRecipeMenu*)g_pCMPlayer_011d8e90)->action->Set_00700320(0x1772, 1);
+        ((FNVRecipeMenu*)g_pCMPlayer_011d8e90)->StartFadeOut();
     }
 }
 
-extern char DAT_010705d4;
+extern char _ListBox_PAVTESRecipe_vtable;
 
-struct FUN_007299a0 : FUN_007240c0, SL
+struct ListBox_TESRecipe : ListBoxBase_View, SL
 {
     int m_0c;
     int m_10;
@@ -786,16 +797,17 @@ struct FUN_007299a0 : FUN_007240c0, SL
     float m_28;
     short m_2c;
 
-    FUN_007299a0();
+    ListBox_TESRecipe();
     void ListBox_ItemChange_SetFlag(int a, int b);
 };
 
-// Initializes the object's vtable pointer and zeroes its integer, short and float members, then calls FUN_007a1950(0, 1) and AddToHeadList.
+// Initializes the object's vtable pointer and zeroes its integer, short and float members, then calls ListBox_ItemChange_SetFlag(0, 1) and AddToHeadList.
 // @fnv 0x007299a0
+// src: XBOX_DEBUG_PDB 0x007299a0
 // pdb: ListBox<TESRecipe *>::ListBox<TESRecipe *> | RecipeMenu.obj | debug, call graph, high
-FUN_007299a0::FUN_007299a0()
+ListBox_TESRecipe::ListBox_TESRecipe()
 {
-    *(void**)this = &DAT_010705d4;
+    *(void**)this = &_ListBox_PAVTESRecipe_vtable;
     this->m_14 = 0;
     this->m_10 = 0;
     this->m_0c = 0;
@@ -813,11 +825,11 @@ struct RecipeEntry;
 struct MenuNode
 {
     MenuNode* Tile_GetMenu(MenuNode* context, int choice, int flags);
-    RecipeEntry* FUN_00a1ddb0();
+    RecipeEntry* Menu_RenderTemplate();
     int Tile_GetValue(int key);
-    void FUN_00700320(int key, int value);
-    void Tile_Set_00a01350(int key, int value, int flags);
-    float FUN_00a011b0(int index);
+    void Set_00700320(int key, int value);
+    void Set_00a01350(int key, int value, int flags);
+    float GetFloat_00a011b0(int index);
     MenuNode* FindTraitValue(int key);
     void RemoveFromReactions();
     void Tile_Value_AddRefValueAction(int aiActionType, RecipeEntry* apSourceTile, int aeSourceTrait);
@@ -832,8 +844,8 @@ struct RecipeEntry
     int m_data;
     RecipeEntry(RecipeEntry* parent, int* selection);
     int Tile_GetValue(int key);
-    void FUN_00700320(int key, int value);
-    void Tile_Set_00a01350(int key, int apString, int flags);
+    void Set_00700320(int key, int value);
+    void Set_00a01350(int key, int apString, int flags);
 };
 
 struct RecipeList
@@ -841,11 +853,11 @@ struct RecipeList
     int m_pHeadNode;
     int m_last;
     void BSSimpleList_ActiveEffect_Insert(RecipeEntry* recipe, int aiRecipeIndex);
-    void FUN_00905820(RecipeEntry* const& recipe);
+    void AddTail_00905820(RecipeEntry* const& recipe);
 };
 
-extern "C" double DAT_01012060;
-extern "C" char UNK_0106f860;
+extern "C" double _gModifierZero_01012060;
+extern "C" char _kListBoxNumFiltered;
 int __cdecl Tile_AddUserTrait(const void* key, int fallback);
 
 struct RecipePanel
@@ -871,7 +883,7 @@ struct RecipePanel
 };
 
 // @fnv 0x00729ae0
-// src: XBOX_PDB 0x00729ae0
+// src: XBOX_RETAIL_PDB 0x00729ae0
 // pdb: ListBox<TESRecipe *>::AddItem | RecipeMenu.obj | retail, call graph, high
 // pdb params: aAssociatedData, apcItemString, apCompareFn, apcTemplateName
 // pdb locals: pnew, pheight
@@ -880,11 +892,11 @@ RecipeEntry* RecipePanel::ListBox_TESRecipe_AddItem(int aAssociatedData, int apc
     if (m_parent != 0 && (m_defaultItem != 0 || apcTemplateName != 0))
     {
         RecipeEntry* current =
-            m_parent->Tile_GetMenu(m_parent, apcTemplateName != 0 ? apcTemplateName : m_defaultItem, 0)->FUN_00a1ddb0();
+            m_parent->Tile_GetMenu(m_parent, apcTemplateName != 0 ? apcTemplateName : m_defaultItem, 0)->Menu_RenderTemplate();
         if (!current->Tile_GetValue(0xfaa))
-            current->FUN_00700320(0xfaa, -1);
+            current->Set_00700320(0xfaa, -1);
         if (apcItemString != 0)
-            current->Tile_Set_00a01350(0xfc4, apcItemString, 1);
+            current->Set_00a01350(0xfc4, apcItemString, 1);
 
         if (apCompareFn != 0)
         {
@@ -894,23 +906,23 @@ RecipeEntry* RecipePanel::ListBox_TESRecipe_AddItem(int aAssociatedData, int apc
         }
         else
         {
-            m_recipes.FUN_00905820(new RecipeEntry(current, &aAssociatedData));
+            m_recipes.AddTail_00905820(new RecipeEntry(current, &aAssociatedData));
             if (ListBox_unsigned_int_GetFlag(0))
             {
                 AccumulateTileHeight(current);
                 ListBox_TESRecipe_SetTotalListHeight();
             }
-            current->FUN_00700320(0xfac, m_nextIndex++);
+            current->Set_00700320(0xfac, m_nextIndex++);
         }
 
         if (GetRaceCount() == 1)
         {
-            if (m_parent->FUN_00a011b0(Tile_AddUserTrait(&UNK_0106f860, -1)) > DAT_01012060)
+            if (m_parent->GetFloat_00a011b0(Tile_AddUserTrait(&_kListBoxNumFiltered, -1)) > _gModifierZero_01012060)
             {
                 MenuNode* notifier = m_parent->FindTraitValue(0xfb0);
                 notifier->RemoveFromReactions();
                 notifier->Tile_Value_AddRefValueAction(0x7d0, current, 0xfb0);
-                notifier->AppendFloatAction(0x7d3, m_parent->FUN_00a011b0(Tile_AddUserTrait(&UNK_0106f860, -1)));
+                notifier->AppendFloatAction(0x7d3, m_parent->GetFloat_00a011b0(Tile_AddUserTrait(&_kListBoxNumFiltered, -1)));
                 notifier->Tile_Value_SetFloat(0);
             }
         }
@@ -926,7 +938,7 @@ struct Item
 {
     bool __thiscall IsTraitNonZero(int);
 };
-extern int UNK_01070244;
+extern int str_Enabled_01070244;
 int __cdecl Tile_AddUserTrait(int*, int);
 
 struct Object
@@ -944,11 +956,12 @@ struct Object
 
 // If the object is ready and the input passes the checks, stores input as current, calls RefreshHighlight and returns true; otherwise returns false.
 // @fnv 0x0072a250
+// src: XBOX_RETAIL_PDB 0x0072a250
 // pdb: ListBox<TESRecipe *>::Highlight | RecipeMenu.obj | retail, vtable slot, high
 // pdb params: apHighlightItem
 bool __thiscall Object::SetCurrentItem(Item* apHighlightItem)
 {
-    if (HasEnabledTrait() && (!apHighlightItem || (ContainsKey(apHighlightItem) && apHighlightItem->IsTraitNonZero(Tile_AddUserTrait(&UNK_01070244, -1)))))
+    if (HasEnabledTrait() && (!apHighlightItem || (ContainsKey(apHighlightItem) && apHighlightItem->IsTraitNonZero(Tile_AddUserTrait(&str_Enabled_01070244, -1)))))
     {
         current = apHighlightItem;
         RefreshHighlight();
@@ -960,10 +973,10 @@ bool __thiscall Object::SetCurrentItem(Item* apHighlightItem)
     }
 }
 
-extern void* DAT_01070610[];
+extern void* _ListBox_PAVTESRecipeComponent_vtable[];
 void __cdecl AddToHeadList(void*);
 
-struct FUN_0072a7c0 : FUN_007240c0, SL
+struct ListBox_TESRecipeComponent : ListBoxBase_View, SL
 {
     int m_0c;
     int m_10;
@@ -976,14 +989,15 @@ struct FUN_0072a7c0 : FUN_007240c0, SL
     short m_2c;
 
     void ListBox_ItemChange_SetFlag(int, int);
-    FUN_0072a7c0();
+    ListBox_TESRecipeComponent();
 };
 
 // @fnv 0x0072a7c0
+// src: XBOX_RETAIL_PDB 0x0072a7c0
 // pdb: ListBox<TESRecipeComponent *>::ListBox<TESRecipeComponent *> | RecipeMenu.obj | retail, object-file run extension, high
-FUN_0072a7c0::FUN_0072a7c0() : FUN_007240c0(), SL()
+ListBox_TESRecipeComponent::ListBox_TESRecipeComponent() : ListBoxBase_View(), SL()
 {
-    m_auiShapeKeys = reinterpret_cast<int>(DAT_01070610);
+    m_auiShapeKeys = reinterpret_cast<int>(_ListBox_PAVTESRecipeComponent_vtable);
     m_14 = 0;
     m_10 = 0;
     m_0c = 0;
@@ -997,32 +1011,33 @@ FUN_0072a7c0::FUN_0072a7c0() : FUN_007240c0(), SL()
     AddToHeadList(this);
 }
 
-struct Member_72a890
+struct ListBox_TESRecipeComponent_Member
 {
-    ~Member_72a890();
+    ~ListBox_TESRecipeComponent_Member();
     int unk00;
 };
 
 void __cdecl InterfaceManager_UnregisterListBox(void* apLB);
 
-class FUN_0072a890_cls
+class ListBox_TESRecipeComponent_View
 {
   public:
-    virtual ~FUN_0072a890_cls();
-    Member_72a890 m_04;
+    virtual ~ListBox_TESRecipeComponent_View();
+    ListBox_TESRecipeComponent_Member m_04;
     void ClearItems();
 };
 
-// Destructor that calls ClearItems, then passes this to FUN_007211c0.
+// Destructor that calls ClearItems, then passes this to UnregisterListBox.
 // @fnv 0x0072a890
+// src: XBOX_DEBUG_PDB 0x0072a890
 // pdb: ListBox<TESRecipeComponent *>::~ListBox<TESRecipeComponent *> | RecipeMenu.obj | debug, call graph, medium
-FUN_0072a890_cls::~FUN_0072a890_cls()
+ListBox_TESRecipeComponent_View::~ListBox_TESRecipeComponent_View()
 {
     ClearItems();
     InterfaceManager_UnregisterListBox(this);
 }
 
-extern "C" char DAT_01070244;
+extern "C" char str_Enabled;
 extern "C" void* __cdecl Tile_AddUserTrait(const char* name, int lookupMode);
 
 struct SelectedOption
@@ -1041,16 +1056,16 @@ struct SelectionManager
     bool IsListBoxEnabled();
     bool ContainsKey(SelectedOption* option);
     void UpdateHighlightTraits();
-    bool UpdateState_0072b5b0(SelectedOption* apHighlightItem);
+    bool Highlight(SelectedOption* apHighlightItem);
 };
 
 // @fnv 0x0072b5b0
-// src: GUESS 0x0072b5b0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x0072b5b0
 // pdb: ListBox<TESConditionItem *>::Highlight | RecipeMenu.obj | retail, vtable slot, high
 // pdb params: apHighlightItem
-bool SelectionManager::UpdateState_0072b5b0(SelectedOption* apHighlightItem)
+bool SelectionManager::Highlight(SelectedOption* apHighlightItem)
 {
-    if (IsListBoxEnabled() && (!apHighlightItem || (ContainsKey(apHighlightItem) && apHighlightItem->IsTraitNonZero(Tile_AddUserTrait(&DAT_01070244, -1)))))
+    if (IsListBoxEnabled() && (!apHighlightItem || (ContainsKey(apHighlightItem) && apHighlightItem->IsTraitNonZero(Tile_AddUserTrait(&str_Enabled, -1)))))
     {
         selectedOption = apHighlightItem;
         UpdateHighlightTraits();
@@ -1064,7 +1079,7 @@ bool SelectionManager::UpdateState_0072b5b0(SelectedOption* apHighlightItem)
 
 struct MenuEntryItem
 {
-    void __thiscall FUN_00700320(int action, unsigned int index);
+    void __thiscall Set_00700320(int action, unsigned int index);
 };
 struct MenuEntry
 {
@@ -1076,8 +1091,8 @@ struct EntryNode
 {
     int m_data;
     int m_next;
-    MenuEntry** __thiscall FUN_006815c0();
-    EntryNode* __thiscall FUN_00726070();
+    MenuEntry** __thiscall GetItem_Class_006815c0();
+    EntryNode* __thiscall BSstrcat_00726070();
 };
 struct MenuBody
 {
@@ -1099,17 +1114,17 @@ struct MenuBody
 // src: XBOX_RETAIL_PDB 0x0072bb60
 // pdb: ListBox<TESRecipe *>::Synchronize | RecipeMenu.obj | retail, call graph, high
 // pdb locals: pnode
-void __thiscall FUN_00729fb0_shell::ListBox_TESRecipe_Synchronize()
+void __thiscall Sort_Class::ListBox_TESRecipe_Synchronize()
 {
     ((MenuBody*)this)->m_uiItemCount = 0;
     ((MenuBody*)this)->m_uiFilterValue = 0.0f;
-    for (EntryNode* pNode = this != 0 ? &((MenuBody*)this)->m_entries : 0; pNode != 0 && *pNode->FUN_006815c0() != 0;
-         pNode = pNode->FUN_00726070())
+    for (EntryNode* pNode = this != 0 ? &((MenuBody*)this)->m_entries : 0; pNode != 0 && *pNode->GetItem_Class_006815c0() != 0;
+         pNode = pNode->BSstrcat_00726070())
     {
-        if ((*pNode->FUN_006815c0())->m_disabled == 0)
+        if ((*pNode->GetItem_Class_006815c0())->m_disabled == 0)
         {
-            (*pNode->FUN_006815c0())->m_item->FUN_00700320(0xfac, ((MenuBody*)this)->m_uiItemCount++);
-            ((MenuBody*)this)->AccumulateTileHeight((*pNode->FUN_006815c0())->m_item);
+            (*pNode->GetItem_Class_006815c0())->m_item->Set_00700320(0xfac, ((MenuBody*)this)->m_uiItemCount++);
+            ((MenuBody*)this)->AccumulateTileHeight((*pNode->GetItem_Class_006815c0())->m_item);
         }
     }
     ((MenuBody*)this)->ListBox_TESRecipe_SetTotalListHeight();
@@ -1134,7 +1149,7 @@ struct Node_b9223
     Inner_b9223** Slot();
 };
 
-struct FUN_0072c130_cls
+struct Synchronize_Class
 {
     int unk00;
     int unk04;
@@ -1154,9 +1169,10 @@ struct FUN_0072c130_cls
 
 // Resets m_1c and m_20, walks the node list calling Call(0xfac, m_1c++) and Log on each slot with m_08 == 0, then calls Finish1 and Finish2.
 // @fnv 0x0072c130
+// src: XBOX_RETAIL_PDB 0x0072c130
 // pdb: ListBox<TESRecipeComponent *>::Synchronize | RecipeMenu.obj | retail, call graph, medium
 // pdb locals: pnode
-void FUN_0072c130_cls::ProcessSlots()
+void Synchronize_Class::ProcessSlots()
 {
     m_1c = 0;
     m_20 = 0.0f;
@@ -1172,8 +1188,8 @@ void FUN_0072c130_cls::ProcessSlots()
     Finish2();
 }
 
-namespace fnv_0072c200 {
-extern const char DAT_01070244[];
+namespace fnv_IsEnabled {
+extern const char str_Enabled[];
 extern void* __cdecl Tile_AddUserTrait(const char* name, int fallback);
 
 
@@ -1184,19 +1200,19 @@ struct MenuTileControl
     int selected;
     Tile* tile;
 
-    bool ProcessAndReturnValue_0072c200();
+    bool IsEnabled();
 };
 
-// Returns true if tile is non-null and its checker accepts the cached value obtained from FUN_00a00940.
+// Returns true if tile is non-null and its checker accepts the cached value obtained from AddUserTrait.
 // @fnv 0x0072c200
-// src: GUESS 0x0072c200 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x0072c200
 // pdb: ListBox<TESRecipeComponent *>::IsEnabled | RecipeMenu.obj | retail, call graph (shared callers), high
-bool MenuTileControl::ProcessAndReturnValue_0072c200()
+bool MenuTileControl::IsEnabled()
 {
-    static void* cachedValue = Tile_AddUserTrait(DAT_01070244, -1);
+    static void* cachedValue = Tile_AddUserTrait(str_Enabled, -1);
     return tile != 0 && tile->IsTraitNonZero(reinterpret_cast<int>(cachedValue));
 }
-}  // namespace fnv_0072c200
+}  // namespace fnv_IsEnabled
 
 
 float __cdecl CeilF(float x);
@@ -1225,7 +1241,7 @@ int __cdecl TraitID(const char* name);
 
 // Computes the scroll step from the tile's visible value and m_height, sets the _scroll_delta float and the _number_of_items count on the tiles.
 // @fnv 0x0072c5d0
-// src: GUESS 0x0072c5d0 (confidence: high)
+// src: XBOX_RETAIL_PDB 0x0072c5d0
 // pdb: ListBox<TESRecipeComponent *>::SetTotalListHeight | RecipeMenu.obj | retail, call graph, medium
 // pdb locals: inumPages, flistHeight
 void ScrollBarHelper::UpdateScrollDeltaAndItemCount()
@@ -1252,7 +1268,7 @@ void ScrollBarHelper::UpdateScrollDeltaAndItemCount()
     }
 }
 
-namespace fnv_0072c7d0 {
+namespace fnv_IsEnabled_0072c7d0 {
 extern "C" const char kListBoxEnabled[];
 
 int __cdecl Tile_AddUserTrait(const char* pcTrait, int iIndex);
@@ -1270,14 +1286,14 @@ class B2C7D0Menu
 
 // Returns true when m_pkTile exists and its GetBool returns true for the cached list-box-enabled trait index.
 // @fnv 0x0072c7d0
-// src: GUESS 0x0072c7d0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x0072c7d0
 // pdb: ListBox<TESConditionItem *>::IsEnabled | RecipeMenu.obj | retail, call graph (shared callers), high
 bool B2C7D0Menu::IsListBoxEnabled()
 {
     static int s_iEnabled = Tile_AddUserTrait(kListBoxEnabled, -1);
     return m_pkTile && m_pkTile->IsTraitNonZero(s_iEnabled);
 }
-}  // namespace fnv_0072c7d0
+}  // namespace fnv_IsEnabled_0072c7d0
 
 int __cdecl CMSprintf(char* apBuffer, int aiSize, const char* apFormat, ...);
 
@@ -1429,24 +1445,25 @@ void CMMenu::RecipeMenu_UpdateLists(int apUpdateObj, int apCategory)
     g_kCMSorter.Sort(CMCompareEntries);
 }
 
-extern char DAT_010705d4;
+extern char _ListBox_PAVTESRecipe_vtable;
 
-struct FUN_00729d80_shell
+struct RemoveAll_Class
 {
     void __thiscall ClearList();
 };
 
-struct FUN_00729a70
+struct ListBox_TESRecipe_View
 {
     ListX m_kNode;
-    virtual ~FUN_00729a70();
+    virtual ~ListBox_TESRecipe_View();
 };
 
 // @fnv 0x00729a70
+// src: XBOX_DEBUG_PDB 0x00729a70
 // pdb: ListBox<TESRecipe *>::~ListBox<TESRecipe *> | RecipeMenu.obj | debug, call graph, medium
-FUN_00729a70::~FUN_00729a70()
+ListBox_TESRecipe_View::~ListBox_TESRecipe_View()
 {
-    ((FUN_00729d80_shell*)this)->ClearList();
+    ((RemoveAll_Class*)this)->ClearList();
     InterfaceManager_UnregisterListBox(this);
 }
 
@@ -1454,30 +1471,30 @@ struct OwnedItem49
 {
     virtual ~OwnedItem49();
 };
-struct FUN_004459e0
+struct ItemChange_View
 {
-    ~FUN_004459e0();
+    ~ItemChange_View();
 };
 struct Pair49
 {
     OwnedItem49* item;
-    FUN_004459e0* extra;
+    ItemChange_View* extra;
 };
-struct FUN_004702f0
+struct scalar_deleting_dtor_Class
 {
-    Pair49** FUN_006815c0();
-    FUN_004702f0* FUN_00726070();
-    void FUN_006ecd40(int);
-    ~FUN_004702f0();
+    Pair49** GetItem_Class_006815c0();
+    scalar_deleting_dtor_Class* BSstrcat_00726070();
+    void Initialize_006ecd40(int);
+    ~scalar_deleting_dtor_Class();
 };
-extern unsigned char DAT_011d8909;
-extern char DAT_0106f8d0;
+extern unsigned char _s_bAllowDetach_011d8909;
+extern char str_NumFiltered;
 int __cdecl Tile_TextToTrait(const char*);
 struct List49
 {
     int context;
     Pair49* first;
-    FUN_004702f0* nodes;
+    scalar_deleting_dtor_Class* nodes;
     Tile* tile;
     int selected;
     int field14;
@@ -1491,25 +1508,26 @@ struct List49
     void ClearList();
 };
 // @fnv 0x00729d80
+// src: XBOX_RETAIL_PDB 0x00729d80
 // pdb: ListBox<TESRecipe *>::RemoveAll | RecipeMenu.obj | retail, vtable slot, high
 // pdb locals: pkSave
 void List49::ClearList()
 {
-    while (nodes && *nodes->FUN_006815c0())
+    while (nodes && *nodes->GetItem_Class_006815c0())
     {
-        FUN_004702f0* next = nodes->FUN_00726070();
-        if (!DAT_011d8909)
-            delete (*nodes->FUN_006815c0())->item;
+        scalar_deleting_dtor_Class* next = nodes->BSstrcat_00726070();
+        if (!_s_bAllowDetach_011d8909)
+            delete (*nodes->GetItem_Class_006815c0())->item;
         if (ListBox_unsigned_int_GetFlag(1))
-            delete (*nodes->FUN_006815c0())->extra;
-        delete *nodes->FUN_006815c0();
-        nodes->FUN_006ecd40(0);
+            delete (*nodes->GetItem_Class_006815c0())->extra;
+        delete *nodes->GetItem_Class_006815c0();
+        nodes->Initialize_006ecd40(0);
         delete nodes;
         nodes = next;
     }
     if (first)
     {
-        if (!DAT_011d8909)
+        if (!_s_bAllowDetach_011d8909)
             delete first->item;
         if (ListBox_unsigned_int_GetFlag(1))
             delete first->extra;
@@ -1519,7 +1537,7 @@ void List49::ClearList()
     count = 0;
     value = 0.0f;
     if (tile)
-        tile->Tile_Set(Tile_TextToTrait(&DAT_0106f8d0), 0.0f, true);
+        tile->Tile_Set(Tile_TextToTrait(&str_NumFiltered), 0.0f, true);
     ListBox_TESRecipe_SetTotalListHeight();
     selected = 0;
     RefreshHighlight();
@@ -1554,8 +1572,8 @@ struct LBBase
     virtual Tile* GetTileAt(int aiIndex, bool abFlag);
 };
 
-// Local ListBox fallback: ListBox.h lacks AddTile, FUN_0072c000,
-// FUN_0072ba50 and RefreshHighlight, which the 0x00729fe0 body calls.
+// Local ListBox fallback: ListBox.h lacks AddTile, SetTotalListHeight,
+// GetLastItem and RefreshHighlight, which the 0x00729fe0 body calls.
 struct LBListBox : LBBase, LBList
 {
     Tile* pParentTile;
@@ -1574,6 +1592,7 @@ struct LBListBox : LBBase, LBList
 
 // Marks each item by apFilter, rebuilds the tile list and item count, updates the _num_filtered trait, and restores the selected tile.
 // @fnv 0x00729fe0
+// src: XBOX_RETAIL_PDB 0x00729fe0
 // pdb: ListBox<TESRecipe *>::Filter | RecipeMenu.obj | retail, call graph, high
 // pdb params: apFilterFn
 // pdb locals: isaveHLIndex, uifilterCount, pnode
@@ -1646,6 +1665,7 @@ struct ListBoxX : ListBoxBase, ListNodeX
 };
 
 // @fnv 0x0072a2c0
+// src: XBOX_RETAIL_PDB 0x0072a2c0
 // pdb: ListBox<TESRecipe *>::GetHighlightTarget | RecipeMenu.obj | retail, vtable slot, high
 // pdb params: aeButton
 // pdb locals: ptarget, idelta, imaxIndex, inewIndex, ioldIndex, pnode
@@ -1745,7 +1765,7 @@ struct SelectionTile
 {
     void Tile_Set(int, float, bool);
     void SetTraitAndReset(int, float);
-    float FUN_00a011b0(int);
+    float GetFloat_00a011b0(int);
     SelectionMenuLink* Tile_GetMenuTile();
 };
 struct SelectionInterface
@@ -1799,26 +1819,26 @@ void SelectionList::ListBox_TESRecipe_RestoreListState(bool abPlayFocusSound)
             if (selected)
             {
 
-                container->Tile_GetMenuTile()->Tile_GetMenu()->HandleClick((int)selected->FUN_00a011b0(0xfaa), selected);
+                container->Tile_GetMenuTile()->Tile_GetMenu()->HandleClick((int)selected->GetFloat_00a011b0(0xfaa), selected);
             }
             SetSelected(0);
         }
     }
 }
 
-struct FUN_007a62e0
+struct InitializeListBoxItem_Class
 {
     int m_iResultCode;
     int m_item;
     int m_data;
-    FUN_007a62e0(RecipeEntry*, int*);
+    InitializeListBoxItem_Class(RecipeEntry*, int*);
 };
 struct EntryList515
 {
     int first;
     int last;
-    void BSSimpleList_ActiveEffect_Insert(FUN_007a62e0*, int);
-    void FUN_00905820(FUN_007a62e0* const&);
+    void BSSimpleList_ActiveEffect_Insert(InitializeListBoxItem_Class*, int);
+    void AddTail_00905820(InitializeListBoxItem_Class* const&);
 };
 struct Panel515
 {
@@ -1846,33 +1866,33 @@ RecipeEntry* Panel515::ListBox_TESRecipeComponent_AddItem(int selection, int cho
 {
     if (parent && (defaultItem || parentId))
     {
-        RecipeEntry* entry = parent->Tile_GetMenu(parent, parentId ? parentId : defaultItem, 0)->FUN_00a1ddb0();
+        RecipeEntry* entry = parent->Tile_GetMenu(parent, parentId ? parentId : defaultItem, 0)->Menu_RenderTemplate();
         if (!entry->Tile_GetValue(0xfaa))
-            entry->FUN_00700320(0xfaa, -1);
+            entry->Set_00700320(0xfaa, -1);
         if (choice)
-            entry->Tile_Set_00a01350(0xfc4, choice, 1);
+            entry->Set_00a01350(0xfc4, choice, 1);
         if (aiRecipeIndex)
         {
-            entries.BSSimpleList_ActiveEffect_Insert(new FUN_007a62e0(entry, &selection), aiRecipeIndex);
+            entries.BSSimpleList_ActiveEffect_Insert(new InitializeListBoxItem_Class(entry, &selection), aiRecipeIndex);
             if (ListBox_unsigned_int_GetFlag(0))
                 ProcessSlots();
         }
         else
         {
-            entries.FUN_00905820(new FUN_007a62e0(entry, &selection));
+            entries.AddTail_00905820(new InitializeListBoxItem_Class(entry, &selection));
             if (ListBox_unsigned_int_GetFlag(0))
             {
                 AccumulateTileHeight(entry);
                 UpdateScrollDeltaAndItemCount();
             }
-            entry->FUN_00700320(0xfac, nextIndex++);
+            entry->Set_00700320(0xfac, nextIndex++);
         }
-        if (GetRaceCount() == 1 && parent->FUN_00a011b0((int)Tile_AddUserTrait(&UNK_0106f860, -1)) > DAT_01012060)
+        if (GetRaceCount() == 1 && parent->GetFloat_00a011b0((int)Tile_AddUserTrait(&_kListBoxNumFiltered, -1)) > _gModifierZero_01012060)
         {
             MenuNode* tile = parent->FindTraitValue(0xfb0);
             tile->RemoveFromReactions();
             tile->Tile_Value_AddRefValueAction(0x7d0, entry, 0xfb0);
-            tile->AppendFloatAction(0x7d3, parent->FUN_00a011b0((int)Tile_AddUserTrait(&UNK_0106f860, -1)));
+            tile->AppendFloatAction(0x7d3, parent->GetFloat_00a011b0((int)Tile_AddUserTrait(&_kListBoxNumFiltered, -1)));
             tile->Tile_Value_SetFloat(0);
         }
         return entry;
@@ -1899,9 +1919,9 @@ struct ListItemNode
 {
     ListItem* item;
     ListItemNode* next;
-    ListItem** FUN_006815c0();
-    ListItemNode* FUN_00726070();
-    void FUN_006ecd40(ListItem* item);
+    ListItem** GetItem_Class_006815c0();
+    ListItemNode* BSstrcat_00726070();
+    void Initialize_006ecd40(ListItem* item);
     ~ListItemNode();
 };
 extern bool _s_bAllowDetach;
@@ -1920,23 +1940,24 @@ struct ListPanel
     float position;
     bool ListBox_unsigned_int_GetFlag(unsigned int flags);
     void UpdateScrollDeltaAndItemCount();
-    void UpdateState_0072c2b0();
+    void UpdateHighlightBoxPos();
     void ClearItems();
 };
 // @fnv 0x0072aba0
+// src: XBOX_RETAIL_PDB 0x0072aba0
 // pdb: ListBox<TESRecipeComponent *>::RemoveAll | RecipeMenu.obj | retail, vtable slot, high
 // pdb locals: pkSave
 void ListPanel::ClearItems()
 {
-    while (next && *next->FUN_006815c0())
+    while (next && *next->GetItem_Class_006815c0())
     {
-        ListItemNode* following = next->FUN_00726070();
+        ListItemNode* following = next->BSstrcat_00726070();
         if (!_s_bAllowDetach)
-            delete (*next->FUN_006815c0())->value;
+            delete (*next->GetItem_Class_006815c0())->value;
         if (ListBox_unsigned_int_GetFlag(1))
-            delete (*next->FUN_006815c0())->tile;
-        delete *next->FUN_006815c0();
-        next->FUN_006ecd40(0);
+            delete (*next->GetItem_Class_006815c0())->tile;
+        delete *next->GetItem_Class_006815c0();
+        next->Initialize_006ecd40(0);
         delete next;
         next = following;
     }
@@ -1955,11 +1976,11 @@ void ListPanel::ClearItems()
         tile->Tile_Set(Tile_TextToTrait("_num_filtered"), 0.0f, true);
     UpdateScrollDeltaAndItemCount();
     selection = 0;
-    UpdateState_0072c2b0();
+    UpdateHighlightBoxPos();
 }
 
 int __cdecl Tile_TextToTrait(const char* name);
-float __cdecl FUN_004bd510(float value, float unit);
+float __cdecl RoundToNearestStep_004bd510(float value, float unit);
 struct NavigationItem : MenuNode
 {
     bool IsTraitNonZero(int property);
@@ -1972,8 +1993,8 @@ struct NavigationNode
 {
     NavigationEntry* entry;
     NavigationNode* next;
-    NavigationEntry** FUN_006815c0();
-    NavigationNode* FUN_00726070();
+    NavigationEntry** GetItem_Class_006815c0();
+    NavigationNode* BSstrcat_00726070();
 };
 struct NavigationList
 {
@@ -1989,10 +2010,11 @@ struct NavigationList
     int unknown14;
     int unknown18;
     unsigned short count;
-    bool ProcessAndReturnValue_0072c200();
+    bool IsEnabled();
     NavigationItem* GetNextItem(int aeButton);
 };
 // @fnv 0x0072ae70
+// src: XBOX_RETAIL_PDB 0x0072ae70
 // pdb: ListBox<TESRecipeComponent *>::GetHighlightTarget | RecipeMenu.obj | retail, vtable slot, high
 // pdb params: aeButton
 // pdb locals: ptarget, idelta, imaxIndex, inewIndex, ioldIndex, pnode
@@ -2009,25 +2031,25 @@ NavigationItem* NavigationList::GetNextItem(int aeButton)
         step = -1;
         break;
     case 15:
-        step = scrollTile ? (int)FUN_004bd510(-scrollTile->FUN_00a011b0(0xfb0) /
-                                                  scrollTile->FUN_00a011b0(Tile_TextToTrait("_scroll_delta")),
+        step = scrollTile ? (int)RoundToNearestStep_004bd510(-scrollTile->GetFloat_00a011b0(0xfb0) /
+                                                  scrollTile->GetFloat_00a011b0(Tile_TextToTrait("_scroll_delta")),
                                               1.0f)
                           : 0;
         break;
     case 16:
-        step = scrollTile ? (int)FUN_004bd510(scrollTile->FUN_00a011b0(0xfb0) /
-                                                  scrollTile->FUN_00a011b0(Tile_TextToTrait("_scroll_delta")),
+        step = scrollTile ? (int)RoundToNearestStep_004bd510(scrollTile->GetFloat_00a011b0(0xfb0) /
+                                                  scrollTile->GetFloat_00a011b0(Tile_TextToTrait("_scroll_delta")),
                                               1.0f)
                           : 0;
         break;
     }
-    if (ProcessAndReturnValue_0072c200() && step && count)
+    if (IsEnabled() && step && count)
     {
         int index = count - 1;
         int last;
         if (current)
         {
-            int previous = (int)current->FUN_00a011b0(0xfac);
+            int previous = (int)current->GetFloat_00a011b0(0xfac);
             if ((last = previous + step) < 0)
                 last = 0;
             else if (last > index)
@@ -2042,19 +2064,19 @@ NavigationItem* NavigationList::GetNextItem(int aeButton)
         }
         while (true)
         {
-            for (NavigationNode* node = this ? &entries : 0; !selected && node && *node->FUN_006815c0();
-                 node = node->FUN_00726070())
+            for (NavigationNode* node = this ? &entries : 0; !selected && node && *node->GetItem_Class_006815c0();
+                 node = node->BSstrcat_00726070())
             {
-                if ((*node->FUN_006815c0())->item->FUN_00a011b0(0xfac) == last)
-                    selected = (*node->FUN_006815c0())->item;
+                if ((*node->GetItem_Class_006815c0())->item->GetFloat_00a011b0(0xfac) == last)
+                    selected = (*node->GetItem_Class_006815c0())->item;
             }
-            if (selected && !selected->IsTraitNonZero(Tile_AddUserTrait(&UNK_01070244, -1)))
+            if (selected && !selected->IsTraitNonZero(Tile_AddUserTrait(&str_Enabled_01070244, -1)))
             {
                 selected = 0;
                 if (step > 0 && ++last > index)
                 {
                     last = index - 1;
-                    while ((!selected || !selected->IsTraitNonZero(Tile_AddUserTrait(&UNK_01070244, -1))) && last >= 0)
+                    while ((!selected || !selected->IsTraitNonZero(Tile_AddUserTrait(&str_Enabled_01070244, -1))) && last >= 0)
                     {
                         selected = FindItem(last--, 0);
                     }
@@ -2063,7 +2085,7 @@ NavigationItem* NavigationList::GetNextItem(int aeButton)
                 else if (step < 0 && --last < 0)
                 {
                     last = 1;
-                    while ((!selected || !selected->IsTraitNonZero(Tile_AddUserTrait(&UNK_01070244, -1))) && last <= index)
+                    while ((!selected || !selected->IsTraitNonZero(Tile_AddUserTrait(&str_Enabled_01070244, -1))) && last <= index)
                     {
                         selected = FindItem(last++, 0);
                     }
@@ -2094,9 +2116,9 @@ struct OwnedEntryNode
 {
     OwnedMenuEntry* entry;
     OwnedEntryNode* next;
-    OwnedMenuEntry** FUN_006815c0();
-    OwnedEntryNode* FUN_00726070();
-    void FUN_006ecd40(int value);
+    OwnedMenuEntry** GetItem_Class_006815c0();
+    OwnedEntryNode* BSstrcat_00726070();
+    void Initialize_006ecd40(int value);
     ~OwnedEntryNode();
 };
 extern unsigned char s_bAllowDetach;
@@ -2114,24 +2136,25 @@ struct RecipeListOwner
     unsigned short flags;
     float value;
     bool ListBox_unsigned_int_GetFlag(unsigned int flags);
-    void UpdateScrollTraits_0072cba0();
+    void SetTotalListHeight();
     void UpdateHighlightTraits();
     void ClearEntries();
 };
 // @fnv 0x0072b350
+// src: XBOX_RETAIL_PDB 0x0072b350
 // pdb: ListBox<TESConditionItem *>::RemoveAll | RecipeMenu.obj | retail, vtable slot, high
 // pdb locals: pkSave
 void RecipeListOwner::ClearEntries()
 {
-    while (remaining && *remaining->FUN_006815c0())
+    while (remaining && *remaining->GetItem_Class_006815c0())
     {
-        OwnedEntryNode* next = remaining->FUN_00726070();
+        OwnedEntryNode* next = remaining->BSstrcat_00726070();
         if (!s_bAllowDetach)
-            delete (*remaining->FUN_006815c0())->object;
+            delete (*remaining->GetItem_Class_006815c0())->object;
         if (ListBox_unsigned_int_GetFlag(1))
-            delete (*remaining->FUN_006815c0())->tile;
-        delete *remaining->FUN_006815c0();
-        remaining->FUN_006ecd40(0);
+            delete (*remaining->GetItem_Class_006815c0())->tile;
+        delete *remaining->GetItem_Class_006815c0();
+        remaining->Initialize_006ecd40(0);
         delete remaining;
         remaining = next;
     }
@@ -2148,13 +2171,13 @@ void RecipeListOwner::ClearEntries()
     value = 0.0f;
     if (tile)
         tile->Set(Tile_TextToTrait("_num_filtered"), 0.0f, true);
-    UpdateScrollTraits_0072cba0();
+    SetTotalListHeight();
     selected = 0;
     UpdateHighlightTraits();
 }
 
 int Tile_TextToTrait(const char*);
-float FUN_004bd510(float, float);
+float RoundToNearestStep_004bd510(float, float);
 struct NavEntry
 {
     Tile* tile;
@@ -2163,8 +2186,8 @@ struct NavNode
 {
     NavEntry* data;
     NavNode* next;
-    NavEntry** FUN_006815c0();
-    NavNode* FUN_00726070();
+    NavEntry** GetItem_Class_006815c0();
+    NavNode* BSstrcat_00726070();
 };
 struct NavBase
 {
@@ -2187,14 +2210,14 @@ struct Navigation : NavBase, NavList
     int unk18;
     unsigned short count;
     bool IsListBoxEnabled();
-    Tile* ProcessEntries_0072b620(int aeButton);
+    Tile* GetHighlightTarget(int aeButton);
 };
 // @fnv 0x0072b620
-// src: GUESS 0x0072b620 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x0072b620
 // pdb: ListBox<TESConditionItem *>::GetHighlightTarget | RecipeMenu.obj | retail, vtable slot, high
 // pdb params: aeButton
 // pdb locals: ptarget, idelta, imaxIndex, inewIndex, ioldIndex, pnode
-Tile* Navigation::ProcessEntries_0072b620(int aeButton)
+Tile* Navigation::GetHighlightTarget(int aeButton)
 {
     Tile* foundVal = 0;
     int delta8 = 0;
@@ -2209,15 +2232,15 @@ Tile* Navigation::ProcessEntries_0072b620(int aeButton)
     case 15:
         delta8 =
             scroll
-                ? (int)FUN_004bd510(
-                      (float)(-scroll->FUN_00a011b0(0xfb0) / scroll->FUN_00a011b0(Tile_TextToTrait("_scroll_delta"))), 1.0f)
+                ? (int)RoundToNearestStep_004bd510(
+                      (float)(-scroll->GetFloat_00a011b0(0xfb0) / scroll->GetFloat_00a011b0(Tile_TextToTrait("_scroll_delta"))), 1.0f)
                 : 0;
         break;
     case 16:
         delta8 =
             scroll
-                ? (int)FUN_004bd510(
-                      (float)(scroll->FUN_00a011b0(0xfb0) / scroll->FUN_00a011b0(Tile_TextToTrait("_scroll_delta"))), 1.0f)
+                ? (int)RoundToNearestStep_004bd510(
+                      (float)(scroll->GetFloat_00a011b0(0xfb0) / scroll->GetFloat_00a011b0(Tile_TextToTrait("_scroll_delta"))), 1.0f)
                 : 0;
         break;
     }
@@ -2227,7 +2250,7 @@ Tile* Navigation::ProcessEntries_0072b620(int aeButton)
         int index;
         if (current)
         {
-            int oldIndex4 = (int)current->FUN_00a011b0(0xfac);
+            int oldIndex4 = (int)current->GetFloat_00a011b0(0xfac);
             index = oldIndex4 + delta8;
             if (index < 0)
                 index = 0;
@@ -2240,19 +2263,19 @@ Tile* Navigation::ProcessEntries_0072b620(int aeButton)
             index = maximum;
         while (true)
         {
-            for (NavNode* node = (NavNode*)static_cast<NavList*>(this); !foundVal && node && *node->FUN_006815c0();
-                 node = node->FUN_00726070())
+            for (NavNode* node = (NavNode*)static_cast<NavList*>(this); !foundVal && node && *node->GetItem_Class_006815c0();
+                 node = node->BSstrcat_00726070())
             {
-                if ((*node->FUN_006815c0())->tile->FUN_00a011b0(0xfac) == index)
-                    foundVal = (*node->FUN_006815c0())->tile;
+                if ((*node->GetItem_Class_006815c0())->tile->GetFloat_00a011b0(0xfac) == index)
+                    foundVal = (*node->GetItem_Class_006815c0())->tile;
             }
-            if (foundVal && !foundVal->IsTraitNonZero(reinterpret_cast<int>(Tile_AddUserTrait(&DAT_01070244, -1))))
+            if (foundVal && !foundVal->IsTraitNonZero(reinterpret_cast<int>(Tile_AddUserTrait(&str_Enabled, -1))))
             {
                 foundVal = 0;
                 if (delta8 > 0 && ++index > maximum)
                 {
                     index = maximum - 1;
-                    while ((!foundVal || !foundVal->IsTraitNonZero(reinterpret_cast<int>(Tile_AddUserTrait(&DAT_01070244, -1)))) && index >= 0)
+                    while ((!foundVal || !foundVal->IsTraitNonZero(reinterpret_cast<int>(Tile_AddUserTrait(&str_Enabled, -1)))) && index >= 0)
                     {
                         foundVal = Get(index--, false);
                     }
@@ -2261,7 +2284,7 @@ Tile* Navigation::ProcessEntries_0072b620(int aeButton)
                 else if (delta8 < 0 && --index < 0)
                 {
                     index = 1;
-                    while ((!foundVal || !foundVal->IsTraitNonZero(reinterpret_cast<int>(Tile_AddUserTrait(&DAT_01070244, -1)))) &&
+                    while ((!foundVal || !foundVal->IsTraitNonZero(reinterpret_cast<int>(Tile_AddUserTrait(&str_Enabled, -1)))) &&
                            index <= maximum)
                     {
                         foundVal = Get(index++, false);
@@ -2283,21 +2306,21 @@ struct List271
     void* unk08;
     void* unk0c;
     SelectedOption* current;
-    bool ProcessAndReturnValue_0072c200();
+    bool IsEnabled();
     bool ContainsKey(SelectedOption* option);
-    void UpdateState_0072c2b0();
-    bool ProcessAndReturnValue_0072ae00(SelectedOption* apHighlightItem);
+    void UpdateHighlightBoxPos();
+    bool Highlight(SelectedOption* apHighlightItem);
 };
 // @fnv 0x0072ae00
-// src: GUESS 0x0072ae00 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x0072ae00
 // pdb: ListBox<TESRecipeComponent *>::Highlight | RecipeMenu.obj | retail, vtable slot, high
 // pdb params: apHighlightItem
-bool List271::ProcessAndReturnValue_0072ae00(SelectedOption* apHighlightItem)
+bool List271::Highlight(SelectedOption* apHighlightItem)
 {
-    if (ProcessAndReturnValue_0072c200() && (!apHighlightItem || (ContainsKey(apHighlightItem) && apHighlightItem->IsTraitNonZero(Tile_AddUserTrait(&DAT_01070244, -1)))))
+    if (IsEnabled() && (!apHighlightItem || (ContainsKey(apHighlightItem) && apHighlightItem->IsTraitNonZero(Tile_AddUserTrait(&str_Enabled, -1)))))
     {
         current = apHighlightItem;
-        UpdateState_0072c2b0();
+        UpdateHighlightBoxPos();
         return true;
     }
     else
@@ -2312,9 +2335,9 @@ struct RcTile
 {
     RcTile* Tile_ReadFile(const char* apName);
     RcMenu* Tile_GetMenu();
-    float FUN_00a011b0(int trait);
+    float GetFloat_00a011b0(int trait);
     void Tile_Set(int trait, float value, bool propagate);
-    void Tile_Set_00a01350(int trait, const char* apString, bool propagate);
+    void Set_00a01350(int trait, const char* apString, bool propagate);
 };
 
 struct RcMenu
@@ -2377,11 +2400,11 @@ struct RcMenu
     int unkFC;
     char unk100;
 
-    void FUN_00a1dc70(RcTile* tile, bool flag);
+    void Menu_SetMenuTile(RcTile* tile, bool flag);
     bool ItemModMenu_IsWellFormedMenu();
-    void FUN_00a1dc20(int abStayHidden);
+    void Menu_PrepForVisibility(int abStayHidden);
     void RecipeMenu_UpdateLists(int apUpdateObj, int apCategory);
-    int FUN_00726070();
+    int BSstrcat_00726070();
 };
 
 struct RcIMSub
@@ -2707,29 +2730,29 @@ struct RcIM : SelectionInterface
 
 
 
-class GlobalObject_0040c150
+class Setting_GlobalObject
 {
   public:
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
 
-extern GlobalObject_0040c150 g_011d2088;
-extern GlobalObject_0040c150 g_011d2b08;
-extern GlobalObject_0040c150 g_011d3090;
-extern GlobalObject_0040c150 g_011d50f8;
-extern GlobalObject_0040c150 g_011d26f4;
-extern GlobalObject_0040c150 g_011d33fc;
+extern Setting_GlobalObject sRecipes;
+extern Setting_GlobalObject sSkillRequirement;
+extern Setting_GlobalObject sIngredients;
+extern Setting_GlobalObject sMadeAt;
+extern Setting_GlobalObject sAccept;
+extern Setting_GlobalObject sExit;
 
-extern Tile* DAT_011d8eb4;
+extern Tile* g_pRecipeItemStatsTile;
 
 void FNV_Warning(int level, const char* fmt, ...);
 void FNV_Warning(const char* fmt, ...);
 int RecipeMenu_GetID();
 RcMenu* Tile_GetMenuByClass(int menuID);
-float FUN_00a01530();
+float GetInterfaceScale_00a01530();
 void DialogMenu_ServiceStart();
 void InterfaceManager_PlayMenuSound(int aeMenuSound);
-TESForm* FUN_00483a00(const char* apSearchID);
+TESForm* GetFormByEditorID(const char* apSearchID);
 char TutorialMenu_Create(BGSMessage* apMessage, int abHelpManual);
 
 // @fnv 0x00726ff0
@@ -2751,53 +2774,53 @@ RcTile* RecipeMenu_Create(int apVendor, int apCategory)
         delete oldMenu;
     }
     RcTile* tile2 = im2->CombatController_GetCombatState()->Tile_ReadFile("Data\\Menus\\recipe_menu.xml");
-    DAT_011d8e90 = (int)(tile2 ? tile2->Tile_GetMenu() : 0);
-    DAT_011d8eac = 0;
-    DAT_011d8eb0 = 0;
-    DAT_011d8eb4 = 0;
-    if (DAT_011d8e90 && ((RcMenu*)DAT_011d8e90)->GetID() == RecipeMenu_GetID())
+    g_pCMPlayer_011d8e90 = (int)(tile2 ? tile2->Tile_GetMenu() : 0);
+    g_pRecipeGlowTile_0 = 0;
+    g_pRecipeGlowTile_1 = 0;
+    g_pRecipeItemStatsTile = 0;
+    if (g_pCMPlayer_011d8e90 && ((RcMenu*)g_pCMPlayer_011d8e90)->GetID() == RecipeMenu_GetID())
     {
-        ((RcMenu*)DAT_011d8e90)->FUN_00a1dc70(tile2, false);
-        if (!((RcMenu*)DAT_011d8e90)->ItemModMenu_IsWellFormedMenu())
+        ((RcMenu*)g_pCMPlayer_011d8e90)->Menu_SetMenuTile(tile2, false);
+        if (!((RcMenu*)g_pCMPlayer_011d8e90)->ItemModMenu_IsWellFormedMenu())
         {
             FNV_Warning("MENUS: Recipe Menu Creation Failed... Are your menu and art resources up to date?");
         }
-        if (tile2->FUN_00a011b0(0xfa7) == 6006.0 || tile2->FUN_00a011b0(0xfa7) == 102.0)
+        if (tile2->GetFloat_00a011b0(0xfa7) == 6006.0 || tile2->GetFloat_00a011b0(0xfa7) == 102.0)
         {
-            tile2->Tile_Set(0xfad, FUN_00a01530(), true);
+            tile2->Tile_Set(0xfad, GetInterfaceScale_00a01530(), true);
         }
         DialogMenu_ServiceStart();
-        ((RcMenu*)DAT_011d8e90)->list6C.Initialize(reinterpret_cast<Tile*>(((RcMenu*)DAT_011d8e90)->tile34), "CM_list_template");
-        ((RcMenu*)DAT_011d8e90)->listA0.Initialize(reinterpret_cast<Tile*>(((RcMenu*)DAT_011d8e90)->tile40), "CM_list_template");
-        ((RcMenu*)DAT_011d8e90)->tile2C->Tile_Set_00a01350(0xfc4, g_011d2088.FUN_00403df0(), true);
-        ((RcMenu*)DAT_011d8e90)->tile5C->Tile_Set_00a01350(0xfc4, g_011d2b08.FUN_00403df0(), true);
-        ((RcMenu*)DAT_011d8e90)->tile54->Tile_Set_00a01350(0xfc4, g_011d3090.FUN_00403df0(), true);
-        ((RcMenu*)DAT_011d8e90)->tile58->Tile_Set_00a01350(0xfc4, g_011d50f8.FUN_00403df0(), true);
-        ((RcMenu*)DAT_011d8e90)->tile44->Tile_Set_00a01350(0xfc4, g_011d26f4.FUN_00403df0(), true);
-        ((RcMenu*)DAT_011d8e90)->tile48->Tile_Set_00a01350(0xfc4, g_011d33fc.FUN_00403df0(), true);
-        ((RcMenu*)DAT_011d8e90)
-            ->tile44->Tile_Set(0xfa1, ((RcMenu*)DAT_011d8e90)->tile44->FUN_00a011b0(0xfa1) - 20.0, true);
-        ((RcMenu*)DAT_011d8e90)
-            ->tile48->Tile_Set(0xfa1, ((RcMenu*)DAT_011d8e90)->tile48->FUN_00a011b0(0xfa1) - 20.0, true);
-        ((RcMenu*)DAT_011d8e90)->unk60 = apVendor;
-        ((RcMenu*)DAT_011d8e90)->unk64 = apCategory;
+        ((RcMenu*)g_pCMPlayer_011d8e90)->list6C.Initialize(reinterpret_cast<Tile*>(((RcMenu*)g_pCMPlayer_011d8e90)->tile34), "CM_list_template");
+        ((RcMenu*)g_pCMPlayer_011d8e90)->listA0.Initialize(reinterpret_cast<Tile*>(((RcMenu*)g_pCMPlayer_011d8e90)->tile40), "CM_list_template");
+        ((RcMenu*)g_pCMPlayer_011d8e90)->tile2C->Set_00a01350(0xfc4, sRecipes.String_00403df0(), true);
+        ((RcMenu*)g_pCMPlayer_011d8e90)->tile5C->Set_00a01350(0xfc4, sSkillRequirement.String_00403df0(), true);
+        ((RcMenu*)g_pCMPlayer_011d8e90)->tile54->Set_00a01350(0xfc4, sIngredients.String_00403df0(), true);
+        ((RcMenu*)g_pCMPlayer_011d8e90)->tile58->Set_00a01350(0xfc4, sMadeAt.String_00403df0(), true);
+        ((RcMenu*)g_pCMPlayer_011d8e90)->tile44->Set_00a01350(0xfc4, sAccept.String_00403df0(), true);
+        ((RcMenu*)g_pCMPlayer_011d8e90)->tile48->Set_00a01350(0xfc4, sExit.String_00403df0(), true);
+        ((RcMenu*)g_pCMPlayer_011d8e90)
+            ->tile44->Tile_Set(0xfa1, ((RcMenu*)g_pCMPlayer_011d8e90)->tile44->GetFloat_00a011b0(0xfa1) - 20.0, true);
+        ((RcMenu*)g_pCMPlayer_011d8e90)
+            ->tile48->Tile_Set(0xfa1, ((RcMenu*)g_pCMPlayer_011d8e90)->tile48->GetFloat_00a011b0(0xfa1) - 20.0, true);
+        ((RcMenu*)g_pCMPlayer_011d8e90)->unk60 = apVendor;
+        ((RcMenu*)g_pCMPlayer_011d8e90)->unk64 = apCategory;
         InterfaceManager_PlayMenuSound(0x24);
         if (!static_cast<RcIM*>(InterfaceManager_GetSingleton())->sub4D4.InterfaceManager_TutorialManager_HasBeenShown(0x26))
         {
-            BGSMessage* message = dynamic_cast<BGSMessage*>(FUN_00483a00("HelpCrafting"));
+            BGSMessage* message = dynamic_cast<BGSMessage*>(GetFormByEditorID("HelpCrafting"));
             if (message)
             {
-                ((RcMenu*)DAT_011d8e90)->unk100 = TutorialMenu_Create(message, 0);
+                ((RcMenu*)g_pCMPlayer_011d8e90)->unk100 = TutorialMenu_Create(message, 0);
                 static_cast<RcIM*>(InterfaceManager_GetSingleton())->sub4D4.SetFlag2(0x26);
             }
         }
-        ((RcMenu*)DAT_011d8e90)->FUN_00a1dc20(0);
-        ((RcMenu*)DAT_011d8e90)->RecipeMenu_UpdateLists(0, apCategory);
+        ((RcMenu*)g_pCMPlayer_011d8e90)->Menu_PrepForVisibility(0);
+        ((RcMenu*)g_pCMPlayer_011d8e90)->RecipeMenu_UpdateLists(0, apCategory);
         return tile2;
     }
-    else if (DAT_011d8e90 && ((RcMenu*)DAT_011d8e90)->FUN_00726070())
+    else if (g_pCMPlayer_011d8e90 && ((RcMenu*)g_pCMPlayer_011d8e90)->BSstrcat_00726070())
     {
-        delete (RcMenu*)DAT_011d8e90;
+        delete (RcMenu*)g_pCMPlayer_011d8e90;
     }
     return 0;
 }
@@ -2841,6 +2864,7 @@ struct HLListItem
 
 // Updates the _highlight_y and _selected_height tile values from pItem, then shows or hides the lb_highlight_box children based on pItem->IsSelected().
 // @fnv 0x0072bce0
+// src: XBOX_RETAIL_PDB 0x0072bce0
 // pdb: ListBox<TESRecipe *>::UpdateHighlightBoxPos | RecipeMenu.obj | retail, call graph, high
 // pdb locals: phighlightY, pselectedHeight, hlBox, tmp
 void HLListItem::RefreshHighlight()
@@ -2918,10 +2942,10 @@ void HLListItem::RefreshHighlight()
 int __cdecl RegisterTrait(const char*, int);
 HighlightTile_recipemenu* __cdecl FindHighlight(HighlightTile_recipemenu*, const char*);
 // @fnv 0x0072c2b0
-// src: GUESS 0x0072c2b0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x0072c2b0
 // pdb: ListBox<TESRecipeComponent *>::UpdateHighlightBoxPos | RecipeMenu.obj | retail, call graph, high
 // pdb locals: phighlightY, pselectedHeight, hlBox, tmp
-void HighlightList_recipemenu::UpdateState_0072c2b0()
+void HighlightList_recipemenu::UpdateHighlightBoxPos()
 {
     static int highlightY = RegisterTrait("_highlight_y", -1);
     static int selectedHeight = RegisterTrait("_selected_height", -1);
@@ -2992,7 +3016,7 @@ void HighlightList_recipemenu::UpdateState_0072c2b0()
     }
 }
 
-namespace fnv_0072c880 {
+namespace fnv_UpdateHighlightBoxPos {
 int __cdecl HLTraitNameToID(const char* apName, int aiDefault);
 
 struct HLItem
@@ -3030,7 +3054,7 @@ struct HLListItem
 
 // Sets the tile's _highlight_y and _selected_height values from pItem, then enables or disables the lb_highlight_box sides based on GetSpeechChallengeFailure.
 // @fnv 0x0072c880
-// src: GUESS 0x0072c880 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x0072c880
 // pdb: ListBox<TESConditionItem *>::UpdateHighlightBoxPos | RecipeMenu.obj | retail, call graph, high
 // pdb locals: phighlightY, pselectedHeight, hlBox, tmp
 void HLListItem::UpdateHighlightTraits()
@@ -3104,32 +3128,33 @@ void HLListItem::UpdateHighlightTraits()
         }
     }
 }
-}  // namespace fnv_0072c880
+}  // namespace fnv_UpdateHighlightBoxPos
 
-class FUN_0046ffb0
+class DestroySimpleList_Class
 {
   public:
-    ~FUN_0046ffb0();
+    ~DestroySimpleList_Class();
     void* m_item;
     void* m_pkNext;
 };
 
 void __cdecl InterfaceManager_UnregisterListBox(void* apLB);
 
-class FUN_0072b2e0
+class ListBox_TESConditionItem
 {
   public:
-    virtual ~FUN_0072b2e0();
+    virtual ~ListBox_TESConditionItem();
 
     void ClearEntries();
 
-    FUN_0046ffb0 m_kList;
+    DestroySimpleList_Class m_kList;
 };
 
-// Destroys the entry list by clearing its entries and then calling FUN_007211c0 on itself.
+// Destroys the entry list by clearing its entries and then calling UnregisterListBox on itself.
 // @fnv 0x0072b2e0
+// src: XBOX_DEBUG_PDB 0x0072b2e0
 // pdb: ListBox<TESConditionItem *>::~ListBox<TESConditionItem *> | RecipeMenu.obj | debug, call graph, medium
-FUN_0072b2e0::~FUN_0072b2e0()
+ListBox_TESConditionItem::~ListBox_TESConditionItem()
 {
     ClearEntries();
     InterfaceManager_UnregisterListBox(this);
@@ -3154,11 +3179,11 @@ struct CategoryList
     int unk24;
     int unk28;
     int unk2C;
-    void FUN_007312e0();
+    void Reset_007312e0();
     void ApplyFilter(bool(__cdecl* apFilterFn)(TESChallenge*));
     void ListBox_TESRecipe_RestoreListState(bool abPlayFocusSound);
 };
-extern void* DAT_011d8ea8;
+extern void* g_iRecipeMaxCraftCount;
 void CraftRecipe();
 void QuantityMenu_Create(void* aiMaxAmount, void(__cdecl* afpCallback)(), int aiStartAmount);
 void Interface_PlayMenuSound(int value);
@@ -3184,6 +3209,7 @@ struct CategoryMenu
 
 // Handles a menu action: opens a quantity menu for action 7, resets state for 8, or cycles the selected category and refreshes the list for 0-2.
 // @fnv 0x007274b0
+// src: XBOX_RETAIL_PDB 0x007274b0
 // pdb: RecipeMenu::DoClick | RecipeMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 void CategoryMenu::OnAction(int aiID, RcTile* apTarget)
@@ -3193,79 +3219,79 @@ void CategoryMenu::OnAction(int aiID, RcTile* apTarget)
     switch (aiID)
     {
     case 7:
-        QuantityMenu_Create(DAT_011d8ea8, CraftRecipe, 0x7fffffff);
+        QuantityMenu_Create(g_iRecipeMaxCraftCount, CraftRecipe, 0x7fffffff);
         break;
     case 8:
-        DAT_011d8ea5 = 0;
+        g_bRecipeHandlingGamepad = 0;
         RecipeMenu_Close();
         break;
     case 0:
     case 1:
     case 2:
-        if ((unsigned char)DAT_011d8ea5)
+        if ((unsigned char)g_bRecipeHandlingGamepad)
             break;
         Interface_PlayMenuSound(unk68);
-        DAT_0119fbf4 += aiID ? 1 : -1;
-        if (DAT_0119fbf4 < -1)
-            DAT_0119fbf4 = ((BSSimpleArray<TESChallenge*>*)RecipeMenu_GetFilterList())->GetSize() - 1;
-        else if ((unsigned int)DAT_0119fbf4 >= ((BSSimpleArray<TESChallenge*>*)RecipeMenu_GetFilterList())->GetSize())
-            DAT_0119fbf4 = -1;
-        if (DAT_0119fbf4 != -1)
-            tiles[1]->Tile_Set_00a01350(
-                0xfc4, ((BSSimpleArray<TESChallenge*>*)RecipeMenu_GetFilterList())->GetAt(DAT_0119fbf4)->GetFullName(), true);
+        g_iRecipeFilterIndex += aiID ? 1 : -1;
+        if (g_iRecipeFilterIndex < -1)
+            g_iRecipeFilterIndex = ((BSSimpleArray<TESChallenge*>*)RecipeMenu_GetFilterList())->GetSize() - 1;
+        else if ((unsigned int)g_iRecipeFilterIndex >= ((BSSimpleArray<TESChallenge*>*)RecipeMenu_GetFilterList())->GetSize())
+            g_iRecipeFilterIndex = -1;
+        if (g_iRecipeFilterIndex != -1)
+            tiles[1]->Set_00a01350(
+                0xfc4, ((BSSimpleArray<TESChallenge*>*)RecipeMenu_GetFilterList())->GetAt(g_iRecipeFilterIndex)->GetFullName(), true);
         else
-            tiles[1]->Tile_Set_00a01350(0xfc4, g_011d2088.FUN_00403df0(), true);
+            tiles[1]->Set_00a01350(0xfc4, sRecipes.String_00403df0(), true);
         list6C.SetSelected(list6C.GetTile(0, false));
         list6C.v10();
-        list6C.FUN_007312e0();
+        list6C.Reset_007312e0();
         list6C.ApplyFilter(IsThresholdDifferent);
         list6C.ListBox_TESRecipe_RestoreListState(true);
         break;
     }
 }
 
-struct FUN_00726070_shell
+struct BSstrcat_Class_00726070
 {
-    TESForm* FUN_00726070();
+    TESForm* BSstrcat_00726070();
 };
 
-struct FUN_00726070_shell_b
+struct BSstrcat_shell_b
 {
-    TESForm* FUN_00726070();
+    TESForm* BSstrcat_00726070();
 };
 
-struct FUN_00408da0_shell
+struct TESModel_View
 {
     void* TESModel_GetModel();
 };
 
-struct FUN_00728cd0_pair
+struct RecipeMenu_pair
 {
     int m_00;
-    FUN_00726070_shell* m_04;
+    BSstrcat_Class_00726070* m_04;
 };
 
-struct FUN_00728cd0_pair_b
+struct RecipeMenu_pair_b
 {
     int m_00;
-    FUN_00726070_shell_b* m_04;
+    BSstrcat_shell_b* m_04;
 };
 
-extern int DAT_01183028;
-extern int DAT_01183158;
-void* __cdecl FUN_00ec43fb(void*, bool, int*, int*, int);
+extern int FNV_RTTI_TESForm;
+extern int RTTI_TESFullName;
+void* __cdecl FNV_DynamicCast_00ec43fb(void*, bool, int*, int*, int);
 int __cdecl _tcscmp(void*, void*);
 
-// Compares the full names of two forms by casting their TESForm pointers to TESFullName and calling FUN_00469880 on the resulting name data.
+// Compares the full names of two forms by casting their TESForm pointers to TESFullName and calling tcscmp on the resulting name data.
 // @fnv 0x00728cd0
-// src: COMMUNITY 0x00728cd0
+// src: XBOX_RETAIL_PDB 0x00728cd0
 // pdb: RecipeMenu::SortFunc | RecipeMenu.obj | retail, upstream name already matches, high
 // pdb params: apItem1, apItem2
 // pdb locals: pname2, iresult, pname1
-int __cdecl RecipeMenu_SortFunc(FUN_00728cd0_pair* apItem1, FUN_00728cd0_pair_b* apItem2)
+int __cdecl RecipeMenu_SortFunc(RecipeMenu_pair* apItem1, RecipeMenu_pair_b* apItem2)
 {
-    FUN_00408da0_shell* right = (FUN_00408da0_shell*)dynamic_cast<TESFullName*>(apItem1->m_04->FUN_00726070());
-    FUN_00408da0_shell* left = (FUN_00408da0_shell*)dynamic_cast<TESFullName*>(apItem2->m_04->FUN_00726070());
+    TESModel_View* right = (TESModel_View*)dynamic_cast<TESFullName*>(apItem1->m_04->BSstrcat_00726070());
+    TESModel_View* left = (TESModel_View*)dynamic_cast<TESFullName*>(apItem2->m_04->BSstrcat_00726070());
     void* l = right->TESModel_GetModel();
     void* r = left->TESModel_GetModel();
     int result = 0;
@@ -3273,8 +3299,8 @@ int __cdecl RecipeMenu_SortFunc(FUN_00728cd0_pair* apItem1, FUN_00728cd0_pair_b*
     return result;
 }
 
-namespace fnv_00726df0 {
-struct FUN_00a1c4a0
+namespace fnv_RecipeMenu {
+struct Menu_View
 {
     virtual void MenuVirtual();
     int m_04;
@@ -3303,10 +3329,10 @@ struct FUN_00a1c4a0
     int m_60;
     int m_64;
     int m_68;
-    FUN_00a1c4a0();
-    ~FUN_00a1c4a0();
+    Menu_View();
+    ~Menu_View();
 };
-struct FUN_007299a0
+struct ListBox_TESRecipe
 {
     int m_00;
     int m_04;
@@ -3320,11 +3346,11 @@ struct FUN_007299a0
     int m_24;
     int m_28;
     int m_2c;
-    FUN_007299a0* m_pOwnerObject;
-    FUN_007299a0();
-    ~FUN_007299a0();
+    ListBox_TESRecipe* m_pOwnerObject;
+    ListBox_TESRecipe();
+    ~ListBox_TESRecipe();
 };
-struct FUN_0072a7c0
+struct ListBox_TESRecipeComponent
 {
     int m_00;
     int m_04;
@@ -3338,61 +3364,62 @@ struct FUN_0072a7c0
     int m_24;
     int m_28;
     int m_2c;
-    FUN_0072a7c0();
-    ~FUN_0072a7c0();
+    ListBox_TESRecipeComponent();
+    ~ListBox_TESRecipeComponent();
 };
-extern char str_0106ed20[];
-extern char str_0106ed18[];
-extern char str_01070474[];
-extern int DAT_011d8e98;
-extern int DAT_011d8e9c;
-extern int DAT_011d8ea0;
-extern int DAT_011d8e94;
-extern int DAT_011d8ea8;
+extern char g_ac72CEB0Trait0_0106ed20[];
+extern char g_ac72CEB0Trait1[];
+extern char str_IsRecipeSelected[];
+extern int g_iRecipeMenuTraitID_0;
+extern int g_iRecipeMenuTraitID_1;
+extern int g_iIsRecipeSelectedTraitID;
+extern int g_pSelectedRecipe;
+extern int g_iRecipeMaxCraftCount;
 int __cdecl Tile_TextToTrait(char const*);
 struct Manager726
 {
-    void FUN_008454f0(int);
+    void Clear_Class_008454f0(int);
 };
-struct FUN_00726df0 : FUN_00a1c4a0
+struct RecipeMenu_View : Menu_View
 {
-    FUN_007299a0 m_6c;
-    FUN_0072a7c0 m_a0;
+    ListBox_TESRecipe m_6c;
+    ListBox_TESRecipeComponent m_a0;
     ListBox<TESQuest*> m_d0;
     bool m_100;
     virtual void MenuVirtual();
-    FUN_00726df0();
+    RecipeMenu_View();
 };
-// Initializes global string handles, sets m_6c owner, calls FUN_008454f0, and sets m_68 and m_100.
+// Initializes global string handles, sets m_6c owner, calls Clear_Class_008454f0, and sets m_68 and m_100.
 // @fnv 0x00726df0
+// src: XBOX_RETAIL_PDB 0x00726df0
 // pdb: RecipeMenu::RecipeMenu | RecipeMenu.obj | retail, unique string literal, high
-FUN_00726df0::FUN_00726df0()
+RecipeMenu_View::RecipeMenu_View()
 {
-    DAT_011d8e98 = Tile_TextToTrait(str_0106ed20);
-    DAT_011d8e9c = Tile_TextToTrait(str_0106ed18);
-    DAT_011d8ea0 = Tile_TextToTrait(str_01070474);
-    DAT_011d8e94 = 0;
+    g_iRecipeMenuTraitID_0 = Tile_TextToTrait(g_ac72CEB0Trait0_0106ed20);
+    g_iRecipeMenuTraitID_1 = Tile_TextToTrait(g_ac72CEB0Trait1);
+    g_iIsRecipeSelectedTraitID = Tile_TextToTrait(str_IsRecipeSelected);
+    g_pSelectedRecipe = 0;
     m_6c.m_pOwnerObject = &m_6c;
-    DAT_011d8ea8 = 0;
-    reinterpret_cast<Manager726*>(RecipeMenu_GetFilterList())->FUN_008454f0(1);
+    g_iRecipeMaxCraftCount = 0;
+    reinterpret_cast<Manager726*>(RecipeMenu_GetFilterList())->Clear_Class_008454f0(1);
     m_68 = 3;
     m_100 = false;
 }
-}  // namespace fnv_00726df0
+}  // namespace fnv_RecipeMenu
 
 // The shared biped component has no declaration for the icon path accessor.
 struct ArmorNames
 {
-    const char* FUN_00481280(int);
+    const char* GetIconTextureNameForSex(int);
 };
 
 struct StatValues
 {
-    int FUN_0066ef20(int);
+    int ActorValueOwner_GetClampedActorValue(int);
 };
 struct RecipeInventoryCount
 {
-    unsigned FUN_00726070();
+    unsigned BSstrcat_00726070();
 };
 struct ActorData
 {
@@ -3502,19 +3529,19 @@ struct ActorData
     int unk9C;
     int unkA0;
     StatValues stats;
-    FUN_004459e0* TESObjectREFR_GetInventoryItem_00576260(TESBoundObject*, int);
+    ItemChange_View* TESObjectREFR_GetInventoryItem(TESBoundObject*, int);
 };
 struct Entry
 {
-    TESForm* FUN_00726070();
+    TESForm* BSstrcat_00726070();
     unsigned Modelloader_GetReferencedThis();
 };
 struct EntryListNode
 {
-    Entry*& FUN_006815c0();
-    EntryListNode* FUN_00726070();
-    unsigned FUN_005ae380();
-    bool FUN_008256d0();
+    Entry*& GetItem_Class_006815c0();
+    EntryListNode* BSstrcat_00726070();
+    unsigned srand_005ae380();
+    bool IsEmpty_Class_008256d0();
 };
 struct Category
 {
@@ -3524,15 +3551,15 @@ struct Category
 struct RecipeData
 {
     Category* GetField54();
-    EntryListNode* ComputeValue_005a8080();
+    EntryListNode* GetRankDataList_005a8080();
     EntryListNode* BSFile_GetDevice();
-    Category* FUN_006286d0();
-    int FUN_0059bb30();
-    int FUN_0045cd60();
+    Category* GetThreshold();
+    int GetThreadID_0059bb30();
+    int GetNext_0045cd60();
 };
 struct TileRef
 {
-    Tile*& FUN_007b5370();
+    Tile*& Find_007b5370();
 };
 struct RecipeAddedItem
 {
@@ -3549,22 +3576,22 @@ struct RecipeBox
     virtual TESForm* SelectAt(int, bool);
     virtual void v6();
     virtual void Clear();
-    virtual void Sort(int(__cdecl*)(FUN_00728cd0_pair*, FUN_00728cd0_pair_b*));
+    virtual void Sort(int(__cdecl*)(RecipeMenu_pair*, RecipeMenu_pair_b*));
     int unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
     RecipeBox* current;
-    void FUN_007312e0();
+    void Reset_007312e0();
     void ListBox_TESRecipe_RestoreListState(int);
-    Entry* FUN_007a1910();
+    Entry* GetSelectedData_007a1910();
     RecipeAddedItem* ListBox_TESRecipeComponent_AddItem(Entry*, const char*, int, int);
 };
-extern RecipeData* DAT_011d8e94;
+extern RecipeData* g_pSelectedRecipe;
 int __cdecl BSsprintf(char*, int, const char*, ...);
 const char* __cdecl ConvertFromUni(const char*, bool);
-const char* __cdecl FUN_0066e950(int);
+const char* __cdecl GetActorValueName(int);
 int __cdecl TESBipedModelForm_GetMessageIcon_0(TESObjectARMO*, FNVAuxController*);
 struct SexData
 {
-    int FUN_0087f4c0();
+    int Actor_GetSex();
 };
 struct RecipeEnterMenu
 {
@@ -3585,7 +3612,7 @@ struct RecipeEnterMenu
 };
 // Handles actions 3, 6, and 15 to switch recipe views, rebuild ingredient details, and update selected item tiles.
 // @fnv 0x00727b10
-// src: XBOX_PDB 0x00727b10
+// src: XBOX_RETAIL_PDB 0x00727b10
 // pdb: RecipeMenu::DoEnter | RecipeMenu.obj | retail, string-set bridge, high
 // pdb params: aiID, apTarget
 // pdb locals: pCurrItemForDisplay, bBreakdown, pactor, sCategoryName, pComponentList, buf, pname, pingredientBO, iCount, pingitem, pselectedTile, picon
@@ -3597,7 +3624,7 @@ void RecipeEnterMenu::RecipeMenu_DoEnter(int aiID, Tile* apTarget)
     {
     case 3:
         Activate(6, 0);
-        first.FUN_007312e0();
+        first.Reset_007312e0();
         second.SetSelected(0);
         first.ListBox_TESRecipe_RestoreListState(0);
         break;
@@ -3607,135 +3634,135 @@ void RecipeEnterMenu::RecipeMenu_DoEnter(int aiID, Tile* apTarget)
         InterfaceManager_GetSingleton();
         if (InterfaceManager_Has360Controller())
             second.SetSelected(second.SelectAt(0, false));
-        DAT_011d8ea5 = 1;
+        g_bRecipeHandlingGamepad = 1;
         Refresh(15, second.GetSelected());
         break;
     case 15: {
         Entry* selected = 0;
         bool alternate = false;
-        if ((unsigned char)DAT_011d8ea5)
+        if ((unsigned char)g_bRecipeHandlingGamepad)
         {
-            if (second.FUN_007a1910())
-                selected = second.FUN_007a1910();
+            if (second.GetSelectedData_007a1910())
+                selected = second.GetSelectedData_007a1910();
         }
         else
         {
-            tiles[10]->FUN_00700320(0xfa3, 0);
-            tiles[9]->FUN_00700320(0xfa3, 0);
-            if (first.current->FUN_007a1910())
-                DAT_011d8e94 = (RecipeData*)first.current->FUN_007a1910();
+            tiles[10]->Set_00700320(0xfa3, 0);
+            tiles[9]->Set_00700320(0xfa3, 0);
+            if (first.current->GetSelectedData_007a1910())
+                g_pSelectedRecipe = (RecipeData*)first.current->GetSelectedData_007a1910();
             ActorData* owner =
-                ((RecipeEnterMenu*)DAT_011d8e90)->actor && ((RecipeEnterMenu*)DAT_011d8e90)->actor->IsValid()
-                    ? ((RecipeEnterMenu*)DAT_011d8e90)->actor
+                ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->actor && ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->actor->IsValid()
+                    ? ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->actor
                     : 0;
-            if (DAT_011d8e94)
+            if (g_pSelectedRecipe)
             {
                 const char* categoryName = "*** MISSING CATEGORY ***";
-                if (DAT_011d8e94->GetField54())
-                    categoryName = DAT_011d8e94->GetField54()->name.GetFullName();
-                ((RecipeEnterMenu*)DAT_011d8e90)->tiles[4]->Tile_Set_00a01350(0xfc4, categoryName, true);
-                if (((RecipeEnterMenu*)DAT_011d8e90)->category == DAT_011d8e94->GetField54())
-                    ((RecipeEnterMenu*)DAT_011d8e90)->tiles[4]->FUN_00700320(0xfa9, 255);
+                if (g_pSelectedRecipe->GetField54())
+                    categoryName = g_pSelectedRecipe->GetField54()->name.GetFullName();
+                ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->tiles[4]->Set_00a01350(0xfc4, categoryName, true);
+                if (((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->category == g_pSelectedRecipe->GetField54())
+                    ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->tiles[4]->Set_00700320(0xfa9, 255);
                 else
-                    ((RecipeEnterMenu*)DAT_011d8e90)->tiles[4]->FUN_00700320(0xfa9, 127);
-                EntryListNode* list = DAT_011d8e94->ComputeValue_005a8080();
+                    ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->tiles[4]->Set_00700320(0xfa9, 127);
+                EntryListNode* list = g_pSelectedRecipe->GetRankDataList_005a8080();
                 second.Clear();
-                selected = DAT_011d8e94->BSFile_GetDevice()->FUN_006815c0();
-                if (DAT_011d8e94->BSFile_GetDevice()->FUN_005ae380() > 1 &&
-                    DAT_011d8e94->ComputeValue_005a8080()->FUN_005ae380() == 1)
+                selected = g_pSelectedRecipe->BSFile_GetDevice()->GetItem_Class_006815c0();
+                if (g_pSelectedRecipe->BSFile_GetDevice()->srand_005ae380() > 1 &&
+                    g_pSelectedRecipe->GetRankDataList_005a8080()->srand_005ae380() == 1)
                 {
-                    list = DAT_011d8e94->BSFile_GetDevice();
-                    ((RecipeEnterMenu*)DAT_011d8e90)
+                    list = g_pSelectedRecipe->BSFile_GetDevice();
+                    ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)
                         ->tiles[11]
-                        ->Tile_Set_00a01350(0xfc4, DAT_011d8e94->FUN_006286d0()->name.GetFullName(), true);
+                        ->Set_00a01350(0xfc4, g_pSelectedRecipe->GetThreshold()->name.GetFullName(), true);
                     alternate = true;
                 }
                 else
-                    ((RecipeEnterMenu*)DAT_011d8e90)->tiles[11]->Tile_Set_00a01350(0xfc4, g_011d3090.FUN_00403df0(), true);
-                while (list && !list->FUN_008256d0())
+                    ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->tiles[11]->Set_00a01350(0xfc4, sIngredients.String_00403df0(), true);
+                while (list && !list->IsEmpty_Class_008256d0())
                 {
                     char label[256];
-                    TESFullName* name = dynamic_cast<TESFullName*>(list->FUN_006815c0()->FUN_00726070());
+                    TESFullName* name = dynamic_cast<TESFullName*>(list->GetItem_Class_006815c0()->BSstrcat_00726070());
                     if (name && owner)
                     {
-                        TESBoundObject* bound = dynamic_cast<TESBoundObject*>(list->FUN_006815c0()->FUN_00726070());
+                        TESBoundObject* bound = dynamic_cast<TESBoundObject*>(list->GetItem_Class_006815c0()->BSstrcat_00726070());
                         if (bound)
                         {
-                            FUN_004459e0* have = owner->TESObjectREFR_GetInventoryItem_00576260(bound, 0);
-                            unsigned inventory = have ? ((RecipeInventoryCount*)have)->FUN_00726070() : 0;
+                            ItemChange_View* have = owner->TESObjectREFR_GetInventoryItem(bound, 0);
+                            unsigned inventory = have ? ((RecipeInventoryCount*)have)->BSstrcat_00726070() : 0;
                             delete have;
                             if (alternate)
                                 BSsprintf(label, 256, "%s (%d)", ((FNStub*)name)->GetFullName(),
-                                             list->FUN_006815c0()->Modelloader_GetReferencedThis());
+                                             list->GetItem_Class_006815c0()->Modelloader_GetReferencedThis());
                             else
                                 BSsprintf(label, 256, "%s (%d/%d)", ((FNStub*)name)->GetFullName(), inventory,
-                                             list->FUN_006815c0()->Modelloader_GetReferencedThis());
-                            RecipeAddedItem* added = second.ListBox_TESRecipeComponent_AddItem(list->FUN_006815c0(), label, 0, 0);
-                            if (inventory < list->FUN_006815c0()->Modelloader_GetReferencedThis() && !alternate)
-                                added->tile.FUN_007b5370()->FUN_00700320(0xfa9, 127);
+                                             list->GetItem_Class_006815c0()->Modelloader_GetReferencedThis());
+                            RecipeAddedItem* added = second.ListBox_TESRecipeComponent_AddItem(list->GetItem_Class_006815c0(), label, 0, 0);
+                            if (inventory < list->GetItem_Class_006815c0()->Modelloader_GetReferencedThis() && !alternate)
+                                added->tile.Find_007b5370()->Set_00700320(0xfa9, 127);
                             else
-                                added->tile.FUN_007b5370()->FUN_00700320(0xfa9, 255);
+                                added->tile.Find_007b5370()->Set_00700320(0xfa9, 255);
                         }
                     }
                     else
-                        second.ListBox_TESRecipeComponent_AddItem(list->FUN_006815c0(), ConvertFromUni("ERROR WITH CAST", false), 0, 0);
-                    list = list->FUN_00726070();
+                        second.ListBox_TESRecipeComponent_AddItem(list->GetItem_Class_006815c0(), ConvertFromUni("ERROR WITH CAST", false), 0, 0);
+                    list = list->BSstrcat_00726070();
                 }
                 second.Sort(RecipeMenu_SortFunc);
                 if (owner)
                 {
                     char skill[256];
                     skill[0] = 0;
-                    if (DAT_011d8e94->FUN_0059bb30() > -1)
-                        BSsprintf(skill, 256, "%s (%d/%d)", FUN_0066e950(DAT_011d8e94->FUN_0059bb30()),
-                                     owner->stats.FUN_0066ef20(DAT_011d8e94->FUN_0059bb30()),
-                                     DAT_011d8e94->FUN_0045cd60());
-                    ((RecipeEnterMenu*)DAT_011d8e90)->tiles[5]->Tile_Set_00a01350(0xfc4, skill, true);
-                    if (DAT_011d8e94->FUN_0059bb30() > -1 &&
-                        owner->stats.FUN_0066ef20(DAT_011d8e94->FUN_0059bb30()) < DAT_011d8e94->FUN_0045cd60())
-                        ((RecipeEnterMenu*)DAT_011d8e90)->tiles[5]->FUN_00700320(0xfa9, 127);
+                    if (g_pSelectedRecipe->GetThreadID_0059bb30() > -1)
+                        BSsprintf(skill, 256, "%s (%d/%d)", GetActorValueName(g_pSelectedRecipe->GetThreadID_0059bb30()),
+                                     owner->stats.ActorValueOwner_GetClampedActorValue(g_pSelectedRecipe->GetThreadID_0059bb30()),
+                                     g_pSelectedRecipe->GetNext_0045cd60());
+                    ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->tiles[5]->Set_00a01350(0xfc4, skill, true);
+                    if (g_pSelectedRecipe->GetThreadID_0059bb30() > -1 &&
+                        owner->stats.ActorValueOwner_GetClampedActorValue(g_pSelectedRecipe->GetThreadID_0059bb30()) < g_pSelectedRecipe->GetNext_0045cd60())
+                        ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->tiles[5]->Set_00700320(0xfa9, 127);
                     else
-                        ((RecipeEnterMenu*)DAT_011d8e90)->tiles[5]->FUN_00700320(0xfa9, 255);
+                        ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->tiles[5]->Set_00700320(0xfa9, 255);
                 }
-                if (RecipeMenu_CanMakeRecipe(DAT_011d8e94))
-                    ((RecipeEnterMenu*)DAT_011d8e90)->tiles[7]->FUN_00700320(0xfaf, 1);
+                if (RecipeMenu_CanMakeRecipe(g_pSelectedRecipe))
+                    ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->tiles[7]->Set_00700320(0xfaf, 1);
                 else
-                    ((RecipeEnterMenu*)DAT_011d8e90)->tiles[7]->FUN_00700320(0xfaf, 0);
+                    ((RecipeEnterMenu*)g_pCMPlayer_011d8e90)->tiles[7]->Set_00700320(0xfaf, 0);
             }
         }
         if (selected)
         {
-            RecipeMenu_PopulateItemStatsDisplay(selected->FUN_00726070(), tiles[10]);
-            tiles[10]->FUN_00700320(0xfa3, 1);
-            TESIcon* icon = dynamic_cast<TESIcon*>(selected->FUN_00726070());
+            RecipeMenu_PopulateItemStatsDisplay(selected->BSstrcat_00726070(), tiles[10]);
+            tiles[10]->Set_00700320(0xfa3, 1);
+            TESIcon* icon = dynamic_cast<TESIcon*>(selected->BSstrcat_00726070());
             if (icon && icon->GetTextureNameLength())
             {
-                tiles[9]->Tile_Set_00a01350(0xfcc, icon->GetTextureResourceName(), true);
-                tiles[9]->FUN_00700320(0xfa3, 1);
+                tiles[9]->Set_00a01350(0xfcc, icon->GetTextureResourceName(), true);
+                tiles[9]->Set_00700320(0xfa3, 1);
             }
             else
             {
-                TESObjectARMO* armor = dynamic_cast<TESObjectARMO*>(selected->FUN_00726070());
-                if (armor && TESBipedModelForm_GetMessageIcon_0(armor, DAT_011dea3c))
+                TESObjectARMO* armor = dynamic_cast<TESObjectARMO*>(selected->BSstrcat_00726070());
+                if (armor && TESBipedModelForm_GetMessageIcon_0(armor, g_thePlayer_011dea3c_2))
                 {
-                    tiles[9]->Tile_Set_00a01350(0xfcc, reinterpret_cast<ArmorNames*>(reinterpret_cast<char*>(armor) + offsetof(TESObjectARMO, partMask) - offsetof(TESBipedModelForm, partMask))->FUN_00481280(((SexData*)DAT_011dea3c)->FUN_0087f4c0()),
+                    tiles[9]->Set_00a01350(0xfcc, reinterpret_cast<ArmorNames*>(reinterpret_cast<char*>(armor) + offsetof(TESObjectARMO, partMask) - offsetof(TESBipedModelForm, partMask))->GetIconTextureNameForSex(((SexData*)g_thePlayer_011dea3c_2)->Actor_GetSex()),
                                            true);
-                    tiles[9]->FUN_00700320(0xfa3, 1);
+                    tiles[9]->Set_00700320(0xfa3, 1);
                 }
                 else
-                    tiles[9]->FUN_00700320(0xfa3, 0);
+                    tiles[9]->Set_00700320(0xfa3, 0);
             }
         }
         else
-            tiles[9]->FUN_00700320(0xfa3, 0);
+            tiles[9]->Set_00700320(0xfa3, 0);
         break;
     }
     }
 }
 
 int __cdecl Tile_TextToTrait(const char* apName);
-float __cdecl FUN_004e4430(float afValue);
-int __cdecl BSMAX_00647b70(int a, int b);
+float __cdecl RoundScaledValue_004e4430(float afValue);
+int __cdecl MaxI_00647b70(int a, int b);
 
 struct RecipeScrollMetrics
 {
@@ -3755,7 +3782,7 @@ struct RecipeScrollMetrics
 
 // Uses fTotal and the scroll tile's 0xfb0 value to set scroll delta and item count.
 // @fnv 0x0072c000
-// src: XBOX_PDB 0x0072c000
+// src: XBOX_RETAIL_PDB 0x0072c000
 // pdb: ListBox<TESRecipe *>::SetTotalListHeight | RecipeMenu.obj | retail, call graph, medium
 // pdb locals: inumPages, flistHeight
 void RecipeScrollMetrics::ListBox_TESRecipe_SetTotalListHeight()
@@ -3768,7 +3795,7 @@ void RecipeScrollMetrics::ListBox_TESRecipe_SetTotalListHeight()
         {
             if (fTotal > fVisible)
             {
-                iItemCount = BSMAX_00647b70((int)FUN_004e4430(GetFilteredCount() * (fTotal - fVisible) / fTotal) + 1, 2);
+                iItemCount = MaxI_00647b70((int)RoundScaledValue_004e4430(GetFilteredCount() * (fTotal - fVisible) / fTotal) + 1, 2);
             }
             if (iItemCount > 1)
             {
@@ -3785,25 +3812,25 @@ void RecipeScrollMetrics::ListBox_TESRecipe_SetTotalListHeight()
 struct ReqData
 {
     unsigned int Modelloader_GetReferencedThis();
-    TESForm* FUN_00726070();
+    TESForm* BSstrcat_00726070();
 };
 
 struct ReqNode
 {
-    ReqData** FUN_006815c0();
-    bool FUN_008256d0();
-    ReqNode* FUN_00726070();
+    ReqData** GetItem_Class_006815c0();
+    bool IsEmpty_Class_008256d0();
+    ReqNode* BSstrcat_00726070();
 };
 
 struct ItemEntry
 {
-    unsigned int FUN_00726070();
+    unsigned int BSstrcat_00726070();
     ~ItemEntry();
 };
 
 struct ItemList
 {
-    int FUN_0066ef20(int aiWhich);
+    int ActorValueOwner_GetClampedActorValue(int aiWhich);
 };
 
 struct ChallengeOwner
@@ -3916,51 +3943,51 @@ struct ChallengeOwner
     int unka0;
     ItemList kItems;
 
-    ItemEntry* TESObjectREFR_GetInventoryItem_00576260(TESBoundObject* apObject, int aId);
+    ItemEntry* TESObjectREFR_GetInventoryItem(TESBoundObject* apObject, int aId);
 };
 
 struct RecipeCanMakeView
 {
     int GetChallengeType();
     int GetThreshold();
-    int FUN_0059bb30();
-    int FUN_0045cd60();
-    ReqNode* ComputeValue_005a8080();
+    int GetThreadID_0059bb30();
+    int GetNext_0045cd60();
+    ReqNode* GetRankDataList_005a8080();
 };
 
 // Checks challenge prerequisites and, with an owner, limits the count by bound-object inventory ratios; otherwise it starts at 100.
 // @fnv 0x00727920
-// src: XBOX_PDB 0x00727920
+// src: XBOX_RETAIL_PDB 0x00727920
 // pdb: RecipeMenu::CanMakeRecipe | RecipeMenu.obj | retail, upstream name already matches, high
 // pdb params: apRecipe
 // pdb locals: pactor, pComponentList, pComp, pingredientBO, iCount, pingitem, localNumCanMake
 int __cdecl RecipeMenu_CanMakeRecipe(void* apRecipe)
 {
     ChallengeOwner* pOwner =
-        (((ChallengeOwner*)((RcMenu*)DAT_011d8e90)->unk60) && ((ChallengeOwner*)((RcMenu*)DAT_011d8e90)->unk60)->v40())
-            ? ((ChallengeOwner*)((RcMenu*)DAT_011d8e90)->unk60)
+        (((ChallengeOwner*)((RcMenu*)g_pCMPlayer_011d8e90)->unk60) && ((ChallengeOwner*)((RcMenu*)g_pCMPlayer_011d8e90)->unk60)->v40())
+            ? ((ChallengeOwner*)((RcMenu*)g_pCMPlayer_011d8e90)->unk60)
             : 0;
-    reinterpret_cast<int&>(DAT_011d8ea8) = 100;
+    reinterpret_cast<int&>(g_iRecipeMaxCraftCount) = 100;
     if (!static_cast<RecipeCanMakeView*>(apRecipe)->GetChallengeType() ||
         !static_cast<RecipeCanMakeView*>(apRecipe)->GetThreshold())
         return 0;
     if (pOwner)
     {
-        if (static_cast<RecipeCanMakeView*>(apRecipe)->FUN_0059bb30() > -1 &&
-            pOwner->kItems.FUN_0066ef20(static_cast<RecipeCanMakeView*>(apRecipe)->FUN_0059bb30()) <
-                static_cast<RecipeCanMakeView*>(apRecipe)->FUN_0045cd60())
+        if (static_cast<RecipeCanMakeView*>(apRecipe)->GetThreadID_0059bb30() > -1 &&
+            pOwner->kItems.ActorValueOwner_GetClampedActorValue(static_cast<RecipeCanMakeView*>(apRecipe)->GetThreadID_0059bb30()) <
+                static_cast<RecipeCanMakeView*>(apRecipe)->GetNext_0045cd60())
             return 0;
-        if (((RcMenu*)DAT_011d8e90)->unk64 != static_cast<RecipeCanMakeView*>(apRecipe)->GetChallengeType())
+        if (((RcMenu*)g_pCMPlayer_011d8e90)->unk64 != static_cast<RecipeCanMakeView*>(apRecipe)->GetChallengeType())
             return 0;
-        ReqNode* pNode = static_cast<RecipeCanMakeView*>(apRecipe)->ComputeValue_005a8080();
-        while (pNode && !pNode->FUN_008256d0())
+        ReqNode* pNode = static_cast<RecipeCanMakeView*>(apRecipe)->GetRankDataList_005a8080();
+        while (pNode && !pNode->IsEmpty_Class_008256d0())
         {
-            ReqData* pReq = *pNode->FUN_006815c0();
-            TESBoundObject* pObject = dynamic_cast<TESBoundObject*>((*pNode->FUN_006815c0())->FUN_00726070());
+            ReqData* pReq = *pNode->GetItem_Class_006815c0();
+            TESBoundObject* pObject = dynamic_cast<TESBoundObject*>((*pNode->GetItem_Class_006815c0())->BSstrcat_00726070());
             if (pObject)
             {
-                ItemEntry* pEntry = pOwner->TESObjectREFR_GetInventoryItem_00576260(pObject, 0);
-                unsigned int uiHave = pEntry ? pEntry->FUN_00726070() : 0;
+                ItemEntry* pEntry = pOwner->TESObjectREFR_GetInventoryItem(pObject, 0);
+                unsigned int uiHave = pEntry ? pEntry->BSstrcat_00726070() : 0;
                 delete pEntry;
                 if (uiHave < pReq->Modelloader_GetReferencedThis())
                 {
@@ -3969,41 +3996,41 @@ int __cdecl RecipeMenu_CanMakeRecipe(void* apRecipe)
                 else
                 {
                     int iTimes = uiHave / pReq->Modelloader_GetReferencedThis();
-                    if (iTimes < reinterpret_cast<int&>(DAT_011d8ea8))
-                        reinterpret_cast<int&>(DAT_011d8ea8) = iTimes;
+                    if (iTimes < reinterpret_cast<int&>(g_iRecipeMaxCraftCount))
+                        reinterpret_cast<int&>(g_iRecipeMaxCraftCount) = iTimes;
                 }
             }
-            pNode = pNode->FUN_00726070();
+            pNode = pNode->BSstrcat_00726070();
         }
     }
-    return reinterpret_cast<int&>(DAT_011d8ea8);
+    return reinterpret_cast<int&>(g_iRecipeMaxCraftCount);
 }
 
-extern const char str_0106ed20[];
-extern const char str_0106ed18[];
-extern const char str_0106ecf4[];
-extern const char str_0106ece8[];
-extern const char str_0106ecc8[];
-extern const char str_01020764[];
-extern const char str_01020768[];
-extern const char str_01019f08[];
-extern const char str_01047008[];
-extern double DAT_01012060;
-extern double DAT_01012070;
-extern float DAT_01023cd8;
+extern const char g_ac72CEB0Trait0_0106ed20[];
+extern const char g_ac72CEB0Trait1[];
+extern const char str_X[];
+extern const char kAmmoCountFormat[];
+extern const char kItemStatValueFormatAlt[];
+extern const char kStatValueFormat[];
+extern const char kItemStatValueFormat[];
+extern const char ammoStringFormat[];
+extern const char kBlankStatText[];
+extern double _gModifierZero_01012060;
+extern double g_maxLen_01012070;
+extern float kFloat_255;
 
 
 struct ListLinks
 {
-    void* FUN_00683520(void** a);
-    void* FUN_00726070();
+    void* GetPrev(void** a);
+    void* BSstrcat_00726070();
 };
 
 struct MenuTileList
 {
     int m_00;
     ListLinks links;
-    double FUN_00a011b0(int a);
+    double GetFloat_00a011b0(int a);
 };
 
 
@@ -4038,7 +4065,7 @@ struct AmmoObj
 
 struct InvChanges
 {
-    int FUN_004c8f30(void* ammo);
+    int GetObjectCount(void* ammo);
 };
 
 struct ProcessObj
@@ -4173,48 +4200,48 @@ struct RecipeStatsPlayerView
     int unk9c;
     int unka0;
     int actorValues;
-    ProcessObj* FUN_008d8520();
+    ProcessObj* BSShaderNoLightingProperty_GetBaseTexture();
 };
 
 bool __fastcall PlayerCharacter_IsHardcore(RecipeStatsPlayerView* a);
 
 struct SettingObj
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
 
-extern SettingObj DAT_011d20c4;
-extern SettingObj DAT_011d412c;
-extern SettingObj DAT_011d2c7c;
-extern SettingObj DAT_011d2aa8;
-extern SettingObj DAT_011d26a0;
-extern SettingObj DAT_011d4da4;
-extern SettingObj DAT_011d4edc;
-extern SettingObj DAT_011d4024;
-extern SettingObj DAT_011d330c;
+extern SettingObj sInventoryDamageResistance_011d20c4;
+extern SettingObj sInventoryDamagePerSecond;
+extern SettingObj sInventoryDamage_011d2c7c;
+extern SettingObj sInventoryWeightUpper;
+extern SettingObj sInventoryValue;
+extern SettingObj sInventoryCondition;
+extern SettingObj sInventoryEffects;
+extern SettingObj sModEffects;
+extern SettingObj sInventoryStrReq;
 
-InvChanges* __cdecl FUN_004bf220(void* player);
+InvChanges* __cdecl GetInventoryChanges(void* player);
 float __cdecl GetWeaponDamage(TESObjectWEAP* weapon, float condition, int a, int b);
-float __cdecl FUN_00646360(int asArmorRating, float afcondition);
-float __cdecl FUN_00476b20(float rating);
+float __cdecl CalcArmorRating(int asArmorRating, float afcondition);
+float __cdecl GetConditionPercent_00476b20(float rating);
 int __cdecl Tile_TextToTrait(const char* a);
 int __cdecl TESValueForm_GetFormValue(void* a);
 float __cdecl ComputeItemValue(float a, float b);
-float __cdecl FUN_0048ebc0(void* apForm, int abIsHardcore);
-float __cdecl FUN_00645380(void* actorValues, TESObjectWEAP* weapon, float condition, int p4, int p5, int p6, int p7,
+float __cdecl GetFormWeight(void* apForm, int abIsHardcore);
+float __cdecl CalcWeaponDamagePerSecond(void* actorValues, TESObjectWEAP* weapon, float condition, int p4, int p5, int p6, int p7,
                            int p8, float p9, float p10, int p11, int p12, int p13);
-float __cdecl FUN_004bd510(float a, float b);
+float __cdecl RoundToNearestStep_004bd510(float a, float b);
 float __cdecl BSMIN(float a, float b);
 int __cdecl BSsprintf(char* a, int b, const char* c, ...);
-int __cdecl FUN_00406d30(char* a, int b, const char* c);
-void* __cdecl FUN_004be330(void* apForm);
+int __cdecl BSstrcpy(char* a, int b, const char* c);
+void* __cdecl GetFormEnchanting(void* apForm);
 unsigned int __cdecl BSstrlen(const char* a);
 
 struct ListHead
 {
     int unk00;
     int links;
-    int* FUN_006815c0();
+    int* GetItem_Class_006815c0();
     void EffectItemList_BuildMenuString(char* astrResult, int auiResultLen);
 };
 
@@ -4242,7 +4269,7 @@ struct HolderObj
     int unk34;
     int unk38;
     void* m_3c;
-    unsigned char FUN_0040e210(int a);
+    unsigned char ContainsAnyFlag_0040e210(int a);
 };
 
 struct SelfObj
@@ -4252,7 +4279,7 @@ struct SelfObj
 
 // Populates a 12-tile menu with item stats, labels, and visibility flags based on the form type and player values.
 // @fnv 0x00728da0
-// src: XBOX_PDB 0x00728da0
+// src: XBOX_RETAIL_PDB 0x00728da0
 // pdb: RecipeMenu::PopulateItemStatsDisplay | RecipeMenu.obj | retail, upstream name already matches, high
 // pdb params: apCurrItem, apDisplayTile
 // pdb locals: iUT_Title, iUT_Value, fweight, fModThreeSpot, iUT_CNDValue, fModTwoSpot, ppdisplayTilesA, uiVisibleFlag, fvalue, strtemp, xelem, pench, feffectsY, strMod, pitemBO, peffectList, itileCt, fweapDPS, pweaponForm, fcondition, istrreq, fweapDamage, numProjectiles, fDamagePerProjectile ...
@@ -4278,20 +4305,20 @@ void SelfObj::RecipeMenu_PopulateItemStatsDisplay(TESForm* apCurrItem, MenuTileL
             void* qhxpxJd;
             void* qjXCGmG;
             qsSDDgz = 0;
-            qHXYKT = Tile_TextToTrait(str_0106ed20);
-            qvyWyw = Tile_TextToTrait(str_0106ed18);
+            qHXYKT = Tile_TextToTrait(g_ac72CEB0Trait0_0106ed20);
+            qvyWyw = Tile_TextToTrait(g_ac72CEB0Trait1);
             qSVM = 0x1009;
             qpqRa = 0.0f;
             qdqWL = 0.0f;
             qfTOqo = ComputeItemValue((float)TESValueForm_GetFormValue(apCurrItem), 1.0f);
-            qpTd = FUN_0048ebc0(apCurrItem, (int)PlayerCharacter_IsHardcore((RecipeStatsPlayerView*)DAT_011dea3c));
+            qpTd = GetFormWeight(apCurrItem, (int)PlayerCharacter_IsHardcore((RecipeStatsPlayerView*)g_thePlayer_011dea3c_2));
             if (apCurrItem && apDisplayTile)
             {
-                qjXCGmG = apDisplayTile->links.FUN_00726070();
+                qjXCGmG = apDisplayTile->links.BSstrcat_00726070();
                 qbGYp = 0;
                 while (qjXCGmG != 0 && 12 > qbGYp)
                 {
-                    qrEZrs[qbGYp] = (Tile*)(*(int*)apDisplayTile->links.FUN_00683520(&qjXCGmG));
+                    qrEZrs[qbGYp] = (Tile*)(*(int*)apDisplayTile->links.GetPrev(&qjXCGmG));
                     qbGYp += 1;
                 }
                 while (12 > qbGYp)
@@ -4299,7 +4326,7 @@ void SelfObj::RecipeMenu_PopulateItemStatsDisplay(TESForm* apCurrItem, MenuTileL
                     qrEZrs[qbGYp] = 0;
                     qbGYp++;
                 }
-                switch (apCurrItem->FUN_00401170())
+                switch (apCurrItem->GetFormType_00401170())
                 {
                 case 0x28: {
                     unsigned int count30;
@@ -4316,7 +4343,7 @@ void SelfObj::RecipeMenu_PopulateItemStatsDisplay(TESForm* apCurrItem, MenuTileL
                     damage_2 = 0.0f;
                     float localX = 0.0f;
                     float conditionalColorA = 1.0f;
-                    localX = FUN_00645380(DAT_011dea3c ? &((RecipeStatsPlayerView*)DAT_011dea3c)->actorValues : 0,
+                    localX = CalcWeaponDamagePerSecond(g_thePlayer_011dea3c_2 ? &((RecipeStatsPlayerView*)g_thePlayer_011dea3c_2)->actorValues : 0,
                                           weapon4, conditionalColorA, 1, 0, 0, 0, -1, 0.0f, 0.0f, 0, 0, 0);
                     if (conditionalColorA <= 0.0f)
                     {
@@ -4327,34 +4354,34 @@ void SelfObj::RecipeMenu_PopulateItemStatsDisplay(TESForm* apCurrItem, MenuTileL
                         damage_2 = GetWeaponDamage(weapon4, conditionalColorA, 0, 0);
                     }
                     char local2[128];
-                    BSsprintf(local2, 0x80, str_01020764, (int)FUN_004bd510(localX, 1.0f));
-                    qrEZrs[1]->Tile_Set_00a01350(qvyWyw, local2, true);
-                    DAT_011d8eac = (Tile*)qrEZrs[1];
-                    count30 = (unsigned char)weapon4->FUN_00525b20(0, 0, 0);
+                    BSsprintf(local2, 0x80, kStatValueFormat, (int)RoundToNearestStep_004bd510(localX, 1.0f));
+                    qrEZrs[1]->Set_00a01350(qvyWyw, local2, true);
+                    g_pRecipeGlowTile_0 = (Tile*)qrEZrs[1];
+                    count30 = (unsigned char)weapon4->GetNumProjectiles(0, 0, 0);
                     if (count30 > 1)
                     {
                         local19 = damage_2 / (float)count30;
-                        BSsprintf(local2, 0x80, str_0106ecf4, (double)local19, count30);
+                        BSsprintf(local2, 0x80, str_X, (double)local19, count30);
                     }
                     else
                     {
-                        BSsprintf(local2, 0x80, str_01020764, (int)FUN_004bd510(damage_2, 1.0f));
+                        BSsprintf(local2, 0x80, kStatValueFormat, (int)RoundToNearestStep_004bd510(damage_2, 1.0f));
                     }
-                    qrEZrs[11]->Tile_Set_00a01350(qvyWyw, local2, true);
-                    DAT_011d8eb0 = (Tile*)qrEZrs[11];
+                    qrEZrs[11]->Set_00a01350(qvyWyw, local2, true);
+                    g_pRecipeGlowTile_1 = (Tile*)qrEZrs[11];
                     qrEZrs[4]->Tile_Set(qSVM, BSMIN(conditionalColorA, 1.0f), true);
-                    BSsprintf(local2, 0x80, str_01020764, skillA);
+                    BSsprintf(local2, 0x80, kStatValueFormat, skillA);
                     if (qrEZrs[10])
                     {
-                        qrEZrs[10]->Tile_Set_00a01350(qvyWyw, local2, true);
+                        qrEZrs[10]->Set_00a01350(qvyWyw, local2, true);
                     }
-                    DAT_011d8eb4 = (Tile*)qrEZrs[10];
+                    g_pRecipeItemStatsTile = (Tile*)qrEZrs[10];
                     if (weapon4->TESObjectWEAP_GetCurrentAmmo(0))
                     {
-                        local31 = ((RecipeStatsPlayerView*)DAT_011dea3c)->FUN_008d8520()->v52();
-                        local_ = ((RecipeStatsPlayerView*)DAT_011dea3c)->FUN_008d8520()->v53();
+                        local31 = ((RecipeStatsPlayerView*)g_thePlayer_011dea3c_2)->BSShaderNoLightingProperty_GetBaseTexture()->v52();
+                        local_ = ((RecipeStatsPlayerView*)g_thePlayer_011dea3c_2)->BSShaderNoLightingProperty_GetBaseTexture()->v53();
                         local9 = ((AmmoObj*)weapon4->TESObjectWEAP_GetCurrentAmmo(0))->GetStringAtOffsetC4();
-                        local67 = FUN_004bf220(DAT_011dea3c)->FUN_004c8f30(weapon4->TESObjectWEAP_GetCurrentAmmo(0));
+                        local67 = GetInventoryChanges(g_thePlayer_011dea3c_2)->GetObjectCount(weapon4->TESObjectWEAP_GetCurrentAmmo(0));
                         loaded = 0;
                         if (!local9 || *local9 == 0)
                         {
@@ -4363,18 +4390,18 @@ void SelfObj::RecipeMenu_PopulateItemStatsDisplay(TESForm* apCurrItem, MenuTileL
                         local10 = (weapon4->GetAmmoRegenRate(0) == 0.0) ? (unsigned char)0 : (unsigned char)1;
                         if (local10)
                         {
-                            BSsprintf(local2, 0x80, str_01019f08, local9);
+                            BSsprintf(local2, 0x80, ammoStringFormat, local9);
                         }
                         else
                         {
-                            BSsprintf(local2, 0x80, str_0106ece8, local9, loaded, local67 - loaded);
+                            BSsprintf(local2, 0x80, kAmmoCountFormat, local9, loaded, local67 - loaded);
                         }
                     }
                     else
                     {
-                        FUN_00406d30(local2, 0x80, str_01047008);
+                        BSstrcpy(local2, 0x80, kBlankStatText);
                     }
-                    qrEZrs[5]->Tile_Set_00a01350(qHXYKT, local2, true);
+                    qrEZrs[5]->Set_00a01350(qHXYKT, local2, true);
                     qsSDDgz = 0xc3e;
                     break;
                 }
@@ -4383,9 +4410,9 @@ void SelfObj::RecipeMenu_PopulateItemStatsDisplay(TESForm* apCurrItem, MenuTileL
                     char local14[128];
                     float local3 = 1.0f;
                     BSsprintf(
-                        local14, 0x80, str_01020764,
-                        (int)FUN_00476b20(FUN_00646360((int)((RecipeStatsArmorView*)apCurrItem)->TESObjectARMO_GetArmorRating(), local3)));
-                    qrEZrs[0]->Tile_Set_00a01350(qvyWyw, local14, true);
+                        local14, 0x80, kStatValueFormat,
+                        (int)GetConditionPercent_00476b20(CalcArmorRating((int)((RecipeStatsArmorView*)apCurrItem)->TESObjectARMO_GetArmorRating(), local3)));
+                    qrEZrs[0]->Set_00a01350(qvyWyw, local14, true);
                     qsSDDgz = 0x1d;
                     break;
                 }
@@ -4396,35 +4423,35 @@ void SelfObj::RecipeMenu_PopulateItemStatsDisplay(TESForm* apCurrItem, MenuTileL
 
                 qnuVZg = 0;
                 qSuoDt = dynamic_cast<TESBoundObject*>(apCurrItem);
-                qhxpxJd = FUN_004be330(qSuoDt);
-                if (qhxpxJd && !((HolderObj*)qhxpxJd)->FUN_0040e210(4))
+                qhxpxJd = GetFormEnchanting(qSuoDt);
+                if (qhxpxJd && !((HolderObj*)qhxpxJd)->ContainsAnyFlag_0040e210(4))
                 {
                     qnuVZg = qhxpxJd ? &((HolderObj*)qhxpxJd)->m_24 : 0;
                 }
-                if (apCurrItem->FUN_00401170() == 0x1d)
+                if (apCurrItem->GetFormType_00401170() == 0x1d)
                 {
                     qnuVZg = apCurrItem ? (reinterpret_cast<char*>(apCurrItem) + 0x3c) : 0;
                 }
-                else if (apCurrItem->FUN_00401170() == 0x2f)
+                else if (apCurrItem->GetFormType_00401170() == 0x2f)
                 {
                     qnuVZg = qSuoDt ? (reinterpret_cast<char*>(qSuoDt) + 0x3c) : 0;
                 }
                 else
                 {
-                    void* i = FUN_004be330(apCurrItem);
-                    if (i && !((HolderObj*)i)->FUN_0040e210(4))
+                    void* i = GetFormEnchanting(apCurrItem);
+                    if (i && !((HolderObj*)i)->ContainsAnyFlag_0040e210(4))
                     {
                         qnuVZg = i ? &((HolderObj*)i)->m_24 : 0;
                     }
                 }
 
-                if (qnuVZg && *((NamedList*)qnuVZg)->entries.FUN_006815c0())
+                if (qnuVZg && *((NamedList*)qnuVZg)->entries.GetItem_Class_006815c0())
                 {
                     char nameBuf[256];
                     ((ListHead*)qnuVZg)->EffectItemList_BuildMenuString(nameBuf, 0x100);
                     if (BSstrlen(nameBuf) > 0)
                     {
-                        qrEZrs[6]->Tile_Set_00a01350(qvyWyw, nameBuf, true);
+                        qrEZrs[6]->Set_00a01350(qvyWyw, nameBuf, true);
                         qsSDDgz |= 0x40;
                     }
                     else
@@ -4441,65 +4468,65 @@ void SelfObj::RecipeMenu_PopulateItemStatsDisplay(TESForm* apCurrItem, MenuTileL
                 {
                     if (qfTOqo >= 1.0)
                     {
-                        BSsprintf(j, 0x10, str_0106ecc8, (double)qfTOqo);
+                        BSsprintf(j, 0x10, kItemStatValueFormatAlt, (double)qfTOqo);
                     }
                     else
                     {
-                        BSsprintf(j, 0x10, str_01020768, (double)qfTOqo);
+                        BSsprintf(j, 0x10, kItemStatValueFormat, (double)qfTOqo);
                     }
                 }
                 else
                 {
-                    FUN_00406d30(j, 0x10, str_01047008);
+                    BSstrcpy(j, 0x10, kBlankStatText);
                 }
-                qrEZrs[3]->Tile_Set_00a01350(qvyWyw, j, true);
+                qrEZrs[3]->Set_00a01350(qvyWyw, j, true);
 
                 if (qpTd > 0.0f)
                 {
                     if (qpTd >= 1.0)
                     {
-                        BSsprintf(j, 0x10, str_0106ecc8, (double)qpTd);
+                        BSsprintf(j, 0x10, kItemStatValueFormatAlt, (double)qpTd);
                     }
                     else
                     {
-                        BSsprintf(j, 0x10, str_01020768, (double)qpTd);
+                        BSsprintf(j, 0x10, kItemStatValueFormat, (double)qpTd);
                     }
                 }
                 else
                 {
-                    FUN_00406d30(j, 0x10, str_01047008);
+                    BSstrcpy(j, 0x10, kBlankStatText);
                 }
-                qrEZrs[2]->Tile_Set_00a01350(qvyWyw, j, true);
+                qrEZrs[2]->Set_00a01350(qvyWyw, j, true);
 
-                qrEZrs[0]->Tile_Set_00a01350(qHXYKT, DAT_011d20c4.FUN_00403df0(), true);
-                qrEZrs[1]->Tile_Set_00a01350(qHXYKT, DAT_011d412c.FUN_00403df0(), true);
-                qrEZrs[11]->Tile_Set_00a01350(qHXYKT, DAT_011d2c7c.FUN_00403df0(), true);
-                qrEZrs[2]->Tile_Set_00a01350(qHXYKT, DAT_011d2aa8.FUN_00403df0(), true);
-                qrEZrs[3]->Tile_Set_00a01350(qHXYKT, DAT_011d26a0.FUN_00403df0(), true);
-                qrEZrs[4]->Tile_Set_00a01350(qHXYKT, DAT_011d4da4.FUN_00403df0(), true);
-                qrEZrs[6]->Tile_Set_00a01350(qHXYKT, DAT_011d4edc.FUN_00403df0(), true);
-                qrEZrs[7]->Tile_Set_00a01350(qHXYKT, DAT_011d4024.FUN_00403df0(), true);
-                qrEZrs[10]->Tile_Set_00a01350(qHXYKT, DAT_011d330c.FUN_00403df0(), true);
+                qrEZrs[0]->Set_00a01350(qHXYKT, sInventoryDamageResistance_011d20c4.String_00403df0(), true);
+                qrEZrs[1]->Set_00a01350(qHXYKT, sInventoryDamagePerSecond.String_00403df0(), true);
+                qrEZrs[11]->Set_00a01350(qHXYKT, sInventoryDamage_011d2c7c.String_00403df0(), true);
+                qrEZrs[2]->Set_00a01350(qHXYKT, sInventoryWeightUpper.String_00403df0(), true);
+                qrEZrs[3]->Set_00a01350(qHXYKT, sInventoryValue.String_00403df0(), true);
+                qrEZrs[4]->Set_00a01350(qHXYKT, sInventoryCondition.String_00403df0(), true);
+                qrEZrs[6]->Set_00a01350(qHXYKT, sInventoryEffects.String_00403df0(), true);
+                qrEZrs[7]->Set_00a01350(qHXYKT, sModEffects.String_00403df0(), true);
+                qrEZrs[10]->Set_00a01350(qHXYKT, sInventoryStrReq.String_00403df0(), true);
 
-                qrEZrs[0]->FUN_00700320(0xfa3, (qsSDDgz & 1) ? 1 : 0);
-                qrEZrs[1]->FUN_00700320(0xfa3, (2 & qsSDDgz) ? 1 : 0);
-                qrEZrs[11]->FUN_00700320(0xfa3, (qsSDDgz & 0x800) ? 1 : 0);
-                qrEZrs[2]->FUN_00700320(0xfa3, (qsSDDgz & 4) ? 1 : 0);
-                qrEZrs[3]->FUN_00700320(0xfa3, (8 & qsSDDgz) ? 1 : 0);
-                qrEZrs[4]->FUN_00700320(0xfa3, (qsSDDgz & 0x10) ? 1 : 0);
-                qrEZrs[5]->FUN_00700320(0xfa3, (qsSDDgz & 0x20) ? 1 : 0);
-                qrEZrs[6]->FUN_00700320(0xfa3, (qsSDDgz & 0x40) ? 1 : 0);
-                qrEZrs[7]->FUN_00700320(0xfa3, (qsSDDgz & 0x80) ? 1 : 0);
-                qrEZrs[8]->FUN_00700320(0xfa3, (qsSDDgz & 0x100) ? 1 : 0);
-                qrEZrs[9]->FUN_00700320(0xfa3, (qsSDDgz & 0x200) ? 1 : 0);
+                qrEZrs[0]->Set_00700320(0xfa3, (qsSDDgz & 1) ? 1 : 0);
+                qrEZrs[1]->Set_00700320(0xfa3, (2 & qsSDDgz) ? 1 : 0);
+                qrEZrs[11]->Set_00700320(0xfa3, (qsSDDgz & 0x800) ? 1 : 0);
+                qrEZrs[2]->Set_00700320(0xfa3, (qsSDDgz & 4) ? 1 : 0);
+                qrEZrs[3]->Set_00700320(0xfa3, (8 & qsSDDgz) ? 1 : 0);
+                qrEZrs[4]->Set_00700320(0xfa3, (qsSDDgz & 0x10) ? 1 : 0);
+                qrEZrs[5]->Set_00700320(0xfa3, (qsSDDgz & 0x20) ? 1 : 0);
+                qrEZrs[6]->Set_00700320(0xfa3, (qsSDDgz & 0x40) ? 1 : 0);
+                qrEZrs[7]->Set_00700320(0xfa3, (qsSDDgz & 0x80) ? 1 : 0);
+                qrEZrs[8]->Set_00700320(0xfa3, (qsSDDgz & 0x100) ? 1 : 0);
+                qrEZrs[9]->Set_00700320(0xfa3, (qsSDDgz & 0x200) ? 1 : 0);
 
                 if (qrEZrs[10])
                 {
-                    qrEZrs[10]->FUN_00700320(0xfa3, (qsSDDgz & 0x400) ? 1 : 0);
-                    qrEZrs[10]->Tile_Set(0xfa9, DAT_01023cd8, true);
+                    qrEZrs[10]->Set_00700320(0xfa3, (qsSDDgz & 0x400) ? 1 : 0);
+                    qrEZrs[10]->Tile_Set(0xfa9, kFloat_255, true);
                 }
 
-                qkbsJ = (float)(apDisplayTile->FUN_00a011b0(0xfb0) / 2.0 - 20.0);
+                qkbsJ = (float)(apDisplayTile->GetFloat_00a011b0(0xfb0) / 2.0 - 20.0);
                 if ((qsSDDgz & 0x10) || (qsSDDgz & 0x20))
                 {
                     qkbsJ = qkbsJ * 2.0f;

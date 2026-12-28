@@ -4,7 +4,7 @@
 
 // Keep this unit's intrinsic declaration: extra union views in the CRT __m128
 // change alias analysis and the original scalar/SIMD instruction scheduling.
-// Exe 0x00c9dc40 FUN_00c9dc40: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00c9dc40 getSupportingVertexImpl: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; unsigned __int64 m128_u64[2]; } __m128, LocalM128;
 #define _INCLUDED_MM2
@@ -38,6 +38,7 @@ hkMemoryRouter* __cdecl _D1A0E0GetMemoryRouter();
 
 
 // @fnv 0x00c9db80
+// src: GUESS 0x00c9db80 (confidence: high)
 __declspec(noinline) hkpBoxShape::~hkpBoxShape() throw() {}
 
 // The deleting-destructor entry receives this in ECX and flags on the stack; EDX is unused.
@@ -57,7 +58,7 @@ void* __fastcall DeleteBoxShape(hkpBoxShape* shape, void*, unsigned char flags)
     return shape;
 }
 
-// FUN_00c9e1a0: __stdcall stub returning constant 0x30 (two unused stack params).
+// Object_Return0x30: __stdcall stub returning constant 0x30 (two unused stack params).
 // @fnv 0x00c9e1a0
 // src: GUESS 0x00c9e1a0 (confidence: high)
 int __stdcall Object_Return0x30(int a1, int a2)
@@ -65,14 +66,14 @@ int __stdcall Object_Return0x30(int a1, int a2)
     return 0x30;
 }
 
-extern "C" int DAT_01268940;
+extern "C" int hkpConvexShapeClass;
 
 void __cdecl hkReferencedObject_calcContentStatistics(int collector, int* cls);
 
 // @fnv 0x00c9db60
 // src: HAVOK_SRC 0x00c9db60
 void __cdecl hkpBoxShape_calcContentStatistics(int a, int* b) {
-    return hkReferencedObject_calcContentStatistics(a, &DAT_01268940);
+    return hkReferencedObject_calcContentStatistics(a, &hkpConvexShapeClass);
 }
 
 void __cdecl ComputeAabbFromTransform(const hkTransform& transform, const hkVector4& halfExtents, hkReal tolerance, hkAabb& out);
@@ -84,9 +85,10 @@ void __thiscall hkpBoxShape::GetAabb(const hkTransform& transform, hkReal tolera
     ComputeAabbFromTransform(transform, m_halfExtents, m_radius + tolerance, out);
 }
 
-extern void* DAT_010c70b4;
+extern void* hkpBoxShape_vtable;
 
 // @fnv 0x00c9ddb0
+// src: XBOX_DEBUG_PDB 0x00c9ddb0
 // pdb: hkpBoxShape::hkpBoxShape | hkpBoxShape.obj | debug, call graph, medium
 // pdb params: halfExtents, radius
 // pdb locals: assertBuf, ostr
@@ -96,7 +98,7 @@ hkpBoxShape* hkpBoxShape::SetExtentsAndRadius(const hkVector4& extents, float ra
     m_referenceCount = 1;
     m_userData = 0;
     *reinterpret_cast<int*>(&m_type) = 4;
-    *reinterpret_cast<void**>(this) = &DAT_010c70b4;
+    *reinterpret_cast<void**>(this) = &hkpBoxShape_vtable;
     memcpy(&m_halfExtents, &extents, sizeof(m_halfExtents));
 
     float smaller = m_halfExtents.x < m_halfExtents.y ? m_halfExtents.x : m_halfExtents.y;
@@ -113,7 +115,7 @@ extern "C" LocalM128 _mm_load_ps(const float*);
 extern "C" void _mm_store_ps(float*, LocalM128);
 extern "C" int _mm_movemask_ps(LocalM128);
 
-extern float DAT_010c44d0[4];
+extern float negateMask_010c44d0[4];
 
 // @fnv 0x00c9dc40
 // src: HAVOK_SRC 0x00c9dc40
@@ -121,7 +123,7 @@ void __thiscall hkpBoxShape::getSupportingVertexImpl(const float* src, float* ds
 {
     hkVector4 e;
     memcpy(&e, &m_halfExtents, sizeof(e));
-    LocalM128 v = _mm_and_ps(_mm_load_ps(src), _mm_load_ps(DAT_010c44d0));
+    LocalM128 v = _mm_and_ps(_mm_load_ps(src), _mm_load_ps(negateMask_010c44d0));
     v = _mm_xor_ps(v, _mm_load_ps(&e.x));
     _mm_store_ps(&e.x, v);
     int m = _mm_movemask_ps(_mm_cmplt_ps(v, _mm_setzero_ps()));
@@ -130,15 +132,16 @@ void __thiscall hkpBoxShape::getSupportingVertexImpl(const float* src, float* ds
 }
 
 // @fnv 0x00c9dcb0
+// src: XBOX_RETAIL_PDB 0x00c9dcb0
 extern "C" void __stdcall ZeroResult(LocalM128* result)
 {
     *result = _mm_setzero_ps();
 }
 
-extern const LocalM128 DAT_01017d10;
+extern const LocalM128 absMask_01017d10;
 extern const LocalM128 g_brSignMask;
 
-inline void hkVector4::setAbs4(const hkVector4& v) { m_vComponents = _mm_and_ps(v.m_vComponents, DAT_01017d10); }
+inline void hkVector4::setAbs4(const hkVector4& v) { m_vComponents = _mm_and_ps(v.m_vComponents, absMask_01017d10); }
 inline void hkVector4::setNeg4(const hkVector4& v) { m_vComponents = _mm_xor_ps(v.m_vComponents, g_brSignMask); }
 inline void hkVector4::SetAllComponents(float f) { m_vComponents = _mm_set_ps1(f); }
 
@@ -189,11 +192,11 @@ void hkpBoxShape::GetHalfExtents(hkVector4& result) const
 
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 
-extern "C" const LocalM128 DAT_010c7030[8];
+extern "C" const LocalM128 kBoxCornerSignTable[8];
 
-// Multiplies the half-extents and sphere radius by DAT_010c7030 coefficients and writes the results into sphereBuffer.
+// Multiplies the half-extents and sphere radius by kBoxCornerSignTable coefficients and writes the results into sphereBuffer.
 // @fnv 0x00c9dd30
-// src: HAVOK_SRC 0x00c9dd30
+// src: XBOX_RETAIL_PDB 0x00c9dd30
 // pdb: hkpBoxShape::getCollisionSpheresImpl | hkpBoxShape.obj | retail, upstream name already matches, high
 // pdb params: sphereBuffer
 // pdb locals: radius
@@ -205,7 +208,7 @@ void* hkpBoxShape::getCollisionSpheresImpl(LocalM128* sphereBuffer) const
 
     LocalM128 v = *(LocalM128*)&extents;
     int i = 3;
-    const LocalM128* src = DAT_010c7030 + 1;
+    const LocalM128* src = kBoxCornerSignTable + 1;
     LocalM128* dst = sphereBuffer + 1;
     for (; i >= 0; i--) {
         LocalM128 b = _mm_mul_ps(src[0], v);
@@ -315,7 +318,7 @@ struct BRRayCastOutput
 };
 
 // @fnv 0x00c9de40
-// src: HAVOK_SRC 0x00c9de40
+// src: XBOX_RETAIL_PDB 0x00c9de40
 // pdb: hkpBoxShape::castRayImpl | hkpBoxShape.obj | retail, string-set bridge, high
 // pdb params: input, results
 // pdb locals: radiusExtents, negativeHalfExtents, hitnormal, maskiterator

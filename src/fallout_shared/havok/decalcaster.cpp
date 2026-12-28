@@ -21,6 +21,7 @@ struct DecalCaster
 };
 // Looks up the entry at aiIndex, resolves its name to a collision object, casts it to NiAVObject and returns its flags, or 0 if absent.
 // @fnv 0x00623290
+// src: XBOX_DEBUG_PDB 0x00623290
 // pdb: DecalCaster::GetAVObject | DecalCaster.obj | debug, object-file gap fill, medium
 // pdb params: aiIndex
 // pdb locals: rpoint, pobj, pcol, pwo

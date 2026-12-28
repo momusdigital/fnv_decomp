@@ -46,6 +46,7 @@ inline NiTPrimitiveArray<T>::NiTPrimitiveArray(unsigned int uiMaxSize, unsigned 
 template <> __declspec(nothrow) void NiTArray<NiTexturingProperty::Map*, NiTMallocInterface<NiTexturingProperty::Map*> >::SetAt(
     unsigned int uiIndex, NiTexturingProperty::Map* const& element);
 // @fnv 0x00a6aa40
+// src: GUESS 0x00a6aa40 (confidence: high)
 // pdb: NiTexturingProperty::NiTexturingProperty | NiTexturingProperty.obj | retail, call graph, low
 NiTexturingProperty::NiTexturingProperty() : m_uFlags(0), m_kMaps(9, 1), m_pkShaderMaps(0)
 {

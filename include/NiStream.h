@@ -143,13 +143,13 @@ public:
 
     bool LoadRTTIAndObjects();
     void LoadRTTIString(unsigned int pcString);
-    bool FUN_00a640b0(const char* name);
+    bool NiStream_Save(const char* name);
     void RegisterStreamable(void* object);
     void Register(void* object);
     void RegisterObject(NiObject* object);
-    void FUN_0096ad30(unsigned int size);
-    void FUN_0096ae90(unsigned int index, const unsigned int* value);
-    NiObject* FUN_00a63430();
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int size);
+    void SetAt_0096ae90(unsigned int index, const unsigned int* value);
+    NiObject* GetLoadedObject_00a63430();
     void NiTexture_SetTexture(NiSourceTexture* texture);
     void SaveCString(const char* pcString);
     void Read(void* data, unsigned int size, unsigned int count);

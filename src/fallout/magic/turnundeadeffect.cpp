@@ -31,27 +31,27 @@ void TurnUndeadEffect::bhkMouseSpringAction_GetMousePositionInWorld(MagicCaster*
         SetNiPoint3FromHkVector4(*(NiPoint3*)arPos, *(hkVector4 const*)((char*)bresult + 0x30));
 }
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 void* __cdecl operator new(unsigned int);
 
 
-class FUN_0082b370 : public ActiveEffect
+class TurnUndeadEffect_View : public ActiveEffect
 {
   public:
     bool m_bEffectFlag;
 
-    FUN_0082b370(MagicCaster*, MagicItem*, EffectItem*);
+    TurnUndeadEffect_View(MagicCaster*, MagicItem*, EffectItem*);
 
     ActiveEffect* TurnUndeadEffect_Copy();
 };
 
 // @fnv 0x0082b3b0
-// src: XBOX_PDB 0x0082b3b0
+// src: XBOX_RETAIL_PDB 0x0082b3b0
 // pdb: TurnUndeadEffect::Copy | TurnUndeadEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
-ActiveEffect* FUN_0082b370::TurnUndeadEffect_Copy()
+ActiveEffect* TurnUndeadEffect_View::TurnUndeadEffect_Copy()
 {
-    FUN_0082b370* presult = new FUN_0082b370(m_pEffectInstance, pSpell, pEffect);
+    TurnUndeadEffect_View* presult = new TurnUndeadEffect_View(m_pEffectInstance, pSpell, pEffect);
     presult->m_bEffectFlag = m_bEffectFlag;
     CopyData(presult);
     return presult;
@@ -60,12 +60,12 @@ ActiveEffect* FUN_0082b370::TurnUndeadEffect_Copy()
 class Reference
 {
   public:
-    Actor* FUN_00822b40();
+    Actor* GetOwnerActor_00822b40();
 };
-extern char _data_011a0ef8;
-extern char _data_011a106c;
+extern char RTTI_MagicTarget;
+extern char RTTI_Creature;
 bool __cdecl MagicFormulas_CheckTargetLevelMagnitude(unsigned short value, float strength);
-int __cdecl FUN_00ec43fb(Reference* reference, int flag, void* first, void* second, int extra);
+int __cdecl FNV_DynamicCast_00ec43fb(Reference* reference, int flag, void* first, void* second, int extra);
 class EffectEvaluator
 {
   public:
@@ -73,20 +73,20 @@ class EffectEvaluator
     bool TurnUndeadEffect_CheckTarget(Reference* apTarget);
 };
 // @fnv 0x0082b460
-// src: XBOX_PDB 0x0082b460
+// src: XBOX_RETAIL_PDB 0x0082b460
 // pdb: TurnUndeadEffect::CheckTarget | TurnUndeadEffect.obj | retail, upstream name already matches, high
 // pdb params: apTarget
 // pdb locals: pactor, pcreature
 bool EffectEvaluator::TurnUndeadEffect_CheckTarget(Reference* apTarget)
 {
-    Actor* actor = apTarget ? apTarget->FUN_00822b40() : 0;
+    Actor* actor = apTarget ? apTarget->GetOwnerActor_00822b40() : 0;
     if (actor != 0)
     {
         if (!actor->HasHealth(0) && !actor->GetIsDying())
         {
-            if (MagicFormulas_CheckTargetLevelMagnitude(actor->GetLevel_0087f9f0(), GetFloatAtOffset1C()))
+            if (MagicFormulas_CheckTargetLevelMagnitude(actor->Actor_GetLevel(), GetFloatAtOffset1C()))
             {
-                int result = FUN_00ec43fb(apTarget, 0, &_data_011a0ef8, &_data_011a106c, 0);
+                int result = FNV_DynamicCast_00ec43fb(apTarget, 0, &RTTI_MagicTarget, &RTTI_Creature, 0);
                 if (result != 0)
                 {
                 }
@@ -101,21 +101,21 @@ rejected:
 
 struct O
 {
-    int FUN_00822b40();
-    int FUN_00815410();
-    void FUN_008d0600();
+    int GetOwnerActor_00822b40();
+    int MagicCaster_GetCasterAsActor();
+    void TESForm_ScalarDeletingDestructor();
 };
 
 struct C
 {
-    int FUN_0059bb30();
-    int FUN_0045cd60();
+    int GetThreadID_0059bb30();
+    int GetNext_0045cd60();
     void TurnUndeadEffect_Start();
 };
 
 struct D
 {
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 };
 
 struct V
@@ -123,18 +123,18 @@ struct V
     virtual int v0();
 };
 // @fnv 0x0082b530
-// src: XBOX_PDB 0x0082b530
+// src: XBOX_RETAIL_PDB 0x0082b530
 // pdb: TurnUndeadEffect::Start | TurnUndeadEffect.obj | retail, upstream name already matches, high
 // pdb locals: ptargetActor, pcasterActor
 void C::TurnUndeadEffect_Start()
 {
     int b;
     int a;
-    b = FUN_0059bb30() ? ((O*)FUN_0059bb30())->FUN_00822b40() : 0;
-    a = FUN_0045cd60() ? ((O*)FUN_0045cd60())->FUN_00815410() : 0;
+    b = GetThreadID_0059bb30() ? ((O*)GetThreadID_0059bb30())->GetOwnerActor_00822b40() : 0;
+    a = GetNext_0045cd60() ? ((O*)GetNext_0045cd60())->MagicCaster_GetCasterAsActor() : 0;
     if (b != 0 && a != 0 && (*(int(__thiscall**)(int))(*(int**)b + 266))(b) != 0)
     {
-        ((O*)(*(int(__thiscall**)(int, int, int))(*(int**)b + 266))(b, a, 0))->FUN_008d0600();
+        ((O*)(*(int(__thiscall**)(int, int, int))(*(int**)b + 266))(b, a, 0))->TESForm_ScalarDeletingDestructor();
         *(char*)((char*)this + 72) = 1;
     }
 }
@@ -396,8 +396,9 @@ class B82B5E0Request
     bool m_bModifierActive;
 };
 
-// If the request is active, resolves the actor and package handles and, when the actor passes FUN_00493bb0, sets the package and starts it on the actor's process.
+// If the request is active, resolves the actor and package handles and, when the actor passes Actor_IsInCombat, sets the package and starts it on the actor's process.
 // @fnv 0x0082b5e0
+// src: XBOX_RETAIL_PDB 0x0082b5e0
 // pdb: TurnUndeadEffect::Finish | TurnUndeadEffect.obj | retail, vtable slot, high
 // pdb locals: ptargetActor, pcasterActor
 void B82B5E0Request::ApplyPackageToActor()

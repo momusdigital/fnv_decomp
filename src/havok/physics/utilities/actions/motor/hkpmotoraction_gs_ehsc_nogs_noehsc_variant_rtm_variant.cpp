@@ -91,7 +91,7 @@ struct Motion
 // until it declares GetInertiaLocal and StepMotion with their arguments.
 inline void StepMotion(hkpRigidBody* rb, float dt, const hkVector4& t)
 {
-    rb->activate_00c9c1d0();
+    rb->Update_00c9c1d0();
     reinterpret_cast<Motion*>(&rb->m_motion)->StepMotion(dt, t);
 }
 
@@ -102,7 +102,7 @@ struct MotorAction : hkpMotorAction
 };
 
 // @fnv 0x00d4d860
-// src: HAVOK_SRC 0x00d4d860
+// src: XBOX_RETAIL_PDB 0x00d4d860
 // pdb: hkpMotorAction::applyAction | hkpMotorAction.obj | retail, upstream name already matches, high
 // pdb params: stepInfo
 // pdb locals: m, newTorque

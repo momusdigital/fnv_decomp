@@ -20,33 +20,33 @@ inline NiPoint3 NiPoint3::operator/(float s) const { float inv = 1.0f / s; retur
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x00a9a710
-// src: XBOX_PDB 0x00a9a710
+// src: XBOX_RETAIL_PDB 0x00a9a710
 // pdb: NiBSPNode::LoadBinary | NiBSPNode.obj | debug, object-file run extension, low
 // pdb params: stream
-void NiBSPNode::LoadBinary_00a9a710(NiStream& stream)
+void NiBSPNode::NiObject_LoadBinary(NiStream& stream)
 {
     NiNode::LoadBinary(stream);
     m_pSphere.LoadBinary(stream);
 }
 
 // @fnv 0x00a9a840
-// src: XBOX_PDB 0x00a9a840
+// src: XBOX_DEBUG_PDB 0x00a9a840
 // pdb: NiBSPNode::UpdateWorldData | NiBSPNode.obj | debug, object-file gap fill, medium
 // pdb params: UpdateData
-void __thiscall NiBSPNode::UpdateWorldData_00a9a840(NiUpdateData& aUpdateData)
+void __thiscall NiBSPNode::NiBSPNode_UpdateWorldData(NiUpdateData& aUpdateData)
 {
     NiAVObject::UpdateWorldData(aUpdateData);
     UpdateWorldPlane();
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
 };
-extern GlobalObjectO2_00a7b610 NiBSPNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5f54 (old: g_011f5f54)
+extern ConstructRtti_GlobalObjectO2 NiBSPNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5f54 (old: g_011f5f54)
 
 // @fnv 0x00a9adc0
 // src: COMMUNITY 0x00a9adc0
-GlobalObjectO2_00a7b610* __cdecl NiBSPNode_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl NiBSPNode_GetRTTI()
 {
     return &NiBSPNode_ms_RTTI;
 }
@@ -57,7 +57,7 @@ GlobalObjectO2_00a7b610* __cdecl NiBSPNode_GetRTTI()
 void __cdecl DestroyNode();
 void __cdecl _delete(void*, unsigned int);
 
-// Calls FUN_00a5e930 on this, deletes this with size 0xCC when bit 0 of a1 is set, and returns this.
+// Calls NiNode_View on this, deletes this with size 0xCC when bit 0 of a1 is set, and returns this.
 // @fnv 0x00a9add0
 void* __fastcall DestroyIfFlagged(NiBSPNode* apNode, void*, unsigned int auiFlags)
 {
@@ -68,8 +68,8 @@ void* __fastcall DestroyIfFlagged(NiBSPNode* apNode, void*, unsigned int auiFlag
 }
 
 // @fnv 0x00a9a740
-// src: XBOX_PDB 0x00a9a740
-void NiBSPNode::SaveBinary_00a9a740(NiStream& stream)
+// src: XBOX_RETAIL_PDB 0x00a9a740
+void NiBSPNode::NiObject_SaveBinary(NiStream& stream)
 {
     NiNode::SaveBinary(stream);
     m_pSphere.SaveBinary(stream);
@@ -77,15 +77,16 @@ void NiBSPNode::SaveBinary_00a9a740(NiStream& stream)
 
 void __cdecl GetNodeViewerStrings();
 void __cdecl NiPlane_GetViewerString();
-char* __cdecl _FUN_00a7d330(GlobalObjectO2_00a7b610*);
+char* __cdecl NiGetViewerString_00a7d330(ConstructRtti_GlobalObjectO2*);
 
 // @fnv 0x00a9acf0
+// src: XBOX_RETAIL_PDB 0x00a9acf0
 // pdb: NiBSPNode::GetViewerStrings | NiBSPNode.obj | retail, string-set bridge, high
 // pdb params: pStrings
 void __fastcall AppendPlaneNames(NiBSPNode* apNode, void*, StrArr* apViewerStrings)
 {
     ((void* (__thiscall*)(NiNode*, void*))GetNodeViewerStrings)((NiNode*)apNode, apViewerStrings);
-    char* pName = _FUN_00a7d330(*(GlobalObjectO2_00a7b610**)&NiBSPNode_ms_RTTI);
+    char* pName = NiGetViewerString_00a7d330(*(ConstructRtti_GlobalObjectO2**)&NiBSPNode_ms_RTTI);
     unsigned int uiIndex = *(unsigned short*)((char*)apViewerStrings + 0xa);
     if (uiIndex >= *(unsigned short*)((char*)apViewerStrings + 0x8))
         apViewerStrings->SetSize(uiIndex + *(unsigned short*)((char*)apViewerStrings + 0xe));
@@ -102,9 +103,9 @@ void __fastcall AppendPlaneNames(NiBSPNode* apNode, void*, StrArr* apViewerStrin
     apViewerStrings->SetAt(uiIndex, pName);
 }
 
-struct FUN_00a59e00_shell
+struct NiAVObject_View
 {
-    void FUN_00a59e00(NiStream& stream);
+    void NiAVObject_Cull(NiStream& stream);
 };
 
 void __cdecl ClassifyPlanePoint();
@@ -151,8 +152,8 @@ struct BinaryDataRecord
 
 struct PtrPair
 {
-    FUN_00a59e00_shell* unk00;
-    FUN_00a59e00_shell* unk04;
+    NiAVObject_View* unk00;
+    NiAVObject_View* unk04;
 };
 
 // @fnv 0x00a9ac10
@@ -172,28 +173,28 @@ void __fastcall LoadFromStream(NiBSPNode* apNode, void*, NiStream& stream)
         r = ((int (__thiscall*)(NiPlane*, void*))ClassifyPlanePoint)((NiPlane*)((char*)apNode + 0xbc), &kTriple);
     }
     PtrPair* p = (PtrPair*)apNode->m_kChildren.m_pBase;
-    FUN_00a59e00_shell* a = p->unk00;
-    FUN_00a59e00_shell* b = p->unk04;
+    NiAVObject_View* a = p->unk00;
+    NiAVObject_View* b = p->unk04;
     if (r == 2)
     {
         if (b != 0)
         {
-            b->FUN_00a59e00(stream);
+            b->NiAVObject_Cull(stream);
         }
         if (a != 0)
         {
-            a->FUN_00a59e00(stream);
+            a->NiAVObject_Cull(stream);
         }
     }
     else
     {
         if (a != 0)
         {
-            a->FUN_00a59e00(stream);
+            a->NiAVObject_Cull(stream);
         }
         if (b != 0)
         {
-            b->FUN_00a59e00(stream);
+            b->NiAVObject_Cull(stream);
         }
     }
 }
@@ -217,17 +218,17 @@ bool __fastcall IsEqualWithBound(NiBSPNode* apNode, void*, NiObject* pkObject)
     return true;
 }
 
-extern char vtable_010a1024;
+extern char vtable_NiBSPNode_vtable;
 void* __cdecl Object_DispatchCommandFour(unsigned int bytes);
 void __cdecl InitializeNode();
 void __cdecl InitializePlane();
 struct ChildNode
 {
-    void FUN_0060bef0(unsigned int);
+    void SetSize(unsigned int);
 };
 
 // @fnv 0x00a9ae00
-// src: XBOX_PDB 0x00a9ae00
+// src: XBOX_RETAIL_PDB 0x00a9ae00
 // pdb: NiBSPNode::CreateClone | NiBSPNode.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -238,10 +239,10 @@ void* __fastcall NiBSPNode_CreateClone(NiBSPNode* apNode, void*, void* arg)
     if (memory)
     {
         ((void (__thiscall*)(NiNode*, int))InitializeNode)((NiNode*)memory, 0);
-        *(void**)memory = &vtable_010a1024;
+        *(void**)memory = &vtable_NiBSPNode_vtable;
         ((void (__thiscall*)(NiPlane*))InitializePlane)((NiPlane*)(memory + 0xac));
         ((void (__thiscall*)(NiPlane*))InitializePlane)((NiPlane*)(memory + 0xbc));
-        ((ChildNode*)(memory + 0x9c))->FUN_0060bef0(2);
+        ((ChildNode*)(memory + 0x9c))->SetSize(2);
         *(unsigned short*)(memory + 0xaa) = 0;
         result = memory;
     }
@@ -257,7 +258,7 @@ void* __fastcall NiBSPNode_CreateClone(NiBSPNode* apNode, void*, void* arg)
 __declspec(noreturn) void __cdecl ReadChildListFromStream();
 
 // @fnv 0x00a9a730
-// src: XBOX_PDB 0x00a9a730
+// src: XBOX_DEBUG_PDB 0x00a9a730
 // pdb: NiBSPNode::LinkObject | NiBSPNode.obj | debug, upstream name already matches, high
 // pdb params: stream
 void __cdecl NiBSPNode_LinkObject()
@@ -267,7 +268,7 @@ void __cdecl NiBSPNode_LinkObject()
 
 void __cdecl RegisterChildStreamables();
 // @fnv 0x00a93c40
-// src: XBOX_PDB 0x00a93c40
+// src: XBOX_DEBUG_PDB 0x00a93c40
 // pdb: NiBSPNode::RegisterStreamables | NiBSPNode.obj | debug, upstream name already matches, high
 // pdb params: stream
 void __cdecl NiBSPNode_RegisterStreamables()
@@ -287,7 +288,7 @@ struct BSPWorldMatrix
 
 // Transforms modelNormal and modelConstant into world space using rotation, translation, and scale.
 // @fnv 0x00a9a760
-// src: XBOX_PDB 0x00a9a760
+// src: XBOX_DEBUG_PDB 0x00a9a760
 // pdb: NiBSPNode::UpdateWorldPlane | NiBSPNode.obj | debug, upstream name already matches, high
 // pdb locals: normal, fConstant
 void NiBSPNode::UpdateWorldPlane()
@@ -403,7 +404,7 @@ struct NiBSPTransformNode
 
 // Applies the supplied matrix and translation to the node's model plane and passes them to each non-null child.
 // @fnv 0x00a9a860
-// src: XBOX_PDB 0x00a9a860
+// src: XBOX_RETAIL_PDB 0x00a9a860
 // pdb: NiBSPNode::ApplyTransform | NiBSPNode.obj | retail, upstream name already matches, high
 // pdb params: mat, trn, bOnLeft
 // pdb locals: pChild, i, T1, M1, invM1, invMat

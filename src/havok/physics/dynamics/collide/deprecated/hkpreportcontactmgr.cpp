@@ -69,61 +69,63 @@ inline const hkVector4& hkContactPoint::getNormal() const
     return m_separatingNormal;
 }
 
-extern "C" void* DAT_010cc8bc;
+extern "C" void* Factory_vtable;
 
-struct FUN_00cfca20
+struct ConstructReportContactMgrFactory_Class
 {
     void* m_ppVirtualMethodTable;
     unsigned short m_auiShapeKeys;
     unsigned short m_flag;
     void* m_data;
-    FUN_00cfca20(void* data);
+    ConstructReportContactMgrFactory_Class(void* data);
 };
 
 // @fnv 0x00cfca20
-FUN_00cfca20::FUN_00cfca20(void* data)
+// src: GUESS 0x00cfca20 (confidence: high)
+ConstructReportContactMgrFactory_Class::ConstructReportContactMgrFactory_Class(void* data)
 {
     m_flag = 1;
-    m_ppVirtualMethodTable = &DAT_010cc8bc;
+    m_ppVirtualMethodTable = &Factory_vtable;
     m_data = data;
 }
 
-struct FUN_00cfcc30_class;
+struct hkBaseObject_View;
 
-struct FUN_00cfcc30_class
+struct hkBaseObject_View
 {
     void* m_ppVirtualMethodTable;
     unsigned short m_flag;
 
     void SetVtable();
-    FUN_00cfcc30_class* FUN_00cfcc30(unsigned char flags);
+    hkBaseObject_View* ScalarDeletingDestructor(unsigned char flags);
 };
 
-struct FUN_00cfcc30_manager
+struct hkBaseObject_manager
 {
-    virtual void FUN_00cfcc30_virtual_0();
-    virtual void FUN_00cfcc30_virtual_1();
-    virtual void FUN_00cfcc30_virtual_2(FUN_00cfcc30_class* object, unsigned short flag);
+    virtual void ScalarDeletingDestructor_virtual_0();
+    virtual void ScalarDeletingDestructor_virtual_1();
+    virtual void ScalarDeletingDestructor_virtual_2(hkBaseObject_View* object, unsigned short flag);
 };
 
-struct FUN_00cfcc30_router
+struct hkBaseObject_router
 {
     unsigned char m_auiShapeKeys[0x10];
-    FUN_00cfcc30_manager* m_manager;
+    hkBaseObject_manager* m_manager;
 };
 
-FUN_00cfcc30_router* _D1A0E0GetMemoryRouter();
+hkBaseObject_router* _D1A0E0GetMemoryRouter();
 
 // @fnv 0x00cfcc30
+// src: EXE 0x00cfcc30
 // pdb: hkpReportContactMgr::`scalar deleting destructor' | hkpReportContactMgr.obj | debug, vtable slot, medium
-FUN_00cfcc30_class* FUN_00cfcc30_class::FUN_00cfcc30(unsigned char flags)
+hkBaseObject_View* hkBaseObject_View::ScalarDeletingDestructor(unsigned char flags)
 {
     SetVtable();
 
     if (flags & 1)
     {
-        FUN_00cfcc30_router* router = _D1A0E0GetMemoryRouter();
-        router->m_manager->FUN_00cfcc30_virtual_2(this, m_flag);
+        hkBaseObject_router* router = _D1A0E0GetMemoryRouter();
+        router->m_manager->ScalarDeletingDestructor_virtual_2(this, m_flag);
     }
 
     return this;
@@ -187,6 +189,7 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointCallback(void* payload, Descri
 void __cdecl hkpEntityCallbackUtil_fireContactPointCallbackInternal(GameNode* entity, int* index);
 
 // @fnv 0x00cfc960
+// src: XBOX_RETAIL_PDB 0x00cfc960
 // pdb: hkpReportContactMgr::confirmToi | hkpReportContactMgr.obj | retail, vtable slot, high
 // pdb params: event, rotateNormal, outToBeActivated
 // pdb locals: cpEvent
@@ -250,6 +253,7 @@ struct CFCA90Object
     void ProcessShapePair(CFCA90Shape*, CFCA90Shape*, void*, CFCA90Range*);
 };
 // @fnv 0x00cfca90
+// src: XBOX_RETAIL_PDB 0x00cfca90
 // pdb: hkpReportContactMgr::processContactImpl | hkpReportContactMgr.obj | retail, vtable slot, high
 // pdb params: a, b, input, collisionData
 // pdb locals: event
@@ -310,8 +314,9 @@ struct ContactEvent
     ContactDispatcher* m_pCollisionDispatcher;
     void* m_arg1;
 };
-// Fills a ContactEvent with the dispatcher and two contact records, then calls FUN_00d01900 and optionally FUN_00d001c0 on each record.
+// Fills a ContactEvent with the dispatcher and two contact records, then calls fireContactPointRemoved and optionally fireContactPointRemovedInternal on each record.
 // @fnv 0x00cfc860
+// src: XBOX_RETAIL_PDB 0x00cfc860
 // pdb: hkpReportContactMgr::removeToiImpl | hkpReportContactMgr.obj | retail, vtable slot, high
 // pdb params: constraintOwner, properties
 // pdb locals: removedEvent
@@ -492,8 +497,9 @@ struct Owner
     Entity* b;
     void NotifyContact(unsigned short cpId, unsigned int info);
 };
-// Builds a Contact from the owner's entities and state, calls FUN_00d01900 on the world, then calls FUN_00d001c0 on each active entity.
+// Builds a Contact from the owner's entities and state, calls fireContactPointRemoved on the world, then calls fireContactPointRemovedInternal on each active entity.
 // @fnv 0x00cfc8e0
+// src: XBOX_RETAIL_PDB 0x00cfc8e0
 // pdb: hkpReportContactMgr::removeContactPointImpl | hkpReportContactMgr.obj | retail, vtable slot, high
 // pdb params: cpId, info
 // pdb locals: event
@@ -549,7 +555,7 @@ struct S_Cfca40_Element
 {
     void* m_ppVirtualMethodTable;
     unsigned short m_allocatedBytes;
-    void FUN_00cfc5a0(void* context, void* first, void* second);
+    void ConstructReportContactMgr_Class_00cfc5a0(void* context, void* first, void* second);
 };
 struct S_Cfca40_Factory
 {
@@ -561,6 +567,7 @@ struct S_Cfca40_Factory
                        S_Cfca40_AdjustedSource* env);
 };
 // @fnv 0x00cfca40
+// src: XBOX_RETAIL_PDB 0x00cfca40
 // pdb: hkpReportContactMgr::Factory::createContactMgr | hkpReportContactMgr.obj | retail, vtable slot, high
 // pdb params: a, b, env
 void S_Cfca40_Factory::CreateElement(S_Cfca40_AdjustedSource* a, S_Cfca40_AdjustedSource* b,
@@ -570,7 +577,7 @@ void S_Cfca40_Factory::CreateElement(S_Cfca40_AdjustedSource* a, S_Cfca40_Adjust
     void* secondData = b->GetAdjustedData();
     S_Cfca40_Element* pElement = static_cast<S_Cfca40_Element*>(hkMemoryRouter_getInstance()->heap().Allocate(28));
     pElement->m_allocatedBytes = 28;
-    pElement->FUN_00cfc5a0(m_iValueAtOffset0C, firstData, secondData);
+    pElement->ConstructReportContactMgr_Class_00cfc5a0(m_iValueAtOffset0C, firstData, secondData);
 }
 
 struct hkpCdBody;
@@ -613,6 +620,7 @@ void hkpEntityCallbackUtil_fireContactPointAddedInternal(hkpRigidBody* entity, C
 
 // Computes projected velocity at the contact point, dispatches a ContactPointProcessingData event, and removes the contact point if the result code is 1.
 // @fnv 0x00cfc5f0
+// src: XBOX_RETAIL_PDB 0x00cfc5f0
 // pdb: hkpReportContactMgr::addContactPointImpl | hkpReportContactMgr.obj | retail, vtable slot, high
 // pdb params: a, b, input, output, contactCache, pcp
 // pdb locals: event, velA, velB
@@ -871,9 +879,9 @@ struct CollisionOwner
                      CollisionStateData* properties);
 };
 
-// Builds a CollisionPoint, passes it to FUN_00d01850 and to FUN_00d00110 for bodies with unk204 set; calls vf20 if unk020 is 1, else sets a8->unk000.
+// Builds a CollisionPoint, passes it to fireContactPointAdded and to fireContactPointAddedInternal for bodies with unk204 set; calls vf20 if unk020 is 1, else sets a8->unk000.
 // @fnv 0x00cfc760
-// src: HAVOK_LIB 0x00cfc760
+// src: XBOX_RETAIL_PDB 0x00cfc760
 // pdb: hkpReportContactMgr::addToiImpl | hkpReportContactMgr.obj | retail, upstream name already matches, high
 // pdb params: a, b, input, output, toi, cp, gskCache, projectedVelocity, properties
 // pdb locals: event

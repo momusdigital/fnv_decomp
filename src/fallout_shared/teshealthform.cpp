@@ -15,6 +15,7 @@ void TESHealthForm::InitializeComponent()
 
 // Returns the health of form if it is a TESHealthForm, otherwise returns 0.
 // @fnv 0x004873d0
+// src: XBOX_DEBUG_PDB 0x004873d0
 // pdb: TESHealthForm::GetFormHealth | TESHealthForm.obj | debug, call graph, high
 // pdb params: apForm
 // pdb locals: pComponent
@@ -28,6 +29,7 @@ unsigned int TESHealthForm::GetBaseHealth(TESForm* form)
 }
 
 // @fnv 0x004871d0
+// src: XBOX_DEBUG_PDB 0x004871d0
 // pdb: TESHealthForm::TESHealthForm | TESHealthForm.obj | debug, upstream name already matches, high
 TESHealthForm::TESHealthForm()
 {
@@ -40,6 +42,7 @@ struct TESFile_Access
 };
 
 // @fnv 0x00487200
+// src: XBOX_DEBUG_PDB 0x00487200
 // pdb: TESHealthForm::~TESHealthForm | TESHealthForm.obj | debug, upstream name already matches, high
 TESHealthForm::~TESHealthForm()
 {
@@ -50,6 +53,7 @@ unsigned int __fastcall _FNV_GetFormType(void* pForm);
 
 // Returns apForm cast to TESHealthForm if its form type is weapon, armor, or actor base, otherwise null.
 // @fnv 0x004872e0
+// src: XBOX_DEBUG_PDB 0x004872e0
 // pdb: TESHealthForm::GetFormAsHealthForm | TESHealthForm.obj | debug, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: pretval, pform
@@ -82,6 +86,7 @@ TESHealthForm* TESHealthForm::GetFormAsHealthForm(TESForm* apForm)
 }
 
 // @fnv 0x00487240
+// src: XBOX_RETAIL_PDB 0x00487240
 // pdb: TESHealthForm::CopyComponent | TESHealthForm.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pCopy
@@ -95,6 +100,7 @@ void TESHealthForm::BaseFormRecord(BaseFormComponent* apCopyFC)
 
 // Returns true if the given component is not a TESHealthForm or its health value differs from this form's health value.
 // @fnv 0x00487290
+// src: XBOX_RETAIL_PDB 0x00487290
 // pdb: TESHealthForm::CompareComponent | TESHealthForm.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pCompare

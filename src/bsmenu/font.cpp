@@ -279,7 +279,7 @@ void __cdecl NormalizeSmartQuotes(unsigned char* acChar)
     }
 }
 
-extern char str_010a435c[];
+extern char str_Meshes[];
 
 unsigned int __cdecl strlen(const char*);
 int __cdecl _stricmp(const char*, const char*);
@@ -287,7 +287,7 @@ int __cdecl _strnicmp(const char*, const char*, unsigned int);
 int __cdecl strcpy_s(char*, unsigned int, const char*);
 extern "C" int __cdecl strcat_s(char*, unsigned int, const char*);
 
-// Builds dst from src: prefixes "Trees" when src ends in "spt", prefixes str_010a435c unless src starts with "meshes\", else copies src.
+// Builds dst from src: prefixes "Trees" when src ends in "spt", prefixes str_Meshes unless src starts with "meshes\", else copies src.
 // @fnv 0x00af4250
 // src: XBOX_RETAIL_PDB 0x00af4250
 // pdb: StandardizeModelPath | Archive.obj | retail, unique string literal, high
@@ -300,7 +300,7 @@ void __cdecl StandardizeModelPath(const char* apFileName, char* apStandardizedFi
         strcpy_s(apStandardizedFileName, aiOutSize, "Trees");
         strcat_s(apStandardizedFileName, aiOutSize, apFileName);
     } else if (_strnicmp(apFileName, "meshes\\", 7) != 0) {
-        strcpy_s(apStandardizedFileName, aiOutSize, str_010a435c);
+        strcpy_s(apStandardizedFileName, aiOutSize, str_Meshes);
         strcat_s(apStandardizedFileName, aiOutSize, apFileName);
     } else {
         strcpy_s(apStandardizedFileName, aiOutSize, apFileName);
@@ -309,16 +309,16 @@ void __cdecl StandardizeModelPath(const char* apFileName, char* apStandardizedFi
 
 void __cdecl StandardizeModelPath(int, char*, int);
 int __cdecl strcpy_s(char*, unsigned int, const char*);
-struct FUN_00c3d090_shell2 {
+struct QueuedFileEntry_shell2 {
     char pad[0x28];
     char* p;
     void QueuedFileEntry_GetLookupFileName(int aeArchiveTypeIndex, char* apLookupFileName);
 };
 // @fnv 0x00c3d090
-// src: XBOX_PDB 0x00c3d090
+// src: XBOX_DEBUG_PDB 0x00c3d090
 // pdb: QueuedFileEntry::GetLookupFileName | QueuedFiles.obj | debug, upstream name already matches, high
 // pdb params: aeArchiveTypeIndex, apLookupFileName
-void FUN_00c3d090_shell2::QueuedFileEntry_GetLookupFileName(int aeArchiveTypeIndex, char* apLookupFileName)
+void QueuedFileEntry_shell2::QueuedFileEntry_GetLookupFileName(int aeArchiveTypeIndex, char* apLookupFileName)
 {
     if (aeArchiveTypeIndex == 0) {
         StandardizeModelPath((int)p, apLookupFileName, 0x104);
@@ -331,20 +331,21 @@ void FUN_00c3d090_shell2::QueuedFileEntry_GetLookupFileName(int aeArchiveTypeInd
 extern MemoryManager g_memoryManager;
 inline void* NiPoint2::operator new[](size_t size) { return g_memoryManager.Allocate(size); }
 // Shared FontManager has no constructor or allocation declarations.
-struct fnv_00a168b0 {
+struct fnv_FontManager {
     char data[0x24];
-    fnv_00a168b0();
+    fnv_FontManager();
     static __forceinline void* operator new(unsigned int s) { return g_memoryManager.Allocate(s); }
     static __forceinline void operator delete(void*) {}
 };
 
 // Allocates a new FontManager instance and stores it in FontManager::pInstance if none exists.
 // @fnv 0x00a167c0
+// src: XBOX_RETAIL_PDB 0x00a167c0
 // pdb: FontManager::Init | Font.obj | retail, upstream name already matches, high
 void FontManager::Init()
 {
     if (!FontManager::pInstance)
-        FontManager::pInstance = (FontManager*)new fnv_00a168b0;
+        FontManager::pInstance = (FontManager*)new fnv_FontManager;
 }
 
 // Font does not declare these reference-count accessors.
@@ -353,9 +354,9 @@ struct FontReferenceAccess : Font {
     unsigned short Dec() { --iRefCount; return iRefCount; }
 };
 // @fnv 0x00a152d0
-// src: COMMUNITY 0x00a152d0
+// src: GUESS 0x00a152d0 (confidence: medium)
 // pdb: Font::Unload | Font.obj | debug, object-file run extension, low
-void Font::Unload_00a152d0()
+void Font::ReleaseFontReference()
 {
     if (((FontReferenceAccess*)this)->Get()) {
         if (!((FontReferenceAccess*)this)->Dec())
@@ -363,17 +364,15 @@ void Font::Unload_00a152d0()
     }
 }
 
-namespace fnv_00a16850 {
+namespace fnv_Free {
 extern MemoryManager g_memoryManager;
 // Shared FontManager has no destructor declaration.
-struct FUN_00a16850_shell {
-    void ProcessEntries_00a16d20();
-// Calls FUN_00a16d20, deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
-// @fnv 0x00a16850
-// pdb: FontManager::Free | Font.obj | retail, upstream name already matches, high
-    FUN_00a16850_shell* Destroy(unsigned int flags)
+struct Free_Class {
+    void FontManager_Destruct();
+// Calls FontManager::~FontManager, deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
+    Free_Class* Destroy(unsigned int flags)
     {
-        ProcessEntries_00a16d20();
+        FontManager_Destruct();
         if (flags & 1)
             g_memoryManager.Deallocate(this);
         return this;
@@ -381,39 +380,43 @@ struct FUN_00a16850_shell {
 };
 }
 
+// @fnv 0x00a16850
+// src: XBOX_RETAIL_PDB 0x00a16850
+// pdb: FontManager::Free | Font.obj | retail, upstream name already matches, high
 void FontManager::Free()
 {
-    using namespace fnv_00a16850;
+    using namespace fnv_Free;
     if (FontManager::pInstance) {
         FontManager* fm = FontManager::pInstance;
-        FUN_00a16850_shell* p = reinterpret_cast<FUN_00a16850_shell*>(fm);
+        Free_Class* p = reinterpret_cast<Free_Class*>(fm);
         p ? p->Destroy(1) : 0;
         FontManager::pInstance = 0;
     }
 }
 
-namespace fnv_00a16d20 {
+namespace fnv_FontManager_00a16d20 {
 extern MemoryManager g_memoryManager;
 // Font has no deleting-destructor helper declaration.
 struct FontDeletion : Font {
-// Calls FUN_00a121e0, then deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
-// @fnv 0x00a16d20
-// pdb: FontManager::~FontManager | Font.obj | retail, call graph, medium
-// pdb locals: n
+// Calls DestroyFont, then deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
     FontDeletion* Destroy(unsigned int flags)
     {
-        FUN_00a121e0();
+        DestroyFont();
         if (flags & 1)
             g_memoryManager.Deallocate(this);
         return this;
     }
 };
-struct FUN_00a16d20_shell {
+struct FontManager_Class {
     FontDeletion* pFont[8];
-    void ProcessEntries_00a16d20();
+    void FontManager_Destruct();
 };
+// @fnv 0x00a16d20
+// src: XBOX_RETAIL_PDB 0x00a16d20
+// pdb: FontManager::~FontManager | Font.obj | retail, call graph, medium
+// pdb locals: n
 // src: GUESS 0x00a16d20 (confidence: low)
-void FUN_00a16d20_shell::ProcessEntries_00a16d20()
+void FontManager_Class::FontManager_Destruct()
 {
     for (int i = 0; i < 8; ++i) {
         FontDeletion* f = pFont[i];
@@ -422,14 +425,14 @@ void FUN_00a16d20_shell::ProcessEntries_00a16d20()
         pFont[i] = 0;
     }
 }
-}  // namespace fnv_00a16d20
+}  // namespace fnv_FontManager_00a16d20
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-struct FUN_00a1b410_shell { char* p; void ClearPointer(); };
+struct ClearPointer_Class { char* p; void ClearPointer(); };
 // Sets p to null, then if p is non-null increments the counter at p+4 via InterlockedIncrement.
 // @fnv 0x00a1b410
 // pdb: Font::`scalar deleting destructor' | Font.obj | debug, object-file run extension, low
-void FUN_00a1b410_shell::ClearPointer()
+void ClearPointer_Class::ClearPointer()
 {
     p = 0;
     if (p) {
@@ -438,64 +441,65 @@ void FUN_00a1b410_shell::ClearPointer()
     }
 }
 
-struct FUN_00a1b940 {
+struct FontManager_TextDoc {
     int a;
     int b;
     int c;
-    FUN_00a1b940();
+    FontManager_TextDoc();
 };
 // Initializes the three integer members a, b and c to zero.
 // @fnv 0x00a1b940
+// src: XBOX_DEBUG_PDB 0x00a1b940
 // pdb: FontManager::TextDoc::TextDoc | Font.obj | debug, call graph, high
 // pdb params: aiPageWidth, aiPageHeight, aiPageNum
-FUN_00a1b940::FUN_00a1b940()
+FontManager_TextDoc::FontManager_TextDoc()
 {
     c = 0;
     a = 0;
     b = 0;
 }
 
-struct FUN_00a1b970_t {
+struct ClearString_Class {
     char pad[0x1c];
     BSStringT<char> str;
     void ClearString();
 };
 // @fnv 0x00a1b970
 // pdb: NiTPointerList<FontManager::TextPage *>::NiTPointerList<FontManager::TextPage *> | Font.obj | debug, object-file run extension, low
-void FUN_00a1b970_t::ClearString()
+void ClearString_Class::ClearString()
 {
     double d0, d1, d2, d3;
     str.Set(0, 0);
 }
 
 inline void* operator new(unsigned int, void* p) { return p; }
-struct FUN_00a1c1f0_vec { float a, b, c, d; FUN_00a1c1f0_vec() { a = 0.0f; b = 0.0f; c = 0.0f; d = 0.0f; } };
-struct FUN_00a1c1f0_elem { int pad[4]; FUN_00a1c1f0_vec v; };
-struct FUN_00a1c1f0_shell {
-    void ConstructElements(FUN_00a1c1f0_elem* apFirstAddr, unsigned int aiCount);
+struct ConstructElements_vec { float a, b, c, d; ConstructElements_vec() { a = 0.0f; b = 0.0f; c = 0.0f; d = 0.0f; } };
+struct ConstructElements_elem { int pad[4]; ConstructElements_vec v; };
+struct ConstructElements_Class {
+    void ConstructElements(ConstructElements_elem* apFirstAddr, unsigned int aiCount);
 };
-// Default-constructs aiCount FUN_00a1c1f0_elem objects in place starting at apFirstAddr.
+// Default-constructs aiCount ConstructElements_elem objects in place starting at apFirstAddr.
 // @fnv 0x00a1c1f0
 // pdb: BSSimpleArray<ButtonIcon,1024>::_ConstructItems | Font.obj | debug, object-file run extension, low
 // pdb params: apFirstAddr, aiCount
 // pdb locals: i
-void FUN_00a1c1f0_shell::ConstructElements(FUN_00a1c1f0_elem* apFirstAddr, unsigned int aiCount)
+void ConstructElements_Class::ConstructElements(ConstructElements_elem* apFirstAddr, unsigned int aiCount)
 {
     unsigned int i;
-    FUN_00a1c1f0_elem* item;
+    ConstructElements_elem* item;
     for (i = 0; i < aiCount; ++i)
-        item = new (&apFirstAddr[i]) FUN_00a1c1f0_elem;
+        item = new (&apFirstAddr[i]) ConstructElements_elem;
 }
 
-struct FUN_00a1c270_node {
-    FUN_00a1c270_node* next;
-    FUN_00a1c270_node* prev;
+struct NiTListBase_AddNodeHead_1_node {
+    NiTListBase_AddNodeHead_1_node* next;
+    NiTListBase_AddNodeHead_1_node* prev;
 };
-struct FUN_00a1c270_shell {
-    FUN_00a1c270_node* head;
-    FUN_00a1c270_node* tail;
+struct NiTListBase_AddNodeHead_1_Class {
+    NiTListBase_AddNodeHead_1_node* head;
+    NiTListBase_AddNodeHead_1_node* tail;
     int count;
-    void NiTListBase_AddNodeHead_1(FUN_00a1c270_node* node);
+    void NiTListBase_AddNodeHead_1(NiTListBase_AddNodeHead_1_node* node);
 };
 // Inserts node at the head of the doubly linked list, fixing up prev/next links, tail when empty, and incrementing count.
 // @fnv 0x00a1c270
@@ -503,7 +507,7 @@ struct FUN_00a1c270_shell {
 // pdb: BSSimpleArray<ButtonIcon,1024>::_DestructItems | Font.obj | debug, object-file run extension, low
 // pdb params: apFirstAddr, aiCount
 // pdb locals: i
-void FUN_00a1c270_shell::NiTListBase_AddNodeHead_1(FUN_00a1c270_node* node)
+void NiTListBase_AddNodeHead_1_Class::NiTListBase_AddNodeHead_1(NiTListBase_AddNodeHead_1_node* node)
 {
     node->prev = 0;
     node->next = head;
@@ -515,28 +519,28 @@ void FUN_00a1c270_shell::NiTListBase_AddNodeHead_1(FUN_00a1c270_node* node)
     count = count + 1;
 }
 
-namespace fnv_00a1c2d0 {
+namespace fnv_NiTList_NiTriShape {
 extern MemoryManager g_memoryManager;
-struct FUN_00a1c2d0_node {
-    FUN_00a1c2d0_node* next;
+struct NiTList_NiTriShape_node {
+    NiTList_NiTriShape_node* next;
     int pad;
     int data;
 };
-struct FUN_00a1c2d0_shell {
-    FUN_00a1c2d0_node* head;
-    FUN_00a1c2d0_node* tail;
+struct NiTList_NiTriShape {
+    NiTList_NiTriShape_node* head;
+    NiTList_NiTriShape_node* tail;
     int count;
     void ClearLinkedNodes();
 };
 // Walks the linked list from head, zeroes each node's data, deallocates every node, then resets count, head and tail.
 // @fnv 0x00a1c2d0
-// src: GUESS 0x00a1c2d0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00a1c2d0
 // pdb: NiTList<NiTriShape *>::~NiTList<NiTriShape *> | Font.obj | debug, call graph, medium
-void FUN_00a1c2d0_shell::ClearLinkedNodes()
+void NiTList_NiTriShape::ClearLinkedNodes()
 {
-    FUN_00a1c2d0_node* cur = head;
+    NiTList_NiTriShape_node* cur = head;
     while (cur) {
-        FUN_00a1c2d0_node* pNode = cur;
+        NiTList_NiTriShape_node* pNode = cur;
         cur = cur->next;
         pNode->data = 0;
         {
@@ -548,25 +552,25 @@ void FUN_00a1c2d0_shell::ClearLinkedNodes()
     head = 0;
     tail = 0;
 }
-}  // namespace fnv_00a1c2d0
+}  // namespace fnv_NiTList_NiTriShape
 
-void* __cdecl FUN_00ec7230(void*, const void*, unsigned int);
-struct FUN_00a1c400_elem { char b[32]; };
-struct FUN_00a1c400_shell {
-    void CopyElements(FUN_00a1c400_elem* apDestAddr, FUN_00a1c400_elem* apSrcAddr, unsigned int aiCount);
+void* __cdecl CopyMemoryBlock(void*, const void*, unsigned int);
+struct CopyElements_elem { char b[32]; };
+struct CopyElements_Class {
+    void CopyElements(CopyElements_elem* apDestAddr, CopyElements_elem* apSrcAddr, unsigned int aiCount);
 };
 // Copies aiCount elements from apSrcAddr to apDestAddr, iterating forward or backward depending on their relative order.
 // @fnv 0x00a1c400
-void FUN_00a1c400_shell::CopyElements(FUN_00a1c400_elem* apDestAddr, FUN_00a1c400_elem* apSrcAddr, unsigned int aiCount)
+void CopyElements_Class::CopyElements(CopyElements_elem* apDestAddr, CopyElements_elem* apSrcAddr, unsigned int aiCount)
 {
     if (aiCount <= 0)
         return;
     if (apDestAddr < apSrcAddr) {
         for (unsigned int i = 0; i < aiCount; ++i)
-            FUN_00ec7230(&apDestAddr[i], &apSrcAddr[i], sizeof(FUN_00a1c400_elem));
+            CopyMemoryBlock(&apDestAddr[i], &apSrcAddr[i], sizeof(CopyElements_elem));
     } else if (apDestAddr > apSrcAddr) {
         for (int i = aiCount - 1; i >= 0; --i)
-            FUN_00ec7230(&apDestAddr[i], &apSrcAddr[i], sizeof(FUN_00a1c400_elem));
+            CopyMemoryBlock(&apDestAddr[i], &apSrcAddr[i], sizeof(CopyElements_elem));
     }
 }
 
@@ -581,11 +585,11 @@ public:
 
 struct TextItem;
 
-struct FUN_00a19f70_t {
+struct FontManager_TextLine {
     void WrapLine(void* apSource, unsigned int auiStart);
 };
 
-struct FUN_00a1bd40 {
+struct ConstructTextLine_Class {
     FontPointerList<TextItem*> kItemList;
     unsigned int uiNumItems;
     unsigned int uiStart;
@@ -596,11 +600,12 @@ struct FUN_00a1bd40 {
     unsigned int uiMaxWidth;
     unsigned int uiLineNum;
     void* pOwner;
-    FUN_00a1bd40(void* apOwner, void* apSource, unsigned int auiFlags, unsigned int auiMaxWidth);
+    ConstructTextLine_Class(void* apOwner, void* apSource, unsigned int auiFlags, unsigned int auiMaxWidth);
 };
 
 // @fnv 0x00a1bd40
-FUN_00a1bd40::FUN_00a1bd40(void* apOwner, void* apSource, unsigned int auiFlags, unsigned int auiMaxWidth) {
+// src: GUESS 0x00a1bd40 (confidence: medium)
+ConstructTextLine_Class::ConstructTextLine_Class(void* apOwner, void* apSource, unsigned int auiFlags, unsigned int auiMaxWidth) {
     uiNumItems = 0;
     uiFontNum = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apSource) + 0x18);
     uiMaxWidth = auiMaxWidth;
@@ -609,16 +614,16 @@ FUN_00a1bd40::FUN_00a1bd40(void* apOwner, void* apSource, unsigned int auiFlags,
     uiEnd = 0;
     uiLength = 0;
     uiFlags = auiFlags;
-    reinterpret_cast<FUN_00a19f70_t*>(this)->WrapLine(apSource, 0);
+    reinterpret_cast<FontManager_TextLine*>(this)->WrapLine(apSource, 0);
 }
 
-namespace fnv_00a1c340 {
-struct FUN_00a1c400_elem;
-struct FUN_00a1c400_shell {
-    void CopyElements(FUN_00a1c400_elem*, FUN_00a1c400_elem*, unsigned int);
+namespace fnv_ResizeBuffer {
+struct CopyElements_elem;
+struct CopyElements_Class {
+    void CopyElements(CopyElements_elem*, CopyElements_elem*, unsigned int);
 };
 
-struct FUN_00a1c340_shell {
+struct ResizeBuffer_Class {
     virtual void v0() = 0;
     virtual void* Allocate(unsigned int size) = 0;
     virtual void Free(void* p) = 0;
@@ -632,7 +637,7 @@ struct FUN_00a1c340_shell {
 };
 
 // @fnv 0x00a1c340
-void FUN_00a1c340_shell::ResizeBuffer(unsigned int aiNewSize, unsigned int aiCopyCount)
+void ResizeBuffer_Class::ResizeBuffer(unsigned int aiNewSize, unsigned int aiCopyCount)
 {
     void* pnewBuffer;
     void* pUnused1;
@@ -647,7 +652,7 @@ void FUN_00a1c340_shell::ResizeBuffer(unsigned int aiNewSize, unsigned int aiCop
         else
         {
             pnewBuffer = Allocate(aiNewSize);
-            ((FUN_00a1c400_shell*)this)->CopyElements((FUN_00a1c400_elem*)pnewBuffer, (FUN_00a1c400_elem*)pBuffer, aiCopyCount);
+            ((CopyElements_Class*)this)->CopyElements((CopyElements_elem*)pnewBuffer, (CopyElements_elem*)pBuffer, aiCopyCount);
             Free(pBuffer);
             pBuffer = 0;
             pBuffer = pnewBuffer;
@@ -659,17 +664,17 @@ void FUN_00a1c340_shell::ResizeBuffer(unsigned int aiNewSize, unsigned int aiCop
         SimpleArrayStorage = aiNewSize;
     }
 }
-}  // namespace fnv_00a1c340
+}  // namespace fnv_ResizeBuffer
 
-namespace fnv_00a121e0 {
+namespace fnv_DestroyFont {
 
 struct MM {
     void _DeallocateAlias(void*);
 };
 extern MM _g_memoryManager;
 
-extern void* DAT_011f33fc;
-extern int DAT_011f3400;
+extern void* g_pFontSharedBuffer;
+extern int g_iFontSharedBufferSize;
 
 struct Member_44 {
     void Reset();
@@ -693,21 +698,22 @@ struct FontDestruction {
 };
 
 // @fnv 0x00a121e0
+// src: GUESS 0x00a121e0 (confidence: medium)
 // pdb: Font::~Font | Font.obj | retail, call graph, low
 // pdb note: debug build links it to Font::Font
 FontDestruction::~FontDestruction()
 {
     void* pBuffer;
-    void* pData = DAT_011f33fc;
+    void* pData = g_pFontSharedBuffer;
     void* apFonts[8];
     _g_memoryManager._DeallocateAlias(pData);
-    DAT_011f3400 = 0;
-    DAT_011f33fc = 0;
+    g_iFontSharedBufferSize = 0;
+    g_pFontSharedBuffer = 0;
     ((Font*)this)->ClearArray();
     pBuffer = field_4;
     _g_memoryManager._DeallocateAlias(pBuffer);
 }
-}  // namespace fnv_00a121e0
+}  // namespace fnv_DestroyFont
 
 class BSShaderAccumulator;
 class BSShaderProperty;
@@ -716,11 +722,11 @@ class NiShadeProperty;
 struct NiStream;
 class NiTexture;
 class NiUpdateData;
-namespace fnv_00a14a20 {
+namespace fnv_MakeTriShape {
 struct CloningProcess;
-struct TileShaderProperty_00a14a20;
+struct TileShaderProperty_TileShaderProperty;
 struct blob16 { char b[16]; };
-struct FUN_00a14a20_shell : public Font {
+struct MakeTriShape_Class : public Font {
     NiTriShape* Font_MakeTriShape(int, void*, bool);
 };
 
@@ -738,11 +744,12 @@ struct AttachWrap {
     }
 };
 
-// Unit-local view of TileShaderProperty for 0x00a14a20 (namespace fnv_00a14a20): built on the shared TileShaderProperty, that code does not compile or does not match.
-struct TileShaderProperty_00a14a20 {
+// Unit-local view of TileShaderProperty for 0x00a14a20 (namespace fnv_MakeTriShape): built on the shared TileShaderProperty, that code does not compile or does not match.
+struct TileShaderProperty_TileShaderProperty {
+    static void operator delete(void* memory, unsigned int size);
     static void* operator new(unsigned int n) { return BSFadeNode::operator new(n); }
     char pad[0xb0];
-    TileShaderProperty_00a14a20(bool);
+    TileShaderProperty_TileShaderProperty(bool);
     void SetTextureImage(NiTexture*);
 };
 namespace L {
@@ -767,28 +774,28 @@ struct TexProp {
 };
 struct TexPtr { TexProp* m_pObject; operator TexProp*() const { return m_pObject; } };
 // Shared NiTriShape lacks the 13-argument constructor used at this call site.
-struct FUN_00c5cf30 : NiAVObject {
+struct BSScissorTriShape_Class : NiAVObject {
     char pad[0x1c];
     GeomPtr m_spGeometryData;
     NiGeometryData* GetModelData() const { return m_spGeometryData; }
     char pad2[0x18];
-    FUN_00c5cf30(unsigned short, FontPoint3*, FontPoint3*, NiColorA*, NiPoint2*, unsigned short, int,
+    BSScissorTriShape_Class(unsigned short, FontPoint3*, FontPoint3*, NiColorA*, NiPoint2*, unsigned short, int,
         unsigned short, unsigned short*, int, int, int, int);
 };
 }
 
-// Builds a NiTriShape with vertex, texture and index buffers, attaches a TileShaderProperty_00a14a20, copies the color, and optionally prepares the object.
+// Builds a NiTriShape with vertex, texture and index buffers, attaches a TileShaderProperty_TileShaderProperty, copies the color, and optionally prepares the object.
 // @fnv 0x00a14a20
 // src: XBOX_RETAIL_PDB 0x00a14a20
 // pdb: Font::MakeTriShape | Font.obj | retail, string-set bridge, high
 // pdb params: aiChars, axColor, abPrepareObject
 // pdb locals: pvert_order, ptsp, pvertices, pshape, iverts, ptextures, pd
-NiTriShape* FUN_00a14a20_shell::Font_MakeTriShape(int aiChars, void* axColor, bool abPrepareObject)
+NiTriShape* MakeTriShape_Class::Font_MakeTriShape(int aiChars, void* axColor, bool abPrepareObject)
 {
     unsigned short* pvert_order;
-    TileShaderProperty_00a14a20* ptsp;
+    TileShaderProperty_TileShaderProperty* ptsp;
     L::FontPoint3* pvertices;
-    L::FUN_00c5cf30* pshape;
+    L::BSScissorTriShape_Class* pshape;
     int iverts;
     NiPoint2* ptextures;
     NiGeometryData* pd;
@@ -797,13 +804,13 @@ NiTriShape* FUN_00a14a20_shell::Font_MakeTriShape(int aiChars, void* axColor, bo
     pvertices = new L::FontPoint3[iverts];
     ptextures = new NiPoint2[iverts];
     pvert_order = (unsigned short*)NiMalloc(aiChars * 6 * sizeof(unsigned short));
-    pshape = new L::FUN_00c5cf30(iverts, pvertices, 0, 0, ptextures, 1, 0, aiChars * 2, pvert_order, 0, 0, 0, 0);
+    pshape = new L::BSScissorTriShape_Class(iverts, pvertices, 0, 0, ptextures, 1, 0, aiChars * 2, pvert_order, 0, 0, 0, 0);
     pd = pshape->GetModelData();
     pd->m_ucKeepFlags = 0;
     pd->m_ucCompressFlags = 1;
     pshape->SetName(NiFixedString("Interface: Text"));
     pshape->GetModelData()->SetDataConsistency(0x4000);
-    ptsp = new TileShaderProperty_00a14a20(false);
+    ptsp = new TileShaderProperty_TileShaderProperty(false);
     ((AttachWrap*)pshape)->AttachProperty((NiObject*)ptsp);
     *(NiColorA*)((char*)ptsp + 0x68) = *(const NiColorA*)axColor;
     if (abPrepareObject)
@@ -813,10 +820,11 @@ NiTriShape* FUN_00a14a20_shell::Font_MakeTriShape(int aiChars, void* axColor, bo
     Interface_AttachDefaultAlphaProperty((::NiAVObject*)pshape);
     return (NiTriShape*)pshape;
 }
-}  // namespace fnv_00a14a20
+}  // namespace fnv_MakeTriShape
 
 // Maps a character to a flag value: 0x20 for NUL, 1 for '<'/'{', 2 for '>'/'}', 8 for quotes, 0x10 for '=', 4 for chars <= 0x20, else 0.
 // @fnv 0x00a16da0
+// src: XBOX_DEBUG_PDB 0x00a16da0
 // pdb: Warning | TESRegionDataObjects.obj | debug, call graph, medium
 // pdb params: aWarningContext, apMessage, ires
 // pdb locals: varArgs
@@ -844,24 +852,24 @@ int FontManager::GetCharType(char acChar)
     }
 }
 
-namespace fnv_00a19c00 {
+namespace fnv_AddChar_00a19c00 {
 struct P03MM { void* Allocate(unsigned int); };
 extern P03MM _g_memoryManager;
 
-struct FUN_00a1bd40 {
+struct ConstructTextLine_Class {
     char m_data[0x30];
-    FUN_00a1bd40(void*, void*, unsigned int, unsigned int);
+    ConstructTextLine_Class(void*, void*, unsigned int, unsigned int);
     static __forceinline void* operator new(unsigned int s) { return _g_memoryManager.Allocate(s); }
     static void operator delete(void*);
 };
-struct FUN_00a1be10 {
+struct ListHead_Class {
     char m_data[0x44];
-    FUN_00a1be10(void*, void*, unsigned int, unsigned int);
+    ListHead_Class(void*, void*, unsigned int, unsigned int);
     static __forceinline void* operator new(unsigned int s) { return _g_memoryManager.Allocate(s); }
     static void operator delete(void*);
 };
-struct FUN_00a19f70_t { void* WrapLine(void*, unsigned int); };
-struct FUN_00ae8bf0_t {
+struct FontManager_TextLine { void* WrapLine(void*, unsigned int); };
+struct AddItem_Class {
     void* m_pFirstNode;
     void* m_pTail;
     void AddItem(const void* item)
@@ -931,15 +939,15 @@ struct SBox {
     int m_counts[8];
     void* m_40;
     __forceinline void* GetM8() { return m_8; }
-    SBox* ProcessEntries_00a19c00(SItem* pItem, int aiIndex);
+    SBox* AddChar(SItem* pItem, int aiIndex);
 };
 
 // @fnv 0x00a19c00
-// src: GUESS 0x00a19c00 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00a19c00
 // pdb: FontManager::TextPage::AddChar | Font.obj | debug, call graph, medium
 // pdb params: apChar, aiNewLines
 // pdb locals: pline, iskipped, pfontletter, ppage
-SBox* SBox::ProcessEntries_00a19c00(SItem* pItem, int aiIndex)
+SBox* SBox::AddChar(SItem* pItem, int aiIndex)
 {
     int iOffset;
     {
@@ -950,9 +958,9 @@ SBox* SBox::ProcessEntries_00a19c00(SItem* pItem, int aiIndex)
         --aiIndex;
     }
     if (GetM8() && aiIndex == 0) {
-        pNew = (SNode*)((FUN_00a19f70_t*)m_iWordAt04->GetP8())->WrapLine(pItem, 0);
+        pNew = (SNode*)((FontManager_TextLine*)m_iWordAt04->GetP8())->WrapLine(pItem, 0);
     } else {
-        pNew = (SNode*)new FUN_00a1bd40(this, pItem, iOffset, m_14);
+        pNew = (SNode*)new ConstructTextLine_Class(this, pItem, iOffset, m_14);
         aiIndex = 0;
     }
     if (pItem && pItem->TextEmpty()) {
@@ -963,11 +971,11 @@ SBox* SBox::ProcessEntries_00a19c00(SItem* pItem, int aiIndex)
         SBox* pRet = this;
         if (m_10 + pNew->m_14 + pNew->m_1c > m_18) {
             pNew->m_1c = 0;
-            pRet = (SBox*)new FUN_00a1be10(m_40, pNew, m_14, m_18);
+            pRet = (SBox*)new ListHead_Class(m_40, pNew, m_14, m_18);
             pRet->m_10 = pNew->m_14;
             pNew->m_2c = pRet;
         } else {
-            ((FUN_00ae8bf0_t*)this)->AddItem(&pNew);
+            ((AddItem_Class*)this)->AddItem(&pNew);
             m_10 += pNew->m_14 + pNew->m_1c;
         }
         if (pItem->TextEmpty())
@@ -980,15 +988,15 @@ SBox* SBox::ProcessEntries_00a19c00(SItem* pItem, int aiIndex)
     return 0;
     }
 }
-}  // namespace fnv_00a19c00
+}  // namespace fnv_AddChar_00a19c00
 
-namespace fnv_00a1b020 {
+namespace fnv_CalculateStringDimensions {
 extern "C" double __cdecl fmod(double, double);
 
 void __cdecl NormalizeSmartQuotes(unsigned char*);
 unsigned int __cdecl _strlen(const char*);
 extern double gModifierZero;
-extern double DAT_010731a8;
+extern double kDouble_75;
 extern FontPoint3 NiPoint3_ZERO;
 
 const float TAB_WIDTH = 75.0f;
@@ -1000,6 +1008,7 @@ struct FontDimensions : public FontManager {
 
 // Measures wrapped text for a font: accumulates per-glyph widths, breaks lines at wrap points, and returns max line width, total height and line count.
 // @fnv 0x00a1b020
+// src: XBOX_DEBUG_PDB 0x00a1b020
 // pdb: FontManager::CalculateStringDimensions | Font.obj | debug, call graph (shared callers), high
 // pdb params: strText, aiFont, afWrapwidth, aiStartIndex
 // pdb locals: fprevLetterWidth, inumLines, bsoftHyphen, returnDims, fwrapPointWidth, fcurrLineWidth, uistrLength, plettersA, flinePadding, iletterCt, cletter, fcurrLetterWidth
@@ -1044,7 +1053,7 @@ FontPoint3 FontDimensions::GetStringDimensions(const char* strText, int aiFont, 
             bsoftHyphen = true;
             break;
         case '\t':
-            fcurrLetterWidth = DAT_010731a8 - (float)fmod((double)fcurrLineWidth, (double)TAB_WIDTH);
+            fcurrLetterWidth = kDouble_75 - (float)fmod((double)fcurrLineWidth, (double)TAB_WIDTH);
             break;
         }
         if (cletter != '~' || cletter == '\n')
@@ -1073,16 +1082,16 @@ FontPoint3 FontDimensions::GetStringDimensions(const char* strText, int aiFont, 
     returnDims.z = (float)inumLines;
     return returnDims;
 }
-}  // namespace fnv_00a1b020
+}  // namespace fnv_CalculateStringDimensions
 
-struct FUN_00a14170_out {
+struct GetGlyphMetricsByName_out {
     float fX;
     float fY;
     float fZ;
     float fW;
 };
 
-struct FUN_00a14170_shell {
+struct GetGlyphMetricsByName_Class {
     int unk00;
     int unk04;
     int iType;
@@ -1095,12 +1104,12 @@ struct FUN_00a14170_shell {
     int unk24;
     int unk28;
     float fValue2C;
-    void GetGlyphMetricsByName(FUN_00a14170_out* apOut, const char* apName);
+    void GetGlyphMetricsByName(GetGlyphMetricsByName_out* apOut, const char* apName);
 };
 
 // @fnv 0x00a14170
 // src: GUESS 0x00a14170 (confidence: medium)
-void FUN_00a14170_shell::GetGlyphMetricsByName(FUN_00a14170_out* apOut, const char* apName) {
+void GetGlyphMetricsByName_Class::GetGlyphMetricsByName(GetGlyphMetricsByName_out* apOut, const char* apName) {
     apOut->fX = 60.0f;
     apOut->fZ = fValue2C;
     if (apName[0] == 'a' || apName[0] == 'b' || apName[0] == 'x' || apName[0] == 'y') {
@@ -1127,20 +1136,21 @@ void FUN_00a14170_shell::GetGlyphMetricsByName(FUN_00a14170_out* apOut, const ch
     }
 }
 
-struct FUN_004037f0_target {
-    void FUN_004037f0(char* apString, int aiMaxLen);
+struct BSStringT_char_target {
+    void Set(char* apString, int aiMaxLen);
 };
 
-struct FUN_00a16700_cls {
+struct GetLineNumber_Class {
     int unk00;
-    void SplitAndProcessToken(char* text, FUN_004037f0_target* target, int maxCount, char delim);
+    void SplitAndProcessToken(char* text, BSStringT_char_target* target, int maxCount, char delim);
 };
 
 // @fnv 0x00a16700
+// src: XBOX_DEBUG_PDB 0x00a16700
 // pdb: Font::GetLineNumber | Font.obj | debug, object-file gap fill, medium
 // pdb params: apSrcString, axDestString, aiLineNum, acSepChar
 // pdb locals: apStart, iline, a
-void FUN_00a16700_cls::SplitAndProcessToken(char* text, FUN_004037f0_target* target, int maxCount, char delim) {
+void GetLineNumber_Class::SplitAndProcessToken(char* text, BSStringT_char_target* target, int maxCount, char delim) {
     unsigned int pad[8];
     char* last = text;
     int count = 0;
@@ -1156,18 +1166,18 @@ void FUN_00a16700_cls::SplitAndProcessToken(char* text, FUN_004037f0_target* tar
         i6 = i6 + 1;
     }
     text[i6] = 0;
-    target->FUN_004037f0(last, 0);
+    target->Set(last, 0);
     text[i6] = delim;
 }
 
-struct FUN_00a18ff0_node {
-    FUN_00a18ff0_node* next;
+struct FontManager_TextDoc_node {
+    FontManager_TextDoc_node* next;
     int unk04;
     int value;
 };
 
-struct FUN_00a18ff0_cls {
-    FUN_00a18ff0_node* head;
+struct CurrentPage_Class {
+    FontManager_TextDoc_node* head;
     int unk04;
     void* m_08;
     int unk0c;
@@ -1178,13 +1188,14 @@ struct FUN_00a18ff0_cls {
 
 // Walks the linked list from head for m_14 steps and returns the node's value, or 0 if m_08 is null or the list ends early.
 // @fnv 0x00a18ff0
+// src: XBOX_DEBUG_PDB 0x00a18ff0
 // pdb: FontManager::TextDoc::CurrentPage | Font.obj | debug, object-file gap fill, medium
 // pdb locals: xelem, a
-int FUN_00a18ff0_cls::GetValueAtCount() {
+int CurrentPage_Class::GetValueAtCount() {
     unsigned int count;
-    FUN_00a18ff0_node* cur;
+    FontManager_TextDoc_node* cur;
     void* first4;
-    FUN_00a18ff0_node* h4;
+    FontManager_TextDoc_node* h4;
     first4 = m_08;
     if (first4 != 0) {
         count = m_14;
@@ -1201,11 +1212,11 @@ int FUN_00a18ff0_cls::GetValueAtCount() {
     return 0;
 }
 
-extern float DAT_01095268;
-extern float DAT_01095264;
-extern float DAT_01095260;
+extern float kFloat_0p4588;
+extern float kFloat_0p2314;
+extern float kFloat_0p1294;
 
-struct FUN_00a1b770_vec4
+struct FontManager_CharData_vec4
 {
     float x;
     float y;
@@ -1213,13 +1224,13 @@ struct FUN_00a1b770_vec4
     float w;
 };
 
-struct FUN_00a1b770_sub
+struct BSStringT_char_sub
 {
     unsigned int unk00;
     void Init(int apString, int aiMaxLen);
 };
 
-struct FUN_00a1b770_scratch
+struct FontManager_CharData_scratch
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1231,7 +1242,7 @@ struct FUN_00a1b770_scratch
     unsigned int unk1C;
 };
 
-struct FUN_00a1b770_scratch2
+struct FontManager_CharData_scratch2
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1245,35 +1256,35 @@ struct FUN_00a1b770_scratch2
     unsigned int unk24;
 };
 
-struct FUN_00a1b770_cls
+struct RevertToDefault_Class
 {
     unsigned int m_u00;
     unsigned int unk04;
-    FUN_00a1b770_vec4 m_v08;
+    FontManager_CharData_vec4 m_v08;
     unsigned int m_u18;
-    FUN_00a1b770_sub m_s1c;
+    BSStringT_char_sub m_s1c;
 
     void FontManager_CharData_SetChar(int acChar);
     void InitializeCharacterData();
 };
 
-// Initialises the object: zeroes m_u00, sets m_v08 from three globals with w=1, sets m_u18 to 1, inits m_s1c and calls FUN_00a1b7f0(0x20).
+// Initialises the object: zeroes m_u00, sets m_v08 from three globals with w=1, sets m_u18 to 1, inits m_s1c and calls SetChar(0x20).
 // @fnv 0x00a1b770
-// src: GUESS 0x00a1b770 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00a1b770
 // pdb: FontManager::CharData::RevertToDefault | Font.obj | debug, object-file gap fill, medium
-void FUN_00a1b770_cls::InitializeCharacterData()
+void RevertToDefault_Class::InitializeCharacterData()
 {
-    FUN_00a1b770_vec4 vec;
-    FUN_00a1b770_scratch scratch;
-    FUN_00a1b770_scratch2 scratch2;
+    FontManager_CharData_vec4 vec;
+    FontManager_CharData_scratch scratch;
+    FontManager_CharData_scratch2 scratch2;
     m_u00 = 0;
-    vec.x = DAT_01095268;
-    vec.y = DAT_01095264;
-    vec.z = DAT_01095260;
+    vec.x = kFloat_0p4588;
+    vec.y = kFloat_0p2314;
+    vec.z = kFloat_0p1294;
     vec.w = 1.0f;
     m_v08 = vec;
     m_u18 = 1;
-    FUN_00a1b770_sub* sub = &m_s1c;
+    BSStringT_char_sub* sub = &m_s1c;
     sub->Init(0, 0);
     FontManager_CharData_SetChar(0x20);
 }
@@ -1411,6 +1422,7 @@ struct GQFont {
 };
 
 // @fnv 0x00a142d0
+// src: XBOX_RETAIL_PDB 0x00a142d0
 // pdb: Font::AddChar | Font.obj | retail, call graph (shared callers), high
 // pdb params: apLetter, aiVert, apShape, axPos, apColor
 // pdb locals: iindex, pvert_order, pvertices, ptextures
@@ -1459,11 +1471,13 @@ struct AtlasData {
  unsigned unk30;
  unsigned unk34;
  bool keep;bool dynamic;
- void FUN_00a67050(unsigned);
+ void NiGeometryData_SetConsistency(unsigned);
 };
 struct AtlasColor { float r,g,b,a; };
-extern AtlasColor DAT_011a9be0;
+extern AtlasColor g_defaultImageSpaceParam;
 struct AtlasShader : NiMemObjectAllocation_font {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
  virtual void Unknown0();
  virtual void Unknown1();
  virtual void Unknown2();
@@ -1542,20 +1556,22 @@ struct AtlasShader : NiMemObjectAllocation_font {
  unsigned unkac;
  AtlasShader(bool);void SetTileTexture(void*);
 };
-struct AtlasPropertyPointer { AtlasShader* pointer;AtlasPropertyPointer(AtlasShader*);~AtlasPropertyPointer();AtlasPropertyPointer& FUN_006e5cc0(const AtlasPropertyPointer&); };
+struct AtlasPropertyPointer { AtlasShader* pointer;AtlasPropertyPointer(AtlasShader*);~AtlasPropertyPointer();AtlasPropertyPointer& Assign(const AtlasPropertyPointer&); };
 struct AtlasPropertyNode { AtlasPropertyNode* next;AtlasPropertyNode* previous;AtlasPropertyPointer value; };
 struct AtlasPoolLock {void BSSpinLock_Lock(bool);void BSSpinLock_Unlock();};
-extern AtlasPoolLock DAT_011c5f80;
-extern AtlasPropertyNode* DAT_011c5f58;
+extern AtlasPoolLock ms_kPoolState;
+extern AtlasPropertyNode* ms_pFreeList_011c5f58;
 void NiTAbstractPoolAllocator_unsigned_int_CreateFreeMem();
-struct AtlasNodeAllocator { unsigned count;AtlasPropertyNode* Allocate() { DAT_011c5f80.BSSpinLock_Lock(false);if(!DAT_011c5f58)NiTAbstractPoolAllocator_unsigned_int_CreateFreeMem();AtlasPropertyNode* node=DAT_011c5f58;DAT_011c5f58=DAT_011c5f58->next;node->value.pointer=0;node->next=0;node->previous=0;DAT_011c5f80.BSSpinLock_Unlock();return node;} };
+struct AtlasNodeAllocator { unsigned count;AtlasPropertyNode* Allocate() { ms_kPoolState.BSSpinLock_Lock(false);if(!ms_pFreeList_011c5f58)NiTAbstractPoolAllocator_unsigned_int_CreateFreeMem();AtlasPropertyNode* node=ms_pFreeList_011c5f58;ms_pFreeList_011c5f58=ms_pFreeList_011c5f58->next;node->value.pointer=0;node->next=0;node->previous=0;ms_kPoolState.BSSpinLock_Unlock();return node;} };
 struct AtlasPropertyList { AtlasPropertyNode* head;AtlasPropertyNode* tail;AtlasNodeAllocator allocator;
  AtlasPropertyNode* NewNode(){return allocator.Allocate();}
  void NiTListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddNodeHead(AtlasPropertyNode*);
 // src: XBOX_PDB 0x00439fd0
- void NiAVObject_AttachProperty_00439fd0(const AtlasPropertyPointer& property) {AtlasPropertyNode* node=NewNode();node->value.FUN_006e5cc0(property);NiTListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddNodeHead(node);}
+ void AttachProperty(const AtlasPropertyPointer& property) {AtlasPropertyNode* node=NewNode();node->value.Assign(property);NiTListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddNodeHead(node);}
 };
 struct AtlasGeometry : NiMemObjectAllocation_font {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
  unsigned unk00;
  unsigned unk04;
  unsigned unk08;
@@ -1611,47 +1627,47 @@ struct AtlasGeometry : NiMemObjectAllocation_font {
  AtlasData* GetData() { AtlasData* result=data;return result; }
  void AssignFixedString(const NiFixedString&);
 // src: XBOX_PDB 0x00439410
- void NiAVObject_AttachProperty(AtlasShader* pkProperty) { if(pkProperty->GetPropertyType()<7) { AtlasPropertyPointer property(pkProperty);properties.NiAVObject_AttachProperty_00439fd0(property); } }
+ void NiAVObject_AttachProperty(AtlasShader* pkProperty) { if(pkProperty->GetPropertyType()<7) { AtlasPropertyPointer property(pkProperty);properties.AttachProperty(property); } }
  void UpdateProperties();
 };
-void* _NiMalloc_00aa1070(unsigned);
-void FUN_00b57e30(AtlasGeometry*,unsigned,unsigned);
-void FUN_00ec8d5f(char*,unsigned,const char*,unsigned);
+void* NiMalloc_00aa1070(unsigned);
+void PrepareObject(AtlasGeometry*,unsigned,unsigned);
+void _fnv_CopyFilePath(char*,unsigned,const char*,unsigned);
 int BSsprintf(char*,unsigned,const char*,...);
 extern char sheetGeometryName[];
-extern unsigned DAT_011a9598;
-void* FUN_00a5fd70(const NiFixedString&,unsigned&,bool,bool);
+extern unsigned g_kTexturePrefs;
+void* NiSourceTexture_Create(const NiFixedString&,unsigned&,bool,bool);
 void Interface_AttachDefaultAlphaProperty(AtlasGeometry*);
-inline void CopyAtlasPath(char* dest,const char* source,unsigned limit) { FUN_00ec8d5f(dest,limit+1,source,limit); }
+inline void CopyAtlasPath(char* dest,const char* source,unsigned limit) { _fnv_CopyFilePath(dest,limit+1,source,limit); }
 // Font has no atlas accessors with these declarations.
 struct FontAtlasAccess : Font {
  unsigned GetCount() { return ((FontButtonIconArray*)ButtonIcons)->iSize; }
  const char* GetTextureResourceName() { return *(const char**)IconAtlasTextureName; }
 };
 // @fnv 0x00a14da0
-// src: XBOX_RETAIL_PDB 0x00a14da0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00a14da0
 // pdb: Font::MakeIconsTriShape | Font.obj | retail, unique string literal, high
 // pdb locals: pvert_order, ptsp, strtextureFile, pvertices, pshape, iverts, ptextures, pd, strtemp
 PageMeshes::Shape* Font::MakeIconsTriShape() {
  unsigned vertices7=((FontAtlasAccess*)this)->GetCount()*4;
  AtlasVertex* positions=new AtlasVertex[vertices7];
  NiPoint2* uvs5=new NiPoint2[vertices7];
- unsigned short* indicesVal=(unsigned short*)_NiMalloc_00aa1070(((FontAtlasAccess*)this)->GetCount()*6*sizeof(unsigned short));
+ unsigned short* indicesVal=(unsigned short*)NiMalloc_00aa1070(((FontAtlasAccess*)this)->GetCount()*6*sizeof(unsigned short));
  AtlasGeometry* geometry_=new AtlasGeometry((unsigned short)vertices7,positions,0,0,uvs5,1,0,(unsigned short)(((FontAtlasAccess*)this)->GetCount()*2), indicesVal,0,0,0,0);
  AtlasData* dataB=geometry_->GetData();
  dataB->keep=false;
  dataB->dynamic=true;
  geometry_->AssignFixedString(NiFixedString((const char*)sheetGeometryName));
- geometry_->GetData()->FUN_00a67050(0x4000);
+ geometry_->GetData()->NiGeometryData_SetConsistency(0x4000);
  AtlasShader* shader3=new AtlasShader(false);
  geometry_->NiAVObject_AttachProperty(shader3);
- shader3->color=DAT_011a9be0;
- FUN_00b57e30(geometry_,0,0);
+ shader3->color=g_defaultImageSpaceParam;
+ PrepareObject(geometry_,0,0);
  char sourceName7[260];
  CopyAtlasPath(sourceName7,((FontAtlasAccess*)this)->GetTextureResourceName(),259);
  char texturePath[260];
  BSsprintf(texturePath,260,"Data\\Textures\\%s",sourceName7);
- shader3->SetTileTexture(FUN_00a5fd70(NiFixedString((const char*)texturePath),DAT_011a9598,true,false));
+ shader3->SetTileTexture(NiSourceTexture_Create(NiFixedString((const char*)texturePath),g_kTexturePrefs,true,false));
  geometry_->UpdateProperties();
  Interface_AttachDefaultAlphaProperty(geometry_);
  return (PageMeshes::Shape*)geometry_;}
@@ -1933,7 +1949,7 @@ Glyph letters[256]; };
 
 struct TexName { int id; char name[32]; };
 struct Names { int unk00; int count; TexName textures[8]; };
-struct PixelFormat { int value; }; extern PixelFormat DAT_011aa2a0;
+struct PixelFormat { int value; }; extern PixelFormat gNiPoint3StartupSrc_011aa2a0;
 struct PixelData {
 int unk00;
 int unk04;
@@ -1958,7 +1974,7 @@ int unk4c;
 unsigned char* pixels; int unk54; int unk58; unsigned int* offsets; unsigned int levels; int unk64; int unk68; int unk6c; bool changed;
 PixelData(unsigned int,unsigned int,const PixelFormat&,unsigned int,unsigned int);
 static void* __cdecl operator new(unsigned int);
-static void __cdecl operator delete(void*);
+static void __cdecl operator delete(void* memory, unsigned int size);
 __forceinline unsigned char* GetPixels(unsigned int level=0,unsigned int face=0) { return pixels+face*offsets[levels]+offsets[level]; }
 };
 struct Preferences { int layout; int alpha; int mip; };
@@ -1969,8 +1985,8 @@ struct TextureMap { int unk00; int unk04; int unk08; int unk0c; TextureMap(); vo
 struct TextureMaps { int unk00; int unk04; int unk08; int unk0c; int unk10; TextureMap*& At(unsigned int); void SetAt(unsigned int,TextureMap*&); };
 struct Texture { virtual void V00(); virtual void Destroy(); long unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; TextureMaps maps;
 Texture(PixelData*,const NiFixedString&,const Preferences&);
-static void* __cdecl operator new(unsigned int); static void __cdecl operator delete(void*);
-void FUN_0060aeb0(int mode) { TextureMap* map=maps.At(0); if(!map) { TextureMap* created=new TextureMap; map=created; maps.SetAt(0,map); } map->SetFilter(mode); } void Release() { if(DecrementRef(&unk04)==0) Destroy(); } long Retain() { return IncrementRef(&unk04); }
+static void* __cdecl operator new(unsigned int); static void __cdecl operator delete(void* memory, unsigned int size);
+void SetBaseFilterMode(int mode) { TextureMap* map=maps.At(0); if(!map) { TextureMap* created=new TextureMap; map=created; maps.SetAt(0,map); } map->SetFilter(mode); } void Release() { if(DecrementRef(&unk04)==0) Destroy(); } long Retain() { return IncrementRef(&unk04); }
 };
 struct TexturePtr { Texture* value; TexturePtr& operator=(Texture* incoming) { if(value!=incoming) { if(value) value->Release(); value=incoming; if(value) value->Retain(); } return *this; } };
 inline float FontMax(float a,float b) { return b>a?b:a; }
@@ -1983,6 +1999,7 @@ struct FontLoaderAccess : Font {
 };
 // Loads the font file and its textures, computes glyph height/drop metrics, fills FontData, and increments the loader's ref count.
 // @fnv 0x00a15320
+// src: XBOX_RETAIL_PDB 0x00a15320
 // pdb: Font::Load | Font.obj | retail, unique string literal, high
 // pdb locals: tempMemContext, message, ftemp, pfontFile, fmax_height, i, ffont_height, n, psrc, prefs, ptexFile, pprop
 void Font::LoadFont() {
@@ -2026,11 +2043,11 @@ kTextureFile=FileFinder::GetFile(filename,0,0x4000,2);
 if(!kTextureFile || !kTextureFile->IsGood()) { FNV_Warning("DEFAULT: Font file not found: %S. \n",filename); if(kTextureFile) delete kTextureFile; return; }
 kTextureFile->Read(dimensions2,8);
 prefs4.layout=6; prefs4.alpha=3; prefs4.mip=2;
-pixels5=new PixelData(dimensions2[0],dimensions2[1],DAT_011aa2a0,1,1);
+pixels5=new PixelData(dimensions2[0],dimensions2[1],gNiPoint3StartupSrc_011aa2a0,1,1);
 kTextureFile->Read(pixels5->GetPixels(),dimensions2[0]*dimensions2[1]*4);
 pixels5->changed=true;
 texture5=new Texture(pixels5,NiFixedString(((FontLoaderAccess*)this)->Path()),prefs4);
-delete kTextureFile; kTextureFile=0; texture5->FUN_0060aeb0(1); ((TexturePtr*)pTextureData)[index3]=texture5;
+delete kTextureFile; kTextureFile=0; texture5->SetBaseFilterMode(1); ((TexturePtr*)pTextureData)[index3]=texture5;
 }
 }
     }
@@ -2038,7 +2055,7 @@ delete kTextureFile; kTextureFile=0; texture5->FUN_0060aeb0(1); ((TexturePtr*)pT
     }
 ++iRefCount;}
 
-namespace fnv_00a19f70 {
+namespace fnv_AddChar_00a19f70 {
 struct LayoutMemory { void Deallocate(void*); };
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
@@ -2201,6 +2218,7 @@ struct LayoutLine {
 };
 inline int LayoutMax(int a,int b) { return a>b?a:b; }
 // @fnv 0x00a19f70
+// src: XBOX_DEBUG_PDB 0x00a19f70
 // pdb: FontManager::TextLine::AddChar | Font.obj | debug, object-file gap fill, medium
 // pdb params: apChar, abToFront
 // pdb locals: pline, elem, pchar, iend_width, plast, phyphen, bAdjustLineHeight, pfirst
@@ -2223,7 +2241,7 @@ LayoutLine* LayoutLine::WrapLine(LayoutItem* apItem, bool start) {
             } else {
                 first6=new LayoutLine(owner,apItem,0,maxWidth);
                 first6->height=LayoutFontHeights[apItem->font];
-                LayoutItem* result2=new LayoutItem(0,0x2d,LayoutColor(DAT_01095268,DAT_01095264,DAT_01095260,1.0f),1);
+                LayoutItem* result2=new LayoutItem(0,0x2d,LayoutColor(kFloat_0p4588,kFloat_0p2314,kFloat_0p1294,1.0f),1);
                 long c=0;
                 LayoutItem* last4=0;
                 while(Count() && width-c+result2->width>maxWidth) {
@@ -2288,9 +2306,9 @@ LayoutLine* LayoutLine::WrapLine(LayoutItem* apItem, bool start) {
     }
     return first6;
 }
-}  // namespace fnv_00a19f70
+}  // namespace fnv_AddChar_00a19f70
 
-namespace fnv_00a1aee0 {
+namespace fnv_AddTextIcon {
 struct IconRect {
     float left, right, top, bottom;
     IconRect() { left = 0.0f; right = 0.0f; top = 0.0f; bottom = 0.0f; }
@@ -2304,36 +2322,36 @@ struct IconSetting {
     const char* value;
     const char* Get() { return this ? value : 0; }
 };
-extern IconSetting g_011f3368;
+extern IconSetting sDefaultTexAtlas;
 void __cdecl Tile_GetTextureAtlasInfo(const char*, const char*, BSStringT<char>*, IconRect*);
 void* operator new(unsigned int, void* address) { return address; }
 struct IconArray {
     void** vtable;
     IconData* data;
     unsigned int size, capacity;
-    unsigned int FUN_00a1c130();
+    unsigned int ReserveIndex();
     void ConstructElements(IconData* first, unsigned int count) {
         for (unsigned int i = 0; i < count; ++i) { IconData* element = new (first + i) IconData; }
     }
     void Append(const IconData& icon) {
-        unsigned int index = FUN_00a1c130();
+        unsigned int index = ReserveIndex();
         ConstructElements(data + index, 1);
         data[index] = icon;
     }
 };
-struct FUN_00a1aee0_shell : Font {
+struct AddTextIcon_Class : Font {
     void GetGlyphMetricsByName(IconData*, const char*);
     void Font_AddTextIcon(const char* astrIcon);
 };
-// Parses the icon suffix from the path after the last underscore, builds an IconData via FUN_00a06dd0 and FUN_00a14170, then appends it to the icon array.
+// Parses the icon suffix from the path after the last underscore, builds an IconData via GetTextureAtlasInfo and GetGlyphMetricsByName, then appends it to the icon array.
 // @fnv 0x00a1aee0
 // src: XBOX_RETAIL_PDB 0x00a1aee0
 // pdb: Font::AddTextIcon | Font.obj | retail, call graph, high
 // pdb params: astrIcon
 // pdb locals: iletterCt, strButtonID, iconData, ilastUnderscoreIndex
-void FUN_00a1aee0_shell::Font_AddTextIcon(const char* astrIcon) {
+void AddTextIcon_Class::Font_AddTextIcon(const char* astrIcon) {
     IconData icon6;
-    Tile_GetTextureAtlasInfo(g_011f3368.Get(), astrIcon, (BSStringT<char>*)IconAtlasTextureName, &icon6.uv);
+    Tile_GetTextureAtlasInfo(sDefaultTexAtlas.Get(), astrIcon, (BSStringT<char>*)IconAtlasTextureName, &icon6.uv);
     int offset = strlen(astrIcon) - 1;
     int count7 = 0;
     while (astrIcon[offset] != '_') --offset;
@@ -2345,7 +2363,7 @@ void FUN_00a1aee0_shell::Font_AddTextIcon(const char* astrIcon) {
     GetGlyphMetricsByName(&icon6, suffix);
     reinterpret_cast<IconArray*>(&ButtonIcons)->Append(icon6);
 }
-}  // namespace fnv_00a1aee0
+}  // namespace fnv_AddTextIcon
 
 
 
@@ -2451,24 +2469,24 @@ FontManager_CharData* FontManager_CharData::Copy()
     return pCopy;
 }
 
-struct S_00a12300_Arr {
+struct Font_Arr {
     int unk00;
     int count;
 };
 
-struct S_00a12300_Elem {
+struct Font_Elem {
     int unk00;
-    void FUN_0066b0d0(int a);
+    void Reset_Class_0066b0d0(int a);
 };
 
-struct S_00a12300_Glob {
+struct MemoryManager_Glob {
     int unk00;
-    void MemoryManager_Deallocate(S_00a12300_Arr* apMem);
+    void MemoryManager_Deallocate(Font_Arr* apMem);
 };
 
-extern S_00a12300_Glob DAT_011f6238;
+extern MemoryManager_Glob g_memoryManager_011f6238_2;
 
-struct S_00a12300_Obj {
+struct Font_View {
     int unk00;
     int unk04;
     int unk08;
@@ -2483,30 +2501,31 @@ struct S_00a12300_Obj {
     int unk2c;
     int unk30;
     int unk34;
-    S_00a12300_Arr* m_aiIndexedValues;
+    Font_Arr* m_aiIndexedValues;
     void ClearArray();
 };
 
 // @fnv 0x00a12300
+// src: XBOX_RETAIL_PDB 0x00a12300
 // pdb: Font::KillData | Font.obj | retail, call graph, medium
 // pdb locals: n
-void S_00a12300_Obj::ClearArray() {
+void Font_View::ClearArray() {
     int unusedOne;
     int unusedTwo;
     int index;
     int array;
 
     for (unusedOne = 0; m_aiIndexedValues != 0 && unusedOne < m_aiIndexedValues->count; unusedOne++) {
-        ((S_00a12300_Elem*)((char*)this + 0xc + unusedOne * 4))->FUN_0066b0d0(0);
+        ((Font_Elem*)((char*)this + 0xc + unusedOne * 4))->Reset_Class_0066b0d0(0);
     }
 
     index = (int)m_aiIndexedValues;
-    DAT_011f6238.MemoryManager_Deallocate((S_00a12300_Arr*)index);
+    g_memoryManager_011f6238_2.MemoryManager_Deallocate((Font_Arr*)index);
     m_aiIndexedValues = 0;
 }
 
-namespace fnv_00a16ea0 {
-extern "C" char DAT_011f6238;
+namespace fnv_CollectTo {
+extern "C" char g_memoryManager_011f6238_2;
 
 struct SStr {
     char* pString;
@@ -2540,16 +2559,16 @@ struct FontC {
 };
 
 void __cdecl Warning_005b5e40(int, const char*, int);
-void __cdecl FUN_00ec8d5f(char*, int, const char*, int);
+void __cdecl _fnv_CopyFilePath(char*, int, const char*, int);
 void __cdecl Interface_FindTextReplacementString(char*, char*, int, int);
-void __cdecl FUN_00ec61c0(void*, int, unsigned int);
-void __cdecl FUN_00ec7c66(char*, int, const char*, int);
+void __cdecl _fnv_zlib_memset_00ec61c0(void*, int, unsigned int);
+void __cdecl acd100_memcpy_s_00ec7c66(char*, int, const char*, int);
 
-inline void CopyName(char* d, int sz, const char* s, int n) { FUN_00ec8d5f(d, sz, s, n); }
+inline void CopyName(char* d, int sz, const char* s, int n) { _fnv_CopyFilePath(d, sz, s, n); }
 
 // Scans text from *pos until a stop character or mask match, expanding '&...;' settings into _buf, and returns the accumulated SStr.
 // @fnv 0x00a16ea0
-// src: EXE 0x00a16ea0
+// src: XBOX_DEBUG_PDB 0x00a16ea0
 // pdb: FontManager::CollectTo | Font.obj | debug, unique string literal, high
 // pdb params: apSource, aiIndex, aebfMatches, aebfInvMatches, aeResultMatch, acResultChar, bKeep
 // pdb locals: ibuf_size, ireplacementStart, pbuf, presult, itype, isettingSize, strSettingVal, strSettingKey, ivalSize
@@ -2560,7 +2579,7 @@ SStr FontC::Font_CollectTo(const char* apSource, int* aiIndex, unsigned aebfMatc
     char _buf[0x800];
     int count2 = 0;
     int other7 = 0;
-    FUN_00ec61c0(_buf, 0, 0x800);
+    _fnv_zlib_memset_00ec61c0(_buf, 0, 0x800);
     while (true) {
         *acResultChar = apSource[*aiIndex];
         int r6 = this->GetCharType((unsigned char)*acResultChar);
@@ -2588,7 +2607,7 @@ SStr FontC::Font_CollectTo(const char* apSource, int* aiIndex, unsigned aebfMatc
                     Warning_005b5e40(0x12, "Font::CollectTo() -- Found GameSetting w/o ending ; in HTML text.", 0);
                 } else {
                     int iLen;
-                    void* lenB = ((MM*)&DAT_011f6238)->Game_DoHeapAlloc(n5 + 1);
+                    void* lenB = ((MM*)&g_memoryManager_011f6238_2)->Game_DoHeapAlloc(n5 + 1);
                     char* p2 = (char*)lenB;
                     CopyName(p2, n5 + 1, &apSource[*aiIndex], n5);
                     p2[n5] = 0;
@@ -2602,15 +2621,15 @@ SStr FontC::Font_CollectTo(const char* apSource, int* aiIndex, unsigned aebfMatc
                         count2++;
                     } else if (kNamebuf[0] != 0) {
                         iLen = (int)strlen(kNamebuf);
-                        FUN_00ec7c66(&_buf[count2], iLen, kNamebuf, iLen);
+                        acd100_memcpy_s_00ec7c66(&_buf[count2], iLen, kNamebuf, iLen);
                         count2 += iLen;
                     } else if (n5 != 0) {
-                        FUN_00ec7c66(&_buf[count2], n5, p2, n5);
+                        acd100_memcpy_s_00ec7c66(&_buf[count2], n5, p2, n5);
                         count2 += n5;
                     }
                     *aiIndex = n5 + *aiIndex - 1;
                     void* aTmp = p2;
-                    ((MM*)&DAT_011f6238)->MemoryManager_Deallocate(aTmp);
+                    ((MM*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(aTmp);
                 }
             } else {
                 _buf[count2] = apSource[*aiIndex];
@@ -2627,11 +2646,11 @@ SStr FontC::Font_CollectTo(const char* apSource, int* aiIndex, unsigned aebfMatc
     str3 += _buf;
     return str3;
 }
-}  // namespace fnv_00a16ea0
+}  // namespace fnv_CollectTo
 
-namespace fnv_00a18a30 {
-extern "C" char DAT_011f6238;
-extern "C" float DAT_01095260, DAT_01095264, DAT_01095268;
+namespace fnv_PrepText {
+extern "C" char g_memoryManager_011f6238_2;
+extern "C" float kFloat_0p1294, kFloat_0p2314, kFloat_0p4588;
 
 void __cdecl NormalizeSmartQuotes(unsigned char& character);
 
@@ -2669,7 +2688,7 @@ struct Info_ {
     int GetLeading() { return iLeading; }
 };
 
-namespace fnv_00a18a30 {
+namespace fnv_PrepText {
 struct Pool { void* Game_DoHeapAlloc(unsigned int); };
 
 inline void SetName(Info_* info, SStr* src) {
@@ -2680,7 +2699,7 @@ inline void SetName(Info_* info, SStr* src) {
 
 struct ColA {
     float r, g, b, a;
-    ColA() { r = DAT_01095268; g = DAT_01095264; b = DAT_01095260; a = 1.0f; }
+    ColA() { r = kFloat_0p4588; g = kFloat_0p2314; b = kFloat_0p1294; a = 1.0f; }
 };
 
 inline int Max(int a, int b) { return a > b ? a : b; }
@@ -2731,9 +2750,9 @@ struct RunNodeBase { void* b0; void* b4; void* b8; RunNodeBase(); };
 struct RunNode : RunNodeBase {
     int c, d, e;
     RunNode(int a, int b, int cc) : RunNodeBase() { this->c = a; this->d = b; this->e = cc; }
-    static void* operator new(unsigned int n) { return ((fnv_00a18a30::Pool*)&fnv_00a18a30::DAT_011f6238)->Game_DoHeapAlloc(n); }
-    fnv_00a18a30::ListObj* GetList();
-    void FontManager_TextDoc_AddChar(fnv_00a18a30::TextRun*);
+    static void* operator new(unsigned int n) { return ((fnv_PrepText::Pool*)&fnv_PrepText::g_memoryManager_011f6238_2)->Game_DoHeapAlloc(n); }
+    fnv_PrepText::ListObj* GetList();
+    void FontManager_TextDoc_AddChar(fnv_PrepText::TextRun*);
     void* GetB8() { return b8; }
 };
 
@@ -2744,7 +2763,7 @@ struct RunNode : RunNodeBase {
 // pdb params: axTextString, axData
 // pdb locals: pdocument, xchar, inew_line, a, ch, ppage, elem, pline
 RunNode* FontData::FontManager_PrepText(SStr* axTextString, Info_* axData) {
-    using namespace fnv_00a18a30;
+    using namespace fnv_PrepText;
     if (axTextString->GetString() == 0) return 0;
     if (axData->GetStart() < 2) axData->iStart = 0x7fffffff;
     if (axData->GetEnd() < 2) axData->iEnd = 0x7fffffff;
@@ -2763,7 +2782,7 @@ RunNode* FontData::FontManager_PrepText(SStr* axTextString, Info_* axData) {
     int w = 0;
     for (unsigned int i = 0; i < axTextString->GetLen(); i++) {
         unsigned char c = *(axTextString->pString + (axTextString->pString ? i : 0));
-        fnv_00a18a30::NormalizeSmartQuotes(c);
+        fnv_PrepText::NormalizeSmartQuotes(c);
         if (c == axData->cBreak) w++;
         else if (c == 9 || c >= 0x20) {
             textRun.FontManager_CharData_SetChar(c);
@@ -2798,12 +2817,12 @@ RunNode* FontData::FontManager_PrepText(SStr* axTextString, Info_* axData) {
 
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
-namespace fnv_00a12880 {
+namespace fnv_CreateText {
 void __cdecl NormalizeSmartQuotes(unsigned char*);
-extern float DAT_0102f0f8;
-extern double DAT_010731a8;
-double __cdecl FUN_00ec9130(double, double);
-extern char DAT_01011584[];
+extern float kFloat_75_0102f0f8;
+extern double kDouble_75;
+double __cdecl FloatModulo(double, double);
+extern char g_emptyTopicInfoPrompt_01011584[];
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 unsigned int LayoutLength(const char*);
@@ -2856,16 +2875,16 @@ struct CharacterPosition {
     }
     ~CharacterPosition() { RemoveAll(); }
 };
-struct FUN_00759330 {
+struct Font_TextData {
     LayoutText text; int width; int height;
     int startOffset; int layoutVersion; int geometryKey; int layoutFlags;
     CharacterPosition firstPosition;
-    FUN_00759330(int w,int h,int s,int e,unsigned char c) {
-        text=DAT_01011584;
+    Font_TextData(int w,int h,int s,int e,unsigned char c) {
+        text=g_emptyTopicInfoPrompt_01011584;
         width=w; height=h; startOffset=s; layoutVersion=e;
         geometryKey=0; layoutFlags=c;
     }
-    ~FUN_00759330() { firstPosition.RemoveAll(); }
+    ~Font_TextData() { firstPosition.RemoveAll(); }
     int GetCharacterOffset(int index) {
         CharacterPosition* node = &firstPosition;
         int current=0;
@@ -2885,7 +2904,7 @@ struct GeometryView {
     Bound bound; int active;
     unsigned short GetVertices() { return vertices; }
     int GetActive() { int result=active; return result; }
-    void FUN_00a67050(int);
+    void NiGeometryData_SetConsistency(int);
 };
 struct ShapeView {
     int unk00;
@@ -2941,7 +2960,7 @@ struct FinalizerView {
     virtual void* Reallocate(void*,unsigned int);
     virtual void Free(void*);
     ButtonIcon* buffer; unsigned int count,capacity;
-    void FUN_00a1bfa0(bool abFreeMemory) {
+    void Clear(bool abFreeMemory) {
         if(buffer) {
             for(unsigned int index=0; index<count; ++index) {}
             if(abFreeMemory) { Free(buffer); buffer=0; buffer=0; capacity=0; }
@@ -2954,7 +2973,7 @@ struct FontRenderer : Font {
     bool HasNoIcons() { return ((FinalizerView*)ButtonIcons)->count==0; }
     unsigned int GetIconCount() { return ((FinalizerView*)ButtonIcons)->count; }
     void Font_CreateText(int*,int*,int*,int,int,int,char,int,ShapeView**,ShapeView**);
-    void PrepText(int,FUN_00759330*);
+    void PrepText(int,Font_TextData*);
     ShapeView* Font_MakeTriShape(int,int,int);
     ShapeView* MakeIconsTriShape();
     void Font_AddIcon(int,ShapeView*,FontPoint3&);
@@ -2962,7 +2981,7 @@ struct FontRenderer : Font {
 };
 __forceinline int Maximum(int advance,int oldWidth) { return advance>oldWidth ? advance : oldWidth; }
 __forceinline int SourceValue(int* source) { return *source; }
-__forceinline void MarkGeometry(ShapeView* shape) { GeometryView* geometry=shape->GetGeometry(); geometry->FUN_00a67050(0x4000); }
+__forceinline void MarkGeometry(ShapeView* shape) { GeometryView* geometry=shape->GetGeometry(); geometry->NiGeometryData_SetConsistency(0x4000); }
 struct InlineManager : FontManager {
     __declspec(noinline) float LinePadding(int font) {
         float padding=0.0f;
@@ -2975,10 +2994,10 @@ struct InlineManager : FontManager {
     }
 };
 inline InlineManager* Manager() { return (InlineManager*)FontManager::pInstance; }
-__forceinline double TabMod(const float& value) { return (float)FUN_00ec9130((double)value,(double)DAT_0102f0f8); }
-__forceinline void TabAdvance(float& value) { float tabPosition=value; float tabMultiple=(float)TabMod(tabPosition); value=DAT_010731a8-tabMultiple+value; }
+__forceinline double TabMod(const float& value) { return (float)FloatModulo((double)value,(double)kFloat_75_0102f0f8); }
+__forceinline void TabAdvance(float& value) { float tabPosition=value; float tabMultiple=(float)TabMod(tabPosition); value=kDouble_75-tabMultiple+value; }
 // @fnv 0x00a12880
-// src: COMMUNITY 0x00a12880
+// src: XBOX_RETAIL_PDB 0x00a12880
 // pdb: Font::CreateText | Font.obj | retail, upstream name already matches, high
 // pdb params: axTextString, aiWidth, aiHeight, aiLineStart, aiLineEnd, aiFlags, aiLineBreakChar, axFontColor, apTextShape, apIconShape
 // pdb locals: start_x, xpos, fstart_x, xdata, iline_num, iiconIndex, xpos2, flinePadding, iverts, a, ptemp, ch, ich, pfont_letter
@@ -2990,7 +3009,7 @@ void FontRenderer::Font_CreateText(int* axTextString,int* aiWidth,int* aiHeight,
     GlyphData* glyph;
     int secondaryActive_2;
     float lineB=Manager()->LinePadding(iFontNum);
-    FUN_00759330 layoutX(*aiWidth,*aiHeight,aiLineStart,aiLineEnd,aiLineBreakChar);
+    Font_TextData layoutX(*aiWidth,*aiHeight,aiLineStart,aiLineEnd,aiLineBreakChar);
     PrepText(SourceValue(axTextString),&layoutX);
     *aiWidth=layoutX.GetWidth();
     *aiHeight=layoutX.GetHeight();
@@ -3049,23 +3068,23 @@ void FontRenderer::Font_CreateText(int* axTextString,int* aiWidth,int* aiHeight,
         secondaryActive_2=(*apIconShape)->GetGeometry()->GetActive();
         (*apIconShape)->GetGeometry()->bound.ComputeBoundingSphere((*apIconShape)->GetGeometry()->GetVertices(),(NiPoint3*)secondaryActive_2);
     }
-    ((FinalizerView*)ButtonIcons)->FUN_00a1bfa0(1);
+    ((FinalizerView*)ButtonIcons)->Clear(1);
 }
-}  // namespace fnv_00a12880
+}  // namespace fnv_CreateText
 
-struct Pt3_a14650 {
+struct Font_Pt3 {
     float x;
     float y;
     float z;
-    Pt3_a14650(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
+    Font_Pt3(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
 };
 
-inline NiGeometryData* Geo_a14650(NiTriShape* shape) { return shape->m_spModelData.m_pObject; }
-inline FontPoint3* Verts_a14650(NiGeometryData* data) { return (FontPoint3*)data->m_pkVertex; }
-inline NiPoint2* Tex_a14650(NiGeometryData* data) { return data->m_pkTexture; }
-inline unsigned short* Tris_a14650(NiGeometryData* data) { return static_cast<NiTriShapeData*>(data)->GetTriangleList(); }
+inline NiGeometryData* AddIcon_00a14650(NiTriShape* shape) { return shape->m_spModelData.m_pObject; }
+inline FontPoint3* AddIcon_00a14650_4(NiGeometryData* data) { return (FontPoint3*)data->m_pkVertex; }
+inline NiPoint2* AddIcon_00a14650_2(NiGeometryData* data) { return data->m_pkTexture; }
+inline unsigned short* AddIcon_00a14650_3(NiGeometryData* data) { return static_cast<NiTriShapeData*>(data)->GetTriangleList(); }
 
-struct FontIcons_a14650 : public Font {
+struct Font_FontIcons : public Font {
     ButtonIcon& Icon(int index) { return ((FontButtonIconArray*)ButtonIcons)->pBuffer[index]; }
     void Font_AddIcon(int index, NiTriShape* apShape, FontPoint3& aPos);
 };
@@ -3076,26 +3095,26 @@ struct FontIcons_a14650 : public Font {
 // pdb: Font::AddIcon | Font.obj | debug, call graph (shared callers), high
 // pdb params: aiIconIndex, apShape, aPos
 // pdb locals: foffsetZ, iindex, pvert_order, ficonWidth, pvertices, foffsetX, ptextures
-void FontIcons_a14650::Font_AddIcon(int aiIconIndex, NiTriShape* apShape, FontPoint3& aPos)
+void Font_FontIcons::Font_AddIcon(int aiIconIndex, NiTriShape* apShape, FontPoint3& aPos)
 {
     int baseVertex3 = aiIconIndex * 4;
     float width6 = ((FontButtonIconArray*)ButtonIcons)->pBuffer[aiIconIndex].m_fGlyphWidthInPixels;
     float zPos7 = aPos.z + ((FontButtonIconArray*)ButtonIcons)->pBuffer[aiIconIndex].m_fGlyphVerticalOffset;
     float xPos = aPos.x + ((FontButtonIconArray*)ButtonIcons)->pBuffer[aiIconIndex].m_fHorizontalOffset;
 
-    Pt3_a14650* vertices5 = (Pt3_a14650*)(Verts_a14650(Geo_a14650(apShape)) + baseVertex3);
-    vertices5[0] = Pt3_a14650(xPos, aPos.y, zPos7);
-    vertices5[1] = Pt3_a14650(xPos, aPos.y, zPos7 - width6);
-    vertices5[2] = Pt3_a14650(xPos + width6, aPos.y, zPos7);
-    vertices5[3] = Pt3_a14650(xPos + width6, aPos.y, zPos7 - width6);
+    Font_Pt3* vertices5 = (Font_Pt3*)(AddIcon_00a14650_4(AddIcon_00a14650(apShape)) + baseVertex3);
+    vertices5[0] = Font_Pt3(xPos, aPos.y, zPos7);
+    vertices5[1] = Font_Pt3(xPos, aPos.y, zPos7 - width6);
+    vertices5[2] = Font_Pt3(xPos + width6, aPos.y, zPos7);
+    vertices5[3] = Font_Pt3(xPos + width6, aPos.y, zPos7 - width6);
 
-    NiPoint2* texCoords2 = (NiPoint2*)(Tex_a14650(Geo_a14650(apShape)) + baseVertex3);
+    NiPoint2* texCoords2 = (NiPoint2*)(AddIcon_00a14650_2(AddIcon_00a14650(apShape)) + baseVertex3);
     texCoords2[0] = NiPoint2(Icon(aiIconIndex).m_kTextureCoordinates.m_fMinimumU, Icon(aiIconIndex).m_kTextureCoordinates.m_fMinimumV);
     texCoords2[1] = NiPoint2(Icon(aiIconIndex).m_kTextureCoordinates.m_fMinimumU, Icon(aiIconIndex).m_kTextureCoordinates.m_fMaximumV);
     texCoords2[2] = NiPoint2(Icon(aiIconIndex).m_kTextureCoordinates.m_fMaximumU, Icon(aiIconIndex).m_kTextureCoordinates.m_fMinimumV);
     texCoords2[3] = NiPoint2(Icon(aiIconIndex).m_kTextureCoordinates.m_fMaximumU, Icon(aiIconIndex).m_kTextureCoordinates.m_fMaximumV);
 
-    unsigned short* triangles = Tris_a14650(Geo_a14650(apShape)) + aiIconIndex * 6;
+    unsigned short* triangles = AddIcon_00a14650_3(AddIcon_00a14650(apShape)) + aiIconIndex * 6;
     triangles[0] = (unsigned short)baseVertex3;
     triangles[1] = (unsigned short)(baseVertex3 + 1);
     triangles[2] = (unsigned short)(baseVertex3 + 2);
@@ -3106,7 +3125,7 @@ void FontIcons_a14650::Font_AddIcon(int aiIconIndex, NiTriShape* apShape, FontPo
     aPos.x += width6 + ((FontButtonIconArray*)ButtonIcons)->pBuffer[aiIconIndex].m_fHorizontalSpacing;
 }
 
-namespace fnv_00a15ee0 {
+namespace fnv_ExtractLine {
 inline void DeadQ1(){int a[1];}
 inline void DeadQ2(){int a[2];}
 inline void DeadQ3(){int a[3];}
@@ -3162,14 +3181,14 @@ void TxtQ::ExtractLine(BSStringT<char>* str, int line)
     str->Set(buf3, 0);
     char* del = buf3; g_memoryManager.Deallocate(del);
 }
-}  // namespace fnv_00a15ee0
+}  // namespace fnv_ExtractLine
 
-namespace fnv_00a17390 {
+namespace fnv_PrepHypertext {
 extern MemoryManager g_memoryManager;
 struct LayoutMemory { void Deallocate(void*); };
-extern float DAT_01095268;
-extern float DAT_01095264;
-extern float DAT_01095260;
+extern float kFloat_0p4588;
+extern float kFloat_0p2314;
+extern float kFloat_0p1294;
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 unsigned int LayoutLength(const char*);
@@ -3181,7 +3200,7 @@ extern "C" char* __cdecl strcpy(char*,const char*);
 extern "C" int __cdecl toupper(int);
 extern "C" int __cdecl _stricmp(const char*,const char*);
 int __cdecl BSstrcmp(const char*,const char*);
-long __cdecl FUN_00eca6d3(const char*);
+long __cdecl SLStrToLong(const char*);
 extern "C" int __cdecl sscanf(const char*,const char*,...);
 extern "C" void* __cdecl fnv_zlib_memset(void*,int,unsigned int);
 // local form of BSStringT<char>: 0x00a17390 needs inline ctor/Set/append operations; the shared split changes bytes.
@@ -3312,7 +3331,7 @@ struct LayoutItem {
 // src: GUESS 0x00a1b770 (confidence: medium)
     void InitializeCharacterData() {
         font=0;
-        color=LayoutColor(DAT_01095268,DAT_01095264,DAT_01095260,1.0f);
+        color=LayoutColor(kFloat_0p4588,kFloat_0p2314,kFloat_0p1294,1.0f);
         unk18=1;
         string.Clear();
         FontManager_CharData_SetChar(0x20);
@@ -3330,12 +3349,12 @@ struct LayoutPage {
     LayoutLineNode* Head() const { return head; }
     LayoutLine*& Next(LayoutLineNode*& node) const { LayoutLine** line=&node->line; node=node->next; return *line; }
 };
-struct FUN_00a1b940 {
+struct FontManager_TextDoc {
     void* head; void* tail; int count;
-    FUN_00a1b940();
+    FontManager_TextDoc();
     int Count() const { return count; }
 };
-struct LayoutBlock : FUN_00a1b940 {
+struct LayoutBlock : FontManager_TextDoc {
     int width,height,unk14;
     LayoutBlock(int newWidth,int newHeight,int newUnk14) { width=newWidth; height=newHeight; unk14=newUnk14; }
     static void* operator new(unsigned int size) { return g_memoryManager.Allocate(size); }
@@ -3361,7 +3380,7 @@ __forceinline char* AllocateText(unsigned int count) {
     return text;
 }
 // Shared FontManager lacks these parser overloads.
-struct FUN_00a17390_shell : FontManager {
+struct PrepHypertext_Class : FontManager {
     Font* GetFont(unsigned int number) { return pFont[number]; }
     const char* GetFontFile(unsigned int number) { return GetFont(number)->pFontFile; }
     LayoutString Font_CollectTo(const char* apSource, int* aiIndex, unsigned int aebfMatches, unsigned int aebfInvMatches, unsigned int* aeResultMatch, char* acResultChar, bool bKeep);
@@ -3374,7 +3393,7 @@ inline ButtonIcon& GetIcon(Font* font, unsigned int index) { return ((FontButton
 // pdb: FontManager::PrepHypertext | Font.obj | retail, unique string literal, high
 // pdb params: axTextString, axData
 // pdb locals: pdocument, xtag, xsubtag, iindex, iiconIndex, xchar, breturn, cchar, psrc, itype, xoutput, inew_line, bnew_page, xsubval, xtext, bimage, c, a, n, buseThisFont, r, g, b, xcolor ...
-LayoutBlock* FUN_00a17390_shell::FontManager_PrepHypertext(LayoutString& axTextString, LayoutResult* axData) {
+LayoutBlock* PrepHypertext_Class::FontManager_PrepHypertext(LayoutString& axTextString, LayoutResult* axData) {
     bool layout=false;
     char* input=AllocateText(axTextString.Length()+1);
     strcpy(input,axTextString.Get());
@@ -3386,7 +3405,7 @@ LayoutBlock* FUN_00a17390_shell::FontManager_PrepHypertext(LayoutString& axTextS
     LayoutString paramName;
     LayoutString attributeValue;
     LayoutString output;
-    LayoutItem format(0,' ',LayoutColor(DAT_01095268,DAT_01095264,DAT_01095260,1.0f),1);
+    LayoutItem format(0,' ',LayoutColor(kFloat_0p4588,kFloat_0p2314,kFloat_0p1294,1.0f),1);
     bool img=false;
     int lines=0;
     bool lineRule=false;
@@ -3471,7 +3490,7 @@ LayoutBlock* FUN_00a17390_shell::FontManager_PrepHypertext(LayoutString& axTextS
                             for(int number=0;number<8;++number) {
                                 bool found=false;
                                 if(!_stricmp(attributeValue.Get(),GetFontFile(number))) found=true;
-                                else if(number+1==FUN_00eca6d3(attributeValue.Get())) found=true;
+                                else if(number+1==SLStrToLong(attributeValue.Get())) found=true;
                                 if(found) {
                                     format.SetFont(number);
                                     break;
@@ -3524,25 +3543,25 @@ LayoutBlock* FUN_00a17390_shell::FontManager_PrepHypertext(LayoutString& axTextS
     }
     return block;
 }
-}  // namespace fnv_00a17390
+}  // namespace fnv_PrepHypertext
 
-namespace fnv_00a18f00 {
+namespace fnv_CreateText_00a18f00 {
 struct PoolQ { void MemoryManager_Deallocate(void* apMem); };
-extern PoolQ DAT_011f6238;
+extern PoolQ g_memoryManager_011f6238_2;
 struct StrQ {
   char* p; unsigned short l, m;
   StrQ(const StrQ& o) { AssignFromString(o); }
   void AssignFromString(const StrQ& o);
-  void FUN_004037f0(const char* apString, unsigned short aiMaxLen);
-  ~StrQ() { FUN_004037f0(0, 0); }
+  void Set(const char* apString, unsigned short aiMaxLen);
+  ~StrQ() { Set(0, 0); }
 };
-struct FUN_00a1b990 {
-  ~FUN_00a1b990();
+struct FontManager_TextDoc_View {
+  ~FontManager_TextDoc_View();
   void BuildPage(int a, int b);
-  void operator delete(void* p) { int aiD[21]; DAT_011f6238.MemoryManager_Deallocate(p); }
+  void operator delete(void* p) { int aiD[21]; g_memoryManager_011f6238_2.MemoryManager_Deallocate(p); }
 };
 struct OwnQ {
-  FUN_00a1b990* FontManager_PrepText(StrQ* axTextString, int axData);
+  FontManager_TextDoc_View* FontManager_PrepText(StrQ* axTextString, int axData);
   bool FontManager_CreateText(StrQ axTextString, int axTextData, int apNode);
 };
 // Creates a text run node from the string s and parameter a, applies b and a via BuildPage, then deletes the node and returns true.
@@ -3552,26 +3571,26 @@ struct OwnQ {
 // pdb params: axTextString, axTextData, apNode
 // pdb locals: pdocument, xtext
 bool OwnQ::FontManager_CreateText(StrQ axTextString, int axTextData, int apNode) {
-  FUN_00a1b990* pNode;
+  FontManager_TextDoc_View* pNode;
   StrQ kName_ydzun(axTextString);
   pNode = FontManager_PrepText(&kName_ydzun, axTextData);
   if (pNode) pNode->BuildPage(apNode, axTextData);
   delete pNode;
   return true;
 }
-}  // namespace fnv_00a18f00
+}  // namespace fnv_CreateText_00a18f00
 
-namespace fnv_00a19a10 {
+namespace fnv_AddChar {
 struct PoolQ { void* Game_DoHeapAlloc(unsigned int n); };
-extern PoolQ DAT_011f6238;
+extern PoolQ g_memoryManager_011f6238_2;
 struct OwnQ;
 struct EntQ {
   int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40;
-  EntQ* ProcessEntries_00a19c00(int a, int b);
-  void* operator new(unsigned int n) { int aiD[9]; return DAT_011f6238.Game_DoHeapAlloc(n); }
+  EntQ* AddChar(int a, int b);
+  void* operator new(unsigned int n) { int aiD[9]; return g_memoryManager_011f6238_2.Game_DoHeapAlloc(n); }
   void operator delete(void* p);
 };
-struct FUN_00a1bc70 : EntQ { FUN_00a1bc70(OwnQ* pOwner, int a, int c, int d); };
+struct FontManager_TextPage : EntQ { FontManager_TextPage(OwnQ* pOwner, int a, int c, int d); };
 struct HeadQ { int unk00, unk04; EntQ* pEnt; };
 struct OwnQ {
   int unk00; HeadQ* pHead; unsigned int ItemUpdateArray; int unk0c, unk10;
@@ -3580,21 +3599,21 @@ struct OwnQ {
   void AddItem(EntQ** ppEnt);
   void FontManager_TextDoc_AddChar(int apChar, int aiNewLines, bool abNewPage);
 };
-// Calls FUN_00a19c00 on First() when the count is nonzero and bForce is false; otherwise allocates FUN_00a1bc70, then passes a non-null result to AddItem.
+// Calls AddChar on First() when the count is nonzero and bForce is false; otherwise allocates FontManager_TextPage, then passes a non-null result to AddItem.
 // @fnv 0x00a19a10
-// src: COMMUNITY 0x00a19a10
+// src: XBOX_RETAIL_PDB 0x00a19a10
 // pdb: FontManager::TextDoc::AddChar | Font.obj | retail, upstream name already matches, high
 // pdb params: apChar, aiNewLines, abNewPage
 // pdb locals: ppage
 void OwnQ::FontManager_TextDoc_AddChar(int apChar, int aiNewLines, bool abNewPage) {
   EntQ* pEnt = 0;
   if (GetCount() && !abNewPage)
-    pEnt = First()->ProcessEntries_00a19c00(apChar, aiNewLines);
+    pEnt = First()->AddChar(apChar, aiNewLines);
   else
-    pEnt = new FUN_00a1bc70(this, apChar, unk0c, unk10);
+    pEnt = new FontManager_TextPage(this, apChar, unk0c, unk10);
   if (pEnt) AddItem(&pEnt);
 }
-}  // namespace fnv_00a19a10
+}  // namespace fnv_AddChar
 
 struct StrQ {
   char* m_p;
@@ -3637,9 +3656,9 @@ int MapQ::CountEmptyNameEntries(int iKey) {
 
 // 0x00a1b450  /MT /Od /Oy- /GS /EHsc /Gy /GF /Ob1
 // thiscall, 7 stack args (ret 0x1c): constructor.
-extern "C" void** DAT_011f33f8;
+extern "C" void** pInstance_011f33f8;
 
-struct Rec00a1b450 {
+struct FontManager_CharData_Rec {
     int unk00;
 int unk04;
 int unk08;
@@ -3660,13 +3679,13 @@ int unk20;
 
 inline StrMem::StrMem(unsigned int v) { text = 0; length = (v <= 0xffff ? (unsigned short)v : 0xffff); capacity = (v <= 0xffff ? (unsigned short)v : 0xffff); }
 
-inline bool Empty00a1b450(StrMem* target) { StrMem* text = target; return text->Set(0,0); }
-inline Font* GetFont00a1b450(int index) { void** mgr = DAT_011f33f8; Font* blob = (Font*)mgr[index]; return blob; }
-inline int GetHeight00a1b450(int index) { void** mgr = DAT_011f33f8; Font* blob = (Font*)mgr[index]; return (int)*(float*)blob->pFontData; }
+inline bool CharData(StrMem* target) { StrMem* text = target; return text->Set(0,0); }
+inline Font* FontManager_CharData_CharData(int index) { void** mgr = pInstance_011f33f8; Font* blob = (Font*)mgr[index]; return blob; }
+inline int CharData_00a1b450(int index) { void** mgr = pInstance_011f33f8; Font* blob = (Font*)mgr[index]; return (int)*(float*)blob->pFontData; }
 
-inline int LowerBound00a1b450(int t, int lower) { return t < lower ? lower : t; }
+inline int CharData_00a1b450_2(int t, int lower) { return t < lower ? lower : t; }
 
-struct FUN_00a1b450 {
+struct FontManager_CharData_View {
     int m0;
     unsigned char m4;
     unsigned char unk05;
@@ -3681,30 +3700,31 @@ struct FUN_00a1b450 {
     int m30;
     int m34;
 
-    FUN_00a1b450(int aiFontIndex, unsigned char acChar, NiColorA axColor, int aiJustification);
+    FontManager_CharData_View(int aiFontIndex, unsigned char acChar, NiColorA axColor, int aiJustification);
 };
 
 // Initialises a glyph record from a font index and flag, computing advance, height and offset from the font blob data.
 // @fnv 0x00a1b450
+// src: XBOX_DEBUG_PDB 0x00a1b450
 // pdb: FontManager::CharData::CharData | Font.obj | debug, call graph, high
 // pdb params: aiFontIndex, acChar, axColor, aiJustification
 // pdb locals: pfontletter
-FUN_00a1b450::FUN_00a1b450(int aiFontIndex, unsigned char acChar, NiColorA axColor, int aiJustification)
+FontManager_CharData_View::FontManager_CharData_View(int aiFontIndex, unsigned char acChar, NiColorA axColor, int aiJustification)
     : m8(), m1c(0u) {
-    m0 = LowerBound00a1b450(aiFontIndex < 8 ? aiFontIndex : 8, 0);
+    m0 = CharData_00a1b450_2(aiFontIndex < 8 ? aiFontIndex : 8, 0);
 
     m4 = acChar;
 
     m8 = axColor;
     m18 = aiJustification;
 
-    Empty00a1b450(&m1c);
+    CharData(&m1c);
 
-    Rec00a1b450* pGlyphRecord = (Rec00a1b450*)((char*)GetFont00a1b450(m0)->pFontData + 0x128) + m4;
+    FontManager_CharData_Rec* pGlyphRecord = (FontManager_CharData_Rec*)((char*)FontManager_CharData_CharData(m0)->pFontData + 0x128) + m4;
 
     m24 = (int)(((pGlyphRecord->f24 + pGlyphRecord->f24) != 0.0) ? (double)(pGlyphRecord->f2c + pGlyphRecord->f30) : 0.0);
 
-    m28 = (int)GetHeight00a1b450(m0);
+    m28 = (int)CharData_00a1b450(m0);
 
     m2c = (int)(pGlyphRecord->f28 - pGlyphRecord->f34);
 
@@ -3721,31 +3741,31 @@ inline void* LayoutCopy(void* destination,const void* source,unsigned int size) 
 namespace TextLayout {
 extern "C" size_t __cdecl strlen(const char*);
 extern "C" char* __cdecl strcpy(char*,const char*);
-extern "C" int __cdecl FUN_00ec65a6(char*,unsigned int,const char*);
+extern "C" int __cdecl _strcpy_s_00ec65a6(char*,unsigned int,const char*);
 extern "C" int __cdecl sprintf(char*,const char*,...);
-extern "C" void* __cdecl FUN_00ec61c0(void*,int,unsigned int);
-extern "C" void* __cdecl FUN_00ec7230(void*,const void*,unsigned int);
+extern "C" void* __cdecl _fnv_zlib_memset_00ec61c0(void*,int,unsigned int);
+extern "C" void* __cdecl CopyMemoryBlock(void*,const void*,unsigned int);
 bool __cdecl Interface_FindTextReplacementString(const char*,char*,unsigned int,bool);
 bool __cdecl Interface_TestConstantForGameSettings(const char*,char*);
 void __cdecl BSsprintf(char*,unsigned int,const char*,...);
 void __cdecl NormalizeSmartQuotes(unsigned char*);
-extern char DAT_01019f08[],DAT_010950a8[];
+extern char ammoStringFormat[],str_Glow[];
 struct Memory {
  void* Game_DoHeapAlloc(unsigned int);
- void* FUN_00aa4150(void*,unsigned int);
+ void* Reallocate(void*,unsigned int);
  void MemoryManager_Deallocate(void*);
 };
-extern Memory DAT_011f6238;
+extern Memory g_memoryManager_011f6238_2;
 __forceinline char* AllocateText(unsigned int count) {
  unsigned int size=1;
  size*=count;
- char* text=(char*)DAT_011f6238.Game_DoHeapAlloc(size);
- FUN_00ec61c0(text,0,size);
+ char* text=(char*)g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
+ _fnv_zlib_memset_00ec61c0(text,0,size);
  return text;
 }
 typedef FontManager Manager;
-extern Manager* DAT_011f33f8;
-inline Manager* GetDebrisManager() { return DAT_011f33f8; }
+extern Manager* pInstance_011f33f8;
+inline Manager* GetDebrisManager() { return pInstance_011f33f8; }
 struct Glyph {
  int texture;
  float uv[4][2];
@@ -3762,8 +3782,8 @@ struct FontListNodeView {
  int value;
  FontListNodeView* next;
  FontListNodeView(const int& item) : value(item), next(0) {}
- static void* operator new(unsigned int size) { return DAT_011f6238.Game_DoHeapAlloc(size); }
- void FUN_00af25b0(int* item) {
+ static void* operator new(unsigned int size) { return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size); }
+ void AddTail(int* item) {
   if (!*item) return;
   FontListNodeView* tail = this;
   while (tail->next) tail = tail->next;
@@ -3784,7 +3804,7 @@ struct Layout {
  unsigned int MaxLength() const {return capacity;}
  void SetMaxLength(unsigned int n) {capacity=n<=0xffff?(unsigned short)n:0xffff;}
  void SetLength(unsigned int n) {length=n<=0xffff?(unsigned short)n:0xffff;}
- bool FUN_004037f0(const char* apString,unsigned int aiMaxLen) {
+ bool Set(const char* apString,unsigned int aiMaxLen) {
   unsigned int size=apString?LayoutLength(apString):0;
   unsigned int maximum=LayoutCapacity(size,aiMaxLen);
   if(maximum<=MaxLength()) {
@@ -3806,7 +3826,7 @@ struct Layout {
 inline unsigned int Font::GetIconCount() { return ((FontButtonIconArray*)ButtonIcons)->iSize; }
 
 // @fnv 0x00a12fb0
-// src: XBOX_RETAIL_PDB 0x00a12fb0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00a12fb0
 // pdb: Font::PrepText | Font.obj | retail, string-set bridge, high
 // pdb params: apOrigString, axData
 // pdb locals: iwidth, idest_len, iindex, imax_width, pdest, iiconIndex, iindex_width, bsubstituted, iindex_width_2, bsoftHyphen, psrc, iline_count, idest_max, ichar_count, psub, flinePadding, fheight, isrc_len, imax_lines, a, baddPushText, c, icmd_len, b ...
@@ -3828,7 +3848,7 @@ void Font::PrepText(const char* apOrigString,TextLayout::Layout* axData) {
  int maxLinesSlot10=axData->maxLines;
  char* workSlot77=TextLayout::AllocateText(length+4);
  char* outputSlot60=TextLayout::AllocateText(length+4);
- TextLayout::sprintf(workSlot77,TextLayout::DAT_01019f08,apOrigString);
+ TextLayout::sprintf(workSlot77,TextLayout::ammoStringFormat,apOrigString);
  unsigned int outputLengthSlot0=0;
  unsigned int capacity=length+4;
  int insertedSlot12=0;
@@ -3860,15 +3880,15 @@ void Font::PrepText(const char* apOrigString,TextLayout::Layout* axData) {
      pathSlot13[TextLayout::strlen(pathSlot13)-1]=0;
      if(iFontNum==7) {
       char originalPath[260];
-      TextLayout::FUN_00ec65a6(originalPath,260,pathSlot13);
-      TextLayout::BSsprintf(pathSlot13,260,TextLayout::DAT_010950a8,originalPath);
+      TextLayout::_strcpy_s_00ec65a6(originalPath,260,pathSlot13);
+      TextLayout::BSsprintf(pathSlot13,260,TextLayout::str_Glow,originalPath);
      }
      AddTextIcon(pathSlot13);
      replacementSlot0[slashSlot0]=1;replacementSlot0[slashSlot0+1]=0;
      replacementLengthSlot18=TextLayout::strlen(replacementSlot0);
      deltaSlot0=replacementLengthSlot18-consumed;
     }
-    if(deltaSlot0>0) {capacity+=deltaSlot0;outputSlot60=(char*)TextLayout::DAT_011f6238.FUN_00aa4150(outputSlot60,capacity);}
+    if(deltaSlot0>0) {capacity+=deltaSlot0;outputSlot60=(char*)TextLayout::g_memoryManager_011f6238_2.Reallocate(outputSlot60,capacity);}
     for(unsigned int copyIndex=0;copyIndex<replacementLengthSlot18;++copyIndex) {
      outputSlot60[outputLengthSlot0]=replacementSlot0[copyIndex];++outputLengthSlot0;
     }
@@ -3880,7 +3900,7 @@ void Font::PrepText(const char* apOrigString,TextLayout::Layout* axData) {
  outputSlot60[outputLengthSlot0]=0;
  if(replacedSlot17) {
   length=outputLengthSlot0;
-  workSlot77=(char*)TextLayout::DAT_011f6238.FUN_00aa4150(workSlot77,length+4);
+  workSlot77=(char*)TextLayout::g_memoryManager_011f6238_2.Reallocate(workSlot77,length+4);
   TextLayout::strcpy(workSlot77,outputSlot60);
  }
  outputSlot60[0]=0;outputLengthSlot0=0;
@@ -3889,9 +3909,9 @@ void Font::PrepText(const char* apOrigString,TextLayout::Layout* axData) {
   if(!workSlot77[index]) { break; }
   else if(workSlot77[index]==axData->newline) {
    outputSlot60[outputLengthSlot0]=axData->newline;++outputLengthSlot0;
-   if(outputLengthSlot0>=capacity) {outputSlot60=(char*)TextLayout::DAT_011f6238.FUN_00aa4150(outputSlot60,outputLengthSlot0+4);capacity=outputLengthSlot0+4;}
+   if(outputLengthSlot0>=capacity) {outputSlot60=(char*)TextLayout::g_memoryManager_011f6238_2.Reallocate(outputSlot60,outputLengthSlot0+4);capacity=outputLengthSlot0+4;}
    heightSlot31=pFontData->fBaseLine+paddingSlot16+heightSlot31;
-   axData->lines.FUN_00af25b0(&widthSlot1);
+   axData->lines.AddTail(&widthSlot1);
    maxWidthSlot29=maxWidthSlot29>widthSlot1?maxWidthSlot29:widthSlot1;
    widthSlot1=0;breakOffsetSlot0=0;++lineCountSlot0;
   } else if(workSlot77[index]=='\t') {
@@ -3920,14 +3940,14 @@ void Font::PrepText(const char* apOrigString,TextLayout::Layout* axData) {
     if(breakOffsetSlot0) {
      if(hyphenSlot42) {
       hyphenSlot42=false;
-      capacity+=4;outputSlot60=(char*)TextLayout::DAT_011f6238.FUN_00aa4150(outputSlot60,capacity);
-      TextLayout::FUN_00ec7230(&outputSlot60[breakOffsetSlot0+2],&outputSlot60[breakOffsetSlot0],outputLengthSlot0-breakOffsetSlot0);
+      capacity+=4;outputSlot60=(char*)TextLayout::g_memoryManager_011f6238_2.Reallocate(outputSlot60,capacity);
+      TextLayout::CopyMemoryBlock(&outputSlot60[breakOffsetSlot0+2],&outputSlot60[breakOffsetSlot0],outputLengthSlot0-breakOffsetSlot0);
       outputSlot60[breakOffsetSlot0+1]='\n';outputSlot60[breakOffsetSlot0]='-';
       outputLengthSlot0+=2;insertedSlot12+=2;
       glyphSlot1=&((TextLayout::Glyph*)pFontData->pFontLetters)[45];
       heightSlot31=pFontData->fBaseLine+paddingSlot16+heightSlot31;
       widthSlot1-=(int)(glyphSlot1->width+glyphSlot1->spacing);
-      axData->lines.FUN_00af25b0(&widthSlot1);
+      axData->lines.AddTail(&widthSlot1);
       maxWidthSlot29=maxWidthSlot29>widthSlot1?maxWidthSlot29:widthSlot1;
       breakOffsetSlot0=0;++lineCountSlot0;
       glyphSlot1=&((TextLayout::Glyph*)pFontData->pFontLetters)[outputSlot60[breakOffsetSlot0-1]];
@@ -3938,12 +3958,12 @@ void Font::PrepText(const char* apOrigString,TextLayout::Layout* axData) {
       if(breakOffsetSlot0==outputLengthSlot0) characterSlot0=axData->newline;
       else outputSlot60[breakOffsetSlot0]=axData->newline;
       heightSlot31=pFontData->fBaseLine+paddingSlot16+heightSlot31;
-      axData->lines.FUN_00af25b0(&breakWidthSlot43);
+      axData->lines.AddTail(&breakWidthSlot43);
       maxWidthSlot29=maxWidthSlot29>breakWidthSlot43?maxWidthSlot29:breakWidthSlot43;
       breakOffsetSlot0=0;++lineCountSlot0;widthSlot1-=wordWidthSlot2;
      }
     } else {
-     if(outputLengthSlot0+3>=capacity) {outputSlot60=(char*)TextLayout::DAT_011f6238.FUN_00aa4150(outputSlot60,outputLengthSlot0+6);capacity=outputLengthSlot0+6;}
+     if(outputLengthSlot0+3>=capacity) {outputSlot60=(char*)TextLayout::g_memoryManager_011f6238_2.Reallocate(outputSlot60,outputLengthSlot0+6);capacity=outputLengthSlot0+6;}
      outputSlot60[outputLengthSlot0+2]=outputSlot60[outputLengthSlot0];
      outputSlot60[outputLengthSlot0+1]=outputSlot60[outputLengthSlot0-1];
      outputSlot60[outputLengthSlot0]='\n';outputSlot60[outputLengthSlot0-1]='-';
@@ -3951,7 +3971,7 @@ void Font::PrepText(const char* apOrigString,TextLayout::Layout* axData) {
      glyphSlot1=&((TextLayout::Glyph*)pFontData->pFontLetters)[45];
      heightSlot31=pFontData->fBaseLine+paddingSlot16+heightSlot31;
      widthSlot1-=(int)(glyphSlot1->width+glyphSlot1->spacing);
-     axData->lines.FUN_00af25b0(&widthSlot1);
+     axData->lines.AddTail(&widthSlot1);
      maxWidthSlot29=maxWidthSlot29>widthSlot1?maxWidthSlot29:widthSlot1;
      breakOffsetSlot0=0;++lineCountSlot0;
      glyphSlot1=&((TextLayout::Glyph*)pFontData->pFontLetters)[outputSlot60[outputLengthSlot0-1]];
@@ -3961,7 +3981,7 @@ void Font::PrepText(const char* apOrigString,TextLayout::Layout* axData) {
     }
    }
    if(characterSlot0!='~') {outputSlot60[outputLengthSlot0]=characterSlot0;++outputLengthSlot0;}
-   if(outputLengthSlot0>=capacity) {outputSlot60=(char*)TextLayout::DAT_011f6238.FUN_00aa4150(outputSlot60,outputLengthSlot0+4);capacity=outputLengthSlot0+4;}
+   if(outputLengthSlot0>=capacity) {outputSlot60=(char*)TextLayout::g_memoryManager_011f6238_2.Reallocate(outputSlot60,outputLengthSlot0+4);capacity=outputLengthSlot0+4;}
   }
   if(maxLinesSlot10>0 && lineCountSlot0>maxLinesSlot10 && outputLengthSlot0>0) {
    while(outputSlot60[outputLengthSlot0]!=axData->newline) --outputLengthSlot0;
@@ -3986,24 +4006,24 @@ void Font::PrepText(const char* apOrigString,TextLayout::Layout* axData) {
   heightSlot31=((TextLayout::Glyph*)pFontData->pFontLetters)[32].height;
   widthSlot1=(int)((TextLayout::Glyph*)pFontData->pFontLetters)[32].width;
  }
- axData->lines.FUN_00af25b0(&widthSlot1);
+ axData->lines.AddTail(&widthSlot1);
  maxWidthSlot29=maxWidthSlot29>widthSlot1?maxWidthSlot29:widthSlot1;
  outputSlot60[outputLengthSlot0]=0;
- axData->FUN_004037f0(outputSlot60,0);
+ axData->Set(outputSlot60,0);
  axData->width=maxWidthSlot29;
  axData->height=fnv_FloatToInt(heightSlot31);
  axData->firstLine=0;
  axData->maxLines=lineCountSlot0;
  axData->characters=outputLengthSlot0;
- TextLayout::DAT_011f6238.MemoryManager_Deallocate(workSlot77);
- TextLayout::DAT_011f6238.MemoryManager_Deallocate(outputSlot60);
+ TextLayout::g_memoryManager_011f6238_2.MemoryManager_Deallocate(workSlot77);
+ TextLayout::g_memoryManager_011f6238_2.MemoryManager_Deallocate(outputSlot60);
 }
 
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 namespace PageMeshes {
 
-struct Color {float r,g,b,a;Color(float R,float G,float B,float A){r=R;g=G;b=B;a=A;}};extern NiPoint3 DAT_011f426c;extern float DAT_01095274,DAT_01095270,DAT_0109526c;
+struct Color {float r,g,b,a;Color(float R,float G,float B,float A){r=R;g=G;b=B;a=A;}};extern NiPoint3 ZERO_011f426c;extern float g_fDebugColorComponent_2,g_fDebugColorComponent_1,g_fDebugColorComponent_0;
 
 struct Update {float time;bool controllers,multithreaded,unk6,unk7,unk8;Update(){time=0.0f;controllers=false;multithreaded=false;unk6=false;unk7=false;unk8=false;}};
 
@@ -4013,15 +4033,15 @@ struct Shape {virtual void Destroy();unsigned int unk4;unsigned int unk8;unsigne
 
 struct Node {virtual void v0();virtual void v4();virtual void v8();virtual void vc();virtual void v10();virtual void v14();virtual void v18();virtual void v1c();virtual void v20();virtual void v24();virtual void v28();virtual void v2c();virtual void v30();virtual void v34();virtual void v38();virtual void v3c();virtual void v40();virtual void v44();virtual void v48();virtual void v4c();virtual void v50();virtual void v54();virtual void v58();virtual void v5c();virtual void v60();virtual void v64();virtual void v68();virtual void v6c();virtual void v70();virtual void v74();virtual void v78();virtual void v7c();virtual void v80();virtual void v84();virtual void v88();virtual void v8c();virtual void v90();virtual void v94();virtual void v98();virtual void v9c();virtual void va0();virtual void va4();virtual void va8();virtual void vac();virtual void vb0();virtual void vb4();virtual void vb8();virtual void vbc();virtual void vc0();virtual void vc4();virtual void vc8();virtual void vcc();virtual void vd0();virtual void vd4();virtual void vd8();virtual void Attach(Shape*,bool);};
 
-struct Heap {void* Game_DoHeapAlloc(unsigned int);void MemoryManager_Deallocate(void*);};extern Heap DAT_011f6238;
+struct Heap {void* Game_DoHeapAlloc(unsigned int);void MemoryManager_Deallocate(void*);};extern Heap g_memoryManager_011f6238_2;
 
 template<class T> struct Link {Link* next;Link* previous;T value;};
 
 template<class T> struct ListBase {Link<T>* head;Link<T>* tail;unsigned int count;~ListBase(){}Link<T>* Head(){return head;}T& Next(Link<T>*& p){T& value=p->value;p=p->next;return value;}unsigned int Count(){return count;}void NiTListBase_AddNodeHead_1(Link<T>*);
 // src: GUESS 0x00a1c2d0 (confidence: medium)
-void ClearLinkedNodes(){Link<T>* pNode=head;while(pNode){Link<T>* pDelete=pNode;pNode=pNode->next;pDelete->value=0;Link<T>* pFree=pDelete;DAT_011f6238.MemoryManager_Deallocate(pFree);}count=0;head=0;tail=0;}T PopFront(){Link<T>* pNode=head;head=head->next;if(head)head->previous=0;else tail=0;T element=pNode->value;pNode->value=0;Link<T>* pFree=pNode;DAT_011f6238.MemoryManager_Deallocate(pFree);--count;return element;}void FUN_00a11db0(Link<T>* item){item->next=0;item->previous=tail;if(tail)tail->next=item;else head=item;tail=item;++count;}
+void ClearLinkedNodes(){Link<T>* pNode=head;while(pNode){Link<T>* pDelete=pNode;pNode=pNode->next;pDelete->value=0;Link<T>* pFree=pDelete;g_memoryManager_011f6238_2.MemoryManager_Deallocate(pFree);}count=0;head=0;tail=0;}T PopFront(){Link<T>* pNode=head;head=head->next;if(head)head->previous=0;else tail=0;T element=pNode->value;pNode->value=0;Link<T>* pFree=pNode;g_memoryManager_011f6238_2.MemoryManager_Deallocate(pFree);--count;return element;}void NewItem_00a11db0(Link<T>* item){item->next=0;item->previous=tail;if(tail)tail->next=item;else head=item;tail=item;++count;}
 // src: COMMUNITY 0x00a11c00
-void NiTList_AddTail(const T& value){Link<T>* item=NewNode();item->value=value;FUN_00a11db0(item);}Link<T>* NewNode(){Link<T>* node=(Link<T>*)DAT_011f6238.Game_DoHeapAlloc(sizeof(Link<T>));return node;}void Add(T value){Link<T>* p=NewNode();p->value=value;NiTListBase_AddNodeHead_1(p);}};
+void NiTList_AddTail(const T& value){Link<T>* item=NewNode();item->value=value;NewItem_00a11db0(item);}Link<T>* NewNode(){Link<T>* node=(Link<T>*)g_memoryManager_011f6238_2.Game_DoHeapAlloc(sizeof(Link<T>));return node;}void Add(T value){Link<T>* p=NewNode();p->value=value;NiTListBase_AddNodeHead_1(p);}};
 template<class T> struct PointerListBase : ListBase<T> {~PointerListBase(){this->ClearLinkedNodes();}};
 template<class T> struct List : PointerListBase<T> {List(){this->count=0;this->head=0;this->tail=0;} ~List(){}};
 
@@ -4040,10 +4060,10 @@ struct Page {List<Line*> lines;int CountEmptyNameEntries(unsigned int);};
 
 struct Letter {float leading,top,width,height;unsigned int unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34;};
 
-struct Icons {virtual void v0();virtual void v4();virtual void Free(void*);int unk4,count,unkC;bool Empty(){return count==0;}void FUN_00a1bfa0(bool abFreeMemory){if(unk4){for(unsigned int i=0;i<(unsigned int)count;++i){}if(abFreeMemory){Free((void*)unk4);unk4=0;unk4=0;unkC=0;}count=0;}}};
+struct Icons {virtual void v0();virtual void v4();virtual void Free(void*);int unk4,count,unkC;bool Empty(){return count==0;}void Clear(bool abFreeMemory){if(unk4){for(unsigned int i=0;i<(unsigned int)count;++i){}if(abFreeMemory){Free((void*)unk4);unk4=0;unk4=0;unkC=0;}count=0;}}};
 
 
-struct Manager {Font* fonts[8];Font* GetFont(unsigned int i){return fonts[i];}Shape* FontManager_MakeImage(Text,NiPoint3,int,int);};extern Manager* DAT_011f33f8;inline Manager* GetDebrisManager(){return DAT_011f33f8;}
+struct Manager {Font* fonts[8];Font* GetFont(unsigned int i){return fonts[i];}Shape* FontManager_MakeImage(Text,NiPoint3,int,int);};extern Manager* pInstance_011f33f8;inline Manager* GetDebrisManager(){return pInstance_011f33f8;}
 
 struct Layout {unsigned int unk0;unsigned int unk4;unsigned int unk8;unsigned int unkc;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1c;unsigned int unk20;unsigned int unk24;int height;unsigned int unk2c;unsigned int unk30;bool useWidth;unsigned char unk35,unk36,unk37;int Height(){return height;}bool UseWidth(){return useWidth;}};
 
@@ -4051,6 +4071,7 @@ struct Builder {List<Page*> pages;int width;int unk10;int index;void BuildPage(N
 
 // Builds text and image shapes for a page, computes their bounds, and attaches them to a node.
 // @fnv 0x00a19060
+// src: XBOX_DEBUG_PDB 0x00a19060
 // pdb: FontManager::TextDoc::Render | Font.obj | debug, object-file gap fill, medium
 // pdb params: apParent, apData
 // pdb locals: xelem, ptri_index, iiconIndex, pflats, ximages, pIconShape, a, ppage, ichar_count, xpos, bvalid, iline, pline, izone, xelem2, pfont, pchar, xpos2, ptri, b, UpdateData, ptemp
@@ -4058,11 +4079,11 @@ void Builder::BuildPage(Node* node,Layout* layout){
 
 Page* pageSlot35=0;int remainingSlot28=index;int iconIndexSlot11=0;Shape* shapesSlot32[8];int indices[8];Link<Page*>* cursorSlot10=pages.Head();while(cursorSlot10&&remainingSlot28--)pages.Next(cursorSlot10);if(cursorSlot10)pageSlot35=cursorSlot10->value;else return;
 
-for(unsigned int fontIndex=0;fontIndex<8;fontIndex++){indices[fontIndex]=0;shapesSlot32[fontIndex]=0;int count=pageSlot35->CountEmptyNameEntries(fontIndex);if(count>0){shapesSlot32[fontIndex]=GetDebrisManager()->GetFont(fontIndex)->MakeTriShape(count,&Color(117.0f/255.0f,59.0f/255.0f,33.0f/255.0f,1.0f),true);shapesSlot32[fontIndex]->SetPosition(DAT_011f426c);}}
+for(unsigned int fontIndex=0;fontIndex<8;fontIndex++){indices[fontIndex]=0;shapesSlot32[fontIndex]=0;int count=pageSlot35->CountEmptyNameEntries(fontIndex);if(count>0){shapesSlot32[fontIndex]=GetDebrisManager()->GetFont(fontIndex)->MakeTriShape(count,&Color(117.0f/255.0f,59.0f/255.0f,33.0f/255.0f,1.0f),true);shapesSlot32[fontIndex]->SetPosition(ZERO_011f426c);}}
 
-List<Shape*> imagesSlot52;Shape* iconsSlot17=0;if(!((Icons*)GetDebrisManager()->GetFont(0)->ButtonIcons)->Empty()){iconsSlot17=GetDebrisManager()->GetFont(0)->MakeIconsTriShape();iconsSlot17->SetPositionThroughShape(DAT_011f426c);imagesSlot52.Add(iconsSlot17);}
+List<Shape*> imagesSlot52;Shape* iconsSlot17=0;if(!((Icons*)GetDebrisManager()->GetFont(0)->ButtonIcons)->Empty()){iconsSlot17=GetDebrisManager()->GetFont(0)->MakeIconsTriShape();iconsSlot17->SetPositionThroughShape(ZERO_011f426c);imagesSlot52.Add(iconsSlot17);}
 
-if(pageSlot35){int lineIndexSlot43=0;NiPoint3 position=DAT_011f426c;Link<Line*>* lineCursorSlot0=pageSlot35->lines.Head();while(lineCursorSlot0&&lineIndexSlot43<layout->Height()){Line* lineSlot0=pageSlot35->lines.Next(lineCursorSlot0);position.x=0.0f;int lineWidthSlot23=0;if(layout->UseWidth())lineWidthSlot23=width;if(lineSlot0->align==4)position.x=float(lineWidthSlot23-lineSlot0->width);if(lineSlot0->align==2)position.x=float((lineWidthSlot23-lineSlot0->width)/2);position.y=0.0f;position.z-=lineSlot0->height+lineSlot0->padding;
+if(pageSlot35){int lineIndexSlot43=0;NiPoint3 position=ZERO_011f426c;Link<Line*>* lineCursorSlot0=pageSlot35->lines.Head();while(lineCursorSlot0&&lineIndexSlot43<layout->Height()){Line* lineSlot0=pageSlot35->lines.Next(lineCursorSlot0);position.x=0.0f;int lineWidthSlot23=0;if(layout->UseWidth())lineWidthSlot23=width;if(lineSlot0->align==4)position.x=float(lineWidthSlot23-lineSlot0->width);if(lineSlot0->align==2)position.x=float((lineWidthSlot23-lineSlot0->width)/2);position.y=0.0f;position.z-=lineSlot0->height+lineSlot0->padding;
 
 Link<Run*>* runCursorSlot19=lineSlot0->runs.Head();while(runCursorSlot19){Run* runSlot0=lineSlot0->runs.Next(runCursorSlot19);Font* fontSlot0=GetDebrisManager()->GetFont(runSlot0->font);if((unsigned char)((!runSlot0->text.Get()||!runSlot0->text[0])?1:0)){
 
@@ -4072,11 +4093,11 @@ NiPoint3 glyphPosition=position;glyphPosition.x+=runSlot0->offset;if(runSlot0->l
 
 }
 
-bool attachedSlot0=false;for(unsigned int finishIndex=0;finishIndex<8;finishIndex++){if(shapesSlot32[finishIndex]){NiPoint3* vertices=shapesSlot32[finishIndex]->GetData()->GetVertices();shapesSlot32[finishIndex]->GetData()->GetBound().ComputeBoundingSphere(shapesSlot32[finishIndex]->GetData()->GetCount(),(::NiPoint3*)vertices);shapesSlot32[finishIndex]->SetPosition(DAT_011f426c);shapesSlot32[finishIndex]->UpdateProperties();Update update;shapesSlot32[finishIndex]->NiAVObject_Update(update);node->Attach(shapesSlot32[finishIndex],true);attachedSlot0=true;}}
+bool attachedSlot0=false;for(unsigned int finishIndex=0;finishIndex<8;finishIndex++){if(shapesSlot32[finishIndex]){NiPoint3* vertices=shapesSlot32[finishIndex]->GetData()->GetVertices();shapesSlot32[finishIndex]->GetData()->GetBound().ComputeBoundingSphere(shapesSlot32[finishIndex]->GetData()->GetCount(),(::NiPoint3*)vertices);shapesSlot32[finishIndex]->SetPosition(ZERO_011f426c);shapesSlot32[finishIndex]->UpdateProperties();Update update;shapesSlot32[finishIndex]->NiAVObject_Update(update);node->Attach(shapesSlot32[finishIndex],true);attachedSlot0=true;}}
 
-while(imagesSlot52.Count()){Shape* finishedImageSlot0=imagesSlot52.PopFront();NiPoint3* imageVerticesSlot0=finishedImageSlot0->GetData()->GetVertices();finishedImageSlot0->GetData()->GetBound().ComputeBoundingSphere(finishedImageSlot0->GetData()->GetCount(),(::NiPoint3*)imageVerticesSlot0);finishedImageSlot0->position=DAT_011f426c;finishedImageSlot0->UpdateProperties();Update imageUpdateSlot0;finishedImageSlot0->NiAVObject_Update(imageUpdateSlot0);node->Attach(finishedImageSlot0,true);}}
+while(imagesSlot52.Count()){Shape* finishedImageSlot0=imagesSlot52.PopFront();NiPoint3* imageVerticesSlot0=finishedImageSlot0->GetData()->GetVertices();finishedImageSlot0->GetData()->GetBound().ComputeBoundingSphere(finishedImageSlot0->GetData()->GetCount(),(::NiPoint3*)imageVerticesSlot0);finishedImageSlot0->position=ZERO_011f426c;finishedImageSlot0->UpdateProperties();Update imageUpdateSlot0;finishedImageSlot0->NiAVObject_Update(imageUpdateSlot0);node->Attach(finishedImageSlot0,true);}}
 
-((Icons*)GetDebrisManager()->GetFont(0)->ButtonIcons)->FUN_00a1bfa0(true);
+((Icons*)GetDebrisManager()->GetFont(0)->ButtonIcons)->Clear(true);
 
 }}
 
@@ -4167,14 +4188,14 @@ inline void NiCriticalSection::Lock(const char* pcFile)
     m_uiLockCount = 1;
 }
 
-namespace fnv_00a1b990 {
+namespace fnv_NiTPointerAllocator {
 extern MemoryManager g_memoryManager;
 
 
-// Unit-local view of NiTListItem for 0x00a1b990 (namespace fnv_00a1b990): built on the shared NiTListItem, that code does not compile or does not match.
-template<class T> struct NiTListItem_00a1b990 {
-    NiTListItem_00a1b990* m_pkNext;
-    NiTListItem_00a1b990* m_pkPrev;
+// Unit-local view of NiTListItem for 0x00a1b990 (namespace fnv_NiTPointerAllocator): built on the shared NiTListItem, that code does not compile or does not match.
+template<class T> struct NiTPointerAllocator_NiTListItem {
+    NiTPointerAllocator_NiTListItem* m_pkNext;
+    NiTPointerAllocator_NiTListItem* m_pkPrev;
     T m_element;
 };
 
@@ -4189,8 +4210,8 @@ public:
     static NiCriticalSection ms_kPoolLock;
 };
 
-// Unit-local view of NiTPointerAllocator for 0x00a1b990 (namespace fnv_00a1b990): built on the shared NiTPointerAllocator, that code does not compile or does not match.
-template<class T> class NiTPointerAllocator_00a1b990 : public PoolAllocatorBase<T> {
+// Unit-local view of NiTPointerAllocator for 0x00a1b990 (namespace fnv_NiTPointerAllocator): built on the shared NiTPointerAllocator, that code does not compile or does not match.
+template<class T> class NiTPointerAllocator_NiTPointerAllocator : public PoolAllocatorBase<T> {
 public:
     void Deallocate(void* p)
     {
@@ -4204,23 +4225,23 @@ public:
     }
 };
 
-// Unit-local view of NiTListBase for 0x00a1b990 (namespace fnv_00a1b990): built on the shared NiTListBase, that code does not compile or does not match.
-template<class TheAllocator, class T> class NiTListBase_00a1b990 {
+// Unit-local view of NiTListBase for 0x00a1b990 (namespace fnv_NiTPointerAllocator): built on the shared NiTListBase, that code does not compile or does not match.
+template<class TheAllocator, class T> class NiTPointerAllocator_NiTListBase {
 public:
-    ~NiTListBase_00a1b990() { }
+    ~NiTPointerAllocator_NiTListBase() { }
     unsigned int GetSize() const { return m_kItemCount.m_uiCount; }
 
-    NiTListItem_00a1b990<T>* m_pkHead;
-    NiTListItem_00a1b990<T>* m_pkTail;
+    NiTPointerAllocator_NiTListItem<T>* m_pkHead;
+    NiTPointerAllocator_NiTListItem<T>* m_pkTail;
     MapEntryCount m_kItemCount;
 };
 
-// Unit-local view of NiTPointerListBase for 0x00a1b990 (namespace fnv_00a1b990): built on the shared NiTPointerListBase, that code does not compile or does not match.
-template<class TheAllocator, class T> class NiTPointerListBase_00a1b990 : public NiTListBase_00a1b990<TheAllocator, T> {
+// Unit-local view of NiTPointerListBase for 0x00a1b990 (namespace fnv_NiTPointerAllocator): built on the shared NiTPointerListBase, that code does not compile or does not match.
+template<class TheAllocator, class T> class NiTPointerAllocator_NiTPointerListBase : public NiTPointerAllocator_NiTListBase<TheAllocator, T> {
 public:
-    ~NiTPointerListBase_00a1b990() { RemoveAll(); }
+    ~NiTPointerAllocator_NiTPointerListBase() { RemoveAll(); }
 
-    void DeleteItem(NiTListItem_00a1b990<T>* pkItem)
+    void DeleteItem(NiTPointerAllocator_NiTListItem<T>* pkItem)
     {
         pkItem->m_element = 0;
         reinterpret_cast<TheAllocator*>(&this->m_kItemCount)->Deallocate(pkItem);
@@ -4228,10 +4249,10 @@ public:
 
     void RemoveAll()
     {
-        NiTListItem_00a1b990<T>* pkCurr = this->m_pkHead;
+        NiTPointerAllocator_NiTListItem<T>* pkCurr = this->m_pkHead;
         while (pkCurr)
         {
-            NiTListItem_00a1b990<T>* pkDel = pkCurr;
+            NiTPointerAllocator_NiTListItem<T>* pkDel = pkCurr;
             pkCurr = pkCurr->m_pkNext;
             DeleteItem(pkDel);
         }
@@ -4242,7 +4263,7 @@ public:
 
     T RemoveHead()
     {
-        NiTListItem_00a1b990<T>* pkNode = this->m_pkHead;
+        NiTPointerAllocator_NiTListItem<T>* pkNode = this->m_pkHead;
         this->m_pkHead = this->m_pkHead->m_pkNext;
         if (this->m_pkHead)
             this->m_pkHead->m_pkPrev = 0;
@@ -4255,7 +4276,7 @@ public:
     }
 };
 
-template<class T> class FontPointerList : public NiTPointerListBase_00a1b990<NiTPointerAllocator_00a1b990<unsigned int>, T> {
+template<class T> class FontPointerList : public NiTPointerAllocator_NiTPointerListBase<NiTPointerAllocator_NiTPointerAllocator<unsigned int>, T> {
 };
 
 class TileValue {
@@ -4289,16 +4310,16 @@ TileCollection::~TileCollection()
     while (m_kUnsortedGeometryList.GetSize())
         delete m_kUnsortedGeometryList.RemoveHead();
 }
-}  // namespace fnv_00a1b990
+}  // namespace fnv_NiTPointerAllocator
 
-namespace fnv_00a1ba50 {
+namespace fnv_NiTPointerAllocator_00a1ba50 {
 extern MemoryManager g_memoryManager;
 
 
-// Unit-local view of NiTListItem for 0x00a1ba50 (namespace fnv_00a1ba50): built on the shared NiTListItem, that code does not compile or does not match.
-template<class T> struct NiTListItem_00a1ba50 {
-    NiTListItem_00a1ba50* m_pkNext;
-    NiTListItem_00a1ba50* m_pkPrev;
+// Unit-local view of NiTListItem for 0x00a1ba50 (namespace fnv_NiTPointerAllocator_00a1ba50): built on the shared NiTListItem, that code does not compile or does not match.
+template<class T> struct NiTPointerAllocator_NiTListItem_00a1ba50 {
+    NiTPointerAllocator_NiTListItem_00a1ba50* m_pkNext;
+    NiTPointerAllocator_NiTListItem_00a1ba50* m_pkPrev;
     T m_element;
 };
 
@@ -4313,8 +4334,8 @@ public:
     static NiCriticalSection ms_kPoolLock;
 };
 
-// Unit-local view of NiTPointerAllocator for 0x00a1ba50 (namespace fnv_00a1ba50): built on the shared NiTPointerAllocator, that code does not compile or does not match.
-template<class T> class NiTPointerAllocator_00a1ba50 : public PoolAllocatorBase<T> {
+// Unit-local view of NiTPointerAllocator for 0x00a1ba50 (namespace fnv_NiTPointerAllocator_00a1ba50): built on the shared NiTPointerAllocator, that code does not compile or does not match.
+template<class T> class NiTPointerAllocator_NiTPointerAllocator_00a1ba50 : public PoolAllocatorBase<T> {
 public:
     void Deallocate(void* p)
     {
@@ -4328,23 +4349,23 @@ public:
     }
 };
 
-// Unit-local view of NiTListBase for 0x00a1ba50 (namespace fnv_00a1ba50): built on the shared NiTListBase, that code does not compile or does not match.
-template<class TheAllocator, class T> class NiTListBase_00a1ba50 {
+// Unit-local view of NiTListBase for 0x00a1ba50 (namespace fnv_NiTPointerAllocator_00a1ba50): built on the shared NiTListBase, that code does not compile or does not match.
+template<class TheAllocator, class T> class NiTPointerAllocator_NiTListBase_00a1ba50 {
 public:
-    ~NiTListBase_00a1ba50() { }
+    ~NiTPointerAllocator_NiTListBase_00a1ba50() { }
     unsigned int GetSize() const { return m_kItemCount.m_uiCount; }
 
-    NiTListItem_00a1ba50<T>* m_pkHead;
-    NiTListItem_00a1ba50<T>* m_pkTail;
+    NiTPointerAllocator_NiTListItem_00a1ba50<T>* m_pkHead;
+    NiTPointerAllocator_NiTListItem_00a1ba50<T>* m_pkTail;
     MapEntryCount m_kItemCount;
 };
 
-// Unit-local view of NiTPointerListBase for 0x00a1ba50 (namespace fnv_00a1ba50): built on the shared NiTPointerListBase, that code does not compile or does not match.
-template<class TheAllocator, class T> class NiTPointerListBase_00a1ba50 : public NiTListBase_00a1ba50<TheAllocator, T> {
+// Unit-local view of NiTPointerListBase for 0x00a1ba50 (namespace fnv_NiTPointerAllocator_00a1ba50): built on the shared NiTPointerListBase, that code does not compile or does not match.
+template<class TheAllocator, class T> class NiTPointerAllocator_NiTPointerListBase_00a1ba50 : public NiTPointerAllocator_NiTListBase_00a1ba50<TheAllocator, T> {
 public:
-    ~NiTPointerListBase_00a1ba50() { RemoveAll(); }
+    ~NiTPointerAllocator_NiTPointerListBase_00a1ba50() { RemoveAll(); }
 
-    void DeleteItem(NiTListItem_00a1ba50<T>* pkItem)
+    void DeleteItem(NiTPointerAllocator_NiTListItem_00a1ba50<T>* pkItem)
     {
         pkItem->m_element = 0;
         reinterpret_cast<TheAllocator*>(&this->m_kItemCount)->Deallocate(pkItem);
@@ -4352,10 +4373,10 @@ public:
 
     void RemoveAll()
     {
-        NiTListItem_00a1ba50<T>* pkCurr = this->m_pkHead;
+        NiTPointerAllocator_NiTListItem_00a1ba50<T>* pkCurr = this->m_pkHead;
         while (pkCurr)
         {
-            NiTListItem_00a1ba50<T>* pkDel = pkCurr;
+            NiTPointerAllocator_NiTListItem_00a1ba50<T>* pkDel = pkCurr;
             pkCurr = pkCurr->m_pkNext;
             DeleteItem(pkDel);
         }
@@ -4366,7 +4387,7 @@ public:
 
     T RemoveHead()
     {
-        NiTListItem_00a1ba50<T>* pkNode = this->m_pkHead;
+        NiTPointerAllocator_NiTListItem_00a1ba50<T>* pkNode = this->m_pkHead;
         this->m_pkHead = this->m_pkHead->m_pkNext;
         if (this->m_pkHead)
             this->m_pkHead->m_pkPrev = 0;
@@ -4379,7 +4400,7 @@ public:
     }
 };
 
-template<class T> class FontPointerList : public NiTPointerListBase_00a1ba50<NiTPointerAllocator_00a1ba50<unsigned int>, T> {
+template<class T> class FontPointerList : public NiTPointerAllocator_NiTPointerListBase_00a1ba50<NiTPointerAllocator_NiTPointerAllocator_00a1ba50<unsigned int>, T> {
 };
 
 class TileValueAction {
@@ -4423,16 +4444,16 @@ TileElement::~TileElement()
     while (m_kValues.GetSize())
         delete m_kValues.RemoveHead();
 }
-}  // namespace fnv_00a1ba50
+}  // namespace fnv_NiTPointerAllocator_00a1ba50
 
-namespace fnv_00a1bb10 {
+namespace fnv_NiTPointerAllocator_00a1bb10 {
 extern MemoryManager g_memoryManager;
 
 
-// Unit-local view of NiTListItem for 0x00a1bb10 (namespace fnv_00a1bb10): built on the shared NiTListItem, that code does not compile or does not match.
-template<class T> struct NiTListItem_00a1bb10 {
-    NiTListItem_00a1bb10* m_pkNext;
-    NiTListItem_00a1bb10* m_pkPrev;
+// Unit-local view of NiTListItem for 0x00a1bb10 (namespace fnv_NiTPointerAllocator_00a1bb10): built on the shared NiTListItem, that code does not compile or does not match.
+template<class T> struct NiTPointerAllocator_NiTListItem_00a1bb10 {
+    NiTPointerAllocator_NiTListItem_00a1bb10* m_pkNext;
+    NiTPointerAllocator_NiTListItem_00a1bb10* m_pkPrev;
     T m_element;
 };
 
@@ -4447,8 +4468,8 @@ public:
     static NiCriticalSection ms_kPoolLock;
 };
 
-// Unit-local view of NiTPointerAllocator for 0x00a1bb10 (namespace fnv_00a1bb10): built on the shared NiTPointerAllocator, that code does not compile or does not match.
-template<class T> class NiTPointerAllocator_00a1bb10 : public PoolAllocatorBase<T> {
+// Unit-local view of NiTPointerAllocator for 0x00a1bb10 (namespace fnv_NiTPointerAllocator_00a1bb10): built on the shared NiTPointerAllocator, that code does not compile or does not match.
+template<class T> class NiTPointerAllocator_NiTPointerAllocator_00a1bb10 : public PoolAllocatorBase<T> {
 public:
     void Deallocate(void* p)
     {
@@ -4462,23 +4483,23 @@ public:
     }
 };
 
-// Unit-local view of NiTListBase for 0x00a1bb10 (namespace fnv_00a1bb10): built on the shared NiTListBase, that code does not compile or does not match.
-template<class TheAllocator, class T> class NiTListBase_00a1bb10 {
+// Unit-local view of NiTListBase for 0x00a1bb10 (namespace fnv_NiTPointerAllocator_00a1bb10): built on the shared NiTListBase, that code does not compile or does not match.
+template<class TheAllocator, class T> class NiTPointerAllocator_NiTListBase_00a1bb10 {
 public:
-    ~NiTListBase_00a1bb10() { }
+    ~NiTPointerAllocator_NiTListBase_00a1bb10() { }
     unsigned int GetSize() const { return m_kItemCount.m_uiCount; }
 
-    NiTListItem_00a1bb10<T>* m_pkHead;
-    NiTListItem_00a1bb10<T>* m_pkTail;
+    NiTPointerAllocator_NiTListItem_00a1bb10<T>* m_pkHead;
+    NiTPointerAllocator_NiTListItem_00a1bb10<T>* m_pkTail;
     MapEntryCount m_kItemCount;
 };
 
-// Unit-local view of NiTPointerListBase for 0x00a1bb10 (namespace fnv_00a1bb10): built on the shared NiTPointerListBase, that code does not compile or does not match.
-template<class TheAllocator, class T> class NiTPointerListBase_00a1bb10 : public NiTListBase_00a1bb10<TheAllocator, T> {
+// Unit-local view of NiTPointerListBase for 0x00a1bb10 (namespace fnv_NiTPointerAllocator_00a1bb10): built on the shared NiTPointerListBase, that code does not compile or does not match.
+template<class TheAllocator, class T> class NiTPointerAllocator_NiTPointerListBase_00a1bb10 : public NiTPointerAllocator_NiTListBase_00a1bb10<TheAllocator, T> {
 public:
-    ~NiTPointerListBase_00a1bb10() { RemoveAll(); }
+    ~NiTPointerAllocator_NiTPointerListBase_00a1bb10() { RemoveAll(); }
 
-    void DeleteItem(NiTListItem_00a1bb10<T>* pkItem)
+    void DeleteItem(NiTPointerAllocator_NiTListItem_00a1bb10<T>* pkItem)
     {
         pkItem->m_element = 0;
         reinterpret_cast<TheAllocator*>(&this->m_kItemCount)->Deallocate(pkItem);
@@ -4486,10 +4507,10 @@ public:
 
     void RemoveAll()
     {
-        NiTListItem_00a1bb10<T>* pkCurr = this->m_pkHead;
+        NiTPointerAllocator_NiTListItem_00a1bb10<T>* pkCurr = this->m_pkHead;
         while (pkCurr)
         {
-            NiTListItem_00a1bb10<T>* pkDel = pkCurr;
+            NiTPointerAllocator_NiTListItem_00a1bb10<T>* pkDel = pkCurr;
             pkCurr = pkCurr->m_pkNext;
             DeleteItem(pkDel);
         }
@@ -4500,7 +4521,7 @@ public:
 
     T RemoveHead()
     {
-        NiTListItem_00a1bb10<T>* pkNode = this->m_pkHead;
+        NiTPointerAllocator_NiTListItem_00a1bb10<T>* pkNode = this->m_pkHead;
         this->m_pkHead = this->m_pkHead->m_pkNext;
         if (this->m_pkHead)
             this->m_pkHead->m_pkPrev = 0;
@@ -4513,7 +4534,7 @@ public:
     }
 };
 
-template<class T> class FontPointerList : public NiTPointerListBase_00a1bb10<NiTPointerAllocator_00a1bb10<unsigned int>, T> {
+template<class T> class FontPointerList : public NiTPointerAllocator_NiTPointerListBase_00a1bb10<NiTPointerAllocator_NiTPointerAllocator_00a1bb10<unsigned int>, T> {
 };
 
 
@@ -4545,19 +4566,19 @@ StringItemList::~StringItemList()
     while (m_kUnsortedGeometryList.GetSize())
         delete m_kUnsortedGeometryList.RemoveHead();
 }
-}  // namespace fnv_00a1bb10
+}  // namespace fnv_NiTPointerAllocator_00a1bb10
 
-double __cdecl FUN_00ec9130(double, double);
-extern "C" float DAT_0102f0f8;
+double __cdecl FloatModulo(double, double);
+extern "C" float kFloat_75_0102f0f8;
 
 inline NiGeometryData* GetData(NiTriShape* s) { return s->m_spModelData.m_pObject; }
 inline FontPoint3* GetVerts(NiGeometryData* d) { FontPoint3* p = (FontPoint3*)d->m_pkVertex; return p; }
 inline unsigned short GetCount(NiGeometryData* d) { return d->m_usVertices; }
 
 inline int Max(int a, int b) { return a > b ? a : b; }
-extern "C" double DAT_010731a8;
-__forceinline double FMod75(const float& f) { return (float)FUN_00ec9130(f, DAT_0102f0f8); }
-__forceinline void TabAdvance(float& x) { float remainder = x; float input = (float)FMod75(remainder); x = DAT_010731a8 - input + x; }
+extern "C" double kDouble_75;
+__forceinline double FMod75(const float& f) { return (float)FloatModulo(f, kFloat_75_0102f0f8); }
+__forceinline void TabAdvance(float& x) { float remainder = x; float input = (float)FMod75(remainder); x = kDouble_75 - input + x; }
 
 // Font methods at 0x00a12460, 0x00a12370 and 0x00a14a20; Font.h lacks these declarations.
 struct StringShapeBuilder : public Font {
@@ -4569,7 +4590,7 @@ struct StringShapeBuilder : public Font {
 
 // Builds a NiTriShape for a text string by mapping each character to glyph geometry, handling newlines and tabs, and updating the output x-offset.
 // @fnv 0x00a12460
-// src: COMMUNITY 0x00a12460
+// src: XBOX_RETAIL_PDB 0x00a12460
 // pdb: Font::MakeString | Font.obj | retail, upstream name already matches, high
 // pdb params: afStartX, afStartY, afZ, apTextString, aiWidth, aiFlags, axFontColor, abUpperLeftCorner, abPrepareObject
 // pdb locals: itext_count, xpos, pflat, fstart_x, pcurrent_color, pspecial_color, fy_offset, xpos2, fx_offset, iverts, a, ptemp, ch, ich, pfont_letter, fyoff, fxoff
@@ -4683,7 +4704,7 @@ struct TextWrapper : Font {
 
 // Wraps text to fit maxWidth by inserting separators, returns line count and updates totalHeight.
 // @fnv 0x00a160c0
-// src: COMMUNITY 0x00a160c0
+// src: XBOX_RETAIL_PDB 0x00a160c0
 // pdb: Font::LineBreakText | Font.obj | retail, upstream name already matches, high
 // pdb params: axTextString, aiWidth, aiHeight, abSkipHyperLinkedCharacters, acEolChar
 // pdb locals: icount, iwidth, iindex, imax_width, iindex_width, iheight, iline_count, n, imax_lines, ch, pfont_letter, a
@@ -4782,7 +4803,7 @@ int TextWrapper::Font_LineBreakText(BSStringT<char>* axTextString, int* aiWidth,
     return a;
 }
 
-class Setting_01017720_011f96a0
+class Setting1_vtable_Setting_011f96a0
 { public:
     unsigned int metadata;
     const char* filename;
@@ -4791,44 +4812,45 @@ class Setting_01017720_011f96a0
         const char* result; if (this != 0) result = filename; else result = 0; return result;
     }
 };
-extern Setting_01017720_011f96a0 g_011f3414;
-extern Setting_01017720_011f96a0 g_011f3420;
-extern Setting_01017720_011f96a0 g_011f342c;
-extern Setting_01017720_011f96a0 g_011f3438;
-extern Setting_01017720_011f96a0 g_011f3444;
-extern Setting_01017720_011f96a0 g_011f3450;
-extern Setting_01017720_011f96a0 g_011f345c;
-extern Setting_01017720_011f96a0 g_011f3468;
+extern Setting1_vtable_Setting_011f96a0 sFontFile_1;
+extern Setting1_vtable_Setting_011f96a0 sFontFile_2;
+extern Setting1_vtable_Setting_011f96a0 sFontFile_3;
+extern Setting1_vtable_Setting_011f96a0 sFontFile_4;
+extern Setting1_vtable_Setting_011f96a0 sFontFile_5;
+extern Setting1_vtable_Setting_011f96a0 sFontFile_6;
+extern Setting1_vtable_Setting_011f96a0 sFontFile_7;
+extern Setting1_vtable_Setting_011f96a0 sFontFile_8;
 extern __declspec(thread) int g_tlsMemContext;
-extern char DAT_0109518c;
+extern char str_MissingAllFontDataTheProgramWillBe;
 void __cdecl ProgramFlow(const char*);
 namespace FontManagerInitialization {
 struct Memory { void* Game_DoHeapAlloc(unsigned int); };
-extern Memory DAT_011f6238;
+extern Memory g_memoryManager_011f6238_2;
 // Font lacks class-specific allocation and exception cleanup declarations.
 struct FontAllocation : Font {
     FontAllocation(int index, const char* name, int enabled);
-    static __forceinline void* operator new(unsigned int n) { return DAT_011f6238.Game_DoHeapAlloc(n); }
+    static __forceinline void* operator new(unsigned int n) { return g_memoryManager_011f6238_2.Game_DoHeapAlloc(n); }
     static __forceinline void operator delete(void*) {}
 };
 }
 struct AllocatorScope { int previous; inline AllocatorScope(int value) { int saved = g_tlsMemContext; previous = saved; g_tlsMemContext = value; } inline ~AllocatorScope() { int saved = previous; g_tlsMemContext = saved; } };
-struct FUN_00a168b0 : public FontManager {
-    FUN_00a168b0();
+struct FontManager_View : public FontManager {
+    FontManager_View();
 };
 // @fnv 0x00a168b0
+// src: XBOX_DEBUG_PDB 0x00a168b0
 // pdb: FontManager::FontManager | Font.obj | debug, unique string literal, high
 // pdb locals: bgoodfont, tempMemContext, i
-FUN_00a168b0::FUN_00a168b0() {
+FontManager_View::FontManager_View() {
     AllocatorScope scope(12);
-    pFont[0] = new FontManagerInitialization::FontAllocation(1, g_011f3414.c_str(), 1);
-    pFont[1] = new FontManagerInitialization::FontAllocation(2, g_011f3420.c_str(), 1);
-    pFont[2] = new FontManagerInitialization::FontAllocation(3, g_011f342c.c_str(), 1);
-    pFont[3] = new FontManagerInitialization::FontAllocation(4, g_011f3438.c_str(), 1);
-    pFont[4] = new FontManagerInitialization::FontAllocation(5, g_011f3444.c_str(), 1);
-    pFont[5] = new FontManagerInitialization::FontAllocation(6, g_011f3450.c_str(), 1);
-    pFont[6] = new FontManagerInitialization::FontAllocation(7, g_011f345c.c_str(), 1);
-    pFont[7] = new FontManagerInitialization::FontAllocation(8, g_011f3468.c_str(), 1);
+    pFont[0] = new FontManagerInitialization::FontAllocation(1, sFontFile_1.c_str(), 1);
+    pFont[1] = new FontManagerInitialization::FontAllocation(2, sFontFile_2.c_str(), 1);
+    pFont[2] = new FontManagerInitialization::FontAllocation(3, sFontFile_3.c_str(), 1);
+    pFont[3] = new FontManagerInitialization::FontAllocation(4, sFontFile_4.c_str(), 1);
+    pFont[4] = new FontManagerInitialization::FontAllocation(5, sFontFile_5.c_str(), 1);
+    pFont[5] = new FontManagerInitialization::FontAllocation(6, sFontFile_6.c_str(), 1);
+    pFont[6] = new FontManagerInitialization::FontAllocation(7, sFontFile_7.c_str(), 1);
+    pFont[7] = new FontManagerInitialization::FontAllocation(8, sFontFile_8.c_str(), 1);
     bUseNewFonts = false;
     bool loaded = false;
     for (int i=0;i<8;i++) {
@@ -4837,11 +4859,11 @@ FUN_00a168b0::FUN_00a168b0() {
         break;
       }
     }
-    if (!loaded) ProgramFlow(&DAT_0109518c);
+    if (!loaded) ProgramFlow(&str_MissingAllFontDataTheProgramWillBe);
 
 }
 
-namespace fnv_00a1a800 {
+namespace fnv_MakeImage {
 extern "C" size_t __cdecl strlen(const char*);
 unsigned int __cdecl BSStringLength(const char*);
 unsigned int __cdecl BSStringCapacityMaximum(unsigned int, unsigned int);
@@ -4850,7 +4872,7 @@ struct TQMemoryAllocator {
     void* Game_DoHeapAlloc(unsigned int);
     void MemoryManager_Deallocate(void*);
 };
-extern TQMemoryAllocator DAT_011f6238;
+extern TQMemoryAllocator g_memoryManager_011f6238_2;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void* __cdecl NiMalloc(unsigned int uiSize);
@@ -4862,7 +4884,7 @@ struct TQPoint3 {
 
     TQPoint3() {}
     TQPoint3(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
-    static void* operator new[](unsigned int uiSize) { return DAT_011f6238.Game_DoHeapAlloc(uiSize); }
+    static void* operator new[](unsigned int uiSize) { return g_memoryManager_011f6238_2.Game_DoHeapAlloc(uiSize); }
 };
 
 struct TQStr {
@@ -4997,8 +5019,8 @@ struct TQPropertyState {
     TQPtr<TQProperty> properties[7];
     TQPropertyState();
     ~TQPropertyState();
-    static void* operator new(unsigned int size) { return DAT_011f6238.Game_DoHeapAlloc(size); }
-    static void operator delete(void* memory) { DAT_011f6238.MemoryManager_Deallocate(memory); }
+    static void* operator new(unsigned int size) { return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size); }
+    static void operator delete(void* memory) { g_memoryManager_011f6238_2.MemoryManager_Deallocate(memory); }
 };
 struct TQPropertyLock {
     unsigned int owner;
@@ -5006,9 +5028,13 @@ struct TQPropertyLock {
     void Lock(const char*);
     void Unlock() { if (--count == 0) owner = 0; }
 };
-extern TQPropertyLock DAT_011f42a0;
+extern TQPropertyLock g_kPropertyLock;
 
 class TQShape {
+  public:
+    static void operator delete(void* memory, unsigned int size);
+
+  private:
 public:
     virtual void v000();
     virtual void v004();
@@ -5115,16 +5141,17 @@ int unk0D0;
     void GetPropertyState(TQPropertyState*& state);
     void UpdateSceneObject() {
         TQPropertyState* state = 0;
-        DAT_011f42a0.Lock(0);
+        g_kPropertyLock.Lock(0);
         if (m_pParentNode) m_pParentNode->GetPropertyState(state);
         else state = new TQPropertyState;
         UpdatePropertiesDownwardPass(state);
         delete state;
-        DAT_011f42a0.Unlock();
+        g_kPropertyLock.Unlock();
     }
 };
 
 struct TQProperty : TQExtra {
+    static void operator delete(void* memory, unsigned int size);
     virtual void v008();
     virtual void v00C();
     virtual void v010();
@@ -5218,7 +5245,7 @@ struct TQOwner {
 
 // Builds a textured quad TQShape from a path and dimensions, attaches a texture property, and assigns a new z-buffer.
 // @fnv 0x00a1a800
-// src: COMMUNITY 0x00a1a800
+// src: XBOX_RETAIL_PDB 0x00a1a800
 // pdb: FontManager::MakeImage | Font.obj | retail, upstream name already matches, high
 // pdb params: axFilename, axPos, aiWidth, aiHeight
 // pdb locals: pvert_order, ptex, fscale, ptsp, pvertices, pshape, pshader, ptileShader, ptextures, a, spTempTexture
@@ -5275,22 +5302,22 @@ TQShape* TQOwner::FontManager_MakeImage(TQStr kPath, float fX, float fY, float f
     pkShape->UpdateSceneObject();
     return pkShape;
 }
-}  // namespace fnv_00a1a800
+}  // namespace fnv_MakeImage
 
 extern double _gModifierZero;
 inline FontManager* FontAlignmentInstance() { return FontManager::pInstance; }
 
-struct FUN_00a12370_shell : Font {
+struct GetLineOffsets_Class : Font {
     void Font_GetLineOffsets(const char* apTextString, float& afX, float& afY, int aiFlags, unsigned int aiStart);
 };
 
-// For flag values 2 and 4, calls FUN_00a1b020 and sets afX to negative half or full returned x; otherwise sets afX to zero.
+// For flag values 2 and 4, calls CalculateStringDimensions and sets afX to negative half or full returned x; otherwise sets afX to zero.
 // @fnv 0x00a12370
-// src: COMMUNITY 0x00a12370
+// src: XBOX_RETAIL_PDB 0x00a12370
 // pdb: Font::GetLineOffsets | Font.obj | retail, upstream name already matches, high
 // pdb params: apTextString, afX, afY, aiFlags, aiStart
 // pdb locals: stringDims, fwrapWidth
-void FUN_00a12370_shell::Font_GetLineOffsets(const char* apTextString, float& afX, float& afY, int aiFlags, unsigned int aiStart)
+void GetLineOffsets_Class::Font_GetLineOffsets(const char* apTextString, float& afX, float& afY, int aiFlags, unsigned int aiStart)
 {
     FontPoint3 stringDims;
     float fwrapWidth = (afX > _gModifierZero) ? afX : 3.4028234663852886e+38f;
@@ -5298,11 +5325,11 @@ void FUN_00a12370_shell::Font_GetLineOffsets(const char* apTextString, float& af
     switch (aiFlags & 0xf)
     {
     case 2:
-        stringDims = ((fnv_00a1b020::FontDimensions*)FontAlignmentInstance())->GetStringDimensions(apTextString, iFontNum, fwrapWidth, aiStart);
+        stringDims = ((fnv_CalculateStringDimensions::FontDimensions*)FontAlignmentInstance())->GetStringDimensions(apTextString, iFontNum, fwrapWidth, aiStart);
         afX = -stringDims.x / 2.0;
         break;
     case 4:
-        stringDims = ((fnv_00a1b020::FontDimensions*)FontAlignmentInstance())->GetStringDimensions(apTextString, iFontNum, fwrapWidth, aiStart);
+        stringDims = ((fnv_CalculateStringDimensions::FontDimensions*)FontAlignmentInstance())->GetStringDimensions(apTextString, iFontNum, fwrapWidth, aiStart);
         afX = -stringDims.x;
         break;
     default:
@@ -5311,7 +5338,7 @@ void FUN_00a12370_shell::Font_GetLineOffsets(const char* apTextString, float& af
     }
 }
 
-inline Font* S00a1b7f0_MetricFont(unsigned int index) {
+inline Font* SetChar_MetricFont(unsigned int index) {
 
  FontManager* manager = FontManager::pInstance;
 
@@ -5321,7 +5348,7 @@ inline Font* S00a1b7f0_MetricFont(unsigned int index) {
 
 }
 
-inline float S00a1b7f0_MetricDrop(unsigned int index) {
+inline float SetChar_MetricDrop(unsigned int index) {
 
  FontManager* manager = FontManager::pInstance;
 
@@ -5333,7 +5360,7 @@ inline float S00a1b7f0_MetricDrop(unsigned int index) {
 
 }
 
-struct S00a1b7f0_GlyphMetric {
+struct FontManager_CharData_GlyphMetric {
 
  unsigned int font;
 
@@ -5351,11 +5378,11 @@ struct S00a1b7f0_GlyphMetric {
 
 // Stores the character, conditionally computes width, height, and drop when the icon is empty, and resets fields.
 // @fnv 0x00a1b7f0
-// src: COMMUNITY 0x00a1b7f0
+// src: XBOX_DEBUG_PDB 0x00a1b7f0
 // pdb: FontManager::CharData::SetChar | Font.obj | debug, upstream name already matches, high
 // pdb params: acChar
 // pdb locals: pfontletter
-void S00a1b7f0_GlyphMetric::FontManager_CharData_SetChar(unsigned char acChar) {
+void FontManager_CharData_GlyphMetric::FontManager_CharData_SetChar(unsigned char acChar) {
 
  character = acChar;
 
@@ -5365,13 +5392,13 @@ void S00a1b7f0_GlyphMetric::FontManager_CharData_SetChar(unsigned char acChar) {
 
  if ((unsigned char)(int)(!text || !FontStringCharacter(icon, 0))) {
 
-  letter5 = &((FontCharacterInfo*)(S00a1b7f0_MetricFont(font)->pFontData)->pFontLetters)[character];
+  letter5 = &((FontCharacterInfo*)(SetChar_MetricFont(font)->pFontData)->pFontLetters)[character];
 
   width = (int)(letter5->m_fGlyphWidthInPixels + (letter5->m_fGlyphWidthInPixels != 0.0 ? letter5->m_fHorizontalSpacing + letter5->m_fHorizontalAdvance : 0.0));
 
-  height = (int)(S00a1b7f0_MetricFont(font)->pFontData)->fBaseLine;
+  height = (int)(SetChar_MetricFont(font)->pFontData)->fBaseLine;
 
-  drop = (int)-S00a1b7f0_MetricDrop(font);
+  drop = (int)-SetChar_MetricDrop(font);
 
   unk30 = 0;
 

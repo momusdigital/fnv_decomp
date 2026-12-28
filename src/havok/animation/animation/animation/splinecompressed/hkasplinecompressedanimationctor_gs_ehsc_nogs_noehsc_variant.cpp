@@ -19,15 +19,15 @@ inline hkMemoryAllocator& hkThreadMemory::heap()
     return **reinterpret_cast<hkMemoryAllocator**>(&m_pMemoryAllocator);
 }
 
-extern "C" const char str_010eb400[];  // "Compression Ratio: "
-extern "C" const char str_010eb414[];  // ":1."
-extern "C" const char str_010eb418[];  // "Original Size: "
-extern "C" const char str_010eb428[];  // " bytes. Compressed Size: "
-extern "C" const char str_010eb444[];  // "Size of largest block (PS3 SPU): "
-extern "C" const char str_010eb468[];  // " bytes."
-extern "C" const char str_010eb470[];  // .\Animation\SplineCompressed\hkaSplineCompressedAnimationCtor.cpp
-extern "C" const char str_010eb4b4[];  // "Number of blocks: "
-extern "C" const char str_010eb4c8[];  // "Compression"
+extern "C" const char str_CompressionRatio[];  // "Compression Ratio: "
+extern "C" const char str_1[];  // ":1."
+extern "C" const char str_OriginalSize[];  // "Original Size: "
+extern "C" const char str_BytesCompressedSize[];  // " bytes. Compressed Size: "
+extern "C" const char str_SizeOfLargestBlockPS3SPU[];  // "Size of largest block (PS3 SPU): "
+extern "C" const char str_Bytes[];  // " bytes."
+extern "C" const char str_AnimationSplineCompressed[];  // .\Animation\SplineCompressed\hkaSplineCompressedAnimationCtor.cpp
+extern "C" const char str_NumberOfBlocks[];  // "Number of blocks: "
+extern "C" const char str_Compression[];  // "Compression"
 extern "C" __m128 _mm_setr_ps(float, float, float, float);
 extern "C" __m128 _mm_mul_ps(__m128, __m128);
 extern "C" __m128 _mm_add_ps(__m128, __m128);
@@ -58,32 +58,32 @@ template <typename TYPE> __forceinline void hkMemoryAllocator::_bufFree(void* p,
 void ResizeAudioStream(hkMemoryAllocator& mem, void* array, int sizeElem);
 void hkArrayUtil__reserve(hkMemoryAllocator& mem, void* array, int numElem, int sizeElem);
 
-struct Se31d50_ContainerHeap
+struct hkaSplineCompressedAnimation_ContainerHeap
 {
     __forceinline hkMemoryAllocator& get(const void*)
     {
         return hkThreadMemory::GetMonitorStream()->heap();
     }
 };
-template <bool B> struct Se31d50_Trait
+template <bool B> struct hkaSplineCompressedAnimation_Trait
 {
 };
-typedef Se31d50_Trait<true> Se31d50_IsPod;
-typedef Se31d50_Trait<false> Se31d50_IsClass;
-struct Se31d50_ArrayUtil
+typedef hkaSplineCompressedAnimation_Trait<true> hkaSplineCompressedAnimation_IsPod;
+typedef hkaSplineCompressedAnimation_Trait<false> hkaSplineCompressedAnimation_IsClass;
+struct hkaSplineCompressedAnimation_ArrayUtil
 {
-    template <typename T> static __forceinline void construct(T*, int, Se31d50_IsPod)
+    template <typename T> static __forceinline void construct(T*, int, hkaSplineCompressedAnimation_IsPod)
     {}
-    template <typename T> static __forceinline void destruct(T*, int, Se31d50_IsPod)
+    template <typename T> static __forceinline void destruct(T*, int, hkaSplineCompressedAnimation_IsPod)
     {}
-    template <typename T> static __forceinline void constructWithCopy(T* t, int n, const T& tcopy, Se31d50_IsPod)
+    template <typename T> static __forceinline void constructWithCopy(T* t, int n, const T& tcopy, hkaSplineCompressedAnimation_IsPod)
     {
         for (int i = 0; i < n; ++i)
             t[i] = tcopy;
     }
 };
 // The shared hkArray currently exposes storage only, without the allocation API below.
-template <typename T> struct Se31d50_ArrayBase
+template <typename T> struct hkaSplineCompressedAnimation_ArrayBase
 {
     enum
     {
@@ -93,9 +93,9 @@ template <typename T> struct Se31d50_ArrayBase
     T* m_data;
     int m_iElementCount;
     int m_iCapacityState;
-    __forceinline Se31d50_ArrayBase()
+    __forceinline hkaSplineCompressedAnimation_ArrayBase()
     {}
-    __forceinline ~Se31d50_ArrayBase()
+    __forceinline ~hkaSplineCompressedAnimation_ArrayBase()
     {}
     __forceinline int GetLogicalSize() const
     {
@@ -123,7 +123,7 @@ template <typename T> struct Se31d50_ArrayBase
     }
     __forceinline void clear()
     {
-        Se31d50_ArrayUtil::destruct(m_data, m_iElementCount, Se31d50_IsPod());
+        hkaSplineCompressedAnimation_ArrayUtil::destruct(m_data, m_iElementCount, hkaSplineCompressedAnimation_IsPod());
         m_iElementCount = 0;
     }
     __forceinline void _clearAndDeallocate(hkMemoryAllocator& alloc)
@@ -149,8 +149,8 @@ template <typename T> struct Se31d50_ArrayBase
     __forceinline void _setSize(hkMemoryAllocator& alloc, int n)
     {
         GrowArrayCapacity(alloc, n);
-        Se31d50_ArrayUtil::destruct(m_data + n, m_iElementCount - n, Se31d50_IsPod());
-        Se31d50_ArrayUtil::construct(m_data + m_iElementCount, n - m_iElementCount, Se31d50_IsPod());
+        hkaSplineCompressedAnimation_ArrayUtil::destruct(m_data + n, m_iElementCount - n, hkaSplineCompressedAnimation_IsPod());
+        hkaSplineCompressedAnimation_ArrayUtil::construct(m_data + m_iElementCount, n - m_iElementCount, hkaSplineCompressedAnimation_IsPod());
         m_iElementCount = n;
     }
     __forceinline void _pushBack(hkMemoryAllocator& alloc, const T& t)
@@ -159,7 +159,7 @@ template <typename T> struct Se31d50_ArrayBase
         {
             ResizeAudioStream(alloc, this, sizeof(T));
         }
-        Se31d50_ArrayUtil::constructWithCopy(m_data + m_iElementCount, 1, t, Se31d50_IsPod());
+        hkaSplineCompressedAnimation_ArrayUtil::constructWithCopy(m_data + m_iElementCount, 1, t, hkaSplineCompressedAnimation_IsPod());
         m_iElementCount++;
     }
     __forceinline void setOwnedData(T* ptr, int size, int capacity)
@@ -169,42 +169,42 @@ template <typename T> struct Se31d50_ArrayBase
         m_iCapacityState = capacity;
     }
 };
-template <typename T> struct Se31d50_Array : Se31d50_ArrayBase<T>
+template <typename T> struct hkaSplineCompressedAnimation_Array : hkaSplineCompressedAnimation_ArrayBase<T>
 {
-    __forceinline Se31d50_Array()
+    __forceinline hkaSplineCompressedAnimation_Array()
     {}
     __forceinline void init()
     {
         this->m_data = 0;
         this->m_iElementCount = 0;
-        this->m_iCapacityState = Se31d50_ArrayBase<T>::DONT_DEALLOCATE_FLAG;
+        this->m_iCapacityState = hkaSplineCompressedAnimation_ArrayBase<T>::DONT_DEALLOCATE_FLAG;
     }
-    __forceinline Se31d50_Array(int n)
+    __forceinline hkaSplineCompressedAnimation_Array(int n)
     {
         this->m_data = 0;
         this->m_iElementCount = 0;
-        this->m_iCapacityState = Se31d50_ArrayBase<T>::DONT_DEALLOCATE_FLAG;
-        hkMemoryAllocator& a = Se31d50_ContainerHeap().get(this);
+        this->m_iCapacityState = hkaSplineCompressedAnimation_ArrayBase<T>::DONT_DEALLOCATE_FLAG;
+        hkMemoryAllocator& a = hkaSplineCompressedAnimation_ContainerHeap().get(this);
         T* p = n ? a._bufAlloc<T>(n) : 0;
         int cap = n ? n : (int)0x80000000;
         this->setOwnedData(p, n, cap);
-        Se31d50_ArrayUtil::construct(this->m_data, n, Se31d50_IsPod());
+        hkaSplineCompressedAnimation_ArrayUtil::construct(this->m_data, n, hkaSplineCompressedAnimation_IsPod());
     }
-    __forceinline ~Se31d50_Array()
+    __forceinline ~hkaSplineCompressedAnimation_Array()
     {
         ClearAndRelease();
     }
     __forceinline void ClearAndRelease()
     {
-        this->_clearAndDeallocate(Se31d50_ContainerHeap().get(this));
+        this->_clearAndDeallocate(hkaSplineCompressedAnimation_ContainerHeap().get(this));
     }
     __forceinline void SetSizeAndGrow(int n)
     {
-        this->_setSize(Se31d50_ContainerHeap().get(this), n);
+        this->_setSize(hkaSplineCompressedAnimation_ContainerHeap().get(this), n);
     }
     __forceinline void AddBack(const T& t)
     {
-        this->_pushBack(Se31d50_ContainerHeap().get(this), t);
+        this->_pushBack(hkaSplineCompressedAnimation_ContainerHeap().get(this), t);
     }
 };
 __forceinline hkSimdReal::hkSimdReal(const __m128& x) : m_vValue(x) {}
@@ -259,19 +259,19 @@ __forceinline void hkVector4::normalize4()
     __m128 lenInv = lengthInverse4(*this).broadcast();
     m_vComponents = _mm_mul_ps(lenInv, m_vComponents);
 }
-enum Se31d50_RotQ
+enum hkaSplineCompressedAnimation_RotQ
 {
-    Se31d50_POLAR32 = 0
+    initialize_POLAR32 = 0
 };
-enum Se31d50_ScalQ
+enum hkaSplineCompressedAnimation_ScalQ
 {
-    Se31d50_BITS8 = 0
+    initialize_BITS8 = 0
 };
-enum Se31d50_AnimType
+enum hkaSplineCompressedAnimation_AnimType
 {
-    Se31d50_SPLINE = 5
+    initialize_SPLINE = 5
 };
-template <typename E, typename S> struct Se31d50_Enum
+template <typename E, typename S> struct hkaSplineCompressedAnimation_Enum
 {
     S m_kStorage;
     __forceinline operator E() const
@@ -283,7 +283,7 @@ template <typename E, typename S> struct Se31d50_Enum
         m_kStorage = (S)e;
     }
 };
-struct Se31d50_TrackParams
+struct hkaSplineCompressedAnimation_TrackParams
 {
     float m_fRotationTolerance;
     float m_fTranslationTolerance;
@@ -293,24 +293,24 @@ struct Se31d50_TrackParams
     unsigned short m_iTranslationDegree;
     unsigned short m_iScaleDegree;
     unsigned short m_iFloatingDegree;
-    Se31d50_Enum<Se31d50_RotQ, unsigned char> m_eRotationQuantizationType;
-    Se31d50_Enum<Se31d50_ScalQ, unsigned char> m_eTranslationQuantizationType;
-    Se31d50_Enum<Se31d50_ScalQ, unsigned char> m_eScaleQuantizationType;
-    Se31d50_Enum<Se31d50_ScalQ, unsigned char> m_eFloatQuantizationType;
+    hkaSplineCompressedAnimation_Enum<hkaSplineCompressedAnimation_RotQ, unsigned char> m_eRotationQuantizationType;
+    hkaSplineCompressedAnimation_Enum<hkaSplineCompressedAnimation_ScalQ, unsigned char> m_eTranslationQuantizationType;
+    hkaSplineCompressedAnimation_Enum<hkaSplineCompressedAnimation_ScalQ, unsigned char> m_eScaleQuantizationType;
+    hkaSplineCompressedAnimation_Enum<hkaSplineCompressedAnimation_ScalQ, unsigned char> m_eFloatQuantizationType;
 };
-struct Se31d50_PerTrack
+struct hkaSplineCompressedAnimation_PerTrack
 {
-    Se31d50_Array<Se31d50_TrackParams> m_kTrackParams;
-    Se31d50_Array<int> m_kFirstIntArray;
-    Se31d50_Array<int> m_kSecondIntArray;
+    hkaSplineCompressedAnimation_Array<hkaSplineCompressedAnimation_TrackParams> m_kTrackParams;
+    hkaSplineCompressedAnimation_Array<int> m_kFirstIntArray;
+    hkaSplineCompressedAnimation_Array<int> m_kSecondIntArray;
 };
-struct Se31d50_AnimParams
+struct hkaSplineCompressedAnimation_AnimParams
 {
     unsigned short m_iMaxFramesPerBlock;
     hkBool m_bEnableSampleSingleTracks;
 };
 // The shared animation base lacks the frame-count virtual signature used here.
-struct Se31d50_Raw
+struct hkaSplineCompressedAnimation_Raw
 {
     virtual void v00();
     virtual void v04();
@@ -330,55 +330,55 @@ struct Se31d50_Raw
     int unk1c;
     int unk20;
     int unk24;
-    Se31d50_Array<hkQsTransform> m_kTransforms;
-    Se31d50_Array<float> m_kFloats;
+    hkaSplineCompressedAnimation_Array<hkQsTransform> m_kTransforms;
+    hkaSplineCompressedAnimation_Array<float> m_kFloats;
 };
-extern hkError* DAT_01268360;
+extern hkError* s_instance_01268360;
 // The shared hkOstream lacks the integer writer declaration used by these reports.
-struct Se31d50_ErrStream
+struct hkErrStream_ErrStream
 {
     void* unk00;
     int unk04;
     void* unk08;
-    void FUN_00cb1600(void* buf, int bufSize);
-    void FUN_00cc00e0();
-    Se31d50_ErrStream& ProcessAndReturnValue_00cc01c0(const char* s);
-    Se31d50_ErrStream& WriteInt(int i);
-    Se31d50_ErrStream& EvaluateValue_00cc02d0(unsigned int u);
-    Se31d50_ErrStream& WriteFloat(float f);
-    __forceinline Se31d50_ErrStream(void* buf, int bufSize)
+    void hkErrStream_View(void* buf, int bufSize);
+    void hkOstream_View();
+    hkErrStream_ErrStream& Append(const char* s);
+    hkErrStream_ErrStream& WriteInt(int i);
+    hkErrStream_ErrStream& AppendFormattedInteger(unsigned int u);
+    hkErrStream_ErrStream& WriteFloat(float f);
+    __forceinline hkErrStream_ErrStream(void* buf, int bufSize)
     {
-        FUN_00cb1600(buf, bufSize);
+        hkErrStream_View(buf, bufSize);
     }
-    __forceinline ~Se31d50_ErrStream()
+    __forceinline ~hkErrStream_ErrStream()
     {
-        FUN_00cc00e0();
+        hkOstream_View();
     }
-    __forceinline Se31d50_ErrStream& operator<<(const char* s)
+    __forceinline hkErrStream_ErrStream& operator<<(const char* s)
     {
-        return ProcessAndReturnValue_00cc01c0(s);
+        return Append(s);
     }
-    __forceinline Se31d50_ErrStream& operator<<(int i)
+    __forceinline hkErrStream_ErrStream& operator<<(int i)
     {
         return WriteInt(i);
     }
-    __forceinline Se31d50_ErrStream& operator<<(unsigned int i)
+    __forceinline hkErrStream_ErrStream& operator<<(unsigned int i)
     {
-        return EvaluateValue_00cc02d0(i);
+        return AppendFormattedInteger(i);
     }
-    __forceinline Se31d50_ErrStream& operator<<(float f)
+    __forceinline hkErrStream_ErrStream& operator<<(float f)
     {
         return WriteFloat(f);
     }
 };
-typedef Se31d50_Array<hkVector4> Se31d50_VecArr;
-typedef Se31d50_Array<float> Se31d50_FltArr;
-typedef Se31d50_Array<unsigned char> Se31d50_ByteArr;
+typedef hkaSplineCompressedAnimation_Array<hkVector4> hkaSplineCompressedAnimation_VecArr;
+typedef hkaSplineCompressedAnimation_Array<float> hkaSplineCompressedAnimation_FltArr;
+typedef hkaSplineCompressedAnimation_Array<unsigned char> hkaSplineCompressedAnimation_ByteArr;
 void _ApproximateNURBSCurve(int numPoints, const float* U, const hkVector4* P, int degree, float tolerance, int* numKnots,
                   float* knots, int* numCP, hkVector4* cp);
 
 // The shared spline animation header lacks the builder methods and parameter types.
-struct Se31d50_Anim
+struct hkaSplineCompressedAnimation_Anim
 {
     virtual void v00();
     virtual void v04();
@@ -393,7 +393,7 @@ struct Se31d50_Anim
     virtual void v28();
     virtual int GetValueAt2C() const;
     int unk04;
-    Se31d50_Enum<Se31d50_AnimType, int> m_type;
+    hkaSplineCompressedAnimation_Enum<hkaSplineCompressedAnimation_AnimType, int> m_type;
     float m_fAnimationDuration;
     int m_iNumTransformTracks;
     int m_iNumberOfFloatTracks;
@@ -408,37 +408,37 @@ struct Se31d50_Anim
     float m_fBlockDuration;
     float m_fBlockInverseDuration;
     float m_fPerFrameDuration;
-    Se31d50_Array<unsigned int> m_kFirstUInt32Array;
-    Se31d50_Array<unsigned int> m_kFloatBlockOffsets;
-    Se31d50_Array<unsigned int> m_kTransformOffsets;
-    Se31d50_Array<unsigned int> m_kFloatOffsets;
-    Se31d50_ByteArr m_kCompressedData;
+    hkaSplineCompressedAnimation_Array<unsigned int> m_kFirstUInt32Array;
+    hkaSplineCompressedAnimation_Array<unsigned int> m_kFloatBlockOffsets;
+    hkaSplineCompressedAnimation_Array<unsigned int> m_kTransformOffsets;
+    hkaSplineCompressedAnimation_Array<unsigned int> m_kFloatOffsets;
+    hkaSplineCompressedAnimation_ByteArr m_kCompressedData;
     int m_iEndian;
     int getSizeInBytes() const;
-    void AppendScaledValues(int n, int p, const Se31d50_FltArr& U);
-    void ProcessEntries_00e319e0(unsigned char mask, Se31d50_RotQ q, const hkVector4& s, int n, const Se31d50_VecArr& p);
-    void WriteCompressedAnimation(unsigned char mask, Se31d50_ScalQ q, const hkVector4& s,
-                                  const hkVector4& mn, const hkVector4& mx, int n, const Se31d50_VecArr& p);
-    void hkaSplineCompressedAnimation_initialize(const Se31d50_Raw& raw, const Se31d50_PerTrack& trackParams,
-                      const Se31d50_AnimParams& animationParams);
-    static hkVector4 Runtime_ProcessEntries_00e31410(const Se31d50_VecArr& d);
-    static hkVector4 hkArrayBase_ProcessEntries_00e31470(const Se31d50_VecArr& d);
-    static hkVector4 hkArrayBase_ProcessEntries_00e314c0(const Se31d50_VecArr& d);
+    void AppendScaledValues(int n, int p, const hkaSplineCompressedAnimation_FltArr& U);
+    void WriteRotationTrack(unsigned char mask, hkaSplineCompressedAnimation_RotQ q, const hkVector4& s, int n, const hkaSplineCompressedAnimation_VecArr& p);
+    void WriteCompressedAnimation(unsigned char mask, hkaSplineCompressedAnimation_ScalQ q, const hkVector4& s,
+                                  const hkVector4& mn, const hkVector4& mx, int n, const hkaSplineCompressedAnimation_VecArr& p);
+    void hkaSplineCompressedAnimation_initialize(const hkaSplineCompressedAnimation_Raw& raw, const hkaSplineCompressedAnimation_PerTrack& trackParams,
+                      const hkaSplineCompressedAnimation_AnimParams& animationParams);
+    static hkVector4 ComputeAverageVector(const hkaSplineCompressedAnimation_VecArr& d);
+    static hkVector4 ComputeArrayMinimum(const hkaSplineCompressedAnimation_VecArr& d);
+    static hkVector4 ComputeArrayMaximum(const hkaSplineCompressedAnimation_VecArr& d);
     static unsigned char hkaSplineCompressedAnimation_isStatic(const hkVector4& mean, const hkVector4& minp, const hkVector4& maxp,
                                       float tol, const hkVector4& I);
-    static unsigned char PackBitFields(Se31d50_ScalQ t, Se31d50_RotQ r, Se31d50_ScalQ s);
-    static unsigned char hkaSplineCompressedAnimation_packMaskAndQuantizationType(unsigned char mask, Se31d50_ScalQ floatQuatization);
-    static void hkaSplineCompressedAnimation_writeZeros(int n, Se31d50_ByteArr& data);
-    static void hkaSplineCompressedAnimation_writeAlign(int align, Se31d50_ByteArr& out);
-    static void FillInterpolatedValues(int n, Se31d50_FltArr& U, float a, float b);
-    static void hkVector4_ProcessEntries_00e310c0(const hkQsTransform* t, int numTracks, int numFrames, int first, int track, Se31d50_VecArr& a,
-                             Se31d50_VecArr& b, Se31d50_VecArr& c);
-    static void Object_ProcessEntries_00e31180(const float* f, int numTracks, int numFrames, int first, int track, Se31d50_VecArr& a);
+    static unsigned char PackBitFields(hkaSplineCompressedAnimation_ScalQ t, hkaSplineCompressedAnimation_RotQ r, hkaSplineCompressedAnimation_ScalQ s);
+    static unsigned char hkaSplineCompressedAnimation_packMaskAndQuantizationType(unsigned char mask, hkaSplineCompressedAnimation_ScalQ floatQuatization);
+    static void hkaSplineCompressedAnimation_writeZeros(int n, hkaSplineCompressedAnimation_ByteArr& data);
+    static void hkaSplineCompressedAnimation_writeAlign(int align, hkaSplineCompressedAnimation_ByteArr& out);
+    static void FillInterpolatedValues(int n, hkaSplineCompressedAnimation_FltArr& U, float a, float b);
+    static void SplitTransformTrack(const hkQsTransform* t, int numTracks, int numFrames, int first, int track, hkaSplineCompressedAnimation_VecArr& a,
+                             hkaSplineCompressedAnimation_VecArr& b, hkaSplineCompressedAnimation_VecArr& c);
+    static void LoadStridedScalarsAsVectors(const float* f, int numTracks, int numFrames, int first, int track, hkaSplineCompressedAnimation_VecArr& a);
 };
 
 extern "C" double __cdecl fabs(double);
 // src: GUESS 0x00e31410 (confidence: low)
-__declspec(noinline) hkVector4 Se31d50_Anim::Runtime_ProcessEntries_00e31410(const Se31d50_VecArr& data)
+__declspec(noinline) hkVector4 hkaSplineCompressedAnimation_Anim::ComputeAverageVector(const hkaSplineCompressedAnimation_VecArr& data)
 {
     hkVector4 mean;
     mean.setZero4();
@@ -451,7 +451,7 @@ __declspec(noinline) hkVector4 Se31d50_Anim::Runtime_ProcessEntries_00e31410(con
     return mean;
 }
 // src: GUESS 0x00e31470 (confidence: low)
-__declspec(noinline) hkVector4 Se31d50_Anim::hkArrayBase_ProcessEntries_00e31470(const Se31d50_VecArr& data)
+__declspec(noinline) hkVector4 hkaSplineCompressedAnimation_Anim::ComputeArrayMinimum(const hkaSplineCompressedAnimation_VecArr& data)
 {
     hkVector4 m = data[0];
     const int n = data.GetLogicalSize();
@@ -462,7 +462,7 @@ __declspec(noinline) hkVector4 Se31d50_Anim::hkArrayBase_ProcessEntries_00e31470
     return m;
 }
 // src: GUESS 0x00e314c0 (confidence: low)
-__declspec(noinline) hkVector4 Se31d50_Anim::hkArrayBase_ProcessEntries_00e314c0(const Se31d50_VecArr& data)
+__declspec(noinline) hkVector4 hkaSplineCompressedAnimation_Anim::ComputeArrayMaximum(const hkaSplineCompressedAnimation_VecArr& data)
 {
     hkVector4 m = data[0];
     const int n = data.GetLogicalSize();
@@ -473,7 +473,7 @@ __declspec(noinline) hkVector4 Se31d50_Anim::hkArrayBase_ProcessEntries_00e314c0
     return m;
 }
 // src: HAVOK_LIB 0x00e311f0
-__declspec(noinline) unsigned char Se31d50_Anim::hkaSplineCompressedAnimation_isStatic(const hkVector4& mean, const hkVector4& minp,
+__declspec(noinline) unsigned char hkaSplineCompressedAnimation_Anim::hkaSplineCompressedAnimation_isStatic(const hkVector4& mean, const hkVector4& minp,
                                                               const hkVector4& maxp, float tol,
                                                               const hkVector4& I)
 {
@@ -491,16 +491,16 @@ __declspec(noinline) unsigned char Se31d50_Anim::hkaSplineCompressedAnimation_is
     }
     return mask;
 }
-__declspec(noinline) unsigned char Se31d50_Anim::PackBitFields(Se31d50_ScalQ t, Se31d50_RotQ r, Se31d50_ScalQ s)
+__declspec(noinline) unsigned char hkaSplineCompressedAnimation_Anim::PackBitFields(hkaSplineCompressedAnimation_ScalQ t, hkaSplineCompressedAnimation_RotQ r, hkaSplineCompressedAnimation_ScalQ s)
 {
     return (unsigned char)(t | (r << 2) | (s << 6));
 }
 // src: HAVOK_LIB 0x00e30f40
-__declspec(noinline) unsigned char Se31d50_Anim::hkaSplineCompressedAnimation_packMaskAndQuantizationType(unsigned char mask, Se31d50_ScalQ floatQuatization)
+__declspec(noinline) unsigned char hkaSplineCompressedAnimation_Anim::hkaSplineCompressedAnimation_packMaskAndQuantizationType(unsigned char mask, hkaSplineCompressedAnimation_ScalQ floatQuatization)
 {
     return (unsigned char)(mask | (floatQuatization << 1));
 }
-__declspec(noinline) void Se31d50_Anim::FillInterpolatedValues(int n, Se31d50_FltArr& U, float a, float b)
+__declspec(noinline) void hkaSplineCompressedAnimation_Anim::FillInterpolatedValues(int n, hkaSplineCompressedAnimation_FltArr& U, float a, float b)
 {
     U[0] = a;
     U[n] = b;
@@ -510,8 +510,8 @@ __declspec(noinline) void Se31d50_Anim::FillInterpolatedValues(int n, Se31d50_Fl
     }
 }
 // src: GUESS 0x00e310c0 (confidence: low)
-__declspec(noinline) void Se31d50_Anim::hkVector4_ProcessEntries_00e310c0(const hkQsTransform* src, int numTracks, int numFrames, int first,
-                                                     int track, Se31d50_VecArr& a, Se31d50_VecArr& b, Se31d50_VecArr& c)
+__declspec(noinline) void hkaSplineCompressedAnimation_Anim::SplitTransformTrack(const hkQsTransform* src, int numTracks, int numFrames, int first,
+                                                     int track, hkaSplineCompressedAnimation_VecArr& a, hkaSplineCompressedAnimation_VecArr& b, hkaSplineCompressedAnimation_VecArr& c)
 {
     for (int i = 0; i < numFrames; i++)
     {
@@ -522,37 +522,37 @@ __declspec(noinline) void Se31d50_Anim::hkVector4_ProcessEntries_00e310c0(const 
     }
 }
 // src: GUESS 0x00e31180 (confidence: low)
-__declspec(noinline) void Se31d50_Anim::Object_ProcessEntries_00e31180(const float* f, int numTracks, int numFrames, int first, int track,
-                                                     Se31d50_VecArr& a)
+__declspec(noinline) void hkaSplineCompressedAnimation_Anim::LoadStridedScalarsAsVectors(const float* f, int numTracks, int numFrames, int first, int track,
+                                                     hkaSplineCompressedAnimation_VecArr& a)
 {
     for (int i = 0; i < numFrames; i++)
     {
         a[i].set(f[(i + first) * numTracks + track], 0.0f, 0.0f, 0.0f);
     }
 }
-__forceinline int Se31d50_max2(int x, int y)
+__forceinline int initialize_max2(int x, int y)
 {
     return x > y ? x : y;
 }
-__forceinline int Se31d50_min2(int x, int y)
+__forceinline int initialize_min2(int x, int y)
 {
     return x < y ? x : y;
 }
 
 // @fnv 0x00e31d50
-// src: XBOX_PDB 0x00e31d50
+// src: XBOX_RETAIL_PDB 0x00e31d50
 // pdb: hkaSplineCompressedAnimation::initialize | hkaSplineCompressedAnimationCtor.obj | retail, upstream name already matches, high
 // pdb params: raw, trackParams, animationParams
 // pdb locals: lastFrame, enableSampleSingleTracks, assertBuf, ostr, c, maskOffset, blockFrames, trackType, numTracks, numComponents, t, samplePoints, tolerance, sampleTimes, degree, I, maxp, minp, mean, controlPoints, knots, numKnots, numControlPoints, reportBuf
-void Se31d50_Anim::hkaSplineCompressedAnimation_initialize(const Se31d50_Raw& raw, const Se31d50_PerTrack& trackParams,
-                                const Se31d50_AnimParams& animationParams)
+void hkaSplineCompressedAnimation_Anim::hkaSplineCompressedAnimation_initialize(const hkaSplineCompressedAnimation_Raw& raw, const hkaSplineCompressedAnimation_PerTrack& trackParams,
+                                const hkaSplineCompressedAnimation_AnimParams& animationParams)
 {
     m_iEndian = 0;
-    m_type = Se31d50_SPLINE;
+    m_type = initialize_SPLINE;
     m_iMaxFramesPerBlock = animationParams.m_iMaxFramesPerBlock;
     hkBool enableSampleSingleTracks = animationParams.m_bEnableSampleSingleTracks;
     m_iFrameCount = raw.GetIntegerValue();
-    m_iBlockCount = Se31d50_max2(1, (m_iFrameCount + m_iMaxFramesPerBlock - 3) / (m_iMaxFramesPerBlock - 1));
+    m_iBlockCount = initialize_max2(1, (m_iFrameCount + m_iMaxFramesPerBlock - 3) / (m_iMaxFramesPerBlock - 1));
     m_fBlockDuration = m_fAnimationDuration / (m_iFrameCount - 1) * (m_iMaxFramesPerBlock - 1);
     m_fBlockInverseDuration = 1.0f / m_fBlockDuration;
     m_fPerFrameDuration = m_fAnimationDuration / (m_iFrameCount - 1);
@@ -561,7 +561,7 @@ void Se31d50_Anim::hkaSplineCompressedAnimation_initialize(const Se31d50_Raw& ra
     for (int i = 0; i < m_iBlockCount; i++)
     {
         m_kFirstUInt32Array.AddBack(m_kCompressedData.GetLogicalSize());
-        const int nf = Se31d50_min2(m_iMaxFramesPerBlock, m_iFrameCount - f);
+        const int nf = initialize_min2(m_iMaxFramesPerBlock, m_iFrameCount - f);
         const float blockDuration = m_fAnimationDuration / (m_iFrameCount - 1) * (nf - 1);
         int maskPos = m_kCompressedData.GetLogicalSize();
         hkaSplineCompressedAnimation_writeZeros(m_iMaskAndQuantizationSize, m_kCompressedData);
@@ -586,19 +586,19 @@ void Se31d50_Anim::hkaSplineCompressedAnimation_initialize(const Se31d50_Raw& ra
                         m_kFloatOffsets.AddBack(m_kCompressedData.GetLogicalSize() - m_kFirstUInt32Array[i]);
                     }
                 }
-                const Se31d50_TrackParams& params =
+                const hkaSplineCompressedAnimation_TrackParams& params =
                     trackParams.m_kTrackParams[(isFloat == 0) ? trackParams.m_kFirstIntArray[t]
                                                               : trackParams.m_kSecondIntArray[t]];
-                Se31d50_VecArr data[3];
-                Se31d50_VecArr* pData = data;
+                hkaSplineCompressedAnimation_VecArr data[3];
+                hkaSplineCompressedAnimation_VecArr* pData = data;
                 int n = 2;
                 do
                 {
                     pData->init();
                     ++pData;
                 } while (--n >= 0);
-                Se31d50_FltArr U[3];
-                Se31d50_FltArr* pU = U;
+                hkaSplineCompressedAnimation_FltArr U[3];
+                hkaSplineCompressedAnimation_FltArr* pU = U;
                 n = 2;
                 do
                 {
@@ -629,17 +629,17 @@ void Se31d50_Anim::hkaSplineCompressedAnimation_initialize(const Se31d50_Raw& ra
                 }
                 if (isFloat == 0)
                 {
-                    hkVector4_ProcessEntries_00e310c0(raw.m_kTransforms.begin(), m_iNumTransformTracks, nf, f, t, data[0], data[1], data[2]);
+                    SplitTransformTrack(raw.m_kTransforms.begin(), m_iNumTransformTracks, nf, f, t, data[0], data[1], data[2]);
                 }
                 else
                 {
-                    Object_ProcessEntries_00e31180(raw.m_kFloats.begin(), m_iNumberOfFloatTracks, nf, f, t, data[0]);
+                    LoadStridedScalarsAsVectors(raw.m_kFloats.begin(), m_iNumberOfFloatTracks, nf, f, t, data[0]);
                 }
                 for (int c = 0; c < numComponents; c++)
                 {
-                    hkVector4 mean = Runtime_ProcessEntries_00e31410(data[c]);
-                    hkVector4 minV = hkArrayBase_ProcessEntries_00e31470(data[c]);
-                    hkVector4 maxV = hkArrayBase_ProcessEntries_00e314c0(data[c]);
+                    hkVector4 mean = ComputeAverageVector(data[c]);
+                    hkVector4 minV = ComputeArrayMinimum(data[c]);
+                    hkVector4 maxV = ComputeArrayMaximum(data[c]);
                     if (c == 1)
                     {
                         mean.normalize4();
@@ -670,8 +670,8 @@ void Se31d50_Anim::hkaSplineCompressedAnimation_initialize(const Se31d50_Raw& ra
                         m_kCompressedData[maskPos] = hkaSplineCompressedAnimation_packMaskAndQuantizationType(mask, params.m_eFloatQuantizationType);
                         maskPos++;
                     }
-                    Se31d50_VecArr controlPoints(nf * 3);
-                    Se31d50_FltArr knots(nf * 3 + 2);
+                    hkaSplineCompressedAnimation_VecArr controlPoints(nf * 3);
+                    hkaSplineCompressedAnimation_FltArr knots(nf * 3 + 2);
                     if (mask & 0xf0)
                     {
                         int numKnots;
@@ -693,21 +693,21 @@ void Se31d50_Anim::hkaSplineCompressedAnimation_initialize(const Se31d50_Raw& ra
                     }
                     if (c == 1)
                     {
-                        ProcessEntries_00e319e0(mask, params.m_eRotationQuantizationType, mean, controlPoints.GetLogicalSize() - 1,
+                        WriteRotationTrack(mask, params.m_eRotationQuantizationType, mean, controlPoints.GetLogicalSize() - 1,
                                      controlPoints);
                     }
                     else
                     {
                         if (mask & 0xf0)
                         {
-                            minV = hkArrayBase_ProcessEntries_00e31470(controlPoints);
-                            maxV = hkArrayBase_ProcessEntries_00e314c0(controlPoints);
+                            minV = ComputeArrayMinimum(controlPoints);
+                            maxV = ComputeArrayMaximum(controlPoints);
                         }
                         WriteCompressedAnimation(mask,
                                                  (isFloat == 0)
-                                                     ? (Se31d50_ScalQ)((c == 0) ? params.m_eTranslationQuantizationType
+                                                     ? (hkaSplineCompressedAnimation_ScalQ)((c == 0) ? params.m_eTranslationQuantizationType
                                                                                 : params.m_eScaleQuantizationType)
-                                                     : (Se31d50_ScalQ)params.m_eFloatQuantizationType,
+                                                     : (hkaSplineCompressedAnimation_ScalQ)params.m_eFloatQuantizationType,
                                                  mean, minV, maxV, controlPoints.GetLogicalSize() - 1, controlPoints);
                     }
                     hkaSplineCompressedAnimation_writeAlign(4, m_kCompressedData);
@@ -717,36 +717,36 @@ void Se31d50_Anim::hkaSplineCompressedAnimation_initialize(const Se31d50_Raw& ra
         f += nf - 1;
         hkaSplineCompressedAnimation_writeAlign(16, m_kCompressedData);
     }
-    DAT_01268360->beginSection(0x36118e94, str_010eb4c8);
+    s_instance_01268360->beginSection(0x36118e94, str_Compression);
     {
         char reportBuf[512];
-        Se31d50_ErrStream ostr(reportBuf, sizeof(reportBuf));
-        ostr.ProcessAndReturnValue_00cc01c0(str_010eb4b4).WriteInt(m_iBlockCount);
-        DAT_01268360->message(0, -1, reportBuf, str_010eb470, 366);
+        hkErrStream_ErrStream ostr(reportBuf, sizeof(reportBuf));
+        ostr.Append(str_NumberOfBlocks).WriteInt(m_iBlockCount);
+        s_instance_01268360->message(0, -1, reportBuf, str_AnimationSplineCompressed, 366);
     }
     {
         char reportBuf[512];
-        Se31d50_ErrStream ostr(reportBuf, sizeof(reportBuf));
-        ostr.ProcessAndReturnValue_00cc01c0(str_010eb444).WriteInt(GetValueAt2C()).ProcessAndReturnValue_00cc01c0(str_010eb468);
-        DAT_01268360->message(0, -1, reportBuf, str_010eb470, 367);
+        hkErrStream_ErrStream ostr(reportBuf, sizeof(reportBuf));
+        ostr.Append(str_SizeOfLargestBlockPS3SPU).WriteInt(GetValueAt2C()).Append(str_Bytes);
+        s_instance_01268360->message(0, -1, reportBuf, str_AnimationSplineCompressed, 367);
     }
     const unsigned int originalSize =
         raw.m_kTransforms.GetLogicalSize() * sizeof(float) * 16 + raw.m_kFloats.GetLogicalSize() * sizeof(float);
     {
         char reportBuf[512];
-        Se31d50_ErrStream ostr(reportBuf, sizeof(reportBuf));
-        ostr.ProcessAndReturnValue_00cc01c0(str_010eb418)
-            .EvaluateValue_00cc02d0(originalSize)
-            .ProcessAndReturnValue_00cc01c0(str_010eb428)
+        hkErrStream_ErrStream ostr(reportBuf, sizeof(reportBuf));
+        ostr.Append(str_OriginalSize)
+            .AppendFormattedInteger(originalSize)
+            .Append(str_BytesCompressedSize)
             .WriteInt(getSizeInBytes())
-            .ProcessAndReturnValue_00cc01c0(str_010eb468);
-        DAT_01268360->message(0, -1, reportBuf, str_010eb470, 372);
+            .Append(str_Bytes);
+        s_instance_01268360->message(0, -1, reportBuf, str_AnimationSplineCompressed, 372);
     }
     {
         char reportBuf[512];
-        Se31d50_ErrStream ostr(reportBuf, sizeof(reportBuf));
-        ostr.ProcessAndReturnValue_00cc01c0(str_010eb400).WriteFloat((float)originalSize / getSizeInBytes()).ProcessAndReturnValue_00cc01c0(str_010eb414);
-        DAT_01268360->message(0, -1, reportBuf, str_010eb470, 373);
+        hkErrStream_ErrStream ostr(reportBuf, sizeof(reportBuf));
+        ostr.Append(str_CompressionRatio).WriteFloat((float)originalSize / getSizeInBytes()).Append(str_1);
+        s_instance_01268360->message(0, -1, reportBuf, str_AnimationSplineCompressed, 373);
     }
-    DAT_01268360->endSection();
+    s_instance_01268360->endSection();
 }

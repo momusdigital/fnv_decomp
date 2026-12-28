@@ -4,30 +4,31 @@
 
 #include "../../../../../../../include/hkVector4.h"
 
-struct FUN_00d2dbe0;
+struct hkpCdPointCollector;
 struct Callback
 {
     virtual void Reserved0();
     virtual void Reserved1();
-    virtual void Run(FUN_00d2dbe0*, int);
+    virtual void Run(hkpCdPointCollector*, int);
 };
 struct Result
 {
     int unk00[4];
     Callback* callback;
 };
-struct FUN_00d2dbe0
+struct hkpCdPointCollector
 {
     int unk00[3];
     Result* result;
     Result* hkMemoryRouter_getInstance();
     virtual void Virtual0();
-    FUN_00d2dbe0(unsigned int flags);
+    hkpCdPointCollector(unsigned int flags);
 };
-// If bit 0 of flags is set, obtains a Result via FUN_00c85750 and invokes its callback's Run with this and 8.
+// If bit 0 of flags is set, obtains a Result via hkMemoryRouter_getInstance and invokes its callback's Run with this and 8.
 // @fnv 0x00d2dbe0
+// src: EXE 0x00d2dbe0
 // pdb: hkpSymmetricAgentFlipCollector::`scalar deleting destructor' | hkpMoppBvTreeStreamAgent.obj | debug, vtable slot, medium
-FUN_00d2dbe0::FUN_00d2dbe0(unsigned int flags)
+hkpCdPointCollector::hkpCdPointCollector(unsigned int flags)
 {
     if (flags & 1)
     {
@@ -51,6 +52,7 @@ struct Wrapper
 };
 // Calls inner->Invoke with the two arguments swapped, then copies inner->state into this wrapper's state and returns it.
 // @fnv 0x00da7150
+// src: XBOX_RETAIL_PDB 0x00da7150
 // pdb: hkpSymmetricAgentFlipBodyCollector::addCdBodyPair | hkpSymmetricAgentLinearCast.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB
 unsigned char Wrapper::ForwardAndSyncState(void* bodyA, void* bodyB)
@@ -60,7 +62,7 @@ unsigned char Wrapper::ForwardAndSyncState(void* bodyA, void* bodyB)
 }
 
 #include <xmmintrin.h>
-extern const __m128 DAT_010c4c00;
+extern const __m128 negateMask_010c4c00;
 
 __forceinline __m128& hkVector4::q()
 {
@@ -85,45 +87,46 @@ __forceinline void hkVector4::setAddMul4(const hkVector4& a, const hkVector4& b,
 
 __forceinline void hkVector4::setNeg3(const hkVector4& vector)
 {
-    m_vComponents = _mm_xor_ps(vector.m_vComponents, DAT_010c4c00);
+    m_vComponents = _mm_xor_ps(vector.m_vComponents, negateMask_010c4c00);
 }
 
-struct S_00da7070_CdPoint
+struct hkpSymmetricAgentFlipCollector_CdPoint
 {
     hkVector4 m_vContactPosition;
     hkVector4 m_vSeparatingNormal;
     const void* m_pBodyA;
     const void* m_pBodyB;
 };
-struct S_00da7070_Collector
+struct hkpSymmetricAgentFlipCollector_Collector
 {
-    virtual ~S_00da7070_Collector();
-    virtual void AddCdPoint(const S_00da7070_CdPoint& p);
+    virtual ~hkpSymmetricAgentFlipCollector_Collector();
+    virtual void AddCdPoint(const hkpSymmetricAgentFlipCollector_CdPoint& p);
     float m_fEarlyOutDistance;
 };
-struct S_00da7070 : S_00da7070_Collector
+struct hkpSymmetricAgentFlipCollector : hkpSymmetricAgentFlipCollector_Collector
 {
-    S_00da7070_Collector* m_childCollector;
-    void AddFlippedCdPoint(const S_00da7070_CdPoint& point);
+    hkpSymmetricAgentFlipCollector_Collector* m_childCollector;
+    void AddFlippedCdPoint(const hkpSymmetricAgentFlipCollector_CdPoint& point);
 };
 // Creates a flipped contact point by negating the separating normal, swapping bodies, and projecting the position, then adds it to the child collector.
 // @fnv 0x00da7070
+// src: XBOX_RETAIL_PDB 0x00da7070
 // pdb: hkpSymmetricAgentFlipCollector::addCdPoint | hkpSymmetricAgentLinearCast.obj | retail, vtable slot, high
 // pdb params: point
 // pdb locals: p
-void S_00da7070::AddFlippedCdPoint(const S_00da7070_CdPoint& point)
+void hkpSymmetricAgentFlipCollector::AddFlippedCdPoint(const hkpSymmetricAgentFlipCollector_CdPoint& point)
 {
-    __declspec(align(16)) S_00da7070_CdPoint flipped;
+    __declspec(align(16)) hkpSymmetricAgentFlipCollector_CdPoint flipped;
     __m128 d = _mm_shuffle_ps(point.m_vSeparatingNormal.q(), point.m_vSeparatingNormal.q(), 0xff);
     flipped.m_vContactPosition.q() = _mm_add_ps(point.m_vContactPosition.q(), _mm_mul_ps(point.m_vSeparatingNormal.q(), d));
     flipped.m_pBodyA = point.m_pBodyB;
     flipped.m_pBodyB = point.m_pBodyA;
-    flipped.m_vSeparatingNormal.q() = _mm_xor_ps(point.m_vSeparatingNormal.q(), DAT_010c4c00);
+    flipped.m_vSeparatingNormal.q() = _mm_xor_ps(point.m_vSeparatingNormal.q(), negateMask_010c4c00);
     m_childCollector->AddCdPoint(flipped);
     m_fEarlyOutDistance = m_childCollector->m_fEarlyOutDistance;
 }
 
-namespace fnv_00da70e0 {
+namespace fnv_addCdPoint {
 struct VecDispatch
 {
     virtual void v00();
@@ -160,7 +163,7 @@ struct VecHolder
 
 // Builds a packet with arg.m_00 + m_10 * arg.m_10's w and arg.m_10 negated, dispatches it via m_20, and copies m_20->m_04 to m_04.
 // @fnv 0x00da70e0
-// src: XBOX_PDB 0x00da70e0
+// src: XBOX_RETAIL_PDB 0x00da70e0
 // pdb: hkpSymmetricAgentFlipCastCollector::addCdPoint | hkpSymmetricAgentLinearCast.obj | retail, upstream name already matches, high
 // pdb params: point
 // pdb locals: p
@@ -174,4 +177,4 @@ void VecHolder::hkpSymmetricAgentFlipCastCollector_addCdPoint(const VecArg& poin
     m_20->Dispatch(&p);
     m_04 = m_20->m_04;
 }
-}  // namespace fnv_00da70e0
+}  // namespace fnv_addCdPoint

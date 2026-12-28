@@ -20,7 +20,7 @@ public:
     bool IsCausingDamage();
     double GetDamageAmount();
     void UpdateHitEffect(bool abDamaging);
-    int FUN_0055b980();
+    int GetText_0055b980();
 
     float fGlowEffect; // src: XBOX_RETAIL_PDB +0x48 (old: fValue)
     bool bHitEffectApplied; // src: XBOX_RETAIL_PDB +0x4c (old: bFlag4C)

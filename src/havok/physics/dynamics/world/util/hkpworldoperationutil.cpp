@@ -23,14 +23,14 @@ template <class T> __forceinline T* hkMemoryAllocator::_bufAlloc(int& reqNumInOu
     return p;
 }
 
-struct FUN_00cb7460_class
+struct hkpAgentNnTrack_getSectorSize_Class
 {
     int __thiscall hkpAgentNnTrack_getSectorSize(int value);
 };
 
 // @fnv 0x00cb7460
 // src: HAVOK_LIB 0x00cb7460
-int __thiscall FUN_00cb7460_class::hkpAgentNnTrack_getSectorSize(int value)
+int __thiscall hkpAgentNnTrack_getSectorSize_Class::hkpAgentNnTrack_getSectorSize(int value)
 {
     if (value + 1 == *(int*)((char*)this + 8))
         return *(int*)this;
@@ -53,7 +53,7 @@ void ClearSlotReference(int* thisPtr, int* p)
 void hkpWorldConstraintUtil_addConstraint(int first, int second);
 void hkpWorldCallbackUtil_fireConstraintAdded(int first, int constraint);
 // @fnv 0x00cb3c80
-// src: HAVOK_LIB 0x00cb3c80
+// src: XBOX_RETAIL_PDB 0x00cb3c80
 // pdb: hkpWorldOperationUtil::addConstraintToCriticalLockedIsland | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, constraint
 // pdb locals: assertBuf, ostr
@@ -67,7 +67,7 @@ void __cdecl hkpWorldConstraintUtil_addConstraint(hkpWorld* object, int* value);
 void __cdecl hkpWorldCallbackUtil_fireConstraintAdded(hkpWorld* object, int* constraint);
 
 // @fnv 0x00cb3ca0
-// src: HAVOK_LIB 0x00cb3ca0
+// src: XBOX_RETAIL_PDB 0x00cb3ca0
 // pdb: hkpWorldOperationUtil::addConstraintImmediately | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, constraint, fireCallbacks
 // pdb locals: assertBuf, ostr
@@ -84,11 +84,11 @@ int* __cdecl hkpWorldOperationUtil_addConstraintImmediately(hkpWorld* object, in
     {
         if (object->m_pendingOperationsCount != 0)
         {
-            object->FUN_00c91120();
+            object->ExecutePendingOperations_Class();
         }
         if (object->m_pendingOperationQueueCount == 1 && object->m_pendingBodyOperationsCount != 0)
         {
-            object->UpdateFields_00c91140();
+            object->ExecutePendingOperationQueues_00c91140();
         }
     }
     return constraint;
@@ -145,7 +145,7 @@ void __cdecl hkpWorldCallbackUtil_fireConstraintRemoved(hkpWorld* world, hkpCons
 void __cdecl hkpWorldConstraintUtil_removeConstraint(hkpConstraintInstance* entity);
 
 // @fnv 0x00cb3dd0
-// src: HAVOK_LIB 0x00cb3dd0
+// src: XBOX_RETAIL_PDB 0x00cb3dd0
 // pdb: hkpWorldOperationUtil::removeConstraintImmediately | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, constraint, fireCallbacks
 // pdb locals: assertBuf, ostr
@@ -167,15 +167,15 @@ void __cdecl hkpWorldOperationUtil_removeConstraintImmediately(hkpWorld* world, 
     world->unlockCriticalOperations();
 }
 
-// The shared island header does not yet declare FUN_00d070b0().
-struct FUN_00d070b0_class
+// The shared island header does not yet declare DoNothingForSimulationIsland().
+struct DoNothingForSimulationIsland_Class
 {
     void nullsub_30();
 };
 
-// Calls FUN_00d070b0 on every object in firstObjects and secondObjects in reverse order, then on finalObject.
+// Calls DoNothingForSimulationIsland on every object in firstObjects and secondObjects in reverse order, then on finalObject.
 // @fnv 0x00cb3e90
-// src: HAVOK_LIB 0x00cb3e90
+// src: XBOX_RETAIL_PDB 0x00cb3e90
 // pdb: hkpWorldOperationUtil::validateWorld | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world
 void __cdecl hkpWorldOperationUtil_validateWorld(hkpWorld* apCleanupList)
@@ -183,16 +183,16 @@ void __cdecl hkpWorldOperationUtil_validateWorld(hkpWorld* apCleanupList)
     int i = apCleanupList->m_activeSimulationIslands.m_iElementCount - 1;
     while (i >= 0)
     {
-        static_cast<FUN_00d070b0_class*>(apCleanupList->m_activeSimulationIslands.m_data[i])->nullsub_30();
+        static_cast<DoNothingForSimulationIsland_Class*>(apCleanupList->m_activeSimulationIslands.m_data[i])->nullsub_30();
         --i;
     }
     i = apCleanupList->m_inactiveSimulationIslands.m_iElementCount - 1;
     while (i >= 0)
     {
-        static_cast<FUN_00d070b0_class*>(apCleanupList->m_inactiveSimulationIslands.m_data[i])->nullsub_30();
+        static_cast<DoNothingForSimulationIsland_Class*>(apCleanupList->m_inactiveSimulationIslands.m_data[i])->nullsub_30();
         --i;
     }
-    static_cast<FUN_00d070b0_class*>(apCleanupList->m_fixedIsland)->nullsub_30();
+    static_cast<DoNothingForSimulationIsland_Class*>(apCleanupList->m_fixedIsland)->nullsub_30();
 }
 
 struct Obj;
@@ -221,7 +221,7 @@ __declspec(nothrow) void __cdecl RemoveListItem(hkpWorld* o, Agent* a);
 
 // Clears o->m_8, calls the agent's RemoveItem, and if the agent's m_20 is not 0xffff, m_4c is 0 and ctx->m_c8 is set, calls RemoveListItem and v0(1).
 // @fnv 0x00cb4740
-// src: HAVOK_LIB 0x00cb4740
+// src: XBOX_RETAIL_PDB 0x00cb4740
 // pdb: hkpWorldOperationUtil::removeEntitySI | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, entity
 void __cdecl hkpWorldOperationUtil_removeEntitySI(hkpWorld* ctx, Obj* entity)
@@ -237,7 +237,7 @@ void __cdecl hkpWorldOperationUtil_removeEntitySI(hkpWorld* ctx, Obj* entity)
 }
 
 
-struct S_00cb5d00_Stack
+struct hkpWorldOperationUtil_Stack
 {
     char* m_next;
     int unk04;
@@ -254,12 +254,12 @@ struct S_00cb5d00_Stack
         m_next = (char*)p;
     }
 };
-struct S_00cb5d00_Router
+struct removePhantomBP_Router
 {
-    S_00cb5d00_Stack m_aiEntries;
+    hkpWorldOperationUtil_Stack m_aiEntries;
     hkMemoryAllocator* m_pStreamAllocator;
-    static S_00cb5d00_Router& hkMemoryRouter_getInstance() throw();
-    S_00cb5d00_Stack& stack() throw()
+    static removePhantomBP_Router& hkMemoryRouter_getInstance() throw();
+    hkpWorldOperationUtil_Stack& stack() throw()
     {
         return m_aiEntries;
     }
@@ -268,25 +268,25 @@ struct S_00cb5d00_Router
         return *m_pStreamAllocator;
     }
 };
-struct S_00cb5d00_Elem
+struct removePhantomBP_Elem
 {
     int unk00;
     int unk04;
 };
 template <class T>
-static __forceinline void S_00cb5d00_Array_destroy(hkArrayBase<T>& self) throw();
+static __forceinline void removePhantomBP_Array_destroy(hkArrayBase<T>& self) throw();
 
 template <class T>
-static __forceinline void S_00cb5d00_Array__clearAndDeallocate(hkArrayBase<T>& self, hkMemoryAllocator& alloc) throw();
+static __forceinline void removePhantomBP_Array__clearAndDeallocate(hkArrayBase<T>& self, hkMemoryAllocator& alloc) throw();
 
 template <class T>
-static __forceinline void S_00cb5d00_Array_destroy(hkArrayBase<T>& self) throw()
+static __forceinline void removePhantomBP_Array_destroy(hkArrayBase<T>& self) throw()
 {
-        S_00cb5d00_Array__clearAndDeallocate(self, *S_00cb5d00_Router::hkMemoryRouter_getInstance().m_pStreamAllocator);
+        removePhantomBP_Array__clearAndDeallocate(self, *removePhantomBP_Router::hkMemoryRouter_getInstance().m_pStreamAllocator);
     }
 
 template <class T>
-static __forceinline void S_00cb5d00_Array__clearAndDeallocate(hkArrayBase<T>& self, hkMemoryAllocator& alloc) throw()
+static __forceinline void removePhantomBP_Array__clearAndDeallocate(hkArrayBase<T>& self, hkMemoryAllocator& alloc) throw()
 {
         self.m_iElementCount = 0;
         if ((self.m_iCapacityState & 0x80000000) == 0)
@@ -295,29 +295,29 @@ static __forceinline void S_00cb5d00_Array__clearAndDeallocate(hkArrayBase<T>& s
         self.m_iCapacityState = 0x80000000;
     }
 
-struct S_00cb5d00_ArrayPolicy
+struct hkpWorldOperationUtil_ArrayPolicy
 {
     template <class T>
-    static __forceinline void destroy(hkArrayBase<T>& self) { S_00cb5d00_Array_destroy(self); }
+    static __forceinline void destroy(hkArrayBase<T>& self) { removePhantomBP_Array_destroy(self); }
 };
-template <class T> struct S_00cb5d00_LocalArray : hkArray<T, S_00cb5d00_ArrayPolicy>
+template <class T> struct hkpWorldOperationUtil_LocalArray : hkArray<T, hkpWorldOperationUtil_ArrayPolicy>
 {
     T* m_pStackAllocation;
-    __forceinline S_00cb5d00_LocalArray(int capacity) throw()
+    __forceinline hkpWorldOperationUtil_LocalArray(int capacity) throw()
     {
-        this->m_data = (T*)S_00cb5d00_Router::hkMemoryRouter_getInstance().stack().allocateStack(capacity * sizeof(T));
+        this->m_data = (T*)removePhantomBP_Router::hkMemoryRouter_getInstance().stack().allocateStack(capacity * sizeof(T));
         this->m_iCapacityState = capacity | 0x80000000;
         m_pStackAllocation = this->m_data;
     }
-    __forceinline ~S_00cb5d00_LocalArray() throw()
+    __forceinline ~hkpWorldOperationUtil_LocalArray() throw()
     {
         T* mem = m_pStackAllocation;
         if (mem == this->m_data)
             this->m_iElementCount = 0;
-        S_00cb5d00_Router::hkMemoryRouter_getInstance().stack().deallocateStack(mem);
+        removePhantomBP_Router::hkMemoryRouter_getInstance().stack().deallocateStack(mem);
     }
 };
-struct S_00cb5d00_Source
+struct hkpWorldOperationUtil_Source
 {
     virtual void unk00();
     virtual void unk04();
@@ -326,18 +326,18 @@ struct S_00cb5d00_Source
     virtual void unk10();
     virtual void unk14();
     virtual void unk18();
-    virtual void unk1C(void* key, hkArray<S_00cb5d00_Elem, S_00cb5d00_ArrayPolicy>* out);
-    void query(void* key, hkArray<S_00cb5d00_Elem, S_00cb5d00_ArrayPolicy>* out) throw()
+    virtual void unk1C(void* key, hkArray<removePhantomBP_Elem, hkpWorldOperationUtil_ArrayPolicy>* out);
+    void query(void* key, hkArray<removePhantomBP_Elem, hkpWorldOperationUtil_ArrayPolicy>* out) throw()
     {
         unk1C(key, out);
     }
 };
-struct S_00cb5d00_Sink
+struct hkpTypedBroadPhaseDispatcher_Sink
 {
-    void DispatchPairs(S_00cb5d00_Elem* deletedPairs, int numDeletedPairs) throw();
+    void DispatchPairs(removePhantomBP_Elem* deletedPairs, int numDeletedPairs) throw();
 };
 
-struct S_00cb5d00_Query
+struct hkpWorldOperationUtil_Query
 {
     int unk00;
     int unk04;
@@ -351,23 +351,23 @@ struct S_00cb5d00_Query
     int unk24;
 };
 // @fnv 0x00cb5d00
-// src: HAVOK_LIB 0x00cb5d00
+// src: XBOX_RETAIL_PDB 0x00cb5d00
 // pdb: hkpWorldOperationUtil::removePhantomBP | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, phantom
 // pdb locals: removedPairs
-void hkpWorldOperationUtil_removePhantomBP(hkpWorld* owner, S_00cb5d00_Query* phantom)
+void hkpWorldOperationUtil_removePhantomBP(hkpWorld* owner, hkpWorldOperationUtil_Query* phantom)
 {
-    S_00cb5d00_LocalArray<S_00cb5d00_Elem> results(owner->m_broadPhaseQuerySize);
-    static_cast<S_00cb5d00_Source*>(owner->m_broadPhase)->query(&phantom->unk24, &results);
+    hkpWorldOperationUtil_LocalArray<removePhantomBP_Elem> results(owner->m_broadPhaseQuerySize);
+    static_cast<hkpWorldOperationUtil_Source*>(owner->m_broadPhase)->query(&phantom->unk24, &results);
     if (results.m_iElementCount != 0)
-        static_cast<S_00cb5d00_Sink*>(owner->m_broadPhaseDispatcher)->DispatchPairs(results.m_data, results.m_iElementCount);
+        static_cast<hkpTypedBroadPhaseDispatcher_Sink*>(owner->m_broadPhaseDispatcher)->DispatchPairs(results.m_data, results.m_iElementCount);
 }
 
 
 extern void __cdecl PropagateStateToChildren(hkpWorld*, int*);
 // If object->enabled is set, walks object->items backwards and calls PropagateStateToChildren for each item whose byte at offset 0x25 has bits 0-1 set.
 // @fnv 0x00cb6f30
-// src: HAVOK_LIB 0x00cb6f30
+// src: XBOX_RETAIL_PDB 0x00cb6f30
 // pdb: hkpWorldOperationUtil::splitSimulationIslands | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world
 void __cdecl hkpWorldOperationUtil_splitSimulationIslands(hkpWorld* object)
@@ -410,6 +410,7 @@ struct Stats
 
 // If the holder has a box, updates maxv and the three sums from s, adds s[1..3] into the box fields, and raises maxv to the box's a.
 // @fnv 0x00cb74d0
+// src: XBOX_DEBUG_PDB 0x00cb74d0
 // pdb: hkpConstraintOwner::addConstraintInfo | hkpWorldOperationUtil.obj | debug, call graph, medium
 // pdb params: constraint, delta
 void Stats::AccumulateStats(Holder* apHolder, const int* aiStats)
@@ -436,19 +437,19 @@ void Stats::AccumulateStats(Holder* apHolder, const int* aiStats)
 }
 
 
-struct S_00dd7d00_Item;
+struct hkAlgorithm_Item;
 
-typedef hkBool(__cdecl* S_00dd7d00_Less)(S_00dd7d00_Item* a, S_00dd7d00_Item* b);
+typedef hkBool(__cdecl* quickSortRecursive_hkpSimulationIsland_hkBool___cdecl_hkpSimulationIsland_const_hkpSimulationIsland_const_Less)(hkAlgorithm_Item* a, hkAlgorithm_Item* b);
 
 // Sorts the range [d, h] of pArr in place with a Hoare-style quicksort using cmpLess, recursing on the left part and looping on the right.
 // @fnv 0x00dd7d00
-// src: XBOX_PDB 0x00dd7d00
+// src: XBOX_RETAIL_PDB 0x00dd7d00
 // pdb: hkAlgorithm::quickSortRecursive<hkpSimulationIsland *,hkBool (__cdecl*)(hkpSimulationIsland const *,hkpSimulationIsland const *)> | hkpWorldOperationUtil.obj | retail, call graph (shared callers), medium
 // pdb params: pArr, d, h, cmpLess
-void hkAlgorithm_quickSortRecursive_hkFreeList_Block_hkBool_cdecl_hkFreeList_Block_const_hkFreeList_Block_const(S_00dd7d00_Item** apItems, int aiLow, int aiHigh, S_00dd7d00_Less apfnLess)
+void hkAlgorithm_quickSortRecursive_hkFreeList_Block_hkBool_cdecl_hkFreeList_Block_const_hkFreeList_Block_const(hkAlgorithm_Item** apItems, int aiLow, int aiHigh, quickSortRecursive_hkpSimulationIsland_hkBool___cdecl_hkpSimulationIsland_const_hkpSimulationIsland_const_Less apfnLess)
 {
     int i, j;
-    __declspec(align(16)) S_00dd7d00_Item* pPivot;
+    __declspec(align(16)) hkAlgorithm_Item* pPivot;
 begin:
     i = aiHigh;
     j = aiLow;
@@ -463,7 +464,7 @@ begin:
         {
             if (i != j)
             {
-                S_00dd7d00_Item* pTemp = apItems[i];
+                hkAlgorithm_Item* pTemp = apItems[i];
                 apItems[i] = apItems[j];
                 apItems[j] = pTemp;
             }
@@ -480,7 +481,7 @@ begin:
     }
 }
 
-struct S_00c6aca0_Tls
+struct S__Router_Tls
 {
     int unk000;
     int unk004;
@@ -657,17 +658,17 @@ struct S_00c6aca0_Tls
     int unk2b0;
     int ctx;
 };
-__declspec(thread) S_00c6aca0_Tls DAT_tls;
+__declspec(thread) S__Router_Tls DAT_tls;
 
-struct S_00c6aca0_Ctx
+struct S__Router_Ctx
 {
     int saved;
-    __forceinline S_00c6aca0_Ctx(int c)
+    __forceinline S__Router_Ctx(int c)
     {
         saved = DAT_tls.ctx;
         DAT_tls.ctx = c;
     }
-    __forceinline ~S_00c6aca0_Ctx()
+    __forceinline ~S__Router_Ctx()
     {
         DAT_tls.ctx = saved;
     }
@@ -679,7 +680,7 @@ __forceinline void ReturnMemoryBlock(hkMemoryAllocator& allocator, void* p, int 
     allocator.bufFree(p, bytes);
 }
 
-struct S_00c6aca0_Router
+struct S__Router_Router
 {
     int unk00;
     int unk04;
@@ -691,15 +692,15 @@ struct S_00c6aca0_Router
         return *m10;
     }
 };
-S_00c6aca0_Router* hkMemoryRouter_getInstance() throw();
+S__Router_Router* hkMemoryRouter_getInstance() throw();
 
-struct S_00c6aca0_Item
+struct S__Router_Item
 {
-    virtual ~S_00c6aca0_Item();
+    virtual ~S__Router_Item();
 };
-struct S_00c6aca0_Arr4
+struct S__Router_Arr4
 {
-    S_00c6aca0_Item** m_data;
+    S__Router_Item** m_data;
     int m_iElementCount;
     int m_cap;
     __forceinline void _clearAndDeallocate(hkMemoryAllocator& h) throw()
@@ -714,12 +715,12 @@ struct S_00c6aca0_Arr4
         m_data = 0;
         m_cap = 0x80000000;
     }
-    __forceinline ~S_00c6aca0_Arr4() throw()
+    __forceinline ~S__Router_Arr4() throw()
     {
         _clearAndDeallocate(hkMemoryRouter_getInstance()->heap());
     }
 };
-struct S_00c6aca0_Arr8
+struct S__Router_Arr8
 {
     void* m_data;
     int m_iElementCount;
@@ -733,39 +734,39 @@ struct S_00c6aca0_Arr8
         m_data = 0;
         m_cap = 0x80000000;
     }
-    __forceinline ~S_00c6aca0_Arr8() throw()
+    __forceinline ~S__Router_Arr8() throw()
     {
         _clearAndDeallocate(hkMemoryRouter_getInstance()->heap());
     }
 };
 
-struct S_00c6aca0_Cont
+struct S__Router_Cont
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    ~S_00c6aca0_Cont();
+    ~S__Router_Cont();
     void DeleteListNodesAndReleaseOwner();
 };
 
-struct S_00c6aca0_Mm
+struct MemoryManager_Mm
 {
     void MemoryManager_Deallocate(int apMem);
 };
-extern S_00c6aca0_Mm DAT_011f6238;
-extern int DAT_012677a4;
+extern MemoryManager_Mm g_memoryManager_011f6238_2;
+extern int g_uiHavokWorldCount;
 
-struct S_00c6aca0_Ref
+struct hkReferencedObject_Ref
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
-struct S_00c6aca0_Base
+struct bhkSerializable_Base
 {
     int unk04;
     int unk08;
     int unk0c;
-    virtual ~S_00c6aca0_Base();
+    virtual ~bhkSerializable_Base();
     void bhkSerializable_Kill();
     virtual void vfn_04();
     virtual void vfn_08();
@@ -810,9 +811,14 @@ struct S_00c6aca0_Base
     }
 };
 
-struct FUN_00c6aca0 : S_00c6aca0_Base
+struct S__Router_Lock
 {
-    S_00c6aca0_Ref* unk10;
+    S__Router_Lock();
+    ~S__Router_Lock();
+};
+struct S__Router_Class : bhkSerializable_Base
+{
+    hkReferencedObject_Ref* unk10;
     int unk14;
     int unk18;
     int unk1c;
@@ -836,55 +842,68 @@ struct FUN_00c6aca0 : S_00c6aca0_Base
     int unk64;
     int unk68;
     int unk6c;
-    S_00c6aca0_Arr4 unk70;
-    S_00c6aca0_Arr8 unk7c;
+    S__Router_Arr4 unk70;
+    S__Router_Arr8 unk7c;
     int unk88;
     int unk8c;
-    S_00c6aca0_Cont unk90;
-    ~FUN_00c6aca0();
+    S__Router_Cont unk90;
+    ~S__Router_Class();
 };
 
 // @fnv 0x00c6aca0
 // pdb: bhkWorld::~bhkWorld | bhkWorld.obj | retail, object-file run extension, low
 // pdb locals: tempMemContext, I, pl
-FUN_00c6aca0::~FUN_00c6aca0()
+S__Router_Class::~S__Router_Class()
 {
-    S_00c6aca0_Ctx ctxOuter(0x10);
-    --DAT_012677a4;
+    S__Router_Ctx ctxOuter(0x10);
+    --g_uiHavokWorldCount;
     {
-        S_00c6aca0_Ctx inner(0x10);
+        S__Router_Ctx inner(0x10);
         if (unk10)
         {
             callVfn94();
-            unk10->FUN_00c905b0();
+            unk10->hkReferencedObject_removeReference();
             unk10 = 0;
+        }
+        // The compiler removes this branch. Its objects leave three states in the exception table.
+        if (0)
+        {
+            S__Router_Lock outer;
+            {
+                S__Router_Lock first;
+                callVfn94();
+            }
+            {
+                S__Router_Lock second;
+                callVfn94();
+            }
         }
     }
     callVfn94();
     bhkSerializable_Kill();
     {
         int p = unk2c;
-        DAT_011f6238.MemoryManager_Deallocate(p);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(p);
     }
     {
         int p = unk34;
-        DAT_011f6238.MemoryManager_Deallocate(p);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(p);
     }
     {
         int p = unk3c;
-        DAT_011f6238.MemoryManager_Deallocate(p);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(p);
     }
     {
         int p = unk44;
-        DAT_011f6238.MemoryManager_Deallocate(p);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(p);
     }
     {
         int p = unk4c;
-        DAT_011f6238.MemoryManager_Deallocate(p);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(p);
     }
     for (int i = 0; i < unk70.m_iElementCount; i++)
     {
-        S_00c6aca0_Item* p = unk70.m_data[i];
+        S__Router_Item* p = unk70.m_data[i];
         if (p)
             delete p;
     }
@@ -894,7 +913,7 @@ FUN_00c6aca0::~FUN_00c6aca0()
 
 // Returns false if b is null, true if a is null, otherwise compares a's inner unkD4 against b's inner unkD4.
 // @fnv 0x00cb3f90
-// src: HAVOK_LIB 0x00cb3f90
+// src: XBOX_DEBUG_PDB 0x00cb3f90
 // pdb: worldOperationUtil_less_hkSimulationIslandPtr | hkpWorldOperationUtil.obj | debug, upstream name already matches, high
 // pdb params: a, b
 hkBool worldOperationUtil_less_hkSimulationIslandPtr(hkpSimulationIsland* pObjA, hkpSimulationIsland* b)
@@ -906,7 +925,7 @@ hkBool worldOperationUtil_less_hkSimulationIslandPtr(hkpSimulationIsland* pObjA,
     return pObjA->entities.data[0]->m_uid < b->entities.data[0]->m_uid;
 }
 
-namespace fnv_00cb4000 {
+namespace fnv_RemoveListItem {
 
 void ClearSlotReference(int* thisPtr, int* p);
 
@@ -933,31 +952,31 @@ void RemoveListItem(hkpWorld* self, hkpSimulationIsland* volatile item)
     }
     ClearSlotReference((int*)self, (int*)pItem);
 }
-}  // namespace fnv_00cb4000
+}  // namespace fnv_RemoveListItem
 
-namespace fnv_00cb5420 {
-struct S_00cb5420_Heap;
-struct S_00cb5420_Router
+namespace fnv_markIslandInactive {
+struct hkpWorldOperationUtil_Heap;
+struct hkpWorldOperationUtil_Router
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    S_00cb5420_Heap* m_pStreamAllocator;
-    S_00cb5420_Heap& heap()
+    hkpWorldOperationUtil_Heap* m_pStreamAllocator;
+    hkpWorldOperationUtil_Heap& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-S_00cb5420_Router& __cdecl hkMemoryRouter_getInstance();
-void __cdecl ResizeAudioStream(S_00cb5420_Heap& mem, void* array, int sizeElem);
+hkpWorldOperationUtil_Router& __cdecl hkMemoryRouter_getInstance();
+void __cdecl ResizeAudioStream(hkpWorldOperationUtil_Heap& mem, void* array, int sizeElem);
 
 
 
 // Clears bits 0x0C in the item's flags; if the item's index is 0xFFFF, assigns it the container's item count and appends the item to the container's array.
 template<class T> __forceinline void appendDirtyIsland(hkArrayBase<T>& a,const T& t) {
- S_00cb5420_Heap& alloc=hkMemoryRouter_getInstance().heap();
+ hkpWorldOperationUtil_Heap& alloc=hkMemoryRouter_getInstance().heap();
  if(a.m_iElementCount==(a.m_iCapacityState&0x3fffffff)) ResizeAudioStream(alloc,&a,sizeof(T));
  T* p=a.m_data+a.m_iElementCount;for(int i=0;i<1;++i)p[i]=t;a.m_iElementCount++;
 }
@@ -974,10 +993,10 @@ void hkpWorldOperationUtil_markIslandInactive(hkpWorld* pContainer, hkpSimulatio
         appendDirtyIsland(reinterpret_cast<hkArrayBase<hkpSimulationIsland*>&>(pContainer->m_dirtySimulationIslands),island);
     }
 }
-}  // namespace fnv_00cb5420
+}  // namespace fnv_markIslandInactive
 
 struct ObjB;
-// The shared world header does not yet declare FUN_00c91160(void*).
+// The shared world header does not yet declare hkpWorld_queueOperation(void*).
 struct ObjA
 {
     int unk00;
@@ -1076,7 +1095,7 @@ struct ObjB
     int m_cc;
 };
 
-struct FUN_00cb5570_arg
+struct hkpWorldOperationUtil_arg
 {
     unsigned char tag;
     ObjB* owner;
@@ -1086,7 +1105,7 @@ struct FUN_00cb5570_arg
 void __cdecl hkpWorldOperationUtil_internalMergeTwoIslands(ObjA* a1, int islandA, int islandB);
 
 // @fnv 0x00cb5570
-// src: HAVOK_LIB 0x00cb5570
+// src: XBOX_RETAIL_PDB 0x00cb5570
 // pdb: hkpWorldOperationUtil::mergeIslands | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, entityA, entityB
 // pdb locals: op
@@ -1096,7 +1115,7 @@ void __cdecl hkpWorldOperationUtil_mergeIslands(ObjA* apObjA, ObjB* entityA, Obj
     int iOtherValue = entityB->m_cc;
     if (apObjA->m_94 != 0)
     {
-        FUN_00cb5570_arg arg;
+        hkpWorldOperationUtil_arg arg;
         arg.tag = 0xc;
         arg.owner = entityA;
         arg.other = entityB;
@@ -1106,14 +1125,14 @@ void __cdecl hkpWorldOperationUtil_mergeIslands(ObjA* apObjA, ObjB* entityA, Obj
     hkpWorldOperationUtil_internalMergeTwoIslands(apObjA, iOwnerValue, iOtherValue);
 }
 
-namespace fnv_00cb59f0 {
-struct S_00cb59f0_Elem
+namespace fnv_addEntityBP {
+struct hkpWorldOperationUtil_Elem
 {
     int unk00;
     int unk04;
 };
 
-struct S_00cb59f0_Xf
+struct hkpWorldOperationUtil_Xf
 {
     int unk00;
     int unk04;
@@ -1126,7 +1145,7 @@ struct S_00cb59f0_Xf
 };
 
 
-struct S_00cb59f0_Router
+struct addEntityBP_Router
 {
     char* stackCur;
     int unk04;
@@ -1135,29 +1154,29 @@ struct S_00cb59f0_Router
     hkMemoryAllocator* heap;
 };
 
-S_00cb59f0_Router* hkMemoryRouter_getInstance() throw();
+addEntityBP_Router* hkMemoryRouter_getInstance() throw();
 
-struct S_00cb59f0_Local
+struct hkpWorldOperationUtil_Local
 {
-    S_00cb59f0_Elem* m_data;
+    hkpWorldOperationUtil_Elem* m_data;
     int m_iElementCount;
     int m_cap;
-    S_00cb59f0_Elem* m_localMem;
-    __forceinline S_00cb59f0_Local(int n) throw()
+    hkpWorldOperationUtil_Elem* m_localMem;
+    __forceinline hkpWorldOperationUtil_Local(int n) throw()
     {
         m_data = 0;
         m_iElementCount = 0;
         m_cap = 0x80000000;
-        S_00cb59f0_Router* r = hkMemoryRouter_getInstance();
+        addEntityBP_Router* r = hkMemoryRouter_getInstance();
         char* p = r->stackCur;
         r->stackCur = p + ((n * 8 + 0x7f) & 0xffffff80);
-        m_data = (S_00cb59f0_Elem*)p;
+        m_data = (hkpWorldOperationUtil_Elem*)p;
         m_localMem = m_data;
         m_cap = n | 0x80000000;
     }
-    __forceinline ~S_00cb59f0_Local() throw()
+    __forceinline ~hkpWorldOperationUtil_Local() throw()
     {
-        S_00cb59f0_Elem* lm = m_localMem;
+        hkpWorldOperationUtil_Elem* lm = m_localMem;
         if (lm == m_data)
             m_iElementCount = 0;
         hkMemoryRouter_getInstance()->stackCur = (char*)lm;
@@ -1169,27 +1188,27 @@ struct S_00cb59f0_Local
     }
 };
 
-struct S_00cb59f0_Obj58
+struct hkpWorldOperationUtil_Obj58
 {
     virtual void vfn_00();
     virtual void vfn_04();
     virtual void vfn_08();
     virtual void vfn_0c();
     virtual void vfn_10();
-    virtual void vfn_14(int* a, S_00cb59f0_Xf* b, S_00cb59f0_Local* c) throw();
+    virtual void vfn_14(int* a, hkpWorldOperationUtil_Xf* b, hkpWorldOperationUtil_Local* c) throw();
 };
 
-struct S_00cb59f0_Obj64
+struct hkpTypedBroadPhaseDispatcher_Obj64
 {
-    void hkpTypedBroadPhaseDispatcher_addPairs(S_00cb59f0_Elem* newPairs, int numNewPairs, char* extra) throw();
+    void hkpTypedBroadPhaseDispatcher_addPairs(hkpWorldOperationUtil_Elem* newPairs, int numNewPairs, char* extra) throw();
 };
 
-struct S_00cb59f0_Ctx
+struct hkpWorldOperationUtil_Ctx
 {
     int unk00;
 };
 
-struct S_00cb59f0_Sub
+struct addEntityBP_Sub
 {
     int unk00;
     int unk04;
@@ -1199,41 +1218,41 @@ struct S_00cb59f0_Sub
     int unk14;
 };
 
-struct S_00cb59f0_B
+struct hkpWorldOperationUtil_B
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S_00cb59f0_Sub sub;
+    addEntityBP_Sub sub;
     int unk28;
     int unk2c;
-    S_00cb59f0_Xf unk30;
+    hkpWorldOperationUtil_Xf unk30;
 };
 
-void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(S_00cb59f0_Ctx* collisionInput, S_00cb59f0_B** entityBatch, int numEntities) throw();
+void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(hkpWorldOperationUtil_Ctx* collisionInput, hkpWorldOperationUtil_B** entityBatch, int numEntities) throw();
 
 // @fnv 0x00cb59f0
-// src: HAVOK_LIB 0x00cb59f0
+// src: XBOX_RETAIL_PDB 0x00cb59f0
 // pdb: hkpWorldOperationUtil::addEntityBP | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, entity
 // pdb locals: pairsOut, aabb32, assertBuf, ostr
-void __cdecl hkpWorldOperationUtil_addEntityBP(hkpWorld* a, S_00cb59f0_B* entity) throw()
+void __cdecl hkpWorldOperationUtil_addEntityBP(hkpWorld* a, hkpWorldOperationUtil_B* entity) throw()
 {
-    S_00cb59f0_Sub* sub = &entity->sub;
+    addEntityBP_Sub* sub = &entity->sub;
     if (sub->unk00 != 0)
     {
-        S_00cb59f0_Local arr(a->m_broadPhaseQuerySize);
-        hkpEntityAabbUtil_entityBatchRecalcAabb(static_cast<S_00cb59f0_Ctx*>(a->m_collisionInput), &entity, 1);
-        __declspec(align(16)) S_00cb59f0_Xf localXf = entity->unk30;
-        static_cast<S_00cb59f0_Obj58*>(a->m_broadPhase)->vfn_14(&sub->unk14, &localXf, &arr);
+        hkpWorldOperationUtil_Local arr(a->m_broadPhaseQuerySize);
+        hkpEntityAabbUtil_entityBatchRecalcAabb(static_cast<hkpWorldOperationUtil_Ctx*>(a->m_collisionInput), &entity, 1);
+        __declspec(align(16)) hkpWorldOperationUtil_Xf localXf = entity->unk30;
+        static_cast<hkpWorldOperationUtil_Obj58*>(a->m_broadPhase)->vfn_14(&sub->unk14, &localXf, &arr);
         if (arr.m_iElementCount > 0)
-            static_cast<S_00cb59f0_Obj64*>(a->m_broadPhaseDispatcher)->hkpTypedBroadPhaseDispatcher_addPairs(arr.m_data, arr.m_iElementCount, static_cast<char*>(a->m_collisionFilter) ? static_cast<char*>(a->m_collisionFilter) + 8 : 0);
+            static_cast<hkpTypedBroadPhaseDispatcher_Obj64*>(a->m_broadPhaseDispatcher)->hkpTypedBroadPhaseDispatcher_addPairs(arr.m_data, arr.m_iElementCount, static_cast<char*>(a->m_collisionFilter) ? static_cast<char*>(a->m_collisionFilter) + 8 : 0);
     }
 }
-}  // namespace fnv_00cb59f0
+}  // namespace fnv_addEntityBP
 
-namespace fnv_00cb5b10 {
+namespace fnv_addPhantomBP {
 // QueryEntityIntoBuffer candidate
 
 
@@ -1359,7 +1378,7 @@ void hkpWorldOperationUtil_addPhantomBP(hkpWorld* world, EntityRec* phantom)
         alloc->bufFree(fr.arr.m_pData, (fr.arr.m_uCapBits & 0x3fffffffu) * 8);
     }
 }
-}  // namespace fnv_00cb5b10
+}  // namespace fnv_addPhantomBP
 
 // Stand-in model for the objects the original touches.
 // The polymorphic target: vtable slots 0x10 / 0x1c / 0x20 are used.
@@ -1420,10 +1439,10 @@ struct Evt
 
 
 // The thread local accessor at 0xc85750.
-void* __cdecl tlsSlot_cb5c10();
+void* __cdecl removeEntityBP_00cb5c10();
 
 // @fnv 0x00cb5c10
-// src: HAVOK_LIB 0x00cb5c10
+// src: XBOX_RETAIL_PDB 0x00cb5c10
 // pdb: hkpWorldOperationUtil::removeEntityBP | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, entity
 // pdb locals: pairsOut
@@ -1448,7 +1467,7 @@ void __cdecl hkpWorldOperationUtil_removeEntityBP(hkpWorld* pOwner, Evt* entity)
     s.b = 0;
     s.c = 0x80000000;
 
-    TlsBlk* t = (TlsBlk*)tlsSlot_cb5c10();
+    TlsBlk* t = (TlsBlk*)removeEntityBP_00cb5c10();
     void* base = t->f0;
     t->f0 = (char*)base + ((count * 8 + 0x7f) & 0xffffff80u);
     s.a = base;
@@ -1466,9 +1485,9 @@ void __cdecl hkpWorldOperationUtil_removeEntityBP(hkpWorld* pOwner, Evt* entity)
     if (d == s.a)
         s.b = 0;
 
-    t = (TlsBlk*)tlsSlot_cb5c10();
+    t = (TlsBlk*)removeEntityBP_00cb5c10();
     t->f0 = d;
-    t = (TlsBlk*)tlsSlot_cb5c10();
+    t = (TlsBlk*)removeEntityBP_00cb5c10();
     // The flag is read through a volatile lvalue so that the load keeps its
     // place in front of the receiver load, exactly as the original does.
     int c = *(volatile int*)&s.c;
@@ -1478,10 +1497,10 @@ void __cdecl hkpWorldOperationUtil_removeEntityBP(hkpWorld* pOwner, Evt* entity)
         o->v10(s.a, (c & 0x3fffffff) * 8);
 }
 
-namespace fnv_00cb5f50 {
+namespace fnv_addActionsToEntitysIsland {
 
 
-struct S_00cb5f50_Router
+struct addActionsToEntitysIsland_Router
 {
     int unk00;
     int unk04;
@@ -1494,16 +1513,16 @@ struct S_00cb5f50_Router
     }
 };
 
-S_00cb5f50_Router* hkMemoryRouter_getInstance() throw();
+addActionsToEntitysIsland_Router* hkMemoryRouter_getInstance() throw();
 
 template <typename T>
-struct S_00cb5f50_Array
+struct hkpWorldOperationUtil_Array
 { // local form of hkArrayBase: 0x00cb5f50 needs local helper inlining and base lifetime behavior; the shared form changes extent from 263 to 264 bytes.
     T* m_data;
     int m_iElementCount;
     int m_iCapacityState;
 
-    ~S_00cb5f50_Array() throw()
+    ~hkpWorldOperationUtil_Array() throw()
     {
         _clearAndDeallocate(hkMemoryRouter_getInstance()->heap());
     }
@@ -1533,10 +1552,10 @@ struct S_00cb5f50_Array
     }
 };
 
-template <typename T, int N> struct S_00cb5f50_InplaceArray : S_00cb5f50_Array<T>
+template <typename T, int N> struct hkpWorldOperationUtil_InplaceArray : hkpWorldOperationUtil_Array<T>
 {
     T m_kStorage[N];
-    S_00cb5f50_InplaceArray() throw()
+    hkpWorldOperationUtil_InplaceArray() throw()
     {
         this->m_data = m_kStorage;
         this->m_iElementCount = 0;
@@ -1544,11 +1563,11 @@ template <typename T, int N> struct S_00cb5f50_InplaceArray : S_00cb5f50_Array<T
     }
 };
 
-struct S_00cb5f50_Island;
+struct hkpSimulationIsland_Island;
 
 
 // The shared island header does not yet declare AddItem(hkpAction*).
-struct S_00cb5f50_Island
+struct hkpSimulationIsland_Island
 {
     void AddItem(hkpAction* act) throw();
 };
@@ -1561,17 +1580,17 @@ void hkpWorldOperationUtil_mergeIslands(hkpWorld* world, hkpEntity* entityA, hkp
 // pdb params: world, entity, actionsToBeMoved
 // pdb locals: attachedEntities
 void __cdecl hkpWorldOperationUtil_addActionsToEntitysIsland(hkpWorld* world, hkpEntity* entity,
-                                      const S_00cb5f50_Array<hkpAction*>* actionsToBeMoved) throw()
+                                      const hkpWorldOperationUtil_Array<hkpAction*>* actionsToBeMoved) throw()
 {
-    S_00cb5f50_Island* island = reinterpret_cast<S_00cb5f50_Island*>(entity->m_simulationIsland);
-    S_00cb5f50_InplaceArray<hkpEntity*, 16> entities;
+    hkpSimulationIsland_Island* island = reinterpret_cast<hkpSimulationIsland_Island*>(entity->m_simulationIsland);
+    hkpWorldOperationUtil_InplaceArray<hkpEntity*, 16> entities;
     for (int i = 0; i < actionsToBeMoved->m_iElementCount; i++)
     {
         hkpAction* c = actionsToBeMoved->m_data[i];
         if (island != world->m_fixedIsland)
         {
             island->AddItem(c);
-            c->FUN_00c905b0();
+            c->hkReferencedObject_removeReference();
             entities.clear();
             c->GetEntities(reinterpret_cast<hkArray<hkpEntity*>&>(entities));
             for (int j = 0; j < entities.m_iElementCount; j++)
@@ -1584,14 +1603,14 @@ void __cdecl hkpWorldOperationUtil_addActionsToEntitysIsland(hkpWorld* world, hk
         }
         else
         {
-            static_cast<S_00cb5f50_Island*>(world->m_fixedIsland)->AddItem(c);
-            c->FUN_00c905b0();
+            static_cast<hkpSimulationIsland_Island*>(world->m_fixedIsland)->AddItem(c);
+            c->hkReferencedObject_removeReference();
         }
     }
 }
-}  // namespace fnv_00cb5f50
+}  // namespace fnv_addActionsToEntitysIsland
 
-struct FUN_00cb7480_node
+struct hkpConstraintOwner_subConstraintInfo_node
 {
     int unk00;
     int unk04;
@@ -1603,7 +1622,7 @@ struct FUN_00cb7480_node
     unsigned short m_18;
 };
 
-struct FUN_00cb7480_holder
+struct hkpConstraintOwner_subConstraintInfo_holder
 {
     int unk00;
     int unk04;
@@ -1617,10 +1636,10 @@ struct FUN_00cb7480_holder
     int unk24;
     int unk28;
     int unk2c;
-    FUN_00cb7480_node* m_30;
+    hkpConstraintOwner_subConstraintInfo_node* m_30;
 };
 
-struct FUN_00cb7480_delta
+struct hkpConstraintOwner_subConstraintInfo_delta
 {
     int unk00;
     int m_04;
@@ -1628,7 +1647,7 @@ struct FUN_00cb7480_delta
     int m_0c;
 };
 
-struct FUN_00cb7480_cls
+struct hkpConstraintOwner_subConstraintInfo_Class
 {
     int unk00;
     int unk04;
@@ -1637,7 +1656,7 @@ struct FUN_00cb7480_cls
     int m_10;
     int m_14;
 
-    void hkpConstraintOwner_subConstraintInfo(FUN_00cb7480_holder* a1, FUN_00cb7480_delta* a2);
+    void hkpConstraintOwner_subConstraintInfo(hkpConstraintOwner_subConstraintInfo_holder* a1, hkpConstraintOwner_subConstraintInfo_delta* a2);
 };
 
 // Subtracts the delta's m_04, m_08 and m_0c from m_0c, m_10 and m_14, and from the node's m_14, m_16 and m_18, when a1->m_30 is non-null.
@@ -1645,14 +1664,14 @@ struct FUN_00cb7480_cls
 // src: HAVOK_LIB 0x00cb7480
 // pdb: hkpEntity::getAction | hkpWorldOperationUtil.obj | debug, object-file run extension, low
 // pdb params: i
-void FUN_00cb7480_cls::hkpConstraintOwner_subConstraintInfo(FUN_00cb7480_holder* apHolder, FUN_00cb7480_delta* apDelta)
+void hkpConstraintOwner_subConstraintInfo_Class::hkpConstraintOwner_subConstraintInfo(hkpConstraintOwner_subConstraintInfo_holder* apHolder, hkpConstraintOwner_subConstraintInfo_delta* apDelta)
 {
     if (apHolder->m_30 != 0)
     {
         m_0c -= apDelta->m_04;
         m_10 -= apDelta->m_08;
         m_14 -= apDelta->m_0c;
-        FUN_00cb7480_node* n = apHolder->m_30;
+        hkpConstraintOwner_subConstraintInfo_node* n = apHolder->m_30;
         int dy = n->m_18 - apDelta->m_0c;
         int dx = n->m_14 - apDelta->m_04;
         n->m_16 -= (unsigned short)apDelta->m_08;
@@ -1662,7 +1681,7 @@ void FUN_00cb7480_cls::hkpConstraintOwner_subConstraintInfo(FUN_00cb7480_holder*
 }
 
 class BSAudio;
-namespace fnv_00d282c0 {
+namespace fnv_reindex {
 
 
 __declspec(nothrow) BSAudio* __cdecl hkMemoryRouter_getInstance();
@@ -1747,28 +1766,28 @@ void IndexRemap::hkUnionFind_reindex(const hkArray<int>& rindex, int numNewGroup
     if ((m_iCapacity & 0x80000000) == 0)
         alloc.bufFree(sums, (m_iCapacity & 0x3fffffff) * sizeof(int));
 }
-}  // namespace fnv_00d282c0
+}  // namespace fnv_reindex
 
 inline void* operator new(unsigned int, void* p)
 {
     return p;
 }
 
-struct S00cb5310_List
+struct hkpWorldOperationUtil_List
 {
     hkpSimulationIsland** m_00;
     int m_04;
     unsigned int m_08;
 };
 
-extern int DAT_01267e30;
-void ResizeAudioStream(void* mem, S00cb5310_List* array, int sizeElem);
-bool Object_ProcessEntries_00d28560(float* p, hkpEntity** arr, int n, int size);
+extern int g_vZero_01267e30;
+void ResizeAudioStream(void* mem, hkpWorldOperationUtil_List* array, int sizeElem);
+bool CanDeactivateRigidMotions_00d28560(float* p, hkpEntity** arr, int n, int size);
 void hkSweptTransformUtil_freezeMotionState(float f, void* motionState);
 void hkpWorldCallbackUtil_fireIslandDeactivated(hkpWorld* a1, hkpSimulationIsland* island);
-// If FUN_00d28560 passes, moves node a2 from the owner's m_28 array to its m_34 list, updates its pieces and calls FUN_00d011b0; else sets a flag bit and returns.
+// If CanDeactivateRigidMotions passes, moves node a2 from the owner's m_28 array to its m_34 list, updates its pieces and calls fireIslandDeactivated; else sets a flag bit and returns.
 // @fnv 0x00cb5310
-// src: HAVOK_LIB 0x00cb5310
+// src: XBOX_RETAIL_PDB 0x00cb5310
 // pdb: hkpWorldOperationUtil::internalDeactivateIsland | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, island
 void __cdecl hkpWorldOperationUtil_internalDeactivateIsland(hkpWorld* apOwner, hkpSimulationIsland* island)
@@ -1778,13 +1797,13 @@ void __cdecl hkpWorldOperationUtil_internalDeactivateIsland(hkpWorld* apOwner, h
     long holder;
     holder = island->entities.count;
     float* pf = &reinterpret_cast<float&>(apOwner->pad1C8[8]);
-    if (Object_ProcessEntries_00d28560(pf, pForm, holder, 0xe0) == 0)
+    if (CanDeactivateRigidMotions_00d28560(pf, pForm, holder, 0xe0) == 0)
     {
         island->flags26 = (unsigned char)((island->flags26 & 0xf7) | 4);
         return;
     }
-    S00cb5310_List* list;
-    list = reinterpret_cast<S00cb5310_List*>(&apOwner->m_inactiveSimulationIslands);
+    hkpWorldOperationUtil_List* list;
+    list = reinterpret_cast<hkpWorldOperationUtil_List*>(&apOwner->m_inactiveSimulationIslands);
     hkMemoryRouter* p = reinterpret_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance());
     if (list->m_04 == (int)(list->m_08 & 0x3fffffffu))
     {
@@ -1797,7 +1816,7 @@ void __cdecl hkpWorldOperationUtil_internalDeactivateIsland(hkpWorld* apOwner, h
     list->m_04 += 1;
     reinterpret_cast<hkpSimulationIsland**>(apOwner->m_activeSimulationIslands.m_data)[island->storageIndex] = reinterpret_cast<hkpSimulationIsland**>(apOwner->m_activeSimulationIslands.m_data)[apOwner->m_activeSimulationIslands.m_iElementCount - 1];
     reinterpret_cast<hkpSimulationIsland**>(apOwner->m_activeSimulationIslands.m_data)[island->storageIndex]->storageIndex = island->storageIndex;
-    S00cb5310_List* _lst = reinterpret_cast<S00cb5310_List*>(&apOwner->m_inactiveSimulationIslands);
+    hkpWorldOperationUtil_List* _lst = reinterpret_cast<hkpWorldOperationUtil_List*>(&apOwner->m_inactiveSimulationIslands);
     apOwner->m_activeSimulationIslands.m_iElementCount--;
     island->storageIndex = (unsigned short)(_lst->m_04 - 1);
     island->flags26 &= 0xfc;
@@ -1810,15 +1829,15 @@ void __cdecl hkpWorldOperationUtil_internalDeactivateIsland(hkpWorld* apOwner, h
         {
             hkpEntity* pPiece = island->entities.data[i];
             hkSweptTransformUtil_freezeMotionState(reinterpret_cast<float&>(island->unk44), &pPiece->m_motion.m_kMotionState);
-            pPiece->m_motion.SetTranslationalVelocity(reinterpret_cast<const hkVector4&>(DAT_01267e30));
-            pPiece->m_motion.SetRotationalVelocity(reinterpret_cast<const hkVector4&>(DAT_01267e30));
+            pPiece->m_motion.SetTranslationalVelocity(reinterpret_cast<const hkVector4&>(g_vZero_01267e30));
+            pPiece->m_motion.SetRotationalVelocity(reinterpret_cast<const hkVector4&>(g_vZero_01267e30));
             ++i;
         } while (i < island->entities.count);
     }
     hkpWorldCallbackUtil_fireIslandDeactivated(apOwner, island);
 }
 
-namespace fnv_00cb5500 {
+namespace fnv_markIslandActive {
 inline void* __cdecl operator new(unsigned int, void* place)
 {
     return place;
@@ -1874,7 +1893,7 @@ void __cdecl hkpWorldOperationUtil_markIslandActive(void* owner, Entry* island)
         ++list->count;
     }
 }
-}  // namespace fnv_00cb5500
+}  // namespace fnv_markIslandActive
 
 struct Cb5750_Deferred
 {
@@ -1932,7 +1951,7 @@ struct Cb5750_Sub8
     int unk08;
 };
 
-S_00c6aca0_Router* Cb5750_router() throw();
+S__Router_Router* Cb5750_router() throw();
 
 struct Cb5750_Stack
 {
@@ -1958,7 +1977,7 @@ static __forceinline void Cb5750_Array_destroy(hkArrayBase<T>& self) throw();
 template <class T>
 static __forceinline void Cb5750_Array_destroy(hkArrayBase<T>& self) throw()
 {
-        S_00c6aca0_Router* router = Cb5750_router();
+        S__Router_Router* router = Cb5750_router();
         hkMemoryAllocator& heap = *router->m10;
         int cap = self.m_iCapacityState;
         self.m_iElementCount = 0;
@@ -2005,18 +2024,18 @@ struct Cb5750_Source
     virtual void v20() throw();
     virtual void v24() throw();
     virtual void v28() throw();
-    virtual void v2c(Cb5750_Nav** key, Cb5750_Aabb* aabb, int count, hkArray<S_00cb5d00_Elem, Cb5750_ArrayPolicy>* a,
-                     hkArray<S_00cb5d00_Elem, Cb5750_ArrayPolicy>* b) throw();
+    virtual void v2c(Cb5750_Nav** key, Cb5750_Aabb* aabb, int count, hkArray<removePhantomBP_Elem, Cb5750_ArrayPolicy>* a,
+                     hkArray<removePhantomBP_Elem, Cb5750_ArrayPolicy>* b) throw();
 };
 
 struct Cb5750_Sink
 {
-    void addSecond(S_00cb5d00_Elem* deletedPairs, int numDeletedPairs) throw();
-    void addFirst(S_00cb5d00_Elem* newPairs, int numNewPairs, void* extra) throw();
+    void addSecond(removePhantomBP_Elem* deletedPairs, int numDeletedPairs) throw();
+    void addFirst(removePhantomBP_Elem* newPairs, int numNewPairs, void* extra) throw();
 };
 
-S_00c6aca0_Router* Cb5750_router() throw();
-void __cdecl Cb5750_merge(hkArray<S_00cb5d00_Elem, Cb5750_ArrayPolicy>* newPairs, hkArray<S_00cb5d00_Elem, Cb5750_ArrayPolicy>* delPairs) throw();
+S__Router_Router* Cb5750_router() throw();
+void __cdecl Cb5750_merge(hkArray<removePhantomBP_Elem, Cb5750_ArrayPolicy>* newPairs, hkArray<removePhantomBP_Elem, Cb5750_ArrayPolicy>* delPairs) throw();
 void __cdecl Cb5750_invalid(void* collisionInput, Cb5750_Param** entityBatch, int numEntities) throw();
 
 // The shared world header lacks AddCollisionShape and the deferred-operation method used here.
@@ -2262,8 +2281,8 @@ void __cdecl Cb5750_Owner::hkpWorldOperationUtil_updateEntityBP(Cb5750_Param* pa
     if (shape != 0)
     {
         Cb5750_Inner* inner = &held->inner;
-        Cb5750_LocalArray<S_00cb5d00_Elem> arr1(unk338);
-        Cb5750_LocalArray<S_00cb5d00_Elem> arr2(unk338);
+        Cb5750_LocalArray<removePhantomBP_Elem> arr1(unk338);
+        Cb5750_LocalArray<removePhantomBP_Elem> arr2(unk338);
         if (inner->m_nav.m_bv.m_kMinimumCorner[0] > inner->m_nav.m_bv.m_kMaximumCorner[0])
             Cb5750_invalid(unk78, &param, 1);
 
@@ -2303,7 +2322,7 @@ void __cdecl Cb5750_Owner::hkpWorldOperationUtil_updateEntityBP(Cb5750_Param* pa
     }
 }
 
-namespace fnv_00cb5dd0 {
+namespace fnv_removeAttachedActionsFromDynamicIsland {
 inline void* __cdecl operator new(unsigned int, void* place)
 {
     return place;
@@ -2336,7 +2355,7 @@ template <class T> struct Array
     {
         MemoryContext* memory = hkMemoryRouter_getInstance();
         if (length == (int)(capacity & 0x3fffffff))
-            fnv_00cb5dd0::ResizeAudioStream(memory->heap, this, 4);
+            fnv_removeAttachedActionsFromDynamicIsland::ResizeAudioStream(memory->heap, this, 4);
         T** address = data + length;
         __assume(address != 0);
         new (address) T*(p);
@@ -2532,7 +2551,7 @@ void __cdecl hkpWorldOperationUtil_removeAttachedActionsFromDynamicIsland(hkpWor
             } while (j < scratch.length);
         }
         actionsToBeMoved->add(object);
-        object->FUN_00c90510();
+        object->hkReferencedObject_addReference();
         handle->RemoveEntry(object);
         handle->flags25 = (handle->flags25 & 0xdf) | 0x10;
         if (handle->dirtyIndex == 0xffff)
@@ -2549,9 +2568,9 @@ void __cdecl hkpWorldOperationUtil_removeAttachedActionsFromDynamicIsland(hkpWor
     if ((cap & 0x80000000u) == 0)
         heap->freeMemory(scratch.data, (cap & 0x3fffffff) * 4);
 }
-}  // namespace fnv_00cb5dd0
+}  // namespace fnv_removeAttachedActionsFromDynamicIsland
 
-struct List_cb3d10
+struct findSmallSparseActiveIsland_List
 {
     hkpSimulationIsland** m_data;
     int m_iElementCount;
@@ -2561,7 +2580,7 @@ struct List_cb3d10
 // src: XBOX_RETAIL_PDB 0x00cb3d10
 // pdb: findSmallSparseActiveIsland | hkpWorldOperationUtil.obj | retail, call graph, high
 // pdb params: world, islands, islandSizeAddon, islandToIgnore
-static __declspec(noinline) hkpSimulationIsland* findSmallSparseActiveIsland(hkpWorld* owner, List_cb3d10* islands, int islandSizeAddon,
+static __declspec(noinline) hkpSimulationIsland* findSmallSparseActiveIsland(hkpWorld* owner, findSmallSparseActiveIsland_List* islands, int islandSizeAddon,
                                                               hkpSimulationIsland* islandToIgnore)
 {
     int limit = reinterpret_cast<const int&>(owner->m_minDesiredIslandSize);
@@ -2591,14 +2610,14 @@ static __declspec(noinline) hkpSimulationIsland* findSmallSparseActiveIsland(hkp
     }
     return 0;
 }
-volatile int g_cb3d10_thr;
-hkpWorld* volatile g_cb3d10_owner;
-List_cb3d10* volatile g_cb3d10_list;
-hkpSimulationIsland* volatile g_cb3d10_target;
-hkpSimulationIsland* volatile g_cb3d10_out;
-void CallTarget_cb3d10()
+volatile int findSmallSparseActiveIsland_thr;
+hkpWorld* volatile findSmallSparseActiveIsland_owner;
+findSmallSparseActiveIsland_List* volatile findSmallSparseActiveIsland_list;
+hkpSimulationIsland* volatile findSmallSparseActiveIsland_target;
+hkpSimulationIsland* volatile findSmallSparseActiveIsland_out;
+void findSmallSparseActiveIsland_00cb3d10()
 {
-    g_cb3d10_out = findSmallSparseActiveIsland(g_cb3d10_owner, g_cb3d10_list, g_cb3d10_thr, g_cb3d10_target);
+    findSmallSparseActiveIsland_out = findSmallSparseActiveIsland(findSmallSparseActiveIsland_owner, findSmallSparseActiveIsland_list, findSmallSparseActiveIsland_thr, findSmallSparseActiveIsland_target);
 }
 
 struct B10293_Item
@@ -2651,7 +2670,7 @@ static void MarkIndexedValues(int count, B10293_List* list, int** out, B10293_Ch
             (*out)[chain->m_aiIndexedValues->m_aiIndexedValues[j]] = 1;
     }
 }
-int keep_alive_b10293(int count, B10293_List* list, int** out, B10293_Chain* chain, hkpWorld* ctx)
+int keep_alive(int count, B10293_List* list, int** out, B10293_Chain* chain, hkpWorld* ctx)
 {
     MarkIndexedValues(count, list, out, chain, ctx);
     return count;
@@ -2714,7 +2733,7 @@ struct ShapeList
 
 // For each shape in list, set flags[idx] to 1 and add its m_numShapeKeys (minimum 1) to counts[idx].
 // @fnv 0x00cb41e0
-// src: HAVOK_LIB 0x00cb41e0
+// src: XBOX_RETAIL_PDB 0x00cb41e0
 // pdb: estimateSolverSize | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: checker, entities, numGroups, isActive, sizes
 static void estimateSolverSize(int*** indexMap, int** counts, ShapeList* list, int** flags)
@@ -2729,13 +2748,13 @@ static void estimateSolverSize(int*** indexMap, int** counts, ShapeList* list, i
         (*counts)[idx] += n < 1 ? 1 : n;
     }
 }
-int keep_alive_b11420(ShapeList* list, int** flags, int*** indexMap, int** counts)
+int keep_alive_00b11420(ShapeList* list, int** flags, int*** indexMap, int** counts)
 {
     estimateSolverSize(indexMap, counts, list, flags);
     return 0;
 }
 
-namespace fnv_00cb4790 {
+namespace fnv_removeAttachedActionsFromFixedIsland {
 inline void* __cdecl operator new(unsigned int, void* place)
 {
     return place;
@@ -2767,6 +2786,7 @@ void __cdecl ResizeAudioStream(void*, Array*, int);
 
 // Collects actions from the fixed island and appends the island to the dirty list when needed.
 // @fnv 0x00cb4790
+// src: XBOX_RETAIL_PDB 0x00cb4790
 // pdb: hkpWorldOperationUtil::removeAttachedActionsFromFixedIsland | hkpWorldOperationUtil.obj | retail, call graph, high
 // pdb params: world, entity, actionsToBeMoved
 // pdb locals: action, assertBuf, ostr
@@ -2784,7 +2804,7 @@ void __cdecl CollecthkpSimulationIslandEntries(int* parent, int* entity, Array* 
             new (dst) Cell();
             dst->value = item;
             actionsToBeMoved->size++;
-            item->FUN_00c90510();
+            item->hkReferencedObject_addReference();
             ((hkpSimulationIsland*)parent[8])->RemoveEntry(item);
             ((hkpSimulationIsland*)parent[8])->flags25 = (((hkpSimulationIsland*)parent[8])->flags25 & 0xdf) | 0x10;
             hkpSimulationIsland* actor = (hkpSimulationIsland*)parent[8];
@@ -2803,9 +2823,9 @@ void __cdecl CollecthkpSimulationIslandEntries(int* parent, int* entity, Array* 
         }
     }
 }
-}  // namespace fnv_00cb4790
+}  // namespace fnv_removeAttachedActionsFromFixedIsland
 
-template <class T> inline void S00cb4c60_copy(T* p, int n, const T& v)
+template <class T> inline void internalMergeTwoIslands_copy(T* p, int n, const T& v)
 {
     for (int i = 0; i < n; ++i)
         p[i] = v;
@@ -2830,10 +2850,10 @@ template <class T> inline void hkArrayNative<T>::reserve(int n)
 }
 template <class T> inline void hkArrayNative<T>::AddBack(const T& t)
 {
-    S_00c6aca0_Router* r = hkMemoryRouter_getInstance();
+    S__Router_Router* r = hkMemoryRouter_getInstance();
     if (count == getCapacity())
         ResizeAudioStream(&r->heap(), this, sizeof(T));
-    S00cb4c60_copy(data + count, 1, t);
+    internalMergeTwoIslands_copy(data + count, 1, t);
     count++;
 }
 template <class T> inline void hkArrayNative<T>::SetSize(int size)
@@ -2872,7 +2892,7 @@ static inline int GrowCap(int cap, int need)
 }
 // Merges island Q into P, reassigns entity and action owners, updates world lists, and deletes Q.
 // @fnv 0x00cb4c60
-// src: HAVOK_LIB 0x00cb4c60
+// src: XBOX_RETAIL_PDB 0x00cb4c60
 // pdb: hkpWorldOperationUtil::internalMergeTwoIslands | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, islandA, islandB
 // pdb locals: assertBuf, ostr
@@ -3006,10 +3026,10 @@ void __cdecl hkpWorldOperationUtil_internalMergeTwoIslands(hkpWorld* apWorld, hk
     if (--o->m_criticalOperationsLockCount == 0 && o->m_blockExecutingPendingOperations.m_cBooleanValue == 0)
     {
         if (o->m_pendingOperationsCount != 0)
-            o->FUN_00c91120();
+            o->ExecutePendingOperations_Class();
         if (o->m_pendingOperationQueueCount == 1 && o->m_pendingBodyOperationsCount != 0)
         {
-            o->UpdateFields_00c91140();
+            o->ExecutePendingOperationQueues_00c91140();
             return;
         }
     }
@@ -3024,8 +3044,9 @@ struct IslandList
 
 void __cdecl hkpWorldOperationUtil_splitSimulationIsland(hkpSimulationIsland* currentIsland, hkpWorld* object, IslandList* newIslandsOut, int oldEntitiesOut);
 void __cdecl hkpWorldOperationUtil_markIslandInactive(hkpWorld* object, hkpSimulationIsland* island);
-// Picks a list by the node's low state, runs FUN_00cb6060, then for each new item copies that state, sets its index, and may call AddItemToContainer.
+// Picks a list by the node's low state, runs splitSimulationIsland, then for each new item copies that state, sets its index, and may call AddItemToContainer.
 // @fnv 0x00cb6e70
+// src: XBOX_RETAIL_PDB 0x00cb6e70
 // pdb: hkpWorldOperationUtil::splitSimulationIsland | hkpWorldOperationUtil.obj | retail, object-file gap fill, high
 // pdb params: currentIsland, world, newIslandsOut, oldEntitiesOut
 // pdb locals: checker, numNewIslands, entityInfo, groupsSizes, newIsland, info, action, entities, track
@@ -3056,7 +3077,7 @@ void __cdecl PropagateStateToChildren(hkpWorld* object, int* currentIsland)
 }
 
 #include <windows.h>
-namespace fnv_00cb5480 {
+namespace fnv_markIslandInactiveMt {
 // Lock-guarded append of a pointer item into the list at this+0x40.
 // Clears flag bits on the item, and if its word slot is 0xffff, stamps the
 // current count into it and appends the item (growing via the allocator).
@@ -3074,7 +3095,7 @@ struct PtrArray
 
 // Clears bits 0xc of pItem's m_b26, then under the lock, if m_w22 is 0xffff, stores the array size in it and appends pItem to m_40.
 // @fnv 0x00cb5480
-// src: HAVOK_LIB 0x00cb5480
+// src: XBOX_RETAIL_PDB 0x00cb5480
 // pdb: hkpWorldOperationUtil::markIslandInactiveMt | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, island
 // pdb locals: assertBuf, ostr
@@ -3089,7 +3110,7 @@ void hkpWorldOperationUtil_markIslandInactiveMt(hkpWorld* pList, hkpSimulationIs
         hkMemoryRouter* holder = hkMemoryRouter_getInstance();
         if (arr->m_iArrayLength == (int)(arr->m_uCapFlags & 0x3fffffff))
         {
-            fnv_00cb5480::ResizeAudioStream(holder->m_heap, arr, 4);
+            fnv_markIslandInactiveMt::ResizeAudioStream(holder->m_heap, arr, 4);
         }
         hkpSimulationIsland** slot = (hkpSimulationIsland**)((char*)arr->m_pData + *(volatile int*)&arr->m_iArrayLength * 4);
         *slot = island;
@@ -3097,7 +3118,7 @@ void hkpWorldOperationUtil_markIslandInactiveMt(hkpWorld* pList, hkpSimulationIs
     }
     LeaveCriticalSection(static_cast<CRITICAL_SECTION*>(pList->m_islandDirtyListCriticalSection));
 }
-}  // namespace fnv_00cb5480
+}  // namespace fnv_markIslandInactiveMt
 
 
 struct Cb4890_ElemArray
@@ -3212,19 +3233,19 @@ static __declspec(noinline) void identifyDeactivatedSubgroups(const Cb4890_ElemA
         entities->hkUnionFind_reindex(used, k, groupsSizes);
 }
 
-volatile int g_cb4890[5];
+volatile int identifyDeactivatedSubgroups_00cb4890[5];
 void Cb4890_caller()
 {
-    identifyDeactivatedSubgroups(*(Cb4890_ElemArray*)g_cb4890[0], (Cb4890_RemapTable*)g_cb4890[1], (hkpWorld*)g_cb4890[2],
-                  (Cb4890_IntArray*)g_cb4890[3], (Cb4890_CharArray*)g_cb4890[4]);
+    identifyDeactivatedSubgroups(*(Cb4890_ElemArray*)identifyDeactivatedSubgroups_00cb4890[0], (Cb4890_RemapTable*)identifyDeactivatedSubgroups_00cb4890[1], (hkpWorld*)identifyDeactivatedSubgroups_00cb4890[2],
+                  (Cb4890_IntArray*)identifyDeactivatedSubgroups_00cb4890[3], (Cb4890_CharArray*)identifyDeactivatedSubgroups_00cb4890[4]);
 }
 
-struct S00cb5100_WBits
+struct hkpWorldOperationUtil_WBits
 {
     unsigned short lo : 14;
     unsigned short hi : 2;
 };
-struct S00cb5100_Bits
+struct hkpWorldOperationUtil_Bits
 {
     unsigned char lo : 2;
     unsigned char hi : 6;
@@ -3246,7 +3267,7 @@ __forceinline void SetDeactivationFilter(hkpEntity* entity, int a0, int a1, int 
 
 
 void ResizeAudioStream(void* mem, void* array, int sizeElem);
-struct S00cb5100_Arr
+struct hkpWorldOperationUtil_Arr
 {
     hkpSimulationIsland** m_data;
     int m_iElementCount;
@@ -3254,7 +3275,7 @@ struct S00cb5100_Arr
     hkpSimulationIsland* pick(int* n, hkpSimulationIsland** b, int k);
     void AddBack(hkpSimulationIsland* const& e)
     {
-        S_00c6aca0_Router* r = hkMemoryRouter_getInstance();
+        S__Router_Router* r = hkMemoryRouter_getInstance();
         if (m_iElementCount == (m_cap & 0x3fffffff))
             ResizeAudioStream(r->m10, this, 4);
         hkpSimulationIsland** out = m_data + m_iElementCount;
@@ -3270,7 +3291,7 @@ void hkpWorldAgentUtil_warpTime(hkpSimulationIsland* island, float oldTime, floa
 void hkpWorldCallbackUtil_fireIslandActivated(hkpWorld* w, hkpSimulationIsland* island);
 
 // src: XBOX_RETAIL_PDB 0x00cb3d10
-static __declspec(noinline) hkpSimulationIsland* findSmallSparseActiveIsland(hkpWorld* w, S00cb5100_Arr* islands, int islandSizeAddon,
+static __declspec(noinline) hkpSimulationIsland* findSmallSparseActiveIsland(hkpWorld* w, hkpWorldOperationUtil_Arr* islands, int islandSizeAddon,
                                                                  hkpSimulationIsland* islandToIgnore)
 {
     if (w->m_inactiveSimulationIslands.m_iElementCount == 0 || islands->m_iElementCount == 0)
@@ -3278,14 +3299,14 @@ static __declspec(noinline) hkpSimulationIsland* findSmallSparseActiveIsland(hkp
     return islands->pick(&islandSizeAddon, &islandToIgnore, w->m_inactiveSimulationIslands.m_iElementCount);
 }
 
-static inline bool S00cb5100_lt(unsigned char a, unsigned char b)
+static inline bool internalActivateIsland_lt(unsigned char a, unsigned char b)
 {
     return a < b;
 }
 
-// Moves b from w's data34 list to arr28, resets its entries, then merges it with another body via FUN_00cb4c60 if merge allows, else may swap it to the front.
+// Moves b from w's data34 list to arr28, resets its entries, then merges it with another body via internalMergeTwoIslands if merge allows, else may swap it to the front.
 // @fnv 0x00cb5100
-// src: HAVOK_LIB 0x00cb5100
+// src: XBOX_RETAIL_PDB 0x00cb5100
 // pdb: hkpWorldOperationUtil::internalActivateIsland | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, island, allowIslandMerges
 // pdb locals: assertBuf, ostr
@@ -3295,7 +3316,7 @@ void hkpWorldOperationUtil_internalActivateIsland(hkpWorld* apWorld, hkpSimulati
     reinterpret_cast<hkpSimulationIsland**>(apWorld->m_inactiveSimulationIslands.m_data)[island->storageIndex]->storageIndex = island->storageIndex;
     apWorld->m_inactiveSimulationIslands.m_iElementCount--;
 
-    S00cb5100_Arr* arr = reinterpret_cast<S00cb5100_Arr*>(&apWorld->m_activeSimulationIslands);
+    hkpWorldOperationUtil_Arr* arr = reinterpret_cast<hkpWorldOperationUtil_Arr*>(&apWorld->m_activeSimulationIslands);
     arr->AddBack(island);
 
     island->storageIndex = (unsigned short)(apWorld->m_activeSimulationIslands.m_iElementCount - 1);
@@ -3352,7 +3373,7 @@ void hkpWorldOperationUtil_internalActivateIsland(hkpWorld* apWorld, hkpSimulati
 }
 
 #include <xmmintrin.h>
-extern float DAT_01017d00;
+extern float kFloat_0p001_01017d00;
 
 __forceinline int c6a870Equals3(const __m128& a, const __m128& b, float eps = 0.001f)
 {
@@ -3498,9 +3519,9 @@ struct C6A870_Self
     void bhkWorld_DeactivateAllIslands();
 };
 
-// Calls AddItemToContainer for each world item whose children all have both constraint vectors equal to a constant, with FUN_00cb55d0 called before and after.
+// Calls AddItemToContainer for each world item whose children all have both constraint vectors equal to a constant, with cleanupDirtyIslands called before and after.
 // @fnv 0x00c6a870
-// src: XBOX_PDB 0x00c6a870
+// src: XBOX_RETAIL_PDB 0x00c6a870
 // pdb: bhkWorld::DeactivateAllIslands | bhkWorld.obj | retail, upstream name already matches, high
 // pdb locals: pw, islands, isize, i, inumEntities, brigidBodyVel, pisland, j, body
 void C6A870_Self::bhkWorld_DeactivateAllIslands()
@@ -3530,9 +3551,9 @@ void C6A870_Self::bhkWorld_DeactivateAllIslands()
             if (moved)
                 break;
             hkpEntity* c = item->entities.data[j];
-            if (c6a870Equals3(c->m_motion.m_kTranslationalVelocity.m_vComponents, _mm_load_ps((const float*)&DAT_01267e30)))
+            if (c6a870Equals3(c->m_motion.m_kTranslationalVelocity.m_vComponents, _mm_load_ps((const float*)&g_vZero_01267e30)))
             {
-                if (c6a870Equals3(c->m_motion.m_kAngularVelocity.m_vComponents, _mm_load_ps((const float*)&DAT_01267e30)))
+                if (c6a870Equals3(c->m_motion.m_kAngularVelocity.m_vComponents, _mm_load_ps((const float*)&g_vZero_01267e30)))
                     continue;
             }
             moved = 1;
@@ -3774,15 +3795,15 @@ typedef void(__thiscall* FnFree)(void* self, void* p, int bytes);
 typedef void(__thiscall* Fn20)(void* self, void* p, int a, void* b, int c);
 struct RemRef
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct CallB
 {
     void hkpEntity_sortConstraintsSlavesDeterministically();
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
-// The shared world header does not yet declare FUN_00c946e0(void*, void*, int).
+// The shared world header does not yet declare updateCollisionFilterOnEntity(void*, void*, int).
 struct CallInner
 {
     void hkpWorld_updateCollisionFilterOnEntity(void* p, void* updateMode, int updateShapeCollectionFilter);
@@ -3866,7 +3887,7 @@ struct HeadC
 };
 static __forceinline void FreeVec(void** dataP, int* sizeP, int* capP, int elem)
 {
-    S_00c6aca0_Router* m = hkMemoryRouter_getInstance();
+    S__Router_Router* m = hkMemoryRouter_getInstance();
     void* fo = m->m10;
     int cap = *capP;
     *sizeP = 0;
@@ -3878,9 +3899,9 @@ static __forceinline void FreeVec(void** dataP, int* sizeP, int* capP, int elem)
     *dataP = 0;
     *capP = (int)0x80000000;
 }
-// Returns if mode equals a0->m_e8; else calls FUN_00cb4230 and, if a0->m_08 is set and exactly one mode is 5, updates owner state, lists and constraints.
+// Returns if mode equals a0->m_e8; else calls replaceMotionObject and, if a0->m_08 is set and exactly one mode is 5, updates owner state, lists and constraints.
 // @fnv 0x00cb6f70
-// src: HAVOK_LIB 0x00cb6f70
+// src: XBOX_RETAIL_PDB 0x00cb6f70
 // pdb: hkpWorldOperationUtil::setRigidBodyMotionType | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: body, newState, initialActivationState, collisionFilterUpdateMode
 // pdb locals: assertBuf, ostr, collisionEntriesTmp, agentsToBeMoved, constraintsToBeMoved, actionsToBeMoved
@@ -3915,7 +3936,7 @@ void hkpWorldOperationUtil_setRigidBodyMotionType(MotionObj* apMotionObj, int ai
         }
         if (fMode.test() && !fCur.test() && apMotionObj->m_1f8 == 0)
             return;
-        ((CallB*)apMotionObj)->FUN_00c90510();
+        ((CallB*)apMotionObj)->hkReferencedObject_addReference();
         hkpWorld* pForm = apMotionObj->m_08;
         bool diff5 = ((uiCurMode == 5) != (aiNewMode == 5));
         if (pForm != 0 && diff5)
@@ -3957,7 +3978,7 @@ void hkpWorldOperationUtil_setRigidBodyMotionType(MotionObj* apMotionObj, int ai
             {
                 MotionObj* e = ((MotionObj**)adj.data)[i];
                 hkpWorldOperationUtil_addConstraintImmediately(pForm, e, 0);
-                ((RemRef*)e)->FUN_00c905b0();
+                ((RemRef*)e)->hkReferencedObject_removeReference();
             }
             if (aiNewMode != 5)
             {
@@ -3993,9 +4014,9 @@ void hkpWorldOperationUtil_setRigidBodyMotionType(MotionObj* apMotionObj, int ai
             if (pForm->m_criticalOperationsLockCount == 0)
             {
                 if (pForm->m_pendingOperationsCount != 0)
-                    pForm->FUN_00c91120();
+                    pForm->ExecutePendingOperations_Class();
                 if (pForm->m_pendingOperationQueueCount == 1 && pForm->m_pendingBodyOperationsCount != 0)
-                    pForm->UpdateFields_00c91140();
+                    pForm->ExecutePendingOperationQueues_00c91140();
             }
             FreeVec((void**)&vec.data, &vec.size, &vec.cap, 8);
             FreeVec(&esi.data, &esi.size, &esi.cap, 4);
@@ -4009,10 +4030,10 @@ void hkpWorldOperationUtil_setRigidBodyMotionType(MotionObj* apMotionObj, int ai
                 ((CallInner*)pForm)->hkpWorld_updateCollisionFilterOnEntity(apMotionObj, a3, 1);
         }
     }
-    ((RemRef*)apMotionObj)->FUN_00c905b0();
+    ((RemRef*)apMotionObj)->hkReferencedObject_removeReference();
 }
 
-struct S00cb4230_Vec4
+struct hkpWorldOperationUtil_Vec4
 {
     float& operator()(int a)
     {
@@ -4024,41 +4045,41 @@ struct S00cb4230_Vec4
     }
     __declspec(align(16)) float m_vComponents[4];
 };
-struct S00cb4230_Quat
+struct hkpWorldOperationUtil_Quat
 {
-    S00cb4230_Quat()
+    hkpWorldOperationUtil_Quat()
     {}
-    S00cb4230_Vec4 m_vec;
+    hkpWorldOperationUtil_Vec4 m_vec;
 };
 // local form of hkMatrix3: 0x00cb4230 needs inline matrix construction and swept-time accessors; shared form gives 1160 bytes vs exe 1035.
 struct InertiaTensor
 {
     InertiaTensor()
     {}
-    S00cb4230_Vec4 m_kColumn0;
-    S00cb4230_Vec4 m_kColumn1;
-    S00cb4230_Vec4 m_kColumn2;
+    hkpWorldOperationUtil_Vec4 m_kColumn0;
+    hkpWorldOperationUtil_Vec4 m_kColumn1;
+    hkpWorldOperationUtil_Vec4 m_kColumn2;
 };
-struct S00cb4230_Rotation : InertiaTensor
+struct hkpWorldOperationUtil_Rotation : InertiaTensor
 {
-    S00cb4230_Rotation()
+    hkpWorldOperationUtil_Rotation()
     {}
 };
-struct S00cb4230_Transform
+struct hkpWorldOperationUtil_Transform
 {
-    S00cb4230_Transform()
+    hkpWorldOperationUtil_Transform()
     {}
-    S00cb4230_Rotation m_rotation;
-    S00cb4230_Vec4 m_vTranslation;
-    const S00cb4230_Vec4& getTranslation() const
+    hkpWorldOperationUtil_Rotation m_rotation;
+    hkpWorldOperationUtil_Vec4 m_vTranslation;
+    const hkpWorldOperationUtil_Vec4& getTranslation() const
     {
         return m_vTranslation;
     }
 };
 // local form of hkSweptTransform: 0x00cb4230 needs inline matrix construction and swept-time accessors; shared form gives 1160 bytes vs exe 1035.
-struct S00cb4230_Swept
+struct hkpWorldOperationUtil_Swept
 {
-    S00cb4230_Swept()
+    hkpWorldOperationUtil_Swept()
     {}
     float getInvDeltaTime() const
     {
@@ -4068,52 +4089,52 @@ struct S00cb4230_Swept
     {
         return m_vCenterOfMass0(3);
     }
-    S00cb4230_Vec4 m_vCenterOfMass0;
-    S00cb4230_Vec4 m_vCenterOfMass1;
-    S00cb4230_Quat m_qRotation0;
-    S00cb4230_Quat m_qRotation1;
-    S00cb4230_Vec4 m_vCenterOfMassLocal;
+    hkpWorldOperationUtil_Vec4 m_vCenterOfMass0;
+    hkpWorldOperationUtil_Vec4 m_vCenterOfMass1;
+    hkpWorldOperationUtil_Quat m_qRotation0;
+    hkpWorldOperationUtil_Quat m_qRotation1;
+    hkpWorldOperationUtil_Vec4 m_vCenterOfMassLocal;
 };
-extern float DAT_010c7948[];
-struct S00cb4230_UFloat8
+extern float g_afByteToFloatTable[];
+struct hkpWorldOperationUtil_UFloat8
 {
-    S00cb4230_UFloat8()
+    hkpWorldOperationUtil_UFloat8()
     {}
     operator float() const
     {
-        return DAT_010c7948[m_uiFilterValue];
+        return g_afByteToFloatTable[m_uiFilterValue];
     }
     unsigned char m_uiFilterValue;
 };
-struct S00cb4230_MotionStateData
+struct hkpWorldOperationUtil_MotionStateData
 {
-    S00cb4230_MotionStateData()
+    hkpWorldOperationUtil_MotionStateData()
     {}
-    S00cb4230_Transform& getTransform()
+    hkpWorldOperationUtil_Transform& getTransform()
     {
         return m_kMotionTransform;
     }
-    const S00cb4230_Transform& getTransform() const
+    const hkpWorldOperationUtil_Transform& getTransform() const
     {
         return m_kMotionTransform;
     }
-    S00cb4230_Swept& getSweptTransform()
+    hkpWorldOperationUtil_Swept& getSweptTransform()
     {
         return m_kSweptTransform;
     }
-    const S00cb4230_Swept& getSweptTransform() const
+    const hkpWorldOperationUtil_Swept& getSweptTransform() const
     {
         return m_kSweptTransform;
     }
     void hkMotionState_Copy(void* p);
-    S00cb4230_Transform m_kMotionTransform;
-    S00cb4230_Swept m_kSweptTransform;
-    S00cb4230_Vec4 m_kDeltaAngle;
+    hkpWorldOperationUtil_Transform m_kMotionTransform;
+    hkpWorldOperationUtil_Swept m_kSweptTransform;
+    hkpWorldOperationUtil_Vec4 m_kDeltaAngle;
     float m_fObjectRadius;
     float m_fLinearDamping;
     float m_fAngularDamping;
-    S00cb4230_UFloat8 m_fSurfaceFriction;
-    S00cb4230_UFloat8 m_fRestitution;
+    hkpWorldOperationUtil_UFloat8 m_fSurfaceFriction;
+    hkpWorldOperationUtil_UFloat8 m_fRestitution;
     short m_uiDeactivationClass;
 };
 struct MotionFlag31
@@ -4140,11 +4161,11 @@ struct MotionFlag31
   private:
     char m_cBooleanValue;
 };
-template <typename E, typename S> struct S00cb4230_Enum
+template <typename E, typename S> struct hkpWorldOperationUtil_Enum
 {
-    S00cb4230_Enum()
+    hkpWorldOperationUtil_Enum()
     {}
-    S00cb4230_Enum(E e)
+    hkpWorldOperationUtil_Enum(E e)
     {
         m_kStorage = static_cast<S>(e);
     }
@@ -4160,15 +4181,15 @@ struct AllocObj
     virtual void* v01(int size);
 };
 struct MotionState;
-struct S00cb4230_FinishFlag
+struct hkpWorldOperationUtil_FinishFlag
 {
-    S00cb4230_FinishFlag() : m_bFinishing(0)
+    hkpWorldOperationUtil_FinishFlag() : m_bFinishing(0)
     {}
     int m_bFinishing;
 };
-struct S00cb4230_Half
+struct hkpWorldOperationUtil_Half
 {
-    S00cb4230_Half()
+    hkpWorldOperationUtil_Half()
     {}
     void operator=(const float& f)
     {
@@ -4177,22 +4198,22 @@ struct S00cb4230_Half
     }
     short m_uiFilterValue;
 };
-struct S00cb4230_BaseObject
+struct hkBaseObject_BaseObject
 {
-    S00cb4230_BaseObject()
+    hkBaseObject_BaseObject()
     {}
     virtual void v00();
 };
-struct RefHeader31 : S00cb4230_BaseObject
+struct RefHeader31 : hkBaseObject_BaseObject
 {
-    RefHeader31(S00cb4230_FinishFlag flag)
+    RefHeader31(hkpWorldOperationUtil_FinishFlag flag)
     {}
     unsigned short m_04;
     mutable short m_06;
 };
 struct MotionBase : RefHeader31
 {
-    MotionBase(S00cb4230_FinishFlag flag) : RefHeader31(flag)
+    MotionBase(hkpWorldOperationUtil_FinishFlag flag) : RefHeader31(flag)
     {
         if (flag.m_bFinishing)
         {
@@ -4230,19 +4251,19 @@ struct MotionBase : RefHeader31
     {
         return m_type;
     }
-    S00cb4230_MotionStateData* GetMotionState()
+    hkpWorldOperationUtil_MotionStateData* GetMotionState()
     {
         return &m_kMotionState;
     }
-    const S00cb4230_Vec4& getPosition() const
+    const hkpWorldOperationUtil_Vec4& getPosition() const
     {
         return m_kMotionState.getTransform().getTranslation();
     }
-    const S00cb4230_Quat& getRotation() const
+    const hkpWorldOperationUtil_Quat& getRotation() const
     {
         return m_kMotionState.getSweptTransform().m_qRotation1;
     }
-    const S00cb4230_Vec4& getCenterOfMassLocal() const
+    const hkpWorldOperationUtil_Vec4& getCenterOfMassLocal() const
     {
         return m_kMotionState.getSweptTransform().m_vCenterOfMassLocal;
     }
@@ -4262,25 +4283,25 @@ struct MotionBase : RefHeader31
     {
         m_kMotionState.m_fAngularDamping = d;
     }
-    S00cb4230_Enum<hkpMotion::MotionType, unsigned char> m_type;
+    hkpWorldOperationUtil_Enum<hkpMotion::MotionType, unsigned char> m_type;
     char m_09;
     short m_0a;
     short m_0c;
     short m_0e;
-    S00cb4230_MotionStateData m_kMotionState;
-    S00cb4230_Vec4 m_kInertiaAndMassInv;
-    S00cb4230_Vec4 m_kTranslationalVelocity;
-    S00cb4230_Vec4 m_kAngularVelocity;
-    S00cb4230_Vec4 m_akDeactivationReferencePositions[2];
+    hkpWorldOperationUtil_MotionStateData m_kMotionState;
+    hkpWorldOperationUtil_Vec4 m_kInertiaAndMassInv;
+    hkpWorldOperationUtil_Vec4 m_kTranslationalVelocity;
+    hkpWorldOperationUtil_Vec4 m_kAngularVelocity;
+    hkpWorldOperationUtil_Vec4 m_akDeactivationReferencePositions[2];
     unsigned int m_auiDeactivationReferenceOrientations[2];
     MotionState* m_118;
     short m_11c;
-    S00cb4230_Half m_fGravityFactor;
-    void FUN_00c905b0();
+    hkpWorldOperationUtil_Half m_fGravityFactor;
+    void hkReferencedObject_removeReference();
     void hkpKeyframedRigidMotion_dtor();
     void SetFlagBits(int a, int b, int c);
     void getMotionStateAndVelocitiesAndDeactivationType(MotionBase* motionOut);
-    float FUN_00c86430();
+    float GetMassValue_00c86430();
     __forceinline static void* operator new(unsigned int nbytes)
     {
         hkMemoryAllocator& h = hkMemoryRouter_getInstance()->heap();
@@ -4293,24 +4314,24 @@ struct MotionBase : RefHeader31
         return p;
     }
 };
-struct S00cb4230_Keyframed : MotionBase
+struct hkpKeyframedRigidMotion_Keyframed : MotionBase
 {
-    S00cb4230_Keyframed() : MotionBase(S00cb4230_FinishFlag())
+    hkpKeyframedRigidMotion_Keyframed() : MotionBase(hkpWorldOperationUtil_FinishFlag())
     {
         m_118 = 0;
     }
-    S00cb4230_Keyframed(const S00cb4230_Vec4& position, const S00cb4230_Quat& rotation);
+    hkpKeyframedRigidMotion_Keyframed(const hkpWorldOperationUtil_Vec4& position, const hkpWorldOperationUtil_Quat& rotation);
 };
-struct MotionState : S00cb4230_Keyframed
+struct MotionState : hkpKeyframedRigidMotion_Keyframed
 {
-    MotionState() : S00cb4230_Keyframed()
+    MotionState() : hkpKeyframedRigidMotion_Keyframed()
     {}
 };
 struct BoxMotion : MotionBase
 {
-    BoxMotion(const S00cb4230_Vec4& position, const S00cb4230_Quat& rotation);
+    BoxMotion(const hkpWorldOperationUtil_Vec4& position, const hkpWorldOperationUtil_Quat& rotation);
 };
-struct S00cb4230_String
+struct hkpWorldOperationUtil_String
 {
     static __forceinline void __cdecl memCpy16NonEmpty(void* dst, const void* src, int numQuads)
     {
@@ -4329,7 +4350,7 @@ struct S00cb4230_String
         }
     }
 };
-struct S00cb4230_Handle
+struct hkpWorldOperationUtil_Handle
 {
     int m_iOwnerObjectOffset;
     char m_type;
@@ -4338,13 +4359,13 @@ struct S00cb4230_Handle
     char m_auiShapeKeys;
     int m_iFilter;
 };
-struct S00cb4230_Collidable
+struct hkpWorldOperationUtil_Collidable
 {
     const void* getShape() const
     {
         return m_pCollisionShape;
     }
-    S00cb4230_Handle* getBroadPhaseHandle()
+    hkpWorldOperationUtil_Handle* getBroadPhaseHandle()
     {
         return &m_kBroadPhaseHandle;
     }
@@ -4352,7 +4373,7 @@ struct S00cb4230_Collidable
     {
         return hkpCollidableQualityType(m_kBroadPhaseHandle.m_ucObjectQualityType);
     }
-    void setMotionState(const S00cb4230_MotionStateData* s)
+    void setMotionState(const hkpWorldOperationUtil_MotionStateData* s)
     {
         m_pMotionState = s;
     }
@@ -4361,7 +4382,7 @@ struct S00cb4230_Collidable
     const void* m_pMotionState;
     int m_1c;
     int m_20;
-    S00cb4230_Handle m_kBroadPhaseHandle;
+    hkpWorldOperationUtil_Handle m_kBroadPhaseHandle;
 };
 struct ThisObj
 {
@@ -4372,7 +4393,7 @@ struct ThisObj
     short m_0a;
     short m_0c;
     short m_0e;
-    S00cb4230_Collidable m_kCollidable;
+    hkpWorldOperationUtil_Collidable m_kCollidable;
     int m_30;
     int m_34;
     int m_38;
@@ -4430,19 +4451,19 @@ struct ThisObj
     {
         return const_cast<MotionBase*>(static_cast<const MotionBase*>(&m_pMotionState));
     }
-    const S00cb4230_Collidable* getCollidable() const
+    const hkpWorldOperationUtil_Collidable* getCollidable() const
     {
         return &m_kCollidable;
     }
-    S00cb4230_Collidable* getCollidableRw()
+    hkpWorldOperationUtil_Collidable* getCollidableRw()
     {
         return &m_kCollidable;
     }
-    const S00cb4230_Vec4& getPosition() const
+    const hkpWorldOperationUtil_Vec4& getPosition() const
     {
         return getRigidMotion()->getPosition();
     }
-    const S00cb4230_Quat& getRotation() const
+    const hkpWorldOperationUtil_Quat& getRotation() const
     {
         return getRigidMotion()->getRotation();
     }
@@ -4458,17 +4479,17 @@ struct ThisObj
 };
 
 void __cdecl hkString_memSet(void* p, int a, int b);
-template <typename T> __forceinline T* __cdecl S00cb4230_AddByteOffset(T* base, long offset)
+template <typename T> __forceinline T* __cdecl replaceMotionObject_AddByteOffset(T* base, long offset)
 {
     return reinterpret_cast<T*>(reinterpret_cast<char*>(base) + offset);
 }
-void __cdecl hkpRigidBody_createDynamicRigidMotion(int motionType, const S00cb4230_Vec4* p40, const S00cb4230_Quat* p80, float fret,
-                          const InertiaTensor* inertiaLocal, const S00cb4230_Vec4* centreOfMassLocal, float maxLinearVelocity, float maxAngularVelocity, MotionBase* motionBufferOut);
-void __cdecl hkSweptTransformUtil_freezeMotionState(float f, S00cb4230_MotionStateData* motionState);
+void __cdecl hkpRigidBody_createDynamicRigidMotion(int motionType, const hkpWorldOperationUtil_Vec4* p40, const hkpWorldOperationUtil_Quat* p80, float fret,
+                          const InertiaTensor* inertiaLocal, const hkpWorldOperationUtil_Vec4* centreOfMassLocal, float maxLinearVelocity, float maxAngularVelocity, MotionBase* motionBufferOut);
+void __cdecl hkSweptTransformUtil_freezeMotionState(float f, hkpWorldOperationUtil_MotionStateData* motionState);
 
 // Switches the object's motion state to the requested mode, copying or constructing the appropriate MotionBase and updating collidable motion state.
 // @fnv 0x00cb4230
-// src: HAVOK_LIB 0x00cb4230
+// src: XBOX_RETAIL_PDB 0x00cb4230
 // pdb: hkpWorldOperationUtil::replaceMotionObject | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: body, newState, newStateNeedsInertia, oldStateNeedsInertia, world
 // pdb locals: assertBuf, ostr, inertiaLocal, oldMotion
@@ -4484,9 +4505,9 @@ void __cdecl hkpWorldOperationUtil_replaceMotionObject(ThisObj* body, hkpMotion:
             pState->m_0a = 0;
             pState->m_0c = 0;
             body->setQualityType(hkpCollidableQualityType(motion->m_11c));
-            S00cb4230_String::memCpy16NonEmpty(&body->m_pMotionState, pState, sizeof(MotionState) >> 4);
-            hkString_memSet(S00cb4230_AddByteOffset(&body->m_pMotionState, sizeof(MotionState)), 0, 0);
-            pState->FUN_00c905b0();
+            hkpWorldOperationUtil_String::memCpy16NonEmpty(&body->m_pMotionState, pState, sizeof(MotionState) >> 4);
+            hkString_memSet(replaceMotionObject_AddByteOffset(&body->m_pMotionState, sizeof(MotionState)), 0, 0);
+            pState->hkReferencedObject_removeReference();
             body->UpdateBoundingVolume(node, body->getCollidable()->getShape());
         }
 
@@ -4496,14 +4517,14 @@ void __cdecl hkpWorldOperationUtil_replaceMotionObject(ThisObj* body, hkpMotion:
         else
         {
             MotionState localState;
-            S00cb4230_String::memCpy16NonEmpty(&localState, &body->m_pMotionState, sizeof(MotionState) >> 4);
+            hkpWorldOperationUtil_String::memCpy16NonEmpty(&localState, &body->m_pMotionState, sizeof(MotionState) >> 4);
             InertiaTensor inertiaTensor;
             MotionBase* pMotionBase = &body->m_pMotionState;
             pMotionBase->GetInverseScaleMatrix(inertiaTensor);
-            S00cb4230_MotionStateData* pStateData = localState.GetMotionState();
+            hkpWorldOperationUtil_MotionStateData* pStateData = localState.GetMotionState();
             float fRestitution = pStateData->m_fRestitution;
             float j = pStateData->m_fSurfaceFriction;
-            hkpRigidBody_createDynamicRigidMotion(newState, &localState.getPosition(), &localState.getRotation(), localState.FUN_00c86430(),
+            hkpRigidBody_createDynamicRigidMotion(newState, &localState.getPosition(), &localState.getRotation(), localState.GetMassValue_00c86430(),
                          &inertiaTensor, &localState.getCenterOfMassLocal(), j, fRestitution, &body->m_pMotionState);
             localState.getMotionStateAndVelocitiesAndDeactivationType(pMotionBase);
             pMotionBase->setLinearDamping(localState.getLinearDamping());
@@ -4516,7 +4537,7 @@ void __cdecl hkpWorldOperationUtil_replaceMotionObject(ThisObj* body, hkpMotion:
     {
         MotionBase* pObj;
         MotionState localState;
-        S00cb4230_String::memCpy16NonEmpty(&localState, &body->m_pMotionState, sizeof(MotionState) >> 4);
+        hkpWorldOperationUtil_String::memCpy16NonEmpty(&localState, &body->m_pMotionState, sizeof(MotionState) >> 4);
         if (newState == hkpMotion::MOTION_FIXED)
         {
             pObj = new (&body->m_pMotionState) BoxMotion(body->getPosition(), body->getRotation());
@@ -4533,7 +4554,7 @@ void __cdecl hkpWorldOperationUtil_replaceMotionObject(ThisObj* body, hkpMotion:
         }
         else
         {
-            pObj = new (&body->m_pMotionState) S00cb4230_Keyframed(body->getPosition(), body->getRotation());
+            pObj = new (&body->m_pMotionState) hkpKeyframedRigidMotion_Keyframed(body->getPosition(), body->getRotation());
             localState.getMotionStateAndVelocitiesAndDeactivationType(pObj);
         }
 
@@ -4541,7 +4562,7 @@ void __cdecl hkpWorldOperationUtil_replaceMotionObject(ThisObj* body, hkpMotion:
         {
             MotionState* cnt = new MotionState();
             unsigned short GetAllocationSize = cnt->m_04;
-            S00cb4230_String::memCpy16NonEmpty(cnt, &localState, sizeof(MotionState) >> 4);
+            hkpWorldOperationUtil_String::memCpy16NonEmpty(cnt, &localState, sizeof(MotionState) >> 4);
             cnt->m_04 = GetAllocationSize;
             cnt->m_06 = 1;
             pObj->m_118 = cnt;
@@ -4610,7 +4631,7 @@ static __forceinline void tallyAll(Cb4890_RemapTable* remap_, Cb4890_ElemArray* 
 }
 // Tallies element weights per remap index and packs them into slots bounded by the desired island size.
 // @fnv 0x00cb49e0
-// src: HAVOK_LIB 0x00cb49e0
+// src: XBOX_RETAIL_PDB 0x00cb49e0
 // pdb: mergeSmallSubgroups | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, checker, entities, groupsSizes, groupSparse
 // pdb locals: isActive
@@ -4670,9 +4691,9 @@ void mergeSmallSubgroups(hkpWorld* owner, int checker, MergeListArg entities, Cb
     ((Cb4890_RemapTable*)(*(volatile int*)&checker))->hkUnionFind_reindex(map, pos, groupsSizes);
 }
 
-namespace fnv_00cb5000 {
+namespace fnv_removeAttachedConstraints {
 extern "C" void _ReadWriteBarrier(void);
-struct FUN_00cb5000_obj
+struct hkReferencedObject_View
 {
     void Refresh();
 };
@@ -4699,7 +4720,7 @@ struct PtrVec
 
 struct Entry48
 {
-    FUN_00cb5000_obj* m_pEntryObject;
+    hkReferencedObject_View* m_pEntryObject;
     int unk04;
     int unk08;
     int unk0C;
@@ -4765,9 +4786,9 @@ struct OwnerObj
     int m_iPtrCount;
 };
 
-// Walks owner entries and pointers in reverse, calling Refresh and FUN_00cb3dd0 on each object and appending it to the output vector.
+// Walks owner entries and pointers in reverse, calling Refresh and removeConstraintImmediately on each object and appending it to the output vector.
 // @fnv 0x00cb5000
-// src: HAVOK_LIB 0x00cb5000
+// src: XBOX_RETAIL_PDB 0x00cb5000
 // pdb: hkpWorldOperationUtil::removeAttachedConstraints | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: entity, removedConstraints
 // pdb locals: constraint
@@ -4779,7 +4800,7 @@ void __cdecl hkpWorldOperationUtil_removeAttachedConstraints(OwnerObj* entity, P
     {
         do
         {
-            FUN_00cb5000_obj* pObj = entity->m_pEntries[i].m_pEntryObject;
+            hkReferencedObject_View* pObj = entity->m_pEntries[i].m_pEntryObject;
             pObj->Refresh();
             hkpWorldOperationUtil_removeConstraintImmediately(ctx, (int)pObj, 0);
             Holder* pHolder = hkMemoryRouter_getInstance();
@@ -4802,7 +4823,7 @@ void __cdecl hkpWorldOperationUtil_removeAttachedConstraints(OwnerObj* entity, P
     {
         do
         {
-            FUN_00cb5000_obj* pObj = (FUN_00cb5000_obj*)entity->m_pPtrs[i];
+            hkReferencedObject_View* pObj = (hkReferencedObject_View*)entity->m_pPtrs[i];
             pObj->Refresh();
             hkpWorldOperationUtil_removeConstraintImmediately(ctx, (int)pObj, 0);
             Holder* pHolder = hkMemoryRouter_getInstance();
@@ -4820,32 +4841,32 @@ void __cdecl hkpWorldOperationUtil_removeAttachedConstraints(OwnerObj* entity, P
         } while (i >= 0);
     }
 }
-}  // namespace fnv_00cb5000
+}  // namespace fnv_removeAttachedConstraints
 
-struct S00cb3ee0_Entry
+struct hkpWorldOperationUtil_Entry
 {
     int item;
     char* obj;
 };
 
-struct S00cb3ee0_Holder
+struct hkpWorldOperationUtil_Holder
 {
-    S00cb3ee0_Entry* entries;
+    hkpWorldOperationUtil_Entry* entries;
     int count;
 };
 
-struct S00cb3ee0_Sub
+struct hkpWorldOperationUtil_Sub
 {
-    S00cb3ee0_Holder* hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_00d081e0();
+    hkpWorldOperationUtil_Holder* hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked();
 };
 
 int PickIslandByValue(int a, int b, int c);
 void hkAgentNnMachine_CopyAndRelinkAgentEntry(int destTrack, int entry);
 void _hkAgentNnMachine_InternalDeallocateEntry(int track, int entry);
 
-// For each entry, calls FUN_00cfeca0 and FUN_00cfe020 if its owner byte at +0xe8 is 5, or if mode is 5 and PickIslandByValue returns motion+0xcc.
+// For each entry, calls hkAgentNnMachine_CopyAndRelinkAgentEntry and hkAgentNnMachine_InternalDeallocateEntry if its owner byte at +0xe8 is 5, or if mode is 5 and PickIslandByValue returns motion+0xcc.
 // @fnv 0x00cb3ee0
-// src: HAVOK_LIB 0x00cb3ee0
+// src: XBOX_RETAIL_PDB 0x00cb3ee0
 // pdb: hkpWorldOperationUtil::removeAttachedAgentsConnectingTheEntityAndAFixedPartnerEntityPlus | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: trackToScan, entity, agentsRemoved, newMotionType
 void hkpWorldOperationUtil_removeAttachedAgentsConnectingTheEntityAndAFixedPartnerEntityPlus(void* trackToScan, MotionObj* entity, void* agentsRemoved, int newMotionType)
@@ -4854,13 +4875,13 @@ void hkpWorldOperationUtil_removeAttachedAgentsConnectingTheEntityAndAFixedPartn
     char* a2 = (char*)entity;
     int a3 = (int)agentsRemoved;
     int a4 = newMotionType;
-    S00cb3ee0_Holder* h = ((S00cb3ee0_Sub*)((char*)a2 + 0x10))->hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_00d081e0();
+    hkpWorldOperationUtil_Holder* h = ((hkpWorldOperationUtil_Sub*)((char*)a2 + 0x10))->hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked();
     int i = 0;
     if (h->count > 0)
     {
         do
         {
-            S00cb3ee0_Entry* e = &h->entries[i];
+            hkpWorldOperationUtil_Entry* e = &h->entries[i];
             char* obj = e->obj;
             char* esi = obj + (signed char)obj[0x10];
             if (*(unsigned char*)(esi + 0xe8) == 5)
@@ -4927,7 +4948,7 @@ void __cdecl hkArrayUtil__reserve(hkMemoryAllocator& mem, void* array, int numEl
 
 
 
-// The shared world header does not yet declare FUN_00c910b0().
+// The shared world header does not yet declare nullsub_6().
 struct S55Owner
 {
 
@@ -5034,9 +5055,9 @@ void __cdecl hkpWorldOperationUtil_internalDeactivateIsland(S55Owner* owner, hkp
 
 extern "C" void __cdecl hkpWorldOperationUtil_mergeIslands(S55Owner* owner, ObjB* entityA, ObjB* entityB);
 
-// Sorts owner->m_40, then drains it by popping items, compacting their m_38 arrays, and applying state changes via FUN_00cb5100, FUN_00cb5310, or FUN_00cb5570.
+// Sorts owner->m_40, then drains it by popping items, compacting their m_38 arrays, and applying state changes via internalActivateIsland, internalDeactivateIsland, or mergeIslands.
 // @fnv 0x00cb55d0
-// src: HAVOK_LIB 0x00cb55d0
+// src: XBOX_RETAIL_PDB 0x00cb55d0
 // pdb: hkpWorldOperationUtil::cleanupDirtyIslands | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world
 // pdb locals: assertBuf, ostr
@@ -5050,9 +5071,9 @@ void __cdecl hkpWorldOperationUtil_cleanupDirtyIslands(S55Owner* owner)
 
     if (owner->m_40.m_iElementCount > 1)
 
-        hkAlgorithm_quickSortRecursive_hkFreeList_Block_hkBool_cdecl_hkFreeList_Block_const_hkFreeList_Block_const((S_00dd7d00_Item**)owner->m_40.m_data, 0, owner->m_40.m_iElementCount - 1,
+        hkAlgorithm_quickSortRecursive_hkFreeList_Block_hkBool_cdecl_hkFreeList_Block_const_hkFreeList_Block_const((hkAlgorithm_Item**)owner->m_40.m_data, 0, owner->m_40.m_iElementCount - 1,
 
-                     (S_00dd7d00_Less)worldOperationUtil_less_hkSimulationIslandPtr);
+                     (quickSortRecursive_hkpSimulationIsland_hkBool___cdecl_hkpSimulationIsland_const_hkpSimulationIsland_const_Less)worldOperationUtil_less_hkSimulationIslandPtr);
 
     for (int i = 0; i < owner->m_40.m_iElementCount; i++)
     {
@@ -5148,7 +5169,7 @@ void __cdecl hkpWorldOperationUtil_cleanupDirtyIslands(S55Owner* owner)
                 n = it->unk1C;
 
             hkpSimulationIsland* r =
-                (hkpSimulationIsland*)findSmallSparseActiveIsland((hkpWorld*)owner, (List_cb3d10*)&owner->m_28, n, (hkpSimulationIsland*)it);
+                (hkpSimulationIsland*)findSmallSparseActiveIsland((hkpWorld*)owner, (findSmallSparseActiveIsland_List*)&owner->m_28, n, (hkpSimulationIsland*)it);
 
             if (r)
 
@@ -5161,7 +5182,7 @@ void __cdecl hkpWorldOperationUtil_cleanupDirtyIslands(S55Owner* owner)
 
 extern "C" void _ReadWriteBarrier();
 
-namespace fnv_00cb4640 {
+namespace fnv_addEntitySI {
 // The shared island header lacks the entity-add method and world-taking constructor below.
 struct TaskNode
 {
@@ -5200,7 +5221,7 @@ struct TaskNode
     int unk48;
     int unk4c;
     void hkpSimulationIsland_internalAddEntity(hkpEntity* entity);
-    TaskNode* FUN_00d07830(hkpWorld* arg);
+    TaskNode* hkpSimulationIsland_View(hkpWorld* arg);
 };
 struct TaskList
 {
@@ -5223,9 +5244,9 @@ struct TaskHeap
     virtual TaskNode* alloc(int size);
 };
 
-// Sets b's parent to a, then calls FUN_00d07420 with b on a node of a: node20 if b's type is 5, else one found or allocated in list28/list34 or list28's first.
+// Sets b's parent to a, then calls internalAddEntity with b on a node of a: node20 if b's type is 5, else one found or allocated in list28/list34 or list28's first.
 // @fnv 0x00cb4640
-// src: HAVOK_LIB 0x00cb4640
+// src: XBOX_RETAIL_PDB 0x00cb4640
 // pdb: hkpWorldOperationUtil::addEntitySI | hkpWorldOperationUtil.obj | retail, upstream name already matches, high
 // pdb params: world, entity, initialActivationState
 // pdb locals: newIsland, assertBuf, ostr
@@ -5245,7 +5266,7 @@ void __cdecl hkpWorldOperationUtil_addEntitySI(hkpWorld* apParent, hkpEntity* en
         if (active)
         {
             list = reinterpret_cast<TaskList*>(&apParent->m_activeSimulationIslands);
-            TaskNode* found = (TaskNode*)::findSmallSparseActiveIsland((::hkpWorld*)apParent, (::List_cb3d10*)list, 4, 0);
+            TaskNode* found = (TaskNode*)::findSmallSparseActiveIsland((::hkpWorld*)apParent, (::findSmallSparseActiveIsland_List*)list, 4, 0);
             if (found)
             {
                 found->hkpSimulationIsland_internalAddEntity(entity);
@@ -5256,18 +5277,18 @@ void __cdecl hkpWorldOperationUtil_addEntitySI(hkpWorld* apParent, hkpEntity* en
         {
             list = reinterpret_cast<TaskList*>(&apParent->m_inactiveSimulationIslands);
         }
-        ::S_00c6aca0_Router* router = ::hkMemoryRouter_getInstance();
+        ::S__Router_Router* router = ::hkMemoryRouter_getInstance();
         TaskHeap* heap = (TaskHeap*)router->m10;
         TaskNode* raw = heap->alloc(0x6c);
         raw->size04 = 0x6c;
-        node = raw->FUN_00d07830(apParent);
+        node = raw->hkpSimulationIsland_View(apParent);
         node->high26 = active;
         node->low26 = active;
         node->index20 = (short)list->count;
         node->id24 = (unsigned char)node->index20;
         router = ::hkMemoryRouter_getInstance();
         if (list->count == (list->capacity & 0x3fffffff))
-            ::fnv_00cb5480::ResizeAudioStream(router->m10, list, 4);
+            ::fnv_markIslandInactiveMt::ResizeAudioStream(router->m10, list, 4);
         TaskNode** slot = list->data + list->count;
         _ReadWriteBarrier();
         *slot = node;

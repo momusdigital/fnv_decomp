@@ -7,10 +7,10 @@
 void __stdcall InsertSortedNode(NiVBBlock*);
 
 // The shared NiVBSet header lacks the list head, threshold, InsertSortedNode,
-// RemoveFirstNodeAtLeast and FUN_00e94580 used by the local set views below.
+// RemoveFirstNodeAtLeast and CreateBlock used by the local set views below.
 
 // @fnv 0x00e94490
-// src: COMMUNITY 0x00e94490
+// src: XBOX_RETAIL_PDB 0x00e94490
 // pdb: NiVBSet::FreeChip | NiVBSet.obj | retail, upstream name already matches, high
 // pdb params: uiBlockIndex, uiChipIndex
 // pdb locals: uiPreFreeSpace, pkVBBlock
@@ -28,7 +28,7 @@ void NiVBSet::FreeChip(unsigned int uiBlockIndex, unsigned int uiChipIndex)
     RemoveNode(pkVBBlock);
     if (pkVBBlock->m_uiValue28 == pkVBBlock->m_uiSize)
     {
-        m_kBlockArray.FUN_00a93c50(uiBlockIndex);
+        m_kBlockArray.RemoveAt(uiBlockIndex);
         NiVBSet_FreeBlock(pkVBBlock);
     }
     else
@@ -40,7 +40,7 @@ void NiVBSet::FreeChip(unsigned int uiBlockIndex, unsigned int uiChipIndex)
 // InsertSortedNode: insert a block into a key-sorted doubly linked list owned by this set.
 // Head pointer lives at +0x2c; each node has key at +0x24, next at +0x3c, prev at +0x40.
 
-struct FUN_00e94220_cls
+struct InsertSortedNode_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -61,7 +61,7 @@ struct FUN_00e94220_cls
 // Inserts a block into the doubly linked list ordered by m_24, updating head, next and back pointers.
 // @fnv 0x00e94220
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,NiVBSet *>::~NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,NiVBSet *> | NiStaticGeometryGroup.obj | debug, object-file run extension, low
-void FUN_00e94220_cls::InsertSortedNode(NiVBBlock* node)
+void InsertSortedNode_Class::InsertSortedNode(NiVBBlock* node)
 {
     if (m_pFirstNode != 0)
     {
@@ -103,8 +103,8 @@ void FUN_00e94220_cls::InsertSortedNode(NiVBBlock* node)
     }
 }
 
-extern unsigned int DAT_011c0cdc;
-extern int DAT_010f0f8c;
+extern unsigned int g_uiVBBlockPreallocCount;
+extern int NiTPrimitiveArray_PAVNiVBChip_vtable;
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 __forceinline NiVBBlock* InitializeVBBlock(NiVBBlock* block)
 {
@@ -113,16 +113,16 @@ __forceinline NiVBBlock* InitializeVBBlock(NiVBBlock* block)
     block->m_apkChips.m_36 = 0;
     block->m_apkChips.m_38 = 0;
     block->m_apkChips.m_30 = 0;
-    block->m_apkChips.unk00 = &DAT_010f0f8c;
+    block->m_apkChips.unk00 = &NiTPrimitiveArray_PAVNiVBChip_vtable;
     block->ClearAllData();
     return block;
 }
-extern NiVBBlock* DAT_0126fa30;
-// Allocates DAT_011c0cdc NiVBBlock objects, initializes each, and links them into a doubly linked list headed by DAT_0126fa30.
+extern NiVBBlock* g_pkVBBlockFreeList;
+// Allocates g_uiVBBlockPreallocCount NiVBBlock objects, initializes each, and links them into a doubly linked list headed by g_pkVBBlockFreeList.
 // @fnv 0x00e944f0
 void __cdecl AllocateVBBlocks()
 {
-    for (unsigned int i = 0; i < DAT_011c0cdc; ++i)
+    for (unsigned int i = 0; i < g_uiVBBlockPreallocCount; ++i)
     {
         NiVBBlock* pRawBlock = static_cast<NiVBBlock*>(Object_DispatchCommandFour(sizeof(NiVBBlock)));
         NiVBBlock* p = pRawBlock ? InitializeVBBlock(pRawBlock) : 0;
@@ -132,11 +132,11 @@ void __cdecl AllocateVBBlocks()
             previous->m_pkPrevBlock = reinterpret_cast<unsigned int>(next);
         if (next)
             next->m_pkNextBlock = reinterpret_cast<unsigned int>(previous);
-        if (DAT_0126fa30)
-            DAT_0126fa30->m_pkPrevBlock = reinterpret_cast<unsigned int>(p);
-        p->m_pkNextBlock = reinterpret_cast<unsigned int>(DAT_0126fa30);
+        if (g_pkVBBlockFreeList)
+            g_pkVBBlockFreeList->m_pkPrevBlock = reinterpret_cast<unsigned int>(p);
+        p->m_pkNextBlock = reinterpret_cast<unsigned int>(g_pkVBBlockFreeList);
         p->m_pkPrevBlock = 0;
-        DAT_0126fa30 = p;
+        g_pkVBBlockFreeList = p;
     }
 }
 
@@ -151,7 +151,7 @@ struct VBSet
 };
 
 // @fnv 0x00e94650
-// src: COMMUNITY 0x00e94650
+// src: XBOX_RETAIL_PDB 0x00e94650
 // pdb: NiVBSet::AllocateChip | NiVBSet.obj | retail, upstream name already matches, high
 // pdb params: uiSize, bForceNewBlock
 // pdb locals: pkVBChip, pkVBBlock
@@ -177,7 +177,7 @@ struct VBArray
 {
     unsigned int m_uiCount;
     VBLayout** m_pData;
-    void FUN_00ba3aa0(unsigned int, VBLayout**);
+    void SetAt(unsigned int, VBLayout**);
 };
 // Chip layout used by the block's chip array and the chip free list.
 struct VBLayout
@@ -226,7 +226,7 @@ unsigned int __fastcall FreeVBBlock(NiVBBlock* object, void*, unsigned int index
         pLayout->m_uiValue24 = pLayout->m_uiSize - pLayout->m_uiValue20;
         pLayout->m_uiValue28 += result;
         VBLayout* removed = 0;
-        reinterpret_cast<VBArray*>(&pLayout->m_apkChips)->FUN_00ba3aa0(index, &removed);
+        reinterpret_cast<VBArray*>(&pLayout->m_apkChips)->SetAt(index, &removed);
         block->m_pkPrev = 0;
         block->m_pkNext = g_pkFreeList;
         if (g_pkFreeList)
@@ -258,6 +258,7 @@ struct HashTableBase
 };
 // Looks up key in the bucket chain, updates the value if found, otherwise allocates, initializes and prepends a new node and increments elementCount.
 // @fnv 0x00b57ea0
+// src: XBOX_DEBUG_PDB 0x00b57ea0
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,NiNode *,unsigned int>::SetAt | NiBSBoneLODController.obj | debug, call graph, medium
 // pdb params: key, val
 // pdb locals: pkItem, uiIndex, uiDepth
@@ -309,12 +310,12 @@ struct VBSetX
 
 __forceinline NiVBBlock* PopBlock()
 {
-    if (!DAT_0126fa30)
+    if (!g_pkVBBlockFreeList)
         AllocateVBBlocks();
-    NiVBBlock* block = DAT_0126fa30;
-    DAT_0126fa30 = reinterpret_cast<NiVBBlock*>(DAT_0126fa30->m_pkNextBlock);
-    if (DAT_0126fa30)
-        DAT_0126fa30->m_pkPrevBlock = 0;
+    NiVBBlock* block = g_pkVBBlockFreeList;
+    g_pkVBBlockFreeList = reinterpret_cast<NiVBBlock*>(g_pkVBBlockFreeList->m_pkNextBlock);
+    if (g_pkVBBlockFreeList)
+        g_pkVBBlockFreeList->m_pkPrevBlock = 0;
     block->m_pkNextBlock = 0;
     block->m_pkPrevBlock = 0;
     return block;
@@ -322,7 +323,7 @@ __forceinline NiVBBlock* PopBlock()
 
 // Allocates a NiVBBlock of at least uiSize bytes via the device, fills its fields, and inserts it into the VBArr.
 // @fnv 0x00e94580
-// src: COMMUNITY 0x00e94580
+// src: XBOX_RETAIL_PDB 0x00e94580
 // pdb: NiVBSet::CreateBlock | NiVBSet.obj | retail, upstream name already matches, high
 // pdb params: uiSize
 // pdb locals: pkVB, d3dRet, pkVBBlock, uiVBSize, uiIndex
@@ -354,7 +355,7 @@ NiVBBlock* VBSetX::NiVBSet_CreateBlock(unsigned int uiSize)
     return p;
 }
 
-extern "C" void __cdecl _NiFree_00aa10f0(void*);
+extern "C" void __cdecl NiFree_00aa10f0(void*);
 struct VBReleaseInterface
 {
     virtual long __stdcall QueryInterface(const void*, void**) = 0;
@@ -364,10 +365,10 @@ struct VBReleaseInterface
 
 #include "../../../../include/NiTMallocInterface.h"
 #include "../../../../include/NiTArray.h"
-// Gamebryo NiTArray.inl / NiTCollection.h bodies the original inlines (FUN_00aa10f0 = NiFree)
+// Gamebryo NiTArray.inl / NiTCollection.h bodies the original inlines (NiFree = NiFree)
 template <class T> inline void NiTMallocInterface<T>::Deallocate(T* pArray)
 {
-    _NiFree_00aa10f0(pArray);
+    NiFree_00aa10f0(pArray);
 }
 template <class T, class TAlloc> inline NiTArray<T, TAlloc>::~NiTArray()
 {
@@ -424,15 +425,15 @@ void VBSetCleanup::NiVBSet_dtor()
                 previous->m_pkPrevBlock = reinterpret_cast<unsigned int>(next);
             if (next)
                 next->m_pkNextBlock = reinterpret_cast<unsigned int>(previous);
-            NiVBBlock* head = DAT_0126fa30;
+            NiVBBlock* head = g_pkVBBlockFreeList;
             if (head)
             {
                 head->m_pkPrevBlock = reinterpret_cast<unsigned int>(block);
-                head = DAT_0126fa30;
+                head = g_pkVBBlockFreeList;
             }
             block->m_pkNextBlock = reinterpret_cast<unsigned int>(head);
             block->m_pkPrevBlock = 0;
-            DAT_0126fa30 = block;
+            g_pkVBBlockFreeList = block;
         }
     }
     if (buffer)

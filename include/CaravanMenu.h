@@ -29,7 +29,7 @@ public:
         int b;
         int c;
         int d;
-        void FUN_008454f0(bool);
+        void Clear_Class_008454f0(bool);
     };
 
     struct OtherMember
@@ -40,8 +40,8 @@ public:
         int b;
         int c;
         int d;
-        unsigned int FUN_0044ddc0();
-        void FUN_008454f0(bool);
+        unsigned int GetFlags_0044ddc0_2();
+        void Clear_Class_008454f0(bool);
     };
 
     union
@@ -768,10 +768,10 @@ public:
     char HasAllTiles();
     bool HasFlag(unsigned int flag);
     void Enable(int mask, int set);
-    bool IsFlagSet_00740f10(unsigned int flag);
+    bool HasFlag_00740f10(unsigned int flag);
 
-    int GetClass_0073bb30();
-    void FUN_0073bba0();
+    int ScalarDeletingDestructor();
+    void CaravanMenu_Class();
     void* Destroy(unsigned int flags);
     bool RebuildCardLists();
     void InitCaravanTable();

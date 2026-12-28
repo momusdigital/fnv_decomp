@@ -8,16 +8,17 @@
 #include "../../../../include/NiTriShapeData.h"
 #include "../../../../include/StrArr.h"
 
-void __fastcall FUN_00a7b8c0(void*);
+void __fastcall DestroyTriShapeData_00a7b8c0(void*);
 
 #include "../../../../include/NiMemObject.h"
 
-// Calls FUN_00a7b8c0 on pThis, then frees pThis with NiMemObject::operator delete when flags has bit 1 set, and returns pThis.
+// Calls DestroyTriShapeData_00a7b8c0 on pThis, then frees pThis with NiMemObject::operator delete when flags has bit 1 set, and returns pThis.
 // @fnv 0x00a7b920
+// src: EXE 0x00a7b920
 // pdb: NiTriShapeData::`scalar deleting destructor' | NiTriShapeData.obj | retail, object-file gap fill, low
-void* __fastcall FUN_00a7b920(void* pThis, int, unsigned int flags)
+void* __fastcall ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
-    FUN_00a7b8c0(pThis);
+    DestroyTriShapeData_00a7b8c0(pThis);
     if (flags & 1)
         NiMemObject::operator delete(pThis, 0x58);
     return pThis;
@@ -27,7 +28,7 @@ void __cdecl _NiFreeAlias(void*);
 
 // Replaces the triangle list and updates the triangle and index counts.
 // @fnv 0x00a7b6c0
-// src: COMMUNITY 0x00a7b6c0
+// src: XBOX_RETAIL_PDB 0x00a7b6c0
 // pdb: NiTriShapeData::Replace | NiTriShapeData.obj | retail, upstream name already matches, high
 // pdb params: usTriangles, pusTriList
 void __fastcall NiTriShapeData_Replace(NiTriShapeData* self, int, unsigned short ausValue, unsigned short* apusBuffer)
@@ -71,16 +72,16 @@ void __fastcall NiTriShapeData_GetStripData(NiTriShapeData* self, int, unsigned 
     *p4 = self->m_usTriangles * 3;
 }
 
-extern const char* const g_011f5af4_arg1;
+extern const char* const g_kGeometryPacketCheckRTTI_arg1;
 
 // @fnv 0x00a7b860
 // src: COMMUNITY 0x00a7b860
 const char* const* __fastcall NiTriShapeData_GetRTTI(void* self, int)
 {
-    return &g_011f5af4_arg1;
+    return &g_kGeometryPacketCheckRTTI_arg1;
 }
 
-struct FUN_00a7b870_T
+struct NiTriShapeData_ClearFields_Class_00a7b870
 {
     short a;
     int b;
@@ -88,7 +89,7 @@ struct FUN_00a7b870_T
 
 // @fnv 0x00a7b870
 // src: GUESS 0x00a7b870 (confidence: medium)
-FUN_00a7b870_T* __fastcall NiTriShapeData_ClearFields(FUN_00a7b870_T* self, int)
+NiTriShapeData_ClearFields_Class_00a7b870* __fastcall NiTriShapeData_ClearFields(NiTriShapeData_ClearFields_Class_00a7b870* self, int)
 {
     self->a = 0;
     self->b = 0;
@@ -123,10 +124,10 @@ Blk* Blk::FreeBlock(unsigned int flags)
     return this;
 }
 
-namespace fnv_00a7b8c0 {
+namespace fnv_DestroyTriShapeData {
 void __cdecl _NiFreeAlias(void*);
 extern MemoryManager g_memoryManager;
-extern void* DAT_0109dac4[];
+extern void* g_triShapeDataVtable_0109dac4[];
 
 struct Blk
 {
@@ -154,7 +155,7 @@ void __fastcall DestroyTriBasedGeomData(NiTriBasedGeomData*);
 // pdb: NiTriShapeData::~NiTriShapeData | NiTriShapeData.obj | retail, call graph (shared callers), low
 void __fastcall DestroyTriShapeData(NiTriShapeData* self)
 {
-    *(void**)self = DAT_0109dac4;
+    *(void**)self = g_triShapeDataVtable_0109dac4;
     if (self->m_pusTriList)
         _NiFreeAlias(self->m_pusTriList);
     if (self->m_pkSNAMemoryBlocks)
@@ -162,9 +163,9 @@ void __fastcall DestroyTriShapeData(NiTriShapeData* self)
     g_memoryManager.Deallocate(self->m_pkSharedNormals);
     DestroyTriBasedGeomData(self);
 }
-}  // namespace fnv_00a7b8c0
+}  // namespace fnv_DestroyTriShapeData
 
-extern const char* const g_011f5af4_arg1;
+extern const char* const g_kGeometryPacketCheckRTTI_arg1;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 char* __cdecl NiGetViewerString_00a7d510(const char*, unsigned int);
 char* __cdecl NiGetViewerString_00a7d5a0(const char*, void*);
@@ -181,12 +182,13 @@ void __cdecl AppendTrianglesInfo();
 
 // Appends the base entry, a formatted m_uiTriListLength value and a formatted m_pusTriList pointer to the StrArr.
 // @fnv 0x00a7bd60
+// src: XBOX_RETAIL_PDB 0x00a7bd60
 // pdb: NiTriShapeData::GetViewerStrings | NiTriShapeData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall AppendTriListInfo(NiTriShapeData* self, int, StrArr* pStrArr)
 {
     reinterpret_cast<void (__thiscall*)(NiTriBasedGeomData*, StrArr*)>(AppendTrianglesInfo)(self, pStrArr);
-    pStrArr->AppendInline(NiViewerStrings_NiGetViewerString_Title(g_011f5af4_arg1));
+    pStrArr->AppendInline(NiViewerStrings_NiGetViewerString_Title(g_kGeometryPacketCheckRTTI_arg1));
     pStrArr->AppendInline(NiGetViewerString_00a7d510("m_uiTriListLength", self->m_uiTriListLength));
     pStrArr->AppendInline(NiGetViewerString_00a7d5a0("m_pusTriList", self->m_pusTriList));
 }
@@ -226,6 +228,7 @@ struct SharedNormalArrayS
 
 // Saves the triangle list length, its presence flag and data, then the shared-normal array sizes and entries to the stream.
 // @fnv 0x00a7bbe0
+// src: XBOX_RETAIL_PDB 0x00a7bbe0
 // pdb: NiTriShapeData::SaveBinary | NiTriShapeData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bHasList, usI, usCount
@@ -253,15 +256,15 @@ void NiTriShapeData::SaveBinary(NiStream& stream)
     }
 }
 
-namespace fnv_00a7b940 {
+namespace fnv_LoadBinary {
 void* NiMalloc(unsigned int) throw();
 extern MemoryManager g_memoryManager;
 
-struct FUN_00a7b870
+struct NiTriShapeData_ClearFields_Class
 {
     unsigned short m_usElementCount;
     unsigned short* m_pusArray;
-    FUN_00a7b870() throw();
+    NiTriShapeData_ClearFields_Class() throw();
     static void* operator new[](unsigned int uiSize)
     {
         return g_memoryManager.Allocate(uiSize);
@@ -319,17 +322,18 @@ template <class T> inline void ReadBinaryValue(NiBinaryStream& kStream, T* pValu
     kStream.BinaryRead(pValue, uiNumEls * uiSize, &uiSize, 1);
 }
 
-}  // namespace fnv_00a7b940
+}  // namespace fnv_LoadBinary
 
 // Loads triangle data, then the shared-normal arrays allocated from a block pool.
 // @fnv 0x00a7b940
+// src: XBOX_RETAIL_PDB 0x00a7b940
 // pdb: NiTriShapeData::LoadBinary | NiTriShapeData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bHasList, usI, usCount, pusArray, pkBlock
 void NiTriShapeData::LoadBinary(NiStream& stream)
 {
 
-    using namespace fnv_00a7b940;
+    using namespace fnv_LoadBinary;
     NiStream* kStream = &stream;
     NiTriBasedGeomData::LoadBinary(*kStream);
 
@@ -343,14 +347,14 @@ void NiTriShapeData::LoadBinary(NiStream& stream)
 
     if (bHasList && m_uiTriListLength > 0)
     {
-        m_pusTriList = (unsigned short*)fnv_00a7b940::NiMalloc(m_uiTriListLength * 2);
+        m_pusTriList = (unsigned short*)fnv_LoadBinary::NiMalloc(m_uiTriListLength * 2);
         ReadBinaryValue(*GetIstr(kStream), m_pusTriList, m_uiTriListLength);
     }
 
     ReadBinaryValue(*GetIstr(kStream), m_usSharedNormalsArraySize);
     if (m_usSharedNormalsArraySize)
     {
-        reinterpret_cast<fnv_00a7b940::FUN_00a7b870*&>(m_pkSharedNormals) = new fnv_00a7b940::FUN_00a7b870[m_usSharedNormalsArraySize];
+        reinterpret_cast<fnv_LoadBinary::NiTriShapeData_ClearFields_Class*&>(m_pkSharedNormals) = new fnv_LoadBinary::NiTriShapeData_ClearFields_Class[m_usSharedNormalsArraySize];
         reinterpret_cast<IndexBufferBlock*&>(m_pkSNAMemoryBlocks) = new IndexBufferBlock(m_usSharedNormalsArraySize);
 
         for (unsigned short usI = 0; usI < m_usSharedNormalsArraySize; usI++)
@@ -378,13 +382,14 @@ void NiTriShapeData::LoadBinary(NiStream& stream)
                 pkBlock->m_pCurrentIndex += m_usPassCountLocal;
                 ReadBinaryValue(*GetIstr(kStream), pusArray, m_usPassCountLocal);
             }
-            reinterpret_cast<fnv_00a7b940::FUN_00a7b870*&>(m_pkSharedNormals)[usI].SetArray(m_usPassCountLocal, pusArray);
+            reinterpret_cast<fnv_LoadBinary::NiTriShapeData_ClearFields_Class*&>(m_pkSharedNormals)[usI].SetArray(m_usPassCountLocal, pusArray);
         }
     }
 }
 
 // Constructs the base geometry data, sets the triangle list length to 3*m_usTriangles, stores pusTriList and zeroes three members.
 // @fnv 0x00a7b630
+// src: XBOX_RETAIL_PDB 0x00a7b630
 // pdb: NiTriShapeData::NiTriShapeData | NiTriShapeData.obj | retail, call graph, high
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod, usTriangles, pusTriList
 NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiPoint3* pkVertex, NiPoint3* pkNormal,
@@ -424,11 +429,11 @@ NiTriShapeData* __fastcall NiTriShapeData_ctor(NiTriShapeData* self)
 bool __cdecl MatchesTriangleCount();
 
 // @fnv 0x00a7b7e0
-// src: XBOX_PDB 0x00a7b7e0
+// src: XBOX_RETAIL_PDB 0x00a7b7e0
 // pdb: NiTriShapeData::IsEqual | NiTriShapeData.obj | retail, call graph (shared callers), medium
 // pdb params: pkObject
 // pdb locals: pkData, uiQuantity
-bool NiTriShapeData::IsEqual_00a7b7e0(const NiTriShapeData* pkOther)
+bool NiTriShapeData::NiTriShapeData_IsEqual(const NiTriShapeData* pkOther)
 {
     if (!reinterpret_cast<bool (__thiscall*)(NiTriBasedGeomData*, const NiTriShapeData*)>(MatchesTriangleCount)(this, pkOther))
         return false;
@@ -462,12 +467,12 @@ bool NiTriShapeData::IsEqual_00a7b7e0(const NiTriShapeData* pkOther)
     return true;
 }
 
-namespace fnv_00ba3d30 {
-extern "C" char DAT_010b7fe4;
+namespace fnv_DestroyImageSpaceEffect {
+extern "C" char ImageSpaceEffect_vtable;
 
-void __cdecl _NiFree_00aa10f0(void*);
+void __cdecl NiFree_00aa10f0(void*);
 
-extern "C" MemoryManager DAT_011f6238;
+extern "C" MemoryManager g_memoryManager_011f6238_2;
 
 class HolderA
 {
@@ -484,7 +489,7 @@ class HolderA
 HolderA::~HolderA()
 {
     void* memory = m_pData;
-    _NiFree_00aa10f0(memory);
+    NiFree_00aa10f0(memory);
 }
 
 class HolderB
@@ -502,7 +507,7 @@ class HolderB
 HolderB::~HolderB()
 {
     void* memory = m_pData;
-    _NiFree_00aa10f0(memory);
+    NiFree_00aa10f0(memory);
 }
 
 class HolderC
@@ -520,7 +525,7 @@ class HolderC
 HolderC::~HolderC()
 {
     void* memory = m_pData;
-    _NiFree_00aa10f0(memory);
+    NiFree_00aa10f0(memory);
 }
 
 class HolderArray
@@ -532,7 +537,7 @@ class HolderArray
     unsigned short m_usUnknown0C;
     unsigned short m_usUnknown0E;
 
-    void __thiscall FUN_00ba3aa0(unsigned int index, void*& value);
+    void __thiscall SetAt(unsigned int index, void*& value);
 
     virtual ~HolderArray();
 };
@@ -540,10 +545,10 @@ class HolderArray
 HolderArray::~HolderArray()
 {
     void* memory = m_pData;
-    _NiFree_00aa10f0(memory);
+    NiFree_00aa10f0(memory);
 }
 
-extern int DAT_010b9d24;
+extern int HolderB_vtable;
 struct PlainHolder
 {
     void* vtable;
@@ -552,12 +557,12 @@ struct PlainHolder
     void Release()
     {
         void* memory = m_pData;
-        vtable = &DAT_010b9d24;
-        _NiFree_00aa10f0(memory);
+        vtable = &HolderB_vtable;
+        NiFree_00aa10f0(memory);
     }
 };
 
-class FUN_00ba3d30
+class DestroyImageSpaceEffect_Class
 {
   public:
     unsigned int unknown04;
@@ -567,14 +572,15 @@ class FUN_00ba3d30
     HolderArray m_holder38;
     PlainHolder m_holder48;
 
-    virtual ~FUN_00ba3d30();
+    virtual ~DestroyImageSpaceEffect_Class();
 };
 
-// Frees each non-null element of m_holder38 via DAT_011f6238, clears it, then releases m_holder48.
+// Frees each non-null element of m_holder38 via g_memoryManager_011f6238_2, clears it, then releases m_holder48.
 // @fnv 0x00ba3d30
+// src: GUESS 0x00ba3d30 (confidence: medium)
 // pdb: ImageSpaceEffect::~ImageSpaceEffect | ImageSpaceEffect.obj | retail, call graph, low
 // pdb locals: i
-FUN_00ba3d30::~FUN_00ba3d30()
+DestroyImageSpaceEffect_Class::~DestroyImageSpaceEffect_Class()
 {
 
     for (unsigned int index = 0; index < m_holder38.m_usElementCount; ++index)
@@ -582,14 +588,14 @@ FUN_00ba3d30::~FUN_00ba3d30()
         if (((void**)m_holder38.m_pData)[index])
         {
             void* element = ((void**)m_holder38.m_pData)[index];
-            DAT_011f6238.Deallocate(element);
+            g_memoryManager_011f6238_2.Deallocate(element);
             void* cleared = 0;
-            m_holder38.FUN_00ba3aa0(index, cleared);
+            m_holder38.SetAt(index, cleared);
         }
     }
     m_holder48.Release();
 }
-}  // namespace fnv_00ba3d30
+}  // namespace fnv_DestroyImageSpaceEffect
 
 // @fnv 0x00a7b850
 unsigned short* NiTriShapeData::GetTriangleList()

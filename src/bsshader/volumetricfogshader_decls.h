@@ -211,11 +211,11 @@ class VolumetricFogShaderVTable
     virtual void vfn_148();
 };
 
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* g_pkRenderer_011f9508;
 extern const char g_emptyTopicInfoPrompt[];
-extern const char DAT_010babec[];
-extern const char DAT_010bb0ac[];
-extern "C" const char DAT_010A1E50[];
+extern const char str_FogProps[];
+extern const char str_Fvars0[];
+extern "C" const char kDistantLODConstantName[];
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 220

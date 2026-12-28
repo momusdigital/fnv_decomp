@@ -3,45 +3,45 @@
 // src/gamebryo2.2/corelibs/niparticle/nipsysinitialrotanglevarctlr.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysinitialrotanglevarctlr.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern "C" void* g_012026e8;
+extern "C" void* ms_kRTTI_012026e8;
 
 // @fnv 0x00c2a080
 // src: COMMUNITY 0x00c2a080
 void* __cdecl NiPSysInitialRotAngleVarCtlr_GetRTTI()
 {
-    return &g_012026e8;
+    return &ms_kRTTI_012026e8;
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int uiSize);
-extern "C" char DAT_010beebc;
+extern "C" char NiPSysInitialRotAngleVarCtlr_vtable;
 
 struct Item
 {
     void* m_pkVtbl;
-    void FUN_00c32d80();
+    void NiPSysModifierFloatCtlr_View();
 };
 
 struct Creator
 {
-    void FUN_00c32de0(Item* pkItem, int iArg);
+    void CopyMemberData_00c32de0(Item* pkItem, int iArg);
     Item* CreateItem(int iArg);
 };
 
-// Allocates a 0x40-byte Item, initialises it, sets its vtable, passes it to FUN_00c32de0 with iArg, and returns it.
+// Allocates a 0x40-byte Item, initialises it, sets its vtable, passes it to CopyMemberData_00c32de0 with iArg, and returns it.
 // @fnv 0x00c2a0c0
 Item* Creator::CreateItem(int iArg)
 {
     Item* pkItem = (Item*)Object_DispatchCommandFour(0x40);
     if (pkItem)
     {
-        pkItem->FUN_00c32d80();
-        pkItem->m_pkVtbl = &DAT_010beebc;
+        pkItem->NiPSysModifierFloatCtlr_View();
+        pkItem->m_pkVtbl = &NiPSysInitialRotAngleVarCtlr_vtable;
     }
     else
     {
         pkItem = 0;
     }
-    FUN_00c32de0(pkItem, iArg);
+    CopyMemberData_00c32de0(pkItem, iArg);
     return pkItem;
 }
 

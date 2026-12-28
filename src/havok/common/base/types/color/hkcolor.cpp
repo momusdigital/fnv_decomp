@@ -7,8 +7,9 @@
 int __cdecl hkMath_hkFloatToInt(float f);
 unsigned int __cdecl PackBytesBigEndian(unsigned char r, unsigned char g, unsigned char b, unsigned char a);
 
-// Scales RGBA floats to 0-255 via FUN_00cbfef0 and packs them into a big-endian unsigned int via PackBytesBigEndian.
+// Scales RGBA floats to 0-255 via hkMath_hkFloatToInt and packs them into a big-endian unsigned int via PackBytesBigEndian.
 // @fnv 0x00cabb30
+// src: XBOX_RETAIL_PDB 0x00cabb30
 // pdb: hkColor::rgbFromFloats | hkColor.obj | retail, call graph, high
 // pdb params: red, green, blue, alpha
 // pdb locals: assertBuf, ostr

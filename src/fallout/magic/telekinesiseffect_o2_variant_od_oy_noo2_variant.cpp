@@ -10,31 +10,31 @@
 #include "../../../include/TelekinesisEffect.h"
 
 void __cdecl _Deallocate(void*);
-struct FUN_0082aab0_shell
+struct SetField644_Class
 {
     void SetField644(float value);
 };
-struct FUN_0082af40_shell
+struct bhkUnaryAction_View
 {
     float fTelekinesisStrength;  // +0x644
     float GetTelekinesisStrength();
 };
-struct FUN_008df040_shell
+struct Version_Class_008df040
 {
-    unsigned char __thiscall FUN_008df040();
+    unsigned char __thiscall Version();
 };
-extern FUN_008df040_shell* g_TESSaveLoadGame;
+extern Version_Class_008df040* g_TESSaveLoadGame;
 void* __cdecl Interface_GetTelekinesisREFR();
 struct Flt
 {
     operator unsigned int();
 };
-struct FUN_0082aa90_shell
+struct PlayerCharacter
 {
     unsigned int GetFloatAsUInt();
 };
 void* __cdecl bhkEntity_Getbhk(void const*);
-struct FUN_0082aeb0_shell
+struct bhkUnaryAction
 {
     void* __thiscall bhkUnaryAction_GethkRigidBody();
     void* __thiscall bhkUnaryAction_GetRigidBody();
@@ -93,7 +93,7 @@ class TelekinesisTarget
 class PlayerCameraT
 {
   public:
-    FUN_0082aeb0_shell* GetGrab();
+    bhkUnaryAction* GetGrab();
     void ReleaseGrab();
     const NiPoint3T& GetRotation();
 };
@@ -107,7 +107,7 @@ class GameSettingTableT
 extern GameSettingTableT g_kTelekinesisDistanceT;
 
 // @fnv 0x0082afa0
-// src: XBOX_PDB 0x0082afa0
+// src: XBOX_RETAIL_PDB 0x0082afa0
 // pdb: TelekinesisEffect::RemoveSpring | TelekinesisEffect.obj | retail, upstream name already matches, high
 // pdb locals: prb, pbody, dir, angle, impulseNI, rot, impulseHK
 void TelekinesisEffect::RemoveSpring()

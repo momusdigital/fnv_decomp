@@ -16,7 +16,7 @@ public:
     virtual void vf35();
     virtual bool vf37();
 
-    void FUN_00a56bb0();
+    void RunMorphAndFinishTask();
     static void* operator new[](size_t size, unsigned int count);
 
     MorphController* m_spMorphController; // src: XBOX_RETAIL_PDB +0xc (old: m_pkMorphController)

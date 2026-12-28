@@ -65,7 +65,7 @@ int __cdecl NiSprintf(char*, unsigned int, const char*, ...);
 
 // Allocates a string sized from pcPrefix and formats it as "<pcPrefix> = <mode name>" based on eMode, returning the buffer.
 // @fnv 0x00eacef0
-// src: XBOX_PDB 0x00eacef0
+// src: XBOX_RETAIL_PDB 0x00eacef0
 // pdb: NiCollisionData::GetViewerString | NiCollisionData.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, eMode
 // pdb locals: pString, uiLen
@@ -101,8 +101,8 @@ char* __stdcall NiCollisionData_GetViewerString(const char* pcPrefix, unsigned i
 }
 
 extern "C" void* _NiPoint3_ZERO;
-extern unsigned char DAT_011f4270;
-extern unsigned char DAT_011f4274;
+extern unsigned char g_fZeroVectorY;
+extern unsigned char g_fZeroVectorZ;
 
 // @fnv 0x00eacd30
 // src: XBOX_PDB 0x00eacd30
@@ -110,8 +110,8 @@ NiPoint3 NiCollisionData::GetVelocity()
 {
     NiPoint3 p;
     *(unsigned int*)&p.x = *(unsigned int*)&_NiPoint3_ZERO;
-    *(unsigned int*)&p.y = *(unsigned int*)&DAT_011f4270;
-    *(unsigned int*)&p.z = *(unsigned int*)&DAT_011f4274;
+    *(unsigned int*)&p.y = *(unsigned int*)&g_fZeroVectorY;
+    *(unsigned int*)&p.z = *(unsigned int*)&g_fZeroVectorZ;
     return p;
 }
 
@@ -141,6 +141,7 @@ void NiCollisionData::SetModelSpaceABV(NiBoundingVolume* pkBV)
 extern void* __cdecl NiBoundingVolume_CreateFromStream(void*);
 
 // @fnv 0x00eaceb0
+// src: XBOX_RETAIL_PDB 0x00eaceb0
 // pdb: NiCollisionData::Initialize | NiCollisionData.obj | retail, object-file gap fill, high
 // pdb params: pkData
 // pdb locals: puiArray, uiCreateABVFromStream, pkBV
@@ -156,7 +157,7 @@ void __fastcall AssignFromSource(NiCollisionData* self, void*, void* pSource)
 }
 
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_00eacde0, then deletes this with size 0x50 when bit 0 of uFlags is set, and returns this.
+// Calls NiCollisionData::~NiCollisionData, then deletes this with size 0x50 when bit 0 of uFlags is set, and returns this.
 // @fnv 0x00ead0b0
 void* NiCollisionData::DestroyIfFlagged(unsigned int auiFlags)
 {
@@ -192,7 +193,7 @@ struct Helper38
 };
 
 // @fnv 0x00ead330
-// src: XBOX_PDB 0x00ead330
+// src: XBOX_RETAIL_PDB 0x00ead330
 // pdb: NiCollisionData::SetSceneGraphObject | NiCollisionData.obj | retail, upstream name already matches, high
 // pdb params: pkSceneObject
 void NiCollisionData::SetSceneGraphObject(NiAVObject* pkSceneObject)
@@ -247,16 +248,16 @@ void __fastcall LinkCollisionData(NiCollisionData* self, void*, void* stream)
     }
 }
 
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_00a7d330(const char*);
 
 // @fnv 0x00ead870
-// src: XBOX_PDB 0x00ead870
+// src: XBOX_RETAIL_PDB 0x00ead870
 // pdb: NiCollisionData::GetViewerStrings | NiCollisionData.obj | retail, object-file run extension, low
 // pdb params: pkStrings
 void NiCollisionData::GetViewerStrings_00ead870(StrArr* pkStrings)
 {
-    FUN_00a81100(pkStrings);
-    char* pszDup = _FUN_00a7d330((const char*)NiCollisionData_ms_RTTI);
+    NiCollisionObject_GetViewerStrings(pkStrings);
+    char* pszDup = NiGetViewerString_00a7d330((const char*)NiCollisionData_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMax = pkStrings->m_usMaxSize;
     if (uiSize >= uiMax)
@@ -265,7 +266,7 @@ void NiCollisionData::GetViewerStrings_00ead870(StrArr* pkStrings)
     AddViewerStrings((NiViewerStringsArray*)pkStrings);
 }
 
-// FUN_00eacd00 - forwards its single argument to the collection's stream
+// RegisterStreamables - forwards its single argument to the collection's stream
 // writer and reports the writer's byte sized result as a bool.
 //
 // Original body (18 bytes):
@@ -282,7 +283,7 @@ void NiCollisionData::GetViewerStrings_00ead870(StrArr* pkStrings)
 extern "C" unsigned char __stdcall MyColl_WriteToStream(void* kStream);
 
 // @fnv 0x00eacd00
-// src: XBOX_PDB 0x00eacd00
+// src: XBOX_RETAIL_PDB 0x00eacd00
 // pdb: NiCollisionData::RegisterStreamables | NiCollisionData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 bool __stdcall NiCollisionData_RegisterStreamables(void* kStream)
@@ -290,13 +291,14 @@ bool __stdcall NiCollisionData_RegisterStreamables(void* kStream)
     return MyColl_WriteToStream(kStream);
 }
 
-extern unsigned char DAT_010f18bc;
-extern unsigned int DAT_011f426c;
+extern unsigned char NiCollisionData_vtable;
+extern unsigned int ZERO_011f426c;
 
 inline void* __cdecl operator new(unsigned int, void* memory) { return memory; }
 
 // Initialize the base, zero collision buffers and copy the default velocities.
 // @fnv 0x00eacd60
+// src: XBOX_RETAIL_PDB 0x00eacd60
 // pdb: NiCollisionData::NiCollisionData | NiCollisionData.obj | retail, upstream name already matches, high
 // pdb params: pkSceneObject
 NiCollisionData::NiCollisionData() : NiCollisionObject((void*)0)
@@ -305,12 +307,12 @@ NiCollisionData::NiCollisionData() : NiCollisionObject((void*)0)
     m_pkWorldNormal = 0;
     m_bWorldVerticesNeedUpdate = 0;
     m_bWorldNormalsNeedUpdate = 0;
-    *(unsigned int*)&m_kLocalVelocity.x = DAT_011f426c;
-    *(unsigned int*)&m_kLocalVelocity.y = *(unsigned int*)&DAT_011f4270;
-    *(unsigned int*)&m_kLocalVelocity.z = *(unsigned int*)&DAT_011f4274;
-    *(unsigned int*)&m_kWorldVelocity.x = DAT_011f426c;
-    *(unsigned int*)&m_kWorldVelocity.y = *(unsigned int*)&DAT_011f4270;
-    *(unsigned int*)&m_kWorldVelocity.z = *(unsigned int*)&DAT_011f4274;
+    *(unsigned int*)&m_kLocalVelocity.x = ZERO_011f426c;
+    *(unsigned int*)&m_kLocalVelocity.y = *(unsigned int*)&g_fZeroVectorY;
+    *(unsigned int*)&m_kLocalVelocity.z = *(unsigned int*)&g_fZeroVectorZ;
+    *(unsigned int*)&m_kWorldVelocity.x = ZERO_011f426c;
+    *(unsigned int*)&m_kWorldVelocity.y = *(unsigned int*)&g_fZeroVectorY;
+    *(unsigned int*)&m_kWorldVelocity.z = *(unsigned int*)&g_fZeroVectorZ;
     m_usNumTriangles = 0;
     m_pkModelABV = 0;
     m_pkWorldABV = 0;
@@ -323,10 +325,10 @@ NiCollisionData::NiCollisionData() : NiCollisionObject((void*)0)
 
 }
 
-extern unsigned char DAT_010f18bc;
-extern unsigned char DAT_011f6238;
+extern unsigned char NiCollisionData_vtable;
+extern unsigned char g_memoryManager_011f6238_2;
 
-struct FUN_00aa4060_shell
+struct MemoryManager_View
 {
     void __thiscall MemoryManager_Deallocate(unsigned int);
 };
@@ -346,9 +348,9 @@ struct SpawnedObj
 void NiCollisionData::NiCollisionData_dtor()
 {
     unsigned int a = (unsigned int)m_pkWorldVertex;
-    *(void**)this = &DAT_010f18bc;
-    ((FUN_00aa4060_shell*)&DAT_011f6238)->MemoryManager_Deallocate(a);
-    ((FUN_00aa4060_shell*)&DAT_011f6238)->MemoryManager_Deallocate((unsigned int)m_pkWorldNormal);
+    *(void**)this = &NiCollisionData_vtable;
+    ((MemoryManager_View*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(a);
+    ((MemoryManager_View*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate((unsigned int)m_pkWorldNormal);
     if (m_pkModelABV != 0)
     {
         delete m_pkModelABV;
@@ -365,9 +367,9 @@ void NiCollisionData::NiCollisionData_dtor()
     DestroyCollisionObject((NiCollisionObject*)this);
 }
 
-extern void(__cdecl* g_011aa050)(unsigned short, unsigned int, void*, void*);
+extern void(__cdecl* g_pfnTransformPoints)(unsigned short, unsigned int, void*, void*);
 
-struct S_00ead250_Second
+struct NiCollisionData_Second
 {
     virtual void m00()
     {}
@@ -456,9 +458,9 @@ struct S_00ead250_Second
     unsigned int unk20;
 };
 
-// If unk08's m18() result is non-null and m_pWorldVertices and unk48 are set, calls g_011aa050 with the second object's unk20 and m90() and clears unk48.
+// If unk08's m18() result is non-null and m_pWorldVertices and unk48 are set, calls g_pfnTransformPoints with the second object's unk20 and m90() and clears unk48.
 // @fnv 0x00ead250
-// src: XBOX_PDB 0x00ead250
+// src: XBOX_RETAIL_PDB 0x00ead250
 // pdb: NiCollisionData::UpdateWorldVertices | NiCollisionData.obj | retail, upstream name already matches, high
 // pdb locals: pkGeom
 void NiCollisionData::UpdateWorldVertices()
@@ -471,21 +473,21 @@ void NiCollisionData::UpdateWorldVertices()
 
         if (object != 0 && m_pkWorldVertex != 0 && m_bWorldVerticesNeedUpdate != 0)
         {
-            S_00ead250_Second* second = *reinterpret_cast<S_00ead250_Second**>((char*)object + 0xB8);
+            NiCollisionData_Second* second = *reinterpret_cast<NiCollisionData_Second**>((char*)object + 0xB8);
             unsigned int value20 = second->unk20;
             unsigned short value90 = second->m90();
 
-            g_011aa050(value90, value20, m_pkWorldVertex, (void*)((char*)object + 0x68));
+            g_pfnTransformPoints(value90, value20, m_pkWorldVertex, (void*)((char*)object + 0x68));
 
             m_bWorldVerticesNeedUpdate = 0;
         }
     }
 }
 
-struct FUN_00ead2b0_node
+struct NiCollisionData_node
 {
     void* vft;
-    FUN_00ead2b0_node* m_04;
+    NiCollisionData_node* m_04;
 };
 
 // These base implementations are absent from the shared NiCollisionObject
@@ -494,13 +496,14 @@ bool __cdecl CollisionObjectIsEqual();
 
 // Checks Probe(other), a node list for g_0126fab4, equal m_28/m_24, and equal m_2c unk0c values; returns true on match, false otherwise.
 // @fnv 0x00ead2b0
+// src: XBOX_RETAIL_PDB 0x00ead2b0
 // pdb: NiCollisionData::IsEqual | NiCollisionData.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkCD
 bool NiCollisionData::IsEqual(NiObject* pkObject) const
 {
     NiCollisionData* other = (NiCollisionData*)pkObject;
-    FUN_00ead2b0_node* node;
+    NiCollisionData_node* node;
     NiBoundingVolume* a;
     NiBoundingVolume* b;
     if (!((bool (__thiscall*)(const NiCollisionData*, NiObject*))CollisionObjectIsEqual)(this, other))
@@ -511,14 +514,14 @@ bool NiCollisionData::IsEqual(NiObject* pkObject) const
     {
         goto fail;
     }
-    node = (FUN_00ead2b0_node*)other->GetRTTI();
+    node = (NiCollisionData_node*)other->GetRTTI();
     if (node == 0)
     {
         goto fail;
     }
     do
     {
-        if (node == (FUN_00ead2b0_node*)&NiCollisionData_ms_RTTI)
+        if (node == (NiCollisionData_node*)&NiCollisionData_ms_RTTI)
         {
             goto found;
         }
@@ -1024,7 +1027,7 @@ NiObject* NiCollisionData::MakeClone(CloningProcess& arg)
     return result;
 }
 
-extern unsigned char DAT_0126fab0;
+extern unsigned char g_bCollisionDataUpdateEnabled;
 
 __forceinline NiPoint3 AddVelocity(const NiPoint3& kA, const NiPoint3& kB)
 {
@@ -1058,7 +1061,7 @@ void NiCollisionData::Unk_24(NiUpdateData& arData)
     {
         m_pkWorldABV->v5(m_pkModelABV, &m_pkSceneObject->m_kWorld);
     }
-    if (DAT_0126fab0)
+    if (g_bCollisionDataUpdateEnabled)
     {
         NiAVObject* pkParent = (NiAVObject*)m_pkSceneObject->m_pkParent;
         if (pkParent)
@@ -1078,11 +1081,11 @@ void NiCollisionData::Unk_24(NiUpdateData& arData)
             if (pkData)
             {
                 m_kWorldVelocity =
-                    AddVelocity(pkData->m_kWorldVelocity, pkParent->m_kWorld.FUN_004b4500(&m_kLocalVelocity));
+                    AddVelocity(pkData->m_kWorldVelocity, pkParent->m_kWorld.Transform_004b4500(&m_kLocalVelocity));
             }
             else
             {
-                m_kWorldVelocity = pkParent->m_kWorld.FUN_004b4500(&m_kLocalVelocity);
+                m_kWorldVelocity = pkParent->m_kWorld.Transform_004b4500(&m_kLocalVelocity);
             }
         }
         else
@@ -1100,6 +1103,7 @@ void __cdecl AddCollisionObjectViewerStrings();
 
 // Appends viewer strings for propagation/collision modes, the ABV model and local/world velocities to pkStrings.
 // @fnv 0x00ead8d0
+// src: XBOX_RETAIL_PDB 0x00ead8d0
 // pdb: NiCollisionData::AddViewerStrings | NiCollisionData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiCollisionData::AddViewerStrings(NiViewerStringsArray* strings)
@@ -1115,45 +1119,46 @@ void NiCollisionData::AddViewerStrings(NiViewerStringsArray* strings)
     pkStrings->AddInline(((char* (__thiscall*)(NiCollisionData*, const char*, unsigned int))NiCollisionData_GetViewerString)(this, "m_eCollisionMode", collisionMode));
     if (m_pkModelABV)
         m_pkModelABV->AddViewerStrings("m_pkModelABV->Type", (NiTPrimitiveArray<char*>*)pkStrings);
-    pkStrings->AddInline(m_kLocalVelocity.GetViewerString_00a59af0("m_kLocalVelocity"));
-    pkStrings->AddInline(m_kWorldVelocity.GetViewerString_00a59af0("m_kWorldVelocity"));
+    pkStrings->AddInline(m_kLocalVelocity.NiPoint3_GetViewerString("m_kLocalVelocity"));
+    pkStrings->AddInline(m_kWorldVelocity.NiPoint3_GetViewerString("m_kWorldVelocity"));
 }
 
-extern const char str_010f19fc[];
-extern const char str_010f19e0[];
-extern const char str_010f19c8[];
-extern const char str_010f19b0[];
-extern const char str_0109b2ec[];
+extern const char str_PROPAGATEONSUCCESS[];
+extern const char str_PROPAGATEONFAILURE[];
+extern const char str_PROPAGATEALWAYS[];
+extern const char str_PROPAGATENEVER[];
+extern const char str_UNKNOWN[];
 
 extern "C" unsigned int __cdecl strlen(const char*);
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
-void FUN_00a305b0(char* buf, unsigned int size, const char* fmt, const char* name);
+void* __cdecl NiMalloc_00aa1070(unsigned int size);
+void NiSprintf_00a305b0(char* buf, unsigned int size, const char* fmt, const char* name);
 
 // Obtains a buffer sized from name length and formats name into it using the mode-selected format string.
 // @fnv 0x00eacfd0
+// src: XBOX_RETAIL_PDB 0x00eacfd0
 // pdb: NiCollisionData::GetViewerString | NiCollisionData.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, eMode
 // pdb locals: pString, uiLen
 char* __stdcall FormatName(const char* pcPrefix, int eMode)
 {
     unsigned int len = strlen(pcPrefix);
-    char* buf = (char*)_NiMalloc_00aa1070(len + 0x20);
+    char* buf = (char*)NiMalloc_00aa1070(len + 0x20);
     switch (eMode)
     {
     case 0:
-        FUN_00a305b0(buf, len + 0x20, str_010f19fc, pcPrefix);
+        NiSprintf_00a305b0(buf, len + 0x20, str_PROPAGATEONSUCCESS, pcPrefix);
         break;
     case 1:
-        FUN_00a305b0(buf, len + 0x20, str_010f19e0, pcPrefix);
+        NiSprintf_00a305b0(buf, len + 0x20, str_PROPAGATEONFAILURE, pcPrefix);
         break;
     case 2:
-        FUN_00a305b0(buf, len + 0x20, str_010f19c8, pcPrefix);
+        NiSprintf_00a305b0(buf, len + 0x20, str_PROPAGATEALWAYS, pcPrefix);
         break;
     case 3:
-        FUN_00a305b0(buf, len + 0x20, str_010f19b0, pcPrefix);
+        NiSprintf_00a305b0(buf, len + 0x20, str_PROPAGATENEVER, pcPrefix);
         break;
     default:
-        FUN_00a305b0(buf, len + 0x20, str_0109b2ec, pcPrefix);
+        NiSprintf_00a305b0(buf, len + 0x20, str_UNKNOWN, pcPrefix);
         break;
     }
     return buf;
@@ -1165,7 +1170,7 @@ struct Allocator
 };
 void* __cdecl operator new[](unsigned int n)
 {
-    return reinterpret_cast<Allocator&>(DAT_011f6238).Game_DoHeapAlloc(n);
+    return reinterpret_cast<Allocator&>(g_memoryManager_011f6238_2).Game_DoHeapAlloc(n);
 }
 struct GeometryData
 {
@@ -1240,7 +1245,7 @@ struct Geometry
 };
 
 // @fnv 0x00ead1e0
-// src: XBOX_PDB 0x00ead1e0
+// src: XBOX_RETAIL_PDB 0x00ead1e0
 // pdb: NiCollisionData::CreateWorldVertices | NiCollisionData.obj | retail, upstream name already matches, high
 // pdb locals: pkGeom
 void NiCollisionData::CreateWorldVertices()

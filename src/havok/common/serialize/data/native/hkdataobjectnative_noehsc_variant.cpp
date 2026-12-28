@@ -58,6 +58,7 @@ class hkDataWorldNative : public hkReferencedObject
 };
 
 // @fnv 0x00dbb3f0
+// src: XBOX_RETAIL_PDB 0x00dbb3f0
 // pdb: hkDataWorldNative::~hkDataWorldNative | hkDataObjectNative.obj | retail, upstream name already matches, high
 hkDataWorldNative::~hkDataWorldNative()
 {

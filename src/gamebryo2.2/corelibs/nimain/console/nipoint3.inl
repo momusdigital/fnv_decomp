@@ -8,16 +8,17 @@
 // pdb: NiUnitRandom | Precipitation.obj | retail, call graph, low
 float NiPoint3::ComputeMagnitude() const
 {
-    return NiSqrt_004579e0(x * x + y * y + z * z);
+    return ComputeSquareRoot(x * x + y * y + z * z);
 }
 
 // @fnv 0x00457910
+// src: XBOX_DEBUG_PDB 0x00457910
 // pdb: NiPoint3::UnitizeGetLength | TES.obj | debug, call graph, medium
 // pdb locals: v2, v1, v3
 float NiPoint3::GetLengthSquared()
 {
     float fScaleMultiplier = static_cast<const NiPoint3*>(this)->ComputeMagnitude();
-    if (fScaleMultiplier > DAT_01017cf8)
+    if (fScaleMultiplier > kDouble_1em06)
     {
         float fInvLength = 1.0f / fScaleMultiplier;
         x *= fInvLength;
@@ -35,6 +36,7 @@ float NiPoint3::GetLengthSquared()
 }
 
 // @fnv 0x0053d1a0
+// src: XBOX_DEBUG_PDB 0x0053d1a0
 // pdb: NiPoint3::UnitCross | TESLand.obj | debug, call graph, high
 // pdb params: pt
 // pdb locals: fMul, cross, fLength
@@ -45,14 +47,15 @@ NiPoint3 NiPoint3::CrossProduct(const NiPoint3& pt) const
         z * pt.x - x * pt.z,
         x * pt.y - y * pt.x);
     float fScaleMultiplier = static_cast<const NiPoint3&>(kCross).ComputeMagnitude();
-    if (fScaleMultiplier > DAT_01017cf8)
-        return kCross.ProcessAndReturnValue_0053d280(fScaleMultiplier);
+    if (fScaleMultiplier > kDouble_1em06)
+        return kCross.Divide_0053d280_2(fScaleMultiplier);
     else
         return NiPoint3(0.0f, 0.0f, 0.0f);
 }
 
 #pragma optimize("gty", on)
 // @fnv 0x00a69990
+// src: XBOX_DEBUG_PDB 0x00a69990
 // pdb: NiPlane::NiPlane | NiPlane.obj | debug, call graph (shared callers), high
 // pdb params: kNormal, kPoint
 NiPlane::NiPlane(const NiPoint3& kNormal, const NiPoint3& kPoint)

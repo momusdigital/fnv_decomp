@@ -32,7 +32,7 @@ public:
     int ImageSpaceShader_GetShaderDeclaration(void*, void*);
     void X_Shader_ClearPassStages();
     bool BSShaderBloodSplatter_ReloadShaders();
-    void* FUN_00b80e40(unsigned int);
+    void* DeleteBloodSplatterShader(unsigned int);
     void CreateShaderConstantMaps();
     void InitPassItems(NiPropertyState*);
     void ApplyBloodShader(NiPropertyState*);

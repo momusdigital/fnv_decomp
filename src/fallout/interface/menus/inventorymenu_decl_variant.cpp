@@ -1,6 +1,6 @@
 
 // src/fallout/interface/menus/inventorymenu_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00782190: the skeleton of src/fallout/interface/menus/inventorymenu.cpp
-// with declarations corrected to what the original code does (inventorymenu_decls.h: InventoryMenu += bool FUN_00782190(int input, int unused);; inventorymenu_decls.h: Tile += float FUN_00a011b0(unsigned int id);). Move the function to its real unit once
+// with declarations corrected to what the original code does (inventorymenu_decls.h: InventoryMenu += bool DoGamepad(int input, int unused);; inventorymenu_decls.h: Tile += float GetFloat_00a011b0(unsigned int id);). Move the function to its real unit once
 // that unit declares it this way.
 
 #include "../../../../include/ExtraDataList.h"
@@ -59,30 +59,30 @@ extern OSGlobals* g_osGlobals;
 extern PlayerCharacter* g_thePlayer;
 
 
-extern Setting DAT_011d3810;
-extern Setting DAT_011d1e18;
-extern bool DAT_011d9f38;
+extern Setting sCantHotkeyBrokenItem;
+extern Setting sCantHotkeyItem;
+extern bool g_bInventoryDialogPending;
 bool InterfaceManager_Has360Controller();
 InterfaceManager* InterfaceManager_GetSingleton();
 int Warning(const char*, ...);
-extern Setting DAT_011d3258;
-extern Setting DAT_011d2acc;
-extern Setting DAT_011d40b4;
-extern Setting DAT_011d4d50;
-extern Setting DAT_011d29b8;
-extern Setting DAT_011d29f4;
-extern Setting DAT_011d2c7c;
-extern Setting DAT_011d412c;
-extern Setting DAT_011d330c;
-extern Setting DAT_011d20c4;
-extern Setting DAT_011d396c;
+extern Setting sInventoryAmmoTab;
+extern Setting sInventoryMisc;
+extern Setting sInventoryAid;
+extern Setting sInventoryApparel;
+extern Setting sInventoryWeapons;
+extern Setting sCancel;
+extern Setting sInventoryDamage_011d2c7c;
+extern Setting sInventoryDamagePerSecond;
+extern Setting sInventoryStrReq;
+extern Setting sInventoryDamageResistance_011d20c4;
+extern Setting sInventoryDamageThreshold_011d396c;
 
 static const int kGetClassValue = 1002;
 // m_pTiles holds kNumTiles (23) entries, so out-of-range tile ids are ignored.
 static const int kNumTiles = 23;
 
 void __cdecl StatsMenu_ResetHealingMode();
-struct FUN_00780be0_shell
+struct SetInventoryPageNumber_Class
 {
     unsigned char m_0x00;  // +0x00
     unsigned char m_0x01;  // +0x01
@@ -109,7 +109,7 @@ struct FUN_00780be0_shell
 
 extern double _gModifierZero;
 void __cdecl InventoryMenu_SetVisibleFunc(Tile* pTile);
-bool __cdecl _FUN_004b71d0();
+bool __cdecl InterfaceManager_Has360Controller_004b71d0();
 int __cdecl Interface_GetTopMenuID();
 
 struct ProxyPipboy
@@ -122,34 +122,34 @@ struct ProxyMgr
 };
 void InventoryMenu_SetKnobPosition(bool abPlaySounds);
 unsigned char InventoryMenu_GetCurrentInventoryPage();
-unsigned int __fastcall FUN_0044ddc0(void*);
+unsigned int __fastcall GetFlags_0044ddc0_2(void*);
 unsigned char __cdecl IsNotFormType2E(void* a1);
-struct FUN_007832e0_class
+struct ListBox_ItemChange
 {
     void ListBox_ItemChange_SetListState(float, float);
 };
 
 void __cdecl InventoryMenu_LoadPageState();
-struct FUN_004bddd0_t
+struct ItemChange
 {
     bool __thiscall ItemChange_GetWorn(bool);
 };
 
 
-extern Setting* DAT_011d5178;
-extern Setting g_011d3cdc;
-extern Setting g_011d460c;
-extern Setting g_011d478c;
-struct FUN_007823d0_listbox
+extern Setting* g_pInventoryButtonTextSetting;
+extern Setting sInventoryEquip;
+extern Setting sInventoryUnequip;
+extern Setting sInventoryUse;
+struct InventoryMenu_listbox
 {
-    virtual void FUN_007823d0_first() = 0;
-    virtual int FUN_007823d0_second() = 0;
+    virtual void DoGamepadUpEvent_first() = 0;
+    virtual int DoGamepadUpEvent_second() = 0;
 };
 
 
-struct Ref006815c0
+struct GetItem_Ref
 {
-    void* __thiscall _ref_006815c0();
+    void* __thiscall GetItem_ref_006815c0();
 };
 
 struct PlayerCharacterShell
@@ -402,30 +402,30 @@ struct PlayerCharacterShell
 };
 extern PlayerCharacterShell* _g_thePlayer;
 extern int _NiPoint3_ZERO;
-extern int _DAT_011f4270;
-extern int _DAT_011f4274;
+extern int g_fZeroVectorY_011f4270;
+extern int g_fZeroVectorZ_011f4274;
 void __cdecl InventoryMenu_DropCurrentItem(int aiAmountChosen);
 
 
 
 
-extern int DAT_011d9ea4;
+extern int ms_pInventoryMenu_011d9ea4;
 
-extern int DAT_011d9eb8;
+extern int ms_iKeyringOpenTileID_011d9eb8;
 
-class FUN_0077ffd0_list
+class InventoryMenu_list
 {
   public:
-    void* FUN_00825c00(void*);
+    void* GetSection_00825c00(void*);
 };
-class FUN_0077ffd0_lbx
+class InventoryMenu_lbx
 {
   public:
     virtual void vfn_00();
     virtual Tile* vfn_04(int);
 };
 void* __cdecl Tile_TextToTrait(const char* s);
-int __cdecl FUN_00ec62c0();
+int __cdecl Stamp_00ec62c0();
 void __cdecl InventoryMenu_SavePageState();
 struct InputInterface
 {
@@ -438,7 +438,7 @@ struct InputInterface
     virtual int Reserved6();
     virtual int GetSecondValue(int index);
 };
-extern char* DAT_011dea3c;
+extern char* g_thePlayer_011dea3c_2;
 bool __cdecl IsDrBagUsable();
 namespace InventorySelection {
 struct Item;
@@ -456,21 +456,21 @@ struct List
 {
     virtual void slot0();
     virtual Tile* Value(int);
-    Item* FUN_007a1910();
+    Item* GetSelectedData_007a1910();
 };
 struct Entry
 {
-    bool FUN_00701740();
+    bool GetVisible();
 };
 struct Form
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
     void* GetUnk15C();
     int GetField1BC();
 };
 struct Item
 {
-    Form* FUN_0044ddc0();
+    Form* GetFlags_0044ddc0_2();
     float ItemChange_GetItemHealth(int);
     const char* GetIconFilename(int);
 };
@@ -486,29 +486,30 @@ struct Camera
 // Exe 0x00780ff0: unit-local InventorymenuInterfaceView view used by this matched implementation.
 struct InventorymenuInterfaceView
 {
-    Camera* FUN_00704370();
+    Camera* GetPipboyManager_00704370();
 };
 InventorymenuInterfaceView* InterfaceManager_GetSingleton();
-extern Setting DAT_011db2f0, DAT_011db358, DAT_011d3dcc, DAT_011d1f2c, DAT_011d33f0;
-extern Setting* DAT_011d5168;
-extern int DAT_011d9f34, DAT_011d9ebc;
-extern Item* DAT_011d9ea8;
-extern Player* DAT_011dea3c;
-extern float DAT_0102f0f8, DAT_0101b268, DAT_01050280, DAT_01072e3c, DAT_01073af0, DAT_0104f754;
-extern double DAT_01073ae8, DAT_01073ae0;
-extern const char DAT_01020764[], DAT_0106eb24[], DAT_01073aac[];
+extern Setting fScrollKnobIncrement_011db2f0, fScrollKnobRate_011db358, sMaintainItem, sRepairItem, sMissingImage;
+extern Setting* g_pInventoryDisplayTextSetting;
+extern int g_iInventoryLastSelectedSlot, ms_iEquippableItemTileID_011d9ebc;
+extern Item* ms_pActionPointSource_011d9ea8;
+extern Player* g_thePlayer_011dea3c_2;
+extern float kFloat_75_0102f0f8, kFloat_50_0101b268, kFloat_450_01050280, kFloat_380, kFloat_m40, kFloat_m30_0104f754;
+extern double kDouble_450, kDouble_380;
+extern const char kStatValueFormat[], str_InterfaceIcons[], str_InterfaceIconsPipboyImagesItemsItem[];
 void Interface_PopulateItemStatsDisplay(Item*, Tile*);
 const char* GetWeaponSkillIconPath(void*);
 int BSsprintf(char*, unsigned int, const char*, ...);
 int BSstrcmp(const char*, const char*);
-void FUN_00406d30(char*, unsigned int, const char*);
+void BSstrcpy(char*, unsigned int, const char*);
 unsigned int BSstrlen(const char*);
-void* FUN_00479430(Form*);
+void* BGSEquipType_GetEquipType(Form*);
 const char* GetEquipTypeIconFilename(void*);
-void FUN_00406d50(char*, unsigned int, const char*);
+void strcat_s_00406d50(char*, unsigned int, const char*);
 } // namespace InventorySelection
 
 // @fnv 0x00780ff0
+// src: XBOX_RETAIL_PDB 0x00780ff0
 // pdb: InventoryMenu::DoEnter | InventoryMenu.obj | retail, string-set bridge, high
 // pdb params: aiID, apTarget
 // pdb locals: inewHighlightIndex, uiMinNameLength, pweap, strSmallIconName, fMaintainValue, strtemp
@@ -516,89 +517,89 @@ void InventoryMenu::UpdateItemDisplay(int aiID, Tile* apTarget)
 {
     if (aiID == 29)
     {
-        InventorySelection::DAT_011d9ea8 = reinterpret_cast<InventorySelection::List&>(m_kItemList).FUN_007a1910();
-        if (InventorySelection::DAT_011d9ea8)
+        InventorySelection::ms_pActionPointSource_011d9ea8 = reinterpret_cast<InventorySelection::List&>(m_kItemList).GetSelectedData_007a1910();
+        if (InventorySelection::ms_pActionPointSource_011d9ea8)
         {
-            int selectedSlot11 = (int)reinterpret_cast<InventorySelection::List&>(m_kItemList).Value(0xfac)->FUN_00a011b0();
-            if (InventorySelection::DAT_011d9f34 != selectedSlot11)
+            int selectedSlot11 = (int)reinterpret_cast<InventorySelection::List&>(m_kItemList).Value(0xfac)->GetFloat_00a011b0();
+            if (InventorySelection::g_iInventoryLastSelectedSlot != selectedSlot11)
             {
-                InventorySelection::InterfaceManager_GetSingleton()->FUN_00704370()->FOPipboyManager_MoveKnob(
-                    0, InventorySelection::DAT_011d9f34 < selectedSlot11 ? *InventorySelection::DAT_011db2f0.Setting_Float_00403e20() : -*InventorySelection::DAT_011db2f0.Setting_Float_00403e20(),
-                    *InventorySelection::DAT_011db358.Setting_Float_00403e20(), 1);
-                InventorySelection::DAT_011d9f34 = selectedSlot11;
+                InventorySelection::InterfaceManager_GetSingleton()->GetPipboyManager_00704370()->FOPipboyManager_MoveKnob(
+                    0, InventorySelection::g_iInventoryLastSelectedSlot < selectedSlot11 ? *InventorySelection::fScrollKnobIncrement_011db2f0.Float_00403e20() : -*InventorySelection::fScrollKnobIncrement_011db2f0.Float_00403e20(),
+                    *InventorySelection::fScrollKnobRate_011db358.Float_00403e20(), 1);
+                InventorySelection::g_iInventoryLastSelectedSlot = selectedSlot11;
             }
-            float threshold = InventorySelection::DAT_0102f0f8;
-            if (InventorySelection::DAT_011d9ea8->FUN_0044ddc0()->FUN_00401170() == 24)
-                threshold = InventorySelection::DAT_0101b268;
-            if (InventorySelection::DAT_011d9ea8->ItemChange_GetItemHealth(1) >= threshold)
-                m_pTiles[8]->Tile_Set_00a01350(0xfc4, InventorySelection::DAT_011d3dcc.FUN_00403df0(), 1);
+            float threshold = InventorySelection::kFloat_75_0102f0f8;
+            if (InventorySelection::ms_pActionPointSource_011d9ea8->GetFlags_0044ddc0_2()->GetFormType_00401170() == 24)
+                threshold = InventorySelection::kFloat_50_0101b268;
+            if (InventorySelection::ms_pActionPointSource_011d9ea8->ItemChange_GetItemHealth(1) >= threshold)
+                m_pTiles[8]->Set_00a01350(0xfc4, InventorySelection::sMaintainItem.String_00403df0(), 1);
             else
-                m_pTiles[8]->Tile_Set_00a01350(0xfc4, InventorySelection::DAT_011d1f2c.FUN_00403df0(), 1);
-            InventorySelection::Interface_PopulateItemStatsDisplay(InventorySelection::DAT_011d9ea8, m_pTiles[12]);
-            m_pTiles[12]->FUN_00700320(0xfa3, true);
-            FUN_00726070()->FUN_00700320(InventorySelection::DAT_011d9ebc, InventorySelection::DAT_011dea3c->PlayerCharacter_CanEquipOrUseObject(InventorySelection::DAT_011d9ea8));
-            m_pTiles[11]->Tile_Set_00a01350(0xfcc, InventorySelection::DAT_011d9ea8->GetIconFilename(0), 1);
+                m_pTiles[8]->Set_00a01350(0xfc4, InventorySelection::sRepairItem.String_00403df0(), 1);
+            InventorySelection::Interface_PopulateItemStatsDisplay(InventorySelection::ms_pActionPointSource_011d9ea8, m_pTiles[12]);
+            m_pTiles[12]->Set_00700320(0xfa3, true);
+            BSstrcat_00726070()->Set_00700320(InventorySelection::ms_iEquippableItemTileID_011d9ebc, InventorySelection::g_thePlayer_011dea3c_2->PlayerCharacter_CanEquipOrUseObject(InventorySelection::ms_pActionPointSource_011d9ea8));
+            m_pTiles[11]->Set_00a01350(0xfcc, InventorySelection::ms_pActionPointSource_011d9ea8->GetIconFilename(0), 1);
             InventorySelection::Form* ammo = 0;
-            if (InventorySelection::DAT_011d9ea8->FUN_0044ddc0()->FUN_00401170() == 40)
+            if (InventorySelection::ms_pActionPointSource_011d9ea8->GetFlags_0044ddc0_2()->GetFormType_00401170() == 40)
             {
-                ammo = InventorySelection::DAT_011d9ea8->FUN_0044ddc0();
-                m_pTiles[20]->Tile_Set_00a01350(0xfcc, InventorySelection::GetWeaponSkillIconPath(ammo->GetUnk15C()), 1);
+                ammo = InventorySelection::ms_pActionPointSource_011d9ea8->GetFlags_0044ddc0_2();
+                m_pTiles[20]->Set_00a01350(0xfcc, InventorySelection::GetWeaponSkillIconPath(ammo->GetUnk15C()), 1);
                 char countText[128];
-                InventorySelection::BSsprintf(countText, 128, InventorySelection::DAT_01020764, ammo->GetField1BC());
+                InventorySelection::BSsprintf(countText, 128, InventorySelection::kStatValueFormat, ammo->GetField1BC());
                 if (m_pTiles[22])
-                    m_pTiles[22]->Tile_Set_00a01350(0xfc4, countText, 1);
+                    m_pTiles[22]->Set_00a01350(0xfc4, countText, 1);
             }
-            if (!InventorySelection::BSstrcmp(m_pTiles[11]->Tile_GetString(0xfcc), InventorySelection::DAT_011d33f0.FUN_00403df0()))
+            if (!InventorySelection::BSstrcmp(m_pTiles[11]->Tile_GetString(0xfcc), InventorySelection::sMissingImage.String_00403df0()))
             {
-                m_pTiles[11]->Tile_Set(0xfa1, InventorySelection::DAT_01050280, 1);
-                m_pTiles[11]->Tile_Set(0xfb1, InventorySelection::DAT_01072e3c, 1);
-                m_pTiles[11]->Tile_Set(0xfb0, InventorySelection::DAT_01072e3c, 1);
+                m_pTiles[11]->Tile_Set(0xfa1, InventorySelection::kFloat_450_01050280, 1);
+                m_pTiles[11]->Tile_Set(0xfb1, InventorySelection::kFloat_380, 1);
+                m_pTiles[11]->Tile_Set(0xfb0, InventorySelection::kFloat_380, 1);
             }
-            else if (InventorySelection::DAT_011d9ea8->FUN_0044ddc0()->FUN_00401170() == 41)
+            else if (InventorySelection::ms_pActionPointSource_011d9ea8->GetFlags_0044ddc0_2()->GetFormType_00401170() == 41)
             {
-                float heightSlot1 = InventorySelection::DAT_01073af0;
-                float width = InventorySelection::DAT_0104f754;
-                m_pTiles[11]->Tile_Set(0xfa1, heightSlot1 + InventorySelection::DAT_01073ae8, 1);
-                m_pTiles[11]->Tile_Set(0xfb1, width + InventorySelection::DAT_01073ae0, 1);
-                m_pTiles[11]->Tile_Set(0xfb0, width + InventorySelection::DAT_01073ae0, 1);
+                float heightSlot1 = InventorySelection::kFloat_m40;
+                float width = InventorySelection::kFloat_m30_0104f754;
+                m_pTiles[11]->Tile_Set(0xfa1, heightSlot1 + InventorySelection::kDouble_450, 1);
+                m_pTiles[11]->Tile_Set(0xfb1, width + InventorySelection::kDouble_380, 1);
+                m_pTiles[11]->Tile_Set(0xfb0, width + InventorySelection::kDouble_380, 1);
             }
             else
             {
-                m_pTiles[11]->Tile_Set(0xfa1, InventorySelection::DAT_01050280, 1);
-                m_pTiles[11]->Tile_Set(0xfb1, InventorySelection::DAT_01072e3c, 1);
-                m_pTiles[11]->Tile_Set(0xfb0, InventorySelection::DAT_01072e3c, 1);
+                m_pTiles[11]->Tile_Set(0xfa1, InventorySelection::kFloat_450_01050280, 1);
+                m_pTiles[11]->Tile_Set(0xfb1, InventorySelection::kFloat_380, 1);
+                m_pTiles[11]->Tile_Set(0xfb0, InventorySelection::kFloat_380, 1);
             }
             m_pTiles[11]->Tile_SetChangeFlag(17);
             char path[260];
-            InventorySelection::FUN_00406d30(path, 260, InventorySelection::DAT_0106eb24);
+            InventorySelection::BSstrcpy(path, 260, InventorySelection::str_InterfaceIcons);
             unsigned int prefixLengthSlot0 = InventorySelection::BSstrlen(path);
-            InventorySelection::FUN_00406d50(path, 260, InventorySelection::GetEquipTypeIconFilename(InventorySelection::FUN_00479430(InventorySelection::DAT_011d9ea8->FUN_0044ddc0())));
+            InventorySelection::strcat_s_00406d50(path, 260, InventorySelection::GetEquipTypeIconFilename(InventorySelection::BGSEquipType_GetEquipType(InventorySelection::ms_pActionPointSource_011d9ea8->GetFlags_0044ddc0_2())));
             if (InventorySelection::BSstrlen(path) > prefixLengthSlot0)
             {
-                (*reinterpret_cast<InventorySelection::TileHolder*>(m_pTiles[5])->tile.NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead())->Tile_Set_00a01350(0xfcc, path, 1);
-                (*reinterpret_cast<InventorySelection::TileHolder*>(m_pTiles[5])->tile.NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead())->FUN_00700320(0xfa3, true);
+                (*reinterpret_cast<InventorySelection::TileHolder*>(m_pTiles[5])->tile.NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead())->Set_00a01350(0xfcc, path, 1);
+                (*reinterpret_cast<InventorySelection::TileHolder*>(m_pTiles[5])->tile.NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead())->Set_00700320(0xfa3, true);
             }
             else
-                (*reinterpret_cast<InventorySelection::TileHolder*>(m_pTiles[5])->tile.NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead())->FUN_00700320(0xfa3, false);
-            if (!reinterpret_cast<InventorySelection::Entry&>(m_kMenuData).FUN_00701740())
-                m_pTiles[11]->FUN_00700320(0xfa3, true);
+                (*reinterpret_cast<InventorySelection::TileHolder*>(m_pTiles[5])->tile.NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead())->Set_00700320(0xfa3, false);
+            if (!reinterpret_cast<InventorySelection::Entry&>(m_kMenuData).GetVisible())
+                m_pTiles[11]->Set_00700320(0xfa3, true);
             UpdateButtons();
         }
     }
     else if (aiID == 30)
     {
         ClearCurrentItem();
-        m_pTiles[11]->Tile_Set_00a01350(0xfcc, InventorySelection::DAT_01073aac, 1);
-        if (!reinterpret_cast<InventorySelection::Entry&>(m_kMenuData).FUN_00701740())
-            m_pTiles[11]->FUN_00700320(0xfa3, true);
-        m_pTiles[6]->Tile_Set_00a01350(0xfc4, InventorySelection::DAT_011d5168->FUN_00403df0(), 1);
-        m_pTiles[6]->FUN_00700320(0xfaf, true);
+        m_pTiles[11]->Set_00a01350(0xfcc, InventorySelection::str_InterfaceIconsPipboyImagesItemsItem, 1);
+        if (!reinterpret_cast<InventorySelection::Entry&>(m_kMenuData).GetVisible())
+            m_pTiles[11]->Set_00700320(0xfa3, true);
+        m_pTiles[6]->Set_00a01350(0xfc4, InventorySelection::g_pInventoryDisplayTextSetting->String_00403df0(), 1);
+        m_pTiles[6]->Set_00700320(0xfaf, true);
     }
 }
 
 struct Form
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct Extra
 {
@@ -606,17 +607,17 @@ struct Extra
 };
 struct ExtraNode
 {
-    Extra** FUN_006815c0();
+    Extra** GetItem_Class_006815c0();
 };
 struct Entry
 {
     ~Entry();
-    Form* FUN_0044ddc0();
+    Form* GetFlags_0044ddc0_2();
     float ItemChange_GetItemHealth(bool);
-    int FUN_00726070();
+    int BSstrcat_00726070();
     ExtraNode* Modelloader_GetReferencedThis();
     bool ItemChange_GetWorn(bool);
-    void* FUN_004459e0(int);
+    void* ItemChange_View(int);
 };
 struct EntryListNode
 {
@@ -624,24 +625,24 @@ struct EntryListNode
     EntryListNode* next;
     EntryListNode();
     ~EntryListNode();
-    Entry** FUN_006815c0();
-    EntryListNode* FUN_00726070();
-    void FUN_0063f7b0();
+    Entry** GetItem_Class_006815c0();
+    EntryListNode* BSstrcat_00726070();
+    void RemoveHead();
 };
 struct Changes
 {
     void InventoryChanges_GetRepairItemGroup(Form*, EntryListNode*);
 };
-Changes* __cdecl FUN_004bf220(void*);
+Changes* __cdecl GetInventoryChanges(void*);
 extern void* player;
-float __cdecl FUN_00476b20(float);
+float __cdecl GetConditionPercent_00476b20(float);
 struct InventoryCheck
 {
     bool InventoryMenu_IsItemRepairable(Entry* apItem);
 };
 struct ItemLabelSource : InventoryStackRecord
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
     unsigned char ItemChange_GetModSlots();
     const char* GetTargetFullName();
     bool ItemChange_GetWorn(bool);
@@ -654,7 +655,7 @@ struct ItemLabelPlayer
 };
 struct ItemLabelChildren
 {
-    Tile** FUN_007b5370();
+    Tile** Find_007b5370();
     void* Modelloader_GetReferencedThis();
     Tile** AddEight(void*);
 };
@@ -662,44 +663,44 @@ int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 void __cdecl InventoryMenu_InitFunc(Tile* apTile, ItemLabelSource* apItem);
 // 0x00780d60  unit_65921382d98c.cpp  /MT /Od /Oy- /GS /EHsc /Gy
 // thiscall, no stack args (ret): menu refresh/close path.
-extern "C" void* DAT_011d9ea8;
-extern "C" int DAT_011d9ebc;
+extern "C" void* ms_pActionPointSource_011d9ea8;
+extern "C" int ms_iEquippableItemTileID_011d9ebc;
 void* __fastcall Modelloader_GetReferencedThis(void* obj);
 void __cdecl InventoryMenu_UpdateInventoryMenu();
 void __cdecl InventoryMenu_AddToChangedItemsListIfWorn(void* tile, int index);
-struct Sh006815c0
+struct GetItem_Sh
 {
-    void** FUN_006815c0();
+    void** GetItem_Class_006815c0();
 };
-struct Sh00726070
+struct BSstrcat_Sh
 {
-    void* FUN_00726070();
+    void* BSstrcat_00726070();
 };
-struct Sh007314c0
+struct ListBox_enum_MiscStatManager_MiscStatID_Sh
 {
     char pad[0x64];
     void ListBox_ItemChange_Traverse(void (*fn)(void*, int), int a, int b);
 };
-struct Sh005ae3d0
+struct AddHead_Sh
 {
-    void FUN_005ae3d0(void** pp);
+    void AddHead_005ae3d0(void** pp);
 };
-struct Sh004bddd0
+struct ItemChange_Sh
 {
     bool ItemChange_GetWorn(bool arg);
 };
-struct Sh0088c650
+struct Actor_Sh
 {
     void Actor_QueueEquipObject(void* a, int b, void* c, bool d, bool e, bool f);
 };
-struct Sh0088c790
+struct QueueUnEquipObject_Sh
 {
     void QueueUnEquipObject(void* a, int b, void* c, bool d, bool e, bool f);
 };
-unsigned __cdecl FUN_0058db10(int aeObject);
+unsigned __cdecl GetDefaultObject(int aeObject);
 unsigned __cdecl TESForm_GetFormByNumericID(int arg);
 
-extern "C" Setting DAT_011d2af0;
+extern "C" Setting sFullHealth;
 struct GpEmb75
 {
     virtual int v0();
@@ -727,7 +728,7 @@ void ShowStatsMenu(int, int);
 void UpdatePipboyMapVisibility(int, int);
 
 // @fnv 0x00782190
-// src: XBOX_PDB 0x00782190
+// src: XBOX_RETAIL_PDB 0x00782190
 // pdb: InventoryMenu::DoGamepad | InventoryMenu.obj | retail, upstream name already matches, high
 // pdb params: aiButton, afValue
 // pdb locals: bhandled, inewTab, bhotkeyOpen
@@ -768,7 +769,7 @@ bool InventoryMenu::DoGamepad(int aiButton, int afValue)
             consumed = true;
             break;
         case 16:
-            if (m_pTiles[9]->FUN_00a011b0(0xfafu) != 0.0)
+            if (m_pTiles[9]->GetFloat_00a011b0(0xfafu) != 0.0)
             {
                 m_kMenuData.SetVisible(true);
                 m_pTiles[11]->Set(0xfa3, 0);

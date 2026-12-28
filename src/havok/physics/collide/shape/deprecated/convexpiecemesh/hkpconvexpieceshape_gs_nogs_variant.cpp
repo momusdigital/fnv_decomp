@@ -24,7 +24,7 @@
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
 #include <xmmintrin.h>
-extern float DAT_0104e148;
+extern float emptyMaximum_0104e148;
 
 union __declspec(align(16)) ShapeBuffer338
 {
@@ -45,20 +45,20 @@ struct FNV_Owner
     hkpShapeCollection* p20;
     int* p24;
     int n28;
-    void ProcessEntries_00e608d0(hkVector4* dir, hkVector4* supportingVertex);
+    void getSupportingVertexImpl(hkVector4* dir, hkVector4* supportingVertex);
 };
 
 // @fnv 0x00e608d0
-// src: GUESS 0x00e608d0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00e608d0
 // pdb: hkpConvexPieceShape::getSupportingVertexImpl | hkpConvexPieceShape.obj | retail, vtable slot, high
 // pdb params: dir, supportingVertex
 // pdb locals: triangleBuffer, support
-void FNV_Owner::ProcessEntries_00e608d0(hkVector4* dir, hkVector4* supportingVertex)
+void FNV_Owner::getSupportingVertexImpl(hkVector4* dir, hkVector4* supportingVertex)
 {
     ShapeBuffer338 big;
     hkVector4 buf;
     float dot;
-    float best = DAT_0104e148;
+    float best = emptyMaximum_0104e148;
     int idx = 0;
     for (int i = 0; i < n28; i++)
     {
@@ -81,7 +81,7 @@ void FNV_Owner::ProcessEntries_00e608d0(hkVector4* dir, hkVector4* supportingVer
 }
 
 extern "C" void __debugbreak();
-extern const unsigned int DAT_01017d10[4];
+extern const unsigned int absMask_01017d10[4];
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
 inline void* operator new(unsigned int, void* p)
@@ -112,7 +112,7 @@ inline void hkVector4::setSub4(const hkVector4& v0, const hkVector4& v1)
 
 inline void hkVector4::setAbs4(const hkVector4& v)
 {
-    m_vComponents = _mm_and_ps(v.m_vComponents, *(const __m128*)&DAT_01017d10);
+    m_vComponents = _mm_and_ps(v.m_vComponents, *(const __m128*)&absMask_01017d10);
 }
 
 inline void hkVector4::setMin4(const hkVector4& a, const hkVector4& b)
@@ -268,15 +268,15 @@ class S5fb50_FloatAabbVm : public S5fb50_MoppVm
     int unk1c;
     S5fb50_SphereQueryObject m_kSphereQueryObject;
 
-    void ProcessEntries_00e5fb50(const S5fb50_Query* query, const unsigned char* PC, TempAabb& aabb);
+    void QueryMoppTreeForAabb(const S5fb50_Query* query, const unsigned char* PC, TempAabb& aabb);
 };
 
 // @fnv 0x00e5fb50
-// src: GUESS 0x00e5fb50 (confidence: low)
+// src: GUESS 0x00e5fb50 (confidence: medium)
 // pdb: hkpMoppUsingFloatAabbVirtualMachine<hkSphere,hkMoppSphereQueryObjectOptimized>::queryMoppTree | hkpMoppMachine.obj | retail, object-file run extension, low
 // pdb params: query, PC, fQueryL
 // pdb locals: scaledQuery, fQueryR, assertBuf, ostr
-void S5fb50_FloatAabbVm::ProcessEntries_00e5fb50(const S5fb50_Query* query, const unsigned char* PC, TempAabb& aabb)
+void S5fb50_FloatAabbVm::QueryMoppTreeForAabb(const S5fb50_Query* query, const unsigned char* PC, TempAabb& aabb)
 {
     S5fb50_Query localQuery;
     while (1)
@@ -301,7 +301,7 @@ void S5fb50_FloatAabbVm::ProcessEntries_00e5fb50(const S5fb50_Query* query, cons
             PC += 4;
             tempAabb.m_kMinimumCorner = aabb.m_kMinimumCorner;
             tempAabb.m_kMaximumCorner = aabb.m_kMaximumCorner;
-            ProcessEntries_00e5fb50(query, PC, tempAabb);
+            QueryMoppTreeForAabb(query, PC, tempAabb);
             PC += offsetR;
             continue;
         }
@@ -424,7 +424,7 @@ void S5fb50_FloatAabbVm::ProcessEntries_00e5fb50(const S5fb50_Query* query, cons
                 PC += offsetR;
                 continue;
             }
-            ProcessEntries_00e5fb50(query, PC + offsetR, tempAabb);
+            QueryMoppTreeForAabb(query, PC + offsetR, tempAabb);
             PC += offsetL;
             continue;
         }
@@ -644,8 +644,8 @@ void S5fb50_FloatAabbVm::ProcessEntries_00e5fb50(const S5fb50_Query* query, cons
                 // Keep the original explicit stream lifetime without automatic unwinding.
                 void* streamStorage[sizeof(hkOstream) / sizeof(void*)];
                 hkOstream& ostr = *reinterpret_cast<hkOstream*>(streamStorage);
-                ostr.FUN_00cb1600(buf, sizeof(buf));
-                ostr.ProcessAndReturnValue_00cc01c0(
+                ostr.hkErrStream_View(buf, sizeof(buf));
+                ostr.Append(
                     "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
                 if (hkError::s_instance->message(
                         3, 0x1298fedd, buf,
@@ -654,7 +654,7 @@ void S5fb50_FloatAabbVm::ProcessEntries_00e5fb50(const S5fb50_Query* query, cons
                 {
                     __debugbreak();
                 }
-                ostr.FUN_00cc00e0();
+                ostr.hkOstream_View();
             } while (0);
             continue;
         }

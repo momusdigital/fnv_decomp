@@ -29,9 +29,9 @@ bool __thiscall Point3ParameterData::Equals(const Point3ParameterData& kData)
 // Point3ParameterData-style particle info initialiser.
 // The velocity is copied bitwise from a global default point, the three
 // float fields are cleared and the two generation/code counters are zeroed.
-extern NiPoint3 DAT_011f426c;
+extern NiPoint3 ZERO_011f426c;
 
-struct FUN_00c31e50_cls
+struct ConstructNiParticleInfo_Class
 {
     NiPoint3 m_kValue;
     float m_fXValue;
@@ -40,15 +40,16 @@ struct FUN_00c31e50_cls
     unsigned short m_usFirstValue;
     unsigned short m_usSecondValue;
 
-    FUN_00c31e50_cls();
+    ConstructNiParticleInfo_Class();
 };
 
-// Initializes the point from DAT_011f426c and sets the three floats and two shorts to zero.
+// Initializes the point from ZERO_011f426c and sets the three floats and two shorts to zero.
 // @fnv 0x00c31e50
+// src: GUESS 0x00c31e50 (confidence: medium)
 // pdb: NiPSysVolumeEmitter::`scalar deleting destructor' | NiPSysVolumeEmitter.obj | debug, object-file run extension, low
-FUN_00c31e50_cls::FUN_00c31e50_cls()
+ConstructNiParticleInfo_Class::ConstructNiParticleInfo_Class()
 {
-    m_kValue = DAT_011f426c;
+    m_kValue = ZERO_011f426c;
     m_fXValue = 0.0f;
     m_fYValue = 0.0f;
     m_fZValue = 0.0f;

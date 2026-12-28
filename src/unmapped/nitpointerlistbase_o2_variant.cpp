@@ -40,7 +40,7 @@ struct AlphaList
 };
 
 // @fnv 0x00e7db70
-// src: COMMUNITY 0x00e7db70
+// src: XBOX_DEBUG_PDB 0x00e7db70
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,char *>::Remove | NiD3DShaderProgramFactory.obj | debug, call graph, medium
 // pdb params: element
 // pdb locals: kPos
@@ -203,10 +203,10 @@ class A5E930Base
     int unk98;
 };
 
-class FUN_00a5e930 : public A5E930Base
+class NiNode_View : public A5E930Base
 {
   public:
-    virtual ~FUN_00a5e930() throw();
+    virtual ~NiNode_View() throw();
 
     A5E930Buffer m_kBuffer;
     unsigned short unkA4;
@@ -214,9 +214,10 @@ class FUN_00a5e930 : public A5E930Base
 };
 
 // @fnv 0x00a5e930
+// src: XBOX_RETAIL_PDB 0x00a5e930
 // pdb: NiNode::~NiNode | NiNode.obj | retail, call graph, high
 // pdb locals: i
-FUN_00a5e930::~FUN_00a5e930() throw()
+NiNode_View::~NiNode_View() throw()
 {
     for (unsigned int i = 0; i < m_usChildCount; i++)
     {

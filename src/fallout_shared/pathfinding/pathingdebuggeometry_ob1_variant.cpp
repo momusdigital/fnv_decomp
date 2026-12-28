@@ -5,14 +5,14 @@
 
 // src/fallout_shared/pathfinding/pathingdebuggeometry.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/pathingdebuggeometry.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-// FUN_00574400 - TESObjectREFR method, /Od /Oy- frame 0x44
+// Disable - TESObjectREFR method, /Od /Oy- frame 0x44
 struct Ref;
 struct ExtraList;
 struct Proc;
 struct ObjX;
 struct MagicSub
 {
-    void FUN_00824970();
+    void Dispel();
 };
 struct Ref
 {
@@ -208,26 +208,26 @@ struct Ref
     virtual void vtbl189();
     virtual void vtbl190();
     virtual void vt2fc();
-    bool FUN_00440da0();
+    bool GetDisabled_00440da0_2();
     ExtraList* BSFile_GetDevice();
     void TESObjectREFR_CleanUpTraps();
     void TESForm_SetDisabled(int abDisabled);
-    Proc* FUN_008d8520();
+    Proc* BSShaderNoLightingProperty_GetBaseTexture();
     void Actor_DispelPermanentMagic();
-    Ref* FUN_008d6f30();
+    Ref* GetParentCell_008d6f30_2();
     bool TESObjectREFR_HasScript();
     bool GetTargeted();
     void PlayerCharacter_RemoveActorFromPlayercombatList(Ref* a);
     void PlayerCharacter_RemovePerceivedActor(Ref* apActor);
     void PlayerCharacter_CheckForQuestTargetUpdate(Ref* a);
-    int FUN_00931850();
+    int GetCurrentProcessLevel_00931850();
     bool MobileObject_IsTalkingActivator();
     void Actor_EndInterruptPackage(int a);
     void Actor_GetOutofFurnitureQuick();
-    void FUN_00407800(Proc* a);
+    void SetLogDate(Proc* a);
     void TESObjectREFR_SetLoadedDataFlag(unsigned int a, bool b);
     void* TESObjectREFR_GetEnableStateChildList();
-    bool FUN_0056aa70();
+    bool GetEnableStateInverse();
     void TESForm_SetDisableFade(int a);
     void TESObjectREFR_Enable();
     void TESObjectREFR_MarkAsDeleted();
@@ -247,10 +247,10 @@ struct ExtraList
 };
 struct Iter
 {
-    bool FUN_008256d0();
-    Ref** FUN_006815c0();
-    Iter* FUN_00726070();
-    void FUN_0063f7b0();
+    bool IsEmpty_Class_008256d0();
+    Ref** GetItem_Class_006815c0();
+    Iter* BSstrcat_00726070();
+    void RemoveHead();
 };
 struct Proc
 {
@@ -567,12 +567,12 @@ struct Proc
 struct ObjX
 {
     void TESObjectREFR_SetMarkerUsed(int a);
-    ObjX* FUN_00586170();
+    ObjX* GetWorldTerrainManager();
     void HideTree();
 };
 struct Tes
 {
-    ObjX* FUN_004fd3e0(Ref* a, int b);
+    ObjX* GetHitSound_004fd3e0(Ref* a, int b);
 };
 struct GlobalObj
 {
@@ -580,11 +580,11 @@ struct GlobalObj
     void ProcessLists_RemoveReference(Ref* apActor, int aWhichList);
     void ProcessLists_NullOutTargetRef(Ref* apRef, int abDeleted);
 };
-extern Ref* DAT_011dea3c;
-extern Ref* DAT_011ca27c;
-extern Ref* DAT_011ca280;
-extern Tes* DAT_011dea10;
-extern GlobalObj DAT_011e0e80;
+extern Ref* g_thePlayer_011dea3c_2;
+extern Ref* xpActiA;
+extern Ref* xpActiB;
+extern Tes* g_TES_011dea10;
+extern GlobalObj g_processLists_011e0e80_2;
 void __cdecl ArrowProjectile_DeleteAttachedArrows(Ref* a, int b);
 int __cdecl ArrowProjectile_GetArrowCount();
 void __cdecl FalloutRadio_DisableNPCRadio(Ref* a);
@@ -607,10 +607,10 @@ struct EventTarget
     virtual void v08();
     virtual void v0c(int a, int b);
 };
-extern PathingdebuggeometryListNodeView DAT_011db150;
-extern int DAT_011f21cc;
-extern int DAT_011db0d4;
-void Callee_007ebd50();
+extern PathingdebuggeometryListNodeView mTargets_011db150_2;
+extern int g_pkUAMVATSTarget_011f21cc;
+extern int g_mgrB;
+void Close();
 void __cdecl VATSMenu_RemoveTarget(int apRef);
 
 struct PointJack
@@ -637,11 +637,11 @@ struct PoolJack
 {
     void* Allocate(unsigned int);
 };
-extern PoolJack DAT_011f6238;
-extern PointJack DAT_011f426c;
-extern MatrixJack DAT_011a9448;
-extern ColorJack DAT_012032f8, DAT_01203308, DAT_01203318;
-extern char* DAT_0109b220;
+extern PoolJack g_memoryManager_011f6238_2;
+extern PointJack ZERO_011f426c;
+extern MatrixJack IDENTITY_011a9448_2;
+extern ColorJack g_kAxisColorX, g_kAxisColorY, g_kAxisColorZ;
+extern char* ms_pcEmptyString_0109b220_2;
 char* __cdecl InternJack(const char*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 struct NameJack
@@ -650,13 +650,13 @@ struct NameJack
     NameJack(const char* text)
     {
         if (!text)
-            p = DAT_0109b220;
+            p = ms_pcEmptyString_0109b220_2;
         else
             p = InternJack(text);
     }
     ~NameJack()
     {
-        if (p == DAT_0109b220)
+        if (p == ms_pcEmptyString_0109b220_2)
         {
         }
         else
@@ -668,15 +668,15 @@ struct NameJack
 };
 inline void* operator new[](unsigned int n)
 {
-    return DAT_011f6238.Allocate(n);
+    return g_memoryManager_011f6238_2.Allocate(n);
 }
 inline void* PointJack::operator new[](unsigned int n)
 {
-    return DAT_011f6238.Allocate(n);
+    return g_memoryManager_011f6238_2.Allocate(n);
 }
 inline void* ColorJack::operator new[](unsigned int n)
 {
-    return DAT_011f6238.Allocate(n);
+    return g_memoryManager_011f6238_2.Allocate(n);
 }
 struct JackGeometry
 {
@@ -688,12 +688,12 @@ struct JackGeometry
     unsigned int unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c;
     unsigned int unka0, unka4, unka8, unkac, unkb0, unkb4, unkb8, unkbc, unkc0;
     static void* operator new(unsigned int);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     JackGeometry(int, PointJack*, ColorJack*, int, int, int, char*);
     void SetName(const NameJack&);
 };
 // @fnv 0x00c59200
-// src: XBOX_PDB 0x00c59200
+// src: XBOX_RETAIL_PDB 0x00c59200
 // pdb: BSTestObjects::CreateCoordinateJack | BSTestObjects.obj | retail, string-set bridge, high
 // pdb params: afScale
 // pdb locals: flag, lines, vertex, color
@@ -707,12 +707,12 @@ JackGeometry* __cdecl BSTestObjects_CreateCoordinateJack(float afScale)
     positions[4] = PointJack(0, 0, 0);
     positions[5] = PointJack(0, 0, afScale);
     ColorJack* colors = new ColorJack[6];
-    colors[0] = DAT_012032f8;
-    colors[1] = DAT_012032f8;
-    colors[2] = DAT_01203308;
-    colors[3] = DAT_01203308;
-    colors[4] = DAT_01203318;
-    colors[5] = DAT_01203318;
+    colors[0] = g_kAxisColorX;
+    colors[1] = g_kAxisColorX;
+    colors[2] = g_kAxisColorY;
+    colors[3] = g_kAxisColorY;
+    colors[4] = g_kAxisColorZ;
+    colors[5] = g_kAxisColorZ;
     char* flags3 = new char[6];
     flags3[0] = 1;
     flags3[1] = 0;
@@ -721,8 +721,8 @@ JackGeometry* __cdecl BSTestObjects_CreateCoordinateJack(float afScale)
     flags3[4] = 1;
     flags3[5] = 0;
     JackGeometry* result9 = new JackGeometry(6, positions, colors, 0, 0, 0, flags3);
-    result9->position = DAT_011f426c;
-    result9->matrix = DAT_011a9448;
+    result9->position = ZERO_011f426c;
+    result9->matrix = IDENTITY_011a9448_2;
     result9->SetName(NameJack("BSTestObjects Coordinate Jack"));
     return result9;
 }

@@ -26,6 +26,7 @@ inline bool NiPoint3::operator==(const NiPoint3& other) const
 #include "../../../../../include/NiMatrix3.h"
 
 // @fnv 0x00a59980
+// src: XBOX_RETAIL_PDB 0x00a59980
 // pdb: NiMatrix3::EigenSolveSymmetric | NiMatrix3.obj | retail, upstream name already matches, high
 // pdb params: afEigenvalue, akEigenvector
 // pdb locals: kMat, bConverged, bReflection, afSubd
@@ -54,14 +55,14 @@ void NiMatrix3::EigenSolveSymmetric(float* afEigenvalue, NiPoint3* akEigenvector
     }
 }
 
-struct S_00a59a30_BinaryStream;
-typedef unsigned int (__cdecl *S_00a59a30_ReadFn)(S_00a59a30_BinaryStream* pkThis, void* pvBuffer,
+struct NiMatrix3_BinaryStream;
+typedef unsigned int (__cdecl *LoadBinary_ReadFn)(NiMatrix3_BinaryStream* pkThis, void* pvBuffer,
     unsigned int uiBytes, unsigned int* puiComponentSizes, unsigned int uiNumComponents);
 
-struct S_00a59a30_BinaryStream {
+struct NiMatrix3_BinaryStream {
     void* vtbl;
     unsigned int m_uiStreamFlags;
-    S_00a59a30_ReadFn m_pfnRead;
+    LoadBinary_ReadFn m_pfnRead;
 
     unsigned int BinaryRead(void* pvBuffer, unsigned int uiTotalBytes, unsigned int* puiComponentSizes,
         unsigned int uiNumComponents)
@@ -73,14 +74,14 @@ struct S_00a59a30_BinaryStream {
 };
 
 template <class T>
-inline void S_00a59a30_BinaryStreamLoad(S_00a59a30_BinaryStream& kStream, T* pValue, unsigned int uiNumEls)
+inline void LoadBinary_BinaryStreamLoad(NiMatrix3_BinaryStream& kStream, T* pValue, unsigned int uiNumEls)
 {
     unsigned int uiComponentSize = sizeof(T);
     kStream.BinaryRead(pValue, uiNumEls * sizeof(T), &uiComponentSize, 1);
 }
 
-struct S_00a59a30_Stream {
-    S_00a59a30_BinaryStream* GetIStr() { return unk24c; }
+struct NiMatrix3_Stream {
+    NiMatrix3_BinaryStream* GetIStr() { return unk24c; }
     int unk0;
     int unk4;
     int unk8;
@@ -228,21 +229,22 @@ struct S_00a59a30_Stream {
     int unk240;
     int unk244;
     int unk248;
-    S_00a59a30_BinaryStream* unk24c;
+    NiMatrix3_BinaryStream* unk24c;
 };
 
 // Reads the 3x3 matrix elements from the stream's binary reader, loading each element individually.
 // @fnv 0x00a59a30
+// src: XBOX_RETAIL_PDB 0x00a59a30
 // pdb: NiMatrix3::LoadBinary | NiMatrix3.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: p, i
 void NiMatrix3::LoadBinary(NiStream& stream)
 {
-    S_00a59a30_Stream& kStream = reinterpret_cast<S_00a59a30_Stream&>(stream);
+    NiMatrix3_Stream& kStream = reinterpret_cast<NiMatrix3_Stream&>(stream);
     for (int i = 0; i < 3; i++)
     {
         for (int j = 0; j < 3; j++)
-            S_00a59a30_BinaryStreamLoad(*kStream.GetIStr(), (&m_pEntry[0][0] + i * 3 + j), 1);
+            LoadBinary_BinaryStreamLoad(*kStream.GetIStr(), (&m_pEntry[0][0] + i * 3 + j), 1);
     }
 }
 
@@ -252,6 +254,7 @@ extern const float g_fA58510Pi;
 
 // Returns acos(fValue) when fValue is between -1 and 1, 0.0 when it is 1 or above, and g_fA58510Pi when it is -1 or below.
 // @fnv 0x00a58510
+// src: XBOX_DEBUG_PDB 0x00a58510
 // pdb: NiMatrix3::NiMatrix3 | ExtraDataList.obj | debug, call graph, medium
 float __cdecl AcosClamped(float fValue)
 {
@@ -265,15 +268,15 @@ float __cdecl AcosClamped(float fValue)
     }
 }
 
-extern float DAT_0109afc4;
+extern float kFloat_1em08;
 
 extern "C" double __cdecl fabs(double value);
 
-// Scans a 3x3 block of floats and sets each element to zero when its absolute value is at or below DAT_0109afc4.
+// Scans a 3x3 block of floats and sets each element to zero when its absolute value is at or below kFloat_1em08.
 // @fnv 0x00a598a0
 __declspec(noinline) void __fastcall ZeroSmallValues(NiMatrix3* matrix)
 {
-    double threshold = DAT_0109afc4;
+    double threshold = kFloat_1em08;
     float zero = 0.0f;
     float *p = &matrix->m_pEntry[0][0];
     int rows = 3;
@@ -292,21 +295,22 @@ __declspec(noinline) void __fastcall ZeroSmallValues(NiMatrix3* matrix)
     }
 }
 
-struct S_00a59a90_Bin {
+struct NiMatrix3_Bin {
     unsigned int unk00;
     unsigned int m_uiPos;
     unsigned int unk08;
-    unsigned int (__cdecl* m_pfnRead)(S_00a59a90_Bin*, void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int (__cdecl* m_pfnRead)(NiMatrix3_Bin*, void*, unsigned int, unsigned int*, unsigned int);
     unsigned int Read(void* p, unsigned int bytes, unsigned int* sz, unsigned int n) {
         return m_pfnRead(this, p, bytes, sz, n);
     }
 };
-static __forceinline void S_BinRead(S_00a59a90_Bin* bin, void* v, unsigned int bytes) {
+static __forceinline void S_BinRead(NiMatrix3_Bin* bin, void* v, unsigned int bytes) {
     unsigned int sz = 4;
     bin->m_uiPos += bin->Read(v, bytes, &sz, 1);
 }
 // Calls ZeroSmallValues, then transfers nine matrix entries through the stream at pOther+0x250.
 // @fnv 0x00a59a90
+// src: XBOX_RETAIL_PDB 0x00a59a90
 // pdb: NiMatrix3::SaveBinary | NiMatrix3.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: row, col
@@ -317,7 +321,7 @@ void NiMatrix3::SaveBinary(NiStream& stream)
     float* p = &m_pEntry[0][0];
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 3; j++) {
-            S_BinRead(*(S_00a59a90_Bin**)(pObj + 0x250), p, 4);
+            S_BinRead(*(NiMatrix3_Bin**)(pObj + 0x250), p, 4);
             p++;
         }
     }
@@ -325,7 +329,7 @@ void NiMatrix3::SaveBinary(NiStream& stream)
 
 // Transforms each of count source points by a 3x3 matrix plus translation, writing the results to destination.
 // @fnv 0x00a582f0
-// src: GAMEBRYO_LIB 0x00a582f0
+// src: XBOX_RETAIL_PDB 0x00a582f0
 // pdb: NiMatrix3::TransformVertices | NiMatrix3.obj | retail, upstream name already matches, high
 // pdb params: rot, trn, uiVertexCount, pInVertex, pOutVertex
 // pdb locals: vinvert3, vres1, vres3, vres4, vinvert2, vres2, vtrn, vinvert1, vrot, vinvert4, ivc4, i
@@ -343,6 +347,7 @@ extern "C" void NiMatrix3_TransformVertices(const float* rot,const float* trn,un
 #define NIM3_COLCOL(r, c) \
     m_pEntry[0][r] * kMat.m_pEntry[0][c] + m_pEntry[1][r] * kMat.m_pEntry[1][c] + m_pEntry[2][r] * kMat.m_pEntry[2][c]
 // @fnv 0x00a588a0
+// src: XBOX_DEBUG_PDB 0x00a588a0
 // pdb: NiMatrix3::TransposeTimes | NiMatrix3.obj | debug, upstream name already matches, high
 // pdb params: mat
 // pdb locals: prd
@@ -362,9 +367,10 @@ NiMatrix3 NiMatrix3::TransposeTimes(const NiMatrix3& kMat) const
 }
 #undef NIM3_COLCOL
 // Rotation matrix builder: three angles -> 3x3 matrix (Z * (Y * X) style composition).
-// FUN_00a59660: thiscall, three float angles on the stack.
+// FromEulerAnglesZXY: thiscall, three float angles on the stack.
 
 // @fnv 0x00a59660
+// src: XBOX_RETAIL_PDB 0x00a59660
 // pdb: NiMatrix3::FromEulerAnglesZXY | NiMatrix3.obj | retail, upstream name already matches, high
 // pdb params: fZAngle, fXAngle, fYAngle
 // pdb locals: kYRot, kXRot, kZRot
@@ -408,8 +414,8 @@ void NiMatrix3::FromEulerAnglesZXY(float fZAngle, float fXAngle, float fYAngle)
     kMat[2].m21 = 0.0f;
     kMat[2].m22 = 1.0f;
 
-    Mat3* pFirst = kMat[0].FUN_0043f8d0(&kMat[3], &kMat[1]);
-    Mat3* pSecond = kMat[2].FUN_0043f8d0(&kMat[0], pFirst);
+    Mat3* pFirst = kMat[0].Multiply_0043f8d0(&kMat[3], &kMat[1]);
+    Mat3* pSecond = kMat[2].Multiply_0043f8d0(&kMat[0], pFirst);
     *this = *reinterpret_cast<NiMatrix3*>(pSecond);
 }
 
@@ -432,17 +438,18 @@ inline float NiSqrt(float fValue)
 }
 
 // The shared header does not yet declare this axis-angle overload.
-struct FUN_00a58550_cls {
+struct NiMatrix3_View {
     float unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20;
     void GetAxisAngle(float* angle, float* ax, float* ay, float* az) const;
 };
 
 // Extracts the rotation axis and angle from a 3x3 matrix, normalizing the axis and handling degenerate cases.
 // @fnv 0x00a58550
+// src: XBOX_DEBUG_PDB 0x00a58550
 // pdb: NiMatrix3::ExtractAngleAndAxis | NiMatrix3.obj | debug, call graph, medium
 // pdb params: fAngle, fX, fY, fZ
 // pdb locals: fEpsilon, fTrace, fLength, fInvLength, tx, tz, ty
-void FUN_00a58550_cls::GetAxisAngle(float* angle, float* apAxisX, float* apAxisY, float* apAxisZ) const
+void NiMatrix3_View::GetAxisAngle(float* angle, float* apAxisX, float* apAxisY, float* apAxisZ) const
 {
     float trace = unk00 + unk10 + unk20;
     float c = (trace - 1.0) * 0.5;
@@ -498,6 +505,7 @@ void FUN_00a58550_cls::GetAxisAngle(float* angle, float* apAxisX, float* apAxisY
 
 // Writes diagonal and subdiagonal values from the matrix fields and updates those fields in place.
 // @fnv 0x00a58990
+// src: XBOX_DEBUG_PDB 0x00a58990
 // pdb: NiMatrix3::Tridiagonal | NiMatrix3.obj | debug, upstream name already matches, high
 // pdb params: afDiag, afSubd
 // pdb locals: fM02, fM12, fM01, fM11, fM00, fEpsilon, fM22, fInvLength, fTmp
@@ -547,34 +555,35 @@ bool NiMatrix3::Tridiagonal(float* afDiag, float* afSubd)
 
 float NiFastATan2(float fY, float fX);
 
-static float DAT_011a9444 = 1.5707964f;
+static float g_fHalfPi = 1.5707964f;
 
-static inline float S_00a592c0_ASin(float fValue)
+static inline float ToEulerAnglesXYZ_ASin(float fValue)
 {
     if (-1.0f < fValue)
     {
         if (fValue < 1.0f)
             return float(asin(fValue));
         else
-            return DAT_011a9444;
+            return g_fHalfPi;
     }
     else
     {
-        return -DAT_011a9444;
+        return -g_fHalfPi;
     }
 }
 
 // Extracts X, Y, and Z rotation angles from the 3x3 matrix entries, returning false when the pitch is at a gimbal lock limit.
 // @fnv 0x00a592c0
+// src: XBOX_RETAIL_PDB 0x00a592c0
 // pdb: NiMatrix3::ToEulerAnglesXYZ | NiMatrix3.obj | retail, upstream name already matches, high
 // pdb params: rfXAngle, rfYAngle, rfZAngle
 // pdb locals: fRmY, fRpY
 bool NiMatrix3::ToEulerAnglesXYZ(float& rfXAngle, float& rfYAngle, float& rfZAngle) const
 {
-    rfYAngle = -S_00a592c0_ASin(m_pEntry[0][2]);
-    if (rfYAngle < DAT_011a9444)
+    rfYAngle = -ToEulerAnglesXYZ_ASin(m_pEntry[0][2]);
+    if (rfYAngle < g_fHalfPi)
     {
-        if (rfYAngle > -DAT_011a9444)
+        if (rfYAngle > -g_fHalfPi)
         {
             rfXAngle = -NiFastATan2(-m_pEntry[1][2], m_pEntry[2][2]);
             rfZAngle = -NiFastATan2(-m_pEntry[0][1], m_pEntry[0][0]);
@@ -598,6 +607,7 @@ bool NiMatrix3::ToEulerAnglesXYZ(float& rfXAngle, float& rfYAngle, float& rfZAng
 }
 
 // @fnv 0x00a59540
+// src: XBOX_RETAIL_PDB 0x00a59540
 // pdb: NiMatrix3::FromEulerAnglesXYZ | NiMatrix3.obj | retail, upstream name already matches, high
 // pdb params: fXAngle, fYAngle, fZAngle
 // pdb locals: kYRot, kXRot, kZRot
@@ -646,11 +656,12 @@ void NiMatrix3::FromEulerAnglesXYZ(float fXAngle, float fYAngle, float fZAngle)
     z.m_pEntry[2][2] = 1.0f;
 
     Mat3* work = reinterpret_cast<Mat3*>(rotations);
-    Mat3* yz = work[0].FUN_0043f8d0(&work[3], &work[1]);
-    *this = *reinterpret_cast<NiMatrix3*>(work[2].FUN_0043f8d0(&work[0], yz));
+    Mat3* yz = work[0].Multiply_0043f8d0(&work[3], &work[1]);
+    *this = *reinterpret_cast<NiMatrix3*>(work[2].Multiply_0043f8d0(&work[0], yz));
 }
 
 // @fnv 0x00a59780
+// src: XBOX_RETAIL_PDB 0x00a59780
 // pdb: NiMatrix3::FromEulerAnglesZYX | NiMatrix3.obj | retail, upstream name already matches, high
 // pdb params: fZAngle, fYAngle, fXAngle
 // pdb locals: kYRot, kXRot, kZRot
@@ -691,8 +702,8 @@ void NiMatrix3::FromEulerAnglesZYX(float fZAngle, float fYAngle, float fXAngle)
     matrices[2].m_pEntry[2][1] = 0.0f;
     matrices[2].m_pEntry[2][2] = 1.0f;
     Mat3* work = reinterpret_cast<Mat3*>(matrices);
-    Mat3* first = work[0].FUN_0043f8d0(&work[3], &work[1]);
-    Mat3* second = work[2].FUN_0043f8d0(&work[0], first);
+    Mat3* first = work[0].Multiply_0043f8d0(&work[3], &work[1]);
+    Mat3* second = work[2].Multiply_0043f8d0(&work[0], first);
     *this = *reinterpret_cast<NiMatrix3*>(second);
 }
 
@@ -714,6 +725,7 @@ void* NiMalloc(unsigned int);
 int _NiSprintf(char*, unsigned int, const char*, ...);
 // Formats the 3x3 matrix into a heap-allocated string prefixed by name, using _NiSprintf into a NiMalloc buffer.
 // @fnv 0x00a598f0
+// src: XBOX_RETAIL_PDB 0x00a598f0
 // pdb: NiMatrix3::GetViewerString | NiMatrix3.obj | retail, upstream name already matches, high
 // pdb params: pPrefix
 // pdb locals: pString
@@ -737,6 +749,7 @@ static __forceinline void EigenRotate(float& left, float& right, float cosine, f
 
 // Iteratively updates the matrix and diagonal and subdiagonal arrays, returning true when both subdiagonal entries are zero.
 // @fnv 0x00a58b00
+// src: XBOX_RETAIL_PDB 0x00a58b00
 // pdb: NiMatrix3::QLAlgorithm | NiMatrix3.obj | retail, upstream name already matches, high
 // pdb params: afDiag, afSubd
 // pdb locals: iMax, i, fEValue0, fRoot, fDiff, fTmp1, fDiscr, fRatio, fTmp, fTmp0, fSum, fEValue1, fB, fCos, fA, fTmp2, fSin

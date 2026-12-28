@@ -2,6 +2,7 @@
 #include "../../include/TESCombatStyle.h"
 
 // @fnv 0x004a7290
+// src: XBOX_DEBUG_PDB 0x004a7290
 // pdb: BSMultiBound::QShape | TES.obj | debug, call graph, medium
 float TESCombatStyle::UpdateCombatStyle()
 {

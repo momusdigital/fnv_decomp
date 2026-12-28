@@ -18,7 +18,7 @@ public:
                             hkpCdBodyPairCollector& collector);
     virtual void vf04();
     virtual void vf05();
-    virtual void ProcessEntries_00d434e0(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+    virtual void processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
                             const GskAgentInput& input, Output& output);
     virtual void vf07();
     virtual void vf08();

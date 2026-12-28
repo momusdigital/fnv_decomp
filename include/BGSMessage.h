@@ -45,6 +45,6 @@ public:
     bool GetIsMessageBox();
     bool IsFlagSet();
     void SetEnabled(bool enabled);
-    void SetAutoDisplay_00590ef0(bool enabled);
-    void AddButton_005911d0(PerkButtonEntry* button);
+    void SetMessageBoxFlag_00590ef0(bool enabled);
+    void BGSMessage_AddButton(PerkButtonEntry* button);
 };

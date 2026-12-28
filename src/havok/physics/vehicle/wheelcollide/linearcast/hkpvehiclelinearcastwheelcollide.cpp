@@ -66,7 +66,7 @@ inline void* operator new(unsigned int, void* pvMem) throw();
 extern "C" LocalM128 _mm_xor_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_unpackhi_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
-extern const LocalM128 DAT_010c44d0;
+extern const LocalM128 negateMask_010c44d0;
 
 __forceinline hkAabb::hkAabb() {}
 __forceinline const hkVector4& hkTransform::getTranslation() const
@@ -78,7 +78,7 @@ __forceinline const LocalM128& hkVector4::getQuad() const { return m_vComponents
 __forceinline float& hkVector4::operator()(int i) { return reinterpret_cast<float*>(&m_vComponents)[i]; }
 __forceinline void hkVector4::setNeg4(const hkVector4& v)
 {
-    m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0);
 }
 __forceinline void hkVector4::setXYZ(const hkVector4& v)
 {
@@ -158,7 +158,7 @@ struct LCHit
 };
 
 // @fnv 0x00e36250
-// src: HAVOK_LIB 0x00e36250
+// src: XBOX_RETAIL_PDB 0x00e36250
 // pdb: hkpVehicleLinearCastWheelCollide::determineNearestHit | hkpVehicleLinearCastWheelCollide.obj | retail, upstream name already matches, high
 // pdb params: numWheel, commandStorageOutput
 hkContactPoint* hkpVehicleLinearCastWheelCollide::determineNearestHit(int numWheel, LCHit* commandStorageOutput)
@@ -180,7 +180,7 @@ hkContactPoint* hkpVehicleLinearCastWheelCollide::determineNearestHit(int numWhe
 
 // Orders the wheel phantom overlaps through vtable slot 0x28 and returns their count at 0xd4.
 // @fnv 0x00e363a0
-// src: HAVOK_LIB 0x00e363a0
+// src: XBOX_RETAIL_PDB 0x00e363a0
 // pdb: hkpVehicleLinearCastWheelCollide::getNumCommands | hkpVehicleLinearCastWheelCollide.obj | retail, upstream name already matches, high
 // pdb params: numWheel
 unsigned int hkpVehicleLinearCastWheelCollide::getNumCommands(unsigned char numWheel)
@@ -190,12 +190,12 @@ unsigned int hkpVehicleLinearCastWheelCollide::getNumCommands(unsigned char numW
     return wheel->m_overlappingCollidables.m_iElementCount;
 }
 
-// Iterates count records at this+0x10 and passes each record's first dword to p->FUN_00c936a0.
+// Iterates count records at this+0x10 and passes each record's first dword to p->addPhantom.
 // @fnv 0x00e36870
-// src: HAVOK_LIB 0x00e36870
+// src: XBOX_RETAIL_PDB 0x00e36870
 // pdb: hkpVehicleLinearCastWheelCollide::addToWorld | hkpVehicleLinearCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: world
-void hkpVehicleLinearCastWheelCollide::addToWorld_00e36870(hkpWorld* world)
+void hkpVehicleLinearCastWheelCollide::addToWorld(hkpWorld* world)
 {
     int count = m_wheelStates.m_iElementCount;
 
@@ -209,14 +209,14 @@ void hkpVehicleLinearCastWheelCollide::addToWorld_00e36870(hkpWorld* world)
     }
 }
 
-struct FUN_00c92c70_Class
+struct removePhantom_Class
 {
     void hkpWorld_removePhantom(void*);
 };
 
-// Iterates the entries in the array at this+0x10, calling FUN_00c92c70 on each entry's object at offset 8.
+// Iterates the entries in the array at this+0x10, calling removePhantom on each entry's object at offset 8.
 // @fnv 0x00e368a0
-// src: HAVOK_LIB 0x00e368a0
+// src: XBOX_RETAIL_PDB 0x00e368a0
 // pdb: hkpVehicleLinearCastWheelCollide::removeFromWorld | hkpVehicleLinearCastWheelCollide.obj | retail, upstream name already matches, high
 // pdb locals: assertBuf, ostr
 void hkpVehicleLinearCastWheelCollide::removeFromWorld()
@@ -228,7 +228,7 @@ void hkpVehicleLinearCastWheelCollide::removeFromWorld()
         do
         {
             void* p = *(void**)((char*)m_wheelStates.m_data + offset);
-            FUN_00c92c70_Class* q = (FUN_00c92c70_Class*)*(void**)((char*)p + 8);
+            removePhantom_Class* q = (removePhantom_Class*)*(void**)((char*)p + 8);
             q->hkpWorld_removePhantom(p);
             offset += 0x60;
             count--;
@@ -238,6 +238,7 @@ void hkpVehicleLinearCastWheelCollide::removeFromWorld()
 
 // Sets collision filter data on this collider and every non-null wheel phantom.
 // @fnv 0x00e368d0
+// src: XBOX_DEBUG_PDB 0x00e368d0
 // pdb: hkpVehicleLinearCastWheelCollide::setCollisionFilterInfo | hkpVehicleLinearCastWheelCollide.obj | debug, vtable slot, medium
 // pdb params: filterInfo
 void hkpVehicleLinearCastWheelCollide::SetTargetArg(void* arg)
@@ -279,6 +280,7 @@ template <> __forceinline hkArray<hkpVehicleLinearCastWheelCollideWheelState>::~
 }
 
 // @fnv 0x00e36b80
+// src: XBOX_RETAIL_PDB 0x00e36b80
 // pdb: hkpVehicleLinearCastWheelCollide::~hkpVehicleLinearCastWheelCollide | hkpVehicleLinearCastWheelCollide.obj | retail, upstream name already matches, high
 hkpVehicleLinearCastWheelCollide::~hkpVehicleLinearCastWheelCollide() throw()
 {
@@ -290,7 +292,7 @@ hkpVehicleLinearCastWheelCollide::~hkpVehicleLinearCastWheelCollide() throw()
         hkpPhantom* phantom = ws->m_pPhantom;
         if (this->m_memSizeAndFlags != 0 && phantom->m_memSizeAndFlags != 0)
         {
-            phantom->removePhantomOverlapListener_00d07c80(&this->m_rejectChassisListener);
+            phantom->hkpPhantom_removePhantomOverlapListener(&this->m_rejectChassisListener);
         }
         phantom->removeReference();
     }
@@ -309,6 +311,7 @@ __forceinline void* hkpVehicleLinearCastWheelCollide::operator new(unsigned int 
 }
 
 // @fnv 0x00e36e20
+// src: XBOX_RETAIL_PDB 0x00e36e20
 // pdb: hkpVehicleLinearCastWheelCollide::clone | hkpVehicleLinearCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: newChassis, newPhantoms
 // pdb locals: assertBuf, ostr
@@ -327,8 +330,8 @@ hkpVehicleLinearCastWheelCollide* hkpVehicleLinearCastWheelCollide::CloneWithCha
         hkpAabbPhantom* pkPhantom = static_cast<hkpAabbPhantom*>(newPhantoms[i]);
         kWheelState.m_pPhantom = pkPhantom;
         pkPhantom->addReference();
-        pkPhantom->removePhantomOverlapListener_00d07c80((hkpRejectChassisListener*)&m_rejectChassisListener);
-        pkPhantom->addPhantomOverlapListener_00d07de0(&pkNew->m_rejectChassisListener);
+        pkPhantom->hkpPhantom_removePhantomOverlapListener((hkpRejectChassisListener*)&m_rejectChassisListener);
+        pkPhantom->hkpPhantom_addPhantomOverlapListener(&pkNew->m_rejectChassisListener);
         pkNew->m_rejectChassisListener.m_chassis = const_cast<hkpLinkedCollidable*>(&newChassis.m_kCollidable);
     }
     pkNew->m_wheelCollisionFilterInfo = m_wheelCollisionFilterInfo;
@@ -347,6 +350,7 @@ __declspec(align(16)) struct LCWheelCastOut
 
 // Iterates over each wheel of the vehicle, queries the cast, applies hit or no-hit results, and updates the wheel state.
 // @fnv 0x00e361b0
+// src: XBOX_RETAIL_PDB 0x00e361b0
 // pdb: hkpVehicleLinearCastWheelCollide::collideWheels | hkpVehicleLinearCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: deltaTime, vehicle, cdInfoOut
 // pdb locals: linearCastOutput
@@ -371,6 +375,7 @@ void hkpVehicleLinearCastWheelCollide::UpdateAllWheels(int deltaTime, hkpVehicle
 
 // Sums the hit counts of all wheels in m_kWheelStates by calling getNumHits for each wheel index and returns the total.
 // @fnv 0x00e36360
+// src: XBOX_RETAIL_PDB 0x00e36360
 // pdb: hkpVehicleLinearCastWheelCollide::getTotalNumCommands | hkpVehicleLinearCastWheelCollide.obj | retail, vtable slot, high
 int hkpVehicleLinearCastWheelCollide::GetTotalHits() const
 {
@@ -387,7 +392,7 @@ extern "C" LocalM128 _mm_xor_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_unpackhi_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
 
-extern const LocalM128 DAT_010c44d0;
+extern const LocalM128 negateMask_010c44d0;
 
 class hkpVehicleSuspensionSuspensionWheelParameters
 {
@@ -399,6 +404,7 @@ public:
 
 // 0x00e36670 initializes wheel output without reading this; its signature matches the shared base virtual, not a ray-cast class.
 // @fnv 0x00e36670
+// src: XBOX_DEBUG_PDB 0x00e36670
 // pdb: hkpVehicleLinearCastWheelCollide::getCollisionOutputWithoutHit | hkpVehicleLinearCastWheelCollide.obj | debug, vtable slot, medium
 // pdb params: vehicle, wheelNum, cdInfo
 void hkpVehicleWheelCollide::InitializeWheelCollisionOutput(const hkpVehicleInstance* pkVehicle,
@@ -421,7 +427,7 @@ void hkpVehicleWheelCollide::InitializeWheelCollisionOutput(const hkpVehicleInst
 
 // Passes result and the wheel state at wheelIndex through two helpers with z zeroed in between, and stores the final vector in result.
 // @fnv 0x00e36900
-// src: XBOX_PDB 0x00e36900
+// src: XBOX_RETAIL_PDB 0x00e36900
 // pdb: hkpVehicleLinearCastWheelCollide::centerWheelContactPoint | hkpVehicleLinearCastWheelCollide.obj | retail, upstream name already matches, high
 // pdb params: vehicle, wheelIndex, cdInfo
 // pdb locals: positionWheelSpace, newPosition
@@ -436,13 +442,14 @@ void hkpVehicleLinearCastWheelCollide::centerWheelContactPoint(int vehicle, unsi
 
     first.z = 0.0f;
 
-    second.setTransformedPos_00c7f640(*static_cast<const hkTransform*>(ws), first);
+    second.SetTransformedPoint_00c7f640(*static_cast<const hkTransform*>(ws), first);
 
     cdInfo->m_vComponents = second.m_vComponents;
 }
 
-// For each wheel state, fetch its AABB and push it into the associated object via FUN_00cf24a0.
+// For each wheel state, fetch its AABB and push it into the associated object via setAabb.
 // @fnv 0x00e36950
+// src: XBOX_RETAIL_PDB 0x00e36950
 // pdb: hkpVehicleLinearCastWheelCollide::updateBeforeCollisionDetection | hkpVehicleLinearCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: vehicle
 // pdb locals: aabb
@@ -467,9 +474,9 @@ void hkpVehicleLinearCastWheelCollide::UpdateWheelAabb(unsigned char vehicle)
     }
 }
 
-extern hkReal DAT_0104da48;
-extern hkReal DAT_0104da4c;
-extern hkUint8 DAT_010c476c;
+extern hkReal g_D2E9B0MaxDistance_0104da48;
+extern hkReal LC_EPS;
+extern hkUint8 hkpClosestCdPointCollector_vtable;
 
 struct __declspec(align(16)) LCCastInput
 {
@@ -512,13 +519,14 @@ struct __declspec(align(16)) LCCastInput
     hkUint32 m_9c;
 };
 
-struct FUN_006212c0_Context
+struct CopyRootContactPoint_Context
 {
-    void InitializeFields_006212c0(void* data);
+    void CopyRootContactPoint(void* data);
 };
 
-// Casts the wheel's shape, writes a hit flag byte through hitOut, and on a hit passes the cast data to context via FUN_006212c0.
+// Casts the wheel's shape, writes a hit flag byte through hitOut, and on a hit passes the cast data to context via CopyRootContactPoint.
 // @fnv 0x00e369d0
+// src: XBOX_RETAIL_PDB 0x00e369d0
 // pdb: hkpVehicleLinearCastWheelCollide::castSingleWheel | hkpVehicleLinearCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: vehicle, wheelNum, linearCastOutput
 // pdb locals: collector, input, wheel
@@ -534,15 +542,15 @@ void hkpVehicleLinearCastWheelCollide::CastWheel(int hitOut, hkUint32 b, hkUint8
     result.m_broadPhaseHandle.m_collisionFilterInfo = m_wheelCollisionFilterInfo;
 
     LCCastInput input;
-    input.m_10 = DAT_0104da4c;
-    input.m_14 = DAT_0104da4c;
+    input.m_10 = LC_EPS;
+    input.m_14 = LC_EPS;
     LocalM128 tmp = *reinterpret_cast<const LocalM128*>(&pWheelState->m_vTo);
     input.m_10 = m_maxExtraPenetration;
     input.m_14 = m_startPointTolerance;
-    input.m_4c = DAT_0104da48;
+    input.m_4c = g_D2E9B0MaxDistance_0104da48;
     *reinterpret_cast<LocalM128*>(&input.m_vTo) = tmp;
-    input.m_24 = DAT_0104da48;
-    input.m_20 = &DAT_010c476c;
+    input.m_24 = g_D2E9B0MaxDistance_0104da48;
+    input.m_20 = &hkpClosestCdPointCollector_vtable;
     input.m_50 = 0;
 
     pWheelState->m_pPhantom
@@ -551,7 +559,7 @@ void hkpVehicleLinearCastWheelCollide::CastWheel(int hitOut, hkUint32 b, hkUint8
 
     if (input.m_50 != 0)
     {
-        ((FUN_006212c0_Context*)(*(volatile int*)&context))->InitializeFields_006212c0(&input.m_30);
+        ((CopyRootContactPoint_Context*)(*(volatile int*)&context))->CopyRootContactPoint(&input.m_30);
         hkUint8* __restrict pHitOut = (hkUint8*)(*(volatile int*)&hitOut);
         *pHitOut = 1;
     }
@@ -587,6 +595,7 @@ inline hkMemoryAllocator& GetHeapE36C(HavokAllocatorContext_hkpvehiclelinearcast
 
 // Creates wheel shapes if none exist, sets the chassis collidable on the reject listener, and builds a phantom per wheel from its AABB.
 // @fnv 0x00e36cc0
+// src: XBOX_RETAIL_PDB 0x00e36cc0
 // pdb: hkpVehicleLinearCastWheelCollide::init | hkpVehicleLinearCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: vehicle
 // pdb locals: assertBuf, ostr, aabb
@@ -618,7 +627,7 @@ void hkpVehicleLinearCastWheelCollide::InitializeWheelCollisions(const hkpVehicl
         hkpAabbPhantom* pkPhantom = ::new (pvMem) hkpAabbPhantom(kAabb, m_wheelCollisionFilterInfo);
         *(hkpPhantom**)((char*)m_wheelStates.m_data + uiElapsedMilliseconds) = pkPhantom;
         (*(hkpPhantom**)((char*)m_wheelStates.m_data + uiElapsedMilliseconds))
-            ->addPhantomOverlapListener_00d07de0(&m_rejectChassisListener);
+            ->hkpPhantom_addPhantomOverlapListener(&m_rejectChassisListener);
     }
 }
 
@@ -682,7 +691,7 @@ struct CapsuleE36120 : public ShapeE36120
 };
 
 // @fnv 0x00e36120
-// src: XBOX_PDB 0x00e36120
+// src: XBOX_RETAIL_PDB 0x00e36120
 // pdb: hkpVehicleLinearCastWheelCollide::createWheelShape | hkpVehicleLinearCastWheelCollide.obj | retail, upstream name already matches, high
 // pdb params: width, radius
 // pdb locals: vertB, vertA
@@ -734,7 +743,7 @@ struct hkpPairLinearCastCommand
 
 // Fills one linear cast command for each collidable overlapping each wheel's phantom, creating a collidable per wheel, and returns the command count.
 // @fnv 0x00e363d0
-// src: HAVOK_SRC 0x00e363d0
+// src: XBOX_RETAIL_PDB 0x00e363d0
 // pdb: hkpVehicleLinearCastWheelCollide::buildLinearCastCommands | hkpVehicleLinearCastWheelCollide.obj | retail, upstream name already matches, high
 // pdb params: vehicle, collisionFilter, collidableStorage, commandStorage, outputStorage
 // pdb locals: numWheels
@@ -780,7 +789,7 @@ void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
 // Iterates wheel states and appends each wheel's phantom pointer to the output array, growing it when needed.
 // @fnv 0x00e36ab0
-// src: HAVOK_LIB 0x00e36ab0
+// src: XBOX_RETAIL_PDB 0x00e36ab0
 // pdb: hkpVehicleLinearCastWheelCollide::getPhantoms | hkpVehicleLinearCastWheelCollide.obj | retail, upstream name already matches, high
 // pdb params: phantomsOut
 void hkpVehicleLinearCastWheelCollide::getPhantoms(hkArray<hkpPhantom*>* phantomsOut)

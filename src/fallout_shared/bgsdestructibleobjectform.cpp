@@ -41,6 +41,7 @@ extern "C" void __cdecl HasReferenceDestruction();
 extern "C" void __cdecl RestoreReferenceEnabledState();
 
 // @fnv 0x007038b0
+// src: XBOX_DEBUG_PDB 0x007038b0
 // pdb: Interface::SetEnemyActor | Interface.obj | debug, call graph, high
 // pdb params: apActor
 void BGSDestructibleObjectForm::UpdateTargetHealthBar(TESObjectREFR* apActor)
@@ -50,6 +51,7 @@ void BGSDestructibleObjectForm::UpdateTargetHealthBar(TESObjectREFR* apActor)
 
 // Returns the model path from GetTESModel(), or null if the reference has no model.
 // @fnv 0x005715d0
+// src: XBOX_RETAIL_PDB 0x005715d0
 // pdb: TESObjectREFR::GetModel | TESObjectREFR.obj | retail, call graph, high
 // pdb locals: pmodel
 const char* TESObjectREFR::GetModelFilePath()
@@ -62,6 +64,7 @@ const char* TESObjectREFR::GetModelFilePath()
 
 // Returns the bound size of the object reference, or 0.0 if there is no object reference.
 // @fnv 0x00571600
+// src: XBOX_DEBUG_PDB 0x00571600
 // pdb: TESObjectREFR::GetModelBoundSize | TESObjectREFR.obj | debug, call graph, high
 float TESObjectREFR::GetBoundingRadius()
 {
@@ -78,17 +81,17 @@ float TESObjectREFR::GetBoundingRadius()
 void BGSDestructibleObjectForm::UpdateDestructibleObjects()
 {
     void* pIterPos;
-    float fTime = g_timeGlobal.FUN_0084d030();
-    pIterPos = g_011c4104.GetFirstPos();
+    float fTime = g_timeGlobal.BSPerformanceTimer_Start();
+    pIterPos = g_DestructibleObjectMap.GetFirstPos();
     while (pIterPos)
     {
         TESForm* ref = 0;
         unsigned int value = 0;
-        g_011c4104.GetNext(pIterPos, (TESFile*&)ref, (BGSReconstructFormsInFileMap*&)value);
+        g_DestructibleObjectMap.GetNext(pIterPos, (TESFile*&)ref, (BGSReconstructFormsInFileMap*&)value);
         if (ref && !ref->GetDisabled() && !ref->IsDeleted())
         {
             float damage = value * fTime;
-            if (*g_011c3ea4.Int() == 1)
+            if (*iNumHWThreads.Int() == 1)
             {
                 if (ref->IsActor())
                 {
@@ -105,6 +108,7 @@ void BGSDestructibleObjectForm::UpdateDestructibleObjects()
 }
 
 // @fnv 0x00571630
+// src: XBOX_RETAIL_PDB 0x00571630
 // pdb: TESObjectREFR::GetTESModel | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pmodel, pweap, pbipedModel, powner, esex
 TESModel* TESObjectREFR::GetTESModel()
@@ -163,6 +167,7 @@ void BGSDestructibleObjectForm::QueueFiles(TESBoundObject* apObject, IO_TASK_PRI
 
 // Returns an actor value by dispatching on the ActorValue::Index to the matching getter on the containing object.
 // @fnv 0x005f0fb0
+// src: XBOX_RETAIL_PDB 0x005f0fb0
 // pdb: TESActorBase::GetActorValue | TESActorBase.obj | retail, vtable slot, high
 // pdb params: aiWhich
 // pdb locals: result
@@ -193,7 +198,7 @@ int ActorValueOwner::GetActorValue(ActorValue::Index aiWhich)
         result = ((TESAttributes*)((char*)this - 0x48))->GetLuck();
         break;
     case 16:
-        result = ((TESActorBase*)((char*)this - 0x100))->GetHealth_005f0b00();
+        result = ((TESActorBase*)((char*)this - 0x100))->TESActorBase_GetHealth();
         break;
     case 22:
         result = ((const TESActorBaseData*)((char*)this - 0xd0))->GetFatigue();
@@ -227,6 +232,7 @@ int ActorValueOwner::GetActorValue(ActorValue::Index aiWhich)
 }
 
 // @fnv 0x00478be0
+// src: XBOX_RETAIL_PDB 0x00478be0
 // pdb: BGSDestructibleObjectForm::InitItem | BGSDestructibleObjectForm.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: i, itempint, pactorBase
@@ -285,7 +291,7 @@ void BGSDestructibleObjectForm::InitItem(TESForm* apOwner)
         case 42:
         case 43: {
             TESActorBase* actor = (TESActorBase*)apOwner;
-            reinterpret_cast<DestructibleData*>(pData)->health = actor->GetHealth_005f0b00();
+            reinterpret_cast<DestructibleData*>(pData)->health = actor->TESActorBase_GetHealth();
             break;
         }
         }
@@ -293,7 +299,7 @@ void BGSDestructibleObjectForm::InitItem(TESForm* apOwner)
 }
 
 // @fnv 0x0045bb80
-// src: XBOX_PDB 0x0045bb80
+// src: XBOX_DEBUG_PDB 0x0045bb80
 // pdb: NiAVObject::GetWorldTranslate | BGSDestructibleObjectForm.obj | debug, upstream name already matches, high
 int __fastcall NiAVObject_GetWorldTranslate(int param_1)
 {
@@ -307,22 +313,23 @@ int __fastcall NiAVObject_GetWorldRotate(int pThis)
     return pThis + 0x68;
 }
 
-extern int DAT_0101a4c4;
-void __fastcall FUN_008c6060(void* pThis);
+extern int BGSBipedModelList_vtable;
+void __fastcall ClearInstanceData(void* pThis);
 
-// Initialises the BaseFormComponent at pThis, sets its vtable to DAT_0101a4c4, calls FUN_008c6060, and returns pThis.
+// Initialises the BaseFormComponent at pThis, sets its vtable to BGSBipedModelList_vtable, calls ClearInstanceData, and returns pThis.
 // @fnv 0x00475350
 // src: XBOX_DEBUG_PDB 0x00475350
 // pdb: BGSDestructibleObjectForm::BGSDestructibleObjectForm | BGSDestructibleObjectForm.obj | debug, call graph, high
 void* __fastcall BGSDestructibleObjectForm_ctor(void* pThis)
 {
     ((BaseFormComponent*)pThis)->BaseFormComponent::BaseFormComponent();
-    *(int**)pThis = &DAT_0101a4c4;
-    FUN_008c6060(pThis);
+    *(int**)pThis = &BGSBipedModelList_vtable;
+    ClearInstanceData(pThis);
     return pThis;
 }
 
 // @fnv 0x00475380
+// src: XBOX_RETAIL_PDB 0x00475380
 // pdb: BGSDestructibleObjectForm::~BGSDestructibleObjectForm | BGSDestructibleObjectForm.obj | retail, upstream name already matches, high
 BGSDestructibleObjectForm::~BGSDestructibleObjectForm()
 {
@@ -370,6 +377,7 @@ bool __fastcall IsFlag2Set(DestructionStageData*);
 
 // Returns true if any stage of the destructible object data has a model texture swap, explosion, debris, or passes IsFlag2Set.
 // @fnv 0x00475a00
+// src: XBOX_DEBUG_PDB 0x00475a00
 // pdb: BGSDestructibleObjectForm::HasValidStages | BGSDestructibleObjectForm.obj | debug, upstream name already matches, high
 // pdb locals: i, pstage
 bool BGSDestructibleObjectForm::HasValidStages()
@@ -392,38 +400,38 @@ bool BGSDestructibleObjectForm::HasValidStages()
     return false;
 }
 
-struct FUN_00476980_S
+struct NiMatrix3_View
 {
-    void FUN_004769c0(int, int);
-    FUN_00476980_S* NiMatrix3_NiMatrix3(int a, int b, int c);
+    void SetCol(int, int);
+    NiMatrix3_View* NiMatrix3_NiMatrix3(int a, int b, int c);
 };
 // @fnv 0x00476980
-// src: COMMUNITY 0x00476980
+// src: XBOX_DEBUG_PDB 0x00476980
 // pdb: NiMatrix3::NiMatrix3 | BGSDestructibleObjectForm.obj | debug, call graph, medium
 // pdb params: col0, col1, col2
-FUN_00476980_S* FUN_00476980_S::NiMatrix3_NiMatrix3(int aiValue0, int aiValue1, int aiValue2)
+NiMatrix3_View* NiMatrix3_View::NiMatrix3_NiMatrix3(int aiValue0, int aiValue1, int aiValue2)
 {
-    FUN_004769c0(0, aiValue0);
-    FUN_004769c0(1, aiValue1);
-    FUN_004769c0(2, aiValue2);
+    SetCol(0, aiValue0);
+    SetCol(1, aiValue1);
+    SetCol(2, aiValue2);
     return this;
 }
 
-void __fastcall _ref_006815c0(void*);
+void __fastcall GetItem_ref_006815c0(void*);
 
-struct _dummy_476a80
+struct NiTransform_dummy
 {
     char pad[0x24];
-    _dummy_476a80* NiTransform_NiTransform();
+    NiTransform_dummy* NiTransform_NiTransform();
 };
 
 // @fnv 0x00476a80
-// src: XBOX_PDB 0x00476a80
+// src: XBOX_DEBUG_PDB 0x00476a80
 // pdb: NiTransform::NiTransform | BGSDestructibleObjectForm.obj | debug, upstream name already matches, high
-_dummy_476a80* _dummy_476a80::NiTransform_NiTransform()
+NiTransform_dummy* NiTransform_dummy::NiTransform_NiTransform()
 {
-    _ref_006815c0(this);
-    _ref_006815c0((char*)this + 0x24);
+    GetItem_ref_006815c0(this);
+    GetItem_ref_006815c0((char*)this + 0x24);
     return this;
 }
 
@@ -436,9 +444,9 @@ struct BSFadeNode_Dummy
 
 void __cdecl BSFadeNode_SetFadingFlag();
 
-// Sets the fade node's two float fields to 1.0 and calls FUN_00476ae0 with true.
+// Sets the fade node's two float fields to 1.0 and calls SetFadingFlag with true.
 // @fnv 0x00476ab0
-// src: XBOX_PDB 0x00476ab0
+// src: XBOX_DEBUG_PDB 0x00476ab0
 // pdb: BSFadeNode::TurnFadeNodeOn | BGSDestructibleObjectForm.obj | debug, upstream name already matches, high
 void __fastcall BSFadeNode_TurnFadeNodeOn(BSFadeNode_Dummy* pThis)
 {
@@ -471,17 +479,17 @@ struct MersenneTwister
     unsigned int mti;
 };
 typedef char _sizecheck_BSRandom[sizeof(MersenneTwister) == 2508 ? 1 : -1];
-struct FUN_00476b90_shell : public MersenneTwister
+struct BSRandom : public MersenneTwister
 {
     float BSRandom_Float(float, float);
 };
 
 // @fnv 0x00476b90
-// src: XBOX_PDB 0x00476b90
+// src: XBOX_RETAIL_PDB 0x00476b90
 // pdb: BSRandom::Float | BGSDestructibleObjectForm.obj | retail, upstream name already matches, high
 // pdb params: afMin, afMax
 // pdb locals: r
-float FUN_00476b90_shell::BSRandom_Float(float afMin, float afMax)
+float BSRandom::BSRandom_Float(float afMin, float afMax)
 {
     unsigned int r = GetRandomUInt();
     return (float)(r * (afMax - afMin) / 4294967296.0 + afMin);
@@ -493,25 +501,25 @@ bool __fastcall IsDestroyed(TESForm* form)
     return (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(form) + 8) & 0x800000) ? true : false;
 }
 
-struct FUN_005df560_S
+struct GetRowFloats_Class
 {
     void GetRowFloats(unsigned int row, float* a, float* b, float* c);
 };
 // Reads three consecutive floats at offset row*12 from this and writes them to the three output pointers.
 // @fnv 0x005df560
-void FUN_005df560_S::GetRowFloats(unsigned int row, float* pfOut0, float* pfOut1, float* pfOut2)
+void GetRowFloats_Class::GetRowFloats(unsigned int row, float* pfOut0, float* pfOut1, float* pfOut2)
 {
     *pfOut0 = *(float*)((char*)this + row * 12);
     *pfOut1 = *(float*)((char*)this + row * 12 + 4);
     *pfOut2 = *(float*)((char*)this + row * 12 + 8);
 }
 
-namespace fnv_004753d0 {
+namespace fnv_IsDestructible {
 extern "C" void* __cdecl BGSDestructibleObjectForm_GetDestructionForm(void*);
 
-// Looks up the destructible wrapper for apForm via FUN_00475400 and returns its FUN_00475a00 result, or false if no wrapper exists.
+// Looks up the destructible wrapper for apForm via GetDestructionForm and returns its HasValidStages result, or false if no wrapper exists.
 // @fnv 0x004753d0
-// src: XBOX_PDB 0x004753d0
+// src: XBOX_RETAIL_PDB 0x004753d0
 // pdb: BGSDestructibleObjectForm::IsDestructible | BGSDestructibleObjectForm.obj | retail, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: pdestructForm
@@ -524,20 +532,20 @@ bool BGSDestructibleObjectForm_IsDestructible(void* apForm)
     }
     return pWrapper->HasValidStages();
 }
-}  // namespace fnv_004753d0
+}  // namespace fnv_IsDestructible
 
 // @fnv 0x00477410
-// src: COMMUNITY 0x00477410
+// src: XBOX_DEBUG_PDB 0x00477410
 // pdb: BGSDestructibleObjectForm::RemoveDestructibleObject | BGSDestructibleObjectForm.obj | debug, upstream name already matches, high
 // pdb params: apRef
 void BGSDestructibleObjectForm_RemoveDestructibleObject(unsigned int apRef)
 {
-    g_011c4104.RemoveAt(reinterpret_cast<TESFile*>(apRef));
+    g_DestructibleObjectMap.RemoveAt(reinterpret_cast<TESFile*>(apRef));
 }
 
-namespace fnv_00477ce0 {
+namespace fnv_SetSelfDamage {
 
-// If a2 is zero, removes the entry for a1 from g_011c4104; otherwise sets a1 to a2 in that map.
+// If a2 is zero, removes the entry for a1 from g_DestructibleObjectMap; otherwise sets a1 to a2 in that map.
 // @fnv 0x00477ce0
 // src: XBOX_DEBUG_PDB 0x00477ce0
 // pdb: BGSDestructibleObjectForm::SetSelfDamage | BGSDestructibleObjectForm.obj | debug, call graph, high
@@ -546,25 +554,25 @@ void __cdecl BGSDestructibleObjectForm_SetSelfDamage(unsigned int apRef, unsigne
 {
     if (aiSelfDamage == 0)
     {
-        g_011c4104.RemoveAt(reinterpret_cast<TESFile*>(apRef));
+        g_DestructibleObjectMap.RemoveAt(reinterpret_cast<TESFile*>(apRef));
     }
     else
     {
-        g_011c4104.SetAt(reinterpret_cast<TESFile*>(apRef), reinterpret_cast<BGSReconstructFormsInFileMap*>(aiSelfDamage));
+        g_DestructibleObjectMap.SetAt(reinterpret_cast<TESFile*>(apRef), reinterpret_cast<BGSReconstructFormsInFileMap*>(aiSelfDamage));
     }
 }
-}  // namespace fnv_00477ce0
+}  // namespace fnv_SetSelfDamage
 
-struct FUN_004759a0_Elem
+struct BGSDestructibleObjectForm_Elem
 {
     char _pad[20];
     int value;
 };
-struct FUN_004759a0_Mid
+struct BGSDestructibleObjectForm_Mid
 {
     char _pad0[4];
     unsigned char cnt;
-    FUN_004759a0_Elem** arr;
+    BGSDestructibleObjectForm_Elem** arr;
 };
 
 BGSDestructibleObjectForm* __cdecl BGSDestructibleObjectForm_GetDestructionForm(void*);
@@ -579,7 +587,7 @@ int __cdecl BGSDestructibleObjectForm_GetModelSwap(void* apForm, int aiModelSwap
     if (!pFirst || aiModelSwapIndex == -1)
         return 0;
     {
-        FUN_004759a0_Mid* q = reinterpret_cast<FUN_004759a0_Mid*>(pFirst->FUN_00726070());
+        BGSDestructibleObjectForm_Mid* q = reinterpret_cast<BGSDestructibleObjectForm_Mid*>(pFirst->BSstrcat_00726070());
         if (!q)
             return 0;
         if (aiModelSwapIndex < q->cnt)
@@ -598,7 +606,7 @@ struct QIdlePtr
 {
     QIdlePtr& operator=(QIdle*);
 };
-struct FUN_004778a0_Mid
+struct UnloadReplacementModels_Mid
 {
     char pad[12];
     int lock;
@@ -610,46 +618,48 @@ struct FUN_004778a0_Mid
 };
 
 // @fnv 0x004778a0
+// src: XBOX_RETAIL_PDB 0x004778a0
 // pdb: BGSDestructibleObjectForm::UnloadReplacementModels | BGSDestructibleObjectForm.obj | retail, upstream name already matches, high
 void BGSDestructibleObjectForm::UnloadReplacementModels()
 {
-    if (!reinterpret_cast<FUN_004778a0_Mid*>(pData))
+    if (!reinterpret_cast<UnloadReplacementModels_Mid*>(pData))
         return;
-    if ((unsigned int)(reinterpret_cast<FUN_004778a0_Mid*>(pData)->f))
+    if ((unsigned int)(reinterpret_cast<UnloadReplacementModels_Mid*>(pData)->f))
     {
-        FinishScriptRunLock(&(reinterpret_cast<FUN_004778a0_Mid*>(pData)->lock));
-        if (reinterpret_cast<FUN_004778a0_Mid*>(pData)->lock <= 0)
-            reinterpret_cast<FUN_004778a0_Mid*>(pData)->q = 0;
+        FinishScriptRunLock(&(reinterpret_cast<UnloadReplacementModels_Mid*>(pData)->lock));
+        if (reinterpret_cast<UnloadReplacementModels_Mid*>(pData)->lock <= 0)
+            reinterpret_cast<UnloadReplacementModels_Mid*>(pData)->q = 0;
     }
 }
 
-extern Setting originalRuntimeFloatSetting818;
+extern Setting fBSUnitsPerFoot;
 extern "C" void __cdecl ExplosionHasAnyFlags();
-// Returns the float at offset 0x7c, multiplied by originalRuntimeFloatSetting818.Float() when reinterpret_cast<bool (__thiscall*)(BGSExplosion*, int)>(&ExplosionHasAnyFlags)(explosion, 1) is false.
+// Returns the float at offset 0x7c, multiplied by fBSUnitsPerFoot.Float() when reinterpret_cast<bool (__thiscall*)(BGSExplosion*, int)>(&ExplosionHasAnyFlags)(explosion, 1) is false.
 // @fnv 0x00477900
+// src: XBOX_RETAIL_PDB 0x00477900
 // pdb: BGSExplosion::GetRadiusBSUnits | BGSDestructibleObjectForm.obj | retail, call graph (shared callers), high
 float __fastcall GetExplosionRadius(BGSExplosion* explosion)
 {
     return (float)(reinterpret_cast<bool (__thiscall*)(BGSExplosion*, int)>(&ExplosionHasAnyFlags)(explosion, 1) ? (double)explosion->Data.fRadius
-                                  : (double)(explosion->Data.fRadius * *originalRuntimeFloatSetting818.Float()));
+                                  : (double)(explosion->Data.fRadius * *fBSUnitsPerFoot.Float()));
 }
 
 struct bhkWorldObject;
 
-struct H0043b4d0
+struct CFilter_GetLayer_Class
 {
     int value;
     int CFilter_GetLayer();
 };
 
-struct W_0043b4f0
+struct bhkWorldObject_W
 {
-    H0043b4d0 bhkWorldObject_GetCollisionFilter();
+    CFilter_GetLayer_Class bhkWorldObject_GetCollisionFilter();
 };
 
 // If object has a collision object whose world object type is 19, sets it app-culled and returns true; otherwise recurses into child nodes.
 // @fnv 0x00477560
-// src: COMMUNITY 0x00477560
+// src: XBOX_RETAIL_PDB 0x00477560
 // pdb: BGSDestructibleObjectForm::HideSmallDebris | BGSDestructibleObjectForm.obj | retail, upstream name already matches, high
 // pdb params: ap3D
 // pdb locals: bhidSomething, pcol, bcull, prb, pnode, icount, i
@@ -668,7 +678,7 @@ bool __cdecl BGSDestructibleObjectForm_HideSmallDebris(NiAVObject* ap3D)
 
             if (worldObject)
             {
-                if (reinterpret_cast<W_0043b4f0*>(worldObject)->bhkWorldObject_GetCollisionFilter().CFilter_GetLayer() == 19)
+                if (reinterpret_cast<bhkWorldObject_W*>(worldObject)->bhkWorldObject_GetCollisionFilter().CFilter_GetLayer() == 19)
                     bIsLodObject = true;
             }
         }
@@ -699,6 +709,7 @@ bool __cdecl BGSDestructibleObjectForm_HideSmallDebris(NiAVObject* ap3D)
 }
 
 // @fnv 0x00475ab0
+// src: XBOX_RETAIL_PDB 0x00475ab0
 // pdb: BGSDestructibleObjectForm::GetMaxHealth | BGSDestructibleObjectForm.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pactor
@@ -1340,7 +1351,7 @@ struct Form33 : Fields_58, BGSDestructibleObjectForm
 
 // Returns the form cast to BGSDestructibleObjectForm for supported form types, or null if the form is null or unsupported.
 // @fnv 0x00475400
-// src: XBOX_PDB 0x00475400
+// src: XBOX_DEBUG_PDB 0x00475400
 // pdb: BGSDestructibleObjectForm::GetDestructionForm | BGSDestructibleObjectForm.obj | debug, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: pdestruct, pform
@@ -1477,7 +1488,7 @@ int BGSDestructibleObjectForm_GetModelSwapIndex(void* apForm, unsigned int apMod
     {
         return -1;
     }
-    FUN_004759a0_Mid* pList = reinterpret_cast<FUN_004759a0_Mid*>(pOwner->FUN_00726070());
+    BGSDestructibleObjectForm_Mid* pList = reinterpret_cast<BGSDestructibleObjectForm_Mid*>(pOwner->BSstrcat_00726070());
     if (pList == 0)
     {
         return -1;
@@ -1492,26 +1503,26 @@ int BGSDestructibleObjectForm_GetModelSwapIndex(void* apForm, unsigned int apMod
     return -1;
 }
 
-float __cdecl FUN_00476b20(float);
+float __cdecl GetConditionPercent_00476b20(float);
 
 // @fnv 0x00477430
-// src: GUESS 0x00477430 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00477430
 // pdb: BGSDestructibleObjectForm::CalcDestructionStage | BGSDestructibleObjectForm.obj | debug, call graph, medium
 // pdb params: apRef
 // pdb locals: iretval, pdestform, pdestdata, fhealth, chealthperc, i
-int __cdecl TESObjectREFR_ProcessEntries_00477430(TESObjectREFR* ref)
+int __cdecl CalcDestructionStage(TESObjectREFR* ref)
 {
     int iStage = -1;
     if (ref)
     {
         BGSDestructibleObjectForm* pForm = BGSDestructibleObjectForm_GetDestructionForm(ref->GetObjectReference());
-        FUN_004759a0_Mid* pData = pForm ? reinterpret_cast<FUN_004759a0_Mid*>(pForm->FUN_00726070()) : 0;
+        BGSDestructibleObjectForm_Mid* pData = pForm ? reinterpret_cast<BGSDestructibleObjectForm_Mid*>(pForm->BSstrcat_00726070()) : 0;
         if (pData)
         {
             float fExtraValue = reinterpret_cast<float (__thiscall*)(ExtraDataList*)>(&ReadExtraHealth)(ref->GetExtraData());
             if (fExtraValue != -1.0)
             {
-                unsigned char cPct = (unsigned char)FUN_00476b20(
+                unsigned char cPct = (unsigned char)GetConditionPercent_00476b20(
                     (float)(fExtraValue * 100.0 / pForm->GetMaxHealth(ref)));
                 iStage = pData->cnt;
                 for (int i = 0; i < pData->cnt; i++)
@@ -1546,7 +1557,7 @@ struct SceneObjectView
 
 struct SaveLoadView
 {
-    bool FUN_004623f0(bool);
+    bool SetThreadAllowChanges(bool);
 };
 struct WorldView
 {
@@ -1558,16 +1569,16 @@ struct FinalView
 };
 struct ManagerView
 {
-    FinalView* FUN_00825c00(TESObjectREFR*);
+    FinalView* GetSection_00825c00(TESObjectREFR*);
 };
-extern SaveLoadView* DAT_011ddf38;
-extern WorldView* DAT_011dea10;
-extern ManagerView* DAT_011f1958;
+extern SaveLoadView* g_BGSSaveLoadGame_011ddf38;
+extern WorldView* g_TES_011dea10;
+extern ManagerView* BGSSaveLoadGlobalDataWorldspacePtr_011f1958_2;
 void __cdecl bhkWorld_Activate(SceneObjectView*, bool, bool, int);
 void __cdecl BGSDestructibleObjectForm_UpdateDamageStageNodes(NiAVObject*, int);
 
 // @fnv 0x00477d10
-// src: XBOX_PDB 0x00477d10
+// src: XBOX_RETAIL_PDB 0x00477d10
 // pdb: BGSDestructibleObjectForm::ClearDestruction | BGSDestructibleObjectForm.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: fcurrentHealth, pdestruct, ballowChanges, pfade, pav, pnode
@@ -1587,10 +1598,10 @@ void __cdecl BGSDestructibleObjectForm_ClearDestruction(TESObjectREFR* apRef)
         reinterpret_cast<void (__thiscall*)(ExtraDataList*)>(&RemoveExtraModel)(apRef->BSFile_GetDevice());
         if (reinterpret_cast<SceneObjectView*>(apRef->GetNiNode()))
         {
-            bool allowChanges = DAT_011ddf38->FUN_004623f0(false);
+            bool allowChanges = g_BGSSaveLoadGame_011ddf38->SetThreadAllowChanges(false);
             apRef->Set3D(0, true);
-            DAT_011ddf38->FUN_004623f0(allowChanges);
-            DAT_011dea10->TES_AttachModel(apRef, apRef->GetParentCell(), 0, 0);
+            g_BGSSaveLoadGame_011ddf38->SetThreadAllowChanges(allowChanges);
+            g_TES_011dea10->TES_AttachModel(apRef, apRef->GetParentCell(), 0, 0);
             if (reinterpret_cast<SceneObjectView*>(apRef->GetNiNode()))
             {
                 SceneObjectView* object = reinterpret_cast<SceneObjectView*>(apRef->GetNiNode());
@@ -1608,8 +1619,8 @@ void __cdecl BGSDestructibleObjectForm_ClearDestruction(TESObjectREFR* apRef)
     }
     if (reinterpret_cast<TESForm*>(apRef)->GetDisabled())
         reinterpret_cast<void (__thiscall*)(TESObjectREFR*)>(&RestoreReferenceEnabledState)(apRef);
-    g_011c4104.RemoveAt(reinterpret_cast<TESFile*>(apRef));
-    DAT_011f1958->FUN_00825c00(apRef)->CombatThreatMap_RemoveThreat();
+    g_DestructibleObjectMap.RemoveAt(reinterpret_cast<TESFile*>(apRef));
+    BGSSaveLoadGlobalDataWorldspacePtr_011f1958_2->GetSection_00825c00(apRef)->CombatThreatMap_RemoveThreat();
 }
 
 unsigned char __cdecl TESForm_QEndianSwapOnSave();
@@ -1619,7 +1630,7 @@ void __cdecl TESForm_AddChunk(int aiType);
 
 extern "C" void __cdecl WriteReplacementModel();
 
-struct FUN_00477f20_src
+struct BGSDestructibleObjectForm_src
 {
     unsigned char ucByte0;
     unsigned char ucByte1;
@@ -1632,24 +1643,24 @@ struct FUN_00477f20_src
     TESModelTextureSwap* pObj14;
 };
 
-struct FUN_00477f20_data
+struct BGSDestructibleObjectForm_data
 {
     unsigned int uiValue;
     unsigned char ucCount;
     unsigned char ucFlag;
-    FUN_00477f20_src** ppEntries;
+    BGSDestructibleObjectForm_src** ppEntries;
 };
 
-struct FUN_004781b0
+struct QuestPerkEntryData
 {
     unsigned int uiValue;
     unsigned char ucCount;
     unsigned char ucFlag;
-    FUN_004781b0();
+    QuestPerkEntryData();
     void QuestPerkEntryData_Endian();
 };
 
-struct FUN_00478130_entry
+struct SAVE_DESTRUCTIBLE_OBJECT_STAGE_entry
 {
     unsigned char ucByte0;
     unsigned char m_ucClipIdentifier;
@@ -1663,51 +1674,52 @@ struct FUN_00478130_entry
 };
 
 // @fnv 0x00477f20
+// src: XBOX_RETAIL_PDB 0x00477f20
 // pdb: BGSDestructibleObjectForm::Save | BGSDestructibleObjectForm.obj | retail, upstream name already matches, high
 // pdb locals: saveData, i, stageSaveData
 void BGSDestructibleObjectForm::Save()
 {
-    if (reinterpret_cast<FUN_00477f20_data*>(pData))
+    if (reinterpret_cast<BGSDestructibleObjectForm_data*>(pData))
     {
-        FUN_004781b0 kHeader;
-        kHeader.uiValue = reinterpret_cast<FUN_00477f20_data*>(pData)->uiValue;
-        kHeader.ucCount = reinterpret_cast<FUN_00477f20_data*>(pData)->ucCount;
-        kHeader.ucFlag = reinterpret_cast<FUN_00477f20_data*>(pData)->ucFlag;
+        QuestPerkEntryData kHeader;
+        kHeader.uiValue = reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->uiValue;
+        kHeader.ucCount = reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ucCount;
+        kHeader.ucFlag = reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ucFlag;
         if (TESForm_QEndianSwapOnSave())
             kHeader.QuestPerkEntryData_Endian();
         AppendChunk(0x54534544, (char*)&kHeader, 8);
         if (TESForm_QEndianSwapOnSave())
             kHeader.QuestPerkEntryData_Endian();
 
-        for (unsigned int i = 0; i < reinterpret_cast<FUN_00477f20_data*>(pData)->ucCount; i++)
+        for (unsigned int i = 0; i < reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ucCount; i++)
         {
-            FUN_00478130_entry kEntry;
+            SAVE_DESTRUCTIBLE_OBJECT_STAGE_entry kEntry;
             ourMemset(&kEntry, 0, 0x14);
             kEntry.m_ucClipIdentifier = i;
-            kEntry.ucByte0 = reinterpret_cast<FUN_00477f20_data*>(pData)->ppEntries[i]->ucByte1;
-            kEntry.uiValue4 = reinterpret_cast<FUN_00477f20_data*>(pData)->ppEntries[i]->uiValue4;
-            kEntry.ucByte2 = reinterpret_cast<FUN_00477f20_data*>(pData)->ppEntries[i]->ucByte0;
-            kEntry.ucByte3 = reinterpret_cast<FUN_00477f20_data*>(pData)->ppEntries[i]->ucByte2;
-            kEntry.uiValue10 = reinterpret_cast<FUN_00477f20_data*>(pData)->ppEntries[i]->uiValue10;
-            if (reinterpret_cast<FUN_00477f20_data*>(pData)->ppEntries[i]->pSound8)
-                kEntry.uiSound8 = reinterpret_cast<FUN_00477f20_data*>(pData)->ppEntries[i]->pSound8->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            if (reinterpret_cast<FUN_00477f20_data*>(pData)->ppEntries[i]->pSoundC)
-                kEntry.uiSoundC = reinterpret_cast<FUN_00477f20_data*>(pData)->ppEntries[i]->pSoundC->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            kEntry.ucByte0 = reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ppEntries[i]->ucByte1;
+            kEntry.uiValue4 = reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ppEntries[i]->uiValue4;
+            kEntry.ucByte2 = reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ppEntries[i]->ucByte0;
+            kEntry.ucByte3 = reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ppEntries[i]->ucByte2;
+            kEntry.uiValue10 = reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ppEntries[i]->uiValue10;
+            if (reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ppEntries[i]->pSound8)
+                kEntry.uiSound8 = reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ppEntries[i]->pSound8->GetFormID_0084e3a0_2();
+            if (reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ppEntries[i]->pSoundC)
+                kEntry.uiSoundC = reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ppEntries[i]->pSoundC->GetFormID_0084e3a0_2();
             if (TESForm_QEndianSwapOnSave())
                 kEntry.SAVE_DESTRUCTIBLE_OBJECT_STAGE_Endian();
             AppendChunk(0x44545344, (char*)&kEntry, 0x14);
             if (TESForm_QEndianSwapOnSave())
                 kEntry.SAVE_DESTRUCTIBLE_OBJECT_STAGE_Endian();
-            if (reinterpret_cast<FUN_00477f20_data*>(pData)->ppEntries[i]->pObj14)
+            if (reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ppEntries[i]->pObj14)
                 reinterpret_cast<void (__thiscall*)(TESModelTextureSwap*, unsigned int, unsigned int, unsigned int)>(&WriteReplacementModel)(
-                    reinterpret_cast<FUN_00477f20_data*>(pData)->ppEntries[i]->pObj14, 0x4c444d44, 0x54444d44, 0x53444d44);
+                    reinterpret_cast<BGSDestructibleObjectForm_data*>(pData)->ppEntries[i]->pObj14, 0x4c444d44, 0x54444d44, 0x53444d44);
             TESForm_AddChunk(0x46545344);
         }
     }
 }
 
-extern double DAT_01012060;
-extern double DAT_01017a40;
+extern double _gModifierZero_01012060;
+extern double g_d100_01017a40;
 
 struct MyDestructionStage
 {
@@ -1732,7 +1744,7 @@ struct MyDestructibleData
 };
 
 extern "C" BGSDestructibleObjectForm* __cdecl BGSDestructibleObjectForm_GetDestructionForm(TESBoundObject*);
-float __cdecl FUN_00476b20(float);
+float __cdecl GetConditionPercent_00476b20(float);
 
 // @fnv 0x00477bc0
 // src: XBOX_DEBUG_PDB 0x00477bc0
@@ -1741,19 +1753,19 @@ float __cdecl FUN_00476b20(float);
 // pdb locals: ccurrentHealthPercentage, icurrentDamagePerSecond, pdata, imaxHealth, pdestruct, idamagePerSecond, i, pstage
 unsigned int __cdecl BGSDestructibleObjectForm_GetSelfDamage(TESObjectREFR* apRef, float afHealth)
 {
-    if (apRef == 0 || afHealth == DAT_01012060)
+    if (apRef == 0 || afHealth == _gModifierZero_01012060)
         return 0;
 
     BGSDestructibleObjectForm* aActorData = BGSDestructibleObjectForm_GetDestructionForm(apRef->GetObjectReference());
     if (aActorData == 0)
         return 0;
 
-    MyDestructibleData* data = reinterpret_cast<MyDestructibleData*>(aActorData->FUN_00726070());
+    MyDestructibleData* data = reinterpret_cast<MyDestructibleData*>(aActorData->BSstrcat_00726070());
     if (data == 0)
         return 0;
 
     unsigned int health = aActorData->GetMaxHealth(apRef);
-    unsigned char aAPGeom = (unsigned char)FUN_00476b20((afHealth * DAT_01017a40) / (float)health);
+    unsigned char aAPGeom = (unsigned char)GetConditionPercent_00476b20((afHealth * g_d100_01017a40) / (float)health);
 
     unsigned int aActorMesh = 0;
     unsigned int aAOriginal = 0;
@@ -1779,17 +1791,18 @@ struct QIdlePtrSV : public GO
     QIdlePtrSV& operator=(void*);
 };
 
-struct FUN_00c3c590_QueuedFile
+struct QueuedFile_QueuedFile
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
 
-    FUN_00c3c590_QueuedFile(int);
+    QueuedFile_QueuedFile(int);
 };
 
 int __cdecl InitScriptRunLock(void*);
 void* __cdecl operator new(unsigned int);
 
 // @fnv 0x00477780
+// src: XBOX_RETAIL_PDB 0x00477780
 // pdb: BGSDestructibleObjectForm::PreloadReplacementModels | BGSDestructibleObjectForm.obj | retail, upstream name already matches, high
 // pdb params: apObject
 void BGSDestructibleObjectForm::PreloadReplacementModels(::TESBoundObject* apObject)
@@ -1801,7 +1814,7 @@ void BGSDestructibleObjectForm::PreloadReplacementModels(::TESBoundObject* apObj
     {
         reinterpret_cast<QIdlePtrSV*>(reinterpret_cast<unsigned char*>(reinterpret_cast<DestructibleData*>(pData)) + 0x10)
             ->
-            operator=(new FUN_00c3c590_QueuedFile(5));
+            operator=(new QueuedFile_QueuedFile(5));
 
         QueueFiles(apObject, static_cast< ::IO_TASK_PRIORITY>(5),
                           reinterpret_cast< ::QueuedFile*>(

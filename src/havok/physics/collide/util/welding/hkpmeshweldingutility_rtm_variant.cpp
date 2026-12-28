@@ -12,7 +12,7 @@
 // Preserve the original intrinsic storage view. The CRT's byte-array views
 // change VC9 /GS instrumentation and parameter copies in this function.
 #define _INCLUDED_MM2
-// Exe 0x00dde4c0 FUN_00dde4c0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00dde4c0 calcBitcodeForTriangleEdge: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -47,7 +47,7 @@ struct ComparisonResult
     }
 };
 // src: GUESS 0x00ddcda0 (confidence: low)
-__declspec(noinline) ComparisonResult Object_CompareField08_00ddcda0(const Record& left, const Record& right)
+__declspec(noinline) ComparisonResult IsFieldAt08Less(const Record& left, const Record& right)
 {
     return ComparisonResult(left.key > right.key);
 }
@@ -63,40 +63,40 @@ struct HkpmeshweldingutilityDynamicArrayView
 {
     void SpliceElements_Thunk(int a, int b, int c, int d);
 };
-struct S_00ddecf0_Key
+struct InsertKey_Key
 {
     float t;
     float a;
     float b;
 };
-struct S_00ddecf0_Heap;
-struct S_00ddecf0_Router
+struct InsertKey_Heap;
+struct InsertKey_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00ddecf0_Heap* m_pStreamAllocator;
-    S_00ddecf0_Heap& heap()
+    InsertKey_Heap* m_pStreamAllocator;
+    InsertKey_Heap& heap()
     {
         return *m_pStreamAllocator;
     }
 };
-S_00ddecf0_Router* hkMemoryRouter_getInstance();
-struct S_00ddecf0_Array
+InsertKey_Router* hkMemoryRouter_getInstance();
+struct InsertKey_Array
 {
-    S_00ddecf0_Key* m_data;
+    InsertKey_Key* m_data;
     int m_iElementCount;
-    void ForwardCall_00ddecd0(S_00ddecf0_Heap& heap, int index, const S_00ddecf0_Key& key);
+    void InsertKeyAt(InsertKey_Heap& heap, int index, const InsertKey_Key& key);
 };
-struct S_00ddecf0
+struct InsertKey_Class
 {
     int unk0;
-    S_00ddecf0_Array m_keys;
+    InsertKey_Array m_keys;
     void InsertKey(float t, float a, float b);
 };
-extern double DAT_010cd5a8;
-extern double DAT_0101ff40;
+extern double kDouble_0p20944;
+extern double kDouble_3p14159;
 float Object_ComputeDihedralSinCos(int a1, int* pOut, float* pF);
 int GetIndexForValue(int aiArg);
 struct Iface
@@ -125,7 +125,7 @@ struct Mgr
     virtual void Write(unsigned int hash, FlagTag value);
     virtual void Read(bool* out, unsigned int hash);
 };
-extern Mgr* DAT_01268360;
+extern Mgr* s_instance_01268360;
 __declspec(align(16)) struct QueryBuffer
 {
     unsigned int unk00;
@@ -265,15 +265,15 @@ inline void* operator new(unsigned int, void* p)
 {
     return p;
 }
-struct S_00ddeab0_Elem
+struct SpliceElements_Elem
 {
     int a, b, c;
-    S_00ddeab0_Elem()
+    SpliceElements_Elem()
     {}
 };
-static __forceinline void S_00ddeab0_GrowArrayCapacity(hkArrayBase<S_00ddeab0_Elem>& self, void* alloc, int numElems);
+static __forceinline void SpliceElements_GrowArrayCapacity(hkArrayBase<SpliceElements_Elem>& self, void* alloc, int numElems);
 
-static __forceinline void S_00ddeab0_GrowArrayCapacity(hkArrayBase<S_00ddeab0_Elem>& self, void* alloc, int numElems)
+static __forceinline void SpliceElements_GrowArrayCapacity(hkArrayBase<SpliceElements_Elem>& self, void* alloc, int numElems)
 {
         int cap = self.m_iCapacityState & 0x3fffffff;
         if (cap < numElems)
@@ -283,10 +283,10 @@ static __forceinline void S_00ddeab0_GrowArrayCapacity(hkArrayBase<S_00ddeab0_El
             hkArrayUtil__reserve(alloc, (&self), newcap, 12);
         }
     }
-struct S_00ddecd0
+struct InsertKeyAt_Class
 {
     void SpliceElements_Thunk(int a, int b, int c, int flag);
-    void ForwardCall_00ddecd0(int a, int b, int c);
+    void InsertKeyAt(int a, int b, int c);
 };
 struct ObjInner
 {
@@ -318,13 +318,13 @@ extern "C" LocalM128 _mm_and_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_cmple_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_load_ps1(const float* p);
 extern "C" int _mm_movemask_ps(LocalM128 a);
-extern const float DAT_01017d00;
-extern const LocalM128 DAT_01017d10;
+extern const float kFloat_0p001_01017d00;
+extern const LocalM128 absMask_01017d10;
 struct hkUtilDDCE
 {
-    static hkBool ForwardCall_00ddced0(const Transform& kA, const Transform& kB);
+    static hkBool AreTriangleVerticesEqual(const Transform& kA, const Transform& kB);
 };
-struct FUN_00ddea00_src
+struct CopyFromSource_src
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -344,7 +344,7 @@ struct FUN_00ddea00_src
     unsigned int unk3C;
     unsigned int unk40;
 };
-__declspec(align(16)) struct FUN_00ddea00_tmp
+__declspec(align(16)) struct CopyFromSource_tmp
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -363,7 +363,7 @@ __declspec(align(16)) struct FUN_00ddea00_tmp
     unsigned int unk38;
     unsigned int unk3C;
 };
-__declspec(align(16)) struct FUN_00ddea00_cls
+__declspec(align(16)) struct CopyFromSource_Class
 {
     LocalM128 m_v00;
     LocalM128 m_v10;
@@ -371,7 +371,7 @@ __declspec(align(16)) struct FUN_00ddea00_cls
     LocalM128 m_v30;
     unsigned int m_i40;
 
-    FUN_00ddea00_cls* CopyFromSource(const FUN_00ddea00_src* src);
+    CopyFromSource_Class* CopyFromSource(const CopyFromSource_src* src);
 };
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
@@ -400,9 +400,9 @@ extern "C"
 
     LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
 }
-extern const float DAT_01011d78;
-extern const float DAT_01017718;
-extern const float DAT_01016248;
+extern const float g_fZeroE36120_01011d78;
+extern const float kFloat_3_01017718;
+extern const float kFloat_0p5_01016248;
 struct ScalarNormal
 {
     LocalM128 q;
@@ -434,9 +434,9 @@ struct NormalVector
     }
     __forceinline ScalarNormal inverseLength() const
     {
-        LocalM128 half = _mm_set_ss(DAT_01016248);
-        LocalM128 three = _mm_set_ss(DAT_01017718);
-        LocalM128 zero = _mm_set_ss(DAT_01011d78);
+        LocalM128 half = _mm_set_ss(kFloat_0p5_01016248);
+        LocalM128 three = _mm_set_ss(kFloat_3_01017718);
+        LocalM128 zero = _mm_set_ss(g_fZeroE36120_01011d78);
         LocalM128 len = dot(*this).q;
         LocalM128 mask = _mm_cmpeq_ss(len, zero);
         LocalM128 approx = _mm_rsqrt_ss(len);
@@ -449,7 +449,7 @@ struct NormalVector
     }
 };
 void hkpMeshWeldingUtility_calcAntiClockwiseTriangleNormal(const NormalVector* a, const NormalVector* b, const NormalVector* c, NormalVector* out);
-struct S_00ddecf0_Heap
+struct InsertKey_Heap
 {
     virtual void unk00();
     virtual void unk04();
@@ -461,24 +461,24 @@ struct S_00ddecf0_Heap
         ReturnMemory(p, numElem * (int)sizeof(T));
     }
 };
-extern const double DAT_010290b8;
-__declspec(nothrow) S_00ddecf0_Router* hkMemoryRouter_getInstance();
+extern const double kDouble_0p6;
+__declspec(nothrow) InsertKey_Router* hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem) throw();
 struct KeyLess
 {
 };
-void __cdecl hkAlgorithm_quickSortRecursive_struct_hkEntry_class_hkAlgorithm_less_struct_hkEntry(S_00ddecf0_Key* keys, int left, int right, KeyLess cmp) throw();
+void __cdecl hkAlgorithm_quickSortRecursive_struct_hkEntry_class_hkAlgorithm_less_struct_hkEntry(InsertKey_Key* keys, int left, int right, KeyLess cmp) throw();
 template <typename T, typename L> inline void quickSort(T* pArr, int size, L cmpLess)
 {
     if (size > 1)
         hkAlgorithm_quickSortRecursive_struct_hkEntry_class_hkAlgorithm_less_struct_hkEntry(pArr, 0, size - 1, cmpLess);
 }
 extern "C" double __cdecl fabs(double);
-__declspec(noinline) ComparisonResult __cdecl AreZDiffering(const S_00ddecf0_Key& a, const S_00ddecf0_Key& b) throw()
+__declspec(noinline) ComparisonResult __cdecl AreZDiffering(const InsertKey_Key& a, const InsertKey_Key& b) throw()
 {
     float delta = a.b - b.b;
     float distance = (float)fabs(delta);
-    bool same = distance < DAT_01017d00;
+    bool same = distance < kFloat_0p001_01017d00;
     return ComparisonResult(!same);
 }
 // hkArray bodies (allocator = the memory router's heap).
@@ -514,11 +514,11 @@ static inline float clamp(float x, float lo, float hi)
         return hi;
     return x;
 }
-struct Track : public S_00ddecf0
+struct Track : public InsertKey_Class
 {
     float hkHistogram_evaluate();
 };
-// FUN_00ddcf60 - "point A is close to one of the three points of the shape
+// Object_TestTriangleVertexProximity - "point A is close to one of the three points of the shape
 // AND point B is close to one of them as well" test.
 //
 // The shape object holds three 4-float points at +0x20 / +0x30 / +0x40.
@@ -552,7 +552,7 @@ static __forceinline float hkAtan2(float y, float x)
 {
     return Atan2(y, x);
 }
-void __cdecl FUN_00ddd620_triNormal(const hkVector4q& a, const hkVector4q& b, const hkVector4q& c,
+void __cdecl hkpMeshWeldingUtility_calcAntiClockwiseTriangleNormal_triNormal(const hkVector4q& a, const hkVector4q& b, const hkVector4q& c,
                                     hkVector4q& normalOut);
 float Object_ComputeDihedralSinCos(const hkVector4q* v, float* sinOut, float* cosOut);
 extern "C" LocalM128 _mm_load_ps(float const* _A);
@@ -570,33 +570,33 @@ struct __declspec(align(16)) Item
     Matrix44 transform;
     int payload;
 };
-struct S00dde760_PoolState
+struct hkpMeshWeldingUtility_PoolState
 {
     char* cursor;
     int unk04;
     int unk08;
     int unk0c;
-    S_00ddecf0_Heap* allocator;
+    InsertKey_Heap* allocator;
 };
-struct S00dde760_ScratchVector
+struct hkpMeshWeldingUtility_ScratchVector
 {
     Item* elements;
     unsigned int size;
     unsigned int encodedCapacity;
     char* originalCursor;
 };
-extern "C" Matrix44 DAT_01268370;
-extern "C" void __cdecl hkpMeshWeldingUtility_computeWeldingInfoMultiShape(const Matrix44*, int, int, S00dde760_ScratchVector*, int);
+extern "C" Matrix44 g_kIdentityTransformC8C;
+extern "C" void __cdecl hkpMeshWeldingUtility_computeWeldingInfoMultiShape(const Matrix44*, int, int, hkpMeshWeldingUtility_ScratchVector*, int);
 void __cdecl hkpMeshWeldingUtility_computeWeldingInfo(int collection, int bvTree, int weldingType, int weldOpenEdges);
 
 extern "C" ::LocalM128(_mm_setr_ps)(float, float, float, float);
 extern "C" ::LocalM128(_mm_add_ps)(::LocalM128, ::LocalM128);
 
-extern float DAT_010141cc;
-extern const char str_010d7fc8[];
-extern const char str_010d8004[];
-extern const char str_010d8014[];
-extern const char str_010d7f50[];
+extern float kFloat_0p0001_010141cc;
+extern const char str_InconsistantTriangleWindingBetweenAt[];
+extern const char str_AndTriangle[];
+extern const char str_OneSidedWeldingWillNotWork[];
+extern const char str_UtilWeldingHkpMeshWeldingUtilityCpp[];
 
 static __forceinline LocalM128& vectorQuad(Vec4& vector)
 {
@@ -604,9 +604,9 @@ static __forceinline LocalM128& vectorQuad(Vec4& vector)
 }
 static __forceinline void setAll3(Vec4& vector, float value)
 {
-    vectorQuad(vector) = (_mm_setr_ps)(value, value, value, ::DAT_01011d78);
+    vectorQuad(vector) = (_mm_setr_ps)(value, value, value, ::g_fZeroE36120_01011d78);
 }
-struct __declspec(align(16)) S00dde4c0_Tri
+struct __declspec(align(16)) hkpMeshWeldingUtility_Tri
 {
     int unk00;
     int unk04;
@@ -618,13 +618,13 @@ struct __declspec(align(16)) S00dde4c0_Tri
     int unk1c;
     Vec4 v[3];
 };
-struct __declspec(align(16)) S00dde4c0_Aabb
+struct __declspec(align(16)) hkpMeshWeldingUtility_Aabb
 {
     Vec4 mn;
     Vec4 mx;
 };
 
-struct S00dde4c0_Shape
+struct hkpMeshWeldingUtility_Shape
 {
     int unk00;
     int unk04;
@@ -636,22 +636,22 @@ struct S00dde4c0_Shape
     int unk1c;
     int data;
 };
-struct S00dde4c0_Src
+struct hkpMeshWeldingUtility_Src
 {
     virtual void s0();
     virtual void s1();
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual S00dde4c0_Shape* getShape(int index, void* buffer);
+    virtual hkpMeshWeldingUtility_Shape* getShape(int index, void* buffer);
 };
-struct S00dde4c0_Mesh
+struct hkpMeshWeldingUtility_Mesh
 {
     virtual void m0();
     virtual void m1();
     virtual void m2();
     virtual void m3();
-    virtual S00dde4c0_Src* getSource();
+    virtual hkpMeshWeldingUtility_Src* getSource();
     virtual void m5();
     virtual void m6();
     virtual void m7();
@@ -659,9 +659,9 @@ struct S00dde4c0_Mesh
     virtual void m9();
     virtual void m10();
     virtual void m11();
-    virtual void query(S00dde4c0_Aabb* aabb, void* outArray);
+    virtual void query(hkpMeshWeldingUtility_Aabb* aabb, void* outArray);
 };
-struct S00dde4c0_Out
+struct hkpMeshWeldingUtility_Out
 {
     ::LocalM128 a;
     ::LocalM128 b;
@@ -671,13 +671,13 @@ struct S00dde4c0_Out
     ::LocalM128 f;
 };
 
-struct S00dde4c0_Array
+struct hkpMeshWeldingUtility_Array
 {
     int* m_data;
     int m_iElementCount;
     int m_iCapacityState;
     int m_kStorage[128];
-    __forceinline S00dde4c0_Array()
+    __forceinline hkpMeshWeldingUtility_Array()
     {
         m_data = m_kStorage;
         m_iElementCount = 0;
@@ -687,30 +687,30 @@ struct S00dde4c0_Array
     {
         release(::hkMemoryRouter_getInstance()->heap());
     }
-    __forceinline void release(::S_00ddecf0_Heap& a)
+    __forceinline void release(::InsertKey_Heap& a)
     {
         m_iElementCount = 0;
         if (!(m_iCapacityState & 0x80000000))
             a._bufFree<int>(m_data, m_iCapacityState & 0x3fffffff);
     }
 };
-struct S00dde4c0_Buf
+struct hkpMeshWeldingUtility_Buf
 {
     int b[128];
 };
 
-struct S00dde4c0_Str
+struct hkErrStream_Str
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    void FUN_00cb1600(void* buf, int bufSize);
-    S00dde4c0_Str& ProcessAndReturnValue_00cc01c0(const char* s);
-    S00dde4c0_Str& EvaluateValue_00cc02d0(int u);
-    void FUN_00cc00e0();
+    void hkErrStream_View(void* buf, int bufSize);
+    hkErrStream_Str& Append(const char* s);
+    hkErrStream_Str& AppendFormattedInteger(int u);
+    void hkOstream_View();
 };
-struct S00dde4c0_Err
+struct hkpMeshWeldingUtility_Err
 {
     virtual void e0();
     virtual void e1();
@@ -718,28 +718,28 @@ struct S00dde4c0_Err
     virtual void report(int a, unsigned int id, const char* msg, const char* file, int line);
 };
 
-int __cdecl Hkpmeshweldingutility_MergeTriangleVectors(const Vec4* tri, const void* shape, int idx, S00dde4c0_Out* out, int* winding);
+int __cdecl Hkpmeshweldingutility_MergeTriangleVectors(const Vec4* tri, const void* shape, int idx, hkpMeshWeldingUtility_Out* out, int* winding);
 unsigned int __cdecl hkpMeshWeldingUtility_modifyCombinedEdgesBitcode(unsigned int combinedBitcode, unsigned int edgeIndex, unsigned int bitcode);
 
 // @fnv 0x00dde4c0
-// src: XBOX_PDB 0x00dde4c0
+// src: XBOX_RETAIL_PDB 0x00dde4c0
 // pdb: hkpMeshWeldingUtility::calcBitcodeForTriangleEdge | hkpMeshWeldingUtility.obj | retail, upstream name already matches, high
 // pdb params: bvTreeShape, triangleShape, triangleShapeKey, edgeIndex, testConsistency, combinedBitcodesOut
 // pdb locals: collectedKeysAdjacentToEdge, aabb, vertices, buffer, orderedEdgeVerticesOnTriangle1, assertBuf, ostr
-int __cdecl hkpMeshWeldingUtility_calcBitcodeForTriangleEdge(S00dde4c0_Mesh* bvTreeShape, S00dde4c0_Tri* triangleShape, int triangleShapeKey, int edgeIndex, int testConsistency,
+int __cdecl hkpMeshWeldingUtility_calcBitcodeForTriangleEdge(hkpMeshWeldingUtility_Mesh* bvTreeShape, hkpMeshWeldingUtility_Tri* triangleShape, int triangleShapeKey, int edgeIndex, int testConsistency,
                          unsigned short* combinedBitcodesOut)
 {
     const Vec4* verts = triangleShape->v;
-    S00dde4c0_Array hits;
+    hkpMeshWeldingUtility_Array hits;
     {
-        S00dde4c0_Aabb aabb;
+        hkpMeshWeldingUtility_Aabb aabb;
         struct __declspec(align(16)) BoundsWork
         {
             Vec4 center;
             Vec4 lo;
         } work;
         work.center = verts[edgeIndex % 3];
-        float eps = DAT_010141cc;
+        float eps = kFloat_0p0001_010141cc;
         setAll3(work.lo, -eps);
         ::LocalM128 low = vectorQuad(work.lo);
         __declspec(align(16)) Vec4 hi;
@@ -754,27 +754,27 @@ int __cdecl hkpMeshWeldingUtility_calcBitcodeForTriangleEdge(S00dde4c0_Mesh* bvT
         int other = hits.m_data[i];
         if (other == triangleShapeKey)
             continue;
-        S00dde4c0_Buf buffer;
-        S00dde4c0_Shape* shape = bvTreeShape->getSource()->getShape(other, &buffer);
+        hkpMeshWeldingUtility_Buf buffer;
+        hkpMeshWeldingUtility_Shape* shape = bvTreeShape->getSource()->getShape(other, &buffer);
         if (shape->type != 3)
             continue;
         int winding[2];
-        S00dde4c0_Out out;
+        hkpMeshWeldingUtility_Out out;
         if (Hkpmeshweldingutility_MergeTriangleVectors(verts, &shape->data, edgeIndex, &out, winding) != 4)
             continue;
         if (testConsistency && winding[0] != (winding[1] + 1) % 3)
         {
             if (first)
             {
-                S00dde4c0_Str sb;
-                sb.FUN_00cb1600(&buffer, 0x200);
-                sb.ProcessAndReturnValue_00cc01c0(str_010d7fc8)
-                    .EvaluateValue_00cc02d0(triangleShapeKey)
-                    .ProcessAndReturnValue_00cc01c0(str_010d8004)
-                    .EvaluateValue_00cc02d0(other)
-                    .ProcessAndReturnValue_00cc01c0(str_010d8014);
-                ((S00dde4c0_Err*)::DAT_01268360)->report(1, 0xabba751e, (const char*)&buffer, str_010d7f50, 0x2c9);
-                sb.FUN_00cc00e0();
+                hkErrStream_Str sb;
+                sb.hkErrStream_View(&buffer, 0x200);
+                sb.Append(str_InconsistantTriangleWindingBetweenAt)
+                    .AppendFormattedInteger(triangleShapeKey)
+                    .Append(str_AndTriangle)
+                    .AppendFormattedInteger(other)
+                    .Append(str_OneSidedWeldingWillNotWork);
+                ((hkpMeshWeldingUtility_Err*)::s_instance_01268360)->report(1, 0xabba751e, (const char*)&buffer, str_UtilWeldingHkpMeshWeldingUtilityCpp, 0x2c9);
+                sb.hkOstream_View();
             }
             first = false;
         }

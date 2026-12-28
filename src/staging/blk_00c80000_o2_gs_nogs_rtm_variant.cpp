@@ -34,24 +34,24 @@
 #include "../../include/NiStream.h"
 #include "../../include/NiTriShape.h"
 #include "../../include/NiUpdateData.h"
-// ScriptOutBlock_blk_00c80000_o2_gs_nogs_rtm_variant: local type (was include/ScriptOutBlock.h, which had no evidence of one real class); no method of it is bound to a named game function
-class ScriptOutBlock_blk_00c80000_o2_gs_nogs_rtm_variant
+// CopyActionCinfo_ScriptOutBlock_blk_o2_gs_nogs_rtm_variant: local type (was include/ScriptOutBlock.h, which had no evidence of one real class); no method of it is bound to a named game function
+class CopyActionCinfo_ScriptOutBlock_blk_o2_gs_nogs_rtm_variant
 {
 public:
     int unk00;
     int unk04;
     void* unk08;
 };
-// ScriptOwnerBase_blk_00c80000_o2_gs_nogs_rtm_variant: local type (was include/ScriptOwnerBase.h, which had no evidence of one real class); its methods are 0x00c879e0 bhkAction::CopyCinfo
-class ScriptOutBlock_blk_00c80000_o2_gs_nogs_rtm_variant;
+// CopyActionCinfo_ScriptOwnerBase_blk_o2_gs_nogs_rtm_variant: local type (was include/ScriptOwnerBase.h, which had no evidence of one real class); its methods are 0x00c879e0 bhkAction::CopyCinfo
+class CopyActionCinfo_ScriptOutBlock_blk_o2_gs_nogs_rtm_variant;
 
-class ScriptOwnerBase_blk_00c80000_o2_gs_nogs_rtm_variant
+class CopyActionCinfo_ScriptOwnerBase_blk_o2_gs_nogs_rtm_variant
 {
 public:
-    void bhkAction_CopyCinfo(ScriptOutBlock_blk_00c80000_o2_gs_nogs_rtm_variant* pOut);
+    void bhkAction_CopyCinfo(CopyActionCinfo_ScriptOutBlock_blk_o2_gs_nogs_rtm_variant* pOut);
 };
-// ScriptTarget_blk_00c80000_o2_gs_nogs_rtm_variant: local type (was include/ScriptTarget.h, which had no evidence of one real class); no method of it is bound to a named game function
-class ScriptTarget_blk_00c80000_o2_gs_nogs_rtm_variant
+// CopyActionCinfo_ScriptTarget_blk_o2_gs_nogs_rtm_variant: local type (was include/ScriptTarget.h, which had no evidence of one real class); no method of it is bound to a named game function
+class CopyActionCinfo_ScriptTarget_blk_o2_gs_nogs_rtm_variant
 {
 public:
     int unk00;
@@ -68,22 +68,22 @@ public:
 #include "../../include/bhkBoxShape.h"
 #include "../../include/bhkRefObject.h"
 #include "../../include/hkReferencedObject.h"
-extern int DAT_010c53dc;
-extern int DAT_01267e60;
-struct FUN_00c6c290_holder
+extern int bhkBlendCollisionObject_vtable;
+extern int g_iPhantomInstanceCount;
+struct DestroyNiCollisionObject_holder
 {
-    void FUN_00c6c290();
+    void DestroyNiCollisionObject_Class();
 };
-struct FUN_00c81550_holder
+struct DestroyBlendCollisionObject_holder
 {
-    void SetVtableAndProcessState_00c81550();
+    void DestroyBlendCollisionObject();
 };
 void* __cdecl bhkBlendCollisionObject_GetFirstCollisionObject(void*);
 float bhkBlendCollisionObject_GetBipBlendValue(void* apBip);
-extern int DAT_011b09d8[];
+extern int g_aiShapeMaterialColorTable[];
 void __cdecl bhkShape_GetMaterialColor(int aiIndex, void* apOut);
 struct NiStream;
-struct FUN_00c87670_Class : NiObject
+struct LinkObject_Class_00c87670 : NiObject
 {
     void bhkSerializable_LinkObject(NiStream& arStream);
     void* m_pad_0x4;
@@ -91,16 +91,16 @@ struct FUN_00c87670_Class : NiObject
     void* m_field_0xc;
 };
 extern "C" void __cdecl operator delete(void*, unsigned int);
-struct FUN_00c88a20_cls
+struct ScalarDeletingDestructor_Class_00c88a20
 {
-    void __thiscall FUN_00c88930();
-    void* __thiscall FUN_00c88a20(unsigned int flags);
+    void __thiscall WeaponObject();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00cf4ce0_cls
+struct hkpBinaryAction
 {
     void hkpBinaryAction_setEntityA(int* entityA);
 };
-struct FUN_00c8aa40_cls
+struct SetRigidBodyA_Class
 {
     int* m_p0;
     int* m_p4;
@@ -109,25 +109,25 @@ struct FUN_00c8aa40_cls
 };
 char bhkRigidBody_IsMotionTypeDynamic(int* areMotion);
 extern MemoryManager g_memoryManager;
-void Object_ReleaseStorage_00c8cd00(void* apBlock);
-struct FUN_00c9a6e0_struct
+void FreeAlignedBlock(void* apBlock);
+struct ResetEntriesAndCapacity_struct
 {
     void ResetEntriesAndCapacity();
 };
-struct FUN_00c9a820_class
+struct ClearKeys_Class
 {
     void bhkBlendController_ClearKeys();
 };
-void __cdecl FUN_00c9ad60();
+void __cdecl bhkBlendController_Destruct();
 void __cdecl _delete(void* ptr, unsigned int size);
-struct FUN_00c9af20_class
+struct ScalarDeletingDestructor_Class_00c9af20
 {
-    void FUN_00c9ad60();
-    void* FUN_00c9af20(int flag);
+    void bhkBlendController_Destruct();
+    void* ScalarDeletingDestructor(int flag);
 };
-extern int DAT_010c53b4;
-extern void(__stdcall* DAT_010c53bc)(int*);
-struct FUN_00c80630_holder
+extern int BSSimpleArray_UAVLevel_bhkUtilFunctions_vtable;
+extern void(__stdcall* g_pfnFreeArrayData)(int*);
+struct ResetHolder_holder
 {
     int* m_vtbl;
     int* m_p4;
@@ -135,45 +135,45 @@ struct FUN_00c80630_holder
     int* m_pc;
     void ResetHolder();
 };
-struct FUN_00c81640_cls
+struct ScalarDeletingDestructor_Class_00c81640
 {
-    void* __thiscall FUN_00c81640(bool flag);
+    void* __thiscall ScalarDeletingDestructor(bool flag);
 };
-extern NiPoint3 DAT_011a9490;
+extern NiPoint3 g_fBlurDefaultX;
 int __stdcall bhkShape_CanShare(void* arCloneData);
 extern "C" void __stdcall EnterCriticalSection(void*);
-extern int DAT_0126813c;
+extern int g_kCloneCriticalSection;
 extern void* g_pEnterCriticalSection;
 void bhkSerializable_CloneCritLock();
-extern int DAT_010c69f4;
-struct FUN_00c6aca0_holder
+extern int bhkWorldM_vtable;
+struct S__Router_holder
 {
-    void* __thiscall FUN_00c6aca0();
+    void* __thiscall S__Router_Class();
 };
-struct FUN_00c9a040_cls
+struct ScalarDeletingDestructor_Class_00c9a040
 {
-    void* __thiscall FUN_00c9a040(bool b);
+    void* __thiscall ScalarDeletingDestructor(bool b);
 };
-__forceinline int Sign_00c9a070(float f)
+__forceinline int AdjustVector_00c9a070(float f)
 {
     return f < 0.0f ? -1 : 1;
 }
-struct Range_00c9a070
+struct AdjustVector_Range
 {
     float fHi;
     float fLo;
-    Range_00c9a070(float h, float l) : fHi(h), fLo(l)
+    AdjustVector_Range(float h, float l) : fHi(h), fLo(l)
     {}
 };
-__forceinline void Adjust_00c9a070(float& out, float v, float fHi, float fLo)
+__forceinline void AdjustVector_00c9a070_2(float& out, float v, float fHi, float fLo)
 {
-    Range_00c9a070 r(fHi, fLo);
-    float s = (float)Sign_00c9a070(v);
+    AdjustVector_Range r(fHi, fLo);
+    float s = (float)AdjustVector_00c9a070(v);
     float t = v + (r.fHi - r.fLo) * s;
     if (t * s > 0.0f)
         out -= t;
 }
-struct FUN_00c9a070_shell
+struct AdjustVector_Class
 {
     char _pad0[0xa0];
     float fLo[3];
@@ -181,31 +181,31 @@ struct FUN_00c9a070_shell
     float fHi[3];
     void AdjustVector(float* p);
 };
-extern int DAT_010c6b04;
+extern int NiTLargeArray_UBLENDKEY_vtable;
 extern "C" void __cdecl NiFree(void*);
-struct FUN_00c9ae80_class
+struct NiTLargeArray_BLENDKEY_NiTMallocInterface_BLENDKEY
 {
     void* m_p0;
     void* m_p4;
-    void* __thiscall FUN_00c9ae80(unsigned char b);
+    void* __thiscall ScalarDeletingDestructor(unsigned char b);
 };
-struct FUN_00c80660_t
+struct BSSimpleArray_bhkUtilFunctions_AVLevel_1024
 {
     int* m_p0;
     int* m_p4;
     int* m_p8;
     int* m_pc;
-    void* __thiscall FUN_00c80660(bool b);
+    void* __thiscall ScalarDeletingDestructor(bool b);
 };
-struct FUN_00c9aeb0_t
+struct bhkBlendController_Class
 {
     char m_data[0x5c];
-    FUN_00c9aeb0_t();
-    ~FUN_00c9aeb0_t();
+    bhkBlendController_Class();
+    ~bhkBlendController_Class();
     static void* operator new(unsigned int);
 };
-FUN_00c9aeb0_t* bhkBlendController_CreateObject();
-struct FUN_00c9eba0_IFace
+bhkBlendController_Class* bhkBlendController_CreateObject();
+struct InvokeInterfaceCall_IFace
 {
     virtual void v0();
     virtual void v1();
@@ -221,7 +221,7 @@ struct FUN_00c9eba0_IFace
     virtual void v11();
     virtual void v12();
     virtual void v13();
-    virtual void FUN_00c9eba0_call(int a, int b, int c, int d);
+    virtual void InvokeInterfaceCall_call(int a, int b, int c, int d);
 };
 // 0x00c9eba0 is phantom linear casting through the Havok object at +8, not Script execution.
 struct PhantomLinearCastView
@@ -229,26 +229,26 @@ struct PhantomLinearCastView
     void GetLocalData();
     void InvokeInterfaceCall(int a, int b, int c, int d);
 };
-extern int DAT_0126820c;
-extern void(__stdcall* DAT_0126820c_enter)(int*);
-extern void(__stdcall* DAT_0126820c_leave)(int*);
+extern int g_kSharedCriticalSection;
+extern void(__stdcall* g_kSharedCriticalSection_enter)(int*);
+extern void(__stdcall* g_kSharedCriticalSection_leave)(int*);
 struct A51BF0Base
 {
     static void* __cdecl operator new(unsigned int size);
 };
-struct FUN_00c6b910 : A51BF0Base
+struct bhkNiCollisionObject_View : A51BF0Base
 {
-    FUN_00c6b910();
+    bhkNiCollisionObject_View();
 };
-extern int _data_011c16bc;
-extern char const* const g_0126817c_arg1;
+extern int g_uiSharedDword;
+extern char const* const WeaponObject_ms_RTTI_base;
 struct DynCastHelper
 {
     NiObject* __thiscall DynamicCast(unsigned int const* rtti);
 };
-int* __cdecl BSUtilities_GetObjectByName_00c4b470(int, int, int);
+int* __cdecl GetObjectByName_00c4b470(int, int, int);
 float GetFloatProperty(int aiObject, char const* apName);
-struct FUN_00c85ec0_t
+struct DestroyDisplayGeometry_Class
 {
     int* m_p0;
     int* m_p4;
@@ -324,48 +324,48 @@ struct NiObjLB
     virtual void v3f();
     virtual void LoadBinary(NiStream& stream);
 };
-struct FUN_00c87650_t : NiObjLB
+struct LoadBinary_Class : NiObjLB
 {
     virtual void LoadBinary(NiStream& arStream);
 };
 extern "C" void __stdcall LeaveCriticalSection(void*);
-extern void(__stdcall* DAT_0126813c_leave)(void*);
+extern void(__stdcall* g_kCloneCriticalSection_leave)(void*);
 void bhkSerializable_CloneCritUnlock();
-struct FUN_00c88410_t
+struct NiRefObject_View
 {
-    void FUN_00caa140();
-    void* __thiscall FUN_00c88410(unsigned int flags);
+    void DestroyCountedConstraintWrapper();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 int __fastcall bhkConstraint_GethkEntityB(char* p, int edx);
-struct FUN_00c8a7e0_t
+struct ScalarDeletingDestructor_Class
 {
-    void FUN_00c8a720();
-    void* FUN_00c8a7e0(bool b);
+    void bhkBinaryAction();
+    void* ScalarDeletingDestructor(bool b);
 };
-struct FUN_00cf4d30_holder
+struct hkpBinaryAction_holder
 {
     void hkpBinaryAction_setEntityB(void*);
 };
-struct FUN_00c8aa60_holder
+struct bhkBinaryAction_holder
 {
     int* m_auiShapeKeys;
     int* m_pAuxiliaryObject;
     int* m_target;
     void bhkBinaryAction_SetRigidBodyB(void* apBody);
 };
-struct H_00c8c810
+struct bhkTransformShape_View
 {
     void bhkShape_Link(bool);
     void InvokeCallbacksOnEntries();
     void ReleaseReferencedObjects();
     void bhkListShape_Link(bool abAttach);
 };
-extern int DAT_010c6fb0;
-struct FUN_00c9d890_t
+extern int hkpShapeContainerD5E0_vtable;
+struct hkpShapeContainer_View
 {
     int* m_p0;
-    FUN_00c9d890_t(char b);
-    ~FUN_00c9d890_t();
+    hkpShapeContainer_View(char b);
+    ~hkpShapeContainer_View();
 };
 extern __declspec(thread) unsigned int memoryCategory;
 struct ScopedMemoryCategory
@@ -423,8 +423,8 @@ struct ArenaRegistry
 };
 ArenaRegistry* hkMemorySystem_getInstance();
 void hkBaseSystem_initThread(TemporaryArena*);
-extern const char DAT_010c53c4[];
-extern unsigned int DAT_01267e48;
+extern const char str_HavokThread[];
+extern unsigned int g_kArenaCriticalSection;
 extern "C" __declspec(dllimport) void __stdcall ArenaEnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall ArenaLeaveCriticalSection(void*);
 struct ArenaOwner
@@ -468,14 +468,14 @@ struct MM
     void Deallocate(void* apMem);
 };
 extern MM _g_memoryManager;
-struct GlobalObject_004ee810
+struct BSSimpleList_NiPointer_bhkSerializable_GlobalObject
 {
-    ~GlobalObject_004ee810();
+    ~BSSimpleList_NiPointer_bhkSerializable_GlobalObject();
 };
-struct FUN_00c80570_Node
+struct RemoveNode_Node
 {
     NiPointer<AnimIdle> key;
-    FUN_00c80570_Node* next;
+    RemoveNode_Node* next;
     void RemoveNode(const NiPointer<AnimIdle>* keyp);
 };
 struct SpawnedAllocHolder
@@ -502,7 +502,7 @@ inline void* __cdecl operator new(unsigned int, void* placement)
     return placement;
 }
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
-extern NiAllocator DAT_011f6238;
+extern NiAllocator g_memoryManager_011f6238_2;
 struct RefObject
 {
     int unk00;
@@ -524,30 +524,30 @@ struct RefOwner
 {
     RefObject* item;
     RefNode* head;
-    void __thiscall FUN_006e5cc0(int* param);
-    void __thiscall AllocateStorage_00c80a30(int* param);
+    void __thiscall Assign(int* param);
+    void __thiscall AddTail(int* param);
 };
-struct FUN_00c80b20_item8
+struct BSSimpleArray_bhkUtilFunctions_AVLevel_1024_item8
 {
     unsigned int m_ucLowNibble;
     unsigned int m_ucHighNibble;
 };
-struct FUN_00c80b20_cls
+struct BSSimpleArray_DetailedActorPathHandler_ActorAvoidanceData_1024
 {
     virtual void Slot0();
     virtual void* AllocBuffer(unsigned int count);
     virtual void FreeBuffer(void* buffer);
-    FUN_00c80b20_item8* m_pBuffer;
+    BSSimpleArray_bhkUtilFunctions_AVLevel_1024_item8* m_pBuffer;
     unsigned int m_uiLogicalSize;
     unsigned int m_iReservedSize;
     unsigned int AppendSlot();
     void BSSimpleArray_DetailedActorPathHandler_ActorAvoidanceData_1024__MoveItems(void* apDestAddr, void* apSrcAddr, unsigned int aiCount);
-    void BSSimpleArray_bhkUtilFunctions_AVLevel_1024_Insert(unsigned int aiIndex, FUN_00c80b20_item8& aValue);
+    void BSSimpleArray_bhkUtilFunctions_AVLevel_1024_Insert(unsigned int aiIndex, BSSimpleArray_bhkUtilFunctions_AVLevel_1024_item8& aValue);
 };
-// FUN_00c81570 : a one-line function - getter
-extern int g_target_00c81570;
+// bhkBlendCollisionObject_GetRTTI : a one-line function - getter
+extern int bhkBlendCollisionObject_GetRTTI_00c81570;
 void* bhkBlendCollisionObject_GetRTTI();
-struct FUN_00c81580_cls
+struct bhkPCollisionObject
 {
     int unk00;
     int unk04;
@@ -559,8 +559,8 @@ struct FUN_00c81580_cls
     float m_f1C;
     int unk20;
     int m_i24;
-    void bhkPCollisionObject_CopyMembers(FUN_00c81580_cls* dest, void* other);
-    void bhkBlendCollisionObject_CopyMembers(FUN_00c81580_cls* apDest, void* arCloneData);
+    void bhkPCollisionObject_CopyMembers(bhkPCollisionObject* dest, void* other);
+    void bhkBlendCollisionObject_CopyMembers(bhkPCollisionObject* apDest, void* arCloneData);
 };
 class C815B0Base
 {
@@ -582,13 +582,13 @@ class C815B0Constraint : public C815B0Base
 
     bool bhkBlendCollisionObject_IsEqual(C815B0Constraint* apObject);
 };
-extern int DAT_010c53dc;
-extern int DAT_01267e60;
-struct FUN_00c6b910_holder
+extern int bhkBlendCollisionObject_vtable;
+extern int g_iPhantomInstanceCount;
+struct bhkNiCollisionObject_holder
 {
-    void NiRTTI_UpdateState_00c6b910();
+    void bhkNiCollisionObject_Construct();
 };
-struct FUN_00c81600_cls
+struct Initialize_Class_00c81600
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -606,7 +606,7 @@ struct FUN_00c81600_cls
     unsigned int m_24;
     unsigned int m_28;
 
-    FUN_00c81600_cls* Initialize();
+    Initialize_Class_00c81600* Initialize();
 };
 struct C819A0Range
 {
@@ -667,7 +667,7 @@ class C819A0Derived : public C819A0Base
     float m_fMinimum;
     float m_fMaximum;
 };
-class FUN_00c81aa0_poly
+class bhkBlendCollisionObject_poly
 {
   public:
     virtual void v00();
@@ -713,14 +713,14 @@ class FUN_00c81aa0_poly
     int unk04;
     unsigned int m_08;
 };
-class FUN_00c81aa0_cls
+class UpdateAddedToWorld_Class
 {
   public:
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
-    FUN_00c81aa0_poly* m_10;
+    bhkBlendCollisionObject_poly* m_10;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1C;
@@ -728,7 +728,7 @@ class FUN_00c81aa0_cls
     int m_24;
     void bhkBlendCollisionObject_UpdateAddedToWorld();
 };
-struct FUN_00c81ae0_target
+struct InitOnce_target
 {
     virtual void v0();
     virtual void v1();
@@ -771,13 +771,13 @@ struct FUN_00c81ae0_target
     virtual void v38();
     virtual void v39(void* arg);
 };
-struct FUN_00c81ae0_cls
+struct InitOnce_Class
 {
     void* unk00;
     void* unk04;
     void* unk08;
     void* unk0c;
-    FUN_00c81ae0_target* m_10;
+    InitOnce_target* m_10;
     void* unk14;
     void* unk18;
     void* unk1c;
@@ -856,11 +856,11 @@ struct TreeNode_cls
     unsigned short unkA4;
     unsigned short m_a6;
 };
-extern unsigned int DAT_012043f8;
+extern unsigned int ms_kRTTI_012043f8_2;
 void bhkBlendCollisionObject_SetStoredWorld(TreeNode_cls* apObject, unsigned int apWorld);
 extern unsigned __int64 selected_target_masks[];
 void SetSelectionMask(unsigned int uiIndexA, unsigned int uiIndexB, bool bSelected);
-extern NiColor DAT_011a9b7c;
+extern NiColor g_kBlackColor;
 void __cdecl GetLayerColor(unsigned int layer, NiColor& rColor);
 struct ObjA
 {
@@ -882,10 +882,10 @@ struct ChainNode
     int m_1c;
 };
 unsigned char __cdecl bhkCollisionFilter_IsCollisionEnabled(int aInfoA, int aInfoB);
-unsigned char* __stdcall bhkCollisionFilter_isCollisionEnabled_00c848b0(unsigned char* pResult, int a2, ChainNode* pChainA, ChainNode* pChainB, int a5,
+unsigned char* __stdcall isCollisionEnabled(unsigned char* pResult, int a2, ChainNode* pChainA, ChainNode* pChainB, int a5,
                                       int a6);
-// FUN_00c84930: stdcall 3-arg wrapper.
-//   a2->m_24 and a3->m_1c are passed to the cdecl helper FUN_00c84740,
+// isCollisionEnabled: stdcall 3-arg wrapper.
+//   a2->m_24 and a3->m_1c are passed to the cdecl helper IsCollisionEnabled,
 //   the resulting byte is written through the first (out) parameter, which is returned.
 unsigned char __cdecl bhkCollisionFilter_IsCollisionEnabled(int aInfoA, int aInfoB);
 struct NodeA
@@ -912,8 +912,8 @@ struct NodeB
     int m_18;
     int m_1c;
 };
-unsigned char* __stdcall bhkCollisionFilter_isCollisionEnabled_00c84930(unsigned char* pResult, NodeA* pNodeA, NodeB* pNodeB);
-struct FUN_00c84dc0_param
+unsigned char* __stdcall hkpRayCollidableFilter_isCollisionEnabled(unsigned char* pResult, NodeA* pNodeA, NodeB* pNodeB);
+struct bhkShape_param
 {
     int m_00;
     int m_04;
@@ -921,17 +921,17 @@ struct FUN_00c84dc0_param
     int m_0c;
     int m_10;
 };
-struct FUN_00c84dc0_cls
+struct BSAnimNotes
 {
     int m_00;
     int m_04;
     int m_08;
     int m_0c;
     int m_10;
-    bool BSAnimNotes_IsEqual(FUN_00c84dc0_param* apObject);
-    bool bhkShape_IsEqual(FUN_00c84dc0_param* apObject);
+    bool BSAnimNotes_IsEqual(bhkShape_param* apObject);
+    bool bhkShape_IsEqual(bhkShape_param* apObject);
 };
-class FUN_00c84df0_cls
+class CopyMembers_Class
 {
   public:
     unsigned int unk00;
@@ -940,10 +940,10 @@ class FUN_00c84df0_cls
     unsigned int unk0c;
     unsigned int m_10;
 
-    void bhkSerializable_CopyMembers(FUN_00c84df0_cls* pDest, FUN_00c84df0_cls* arCloneData);
-    void bhkShape_CopyMembers(FUN_00c84df0_cls* apDest, FUN_00c84df0_cls* arCloneData);
+    void bhkSerializable_CopyMembers(CopyMembers_Class* pDest, CopyMembers_Class* arCloneData);
+    void bhkShape_CopyMembers(CopyMembers_Class* apDest, CopyMembers_Class* arCloneData);
 };
-struct FUN_00c84e80_holder
+struct bhkShape_holder
 {
     int m_auiShapeKeys;
     int m_pAuxiliaryObject;
@@ -1013,7 +1013,7 @@ class TargetCls
     virtual void v55();
     virtual int v56(int a);
 };
-class FUN_00c84f10_cls
+class GetSubshapeMaterial_Class
 {
   public:
     virtual void v00();
@@ -1074,7 +1074,7 @@ class FUN_00c84f10_cls
     int m_i10;
     int bhkShape_GetSubshapeMaterial(int aiKey);
 };
-class FUN_00c84f50_cls
+class GetSubMaterialVarType_Class
 {
   public:
     virtual void v00();
@@ -1128,7 +1128,7 @@ class FUN_00c84f50_cls
     virtual void vC0();
     virtual void vC4();
     virtual void vC8();
-    virtual FUN_00c84f50_cls* GetNext();
+    virtual GetSubMaterialVarType_Class* GetNext();
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
@@ -1179,7 +1179,7 @@ struct A_t
     int unk0c;
     B_t* unk10;
 };
-struct FUN_00c85ac0_cls : BaseThunk
+struct RegisterStreamables_Class : BaseThunk
 {
     int unk00;
     int unk04;
@@ -1402,7 +1402,7 @@ struct Inner_t
     int unk04;
     RefLeaf_t* m_08;
 };
-struct FUN_00c85b00_cls
+struct RembhkShapeRef_Class
 {
     int unk00;
     int unk04;
@@ -1492,14 +1492,14 @@ class BC85BA0WorldObject : public BC85BA0RefObject
     int unk04;
     BC85BA0HkObject* m_pkHkObject;
 };
-struct S_00c85ce0_First
+struct bhkWorldObject_First
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
 };
-struct S_00c85ce0_Inner
+struct bhkWorldObject_Inner
 {
     int unk00;
     int unk04;
@@ -1510,10 +1510,10 @@ struct S_00c85ce0_Inner
     int unk18;
     int unk1c;
 };
-struct S_00c85ce0_Obj : S_00c85ce0_First, S_00c85ce0_Inner
+struct SetCollisionGroup_Class : bhkWorldObject_First, bhkWorldObject_Inner
 {
 };
-struct S_00c85ce0
+struct bhkWorldObject_View
 {
     virtual void vf00();
     virtual void vf01();
@@ -1566,10 +1566,10 @@ struct S_00c85ce0
     virtual void vf30();
     virtual void vfc4();
     int unk04;
-    S_00c85ce0_Obj* unk08;
+    SetCollisionGroup_Class* unk08;
     void bhkWorldObject_SetCollisionGroup(unsigned int aiGroup);
 };
-struct FUN_00c87600_Base
+struct bhkSerializable_Base
 {
     virtual void vf00();
     virtual void vf04();
@@ -1613,14 +1613,14 @@ struct FUN_00c87600_Base
     virtual void vf9C();
     virtual void vfA0();
 };
-struct FUN_00c87600_Arg : FUN_00c87600_Base
+struct bhkSerializable_Arg : bhkSerializable_Base
 {
     virtual void vfA4();
     virtual void vfA8();
     virtual void vfAC();
     virtual void* vfB0(void* value);
 };
-struct FUN_00c87600_Obj : FUN_00c87600_Base
+struct CopyMembers_Class_00c87600 : bhkSerializable_Base
 {
     virtual void vfA4(int value);
     virtual void vfA8();
@@ -1630,12 +1630,12 @@ struct FUN_00c87600_Obj : FUN_00c87600_Base
 
     void __thiscall bhkSerializable_CopyMembers(void* pDest, void* arCloneData);
 };
-struct FUN_00a5d450_helper
+struct CreateVertexBufferSet_helper
 {
     void __thiscall CreateVertexBufferSet(void* arg1, void* arg2);
 };
 // TailOne: thiscall, 18 bytes. Self virtual call at slot 0xa4 (index 41) tail-jumped with constant 1 in the stack arg.
-struct FUN_00c876d0_cls
+struct PostInit_Class
 {
     virtual void v00();
     virtual void v04();
@@ -2207,11 +2207,11 @@ class C88380RefObject : public C88380Holder
     virtual ~C88380RefObject();
     void SetReferencedObject(C88380ReferencedObject* pkObject);
 };
-class FUN_00c88380 : public C88380RefObject
+class bhkLimitedHingeConstraint_View : public C88380RefObject
 {
   public:
-    FUN_00c88380(C88380HavokObject* pkObject);
-    virtual ~FUN_00c88380();
+    bhkLimitedHingeConstraint_View(C88380HavokObject* pkObject);
+    virtual ~bhkLimitedHingeConstraint_View();
 };
 extern int bhkLimitedHingeConstraint_ms_RTTI; // src: XBOX_RETAIL_PDB 0x0126831c (old: DAT_0126831c/g_0126831c)
 int* __cdecl bhkLimitedHingeConstraint_GetRTTI();
@@ -2233,8 +2233,8 @@ struct FNVTraversalNode
 };
 struct FNVTraversalOutput : FNVTransformState
 {
-    void FUN_00a86bf0();
-    FNVTransformState FUN_0062c250(FNVTransformState* state);
+    void MakeIdentity();
+    FNVTransformState Multiply_0062c250(FNVTransformState* state);
 };
 void __cdecl GetTransformRecursive(FNVTraversalNode* apObject, FNVTraversalNode* apRoot, FNVTraversalOutput* aWorldTransform);
 struct ThreadTlsBlock
@@ -2428,7 +2428,7 @@ struct TlsFlagGuard
         g_tls.m_2b4 = m_saved;
     }
 };
-extern int DAT_012681f0;
+extern int g_kBlendControllerRTTI_012681f0;
 class TlsCallTarget
 {
   public:
@@ -2436,7 +2436,7 @@ class TlsCallTarget
     void Apply(unsigned int pkControl);
 };
 void __cdecl CallWithArgs(TlsCallTarget* apObject, int abRecurse, int abForce);
-class FUN_00c886c0_cls
+class Kill_Class
 {
   public:
     unsigned int m_00;
@@ -2449,12 +2449,12 @@ class C88930Base
   public:
     virtual ~C88930Base();
 };
-class FUN_00c88930 : public C88930Base
+class WeaponObject : public C88930Base
 {
   public:
     void Release();
 
-    virtual ~FUN_00c88930();
+    virtual ~WeaponObject();
 };
 class SpawnedBase_b7559
 {
@@ -2465,23 +2465,23 @@ class SpawnedBase_b7559
     SpawnedBase_b7559();
     ~SpawnedBase_b7559();
 };
-class FUN_00c894d0 : public SpawnedBase_b7559
+class WeaponObject_View : public SpawnedBase_b7559
 {
   public:
-    FUN_00c894d0(int a, int b, int c, int d, int e);
+    WeaponObject_View(int a, int b, int c, int d, int e);
     virtual void unk00();
     void Init_b7559(int aOwnerFilter, int apOwner3d, int apObject, int apReplaceObject, int abDefaultKeyframed);
 };
-extern int DAT_01268188;
+extern int g_ctrA_01268188;
 class PolyBase
 {
   public:
     virtual ~PolyBase();
 };
-class FUN_00c89640_cls : public PolyBase
+class DestroyConstraint_Class : public PolyBase
 {
   public:
-    virtual ~FUN_00c89640_cls();
+    virtual ~DestroyConstraint_Class();
     void bhkSerializable_Kill();
 };
 class C896C0Object
@@ -2544,13 +2544,13 @@ class C896C0Object
     bool IsEqualBase(C896C0Object* apObject);
     bool IsEqualWithValues(C896C0Object* apObject);
 };
-struct S_00c89810_ResultInner
+struct bhkConstraint_ResultInner
 {
     void* unk0;
     void* unk4;
     int unk8;
 };
-struct S_00c89810_Result
+struct bhkConstraint_Result
 {
     virtual void v0()
     {}
@@ -2559,9 +2559,9 @@ struct S_00c89810_Result
     virtual void v2(int value)
     {}
 
-    S_00c89810_ResultInner* m_p4;
+    bhkConstraint_ResultInner* m_p4;
 };
-struct S_00c89810_Owner
+struct LoadCInfo_Owner
 {
     virtual void d00()
     {}
@@ -2661,7 +2661,7 @@ struct S_00c89810_Owner
 
     void SetValueAndReset(int arStream);
 };
-struct FUN_00c898e0_Inner
+struct bhkConstraint_Inner
 {
     virtual void v0();
     virtual void v1();
@@ -2686,14 +2686,14 @@ struct FUN_00c898e0_Inner
     virtual void v20();
     virtual void Slot21(int a);
 };
-struct FUN_00c898e0_Sub
+struct bhkConstraint_Sub
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00c898e0_Inner* m_0c;
+    bhkConstraint_Inner* m_0c;
 };
-struct FUN_00c898e0_Holder
+struct bhkConstraint_Holder
 {
     virtual void v0();
     virtual void v1();
@@ -2747,7 +2747,7 @@ struct FUN_00c898e0_Holder
     virtual void v49();
     virtual void v50();
     virtual void v51();
-    virtual FUN_00c898e0_Sub* GetSub();
+    virtual bhkConstraint_Sub* GetSub();
     void DispatchToInnerSlot(int arStream);
     void BSTextureSet_RegisterStreamables(int kStream);
 };
@@ -2762,7 +2762,7 @@ struct RefTarget
     virtual void v03(int a)
     {}
 };
-struct FUN_00c89920_cls
+struct SaveBinary_Class_00c89920
 {
     virtual void v00()
     {}
@@ -2857,7 +2857,7 @@ struct FUN_00c89920_cls
     virtual unsigned char* GetRef(unsigned char* flag);
     void InvokeRefTarget(int arStream);
 };
-struct FUN_00c89960_inner
+struct bhkConstraint_inner
 {
     virtual void v0();
     virtual void v1();
@@ -2866,7 +2866,7 @@ struct FUN_00c89960_inner
     virtual void v4();
     virtual void v5(unsigned int a);
 };
-struct FUN_00c89960_cls
+struct GetViewerStrings_Class
 {
     virtual void v0();
     virtual void v1();
@@ -2917,7 +2917,7 @@ struct FUN_00c89960_cls
     void __thiscall bhkSerializable_GetViewerStrings(unsigned int apStrings);
     void bhkConstraint_GetViewerStrings(unsigned int apStrings);
 };
-class FUN_00c899b0_target
+class bhkConstraint_target
 {
   public:
     unsigned int unk00;
@@ -2927,16 +2927,16 @@ class FUN_00c899b0_target
     unsigned int unk10;
     unsigned int m_14;
 };
-class FUN_00c899b0_cls
+class GethkEntityA_Class
 {
   public:
     unsigned int unk00;
     unsigned int unk04;
-    FUN_00c899b0_target* m_08;
+    bhkConstraint_target* m_08;
 
     int bhkConstraint_GethkEntityA();
 };
-struct FUN_00c899d0_Target
+struct bhkConstraint_Target
 {
     int unk00;
     int unk04;
@@ -2951,18 +2951,18 @@ struct FUN_00c899d0_Target
     int unk28;
     void* unk2c;
 };
-struct FUN_00c899d0_Class
+struct Link_Class
 {
     int unk00;
     int unk04;
-    FUN_00c899d0_Target* unk08;
+    bhkConstraint_Target* unk08;
 
     void ReleaseReference(bool abAttach);
     void bhkConstraint_Link(bool abAttach);
 };
-struct S_00c89a30_Obj;
-struct S_00c89a30_Owner;
-struct S_00c89a30_Obj
+struct Add_Class;
+struct Add_Owner;
+struct Add_Class
 {
     virtual void v0();
     virtual void v1();
@@ -3017,14 +3017,14 @@ struct S_00c89a30_Obj
     virtual void v50();
     virtual void v51();
     virtual void v52();
-    virtual void v53(S_00c89a30_Obj* o, int f);
+    virtual void v53(Add_Class* o, int f);
     int unk04;
-    S_00c89a30_Owner* unk08;
-    void bhkWorld_Add_00c6b320(S_00c89a30_Owner* owner);
-    bool bhkConstraint_Add(S_00c89a30_Obj* apWorld);
+    Add_Owner* unk08;
+    void bhkWorld_Add(Add_Owner* owner);
+    bool bhkConstraint_Add(Add_Class* apWorld);
 };
 extern __declspec(thread) int DAT_tls_field;
-struct FUN_009ba5f0_shell
+struct hkConstraintCinfo_Class
 {
     void SetChildObject(int);
     void ReleaseObject(hkReferencedObject*, int);
@@ -3041,27 +3041,27 @@ struct TlsGuard
         DAT_tls_field = old;
     }
 };
-struct S_00c8a280_Child
+struct hkConstraintCinfo_Child
 {
     int m_00;
     int m_04;
     int m_08;
     int m_0c;
 };
-struct S_00c8a280_Bin
+struct hkConstraintCinfo_Bin
 {
     void* __vf;
     unsigned int m_uiPos;
     void* m_pfnRead;
-    unsigned int(__cdecl* m_pfnWrite)(S_00c8a280_Bin*, const void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnWrite)(hkConstraintCinfo_Bin*, const void*, unsigned int, unsigned int*, unsigned int);
 };
-inline void S_00c8a280_Save(S_00c8a280_Bin* b, const void* buf, unsigned int bytes)
+inline void SaveBinary_Save(hkConstraintCinfo_Bin* b, const void* buf, unsigned int bytes)
 {
     unsigned int comp = bytes;
     unsigned int n = b->m_pfnWrite(b, buf, bytes, &comp, 1);
     b->m_uiPos += n;
 }
-struct S_00c8a280_Stream
+struct hkConstraintCinfo_Stream
 {
     virtual void v00();
     virtual void v01();
@@ -3223,9 +3223,9 @@ struct S_00c8a280_Stream
     unsigned int unk244;
     unsigned int unk248;
     unsigned int unk24C;
-    S_00c8a280_Bin* m_pBackingStream;
+    hkConstraintCinfo_Bin* m_pBackingStream;
 };
-struct S_00c8a280_Obj
+struct hkConstraintCinfo
 {
     virtual void v0();
     virtual void v1();
@@ -3234,9 +3234,9 @@ struct S_00c8a280_Obj
     virtual void v4();
     int m_04;
     unsigned int m_08;
-    S_00c8a280_Child* m_0c;
-    S_00c8a280_Child* m_10;
-    void hkConstraintCinfo_SaveBinary(S_00c8a280_Stream& kStream);
+    hkConstraintCinfo_Child* m_0c;
+    hkConstraintCinfo_Child* m_10;
+    void hkConstraintCinfo_SaveBinary(hkConstraintCinfo_Stream& kStream);
 };
 class C8A4B0BinaryStream
 {
@@ -3448,12 +3448,12 @@ struct GlobalObject
 };
 extern GlobalObject g_global;
 GlobalObject* __cdecl bhkBinaryAction_GetRTTI();
-struct FUN_00c8a7a0_cls;
+struct LoadBinary_Class_00c8a7a0;
 struct Callee_a645
 {
     void Run();
 };
-struct FUN_00c8a7a0_cls
+struct LoadBinary_Class_00c8a7a0
 {
     virtual void v00();
     virtual void v01();
@@ -3504,13 +3504,13 @@ struct FUN_00c8a7a0_cls
     void Init(unsigned int arStream);
     void bhkBinaryAction_LoadBinary(unsigned int arStream);
 };
-class FUN_00c8a800_cls : public ScriptOwnerBase_blk_00c80000_o2_gs_nogs_rtm_variant
+class bhkBinaryAction_View : public CopyActionCinfo_ScriptOwnerBase_blk_o2_gs_nogs_rtm_variant
 {
   public:
     int unk00;
     int unk04;
-    ScriptTarget_blk_00c80000_o2_gs_nogs_rtm_variant* m_pFlagTarget;
-    void WriteScriptTargetInfo(ScriptOutBlock_blk_00c80000_o2_gs_nogs_rtm_variant* pOut);
+    CopyActionCinfo_ScriptTarget_blk_o2_gs_nogs_rtm_variant* m_pFlagTarget;
+    void WriteScriptTargetInfo(CopyActionCinfo_ScriptOutBlock_blk_o2_gs_nogs_rtm_variant* pOut);
 };
 struct Ca980Block
 {
@@ -3523,35 +3523,35 @@ struct Ca980Block
     unsigned int m_18;
     unsigned int m_1C;
 };
-class FUN_00c8a980_cls
+class BSAnimNotes_View
 {
   public:
     int unk00;
     int unk04;
     Ca980Block* m_08;
-    bool BSAnimNotes_IsEqual(FUN_00c8a980_cls* apObject);
-    bool bhkBinaryAction_IsEqual(FUN_00c8a980_cls* apObject);
+    bool BSAnimNotes_IsEqual(BSAnimNotes_View* apObject);
+    bool bhkBinaryAction_IsEqual(BSAnimNotes_View* apObject);
 };
-extern int DAT_012681a0;
-class FUN_00c8adf0_base
+extern int g_iListShapeCount;
+class DestroyListShape_base
 {
   public:
-    virtual ~FUN_00c8adf0_base();
+    virtual ~DestroyListShape_base();
 };
-class FUN_00c8adf0_cls : public FUN_00c8adf0_base
+class DestroyListShape_Class : public DestroyListShape_base
 {
   public:
-    virtual ~FUN_00c8adf0_cls();
+    virtual ~DestroyListShape_Class();
     void bhkSerializable_Kill();
 };
-struct FUN_00c8b000_Node
+struct UpdateListEntries_Node
 {
     int m_00;
     void* m_04;
     void* m_08;
 };
-struct FUN_00c8b000_Item;
-struct FUN_00c8b000_Obj
+struct UpdateListEntries_Item;
+struct UpdateListEntries_Class
 {
     virtual void v0();
     virtual void v1();
@@ -3571,7 +3571,7 @@ struct FUN_00c8b000_Obj
     virtual void v15();
     virtual void v16();
     virtual void v17();
-    virtual FUN_00c8b000_Node* v18(int a);
+    virtual UpdateListEntries_Node* v18(int a);
     virtual void v19();
     virtual void v20();
     virtual void v21();
@@ -3607,19 +3607,19 @@ struct FUN_00c8b000_Obj
     virtual void v51();
     virtual bool v52(int a);
 };
-struct FUN_00c8b000_Item
+struct UpdateListEntries_Item
 {
     int m_00;
     int m_04;
-    FUN_00c8b000_Obj* m_08;
+    UpdateListEntries_Class* m_08;
 };
-struct FUN_00c8b000_List
+struct UpdateListEntries_List
 {
     int m_00;
-    FUN_00c8b000_Item** m_04;
+    UpdateListEntries_Item** m_04;
     int m_08;
 };
-struct FUN_00c8b000_cls
+struct UpdateListEntries_Class_00c8b000
 {
     virtual void v0();
     virtual void v1();
@@ -3666,7 +3666,7 @@ struct FUN_00c8b000_cls
     virtual void v42();
     virtual void v43();
     virtual void v44();
-    virtual FUN_00c8b000_List* v45(bool* out);
+    virtual UpdateListEntries_List* v45(bool* out);
     void bhkShape_CopyMembers(int apDest, int arCloneData);
     void UpdateListEntries(int a1, int a2);
 };
@@ -3674,7 +3674,7 @@ struct FileContext
 {
     void NiStream_ReadMultipleLinkIDs();
 };
-struct H_00c8b1d0
+struct bhkShape_View
 {
     virtual void reservedVirtual0();
     virtual void reservedVirtual1();
@@ -3729,7 +3729,7 @@ void __cdecl bhkStream_SwapHKArray(char* apCInfo, void* aiSize, char* apArray);
 void __cdecl LoadIntArray(FileContext* arStream, char* arArray);
 // HandleAllEntries — walks the entry array of the list object held at this+0x08
 // and forwards the parameter to each entry's handler-object virtual
-// (vtable slot 21), then calls the member routine FUN_00aa0ad0 on this.
+// (vtable slot 21), then calls the member routine RegisterStreamables on this.
 //
 // Count source: vtable slot 1 of the sub-object embedded at list+0x10, with
 // the owner chain (this, list) null-checked; the entry walk re-checks the
@@ -3845,8 +3845,8 @@ struct DecOwner
     DecEntry* m_18;
 };
 typedef void(__stdcall* DecCallback)(void* arg);
-extern "C" DecCallback DAT_00fdf1c0;
-struct FUN_00c8b2b0_cls
+extern "C" DecCallback g_pfnInterlockedIncrement;
+struct InvokeCallbacksOnEntries_Class
 {
     int unk00;
     int unk04;
@@ -3973,7 +3973,7 @@ class C8CCC0Derived : public C8CCC0Base
 };
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 extern "C" unsigned short __cdecl _byteswap_ushort(unsigned short);
-struct SwapMatrix_c8ce70
+struct bhkRigidBodyCinfo_SwapMatrix
 {
     unsigned long m00;
     unsigned long m04;
@@ -3988,18 +3988,18 @@ struct SwapMatrix_c8ce70
     unsigned long m28;
     unsigned long m2c;
 };
-inline void Swap32_c8ce70(void* p)
+inline void Endian_00c8ce70(void* p)
 {
     unsigned long* q = (unsigned long*)p;
     *q = _byteswap_ulong(*q);
 }
-inline void Swap16_c8ce70(void* p)
+inline void Endian(void* p)
 {
     unsigned short* q = (unsigned short*)p;
     *q = _byteswap_ushort(*q);
 }
-void __cdecl SwapEndianBlocks(SwapMatrix_c8ce70* m);
-struct SwapBlock_c8ce70
+void __cdecl SwapEndianBlocks(bhkRigidBodyCinfo_SwapMatrix* m);
+struct bhkRigidBodyCinfo_SwapBlock
 {
     int unk00;
     int unk04;
@@ -4030,7 +4030,7 @@ struct SwapBlock_c8ce70
     float unk64;
     float unk68;
     float unk6c;
-    SwapMatrix_c8ce70 unk70;
+    bhkRigidBodyCinfo_SwapMatrix unk70;
     float unka0;
     float unka4;
     float unka8;
@@ -4047,7 +4047,7 @@ struct SwapBlock_c8ce70
 
     void bhkRigidBodyCinfo_Endian();
 };
-class FUN_00c8d090_item
+class bhkRigidBody_item
 {
   public:
     virtual void v00();
@@ -4073,24 +4073,24 @@ class FUN_00c8d090_item
     virtual void v14();
     virtual void v15(int a);
 };
-struct FUN_00c8d090_node
+struct bhkRigidBody_node
 {
-    FUN_00c8d090_item* m_pInventoryEntryData;
-    FUN_00c8d090_node* m_pNext;
+    bhkRigidBody_item* m_pInventoryEntryData;
+    bhkRigidBody_node* m_pNext;
 };
-struct FUN_00c8d090_cls
+struct bhkRigidBody_View
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
     unsigned int unk10;
-    FUN_00c8d090_node m_14;
+    bhkRigidBody_node m_14;
 
     bool Check(int arStream);
     bool CheckAndNotify(int arStream);
 };
-struct FUN_00c8d0d0_Object
+struct GetNodeCount_Class
 {
     int unk00;
     int unk04;
@@ -4102,7 +4102,7 @@ struct FUN_00c8d0d0_Object
 
     int GetNodeCount();
 };
-extern int DAT_012681d4;
+extern int g_pReferencedObjectLockState;
 int __cdecl hkReferencedObject_getLockCriticalSection(void);
 class C90830ReferencedObject
 {
@@ -4137,7 +4137,7 @@ struct C90830CriticalSection
 
     C90830CriticalSection(int iSpinCount) throw();
 };
-class FUN_00c90830 : public C90830ReferencedObject
+class hkReferencedObjectLock : public C90830ReferencedObject
 {
   public:
     int m_iFadeIndex;
@@ -4145,11 +4145,11 @@ class FUN_00c90830 : public C90830ReferencedObject
     C90830Stream m_kVertexStream;
     C90830CriticalSection m_kLock;
 
-    FUN_00c90830();
-    virtual ~FUN_00c90830();
+    hkReferencedObjectLock();
+    virtual ~hkReferencedObjectLock();
 };
-extern const double DAT_01012060;
-struct FUN_00c90e00
+extern const double _gModifierZero_01012060;
+struct hkpWorldCinfo
 {
     virtual void unk00();
     int unk04;
@@ -4162,34 +4162,34 @@ struct FUN_00c90e00
     int unk20;
     float m_24;
 
-    FUN_00c90e00(int flag);
+    hkpWorldCinfo(int flag);
 };
-extern int DAT_012681e8;
+extern int bhkWorldM_ms_RTTI_012681e8;
 void* __cdecl bhkWorldM_GetRTTI();
-struct FUN_00653290_cls
+struct GetbhkBlendCollisionObject_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
     int unk10;
-    FUN_00653290_cls* __thiscall FUN_00653290(int* arg);
+    GetbhkBlendCollisionObject_Class* __thiscall GetbhkBlendCollisionObject(int* arg);
 };
-struct FUN_00c9a430_arg
+struct bhkEntityListener_arg
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00653290_cls* unk0C;
+    GetbhkBlendCollisionObject_Class* unk0C;
 };
-struct FUN_00c9a430_cls
+struct bhkEntityListener
 {
     int unk00;
     int unk04;
-    FUN_00653290_cls* __thiscall GetMatchingObject(FUN_00c9a430_arg* apEntity);
+    GetbhkBlendCollisionObject_Class* __thiscall GetMatchingObject(bhkEntityListener_arg* apEntity);
 };
-extern int DAT_012681c0;
-struct FUN_00c9a840_cls
+extern int g_kPSRTTI_RigidBody_012681c0;
+struct NiTimeController_View
 {
     int unk00;
     int unk04;
@@ -4211,12 +4211,12 @@ struct FUN_00c9a840_cls
     int unk44;
     unsigned int m_uiItemCount;
 
-    bool NiTimeController_IsEqual(FUN_00c9a840_cls* other);
-    bool bhkBlendController_IsEqual(FUN_00c9a840_cls* apObject);
+    bool NiTimeController_IsEqual(NiTimeController_View* other);
+    bool bhkBlendController_IsEqual(NiTimeController_View* apObject);
 };
-extern double DAT_010231b0;
-extern double DAT_010241b0;
-struct FUN_00c9ab10_class
+extern double kDouble_3p40282e38;
+extern double kDouble_m3p40282e38_010241b0;
+struct FixStartAndEndTimes_Class
 {
     int unk00;
     int unk04;
@@ -4242,50 +4242,50 @@ struct FUN_00c9ab10_class
 };
 void* NiMalloc(unsigned int size);
 void NiFree(void* p);
-struct Elem_c9ac00
+struct NiTLargeArray_BLENDKEY_NiTMallocInterface_BLENDKEY_Elem
 {
     float a;
     float b;
     float c;
-    Elem_c9ac00()
+    NiTLargeArray_BLENDKEY_NiTMallocInterface_BLENDKEY_Elem()
     {}
-    Elem_c9ac00(int i)
+    NiTLargeArray_BLENDKEY_NiTMallocInterface_BLENDKEY_Elem(int i)
     {
         float f = (float)(i / 100.0);
         a = -1.0f;
         b = f;
         c = f;
     }
-    Elem_c9ac00& operator=(const Elem_c9ac00& o)
+    NiTLargeArray_BLENDKEY_NiTMallocInterface_BLENDKEY_Elem& operator=(const NiTLargeArray_BLENDKEY_NiTMallocInterface_BLENDKEY_Elem& o)
     {
         a = o.a;
         b = o.b;
         c = o.c;
         return *this;
     }
-    bool operator!=(const Elem_c9ac00& o) const
+    bool operator!=(const NiTLargeArray_BLENDKEY_NiTMallocInterface_BLENDKEY_Elem& o) const
     {
         return a != o.a || b != o.b || c != o.c;
     }
 };
-struct LargeArray_c9ac00
+struct NiTLargeArray_BLENDKEY_NiTMallocInterface_BLENDKEY_LargeArray
 {
     void** m_ppVirtualMethodTable;
-    Elem_c9ac00* m_pBase;
+    NiTLargeArray_BLENDKEY_NiTMallocInterface_BLENDKEY_Elem* m_pBase;
     unsigned int m_uiMaxSize;
     unsigned int m_uiSize;
     unsigned int m_uiESize;
     unsigned int m_uiGrowBy;
     void Resize(unsigned int uiMaxSize);
 };
-void _NiFree_00aa10f0(int value);
-struct SubObject_c9ad60
+void NiFree_00aa10f0(int value);
+struct bhkBlendController_SubObject
 {
     int m_00;
 
-    virtual ~SubObject_c9ad60();
+    virtual ~bhkBlendController_SubObject();
 };
-struct Base_c9ad60
+struct bhkBlendController_Base
 {
     virtual void unk00();
     int unk04;
@@ -4302,34 +4302,34 @@ struct Base_c9ad60
     int unk30;
     int unk34;
 
-    ~Base_c9ad60();
+    ~bhkBlendController_Base();
 };
-class FUN_00c9ad60_cls : public Base_c9ad60
+class bhkBlendController_Class_00c9ad60 : public bhkBlendController_Base
 {
   public:
-    SubObject_c9ad60 m_38;
+    bhkBlendController_SubObject m_38;
 
-    virtual ~FUN_00c9ad60_cls();
+    virtual ~bhkBlendController_Class_00c9ad60();
 };
-SubObject_c9ad60::~SubObject_c9ad60()
+bhkBlendController_SubObject::~bhkBlendController_SubObject()
 {
-    _NiFree_00aa10f0(m_00);
+    NiFree_00aa10f0(m_00);
 }
-// FUN_00c9add0 : a one-line function - getter
-extern int g_target_00c9add0;
+// bhkBlendController_GetRTTI : a one-line function - getter
+extern int bhkBlendController_GetRTTI_00c9add0;
 void* bhkBlendController_GetRTTI();
-struct S_00c9af40_BinStream
+struct bhkBlendController_BinStream
 {
     int unk00;
     unsigned int m_uiStreamFlags;
-    unsigned int(__cdecl* m_pfnRead)(S_00c9af40_BinStream*, void*, unsigned int, unsigned int*, unsigned int);
-    unsigned int(__cdecl* m_pfnWrite)(S_00c9af40_BinStream*, const void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnRead)(bhkBlendController_BinStream*, void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnWrite)(bhkBlendController_BinStream*, const void*, unsigned int, unsigned int*, unsigned int);
     void Write(const void* pvBuffer, unsigned int uiBytes, unsigned int* puiComponentSize, unsigned int uiNumComponents)
     {
         m_uiStreamFlags += m_pfnWrite(this, pvBuffer, uiBytes, puiComponentSize, uiNumComponents);
     }
 };
-struct S_00c9af40_Stream
+struct bhkBlendController_Stream
 {
     int unk000;
     int unk004;
@@ -4480,9 +4480,9 @@ struct S_00c9af40_Stream
     int unk244;
     int unk248;
     int unk24c;
-    S_00c9af40_BinStream* unk250;
+    bhkBlendController_BinStream* unk250;
 };
-template <class T> inline void WriteBinaryArray(S_00c9af40_BinStream& kStream, const T* pkValue, unsigned int uiNumEls)
+template <class T> inline void WriteBinaryArray(bhkBlendController_BinStream& kStream, const T* pkValue, unsigned int uiNumEls)
 {
     unsigned int uiSize = sizeof(T);
     kStream.Write(pkValue, uiNumEls * sizeof(T), &uiSize, 1);
@@ -4498,11 +4498,11 @@ inline void SwapPoint(NiPoint3& p)
     SwapFloat(p.x);
     SwapFloat(p.z);
 }
-struct S_00c9af40_Base
+struct NiTimeController_Base
 {
-    void __thiscall FUN_00a6d730(S_00c9af40_Stream& kStream);
+    void __thiscall NiTimeController_SaveBinary(bhkBlendController_Stream& kStream);
 };
-struct S_00c9af40_Obj : S_00c9af40_Base
+struct SaveBinary_Class : NiTimeController_Base
 {
     int unk000;
     int unk004;
@@ -4523,7 +4523,7 @@ struct S_00c9af40_Obj : S_00c9af40_Base
     int unk40;
     int unk44;
     unsigned int unk48;
-    void WriteToStream(S_00c9af40_Stream& arStream);
+    void WriteToStream(bhkBlendController_Stream& arStream);
 };
 extern __declspec(thread) int g_iC9B970MemContext;
 class C9B970MemContext
@@ -4586,16 +4586,16 @@ class C9B970Object : public C9B970Base
     int m_iValue;
     C9B970Array m_kEntries;
 };
-struct FUN_00c9ea90_Base
+struct ConstructTwoArrayObject_Base
 {
     virtual void b0();
-    FUN_00c9ea90_Base(int a, int b);
+    ConstructTwoArrayObject_Base(int a, int b);
 };
-struct FUN_00c9ea90 : FUN_00c9ea90_Base
+struct hkpPhantom : ConstructTwoArrayObject_Base
 {
     virtual void v0();
 
-    FUN_00c9ea90(int a1);
+    hkpPhantom(int a1);
 };
 struct TreeResultData
 {
@@ -4736,7 +4736,7 @@ struct C818F0_cls
     void bhkCollisionObject_LoadBinary(NiStream* arStream);
     void bhkBlendCollisionObject_LoadBinary(NiStream* arStream);
 };
-struct S_00c81b40_Callee
+struct UpdateCountdown_Callee
 {
     virtual void m_v01();
     virtual void m_v02();
@@ -4782,13 +4782,13 @@ struct S_00c81b40_Callee
     int unk04;
     unsigned char* m_data8;
 };
-struct S_00c81b40_Owner
+struct UpdateCountdown_Owner
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S_00c81b40_Callee* unk10;
+    UpdateCountdown_Callee* unk10;
     int unk14;
     int unk18;
     int unk1c;
@@ -4801,7 +4801,7 @@ struct S_00c81b40_Owner
 char* __cdecl CreateDebugString(const char* pcName, float fValue);
 char* __cdecl CreateDebugString(const char* pcPrefix, bool bValue);
 char* __cdecl CreateDebugString(const char* pcPrefix, const char* pcValue);
-extern char* g_01267e64_str;
+extern char* g_kBlendCollisionRTTI9C_str;
 __forceinline bool GetFlagBit8(unsigned short f)
 {
     return (f >> 8) & 1;
@@ -4810,7 +4810,7 @@ __forceinline bool GetFlagBit9(unsigned short f)
 {
     return (f >> 9) & 1;
 }
-struct FUN_00c825b0_cls
+struct AddViewerStrings_Class
 {
     int unk00;
     int unk04;
@@ -4827,15 +4827,15 @@ struct FUN_00c825b0_cls
     void bhkCollisionObject_AddViewerStrings(ViewerStrings* apStrings);
     void AddToViewerStrings(ViewerStrings* apStrings);
 };
-struct FUN_00c84900_vtbl
+struct hkpRayShapeCollectionFilter_vtbl
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual unsigned int FUN_00c84900_call(unsigned int value);
+    virtual unsigned int isCollisionEnabled_call(unsigned int value);
 };
-struct FUN_00c84900_object
+struct hkpRayShapeCollectionFilter
 {
     int unk00;
     int unk04;
@@ -4848,8 +4848,8 @@ struct FUN_00c84900_object
     void* field20;
 };
 extern unsigned char __cdecl bhkCollisionFilter_IsCollisionEnabled(void* aInfoA, unsigned int aInfoB);
-unsigned char* __stdcall CallAndStoreResult(unsigned char* output, FUN_00c84900_object* object, int unused,
-                                            FUN_00c84900_vtbl* caller, unsigned int value);
+unsigned char* __stdcall CallAndStoreResult(unsigned char* output, hkpRayShapeCollectionFilter* object, int unused,
+                                            hkpRayShapeCollectionFilter_vtbl* caller, unsigned int value);
 char* __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, const char* pcValue);
 char* __cdecl NiGetViewerString_00a7d510(const char* prefix, unsigned int val);
 char* __cdecl NiGetViewerString(const char* pcPrefix, bool bValue);
@@ -4893,7 +4893,7 @@ static __forceinline void AddString(ViewerStrings* pkStrings, char* pcString)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);
     pkStrings->SetAt(uiIndex, pcString);
 }
-struct FUN_00c84d50_arg
+struct bhkShape_arg
 {
     int m_unk000;
     int m_unk004;
@@ -5018,7 +5018,7 @@ struct FUN_00c84d50_arg
     int m_unk1e0;
     unsigned char m_unk1e4;
 };
-struct FUN_00c84d50_cls
+struct SaveBinary_Class_00c84d50
 {
     virtual void v00();
     virtual void v01();
@@ -5075,7 +5075,7 @@ struct FUN_00c84d50_cls
     void SaveSerializeData(void* arStream);
     void bhkShape_SaveBinary(void* arStream);
 };
-struct Out_00c85880
+struct bhkWorldObject_Out
 {
     int m_00;
     int m_04;
@@ -5086,7 +5086,7 @@ struct Out_00c85880
     int unk0C;
     int m_10;
 };
-struct Sub_00c85880
+struct bhkWorldObject_Sub
 {
     int unk00;
     int unk04;
@@ -5097,21 +5097,21 @@ struct Sub_00c85880
     unsigned char m_18;
     int m_1C;
 };
-struct State_00c85880
+struct bhkWorldObject_State
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    Sub_00c85880 m_10;
+    bhkWorldObject_Sub m_10;
 };
-struct Owner_00c85880
+struct bhkWorldObject_Owner
 {
     int unk00;
     int unk04;
-    State_00c85880* m_08;
+    bhkWorldObject_State* m_08;
 
-    void bhkWorldObject_CopyCinfo(Out_00c85880* arInfo);
+    void bhkWorldObject_CopyCinfo(bhkWorldObject_Out* arInfo);
 };
 struct WorldHolder
 {
@@ -5185,7 +5185,7 @@ class BC88760Derived : public BC88760Base
     void CopyMemberData(BC88760Derived* apDest, BC88760CloningProcess& arCloneData);
     BC88760Derived* WeaponObject_CreateClone(BC88760CloningProcess& arCloneData);
 };
-struct FUN_00c88810_Collision
+struct WeaponObject_Collision
 {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -5352,44 +5352,44 @@ class RefChainOwner
     void DispatchChainNodes(Dispatcher* arStream);
 };
 extern void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_01030bf4;
-extern int DAT_010c44e4;
-extern int DAT_010c485c;
-extern int DAT_012680f8;
-extern int DAT_012686d0;
-extern int DAT_012681a0;
-struct Base_00c8ae60
+extern int bhkShape_vtable;
+extern int bhkShapeCollection_vtable;
+extern int bhkListShape_vtable;
+extern int ms_iCount_012680f8;
+extern int ms_iCount_012686d0;
+extern int g_iListShapeCount;
+struct bhkListShape_Base
 {
     int* vtable;
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
-    void UpdateState_00c87c30();
-    Base_00c8ae60()
+    void Initialize();
+    bhkListShape_Base()
     {
-        UpdateState_00c87c30();
+        Initialize();
     }
 };
-struct Object_00c8ae60 : Base_00c8ae60
+struct bhkListShape_View : bhkListShape_Base
 {
     static void* operator new(unsigned int bytes)
     {
         return Object_DispatchCommandFour(bytes);
     }
-    Object_00c8ae60()
+    bhkListShape_View()
     {
-        vtable = &DAT_01030bf4;
+        vtable = &bhkShape_vtable;
         unk0c = 0;
         unk10 = 0;
-        ++DAT_012680f8;
-        vtable = &DAT_010c44e4;
-        ++DAT_012686d0;
-        vtable = &DAT_010c485c;
-        ++DAT_012681a0;
+        ++ms_iCount_012680f8;
+        vtable = &bhkShapeCollection_vtable;
+        ++ms_iCount_012686d0;
+        vtable = &bhkListShape_vtable;
+        ++g_iListShapeCount;
     }
 };
-Object_00c8ae60* __cdecl bhkListShape_CreateObject();
+bhkListShape_View* __cdecl bhkListShape_CreateObject();
 // Forward a call to every child wrapper of this group's Havok object.
 class C8B4D0Wrapper
 {
@@ -5640,7 +5640,7 @@ struct ListAllocator
 };
 struct ShapeArray
 {
-    FUN_00c8b000_Item** data;
+    UpdateListEntries_Item** data;
     int size;
     int capacity;
     ShapeArray() : data(0), size(0), capacity(0x80000000)
@@ -5659,7 +5659,7 @@ struct ShapeArray
     }
     void swap(ShapeArray& other)
     {
-        FUN_00c8b000_Item** oldData = data;
+        UpdateListEntries_Item** oldData = data;
         data = other.data;
         other.data = oldData;
         int oldSize = size;
@@ -5757,7 +5757,7 @@ class ObstacleManagerC9A
 
     void bhkEntityListener_RemoveEntity(ObstacleData* apEntity);
 };
-struct FUN_00c9abc0_cls
+struct RestoreOriginalGains_Class
 {
     int unk00;
     int unk04;
@@ -5785,10 +5785,10 @@ struct FUN_00c9abc0_cls
     float unk54;
     void __thiscall bhkBlendController_RestoreOriginalGains(int apCol);
 };
-struct FUN_00c9a6c0
+struct ResetTriple_Class
 {
     float time, value1, value2;
-    FUN_00c9a6c0();
+    ResetTriple_Class();
 };
 struct TargetFlags
 {
@@ -5827,7 +5827,7 @@ struct TargetExtra
 };
 struct ExtraList
 {
-    TargetExtra* FUN_00653290(int* type);
+    TargetExtra* GetbhkBlendCollisionObject(int* type);
 };
 struct TargetController
 {
@@ -5872,11 +5872,11 @@ struct TargetController
     unsigned short unk0a;
     float frequency, phase, start, end;
     int unk1c, unk20, unk24, unk28, unk2c, unk30, unk34;
-    LargeArray_c9ac00 keys;
+    NiTLargeArray_BLENDKEY_NiTMallocInterface_BLENDKEY_LargeArray keys;
     int unk50, unk54;
     unsigned int mode;
     void bhkBlendController_ClearKeys();
-    void bhkBlendController_AddKey(FUN_00c9a6c0* arKey);
+    void bhkBlendController_AddKey(ResetTriple_Class* arKey);
 };
 struct SceneNode;
 struct SceneObject
@@ -5930,10 +5930,10 @@ struct TimeRange
 {
     float start, end;
 };
-extern TimeRange DAT_011b1090[];
-extern TimeRange DAT_011b0f90[];
-extern int DAT_01267e64;
-extern const float DAT_01015f5c;
+extern TimeRange g_akHitBlendTimeRanges_1[];
+extern TimeRange g_akHitBlendTimeRanges_0[];
+extern int g_kBlendCollisionRTTI9C_01267e64;
+extern const float g_fMaxFallDistance80F_01015f5c;
 void bhkBlendController_DoHit(SceneObject* apObject, float afTime, bool abQuad);
 struct Node253;
 struct HavokObject253
@@ -5949,7 +5949,7 @@ struct PhysicsData253
 };
 struct Map253
 {
-    bool FUN_00a53c30(Node253* key, void*& value);
+    bool GetAt(Node253* key, void*& value);
 };
 struct CloneProcess253
 {
@@ -6030,13 +6030,13 @@ struct Owner253
     void bhkSerializable_CopyMembers(void* pDest, void* arCloneData);
     void ClonePhysicsData(void* pDest, void* arCloneData);
 };
-class GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_012043f8;
-extern GlobalObjectO2_00a7b610 g_0126818c;
-struct Param5380d0;
-struct This5380d0
+class ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 ms_kRTTI_012043f8;
+extern ConstructRtti_GlobalObjectO2 bhkConstraint_ms_RTTI;
+struct bhkWorld_Param;
+struct bhkWorld_View
 {
-    bool bhkWorld_RemoveBody(Param5380d0*);
+    bool bhkWorld_RemoveBody(bhkWorld_Param*);
 };
 void hkpResponseModifier_enableConstraint(void*, void*);
 struct ControllerRTTI
@@ -6258,7 +6258,7 @@ struct ControllerOwner
     unsigned int unk344;
     unsigned int unk348;
     unsigned int unk34C;
-    This5380d0* manager;
+    bhkWorld_View* manager;
 };
 struct ControllerObject
 {
@@ -6370,7 +6370,7 @@ struct IdleController
     virtual void slot24();
     virtual void slot25();
     virtual void slot26();
-    virtual void HandleControllerData(This5380d0*);
+    virtual void HandleControllerData(bhkWorld_View*);
     virtual void slot28();
     virtual void slot29();
     virtual void slot2A();
@@ -6681,7 +6681,7 @@ struct C817D0TlsBlock
     int unk2BC;
     int m_2c0;
 };
-extern __declspec(thread) C817D0TlsBlock g_c817d0Tls;
+extern __declspec(thread) C817D0TlsBlock UpdateWorldDataTls;
 struct C817D0Cls
 {
     virtual void vf00();
@@ -6747,46 +6747,46 @@ struct C817D0Cls
 };
 void __cdecl bhkSerializable_LinkObject(int* arStream, unsigned int param_2);
 void __cdecl bhkShape_LinkObject(int* param_1, unsigned int param_2);
-// Fallout: New Vegas — FUN_00c85620
+// Fallout: New Vegas — alignedAlloc
 // __cdecl aligned-allocation helper: requests an over-sized block from the
 // heap object's virtual allocator, aligns the returned pointer up to the
 // requested alignment, and stores a small header immediately below the
 // aligned pointer: {owner, end, offset-to-raw}.
-struct FUN_00c85620_heap
+struct hkMemoryRouter_heap
 {
     virtual void v0();
     virtual void* Allocate(unsigned int uiSize);
 };
-void* __cdecl hkMemoryRouter_alignedAlloc(FUN_00c85620_heap* b, unsigned int nbytes, unsigned int alignment);
-struct FUN_00ba87d0_holder
+void* __cdecl hkMemoryRouter_alignedAlloc(hkMemoryRouter_heap* b, unsigned int nbytes, unsigned int alignment);
+struct BSAnimNotes_holder
 {
     bool BSAnimNotes_IsEqual();
 };
 void __cdecl bhkCharacterProxy_IsEqual();
-struct FUN_00c87a40_ref
+struct bhkWorldObject_ref
 {
     void* unk00;
     void* unk04;
     void* unk08;
 };
-struct FUN_00c87a40_obj
+struct GethkWorld_Class
 {
     void* unk00;
     void* unk04;
-    FUN_00c87a40_ref* unk08;
+    bhkWorldObject_ref* unk08;
 
     void* __thiscall bhkWorldObject_GethkWorld();
 };
-extern void __cdecl FUN_00a5d3a0();
-extern int DAT_010c5b54;
-struct FUN_00c87c30_t
+extern void __cdecl NiObject_Class();
+extern int bhkRefObject_vtable;
+struct Initialize_Class
 {
     int* pVTable;
     int unk04;
     int unk08;
-    FUN_00c87c30_t* UpdateState_00c87c30();
+    Initialize_Class* Initialize();
 };
-struct FUN_00c87c50_cls
+struct SethkObject_Class
 {
     virtual void slot00();
     virtual void slot01();
@@ -6829,7 +6829,7 @@ struct FUN_00c87c50_cls
     NiObject* unk08;
     void bhkRefObject_SethkObject(NiObject* aphkObject);
 };
-extern int DAT_01268160;
+extern int bhkRefObject_ms_RTTI;
 int* __cdecl bhkRefObject_GetRTTI();
 extern __declspec(thread) int DAT_tls_field;
 struct MemoryContextGuard
@@ -6844,41 +6844,41 @@ struct MemoryContextGuard
         DAT_tls_field = previous;
     }
 };
-struct FUN_00c905b0_Class
+struct removeReference_Class_00c905b0
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
-struct FUN_00a5d3d0
+struct NiRefObject_Class_00a5d3d0
 {
-    virtual ~FUN_00a5d3d0();
+    virtual ~NiRefObject_Class_00a5d3d0();
 };
-struct FUN_00c87d20 : FUN_00a5d3d0
+struct bhkRefObject_View : NiRefObject_Class_00a5d3d0
 {
     int m_field04;
-    FUN_00c905b0_Class* m_ref;
-    virtual ~FUN_00c87d20();
+    removeReference_Class_00c905b0* m_ref;
+    virtual ~bhkRefObject_View();
 };
-struct FUN_00c87dc0_class
+struct ScalarDeletingDestructor_Class_00c87dc0
 {
-    void __thiscall FUN_00c87d20();
-    unsigned int __thiscall FUN_00c87dc0(unsigned char param_2);
+    void __thiscall bhkRefObject_View();
+    unsigned int __thiscall ScalarDeletingDestructor(unsigned char param_2);
 };
 extern "C" void __cdecl operator delete(void*, unsigned int);
 void __cdecl DispatchToTarget();
 void __cdecl bhkCollisionObject_RegisterStreamables();
 void bhkNiCollisionObject_IsEqual();
 void bhkCollisionObject_IsEqual();
-extern int DAT_010c5dc0;
-struct FUN_00c88430_t
+extern int hkLimitedHingeConstraintCinfo_vtable;
+struct ConstructLimitedHingeCinfo_Class
 {
     int* m_p0;
     int m_i4;
     int m_i8;
     int m_ic;
     int m_i10;
-    FUN_00c88430_t();
+    ConstructLimitedHingeCinfo_Class();
 };
-extern int DAT_01267b70;
+extern int bhkNiCollisionObject_ms_RTTI;
 struct Flagged_c891
 {
     int unk00;
@@ -6966,9 +6966,9 @@ struct Cls_c891
     int m_08;
     void WeaponObject_UpdateChildRB3D();
 };
-extern void FUN_00c87650();
+extern void bhkSerializable_LoadBinary();
 void bhkConstraint_LoadBinary();
-struct FnvCpu_FUN_00c89720_CpuInterface
+struct bhkCharacterProxy_FnvCpu_FUN_CpuInterface
 {
     virtual void slot00();
     virtual void slot04();
@@ -7123,31 +7123,31 @@ struct DiagSink
     virtual void Report(int, unsigned int, char*, const char*, int);
 };
 extern DiagSink* diagnosticSink;
-struct Alloc8b_c8b090
+struct SetListShape_Alloc8b
 {
     virtual void v0();
     virtual void* AllocateMemoryBlock(int size);
     virtual void ReleaseBlock(void* p, int size);
 };
-struct hkThreadLocals_c8b090
+struct SetListShape_hkThreadLocals
 {
     int value;
 };
 extern __declspec(thread) int g_hkTlsScopeValue;
-struct TlsScope_c8b090
+struct SetListShape_TlsScope
 {
     int m_old;
-    TlsScope_c8b090(int v)
+    SetListShape_TlsScope(int v)
     {
         m_old = g_hkTlsScopeValue;
         g_hkTlsScopeValue = v;
     }
-    ~TlsScope_c8b090()
+    ~SetListShape_TlsScope()
     {
         g_hkTlsScopeValue = m_old;
     }
 };
-struct hkRefObj_c8b090
+struct hkReferencedObject_hkRefObj
 {
     virtual void vf0();
     unsigned short m_usMemSizeAndFlags;
@@ -7156,39 +7156,39 @@ struct hkRefObj_c8b090
     static void* operator new(unsigned int size)
     {
         SpawnedAllocHolder* holder = hkMemoryRouter_getInstance();
-        Alloc8b_c8b090* alloc = (Alloc8b_c8b090*)holder->m_pAllocator;
-        hkRefObj_c8b090* b = (hkRefObj_c8b090*)alloc->AllocateMemoryBlock(static_cast<int>(size));
+        SetListShape_Alloc8b* alloc = (SetListShape_Alloc8b*)holder->m_pAllocator;
+        hkReferencedObject_hkRefObj* b = (hkReferencedObject_hkRefObj*)alloc->AllocateMemoryBlock(static_cast<int>(size));
         b->m_usMemSizeAndFlags = (unsigned short)size;
         return b;
     }
     static void operator delete(void* p, unsigned int size)
     {
         SpawnedAllocHolder* holder = hkMemoryRouter_getInstance();
-        Alloc8b_c8b090* alloc = (Alloc8b_c8b090*)holder->m_pAllocator;
+        SetListShape_Alloc8b* alloc = (SetListShape_Alloc8b*)holder->m_pAllocator;
         alloc->ReleaseBlock(p, static_cast<int>(size));
     }
     void removeReference();
 };
-struct hkShapeContainer_c8b090
+struct SetListShape_hkShapeContainer
 {
     virtual void v0();
     virtual int GetNumChildShapes();
     virtual int GetFirstKey();
     virtual int GetNextShapeKey(int key);
 };
-struct hkShape_c8b090
+struct SetListShape_hkShape
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
 };
-struct hkShapeBase_c8b090 : hkRefObj_c8b090
+struct SetListShape_hkShapeBase : hkReferencedObject_hkRefObj
 {
     int unk08;
     int unk0c;
 };
-struct hkListShape_c8b090 : hkShapeBase_c8b090, hkShapeContainer_c8b090
+struct SetListShape_hkListShape : SetListShape_hkShapeBase, SetListShape_hkShapeContainer
 {
     int unk14;
     int unk18;
@@ -7213,10 +7213,10 @@ struct hkListShape_c8b090 : hkShapeBase_c8b090, hkShapeContainer_c8b090
     int unk64;
     int unk68;
     int unk6c;
-    hkListShape_c8b090(void* shapes, unsigned int count, int policy);
+    SetListShape_hkListShape(void* shapes, unsigned int count, int policy);
     void setChild(int key, int value);
 };
-struct ListInfo_c8b090
+struct SetListShape_ListInfo
 {
     int unk00;
     void* m_shapes;
@@ -7225,7 +7225,7 @@ struct ListInfo_c8b090
     int* m_iSlotIds;
     unsigned int m_uiArrayCount;
 };
-struct bhkListOwner_c8b090
+struct SetListShape_bhkListOwner
 {
     virtual void v00();
     virtual void v01();
@@ -7262,7 +7262,7 @@ struct bhkListOwner_c8b090
     virtual void v20();
     virtual void v21();
     virtual void v22();
-    virtual void SetShape(hkListShape_c8b090* shape);
+    virtual void SetShape(SetListShape_hkListShape* shape);
     virtual void v24();
     virtual void v25();
     virtual void v26();
@@ -7274,8 +7274,8 @@ struct bhkListOwner_c8b090
     virtual void v2c();
     virtual void v2d();
     virtual void v2e();
-    virtual void SetListInfo(ListInfo_c8b090* info);
-    void SetListShape(ListInfo_c8b090* info);
+    virtual void SetListInfo(SetListShape_ListInfo* info);
+    void SetListShape(SetListShape_ListInfo* info);
 };
 struct C8B540Selected;
 class C8B540Wrapper
@@ -7406,7 +7406,7 @@ extern int bhkBlendCollisionObjectAddRotation_ms_RTTI; // src: XBOX_RETAIL_PDB 0
 int __cdecl bhkBlendCollisionObjectAddRotation_GetRTTI();
 void __cdecl bhkBlendCollisionObject_LoadBinary(int, int);
 void __cdecl bhkBlendCollisionObjectAddRotation_LoadBinary(int param_1, int param_2);
-struct FUN_00c819a0_holder
+struct bhkBlendCollisionObject_holder
 {
     static void InitFromFlags();
 };
@@ -7423,12 +7423,12 @@ struct C90160Matrix
     float m10, m11, m12;
     float m20, m21, m22;
 };
-extern const C90160Matrix DAT_011a9448;
+extern const C90160Matrix IDENTITY_011a9448_2;
 class C90160Derived : public BC88760Base
 {
   public:
     C90160Matrix matrix;
-    C90160Derived() : matrix(DAT_011a9448)
+    C90160Derived() : matrix(IDENTITY_011a9448_2)
     {}
     virtual ~C90160Derived();
 
@@ -7438,7 +7438,7 @@ class C90160Derived : public BC88760Base
 void __cdecl nullsub_92();
 void __cdecl nullsub_93();
 int __cdecl retn_0_();
-extern "C" int DAT_01268748;
+extern "C" int g_kDefaultStatisticsObject;
 extern "C" const char* __cdecl hkStatisticsCollectorUtil_hasContents(void** value, void* object);
 extern "C" void __cdecl hkStatisticsCollectorUtil_addClassContentsAll(void* obj, void* cls, void* collector);
 struct FunctionContext
@@ -7446,22 +7446,22 @@ struct FunctionContext
     void __thiscall hkReferencedObject_calcContentStatistics(void* collector, void* cls);
 };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
-extern int DAT_0102e388;
-struct FUN_00c90880_Srv
+extern int hkBaseObject_vtable;
+struct hkBaseObject_Srv
 {
     virtual void m_00();
     virtual void m_04();
     virtual void m_08(void* p, unsigned short w);
 };
-struct FUN_00c90880_Class
+struct hkBaseObject_View
 {
     void* m_00;
     unsigned short m_04;
 
-    void* FUN_00c90880(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-int __stdcall Runtime_ReturnZero_00c90e30(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
-struct FUN_00c92b00_Entry
+int __stdcall addToiImpl(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8);
+struct ApplyEntries_Entry
 {
     int unk00, unk04, unk08, unk0c;
     int unk10, unk14, unk18, unk1c;
@@ -7471,21 +7471,21 @@ struct FUN_00c92b00_Entry
     int value48;
     int value4c;
 };
-struct FUN_00c92b00_Class
+struct hkpWorld
 {
     int unk00, unk04, unk08, unk0c;
     int unk10, unk14, unk18, unk1c;
     int unk20, unk24;
-    FUN_00c92b00_Entry** entries28;
+    ApplyEntries_Entry** entries28;
     int count2c;
     int unk30;
-    FUN_00c92b00_Entry** entries34;
+    ApplyEntries_Entry** entries34;
     int count38;
 
     void hkpWorld_findInitialContactPoints(int entities, int numEntities);
     void ApplyEntries();
 };
-struct FUN_00c9a620_Obj
+struct BLENDKEY_IsEqual_Class
 {
     float unk00;
     float unk04;
@@ -7531,15 +7531,15 @@ class ListNode0AA0
     NiPointer<NiRefObject> m_pReferencedObject;
     ListNode0AA0* m_pkNext;
 };
-struct FUN_00c819f0_stream
+struct bhkBlendCollisionObject_stream
 {
     void* vtable;
     unsigned int m_04;
     unsigned int unk08;
-    unsigned int(__cdecl* m_0c)(FUN_00c819f0_stream* self, void* buffer, unsigned int size, unsigned int* sizes,
+    unsigned int(__cdecl* m_0c)(bhkBlendCollisionObject_stream* self, void* buffer, unsigned int size, unsigned int* sizes,
                                 unsigned int count);
 };
-class FUN_00c819f0_cls
+class bhkCollisionObject_View
 {
   public:
     unsigned int unk00;
@@ -7568,7 +7568,7 @@ struct MeshMemoryScope
 };
 inline void* __cdecl operator new[](unsigned int size)
 {
-    return DAT_011f6238.Allocate(size);
+    return g_memoryManager_011f6238_2.Allocate(size);
 }
 struct FourFloatComponents
 {
@@ -7586,7 +7586,7 @@ struct SourceMesh
     SourceTriangle* unk0c;
     unsigned int unk10;
 };
-void __cdecl FUN_00458620(NiPoint3*, const FourFloatComponents*);
+void __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3*, const FourFloatComponents*);
 void __cdecl bhkUtilFunctions_PrepareDebugGeom(NiTriShape*, unsigned int, unsigned int, unsigned int);
 struct MeshBuilder
 {
@@ -7597,7 +7597,7 @@ struct PropertyKey
 {
     unsigned int first, second;
 };
-extern PropertyKey DAT_011f4280;
+extern PropertyKey NiAVObject_ms_RTTI;
 struct PropertyValue
 {
     int value;
@@ -7709,7 +7709,7 @@ struct ObjectController
     void SetObject(void* aphkObject);
     void bhkRefObject_SethkObject(void* aphkObject);
 };
-struct FUN_00c87a50_t
+struct GethkWorldRw_Class
 {
     void* unk00;
     void* unk04;
@@ -7718,7 +7718,7 @@ struct FUN_00c87a50_t
 };
 struct C87c90HkRef
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 struct Mat364
 {
@@ -7732,12 +7732,12 @@ struct Mat364
     int unk1C;
     int unk20;
 
-    bool _Call_4d9ae0(const Mat364& other) const;
+    bool Equal(const Mat364& other) const;
 };
-extern unsigned char DAT_011f426c;
-extern unsigned char DAT_011f4270;
-extern unsigned char DAT_011f4274;
-struct Target_00c88450
+extern unsigned char ZERO_011f426c;
+extern unsigned char g_fZeroVectorY;
+extern unsigned char g_fZeroVectorZ;
+struct WeaponObject_Target
 {
     int unk00;
     int unk04;
@@ -7755,11 +7755,11 @@ struct Target_00c88450
     Mat364 unk34;
     NiPlane unk58;
 };
-struct Cinfo_00c88450
+struct bhkBlendCollisionObject_Cinfo
 {
     int unk00;
     int unk04;
-    Target_00c88450* unk08;
+    WeaponObject_Target* unk08;
 
     void __thiscall UpdateNodeState(void* arg);
     void __thiscall WeaponObject_UpdateWorldData(void* UpdateData);
@@ -7840,7 +7840,7 @@ struct Owner89730
     void bhkSerializable_CopyMembers(void* pDest, Process89730* arCloneData);
     void bhkConstraint_CopyMembers(void* pDest, Process89730* arCloneData);
 };
-struct FUN_00d53200_class
+struct LoadBinary_Class_00d53200
 {
     virtual void vfn00();
     virtual void vfn04();
@@ -7851,14 +7851,14 @@ struct FUN_00d53200_class
     int unk08;
     void hkConstraintCinfo_LoadBinary(NiStream& arStream);
 };
-extern int DAT_01268194;
+extern int g_ctorCount2_01268194;
 struct ActorBase
 {
     virtual ~ActorBase();
 };
-struct FUN_00c8a720 : ActorBase
+struct bhkBinaryAction : ActorBase
 {
-    virtual ~FUN_00c8a720();
+    virtual ~bhkBinaryAction();
     void bhkSerializable_Kill();
 };
 class C8AAResult
@@ -7908,14 +7908,14 @@ class C8AAHost
     int GetResultValue(char c);
 };
 extern "C" void _ReadWriteBarrier(void);
-struct FUN_00c8aa80_cls : BaseThunk
+struct RegisterStreamables_Class_00c8aa80 : BaseThunk
 {
     int unk00;
     int unk04;
     Mid* m_08;
     void bhkBinaryAction_RegisterStreamables(NiStream* arStream);
 };
-extern unsigned int DAT_010c6234;
+extern unsigned int bhkBlendCollisionObjectAddRotation_vtable;
 struct Ffd0base
 {
     void Initialize();
@@ -7924,7 +7924,7 @@ struct Arr9
 {
     int v[9];
 };
-struct FUN_00c8ffd0
+struct bhkBlendCollisionObjectAddRotation
 {
     void* m_vtbl;
     int unk04;
@@ -7938,9 +7938,9 @@ struct FUN_00c8ffd0
     int unk24;
     int unk28;
     Arr9 tab;
-    FUN_00c8ffd0();
+    bhkBlendCollisionObjectAddRotation();
 };
-void Object_DoNothing_00c910c0();
+void DoNothingEmptyStub();
 bool Object_ReturnTrue();
 struct OperationPacket
 {
@@ -8032,13 +8032,13 @@ struct C99F10Base
     {}
     int unk04;
 };
-struct FUN_00c99f10 : C99F10Base
+struct hkDebugDisplay : C99F10Base
 {
     C99F10Array m_kArray;
     void* m_pUserData;
-    virtual ~FUN_00c99f10() throw();
+    virtual ~hkDebugDisplay() throw();
 };
-struct FUN_00c9a520_shell
+struct bhkEntityListener_View
 {
     virtual void v0();
     virtual void v1();
@@ -8076,7 +8076,7 @@ struct DispatchContainer
 };
 typedef void*(__thiscall* GetTarget)(DispatchObject*);
 int __cdecl bhkUtilFunctions_GetMaterialValue(DispatchContainer* arBody);
-// FUN_00c80090: cdecl, one pointer arg; probes nested object chain.
+// HasActiveRB: cdecl, one pointer arg; probes nested object chain.
 class ProbeX;
 class ProbeY;
 class ProbeZ;
@@ -8084,7 +8084,7 @@ class ProbeE;
 class ProbeD;
 class ProbeC;
 class ProbeObj;
-extern int DAT_012681c0;
+extern int g_kPSRTTI_RigidBody_012681c0;
 ProbeE* __cdecl GetExtraDataChecked(ProbeObj* apObject);
 struct PackedPropertyByte
 {
@@ -8099,12 +8099,12 @@ struct PackedPropertyByte
 class ProbeZ
 {
   public:
-    PackedPropertyByte isActive_00c9bff0() const;
+    PackedPropertyByte bhkRigidBody_IsActive() const;
 };
 class ProbeX
 {
   public:
-    ProbeY* FUN_00653290(const void* type);
+    ProbeY* GetbhkBlendCollisionObject(const void* type);
 };
 class ProbeY
 {
@@ -8229,9 +8229,9 @@ static inline bool CheckBody(ProbeD* body, ProbeObj*& obj)
     ProbeX* object = body->m_10;
     if (object)
     {
-        ProbeY* rigid = object->FUN_00653290(&DAT_012681c0);
+        ProbeY* rigid = object->GetbhkBlendCollisionObject(&g_kPSRTTI_RigidBody_012681c0);
         if (rigid && rigid->m_08)
-            return rigid->m_08->isActive_00c9bff0() != 0;
+            return rigid->m_08->bhkRigidBody_IsActive() != 0;
     }
     return false;
 }
@@ -8302,7 +8302,7 @@ struct WalkNode_c804
     unsigned short m_a6;
 };
 void bhkUtilFunctions_SetLayer(WalkNode_c804* apObject, unsigned int aeLayer);
-extern unsigned int DAT_012043f8;
+extern unsigned int ms_kRTTI_012043f8_2;
 struct WorkNode_cls
 {
     virtual void v00();
@@ -8365,22 +8365,22 @@ struct WorkStack_cls
     void __thiscall BSSimpleArray_bhkUtilFunctions_AVLevel_1024_Insert(int aiIndex, NodeDepth* aValue);
 };
 NiObject* __cdecl bhkUtilFunctions_FindCollisionObjectBFSRec(WorkNode_cls* apObject, WorkStack_cls* apQueue, unsigned int auiMaxLevel, unsigned int auiCurLevel);
-// FUN_00c81890 (unit_a1df186ed60f.cpp) - 95B, /MT /O2 /GS /EHsc /Gy
+// ForceUpdateWorldData (unit_a1df186ed60f.cpp) - 95B, /MT /O2 /GS /EHsc /Gy
 // v4: extern __declspec(thread) int DAT_tls_0x2c0 (probe-exact a1+64 8b 0d+8b 14 81+8b 82 c0020000);
 //     uchar bitfield f6/f0 (probe-exact mov cl/shr/test forms); m_bits word AND per v3 match
 extern __declspec(thread) int DAT_tls_0x2c0;
 // TLS slot +0x2C0 (module index 0x126fd98)
-struct FUN_00c65b00_holder
+struct bhkCollisionObject_holder
 {
     int __thiscall bhkCollisionObject_NitohkTransform();
 };
-struct FUN_00a68bf0_holder
+struct NiAVObject_holder
 {
-    int __thiscall FUN_00a68bf0();
+    int __thiscall NiAVObject_UpdateWorldLoc();
 };
 // ?UpdateWorldLoc@NiAVObject@@QAEXXZ
-typedef int(__thiscall* FN_00c81890_VT)(void*);
-union U_00c81890
+typedef int(__thiscall* FN_ForceUpdateWorldData_VT)(void*);
+union bhkBlendCollisionObject_U
 {
     unsigned short m_bits;  // +0xC word member
     struct
@@ -8437,7 +8437,7 @@ struct E_T
     virtual int va4();
     void* m_p4;
     void* m_p8;
-    U_00c81890 u_c;
+    bhkBlendCollisionObject_U u_c;
 
     bool GetBit(int n) const
     {
@@ -8588,7 +8588,7 @@ struct A50Cls
     int m_20;
     void __thiscall bhkBlendCollisionObject_SynchronizeMotionType();
 };
-struct FUN_00c84d00_obj
+struct LoadBinary_Class_00c84d00_2
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -8714,7 +8714,7 @@ struct FUN_00c84d00_obj
     unsigned char unk1E4;
     unsigned char m_1e5;
 };
-struct FUN_00c84d00_cls
+struct LoadBinary_Class_00c84d00
 {
     virtual void v00();
     virtual void v01();
@@ -8761,9 +8761,9 @@ struct FUN_00c84d00_cls
     virtual void v2A();
     virtual void v2B();
     virtual void v2C();
-    virtual int* vGet(FUN_00c84d00_obj** pp);
-    void FUN_00c87650(FUN_00c84d00_obj* arStream);
-    void bhkShape_LoadBinary(FUN_00c84d00_obj* arStream);
+    virtual int* vGet(LoadBinary_Class_00c84d00_2** pp);
+    void bhkSerializable_LoadBinary(LoadBinary_Class_00c84d00_2* arStream);
+    void bhkShape_LoadBinary(LoadBinary_Class_00c84d00_2* arStream);
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
@@ -8816,43 +8816,43 @@ class Obj
     virtual void* v28();
     unsigned int unk04;
     Obj* m_08;
-    void bhkWorld_Add_00c6b0a0(Obj* p);
+    void bhkWorld_Add(Obj* p);
     bool bhkWorldObject_Add(Obj* apWorld);
 };
-extern int DAT_012682e8;
-extern int DAT_012682dc;
-struct FUN_00a63430_class
+extern int g_kAabbShapeRTTI_1_012682e8;
+extern int g_kAabbShapeRTTI_0_012682dc;
+struct GetLoadedObject_Class
 {
-    void* FUN_00a63430();
+    void* GetLoadedObject_00a63430();
 };
-struct FUN_00653290_class
+struct GetbhkBlendCollisionObject_Class_00653290
 {
-    int FUN_00653290(int* arg);
+    int GetbhkBlendCollisionObject(int* arg);
 };
-struct FUN_00cca4e0
+struct bhkMoppBvTreeShape_View
 {
     void* m_00;
     void* m_04;
     void* m_08;
     int m_0c;
     int m_10;
-    FUN_00cca4e0(void* value);
+    bhkMoppBvTreeShape_View(void* value);
     static void* operator new(unsigned int bytes)
     {
         return Object_DispatchCommandFour(bytes);
     }
 };
-struct FUN_00c87670_class
+struct LinkObject_Class_00c87670_2
 {
     void bhkSerializable_LinkObject(unsigned int arStream);
 };
-struct S00c859e0_holder
+struct bhkWorldObject_holder
 {
     void* m_00;
     void* m_04;
 };
-typedef S00c859e0_holder*(__thiscall* S00c859e0_slot45)(void*, unsigned int*);
-struct S00c859e0_cls
+typedef bhkWorldObject_holder*(__thiscall* LinkObject_slot45)(void*, unsigned int*);
+struct LinkObject_Class
 {
     void bhkWorldObject_LinkObject(unsigned int arStream);
 };
@@ -8877,11 +8877,11 @@ class PoolOwnerBase_c877
     int unk04;
     int unk08;
 };
-class FUN_00c877b0 : public PoolOwnerBase_c877
+class bhkSerializable_View : public PoolOwnerBase_c877
 {
   public:
     virtual void v00();
-    ~FUN_00c877b0();
+    ~bhkSerializable_View();
     void* m_pvBlock;
 };
 struct C89AC0_Owner;
@@ -8890,8 +8890,8 @@ struct C89AC0_Child
     int unk00;
     int unk04;
     C89AC0_Owner* m_pSharedOwner;
-    void FUN_00c905b0();
-    void FUN_00c90510();
+    void hkReferencedObject_removeReference();
+    void hkReferencedObject_addReference();
 };
 struct C89AC0_Owner
 {
@@ -9276,22 +9276,22 @@ struct Base674
     }
     static void operator delete(void* memory);
 };
-struct FUN_00cf4190_class : Base674
+struct bhkPositionConstraintMotor : Base674
 {
     int unk08, unk0C, unk10, unk14, unk18, unk1C, unk20;
-    FUN_00cf4190_class();
+    bhkPositionConstraintMotor();
     void bhkPositionConstraintMotor_LoadBinary(Stream674*);
 };
-struct FUN_00cf43b0_class : Base674
+struct bhkVelocityConstraintMotor : Base674
 {
     int unk08, unk0C, unk10, unk14, unk18, unk1C;
-    FUN_00cf43b0_class();
+    bhkVelocityConstraintMotor();
     void bhkVelocityConstraintMotor_LoadBinary(Stream674*);
 };
-struct FUN_00cf45d0_class : Base674
+struct ConstructSpringDamperMotor_Class : Base674
 {
     int unk08, unk0C, unk10, unk14, unk18;
-    FUN_00cf45d0_class();
+    ConstructSpringDamperMotor_Class();
     void SaveToArchive(Stream674*);
 };
 void* __stdcall hkConstraintCinfo_LoadMotor(Stream674* stream);
@@ -9632,7 +9632,7 @@ struct TypeInfoLocal
     const char* name;
     TypeInfoLocal* base;
 };
-extern TypeInfoLocal g_012682e8, g_012682dc, g_012686a0, bhkBoxShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268264 (old: g_01268264/g_aabbPhantomRttiName/ms_kRTTI)
+extern TypeInfoLocal g_kAabbShapeRTTI_1, g_kAabbShapeRTTI_0, g_pcCCE110Name_012686a0, bhkBoxShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268264 (old: g_01268264/g_aabbPhantomRttiName/ms_kRTTI)
 struct ShapeLocal
 {
     virtual void v0();
@@ -9640,7 +9640,7 @@ struct ShapeLocal
     virtual TypeInfoLocal* GetType();
     int reference;
     ShapeLocal* object;
-    ShapeLocal* FUN_00653290(const TypeInfoLocal*);
+    ShapeLocal* GetbhkBlendCollisionObject(const TypeInfoLocal*);
     bool IsType(const TypeInfoLocal* type)
     {
         const TypeInfoLocal* current = GetType();
@@ -9794,8 +9794,8 @@ struct LoadStreamLocal
     int unkd8;
     int unkdc;
     char filename;
-    unsigned int FUN_00a63460();
-    ShapeLocal* FUN_00a63430();
+    unsigned int GetLinkID();
+    ShapeLocal* GetLoadedObject_00a63430();
 };
 struct ListLocal
 {
@@ -9853,42 +9853,42 @@ struct LoaderLocal
     void bhkShape_LinkObject(LoadStreamLocal*);
     void LoadShapes(LoadStreamLocal*);
 };
-class S00c8bf40_Flags
+class bhkShape_Flags
 {
   public:
-    bool bhkShape_IsEqual(const S00c8bf40_Flags* apObject) const;
-    bool bhkBvTreeShape_IsEqual(const S00c8bf40_Flags* apObject) const;
+    bool bhkShape_IsEqual(const bhkShape_Flags* apObject) const;
+    bool bhkBvTreeShape_IsEqual(const bhkShape_Flags* apObject) const;
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-struct FUN_00c6c290
+struct DestroyNiCollisionObject_Class
 {
     void bhkNiCollisionObject_SetWorldObject(int);
 };
-struct S00c90090_Obj
+struct bhkBlendCollisionObjectAddRotation_View
 {
-    virtual void S00c90090_v0();
-    virtual void S00c90090_v1();
+    virtual void CopyFrom_v0();
+    virtual void CopyFrom_v1();
     int m_ref;
 };
-struct S00c90090_Ptr
+struct bhkBlendCollisionObjectAddRotation_Ptr
 {
-    S00c90090_Obj* p;
-    S00c90090_Ptr(S00c90090_Obj* q) : p(q)
+    bhkBlendCollisionObjectAddRotation_View* p;
+    bhkBlendCollisionObjectAddRotation_Ptr(bhkBlendCollisionObjectAddRotation_View* q) : p(q)
     {
         if (p)
             InterlockedIncrement((long volatile*)&p->m_ref);
     }
-    ~S00c90090_Ptr()
+    ~bhkBlendCollisionObjectAddRotation_Ptr()
     {
         if (p)
         {
             if (!InterlockedDecrement((long volatile*)&p->m_ref))
-                p->S00c90090_v1();
+                p->CopyFrom_v1();
         }
     }
 };
-struct S00c90090_Self
+struct CopyFrom_Class
 {
     virtual void vf00();
     virtual void vf04();
@@ -9929,7 +9929,7 @@ struct S00c90090_Self
     int m_p4;
     int m_p8;
     int m_pc;
-    S00c90090_Obj* m_p10;
+    bhkBlendCollisionObjectAddRotation_View* m_p10;
     int m_p14;
     float m_f18;
     float m_f1c;
@@ -9951,20 +9951,20 @@ struct S00c90090_Self
     {
         m_f18 = f;
     }
-    void bhkBlendCollisionObjectAddRotation_CopyFrom(S00c90090_Self* apBlendObj);
+    void bhkBlendCollisionObjectAddRotation_CopyFrom(CopyFrom_Class* apBlendObj);
 };
 // 0x00c90240 reports AdditionalRotation after blend fields at 0x18/0x1c, unlike bhkTransformShape, whose bhkShape base ends at 0x14.
-struct BlendAdditionalRotationViewer : FUN_00c825b0_cls
+struct BlendAdditionalRotationViewer : AddViewerStrings_Class
 {
     int unk28;
     NiMatrix3 m_kAdditionalRotation;
 
     void bhkBlendCollisionObjectAddRotation_AddViewerStrings(ViewerStrings* apStrings);
 };
-extern const float DAT_01017870;
-extern const float DAT_010177e8;
-extern const float DAT_01018180;
-extern const float DAT_01056528;
+extern const float kFloat_0p3_01017870;
+extern const float kFloat_0p9_010177e8;
+extern const float kFloat_0p6_01018180;
+extern const float kFloat_1p1_01056528;
 struct MotionSettings
 {
     int unk00;
@@ -10006,15 +10006,15 @@ struct SpawnedAllocHolder;
 SpawnedAllocHolder* __cdecl hkMemoryRouter_getInstance();
 extern "C" void __cdecl enumerateAllPhantomsInWorld(void*);
 extern "C" void __cdecl enumerateAllActionsInWorld(void*, void*);
-extern "C" double clobber_c929e0(double);
-struct FUN_00c929e0_Alloc
+extern "C" double getWorldAsOneSystem(double);
+struct hkpWorld_Alloc
 {
     virtual void vf00();
     virtual void* vf04(unsigned int size);
 };
-struct FUN_00d065e0_class
+struct hkpPhysicsSystem
 {
-    void* FUN_00d065e0();
+    void* hkpPhysicsSystem_View();
 };
 // src: HAVOK_LIB 0x00c927c0
 static __declspec(noinline) void enumerateAllEntitiesInWorld(void* p, void* sys)
@@ -10025,7 +10025,7 @@ static __declspec(noinline) void enumerateAllEntitiesInWorld(void* p, void* sys)
         sink = 1;
     if (sys)
         sink = 2;
-    clobber_c929e0(1.0);
+    getWorldAsOneSystem(1.0);
     sink += s[0];
     if (p)
         sink = 3;
@@ -10039,13 +10039,13 @@ static __declspec(noinline) void enumerateAllConstraintsInWorld(void* a, void* s
     volatile int sink = 0;
     if (a)
         sink = 1;
-    clobber_c929e0(2.0);
+    getWorldAsOneSystem(2.0);
     if (a)
         sink = 2;
     if (sys)
         sink = 3;
 }
-class FUN_00c929e0_ThisClass
+class hkpWorld_ThisClass
 {
   public:
     void* hkpWorld_getWorldAsOneSystem();
@@ -10122,8 +10122,8 @@ struct OwnerC9Body
     ListC9 list;
     void bhkEntityListener_AddEntity(RefObjectC9* apEntity);
 };
-extern const float DAT_01012054;
-extern const double DAT_01017a40;
+extern const float kFloat_m1_01012054;
+extern const double g_d100_01017a40;
 struct C9A6E0Entry
 {
     float fA;
@@ -10178,20 +10178,20 @@ struct KeyPairInterpolator
     unsigned int count;
     bool bhkBlendController_CalculateGain(float afTime, float& arGain, float& arVelGain);
 };
-extern __declspec(thread) int DAT_012722b4;
+extern __declspec(thread) int g_tlsMemContext_012722b4;
 struct TlsGuardS00c9_t
 {
     int m_saved;
 
     TlsGuardS00c9_t()
     {
-        m_saved = DAT_012722b4;
-        DAT_012722b4 = 0x10;
+        m_saved = g_tlsMemContext_012722b4;
+        g_tlsMemContext_012722b4 = 0x10;
     }
 
     ~TlsGuardS00c9_t()
     {
-        DAT_012722b4 = m_saved;
+        g_tlsMemContext_012722b4 = m_saved;
     }
 };
 struct HeldSub_t
@@ -10199,7 +10199,7 @@ struct HeldSub_t
     void* NiObjectNET_GetController(const void* key);
     void NiObjectNET_RemoveController(void* pkControl);
 };
-struct S00c9ade0_Obj
+struct bhkBlendController_View
 {
     int unk00;
     int unk04;
@@ -10219,28 +10219,29 @@ struct S00c9ade0_Obj
 
     bool bhkBlendController_ClearForceController();
 };
-extern int DAT_012683f4;
-void __cdecl Object_ComputeValue_00c9e3e0(void);
+extern int bhkForceController_ms_RTTI_012683f4;
+void __cdecl DoNothingCdeclStub(void);
 #include <stdlib.h>
-struct C00624070
+struct CFilter
 {
     unsigned int value;
     __declspec(noinline) bool CFilter_QBipLayer();
 };
 extern unsigned __int64 selected_target_masks[];
-extern unsigned int DAT_01268078[];
+extern unsigned int g_auiLayerCollisionMatrix[];
 __forceinline bool Mask135(unsigned int a, unsigned int b)
 {
-    return (DAT_01268078[(a >> 8) & 31] & (1 << ((b >> 8) & 31))) != 0;
+    return (g_auiLayerCollisionMatrix[(a >> 8) & 31] & (1 << ((b >> 8) & 31))) != 0;
 }
 bool bhkCollisionFilter_IsCollisionEnabled(unsigned int aInfoA, unsigned int aInfoB);
 // src: XBOX_PDB 0x00624070
-__declspec(noinline) bool C00624070::CFilter_QBipLayer()
+__declspec(noinline) bool CFilter::CFilter_QBipLayer()
 {
     unsigned int layer = value & 127;
     return layer == 8 || layer == 29;
 }
 // @fnv 0x00c85d20
+// src: XBOX_DEBUG_PDB 0x00c85d20
 // pdb: bhkWorldObject::EnableCollision | bhkWorldObject.obj | debug, upstream name already matches, high
 // pdb params: abTF
 // pdb locals: ifilter
@@ -10284,36 +10285,36 @@ void C::bhkWorldObject_EnableCollision(char abTF)
     ((Fn*)vt)[49](this);
 }
 extern "C" unsigned long __readfsdword(unsigned long);
-extern volatile unsigned long DAT_0126fd98;
-struct MemoryCategoryScope_00c89dd0
+extern volatile unsigned long g_uiTlsIndex;
+struct bhkConstraint_MemoryCategoryScope
 {
     int previous;
-    MemoryCategoryScope_00c89dd0(int* block) : previous(block[0x2b4 / 4])
+    bhkConstraint_MemoryCategoryScope(int* block) : previous(block[0x2b4 / 4])
     {
         block[0x2b4 / 4] = 16;
     }
-    ~MemoryCategoryScope_00c89dd0()
+    ~bhkConstraint_MemoryCategoryScope()
     {
         previous = 0;
     }
 };
-struct PendingAllocation_00c89dd0
+struct bhkConstraint_PendingAllocation
 {
     void* pointer;
-    PendingAllocation_00c89dd0(void* value) : pointer(value)
+    bhkConstraint_PendingAllocation(void* value) : pointer(value)
     {}
-    ~PendingAllocation_00c89dd0()
+    ~bhkConstraint_PendingAllocation()
     {
         pointer = 0;
     }
 };
-struct Allocator_00c89dd0
+struct bhkConstraint_Allocator
 {
     virtual void reserved();
     virtual void* allocate(unsigned int bytes);
 };
 SpawnedAllocHolder* hkMemoryRouter_getInstance();
-struct CloneData_00c89dd0
+struct bhkConstraint_CloneData
 {
     int unknown00;
     void* first;
@@ -10321,15 +10322,15 @@ struct CloneData_00c89dd0
     void* third;
     void* fourth;
 };
-struct Instance_00c89dd0
+struct hkpConstraintInstance_Instance
 {
-    Instance_00c89dd0* FUN_00cf3ea0(void* first, void* second, void* third, void* fourth);
+    hkpConstraintInstance_Instance* hkpConstraintInstance_View(void* first, void* second, void* third, void* fourth);
 };
-struct RefCounted_00c89dd0
+struct hkReferencedObject_RefCounted
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
-struct Dispatch_00c89dd0
+struct bhkConstraint_Dispatch
 {
     virtual void reserved00();
     virtual void reserved01();
@@ -10366,7 +10367,7 @@ struct Dispatch_00c89dd0
     virtual void reserved32();
     virtual void reserved33();
     virtual void reserved34();
-    virtual void attach(Instance_00c89dd0*);
+    virtual void attach(hkpConstraintInstance_Instance*);
     virtual void reserved36();
     virtual void reserved37();
     virtual void reserved38();
@@ -10382,7 +10383,7 @@ struct Dispatch_00c89dd0
     void SpawnAndAttach(int arInfo);
 };
 #include <string.h>
-struct FUN_00c90030_Matrix
+struct bhkBlendCollisionObjectAddRotation_Matrix
 {
     int unk00;
     int unk04;
@@ -10394,15 +10395,15 @@ struct FUN_00c90030_Matrix
     int unk1C;
     int unk20;
 };
-struct FUN_00c90030_Transform
+struct bhkBlendCollisionObjectAddRotation_Transform
 {
-    void* __thiscall FUN_0043f8d0(void* a, void* b, void* c, void* d);
+    void* __thiscall Multiply_0043f8d0(void* a, void* b, void* c, void* d);
 };
-struct FUN_00c90030_Result
+struct bhkBlendCollisionObjectAddRotation_Result
 {
-    void* __thiscall FUN_0043f8d0();
+    void* __thiscall Multiply_0043f8d0();
 };
-struct FUN_00c90030_Outer
+struct bhkBlendCollisionObjectAddRotation_Outer
 {
     int unk00;
     int unk04;
@@ -10430,9 +10431,9 @@ struct FUN_00c90030_Outer
     int unk5C;
     int unk60;
     int unk64;
-    FUN_00c90030_Transform unk68;
+    bhkBlendCollisionObjectAddRotation_Transform unk68;
 };
-struct FUN_00c90030_Source
+struct NiAVObject_Source
 {
     int unk00;
     int unk04;
@@ -10471,13 +10472,13 @@ struct FUN_00c90030_Source
     int unk88;
     int unk8C;
 
-    void __thiscall FUN_00a68bf0();
+    void __thiscall NiAVObject_UpdateWorldLoc();
 };
-struct FUN_00c90030_holder
+struct UpdateWorldData_holder
 {
     void* unk00;
     void* unk04;
-    FUN_00c90030_Source* unk08;
+    NiAVObject_Source* unk08;
     void* unk0C;
     int unk10;
     void* unk14;
@@ -10486,14 +10487,14 @@ struct FUN_00c90030_holder
     void* unk20;
     void* unk24;
     void* unk28;
-    FUN_00c90030_Matrix unk2C;
+    bhkBlendCollisionObjectAddRotation_Matrix unk2C;
 
     void __thiscall UpdateNodeState(int value);
     void __thiscall bhkBlendCollisionObjectAddRotation_UpdateWorldData(int UpdateData);
 };
 // Vtable 0x010c6b0c identifies NiTLargePrimitiveArray<BLENDKEY>.
 struct BLENDKEY;
-extern char DAT_010c6b0c[];
+extern char NiTLargePrimitiveArray_UBLENDKEY_vtable[];
 void* __cdecl NiMalloc(unsigned int size);
 struct BaseC9
 {
@@ -10502,7 +10503,7 @@ struct BaseC9
     BaseC9();
     ~BaseC9();
 };
-struct FUN_00c9aeb0 : BaseC9
+struct bhkBlendController : BaseC9
 {
     int unk34;
     NiTLargePrimitiveArray<BLENDKEY> m_kArray;
@@ -10511,13 +10512,13 @@ struct FUN_00c9aeb0 : BaseC9
     int unk58;
 
     virtual void v00();
-    FUN_00c9aeb0();
+    bhkBlendController();
 };
-extern int DAT_011f4428;
-struct S00c81c50_Obj;
-struct S00c81c50_Arr
+extern int xNodeRTTI;
+struct bhkBlendCollisionObject_View;
+struct bhkBlendCollisionObject_Arr
 {
-    S00c81c50_Obj** data;
+    bhkBlendCollisionObject_View** data;
     unsigned short cap;
     unsigned short size;
     unsigned short esize;
@@ -10526,24 +10527,24 @@ struct S00c81c50_Arr
     {
         return size;
     }
-    S00c81c50_Obj* GetAt(unsigned int i) const
+    bhkBlendCollisionObject_View* GetAt(unsigned int i) const
     {
         return data[i];
     }
 };
-struct S00c81c50_Obj
+struct bhkBlendCollisionObject_View
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual S00c81c50_Obj* IsSceneNode();
+    virtual bhkBlendCollisionObject_View* IsSceneNode();
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
     int unk14;
     int unk18;
-    S00c81c50_Obj* collision;
+    bhkBlendCollisionObject_View* collision;
     int unk20;
     int unk24;
     int unk28;
@@ -10576,41 +10577,41 @@ struct S00c81c50_Obj
     int unk94;
     int unk98;
     int unk9c;
-    S00c81c50_Arr children;
+    bhkBlendCollisionObject_Arr children;
 
-    S00c81c50_Obj* FUN_00653290(int* rtti);
+    bhkBlendCollisionObject_View* GetbhkBlendCollisionObject(int* rtti);
 
-    __forceinline S00c81c50_Obj* GetCollision()
+    __forceinline bhkBlendCollisionObject_View* GetCollision()
     {
-        S00c81c50_Obj* c = collision;
+        bhkBlendCollisionObject_View* c = collision;
         if (!c)
             return 0;
-        return c->FUN_00653290(&DAT_01267e64);
+        return c->GetbhkBlendCollisionObject(&g_kBlendCollisionRTTI9C_01267e64);
     }
-    __forceinline S00c81c50_Obj* FirstNode()
+    __forceinline bhkBlendCollisionObject_View* FirstNode()
     {
-        S00c81c50_Obj* c = children.size > 0 ? children.data[0] : 0;
+        bhkBlendCollisionObject_View* c = children.size > 0 ? children.data[0] : 0;
         if (!c)
             return 0;
-        return c->FUN_00653290(&DAT_011f4428);
+        return c->GetbhkBlendCollisionObject(&xNodeRTTI);
     }
 };
-struct S00c81c50_Ptr
+struct bhkBlendCollisionObject_Ptr
 {
-    S00c81c50_Obj* m_p;
-    S00c81c50_Ptr(S00c81c50_Obj* p) : m_p(p)
+    bhkBlendCollisionObject_View* m_p;
+    bhkBlendCollisionObject_Ptr(bhkBlendCollisionObject_View* p) : m_p(p)
     {}
-    S00c81c50_Ptr& operator=(S00c81c50_Obj* p)
+    bhkBlendCollisionObject_Ptr& operator=(bhkBlendCollisionObject_View* p)
     {
         m_p = p;
         return *this;
     }
-    operator S00c81c50_Obj*() const
+    operator bhkBlendCollisionObject_View*() const
     {
         return m_p;
     }
 };
-void* __cdecl bhkBlendCollisionObject_GetFirstCollisionObject(S00c81c50_Obj* apBip);
+void* __cdecl bhkBlendCollisionObject_GetFirstCollisionObject(bhkBlendCollisionObject_View* apBip);
 struct C8AB30_Sub
 {
     virtual void v00(), v04(), v08(), v0c(), v10(), v14(), v18(), v1c();
@@ -10653,7 +10654,7 @@ struct C8AB30_Cls
     bool bhkAction_Add(int apWorld);
     bool bhkBinaryAction_Add(int apWorld);
 };
-extern float DAT_010c7948[];
+extern float g_afByteToFloatTable[];
 struct Z577
 {
     unsigned char index;
@@ -10670,7 +10671,7 @@ struct A577
     unsigned char unk00[0x19d];
     unsigned char unk19d;
 };
-struct S_00c8cd20_object
+struct GetFloatValue_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10679,24 +10680,24 @@ struct S_00c8cd20_object
     float __thiscall GetFloatValue();
 };
 extern __declspec(thread) int g_tlsMemContext;
-struct S00c89ec0_Scope
+struct bhkConstraint_Scope
 {
     int saved;
-    S00c89ec0_Scope()
+    bhkConstraint_Scope()
     {
         saved = g_tlsMemContext;
         g_tlsMemContext = 0x10;
     }
-    ~S00c89ec0_Scope()
+    ~bhkConstraint_Scope()
     {
         g_tlsMemContext = saved;
     }
 };
-struct S00c89ec0_Res
+struct bhkConstraint_Res
 {
-    bool bhkWorld_Remove_00c68d50(int key);
+    bool UpdateEntity_00c68d50(int key);
 };
-struct S00c89ec0_Owner
+struct bhkConstraint_Owner
 {
     int unk00;
     int unk004;
@@ -10910,13 +10911,13 @@ struct S00c89ec0_Owner
     int unk344;
     int unk348;
     int unk34c;
-    S00c89ec0_Res* unk350;
-    S00c89ec0_Res* GetRes()
+    bhkConstraint_Res* unk350;
+    bhkConstraint_Res* GetRes()
     {
         return unk350;
     }
 };
-struct S00c89ec0_cls
+struct bhkConstraint_View
 {
     virtual void v00();
     virtual void v04();
@@ -10955,7 +10956,7 @@ struct S00c89ec0_cls
     virtual void v88();
     virtual void v8c();
     virtual void v90();
-    virtual S00c89ec0_Owner* getOwner();
+    virtual bhkConstraint_Owner* getOwner();
     virtual void v98();
     virtual void v9c();
     virtual void va0();
@@ -10971,7 +10972,7 @@ struct S00c89ec0_cls
     virtual void vc8();
     virtual void vcc();
     virtual void vd0();
-    virtual void process(S00c89ec0_Res* r, int flag);
+    virtual void process(bhkConstraint_Res* r, int flag);
     int unk04;
     int unk08;
     bool bhkConstraint_Remove();
@@ -11119,7 +11120,7 @@ class ScaleOwner
 };
 
 // @fnv 0x00c8cdf0
-// src: XBOX_PDB 0x00c8cdf0
+// src: XBOX_DEBUG_PDB 0x00c8cdf0
 // pdb: bhkRigidBodyCinfo::Scale | bhkRigidBody.obj | debug, upstream name already matches, high
 // pdb params: afScale
 // pdb locals: fscaleCubed, inertiaTensor, r, c

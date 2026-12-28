@@ -3,13 +3,13 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 
 
-struct DAT_010c53b4_t
+struct BSSimpleArray_UAVLevel_bhkUtilFunctions_vtable_Class
 {
     void* vtable;
     void*(__thiscall* Alloc)(void*, unsigned int);
     void(__thiscall* Free)(void*, void*);
 };
-extern DAT_010c53b4_t DAT_010c53b4;
+extern BSSimpleArray_UAVLevel_bhkUtilFunctions_vtable_Class BSSimpleArray_UAVLevel_bhkUtilFunctions_vtable;
 
 int __cdecl bhkUtilFunctions_FindCollisionObjectBFSRec(void*, void*, void*, int);
 
@@ -22,26 +22,26 @@ struct LocalObj
 
     LocalObj()
     {
-        vptr = &DAT_010c53b4;
+        vptr = &BSSimpleArray_UAVLevel_bhkUtilFunctions_vtable;
         data = 0;
         size = 0;
         capacity = 0;
-        data = DAT_010c53b4.Alloc(this, 0x20);
+        data = BSSimpleArray_UAVLevel_bhkUtilFunctions_vtable.Alloc(this, 0x20);
         capacity = 0x20;
     }
 
     ~LocalObj()
     {
-        vptr = &DAT_010c53b4;
+        vptr = &BSSimpleArray_UAVLevel_bhkUtilFunctions_vtable;
         if (data)
         {
-            DAT_010c53b4.Free(this, data);
+            BSSimpleArray_UAVLevel_bhkUtilFunctions_vtable.Free(this, data);
         }
     }
 };
 
 // @fnv 0x00c812d0
-// src: COMMUNITY 0x00c812d0
+// src: XBOX_RETAIL_PDB 0x00c812d0
 // pdb: bhkUtilFunctions::FindCollisionObjectBFS | bhkUtilFunctions.obj | retail, upstream name already matches, high
 // pdb params: apObject, auiMaxLevel
 // pdb locals: bfsQueueA
@@ -82,10 +82,10 @@ static inline unsigned int C6A350IsEnabled(NiAVObject* pkObject)
 typedef void (*CollisionObjectCountCallback)(NiCollisionObject*, CollisionObjectCountContext*);
 void bhkWorld_DoObjectRec(NiAVObject* apObject, CollisionObjectCountContext* arData,
                   CollisionObjectCountCallback apFunc);
-extern CollisionObjectCountCallback DAT_011afe9c;
+extern CollisionObjectCountCallback g_pfnSetMotionObjectCallback;
 
 // @fnv 0x00c6a350
-// src: XBOX_PDB 0x00c6a350
+// src: XBOX_RETAIL_PDB 0x00c6a350
 // pdb: bhkWorld::SetMotion | bhkWorld.obj | retail, upstream name already matches, high
 // pdb params: apObject, aeType, abRecurse, abForce, abAllowActivate
 // pdb locals: bres, recData
@@ -101,8 +101,8 @@ bool bhkWorld_SetMotion(NiAVObject* apObject, int aeType, bool abRecurse, bool a
         kContext.uiTraversalFlags = 5;
         kContext.iValue = aeType;
         kContext.iOption = abAllowActivate;
-        if (DAT_011afe9c)
-            bhkWorld_DoObjectRec(apObject, &kContext, DAT_011afe9c);
+        if (g_pfnSetMotionObjectCallback)
+            bhkWorld_DoObjectRec(apObject, &kContext, g_pfnSetMotionObjectCallback);
     }
     return bResult;
 }

@@ -73,7 +73,7 @@ class Scalar
     }
 };
 
-extern const LocalM128 DAT_010ec7f0;
+extern const LocalM128 ones_010ec7f0;
 __forceinline float& hkVector4::operator()(int i)
 {
     return reinterpret_cast<float*>(&m_vComponents)[i];
@@ -107,7 +107,7 @@ __forceinline void hkVector4::product(const Scalar& a, const hkVector4& b)
 __forceinline void hkVector4::interpolate(const hkVector4& a, const hkVector4& b, const Scalar& t)
 {
     LocalM128 f = t.splat();
-    LocalM128 inv = _mm_sub_ps(DAT_010ec7f0, f);
+    LocalM128 inv = _mm_sub_ps(ones_010ec7f0, f);
     m_vComponents = _mm_add_ps(_mm_mul_ps(inv, a.m_vComponents), _mm_mul_ps(f, b.m_vComponents));
 }
 
@@ -289,8 +289,8 @@ struct Manager
     virtual void end(const SimpleContactPoint&, float, Input&, Velocity&, Input&, Velocity&);
 };
 extern "C" void __cdecl hkpCollision_BuildResponseMatrices(const Input&, const Input&, const Matrix&, Constraint&);
-extern "C" float __cdecl Object_ProcessAndReturnValue_00df5f80(const Constraint&, Params&, Velocity&, Velocity&);
-extern "C" void __cdecl hkVector4_UpdateFields_00df5e80(const Constraint&, Velocity&, Velocity&, hkVector4&);
+extern "C" float __cdecl SolveSimpleContactImpulse(const Constraint&, Params&, Velocity&, Velocity&);
+extern "C" void __cdecl ComputeRelativeJacobianValue(const Constraint&, Velocity&, Velocity&, hkVector4&);
 
 static __forceinline void centerAt(const MotionState& ms, float time, hkVector4& center)
 {
@@ -375,12 +375,12 @@ extern "C" void __cdecl hkpSimpleCollisionResponse_solveSingleContact(const Simp
     makeBasis(cp.dir(), basis);
     contactMgr->begin(cp, ia, va, ib, vb);
     hkpCollision_BuildResponseMatrices(ia, ib, basis, info);
-    output.impulse = Object_ProcessAndReturnValue_00df5f80(info, params, va, vb);
+    output.impulse = SolveSimpleContactImpulse(info, params, va, vb);
     contactMgr->end(cp, output.impulse, ia, va, ib, vb);
     {
         hkVector4 pa, pb;
-        hkVector4_UpdateFields_00df5e80(info, oa, vb, pa);
-        hkVector4_UpdateFields_00df5e80(info, va, ob, pb);
+        ComputeRelativeJacobianValue(info, oa, vb, pa);
+        ComputeRelativeJacobianValue(info, va, ob, pb);
         output.velocityA = pa(0);
         output.velocityB = pb(0);
     }
@@ -592,10 +592,10 @@ static __forceinline hkQuadReal hkCross(const hkQuadReal& a, const hkQuadReal& b
     const hkQuadReal cross1 = _mm_mul_ps(_mm_shuffle_ps(a, a, 0xd2), _mm_shuffle_ps(b, b, 0xc9));
     return _mm_sub_ps(cross0, cross1);
 }
-extern hkQuadReal DAT_010c7170;
-extern const double DAT_010da2b0;
-extern const double DAT_010da2a8;
-extern const float DAT_010da2a0;
+extern hkQuadReal g_rowMask_010c7170;
+extern const double kDouble_1em11;
+extern const double kDouble_1em22;
+extern const float kFloat_1em22;
 struct BodyInput
 {
     hkVector4 m_r;
@@ -638,7 +638,7 @@ static __forceinline void inverseSymmetric(const hkMatrix3& m, float eps, hkMatr
     RealLane minimum(eps * eps * eps);
     RealLane determinant = central.inner3(r0);
     maximumLane(determinant, minimum, determinant);
-    RealLane inverse = reinterpret_cast<const RealLane&>(DAT_010c7170) / determinant;
+    RealLane inverse = reinterpret_cast<const RealLane&>(g_rowMask_010c7170) / determinant;
     hkQuadReal factor = inverse.spread();
     inv.getColumn(0).scaled(factor, r0);
     inv.getColumn(1).scaled(factor, r1);
@@ -678,9 +678,9 @@ extern "C" void __cdecl hkpCollision_BuildResponseMatrices(const BodyInput* body
     _ReadWriteBarrier();
     hkMatrix3* __restrict mass = &m;
     hkReal a = (*mass)(0, 0);
-    (*mass)(3, 0) = 1.0f / (a < DAT_010da2b0 ? 1e-11f : a);
+    (*mass)(3, 0) = 1.0f / (a < kDouble_1em11 ? 1e-11f : a);
     hkReal b = (*mass)(2, 2) * (*mass)(1, 1) - (*mass)(1, 2) * (*mass)(2, 1);
-    (*mass)(3, 1) = 1.0f / (b < DAT_010da2a8 ? DAT_010da2a0 : b);
+    (*mass)(3, 1) = 1.0f / (b < kDouble_1em22 ? kFloat_1em22 : b);
 }
 
 }

@@ -56,35 +56,36 @@ template <> BSSimpleArray<AStarNode<const NavMeshInfo*, TESObjectREFR*>*, 1024>:
     reinterpret_cast<BSSimpleArray<NavMeshInfo*, 1024>*>(this)->BSSimpleArray_float_1024_InitialSetup(0, false);
 }
 
-class GlobalObject_00719b80
+class BSSimpleArray_Tile_1024_GlobalObject
 {
     void* vtable;
 
   public:
-    GlobalObject_00719b80();
+    BSSimpleArray_Tile_1024_GlobalObject();
 };
 // @fnv 0x00719B80
 // pdb: BSSimpleArray<Tile *,1024>::BSSimpleArray<Tile *,1024> | InterfaceManager.obj | debug, call graph, medium
-GlobalObject_00719b80::GlobalObject_00719b80()
+BSSimpleArray_Tile_1024_GlobalObject::BSSimpleArray_Tile_1024_GlobalObject()
 {
-    vtable = &DAT_0106f798;
+    vtable = &BSSimpleArray_PAVTile_vtable;
     reinterpret_cast<BSSimpleArray<NavMeshInfo*, 1024>*>(this)->BSSimpleArray_float_1024_InitialSetup(0, false);
 }
 
-class GlobalObject_00788300
+class ConstructEffectItemDataArray_GlobalObject
 {
     void* vtable;
 
   public:
-    GlobalObject_00788300();
+    ConstructEffectItemDataArray_GlobalObject();
 };
 // @fnv 0x00788300
+// src: GUESS 0x00788300 (confidence: medium)
 // pdb: BSSimpleArray<EffectItemData,1024>::_Deallocate | LevelUpMenu.obj | debug, object-file run extension, low
 // pdb params: apBuffer
-GlobalObject_00788300::GlobalObject_00788300()
+ConstructEffectItemDataArray_GlobalObject::ConstructEffectItemDataArray_GlobalObject()
 {
-    vtable = &DAT_01073e50;
-    reinterpret_cast<BSSimpleArrayPacketEffect*>(this)->FUN_007883b0(0, false);
+    vtable = &BSSimpleArray_UEffectItemData_vtable;
+    reinterpret_cast<BSSimpleArrayPacketEffect*>(this)->RecordRequestedSize_Class(0, false);
 }
 
 namespace DebugText {
@@ -117,7 +118,7 @@ template <>
 void BSSimpleArray<PacketNodeRecord, 1024>::ReleaseElements(PacketNodeRecord* apFirstAddr, unsigned int aiCount)
 {
     for (unsigned int i = 0; i < aiCount; i = i + 1)
-        reinterpret_cast<BSSimpleArrayPacketNode*>(apFirstAddr + i)->FUN_006d0510(0);
+        reinterpret_cast<BSSimpleArrayPacketNode*>(apFirstAddr + i)->DeleteArrayElementObject(0);
 }
 
 template <>
@@ -128,7 +129,7 @@ template <>
 void BSSimpleArray<PathingGraphNode, 1024>::ReleaseElements(PathingGraphNode* apFirstAddr, unsigned int aiCount)
 {
     for (unsigned int i = 0; i < aiCount; i = i + 1)
-        reinterpret_cast<BSSimpleArrayPacketNode*>(apFirstAddr + i)->FUN_006d0510(0);
+        reinterpret_cast<BSSimpleArrayPacketNode*>(apFirstAddr + i)->DeleteArrayElementObject(0);
 }
 
 template <>
@@ -147,7 +148,7 @@ template <>
 // pdb locals: inewSize
 unsigned int BSSimpleArray<NavMeshInfo*, 1024>::Add(NavMeshInfo*& value)
 {
-    unsigned int index = reinterpret_cast<BSSimpleArrayPacketReserve*>(this)->FUN_00761540();
+    unsigned int index = reinterpret_cast<BSSimpleArrayPacketReserve*>(this)->ReserveIndex();
     InitializeItems(pBuffer + index, 1);
     pBuffer[index] = value;
     return index;
@@ -284,12 +285,12 @@ void BSSimpleArray<Tile::Value*, 8>::UpdateEntryValue(Tile::Value** destination,
     if (destination < source)
     {
         for (unsigned int index = 0; index < count; index = index + 1)
-            FUN_00ec7230(destination + index, source + index, sizeof(Tile::Value*));
+            CopyMemoryBlock(destination + index, source + index, sizeof(Tile::Value*));
     }
     else if (destination > source)
     {
         for (int index = count - 1; index >= 0; index = index - 1)
-            FUN_00ec7230(destination + index, source + index, sizeof(Tile::Value*));
+            CopyMemoryBlock(destination + index, source + index, sizeof(Tile::Value*));
     }
 }
 // Candidate address 006e5330, 91 bytes; both external operations have complete-span evidence.

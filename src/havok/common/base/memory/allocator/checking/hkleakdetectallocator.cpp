@@ -2,7 +2,7 @@
 // src/havok/common/base/memory/allocator/checking/hkleakdetectallocator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/checking/hkleakdetectallocator.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00d5f270_class
+struct hkLeakDetectAllocator_blockFree_Class
 {
     void __thiscall hkLeakDetectAllocator_checkedFree(int isBuf, void* p, unsigned int b);
     void __thiscall hkLeakDetectAllocator_blockFree(void* a, unsigned int b);
@@ -10,12 +10,12 @@ struct FUN_00d5f270_class
 
 // @fnv 0x00d5f270
 // src: HAVOK_SRC 0x00d5f270
-void __thiscall FUN_00d5f270_class::hkLeakDetectAllocator_blockFree(void* a, unsigned int b)
+void __thiscall hkLeakDetectAllocator_blockFree_Class::hkLeakDetectAllocator_blockFree(void* a, unsigned int b)
 {
     hkLeakDetectAllocator_checkedFree(0, a, b);
 }
 
-struct FUN_00d5f2b0_class
+struct hkLeakDetectAllocator_bufFree_Class
 {
     void hkLeakDetectAllocator_checkedFree(int, int, int);
     void hkLeakDetectAllocator_bufFree(int a, int b);
@@ -23,7 +23,7 @@ struct FUN_00d5f2b0_class
 
 // @fnv 0x00d5f2b0
 // src: HAVOK_LIB 0x00d5f2b0
-void FUN_00d5f2b0_class::hkLeakDetectAllocator_bufFree(int a, int b)
+void hkLeakDetectAllocator_bufFree_Class::hkLeakDetectAllocator_bufFree(int a, int b)
 {
     hkLeakDetectAllocator_checkedFree(1, a, b);
 }
@@ -57,7 +57,7 @@ int Outer::hkLeakDetectAllocator_getMemoryStatistics(int a)
     return unk30->v28(a);
 }
 
-struct S_00d5ee70_Inner
+struct hkLeakDetectAllocator_getAllocatedSize_Inner
 {
     virtual void vfn00();
     virtual void vfn04();
@@ -72,7 +72,7 @@ struct S_00d5ee70_Inner
     virtual void vfn28();
     virtual void vfn2C(int a0);
 };
-struct S_00d5ee70
+struct hkLeakDetectAllocator_getAllocatedSize_Class
 {
     int unk00;
     int unk04;
@@ -86,19 +86,19 @@ struct S_00d5ee70
     int unk24;
     int unk28;
     int unk2C;
-    S_00d5ee70_Inner* unk30;
+    hkLeakDetectAllocator_getAllocatedSize_Inner* unk30;
     void hkLeakDetectAllocator_getAllocatedSize(int a0);
 };
 
 // Forwards a0 to the virtual function vfn2C of the inner object at unk30.
 // @fnv 0x00d5ee70
 // src: HAVOK_LIB 0x00d5ee70
-void S_00d5ee70::hkLeakDetectAllocator_getAllocatedSize(int a0)
+void hkLeakDetectAllocator_getAllocatedSize_Class::hkLeakDetectAllocator_getAllocatedSize(int a0)
 {
     unk30->vfn2C(a0);
 }
 
-struct FUN_00d5ee80_class
+struct InitWithAllocator_Class
 {
     unsigned int unk00;
     void* unk04;
@@ -127,33 +127,33 @@ struct Allocator
 };
 struct Existing
 {
-    void __thiscall FUN_00c903a0();
+    void __thiscall AddUnserializedReference();
 };
 struct Old
 {
     void __thiscall ReleaseReference();
 };
-extern void* DAT_01269a84;
+extern void* g_pStackTracer;
 extern void* __cdecl hkStackTracer_create();
 // @fnv 0x00d5ee80
 // pdb: hkLeakDetectAllocator::init | hkLeakDetectAllocator.obj | retail, object-file run extension, low
 // pdb params: child, debug, output, outputUserData
-void __thiscall FUN_00d5ee80_class::InitWithAllocator(void* apArg0, void* apAllocator, void* apArg2, void* apArg3)
+void __thiscall InitWithAllocator_Class::InitWithAllocator(void* apArg0, void* apAllocator, void* apArg2, void* apArg3)
 {
     unk30 = apArg0;
     unk34 = apAllocator;
     unk38 = apArg2;
     unk3c = apArg3;
     unk44 = 0;
-    if (!DAT_01269a84)
+    if (!g_pStackTracer)
     {
         void* x = hkStackTracer_create();
-        if (DAT_01269a84)
-            ((Old*)DAT_01269a84)->ReleaseReference();
-        DAT_01269a84 = x;
+        if (g_pStackTracer)
+            ((Old*)g_pStackTracer)->ReleaseReference();
+        g_pStackTracer = x;
     }
-    unk04 = DAT_01269a84;
-    ((Existing*)unk04)->FUN_00c903a0();
+    unk04 = g_pStackTracer;
+    ((Existing*)unk04)->AddUnserializedReference();
     void* pBlock = ((Allocator*)apAllocator)->allocate(12);
     if (pBlock)
     {
@@ -204,7 +204,7 @@ struct Sub40
     void hkMapBase_unsigned_long_struct_hkLeakDetectAllocator_AllocInfo_struct_hkMapOperations_unsigned_long_insert(void* u34, int edi, ParamStruct p);
 };
 
-struct FUN_00d5f0a0_class
+struct ProcessAndDispatch_Class
 {
     int unk00;
     volatile int unk04;
@@ -225,7 +225,7 @@ struct FUN_00d5f0a0_class
 // pdb: hkLeakDetectAllocator::checkedAlloc | hkLeakDetectAllocator.obj | retail, object-file run extension, low
 // pdb params: isBuf, numBytes
 // pdb locals: info, trace
-int FUN_00d5f0a0_class::ProcessAndDispatch(int aiFlag, void* apArg)
+int ProcessAndDispatch_Class::ProcessAndDispatch(int aiFlag, void* apArg)
 {
     EnterCriticalSection(&cs);
     int res = sub30->vfunc_4(apArg);
@@ -256,7 +256,7 @@ void __stdcall hkLeakDetectAllocator_blockAlloc(void* apObject)
     ProcessAndDispatch(0, apObject);
 }
 
-namespace fnv_00d5f480 {
+namespace fnv_hkMapBase_unsigned_long_struct_hkLeakDetectAllocator_AllocInfo_struct_hkMapOperations_unsigned_long_insert {
 struct ParamStruct
 {
     int p0;
@@ -270,7 +270,7 @@ struct Entry
     ParamStruct val;
 };
 
-struct FUN_00d5f480_class
+struct CWindMatrices
 {
     Entry* entries;
     int count;
@@ -286,7 +286,7 @@ struct FUN_00d5f480_class
 // pdb: hkMapBase<unsigned long,hkLeakDetectAllocator::AllocInfo,hkMapOperations<unsigned long> >::insert | hkLeakDetectAllocator.obj | retail, object-file run extension, low
 // pdb params: alloc, key, val
 // pdb locals: assertBuf, ostr
-int FUN_00d5f480_class::hkMapBase_unsigned_long_struct_hkLeakDetectAllocator_AllocInfo_struct_hkMapOperations_unsigned_long_insert(void* u34, int key, ParamStruct val)
+int CWindMatrices::hkMapBase_unsigned_long_struct_hkLeakDetectAllocator_AllocInfo_struct_hkMapOperations_unsigned_long_insert(void* u34, int key, ParamStruct val)
 {
     if ((count & 0x7fffffff) * 2 > mask)
     {
@@ -309,7 +309,7 @@ int FUN_00d5f480_class::hkMapBase_unsigned_long_struct_hkLeakDetectAllocator_All
     entries[idx].val = val;
     return isNew;
 }
-}  // namespace fnv_00d5f480
+}  // namespace fnv_hkMapBase_unsigned_long_struct_hkLeakDetectAllocator_AllocInfo_struct_hkMapOperations_unsigned_long_insert
 
 struct Deallocator
 {
@@ -318,7 +318,7 @@ struct Deallocator
     virtual void Free(void* apMemory, unsigned int auiSize);
 };
 
-struct FUN_00d5f640_cls
+struct FreeStorage_Class
 {
     void* m_pData;
     unsigned int m_uiObjectFlags;
@@ -331,45 +331,45 @@ struct FUN_00d5f640_cls
 // @fnv 0x00d5f640
 // pdb: hkStackTracer::CallTree::quit | hkLeakDetectAllocator.obj | retail, call graph, low
 // pdb note: debug build links it to CWindEngine::SetNumWindMatrices
-void FUN_00d5f640_cls::FreeStorage(Deallocator* apAllocator)
+void FreeStorage_Class::FreeStorage(Deallocator* apAllocator)
 {
     Reset();
     if ((m_uiObjectFlags & 0x80000000) == 0)
         apAllocator->Free(m_pData, (m_iArrayLength + 1) << 4);
 }
 
-namespace fnv_00da2bc0 {
-struct FUN_00da2b90_class
+namespace fnv_hkStackTracer_create {
+struct Initialize_Class
 {
     void* vtbl;
     short unk04;
     short unk06;
     void* unk08;
-    FUN_00da2b90_class* Initialize();
+    Initialize_Class* Initialize();
 };
 
-extern FUN_00da2b90_class DAT_01269a90;
+extern Initialize_Class g_kStackTracer;
 
 // @fnv 0x00da2bc0
 // src: XBOX_PDB 0x00da2bc0
 void hkStackTracer_create()
 {
-    DAT_01269a90.Initialize();
+    g_kStackTracer.Initialize();
 }
-}  // namespace fnv_00da2bc0
+}  // namespace fnv_hkStackTracer_create
 
-struct FUN_00da2b50_cls
+struct hkStackTracer_CallTree
 {
     int hkStackTracer_CallTree_getCallStack(int id, int addrs, int maxAddrs);
 };
-struct FUN_00da2990_cls
+struct hkStackTracer
 {
     int hkStackTracer_dumpStackTrace(int trace, int maxtrace, int pfunc, int d);
 };
 
 extern "C" int __cdecl hkString_snprintf(char* buf, unsigned int n, const char* fmt, ...);
 
-struct FUN_00d5edc0_cls
+struct hkLeakDetectAllocator
 {
     int m_00;
     void* m_04;
@@ -396,44 +396,45 @@ struct FUN_00d5edc0_cls
 // pdb: hkLeakDetectAllocator::danger | hkLeakDetectAllocator.obj | retail, string-set bridge, high
 // pdb params: message, ptr, info
 // pdb locals: buf, trace
-void FUN_00d5edc0_cls::hkLeakDetectAllocator_danger(int message, int ptr, int* info)
+void hkLeakDetectAllocator::hkLeakDetectAllocator_danger(int message, int ptr, int* info)
 {
     unsigned int buf[0x40];
     unsigned int buf2[0x20];
     hkString_snprintf((char*)buf, 0x100, "\nAddress=0x%p size=%i\n", ptr, info[1]);
     reinterpret_cast<int(__cdecl*)(...)>(m_38)(message, m_3c);
     reinterpret_cast<int(__cdecl*)(...)>(m_38)(buf, m_3c);
-    int r = reinterpret_cast<FUN_00da2b50_cls*>(&m_08)->hkStackTracer_CallTree_getCallStack(info[0], (int)buf2, 0x20);
-    reinterpret_cast<FUN_00da2990_cls*>(m_04)->hkStackTracer_dumpStackTrace((int)buf2, r, m_38, m_3c);
+    int r = reinterpret_cast<hkStackTracer_CallTree*>(&m_08)->hkStackTracer_CallTree_getCallStack(info[0], (int)buf2, 0x20);
+    reinterpret_cast<hkStackTracer*>(m_04)->hkStackTracer_dumpStackTrace((int)buf2, r, m_38, m_3c);
     reinterpret_cast<int(__cdecl*)(...)>(m_38)(
         "-------------------------------------------------------------------\n\n", m_3c);
 }
 
-struct FUN_00d5f290_class
+struct hkMemoryAllocator
 {
     void __thiscall ProcessAndDispatch(int, int);
     void __thiscall CallWithFirstArg(int* a);
 };
 
 // @fnv 0x00d5f290
-void FUN_00d5f290_class::CallWithFirstArg(int* piValue)
+// src: XBOX_RETAIL_PDB 0x00d5f290
+void hkMemoryAllocator::CallWithFirstArg(int* piValue)
 {
     ProcessAndDispatch(1, *piValue);
 }
 
-struct FUN_00d5f2d0_cls
+struct hkLeakDetectAllocator_View
 {
     int ProcessAndDispatch(int a, int b);
     int hkLeakDetectAllocator_bufRealloc(int pold, int oldNum, int* reqNumInOut);
 };
 
-void __cdecl hkMemUtil_memCpy_00d2caa0(int a, int b, int c);
+void __cdecl hkMemUtil_memCpy(int a, int b, int c);
 
 // @fnv 0x00d5f2d0
-// src: HAVOK_LIB 0x00d5f2d0
+// src: XBOX_RETAIL_PDB 0x00d5f2d0
 // pdb: hkLeakDetectAllocator::bufRealloc | hkLeakDetectAllocator.obj | retail, upstream name already matches, high
 // pdb params: pold, oldNum, reqNumInOut
-int FUN_00d5f2d0_cls::hkLeakDetectAllocator_bufRealloc(int pold, int oldNum, int* reqNumInOut)
+int hkLeakDetectAllocator_View::hkLeakDetectAllocator_bufRealloc(int pold, int oldNum, int* reqNumInOut)
 {
     int r = this->ProcessAndDispatch(1, *reqNumInOut);
     int m = *reqNumInOut;
@@ -441,47 +442,47 @@ int FUN_00d5f2d0_cls::hkLeakDetectAllocator_bufRealloc(int pold, int oldNum, int
     {
         m = oldNum;
     }
-    hkMemUtil_memCpy_00d2caa0(r, pold, m);
-    reinterpret_cast<FUN_00d5f2b0_class*>(this)->hkLeakDetectAllocator_checkedFree(1, pold, oldNum);
+    hkMemUtil_memCpy(r, pold, m);
+    reinterpret_cast<hkLeakDetectAllocator_bufFree_Class*>(this)->hkLeakDetectAllocator_checkedFree(1, pold, oldNum);
     return r;
 }
 
 // hkLeakDetectAllocator::quit()
 
-struct S_00d5f320_Allocator
+struct hkLeakDetectAllocator_Allocator
 {
-    virtual ~S_00d5f320_Allocator();
+    virtual ~hkLeakDetectAllocator_Allocator();
     virtual void* AllocateMemoryBlock(int numBytes);
     virtual void ReleaseBlock(void* p, int numBytes);
     virtual void* AllocateBufferWithSize(int& reqNumBytesInOut);
     virtual void ReturnMemory(void* p, int numBytes);
 };
 
-struct S_00d5f320_RefObj
+struct hkReferencedObject_RefObj
 {
-    void FUN_00c905b0();  // removeReference
+    void hkReferencedObject_removeReference();  // removeReference
 };
 
-struct S_00d5f320_AllocInfo
+struct hkLeakDetectAllocator_AllocInfo
 {
     int unk00;
     int unk04;
     int unk08;
 };
 
-struct S_00d5f320_Pair
+struct hkLeakDetectAllocator_Pair
 {
     unsigned long key;
-    S_00d5f320_AllocInfo val;
+    hkLeakDetectAllocator_AllocInfo val;
 };
 
-class S_00d5f320_Dummy;
+class hkLeakDetectAllocator_Dummy;
 
-struct S_00d5f320_Map
+struct hkLeakDetectAllocator_Map
 {
-    typedef S_00d5f320_Dummy* Iterator;
+    typedef hkLeakDetectAllocator_Dummy* Iterator;
 
-    S_00d5f320_Pair* m_kPrimitiveElement;
+    hkLeakDetectAllocator_Pair* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
 
@@ -517,15 +518,15 @@ struct S_00d5f320_Map
     {
         return m_kPrimitiveElement[(int)reinterpret_cast<unsigned long>(it)].key;
     }
-    S_00d5f320_AllocInfo getValue(Iterator it) const
+    hkLeakDetectAllocator_AllocInfo getValue(Iterator it) const
     {
         return m_kPrimitiveElement[(int)reinterpret_cast<unsigned long>(it)].val;
     }
 
-    void FreeStorage(S_00d5f320_Allocator& alloc);
+    void FreeStorage(hkLeakDetectAllocator_Allocator& alloc);
 };
 
-struct S_00d5f320_Node
+struct hkLeakDetectAllocator_Node
 {
     int unk00;
     int unk04;
@@ -533,19 +534,19 @@ struct S_00d5f320_Node
     int unk0C;
 };
 
-struct S_00d5f320_CallTree
+struct hkLeakDetectAllocator_CallTree
 {
-    S_00d5f320_Node* m_data;
+    hkLeakDetectAllocator_Node* m_data;
     int m_iElementCount;
     int m_iCapacityState;
-    S_00d5f320_Allocator* m_pThreadAllocator;
+    hkLeakDetectAllocator_Allocator* m_pThreadAllocator;
 
-    void _clearAndDeallocate(S_00d5f320_Allocator& alloc)
+    void _clearAndDeallocate(hkLeakDetectAllocator_Allocator& alloc)
     {
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
         {
-            alloc.ReturnMemory(m_data, (m_iCapacityState & 0x3fffffff) * sizeof(S_00d5f320_Node));
+            alloc.ReturnMemory(m_data, (m_iCapacityState & 0x3fffffff) * sizeof(hkLeakDetectAllocator_Node));
         }
         m_data = 0;
         m_iCapacityState = 0x80000000;
@@ -557,15 +558,15 @@ struct S_00d5f320_CallTree
     }
 };
 
-typedef void(__cdecl* S_00d5f320_OutputFunc)(const char*, void*);
+typedef void(__cdecl* quit_OutputFunc)(const char*, void*);
 
 int __cdecl hkString_snprintf(char* buf, int n, const char* fmt, ...);
 
-struct S_00d5f320_LeakDetect
+struct hkLeakDetectAllocator_LeakDetect
 {
     int unk00;
-    S_00d5f320_RefObj* m_pReferenceObject;
-    S_00d5f320_CallTree m_kCallTree;
+    hkReferencedObject_RefObj* m_pReferenceObject;
+    hkLeakDetectAllocator_CallTree m_kCallTree;
     int unk18;
     int unk1C;
     int unk20;
@@ -573,13 +574,13 @@ struct S_00d5f320_LeakDetect
     int unk28;
     int unk2C;
     int unk30;
-    S_00d5f320_Allocator* m_pAllocator;
-    S_00d5f320_OutputFunc m_pOutputFunction;
+    hkLeakDetectAllocator_Allocator* m_pAllocator;
+    quit_OutputFunc m_pOutputFunction;
     void* m_pOutputUserData;
-    S_00d5f320_Map* m_pAllocationMap;
+    hkLeakDetectAllocator_Map* m_pAllocationMap;
 
-    void hkLeakDetectAllocator_danger(const char* message, unsigned long ptr, const S_00d5f320_AllocInfo& info);
-    void printBlock(const char* what, unsigned long addr, S_00d5f320_AllocInfo info)
+    void hkLeakDetectAllocator_danger(const char* message, unsigned long ptr, const hkLeakDetectAllocator_AllocInfo& info);
+    void printBlock(const char* what, unsigned long addr, hkLeakDetectAllocator_AllocInfo info)
     {
         hkLeakDetectAllocator_danger(what, addr, info);
     }
@@ -591,7 +592,7 @@ struct S_00d5f320_LeakDetect
 // src: XBOX_RETAIL_PDB 0x00d5f320
 // pdb: hkLeakDetectAllocator::quit | hkLeakDetectAllocator.obj | retail, string-set bridge, high
 // pdb locals: buf
-void S_00d5f320_LeakDetect::hkLeakDetectAllocator_quit()
+void hkLeakDetectAllocator_LeakDetect::hkLeakDetectAllocator_quit()
 {
     if (m_pAllocationMap->GetLogicalSize())
     {
@@ -599,10 +600,10 @@ void S_00d5f320_LeakDetect::hkLeakDetectAllocator_quit()
                           "* Begin hkLeakDetectorAllocator                              *\n"
                           "**************************************************************\n",
                           m_pOutputUserData);
-        for (S_00d5f320_Map::Iterator it = m_pAllocationMap->GetFirstIterator(); m_pAllocationMap->isValid(it);
+        for (hkLeakDetectAllocator_Map::Iterator it = m_pAllocationMap->GetFirstIterator(); m_pAllocationMap->isValid(it);
              it = m_pAllocationMap->getNext(it))
         {
-            S_00d5f320_AllocInfo info;
+            hkLeakDetectAllocator_AllocInfo info;
             info = m_pAllocationMap->getValue(it);
             printBlock("Memory Leaked:\n", m_pAllocationMap->GetIteratorKey(it), info);
         }
@@ -617,11 +618,11 @@ void S_00d5f320_LeakDetect::hkLeakDetectAllocator_quit()
     }
     m_kCallTree.quit();
     m_pAllocationMap->FreeStorage(*m_pAllocator);
-    m_pAllocator->ReleaseBlock(m_pAllocationMap, sizeof(S_00d5f320_Map));
-    m_pReferenceObject->FUN_00c905b0();
+    m_pAllocator->ReleaseBlock(m_pAllocationMap, sizeof(hkLeakDetectAllocator_Map));
+    m_pReferenceObject->hkReferencedObject_removeReference();
 }
 
-struct FUN_00d5f520_class
+struct FindSlot_Class
 {
     int unk00;
     int unk04;
@@ -630,10 +631,11 @@ struct FUN_00d5f520_class
 };
 
 // @fnv 0x00d5f520
+// src: XBOX_RETAIL_PDB 0x00d5f520
 // pdb: FindSlot | CombatUtilities.obj | retail, upstream name already matches, high
 // pdb params: aiSlots, acDesiredSlot
 // pdb locals: i, cslot1, cslot2
-int FUN_00d5f520_class::FindSlot(unsigned int auiKey)
+int FindSlot_Class::FindSlot(unsigned int auiKey)
 {
     int v = unk08;
     if (v > 0)
@@ -682,6 +684,7 @@ struct D5F670Map
 };
 
 // @fnv 0x00d5f670
+// src: XBOX_RETAIL_PDB 0x00d5f670
 // pdb: CWindMatrices::Resize | SpeedTreeRT.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: usCount
 // pdb locals: i
@@ -720,7 +723,7 @@ struct List2b50
     int hkStackTracer_CallTree_getCallStack(int id, unsigned int* addrs, int maxAddrs);
 };
 // @fnv 0x00da2b50
-// src: HAVOK_LIB 0x00da2b50
+// src: XBOX_DEBUG_PDB 0x00da2b50
 // pdb: hkStackTracer::CallTree::getCallStack | hkStackTracer.obj | debug, upstream name already matches, high
 // pdb params: id, addrs, maxAddrs
 int List2b50::hkStackTracer_CallTree_getCallStack(int id, unsigned int* addrs, int maxAddrs)
@@ -868,7 +871,7 @@ struct SourceD5
     int hkStackTracer_CallTree_getCallStack(int id, unsigned int* addrs, int maxAddrs);
 };
 
-struct FUN_00d5ef20_Class
+struct Snapshot_Class
 {
     int unk00;
     int unk04;
@@ -891,7 +894,7 @@ struct FUN_00d5ef20_Class
 // pdb: hkLeakDetectAllocator::getMemorySnapshot | hkLeakDetectAllocator.obj | retail, object-file run extension, low
 // pdb params: snapshot
 // pdb locals: info, trace, assertBuf, ostr
-int FUN_00d5ef20_Class::Snapshot(SnapshotD5* out)
+int Snapshot_Class::Snapshot(SnapshotD5* out)
 {
     void* section = &m_kCriticalSection;
     EnterCriticalSection(section);
@@ -966,7 +969,7 @@ struct MapD5F5
 
 // Removes the entry at index it by invalidating its key and compacting the remaining valid pairs in the open-addressing table.
 // @fnv 0x00d5f570
-// src: HAVOK_LIB 0x00d5f570
+// src: XBOX_RETAIL_PDB 0x00d5f570
 // pdb: hkMapBase<unsigned long,hkLeakDetectAllocator::AllocInfo,hkMapOperations<unsigned long> >::remove | hkLeakDetectAllocator.obj | retail, call graph, medium
 // pdb params: it
 void MapD5F5::hkMapBase_unsigned_long_struct_hkLeakDetectAllocator_AllocInfo_struct_hkMapOperations_unsigned_long_remove(void* aiIndex)
@@ -1120,7 +1123,7 @@ struct LeakCsLock
 };
 // Validates and removes a freed allocation from the leak map, subtracts its usable size from m_inUseBytes, and releases the block via m_pReferenceObject.
 // @fnv 0x00d5f150
-// src: HAVOK_LIB 0x00d5f150
+// src: XBOX_RETAIL_PDB 0x00d5f150
 // pdb: hkLeakDetectAllocator::checkedFree | hkLeakDetectAllocator.obj | retail, string-set bridge, high
 // pdb params: isBuf, p, numBytes
 // pdb locals: info

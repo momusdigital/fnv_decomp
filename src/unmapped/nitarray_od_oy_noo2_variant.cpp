@@ -13,15 +13,15 @@
 // to their real unit once identified.
 
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_009ba5f0_shell
+struct hkConstraintCinfo_Class
 {
     void SetChildObject(int);
 };
-struct FUN_00c89c80_obj
+struct bhkConstraint
 {
     void CopyFromSource(unsigned int arInfo);
 };
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 struct KeyPair
 {
     void* m_pFirst;
@@ -29,13 +29,13 @@ struct KeyPair
 
     static void* operator new(unsigned int auiSize) throw()
     {
-        return DAT_011f6238.Allocate(auiSize);
+        return g_memoryManager_011f6238_2.Allocate(auiSize);
     }
 
     KeyPair(void* apFirst, void* apSecond) throw() : m_pFirst(apFirst), m_pSecond(apSecond)
     {}
 };
-struct FUN_00a41520_cls
+struct BSAnimNoteListener
 {
     int unk00;
     int unk04;
@@ -45,18 +45,18 @@ struct FUN_00a41520_cls
     unsigned short m_uGrowStep;
 
     int FindPairIndex(void* apFirst, void* apSecond);
-    void FUN_00a90180(unsigned int auiNewSize);
-    void FUN_00ba3aa0(unsigned int auiIndex, KeyPair** appEntry);
+    void SetSize_00a90180(unsigned int auiNewSize);
+    void SetAt(unsigned int auiIndex, KeyPair** appEntry);
 
     bool BSAnimNoteListener_Register(void* apFirst, void* apSecond);
 };
-void* __cdecl _NiMalloc_00aa1070(unsigned int auiSize);
-void __cdecl _NiFree_00aa10f0(void* apMemory);
+void* __cdecl NiMalloc_00aa1070(unsigned int auiSize);
+void __cdecl NiFree_00aa10f0(void* apMemory);
 struct S_Interface
 {
     static KeyPair** Allocate(unsigned int auiCount)
     {
-        return (KeyPair**)_NiMalloc_00aa1070(sizeof(KeyPair*) * auiCount);
+        return (KeyPair**)NiMalloc_00aa1070(sizeof(KeyPair*) * auiCount);
     }
 };
 struct C89CD0Target
@@ -73,9 +73,9 @@ struct C89CD0Holder
 };
 struct Target
 {
-    void UpdateState_00c89bf0(void* apArg);
+    void SetReferencedObject(void* apArg);
 };
-struct FUN_00c89cf0_cls
+struct bhkConstraint_View
 {
     int unk00;
     int unk04;
@@ -101,6 +101,7 @@ void __cdecl j_CopyArrays_V_NiTObjectArray_V_NiPointer_VNiAVObject_GarbageCollec
 }
 
 // @fnv 0x0060bef0
+// src: XBOX_RETAIL_PDB 0x0060bef0
 // pdb: NiTArray<NiPointer<BSTempEffect>,NiTNewInterface<NiPointer<BSTempEffect> > >::SetSize | GarbageCollector.obj | retail, call graph, medium
 // pdb params: uiMaxSize
 // pdb locals: pSaveBase, i
@@ -141,7 +142,7 @@ void NiTArray<NiRefObjectPtr, NiTNewInterface<NiRefObjectPtr> >::SetSize(unsigne
     NiTNewInterface<NiRefObjectPtr>::Deallocate(pSaveBase);
 }
 
-namespace fnv_009a5a70 {
+namespace fnv_LoadGame {
 struct ItemList
 {
     unsigned int GetCount();
@@ -155,17 +156,17 @@ struct SpawnedObject
     void Fill(void* item);
     void Attach(ItemList* list);
 };
-struct FUN_009a5a70_cls
+struct NiTMapBase_DFALL_NiTMapItem_unsigned_int_CombatThreat_unsigned_int_CombatThreat
 {
     void Dispatch(void* item, SpawnedObject* object);
     void CombatThreatMap_LoadGame(ItemList* apLoadGameBuffer);
 };
 // @fnv 0x009a5a70
-// src: COMMUNITY 0x009a5a70
+// src: XBOX_RETAIL_PDB 0x009a5a70
 // pdb: CombatThreatMap::LoadGame | CombatThreatMap.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: isaveGameCount, iloop, pthreat, irefID, bremove
-void FUN_009a5a70_cls::CombatThreatMap_LoadGame(ItemList* apLoadGameBuffer)
+void NiTMapBase_DFALL_NiTMapItem_unsigned_int_CombatThreat_unsigned_int_CombatThreat::CombatThreatMap_LoadGame(ItemList* apLoadGameBuffer)
 {
     unsigned int count = apLoadGameBuffer->GetCount();
     for (unsigned int index = 0; index < count; ++index)
@@ -184,4 +185,4 @@ void FUN_009a5a70_cls::CombatThreatMap_LoadGame(ItemList* apLoadGameBuffer)
             delete object;
     }
 }
-}  // namespace fnv_009a5a70
+}  // namespace fnv_LoadGame

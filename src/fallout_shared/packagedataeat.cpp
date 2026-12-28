@@ -5,24 +5,24 @@
 #include "../../include/BGSLoadFormBuffer.h"
 #include "../../include/TESEatPackageData.h"
 
-void __cdecl _FUN_004856d0(int);
+void __cdecl AddChunk(int);
 struct LocationDescriptor
 {
     LocationDescriptor();
     char pad[12];
     void __thiscall PackageLocation_Save(int);
     void PackageLocation_InitLoadGame(BGSLoadFormBuffer*);
-    void PackageLocation_LoadGame_0067fbe0(BGSLoadFormBuffer*);
-    void* FUN_00670b30(int aFlags);
+    void LoadGame(BGSLoadFormBuffer*);
+    void* Release_Class(int aFlags);
     unsigned char __thiscall PackageLocation_Compare(int apCompare);
 };
 
 // @fnv 0x0067bbb0
-// src: XBOX_PDB 0x0067bbb0
+// src: XBOX_RETAIL_PDB 0x0067bbb0
 // pdb: TESEatPackageData::Save | PackageDataEat.obj | retail, vtable slot, high
-void __thiscall TESEatPackageData::Save_0067bbb0()
+void __thiscall TESEatPackageData::TESEatPackageData_Save()
 {
-    _FUN_004856d0(0x44454b50);
+    AddChunk(0x44454b50);
     if (this->pSearchLocation != 0)
     {
         pSearchLocation->PackageLocation_Save(0x32444c50);
@@ -30,8 +30,8 @@ void __thiscall TESEatPackageData::Save_0067bbb0()
 }
 
 // @fnv 0x0067bfa0
-// src: GUESS 0x0067bfa0 (confidence: low)
-void TESEatPackageData::ProcessState_0067bfa0(BGSLoadFormBuffer* apLoadGameBuffer)
+// src: XBOX_RETAIL_PDB 0x0067bfa0
+void TESEatPackageData::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (pSearchLocation != 0)
     {
@@ -40,6 +40,7 @@ void TESEatPackageData::ProcessState_0067bfa0(BGSLoadFormBuffer* apLoadGameBuffe
 }
 
 // @fnv 0x0067b050
+// src: XBOX_RETAIL_PDB 0x0067b050
 // pdb: TESUseItemPackageData::LoadGame | PackageDataUseItem.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
 // pdb locals: bhasLocation
@@ -50,38 +51,39 @@ void __thiscall TESEatPackageData::Load(BGSLoadFormBuffer* apLoadGameBuffer)
     if (bhasLocation)
     {
         pSearchLocation = new LocationDescriptor;
-        pSearchLocation->PackageLocation_LoadGame_0067fbe0(apLoadGameBuffer);
+        pSearchLocation->LoadGame(apLoadGameBuffer);
     }
 }
 
 // @fnv 0x0067b9b0
+// src: XBOX_DEBUG_PDB 0x0067b9b0
 // pdb: TESEatPackageData::~TESEatPackageData | PackageDataEat.obj | debug, upstream name already matches, high
 TESEatPackageData::~TESEatPackageData()
 {
     LocationDescriptor* a = pSearchLocation;
     LocationDescriptor* p = a;
-    (p != 0) ? p->FUN_00670b30(1) : 0;
+    (p != 0) ? p->Release_Class(1) : 0;
 }
 
-extern "C" int __cdecl FUN_00ec43fb(int a1, int a2, int* a3, int* a4, int a5);
+extern "C" int __cdecl FNV_DynamicCast_00ec43fb(int a1, int a2, int* a3, int* a4, int a5);
 
-extern int DAT_0119bdec;
-extern int DAT_0119be3c;
+extern int RTTI_TESPackageData;
+extern int RTTI_TESEatPackageData;
 
-struct FUN_0067bb40_Result
+struct TESEatPackageData_Result
 {
     int unk00;
     int unk04;
 };
 
 // @fnv 0x0067bb40
-// src: XBOX_PDB 0x0067bb40
+// src: XBOX_RETAIL_PDB 0x0067bb40
 // pdb: TESEatPackageData::Compare | PackageDataEat.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-unsigned char __thiscall TESEatPackageData::Compare_0067bb40(int apCompare)
+unsigned char __thiscall TESEatPackageData::TESEatPackageData_Compare(int apCompare)
 {
-    FUN_0067bb40_Result* result = (FUN_0067bb40_Result*)FUN_00ec43fb(apCompare, 0, &DAT_0119bdec, &DAT_0119be3c, 0);
+    TESEatPackageData_Result* result = (TESEatPackageData_Result*)FNV_DynamicCast_00ec43fb(apCompare, 0, &RTTI_TESPackageData, &RTTI_TESEatPackageData, 0);
 
     if (result == 0)
     {

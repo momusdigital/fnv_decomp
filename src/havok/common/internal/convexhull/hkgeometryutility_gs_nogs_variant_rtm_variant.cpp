@@ -9,7 +9,7 @@ typedef ::__m128 LocalM128;
 // to their real unit once identified.
 // src/havok/common/internal/convexhull/hkgeometryutility.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00d5a5e0_ctxA
+struct hkgpConvexHull_ctxA
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -22,7 +22,7 @@ struct FUN_00d5a5e0_ctxA
     void SetB(int inputs, int geometry);
     void FinishA();
 };
-struct FUN_00d5a5e0_ctxB
+struct InitAndSetB_ctxB
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -34,7 +34,7 @@ struct FUN_00d5a5e0_ctxB
     void InitB();
 };
 void __cdecl InitAndSetB(void* a1, int a2);
-struct FUN_00d5a630_ctxA
+struct hkGeometryUtility_createConvexGeometry_ctxA
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -49,7 +49,7 @@ struct FUN_00d5a630_ctxA
     void SetC(int a3);
     void FinishA();
 };
-struct FUN_00d5a630_ctxB
+struct hkGeometryUtility_createConvexGeometry_ctxB
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -60,21 +60,21 @@ struct FUN_00d5a630_ctxB
 
     void InitB();
 };
-extern float DAT_0106ea1c;
+extern float s_faderClearedAlpha_0106ea1c;
 void __cdecl hkGeometryUtility_createConvexGeometry(void* a1, int a2, int a3);
-struct S_00d5a6b0_Elem
+struct SubtractFromW_Elem
 {
     float x;
     float y;
     float z;
     float w;
 };
-struct S_00d5a6b0_Array
+struct SubtractFromW_Array
 {
-    S_00d5a6b0_Elem* m_data;
+    SubtractFromW_Elem* m_data;
     int m_iElementCount;
 };
-void SubtractFromW(S_00d5a6b0_Array* arr, float val);
+void SubtractFromW(SubtractFromW_Array* arr, float val);
 struct D5C110Allocator
 {
     virtual void unk00();
@@ -143,31 +143,31 @@ struct D5C110VertexArray;
 void __cdecl ProcessArg(const void* shape, D5C110VertexArray& vertices);
 void __cdecl hkGeometryUtility_createVerticesFromPlaneEquations(const void* shape, D5C110VertexArray& vertices);
 #include <math.h>
-struct S00d5ad60_cls
+struct approxEquals_Class
 {
     float m_f00;
-    unsigned char S00d5ad60_call(float* other, float threshold);
+    unsigned char approxEquals_call(float* other, float threshold);
 };
-static unsigned char approxEquals(S00d5ad60_cls* self, float* other, float threshold);
+static unsigned char approxEquals(approxEquals_Class* self, float* other, float threshold);
 typedef ::__m128 LocalM128;
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
-extern float DAT_01011d78;
+extern float g_fZeroE36120_01011d78;
 static int Hkgeometryutility_IsMaximumAbsoluteComponentNearOne(const float* pVec, float fTol);
-int __cdecl S00d5ad90_Wrap(const float* pVec, float fTol);
-struct S00d5c060_Src
+int __cdecl Hkgeometryutility_IsMaximumAbsoluteComponentNearOne_Wrap(const float* pVec, float fTol);
+struct hkGeometryUtility_Src
 {
     char* m_pData;
     int m_uiItemCount;
     int m_iElementIndex;
 };
-struct S00d5c060_Vec3
+struct hkGeometryUtility_Vec3
 {
     float m_uiX;
     float m_uiY;
     float m_uiZ;
     unsigned int unk0C;
 };
-struct __declspec(align(16)) S00d5c060_Result
+struct __declspec(align(16)) hkGeometryUtility_Result
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -176,8 +176,8 @@ struct __declspec(align(16)) S00d5c060_Result
 };
 char* __cdecl AllocateWithHeader(D5C110Allocator* alloc, int size);
 char* __cdecl hkMemoryRouter_easyFree(D5C110Allocator* owner, char* data);
-void __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(S00d5c060_Result* self, char* data, int count, int flags, float scale);
-S00d5c060_Result hkGeometryUtility_createMinBoundingSphere(const S00d5c060_Src* stridedVertsIn, float radiusEpsilon);
+void __cdecl ComputeMinimumSphereRecursive(hkGeometryUtility_Result* self, char* data, int count, int flags, float scale);
+hkGeometryUtility_Result hkGeometryUtility_createMinBoundingSphere(const hkGeometryUtility_Src* stridedVertsIn, float radiusEpsilon);
 
 extern "C" LocalM128 _mm_load_ps(const float*);
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
@@ -211,7 +211,7 @@ static __forceinline float ScalarAbs(float x)
     return fabs(x);
 }
 
-static __forceinline int S00d5a6e0_FindCol(const float* sub, int start)
+static __forceinline int S_FindCol_FindCol(const float* sub, int start)
 {
     int i;
     for (i = start; i <= 1; i++)
@@ -224,7 +224,7 @@ static __forceinline int S00d5a6e0_FindCol(const float* sub, int start)
 
 // @fnv 0x00d5a6e0
 // src: GUESS 0x00d5a6e0 (confidence: low)
-hkBool __cdecl Object_ProcessEntries_00d5a6e0(float m[3][4], int maxIterations)
+hkBool __cdecl S_FindCol(float m[3][4], int maxIterations)
 {
     float maxLen = 0.0f;
     for (int i = 0; i < 3; i++)
@@ -291,7 +291,7 @@ hkBool __cdecl Object_ProcessEntries_00d5a6e0(float m[3][4], int maxIterations)
         int iIter;
         for (iIter = 0; iIter < maxIterations; iIter++)
         {
-            int iCol = S00d5a6e0_FindCol(afSubDiag, iRow);
+            int iCol = S_FindCol_FindCol(afSubDiag, iRow);
             if (iCol == iRow)
                 break;
             fG = (afDiag[iRow + 1] - afDiag[iRow]) / (2.0f * afSubDiag[iRow]);
@@ -355,12 +355,12 @@ extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_add_ss(LocalM128, LocalM128);
 
-class S00d5ae60_SimdReal
+class S_addByteOffset_SimdReal
 {
   public:
-    S00d5ae60_SimdReal(const LocalM128& x) : m_vValue(x)
+    S_addByteOffset_SimdReal(const LocalM128& x) : m_vValue(x)
     {}
-    S00d5ae60_SimdReal(float x)
+    S_addByteOffset_SimdReal(float x)
     {
         m_vValue = _mm_load_ss(&x);
     }
@@ -379,7 +379,7 @@ class S00d5ae60_SimdReal
     LocalM128 m_vValue;
 };
 
-class S00d5ae60_Vector4
+class S_addByteOffset_Vector4
 {
   public:
     inline void set(float a, float b, float c, float d)
@@ -390,27 +390,27 @@ class S00d5ae60_Vector4
     {
         m_vComponents = _mm_set_ps1(a);
     }
-    inline void setAdd4(const S00d5ae60_Vector4& v0, const S00d5ae60_Vector4& v1)
+    inline void setAdd4(const S_addByteOffset_Vector4& v0, const S_addByteOffset_Vector4& v1)
     {
         m_vComponents = _mm_add_ps(v0.m_vComponents, v1.m_vComponents);
     }
-    inline void setSub4(const S00d5ae60_Vector4& v0, const S00d5ae60_Vector4& v1)
+    inline void setSub4(const S_addByteOffset_Vector4& v0, const S_addByteOffset_Vector4& v1)
     {
         m_vComponents = _mm_sub_ps(v0.m_vComponents, v1.m_vComponents);
     }
-    inline void mul4(const S00d5ae60_SimdReal& s)
+    inline void mul4(const S_addByteOffset_SimdReal& s)
     {
         m_vComponents = _mm_mul_ps(s.broadcast(), m_vComponents);
     }
-    inline void setMul4(const S00d5ae60_SimdReal& r, const S00d5ae60_Vector4& v1)
+    inline void setMul4(const S_addByteOffset_SimdReal& r, const S_addByteOffset_Vector4& v1)
     {
         m_vComponents = _mm_mul_ps(r.broadcast(), v1.m_vComponents);
     }
-    inline void addMul4(const S00d5ae60_SimdReal& r, const S00d5ae60_Vector4& v1)
+    inline void addMul4(const S_addByteOffset_SimdReal& r, const S_addByteOffset_Vector4& v1)
     {
         m_vComponents = _mm_add_ps(m_vComponents, _mm_mul_ps(r.broadcast(), v1.m_vComponents));
     }
-    inline S00d5ae60_SimdReal dot3(const S00d5ae60_Vector4& a) const
+    inline S_addByteOffset_SimdReal dot3(const S_addByteOffset_Vector4& a) const
     {
         LocalM128 x2 = _mm_mul_ps(m_vComponents, a.m_vComponents);
         LocalM128 xySum = _mm_add_ss(_mm_shuffle_ps(x2, x2, 0x55), x2);
@@ -428,28 +428,28 @@ class S00d5ae60_Vector4
     LocalM128 m_vComponents;
 };
 
-template <typename T> inline T* S00d5ae60_addByteOffset(T* base, long offset)
+template <typename T> inline T* S_addByteOffset_addByteOffset(T* base, long offset)
 {
     return reinterpret_cast<T*>(reinterpret_cast<char*>(base) + offset);
 }
 
 // @fnv 0x00d5ae60
 // src: GUESS 0x00d5ae60 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* verts, int numVerts, int striding,
-                                              S00d5ae60_Vector4& halfExtents, const S00d5ae60_Vector4* axes,
-                                              S00d5ae60_Vector4& center)
+static __declspec(noinline) void S_addByteOffset(const float* verts, int numVerts, int striding,
+                                              S_addByteOffset_Vector4& halfExtents, const S_addByteOffset_Vector4* axes,
+                                              S_addByteOffset_Vector4& center)
 {
-    S00d5ae60_Vector4 minV;
+    S_addByteOffset_Vector4 minV;
     minV.SetAllComponents(1.3611281e+38f);
-    S00d5ae60_Vector4 maxV;
+    S_addByteOffset_Vector4 maxV;
     maxV.SetAllComponents(-1.3611281e+38f);
 
     const float* v = verts;
     for (int i = 0; i < numVerts / 3; i++)
     {
-        S00d5ae60_Vector4 p;
+        S_addByteOffset_Vector4 p;
         p.set(v[0], v[1], v[2], 0.0f);
-        v = S00d5ae60_addByteOffset(const_cast<float*>(v), striding);
+        v = S_addByteOffset_addByteOffset(const_cast<float*>(v), striding);
         for (int k = 0; k < 3; k++)
         {
             float d = axes[k].dot3(p);
@@ -459,7 +459,7 @@ static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* ver
                 maxV(k) = d;
         }
         p.set(v[0], v[1], v[2], 0.0f);
-        v = S00d5ae60_addByteOffset(const_cast<float*>(v), striding);
+        v = S_addByteOffset_addByteOffset(const_cast<float*>(v), striding);
         for (int k = 0; k < 3; k++)
         {
             float d = axes[k].dot3(p);
@@ -469,7 +469,7 @@ static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* ver
                 maxV(k) = d;
         }
         p.set(v[0], v[1], v[2], 0.0f);
-        v = S00d5ae60_addByteOffset(const_cast<float*>(v), striding);
+        v = S_addByteOffset_addByteOffset(const_cast<float*>(v), striding);
         for (int k = 0; k < 3; k++)
         {
             float d = axes[k].dot3(p);
@@ -480,7 +480,7 @@ static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* ver
         }
     }
 
-    S00d5ae60_Vector4 c;
+    S_addByteOffset_Vector4 c;
     c.setAdd4(maxV, minV);
     c.mul4(0.5f);
     halfExtents.setSub4(maxV, minV);
@@ -490,15 +490,15 @@ static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* ver
     center.addMul4(c(2), axes[2]);
 }
 
-struct S00d5ae60_Strided
+struct S_addByteOffset_Strided
 {
     const float* m_kVertices;
     int m_iStridedVertexCount;
     int m_iVertexStride;
 };
 
-void S00d5ae60_calcObb(const S00d5ae60_Strided& sv, S00d5ae60_Vector4& halfExtents, S00d5ae60_Vector4* axes,
-                       S00d5ae60_Vector4& center)
+void S_addByteOffset_calcObb(const S_addByteOffset_Strided& sv, S_addByteOffset_Vector4& halfExtents, S_addByteOffset_Vector4* axes,
+                       S_addByteOffset_Vector4& center)
 {
-    Object_ProcessEntries_00d5ae60(sv.m_kVertices, sv.m_iStridedVertexCount, sv.m_iVertexStride, halfExtents, axes, center);
+    S_addByteOffset(sv.m_kVertices, sv.m_iStridedVertexCount, sv.m_iVertexStride, halfExtents, axes, center);
 }

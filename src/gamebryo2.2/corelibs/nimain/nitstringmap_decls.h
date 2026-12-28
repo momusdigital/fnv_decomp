@@ -13,5 +13,5 @@ class NiShader;
 class ShaderBufferRecord;
 void __cdecl NiFree(void*);
 int NiStricmp(const char* s1, const char* s2);
-bool __stdcall Object_ProcessAndTransformResult_00b7fce0(const char* left, const char* right);
+bool __stdcall ScalarDeletingDestructor(const char* left, const char* right);
 #endif

@@ -151,23 +151,24 @@ template <> inline NiPointer<NiNode>::NiPointer() { m_pObject = 0; }
 
 extern "C"
 {
-    extern void* g_012027c0;
+    extern void* g_kNiMeshPSysDataRTTI;
 }
 
 // @fnv 0x00c30a80
 // src: COMMUNITY 0x00c30a80
 void* __cdecl NiMeshPSysData_GetRTTI()
 {
-    return &g_012027c0;
+    return &g_kNiMeshPSysDataRTTI;
 }
 
 void __cdecl operator delete(void* p, unsigned int size);
 
-// Calls FUN_00c309d0, then deletes this with size 0x98 when bit 0 of flags is set, and returns this.
+// Calls NiMeshPSysData_Destruct, then deletes this with size 0x98 when bit 0 of flags is set, and returns this.
 // @fnv 0x00c30bd0
-void* __thiscall NiMeshPSysData::FUN_00c30bd0(unsigned int flags)
+// src: EXE 0x00c30bd0
+void* __thiscall NiMeshPSysData::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c309d0();
+    NiMeshPSysData_Destruct();
     if (flags & 1)
         operator delete(this, 0x98);
     return this;
@@ -175,9 +176,9 @@ void* __thiscall NiMeshPSysData::FUN_00c30bd0(unsigned int flags)
 
 // Removes meshes from the new active count up to the previous count.
 // @fnv 0x00c308d0
-// src: XBOX_PDB 0x00c308d0
+// src: XBOX_RETAIL_PDB 0x00c308d0
 // pdb: NiPSysAirFieldAirFrictionCtlr::`scalar deleting destructor' | NiPSysAirFieldAirFrictionCtlr.obj | debug, object-file run extension, low
-void __thiscall NiMeshPSysData::SetActiveVertexCount_00c308d0(unsigned short usStartIndex)
+void __thiscall NiMeshPSysData::SetActiveVertexCount(unsigned short usStartIndex)
 {
     unsigned short us;
     for (us = usStartIndex; us < m_usActive; us++)
@@ -192,7 +193,7 @@ void __thiscall NiMeshPSysData::SetActiveVertexCount_00c308d0(unsigned short usS
 
 // Registers the particle data and its mesh node.
 // @fnv 0x00c30940
-// src: XBOX_PDB 0x00c30940
+// src: XBOX_RETAIL_PDB 0x00c30940
 bool NiMeshPSysData::RegisterStreamables_00c30940(NiStream& kStream)
 {
     if (!((NiPSysData*)this)->NiPSysData::RegisterStreamables(kStream))
@@ -202,8 +203,8 @@ bool NiMeshPSysData::RegisterStreamables_00c30940(NiStream& kStream)
 }
 
 // @fnv 0x00c30a90
-// src: XBOX_PDB 0x00c30a90
-void __thiscall NiMeshPSysData::ResolveAddedParticles_00c30a90()
+// src: GUESS 0x00c30a90 (confidence: high)
+void __thiscall NiMeshPSysData::ShowAddedParticleMeshes()
 {
     unsigned short us;
     NiAVObject* pkMesh;
@@ -217,29 +218,29 @@ void __thiscall NiMeshPSysData::ResolveAddedParticles_00c30a90()
 }
 
 // @fnv 0x00c30c50
-// src: XBOX_PDB 0x00c30c50
-NiObject* __thiscall NiMeshPSysData::CreateClone_00c30c50(CloningProcess& kCloning)
+// src: XBOX_RETAIL_PDB 0x00c30c50
+NiObject* __thiscall NiMeshPSysData::CreateClone(CloningProcess& kCloning)
 {
     NiMeshPSysData* pkObject;
     void* pMemory = BSFadeNode::operator new(0x98);
     if (pMemory)
-        pkObject = ((NiMeshPSysData*)pMemory)->FUN_00c30c00();
+        pkObject = ((NiMeshPSysData*)pMemory)->ConstructNiMeshPSysData();
     else
         pkObject = 0;
     CloneTo(pkObject, kCloning);
     return (NiObject*)pkObject;
 }
 
-void __stdcall FUN_00c255b0(StrArr*);
-char* __cdecl _FUN_00a7d330(const char*);
+void __stdcall NiPSysData_GetViewerStrings(StrArr*);
+char* __cdecl NiGetViewerString_00a7d330(const char*);
 // @fnv 0x00c31210
-// src: XBOX_PDB 0x00c31210
+// src: XBOX_RETAIL_PDB 0x00c31210
 // pdb: NiMeshPSysData::GetViewerStrings | NiMeshPSysData.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiMeshPSysData_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00c255b0(pkStrings);
-    char* pszStr = _FUN_00a7d330((const char*)g_012027c0);
+    NiPSysData_GetViewerStrings(pkStrings);
+    char* pszStr = NiGetViewerString_00a7d330((const char*)g_kNiMeshPSysDataRTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiAlloc = pkStrings->m_usMaxSize;
     if (uiSize >= uiAlloc)
@@ -248,7 +249,7 @@ void __stdcall NiMeshPSysData_GetViewerStrings(StrArr* pkStrings)
 }
 
 // @fnv 0x00c30920
-// src: XBOX_PDB 0x00c30920
+// src: XBOX_RETAIL_PDB 0x00c30920
 // pdb: NiPSysAirFieldAirFrictionCtlr::~NiPSysAirFieldAirFrictionCtlr | NiPSysAirFieldAirFrictionCtlr.obj | debug, object-file run extension, low
 void NiMeshPSysData::ProcessClone_00c30920(CloningProcess& kCloning)
 {
@@ -261,7 +262,7 @@ NiMeshPSysData* __cdecl CreateNiMeshPSysData()
 {
     void* object = BSFadeNode::operator new(0x98);
     if (object)
-        return static_cast<NiMeshPSysData*>(object)->FUN_00c30c00();
+        return static_cast<NiMeshPSysData*>(object)->ConstructNiMeshPSysData();
     return 0;
 }
 
@@ -294,8 +295,8 @@ struct Mesh308Compat
 };
 
 // @fnv 0x00c30970
-// src: XBOX_PDB 0x00c30970
-char __thiscall NiMeshPSysData::IsEqual_00c30970(NiMeshPSysData* other)
+// src: EXE 0x00c30970
+char __thiscall NiMeshPSysData::NiObject_ScalarDeletingDestructor(NiMeshPSysData* other)
 {
     if (!((NiPSysData*)this)->NiPSysData::IsEqual(other))
         return 0;
@@ -346,8 +347,8 @@ void NiMeshPSysData::CloneTo(NiMeshPSysData* pkDest, CloningProcess& kCloning)
 }
 
 // @fnv 0x00c30b70
-// src: XBOX_PDB 0x00c30b70
-void __thiscall NiMeshPSysData::LinkObject_00c30b70(NiStream& kStream)
+// src: EXE 0x00c30b70
+void __thiscall NiMeshPSysData::ScalarDeletingDestructor_00c30b70(NiStream& kStream)
 {
     NiPSysData::LinkObject(kStream);
     NiObject* pkNode = kStream.GetLoadedObject();
@@ -436,6 +437,7 @@ extern "C" void __cdecl _NiFreeC30(void* pvMem) throw();
 
 // Deletes each pool before releasing the pool array and mesh node.
 // @fnv 0x00c309d0
+// src: XBOX_RETAIL_PDB 0x00c309d0
 // pdb: NiMeshPSysData::~NiMeshPSysData | NiMeshPSysData.obj | retail, upstream name already matches, high
 NiMeshPSysData::~NiMeshPSysData() throw()
 {
@@ -448,6 +450,7 @@ NiMeshPSysData::~NiMeshPSysData() throw()
 
 // Initializes the mesh node reference and pool array.
 // @fnv 0x00c30c00
+// src: GUESS 0x00c30c00 (confidence: high)
 NiMeshPSysData::NiMeshPSysData() throw()
 {}
 
@@ -499,7 +502,7 @@ struct NiParticleInfoSI
 };
 
 // @fnv 0x00c30e80
-// src: XBOX_PDB 0x00c30e80
+// src: XBOX_RETAIL_PDB 0x00c30e80
 // pdb: NiMeshPSysData::RemoveParticle | NiMeshPSysData.obj | retail, upstream name already matches, high
 // pdb params: usParticle
 // pdb locals: usLastParticle, usGeneration, spRemovedParticle, spLastMesh
@@ -536,6 +539,7 @@ void NiMeshPSysData::RemoveParticle(unsigned short usParticle)
 
 // Resizes the generation pools, initializing new pools to the default capacity.
 // @fnv 0x00c30f90
+// src: XBOX_RETAIL_PDB 0x00c30f90
 // pdb: NiMeshPSysData::SetNumGenerations | NiMeshPSysData.obj | retail, object-file gap fill, high
 // pdb params: uiNumGenerations
 // pdb locals: uiLoop, uiOldSize, pkPool
@@ -578,11 +582,11 @@ inline void AddPool(NiTObjectArray<NiMeshPSysDataPool>& kPools, unsigned int uiI
 
 // Loads base particle data, fills pools for older versions, and otherwise reads pool sizes and creates a pool for each nonzero size.
 // @fnv 0x00c31090
-// src: XBOX_PDB 0x00c31090
+// src: XBOX_RETAIL_PDB 0x00c31090
 // pdb: NiMeshPSysData::LoadBinary | NiMeshPSysData.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: uiNumGenerations, bFill, uiGenerationPoolSize, uiLoop, pkPool
-void NiMeshPSysData::LoadBinary_00c31090(NiStream& kStream)
+void NiMeshPSysData::NiMeshPSysData_LoadBinary(NiStream& kStream)
 {
     unsigned int uiPoolSize;
     unsigned int uiNumGenerations;

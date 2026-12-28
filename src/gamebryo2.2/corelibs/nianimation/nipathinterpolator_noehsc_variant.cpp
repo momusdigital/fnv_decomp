@@ -53,6 +53,7 @@ class FloatDataRangeOps : public NiFloatData
 };
 
 // @fnv 0x00a3e6f0
+// src: XBOX_RETAIL_PDB 0x00a3e6f0
 // pdb: NiPathInterpolator::GetSequenceInterpolator | NiPathInterpolator.obj | retail, object-file gap fill, high
 // pdb params: fStartTime, fEndTime
 // pdb locals: pkSeqInterp, spNewPctData

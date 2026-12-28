@@ -50,14 +50,14 @@ struct CF6DE0HandlePair
 
 struct CF6DE0PhantomBroadPhaseListener
 {
-    void UpdateFields_00cf6de0(CF6DE0HandlePair& pair);
+    void addCollisionPair(CF6DE0HandlePair& pair);
 };
 
 // @fnv 0x00cf6de0
-// src: GUESS 0x00cf6de0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00cf6de0
 // pdb: hkpPhantomBroadPhaseListener::addCollisionPair | hkpPhantomBroadPhaseListener.obj | retail, vtable slot, high
 // pdb params: pair
-void CF6DE0PhantomBroadPhaseListener::UpdateFields_00cf6de0(CF6DE0HandlePair& pair)
+void CF6DE0PhantomBroadPhaseListener::addCollisionPair(CF6DE0HandlePair& pair)
 {
     if (pair.m_kPointA->m_type == 2)
     {
@@ -102,6 +102,7 @@ struct DispatchTarget
 
 // For each pair member whose tag is 2, resolves a relative target and calls its v24 with the other member's offset-adjusted pointer.
 // @fnv 0x00cf6e40
+// src: XBOX_RETAIL_PDB 0x00cf6e40
 // pdb: hkpPhantomBroadPhaseListener::removeCollisionPair | hkpPhantomBroadPhaseListener.obj | retail, vtable slot, high
 // pdb params: pair
 void __stdcall DispatchPairTargets(RefPair* pair)

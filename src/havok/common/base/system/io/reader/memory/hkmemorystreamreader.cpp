@@ -11,7 +11,7 @@
 // hkMemoryRouter is the shared router layout: TLS accessor 0x00c85750, heap at +0x10.
 
 
-struct FUN_00e059e0
+struct GetCurrentOffset_Class
 {
     int m_00;
     int m_04;
@@ -23,7 +23,7 @@ struct FUN_00e059e0
 };
 
 // @fnv 0x00e059e0
-int __thiscall FUN_00e059e0::GetCurrentOffset()
+int __thiscall GetCurrentOffset_Class::GetCurrentOffset()
 {
     if (m_14 >= 0)
     {
@@ -54,15 +54,15 @@ unsigned char* __thiscall hkMemoryStreamReader::IsSupported(unsigned char* suppo
 
 hkMemoryRouter* __cdecl _D1A0E0GetMemoryRouter();
 
-struct FUN_00e05bf0Class : hkMemoryStreamReader
+struct ScalarDeletingDestructor_Class : hkMemoryStreamReader
 {
-    void __thiscall FUN_00e05bb0();
-    hkMemoryStreamReader* __thiscall FUN_00e05bf0(int flags);
+    void __thiscall hkMemoryStreamReader_Destruct();
+    hkMemoryStreamReader* __thiscall ScalarDeletingDestructor(int flags);
 };
 
-hkMemoryStreamReader* __thiscall FUN_00e05bf0Class::FUN_00e05bf0(int flags)
+hkMemoryStreamReader* __thiscall ScalarDeletingDestructor_Class::ScalarDeletingDestructor(int flags)
 {
-    FUN_00e05bb0();
+    hkMemoryStreamReader_Destruct();
 
     if (flags & 1)
     {
@@ -73,7 +73,7 @@ hkMemoryStreamReader* __thiscall FUN_00e05bf0Class::FUN_00e05bf0(int flags)
     return this;
 }
 
-struct FUN_00e059d0_cls
+struct hkMemoryStreamReader_setMark_Class
 {
     int unk00;
     int unk04;
@@ -86,13 +86,13 @@ struct FUN_00e059d0_cls
 
 // @fnv 0x00e059d0
 // src: HAVOK_LIB 0x00e059d0
-unsigned char* FUN_00e059d0_cls::hkMemoryStreamReader_setMark(unsigned char* supported)
+unsigned char* hkMemoryStreamReader_setMark_Class::hkMemoryStreamReader_setMark(unsigned char* supported)
 {
     m_14 = m_0c;
     return 0;
 }
 
-// FUN_00e05a00: sets the flag byte pointed to by the argument to 1 and returns the argument.
+// hkMemoryStreamReader_seekTellSupported: sets the flag byte pointed to by the argument to 1 and returns the argument.
 // @fnv 0x00e05a00
 // src: HAVOK_SRC 0x00e05a00
 unsigned char* __stdcall hkMemoryStreamReader_seekTellSupported(unsigned char* supported)
@@ -120,14 +120,14 @@ hkBool MemoryStreamEndState::IsNotAtEnd() const
     return m_iEnd != m_iCurrent + 1;
 }
 
-struct FUN_00e05a10_cls : hkMemoryStreamReader
+struct hkMemoryStreamReader_seek_Class : hkMemoryStreamReader
 {
     int __thiscall hkMemoryStreamReader_seek(int arg4, int mode);
 };
 // Computes a new stream position from arg4 and mode, clamps it to [0, m_10], stores it in m_0c and returns whether clamping occurred.
 // @fnv 0x00e05a10
 // src: HAVOK_LIB 0x00e05a10
-int __thiscall FUN_00e05a10_cls::hkMemoryStreamReader_seek(int aiOffset, int mode)
+int __thiscall hkMemoryStreamReader_seek_Class::hkMemoryStreamReader_seek(int aiOffset, int mode)
 {
     int edx = -1;
     switch (mode)
@@ -161,7 +161,7 @@ int __thiscall FUN_00e05a10_cls::hkMemoryStreamReader_seek(int aiOffset, int mod
     return result;
 }
 
-struct FnvCpu_FUN_00e05a70_CpuObject
+struct GetValue_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -171,12 +171,12 @@ struct FnvCpu_FUN_00e05a70_CpuObject
 };
 // @fnv 0x00e05a70
 // src: GUESS 0x00e05a70 (confidence: low)
-int FnvCpu_FUN_00e05a70_CpuObject::GetValue()
+int GetValue_FnvCpu_FUN_CpuObject::GetValue()
 {
     return value;
 }
 
-struct FUN_00e05a80Class
+struct ArchiveFile
 {
     virtual void first();
     virtual void second();
@@ -193,10 +193,11 @@ struct FUN_00e05a80Class
 extern "C" void __cdecl hkString_memCpy(void* destination, const void* source, int count);
 
 // @fnv 0x00e05a80
+// src: XBOX_RETAIL_PDB 0x00e05a80
 // pdb: ArchiveFile::ReadFromBuffer | Archive_Xenon.obj | retail, upstream name already matches, high; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): apReadBuffer, aiByteCount
 // pdb locals (unverified): uiAvailBufferBytes, uiRead, ioffset, iarchivePos, ialignedArchivePos, iamountRead, isizeToRead
-int __thiscall FUN_00e05a80Class::ReadFromBuffer(void* destination, int count)
+int __thiscall ArchiveFile::ReadFromBuffer(void* destination, int count)
 {
     unsigned char state;
     if (*checkState(&state))
@@ -212,7 +213,7 @@ int __thiscall FUN_00e05a80Class::ReadFromBuffer(void* destination, int count)
     return 0;
 }
 
-struct FUN_00e05af0_Obj : hkMemoryStreamReader
+struct skip_Class : hkMemoryStreamReader
 {
     virtual void vf00();
     virtual void vf04();
@@ -223,9 +224,10 @@ struct FUN_00e05af0_Obj : hkMemoryStreamReader
 };
 
 // @fnv 0x00e05af0
+// src: XBOX_RETAIL_PDB 0x00e05af0
 // pdb: hkMemoryStreamReader::skip | hkMemoryStreamReader.obj | retail, vtable slot, high
 // pdb params: nbytes
-int __thiscall FUN_00e05af0_Obj::ReadBytes(int nbytes)
+int __thiscall skip_Class::ReadBytes(int nbytes)
 {
     int local;
     unsigned char* result = IsNotAtEnd(((unsigned char*)&local) + 3);
@@ -254,7 +256,7 @@ extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance() throw();
 void* __cdecl AllocateWithHeader(hkMemoryAllocator& kAlloc, int iNumBytes) throw();
 void __cdecl hkString_memCpy(void* pvDst, const void* pvSrc, int iNumBytes) throw();
 
-class FUN_00e05b40 : public hkReferencedObject
+class hkMemoryStreamReader_View : public hkReferencedObject
 {
   public:
     void* m_data;
@@ -263,15 +265,16 @@ class FUN_00e05b40 : public hkReferencedObject
     int unk14;
     int m_external;
 
-    FUN_00e05b40(void* mem, int memSize, int mt) throw();
-    virtual ~FUN_00e05b40() throw();
+    hkMemoryStreamReader_View(void* mem, int memSize, int mt) throw();
+    virtual ~hkMemoryStreamReader_View() throw();
 };
 
 // Stores size and external flag; if not external, allocates size bytes from the router heap and copies data into it, otherwise keeps the data pointer.
 // @fnv 0x00e05b40
+// src: XBOX_RETAIL_PDB 0x00e05b40
 // pdb: hkMemoryStreamReader::hkMemoryStreamReader | hkMemoryStreamReader.obj | retail, object-file gap fill, high
 // pdb params: mem, memSize, mt
-FUN_00e05b40::FUN_00e05b40(void* mem, int memSize, int mt) throw()
+hkMemoryStreamReader_View::hkMemoryStreamReader_View(void* mem, int memSize, int mt) throw()
 {
     unk0C = 0;
     m_iElementCount = memSize;
@@ -288,7 +291,7 @@ FUN_00e05b40::FUN_00e05b40(void* mem, int memSize, int mt) throw()
     }
 }
 
-namespace fnv_00e05bb0 {
+namespace fnv_hkMemoryStreamReader {
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 void __cdecl hkMemoryRouter_easyFree(hkMemoryAllocator* pAllocator, void* p) throw();
 
@@ -314,13 +317,14 @@ class MemoryStreamStorage : public hkReferencedObject
             hkDeallocateE05B(m_data);
     }
 
-    void FUN_00e05bb0();
+    void hkMemoryStreamReader_Destruct();
 };
 
 // @fnv 0x00e05bb0
+// src: XBOX_RETAIL_PDB 0x00e05bb0
 // pdb: hkMemoryStreamReader::~hkMemoryStreamReader | hkMemoryStreamReader.obj | retail, object-file gap fill, high
-void MemoryStreamStorage::FUN_00e05bb0()
+void MemoryStreamStorage::hkMemoryStreamReader_Destruct()
 {
     this->MemoryStreamStorage::~MemoryStreamStorage();
 }
-}  // namespace fnv_00e05bb0
+}  // namespace fnv_hkMemoryStreamReader

@@ -4,6 +4,7 @@
 #include "../../include/BGSLoadFormBuffer.h"
 
 // @fnv 0x0050ad40
+// src: XBOX_RETAIL_PDB 0x0050ad40
 // pdb: TESLevCreature::InitItem | TESLevCreature.obj | retail, upstream name already matches, high
 void TESLevCreature::InitItem()
 {
@@ -16,6 +17,7 @@ void TESLevCreature::InitItem()
 
 // Loads the leveled item's base form data and its leveled list data from the given load buffer.
 // @fnv 0x0050b390
+// src: XBOX_RETAIL_PDB 0x0050b390
 // pdb: TESLevItem::LoadGame | TESLevItem.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void TESLevItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -25,6 +27,7 @@ void TESLevItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x0050a930
+// src: XBOX_RETAIL_PDB 0x0050a930
 // pdb: TESLevCharacter::Load | TESLevCharacter.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: formid, pMessage, fileLevObj, pextra, cdata, itempint, isize, pdata
@@ -64,16 +67,16 @@ bool TESLevCharacter::LoadForm(TESFile* apFile)
                 apFile->GetChunkData(&levelEntry, 12);
                 if (apFile->IsEndianConversionRequired())
                     ((LeveledObject*)&levelEntry)->LEVELED_OBJECT_FILE_Endian();
-                DAT_011c8e64 = AddLeveledObject(levelEntry.level, levelEntry.count, levelEntry.form, 0);
+                g_pLastLeveledObject = AddLeveledObject(levelEntry.level, levelEntry.count, levelEntry.form, 0);
                 break;
             }
             case 0x44454f43:
-                if (DAT_011c8e64)
+                if (g_pLastLeveledObject)
                 {
                     ContainerItemExtra* extra = new ContainerItemExtra;
                     extra->Load(apFile);
-                    DAT_011c8e64->extra = extra;
-                    DAT_011c8e64 = 0;
+                    g_pLastLeveledObject->extra = extra;
+                    g_pLastLeveledObject = 0;
                 }
                 break;
             }
@@ -113,8 +116,8 @@ bool TESLevCharacter::LoadForm(TESFile* apFile)
     return true;
 }
 
-namespace fnv_0050b3c0 {
-struct FUN_0050b3c0_shell : public TESLevItem
+namespace fnv_Revert {
+struct TESLevItem_View : public TESLevItem
 {
     void TESLevCharacter_Revert(BGSLoadFormBuffer*);
 };
@@ -126,20 +129,20 @@ struct TESLeveledList_Revert_Access
 
 // Reverts the TESForm base and then the leveled list at offset 0x30 using the load game buffer.
 // @fnv 0x0050b3c0
-// src: COMMUNITY 0x0050b3c0
+// src: XBOX_RETAIL_PDB 0x0050b3c0
 // pdb: TESLevItem::Revert | TESLevItem.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void FUN_0050b3c0_shell::TESLevCharacter_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
+void TESLevItem_View::TESLevCharacter_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::Revert(reinterpret_cast<unsigned int>(apLoadGameBuffer));
     reinterpret_cast<TESLeveledList_Revert_Access*>(reinterpret_cast<char*>(this) + 0x30)->Revert(apLoadGameBuffer);
 }
-}  // namespace fnv_0050b3c0
+}  // namespace fnv_Revert
 
-struct FUN_00487650
+struct TESLeveledList_View
 {
-    FUN_00487650();
-    ~FUN_00487650();
+    TESLeveledList_View();
+    ~TESLeveledList_View();
     virtual void vf();
     int v[6];
 };
@@ -150,14 +153,15 @@ struct B2_4fe
     virtual void vf2();
     int w;
 };
-struct FUN_0050a770 : public TESBoundAnimObject, public FUN_00487650, public B2_4fe
+struct TESLevCharacter_View : public TESBoundAnimObject, public TESLeveledList_View, public B2_4fe
 {
-    FUN_0050a770();
-    ~FUN_0050a770();
+    TESLevCharacter_View();
+    ~TESLevCharacter_View();
 };
 // @fnv 0x0050a770
+// src: XBOX_RETAIL_PDB 0x0050a770
 // pdb: TESLevCharacter::TESLevCharacter | TESLevCharacter.obj | retail, call graph, high
-FUN_0050a770::FUN_0050a770()
+TESLevCharacter_View::TESLevCharacter_View()
 {
     SetFormType((ENUM_FORM_ID)0x2d);
     ClearData();
@@ -165,34 +169,35 @@ FUN_0050a770::FUN_0050a770()
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_0050a820_shell
+struct TESForm_View
 {
-    void FUN_0050a850();
-    void* FUN_0050a820(unsigned int);
+    void DestroyLevCharacter_Class();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_0050a850, then deallocates this when flags has bit 0 set, and returns this.
+// Calls DestroyLevCharacter_Class, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0050a820
+// src: EXE 0x0050a820
 // pdb: TESLevCharacter::`scalar deleting destructor' | TESLevCharacter.obj | retail, vtable slot, high
-void* FUN_0050a820_shell::FUN_0050a820(unsigned int flags)
+void* TESForm_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0050a850();
+    DestroyLevCharacter_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void TESForm_CopyAllComponents(TESForm*);
     void TESLevCharacter_Copy(TESForm*);
 };
-// Casts apCopy to TESLevCharacter and, if the cast succeeds, calls FUN_004851b0 with apCopy.
+// Casts apCopy to TESLevCharacter and, if the cast succeeds, calls CopyAllComponents with apCopy.
 // @fnv 0x0050acb0
-// src: XBOX_PDB 0x0050acb0
+// src: XBOX_RETAIL_PDB 0x0050acb0
 // pdb: TESLevCharacter::Copy | TESLevCharacter.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pllcopy
-void FUN_005e78f0_t::TESLevCharacter_Copy(TESForm* apCopy)
+void Copy_Class_005e78f0::TESLevCharacter_Copy(TESForm* apCopy)
 {
     TESLevCharacter* pllcopy = dynamic_cast<TESLevCharacter*>(apCopy);
     if (!pllcopy)
@@ -208,9 +213,9 @@ class Entry : public TESLevCharacter
     bool TESLevCharacter_Compare(TESForm*);
 };
 
-// Returns true if the cast fails or FUN_00485270 returns true for the compared object.
+// Returns true if the cast fails or CompareAllComponents returns true for the compared object.
 // @fnv 0x0050acf0
-// src: XBOX_PDB 0x0050acf0
+// src: XBOX_RETAIL_PDB 0x0050acf0
 // pdb: TESLevCharacter::Compare | TESLevCharacter.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp

@@ -61,8 +61,8 @@ public:
     virtual bool LoadCacheFile();
     virtual bool CanCreateDirectory();
     virtual bool vf28();
-    virtual char IsLoaded_00ee8aa0();
-    virtual unsigned char IsLocked_00ee8ab0();
+    virtual char IsCacheLoaded();
+    virtual unsigned char IsCacheLocked();
     virtual bool RemoveMissingKeys(void* keys, void* entries);
     virtual void UpdatePathString() throw();
     virtual bool NiGPUProgramCache_AppendEntry(void* pvArg, void* pvArgCur);
@@ -81,9 +81,9 @@ public:
         return reinterpret_cast<ObjectMap&>(m_kObjectMap);
     }
 
-    bool FUN_00ee8e70();
+    bool NiGPUProgramCache_Clear();
     char* GetShaderProfile();
-    bool Save_00ee9620();
+    bool NiGPUProgramCache_Save();
     bool CanOpen();
     bool CanSave();
     void onStringChanged();

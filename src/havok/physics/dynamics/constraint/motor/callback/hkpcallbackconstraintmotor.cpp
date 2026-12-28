@@ -4,44 +4,44 @@
 
 #include "havok/hkpCallbackConstraintMotor.h"
 
-struct FUN_00e483d0_Class;
+struct hkpCallbackConstraintMotor_View;
 
-struct FUN_00e483d0_Allocator
+struct hkpCallbackConstraintMotor_Allocator
 {
     virtual void unused() = 0;
     virtual void* allocate(unsigned int size) = 0;
 };
 
-struct FUN_00e483d0_Router
+struct hkpCallbackConstraintMotor_Router
 {
     unsigned char padding[0x10];
-    FUN_00e483d0_Allocator* allocator;
+    hkpCallbackConstraintMotor_Allocator* allocator;
 };
 
-struct FUN_00e483d0_Object
+struct clone_Class
 {
     virtual void unused() = 0;
     unsigned short type;
 
-    void FUN_00e48400(FUN_00e483d0_Class* source);
+    void ConstructCallbackConstraintMotorCopy_Class(hkpCallbackConstraintMotor_View* source);
 };
 
-struct FUN_00e483d0_Class
+struct hkpCallbackConstraintMotor_View
 {
     void hkpCallbackConstraintMotor_clone();
 };
 
-FUN_00e483d0_Router* __cdecl _D1A0E0GetMemoryRouter();
+hkpCallbackConstraintMotor_Router* __cdecl _D1A0E0GetMemoryRouter();
 
-// Allocates a 0x28-byte object via the memory router's allocator, sets its type to 0x28, and passes this to its FUN_00e48400 method.
+// Allocates a 0x28-byte object via the memory router's allocator, sets its type to 0x28, and passes this to its ConstructCallbackConstraintMotorCopy_Class method.
 // @fnv 0x00e483d0
-// src: HAVOK_LIB 0x00e483d0
+// src: XBOX_RETAIL_PDB 0x00e483d0
 // pdb: hkpCallbackConstraintMotor::clone | hkpCallbackConstraintMotor.obj | retail, upstream name already matches, high
-void FUN_00e483d0_Class::hkpCallbackConstraintMotor_clone()
+void hkpCallbackConstraintMotor_View::hkpCallbackConstraintMotor_clone()
 {
-    FUN_00e483d0_Router* router = _D1A0E0GetMemoryRouter();
-    FUN_00e483d0_Object* object = static_cast<FUN_00e483d0_Object*>(router->allocator->allocate(0x28));
+    hkpCallbackConstraintMotor_Router* router = _D1A0E0GetMemoryRouter();
+    clone_Class* object = static_cast<clone_Class*>(router->allocator->allocate(0x28));
 
     object->type = 0x28;
-    object->FUN_00e48400(this);
+    object->ConstructCallbackConstraintMotorCopy_Class(this);
 }

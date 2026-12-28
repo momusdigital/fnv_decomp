@@ -139,7 +139,7 @@ public:
     PackageTargetRecord* GetTarget();
     LocationDescriptor* GetLocation();
     LocationDescriptor* GetPackageSecondLocation();
-    LocationDescriptor* FUN_0055b980();               // 0x0055b980: returns location (+0x2c)
+    LocationDescriptor* GetText_0055b980();               // 0x0055b980: returns location (+0x2c)
     TESUseWeaponPackageData* GetWeaponUseData();      // 0x006758f0: packageData when GetPackType() == 0x10
     bool GetAlwaysSneak();                            // 0x0067a4f0: packageFlags (+0x1c) & 0x20000
     TESObjectREFR* GetTargetForActor(Actor* apActor, bool abSkipExistingFollowers);
@@ -157,7 +157,7 @@ public:
     void SetMustReachLocation(bool enabled);
     void SetMustComplete(bool enabled);
     void SetTargetFromReference(TESObjectREFR* reference);
-    void AddRef();
+    unsigned int AddRef();
     int Release();
     unsigned int GetRefCount();
     void RemoveAvoidedRef(TESObjectREFR* reference);
@@ -182,10 +182,10 @@ public:
     bool HasFlag400000();
     void SetFlag400000(bool enabled);
 
-    unsigned int FUN_00441110();
-    int FUN_0041ca90();
+    unsigned int GetMinLevel_00441110();
+    int GetPackType_Class();
     DurationData* TESPackage_GetPackageSchedule();
-    bool FUN_00441b00();
+    bool GetForceUnequipWeapon_00441b00();
     bool TESPackage_GetLockDoorsAtStart();
     TESIdleForm* TESPackage_GetOnBeginIdle();
     bool GetUnlockDoorsAtStart();
@@ -209,16 +209,16 @@ public:
     bool SandboxGetLocationIsLinkedRef();
     bool AmbushGetLocationAtLinkedRef();
     unsigned int GetSearchLocationRadius(MobileObject* apActor);
-    TESObjectREFR* GetLocationReference_00676140(MobileObject* actor);
-    unsigned int FUN_00676280(MobileObject* apActor);
+    TESObjectREFR* GetLocationReference(MobileObject* actor);
+    unsigned int GetLocationRadius(MobileObject* apActor);
     bool HasActorCompletedPackage(Actor* actor);
-    bool FUN_00678610();
+    bool IsInterruptPackage();
     bool GetAlwaysRun();
     void CopyAllFlags(TESPackage* package);
     void CopyAllFlags(void* context);
     bool GetMustComplete();
     bool TESPackage_GetDrawWeaponFlag();                              // 0x0067a460: package flags (+0x1c) & 0x800000
-    bool FUN_008e9620();                              // 0x008e9620 (HighProcess::ProcessActivate 0x008e9640)
+    bool GetFlag_Class_008e9620();                              // 0x008e9620 (HighProcess::ProcessActivate 0x008e9640)
     const NiPoint3 TESPackage_GetSecondLocationCoord(MobileObject* apActor); // 0x00675360
     void* TESPackage_GetSecondLocationWorld(MobileObject* apActor);          // 0x00674fd0
     bool TESPackage_AmbushGetHideWhileAmbushing();                              // 0x008eea80
@@ -227,34 +227,34 @@ public:
     int TES_QPlaceableWaterCount();                               // 0x004036b0: returns +0xb8
     TESPatrolPackageData* GetPatrolData();            // 0x00675950
     bool IsTargetInRange(Actor* apActor, float aiRadius); // 0x00677570
-    PackageTargetRecord* FUN_00671d10();             // 0x00671d10
-    bool FUN_00674d40();                              // 0x00674d40
+    PackageTargetRecord* GetData_00671d10();             // 0x00671d10
+    bool IsMustComplete_00674d40();                              // 0x00674d40
     unsigned int TESPackage_GetInitialTargetCount();                      // 0x00672930
     NiPoint3 TESPackage_GetLocationCoord(Actor* apActor);              // 0x00675de0
     void TESPackage_GetLocationCoord(NiPoint3& apActor, Actor* actor);   // 0x00675de0: the same call written with its return slot
     void* TESPackage_GetLocationCell(Actor* apActor);                 // 0x00675c20
-    int FUN_00675a50(Actor* actor, float value, int flags); // 0x00675a50
+    int GetLocationWorld(Actor* actor, float value, int flags); // 0x00675a50
     bool TESPackage_GetWaiting(); // 0x008a6290
     TESObjectREFR* CombatController_GetTarget(); // 0x004030b0
-    float FUN_006787e0(Actor*, int, int); // 0x006787e0, explicit folded arguments
+    float GetPackageRadiusActorToRefTarget(Actor*, int, int); // 0x006787e0, explicit folded arguments
     bool TESPackage_SearchGetAllowBuying(); // 0x008e30e0
     bool TESPackage_SearchGetAllowKilling(); // 0x008e3100
-    bool FUN_008e3120(); // 0x008e3120
-    LocationDescriptor* FUN_00672dd0(); // 0x00672dd0
+    bool IsFlag400Set(); // 0x008e3120
+    LocationDescriptor* TESPackage_GetPackageSecondLocation(); // 0x00672dd0
     void* TESPackage_GetSecondLocationCell(MobileObject*); // 0x006751a0
-    void* FUN_00675a50(Actor*); // 0x00675a50: the original uses folded stack arguments
-    float FUN_00678670(MobileObject*, bool); // 0x00678670
-    bool FUN_00672710(); // 0x00672710
+    void* GetLocationWorld(Actor*); // 0x00675a50: the original uses folded stack arguments
+    float GetPackageRadiusActorToLocation(MobileObject*, bool); // 0x00678670
+    bool GetDialogueSayToFlag(); // 0x00672710
     TESPackage* TESPackage_GetDialogueTopic(); // 0x00672760
     bool TESPackage_GetDialogueNoHeadtrack(); // 0x00672800
     template <class Point> Point TESPackage_GetLocationCoord(Actor*); // 0x00675de0: aggregate result ABI
-    float FUN_00678670(Actor*); // 0x00678670: folded stack arguments
+    float GetPackageRadiusActorToLocation(Actor*); // 0x00678670: folded stack arguments
     bool TESPackage_GetPCContinue();
-    void FUN_00826b40(bool); // 0x00826b40
-    void FUN_00826b90(bool); // 0x00826b90
-    int FUN_006733e0(); // 0x006733e0
-    void FUN_00673400(int); // 0x00673400
-    bool FUN_008a67d0();
+    void SetMustReachLocation_00826b40(bool); // 0x00826b40
+    void SetMustComplete_00826b90(bool); // 0x00826b90
+    int GetParentQuest_006733e0(); // 0x006733e0
+    void SetRegion(int); // 0x00673400
+    bool IsEmpty();
     bool TESPackage_GetMustReachLocation();
     bool TESPackage_GetNoIdlesFlag();
     TESTopic* TESPackage_GetOnBeginTopicInfo();
@@ -263,9 +263,9 @@ public:
     TESIdleForm* TESPackage_GetOnEndIdle();
     TESTopic* TESPackage_GetOnEndTopicInfo();
     Script* TESPackage_GetOnEndScript();
-    void F671d30(PkgLocation* location);
-    void F672fc0(PkgTarget* target);
-    void F984f60(int arg);
+    void TESPackage_SetPackageLocation(PkgLocation* location);
+    void TESPackage_SetPackageTarget(PkgTarget* target);
+    void FORenderedTerminal_Construct(int arg);
 
     static TESPackage* CreatePackageForType(::PTYPE aPackageType);
     static TESPackage* CreatePackageForType(int aPackageType);

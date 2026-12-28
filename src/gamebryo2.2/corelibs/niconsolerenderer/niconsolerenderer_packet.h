@@ -2,7 +2,7 @@
 #ifndef FNV_RENDERER_PACKET_H
 #define FNV_RENDERER_PACKET_H
 
-extern const char DAT_010ae590[];
+extern const char str_NiRenderer[];
 extern "C" __declspec(dllimport) void __stdcall fnv_EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall fnv_LeaveCriticalSection(void*);
 class NiConsoleRendererPacketVTable

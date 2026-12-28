@@ -7,12 +7,12 @@
 // pdb: class NiPSysFieldMagnitudeCtlr, size 0x40, bases: NiPSysModifierFloatCtlr, 0 members
 struct NiPSysFieldMagnitudeCtlr : NiPSysModifierFloatCtlr
 {
-    void __thiscall UpdateFields_00c29ea0(float& fValue);
+    void __thiscall GetModifierFloatAt1C(float& fValue);
 };
 
 // @fnv 0x00c29ea0
 // src: GUESS 0x00c29ea0 (confidence: low)
-void __thiscall NiPSysFieldMagnitudeCtlr::UpdateFields_00c29ea0(float& fValue)
+void __thiscall NiPSysFieldMagnitudeCtlr::GetModifierFloatAt1C(float& fValue)
 {
     fValue = *(float*)((char*)m_pkModifier + 0x1C);
 }
@@ -41,7 +41,7 @@ void __thiscall NiPSysFieldMagnitudeCtlr_shell::SetTargetModifierFloat7(float va
 void __stdcall NiPSysModifierFloatCtlr_GetViewerStrings(StrArr*);
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 // @fnv 0x00c2b1b0
-// src: XBOX_PDB 0x00c2b1b0
+// src: XBOX_RETAIL_PDB 0x00c2b1b0
 // pdb: NiPSysFieldMagnitudeCtlr::GetViewerStrings | NiPSysFieldMagnitudeCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiPSysFieldMagnitudeCtlr_GetViewerStrings(StrArr* pkStrings)
@@ -73,18 +73,18 @@ struct Node : Base
 
 struct Owner
 {
-    void FUN_00c32de0(Node* node, int arg);
+    void CopyMemberData_00c32de0(Node* node, int arg);
     Node* NiPSysFieldMagnitudeCtlr_CreateClone(int kCloning);
 };
 
 // @fnv 0x00c2b160
-// src: XBOX_PDB 0x00c2b160
+// src: XBOX_RETAIL_PDB 0x00c2b160
 // pdb: NiPSysFieldMagnitudeCtlr::CreateClone | NiPSysFieldMagnitudeCtlr.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
 Node* Owner::NiPSysFieldMagnitudeCtlr_CreateClone(int kCloning)
 {
     Node* node = new Node();
-    FUN_00c32de0(node, kCloning);
+    CopyMemberData_00c32de0(node, kCloning);
     return node;
 }

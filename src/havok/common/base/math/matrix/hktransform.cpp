@@ -22,26 +22,26 @@ struct __declspec(align(16)) Matrix43
     float m20, m21, m22, m23;
     float m30, m31, m32, m33;
     void hkTransform_setMul(Matrix43* aTb, Matrix43* bTc);
-    void hkTransform_setMul_00cb22c0(Transform* a, Matrix43* b);
+    void setMul(Transform* a, Matrix43* b);
 };
 // @fnv 0x00cb22c0
-// src: HAVOK_LIB 0x00cb22c0
+// src: XBOX_DEBUG_PDB 0x00cb22c0
 // pdb: hkTransform::setMul | hkTransform.obj | debug, object-file gap fill, medium
 // pdb params: aTb, bTc
 // pdb locals: temp
-void Matrix43::hkTransform_setMul_00cb22c0(Transform* apTransform, Matrix43* apMatrix)
+void Matrix43::setMul(Transform* apTransform, Matrix43* apMatrix)
 {
     Matrix43 temp;
-    apTransform->Object_ForwardCall_00ce5300(&temp);
+    apTransform->ForwardToBuildRotationMatrix(&temp);
     this->hkTransform_setMul(&temp, apMatrix);
 }
 
 struct Matrix44;
-struct FUN_00cb21e0_shell
+struct setInverse_Class
 {
     void __thiscall hkTransform_setInverse(const Matrix44* t);
 };
-struct FUN_00cb2240_shell
+struct setMul_Class
 {
     void __thiscall hkTransform_setMul(const Matrix44* aTb, const Matrix44* bTc);
 };
@@ -54,7 +54,7 @@ __declspec(align(16)) struct Matrix44
     void hkTransform_setMulMulInverse(const Matrix44* wTa, const Matrix44* wTb);
 };
 // @fnv 0x00cb2420
-// src: HAVOK_LIB 0x00cb2420
+// src: XBOX_RETAIL_PDB 0x00cb2420
 // pdb: hkTransform::setMulMulInverse | hkTransform.obj | retail, upstream name already matches, high
 // pdb params: wTa, wTb
 // pdb locals: h
@@ -62,8 +62,8 @@ void Matrix44::hkTransform_setMulMulInverse(const Matrix44* wTa, const Matrix44*
 {
     __m128 tempStorage[4];
     Matrix44& tempMatrix = *reinterpret_cast<Matrix44*>(tempStorage);
-    ((FUN_00cb21e0_shell*)&tempMatrix)->hkTransform_setInverse(wTb);
-    ((FUN_00cb2240_shell*)this)->hkTransform_setMul(wTa, &tempMatrix);
+    ((setInverse_Class*)&tempMatrix)->hkTransform_setInverse(wTb);
+    ((setMul_Class*)this)->hkTransform_setMul(wTa, &tempMatrix);
 }
 
 // The shared vector does not yet declare this method; retain only its call interface.
@@ -72,7 +72,7 @@ struct VectorFiniteCheck
     bool* __thiscall CheckFloatsFinite(bool* value);
 };
 
-struct S_cb2110_Foo
+struct hkRotation_Foo
 {
     int unk00;
     int unk04;
@@ -94,9 +94,9 @@ struct S_cb2110_Foo
 };
 
 // @fnv 0x00cb2110
-// src: HAVOK_LIB 0x00cb2110
+// src: XBOX_RETAIL_PDB 0x00cb2110
 // pdb: hkTransform::isOk | hkTransform.obj | retail, upstream name already matches, high
-bool* __thiscall S_cb2110_Foo::hkTransform_isOk(bool* result)
+bool* __thiscall hkRotation_Foo::hkTransform_isOk(bool* result)
 {
     bool value1;
     bool value2;
@@ -227,16 +227,16 @@ struct Matrix
 struct Obj : Matrix
 {
     void __thiscall hkTransform_setMul(Matrix* aTb, int bTc);
-    void __thiscall ProcessTransformedMatrixCopy_00cb23e0(int a);
+    void __thiscall hkTransform_setMulEq(int a);
 };
 
-// Copies the matrix into a local, applies FUN_00cb2240 to that copy with a, leaving the original matrix unchanged.
+// Copies the matrix into a local, applies setMul to that copy with a, leaving the original matrix unchanged.
 // @fnv 0x00cb23e0
-// src: GUESS 0x00cb23e0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00cb23e0
 // pdb: hkTransform::setMulEq | hkTransform.obj | debug, object-file gap fill, medium
 // pdb params: b
 // pdb locals: at
-void __thiscall Obj::ProcessTransformedMatrixCopy_00cb23e0(int a)
+void __thiscall Obj::hkTransform_setMulEq(int a)
 {
     Matrix localMatrix;
     localMatrix.r0.v = r0.v;
@@ -248,30 +248,30 @@ void __thiscall Obj::ProcessTransformedMatrixCopy_00cb23e0(int a)
 
 extern "C" __m128 _mm_and_ps(__m128 a, __m128 b);
 
-extern const __m128 DAT_010c4c10;
-extern const __m128 DAT_010c7170;
+extern const __m128 g_absMask_010c4c10;
+extern const __m128 g_rowMask_010c7170;
 
-struct FUN_00cb2050_cls
+struct CopyMaskedMatrixRows_Class
 {
     __m128 m_kRow0;
     __m128 m_kRow1;
     __m128 m_kRow2;
     __m128 m_kRow3;
 
-    void CopyMaskedMatrixRows(FUN_00cb2050_cls* apOut);
+    void CopyMaskedMatrixRows(CopyMaskedMatrixRows_Class* apOut);
 };
 
-// Copies the four m_kRow vectors into apOut, masking the first three with DAT_010c4c10 and shuffling the fourth with DAT_010c7170.
+// Copies the four m_kRow vectors into apOut, masking the first three with g_absMask_010c4c10 and shuffling the fourth with g_rowMask_010c7170.
 // @fnv 0x00cb2050
 // src: GUESS 0x00cb2050 (confidence: medium)
-void FUN_00cb2050_cls::CopyMaskedMatrixRows(FUN_00cb2050_cls* apOut)
+void CopyMaskedMatrixRows_Class::CopyMaskedMatrixRows(CopyMaskedMatrixRows_Class* apOut)
 {
-    apOut->m_kRow0 = _mm_and_ps(m_kRow0, DAT_010c4c10);
-    apOut->m_kRow1 = _mm_and_ps(m_kRow1, DAT_010c4c10);
-    apOut->m_kRow2 = _mm_and_ps(m_kRow2, DAT_010c4c10);
+    apOut->m_kRow0 = _mm_and_ps(m_kRow0, g_absMask_010c4c10);
+    apOut->m_kRow1 = _mm_and_ps(m_kRow1, g_absMask_010c4c10);
+    apOut->m_kRow2 = _mm_and_ps(m_kRow2, g_absMask_010c4c10);
 
     __m128 kRow3 = m_kRow3;
-    apOut->m_kRow3 = _mm_shuffle_ps(kRow3, _mm_unpackhi_ps(kRow3, DAT_010c7170), 0xc4);
+    apOut->m_kRow3 = _mm_shuffle_ps(kRow3, _mm_unpackhi_ps(kRow3, g_rowMask_010c7170), 0xc4);
 }
 
 extern "C" __m128 _mm_load_ps(float const* p);
@@ -281,7 +281,7 @@ extern "C" __m128 _mm_and_ps(__m128 a, __m128 b);
 extern __declspec(align(16)) const float g_absMask[4];
 extern __declspec(align(16)) const float g_rowMask[4];
 
-struct FUN_00cb20b0_shell
+struct set4x4ColumnMajor_Class
 {
     hkVector4 row0;
     hkVector4 row1;
@@ -293,11 +293,11 @@ struct FUN_00cb20b0_shell
 
 // Applies g_absMask to the first three source rows, shuffles source row3 with g_rowMask, stores the results, and returns source.
 // @fnv 0x00cb20b0
-// src: XBOX_PDB 0x00cb20b0
+// src: XBOX_DEBUG_PDB 0x00cb20b0
 // pdb: hkTransform::set4x4ColumnMajor | hkTransform.obj | debug, upstream name already matches, high
 // pdb params: p
 // pdb locals: dv, assertBuf, ostr
-const Matrix44* FUN_00cb20b0_shell::hkTransform_set4x4ColumnMajor(const Matrix44* p)
+const Matrix44* set4x4ColumnMajor_Class::hkTransform_set4x4ColumnMajor(const Matrix44* p)
 {
     _mm_store_ps(&row0.x, _mm_and_ps(_mm_load_ps(&p->row0.x), _mm_load_ps(g_absMask)));
     _mm_store_ps(&row1.x, _mm_and_ps(_mm_load_ps(&p->row1.x), _mm_load_ps(g_absMask)));
@@ -318,14 +318,14 @@ extern const __m128 g_vectorSignMask;
 #include "../../../../../../include/hkMatrix3.h"
 
 
-struct S_00cb21e0_Transform
+struct hkTransform_Transform
 {
     hkMatrix3 m_rotation;
     hkVector4 m_vTranslation;
-    void Body(const S_00cb21e0_Transform& t);
+    void Body(const hkTransform_Transform& t);
 };
 
-__forceinline void S_00cb21e0_Transform::Body(const S_00cb21e0_Transform& t)
+__forceinline void hkTransform_Transform::Body(const hkTransform_Transform& t)
 {
     m_rotation._setTranspose(t.m_rotation);
     __m128 translationStorage;
@@ -341,12 +341,12 @@ __forceinline void S_00cb21e0_Transform::Body(const S_00cb21e0_Transform& t)
 }
 
 // @fnv 0x00cb21e0
-// src: XBOX_PDB 0x00cb21e0
+// src: XBOX_RETAIL_PDB 0x00cb21e0
 // pdb: hkTransform::setInverse | hkTransform.obj | retail, upstream name already matches, high
 // pdb params: t
-void FUN_00cb21e0_shell::hkTransform_setInverse(const Matrix44* t)
+void setInverse_Class::hkTransform_setInverse(const Matrix44* t)
 {
-    ((S_00cb21e0_Transform*)this)->Body(*(const S_00cb21e0_Transform*)t);
+    ((hkTransform_Transform*)this)->Body(*(const hkTransform_Transform*)t);
 }
 
 extern "C" __m128 _mm_set_ps1(float _A);
@@ -354,19 +354,19 @@ extern "C" __m128 _mm_and_ps(__m128 _A, __m128 _B);
 extern "C" __m128 _mm_cmple_ps(__m128 _A, __m128 _B);
 extern "C" int _mm_movemask_ps(__m128 _A);
 
-extern __m128 DAT_01017d10;
+extern __m128 absMask_01017d10;
 
-struct FUN_00cb2160_cls : hkTransformCB22
+struct hkTransform_View : hkTransformCB22
 {
-    unsigned char* Probe(unsigned char* out, const FUN_00cb2160_cls* other, float eps);
-    unsigned char* hkTransform_isApproximatelyEqual(unsigned char* out, const FUN_00cb2160_cls* other, float eps);
+    unsigned char* Probe(unsigned char* out, const hkTransform_View* other, float eps);
+    unsigned char* hkTransform_isApproximatelyEqual(unsigned char* out, const hkTransform_View* other, float eps);
 };
 // Writes 1 when Probe succeeds and the masked first three translation differences are at most eps; otherwise writes 0.
 // @fnv 0x00cb2160
-// src: COMMUNITY 0x00cb2160
+// src: XBOX_RETAIL_PDB 0x00cb2160
 // pdb: hkTransform::isApproximatelyEqual | hkTransform.obj | retail, upstream name already matches, high
 // pdb params: t, zero
-unsigned char* FUN_00cb2160_cls::hkTransform_isApproximatelyEqual(unsigned char* out, const FUN_00cb2160_cls* other, float eps)
+unsigned char* hkTransform_View::hkTransform_isApproximatelyEqual(unsigned char* out, const hkTransform_View* other, float eps)
 {
     unsigned char flag;
     unsigned char* p = Probe(&flag, other, eps);
@@ -375,7 +375,7 @@ unsigned char* FUN_00cb2160_cls::hkTransform_isApproximatelyEqual(unsigned char*
     {
         __m128 d = _mm_sub_ps(m_vTranslation.m_vComponents, other->m_vTranslation.m_vComponents);
         __m128 bound = _mm_set_ps1(eps);
-        int mask = _mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(d, DAT_01017d10), bound)) & 7;
+        int mask = _mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(d, absMask_01017d10), bound)) & 7;
         if (mask == 7)
         {
             r = 1;

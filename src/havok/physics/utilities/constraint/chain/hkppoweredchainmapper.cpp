@@ -91,7 +91,7 @@ inline void* operator new(unsigned int, FnPlacement* p)
 extern "C" void __cdecl hkArrayUtil__reserve(hkMemoryAllocator*, void*, int, int);
 extern "C" void __cdecl ResizeAudioStream(hkMemoryAllocator*, void*, int);
 extern "C" void* __cdecl hkString_memSet(void*, int, unsigned int);
-extern "C" int DAT_010e0654;
+extern "C" int getVtablehkpPoweredChainMapper;
 
 template <class T> struct FnArray
 {
@@ -217,7 +217,7 @@ struct FnObject
     int reserved04;
     int reserved08;
     FnConstraint* constraint;
-    void __thiscall FUN_00c905b0() throw();
+    void __thiscall hkReferencedObject_removeReference() throw();
 };
 // Keep allocation and layout-only array initialization local to this unit.
 __forceinline hkpPoweredChainMapper* allocatePoweredChainMapper()
@@ -229,7 +229,7 @@ __forceinline hkpPoweredChainMapper* allocatePoweredChainMapper()
 }
 __forceinline void initializePoweredChainMapper(hkpPoweredChainMapper* p)
 {
-    *(void**)p = &DAT_010e0654;
+    *(void**)p = &getVtablehkpPoweredChainMapper;
     p->m_referenceCount = 1;
     ((FnArray<hkpPoweredChainMapperLinkInfo>&)p->m_links).initialize();
     ((FnArray<hkpPoweredChainMapperTarget>&)p->m_targets).initialize();
@@ -243,9 +243,9 @@ struct FnDiagnostic
     int stream;
     int cursor;
     int capacity;
-    void __thiscall FUN_00cb1600(char*, int) throw();
-    void __thiscall ProcessAndReturnValue_00cc01c0(const char*) throw();
-    void __thiscall FUN_00cc00e0() throw();
+    void __thiscall hkErrStream_View(char*, int) throw();
+    void __thiscall Append(const char*) throw();
+    void __thiscall hkOstream_View() throw();
 };
 struct FnLogger
 {
@@ -254,15 +254,15 @@ struct FnLogger
     virtual void reserved08();
     virtual void report(int, unsigned int, char*, const char*, int) throw();
 };
-extern "C" FnLogger* DAT_01268360;
+extern "C" FnLogger* s_instance_01268360;
 inline void reportError(const char* message, unsigned int id, int line)
 {
     unsigned int buffer[128];
     FnDiagnostic diagnostic;
-    diagnostic.FUN_00cb1600((char*)buffer, 512);
-    diagnostic.ProcessAndReturnValue_00cc01c0(message);
-    DAT_01268360->report(1, id, (char*)buffer, ".\\Constraint\\Chain\\hkpPoweredChainMapper.cpp", line);
-    diagnostic.FUN_00cc00e0();
+    diagnostic.hkErrStream_View((char*)buffer, 512);
+    diagnostic.Append(message);
+    s_instance_01268360->report(1, id, (char*)buffer, ".\\Constraint\\Chain\\hkpPoweredChainMapper.cpp", line);
+    diagnostic.hkOstream_View();
 }
 __forceinline int buildOffsets(hkpPoweredChainMapper* mapper, FnArray<int>& linkCounts)
 {
@@ -334,7 +334,7 @@ hkpPoweredChainMapper* __cdecl hkpPoweredChainMapper_buildChainMapper(FnFlags co
             if (index > table.capacity)
             {
                 reportError("Internal error.", 0xabba99dd, 93);
-                obj->FUN_00c905b0();
+                obj->hkReferencedObject_removeReference();
                 mapper->removeReference();
                 return 0;
             }
@@ -346,7 +346,7 @@ hkpPoweredChainMapper* __cdecl hkpPoweredChainMapper_buildChainMapper(FnFlags co
             if (obj->constraint->getType() != 0x66)
             {
                 reportError("Internal error; invalid chain type.", 0xabba9d6d, 108);
-                obj->FUN_00c905b0();
+                obj->hkReferencedObject_removeReference();
                 mapper->removeReference();
                 return 0;
             }
@@ -449,7 +449,7 @@ struct hkpConstraintEntryE3A3
     int unk4C;
 };
 
-namespace FUN_00e3a3d0 {
+namespace DestroyConstraintChainMapper_Class {
 class hkpConstraintChainMapperE3A3 : public hkReferencedObject
 {
   public:
@@ -460,6 +460,7 @@ class hkpConstraintChainMapperE3A3 : public hkReferencedObject
 
 // Iterates over m_entries and calls removeReference on each m_pHavokConstraint.
 // @fnv 0x00e3a3d0
+// src: GUESS 0x00e3a3d0 (confidence: high)
 hkpConstraintChainMapperE3A3::~hkpConstraintChainMapperE3A3() throw()
 {
     const int iEntryIndex = m_entries.m_iElementCount;
@@ -490,6 +491,7 @@ template <typename T, typename A> __forceinline hkArray<T, A>::~hkArray()
 }
 
 // @fnv 0x00e3ad80
+// src: XBOX_RETAIL_PDB 0x00e3ad80
 // pdb: hkpPoweredChainMapper::~hkpPoweredChainMapper | hkpPoweredChainMapper.obj | retail, upstream name already matches, high
 hkpPoweredChainMapper::~hkpPoweredChainMapper() throw()
 {

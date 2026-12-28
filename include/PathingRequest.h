@@ -81,7 +81,7 @@ public:
     bool GetByteAtOffsetA1();
     bool GetByteAtOffset9B();
     int DialoguePackage_GetCurrentDialogItem();  // 0x008cdd90 (folded getter): the int at +0xa8, PathBuilder's pass limit
-    bool FUN_006cd1d0(); // 0x006cd1d0: the byte at +0xa3
+    bool GetFlag(); // 0x006cd1d0: the byte at +0xa3
     const NiMatrix3& GetRotate();
     PathingAvoidNodeArray* GetString() const;
     BSSimpleArray<void*, 1024>* GetString();
@@ -91,36 +91,36 @@ public:
     bool TESCombatStyle_GetPowerAttackF();
     float BGSProjectile_GetMuzzleFlashDuration();
     int PathingRequestCoveredMove_GetCoverLocation();
-    float FUN_006a78f0() const;
+    float GetTargetRadius_006a78f0() const;
     NiPoint3 GetTargetPoint();
     NiPoint3 GetTargetPoint() const;
     bool GetCanSwim() const;
     bool GetTryToUseCurvedPath() const;
-    bool GetIgnoreLocks_006a79a0() const;
-    PathingLocation* NiAVObject_GetRotate_006a9540();
+    bool GetIgnoreLocks() const;
+    PathingLocation* NiAVObject_GetLocalTransform();
     PathingActorData* GetActorLockData();
     const PathingActorData* GetActorLockData() const;
-    void FUN_006d1bc0(PathingLocation*);
+    void PathingRequest_SetDestination(PathingLocation*);
     void PathingRequestCoveredMove_SetCombatCoverSearchInfo(int);
     void PathingRequestCoveredMove_SetCombatCoverLocation(Arg1Class*);
     void PathingRequestCoveredMove_ClearCombatCoverData();
-    void FUN_006d3ae0(float);
-    void FUN_006d61e0(int);
-    void FUN_006d61e0(void*);
+    void SetValue_Class(float);
+    void PathingRequest_SetAvoidNodeArray(int);
+    void PathingRequest_SetAvoidNodeArray(void*);
     void PathingRequest_SetCenterRadius(NiPoint3&, float);
     void PathingRequest_SetCenterRadius(NiPoint3*, float);
     void SetActorLockData(PathingActorData*);
-    void FUN_006e2b20(void*);
+    void Update_006e2b20(void*);
     void PathingRequest_SaveGame(BGSSaveFormBuffer*);
     void PathingRequestCoveredMove_SetAttackerSneakHeight(float);
-    void FUN_006e4bf0();
+    void PathingRequestCoveredMove_Class();
     void PathingRequestCoveredMove_SetAttackerHeight(float);
-    void SetMaxDistance_006e5ee0(float);
-    void FUN_00705b10(int);
-    bool FUN_0073cb80() const;
+    void SetFadeAmount(float);
+    void SetGamepadState(int);
+    bool ReadState98() const;
     void PathingRequest_SetNoDestination();
-    float FUN_009b0bd0() const;
-    void FUN_009db930(unsigned int);
+    float GetCenterRadius_009b0bd0() const;
+    void SetLoopingSound_009db930(unsigned int);
 
     Actor* pActor;
     PathingLocation Origin;

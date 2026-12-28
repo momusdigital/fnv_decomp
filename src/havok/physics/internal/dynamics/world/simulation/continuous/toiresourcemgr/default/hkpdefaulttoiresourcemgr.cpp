@@ -9,16 +9,16 @@
 #include "../../../../../../../../../../include/MemoryManager.h"
 #include "../../../../../../../../../../include/hkMemoryRouter.h"
 
-extern char g_0126955c_arg0;
+extern char hkpDefaultToiResourceMgrClass_arg0;
 
-// Calls two virtual functions on self: one with a pointer to g_0126955c_arg0, then one with no arguments.
+// Calls two virtual functions on self: one with a pointer to hkpDefaultToiResourceMgrClass_arg0, then one with no arguments.
 // @fnv 0x00d9fb50
-// src: XBOX_PDB 0x00d9fb50
+// src: XBOX_RETAIL_PDB 0x00d9fb50
 // pdb: hkpDefaultToiResourceMgr::calcContentStatistics | hkpDefaultToiResourceMgr.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void __stdcall hkpDefaultToiResourceMgr_calcContentStatistics(void* collector, int cls)
 {
-    (*(void(__thiscall**)(void*, char*))(*(char**)collector + 0x18))(collector, &g_0126955c_arg0);
+    (*(void(__thiscall**)(void*, char*))(*(char**)collector + 0x18))(collector, &hkpDefaultToiResourceMgrClass_arg0);
     (*(void(__thiscall**)(void*))(*(char**)collector + 0x1c))(collector);
 }
 
@@ -51,20 +51,21 @@ class hkpDefaultToiResourceMgr
     int m_defaultScratchpadSize; // src: XBOX_RETAIL_PDB +0xc (old: m_iMaxNumToiResources)
 
     void* AllocateMemory(int, int, hkpToiResources*);
-    void* FUN_00d9fc70(unsigned char flag);
+    void* ScalarDeletingDestructor(unsigned char flag);
 
-    hkBool Object_UpdateFields_00d9fb40(const hkpToiEvent& event) throw();
+    hkBool SetOutputFlagTrue(const hkpToiEvent& event) throw();
     hkResult AllocateToiResources(const hkpToiEvent& event, const hkArray<hkpToiEvent>& otherEvents,
                                     hkpToiResources& resourcesOut);
 };
 
-extern int DAT_010d4310;
+extern int hkpDefaultToiResourceMgr_vtable;
 
 // @fnv 0x00d9fb90
+// src: GUESS 0x00d9fb90 (confidence: high)
 hkpDefaultToiResourceMgr::hkpDefaultToiResourceMgr()
 {
     m_sReferenceCount = 1;
-    *(void**)this = (void*)&DAT_010d4310;
+    *(void**)this = (void*)&hkpDefaultToiResourceMgr_vtable;
     m_defaultScratchpadSize = 0x20000;
 }
 
@@ -72,6 +73,7 @@ hkMemoryRouter* __cdecl _D1A0E0GetMemoryRouter();
 
 // Returns the resource buffer through the solver allocator, using the allocated byte count.
 // @fnv 0x00d9fc30
+// src: XBOX_RETAIL_PDB 0x00d9fc30
 // pdb: hkpDefaultToiResourceMgr::endToiAndFreeResources | hkpDefaultToiResourceMgr.obj | retail, vtable slot, high
 // pdb params: event, otherEvents, resources
 void* hkpDefaultToiResourceMgr::AllocateMemory(int, int, hkpToiResources* resources)
@@ -85,12 +87,13 @@ void* hkpDefaultToiResourceMgr::AllocateMemory(int, int, hkpToiResources* resour
     return (*(ReturnBufferFunction**)manager)[4](manager, buffer, size);
 }
 
-typedef void(__thiscall* FUN_00d9fc70_Callback)(MemoryManager*, void*, unsigned short);
+typedef void(__thiscall* ScalarDeletingDestructor_Callback)(MemoryManager*, void*, unsigned short);
 
 // Destroys the manager, optionally releases its storage, and returns this.
 // @fnv 0x00d9fc70
+// src: EXE 0x00d9fc70
 // pdb: hkpDefaultToiResourceMgr::`scalar deleting destructor' | hkpDefaultToiResourceMgr.obj | debug, vtable slot, medium
-void* hkpDefaultToiResourceMgr::FUN_00d9fc70(unsigned char flag)
+void* hkpDefaultToiResourceMgr::ScalarDeletingDestructor(unsigned char flag)
 {
     this->hkpDefaultToiResourceMgr::~hkpDefaultToiResourceMgr();
 
@@ -99,7 +102,7 @@ void* hkpDefaultToiResourceMgr::FUN_00d9fc70(unsigned char flag)
         hkMemoryRouter* router = _D1A0E0GetMemoryRouter();
         MemoryManager* memoryManager = reinterpret_cast<MemoryManager*>(router->m_heap);
         unsigned short size = m_usMemSizeAndFlags;
-        FUN_00d9fc70_Callback callback = (*(FUN_00d9fc70_Callback**)memoryManager)[2];
+        ScalarDeletingDestructor_Callback callback = (*(ScalarDeletingDestructor_Callback**)memoryManager)[2];
 
         callback(memoryManager, this, size);
     }
@@ -108,7 +111,7 @@ void* hkpDefaultToiResourceMgr::FUN_00d9fc70(unsigned char flag)
 }
 
 // @fnv 0x00d9fb70
-// src: GUESS 0x00d9fb70 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x00d9fb70
 // pdb: hkpDefaultToiResourceMgr::resourcesDepleted | hkpDefaultToiResourceMgr.obj | debug, vtable slot, medium
 // pdb locals: assertBuf, ostr
 int __cdecl hkpDefaultToiResourceMgr_ReturnOne()
@@ -116,22 +119,22 @@ int __cdecl hkpDefaultToiResourceMgr_ReturnOne()
     return 1;
 }
 
-// FUN_00d9fc60
+// ScalarDeletingDestructor
 // Returns the address of the global registration object that lives at
-// DAT_0126955c.  The startup code fills that object (13 dwords) through a
+// hkpDefaultToiResourceMgrClass.  The startup code fills that object (13 dwords) through a
 // constructor call, and this getter hands out its address.
 extern int hkpDefaultToiResourceMgrClass; // src: XBOX_RETAIL_PDB 0x0126955c (old: DAT_0126955c/g_0126955c)
 
 // @fnv 0x00d9fc60
-// src: GUESS 0x00d9fc60 (confidence: low)
-int* __cdecl Object_GetGlobalObjectAddress_00d9fc60()
+// src: EXE 0x00d9fc60
+int* __cdecl hkReferencedObject_ScalarDeletingDestructor()
 {
     return &hkpDefaultToiResourceMgrClass;
 }
 
 // @fnv 0x00d9fb80
-// src: GUESS 0x00d9fb80 (confidence: high)
-int __stdcall Object_ReturnZero_00d9fb80(int arg0)
+// src: GUESS 0x00d9fb80 (confidence: low)
+int __stdcall ReturnZeroForToiResources(int arg0)
 {
     return 0;
 }
@@ -152,6 +155,7 @@ template <class T> inline T* hkMemoryAllocator::_bufAlloc(int& n)
 }
 
 // @fnv 0x00d9fbb0
+// src: XBOX_RETAIL_PDB 0x00d9fbb0
 // pdb: hkpDefaultToiResourceMgr::beginToiAndSetupResources | hkpDefaultToiResourceMgr.obj | retail, vtable slot, high
 // pdb params: event, otherEvents, resourcesOut
 // pdb locals: assertBuf, ostr
@@ -159,7 +163,7 @@ hkResult hkpDefaultToiResourceMgr::AllocateToiResources(const hkpToiEvent& event
                                                        const hkArray<hkpToiEvent>& otherEvents,
                                                        hkpToiResources& resourcesOut)
 {
-    if (Object_UpdateFields_00d9fb40(event))
+    if (SetOutputFlagTrue(event))
     {
         m_scratchPadCapacity = resourcesOut.m_scratchpadSize = m_defaultScratchpadSize;
         resourcesOut.m_scratchpad = solverAllocator(hkMemoryRouter_getInstance())._bufAlloc<char>(m_scratchPadCapacity);

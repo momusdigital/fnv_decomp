@@ -44,16 +44,16 @@ public:
     virtual bool LoadForm(TESFile* file);
     virtual void InitItem();
 
-    void FUN_004f15a0(unsigned int type);
+    void SetFormType_004f15a0(unsigned int type);
     bool Load(TESFile* apFile);
     RecipeCraftingInfo* GetData();
     NiPoint3* TESObjectREFR_GetDeltaForAngle(NiPoint3* point, float value);
-    RecipeItemProcessor* NiAVObject_GetRotate_006a9540();
-    TESForm* FUN_006286d0();
-    RecipeData* FUN_00430830();
-    BSSimpleList<RecipeItem*>* ComputeValue_005a8080();
+    RecipeItemProcessor* NiAVObject_GetLocalTransform();
+    TESForm* GetThreshold();
+    RecipeData* GetAngleOnReference_00430830();
+    BSSimpleList<RecipeItem*>* GetRankDataList_005a8080();
     BSSimpleList<RecipeItem*>* BSFile_GetDevice();
-    void SaveAlt_005a8490();
+    void TESRecipe_Save();
     PerkEntryConditionSet* GetConditions();
     BSSimpleList<QuantityData*>* GetIngredientList();
     BSSimpleList<QuantityData*>* GetOutputList();

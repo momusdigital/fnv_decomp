@@ -11,14 +11,14 @@
 // src/havok/physics/dynamics/collide/contactlistener/util/hkpendofstepcallbackutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/collide/contactlistener/util/hkpendofstepcallbackutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00d9ec10_cls
+struct SwapThreeInts_Class
 {
     void SwapThreeInts(int* a);
 };
 
 // Swaps the first three ints of this object with the first three ints of the given array.
 // @fnv 0x00d9ec10
-void FUN_00d9ec10_cls::SwapThreeInts(int* paiValues)
+void SwapThreeInts_Class::SwapThreeInts(int* paiValues)
 {
     int* b = (int*)this;
     int t;
@@ -53,49 +53,49 @@ struct Target
     void hkpWorld_addWorldPostSimulationListener(SecondBase* worldListener);
 };
 
-// Calls FUN_00c93920 on apTarget, passing apObject as the argument.
+// Calls addWorldPostSimulationListener on apTarget, passing apObject as the argument.
 // @fnv 0x00d9e250
 void __fastcall PassObjectToTarget(Derived* apObject, void* apUnused, Target* apTarget)
 {
     apTarget->hkpWorld_addWorldPostSimulationListener(apObject);
 }
 
-struct S_00d9e280_World
+struct ClearValue_Thunk_World
 {
     int ClearValue(hkpWorldPostSimulationListener* p);
 };
-struct S_00d9e280_D : hkReferencedObject, hkpWorldPostSimulationListener
+struct ClearValue_Thunk_D : hkReferencedObject, hkpWorldPostSimulationListener
 {
-    virtual void ClearValue_Thunk_00d9e280(S_00d9e280_World* w);
+    virtual void ClearValue_Thunk(ClearValue_Thunk_World* w);
 };
 
 // Passes this object to the world's ClearValue method.
 // @fnv 0x00d9e280
 // src: GUESS 0x00d9e280 (confidence: medium)
-void S_00d9e280_D::ClearValue_Thunk_00d9e280(S_00d9e280_World* apWorld)
+void ClearValue_Thunk_D::ClearValue_Thunk(ClearValue_Thunk_World* apWorld)
 {
     apWorld->ClearValue(this);
 }
 
-struct S_00d9e2b0_Bool
+struct Equals_Bool
 {
     char m_cBooleanValue;
-    S_00d9e2b0_Bool(bool b)
+    Equals_Bool(bool b)
     {
         m_cBooleanValue = (char)b;
     }
 };
 
-struct S_00d9e2b0
+struct Equals_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
     int m_8;
-    S_00d9e2b0_Bool Equals(const S_00d9e2b0& other) const;
+    Equals_Bool Equals(const Equals_Class& other) const;
 };
 
 // @fnv 0x00d9e2b0
-S_00d9e2b0_Bool S_00d9e2b0::Equals(const S_00d9e2b0& other) const
+Equals_Bool Equals_Class::Equals(const Equals_Class& other) const
 {
     return other.m_iWordAt00 == m_iWordAt00 && other.m_iWordAt04 == m_iWordAt04 && other.m_8 == m_8;
 }
@@ -112,7 +112,7 @@ struct RecordArray
     unsigned int count;
     unsigned int capacity;
 };
-struct FUN_00d9e450_class
+struct unregisterCollision_Class
 {
     int unk00;
     int unk04;
@@ -128,20 +128,20 @@ struct FUN_00d9e450_class
     RecordArray records;
     void hkpEndOfStepCallbackUtil_unregisterCollision(void* mgr, void* listener, void* source);
 };
-MemoryManager* __cdecl FUN_00885750();
-void __cdecl FUN_00890940(void* mem, RecordArray* array, unsigned int sizeElem);
+MemoryManager* __cdecl GetMemoryManager();
+void __cdecl GrowArrayCapacity_00890940(void* mem, RecordArray* array, unsigned int sizeElem);
 // Appends a record of three pointers to the records array, growing it via the allocator when count reaches capacity.
 // @fnv 0x00d9e450
 // src: XBOX_RETAIL_PDB 0x00d9e450
 // pdb: hkpEndOfStepCallbackUtil::unregisterCollision | hkpEndOfStepCallbackUtil.obj | retail, object-file gap fill, high
 // pdb params: mgr, listener, source
 // pdb locals: assertBuf, ostr
-void FUN_00d9e450_class::hkpEndOfStepCallbackUtil_unregisterCollision(void* mgr, void* listener, void* source)
+void unregisterCollision_Class::hkpEndOfStepCallbackUtil_unregisterCollision(void* mgr, void* listener, void* source)
 {
     RecordArray* array = &records;
-    MemoryManager* manager = FUN_00885750();
+    MemoryManager* manager = GetMemoryManager();
     if (array->count == (array->capacity & 0x3fffffff))
-        FUN_00890940(manager->allocator, array, sizeof(Record));
+        GrowArrayCapacity_00890940(manager->allocator, array, sizeof(Record));
     unsigned int index = array->count;
     Record* data = array->data;
     Record* slot = data + index;
@@ -152,7 +152,7 @@ void FUN_00d9e450_class::hkpEndOfStepCallbackUtil_unregisterCollision(void* mgr,
 }
 
 // pdb: class hkpEndOfStepCallbackUtil, size 0x38, bases: hkReferencedObject, hkpWorldPostSimulationListener, 5 members
-struct hkpEndOfStepCallbackUtil : hkReferencedObject, hkpWorldPostSimulationListener // src: EXE 0x010d40d0 (vtable; old: FUN_00d9e860)
+struct hkpEndOfStepCallbackUtil : hkReferencedObject, hkpWorldPostSimulationListener // src: EXE 0x010d40d0 (vtable; old: ConstructEndOfStepCallbackUtil)
 {
     volatile int m_sequenceNumber; // src: XBOX_RETAIL_PDB +0xc (old: unk0C)
     volatile unsigned char m_deterministicOrder; // src: XBOX_RETAIL_PDB +0x10 (old: unk10)
@@ -169,6 +169,7 @@ struct hkpEndOfStepCallbackUtil : hkReferencedObject, hkpWorldPostSimulationList
     hkpEndOfStepCallbackUtil();
 };
 // @fnv 0x00d9e860
+// src: GUESS 0x00d9e860 (confidence: high)
 hkpEndOfStepCallbackUtil::hkpEndOfStepCallbackUtil()
 {
     m_sequenceNumber = 0;
@@ -187,29 +188,29 @@ hkpEndOfStepCallbackUtil::hkpEndOfStepCallbackUtil()
 extern "C" void* __cdecl hkMemoryRouter_getInstance(void);
 extern "C" void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
-struct S_00d9e3f0_Item
+struct hkpEndOfStepCallbackUtil_Item
 {
     int unk00, unk04, unk08, unk0C;
 };
 
-struct S_00d9e3f0_Arr
+struct hkpEndOfStepCallbackUtil_Arr
 {
-    S_00d9e3f0_Item* m_data;
+    hkpEndOfStepCallbackUtil_Item* m_data;
     int m_iElementCount;
     unsigned m_cap;
-    S_00d9e3f0_Item& AllocatePair()
+    hkpEndOfStepCallbackUtil_Item& AllocatePair()
     {
         hkMemoryRouter& r = *static_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance());
         if (m_iElementCount == (int)(m_cap & 0x3fffffff))
-            ResizeAudioStream(r.m_heap, this, sizeof(S_00d9e3f0_Item));
+            ResizeAudioStream(r.m_heap, this, sizeof(hkpEndOfStepCallbackUtil_Item));
         return m_data[m_iElementCount++];
     }
 };
 
-struct FUN_00d9e3f0_class
+struct registerCollision_Class
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
-    S_00d9e3f0_Arr m_aiIndexedValues;
+    hkpEndOfStepCallbackUtil_Arr m_aiIndexedValues;
     void hkpEndOfStepCallbackUtil_registerCollision(int mgr, int listener, int source);
 };
 
@@ -219,16 +220,16 @@ struct FUN_00d9e3f0_class
 // pdb: hkpEndOfStepCallbackUtil::registerCollision | hkpEndOfStepCallbackUtil.obj | retail, object-file gap fill, high
 // pdb params: mgr, listener, source
 // pdb locals: assertBuf, ostr
-void FUN_00d9e3f0_class::hkpEndOfStepCallbackUtil_registerCollision(int mgr, int listener, int source)
+void registerCollision_Class::hkpEndOfStepCallbackUtil_registerCollision(int mgr, int listener, int source)
 {
-    S_00d9e3f0_Item& it = m_aiIndexedValues.AllocatePair();
+    hkpEndOfStepCallbackUtil_Item& it = m_aiIndexedValues.AllocatePair();
     it.unk00 = mgr;
     it.unk04 = listener;
     it.unk08 = source;
     it.unk0C = unk0C++;
 }
 
-struct S_00d9ec40_Ref
+struct hkAlgorithm_Ref
 {
     int unk0;
     int unk4;
@@ -286,7 +287,7 @@ struct S_00d9ec40_Ref
     unsigned int m_iOwnerObjectOffset;
 };
 
-struct S_00d9ec40_Obj
+struct hkAlgorithm
 {
     int unk0;
     int unk4;
@@ -310,34 +311,34 @@ struct S_00d9ec40_Obj
     int unk4c;
     int unk50;
     int unk54;
-    S_00d9ec40_Ref* m_kPointA;
-    S_00d9ec40_Ref* m_kPointB;
+    hkAlgorithm_Ref* m_kPointA;
+    hkAlgorithm_Ref* m_kPointB;
 };
 
-struct __declspec(align(16)) S_00d9ec40_Entry
+struct __declspec(align(16)) hkAlgorithm_Entry
 {
-    S_00d9ec40_Obj* m_obj;
+    hkAlgorithm* m_obj;
     int unk4;
     int unk8;
     int m_order;
 };
 
-static inline unsigned __int64 S_00d9ec40_getKey(const S_00d9ec40_Entry& e)
+static inline unsigned __int64 quickSortRecursive_hkpEndOfStepCallbackUtil_NewCollision_hkAlgorithm_less_hkpEndOfStepCallbackUtil_NewCollision_getKey(const hkAlgorithm_Entry& e)
 {
     return ((unsigned __int64)e.m_obj->m_kPointA->m_iOwnerObjectOffset << 32) | e.m_obj->m_kPointB->m_iOwnerObjectOffset;
 }
 
-struct S_00d9ec40_Less
+struct hkAlgorithm_Less
 {
-    inline bool operator()(const S_00d9ec40_Entry& a, const S_00d9ec40_Entry& b) const
+    inline bool operator()(const hkAlgorithm_Entry& a, const hkAlgorithm_Entry& b) const
     {
-        unsigned __int64 ka = S_00d9ec40_getKey(a);
-        unsigned __int64 kb = S_00d9ec40_getKey(b);
+        unsigned __int64 ka = quickSortRecursive_hkpEndOfStepCallbackUtil_NewCollision_hkAlgorithm_less_hkpEndOfStepCallbackUtil_NewCollision_getKey(a);
+        unsigned __int64 kb = quickSortRecursive_hkpEndOfStepCallbackUtil_NewCollision_hkAlgorithm_less_hkpEndOfStepCallbackUtil_NewCollision_getKey(b);
         return ka < kb || (ka == kb && a.m_order < b.m_order);
     }
 };
 
-template <typename T> inline void S_00d9ec40_swap2(T& x, T& y)
+template <typename T> inline void quickSortRecursive_hkpEndOfStepCallbackUtil_NewCollision_hkAlgorithm_less_hkpEndOfStepCallbackUtil_NewCollision_swap2(T& x, T& y)
 {
     T t(y);
     y = x;
@@ -346,15 +347,16 @@ template <typename T> inline void S_00d9ec40_swap2(T& x, T& y)
 
 // Sorts the entry range [d,h] in place with a Hoare-style quicksort using cmpLess, recursing on the left part and looping on the right.
 // @fnv 0x00d9ec40
+// src: XBOX_RETAIL_PDB 0x00d9ec40
 // pdb: hkAlgorithm::quickSortRecursive<hkpEndOfStepCallbackUtil::NewCollision,hkAlgorithm::less<hkpEndOfStepCallbackUtil::NewCollision> > | hkpEndOfStepCallbackUtil.obj | retail, call graph, medium
 // pdb params: pArr, d, h, cmpLess
 // pdb locals: str, zal
-void QuickSortEntries(S_00d9ec40_Entry* pEntries, int iLow, int iHigh, S_00d9ec40_Less comparator)
+void QuickSortEntries(hkAlgorithm_Entry* pEntries, int iLow, int iHigh, hkAlgorithm_Less comparator)
 {
 setRecursionStart:
     int i = iLow;
     int iRight = iHigh;
-    S_00d9ec40_Entry pivotEntry = pEntries[(iLow + iHigh) >> 1];
+    hkAlgorithm_Entry pivotEntry = pEntries[(iLow + iHigh) >> 1];
     do
     {
         while (comparator(pEntries[i], pivotEntry))
@@ -365,7 +367,7 @@ setRecursionStart:
         {
             if (iRight != i)
             {
-                S_00d9ec40_swap2(pEntries[i], pEntries[iRight]);
+                quickSortRecursive_hkpEndOfStepCallbackUtil_NewCollision_hkAlgorithm_less_hkpEndOfStepCallbackUtil_NewCollision_swap2(pEntries[i], pEntries[iRight]);
             }
             iRight--;
             i++;
@@ -380,28 +382,28 @@ setRecursionStart:
     }
 }
 
-namespace fnv_00d9ee20 {
+namespace fnv_hkpEndOfStepCallbackUtil_Destroy {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00d9ee20_cls
+struct hkpEndOfStepCallbackUtil_Destroy_Class
 {
     int unk00;
     unsigned short m_uSize;
     unsigned short m_u06;
 
-    void FUN_00d0b0d0();
+    void hkpEndOfStepCallbackUtil_Class();
 
-    FUN_00d9ee20_cls* hkpEndOfStepCallbackUtil_Destroy(unsigned char acFlags);
+    hkpEndOfStepCallbackUtil_Destroy_Class* hkpEndOfStepCallbackUtil_Destroy(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
-// Calls FUN_00d0b0d0, then if acFlags bit 0 is set frees this through the allocator from FUN_00c85750 with m_uSize, and returns this.
+// Calls hkpEndOfStepCallbackUtil_Class, then if acFlags bit 0 is set frees this through the allocator from hkMemoryRouter_getInstance with m_uSize, and returns this.
 // @fnv 0x00d9ee20
 // src: COMMUNITY 0x00d9ee20
 // pdb: hkpEndOfStepCallbackUtil::`scalar deleting destructor' | hkpEndOfStepCallbackUtil.obj | retail, vtable slot, high
-FUN_00d9ee20_cls* FUN_00d9ee20_cls::hkpEndOfStepCallbackUtil_Destroy(unsigned char acFlags)
+hkpEndOfStepCallbackUtil_Destroy_Class* hkpEndOfStepCallbackUtil_Destroy_Class::hkpEndOfStepCallbackUtil_Destroy(unsigned char acFlags)
 {
-    FUN_00d0b0d0();
+    hkpEndOfStepCallbackUtil_Class();
     if (acFlags & 1)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
@@ -410,12 +412,12 @@ FUN_00d9ee20_cls* FUN_00d9ee20_cls::hkpEndOfStepCallbackUtil_Destroy(unsigned ch
     }
     return this;
 }
-}  // namespace fnv_00d9ee20
+}  // namespace fnv_hkpEndOfStepCallbackUtil_Destroy
 
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 #include <windows.h>
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
 static inline hkMemoryRouter& GetMonitorStream()
 {
@@ -429,21 +431,21 @@ static __forceinline hkMemoryAllocator& GetStreamHeap(hkMemoryRouter& holder)
 
 void __cdecl hkArrayUtil__reserve(hkMemoryAllocator*, void* array, int numElem, int sizeElem);
 
-struct S_00d9ea80_TimerEntry
+struct hkpEndOfStepCallbackUtil_TimerEntry
 {
     const char* m_name;
     unsigned m_uiStartTicks;
     int unk8;
 };
-struct S_00d9ea80_Timers
+struct hkpEndOfStepCallbackUtil_Timers
 {
     int unk0;
-    S_00d9ea80_TimerEntry* m_cur;
+    hkpEndOfStepCallbackUtil_TimerEntry* m_cur;
     int unk8;
-    S_00d9ea80_TimerEntry* m_kRayEnd;
+    hkpEndOfStepCallbackUtil_TimerEntry* m_kRayEnd;
 };
 
-struct S_00d9ea80_Info
+struct hkpEndOfStepCallbackUtil_Info
 {
     int unk00;
     int unk04;
@@ -457,11 +459,11 @@ struct S_00d9ea80_Info
     short unk24;
     unsigned char flags26;
 };
-struct S_00d9ea80_Sub
+struct hkpEndOfStepCallbackUtil_Sub
 {
-    S_00d9ea80_Info* hkpConstraintInstance_getSimulationIsland();
+    hkpEndOfStepCallbackUtil_Info* hkpConstraintInstance_getSimulationIsland();
 };
-struct S_00d9ea80_Obj
+struct postSimulationCallback_Class
 {
     virtual void v0();
     virtual void v4();
@@ -479,32 +481,32 @@ struct S_00d9ea80_Obj
     virtual void v34();
     virtual void v38();
     virtual void v3c();
-    virtual S_00d9ea80_Sub* FUN_vfn40();
+    virtual hkpEndOfStepCallbackUtil_Sub* FUN_vfn40();
 };
-void __cdecl hkpEndOfStepCallbackUtil_fireContactPointEventsForCollision(S_00d9ea80_Obj* mgr, int a, int source);
+void __cdecl hkpEndOfStepCallbackUtil_fireContactPointEventsForCollision(postSimulationCallback_Class* mgr, int a, int source);
 
-struct S_00d9ea80_Src
+struct hkpEndOfStepCallbackUtil_Src
 {
-    S_00d9ea80_Obj* obj;
+    postSimulationCallback_Class* obj;
     int a;
     int b;
     int d;
 };
-struct S_00d9ea80_Entry
+struct hkpEndOfStepCallbackUtil_Entry
 {
-    S_00d9ea80_Obj* obj;
+    postSimulationCallback_Class* obj;
     int a;
     int b;
 };
-struct S_00d9ea80_SrcArray
+struct hkpEndOfStepCallbackUtil_SrcArray
 {
-    S_00d9ea80_Src* m_data;
+    hkpEndOfStepCallbackUtil_Src* m_data;
     int m_iElementCount;
     int m_cap;
 };
-struct S_00d9ea80_EntryArray
+struct hkpEndOfStepCallbackUtil_EntryArray
 {
-    S_00d9ea80_Entry* m_data;
+    hkpEndOfStepCallbackUtil_Entry* m_data;
     int m_iElementCount;
     int m_cap;
     __forceinline void reserve(hkMemoryAllocator& a, int n)
@@ -513,42 +515,42 @@ struct S_00d9ea80_EntryArray
         if (cap < n)
         {
             int c2 = cap * 2;
-            hkArrayUtil__reserve(&a, this, (n < c2) ? c2 : n, sizeof(S_00d9ea80_Entry));
+            hkArrayUtil__reserve(&a, this, (n < c2) ? c2 : n, sizeof(hkpEndOfStepCallbackUtil_Entry));
         }
     }
 };
-struct S_00d9ea80_Less
+struct hkpEndOfStepCallbackUtil_Less
 {
     char c;
 };
-void __cdecl stripArray_struct_hkpEndOfStepCallbackUtil_NewCollision(void* removals, S_00d9ea80_SrcArray* target);
-void __cdecl stripArray_struct_hkpEndOfStepCallbackUtil_Collision(void* removals, S_00d9ea80_EntryArray* target);
-void __cdecl mergeArrays(S_00d9ea80_SrcArray* source, S_00d9ea80_EntryArray* target);
-void __cdecl QuickSortEntries(S_00d9ea80_Src* data, int lo, int hi, S_00d9ea80_Less l);
+void __cdecl stripArray_struct_hkpEndOfStepCallbackUtil_NewCollision(void* removals, hkpEndOfStepCallbackUtil_SrcArray* target);
+void __cdecl stripArray_struct_hkpEndOfStepCallbackUtil_Collision(void* removals, hkpEndOfStepCallbackUtil_EntryArray* target);
+void __cdecl mergeArrays(hkpEndOfStepCallbackUtil_SrcArray* source, hkpEndOfStepCallbackUtil_EntryArray* target);
+void __cdecl QuickSortEntries(hkpEndOfStepCallbackUtil_Src* data, int lo, int hi, hkpEndOfStepCallbackUtil_Less l);
 
-struct S_00d9ea80
+struct hkpEndOfStepCallbackUtil_View
 {
     int unk0;
     int unk4;
     unsigned char m_sort;
     unsigned char unk9, unka, unkb;
-    S_00d9ea80_EntryArray m_entries;
-    S_00d9ea80_SrcArray m_src;
+    hkpEndOfStepCallbackUtil_EntryArray m_entries;
+    hkpEndOfStepCallbackUtil_SrcArray m_src;
     int m_iThirdValue[3];
     void hkpEndOfStepCallbackUtil_postSimulationCallback(int world);
 };
 
-// Records a timer, merges m_src into m_entries (sorting if m_sort), invokes FUN_00d9e2e0 on flagged entries, and clears unk4.
+// Records a timer, merges m_src into m_entries (sorting if m_sort), invokes fireContactPointEventsForCollision on flagged entries, and clears unk4.
 // @fnv 0x00d9ea80
-// src: HAVOK_LIB 0x00d9ea80
+// src: XBOX_RETAIL_PDB 0x00d9ea80
 // pdb: hkpEndOfStepCallbackUtil::postSimulationCallback | hkpEndOfStepCallbackUtil.obj | retail, string-set bridge, high
 // pdb params: world
 // pdb locals: assertBuf, ostr
-void S_00d9ea80::hkpEndOfStepCallbackUtil_postSimulationCallback(int world)
+void hkpEndOfStepCallbackUtil_View::hkpEndOfStepCallbackUtil_postSimulationCallback(int world)
 {
     int off;
-    S_00d9ea80_Timers* tm = (S_00d9ea80_Timers*)TlsGetValue(DAT_0126835c);
-    S_00d9ea80_TimerEntry* h = tm->m_cur;
+    hkpEndOfStepCallbackUtil_Timers* tm = (hkpEndOfStepCallbackUtil_Timers*)TlsGetValue(g_pMonitorStream_0126835c);
+    hkpEndOfStepCallbackUtil_TimerEntry* h = tm->m_cur;
     if (h < tm->m_kRayEnd)
     {
         h->m_name = "TtEndOfStepCbs";
@@ -558,11 +560,11 @@ void S_00d9ea80::hkpEndOfStepCallbackUtil_postSimulationCallback(int world)
         tm->m_cur = h + 1;
     }
     stripArray_struct_hkpEndOfStepCallbackUtil_NewCollision(m_iThirdValue, &m_src);
-    S_00d9ea80_EntryArray* arr = &m_entries;
+    hkpEndOfStepCallbackUtil_EntryArray* arr = &m_entries;
     stripArray_struct_hkpEndOfStepCallbackUtil_Collision(m_iThirdValue, arr);
     if (m_sort)
     {
-        S_00d9ea80_Less less;
+        hkpEndOfStepCallbackUtil_Less less;
         less.c = 0;
         if (m_src.m_iElementCount > 1)
             QuickSortEntries(m_src.m_data, 0, m_src.m_iElementCount - 1, less);
@@ -575,10 +577,10 @@ void S_00d9ea80::hkpEndOfStepCallbackUtil_postSimulationCallback(int world)
         int iOldCount = arr->m_iElementCount;
         arr->reserve(hp, iOldCount + n);
         arr->m_iElementCount += n;
-        S_00d9ea80_Entry* dst = arr->m_data + iOldCount;
+        hkpEndOfStepCallbackUtil_Entry* dst = arr->m_data + iOldCount;
         for (int i = 0; i < m_src.m_iElementCount; i++, dst++)
         {
-            S_00d9ea80_Src* pSrc = m_src.m_data + i;
+            hkpEndOfStepCallbackUtil_Src* pSrc = m_src.m_data + i;
             dst->obj = pSrc->obj;
             dst->a = pSrc->a;
             dst->b = pSrc->b;
@@ -589,18 +591,18 @@ void S_00d9ea80::hkpEndOfStepCallbackUtil_postSimulationCallback(int world)
     if (count > 0)
     {
         off = 0;
-        for (int i = 0; i < count; i++, off += sizeof(S_00d9ea80_Entry))
+        for (int i = 0; i < count; i++, off += sizeof(hkpEndOfStepCallbackUtil_Entry))
         {
-            S_00d9ea80_Entry* e = (S_00d9ea80_Entry*)((char*)arr->m_data + off);
-            S_00d9ea80_Obj* pObj = e->obj;
-            S_00d9ea80_Info* pInfo = pObj->FUN_vfn40()->hkpConstraintInstance_getSimulationIsland();
+            hkpEndOfStepCallbackUtil_Entry* e = (hkpEndOfStepCallbackUtil_Entry*)((char*)arr->m_data + off);
+            postSimulationCallback_Class* pObj = e->obj;
+            hkpEndOfStepCallbackUtil_Info* pInfo = pObj->FUN_vfn40()->hkpConstraintInstance_getSimulationIsland();
             if (pInfo->flags26 & 0xc)
                 hkpEndOfStepCallbackUtil_fireContactPointEventsForCollision(pObj, e->a, e->b);
         }
     }
     unk4 = 0;
-    tm = (S_00d9ea80_Timers*)TlsGetValue(DAT_0126835c);
-    S_00d9ea80_TimerEntry* pCurEntry2 = tm->m_cur;
+    tm = (hkpEndOfStepCallbackUtil_Timers*)TlsGetValue(g_pMonitorStream_0126835c);
+    hkpEndOfStepCallbackUtil_TimerEntry* pCurEntry2 = tm->m_cur;
     if (pCurEntry2 < tm->m_kRayEnd)
     {
         pCurEntry2->m_name = "Et";
@@ -611,23 +613,24 @@ void S_00d9ea80::hkpEndOfStepCallbackUtil_postSimulationCallback(int world)
     }
 }
 
-// sub ecx,8; jmp FUN_00d9ee20  ==  MSVC adjustor thunk (multiple inheritance, 8-byte primary base).
+// sub ecx,8; jmp hkpEndOfStepCallbackUtil_Destroy  ==  MSVC adjustor thunk (multiple inheritance, 8-byte primary base).
 struct AdjPrimaryBase
 {
-    virtual void FUN_00d9ee10();
+    virtual void ScalarDeletingDestructor();
     int unk04;
 };
 
 struct AdjSecondaryBase
 {
-    virtual void FUN_00d9ee10();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct AdjDerived : AdjPrimaryBase, AdjSecondaryBase
 {
     AdjDerived();
 // @fnv 0x00d9ee10
-    virtual void FUN_00d9ee10();
+// src: EXE 0x00d9ee10
+    virtual void ScalarDeletingDestructor();
 };
 
 AdjDerived::AdjDerived()
@@ -754,7 +757,7 @@ struct ListenerArg
 };
 // Iterates block entries in reverse, calling the listener's Notify0 for each entry whose properties flag bit 1 is set or when the resource flags bit 8 is set.
 // @fnv 0x00d9e2e0
-// src: HAVOK_LIB 0x00d9e2e0
+// src: XBOX_RETAIL_PDB 0x00d9e2e0
 // pdb: hkpEndOfStepCallbackUtil::fireContactPointEventsForCollision | hkpEndOfStepCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: mgr, listener, source
 // pdb locals: event
@@ -783,9 +786,9 @@ void hkpEndOfStepCallbackUtil_fireContactPointEventsForCollision(S_Owner* mgr, L
     }
 }
 
-struct StripCollisionD9E : S_00d9e2b0
+struct StripCollisionD9E : Equals_Class
 {
-    S_00d9e2b0_Bool Equals(const StripCollisionD9E& other) const;
+    Equals_Bool Equals(const StripCollisionD9E& other) const;
 };
 static __forceinline StripCollisionD9E* bufAllocD9E(hkMemoryAllocator* alloc, int& n)
 {
@@ -887,9 +890,9 @@ struct ElemArrayD9EPolicy
     static __forceinline void init(hkArrayBase<StripCollisionD9E>& self, int n) { ElemArrayD9E_init(self, n); }
 };
 
-__declspec(noinline) S_00d9e2b0_Bool StripCollisionD9E::Equals(const StripCollisionD9E& other) const
+__declspec(noinline) Equals_Bool StripCollisionD9E::Equals(const StripCollisionD9E& other) const
 {
-    return S_00d9e2b0_Bool(m_iWordAt00 == other.m_iWordAt00 && m_iWordAt04 == other.m_iWordAt04 && m_8 == other.m_8);
+    return Equals_Bool(m_iWordAt00 == other.m_iWordAt00 && m_iWordAt04 == other.m_iWordAt04 && m_8 == other.m_8);
 }
 
 static __forceinline void stripCollisionArrays(hkArray<StripCollisionD9E, ElemArrayD9EPolicy>& a, hkArray<StripCollisionD9E, ElemArrayD9EPolicy>& b)
@@ -916,11 +919,11 @@ static __forceinline void stripCollisionArrays(hkArray<StripCollisionD9E, ElemAr
 
 // Removes entries from the first array that are found in the second, then replaces the second array with the remaining entries.
 // @fnv 0x00d9e680
-// src: HAVOK_LIB 0x00d9e680
+// src: XBOX_RETAIL_PDB 0x00d9e680
 // pdb: stripArray<hkpEndOfStepCallbackUtil::Collision> | hkpEndOfStepCallbackUtil.obj | retail, call graph, high
 // pdb params: removals, target
 // pdb locals: other
-void __cdecl stripArray_struct_hkpEndOfStepCallbackUtil_Collision(void* removals, S_00d9ea80_EntryArray* target)
+void __cdecl stripArray_struct_hkpEndOfStepCallbackUtil_Collision(void* removals, hkpEndOfStepCallbackUtil_EntryArray* target)
 {
     stripCollisionArrays(*static_cast<hkArray<StripCollisionD9E, ElemArrayD9EPolicy>*>(removals), *reinterpret_cast<hkArray<StripCollisionD9E, ElemArrayD9EPolicy>*>(target));
 }
@@ -931,7 +934,7 @@ struct hkMergeTarget8b0
 };
 struct hkValue8b0
 {
-    S_00d9ec40_Obj* m_pkObj;
+    hkAlgorithm* m_pkObj;
     int m_iA;
     int m_iB;
 };
@@ -969,9 +972,9 @@ static inline hkValue8b0* AllocArray8b0(hkMemoryAllocator* pkHeap, int& iCount)
     return 0;
 }
 
-// Merges two arrays ordered by key into a new buffer, hands it to argOut via FUN_00d9ec10, zeroes pkNew's count and frees the temporary buffer.
+// Merges two arrays ordered by key into a new buffer, hands it to argOut via SwapThreeInts, zeroes pkNew's count and frees the temporary buffer.
 // @fnv 0x00d9e8b0
-// src: HAVOK_LIB 0x00d9e8b0
+// src: XBOX_RETAIL_PDB 0x00d9e8b0
 // pdb: mergeArrays | hkpEndOfStepCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: source, target
 // pdb locals: other
@@ -1015,11 +1018,11 @@ void __cdecl mergeArrays(hkArray16_8b0* source, hkArray12_8b0* volatile target)
         pkHeap->bufFree(kMerged.m_pData, (kMerged.m_iCapacityAndFlags & 0x3fffffff) * (int)sizeof(hkValue8b0));
 }
 
-struct BatchCollision : S_00d9e2b0
+struct BatchCollision : Equals_Class
 {
-    __declspec(noinline) S_00d9e2b0_Bool Equals(const BatchCollision& other) const;
+    __declspec(noinline) Equals_Bool Equals(const BatchCollision& other) const;
 };
-S_00d9e2b0_Bool BatchCollision::Equals(const BatchCollision& other) const
+Equals_Bool BatchCollision::Equals(const BatchCollision& other) const
 {
     return other.m_iWordAt00 == m_iWordAt00 && other.m_iWordAt04 == m_iWordAt04 && other.m_8 == m_8;
 }
@@ -1072,28 +1075,28 @@ template <class T> struct BatchArrayView
             transferEntry(data + i, data + count);
     }
 };
-struct IncomingBatch : BatchArrayView<S_00d9e3f0_Item>
+struct IncomingBatch : BatchArrayView<hkpEndOfStepCallbackUtil_Item>
 {
 };
 struct PendingBatch : BatchArrayView<BatchCollision>
 {
 };
-static __forceinline S_00d9e3f0_Item* makeAllocation(hkMemoryAllocator* heap, int& size)
+static __forceinline hkpEndOfStepCallbackUtil_Item* makeAllocation(hkMemoryAllocator* heap, int& size)
 {
     int bytes = size * 16;
-    S_00d9e3f0_Item* result = (S_00d9e3f0_Item*)heap->bufAlloc(bytes);
+    hkpEndOfStepCallbackUtil_Item* result = (hkpEndOfStepCallbackUtil_Item*)heap->bufAlloc(bytes);
     size = bytes / 16;
     return result;
 }
 struct BatchBuffer;
 extern "C" void __cdecl hkArrayUtil__reserve(hkMemoryAllocator*, BatchBuffer*, int, int);
-struct BatchBuffer : BatchArrayView<S_00d9e3f0_Item>
+struct BatchBuffer : BatchArrayView<hkpEndOfStepCallbackUtil_Item>
 {
-    __forceinline BatchBuffer(int size) : BatchArrayView<S_00d9e3f0_Item>()
+    __forceinline BatchBuffer(int size) : BatchArrayView<hkpEndOfStepCallbackUtil_Item>()
     {
         hkMemoryRouter* context = static_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance());
         hkMemoryAllocator* heap = reinterpret_cast<hkMemoryAllocator*>(context->m_heap);
-        S_00d9e3f0_Item* allocation = size ? makeAllocation(heap, size) : 0;
+        hkpEndOfStepCallbackUtil_Item* allocation = size ? makeAllocation(heap, size) : 0;
         int cap = size ? size : 0x80000000;
         data = allocation;
         count = size;
@@ -1135,7 +1138,7 @@ struct IncomingArg
 };
 // For each incoming item, removes it from destination if present, otherwise appends it to a temporary buffer, then swaps the buffer into incoming.
 // @fnv 0x00d9e4a0
-// src: HAVOK_LIB 0x00d9e4a0
+// src: XBOX_RETAIL_PDB 0x00d9e4a0
 // pdb: stripArray<hkpEndOfStepCallbackUtil::NewCollision> | hkpEndOfStepCallbackUtil.obj | retail, call graph, high
 // pdb params: removals, target
 // pdb locals: other

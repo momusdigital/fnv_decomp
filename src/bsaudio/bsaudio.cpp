@@ -13,24 +13,24 @@
 #include "../../include/Tile.h"
 #include "../../include/TESResponse.h"
 
-struct TLSPad_00ad7740
+struct BSAudio_TLSPad
 {
     char pad[0x2b4];
     int memContext;
 };
-__declspec(thread) TLSPad_00ad7740 g_tls_00ad7740;
+__declspec(thread) BSAudio_TLSPad BSAudio_Update;
 
 __forceinline AutoMemContext::AutoMemContext(int context)
 {
-    int previous = g_tls_00ad7740.memContext;
+    int previous = BSAudio_Update.memContext;
     iOldMemContext = static_cast<MEM_CONTEXT>(previous);
-    g_tls_00ad7740.memContext = context;
+    BSAudio_Update.memContext = context;
 }
 
 __forceinline AutoMemContext::~AutoMemContext()
 {
     int previous = iOldMemContext;
-    g_tls_00ad7740.memContext = previous;
+    BSAudio_Update.memContext = previous;
 }
 
 inline BSSoundHandle::BSSoundHandle(const BSSoundHandle& rhs)
@@ -47,13 +47,13 @@ void BSAudio::SetAudioState(unsigned int argument0)
 // @fnv 0x00762150
 void BSAudio::EnableAudio()
 {
-    DAT_011dcfa4 = 1;
+    g_bAudioActive = 1;
 }
 
 // @fnv 0x007624c0
 void BSAudio::DeactivateAudio()
 {
-    DAT_011dcfa4 = 0;
+    g_bAudioActive = 0;
 }
 
 // @fnv 0x007ec380
@@ -65,6 +65,7 @@ void BSAudio::UnPauseWorldSounds()
 }
 
 // @fnv 0x00ad7ae0
+// src: XBOX_RETAIL_PDB 0x00ad7ae0
 // pdb: BSAudio::GetMusicVolume | BSAudio.obj | retail, upstream name already matches, high
 float BSAudio::GetMusicVolume()
 {
@@ -92,6 +93,7 @@ void BSAudio::PositionListener(NiPoint3 aNewPosition)
 }
 
 // @fnv 0x00ad8d10
+// src: XBOX_RETAIL_PDB 0x00ad8d10
 // pdb: BSSoundHandle::Release | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb locals: bretValue
 bool BSSoundHandle::Release()
@@ -110,6 +112,7 @@ bool BSSoundHandle::Release()
 }
 
 // @fnv 0x00ad79f0
+// src: XBOX_RETAIL_PDB 0x00ad79f0
 // pdb: BSAudio::GetMasterVolume | BSAudio.obj | retail, upstream name already matches, high
 float BSAudio::GetMasterVolume()
 {
@@ -119,7 +122,7 @@ float BSAudio::GetMasterVolume()
 }
 
 // @fnv 0x00ad7a20
-// src: COMMUNITY 0x00ad7a20
+// src: XBOX_RETAIL_PDB 0x00ad7a20
 // pdb: BSAudio::GetFootVolume | BSAudio.obj | retail, upstream name already matches, high
 float BSAudio::GetFootVolume()
 {
@@ -129,7 +132,7 @@ float BSAudio::GetFootVolume()
 }
 
 // @fnv 0x00ad7a50
-// src: COMMUNITY 0x00ad7a50
+// src: XBOX_RETAIL_PDB 0x00ad7a50
 // pdb: BSAudio::GetVoiceVolume | BSAudio.obj | retail, upstream name already matches, high
 float BSAudio::GetVoiceVolume()
 {
@@ -157,7 +160,7 @@ float BSAudio::GetMusicVolume_00ad7ab0()
 }
 
 // @fnv 0x00ad7c80
-// src: COMMUNITY 0x00ad7c80
+// src: XBOX_RETAIL_PDB 0x00ad7c80
 // pdb: BSAudio::GetMasterSecondaryVolume | BSAudio.obj | retail, upstream name already matches, high
 float BSAudio::GetMasterSecondaryVolume()
 {
@@ -172,16 +175,16 @@ inline bool IsListenerUnderwater(BSAudioManager* manager)
 }
 
 // @fnv 0x00ad7c50
-// src: COMMUNITY 0x00ad7c50
+// src: XBOX_DEBUG_PDB 0x00ad7c50
 // pdb: BSAudio::IsListenerUnderwater | BSAudio.obj | debug, object-file gap fill, medium
-bool BSAudio::IsListenerUnderwater_00ad7c50()
+bool BSAudio::BSAudio_IsListenerUnderwater()
 {
     BSAudioManager* manager = &BSAudioManager::GetRandomGenerator();
     return IsListenerUnderwater(manager);
 }
 
 // @fnv 0x00ad7990
-// src: COMMUNITY 0x00ad7990
+// src: XBOX_RETAIL_PDB 0x00ad7990
 // pdb: BSAudio::SetListenerUnderwater | BSAudio.obj | retail, upstream name already matches, high
 // pdb params: abIsUnderwater
 void BSAudio::SetListenerUnderwater(bool abIsUnderwater)
@@ -190,7 +193,7 @@ void BSAudio::SetListenerUnderwater(bool abIsUnderwater)
 }
 
 // @fnv 0x00ad7940
-// src: COMMUNITY 0x00ad7940
+// src: XBOX_RETAIL_PDB 0x00ad7940
 // pdb: BSAudio::OrientListener | BSAudio.obj | retail, upstream name already matches, high
 // pdb params: aFront, aTop
 void BSAudio::OrientListener(NiPoint3 aFront, NiPoint3 aTop)
@@ -201,7 +204,7 @@ void BSAudio::OrientListener(NiPoint3 aFront, NiPoint3 aTop)
 
 // Calls the synchronization callback, then clears bit 0 of the synchronization flags.
 // @fnv 0x00ad8740
-// src: XBOX_PDB 0x00ad8740
+// src: XBOX_RETAIL_PDB 0x00ad8740
 // pdb: BSAudio::UnPauseSynchTimer | BSAudio.obj | retail, upstream name already matches, high
 void BSAudio::UnPauseSynchTimer()
 {
@@ -215,6 +218,7 @@ void BSAudio::UnPauseSynchTimer()
 
 // Sets the thread-local memory context to 0xb for the duration of the call, then forwards abFlag to BSAudioManager::Update.
 // @fnv 0x00ad7740
+// src: XBOX_RETAIL_PDB 0x00ad7740
 // pdb: BSAudio::Update | BSAudio.obj | retail, upstream name already matches, high
 // pdb params: abPlayGameWorldSounds
 // pdb locals: tempMemContext
@@ -225,6 +229,7 @@ void BSAudio::Update(bool abPlayGameWorldSounds)
 }
 
 // @fnv 0x00ad7fa0
+// src: XBOX_RETAIL_PDB 0x00ad7fa0
 // pdb: BSAudio::Precache | BSAudio.obj | retail, call graph, high
 // pdb params: apSoundName, aiFlags
 // pdb locals: tempMemContext
@@ -234,48 +239,49 @@ void BSAudio::Precache(char* apSoundName, unsigned int aiFlags)
     BSAudioManager::GetRandomGenerator().BSAudioManager_Precache(apSoundName, aiFlags);
 }
 
-struct FUN_0083b8d0_stub
+struct Conversation
 {
-    void FUN_0083b8d0();
+    void Conversation_View();
 };
-struct FUN_00798450_shell
+struct DeleteConversation_Class
 {
-    void* FUN_00798450(unsigned int flags);
+    void* DeleteConversation(unsigned int flags);
 };
-// Calls FUN_0083b8d0 on this, deletes this when flags has bit 1 set, and returns this.
+// Calls Conversation_View on this, deletes this when flags has bit 1 set, and returns this.
 // @fnv 0x00798450
+// src: GUESS 0x00798450 (confidence: medium)
 // pdb: Conversation::~Conversation | Conversation.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to Conversation::`scalar deleting destructor'
-void* FUN_00798450_shell::FUN_00798450(unsigned int flags)
+void* DeleteConversation_Class::DeleteConversation(unsigned int flags)
 {
-    ((FUN_0083b8d0_stub*)this)->FUN_0083b8d0();
+    ((Conversation*)this)->Conversation_View();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
 void* __cdecl InterfaceManager_GetSingleton();
-extern int DAT_011da9a4;
-// If DAT_011da9a4 is set, stores 7 at offset 0x28 and calls Set(0xfa9, 255.0f, true) on the next TESResponse tile.
+extern int g_pSlotMachineMenu;
+// If g_pSlotMachineMenu is set, stores 7 at offset 0x28 and calls Set(0xfa9, 255.0f, true) on the next TESResponse tile.
 // @fnv 0x007c2420
-// src: COMMUNITY 0x007c2420
+// src: XBOX_DEBUG_PDB 0x007c2420
 // pdb: SlotMachineMenu::Close | SlotMachineMenu.obj | debug, call graph, high
 void SlotMachineMenu_SetShouldExit()
 {
-    if (DAT_011da9a4)
+    if (g_pSlotMachineMenu)
     {
-        *(int*)(DAT_011da9a4 + 0x28) = 7;
+        *(int*)(g_pSlotMachineMenu + 0x28) = 7;
         ((Tile*)((TESResponse*)InterfaceManager_GetSingleton())->GetNext())->Set(0xfa9, 255.0f, true);
     }
 }
 
-struct FUN_00aa4a50_shell2
+struct IgnoreSingleArgument_shell2
 {
     void Thiscall_1Arg(int a);
 };
 // @fnv 0x00aa4a50
-// src: COMMUNITY 0x00aa4a50
-void FUN_00aa4a50_shell2::Thiscall_1Arg(int a)
+// src: GUESS 0x00aa4a50 (confidence: high)
+void IgnoreSingleArgument_shell2::Thiscall_1Arg(int a)
 {}
 
 __declspec(thread) int g_audioThreadMode = 59;
@@ -307,7 +313,7 @@ inline bool IsAudioActive(BSAudio* audio)
 
 // If audio is enabled, stops multithreaded processing when needed, clears initialization, and resets the manager.
 // @fnv 0x00ad7150
-// src: XBOX_PDB 0x00ad7150
+// src: XBOX_RETAIL_PDB 0x00ad7150
 // pdb: BSAudio::Shutdown | BSAudio.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext
 void __fastcall BSAudio_Shutdown(BSAudio* audio)
@@ -325,21 +331,22 @@ void __fastcall BSAudio_Shutdown(BSAudio* audio)
 extern NiPoint3 _NiPoint3_ZERO;
 // BSAudio.h currently declares this operation with weapon_audio::NiPoint3,
 // rather than the NiPoint3 value returned by this unit.
-struct FUN_00ad78e0_cls : public BSAudio
+struct GetListenerPosition_Class : public BSAudio
 {
     NiPoint3 BSAudio_GetListenerPosition();
 };
 // @fnv 0x00ad78e0
-// src: COMMUNITY 0x00ad78e0
+// src: XBOX_RETAIL_PDB 0x00ad78e0
 // pdb: BSAudio::GetListenerPosition | BSAudio.obj | retail, upstream name already matches, high
-NiPoint3 FUN_00ad78e0_cls::BSAudio_GetListenerPosition()
+NiPoint3 GetListenerPosition_Class::BSAudio_GetListenerPosition()
 {
-    const NiPoint3* p = pListener ? &pListener->GetPosition_00aeaad0() : &_NiPoint3_ZERO;
+    const NiPoint3* p = pListener ? &pListener->GetListenerPosition() : &_NiPoint3_ZERO;
     return *p;
 }
 
-// Sets BSAudioManager's master volume to f and calls FUN_00adc160 with the manager.
+// Sets BSAudioManager's master volume to f and calls VolumeChanged with the manager.
 // @fnv 0x00ad7b10
+// src: XBOX_RETAIL_PDB 0x00ad7b10
 // pdb: BSAudio::SetMasterVolume | BSAudio.obj | retail, upstream name already matches, high
 // pdb params: afNewVol
 void BSAudio::SetMasterVolume(float afNewVol)
@@ -349,9 +356,9 @@ void BSAudio::SetMasterVolume(float afNewVol)
     mgr.BSAudioManager_SetRadioVolume();
 }
 
-// Stores value into the audio manager's field and calls FUN_00adc160 on it.
+// Stores value into the audio manager's field and calls VolumeChanged on it.
 // @fnv 0x00ad7b40
-// src: XBOX_RETAIL_PDB 0x00ad7b40 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00ad7b40
 // pdb: BSAudio::SetFootVolume | BSAudio.obj | retail, object-file gap fill, high
 // pdb params: afNewVol
 void BSAudio::SetFootVolume(float afNewVol)
@@ -362,7 +369,7 @@ void BSAudio::SetFootVolume(float afNewVol)
 }
 
 // @fnv 0x00ad7b70
-// src: COMMUNITY 0x00ad7b70
+// src: XBOX_RETAIL_PDB 0x00ad7b70
 // pdb: BSAudio::SetVoiceVolume | BSAudio.obj | retail, upstream name already matches, high
 // pdb params: afNewVol
 void BSAudio::SetVoiceVolume(float afNewVol)
@@ -372,9 +379,9 @@ void BSAudio::SetVoiceVolume(float afNewVol)
     instance.BSAudioManager_SetRadioVolume();
 }
 
-// Stores value into the audio manager's field and calls FUN_00adc160 on it.
+// Stores value into the audio manager's field and calls VolumeChanged on it.
 // @fnv 0x00ad7ba0
-// src: XBOX_RETAIL_PDB 0x00ad7ba0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00ad7ba0
 // pdb: BSAudio::SetEffectVolume | BSAudio.obj | retail, object-file gap fill, high
 // pdb params: afNewVol
 void BSAudio::SetEffectVolume(float afNewVol)
@@ -384,9 +391,9 @@ void BSAudio::SetEffectVolume(float afNewVol)
     mgr->BSAudioManager_SetRadioVolume();
 }
 
-// Stores value into the audio manager's field and calls FUN_00adc160 on it.
+// Stores value into the audio manager's field and calls VolumeChanged on it.
 // @fnv 0x00ad7bd0
-// src: COMMUNITY 0x00ad7bd0
+// src: XBOX_RETAIL_PDB 0x00ad7bd0
 // pdb: BSAudio::SetMusicVolume | BSAudio.obj | retail, upstream name already matches, high
 // pdb params: afNewVol
 void BSAudio::SetMusicVolume(float afNewVol)
@@ -396,9 +403,9 @@ void BSAudio::SetMusicVolume(float afNewVol)
     mgr->BSAudioManager_SetRadioVolume();
 }
 
-// Stores value into the audio manager's field and calls FUN_00adc160 on it.
+// Stores value into the audio manager's field and calls VolumeChanged on it.
 // @fnv 0x00ad7c00
-// src: XBOX_PDB 0x00ad7c00
+// src: XBOX_RETAIL_PDB 0x00ad7c00
 // pdb: BSAudio::SetRadioVolume | BSAudio.obj | retail, upstream name already matches, high
 // pdb params: afNewVol
 void BSAudio::SetRadioVolume(float afNewVol)
@@ -409,7 +416,7 @@ void BSAudio::SetRadioVolume(float afNewVol)
 }
 
 // @fnv 0x00ad7c30
-// src: COMMUNITY 0x00ad7c30
+// src: XBOX_DEBUG_PDB 0x00ad7c30
 // pdb: BSAudio::VolumeChanged | BSAudio.obj | debug, upstream name already matches, high
 void __fastcall BSAudio_VolumeChanged(BSAudio*)
 {
@@ -418,7 +425,7 @@ void __fastcall BSAudio_VolumeChanged(BSAudio*)
 
 // Reads the float at offset 0x15c of the BSAudioManager singleton and returns it.
 // @fnv 0x00ad7cb0
-// src: COMMUNITY 0x00ad7cb0
+// src: XBOX_DEBUG_PDB 0x00ad7cb0
 // pdb: BSAudio::GetFootSecondaryVolume | BSAudio.obj | debug, upstream name already matches, high
 float __fastcall BSAudio_GetFootSecondaryVolume(BSAudio*)
 {
@@ -428,7 +435,7 @@ float __fastcall BSAudio_GetFootSecondaryVolume(BSAudio*)
 }
 
 // @fnv 0x00ad7ce0
-// src: COMMUNITY 0x00ad7ce0
+// src: XBOX_DEBUG_PDB 0x00ad7ce0
 // pdb: BSAudio::GetVoiceSecondaryVolume | BSAudio.obj | debug, upstream name already matches, high
 float __fastcall BSAudio_GetVoiceSecondaryVolume(BSAudio*)
 {
@@ -438,7 +445,7 @@ float __fastcall BSAudio_GetVoiceSecondaryVolume(BSAudio*)
 }
 
 // @fnv 0x00ad7d10
-// src: COMMUNITY 0x00ad7d10
+// src: XBOX_DEBUG_PDB 0x00ad7d10
 // pdb: BSAudio::GetEffectSecondaryVolume | BSAudio.obj | debug, object-file gap fill, medium
 float __fastcall BSAudio_GetEffectsSecondaryVolume(BSAudio*)
 {
@@ -448,7 +455,7 @@ float __fastcall BSAudio_GetEffectsSecondaryVolume(BSAudio*)
 }
 
 // @fnv 0x00ad7d40
-// src: COMMUNITY 0x00ad7d40
+// src: XBOX_DEBUG_PDB 0x00ad7d40
 // pdb: BSAudio::GetMusicSecondaryVolume | BSAudio.obj | debug, upstream name already matches, high
 float __fastcall BSAudio_GetMusicSecondaryVolume(BSAudio*)
 {
@@ -458,7 +465,7 @@ float __fastcall BSAudio_GetMusicSecondaryVolume(BSAudio*)
 }
 
 // @fnv 0x00ad7d70
-// src: COMMUNITY 0x00ad7d70
+// src: XBOX_DEBUG_PDB 0x00ad7d70
 // pdb: BSAudio::GetRadioSecondaryVolume | BSAudio.obj | debug, upstream name already matches, high
 float __fastcall BSAudio_GetRadioSecondaryVolume(BSAudio*)
 {
@@ -467,11 +474,11 @@ float __fastcall BSAudio_GetRadioSecondaryVolume(BSAudio*)
     return result;
 }
 
-namespace fnv_00ad7da0 {
+namespace fnv_SetMasterSecondaryVolume {
 
-// Stores value into the audio manager's field and calls FUN_00adc160 on it.
+// Stores value into the audio manager's field and calls VolumeChanged on it.
 // @fnv 0x00ad7da0
-// src: COMMUNITY 0x00ad7da0
+// src: XBOX_RETAIL_PDB 0x00ad7da0
 // pdb: BSAudio::SetMasterSecondaryVolume | BSAudio.obj | retail, upstream name already matches, high
 // pdb params: afNewVol
 void __fastcall BSAudio_SetMasterSecondaryVolume(BSAudio*, float value)
@@ -480,13 +487,13 @@ void __fastcall BSAudio_SetMasterSecondaryVolume(BSAudio*, float value)
     mgr->fMasterSecondaryVolume = value;
     mgr->BSAudioManager_SetRadioVolume();
 }
-}  // namespace fnv_00ad7da0
+}  // namespace fnv_SetMasterSecondaryVolume
 
-namespace fnv_00ad7dd0 {
+namespace fnv_SetFootSecondaryVolume {
 
-// Stores value into the audio manager's field and calls FUN_00adc160 on it.
+// Stores value into the audio manager's field and calls VolumeChanged on it.
 // @fnv 0x00ad7dd0
-// src: COMMUNITY 0x00ad7dd0
+// src: XBOX_DEBUG_PDB 0x00ad7dd0
 // pdb: BSAudio::SetFootSecondaryVolume | BSAudio.obj | debug, object-file gap fill, medium
 // pdb params: afNewVol
 void __fastcall BSWin32Audio_SetFootstepVolumeMult(BSAudio*, float value)
@@ -495,13 +502,13 @@ void __fastcall BSWin32Audio_SetFootstepVolumeMult(BSAudio*, float value)
     mgr->fFootSecondaryVolume = value;
     mgr->BSAudioManager_SetRadioVolume();
 }
-}  // namespace fnv_00ad7dd0
+}  // namespace fnv_SetFootSecondaryVolume
 
-namespace fnv_00ad7e00 {
+namespace fnv_SetVoiceSecondaryVolume {
 
-// Stores value into the audio manager's field and then calls FUN_00adc160 on it.
+// Stores value into the audio manager's field and then calls VolumeChanged on it.
 // @fnv 0x00ad7e00
-// src: COMMUNITY 0x00ad7e00
+// src: XBOX_DEBUG_PDB 0x00ad7e00
 // pdb: BSAudio::SetVoiceSecondaryVolume | BSAudio.obj | debug, object-file gap fill, medium
 // pdb params: afNewVol
 void __fastcall BSWin32Audio_SetVoiceVolumeMult(BSAudio*, float value)
@@ -510,13 +517,13 @@ void __fastcall BSWin32Audio_SetVoiceVolumeMult(BSAudio*, float value)
     mgr->fVoiceSecondaryVolume = value;
     mgr->BSAudioManager_SetRadioVolume();
 }
-}  // namespace fnv_00ad7e00
+}  // namespace fnv_SetVoiceSecondaryVolume
 
-namespace fnv_00ad7e30 {
+namespace fnv_SetEffectSecondaryVolume {
 
-// Stores value into the audio manager's field and calls FUN_00adc160 on it.
+// Stores value into the audio manager's field and calls VolumeChanged on it.
 // @fnv 0x00ad7e30
-// src: COMMUNITY 0x00ad7e30
+// src: XBOX_DEBUG_PDB 0x00ad7e30
 // pdb: BSAudio::SetEffectSecondaryVolume | BSAudio.obj | debug, object-file gap fill, medium
 // pdb params: afNewVol
 void __fastcall BSWin32Audio_SetEffectsVolumeMult(BSAudio*, float value)
@@ -525,10 +532,10 @@ void __fastcall BSWin32Audio_SetEffectsVolumeMult(BSAudio*, float value)
     mgr->fEffectsSecondaryVolume = value;
     mgr->BSAudioManager_SetRadioVolume();
 }
-}  // namespace fnv_00ad7e30
+}  // namespace fnv_SetEffectSecondaryVolume
 
 // @fnv 0x00ad7e60
-// src: COMMUNITY 0x00ad7e60
+// src: XBOX_DEBUG_PDB 0x00ad7e60
 // pdb: BSAudio::SetMusicSecondaryVolume | BSAudio.obj | debug, object-file gap fill, medium
 // pdb params: afNewVol
 void __fastcall BSWin32Audio_SetMusicVolumeMult(BSAudio*, float v)
@@ -539,7 +546,7 @@ void __fastcall BSWin32Audio_SetMusicVolumeMult(BSAudio*, float v)
 }
 
 // @fnv 0x00ad7e90
-// src: COMMUNITY 0x00ad7e90
+// src: XBOX_DEBUG_PDB 0x00ad7e90
 // pdb: BSAudio::SetRadioSecondaryVolume | BSAudio.obj | debug, object-file gap fill, medium
 // pdb params: afNewVol
 void __fastcall BSWin32Audio_SetRadioVolumeMult(BSAudio*, float v)
@@ -551,14 +558,14 @@ void __fastcall BSWin32Audio_SetRadioVolumeMult(BSAudio*, float v)
 
 void __fastcall BSAudioManager_ClearSecondaryVolumes(BSAudioManager* m);
 // @fnv 0x00ad7ec0
-// src: COMMUNITY 0x00ad7ec0
+// src: XBOX_RETAIL_PDB 0x00ad7ec0
 // pdb: BSAudio::ClearSecondaryVolumes | BSAudio.obj | retail, upstream name already matches, high
 void __fastcall BSAudio_ClearSecondaryVolumes(BSAudio*)
 {
     BSAudioManager_ClearSecondaryVolumes(&BSAudioManager::GetRandomGenerator());
 }
 
-namespace fnv_00ad7ee0 {
+namespace fnv_GetDebugString {
 __declspec(thread) int g_audioThreadMode = 59;
 inline int GetMode()
 {
@@ -581,30 +588,30 @@ struct AudioThreadModeScope
         SetMode(saved);
     }
 };
-// BSAudioManager.h lacks int FUN_00ae5ff0(unsigned int).
-struct FUN_00ae5ff0_stub
+// BSAudioManager.h lacks int GetDebugString(unsigned int).
+struct GetDebugString_Class
 {
     int BSAudioManager_GetDebugString(unsigned int);
 };
-// BSAudio.h lacks int FUN_00ad7ee0(unsigned int).
-struct FUN_00ad7ee0_shell
+// BSAudio.h lacks int GetDebugString(unsigned int).
+struct GetDebugString_Class_00ad7ee0
 {
     int BSAudioManager_DebugPrintSounds_(unsigned int n);
 };
-// Saves the current audio thread mode, sets it to 11 for the duration of the call, then restores it and returns the result of FUN_00ae5ff0(n).
+// Saves the current audio thread mode, sets it to 11 for the duration of the call, then restores it and returns the result of GetDebugString(n).
 // @fnv 0x00ad7ee0
-// src: COMMUNITY 0x00ad7ee0
+// src: XBOX_DEBUG_PDB 0x00ad7ee0
 // pdb: BSAudio::GetDebugString | BSAudio.obj | debug, object-file gap fill, medium
 // pdb params: aiPage
 // pdb locals: tempMemContext
-int FUN_00ad7ee0_shell::BSAudioManager_DebugPrintSounds_(unsigned int n)
+int GetDebugString_Class_00ad7ee0::BSAudioManager_DebugPrintSounds_(unsigned int n)
 {
     AudioThreadModeScope scope;
-    return ((FUN_00ae5ff0_stub*)&BSAudioManager::GetRandomGenerator())->BSAudioManager_GetDebugString(n);
+    return ((GetDebugString_Class*)&BSAudioManager::GetRandomGenerator())->BSAudioManager_GetDebugString(n);
 }
-}  // namespace fnv_00ad7ee0
+}  // namespace fnv_GetDebugString
 
-namespace fnv_00ad81c0 {
+namespace fnv_SetAudioCacheSizeInK {
 __declspec(thread) int g_audioThreadMode = 59;
 inline int GetMode()
 {
@@ -628,23 +635,24 @@ struct AudioThreadModeScope
     }
 };
 // BSAudio.h lacks void SetAudioThreadModeAndForward(unsigned int).
-struct FUN_00ad81c0_shell
+struct SetAudioCacheSizeInK_Class
 {
     void SetAudioThreadModeAndForward(unsigned int n);
 };
 // Saves the current audio thread mode, sets it to 11 for the scope, and forwards n to SetAudioCacheSize on the BSAudioManager singleton.
 // @fnv 0x00ad81c0
+// src: XBOX_DEBUG_PDB 0x00ad81c0
 // pdb: BSAudio::SetAudioCacheSizeInK | BSAudio.obj | debug, object-file gap fill, medium
 // pdb params: aiNewSize
 // pdb locals: tempMemContext
-void FUN_00ad81c0_shell::SetAudioThreadModeAndForward(unsigned int auiValue)
+void SetAudioCacheSizeInK_Class::SetAudioThreadModeAndForward(unsigned int auiValue)
 {
     AudioThreadModeScope scope;
     BSAudioManager::GetRandomGenerator().SetAudioCacheSizeInK(static_cast<int>(auiValue));
 }
-}  // namespace fnv_00ad81c0
+}  // namespace fnv_SetAudioCacheSizeInK
 
-namespace fnv_00ad8270 {
+namespace fnv_GetAudioCacheSizeInK {
 __declspec(thread) int g_audioThreadMode = 59;
 inline int GetMode()
 {
@@ -668,7 +676,7 @@ struct AudioThreadModeScope
     }
 };
 // @fnv 0x00ad8270
-// src: COMMUNITY 0x00ad8270
+// src: XBOX_DEBUG_PDB 0x00ad8270
 // pdb: BSAudio::GetAudioCacheSizeInK | BSAudio.obj | debug, upstream name already matches, high
 // pdb locals: tempMemContext
 int __fastcall BSAudio_GetAudioCacheSizeInK(BSAudio*)
@@ -676,9 +684,9 @@ int __fastcall BSAudio_GetAudioCacheSizeInK(BSAudio*)
     AudioThreadModeScope scope;
     return BSAudioManager::GetRandomGenerator()._BSAudioManager_AudioCacheSize();
 }
-}  // namespace fnv_00ad8270
+}  // namespace fnv_GetAudioCacheSizeInK
 
-namespace fnv_00ad8320 {
+namespace fnv_SetCacheEnabled {
 __declspec(thread) int g_audioThreadMode = 59;
 inline int GetMode()
 {
@@ -701,25 +709,25 @@ struct AudioThreadModeScope
         SetMode(saved);
     }
 };
-// BSAudio.h lacks void FUN_00ad8320(bool).
-struct FUN_00ad8320_shell
+// BSAudio.h lacks void SetCacheEnabled(bool).
+struct SetCacheEnabled_Class
 {
     void BSAudio_SetCacheEnabled(bool abEnableCache);
 };
-// Saves the current audio thread mode, sets it to 11 for the duration of the call, then restores it after forwarding b to FUN_00ae6ca0 on the audio manager.
+// Saves the current audio thread mode, sets it to 11 for the duration of the call, then restores it after forwarding b to SetCacheEnabled on the audio manager.
 // @fnv 0x00ad8320
-// src: COMMUNITY 0x00ad8320
+// src: XBOX_DEBUG_PDB 0x00ad8320
 // pdb: BSAudio::SetCacheEnabled | BSAudio.obj | debug, upstream name already matches, high
 // pdb params: abEnableCache
 // pdb locals: tempMemContext
-void FUN_00ad8320_shell::BSAudio_SetCacheEnabled(bool abEnableCache)
+void SetCacheEnabled_Class::BSAudio_SetCacheEnabled(bool abEnableCache)
 {
     AudioThreadModeScope scope;
     BSAudioManager::GetRandomGenerator().BSAudioManager_SetCacheEnabled(abEnableCache);
 }
-}  // namespace fnv_00ad8320
+}  // namespace fnv_SetCacheEnabled
 
-namespace fnv_00ad83d0 {
+namespace fnv_GetCacheEnabled {
 __declspec(thread) int g_audioThreadMode = 59;
 inline int GetMode()
 {
@@ -743,7 +751,7 @@ struct AudioThreadModeScope
     }
 };
 // @fnv 0x00ad83d0
-// src: COMMUNITY 0x00ad83d0
+// src: XBOX_DEBUG_PDB 0x00ad83d0
 // pdb: BSAudio::GetCacheEnabled | BSAudio.obj | debug, upstream name already matches, high
 // pdb locals: tempMemContext
 bool __fastcall BSAudio_GetCacheEnabled(BSAudio*)
@@ -751,21 +759,22 @@ bool __fastcall BSAudio_GetCacheEnabled(BSAudio*)
     AudioThreadModeScope scope;
     return BSAudioManager::GetRandomGenerator().BSAudioManager_IsEnableAudioCache();
 }
-}  // namespace fnv_00ad83d0
+}  // namespace fnv_GetCacheEnabled
 
 extern MemoryManager g_memoryManager;
-void __fastcall FUN_00ad7000(BSAudio*);
-// BSAudio.h lacks void* FUN_00ad8790(unsigned int), the deleting destructor.
-struct FUN_00ad8790_shell
+void __fastcall DestroyBSAudio(BSAudio*);
+// BSAudio.h lacks void* BSAudio_ScalarDeletingDestructor(unsigned int), the deleting destructor.
+struct ScalarDeletingDestructor_Class
 {
-    void* FUN_00ad8790(unsigned int flags);
+    void* BSAudio_ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00ad7000 on this, deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
+// Calls DestroyBSAudio on this, deallocates this via g_memoryManager when flags has bit 1 set, and returns this.
 // @fnv 0x00ad8790
+// src: EXE 0x00ad8790
 // pdb: BSThread::`scalar deleting destructor' | BSThread_Xenon.obj | debug, object-file run extension, low
-void* FUN_00ad8790_shell::FUN_00ad8790(unsigned int flags)
+void* ScalarDeletingDestructor_Class::BSAudio_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00ad7000(reinterpret_cast<BSAudio*>(this));
+    DestroyBSAudio(reinterpret_cast<BSAudio*>(this));
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;
@@ -796,7 +805,7 @@ struct MemContextScope
     }
 };
 
-extern bool DAT_01202800;
+extern bool g_bAD6F40DefaultEnabled;
 
 struct SettingBool
 {
@@ -805,11 +814,11 @@ struct SettingBool
     char* pKey;
     bool& GetBool()
     {
-        return this ? bValue : (DAT_01202800 = false);
+        return this ? bValue : (g_bAD6F40DefaultEnabled = false);
     }
 };
 
-extern SettingBool g_011f6dfc;
+extern SettingBool bMultiThreadAudio;
 
 inline bool BSAudio::IsAudioEnabled() const
 {
@@ -817,6 +826,7 @@ inline bool BSAudio::IsAudioEnabled() const
 }
 
 // @fnv 0x00ad7230
+// src: XBOX_RETAIL_PDB 0x00ad7230
 // pdb: BSAudio::SetMultiThreaded | BSAudio.obj | retail, call graph (shared callers), high
 // pdb params: abUseMultipleThreads
 // pdb locals: tempMemContext
@@ -827,7 +837,7 @@ void BSAudio::SetUseMultipleThreads(bool abUseMultipleThreads)
     {
         return;
     }
-    if (!g_011f6dfc.GetBool() && abUseMultipleThreads)
+    if (!bMultiThreadAudio.GetBool() && abUseMultipleThreads)
     {
         return;
     }
@@ -842,8 +852,8 @@ void BSAudio::SetUseMultipleThreads(bool abUseMultipleThreads)
     bMultiThread = abUseMultipleThreads;
 }
 
-// BSAudioManager.h lacks BSSoundHandle FUN_00ae5870(unsigned int, unsigned int).
-struct FUN_00ae5870_t
+// BSAudioManager.h lacks BSSoundHandle GetSoundHandleByNumericID(unsigned int, unsigned int).
+struct GetSoundHandleByNumericID_Class
 {
     BSSoundHandle BSAudioManager_GetSoundHandleByNumericID(unsigned int, unsigned int);
 };
@@ -870,17 +880,17 @@ struct BSAudioScopedMemContext
 };
 // Sets the audio memory context to 11, then forwards the form ID and type flags to the sound manager to create a sound handle.
 // @fnv 0x00ad73b0
-// src: COMMUNITY 0x00ad73b0
+// src: XBOX_DEBUG_PDB 0x00ad73b0
 // pdb: BSAudio::GetSoundHandleByNumericID | BSAudio.obj | debug, call graph, high
 // pdb params: aiFormID, aiTypeFlags
 // pdb locals: tempMemContext
-BSSoundHandle BSAudio::GetSoundHandleByFormID_00ad73b0(unsigned int aiFormID, unsigned int aiTypeFlags)
+BSSoundHandle BSAudio::BSAudio_GetSoundHandleByNumericID(unsigned int aiFormID, unsigned int aiTypeFlags)
 {
     BSAudioScopedMemContext tempMemContext(11);
-    return reinterpret_cast<FUN_00ae5870_t*>(&BSAudioManager::GetRandomGenerator())->BSAudioManager_GetSoundHandleByNumericID(aiFormID, aiTypeFlags);
+    return reinterpret_cast<GetSoundHandleByNumericID_Class*>(&BSAudioManager::GetRandomGenerator())->BSAudioManager_GetSoundHandleByNumericID(aiFormID, aiTypeFlags);
 }
 
-namespace fnv_00ad7620 {
+namespace fnv_SpawnSoundReference {
 extern __declspec(thread) int iCurrentMemContext;
 
 inline int GetCurrentMemContext()
@@ -906,37 +916,37 @@ struct MemContextScope
     }
 };
 
-// BSAudioManager.h lacks BSSoundHandle FUN_00ae5870(unsigned int, unsigned int).
-struct FUN_00ae5870_t
+// BSAudioManager.h lacks BSSoundHandle GetSoundHandleByNumericID(unsigned int, unsigned int).
+struct GetSoundHandleByNumericID_Class
 {
     BSSoundHandle BSAudioManager_GetSoundHandleByNumericID(unsigned int, unsigned int);
 };
 
 // BSAudio.h lacks this four-argument positioned-handle factory.
-struct FUN_00ad7620_t : public BSAudio
+struct BSAudio_View : public BSAudio
 {
     BSSoundHandle BSAudio_SpawnSoundReference(unsigned int aiFormID, unsigned int aiTypeFlags, NiPoint3 aLoc, unsigned int aiID);
 };
 
 // Creates a sound handle for the given form and type flags, positions it at aLoc, starts playback, and returns the handle.
 // @fnv 0x00ad7620
-// src: XBOX_PDB 0x00ad7620
+// src: XBOX_RETAIL_PDB 0x00ad7620
 // pdb: BSAudio::SpawnSoundReference | BSAudio.obj | retail, upstream name already matches, high
 // pdb params: aiFormID, aiTypeFlags, aLoc, aiID
 // pdb locals: tempMemContext, hndl
-BSSoundHandle FUN_00ad7620_t::BSAudio_SpawnSoundReference(unsigned int aiFormID, unsigned int aiTypeFlags, NiPoint3 aLoc,
+BSSoundHandle BSAudio_View::BSAudio_SpawnSoundReference(unsigned int aiFormID, unsigned int aiTypeFlags, NiPoint3 aLoc,
                                              unsigned int aiID)
 {
     MemContextScope tempMemContext(11);
     BSSoundHandle hndl =
-        reinterpret_cast<FUN_00ae5870_t*>(&BSAudioManager::GetRandomGenerator())->BSAudioManager_GetSoundHandleByNumericID(aiFormID, aiTypeFlags);
+        reinterpret_cast<GetSoundHandleByNumericID_Class*>(&BSAudioManager::GetRandomGenerator())->BSAudioManager_GetSoundHandleByNumericID(aiFormID, aiTypeFlags);
     hndl.SetPosition(aLoc.x, aLoc.y, aLoc.z);
     hndl.Play(true);
     return hndl;
 }
-}  // namespace fnv_00ad7620
+}  // namespace fnv_SpawnSoundReference
 
-namespace fnv_00ad77f0 {
+namespace fnv_SetConditions {
 struct OH2TlsBlock
 {
     char pad[0x2b4];
@@ -958,17 +968,17 @@ struct OH2MemContext
         g_OH2Tls.m_iThreadLocalValue = iOld;
     }
 };
-} // namespace fnv_00ad77f0
+} // namespace fnv_SetConditions
 
 // @fnv 0x00ad77f0
-// src: COMMUNITY 0x00ad77f0
+// src: XBOX_RETAIL_PDB 0x00ad77f0
 // pdb: BSAudio::SetConditions | BSAudio.obj | retail, upstream name already matches, high
 // pdb params: afCurrentGamehour, aiWeatherConditions
 // pdb locals: tempMemContext
 void BSAudio::SetConditions(float afCurrentGamehour, unsigned int aiWeatherConditions)
 {
-    fnv_00ad77f0::OH2MemContext tempMemContext(0xb);
-    BSAudioManager::GetRandomGenerator().SetConditions_00ada300(afCurrentGamehour, aiWeatherConditions);
+    fnv_SetConditions::OH2MemContext tempMemContext(0xb);
+    BSAudioManager::GetRandomGenerator().SetConditions(afCurrentGamehour, aiWeatherConditions);
 }
 
 __forceinline BSAudioListener* BSAudioGetListener(BSAudio* pAudio)
@@ -977,7 +987,7 @@ __forceinline BSAudioListener* BSAudioGetListener(BSAudio* pAudio)
 }
 // If a listener is attached, forwards aiEnviroType to SetListenerID.
 // @fnv 0x00ad79b0
-// src: XBOX_PDB 0x00ad79b0
+// src: XBOX_DEBUG_PDB 0x00ad79b0
 // pdb: BSAudio::SetEnvironment | BSAudio.obj | debug, upstream name already matches, high
 // pdb params: aiEnviroType
 void BSAudio::SetEnvironment(unsigned int aiEnviroType)
@@ -990,7 +1000,7 @@ void BSAudio::SetEnvironment(unsigned int aiEnviroType)
 
 extern __declspec(thread) int g_tlsMemContext;
 
-namespace sad8050 {
+namespace BSAudioManager_View {
 
 struct MemContextGuard
 {
@@ -1009,20 +1019,21 @@ struct MemContextGuard
     }
 };
 
-} // namespace sad8050
+} // namespace BSAudioManager_View
 
-// Sets the thread memory context to 0xb and forwards iArg0 and iArg1 to FUN_00add630 on the Manager returned by FUN_00ad9060.
+// Sets the thread memory context to 0xb and forwards iArg0 and iArg1 to Precache on the Manager returned by QInstance.
 // @fnv 0x00ad8050
+// src: XBOX_DEBUG_PDB 0x00ad8050
 // pdb: BSAudio::Precache | BSAudio.obj | debug, object-file gap fill, medium
 // pdb params: aiFormID, aiFlags
 // pdb locals: tempMemContext
 void BSAudio::ForwardToManager(unsigned int iArg0, unsigned int iArg1)
 {
-    sad8050::MemContextGuard kGuard(0xb);
-    BSAudioManager::GetRandomGenerator().Precache_00add630(iArg0, iArg1);
+    BSAudioManager_View::MemContextGuard kGuard(0xb);
+    BSAudioManager::GetRandomGenerator().Precache(iArg0, iArg1);
 }
 
-namespace fnv_00ad8100 {
+namespace fnv_Precache {
 
 struct TLSData
 {
@@ -1055,16 +1066,16 @@ struct MemContextScope
     }
 };
 
-} // namespace fnv_00ad8100
+} // namespace fnv_Precache
 
-// Sets memory context 11 and forwards the sound name, flags, and parameter to BSAudioManager::FUN_00add6f0.
+// Sets memory context 11 and forwards the sound name, flags, and parameter to BSAudioManager::Precache.
 // @fnv 0x00ad8100
-// src: COMMUNITY 0x00ad8100
+// src: XBOX_DEBUG_PDB 0x00ad8100
 // pdb: BSAudio::Precache | BSAudio.obj | debug, call graph, high
 // pdb params: apFilenameToCache, aiFlags, apSettingsContext
 // pdb locals: tempMemContext
 void BSAudio::Precache_00ad8100(unsigned int apFilenameToCache, unsigned int aiFlags, unsigned int apSettingsContext)
 {
-    fnv_00ad8100::MemContextScope tempMemContext(11);
-    BSAudioManager::GetRandomGenerator().BSAudioManager_Precache_00add6f0(apFilenameToCache, aiFlags, apSettingsContext);
+    fnv_Precache::MemContextScope tempMemContext(11);
+    BSAudioManager::GetRandomGenerator().Precache_00add6f0(apFilenameToCache, aiFlags, apSettingsContext);
 }

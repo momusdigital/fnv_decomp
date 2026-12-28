@@ -4,7 +4,7 @@
 
 // Preserve the intrinsic representation used by this unit's original compiler.
 #define _INCLUDED_MM2
-// Exe 0x00de4e20 FUN_00de4e20: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00de4e20 hkDisplayPlane_createPlanePoints: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef struct __declspec(intrin_type) __declspec(align(16)) {
     float x, y, z, w;
@@ -64,7 +64,7 @@ inline void copyVector(Vec4& dst, const Vec4& src)
     dst.m_vComponents = src.m_vComponents;
 }
 
-struct Cls_00de4e20
+struct hkDisplayPlane_createPlanePoints_Class
 {
     LocalM128 unk00, unk10, unk20, unk30, unk40, unk50;
     Vec4 m_kPointA;
@@ -75,7 +75,7 @@ struct Cls_00de4e20
 };
 // @fnv 0x00de4e20
 // src: XBOX_PDB 0x00de4e20
-void __thiscall Cls_00de4e20::hkDisplayPlane_createPlanePoints(Vec4* out)
+void __thiscall hkDisplayPlane_createPlanePoints_Class::hkDisplayPlane_createPlanePoints(Vec4* out)
 {
     Vec4 cross;
     cross.setCross(m_kPointA, m_kPointB);
@@ -156,18 +156,18 @@ __declspec(align(16)) struct VecTemp4
 
 extern "C" void __cdecl hkArrayUtil__reserve(unsigned int mem, VecBuf* array, int numElem, int sizeElem);
 
-struct FUN_00de5050_cls
+struct hkDisplayPlane_View
 {
     void Fill(VecTemp4* out);
     void hkDisplayPlane_getWireframeGeometry(VecBuf* lines, unsigned int a);
 };
 
 // @fnv 0x00de5050
-// src: HAVOK_SRC 0x00de5050
+// src: XBOX_RETAIL_PDB 0x00de5050
 // pdb: hkDisplayPlane::getWireframeGeometry | hkDisplayPlane.obj | retail, upstream name already matches, high
 // pdb params: lines, a
 // pdb locals: points
-void FUN_00de5050_cls::hkDisplayPlane_getWireframeGeometry(VecBuf* lines, unsigned int a)
+void hkDisplayPlane_View::hkDisplayPlane_getWireframeGeometry(VecBuf* lines, unsigned int a)
 {
     int n = (int)(lines->m_iElementCount & 0x3fffffff);
     if (n < 12)
@@ -201,35 +201,35 @@ void FUN_00de5050_cls::hkDisplayPlane_getWireframeGeometry(VecBuf* lines, unsign
     *(LocalM128*)(lines->m_data + 0xb0) = v3;
 }
 
-struct S_00de5110_Heap
+struct hkDisplayPlane_Heap
 {
     virtual void v00() throw();
     virtual void* AllocateMemoryBlock(int numBytes) throw();
 };
 
-struct S_00de5110_Router
+struct hkDisplayPlane_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00de5110_Heap* m_pStreamAllocator;
-    S_00de5110_Heap& heap() throw()
+    hkDisplayPlane_Heap* m_pStreamAllocator;
+    hkDisplayPlane_Heap& heap() throw()
     {
         return *m_pStreamAllocator;
     }
 };
 
-S_00de5110_Router& hkMemoryRouter_getInstance() throw();
-void hkArrayUtil__reserve(S_00de5110_Heap& mem, void* array, int numElem, int sizeElem) throw();
+hkDisplayPlane_Router& hkMemoryRouter_getInstance() throw();
+void hkArrayUtil__reserve(hkDisplayPlane_Heap& mem, void* array, int numElem, int sizeElem) throw();
 
-template <typename T> struct S_00de5110_ArrayLocalForm
+template <typename T> struct hkDisplayPlane_ArrayLocalForm
 { // local form of hkArray: 0x00de5110 needs the original inline/out-of-line helper split; shared replacement changes bytes.
     T* m_data;
     int m_iElementCount;
     int m_iCapacityState;
 
-    S_00de5110_ArrayLocalForm() throw() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
+    hkDisplayPlane_ArrayLocalForm() throw() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
     {}
 
     int getCapacity() const throw()
@@ -245,7 +245,7 @@ template <typename T> struct S_00de5110_ArrayLocalForm
         return m_data;
     }
 
-    __forceinline void GrowArrayCapacity(S_00de5110_Heap& a, int n) throw()
+    __forceinline void GrowArrayCapacity(hkDisplayPlane_Heap& a, int n) throw()
     {
         const int capacity = getCapacity();
         if (capacity < n)
@@ -255,12 +255,12 @@ template <typename T> struct S_00de5110_ArrayLocalForm
             hkArrayUtil__reserve(a, this, newSize, sizeof(T));
         }
     }
-    __forceinline void _setSize(S_00de5110_Heap& a, int n) throw()
+    __forceinline void _setSize(hkDisplayPlane_Heap& a, int n) throw()
     {
         GrowArrayCapacity(a, n);
         m_iElementCount = n;
     }
-    __forceinline T* _expandBy(S_00de5110_Heap& a, int n) throw()
+    __forceinline T* _expandBy(hkDisplayPlane_Heap& a, int n) throw()
     {
         int oldsize = m_iElementCount;
         GrowArrayCapacity(a, oldsize + n);
@@ -277,7 +277,7 @@ template <typename T> struct S_00de5110_ArrayLocalForm
     }
 };
 
-struct S_00de5110_Triangle
+struct hkDisplayPlane_Triangle
 {
     int m_kPointA;
     int m_kPointB;
@@ -292,12 +292,12 @@ struct S_00de5110_Triangle
     }
 };
 
-struct S_00de5110_Geometry
+struct hkDisplayPlane_Geometry
 {
-    S_00de5110_ArrayLocalForm<Vec4> m_kVertices;
-    S_00de5110_ArrayLocalForm<S_00de5110_Triangle> m_uiTriangleCount;
+    hkDisplayPlane_ArrayLocalForm<Vec4> m_kVertices;
+    hkDisplayPlane_ArrayLocalForm<hkDisplayPlane_Triangle> m_uiTriangleCount;
 
-    S_00de5110_Geometry() throw()
+    hkDisplayPlane_Geometry() throw()
     {}
     static void* operator new(unsigned int n) throw()
     {
@@ -307,11 +307,11 @@ struct S_00de5110_Geometry
     {}
 };
 
-struct S_00de5110_Pyramid
+struct hkDisplayPlane_Pyramid
 {
     int unk0;
     int unk4;
-    S_00de5110_Geometry* m_pSourceGeometry;
+    hkDisplayPlane_Geometry* m_pSourceGeometry;
     int unkC;
     int unk10;
     int unk14;
@@ -345,10 +345,11 @@ struct S_00de5110_Pyramid
 
 // Allocates a Geometry, sets 5 vertices with the apex at index 4, and adds 4 triangles connecting the base to the apex.
 // @fnv 0x00de5110
+// src: XBOX_RETAIL_PDB 0x00de5110
 // pdb: hkDisplayPlane::buildGeometry | hkDisplayPlane.obj | retail, vtable slot, high
-void S_00de5110_Pyramid::BuildPyramidGeometry()
+void hkDisplayPlane_Pyramid::BuildPyramidGeometry()
 {
-    m_pSourceGeometry = new S_00de5110_Geometry();
+    m_pSourceGeometry = new hkDisplayPlane_Geometry();
     m_pSourceGeometry->m_kVertices.SetSizeAndGrow(5);
     m_pSourceGeometry->m_kVertices[4] = m_apex;
     hkDisplayPlane_createPlanePoints(m_pSourceGeometry->m_kVertices.begin());
@@ -378,12 +379,12 @@ struct Vec4i
     int w;
 };
 
-extern int DAT_010d828c;
+extern int hkDisplayPlane_vtable;
 
-class FUN_00de4f20_cls
+class ConstructDisplayPlane_Class
 {
   public:
-    FUN_00de4f20_cls* InitializeFields_00de4f20(const Vec4i* p0, const Vec4i* p1, const Vec4i* p2, const Vec4i* p3);
+    ConstructDisplayPlane_Class* ConstructDisplayPlane(const Vec4i* p0, const Vec4i* p1, const Vec4i* p2, const Vec4i* p3);
 
     int m_vptr;              // 0x00
     unsigned short unk04;    // 0x04
@@ -406,8 +407,8 @@ class FUN_00de4f20_cls
 
 // Sets identity rotation columns, m_50 = 7 and m_06 = 1, zeroes m_kAxisEndPoints, and copies p0, p2, p1, p3 into m_60, m_70, m_80, m_90.
 // @fnv 0x00de4f20
-// src: GUESS 0x00de4f20 (confidence: low)
-FUN_00de4f20_cls* FUN_00de4f20_cls::InitializeFields_00de4f20(const Vec4i* p0, const Vec4i* p1, const Vec4i* p2, const Vec4i* p3)
+// src: GUESS 0x00de4f20 (confidence: high)
+ConstructDisplayPlane_Class* ConstructDisplayPlane_Class::ConstructDisplayPlane(const Vec4i* p0, const Vec4i* p1, const Vec4i* p2, const Vec4i* p3)
 {
     float one = 1.0f;
     *(volatile int*)&m_08 = 0;
@@ -420,7 +421,7 @@ FUN_00de4f20_cls* FUN_00de4f20_cls::InitializeFields_00de4f20(const Vec4i* p0, c
     *(volatile float*)&m_rot1.s.y = one;
     *(volatile float*)&m_rot2.s.z = one;
     _mm_store_ps((float*)&m_kAxisEndPoints.v, _mm_setzero_ps());
-    m_vptr = (int)&DAT_010d828c;
+    m_vptr = (int)&hkDisplayPlane_vtable;
     m_60 = *p0;
     m_70 = *p2;
     m_80 = *p1;
@@ -429,7 +430,7 @@ FUN_00de4f20_cls* FUN_00de4f20_cls::InitializeFields_00de4f20(const Vec4i* p0, c
 }
 
 // local form of hkRotation: 0x00de4ff0 needs implicit construction and inline setIdentity; shared form emits an out-of-line rotation ctor absent from exe.
-struct S_00de4ff0_Rotation
+struct S__Transform_Rotation
 {
     Vec4 m_kColumn0;
     Vec4 m_kColumn1;
@@ -458,9 +459,9 @@ struct S_00de4ff0_Rotation
     }
 };
 
-struct S_00de4ff0_Transform
+struct S__Transform_Transform
 {
-    S_00de4ff0_Rotation m_rotation;
+    S__Transform_Rotation m_rotation;
     Vec4 m_vTranslation;
 
     __forceinline void setIdentity()
@@ -470,21 +471,21 @@ struct S_00de4ff0_Transform
     }
 };
 
-struct __declspec(novtable) S_00de4ff0_RefObj
+struct __declspec(novtable) S__Transform_RefObj
 {
     virtual void vfn_00();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    __forceinline S_00de4ff0_RefObj() throw() : m_sReferenceCount(1)
+    __forceinline S__Transform_RefObj() throw() : m_sReferenceCount(1)
     {}
 };
 
-struct __declspec(novtable) S_00de4ff0_Base : S_00de4ff0_RefObj
+struct __declspec(novtable) S__Transform_Base : S__Transform_RefObj
 {
     int m_field08;
     int unk0C;
-    S_00de4ff0_Transform m_kMotionTransform;
+    S__Transform_Transform m_kMotionTransform;
     int m_field50;
     int unk54;
     int unk58;
@@ -494,22 +495,22 @@ struct __declspec(novtable) S_00de4ff0_Base : S_00de4ff0_RefObj
     Vec4 m_vec80;
     Vec4 m_vec90;
 
-    __forceinline S_00de4ff0_Base() throw() : m_field08(0), m_field50(7)
+    __forceinline S__Transform_Base() throw() : m_field08(0), m_field50(7)
     {
         m_kMotionTransform.setIdentity();
     }
 };
 
-struct FUN_00de4ff0 : S_00de4ff0_Base
+struct hkDisplayPlane : S__Transform_Base
 {
-    FUN_00de4ff0() throw();
+    hkDisplayPlane() throw();
 };
 
 // Constructor that zero-initialises the four vector fields m_vec60, m_vec70, m_vec80, and m_vec90 after the base class setup.
 // @fnv 0x00de4ff0
 // pdb: hkDisplayPlane::hkDisplayPlane | hkDisplayPlane.obj | retail, object-file run extension, low
 // pdb params: normal, perpToNormal, center, extent
-FUN_00de4ff0::FUN_00de4ff0() throw()
+hkDisplayPlane::hkDisplayPlane() throw()
 {
     m_vec90.setZero4();
     m_vec60.setZero4();

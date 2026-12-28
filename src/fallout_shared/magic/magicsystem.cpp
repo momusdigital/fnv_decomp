@@ -12,246 +12,247 @@ void MagicSystem::GenerateDefaultObjects()
     AutoMemContext context(MEM_CONTEXT_MEM_CONTEXT_TES_DEFAULT_OBJECTS, true,
                            "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\Magic\\MagicSystem.cpp", 0x12e);
 
-    DAT_011c3538 = dynamic_cast<TESSound*>(GetFormByID(0x12c));
-    if (!DAT_011c3538)
+    g_pAlterationFailureSound = dynamic_cast<TESSound*>(GetFormByID(0x12c));
+    if (!g_pAlterationFailureSound)
     {
-        DAT_011c3538 = new TESSound;
-        DAT_011c3538->SetRefID(0x12c, true);
-        DAT_011c3538->SetEditorID_AtRuntime("MagicFailureSoundAlteration");
-        DAT_011c3538->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3538);
+        g_pAlterationFailureSound = new TESSound;
+        g_pAlterationFailureSound->SetRefID(0x12c, true);
+        g_pAlterationFailureSound->SetEditorID_AtRuntime("MagicFailureSoundAlteration");
+        g_pAlterationFailureSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pAlterationFailureSound);
     }
 
-    DAT_011c353c = dynamic_cast<TESSound*>(GetFormByID(0x12d));
-    if (!DAT_011c353c)
+    g_pConjurationFailureSound = dynamic_cast<TESSound*>(GetFormByID(0x12d));
+    if (!g_pConjurationFailureSound)
     {
-        DAT_011c353c = new TESSound;
-        DAT_011c353c->SetRefID(0x12d, true);
-        DAT_011c353c->SetEditorID_AtRuntime("MagicFailureSoundConjuration");
-        DAT_011c353c->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c353c);
+        g_pConjurationFailureSound = new TESSound;
+        g_pConjurationFailureSound->SetRefID(0x12d, true);
+        g_pConjurationFailureSound->SetEditorID_AtRuntime("MagicFailureSoundConjuration");
+        g_pConjurationFailureSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pConjurationFailureSound);
     }
 
-    DAT_011c3540 = dynamic_cast<TESSound*>(GetFormByID(0x12e));
-    if (!DAT_011c3540)
+    g_pDestructionFailureSound = dynamic_cast<TESSound*>(GetFormByID(0x12e));
+    if (!g_pDestructionFailureSound)
     {
-        DAT_011c3540 = new TESSound;
-        DAT_011c3540->SetRefID(0x12e, true);
-        DAT_011c3540->SetEditorID_AtRuntime("MagicFailureSoundDestruction");
-        DAT_011c3540->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3540);
+        g_pDestructionFailureSound = new TESSound;
+        g_pDestructionFailureSound->SetRefID(0x12e, true);
+        g_pDestructionFailureSound->SetEditorID_AtRuntime("MagicFailureSoundDestruction");
+        g_pDestructionFailureSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pDestructionFailureSound);
     }
 
-    DAT_011c3544 = dynamic_cast<TESSound*>(GetFormByID(0x12f));
-    if (!DAT_011c3544)
+    g_pIllusionFailureSound = dynamic_cast<TESSound*>(GetFormByID(0x12f));
+    if (!g_pIllusionFailureSound)
     {
-        DAT_011c3544 = new TESSound;
-        DAT_011c3544->SetRefID(0x12f, true);
-        DAT_011c3544->SetEditorID_AtRuntime("MagicFailureSoundIllusion");
-        DAT_011c3544->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3544);
+        g_pIllusionFailureSound = new TESSound;
+        g_pIllusionFailureSound->SetRefID(0x12f, true);
+        g_pIllusionFailureSound->SetEditorID_AtRuntime("MagicFailureSoundIllusion");
+        g_pIllusionFailureSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pIllusionFailureSound);
     }
 
-    DAT_011c3548 = dynamic_cast<TESSound*>(GetFormByID(0x130));
-    if (!DAT_011c3548)
+    g_pMysticismFailureSound = dynamic_cast<TESSound*>(GetFormByID(0x130));
+    if (!g_pMysticismFailureSound)
     {
-        DAT_011c3548 = new TESSound;
-        DAT_011c3548->SetRefID(0x130, true);
-        DAT_011c3548->SetEditorID_AtRuntime("MagicFailureSoundMysticism");
-        DAT_011c3548->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3548);
+        g_pMysticismFailureSound = new TESSound;
+        g_pMysticismFailureSound->SetRefID(0x130, true);
+        g_pMysticismFailureSound->SetEditorID_AtRuntime("MagicFailureSoundMysticism");
+        g_pMysticismFailureSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pMysticismFailureSound);
     }
 
-    DAT_011c354c = dynamic_cast<TESSound*>(GetFormByID(0x131));
-    if (!DAT_011c354c)
+    g_pRestorationFailureSound = dynamic_cast<TESSound*>(GetFormByID(0x131));
+    if (!g_pRestorationFailureSound)
     {
-        DAT_011c354c = new TESSound;
-        DAT_011c354c->SetRefID(0x131, true);
-        DAT_011c354c->SetEditorID_AtRuntime("MagicFailureSoundRestoration");
-        DAT_011c354c->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c354c);
+        g_pRestorationFailureSound = new TESSound;
+        g_pRestorationFailureSound->SetRefID(0x131, true);
+        g_pRestorationFailureSound->SetEditorID_AtRuntime("MagicFailureSoundRestoration");
+        g_pRestorationFailureSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pRestorationFailureSound);
     }
 
-    DAT_011c3550 = dynamic_cast<TESSound*>(GetFormByID(0x138));
-    if (!DAT_011c3550)
+    g_pAlterationEnchantDrawSound = dynamic_cast<TESSound*>(GetFormByID(0x138));
+    if (!g_pAlterationEnchantDrawSound)
     {
-        DAT_011c3550 = new TESSound;
-        DAT_011c3550->SetRefID(0x138, true);
-        DAT_011c3550->SetEditorID_AtRuntime("MagicEnchantDrawSoundAlteration");
-        DAT_011c3550->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3550);
+        g_pAlterationEnchantDrawSound = new TESSound;
+        g_pAlterationEnchantDrawSound->SetRefID(0x138, true);
+        g_pAlterationEnchantDrawSound->SetEditorID_AtRuntime("MagicEnchantDrawSoundAlteration");
+        g_pAlterationEnchantDrawSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pAlterationEnchantDrawSound);
     }
 
-    DAT_011c3554 = dynamic_cast<TESSound*>(GetFormByID(0x139));
-    if (!DAT_011c3554)
+    g_pConjurationEnchantDrawSound = dynamic_cast<TESSound*>(GetFormByID(0x139));
+    if (!g_pConjurationEnchantDrawSound)
     {
-        DAT_011c3554 = new TESSound;
-        DAT_011c3554->SetRefID(0x139, true);
-        DAT_011c3554->SetEditorID_AtRuntime("MagicEnchantDrawSoundConjuration");
-        DAT_011c3554->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3554);
+        g_pConjurationEnchantDrawSound = new TESSound;
+        g_pConjurationEnchantDrawSound->SetRefID(0x139, true);
+        g_pConjurationEnchantDrawSound->SetEditorID_AtRuntime("MagicEnchantDrawSoundConjuration");
+        g_pConjurationEnchantDrawSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pConjurationEnchantDrawSound);
     }
 
-    DAT_011c3558 = dynamic_cast<TESSound*>(GetFormByID(0x13a));
-    if (!DAT_011c3558)
+    g_pDestructionEnchantDrawSound = dynamic_cast<TESSound*>(GetFormByID(0x13a));
+    if (!g_pDestructionEnchantDrawSound)
     {
-        DAT_011c3558 = new TESSound;
-        DAT_011c3558->SetRefID(0x13a, true);
-        DAT_011c3558->SetEditorID_AtRuntime("MagicEnchantDrawSoundDestruction");
-        DAT_011c3558->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3558);
+        g_pDestructionEnchantDrawSound = new TESSound;
+        g_pDestructionEnchantDrawSound->SetRefID(0x13a, true);
+        g_pDestructionEnchantDrawSound->SetEditorID_AtRuntime("MagicEnchantDrawSoundDestruction");
+        g_pDestructionEnchantDrawSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pDestructionEnchantDrawSound);
     }
 
-    DAT_011c355c = dynamic_cast<TESSound*>(GetFormByID(0x13b));
-    if (!DAT_011c355c)
+    g_pIllusionEnchantDrawSound = dynamic_cast<TESSound*>(GetFormByID(0x13b));
+    if (!g_pIllusionEnchantDrawSound)
     {
-        DAT_011c355c = new TESSound;
-        DAT_011c355c->SetRefID(0x13b, true);
-        DAT_011c355c->SetEditorID_AtRuntime("MagicEnchantDrawSoundIllusion");
-        DAT_011c355c->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c355c);
+        g_pIllusionEnchantDrawSound = new TESSound;
+        g_pIllusionEnchantDrawSound->SetRefID(0x13b, true);
+        g_pIllusionEnchantDrawSound->SetEditorID_AtRuntime("MagicEnchantDrawSoundIllusion");
+        g_pIllusionEnchantDrawSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pIllusionEnchantDrawSound);
     }
 
-    DAT_011c3560 = dynamic_cast<TESSound*>(GetFormByID(0x13c));
-    if (!DAT_011c3560)
+    g_pMysticismEnchantDrawSound = dynamic_cast<TESSound*>(GetFormByID(0x13c));
+    if (!g_pMysticismEnchantDrawSound)
     {
-        DAT_011c3560 = new TESSound;
-        DAT_011c3560->SetRefID(0x13c, true);
-        DAT_011c3560->SetEditorID_AtRuntime("MagicEnchantDrawSoundMysticism");
-        DAT_011c3560->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3560);
+        g_pMysticismEnchantDrawSound = new TESSound;
+        g_pMysticismEnchantDrawSound->SetRefID(0x13c, true);
+        g_pMysticismEnchantDrawSound->SetEditorID_AtRuntime("MagicEnchantDrawSoundMysticism");
+        g_pMysticismEnchantDrawSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pMysticismEnchantDrawSound);
     }
 
-    DAT_011c3564 = dynamic_cast<TESSound*>(GetFormByID(0x13d));
-    if (!DAT_011c3564)
+    g_pRestorationEnchantDrawSound = dynamic_cast<TESSound*>(GetFormByID(0x13d));
+    if (!g_pRestorationEnchantDrawSound)
     {
-        DAT_011c3564 = new TESSound;
-        DAT_011c3564->SetRefID(0x13d, true);
-        DAT_011c3564->SetEditorID_AtRuntime("MagicEnchantDrawSoundRestoration");
-        DAT_011c3564->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3564);
+        g_pRestorationEnchantDrawSound = new TESSound;
+        g_pRestorationEnchantDrawSound->SetRefID(0x13d, true);
+        g_pRestorationEnchantDrawSound->SetEditorID_AtRuntime("MagicEnchantDrawSoundRestoration");
+        g_pRestorationEnchantDrawSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pRestorationEnchantDrawSound);
     }
 
-    DAT_011c3568 = dynamic_cast<TESSound*>(GetFormByID(0x13e));
-    if (!DAT_011c3568)
+    g_pAlterationEnchantHitSound = dynamic_cast<TESSound*>(GetFormByID(0x13e));
+    if (!g_pAlterationEnchantHitSound)
     {
-        DAT_011c3568 = new TESSound;
-        DAT_011c3568->SetRefID(0x13e, true);
-        DAT_011c3568->SetEditorID_AtRuntime("MagicEnchantHitSoundAlteration");
-        DAT_011c3568->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3568);
+        g_pAlterationEnchantHitSound = new TESSound;
+        g_pAlterationEnchantHitSound->SetRefID(0x13e, true);
+        g_pAlterationEnchantHitSound->SetEditorID_AtRuntime("MagicEnchantHitSoundAlteration");
+        g_pAlterationEnchantHitSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pAlterationEnchantHitSound);
     }
 
-    DAT_011c356c = dynamic_cast<TESSound*>(GetFormByID(0x13f));
-    if (!DAT_011c356c)
+    g_pConjurationEnchantHitSound = dynamic_cast<TESSound*>(GetFormByID(0x13f));
+    if (!g_pConjurationEnchantHitSound)
     {
-        DAT_011c356c = new TESSound;
-        DAT_011c356c->SetRefID(0x13f, true);
-        DAT_011c356c->SetEditorID_AtRuntime("MagicEnchantHitSoundConjuration");
-        DAT_011c356c->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c356c);
+        g_pConjurationEnchantHitSound = new TESSound;
+        g_pConjurationEnchantHitSound->SetRefID(0x13f, true);
+        g_pConjurationEnchantHitSound->SetEditorID_AtRuntime("MagicEnchantHitSoundConjuration");
+        g_pConjurationEnchantHitSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pConjurationEnchantHitSound);
     }
 
-    DAT_011c3570 = dynamic_cast<TESSound*>(GetFormByID(0x140));
-    if (!DAT_011c3570)
+    g_pDestructionEnchantHitSound = dynamic_cast<TESSound*>(GetFormByID(0x140));
+    if (!g_pDestructionEnchantHitSound)
     {
-        DAT_011c3570 = new TESSound;
-        DAT_011c3570->SetRefID(0x140, true);
-        DAT_011c3570->SetEditorID_AtRuntime("MagicEnchantHitSoundDestruction");
-        DAT_011c3570->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3570);
+        g_pDestructionEnchantHitSound = new TESSound;
+        g_pDestructionEnchantHitSound->SetRefID(0x140, true);
+        g_pDestructionEnchantHitSound->SetEditorID_AtRuntime("MagicEnchantHitSoundDestruction");
+        g_pDestructionEnchantHitSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pDestructionEnchantHitSound);
     }
 
-    DAT_011c3574 = dynamic_cast<TESSound*>(GetFormByID(0x141));
-    if (!DAT_011c3574)
+    g_pIllusionEnchantHitSound = dynamic_cast<TESSound*>(GetFormByID(0x141));
+    if (!g_pIllusionEnchantHitSound)
     {
-        DAT_011c3574 = new TESSound;
-        DAT_011c3574->SetRefID(0x141, true);
-        DAT_011c3574->SetEditorID_AtRuntime("MagicEnchantHitSoundIllusion");
-        DAT_011c3574->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3574);
+        g_pIllusionEnchantHitSound = new TESSound;
+        g_pIllusionEnchantHitSound->SetRefID(0x141, true);
+        g_pIllusionEnchantHitSound->SetEditorID_AtRuntime("MagicEnchantHitSoundIllusion");
+        g_pIllusionEnchantHitSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pIllusionEnchantHitSound);
     }
 
-    DAT_011c3578 = dynamic_cast<TESSound*>(GetFormByID(0x142));
-    if (!DAT_011c3578)
+    g_pMysticismEnchantHitSound = dynamic_cast<TESSound*>(GetFormByID(0x142));
+    if (!g_pMysticismEnchantHitSound)
     {
-        DAT_011c3578 = new TESSound;
-        DAT_011c3578->SetRefID(0x142, true);
-        DAT_011c3578->SetEditorID_AtRuntime("MagicEnchantHitSoundMysticism");
-        DAT_011c3578->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c3578);
+        g_pMysticismEnchantHitSound = new TESSound;
+        g_pMysticismEnchantHitSound->SetRefID(0x142, true);
+        g_pMysticismEnchantHitSound->SetEditorID_AtRuntime("MagicEnchantHitSoundMysticism");
+        g_pMysticismEnchantHitSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pMysticismEnchantHitSound);
     }
 
-    DAT_011c357c = dynamic_cast<TESSound*>(GetFormByID(0x143));
-    if (!DAT_011c357c)
+    g_pRestorationEnchantHitSound = dynamic_cast<TESSound*>(GetFormByID(0x143));
+    if (!g_pRestorationEnchantHitSound)
     {
-        DAT_011c357c = new TESSound;
-        DAT_011c357c->SetRefID(0x143, true);
-        DAT_011c357c->SetEditorID_AtRuntime("MagicEnchantHitSoundRestoration");
-        DAT_011c357c->SetAltered(false);
-        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(DAT_011c357c);
+        g_pRestorationEnchantHitSound = new TESSound;
+        g_pRestorationEnchantHitSound->SetRefID(0x143, true);
+        g_pRestorationEnchantHitSound->SetEditorID_AtRuntime("MagicEnchantHitSoundRestoration");
+        g_pRestorationEnchantHitSound->SetAltered(false);
+        g_dataHandler->hkpMotion_getLinearVelocity()->AddHead(g_pRestorationEnchantHitSound);
     }
 
-    DAT_011c3580 = dynamic_cast<TESEffectShader*>(GetFormByID(0x144));
-    if (!DAT_011c3580)
+    g_pAbsorbEffectShader = dynamic_cast<TESEffectShader*>(GetFormByID(0x144));
+    if (!g_pAbsorbEffectShader)
     {
-        DAT_011c3580 = new TESEffectShader;
-        if (DAT_011c3580)
+        g_pAbsorbEffectShader = new TESEffectShader;
+        if (g_pAbsorbEffectShader)
         {
-            DAT_011c3580->SetRefID(0x144, true);
-            DAT_011c3580->SetEditorID_AtRuntime("effectAbsorb");
-            DAT_011c3580->SetAltered(false);
-            g_dataHandler->TESDataHandler_GetEffectShaders()->AddHead(DAT_011c3580);
+            g_pAbsorbEffectShader->SetRefID(0x144, true);
+            g_pAbsorbEffectShader->SetEditorID_AtRuntime("effectAbsorb");
+            g_pAbsorbEffectShader->SetAltered(false);
+            g_dataHandler->TESDataHandler_GetEffectShaders()->AddHead(g_pAbsorbEffectShader);
         }
     }
 
-    DAT_011c3584 = dynamic_cast<TESEffectShader*>(GetFormByID(0x145));
-    if (!DAT_011c3584)
+    g_pReflectEffectShader = dynamic_cast<TESEffectShader*>(GetFormByID(0x145));
+    if (!g_pReflectEffectShader)
     {
-        DAT_011c3584 = new TESEffectShader;
-        if (DAT_011c3584)
+        g_pReflectEffectShader = new TESEffectShader;
+        if (g_pReflectEffectShader)
         {
-            DAT_011c3584->SetRefID(0x145, true);
-            DAT_011c3584->SetEditorID_AtRuntime("effectReflect");
-            DAT_011c3584->SetAltered(false);
-            g_dataHandler->TESDataHandler_GetEffectShaders()->AddHead(DAT_011c3584);
+            g_pReflectEffectShader->SetRefID(0x145, true);
+            g_pReflectEffectShader->SetEditorID_AtRuntime("effectReflect");
+            g_pReflectEffectShader->SetAltered(false);
+            g_dataHandler->TESDataHandler_GetEffectShaders()->AddHead(g_pReflectEffectShader);
         }
     }
 
-    DAT_011c3588 = dynamic_cast<TESEffectShader*>(GetFormByID(0x146));
-    if (!DAT_011c3588)
+    g_pLifeDetectedEffectShader = dynamic_cast<TESEffectShader*>(GetFormByID(0x146));
+    if (!g_pLifeDetectedEffectShader)
     {
-        DAT_011c3588 = new TESEffectShader;
-        if (DAT_011c3588)
+        g_pLifeDetectedEffectShader = new TESEffectShader;
+        if (g_pLifeDetectedEffectShader)
         {
-            DAT_011c3588->SetRefID(0x146, true);
-            DAT_011c3588->SetEditorID_AtRuntime("LifeDetected");
-            DAT_011c3588->SetAltered(false);
-            g_dataHandler->TESDataHandler_GetEffectShaders()->AddHead(DAT_011c3588);
+            g_pLifeDetectedEffectShader->SetRefID(0x146, true);
+            g_pLifeDetectedEffectShader->SetEditorID_AtRuntime("LifeDetected");
+            g_pLifeDetectedEffectShader->SetAltered(false);
+            g_dataHandler->TESDataHandler_GetEffectShaders()->AddHead(g_pLifeDetectedEffectShader);
         }
     }
 
-    DAT_011c358c = dynamic_cast<SpellItem*>(GetFormByID(0x147));
-    if (!DAT_011c358c)
+    ms_pPipBoyLightSpell = dynamic_cast<SpellItem*>(GetFormByID(0x147));
+    if (!ms_pPipBoyLightSpell)
     {
-        DAT_011c358c = new SpellItem;
-        if (DAT_011c358c)
+        ms_pPipBoyLightSpell = new SpellItem;
+        if (ms_pPipBoyLightSpell)
         {
-            DAT_011c358c->SetRefID(0x147, true);
-            DAT_011c358c->SetEditorID_AtRuntime("spPipBoyLight");
-            DAT_011c358c->SetAltered(false);
-            g_dataHandler->FUN_0087eaa0()->AddHead(DAT_011c358c);
+            ms_pPipBoyLightSpell->SetRefID(0x147, true);
+            ms_pPipBoyLightSpell->SetEditorID_AtRuntime("spPipBoyLight");
+            ms_pPipBoyLightSpell->SetAltered(false);
+            g_dataHandler->Endian_0087eaa0()->AddHead(ms_pPipBoyLightSpell);
         }
     }
 
     EffectSettingCollection::CreateDefaultEffects();
 }
 
-extern Setting originalRuntimeFloatSetting9;
+extern Setting fChameleonMinRefraction;
 
 // @fnv 0x0040df70
+// src: XBOX_DEBUG_PDB 0x0040df70
 // pdb: MagicSystem::GetChameleonMinRefraction | MagicSystem.obj | debug, call graph, medium
 float GetOriginalRuntimeFloatSetting9()
 {
-    return *originalRuntimeFloatSetting9.Float();
+    return *fChameleonMinRefraction.Float();
 }

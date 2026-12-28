@@ -57,12 +57,12 @@ class BgssaveloadglobaldataInterfaceView
     static void PrintDebugMessage(BGSLoadGameBuffer*);
 };
 
-extern float DAT_011c3c08;
+extern float g_fB17A0CurrentTime;
 
-class GlobalObject_0096d020
+class ProcessLists_GlobalObject
 {
 };
-extern GlobalObject_0096d020 g_011e0e80;
+extern ProcessLists_GlobalObject g_processLists_011e0e80;
 void MiscStatManager_Revert(BGSLoadGameBuffer*);
 void ResetRadioGlobals(BGSLoadGameBuffer*);
 class MagicItem;
@@ -101,12 +101,13 @@ class BGSSaveLoadGlobalData // src: XBOX_RETAIL_PDB 0x0084be40 (first retail lin
 };
 
 void __cdecl LogWarning(const char* format, ...);
-extern "C" void fnv_call_975af0();
-extern "C" void fnv_call_66e810();
-extern "C" void fnv_call_836af0();
-extern "C" void fnv_call_845cc0();
+extern "C" void InitLoadGame();
+extern "C" void InitLoadActorCausesList();
+extern "C" void FalloutRadio_InitLoadGame();
+extern "C" void SaveGameWarning_00845cc0();
 
 // @fnv 0x0084d160
+// src: XBOX_DEBUG_PDB 0x0084d160
 // pdb: BGSSaveLoadGlobalData::RevertEffects | BGSSaveLoadGlobalData.obj | debug, object-file gap fill, medium
 // pdb locals: plist, pmod
 void BGSSaveLoadGlobalData::UnloadGameData()
@@ -114,7 +115,7 @@ void BGSSaveLoadGlobalData::UnloadGameData()
     ScreenSplatter::Clear();
     ScreenCustomSplatter::Clear();
     Main_GetMasterParticleSystemManager()->BSPortal::~BSPortal();
-    BSSimpleList<NiPointer<ImageSpaceModifierInstance> >* node = (BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*)g_TES->FUN_0043b5d0();
+    BSSimpleList<NiPointer<ImageSpaceModifierInstance> >* node = (BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*)g_TES->GetData();
     while (node)
     {
         ImageSpaceModifierInstance* effect =
@@ -130,7 +131,7 @@ void BGSSaveLoadGlobalData::UnloadGameData()
         else
         {
             if (effect)
-                ((ImageSpaceModifierInstanceDOF*)effect)->FUN_0063f790(0.0f);
+                ((ImageSpaceModifierInstanceDOF*)effect)->SetRadius(0.0f);
         }
         node = (BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*)((BSSimpleList<BGSPerkEntry*>*)node)->GetNext();
     }
@@ -183,6 +184,7 @@ bool BGSSaveLoadGlobalData::FinishLoadGlobalDataRange(unsigned int aiStart, BGSL
 }
 
 // @fnv 0x0084d070
+// src: XBOX_RETAIL_PDB 0x0084d070
 // pdb: BGSSaveLoadGlobalData::LoadEffects | BGSSaveLoadGlobalData.obj | retail, call graph, high
 // pdb params: apLoadGameBuffer
 // pdb locals: iextraCount, i, foffset, pmod, fstrength, pinstance
@@ -205,7 +207,7 @@ void BGSSaveLoadGlobalData::LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
                 ImageSpaceModifierInstanceForm* instance =
                     ImageSpaceModifierInstanceForm::Trigger(modifier, strength, 0);
                 if (instance)
-                    instance->SetPad5(DAT_011c3c08 - age);
+                    instance->SetPad5(g_fB17A0CurrentTime - age);
             }
         }
     }
@@ -234,10 +236,10 @@ bool BGSSaveLoadGlobalData::RevertGlobalDataRange(unsigned int aiStart, BGSLoadG
         }
         return false;
     case 4:
-        ((FalloutRadio*)&g_011e0e80)->Revert(aiEnd);
+        ((FalloutRadio*)&g_processLists_011e0e80)->Revert(aiEnd);
         return true;
     case 5:
-        ((CombatManager*)BGSSaveLoadGlobalDataWorldspacePtr)->FUN_00993800(aiEnd);
+        ((CombatManager*)BGSSaveLoadGlobalDataWorldspacePtr)->CombatManager_Revert(aiEnd);
         return true;
     case 6:
         BgssaveloadglobaldataInterfaceView::Revert(aiEnd);
@@ -260,7 +262,7 @@ bool BGSSaveLoadGlobalData::RevertGlobalDataRange(unsigned int aiStart, BGSLoadG
         BgssaveloadglobaldataInterfaceView::PrintDebugMessage(aiEnd);
         return true;
     case 1000:
-        ((ProcessLists*)&g_011e0e80)->Revert(aiEnd);
+        ((ProcessLists*)&g_processLists_011e0e80)->Revert(aiEnd);
         return true;
     default:
         LogWarning("DEFAULT: Unknown global data type %i in RevertGlobalData()", aiStart);
@@ -288,7 +290,7 @@ bool BGSSaveLoadGlobalData::LoadGlobalData(unsigned int apFile, BGSLoadGameBuffe
         BGSSaveLoadGlobalData_LoadGlobals(aiCount);
         return true;
     case 4:
-        ((FalloutRadio*)&g_011e0e80)->LoadGame(aiCount);
+        ((FalloutRadio*)&g_processLists_011e0e80)->LoadGame(aiCount);
         return true;
     case 5:
         ((CombatManager*)BGSSaveLoadGlobalDataWorldspacePtr)->LoadGame(aiCount);
@@ -315,7 +317,7 @@ bool BGSSaveLoadGlobalData::LoadGlobalData(unsigned int apFile, BGSLoadGameBuffe
         SoundPlaybackManager::LoadGame(aiCount);
         return true;
     case 1000:
-        ((MagicCaster*)&g_011e0e80)->MagicCaster::SetSelectedMagicItem((MagicItem*)aiCount);
+        ((MagicCaster*)&g_processLists_011e0e80)->MagicCaster::SetSelectedMagicItem((MagicItem*)aiCount);
         return true;
     default:
         LogWarning("SAVELOAD: Unknown global data type %i in LoadGlobalData()", apFile);
@@ -323,7 +325,7 @@ bool BGSSaveLoadGlobalData::LoadGlobalData(unsigned int apFile, BGSLoadGameBuffe
     }
 }
 
-extern int _data_011c16bc;
+extern int g_uiSharedDword;
 class SaveLoadFile;
 void __cdecl ReadFileIntoBuffer(SaveLoadFile*, unsigned int*, unsigned int);
 
@@ -359,14 +361,14 @@ void __cdecl BGSSaveLoadGlobalData_InitGlobalDataRange(unsigned int start, unsig
 
 struct G975
 {
-    void fnv_call_975af0(BGSLoadGameBuffer*);
+    void InitLoadGame(BGSLoadGameBuffer*);
 };
 // @fnv 0x0084c030
-// src: XBOX_PDB 0x0084c030
+// src: XBOX_RETAIL_PDB 0x0084c030
 // pdb: BGSSaveLoadGlobalData::InitGlobalDataRange | BGSSaveLoadGlobalData.obj | retail, string-set bridge, high
 // pdb params: aiStart, aiEnd
 // pdb locals: loadGameBuffer, i
-bool __cdecl BGSSaveLoadGlobalData_InitGlobalDataRange_0084c030(unsigned int aiStart, BGSLoadGameBuffer* aiEnd)
+bool __cdecl InitGlobalDataRange(unsigned int aiStart, BGSLoadGameBuffer* aiEnd)
 {
     switch (aiStart)
     {
@@ -377,10 +379,10 @@ bool __cdecl BGSSaveLoadGlobalData_InitGlobalDataRange_0084c030(unsigned int aiS
     case 3:
         return false;
     case 4:
-        ((G975*)&g_011e0e80)->fnv_call_975af0(aiEnd);
+        ((G975*)&g_processLists_011e0e80)->InitLoadGame(aiEnd);
         return true;
     case 5:
-        ((CombatManager*)BGSSaveLoadGlobalDataWorldspacePtr)->InitLoadGame_00993600(aiEnd);
+        ((CombatManager*)BGSSaveLoadGlobalDataWorldspacePtr)->CombatManager_InitLoadGame(aiEnd);
         return true;
     case 6:
         return false;
@@ -391,25 +393,25 @@ bool __cdecl BGSSaveLoadGlobalData_InitGlobalDataRange_0084c030(unsigned int aiS
     case 8:
         return false;
     case 9:
-        ((void(__cdecl*)(BGSLoadGameBuffer*))fnv_call_66e810)(aiEnd);
+        ((void(__cdecl*)(BGSLoadGameBuffer*))InitLoadActorCausesList)(aiEnd);
         return true;
     case 10:
-        ((void(__cdecl*)(BGSLoadGameBuffer*))fnv_call_836af0)(aiEnd);
+        ((void(__cdecl*)(BGSLoadGameBuffer*))FalloutRadio_InitLoadGame)(aiEnd);
         return true;
     case 11:
         return false;
     case 1000:
         return false;
     }
-    ((void(__cdecl*)(const char*, unsigned int))fnv_call_845cc0)(
+    ((void(__cdecl*)(const char*, unsigned int))SaveGameWarning_00845cc0)(
         "DEFAULT: Unknown global data type %i in InitGlobalData()", aiStart);
     return false;
 }
 
-namespace fnv_0084c110 {
+namespace fnv_InitGlobalData {
 
 // @fnv 0x0084c110
-// src: XBOX_PDB 0x0084c110
+// src: XBOX_DEBUG_PDB 0x0084c110
 // pdb: BGSSaveLoadGlobalData::InitGlobalData | BGSSaveLoadGlobalData.obj | debug, object-file gap fill, medium
 // pdb params: aiGlobalDataType, apLoadGameBuffer
 void __cdecl BGSSaveLoadGlobalData_FinishLoadGlobalDataRange(unsigned int aiStart, unsigned int aiEnd)
@@ -418,7 +420,7 @@ void __cdecl BGSSaveLoadGlobalData_FinishLoadGlobalDataRange(unsigned int aiStar
     for (unsigned int i = aiStart; i < aiEnd; ++i)
         BGSSaveLoadGlobalData::FinishLoadGlobalDataRange(i, &loadGameBuffer);
 }
-}  // namespace fnv_0084c110
+}  // namespace fnv_InitGlobalData
 
 struct Actor;
 struct BGSLoadFormBuffer;
@@ -468,7 +470,7 @@ unsigned int __fastcall GetDataHandlerField208(TESDataHandler* handler)
 extern TESDataHandler* g_dataHandler;
 
 // @fnv 0x0084cc90
-// src: COMMUNITY 0x0084cc90
+// src: XBOX_RETAIL_PDB 0x0084cc90
 // pdb: BGSSaveLoadGlobalData::SaveGlobals | BGSSaveLoadGlobalData.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 // pdb locals: pglobals, icount, plist, isaveGameBufferPos, pglobal, fvalue
@@ -490,10 +492,10 @@ void BGSSaveLoadGlobalData_SaveGlobals(BGSSaveFormBuffer* apSaveGameBuffer)
         }
         pIter = pIter->GetNext();
     }
-    apSaveGameBuffer->SaveVariableSizedValue_00865ff0(iCount, uiStart);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(iCount, uiStart);
 }
 
-namespace fnv_00866200 {
+namespace fnv_Save {
 struct SaveLoadFile
 {
     void BGSSaveLoadFile_Write(const void* apData, unsigned int auiSize);
@@ -533,18 +535,18 @@ struct FormLoadContext
 int __cdecl ReadValueBySizeType(const char* apBuffer, unsigned int* apValue, int aiSize);
 void __cdecl WriteValueByType(SaveLoadFile* apFile, unsigned int auiValue, int aiSize);
 
-struct FUN_00866200_owner
+struct BGSUnloadedFormBuffer_owner
 {
     char* pBuffer;
     void BGSUnloadedFormBuffer_Save(SaveLoadFile* apFile, unsigned int aiFormID, BGSSaveLoadChangeFlags aiChangeFlags);
 };
 
 // @fnv 0x00866200
-// src: COMMUNITY 0x00866200
+// src: XBOX_RETAIL_PDB 0x00866200
 // pdb: BGSUnloadedFormBuffer::Save | BGSUnloadedFormBuffer.obj | retail, upstream name already matches, high
 // pdb params: apFile, aiFormID, aiChangeFlags
 // pdb locals: header, pbuffer, esizeType, isize, pheader
-void FUN_00866200_owner::BGSUnloadedFormBuffer_Save(SaveLoadFile* apFile, unsigned int aiFormID, BGSSaveLoadChangeFlags aiChangeFlags)
+void BGSUnloadedFormBuffer_owner::BGSUnloadedFormBuffer_Save(SaveLoadFile* apFile, unsigned int aiFormID, BGSSaveLoadChangeFlags aiChangeFlags)
 {
     char* pData = pBuffer;
     char* pCurrent = pBuffer + 2;
@@ -561,9 +563,9 @@ void FUN_00866200_owner::BGSUnloadedFormBuffer_Save(SaveLoadFile* apFile, unsign
     if (uiValue)
         apFile->BGSSaveLoadFile_Write(pCurrent, uiValue);
 }
-}  // namespace fnv_00866200
+}  // namespace fnv_Save
 
-namespace fnv_00975840 {
+namespace fnv_SaveGame {
 
 struct SavedItem
 {
@@ -572,20 +574,20 @@ struct SavedItem
 
 struct ItemListNode
 {
-    SavedItem*& FUN_006815c0();
-    ItemListNode* FUN_00726070();
+    SavedItem*& GetItem_Class_006815c0();
+    ItemListNode* BSstrcat_00726070();
 };
 
-struct FUN_00975840_owner
+struct ProcessLists_owner
 {
     void ProcessLists_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
 // @fnv 0x00975840
-// src: COMMUNITY 0x00975840
+// src: XBOX_RETAIL_PDB 0x00975840
 // pdb: ProcessLists::SaveGame | ProcessLists.obj | retail, call graph, high
 // pdb locals: i, icount, plist, pcount, pcrime
-void FUN_00975840_owner::ProcessLists_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+void ProcessLists_owner::ProcessLists_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveData((char*)this + 0x154, 4, 0);
     apSaveGameBuffer->SaveData((char*)this + 0x158, 4, 0);
@@ -598,18 +600,18 @@ void FUN_00975840_owner::ProcessLists_SaveGame(BGSSaveFormBuffer* apSaveGameBuff
         ItemListNode* pIter = ((ItemListNode**)((char*)this + 0x44))[i];
         while (pIter)
         {
-            SavedItem* pSavedItem = pIter->FUN_006815c0();
+            SavedItem* pSavedItem = pIter->GetItem_Class_006815c0();
             if (pSavedItem)
             {
                 pSavedItem->SaveToStream(apSaveGameBuffer);
                 ++ItemUpdateArray;
             }
-            pIter = pIter->FUN_00726070();
+            pIter = pIter->BSstrcat_00726070();
         }
-        apSaveGameBuffer->SaveVariableSizedValue_00865ff0(ItemUpdateArray, uiStart);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(ItemUpdateArray, uiStart);
     }
 }
-}  // namespace fnv_00975840
+}  // namespace fnv_SaveGame
 
 // Sets or clears bit 0x20 in the flags word at offset 0x244 based on the set argument.
 // @fnv 0x0084cbf0
@@ -621,13 +623,14 @@ void BGSSaveLoadGame::SetPositioningPlayerCharacter(bool set)
         ((unsigned int*)((char*)this + 0x244))[0] &= 0xffffffdf;
 }
 
-namespace fnv_0084ced0 {
+namespace fnv_RevertGlobals {
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 extern TESDataHandler* g_dataHandler;
 
-// Iterates the data handler's TESGlobal list and calls FUN_00843630 on each global through the save-load reconstruct map.
+// Iterates the data handler's TESGlobal list and calls AddForm on each global through the save-load reconstruct map.
 // @fnv 0x0084ced0
+// src: XBOX_RETAIL_PDB 0x0084ced0
 // pdb: BGSSaveLoadGlobalData::RevertGlobals | BGSSaveLoadGlobalData.obj | retail, object-file run extension, high
 // pdb locals: pglobals, preconstructForms, pglobal
 void ReconstructAllGlobals()
@@ -644,7 +647,7 @@ void ReconstructAllGlobals()
         pGlobalList = pGlobalList->GetNext();
     }
 }
-}  // namespace fnv_0084ced0
+}  // namespace fnv_RevertGlobals
 
 union LLD_SettingValue
 {
@@ -659,8 +662,8 @@ template <class T> class LLD_SettingT
     LLD_SettingValue* Bool();
     const char* String();
 };
-extern LLD_SettingT<LLD_INISettingCollection> g_011e08e0;
-extern LLD_SettingT<LLD_INISettingCollection> g_011de25c;
+extern LLD_SettingT<LLD_INISettingCollection> bBorderRegionsEnabled;
+extern LLD_SettingT<LLD_INISettingCollection> sSaveGameSafeMarkerID;
 struct LLD_Point3
 {
     float x;
@@ -694,7 +697,7 @@ class LLD_PlayerCharacter : public TESObjectREFR
 class LLD_Cell
 {
   public:
-    NiNode* Get3D_00545cb0();
+    NiNode* TESObjectCELL_Get3D();
     void RemoveReference(TESObjectREFR*);
 };
 
@@ -709,8 +712,8 @@ class LLD_LoadingMenu
 int __fastcall FNV_GetFormType(TESForm*);
 int __cdecl TruncateFloatToInt(float);
 void __cdecl BSprintf(const char*, ...);
-char* __cdecl FUN_00ec7750(const char*, const char*);
-unsigned int __cdecl FUN_00ec8d08(const char*, char**, int);
+char* __cdecl strstr_00ec7750(const char*, const char*);
+unsigned int __cdecl ParseUnsignedLong(const char*, char**, int);
 void __cdecl GarbageCollector_ClearAll(int);
 void __cdecl NiObjectGarbage_ClearAll(int);
 class PlayerCharacter;
@@ -719,6 +722,7 @@ extern TESDataHandler* g_dataHandler;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 // @fnv 0x0084c5a0
+// src: XBOX_DEBUG_PDB 0x0084c5a0
 // pdb: BGSSaveLoadGlobalData::LoadLocationData | BGSSaveLoadGlobalData.obj | debug, call graph, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: plocation, ptesWorldSpace, icurrentGridY, inextID, icurrentGridX, bvalidPlayerLocation, playerLocation, pcell, pworld, centerGridLocation, icellX, icellY, isafeMarkerID, pref, loc, angle
@@ -759,7 +763,7 @@ void LoadPlayerLocation(BGSLoadGameBuffer* apLoadGameBuffer)
             if (ptesWorldSpace)
                 g_TES->AssignWorldSpace(ptesWorldSpace);
             TESWorldSpace* pworld = (TESWorldSpace*)plocation;
-            if (((bool (__thiscall*)(TESWorldSpace*))WorldSpaceIsFlag8Set)(pworld) && g_011e08e0.Bool()->b &&
+            if (((bool (__thiscall*)(TESWorldSpace*))WorldSpaceIsFlag8Set)(pworld) && bBorderRegionsEnabled.Bool()->b &&
                 !((bool (__thiscall*)(TESWorldSpace*, LLD_Point3*))WorldSpaceContainsPoint)(pworld, &playerLocation))
                 bvalidPlayerLocation = false;
             if (bvalidPlayerLocation)
@@ -776,7 +780,7 @@ void LoadPlayerLocation(BGSLoadGameBuffer* apLoadGameBuffer)
                 icellX = TruncateFloatToInt(playerLocation.x) >> 12;
                 icellY = TruncateFloatToInt(playerLocation.y) >> 12;
                 pcell = ((LLD_Cell* (__thiscall*)(TESDataHandler*, int, int, TESWorldSpace*, bool))DataHandlerGetOrCreateCell)(g_dataHandler, icellX, icellY, pworld, false);
-                if (!pcell || !pcell->Get3D_00545cb0())
+                if (!pcell || !pcell->TESObjectCELL_Get3D())
                 {
                     if (((LLD_PlayerCharacter*)g_thePlayer)->GetParentCell())
                         ((LLD_Cell*)((LLD_PlayerCharacter*)g_thePlayer)->GetParentCell())->RemoveReference((LLD_PlayerCharacter*)g_thePlayer);
@@ -812,7 +816,7 @@ void LoadPlayerLocation(BGSLoadGameBuffer* apLoadGameBuffer)
                          ((LLD_FullName*)((char*)pIter->GetItem() + 0x30))->GetFullName(),
                          pIter->GetItem()->GetFormID());
             if (((LLD_FullNameLen*)((char*)pIter->GetItem() + 0x30))->GetModelLength() > 8 &&
-                FUN_00ec7750(((LLD_FullName*)((char*)pIter->GetItem() + 0x30))->GetFullName(), "Patch04Debug"))
+                strstr_00ec7750(((LLD_FullName*)((char*)pIter->GetItem() + 0x30))->GetFullName(), "Patch04Debug"))
             {
                 *(LLD_Quest**)((char*)g_thePlayer + 0xe4c) = pIter->GetItem();
                 break;
@@ -820,7 +824,7 @@ void LoadPlayerLocation(BGSLoadGameBuffer* apLoadGameBuffer)
             pIter = pIter->GetNext();
         }
         ((LLD_PlayerCharacter*)g_thePlayer)->SetCameraPathEnabled(false, 0xff);
-        isafeMarkerID = FUN_00ec8d08(g_011de25c.String(), 0, 16);
+        isafeMarkerID = ParseUnsignedLong(sSaveGameSafeMarkerID.String(), 0, 16);
         pref = dynamic_cast<TESObjectREFR*>(TESForm::GetFormByID(isafeMarkerID));
         if (pref)
         {
@@ -868,6 +872,7 @@ extern TES* g_pkB84C490TES;
 extern TESObjectREFR* g_pkB84C490Player;
 
 // @fnv 0x0084c490
+// src: XBOX_RETAIL_PDB 0x0084c490
 // pdb: BGSSaveLoadGlobalData::SaveLocationData | BGSSaveLoadGlobalData.obj | retail, call graph, medium
 // pdb params: apSaveGameBuffer
 // pdb locals: plocation, icurrentGridY, inextID, icurrentGridX, playerLocation
@@ -900,13 +905,13 @@ void __cdecl SaveGameWarning(const char*, ...);
 struct Manager84
 {
     void ProcessLists_SaveGame(BGSSaveFormBuffer*);
-    void FUN_004534f0(BGSSaveFormBuffer*);
+    void Revert_004534f0(BGSSaveFormBuffer*);
 };
 // Sky saving is absent from the shared interface; preserve the thiscall ABI.
 extern "C" void Sky_SaveGame();
 // Dispatches saving of global data to a handler based on the type id, logging an error and returning false for unknown types.
 // @fnv 0x0084bcd0
-// src: COMMUNITY 0x0084bcd0
+// src: XBOX_RETAIL_PDB 0x0084bcd0
 // pdb: BGSSaveLoadGlobalData::SaveGlobalData | BGSSaveLoadGlobalData.obj | retail, upstream name already matches, high
 // pdb params: aiGlobalDataType, apSaveGameBuffer
 bool __cdecl BGSSaveLoadGlobalData_SaveGlobalData(unsigned int aiGlobalDataType, BGSSaveFormBuffer* apSaveGameBuffer)
@@ -923,7 +928,7 @@ bool __cdecl BGSSaveLoadGlobalData_SaveGlobalData(unsigned int aiGlobalDataType,
         BGSSaveLoadGlobalData_SaveGlobals(apSaveGameBuffer);
         return true;
     case 4:
-        ((Manager84*)&g_011e0e80)->ProcessLists_SaveGame(apSaveGameBuffer);
+        ((Manager84*)&g_processLists_011e0e80)->ProcessLists_SaveGame(apSaveGameBuffer);
         return true;
     case 5:
         ((CombatManager*)BGSSaveLoadGlobalDataWorldspacePtr)->SaveGame(apSaveGameBuffer);
@@ -950,7 +955,7 @@ bool __cdecl BGSSaveLoadGlobalData_SaveGlobalData(unsigned int aiGlobalDataType,
         TESAudio_SaveGame(apSaveGameBuffer);
         return true;
     case 1000:
-        ((Manager84*)&g_011e0e80)->FUN_004534f0(apSaveGameBuffer);
+        ((Manager84*)&g_processLists_011e0e80)->Revert_004534f0(apSaveGameBuffer);
         return true;
     default:
         SaveGameWarning("SAVELOAD: Unknown global data type %i in SaveGlobalData()", aiGlobalDataType);
@@ -978,7 +983,7 @@ struct GlobalSeenMap
 };
 
 // @fnv 0x0084cd40
-// src: COMMUNITY 0x0084cd40
+// src: XBOX_RETAIL_PDB 0x0084cd40
 // pdb: BGSSaveLoadGlobalData::LoadGlobals | BGSSaveLoadGlobalData.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: pglobals, preconstructForms, GlobalsMap, it, pglobal, isaveGameCount, iloop, fvalue, bignore
@@ -1042,7 +1047,7 @@ void __cdecl BGSSaveLoadGlobalData_SaveEffects(int apSaveGameBuffer)
 
     v3 = 0;
     aV11 = ((BGSSaveFormBuffer*)apSaveGameBuffer)->StartVariableSizedValue();
-    i6 = (BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*)g_TES->FUN_0043b5d0();
+    i6 = (BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*)g_TES->GetData();
     while (i6 != 0)
     {
         v8_2 = i6->GetItem().operator->();
@@ -1051,31 +1056,31 @@ void __cdecl BGSSaveLoadGlobalData_SaveEffects(int apSaveGameBuffer)
             v2 = v8_2->GetInstanceForm();
             if (v2 != 0)
             {
-                aV6 = ((NiBound*)v2)->FUN_0084d030();
+                aV6 = ((NiBound*)v2)->BSPerformanceTimer_Start();
                 ((BGSSaveFormBuffer*)apSaveGameBuffer)->SaveData(&aV6, 4, 0);
                 v5 = (float)(GetImageSpaceModifierSaveTime() -
                     ((double (__thiscall*)(ImageSpaceModifierInstanceForm*))GetImageSpaceModifierStartTime)(
                         (ImageSpaceModifierInstanceForm*)v2));
                 ((BGSSaveFormBuffer*)apSaveGameBuffer)->SaveData(&v5, 4, 0);
-                ((BGSSaveFormBuffer*)apSaveGameBuffer)->FUN_00865df0((void*)((NiTimeController*)v2)->FUN_00441110(), 0);
+                ((BGSSaveFormBuffer*)apSaveGameBuffer)->BGSSaveGameBuffer_SaveFormID((void*)((NiTimeController*)v2)->GetMinLevel_00441110(), 0);
                 ++v3;
             }
         }
         i6 = i6->GetNext();
     }
-    ((BGSSaveFormBuffer*)apSaveGameBuffer)->SaveVariableSizedValue_00865ff0(v3, aV11);
+    ((BGSSaveFormBuffer*)apSaveGameBuffer)->BGSSaveGameBuffer_SaveVariableSizedValue(v3, aV11);
 }
 
 #include <stdarg.h>
-void __cdecl FUN_00ecbe60(const char* fmt, va_list args);
+void __cdecl PrintFormattedArgs(const char* fmt, va_list args);
 
 // @fnv 0x0084cbd0
-// src: COMMUNITY 0x0084cbd0
+// src: XBOX_RETAIL_PDB 0x0084cbd0
 // pdb: BSprintf | BGSSaveLoadManager.obj | retail, upstream name already matches, high
 // pdb params: apFormat, vList
 void __cdecl BSprintf(const char* apFormat, ...)
 {
     va_list args;
     va_start(args, apFormat);
-    FUN_00ecbe60(apFormat, args);
+    PrintFormattedArgs(apFormat, args);
 }

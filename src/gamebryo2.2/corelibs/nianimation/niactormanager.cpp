@@ -1,23 +1,23 @@
 // gamebryo2.2/corelibs/nianimation/niactormanager.cpp: ActorManagerPacket (2 functions)
 
 #include "niactormanager_packet.h"
-// Assigns the interned strings "end" and "start" to DAT_011f3ec0 and DAT_011f3ec4, releasing the previous references when they differ.
+// Assigns the interned strings "end" and "start" to g_kEndTextKeyName and g_kStartTextKeyName, releasing the previous references when they differ.
 // @fnv 0x00a421c0
 // src: XBOX_RETAIL_PDB 0x00a421c0
 // pdb: NiActorManager::_SDMInit | NiActorManager.obj | retail, call graph, high
 void ActorManagerPacket::NiActorManager__SDMInit()
 {
-    char* old = DAT_011f3ec0;
+    char* old = g_kEndTextKeyName;
     if (old != "end")
     {
-        DAT_011f3ec0 = NiGlobalStringTable::AddString("end");
+        g_kEndTextKeyName = NiGlobalStringTable::AddString("end");
         if (old != EmptyFS.m_kHandle)
             InterlockedDecrement((long*)(old - 8));
     }
-    old = DAT_011f3ec4;
+    old = g_kStartTextKeyName;
     if (old != "start")
     {
-        DAT_011f3ec4 = NiGlobalStringTable::AddString("start");
+        g_kStartTextKeyName = NiGlobalStringTable::AddString("start");
         if (old != EmptyFS.m_kHandle)
             InterlockedDecrement((long*)(old - 8));
     }
@@ -26,21 +26,21 @@ void ActorManagerPacket::NiActorManager__SDMInit()
 struct NodeA2
 {
     NodeA2* m_next;
-    void FUN_00a2dd70(int);
+    void DeleteReferenceStringEntry(int);
 };
-extern int DAT_011f3e7c;
-extern int DAT_011f3e80;
-// Walks the list at DAT_011f3e7c, calls FUN_00a2dd70(3) on each node, then zeroes DAT_011f3e80 and DAT_011f3e7c.
+extern int g_pNodeListHead;
+extern int g_pNodeListTail;
+// Walks the list at g_pNodeListHead, calls DeleteReferenceStringEntry(3) on each node, then zeroes g_pNodeListTail and g_pNodeListHead.
 // @fnv 0x00a2de40
 void ClearNodeList()
 {
-    NodeA2* pNode = *(NodeA2**)&DAT_011f3e7c;
+    NodeA2* pNode = *(NodeA2**)&g_pNodeListHead;
     while (pNode)
     {
         NodeA2* next = pNode->m_next;
-        pNode->FUN_00a2dd70(3);
+        pNode->DeleteReferenceStringEntry(3);
         pNode = next;
     }
-    *(volatile int*)&DAT_011f3e80 = 0;
-    *(volatile int*)&DAT_011f3e7c = 0;
+    *(volatile int*)&g_pNodeListTail = 0;
+    *(volatile int*)&g_pNodeListHead = 0;
 }

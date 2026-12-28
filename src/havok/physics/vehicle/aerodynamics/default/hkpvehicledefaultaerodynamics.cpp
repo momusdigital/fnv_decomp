@@ -5,14 +5,14 @@
 #include "../../../../../../include/hkpVehicleDefaultAerodynamics.h"
 #include <math.h>
 
-extern double DAT_01011588;
+extern double kDouble_0p5_01011588;
 
 // These Havok base constructors are inline in the original constructor at 0x00e44310.
 
 // @fnv 0x00e442e0
 float hkpVehicleDefaultAerodynamics::calcLiftForce(float speed) throw()
 {
-    return m_airDensity * DAT_01011588 * m_liftCoefficient * m_frontalArea * speed * speed;
+    return m_airDensity * kDouble_0p5_01011588 * m_liftCoefficient * m_frontalArea * speed * speed;
 }
 
 // @fnv 0x00e44310

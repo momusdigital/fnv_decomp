@@ -1,4 +1,4 @@
-extern "C" void* const DAT_0109297c[];
+extern "C" void* const PlayerMover_vtable[];
 
 
 // Fallout: New Vegas - original source reconstruction.
@@ -30,6 +30,7 @@ extern "C" void* const DAT_0109297c[];
 #include "playermover_decls.h"
 
 // @fnv 0x009ea6a0
+// src: XBOX_RETAIL_PDB 0x009ea6a0
 // pdb: PlayerMover::Revert | PlayerMover.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void PlayerMover::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -42,6 +43,7 @@ void PlayerMover::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x009ea610
+// src: XBOX_RETAIL_PDB 0x009ea610
 // pdb: PlayerMover::LoadGame | PlayerMover.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void PlayerMover::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -54,6 +56,7 @@ void PlayerMover::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x009ea680
+// src: XBOX_DEBUG_PDB 0x009ea680
 // pdb: PlayerMover::InitLoadGame | PlayerMover.obj | debug, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void PlayerMover::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -62,6 +65,7 @@ void PlayerMover::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x009ea2f0
+// src: XBOX_RETAIL_PDB 0x009ea2f0
 // pdb: PlayerMover::UpdateTurnTimer | PlayerMover.obj | retail, object-file run extension, high
 // pdb params: fdeltaT
 void PlayerMover::SetMovementValue(float fdeltaT)
@@ -75,6 +79,7 @@ void PlayerMover::SetMovementValue(float fdeltaT)
 }
 
 // @fnv 0x009e9e50
+// src: XBOX_RETAIL_PDB 0x009e9e50
 // pdb: PlayerMover::Update | PlayerMover.obj | retail, upstream name already matches, high
 // pdb params: fdeltaT
 // pdb locals: movedelta, panim, panim1st, pController, pListener, fMotionMagnitude, fAnimMagnitude, fCosTheta, fSinTheta, fdeltax, fangle, pos, pcell, refpos, fheight
@@ -92,7 +97,7 @@ void PlayerMover::Update(float fdeltaT)
     {
         if (animation)
         {
-            if (g_thePlayer->FUN_0050d4a0())
+            if (g_thePlayer->HasActorMovementAnimation_0050d4a0())
                 animation->GetMovementDelta(&delta, g_thePlayer, true, false);
             else
                 animation->GetMovementDelta(&delta, g_thePlayer, false, true);
@@ -106,7 +111,7 @@ void PlayerMover::Update(float fdeltaT)
         character.state = character.controller ? &character.controller->state : 0;
         if (character.state && character.state->bhkCharacterListener_StuckToSomeone())
             delta = NiPoint3::ZERO;
-        if ((MoveMode & 0xF) && !g_thePlayer->GetIsDying() && !g_thePlayer->FUN_0050d4a0())
+        if ((MoveMode & 0xF) && !g_thePlayer->GetIsDying() && !g_thePlayer->HasActorMovementAnimation_0050d4a0())
         {
             switch (g_thePlayer->GetAnimAction())
             {
@@ -149,7 +154,7 @@ void PlayerMover::Update(float fdeltaT)
             }
         }
     }
-    if (g_thePlayer->FUN_0050d4a0())
+    if (g_thePlayer->HasActorMovementAnimation_0050d4a0())
     {
         NiPoint3 position =
             *reinterpret_cast<NiPoint3*>(reinterpret_cast<TESTopicInfo*>(g_thePlayer)->GetAddTopicList()) + delta;
@@ -181,6 +186,7 @@ void PlayerMover::Update(float fdeltaT)
 }
 
 // @fnv 0x009ea3e0
+// src: XBOX_DEBUG_PDB 0x009ea3e0
 // pdb: PlayerMover::ForceMoveMode | PlayerMover.obj | debug, vtable slot, medium
 // pdb params: aiMoveMode
 // pdb locals: bsneakChanged, eaimGroup, sanimGroup, panim, pseq
@@ -189,7 +195,7 @@ void PlayerMover::SetMoverMode(unsigned int auMode)
     bool changed = (MoveMode & 0x400) != (auMode & 0x400);
     if (auMode & 0x30)
     {
-        fMinTurnTime = DAT_011cdf28.Float()->f;
+        fMinTurnTime = fPCTurnAnimMinTime.Float()->f;
         LastTurnDir = auMode & 0x30;
     }
     MoveMode = auMode;
@@ -207,13 +213,13 @@ void PlayerMover::SetMoverMode(unsigned int auMode)
         aimState.sequence = aimState.animation->GetControllerSequence(4);
         aimState.groupID = g_thePlayer->GetAnimGroup(aimState.group, 0, false, aimState.animation);
         if (!aimState.sequence ||
-            aimState.groupID != aimState.sequence->GetAnimGroup()->GetAnimGroupType_0047d3b0())
+            aimState.groupID != aimState.sequence->GetAnimGroup()->GetCalcLevelMax_0047d3b0())
             aimState.animation->BlendOut(4, false);
         aimState.animation = g_thePlayer->GetAnimation(true);
         aimState.sequence = aimState.animation->GetControllerSequence(4);
         aimState.groupID = g_thePlayer->GetAnimGroup(aimState.group, 0, false, aimState.animation);
         if (!aimState.sequence ||
-            aimState.groupID != aimState.sequence->GetAnimGroup()->GetAnimGroupType_0047d3b0())
+            aimState.groupID != aimState.sequence->GetAnimGroup()->GetCalcLevelMax_0047d3b0())
             aimState.animation->BlendOut(4, false);
     }
 }
@@ -241,7 +247,7 @@ void PlayerMover::ClearMode(unsigned int auMode)
 }
 
 // @fnv 0x009e9de0
-// src: XBOX_PDB 0x009e9de0
+// src: XBOX_DEBUG_PDB 0x009e9de0
 // pdb: PlayerMover::ClearMoveModePreference | PlayerMover.obj | debug, upstream name already matches, high
 // pdb params: auiPreferredMoveMode
 void PlayerMover::ClearMoveModePreference(unsigned int auiPreferredMoveMode)
@@ -250,7 +256,7 @@ void PlayerMover::ClearMoveModePreference(unsigned int auiPreferredMoveMode)
 }
 
 // @fnv 0x009e9dc0
-// src: XBOX_PDB 0x009e9dc0
+// src: XBOX_DEBUG_PDB 0x009e9dc0
 // pdb: PlayerMover::SetMoveModePreference | PlayerMover.obj | debug, upstream name already matches, high
 // pdb params: auiPreferredMoveMode
 void PlayerMover::SetMoveModePreference(unsigned int auiPreferredMoveMode)
@@ -259,19 +265,20 @@ void PlayerMover::SetMoveModePreference(unsigned int auiPreferredMoveMode)
 }
 
 // @fnv 0x009e9e30
-// src: GUESS 0x009e9e30 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x009e9e30
 // pdb: PlayerMover::~PlayerMover | PlayerMover.obj | debug, object-file gap fill, medium
 void PlayerMover::ResetVtableAndDestroyActorMover()
 {
-    *reinterpret_cast<int*>(this) = (int)DAT_0109297c;
+    *reinterpret_cast<int*>(this) = (int)PlayerMover_vtable;
     ActorMover::~ActorMover();
 }
 
 void __cdecl _Deallocate(void*);
-// Calls FUN_009e9e30, then deallocates this object if auFlags has bit 0 set, and returns this.
+// Calls PlayerMover::~PlayerMover, then deallocates this object if auFlags has bit 0 set, and returns this.
 // @fnv 0x009e9e00
+// src: EXE 0x009e9e00
 // pdb: PlayerMover::`scalar deleting destructor' | PlayerMover.obj | debug, vtable slot, medium
-void* PlayerMover::FUN_009e9e00(unsigned int auFlags)
+void* PlayerMover::ScalarDeletingDestructor(unsigned int auFlags)
 {
     ResetVtableAndDestroyActorMover();
     if (auFlags & 1)
@@ -280,12 +287,12 @@ void* PlayerMover::FUN_009e9e00(unsigned int auFlags)
 }
 
 // @fnv 0x009ea5a0
-// src: XBOX_PDB 0x009ea5a0
+// src: XBOX_RETAIL_PDB 0x009ea5a0
 // pdb: PlayerMover::SaveGame | PlayerMover.obj | retail, object-file run extension, high
 // pdb params: apSaveGameBuffer
-void PlayerMover::SaveGame_009ea5a0(BGSSaveFormBuffer* apSaveGameBuffer)
+void PlayerMover::PlayerMover_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    ActorMover::SaveGame_009df100(apSaveGameBuffer);
+    ActorMover::ActorMover_SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData(&SideVec, 0xC, 0);
     apSaveGameBuffer->SaveData(&MoveMode, 4, 0);
     apSaveGameBuffer->SaveData(&LastTurnDir, 4, 0);

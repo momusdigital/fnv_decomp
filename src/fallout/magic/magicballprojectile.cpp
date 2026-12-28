@@ -7,7 +7,7 @@ class MobileObject;
 class PathfindQueueStorage_magicballprojectile
 {
 public:
-    void ProcessArray_RemoveActor_0096aaf0(MobileObject* apObject, int aeLevel);
+    void RemoveActor(MobileObject* apObject, int aeLevel);
 };
 
 class MobileObject;
@@ -77,13 +77,13 @@ inline NiPoint3 operator*(float scalar, const NiPoint3& point)
 // src/fallout/magic/magicballprojectile.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/magic/magicballprojectile.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00810a80_shell
+struct GetFloatAtOffset53C_Class
 {
     float GetFloatAtOffset53C();
 };
 
 // @fnv 0x00810a80
-float FUN_00810a80_shell::GetFloatAtOffset53C()
+float GetFloatAtOffset53C_Class::GetFloatAtOffset53C()
 {
     return ((float*)((char*)this + 0x53c))[0];
 }
@@ -92,13 +92,13 @@ extern double _gModifierZero;
 // Preserve the timer call absent from the approved ActorPackageContext header.
 float __fastcall GetProjectileFadeTimer(ActorPackageContext*);
 
-struct FUN_00822a20_shell
+struct CheckModifierNonZero_Class
 {
     void CheckModifierNonZero(float a);
 };
 
 // @fnv 0x00822a20
-void FUN_00822a20_shell::CheckModifierNonZero(float a)
+void CheckModifierNonZero_Class::CheckModifierNonZero(float a)
 {
     if (a != _gModifierZero)
     {
@@ -108,10 +108,11 @@ void FUN_00822a20_shell::CheckModifierNonZero(float a)
 void _Deallocate(void*);
 
 // @fnv 0x0080f7e0
+// src: EXE 0x0080f7e0
 // pdb: MagicBallProjectile::`scalar deleting destructor' | MagicBallProjectile.obj | retail, vtable slot, high
-void* MagicBallProjectile::FUN_0080f7e0(unsigned int flags)
+void* MagicBallProjectile::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0080fb30();
+    DestroyMagicBallProjectile_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -121,15 +122,15 @@ struct RefH
 {
     bool IsDeleted() const;
 };
-struct FUN_00811030_shell
+struct IsActive_Class
 {
     bool MagicBallProjectile_IsActive();
 };
 // Returns true when the int at offset 0xac is not 2 and the object is not deleted.
 // @fnv 0x00811030
-// src: COMMUNITY 0x00811030
+// src: XBOX_DEBUG_PDB 0x00811030
 // pdb: MagicBallProjectile::IsActive | MagicBallProjectile.obj | debug, upstream name already matches, high
-bool FUN_00811030_shell::MagicBallProjectile_IsActive()
+bool IsActive_Class::MagicBallProjectile_IsActive()
 {
     return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0xac) != 2 &&
            !reinterpret_cast<const RefH*>(this)->IsDeleted();
@@ -137,29 +138,29 @@ bool FUN_00811030_shell::MagicBallProjectile_IsActive()
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-struct FUN_0081e830_shell
+struct MagicProjectile_View
 {
     unsigned short GetSaveRecordSize(unsigned int);
 };
 
-struct FUN_00811070_shell
+struct GetSaveSize_Class
 {
     unsigned short eState;
     unsigned short MagicBallProjectile_GetSaveSize(unsigned int aiFlags);
 };
 
 // @fnv 0x00811070
-// src: XBOX_PDB 0x00811070
+// src: XBOX_RETAIL_PDB 0x00811070
 // pdb: MagicBallProjectile::GetSaveSize | MagicBallProjectile.obj | retail, upstream name already matches, high
 // pdb params: aiFlags
 // pdb locals: isize
-unsigned short FUN_00811070_shell::MagicBallProjectile_GetSaveSize(unsigned int aiFlags)
+unsigned short GetSaveSize_Class::MagicBallProjectile_GetSaveSize(unsigned int aiFlags)
 {
     unsigned short isize = 0;
-    isize += ((FUN_0081e830_shell*)this)->GetSaveRecordSize(aiFlags);
+    isize += ((MagicProjectile_View*)this)->GetSaveRecordSize(aiFlags);
     isize += 4;
     isize += 4;
-    if (g_TESSaveLoadGame->FUN_008df040() < 0x64)
+    if (g_TESSaveLoadGame->Version() < 0x64)
         isize += 4;
     isize += 4;
     isize += 4;
@@ -168,74 +169,76 @@ unsigned short FUN_00811070_shell::MagicBallProjectile_GetSaveSize(unsigned int 
     return isize;
 }
 
-struct FUN_008229d0_shell
+struct TESForm_View
 {
-    void ForwardCall_00822a00();
-    void* FUN_008229d0(unsigned int);
+    void ForwardToMagicProjectileView();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void _Deallocate(void*);
-// Calls FUN_00822a00, then deallocates this when bit 0 of flags is set, and returns this.
+// Calls ForwardToMagicProjectileView, then deallocates this when bit 0 of flags is set, and returns this.
 // @fnv 0x008229d0
+// src: EXE 0x008229d0
 // pdb: MagicSprayProjectile::`scalar deleting destructor' | MagicSprayProjectile.obj | debug, object-file run extension, low
-void* FUN_008229d0_shell::FUN_008229d0(unsigned int flags)
+void* TESForm_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    ForwardCall_00822a00();
+    ForwardToMagicProjectileView();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_0081de70_shell
+struct MagicProjectile_Class_0081de70
 {
-    void FUN_0081de70();
+    void MagicProjectile_Class();
 };
-struct FUN_00822a00_shell
+struct ForwardToMagicProjectileView_Class
 {
-    void ForwardCall_00822a00();
+    void ForwardToMagicProjectileView();
 };
 // @fnv 0x00822a00
 // src: GUESS 0x00822a00 (confidence: low)
 // pdb: MagicSprayProjectile::~MagicSprayProjectile | MagicSprayProjectile.obj | debug, object-file run extension, low
-void FUN_00822a00_shell::ForwardCall_00822a00()
+void ForwardToMagicProjectileView_Class::ForwardToMagicProjectileView()
 {
-    reinterpret_cast<FUN_0081de70_shell*>(this)->FUN_0081de70();
+    reinterpret_cast<MagicProjectile_Class_0081de70*>(this)->MagicProjectile_Class();
 }
 
-struct FUN_008cac30_shell
+struct ScalarDeletingDestructor_Class
 {
-    void* FUN_008cac30(unsigned int flags);
-    void FUN_008cac60();
+    void* ScalarDeletingDestructor(unsigned int flags);
+    void ArrowProjectile();
 };
 // @fnv 0x008cac30
-void* FUN_008cac30_shell::FUN_008cac30(unsigned int flags)
+// src: EXE 0x008cac30
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_008cac60();
+    ArrowProjectile();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-namespace fnv_008cf740 {
+namespace fnv_Revert {
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 void _Deallocate(void*);
-struct S00932750
+struct MobileObject_View
 {
     void MobileObject_RevertTES(int);
 };
-struct Owner008cf740
+struct ArrowProjectile_Owner
 {
     char _pad[0x88];
     void* f88;
     void ArrowProjectile_RevertTES(int);
 };
-// Calls FUN_00932750 with a, then if g_TESSaveLoadGame->FUN_0055f5b0() is true, deallocates f88 and sets it to 0.
+// Calls Revert with a, then if g_TESSaveLoadGame->TESSaveLoadGame_GetRevertBefore() is true, deallocates f88 and sets it to 0.
 // @fnv 0x008cf740
-// src: COMMUNITY 0x008cf740
+// src: XBOX_DEBUG_PDB 0x008cf740
 // pdb: ArrowProjectile::Revert | ArrowProjectile.obj | debug, object-file gap fill, medium
 // pdb params: aiFlags
-void Owner008cf740::ArrowProjectile_RevertTES(int a)
+void ArrowProjectile_Owner::ArrowProjectile_RevertTES(int a)
 {
-    ((S00932750*)this)->MobileObject_RevertTES(a);
+    ((MobileObject_View*)this)->MobileObject_RevertTES(a);
     if (g_TESSaveLoadGame->TESSaveLoadGame_GetRevertBefore())
     {
         if (f88 != 0)
@@ -246,14 +249,14 @@ void Owner008cf740::ArrowProjectile_RevertTES(int a)
         f88 = 0;
     }
 }
-}  // namespace fnv_008cf740
+}  // namespace fnv_Revert
 
-struct Twin_0084d030
+struct BSPerformanceTimer_Twin
 {
     float GetStoredFloatValue();
 };
-extern Twin_0084d030 g_timeGlobal;
-struct FUN_008cb380_shell
+extern BSPerformanceTimer_Twin g_timeGlobal;
+struct ArrowProjectile_View
 {
     virtual void v0();
     virtual void v1();
@@ -449,11 +452,11 @@ struct FUN_008cb380_shell
     void ArrowProjectile_Process(float);
 };
 // @fnv 0x008cb380
-// src: XBOX_PDB 0x008cb380
+// src: XBOX_DEBUG_PDB 0x008cb380
 // pdb: ArrowProjectile::Process | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: afDelta
 // pdb locals: fdeltaTime
-void FUN_008cb380_shell::ArrowProjectile_Process(float afDelta)
+void ArrowProjectile_View::ArrowProjectile_Process(float afDelta)
 {
     float fTime = g_timeGlobal.GetStoredFloatValue();
     v190(fTime);
@@ -466,7 +469,7 @@ struct PC7d
 
 struct SaveManager
 {
-    unsigned char FUN_008df040();
+    unsigned char Version();
 };
 
 struct TESSaveLoadGameHelper
@@ -474,31 +477,31 @@ struct TESSaveLoadGameHelper
     void TESSaveLoadGame_SaveGameDataOLD(void*, int);
 };
 
-struct FUN_0081e8c0_shell_standin
+struct MagicProjectile_shell_standin
 {
-    void SaveGame_0081e8c0(unsigned int);
+    void MagicProjectile_SaveGame(unsigned int);
 };
 
-struct FUN_00811110_shell
+struct SaveGame_Class
 {
     void MagicBallProjectile_SaveGame(unsigned int);
 };
 
-extern SaveManager* DAT_011de45c;
+extern SaveManager* g_TESSaveLoadGame_011de45c_2;
 
 // @fnv 0x00811110
-// src: XBOX_PDB 0x00811110
+// src: XBOX_RETAIL_PDB 0x00811110
 // pdb: MagicBallProjectile::SaveGame | MagicBallProjectile.obj | retail, upstream name already matches, high
 // pdb params: aiFlags
 // pdb locals: ffadeTimer
-void FUN_00811110_shell::MagicBallProjectile_SaveGame(unsigned int aiFlags)
+void SaveGame_Class::MagicBallProjectile_SaveGame(unsigned int aiFlags)
 {
-    reinterpret_cast<FUN_0081e8c0_shell_standin*>(this)->SaveGame_0081e8c0(aiFlags);
+    reinterpret_cast<MagicProjectile_shell_standin*>(this)->MagicProjectile_SaveGame(aiFlags);
 
     reinterpret_cast<PC7d*>(this)->TESForm_SaveGameDataOLD(reinterpret_cast<char*>(this) + 0xa8, 4);
     reinterpret_cast<PC7d*>(this)->TESForm_SaveGameDataOLD(reinterpret_cast<char*>(this) + 0x88, 4);
 
-    if (DAT_011de45c->FUN_008df040() < 100)
+    if (g_TESSaveLoadGame_011de45c_2->Version() < 100)
     {
         reinterpret_cast<PC7d*>(this)->TESForm_SaveGameDataOLD(reinterpret_cast<char*>(this) + 0x8c, 4);
     }
@@ -522,7 +525,7 @@ void FUN_00811110_shell::MagicBallProjectile_SaveGame(unsigned int aiFlags)
     }
 }
 
-namespace fnv_008111e0 {
+namespace fnv_LoadGame {
 struct STR00
 {
     void TESForm_LoadGameDataOLD(void*, unsigned int);
@@ -531,17 +534,17 @@ struct STR00
 
 struct SaveManager
 {
-    unsigned char FUN_008df040();
+    unsigned char Version();
 };
 
-extern SaveManager* DAT_011de45c;
+extern SaveManager* g_TESSaveLoadGame_011de45c_2;
 
 struct TESSaveLoadGameLoadData
 {
     void ReadTypedData(void*, unsigned int);
 };
 
-struct FUN_008111e0_vtable
+struct MagicBallProjectile_vtable
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -659,7 +662,7 @@ struct FUN_008111e0_vtable
     virtual void v113() = 0;
 };
 
-struct FUN_008111e0_shell : FUN_008111e0_vtable
+struct LoadGame_Class : MagicBallProjectile_vtable
 {
     unsigned char padding[0xa8];
     int eState;
@@ -670,27 +673,28 @@ struct FUN_008111e0_shell : FUN_008111e0_vtable
 void* __memcpy(void*, const void*, unsigned int);
 
 // @fnv 0x008111e0
+// src: XBOX_RETAIL_PDB 0x008111e0
 // pdb: MagicBallProjectile::LoadGame | MagicBallProjectile.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: ffadeTimer
-void FUN_008111e0_shell::LoadFromSave(unsigned int aiFlags, unsigned int aiCurrentFlags)
+void LoadGame_Class::LoadFromSave(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     float ffadeTimer;
 
     this->v113();
 
-    reinterpret_cast<Projectile*>(this)->LoadGame_0081e980(aiFlags, aiCurrentFlags);
+    reinterpret_cast<Projectile*>(this)->MagicProjectile_LoadGame(aiFlags, aiCurrentFlags);
 
     reinterpret_cast<STR00*>(this)->TESForm_LoadGameDataOLD(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0xa8), 4);
 
     reinterpret_cast<STR00*>(this)->TESForm_LoadGameDataOLD(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x88), 4);
 
-    if (DAT_011de45c->FUN_008df040() < 100)
+    if (g_TESSaveLoadGame_011de45c_2->Version() < 100)
     {
         reinterpret_cast<STR00*>(this)->TESForm_LoadGameDataOLD(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x8c), 4);
     }
 
-    reinterpret_cast<TESSaveLoadGameLoadData*>(DAT_011de45c)
+    reinterpret_cast<TESSaveLoadGameLoadData*>(g_TESSaveLoadGame_011de45c_2)
         ->ReadTypedData(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0xac), 4);
 
     reinterpret_cast<STR00*>(this)->TESForm_LoadGameDataOLD(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0xb0), 4);
@@ -702,7 +706,7 @@ void FUN_008111e0_shell::LoadFromSave(unsigned int aiFlags, unsigned int aiCurre
         __memcpy(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0xc0), &ffadeTimer, 4);
     }
 }
-}  // namespace fnv_008111e0
+}  // namespace fnv_LoadGame
 
 struct ProjectileFlags
 {
@@ -730,12 +734,12 @@ struct ImpactHandle
 {
     unsigned id, flags, state;
     ~ImpactHandle();
-    bool FUN_00ad8b60(float, float, float);
-    bool FUN_00ad8830(bool);
+    bool SetPosition(float, float, float);
+    bool Play(bool);
 };
 struct ImpactAudio
 {
-    ImpactHandle GetSoundHandleByFormID_00ad73b0(unsigned, unsigned);
+    ImpactHandle BSAudio_GetSoundHandleByNumericID(unsigned, unsigned);
 };
 ImpactAudio* __cdecl BSAudio_QInstance();
 struct ProjectileEvent
@@ -913,41 +917,42 @@ struct ProjectileImpact
     int unka4;
     float elapsed, duration;
     int unkb0, mode;
-    ProjectileInfo* FUN_009306d0();
+    ProjectileInfo* GetCharController_009306d0();
     void* GetParentCell();
     int GetArchetype();
-    ProjectileEvent* FUN_009185e0();
+    ProjectileEvent* GetActorStateFlags_009185e0();
     ProjectileEffect* GetAVEffect();
     void TriggerImpact(int, int, int, int, int, bool);
 };
 // @fnv 0x0081a760
+// src: XBOX_RETAIL_PDB 0x0081a760
 // pdb: MagicFogProjectile::Collide | MagicFogProjectile.obj | retail, vtable slot, high
 // pdb params: aContactPoint, apTargetBody, apCollidee, abFizzle
 // pdb locals: fpower, filter, isoundFileID, soundHand, loc
 void ProjectileImpact::TriggerImpact(int aiUnused1, int aiUnused2, int aiUnused3, int aiUnused4, int aiEventArg,
                                      bool abSuppress)
 {
-    ProjectileFlags a = FUN_009306d0()->bhkCharacterController_GetCollisionFilter();
+    ProjectileFlags a = GetCharController_009306d0()->bhkCharacterController_GetCollisionFilter();
     a.SetFlag4000(true);
-    FUN_009306d0()->bhkCharacterController_SetCollisionFilter(a.value);
+    GetCharController_009306d0()->bhkCharacterController_SetCollisionFilter(a.value);
     mode = 1;
     float b = (duration - elapsed) / duration;
     if (!abSuppress && b > 0.0)
     {
-        FUN_009185e0()->MagicCaster_FindTargets(GetArchetype(), GetParentCell(), position(), this, aiEventArg, 0, b, 1.0f);
+        GetActorStateFlags_009185e0()->MagicCaster_FindTargets(GetArchetype(), GetParentCell(), position(), this, aiEventArg, 0, b, 1.0f);
     }
     if (GetAVEffect()->GetAreaSound() && !abSuppress)
     {
         unsigned e = GetAVEffect()->GetAreaSound()->GetFormID();
-        ImpactHandle d = BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(e, 0x102);
+        ImpactHandle d = BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID(e, 0x102);
         ImpactPoint c = position();
-        d.FUN_00ad8b60(c.x, c.y, c.z);
-        d.FUN_00ad8830(false);
+        d.SetPosition(c.x, c.y, c.z);
+        d.Play(false);
     }
 }
 
 void* FormHeap_Allocate(unsigned int);
-extern ActorDeletionQueue_magicballprojectile DAT_011e0e80;
+extern ActorDeletionQueue_magicballprojectile g_processLists_011e0e80_2;
 struct Obj
 {
     virtual ~Obj();
@@ -969,12 +974,12 @@ struct Obj
     virtual void v16();
     virtual void v17();
     virtual void v18();
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 };
-struct FUN_008d7510 : Obj
+struct HighProcess_View : Obj
 {
     int unk04[282];
-    FUN_008d7510();
+    HighProcess_View();
 };
 struct Self
 {
@@ -1111,21 +1116,21 @@ struct Self
     bool ArrowProjectile_MoveToHigh();
 };
 // @fnv 0x008cf7a0
-// src: COMMUNITY 0x008cf7a0
+// src: XBOX_DEBUG_PDB 0x008cf7a0
 // pdb: ArrowProjectile::MovetoHigh | ArrowProjectile.obj | debug, object-file gap fill, medium
 // pdb locals: pNewProcess, aeCurrentList
 bool Self::ArrowProjectile_MoveToHigh()
 {
-    if (m68 && !m68->FUN_0045cd60())
+    if (m68 && !m68->GetNext_0045cd60())
         return true;
     Obj* n;
-    int r7 = m68->FUN_0045cd60();
-    DAT_011e0e80.ProcessLists_RemoveReference(reinterpret_cast<MobileObject*>(this), r7);
-    n = new FUN_008d7510;
+    int r7 = m68->GetNext_0045cd60();
+    g_processLists_011e0e80_2.ProcessLists_RemoveReference(reinterpret_cast<MobileObject*>(this), r7);
+    n = new HighProcess_View;
     n->v1(m68);
     delete m68;
     m68 = n;
-    DAT_011e0e80.ProcessLists_AddReference(reinterpret_cast<MobileObject*>(this), 0, false, false, false);
+    g_processLists_011e0e80_2.ProcessLists_AddReference(reinterpret_cast<MobileObject*>(this), 0, false, false, false);
     s127(0);
     m68->v18();
     return true;
@@ -1135,11 +1140,12 @@ struct NiRTTI;
 
 NiObject* NiObject_DynamicCast(const NiRTTI* pkRTTI, NiObject* pkObject);
 void BSUtilities_ProcessSelectiveUpdate(NiAVObject* apObject);
-extern NiRTTI DAT_011f36ac;
-extern const float DAT_0107a510;
-extern float DAT_011c3c08;
+extern NiRTTI controllerType_011f36ac;
+extern const float xg_107a510;
+extern float g_fB17A0CurrentTime;
 
 // @fnv 0x0080fcf0
+// src: XBOX_RETAIL_PDB 0x0080fcf0
 // pdb: MagicBallProjectile::Init3D | MagicBallProjectile.obj | retail, string-set bridge, high
 // pdb locals: pn, pmanager, angle, rot, pseq, UpdateData
 void TESObjectREFR::ResetProjectileIdleAnimation()
@@ -1152,32 +1158,32 @@ void TESObjectREFR::ResetProjectileIdleAnimation()
         NiPoint3 kAngles = GetAngleOnReference();
         NiMatrix3 kRotate;
         kRotate.FromEulerAnglesZXY(kAngles.z, kAngles.x, kAngles.y);
-        pNode->SetRotate_0043fa80(&kRotate);
+        pNode->NiPointer_NiGeometryData_Destruct(&kRotate);
         BSUtilities_ProcessSelectiveUpdate(pNode);
-        NiControllerManager* pManager = (NiControllerManager*)NiObject_DynamicCast(&DAT_011f36ac, pNode->GetControllers());
+        NiControllerManager* pManager = (NiControllerManager*)NiObject_DynamicCast(&controllerType_011f36ac, pNode->GetControllers());
         if (pManager)
         {
             NiControllerSequence* pSequence = pManager->NiControllerManager_GetSequenceByName(NiFixedString("SpecialIdle_Projectile"));
             if (pSequence)
             {
-                pManager->FUN_0048fef0(0.0f);
-                pManager->FUN_0047aab0(pSequence, 0, 0, 1.0f, 0.0f, 0);
-                pManager->FUN_0047aa40(true);
-                pSequence->PathingLOSGridMap_SetSightRadius(-DAT_0107a510);
-                NiUpdateData kUpdateData(DAT_011c3c08 - (double)0.1f, true, false);
+                pManager->DeactivateAll(0.0f);
+                pManager->ActivateSequence(pSequence, 0, 0, 1.0f, 0.0f, 0);
+                pManager->SetActive(true);
+                pSequence->PathingLOSGridMap_SetSightRadius(-xg_107a510);
+                NiUpdateData kUpdateData(g_fB17A0CurrentTime - (double)0.1f, true, false);
                 pNode->Update(static_cast<const NiUpdateData&>(kUpdateData));
             }
         }
     }
 }
 
-namespace fnv_008106d0 {
+namespace fnv_Update {
 
 struct Sequence
 {
     float NiControllerSequence_GetLastTime();
-    float GetEndKeyTime_00508100();
-    int FUN_008041a0();
+    float GetEndTime();
+    int GetState_008041a0();
 };
 struct Fixed
 {
@@ -1188,7 +1194,7 @@ struct Fixed
 struct Controller
 {
     Sequence* NiControllerManager_GetSequenceByName(const Fixed&);
-    void FUN_0048fef0(float);
+    void DeactivateAll(float);
 };
 struct Model
 {
@@ -1204,8 +1210,8 @@ struct Info
     float GetFloatAtOffset53C();
 };
 
-extern Setting originalRuntimeFUN_00403e20Setting1130;
-extern int DAT_011f36ac;
+extern Setting originalRuntimeFloatSetting1130_00403e20;
+extern int controllerType_011f36ac;
 Controller* NiObject_DynamicCast(const int*, Controller*);
 double HK2NI(float);
 struct AreaProjectile
@@ -1454,14 +1460,14 @@ struct AreaProjectile
     int unkb8;
     int unkbc;
     Effect* effect;
-    bool FUN_00440d80() const;
-    Info* FUN_009306d0();
+    bool IsDeleted_00440d80_2() const;
+    Info* GetCharController_009306d0();
     void TESForm_SetDisabled(int);
     void MagicBallProjectile_Update(float afDelta);
 };
 // Advances the projectile by dt: kills it on large dt, moves it along its speed, accumulates distance, and handles the idle/effect state.
 // @fnv 0x008106d0
-// src: XBOX_PDB 0x008106d0
+// src: XBOX_RETAIL_PDB 0x008106d0
 // pdb: MagicBallProjectile::Update | MagicBallProjectile.obj | retail, upstream name already matches, high
 // pdb params: afDelta
 // pdb locals: newLoc, rdeltaMove, oldLoc, ptopav, pmanager, po, pseqStop
@@ -1476,9 +1482,9 @@ void AreaProjectile::MagicBallProjectile_Update(float afDelta)
         case 0:
             state = 1;
         case 1: {
-            if (FUN_00440d80())
+            if (IsDeleted_00440d80_2())
                 break;
-            if (HK2NI(FUN_009306d0()->GetFloatAtOffset53C()) >= Position().z)
+            if (HK2NI(GetCharController_009306d0()->GetFloatAtOffset53C()) >= Position().z)
                 SetPosition(Position(), 0, 0, 1);
             NiPoint3 newPosition(0.0f, speed * afDelta, 0.0f);
             NiPoint3 oldPosition = Position();
@@ -1488,8 +1494,8 @@ void AreaProjectile::MagicBallProjectile_Update(float afDelta)
             NiPoint3 velocity = Position();
             if (GetModelFilePath())
                 GetModelFilePath()->NiAVObject_SetTranslate(&velocity);
-            distance += (velocity - oldPosition).FUN_00457990();
-            if (distance > *originalRuntimeFUN_00403e20Setting1130.Setting_Float_00403e20())
+            distance += (velocity - oldPosition).Length_00457990();
+            if (distance > *originalRuntimeFloatSetting1130_00403e20.Float_00403e20())
                 Kill(1);
             if (effect)
                 effect->MagicLight_Update(afDelta);
@@ -1498,14 +1504,14 @@ void AreaProjectile::MagicBallProjectile_Update(float afDelta)
         case 2: {
             Model* animation = GetModelFilePath();
             Controller* ctrl = animation ? animation->NiObjectNET_GetControllers() : 0;
-            Controller* swapModel = NiObject_DynamicCast(&DAT_011f36ac, ctrl);
+            Controller* swapModel = NiObject_DynamicCast(&controllerType_011f36ac, ctrl);
             if (swapModel)
             {
                 Sequence* sequence = swapModel->NiControllerManager_GetSequenceByName(Fixed("SpecialIdle_AreaEffect"));
-                if (!sequence || (sequence && (sequence->NiControllerSequence_GetLastTime() > sequence->GetEndKeyTime_00508100() ||
-                                               sequence->FUN_008041a0() == 0)))
+                if (!sequence || (sequence && (sequence->NiControllerSequence_GetLastTime() > sequence->GetEndTime() ||
+                                               sequence->GetState_008041a0() == 0)))
                 {
-                    swapModel->FUN_0048fef0(0.0f);
+                    swapModel->DeactivateAll(0.0f);
                     TESForm_SetDisabled(1);
                     Kill(1);
                 }
@@ -1522,7 +1528,7 @@ void AreaProjectile::MagicBallProjectile_Update(float afDelta)
         }
     }
 }
-}  // namespace fnv_008106d0
+}  // namespace fnv_Update
 
 struct Cls;
 struct Ctrl;
@@ -1686,7 +1692,7 @@ struct Refr2
     virtual void tv114();
     virtual void tv115();
     virtual void* tv116();
-    Filter FUN_00931ed0();
+    Filter MobileObject_DeleteCurrentProcess();
 };
 
 struct CollObj
@@ -1701,15 +1707,15 @@ struct WorldObj
 
 struct SettingObj
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 
 CollObj* FindFirstCollisionObject(void*);
 unsigned int bhkCollisionFilter_GetNewSystemGroup();
 void MagicProjectile_AddTrackedProjectile(float);
 
-extern SettingObj DAT_011d1c28;
-extern Refr2* DAT_011dea3c;
+extern SettingObj fMagicTrackingMultBall;
+extern Refr2* g_thePlayer_011dea3c_2;
 
 struct Cls
 {
@@ -1831,30 +1837,30 @@ struct Cls
     virtual void tv115();
     virtual void* tv116();
     void UpdateFlags(int, int);
-    Ctrl* FUN_009306d0();
-    Refr* FUN_009185e0();
+    Ctrl* GetCharController_009306d0();
+    Refr* GetActorStateFlags_009185e0();
     void MagicBallProjectile_FinishInitLoadGameTES(int aiFlags, int aiOldFlags);
 };
 
 // @fnv 0x008115c0
-// src: COMMUNITY 0x008115c0
+// src: XBOX_RETAIL_PDB 0x008115c0
 // pdb: MagicBallProjectile::FinishInitLoadGame | MagicBallProjectile.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiOldFlags
 // pdb locals: pcaster, pcon, igroup, filter, pref, pactor, pcol, prb
 void Cls::MagicBallProjectile_FinishInitLoadGameTES(int aiFlags, int aiOldFlags)
 {
     UpdateFlags(aiFlags, aiOldFlags);
-    Ctrl* ctrl4 = FUN_009306d0();
+    Ctrl* ctrl4 = GetCharController_009306d0();
     if (ctrl4)
     {
         unsigned int _result;
-        if (FUN_009185e0() && FUN_009185e0()->tv11())
+        if (GetActorStateFlags_009185e0() && GetActorStateFlags_009185e0()->tv11())
         {
-            Refr2* obj4 = FUN_009185e0()->tv11();
+            Refr2* obj4 = GetActorStateFlags_009185e0()->tv11();
             Refr2* filtered = obj4->tv64() ? obj4 : 0;
             if (filtered)
             {
-                _result = filtered->FUN_00931ed0().CFilter_GetGroup();
+                _result = filtered->MobileObject_DeleteCurrentProcess().CFilter_GetGroup();
             }
             else
             {
@@ -1877,10 +1883,10 @@ void Cls::MagicBallProjectile_FinishInitLoadGameTES(int aiFlags, int aiOldFlags)
         ctrl4->bhkCharacterController_SetCollisionFilter(retObjTmp.f0);
     }
     Refr2* tailObjVal;
-    tailObjVal = FUN_009185e0() ? FUN_009185e0()->tv11() : 0;
-    if (tailObjVal != DAT_011dea3c)
+    tailObjVal = GetActorStateFlags_009185e0() ? GetActorStateFlags_009185e0()->tv11() : 0;
+    if (tailObjVal != g_thePlayer_011dea3c_2)
     {
-        MagicProjectile_AddTrackedProjectile(*DAT_011d1c28.Setting_Float_00403e20());
+        MagicProjectile_AddTrackedProjectile(*fMagicTrackingMultBall.Float_00403e20());
     }
 }
 
@@ -1889,13 +1895,13 @@ struct Matrix
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
     Matrix();
-    void FUN_00a59780(float, float, float);
+    void FromEulerAnglesZYX(float, float, float);
 };
 struct Node
 {
     NiPoint3& NiAVObject_GetWorldTranslate();
-    NiPoint3& GetTranslate_0043c490();
-    void SetRotate_0043fa80(const Matrix*);
+    NiPoint3& NiAVObject_GetTranslate();
+    void NiPointer_NiGeometryData_Destruct(const Matrix*);
     void NiAVObject_SetWorldTranslate(const NiPoint3*);
 };
 struct Flags
@@ -2001,27 +2007,28 @@ struct ParentNode : Node
 };
 struct FloatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern FloatSetting originalRuntimeFloatSetting1130;
+extern FloatSetting fMagicProjectileMaxDistance_011d1d00;
 struct IntSetting
 {
     int* Setting_Int();
 };
-extern IntSetting g_011d1afc;
-extern bool DAT_011dc55c;
+extern IntSetting iShockDebug;
+extern bool g_bShockDebugEnabled;
 float HK2NI(float);
 float NiATan2(float, float);
 struct Sound
 {
     unsigned id, flags, state;
-    bool FUN_00ad8ce0();
-    void FUN_00ad88f0();
-    void FUN_00ad8d10();
+    bool IsValid();
+    void Stop();
+    void Release();
 };
 // The legacy magic fields share the storage described by the shared impact layout.
 // Advances the projectile each frame: moves it, updates its animation and links, rotates toward the target, and marks it for removal when finished.
 // @fnv 0x00812b60
+// src: XBOX_RETAIL_PDB 0x00812b60
 // pdb: MagicBoltProjectile::Update | MagicBoltProjectile.obj | retail, vtable slot, high
 // pdb params: afDelta
 // pdb locals: startingLocation, newLoc, rdeltaMove, oldLoc, pbranch, pprevious, pnext, pparent, bpostHit, fz, toTarget, rot, fxy, endLocation, fBoltLength, filter
@@ -2029,23 +2036,23 @@ void Projectile::UpdateMotion(float afDelta)
 {
     if (afDelta == 0.0)
         return;
-    if (FUN_00440d80())
+    if (IsDeleted_00440d80_2())
         return;
-    NiPoint3 original = reinterpret_cast<Node*>(GetNiNode())->GetTranslate_0043c490();
+    NiPoint3 original = reinterpret_cast<Node*>(GetNiNode())->NiAVObject_GetTranslate();
     if ((Anim*)reinterpret_cast<Ptr<Anim>&>(m_kImpactTransform.m_Rotate.m_pEntry[1][2]) && reinterpret_cast<int&>(m_kImpactTransform.m_Rotate.m_pEntry[2][0]) == 0)
     {
-        if (HK2NI(FUN_009306d0()->GetFloatAtOffset53C()) >= (*reinterpret_cast<NiPoint3*>(static_cast<const TESObjectREFR*>(this)->GetPos())).z)
+        if (HK2NI(GetCharController_009306d0()->GetFloatAtOffset53C()) >= (*reinterpret_cast<NiPoint3*>(static_cast<const TESObjectREFR*>(this)->GetPos())).z)
             reinterpret_cast<void (__thiscall*)(Projectile*, NiPoint3, int, int, int)>((*reinterpret_cast<void***>(this))[193])(this, (*reinterpret_cast<NiPoint3*>(static_cast<const TESObjectREFR*>(this)->GetPos())), 0, 0, 1);
         NiPoint3 movementVal(0.0f, reinterpret_cast<NiPoint2&>(kImpacts).x * afDelta, 0.0f);
         NiPoint3 before = NiPoint3_ZERO;
-        if (FUN_009306d0())
-            FUN_009306d0()->bhkCharacterController_GetPosition(before);
+        if (GetCharController_009306d0())
+            GetCharController_009306d0()->bhkCharacterController_GetPosition(before);
         static_cast<MobileObject*>(this)->Move(afDelta, reinterpret_cast<NiPoint3*>(&movementVal), 15);
         NiPoint3 after = NiPoint3_ZERO;
-        if (FUN_009306d0())
-            FUN_009306d0()->bhkCharacterController_GetPosition(after);
-        reinterpret_cast<NiPoint2&>(kImpacts).y += (after - before).FUN_00457990();
-        if (reinterpret_cast<NiPoint2&>(kImpacts).y > *originalRuntimeFloatSetting1130.Setting_Float_00403e20())
+        if (GetCharController_009306d0())
+            GetCharController_009306d0()->bhkCharacterController_GetPosition(after);
+        reinterpret_cast<NiPoint2&>(kImpacts).y += (after - before).Length_00457990();
+        if (reinterpret_cast<NiPoint2&>(kImpacts).y > *fMagicProjectileMaxDistance_011d1d00.Float_00403e20())
             MarkForDeletion(true);
         if (!reinterpret_cast<bool (__thiscall*)(Projectile*)>((*reinterpret_cast<void***>(this))[195])(this))
             return;
@@ -2079,7 +2086,7 @@ void Projectile::UpdateMotion(float afDelta)
             current3 = next;
         }
     }
-    if (*g_011d1afc.Setting_Int() > 0 || DAT_011dc55c)
+    if (*iShockDebug.Setting_Int() > 0 || g_bShockDebugEnabled)
     {
     }
     else
@@ -2090,29 +2097,29 @@ void Projectile::UpdateMotion(float afDelta)
             NiPoint3 difference2 = ((ParentNode*)reinterpret_cast<Ptr<ParentNode>&>(m_kImpactTransform.m_Translate.y))->NiAVObject_GetWorldTranslate() - original;
             if (!moving ||
                 GetField90Float() * reinterpret_cast<NiPoint2&>(kImpacts).x > ((Anim*)reinterpret_cast<Ptr<Anim>&>(m_kImpactTransform.m_Rotate.m_pEntry[1][2]))->MiddleHighProcess_GetCurrentFurniture() * ((Anim*)reinterpret_cast<Ptr<Anim>&>(m_kImpactTransform.m_Rotate.m_pEntry[1][2]))->GetFloatAt144())
-                ((Anim*)reinterpret_cast<Ptr<Anim>&>(m_kImpactTransform.m_Rotate.m_pEntry[1][2]))->DispatchFloatPair(afDelta, difference2.FUN_00457990(), reinterpret_cast<NiPoint2&>(kImpacts).x, moving);
+                ((Anim*)reinterpret_cast<Ptr<Anim>&>(m_kImpactTransform.m_Rotate.m_pEntry[1][2]))->DispatchFloatPair(afDelta, difference2.Length_00457990(), reinterpret_cast<NiPoint2&>(kImpacts).x, moving);
             Matrix rotation;
             float vertical = difference2.z;
             difference2.z = 0.0f;
-            float horizontal_ = difference2.FUN_00457990();
-            rotation.FUN_00a59780(NiATan2(difference2.x, difference2.y), 0.0f,
+            float horizontal_ = difference2.Length_00457990();
+            rotation.FromEulerAnglesZYX(NiATan2(difference2.x, difference2.y), 0.0f,
                                   -NiATan2(vertical, horizontal_));
-            ((Node*)reinterpret_cast<Ptr<Node>&>(m_kImpactTransform.m_Rotate.m_pEntry[2][2]))->SetRotate_0043fa80(&rotation);
+            ((Node*)reinterpret_cast<Ptr<Node>&>(m_kImpactTransform.m_Rotate.m_pEntry[2][2]))->NiPointer_NiGeometryData_Destruct(&rotation);
         }
-        else if (FUN_009306d0())
+        else if (GetCharController_009306d0())
         {
             NiPoint3 position;
-            FUN_009306d0()->bhkCharacterController_GetPosition(position);
-            float length = (original - position).FUN_00457990();
+            GetCharController_009306d0()->bhkCharacterController_GetPosition(position);
+            float length = (original - position).Length_00457990();
             if (!moving ||
                 GetField90Float() * reinterpret_cast<NiPoint2&>(kImpacts).x > ((Anim*)reinterpret_cast<Ptr<Anim>&>(m_kImpactTransform.m_Rotate.m_pEntry[1][2]))->MiddleHighProcess_GetCurrentFurniture() * ((Anim*)reinterpret_cast<Ptr<Anim>&>(m_kImpactTransform.m_Rotate.m_pEntry[1][2]))->GetFloatAt144())
                 ((Anim*)reinterpret_cast<Ptr<Anim>&>(m_kImpactTransform.m_Rotate.m_pEntry[1][2]))->DispatchFloatPair(afDelta, length, reinterpret_cast<NiPoint2&>(kImpacts).x, moving);
             if (((Anim*)reinterpret_cast<Ptr<Anim>&>(m_kImpactTransform.m_Rotate.m_pEntry[1][2]))->NiObject_StreamCanSkip())
             {
                 MagicBoltProjectile_SetState(2);
-                Flags state = FUN_009306d0()->bhkCharacterController_GetCollisionFilter();
+                Flags state = GetCharController_009306d0()->bhkCharacterController_GetCollisionFilter();
                 state.SetFlag4000(true);
-                FUN_009306d0()->bhkCharacterController_SetCollisionFilter(state.value);
+                GetCharController_009306d0()->bhkCharacterController_SetCollisionFilter(state.value);
             }
         }
     }
@@ -2120,63 +2127,63 @@ void Projectile::UpdateMotion(float afDelta)
         ((Node*)reinterpret_cast<Ptr<Node>&>(m_kImpactTransform.m_Translate.z))->NiAVObject_SetWorldTranslate(&(*reinterpret_cast<NiPoint3*>(static_cast<const TESObjectREFR*>(this)->GetPos())));
     if (((Anim*)reinterpret_cast<Ptr<Anim>&>(m_kImpactTransform.m_Rotate.m_pEntry[1][2]))->TestFlagAndFloatRange() || (reinterpret_cast<int&>(m_kImpactTransform.m_Rotate.m_pEntry[2][0]) == 1 && GetUnka4() - start > 3.0))
     {
-        if (reinterpret_cast<Sound&>(iFlags).FUN_00ad8ce0())
+        if (reinterpret_cast<Sound&>(iFlags).IsValid())
         {
-            reinterpret_cast<Sound&>(iFlags).FUN_00ad88f0();
-            reinterpret_cast<Sound&>(iFlags).FUN_00ad8d10();
+            reinterpret_cast<Sound&>(iFlags).Stop();
+            reinterpret_cast<Sound&>(iFlags).Release();
         }
         if (!reinterpret_cast<Link*&>(m_kImpactTransform.m_Rotate.m_pEntry[2][1]))
             MarkForDeletion(true);
     }
 }
 
-namespace fnv_0081a320 {
+namespace fnv_Update_0081a320 {
 
-struct FUN_008106b0_shell : FUN_00810a80_shell
+struct bhkCharacterController_SetFallTime_Class : GetFloatAtOffset53C_Class
 {
     void bhkCharacterController_SetFallTime(float strength);
 };
 
-struct FUN_0081c320_shell
+struct MagicLight
 {
     void MagicLight_Update(float);
 };
 
-struct FUN_00ad8ce0_shell
+struct BSSoundHandle_View
 {
 
-    unsigned char FUN_00ad8ce0();
+    unsigned char IsValid();
 
-    void FUN_00ad89e0(float strength);
+    void SetVolume(float strength);
 
     unsigned int unkBC, unkC0, unkC4, unkC8;
 };
 
-struct FUN_00817160_shell
+struct MagicCaster_View
 {
     void MagicCaster_FindTargets();
 };
 
-extern Setting DAT_011d1ad8, DAT_011d1d00, DAT_011d17f4;
+extern Setting fMagicCloudSlowdownRate, fMagicProjectileMaxDistance, fMagicCloudFindTargetTime;
 
-extern double DAT_01012638, DAT_01012060, DAT_01020998, DAT_01011590;
+extern double kDouble_60, _gModifierZero_01012060, kDouble_5, kDouble_2_01011590;
 
-extern NiPoint3 DAT_011f426c;
+extern NiPoint3 ZERO_011f426c;
 
 double __cdecl HK2NI(float);
 
-float __cdecl FUN_00406cc0(float);
+float __cdecl floor_00406cc0(float);
 
-int __cdecl FUN_00ec62c0();
+int __cdecl Stamp_00ec62c0();
 
-struct FUN_0081a320_class;
+struct MagicFogProjectile;
 
-struct FUN_009306d0_shell
+struct GetCharController_Class
 {
-    FUN_008106b0_shell* FUN_009306d0();
+    bhkCharacterController_SetFallTime_Class* GetCharController_009306d0();
 };
 
-struct FUN_0081a320_class
+struct MagicFogProjectile
 {
 
     virtual void v0();
@@ -2663,41 +2670,41 @@ struct FUN_0081a320_class
 
     unsigned int unk0b8;
 
-    FUN_00ad8ce0_shell m_bc;
+    BSSoundHandle_View m_bc;
 
-    FUN_0081c320_shell* m_cc;
+    MagicLight* m_cc;
 
-    int FUN_008d6f30(NiPoint3 position, FUN_0081a320_class* owner, int x, int y, float ratio, float weight);
+    int GetParentCell_008d6f30_2(NiPoint3 position, MagicFogProjectile* owner, int x, int y, float ratio, float weight);
 
-    int FUN_00810fd0(int);
+    int GetArchetype(int);
 
-    FUN_00817160_shell* FUN_009185e0(int);
+    MagicCaster_View* GetActorStateFlags_009185e0(int);
 
     void MagicFogProjectile_Update(float afDelta);
 };
 
 // @fnv 0x0081a320
-// src: COMMUNITY 0x0081a320
+// src: XBOX_RETAIL_PDB 0x0081a320
 // pdb: MagicFogProjectile::Update | MagicFogProjectile.obj | retail, upstream name already matches, high
 // pdb params: afDelta
 // pdb locals: flastAge, newLoc, rdeltaMove, fdistance, oldLoc, fhalfDuration, fpower
-void FUN_0081a320_class::MagicFogProjectile_Update(float afDelta)
+void MagicFogProjectile::MagicFogProjectile_Update(float afDelta)
 {
 
-    if (afDelta >= DAT_01012638)
+    if (afDelta >= kDouble_60)
         v49(1);
 
-    if (afDelta >= DAT_01012060)
+    if (afDelta >= _gModifierZero_01012060)
     {
 
         switch (m_b4)
         {
         case 0: {
 
-            if (reinterpret_cast<MobileObject*>(this)->FUN_00440d80())
+            if (reinterpret_cast<MobileObject*>(this)->IsDeleted_00440d80_2())
                 return;
 
-            if (HK2NI(((FUN_009306d0_shell*)this)->FUN_009306d0()->GetFloatAtOffset53C()) >= v125()->z)
+            if (HK2NI(((GetCharController_Class*)this)->GetCharController_009306d0()->GetFloatAtOffset53C()) >= v125()->z)
                 v193(reinterpret_cast<const NiPoint3&>(*v125()), 0, 0, 1);
 
             float distanceTraveled;
@@ -2705,9 +2712,9 @@ void FUN_0081a320_class::MagicFogProjectile_Update(float afDelta)
 
             reinterpret_cast<NiPoint3*>(aim)->SetComponents(0.0f, m_88 * afDelta, 0.0f);
 
-            ((FUN_009306d0_shell*)this)
-                ->FUN_009306d0()
-                ->bhkCharacterController_SetFallTime(1.0f - afDelta * *DAT_011d1ad8.Setting_Float_00403e20());
+            ((GetCharController_Class*)this)
+                ->GetCharController_009306d0()
+                ->bhkCharacterController_SetFallTime(1.0f - afDelta * *fMagicCloudSlowdownRate.Float_00403e20());
 
             NiPoint3 start = reinterpret_cast<const NiPoint3&>(*v125());
 
@@ -2722,15 +2729,15 @@ void FUN_0081a320_class::MagicFogProjectile_Update(float afDelta)
                 NiPoint3 vCurrentPosition = reinterpret_cast<const NiPoint3&>(*v125());
 
                 v116()->NiAVObject_SetTranslate(reinterpret_cast<NiPoint3*>(&vCurrentPosition));
-                distanceTraveled = reinterpret_cast<NiPoint3&>(vCurrentPosition).SubtractIntoVector(reinterpret_cast<NiPoint3*>(&start)).FUN_00457990();
+                distanceTraveled = reinterpret_cast<NiPoint3&>(vCurrentPosition).SubtractIntoVector(reinterpret_cast<NiPoint3*>(&start)).Length_00457990();
 
                 m_8c += distanceTraveled;
 
-                if (m_8c > *DAT_011d1d00.Setting_Float_00403e20())
+                if (m_8c > *fMagicProjectileMaxDistance.Float_00403e20())
                     v49(1);
 
-                if ((double)(distanceTraveled / afDelta) < DAT_01020998)
-                    v193(reinterpret_cast<const NiPoint3&>(DAT_011f426c), 0, 0, 0);
+                if ((double)(distanceTraveled / afDelta) < kDouble_5)
+                    v193(reinterpret_cast<const NiPoint3&>(ZERO_011f426c), 0, 0, 0);
             }
         }
         break;
@@ -2749,55 +2756,55 @@ void FUN_0081a320_class::MagicFogProjectile_Update(float afDelta)
             if (m_cc)
                 m_cc->MagicLight_Update(afDelta);
 
-            if (m_bc.FUN_00ad8ce0())
+            if (m_bc.IsValid())
             {
 
-                float fSegmentTime = (float)(m_ac / DAT_01011590);
+                float fSegmentTime = (float)(m_ac / kDouble_2_01011590);
 
                 if (m_a8 > fSegmentTime)
-                    m_bc.FUN_00ad89e0(1.0f * (1.0f - ((m_a8 - fSegmentTime) / fSegmentTime)));
+                    m_bc.SetVolume(1.0f * (1.0f - ((m_a8 - fSegmentTime) / fSegmentTime)));
             }
 
-            if ((int)FUN_00406cc0(fPreviousTime / *DAT_011d17f4.Setting_Float_00403e20()) !=
-                (int)FUN_00406cc0(m_a8 / *DAT_011d17f4.Setting_Float_00403e20()))
+            if ((int)floor_00406cc0(fPreviousTime / *fMagicCloudFindTargetTime.Float_00403e20()) !=
+                (int)floor_00406cc0(m_a8 / *fMagicCloudFindTargetTime.Float_00403e20()))
             {
 
                 float ratio = (m_ac - m_a8) / m_ac;
 
-                if (DAT_01012060 < ratio)
+                if (_gModifierZero_01012060 < ratio)
                 {
 
-                    FUN_009185e0(FUN_00810fd0(FUN_008d6f30(reinterpret_cast<const NiPoint3&>(*v125()), this, 0, 0, ratio, 1.0f)))->MagicCaster_FindTargets();
+                    GetActorStateFlags_009185e0(GetArchetype(GetParentCell_008d6f30_2(reinterpret_cast<const NiPoint3&>(*v125()), this, 0, 0, ratio, 1.0f)))->MagicCaster_FindTargets();
                 }
             }
         }
     }
 }
-}  // namespace fnv_0081a320
+}  // namespace fnv_Update_0081a320
 
 struct SaveStream
 {
 
-    int __thiscall FUN_00825c00();
+    int __thiscall GetSection_00825c00();
 
     bool __thiscall TESSaveLoadGame_UseSaveGameBlocks();
 
-    unsigned char __thiscall FUN_008df040();
+    unsigned char __thiscall Version();
 
     void __thiscall TESSaveLoadGame_SaveGameDataOLD(const void*, int);
 
-    void* __thiscall FUN_004fd3e0();
+    void* __thiscall GetHitSound_004fd3e0();
 };
 
 struct SaveFlag
 {
 
-    unsigned char* __thiscall FUN_00408d60();
+    unsigned char* __thiscall Bool_00408d60();
 };
 
-extern SaveFlag DAT_011de4e8;
+extern SaveFlag bDebugSaveBuffer_011de4e8;
 
-extern unsigned char UNK_0101536c, UNK_010153a0, UNK_01015318, UNK_01085d58;
+extern unsigned char str_SaveGameEndingAtLineInFile, str_SaveGameForFormWithFlagsEndingAtLine, str_SAVELOADSaveGameBlockInFileOnLineIs, str_DFallout3PlatformsCommonCodeFallout;
 
 extern "C" void __cdecl ProgramFlow(const void*, ...);
 
@@ -2814,7 +2821,7 @@ extern "C" unsigned short __cdecl FilterByFlags(int, int, int, int, int);
 struct SaveHandle
 {
 
-    int __thiscall GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int __thiscall GetFormID_0084e3a0_2();
 };
 
 struct StateProcessor
@@ -2851,12 +2858,12 @@ struct FourInts
 
     int x0, x1, x2, x3;
 
-    void __thiscall FUN_006815c0();
+    void __thiscall GetItem_Class_006815c0();
 
-    void __thiscall FUN_00a6df40(void*);
+    void __thiscall FromRotation(void*);
 };
 
-struct FUN_008ce610_owner : PC7d
+struct TESForm_owner : PC7d
 {
 
     void __thiscall SaveProcess(int);
@@ -2867,11 +2874,11 @@ struct FUN_008ce610_owner : PC7d
 };
 
 // @fnv 0x008ce610
-// src: XBOX_PDB 0x008ce610
+// src: XBOX_DEBUG_PDB 0x008ce610
 // pdb: ArrowProjectile::SaveGame | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: aiFlags
 // pdb locals: ienchantmentID, ipoisonID, itempStartPosition, iblockSize, ishooterID, pblockSize, bsaveCollisionData, iblockHeader, quat, icollisionObjectCount, icollideeID, icollisionObjectIndex, pcol, bignoreWeaponBoneAndFadeNodes, itemp, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void FUN_008ce610_owner::ArrowProjectile_SaveGame(int aiFlags)
+void TESForm_owner::ArrowProjectile_SaveGame(int aiFlags)
 {
 
     SaveProcess(aiFlags);
@@ -2880,27 +2887,27 @@ void FUN_008ce610_owner::ArrowProjectile_SaveGame(int aiFlags)
 
     unsigned short* pLength = 0;
 
-    int start = reinterpret_cast<SaveStream*>(DAT_011de45c)->FUN_00825c00();
+    int start = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
 
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
 
-        start = reinterpret_cast<SaveStream*>(DAT_011de45c)->FUN_00825c00();
+        start = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
     }
 
-    if (reinterpret_cast<SaveStream*>(DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_UseSaveGameBlocks())
     {
 
         unsigned int magic = 0x424c4f4b;
 
-        reinterpret_cast<TESSaveLoadGameHelper*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&magic, 4);
+        reinterpret_cast<TESSaveLoadGameHelper*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&magic, 4);
 
-        pLength = reinterpret_cast<unsigned short*>(reinterpret_cast<SaveStream*>(DAT_011de45c)->FUN_00825c00());
+        pLength = reinterpret_cast<unsigned short*>(reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00());
 
-        reinterpret_cast<TESSaveLoadGameHelper*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&idB, 2);
+        reinterpret_cast<TESSaveLoadGameHelper*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&idB, 2);
     }
 
-    reinterpret_cast<TESSaveLoadGameHelper*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(reinterpret_cast<char*>(this) + 0x8c, 4);
+    reinterpret_cast<TESSaveLoadGameHelper*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(reinterpret_cast<char*>(this) + 0x8c, 4);
 
     TESForm_SaveGameDataOLD(reinterpret_cast<char*>(this) + 0x90, 4);
 
@@ -2917,21 +2924,21 @@ void FUN_008ce610_owner::ArrowProjectile_SaveGame(int aiFlags)
     unsigned int hasState = 0;
 
     if (*reinterpret_cast<SaveHandle**>(reinterpret_cast<char*>(this) + 0xa4))
-        hasState = (*reinterpret_cast<SaveHandle**>(reinterpret_cast<char*>(this) + 0xa4))->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        hasState = (*reinterpret_cast<SaveHandle**>(reinterpret_cast<char*>(this) + 0xa4))->GetFormID_0084e3a0_2();
 
     ForwardToSaveLoadGame(&hasState, 4);
 
     unsigned int idA = 0;
 
     if (*reinterpret_cast<SaveHandle**>(reinterpret_cast<char*>(this) + 0xa8))
-        idA = (*reinterpret_cast<SaveHandle**>(reinterpret_cast<char*>(this) + 0xa8))->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        idA = (*reinterpret_cast<SaveHandle**>(reinterpret_cast<char*>(this) + 0xa8))->GetFormID_0084e3a0_2();
 
     ForwardToSaveLoadGame(&idA, 4);
 
     unsigned int blockLength = 0;
 
     if (*reinterpret_cast<SaveHandle**>(reinterpret_cast<char*>(this) + 0xb0))
-        blockLength = (*reinterpret_cast<SaveHandle**>(reinterpret_cast<char*>(this) + 0xb0))->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        blockLength = (*reinterpret_cast<SaveHandle**>(reinterpret_cast<char*>(this) + 0xb0))->GetFormID_0084e3a0_2();
 
     ForwardToSaveLoadGame(&blockLength, 4);
 
@@ -2945,7 +2952,7 @@ void FUN_008ce610_owner::ArrowProjectile_SaveGame(int aiFlags)
     if (idC)
     {
 
-        reinterpret_cast<TESSaveLoadGameHelper*>(DAT_011de45c)
+        reinterpret_cast<TESSaveLoadGameHelper*>(g_TESSaveLoadGame_011de45c_2)
             ->TESSaveLoadGame_SaveGameDataOLD((*reinterpret_cast<MotionStateRecord**>(reinterpret_cast<char*>(this) + 0x88)), 4);
 
         TESForm_SaveGameDataOLD(&(*reinterpret_cast<MotionStateRecord**>(reinterpret_cast<char*>(this) + 0x88))->origin, 12);
@@ -2954,17 +2961,17 @@ void FUN_008ce610_owner::ArrowProjectile_SaveGame(int aiFlags)
 
         TESForm_SaveGameDataOLD(&(*reinterpret_cast<MotionStateRecord**>(reinterpret_cast<char*>(this) + 0x88))->velocity, 12);
 
-        if (DAT_011de45c->FUN_008df040() >= 0x50)
+        if (g_TESSaveLoadGame_011de45c_2->Version() >= 0x50)
         {
 
             FourInts transform;
 
-            transform.FUN_006815c0();
+            transform.GetItem_Class_006815c0();
 
-            transform.FUN_00a6df40(
+            transform.FromRotation(
                 &(*reinterpret_cast<MotionStateRecord**>(reinterpret_cast<char*>(this) + 0x88))->extended);
 
-            reinterpret_cast<TESSaveLoadGameHelper*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&transform, 16);
+            reinterpret_cast<TESSaveLoadGameHelper*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&transform, 16);
         }
 
         if ((*reinterpret_cast<MotionStateRecord**>(reinterpret_cast<char*>(this) + 0x88))->type == 1 ||
@@ -2976,7 +2983,7 @@ void FUN_008ce610_owner::ArrowProjectile_SaveGame(int aiFlags)
             if ((*reinterpret_cast<MotionStateRecord**>(reinterpret_cast<char*>(this) + 0x88))->handle)
                 handleID = reinterpret_cast<SaveHandle*>(
                                (*reinterpret_cast<MotionStateRecord**>(reinterpret_cast<char*>(this) + 0x88))->handle)
-                               ->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                               ->GetFormID_0084e3a0_2();
 
             ForwardToSaveLoadGame(&handleID, 4);
 
@@ -3023,25 +3030,25 @@ void FUN_008ce610_owner::ArrowProjectile_SaveGame(int aiFlags)
         }
     }
 
-    if (DAT_011de45c->FUN_008df040() >= 0x54)
+    if (g_TESSaveLoadGame_011de45c_2->Version() >= 0x54)
     {
 
         TESForm_SaveGameDataOLD(reinterpret_cast<char*>(this) + 0xc1, 1);
     }
 
-    if (DAT_011de45c->FUN_008df040() >= 0x55)
+    if (g_TESSaveLoadGame_011de45c_2->Version() >= 0x55)
     {
 
         TESForm_SaveGameDataOLD(reinterpret_cast<char*>(this) + 0xc2, 1);
     }
 
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
 
-        int info = reinterpret_cast<SaveStream*>(DAT_011de45c)->FUN_00825c00();
+        int info = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
 
         unsigned int* finished =
-            static_cast<unsigned int*>(reinterpret_cast<SaveStream*>(DAT_011de45c)->FUN_004fd3e0());
+            static_cast<unsigned int*>(reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetHitSound_004fd3e0());
 
         if (finished)
         {
@@ -3050,38 +3057,38 @@ void FUN_008ce610_owner::ArrowProjectile_SaveGame(int aiFlags)
 
             typedef int(__thiscall * LogFunction)(void*);
 
-            ProgramFlow(&UNK_010153a0, info - start, *finished,
+            ProgramFlow(&str_SaveGameForFormWithFlagsEndingAtLine, info - start, *finished,
 
                          reinterpret_cast<LogFunction>((*reinterpret_cast<void***>(manager))[76])(
                              reinterpret_cast<void*>(manager)),
 
-                         *reinterpret_cast<int*>(reinterpret_cast<char*>(finished) + 5), 0x8ea, &UNK_01085d58);
+                         *reinterpret_cast<int*>(reinterpret_cast<char*>(finished) + 5), 0x8ea, &str_DFallout3PlatformsCommonCodeFallout);
         }
         else
         {
 
-            ProgramFlow(&UNK_0101536c, info - start, 0x8ea, &UNK_01085d58);
+            ProgramFlow(&str_SaveGameEndingAtLineInFile, info - start, 0x8ea, &str_DFallout3PlatformsCommonCodeFallout);
         }
     }
 
-    if (reinterpret_cast<SaveStream*>(DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_UseSaveGameBlocks())
     {
 
-        int lengthFieldPointer = reinterpret_cast<SaveStream*>(DAT_011de45c)->FUN_00825c00();
+        int lengthFieldPointer = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
 
         unsigned short* info = pLength;
 
         if (static_cast<unsigned int>(lengthFieldPointer) > reinterpret_cast<unsigned int>(info) + 0xffffU)
         {
 
-            Warning_005b5e40(&UNK_01015318, &UNK_01085d58, 0x8ea);
+            Warning_005b5e40(&str_SAVELOADSaveGameBlockInFileOnLineIs, &str_DFallout3PlatformsCommonCodeFallout, 0x8ea);
         }
 
         *pLength = static_cast<unsigned short>(lengthFieldPointer - reinterpret_cast<int>(info));
     }
 }
 
-namespace fnv_008ceb50 {
+namespace fnv_LoadGame_008ceb50 {
 static const char underrunMessage[] =
     "SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X";
 static const char overrunMessage[] =
@@ -3091,7 +3098,7 @@ struct Matrix
     float a, b, c, d, e, f, g, h, i;
     Matrix();
 };
-extern Matrix DAT_011a9448;
+extern Matrix IDENTITY_011a9448_2;
 
 struct ExtraData
 {
@@ -3254,7 +3261,7 @@ struct Loaded
 };
 // Loads the block header, mode, refs, position and extra data (with optional rotation and name) from the loader, then warns on buffer overrun or underrun.
 // @fnv 0x008ceb50
-// src: XBOX_PDB 0x008ceb50
+// src: XBOX_DEBUG_PDB 0x008ceb50
 // pdb: ArrowProjectile::LoadGame | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: ienchantmentID, ipoisonID, istartBufferPosition, iblockSize, ishooterID, bsaveCollisionData, iblockHeader, pheader, pform, quat, rot, icollideeID, itemp, icollisionObjectCount, icollisionObjectIndex, pstring, clength, icurrentBufferPosition
@@ -3315,7 +3322,7 @@ void Loaded::ArrowProjectile_LoadGame(void* aiFlags, void* aiCurrentFlags)
         extra = new ExtraData;
         extra->name = 0;
         extra->ref = 0;
-        extra->matrix = DAT_011a9448;
+        extra->matrix = IDENTITY_011a9448_2;
         loaderState->read(&extra->kind, 4);
         read(&extra->x, 12);
         read(&extra->rx, 12);
@@ -3385,14 +3392,14 @@ void Loaded::ArrowProjectile_LoadGame(void* aiFlags, void* aiCurrentFlags)
         }
     }
 }
-}  // namespace fnv_008ceb50
+}  // namespace fnv_LoadGame_008ceb50
 
-namespace fnv_008cf440 {
+namespace fnv_FinishInitLoadGame {
 struct Mid;
 struct Node;
 struct FlagObj
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
 };
 struct Node
 {
@@ -3474,9 +3481,9 @@ struct Node
     virtual void slot74();
     virtual void slot75();
     virtual int slot76();
-    bool FUN_00440da0();
-    bool FUN_00440d80();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    bool GetDisabled_00440da0_2();
+    bool IsDeleted_00440d80_2();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct Mid
 {
@@ -3501,7 +3508,7 @@ unsigned short __cdecl GetCollisionObjectCountInSceneGraph(void*, int, int, int)
 FlagObj* __cdecl GetCollisionObjectByIndexInSceneGraph(void*, int, int, int, int);
 void* __cdecl BSUtilities_GetObjectByName(void*, int);
 int __cdecl Warning_005b5e40(const char*, ...);
-extern char DAT_01085d9c[];
+extern char str_AICollisionObjectCountHasChangedOn[];
 struct Cls
 {
     void* TESObjectREFR_Get3D();
@@ -3607,14 +3614,14 @@ struct Cls
     unsigned char uc2;
     unsigned char uc3;
     int fc4;
-    void FUN_0046a010(int);
+    void SetLoaded_0046a010(int);
     void ArrowProjectile_InitHavok(int, float);
     void UpdateFlags(int, int);
     void ArrowProjectile_FinishInitLoadGame(int, int);
 };
 
 // @fnv 0x008cf440
-// src: XBOX_PDB 0x008cf440
+// src: XBOX_DEBUG_PDB 0x008cf440
 // pdb: ArrowProjectile::FinishInitLoadGame | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: aiFlags, aiOldFlags
 // pdb locals: pobj3D, icollisionObjectCount, icollisionObjectIndex, bignoreWeaponBoneAndFadeNodes, icollisionObjectCount2, pcol, pstring
@@ -3627,11 +3634,11 @@ void Cls::ArrowProjectile_FinishInitLoadGame(int aiFlags, int aiOldFlags)
     int hi5;
     int lo_;
     bool _flag;
-    FUN_0046a010(0);
+    SetLoaded_0046a010(0);
     saved = TESObjectREFR_Get3D();
     if (!TESObjectREFR_Get3D())
     {
-        if (f88 != 0 && f88->f28 != 0 && f88->f28->FUN_00440da0() && f88->f28->FUN_00440d80())
+        if (f88 != 0 && f88->f28 != 0 && f88->f28->GetDisabled_00440da0_2() && f88->f28->IsDeleted_00440d80_2())
         {
             slot49(1);
             f88->f2c = 0;
@@ -3645,7 +3652,7 @@ void Cls::ArrowProjectile_FinishInitLoadGame(int aiFlags, int aiOldFlags)
     UpdateFlags(aiFlags, aiOldFlags);
     if (f88 != 0 && (f88->f00 == 1 || f88->f00 == 0))
     {
-        if ((int)DAT_011de45c->FUN_008df040() >= 0x20)
+        if ((int)g_TESSaveLoadGame_011de45c_2->Version() >= 0x20)
         {
             _flag = f88->f00 == 0;
             lo_ = f88->f2c;
@@ -3656,19 +3663,19 @@ void Cls::ArrowProjectile_FinishInitLoadGame(int aiFlags, int aiOldFlags)
                 wordres = GetCollisionObjectCountInSceneGraph(f88->f28->TESObjectREFR_Get3D(), _flag, _flag, 1);
                 if (hi5 != (int)wordres)
                 {
-                    Warning_005b5e40(DAT_01085d9c, f88->f28->slot76(), f88->f28->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                    Warning_005b5e40(str_AICollisionObjectCountHasChangedOn, f88->f28->slot76(), f88->f28->GetFormID_0084e3a0_2());
                 }
                 else if (lo_ != -1)
                 {
                     result = (int)GetCollisionObjectByIndexInSceneGraph(f88->f28->TESObjectREFR_Get3D(), lo_, _flag, _flag, 1);
                     if (result != 0)
                     {
-                        f88->f2c = ((FlagObj*)result)->FUN_0044ddc0();
+                        f88->f2c = ((FlagObj*)result)->GetFlags_0044ddc0_2();
                     }
                 }
             }
         }
-        if ((int)DAT_011de45c->FUN_008df040() < 0x20)
+        if ((int)g_TESSaveLoadGame_011de45c_2->Version() < 0x20)
         {
             saved2c5 = f88->f2c;
             if (f88->f28 != 0)
@@ -3686,49 +3693,49 @@ void Cls::ArrowProjectile_FinishInitLoadGame(int aiFlags, int aiOldFlags)
             f88->f00 = 3;
         }
     }
-    ((Mgr85*)DAT_011de45c)->AddActorToList((int*)this);
+    ((Mgr85*)g_TESSaveLoadGame_011de45c_2)->AddActorToList((int*)this);
 }
-}  // namespace fnv_008cf440
+}  // namespace fnv_FinishInitLoadGame
 
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 
-struct SpinLock_931710
+struct BSSpinLock_SpinLock
 {
     void Lock(const char*);
     void Unlock();
 };
-extern SpinLock_931710 DAT_011f11a0;
+extern BSSpinLock_SpinLock resetLock_011f11a0;
 
-struct Self_931710 : Self
+struct MovetoHigh_Class : Self
 {
     bool MobileObject_MoveToLowProcess();
 };
 
 // @fnv 0x00931710
-// src: COMMUNITY 0x00931710
+// src: XBOX_RETAIL_PDB 0x00931710
 // pdb: MobileObject::MovetoHigh | MobileObject.obj | retail, vtable slot, high
 // pdb locals: pNewProcess, aeCurrentList
-bool Self_931710::MobileObject_MoveToLowProcess()
+bool MovetoHigh_Class::MobileObject_MoveToLowProcess()
 {
-    int level = this->m68->FUN_0045cd60();
-    DAT_011f11a0.Lock(0);
-    DAT_011e0e80.ProcessLists_RemoveReference(reinterpret_cast<MobileObject*>(this), level);
-    Obj* newProc2 = new FUN_008d7510();
+    int level = this->m68->GetNext_0045cd60();
+    resetLock_011f11a0.Lock(0);
+    g_processLists_011e0e80_2.ProcessLists_RemoveReference(reinterpret_cast<MobileObject*>(this), level);
+    Obj* newProc2 = new HighProcess_View();
     newProc2->v1(this->m68);
     delete this->m68;
     this->m68 = newProc2;
-    DAT_011e0e80.ProcessLists_AddReference(reinterpret_cast<MobileObject*>(this), 0, false, false, false);
-    DAT_011f11a0.Unlock();
+    g_processLists_011e0e80_2.ProcessLists_AddReference(reinterpret_cast<MobileObject*>(this), 0, false, false, false);
+    resetLock_011f11a0.Unlock();
     this->s127(0);
     this->m68->v18();
     return true;
 }
 
-namespace fnv_00935820 {
-extern const double DAT_0101db88;
-extern const float DAT_0101e704;
-extern const float DAT_0101e340;
+namespace fnv_IsAtPoint {
+extern const double kDouble_30;
+extern const float kFloat_128_0101e704;
+extern const float kFloat_32_0101e340;
 
 extern "C" int LengthCheck_004b5470(NiPoint3* point, float value);
 
@@ -3738,6 +3745,7 @@ struct ProjectileImpactCandidate : ProjectileImpact
 };
 
 // @fnv 0x00935820
+// src: XBOX_RETAIL_PDB 0x00935820
 // pdb: MobileObject::IsAtPoint | MobileObject.obj | retail, vtable slot, high
 // pdb params: aPoint, afRadius, abExpandRadius, abAlwaysTestHeight
 // pdb locals: diff, loc, fmax, fmin, fheight, freach
@@ -3752,27 +3760,27 @@ bool ProjectileImpactCandidate::IsPointWithinImpactRange(const NiPoint3& point, 
         NiPoint3 origin = reinterpret_cast<const NiPoint3&>(this->position());
         NiPoint3 result = reinterpret_cast<NiPoint3&>(origin) - point;
 
-        upper = DAT_0101e704;
-        lower = origin.z - DAT_0101db88;
-        upperBase = origin.z + upper + DAT_0101db88;
+        upper = kFloat_128_0101e704;
+        lower = origin.z - kDouble_30;
+        upperBase = origin.z + upper + kDouble_30;
         if (point.z > lower && point.z < upperBase)
         {
             result.z = 0.0f;
         }
         if (abExpandRadius)
         {
-            float adjustment = DAT_0101e340;
+            float adjustment = kFloat_32_0101e340;
             afRadius += adjustment;
         }
         return LengthCheck_004b5470(&result, afRadius) <= 0;
     }
 }
-}  // namespace fnv_00935820
+}  // namespace fnv_IsAtPoint
 
 struct SaveState
 {
     bool TESSaveLoadGame_UseSaveGameBlocks();
-    unsigned char FUN_008df040();
+    unsigned char Version();
     struct ValueReferencePair* GetHitSound();
 };
 
@@ -3786,7 +3794,7 @@ struct SaveSetting
 {
     bool* Bool();
 };
-extern SaveSetting g_011de4e8;
+extern SaveSetting bDebugSaveBuffer;
 struct SaveForm
 {
     virtual void v0();
@@ -3915,7 +3923,7 @@ struct ArrowSave
 };
 // Computes the serialized save size of an ArrowSave, adding field sizes conditionally on save version and projectile type, and logs the result.
 // @fnv 0x008ce3b0
-// src: XBOX_PDB 0x008ce3b0
+// src: XBOX_DEBUG_PDB 0x008ce3b0
 // pdb: ArrowProjectile::GetSaveSize | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: aiFlags
 // pdb locals: isize, itempStartSize, bsaveCollisionData, pheader, pform
@@ -3949,7 +3957,7 @@ unsigned short ArrowSave::ArrowProjectile_GetSaveSize(unsigned aiFlags)
         size7 += 12;
         size7 += 12;
         size7 += 12;
-        if (((SaveState*)g_TESSaveLoadGame)->FUN_008df040() >= 80)
+        if (((SaveState*)g_TESSaveLoadGame)->Version() >= 80)
             size7 += 16;
         if (data->type == 1 || data->type == 0)
         {
@@ -3958,11 +3966,11 @@ unsigned short ArrowSave::ArrowProjectile_GetSaveSize(unsigned aiFlags)
             size7 += 2;
         }
     }
-    if (((SaveState*)g_TESSaveLoadGame)->FUN_008df040() >= 84)
+    if (((SaveState*)g_TESSaveLoadGame)->Version() >= 84)
         size7 += 1;
-    if (((SaveState*)g_TESSaveLoadGame)->FUN_008df040() >= 85)
+    if (((SaveState*)g_TESSaveLoadGame)->Version() >= 85)
         size7 += 1;
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
         ValueReferencePair* entry = ((SaveState*)g_TESSaveLoadGame)->GetHitSound();
         if (entry)
@@ -3981,11 +3989,11 @@ unsigned short ArrowSave::ArrowProjectile_GetSaveSize(unsigned aiFlags)
     return size7;
 }
 
-extern const double DAT_0101de30;
-extern NiPoint3 DAT_011a9478;
-extern FloatSetting originalRuntimeFloatSetting1137;
-extern FloatSetting originalRuntimeFloatSetting1138;
-extern FloatSetting originalRuntimeFloatSetting1139;
+extern const double kDouble_0p75;
+extern NiPoint3 xg_11a9478_011a9478;
+extern FloatSetting fMagicAreaScale;
+extern FloatSetting fMagicAreaScaleMax;
+extern FloatSetting fMagicAreaScaleMin;
 
 
 struct CustomFlags
@@ -4000,7 +4008,7 @@ struct CustomFlags
 
 struct Sub410
 {
-    int FUN_00621270(int);
+    int GetFlags(int);
 };
 
 struct ProjectileNodeStandin
@@ -4280,12 +4288,13 @@ struct NodeEffect
 // Preserve the by-value three-float ABI independently of NiPoint3 copy construction.
 void EmitProjectileAreaEffect();
 // NiMatrix3::operator*(const NiPoint3&) const (0x004b4500) seen through this unit's NiPoint3.
-struct FUN_004b4500_Vec3View : public NiMatrix3
+struct Transform_Vec3View : public NiMatrix3
 {
     NiPoint3 operator*(const NiPoint3& point) const;
 };
 
 // @fnv 0x00810aa0
+// src: XBOX_RETAIL_PDB 0x00810aa0
 // pdb: MagicBallProjectile::Collide | MagicBallProjectile.obj | retail, vtable slot, high
 // pdb params: aContactPoint, apTargetBody, apCollidee, abFizzle
 // pdb locals: ptopav, pact, pmanager, po, pav, pareaParticles, filter, pseqArea, isoundFileID, soundHand, loc
@@ -4295,14 +4304,14 @@ void ContinuousBeamProjectile::ApplyAreaEffect(NiPoint3 point, unsigned int vari
     if (pActor2 && pActor2->GetGhost())
         return;
 
-    m_kImpactTransform.m_Rotate.m_pEntry[2][1] = (float)((double)this->CombatController_GetCombatState()->GetArea() * *originalRuntimeFloatSetting1137.Setting_Float_00403e20());
-    if (m_kImpactTransform.m_Rotate.m_pEntry[2][1] > *originalRuntimeFloatSetting1138.Setting_Float_00403e20())
+    m_kImpactTransform.m_Rotate.m_pEntry[2][1] = (float)((double)this->CombatController_GetCombatState()->GetArea() * *fMagicAreaScale.Float_00403e20());
+    if (m_kImpactTransform.m_Rotate.m_pEntry[2][1] > *fMagicAreaScaleMax.Float_00403e20())
     {
-        m_kImpactTransform.m_Rotate.m_pEntry[2][1] = *originalRuntimeFloatSetting1138.Setting_Float_00403e20();
+        m_kImpactTransform.m_Rotate.m_pEntry[2][1] = *fMagicAreaScaleMax.Float_00403e20();
     }
-    else if (m_kImpactTransform.m_Rotate.m_pEntry[2][1] < *originalRuntimeFloatSetting1139.Setting_Float_00403e20())
+    else if (m_kImpactTransform.m_Rotate.m_pEntry[2][1] < *fMagicAreaScaleMin.Float_00403e20())
     {
-        m_kImpactTransform.m_Rotate.m_pEntry[2][1] = *originalRuntimeFloatSetting1139.Setting_Float_00403e20();
+        m_kImpactTransform.m_Rotate.m_pEntry[2][1] = *fMagicAreaScaleMin.Float_00403e20();
     }
 
     this->TESObjectREFR_SetLocationOnReference(&point);
@@ -4312,7 +4321,7 @@ void ContinuousBeamProjectile::ApplyAreaEffect(NiPoint3 point, unsigned int vari
     {
         reinterpret_cast<void (__thiscall*)(ContinuousBeamProjectile*, NiPoint3, NiPoint3, unsigned int)>(&EmitProjectileAreaEffect)(
             this, point, reinterpret_cast<const NiPoint3&>(
-                (const FUN_004b4500_Vec3View&)pNode2->NiAVObject_GetWorldRotate().m_Rotate * reinterpret_cast<const NiPoint3&>(DAT_011a9478)), variant);
+                (const Transform_Vec3View&)pNode2->NiAVObject_GetWorldRotate().m_Rotate * reinterpret_cast<const NiPoint3&>(xg_11a9478_011a9478)), variant);
     }
 
     if (pNode2 && !abFizzle)
@@ -4325,42 +4334,42 @@ void ContinuousBeamProjectile::ApplyAreaEffect(NiPoint3 point, unsigned int vari
         }
     }
 
-    if (reinterpret_cast<Sound&>(m_kImpactTransform.m_Rotate.m_pEntry[2][2]).FUN_00ad8ce0())
-        reinterpret_cast<Sound&>(m_kImpactTransform.m_Rotate.m_pEntry[2][2]).FUN_00ad88f0();
+    if (reinterpret_cast<Sound&>(m_kImpactTransform.m_Rotate.m_pEntry[2][2]).IsValid())
+        reinterpret_cast<Sound&>(m_kImpactTransform.m_Rotate.m_pEntry[2][2]).Stop();
 
-    if (this->FUN_009306d0() && !abFizzle)
+    if (this->GetCharController_009306d0() && !abFizzle)
     {
-        if (this->FUN_009306d0()->sub410.FUN_00621270(0x8000))
+        if (this->GetCharController_009306d0()->sub410.GetFlags(0x8000))
         {
             reinterpret_cast<void (__thiscall*)(ContinuousBeamProjectile*)>((*reinterpret_cast<void***>(this))[196])(this);
         }
-        CustomFlags aFlags3 = this->FUN_009306d0()->bhkCharacterController_GetCollisionFilter();
+        CustomFlags aFlags3 = this->GetCharController_009306d0()->bhkCharacterController_GetCollisionFilter();
         aFlags3.SetFlag4000(true);
-        this->FUN_009306d0()->bhkCharacterController_SetCollisionFilter(aFlags3.value);
+        this->GetCharController_009306d0()->bhkCharacterController_SetCollisionFilter(aFlags3.value);
     }
 
     reinterpret_cast<int&>(m_kImpactTransform.m_Rotate.m_pEntry[2][0]) = 2;
     if (!abFizzle)
     {
-        this->FUN_009185e0()->MagicCaster_FindTargets(this->GetArchetype(), this->FUN_008d6f30(),
+        this->GetActorStateFlags_009185e0()->MagicCaster_FindTargets(this->GetArchetype(), this->GetParentCell_008d6f30_2(),
                                                 *(ImpactPoint*)static_cast<const TESObjectREFR*>(this)->GetPos(), this, (int)apCollidee, 0, 1.0f, 1.0f);
     }
 
     NiAVObject* pRoot4 = this->GetNiNode();
     NiTimeController* pCtrl5 = pRoot4 ? pRoot4->GetControllers() : 0;
-    NiControllerManager* pManagerTmp = (NiControllerManager*)NiObject_DynamicCast(&DAT_011f36ac, pCtrl5);
+    NiControllerManager* pManagerTmp = (NiControllerManager*)NiObject_DynamicCast(&controllerType_011f36ac, pCtrl5);
     if (pManagerTmp)
     {
         NiControllerSequence* aPSeq5 = (NiControllerSequence*)pManagerTmp->NiControllerManager_GetSequenceByName(NiFixedString("SpecialIdle_AreaEffect"));
         if (aPSeq5)
         {
-            pManagerTmp->FUN_0048fef0(0.0f);
-            pManagerTmp->FUN_0047aab0((NiControllerSequence*)aPSeq5, 0, 0, 1.0f, 0.0f, 0);
-            pManagerTmp->FUN_0047aa40(true);
-            aPSeq5->PathingLOSGridMap_SetSightRadius(-DAT_0107a510);
+            pManagerTmp->DeactivateAll(0.0f);
+            pManagerTmp->ActivateSequence((NiControllerSequence*)aPSeq5, 0, 0, 1.0f, 0.0f, 0);
+            pManagerTmp->SetActive(true);
+            aPSeq5->PathingLOSGridMap_SetSightRadius(-xg_107a510);
             if (reinterpret_cast<NodeEffect*&>(m_kImpactTransform.m_Translate.z))
             {
-                reinterpret_cast<NodeEffect*&>(m_kImpactTransform.m_Translate.z)->MagicLight_Fade(false, (float)(aPSeq5->GetEndKeyTime_00508100() * DAT_0101de30));
+                reinterpret_cast<NodeEffect*&>(m_kImpactTransform.m_Translate.z)->MagicLight_Fade(false, (float)(aPSeq5->GetEndTime() * kDouble_0p75));
             }
         }
     }
@@ -4368,15 +4377,15 @@ void ContinuousBeamProjectile::ApplyAreaEffect(NiPoint3 point, unsigned int vari
     if (this->GetAVEffect()->GetAreaSound() && !abFizzle)
     {
         unsigned int soundID3 = this->GetAVEffect()->GetAreaSound()->GetFormID();
-        ImpactHandle handleA = BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(soundID3, 0x102);
+        ImpactHandle handleA = BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID(soundID3, 0x102);
         NiPoint3 aEPos = *static_cast<const TESObjectREFR*>(this)->GetPos();
-        handleA.FUN_00ad8b60(aEPos.x, aEPos.y, aEPos.z);
-        handleA.FUN_00ad8830(false);
+        handleA.SetPosition(aEPos.x, aEPos.y, aEPos.z);
+        handleA.Play(false);
     }
 }
 
 struct NiRTTI;
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI controllerType_011f36ac;
 struct Val
 {
     float LipSynchAnim_GetPuppetValue(int);
@@ -4386,7 +4395,7 @@ struct Sub;
 struct MyCtrl
 {
     Sub* NiControllerManager_GetSequenceByName(void*);
-    void FUN_0047b220(Sub*, float);
+    void StopSequence_0047b220(Sub*, float);
 };
 struct AVNode : public NiAVObject
 {
@@ -4988,7 +4997,7 @@ struct Proc
     virtual void v467(int);
     virtual unsigned int v468();
 };
-unsigned int __fastcall FUN_00825c00(void* self);
+unsigned int __fastcall GetSection_00825c00(void* self);
 void* __cdecl FixedStrings_QTalking();
 void __cdecl SetSequenceProgress(float, MyCtrl*, Sub*);
 
@@ -5023,13 +5032,13 @@ struct Host
     int fld26;
     AVObj* m6c;
     bool MobileObject_IsTalkingActivator();
-    Proc* FUN_008d8520();
+    Proc* BSShaderNoLightingProperty_GetBaseTexture();
     void MobileObject_UpdateAnimation(int);
 };
 
 // If active, finds the controller and sequence for the global time, advances the sequence by the elapsed time, and updates the node.
 // @fnv 0x00936b20
-// src: XBOX_PDB 0x00936b20
+// src: XBOX_RETAIL_PDB 0x00936b20
 // pdb: MobileObject::UpdateAnimation | MobileObject.obj | retail, upstream name already matches, high
 // pdb params: afDelta
 // pdb locals: pref, pmanager, updateData, pseq, iframe, flipPercent
@@ -5040,27 +5049,27 @@ void Host::MobileObject_UpdateAnimation(int afDelta)
         AVObj* pSceneObject = m6c;
         if (pSceneObject->v116())
         {
-            MyCtrl* pkCtrl = pSceneObject->v116()->NiObjectNET_GetController(&DAT_011f36ac);
+            MyCtrl* pkCtrl = pSceneObject->v116()->NiObjectNET_GetController(&controllerType_011f36ac);
             if (pkCtrl)
             {
                 Sub* pkSeq = pkCtrl->NiControllerManager_GetSequenceByName(FixedStrings_QTalking());
                 if (pkSeq)
                 {
                     unsigned int uiDiff = 0;
-                    if (FUN_00825c00(&g_timeGlobal) > FUN_008d8520()->v468())
-                        uiDiff = (FUN_00825c00(&g_timeGlobal) - FUN_008d8520()->v468()) / 33;
-                    if (FUN_008d8520()->v466())
+                    if (GetSection_00825c00(&g_timeGlobal) > BSShaderNoLightingProperty_GetBaseTexture()->v468())
+                        uiDiff = (GetSection_00825c00(&g_timeGlobal) - BSShaderNoLightingProperty_GetBaseTexture()->v468()) / 33;
+                    if (BSShaderNoLightingProperty_GetBaseTexture()->v466())
                     {
-                        float fWeight = FUN_008d8520()->v466()->LipSynchAnim_GetPuppetValue(uiDiff);
+                        float fWeight = BSShaderNoLightingProperty_GetBaseTexture()->v466()->LipSynchAnim_GetPuppetValue(uiDiff);
                         if (fWeight < (double)0.01f)
                             fWeight = 0.01f;
                         SetSequenceProgress(fWeight, pkCtrl, pkSeq);
-                        if (uiDiff > FUN_008d8520()->v466()->Modelloader_GetReferencedThis())
+                        if (uiDiff > BSShaderNoLightingProperty_GetBaseTexture()->v466()->Modelloader_GetReferencedThis())
                         {
                             SetSequenceProgress(0.0f, pkCtrl, pkSeq);
-                            pkCtrl->FUN_0047b220(pkSeq, 0.0f);
-                            FUN_008d8520()->v465(0);
-                            FUN_008d8520()->v467(0);
+                            pkCtrl->StopSequence_0047b220(pkSeq, 0.0f);
+                            BSShaderNoLightingProperty_GetBaseTexture()->v465(0);
+                            BSShaderNoLightingProperty_GetBaseTexture()->v467(0);
                         }
                         else
                         {
@@ -5070,30 +5079,30 @@ void Host::MobileObject_UpdateAnimation(int afDelta)
                 }
             }
             m6c->v120();
-            NiUpdateData uData((float)((double)FUN_00825c00(&g_timeGlobal) / 1000.0), true, false);
+            NiUpdateData uData((float)((double)GetSection_00825c00(&g_timeGlobal) / 1000.0), true, false);
             pSceneObject->v116()->Update(uData);
         }
     }
 }
 
-unsigned int FUN_004873d0(BaseForm* pkForm);
+unsigned int GetFormHealth(BaseForm* pkForm);
 
 
 // @fnv 0x005722c0
-// src: XBOX_PDB 0x005722c0
+// src: XBOX_RETAIL_PDB 0x005722c0
 // pdb: TESObjectREFR::IsDead | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: bNotEssential
 // pdb locals: bretval, fhealth
 bool Actor::TESObjectREFR_IsDead(int bNotEssential)
 {
     bool bResult = false;
-    if (IsActor() && GetHavokWorldObjectCountInSceneGraph_0084e3a0() != 7)
+    if (IsActor() && GetFormID_0084e3a0_2() != 7)
     {
-        float fValue = FUN_004873d0(BGSSaveFormBuffer_GetForm());
+        float fValue = GetFormHealth(BGSSaveFormBuffer_GetForm());
         if (fValue <= 0.0)
             bResult = true;
     }
-    else if (FUN_00477ba0())
+    else if (IsDisabled_00477ba0())
     {
         bResult = true;
     }
@@ -5102,12 +5111,12 @@ bool Actor::TESObjectREFR_IsDead(int bNotEssential)
 
 #include <xmmintrin.h>
 // Destruction of the reference and its transient physics/actor state.
-extern int DAT_01085954, DAT_01085948;
-extern int DAT_011dfc98;
+extern int ArrowProjectile_vtable_01085954, ArrowProjectile_vtable;
+extern int g_iArrowProjectileCount;
 struct __declspec(align(16)) CleanupVector
 {
     __m128 components;
-    void FUN_006815c0();
+    void GetItem_Class_006815c0();
 };
 struct CleanupWorld
 {
@@ -5674,7 +5683,7 @@ struct CleanupActor
     virtual void v62();
     virtual void v63();
     virtual bool IsActor();
-    CleanupProcess* FUN_008d8520();
+    CleanupProcess* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct CleanupData
 {
@@ -5683,17 +5692,17 @@ struct CleanupData
     CleanupActor* actor;
     void* worldHandle;
 };
-struct FUN_0092ec40
+struct MobileObject_Class
 {
     virtual void Primary();
     int unk04, unk08, unk0c, unk10, unk14;
-    ~FUN_0092ec40();
+    ~MobileObject_Class();
 };
 struct CleanupSecondary
 {
     virtual void Secondary();
 };
-struct CleanupReference : FUN_0092ec40, CleanupSecondary
+struct CleanupReference : MobileObject_Class, CleanupSecondary
 {
     int unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
@@ -5708,34 +5717,35 @@ struct CleanupReference : FUN_0092ec40, CleanupSecondary
 };
 struct CleanupList
 {
-    void RemoveMatchingItem(FUN_0092ec40* const&);
+    void RemoveMatchingItem(MobileObject_Class* const&);
 };
 // Declarations missing from the shared queue; inherit its layout without copying it.
 struct ActorDeletionQueueUnitMethods : ActorDeletionQueue_magicballprojectile
 {
     CleanupList* GetOffset70Ptr();
-    void FUN_0096e870(void*);
-    void FUN_008d0600(int, int);
+    void AddActorToTempChangeList(void*);
+    void TESForm_ScalarDeletingDestructor(int, int);
 };
 struct CleanupHandler
 {
     bool TESDataHandler_GetClearingData();
 };
-extern CleanupHandler* DAT_011c3f2c;
-void hkVector4_ProcessEntries_0062ab60(CleanupVector&, void*);
-struct FUN_008cac60 : CleanupReference
+extern CleanupHandler* g_dataHandler_011c3f2c_2;
+void RemoveArrowTarget(CleanupVector&, void*);
+struct ArrowProjectile : CleanupReference
 {
-    virtual ~FUN_008cac60();
+    virtual ~ArrowProjectile();
 };
 
 // @fnv 0x008cac60
-FUN_008cac60::~FUN_008cac60()
+// src: GUESS 0x008cac60 (confidence: medium)
+ArrowProjectile::~ArrowProjectile()
 {
-    --DAT_011dfc98;
-    CleanupList* pCleanupList = static_cast<ActorDeletionQueueUnitMethods*>(&DAT_011e0e80)->GetOffset70Ptr();
+    --g_iArrowProjectileCount;
+    CleanupList* pCleanupList = static_cast<ActorDeletionQueueUnitMethods*>(&g_processLists_011e0e80_2)->GetOffset70Ptr();
     if (pCleanupList)
     {
-        FUN_0092ec40* reference = this;
+        MobileObject_Class* reference = this;
         pCleanupList->RemoveMatchingItem(reference);
     }
     void* scene = TESObjectREFR_Get3D();
@@ -5746,30 +5756,30 @@ FUN_008cac60::~FUN_008cac60()
         if (world)
         {
             CleanupVector audioVector;
-            audioVector.FUN_006815c0();
+            audioVector.GetItem_Class_006815c0();
             world->GetAudioPosition(audioVector);
-            hkVector4_ProcessEntries_0062ab60(audioVector, data->worldHandle);
+            RemoveArrowTarget(audioVector, data->worldHandle);
         }
     }
     if (!detached && data && data->kind == 0 && data->actor && data->actor->IsActor())
     {
         CleanupActor* actor = data->actor;
-        if (actor && actor->FUN_008d8520())
+        if (actor && actor->BSShaderNoLightingProperty_GetBaseTexture())
         {
-            CleanupProcess* process = actor->FUN_008d8520();
+            CleanupProcess* process = actor->BSShaderNoLightingProperty_GetBaseTexture();
             process->RemoveReference(this);
         }
     }
     delete data;
     TESObjectREFR_Set3D(0, true);
-    if (!DAT_011c3f2c->TESDataHandler_GetClearingData())
+    if (!g_dataHandler_011c3f2c_2->TESDataHandler_GetClearingData())
         MobileObject_CleanUpOtherMobileObjects(false);
 }
 
-namespace fnv_008112c0 {
+namespace fnv_InitLoadGame {
 struct EffB
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
 };
 struct EffA
 {
@@ -5781,9 +5791,9 @@ struct Handle
     int h00;
     int h04;
     int h08;
-    unsigned char FUN_00ad8ce0();
-    void FUN_00ad8d10();
-    void FUN_00418900(int);
+    unsigned char IsValid();
+    void Release();
+    void FUN_copy(int);
 };
 struct V116
 {
@@ -5805,7 +5815,7 @@ struct C0Obj
 };
 struct Ret8d
 {
-    void FUN_00548230();
+    void TESObjectCELL_AddReference();
 };
 struct Obj30
 {
@@ -5826,14 +5836,14 @@ struct Obj1c
 };
 struct Obj24
 {
-    float GetEndKeyTime_00508100();
+    float GetEndTime();
 };
-void FUN_00401460(void*, void*, int);
+void __memcpy_00401460(void*, void*, int);
 void* NiObject_DynamicCast(void*, int);
-extern int DAT_011f36ac;
-extern double DAT_0101de30;
+extern int controllerType_011f36ac;
+extern double kDouble_0p75;
 
-struct Cls8112c0
+struct MagicBallProjectile_View
 {
     virtual void virt_000();
     virtual void virt_001();
@@ -6000,36 +6010,36 @@ struct Cls8112c0
     C0Obj* m_c0;
     void ResolveMagicReferences(int, int);
     void ResetProjectileIdleAnimation();
-    Ret8d* FUN_008d6f30(Cls8112c0*, int);
+    Ret8d* GetParentCell_008d6f30_2(MagicBallProjectile_View*, int);
     EffA* GetAVEffect();
     Obj30 PlaySoundByFormID(int, int, int, int);
     void MagicBallProjectile_InitLoadGame(int, int);
 };
 
-// Calls FUN_0081ea40 and FUN_0080fcf0, updates m_b4 from an Obj30 result, and may allocate C0Obj using the named SpecialIdle_AreaEffect entry.
+// Calls InitLoadGame and Init3D, updates m_b4 from an Obj30 result, and may allocate C0Obj using the named SpecialIdle_AreaEffect entry.
 // @fnv 0x008112c0
-// src: XBOX_PDB 0x008112c0
+// src: XBOX_RETAIL_PDB 0x008112c0
 // pdb: MagicBallProjectile::InitLoadGame | MagicBallProjectile.obj | retail, upstream name already matches, high
 // pdb params: aiFlags, aiOldFlags
 // pdb locals: ffadeTimer, isoundFileID, ptopav, pmanager, po, pseqArea
-void Cls8112c0::MagicBallProjectile_InitLoadGame(int aiFlags, int aiOldFlags)
+void MagicBallProjectile_View::MagicBallProjectile_InitLoadGame(int aiFlags, int aiOldFlags)
 {
     float f10;
     ResolveMagicReferences(aiFlags, aiOldFlags);
     ResetProjectileIdleAnimation();
-    FUN_008d6f30(this, 0)->FUN_00548230();
+    GetParentCell_008d6f30_2(this, 0)->TESObjectCELL_AddReference();
     if (m_ac != 2)
     {
         if (GetAVEffect()->BGSProjectile_GetExplosion())
         {
             int v14;
-            v14 = GetAVEffect()->BGSProjectile_GetExplosion()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            if (m_b4.FUN_00ad8ce0())
+            v14 = GetAVEffect()->BGSProjectile_GetExplosion()->GetFormID_0084e3a0_2();
+            if (m_b4.IsValid())
             {
-                m_b4.FUN_00ad8d10();
+                m_b4.Release();
             }
             {
-                m_b4.FUN_00418900((int)&PlaySoundByFormID(v14, 1, 0x40000102, 1));
+                m_b4.FUN_copy((int)&PlaySoundByFormID(v14, 1, 0x40000102, 1));
             }
         }
     }
@@ -6037,13 +6047,13 @@ void Cls8112c0::MagicBallProjectile_InitLoadGame(int aiFlags, int aiOldFlags)
     {
         virt_116()->NiAVObject_SetScale(m_b0);
     }
-    FUN_00401460(&f10, &m_c0, 4);
+    __memcpy_00401460(&f10, &m_c0, 4);
     m_c0 = 0;
     if (virt_116())
     {
         if (GetAVEffect()->EffectSetting_GetLight())
         {
-            m_c0 = new C0Obj(GetAVEffect()->EffectSetting_GetLight()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), virt_116());
+            m_c0 = new C0Obj(GetAVEffect()->EffectSetting_GetLight()->GetFormID_0084e3a0_2(), virt_116());
             if (m_ac == 2 && m_c0 != 0)
             {
                 V116* v20;
@@ -6052,13 +6062,13 @@ void Cls8112c0::MagicBallProjectile_InitLoadGame(int aiFlags, int aiOldFlags)
                 int result;
                 v20 = virt_116();
                 t18 = v20 ? v20->NiObjectNET_GetControllers() : 0;
-                foundEffect = (Obj1c*)NiObject_DynamicCast(&DAT_011f36ac, t18);
+                foundEffect = (Obj1c*)NiObject_DynamicCast(&controllerType_011f36ac, t18);
                 if (foundEffect)
                 {
                     result = foundEffect->NiControllerManager_GetSequenceByName(&StrObj("SpecialIdle_AreaEffect"));
                     if (result)
                     {
-                        m_c0->MagicLight_Fade(0, ((Obj24*)result)->GetEndKeyTime_00508100() * DAT_0101de30);
+                        m_c0->MagicLight_Fade(0, ((Obj24*)result)->GetEndTime() * kDouble_0p75);
                         m_c0->ActorPackage_GetPackageStartTime(f10);
                     }
                 }
@@ -6066,20 +6076,20 @@ void Cls8112c0::MagicBallProjectile_InitLoadGame(int aiFlags, int aiOldFlags)
         }
     }
 }
-}  // namespace fnv_008112c0
+}  // namespace fnv_InitLoadGame
 
-namespace fnv_008cb3c0 {
+namespace fnv_Update_008cb3c0 {
 
 struct FloatMatrix3
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     void NiMatrix3_ToEulerAnglesZXY(float*, float*, float*);
-    void FUN_00a59660(float, float, float);
+    void FromEulerAnglesZXY(float, float, float);
 };
 struct RefObject
 {
     int TESObjectREFR_Get3D();
-    int FUN_008d6f30();
+    int GetParentCell_008d6f30_2();
 };
 struct TrackedHandle
 {
@@ -6098,11 +6108,11 @@ struct TrackedHandle
 
 struct PackageNodeHandler
 {
-    int GetTranslate_0043c490();
+    int NiAVObject_GetTranslate();
     int NiAVObject_GetWorldTranslate();
     void NiAVObject_SetTranslate(NiPoint3*);
-    FloatMatrix3* NiAVObject_GetRotate_006a9540();
-    void SetRotate_0043fa80(FloatMatrix3*);
+    FloatMatrix3* NiAVObject_GetLocalTransform();
+    void NiPointer_NiGeometryData_Destruct(FloatMatrix3*);
     void NiAVObject_Update(NiUpdateData*);
 };
 struct MotionController
@@ -6116,13 +6126,13 @@ struct SaveService
 };
 struct Clock
 {
-    const float* Setting_Float_00403e20();
+    const float* Float_00403e20();
 };
-extern Clock DAT_011ce684;
+extern Clock fArrowAgeMax;
 
-extern const double DAT_01012060, DAT_01011588, DAT_01021928;
+extern const double _gModifierZero_01012060, kDouble_0p5_01011588, kDouble_3;
 extern double __cdecl HK2NI(float);
-extern float __cdecl NiASin_004b54c0(float);
+extern float __cdecl NiASin(float);
 extern void __cdecl RecursiveSetPropertyFadeAlpha(PackageNodeHandler*, float);
 
 struct Controller
@@ -6319,18 +6329,18 @@ struct Controller
     unsigned char unkC1, unkC2, unkC3;
     void* releaseData;
 
-    bool FUN_00440d80();
-    MotionController* FUN_009306d0();
+    bool IsDeleted_00440d80_2();
+    MotionController* GetCharController_009306d0();
     void ArrowProjectile_Simulate(int);
     bool ProcessImpact();
-    int FUN_008d6f30();
+    int GetParentCell_008d6f30_2();
     void TESObjectREFR_SetLocationOnReference(int);
     void ArrowProjectile_Update(float dt);
 };
 
 // Updates elapsed time, position, orientation, and fadeLeft, with phase-dependent calls to v27, v49, and other handlers.
 // @fnv 0x008cb3c0
-// src: COMMUNITY 0x008cb3c0
+// src: XBOX_DEBUG_PDB 0x008cb3c0
 // pdb: ArrowProjectile::Update | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: afDelta
 // pdb locals: p3d, bready, newLoc, rdeltaMove, oldLoc, ratio, enextState, fy, z, fz, len, rot, fx, ecolType, pcell, UpdateData
@@ -6350,33 +6360,33 @@ void Controller::ArrowProjectile_Update(float afDelta)
         {
             pending = 0;
             v27(releaseData, 0);
-            reinterpret_cast<SaveService*>(DAT_011de45c)->DetachProjectiles();
+            reinterpret_cast<SaveService*>(g_TESSaveLoadGame_011de45c_2)->DetachProjectiles();
         }
     }
     PackageNodeHandler* actor = v116();
-    if (afDelta >= DAT_01012060)
+    if (afDelta >= _gModifierZero_01012060)
     {
         elapsed = elapsed + afDelta;
-        if (elapsed > *DAT_011ce684.Setting_Float_00403e20())
+        if (elapsed > *fArrowAgeMax.Float_00403e20())
         {
             phase = 3;
         }
-        if (FUN_00440d80())
+        if (IsDeleted_00440d80_2())
         {
             return;
         }
-        if (phase == 0 && FUN_009306d0())
+        if (phase == 0 && GetCharController_009306d0())
         {
             NiPoint3 delta_pos(0.0f, velocity * afDelta, 0.0f);
             NiPoint3 oldPosition = reinterpret_cast<const NiPoint3&>(*v125());
-            if (HK2NI(FUN_009306d0()->GetFloatAtOffset53C()) >= v125()->z)
+            if (HK2NI(GetCharController_009306d0()->GetFloatAtOffset53C()) >= v125()->z)
             {
                 float stepScale = (lifetime - 1.0f * afDelta) / lifetime;
                 velocity = velocity * stepScale;
                 acceleration = acceleration * stepScale;
-                FUN_009306d0()->bhkCharacterController_SetFallTime(stepScale);
+                GetCharController_009306d0()->bhkCharacterController_SetFallTime(stepScale);
                 lifetime = lifetime - 1.0f * afDelta;
-                if (lifetime < DAT_01011588)
+                if (lifetime < kDouble_0p5_01011588)
                 {
                     ArrowProjectile_Simulate(0);
                     ProcessImpact();
@@ -6390,7 +6400,7 @@ void Controller::ArrowProjectile_Update(float afDelta)
                 {
                     if (actor)
                     {
-                        TESObjectREFR_SetLocationOnReference(actor->GetTranslate_0043c490());
+                        TESObjectREFR_SetLocationOnReference(actor->NiAVObject_GetTranslate());
                     }
                     phase = phase3;
                     return;
@@ -6400,16 +6410,16 @@ void Controller::ArrowProjectile_Update(float afDelta)
             if (actor)
             {
                 actor->NiAVObject_SetTranslate(reinterpret_cast<NiPoint3*>(&vPos));
-                FloatMatrix3 rot = *actor->NiAVObject_GetRotate_006a9540();
+                FloatMatrix3 rot = *actor->NiAVObject_GetLocalTransform();
                 float roll, pitchNew, yawVal;
                 rot.NiMatrix3_ToEulerAnglesZXY(&roll, &pitchNew, &yawVal);
                 reinterpret_cast<NiPoint3&>(lastDirection) =
                     reinterpret_cast<NiPoint3&>(vPos) - reinterpret_cast<NiPoint3&>(oldPosition);
                 float dirZ_ = lastDirection.z;
-                float len = lastDirection.FUN_00457990();
-                pitchNew = -NiASin_004b54c0(dirZ_ / len);
-                rot.FUN_00a59660(roll, pitchNew, yawVal);
-                actor->SetRotate_0043fa80(&rot);
+                float len = lastDirection.Length_00457990();
+                pitchNew = -NiASin(dirZ_ / len);
+                rot.FromEulerAnglesZXY(roll, pitchNew, yawVal);
+                actor->NiPointer_NiGeometryData_Destruct(&rot);
             }
         }
         else if (phase == 2 && handle)
@@ -6421,9 +6431,9 @@ void Controller::ArrowProjectile_Update(float afDelta)
                 int refIndex = 0;
                 if (handle->target)
                 {
-                    refIndex = handle->target->FUN_008d6f30();
+                    refIndex = handle->target->GetParentCell_008d6f30_2();
                 }
-                if (refIndex != FUN_008d6f30())
+                if (refIndex != GetParentCell_008d6f30_2())
                 {
                     if (!refIndex)
                     {
@@ -6431,7 +6441,7 @@ void Controller::ArrowProjectile_Update(float afDelta)
                     }
                     else
                     {
-                        static_cast<ActorDeletionQueueUnitMethods*>(&DAT_011e0e80)->FUN_0096e870(this);
+                        static_cast<ActorDeletionQueueUnitMethods*>(&g_processLists_011e0e80_2)->AddActorToTempChangeList(this);
                     }
                 }
             }
@@ -6442,8 +6452,8 @@ void Controller::ArrowProjectile_Update(float afDelta)
         }
         else if (phase == 3)
         {
-            fadeLeft -= afDelta / DAT_01021928;
-            if (fadeLeft <= DAT_01012060)
+            fadeLeft -= afDelta / kDouble_3;
+            if (fadeLeft <= _gModifierZero_01012060)
             {
                 fadeLeft = 0.0f;
                 v49(1);
@@ -6460,9 +6470,9 @@ void Controller::ArrowProjectile_Update(float afDelta)
         actor->NiAVObject_Update(&updateInfo);
     }
 }
-}  // namespace fnv_008cb3c0
+}  // namespace fnv_Update_008cb3c0
 
-namespace fnv_009ae5d0 {
+namespace fnv_Update_009ae5d0 {
 struct ItemA4
 {
     int field0;
@@ -6470,17 +6480,17 @@ struct ItemA4
 
 struct ListA4
 {
-    bool FUN_008256d0();
-    ItemA4** FUN_006815c0();
+    bool IsEmpty_Class_008256d0();
+    ItemA4** GetItem_Class_006815c0();
 };
 
 
-struct FUN_004e3cc0_Class
+struct Explosion
 {
     float GetFloatAtOffset9C();
 };
 
-struct FUN_009ae5d0_shell
+struct Explosion_View
 {
     int unk00[36];
     float f90;
@@ -6505,27 +6515,27 @@ struct FUN_009ae5d0_shell
     void Explosion_UpdateRadiation();
     void UpdateLightFade();
     float BGSProjectile_GetMuzzleFlashDuration();
-    FUN_004e3cc0_Class* GetActorBase();
+    Explosion* GetActorBase();
     void Explosion_Kill();
     void Explosion_Update(int afDelta);
 };
 
 // Checks iE4, goal Z delta, bD5, and actor-base values while conditionally calling four functions.
 // @fnv 0x009ae5d0
-// src: COMMUNITY 0x009ae5d0
+// src: XBOX_RETAIL_PDB 0x009ae5d0
 // pdb: Explosion::Update | Explosion.obj | retail, upstream name already matches, high
 // pdb params: afDelta
 // pdb locals: pObjectHit
-void FUN_009ae5d0_shell::Explosion_Update(int afDelta)
+void Explosion_View::Explosion_Update(int afDelta)
 {
     if (iE4 == 0)
     {
         int val = 0;
-        if (!listA4.FUN_008256d0())
+        if (!listA4.IsEmpty_Class_008256d0())
         {
-            val = (*listA4.FUN_006815c0())->field0;
+            val = (*listA4.GetItem_Class_006815c0())->field0;
         }
-        static_cast<ActorDeletionQueueUnitMethods*>(&DAT_011e0e80)->FUN_008d0600(GetFieldC8(), val);
+        static_cast<ActorDeletionQueueUnitMethods*>(&g_processLists_011e0e80_2)->TESForm_ScalarDeletingDestructor(GetFieldC8(), val);
     }
     if (GetGoalZDelta() >= f90 && !bD5)
     {
@@ -6542,7 +6552,7 @@ void FUN_009ae5d0_shell::Explosion_Update(int afDelta)
         Explosion_Kill();
     }
 }
-}  // namespace fnv_009ae5d0
+}  // namespace fnv_Update_009ae5d0
 
 struct DialogueActor;
 struct DialogueProcess;
@@ -7221,7 +7231,7 @@ extern Manager manager;
 extern ActorDeletionQueue_magicballprojectile actorQueue;
 // Cancels the process; for package type 28, handles both participants, frees special idles, and deletes the dialogue package.
 // @fnv 0x00933d20
-// src: XBOX_PDB 0x00933d20
+// src: XBOX_RETAIL_PDB 0x00933d20
 // pdb: MobileObject::EndDialogue | MobileObject.obj | retail, upstream name already matches, high
 // pdb locals: pdpack, bother, pmobile, pconact, ptaract, panim, ptalkingactivator, pdialogHeadTarget
 void DialogueActor::MobileObject_EndDialogue()
@@ -7234,7 +7244,7 @@ void DialogueActor::MobileObject_EndDialogue()
         DialoguePackage* dialogueB = dynamic_cast<DialoguePackage*>(process->Package());
         if (dialogueB)
         {
-            if (reinterpret_cast<Sound*>(dialogueB->pad80)->FUN_00ad8ce0())
+            if (reinterpret_cast<Sound*>(dialogueB->pad80)->IsValid())
                 dialogueB->Stop();
             DialogueActor* first7 = dialogueB->First();
             DialogueActor* second = dialogueB->Second();
@@ -7290,7 +7300,7 @@ void DialogueActor::MobileObject_EndDialogue()
                 referenceA->ExtraList()->Clear();
                 target->Ref()->ExtraList()->Clear();
                 actorQueue.ProcessLists_RemoveReference(reinterpret_cast<MobileObject*>(target), 0);
-                static_cast<ActorDeletionQueueUnitMethods*>(&actorQueue)->FUN_0096e870(target);
+                static_cast<ActorDeletionQueueUnitMethods*>(&actorQueue)->AddActorToTempChangeList(target);
             }
             if (saveState->GetLoading())
                 saveState->DeleteForm(dialogueB);
@@ -7323,9 +7333,9 @@ struct Data88
     TESObjectREFR* unk28;
 };
 
-// Calls FUN_00932490, resolves three form fields and unk88->unk28 through FUN_004839c0, then calls two functions on DAT_011e0e80.
+// Calls InitLoadGame, resolves three form fields and unk88->unk28 through GetFormByNumericID, then calls two functions on g_processLists_011e0e80_2.
 // @fnv 0x008cf2c0
-// src: XBOX_PDB 0x008cf2c0
+// src: XBOX_DEBUG_PDB 0x008cf2c0
 // pdb: ArrowProjectile::InitLoadGame | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: aiFlags, aiOldFlags
 // pdb locals: ienchantmentID, ipoisonID, ishooterID, icollideeID
@@ -7348,7 +7358,7 @@ void MobileObject::ArrowProjectile_InitLoadGame(unsigned int aiFlags, unsigned i
         if (reference)
             (*reinterpret_cast<Data88**>(reinterpret_cast<char*>(this) + 0x88))->unk28 = dynamic_cast<TESObjectREFR*>((TESForm*)TESForm_GetFormByNumericID(reference));
     }
-    DAT_011e0e80.ProcessLists_RemoveReference(this, FUN_00931850());
-    DAT_011e0e80.ProcessLists_AddReference(this, FUN_00931850(), false, false, false);
+    g_processLists_011e0e80_2.ProcessLists_RemoveReference(this, GetCurrentProcessLevel_00931850());
+    g_processLists_011e0e80_2.ProcessLists_AddReference(this, GetCurrentProcessLevel_00931850(), false, false, false);
 }
 

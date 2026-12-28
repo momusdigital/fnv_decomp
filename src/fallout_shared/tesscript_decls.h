@@ -56,7 +56,7 @@ struct ScriptParameterKind
     bool isReference;
     unsigned short reserved;
 };
-extern ScriptParameterKind DAT_0118cdd0[];
+extern ScriptParameterKind g_aScriptParamTypeInfo[];
 int Warning(const char*, ...);
 
 bool ExtractArgs(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*,
@@ -73,9 +73,9 @@ ScriptFunctionInfo* GetFunctionByOpcode(SCRIPT_OUTPUT output);
 
 #include "../../include/SETTING_VALUE.h"
 #include "../../include/SettingT_GameSettingCollection_.h"
-extern SettingT_GameSettingCollection_ DAT_011cac68;
-extern float DAT_011cad20[8];
-extern int DAT_011cad40;
+extern SettingT_GameSettingCollection_ fQuestScriptDelayTime_011cac68;
+extern float g_afQuestScriptDelayHistory[8];
+extern int g_iQuestScriptDelaySampleCount;
 char* ourCalloc(unsigned int count, unsigned int size);
 class FormRecordMetadata
 {
@@ -84,25 +84,25 @@ class FormRecordMetadata
 };
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-extern RecursiveSpinLock DAT_011cacf8;
-extern BSSimpleList<TESObjectREFR*> DAT_011caca8;
-extern BSSimpleList<TESObjectREFR*> DAT_011cac98;
-extern BSSimpleList<TESObjectREFR*> DAT_011cace8;
-extern BSSimpleList<TESObjectREFR*> DAT_011cacb8;
+extern RecursiveSpinLock g_kPendingReferenceLock;
+extern BSSimpleList<TESObjectREFR*> g_kPendingEnabledReferences_011caca8;
+extern BSSimpleList<TESObjectREFR*> g_kPendingDisabledReferences_011cac98;
+extern BSSimpleList<TESObjectREFR*> g_kDelayedScriptActionRefs_1_011cace8;
+extern BSSimpleList<TESObjectREFR*> g_kDelayedScriptActionRefs_0_011cacb8;
 class TimeGlobal
 {
   public:
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };
 extern TimeGlobal g_timeGlobal;
-extern int DAT_011cae50;
+extern int g_iScriptVariableErrorNumber;
 class FormFlagRecord
 {
   public:
     TESForm* pForm;
     unsigned int iFlags;
 };
-extern bool DAT_0118c685;
+extern bool g_bProcessScripts;
 #endif
 
 class ScriptActionView

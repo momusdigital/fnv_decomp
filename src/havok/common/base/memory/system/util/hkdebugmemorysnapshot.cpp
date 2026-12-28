@@ -70,11 +70,11 @@ public:
 
     void FreeBuffers();
     void Sort();
-    void subtract_00dd7090(hkDebugMemorySnapshot& other);
+    void SubtractSnapshot(hkDebugMemorySnapshot& other);
 };
 // @fnv 0x00dd7090
-// src: HAVOK_LIB 0x00dd7090
-void hkDebugMemorySnapshot::subtract_00dd7090(hkDebugMemorySnapshot& other)
+// src: GUESS 0x00dd7090 (confidence: high)
+void hkDebugMemorySnapshot::SubtractSnapshot(hkDebugMemorySnapshot& other)
 {
     Sort();
     other.Sort();

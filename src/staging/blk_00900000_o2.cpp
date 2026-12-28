@@ -8,7 +8,7 @@
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x14).
 struct PrimaryBase
 {
-    virtual void FUN_00905b90();
+    virtual void DeletePathingQueueViaRefBase();
     int unk04;
     int unk08;
     int unk0C;
@@ -17,14 +17,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00905b90();
+    virtual void DeletePathingQueueViaRefBase();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00905b90
-    virtual void FUN_00905b90();
+// src: GUESS 0x00905b90 (confidence: low)
+    virtual void DeletePathingQueueViaRefBase();
 };
 
 Derived::Derived()

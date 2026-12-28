@@ -34,13 +34,13 @@ __forceinline Function motionVirtual(hkpMotion& motion, unsigned int slot)
 
 
 // The approved rigid-body header does not yet declare the remaining local entry points.
-struct FUN_00ca86c0_class
+struct hkpRigidBody_getStoredDynamicMotion_Class
 {
     unsigned int __thiscall hkpRigidBody_getStoredDynamicMotion_00ca86c0();
 };
 // @fnv 0x00ca86c0
 // src: XBOX_PDB 0x00ca86c0
-unsigned int __thiscall FUN_00ca86c0_class::hkpRigidBody_getStoredDynamicMotion_00ca86c0()
+unsigned int __thiscall hkpRigidBody_getStoredDynamicMotion_Class::hkpRigidBody_getStoredDynamicMotion_00ca86c0()
 {
     unsigned char m_0xe8 = *(unsigned char*)((char*)this + 0xe8);
     if (m_0xe8 != 4 && m_0xe8 != 5)
@@ -48,48 +48,48 @@ unsigned int __thiscall FUN_00ca86c0_class::hkpRigidBody_getStoredDynamicMotion_
     return *(unsigned int*)((char*)this + 0x1f8);
 }
 
-struct FUN_00ca88c0_Class
+struct hkpRigidBody_setMass_Class
 {
     void hkpRigidBody_setMass(float f);
 };
 
 // @fnv 0x00ca88c0
 // src: HAVOK_LIB 0x00ca88c0
-void FUN_00ca88c0_Class::hkpRigidBody_setMass(float afValue)
+void hkpRigidBody_setMass_Class::hkpRigidBody_setMass(float afValue)
 {
     ((void(__thiscall*)(void*, float))(*(void**)(*(int*)((char*)this + 0xe0) + 12)))((char*)this + 0xe0, afValue);
 }
 
-struct FUN_00ca80c0_Class
+struct hkpRigidBody_isDeactivationEnabled_Class
 {
     int __fastcall hkpRigidBody_isDeactivationEnabled();
 };
 // @fnv 0x00ca80c0
 // src: COMMUNITY 0x00ca80c0
-int __fastcall FUN_00ca80c0_Class::hkpRigidBody_isDeactivationEnabled()
+int __fastcall hkpRigidBody_isDeactivationEnabled_Class::hkpRigidBody_isDeactivationEnabled()
 {
     return *(unsigned char*)(this + 0xe9) != 0xff;
 }
 
-struct FUN_00ca8900_Class
+struct hkpRigidBody_setFriction_Class
 {
     void hkpRigidBody_setFriction(float f, int i);
 };
 
 // @fnv 0x00ca8900
 // src: HAVOK_LIB 0x00ca8900
-void FUN_00ca8900_Class::hkpRigidBody_setFriction(float f, int i)
+void hkpRigidBody_setFriction_Class::hkpRigidBody_setFriction(float f, int i)
 {
     *(float*)((char*)this + 0x90) = f;
 }
 
-struct FUN_00ca8910_class
+struct hkpRigidBody_setRestitution_Class
 {
     void hkpRigidBody_setRestitution(float v);
 };
 // @fnv 0x00ca8910
 // src: HAVOK_LIB 0x00ca8910
-void FUN_00ca8910_class::hkpRigidBody_setRestitution(float v)
+void hkpRigidBody_setRestitution_Class::hkpRigidBody_setRestitution(float v)
 {
     *(float*)((char*)this + 0x94) = v;
 }
@@ -100,7 +100,7 @@ const hkTransform& hkpRigidBody::getTransform() const
     return m_motion.m_kMotionState.m_transform;
 }
 
-extern float DAT_01016248;
+extern float kFloat_0p5_01016248;
 
 inline float lowerPair(float left, float right)
 {
@@ -110,13 +110,13 @@ inline float lowerPairReversed(float left, float right)
 {
     return left > right ? right : left;
 }
-// Computes the minimum of the three components of values and stores 0.2 times it in result->m_fAllowedPenetrationDepth if below DAT_01016248, otherwise 0.1.
+// Computes the minimum of the three components of values and stores 0.2 times it in result->m_fAllowedPenetrationDepth if below kFloat_0p5_01016248, otherwise 0.1.
 // @fnv 0x00ca80d0
 void __fastcall ComputeScaledMinimum(const NiPoint3* values, hkpCollidable* result)
 {
     float firstMinimum = lowerPair(values->x, values->y);
     float minimum = lowerPair(firstMinimum, values->z);
-    if (DAT_01016248 > minimum)
+    if (kFloat_0p5_01016248 > minimum)
         result->m_allowedPenetrationDepth = 0.2 * minimum;
     else
         result->m_allowedPenetrationDepth = 0.1f;
@@ -185,7 +185,7 @@ struct Owner
     void hkpRigidBody_setCenterOfMassLocal(unsigned int centerOfMass);
 };
 // @fnv 0x00ca85f0
-// src: HAVOK_LIB 0x00ca85f0
+// src: XBOX_RETAIL_PDB 0x00ca85f0
 // pdb: hkpRigidBody::setCenterOfMassLocal | hkpRigidBody.obj | retail, upstream name already matches, high
 // pdb params: centerOfMass
 // pdb locals: dummyExtent
@@ -330,19 +330,19 @@ struct CA86E0Object
     int unk1F4;
     void* unk1F8;
 
-    void* ComputeValue_00ca86e0();
+    void* GetFieldForMotionTypeFourOrFive();
 };
 
 // @fnv 0x00ca86e0
 // src: GUESS 0x00ca86e0 (confidence: low)
-void* CA86E0Object::ComputeValue_00ca86e0()
+void* CA86E0Object::GetFieldForMotionTypeFourOrFive()
 {
     if (unkE8 == 4 || unkE8 == 5)
         return unk1F8;
     return 0;
 }
 
-struct FUN_00ca8800_Class
+struct setPosition_Class
 {
     int unk00;
     int unk04;
@@ -403,14 +403,14 @@ struct FUN_00ca8800_Class
     hkpMotion interfaceE0;
     void hkpRigidBody_setPosition(int position);
 };
-extern "C" void __cdecl hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(FUN_00ca8800_Class* self);
-// Calls the interface's dispatch with value, then invokes FUN_00ca8700 on this object.
+extern "C" void __cdecl hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(setPosition_Class* self);
+// Calls the interface's dispatch with value, then invokes updateBroadphaseAndResetCollisionInformationOfWarpedBody on this object.
 // @fnv 0x00ca8800
-// src: HAVOK_LIB 0x00ca8800
+// src: XBOX_RETAIL_PDB 0x00ca8800
 // pdb: hkpRigidBody::setPosition | hkpRigidBody.obj | retail, upstream name already matches, high
 // pdb params: position
 // pdb locals: assertBuf, ostr
-void FUN_00ca8800_Class::hkpRigidBody_setPosition(int position)
+void setPosition_Class::hkpRigidBody_setPosition(int position)
 {
     motionVirtual<void(__thiscall*)(hkpMotion*, int)>(interfaceE0, 12)(&interfaceE0, position);
     hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(this);
@@ -428,9 +428,9 @@ struct CA8830Object
     void hkpRigidBody_setRotation(int rotation);
 };
 
-// Calls setValue on the member with value, then passes this to FUN_00ca8700.
+// Calls setValue on the member with value, then passes this to updateBroadphaseAndResetCollisionInformationOfWarpedBody.
 // @fnv 0x00ca8830
-// src: HAVOK_LIB 0x00ca8830
+// src: XBOX_RETAIL_PDB 0x00ca8830
 // pdb: hkpRigidBody::setRotation | hkpRigidBody.obj | retail, upstream name already matches, high
 // pdb params: rotation
 // pdb locals: assertBuf, ostr
@@ -442,7 +442,7 @@ void CA8830Object::hkpRigidBody_setRotation(int rotation)
 
 void __cdecl hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(void* apOwner);
 
-struct FUN_00ca8860_cls
+struct setPositionAndRotation_Class
 {
     int unk00;
     int unk04;
@@ -504,13 +504,13 @@ struct FUN_00ca8860_cls
     void hkpRigidBody_setPositionAndRotation(int position, int rotation);
 };
 
-// Calls the sub-object's Do virtual with aiFirst and aiSecond, then invokes FUN_00ca8700 on this.
+// Calls the sub-object's Do virtual with aiFirst and aiSecond, then invokes updateBroadphaseAndResetCollisionInformationOfWarpedBody on this.
 // @fnv 0x00ca8860
-// src: HAVOK_LIB 0x00ca8860
+// src: XBOX_RETAIL_PDB 0x00ca8860
 // pdb: hkpRigidBody::setPositionAndRotation | hkpRigidBody.obj | retail, upstream name already matches, high
 // pdb params: position, rotation
 // pdb locals: assertBuf, ostr
-void FUN_00ca8860_cls::hkpRigidBody_setPositionAndRotation(int position, int rotation)
+void setPositionAndRotation_Class::hkpRigidBody_setPositionAndRotation(int position, int rotation)
 {
     motionVirtual<void(__thiscall*)(hkpMotion*, int, int)>(m_sub, 14)(&m_sub, position, rotation);
     hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(this);
@@ -635,7 +635,7 @@ struct CA8B80Object
 };
 
 // @fnv 0x00ca8b80
-// src: HAVOK_LIB 0x00ca8b80
+// src: XBOX_RETAIL_PDB 0x00ca8b80
 // pdb: hkpRigidBody::applyAngularImpulseAsCriticalOperation | hkpRigidBody.obj | retail, upstream name already matches, high
 // pdb params: imp
 // pdb locals: op
@@ -656,25 +656,26 @@ void CA8B80Object::hkpRigidBody_applyAngularImpulseAsCriticalOperation(const hkV
     motionVirtual<void(__thiscall*)(hkpMotion*, const hkVector4&)>(m_handler, 21)(&m_handler, imp);
 }
 
-struct FUN_00ca9240_Base
+struct ConstructCharacterMotion_Base
 {
     int unk04;
     unsigned char type;
-    FUN_00ca9240_Base(int a, int b, int c);
+    ConstructCharacterMotion_Base(int a, int b, int c);
     virtual void unk00();
 };
 
-struct FUN_00ca9240 : FUN_00ca9240_Base
+struct hkpCharacterMotion : ConstructCharacterMotion_Base
 {
-    FUN_00ca9240(int a, int b);
+    hkpCharacterMotion(int a, int b);
     virtual void unk04();
 };
 
 // Constructs the base with a and b and a zero, then sets type to 7.
 // @fnv 0x00ca9240
+// src: GUESS 0x00ca9240 (confidence: medium)
 // pdb: hkpCharacterMotion::hkpCharacterMotion | hkpRigidBody.obj | debug, object-file run extension, low
 // pdb params: position, rotation
-FUN_00ca9240::FUN_00ca9240(int aiValueA, int aiValueB) : FUN_00ca9240_Base(aiValueA, aiValueB, 0)
+hkpCharacterMotion::hkpCharacterMotion(int aiValueA, int aiValueB) : ConstructCharacterMotion_Base(aiValueA, aiValueB, 0)
 {
     type = 7;
 }
@@ -689,31 +690,33 @@ struct BaseRecord
     BaseRecord(void* apFirst, void* apSecond, int aiFlag);
 };
 
-struct FUN_00ca9270 : BaseRecord
+struct hkpSphereMotion : BaseRecord
 {
-    FUN_00ca9270(void* apFirst, void* apSecond);
+    hkpSphereMotion(void* apFirst, void* apSecond);
 };
 
 // Constructs the object by forwarding apFirst and apSecond to BaseRecord with flag 0, then sets m_c08 to 2.
 // @fnv 0x00ca9270
+// src: GUESS 0x00ca9270 (confidence: medium)
 // pdb: hkpSphereMotion::hkpSphereMotion | hkpRigidBody.obj | debug, object-file run extension, low
 // pdb params: position, rotation
-FUN_00ca9270::FUN_00ca9270(void* apFirst, void* apSecond) : BaseRecord(apFirst, apSecond, 0)
+hkpSphereMotion::hkpSphereMotion(void* apFirst, void* apSecond) : BaseRecord(apFirst, apSecond, 0)
 {
     m_c08 = 2;
 }
 
-struct FUN_00ca80a0_cls : hkpEntity
+struct hkpRigidBody_View : hkpEntity
 {
-    virtual ~FUN_00ca80a0_cls();
+    virtual ~hkpRigidBody_View();
 };
 
 // @fnv 0x00ca80a0
-FUN_00ca80a0_cls::~FUN_00ca80a0_cls()
+// src: GUESS 0x00ca80a0 (confidence: high)
+hkpRigidBody_View::~hkpRigidBody_View()
 {}
 
 // The approved hkpMotion header lacks the three-argument helper at 0x00c90ed0.
-struct S_00ca8630_Sub
+struct hkpRigidBody_Sub
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -734,7 +737,7 @@ struct S_00ca8630_Sub
         SetFlagBits(a, b, c);
     }
 };
-struct S_00ca8630_Class
+struct setLinearVelocity_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -795,15 +798,15 @@ struct S_00ca8630_Class
     unsigned char unkd7;
     unsigned int unkd8;
     unsigned int unkdc;
-    S_00ca8630_Sub unke0;
+    hkpRigidBody_Sub unke0;
     void hkpRigidBody_enableDeactivation(bool f);
 };
 // @fnv 0x00ca8630
-// src: HAVOK_LIB 0x00ca8630
+// src: XBOX_DEBUG_PDB 0x00ca8630
 // pdb: hkpRigidBody::setLinearVelocity | TESObjectREFR.obj | debug, call graph (shared callers), medium
 // pdb params: newVel
 // pdb locals: assertBuf, ostr
-void S_00ca8630_Class::hkpRigidBody_enableDeactivation(bool f)
+void setLinearVelocity_Class::hkpRigidBody_enableDeactivation(bool f)
 {
     if (f)
     {
@@ -896,9 +899,9 @@ struct CA8890Object
     void hkpRigidBody_setTransform(int transform);
 };
 
-// Calls setValue on the member with value, then calls FUN_00ca8700 on this object.
+// Calls setValue on the member with value, then calls updateBroadphaseAndResetCollisionInformationOfWarpedBody on this object.
 // @fnv 0x00ca8890
-// src: HAVOK_LIB 0x00ca8890
+// src: XBOX_RETAIL_PDB 0x00ca8890
 // pdb: hkpRigidBody::setTransform | hkpRigidBody.obj | retail, upstream name already matches, high
 // pdb params: transform
 // pdb locals: assertBuf, ostr
@@ -908,7 +911,7 @@ void CA8890Object::hkpRigidBody_setTransform(int transform)
     hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(this);
 }
 
-struct FUN_00ca88e0_cls
+struct hkpRigidBody_setMassInv_Class
 {
     int unk00;
     int unk04;
@@ -973,7 +976,7 @@ struct FUN_00ca88e0_cls
 
 // @fnv 0x00ca88e0
 // src: HAVOK_LIB 0x00ca88e0
-void FUN_00ca88e0_cls::hkpRigidBody_setMassInv(float afValue)
+void hkpRigidBody_setMassInv_Class::hkpRigidBody_setMassInv(float afValue)
 {
     motionVirtual<void(__thiscall*)(hkpMotion*, float)>(m_sub, 4)(&m_sub, afValue);
 }
@@ -1085,7 +1088,7 @@ void CA92A0Object::CopyEntriesFrom(const CA92A0Object* other)
     m_entries = other->m_entries;
 }
 
-extern int DAT_010c6c64;
+extern int getVtablehkpMaxSizeMotion;
 
 static __forceinline void memCpy16NonEmpty(void* dst, const void* src, int numQuads)
 {
@@ -1163,42 +1166,43 @@ struct FnvThing
     virtual void* v0C(void* pOwner);
 };
 
-struct FUN_00ca90c0_cls
+struct clone_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
 
-    FUN_00ca90c0_cls* Clone();
+    clone_Class* Clone();
     void hkpRigidBody_getCinfo(FnvScratch* pScratch);
-    FUN_00ca90c0_cls* hkpRigidBody_ctor(FnvScratch* pScratch);
+    clone_Class* hkpRigidBody_ctor(FnvScratch* pScratch);
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0C();
     virtual int v10();
-    void CopyEntriesFrom(FUN_00ca90c0_cls* pSrc);
+    void CopyEntriesFrom(clone_Class* pSrc);
 };
 
 // @fnv 0x00ca90c0
+// src: XBOX_RETAIL_PDB 0x00ca90c0
 // pdb: hkpRigidBody::clone | hkpRigidBody.obj | retail, vtable slot, high
 // pdb locals: currentData
-FUN_00ca90c0_cls* FUN_00ca90c0_cls::Clone()
+clone_Class* clone_Class::Clone()
 {
     FnvScratch cinfo;
     cinfo.InitializePhysicsFields();
     hkpRigidBody_getCinfo(&cinfo);
-    FUN_00ca90c0_cls* pBlock = (FUN_00ca90c0_cls*)heapAllocator(hkMemoryRouter_getInstance()).blockAlloc(0x220);
+    clone_Class* pBlock = (clone_Class*)heapAllocator(hkMemoryRouter_getInstance()).blockAlloc(0x220);
     *(unsigned short*)((char*)pBlock + 4) = 0x220;
-    FUN_00ca90c0_cls* pCopy = pBlock->hkpRigidBody_ctor(&cinfo);
+    clone_Class* pCopy = pBlock->hkpRigidBody_ctor(&cinfo);
     memCpy16NonEmpty((char*)pCopy + 0xe0, (char*)this + 0xe0, 0x12);
     if (*(char**)((char*)this + 0x1f8))
     {
         char* pObj = (char*)heapAllocator(hkMemoryRouter_getInstance()).blockAlloc(0x120);
         *(unsigned short*)(pObj + 4) = 0x120;
         *(int*)(pObj + 0x118) = 0;
-        *(int*)pObj = (int)&DAT_010c6c64;
+        *(int*)pObj = (int)&getVtablehkpMaxSizeMotion;
         *(char**)((char*)pCopy + 0x1f8) = pObj;
         memCpy16NonEmpty(pObj, *(char**)((char*)this + 0x1f8), 0x12);
     }
@@ -1267,20 +1271,20 @@ hkBool HostCA8B::hkpRigidBody_checkPerformance() const
     return bOk;
 }
 
-struct S_00ca84b0_Entity;
+struct hkpRigidBody_Entity;
 
-struct S_00ca84b0_Op
+struct hkpRigidBody_Op
 {
     unsigned char m_type;
-    S_00ca84b0_Entity* m_pEntity;
+    hkpRigidBody_Entity* m_pEntity;
     hkpShape* m_pCollisionShape;
 };
 
-struct S_00ca84b0_World
+struct hkpRigidBody_World
 {
-    void hkpWorld_queueOperation(const S_00ca84b0_Op& op);
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void hkpWorld_queueOperation(const hkpRigidBody_Op& op);
+    void ExecutePendingOperations_Class();
+    void ExecutePendingOperationQueues_00c91140();
 
     __forceinline void lockCriticalOperations()
     {
@@ -1292,9 +1296,9 @@ struct S_00ca84b0_World
         if (unk94 == 0 && !unk9c)
         {
             if (unk8c)
-                FUN_00c91120();
+                ExecutePendingOperations_Class();
             if (unka4 == 1 && unk90)
-                UpdateFields_00c91140();
+                ExecutePendingOperationQueues_00c91140();
         }
     }
 
@@ -1343,18 +1347,18 @@ struct S_00ca84b0_World
 };
 
 // Using the shared SIMD union for this stack temporary adds a /GS cookie in 0x00ca84b0.
-struct S_00ca84b0_Vector4
+struct hkpRigidBody_Vector4
 {
     float x, y, z, w;
 };
 
-void hkpWorldOperationUtil_removeEntityBP(S_00ca84b0_World* world, S_00ca84b0_Entity* entity);
-void hkpWorldOperationUtil_addEntityBP(S_00ca84b0_World* world, S_00ca84b0_Entity* entity);
-void hkpWorldCallbackUtil_fireEntityShapeSet(S_00ca84b0_World* world, S_00ca84b0_Entity* entity);
-void hkpEntityCallbackUtil_fireEntityShapeSet(S_00ca84b0_Entity* entity);
+void hkpWorldOperationUtil_removeEntityBP(hkpRigidBody_World* world, hkpRigidBody_Entity* entity);
+void hkpWorldOperationUtil_addEntityBP(hkpRigidBody_World* world, hkpRigidBody_Entity* entity);
+void hkpWorldCallbackUtil_fireEntityShapeSet(hkpRigidBody_World* world, hkpRigidBody_Entity* entity);
+void hkpEntityCallbackUtil_fireEntityShapeSet(hkpRigidBody_Entity* entity);
 // Same-unit static helper (0x00ca80d0): the allowed penetration depth is a fifth of the
 // smallest extent, or 0.1 once that extent reaches 0.5.
-static __declspec(noinline) void ComputeScaledMinimum(void* pvCollidable, const S_00ca84b0_Vector4& kExtent)
+static __declspec(noinline) void ComputeScaledMinimum(void* pvCollidable, const hkpRigidBody_Vector4& kExtent)
 {
     const float* pfExtent = (const float*)&kExtent;
     float fMin = pfExtent[0];
@@ -1369,11 +1373,11 @@ static __declspec(noinline) void ComputeScaledMinimum(void* pvCollidable, const 
         *pfDepth = 0.1f;
 }
 
-struct S_00ca84b0_Entity
+struct hkpRigidBody_Entity
 {
     virtual void vf0();
     int unk4;
-    S_00ca84b0_World* m_pOwningWorld;
+    hkpRigidBody_World* m_pOwningWorld;
     int unkc;
     hkpShape* m_pCollisionShape;
     int unk14;
@@ -1396,22 +1400,22 @@ struct S_00ca84b0_Entity
     int unk58;
     float m_fAllowedPenetrationDepth;  // 0x5c
 
-    void hkpRigidBody_updateCachedShapeInfo(hkpShape* shape, S_00ca84b0_Vector4* extentOut);
-    void UpdateBoundingVolume(S_00ca84b0_World* world, hkpShape* shape);
+    void hkpRigidBody_updateCachedShapeInfo(hkpShape* shape, hkpRigidBody_Vector4* extentOut);
+    void UpdateBoundingVolume(hkpRigidBody_World* world, hkpShape* shape);
     int hkpRigidBody_setShape(hkpShape* shape);
 };
 
 // Sets the entity's collision shape, updating penetration depth and notifying the owning world of the change.
 // @fnv 0x00ca84b0
-// src: HAVOK_LIB 0x00ca84b0
+// src: XBOX_RETAIL_PDB 0x00ca84b0
 // pdb: hkpRigidBody::setShape | hkpRigidBody.obj | retail, upstream name already matches, high
 // pdb params: shape
 // pdb locals: assertBuf, ostr, op, extent
-int S_00ca84b0_Entity::hkpRigidBody_setShape(hkpShape* shape)
+int hkpRigidBody_Entity::hkpRigidBody_setShape(hkpShape* shape)
 {
     if (m_pOwningWorld && m_pOwningWorld->unk94)
     {
-        S_00ca84b0_Op op;
+        hkpRigidBody_Op op;
         op.m_type = 5;
         op.m_pEntity = this;
         op.m_pCollisionShape = shape;
@@ -1432,7 +1436,7 @@ int S_00ca84b0_Entity::hkpRigidBody_setShape(hkpShape* shape)
         oldShape->removeReference();
 
     {
-        __declspec(align(16)) S_00ca84b0_Vector4 extent;
+        __declspec(align(16)) hkpRigidBody_Vector4 extent;
         hkpRigidBody_updateCachedShapeInfo(shape, &extent);
 
         if (oldShape && m_fAllowedPenetrationDepth != 3.40282e38f)
@@ -1455,7 +1459,7 @@ int S_00ca84b0_Entity::hkpRigidBody_setShape(hkpShape* shape)
 }
 
 #include <xmmintrin.h>
-namespace fnv_00ca8af0 {
+namespace fnv_applyPointImpulseAsCriticalOperation {
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
@@ -1510,7 +1514,7 @@ struct EventDispatcher
     void hkpWorld_queueOperation(EventBlock* ev);
 };
 
-struct FUN_00ca8af0_cls
+struct applyPointImpulseAsCriticalOperation_Class
 {
     int unk00;
     int unk04;
@@ -1571,7 +1575,7 @@ struct FUN_00ca8af0_cls
     hkpMotion m_e0;
 
     void hkpRigidBody_applyPointImpulseAsCriticalOperation(void* imp, void* p);
-    void activate_00c9c1d0();
+    void Update_00c9c1d0();
 };
 
 // @fnv 0x00ca8af0
@@ -1579,7 +1583,7 @@ struct FUN_00ca8af0_cls
 // pdb: hkpRigidBody::applyPointImpulseAsCriticalOperation | hkpRigidBody.obj | retail, object-file gap fill, high
 // pdb params: imp, p
 // pdb locals: op
-void FUN_00ca8af0_cls::hkpRigidBody_applyPointImpulseAsCriticalOperation(void* imp, void* p)
+void applyPointImpulseAsCriticalOperation_Class::hkpRigidBody_applyPointImpulseAsCriticalOperation(void* imp, void* p)
 {
     if (m_08 != 0)
     {
@@ -1596,13 +1600,13 @@ void FUN_00ca8af0_cls::hkpRigidBody_applyPointImpulseAsCriticalOperation(void* i
             return;
         }
     }
-    activate_00c9c1d0();
+    Update_00c9c1d0();
     motionVirtual<void(__thiscall*)(hkpMotion*, void*, void*)>(m_e0, 20)(&m_e0, imp, p);
 }
-}  // namespace fnv_00ca8af0
+}  // namespace fnv_applyPointImpulseAsCriticalOperation
 
-extern float DAT_010c7948[];
-struct S_00ca8f50_Info
+extern float g_afByteToFloatTable[];
+struct hkpRigidBody_Info
 {
     int m0;
     int m4;
@@ -1636,10 +1640,10 @@ struct S_00ca8f50_Info
     int unkBC;
 };
 
-struct S_00ca8f50_Src
+struct hkpRigidBody_Src
 {
     bool hkpRigidBody_isDeactivationEnabled();
-    void hkpRigidBody_getCinfo(S_00ca8f50_Info* info);
+    void hkpRigidBody_getCinfo(hkpRigidBody_Info* info);
     int unk0;
     int unk4;
     int unk8;
@@ -1718,12 +1722,12 @@ struct S_00ca8f50_Src
     int unk21C;
 };
 
-// Copies fields from this S_00ca8f50_Src into the given S_00ca8f50_Info, including vectors, a transform, and lookup-table values.
+// Copies fields from this hkpRigidBody_Src into the given hkpRigidBody_Info, including vectors, a transform, and lookup-table values.
 // @fnv 0x00ca8f50
 // src: XBOX_RETAIL_PDB 0x00ca8f50
 // pdb: hkpRigidBody::getCinfo | hkpRigidBody.obj | retail, call graph (shared callers), high
 // pdb params: info
-void S_00ca8f50_Src::hkpRigidBody_getCinfo(S_00ca8f50_Info* info)
+void hkpRigidBody_Src::hkpRigidBody_getCinfo(hkpRigidBody_Info* info)
 {
     info->mBB = m21 & 1;
     info->mB8 = mD0;
@@ -1742,8 +1746,8 @@ void S_00ca8f50_Src::hkpRigidBody_getCinfo(S_00ca8f50_Info* info)
     motionVirtual<void(__thiscall*)(hkpMotion*, hkRotation&)>(mE0, 5)(&mE0, info->m50);
     info->mB4 = *reinterpret_cast<unsigned char*>(&mE0.m_type);
     info->mB6 = mE0.m_kMotionState.m_deactivationClass;
-    info->mA8 = DAT_010c7948[*reinterpret_cast<const unsigned char*>(&mE0.m_kMotionState.m_maxLinearVelocity)];
-    info->mAC = DAT_010c7948[*reinterpret_cast<const unsigned char*>(&mE0.m_kMotionState.m_maxAngularVelocity)];
+    info->mA8 = g_afByteToFloatTable[*reinterpret_cast<const unsigned char*>(&mE0.m_kMotionState.m_maxLinearVelocity)];
+    info->mAC = g_afByteToFloatTable[*reinterpret_cast<const unsigned char*>(&mE0.m_kMotionState.m_maxAngularVelocity)];
     info->m10.m_vComponents = mE0.m_kMotionState.m_transform.m_row3;
     info->m20.m_vComponents = *reinterpret_cast<const __m128*>(&mE0.m_kMotionState.m_kSweptTransform.m_rotation1);
     info->m80.m_vComponents = mE0.m_kMotionState.m_kSweptTransform.m_centerOfMassLocal.m_vComponents;
@@ -1755,14 +1759,14 @@ void S_00ca8f50_Src::hkpRigidBody_getCinfo(S_00ca8f50_Info* info)
     info->m9C = *reinterpret_cast<float*>(&gravityBits);
 }
 
-namespace fnv_00ca9210 {
+namespace fnv_ScalarDeletingDestructor {
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
 
-struct FUN_00ca9210 : hkReferencedObject
+struct hkBaseObject_View : hkReferencedObject
 {
-    FUN_00ca9210();
-    virtual ~FUN_00ca9210() throw();
+    hkBaseObject_View();
+    virtual ~hkBaseObject_View() throw();
     static void operator delete(void* p)
     {
         hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
@@ -1771,10 +1775,11 @@ struct FUN_00ca9210 : hkReferencedObject
 };
 
 // @fnv 0x00ca9210
+// src: EXE 0x00ca9210
 // pdb: hkpRigidBody::`scalar deleting destructor' | hkpRigidBody.obj | retail, vtable slot, high
-FUN_00ca9210::FUN_00ca9210()
+hkBaseObject_View::hkBaseObject_View()
 {}
-}  // namespace fnv_00ca9210
+}  // namespace fnv_ScalarDeletingDestructor
 
 struct Entity;
 struct World;
@@ -1864,8 +1869,8 @@ struct World
     unsigned char unk_d5;
     unsigned char m_d6;
     void __thiscall hkpWorld_queueOperation(void* op);
-    void __thiscall FUN_00c91120();
-    void __thiscall UpdateFields_00c91140();
+    void __thiscall ExecutePendingOperations_Class();
+    void __thiscall ExecutePendingOperationQueues_00c91140();
 };
 
 struct Entity
@@ -1929,8 +1934,8 @@ struct Entity
     int unke0;
     int unke4;
     unsigned char m_e8;
-    unsigned char* __thiscall isActive_00c9bff0(unsigned char* out);
-    void __thiscall activate_00c9c1d0();
+    unsigned char* __thiscall bhkRigidBody_IsActive(unsigned char* out);
+    void __thiscall Update_00c9c1d0();
 };
 
 struct Op
@@ -1944,7 +1949,7 @@ extern void __cdecl hkpWorldCallbackUtil_fireInactiveEntityMoved(World* world, E
 
 // Processes an entity by dispatching an operation, updating the world manager, and handling post-processing callbacks based on world state.
 // @fnv 0x00ca8700
-// src: HAVOK_LIB 0x00ca8700
+// src: XBOX_RETAIL_PDB 0x00ca8700
 // pdb: hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody | hkpRigidBody.obj | retail, upstream name already matches, high
 // pdb params: entity
 // pdb locals: entities, op, assertBuf, ostr
@@ -1976,10 +1981,10 @@ void __cdecl hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBo
     }
 
     unsigned char flag;
-    if (!*apEntity->isActive_00c9bff0(&flag))
+    if (!*apEntity->bhkRigidBody_IsActive(&flag))
     {
         if (world->m_d6 != 0 && apEntity->m_e8 != 5)
-            apEntity->activate_00c9c1d0();
+            apEntity->Update_00c9c1d0();
         hkpWorldCallbackUtil_fireInactiveEntityMoved(world, apEntity);
     }
 
@@ -1990,15 +1995,15 @@ void __cdecl hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBo
     if (world->m_94 == 0 && world->m_9c == 0)
     {
         if (world->m_8c != 0)
-            world->FUN_00c91120();
+            world->ExecutePendingOperations_Class();
         if (world->m_a4 == 1 && world->m_90 != 0)
-            world->UpdateFields_00c91140();
+            world->ExecutePendingOperationQueues_00c91140();
     }
 }
 
 // @fnv 0x00ca8920
 // src: HAVOK_LIB 0x00ca8920
-void __fastcall hkpRigidBody_setInertiaLocal(FUN_00ca8860_cls* body, void*, int inertia)
+void __fastcall hkpRigidBody_setInertiaLocal(setPositionAndRotation_Class* body, void*, int inertia)
 {
     hkpMotion* motion = &body->m_sub;
     typedef void(__thiscall * SetInertia)(hkpMotion*, int);

@@ -4,65 +4,67 @@
 // Game-setting globals whose constructors are inlined (/Od /Ob1). Classes are named by original vtable, collection
 // and init-function addresses; vtables, destructors, the collection and init function stay original (bound by address).
 void SettingT_INIPrefSettingCollection_InitCollection();
-class SetColl_011f35a0_004de4a0
+class g_pINIPrefSettingCollection_SetColl_004de4a0
 {
   public:
     virtual void vfn0();
     virtual void Add(void* setting);
+    virtual void Remove(void* setting);
 };
-extern SetColl_011f35a0_004de4a0* g_coll_011f35a0;
-inline SetColl_011f35a0_004de4a0* GetSetColl_011f35a0_004de4a0()
+extern g_pINIPrefSettingCollection_SetColl_004de4a0* g_coll_g_pINIPrefSettingCollection;
+inline g_pINIPrefSettingCollection_SetColl_004de4a0* GetSetColl_g_pINIPrefSettingCollection_004de4a0()
 {
     int a;
     int b;
     int c;
     SettingT_INIPrefSettingCollection_InitCollection();
-    return g_coll_011f35a0;
+    return g_coll_g_pINIPrefSettingCollection;
 }
-void FUN_0044f570();
-class SetColl_011f96a0_0044f570
+void EnsureINISettingCollection();
+class g_pINISettingCollection_SetColl_0044f570
 {
   public:
     virtual void vfn0();
     virtual void Add(void* setting);
+    virtual void Remove(void* setting);
 };
-extern SetColl_011f96a0_0044f570* g_coll_011f96a0;
-inline SetColl_011f96a0_0044f570* GetSetColl_011f96a0_0044f570()
+extern g_pINISettingCollection_SetColl_0044f570* g_coll_g_pINISettingCollection;
+inline g_pINISettingCollection_SetColl_0044f570* GetSetColl_g_pINISettingCollection_0044f570()
 {
     int a;
     int b;
     int c;
-    FUN_0044f570();
-    return g_coll_011f96a0;
+    EnsureINISettingCollection();
+    return g_coll_g_pINISettingCollection;
 }
-class SettingBase_01012120
+class Setting_SettingBase
 {
   public:
-    SettingBase_01012120(const char* name)
+    Setting_SettingBase(const char* name)
     {
         m_name = name;
     }
-    SettingBase_01012120(const char* name, const char* value)
+    Setting_SettingBase(const char* name, const char* value)
     {
         m_name = name;
         m_uiFilterValue.s = value;
     }
-    SettingBase_01012120(const char* name, int value)
+    Setting_SettingBase(const char* name, int value)
     {
         m_name = name;
         m_uiFilterValue.i = value;
     }
-    SettingBase_01012120(const char* name, float value)
+    Setting_SettingBase(const char* name, float value)
     {
         m_name = name;
         m_uiFilterValue.f = value;
     }
-    SettingBase_01012120(const char* name, bool value)
+    Setting_SettingBase(const char* name, bool value)
     {
         m_name = name;
         m_uiFilterValue.b = value;
     }
-    virtual ~SettingBase_01012120();
+    virtual ~Setting_SettingBase();
     union
     {
         const char* s;
@@ -72,134 +74,142 @@ class SettingBase_01012120
     } m_uiFilterValue;
     const char* m_name;
 };
-class Setting_01017720_011f96a0 : public SettingBase_01012120
+class Setting1_vtable_Setting_011f96a0 : public Setting_SettingBase
 {
   public:
-    Setting_01017720_011f96a0(const char* name) : SettingBase_01012120(name)
+    Setting1_vtable_Setting_011f96a0(const char* name) : Setting_SettingBase(name)
     {
-        GetSetColl_011f96a0_0044f570()->Add(this);
+        GetSetColl_g_pINISettingCollection_0044f570()->Add(this);
     }
-    Setting_01017720_011f96a0(const char* name, const char* value) : SettingBase_01012120(name, value)
+    Setting1_vtable_Setting_011f96a0(const char* name, const char* value) : Setting_SettingBase(name, value)
     {
-        GetSetColl_011f96a0_0044f570()->Add(this);
+        GetSetColl_g_pINISettingCollection_0044f570()->Add(this);
     }
-    Setting_01017720_011f96a0(const char* name, int value) : SettingBase_01012120(name, value)
+    Setting1_vtable_Setting_011f96a0(const char* name, int value) : Setting_SettingBase(name, value)
     {
-        GetSetColl_011f96a0_0044f570()->Add(this);
+        GetSetColl_g_pINISettingCollection_0044f570()->Add(this);
     }
-    Setting_01017720_011f96a0(const char* name, float value) : SettingBase_01012120(name, value)
+    Setting1_vtable_Setting_011f96a0(const char* name, float value) : Setting_SettingBase(name, value)
     {
-        GetSetColl_011f96a0_0044f570()->Add(this);
+        GetSetColl_g_pINISettingCollection_0044f570()->Add(this);
     }
-    Setting_01017720_011f96a0(const char* name, bool value) : SettingBase_01012120(name, value)
+    Setting1_vtable_Setting_011f96a0(const char* name, bool value) : Setting_SettingBase(name, value)
     {
-        GetSetColl_011f96a0_0044f570()->Add(this);
+        GetSetColl_g_pINISettingCollection_0044f570()->Add(this);
     }
-    virtual ~Setting_01017720_011f96a0();
+    virtual ~Setting1_vtable_Setting_011f96a0()
+    {
+        int a;
+        GetSetColl_g_pINISettingCollection_0044f570()->Remove(this);
+    }
 };
-class Setting_01022738_011f35a0 : public SettingBase_01012120
+class _SettingT_VINIPrefSettingCollection_vtable_Setting_011f35a0 : public Setting_SettingBase
 {
   public:
-    Setting_01022738_011f35a0(const char* name) : SettingBase_01012120(name)
+    _SettingT_VINIPrefSettingCollection_vtable_Setting_011f35a0(const char* name) : Setting_SettingBase(name)
     {
-        GetSetColl_011f35a0_004de4a0()->Add(this);
+        GetSetColl_g_pINIPrefSettingCollection_004de4a0()->Add(this);
     }
-    Setting_01022738_011f35a0(const char* name, const char* value) : SettingBase_01012120(name, value)
+    _SettingT_VINIPrefSettingCollection_vtable_Setting_011f35a0(const char* name, const char* value) : Setting_SettingBase(name, value)
     {
-        GetSetColl_011f35a0_004de4a0()->Add(this);
+        GetSetColl_g_pINIPrefSettingCollection_004de4a0()->Add(this);
     }
-    Setting_01022738_011f35a0(const char* name, int value) : SettingBase_01012120(name, value)
+    _SettingT_VINIPrefSettingCollection_vtable_Setting_011f35a0(const char* name, int value) : Setting_SettingBase(name, value)
     {
-        GetSetColl_011f35a0_004de4a0()->Add(this);
+        GetSetColl_g_pINIPrefSettingCollection_004de4a0()->Add(this);
     }
-    Setting_01022738_011f35a0(const char* name, float value) : SettingBase_01012120(name, value)
+    _SettingT_VINIPrefSettingCollection_vtable_Setting_011f35a0(const char* name, float value) : Setting_SettingBase(name, value)
     {
-        GetSetColl_011f35a0_004de4a0()->Add(this);
+        GetSetColl_g_pINIPrefSettingCollection_004de4a0()->Add(this);
     }
-    Setting_01022738_011f35a0(const char* name, bool value) : SettingBase_01012120(name, value)
+    _SettingT_VINIPrefSettingCollection_vtable_Setting_011f35a0(const char* name, bool value) : Setting_SettingBase(name, value)
     {
-        GetSetColl_011f35a0_004de4a0()->Add(this);
+        GetSetColl_g_pINIPrefSettingCollection_004de4a0()->Add(this);
     }
-    virtual ~Setting_01022738_011f35a0();
+    virtual ~_SettingT_VINIPrefSettingCollection_vtable_Setting_011f35a0()
+    {
+        int a;
+        GetSetColl_g_pINIPrefSettingCollection_004de4a0()->Remove(this);
+    }
 };
-extern const char s_01094eb8[];
-extern const char s_01094ed8[];
-extern const char s_01095074[];
-extern const char s_0109528c[];
-extern const char s_010952b0[];
-extern const char s_010952c4[];
-extern const char s_010952e4[];
-extern const char s_010952f8[];
-extern const char s_01095320[];
-extern const char s_01095334[];
-extern const char s_01095364[];
-extern const char s_01095378[];
-extern const char s_010953a4[];
-extern const char s_010953b8[];
-extern const char s_010953e4[];
-extern const char s_010953f8[];
-extern const char s_01095420[];
-extern const char s_01095434[];
-extern const char s_0109545c[];
-extern const char s_0109589c[];
-extern const char s_010958b4[];
-extern const char s_010958d4[];
-extern const char s_010958f0[];
-extern const char s_01095910[];
-extern const char s_01095930[];
-extern const char s_01095954[];
-extern const char s_01095978[];
-extern const char s_010959a4[];
-extern const char s_010959c8[];
-extern const char s_010a325c[];
-extern const char s_010a3270[];
-extern const char s_010a328c[];
-extern const char s_010a32a8[];
-extern const char s_010a32b8[];
-extern const char s_010a32c8[];
-extern const char s_010a32d8[];
-extern const char s_010a32ec[];
-extern const char s_010a3758[];
-extern const char s_010a3774[];
-extern const char s_010a3790[];
-extern const char s_010a37ac[];
-extern const char s_010a37c8[];
-extern const char s_010a37e4[];
-extern const char s_010a3800[];
-extern const char s_010a3820[];
-extern const char s_010a3838[];
-extern const char s_010a3850[];
-extern const char s_010a386c[];
-extern const char s_010a388c[];
-extern const char s_010a38ac[];
-extern const char s_010a38d0[];
-extern const char s_010a38f4[];
-extern const char s_010a390c[];
-extern const char s_010a3924[];
-extern const char s_010a3944[];
-extern const char s_010a41a0[];
-extern const char s_010a41c0[];
-extern const char s_010a41d0[];
-extern const char s_010a41f4[];
-extern const char s_010a4210[];
-extern const char s_010a4228[];
-extern const char s_010c1774[];
-extern const char s_010c179c[];
-extern const char s_010c17dc[];
-extern const char s_010c180c[];
-extern const char s_010c2820[];
-extern const char s_010c2844[];
-extern const char s_010c2864[];
-extern const char s_010c2884[];
-extern const char s_010c289c[];
-extern const char s_010c28b0[];
-extern const char s_010c28cc[];
-extern const char s_010c28f0[];
-extern const char s_010c291c[];
-extern const char s_010c2938[];
-extern const char s_010c2958[];
-extern const char s_010c2978[];
-extern const char s_010f1dbc[];
-extern const char s_010f1ddc[];
-extern const char s_010f1df8[];
+extern const char str_InterfaceInterfaceSharedTai[];
+extern const char str_SDefaultTexAtlas[];
+extern const char str_IDebugTextFontMenu[];
+extern const char str_DataFontsGlowMonofontoLargeFnt[];
+extern const char str_SFontFile1Fonts[];
+extern const char str_DataFontsMonofontoLargeFnt[];
+extern const char str_SFontFile2Fonts[];
+extern const char str_DataFontsGlowMonofontoMediumFnt[];
+extern const char str_SFontFile3Fonts[];
+extern const char str_DataFontsMonofontoVeryLarge02[];
+extern const char str_SFontFile4Fonts[];
+extern const char str_DataFontsFixedsysCompUniformWidthFnt[];
+extern const char str_SFontFile5Fonts[];
+extern const char str_DataFontsGlowMonofontoVLDialogsFnt[];
+extern const char str_SFontFile6Fonts[];
+extern const char str_DataFontsBakedInMonofontoLargeFnt[];
+extern const char str_SFontFile7Fonts[];
+extern const char str_DataFontsGlowFuturaCapsLargeFnt[];
+extern const char str_SFontFile8Fonts[];
+extern const char str_BUseJoystickControls[];
+extern const char str_BBackgroundKeyboardControls[];
+extern const char str_BBackgroundMouseControls[];
+extern const char str_FForegroundMouseMultControls[];
+extern const char str_FForegroundMouseBaseControls[];
+extern const char str_FForegroundMouseAccelTopControls[];
+extern const char str_FForegroundMouseAccelBaseControls[];
+extern const char str_ILanguageControls[];
+extern const char str_UXenonPresenceUpdateIntervalOnline[];
+extern const char str_BXenonLoadDownloadedContentOnline[];
+extern const char str_BEnableAudioAudio[];
+extern const char str_FDialogMinDistanceAudio[];
+extern const char str_FDialogMaxDistanceAudio[];
+extern const char str_FDawnTimeAudio[];
+extern const char str_FDayTimeAudio[];
+extern const char str_FDuskTimeAudio[];
+extern const char str_FNightTimeAudio[];
+extern const char str_BMultiThreadAudioAudio[];
+extern const char str_FDefaultMasterVolumeAudio[];
+extern const char str_FDefaultFootVolumeAudio[];
+extern const char str_FDefaultVoiceVolumeAudio[];
+extern const char str_FDefaultEffectsVolumeAudio[];
+extern const char str_FDefaultMusicVolumeAudio[];
+extern const char str_FDefaultRadioVolumeAudio[];
+extern const char str_BUseAudioDebugInformationAudio[];
+extern const char str_FAudioDebugDelayAudio[];
+extern const char str_FMasterVolumeMultAudio[];
+extern const char str_FDialogueFadeDecibelsAudio[];
+extern const char str_FDialogueFadeSecondsInAudio[];
+extern const char str_FDialogueFadeSecondsOutAudio[];
+extern const char str_IAttenuationEffectiveSilenceAudio[];
+extern const char str_IAttenuationDialogMenuMuteAudio[];
+extern const char str_BEnableAudioCacheAudio[];
+extern const char str_IAudioCacheSizeAudio[];
+extern const char str_IMaxSizeForCachedSoundAudio[];
+extern const char str_IAudioHWThreadAudio[];
+extern const char str_BEnableEnviroEffectsOnPCAudio[];
+extern const char str_IMaxFXAudio[];
+extern const char str_IVoiceDecodeBufferSizeAudio[];
+extern const char str_FFilterDistortionGainAudio[];
+extern const char str_FFilterPEQGainAudio[];
+extern const char str_FFilterdBAttenuationAudio[];
+extern const char str_IPostProcessMilliseconds[];
+extern const char str_iPostProcessMillisecondsLoadingQueue[];
+extern const char str_IPostProcessMillisecondsEditor[];
+extern const char str_IPostProcessTaskWarningMilliseconds[];
+extern const char str_FNoLODFarDistanceMinDisplay[];
+extern const char str_FNoLODFarDistanceMaxDisplay[];
+extern const char str_FNoLODFarDistancePctDisplay[];
+extern const char str_FNearDistanceDisplay[];
+extern const char str_FDefaultFOVDisplay[];
+extern const char str_FDefaultWorldFOVDisplay[];
+extern const char str_FDefault1stPersonFOVDisplay[];
+extern const char str_FPipboy1stPersonFOVDisplay[];
+extern const char str_BAutoViewDistanceDisplay[];
+extern const char str_IAutoViewLowFrameRateDisplay[];
+extern const char str_IAutoViewHiFrameRateDisplay[];
+extern const char str_IAutoViewMinDistanceDisplay[];
+extern const char str_BPreloadIntroSequenceGeneral[];
+extern const char str_IPreloadSizeLimitGeneral[];
+extern const char str_IIntroSequencePriorityGeneral[];
 #endif

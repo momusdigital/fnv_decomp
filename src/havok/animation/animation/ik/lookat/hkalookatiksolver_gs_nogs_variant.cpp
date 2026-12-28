@@ -6,26 +6,26 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include <xmmintrin.h>
 float __cdecl ClampAsin(float value);
-float __cdecl Hkaskeletonutils_ForwardCall_00ce00f0(float a, float b);
-extern "C" const double DAT_01032980;
+float __cdecl ForwardAtan2(float a, float b);
+extern "C" const double kDouble_0p0001;
 // 1.0e-4, the length epsilon
 static const float kZero = 0.0f;
-void __cdecl Object_ProcessAndReturnValue_00ce01c0(__m128* vec);
+void __cdecl ConvertCartesianToSpherical(__m128* vec);
 
 #include <math.h>
 typedef float hkReal;
 typedef __m128 hkQuadReal;
-extern const hkQuadReal DAT_010c71e0;
-extern const hkQuadReal DAT_01017d10;  // hkVector4::setAbs4 absMask
+extern const hkQuadReal g_rotationOffset_010c71e0;
+extern const hkQuadReal absMask_01017d10;  // hkVector4::setAbs4 absMask
 
-class S00ce0290_hkBool
+class hkaLookAtIkSolver_hkBool
 {
   public:
-    __forceinline S00ce0290_hkBool(bool b)
+    __forceinline hkaLookAtIkSolver_hkBool(bool b)
     {
         m_cBooleanValue = static_cast<char>(b);
     }
-    __forceinline S00ce0290_hkBool& operator=(bool e)
+    __forceinline hkaLookAtIkSolver_hkBool& operator=(bool e)
     {
         m_cBooleanValue = static_cast<char>(e);
         return *this;
@@ -35,10 +35,10 @@ class S00ce0290_hkBool
     char m_cBooleanValue;
 };
 
-class S00ce0290_hkSimdReal
+class hkaLookAtIkSolver_hkSimdReal
 {
   public:
-    __forceinline S00ce0290_hkSimdReal(const hkQuadReal& x) : m_vValue(x)
+    __forceinline hkaLookAtIkSolver_hkSimdReal(const hkQuadReal& x) : m_vValue(x)
     {}
     __forceinline operator hkReal() const
     {
@@ -58,14 +58,14 @@ class S00ce0290_hkSimdReal
   private:
     hkQuadReal m_vValue;
 };
-typedef const S00ce0290_hkSimdReal& S00ce0290_hkSimdRealParameter;
+typedef const hkaLookAtIkSolver_hkSimdReal& hkaLookAtIkSolver_hkSimdRealParameter;
 
-__forceinline S00ce0290_hkSimdReal operator/(S00ce0290_hkSimdRealParameter r, S00ce0290_hkSimdRealParameter s)
+__forceinline hkaLookAtIkSolver_hkSimdReal operator/(hkaLookAtIkSolver_hkSimdRealParameter r, hkaLookAtIkSolver_hkSimdRealParameter s)
 {
     return _mm_div_ss(r.getQuad(), s.getQuad());
 }
 
-class S00ce0290_hkVector4Comparison
+class hkaLookAtIkSolver_hkVector4Comparison
 {
   public:
     enum Mask
@@ -79,13 +79,13 @@ class S00ce0290_hkVector4Comparison
     hkQuadReal m_uiMask;
 };
 
-class S00ce0290_hkMatrix3;
-class S00ce0290_hkQuaternion;
+class hkaLookAtIkSolver_hkMatrix3;
+class hkQuaternion_hkQuaternion;
 
-class S00ce0290_hkVector4
+class hkaLookAtIkSolver_hkVector4
 {
   public:
-    __forceinline void operator=(const S00ce0290_hkVector4& v)
+    __forceinline void operator=(const hkaLookAtIkSolver_hkVector4& v)
     {
         m_vComponents = v.m_vComponents;
     }
@@ -109,28 +109,28 @@ class S00ce0290_hkVector4
     {
         m_vComponents = _mm_setzero_ps();
     }
-    __forceinline void setAdd4(const S00ce0290_hkVector4& v0, const S00ce0290_hkVector4& v1)
+    __forceinline void setAdd4(const hkaLookAtIkSolver_hkVector4& v0, const hkaLookAtIkSolver_hkVector4& v1)
     {
         m_vComponents = _mm_add_ps(v0.m_vComponents, v1.m_vComponents);
     }
-    __forceinline void setSub4(const S00ce0290_hkVector4& v0, const S00ce0290_hkVector4& v1)
+    __forceinline void setSub4(const hkaLookAtIkSolver_hkVector4& v0, const hkaLookAtIkSolver_hkVector4& v1)
     {
         m_vComponents = _mm_sub_ps(v0.m_vComponents, v1.m_vComponents);
     }
-    __forceinline void setMul4(const S00ce0290_hkVector4& a, const S00ce0290_hkVector4& b)
+    __forceinline void setMul4(const hkaLookAtIkSolver_hkVector4& a, const hkaLookAtIkSolver_hkVector4& b)
     {
         m_vComponents = _mm_mul_ps(a.m_vComponents, b.m_vComponents);
     }
-    __forceinline void addMul4(const S00ce0290_hkVector4& x, const S00ce0290_hkVector4& y)
+    __forceinline void addMul4(const hkaLookAtIkSolver_hkVector4& x, const hkaLookAtIkSolver_hkVector4& y)
     {
         m_vComponents = _mm_add_ps(m_vComponents, _mm_mul_ps(x.m_vComponents, y.m_vComponents));
     }
-    __forceinline void setAddMul4(const S00ce0290_hkVector4& a, const S00ce0290_hkVector4& x,
-                                  const S00ce0290_hkVector4& y)
+    __forceinline void setAddMul4(const hkaLookAtIkSolver_hkVector4& a, const hkaLookAtIkSolver_hkVector4& x,
+                                  const hkaLookAtIkSolver_hkVector4& y)
     {
         m_vComponents = _mm_add_ps(a.m_vComponents, _mm_mul_ps(x.m_vComponents, y.m_vComponents));
     }
-    __forceinline void setCross(const S00ce0290_hkVector4& v0, const S00ce0290_hkVector4& v1)
+    __forceinline void setCross(const hkaLookAtIkSolver_hkVector4& v0, const hkaLookAtIkSolver_hkVector4& v1)
     {
         hkQuadReal cross0;
         cross0 = _mm_mul_ps(_mm_shuffle_ps(v0.m_vComponents, v0.m_vComponents, _MM_SHUFFLE(3, 0, 2, 1)),
@@ -140,35 +140,35 @@ class S00ce0290_hkVector4
                             _mm_shuffle_ps(v1.m_vComponents, v1.m_vComponents, _MM_SHUFFLE(3, 0, 2, 1)));
         m_vComponents = _mm_sub_ps(cross0, cross1);
     }
-    __forceinline S00ce0290_hkVector4Comparison compareLessThanEqual4(const S00ce0290_hkVector4& a) const
+    __forceinline hkaLookAtIkSolver_hkVector4Comparison compareLessThanEqual4(const hkaLookAtIkSolver_hkVector4& a) const
     {
-        S00ce0290_hkVector4Comparison m;
+        hkaLookAtIkSolver_hkVector4Comparison m;
         m.m_uiMask = _mm_cmple_ps(m_vComponents, a.m_vComponents);
         return m;
     }
-    __forceinline void setAbs4(const S00ce0290_hkVector4& v)
+    __forceinline void setAbs4(const hkaLookAtIkSolver_hkVector4& v)
     {
-        m_vComponents = _mm_and_ps(v.m_vComponents, DAT_01017d10);
+        m_vComponents = _mm_and_ps(v.m_vComponents, absMask_01017d10);
     }
-    __forceinline void setMin4(const S00ce0290_hkVector4& a, const S00ce0290_hkVector4& b)
+    __forceinline void setMin4(const hkaLookAtIkSolver_hkVector4& a, const hkaLookAtIkSolver_hkVector4& b)
     {
         m_vComponents = _mm_min_ps(a.getQuad(), b.getQuad());
     }
-    __forceinline void setMax4(const S00ce0290_hkVector4& a, const S00ce0290_hkVector4& b)
+    __forceinline void setMax4(const hkaLookAtIkSolver_hkVector4& a, const hkaLookAtIkSolver_hkVector4& b)
     {
         m_vComponents = _mm_max_ps(a.getQuad(), b.getQuad());
     }
-    __forceinline S00ce0290_hkSimdReal dot3(const S00ce0290_hkVector4& a) const
+    __forceinline hkaLookAtIkSolver_hkSimdReal dot3(const hkaLookAtIkSolver_hkVector4& a) const
     {
         hkQuadReal x2 = _mm_mul_ps(m_vComponents, a.m_vComponents);
         hkQuadReal xySum = _mm_add_ss(_mm_shuffle_ps(x2, x2, _MM_SHUFFLE(1, 1, 1, 1)), x2);
         return _mm_add_ss(_mm_shuffle_ps(x2, x2, _MM_SHUFFLE(2, 2, 2, 2)), xySum);
     }
-    __forceinline S00ce0290_hkSimdReal length3() const
+    __forceinline hkaLookAtIkSolver_hkSimdReal length3() const
     {
         return _mm_sqrt_ss(this->dot3(*this).getQuad());
     }
-    __forceinline S00ce0290_hkSimdReal lengthInverse3() const
+    __forceinline hkaLookAtIkSolver_hkSimdReal lengthInverse3() const
     {
         const hkQuadReal half = _mm_set_ss(0.5f);
         const hkQuadReal three = _mm_set_ss(3.0f);
@@ -204,7 +204,7 @@ class S00ce0290_hkVector4
             m_vComponents = _mm_shuffle_ps(m_vComponents, m_vComponents, _MM_SHUFFLE(3, 3, 3, 3));
         }
     }
-    __forceinline void setBroadcast(const S00ce0290_hkVector4& v, int i)
+    __forceinline void setBroadcast(const hkaLookAtIkSolver_hkVector4& v, int i)
     {
         if (i == 0)
         {
@@ -223,63 +223,63 @@ class S00ce0290_hkVector4
             m_vComponents = _mm_shuffle_ps(v.m_vComponents, v.m_vComponents, _MM_SHUFFLE(3, 3, 3, 3));
         }
     }
-    __forceinline int equals3(const S00ce0290_hkVector4& v, hkReal epsilon) const
+    __forceinline int equals3(const hkaLookAtIkSolver_hkVector4& v, hkReal epsilon) const
     {
-        S00ce0290_hkVector4 t;
+        hkaLookAtIkSolver_hkVector4 t;
         t.setSub4(*this, v);
         t.setAbs4(t);
-        S00ce0290_hkVector4 epsilon_v;
+        hkaLookAtIkSolver_hkVector4 epsilon_v;
         epsilon_v.setAll3(epsilon);
-        return t.compareLessThanEqual4(epsilon_v).allAreSet(S00ce0290_hkVector4Comparison::MASK_XYZ);
+        return t.compareLessThanEqual4(epsilon_v).allAreSet(hkaLookAtIkSolver_hkVector4Comparison::MASK_XYZ);
     }
     __forceinline hkReal& operator()(int a)
     {
         return reinterpret_cast<hkReal*>(&m_vComponents)[a];
     }
-    __forceinline void SetRotatedDirection(const S00ce0290_hkQuaternion& quat, const S00ce0290_hkVector4& direction);
-    void hkVector4_setMul3(const S00ce0290_hkMatrix3& a, const S00ce0290_hkVector4& b);
+    __forceinline void SetRotatedDirection(const hkQuaternion_hkQuaternion& quat, const hkaLookAtIkSolver_hkVector4& direction);
+    void hkVector4_setMul3(const hkaLookAtIkSolver_hkMatrix3& a, const hkaLookAtIkSolver_hkVector4& b);
 
     hkQuadReal m_vComponents;
 };
 
-class S00ce0290_hkQuaternion
+class hkQuaternion_hkQuaternion
 {
   public:
-    __forceinline S00ce0290_hkQuaternion()
+    __forceinline hkQuaternion_hkQuaternion()
     {}
-    __forceinline void operator=(const S00ce0290_hkQuaternion& q)
+    __forceinline void operator=(const hkQuaternion_hkQuaternion& q)
     {
         m_vec = q.m_vec;
     }
-    __forceinline const S00ce0290_hkVector4& getImag() const
+    __forceinline const hkaLookAtIkSolver_hkVector4& getImag() const
     {
         return m_vec;
     }
-    void hkQuaternion_setAxisAngle(const S00ce0290_hkVector4& axis, hkReal angle);
-    void setMul(const S00ce0290_hkQuaternion& q0, const S00ce0290_hkQuaternion& q1);
-    void SetQuaternionProduct(const S00ce0290_hkQuaternion& q);  // mul
-    S00ce0290_hkVector4 m_vec;
+    void hkQuaternion_setAxisAngle(const hkaLookAtIkSolver_hkVector4& axis, hkReal angle);
+    void setMul(const hkQuaternion_hkQuaternion& q0, const hkQuaternion_hkQuaternion& q1);
+    void SetQuaternionProduct(const hkQuaternion_hkQuaternion& q);  // mul
+    hkaLookAtIkSolver_hkVector4 m_vec;
 };
 
-__forceinline void S00ce0290_hkVector4::SetRotatedDirection(const S00ce0290_hkQuaternion& quat,
-                                                            const S00ce0290_hkVector4& direction)
+__forceinline void hkaLookAtIkSolver_hkVector4::SetRotatedDirection(const hkQuaternion_hkQuaternion& quat,
+                                                            const hkaLookAtIkSolver_hkVector4& direction)
 {
-    S00ce0290_hkVector4 minusHalf;
-    minusHalf.getQuad() = DAT_010c71e0;
-    S00ce0290_hkVector4 qreal;
+    hkaLookAtIkSolver_hkVector4 minusHalf;
+    minusHalf.getQuad() = g_rotationOffset_010c71e0;
+    hkaLookAtIkSolver_hkVector4 qreal;
     qreal.setBroadcast(quat.m_vec, 3);
-    S00ce0290_hkVector4 q2minus1;
+    hkaLookAtIkSolver_hkVector4 q2minus1;
     q2minus1.setAddMul4(minusHalf, qreal, qreal);
 
-    S00ce0290_hkVector4 ret;
+    hkaLookAtIkSolver_hkVector4 ret;
     ret.setMul4(direction, q2minus1);
 
-    S00ce0290_hkVector4 imagDotDir;
+    hkaLookAtIkSolver_hkVector4 imagDotDir;
     imagDotDir.getQuad() = quat.getImag().dot3(direction).getQuad();
     imagDotDir.broadcast(0);
     ret.addMul4(imagDotDir, quat.getImag());
 
-    S00ce0290_hkVector4 imagCrossDir;
+    hkaLookAtIkSolver_hkVector4 imagCrossDir;
     imagCrossDir.setCross(quat.getImag(), direction);
     ret.addMul4(qreal, imagCrossDir);
 
@@ -287,65 +287,65 @@ __forceinline void S00ce0290_hkVector4::SetRotatedDirection(const S00ce0290_hkQu
 }
 
 // local form of hkMatrix3: 0x00ce0290 needs inline matrix construction/setCols and QsTransform getters; shared out-of-line calls do not reproduce exe bytes.
-class S00ce0290_hkMatrix3
+class hkaLookAtIkSolver_hkMatrix3
 {
   public:
-    __forceinline S00ce0290_hkMatrix3()
+    __forceinline hkaLookAtIkSolver_hkMatrix3()
     {}
-    __forceinline void setCols(const S00ce0290_hkVector4& c0, const S00ce0290_hkVector4& c1,
-                               const S00ce0290_hkVector4& c2)
+    __forceinline void setCols(const hkaLookAtIkSolver_hkVector4& c0, const hkaLookAtIkSolver_hkVector4& c1,
+                               const hkaLookAtIkSolver_hkVector4& c2)
     {
         m_kColumn0 = c0;
         m_kColumn1 = c1;
         m_kColumn2 = c2;
     }
-    void FUN_00cd4ba0(const S00ce0290_hkMatrix3& s);
-    S00ce0290_hkVector4 m_kColumn0;
-    S00ce0290_hkVector4 m_kColumn1;
-    S00ce0290_hkVector4 m_kColumn2;
+    void _setTranspose(const hkaLookAtIkSolver_hkMatrix3& s);
+    hkaLookAtIkSolver_hkVector4 m_kColumn0;
+    hkaLookAtIkSolver_hkVector4 m_kColumn1;
+    hkaLookAtIkSolver_hkVector4 m_kColumn2;
 };
 
 // local form of hkQsTransform: 0x00ce0290 needs inline matrix construction/setCols and QsTransform getters; shared out-of-line calls do not reproduce exe bytes.
-class S00ce0290_hkQsTransform
+class hkaLookAtIkSolver_hkQsTransform
 {
   public:
-    __forceinline const S00ce0290_hkVector4& getTranslation() const
+    __forceinline const hkaLookAtIkSolver_hkVector4& getTranslation() const
     {
         return m_vTranslation;
     }
-    __forceinline const S00ce0290_hkQuaternion& getRotation() const
+    __forceinline const hkQuaternion_hkQuaternion& getRotation() const
     {
         return m_rotation;
     }
-    S00ce0290_hkVector4 m_vTranslation;
-    S00ce0290_hkQuaternion m_rotation;
-    S00ce0290_hkVector4 m_vScale;
+    hkaLookAtIkSolver_hkVector4 m_vTranslation;
+    hkQuaternion_hkQuaternion m_rotation;
+    hkaLookAtIkSolver_hkVector4 m_vScale;
 };
 
-__forceinline hkReal S00ce0290_sqrt(hkReal r)
+__forceinline hkReal solve_sqrt(hkReal r)
 {
     return sqrtf(r);
 }
-__forceinline hkReal S00ce0290_fabs(hkReal r)
+__forceinline hkReal solve_fabs(hkReal r)
 {
     return fabsf(r);
 }
-__forceinline hkReal S00ce0290_sin(hkReal r)
+__forceinline hkReal solve_sin(hkReal r)
 {
     return sinf(r);
 }
-__forceinline hkReal S00ce0290_cos(hkReal r)
+__forceinline hkReal solve_cos(hkReal r)
 {
     return cosf(r);
 }
-__forceinline hkReal S00ce0290_max2(hkReal x, hkReal y)
+__forceinline hkReal solve_max2(hkReal x, hkReal y)
 {
     return x > y ? x : y;
 }
 
 inline hkReal __cdecl ClampedAcos(hkReal r)
 {
-    if (S00ce0290_fabs(r) >= 1.0f)
+    if (solve_fabs(r) >= 1.0f)
     {
         r = (r > 0) ? 0 : 3.14159265358979f;
         return r;
@@ -353,14 +353,14 @@ inline hkReal __cdecl ClampedAcos(hkReal r)
     return acosf(r);
 }
 
-class S00ce0290_LookAt
+class hkaLookAtIkSolver_LookAt
 {
   public:
     struct Setup
     {
-        S00ce0290_hkVector4 m_kFirstVector;
-        S00ce0290_hkVector4 m_kMiddleVector;
-        S00ce0290_hkVector4 m_kThirdVector;
+        hkaLookAtIkSolver_hkVector4 m_kFirstVector;
+        hkaLookAtIkSolver_hkVector4 m_kMiddleVector;
+        hkaLookAtIkSolver_hkVector4 m_kThirdVector;
         hkReal m_fTrailingReal;
     };
     struct BoneTransformRange
@@ -369,49 +369,49 @@ class S00ce0290_LookAt
         hkReal m_fSecondRangeValue;
         hkReal m_fThirdRangeValue;
         hkReal m_fFourthRangeValue;
-        S00ce0290_hkVector4 m_kRangeVector;
+        hkaLookAtIkSolver_hkVector4 m_kRangeVector;
     };
-    static S00ce0290_hkBool __cdecl hkaLookAtIkSolver_solve(const Setup& setup, const S00ce0290_hkVector4& targetMS, hkReal gain,
-                                                 S00ce0290_hkQsTransform& boneModelSpaceInOut,
+    static hkaLookAtIkSolver_hkBool __cdecl hkaLookAtIkSolver_solve(const Setup& setup, const hkaLookAtIkSolver_hkVector4& targetMS, hkReal gain,
+                                                 hkaLookAtIkSolver_hkQsTransform& boneModelSpaceInOut,
                                                  const BoneTransformRange* range);
-    static void __cdecl HkalookatiksolverGsEhscNogsNoehsc_UpdateState_00ce0110(S00ce0290_hkVector4& sphericalInCartesianOut);
-    static void __cdecl Object_ProcessAndReturnValue_00ce01c0(S00ce0290_hkVector4& cartesianInSphericalOut);
+    static void __cdecl ConvertSphericalToCartesian(hkaLookAtIkSolver_hkVector4& sphericalInCartesianOut);
+    static void __cdecl ConvertCartesianToSpherical(hkaLookAtIkSolver_hkVector4& cartesianInSphericalOut);
 };
 
 // @fnv 0x00ce0290
-// src: COMMUNITY 0x00ce0290
+// src: XBOX_RETAIL_PDB 0x00ce0290
 // pdb: hkaLookAtIkSolver::solve | hkaLookAtIkSolver.obj | retail, upstream name already matches, high
 // pdb params: setup, targetMS, gain, boneModelSpaceInOut, range
 // pdb locals: vecToTargetMS, assertBuf, ostr, cross, q, limitedVec, worldFromFSU, fsuFromWorld, sideAxisMS, vec, qCorrection, crossCorrection
-S00ce0290_hkBool __cdecl S00ce0290_LookAt::hkaLookAtIkSolver_solve(const Setup& setup, const S00ce0290_hkVector4& targetMS,
-                                                        hkReal gain, S00ce0290_hkQsTransform& boneModelSpaceInOut,
+hkaLookAtIkSolver_hkBool __cdecl hkaLookAtIkSolver_LookAt::hkaLookAtIkSolver_solve(const Setup& setup, const hkaLookAtIkSolver_hkVector4& targetMS,
+                                                        hkReal gain, hkaLookAtIkSolver_hkQsTransform& boneModelSpaceInOut,
                                                         const BoneTransformRange* range)
 {
     hkReal limitAngle = setup.m_fTrailingReal;
     if (range)
     {
-        limitAngle = S00ce0290_fabs(range->m_fThirdRangeValue);
-        limitAngle = S00ce0290_max2(limitAngle, S00ce0290_fabs(range->m_fFourthRangeValue));
-        limitAngle = S00ce0290_max2(limitAngle, S00ce0290_fabs(range->m_fFirstRangeValue));
-        limitAngle = S00ce0290_max2(limitAngle, S00ce0290_fabs(range->m_fSecondRangeValue));
+        limitAngle = solve_fabs(range->m_fThirdRangeValue);
+        limitAngle = solve_max2(limitAngle, solve_fabs(range->m_fFourthRangeValue));
+        limitAngle = solve_max2(limitAngle, solve_fabs(range->m_fFirstRangeValue));
+        limitAngle = solve_max2(limitAngle, solve_fabs(range->m_fSecondRangeValue));
     }
 
-    const S00ce0290_hkVector4& bonePosMS = boneModelSpaceInOut.getTranslation();
-    S00ce0290_hkVector4 vecToTargetMS;
+    const hkaLookAtIkSolver_hkVector4& bonePosMS = boneModelSpaceInOut.getTranslation();
+    hkaLookAtIkSolver_hkVector4 vecToTargetMS;
     vecToTargetMS.setSub4(targetMS, bonePosMS);
     const hkReal targetDist = vecToTargetMS.length3();
     vecToTargetMS.normalize3();
 
-    S00ce0290_hkBool insideLimits(true);
+    hkaLookAtIkSolver_hkBool insideLimits(true);
 
     const hkReal cosTargetAngle = vecToTargetMS.dot3(setup.m_kThirdVector);
-    const hkReal cosLimitAngle = S00ce0290_cos(limitAngle);
+    const hkReal cosLimitAngle = solve_cos(limitAngle);
     if (cosTargetAngle < cosLimitAngle)
     {
-        S00ce0290_hkVector4 cross;
+        hkaLookAtIkSolver_hkVector4 cross;
         cross.setCross(setup.m_kThirdVector, vecToTargetMS);
         cross.normalize3();
-        S00ce0290_hkQuaternion q;
+        hkQuaternion_hkQuaternion q;
         q.hkQuaternion_setAxisAngle(cross, limitAngle);
         vecToTargetMS.SetRotatedDirection(q, setup.m_kThirdVector);
         insideLimits = false;
@@ -419,29 +419,29 @@ S00ce0290_hkBool __cdecl S00ce0290_LookAt::hkaLookAtIkSolver_solve(const Setup& 
 
     if (range)
     {
-        S00ce0290_hkVector4 vecToTargetMSOld = vecToTargetMS;
+        hkaLookAtIkSolver_hkVector4 vecToTargetMSOld = vecToTargetMS;
 
-        S00ce0290_hkVector4 sideAxisMS;
+        hkaLookAtIkSolver_hkVector4 sideAxisMS;
         sideAxisMS.setCross(range->m_kRangeVector, setup.m_kThirdVector);
 
-        S00ce0290_hkMatrix3 worldFromFSU;
-        S00ce0290_hkMatrix3 fsuFromWorld;
+        hkaLookAtIkSolver_hkMatrix3 worldFromFSU;
+        hkaLookAtIkSolver_hkMatrix3 fsuFromWorld;
         worldFromFSU.setCols(setup.m_kThirdVector, sideAxisMS, range->m_kRangeVector);
-        fsuFromWorld.FUN_00cd4ba0(worldFromFSU);
+        fsuFromWorld._setTranspose(worldFromFSU);
 
-        S00ce0290_hkVector4 vec;
+        hkaLookAtIkSolver_hkVector4 vec;
         vec.hkVector4_setMul3(fsuFromWorld, vecToTargetMS);
-        Object_ProcessAndReturnValue_00ce01c0(vec);
+        ConvertCartesianToSpherical(vec);
 
-        S00ce0290_hkVector4 maxVec;
+        hkaLookAtIkSolver_hkVector4 maxVec;
         maxVec.set(3.40282e+38f, range->m_fThirdRangeValue, range->m_fFirstRangeValue, 0.0f);
-        S00ce0290_hkVector4 minVec;
+        hkaLookAtIkSolver_hkVector4 minVec;
         minVec.set(-3.40282e+38f, range->m_fFourthRangeValue, range->m_fSecondRangeValue, 0.0f);
 
-        S00ce0290_hkVector4 limitedVec = vec;
+        hkaLookAtIkSolver_hkVector4 limitedVec = vec;
         limitedVec.setMin4(limitedVec, maxVec);
         limitedVec.setMax4(limitedVec, minVec);
-        HkalookatiksolverGsEhscNogsNoehsc_UpdateState_00ce0110(limitedVec);
+        ConvertSphericalToCartesian(limitedVec);
 
         vecToTargetMS.hkVector4_setMul3(worldFromFSU, limitedVec);
 
@@ -452,27 +452,27 @@ S00ce0290_hkBool __cdecl S00ce0290_LookAt::hkaLookAtIkSolver_solve(const Setup& 
     }
 
     {
-        S00ce0290_hkVector4 fwdMS;
+        hkaLookAtIkSolver_hkVector4 fwdMS;
         fwdMS.SetRotatedDirection(boneModelSpaceInOut.getRotation(), setup.m_kFirstVector);
 
-        S00ce0290_hkVector4 cross;
+        hkaLookAtIkSolver_hkVector4 cross;
         cross.setCross(fwdMS, vecToTargetMS);
         cross.normalize3();
 
         const hkReal cosAngle = vecToTargetMS.dot3(fwdMS);
         const hkReal angle = ClampedAcos(cosAngle) * gain;
 
-        S00ce0290_hkQuaternion q;
+        hkQuaternion_hkQuaternion q;
         q.hkQuaternion_setAxisAngle(cross, angle);
 
         const hkReal eyeDistLS = setup.m_kMiddleVector.length3();
         if (eyeDistLS > 0.0)
         {
-            S00ce0290_hkVector4 tmpAxis;
+            hkaLookAtIkSolver_hkVector4 tmpAxis;
             tmpAxis.setCross(setup.m_kFirstVector, setup.m_kMiddleVector);
             tmpAxis.normalize3();
 
-            S00ce0290_hkVector4 projAxis;
+            hkaLookAtIkSolver_hkVector4 projAxis;
             projAxis.setCross(tmpAxis, setup.m_kFirstVector);
             projAxis.normalize3();
 
@@ -482,9 +482,9 @@ S00ce0290_hkBool __cdecl S00ce0290_LookAt::hkaLookAtIkSolver_solve(const Setup& 
             const hkReal c1 = targetDist;
             const hkReal c12 = c1 * c1;
             const hkReal a12 = a1 * a1;
-            const hkReal b1 = S00ce0290_sqrt(S00ce0290_fabs(c12 - a12));
+            const hkReal b1 = solve_sqrt(solve_fabs(c12 - a12));
             const hkReal b12 = b1 * b1;
-            const hkReal a2 = S00ce0290_sqrt(S00ce0290_fabs(-2.0 * c12 * b12 + 2.0 * b12 * a12 + c12 * c12 +
+            const hkReal a2 = solve_sqrt(solve_fabs(-2.0 * c12 * b12 + 2.0 * b12 * a12 + c12 * c12 +
                                                             2.0 * c12 * a12 + b12 * b12 + a12 * a12)) *
                               0.5 / b1;
 
@@ -494,20 +494,20 @@ S00ce0290_hkBool __cdecl S00ce0290_LookAt::hkaLookAtIkSolver_solve(const Setup& 
                 correctionAngle = ClampedAcos(a1 / a2);
             }
 
-            S00ce0290_hkVector4 eyePositionMS;
+            hkaLookAtIkSolver_hkVector4 eyePositionMS;
             eyePositionMS.SetRotatedDirection(boneModelSpaceInOut.getRotation(), setup.m_kMiddleVector);
 
-            S00ce0290_hkVector4 crossCorrection;
+            hkaLookAtIkSolver_hkVector4 crossCorrection;
             crossCorrection.setCross(fwdMS, eyePositionMS);
             crossCorrection.normalize3();
 
-            S00ce0290_hkQuaternion qCorrection;
+            hkQuaternion_hkQuaternion qCorrection;
             qCorrection.hkQuaternion_setAxisAngle(crossCorrection, -correctionAngle);
             q.SetQuaternionProduct(qCorrection);
         }
 
         {
-            S00ce0290_hkQuaternion newRotation;
+            hkQuaternion_hkQuaternion newRotation;
             newRotation.setMul(q, boneModelSpaceInOut.getRotation());
             boneModelSpaceInOut.m_rotation = newRotation;
         }
@@ -517,17 +517,17 @@ S00ce0290_hkBool __cdecl S00ce0290_LookAt::hkaLookAtIkSolver_solve(const Setup& 
 }
 
 // src: GUESS 0x00ce0110 (confidence: low)
-void __cdecl S00ce0290_LookAt::HkalookatiksolverGsEhscNogsNoehsc_UpdateState_00ce0110(S00ce0290_hkVector4& sphericalInCartesianOut)
+void __cdecl hkaLookAtIkSolver_LookAt::ConvertSphericalToCartesian(hkaLookAtIkSolver_hkVector4& sphericalInCartesianOut)
 {
     const hkReal r = sphericalInCartesianOut(0);
     const hkReal theta = sphericalInCartesianOut(1);
     const hkReal phi = sphericalInCartesianOut(2);
-    const hkReal rcos = S00ce0290_cos(phi) * r;
-    sphericalInCartesianOut.set(S00ce0290_cos(theta) * rcos, S00ce0290_sin(theta) * rcos, S00ce0290_sin(phi) * r, 0.0f);
+    const hkReal rcos = solve_cos(phi) * r;
+    sphericalInCartesianOut.set(solve_cos(theta) * rcos, solve_sin(theta) * rcos, solve_sin(phi) * r, 0.0f);
 }
 
 // src: GUESS 0x00ce01c0 (confidence: low)
-void __cdecl S00ce0290_LookAt::Object_ProcessAndReturnValue_00ce01c0(S00ce0290_hkVector4& cartesianInSphericalOut)
+void __cdecl hkaLookAtIkSolver_LookAt::ConvertCartesianToSpherical(hkaLookAtIkSolver_hkVector4& cartesianInSphericalOut)
 {
     const hkReal eps = 0.0001f;
     const hkReal rho = cartesianInSphericalOut.length3();
@@ -541,7 +541,7 @@ void __cdecl S00ce0290_LookAt::Object_ProcessAndReturnValue_00ce01c0(S00ce0290_h
         const hkReal y = cartesianInSphericalOut(1);
         const hkReal z = cartesianInSphericalOut(2);
         const hkReal phi = ::ClampAsin(z / rho);
-        const hkReal theta = ::Hkaskeletonutils_ForwardCall_00ce00f0(y, x);
+        const hkReal theta = ::ForwardAtan2(y, x);
         cartesianInSphericalOut.set(rho, theta, phi, 0.0f);
     }
 }

@@ -38,6 +38,7 @@ inline NiPoint3* NiGeometryData::GetVertices()
 }
 
 // @fnv 0x00a88020
+// src: XBOX_RETAIL_PDB 0x00a88020
 // pdb: NiScreenElementsData::SetRectangle | NiScreenElementsData.obj | retail, upstream name already matches, high
 // pdb params: iPolygon, fLeft, fTop, fWidth, fHeight
 // pdb locals: kPoly, fBottom, fRight, i
@@ -75,6 +76,7 @@ bool NiScreenElementsData::SetRectangle(int iPolygon, float fLeft, float fTop, f
 }
 
 // @fnv 0x00a88130
+// src: XBOX_RETAIL_PDB 0x00a88130
 // pdb: NiScreenElementsData::SetTextures | NiScreenElementsData.obj | retail, object-file gap fill, medium
 // pdb note: debug build links it to NiScreenElementsData::GetRectangle
 // pdb params: iPolygon, usSet, akValue
@@ -107,20 +109,20 @@ bool NiScreenElementsData::SetRectangleBounds(int iPolygonIndex, unsigned short 
     return false;
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiScreenElementsData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5b50 (old: g_011f5b50)
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiScreenElementsData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5b50 (old: g_011f5b50)
 
 // @fnv 0x00a87a90
 // src: COMMUNITY 0x00a87a90
-GlobalObjectO2_00a7b610* __cdecl NiScreenElementsData_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl NiScreenElementsData_GetRTTI()
 {
     return &NiScreenElementsData_ms_RTTI;
 }
 
-void __fastcall FUN_00a7b8c0(void*);
+void __fastcall DestroyTriShapeData_00a7b8c0(void*);
 void __cdecl _NiFreeAlias(void*);
 void __cdecl _delete(void*, unsigned int);
-extern int DAT_0109ea94;
+extern int NiScreenElementsData_vtable;
 // Scalar-deleting entry point: the shared layout supplies the members and object size.
 // An unused EDX argument preserves the original ECX object and stack-argument ABI.
 // @fnv 0x00a87aa0
@@ -129,10 +131,10 @@ extern int DAT_0109ea94;
 void* __fastcall DestroyScreenElementsData(NiScreenElementsData* data, void*, unsigned int auiFlags)
 {
     void* p = data->m_akPolygon;
-    *reinterpret_cast<void**>(data) = &DAT_0109ea94;
+    *reinterpret_cast<void**>(data) = &NiScreenElementsData_vtable;
     _NiFreeAlias(p);
     _NiFreeAlias(data->m_ausPIndexer);
-    FUN_00a7b8c0(data);
+    DestroyTriShapeData_00a7b8c0(data);
     if (auiFlags & 1)
         _delete(data, sizeof(NiScreenElementsData));
     return data;
@@ -145,12 +147,13 @@ struct TriShapeViewerStrings : NiTriShapeData
     void AppendViewerStrings(NiViewerStringsArray*);
 };
 
-char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_00a7d330(void*);
 char* __cdecl NiGetViewerString_00a7d490(char const*, unsigned short);
 char* __cdecl NiGetViewerString_00a7d5a0(char const*, void*);
 
 // Appends the object's member names and values to the string array, growing it as needed via SetSize and SetAt.
 // @fnv 0x00a886f0
+// src: XBOX_RETAIL_PDB 0x00a886f0
 // pdb: NiScreenElementsData::GetViewerStrings | NiScreenElementsData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiScreenElementsData::GetViewerStrings(NiViewerStringsArray* pkStrings)
@@ -161,7 +164,7 @@ void NiScreenElementsData::GetViewerStrings(NiViewerStringsArray* pkStrings)
 
     static_cast<TriShapeViewerStrings*>(static_cast<NiTriShapeData*>(this))->AppendViewerStrings(pkStrings);
 
-    value = _FUN_00a7d330(*reinterpret_cast<void**>(&NiScreenElementsData_ms_RTTI));
+    value = NiGetViewerString_00a7d330(*reinterpret_cast<void**>(&NiScreenElementsData_ms_RTTI));
     index = strings->m_usSize;
     if (index >= strings->m_usMaxSize)
         strings->SetSize(index + strings->m_usGrowBy);
@@ -230,32 +233,32 @@ inline NiColorA::NiColorA(float fR, float fG, float fB, float fA)
     a = fA;
 }
 
-extern void* __cdecl _NiMalloc_00aa1070(unsigned int);
-extern void __cdecl _NiFree_00aa10f0(void*);
-extern void* __cdecl FUN_00ec44d0(void*, const void*, unsigned int);
-extern void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
+extern void* __cdecl NiMalloc_00aa1070(unsigned int);
+extern void __cdecl NiFree_00aa10f0(void*);
+extern void* __cdecl _memmove_00ec44d0(void*, const void*, unsigned int);
+extern void* __cdecl _fnv_zlib_memset_00ec61c0(void*, int, unsigned int);
 
 struct NiMemorySystem
 {
     void* Game_DoHeapAlloc(unsigned int);
     void MemoryManager_Deallocate(void*);
 };
-extern NiMemorySystem g_011f6238;
+extern NiMemorySystem g_memoryManager_011f6238;
 
 inline void* __cdecl operator new[](unsigned int n)
 {
-    return g_011f6238.Game_DoHeapAlloc(n);
+    return g_memoryManager_011f6238.Game_DoHeapAlloc(n);
 }
 inline void* NiPoint2::operator new[](size_t n)
 {
-    return g_011f6238.Game_DoHeapAlloc(n);
+    return g_memoryManager_011f6238.Game_DoHeapAlloc(n);
 }
 inline void __cdecl operator delete[](void* p)
 {
-    g_011f6238.MemoryManager_Deallocate(p);
+    g_memoryManager_011f6238.MemoryManager_Deallocate(p);
 }
 
-extern const NiPoint3 DAT_011a9484;
+extern const NiPoint3 xkUp_011a9484;
 
 
 // The shared insertion declaration uses a different parameter and return signature.
@@ -291,16 +294,16 @@ unsigned int ScreenPolygonInsertion::NiScreenElementsData_Insert(unsigned short 
     {
         unsigned short usNewMaxPolygons = m_usMaxPQuantity + m_usPGrowBy;
         NiScreenElementsData__Polygon* pkNewPolygons =
-            (NiScreenElementsData__Polygon*)_NiMalloc_00aa1070(usNewMaxPolygons * sizeof(NiScreenElementsData__Polygon));
-        FUN_00ec44d0(pkNewPolygons, m_akPolygon, m_usMaxPQuantity * sizeof(NiScreenElementsData__Polygon));
-        _NiFree_00aa10f0(m_akPolygon);
+            (NiScreenElementsData__Polygon*)NiMalloc_00aa1070(usNewMaxPolygons * sizeof(NiScreenElementsData__Polygon));
+        _memmove_00ec44d0(pkNewPolygons, m_akPolygon, m_usMaxPQuantity * sizeof(NiScreenElementsData__Polygon));
+        NiFree_00aa10f0(m_akPolygon);
         m_akPolygon = pkNewPolygons;
 
-        unsigned short* pusNewIndexer = (unsigned short*)_NiMalloc_00aa1070(usNewMaxPolygons * sizeof(unsigned short));
-        FUN_00ec44d0(pusNewIndexer, m_ausPIndexer, m_usMaxPQuantity * sizeof(unsigned short));
-        FUN_00ec61c0(pusNewIndexer + m_usMaxPQuantity, 0xff,
+        unsigned short* pusNewIndexer = (unsigned short*)NiMalloc_00aa1070(usNewMaxPolygons * sizeof(unsigned short));
+        _memmove_00ec44d0(pusNewIndexer, m_ausPIndexer, m_usMaxPQuantity * sizeof(unsigned short));
+        _fnv_zlib_memset_00ec61c0(pusNewIndexer + m_usMaxPQuantity, 0xff,
                      (usNewMaxPolygons - m_usMaxPQuantity) * sizeof(unsigned short));
-        _NiFree_00aa10f0(m_ausPIndexer);
+        NiFree_00aa10f0(m_ausPIndexer);
         m_ausPIndexer = pusNewIndexer;
         m_usMaxPQuantity = usNewMaxPolygons;
     }
@@ -332,22 +335,22 @@ unsigned int ScreenPolygonInsertion::NiScreenElementsData_Insert(unsigned short 
 
         NiPoint3* akNewPolygon = reinterpret_cast<NiPoint3*>(new PointStorage[usNewMaxVertices]);
         unsigned int uiVertexBytes = m_usMaxVQuantity * sizeof(NiPoint3);
-        FUN_00ec44d0(akNewPolygon, m_pkVertex, uiVertexBytes);
+        _memmove_00ec44d0(akNewPolygon, m_pkVertex, uiVertexBytes);
         delete[] m_pkVertex;
         m_pkVertex = akNewPolygon;
 
         if (m_pkNormal)
         {
             NiPoint3* y = reinterpret_cast<NiPoint3*>(new PointStorage[usNewMaxVertices]);
-            FUN_00ec44d0(y, m_pkNormal, uiVertexBytes);
+            _memmove_00ec44d0(y, m_pkNormal, uiVertexBytes);
             delete[] m_pkNormal;
             m_pkNormal = y;
             for (unsigned short i = m_usMaxVQuantity; i < usNewMaxVertices; i++)
             {
                 PointStorage a;
-                a.x = -DAT_011a9484.x;
-                a.y = -DAT_011a9484.y;
-                a.z = -DAT_011a9484.z;
+                a.x = -xkUp_011a9484.x;
+                a.y = -xkUp_011a9484.y;
+                a.z = -xkUp_011a9484.z;
                 m_pkNormal[i] = reinterpret_cast<NiPoint3&>(a);
             }
         }
@@ -356,7 +359,7 @@ unsigned int ScreenPolygonInsertion::NiScreenElementsData_Insert(unsigned short 
         {
             NiColorA* pkNewColors;
             pkNewColors = new NiColorA[usNewMaxVertices];
-            FUN_00ec44d0(pkNewColors, m_pkColor, m_usMaxVQuantity * sizeof(NiColorA));
+            _memmove_00ec44d0(pkNewColors, m_pkColor, m_usMaxVQuantity * sizeof(NiColorA));
             delete[] m_pkColor;
             m_pkColor = pkNewColors;
         }
@@ -368,7 +371,7 @@ unsigned int ScreenPolygonInsertion::NiScreenElementsData_Insert(unsigned short 
             unsigned int uiTextureBytes = m_usMaxVQuantity * sizeof(NiPoint2);
             for (unsigned short i = 0; i < usTextureSetCount; i++)
             {
-                FUN_00ec44d0(newTextures + i * m_usVertices, m_pkTexture + i * m_usVertices, uiTextureBytes);
+                _memmove_00ec44d0(newTextures + i * m_usVertices, m_pkTexture + i * m_usVertices, uiTextureBytes);
             }
             delete[] m_pkTexture;
             m_pkTexture = newTextures;
@@ -387,9 +390,9 @@ unsigned int ScreenPolygonInsertion::NiScreenElementsData_Insert(unsigned short 
         unsigned short usIndexGrowCount = (unsigned short)(fIndexGrowCount + 0.5);
         unsigned short usNewMaxIndices = (usIndexGrowCount + 1) * m_usIGrowBy + m_usMaxIQuantity;
 
-        unsigned short* pusNewTriList = (unsigned short*)_NiMalloc_00aa1070(usNewMaxIndices * sizeof(unsigned short));
-        FUN_00ec44d0(pusNewTriList, m_pusTriList, m_usMaxIQuantity * sizeof(unsigned short));
-        _NiFree_00aa10f0(m_pusTriList);
+        unsigned short* pusNewTriList = (unsigned short*)NiMalloc_00aa1070(usNewMaxIndices * sizeof(unsigned short));
+        _memmove_00ec44d0(pusNewTriList, m_pusTriList, m_usMaxIQuantity * sizeof(unsigned short));
+        NiFree_00aa10f0(m_pusTriList);
         m_pusTriList = pusNewTriList;
         m_usMaxIQuantity = usNewMaxIndices;
     }
@@ -397,7 +400,7 @@ unsigned int ScreenPolygonInsertion::NiScreenElementsData_Insert(unsigned short 
     unsigned short* pusTriListOut = &m_pusTriList[pkPolygon->m_usTriangleIndexOffset];
     if (ausTriList)
     {
-        FUN_00ec44d0(pusTriListOut, ausTriList, 3 * (unsigned int)usNumTriangles * sizeof(unsigned short));
+        _memmove_00ec44d0(pusTriListOut, ausTriList, 3 * (unsigned int)usNumTriangles * sizeof(unsigned short));
         for (unsigned int i = 0; i < 3 * (unsigned int)usNumTriangles; i++)
         {
             pusTriListOut[i] = ausTriList[i] + pkPolygon->m_usVertexOffset;
@@ -441,15 +444,15 @@ NiScreenElementsData* __fastcall NiScreenElementsData_ctor(
     int iMaxPQuantity, int iPGrowBy, int iMaxVQuantity, int iVGrowBy, int iMaxTQuantity, int iTGrowBy)
 {
     NiTriShapeData_ctor(data);
-    *reinterpret_cast<void**>(data) = &DAT_0109ea94;
+    *reinterpret_cast<void**>(data) = &NiScreenElementsData_vtable;
 
     data->m_usMaxPQuantity = (unsigned short)(iMaxPQuantity > 0 ? iMaxPQuantity : 1);
     data->m_usPGrowBy = (unsigned short)(iPGrowBy > 0 ? iPGrowBy : 1);
     data->m_usPQuantity = 0;
     data->m_akPolygon =
-        (NiScreenElementsData__Polygon*)_NiMalloc_00aa1070(data->m_usMaxPQuantity * sizeof(NiScreenElementsData__Polygon));
-    data->m_ausPIndexer = (unsigned short*)_NiMalloc_00aa1070(data->m_usMaxPQuantity * sizeof(unsigned short));
-    FUN_00ec61c0(data->m_ausPIndexer, 0xff, data->m_usMaxPQuantity * sizeof(unsigned short));
+        (NiScreenElementsData__Polygon*)NiMalloc_00aa1070(data->m_usMaxPQuantity * sizeof(NiScreenElementsData__Polygon));
+    data->m_ausPIndexer = (unsigned short*)NiMalloc_00aa1070(data->m_usMaxPQuantity * sizeof(unsigned short));
+    _fnv_zlib_memset_00ec61c0(data->m_ausPIndexer, 0xff, data->m_usMaxPQuantity * sizeof(unsigned short));
 
     data->m_usMaxVQuantity = (unsigned short)(iMaxVQuantity > 0 ? iMaxVQuantity : 1);
     data->m_usVGrowBy = (unsigned short)(iVGrowBy > 0 ? iVGrowBy : 1);
@@ -460,7 +463,7 @@ NiScreenElementsData* __fastcall NiScreenElementsData_ctor(
     {
         data->m_pkNormal = new NiPoint3[data->m_usMaxVQuantity];
         for (unsigned short i = 0; i < data->m_usMaxVQuantity; i++)
-            data->m_pkNormal[i] = NegatePoint(DAT_011a9484);
+            data->m_pkNormal[i] = NegatePoint(xkUp_011a9484);
     }
     else
     {
@@ -483,7 +486,7 @@ NiScreenElementsData* __fastcall NiScreenElementsData_ctor(
     data->m_usIGrowBy = (unsigned short)(iTGrowBy > 0 ? 3 * iTGrowBy : 3);
     data->m_usTriangles = 0;
     data->m_uiTriListLength = 0;
-    data->m_pusTriList = (unsigned short*)_NiMalloc_00aa1070(data->m_usMaxIQuantity * sizeof(unsigned short));
+    data->m_pusTriList = (unsigned short*)NiMalloc_00aa1070(data->m_usMaxIQuantity * sizeof(unsigned short));
     data->m_bBoundNeedsUpdate = false;
     return data;
 }
@@ -505,8 +508,9 @@ template <class T> inline void NiStreamLoadBinary(NiStream& kStream, T* pkValue,
 {
     NiBinaryStreamLoad(kStream.GetBinaryStream(), pkValue, ItemUpdateArray);
 }
-void* __cdecl _NiMalloc_00aa1070(unsigned int bytes);
+void* __cdecl NiMalloc_00aa1070(unsigned int bytes);
 // @fnv 0x00a88410
+// src: XBOX_RETAIL_PDB 0x00a88410
 // pdb: NiScreenElementsData::LoadBinary | NiScreenElementsData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiMaxPQuantity
@@ -515,8 +519,8 @@ void NiScreenElementsData::LoadBinary(NiStream& kStream)
     NiTriShapeData::LoadBinary(kStream);
     NiStreamLoadBinary(kStream, m_usMaxPQuantity);
     m_akPolygon = static_cast<NiScreenElementsData__Polygon*>(
-        _NiMalloc_00aa1070(m_usMaxPQuantity * sizeof(NiScreenElementsData__Polygon)));
-    m_ausPIndexer = static_cast<unsigned short*>(_NiMalloc_00aa1070(m_usMaxPQuantity * sizeof(unsigned short)));
+        NiMalloc_00aa1070(m_usMaxPQuantity * sizeof(NiScreenElementsData__Polygon)));
+    m_ausPIndexer = static_cast<unsigned short*>(NiMalloc_00aa1070(m_usMaxPQuantity * sizeof(unsigned short)));
 
     unsigned int uiPolygonCount = m_usMaxPQuantity;
     NiStreamLoadBinary(kStream, m_akPolygon, uiPolygonCount);
@@ -548,6 +552,7 @@ template <class T> inline void SerializeValue(NiStream& kStream, const T* pValue
 }
 // Writes the base screen elements data and the polygon, indexer and quantity fields to the binary stream.
 // @fnv 0x00a88590
+// src: XBOX_RETAIL_PDB 0x00a88590
 // pdb: NiScreenElementsData::SaveBinary | NiScreenElementsData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiMaxPQuantity
@@ -569,13 +574,14 @@ void NiScreenElementsData::SaveBinary(NiStream& kStream)
 #include <string.h>
 // Compares this NiScreenElementsData with pkOther, checking base equality, quantity fields, polygon data, and polygon index arrays.
 // @fnv 0x00a87980
+// src: XBOX_RETAIL_PDB 0x00a87980
 // pdb: NiScreenElementsData::IsEqual | NiScreenElementsData.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkSED, iBytes
 bool NiScreenElementsData::IsEqual(NiObject* pkObject) const
 {
     const NiScreenElementsData* pkOther = static_cast<const NiScreenElementsData*>(pkObject);
-    if (!const_cast<NiScreenElementsData*>(this)->NiTriShapeData::IsEqual_00a7b7e0(pkOther))
+    if (!const_cast<NiScreenElementsData*>(this)->NiTriShapeData::NiTriShapeData_IsEqual(pkOther))
         return false;
 
     if (m_usMaxPQuantity != pkOther->m_usMaxPQuantity || m_usPGrowBy != pkOther->m_usPGrowBy ||

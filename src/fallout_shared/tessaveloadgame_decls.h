@@ -45,9 +45,9 @@ class BSTaskManagerThread
     void* table;
     char pad[0x2c];
     void* manager;
-    void FUN_00c42dd0(unsigned int, const char*);
+    void BSTaskThread(unsigned int, const char*);
     BSTaskManagerThread(void*, unsigned int);
 };
-extern void* DAT_010c1740[];
+extern void* BSTaskManagerThread__J_vtable[];
 
-extern const char DAT_010c1748[];
+extern const char str_BSTaskManagerThread[];

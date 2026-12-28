@@ -12,16 +12,18 @@
 void __cdecl _Deallocate(void* p);
 
 // @fnv 0x00633160
+// src: EXE 0x00633160
 // pdb: Atmosphere::`scalar deleting destructor' | Atmosphere.obj | retail, vtable slot, high
-void* __fastcall FUN_00633160(Atmosphere* pAtmosphere, void*, unsigned int flags)
+void* __fastcall ScalarDeletingDestructor(Atmosphere* pAtmosphere, void*, unsigned int flags)
 {
-    pAtmosphere->FUN_00633190();
+    pAtmosphere->Atmosphere_Destruct();
     if (flags & 1)
         _Deallocate(pAtmosphere);
     return pAtmosphere;
 }
 
 // @fnv 0x00633190
+// src: XBOX_RETAIL_PDB 0x00633190
 // pdb: Atmosphere::~Atmosphere | Atmosphere.obj | retail, upstream name already matches, high
 Atmosphere::~Atmosphere()
 {
@@ -48,7 +50,7 @@ struct AtmoObject;
 
 struct AtmoPropertyList
 {
-    void* GetTranslate_0043c490();
+    void* NiAVObject_GetTranslate();
 };
 struct AtmoShaderMgr
 {
@@ -56,10 +58,10 @@ struct AtmoShaderMgr
 };
 AtmoShaderMgr* __cdecl Main_GetWorldSceneGraph();
 void __cdecl SkyShader_CreateSkyQuad(NiPointer<NiNode>* aspTriShape);
-void __cdecl FUN_00b55540(int iUnk, NiFogProperty* pkFog);
+void __cdecl SetFogProperty(int iUnk, NiFogProperty* pkFog);
 void __cdecl Warning_005b5e40(const char* pFormat, ...);
-extern unsigned char g_bNoSky_011f941e;
-extern char g_kNiNodeRTTI_011f4a40[];
+extern unsigned char g_bNoSky;
+extern char g_kNiNodeRTTI_renderTriShapeRTTI[];
 bool __cdecl NiObject_IsKindOf(void* pkRTTI, AtmoObject* pkObject);
 
 struct AtmoObject
@@ -88,17 +90,18 @@ struct AtmoLoadedModel
 };
 
 // @fnv 0x00633260
+// src: XBOX_RETAIL_PDB 0x00633260
 // pdb: Atmosphere::Initialize | Atmosphere.obj | retail, unique string literal, high
 // pdb params: apSkyRoot, apFog
 // pdb locals: stream, model, ptrishape, pnode, pobj
 void Atmosphere::SetAtmosphere(NiNode* apSkyRoot, NiFogProperty* apFog)
 {
     CreateSortAdjustNode(apSkyRoot);
-    if (!g_bNoSky_011f941e)
+    if (!g_bNoSky)
     {
         SkyShader_CreateSkyQuad(&spSkyQuad);
         spSkyQuad->NiAVObject_SetSelectiveUpdate(true);
-        spSkyQuad->NiAVObject_SetTranslate((const NiPoint3*)Main_GetWorldSceneGraph()->BSSceneGraph_GetCameraRoot()->GetTranslate_0043c490());
+        spSkyQuad->NiAVObject_SetTranslate((const NiPoint3*)Main_GetWorldSceneGraph()->BSSceneGraph_GetCameraRoot()->NiAVObject_GetTranslate());
         spSkyQuadNode = new AtmosphereModelNode(0);
         spSkyQuadNode->NiAVObject_SetSelectiveUpdate(true);
         spSkyQuadNode->AttachChildInAvailableSlot((NiAVObject*)spSkyQuad.operator->(), true);
@@ -116,7 +119,7 @@ void Atmosphere::SetAtmosphere(NiNode* apSkyRoot, NiFogProperty* apFog)
         {
             if (pkObjectOut->IsGeometry())
                 pkMeshRes = pkObjectOut->NiNode_GetAtChecked(0);
-            else if (NiObject_IsKindOf(g_kNiNodeRTTI_011f4a40, pkObjectOut))
+            else if (NiObject_IsKindOf(g_kNiNodeRTTI_renderTriShapeRTTI, pkObjectOut))
                 pkMeshRes = (NiNode*)pkObjectOut;
         }
         if (!pkMeshRes)
@@ -129,17 +132,17 @@ void Atmosphere::SetAtmosphere(NiNode* apSkyRoot, NiFogProperty* apFog)
         spRoot->AttachChildInAvailableSlot((NiAVObject*)spAtmosphere.operator->(), true);
     }
     spFog = apFog;
-    FUN_00b55540(0, apFog);
+    SetFogProperty(0, apFog);
 }
 
-namespace fnv_006335d0 {
+namespace fnv_Update {
 struct Param
 {
     float a;
     float b;
     float c;
     float d;
-    Param* FUN_00414430(float a0, float a1, float a2, float a3);
+    Param* Floats__4_Class(float a0, float a1, float a2, float a3);
 };
 struct Light
 {
@@ -148,23 +151,23 @@ struct Light
     float unk08;
     float unk0c;
 };
-struct FUN_00633bf0_Class
+struct NiFogProperty_SetFogColor_Class
 {
     void NiFogProperty_SetFogColor(const NiPoint3* v);
 };
-struct FUN_00633c20_Class : FUN_00633bf0_Class
+struct BSFogProperty_SetWaterDistance_Class : NiFogProperty_SetFogColor_Class
 {
     void BSFogProperty_SetWaterDistance(float a, float b);
 };
-struct FUN_00633c40_Class : FUN_00633c20_Class
+struct BSFogProperty_SetFogHeight_Class : BSFogProperty_SetWaterDistance_Class
 {
     void BSFogProperty_SetFogHeight(float a);
 };
-struct FUN_00633c60_Class : FUN_00633c40_Class
+struct BSFogProperty_SetWaterColor_Class : BSFogProperty_SetFogHeight_Class
 {
     void BSFogProperty_SetWaterColor(const NiPoint3& v);
 };
-struct Fog : FUN_00633c60_Class
+struct Fog : BSFogProperty_SetWaterColor_Class
 {
     void NiAlphaProperty_SetAlphaBlending(bool b);
     void BSFogProperty_SetDistance(float a, float b);
@@ -175,15 +178,15 @@ struct Node : BSMultiBoundRoom
     float GetFieldE4Float();
     int Sky_GetMode();
     NiPoint3* GetExtraPartList();
-    NiPoint3* FUN_0050d100();
-    NiPoint3* FUN_009c1a50();
-    NiPoint3* ComputeValue_005a8080();
+    NiPoint3* GetLightData();
+    NiPoint3* GetTESReputationList();
+    NiPoint3* GetRankDataList_005a8080();
     Light* TESAmmo_GetAmmoEffectList();
     float GetFieldE8Float();
 };
 struct Probe
 {
-    int FUN_008d6f30();
+    int GetParentCell_008d6f30_2();
     float TESObjectREFR_GetRelevantWaterHeight();
 };
 struct Info
@@ -262,27 +265,28 @@ struct AtmosphereSceneGraph
     virtual void v3f();
     virtual float v40();
 };
-extern Probe* DAT_011dea3c;
-extern Param DAT_011ff8e0;
-extern Param DAT_011ff8f0;
-extern Param DAT_011ff900;
-extern unsigned char DAT_011f941e;
-extern float DAT_011f9190;
+extern Probe* g_thePlayer_011dea3c_2;
+extern Param g_kColorA_011ff8e0;
+extern Param g_kColorB_011ff8f0;
+extern Param g_kColorC_011ff900;
+extern unsigned char g_bNoSky_011f941e_2;
+extern float fSunlightDimmer_011f9190;
 Fog* __cdecl BSShaderManager_GetFogProperty(int a0);
-void __cdecl FUN_00b55540(int a0, Fog* a1);
+void __cdecl SetFogProperty(int a0, Fog* a1);
 AtmosphereSceneGraph* __cdecl Main_GetWorldSceneGraph();
 void* __fastcall BSSceneGraph_GetCameraRoot(AtmosphereSceneGraph* w);
 Info* __fastcall NiAVObject_GetWorldTranslate(void* p);
-}  // namespace fnv_006335d0
+}  // namespace fnv_Update
 
 // Refreshes the fog reference and positions, and syncs the camera frustum far plane.
 // @fnv 0x006335d0
+// src: XBOX_RETAIL_PDB 0x006335d0
 // pdb: Atmosphere::Update | Atmosphere.obj | retail, vtable slot, high
 // pdb params: apSky, afSecondsPassed
 // pdb locals: pfFogDistances, fheight, ffar, pcam, kfrustum
 void Atmosphere::UpdateAtmosphere(Sky* apSky, float afSecondsPassed)
 {
-    using namespace fnv_006335d0;
+    using namespace fnv_Update;
     float len;
     {
         float p3;
@@ -310,37 +314,37 @@ void Atmosphere::UpdateAtmosphere(Sky* apSky, float afSecondsPassed)
                                         if (!apSky)
                                             return;
                                         if (BSShaderManager_GetFogProperty(0) != reinterpret_cast<Fog*>(spFog.operator->()))
-                                            FUN_00b55540(0, reinterpret_cast<Fog*>(spFog.operator->()));
-                                        FUN_008d0600(apSky, afSecondsPassed);
+                                            SetFogProperty(0, reinterpret_cast<Fog*>(spFog.operator->()));
+                                        TESForm_ScalarDeletingDestructor(apSky, afSecondsPassed);
                                         if (reinterpret_cast<Node*>(apSky)->Sky_GetMode() == 3 || 2 == reinterpret_cast<Node*>(apSky)->Sky_GetMode())
                                         {
                                             if (!(spAtmosphere.operator->()))
                                                 return;
-                                            if (DAT_011dea3c != 0 && DAT_011dea3c->FUN_008d6f30() &&
-                                                NiAVObject_GetWorldTranslate(BSSceneGraph_GetCameraRoot(fnv_006335d0::Main_GetWorldSceneGraph()))->unk08 <
-                                                    DAT_011dea3c->TESObjectREFR_GetRelevantWaterHeight())
+                                            if (g_thePlayer_011dea3c_2 != 0 && g_thePlayer_011dea3c_2->GetParentCell_008d6f30_2() &&
+                                                NiAVObject_GetWorldTranslate(BSSceneGraph_GetCameraRoot(fnv_Update::Main_GetWorldSceneGraph()))->unk08 <
+                                                    g_thePlayer_011dea3c_2->TESObjectREFR_GetRelevantWaterHeight())
                                             {
-                                                DAT_011ff8e0 = *pData.FUN_00414430(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x,
+                                                g_kColorA_011ff8e0 = *pData.Floats__4_Class(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x,
                                                                                    reinterpret_cast<Node*>(apSky)->GetExtraPartList()->y,
                                                                                    reinterpret_cast<Node*>(apSky)->GetExtraPartList()->z, 1.0f);
-                                                DAT_011ff8f0 =
-                                                    *p0.FUN_00414430(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x, reinterpret_cast<Node*>(apSky)->GetExtraPartList()->y,
+                                                g_kColorB_011ff8f0 =
+                                                    *p0.Floats__4_Class(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x, reinterpret_cast<Node*>(apSky)->GetExtraPartList()->y,
                                                                      reinterpret_cast<Node*>(apSky)->GetExtraPartList()->z, 1.0f);
-                                                DAT_011ff900 = *light.FUN_00414430(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x,
+                                                g_kColorC_011ff900 = *light.Floats__4_Class(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x,
                                                                                    reinterpret_cast<Node*>(apSky)->GetExtraPartList()->y,
                                                                                    reinterpret_cast<Node*>(apSky)->GetExtraPartList()->z, 1.0);
                                             }
                                             else
                                             {
-                                                DAT_011ff8e0 =
-                                                    *k.FUN_00414430(reinterpret_cast<Node*>(apSky)->FUN_0050d100()->x, reinterpret_cast<Node*>(apSky)->FUN_0050d100()->y,
-                                                                    reinterpret_cast<Node*>(apSky)->FUN_0050d100()->z, 1.0);
-                                                DAT_011ff8f0 =
-                                                    *p4.FUN_00414430(reinterpret_cast<Node*>(apSky)->FUN_009c1a50()->x, reinterpret_cast<Node*>(apSky)->FUN_009c1a50()->y,
-                                                                     reinterpret_cast<Node*>(apSky)->FUN_009c1a50()->z, 1.0);
-                                                DAT_011ff900 =
-                                                    *t.FUN_00414430(reinterpret_cast<Node*>(apSky)->ComputeValue_005a8080()->x, reinterpret_cast<Node*>(apSky)->ComputeValue_005a8080()->y,
-                                                                    reinterpret_cast<Node*>(apSky)->ComputeValue_005a8080()->z, 1.0f);
+                                                g_kColorA_011ff8e0 =
+                                                    *k.Floats__4_Class(reinterpret_cast<Node*>(apSky)->GetLightData()->x, reinterpret_cast<Node*>(apSky)->GetLightData()->y,
+                                                                    reinterpret_cast<Node*>(apSky)->GetLightData()->z, 1.0);
+                                                g_kColorB_011ff8f0 =
+                                                    *p4.Floats__4_Class(reinterpret_cast<Node*>(apSky)->GetTESReputationList()->x, reinterpret_cast<Node*>(apSky)->GetTESReputationList()->y,
+                                                                     reinterpret_cast<Node*>(apSky)->GetTESReputationList()->z, 1.0);
+                                                g_kColorC_011ff900 =
+                                                    *t.Floats__4_Class(reinterpret_cast<Node*>(apSky)->GetRankDataList_005a8080()->x, reinterpret_cast<Node*>(apSky)->GetRankDataList_005a8080()->y,
+                                                                    reinterpret_cast<Node*>(apSky)->GetRankDataList_005a8080()->z, 1.0f);
                                             }
                                         }
                                         if (0 != reinterpret_cast<Fog*>(spFog.operator->()))
@@ -352,9 +356,9 @@ void Atmosphere::UpdateAtmosphere(Sky* apSky, float afSecondsPassed)
                                                 reinterpret_cast<Fog*>(spFog.operator->())->BSFogProperty_SetDistance(p1->unk00, p1->unk04);
                                                 reinterpret_cast<Fog*>(spFog.operator->())->FOHUDEffectManager_SetBlurIntensityHUD(reinterpret_cast<Node*>(apSky)->GetFieldE8Float());
                                             }
-                                            if (!(DAT_011f941e))
+                                            if (!(g_bNoSky_011f941e_2))
                                             {
-                                                p3 = DAT_011f9190 / 3.75f;
+                                                p3 = fSunlightDimmer_011f9190 / 3.75f;
                                                 reinterpret_cast<Fog*>(spFog.operator->())->NiFogProperty_SetFogColor(
                                                     reinterpret_cast<Node*>(apSky)->GetExtraPartList()->ScaleTo(reinterpret_cast<NiPoint3*>(pNode), p3));
                                             }
@@ -375,8 +379,8 @@ void Atmosphere::UpdateAtmosphere(Sky* apSky, float afSecondsPassed)
                     if (bUpdateFogDistance)
                     {
                         u = 0;
-                        farv = fnv_006335d0::Main_GetWorldSceneGraph()->v40();
-                        u = fnv_006335d0::Main_GetWorldSceneGraph()->GetCamera();
+                        farv = fnv_Update::Main_GetWorldSceneGraph()->v40();
+                        u = fnv_Update::Main_GetWorldSceneGraph()->GetCamera();
                         if (0 != u)
                         {
                             tmp = u->GetViewFrustum();
@@ -384,7 +388,7 @@ void Atmosphere::UpdateAtmosphere(Sky* apSky, float afSecondsPassed)
                             {
                                 tmp.m_fFarPlane = farv;
                                 u->NiCamera_SetMaxFarNearRatio(farv / tmp.m_fNearPlane);
-                                u->FUN_00a6faf0(tmp);
+                                u->UpdateViewFrustum_00a6faf0(tmp);
                             }
                         }
                     }
@@ -394,47 +398,48 @@ void Atmosphere::UpdateAtmosphere(Sky* apSky, float afSecondsPassed)
     }
 }
 
-struct FUN_00633cc0_SkyObject
+struct SkyObject_SkyObject
 {
-    FUN_00633cc0_SkyObject();
-    ~FUN_00633cc0_SkyObject();
+    SkyObject_SkyObject();
+    ~SkyObject_SkyObject();
     virtual void vf();
 };
 
-struct FUN_00633cc0_ElemA
+struct ConstructClouds_ElemA
 {
     void* m_pObject;
-    FUN_00633cc0_ElemA();
-    ~FUN_00633cc0_ElemA();
+    ConstructClouds_ElemA();
+    ~ConstructClouds_ElemA();
 };
 
-struct FUN_00633cc0_ElemB
+struct ConstructClouds_ElemB
 {
     int unk0;
     int unk4;
     int unk8;
-    FUN_00633cc0_ElemB();
+    ConstructClouds_ElemB();
 };
 
-struct FUN_00633cc0 : FUN_00633cc0_SkyObject
+struct Clouds : SkyObject_SkyObject
 {
     int unk04;
-    FUN_00633cc0_ElemA m_kPointA[4];
-    FUN_00633cc0_ElemA m_kPointB[4];
-    FUN_00633cc0_ElemB m_iThirdValue[4];
+    ConstructClouds_ElemA m_kPointA[4];
+    ConstructClouds_ElemA m_kPointB[4];
+    ConstructClouds_ElemB m_iThirdValue[4];
     unsigned short m_58;
     unsigned char m_5a;
 
     void Clouds_ZeroGeo();
     void Clouds_ClearTransTextures();
-    FUN_00633cc0();
+    Clouds();
     virtual void vf();
 };
 
-// Initializes the object: clears m_58, calls FUN_00633d90 and FUN_00634930, then sets m_5a to 0.
+// Initializes the object: clears m_58, calls ZeroGeo and ClearTransTextures, then sets m_5a to 0.
 // @fnv 0x00633cc0
+// src: GUESS 0x00633cc0 (confidence: medium)
 // pdb: Clouds::Clouds | Clouds.obj | debug, object-file run extension, low
-FUN_00633cc0::FUN_00633cc0() : m_58(0)
+Clouds::Clouds() : m_58(0)
 {
     Clouds_ZeroGeo();
     Clouds_ClearTransTextures();

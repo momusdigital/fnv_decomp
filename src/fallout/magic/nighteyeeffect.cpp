@@ -6,6 +6,7 @@
 #include "../../../include/TESSaveLoadGame.h"
 
 // @fnv 0x0080cea0
+// src: XBOX_DEBUG_PDB 0x0080cea0
 // pdb: NightEyeEffect::Update | NightEyeEffect.obj | debug, upstream name already matches, high
 // pdb params: afSecondsElapsed
 void NightEyeEffect::Update(float afSecondsElapsed)
@@ -14,6 +15,7 @@ void NightEyeEffect::Update(float afSecondsElapsed)
 }
 
 // @fnv 0x00825710
+// src: XBOX_DEBUG_PDB 0x00825710
 // pdb: NightEyeEffect::NightEyeEffect | NightEyeEffect.obj | debug, upstream name already matches, high
 // pdb params: apCaster, apSpell, apEffect
 NightEyeEffect::NightEyeEffect(void* apCaster, void* apSpell, void* apEffect)
@@ -34,26 +36,29 @@ struct VirtualObj
 };
 
 // @fnv 0x00825810
+// src: XBOX_RETAIL_PDB 0x00825810
 // pdb: NightEyeEffect::Start | NightEyeEffect.obj | retail, upstream name already matches, high
 void NightEyeEffect::Start()
 {
     ActiveEffect_SetMagnitude(1.0f);
     ((void (__thiscall*)(ValueModifierEffect*))StartValueModifierEffect)(this);
-    if (((VirtualObj*)ActiveEffect::FUN_0059bb30())->f1() == g_thePlayer)
+    if (((VirtualObj*)ActiveEffect::GetThreadID_0059bb30())->f1() == g_thePlayer)
         UpdateImageSpaceEffectFromPlayerState();
 }
 
 // @fnv 0x00825860
+// src: XBOX_RETAIL_PDB 0x00825860
 // pdb: NightEyeEffect::Finish | NightEyeEffect.obj | retail, upstream name already matches, high
 void NightEyeEffect::Finish()
 {
     ApplyEffect();
-    if (((VirtualObj*)ActiveEffect::FUN_0059bb30())->f1() == g_thePlayer)
+    if (((VirtualObj*)ActiveEffect::GetThreadID_0059bb30())->f1() == g_thePlayer)
         UpdateImageSpaceEffectFromPlayerState();
 }
 
 // Calls ActiveEffect::InitLoadGame for apActor, then refreshes the player's image-space effect.
 // @fnv 0x00825920
+// src: XBOX_RETAIL_PDB 0x00825920
 // pdb: NightEyeEffect::InitLoadGame | NightEyeEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 void NightEyeEffect::InitLoadGame(Actor* apActor)
@@ -63,17 +68,18 @@ void NightEyeEffect::InitLoadGame(Actor* apActor)
         UpdateImageSpaceEffectFromPlayerState();
 }
 
-namespace fnv_00825950 {
+namespace fnv_Revert {
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-}  // namespace fnv_00825950
+}  // namespace fnv_Revert
 
 // @fnv 0x00825950
+// src: XBOX_RETAIL_PDB 0x00825950
 // pdb: NightEyeEffect::Revert | NightEyeEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 void NightEyeEffect::Revert(Actor* apActor)
 {
     ((TESForm*)this)->Revert(reinterpret_cast<unsigned int>(apActor));
-    if (fnv_00825950::g_TESSaveLoadGame->TESSaveLoadGame_GetRevertBefore() && (void*)apActor == (void*)g_thePlayer)
+    if (fnv_Revert::g_TESSaveLoadGame->TESSaveLoadGame_GetRevertBefore() && (void*)apActor == (void*)g_thePlayer)
         UpdateImageSpaceEffectFromPlayerState();
 }
 
@@ -87,6 +93,7 @@ NightEyeEffect* NightEyeEffect_Create(void* apArg0, void* apArg1, void* apArg2)
 void* operator new(unsigned int size) throw();
 
 // @fnv 0x00825760
+// src: XBOX_RETAIL_PDB 0x00825760
 // pdb: NightEyeEffect::Copy | NightEyeEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
 ActiveEffect* NightEyeEffect::Copy()
@@ -96,7 +103,7 @@ ActiveEffect* NightEyeEffect::Copy()
     return e;
 }
 
-struct FUN_00825990_ImageSpaceEffect
+struct NightEyeEffect_ImageSpaceEffect
 {
     virtual void vf00();
     virtual void vf04();
@@ -112,19 +119,19 @@ struct FUN_00825990_ImageSpaceEffect
     virtual void vf2C(int);
 };
 
-struct FUN_00825990_ImageSpaceManager
+struct NightEyeEffect_ImageSpaceManager
 {
-    FUN_00825990_ImageSpaceEffect* __thiscall GetEffect_004ebbc0(int);
+    NightEyeEffect_ImageSpaceEffect* __thiscall Next(int);
 };
 
-struct FUN_00825990_PlayerBase
+struct NightEyeEffect_PlayerBase
 {
     virtual void vf00();
     virtual void vf04();
     virtual int vf08(int);
 };
 
-struct FUN_00825990_PlayerData
+struct NightEyeEffect_PlayerData
 {
     int unk00;
     int unk04;
@@ -167,35 +174,36 @@ struct FUN_00825990_PlayerData
     int unk98;
     int unk9C;
     int unkA0;
-    FUN_00825990_PlayerBase unkA4;
+    NightEyeEffect_PlayerBase unkA4;
 };
 
-extern FUN_00825990_ImageSpaceManager* __cdecl BSShaderManager_GetImageSpaceManager();
-extern float* __fastcall Setting_Float_00403e20(float*);
-extern FUN_00825990_PlayerData* DAT_011dea3c;
-extern float DAT_011d1668;
-extern float DAT_011f947c;
+extern NightEyeEffect_ImageSpaceManager* __cdecl BSShaderManager_GetImageSpaceManager();
+extern float* __fastcall Float_00403e20(float*);
+extern NightEyeEffect_PlayerData* g_thePlayer_011dea3c_2;
+extern float fMagicNightEyeAmbient;
+extern float g_fNightEyeAmbient;
 
 // @fnv 0x00825990
+// src: XBOX_RETAIL_PDB 0x00825990
 // pdb: NightEyeEffect::ApplyVisualEffect | NightEyeEffect.obj | retail, call graph, medium
 // pdb locals: pmanager, peffect
 void UpdateImageSpaceEffectFromPlayerState()
 {
-    FUN_00825990_ImageSpaceEffect* effect;
+    NightEyeEffect_ImageSpaceEffect* effect;
 
     {
-        FUN_00825990_ImageSpaceManager* manager = BSShaderManager_GetImageSpaceManager();
-        effect = manager->GetEffect_004ebbc0(3);
+        NightEyeEffect_ImageSpaceManager* manager = BSShaderManager_GetImageSpaceManager();
+        effect = manager->Next(3);
     }
 
-    if (DAT_011dea3c->unkA4.vf08(0x32) > 0)
+    if (g_thePlayer_011dea3c_2->unkA4.vf08(0x32) > 0)
     {
-        DAT_011f947c = *Setting_Float_00403e20(&DAT_011d1668);
+        g_fNightEyeAmbient = *Float_00403e20(&fMagicNightEyeAmbient);
         effect->vf2C(1);
     }
     else
     {
-        DAT_011f947c = 0.0f;
+        g_fNightEyeAmbient = 0.0f;
         effect->vf2C(0);
     }
 }

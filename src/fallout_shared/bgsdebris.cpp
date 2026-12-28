@@ -11,8 +11,8 @@
 
 // The shared FileEntryList changes /GS stack placement in LoadForm.
 
-extern const char DAT_01015890[];
-extern const char DAT_01024988[];
+extern const char str_UNKNOWN[];
+extern const char str_MODELSNoLastDebrisDataWhenLoading[];
 int Warning(const char*, ...);
 extern "C" void* _alloca(size_t);
 
@@ -47,6 +47,7 @@ BSSimpleList<DebrisModelEntry*>* BGSDebris::GetDataList()
 
 // Iterates DataList, deallocating each entry's path and deleting the entry, then removes the head until the list is empty.
 // @fnv 0x004f9e30
+// src: XBOX_RETAIL_PDB 0x004f9e30
 // pdb: BGSDebris::ClearData | BGSDebris.obj | retail, upstream name already matches, high
 // pdb locals: plist, pdata
 void BGSDebris::ClearData()
@@ -67,6 +68,7 @@ void BGSDebris::ClearData()
 
 // Iterates the debris data list and asks g_modelLoader to load each entry's non-empty path into its model with the given priority and file.
 // @fnv 0x004fa970
+// src: XBOX_RETAIL_PDB 0x004fa970
 // pdb: BGSDebris::QueueFiles | BGSDebris.obj | retail, vtable slot, high
 // pdb params: aePriority, apParent
 // pdb locals: plist, pdebrisData
@@ -106,6 +108,7 @@ DebrisModelEntry* BGSDebris::AddDebrisData(char acPercentage, const char* apFile
 
 // Reads a BGSDebris record from a TESFile, handling EDID, OBND, DATA and MODL chunks, and returns false if the form type is not 0x52.
 // @fnv 0x004f9f10
+// src: XBOX_RETAIL_PDB 0x004f9f10
 // pdb: BGSDebris::Load | BGSDebris.obj | retail, unique string literal, high
 // pdb params: apFile
 // pdb locals: echunkid, formid, plastDebrisData, pMessage, pdataEnd, isize, pdata, pdataSave, cflags, pfilename, cpercentage, tempList
@@ -162,9 +165,9 @@ bool BGSDebris::LoadForm(TESFile* apFile)
                 v1->model.Load(apFile, this, v1->path);
             else
             {
-                Warning(DAT_01024988, GetName(), GetFormID());
+                Warning(str_MODELSNoLastDebrisDataWhenLoading, GetName(), GetFormID());
                 FileEntryList v11;
-                v11.Load(apFile, this, DAT_01015890);
+                v11.Load(apFile, this, str_UNKNOWN);
             }
             break;
         }
@@ -176,29 +179,31 @@ bool BGSDebris::LoadForm(TESFile* apFile)
 
 // Constructs a MagicItemForm object; the body is empty.
 // @fnv 0x00409190
+// src: XBOX_RETAIL_PDB 0x00409190
 // pdb: MagicItemForm::MagicItemForm | EnchantmentItem.obj | retail, upstream name already matches, high
 MagicItemForm::MagicItemForm()
 {}
 
 // @fnv 0x004f9d90
+// src: XBOX_DEBUG_PDB 0x004f9d90
 // pdb: BGSPreloadable::BGSPreloadable | BGSDebris.obj | debug, upstream name already matches, high
 BGSPreloadable::BGSPreloadable()
 {}
 
 int __cdecl BSstrcmp(char const*, char const*);
 
-struct S_004fa4b0
+struct DebrisSortFunction_Class
 {
     char c;
     const char* s;
 };
 
-// Compares two entries by their char field, returning -1 or 1, and otherwise compares their string fields via FUN_00408b20.
+// Compares two entries by their char field, returning -1 or 1, and otherwise compares their string fields via BSstrcmp.
 // @fnv 0x004fa4b0
-// src: COMMUNITY 0x004fa4b0
+// src: XBOX_DEBUG_PDB 0x004fa4b0
 // pdb: DebrisSortFunction | BGSDebris.obj | debug, upstream name already matches, high
 // pdb params: apData1, apData2
-int __cdecl DebrisSortFunction(const S_004fa4b0* apData1, const S_004fa4b0* apData2)
+int __cdecl DebrisSortFunction(const DebrisSortFunction_Class* apData1, const DebrisSortFunction_Class* apData2)
 {
     if (apData1->c > apData2->c)
     {
@@ -216,7 +221,7 @@ int __cdecl DebrisSortFunction(const S_004fa4b0* apData1, const S_004fa4b0* apDa
 
 // Initializes the object: sets byte 0 to 10, byte 1 to 0, int at offset 4 to 0, constructs the object at offset 8, and returns pThis.
 // @fnv 0x004fa5e0
-// src: COMMUNITY 0x004fa5e0
+// src: XBOX_DEBUG_PDB 0x004fa5e0
 // pdb: BGSDebrisData::BGSDebrisData | BGSDebris.obj | debug, upstream name already matches, high
 void* __fastcall BGSDebrisData_BGSDebrisData(char* pObject)
 {
@@ -245,6 +250,7 @@ int __cdecl DebrisSortFunction(DebrisData*, DebrisData*);
 unsigned int __cdecl BSStringLength(const char*);
 // Checks that a.d, its flag, and its string are non-empty, then inserts a.d into the AEList at self+0x1c and returns true; otherwise returns false.
 // @fnv 0x004fa610
+// src: XBOX_DEBUG_PDB 0x004fa610
 // pdb: BGSDebris::AddDebrisData | BGSDebris.obj | debug, call graph, medium
 // pdb params: apDebrisData
 bool __fastcall InsertDebrisIfValid(char* self, DArg aDebrisArg)
@@ -255,7 +261,7 @@ bool __fastcall InsertDebrisIfValid(char* self, DArg aDebrisArg)
     return true;
 }
 
-struct FUN_004fa670_shell : public DebrisModelEntry
+struct BGSDebrisData : public DebrisModelEntry
 {
     void BGSDebrisData_SetFileName(char*);
 };
@@ -271,11 +277,11 @@ class TaskQueueInterface
 };
 
 // @fnv 0x004fa670
-// src: COMMUNITY 0x004fa670
+// src: XBOX_RETAIL_PDB 0x004fa670
 // pdb: BGSDebrisData::SetFileName | BGSDebris.obj | retail, upstream name already matches, high
 // pdb params: apFileName
 // pdb locals: iFilenameLen
-void FUN_004fa670_shell::BGSDebrisData_SetFileName(char* apFileName)
+void BGSDebrisData::BGSDebrisData_SetFileName(char* apFileName)
 {
     if (*(char**)((char*)this + 4))
     {
@@ -292,6 +298,7 @@ void FUN_004fa670_shell::BGSDebrisData_SetFileName(char* apFileName)
 
 // Sets the form type to 0x52 and clears the form data.
 // @fnv 0x004f9cd0
+// src: XBOX_RETAIL_PDB 0x004f9cd0
 // pdb: BGSDebris::BGSDebris | BGSDebris.obj | retail, upstream name already matches, high
 BGSDebris::BGSDebris()
 {
@@ -299,18 +306,19 @@ BGSDebris::BGSDebris()
     TESForm::ClearData();
 }
 
-struct FUN_004fa950_shell
+struct IsFlagSet_Class
 {
     int __thiscall IsFlagSet();
 };
 
 // @fnv 0x004fa950
-int __thiscall FUN_004fa950_shell::IsFlagSet()
+int __thiscall IsFlagSet_Class::IsFlagSet()
 {
     return (*reinterpret_cast<signed char*>(this + 1) & 1);
 }
 
 // @fnv 0x004fa2f0
+// src: XBOX_RETAIL_PDB 0x004fa2f0
 // pdb: BGSDebris::Copy | BGSDebris.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: plist, pcopy, pdebrisData
@@ -333,8 +341,8 @@ void BGSDebris::CopyFrom(const TESForm* apCopy)
 
 struct DNode
 {
-    void** FUN_006815c0();
-    DNode* FUN_00726070();
+    void** GetItem_Class_006815c0();
+    DNode* BSstrcat_00726070();
 };
 struct DItem
 {
@@ -354,15 +362,16 @@ struct DebrisObj
     static void operator delete(void*, unsigned int);
     DebrisObj(void* a1, float f, void* m, int z, NiPoint3* pos, NiPoint3* v1, NiPoint3* v2, NiPoint3* v3, float s, int z1, int z2);
 };
-extern const float DAT_01012054;
-extern const float DAT_010249d8;
-extern const float DAT_01017b78;
-extern const double DAT_01020758;
-extern NiPoint3 DAT_011f426c;
-float __cdecl FUN_00476b70(float, float);
+extern const float kFloat_m1_01012054;
+extern const float kFloat_90_010249d8;
+extern const float kFloat_10_01017b78;
+extern const double kDouble_10;
+extern NiPoint3 ZERO_011f426c;
+float __cdecl RandomFloat_00476b70(float, float);
 
 void __cdecl BSTempEffectParticle_Spawn(void* apCell, float afLifetime, void* apParticleFilename, NiPoint3 aVector, NiPoint3 aPosition, float afScale, int aiFlags, int apFollowObject);
 // @fnv 0x004fa6f0
+// src: XBOX_RETAIL_PDB 0x004fa6f0
 // pdb: BGSDebris::SpawnDebris | BGSDebris.obj | retail, upstream name already matches, high
 // pdb params: apCell, arLocation, aiNumParticles, afScale
 // pdb locals: plist, tempAutoEvent, inumParticlesSpawned, pdebrisData, inumparticles, i, debrisVector, velocity, pdebris
@@ -374,7 +383,7 @@ void BGSDebris::SpawnDebris(void* apCell, NiPoint3* arLocation, unsigned int aiN
     DNode* node_ = (DNode*)GetDataList();
     while (node_)
     {
-        DItem* d9 = (DItem*)*node_->FUN_006815c0();
+        DItem* d9 = (DItem*)*node_->GetItem_Class_006815c0();
         if (d9 && d9->model && d9->chance)
         {
             unsigned int n = d9->chance * aiNumParticles / 100;
@@ -383,31 +392,31 @@ void BGSDebris::SpawnDebris(void* apCell, NiPoint3* arLocation, unsigned int aiN
             for (unsigned int j3 = 0; j3 < n; j3++)
             {
                 NiPoint3 v4;
-                v4.x = FUN_00476b70(DAT_01012054, 1.0f);
-                v4.y = FUN_00476b70(DAT_01012054, 1.0f);
-                v4.z = FUN_00476b70(DAT_01012054, 1.0f);
+                v4.x = RandomFloat_00476b70(kFloat_m1_01012054, 1.0f);
+                v4.y = RandomFloat_00476b70(kFloat_m1_01012054, 1.0f);
+                v4.z = RandomFloat_00476b70(kFloat_m1_01012054, 1.0f);
                 v4.Normalize();
                 if (d9->IsFlagSet())
                 {
-                    NiPoint3 dir = DAT_011f426c;
+                    NiPoint3 dir = ZERO_011f426c;
                     DebrisObj* o3 =
-                        new DebrisObj(apCell, DAT_010249d8, d9->model, 0, arLocation, &v4, &dir, &dir, afScale, 0, 0);
+                        new DebrisObj(apCell, kFloat_90_010249d8, d9->model, 0, arLocation, &v4, &dir, &dir, afScale, 0, 0);
                     (void)o3;
                 }
                 else
                 {
-                    BSTempEffectParticle_Spawn(apCell, DAT_01017b78, d9->model, v4, *arLocation, (float)(afScale * DAT_01020758), 7, 0);
+                    BSTempEffectParticle_Spawn(apCell, kFloat_10_01017b78, d9->model, v4, *arLocation, (float)(afScale * kDouble_10), 7, 0);
                 }
                 i8++;
             }
         }
-        node_ = node_->FUN_00726070();
+        node_ = node_->BSstrcat_00726070();
     }
 }
 
 struct DebrisModel4fa
 {
-    void FUN_008d0600(int iType, int iValue);
+    void TESForm_ScalarDeletingDestructor(int iType, int iValue);
 };
 
 struct DebrisEntry4fa
@@ -422,6 +431,7 @@ struct DebrisEntry4fa
 void __cdecl TESForm_AddChunkArray(unsigned int aeChunkID, void* apData, unsigned int aiSize);
 
 // @fnv 0x004fa1a0
+// src: XBOX_RETAIL_PDB 0x004fa1a0
 // pdb: BGSDebris::Save | BGSDebris.obj | retail, vtable slot, high
 // pdb locals: plist, pdebrisData, pdata, pdataSave, idataSize
 void BGSDebris::WriteDebrisEntries()
@@ -430,7 +440,7 @@ void BGSDebris::WriteDebrisEntries()
     DNode* pkNode = (DNode*)GetDataList();
     while (pkNode)
     {
-        DebrisEntry4fa* pkData = (DebrisEntry4fa*)*pkNode->FUN_006815c0();
+        DebrisEntry4fa* pkData = (DebrisEntry4fa*)*pkNode->GetItem_Class_006815c0();
         if (pkData && pkData->pcPath && BSStringLength(pkData->pcPath))
         {
             unsigned int uiSize = BSStringLength(pkData->pcPath) + 3;
@@ -444,9 +454,9 @@ void BGSDebris::WriteDebrisEntries()
             pcCur++;
             TESForm_AddChunkArray('ATAD', pTmpcBuffer, uiSize);
             delete pTmpcBuffer;
-            pkData->kModel.FUN_008d0600('TDOM', (int)pkData->pcPath);
+            pkData->kModel.TESForm_ScalarDeletingDestructor('TDOM', (int)pkData->pcPath);
         }
-        pkNode = pkNode->FUN_00726070();
+        pkNode = pkNode->BSstrcat_00726070();
     }
     FinishFormRecord();
 }
@@ -462,6 +472,7 @@ struct DebrisListNode
 
 // Compares this debris list against another BGSDebris's list, returning true if counts, entries, chance, path or flags differ.
 // @fnv 0x004fa390
+// src: XBOX_RETAIL_PDB 0x004fa390
 // pdb: BGSDebris::Compare | BGSDebris.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp, pcompareList, plocalList, pcompareData, plocalData
@@ -496,6 +507,7 @@ bool BGSDebris::Compare(TESForm* apCompare)
 }
 
 // @fnv 0x004f9db0
+// src: XBOX_DEBUG_PDB 0x004f9db0
 // pdb: BGSDebris::~BGSDebris | BGSDebris.obj | debug, upstream name already matches, high
 BGSDebris::~BGSDebris()
 {

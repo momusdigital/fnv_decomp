@@ -1,5 +1,5 @@
-extern "C" void* const DAT_0102814c[];
-extern "C" void* const DAT_01028128[];
+extern "C" void* const TESGrass_vtable_0102814c[];
+extern "C" void* const TESGrass_vtable[];
 
 
 // src/staging/blk_00500000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
@@ -24,36 +24,36 @@ extern "C" void* const DAT_01028128[];
 #include "../../include/TESObject.h"
 #include "../../include/Setting.h"
 
-struct FUN_00505c20_class
+struct GetByteAtOffset9A_Class
 {
     unsigned char GetByteAtOffset9A();
 };
 
 // @fnv 0x00505c20
-unsigned char FUN_00505c20_class::GetByteAtOffset9A()
+unsigned char GetByteAtOffset9A_Class::GetByteAtOffset9A()
 {
     return ((unsigned char*)this)[0x9a];
 }
 
-struct FUN_00507550_Class
+struct ParticleShaderProperty_SetTexture0x118_Class
 {
     void ParticleShaderProperty_SetTexture0x118(void* p);
 };
 // @fnv 0x00507550
 // src: COMMUNITY 0x00507550
-void FUN_00507550_Class::ParticleShaderProperty_SetTexture0x118(void* p)
+void ParticleShaderProperty_SetTexture0x118_Class::ParticleShaderProperty_SetTexture0x118(void* p)
 {
     *(GO*)((char*)this + 0x118) = p;
 }
 
-struct FUN_00507570_Class
+struct ParticleShaderProperty_SetLifetimeVar_Class
 {
     void ParticleShaderProperty_SetLifetimeVar(float value);
 };
 
 // @fnv 0x00507570
 // src: COMMUNITY 0x00507570
-void FUN_00507570_Class::ParticleShaderProperty_SetLifetimeVar(float value)
+void ParticleShaderProperty_SetLifetimeVar_Class::ParticleShaderProperty_SetLifetimeVar(float value)
 {
     *(float*)((char*)this + 0x80) = value;
 }
@@ -66,77 +66,77 @@ void PathingRequest::PathingRequestClosePoint_SetMinDistance(float value)
     *(float*)((char*)this + 0xb0) = value;
 }
 
-struct FUN_005076c0Class
+struct PathingRequestCoveredMove_SetAttackerHealth_Class
 {
     void __thiscall PathingRequestCoveredMove_SetAttackerHealth(float value);
 };
 
 // @fnv 0x005076c0
 // src: XBOX_PDB 0x005076c0
-void __thiscall FUN_005076c0Class::PathingRequestCoveredMove_SetAttackerHealth(float value)
+void __thiscall PathingRequestCoveredMove_SetAttackerHealth_Class::PathingRequestCoveredMove_SetAttackerHealth(float value)
 {
     *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xC0) = value;
 }
 
-struct FUN_005076e0_Class
+struct SetFieldAtOffsetF4_Class
 {
-    void SetFieldAtOffsetF4_005076e0(float value);
+    void SetFieldAtOffsetF4(float value);
 };
 
 // @fnv 0x005076e0
 // src: GUESS 0x005076e0 (confidence: low)
-void FUN_005076e0_Class::SetFieldAtOffsetF4_005076e0(float value)
+void SetFieldAtOffsetF4_Class::SetFieldAtOffsetF4(float value)
 {
     *(float*)((char*)this + 0xf4) = value;
 }
 
-struct FUN_00507720_Class
+struct SetFieldAtOffset100_Class
 {
-    void __thiscall SetFieldAtOffset100_00507720(float value);
+    void __thiscall SetFieldAtOffset100(float value);
 };
 // @fnv 0x00507720
 // src: GUESS 0x00507720 (confidence: low)
-void __thiscall FUN_00507720_Class::SetFieldAtOffset100_00507720(float value)
+void __thiscall SetFieldAtOffset100_Class::SetFieldAtOffset100(float value)
 {
     *(float*)((char*)this + 0x100) = value;
 }
 
-struct FUN_00507740_Class
+struct ParticleShaderProperty_SetBlendOp_Class
 {
     void ParticleShaderProperty_SetBlendOp(int value);
 };
 
 // @fnv 0x00507740
 // src: COMMUNITY 0x00507740
-void FUN_00507740_Class::ParticleShaderProperty_SetBlendOp(int value)
+void ParticleShaderProperty_SetBlendOp_Class::ParticleShaderProperty_SetBlendOp(int value)
 {
     *(int*)((char*)this + 0x110) = value;
 }
 
-struct FUN_00507760_Class
+struct ParticleShaderProperty_SetZTestFunc_Class
 {
     void ParticleShaderProperty_SetZTestFunc(int value);
 };
 
 // @fnv 0x00507760
 // src: COMMUNITY 0x00507760
-void FUN_00507760_Class::ParticleShaderProperty_SetZTestFunc(int value)
+void ParticleShaderProperty_SetZTestFunc_Class::ParticleShaderProperty_SetZTestFunc(int value)
 {
     *(int*)((char*)this + 0x114) = value;
 }
 
-struct FUN_00507780
+struct SetBoltsRadiusStrength_Class
 {
     void SetBoltsRadiusStrength(float value);
 };
 
 // @fnv 0x00507780
-void FUN_00507780::SetBoltsRadiusStrength(float afStrength)
+void SetBoltsRadiusStrength_Class::SetBoltsRadiusStrength(float afStrength)
 {
     *(float*)((char*)this + 0x134) = afStrength;
 }
 
-struct FUN_005077a0_Class
+struct BoltShaderProperty_SetSegmentVariance_Class
 {
     void BoltShaderProperty_SetSegmentVariance(float value);
 };
@@ -145,7 +145,7 @@ struct FUN_005077a0_Class
 // src: XBOX_PDB 0x005077a0
 // pdb: ParticleShaderProperty::SetTexture | TESEffectShader.obj | debug, object-file run extension, low
 // pdb params: pTex
-void FUN_005077a0_Class::BoltShaderProperty_SetSegmentVariance(float value)
+void BoltShaderProperty_SetSegmentVariance_Class::BoltShaderProperty_SetSegmentVariance(float value)
 {
     *(float*)((char*)this + 0x148) = value;
 }
@@ -155,7 +155,7 @@ struct Flt
     operator unsigned int();
 };
 
-struct FUN_00507d80_Class
+struct FOPipboyManager_Get3rdPersonPipboyRoot_Class
 {
     unsigned int FOPipboyManager_Get3rdPersonPipboyRoot();
 };
@@ -165,150 +165,150 @@ struct FUN_00507d80_Class
 // pdb: TESEffectShader::AnimateParticleEffectBirthrate | TESEffectShader.obj | retail, object-file run extension, low
 // pdb note: debug build links it to FOPipboyManager::Get3rdPersonPipboyRoot
 // pdb params: afCurrentBirthrate, afTimeDelta, afTime, abFade
-unsigned int FUN_00507d80_Class::FOPipboyManager_Get3rdPersonPipboyRoot()
+unsigned int FOPipboyManager_Get3rdPersonPipboyRoot_Class::FOPipboyManager_Get3rdPersonPipboyRoot()
 {
     return *(Flt*)((char*)this + 0xdc);
 }
 
-struct FUN_00508050_Class
+struct GetFieldAtOffset44_Class
 {
     float GetFieldAtOffset44();
 };
 
 // @fnv 0x00508050
 // src: GUESS 0x00508050 (confidence: low)
-float FUN_00508050_Class::GetFieldAtOffset44()
+float GetFieldAtOffset44_Class::GetFieldAtOffset44()
 {
     return *(float*)((char*)this + 0x44);
 }
 
-struct FUN_00508070_class
+struct Projectile_GetDistanceMoved_Class
 {
     float Projectile_GetDistanceMoved();
 };
 
 // @fnv 0x00508070
 // src: XBOX_PDB 0x00508070
-float FUN_00508070_class::Projectile_GetDistanceMoved()
+float Projectile_GetDistanceMoved_Class::Projectile_GetDistanceMoved()
 {
     return *(float*)((char*)this + 0x110);
 }
 
-extern "C" void __cdecl _ref_006815c0();
+extern "C" void __cdecl GetItem_ref_006815c0();
 
-struct FUN_00509890_class
+struct FurnitureMark_View
 {
-    void __thiscall _ref_006815c0();
+    void __thiscall GetItem_ref_006815c0();
     void* __thiscall FurnitureMark_ctor(bool);
 };
 
-// Calls _ref_006815c0, zeroes the short at offset 0xc, stores flag at offset 0xe, and returns this.
+// Calls GetItem_ref_006815c0, zeroes the short at offset 0xc, stores flag at offset 0xe, and returns this.
 // @fnv 0x00509890
 // src: XBOX_DEBUG_PDB 0x00509890
 // pdb: FurnitureMark::FurnitureMark | TESFurniture.obj | debug, call graph, high
 // pdb params: aiNumber
-void* __thiscall FUN_00509890_class::FurnitureMark_ctor(bool aiNumber)
+void* __thiscall FurnitureMark_View::FurnitureMark_ctor(bool aiNumber)
 {
-    _ref_006815c0();
+    GetItem_ref_006815c0();
     *reinterpret_cast<short*>(reinterpret_cast<char*>(this) + 0xc) = 0;
     *reinterpret_cast<char*>(reinterpret_cast<char*>(this) + 0xe) = aiNumber;
     return this;
 }
 
-struct FUN_0050d1d0_class
+struct IsFlag8Set_Class
 {
     bool IsFlag8Set() const;
 };
 
 // @fnv 0x0050d1d0
-bool FUN_0050d1d0_class::IsFlag8Set() const
+bool IsFlag8Set_Class::IsFlag8Set() const
 {
     return (*(const int*)((const char*)this + 0xa8) & 8) ? true : false;
 }
 
-struct FUN_0050d1f0_Class
+struct TESObjectLIGH_GetFlickerSlow_Class
 {
     bool __thiscall TESObjectLIGH_GetFlickerSlow() const;
 };
 
 // @fnv 0x0050d1f0
 // src: COMMUNITY 0x0050d1f0
-bool __thiscall FUN_0050d1f0_Class::TESObjectLIGH_GetFlickerSlow() const
+bool __thiscall TESObjectLIGH_GetFlickerSlow_Class::TESObjectLIGH_GetFlickerSlow() const
 {
     return (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 0xa8) & 0x40) ? true : false;
 }
 
-struct FUN_0050d210_Class
+struct IsFlag80Set_Class
 {
     bool IsFlag80Set() const;
 };
 
 // @fnv 0x0050d210
-bool FUN_0050d210_Class::IsFlag80Set() const
+bool IsFlag80Set_Class::IsFlag80Set() const
 {
     return (*(const int*)((const char*)this + 0xa8) & 0x80) ? true : false;
 }
 
-struct FUN_0050d230_class
+struct TESObjectLIGH_GetPulseSlow_Class
 {
     bool TESObjectLIGH_GetPulseSlow() const;
 };
 
 // @fnv 0x0050d230
 // src: COMMUNITY 0x0050d230
-bool FUN_0050d230_class::TESObjectLIGH_GetPulseSlow() const
+bool TESObjectLIGH_GetPulseSlow_Class::TESObjectLIGH_GetPulseSlow() const
 {
     return (*(const unsigned int*)((char*)this + 0xa8) & 0x100) ? true : false;
 }
 
-struct FUN_00510110_class
+struct TESObjectList_View
 {
-    void ProcessEntries_005102e0();
-    void ForwardCall_00510110();
+    void lnk_Destroy();
+    void ForwardDestroy();
 };
 // @fnv 0x00510110
 // src: GUESS 0x00510110 (confidence: low)
-void FUN_00510110_class::ForwardCall_00510110()
+void TESObjectList_View::ForwardDestroy()
 {
-    ProcessEntries_005102e0();
+    lnk_Destroy();
 }
 
-struct FUN_00510360_Class
+struct TESObjectList
 {
     void* TESObjectList_lnk_GetNext(TESObject* lpNode);
 };
 // @fnv 0x00510360
-// src: COMMUNITY 0x00510360
+// src: XBOX_DEBUG_PDB 0x00510360
 // pdb: TESObjectList::lnk_GetNext | TESObject.obj | debug, upstream name already matches, high
 // pdb params: lpNode
-void* FUN_00510360_Class::TESObjectList_lnk_GetNext(TESObject* lpNode)
+void* TESObjectList::TESObjectList_lnk_GetNext(TESObject* lpNode)
 {
     return lpNode->GetNext();
 }
 
-struct FUN_00510380_Class
+struct GetTerrainMinLevel_Class
 {
     unsigned int __thiscall GetTerrainMinLevel(BGSTerrainManager* a);
 };
 // @fnv 0x00510380
 // pdb: TESObjectList::lnk_GetPrev | TESObject.obj | debug, object-file run extension, low
 // pdb params: lpNode
-unsigned int __thiscall FUN_00510380_Class::GetTerrainMinLevel(BGSTerrainManager* apTerrainManager)
+unsigned int __thiscall GetTerrainMinLevel_Class::GetTerrainMinLevel(BGSTerrainManager* apTerrainManager)
 {
     return apTerrainManager->GetMinLevel();
 }
 
 extern "C" int __cdecl _BSStringLength(const char*);
 
-struct FUN_005103a0_class
+struct FindDelimiterPosition_Class
 {
     void __thiscall FindSubstring(const char* a, const char* b, int c);
-    void __thiscall ProcessState_005103a0(const char* a, const char* b);
+    void __thiscall FindDelimiterPosition(const char* a, const char* b);
 };
 
 // @fnv 0x005103a0
-// src: GUESS 0x005103a0 (confidence: low)
-void __thiscall FUN_005103a0_class::ProcessState_005103a0(const char* a, const char* b)
+// src: GUESS 0x005103a0 (confidence: medium)
+void __thiscall FindDelimiterPosition_Class::FindDelimiterPosition(const char* a, const char* b)
 {
     FindSubstring(a, b, _BSStringLength(a));
 }
@@ -322,13 +322,13 @@ void __cdecl std_char_traits_char_compare(const void* apFirst, const void* apSec
     _memcmp(apFirst, apSecond, auiLength);
 }
 
-extern "C" void* __cdecl FUN_00eca2e0(void* p, int c, size_t n);
+extern "C" void* __cdecl MemSet(void* p, int c, size_t n);
 
 // @fnv 0x005104d0
 // src: COMMUNITY 0x005104d0
-void __cdecl std_char_traits_char_assign_005104d0(void* p, size_t n, char* pcValue)
+void __cdecl std_char_traits_char_assign(void* p, size_t n, char* pcValue)
 {
-    FUN_00eca2e0(p, *pcValue, n);
+    MemSet(p, *pcValue, n);
 }
 
 // Exe 0x005113d0: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
@@ -339,19 +339,20 @@ struct BlkOffset08View
 };
 
 // @fnv 0x005113d0
+// src: XBOX_DEBUG_PDB 0x005113d0
 // pdb: TESObjectACTI::GetNonPipboyRadio | TESObjectACTI.obj | debug, call graph, medium
 unsigned int BlkOffset08View::HasFlag10000000()
 {
     return (GetFlags() & 0x10000000) != 0;
 }
 
-struct FUN_00519020_Class
+struct SetField688_Class
 {
     void SetField688(int value);
 };
 
 // @fnv 0x00519020
-void FUN_00519020_Class::SetField688(int value)
+void SetField688_Class::SetField688(int value)
 {
     *(int*)((char*)this + 0x688) = value;
 }
@@ -359,7 +360,7 @@ void FUN_00519020_Class::SetField688(int value)
 
 
 // @fnv 0x005194d0
-// src: XBOX_PDB 0x005194d0
+// src: XBOX_DEBUG_PDB 0x005194d0
 // pdb: TESObjectDOOR::IsRandomDoor | TESObjectDOOR.obj | debug, upstream name already matches, high
 bool TESObjectDOOR::IsRandomDoor()
 {
@@ -368,139 +369,141 @@ bool TESObjectDOOR::IsRandomDoor()
     return false;
 }
 
-extern "C" void* DAT_0102b3d0;
+extern "C" void* _NiTPointerMap_H_N_vtable;
 
-struct FUN_00519b20_cls
+struct ConstructIntBoolPointerMap_Class_00519b20
 {
     void* m_p;
     void __thiscall ConstructArray(void* arg);
-    void* __thiscall InitializeFields_00519b20(void* arg);
+    void* __thiscall ConstructIntBoolPointerMap(void* arg);
 };
 
-// Calls ConstructArray with arg, sets m_p to the address of DAT_0102b3d0, and returns this.
+// Calls ConstructArray with arg, sets m_p to the address of _NiTPointerMap_H_N_vtable, and returns this.
 // @fnv 0x00519b20
-// src: GUESS 0x00519b20 (confidence: low)
+// src: GUESS 0x00519b20 (confidence: medium)
 // pdb: NiTPointerMap<int,bool>::NiTPointerMap<int,bool> | TESObjectDOOR.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
-void* __thiscall FUN_00519b20_cls::InitializeFields_00519b20(void* arg)
+void* __thiscall ConstructIntBoolPointerMap_Class_00519b20::ConstructIntBoolPointerMap(void* arg)
 {
     ConstructArray(arg);
-    m_p = &DAT_0102b3d0;
+    m_p = &_NiTPointerMap_H_N_vtable;
     return this;
 }
 
-namespace fnv_0051cee0 {
+namespace fnv_GetDistantBillboardAlphaProperty {
 extern "C" void* __cdecl BSTreeManager_GetInstance(int);
 struct Flt
 {
     operator unsigned int();
 };
 // @fnv 0x0051cee0
+// src: XBOX_DEBUG_PDB 0x0051cee0
 // pdb: BSTreeManager::GetDistantBillboardAlphaProperty | TESObjectTREE.obj | debug, object-file gap fill, medium
 unsigned int __cdecl GetFloatAsUInt()
 {
     return ((Flt*)((char*)BSTreeManager_GetInstance(1) + 0xc))->operator unsigned int();
 }
-}  // namespace fnv_0051cee0
+}  // namespace fnv_GetDistantBillboardAlphaProperty
 
-extern "C" unsigned int __cdecl UpdateFields_00c5faa0(void*);
+extern "C" unsigned int __cdecl DestroyDerivedSceneNode(void*);
 
-struct Unk_00a5e930
+struct NiNode_Unk
 {
-    unsigned int __thiscall UpdateFields_00c5faa0();
+    unsigned int __thiscall DestroyDerivedSceneNode();
 };
 
-struct FUN_0051cfe0_Class
+struct NiBillboardNode
 {
-    unsigned int __thiscall ForwardCall_0051cfe0();
+    unsigned int __thiscall NiBillboardNode_Destruct();
 };
 
 // @fnv 0x0051cfe0
-// src: GUESS 0x0051cfe0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0051cfe0
 // pdb: NiBillboardNode::~NiBillboardNode | TESObjectTREE.obj | debug, call graph, medium
-unsigned int __thiscall FUN_0051cfe0_Class::ForwardCall_0051cfe0()
+unsigned int __thiscall NiBillboardNode::NiBillboardNode_Destruct()
 {
-    return ((Unk_00a5e930*)this)->UpdateFields_00c5faa0();
+    return ((NiNode_Unk*)this)->DestroyDerivedSceneNode();
 }
 
-struct FUN_0051f4d0_class
+struct GetField1CC_Class
 {
     unsigned int GetField1CC();
 };
 
 // @fnv 0x0051f4d0
-unsigned int FUN_0051f4d0_class::GetField1CC()
+unsigned int GetField1CC_Class::GetField1CC()
 {
     return *(unsigned int*)((char*)this + 0x1cc);
 }
 
-struct FUN_0051f4f0_Class
+struct SetSpellItemAt1CC_Class
 {
-    void UpdateState_0051f4f0(int value);
+    void SetSpellItemAt1CC(int value);
 };
 
 // @fnv 0x0051f4f0
-// src: GUESS 0x0051f4f0 (confidence: low)
-void FUN_0051f4f0_Class::UpdateState_0051f4f0(int value)
+// src: GUESS 0x0051f4f0 (confidence: medium)
+void SetSpellItemAt1CC_Class::SetSpellItemAt1CC(int value)
 {
     *(int*)((char*)this + 0x1cc) = value;
 }
 
-struct FUN_0051f530_class
+struct TESObjectWEAP_SetVATSEffect_Class
 {
     void __thiscall TESObjectWEAP_SetVATSEffect(int value);
 };
 
 // @fnv 0x0051f530
 // src: COMMUNITY 0x0051f530
-void __thiscall FUN_0051f530_class::TESObjectWEAP_SetVATSEffect(int value)
+void __thiscall TESObjectWEAP_SetVATSEffect_Class::TESObjectWEAP_SetVATSEffect(int value)
 {
     *(int*)((char*)this + 0x370) = value;
 }
 
 extern "C" void* __cdecl _NiFreeAlias(void*);
 
-extern void* DAT_0102b3f0;
+extern void* NiTMapBase_V_NiTPointerAllocator_I_vtable;
 
-struct FUN_00519c50_class
+struct DestroyPointerMapStorage_Class
 {
     void* pVft;
     int _0x4;
     void* _0x8;
     void __thiscall NiTPointerMap_RemoveAll();
-    void __thiscall ReleaseStorage_00519c50();
+    void __thiscall DestroyPointerMapStorage();
 };
 
 // @fnv 0x00519c50
-// src: GUESS 0x00519c50 (confidence: low)
+// src: GUESS 0x00519c50 (confidence: medium)
 // pdb: NiTPointerMap<int,bool>::~NiTPointerMap<int,bool> | TESObjectDOOR.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiTMapBase<NiTPointerAllocator<unsigned int>,int,bool>::~NiTMapBase<NiTPointerAllocator<unsigned int>,int,bool>
-void __thiscall FUN_00519c50_class::ReleaseStorage_00519c50()
+void __thiscall DestroyPointerMapStorage_Class::DestroyPointerMapStorage()
 {
-    pVft = &DAT_0102b3f0;
+    pVft = &NiTMapBase_V_NiTPointerAllocator_I_vtable;
     NiTPointerMap_RemoveAll();
     _NiFreeAlias(_0x8);
 }
 
 extern "C" void __cdecl _Deallocate(void*);
-void __cdecl FUN_005010f0();
-struct FUN_005010c0_class
+void __cdecl TERMINAL_MENU_ITEM();
+struct TERMINAL_MENU_ITEM_View
 {
-    void __thiscall FUN_005010f0();
-    void* __thiscall FUN_005010c0(unsigned int flags);
+    void __thiscall TERMINAL_MENU_ITEM();
+    void* __thiscall DeleteTerminalMenuItem(unsigned int flags);
 };
-// Calls FUN_005010f0, then deallocates this if flags has bit 0 set, and returns this.
+// Calls TERMINAL_MENU_ITEM, then deallocates this if flags has bit 0 set, and returns this.
 // @fnv 0x005010c0
+// src: GUESS 0x005010c0 (confidence: medium)
 // pdb: TERMINAL_MENU_ITEM::`scalar deleting destructor' | BGSTerminal.obj | debug, object-file gap fill, medium
-void* __thiscall FUN_005010c0_class::FUN_005010c0(unsigned int flags)
+void* __thiscall TERMINAL_MENU_ITEM_View::DeleteTerminalMenuItem(unsigned int flags)
 {
-    FUN_005010f0();
+    TERMINAL_MENU_ITEM();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_00507660_class
+struct ParticleShaderProperty_SetColor2_Class
 {
     void ParticleShaderProperty_SetColor2(NiPoint4 p);
 };
@@ -508,48 +511,50 @@ struct FUN_00507660_class
 // Stores the given NiPoint4 into the object at offset 0xd4.
 // @fnv 0x00507660
 // src: COMMUNITY 0x00507660
-void FUN_00507660_class::ParticleShaderProperty_SetColor2(NiPoint4 aPoint)
+void ParticleShaderProperty_SetColor2_Class::ParticleShaderProperty_SetColor2(NiPoint4 aPoint)
 {
     *(NiPoint4*)((char*)this + 0xd4) = aPoint;
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_00519b50_class
+struct NiTPointerMap_int_bool_View
 {
-    void __thiscall FUN_00519bf0();
-    void* __thiscall FUN_00519b50(unsigned int flags);
+    void __thiscall NiTPointerMap_int_bool();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00519bf0, then frees this with Deallocate when flags has bit 0 set, and returns this.
+// Calls NiTPointerMap_int_bool, then frees this with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00519b50
+// src: EXE 0x00519b50
 // pdb: NiTPointerMap<int,bool>::`scalar deleting destructor' | TESObjectDOOR.obj | retail, vtable slot, high
-void* __thiscall FUN_00519b50_class::FUN_00519b50(unsigned int flags)
+void* __thiscall NiTPointerMap_int_bool_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00519bf0();
+    NiTPointerMap_int_bool();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_00519c50_class;
+struct DestroyPointerMapStorage_Class;
 void __cdecl _Deallocate(void* p);
 
-struct FUN_00519c80_class
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_int_bool
 {
-    void* __thiscall FUN_00519c80(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00519c50 on this, frees this when flags has bit 0 set, and returns this.
+// Calls DestroyPointerMapStorage on this, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x00519c80
+// src: EXE 0x00519c80
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,int,bool>::`scalar deleting destructor' | TESObjectDOOR.obj | retail, vtable slot, high
-void* __thiscall FUN_00519c80_class::FUN_00519c80(unsigned int flags)
+void* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_int_bool::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00519c50_class*)this)->ReleaseStorage_00519c50();
+    ((DestroyPointerMapStorage_Class*)this)->DestroyPointerMapStorage();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_00501cd0_class
+struct DoorLock
 {
     void* m_00;
     void* m_04;
@@ -560,11 +565,11 @@ struct FUN_00501cd0_class
     void* __thiscall DoorLock_DoorLock();
 };
 // @fnv 0x00501cd0
-// src: XBOX_PDB 0x00501cd0
+// src: XBOX_RETAIL_PDB 0x00501cd0
 // pdb: DoorLock::DoorLock | DoorLock.obj | retail, upstream name already matches, high
 // pdb params: apDoorRef
 // pdb locals: ptel, pDoorLock
-void* __thiscall FUN_00501cd0_class::DoorLock_DoorLock()
+void* __thiscall DoorLock::DoorLock_DoorLock()
 {
     m_00 = 0;
     m_04 = 0;
@@ -578,49 +583,49 @@ void* __thiscall FUN_00501cd0_class::DoorLock_DoorLock()
 TESForm* __cdecl GetFormByID(unsigned int id);
 
 // @fnv 0x00505000
-// src: XBOX_PDB 0x00505000
+// src: XBOX_DEBUG_PDB 0x00505000
 // pdb: TESCombatStyle::GetDefaultCombatStyle | TESCombatStyle.obj | debug, upstream name already matches, high
 TESForm* __cdecl TESCombatStyle_GetDefaultCombatStyle()
 {
     return GetFormByID(0x3d);
 }
 
-struct FUN_00507590_Data
+struct SetData_Data
 {
     float a;
     float b;
     float c;
 };
-struct FUN_00507590_Class
+struct SetData_Class
 {
-    void __thiscall SetData(FUN_00507590_Data v);
+    void __thiscall SetData(SetData_Data v);
 };
 // Copies the passed three-float data value into the object at offset 0x90.
 // @fnv 0x00507590
-void __thiscall FUN_00507590_Class::SetData(FUN_00507590_Data aData)
+void __thiscall SetData_Class::SetData(SetData_Data aData)
 {
-    *(FUN_00507590_Data*)((char*)this + 0x90) = aData;
+    *(SetData_Data*)((char*)this + 0x90) = aData;
 }
 
-struct Vec12_5075c0
+struct ParticleShaderProperty_SetAcceleration_Vec12
 {
     int x;
     int y;
     int z;
 };
-struct S5075c0
+struct ParticleShaderProperty_SetAcceleration_Class
 {
-    void __thiscall ParticleShaderProperty_SetAcceleration(Vec12_5075c0 v);
+    void __thiscall ParticleShaderProperty_SetAcceleration(ParticleShaderProperty_SetAcceleration_Vec12 v);
 };
 // Stores the three-int vector v into the object at offset 0x9c.
 // @fnv 0x005075c0
 // src: COMMUNITY 0x005075c0
-void __thiscall S5075c0::ParticleShaderProperty_SetAcceleration(Vec12_5075c0 v)
+void __thiscall ParticleShaderProperty_SetAcceleration_Class::ParticleShaderProperty_SetAcceleration(ParticleShaderProperty_SetAcceleration_Vec12 v)
 {
-    *(Vec12_5075c0*)((char*)this + 0x9c) = v;
+    *(ParticleShaderProperty_SetAcceleration_Vec12*)((char*)this + 0x9c) = v;
 }
 
-struct FUN_00507630_Cls
+struct SetPoint_Class
 {
     unsigned char _pad[0xC4];
     NiPoint4 fld;
@@ -628,12 +633,12 @@ struct FUN_00507630_Cls
 };
 // Stores the passed NiPoint4 into the fld member.
 // @fnv 0x00507630
-void __thiscall FUN_00507630_Cls::SetPoint(NiPoint4 aPoint)
+void __thiscall SetPoint_Class::SetPoint(NiPoint4 aPoint)
 {
     fld = aPoint;
 }
 
-struct FUN_00507690_Class
+struct ParticleShaderProperty_SetColor3_Class
 {
     char _pad[0xe4];
     NiPoint4 m_0xe4;
@@ -642,46 +647,46 @@ struct FUN_00507690_Class
 // Stores the passed NiPoint4 value into the member at offset 0xe4.
 // @fnv 0x00507690
 // src: COMMUNITY 0x00507690
-void __thiscall FUN_00507690_Class::ParticleShaderProperty_SetColor3(NiPoint4 aPoint)
+void __thiscall ParticleShaderProperty_SetColor3_Class::ParticleShaderProperty_SetColor3(NiPoint4 aPoint)
 {
     m_0xe4 = aPoint;
 }
 
-struct FUN_00508100_shell
+struct GetEndTime_Class
 {
-    float GetEndKeyTime_00508100();
+    float GetEndTime();
 };
-struct FUN_00759450_shell
+struct NiPSysSpawnModifier_GetLifeSpan_Class
 {
     float NiPSysSpawnModifier_GetLifeSpan();
 };
-struct FUN_005082b0_shell
+struct AnimateValue_Class
 {
     void TESEffectShader_AnimateValue(float, float, float, unsigned char, float, float, float, float, float);
 };
 
-struct FUN_00508090_shell
+struct AnimateFillEffectAlpha_Class
 {
     float TESCombatStyle_GetWeaponMinRangeMult() const;
     float GetActorRadius();
-    float GetEndKeyTime_00508100();
+    float GetEndTime();
     float NiControllerSequence_GetLastTime();
     float NiPSysSpawnModifier_GetLifeSpan();
     void TESEffectShader_AnimateValue(float, float, float, unsigned char, float, float, float, float, float);
     void TESEffectShader_AnimateFillEffectAlpha(float afCurrentAlpha, float afTimeDelta, float afTime, unsigned char abFade);
 };
 
-// Forwards a, b, c and d to UpdateEnvelope together with the results of FUN_009a9350, GetActorRadius, FUN_00508100, FUN_00508120 and FUN_00759450.
+// Forwards a, b, c and d to UpdateEnvelope together with the results of TESCombatStyle_GetWeaponMinRangeMult, GetActorRadius, GetEndTime, NiControllerSequence_GetLastTime and NiPSysSpawnModifier_GetLifeSpan.
 // @fnv 0x00508090
-// src: COMMUNITY 0x00508090
+// src: XBOX_DEBUG_PDB 0x00508090
 // pdb: TESEffectShader::AnimateFillEffectAlpha | TESEffectShader.obj | debug, upstream name already matches, high
 // pdb params: afCurrentAlpha, afTimeDelta, afTime, abFade
-void __thiscall FUN_00508090_shell::TESEffectShader_AnimateFillEffectAlpha(float afCurrentAlpha, float afTimeDelta, float afTime, unsigned char abFade)
+void __thiscall AnimateFillEffectAlpha_Class::TESEffectShader_AnimateFillEffectAlpha(float afCurrentAlpha, float afTimeDelta, float afTime, unsigned char abFade)
 {
-    TESEffectShader_AnimateValue(afCurrentAlpha, afTimeDelta, afTime, abFade, TESCombatStyle_GetWeaponMinRangeMult(), GetActorRadius(), GetEndKeyTime_00508100(), NiControllerSequence_GetLastTime(), NiPSysSpawnModifier_GetLifeSpan());
+    TESEffectShader_AnimateValue(afCurrentAlpha, afTimeDelta, afTime, abFade, TESCombatStyle_GetWeaponMinRangeMult(), GetActorRadius(), GetEndTime(), NiControllerSequence_GetLastTime(), NiPSysSpawnModifier_GetLifeSpan());
 }
 
-struct FUN_0050e640_Holder
+struct MatchesValue_Holder
 {
     char _0[4];
     unsigned char _4;
@@ -691,19 +696,19 @@ struct FUN_0050e640_Holder
 // @fnv 0x0050e640
 // pdb: NiPointer<NiLight>::NiPointer<NiLight> | TESLight.obj | debug, object-file run extension, low
 // pdb params: ptr
-bool __thiscall FUN_0050e640_Holder::MatchesValue(unsigned char v)
+bool __thiscall MatchesValue_Holder::MatchesValue(unsigned char v)
 {
     return this ? _4 == v : false;
 }
 
-float __cdecl NiSqrt_004579e0(float);
+float __cdecl ComputeSquareRoot(float);
 // Returns the square root of the sum of squares of the three short components pointed to by p.
 // @fnv 0x0050ec80
 // src: XBOX_PDB 0x0050ec80
 // pdb: stdext::exception::_Raise | TESObject.obj | retail, object-file run extension, low
 float __fastcall NiNPShortPoint3_Length(short* pComponents)
 {
-    return NiSqrt_004579e0(
+    return ComputeSquareRoot(
         (float)(*pComponents * *pComponents + pComponents[1] * pComponents[1] + pComponents[2] * pComponents[2]));
 }
 
@@ -711,14 +716,14 @@ struct AVH
 {
     static int __cdecl GetActorValueForSectionIndex(int, unsigned char);
 };
-struct FUN_00514fd0_class
+struct TESObjectBOOK
 {
     int __thiscall TESObjectBOOK_GetTeaches();
 };
 // @fnv 0x00514fd0
-// src: COMMUNITY 0x00514fd0
+// src: XBOX_DEBUG_PDB 0x00514fd0
 // pdb: TESObjectBOOK::GetTeaches | TESObjectBOOK.obj | debug, upstream name already matches, high
-int __thiscall FUN_00514fd0_class::TESObjectBOOK_GetTeaches()
+int __thiscall TESObjectBOOK::TESObjectBOOK_GetTeaches()
 {
     if (reinterpret_cast<const signed char*>(this)[0xc1] == -1)
         return -1;
@@ -730,17 +735,17 @@ struct LH
 {
     bool IsInList(int&);
 };
-struct FUN_00519500_class
+struct TESObjectDOOR_View
 {
     bool TESObjectDOOR_RandomlyTeleportsTo(int apSpace);
 };
-// Returns true if a is non-zero, passes FUN_00519570, and is contained in the list at this+0x88.
+// Returns true if a is non-zero, passes CanBeRandomTeleport, and is contained in the list at this+0x88.
 // @fnv 0x00519500
 // src: XBOX_DEBUG_PDB 0x00519500
 // pdb: TESObjectDOOR::RandomlyTeleportsTo | TESObjectDOOR.obj | debug, call graph, high
 // pdb params: apSpace
 // pdb locals: bretval
-bool FUN_00519500_class::TESObjectDOOR_RandomlyTeleportsTo(int apSpace)
+bool TESObjectDOOR_View::TESObjectDOOR_RandomlyTeleportsTo(int apSpace)
 {
     bool r = false;
     if (apSpace && TESObjectDOOR_CanBeRandomTeleport(apSpace) && ((LH*)((char*)this + 0x88))->IsInList(apSpace))
@@ -750,7 +755,7 @@ bool FUN_00519500_class::TESObjectDOOR_RandomlyTeleportsTo(int apSpace)
 
 void* __cdecl NiMalloc(unsigned int size);
 void* __cdecl memset(void* dst, int c, unsigned int n);
-struct FUN_00519b20
+struct ConstructIntBoolPointerMap_Class
 {
     void* __thiscall ConstructArray(unsigned int n);
 };
@@ -759,10 +764,10 @@ struct FUN_00519b20
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,int,bool>::GetAt | TESObjectDOOR.obj | debug, object-file run extension, low
 // pdb params: key, val
 // pdb locals: pkItem, uiIndex
-void* __thiscall FUN_00519b20::ConstructArray(unsigned int n)
+void* __thiscall ConstructIntBoolPointerMap_Class::ConstructArray(unsigned int n)
 {
     unsigned int size;
-    ((void**)this)[0] = &DAT_0102b3f0;
+    ((void**)this)[0] = &NiTMapBase_V_NiTPointerAllocator_I_vtable;
     ((unsigned int*)this)[1] = n;
     ((unsigned int*)this)[3] = 0;
     size = ((unsigned int*)this)[1] * 4;
@@ -831,23 +836,25 @@ struct TESGrassModel
     ~TESGrassModel();
     void* vft;
 };
-struct FUN_00509a10 : TESGrassBase
+struct TESGrass : TESGrassBase
 {
     TESGrassModel m_30;
-    FUN_00509a10();
+    TESGrass();
     void ResetFormData();
 };
 // @fnv 0x00509a10
+// src: XBOX_RETAIL_PDB 0x00509a10
 // pdb: TESGrass::TESGrass | TESGrass.obj | retail, call graph, medium
-FUN_00509a10::FUN_00509a10()
+TESGrass::TESGrass()
 {
-    ((void**)this)[0] = (void*)DAT_0102814c;
-    ((void**)((char*)this + 0x30))[0] = (void*)DAT_01028128;
+    ((void**)this)[0] = (void*)TESGrass_vtable_0102814c;
+    ((void**)((char*)this + 0x30))[0] = (void*)TESGrass_vtable;
     SetFormType(0x24);
     ResetFormData();
 }
 
 // @fnv 0x0050a5a0
+// src: XBOX_RETAIL_PDB 0x0050a5a0
 // pdb: TESKey::TESKey | TESKey.obj | retail, upstream name already matches, high
 TESKey::TESKey()
 {
@@ -881,45 +888,45 @@ extern "C" void AssignSettingByte();
 typedef Setting* (__thiscall *AssignSettingFloatFn)(Setting*, float);
 typedef bool (__thiscall *AssignSettingByteFn)(Setting*, unsigned char);
 
-extern unsigned char DAT_011c8fa0;
-extern double _DAT_01012060;
+extern unsigned char g_uiLightAttenuationFlags;
+extern double _gModifierZero_01012060_2;
 
-extern Setting g_011c8fb0;
-extern Setting g_011c8ff0;
-extern Setting g_011c9028;
-extern Setting g_011c9054;
-extern Setting g_011c9060;
-extern Setting g_011c906c;
-extern Setting g_011c907c;
+extern Setting fLinearRadiusMult;
+extern Setting bUseLinear;
+extern Setting bUseQuadratic;
+extern Setting uLinearMethod;
+extern Setting bUseConstant;
+extern Setting fQuadraticRadiusMult;
+extern Setting uQuadraticMethod;
 
 // @fnv 0x0050e6c0
 bool __cdecl InitSettingsDefaults()
 {
-    DAT_011c8fa0 = 0;
+    g_uiLightAttenuationFlags = 0;
 
-    if (reinterpret_cast<AssignSettingByteFn>(AssignSettingByte)(&g_011c9060, 1))
-        DAT_011c8fa0 |= 1;
+    if (reinterpret_cast<AssignSettingByteFn>(AssignSettingByte)(&bUseConstant, 1))
+        g_uiLightAttenuationFlags |= 1;
 
-    if (reinterpret_cast<AssignSettingByteFn>(AssignSettingByte)(&g_011c8ff0, 1))
-        DAT_011c8fa0 |= 2;
+    if (reinterpret_cast<AssignSettingByteFn>(AssignSettingByte)(&bUseLinear, 1))
+        g_uiLightAttenuationFlags |= 2;
 
-    if (reinterpret_cast<AssignSettingByteFn>(AssignSettingByte)(&g_011c9028, 1))
-        DAT_011c8fa0 |= 4;
+    if (reinterpret_cast<AssignSettingByteFn>(AssignSettingByte)(&bUseQuadratic, 1))
+        g_uiLightAttenuationFlags |= 4;
 
-    if (!DAT_011c8fa0)
-        DAT_011c8fa0 |= 4;
+    if (!g_uiLightAttenuationFlags)
+        g_uiLightAttenuationFlags |= 4;
 
-    if (*g_011c9054.Int() != 0 && *g_011c9054.Int() != 1 && *g_011c9054.Int() != 2)
-        g_011c9054.ProcessAndReturnValue_0045ce80(1);
+    if (*uLinearMethod.Int() != 0 && *uLinearMethod.Int() != 1 && *uLinearMethod.Int() != 2)
+        uLinearMethod.SetValue_0045ce80(1);
 
-    if (*g_011c907c.Int() != 0 && *g_011c907c.Int() != 1 && *g_011c907c.Int() != 2)
-        g_011c907c.ProcessAndReturnValue_0045ce80(2);
+    if (*uQuadraticMethod.Int() != 0 && *uQuadraticMethod.Int() != 1 && *uQuadraticMethod.Int() != 2)
+        uQuadraticMethod.SetValue_0045ce80(2);
 
-    if (*g_011c8fb0.Float() == 0.0)
-        reinterpret_cast<AssignSettingFloatFn>(AssignSettingFloat)(&g_011c8fb0, 1.0f);
+    if (*fLinearRadiusMult.Float() == 0.0)
+        reinterpret_cast<AssignSettingFloatFn>(AssignSettingFloat)(&fLinearRadiusMult, 1.0f);
 
-    if (*g_011c906c.Float() == 0.0)
-        reinterpret_cast<AssignSettingFloatFn>(AssignSettingFloat)(&g_011c906c, 1.0f);
+    if (*fQuadraticRadiusMult.Float() == 0.0)
+        reinterpret_cast<AssignSettingFloatFn>(AssignSettingFloat)(&fQuadraticRadiusMult, 1.0f);
 
     return true;
 }
@@ -939,7 +946,7 @@ struct LockExtraData
 extern Actor* g_thePlayer;
 extern TESBoundObject* g_pLockpickItem;
 
-struct FUN_00516cd0_class
+struct TESObjectCONT
 {
     bool __thiscall TESObjectCONT_CanActivate(TESObjectREFR* apItemActivated, Actor* apActionRef, bool abAllowLockpicking);
 };
@@ -949,7 +956,7 @@ struct FUN_00516cd0_class
 // pdb: TESObjectCONT::CanActivate | TESObjectCONT.obj | retail, object-file run extension, high
 // pdb params: apItemActivated, apActionRef, abAllowLockpicking
 // pdb locals: pLock, pActionActor, euseItem
-bool __thiscall FUN_00516cd0_class::TESObjectCONT_CanActivate(TESObjectREFR* apItemActivated, Actor* apActionRef, bool abAllowLockpicking)
+bool __thiscall TESObjectCONT::TESObjectCONT_CanActivate(TESObjectREFR* apItemActivated, Actor* apActionRef, bool abAllowLockpicking)
 {
     int pLock;
     Actor* pActor;
@@ -983,22 +990,22 @@ bool __thiscall FUN_00516cd0_class::TESObjectCONT_CanActivate(TESObjectREFR* apI
     return false;
 }
 
-int DAT_011c6200;
+int g_pkNodeNameArrowQuiver;
 // @fnv 0x005039e0
 // src: COMMUNITY 0x005039e0
 int FixedStrings_GetArrowQuiver()
 {
-    return DAT_011c6200;
+    return g_pkNodeNameArrowQuiver;
 }
 
-struct FUN_00505b80_cls
+struct TESCombatStyle
 {
     unsigned char TESCombatStyle_GetPowerAttackChance(int aePowerAttack);
-    unsigned char FUN_0073cb80();
+    unsigned char ReadState98();
     unsigned char TESCombatStyle_GetPowerAttackF();
     unsigned char GetByteAtOffset9A();
     unsigned char GetByteAtOffset9B();
-    unsigned char FUN_009e8670();
+    unsigned char GetMethod();
 };
 
 // Dispatches on aType (0x5c-0x60) to one of five member functions and returns its result, or 0 for other values.
@@ -1006,12 +1013,12 @@ struct FUN_00505b80_cls
 // src: XBOX_DEBUG_PDB 0x00505b80
 // pdb: TESCombatStyle::GetPowerAttackChance | TESCombatStyle.obj | debug, call graph, high
 // pdb params: aePowerAttack
-unsigned char FUN_00505b80_cls::TESCombatStyle_GetPowerAttackChance(int aePowerAttack)
+unsigned char TESCombatStyle::TESCombatStyle_GetPowerAttackChance(int aePowerAttack)
 {
     switch (aePowerAttack)
     {
     case 0x5c:
-        return FUN_0073cb80();
+        return ReadState98();
     case 0x5d:
         return TESCombatStyle_GetPowerAttackF();
     case 0x5e:
@@ -1019,7 +1026,7 @@ unsigned char FUN_00505b80_cls::TESCombatStyle_GetPowerAttackChance(int aePowerA
     case 0x5f:
         return GetByteAtOffset9B();
     case 0x60:
-        return FUN_009e8670();
+        return GetMethod();
     }
     return 0;
 }
@@ -1131,7 +1138,7 @@ class ThisMemberD_c40
     ~ThisMemberD_c40();
 };
 
-class FUN_00505c40 : public ThisBase_c40
+class TESEffectShader_View : public ThisBase_c40
 {
   public:
     ThisMember18_c40 m_18;
@@ -1139,8 +1146,8 @@ class FUN_00505c40 : public ThisBase_c40
     ThisMemberD_c40 m_158;
     ThisMemberD_c40 m_164;
 
-    FUN_00505c40();
-    virtual ~FUN_00505c40();
+    TESEffectShader_View();
+    virtual ~TESEffectShader_View();
     virtual void unk00();
     void CallA_c40(int a1);
     void CallB_c40();
@@ -1148,14 +1155,15 @@ class FUN_00505c40 : public ThisBase_c40
 
 // Initializes the object by calling CallA_c40 with 0x4f and then CallB_c40.
 // @fnv 0x00505c40
+// src: XBOX_RETAIL_PDB 0x00505c40
 // pdb: TESEffectShader::TESEffectShader | TESEffectShader.obj | retail, call graph, high
-FUN_00505c40::FUN_00505c40()
+TESEffectShader_View::TESEffectShader_View()
 {
     CallA_c40(0x4f);
     CallB_c40();
 }
 
-class FUN_00507da0_cls
+class TESEffectShader_BirthParticles_Class
 {
   public:
     int unk00;
@@ -1163,23 +1171,23 @@ class FUN_00507da0_cls
     float Explosion_GetRadius(float value);
     float BGSProjectile_GetMuzzleFlashDuration(float value);
     float GetField90Float(float value);
-    float FUN_0051b8e0(float value);
+    float GetGoalZDelta(float value);
     void TESEffectShader_AnimateValue(float afCurrentValue, float afTimeDelta, float afTime, unsigned char abFade, float afFadeIn);
     void TESEffectShader_BirthParticles(float a, float b, float c, unsigned char flag);
 };
 
-// Computes a value by chaining FUN_008d01e0, FUN_00644930, FUN_00507e10, GetField90Float and FUN_0051b8e0, then passes it with a, b, c and flag to UpdateEnvelope.
+// Computes a value by chaining NiAVObject_GetWorldScale, Explosion_GetRadius, BGSProjectile_GetMuzzleFlashDuration, GetField90Float and GetGoalZDelta, then passes it with a, b, c and flag to UpdateEnvelope.
 // @fnv 0x00507da0
 // src: COMMUNITY 0x00507da0
-void FUN_00507da0_cls::TESEffectShader_BirthParticles(float a, float b, float c, unsigned char flag)
+void TESEffectShader_BirthParticles_Class::TESEffectShader_BirthParticles(float a, float b, float c, unsigned char flag)
 {
-    TESEffectShader_AnimateValue(a, b, c, flag, FUN_0051b8e0(GetField90Float(BGSProjectile_GetMuzzleFlashDuration(Explosion_GetRadius(NiAVObject_GetWorldScale())))));
+    TESEffectShader_AnimateValue(a, b, c, flag, GetGoalZDelta(GetField90Float(BGSProjectile_GetMuzzleFlashDuration(Explosion_GetRadius(NiAVObject_GetWorldScale())))));
 }
 
 extern "C" double gModifierZero;
-extern float runtimeInitializationFloat2255;
+extern float NI_TWO_PI_011c84f8;
 
-float sin_004e44b0(float fValue);
+float PFSin(float fValue);
 
 class B5081D0Actor
 {
@@ -1197,17 +1205,17 @@ class B5081D0Actor
 float B5081D0Actor::TESEffectShader_CalculateEdgeAlphaPulse(float fTime)
 {
     if (GetFloatAt64() > gModifierZero)
-        return GetFloatAt64() * sin_004e44b0(fTime * runtimeInitializationFloat2255 * GetFloatAtOffset68());
+        return GetFloatAt64() * PFSin(fTime * NI_TWO_PI_011c84f8 * GetFloatAtOffset68());
     else
         return 1.0f;
 }
 
 extern "C" double gModifierZero;
-extern float runtimeInitializationFloat2255;
+extern float NI_TWO_PI_011c84f8;
 
-float C508240Curve(float fValue);
+float FillPulseCurve(float fValue);
 
-class C508240Ref
+class TESObjectREFR_Ref
 {
   public:
     float GetScale();
@@ -1220,10 +1228,10 @@ class C508240Ref
 // src: COMMUNITY 0x00508240
 // pdb: TESEffectShader::CalculateFillEffectPulse | TESEffectShader.obj | debug, object-file run extension, low
 // pdb params: afTime
-float C508240Ref::TESEffectShader_CalculateFillAlphaPulse(float afValue)
+float TESObjectREFR_Ref::TESEffectShader_CalculateFillAlphaPulse(float afValue)
 {
     if (GetScale() > gModifierZero)
-        return GetScale() * C508240Curve(afValue * runtimeInitializationFloat2255 * GetHeight());
+        return GetScale() * FillPulseCurve(afValue * NI_TWO_PI_011c84f8 * GetHeight());
     else
         return 1.0f;
 }
@@ -1231,9 +1239,9 @@ float C508240Ref::TESEffectShader_CalculateFillAlphaPulse(float afValue)
 namespace std {
 float abs(float);
 }
-float BSMAX_00404010(float, float);
+float PrjMax_00404010(float, float);
 float BSMIN(float, float);
-unsigned int FUN_00ba52d0();
+unsigned int GetNumParticles();
 struct Envelope
 {
     float TESEffectShader_AnimateValue(float afCurrentValue, float afTimeDelta, float afTime, unsigned char abFade, float afFadeIn, float afFadeOut,
@@ -1258,8 +1266,8 @@ float Envelope::TESEffectShader_AnimateValue(float afCurrentValue, float afTimeD
                 scale = (1.0 / afFadeOut) * std::abs(afFullValue - afPersistentValue);
             if (scale < 0.33f)
                 scale = 0.33f;
-            scale = FUN_00ba52d0() * afTimeDelta * scale;
-            afCurrentValue = BSMAX_00404010(0.0f, afCurrentValue - scale);
+            scale = GetNumParticles() * afTimeDelta * scale;
+            afCurrentValue = PrjMax_00404010(0.0f, afCurrentValue - scale);
         }
     }
     if (!abFade)
@@ -1269,20 +1277,20 @@ float Envelope::TESEffectShader_AnimateValue(float afCurrentValue, float afTimeD
         else if (afFullTime > afTime - afFadeIn)
             afCurrentValue = afFullValue;
         else if (afFadeOut > afTime - afFadeIn - afFullTime)
-            afCurrentValue = BSMAX_00404010(afPersistentValue, afCurrentValue - afTimeDelta / afFadeOut * std::abs(afFullValue - afPersistentValue));
+            afCurrentValue = PrjMax_00404010(afPersistentValue, afCurrentValue - afTimeDelta / afFadeOut * std::abs(afFullValue - afPersistentValue));
         else
             afCurrentValue = afPersistentValue;
     }
     return afCurrentValue;
 }
 
-extern char DAT_01026bd0;
-extern char DAT_01026a4c;
-extern char DAT_01026a34;
-extern char DAT_01026a10;
-extern char DAT_010269fc;
-extern char DAT_010269e8;
-extern char DAT_010269d8;
+extern char TESFlora_vtable_01026bd0;
+extern char TESFlora_vtable_01026a4c;
+extern char TESFlora_vtable_01026a34;
+extern char TESFlora_vtable_01026a10;
+extern char TESFlora_vtable_010269fc;
+extern char TESFlora_vtable_010269e8;
+extern char TESFlora_vtable;
 
 class ActorStateBase
 {
@@ -1298,8 +1306,8 @@ class ActorStateSub
   public:
     ActorStateSub();
     ~ActorStateSub();
-    void FUN_004f15a0(int a);
-    void FUN_00484ab0(int a);
+    void SetFormType_004f15a0(int a);
+    void SetInitializationState_00484ab0(int a);
     void* m_00;
     int m_04;
     int m_08;
@@ -1314,10 +1322,10 @@ class ActorStateSub
     int m_2c;
 };
 
-class FUN_00508450_cls : public ActorStateBase
+class TESFlora : public ActorStateBase
 {
   public:
-    FUN_00508450_cls();
+    TESFlora();
     ActorStateSub m_0c;
     void* m_3c;
     int m_40;
@@ -1339,23 +1347,24 @@ class FUN_00508450_cls : public ActorStateBase
 };
 
 // @fnv 0x00508450
+// src: XBOX_RETAIL_PDB 0x00508450
 // pdb: TESFlora::TESFlora | TESFlora.obj | retail, call graph, high
-FUN_00508450_cls::FUN_00508450_cls()
+TESFlora::TESFlora()
 {
-    this->m_00 = (void*)&DAT_01026bd0;
-    this->m_0c.m_00 = (void*)&DAT_01026a4c;
-    this->m_3c = (void*)&DAT_01026a34;
-    this->m_48 = (void*)&DAT_01026a10;
-    this->m_68 = (void*)&DAT_010269fc;
-    this->m_74 = (void*)&DAT_010269e8;
-    this->m_7c = (void*)&DAT_010269d8;
-    this->m_0c.FUN_004f15a0(0x26);
-    this->m_0c.FUN_00484ab0(1);
+    this->m_00 = (void*)&TESFlora_vtable_01026bd0;
+    this->m_0c.m_00 = (void*)&TESFlora_vtable_01026a4c;
+    this->m_3c = (void*)&TESFlora_vtable_01026a34;
+    this->m_48 = (void*)&TESFlora_vtable_01026a10;
+    this->m_68 = (void*)&TESFlora_vtable_010269fc;
+    this->m_74 = (void*)&TESFlora_vtable_010269e8;
+    this->m_7c = (void*)&TESFlora_vtable;
+    this->m_0c.SetFormType_004f15a0(0x26);
+    this->m_0c.SetInitializationState_00484ab0(1);
 }
 
-struct FUN_0050a850_Primary
+struct DestroyLevCharacter_Primary
 {
-    virtual ~FUN_0050a850_Primary();
+    virtual ~DestroyLevCharacter_Primary();
     int unk04;
     int unk08;
     int unk0C;
@@ -1369,9 +1378,9 @@ struct FUN_0050a850_Primary
     int unk2C;
 };
 
-struct FUN_0050a850_Secondary30
+struct DestroyLevCharacter_Secondary30
 {
-    virtual ~FUN_0050a850_Secondary30();
+    virtual ~DestroyLevCharacter_Secondary30();
     int unk04;
     int unk08;
     int unk0C;
@@ -1380,23 +1389,24 @@ struct FUN_0050a850_Secondary30
     int unk18;
 };
 
-struct FUN_0050a850_Secondary4c
+struct DestroyLevCharacter_Secondary4c
 {
-    virtual ~FUN_0050a850_Secondary4c();
+    virtual ~DestroyLevCharacter_Secondary4c();
     int unk04;
     int unk08;
     int unk0C;
     int unk10;
 };
 
-struct FUN_0050a850 : FUN_0050a850_Primary, FUN_0050a850_Secondary30, FUN_0050a850_Secondary4c
+struct DestroyLevCharacter_Class : DestroyLevCharacter_Primary, DestroyLevCharacter_Secondary30, DestroyLevCharacter_Secondary4c
 {
-    virtual ~FUN_0050a850();
+    virtual ~DestroyLevCharacter_Class();
 };
 
 // @fnv 0x0050a850
+// src: GUESS 0x0050a850 (confidence: medium)
 // pdb: TESLevCharacter::~TESLevCharacter | TESLevCharacter.obj | debug, object-file run extension, low
-FUN_0050a850::~FUN_0050a850()
+DestroyLevCharacter_Class::~DestroyLevCharacter_Class()
 {}
 
 class B0B8F0Form
@@ -1428,16 +1438,17 @@ class B0B8F0Component
     virtual ~B0B8F0Component();
 };
 
-class FUN_0050b8f0 : public B0B8F0Form, public B0B8F0Component
+class TESLevSpell : public B0B8F0Form, public B0B8F0Component
 {
   public:
-    FUN_0050b8f0();
-    virtual ~FUN_0050b8f0();
+    TESLevSpell();
+    virtual ~TESLevSpell();
 };
 
 // @fnv 0x0050b8f0
+// src: XBOX_RETAIL_PDB 0x0050b8f0
 // pdb: TESLevSpell::TESLevSpell | TESLevSpell.obj | retail, call graph, high
-FUN_0050b8f0::FUN_0050b8f0()
+TESLevSpell::TESLevSpell()
 {
     SetFormType(0x4c);
     SetFlag(1);
@@ -1500,82 +1511,82 @@ void Obj50DDB0::TESObjectLIGH_SetDynamic(bool bSet)
     bSet ? (m_uiValue1 |= 1) : (m_uiValue1 &= ~1);
 }
 
-extern int DAT_011c620c;
+extern int g_pAttachLightNodeName;
 
 // @fnv 0x0050de10
 // src: COMMUNITY 0x0050de10
 int __cdecl FixedStrings_GetAttachLight()
 {
-    return DAT_011c620c;
+    return g_pAttachLightNodeName;
 }
 
-struct S_0050de20_Obj
+struct TESObjectLIGH
 {
     int unk00;
     int unk04;
     void IncRefCount();
     void DecRefCount();
 };
-struct S_0050de20_A
+struct TESObjectLIGH_A
 {
-    NiPointer<S_0050de20_Obj> unk00;
+    NiPointer<TESObjectLIGH> unk00;
     int unk04;
 };
-struct S_0050de20_Class
+struct TESObjectLIGH_View
 {
-    bool __thiscall TESObjectLIGH_Update_(NiPointer<S_0050de20_Obj> p, int* q, int b);
-    bool __thiscall TESObjectLIGH_Update(S_0050de20_A* apLight, int apExtra);
+    bool __thiscall TESObjectLIGH_Update_(NiPointer<TESObjectLIGH> p, int* q, int b);
+    bool __thiscall TESObjectLIGH_Update(TESObjectLIGH_A* apLight, int apExtra);
 };
-// Forwards the object pointer and the int field of the given entry to FUN_0050de60 along with b and returns its result.
+// Forwards the object pointer and the int field of the given entry to TESObjectLIGH_Update_ along with b and returns its result.
 // @fnv 0x0050de20
-// src: COMMUNITY 0x0050de20
+// src: XBOX_RETAIL_PDB 0x0050de20
 // pdb: TESObjectLIGH::Update | TESLight.obj | retail, call graph, high
 // pdb params: apLight, apExtra
-bool __thiscall S_0050de20_Class::TESObjectLIGH_Update(S_0050de20_A* apLight, int apExtra)
+bool __thiscall TESObjectLIGH_View::TESObjectLIGH_Update(TESObjectLIGH_A* apLight, int apExtra)
 {
     return TESObjectLIGH_Update_(apLight->unk00, &apLight->unk04, apExtra);
 }
 
-extern int DAT_011f81dc;
+extern int g_fileFinder;
 
 // @fnv 0x0050f6e0
 // src: COMMUNITY 0x0050f6e0
 int FileFinder_GetSingleton()
 {
-    return DAT_011f81dc;
+    return g_fileFinder;
 }
 
-struct S_5102e0_Node
+struct TESObjectList_Node
 {
     virtual void unk00();
     virtual void unk04();
     virtual void unk08();
     virtual void unk0c();
-    virtual ~S_5102e0_Node();
+    virtual ~TESObjectList_Node();
     int unk04f;
     int unk08f;
     int unk0cf;
     int unk10f;
     int unk14f;
     int unk18f;
-    S_5102e0_Node* FUN_00441110();
+    TESObjectList_Node* GetMinLevel_00441110();
 };
-struct S_5102e0_List
+struct TESObjectList_List
 {
     int unk00;
     int unk04;
-    S_5102e0_Node* head;
-    void ProcessEntries_005102e0();
+    TESObjectList_Node* head;
+    void lnk_Destroy();
 };
 // @fnv 0x005102e0
-// src: GUESS 0x005102e0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x005102e0
 // pdb: TESObjectList::lnk_Destroy | TESObject.obj | debug, object-file gap fill, medium
 // pdb locals: lpNode
-void S_5102e0_List::ProcessEntries_005102e0()
+void TESObjectList_List::lnk_Destroy()
 {
     while (head)
     {
-        S_5102e0_Node* next = head->FUN_00441110();
+        TESObjectList_Node* next = head->GetMinLevel_00441110();
         delete head;
         head = next;
     }
@@ -1584,12 +1595,12 @@ void S_5102e0_List::ProcessEntries_005102e0()
     head = 0;
 }
 
-extern unsigned int g_010173f0;
+extern unsigned int npos_010173f0;
 
 extern "C" unsigned int __cdecl FindNextMatch(void* p, unsigned int n, char* c);
 extern "C" unsigned int __cdecl CompareRun(unsigned int found, char* a1, unsigned int count);
 
-struct FUN_005103d0_cls
+struct std_View
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1601,9 +1612,9 @@ struct FUN_005103d0_cls
     unsigned int FindSubstring(char* a1, unsigned int start, unsigned int count);
 };
 
-// Searches the buffer from start for a match of a1 of length count, returning its offset from the base or g_010173f0 if not found.
+// Searches the buffer from start for a match of a1 of length count, returning its offset from the base or npos_010173f0 if not found.
 // @fnv 0x005103d0
-unsigned int FUN_005103d0_cls::FindSubstring(char* pPattern, unsigned int start, unsigned int count)
+unsigned int std_View::FindSubstring(char* pPattern, unsigned int start, unsigned int count)
 {
     unsigned int remaining;
     unsigned int pos;
@@ -1630,7 +1641,7 @@ unsigned int FUN_005103d0_cls::FindSubstring(char* pPattern, unsigned int start,
             }
         }
     }
-    return g_010173f0;
+    return npos_010173f0;
 }
 
 struct NiTPointerMapBase
@@ -1638,20 +1649,21 @@ struct NiTPointerMapBase
     virtual ~NiTPointerMapBase();
 };
 
-struct FUN_00519bf0 : NiTPointerMapBase
+struct NiTPointerMap_int_bool : NiTPointerMapBase
 {
-    virtual ~FUN_00519bf0();
+    virtual ~NiTPointerMap_int_bool();
 };
 
 // Destructor that calls NiTPointerMap_RemoveAll on this object to clear the map.
 // @fnv 0x00519bf0
+// src: XBOX_DEBUG_PDB 0x00519bf0
 // pdb: NiTPointerMap<int,bool>::~NiTPointerMap<int,bool> | TESObjectDOOR.obj | debug, call graph, high
-FUN_00519bf0::~FUN_00519bf0()
+NiTPointerMap_int_bool::~NiTPointerMap_int_bool()
 {
-    ((FUN_00519c50_class*)this)->NiTPointerMap_RemoveAll();
+    ((DestroyPointerMapStorage_Class*)this)->NiTPointerMap_RemoveAll();
 }
 
-// FUN_0051cf00 (132 bytes) - the constructor of NiBillboardNode.
+// NiBillboardNode_View (132 bytes) - the constructor of NiBillboardNode.
 //
 //   0051cf00  55                    push ebp
 //   0051cf01  8bec                  mov ebp, esp
@@ -1765,25 +1777,26 @@ struct NiBillboardBase
     ~NiBillboardBase();
 };
 
-struct FUN_0051cf00_NiBillboardNode : public NiBillboardBase
+struct NiBillboardNode_NiBillboardNode : public NiBillboardBase
 {
     unsigned short m_0ac;
     float m_0b0;
     virtual void vfunc_node();
-    void SetMode_0051d000(int flags);
+    void SetMode(int flags);
     void NiBillboardNode_SetUpdateControllers(int flags);
-    FUN_0051cf00_NiBillboardNode();
-    ~FUN_0051cf00_NiBillboardNode();
+    NiBillboardNode_NiBillboardNode();
+    ~NiBillboardNode_NiBillboardNode();
 };
 
-// Initializes the billboard node: clears m_0ac and m_0b0, then calls FUN_0051d000(1) and FUN_0051d060(1).
+// Initializes the billboard node: clears m_0ac and m_0b0, then calls SetMode(1) and SetUpdateControllers(1).
 // @fnv 0x0051cf00
+// src: XBOX_DEBUG_PDB 0x0051cf00
 // pdb: NiBillboardNode::NiBillboardNode | TESObjectTREE.obj | debug, call graph, high
-FUN_0051cf00_NiBillboardNode::FUN_0051cf00_NiBillboardNode() : NiBillboardBase(0)
+NiBillboardNode_NiBillboardNode::NiBillboardNode_NiBillboardNode() : NiBillboardBase(0)
 {
     m_0ac = 0;
     m_0b0 = 0.0f;
-    SetMode_0051d000(1);
+    SetMode(1);
     NiBillboardNode_SetUpdateControllers(1);
 }
 
@@ -1869,15 +1882,16 @@ class ListPart508
     int unk08;
 };
 
-class FUN_00508510_Activator : public ListPart508, public ActivatorBase508
+class TESFlora_Activator : public ListPart508, public ActivatorBase508
 {
   public:
-    virtual ~FUN_00508510_Activator();
+    virtual ~TESFlora_Activator();
 };
 
 // @fnv 0x00508510
+// src: XBOX_RETAIL_PDB 0x00508510
 // pdb: TESFlora::~TESFlora | TESFlora.obj | retail, object-file gap fill, high
-FUN_00508510_Activator::~FUN_00508510_Activator()
+TESFlora_Activator::~TESFlora_Activator()
 {
     ClearData();
 }
@@ -1886,8 +1900,8 @@ struct Item;
 
 struct List
 {
-    unsigned int __thiscall FUN_0043b480();
-    Item* __thiscall FUN_0043b4a0(unsigned int i);
+    unsigned int __thiscall GetArrayCount();
+    Item* __thiscall NiNode_GetAt(unsigned int i);
 };
 
 struct Item
@@ -1896,7 +1910,7 @@ struct Item
     virtual void v1();
     virtual void v2();
     virtual int v3();
-    void* __thiscall FUN_00a59d30(int kind);
+    void* __thiscall NiAVObject_GetProperty(int kind);
 };
 
 // pdb: structure T, size 0x8 (here 0x1), 1 members
@@ -1905,10 +1919,10 @@ struct T
     void __thiscall NiMaterialProperty_SetEmittance(void* p);
 };
 
-extern void* DAT_011f4998;
+extern void* g_kColorZero;
 void __cdecl TESObjectLIGH_StopParticlesRecursive(List* pNode);
 
-// Iterates the list, recursing into items whose v3() is nonzero and otherwise calling FUN_004bc450 on the result of FUN_00a59d30(2).
+// Iterates the list, recursing into items whose v3() is nonzero and otherwise calling SetEmittance on the result of NiAVObject_GetProperty(2).
 // @fnv 0x0050d640
 // src: XBOX_RETAIL_PDB 0x0050d640
 // pdb: TESObjectLIGH::StopParticlesRecursive | TESLight.obj | retail, object-file gap fill, high
@@ -1916,62 +1930,62 @@ void __cdecl TESObjectLIGH_StopParticlesRecursive(List* pNode);
 // pdb locals: n, pObj, pProp, pMat
 void __cdecl TESObjectLIGH_StopParticlesRecursive(List* pNode)
 {
-    for (unsigned int i = 0; i < pNode->FUN_0043b480(); i++)
+    for (unsigned int i = 0; i < pNode->GetArrayCount(); i++)
     {
-        Item* item = pNode->FUN_0043b4a0(i);
+        Item* item = pNode->NiNode_GetAt(i);
         if (item != 0)
         {
             if (item->v3() != 0)
                 TESObjectLIGH_StopParticlesRecursive((List*)item);
             else
             {
-                void* t = item->FUN_00a59d30(2);
+                void* t = item->NiAVObject_GetProperty(2);
                 if (t != 0)
                 {
                     T* local = (T*)t;
-                    local->NiMaterialProperty_SetEmittance(&DAT_011f4998);
+                    local->NiMaterialProperty_SetEmittance(&g_kColorZero);
                 }
             }
         }
     }
 }
 
-extern double DAT_01011590;
-extern double DAT_01029100;
-extern double DAT_010290f8;
-extern double DAT_010290f0;
-extern double DAT_010290e8;
-extern double DAT_010290e0;
-extern double DAT_0101ff48;
-extern double DAT_010290d8;
-extern double DAT_01011588;
-extern double DAT_010290d0;
-extern double DAT_010290c8;
-extern double DAT_01012060;
-extern double DAT_01021928;
-extern double DAT_01020998;
-extern double DAT_01012070;
-extern float DAT_01012054;
-extern double DAT_010290c0;
-extern double DAT_010290b8;
-extern double DAT_010290b0;
-extern double DAT_01016408;
-extern float DAT_0101e2bc;
-extern float DAT_010181bc;
-unsigned int __cdecl FUN_00487f50();
-float __cdecl sin_004e44b0(float v);
+extern double kDouble_2_01011590;
+extern double kDouble_3p57914e08;
+extern double kDouble_1p1;
+extern double kDouble_1p2;
+extern double kDouble_2p38609e08;
+extern double kDouble_1p3;
+extern double kDouble_6p28319;
+extern double kDouble_1p7;
+extern double kDouble_0p5_01011588;
+extern double g_dC75910SpeedScale;
+extern double kDouble_2p6;
+extern double _gModifierZero_01012060;
+extern double kDouble_3;
+extern double kDouble_5;
+extern double g_maxLen_01012070;
+extern float kFloat_m1_01012054;
+extern double kDouble_0p4;
+extern double kDouble_0p6;
+extern double kDouble_0p25_010290b0;
+extern double kDouble_0p01;
+extern float kFloat_0p1_0101e2bc;
+extern float kFloat_0p05_010181bc;
+unsigned int __cdecl Random_00487f50();
+float __cdecl PFSin(float v);
 float __cdecl BSMIN(float a, float b);
-float __cdecl BSMAX_00404010(float a, float b);
-float __cdecl FUN_00408840(float v);
+float __cdecl PrjMax_00404010(float a, float b);
+float __cdecl FloatAbs_00408840(float v);
 struct Obj
 {
     float Projectile_GetSpreadLooking();
     float Sky_GetCurrentWeatherPct();
     float TESObjectWEAP_GetSpeed();
-    void FUN_0050c630(float v);
-    void FUN_0050c660(float v);
-    void FUN_0050c690(float v);
-    void NiAVObject_SetTranslate_004bc1f0(float a, float b, float c);
+    void NiPointLight_SetConstantAttenuation(float v);
+    void NiPointLight_SetLinearAttenuation(float v);
+    void NiPointLight_SetQuadraticAttenuation(float v);
+    void SetTranslate_004bc1f0(float a, float b, float c);
     void NiAVObject_Update(NiUpdateData& u);
     float TESCombatStyle_GetDodgeDuringAttackMult();
     void NiLight_SetDimmer(float fDimmer);
@@ -1984,15 +1998,15 @@ struct Ptr
 };
 struct TimeGlobal
 {
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };
-extern TimeGlobal DAT_011f6394;
-extern Setting DAT_011c8fcc;
+extern TimeGlobal g_timeGlobal_011f6394_2;
+extern Setting fFlickerMovement;
 struct TQ
 {
     void TaskQueueInterface_QueueObjectUpdate();
 };
-TQ* __stdcall FUN_004537b0(void* p);
+TQ* __stdcall GetInstance_004537b0(void* p);
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
 struct Host
 {
@@ -2058,7 +2072,7 @@ bool Host::TESObjectLIGH_Update_(Ptr p1, float* apTime, NiPoint3* p3)
         if ((m_a8 & 8) || (m_a8 & 0x40))
         {
             float base;
-            base = DAT_011f6394.FUN_0084d030();
+            base = g_timeGlobal_011f6394_2.BSPerformanceTimer_Start();
             float b = 1.0f;
             float flag;
             flag = 0.0f;
@@ -2070,38 +2084,38 @@ bool Host::TESObjectLIGH_Update_(Ptr p1, float* apTime, NiPoint3* p3)
                 x = s->TESObjectWEAP_GetSpeed();
             }
             if (m_a8 & 0x40)
-                base = (float)(base / DAT_01011590);
+                base = (float)(base / kDouble_2_01011590);
             unsigned long curr = -1;
-            b = (float)(((double)FUN_00487f50() / DAT_01029100 + DAT_010290f8) * base + b);
-            flag = (float)(((double)FUN_00487f50() / DAT_01029100 + DAT_010290f0) * base + flag);
-            x = (float)(((double)FUN_00487f50() / DAT_010290e8 + DAT_010290e0) * base + x);
-            if (b > DAT_0101ff48)
-                b = (float)(b - DAT_0101ff48);
-            if (flag > DAT_0101ff48)
-                flag = (float)(flag - DAT_0101ff48);
-            if (DAT_0101ff48 < x)
-                x = (float)(x - DAT_0101ff48);
+            b = (float)(((double)Random_00487f50() / kDouble_3p57914e08 + kDouble_1p1) * base + b);
+            flag = (float)(((double)Random_00487f50() / kDouble_3p57914e08 + kDouble_1p2) * base + flag);
+            x = (float)(((double)Random_00487f50() / kDouble_2p38609e08 + kDouble_1p3) * base + x);
+            if (b > kDouble_6p28319)
+                b = (float)(b - kDouble_6p28319);
+            if (flag > kDouble_6p28319)
+                flag = (float)(flag - kDouble_6p28319);
+            if (kDouble_6p28319 < x)
+                x = (float)(x - kDouble_6p28319);
             if (s)
             {
-                s->FUN_0050c630(b);
-                s->FUN_0050c660(flag);
-                s->FUN_0050c690(x);
+                s->NiPointLight_SetConstantAttenuation(b);
+                s->NiPointLight_SetLinearAttenuation(flag);
+                s->NiPointLight_SetQuadraticAttenuation(x);
             }
             float idx;
-            idx = sin_004e44b0((float)((b + DAT_010290d8) * 2.0));
+            idx = PFSin((float)((b + kDouble_1p7) * 2.0));
             float a2;
-            a2 = sin_004e44b0((float)((flag + DAT_01011588) * DAT_010290d8));
+            a2 = PFSin((float)((flag + kDouble_0p5_01011588) * kDouble_1p7));
             float cost;
-            cost = sin_004e44b0((float)((x + DAT_010290d0) * DAT_010290c8));
+            cost = PFSin((float)((x + g_dC75910SpeedScale) * kDouble_2p6));
             float unk24;
-            unk24 = *DAT_011c8fcc.Setting_Float_00403e20();
+            unk24 = *fFlickerMovement.Float_00403e20();
             float p;
-            p = (float)(unk24 * idx * a2 / DAT_01011590);
-            unk24 = (unk24 + p > DAT_01012060) ? p : 0.0f;
-            p1.Modelloader_GetReferencedThis()->NiAVObject_SetTranslate_004bc1f0((float)(idx * unk24), (float)(a2 * unk24), (float)(cost * unk24));
+            p = (float)(unk24 * idx * a2 / kDouble_2_01011590);
+            unk24 = (unk24 + p > _gModifierZero_01012060) ? p : 0.0f;
+            p1.Modelloader_GetReferencedThis()->SetTranslate_004bc1f0((float)(idx * unk24), (float)(a2 * unk24), (float)(cost * unk24));
             if (AILinearTaskThreadManager_ShouldQueue3DTask())
             {
-                FUN_004537b0(p1.Modelloader_GetReferencedThis())->TaskQueueInterface_QueueObjectUpdate();
+                GetInstance_004537b0(p1.Modelloader_GetReferencedThis())->TaskQueueInterface_QueueObjectUpdate();
             }
             else
             {
@@ -2110,13 +2124,13 @@ bool Host::TESObjectLIGH_Update_(Ptr p1, float* apTime, NiPoint3* p3)
             }
             float frac;
             frac =
-                (float)((sin_004e44b0((float)((DAT_010290d0 + x) * DAT_01021928)) / DAT_01020998) +
-                        (((sin_004e44b0((float)((flag + DAT_01011588) * DAT_010290e0)) + DAT_01012070) / DAT_01011590) *
-                         (sin_004e44b0((float)((b + DAT_010290d8) * DAT_010290f8)) + DAT_01012070)) /
-                            DAT_01011590 / DAT_01021928);
-            frac = BSMAX_00404010(DAT_01012054, BSMIN(1.0f, frac));
-            frac = (float)(frac * DAT_01011588 + DAT_01011588);
-            p1.Modelloader_GetReferencedThis()->NiLight_SetDimmer((float)((frac * DAT_010290c0 + DAT_010290b8) * m_b4));
+                (float)((PFSin((float)((g_dC75910SpeedScale + x) * kDouble_3)) / kDouble_5) +
+                        (((PFSin((float)((flag + kDouble_0p5_01011588) * kDouble_1p3)) + g_maxLen_01012070) / kDouble_2_01011590) *
+                         (PFSin((float)((b + kDouble_1p7) * kDouble_1p1)) + g_maxLen_01012070)) /
+                            kDouble_2_01011590 / kDouble_3);
+            frac = PrjMax_00404010(kFloat_m1_01012054, BSMIN(1.0f, frac));
+            frac = (float)(frac * kDouble_0p5_01011588 + kDouble_0p5_01011588);
+            p1.Modelloader_GetReferencedThis()->NiLight_SetDimmer((float)((frac * kDouble_0p4 + kDouble_0p6) * m_b4));
         }
         else
         {
@@ -2125,16 +2139,16 @@ bool Host::TESObjectLIGH_Update_(Ptr p1, float* apTime, NiPoint3* p3)
                 float tim2;
                 tim2 = p1.Modelloader_GetReferencedThis()->TESCombatStyle_GetDodgeDuringAttackMult();
                 float cnt;
-                cnt = DAT_011f6394.FUN_0084d030();
-                float fin = DAT_0101e2bc;
+                cnt = g_timeGlobal_011f6394_2.BSPerformanceTimer_Start();
+                float fin = kFloat_0p1_0101e2bc;
                 if ((m_a8 & 0x40) || (m_a8 & 0x100))
-                    fin = DAT_010181bc;
+                    fin = kFloat_0p05_010181bc;
                 if (tim2 < *apTime)
                     tim2 = (float)(tim2 + fin * cnt);
                 else
                     tim2 = (float)(tim2 - fin * cnt);
                 p1.Modelloader_GetReferencedThis()->NiLight_SetDimmer(tim2);
-                if (FUN_00408840((float)(tim2 - *apTime)) < fin)
+                if (FloatAbs_00408840((float)(tim2 - *apTime)) < fin)
                 {
                     if (p3 && *reinterpret_cast<const float*>(reinterpret_cast<const char*>(p3) + 0x0C) == 0.0)
                     {
@@ -2142,12 +2156,12 @@ bool Host::TESObjectLIGH_Update_(Ptr p1, float* apTime, NiPoint3* p3)
                     }
                     else if ((m_a8 & 8) || (m_a8 & 0x40))
                     {
-                        *apTime = (float)(((FUN_00487f50() % 75) * DAT_01016408 + DAT_010290b0) * m_b4);
+                        *apTime = (float)(((Random_00487f50() % 75) * kDouble_0p01 + kDouble_0p25_010290b0) * m_b4);
                     }
                     else if ((m_a8 & 0x80) || (m_a8 & 0x100))
                     {
-                        if (*apTime > DAT_01011588)
-                            *apTime = (float)(m_b4 * DAT_010290b0);
+                        if (*apTime > kDouble_0p5_01011588)
+                            *apTime = (float)(m_b4 * kDouble_0p25_010290b0);
                         else
                             *apTime = m_b4;
                     }
@@ -2200,6 +2214,7 @@ unsigned int DialogueRandom();
 void* FindSelection(void*, Region*, void**);
 // Picks a random unvisited entry from the selector's list, resolves it via FindSelection against the reference's region, and records the chosen index.
 // @fnv 0x005195e0
+// src: XBOX_DEBUG_PDB 0x005195e0
 // pdb: TESObjectDOOR::FindRandomTeleportTarget | TESObjectDOOR.obj | debug, object-file gap fill, medium
 // pdb params: apStartDoor, apActionRef
 // pdb locals: pbackup, pretdoor, pstartspace, icount, ifailures, ilasttry, checked, ibackuptry, itry, plist, iindex, bchecked, ptryspace
@@ -2264,30 +2279,30 @@ void* Selector::FindRandomSelection(Reference* apReference, int unused)
     return fallback;
 }
 
-struct S_5010f0_Str
+struct TERMINAL_MENU_ITEM_Str
 {
     int unk00;
     int unk04;
-    ~S_5010f0_Str();
+    ~TERMINAL_MENU_ITEM_Str();
 };
 
-struct S_5010f0_Ptr
+struct TERMINAL_MENU_ITEM_Ptr
 {
     int unk00;
-    ~S_5010f0_Ptr();
+    ~TERMINAL_MENU_ITEM_Ptr();
 };
 
-struct S_5010f0_Cond
+struct TERMINAL_MENU_ITEM_Cond
 {
     int unk00;
-    ~S_5010f0_Cond();
+    ~TERMINAL_MENU_ITEM_Cond();
 };
 
-struct FUN_005010f0
+struct TERMINAL_MENU_ITEM
 {
-    S_5010f0_Str m00;
-    S_5010f0_Str m08;
-    S_5010f0_Ptr m10;
+    TERMINAL_MENU_ITEM_Str m00;
+    TERMINAL_MENU_ITEM_Str m08;
+    TERMINAL_MENU_ITEM_Ptr m10;
     int unk14;
     int unk18;
     int unk1c;
@@ -2308,18 +2323,19 @@ struct FUN_005010f0
     int unk58;
     int unk5c;
     int unk60;
-    S_5010f0_Cond m64;
+    TERMINAL_MENU_ITEM_Cond m64;
 
-    ~FUN_005010f0();
+    ~TERMINAL_MENU_ITEM();
 };
 
-// Destructor for the FUN_005010f0 object; the body is empty and member destructors run implicitly.
+// Destructor for the TERMINAL_MENU_ITEM object; the body is empty and member destructors run implicitly.
 // @fnv 0x005010f0
+// src: XBOX_DEBUG_PDB 0x005010f0
 // pdb: TERMINAL_MENU_ITEM::~TERMINAL_MENU_ITEM | BGSTerminal.obj | debug, object-file gap fill, medium
-FUN_005010f0::~FUN_005010f0()
+TERMINAL_MENU_ITEM::~TERMINAL_MENU_ITEM()
 {}
 
-struct FUN_005098e0_Object
+struct IsFlagged_Class
 {
     unsigned int unk000;
     unsigned int unk004;
@@ -2416,7 +2432,7 @@ struct FUN_005098e0_Object
 
 // Returns true if unk15C or unk15D is nonzero.
 // @fnv 0x005098e0
-bool FUN_005098e0_Object::IsFlagged() const
+bool IsFlagged_Class::IsFlagged() const
 {
     return unk15C || unk15D;
 }
@@ -2445,18 +2461,18 @@ typedef const NiPoint3& (__thiscall *GetDoorRotationFn)(const TESObjectREFR*);
 
 struct TeleportableReference
 {
-    void FUN_00537e90(TESObjectREFR* apLinkedDoor);
-    void FUN_006f4ed0(const NiPoint3& arPos);
+    void SetQuantity_Class(TESObjectREFR* apLinkedDoor);
+    void SetLocation(const NiPoint3& arPos);
     void SetVec(const NiPoint3& arRot);
 };
 
-float __cdecl BSMAX_00404010(float, float);
-extern Setting g_011c9398;
-extern Setting g_011c93c4;
+float __cdecl PrjMax_00404010(float, float);
+extern Setting fRandomDoorDistance;
+extern Setting fAutoDoorActivateDistance;
 
 // Links two door references by setting each door's teleport data to point at the other, using marker positions or computed offsets.
 // @fnv 0x00519810
-// src: XBOX_PDB 0x00519810
+// src: XBOX_RETAIL_PDB 0x00519810
 // pdb: TESObjectDOOR::LinkRandomTeleportDoors | TESObjectDOOR.obj | retail, upstream name already matches, high
 // pdb params: apDoor1, apDoor2
 // pdb locals: pbasedoor1, pbasedoor2, ptel2, ptel1, fdefdist, pmark, f180, fautodist, delta
@@ -2474,15 +2490,15 @@ void __cdecl TESObjectDOOR_LinkRandomTeleportDoors(TESObjectREFR* apDoor1, TESOb
                 TeleportableReference* pTeleportDataB = reinterpret_cast<GetTeleportDataFn>(ReferenceGetTeleportData)(apDoor2);
                 if (pTeleportDataA && pTeleportDataB)
                 {
-                    float fDist = *g_011c9398.Float();
-                    float afValueAfterThirdFloat = BSMAX_00404010(fDist, *g_011c93c4.Float() + 100.0);
+                    float fDist = *fRandomDoorDistance.Float();
+                    float afValueAfterThirdFloat = PrjMax_00404010(fDist, *fAutoDoorActivateDistance.Float() + 100.0);
                     float fPi = 3.1415927f;
 
-                    pTeleportDataA->FUN_00537e90(apDoor2);
+                    pTeleportDataA->SetQuantity_Class(apDoor2);
                     TESObjectREFR* pMarkerB = reinterpret_cast<GetDoorMarkerFn>(ReferenceGetDoorMarker)(apDoor2);
                     if (pMarkerB)
                     {
-                        pTeleportDataA->FUN_006f4ed0(*static_cast<const TESObjectREFR*>(pMarkerB)->GetPos());
+                        pTeleportDataA->SetLocation(*static_cast<const TESObjectREFR*>(pMarkerB)->GetPos());
                         pTeleportDataA->SetVec(reinterpret_cast<GetDoorRotationFn>(ReferenceGetDoorRotation)(pMarkerB));
                     }
                     else
@@ -2493,15 +2509,15 @@ void __cdecl TESObjectDOOR_LinkRandomTeleportDoors(TESObjectREFR* apDoor1, TESOb
                             (*reinterpret_cast<NiPoint3*>(kOffsetB)) *= afValueAfterThirdFloat;
                         else
                             (*reinterpret_cast<NiPoint3*>(kOffsetB)) *= fDist;
-                        pTeleportDataA->FUN_006f4ed0(*static_cast<const TESObjectREFR*>(apDoor2)->GetPos() + *reinterpret_cast<NiPoint3*>(kOffsetB));
+                        pTeleportDataA->SetLocation(*static_cast<const TESObjectREFR*>(apDoor2)->GetPos() + *reinterpret_cast<NiPoint3*>(kOffsetB));
                         pTeleportDataA->SetVec(NiPoint3Init(0.0f, 0.0f, reinterpret_cast<GetDoorRotationFn>(ReferenceGetDoorRotation)(apDoor2).z + fPi));
                     }
 
-                    pTeleportDataB->FUN_00537e90(apDoor1);
+                    pTeleportDataB->SetQuantity_Class(apDoor1);
                     pMarkerB = reinterpret_cast<GetDoorMarkerFn>(ReferenceGetDoorMarker)(apDoor1);
                     if (pMarkerB)
                     {
-                        pTeleportDataB->FUN_006f4ed0(*static_cast<const TESObjectREFR*>(pMarkerB)->GetPos());
+                        pTeleportDataB->SetLocation(*static_cast<const TESObjectREFR*>(pMarkerB)->GetPos());
                         pTeleportDataB->SetVec(reinterpret_cast<GetDoorRotationFn>(ReferenceGetDoorRotation)(pMarkerB));
                     }
                     else
@@ -2512,7 +2528,7 @@ void __cdecl TESObjectDOOR_LinkRandomTeleportDoors(TESObjectREFR* apDoor1, TESOb
                             (*reinterpret_cast<NiPoint3*>(kOffsetA)) *= afValueAfterThirdFloat;
                         else
                             (*reinterpret_cast<NiPoint3*>(kOffsetA)) *= fDist;
-                        pTeleportDataB->FUN_006f4ed0(*static_cast<const TESObjectREFR*>(apDoor1)->GetPos() + *reinterpret_cast<NiPoint3*>(kOffsetA));
+                        pTeleportDataB->SetLocation(*static_cast<const TESObjectREFR*>(apDoor1)->GetPos() + *reinterpret_cast<NiPoint3*>(kOffsetA));
                         pTeleportDataB->SetVec(NiPoint3Init(0.0f, 0.0f, reinterpret_cast<GetDoorRotationFn>(ReferenceGetDoorRotation)(apDoor1).z + fPi));
                     }
                 }
@@ -2527,7 +2543,7 @@ struct TESObjectCELL_Ext : TESForm
 };
 // Returns true if p is a cell (type 0x39) that is interior, or if p has form type 0x41.
 // @fnv 0x00519570
-// src: XBOX_PDB 0x00519570
+// src: XBOX_RETAIL_PDB 0x00519570
 // pdb: TESObjectDOOR::CanBeRandomTeleport | TESObjectDOOR.obj | retail, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: bretval, pcell

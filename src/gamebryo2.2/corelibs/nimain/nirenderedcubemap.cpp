@@ -6,7 +6,7 @@
 
 // These accessors and the deleting destructor have no declarations in the shared class.
 // @fnv 0x00ee8220
-// src: XBOX_PDB 0x00ee8220
+// src: XBOX_DEBUG_PDB 0x00ee8220
 // pdb: NiRenderedCubeMap::GetWidth | NiRenderedCubeMap.obj | debug, upstream name already matches, high
 void* __fastcall NiRenderedCubeMap_GetWidth(NiRenderedCubeMap* cubeMap)
 {
@@ -15,7 +15,7 @@ void* __fastcall NiRenderedCubeMap_GetWidth(NiRenderedCubeMap* cubeMap)
 }
 
 // @fnv 0x00ee8230
-// src: XBOX_PDB 0x00ee8230
+// src: XBOX_DEBUG_PDB 0x00ee8230
 // pdb: NiRenderedCubeMap::GetHeight | NiRenderedCubeMap.obj | debug, upstream name already matches, high
 int __fastcall NiRenderedCubeMap_GetHeight(NiRenderedCubeMap* cubeMap)
 {
@@ -35,17 +35,18 @@ void* __cdecl NiRenderedCubeMap_GetRTTI()
 void __cdecl operator delete(void* p, size_t size);
 
 // @fnv 0x00ee8440
-void* __fastcall FUN_00ee8440(NiRenderedCubeMap* cubeMap, void*, unsigned int flags)
+// src: EXE 0x00ee8440
+void* __fastcall ScalarDeletingDestructor(NiRenderedCubeMap* cubeMap, void*, unsigned int flags)
 {
-    cubeMap->ReleaseReference_00ee82b0();
+    cubeMap->ReleaseReference();
     if (flags & 1)
         operator delete(cubeMap, 0x64);
     return cubeMap;
 }
 
 extern "C" void _ReadWriteBarrier(void);
-extern int DAT_0109b944;
-extern int DAT_0110102c;
+extern int NiTexture_vtable;
+extern int NiRenderedCubeMap_vtable;
 
 // Entry points for base initialization and teardown absent from the shared headers.
 void __fastcall InitializeObjectNET(NiObjectNET* object);
@@ -59,7 +60,7 @@ void __fastcall DestroyObjectNET(NiObjectNET* object);
 NiRenderedCubeMap* __fastcall ConstructCubeMap(NiRenderedCubeMap* cubeMap) throw()
 {
     InitializeObjectNET(cubeMap);
-    *(int**)cubeMap = &DAT_0109b944;
+    *(int**)cubeMap = &NiTexture_vtable;
     cubeMap->m_kFormatPrefs.m_ePreferredPixelLayout = NiTexture::TextureFormatPreferences::PIX_DEFAULT;
     cubeMap->m_kFormatPrefs.m_eAlphaFormat = NiTexture::TextureFormatPreferences::ALPHA_DEFAULT;
     cubeMap->m_kFormatPrefs.m_eMipFlag = NiTexture::TextureFormatPreferences::MIP_DEFAULT;
@@ -67,7 +68,7 @@ NiRenderedCubeMap* __fastcall ConstructCubeMap(NiRenderedCubeMap* cubeMap) throw
     InitializeTexture(cubeMap);
     cubeMap->m_spRenderTargetBuffer.m_pObject = 0;
     _ReadWriteBarrier();
-    *(int**)cubeMap = &DAT_0110102c;
+    *(int**)cubeMap = &NiRenderedCubeMap_vtable;
     memset(cubeMap->m_ppCubeMapFaces, 0, 0x18);
     cubeMap->m_eFace = 0;
     return cubeMap;
@@ -81,7 +82,7 @@ struct Item
 // @fnv 0x00ee82b0
 // src: GUESS 0x00ee82b0 (confidence: medium)
 // pdb: NiRenderedCubeMap::~NiRenderedCubeMap | NiRenderedCubeMap.obj | retail, object-file run extension, low
-void NiRenderedCubeMap::ReleaseReference_00ee82b0()
+void NiRenderedCubeMap::ReleaseReference()
 {
     NiRefObject** next = (NiRefObject**)(m_ppCubeMapFaces + 6);
     int count = 5;
@@ -95,16 +96,16 @@ void NiRenderedCubeMap::ReleaseReference_00ee82b0()
     NiRefObject* p = m_spRenderTargetBuffer.m_pObject;
     if (p && InterlockedDecrement((volatile long*)p + 1) == 0)
         p->DeleteThis();
-    *(int*)this = (int)&DAT_0109b944;
+    *(int*)this = (int)&NiTexture_vtable;
     if (m_pkRendererData)
         delete (Item*)m_pkRendererData;
     DestroyTexture(this);
     DestroyObjectNET(this);
 }
 
-struct S_00ee8330_RefObject
+struct S__IsPowerOf2_RefObject
 {
-    virtual ~S_00ee8330_RefObject();
+    virtual ~S__IsPowerOf2_RefObject();
     virtual void DeleteThis();
     unsigned int m_uiRefCount;
     void IncRefCount()
@@ -118,35 +119,35 @@ struct S_00ee8330_RefObject
     }
 };
 
-struct S_00ee8330_Buffer : S_00ee8330_RefObject
+struct S__IsPowerOf2_Buffer : S__IsPowerOf2_RefObject
 {
-    static S_00ee8330_Buffer* Create(unsigned int uiWidth, unsigned int uiHeight);
+    static S__IsPowerOf2_Buffer* Create(unsigned int uiWidth, unsigned int uiHeight);
 };
 
-inline void AssignFace(void*& face, S_00ee8330_Buffer* object)
+inline void AssignFace(void*& face, S__IsPowerOf2_Buffer* object)
 {
     if (face != object)
     {
         if (face)
-            ((S_00ee8330_Buffer*)face)->DecRefCount();
+            ((S__IsPowerOf2_Buffer*)face)->DecRefCount();
         face = object;
         if (face)
-            ((S_00ee8330_Buffer*)face)->IncRefCount();
+            ((S__IsPowerOf2_Buffer*)face)->IncRefCount();
     }
 }
 
-extern bool DAT_011f4ac0;
-extern int DAT_011ab3c8;
-extern bool DAT_011ab3c4;
+extern bool ms_bUseDepthBuffer_011f4ac0;
+extern int ms_eDepthStencilFormat_011ab3c8;
+extern bool ms_bUseMipMaps_011ab3c4;
 
-inline bool S_00ee8330_IsPowerOf2(unsigned int ui)
+inline bool S__IsPowerOf2_IsPowerOf2(unsigned int ui)
 {
     if (ui == 0)
         return false;
     return (ui & (ui - 1)) == 0;
 }
 
-struct S_00ee8330_Renderer
+struct S__IsPowerOf2_Renderer
 {
     virtual void v00();
     virtual void v04();
@@ -239,23 +240,23 @@ struct S_00ee8330_Renderer
 // pdb: NiRenderedCubeMap::Create | NiRenderedCubeMap.obj | retail, call graph, low
 // pdb params: uiSize, apkRenderer, kPrefs
 // pdb locals: pkThis, pkRenderer, ui
-NiRenderedCubeMap* NiRenderedCubeMap::Create_00ee8330(unsigned int uiFaceSize, NiRenderer* pkRenderer,
+NiRenderedCubeMap* NiRenderedCubeMap::S__IsPowerOf2(unsigned int uiFaceSize, NiRenderer* pkRenderer,
                                                      NiTexture::TextureFormatPreferences& kPrefs)
 {
-    if (!pkRenderer || !S_00ee8330_IsPowerOf2(uiFaceSize))
+    if (!pkRenderer || !S__IsPowerOf2_IsPowerOf2(uiFaceSize))
         return 0;
 
     NiRenderedCubeMap* pkThis = new NiRenderedCubeMap;
     pkThis->m_kFormatPrefs = kPrefs;
 
     for (unsigned int ui = 0; ui < 6; ui++)
-        AssignFace(pkThis->m_ppCubeMapFaces[ui], S_00ee8330_Buffer::Create(uiFaceSize, uiFaceSize));
+        AssignFace(pkThis->m_ppCubeMapFaces[ui], S__IsPowerOf2_Buffer::Create(uiFaceSize, uiFaceSize));
 
-    pkThis->bForceD3DFormat = DAT_011f4ac0;
-    pkThis->m_ePixelFormat = (_D3DFORMAT)DAT_011ab3c8;
-    pkThis->bRenderedTexture = DAT_011ab3c4;
+    pkThis->bForceD3DFormat = ms_bUseDepthBuffer_011f4ac0;
+    pkThis->m_ePixelFormat = (_D3DFORMAT)ms_eDepthStencilFormat_011ab3c8;
+    pkThis->bRenderedTexture = ms_bUseMipMaps_011ab3c4;
 
-    if (!((S_00ee8330_Renderer*)pkRenderer)->CreateRenderedCubeMapRendererData(pkThis))
+    if (!((S__IsPowerOf2_Renderer*)pkRenderer)->CreateRenderedCubeMapRendererData(pkThis))
     {
         delete pkThis;
         return 0;

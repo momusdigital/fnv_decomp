@@ -8,7 +8,7 @@ void __cdecl NiOldAnimationConverter_Convert();
 void __cdecl ClearNodeList();
 void __cdecl ClearGlobalStrings();
 void __cdecl ResetRegistry();
-extern bool g_bInitialized_011f369d;
+extern bool g_bAnimationClassesInitialized_011f369d;
 
 static const char s_sz00[] = "NiAlphaController";
 static const char s_sz01[] = "NiBlendAccumTransformInterpolator";
@@ -86,9 +86,9 @@ __declspec(selectany) extern const char g_szShutdownEnd[] = "";
 // @fnv 0x00a2de70
 void __cdecl ShutdownAnimationClasses()
 {
-    if (!g_bInitialized_011f369d)
+    if (!g_bAnimationClassesInitialized_011f369d)
         return;
-    g_bInitialized_011f369d = false;
+    g_bAnimationClassesInitialized_011f369d = false;
     NiStream_UnregisterLoader(s_sz00);
     NiStream_UnregisterLoader(s_sz01);
     NiStream_UnregisterLoader(s_sz02);
@@ -166,233 +166,233 @@ void __cdecl ShutdownAnimationClasses()
     ResetRegistry();
 }
 
-extern bool DAT_011f369d;
-void FUN_00a64900(const char*, void (*)());
-void FUN_00a64920(void (*)());
+extern bool g_bAnimationClassesInitialized;
+void RegisterLoader(const char*, void (*)());
+void RegisterPostProcessFunction(void (*)());
 void NiOldAnimationConverter_Convert();
 void NiActorManager__SDMInit();
-extern const char DAT_01096060[];  // NiAlphaController
+extern const char str_NiAlphaController[];  // NiAlphaController
 void CreateFloatInterpController();
-extern const char DAT_0109603c[];  // NiBlendAccumTransformInterpolator
+extern const char str_NiBlendAccumTransformInterpolator[];  // NiBlendAccumTransformInterpolator
 void NiBlendAccumTransformInterpolator_CreateObject();
-extern const char DAT_01096024[];  // NiBlendBoolInterpolator
+extern const char str_NiBlendBoolInterpolator[];  // NiBlendBoolInterpolator
 void NiBlendBoolInterpolator_CreateObject();
-extern const char DAT_01096008[];  // NiBlendColorInterpolator
+extern const char str_NiBlendColorInterpolator[];  // NiBlendColorInterpolator
 void CreateBlendColorInterpolator();
-extern const char DAT_01095fec[];  // NiBlendFloatInterpolator
+extern const char str_NiBlendFloatInterpolator[];  // NiBlendFloatInterpolator
 void CreateNiBlendFloatInterpolator();
-extern const char DAT_01095fd0[];  // NiBlendPoint3Interpolator
+extern const char str_NiBlendPoint3Interpolator[];  // NiBlendPoint3Interpolator
 void NiBlendPoint3Interpolator_CreateObject();
-extern const char DAT_01095fb0[];  // NiBlendQuaternionInterpolator
+extern const char str_NiBlendQuaternionInterpolator[];  // NiBlendQuaternionInterpolator
 void NiBlendQuaternionInterpolator_CreateObject();
-extern const char DAT_01095f90[];  // NiBlendTransformInterpolator
+extern const char str_NiBlendTransformInterpolator[];  // NiBlendTransformInterpolator
 void NiBlendTransformInterpolator_CreateObject();
-extern const char DAT_01095f7c[];  // NiBoneLODController
+extern const char str_NiBoneLODController[];  // NiBoneLODController
 void CreateBoneLODController();
-extern const char DAT_01095f70[];  // NiBoolData
+extern const char str_NiBoolData[];  // NiBoolData
 void NiBoolData_CreateObject();
-extern const char DAT_01095f5c[];  // NiBoolInterpolator
+extern const char str_NiBoolInterpolator[];  // NiBoolInterpolator
 void NiBoolInterpolator_CreateObject();
-extern const char DAT_01095f40[];  // NiBoolTimelineInterpolator
+extern const char str_NiBoolTimelineInterpolator[];  // NiBoolTimelineInterpolator
 void CreateBoolInterpolator();
-extern const char DAT_01095f2c[];  // NiBSplineBasisData
+extern const char str_NiBSplineBasisData[];  // NiBSplineBasisData
 void CreateNiSplineImpl();
-extern const char DAT_01095f1c[];  // NiBSplineData
+extern const char str_NiBSplineData[];  // NiBSplineData
 void NiBSplineData_CreateObject();
-extern const char DAT_01095f00[];  // NiBSplineColorInterpolator
+extern const char str_NiBSplineColorInterpolator[];  // NiBSplineColorInterpolator
 void NiBSplineColorInterpolator_CreateObject();
-extern const char DAT_01095ee0[];  // NiBSplineCompColorInterpolator
+extern const char str_NiBSplineCompColorInterpolator[];  // NiBSplineCompColorInterpolator
 void CreateSplineCompColorInterpolator();
-extern const char DAT_01095ec0[];  // NiBSplineCompFloatInterpolator
+extern const char str_NiBSplineCompFloatInterpolator[];  // NiBSplineCompFloatInterpolator
 void NiBSplineCompFloatInterpolator_CreateObject();
-extern const char DAT_01095ea0[];  // NiBSplineCompPoint3Interpolator
+extern const char str_NiBSplineCompPoint3Interpolator[];  // NiBSplineCompPoint3Interpolator
 void CreateComp4();
-extern const char DAT_01095e7c[];  // NiBSplineCompTransformInterpolator
+extern const char str_NiBSplineCompTransformInterpolator[];  // NiBSplineCompTransformInterpolator
 void CreateEvaluator();
-extern const char DAT_01095e60[];  // NiBSplineFloatInterpolator
+extern const char str_NiBSplineFloatInterpolator[];  // NiBSplineFloatInterpolator
 void NiBSplineFloatInterpolator_CreateObject();
-extern const char DAT_01095e44[];  // NiBSplinePoint3Interpolator
+extern const char str_NiBSplinePoint3Interpolator[];  // NiBSplinePoint3Interpolator
 void NiBSplinePoint3Interpolator_CreateObject();
-extern const char DAT_01095e24[];  // NiBSplineTransformInterpolator
+extern const char str_NiBSplineTransformInterpolator[];  // NiBSplineTransformInterpolator
 void NiBSplineTransformInterpolator_CreateObject();
-extern const char DAT_01095e18[];  // NiColorData
+extern const char str_NiColorData[];  // NiColorData
 void CreateNiColorData();
-extern const char DAT_01095dfc[];  // NiColorExtraDataController
+extern const char str_NiColorExtraDataController[];  // NiColorExtraDataController
 void NiColorExtraDataController_CreateObject();
-extern const char DAT_01095de8[];  // NiColorInterpolator
+extern const char str_NiColorInterpolator[];  // NiColorInterpolator
 void NiColorInterpolator_CreateObject();
-extern const char DAT_01095dd4[];  // NiControllerManager
+extern const char str_NiControllerManager[];  // NiControllerManager
 void NiControllerManager_CreateObject();
-extern const char DAT_01095dbc[];  // NiControllerSequence
+extern const char str_NiControllerSequence[];  // NiControllerSequence
 void NiControllerSequence_CreateObject();
-extern const char DAT_01095da8[];  // NiFlipController
+extern const char str_NiFlipController[];  // NiFlipController
 void CreateNiFlipController();
-extern const char DAT_01095d9c[];  // NiFloatData
+extern const char str_NiFloatData[];  // NiFloatData
 void CreateNiFloatData();
-extern const char DAT_01095d80[];  // NiFloatExtraDataController
+extern const char str_NiFloatExtraDataController[];  // NiFloatExtraDataController
 void NiFloatExtraDataController_CreateObject();
-extern const char DAT_01095d6c[];  // NiFloatInterpolator
+extern const char str_NiFloatInterpolator[];  // NiFloatInterpolator
 void CreateNiFloatInterpolator();
-extern const char DAT_01095d50[];  // NiFloatsExtraDataController
+extern const char str_NiFloatsExtraDataController[];  // NiFloatsExtraDataController
 void NiFloatsExtraDataController_CreateObject();
-extern const char DAT_01095d2c[];  // NiFloatsExtraDataPoint3Controller
+extern const char str_NiFloatsExtraDataPoint3Controller[];  // NiFloatsExtraDataPoint3Controller
 void NiFloatsExtraDataPoint3Controller_CreateObject();
-extern const char DAT_01095d14[];  // NiGeomMorpherController
+extern const char str_NiGeomMorpherController[];  // NiGeomMorpherController
 void NiGeomMorpherController_CreateObject();
-extern const char DAT_01095cfc[];  // NiKeyframeController
+extern const char str_NiKeyframeController[];  // NiKeyframeController
 void NiTransformController_CreateObject();
-extern const char DAT_01095cec[];  // NiKeyframeData
-void FUN_00a4e040();
-extern const char DAT_01095cd8[];  // NiKeyframeManager
+extern const char str_NiKeyframeData[];  // NiKeyframeData
+void CreateTransformData();
+extern const char str_NiKeyframeManager[];  // NiKeyframeManager
 void NiKeyframeManager_CreateObject();
-extern const char DAT_01095cc0[];  // NiLightColorController
+extern const char str_NiLightColorController[];  // NiLightColorController
 void NiLightColorController_CreateObject();
-extern const char DAT_01095ca8[];  // NiLightDimmerController
+extern const char str_NiLightDimmerController[];  // NiLightDimmerController
 void NiLightDimmerController_CreateObject();
-extern const char DAT_01095c94[];  // NiLookAtController
+extern const char str_NiLookAtController[];  // NiLookAtController
 void CreateMorphData();
-extern const char DAT_01095c7c[];  // NiLookAtInterpolator
+extern const char str_NiLookAtInterpolator[];  // NiLookAtInterpolator
 void NiLookAtInterpolator_CreateObject();
-extern const char DAT_01095c60[];  // NiMaterialColorController
+extern const char str_NiMaterialColorController[];  // NiMaterialColorController
 void NiMaterialColorController_CreateObject();
-extern const char DAT_01095c54[];  // NiMorphData
+extern const char str_NiMorphData[];  // NiMorphData
 void CreateA51BF0();
-extern const char DAT_01095c30[];  // NiMultiTargetTransformController
+extern const char str_NiMultiTargetTransformController[];  // NiMultiTargetTransformController
 void CreateCtl();
-extern const char DAT_01095c1c[];  // NiPathController
+extern const char str_NiPathController[];  // NiPathController
 void NiPathController_CreateObject();
-extern const char DAT_01095c08[];  // NiPathInterpolator
+extern const char str_NiPathInterpolator[];  // NiPathInterpolator
 void CreateA51BF0Base();
-extern const char DAT_01095bf0[];  // NiPoint3Interpolator
+extern const char str_NiPoint3Interpolator[];  // NiPoint3Interpolator
 void NiPoint3Interpolator_CreateObject();
-extern const char DAT_01095be4[];  // NiPosData
+extern const char str_NiPosData[];  // NiPosData
 void NiPosData_CreateObject();
-extern const char DAT_01095bc8[];  // NiQuaternionInterpolator
+extern const char str_NiQuaternionInterpolator[];  // NiQuaternionInterpolator
 void CreateNiQuaternionInterpolator();
-extern const char DAT_01095bb4[];  // NiRollController
+extern const char str_NiRollController[];  // NiRollController
 void NiRollController_CreateObject();
-extern const char DAT_01095ba8[];  // NiRotData
+extern const char str_NiRotData[];  // NiRotData
 void NiRotData_CreateObject();
-extern const char DAT_01095b9c[];  // NiSequence
+extern const char str_NiSequence[];  // NiSequence
 void NiSequence_CreateObject();
-extern const char DAT_01095b84[];  // NiSequenceStreamHelper
+extern const char str_NiSequenceStreamHelper[];  // NiSequenceStreamHelper
 void NiSequenceStreamHelper_CreateObject();
-extern const char DAT_01095b74[];  // NiStringPalette
+extern const char str_NiStringPalette[];  // NiStringPalette
 void NiStringPalette_CreateObject();
-extern const char DAT_01095b60[];  // NiTextKeyExtraData
+extern const char str_NiTextKeyExtraData[];  // NiTextKeyExtraData
 void NiTextKeyExtraData_CreateObject();
-extern const char DAT_01095b40[];  // NiTextureTransformController
+extern const char str_NiTextureTransformController[];  // NiTextureTransformController
 void NiTextureTransformController_CreateObject();
-extern const char DAT_01095b28[];  // NiTransformController
+extern const char str_NiTransformController[];  // NiTransformController
 void NiTransformController_CreateObject();
-extern const char DAT_01095b18[];  // NiTransformData
-void FUN_00a4e040();
-extern const char DAT_01095b00[];  // NiTransformInterpolator
+extern const char str_NiTransformData[];  // NiTransformData
+void CreateTransformData();
+extern const char str_NiTransformInterpolator[];  // NiTransformInterpolator
 void NiTransformInterpolator_CreateObject();
-extern const char DAT_01095af0[];  // NiUVController
+extern const char str_NiUVController[];  // NiUVController
 void NiUVController_CreateObject();
-extern const char DAT_01095ae4[];  // NiUVData
+extern const char str_NiUVData[];  // NiUVData
 void CreateControllerAllocation();
-extern const char DAT_01095ad4[];  // NiVisController
+extern const char str_NiVisController[];  // NiVisController
 void NiVisController_CreateObject();
-extern const char DAT_01095ac8[];  // BSAnimNotes
+extern const char str_BSAnimNotes[];  // BSAnimNotes
 void BSAnimNotes_CreateObject();
-extern const char DAT_01095ab8[];  // BSGrabIKNote
+extern const char str_BSGrabIKNote[];  // BSGrabIKNote
 void BSGrabIKNote_CreateObject();
-extern const char DAT_01095aa8[];  // BSLookIKNote
+extern const char str_BSLookIKNote[];  // BSLookIKNote
 void CreateLookIKNote();
-extern const char DAT_01095a88[];  // BSRotAccumTransfInterpolator
+extern const char str_BSRotAccumTransfInterpolator[];  // BSRotAccumTransfInterpolator
 void CreateRotAccumTransfInterpolator();
-extern const char DAT_01095a6c[];  // BSTreadTransfInterpolator
+extern const char str_BSTreadTransfInterpolator[];  // BSTreadTransfInterpolator
 void CreateDerivedA43370();
-extern const char DAT_01095a4c[];  // BSBlendTreadTransfInterpolator
+extern const char str_BSBlendTreadTransfInterpolator[];  // BSBlendTreadTransfInterpolator
 void BSBlendTreadTransfInterpolator_CreateObject();
-extern const char DAT_01095a28[];  // BSMultiTargetTreadTransfController
+extern const char str_BSMultiTargetTreadTransfController[];  // BSMultiTargetTreadTransfController
 void BSMultiTargetTreadTransfController_CreateObject();
-extern const char DAT_01095a10[];  // BSFrustumFOVController
+extern const char str_BSFrustumFOVController[];  // BSFrustumFOVController
 void BSFrustumFOVController_CreateObject();
-extern const char DAT_01095a04[];  // NiVisData
+extern const char str_NiVisData[];  // NiVisData
 void NiBoolData_CreateObject();
 // @fnv 0x00a2d8a0
-// src: COMMUNITY 0x00a2d8a0
+// src: XBOX_RETAIL_PDB 0x00a2d8a0
 // pdb: NiAnimationSDM::Init | NiAnimationSDM.obj | retail, upstream name already matches, high
 void NiAnimationSDM_Init()
 {
-    if (!DAT_011f369d)
+    if (!g_bAnimationClassesInitialized)
     {
-        DAT_011f369d = true;
-        FUN_00a64900(DAT_01096060, CreateFloatInterpController);
-        FUN_00a64900(DAT_0109603c, NiBlendAccumTransformInterpolator_CreateObject);
-        FUN_00a64900(DAT_01096024, NiBlendBoolInterpolator_CreateObject);
-        FUN_00a64900(DAT_01096008, CreateBlendColorInterpolator);
-        FUN_00a64900(DAT_01095fec, CreateNiBlendFloatInterpolator);
-        FUN_00a64900(DAT_01095fd0, NiBlendPoint3Interpolator_CreateObject);
-        FUN_00a64900(DAT_01095fb0, NiBlendQuaternionInterpolator_CreateObject);
-        FUN_00a64900(DAT_01095f90, NiBlendTransformInterpolator_CreateObject);
-        FUN_00a64900(DAT_01095f7c, CreateBoneLODController);
-        FUN_00a64900(DAT_01095f70, NiBoolData_CreateObject);
-        FUN_00a64900(DAT_01095f5c, NiBoolInterpolator_CreateObject);
-        FUN_00a64900(DAT_01095f40, CreateBoolInterpolator);
-        FUN_00a64900(DAT_01095f2c, CreateNiSplineImpl);
-        FUN_00a64900(DAT_01095f1c, NiBSplineData_CreateObject);
-        FUN_00a64900(DAT_01095f00, NiBSplineColorInterpolator_CreateObject);
-        FUN_00a64900(DAT_01095ee0, CreateSplineCompColorInterpolator);
-        FUN_00a64900(DAT_01095ec0, NiBSplineCompFloatInterpolator_CreateObject);
-        FUN_00a64900(DAT_01095ea0, CreateComp4);
-        FUN_00a64900(DAT_01095e7c, CreateEvaluator);
-        FUN_00a64900(DAT_01095e60, NiBSplineFloatInterpolator_CreateObject);
-        FUN_00a64900(DAT_01095e44, NiBSplinePoint3Interpolator_CreateObject);
-        FUN_00a64900(DAT_01095e24, NiBSplineTransformInterpolator_CreateObject);
-        FUN_00a64900(DAT_01095e18, CreateNiColorData);
-        FUN_00a64900(DAT_01095dfc, NiColorExtraDataController_CreateObject);
-        FUN_00a64900(DAT_01095de8, NiColorInterpolator_CreateObject);
-        FUN_00a64900(DAT_01095dd4, NiControllerManager_CreateObject);
-        FUN_00a64900(DAT_01095dbc, NiControllerSequence_CreateObject);
-        FUN_00a64900(DAT_01095da8, CreateNiFlipController);
-        FUN_00a64900(DAT_01095d9c, CreateNiFloatData);
-        FUN_00a64900(DAT_01095d80, NiFloatExtraDataController_CreateObject);
-        FUN_00a64900(DAT_01095d6c, CreateNiFloatInterpolator);
-        FUN_00a64900(DAT_01095d50, NiFloatsExtraDataController_CreateObject);
-        FUN_00a64900(DAT_01095d2c, NiFloatsExtraDataPoint3Controller_CreateObject);
-        FUN_00a64900(DAT_01095d14, NiGeomMorpherController_CreateObject);
-        FUN_00a64900(DAT_01095cfc, NiTransformController_CreateObject);
-        FUN_00a64900(DAT_01095cec, FUN_00a4e040);
-        FUN_00a64900(DAT_01095cd8, NiKeyframeManager_CreateObject);
-        FUN_00a64900(DAT_01095cc0, NiLightColorController_CreateObject);
-        FUN_00a64900(DAT_01095ca8, NiLightDimmerController_CreateObject);
-        FUN_00a64900(DAT_01095c94, CreateMorphData);
-        FUN_00a64900(DAT_01095c7c, NiLookAtInterpolator_CreateObject);
-        FUN_00a64900(DAT_01095c60, NiMaterialColorController_CreateObject);
-        FUN_00a64900(DAT_01095c54, CreateA51BF0);
-        FUN_00a64900(DAT_01095c30, CreateCtl);
-        FUN_00a64900(DAT_01095c1c, NiPathController_CreateObject);
-        FUN_00a64900(DAT_01095c08, CreateA51BF0Base);
-        FUN_00a64900(DAT_01095bf0, NiPoint3Interpolator_CreateObject);
-        FUN_00a64900(DAT_01095be4, NiPosData_CreateObject);
-        FUN_00a64900(DAT_01095bc8, CreateNiQuaternionInterpolator);
-        FUN_00a64900(DAT_01095bb4, NiRollController_CreateObject);
-        FUN_00a64900(DAT_01095ba8, NiRotData_CreateObject);
-        FUN_00a64900(DAT_01095b9c, NiSequence_CreateObject);
-        FUN_00a64900(DAT_01095b84, NiSequenceStreamHelper_CreateObject);
-        FUN_00a64900(DAT_01095b74, NiStringPalette_CreateObject);
-        FUN_00a64900(DAT_01095b60, NiTextKeyExtraData_CreateObject);
-        FUN_00a64900(DAT_01095b40, NiTextureTransformController_CreateObject);
-        FUN_00a64900(DAT_01095b28, NiTransformController_CreateObject);
-        FUN_00a64900(DAT_01095b18, FUN_00a4e040);
-        FUN_00a64900(DAT_01095b00, NiTransformInterpolator_CreateObject);
-        FUN_00a64900(DAT_01095af0, NiUVController_CreateObject);
-        FUN_00a64900(DAT_01095ae4, CreateControllerAllocation);
-        FUN_00a64900(DAT_01095ad4, NiVisController_CreateObject);
-        FUN_00a64900(DAT_01095ac8, BSAnimNotes_CreateObject);
-        FUN_00a64900(DAT_01095ab8, BSGrabIKNote_CreateObject);
-        FUN_00a64900(DAT_01095aa8, CreateLookIKNote);
-        FUN_00a64900(DAT_01095a88, CreateRotAccumTransfInterpolator);
-        FUN_00a64900(DAT_01095a6c, CreateDerivedA43370);
-        FUN_00a64900(DAT_01095a4c, BSBlendTreadTransfInterpolator_CreateObject);
-        FUN_00a64900(DAT_01095a28, BSMultiTargetTreadTransfController_CreateObject);
-        FUN_00a64900(DAT_01095a10, BSFrustumFOVController_CreateObject);
-        FUN_00a64900(DAT_01095a04, NiBoolData_CreateObject);
-        FUN_00a64920(NiOldAnimationConverter_Convert);
+        g_bAnimationClassesInitialized = true;
+        RegisterLoader(str_NiAlphaController, CreateFloatInterpController);
+        RegisterLoader(str_NiBlendAccumTransformInterpolator, NiBlendAccumTransformInterpolator_CreateObject);
+        RegisterLoader(str_NiBlendBoolInterpolator, NiBlendBoolInterpolator_CreateObject);
+        RegisterLoader(str_NiBlendColorInterpolator, CreateBlendColorInterpolator);
+        RegisterLoader(str_NiBlendFloatInterpolator, CreateNiBlendFloatInterpolator);
+        RegisterLoader(str_NiBlendPoint3Interpolator, NiBlendPoint3Interpolator_CreateObject);
+        RegisterLoader(str_NiBlendQuaternionInterpolator, NiBlendQuaternionInterpolator_CreateObject);
+        RegisterLoader(str_NiBlendTransformInterpolator, NiBlendTransformInterpolator_CreateObject);
+        RegisterLoader(str_NiBoneLODController, CreateBoneLODController);
+        RegisterLoader(str_NiBoolData, NiBoolData_CreateObject);
+        RegisterLoader(str_NiBoolInterpolator, NiBoolInterpolator_CreateObject);
+        RegisterLoader(str_NiBoolTimelineInterpolator, CreateBoolInterpolator);
+        RegisterLoader(str_NiBSplineBasisData, CreateNiSplineImpl);
+        RegisterLoader(str_NiBSplineData, NiBSplineData_CreateObject);
+        RegisterLoader(str_NiBSplineColorInterpolator, NiBSplineColorInterpolator_CreateObject);
+        RegisterLoader(str_NiBSplineCompColorInterpolator, CreateSplineCompColorInterpolator);
+        RegisterLoader(str_NiBSplineCompFloatInterpolator, NiBSplineCompFloatInterpolator_CreateObject);
+        RegisterLoader(str_NiBSplineCompPoint3Interpolator, CreateComp4);
+        RegisterLoader(str_NiBSplineCompTransformInterpolator, CreateEvaluator);
+        RegisterLoader(str_NiBSplineFloatInterpolator, NiBSplineFloatInterpolator_CreateObject);
+        RegisterLoader(str_NiBSplinePoint3Interpolator, NiBSplinePoint3Interpolator_CreateObject);
+        RegisterLoader(str_NiBSplineTransformInterpolator, NiBSplineTransformInterpolator_CreateObject);
+        RegisterLoader(str_NiColorData, CreateNiColorData);
+        RegisterLoader(str_NiColorExtraDataController, NiColorExtraDataController_CreateObject);
+        RegisterLoader(str_NiColorInterpolator, NiColorInterpolator_CreateObject);
+        RegisterLoader(str_NiControllerManager, NiControllerManager_CreateObject);
+        RegisterLoader(str_NiControllerSequence, NiControllerSequence_CreateObject);
+        RegisterLoader(str_NiFlipController, CreateNiFlipController);
+        RegisterLoader(str_NiFloatData, CreateNiFloatData);
+        RegisterLoader(str_NiFloatExtraDataController, NiFloatExtraDataController_CreateObject);
+        RegisterLoader(str_NiFloatInterpolator, CreateNiFloatInterpolator);
+        RegisterLoader(str_NiFloatsExtraDataController, NiFloatsExtraDataController_CreateObject);
+        RegisterLoader(str_NiFloatsExtraDataPoint3Controller, NiFloatsExtraDataPoint3Controller_CreateObject);
+        RegisterLoader(str_NiGeomMorpherController, NiGeomMorpherController_CreateObject);
+        RegisterLoader(str_NiKeyframeController, NiTransformController_CreateObject);
+        RegisterLoader(str_NiKeyframeData, CreateTransformData);
+        RegisterLoader(str_NiKeyframeManager, NiKeyframeManager_CreateObject);
+        RegisterLoader(str_NiLightColorController, NiLightColorController_CreateObject);
+        RegisterLoader(str_NiLightDimmerController, NiLightDimmerController_CreateObject);
+        RegisterLoader(str_NiLookAtController, CreateMorphData);
+        RegisterLoader(str_NiLookAtInterpolator, NiLookAtInterpolator_CreateObject);
+        RegisterLoader(str_NiMaterialColorController, NiMaterialColorController_CreateObject);
+        RegisterLoader(str_NiMorphData, CreateA51BF0);
+        RegisterLoader(str_NiMultiTargetTransformController, CreateCtl);
+        RegisterLoader(str_NiPathController, NiPathController_CreateObject);
+        RegisterLoader(str_NiPathInterpolator, CreateA51BF0Base);
+        RegisterLoader(str_NiPoint3Interpolator, NiPoint3Interpolator_CreateObject);
+        RegisterLoader(str_NiPosData, NiPosData_CreateObject);
+        RegisterLoader(str_NiQuaternionInterpolator, CreateNiQuaternionInterpolator);
+        RegisterLoader(str_NiRollController, NiRollController_CreateObject);
+        RegisterLoader(str_NiRotData, NiRotData_CreateObject);
+        RegisterLoader(str_NiSequence, NiSequence_CreateObject);
+        RegisterLoader(str_NiSequenceStreamHelper, NiSequenceStreamHelper_CreateObject);
+        RegisterLoader(str_NiStringPalette, NiStringPalette_CreateObject);
+        RegisterLoader(str_NiTextKeyExtraData, NiTextKeyExtraData_CreateObject);
+        RegisterLoader(str_NiTextureTransformController, NiTextureTransformController_CreateObject);
+        RegisterLoader(str_NiTransformController, NiTransformController_CreateObject);
+        RegisterLoader(str_NiTransformData, CreateTransformData);
+        RegisterLoader(str_NiTransformInterpolator, NiTransformInterpolator_CreateObject);
+        RegisterLoader(str_NiUVController, NiUVController_CreateObject);
+        RegisterLoader(str_NiUVData, CreateControllerAllocation);
+        RegisterLoader(str_NiVisController, NiVisController_CreateObject);
+        RegisterLoader(str_BSAnimNotes, BSAnimNotes_CreateObject);
+        RegisterLoader(str_BSGrabIKNote, BSGrabIKNote_CreateObject);
+        RegisterLoader(str_BSLookIKNote, CreateLookIKNote);
+        RegisterLoader(str_BSRotAccumTransfInterpolator, CreateRotAccumTransfInterpolator);
+        RegisterLoader(str_BSTreadTransfInterpolator, CreateDerivedA43370);
+        RegisterLoader(str_BSBlendTreadTransfInterpolator, BSBlendTreadTransfInterpolator_CreateObject);
+        RegisterLoader(str_BSMultiTargetTreadTransfController, BSMultiTargetTreadTransfController_CreateObject);
+        RegisterLoader(str_BSFrustumFOVController, BSFrustumFOVController_CreateObject);
+        RegisterLoader(str_NiVisData, NiBoolData_CreateObject);
+        RegisterPostProcessFunction(NiOldAnimationConverter_Convert);
         NiActorManager__SDMInit();
     }
 }

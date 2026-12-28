@@ -21,7 +21,7 @@ class DownloadableContentManager
 {
   public:
     static DownloadableContentManager& BSDLCSystemUtility_QInstance();
-    void DoNothing_00af2c80();
+    void DoNothing();
 };
 
 class FNVVTableSlot4
@@ -48,8 +48,8 @@ class FNVVTableSlot8Args
 };
 
 void BSAwardsSystemUtility_Destroy();
-void FUN_00af2360();
-void Runtime_EvaluateValue_00af2750();
+void BSAwardsSystemUtility_Initialize();
+void BSDLCSystemUtility_Initialize();
 void BSDLCSystemUtility_Destroy();
 void Runtime_DoNothing();
 FNVVTableSlot8* BSSysInfoSystemUtility_GetSingleton();

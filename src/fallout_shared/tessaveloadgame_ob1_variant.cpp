@@ -44,19 +44,20 @@ struct HelperL
     }
     static void operator delete(void* pvMem);
 };
-extern int DAT_010c1604;
-struct FUN_00c3da50 : BaseListL
+extern int IOManager_vtable;
+struct IOManager : BaseListL
 {
     void* m_pFirstData;
     HelperL* m_pHelper;
     unsigned int m_68, m_6c, m_70, m_74, m_78, m_7c, m_80;
-    FUN_00c3da50();
+    IOManager();
 };
 // @fnv 0x00c3da50
+// src: XBOX_DEBUG_PDB 0x00c3da50
 // pdb: IOManager::IOManager | IOManager.obj | debug, call graph, high
-FUN_00c3da50::FUN_00c3da50() : BaseListL(10, 1, 120)
+IOManager::IOManager() : BaseListL(10, 1, 120)
 {
-    m_vtbl = &DAT_010c1604;
+    m_vtbl = &IOManager_vtable;
     m_70 = 0;
     m_78 = 0;
     m_6c = 0;
@@ -70,31 +71,31 @@ FUN_00c3da50::FUN_00c3da50() : BaseListL(10, 1, 120)
 extern "C" void BSTask_int64_DecRefCount(void* p);
 extern "C" long __stdcall InterlockedCompareExchange(long volatile* dest, long exchange, long comparand);
 
-struct Node006c6fe0
+struct PopQueueValue_Node
 {
-    Node006c6fe0* next;
+    PopQueueValue_Node* next;
     void* value;
 };
 
-struct Ops006c6fe0
+struct PopQueueValue_Ops
 {
-    Node006c6fe0* node;
-    Ops006c6fe0* next;
-    Ops006c6fe0* tail;
+    PopQueueValue_Node* node;
+    PopQueueValue_Ops* next;
+    PopQueueValue_Ops* tail;
     void notify(void* owner);
 };
 
-struct C006c6fe0
+struct PopQueueValue_Class
 {
-    Ops006c6fe0* ops;
-    Ops006c6fe0** published;
-    Node006c6fe0** pending;
+    PopQueueValue_Ops* ops;
+    PopQueueValue_Ops** published;
+    PopQueueValue_Node** pending;
     bool TryDequeue()
     {
-        Ops006c6fe0* cur;
-        Ops006c6fe0* tail;
-        Node006c6fe0* node;
-        Node006c6fe0* old;
+        PopQueueValue_Ops* cur;
+        PopQueueValue_Ops* tail;
+        PopQueueValue_Node* node;
+        PopQueueValue_Node* old;
         long expected;
         long result;
         long current;
@@ -143,7 +144,7 @@ struct C006c6fe0
     }
 };
 
-struct C00449f80
+struct LockFreeMap_GetInterface_0_Class
 {
     int unk00;
     int unk04;
@@ -151,15 +152,15 @@ struct C00449f80
     int unk0c;
     int unk10;
     void* unk14;
-    C006c6fe0* LockFreeMap_GetInterface_0(unsigned int a);
+    PopQueueValue_Class* LockFreeMap_GetInterface_0(unsigned int a);
 };
 
-struct S_00c3e490 : C00449f80
+struct LockFreeQueue_NiPointer_IOTask_Pop_Class : LockFreeMap_GetInterface_0_Class
 {
     int unk18;
     int unk1c;
     RecursiveSpinLock m_lock;
-    bool LockFreeQueue_NiPointer_IOTask_Pop_00c3e490(unsigned int a);
+    bool LockFreeQueue_NiPointer_IOTask_Pop(unsigned int a);
 };
 
 // @fnv 0x00c3e490
@@ -168,7 +169,7 @@ struct S_00c3e490 : C00449f80
 // pdb note: debug build links it to LockFreeQueue<NiPointer<IOTask> >::Pop
 // pdb params: aiBucket, aData
 // pdb locals: bResult
-bool S_00c3e490::LockFreeQueue_NiPointer_IOTask_Pop_00c3e490(unsigned int a)
+bool LockFreeQueue_NiPointer_IOTask_Pop_Class::LockFreeQueue_NiPointer_IOTask_Pop(unsigned int a)
 {
     m_lock.Lock(0);
     bool r = LockFreeMap_GetInterface_0(a)->TryDequeue();
@@ -178,14 +179,14 @@ bool S_00c3e490::LockFreeQueue_NiPointer_IOTask_Pop_00c3e490(unsigned int a)
 
 extern MemoryManager g_memoryManager;
 
-extern __declspec(thread) unsigned int DAT_000002b4;
+extern __declspec(thread) unsigned int g_iThreadMemoryContext;
 inline unsigned int GetCurrentContext()
 {
-    return DAT_000002b4;
+    return g_iThreadMemoryContext;
 }
 inline void SetCurrentContext(unsigned int context)
 {
-    DAT_000002b4 = context;
+    g_iThreadMemoryContext = context;
 }
 struct HeapContextGuard
 {
@@ -226,10 +227,14 @@ struct Pair20
         b = 0;
     }
 };
-struct FUN_00c42180
+struct ConstructBucketTable_Class
 {
     int a, b, c, d;
-    FUN_00c42180(unsigned int);
+    static void* operator new(unsigned int n)
+    {
+        return g_memoryManager.Allocate(n);
+    }
+    ConstructBucketTable_Class(unsigned int);
 };
 struct PointerEntry
 {
@@ -253,22 +258,23 @@ __forceinline PointerEntry* InitializeEntries(PointerEntry* allocation, const un
     return allocation ? (InitializeLoop(allocation, count), allocation) : 0;
 }
 
-struct FUN_00c3ec80 : ArchiveFileManager
+struct ConstructQueuedArchiveFileManager_Class : ArchiveFileManager
 {
     void** unk04;
     unsigned int unk08;
     void** unk0c;
     unsigned int unk10;
-    FUN_00c42180* unk14;
+    ConstructBucketTable_Class* unk14;
     int unk18;
     int unk1c;
     Pair20 unk20;
-    FUN_00c3ec80(unsigned int a, unsigned int b, unsigned int c);
-    virtual ~FUN_00c3ec80();
+    ConstructQueuedArchiveFileManager_Class(unsigned int a, unsigned int b, unsigned int c);
+    virtual ~ConstructQueuedArchiveFileManager_Class();
 };
 
 // @fnv 0x00c3ec80
-FUN_00c3ec80::FUN_00c3ec80(unsigned int a, unsigned int b, unsigned int c)
+// src: GUESS 0x00c3ec80 (confidence: medium)
+ConstructQueuedArchiveFileManager_Class::ConstructQueuedArchiveFileManager_Class(unsigned int a, unsigned int b, unsigned int c)
 {
     HeapContextGuard context4_2(6);
     unk18 = 0;
@@ -278,7 +284,7 @@ FUN_00c3ec80::FUN_00c3ec80(unsigned int a, unsigned int b, unsigned int c)
     unk0c = (void**)entries3;
     unk04 = new (&g_memoryManager) void*[a * 3];
     unk10 = c;
-    unk14 = new (&g_memoryManager) FUN_00c42180(a);
+    unk14 = new ConstructBucketTable_Class(a);
 }
 
 extern "C" void* __cdecl memset(void* pvDest, int iValue, unsigned int uiSize);
@@ -303,7 +309,7 @@ class BaseQueueC4
     char m_acPad[0x40 - 4];
 };
 
-class FUN_00c3e4f0;
+class ConstructWorkerTaskQueue_Class;
 class WorkerC4
 {
   public:
@@ -313,16 +319,16 @@ class WorkerC4
     }
     inline static void operator delete(void* pv)
     {}
-    WorkerC4(FUN_00c3e4f0* pkOwner, unsigned int uiID);
+    WorkerC4(ConstructWorkerTaskQueue_Class* pkOwner, unsigned int uiID);
     void Start();
     char m_acData[0x34];
 };
 
-class FUN_00c3e4f0 : public BaseQueueC4
+class ConstructWorkerTaskQueue_Class : public BaseQueueC4
 {
   public:
-    FUN_00c3e4f0(unsigned int uiReserved, unsigned int uiWorkers, unsigned int uiSlots);
-    virtual ~FUN_00c3e4f0();
+    ConstructWorkerTaskQueue_Class(unsigned int uiReserved, unsigned int uiWorkers, unsigned int uiSlots);
+    virtual ~ConstructWorkerTaskQueue_Class();
     bool m_bStopped;
     unsigned int m_uiCount44;
     unsigned int m_uiCount48;
@@ -333,7 +339,8 @@ class FUN_00c3e4f0 : public BaseQueueC4
 };
 
 // @fnv 0x00c3e4f0
-FUN_00c3e4f0::FUN_00c3e4f0(unsigned int uiReserved, unsigned int uiWorkers, unsigned int uiSlots)
+// src: GUESS 0x00c3e4f0 (confidence: medium)
+ConstructWorkerTaskQueue_Class::ConstructWorkerTaskQueue_Class(unsigned int uiReserved, unsigned int uiWorkers, unsigned int uiSlots)
     : BaseQueueC4(uiReserved + uiWorkers, uiSlots, 0xc)
 {
     m_bStopped = false;
@@ -351,7 +358,7 @@ FUN_00c3e4f0::FUN_00c3e4f0(unsigned int uiReserved, unsigned int uiWorkers, unsi
     }
 }
 
-namespace fnv_00c3e8b0 {
+namespace fnv_ConstructIOQueueArray {
 struct ThreadDataC3
 {
     char m_acPad[0x2b4];
@@ -404,11 +411,11 @@ class IOQueueC3
     char m_acData[0x40];
 };
 
-class FUN_00c3e8b0
+class ConstructIOQueueArray_Class
 {
   public:
-    FUN_00c3e8b0(unsigned int uiSize, void* pvA, void* pvB);
-    virtual ~FUN_00c3e8b0();
+    ConstructIOQueueArray_Class(unsigned int uiSize, void* pvA, void* pvB);
+    virtual ~ConstructIOQueueArray_Class();
     IOQueueC3** m_ppkQueues;
     unsigned int m_uiSize;
     unsigned int m_uiCount;
@@ -417,7 +424,8 @@ class FUN_00c3e8b0
 extern const void* const g_apvLockFreePriorityQueueVtblC3[];
 
 // @fnv 0x00c3e8b0
-FUN_00c3e8b0::FUN_00c3e8b0(unsigned int uiSize, void* pvA, void* pvB)
+// src: GUESS 0x00c3e8b0 (confidence: high)
+ConstructIOQueueArray_Class::ConstructIOQueueArray_Class(unsigned int uiSize, void* pvA, void* pvB)
 {
     MemContextScopeC3 kScope(6);
     m_uiCount = 0;
@@ -426,4 +434,4 @@ FUN_00c3e8b0::FUN_00c3e8b0(unsigned int uiSize, void* pvA, void* pvB)
     for (unsigned int i = 0; i < m_uiSize; i++)
         m_ppkQueues[i] = new IOQueueC3(pvA, pvB);
 }
-}  // namespace fnv_00c3e8b0
+}  // namespace fnv_ConstructIOQueueArray

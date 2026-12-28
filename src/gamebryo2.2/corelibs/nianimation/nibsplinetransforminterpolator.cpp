@@ -62,6 +62,7 @@ public:
 };
 // Loads the base interpolator and transform, then reads the translation, rotation and scale handles from the stream.
 // @fnv 0x00a50470
+// src: XBOX_RETAIL_PDB 0x00a50470
 // pdb: NiBSplineTransformInterpolator::LoadBinary | NiBSplineTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiBSplineTransformInterpolator::LoadBinary(NiStream& kStream)
@@ -145,11 +146,11 @@ void __fastcall SetControlPointHandle(NiBSplineTransformInterpolator* self, int,
     }
 }
 
-extern double _DAT_010241b0;
+extern double kDouble_m3p40282e38;
 
-// Returns true when the given channel has no control points and its stored value differs from _DAT_010241b0; false otherwise.
+// Returns true when the given channel has no control points and its stored value differs from kDouble_m3p40282e38; false otherwise.
 // @fnv 0x00a50090
-// src: XBOX_PDB 0x00a50090
+// src: XBOX_RETAIL_PDB 0x00a50090
 // pdb: NiBSplineTransformInterpolator::GetChannelPosed | NiBSplineTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: usChannel
 bool __fastcall NiBSplineTransformInterpolator_GetChannelPosed(NiBSplineTransformInterpolator* self, int, unsigned short usChannel)
@@ -159,15 +160,15 @@ bool __fastcall NiBSplineTransformInterpolator_GetChannelPosed(NiBSplineTransfor
     case 0:
         if (self->vf56(usChannel) > 0)
             return false;
-        return self->m_kTransformValue.m_kTranslate != _DAT_010241b0;
+        return self->m_kTransformValue.m_kTranslate != kDouble_m3p40282e38;
     case 1:
         if (self->vf56(usChannel) > 0)
             return false;
-        return self->m_kTransformValue.qy != _DAT_010241b0;
+        return self->m_kTransformValue.qy != kDouble_m3p40282e38;
     case 2:
         if (self->vf56(usChannel) > 0)
             return false;
-        return self->m_kTransformValue.m_fScale != _DAT_010241b0;
+        return self->m_kTransformValue.m_fScale != kDouble_m3p40282e38;
     default:
         return false;
     }
@@ -177,7 +178,7 @@ bool __fastcall NiBSplineTransformInterpolator_GetChannelPosed(NiBSplineTransfor
 
 
 // @fnv 0x00a50110
-// src: XBOX_PDB 0x00a50110
+// src: XBOX_RETAIL_PDB 0x00a50110
 // pdb: NiBSplineTransformInterpolator::CreateClone | NiBSplineTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -194,7 +195,7 @@ NiBSplineTransformInterpolator* __fastcall NiBSplineTransformInterpolator_Create
 
 // Allocates and constructs a spline transform interpolator with invalid control-point handles.
 // @fnv 0x00a50180
-// src: EXE 0x00a50180
+// src: XBOX_RETAIL_PDB 0x00a50180
 // pdb: NiBSplineTransformInterpolator::CreateObject | NiBSplineTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiBSplineTransformInterpolator* NiBSplineTransformInterpolator_CreateObject()
@@ -204,9 +205,9 @@ NiBSplineTransformInterpolator* NiBSplineTransformInterpolator_CreateObject()
 
 
 
-// Returns true if the object passes FUN_00a57e90, its quaternion matches, and the trans, rot and scale CP handles all match the other object's.
+// Returns true if the object passes IsEqual, its quaternion matches, and the trans, rot and scale CP handles all match the other object's.
 // @fnv 0x00a501b0
-// src: GAMEBRYO_LIB 0x00a501b0
+// src: XBOX_RETAIL_PDB 0x00a501b0
 // pdb: NiBSplineTransformInterpolator::IsEqual | NiBSplineTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -219,7 +220,7 @@ bool __fastcall NiBSplineTransformInterpolator_IsEqual(NiBSplineTransformInterpo
     return false;
 }
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl _delete_00aa1460(void* apMemory, unsigned int auiSize);
 
 
 
@@ -230,7 +231,7 @@ NiBSplineTransformInterpolator* __fastcall DestroyBSplineTransform(NiBSplineTran
     reinterpret_cast<BSplineInterpolatorCalls*>(self)->DestroyBSplineInterpolator();
     if (acFlags & 1)
     {
-        FUN_00aa1460(self, sizeof(NiBSplineTransformInterpolator));
+        _delete_00aa1460(self, sizeof(NiBSplineTransformInterpolator));
     }
     return self;
 }
@@ -263,6 +264,7 @@ public:
 };
 // Samples translation, rotation and scale from the spline data at the given time, caches the transform, and returns whether it is valid.
 // @fnv 0x00a50200
+// src: XBOX_RETAIL_PDB 0x00a50200
 // pdb: NiBSplineTransformInterpolator::Update | NiBSplineTransformInterpolator.obj | retail, object-file gap fill, high
 // pdb params: fTime, pkInterpTarget, kValue
 // pdb locals: fNormTime, afValues, kQuat
@@ -315,6 +317,7 @@ template <class T> inline void SaveBinaryValue(NiStream& stream, const T& value)
 
 // Saves the base interpolator, default transform and control-point handles.
 // @fnv 0x00a503e0
+// src: XBOX_RETAIL_PDB 0x00a503e0
 // pdb: NiBSplineTransformInterpolator::SaveBinary | NiBSplineTransformInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void __fastcall SaveBSplineTransform(NiBSplineTransformInterpolator* self, int, NiStream& stream)
@@ -326,10 +329,10 @@ void __fastcall SaveBSplineTransform(NiBSplineTransformInterpolator* self, int, 
     SaveBinaryValue(stream, self->m_kScaleCPHandle);
 }
 
-extern unsigned int _DAT_011f3fe4;
-extern unsigned char _DAT_010996bc;
-extern unsigned char _DAT_010996ac;
-extern unsigned char _DAT_01099698;
+extern unsigned int g_kNiBSplineInterpolatorRTTI;
+extern unsigned char str_MKTransCPHandle;
+extern unsigned char str_MKRotCPHandle;
+extern unsigned char str_MKScaleCPHandle;
 unsigned int __cdecl NiViewerStrings_NiGetViewerString_Title(unsigned int);
 unsigned int __cdecl NiGetViewerString_00a7d510(const unsigned char*, unsigned int);
 
@@ -337,32 +340,33 @@ unsigned int __cdecl NiGetViewerString_00a7d510(const unsigned char*, unsigned i
 #include "../../../../include/NiTPrimitiveArray.h"
 // Loads the base interpolator, the quaternion transform and the translation, rotation and scale handles from the stream.
 // @fnv 0x00a50500
+// src: XBOX_RETAIL_PDB 0x00a50500
 // pdb: NiBSplineTransformInterpolator::GetViewerStrings | NiBSplineTransformInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall GetBSplineTransformViewerStrings(NiBSplineTransformInterpolator* self, int, NiViewerStringsArray* strings)
 {
     reinterpret_cast<BSplineInterpolatorCalls*>(self)->AddBSplineViewerStrings(strings);
     NiViewerStringsArray& pos = *strings;
-    const char* value = (const char*)NiViewerStrings_NiGetViewerString_Title(_DAT_011f3fe4);
+    const char* value = (const char*)NiViewerStrings_NiGetViewerString_Title(g_kNiBSplineInterpolatorRTTI);
     unsigned int index = pos.m_usSize;
     if (index >= pos.m_usMaxSize)
         pos.SetSize(index + pos.m_usGrowBy);
     pos.SetAt(index, value);
 
     self->m_kTransformValue.GetViewerStrings(strings);
-    value = (const char*)NiGetViewerString_00a7d510(&_DAT_010996bc, self->m_kTransCPHandle);
+    value = (const char*)NiGetViewerString_00a7d510(&str_MKTransCPHandle, self->m_kTransCPHandle);
     index = pos.m_usSize;
     if (index >= pos.m_usMaxSize)
         pos.SetSize(index + pos.m_usGrowBy);
     pos.SetAt(index, value);
 
-    value = (const char*)NiGetViewerString_00a7d510(&_DAT_010996ac, self->m_kRotCPHandle);
+    value = (const char*)NiGetViewerString_00a7d510(&str_MKRotCPHandle, self->m_kRotCPHandle);
     index = pos.m_usSize;
     if (index >= pos.m_usMaxSize)
         pos.SetSize(index + pos.m_usGrowBy);
     pos.SetAt(index, value);
 
-    value = (const char*)NiGetViewerString_00a7d510(&_DAT_01099698, self->m_kScaleCPHandle);
+    value = (const char*)NiGetViewerString_00a7d510(&str_MKScaleCPHandle, self->m_kScaleCPHandle);
     index = pos.m_usSize;
     if (index >= pos.m_usMaxSize)
         pos.SetSize(index + pos.m_usGrowBy);
@@ -371,7 +375,7 @@ void __fastcall GetBSplineTransformViewerStrings(NiBSplineTransformInterpolator*
 
 extern float g_fInitA;
 extern float g_fInitB;
-extern int g_vtable_00a57f20;
+extern int NiBSplineInterpolator_Construct;
 extern long(__stdcall* g_pfnInterlockedIncrement)(long volatile* value);
 
 // @fnv 0x00a57f20
@@ -384,7 +388,7 @@ NiBSplineInterpolator* __fastcall NiBSplineInterpolator_ctor(NiBSplineInterpolat
     self->m_fStartTime = g_fInitA;
     long(__stdcall * pfnInterlockedIncrement)(long volatile*) = g_pfnInterlockedIncrement;
     self->m_fEndTime = g_fInitB;
-    *(int**)self = &g_vtable_00a57f20;
+    *(int**)self = &NiBSplineInterpolator_Construct;
     self->m_spData.m_pObject = pFirst;
     if (pFirst != 0)
     {

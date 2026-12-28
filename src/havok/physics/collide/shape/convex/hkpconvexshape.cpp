@@ -37,19 +37,19 @@ inline hkpSingleShapeContainer::hkpSingleShapeContainer(hkpShape* child, int ref
         child->addReference();
 }
 
-class FUN_00c9e340 : public hkpConvexShape
+class initializeConvexTransformBase_Class : public hkpConvexShape
 {
   public:
     hkpSingleShapeContainer m_pContainedShape;
 
-    FUN_00c9e340(int iType, hkReal fRadius, hkpShape* pkChild, int iRef) throw();
-    virtual ~FUN_00c9e340() throw();
+    initializeConvexTransformBase_Class(int iType, hkReal fRadius, hkpShape* pkChild, int iRef) throw();
+    virtual ~initializeConvexTransformBase_Class() throw();
 };
 
 // @fnv 0x00c9e340
 // pdb: hkpConvexTransformShapeBase::hkpConvexTransformShapeBase | hkpConvexShape.obj | retail, object-file run extension, low
 // pdb params: type, radius, childShape, ref
-FUN_00c9e340::FUN_00c9e340(int iShapeType, hkReal fRadius, hkpShape* pkChild, int iRef) throw()
+initializeConvexTransformBase_Class::initializeConvexTransformBase_Class(int iShapeType, hkReal fRadius, hkpShape* pkChild, int iRef) throw()
     : hkpConvexShape(iShapeType, fRadius), m_pContainedShape(pkChild, iRef)
 {}
 
@@ -57,6 +57,7 @@ FUN_00c9e340::FUN_00c9e340(int iShapeType, hkReal fRadius, hkpShape* pkChild, in
 // The shared convex shape lacks this projection override; keep its body as a helper.
 // The unused register parameter preserves the original member-call ABI without a stand-in class.
 // @fnv 0x00c9e1f0
+// src: XBOX_RETAIL_PDB 0x00c9e1f0
 // pdb: hkpConvexShape::getMaximumProjection | hkpConvexShape.obj | retail, vtable slot, high
 // pdb params: direction
 // pdb locals: supportingVertex
@@ -146,7 +147,7 @@ struct FN : public Shape
 
 // Calls v8 to fill out.v, multiplies it by the Mat3 in P2, stores the result back, then invokes the VTable callback fn on Cb.
 // @fnv 0x00c9e2a0
-// src: HAVOK_SRC 0x00c9e2a0
+// src: XBOX_RETAIL_PDB 0x00c9e2a0
 // pdb: hkpConvexShape::castRayWithCollectorImpl | hkpConvexShape.obj | retail, vtable slot, high
 // pdb params: inputLocal, cdBody, collector
 // pdb locals: results, assertBuf, ostr

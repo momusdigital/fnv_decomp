@@ -4,9 +4,9 @@
 
 #include "havok/hkpCollisionFilter.h"
 
-// FUN_00cbfb90: stdcall, 7 stack params, returns the last one.
+// numShapeKeyHitsLimitBreached: stdcall, 7 stack params, returns the last one.
 // @fnv 0x00cbfb90
-// src: COMMUNITY 0x00cbfb90
+// src: XBOX_DEBUG_PDB 0x00cbfb90
 // pdb: hkpCollisionFilter::numShapeKeyHitsLimitBreached | hkpCollisionFilter.obj | debug, vtable slot, medium
 // pdb params: input, bodyA, bodyB, bvTreeShapeB, aabb, shapeKeysInOut, shapeKeysCapacity
 // pdb locals: assertBuf, ostr

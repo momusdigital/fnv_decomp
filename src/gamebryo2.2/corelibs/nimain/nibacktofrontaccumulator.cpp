@@ -1,4 +1,4 @@
-extern int DAT_010a2304;
+extern int NiAccumulator_vtable;
 
 // gamebryo2.2/corelibs/nimain/nibacktofrontaccumulator.cpp: NiBackToFrontAccumulator (12 functions)
 
@@ -53,7 +53,7 @@ NiAccumulator* __fastcall InitializeAccumulator(NiAccumulator* self, void*) thro
 {
     __assume(self != 0);
     ::new (self) NiObject;
-    *(volatile unsigned int*)self = (int)&DAT_010a2304;
+    *(volatile unsigned int*)self = (int)&NiAccumulator_vtable;
     self->m_pkCamera = 0;
     return self;
 }
@@ -122,7 +122,7 @@ void NiBackToFrontAccumulator::QuickSort(int left, int right)
 
 unsigned char __stdcall BSAnimNotes_IsEqual(NiObject*);
 // @fnv 0x00aa0ae0
-// src: XBOX_PDB 0x00aa0ae0
+// src: XBOX_RETAIL_PDB 0x00aa0ae0
 // pdb: NiBackToFrontAccumulator::IsEqual | NiBackToFrontAccumulator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 unsigned char __stdcall NiBackToFrontAccumulator_IsEqual(NiObject* pkObject)
@@ -131,16 +131,16 @@ unsigned char __stdcall NiBackToFrontAccumulator_IsEqual(NiObject* pkObject)
     return r != 0;
 }
 
-extern const char g_011f5f74_arg1[];
+extern const char g_kBackToFrontAccumulatorRTTI_arg1[];
 // @fnv 0x00aa0e50
 // src: COMMUNITY 0x00aa0e50
 const char* __cdecl NiBackToFrontAccumulator_GetRTTI()
 {
-    return g_011f5f74_arg1;
+    return g_kBackToFrontAccumulatorRTTI_arg1;
 }
 
-struct S_00aa0d00_Renderer;
-struct S_00aa0d00_Item
+struct ReleaseAllItems_Renderer;
+struct ReleaseAllItems_Item
 {
     virtual void vfn_00();
     virtual void vfn_01();
@@ -197,9 +197,9 @@ struct S_00aa0d00_Item
     virtual void vfn_34();
     virtual void vfn_35();
     virtual void vfn_36();
-    virtual void vfn_37(S_00aa0d00_Renderer* r);
+    virtual void vfn_37(ReleaseAllItems_Renderer* r);
 };
-extern S_00aa0d00_Renderer* DAT_011f4748;
+extern ReleaseAllItems_Renderer* ms_pRenderer_011f4748;
 
 void __fastcall ResetBackToFrontAccumulator(NiBackToFrontAccumulator*, void*);
 
@@ -210,15 +210,15 @@ void __fastcall ResetBackToFrontAccumulator(NiBackToFrontAccumulator*, void*);
 // pdb locals: pkItem, pkRenderer
 void __fastcall ReleaseAllItems(NiBackToFrontAccumulator* self, void*)
 {
-    S_00aa0d00_Renderer* r = DAT_011f4748;
+    ReleaseAllItems_Renderer* r = ms_pRenderer_011f4748;
     if (r)
     {
         self->Sort();
         self->m_iCurrItem = self->m_iNumItems;
-        S_00aa0d00_Item* item = 0;
+        ReleaseAllItems_Item* item = 0;
         if (self->m_iCurrItem)
         {
-            item = (reinterpret_cast<S_00aa0d00_Item**>(self->m_ppkItems))[--self->m_iCurrItem];
+            item = (reinterpret_cast<ReleaseAllItems_Item**>(self->m_ppkItems))[--self->m_iCurrItem];
         }
         while (item)
         {
@@ -226,7 +226,7 @@ void __fastcall ReleaseAllItems(NiBackToFrontAccumulator* self, void*)
             item = 0;
             if (self->m_iCurrItem)
             {
-                item = (reinterpret_cast<S_00aa0d00_Item**>(self->m_ppkItems))[--self->m_iCurrItem];
+                item = (reinterpret_cast<ReleaseAllItems_Item**>(self->m_ppkItems))[--self->m_iCurrItem];
             }
         }
         while (self->m_kItems.m_kItemCount.m_uiCount)
@@ -258,7 +258,7 @@ NiBackToFrontAccumulator* __fastcall DestroyAndFree(NiBackToFrontAccumulator* se
     return self;
 }
 
-extern int DAT_010a23ac;
+extern int BackToFront_aa0_vtable;
 
 // The shared base has no declared constructor, so initialize it through its original entry point.
 static inline NiBackToFrontAccumulator* InitializeBackToFrontAccumulator(NiBackToFrontAccumulator* pkObject)
@@ -266,7 +266,7 @@ static inline NiBackToFrontAccumulator* InitializeBackToFrontAccumulator(NiBackT
     if (pkObject)
     {
         reinterpret_cast<NiAccumulator* (__thiscall *)(NiAccumulator*)>(InitializeAccumulator)(pkObject);
-        *(volatile unsigned int*)pkObject = (unsigned int)&DAT_010a23ac;
+        *(volatile unsigned int*)pkObject = (unsigned int)&BackToFront_aa0_vtable;
         NiBackToFrontAccumulator::ItemList* pkList = &pkObject->m_kItems;
         __assume(pkList != 0);
         ::new (pkList) NiBackToFrontAccumulator::ItemList;
@@ -291,7 +291,7 @@ NiBackToFrontAccumulator* __fastcall CloneBackToFrontAccumulator(NiBackToFrontAc
 
 void __cdecl BSTextureSet_LoadBinary();
 // @fnv 0x00aa0ac0
-// src: XBOX_PDB 0x00aa0ac0
+// src: XBOX_DEBUG_PDB 0x00aa0ac0
 // pdb: NiKeyBasedInterpolator::LoadBinary | NiKeyBasedInterpolator.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl NiKeyBasedInterpolator_LoadBinary()
@@ -300,19 +300,19 @@ void __cdecl NiKeyBasedInterpolator_LoadBinary()
 }
 
 
-extern int DAT_010a23ac;
-extern int DAT_010a2304;
+extern int BackToFront_aa0_vtable;
+extern int NiAccumulator_vtable;
 
 extern void NiFree(void*);
 
 void __fastcall ClearItemList(NiBackToFrontAccumulator::ItemList*, void*);
 
-// Frees geometry arrays, moves unsorted list nodes to a global free list, updates the vtable, and calls FUN_00a5d3d0.
+// Frees geometry arrays, moves unsorted list nodes to a global free list, updates the vtable, and calls NiRefObject_Class_00a5d3d0.
 // @fnv 0x00aa0dc0
 // pdb: NiBackToFrontAccumulator::~NiBackToFrontAccumulator | NiBackToFrontAccumulator.obj | retail, object-file run extension, low
 void __fastcall DestroyBackToFrontAccumulator(NiBackToFrontAccumulator* self, void*)
 {
-    *(unsigned int*)self = (unsigned int)&DAT_010a23ac;
+    *(unsigned int*)self = (unsigned int)&BackToFront_aa0_vtable;
     NiFree(self->m_ppkItems);
     NiFree(self->m_pfDepths);
 
@@ -336,17 +336,17 @@ void __fastcall DestroyBackToFrontAccumulator(NiBackToFrontAccumulator* self, vo
     }
 
     reinterpret_cast<void (__thiscall *)(NiBackToFrontAccumulator::ItemList*)>(ClearItemList)(&self->m_kItems);
-    *(unsigned int*)self = (unsigned int)&DAT_010a2304;
-    self->FUN_00a5d3d0();
+    *(unsigned int*)self = (unsigned int)&NiAccumulator_vtable;
+    self->NiRefObject_Class_00a5d3d0();
 }
 
 void* NiMalloc(unsigned int uiSize);
 
-extern NiBound DAT_011f4288;
+extern NiBound g_defaultBound;
 
 inline const NiBound& NiAVObject::GetBoundingVolume() const
 {
-    return m_kWorldBound ? *reinterpret_cast<const NiBound*>(m_kWorldBound) : DAT_011f4288;
+    return m_kWorldBound ? *reinterpret_cast<const NiBound*>(m_kWorldBound) : g_defaultBound;
 }
 
 inline const NiPoint3& NiBound::GetNavMeshData() const
@@ -371,6 +371,7 @@ inline NiPoint3 NiCamera::GetWorldTranslation() const
 
 // Collects the geometry pointers, computes their camera-relative depths, and sorts them.
 // @fnv 0x00aa0c00
+// src: XBOX_RETAIL_PDB 0x00aa0c00
 // pdb: NiBackToFrontAccumulator::Sort | NiBackToFrontAccumulator.obj | retail, upstream name already matches, high
 // pdb locals: kPos, kViewDir, i
 void NiBackToFrontAccumulator::Sort()

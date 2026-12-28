@@ -6,12 +6,12 @@
 #include "../../include/NiPoint3.h"
 #include "../../include/NiMatrix3.h"
 
-extern char const* const g_011f4408_arg1;
+extern char const* const NiAlphaProperty_ms_RTTI_arg1;
 
 // @fnv 0x00439280
 const NiRTTI* NiProperty::GetRTTI() const
 {
-    return (const NiRTTI*)&g_011f4408_arg1;
+    return (const NiRTTI*)&NiAlphaProperty_ms_RTTI_arg1;
 }
 
 void __fastcall DestroyNiProperty(NiProperty* property);
@@ -28,56 +28,59 @@ void* NiProperty::DestroyAndFree(unsigned int flags)
 }
 
 // @fnv 0x004392c0
+// src: XBOX_DEBUG_PDB 0x004392c0
 // pdb: NiProperty::~NiProperty | MultiBoundMarkerData.obj | debug, call graph, medium
 void __fastcall DestroyNiProperty(NiProperty* property)
 {
     property->NiObjectNET::~NiObjectNET();
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiAlphaProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4408 (old: g_011f4408)
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiAlphaProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4408 (old: g_011f4408)
 
-struct FUN_004392e0_shell
+struct NiObject_View
 {
-    GlobalObjectO2_00a7b610* GetGlobalObject();
+    ConstructRtti_GlobalObjectO2* GetGlobalObject();
 };
 
 // @fnv 0x004392e0
-GlobalObjectO2_00a7b610* FUN_004392e0_shell::GetGlobalObject()
+// src: EXE 0x004392e0
+ConstructRtti_GlobalObjectO2* NiObject_View::GetGlobalObject()
 {
     return &NiAlphaProperty_ms_RTTI;
 }
 
-extern "C" void __cdecl ForwardCall_00439320();
-extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
+extern "C" void __cdecl NiAlphaProperty_Destruct();
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
 
 // @fnv 0x004392f0
+// src: EXE 0x004392f0
 // pdb: NiAlphaProperty::`scalar deleting destructor' | MultiBoundMarkerData.obj | debug, vtable slot, medium
-void* NiAlphaProperty::FUN_004392f0(unsigned int flags)
+void* NiAlphaProperty::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->NiAlphaProperty::ForwardCall_00439320();
+    this->NiAlphaProperty::NiAlphaProperty_Destruct();
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0x1c);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0x1c);
     return this;
 }
 
-struct Call_439090_tgt
+struct Equal_Call_tgt
 {
-    bool _Call_439090(void*);
+    bool Equal(void*);
 };
-struct FUN_00439060_shell
+struct MultiBoundMarkerData
 {
     bool MultiBoundMarkerData_Compare(void* arg);
 };
 // @fnv 0x00439060
-// src: XBOX_PDB 0x00439060
+// src: XBOX_DEBUG_PDB 0x00439060
 // pdb: MultiBoundMarkerData::Compare | MultiBoundMarkerData.obj | debug, upstream name already matches, high
 // pdb params: apCompare
-bool FUN_00439060_shell::MultiBoundMarkerData_Compare(void* arg)
+bool MultiBoundMarkerData::MultiBoundMarkerData_Compare(void* arg)
 {
     if (!arg)
         return true;
-    if (((Call_439090_tgt*)this)->_Call_439090(arg))
+    if (((Equal_Call_tgt*)this)->Equal(arg))
         return true;
     return false;
 }
@@ -254,13 +257,13 @@ bool __cdecl BoundIntersectsCell(BoundRef* pRef, int m_iGridPositionX, int m_iGr
         kRot9.GetCol(2, kZ6);
         kZ6.ScaleComponents(kExtentLoc.z);
 
-        akCornersY[0] = kCenterZ.FUN_00439e90(kXY).FUN_00439e90(kY_).FUN_00439e90(kZ6);
-        akCornersY[1] = kCenterZ.FUN_00439e90(kXY).FUN_00439e90(kY_).SubtractIntoVector(kZ6);
-        akCornersY[2] = kCenterZ.FUN_00439e90(kXY).SubtractIntoVector(kY_).FUN_00439e90(kZ6);
-        akCornersY[3] = kCenterZ.FUN_00439e90(kXY).SubtractIntoVector(kY_).SubtractIntoVector(kZ6);
-        akCornersY[4] = kCenterZ.SubtractIntoVector(kXY).FUN_00439e90(kY_).FUN_00439e90(kZ6);
-        akCornersY[5] = kCenterZ.SubtractIntoVector(kXY).FUN_00439e90(kY_).SubtractIntoVector(kZ6);
-        akCornersY[6] = kCenterZ.SubtractIntoVector(kXY).SubtractIntoVector(kY_).FUN_00439e90(kZ6);
+        akCornersY[0] = kCenterZ.ProjectileLaunched_00439e90(kXY).ProjectileLaunched_00439e90(kY_).ProjectileLaunched_00439e90(kZ6);
+        akCornersY[1] = kCenterZ.ProjectileLaunched_00439e90(kXY).ProjectileLaunched_00439e90(kY_).SubtractIntoVector(kZ6);
+        akCornersY[2] = kCenterZ.ProjectileLaunched_00439e90(kXY).SubtractIntoVector(kY_).ProjectileLaunched_00439e90(kZ6);
+        akCornersY[3] = kCenterZ.ProjectileLaunched_00439e90(kXY).SubtractIntoVector(kY_).SubtractIntoVector(kZ6);
+        akCornersY[4] = kCenterZ.SubtractIntoVector(kXY).ProjectileLaunched_00439e90(kY_).ProjectileLaunched_00439e90(kZ6);
+        akCornersY[5] = kCenterZ.SubtractIntoVector(kXY).ProjectileLaunched_00439e90(kY_).SubtractIntoVector(kZ6);
+        akCornersY[6] = kCenterZ.SubtractIntoVector(kXY).SubtractIntoVector(kY_).ProjectileLaunched_00439e90(kZ6);
         akCornersY[7] = kCenterZ.SubtractIntoVector(kXY).SubtractIntoVector(kY_).SubtractIntoVector(kZ6);
 
         char aacFaces_2[8][4] = {{0, 1, 2, 4}, {3, 1, 2, 7}, {5, 1, 4, 7}, {6, 2, 4, 7}};

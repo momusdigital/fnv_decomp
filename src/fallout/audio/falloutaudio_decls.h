@@ -71,17 +71,17 @@ void __cdecl operator delete(void*);
 extern TESDataHandler* g_dataHandler;
 extern PlayerCharacter* g_thePlayer;
 extern TES* g_TES;
-extern bool DAT_011dcfa6, DAT_011dcfa7, DAT_011dcfb0, DAT_011dcfb1;
-extern TESSound* DAT_011dcfa8;
-extern unsigned int DAT_011dcfac;
-extern BGSAcousticSpace* DAT_011dcfb4;
-extern BGSAcousticSpace* DAT_011dcfb8;
-extern int DAT_011dcfc0;
-extern SettingT_GameSettingCollection_ DAT_011dd044, DAT_011dd094, DAT_011dd050, DAT_011dd06c, DAT_011dcfe4;
-extern SettingT_GameSettingCollection_ DAT_011f6dc0, DAT_011f6dcc, DAT_011f6dd8, DAT_011f6de4;
-extern BSSoundHandle DAT_011dd0a0, DAT_011dd0d8;
-extern NiTPointerMap<unsigned int, BSSoundHandle*> DAT_011dd014;
+extern bool g_bRegionSoundsUpdateFlag, g_bAcousticSpaceLocked, g_bRegionSoundFlagA, g_bRegionSoundsChanged;
+extern TESSound* g_pNoActivationSound;
+extern unsigned int g_uiRegionSoundState;
+extern BGSAcousticSpace* g_pCurrentAcousticSpace;
+extern BGSAcousticSpace* g_pPendingAcousticSpace;
+extern int g_iLastRegionSoundTimeMs;
+extern SettingT_GameSettingCollection_ fASFadeStartTime, fASFadeInTime, fASFadeOutTime, fRegionLoopFadeInTime, fRegionLoopFadeOutTime;
+extern SettingT_GameSettingCollection_ fDawnTime, fDayTime, fDuskTime, fNightTime;
+extern BSSoundHandle g_kUnderwaterSoundHandle, g_kAcousticSpaceSoundHandle;
+extern NiTPointerMap<unsigned int, BSSoundHandle*> g_kRegionLoopSoundMap;
 
 int Warning(const char*, ...);
-extern bool DAT_011ccb74;
+extern bool g_ucWeatherSoundOddsScale;
 #endif

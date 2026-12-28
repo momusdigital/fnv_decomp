@@ -11,6 +11,7 @@
 #include "../../../include/BGSSaveFormBuffer.h"
 
 // @fnv 0x006e38d0
+// src: XBOX_RETAIL_PDB 0x006e38d0
 // pdb: PathingRequest::InitLoadGame | PathingRequest.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: pactor, ppack
@@ -34,6 +35,7 @@ void PathingRequest::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // Loads a PathingRequest from a BGSLoadFormBuffer, reading origin/destination, flags, and version-gated fields, then a count-driven array of avoid nodes.
 // @fnv 0x006e34f0
+// src: XBOX_RETAIL_PDB 0x006e34f0
 // pdb: PathingRequest::LoadGame | PathingRequest.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: isaveGameCount, i, avoidNode
@@ -106,7 +108,7 @@ PathingRequest* PathingRequest::CreatePathingRequest(PATHING_REQUEST_TYPE aeType
     case 0:
         return new PathingRequest;
     case 1:
-        return new FUN_006e4080;
+        return new PathingRequestCover;
     case 2:
         return new PathingRequestClosePoint;
     case 3:
@@ -118,7 +120,7 @@ PathingRequest* PathingRequest::CreatePathingRequest(PATHING_REQUEST_TYPE aeType
     case 7:
         return new PathingRequestOptimalLocation;
     case 8:
-        return new FUN_006e4a50;
+        return new PathingRequestCoveredMove_View;
     default:
         Warning("PATHFINDING: Unknown pathing request type %i", aeType);
         return 0;
@@ -127,15 +129,16 @@ PathingRequest* PathingRequest::CreatePathingRequest(PATHING_REQUEST_TYPE aeType
 
 // Copies origin, destination, radii, smoothing and flag fields from this PathingRequest into the given request.
 // @fnv 0x006e2750
+// src: XBOX_RETAIL_PDB 0x006e2750
 // pdb: PathingRequest::CopyTo | PathingRequest.obj | retail, upstream name already matches, high
 // pdb params: apDest
 // pdb locals: center
 void PathingRequest::CopyTo(PathingRequest* apDest)
 {
     apDest->SetOrigin(GetOrigin());
-    apDest->SetDestination(NiAVObject_GetRotate_006a9540());
+    apDest->SetDestination(NiAVObject_GetLocalTransform());
     apDest->SetActorRadius(GetActorRadius());
-    apDest->FUN_006d3ae0(GetFloatAtOffset68());
+    apDest->SetValue_Class(GetFloatAtOffset68());
     apDest->SetActorLockData(GetActorLockData());
     apDest->SetCenterRadius(GetCenterRadius());
     NiPoint3 center = GetTargetPoint();
@@ -163,10 +166,11 @@ void PathingRequest::CopyTo(PathingRequest* apDest)
 }
 
 // @fnv 0x006e2420
+// src: XBOX_RETAIL_PDB 0x006e2420
 // pdb: PathingRequest::PathingRequest | PathingRequest.obj | retail, call graph, high
 PathingRequest::PathingRequest() : spAvoidNodeArray(0)
 {
-    fActorRadius = runtimeFloatSettingDefault65;
+    fActorRadius = kFloat_35_0104ef40;
     fActorHeight = 1.0f;
     fGoalZDelta = 180.0f;
     fTargetRadius = TESPackage::GetPackageDefaultFloat();
@@ -203,56 +207,60 @@ PathingAvoidNodeArrayStorage* PathingAvoidNodeArrayStorage::Destroy(unsigned int
     return this;
 }
 // @fnv 0x006e3850
+// src: XBOX_DEBUG_PDB 0x006e3850
 // pdb: PathingAvoidNodeArray::PathingAvoidNodeArray | PathingRequest.obj | debug, call graph, medium
 PathingAvoidNodeArrayStorage::PathingAvoidNodeArrayStorage()
 {
-    FUN_006e3960();
-    *reinterpret_cast<void**>(data) = &DAT_0106d1e4;
-    *reinterpret_cast<void**>(data + 16) = &DAT_0106d1d8;
+    ConstructAvoidNodeArray_Class();
+    *reinterpret_cast<void**>(data) = &PathingAvoidNodeArray_vtable_0106d1e4;
+    *reinterpret_cast<void**>(data + 16) = &PathingAvoidNodeArray_vtable;
 }
 // @fnv 0x006e38b0
+// src: XBOX_DEBUG_PDB 0x006e38b0
 // pdb: PathingAvoidNodeArray::~PathingAvoidNodeArray | PathingRequest.obj | debug, call graph, medium
 PathingAvoidNodeArrayStorage::~PathingAvoidNodeArrayStorage()
 {
-    FUN_006e39d0();
+    BSSimpleArrayRefCounted_PathingAvoidNode_1024_View();
 }
 
 void __cdecl Deallocate(void*);
 
-struct FUN_006db090_shell
+struct BSPackedAdditionalGeometryData_NiBSPackedAGDDataBlock
 {
     void FreeBuffer(void* apBuffer);
 };
 
 // @fnv 0x006db090
+// src: XBOX_RETAIL_PDB 0x006db090
 // pdb: BSPackedAdditionalGeometryData::NiBSPackedAGDDataBlock::FreeBuffer | BSPackedAdditionalGeometryData.obj | retail, upstream name already matches, high; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): pvBuffer
 // pdb locals (unverified): patt, att
-void FUN_006db090_shell::FreeBuffer(void* apBuffer)
+void BSPackedAdditionalGeometryData_NiBSPackedAGDDataBlock::FreeBuffer(void* apBuffer)
 {
     Deallocate(apBuffer);
 }
 
-void __fastcall FUN_006e2620(void*);
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __fastcall PathingRequest_View(void*);
+void __cdecl _delete_00aa1460(void*, unsigned int);
 
-struct FUN_006e25e0_impl
+struct NiRefObject_impl
 {
-    void* FUN_006e25e0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_006e2620 on this, then if bit 0 of flags is set calls FUN_00aa1460 with size 0xb0, and returns this.
+// Calls PathingRequest_View on this, then if bit 0 of flags is set calls _delete_00aa1460 with size 0xb0, and returns this.
 // @fnv 0x006e25e0
+// src: EXE 0x006e25e0
 // pdb: PathingRequest::`scalar deleting destructor' | PathingRequest.obj | debug, vtable slot, medium
-void* FUN_006e25e0_impl::FUN_006e25e0(unsigned int flags)
+void* NiRefObject_impl::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006e2620(this);
+    PathingRequest_View(this);
     if (flags & 1)
-        FUN_00aa1460(this, 0xb0);
+        _delete_00aa1460(this, 0xb0);
     return this;
 }
 
-struct FUN_006e2980_shell : public PathingRequest
+struct PathingRequest_SetCenterRadius_Class : public PathingRequest
 {
     void PathingRequest_SetCenterRadius(NiPoint3*, float);
 };
@@ -260,92 +268,94 @@ struct FUN_006e2980_shell : public PathingRequest
 // Stores arCenter at offset 0x7c and afOriginRadius at offset 0x78 of this object.
 // @fnv 0x006e2980
 // src: XBOX_PDB 0x006e2980
-void FUN_006e2980_shell::PathingRequest_SetCenterRadius(NiPoint3* apCenter, float afOriginRadius)
+void PathingRequest_SetCenterRadius_Class::PathingRequest_SetCenterRadius(NiPoint3* apCenter, float afOriginRadius)
 {
     *(NiPoint3*)((char*)this + 0x7c) = *apCenter;
     *(float*)((char*)this + 0x78) = afOriginRadius;
 }
 
-struct FUN_006e2b50_shell : public PathingRequest
+struct SetCantOpenDoors_Class : public PathingRequest
 {
     void SetCantOpenDoors(bool);
 };
 
 // @fnv 0x006e2b50
-void FUN_006e2b50_shell::SetCantOpenDoors(bool abCantOpenDoors)
+void SetCantOpenDoors_Class::SetCantOpenDoors(bool abCantOpenDoors)
 {
     *((bool*)((char*)this + 0x98)) = abCantOpenDoors;
 }
 
-struct FUN_006e2b70_shell : public PathingRequest
+struct SetCanSwim_Class : public PathingRequest
 {
     void SetCanSwim(bool);
 };
 
 // @fnv 0x006e2b70
-void FUN_006e2b70_shell::SetCanSwim(bool abCanSwim)
+void SetCanSwim_Class::SetCanSwim(bool abCanSwim)
 {
     *((bool*)((char*)this + 0x9d)) = abCanSwim;
 }
 
-struct FUN_006e2bb0_shell : public PathingRequest
+struct SetInitialPathHeading_Class : public PathingRequest
 {
     void SetInitialPathHeading(float);
 };
 
 // Stores afInitialPathHeading at offset 0x90 and sets the bool at offset 0xa0 to true.
 // @fnv 0x006e2bb0
-void FUN_006e2bb0_shell::SetInitialPathHeading(float afInitialPathHeading)
+void SetInitialPathHeading_Class::SetInitialPathHeading(float afInitialPathHeading)
 {
     *(float*)((char*)this + 0x90) = afInitialPathHeading;
     *(bool*)((char*)this + 0xa0) = true;
 }
 
-struct FUN_006e3a80
+struct BSSimpleArray_PathingAvoidNode_1024_View
 {
     virtual void va();
     char pad[12];
-    FUN_006e3a80();
-    ~FUN_006e3a80();
+    BSSimpleArray_PathingAvoidNode_1024_View();
+    ~BSSimpleArray_PathingAvoidNode_1024_View();
 };
-struct FUN_006e3960 : public FUN_006e3a80, public NiRefObject
+struct ConstructAvoidNodeArray_Class : public BSSimpleArray_PathingAvoidNode_1024_View, public NiRefObject
 {
-    FUN_006e3960();
-    ~FUN_006e3960();
+    ConstructAvoidNodeArray_Class();
+    ~ConstructAvoidNodeArray_Class();
 };
 // @fnv 0x006e3960
+// src: GUESS 0x006e3960 (confidence: low)
 // pdb: BSSimpleArray<PathingAvoidNode,1024>::_MoveItems | PathingRequest.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSSimpleArrayRefCounted<PathingAvoidNode,1024>::BSSimpleArrayRefCounted<PathingAvoidNode,1024>
 // pdb params: apDestAddr, apSrcAddr, aiCount
 // pdb locals: i
-FUN_006e3960::FUN_006e3960()
+ConstructAvoidNodeArray_Class::ConstructAvoidNodeArray_Class()
 {}
 
-struct FUN_006e3ab0
+struct BSSimpleArray_PathingAvoidNode_1024_Class
 {
     virtual void va();
     char pad[12];
-    ~FUN_006e3ab0();
+    ~BSSimpleArray_PathingAvoidNode_1024_Class();
 };
-struct FUN_00496910
+struct Animation_ResetVtableAndFinishScriptRunLock_Class
 {
     virtual void vb();
-    ~FUN_00496910();
+    ~Animation_ResetVtableAndFinishScriptRunLock_Class();
 };
-struct GlobalObject_00869f00
+struct ConstructNavMeshArray_GlobalObject
 {
     void Clear(bool);
 };
-struct FUN_006e39d0 : public FUN_006e3ab0, public FUN_00496910
+struct BSSimpleArrayRefCounted_PathingAvoidNode_1024_View : public BSSimpleArray_PathingAvoidNode_1024_Class, public Animation_ResetVtableAndFinishScriptRunLock_Class
 {
-    ~FUN_006e39d0();
+    ~BSSimpleArrayRefCounted_PathingAvoidNode_1024_View();
 };
 // Destructor that calls Clear(true) on the object at this address.
 // @fnv 0x006e39d0
+// src: XBOX_DEBUG_PDB 0x006e39d0
 // pdb: BSSimpleArrayRefCounted<PathingAvoidNode,1024>::~BSSimpleArrayRefCounted<PathingAvoidNode,1024> | PathingRequest.obj | debug, call graph, medium
-FUN_006e39d0::~FUN_006e39d0()
+BSSimpleArrayRefCounted_PathingAvoidNode_1024_View::~BSSimpleArrayRefCounted_PathingAvoidNode_1024_View()
 {
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    ((ConstructNavMeshArray_GlobalObject*)this)->Clear(true);
 }
 
 struct EBase
@@ -359,18 +369,19 @@ struct PathingRequestMember94
     unsigned char data[4];
     ~PathingRequestMember94();
 };
-class FUN_006e2620 : public EBase
+class PathingRequest_View : public EBase
 {
   public:
     PathingLocation m0c;
     PathingLocation m34;
     unsigned char pad5c[0x38];
     PathingRequestMember94 m94;
-    ~FUN_006e2620();
+    ~PathingRequest_View();
 };
 // @fnv 0x006e2620
+// src: XBOX_RETAIL_PDB 0x006e2620
 // pdb: PathingRequest::~PathingRequest | PathingRequest.obj | retail, call graph, high
-FUN_006e2620::~FUN_006e2620()
+PathingRequest_View::~PathingRequest_View()
 {}
 
 struct BSSimpleArray_PathingAvoidNode_1024
@@ -380,6 +391,7 @@ struct BSSimpleArray_PathingAvoidNode_1024
 
 // Allocates a buffer of aiSizeInItem elements of 0x24 bytes each and returns the pointer.
 // @fnv 0x006e3c10
+// src: XBOX_DEBUG_PDB 0x006e3c10
 // pdb: BSSimpleArray<PathingAvoidNode,1024>::_Allocate | PathingRequest.obj | debug, vtable slot, medium
 // pdb params: aiSizeInItem
 // pdb locals: pnewBuffer
@@ -391,39 +403,40 @@ PathingAvoidNode* BSSimpleArray_PathingAvoidNode_1024::AllocateBuffer(unsigned i
 
 extern "C" void* __cdecl Reallocate(void*, unsigned int);
 
-struct FUN_006e3c40_shell
+struct Reallocate_Class
 {
-    void* __thiscall Reallocate_Thunk_006e3c40(void* apBuffer, unsigned int aiNewSizeInItem);
+    void* __thiscall BSSimpleArray_PathingAvoidNode_1024_Reallocate(void* apBuffer, unsigned int aiNewSizeInItem);
 };
 
 // @fnv 0x006e3c40
-// src: GUESS 0x006e3c40 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x006e3c40
 // pdb: BSSimpleArray<PathingAvoidNode,1024>::_Reallocate | PathingRequest.obj | debug, vtable slot, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* __thiscall FUN_006e3c40_shell::Reallocate_Thunk_006e3c40(void* apBuffer, unsigned int aiNewSizeInItem)
+void* __thiscall Reallocate_Class::BSSimpleArray_PathingAvoidNode_1024_Reallocate(void* apBuffer, unsigned int aiNewSizeInItem)
 {
     return Reallocate(apBuffer, aiNewSizeInItem * 0x24);
 }
 
-struct FUN_006dad70_shell : public PathingRequest
+struct PathingRequestCover_View : public PathingRequest
 {
     void DestroyPathingRequest();
 };
 
 // @fnv 0x006dad70
+// src: XBOX_DEBUG_PDB 0x006dad70
 // pdb: PathingRequestCover::~PathingRequestCover | Pathfind.obj | debug, call graph, medium
-void __thiscall FUN_006dad70_shell::DestroyPathingRequest()
+void __thiscall PathingRequestCover_View::DestroyPathingRequest()
 {
     PathingRequest::~PathingRequest();
 }
 
-struct FUN_006e2b90
+struct SetFlag_Class
 {
     void SetFlag(unsigned char value);
 };
 
 // @fnv 0x006e2b90
-void FUN_006e2b90::SetFlag(unsigned char value)
+void SetFlag_Class::SetFlag(unsigned char value)
 {
     ((unsigned char*)this)[0x9e] = value;
 }
@@ -436,23 +449,23 @@ struct PathingrequestOffset08View
     unsigned int GetFlags();
 };
 
-struct FUN_006dc890_Class
+struct PathingAvoidNode_View
 {
     void PathingAvoidNode_SaveGame(BGSSaveFormBuffer*);
 };
 
-struct FUN_006e3230_shell
+struct SaveGame_Class
 {
     void PathingRequest_SaveGame(BGSSaveFormBuffer*);
 };
 
 // Serializes this object's fields and two embedded pathing locations into the save buffer, then saves each avoid node referenced at offset 0x94.
 // @fnv 0x006e3230
-// src: XBOX_PDB 0x006e3230
+// src: XBOX_RETAIL_PDB 0x006e3230
 // pdb: PathingRequest::SaveGame | PathingRequest.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 // pdb locals: isaveGameCount, i, avoidNode
-void FUN_006e3230_shell::PathingRequest_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+void SaveGame_Class::PathingRequest_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     unsigned int i;
     unsigned int isaveGameCount;
@@ -499,22 +512,22 @@ void FUN_006e3230_shell::PathingRequest_SaveGame(BGSSaveFormBuffer* apSaveGameBu
         avoidNode = reinterpret_cast<PathingAvoidPointerView*>(reinterpret_cast<char*>(this) + 0x94)
                         ->Get()
                         ->BSSimpleArray_PathingAvoidNode_1024_GetAt(isaveGameCount);
-        reinterpret_cast<FUN_006dc890_Class*>(avoidNode)->PathingAvoidNode_SaveGame(apSaveGameBuffer);
+        reinterpret_cast<PathingAvoidNode_View*>(avoidNode)->PathingAvoidNode_SaveGame(apSaveGameBuffer);
     }
 }
 
-struct Base_006e26a0
+struct PathingRequest_Base
 {
     virtual void v00();
     int unk04;
     int unk08;
 
-    Base_006e26a0();
-    ~Base_006e26a0();
+    PathingRequest_Base();
+    ~PathingRequest_Base();
 };
 
 
-struct Member20_006e26a0
+struct PathingRequest_Member20
 {
     int unk00;
     int unk04;
@@ -525,10 +538,10 @@ struct Member20_006e26a0
     int unk18;
     int unk1C;
 
-    Member20_006e26a0();
+    PathingRequest_Member20();
 };
 
-struct Member18_006e26a0
+struct PathingRequest_Member18
 {
     int unk00;
     int unk04;
@@ -537,38 +550,39 @@ struct Member18_006e26a0
     int unk10;
     int unk14;
 
-    Member18_006e26a0();
+    PathingRequest_Member18();
 };
 
-struct Member4_006e26a0
+struct PathingRequest_Member4
 {
     int unk00;
 
-    Member4_006e26a0(int aValue);
-    ~Member4_006e26a0();
+    PathingRequest_Member4(int aValue);
+    ~PathingRequest_Member4();
 };
 
-struct Owner_006e26a0
+struct PathingRequest_Owner
 {
-    void Attach(struct FUN_006e26a0* apDest);
+    void Attach(struct PathingRequest_Class* apDest);
 };
 
-struct FUN_006e26a0 : Base_006e26a0
+struct PathingRequest_Class : PathingRequest_Base
 {
     PathingLocation m_0C;
     PathingLocation m_34;
-    Member20_006e26a0 m_5C;
-    Member18_006e26a0 m_7C;
-    Member4_006e26a0 m_94;
+    PathingRequest_Member20 m_5C;
+    PathingRequest_Member18 m_7C;
+    PathingRequest_Member4 m_94;
 
-    FUN_006e26a0(Owner_006e26a0* aRequest);
+    PathingRequest_Class(PathingRequest_Owner* aRequest);
     virtual void v00();
 };
 
 // Constructs the object with m_94 set to 0 and attaches it to the given owner.
 // @fnv 0x006e26a0
+// src: XBOX_RETAIL_PDB 0x006e26a0
 // pdb: PathingRequest::PathingRequest | PathingRequest.obj | retail, call graph (shared callers), high
-FUN_006e26a0::FUN_006e26a0(Owner_006e26a0* aRequest) : m_94(0)
+PathingRequest_Class::PathingRequest_Class(PathingRequest_Owner* aRequest) : m_94(0)
 {
     aRequest->Attach(this);
 }
@@ -588,6 +602,7 @@ struct PathingRequestDebugView : PathingRequest
 };
 // Formats the request's origin, destination and pathing parameters into text and prints each line through the debug output.
 // @fnv 0x006e2be0
+// src: XBOX_RETAIL_PDB 0x006e2be0
 // pdb: PathingRequest::PrintDebugText | PathingRequest.obj | retail, string-set bridge, high
 // pdb params: apDebugText
 // pdb locals: buffer

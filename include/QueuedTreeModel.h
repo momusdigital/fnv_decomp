@@ -30,9 +30,9 @@ public:
     bool QueuedKF_GetDescription(char* apDescription, unsigned int aiBufferSize);
     bool QueuedModel_GetDescription(char* apDescription, unsigned int aiBufferSize);
     void QueueTreeModelLoad();
-    void Run_0043da00();
-    void SetVtableAndProcessState_0043d8f0();
-    void* FUN_0043d8c0(unsigned int flags);
+    void QueuedTreeModel_Run();
+    void QueuedTreeModel_Destruct();
+    void* ScalarDeletingDestructor_0043d8c0(unsigned int flags);
 
     unsigned char padding[0x48 - sizeof(QueuedModel)];
     TESObjectREFR* pRef;

@@ -1,3 +1,3 @@
 #pragma once
-extern bool DAT_011dfa18;
+extern bool g_bMainRendering;
 void __cdecl RenderSemaphore_Lock();

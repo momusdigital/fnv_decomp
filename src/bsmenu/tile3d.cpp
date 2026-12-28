@@ -69,6 +69,7 @@ template <class T> struct Tile3DArrayAccess : NiTObjectArray<T>
 
 // Handles field value 0xFC4 by clearing the string, then returns null.
 // @fnv 0x00a20c50
+// src: XBOX_RETAIL_PDB 0x00a20c50
 // pdb: Tile3D::PostParse | Tile3D.obj | retail, vtable slot, high
 // pdb params: aiTrait, afValue, axString
 Tile* Tile3D::SetTraitValue(int aiTrait, float afValue, const char* axString)
@@ -79,13 +80,13 @@ Tile* Tile3D::SetTraitValue(int aiTrait, float afValue, const char* axString)
     return 0;
 }
 
-int* __fastcall _ref_006815c0(void* p);
-void* __fastcall _ref_00726070(void* p);
-void(__thiscall* const pFUN_0078bb60)(void*, int) = 0;
-struct DummyClass_0078a9f0;
-void __fastcall UpdatePlayerTileSettings(DummyClass_0078a9f0* pLoadScreen);
+int* __fastcall GetItem_ref_006815c0(void* p);
+void* __fastcall BSstrcat_00726070_2(void* p);
+void(__thiscall* const LoadingMenu_UpdatePlayerTileSettings)(void*, int) = 0;
+struct LoadingMenu_AdvanceScreen_DummyClass;
+void __fastcall UpdatePlayerTileSettings(LoadingMenu_AdvanceScreen_DummyClass* pLoadScreen);
 
-typedef void(__thiscall* FUN_0078bb60_t)(void*, int);
+typedef void(__thiscall* UpdatePlayerTileSettings_t)(void*, int);
 
 // @fnv 0x0078a9f0
 // src: COMMUNITY 0x0078a9f0
@@ -93,15 +94,15 @@ typedef void(__thiscall* FUN_0078bb60_t)(void*, int);
 // pdb note: debug build links it to LoadingMenu::AdvanceScreen
 void __fastcall LoadingMenu_AdvanceScreen(char* pThis)
 {
-    *(int*)(pThis + 0x1dc) = *_ref_006815c0(*(void**)(pThis + 0x1d8));
-    *(void**)(pThis + 0x1d8) = _ref_00726070(*(void**)(pThis + 0x1d8));
+    *(int*)(pThis + 0x1dc) = *GetItem_ref_006815c0(*(void**)(pThis + 0x1d8));
+    *(void**)(pThis + 0x1d8) = BSstrcat_00726070_2(*(void**)(pThis + 0x1d8));
     if (*(void**)(pThis + 0x1d8) == 0)
     {
         *(void**)(pThis + 0x1d8) = pThis + 0x1d0;
     }
     if (*(void**)(pThis + 0x1d8) != 0)
     {
-        int item = *_ref_006815c0(*(void**)(pThis + 0x1d8));
+        int item = *GetItem_ref_006815c0(*(void**)(pThis + 0x1d8));
         if (item != 0)
         {
             ((void(__thiscall*)(void*, int))UpdatePlayerTileSettings)(pThis, *(int*)(pThis + 0x1dc));
@@ -109,17 +110,18 @@ void __fastcall LoadingMenu_AdvanceScreen(char* pThis)
     }
 }
 
-extern GameTimerRecord DAT_011f3560;
+extern GameTimerRecord g_kTileGameTimer;
 __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
-struct FUN_00a20720_shell : public Tile3D
+struct Init_Class : public Tile3D
 {
     void InitTile(Tile* apParent, const char* apName, Tile* apReplacedTile);
 };
 // @fnv 0x00a20720
+// src: XBOX_RETAIL_PDB 0x00a20720
 // pdb: Tile3D::Init | Tile3D.obj | retail, vtable slot, high
 // pdb params: apParent, apName, apReplacedTile
-void FUN_00a20720_shell::InitTile(Tile* apParent, const char* apName, Tile* apReplacedTile)
+void Init_Class::InitTile(Tile* apParent, const char* apName, Tile* apReplacedTile)
 {
     Tile::Init(apParent, apName, apReplacedTile);
     this->Set(0xff5, 255.0f, true);
@@ -129,27 +131,27 @@ void FUN_00a20720_shell::InitTile(Tile* apParent, const char* apName, Tile* apRe
     this->Set(0xfa9, 255.0f, true);
     this->Set(0xfa3, 1.0f, true);
     this->SetTileType(3);
-    DAT_011f3560.Enable();
-    DAT_011f3560.Update(GetTickCount());
+    g_kTileGameTimer.Enable();
+    g_kTileGameTimer.Update(GetTickCount());
 }
 
 struct NiTimeController;
 struct NiRTTI;
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI controllerType_011f36ac;
 
-struct FUN_00a20c80_shell : public Tile3D
+struct FindManagerNode_Class : public Tile3D
 {
     bool Tile3D_FindManagerNode(NiAVObject* apNode);
 };
-// Looks up a NiTimeController of type DAT_011f36ac on obj; if found, stores it at this+0x38 and returns true, otherwise returns false.
+// Looks up a NiTimeController of type controllerType_011f36ac on obj; if found, stores it at this+0x38 and returns true, otherwise returns false.
 // @fnv 0x00a20c80
 // src: XBOX_RETAIL_PDB 0x00a20c80
 // pdb: Tile3D::FindManagerNode | Tile3D.obj | retail, call graph, high
 // pdb params: apNode
 // pdb locals: pcont
-bool FUN_00a20c80_shell::Tile3D_FindManagerNode(NiAVObject* apNode)
+bool FindManagerNode_Class::Tile3D_FindManagerNode(NiAVObject* apNode)
 {
-    NiTimeController* ctrl = apNode->GetController(&DAT_011f36ac);
+    NiTimeController* ctrl = apNode->GetController(&controllerType_011f36ac);
     if (ctrl)
     {
         *(NiTimeController**)((char*)this + 0x38) = ctrl;
@@ -163,16 +165,17 @@ struct PropHelper
     void* GetProperty(unsigned int);
 };
 
-struct FUN_00a21570_shell : public Tile3D
+struct SetAlphaAndColor_Class : public Tile3D
 {
     void ApplyAlphaToChildren(NiNode* apNode, float afAlpha, const NiColorA* aColor);
 };
 
 // @fnv 0x00a21570
+// src: XBOX_RETAIL_PDB 0x00a21570
 // pdb: Tile3D::SetAlphaAndColor | Tile3D.obj | retail, vtable slot, high
 // pdb params: apNode, afAlpha, aColor
 // pdb locals: ui, pchild, pgeom, ptsp, pprop
-void FUN_00a21570_shell::ApplyAlphaToChildren(NiNode* apNode, float afAlpha, const NiColorA* aColor)
+void SetAlphaAndColor_Class::ApplyAlphaToChildren(NiNode* apNode, float afAlpha, const NiColorA* aColor)
 {
     if (!apNode)
         return;
@@ -210,10 +213,10 @@ void FUN_00a21570_shell::ApplyAlphaToChildren(NiNode* apNode, float afAlpha, con
     }
 }
 
-void __fastcall FUN_004afc80(void*);
+void __fastcall Begin_004afc80(void*);
 void __fastcall TrimTrailingNullPointers(void*);
 
-struct FUN_00a20ba0_X
+struct Tile3D_X
 {
     void Tile3D_RemoveProperties(char* pTarget);
 };
@@ -222,14 +225,14 @@ struct FUN_00a20ba0_X
 // pdb: Tile3D::RemoveProperties | Tile3D.obj | retail, call graph, high
 // pdb params: pTarget
 // pdb locals: a, pobj, pn
-void FUN_00a20ba0_X::Tile3D_RemoveProperties(char* pTarget)
+void Tile3D_X::Tile3D_RemoveProperties(char* pTarget)
 {
     unsigned int a;
     void* pobj;
     char* val;
     int unused[5];
     ((NiAVObject*)pTarget)->RemoveProperty(2);
-    FUN_004afc80(pTarget + 0x9c);
+    Begin_004afc80(pTarget + 0x9c);
     TrimTrailingNullPointers(pTarget + 0x9c);
     for (a = 0; a < *(unsigned short*)(pTarget + 0xa8); a++)
     {
@@ -300,12 +303,12 @@ inline bool DummyPointerMap::GetAt(unsigned int key, unsigned int& val)
     return false;
 }
 
-struct Dummy_00a20ed0
+struct Tile3D_Dummy
 {
     void Tile3D_UpdateSequence(float, int);
 };
 
-struct FUN_00a20cc0_t : public Tile3D
+struct Tile3D_View : public Tile3D
 {
     NiNode* GetNode()
     {
@@ -319,11 +322,11 @@ struct FUN_00a20cc0_t : public Tile3D
 };
 // Looks up a controller sequence by name and activates it, deactivating the current sequence first, then sets a manager flag and stores the new sequence.
 // @fnv 0x00a20cc0
-// src: COMMUNITY 0x00a20cc0
+// src: XBOX_RETAIL_PDB 0x00a20cc0
 // pdb: Tile3D::PlaySequence | Tile3D.obj | retail, upstream name already matches, high
 // pdb params: apSequenceName
 // pdb locals: pseq, bretVal
-bool FUN_00a20cc0_t::Tile3D_PlaySequence(const char* apSequenceName)
+bool Tile3D_View::Tile3D_PlaySequence(const char* apSequenceName)
 {
     if (!GetNode() || !pAniManager || !apSequenceName)
         return false;
@@ -334,7 +337,7 @@ bool FUN_00a20cc0_t::Tile3D_PlaySequence(const char* apSequenceName)
         if (pCurrentSequence)
         {
             if (((NiControllerSequence*)pCurrentSequence)->GetState() == 1)
-                ((Dummy_00a20ed0*)this)->Tile3D_UpdateSequence(1.0f, 1);
+                ((Tile3D_Dummy*)this)->Tile3D_UpdateSequence(1.0f, 1);
             ((NiControllerManager*)pAniManager)->StopSequence((NiControllerSequence*)pCurrentSequence);
         }
         if (!bActivated)
@@ -363,7 +366,7 @@ template <class T> inline BSStringT<T>::~BSStringT()
 void __cdecl Interface_ReleaseModelFile(unsigned int apFilename);
 void __fastcall Tile_Release(void* pThis);
 
-struct FUN_00a20650_pad
+struct Tile3D_pad
 {
     unsigned int f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24, f28, f2c, f30, f34, f38;
 };
@@ -374,10 +377,11 @@ __forceinline bool Tile3D::TestFlag(unsigned int mask) const
 }
 
 // @fnv 0x00a20650
+// src: XBOX_RETAIL_PDB 0x00a20650
 // pdb: Tile3D::~Tile3D | Tile3D.obj | retail, upstream name already matches, high
 Tile3D::~Tile3D()
 {
-    FUN_00a20650_pad unkPad;
+    Tile3D_pad unkPad;
     unsigned int unkX;
     unsigned int uiName;
     if (TestFlag(0x20000))
@@ -499,6 +503,7 @@ struct Tile3DCalc
 };
 
 // @fnv 0x00a20800
+// src: XBOX_RETAIL_PDB 0x00a20800
 // pdb: Tile3D::MakeNode | Tile3D.obj | retail, vtable slot, high
 // pdb locals: pparent
 NiNode* Tile3DCalc::CreateTileNode()
@@ -568,13 +573,13 @@ inline float GetSequenceDuration(const NiControllerSequence* sequence)
     return sequence->m_fLastKeyTime;
 }
 
-extern float DAT_011f356c;
+extern float g_fTileDeltaTime;
 inline float DeltaTime()
 {
-    float delta = DAT_011f356c;
+    float delta = g_fTileDeltaTime;
     return delta;
 }
-extern float DAT_01095728;
+extern float kFloat_3p40282e38_01095728;
 __declspec(dllimport) unsigned long __stdcall GetTickCount();
 // Exe 0x00a20ed0: unit-local Tile3dInterfaceView view used by this matched implementation.
 struct Tile3dInterfaceView
@@ -638,7 +643,7 @@ bool AnimTile::Tile3D_UpdateSequence(float afValue, bool abIsPercentage)
         GetNode()->SetBit(true, 1);
     if (!sequence)
         return false;
-    if (GetSequenceTime(sequence) == -DAT_01095728)
+    if (GetSequenceTime(sequence) == -kFloat_3p40282e38_01095728)
     {
         UpdateData update(0.0f);
         GetNode()->Update((NiUpdateData&)update);
@@ -651,7 +656,7 @@ bool AnimTile::Tile3D_UpdateSequence(float afValue, bool abIsPercentage)
         ptr = GetSequenceDuration(sequence);
         while (time3 > ptr)
             time3 -= ptr;
-        DAT_011f3560.Update(GetTickCount());
+        g_kTileGameTimer.Update(GetTickCount());
         UpdateData loopUpdate7(time3);
         GetNode()->Update((NiUpdateData&)loopUpdate7);
         if (Tile3dInterfaceView::PlayNifSounds((NiControllerSequence*)sequence))
@@ -678,7 +683,7 @@ bool AnimTile::Tile3D_UpdateSequence(float afValue, bool abIsPercentage)
 }
 
 class NiTexture;
-namespace fnv_00a21340 {
+namespace fnv_SetupShaderPropertiesRecurse {
 using ::NiMemObject;
 
 struct Geometry;
@@ -800,7 +805,7 @@ inline void* AllocateShader()
     return result;
 }
 
-struct FUN_00a21340_shell : Tile3D
+struct SetupShaderPropertiesRecurse_Class : Tile3D
 {
     void Tile3D_SetupShaderPropertiesRecurse(NiNode* apNode);
 };
@@ -810,7 +815,7 @@ struct FUN_00a21340_shell : Tile3D
 // pdb: Tile3D::SetupShaderPropertiesRecurse | Tile3D.obj | retail, call graph, high
 // pdb params: apNode
 // pdb locals: i, pnode, pgeom, pshaderprop, ptsp, pshader, ptileShader, pprop
-void FUN_00a21340_shell::Tile3D_SetupShaderPropertiesRecurse(NiNode* apNode)
+void SetupShaderPropertiesRecurse_Class::Tile3D_SetupShaderPropertiesRecurse(NiNode* apNode)
 {
     if (apNode)
     {
@@ -842,7 +847,7 @@ void FUN_00a21340_shell::Tile3D_SetupShaderPropertiesRecurse(NiNode* apNode)
         }
     }
 }
-}  // namespace fnv_00a21340
+}  // namespace fnv_SetupShaderPropertiesRecurse
 
 inline NiNode* NiAVObject::GetParent()
 {
@@ -858,40 +863,40 @@ inline void NiNode::SetAppCulled(bool val)
     SetBit(val, 1);
 }
 
-namespace fnv_00a20980 {
+namespace fnv_UpdateNIF {
 long FinishScriptRunLock(void* p);
 long InitScriptRunLock(void* p);
 }
 inline void NiAVObject::IncRefCount()
 {
-    fnv_00a20980::InitScriptRunLock(&m_uiRefCount);
+    fnv_UpdateNIF::InitScriptRunLock(&m_uiRefCount);
 }
 inline void NiAVObject::DecRefCount()
 {
-    if (!fnv_00a20980::FinishScriptRunLock(&m_uiRefCount))
+    if (!fnv_UpdateNIF::FinishScriptRunLock(&m_uiRefCount))
         DeleteThis();
 }
 inline void NiNode::IncRefCount()
 {
-    fnv_00a20980::InitScriptRunLock(&m_uiRefCount);
+    fnv_UpdateNIF::InitScriptRunLock(&m_uiRefCount);
 }
 inline void NiNode::DecRefCount()
 {
-    if (!fnv_00a20980::FinishScriptRunLock(&m_uiRefCount))
+    if (!fnv_UpdateNIF::FinishScriptRunLock(&m_uiRefCount))
         DeleteThis();
 }
 
-namespace fnv_00a20980 {
+namespace fnv_UpdateNIF {
 long FinishScriptRunLock(void* p);
 long InitScriptRunLock(void* p);
 
-const char* FUN_00707860();
+const char* GetInterfaceName();
 NiAVObject* Interface_LoadModelFile(const char* apFilename, bool* arbFromModelLoader);
 NiAVObject* Interface_CopyOrDeepCopyNode(NiAVObject* apNode);
 void Interface_SetNeedToUpdate(int abSet);
 void Interface_ClearTempModel();
 
-}  // namespace fnv_00a20980
+}  // namespace fnv_UpdateNIF
 
 // The approved Tile interface has no helper for the model ownership flag.
 inline void SetModelLoaded(Tile* tile, bool loaded)
@@ -911,14 +916,14 @@ template <> inline NiNode* NiPointer<NiNode>::operator->() const
 // pdb locals: bfromModelLoader, pfilename, pnif
 void Tile3D::UpdateNIF()
 {
-    using namespace fnv_00a20980;
+    using namespace fnv_UpdateNIF;
     const char* pszName = GetString(0xfcc);
     if (!pszName)
         return;
     if (strstr(pszName, "\\Data"))
         strFilename.PrintfString("%s", pszName);
     else
-        strFilename.PrintfString("%s\\%s", FUN_00707860(), pszName);
+        strFilename.PrintfString("%s\\%s", GetInterfaceName(), pszName);
     bool flag = false;
     NiAVObject* m_kModelObjectsItem = Interface_LoadModelFile(strFilename.String(), &flag);
     if (!m_kModelObjectsItem)

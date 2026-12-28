@@ -5,7 +5,7 @@
 #include "../../../../../../../../include/BSAudio.h"
 #include "../../../../../../../../include/hkBool.h"
 
-struct FUN_00e0a070
+struct hkpMoppDefaultSplitter_View
 {
     void* m_00;
     void* m_04;
@@ -20,9 +20,10 @@ struct FUN_00e0a070
 
 // Links node into one of two singly-linked lists on this, chosen by the byte at node+4, incrementing the matching count.
 // @fnv 0x00e0a070
+// src: XBOX_DEBUG_PDB 0x00e0a070
 // pdb: hkpMoppDefaultSplitter::releaseNode | hkpMoppDefaultSplitter.obj | debug, vtable slot, medium
 // pdb params: nodeToRelease
-void FUN_00e0a070::VisitNode(void* node)
+void hkpMoppDefaultSplitter_View::VisitNode(void* node)
 {
     if (node)
     {
@@ -41,9 +42,9 @@ void FUN_00e0a070::VisitNode(void* node)
     }
 }
 
-extern "C" void* DAT_010ea610;
+extern "C" void* hkpMoppDefaultSplitter_vtable;
 
-struct FUN_00e09ba0
+struct ConstructMoppDefaultSplitter_Class
 {
     void* m_00;
     unsigned short m_04;
@@ -55,15 +56,16 @@ struct FUN_00e09ba0
     int m_18;
     int m_1c;
 
-    FUN_00e09ba0();
+    ConstructMoppDefaultSplitter_Class();
 };
 
-// Initializes the object: sets m_06 to 1, points m_00 at DAT_010ea610, and zeroes m_10, m_14, m_18, m_1c, m_08 and m_0c.
+// Initializes the object: sets m_06 to 1, points m_00 at hkpMoppDefaultSplitter_vtable, and zeroes m_10, m_14, m_18, m_1c, m_08 and m_0c.
 // @fnv 0x00e09ba0
-FUN_00e09ba0::FUN_00e09ba0()
+// src: GUESS 0x00e09ba0 (confidence: high)
+ConstructMoppDefaultSplitter_Class::ConstructMoppDefaultSplitter_Class()
 {
     m_06 = 1;
-    m_00 = &DAT_010ea610;
+    m_00 = &hkpMoppDefaultSplitter_vtable;
     m_10 = 0;
     m_14 = 0;
     m_18 = 0;
@@ -72,22 +74,22 @@ FUN_00e09ba0::FUN_00e09ba0()
     m_0c = 0;
 }
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vtable;
 // @fnv 0x00e09bd0
-// src: GUESS 0x00e09bd0 (confidence: low)
-void __fastcall Hkpmoppdefaultsplitter_UpdateState_00e09bd0(void* p, int)
+// src: GUESS 0x00e09bd0 (confidence: medium)
+void __fastcall DestroySplitterBaseObject(void* p, int)
 {
-    *reinterpret_cast<void**>(p) = &DAT_0102e388;
+    *reinterpret_cast<void**>(p) = &hkBaseObject_vtable;
 }
 
-struct S_00e0a0a0
+struct hkpMoppDefaultSplitter_getFreeNodes_Class
 {
     int unk0, unk4, unk8, unkC, unk10, unk14, unk18, unk1C;
     int hkpMoppDefaultSplitter_getFreeNodes();
 };
 // @fnv 0x00e0a0a0
 // src: XBOX_PDB 0x00e0a0a0
-int S_00e0a0a0::hkpMoppDefaultSplitter_getFreeNodes()
+int hkpMoppDefaultSplitter_getFreeNodes_Class::hkpMoppDefaultSplitter_getFreeNodes()
 {
     return unk1C + unk14;
 }
@@ -159,7 +161,7 @@ class hkAxisHandlerE09F
     virtual void addRange(hkAxisE09F* pkAxis, int iAxis, int iMin, int iMax, int* piMinOut, int* piMaxOut) throw();
 };
 
-class FUN_00e09f80_class
+class AllocateNode_Class
 {
   public:
     int unk00;
@@ -185,7 +187,7 @@ class FUN_00e09f80_class
 // @fnv 0x00e09f80
 // pdb: hkpMoppDefaultSplitter::createTerminal | hkpMoppDefaultSplitter.obj | retail, object-file run extension, low
 // pdb params: parentNode, params
-hkNodeE09F* FUN_00e09f80_class::AllocateNode(int iOwner, hkRangeE09F* pkRange) throw()
+hkNodeE09F* AllocateNode_Class::AllocateNode(int iOwner, hkRangeE09F* pkRange) throw()
 {
     hkNodeE09F* pkNode = m_kFreeListEntries;
     m_kFreeListEntries = pkNode->m_next;
@@ -208,11 +210,11 @@ hkNodeE09F* FUN_00e09f80_class::AllocateNode(int iOwner, hkRangeE09F* pkRange) t
     return pkNode;
 }
 
-extern "C" double DAT_01011588;
-extern "C" double DAT_01021928;
-extern "C" double DAT_010ea600;
-extern "C" double DAT_010737c8;
-extern "C" float DAT_010ea608;
+extern "C" double kDouble_0p5_01011588;
+extern "C" double kDouble_3;
+extern "C" double kDouble_2p9;
+extern "C" double kDouble_1500;
+extern "C" float kFloat_3p40282e37;
 struct FNVRange
 {
     int begin, end;
@@ -231,7 +233,7 @@ struct FNVResponse
 // @fnv 0x00e0a750
 float FNVResponse::ComputeResponse(FNVRange* range)
 {
-    float displacement = range->value - static_cast<float>((range->upper + range->lower) * DAT_01011588);
+    float displacement = range->value - static_cast<float>((range->upper + range->lower) * kDouble_0p5_01011588);
     float factor;
     if (range->begin < range->end)
     {
@@ -241,7 +243,7 @@ float FNVResponse::ComputeResponse(FNVRange* range)
         if (dDenominator > 0.0)
             factor = float(1.0 / dDenominator);
         else
-            factor = DAT_010ea608;
+            factor = kFloat_3p40282e37;
     }
     else
     {
@@ -253,7 +255,7 @@ float FNVResponse::ComputeResponse(FNVRange* range)
     float fSquared = amount * amount;
     float fFourth = fSquared * fSquared;
     float fEighth = fFourth * fFourth;
-    float response = static_cast<float>(fSquared * DAT_010ea600 + fFourth * DAT_01021928 + fEighth * DAT_010737c8);
+    float response = static_cast<float>(fSquared * kDouble_2p9 + fFourth * kDouble_3 + fEighth * kDouble_1500);
     response *= magnitude;
     return response;
 }
@@ -284,6 +286,7 @@ template <typename T> inline void swapE0AB(T& kA, T& kB)
 
 // Sorts the range [iD, iH] of pArr in place by m_key using a Hoare-style quicksort with a middle pivot, recursing on the left part and looping on the right.
 // @fnv 0x00e0ab60
+// src: XBOX_RETAIL_PDB 0x00e0ab60
 // pdb: hkAlgorithm::quickSortRecursive<hkpMoppCompilerPrimitive,hkAlgorithm::less<hkpMoppCompilerPrimitive> > | hkpMoppDefaultSplitter.obj | retail, call graph, high
 // pdb params: pArr, d, h, cmpLess
 // pdb locals: str, zal
@@ -321,38 +324,38 @@ setRecursion:
     }
 }
 
-struct FUN_00e09bd0_Obj
+struct DestroySplitterBaseObject_Class
 {
-    void __thiscall Hkpmoppdefaultsplitter_UpdateState_00e09bd0();
+    void __thiscall DestroySplitterBaseObject();
 };
 
-struct FUN_00e0ac80_Alloc
+struct Construct_Alloc
 {
-    virtual void FUN_00e0ac80_0();
-    virtual void FUN_00e0ac80_1();
-    virtual void __thiscall FUN_00e0ac80_2(void* p, unsigned short size);
+    virtual void Construct_0();
+    virtual void Construct_1();
+    virtual void __thiscall Construct_2(void* p, unsigned short size);
 };
 
 BSAudio* __cdecl hkMemoryRouter_getInstance(void);
 
-struct FUN_00e0ac80_class
+struct Construct_Class
 {
     int unk00;
     unsigned short m_04;
 
-    FUN_00e0ac80_class* __thiscall Construct(int flags);
+    Construct_Class* __thiscall Construct(int flags);
 };
 
 // @fnv 0x00e0ac80
 // pdb: hkpMoppDefaultSplitter::`scalar deleting destructor' | hkpMoppDefaultSplitter.obj | debug, vtable slot, medium
-FUN_00e0ac80_class* FUN_00e0ac80_class::Construct(int flags)
+Construct_Class* Construct_Class::Construct(int flags)
 {
-    reinterpret_cast<FUN_00e09bd0_Obj*>(this)->Hkpmoppdefaultsplitter_UpdateState_00e09bd0();
+    reinterpret_cast<DestroySplitterBaseObject_Class*>(this)->DestroySplitterBaseObject();
 
     if (flags & 1)
     {
         BSAudio* audio = hkMemoryRouter_getInstance();
-        reinterpret_cast<FUN_00e0ac80_Alloc*>(audio->pListener)->FUN_00e0ac80_2(this, this->m_04);
+        reinterpret_cast<Construct_Alloc*>(audio->pListener)->Construct_2(this, this->m_04);
     }
 
     return this;
@@ -529,22 +532,22 @@ NodeE0A* NodePoolE0A::PopNode()
     return node;
 }
 
-// Exe 0x00e0a950 FUN_00e0a950: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e0a950 sortLeftAndRight: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
     unsigned __int64 m128_u64[2];
 } __m128, LocalM128;
 extern "C" LocalM128 _mm_xor_ps(LocalM128, LocalM128);
-extern LocalM128 DAT_010c44d0;
-extern double DAT_01011588;
+extern LocalM128 negateMask_010c44d0;
+extern double kDouble_0p5_01011588;
 
-struct FUN_00e0a950_E
+struct hkpMoppDefaultSplitter_E
 {
     int a, b, c, d, e;
 };
 
-struct FUN_00e0a950_Sink
+struct hkpMoppDefaultSplitter_Sink
 {
     virtual void v00();
     virtual void v04();
@@ -554,10 +557,10 @@ struct FUN_00e0a950_Sink
     virtual void v14();
     virtual void v18();
     virtual void v1c();
-    virtual void v20(FUN_00e0a950_E* e, const LocalM128* v, float f, int a2, void* p);
+    virtual void v20(hkpMoppDefaultSplitter_E* e, const LocalM128* v, float f, int a2, void* p);
 };
 
-struct FUN_00e0a950_Src
+struct hkpMoppDefaultSplitter_Src
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
@@ -567,23 +570,23 @@ struct FUN_00e0a950_Src
     float unk68;
 };
 
-struct Cls_00e0a950
+struct hkpMoppDefaultSplitter
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24;
-    FUN_00e0a950_Sink* unk28;
-    void hkpMoppDefaultSplitter_sortLeftAndRight(int switchPosition, FUN_00e0a950_Src* bestNode, int depth, int* maxSplits, int* numSplits, FUN_00e0a950_E** beginUnsorted, FUN_00e0a950_E** endUnsorted,
-                      FUN_00e0a950_E** beginRight, FUN_00e0a950_E** beginMiddle);
+    hkpMoppDefaultSplitter_Sink* unk28;
+    void hkpMoppDefaultSplitter_sortLeftAndRight(int switchPosition, hkpMoppDefaultSplitter_Src* bestNode, int depth, int* maxSplits, int* numSplits, hkpMoppDefaultSplitter_E** beginUnsorted, hkpMoppDefaultSplitter_E** endUnsorted,
+                      hkpMoppDefaultSplitter_E** beginRight, hkpMoppDefaultSplitter_E** beginMiddle);
 };
 
 // Switches on a0 (0-3) to adjust the pointers a3-a8 and swap or copy E records; case 3 calls unk28->v20 with a vector and its negation.
 // @fnv 0x00e0a950
-// src: XBOX_PDB 0x00e0a950
+// src: XBOX_RETAIL_PDB 0x00e0a950
 // pdb: hkpMoppDefaultSplitter::sortLeftAndRight | hkpMoppDefaultSplitter.obj | retail, upstream name already matches, high
 // pdb params: switchPosition, bestNode, depth, maxSplits, numSplits, beginUnsorted, endUnsorted, beginRight, beginMiddle
 // pdb locals: ef, negd, s
-void Cls_00e0a950::hkpMoppDefaultSplitter_sortLeftAndRight(int switchPosition, FUN_00e0a950_Src* bestNode, int depth, int* maxSplits, int* numSplits, FUN_00e0a950_E** beginUnsorted,
-                                FUN_00e0a950_E** endUnsorted, FUN_00e0a950_E** beginRight, FUN_00e0a950_E** beginMiddle)
+void hkpMoppDefaultSplitter::hkpMoppDefaultSplitter_sortLeftAndRight(int switchPosition, hkpMoppDefaultSplitter_Src* bestNode, int depth, int* maxSplits, int* numSplits, hkpMoppDefaultSplitter_E** beginUnsorted,
+                                hkpMoppDefaultSplitter_E** endUnsorted, hkpMoppDefaultSplitter_E** beginRight, hkpMoppDefaultSplitter_E** beginMiddle)
 {
     switch (switchPosition)
     {
@@ -593,10 +596,10 @@ void Cls_00e0a950::hkpMoppDefaultSplitter_sortLeftAndRight(int switchPosition, F
     case 2: {
         *beginRight -= 1;
         *endUnsorted -= 1;
-        FUN_00e0a950_E* p = *endUnsorted;
+        hkpMoppDefaultSplitter_E* p = *endUnsorted;
         if (*beginUnsorted != *beginRight)
         {
-            FUN_00e0a950_E t = *p;
+            hkpMoppDefaultSplitter_E t = *p;
             **beginRight = **beginUnsorted;
             **beginUnsorted = t;
         }
@@ -607,9 +610,9 @@ void Cls_00e0a950::hkpMoppDefaultSplitter_sortLeftAndRight(int switchPosition, F
         *numSplits += 1;
         *beginRight -= 1;
         const LocalM128* v = bestNode->unk60;
-        float f = (bestNode->unk68 + bestNode->unk64) * DAT_01011588;
+        float f = (bestNode->unk68 + bestNode->unk64) * kDouble_0p5_01011588;
         unk28->v20(*beginUnsorted, v, f, depth, *beginRight);
-        LocalM128 neg = _mm_xor_ps(*v, DAT_010c44d0);
+        LocalM128 neg = _mm_xor_ps(*v, negateMask_010c44d0);
         unk28->v20(*beginUnsorted, &neg, -f, depth, *beginUnsorted);
         *beginUnsorted += 1;
         break;
@@ -618,10 +621,10 @@ void Cls_00e0a950::hkpMoppDefaultSplitter_sortLeftAndRight(int switchPosition, F
         *beginRight -= 1;
         *beginMiddle -= 1;
         *endUnsorted -= 1;
-        FUN_00e0a950_E* p = *endUnsorted;
-        FUN_00e0a950_E* q = *beginUnsorted;
-        FUN_00e0a950_E t1 = *q;
-        FUN_00e0a950_E t2 = *p;
+        hkpMoppDefaultSplitter_E* p = *endUnsorted;
+        hkpMoppDefaultSplitter_E* q = *beginUnsorted;
+        hkpMoppDefaultSplitter_E t1 = *q;
+        hkpMoppDefaultSplitter_E t2 = *p;
         **beginRight = **beginMiddle;
         **beginMiddle = t1;
         if (*beginUnsorted != *endUnsorted)
@@ -792,7 +795,7 @@ class SplitBuilder
 
 // Recursively builds a split tree node by classifying and sorting items against candidate planes, then splitting the list into left and right children.
 // @fnv 0x00e0a270
-// src: HAVOK_LIB 0x00e0a270
+// src: XBOX_RETAIL_PDB 0x00e0a270
 // pdb: hkpMoppDefaultSplitter::split | hkpMoppDefaultSplitter.obj | retail, upstream name already matches, high
 // pdb params: parentNode, params, side, depth
 // pdb locals: rightParams, leftParams, assertBuf, ostr, extraCosts, resortedDirections, extents, absoluteMin, absoluteMax
@@ -1024,9 +1027,9 @@ class hkProcessorE0A5
                      hkBuffersE0A5* temp) throw();
 };
 
-// Configures the processor with input, output, settings and buffers, allocates a stack, runs FUN_00e0a270, and finalizes the output.
+// Configures the processor with input, output, settings and buffers, allocates a stack, runs split, and finalizes the output.
 // @fnv 0x00e0a550
-// src: HAVOK_LIB 0x00e0a550
+// src: XBOX_RETAIL_PDB 0x00e0a550
 // pdb: hkpMoppDefaultSplitter::buildTree | hkpMoppDefaultSplitter.obj | retail, upstream name already matches, high
 // pdb params: mediator, costFunction, assembler, in, temp
 // pdb locals: maxList, params
@@ -1095,10 +1098,10 @@ int hkProcessorE0A5::hkpMoppDefaultSplitter_buildTree(hkInputE0A5* mediator, int
 }
 
 #include <math.h>
-extern double const DAT_0101de30;
-extern double DAT_01034208;
+extern double const kDouble_0p75;
+extern double kDouble_6;
 
-struct FUN_00e0a6c0_Parameters
+struct hkpMoppCostFunction_costNumUnBalanced_Parameters
 {
     int m_00;
     int m_04;
@@ -1110,18 +1113,18 @@ struct FUN_00e0a6c0_Parameters
     int m_34;
 };
 
-struct FUN_00e0a6c0_Class
+struct hkpMoppCostFunction_costNumUnBalanced_Class
 {
     char m_00[0x10];
     float m_10;
 
-    float hkpMoppCostFunction_costNumUnBalanced(const FUN_00e0a6c0_Parameters* parameters);
+    float hkpMoppCostFunction_costNumUnBalanced(const hkpMoppCostFunction_costNumUnBalanced_Parameters* parameters);
 };
 
 // Scales |m_14 - m_34| by m_1c, adjusts it by m_00 < m_04 (returning 0 if negative), takes the 4th power and returns it times m_10.
 // @fnv 0x00e0a6c0
 // src: HAVOK_LIB 0x00e0a6c0
-float FUN_00e0a6c0_Class::hkpMoppCostFunction_costNumUnBalanced(const FUN_00e0a6c0_Parameters* parameters)
+float hkpMoppCostFunction_costNumUnBalanced_Class::hkpMoppCostFunction_costNumUnBalanced(const hkpMoppCostFunction_costNumUnBalanced_Parameters* parameters)
 {
     int difference = parameters->m_14 - parameters->m_34;
     double absoluteDifference = fabs(static_cast<double>(difference));
@@ -1129,8 +1132,8 @@ float FUN_00e0a6c0_Class::hkpMoppCostFunction_costNumUnBalanced(const FUN_00e0a6
 
     if (parameters->m_00 < parameters->m_04)
     {
-        value = static_cast<float>(static_cast<double>(value) - DAT_0101de30);
-        value = static_cast<float>(static_cast<double>(value) * DAT_01034208);
+        value = static_cast<float>(static_cast<double>(value) - kDouble_0p75);
+        value = static_cast<float>(static_cast<double>(value) * kDouble_6);
         if (value < 0.0f)
             return 0.0f;
     }
@@ -1143,7 +1146,7 @@ float FUN_00e0a6c0_Class::hkpMoppCostFunction_costNumUnBalanced(const FUN_00e0a6
     return value * m_10;
 }
 
-struct S00e098b0_Elem
+struct hkpMoppDefaultSplitter_Elem
 {
     int unk00;
     int unk04;
@@ -1152,13 +1155,13 @@ struct S00e098b0_Elem
     int unk10;
 };
 
-struct S00e098b0_Range
+struct hkpMoppDefaultSplitter_Range
 {
-    S00e098b0_Elem* data;
+    hkpMoppDefaultSplitter_Elem* data;
     int count;
 };
 
-struct S00e098b0_Handler
+struct hkpMoppDefaultSplitter_Handler
 {
     virtual void vf00();
     virtual void vf04();
@@ -1169,10 +1172,10 @@ struct S00e098b0_Handler
     virtual void vf18();
     virtual void vf1C();
     virtual void vf20();
-    virtual int addRange(S00e098b0_Elem* elem, unsigned int* output);
+    virtual int addRange(hkpMoppDefaultSplitter_Elem* elem, unsigned int* output);
 };
 
-struct S00e098b0_Owner
+struct hkpMoppDefaultSplitter_Owner
 {
     int unk00;
     int unk04;
@@ -1184,7 +1187,7 @@ struct S00e098b0_Owner
     int unk1C;
     int unk20;
     int unk24;
-    S00e098b0_Handler* handler;
+    hkpMoppDefaultSplitter_Handler* handler;
 };
 
 struct NodeBounds
@@ -1200,18 +1203,18 @@ struct NodeBounds
 struct MatchOwner
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24;
-    S00e098b0_Handler* handler;
-    void hkpMoppDefaultSplitter_calculateMaxMinId(S00e098b0_Range* params, NodeBounds* node);
+    hkpMoppDefaultSplitter_Handler* handler;
+    void hkpMoppDefaultSplitter_calculateMaxMinId(hkpMoppDefaultSplitter_Range* params, NodeBounds* node);
 };
 // Iterates a range of elements, calls handler->addRange on each, and accumulates min/max values and per-result bounds into the NodeBounds node.
 // @fnv 0x00e098b0
-// src: HAVOK_LIB 0x00e098b0
+// src: XBOX_RETAIL_PDB 0x00e098b0
 // pdb: hkpMoppDefaultSplitter::calculateMaxMinId | hkpMoppDefaultSplitter.obj | retail, upstream name already matches, high
 // pdb params: params, node
 // pdb locals: tempProperties
-void MatchOwner::hkpMoppDefaultSplitter_calculateMaxMinId(S00e098b0_Range* params, NodeBounds* node)
+void MatchOwner::hkpMoppDefaultSplitter_calculateMaxMinId(hkpMoppDefaultSplitter_Range* params, NodeBounds* node)
 {
-    S00e098b0_Elem* elem = params->data;
+    hkpMoppDefaultSplitter_Elem* elem = params->data;
     unsigned int minimum = elem->unk00;
     unsigned int maximum = elem->unk00;
     NodeBounds* dest = node;
@@ -1337,7 +1340,7 @@ class ThisE0AC
 
 // Picks the box axis with the largest extent (excluding one), sorts the p4..p5 range, then moves elements between the p0/p1 and p2/p3 ranges to rebalance them.
 // @fnv 0x00e0acb0
-// src: HAVOK_LIB 0x00e0acb0
+// src: XBOX_RETAIL_PDB 0x00e0acb0
 // pdb: hkpMoppDefaultSplitter::distributeMiddle | hkpMoppDefaultSplitter.obj | retail, upstream name already matches, high
 // pdb params: startLeft, endLeft, startRight, endRight, startMiddle, endMiddle, bestNode
 // pdb locals: extents, middle, sb
@@ -1428,9 +1431,9 @@ void ThisE0AC::hkpMoppDefaultSplitter_distributeMiddle(SortElemE0AB** startLeft,
     }
 }
 
-extern float DAT_01017d00;
-extern unsigned int DAT_010d51b0;
-extern unsigned int DAT_010ea5f8;
+extern float kFloat_0p001_01017d00;
+extern unsigned int kFloat_1e07;
+extern unsigned int kMoppSplitPenaltyScale;
 
 struct Item20
 {
@@ -1533,7 +1536,7 @@ static __forceinline int computeEnd(int flag, int half, int cursor, int listCoun
 }
 // For each item in span, scores candidates from the candidate list and updates out with the lowest cost found, then clears the list.
 // @fnv 0x00e09be0
-// src: HAVOK_LIB 0x00e09be0
+// src: XBOX_RETAIL_PDB 0x00e09be0
 // pdb: hkpMoppDefaultSplitter::findSplittingPlanePositions | hkpMoppDefaultSplitter.obj | retail, upstream name already matches, high
 // pdb params: node, plane, params, extents, treeDepth
 // pdb locals: planesInfo
@@ -1562,7 +1565,7 @@ void SeqOwner::hkpMoppDefaultSplitter_findSplittingPlanePositions(OutRec* node, 
     ctx.minId = uiFirstId;
     ctx.maxId = uiFirstId;
     float delta = extents[1] - extents[0];
-    if (DAT_01017d00 > delta)
+    if (kFloat_0p001_01017d00 > delta)
         ctx.inv = 1.0f;
     else
         ctx.inv = 1.0f / delta;
@@ -1604,7 +1607,7 @@ void SeqOwner::hkpMoppDefaultSplitter_findSplittingPlanePositions(OutRec* node, 
         int spanW = (int)(ctx.maxId - ctx.minId);
         ctx.f10 = ctx.obj->f10;
         if (spanW < 16)
-            ctx.penalty = scorer->f18 * *(double*)&DAT_010ea5f8;
+            ctx.penalty = scorer->f18 * *(double*)&kMoppSplitPenaltyScale;
         else
             ctx.penalty = 0.0f;
         indices.j = 0;
@@ -1613,7 +1616,7 @@ void SeqOwner::hkpMoppDefaultSplitter_findSplittingPlanePositions(OutRec* node, 
         float base = ctx.f10 + ctx.s750 + ctx.penalty;
         int listCount = pCandList->count;
         ctx.half = halfSrc >> 1;
-        float best = *(float*)&DAT_010d51b0;
+        float best = *(float*)&kFloat_1e07;
         Item20* cand = 0;
         if (listCount == 0)
         {
@@ -1693,7 +1696,7 @@ __declspec(noinline) float ScorerObj::hkpMoppCostFunction_costUnbalancedPlaneLef
         if (denom > 0.0f)
             inv = 1.0f / denom;
         else
-            inv = DAT_010ea608;
+            inv = kFloat_3p40282e37;
     }
     else
         inv = c->inv;
@@ -1703,7 +1706,7 @@ __declspec(noinline) float ScorerObj::hkpMoppCostFunction_costUnbalancedPlaneLef
     float square = scaled * scaled;
     float fourth = square * square;
     float eighth = fourth * fourth;
-    float poly = fourth * 3.0 + square * DAT_010ea600 + eighth * DAT_010737c8;
+    float poly = fourth * 3.0 + square * kDouble_2p9 + eighth * kDouble_1500;
     float result = poly * f14;
     return result;
 }
@@ -1795,7 +1798,7 @@ class QuadSplitter
 
 // Partitions elements in in into outA and outB by quadrant relative to center, updating capacities and totals.
 // @fnv 0x00e0a0b0
-// src: HAVOK_LIB 0x00e0a0b0
+// src: XBOX_RETAIL_PDB 0x00e0a0b0
 // pdb: hkpMoppDefaultSplitter::groupPrimitives | hkpMoppDefaultSplitter.obj | retail, upstream name already matches, high
 // pdb params: in, bestNode, depth, leftOut, rightOut
 // pdb locals: startLeft, endLeft, maxSplits, startRight, endMiddle, startMiddle, numSplits, endRight, start
@@ -1857,12 +1860,12 @@ void QuadSplitter::hkpMoppDefaultSplitter_groupPrimitives(QuadRange* in, QuadCen
     }
 }
 
-namespace fnv_00e0a850 {
-extern const double DAT_01011588;
-extern const double DAT_01021928;
-extern const double DAT_010ea600;
-extern const double DAT_010737c8;
-extern const float DAT_010ea608;
+namespace fnv_hkpMoppCostFunction_costUnbalancedPlaneLeft {
+extern const double kDouble_0p5_01011588;
+extern const double kDouble_3;
+extern const double kDouble_2p9;
+extern const double kDouble_1500;
+extern const float kFloat_3p40282e37;
 struct FnParams
 {
     int first, last;
@@ -1883,7 +1886,7 @@ struct FnvCurve
 // src: HAVOK_LIB 0x00e0a850
 float FnvCurve::hkpMoppCostFunction_costUnbalancedPlaneLeft(FnParams* apParams)
 {
-    float phase = apParams->displacement - (float)((apParams->upper + apParams->lower) * DAT_01011588);
+    float phase = apParams->displacement - (float)((apParams->upper + apParams->lower) * kDouble_0p5_01011588);
     float scale;
     if (apParams->first < apParams->last)
     {
@@ -1897,7 +1900,7 @@ float FnvCurve::hkpMoppCostFunction_costUnbalancedPlaneLeft(FnParams* apParams)
         if (width + selected > 0.0f)
             scale = 1.0f / (width + selected);
         else
-            scale = DAT_010ea608;
+            scale = kFloat_3p40282e37;
     }
     else
         scale = apParams->default_scale;
@@ -1907,7 +1910,7 @@ float FnvCurve::hkpMoppCostFunction_costUnbalancedPlaneLeft(FnParams* apParams)
     float x2 = x * x;
     float x4 = x2 * x2;
     float x8 = x4 * x4;
-    float poly = (x2 * DAT_010ea600 + x4 * DAT_01021928) + x8 * DAT_010737c8;
+    float poly = (x2 * kDouble_2p9 + x4 * kDouble_3) + x8 * kDouble_1500;
     return poly * coefficient;
 }
-}  // namespace fnv_00e0a850
+}  // namespace fnv_hkpMoppCostFunction_costUnbalancedPlaneLeft

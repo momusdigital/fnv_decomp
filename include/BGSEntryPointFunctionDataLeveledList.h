@@ -13,11 +13,11 @@ public:
 
     BGSEntryPointFunctionDataLeveledList();
 
-    BGSEntryPointFunctionDataLeveledList* Duplicate_005e69d0();
-    bool Compare_005e6a60(BGSEntryPointFunctionData* apCompare);
-    void Save_005e6ab0();
-    bool Load_005e6b00(TESFile_s* apFile);
-    void InitItem_005e6b70(TESForm* apOwner);
+    BGSEntryPointFunctionDataLeveledList* BGSEntryPointFunctionDataLeveledList_Duplicate();
+    bool BGSEntryPointFunctionDataLeveledList_Compare(BGSEntryPointFunctionData* apCompare);
+    void BGSEntryPointFunctionDataLeveledList_Save();
+    bool BGSEntryPointFunctionDataLeveledList_Load(TESFile_s* apFile);
+    void BGSEntryPointFunctionDataLeveledList_InitItem(TESForm* apOwner);
 
     bool vf03(BGSEntryPointFunctionData* apCompare);
 };

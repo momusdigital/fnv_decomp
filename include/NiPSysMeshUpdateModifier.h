@@ -35,9 +35,9 @@ public:
     void CopyMemberData(NiPSysMeshUpdateModifier* destination, CloningProcess& process);
     NiPSysMeshUpdateModifier& operator=(const NiPSysMeshUpdateModifier& other);
     void Init();
-    void ProcessClone_00c20f30(CloningProcess& process);
-    bool RegisterStreamables_00c20f80(NiStream& stream);
-    NiPSysMeshUpdateModifier* FUN_00c21890(CloningProcess& process);
+    void NiPSysMeshUpdateModifier_ProcessClone(CloningProcess& process);
+    bool NiPSysMeshUpdateModifier_RegisterStreamables(NiStream& stream);
+    NiPSysMeshUpdateModifier* MakeClone_00c21890(CloningProcess& process);
 
     NiTObjectArray<NiPointer<NiAVObject> > m_kSceneObjects; // 0x18
 };

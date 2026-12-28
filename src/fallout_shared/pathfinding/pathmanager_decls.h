@@ -39,12 +39,12 @@ template <class T> class NiTNewInterface;
 
 #include "../../../include/NiTArray.h"
 
-struct Struct_004b0680
+struct Build_Struct
 {
     int m_val;
     void* m_ptr;
-    Struct_004b0680(int val, void* ptr);
-    ~Struct_004b0680();
+    Build_Struct(int val, void* ptr);
+    ~Build_Struct();
 };
 
 
@@ -70,16 +70,16 @@ class PathManagerImpl
     bool PathManagerImpl_TaskTryLock();
     void PathManagerImpl_TaskUnlock();
     bool GetByteAtOffsetC34();
-    void DispatchPathingMessage(const Struct_004b0680& item);
+    void DispatchPathingMessage(const Build_Struct& item);
 };
 
 class INISettingCollection;
 
-extern SettingT<INISettingCollection> g_011d77cc;
+extern SettingT<INISettingCollection> bBackgroundPathing;
 
 struct DummyTimer
 {
-    void FUN_00483710();
+    void DoIdle_Class();
 };
 
 // pdb: class PathManager, size 0x8, 2 members
@@ -95,9 +95,9 @@ class PathManager
 
     static PathManager* GetRandomGenerator();
     PathManagerImpl* Modelloader_GetReferencedThis();
-    DummyTimer* FUN_00717e50();
+    DummyTimer* GetPosition_00717e50();
 };
 
-extern "C" char DAT_0103a1bc[];
-extern "C" char DAT_0106d624[];
-extern "C" char DAT_0106d560[];
+extern "C" char str_Pathing[];
+extern "C" char str_BuildPath[];
+extern "C" char str_DFallout3PlatformsCommonCodeFallout[];

@@ -38,18 +38,18 @@ struct S8d280_Mat
     }
 };
 
-class FUN_00c8d280_cls : public bhkRefObject
+class bhkRigidBody_View : public bhkRefObject
 {
   public:
     S8d280_Mat* bhkRigidBody_GetTransform(S8d280_Mat* arTrans);
 };
 
 // @fnv 0x00c8d280
-// src: XBOX_PDB 0x00c8d280
+// src: XBOX_DEBUG_PDB 0x00c8d280
 // pdb: bhkRigidBody::GetTransform | bhkRigidBody.obj | debug, upstream name already matches, high
 // pdb params: arTrans
 // pdb locals: pb
-S8d280_Mat* FUN_00c8d280_cls::bhkRigidBody_GetTransform(S8d280_Mat* arTrans)
+S8d280_Mat* bhkRigidBody_View::bhkRigidBody_GetTransform(S8d280_Mat* arTrans)
 {
     if (this != 0)
     {
@@ -69,7 +69,7 @@ S8d280_Mat* FUN_00c8d280_cls::bhkRigidBody_GetTransform(S8d280_Mat* arTrans)
 
 // Preserves full 2026-10-24 prior contributor reconstruction; prior observed  /Od compiler mismatch.
 
-extern unsigned int DAT_0126fd98;
+extern unsigned int g_uiTlsIndex;
 struct ThreadState
 {
     unsigned int unk000;
@@ -408,7 +408,7 @@ extern void __cdecl ExtractPoint(PointFormat*, const FloatVector*);
 extern void __cdecl bhkRigidBody_AddMotionType(InspectorList*, int);
 extern int __cdecl FormatText(char*, unsigned int, const char*, ...);
 // @fnv 0x00c8f870
-// src: XBOX_PDB 0x00c8f870
+// src: XBOX_RETAIL_PDB 0x00c8f870
 // pdb: bhkRigidBody::GetViewerStrings | bhkRigidBody.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: plist, pnt, tempMemContext, rot, kinertiaMatrix, pstr, ci, kinertia, pac
@@ -417,7 +417,7 @@ void MaterialInspector::bhkRigidBody_GetViewerStrings(InspectorList* apStrings)
     MemoryContext context;
     BaseInspect(apStrings);
     {
-        void* entry = MakeHeading(DAT_012681c0.m_pcName);
+        void* entry = MakeHeading(g_kPSRTTI_RigidBody_012681c0.m_pcName);
         {
             unsigned int index = apStrings->length;
             if (index >= apStrings->capacity)
@@ -734,9 +734,9 @@ struct Q8f6e0_Arg
     Q8f6e0_Mem* mem;
 };
 extern int __cdecl BSsprintf(char* buf, int n, const char* fmt, ...);
-extern Q8f6e0_Report* DAT_01268360;
-extern const char str_010c6118[];
-extern const char str_010c60dc[];
+extern Q8f6e0_Report* s_instance_01268360;
+extern const char str_FileContainsAnOldHkpRigidBody[];
+extern const char str_DFallout3PlatformsCommonCodeBSHavok_010c60dc[];
 struct Q8f6e0_Obj
 {
     virtual void v00();
@@ -789,7 +789,7 @@ struct Q8f6e0_Obj
     int bhkSerializable_LoadCInfo(Q8f6e0_Arg* arStream);
 };
 // @fnv 0x00c8f6e0
-// src: XBOX_PDB 0x00c8f6e0
+// src: XBOX_RETAIL_PDB 0x00c8f6e0
 // pdb: bhkRigidBody::LoadCInfo | bhkRigidBody.obj | retail, string-set bridge, high
 // pdb params: arStream
 // pdb locals: isize, breport, bwarn, cinfo, uirigidBody551CinfoSize, bhkserializeTo, pfileName, fileMsg
@@ -815,8 +815,8 @@ int Q8f6e0_Obj::bhkRigidBody_LoadCInfo(Q8f6e0_Arg* arStream)
     if (warn || recovered)
     {
         char buf[0x100];
-        BSsprintf(buf, 0x100, str_010c6118, arStream->name);
-        DAT_01268360->log(!recovered, 0x234f2250, buf, str_010c60dc, 0x220);
+        BSsprintf(buf, 0x100, str_FileContainsAnOldHkpRigidBody, arStream->name);
+        s_instance_01268360->log(!recovered, 0x234f2250, buf, str_DFallout3PlatformsCommonCodeBSHavok_010c60dc, 0x220);
     }
     return r;
 }

@@ -13,39 +13,40 @@
 #include "../../../../../../include/hkArray.h"
 #include "../../../../../../include/hkMemoryRouter.h"
 
-struct FUN_00c91120
+struct ExecutePendingOperations_Class
 {
     void ExecutePendingOperations();
 };
-struct FUN_00c91140
+struct ExecutePendingOperationQueues_Class
 {
     void ExecutePendingOperationQueues();
 };
-struct FUN_00c97510
+struct removeActionImmediately_Class
 {
     void ProcessPointer(void*);
 };
-struct FUN_00cb3da0
+struct hkpWorldOperationUtil
 {
     static void hkpWorldOperationUtil_removeConstraintFromCriticalLockedIsland(void*, void*);
 };
 // @fnv 0x00dd0460
+// src: XBOX_RETAIL_PDB 0x00dd0460
 // pdb: hkpConstraintChainInstance::entityRemovedCallback | hkpConstraintChainInstance.obj | retail, vtable slot, high
 // pdb params: entity
 // pdb locals: assertBuf, ostr
 void hkpConstraintChainInstance::EntityRemovedCallback(void* entity)
 {
-    FUN_00c97510* w = *(FUN_00c97510**)((char*)entity + 8);
+    removeActionImmediately_Class* w = *(removeActionImmediately_Class**)((char*)entity + 8);
     ++*(int*)((char*)w + 0x94);
-    FUN_00c97510* w2 = (FUN_00c97510*)m_action;
+    removeActionImmediately_Class* w2 = (removeActionImmediately_Class*)m_action;
     w->ProcessPointer(w2);
-    FUN_00cb3da0::hkpWorldOperationUtil_removeConstraintFromCriticalLockedIsland(w, this);
+    hkpWorldOperationUtil::hkpWorldOperationUtil_removeConstraintFromCriticalLockedIsland(w, this);
     if (--*(int*)((char*)w + 0x94) == 0 && !*(char*)((char*)w + 0x9c))
     {
         if (*(int*)((char*)w + 0x8c))
-            ((FUN_00c91120*)w)->ExecutePendingOperations();
+            ((ExecutePendingOperations_Class*)w)->ExecutePendingOperations();
         if (*(int*)((char*)w + 0xa4) == 1 && *(int*)((char*)w + 0x90))
-            ((FUN_00c91140*)w)->ExecutePendingOperationQueues();
+            ((ExecutePendingOperationQueues_Class*)w)->ExecutePendingOperationQueues();
     }
 }
 
@@ -101,6 +102,7 @@ template <typename T, typename A> __forceinline hkArray<T, A>::~hkArray()
 }
 
 // @fnv 0x00dd05c0
+// src: XBOX_RETAIL_PDB 0x00dd05c0
 // pdb: hkpConstraintChainInstance::~hkpConstraintChainInstance | hkpConstraintChainInstance.obj | retail, upstream name already matches, high
 // pdb locals: assertBuf, ostr
 hkpConstraintChainInstance::~hkpConstraintChainInstance() throw()
@@ -136,13 +138,14 @@ inline hkpConstraintChainInstanceAction::hkpConstraintChainInstanceAction(
 {}
 
 // @fnv 0x00dd0530
+// src: XBOX_RETAIL_PDB 0x00dd0530
 // pdb: hkpConstraintChainInstance::hkpConstraintChainInstance | hkpConstraintChainInstance.obj | retail, call graph (shared callers), high
 // pdb params: f
 hkpConstraintChainInstance::hkpConstraintChainInstance(hkpConstraintChainData* data)
     : hkpConstraintInstance(1)
 {
     m_data = data;
-    data->FUN_00c90510();
+    data->hkReferencedObject_addReference();
     m_entities[0] = 0;
     m_entities[1] = 0;
     m_action = new hkpConstraintChainInstanceAction(this);

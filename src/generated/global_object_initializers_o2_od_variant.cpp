@@ -13,15 +13,16 @@
 #include "../../include/NiTPointerMap.h"
 
 void __cdecl _Deallocate(void*);
-struct FUN_00404950
+struct Setting_Class
 {
     int _4;
     char* _8;
-    virtual ~FUN_00404950();
+    virtual ~Setting_Class();
 };
 // @fnv 0x00404950
+// src: XBOX_DEBUG_PDB 0x00404950
 // pdb: Setting::~Setting | EffectItem.obj | debug, call graph (shared callers), medium
-FUN_00404950::~FUN_00404950()
+Setting_Class::~Setting_Class()
 {
     if (_8 && *_8 == 'S')
     {
@@ -31,17 +32,18 @@ FUN_00404950::~FUN_00404950()
 }
 
 class TESObjectREFR;
-struct FUN_00559df0
+struct NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_TESObjectREFR_TESObjectREFR_TESObjectREFR
 {
-    virtual ~FUN_00559df0();
+    virtual ~NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_TESObjectREFR_TESObjectREFR_TESObjectREFR();
 };
-struct FUN_00559d90 : FUN_00559df0
+struct DestroyReferenceMap_Class : NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_TESObjectREFR_TESObjectREFR_TESObjectREFR
 {
-    virtual ~FUN_00559d90();
+    virtual ~DestroyReferenceMap_Class();
 };
 // @fnv 0x00559d90
+// src: GUESS 0x00559d90 (confidence: medium)
 // pdb: NiTMap<TESObjectREFR *,TESObjectREFR *>::~NiTMap<TESObjectREFR *,TESObjectREFR *> | TESObjectCELL.obj | debug, object-file run extension, low
-FUN_00559d90::~FUN_00559d90()
+DestroyReferenceMap_Class::~DestroyReferenceMap_Class()
 {
     reinterpret_cast<NiTPointerMap<TESObjectREFR*, TESObjectREFR*>*>(this)->RemoveAll();
 }
@@ -56,48 +58,48 @@ BSSimpleArray<NavMesh*, 1024>::~BSSimpleArray()
     Clear(true);
 }
 
-struct FUN_00869a20_class
+struct NiTArray_TESObjectREFR_NiTNewInterface_TESObjectREFR
 {
-    void UpdateFields_00869a40();
+    void NiTArray_TESObjectREFR_NiTNewInterface_TESObjectREFR_Destruct();
     void NiTObjectArray_TESObjectREFR_Free();
 };
 
 // @fnv 0x00869a20
-// src: COMMUNITY 0x00869a20
+// src: XBOX_DEBUG_PDB 0x00869a20
 // pdb: NiTObjectArray<TESObjectREFR *>::~NiTObjectArray<TESObjectREFR *> | GarbageCollector.obj | debug, object-file gap fill, medium
-void FUN_00869a20_class::NiTObjectArray_TESObjectREFR_Free()
+void NiTArray_TESObjectREFR_NiTNewInterface_TESObjectREFR::NiTObjectArray_TESObjectREFR_Free()
 {
-    UpdateFields_00869a40();
+    NiTArray_TESObjectREFR_NiTNewInterface_TESObjectREFR_Destruct();
 }
 
-struct FUN_00869b70_Class
+struct NiTArray_BipedAnim_NiTNewInterface_BipedAnim
 {
     void __thiscall InitializeAndReleaseNext();
     void __thiscall NiTObjectArray_BipedAnim_Free();
 };
 
 // @fnv 0x00869b70
-// src: COMMUNITY 0x00869b70
+// src: XBOX_DEBUG_PDB 0x00869b70
 // pdb: NiTObjectArray<BipedAnim *>::~NiTObjectArray<BipedAnim *> | GarbageCollector.obj | debug, object-file gap fill, medium
-void __thiscall FUN_00869b70_Class::NiTObjectArray_BipedAnim_Free()
+void __thiscall NiTArray_BipedAnim_NiTNewInterface_BipedAnim::NiTObjectArray_BipedAnim_Free()
 {
     InitializeAndReleaseNext();
 }
 
-struct FUN_00869e10_class
+struct NiTArray_NiPointer_BSTempEffect_NiTNewInterface_NiPointer_BSTempEffect
 {
-    void __thiscall UpdateState_00869e30();
+    void __thiscall NiTArray_NiPointer_BSTempEffect_NiTNewInterface_NiPointer_BSTempEffect_Destruct();
     void __thiscall NiTObjectArray_NiPointer_BSTempEffect_Free();
 };
 // @fnv 0x00869e10
-// src: COMMUNITY 0x00869e10
+// src: XBOX_DEBUG_PDB 0x00869e10
 // pdb: NiTObjectArray<NiPointer<BSTempEffect> >::~NiTObjectArray<NiPointer<BSTempEffect> > | GarbageCollector.obj | debug, object-file gap fill, medium
-void __thiscall FUN_00869e10_class::NiTObjectArray_NiPointer_BSTempEffect_Free()
+void __thiscall NiTArray_NiPointer_BSTempEffect_NiTNewInterface_NiPointer_BSTempEffect::NiTObjectArray_NiPointer_BSTempEffect_Free()
 {
-    UpdateState_00869e30();
+    NiTArray_NiPointer_BSTempEffect_NiTNewInterface_NiPointer_BSTempEffect_Destruct();
 }
 
-extern int DAT_010a47b8;
+extern int BSTaskletManagerCallback_vtable;
 bool __cdecl BSTaskletManager_RegisterOnStartupCallback(void*);
 bool __cdecl BSTaskletManager_RegisterOnExitCallback(void*);
 // @fnv 0x00b00e40
@@ -106,7 +108,7 @@ bool __cdecl BSTaskletManager_RegisterOnExitCallback(void*);
 // pdb locals: bResult
 BSTaskletManagerCallback* BSTaskletManagerCallback::Initialize(int a)
 {
-    *(int**)this = &DAT_010a47b8;
+    *(int**)this = &BSTaskletManagerCallback_vtable;
     bool b;
     switch (a)
     {
@@ -130,37 +132,38 @@ BSSimpleArray<EffectItemData, 1024>::~BSSimpleArray()
     Clear(true);
 }
 
-struct FUN_00404a70_Target
+struct SettingT_GameSettingCollection_Target
 {
     virtual void v0();
     virtual void v1();
     virtual void v2(void* owner);
 };
 
-FUN_00404a70_Target* __cdecl FUN_00404a70();
+SettingT_GameSettingCollection_Target* __cdecl QCollection();
 
-struct FUN_00404a00_cls : FUN_00404950
+struct SettingT_GameSettingCollection : Setting_Class
 {
-    virtual ~FUN_00404a00_cls();
+    virtual ~SettingT_GameSettingCollection();
 };
 
 // @fnv 0x00404a00
+// src: XBOX_DEBUG_PDB 0x00404a00
 // pdb: SettingT<GameSettingCollection>::~SettingT<GameSettingCollection> | EffectItem.obj | debug, object-file gap fill, medium
-FUN_00404a00_cls::~FUN_00404a00_cls()
+SettingT_GameSettingCollection::~SettingT_GameSettingCollection()
 {
-    FUN_00404a70()->v2(this);
+    QCollection()->v2(this);
 }
 
-class FUN_0044f4f0_base
+class Setting_base
 {
   public:
     virtual void v0();
-    ~FUN_0044f4f0_base();
+    ~Setting_base();
 
     int m_i04;
 };
 
-class FUN_0044f4f0_obj
+class SettingT_INISettingCollection_View
 {
   public:
     virtual void v0();
@@ -168,39 +171,41 @@ class FUN_0044f4f0_obj
     virtual void v2(void* p);
 };
 
-FUN_0044f4f0_obj* __cdecl FUN_0044f560();
+SettingT_INISettingCollection_View* __cdecl GetCollection_Class();
 
-class FUN_0044f4f0 : public FUN_0044f4f0_base
+class SettingT_INISettingCollection : public Setting_base
 {
   public:
-    virtual ~FUN_0044f4f0();
+    virtual ~SettingT_INISettingCollection();
 };
 
 // @fnv 0x0044f4f0
+// src: XBOX_RETAIL_PDB 0x0044f4f0
 // pdb: SettingT<INISettingCollection>::~SettingT<INISettingCollection> | ModelLoader.obj | retail, call graph, high
-FUN_0044f4f0::~FUN_0044f4f0()
+SettingT_INISettingCollection::~SettingT_INISettingCollection()
 {
-    reinterpret_cast<FUN_0044f4f0_obj*>(FUN_0044f560())->v2(this);
+    reinterpret_cast<SettingT_INISettingCollection_View*>(GetCollection_Class())->v2(this);
 }
 
-struct FUN_0045d110;
+struct DestroyRendererSetting_Class;
 
-struct FUN_0045d180_Interface
+struct SettingT_INIPrefSettingCollection_Interface
 {
-    virtual ~FUN_0045d180_Interface();
+    virtual ~SettingT_INIPrefSettingCollection_Interface();
     virtual void unk04();
-    virtual void unk08(FUN_0045d110*);
+    virtual void unk08(DestroyRendererSetting_Class*);
 };
 
-FUN_0045d180_Interface* __cdecl SettingT_RendererSettingCollection_GetCollection();
+SettingT_INIPrefSettingCollection_Interface* __cdecl SettingT_RendererSettingCollection_GetCollection();
 
-struct FUN_0045d110 : FUN_00404950
+struct DestroyRendererSetting_Class : Setting_Class
 {
-    virtual ~FUN_0045d110();
+    virtual ~DestroyRendererSetting_Class();
 };
 
 // @fnv 0x0045d110
-FUN_0045d110::~FUN_0045d110()
+// src: GUESS 0x0045d110 (confidence: high)
+DestroyRendererSetting_Class::~DestroyRendererSetting_Class()
 {
     SettingT_RendererSettingCollection_GetCollection()->unk08(this);
 }
@@ -221,20 +226,22 @@ struct BaseDtorCls
     virtual ~BaseDtorCls();
 };
 
-struct FUN_00632f90 : BaseDtorCls
+struct SettingT_BlendSettingCollection : BaseDtorCls
 {
-    virtual ~FUN_00632f90();
+    virtual ~SettingT_BlendSettingCollection();
 };
 
 // @fnv 0x00632f90
+// src: XBOX_DEBUG_PDB 0x00632f90
 // pdb: SettingT<BlendSettingCollection>::~SettingT<BlendSettingCollection> | XBlendSettings.obj | debug, object-file gap fill, medium
-FUN_00632f90::~FUN_00632f90()
+SettingT_BlendSettingCollection::~SettingT_BlendSettingCollection()
 {
     GetSpawnedHelper()->unk08(this);
 }
 
 using ::SettingT;
 // @fnv 0x004de420
+// src: GUESS 0x004de420 (confidence: medium)
 // pdb: INIPrefSetting::`scalar deleting destructor' | Renderer.obj | retail, object-file run extension, low
 template <>
 SettingT<INIPrefSettingCollection>::~SettingT()
@@ -243,14 +250,14 @@ SettingT<INIPrefSettingCollection>::~SettingT()
 }
 
 #include <windows.h>
-struct FUN_0044fb00_Shim
+struct DestroyCriticalSection_Shim
 {
     void DeleteCriticalSection_Thunk();
 };
 
 // @fnv 0x0044fb00
 // src: GUESS 0x0044fb00 (confidence: high)
-void FUN_0044fb00_Shim::DeleteCriticalSection_Thunk()
+void DestroyCriticalSection_Shim::DeleteCriticalSection_Thunk()
 {
     DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(this));
 }

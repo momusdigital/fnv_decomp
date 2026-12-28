@@ -20,15 +20,16 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void SetVtableAndProcessState_00dfed30();
-    CpuObject* FUN_00dfedb0(unsigned int flags);
+    void DestroyVehicleDefaultTransmission();
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00dfed30, then if bit 0 of flags is set, invokes the allocator's Invoke on this with size, and returns this.
+// Calls DestroyVehicleDefaultTransmission, then if bit 0 of flags is set, invokes the allocator's Invoke on this with size, and returns this.
 // @fnv 0x00dfedb0
+// src: EXE 0x00dfedb0
 // pdb: hkpVehicleDefaultTransmission::`scalar deleting destructor' | hkpVehicleDefaultTransmissionClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dfedb0(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_00dfed30();
+    DestroyVehicleDefaultTransmission();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

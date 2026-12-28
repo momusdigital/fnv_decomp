@@ -14,7 +14,7 @@
 
 // Only the callback dispatcher below belongs to this variant. Unused copied
 // declarations from the parent unit, including its class stand-ins, were removed.
-struct FUN_00c98820_ArrayObject
+struct DisplayRay_ArrayObject
 {
     virtual void vf00();
     virtual void vf04();
@@ -28,28 +28,28 @@ struct FUN_00c98820_ArrayObject
     virtual void vf24(void* first, void* second, void* third, void* fourth, void* fifth);
 };
 
-struct FUN_00c98820_Class
+struct DisplayRay_Class
 {
     int m_00;
     int m_04;
-    FUN_00c98820_ArrayObject** m_08;
+    DisplayRay_ArrayObject** m_08;
     int m_0c;
 
-    void __thiscall ProcessEntries_00c98820(void* first, void* second, void* third, void* fourth, void* fifth);
+    void __thiscall DisplayRay(void* first, void* second, void* third, void* fourth, void* fifth);
 };
 
 // @fnv 0x00c98820
-// src: GUESS 0x00c98820 (confidence: low)
+// src: GUESS 0x00c98820 (confidence: medium)
 // pdb: hkDebugDisplay::displayRay | hkDebugDisplay.obj | retail, object-file run extension, low
 // pdb params: start, direction, color, id, tag
 // pdb locals: end
-void __thiscall FUN_00c98820_Class::ProcessEntries_00c98820(void* first, void* second, void* third, void* fourth, void* fifth)
+void __thiscall DisplayRay_Class::DisplayRay(void* first, void* second, void* third, void* fourth, void* fifth)
 {
     __m128 sum = _mm_add_ps(*(__m128*)second, *(__m128*)first);
 
     for (int index = 0; index < m_0c; ++index)
     {
-        FUN_00c98820_ArrayObject* object = m_08[index];
+        DisplayRay_ArrayObject* object = m_08[index];
         object->vf24(first, &sum, third, fourth, fifth);
     }
 }

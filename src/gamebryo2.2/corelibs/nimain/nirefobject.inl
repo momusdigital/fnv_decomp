@@ -3,6 +3,7 @@
 #include "nirefobject_types.h"
 
 // @fnv 0x004b0310
+// src: XBOX_RETAIL_PDB 0x004b0310
 // pdb: NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >::SetAt | BipedAnim.obj | retail, call graph, medium
 // pdb params: uiIndex, element
 template<>

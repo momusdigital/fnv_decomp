@@ -27,6 +27,7 @@ class TESModelListCopyTarget
 
 // Deletes every filename string in the list at offset 4, then calls ClearAndDeleteArray on the object at offset 12.
 // @fnv 0x00489b40
+// src: XBOX_RETAIL_PDB 0x00489b40
 // pdb: TESModelList::ClearDataComponent | TESModelList.obj | retail, vtable slot, high
 // pdb locals: pnifFilename
 void TESModelList::ClearComponent()
@@ -44,6 +45,7 @@ void TESModelList::ClearComponent()
 }
 
 // @fnv 0x00489ae0
+// src: XBOX_RETAIL_PDB 0x00489ae0
 // pdb: TESModelList::~TESModelList | TESModelList.obj | retail, upstream name already matches, high
 TESModelList::~TESModelList()
 {
@@ -51,6 +53,7 @@ TESModelList::~TESModelList()
 }
 
 // @fnv 0x005fa180
+// src: XBOX_RETAIL_PDB 0x005fa180
 // pdb: TESCreature::GetActorValue | TESCreature.obj | retail, vtable slot, high
 // pdb params: aiWhich
 // pdb locals: iresult
@@ -76,7 +79,7 @@ unsigned int TESModelList::BaseFormRecord(unsigned int type)
     return result;
 }
 
-struct FUN_00478690_shell
+struct BGSDestructibleObjectForm
 {
     void BGSDestructibleObjectForm_RemoveData();
 };
@@ -84,9 +87,9 @@ struct FUN_00478690_shell
 
 // Releases the object stored at offset 4 by calling its virtual method with 1, then sets that pointer to null.
 // @fnv 0x00478690
-// src: XBOX_PDB 0x00478690
+// src: XBOX_RETAIL_PDB 0x00478690
 // pdb: BGSDestructibleObjectForm::ClearDataComponent | BGSDestructibleObjectForm.obj | retail, vtable slot, high
-void FUN_00478690_shell::BGSDestructibleObjectForm_RemoveData()
+void BGSDestructibleObjectForm::BGSDestructibleObjectForm_RemoveData()
 {
     delete *(FileEntryListCollection**)((char*)this + 4);
     *(void**)((char*)this + 4) = 0;
@@ -94,11 +97,11 @@ void FUN_00478690_shell::BGSDestructibleObjectForm_RemoveData()
 
 class GameSettingCollection;
 template <class T> class SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting43;
+extern SettingT<GameSettingCollection> fCreatureCalcCombat;
 
 // Returns the byte at pThis+0x12d, adding the scaled level from the actor base data when it matches the PC level.
 // @fnv 0x005f8f70
-// src: COMMUNITY 0x005f8f70
+// src: XBOX_RETAIL_PDB 0x005f8f70
 // pdb: TESCreature::GetCombatSkill | TESCreature.obj | retail, upstream name already matches, high
 // pdb locals: cretval, slevel
 unsigned char __fastcall TESCreature_GetCombatSkill(char* pThis)
@@ -112,22 +115,22 @@ unsigned char __fastcall TESCreature_GetCombatSkill(char* pThis)
         ucLevel =
             ucLevel +
             static_cast<unsigned char>(
-                slevel * reinterpret_cast<SettingT_GameSettingCollection_&>(originalRuntimeFloatSetting43).Float()->f);
+                slevel * reinterpret_cast<SettingT_GameSettingCollection_&>(fCreatureCalcCombat).Float()->f);
     }
     return ucLevel;
 }
 
-struct FUN_005fa180_cls : public ActorValueOwner
+struct TESCreature_View : public ActorValueOwner
 {
     char pad[0xc - 4];
     int TESCreature_GetActorValueI(ActorValue::Index aiWhich);
 };
 // @fnv 0x005fa180
-// src: COMMUNITY 0x005fa180
+// src: XBOX_RETAIL_PDB 0x005fa180
 // pdb: TESCreature::GetActorValue | TESCreature.obj | retail, vtable slot, high
 // pdb params: aiWhich
 // pdb locals: iresult
-int FUN_005fa180_cls::TESCreature_GetActorValueI(ActorValue::Index aiWhich)
+int TESCreature_View::TESCreature_GetActorValueI(ActorValue::Index aiWhich)
 {
     int result = 0;
     if (ActorValue::GetFlag(aiWhich, 0x400))
@@ -151,6 +154,7 @@ int FUN_005fa180_cls::TESCreature_GetActorValueI(ActorValue::Index aiWhich)
 
 // Initializes the model list and its collection storage, then clears the component.
 // @fnv 0x00489a60
+// src: GUESS 0x00489a60 (confidence: medium)
 // pdb: TESModelList::AddNIFFile | TESModelList.obj | retail, object-file run extension, low
 // pdb note: debug build links it to TESModelList::TESModelList
 // pdb params: apFilename
@@ -164,6 +168,7 @@ TESModelList::TESModelList()
 
 unsigned int __cdecl BSStringLength(const char*);
 // @fnv 0x00489ce0
+// src: XBOX_RETAIL_PDB 0x00489ce0
 // pdb: TESModelList::LoadModelListChunk | TESModelList.obj | retail, object-file run extension, high
 // pdb params: apModelList, apFile
 // pdb locals: chunk, pcurrentFile, pmessage
@@ -181,7 +186,7 @@ void TESModelList::LoadStringChunk(TESModelList* apModelList, TESFile* apFile)
             apFile->GetChunkData(pChunkBuffer, 0);
             while (*pString)
             {
-                AddModel_00489fa0(pString);
+                AddNIFFile(pString);
                 pString += BSStringLength(pString) + 1;
             }
         }
@@ -196,6 +201,7 @@ void TESModelList::LoadStringChunk(TESModelList* apModelList, TESFile* apFile)
 
 // Deletes each element of the array at this+4, frees the array, nulls the pointer, and resets the count at this+0 to zero.
 // @fnv 0x0048a010
+// src: XBOX_RETAIL_PDB 0x0048a010
 // pdb: TESTextureListArray::ClearData | TESModelList.obj | retail, call graph (shared callers), high
 // pdb locals: i
 void FileEntryListCollection::ClearAndDeleteArray()
@@ -211,12 +217,13 @@ void FileEntryListCollection::ClearAndDeleteArray()
     iTextureListCount = 0;
 }
 
-struct FUN_0048a2c0_shell
+struct TESTextureListArray
 {
     void TESTextureListArray_Copy(PathingLocation*);
 };
-// Casts component to TESModelList, copies each filename via FUN_00489fa0, then copies the origin pathing location.
+// Casts component to TESModelList, copies each filename via AddNIFFile, then copies the origin pathing location.
 // @fnv 0x00489db0
+// src: XBOX_RETAIL_PDB 0x00489db0
 // pdb: TESModelList::CopyComponent | TESModelList.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pcopy, pnifFileList, pnifFilename
@@ -231,10 +238,10 @@ void TESModelList::BaseFormRecord(BaseFormComponent* apCopyFC)
     {
         const char* filename = list->GetItem();
         if (filename)
-            AddModel_00489fa0(filename);
+            AddNIFFile(filename);
         list = list->GetNext();
     }
-    ((FUN_0048a2c0_shell*)((char*)this + 0xc))->TESTextureListArray_Copy(((PathingRequest*)source)->GetOrigin());
+    ((TESTextureListArray*)((char*)this + 0xc))->TESTextureListArray_Copy(((PathingRequest*)source)->GetOrigin());
 }
 
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
@@ -248,11 +255,11 @@ struct SoundListView
 };
 // If the string is not already present, allocates a copy of it, copies the text into it, and appends it to the list at this+4.
 // @fnv 0x00489fa0
-// src: COMMUNITY 0x00489fa0
+// src: XBOX_DEBUG_PDB 0x00489fa0
 // pdb: TESModelList::AddNIFFile | TESModelList.obj | debug, call graph, high
 // pdb params: apFilename
 // pdb locals: iFilenameLen, pnifFilename
-void TESModelList::AddModel_00489fa0(const char* apFilename)
+void TESModelList::AddNIFFile(const char* apFilename)
 {
     if (!ContainsFile(apFilename))
     {
@@ -270,20 +277,21 @@ struct FNV_NodeIter
     FNV_NodeIter* GetNext();
 };
 
-extern char DAT_01183040;
-extern char DAT_01186b14;
+extern char RTTI_BaseFormComponent;
+extern char RTTI_TESModelList;
 
-void* __cdecl FUN_00ec43fb(unsigned int a, unsigned int b, void* c, void* d, unsigned int e);
+void* __cdecl FNV_DynamicCast_00ec43fb(unsigned int a, unsigned int b, void* c, void* d, unsigned int e);
 int __cdecl BSstricmp(int a, int b);
 
-// Looks up a record via FUN_00ec43fb and walks both node lists, returning true if any pair of entries differs or the lists have different lengths.
+// Looks up a record via FNV_DynamicCast_00ec43fb and walks both node lists, returning true if any pair of entries differs or the lists have different lengths.
 // @fnv 0x00489e40
+// src: XBOX_RETAIL_PDB 0x00489e40
 // pdb: TESModelList::CompareComponent | TESModelList.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pnifFileListCompare, pnifFileList, pcompare, pnifFilename, pnifFilenameCompare
 bool TESModelList::CompareWithBase(BaseFormComponent* apCompareFC)
 {
-    char* p = (char*)FUN_00ec43fb(reinterpret_cast<unsigned int>(apCompareFC), 0, &DAT_01183040, &DAT_01186b14, 0);
+    char* p = (char*)FNV_DynamicCast_00ec43fb(reinterpret_cast<unsigned int>(apCompareFC), 0, &RTTI_BaseFormComponent, &RTTI_TESModelList, 0);
     if (p == 0)
     {
         return true;
@@ -321,6 +329,7 @@ int __cdecl BSstricmp(const char* lhs, const char* rhs);
 
 // Returns true if filename is non-null and matches an entry in the model list, otherwise false.
 // @fnv 0x00489f20
+// src: XBOX_DEBUG_PDB 0x00489f20
 // pdb: TESModelList::IsNIFFileInList | TESModelList.obj | debug, object-file gap fill, medium
 // pdb params: apFilename
 // pdb locals: pnifFileList, pnifFilename
@@ -342,11 +351,12 @@ bool TESModelList::ContainsFile(const char* filename)
 }
 
 unsigned int __cdecl BSstrlen(const char* text);
-void __cdecl FUN_00406d30(char* destination, unsigned int capacity, const char* source);
+void __cdecl BSstrcpy(char* destination, unsigned int capacity, const char* source);
 void __cdecl TESForm_AddChunkArray(void* aeChunkID, char* apData, unsigned int aiSize);
 
 // If the model list is non-empty, concatenates its strings into a new buffer, copies it to destination, frees it, then clears the list data.
 // @fnv 0x00489ba0
+// src: XBOX_RETAIL_PDB 0x00489ba0
 // pdb: TESModelList::Save | TESModelList.obj | retail, call graph, high
 // pdb params: aeModelListID, aeTextureListID
 // pdb locals: pcurrentFile, pnifFileList, pnifFilenames, ilocalsize, idataSize, pnifFilename, isize
@@ -383,7 +393,7 @@ void TESModelList::CopyModelListToBuffer(void* aeModelListID, unsigned int aeTex
             iVarTmp = iStack7->GetItem();
             if (iVarTmp != 0)
             {
-                FUN_00406d30(puStack_18, iStack_c, iVarTmp);
+                BSstrcpy(puStack_18, iStack_c, iVarTmp);
                 count9 = BSstrlen(iVarTmp) + 1;
                 puStack_18 = puStack_18 + count9;
                 iStack_c = iStack_c - count9;

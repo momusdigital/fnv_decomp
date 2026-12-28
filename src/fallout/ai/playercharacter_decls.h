@@ -31,7 +31,7 @@ struct PlayerCharacterAnimGroupInfo
     ANIM_GROUP_SECTION section;
     unsigned char layoutPadding8[28];
 };
-extern PlayerCharacterAnimGroupInfo DAT_011977dc[];
+extern PlayerCharacterAnimGroupInfo g_akAnimGroupInfoTable[];
 FNV_STATIC_ASSERT(sizeof(PlayerCharacterAnimGroupInfo) == 0x24);
 FNV_STATIC_ASSERT(offsetof(PlayerCharacterAnimGroupInfo, section) == 4);
 #include "../../../include/PlayerCharacter.h"

@@ -3,6 +3,7 @@
 
 template <>
 // @fnv 0x00a1e380
+// src: XBOX_DEBUG_PDB 0x00a1e380
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,char const *,int>::GetAt | Tile.obj | debug, call graph, medium
 // pdb params: key, val
 // pdb locals: pkItem, uiIndex
@@ -25,6 +26,7 @@ bool BSMapBase<unsigned long, ScrapHeapBuffer*>::GetAt(unsigned long key, ScrapH
 
 template <>
 // @fnv 0x00aa4860
+// src: XBOX_DEBUG_PDB 0x00aa4860
 // pdb: BSMapBase<unsigned long,ScrapHeap *>::SetAt | MemoryManager.obj | debug, call graph, high
 // pdb params: key, val
 // pdb locals: pkItem, uiIndex, uiDepth
@@ -82,6 +84,7 @@ void BSMapBase<unsigned int, BGSDistantTreeBlock::InstanceData*>::SetAt(
 
 template <>
 // @fnv 0x0048b460
+// src: XBOX_DEBUG_PDB 0x0048b460
 // pdb: BSMap<int,TEX_SWAP *>::~BSMap<int,TEX_SWAP *> | TESModelTextureSwap.obj | debug, call graph (shared callers), high
 BSMapBase<int, DistantTreeTextureInfo*>::~BSMapBase()
 {

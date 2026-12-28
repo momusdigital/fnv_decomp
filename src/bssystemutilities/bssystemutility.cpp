@@ -7,6 +7,7 @@
 #include <string.h>
 
 // @fnv 0x00af3250
+// src: XBOX_RETAIL_PDB 0x00af3250
 // pdb: BSSystemUtility::Destroy | BSSystemUtility.obj | retail, upstream name already matches, high
 void BSSystemUtility::Destroy()
 {
@@ -33,6 +34,7 @@ void BSSystemUtility::Destroy()
 
 // Calls vfn_08, copies fileName (capped at 0x7f chars) into this+4, then invokes vfn_04 on several subsystems and runs further init calls.
 // @fnv 0x00af3140
+// src: XBOX_RETAIL_PDB 0x00af3140
 // pdb: BSSystemUtility::Initialize | BSSystemUtility.obj | retail, upstream name already matches, high
 // pdb params: apcTitle, apcDefaultTitleID, auiDefaultParentalLevel
 // pdb locals: uilen
@@ -60,15 +62,16 @@ void BSSystemUtility::Initialize(const char* apcTitle, const char* apcDefaultTit
     GetInitObj()->vfn_04();
 
     IdleSystem::GetRandomGenerator();
-    FUN_00af2360();
+    BSAwardsSystemUtility_Initialize();
     NetworkSystemUtility::GetRandomGenerator();
     IdleSystem::Initialize();
     DownloadableContentManager::BSDLCSystemUtility_QInstance();
-    Runtime_EvaluateValue_00af2750();
+    BSDLCSystemUtility_Initialize();
 }
 
 // If the byte at offset 0x49 is set, clears the byte at 0x48 and signals the object at offset 0x30.
 // @fnv 0x0078d570
+// src: XBOX_RETAIL_PDB 0x0078d570
 // pdb: BSSystemUtility::Update | BSSystemUtility.obj | retail, upstream name already matches, high
 void BSSystemUtility::Update()
 {
@@ -79,14 +82,14 @@ void BSSystemUtility::Update()
     }
 }
 
-// Calls Idle, UpdateSteamRunningFlag and FUN_00af2c80 on the three system utility singletons.
+// Calls Idle, UpdateSteamRunningFlag and DoNothing on the three system utility singletons.
 // @fnv 0x00af3340
-// src: COMMUNITY 0x00af3340
-void BSSystemUtility::Update_00af3340()
+// src: GUESS 0x00af3340 (confidence: high)
+void BSSystemUtility::UpdateSystemUtilities()
 {
     IdleSystem::GetRandomGenerator().Idle();
     NetworkSystemUtility::GetRandomGenerator().UpdateSteamRunningFlag();
-    DownloadableContentManager::BSDLCSystemUtility_QInstance().DoNothing_00af2c80();
+    DownloadableContentManager::BSDLCSystemUtility_QInstance().DoNothing();
 }
 
 // If the new byte differs from the stored one, calls the callback at _f88 with it, then stores the byte in _f94.
@@ -105,20 +108,20 @@ void BSSystemUtility::SetValue(unsigned char ucValue)
 
 extern MemoryManager g_memoryManager;
 
-// Calls FUN_00af3120, then deallocates this via g_memoryManager._DeallocateAlias when flags has bit 1 set, and returns this.
+// Calls BSSystemUtility::~BSSystemUtility, then deallocates this via g_memoryManager._DeallocateAlias when flags has bit 1 set, and returns this.
 // @fnv 0x00af33c0
 void* BSSystemUtility::DestroyIfFlagged(unsigned int flags)
 {
-    SetVirtualTable_00af3120();
+    BSSystemUtility_Destruct();
     if (flags & 1)
         g_memoryManager._DeallocateAlias(this);
     return this;
 }
 
-struct FUN_00af2ed0_T : FNVVTableSlot8
+struct BSSaveDataSystemUtility : FNVVTableSlot8
 {
-    FUN_00af2ed0_T();
-    ~FUN_00af2ed0_T();
+    BSSaveDataSystemUtility();
+    ~BSSaveDataSystemUtility();
 };
 // @fnv 0x00af2e50
 // src: COMMUNITY 0x00af2e50
@@ -126,7 +129,7 @@ struct FUN_00af2ed0_T : FNVVTableSlot8
 // pdb note: debug build links it to BSSaveDataSystemUtility::QInstance
 FNVVTableSlot8* BSSaveDataSystemUtility_GetSingleton()
 {
-    static FUN_00af2ed0_T s_instance;
+    static BSSaveDataSystemUtility s_instance;
     return &s_instance;
 }
 
@@ -146,10 +149,10 @@ FNVVTableSlot8* GetInitObj()
     return (FNVVTableSlot8*)&s_obj;
 }
 
-struct FUN_00af3980 : FNVVTableSlot8
+struct ConstructBSGameDataSystemUtility_Class : FNVVTableSlot8
 {
-    FUN_00af3980();
-    ~FUN_00af3980();
+    ConstructBSGameDataSystemUtility_Class();
+    ~ConstructBSGameDataSystemUtility_Class();
 };
 
 // Returns the address of a function-local static object.
@@ -159,48 +162,48 @@ struct FUN_00af3980 : FNVVTableSlot8
 // pdb note: debug build links it to BSGameDataSystemUtility::QInstance
 FNVVTableSlot8* BSGameDataSystemUtility_GetSingleton()
 {
-    static FUN_00af3980 instance;
+    static ConstructBSGameDataSystemUtility_Class instance;
     return &instance;
 }
 
-struct _obj_00af35e0
+struct GetVTableSlot8_Class
 {
-    _obj_00af35e0();
-    ~_obj_00af35e0();
+    GetVTableSlot8_Class();
+    ~GetVTableSlot8_Class();
 };
 
-// Returns a pointer to a static _obj_00af35e0 instance cast to FNVVTableSlot8.
+// Returns a pointer to a static GetVTableSlot8_Class instance cast to FNVVTableSlot8.
 // @fnv 0x00af35e0
 // pdb: BSSaveDataSystemUtility::QInstance | BSSaveDataSystemUtility_Xenon.obj | retail, call graph, low
 // pdb note: debug build links it to BSSystemUtilitiesStrings::QInstance
 FNVVTableSlot8* GetVTableSlot8()
 {
-    static _obj_00af35e0 s_obj;
+    static GetVTableSlot8_Class s_obj;
     return (FNVVTableSlot8*)&s_obj;
 }
 
-struct FUN_00af37d0_obj
+struct GetStaticSlot_Class
 {
-    FUN_00af37d0_obj();
-    ~FUN_00af37d0_obj();
+    GetStaticSlot_Class();
+    ~GetStaticSlot_Class();
 };
 
-// Returns a pointer to a static FUN_00af37d0_obj instance cast as FNVVTableSlot8Args.
+// Returns a pointer to a static GetStaticSlot_Class instance cast as FNVVTableSlot8Args.
 // @fnv 0x00af37d0
 // pdb: BSSysInfoSystemUtility::QInstance | BSSysInfoSystemUtility_Xenon.obj | retail, call graph, low
 // pdb note: debug build links it to BSDiscBootSystemUtility::QInstance
 FNVVTableSlot8Args* GetStaticSlot()
 {
-    static FUN_00af37d0_obj s_obj;
+    static GetStaticSlot_Class s_obj;
     return (FNVVTableSlot8Args*)&s_obj;
 }
 
 int _atexit(void(__cdecl*)());
 
-struct FUN_00af3850_Stat
+struct BSSysInfoSystemUtility_GetSingleton_Stat
 {
-    FUN_00af3850_Stat();
-    ~FUN_00af3850_Stat();
+    BSSysInfoSystemUtility_GetSingleton_Stat();
+    ~BSSysInfoSystemUtility_GetSingleton_Stat();
 };
 
 // Returns a pointer to a function-local static object cast to FNVVTableSlot8.
@@ -212,6 +215,6 @@ struct FUN_00af3850_Stat
 // pdb locals: available, p, _Expr_val
 FNVVTableSlot8* BSSysInfoSystemUtility_GetSingleton(void)
 {
-    static FUN_00af3850_Stat s_obj;
+    static BSSysInfoSystemUtility_GetSingleton_Stat s_obj;
     return reinterpret_cast<FNVVTableSlot8*>(&s_obj);
 }

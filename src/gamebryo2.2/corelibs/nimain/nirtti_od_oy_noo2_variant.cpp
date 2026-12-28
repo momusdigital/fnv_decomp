@@ -12,20 +12,20 @@ FNV_STATIC_ASSERT(sizeof(NiRTTI) == 0x8);
 #endif
 #line 10
 
-extern const char DAT_0104d448[];
+extern const char NiTLargeArray_PAVTESTopicInfo_vtable[];
 void __cdecl NiTMallocInterface_unsigned_int_Deallocate(const void*);
 struct RTTIEntry
 {
     const void* name;
     const void* base;
-    void UpdateState_0061bcf0();
+    void DestroyLargeArray();
 };
 // @fnv 0x0061bcf0
-// src: GUESS 0x0061bcf0 (confidence: low)
+// src: GUESS 0x0061bcf0 (confidence: medium)
 // pdb: BSSimpleArray<INFO_LINK_ELEMENT,1024>::GetAt | TESTopic.obj | debug, object-file run extension, low
 // pdb params: aiIndex
-void RTTIEntry::UpdateState_0061bcf0()
+void RTTIEntry::DestroyLargeArray()
 {
-    name = DAT_0104d448;
+    name = NiTLargeArray_PAVTESTopicInfo_vtable;
     NiTMallocInterface_unsigned_int_Deallocate(base);
 }

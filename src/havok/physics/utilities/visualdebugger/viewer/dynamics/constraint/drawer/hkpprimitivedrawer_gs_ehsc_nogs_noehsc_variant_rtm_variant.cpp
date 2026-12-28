@@ -45,12 +45,12 @@ class AxisDisplayOwner
 {
   public:
     hkDebugDisplayHandler* m_handler;
-    void UpdateState_00e10bf0(const hkVector4& pos, const hkMatrix3& rot, hkReal size, int color, int id, int tag);
+    void DrawAxisCross(const hkVector4& pos, const hkMatrix3& rot, hkReal size, int color, int id, int tag);
 };
 
 // @fnv 0x00e10bf0
-// src: GUESS 0x00e10bf0 (confidence: low)
-void AxisDisplayOwner::UpdateState_00e10bf0(const hkVector4& pos, const hkMatrix3& rot, hkReal size, int color, int id, int tag)
+// src: GUESS 0x00e10bf0 (confidence: high)
+void AxisDisplayOwner::DrawAxisCross(const hkVector4& pos, const hkMatrix3& rot, hkReal size, int color, int id, int tag)
 {
     hkVector4 x = rot.m_kColumn0;
     hkVector4 y = rot.m_kColumn1;
@@ -70,11 +70,11 @@ void AxisDisplayOwner::UpdateState_00e10bf0(const hkVector4& pos, const hkMatrix
 
 extern "C" void _ReadWriteBarrier();
 
-char* __cdecl FUN_00c85690(hkMemory* alloc, int size);
+char* __cdecl hkMemoryRouter_easyAlloc(hkMemory* alloc, int size);
 void __cdecl hkMemoryRouter_easyFree(hkMemory* owner, char* data);
 
-extern __declspec(align(16)) float DAT_010c71e0[4];
-extern double DAT_0101ff48;
+extern __declspec(align(16)) float g_rotationOffset_010c71e0[4];
+extern double kDouble_6p28319;
 
 struct VectorArg
 {
@@ -90,7 +90,7 @@ struct VectorArg
 struct CircleDrawer
 {
     hkDebugDisplayHandler* drawer;
-    void ProcessEntries_00e10f60(float angle, __m128* base, __m128* a10, VectorArg a14, int count, int a1c, float a20, int a24,
+    void DrawCircle(float angle, __m128* base, __m128* a10, VectorArg a14, int count, int a1c, float a20, int a24,
                       int a28);
 };
 
@@ -99,7 +99,7 @@ static __forceinline __m128 RotateInitial(const hkQuaternion& quat, const __m128
     const __m128& v = vector;
     __m128 q = *(const __m128*)&quat;
     __m128 w = _mm_shuffle_ps(q, q, 0xff);
-    __m128 factor = _mm_add_ps(*(const __m128*)DAT_010c71e0, _mm_mul_ps(w, w));
+    __m128 factor = _mm_add_ps(*(const __m128*)g_rotationOffset_010c71e0, _mm_mul_ps(w, w));
     __m128 scaled = _mm_mul_ps(v, factor);
     __m128 m = _mm_mul_ps(q, v);
     __m128 sumxy = _mm_add_ss(_mm_shuffle_ps(m, m, 0x55), m);
@@ -118,7 +118,7 @@ static __forceinline __m128 Rotate(const hkQuaternion& quat, const __m128& vecto
     __m128 v = vector;
     __m128 q = *(const __m128*)&quat;
     __m128 w = _mm_shuffle_ps(q, q, 0xff);
-    __m128 factor = _mm_add_ps(*(const __m128*)DAT_010c71e0, _mm_mul_ps(w, w));
+    __m128 factor = _mm_add_ps(*(const __m128*)g_rotationOffset_010c71e0, _mm_mul_ps(w, w));
     __m128 scaled = _mm_mul_ps(v, factor);
     __m128 m = _mm_mul_ps(q, v);
     __m128 sumxy = _mm_add_ss(_mm_shuffle_ps(m, m, 0x55), m);
@@ -133,18 +133,18 @@ static __forceinline __m128 Rotate(const hkQuaternion& quat, const __m128& vecto
 }
 
 // @fnv 0x00e10f60
-// src: GUESS 0x00e10f60 (confidence: low)
-void CircleDrawer::ProcessEntries_00e10f60(float angle, __m128* base, __m128* a10, VectorArg a14, int count, int a1c, float a20,
+// src: GUESS 0x00e10f60 (confidence: high)
+void CircleDrawer::DrawCircle(float angle, __m128* base, __m128* a10, VectorArg a14, int count, int a1c, float a20,
                                 int a24, int a28)
 {
     hkThreadMemory* h = hkThreadMemory::GetMonitorStream();
     hkMemory* allocator = h->m_pMemoryAllocator;
-    char* buf = FUN_00c85690(allocator, count * 16);
+    char* buf = hkMemoryRouter_easyAlloc(allocator, count * 16);
     float r = a20 / angle;
     __declspec(align(16)) hkQuaternion q1;
     q1.hkQuaternion_setAxisAngle((void*)(__m128*)a14, angle);
     __declspec(align(16)) hkQuaternion q2;
-    float ang2 = (float)(DAT_0101ff48 / (double)count);
+    float ang2 = (float)(kDouble_6p28319 / (double)count);
     __m128* direction = a10;
     q2.hkQuaternion_setAxisAngle(direction, ang2);
     __m128 v = RotateInitial(q1, *direction);
@@ -166,7 +166,7 @@ void CircleDrawer::ProcessEntries_00e10f60(float angle, __m128* base, __m128* a1
     hkMemoryRouter_easyFree(h->m_pMemoryAllocator, buf);
 }
 
-namespace fnv_00e11180 {
+namespace fnv_DrawPlane {
 static inline void PlaneDrawAdd(hkVector4& result, const hkVector4& a)
 {
     result.m_vComponents = _mm_add_ps(result.m_vComponents, a.m_vComponents);
@@ -180,17 +180,17 @@ static inline __m128 PlaneDrawDot3(__m128 t)
     return _mm_add_ss(b, a);
 }
 
-extern const float DAT_01011d78;
-extern const float DAT_01017718;
-extern const float DAT_01016248;
-extern const __m128 DAT_010c71e0;
-extern const float DAT_01064f60;
-extern const float DAT_0101ff38;
-extern const double DAT_010eacc0;
+extern const float g_fZeroE36120_01011d78;
+extern const float kFloat_3_01017718;
+extern const float kFloat_0p5_01016248;
+extern const __m128 g_rotationOffset_010c71e0;
+extern const float kFloat_0p785398;
+extern const float kFloat_1p5708;
+extern const double kDouble_0p70711;
 
 static __forceinline __m128 PlaneDrawRotate(__m128 q, __m128 p)
 {
-    __m128 nh = DAT_010c71e0;
+    __m128 nh = g_rotationOffset_010c71e0;
     __m128 qw = _mm_shuffle_ps(q, q, 0xff);
     __m128 factor = _mm_add_ps(nh, _mm_mul_ps(qw, qw));
     __m128 sum = _mm_mul_ps(p, factor);
@@ -208,25 +208,25 @@ static __forceinline __m128 PlaneDrawRotate(__m128 q, __m128 p)
 
 struct PlaneDrawObject : CpuObject
 {
-    void ProcessEntries_00e11180(const hkVector4* p1, int p2, const hkVector4* p3, int p4, float p5, int p6, int p7);
-    void ComputeValues_00e10d50(const hkVector4* p1, int p2, const hkVector4* v, int p4, float p5, int p6, int p7);
+    void DrawPlane(const hkVector4* p1, int p2, const hkVector4* p3, int p4, float p5, int p6, int p7);
+    void Hk__splat(const hkVector4* p1, int p2, const hkVector4* v, int p4, float p5, int p6, int p7);
 };
 
 // @fnv 0x00e11180
-// src: GUESS 0x00e11180 (confidence: low)
-void PlaneDrawObject::ProcessEntries_00e11180(const hkVector4* p1, int p2, const hkVector4* p3, int p4, float p5,
+// src: GUESS 0x00e11180 (confidence: medium)
+void PlaneDrawObject::DrawPlane(const hkVector4* p1, int p2, const hkVector4* p3, int p4, float p5,
                                    int p6, int p7)
 {
-    float s = (float)((double)p5 * DAT_010eacc0);
+    float s = (float)((double)p5 * kDouble_0p70711);
     hkVector4 L;
     hkVector4 P1v;
     __m128 t = _mm_load_ss(&s);
     __m128 splat = _mm_shuffle_ps(t, t, 0);
     *(__m128*)&L = _mm_mul_ps(splat, *(const __m128*)p3);
     hkQuaternion D1;
-    D1.hkQuaternion_setAxisAngle((void*)p2, DAT_0101ff38);
+    D1.hkQuaternion_setAxisAngle((void*)p2, kFloat_1p5708);
     hkQuaternion D2;
-    D2.hkQuaternion_setAxisAngle((void*)p2, DAT_01064f60);
+    D2.hkQuaternion_setAxisAngle((void*)p2, kFloat_0p785398);
 
     L.m_vComponents = PlaneDrawRotate(*(__m128*)&D2, L.m_vComponents);
     P1v.m_vComponents = p1->m_vComponents;
@@ -268,16 +268,16 @@ void PlaneDrawObject::ProcessEntries_00e11180(const hkVector4* p1, int p2, const
     __m128 dot = PlaneDrawDot3(sq2);
     __m128 r = dot;
     r = _mm_rsqrt_ss(r);
-    __m128 mask = _mm_cmpeq_ss(dot, _mm_set_ss(DAT_01011d78));
+    __m128 mask = _mm_cmpeq_ss(dot, _mm_set_ss(g_fZeroE36120_01011d78));
     __m128 dr = _mm_mul_ss(_mm_mul_ss(dot, r), r);
-    __m128 t3 = _mm_sub_ss(_mm_set_ss(DAT_01017718), dr);
+    __m128 t3 = _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), dr);
     __m128 scale =
-        _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248), r), t3);
+        _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248), r), t3);
     __m128 sel = _mm_andnot_ps(mask, scale);
     __m128 spl = sel;
     spl = _mm_shuffle_ps(spl, sel, 0);
     *(__m128*)&L = _mm_mul_ps(spl, ll);
 
-    this->ComputeValues_00e10d50(p1, p2, &L, p4, p5, p6, p7);
+    this->Hk__splat(p1, p2, &L, p4, p5, p6, p7);
 }
-}  // namespace fnv_00e11180
+}  // namespace fnv_DrawPlane

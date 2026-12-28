@@ -77,36 +77,36 @@ struct DetectionViewData
 
 class NavMeshSearchNode;
 
-struct FUN_00985980_shell
+struct CopyFrom_Class
 {
     float f0;
     float f4;
     float f8;
     float fc;
     void* p10;
-    void CopyFrom(FUN_00985980_shell* other);
+    void CopyFrom(CopyFrom_Class* other);
 };
 struct ArrHelper
 {
     bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty() const;
 };
-struct FUN_00986c40_shell
+struct IsEmpty_Class
 {
     char pad[0x18];
     ArrHelper arr;
     bool CombatGroup_IsEmpty() const;
 };
-struct FUN_0096a2b0_stub
+struct BSSimpleArray_CombatTarget_1024
 {
     void BSSimpleArray_CombatTarget_1024_GetAt(int aiIndex);
 };
 
-struct FUN_009871c0_shell
+struct GetCombatTarget_Class
 {
     void CombatGroup_GetCombatTarget(int aiIndex);
 };
 extern double _gModifierZero;
-struct FUN_009871e0_shell
+struct IsModifierZero_Class
 {
     bool __thiscall IsModifierZero();
 };
@@ -115,31 +115,31 @@ struct CombatgroupOffset08View
 {
     unsigned int GetFlags();
 };
-struct FUN_009877c0_shell : CombatgroupOffset08View
+struct GetClusterCount_Class : CombatgroupOffset08View
 {
     unsigned int CombatGroup_GetClusterCount();
 };
-struct GlobalObject_00869f00
+struct ConstructNavMeshArray_GlobalObject
 {
     void Clear(bool);
 };
-struct FUN_009877e0_shell
+struct ClearClusterArray_Class
 {
     void ClearGlobalObject();
 };
-struct FUN_00987800_shell
+struct GetByteAtOffset154_Class
 {
     char GetByteAtOffset154();
 };
-struct FUN_0098ebc0_obj
+struct BSSimpleArray_CombatSearchLocation_1024
 {
     void __thiscall GetElementAt(int a1);
 };
-struct FUN_00988770_shell
+struct GetSearchLocation_Class
 {
     void __thiscall ForwardToMember(int aiIndex);
 };
-struct FUN_00988790_shell
+struct GetCombatMember_Class
 {
     char pad[0x18];
     BSSimpleArray<NavMeshSearchNode*> m_aiIndexedValues;
@@ -150,98 +150,98 @@ void* __thiscall ActorCombatGroup::CombatGroup_GetCombatTargetForActor(int)
 {
     return 0;
 }
-struct FUN_0098a310_shell
+struct GetMemberGroupStrategyAssignment_Class
 {
     int m_field;
     int __thiscall CombatGroup_GetMemberGroupStrategyAssignment(int apMember);
 };
-struct FUN_009865f0_stub
+struct GetCombatMemberForActor_Class
 {
     int m_kPointA;
     int m_field;
-    FUN_009865f0_stub* __thiscall CombatGroup_GetCombatMemberForActor(int apActor);
+    GetCombatMemberForActor_Class* __thiscall CombatGroup_GetCombatMemberForActor(int apActor);
 };
-struct FUN_009865f0_shell
+struct GetCombatMemberForActor_Class_009865f0
 {
     int __thiscall CombatGroup_GetCombatMemberForActor(int apActor);
 };
 
-struct FUN_0098a360_shell
+struct SetMemberGroupStrategyAssignment_Class
 {
     void __thiscall CombatGroup_SetMemberGroupStrategyAssignment(int apMember, int aiGroupStrategyAssignment);
 };
-struct FUN_0098de60_shell
+struct GetCluster_Class
 {
     unsigned char pad[0x138];
     BSSimpleArray<unsigned int> arr;  // +0x138
     int GetArrayItem(char index);
 };
-extern int DAT_0108d6f4;
-struct FUN_0098ed30_class
+extern int BSSimpleArray_VCombatTarget_vtable;
+struct BSSimpleArray_CombatTarget_1024_View
 {
     void* vtable;
     void BSSimpleArray_CombatTarget_1024_InitialSetup(int a, int b);
     void* BSSimpleArray_CombatTarget_1024_BSSimpleArray_CombatTarget_1024();
 };
-struct FUN_0098efa0_shell
+struct Allocate_Class
 {
     void* __thiscall AllocateElements68(int count);
 };
 extern "C" void* __cdecl Reallocate(void*, unsigned int);
-struct FUN_0098efd0_shell
+struct Reallocate_Class
 {
     void* __thiscall Reallocate_Thunk(void* a, unsigned int b);
 };
-struct FUN_00985a50_shell
+struct CombatMember_View
 {
     float f0;
     float f4;
     float f8;
     float fc;
     void* p10;
-    void CombatMember_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, FUN_0098de60_shell* apGroup);
+    void CombatMember_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, GetCluster_Class* apGroup);
 };
-struct FUN_00985ae0_shell
+struct CombatGroupCluster
 {
     void __thiscall CombatGroupCluster_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, int apGroup);
 };
-struct FUN_00985b10_shell
+struct CombatGroupCluster_View
 {
     void __thiscall Lst0044_PathingLocation_Load(BGSLoadFormBuffer* buffer, int a2);
 };
-extern int DAT_0108d708;
-struct FUN_0098fbe0_shell
+extern int BSSimpleArray_VCombatMember_vtable;
+struct BSSimpleArray_CombatMember_1024_InitialSetup_Class
 {
     void BSSimpleArray_CombatMember_1024_InitialSetup(int, int);
 };
-struct FUN_0098eff0_shell
+struct BSSimpleArray_CombatMember_1024
 {
     void* vtable;
     void* __thiscall BSSimpleArray_CombatMember_1024_BSSimpleArray_CombatMember_1024();
 };
-TESForm* __cdecl _ref_004839c0(unsigned int);
-struct Holder00985930
+TESForm* __cdecl GetFormByNumericID_004839c0(unsigned int);
+struct ResolveStoredActor_Holder
 {
     unsigned int m_data;
     void __thiscall ResolveStoredActor(int a1, int a2);
 };
-struct FUN_0098f560
+struct BSSimpleArray_GroupMemberData_1024
 {
     char data[16];
-    ~FUN_0098f560();
+    ~BSSimpleArray_GroupMemberData_1024();
 };
-struct FUN_009863b0
+struct CombatGroupData
 {
     char pad[24];
-    FUN_0098f560 m18;
-    FUN_0098f560 m28;
-    ~FUN_009863b0();
+    BSSimpleArray_GroupMemberData_1024 m18;
+    BSSimpleArray_GroupMemberData_1024 m28;
+    ~CombatGroupData();
 };
-struct FUN_009865b0_shell : ActorCombatGroup
+struct IsTarget_Class : ActorCombatGroup
 {
     bool CombatGroup_IsTarget(int apActor);
 };
-struct FUN_00986950_shell
+struct CombatMember_CombatMember_Class
 {
     void* p0;
     int a4;
@@ -250,34 +250,34 @@ struct FUN_00986950_shell
     void* p10;
     void* __thiscall CombatMember_CombatMember(void* a1);
 };
-struct FUN_00986a80_shell : public FUN_009865f0_shell
+struct IsMember_Class : public GetCombatMemberForActor_Class_009865f0
 {
     char __thiscall CombatGroup_IsMember(int apActor);
 };
-struct FUN_009874b0_shell : ActorCombatGroup
+struct IncrementAttackerCount_Class : ActorCombatGroup
 {
     void __thiscall CombatGroup_IncrementAttackerCount(int apTarget);
 };
-struct S_009874f0
+struct DecrementAttackerCount_Class
 {
     char pad[0x4A];
     short f4A;
 };
-struct FUN_009874f0_obj
+struct DecrementAttackerCount_Class_009874f0
 {
     void __thiscall DecrementField4A(int);
 };
-struct ThreeInts_00989010
+struct BGSWorldLocation_ThreeInts
 {
     int a;
     int b;
     int c;
 };
-struct StandIn_00989010
+struct BGSWorldLocation
 {
-    ThreeInts_00989010 t;
+    BGSWorldLocation_ThreeInts t;
     int v;
-    void __thiscall SetTripleAndValue(ThreeInts_00989010* src, int val);
+    void __thiscall SetTripleAndValue(BGSWorldLocation_ThreeInts* src, int val);
 };
 CombatTargetTimestamp* __fastcall CombatTargetTimestamp_ClearTimeStamp(CombatTargetTimestamp*);
 struct MyClass
@@ -294,20 +294,20 @@ struct TESAmmoInitCalls
 {
     unsigned int __thiscall GetFieldBC();
 };
-struct FUN_009891d0_class
+struct NotifyMemberPlanFinished_Class
 {
     char _pad[0x28];
     int m28;
     void __thiscall CombatGroup_NotifyMemberPlanFinished(TESAmmoInitCalls* apCombatController, Calendar* apGoal);
 };
-struct Ref_997440
+struct UpdateRefLocation_Ref
 {
-    int __thiscall TESObjectREFR_GetWorldLocation(void* a, Ref_997440* b, float c);
+    int __thiscall TESObjectREFR_GetWorldLocation(void* a, UpdateRefLocation_Ref* b, float c);
 };
-struct S989970
+struct FindClosestMemberToActor_Class
 {
     void __thiscall CombatGroup_FindClosestMemberToLocation(int arWorldLoc);
-    void __thiscall CombatGroup_FindClosestMemberToActor(Ref_997440* apActor, float afMaxDistance);
+    void __thiscall CombatGroup_FindClosestMemberToActor(UpdateRefLocation_Ref* apActor, float afMaxDistance);
 };
 struct B16
 {
@@ -316,17 +316,17 @@ struct B16
     int c;
     int d;
 };
-struct FUN_0098a340_shell
+struct GetMemberGroupStrategyAssignment_Class_0098a340
 {
     int __thiscall CombatGroup_GetMemberGroupStrategyAssignment(int a1);
 };
-struct FUN_0098a410_shell
+struct FindMemberWithStrategyAssignment_Class
 {
     unsigned int __thiscall GetCount();
     void* __thiscall GetIntAt(int);
     void* CombatGroup_FindMemberWithStrategyAssignment(unsigned int aiAssigment);
 };
-extern int DAT_011f18b4[];
+extern int g_apCombatGroupStrategies[];
 int __cdecl CombatGroupStrategies_GetStrategy(int index);
 struct CombatClusterMember
 {
@@ -341,31 +341,31 @@ struct CTSHelper
     char _pad[8];
     float __thiscall GetElapsedTime();
 };
-struct FUN_00985bb0_Class
+struct CombatSearchLocation
 {
     char _pad[16];
     CTSHelper _ts;
     float _f18;
     float __thiscall CombatSearchLocation_GetScore();
 };
-struct FUN_00986560_shell
+struct RemoveTarget_Class
 {
     char pad[8];
     void __thiscall CombatGroup_RemoveTarget(int apActor);
 };
-struct FUN_0098ef10_shell
+struct BSSimpleArray_CombatTarget_1024_RemoveFast_Class
 {
     void* __thiscall BSSimpleArray_CombatTarget_1024_RemoveFast(int aiIndex);
     void __thiscall BSSimpleArray_CombatTarget_1024_RemoveFast(int a1, int a2);
 };
-struct FUN_009926e0_shell
+struct NotifyCombatGroupRemovedTarget_Class
 {
     void __thiscall CombatManager_NotifyCombatGroupRemovedTarget(void* apGroup, void* apTarget);
 };
 extern void* BGSSaveLoadGlobalDataWorldspacePtr;
 struct RefObj
 {
-    unsigned int __thiscall _ref_0084e3a0();
+    unsigned int __thiscall GetFormID_0084e3a0();
 };
 struct SearchNode
 {
@@ -375,13 +375,13 @@ struct MyArr : CombatgroupOffset08View
 {
     SearchNode* __thiscall BSSimpleArray_CombatMember_1024_GetAt(unsigned int) const;
 };
-struct C00986670
+struct CombatGroup
 {
     char pad[0x18];
     MyArr arr;
     SearchNode* __thiscall CombatGroup_GetCombatMemberForNumericID(unsigned int);
 };
-struct FUN_00986b70_shell : ActorCombatGroup
+struct RemoveFromMembers_Class : ActorCombatGroup
 {
     void __thiscall CombatGroup_StopCombat();
 };
@@ -644,7 +644,7 @@ struct Actor_vfn
     virtual void vfn_3f8();
     virtual void vfn_3fc(bool);
 };
-struct FUN_0098a2e0_shell
+struct IsInCombatWithGuard_Class
 {
     char pad[0x14c];
     int m_kPointA;
@@ -655,53 +655,53 @@ struct CombatGroup_GetCount
 {
     unsigned int __thiscall GetCount();
 };
-struct MyNode_0098a3c0
+struct CombatGroup_MyNode
 {
     int m0;
     int m1;
 };
-struct MyArr_0098a3c0
+struct BSSimpleArray_UnreachableLocation_1024_MyArr
 {
-    MyNode_0098a3c0* __thiscall BSSimpleArray_CombatMember_1024_GetAt(unsigned int) const;
+    CombatGroup_MyNode* __thiscall BSSimpleArray_CombatMember_1024_GetAt(unsigned int) const;
 };
-struct FUN_0098a3c0_shell
+struct ClearGroupStrategyAssignments_Class
 {
     char pad[0x18];
-    MyArr_0098a3c0 arr;
+    BSSimpleArray_UnreachableLocation_1024_MyArr arr;
     void __thiscall CombatGroup_ResetMembers();
 };
-struct FUN_0098c590_shell
+struct GetCombatSearchDoor_Class
 {
     CombatSearchDoor* CombatGroup_GetCombatSearchDoor(int apDoor);
 };
-struct FUN_0098c780_shell
+struct UnreserveSearchDoor_Class
 {
     void CombatGroup_UnreserveSearchDoor(int apDoor);
 };
-struct FUN_0098ed60_shell : GlobalObject_00869f00
+struct BSSimpleArray_CombatTarget_1024_Class : ConstructNavMeshArray_GlobalObject
 {
     void __thiscall BSSimpleArray_CombatTarget_1024_dtor();
 };
-struct S0098a4d0
+struct ComputeMemberHealthPercentage_Class
 {
     float __thiscall ComputeAverageRatio();
 };
-struct FUN_00990500_host
+struct CombatGroupData_View
 {
-    S0098a4d0* p0;
+    ComputeMemberHealthPercentage_Class* p0;
     char pad[16];
     float f14;
     float __thiscall CombatGroupData_GetMemberHealthPercentage();
 };
-extern Setting originalRuntimeFloatSetting403;
-extern Setting originalRuntimeFloatSetting404;
-extern Setting originalRuntimeFloatSetting405;
-extern Setting originalRuntimeFloatSetting406;
-extern Setting originalRuntimeFloatSetting407;
-extern Setting originalRuntimeFloatSetting408;
-extern Setting originalRuntimeFloatSetting409;
-extern Setting originalRuntimeFloatSetting410;
-extern Setting g_011cef50;
+extern Setting fCombatGroupFleeingTargetLostRemoveTime;
+extern Setting fCombatGroupFleeingTargetLostRemoveDistanceTime;
+extern Setting fCombatGroupFleeingTargetLostRemoveDistance;
+extern Setting fCombatTargetLostRemoveTime;
+extern Setting fCombatTargetLostRemoveDistanceTime;
+extern Setting fCombatTargetLostRemoveDistance;
+extern Setting fCombatSearchTargetHiddenRemoveTime;
+extern Setting fCombatSearchTargetHiddenMaxTime;
+extern Setting iCombatTargetLostRemoveSearchCount;
 struct AvoidSphere
 {
     float GetRadius() const;
@@ -714,14 +714,14 @@ struct RegionPoint
 {
     float GetX();
 };
-extern float DAT_0108d540;
-struct FUN_0098de30_class
+extern float kFloat_3p40282e38_0108d540;
+struct GetClusterIndex_Class
 {
     unsigned char CombatGroup_GetClusterIndex(unsigned int*);
 };
-struct FUN_009859c0_shell
+struct CombatMember
 {
-    void __thiscall CombatMember_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, FUN_0098de30_class* apGroup);
+    void __thiscall CombatMember_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, GetClusterIndex_Class* apGroup);
 };
 struct ActorV
 {
@@ -844,26 +844,26 @@ struct ActorV
     virtual void* V1d0();
 };
 void FNV_Warning(const char*, ...);
-struct S00986a80
+struct CombatGroup_View
 {
     bool CombatGroup_IsMember(ActorV*);
 };
-struct S00986aa0
+struct CanAddMember_Class
 {
     bool CombatGroup_CanAddMember(ActorV*);
 };
-struct S00992700
+struct CombatManager_View
 {
     void CombatManager_NotifyCombatGroupAddedMember(void*, ActorV*);
 };
-extern Setting g_011f1878;
+extern Setting bDebugCombatGroups;
 int __cdecl BSTestObjects_GetColor(unsigned int);
 void TintScenegraph(void*, NiPoint3*, int);
-struct FUN_0072ba80_shell
+struct DestructItems_Class
 {
-    void FUN_0072ba80(void*, unsigned int);
+    void DestructItems(void*, unsigned int);
 };
-struct FUN_0098f040_shell
+struct ResizeBufferStorage_Class
 {
     CombatClusterMember* pBuffer;
     unsigned int iSize;
@@ -873,16 +873,16 @@ struct FUN_0098f040_shell
     void UpdateThreat(unsigned int, unsigned int);
     void ResizeBufferStorage(unsigned int auiNewSize, bool abFreeMemory);
 };
-struct FUN_00986500_shell : ActorCombatGroup
+struct RemoveByTarget_Class : ActorCombatGroup
 {
     void CombatGroup_RemoveTarget(int apActor);
     void RemoveByTarget(int target);
 };
-struct FUN_0096a2b0_stub2
+struct BSSimpleArray_CombatTarget_1024_stub2
 {
     CombatTarget* BSSimpleArray_CombatTarget_1024_GetAt(int aiIndex);
 };
-struct FUN_00986610_shell
+struct GetCombatTargetForNumericID_Class
 {
     char pad[8];
     BSSimpleArray<CombatClusterMember> arr;
@@ -897,13 +897,13 @@ struct _Mem_20a4
 {
     void SetSize(unsigned int, bool);
 };
-struct FUN_00986b00_shell
+struct FillMemberArray_Class
 {
     char pad[0x18];
     CombatgroupOffset08View arr;
     void CopyArrayTo(XArr* dst);
 };
-struct FUN_00986bd0_shell : ActorCombatGroup
+struct RemoveAllMembers_Class : ActorCombatGroup
 {
     Actor* GetIntAt(int);
     unsigned int GetCount();
@@ -914,7 +914,7 @@ class CoordinateTriple
   public:
     void BGSWorldLocation_SaveGame(void* pBuffer);
 };
-struct FUN_00527ba0_Class
+struct LoadGame_Class
 {
     char pad[0x10];
     void __thiscall BGSWorldLocation_LoadGame(void* pBuffer);
@@ -923,8 +923,8 @@ struct CombatTimeStampLoadGame
 {
     void __thiscall LoadGame(BGSLoadFormBuffer* pBuffer);
 };
-extern double DAT_0101db88;
-struct FUN_00985be0_shell : public FUN_00985bb0_Class
+extern double kDouble_30;
+struct CombatSearchLocation_View : public CombatSearchLocation
 {
     NiColorA* GetEffectColor(NiColorA* result);
 };
@@ -1052,24 +1052,24 @@ struct ActorDispatch : ActorDispatchBase
 {
     virtual NiAVObject* M117() = 0;
 };
-struct FUN_0098f1f0_caller
+struct RemoveEntries_caller
 {
     void __thiscall RemoveEntries(unsigned int index, int flag);
 };
-struct FUN_009869a0_shell
+struct RemoveMember_Class
 {
     unsigned char pad00[0xEC];
     Actor* m_pActor;
 
     void CombatGroup_RemoveMember(Actor* apActor);
 };
-extern float _DAT_010162c0;
-struct FUN_00989eb0_shell
+extern float kFloat_2_010162c0_2;
+struct ComputeTargetBoundingSphere_Class
 {
     void __thiscall UpdateBoundsFromActors(NiPoint3* points, int index);
     void __thiscall CombatGroup_ComputeTargetBoundingSphere(NiPoint3* result);
 };
-struct FUN_0098a390_shell
+struct SetMemberGroupStrategyAssignment_Class_0098a390
 {
     char pad[0x18];
     MyArr m_aiIndexedValues;
@@ -1077,9 +1077,9 @@ struct FUN_0098a390_shell
 };
 namespace identity {
 
-struct FUN_009871c0_shell
+struct GetCombatTarget_Class
 {
-    S_009874f0* __thiscall CombatGroup_GetCombatTarget(int index);
+    DecrementAttackerCount_Class* __thiscall CombatGroup_GetCombatTarget(int index);
 };
 }
 struct ActorVirtual
@@ -1354,11 +1354,11 @@ struct ActorVirtual
     virtual int GetID();
 };
 extern Actor* _g_thePlayer;
-struct FUN_0098cf70_shell
+struct UpdateAttackerCounts_Class
 {
     void CountActorsPerNode();
 };
-struct FUN_0098fa00_shell
+struct ReallocateBuffer_Class
 {
     void __thiscall BSSimpleArray_CombatTarget_1024_ReallocateBuffer(unsigned int, unsigned int);
 };
@@ -1371,23 +1371,23 @@ struct AllocationBase
         return 0;
     }
 };
-struct FUN_0098ed80_shell : public AllocationBase
+struct SetSize_Class : public AllocationBase
 {
     CombatTarget* m_buffer;
     unsigned int m_iElementCount;
     unsigned int m_pRayCursor;
 
-    void __thiscall FUN_0098ed80(unsigned int, bool);
+    void __thiscall SetSize(unsigned int, bool);
 };
 struct InnerObj
 {
     bool CombatGroup_IsSearching();
 };
-struct FUN_0097fa50_Class
+struct CombatTimer_IsSet_Class
 {
     bool CombatTimer_IsSet();
 };
-struct FUN_00986150_shell
+struct Update_Class
 {
     void CombatGroup_Update();
     void CombatGroup_UpdateCounts();
@@ -1398,11 +1398,11 @@ struct FUN_00986150_shell
     void UpdateGroups();
     unsigned int GetCount();
 };
-extern Setting originalRuntimeFloatSetting487;
-extern Setting originalRuntimeFloatSetting488;
-extern Setting originalRuntimeFloatSetting493;
-extern Setting g_011ceb44;
-extern double _DAT_01012060;
+extern Setting fCombatMusicGroupThreatRatioMin;
+extern Setting fCombatMusicGroupThreatRatioMax;
+extern Setting fCombatGroupCombatStrengthUpdateTime;
+extern Setting fCombatMusicGroupThreatRatioTimer;
+extern double _gModifierZero_01012060_2;
 struct Pair8
 {
     int a;
@@ -1436,10 +1436,10 @@ struct TimeStamp
 struct TimeValue
 {
     float value;
-    void FUN_00435de0(float time);
+    void CombatTargetTimestamp_Class(float time);
 };
 float __cdecl CombatTimer_GetTimer();
-extern float DAT_0108d540;
+extern float kFloat_3p40282e38_0108d540;
 struct EventSource
 {
     EventVector TESObjectREFR_GetWorldLocation();
@@ -1464,19 +1464,19 @@ struct EventRecord
     unsigned char ended;
     EventRecord* Init(EventSource* src, unsigned short eventType);
 };
-struct CombatStamp_985520
+struct MergeCombatData_CombatStamp
 {
     float fTime;
     float __thiscall GetTime();
 };
-struct Block16_985520
+struct MergeCombatData_Block16
 {
     int a;
     int b;
     int c;
     int d;
 };
-struct CombatMemberData_985520
+struct MergeCombatData_CombatMemberData
 {
     void* pActor;
     int iValue04;
@@ -1484,64 +1484,64 @@ struct CombatMemberData_985520
     int unk0C;
     int unk10;
     int unk14;
-    Block16_985520 m18;
-    Block16_985520 m28;
-    Block16_985520 m38;
+    MergeCombatData_Block16 m18;
+    MergeCombatData_Block16 m28;
+    MergeCombatData_Block16 m38;
     unsigned short w48;
     unsigned short w4A;
-    CombatStamp_985520 m4C;
-    CombatStamp_985520 m50;
-    CombatStamp_985520 m54;
-    CombatStamp_985520 m58;
-    CombatStamp_985520 m5C;
-    CombatStamp_985520 m60;
+    MergeCombatData_CombatStamp m4C;
+    MergeCombatData_CombatStamp m50;
+    MergeCombatData_CombatStamp m54;
+    MergeCombatData_CombatStamp m58;
+    MergeCombatData_CombatStamp m5C;
+    MergeCombatData_CombatStamp m60;
     unsigned char b64;
     unsigned char b65;
 
-    void __thiscall MergeCombatData(CombatMemberData_985520* pOther);
+    void __thiscall MergeCombatData(MergeCombatData_CombatMemberData* pOther);
 };
 struct TimeInput
 {
-    float __thiscall BGSWorldLocation_GetDistanceSquared(FUN_00985bb0_Class* owner);
+    float __thiscall BGSWorldLocation_GetDistanceSquared(CombatSearchLocation* owner);
 };
-extern float _DAT_0108d5a0;
-extern double _DAT_0108d598;
-extern double _DAT_01020758;
+extern float kFloat_1p67772e07;
+extern double kDouble_360000;
+extern double kDouble_10;
 float __cdecl BSMIN(float value, float limit);
-struct CombatClock : FUN_00985bb0_Class
+struct CombatClock : CombatSearchLocation
 {
     float __thiscall GetAdjustedTime(TimeInput* timeInput);
 };
-struct FUN_00986740_shell
+struct CopyTargets_Class
 {
     void* unk00;
     void* unk04;
     BSSimpleArray<unsigned int> arr;
 
-    void __thiscall CombatGroup_CopyTargets(FUN_00986740_shell* apGroup);
+    void __thiscall CombatGroup_CopyTargets(CopyTargets_Class* apGroup);
 };
-struct FUN_00986760_sub
+struct BSSimpleArray_CombatTarget_1024_sub
 {
-    unsigned int __thiscall FUN_0044ddc0(int flag);
-    unsigned int __thiscall FUN_0044ddc0();
+    unsigned int __thiscall GetFlags_0044ddc0_2(int flag);
+    unsigned int __thiscall GetFlags_0044ddc0_2();
     void* __thiscall BSSimpleArray_CombatTarget_1024_GetAt(int aiIndex);
 };
-struct FUN_00986760_arg
+struct BSSimpleArray_unsigned_int_1024_arg
 {
-    void __thiscall FUN_006f2290(unsigned int v);
+    void __thiscall SetSize(unsigned int v);
     void __thiscall BSSimpleArray_TESAmmo_1024_SetAt(int i, void* p);
 };
-struct FUN_00986760_cls
+struct FillTargetArray_Class
 {
     char pad[8];
-    FUN_00986760_sub m_08;
+    BSSimpleArray_CombatTarget_1024_sub m_08;
     void __thiscall CombatGroup_AddCombatTargets(int a1);
 };
-struct Ctrl_987820
+struct CombatGroup_Ctrl
 {
     void ClearReferencePointers(Actor* apTarget);
 };
-struct Group_987820
+struct CombatGroup_Group
 {
     unsigned int GetCount();
     Actor* GetAt(int idx);
@@ -1558,27 +1558,27 @@ struct ResultLookup
 };
 struct ResultTimer
 {
-    float FUN_00435e00();
+    float GetElapsedTime_00435e00();
 };
 struct ResultQuery
 {
     bool TryGetQuadForState(int state, ResultQuad* output, float threshold);
 };
 float __cdecl CombatTimer_GetTimer();
-struct B989230Stamp
+struct CombatGroup_Stamp
 {
-    B989230Stamp(float fTime);
+    CombatGroup_Stamp(float fTime);
 
     unsigned int m_uiEventId;
 };
-struct B989230Quad
+struct CombatGroup_Quad
 {
     float x;
     float y;
     float z;
     float w;
 };
-struct B989230Entry
+struct CombatGroup_Entry
 {
     int unk00;
     int unk04;
@@ -1594,19 +1594,19 @@ struct B989230Entry
     int unk2C;
     int unk30;
     int unk34;
-    B989230Quad m_kPathOffset;
+    CombatGroup_Quad m_kPathOffset;
     int unk48;
     int unk4C;
     int unk50;
     int unk54;
     int unk58;
     int unk5C;
-    B989230Stamp m_kStamp;
+    CombatGroup_Stamp m_kStamp;
 };
-class B989230Tracker
+class CombatGroup_Tracker
 {
   public:
-    B989230Entry* CombatGroup_GetCombatTargetForActor(Actor* pkRef);
+    CombatGroup_Entry* CombatGroup_GetCombatTargetForActor(Actor* pkRef);
     void UpdateEntryFromRef(int iUnused, Actor* pkRef);
 };
 struct AvoidVector
@@ -1618,7 +1618,7 @@ struct AvoidPosition
     AvoidVector point;
     unsigned space;
     float BGSWorldLocation_GetDistanceSquared(const AvoidPosition&);
-    AvoidVector& FUN_006815c0();
+    AvoidVector& GetItem_Class_006815c0();
 };
 struct AvoidActor
 {
@@ -1631,9 +1631,9 @@ struct AvoidanceVectorData
 };
 struct AvoidSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern AvoidSetting DAT_011cea50, DAT_011ceb2c, DAT_011ce900;
+extern AvoidSetting fCombatFleeTargetGatherRadius, fCombatFleeTargetAvoidCost, fCombatFleeTargetAvoidRadius;
 struct AvoidWork
 {
     unsigned PathingSolution_GetVirtualNodeCount();
@@ -1670,13 +1670,13 @@ struct LocalResult16
 };
 // Actor side: fills the caller supplied result block and returns its address.
 // Group side: takes the result block, the radius and the actor.
-struct GroupRef00989880
+struct CombatGroup_GroupRef
 {
     void* __thiscall CombatGroup_FindMemberNearLocation(int arWorldLoc, float aRadius, Actor* apIgnoreMember);
 };
 extern NiPoint3 NiPoint3_ZERO;
 extern "C" void* _alloca(size_t size);
-float __cdecl NiSqrt_004579e0(float v);
+float __cdecl ComputeSquareRoot(float v);
 struct ActorPos
 {
     virtual void v000();
@@ -1810,28 +1810,28 @@ struct Grp_Call2 : ActorCombatGroup
 {
     bool CombatGroup_CheckMemberTargetIntersection();
 };
-struct Tag_00989e20_cls
+struct BSMultiBound_Tag_cls
 {
     int unk00;
-    void FUN_004a7290();
+    void BSMultiBound_QShape();
 };
-struct Helper_00989e20_cls
+struct CombatGroup_Helper_cls
 {
-    void SubtractIntoVector(Tag_00989e20_cls* p0, NiPoint3* p1);
-    NiPoint3* FUN_00439e90(NiPoint3* p0, NiPoint3* p1, NiPoint3* p2);
+    void SubtractIntoVector(BSMultiBound_Tag_cls* p0, NiPoint3* p1);
+    NiPoint3* ProjectileLaunched_00439e90(NiPoint3* p0, NiPoint3* p1, NiPoint3* p2);
 };
-struct Vec_00989e20_cls
+struct CombatGroup_Vec_cls
 {
-    NiPoint3* ProcessAndReturnValue_0053d280(float value) const;
+    NiPoint3* Divide_0053d280_2(float value) const;
 };
-struct Blk_00989e20_cls
+struct CombatGroup_Blk_cls
 {
     int a0;
-    Tag_00989e20_cls t;
+    BSMultiBound_Tag_cls t;
     int a8;
     int ac;
 };
-struct FUN_00989e20_cls
+struct ComputeMemberBoundingSphere_Class
 {
     void ExpandBounds(NiPoint3* arr, int n);
     void CombatGroup_ComputeMemberBoundingSphere(NiPoint3* arCenter);
@@ -1970,7 +1970,7 @@ struct BoundsActor
     virtual void slot124();
     virtual const BoundsVector& GetBoundsPoint();
 };
-extern bool DAT_0108d57c[8][3];
+extern bool g_aabBoxCornerUsesMin[8][3];
 struct BoundsGroup
 {
     unsigned int CombatGroup_GetMemberCount();
@@ -1985,16 +1985,16 @@ struct SearchNodeArrayOwner
     unsigned int unk0C;
     unsigned int unk10;
     unsigned int unk14;
-    MyArr_0098a3c0 nodes;
+    BSSimpleArray_UnreachableLocation_1024_MyArr nodes;
 };
-struct FUN_0098a4d0_sub
+struct CombatGroup_sub
 {
     virtual int Slot0(int arg);
     virtual void Slot1();
     virtual void Slot2();
     virtual double Slot3(int arg);
 };
-struct FUN_0098a4d0_item
+struct CombatGroup_item
 {
     int unk00;
     int unk04;
@@ -2037,9 +2037,9 @@ struct FUN_0098a4d0_item
     int unk98;
     int unk9C;
     int unkA0;
-    FUN_0098a4d0_sub sub;
+    CombatGroup_sub sub;
 };
-struct FUN_0098a4d0_class : FUN_0098a410_shell
+struct ComputeMemberHealthPercentage_Class_0098a4d0 : FindMemberWithStrategyAssignment_Class
 {
     float ComputeAverageRatio();
 };
@@ -2613,7 +2613,7 @@ struct CombatEntryObj
 struct Probe16
 {
     int a, b, c;
-    void FUN_006815c0();
+    void GetItem_Class_006815c0();
 };
 struct RefTarget
 {
@@ -2629,20 +2629,20 @@ struct CombatSearchCls
     CombatEntryObj* GetIntAt(int i);
     bool CheckOtherEntriesForTarget(CombatEntryObj* a1, CombatGroupTarget* a2);
 };
-struct FUN_0098cb30_obj
+struct GetMemberCombatStrength_Class_0098cb30
 {
     Actor* m_pInner;
     int unk04;
     int unk08;
     float m_iThirdValue;
 };
-struct FUN_0098cb30_res
+struct CombatController_res
 {
-    FUN_0098cb30_res* CombatController_GetCombatState();
-    float FUN_00453700();
-    bool IsFleeing_00981990();
+    CombatController_res* CombatController_GetCombatState();
+    float GetCoverOffset();
+    bool IsFleeing();
 };
-struct FUN_0098cb30_cls
+struct GetMemberCombatStrength_Class
 {
     int unk00;
     int unk04;
@@ -2694,7 +2694,7 @@ struct FUN_0098cb30_cls
     int unkBC;
     float m_c0;
     unsigned int CombatGroup_GetMemberCount();
-    FUN_0098cb30_obj* CombatGroup_GetCombatMember(unsigned int aiIndex);
+    GetMemberCombatStrength_Class_0098cb30* CombatGroup_GetCombatMember(unsigned int aiIndex);
     float GetModifierSum(Actor* a1);
 };
 extern double _gModifierZero;
@@ -2717,7 +2717,7 @@ class B8EB30Group
 class B98EBC0Array
 {
   public:
-    int* GetElementAddress_006bf670(int iIndex);
+    int* GetElementAddress(int iIndex);
     int* GetElementAt(int iIndex);
 };
 struct SimpleArrayRemove
@@ -2732,16 +2732,16 @@ struct SimpleArrayRemove
     void Clear(bool bFree);
     bool BSSimpleArray_HasSufficientCapacity();
     unsigned int BSSimpleArray_GetOptimalCapacity();
-    void FUN_0042fb60(void* pDest, void* pSrc, unsigned int ItemUpdateArray);
-    void FUN_0072ba80(void* pStart, unsigned int ItemUpdateArray);
-    void FUN_006a8500();
+    void MoveItems(void* pDest, void* pSrc, unsigned int ItemUpdateArray);
+    void DestructItems(void* pStart, unsigned int ItemUpdateArray);
+    void DeallocateBuffer();
 
-    void RemoveArrayTail_0098ebe0(unsigned int uiStart, unsigned int ItemUpdateArray, bool bShrink);
+    void RemoveArrayTail(unsigned int uiStart, unsigned int ItemUpdateArray, bool bShrink);
 };
-unsigned int __cdecl FUN_0042f5a0(unsigned int, unsigned int);
+unsigned int __cdecl SpanIndex_0042f5a0(unsigned int, unsigned int);
 struct RemovalOperations
 {
-    void FUN_0072ba80(void*, unsigned int);
+    void DestructItems(void*, unsigned int);
     void BSSimpleArray_CombatTarget_1024_MoveItems(void*, void*, unsigned int);
 };
 struct RemovalArray : RemovalOperations
@@ -2790,20 +2790,20 @@ class C98F840Allocator
   public:
     void BSSimpleArray_CombatTarget_1024_ConstructItems(C98F840Element* pkElements, unsigned int ItemUpdateArray);
 };
-struct FUN_009d3390_sub
+struct PathingCoverLocation_sub
 {
     int unk00;
     unsigned char CallA();
     unsigned char CallB();
 };
-struct FUN_009d3390_cls
+struct CombatCoverLocation
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
-    FUN_009d3390_sub m14;
+    PathingCoverLocation_sub m14;
     int unk18;
     int unk1c;
     int unk20;
@@ -2876,11 +2876,11 @@ struct Member138
     unsigned int unk08;
     unsigned int unk0c;
     ~Member138();
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     char*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
 };
-extern CombatManager* g_011f1958;
-struct FUN_00985f90
+extern CombatManager* BGSSaveLoadGlobalDataWorldspacePtr_011f1958;
+struct CombatGroup_Class_00985f90
 {
     unsigned int unk000;
     unsigned int unk004;
@@ -2957,7 +2957,7 @@ struct FUN_00985f90
     unsigned int CombatGroup_GetMemberCount();
     void* GetIntAt(unsigned int);
     void RebuildDebugVisuals(bool);
-    ~FUN_00985f90();
+    ~CombatGroup_Class_00985f90();
 };
 struct ActorMergeData;
 struct MergeActor : ActorV
@@ -3101,7 +3101,7 @@ struct MergeActor : ActorV
     virtual void v3f4();
     virtual void v3f8();
     virtual void SetCombatGroup(ActorMergeData* group);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct MergeTarget
 {
@@ -3125,7 +3125,7 @@ struct MergeMembers : CombatgroupOffset08View
 struct MergeEntries
 {
     unsigned int unk00, unk04, unk08, unk0c;
-    unsigned int FUN_007cb2e0(int& entry);
+    unsigned int AddUninitialized(int& entry);
 };
 struct ActorMergeData
 {
@@ -3206,8 +3206,8 @@ struct ActorMergeData
     MergeEntries entries;
     unsigned int unk148, unk14c, unk150;
     char state;
-    MergeTargets* FUN_00413f40();
-    MergeMembers* FUN_00500940();
+    MergeTargets* GetName_Class();
+    MergeMembers* GetHeader_00500940();
     bool CombatGroup_CanAddTarget(MergeActor* apActor);
     bool CombatGroup_AddMember(MergeActor* actor);
     bool CombatGroup_AddTarget(MergeActor* apActor);
@@ -3355,7 +3355,7 @@ struct DebugNode
     static void* operator new(unsigned int);
     static void operator delete(void*);
     DebugNode* NiAVObject_GetParent();
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    void SetTranslate_004bc1f0(float, float, float);
     void NiAVObject_SetTranslate(const DebugPoint&);
     void NiAVObject_AttachProperty(DebugMaterial*);
     void UpdateProperties();
@@ -3365,17 +3365,17 @@ struct DebugNodePtr
 {
     DebugNode* ptr;
     DebugNode* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(DebugNode*);
+    void Reset_Class_0066b0d0(DebugNode*);
 };
 void* Object_DispatchCommandFour(unsigned int);
-void FUN_00aa13f0(void*);
+void ForwardPointerArgument(void*);
 __forceinline void* DebugNode::operator new(unsigned int n)
 {
     return Object_DispatchCommandFour(n);
 }
 __forceinline void DebugNode::operator delete(void* p)
 {
-    FUN_00aa13f0(p);
+    ForwardPointerArgument(p);
 }
 __forceinline void* DebugMaterial::operator new(unsigned int n)
 {
@@ -3383,14 +3383,14 @@ __forceinline void* DebugMaterial::operator new(unsigned int n)
 }
 __forceinline void DebugMaterial::operator delete(void* p)
 {
-    FUN_00aa13f0(p);
+    ForwardPointerArgument(p);
 }
 struct DebugDetach
 {
     void TaskQueueInterface_QueueNodeDetach();
 };
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
-DebugDetach* __stdcall FUN_004537b0(DebugNode*);
+DebugDetach* __stdcall GetInstance_004537b0(DebugNode*);
 struct DebugScene
 {
     DebugNode* TESObjectCELL_GetMarkerNode();
@@ -3654,22 +3654,22 @@ struct DebugActor
     virtual void v253();
     virtual DebugGroup* Group();
     unsigned int TESObjectREFR_GetSpace();
-    DebugScene* FUN_008d6f30();
-    float FUN_008be1b0();
+    DebugScene* GetParentCell_008d6f30_2();
+    float Actor_GetRadius();
 };
-extern DebugActor* DAT_011dea3c;
-extern DebugActor* DAT_011dea24;
+extern DebugActor* g_thePlayer_011dea3c_2;
+extern DebugActor* g_pDebugTextRef;
 struct DebugSetting
 {
-    bool* FUN_00408d60();
+    bool* Bool_00408d60();
 };
-extern DebugSetting DAT_011f1824, DAT_011f1858, DAT_011f1814;
-extern bool DAT_011a4d34;
-extern float DAT_011a4d2c;
+extern DebugSetting bDebugCombatGroupClusters, bDebugCombatGroups2, bDebugCombatSearch;
+extern bool g_bCombatClusterDebugSuppressed;
+extern float g_fCombatClusterRadius;
 struct DebugSearchPoint
 {
-    const DebugPoint& FUN_006815c0();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    const DebugPoint& GetItem_Class_006815c0();
+    unsigned int GetFormID_0084e3a0_2();
     DebugColor GetEffectColor();
 };
 struct DebugMember
@@ -3689,13 +3689,13 @@ struct DebugPair
 struct DebugPoints
 {
     int unk00, unk04, unk08, unk0c;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     DebugSearchPoint*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
 };
 struct DebugPairs
 {
     int unk00, unk04, unk08, unk0c;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     DebugPair* BSSimpleArray_NiPoint3_1024_GetAt(unsigned int);
 };
 struct DebugBuilder
@@ -3731,7 +3731,7 @@ __forceinline void* DebugBuilder::operator new(unsigned int n)
 }
 __forceinline void DebugBuilder::operator delete(void* p)
 {
-    FUN_00aa13f0(p);
+    ForwardPointerArgument(p);
 }
 struct DebugBuilderPtr
 {
@@ -3757,7 +3757,7 @@ DebugNode* BSTestObjects_CreateCircle(float, int, const DebugColor*);
 DebugNode* BSTestObjects_CreateCappedCylinder(float, float, float, int, int, const DebugColor*);
 DebugNode* BSTestObjects_CreateSphere(float, int, int, const DebugColor*);
 void AddNoLightingPropertyRecurse(DebugNode*);
-void FUN_00b57e30(DebugNode*, int, int);
+void PrepareObject(DebugNode*, int, int);
 struct DebugGroup
 {
     unsigned int id;
@@ -3842,7 +3842,7 @@ struct DebugGroup
     unsigned int CombatGroup_GetMemberCount();
     DebugMember* CombatGroup_GetCombatMember(unsigned int);
     DebugActor* GetIntAt(unsigned int);
-    unsigned int FUN_00988750();
+    unsigned int GetFlags();
     DebugSearchPoint* ForwardToMember(unsigned int);
     void RebuildDebugVisuals(bool);
 };
@@ -3854,16 +3854,16 @@ struct Group;
 struct SenseData;
 typedef SenseData Sense;
 struct Hit;
-extern float DAT_0108d540;
+extern float kFloat_3p40282e38_0108d540;
 float __cdecl CombatTimer_GetTimer();
 float __cdecl BSMIN(float, float);
-extern Setting DAT_011cd45c, DAT_011ce9b4;
+extern Setting fSneakNoticedMin, fCombatDetectionBufferTime;
 struct Time
 {
     int value;
-    void FUN_00435de0(float);
-    float AStarSearch_EvaluateValue_006a7f50();
-    float FUN_00435e00();
+    void CombatTargetTimestamp_Class(float);
+    float GetX_006a7f50();
+    float GetElapsedTime_00435e00();
 };
 
 struct PositionData
@@ -3873,7 +3873,7 @@ struct PositionData
     void BGSWorldLocation_BGSWorldLocation();
     float BGSWorldLocation_GetDistanceSquared(Position*);
     void SetTripleAndValue(NiPoint3*, void*);
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
 };
 typedef PositionData Position;
 struct SenseData
@@ -3888,7 +3888,7 @@ struct SenseData
     bool visible;
     char unk1f;
     int score20;
-    void FUN_0066e590();
+    void ConstructDetectionState_Class();
 };
 typedef SenseData Sense;
 struct Target
@@ -4245,13 +4245,13 @@ struct Process
     virtual void v500();
     virtual Sense* v504(Actor*, int);
 };
-extern Actor* DAT_011dea3c;
+extern Actor* g_thePlayer_011dea3c_2;
 void __cdecl Script_SetActionFlag(void*, void*, int);
 struct Manager
 {
     void TryStartDialogue(Actor*, Actor*, int, int, int, int);
 };
-extern Manager* DAT_011f1708;
+extern Manager* xCombatMgr_011f1708;
 struct Group
 {
     int unk00;
@@ -4355,31 +4355,31 @@ void Group::CombatGroup_GetTargetDetectionLevel(Actor* apAttacker, Actor* apTarg
     *arbTargetLineOfSight = false;
     *arbTarget360LineOfSight = false;
     *result = -100;
-    temp0Local20.FUN_00435de0(-DAT_0108d540);
+    temp0Local20.CombatTargetTimestamp_Class(-kFloat_3p40282e38_0108d540);
     *arfLastTargetDetectedTimeStamp = temp0Local20;
     targetLocal40 = CombatGroup_GetCombatTargetForActor(apTarget);
     if (targetLocal40)
     {
         previousLocal5 = targetLocal40->score;
-        if (targetLocal40->updateTime.AStarSearch_EvaluateValue_006a7f50() < CombatTimer_GetTimer())
+        if (targetLocal40->updateTime.GetX_006a7f50() < CombatTimer_GetTimer())
         {
             maximumLocal6 = -100;
             highestLocal52 = -100;
             missingLocal40 = false;
-            if (!targetLocal40->search.GetHavokWorldObjectCountInSceneGraph_0084e3a0())
+            if (!targetLocal40->search.GetFormID_0084e3a0_2())
                 missingLocal40 = true;
             bestLocal4 = 0;
             targetLocal40->detectedCount = 0;
             targetLocal40->visibleCount = 0;
             nearestLocal9.BGSWorldLocation_BGSWorldLocation();
-            newestLocal2.FUN_00435de0(-DAT_0108d540);
+            newestLocal2.CombatTargetTimestamp_Class(-kFloat_3p40282e38_0108d540);
             countLocal20 = CombatGroup_GetMemberCount();
             for (indexLocal5 = 0; indexLocal5 < countLocal20; indexLocal5++)
             {
                 memberLocal19 = GetIntAt(indexLocal5);
-                senseLocal1 = reinterpret_cast<Process*>(memberLocal19->FUN_008d8520())->v504(apTarget, 0);
-                fallbackLocal15.FUN_0066e590();
-                if (memberLocal19->FUN_00931850() && apTarget->FUN_00931850())
+                senseLocal1 = reinterpret_cast<Process*>(memberLocal19->BSShaderNoLightingProperty_GetBaseTexture())->v504(apTarget, 0);
+                fallbackLocal15.ConstructDetectionState_Class();
+                if (memberLocal19->GetCurrentProcessLevel_00931850() && apTarget->GetCurrentProcessLevel_00931850())
                 {
                     memberLocal19->TESObjectREFR_GetWorldLocation(reinterpret_cast<::Position*>(&originLocal30));
                     apTarget->TESObjectREFR_GetWorldLocation(reinterpret_cast<::Position*>(&destinationLocal23));
@@ -4405,9 +4405,9 @@ void Group::CombatGroup_GetTargetDetectionLevel(Actor* apAttacker, Actor* apTarg
                     {
                         if (highestLocal52 < senseLocal1->score20)
                             highestLocal52 = senseLocal1->score20;
-                        if (scoreLocal7 == (int)*DAT_011cd45c.Setting_Float_00403e20() + 1 &&
-                            senseLocal1->score20 > *DAT_011cd45c.Setting_Float_00403e20())
-                            scoreLocal7 = (int)*DAT_011cd45c.Setting_Float_00403e20();
+                        if (scoreLocal7 == (int)*fSneakNoticedMin.Float_00403e20() + 1 &&
+                            senseLocal1->score20 > *fSneakNoticedMin.Float_00403e20())
+                            scoreLocal7 = (int)*fSneakNoticedMin.Float_00403e20();
                     }
                     stateLocal7 = reinterpret_cast<CombatState*>(memberLocal19->GetCombatController());
                     if (!stateLocal7 || stateLocal7->CombatController_GetTarget() != apTarget ||
@@ -4427,49 +4427,49 @@ void Group::CombatGroup_GetTargetDetectionLevel(Actor* apAttacker, Actor* apTarg
                             bestLocal4 = memberLocal19;
                         }
                     }
-                    if (missingLocal40 && senseLocal1->time.AStarSearch_EvaluateValue_006a7f50() > newestLocal2.AStarSearch_EvaluateValue_006a7f50())
+                    if (missingLocal40 && senseLocal1->time.GetX_006a7f50() > newestLocal2.GetX_006a7f50())
                     {
                         nearestLocal9.SetTripleAndValue(&senseLocal1->point, memberLocal19->TESObjectREFR_GetSpace());
                         newestLocal2 = senseLocal1->time;
                     }
                 }
             }
-            if (maximumLocal6 <= (int)*DAT_011cd45c.Setting_Float_00403e20() && targetLocal40->cooldown.FUN_00435e00() < 1.0)
-                maximumLocal6 = (int)(*DAT_011cd45c.Setting_Float_00403e20() + 1.0);
+            if (maximumLocal6 <= (int)*fSneakNoticedMin.Float_00403e20() && targetLocal40->cooldown.GetElapsedTime_00435e00() < 1.0)
+                maximumLocal6 = (int)(*fSneakNoticedMin.Float_00403e20() + 1.0);
             if (CombatGroup_IsSearching() && previousLocal5 <= 0 && maximumLocal6 > 0)
             {
-                if (targetLocal40->activeTime.AStarSearch_EvaluateValue_006a7f50() != -DAT_0108d540)
-                    DAT_011f1708->TryStartDialogue(bestLocal4, apTarget, 4, 9, 1, 0);
+                if (targetLocal40->activeTime.GetX_006a7f50() != -kFloat_3p40282e38_0108d540)
+                    xCombatMgr_011f1708->TryStartDialogue(bestLocal4, apTarget, 4, 9, 1, 0);
                 else
                 {
                     for (index2Local31 = 0; index2Local31 < countLocal20; index2Local31++)
                     {
                         member2Local23 = GetIntAt(index2Local31);
-                        if (member2Local23 != DAT_011dea3c)
+                        if (member2Local23 != g_thePlayer_011dea3c_2)
                             Script_SetActionFlag(member2Local23->GetCombatTarget(), member2Local23->BSFile_GetDevice(), 0x8000);
                     }
-                    DAT_011f1708->TryStartDialogue(bestLocal4, apTarget, 4, 3, 1, 0);
+                    xCombatMgr_011f1708->TryStartDialogue(bestLocal4, apTarget, 4, 3, 1, 0);
                 }
             }
             targetLocal40->score = maximumLocal6;
             {
-                temp1Local7.FUN_00435de0(CombatTimer_GetTimer());
+                temp1Local7.CombatTargetTimestamp_Class(CombatTimer_GetTimer());
                 targetLocal40->updateTime = temp1Local7;
             }
             apTarget->TESObjectREFR_GetWorldLocation(reinterpret_cast<::Position*>(&currentLocal8));
             if (maximumLocal6 > 0)
             {
-                temp2Local6.FUN_00435de0(CombatTimer_GetTimer());
+                temp2Local6.CombatTargetTimestamp_Class(CombatTimer_GetTimer());
                 targetLocal40->activeTime = temp2Local6;
             }
-            if (targetLocal40->activeTime.FUN_00435e00() < *DAT_011ce9b4.Setting_Float_00403e20())
+            if (targetLocal40->activeTime.GetElapsedTime_00435e00() < *fCombatDetectionBufferTime.Float_00403e20())
                 targetLocal40->search = currentLocal8;
             else if (missingLocal40)
                 targetLocal40->search = nearestLocal9;
-            if (maximumLocal6 > (int)*DAT_011cd45c.Setting_Float_00403e20())
+            if (maximumLocal6 > (int)*fSneakNoticedMin.Float_00403e20())
             {
                 {
-                    temp3Local31.FUN_00435de0(CombatTimer_GetTimer());
+                    temp3Local31.CombatTargetTimestamp_Class(CombatTimer_GetTimer());
                     targetLocal40->alertTime = temp3Local31;
                 }
                 targetLocal40->lastKnown = currentLocal8;
@@ -4479,21 +4479,21 @@ void Group::CombatGroup_GetTargetDetectionLevel(Actor* apAttacker, Actor* apTarg
             {
                 targetLocal40->seen = currentLocal8;
                 {
-                    temp4Local2.FUN_00435de0(CombatTimer_GetTimer());
+                    temp4Local2.CombatTargetTimestamp_Class(CombatTimer_GetTimer());
                     targetLocal40->seenTime = temp4Local2;
                 }
             }
-            if (highestLocal52 > *DAT_011cd45c.Setting_Float_00403e20() && CombatGroup_IsSearching())
+            if (highestLocal52 > *fSneakNoticedMin.Float_00403e20() && CombatGroup_IsSearching())
             {
-                hitLocal9 = reinterpret_cast<Process*>(apTarget->FUN_008d8520())->vf8(apTarget);
-                if (hitLocal9 && hitLocal9->time.FUN_00435e00() < 5.0 &&
-                    hitLocal9->time.AStarSearch_EvaluateValue_006a7f50() > targetLocal40->hitTime.AStarSearch_EvaluateValue_006a7f50())
+                hitLocal9 = reinterpret_cast<Process*>(apTarget->BSShaderNoLightingProperty_GetBaseTexture())->vf8(apTarget);
+                if (hitLocal9 && hitLocal9->time.GetElapsedTime_00435e00() < 5.0 &&
+                    hitLocal9->time.GetX_006a7f50() > targetLocal40->hitTime.GetX_006a7f50())
                 {
                     strengthLocal6 = 0;
                     if (highestLocal52 > 0)
                         strengthLocal6 = BSMIN((float)(highestLocal52 / 20.0), 5.0f) + 55.0;
                     else
-                        strengthLocal6 = (highestLocal52 - (int)*DAT_011cd45c.Setting_Float_00403e20()) / 2.0 + 40.0;
+                        strengthLocal6 = (highestLocal52 - (int)*fSneakNoticedMin.Float_00403e20()) / 2.0 + 40.0;
                     impactLocal48.BGSWorldLocation_BGSWorldLocation();
                     impactLocal48.SetTripleAndValue(&hitLocal9->point, apTarget->TESObjectREFR_GetSpace());
                     CombatGroup_AddSearchLocation(&impactLocal48, strengthLocal6, 0);
@@ -4503,7 +4503,7 @@ void Group::CombatGroup_GetTargetDetectionLevel(Actor* apAttacker, Actor* apTarg
         }
         else
         {
-            reusedLocal18 = apAttacker ? reinterpret_cast<Process*>(apAttacker->FUN_008d8520())->v504(apTarget, 0) : 0;
+            reusedLocal18 = apAttacker ? reinterpret_cast<Process*>(apAttacker->BSShaderNoLightingProperty_GetBaseTexture())->v504(apTarget, 0) : 0;
             if (reusedLocal18)
             {
                 *arbTargetLineOfSight = reusedLocal18->visible;
@@ -4517,27 +4517,27 @@ void Group::CombatGroup_GetTargetDetectionLevel(Actor* apAttacker, Actor* apTarg
 }
 template <class T> class SettingT;
 class GameSettingCollection;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting382;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting383;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting384;
-float& __fastcall Setting_Float_00403e20(float* pValue);
-extern float DAT_010162c0;
+extern SettingT<GameSettingCollection> fMovementTargetAvoidRadiusMult;
+extern SettingT<GameSettingCollection> fMovementTargetAvoidRadius;
+extern SettingT<GameSettingCollection> fMovementTargetAvoidCost;
+float& __fastcall Float_00403e20(float* pValue);
+extern float kFloat_2_010162c0;
 struct Pos9892
 {
     float x;
     float y;
     float z;
 
-    Pos9892 FUN_00439e90(const Pos9892& kOther) const;
+    Pos9892 ProjectileLaunched_00439e90(const Pos9892& kOther) const;
     Pos9892 SubtractIntoVector(const Pos9892& kOther) const;
-    Pos9892 ProcessAndReturnValue_0053d280(float fScale) const;
-    float FUN_004a7290() const;
+    Pos9892 Divide_0053d280_2(float fScale) const;
+    float BSMultiBound_QShape() const;
 };
-struct FUN_006915d0
+struct Initialize_Class
 {
     float m_af[9];
 
-    FUN_006915d0(const Pos9892& kPos);
+    Initialize_Class(const Pos9892& kPos);
 };
 struct AvoidMember9892
 {
@@ -4668,7 +4668,7 @@ struct AvoidMember9892
     virtual void v124();
     virtual Pos9892* GetPos();
 };
-struct FUN_009892a0_shell
+struct CreateMovementAvoidNodeArray_Class
 {
     unsigned int PathingSolution_GetVirtualNodeCount();
     AvoidMember9892* CombatGroup_GetTarget(unsigned int aiIndex);
@@ -4706,15 +4706,15 @@ struct Location
     unsigned int unk00, unk04, unk08, unk0c;
     bool BGSWorldLocation_IsLocationLoaded();
     bool BGSWorldLocation_GetCellOrWorld(unsigned int*, unsigned int*);
-    void* FUN_006815c0();
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* GetItem_Class_006815c0();
+    void* GetFormID_0084e3a0_2();
 };
 struct Timer
 {
     unsigned int unk00, unk04;
-    bool FUN_008d7f80();
+    bool Check();
     void CombatTimer_ForceTrigger();
-    void FUN_008d7f40(float);
+    void Start_008d7f40(float);
 };
 struct Region
 {
@@ -4722,8 +4722,8 @@ struct Region
     Region(const NiPoint3&, unsigned int, unsigned int);
     Region(Actor*);
     ~Region();
-    bool FUN_006dd6f0(int);
-    void FUN_006f4ed0(void*);
+    bool ResolveNavMeshInfo(int);
+    void SetLocation(void*);
     bool PathingLocation_HasNavMesh();
 };
 struct RegionArray
@@ -4731,8 +4731,8 @@ struct RegionArray
     unsigned int unk00, unk04, unk08, unk0c, unk10;
     RegionArray(unsigned int, int, int);
     ~RegionArray();
-    void FUN_006cf1b0(const Region&);
-    unsigned int FUN_0044ddc0();
+    void BSSimpleArray_PathingLocation_1024_Add(const Region&);
+    unsigned int GetFlags_0044ddc0_2();
 };
 struct FloatArray
 {
@@ -4769,9 +4769,9 @@ struct Shape
     static __forceinline void* operator new(unsigned int);
     static __forceinline void operator delete(void*)
     {}
-    float FUN_004a7bd0();
+    float GetRadius();
     void Reset();
-    void Initialize_006e0320(const Region&, float);
+    void Initialize(const Region&, float);
     void PathingLOSGridMap_SetSightRadius(float);
 };
 void* Object_DispatchCommandFour(unsigned int);
@@ -4783,21 +4783,21 @@ struct ShapePtr
 {
     Shape* value;
     Shape* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(Shape*);
+    void Reset_Class_0066b0d0(Shape*);
 };
-extern Setting DAT_011ce9b4, DAT_011ce528, DAT_011cf870, DAT_011cf42c, DAT_011ce43c;
-extern double DAT_0106d508;
-extern float DAT_0108d540;
-extern Actor* DAT_011dea3c;
+extern Setting fCombatDetectionBufferTime, fCombatDetectionLostTime, fCombatSearchAreaUpdateTime, fCombatSearchSightRadius, fCombatSearchUpdateTime;
+extern double kDouble_0p99;
+extern float kFloat_3p40282e38_0108d540;
+extern Actor* g_thePlayer_011dea3c_2;
 struct Manager
 {
     void TryStartDialogue(Actor*, Actor*, int, int, int, int);
 };
-extern Manager* DAT_011f1708;
-bool FUN_006d6f80(unsigned int, unsigned int, const NiPoint3&, NiPoint3&);
-float FUN_004b1480(float);
+extern Manager* xCombatMgr_011f1708;
+bool FindClosestPointOnNavmesh(unsigned int, unsigned int, const NiPoint3&, NiPoint3&);
+float ClampAngle(float);
 void BuildPathNodeHolder(ShapePtr*, RegionArray*, FloatArray*);
-unsigned int FUN_00944460(unsigned int, unsigned int);
+unsigned int RandomInt(unsigned int, unsigned int);
 struct Group
 {
     unsigned int unk0;
@@ -4891,7 +4891,7 @@ struct Group
     void CombatGroup_UpdateSearch();
 };
 // @fnv 0x0098a580
-// src: XBOX_PDB 0x0098a580
+// src: XBOX_RETAIL_PDB 0x0098a580
 // pdb: CombatGroup::UpdateSearch | CombatGroup.obj | retail, upstream name already matches, high
 // pdb locals: bdontSearch, itargetCount, i, pcombatTarget, ilostTargetCount, itargetedTargets, pmember, bsearchAreaChanged, idialogueMember, imemberCount, ptarget, pcell, pworld, closestPoint, searchPathingCenter, Headings, Locations, memberPathingLocation, fseenPercent
 void Group::CombatGroup_UpdateSearch()
@@ -4911,7 +4911,7 @@ void Group::CombatGroup_UpdateSearch()
                 for (unsigned int index = 0; index < total; index++)
                 {
                     Target* target = CombatGroup_GetCombatTarget(index);
-                    if (target->point.FUN_00435e00() < *DAT_011ce9b4.Setting_Float_00403e20())
+                    if (target->point.GetElapsedTime_00435e00() < *fCombatDetectionBufferTime.Float_00403e20())
                     {
                         CombatGroup_ClearSearch();
                         break;
@@ -4926,7 +4926,7 @@ void Group::CombatGroup_UpdateSearch()
             for (unsigned int index = 0; index < total; index++)
             {
                 Target* target = CombatGroup_GetCombatTarget(index);
-                if (target->point.FUN_00435e00() >= *DAT_011ce528.Setting_Float_00403e20())
+                if (target->point.GetElapsedTime_00435e00() >= *fCombatDetectionLostTime.Float_00403e20())
                     farCountSlot0++;
                 if (target->flags)
                     flaggedSlot0++;
@@ -4939,19 +4939,19 @@ void Group::CombatGroup_UpdateSearch()
     {
         if (focus && (focus->DidPathingFail() || !focus->IsWaitingOnPath()))
             focus = 0;
-        if (updateTimer.FUN_008d7f80())
+        if (updateTimer.Check())
         {
-            if (shape.Modelloader_GetReferencedThis() && shape.Modelloader_GetReferencedThis()->FUN_004a7bd0() > DAT_0106d508)
+            if (shape.Modelloader_GetReferencedThis() && shape.Modelloader_GetReferencedThis()->GetRadius() > kDouble_0p99)
             {
                 shape.Modelloader_GetReferencedThis()->Reset();
                 generation++;
                 refreshTimer.CombatTimer_ForceTrigger();
             }
             bool refreshSlot1 = false;
-            if (refreshTimer.FUN_008d7f80())
+            if (refreshTimer.Check())
             {
                 refreshSlot1 = UpdateAndCheckChanged();
-                refreshTimer.FUN_008d7f40(*DAT_011cf870.Setting_Float_00403e20());
+                refreshTimer.Start_008d7f40(*fCombatSearchAreaUpdateTime.Float_00403e20());
             }
             if (location.BGSWorldLocation_IsLocationLoaded())
             {
@@ -4963,17 +4963,17 @@ void Group::CombatGroup_UpdateSearch()
                     {
                         // Keep the original three-float position and its initialization call.
                         NiPoint3 selected;
-                        selected.FUN_006815c0();
-                        if (FUN_006d6f80(endSlot0, start, position, selected))
+                        selected.GetItem_Class_006815c0();
+                        if (FindClosestPointOnNavmesh(endSlot0, start, position, selected))
                         {
                             Region region(selected, start, endSlot0);
-                            if (region.FUN_006dd6f0(0))
+                            if (region.ResolveNavMeshInfo(0))
                             {
-                                region.FUN_006f4ed0(location.FUN_006815c0());
+                                region.SetLocation(location.GetItem_Class_006815c0());
                                 if (!shape.Modelloader_GetReferencedThis())
-                                    shape.FUN_0066b0d0(new Shape);
-                                shape.Modelloader_GetReferencedThis()->Initialize_006e0320(region, radius);
-                                shape.Modelloader_GetReferencedThis()->PathingLOSGridMap_SetSightRadius(*DAT_011cf42c.Setting_Float_00403e20());
+                                    shape.Reset_Class_0066b0d0(new Shape);
+                                shape.Modelloader_GetReferencedThis()->Initialize(region, radius);
+                                shape.Modelloader_GetReferencedThis()->PathingLOSGridMap_SetSightRadius(*fCombatSearchSightRadius.Float_00403e20());
                                 changed = 1;
                             }
                         }
@@ -4981,7 +4981,7 @@ void Group::CombatGroup_UpdateSearch()
                 }
             }
             else if (shape.Modelloader_GetReferencedThis())
-                shape.FUN_0066b0d0(0);
+                shape.Reset_Class_0066b0d0(0);
             if (shape.Modelloader_GetReferencedThis())
             {
                 unsigned int memberCount = CombatGroup_GetMemberCount();
@@ -4990,36 +4990,36 @@ void Group::CombatGroup_UpdateSearch()
                 for (unsigned int memberIndex = 0; memberIndex < memberCount; memberIndex++)
                 {
                     Actor* member = GetIntAt(memberIndex);
-                    if (member->TESObjectREFR_GetSpace() != location.GetHavokWorldObjectCountInSceneGraph_0084e3a0())
+                    if (member->TESObjectREFR_GetSpace() != location.GetFormID_0084e3a0_2())
                         continue;
                     Region memberRegionSlot0(member);
                     if (memberRegionSlot0.PathingLocation_HasNavMesh())
                     {
-                        regionsSlot11.FUN_006cf1b0(memberRegionSlot0);
+                        regionsSlot11.BSSimpleArray_PathingLocation_1024_Add(memberRegionSlot0);
                         // The local Heading(0) view dispatched this same 0x2BC virtual slot.
-                        headingsSlot11.AppendFloat(FUN_004b1480(member->GetCurrentTargetDistance(false)));
+                        headingsSlot11.AppendFloat(ClampAngle(member->GetCurrentTargetDistance(false)));
                     }
                 }
-                if (regionsSlot11.FUN_0044ddc0())
+                if (regionsSlot11.GetFlags_0044ddc0_2())
                 {
-                    float previous = shape.Modelloader_GetReferencedThis()->FUN_004a7bd0();
+                    float previous = shape.Modelloader_GetReferencedThis()->GetRadius();
                     BuildPathNodeHolder(&shape, &regionsSlot11, &headingsSlot11);
-                    if (previous != shape.Modelloader_GetReferencedThis()->FUN_004a7bd0())
+                    if (previous != shape.Modelloader_GetReferencedThis()->GetRadius())
                         changed = 1;
                 }
             }
-            updateTimer.FUN_008d7f40(*DAT_011ce43c.Setting_Float_00403e20());
+            updateTimer.Start_008d7f40(*fCombatSearchUpdateTime.Float_00403e20());
             unsigned int actorCountSlot3 = CombatGroup_GetMemberCount();
-            unsigned int chosenSlot40 = FUN_00944460(0, actorCountSlot3);
+            unsigned int chosenSlot40 = RandomInt(0, actorCountSlot3);
             Actor* actor = GetIntAt(chosenSlot40);
             Actor* otherSlot37 = actor->GetCombatTarget();
-            if (actor != DAT_011dea3c && otherSlot37)
+            if (actor != g_thePlayer_011dea3c_2 && otherSlot37)
             {
                 Target* target = CombatGroup_GetCombatTargetForActor(otherSlot37);
-                if (target && target->point.AStarSearch_EvaluateValue_006a7f50() != -DAT_0108d540)
-                    DAT_011f1708->TryStartDialogue(actor, otherSlot37, 4, 1, 0, 0);
+                if (target && target->point.GetX_006a7f50() != -kFloat_3p40282e38_0108d540)
+                    xCombatMgr_011f1708->TryStartDialogue(actor, otherSlot37, 4, 1, 0, 0);
                 else
-                    DAT_011f1708->TryStartDialogue(actor, otherSlot37, 4, 0, 0, 0);
+                    xCombatMgr_011f1708->TryStartDialogue(actor, otherSlot37, 4, 0, 0, 0);
             }
         }
     }
@@ -5128,12 +5128,12 @@ class CE80Group
 struct LoadPair
 {
     int x, y;
-    void FUN_009a5f20(BGSLoadFormBuffer*);
+    void CombatTimer_LoadGame(BGSLoadFormBuffer*);
 };
 struct LoadRef
 {
     int x;
-    void FUN_009a5ff0(BGSLoadFormBuffer*);
+    void LoadGame(BGSLoadFormBuffer*);
 };
 struct LoadItem
 {
@@ -5205,7 +5205,7 @@ struct ArrItems
 struct ArrNodes
 {
     int x0, x4, x8, xc;
-    void FUN_0098ed80(unsigned int, bool);
+    void SetSize(unsigned int, bool);
     LoadNode* BSSimpleArray_CombatTarget_1024_GetAt(unsigned int);
 };
 struct ArrMembers
@@ -5217,13 +5217,13 @@ struct ArrMembers
 struct ArrExtra
 {
     int x0, x4, x8, xc;
-    void FUN_0098f2f0(unsigned int, bool);
+    void SetSize(unsigned int, bool);
     LoadExtra* GetElementAt(unsigned int);
 };
 struct ArrParents
 {
     int x0, x4, x8, xc;
-    void UpdateState_006a8890(unsigned int, bool);
+    void SetSize(unsigned int, bool);
     ParentNode& GetAt(int);
 };
 struct LoadHandle
@@ -5290,7 +5290,7 @@ struct UpdateElement
 struct UpdateArray
 {
     int unk00, unk04, unk08, unk0c;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     UpdateElement* BSSimpleArray_CombatTarget_1024_GetAt(unsigned int);
     UpdateElement* BSSimpleArray_CombatMember_1024_GetAt(unsigned int);
     void BSSimpleArray_CombatTarget_1024_RemoveFast(unsigned int, unsigned int);
@@ -5300,9 +5300,9 @@ struct UpdateManager
 {
     void CombatManager_TargetLocalActor(unsigned int, UpdateOwner*);
 };
-extern UpdateManager* DAT_011f1958;
-extern const unsigned int DAT_01183028, DAT_011846d4;
-void* FUN_00ec43fb(void*, int, const void*, const void*, int);
+extern UpdateManager* BGSSaveLoadGlobalDataWorldspacePtr_011f1958_2;
+extern const unsigned int FNV_RTTI_TESForm, RTTI_Actor;
+void* FNV_DynamicCast_00ec43fb(void*, int, const void*, const void*, int);
 struct UpdateOwner
 {
     int unk00, unk04;
@@ -5365,7 +5365,7 @@ struct UpdateOwner
     void CombatGroup_UpdateCounts();
     void UpdateElements(unsigned int);
 };
-struct CFUN98fb40Elem
+struct BSSimpleArray_CombatMember_1024_ConstructItems_CFUNElem
 {
     void* pActor;
     unsigned int m_uiGoalFlags;
@@ -5373,9 +5373,9 @@ struct CFUN98fb40Elem
     float m_fClusterOffsetY;
     void* pCluster;
 
-    CFUN98fb40Elem();
+    BSSimpleArray_CombatMember_1024_ConstructItems_CFUNElem();
 };
-struct CFUN98fb40Owner
+struct BSSimpleArray_CombatMember_1024_ConstructItems_CFUNOwner
 {
     void __thiscall BSSimpleArray_CombatMember_1024_ConstructItems(CombatClusterMember* pDest, unsigned int ItemUpdateArray);
 };
@@ -5384,21 +5384,21 @@ struct ScoreValue
     int value;
     ScoreValue(float x);
     ScoreValue();
-    float AStarSearch_EvaluateValue_006a7f50();
-    float FUN_00435e00();
+    float GetX_006a7f50();
+    float GetElapsedTime_00435e00();
 };
 struct PoseData
 {
     float a, b, c;
     int d;
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
     float BGSWorldLocation_GetDistanceSquared(const PoseData*);
 };
 struct MovementPose;
 struct OtherState
 {
     ScoreValue GetValue98();
-    bool GetHasBufferedDetection_0097ee90();
+    bool CombatState_GetHasBufferedDetection();
     bool IsModifierZero();
     bool CombatState_IsLocationUnreachable(const PoseData*, float);
 };
@@ -5413,13 +5413,13 @@ struct ConditionFlag
 };
 struct ConfigSwitch
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
-extern ConfigSwitch DAT_011f1840;
-extern float DAT_0108d540, DAT_0101ff50, DAT_0108d660, DAT_011a4d78, DAT_011a4d74;
-extern float DAT_011a4d70, DAT_011a4d6c, DAT_011a4d68, DAT_011a4d64, DAT_011a4d60;
-extern float DAT_011f18b0, DAT_01032adc, DAT_011a4d5c, DAT_011a4d58, DAT_011a4d54, DAT_011a4d50;
-extern double DAT_01012060, DAT_01023128, DAT_0108d658, DAT_0101db88;
+extern ConfigSwitch bEncounterZoneTargetRestrict;
+extern float kFloat_3p40282e38_0108d540, kFloat_6p28319, kFloat_4p1943e06, g_fTargetScoreBonus_3, g_fTargetScoreBonus_2;
+extern float g_fTargetScoreBonus_1, g_fTargetScoreRecentTimeLimit, g_fTargetScoreBonus_0, g_fTargetScoreMaxDistance, g_fTargetScoreDistanceWeight;
+extern float g_fTargetScoreBonus_4, kFloat_256_01032adc, g_fTargetScorePenalty_3, g_fTargetScorePenalty_2, g_fTargetScorePenalty_1, g_fTargetScorePenalty_0;
+extern double _gModifierZero_01012060, kDouble_0p0174533, kDouble_4p1943e06, kDouble_30;
 struct ActorSelect
 {
     virtual void v000();
@@ -5693,7 +5693,7 @@ struct ActorSelect
     OtherState* CombatController_GetCombatState();
     MovementPose* GetCurrentCombatStyle();
     int TESObjectREFR_GetLocationEncounterZone();
-    bool FUN_00566950();
+    bool IsPlayerTeammate();
     bool IsHostileTo(ActorSelect*, int, int*, int);
     void TESObjectREFR_GetWorldLocation(PoseData*);
     bool Actor_IsFleeing(int);
@@ -5712,7 +5712,7 @@ extern bool __cdecl CombatUtilities_IsActorUsingMelee(ActorSelect*);
 extern bool __cdecl IsWithinAimLimits(ActorSelect*, int, float, float);
 extern bool __cdecl CombatUtilities_CanActorExistInSpace(ActorSelect*, PoseData*);
 extern float __cdecl BSMIN(float, float);
-extern float __cdecl BSMAX_00404010(float, float);
+extern float __cdecl PrjMax_00404010(float, float);
 struct ActorPicker
 {
     int unk00;
@@ -5725,15 +5725,15 @@ struct ActorPicker
     void CombatGroup_GetTargetDetectionLevel(ActorSelect*, ActorSelect*, int*, ScoreValue*, bool*, bool*);
     ActorSelect* CombatGroup_GetBestTarget(ActorSelect*);
 };
-struct B989700Entry
+struct CombatTarget_Entry
 {
     Actor* m_pkRef;
     bool IsElapsedTimeBelowSetting();
 };
-struct B989700List
+struct CombatGroup_List
 {
     unsigned int PathingSolution_GetVirtualNodeCount();
-    B989700Entry* CombatGroup_GetCombatTarget(unsigned int aiIndex);
+    CombatTarget_Entry* CombatGroup_GetCombatTarget(unsigned int aiIndex);
     Actor* FindRefInRadius(B9897F0Point* arWorldLoc, float fRadius, bool abDetectedOnly);
 };
 struct B9898B0Group
@@ -5745,11 +5745,11 @@ struct B9898B0Group
 struct AssessmentSub
 {
     float GetFirstLightParameter();
-    float FUN_00453700();
+    float GetCoverOffset();
 };
 struct AssessmentProcess
 {
-    bool IsFleeing_00981990();
+    bool IsFleeing();
     AssessmentSub* CombatController_GetCombatState();
 };
 struct AssessmentActor : Actor
@@ -5839,7 +5839,7 @@ struct ActQ
     virtual const char* GetNameQ();
     void* GetFormEditorIDLength();
     const char* TESObjectREFR_GetFullName();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct TgtQ
 {
@@ -5849,7 +5849,7 @@ struct TgtQ
 struct TgtLstQ
 {
     int unk00;
-    void FUN_0098eec0(TgtQ* pTarget);
+    void BSSimpleArray_CombatTarget_1024_Add(TgtQ* pTarget);
 };
 struct GrpQ;
 struct UpdQ
@@ -5867,12 +5867,12 @@ struct GrpQ
     bool CombatGroup_IsMember(ActQ*);
     bool CombatGroup_AddTarget(ActQ* apActor);
 };
-struct Owner_9862e0;
-struct Target_9862e0
+struct CombatGroup_Owner;
+struct CombatGroup_Target
 {
     virtual void v0();
-    virtual void v4(Owner_9862e0* owner, void* ctx);
-    int FUN_00726070();
+    virtual void v4(CombatGroup_Owner* owner, void* ctx);
+    int BSstrcat_00726070();
 };
 struct CombatCtx
 {
@@ -5890,10 +5890,10 @@ struct CombatCtx
     int unk2c;
     int unk30;
     int unk34;
-    CombatCtx(Owner_9862e0* apCombatGroup);
+    CombatCtx(CombatGroup_Owner* apCombatGroup);
     ~CombatCtx();
 };
-struct Owner_9862e0
+struct CombatGroup_Owner
 {
     int unk00;
     int unk04;
@@ -5905,7 +5905,7 @@ struct Owner_9862e0
     int unk1c;
     int unk20;
     int unk24;
-    Target_9862e0* m28;
+    CombatGroup_Target* m28;
     bool m2c;
     int unk30;
     int unk34;
@@ -5914,139 +5914,139 @@ struct Owner_9862e0
     int m40;
     TimeValue m44;
     void CombatGroup_ResetMembers();
-    void CombatGroup_ForceCombatGroupStrategy(Target_9862e0* apStrategy);
+    void CombatGroup_ForceCombatGroupStrategy(CombatGroup_Target* apStrategy);
 };
-extern const float DAT_01012054;
-struct FUN_00906f60
+extern const float kFloat_m1_01012054;
+struct Init_Class
 {
     int a;
     int b;
-    FUN_00906f60();
+    Init_Class();
 };
-struct Member08_985d10
+struct CombatGroup_Member08
 {
     int a, b, c, d;
-    Member08_985d10();
-    ~Member08_985d10();
+    CombatGroup_Member08();
+    ~CombatGroup_Member08();
 };
-struct Member18_985d10
+struct CombatGroup_Member18
 {
     int a, b, c, d;
-    Member18_985d10();
-    ~Member18_985d10();
+    CombatGroup_Member18();
+    ~CombatGroup_Member18();
 };
-struct Member44_985d10
+struct CombatGroup_Member44
 {
     int a;
-    Member44_985d10();
+    CombatGroup_Member44();
 };
-struct MemberD4_985d10
+struct CombatGroup_MemberD4
 {
     void* p;
-    MemberD4_985d10(void*);
-    ~MemberD4_985d10();
+    CombatGroup_MemberD4(void*);
+    ~CombatGroup_MemberD4();
 };
-struct MemberE8_985d10
+struct CombatGroup_MemberE8
 {
     float f;
-    MemberE8_985d10(float);
+    CombatGroup_MemberE8(float);
 };
-struct MemberF0_985d10
+struct CombatGroup_MemberF0
 {
     int a, b, c, d;
-    MemberF0_985d10();
+    CombatGroup_MemberF0();
 };
-struct Member110_985d10
+struct CombatGroup_Member110
 {
     int a, b, c, d;
-    Member110_985d10();
-    ~Member110_985d10();
+    CombatGroup_Member110();
+    ~CombatGroup_Member110();
 };
-struct Member120_985d10
+struct CombatGroup_Member120
 {
     int a, b, c, d;
-    Member120_985d10();
-    ~Member120_985d10();
+    CombatGroup_Member120();
+    ~CombatGroup_Member120();
 };
-struct Member138_985d10
+struct CombatGroup_Member138
 {
     int a, b, c, d;
-    Member138_985d10();
-    ~Member138_985d10();
+    CombatGroup_Member138();
+    ~CombatGroup_Member138();
 };
-struct FUN_00985d10
+struct CombatGroup_Class
 {
     int m_00;
     int m_04;
-    Member08_985d10 m_08;
-    Member18_985d10 m_18;
+    CombatGroup_Member08 m_08;
+    CombatGroup_Member18 m_18;
     int m_28;
     bool m_2c;
-    FUN_00906f60 m_30;
-    FUN_00906f60 m_38;
+    Init_Class m_30;
+    Init_Class m_38;
     int m_40;
-    Member44_985d10 m_44;
-    FUN_00906f60 m_48;
-    FUN_00906f60 m_50;
-    FUN_00906f60 m_58[10];
-    FUN_00906f60 m_a8;
-    FUN_00906f60 m_b0;
-    FUN_00906f60 m_b8;
+    CombatGroup_Member44 m_44;
+    Init_Class m_48;
+    Init_Class m_50;
+    Init_Class m_58[10];
+    Init_Class m_a8;
+    Init_Class m_b0;
+    Init_Class m_b8;
     float m_c0;
     float m_c4;
     float m_c8;
     float m_cc;
     int m_d0;
-    MemberD4_985d10 m_d4;
-    FUN_00906f60 m_d8;
-    FUN_00906f60 m_e0;
-    MemberE8_985d10 m_e8;
+    CombatGroup_MemberD4 m_d4;
+    Init_Class m_d8;
+    Init_Class m_e0;
+    CombatGroup_MemberE8 m_e8;
     int m_ec;
-    MemberF0_985d10 m_f0;
+    CombatGroup_MemberF0 m_f0;
     NiPoint3 m_100;
     float m_10c;
-    Member110_985d10 m_110;
-    Member120_985d10 m_120;
-    MemberD4_985d10 m_130;
+    CombatGroup_Member110 m_110;
+    CombatGroup_Member120 m_120;
+    CombatGroup_MemberD4 m_130;
     bool m_134;
-    Member138_985d10 m_138;
+    CombatGroup_Member138 m_138;
     int m_148;
     int m_14c;
     int m_150;
     char m_154;
-    MemberD4_985d10 m_158;
+    CombatGroup_MemberD4 m_158;
 
-    FUN_00985d10(int a1);
+    CombatGroup_Class(int a1);
 };
 struct AvoidNode9894 : AvoidanceVectorData
 {
     AvoidNode9894(const NiPoint3& arPos, float afR, float afHeight);
 };
-struct FUN_00989490_shell
+struct CreateFlankingAvoidNodeArray_Class
 {
     float GetBoundsSq(NiPoint3* apCenter);
     PathingAvoidNodeArray* __thiscall CombatGroup_CreateFlankingAvoidNodeArray(int apActor, int arDestination, int afExtraRadius, PathingAvoidNodeArray* apExistingAvoidNodeArray);
 };
 
-struct FUN_0096a330_shell
+struct GetEntryAt_Class
 {
     void __thiscall GetEntryAt(int state);
 };
 
 // @fnv 0x0096a2b0
-// src: XBOX_PDB 0x0096a2b0
+// src: XBOX_DEBUG_PDB 0x0096a2b0
 // pdb: BSSimpleArray<CombatTarget,1024>::GetAt | PlayerCharacter.obj | debug, call graph (shared callers), high
 // pdb params: aiIndex
-void FUN_0096a2b0_stub::BSSimpleArray_CombatTarget_1024_GetAt(int aiIndex)
+void BSSimpleArray_CombatTarget_1024::BSSimpleArray_CombatTarget_1024_GetAt(int aiIndex)
 {
-    reinterpret_cast<FUN_0096a330_shell*>(this)->GetEntryAt(aiIndex);
+    reinterpret_cast<GetEntryAt_Class*>(this)->GetEntryAt(aiIndex);
 }
 
 // @fnv 0x009865f0
-// src: XBOX_PDB 0x009865f0
+// src: XBOX_DEBUG_PDB 0x009865f0
 // pdb: CombatGroup::GetCombatMemberForActor | CombatGroup.obj | debug, upstream name already matches, high
 // pdb params: apActor
-int FUN_009865f0_shell::CombatGroup_GetCombatMemberForActor(int apActor)
+int GetCombatMemberForActor_Class_009865f0::CombatGroup_GetCombatMemberForActor(int apActor)
 {
-    return (int)((C00986670*)this)->CombatGroup_GetCombatMemberForNumericID(reinterpret_cast<TESForm*>(apActor)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+    return (int)((CombatGroup*)this)->CombatGroup_GetCombatMemberForNumericID(reinterpret_cast<TESForm*>(apActor)->GetFormID_0084e3a0_2());
 }

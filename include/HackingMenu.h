@@ -43,7 +43,7 @@ public:
         ~ListState();
         bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
         ScriptObj* RemoveHead();
-        void FUN_004ed900();
+        void RemoveAll_004ed900();
     };
 
     class PairState
@@ -170,8 +170,8 @@ public:
     Tile* FindTile(int aiIndex, int aiCol);
     bool HandleKey(int aiButton, int afValue);
     void HandleClick(int m_uiSoundID, int iUnk);
-    int __thiscall GetClass_00765870();
-    void DoLeave_00767ff0(int, void*);
+    int __thiscall ScalarDeletingDestructor();
+    void DoLeave(int, void*);
     void __thiscall AccessTerminal();
     void __thiscall TransitionToComputersMenu();
     unsigned int __thiscall CommonPositions(const char*, const char*);

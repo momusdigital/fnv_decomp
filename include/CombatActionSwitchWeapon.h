@@ -9,5 +9,5 @@ class CombatActionSwitchWeapon : public CombatAction
 {
 public:
     CombatActionSwitchWeapon(COMBAT_ACTION aeType);
-    float GetCost_0097c8e0(CombatController* apCombatController, int aiActionValue);
+    float CombatActionSwitchWeapon_GetCost(CombatController* apCombatController, int aiActionValue);
 };

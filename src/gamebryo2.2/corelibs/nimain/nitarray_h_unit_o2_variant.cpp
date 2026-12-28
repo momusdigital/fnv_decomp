@@ -26,7 +26,7 @@ inline unsigned int SetViewerStringAtGrow(StrArr* array, unsigned int index, cha
     return index;
 }
 
-struct FUN_00cc6540_Class
+struct hkConstraintCinfo
 {
     unsigned char m_auiShapeKeys[4];
     void* m_pUserData;
@@ -38,11 +38,11 @@ struct FUN_00cc6540_Class
 char* __cdecl NiGetViewerString_00a7d550(char const* name, float value);
 
 // @fnv 0x00cc6540
-// src: XBOX_PDB 0x00cc6540
+// src: XBOX_RETAIL_PDB 0x00cc6540
 // pdb: hkRagdollLimitsConstraintCinfo::GetViewerStrings | bhkRagdollLimitsConstraint.obj | retail, string-set bridge, high
 // pdb params: apStrings
 // pdb locals: pd
-void FUN_00cc6540_Class::hkRagdollLimitsConstraintCinfo_GetViewerStrings(StrArr* apStrings)
+void hkConstraintCinfo::hkRagdollLimitsConstraintCinfo_GetViewerStrings(StrArr* apStrings)
 {
     hkConstraintCinfo_GetViewerStrings(apStrings);
 
@@ -86,18 +86,18 @@ void FUN_00cc6540_Class::hkRagdollLimitsConstraintCinfo_GetViewerStrings(StrArr*
     }
 }
 
-namespace fnv_00cf46e0 {
+namespace fnv_GetViewerStrings_00cf46e0 {
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     unsigned char _pad[0x2b4];
     unsigned int m_02b4;
 };
 
-extern __declspec(thread) GlobalObjectO2_00a7b610 g_tls_object;
-extern GlobalObjectO2_00a7b610* bhkSpringDamperConstraintMotor_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268740 (old: DAT_01268740/g_01268740)
+extern __declspec(thread) ConstructRtti_GlobalObjectO2 g_tls_object;
+extern ConstructRtti_GlobalObjectO2* bhkSpringDamperConstraintMotor_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268740 (old: DAT_01268740/g_01268740)
 
-char* __cdecl _FUN_00a7d330(GlobalObjectO2_00a7b610* object);
+char* __cdecl NiGetViewerString_00a7d330(ConstructRtti_GlobalObjectO2* object);
 
 struct TLSGuard
 {
@@ -115,14 +115,14 @@ struct TLSGuard
 };
 
 // @fnv 0x00cf46e0
-// src: XBOX_PDB 0x00cf46e0
+// src: XBOX_RETAIL_PDB 0x00cf46e0
 // pdb: bhkSpringDamperConstraintMotor::GetViewerStrings | bhkSpringDamperConstraintMotor.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 // pdb locals: tempMemContext
 void __stdcall bhkSpringDamperConstraintMotor_GetViewerStrings(StrArr* pkStrings)
 {
     TLSGuard guard;
-    char* value = _FUN_00a7d330(bhkSpringDamperConstraintMotor_ms_RTTI);
+    char* value = NiGetViewerString_00a7d330(bhkSpringDamperConstraintMotor_ms_RTTI);
     unsigned int index = pkStrings->m_usSize;
 
     if (index >= pkStrings->m_usMaxSize)
@@ -130,7 +130,7 @@ void __stdcall bhkSpringDamperConstraintMotor_GetViewerStrings(StrArr* pkStrings
 
     pkStrings->SetAt(index, value);
 }
-}  // namespace fnv_00cf46e0
+}  // namespace fnv_GetViewerStrings_00cf46e0
 
 // Keep the index-returning variant local; shared AddFirstEmpty returns void.
 // The explicit ECX receiver and unused EDX argument preserve the original member ABI.
@@ -180,7 +180,7 @@ extern const char* g_pcC8AD40Name;
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString);
 
-class FUN_00c8ad40_cls
+class bhkAction
 {
   public:
     void C8AD40BaseGetViewerStrings(StrArr* apStrings);
@@ -188,11 +188,11 @@ class FUN_00c8ad40_cls
 };
 
 // @fnv 0x00c8ad40
-// src: XBOX_PDB 0x00c8ad40
+// src: XBOX_RETAIL_PDB 0x00c8ad40
 // pdb: bhkBinaryAction::GetViewerStrings | bhkBinaryAction.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
-void FUN_00c8ad40_cls::bhkBinaryAction_GetViewerStrings(StrArr* apStrings)
+void bhkAction::bhkBinaryAction_GetViewerStrings(StrArr* apStrings)
 {
     BC8AD40AllocTagScope kScope(0x10);
     C8AD40BaseGetViewerStrings(apStrings);
@@ -200,7 +200,7 @@ void FUN_00c8ad40_cls::bhkBinaryAction_GetViewerStrings(StrArr* apStrings)
     AddViewerString(apStrings, pcName);
 }
 
-namespace fnv_00cc31c0 {
+namespace fnv_GetViewerStrings {
 extern __declspec(thread) int g_iCC31C0MemContext;
 
 class CC31C0MemContext
@@ -230,7 +230,7 @@ class CC31C0Object
 };
 
 // @fnv 0x00cc31c0
-// src: XBOX_PDB 0x00cc31c0
+// src: XBOX_RETAIL_PDB 0x00cc31c0
 // pdb: bhkSpringAction::GetViewerStrings | bhkSpringAction.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
@@ -240,7 +240,7 @@ void CC31C0Object::bhkSpringAction_GetViewerStrings(StrArr* apStrings)
     GetViewerStringsBase(apStrings);
     AddViewerString(apStrings, NiViewerStrings_NiGetViewerString_Title(bhkSpringAction_ms_RTTI));
 }
-}  // namespace fnv_00cc31c0
+}  // namespace fnv_GetViewerStrings
 
 struct ViewerObject
 {
@@ -268,7 +268,7 @@ struct ViewerConstraint
     void hkConstraintCinfo_GetViewerStrings(StrArr* apStrings);
 };
 // @fnv 0x00c8a560
-// src: XBOX_PDB 0x00c8a560
+// src: XBOX_RETAIL_PDB 0x00c8a560
 // pdb: hkConstraintCinfo::GetViewerStrings | bhkConstraint.obj | retail, string-set bridge, high
 // pdb params: apStrings
 // pdb locals: tempMemContext, pstr
@@ -328,7 +328,7 @@ class CC4740Derived : public CC4740Base
 };
 
 // @fnv 0x00cc4740
-// src: XBOX_PDB 0x00cc4740
+// src: XBOX_RETAIL_PDB 0x00cc4740
 // pdb: bhkAngularDashpotAction::GetViewerStrings | bhkAngularDashpotAction.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
@@ -357,7 +357,7 @@ struct CF4520AllocTagScope
 extern const char* bhkVelocityConstraintMotor_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268738 (old: DAT_01268738/g_01268738)
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* name);
 // @fnv 0x00cf4520
-// src: XBOX_PDB 0x00cf4520
+// src: XBOX_RETAIL_PDB 0x00cf4520
 // pdb: bhkVelocityConstraintMotor::GetViewerStrings | bhkVelocityConstraintMotor.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 // pdb locals: tempMemContext
@@ -399,7 +399,7 @@ class CCCFD0Derived : public CCCFD0Base
 };
 
 // @fnv 0x00cccfd0
-// src: XBOX_PDB 0x00cccfd0
+// src: XBOX_RETAIL_PDB 0x00cccfd0
 // pdb: bhkExtendedMeshShape::GetViewerStrings | bhkExtendedMeshShape.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
@@ -447,19 +447,19 @@ struct CAA010Data
     float m_f;
 };
 
-extern __declspec(thread) int g_caa010TlsTag;
+extern __declspec(thread) int GetViewerStringsTlsTag;
 
 struct CAA010TagScope
 {
     int m_iSaved;
     CAA010TagScope(int aiAllocationTag)
     {
-        m_iSaved = g_caa010TlsTag;
-        g_caa010TlsTag = aiAllocationTag;
+        m_iSaved = GetViewerStringsTlsTag;
+        GetViewerStringsTlsTag = aiAllocationTag;
     }
     ~CAA010TagScope()
     {
-        g_caa010TlsTag = m_iSaved;
+        GetViewerStringsTlsTag = m_iSaved;
     }
 };
 
@@ -478,7 +478,7 @@ struct CAA010This
 };
 
 // @fnv 0x00caa010
-// src: XBOX_PDB 0x00caa010
+// src: XBOX_RETAIL_PDB 0x00caa010
 // pdb: hkMalleableConstraintCinfo::GetViewerStrings | bhkMalleableConstraint.obj | retail, string-set bridge, high
 // pdb params: apStrings
 // pdb locals: tempMemContext, pd, pi
@@ -505,7 +505,7 @@ void CAA010This::hkMalleableConstraintCinfo_GetViewerStrings(StrArr* apStrings)
 
 extern const char* bhkPositionConstraintMotor_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268730 (old: DAT_01268730/g_01268730)
 // @fnv 0x00cf4300
-// src: XBOX_PDB 0x00cf4300
+// src: XBOX_RETAIL_PDB 0x00cf4300
 // pdb: bhkPositionConstraintMotor::GetViewerStrings | bhkPositionConstraintMotor.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 // pdb locals: tempMemContext

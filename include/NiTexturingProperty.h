@@ -69,9 +69,9 @@ class NiTexturingProperty : public NiProperty
     static NiFixedString ms_kTextureMapNames[10];
     static void InitializePoint3();
 
-    unsigned int UpdateState_00a46410();
+    unsigned int GetCountFromFieldAt2C();
     void SetBaseTexture(void*);
-    void FUN_004f3200(int);
+    void SetBaseClampMode(int);
     void NiStencilProperty_SetStencilFailAction(int);
     void SetBaseMap(Map*);
 

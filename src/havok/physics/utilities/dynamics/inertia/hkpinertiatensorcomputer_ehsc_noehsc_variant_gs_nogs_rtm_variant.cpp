@@ -19,7 +19,7 @@
 #include "../../../../../../include/hkVector4.h"
 #include "../../../../../../include/hkpMassProperties.h"
 
-struct S_00cee1c0_Heap
+struct hkpInertiaTensorComputer_Heap
 {
     virtual void v00();
     virtual void v04();
@@ -27,15 +27,15 @@ struct S_00cee1c0_Heap
     virtual void v0C();
     virtual void Free(void* p, unsigned int size);
 };
-struct S_00cee1c0_Router
+struct hkpInertiaTensorComputer_Router
 {
     unsigned int cursor;
     int unk04;
     int unk08;
     int unk0C;
-    S_00cee1c0_Heap* heap;
+    hkpInertiaTensorComputer_Heap* heap;
 };
-S_00cee1c0_Router* hkMemoryRouter_getInstance();
+hkpInertiaTensorComputer_Router* hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
 #include <math.h>
@@ -258,7 +258,7 @@ struct MassPropertiesTransform
     hkTransform m_kMotionTransform;
 };
 
-inline S_00cee1c0_Heap& GetRouterHeap(S_00cee1c0_Router* r)
+inline hkpInertiaTensorComputer_Heap& GetRouterHeap(hkpInertiaTensorComputer_Router* r)
 {
     return *r->heap;
 }
@@ -295,7 +295,7 @@ template <typename T, typename A> __forceinline hkArray<T, A>::~hkArray()
     clearAndDeallocate();
 }
 
-extern const hkVector4 DAT_01268390;
+extern const hkVector4 g_kUnitAxisZ;
 float __cdecl ClampedAcos(float);
 int __cdecl hkpInertiaTensorComputer_combineMassProperties(const hkArray<MassPropertiesTransform>& elements, hkpMassProperties& result);
 namespace MathUtilities {
@@ -306,7 +306,7 @@ __forceinline hkReal fabs(hkReal r)
 }
 
 // @fnv 0x00cef6d0
-// src: XBOX_PDB 0x00cef6d0
+// src: XBOX_RETAIL_PDB 0x00cef6d0
 // pdb: hkpInertiaTensorComputer::computeCylinderVolumeMassProperties | hkpInertiaTensorComputer.obj | retail, upstream name already matches, high
 // pdb params: startAxis, endAxis, radius, mass, result
 // pdb locals: capsuleToLocal, elements, massOfCylinder, assertBuf, ostr, rotAxis, q
@@ -324,7 +324,7 @@ __declspec(noinline) int __cdecl hkpInertiaTensorComputer_computeCylinderVolumeM
         if (height > 0.0f)
         {
             axis.normalize3();
-            hkVector4 canonicalZ(DAT_01268390);
+            hkVector4 canonicalZ(g_kUnitAxisZ);
             if (MathUtilities::fabs(axis.dot3(canonicalZ)) < 0.99999f)
             {
                 hkVector4 rotAxis;

@@ -8,7 +8,7 @@
 class NiProperty;
 class SkyShaderProperty;
 SkyShaderProperty* NiObject_DynamicCast(const NiRTTI*, NiProperty*);
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI controllerType_011f36ac;
 #include "../../include/OBJECT_ACTION.h"
 class AIThreadManager
 {
@@ -24,12 +24,12 @@ class TaskQueueInterface
     void TaskQueueInterface_QueueSetOpenState(TESObjectREFR*, bool, bool);
 };
 
-class GlobalObject_0045cf30
+class ConstructBoolSetting_GlobalObject
 {
 };
-extern GlobalObject_0045cf30 g_011d7188;
-extern const char DAT_01011f30[];
-extern const char g_011d22b0_arg1[];
-extern float DAT_0101ab70;
+extern ConstructBoolSetting_GlobalObject bCutDoors;
+extern const char str_Open[];
+extern const char sCloseButton_default[];
+extern float kFloat_3p40282e38;
 void bhkNiCollisionObject_ResetSim(NiNode*, bool);
 #endif

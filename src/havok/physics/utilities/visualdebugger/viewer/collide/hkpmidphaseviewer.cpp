@@ -27,7 +27,7 @@ struct FirstBase
 {
     int unk00;
     int unk04;
-    void ForwardCall_00d6a250(Receiver* apReceiver);
+    void worldRemovedCallback(Receiver* apReceiver);
 };
 
 struct SecondBase
@@ -48,20 +48,20 @@ struct Receiver
 
 // Passes the enclosing FullObject (this minus 0x20) to the receiver's ClearValue.
 // @fnv 0x00d6a250
-// src: GUESS 0x00d6a250 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d6a250
 // pdb: hkpMidphaseViewer::operator new | hkpMidphaseViewer.obj | debug, object-file run extension, low
 // pdb params: nbytes
-void FirstBase::ForwardCall_00d6a250(Receiver* apReceiver)
+void FirstBase::worldRemovedCallback(Receiver* apReceiver)
 {
     apReceiver->ClearValue((FullObject*)((char*)this - 0x20));
 }
 
 hkMemoryRouter* hkMemoryRouter_getInstance() throw();
-struct S_00d6a750_Source
+struct hkpMidphaseViewer_Source
 {
     void ClearValue(hkpWorldPostSimulationListener* listener) throw();
 };
-struct S_00d6a750_Owner
+struct hkpMidphaseViewer_Owner
 {
     int unk00;
     int unk04;
@@ -90,7 +90,7 @@ struct S_00d6a750_Owner
     int unk60;
     int unk64;
     int unk68;
-    S_00d6a750_Source** m_ppSources;
+    hkpMidphaseViewer_Source** m_ppSources;
     int m_iNumSources;
 };
 inline hkpWorldPostSimulationListener::~hkpWorldPostSimulationListener() throw()
@@ -114,18 +114,19 @@ __forceinline hkpMidphaseViewer::ElementArray::~ElementArray() throw()
 }
 
 // @fnv 0x00d6a750
+// src: XBOX_RETAIL_PDB 0x00d6a750
 // pdb: hkpMidphaseViewer::~hkpMidphaseViewer | hkpMidphaseViewer.obj | retail, upstream name already matches, high
 hkpMidphaseViewer::~hkpMidphaseViewer() throw()
 {
     if (m_iValueAtOffset0C)
     {
-        for (int i = 0; i < ((S_00d6a750_Owner*)m_iValueAtOffset0C)->m_iNumSources; i++)
-            ((S_00d6a750_Owner*)m_iValueAtOffset0C)->m_ppSources[i]->ClearValue(this);
+        for (int i = 0; i < ((hkpMidphaseViewer_Owner*)m_iValueAtOffset0C)->m_iNumSources; i++)
+            ((hkpMidphaseViewer_Owner*)m_iValueAtOffset0C)->m_ppSources[i]->ClearValue(this);
     }
 }
 
 class BSAudio;
-namespace fnv_00d6a810 {
+namespace fnv_create {
 
 
 BSAudio* __cdecl hkMemoryRouter_getInstance();
@@ -149,7 +150,7 @@ inline void* hkAlloc(int n)
 }
 
 // @fnv 0x00d6a810
-// src: XBOX_RETAIL_PDB 0x00d6a810 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00d6a810
 // pdb: hkpMidphaseViewer::create | hkpMidphaseViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
 void* __cdecl hkpMidphaseViewer_create(int contexts)
@@ -157,16 +158,16 @@ void* __cdecl hkpMidphaseViewer_create(int contexts)
     hkpMidphaseViewer* o = ::new (hkAlloc(sizeof(hkpMidphaseViewer))) hkpMidphaseViewer(contexts);
     return o ? (char*)o + 8 : 0;
 }
-}  // namespace fnv_00d6a810
+}  // namespace fnv_create
 
-struct Registry_00dd9380
+struct hkProcessFactory_Registry
 {
     void* Register(const char* viewerName, void (*creationFunction)());
 };
 
-extern Registry_00dd9380* DAT_01269cd0;
-extern char DAT_010d22e0[];
-extern void* DAT_01269024;
+extern hkProcessFactory_Registry* hkProcessFactory_registerProcess_01269cd0;
+extern char str_Midphase[];
+extern void* g_iMidphaseViewerTag;
 void hkpMidphaseViewer_create();
 
 // @fnv 0x00d6a850
@@ -174,7 +175,7 @@ void hkpMidphaseViewer_create();
 // pdb: hkpMidphaseViewer::registerViewer | hkpMidphaseViewer.obj | retail, string-set bridge, high
 void hkpMidphaseViewer_registerViewer()
 {
-    DAT_01269024 = DAT_01269cd0->Register(DAT_010d22e0, hkpMidphaseViewer_create);
+    g_iMidphaseViewerTag = hkProcessFactory_registerProcess_01269cd0->Register(str_Midphase, hkpMidphaseViewer_create);
 }
 
 struct Target
@@ -182,7 +183,7 @@ struct Target
     int Handle(void* worldListener);
 };
 
-struct FUN_00d6a220_cls
+struct HandleWithSelfOffset_Class
 {
     int unk00;
     int unk04;
@@ -197,14 +198,14 @@ struct FUN_00d6a220_cls
 };
 
 // @fnv 0x00d6a220
-int FUN_00d6a220_cls::HandleWithSelfOffset(Target* apTarget)
+int HandleWithSelfOffset_Class::HandleWithSelfOffset(Target* apTarget)
 {
     return apTarget->Handle(((char*)this - 0x20) != 0 ? (char*)this + 8 : 0);
 }
 
-struct S_d6a280_Elem;
+struct hkpWorld_Elem;
 
-struct S_d6a280_Owner
+struct hkpMidphaseViewer_Owner_00d6a280
 {
     int unk00;
     int unk04;
@@ -233,41 +234,42 @@ struct S_d6a280_Owner
     int unk60;
     int unk64;
     int unk68;
-    S_d6a280_Elem** m_items;
+    hkpWorld_Elem** m_items;
     int m_uiItemCount;
 };
 
-struct S_d6a280_Elem
+struct hkpWorld_Elem
 {
     void hkpWorld_addWorldPostSimulationListener(hkpWorldPostSimulationListener* worldListener) throw();
 };
 
-// Constructs the base with a, then calls FUN_00c93920 on each item of m_24's m_items array, passing this.
+// Constructs the base with a, then calls addWorldPostSimulationListener on each item of m_24's m_items array, passing this.
 // @fnv 0x00d6a280
+// src: XBOX_RETAIL_PDB 0x00d6a280
 // pdb: hkpMidphaseViewer::hkpMidphaseViewer | hkpMidphaseViewer.obj | retail, upstream name already matches, high
 // pdb params: contexts
 hkpMidphaseViewer::hkpMidphaseViewer(int contexts) : hkpWorldViewerBase((const void*)contexts)
 {
     if (m_iValueAtOffset0C != 0)
     {
-        for (int i = 0; i < ((S_d6a280_Owner*)m_iValueAtOffset0C)->m_uiItemCount; i++)
-            ((S_d6a280_Owner*)m_iValueAtOffset0C)->m_items[i]->hkpWorld_addWorldPostSimulationListener((hkpWorldPostSimulationListener*)this);
+        for (int i = 0; i < ((hkpMidphaseViewer_Owner_00d6a280*)m_iValueAtOffset0C)->m_uiItemCount; i++)
+            ((hkpMidphaseViewer_Owner_00d6a280*)m_iValueAtOffset0C)->m_items[i]->hkpWorld_addWorldPostSimulationListener((hkpWorldPostSimulationListener*)this);
     }
 }
 
-namespace fnv_00d6a870 {
-extern int DAT_01269024;
+namespace fnv_ScalarDeletingDestructor {
+extern int g_iMidphaseViewerTag;
 
 // @fnv 0x00d6a870
-// src: GUESS 0x00d6a870 (confidence: low)
-int __cdecl hkpMidphaseViewer_GetDAT01269024()
+// src: EXE 0x00d6a870
+int __cdecl g_iMidphaseViewerTag_01269024()
 {
-    return DAT_01269024;
+    return g_iMidphaseViewerTag;
 }
-}  // namespace fnv_00d6a870
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00d6a8b0 {
-// FUN_00d6a8b0 - hkpMidphaseViewer: tears the viewer down and, when the
+namespace fnv_ScalarDeletingDestructor_00d6a8b0 {
+// hkBaseObject_ScalarDeletingDestructor - hkpMidphaseViewer: tears the viewer down and, when the
 // deleting flag is set, unregisters it from the physics world.
 struct hkpWorldViewerRegistry
 {
@@ -287,17 +289,18 @@ struct hkpPhysicsWorld
 
 extern hkpPhysicsWorld* hkMemoryRouter_getInstance();
 
-}  // namespace fnv_00d6a8b0
+}  // namespace fnv_ScalarDeletingDestructor_00d6a8b0
 
-// Calls FUN_00d6a750, then if flags & 1 removes this viewer from the physics world registry, and returns this.
+// Calls hkpMidphaseViewer_Destruct, then if flags & 1 removes this viewer from the physics world registry, and returns this.
 // @fnv 0x00d6a8b0
+// src: EXE 0x00d6a8b0
 // pdb: hkpMidphaseViewer::`scalar deleting destructor' | hkpMidphaseViewer.obj | retail, vtable slot, high
-void* hkpMidphaseViewer::FUN_00d6a8b0(int flags)
+void* hkpMidphaseViewer::hkBaseObject_ScalarDeletingDestructor(int flags)
 {
-    FUN_00d6a750();
+    hkpMidphaseViewer_Destruct();
     if (flags & 1)
     {
-        fnv_00d6a8b0::hkpPhysicsWorld* world = fnv_00d6a8b0::hkMemoryRouter_getInstance();
+        fnv_ScalarDeletingDestructor_00d6a8b0::hkpPhysicsWorld* world = fnv_ScalarDeletingDestructor_00d6a8b0::hkMemoryRouter_getInstance();
         world->unk10->removeViewer(this, m_memSizeAndFlags);
     }
     return this;

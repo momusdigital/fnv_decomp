@@ -2,7 +2,7 @@
 // src/fallout/magic/commandhumanoideffect.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/magic/commandhumanoideffect.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_0080bac0_Obj
+struct CommandHumanoidEffect_View
 {
     int unk0;
     int unk4;
@@ -22,9 +22,9 @@ struct S_0080bac0_Obj
     int unk3C;
     int unk40;
     int unk44;
-    S_0080bac0_Obj(int a, int b, int c);
+    CommandHumanoidEffect_View(int a, int b, int c);
 };
-struct S_0080bac0
+struct CommandHumanoidEffect
 {
     virtual void vfn00();
     virtual void vfn04();
@@ -43,7 +43,7 @@ struct S_0080bac0
     virtual void vfn38();
     virtual void vfn3C();
     virtual void vfn40();
-    virtual void vfn44(S_0080bac0_Obj* p);
+    virtual void vfn44(CommandHumanoidEffect_View* p);
     int unk4;
     int unk8;
     int unkC;
@@ -54,24 +54,25 @@ struct S_0080bac0
     int unk20;
     int unk24;
     int unk28;
-    S_0080bac0_Obj* CreateAndDispatchObject();
+    CommandHumanoidEffect_View* CreateAndDispatchObject();
 };
 
-// Allocates an S_0080bac0_Obj from unk28, unk8 and unkC, passes it to vfn44, and returns it.
+// Allocates an CommandHumanoidEffect_View from unk28, unk8 and unkC, passes it to vfn44, and returns it.
 // @fnv 0x0080bac0
+// src: XBOX_RETAIL_PDB 0x0080bac0
 // pdb: CommandHumanoidEffect::Copy | CommandHumanoidEffect.obj | retail, vtable slot, high
 // pdb locals: presult
-S_0080bac0_Obj* S_0080bac0::CreateAndDispatchObject()
+CommandHumanoidEffect_View* CommandHumanoidEffect::CreateAndDispatchObject()
 {
-    S_0080bac0_Obj* p = new S_0080bac0_Obj(unk28, unk8, unkC);
+    CommandHumanoidEffect_View* p = new CommandHumanoidEffect_View(unk28, unk8, unkC);
     vfn44(p);
     return p;
 }
 
-extern int DAT_011a0ef8;
-extern int DAT_011a0f14;
+extern int RTTI_MagicTarget;
+extern int RTTI_Character;
 
-void* __cdecl FUN_00ec43fb(void* apObject, long alDelta, void* apSourceType, void* apTargetType, int aiIsReference);
+void* __cdecl FNV_DynamicCast_00ec43fb(void* apObject, long alDelta, void* apSourceType, void* apTargetType, int aiIsReference);
 
 bool __cdecl MagicFormulas_CheckTargetLevelMagnitude(unsigned short auValue, float afAmount);
 
@@ -295,10 +296,10 @@ struct CastTarget
     virtual void v35c();
     virtual bool IsBlocked();
 
-    unsigned short GetLevel_0087f9f0();
+    unsigned short Actor_GetLevel();
 };
 
-struct FUN_0080bb70_cls
+struct CheckTarget_Class
 {
     float GetFloatAtOffset1C();
     bool CanCastOn(void* apTarget);
@@ -306,17 +307,18 @@ struct FUN_0080bb70_cls
 
 // Resolves apObject to a CastTarget, rejects it if null or blocked, and returns whether the cast check on its value and amount succeeds.
 // @fnv 0x0080bb70
+// src: XBOX_RETAIL_PDB 0x0080bb70
 // pdb: CommandHumanoidEffect::CheckTarget | CommandHumanoidEffect.obj | retail, vtable slot, high
 // pdb params: apTarget
 // pdb locals: ptargetActor
-bool FUN_0080bb70_cls::CanCastOn(void* apTarget)
+bool CheckTarget_Class::CanCastOn(void* apTarget)
 {
-    CastTarget* pTarget = (CastTarget*)FUN_00ec43fb(apTarget, 0, &DAT_011a0ef8, &DAT_011a0f14, 0);
+    CastTarget* pTarget = (CastTarget*)FNV_DynamicCast_00ec43fb(apTarget, 0, &RTTI_MagicTarget, &RTTI_Character, 0);
     if (pTarget == 0)
         return false;
 
     if (pTarget->IsBlocked())
         return false;
 
-    return MagicFormulas_CheckTargetLevelMagnitude(pTarget->GetLevel_0087f9f0(), GetFloatAtOffset1C());
+    return MagicFormulas_CheckTargetLevelMagnitude(pTarget->Actor_GetLevel(), GetFloatAtOffset1C());
 }

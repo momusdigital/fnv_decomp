@@ -22,10 +22,10 @@
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern "C" unsigned long DAT_0126835c;
-extern float DAT_0104da4c;
-extern const char str_010cbfd0[];
-extern const char str_010c41f8[];
+extern "C" unsigned long g_pMonitorStream_0126835c;
+extern float LC_EPS;
+extern const char str_TthkpAabbPhantomLinearCast[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 
 struct WorldRayCastInput
 {
@@ -80,7 +80,7 @@ struct LcInput : CollInput
     void* m_pConfiguration;
     LcInput()
     {
-        m_fMaxExtraPenetration = DAT_0104da4c;
+        m_fMaxExtraPenetration = LC_EPS;
     }
     void set(const ProcInput& ci)
     {
@@ -121,7 +121,7 @@ struct PhantomS : hkpAabbPhantom
     void hkpAabbPhantom_linearCast(const hkpCollidable* toBeCast, const LinCastInputS& input, void* castCollector, void* startCollector);
 };
 // @fnv 0x00cf2880
-// src: EXE 0x00cf2880
+// src: XBOX_RETAIL_PDB 0x00cf2880
 // pdb: hkpAabbPhantom::linearCast | hkpAabbPhantom.obj | retail, string-set bridge, high
 // pdb params: toBeCast, input, castCollector, startCollector
 // pdb locals: numCollidables, lccInput, assertBuf, ostr
@@ -135,11 +135,11 @@ void PhantomS::hkpAabbPhantom_linearCast(const hkpCollidable* toBeCast, const Li
         int i;
     } sh;
     {
-        hkMonitorStream* ms = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        hkMonitorStream* ms = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         if (ms->m_end.m_storage < ms->m_capacityMinus16.m_storage)
         {
             hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)ms->m_end.val();
-            h->m_commandAndMonitor = str_010cbfd0;
+            h->m_commandAndMonitor = str_TthkpAabbPhantomLinearCast;
             _ReadWriteBarrier();
             *(volatile unsigned int*)&sh.tick = (unsigned int)__rdtsc();
             h->m_time0 = *(volatile unsigned int*)&sh.tick;
@@ -176,11 +176,11 @@ void PhantomS::hkpAabbPhantom_linearCast(const hkpCollidable* toBeCast, const Li
         }
     }
     {
-        hkMonitorStream* ms = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        hkMonitorStream* ms = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         if (ms->m_end.m_storage < ms->m_capacityMinus16.m_storage)
         {
             hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)ms->m_end.val();
-            h->m_commandAndMonitor = str_010c41f8;
+            h->m_commandAndMonitor = g_CFFCF0TimerEnd_010c41f8_2;
             _ReadWriteBarrier();
             *(volatile unsigned int*)&sh.tick = (unsigned int)__rdtsc();
             h->m_time0 = *(volatile unsigned int*)&sh.tick;
@@ -214,7 +214,7 @@ static inline void transformInversePos(hkVector4& out, const hkTransform& a, con
 }
 
 // The shared phantom header does not yet declare this collector ray-cast entry point.
-class Phantom_00cf2510 : public hkpAabbPhantom
+class hkpAabbPhantom_castRay_Phantom : public hkpAabbPhantom
 {
   public:
     void hkpAabbPhantom_castRay(const WorldRayCastInput& input, hkpRayHitCollector& collector) const;
@@ -225,10 +225,10 @@ class Phantom_00cf2510 : public hkpAabbPhantom
 // pdb: hkpAabbPhantom::castRay | hkpAabbPhantom.obj | retail, object-file run extension, low
 // pdb params: input, collector
 // pdb locals: sinput, assertBuf, ostr
-void Phantom_00cf2510::hkpAabbPhantom_castRay(const WorldRayCastInput& input, hkpRayHitCollector& collector) const
+void hkpAabbPhantom_castRay_Phantom::hkpAabbPhantom_castRay(const WorldRayCastInput& input, hkpRayHitCollector& collector) const
 {
     {
-        hkMonitorStream& mStream = *(hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        hkMonitorStream& mStream = *(hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         if (mStream.m_end.m_storage < mStream.m_capacityMinus16.m_storage)
         {
             hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)mStream.m_end.val();
@@ -264,7 +264,7 @@ void Phantom_00cf2510::hkpAabbPhantom_castRay(const WorldRayCastInput& input, hk
     }
 
     {
-        hkMonitorStream& mStream = *(hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        hkMonitorStream& mStream = *(hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         if (mStream.m_end.m_storage < mStream.m_capacityMinus16.m_storage)
         {
             hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)mStream.m_end.val();

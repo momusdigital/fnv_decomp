@@ -14,18 +14,18 @@
 // src/gamebryo2.2/corelibs/nianimation/nipathinterpolator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathinterpolator.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern "C" void* g_011f3f68;
+extern "C" void* g_kPosDataRTTI;
 
 // @fnv 0x00a3dab0
 // src: COMMUNITY 0x00a3dab0
 void* __cdecl NiPosData_GetRTTI()
 {
-    return &g_011f3f68;
+    return &g_kPosDataRTTI;
 }
 
 // Returns the pointer stored at offset 8 of the object at this+0x18 for idx 0 or this+0x1c for idx 1, or null if absent.
 // @fnv 0x00a3dae0
-// src: GAMEBRYO_LIB 0x00a3dae0
+// src: XBOX_DEBUG_PDB 0x00a3dae0
 // pdb: NiPathInterpolator::GetKeyCount | NiPathInterpolator.obj | debug, upstream name already matches, high
 // pdb params: usChannel
 void* __thiscall NiPathInterpolator::GetKeyCount(short usChannel)
@@ -66,7 +66,7 @@ int __thiscall NiPathInterpolator::GetValueByIndex(short aiIndex)
 
 // Returns the int at offset 0xC of the object stored at this+0x18 when arg is 0, or at this+0x1C when arg is 1; otherwise returns 0.
 // @fnv 0x00a3db40
-// src: GAMEBRYO_LIB 0x00a3db40
+// src: XBOX_DEBUG_PDB 0x00a3db40
 // pdb: NiPathInterpolator::GetKeyArray | NiPathInterpolator.obj | debug, upstream name already matches, high
 // pdb params: usChannel
 // pdb locals: uiNumKeys, pkKeys, ucSize, eType
@@ -89,7 +89,7 @@ int __thiscall NiPathInterpolator::GetKeyArray(short usChannel)
 
 // Returns byte at offset 0x14 of the object stored at this+0x18 for arg 0 or this+0x1c for arg 1, otherwise 0.
 // @fnv 0x00a3db70
-// src: GAMEBRYO_LIB 0x00a3db70
+// src: XBOX_DEBUG_PDB 0x00a3db70
 // pdb: NiPathInterpolator::GetKeyStride | NiPathInterpolator.obj | debug, upstream name already matches, high
 // pdb params: usChannel
 // pdb locals: uiNumKeys, ucSize, eType
@@ -110,29 +110,29 @@ char __thiscall NiPathInterpolator::GetKeyStride(unsigned short usChannel)
     return 0;
 }
 
-extern "C" void* g_011f3e48;
+extern "C" void* g_kCameraShotTargetRTTI;
 
 // @fnv 0x00a3dde0
 const NiRTTI* NiPathInterpolator::GetRTTI() const
 {
-    return (const NiRTTI*)&g_011f3e48;
+    return (const NiRTTI*)&g_kCameraShotTargetRTTI;
 }
 
 // NiFloatData.h lacks the time-range method; this bridge declares only that call.
 struct FloatDataHelper
 {
-    void __thiscall FUN_00a3cc40(float m_fStartTime, float m_fMaximumDistance);
+    void __thiscall SetFloatDataRange(float m_fStartTime, float m_fMaximumDistance);
 };
 
 // Forwards the two float arguments to the FloatDataHelper stored at offset 0x1c, if that pointer is non-null.
 // @fnv 0x00a3dc50
-// src: XBOX_PDB 0x00a3dc50
-void __thiscall NiPathInterpolator::GuaranteeTimeRange_00a3dc50(float m_fStartTime, float m_fMaximumDistance)
+// src: XBOX_RETAIL_PDB 0x00a3dc50
+void __thiscall NiPathInterpolator::GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance)
 {
     FloatDataHelper* p = (FloatDataHelper*)m_spPctData;
     if (p)
     {
-        p->FUN_00a3cc40(m_fStartTime, m_fMaximumDistance);
+        p->SetFloatDataRange(m_fStartTime, m_fMaximumDistance);
     }
 }
 
@@ -147,28 +147,28 @@ int NiPathInterpolator::GetChannelIndex(unsigned short usChannel)
     return usChannel == 1 ? 0 : 6;
 }
 
-extern "C" void __cdecl FUN_00a48fb0();
+extern "C" void __cdecl DestroyPosData();
 extern "C" void __cdecl _delete(void*, unsigned int);
 
-struct FUN_00a3dac0_shell
+struct DestroyIfOdd_Class
 {
     void* __thiscall DestroyIfOdd(short idx);
 };
 
-// Calls FUN_00a48fb0, then deletes this with size 24 when idx has bit 0 set, and returns this.
+// Calls DestroyPosData, then deletes this with size 24 when idx has bit 0 set, and returns this.
 // @fnv 0x00a3dac0
-void* __thiscall FUN_00a3dac0_shell::DestroyIfOdd(short idx)
+void* __thiscall DestroyIfOdd_Class::DestroyIfOdd(short idx)
 {
-    FUN_00a48fb0();
+    DestroyPosData();
     if (idx & 1)
         _delete(this, 24);
     return this;
 }
 
-extern void* DAT_011f3ca8[];
-// Reads a type index, element size and base pointer from this+0x18, then calls the DAT_011f3ca8 entry for that type with two element pointers and pData.
+extern void* g_apfnPosInterpTable[];
+// Reads a type index, element size and base pointer from this+0x18, then calls the g_apfnPosInterpTable entry for that type with two element pointers and pData.
 // @fnv 0x00a3ddf0
-// src: GAMEBRYO_LIB 0x00a3ddf0
+// src: XBOX_RETAIL_PDB 0x00a3ddf0
 // pdb: NiPathInterpolator::GenPathInterp | NiPathInterpolator.obj | retail, upstream name already matches, high
 // pdb params: iI1, iI2, fNormTime
 // pdb locals: kResult, uiNumPathKeys, pkPathKeys, pfnInterp, ePathType, ucSize
@@ -189,7 +189,7 @@ void* NiPathInterpolator::GenPathInterp(void* pData, int aiIndexA, int aiIndexB,
         iType = 0;
         ucSize = 0;
     }
-    ((void(__cdecl*)(float, void const*, void const*, void*))DAT_011f3ca8[iType])(
+    ((void(__cdecl*)(float, void const*, void const*, void*))g_apfnPosInterpTable[iType])(
         fTime, pcElementBase + ucSize * aiIndexA, pcElementBase + ucSize * aiIndexB, pData);
     return pData;
 }
@@ -197,19 +197,19 @@ void* NiPathInterpolator::GenPathInterp(void* pData, int aiIndexA, int aiIndexB,
 // @fnv 0x00a3e980 is the compiler-generated scalar deleting destructor.
 // pdb: NiPathInterpolator::`scalar deleting destructor' | NiPathInterpolator.obj | retail, object-file gap fill, high
 
-struct FUN_00a3cbf0_shell
+struct NiKeyBasedInterpolator_View
 {
-    void __thiscall FUN_00a3cbf0(StrArr*);
+    void __thiscall NiKeyBasedInterpolator_GetViewerStrings(StrArr*);
 };
-char* __cdecl _FUN_00a7d330(const char*);
-extern const char* _g_011f3e48;
+char* __cdecl NiGetViewerString_00a7d330(const char*);
+extern const char* g_kCameraShotTargetRTTI_011f3e48;
 
-// Appends the string returned by _FUN_00a7d330(_g_011f3e48) to pkStrings, growing the array if the size limit is reached.
+// Appends the string returned by NiGetViewerString_00a7d330(g_kCameraShotTargetRTTI_011f3e48) to pkStrings, growing the array if the size limit is reached.
 // @fnv 0x00a3f4d0
 void __thiscall NiPathInterpolator::AppendString(StrArr* pkStrings)
 {
-    ((FUN_00a3cbf0_shell*)this)->FUN_00a3cbf0(pkStrings);
-    char* pcString = _FUN_00a7d330(_g_011f3e48);
+    ((NiKeyBasedInterpolator_View*)this)->NiKeyBasedInterpolator_GetViewerStrings(pkStrings);
+    char* pcString = NiGetViewerString_00a7d330(g_kCameraShotTargetRTTI_011f3e48);
     unsigned int uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);
@@ -224,7 +224,7 @@ class CloningProcess
 
 // Calls ProcessClone on this object and on the path and percentage objects if they are set.
 // @fnv 0x00a3dc80
-// src: XBOX_PDB 0x00a3dc80
+// src: XBOX_RETAIL_PDB 0x00a3dc80
 // pdb: NiPathInterpolator::SetPathData | NiPathInterpolator.obj | debug, object-file run extension, low
 // pdb params: pPathData
 void __thiscall NiPathInterpolator::ProcessClone_00a3dc80(CloningProcess& kCloning)
@@ -244,7 +244,7 @@ struct HC1Base
 };
 
 // @fnv 0x00a3dcc0
-// src: XBOX_PDB 0x00a3dcc0
+// src: XBOX_RETAIL_PDB 0x00a3dcc0
 // pdb: NiPathInterpolator::SetPctData | NiPathInterpolator.obj | debug, object-file run extension, low
 // pdb params: pPctData
 bool NiPathInterpolator::RegisterStreamables_00a3dcc0(void* pkStream)
@@ -271,16 +271,16 @@ void* __cdecl CreateA51BF0Base()
     return 0;
 }
 
-extern float DAT_01097170;
-extern float DAT_01015f5c;
-extern double DAT_010231b0;
-extern double DAT_010241b0;
+extern float kFloat_3p40282e38_01097170;
+extern float g_fMaxFallDistance80F_01015f5c;
+extern double kDouble_3p40282e38;
+extern double kDouble_m3p40282e38_010241b0;
 
 // NiKeyBasedInterpolator's key-access overloads are not shared yet.
 struct KeyDataAccess
 {
-    float* FUN_00a3ca80(int index, int mode);
-    float* FUN_00a3ca80(int index);
+    float* GetInterpolatorKey(int index, int mode);
+    float* GetInterpolatorKey(int index);
 };
 
 // @fnv 0x00a3dba0
@@ -289,16 +289,16 @@ struct KeyDataAccess
 // pdb locals: pfnCF, ucSize
 void __thiscall NiPathInterpolator::GetRange(float* pfMin, float* pfMax)
 {
-    *pfMin = DAT_01097170;
-    *pfMax = DAT_01015f5c;
+    *pfMin = kFloat_3p40282e38_01097170;
+    *pfMax = g_fMaxFallDistance80F_01015f5c;
 
     unsigned int count = ((unsigned int (__thiscall*)(NiPathInterpolator*, unsigned int))(*(void***)this)[56])(this, 1);
 
     if (count > 0)
     {
-        float* first = ((KeyDataAccess*)this)->FUN_00a3ca80(0, 1);
+        float* first = ((KeyDataAccess*)this)->GetInterpolatorKey(0, 1);
         unsigned int index = ((unsigned int (__thiscall*)(NiPathInterpolator*, unsigned int, unsigned int))(*(void***)this)[56])(this, 1, 1) - 1;
-        float* last = ((KeyDataAccess*)this)->FUN_00a3ca80(index);
+        float* last = ((KeyDataAccess*)this)->GetInterpolatorKey(index);
 
         if (first != 0 && last != 0)
         {
@@ -310,7 +310,7 @@ void __thiscall NiPathInterpolator::GetRange(float* pfMin, float* pfMax)
         }
     }
 
-    if ((double)*pfMin == DAT_010231b0 && (double)*pfMax == DAT_010241b0)
+    if ((double)*pfMin == kDouble_3p40282e38 && (double)*pfMax == kDouble_m3p40282e38_010241b0)
     {
         *pfMin = 0.0f;
         *pfMax = 0.0f;
@@ -338,7 +338,7 @@ struct Stream
 };
 void __stdcall NiKeyBasedInterpolator_LoadBinary(NiStream*);
 
-// Reads channel, value38, value28, value2c and channel30 from the source's stream, accumulating bytesRead, then calls FUN_00a645b0 twice.
+// Reads channel, value38, value28, value2c and channel30 from the source's stream, accumulating bytesRead, then calls ReadLinkID twice.
 // @fnv 0x00a3ed90
 // pdb: NiPathInterpolator::LoadBinary | NiPathInterpolator.obj | retail, object-file run extension, low
 // pdb params: kStream
@@ -383,7 +383,7 @@ static __forceinline void FNV_WriteField(FNV_WriteStream* pWriter, void* pData, 
     pWriter->m_uiItemCount += r;
 }
 
-// Writes unk0c, unk38, unk28, unk2c and unk30 to the stream's writer, then calls f12 with unk18 and unk1c after FUN_00a95ca0.
+// Writes unk0c, unk38, unk28, unk2c and unk30 to the stream's writer, then calls f12 with unk18 and unk1c after LinkObject.
 // @fnv 0x00a3ef70
 // pdb: NiPathInterpolator::SaveBinary | NiPathInterpolator.obj | retail, object-file run extension, low
 // pdb params: kStream
@@ -488,7 +488,7 @@ inline PositionKeyInterpolator* NiPathInterpolator::GetPathKeys(unsigned int& co
 // pdb: NiPathInterpolator::CopyMembers | NiPathInterpolator.obj | retail, object-file run extension, low
 // pdb params: pkDest, kCloning
 // pdb locals: uiNumPathKeys, ePathType, ucSize, uiDestSize
-void NiPathInterpolator::CopyMembers_00a3f2f0(NiPathInterpolator* pDest, CloningProcess& kCloning)
+void NiPathInterpolator::CopyMemberData_00a3f2f0(NiPathInterpolator* pDest, CloningProcess& kCloning)
 {
     ((NiInterpolatorBase*)this)->CopyMemberData((NiInterpolatorBase*)pDest, kCloning);
     pDest->m_uFlags = m_uFlags;
@@ -620,19 +620,20 @@ void NiPathInterpolator::FindKeyPair(float fTime, unsigned int& ruiKey0, unsigne
 }
 
 static const float kNegMax = -3.402823466e+38f;
-extern const NiPoint3 DAT_011a9424;
-extern NiQuaternion DAT_011f4208;
+extern const NiPoint3 g_kA495F0InvalidPoint_011a9424;
+extern NiQuaternion g_NiBoundDefault_011f4208;
 
 // @fnv 0x00a3f060
+// src: XBOX_RETAIL_PDB 0x00a3f060
 // pdb: NiPathInterpolator::NiPathInterpolator | NiPathInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkPathData, pkPctData
 __declspec(noinline) NiPathInterpolator::NiPathInterpolator(NiPosData* pkPathData, NiFloatData* pkPctData)
     : m_spPathData(pkPathData),
       m_spPctData((IncrementPathPointer(m_spPathData), pkPctData)),
-      m_kRotation((IncrementPathPointer((NiFloatData*)m_spPctData), DAT_011f4208)),
+      m_kRotation((IncrementPathPointer((NiFloatData*)m_spPctData), g_NiBoundDefault_011f4208)),
       m_kPosition()
 {
-    memcpy(&m_kPosition, &DAT_011a9424, sizeof(m_kPosition));
+    memcpy(&m_kPosition, &g_kA495F0InvalidPoint_011a9424, sizeof(m_kPosition));
     m_fMaxBankAngle = 0.0f;
     m_fSmoothing = 0.0f;
     m_fPathLength = 0.0f;
@@ -647,11 +648,11 @@ __declspec(noinline) NiPathInterpolator::NiPathInterpolator(NiPosData* pkPathDat
 }
 
 #include <math.h>
-extern double DAT_01032980;
+extern double kDouble_0p0001;
 
 // Normalizes fTime to [0,1], locates the path key segment containing the target distance, and refines the local parameter via Newton iteration.
 // @fnv 0x00a3ea60
-// src: GAMEBRYO_LIB 0x00a3ea60
+// src: XBOX_RETAIL_PDB 0x00a3ea60
 // pdb: NiPathInterpolator::GetPercentLoc | NiPathInterpolator.obj | retail, upstream name already matches, high
 // pdb params: fPercent, uiI1, uiI2, fNormTime
 // pdb locals: uiNumPathKeys, iMaxIterations, fDist, fTime, ui0, ePathType, ucSize, fLength, ui1, i, fDiff, fTolerance
@@ -693,7 +694,7 @@ void NiPathInterpolator::GetPercentLoc(float fPercent, unsigned int& uiI1, unsig
     for (int it = 0; it < 32; it++)
     {
         float fError = NiPathInterpolator_PathLength(i1, i2, fLocalTime) - fAccumulatedDistance;
-        if ((float)fabs(fError) <= DAT_01032980)
+        if ((float)fabs(fError) <= kDouble_0p0001)
             break;
         fLocalTime = (float)(fLocalTime - fError / PathSpeed(i1, i2, fLocalTime));
     }
@@ -717,15 +718,15 @@ static __forceinline AnimInfo ComputePositionAtTime(const NiPosData* data)
     return info;
 }
 typedef float (*CurvatureFunction)(MyPosKey*, unsigned int);
-extern CurvatureFunction DAT_011f3d38[];
+extern CurvatureFunction g_apfnPosCurvatureTable[];
 
 // Reads path data from a stream, updates constant-velocity state, and computes curvature from the path object's position keys.
 // @fnv 0x00a3ee80
-// src: GAMEBRYO_LIB 0x00a3ee80
+// src: XBOX_RETAIL_PDB 0x00a3ee80
 // pdb: NiPathInterpolator::LinkObject | NiPathInterpolator.obj | retail, object-file run extension, low
 // pdb params: kStream
 // pdb locals: uiNumPathKeys, pkPathKeys, ePathType, ucSize, pfnCF
-void NiPathInterpolator::LinkObject_00a3ee80(NiStream& stream)
+void NiPathInterpolator::NiObject_LinkObject(NiStream& stream)
 {
     ((StreamBase*)this)->NiKeyBasedInterpolator_LinkObject(stream);
     AssignPathPointer(m_spPathData, (NiPosData*)stream.GetLoadedObject());
@@ -744,7 +745,7 @@ void NiPathInterpolator::LinkObject_00a3ee80(NiStream& stream)
         MyPosKey* keys = info.keys;
         if (count > 0)
         {
-            CurvatureFunction curvature = DAT_011f3d38[type];
+            CurvatureFunction curvature = g_apfnPosCurvatureTable[type];
             *(float*)&unk34 = curvature(keys, count);
         }
     }
@@ -791,7 +792,7 @@ bool NiPathInterpolator::UpdateTransform(float fTime, NiObjectNET* pkTarget, NiQ
     NiQuatTransform& kValue = arValue;
     if (!TimeHasChanged(fTime))
     {
-        if (PointEquals(m_kPosition, DAT_011a9424))
+        if (PointEquals(m_kPosition, g_kA495F0InvalidPoint_011a9424))
         {
             kValue.MakeInvalid();
             return false;
@@ -850,11 +851,11 @@ template <class T> static __forceinline NiPointer<NiObject>& EqualityPointer(T*&
 
 // Compares base equality, path objects and interpolator, path lengths, total length, point count, flags, and timing state.
 // @fnv 0x00a3e7b0
-// src: XBOX_PDB 0x00a3e7b0
+// src: XBOX_RETAIL_PDB 0x00a3e7b0
 // pdb: NiPathInterpolator::IsEqual | NiPathInterpolator.obj | retail, object-file gap fill, high
 // pdb params: pkObject
 // pdb locals: pkDest, uiNumPathKeys, uiCount, ePathType, ucPathSize
-bool NiPathInterpolator::IsEqual_00a3e7b0(NiObject* pkObject)
+bool NiPathInterpolator::NiPathInterpolator_IsEqual(NiObject* pkObject)
 {
     if (!BaseIsEqual(pkObject))
         return false;
@@ -904,7 +905,7 @@ inline void NiMatrix3::GetCol(unsigned int uiCol, NiPoint3& col) const
 }
 
 #include <math.h>
-namespace fnv_00a3de50 {
+namespace fnv_CalcRefFrame {
 struct FV3
 {
     float x, y, z;
@@ -921,37 +922,37 @@ struct FV3
         return v;
     }
     void __thiscall Unitize_004a0c10();
-    FV3 __thiscall FUN_004b3800(const FV3&) const;
-    FV3 __thiscall FUN_00439e90(const FV3&) const;
+    FV3 __thiscall NiPoint3_Cross(const FV3&) const;
+    FV3 __thiscall ProjectileLaunched_00439e90(const FV3&) const;
 };
 struct PathBasis
 {
     float x, y, z;
-    FV3 __thiscall FUN_0053d1a0(const FV3&) const;
+    FV3 __thiscall NiPoint3_UnitCross(const FV3&) const;
 };
 struct PathBlend
 {
-    FV3* __thiscall FUN_00439e90(FV3*, const FV3*);
+    FV3* __thiscall ProjectileLaunched_00439e90(FV3*, const FV3*);
 };
-extern char DAT_011a9448;
+extern char IDENTITY_011a9448_2;
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
-extern PathBasis DAT_011a9484;
-extern float DAT_011f3e40;
-extern unsigned int DAT_011f3e44;
-extern float DAT_01097304;
+extern PathBasis xkUp_011a9484;
+extern float g_pathBankFactor_011f3e40;
+extern unsigned int g_pathBankFactorInitialized_011f3e44;
+extern float kFloat_1p27324;
 extern unsigned int g_pathBankFactorInitialized;
 extern float g_pathBankFactor;
 extern "C" double __cdecl atan(double);
 extern void __cdecl ComputeFrenetFrame(float, MyPosKey*, MyPosKey*, unsigned int, FV3*, FV3*, FV3*, float*);
-extern FV3 __cdecl FUN_004a3760(float, const FV3&);
+extern FV3 __cdecl ComputePositionAtTime_004a3760(float, const FV3&);
 
 extern "C" double __cdecl sqrt(double);
-extern double DAT_01017cf8;
-__declspec(noinline) FV3 PathBasis::FUN_0053d1a0(const FV3& pt) const
+extern double kDouble_1em06;
+__declspec(noinline) FV3 PathBasis::NiPoint3_UnitCross(const FV3& pt) const
 {
     FV3 cross(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
     float length = float(sqrt(cross.x * cross.x + cross.y * cross.y + cross.z * cross.z));
-    if (length > DAT_01017cf8)
+    if (length > kDouble_1em06)
     {
         float inv = 1.0f / length;
         return FV3(cross.x * inv, cross.y * inv, cross.z * inv);
@@ -961,8 +962,9 @@ __declspec(noinline) FV3 PathBasis::FUN_0053d1a0(const FV3& pt) const
 
 // Computes the path basis matrix at a given time by interpolating position, tangent, and curvature, applying m_fLastPercent, axis, and bank adjustments.
 // @fnv 0x00a3de50
-}  // namespace fnv_00a3de50
-using namespace fnv_00a3de50;
+// src: XBOX_RETAIL_PDB 0x00a3de50
+}  // namespace fnv_CalcRefFrame
+using namespace fnv_CalcRefFrame;
 
 // src: XBOX_RETAIL_PDB 0x00a3de50
 // pdb: NiPathInterpolator::CalcRefFrame | NiPathInterpolator.obj | retail, object-file run extension, high
@@ -972,7 +974,7 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
 {
     NiMatrix3* out = kRefFrame;
     NiMatrix3 transform;
-    ::memcpy(&transform, &DAT_011a9448, 36);
+    ::memcpy(&transform, &IDENTITY_011a9448_2, 36);
     unsigned int count, type;
     unsigned char stride;
     MyPosKey* pKeys = (MyPosKey*)GetPathKeys(count, type, stride);
@@ -1009,10 +1011,10 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
                         ComputeFrenetFrame(m_fSmoothing, GetKey(pKeys, index, stride), GetKey(pKeys, index + 1, stride),
                                            type, &vOtherPos, &vOtherTangent, &normal, &otherCurvature);
                         vTangent =
-                            FUN_004a3760(firstWeight, vTangent).FUN_00439e90(FUN_004a3760(secondWeight, vOtherTangent));
+                            ComputePositionAtTime_004a3760(firstWeight, vTangent).ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(secondWeight, vOtherTangent));
                         vTangent.Unitize_004a0c10();
                         curvature = firstWeight * curvature + secondWeight * otherCurvature;
-                        normal = vPosition.FUN_004b3800(vTangent);
+                        normal = vPosition.NiPoint3_Cross(vTangent);
                     }
                 }
                 else if (fNormTime <= m_fSmoothing)
@@ -1033,10 +1035,10 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
                                            GetKey(pKeys, index, stride), type, &vOtherPos, &vOtherTangent, &normal,
                                            &otherCurvature);
                         vTangent =
-                            FUN_004a3760(firstWeight, vTangent).FUN_00439e90(FUN_004a3760(secondWeight, vOtherTangent));
+                            ComputePositionAtTime_004a3760(firstWeight, vTangent).ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(secondWeight, vOtherTangent));
                         vTangent.Unitize_004a0c10();
                         curvature = firstWeight * curvature + secondWeight * otherCurvature;
-                        normal = vPosition.FUN_004b3800(vTangent);
+                        normal = vPosition.NiPoint3_Cross(vTangent);
                     }
                 }
             }
@@ -1049,7 +1051,7 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
             ComputeFrenetFrame(fNormTime, GetKey(pKeys, ui1, stride), GetKey(pKeys, ui2, stride), type,
                                &vPosition, &vTangent, &normal, &curvature);
             transform.SetCol(0, (const NiPoint3&)vPosition);
-            FV3 vBasis = DAT_011a9484.FUN_0053d1a0(vPosition);
+            FV3 vBasis = xkUp_011a9484.NiPoint3_UnitCross(vPosition);
             transform.SetCol(1, (const NiPoint3&)vBasis);
             FV3 vBinormal;
             float fCrossPosY = vPosition.y;
@@ -1093,7 +1095,7 @@ void __thiscall NiPathInterpolator::CalcRefFrame(unsigned int ui1, unsigned int 
             if (!(g_pathBankFactorInitialized & 1))
             {
                 g_pathBankFactorInitialized |= 1;
-                g_pathBankFactor = DAT_01097304;
+                g_pathBankFactor = kFloat_1p27324;
             }
             otherCurvature = float(m_eBankDir) * m_fMaxBankAngle;
             if (curvature < m_fPathLength)

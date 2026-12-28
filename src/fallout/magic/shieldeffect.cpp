@@ -10,6 +10,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x00828050
+// src: XBOX_RETAIL_PDB 0x00828050
 // pdb: ShieldEffect::CopyData | ShieldEffect.obj | retail, upstream name already matches, high
 // pdb params: apDestination
 // pdb locals: pvme
@@ -25,40 +26,44 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 
 // Adds four bytes to the base save size for save versions of at least 0x6E.
 // @fnv 0x008283a0
+// src: XBOX_RETAIL_PDB 0x008283a0
 // pdb: ShieldEffect::GetSaveSize | ShieldEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: isize
 unsigned short ShieldEffect::GetSaveSize(Actor* apActor)
 {
     unsigned short isize = 0;
-    isize += ValueModifierEffect::FUN_00802d90(apActor);
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x6E)
+    isize += ValueModifierEffect::ValueModifierEffect_GetSaveSize(apActor);
+    if (g_TESSaveLoadGame->Version() >= 0x6E)
         isize += 4;
     return isize;
 }
 
 // @fnv 0x008283f0
+// src: XBOX_RETAIL_PDB 0x008283f0
 // pdb: ShieldEffect::SaveGame | ShieldEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 void ShieldEffect::SaveGame(Actor* apActor)
 {
-    ValueModifierEffect::FUN_00802db0(apActor);
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x6e)
+    ValueModifierEffect::ValueModifierEffect_SaveGame(apActor);
+    if (g_TESSaveLoadGame->Version() >= 0x6e)
         g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&eAdditionalActorValue, 4);
 }
 
 // @fnv 0x00828430
+// src: XBOX_RETAIL_PDB 0x00828430
 // pdb: ShieldEffect::LoadGame | ShieldEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 void ShieldEffect::LoadGame(Actor* apActor)
 {
-    ValueModifierEffect::FUN_00802dd0(apActor);
-    if ((unsigned char)g_TESSaveLoadGame->FUN_008df040() >= 0x6e)
+    ValueModifierEffect::ValueModifierEffect_LoadGame(apActor);
+    if ((unsigned char)g_TESSaveLoadGame->Version() >= 0x6e)
         g_TESSaveLoadGame->ReadTypedData(&eAdditionalActorValue, 4);
 }
 
 extern double gModifierZero;
 // @fnv 0x008281b0
+// src: XBOX_RETAIL_PDB 0x008281b0
 // pdb: ShieldEffect::Update | ShieldEffect.obj | retail, upstream name already matches, high
 // pdb params: afSecondsElapsed
 // pdb locals: pActor
@@ -68,7 +73,7 @@ void ShieldEffect::Update(float afSecondsElapsed)
     if (!pEffect->GetEffectSetting()->IsFlagSet(2))
     {
         Actor* actor =
-            ActiveEffect::FUN_0059bb30() ? ActiveEffect::FUN_0059bb30()->GetOwnerActor() : 0;
+            ActiveEffect::GetThreadID_0059bb30() ? ActiveEffect::GetThreadID_0059bb30()->GetOwnerActor() : 0;
         if (fDuration > gModifierZero || m_eSpellType == 4)
             ApplyActorValueModifier(actor, m_fElapsedTime * afSecondsElapsed);
     }
@@ -86,9 +91,10 @@ ShieldEffect* ShieldEffect_Instantiate(unsigned int apCaster, unsigned int apSpe
     return new ShieldEffect((void*)apCaster, (void*)apSpell, (void*)apEffect);
 }
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
 // @fnv 0x00827fa0
+// src: XBOX_RETAIL_PDB 0x00827fa0
 // pdb: ShieldEffect::Copy | ShieldEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
 ActiveEffect* ShieldEffect::Copy()
@@ -99,6 +105,7 @@ ActiveEffect* ShieldEffect::Copy()
 }
 
 // @fnv 0x00827f20
+// src: XBOX_RETAIL_PDB 0x00827f20
 // pdb: ShieldEffect::ShieldEffect | ShieldEffect.obj | retail, upstream name already matches, high
 // pdb params: apCaster, apSpell, apEffect
 ShieldEffect::ShieldEffect(void* apCaster, void* apSpell, void* apEffect) : ValueModifierEffect(apCaster, apSpell, apEffect)
@@ -108,6 +115,7 @@ ShieldEffect::ShieldEffect(void* apCaster, void* apSpell, void* apEffect) : Valu
 
 // Starts the modifier and applies its initial magnitude when required.
 // @fnv 0x00828120
+// src: XBOX_RETAIL_PDB 0x00828120
 // pdb: ShieldEffect::Start | ShieldEffect.obj | retail, upstream name already matches, high
 // pdb locals: pActor
 void ShieldEffect::Start()
@@ -116,8 +124,8 @@ void ShieldEffect::Start()
     ValueModifierEffect::Start();
     if (this->pEffect->GetEffectSetting()->IsFlagSet(2) || this->fDuration == gModifierZero)
     {
-        actor = (ActiveEffect::FUN_0059bb30() != 0)
-                    ? ActiveEffect::FUN_0059bb30()->FUN_00822b40()
+        actor = (ActiveEffect::GetThreadID_0059bb30() != 0)
+                    ? ActiveEffect::GetThreadID_0059bb30()->GetOwnerActor_00822b40()
                     : 0;
         ApplyActorValueModifier(actor, this->m_fElapsedTime);
     }
@@ -142,6 +150,7 @@ void ShieldEffect::ApplyActorValueModifier(Actor* pkTarget, float m_fElapsedTime
 }
 
 // @fnv 0x00828260
+// src: XBOX_RETAIL_PDB 0x00828260
 // pdb: ShieldEffect::Finish | ShieldEffect.obj | retail, upstream name already matches, high
 // pdb locals: pActor
 void ShieldEffect::Finish()
@@ -149,7 +158,7 @@ void ShieldEffect::Finish()
     ValueModifierEffect::ApplyEffect();
     if (pEffect->GetEffectSetting()->IsFlagSet(2))
     {
-        Actor* actor = ActiveEffect::FUN_0059bb30() ? ActiveEffect::FUN_0059bb30()->FUN_00822b40() : 0;
+        Actor* actor = ActiveEffect::GetThreadID_0059bb30() ? ActiveEffect::GetThreadID_0059bb30()->GetOwnerActor_00822b40() : 0;
         ApplyActorValueModifier(actor, -m_fElapsedTime);
     }
 }

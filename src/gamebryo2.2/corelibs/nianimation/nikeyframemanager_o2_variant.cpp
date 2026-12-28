@@ -16,23 +16,24 @@ void* __cdecl NiKeyframeManager_GetRTTI()
     return &NiKeyframeManager_ms_RTTI;
 }
 
-struct Map_00a4da90
+struct NiRefObject_Map
 {
-    void FUN_00a4d660();
+    void DestroySequenceStringMap();
 };
 void __cdecl _delete(void*, unsigned int);
-struct Holder_00a4da90
+struct NiTimeController_Holder
 {
     char _pad[0x34];
-    Map_00a4da90 _map;
-    void FUN_00a6d290();
-    void* FUN_00a4da90(unsigned int);
+    NiRefObject_Map _map;
+    void NiTimeController_Class();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00a4da90
-void* Holder_00a4da90::FUN_00a4da90(unsigned int flags)
+// src: EXE 0x00a4da90
+void* NiTimeController_Holder::ScalarDeletingDestructor(unsigned int flags)
 {
-    _map.FUN_00a4d660();
-    FUN_00a6d290();
+    _map.DestroySequenceStringMap();
+    NiTimeController_Class();
     if (flags & 1)
         _delete(this, 0x48);
     return this;
@@ -41,17 +42,17 @@ void* Holder_00a4da90::FUN_00a4da90(unsigned int flags)
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int byteCount);
 struct AllocatedAnimationController
 {
-    void* __thiscall FUN_00a4da20();
+    void* __thiscall ConstructKeyframeManager();
 };
 // @fnv 0x00a4db60
-// src: EXE 0x00a4db60
+// src: XBOX_RETAIL_PDB 0x00a4db60
 // pdb: NiKeyframeManager::CreateObject | NiKeyframeManager.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiKeyframeManager_CreateObject()
 {
     void* storage = Object_DispatchCommandFour(0x48);
     if (storage != 0)
-        return static_cast<AllocatedAnimationController*>(storage)->FUN_00a4da20();
+        return static_cast<AllocatedAnimationController*>(storage)->ConstructKeyframeManager();
     return 0;
 }
 
@@ -118,7 +119,7 @@ struct SequenceData
     }
 };
 
-extern SequenceData* g_011f3fb0;
+extern SequenceData* g_pLegacyKeyframeSequenceData;
 
 struct NiStreamR
 {
@@ -142,7 +143,7 @@ struct SeqController : NiTimeController
 };
 
 // @fnv 0x00a4db80
-// src: XBOX_PDB 0x00a4db80
+// src: XBOX_RETAIL_PDB 0x00a4db80
 // pdb: NiKeyframeManager::LoadBinary | NiKeyframeManager.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiNumLinkIDs, uiNumSequences, pcName, bSaveURL, pcFileName, uiFileNum, bSuccess, uiNumKeys, uiTextKeyReference, pcKeyName
@@ -173,20 +174,20 @@ void SeqController::NiKeyframeManager_LoadBinary(NiStreamR& kStream)
             }
             else
             {
-                g_011f3fb0 = new SequenceData;
-                g_011f3fb0->m_kArr1.Add(pcName);
+                g_pLegacyKeyframeSequenceData = new SequenceData;
+                g_pLegacyKeyframeSequenceData->m_kArr1.Add(pcName);
                 unsigned int uiValue;
                 ReadBinaryValue(kStream.Istr(), uiValue);
-                g_011f3fb0->m_kArr0.Add(uiValue);
+                g_pLegacyKeyframeSequenceData->m_kArr0.Add(uiValue);
                 kStream.ResetStreamState();
                 unsigned int uiElementCount;
                 ReadBinaryValue(kStream.Istr(), uiElementCount);
-                g_011f3fb0->m_kArr2.Add(uiElementCount);
+                g_pLegacyKeyframeSequenceData->m_kArr2.Add(uiElementCount);
                 while (uiElementCount--)
                 {
                     char* pc = 0;
                     kStream.ReadStreamString(pc);
-                    g_011f3fb0->m_kArr3.Add(pc);
+                    g_pLegacyKeyframeSequenceData->m_kArr3.Add(pc);
                     kStream.ResetStreamState();
                 }
             }
@@ -245,10 +246,10 @@ template <class T> class CA4D780PrimitiveArray : public NiTArray<T, NiTMallocInt
 
 class CA4D780Object;
 
-class FUN_00a4d780
+class ConstructEmptyKeyframeObject_Class
 {
   public:
-    FUN_00a4d780() throw();
+    ConstructEmptyKeyframeObject_Class() throw();
 
     CA4D780PrimitiveArray<unsigned int> m_kFirstIDs;
     CA4D780PrimitiveArray<CA4D780Object*> m_kFirstObjects;
@@ -257,7 +258,8 @@ class FUN_00a4d780
 };
 
 // @fnv 0x00a4d780
-FUN_00a4d780::FUN_00a4d780() throw()
+// src: GUESS 0x00a4d780 (confidence: low)
+ConstructEmptyKeyframeObject_Class::ConstructEmptyKeyframeObject_Class() throw()
 {}
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -267,10 +269,10 @@ struct MemShellD810
 {
     void MemoryManager_Deallocate(void* apMem);
 };
-extern int DAT_0102102c;
-extern int DAT_0101a3a4;
-extern int str_0101a3a4;
-extern int PTR_0102102c;
+extern int _NiTArray_PADV_NiTMallocInterface_PAD_vtable;
+extern int str_HG;
+extern int str_HG_0101a3a4;
+extern int _NiTArray_PADV_NiTMallocInterface_PAD_vtable_0102102c;
 struct RefD810
 {
     virtual void v0();
@@ -294,16 +296,16 @@ struct StreamD810
         unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c, unka0, unka4, unka8, unkac, unkb0, unkb4, unkb8, unkbc,
         unkc0, unkc4, unkc8, unkcc, unkd0, unkd4;
     unsigned int version;
-    RefD810* FUN_00a63430();
-    unsigned int FUN_00a63460();
+    RefD810* GetLoadedObject_00a63430();
+    unsigned int GetLinkID();
 };
-struct FUN_00a47bd0 : RefD810
+struct NiSequence : RefD810
 {
     int unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28;
     RefD810* object;
     unsigned int unk30;
     static __declspec(nothrow) void* __cdecl operator new(unsigned int);
-    __declspec(nothrow) FUN_00a47bd0(void*, int, int);
+    __declspec(nothrow) NiSequence(void*, int, int);
     void AddSeq(void*, RefD810*);
     void SetObject(RefD810* p)
     {
@@ -336,10 +338,10 @@ template <class T, int* VTBL> struct ArrD810
 };
 struct LegacyD810
 {
-    ArrD810<unsigned int, &str_0101a3a4> values;
-    ArrD810<void*, &PTR_0102102c> names;
-    ArrD810<unsigned int, &DAT_0101a3a4> counts;
-    ArrD810<void*, &DAT_0102102c> linkNames;
+    ArrD810<unsigned int, &str_HG_0101a3a4> values;
+    ArrD810<void*, &_NiTArray_PADV_NiTMallocInterface_PAD_vtable_0102102c> names;
+    ArrD810<unsigned int, &str_HG> counts;
+    ArrD810<void*, &_NiTArray_PADV_NiTMallocInterface_PAD_vtable> linkNames;
     ~LegacyD810()
     {}
     static void __cdecl operator delete(void* p)
@@ -347,62 +349,62 @@ struct LegacyD810
         ((MemShellD810*)&_g_memoryManager)->MemoryManager_Deallocate(p);
     }
 };
-extern LegacyD810* DAT_011f3fb0;
+extern LegacyD810* g_pLegacyKeyframeSequenceData_011f3fb0;
 struct TargetD810
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30;
     MapD810 map;
-    void FUN_00a6d500(StreamD810&);
+    void NiTimeController_LinkObject(StreamD810&);
     void NiKeyframeManager_LinkObject(StreamD810& kStream);
 };
 // @fnv 0x00a4d810
-// src: XBOX_PDB 0x00a4d810
+// src: XBOX_RETAIL_PDB 0x00a4d810
 // pdb: NiKeyframeManager::LinkObject | NiKeyframeManager.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: ui, uj, uiNumSequences, uiNumKeys, pkTextKeys, bSuccess, pcName, pkSequence, pcKeyName, pkKFController, uiSize
 void TargetD810::NiKeyframeManager_LinkObject(StreamD810& kStream)
 {
-    FUN_00a6d500(kStream);
+    NiTimeController_LinkObject(kStream);
     if (kStream.version < 0x4010003)
     {
-        unsigned int ItemUpdateArray = DAT_011f3fb0->counts.size;
+        unsigned int ItemUpdateArray = g_pLegacyKeyframeSequenceData_011f3fb0->counts.size;
         unsigned int uiLink = 0;
         for (unsigned int i = 0; i < ItemUpdateArray; i++)
         {
-            void* pvName = DAT_011f3fb0->names.data[i];
-            FUN_00a47bd0* pkItem = new FUN_00a47bd0(pvName, 12, 12);
+            void* pvName = g_pLegacyKeyframeSequenceData_011f3fb0->names.data[i];
+            NiSequence* pkItem = new NiSequence(pvName, 12, 12);
             NiFree(pvName);
-            pkItem->unk30 = DAT_011f3fb0->values.data[i];
-            pkItem->SetObject(kStream.FUN_00a63430());
-            unsigned int uiEntries = DAT_011f3fb0->counts.data[i];
+            pkItem->unk30 = g_pLegacyKeyframeSequenceData_011f3fb0->values.data[i];
+            pkItem->SetObject(kStream.GetLoadedObject_00a63430());
+            unsigned int uiEntries = g_pLegacyKeyframeSequenceData_011f3fb0->counts.data[i];
             while (uiEntries)
             {
-                void* pvLink = DAT_011f3fb0->linkNames.data[uiLink];
+                void* pvLink = g_pLegacyKeyframeSequenceData_011f3fb0->linkNames.data[uiLink];
                 --uiEntries;
                 ++uiLink;
-                RefD810* pkObj = kStream.FUN_00a63430();
+                RefD810* pkObj = kStream.GetLoadedObject_00a63430();
                 pkItem->AddSeq(pvLink, pkObj);
                 NiFree(pvLink);
             }
             int id = pkItem->id;
             map.NiTStringTemplateMap_NiTPointerMap_char_const_NiPointer_NiSequence_NiPointer_NiSequence_SetAt(id, pkItem);
         }
-        delete DAT_011f3fb0;
-        DAT_011f3fb0 = 0;
+        delete g_pLegacyKeyframeSequenceData_011f3fb0;
+        g_pLegacyKeyframeSequenceData_011f3fb0 = 0;
     }
     else
     {
-        unsigned int ItemUpdateArray = kStream.FUN_00a63460();
+        unsigned int ItemUpdateArray = kStream.GetLinkID();
         for (unsigned int i = 0; i < ItemUpdateArray; i++)
         {
-            RefD810* pkItem = kStream.FUN_00a63430();
+            RefD810* pkItem = kStream.GetLoadedObject_00a63430();
             int id = pkItem->id;
             map.NiTStringTemplateMap_NiTPointerMap_char_const_NiPointer_NiSequence_NiPointer_NiSequence_SetAt(id, pkItem);
         }
     }
 }
 
-struct S_00a4dac0_Obj
+struct NiSequence_View
 {
     virtual void unk_dtor() throw();
     virtual void DeleteThis() throw();
@@ -419,38 +421,38 @@ struct S_00a4dac0_Obj
             DeleteThis();
     }
 };
-struct S_00a4dac0_Ptr
+struct NiKeyframeManager_Ptr
 {
-    S_00a4dac0_Obj* m_p;
-    S_00a4dac0_Ptr() : m_p(0)
+    NiSequence_View* m_p;
+    NiKeyframeManager_Ptr() : m_p(0)
     {}
-    S_00a4dac0_Ptr(const S_00a4dac0_Ptr& o) : m_p(o.m_p)
+    NiKeyframeManager_Ptr(const NiKeyframeManager_Ptr& o) : m_p(o.m_p)
     {
         if (m_p)
             m_p->IncRefCount();
     }
-    ~S_00a4dac0_Ptr() throw()
+    ~NiKeyframeManager_Ptr() throw()
     {
         if (m_p)
             m_p->DecRefCount();
     }
 };
-struct S_00a4dac0_Arg
+struct NiKeyframeManager_Arg
 {
-    S_00a4dac0_Obj* m_p;
-    S_00a4dac0_Arg(S_00a4dac0_Obj* const& o) throw() : m_p(o)
+    NiSequence_View* m_p;
+    NiKeyframeManager_Arg(NiSequence_View* const& o) throw() : m_p(o)
     {
         if (m_p)
             m_p->IncRefCount();
     }
 };
-struct S_00a4dac0_Map
+struct NiKeyframeManager_Map
 {
     int unk00;
-    void __thiscall NiTStringTemplateMap_NiTPointerMap_char_const_NiPointer_NiSequence_NiPointer_NiSequence_SetAt(const char* key, S_00a4dac0_Arg value) throw();
+    void __thiscall NiTStringTemplateMap_NiTPointerMap_char_const_NiPointer_NiSequence_NiPointer_NiSequence_SetAt(const char* key, NiKeyframeManager_Arg value) throw();
 };
-void __cdecl CreateOrReleaseRef(int a, int b, S_00a4dac0_Obj** out, const char* name) throw();
-struct S_00a4dac0
+void __cdecl CreateOrReleaseRef(int a, int b, NiSequence_View** out, const char* name) throw();
+struct NiKeyframeManager
 {
     int unk00;
     int unk04;
@@ -465,17 +467,17 @@ struct S_00a4dac0
     int unk28;
     int unk2c;
     int unk30;
-    S_00a4dac0_Map map34;
+    NiKeyframeManager_Map map34;
     bool __thiscall NiKeyframeManager_Add(int pcSequenceFile, const char* pcSequenceName, int uiIndex) throw();
 };
 // @fnv 0x00a4dac0
-// src: COMMUNITY 0x00a4dac0
+// src: XBOX_RETAIL_PDB 0x00a4dac0
 // pdb: NiKeyframeManager::Add | NiKeyframeManager.obj | retail, upstream name already matches, high
 // pdb params: pcSequenceFile, pcSequenceName, uiIndex
 // pdb locals: spSequence
-bool __thiscall S_00a4dac0::NiKeyframeManager_Add(int pcSequenceFile, const char* pcSequenceName, int uiIndex) throw()
+bool __thiscall NiKeyframeManager::NiKeyframeManager_Add(int pcSequenceFile, const char* pcSequenceName, int uiIndex) throw()
 {
-    S_00a4dac0_Obj* obj = 0;
+    NiSequence_View* obj = 0;
     CreateOrReleaseRef(pcSequenceFile, uiIndex, &obj, pcSequenceName);
     if (!obj)
         return false;

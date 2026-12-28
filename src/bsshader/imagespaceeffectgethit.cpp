@@ -12,17 +12,17 @@ template <>
 __declspec(noalias) void NiTArray<GetHitEffectParamLocalForm*, NiTMallocInterface<GetHitEffectParamLocalForm*> >::SetAt(
     unsigned int index, GetHitEffectParamLocalForm* const& element);
 
-// Updates two shader parameters from global constants using a computed angle, sets DAT_012003c4, and returns true.
+// Updates two shader parameters from global constants using a computed angle, sets g_fBlurBase, and returns true.
 // @fnv 0x00c03740
 bool ImageSpaceEffectWithTwoTextures::UpdateParams(GetHitEffectParamLocalForm* param)
 {
     ImageSpaceShaderParam* shader = reinterpret_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[3]);
-    float angle = static_cast<float>(DAT_011f940c / DAT_01012640 * DAT_0104eea0);
-    shader->SetShaderConstantVector4(0, 0.0f, 0.0f, DAT_0120240c * DAT_012023fc, DAT_0120240c);
+    float angle = static_cast<float>(g_fShaderTimeSeconds / kDouble_3600 * kDouble_6p28318);
+    shader->SetShaderConstantVector4(0, 0.0f, 0.0f, g_fGetHitEffectIntensity * g_fHitEffectBlurScale, g_fGetHitEffectIntensity);
     float cosine = static_cast<float>(cos(angle));
     float sine = static_cast<float>(sin(angle));
-    shader->SetShaderConstantVector4(1, sine * DAT_01202400, cosine * DAT_01202400, 1.0f, 1.0f);
-    DAT_012003c4 = DAT_010162c0;
+    shader->SetShaderConstantVector4(1, sine * g_fHighestDoubleVisionValue, cosine * g_fHighestDoubleVisionValue, 1.0f, 1.0f);
+    g_fBlurBase = kFloat_2_010162c0;
     return true;
 }
 
@@ -34,14 +34,14 @@ ImageSpaceEffectWithTwoTextures::ImageSpaceEffectWithTwoTextures()
 
 struct Standin
 {
-    void FUN_00c03580();
+    void DestroyTextureAndReferenceMaps_Class();
     void* ReleaseIfFlagged(unsigned int);
 };
-// Calls FUN_00c03580, then if bit 0 of flags is set deallocates this via g_memoryManager, and returns this.
+// Calls DestroyTextureAndReferenceMaps_Class, then if bit 0 of flags is set deallocates this via g_memoryManager, and returns this.
 // @fnv 0x00c03890
 void* Standin::ReleaseIfFlagged(unsigned int flags)
 {
-    FUN_00c03580();
+    DestroyTextureAndReferenceMaps_Class();
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;

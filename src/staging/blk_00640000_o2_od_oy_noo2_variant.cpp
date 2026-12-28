@@ -12,9 +12,9 @@
 #include "../../include/NiTexture.h"
 #include "../../include/Setting.h"
 
-extern const NiPixelFormat DAT_011aa2e8;
-extern const NiPixelFormat DAT_011aa2a0;
-extern int DAT_011a9598;
+extern const NiPixelFormat kScreenshotPixelFormat_011aa2e8;
+extern const NiPixelFormat gNiPoint3StartupSrc_011aa2a0;
+extern int g_kTexturePrefs;
 
 double FloatFloor(float v);
 bool BSShaderManager_GetTintMipMaps();
@@ -22,7 +22,7 @@ void BSShaderUtil_TintUncompressedPixelDataByMipMap(void* apData);
 NiTexture* NiSourceTexture_Create(void* p, int a, void* b);
 NiTexture* BSShaderUtil_ConvertTexture(NiTexture* apTex, void* arFormat);
 
-extern Setting g_011d59ac;
+extern Setting bFaceMipMaps;
 
 struct NiPtrTex
 {
@@ -30,14 +30,14 @@ struct NiPtrTex
     NiPtrTex(void* p);
     ~NiPtrTex();
     NiTexture* Modelloader_GetReferencedThis();
-    NiPtrTex& FUN_0066b0d0(NiTexture* t);
-    NiPtrTex& FUN_006e5cc0(NiPtrTex& other);
-    void FUN_0045cec0();
+    NiPtrTex& Reset_Class_0066b0d0(NiTexture* t);
+    NiPtrTex& Assign(NiPtrTex& other);
+    void ImageSpaceManager_View();
 };
 
 struct FaceGenImageView
 {
-    float* ForwardCall_0064dbd0();
+    float* GetValueComponents();
     FaceGenImageView* CopyPairAfterCallback(FaceGenImageView* a, int b);
     void* m_00;
     void* m_04;
@@ -45,7 +45,7 @@ struct FaceGenImageView
 
 struct FaceGenImage
 {
-    bool ForwardCall_0064db00();
+    bool IsEmpty();
     FaceGenImageView* SetIteratorDataAndOwner(FaceGenImageView* out);
     int m_00;
     int m_04;
@@ -61,13 +61,13 @@ struct FaceGenImage
 
 
 // @fnv 0x0064ceb0
-// src: COMMUNITY 0x0064ceb0
+// src: XBOX_RETAIL_PDB 0x0064ceb0
 // pdb: BSFaceGenImage::GetCompressedImage | BSFaceGenImage.obj | retail, upstream name already matches, high
 // pdb params: afUncompressedMin, afUncompressedMax, afScale, aFormat
 // pdb locals: ppixeldata, pbuffer, imageConverter, ipixels, ppixeldataDest, fval, uncItr, sptex, i, c4, vscale, c2, c1, vmax, vmin, c3, nameA
 NiTexture* NiTexture::BSFaceGenImage_GetCompressedImage(float afUncompressedMin, float afUncompressedMax, float afScale, void* aFormat)
 {
-    if (((NiPtrTex*)&m_kName)->Modelloader_GetReferencedThis() == 0 && ((FaceGenImage*)&m_spControllers)->ForwardCall_0064db00() == 0 && (*(int*)&m_pkRendererData) != 0 && (*(int*)&m_pkPrev) != 0 && afUncompressedMin < afUncompressedMax)
+    if (((NiPtrTex*)&m_kName)->Modelloader_GetReferencedThis() == 0 && ((FaceGenImage*)&m_spControllers)->IsEmpty() == 0 && (*(int*)&m_pkRendererData) != 0 && (*(int*)&m_pkPrev) != 0 && afUncompressedMin < afUncompressedMax)
     {
         __declspec(align(128)) NiDevImageConverter creator;
         NiPtrTex result(0);
@@ -78,19 +78,19 @@ NiTexture* NiTexture::BSFaceGenImage_GetCompressedImage(float afUncompressedMin,
         int count = (*(int*)&m_pkRendererData) * (*(int*)&m_pkPrev);
         unsigned char* cursor = 0;
         float value;
-        if (((NiTexture*)aFormat)->FUN_00726070() == 0)
+        if (((NiTexture*)aFormat)->BSstrcat_00726070() == 0)
         {
-            pixelData = new NiPixelData((*(int*)&m_pkRendererData), (*(int*)&m_pkPrev), &DAT_011aa2e8, 1, 1);
+            pixelData = new NiPixelData((*(int*)&m_pkRendererData), (*(int*)&m_pkPrev), &kScreenshotPixelFormat_011aa2e8, 1, 1);
             cursor = (unsigned char*)pixelData->NiPixelData_GetPixels(0, 0);
             for (unsigned int i = 0; i < (unsigned int)count; i++)
             {
-                value = view.ForwardCall_0064dbd0()[0];
+                value = view.GetValueComponents()[0];
                 cursor[0] = (unsigned char)((FloatFloor(value >= afUncompressedMin ? (value <= afUncompressedMax ? value : afUncompressedMax) : afUncompressedMin) - afUncompressedMin) * afScale);
 
-                value = view.ForwardCall_0064dbd0()[1];
+                value = view.GetValueComponents()[1];
                 cursor[1] = (unsigned char)((FloatFloor(value >= afUncompressedMin ? (value <= afUncompressedMax ? value : afUncompressedMax) : afUncompressedMin) - afUncompressedMin) * afScale);
 
-                value = view.ForwardCall_0064dbd0()[2];
+                value = view.GetValueComponents()[2];
                 cursor[2] = (unsigned char)((FloatFloor(value >= afUncompressedMin ? (value <= afUncompressedMax ? value : afUncompressedMax) : afUncompressedMin) - afUncompressedMin) * afScale);
 
                 cursor += 3;
@@ -100,20 +100,20 @@ NiTexture* NiTexture::BSFaceGenImage_GetCompressedImage(float afUncompressedMin,
         }
         else
         {
-            pixelData = new NiPixelData((*(int*)&m_pkRendererData), (*(int*)&m_pkPrev), &DAT_011aa2a0, 1, 1);
+            pixelData = new NiPixelData((*(int*)&m_pkRendererData), (*(int*)&m_pkPrev), &gNiPoint3StartupSrc_011aa2a0, 1, 1);
             cursor = (unsigned char*)pixelData->NiPixelData_GetPixels(0, 0);
             for (unsigned int i = 0; i < (unsigned int)count; i++)
             {
-                value = view.ForwardCall_0064dbd0()[0];
+                value = view.GetValueComponents()[0];
                 cursor[0] = (unsigned char)((FloatFloor(value >= afUncompressedMin ? (value <= afUncompressedMax ? value : afUncompressedMax) : afUncompressedMin) - afUncompressedMin) * afScale);
 
-                value = view.ForwardCall_0064dbd0()[1];
+                value = view.GetValueComponents()[1];
                 cursor[1] = (unsigned char)((FloatFloor(value >= afUncompressedMin ? (value <= afUncompressedMax ? value : afUncompressedMax) : afUncompressedMin) - afUncompressedMin) * afScale);
 
-                value = view.ForwardCall_0064dbd0()[2];
+                value = view.GetValueComponents()[2];
                 cursor[2] = (unsigned char)((FloatFloor(value >= afUncompressedMin ? (value <= afUncompressedMax ? value : afUncompressedMax) : afUncompressedMin) - afUncompressedMin) * afScale);
 
-                value = view.ForwardCall_0064dbd0()[3];
+                value = view.GetValueComponents()[3];
                 cursor[3] = (unsigned char)((FloatFloor(value >= afUncompressedMin ? (value <= afUncompressedMax ? value : afUncompressedMax) : afUncompressedMin) - afUncompressedMin) * afScale);
 
                 cursor += 4;
@@ -122,33 +122,33 @@ NiTexture* NiTexture::BSFaceGenImage_GetCompressedImage(float afUncompressedMin,
             }
         }
 
-        if (g_011d59ac.GetBoolValue())
+        if (bFaceMipMaps.GetBoolValue())
         {
             createdTex = creator.GenerateMipmaps(pixelData, 0);
             delete pixelData;
             if (BSShaderManager_GetTintMipMaps())
                 BSShaderUtil_TintUncompressedPixelDataByMipMap(createdTex);
-            result.FUN_0066b0d0(NiSourceTexture_Create(createdTex, 0, &DAT_011a9598));
+            result.Reset_Class_0066b0d0(NiSourceTexture_Create(createdTex, 0, &g_kTexturePrefs));
         }
         else
         {
             if (BSShaderManager_GetTintMipMaps())
                 BSShaderUtil_TintUncompressedPixelDataByMipMap(pixelData);
-            result.FUN_0066b0d0(NiSourceTexture_Create(pixelData, 0, &DAT_011a9598));
+            result.Reset_Class_0066b0d0(NiSourceTexture_Create(pixelData, 0, &g_kTexturePrefs));
         }
 
-        if (((NiTexture*)aFormat)->FUN_00726070() == 1 || ((NiTexture*)aFormat)->FUN_00726070() == 0)
+        if (((NiTexture*)aFormat)->BSstrcat_00726070() == 1 || ((NiTexture*)aFormat)->BSstrcat_00726070() == 0)
         {
-            ((NiPtrTex*)&m_kName)->FUN_006e5cc0(result);
+            ((NiPtrTex*)&m_kName)->Assign(result);
         }
         else
         {
-            ((NiPtrTex*)&m_kName)->FUN_0066b0d0(BSShaderUtil_ConvertTexture(result.Modelloader_GetReferencedThis(), aFormat));
+            ((NiPtrTex*)&m_kName)->Reset_Class_0066b0d0(BSShaderUtil_ConvertTexture(result.Modelloader_GetReferencedThis(), aFormat));
         }
 
         if (!((NiPtrTex*)&m_kName)->Modelloader_GetReferencedThis())
         {
-            ((NiPtrTex*)&m_kName)->FUN_006e5cc0(result);
+            ((NiPtrTex*)&m_kName)->Assign(result);
         }
     }
     return ((NiPtrTex*)&m_kName)->Modelloader_GetReferencedThis();

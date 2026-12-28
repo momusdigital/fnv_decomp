@@ -18,7 +18,7 @@
 
 // src/havok/physics/collide/agent/heightfieldagent/hkpheightfieldagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/heightfieldagent/hkpheightfieldagent.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern char DAT_010ceaa8[];
+extern char hkpHeightFieldAgent_vtable[];
 
 
 BSAudio* hkMemoryRouter_getInstance();
@@ -31,38 +31,38 @@ struct SizeSource {
 struct SourceRef {
     SizeSource* m_p;
 };
-struct FUN_00d32060_Class {
+struct Init_Class {
     void* m_vtbl;
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     int m_flag;
     hkArray<unsigned short> m_aiIndexedValues;
 
-    FUN_00d32060_Class* Init(const SourceRef& src, int b, int c, int flag);
+    Init_Class* Init(const SourceRef& src, int b, int c, int flag);
 };
 extern void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(void*, void*, void*, void*);
 void __stdcall hkpHeightFieldAgent_getClosestPoints(void* apArg1, void* apArg2, void* apArg3, void* apArg4);
-typedef void (*S_00d321e0_Func)();
+typedef void (*registerAgent_Func)();
 void hkpHeightFieldAgent_createHeightFieldAAgent();
-void hkpHeightFieldAgent_staticGetPenetrations_UpdateState_00d32370();
-void hkpHeightFieldAgent_staticGetClosestPoints_ProcessState_00d323b0();
-void Hkpheightfieldagent_UpdateState_00d323f0();
+void GetHeightFieldPenetrationsFlipped();
+void GetHeightFieldClosestPointsFlipped();
+void LinearCastHeightFieldFlipped();
 void AllocateTargetObj();
 void hkpHeightFieldAgent_staticGetPenetrations();
 void hkpHeightFieldAgent_staticGetClosestPoints();
 void hkpHeightFieldAgent_ProcessSphereQueries();
-struct S_00d321e0_AgentFuncs {
-    S_00d321e0_Func m_pCreateFunc;
-    S_00d321e0_Func m_pQueryPenetrationsFunc;
-    S_00d321e0_Func m_pGetPenetrationsFunc;
-    S_00d321e0_Func m_pLinearCastFunc;
+struct hkpHeightFieldAgent_AgentFuncs {
+    registerAgent_Func m_pCreateFunc;
+    registerAgent_Func m_pQueryPenetrationsFunc;
+    registerAgent_Func m_pGetPenetrationsFunc;
+    registerAgent_Func m_pLinearCastFunc;
     bool m_bIsFlipped;
     bool m_bIsPredictive;
 };
-struct S_00d321e0_Dispatcher {
-    void AppendRecordAndRegisterAgents(S_00d321e0_AgentFuncs& f, int typeA, int typeB);
+struct hkpCollisionDispatcher_Dispatcher {
+    void AppendRecordAndRegisterAgents(hkpHeightFieldAgent_AgentFuncs& f, int typeA, int typeB);
 };
-void hkpHeightFieldAgent_registerAgent(S_00d321e0_Dispatcher* dispatcher);
+void hkpHeightFieldAgent_registerAgent(hkpCollisionDispatcher_Dispatcher* dispatcher);
 extern float g_D323B0MaxDistance;
 struct D323B0CollectorBase {
     virtual void unk00();
@@ -82,7 +82,7 @@ struct D323B0Collector : D323B0CollectorBase {
     virtual void unk04();
 };
 void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(int csBody, int hfBody, int c, D323B0CollectorBase* collector);
-void __cdecl hkpHeightFieldAgent_staticGetClosestPoints_ProcessState_00d323b0(int aiArg1, int aiArg2, int aiArg3, int aiData);
+void __cdecl GetHeightFieldClosestPointsFlipped(int aiArg1, int aiArg2, int aiArg3, int aiData);
 struct Handler {
     virtual void v0();
     virtual void v1();
@@ -100,7 +100,7 @@ struct Owner {
     void NotifyAndClear(int constraintOwner);
 };
 extern "C" void __cdecl hkpHeightFieldAgent_ProcessSphereQueries(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4);
-// Forwards all five arguments unchanged to FUN_00d31d30.
+// Forwards all five arguments unchanged to hkpHeightFieldAgent_ProcessSphereQueries.
 // @fnv 0x00d32030
 // src: HAVOK_SRC 0x00d32030
 extern "C" void __stdcall hkpHeightFieldAgent_linearCast(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4)
@@ -114,18 +114,18 @@ extern "C" void __stdcall hkpHeightFieldAgent_getPenetrations(void* arg0, void* 
 {
     hkpHeightFieldAgent_staticGetPenetrations(arg0, arg1, arg2, arg3);
 }
-extern char DAT_010ce81c;
+extern char hkpSymmetricAgentFlipBodyCollector_vtable;
 void __cdecl hkpHeightFieldAgent_staticGetPenetrations(int csBody, int hfBody, int a3, void* a4);
-struct FUN_00d32370_cls {
+struct GetHeightFieldPenetrationsFlipped_Class {
     void* vt;
     unsigned char flag;
     int d;
 };
-void __cdecl hkpHeightFieldAgent_staticGetPenetrations_UpdateState_00d32370(int aiArg1, int aiArg2, int aiArg3, int a4);
+void __cdecl GetHeightFieldPenetrationsFlipped(int aiArg1, int aiArg2, int aiArg3, int a4);
 #include <xmmintrin.h>
 #include "../../../../../../include/hkpCdPointCollector.h"
 namespace N {
-// Exe 0x00d319e0 FUN_00d319e0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d319e0 staticGetClosestPoints: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {float m128_f32[4];} __m128, LocalM128;
 #ifdef __clang__   // clang: an extern "C" function is one function in every namespace; this unit's own SSE view stays its own
@@ -142,15 +142,15 @@ LocalM128 _mm_load_ss(const float*);
 }
 #endif
 }
-extern unsigned long DAT_0126835c;
-extern const char DAT_010cea38[];
-extern const char DAT_010cea7c[];
-extern const char DAT_010cea6c[];
-extern const char DAT_010cea60[];
-extern const char DAT_010cea54[];
-extern const char DAT_010cea48[];
-extern const char DAT_01076f38[];
-extern const char str_010cea1c[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern const char str_LtHeightField[];
+extern const char str_StbTA[];
+extern const char str_StgetSpheres[];
+extern const char str_Sttransform[];
+extern const char str_Stcollide[];
+extern const char str_Stexamine[];
+extern const char str_Lt[];
+extern const char str_StExamine[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 struct MonitorCommand {
     const char* name;
@@ -160,7 +160,7 @@ struct MonitorCommand {
 };
 
 __forceinline hkMonitorStream& hkMonitorStream::getInstance() {
-        return *(hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        return *(hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     }
 // The original's timer helpers (expansions of Havok's timer macros), kept as members of a unit-local view so the
 // inlined code keeps its shape.
@@ -264,7 +264,7 @@ struct CollisionScratch { hkTransform transform; ContactPointPair contact; };
 void __cdecl hkpHeightFieldAgent_staticGetPenetrations(int csBody, int hfBody, int a3, void* a4);
 
 // @fnv 0x00d319e0
-// src: XBOX_PDB 0x00d319e0
+// src: XBOX_RETAIL_PDB 0x00d319e0
 // pdb: hkpHeightFieldAgent::staticGetClosestPoints | hkpHeightFieldAgent.obj | retail, upstream name already matches, high
 // pdb params: csBody, hfBody, input, collector
 // pdb locals: bTa, in2, point
@@ -274,7 +274,7 @@ void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(int csBody, int hfBody, 
     const hkpCdBody* bodyB = (const hkpCdBody*)hfBody;
     const CollisionAgentContext* input = (const CollisionAgentContext*)c;
 
-    static_cast<StringCursor_hkpheightfieldagent_rtm_variant&>(hkMonitorStream::getInstance()).timerBegin(DAT_010cea38, DAT_010cea7c);
+    static_cast<StringCursor_hkpheightfieldagent_rtm_variant&>(hkMonitorStream::getInstance()).timerBegin(str_LtHeightField, str_StbTA);
 
     const hkpShape* shapeA = bodyA->m_shape;
     hkpHeightFieldShape* shapeB = (hkpHeightFieldShape*)bodyB->m_shape;
@@ -292,15 +292,15 @@ void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(int csBody, int hfBody, 
     hkSphere* sphereBuffer = (hkSphere*)cur1;
     *(int*)q = (int)(cur1 + ((count * 16 + 127) & ~127));
 
-    static_cast<StringCursor_hkpheightfieldagent_rtm_variant&>(hkMonitorStream::getInstance()).timerSplit(DAT_010cea6c);
+    static_cast<StringCursor_hkpheightfieldagent_rtm_variant&>(hkMonitorStream::getInstance()).timerSplit(str_StgetSpheres);
 
     const hkSphere* spheres = ((const hkSphere* (__thiscall*)(const hkpShape*, hkSphere*))(*(void***)shapeA)[12])(shapeA, sphereBuffer);
 
-    static_cast<StringCursor_hkpheightfieldagent_rtm_variant&>(hkMonitorStream::getInstance()).timerSplit(DAT_010cea60);
+    static_cast<StringCursor_hkpheightfieldagent_rtm_variant&>(hkMonitorStream::getInstance()).timerSplit(str_Sttransform);
 
     transformSpheres(scratch.transform, spheres, count, sphereBuffer);
 
-    static_cast<StringCursor_hkpheightfieldagent_rtm_variant&>(hkMonitorStream::getInstance()).timerSplit(DAT_010cea54);
+    static_cast<StringCursor_hkpheightfieldagent_rtm_variant&>(hkMonitorStream::getInstance()).timerSplit(str_Stcollide);
 
     const CollisionAgentContext* __restrict in = input;
     BSAudio* bs2 = hkMemoryRouter_getInstance();
@@ -315,7 +315,7 @@ void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(int csBody, int hfBody, 
         shapeB->CollideSpheres(shB, hitResults);
     }
 
-    static_cast<StringCursor_hkpheightfieldagent_rtm_variant&>(hkMonitorStream::getInstance()).timerSplit(DAT_010cea48);
+    static_cast<StringCursor_hkpheightfieldagent_rtm_variant&>(hkMonitorStream::getInstance()).timerSplit(str_Stexamine);
 
     float tolerance = in->m_fScalar;
     const hkSphere* __restrict hitPtr = hitResults;
@@ -344,7 +344,7 @@ void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(int csBody, int hfBody, 
     *(int*)hkMemoryRouter_getInstance() = (int)hitResults;
     *(int*)hkMemoryRouter_getInstance() = (int)sphereBuffer;
 
-    static_cast<StringCursor_hkpheightfieldagent_rtm_variant&>(hkMonitorStream::getInstance()).timerEnd(DAT_01076f38);
+    static_cast<StringCursor_hkpheightfieldagent_rtm_variant&>(hkMonitorStream::getInstance()).timerEnd(str_Lt);
 }
 
 struct Scale {
@@ -365,28 +365,28 @@ static __forceinline void S_rotate(hkVector4& out, const hkTransform& matrix, co
     (*(N::LocalM128*)&out.m_vComponents) = N::_mm_add_ps(N::_mm_add_ps(first, second), third);
 }
 
-struct S_00d32270_In;
-struct S_00d32270_Target
+struct hkHeightFieldRayForwardingCollector_In;
+struct hkHeightFieldRayForwardingCollector_Target
 {
     virtual void v00();
-    virtual void v04(struct S_00d32270_In* in);
+    virtual void v04(struct hkHeightFieldRayForwardingCollector_In* in);
     float m_04;
 };
 
-struct S_00d32270_Q
+struct hkHeightFieldRayForwardingCollector_Q
 {
     int unk00;
     int unk04;
     hkTransform* m_08;
 };
 
-struct S_00d32270_P
+struct hkHeightFieldRayForwardingCollector_P
 {
     hkVector4 v00;
     float f10;
 };
 
-struct S_00d32270_cls
+struct hkHeightFieldRayForwardingCollector
 {
     int unk00;
     float m_04;
@@ -399,29 +399,29 @@ struct S_00d32270_cls
     int unk2c;
     hkVector4 m_30;
     int m_40;
-    S_00d32270_Target* m_44;
-    void hkHeightFieldRayForwardingCollector_addRayHit(S_00d32270_Q* cdBody, S_00d32270_P* hitInfo);
+    hkHeightFieldRayForwardingCollector_Target* m_44;
+    void hkHeightFieldRayForwardingCollector_addRayHit(hkHeightFieldRayForwardingCollector_Q* cdBody, hkHeightFieldRayForwardingCollector_P* hitInfo);
 };
 
-struct S_00d32270_In
+struct hkHeightFieldRayForwardingCollector_In
 {
     hkVector4 a;
     hkVector4 b;
     int m40;
-    S_00d32270_Q* q;
-    S_00d32270_In(int a, S_00d32270_Q* b) : m40(a), q(b) {}
+    hkHeightFieldRayForwardingCollector_Q* q;
+    hkHeightFieldRayForwardingCollector_In(int a, hkHeightFieldRayForwardingCollector_Q* b) : m40(a), q(b) {}
 };
 
 static __forceinline float S_min(float a, float b) { return (b < a) ? b : a; }
 
 // @fnv 0x00d32270
-// src: XBOX_PDB 0x00d32270
+// src: XBOX_RETAIL_PDB 0x00d32270
 // pdb: hkHeightFieldRayForwardingCollector::addRayHit | hkpHeightFieldAgent.obj | retail, upstream name already matches, high
 // pdb params: cdBody, hitInfo
 // pdb locals: point
-void S_00d32270_cls::hkHeightFieldRayForwardingCollector_addRayHit(S_00d32270_Q* cdBody, S_00d32270_P* hitInfo)
+void hkHeightFieldRayForwardingCollector::hkHeightFieldRayForwardingCollector_addRayHit(hkHeightFieldRayForwardingCollector_Q* cdBody, hkHeightFieldRayForwardingCollector_P* hitInfo)
 {
-    __declspec(align(16)) S_00d32270_In in(m_40, cdBody);
+    __declspec(align(16)) hkHeightFieldRayForwardingCollector_In in(m_40, cdBody);
     float s = -m_20;
     float t = hitInfo->f10;
     S_combine(in.a, m_10, m_30, Scale(hitInfo->f10));

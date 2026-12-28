@@ -42,7 +42,7 @@ struct ImgObj
     unsigned int m60;
 };
 
-class FUN_00a779b0_info
+class NiDevImageConverter_PixelBits_info
 {
   public:
     unsigned int mask0, mask1, mask2, mask3;
@@ -51,7 +51,7 @@ class FUN_00a779b0_info
 };
 
 // @fnv 0x00a8c6e0
-// src: GAMEBRYO_LIB 0x00a8c6e0
+// src: XBOX_RETAIL_PDB 0x00a8c6e0
 // pdb: NiDDSReader::Read24Bit | NiDDSReader.obj | retail, upstream name already matches, high
 // pdb params: kIst, pkDest, kSrcFmt, kDestFmt, uiMipMapIdx, uiFaceIdx, bEndianConverted
 // pdb locals: uiHeight, uiWidth, uiSize, kSrcBits, pucDest, pucSrc, y, x, ucG, ucB, ucR
@@ -64,7 +64,7 @@ void __cdecl NiDDSReader_Read24Bit(ReadCtx* ctx, ImgObj* self, NiPixelFormat fmt
         volatile int flag = 1;
         ctx->m04 += ctx->m08(ctx, base, n, (int*)&flag, 1);
     }
-    FUN_00a779b0_info info;
+    NiDevImageConverter_PixelBits_info info;
     info.build(&fmtA);
     unsigned int w = self->m54[idx];
     unsigned int h = self->m58[idx];

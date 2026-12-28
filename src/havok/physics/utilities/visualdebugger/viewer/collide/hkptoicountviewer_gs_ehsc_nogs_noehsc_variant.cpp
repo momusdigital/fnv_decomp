@@ -5,11 +5,11 @@
 
 void __stdcall ClearTwoInts(int* a, int* b);
 extern int g_D67960Value;
-int __cdecl Object_GetG_D67960Value_00d67960();
+int __cdecl GetToiCountViewerTag();
 struct Item;
 struct Sink
 {
-    void removeEntityListener_00c9c670(Item*);
+    void hkpEntity_removeEntityListener(Item*);
 };
 struct Link
 {
@@ -19,7 +19,7 @@ struct Item
 {
     int value;
     Link link;
-    void ProcessState_00d67bc0(Sink*);
+    void entityDeletedCallback(Sink*);
 };
 struct Prefix
 {
@@ -56,10 +56,10 @@ class WorldListener
     virtual void world2();
     int unk04;
 };
-class FUN_00ddccb0 : public PrimaryBase, public ProcessBase, public WorldListener
+class hkpWorldViewerBase_Class : public PrimaryBase, public ProcessBase, public WorldListener
 {
   public:
-    FUN_00ddccb0(int);
+    hkpWorldViewerBase_Class(int);
 };
 class hkpContactListener
 {
@@ -100,7 +100,7 @@ struct BSAudio
     void* allocator;
 };
 BSAudio* hkMemoryRouter_getInstance();
-class FUN_00d67ce0 : public FUN_00ddccb0,
+class hkpToiCountViewer_View : public hkpWorldViewerBase_Class,
                      public hkpContactListener,
                      public hkpWorldPostSimulationListener,
                      public hkpEntityListener
@@ -132,15 +132,15 @@ class FUN_00d67ce0 : public FUN_00ddccb0,
     virtual void entity4();
     virtual void entity5();
     CountArray counts;
-    FUN_00d67ce0(int context);
+    hkpToiCountViewer_View(int context);
 };
 void* AllocateToiCountViewer();
-struct S_00d67e10_Registry
+struct hkProcessFactory_Registry
 {
     int Register(const char* name, void* (*create)());
 };
-extern S_00d67e10_Registry* g_00d67e10_registry;
-extern int g_00d67e10_toiCounterId;
+extern hkProcessFactory_Registry* registerViewer_registry;
+extern int registerViewer_toiCounterId;
 void RegisterToiCounter();
 struct BSAudio;
 __declspec(nothrow) BSAudio* hkMemoryRouter_getInstance();
@@ -206,10 +206,10 @@ struct Member : MemberBase
         Release(((AudioHeap*)hkMemoryRouter_getInstance())->heap);
     }
 };
-struct FUN_00d67fa0 : Base0, Iface1, Iface2, Iface3
+struct hkpToiCountViewer_Class : Base0, Iface1, Iface2, Iface3
 {
     Member member;
-    ~FUN_00d67fa0();
+    ~hkpToiCountViewer_Class();
     virtual void p0();
 };
 struct Point3
@@ -267,19 +267,19 @@ struct Context
 {
     void ProcessQuery(Query* query);
 };
-struct FUN_00d67970_helper
+struct hkpWorld_helper
 {
     void __thiscall c93920(void* value);
     void __thiscall c93a20(void* value);
 };
-struct FUN_00d67970_class
+struct worldAddedCallback_Class
 {
     void* unk00;
     void* unk04;
     void* unk08;
     void* unk0c;
 
-    void __thiscall hkpToiCountViewer_worldAddedCallback(FUN_00d67970_helper* helper);
+    void __thiscall hkpToiCountViewer_worldAddedCallback(hkpWorld_helper* helper);
 };
 struct OwnerBinding
 {
@@ -290,7 +290,7 @@ struct SubLink
     int unk00;
     void Attach(int* p);
 };
-struct FUN_00d67b90_cls
+struct entityRemovedCallback_Class
 {
     int unk00;
     SubLink m_sub;
@@ -320,7 +320,7 @@ struct ItemNode
     ListItem** m_items;  // +0x6c
     int m_uiItemCount;   // +0x70
 };
-struct FUN_00d67bf0_cls
+struct init_Class
 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14;
     ItemVisitor m_visitor;        // +0x18
@@ -339,7 +339,7 @@ struct SpawnedObject
     unsigned int unk00;
     unsigned int unk04;
     SpawnedObject* m_08;
-    void removeEntityListener_00c9c670(void* listener) throw();
+    void hkpEntity_removeEntityListener(void* listener) throw();
     void hkpWorld_removeContactListener(void* listener) throw();
     void ClearValue(void* listener) throw();
 };
@@ -407,7 +407,7 @@ struct Array
         }
     }
 };
-class FUN_00d67e30_cls
+class worldRemovedCallback_Class
 {
   public:
     unsigned int unk00;
@@ -420,7 +420,7 @@ class FUN_00d67e30_cls
     void RemoveEntriesForObject(SpawnedObject* a1);
 };
 #include <xmmintrin.h>
-extern const __m128 DAT_01017d10;
+extern const __m128 absMask_01017d10;
 __declspec(align(16)) struct SquaredLanes
 {
     float m_uiX;
@@ -431,7 +431,7 @@ __declspec(align(16)) struct SquaredLanes
 int __cdecl Object_GetSignedLargestComponentIndex(const __m128* v);
 struct PtrMapEntryObj
 {
-    void removeEntityListener_00c9c670(void* arg);
+    void hkpEntity_removeEntityListener(void* arg);
 };
 struct PtrMapEntry
 {
@@ -446,7 +446,7 @@ struct PtrMapStorage
 
     void clear();
 };
-struct FUN_00d67da0_cls
+struct reset_Class
 {
     int unk00;
     int unk04;
@@ -542,12 +542,12 @@ struct ContactViewer
 
     void hkpToiCountViewer_displayCountForBody(void* entry, int mode);
 };
-extern void __cdecl HkptoicountviewerGsEhscNogsNoehsc_UpdateState_00d67a50(int owner, int id, void* entry, int mode, const char* name, unsigned int info,
+extern void __cdecl displayTextAtBody(int owner, int id, void* entry, int mode, const char* name, unsigned int info,
                                  float value, BSAudioValue flags);
 struct D681E0Primary
 {
     virtual void vfunc00();
-    virtual void AdjustThisAndForward_00d681e0();
+    virtual void DeleteToiViewerViaListenerBase();
 
     int unk04;
     int unk08;
@@ -559,7 +559,7 @@ struct D681E0Primary
 };
 struct D681E0Secondary
 {
-    virtual void AdjustThisAndForward_00d681e0();
+    virtual void DeleteToiViewerViaListenerBase();
 };
 struct D681E0Object : D681E0Primary, D681E0Secondary
 {
@@ -567,16 +567,16 @@ struct D681E0Object : D681E0Primary, D681E0Secondary
 
 // @fnv 0x00d681e0
 // src: GUESS 0x00d681e0 (confidence: low)
-    virtual void AdjustThisAndForward_00d681e0();
+    virtual void DeleteToiViewerViaListenerBase();
 };
 D681E0Object::D681E0Object()
 {}
-// FUN_00d68200: thiscall adjustor thunk (sub ecx,0x28; jmp FUN_00d68230).
+// ScalarDeletingDestructor: thiscall adjustor thunk (sub ecx,0x28; jmp hkBaseObject).
 // Written as multiple inheritance: the primary base is 0x28 bytes (vptr + 9 ints),
 // so the secondary base sits at +0x28 and MSVC emits the this-adjusting thunk.
 struct AdjPrimaryBase
 {
-    virtual void AdjustThisAndForward_00d68200();
+    virtual void hkpContactListener_ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0C;
@@ -589,14 +589,14 @@ struct AdjPrimaryBase
 };
 struct AdjSecondaryBase
 {
-    virtual void AdjustThisAndForward_00d68200();
+    virtual void hkpContactListener_ScalarDeletingDestructor();
 };
 struct AdjDerived : AdjPrimaryBase, AdjSecondaryBase
 {
     AdjDerived();
 // @fnv 0x00d68200
-// src: GUESS 0x00d68200 (confidence: low)
-    virtual void AdjustThisAndForward_00d68200();
+// src: EXE 0x00d68200
+    virtual void hkpContactListener_ScalarDeletingDestructor();
 };
 AdjDerived::AdjDerived()
 {}

@@ -138,12 +138,12 @@ class TaskQueueInterface
     void QueueTaskWithTwoObjects(NiAVObject*, NiNode*, bool, bool);
 };
 bool IsConditionMet();
-float BSMAX_00404010(float, float);
+float PrjMax_00404010(float, float);
 extern "C" int sprintf_s(char*, size_t, const char*, ...);
 extern PlayerCharacter* g_thePlayer;
 extern ModelLoader* g_modelLoader;
 extern TES* g_TES;
-extern unsigned char DAT_011a9448;
+extern unsigned char IDENTITY_011a9448_2;
 
 // The shared smart pointer has no equality overload; retain the out-of-line comparison.
 template <class T> struct ShaderPointerComparison : NiPointer<T>
@@ -159,7 +159,7 @@ bool MagicShaderHitEffect::Init()
     if (GetEffect())
     {
         m_fFirstFloatValue = GetEffect()->GetAge();
-        bWasPlaying = !GetEffect()->GetEffectSetting()->IsFlagSet_00403e60(0x400);
+        bWasPlaying = !GetEffect()->GetEffectSetting()->EffectSetting_IsFlagSet(0x400);
         if (GetEffect()->HasFlag(0x10))
             m_fEffectShaderScale = 100.0f;
     }
@@ -175,7 +175,7 @@ bool MagicShaderHitEffect::Init()
     bool bResetParticles = false;
     if (pTarget == g_thePlayer && g_thePlayer->GetNode(false))
     {
-        bool bThirdPerson = !g_thePlayer->GetNode(false)->GetAppCulled_00456610();
+        bool bThirdPerson = !g_thePlayer->GetNode(false)->NiAVObject_GetAppCulled();
         bResetParticles = m_fFirstFloatValue > 0.0 && bThirdPerson != b3rdPerson;
         b3rdPerson = bThirdPerson;
     }
@@ -201,13 +201,13 @@ bool MagicShaderHitEffect::Init()
             if (!((Actor*)pTarget)->GetProcess()->IsAdditionalActorFlagSet() && g_thePlayer->GetField6A4() != this)
                 bParticles = false;
         }
-        if (bParticles && !m_pEffectShader->IsFlagSet_00507040(8))
+        if (bParticles && !m_pEffectShader->IsFlagSet(8))
         {
             if (reinterpret_cast<const ShaderPointerComparison<NiNode>&>(m_pParticleShaderNode) == (NiNode*)0)
             {
                 m_pParticleShaderNode = new NiNode(0);
                 m_pParticleShaderNode->SetName(NiFixedString("ParticleShader Geometry"));
-                m_pParticleShaderNode->SetRotate_0043fa80(&DAT_011a9448);
+                m_pParticleShaderNode->NiPointer_NiGeometryData_Destruct(&IDENTITY_011a9448_2);
             }
             if (!m_kParticleShaderProperties.GetSize())
             {
@@ -223,7 +223,7 @@ bool MagicShaderHitEffect::Init()
                         int total;
                         int perShader;
                     } counts;
-                    counts.total = (int)BSMAX_00404010(m_pEffectShader->Explosion_GetRadius(), m_pEffectShader->NiAVObject_GetWorldScale());
+                    counts.total = (int)PrjMax_00404010(m_pEffectShader->Explosion_GetRadius(), m_pEffectShader->NiAVObject_GetWorldScale());
                     counts.perShader = ParticleShader::GetShaderParticleCount();
                     for (int i = 0; i * counts.perShader < counts.total; ++i)
                     {
@@ -271,7 +271,7 @@ bool MagicShaderHitEffect::Init()
                 m_pParticleShaderNode->AssignParent(0);
             m_pParticleShaderNode = (NiNode*)0;
         }
-        if (!m_pEffectShader->IsFlagSet_00507040(1))
+        if (!m_pEffectShader->IsFlagSet(1))
         {
             if (reinterpret_cast<const ShaderPointerComparison<BSShaderPPLightingProperty::TextureEffectData>&>(spTexEffectData) ==
                 (BSShaderPPLightingProperty::TextureEffectData*)0)
@@ -337,7 +337,7 @@ bool MagicShaderHitEffect::Init()
                             else
                                 object->IsSceneNode()->AttachChildInAvailableSlot(clone, true);
                             m_fAddonModelTimer = 0.0f;
-                            m_fAddonModelScale = BSMAX_00404010(0.01f, m_pEffectShader->TESEffectShader_GetAddOnScaleStart());
+                            m_fAddonModelScale = PrjMax_00404010(0.01f, m_pEffectShader->TESEffectShader_GetAddOnScaleStart());
                             clone->NiAVObject_SetScale(m_fAddonModelScale);
                             NiTimeController::UpdateControllersForTarget(static_cast<NiObjectNET*>(clone));
                             m_kAddonModelObjects.BSSimpleArray_NiPointer_NiAVObject_1024_Add(clone);
@@ -418,13 +418,13 @@ void MagicShaderHitEffect::GetSceneGraphData(bool& isActor, bool& isWeapon, floa
             if (weapon && pObject)
             {
                 isWeapon = true;
-                if (pObject->GetBoundingVolume().FUN_0084d030() <= 0.0)
+                if (pObject->GetBoundingVolume().BSPerformanceTimer_Start() <= 0.0)
                 {
                     NiUpdateData update(0.0f, false, false);
                     pObject->Update(update);
                 }
                 NiPoint3 offset = pObject->GetBoundingVolume().GetNavMeshData() - pObject->NiAVObject_GetWorldTranslate();
-                extent = static_cast<const NiPoint3&>(offset).ComputeMagnitude() + pObject->GetBoundingVolume().FUN_0084d030();
+                extent = static_cast<const NiPoint3&>(offset).ComputeMagnitude() + pObject->GetBoundingVolume().BSPerformanceTimer_Start();
             }
         }
     }
@@ -434,6 +434,7 @@ void MagicShaderHitEffect::GetSceneGraphData(bool& isActor, bool& isWeapon, floa
 
 // Releases the array storage through its virtual deallocator.
 // @fnv 0x006a8500
+// src: XBOX_DEBUG_PDB 0x006a8500
 // pdb: BSSimpleArray<CombatSearchDoor,1024>::_DeallocateBuffer | CombatGroup.obj | debug, call graph, medium
 void __fastcall FreeShaderArrayStorage(BSSimpleArray<NiPointer<ParticleShaderProperty> >* pThis)
 {
@@ -445,24 +446,25 @@ struct S2f850
 {
     int pad0;
     NavMeshPtr* data;
-    unsigned int FUN_00761540();
+    unsigned int ReserveIndex();
     void BSSimpleArray_NavMeshPtr_1024_ConstructItems(NavMeshPtr*, int);
     unsigned int BSSimpleArray_NiPointer_NiAVObject_1024_Add(const NavMeshPtr& aValue);
 };
 // @fnv 0x006c61b0
-// src: XBOX_PDB 0x006c61b0
+// src: XBOX_DEBUG_PDB 0x006c61b0
 // pdb: BSSimpleArray<NiPointer<ObstacleUndoData>,1024>::Add | NavMesh_Util.obj | debug, call graph, medium
 // pdb params: aValue
 // pdb locals: iindex
 unsigned int S2f850::BSSimpleArray_NiPointer_NiAVObject_1024_Add(const NavMeshPtr& aValue)
 {
-    unsigned int uiIndex = FUN_00761540();
+    unsigned int uiIndex = ReserveIndex();
     BSSimpleArray_NavMeshPtr_1024_ConstructItems(&data[uiIndex], 1);
     data[uiIndex] = aValue;
     return uiIndex;
 }
 
 // @fnv 0x006c6200
+// src: XBOX_DEBUG_PDB 0x006c6200
 // pdb: BSSimpleArray<NiPointer<NiNode>,1024>::Clear | TaskQueueInterface.obj | debug, call graph, medium
 // pdb params: abFreeMemory
 template <> void BSSimpleArray<NiPointer<ParticleShaderProperty> >::RemoveAll(bool abFreeStorage)
@@ -480,19 +482,20 @@ template <> void BSSimpleArray<NiPointer<ParticleShaderProperty> >::RemoveAll(bo
     }
 }
 
-void __fastcall FUN_0081f770(void* pThis);
+void __fastcall MagicShaderHitEffect_View(void* pThis);
 
-struct FUN_0081f320_helper
+struct NiRefObject_helper
 {
-    void* FUN_0081f320(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_0081f770 on this, then deletes this with NiMemObject::operator delete when flags has bit 0 set, and returns this.
+// Calls MagicShaderHitEffect_View on this, then deletes this with NiMemObject::operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x0081f320
+// src: EXE 0x0081f320
 // pdb: MagicShaderHitEffect::`scalar deleting destructor' | MagicShaderHitEffect.obj | debug, object-file run extension, low
-void* FUN_0081f320_helper::FUN_0081f320(unsigned int flags)
+void* NiRefObject_helper::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0081f770(this);
+    MagicShaderHitEffect_View(this);
     if (flags & 1)
     {
         NiMemObject::operator delete(this, 0x6c);
@@ -500,11 +503,11 @@ void* FUN_0081f320_helper::FUN_0081f320(unsigned int flags)
     return this;
 }
 
-extern int DAT_010159d4;
+extern int BSSimpleArray_VNavMeshPtr_vtable;
 
-struct Dummy0042f800
+struct BSSimpleArray_NiPoint3_1024_Dummy
 {
-    void FUN_0042fcb0(int, int);
+    void InitialSetup(int, int);
 };
 
 // @fnv 0x00822580
@@ -512,8 +515,8 @@ struct Dummy0042f800
 // pdb: BSSimpleArray<NiPointer<NiAVObject>,1024>::BSSimpleArray<NiPointer<NiAVObject>,1024> | MagicShaderHitEffect.obj | debug, call graph, high
 void* __fastcall BSSimpleArray_NiPointer_NiAVObject_1024_ctor(int** ppObject)
 {
-    *ppObject = &DAT_010159d4;
-    reinterpret_cast<Dummy0042f800*>(ppObject)->FUN_0042fcb0(0, 0);
+    *ppObject = &BSSimpleArray_VNavMeshPtr_vtable;
+    reinterpret_cast<BSSimpleArray_NiPoint3_1024_Dummy*>(ppObject)->InitialSetup(0, 0);
     return ppObject;
 }
 
@@ -528,7 +531,7 @@ template <> void BSSimpleArray<NiPointer<ParticleShaderProperty> >::ReleaseEleme
 }
 
 class NavMeshInfo;
-namespace fnv_00822860 {
+namespace fnv_BSSimpleArray_NiPointer_ObstacleUndoData_1024_InitialSetup {
 struct S2f850
 {
     void BSSimpleArray_NavMeshPtr_1024_ConstructItems(NavMeshInfo**, unsigned int);
@@ -568,17 +571,17 @@ void __fastcall BSSimpleArray_NiPointer_ObstacleUndoData_1024_InitialSetup(AX* s
         self->size = uiSize.v;
     }
 }
-}  // namespace fnv_00822860
+}  // namespace fnv_BSSimpleArray_NiPointer_ObstacleUndoData_1024_InitialSetup
 
-extern int g_011dc804;
+extern int MagicShaderHitEffect_ms_RTTI;
 
 // @fnv 0x0081f310
 int* __fastcall GetGlobalIntPtr(int* thisPtr)
 {
-    return &g_011dc804;
+    return &MagicShaderHitEffect_ms_RTTI;
 }
 
-struct FUN_00820b70_shell
+struct ParticleShaderProperty_SetEmitterTypeRay_Class
 {
     char m_auiShapeKeys[0x64];
     int m_0x64;
@@ -590,7 +593,7 @@ struct FUN_00820b70_shell
 // Sets m_0x64 to 2 and stores the float argument in m_0x68.
 // @fnv 0x00820b70
 // src: COMMUNITY 0x00820b70
-void FUN_00820b70_shell::ParticleShaderProperty_SetEmitterTypeRay(float afValue)
+void ParticleShaderProperty_SetEmitterTypeRay_Class::ParticleShaderProperty_SetEmitterTypeRay(float afValue)
 {
     m_0x64 = 2;
     m_0x68 = afValue;
@@ -614,23 +617,23 @@ struct Arr3520
     void RemoveAll(bool);
 };
 
-extern int DAT_0107b824;
+extern int BSSimpleArray_V_NiPointer_VParticleShaderProperty_vtable;
 
 // @fnv 0x00822560
 // src: GUESS 0x00822560 (confidence: medium)
 void __fastcall Object_ResetVirtualTableAndRemoveAll(Arr3520* pArray)
 {
-    *(int*)pArray = (int)&DAT_0107b824;
+    *(int*)pArray = (int)&BSSimpleArray_V_NiPointer_VParticleShaderProperty_vtable;
     pArray->RemoveAll(true);
 }
 
-struct FUN_00820b50_shell
+struct GetFieldAt11C_Class
 {
     void* GetFieldAt11C();
 };
 
 // @fnv 0x00820b50
-void* FUN_00820b50_shell::GetFieldAt11C()
+void* GetFieldAt11C_Class::GetFieldAt11C()
 {
     return reinterpret_cast<char*>(this) + 0x11C;
 }
@@ -648,7 +651,7 @@ struct ShaderBaseLoad
     void SaveLoad(ActiveEffect*, TESObjectREFR*);
 };
 
-struct FUN_0081bd30_s
+struct GetSaveSize_Class
 {
     unsigned short GetSaveSize(ActiveEffect*, TESObjectREFR*);
 };
@@ -667,9 +670,9 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 unsigned short MagicShaderHitEffect::GetEffectSaveSize(ActiveEffect* aEffect, TESObjectREFR* aRefr)
 {
     unsigned short isize = 0;
-    isize += ((FUN_0081bd30_s*)this)->GetSaveSize(aEffect, aRefr);
+    isize += ((GetSaveSize_Class*)this)->GetSaveSize(aEffect, aRefr);
     isize += 4;
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x37)
+    if (g_TESSaveLoadGame->Version() >= 0x37)
     {
         isize += 1;
         isize += 4;
@@ -677,30 +680,30 @@ unsigned short MagicShaderHitEffect::GetEffectSaveSize(ActiveEffect* aEffect, TE
     return isize;
 }
 
-namespace fnv_008225b0 {
+namespace fnv_DestroySimpleArray {
 struct Arr3520
 {
     void* m_data;
     void RemoveAll(bool);
 };
-extern int DAT_010159d4;
+extern int BSSimpleArray_VNavMeshPtr_vtable;
 
-struct FUN_008225b0_shell : Arr3520
+struct DestroySimpleArray_Class_008225b0 : Arr3520
 {
-    void UpdateState_008225b0();
+    void DestroySimpleArray();
 };
 
 // @fnv 0x008225b0
-// src: GUESS 0x008225b0 (confidence: low)
+// src: GUESS 0x008225b0 (confidence: medium)
 // pdb: BSSimpleArray<NiPointer<NiAVObject>,1024>::~BSSimpleArray<NiPointer<NiAVObject>,1024> | MagicShaderHitEffect.obj | debug, object-file run extension, low
-void FUN_008225b0_shell::UpdateState_008225b0()
+void DestroySimpleArray_Class_008225b0::DestroySimpleArray()
 {
-    m_data = &DAT_010159d4;
+    m_data = &BSSimpleArray_VNavMeshPtr_vtable;
     RemoveAll(true);
 }
-}  // namespace fnv_008225b0
+}  // namespace fnv_DestroySimpleArray
 
-struct FUN_008225d0_shell
+struct BSSimpleArray_Allocate_Class
 {
     void* __thiscall BSSimpleArray_Allocate(unsigned int param_1);
 };
@@ -708,7 +711,7 @@ struct FUN_008225d0_shell
 // Allocates a block of param_1 * 4 bytes via operator new and returns the pointer.
 // @fnv 0x008225d0
 // src: COMMUNITY 0x008225d0
-void* __thiscall FUN_008225d0_shell::BSSimpleArray_Allocate(unsigned int param_1)
+void* __thiscall BSSimpleArray_Allocate_Class::BSSimpleArray_Allocate(unsigned int param_1)
 {
     void* result = operator new(param_1 * 4);
     return result;
@@ -724,48 +727,48 @@ struct AX
 void __thiscall AX::BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int)
 {}
 
-extern unsigned int DAT_0107b84c;
+extern unsigned int BSSimpleArray_PAD_0EAA_vtable;
 
-struct FUN_00822600_shell : AX
+struct InitVtable_Class : AX
 {
     AX* __thiscall InitVtable();
 };
 
-// Sets the object's vtable to DAT_0107b84c, calls FUN_006b3eb0 with 0, 0, and returns this as an AX pointer.
+// Sets the object's vtable to BSSimpleArray_PAD_0EAA_vtable, calls BSSimpleArray_float_1024_InitialSetup with 0, 0, and returns this as an AX pointer.
 // @fnv 0x00822600
 // pdb: BSSimpleArray<char *,1024>::BSSimpleArray<char *,1024> | MagicShaderHitEffect.obj | debug, object-file run extension, low
-AX* __thiscall FUN_00822600_shell::InitVtable()
+AX* __thiscall InitVtable_Class::InitVtable()
 {
-    vtable = (unsigned int)&DAT_0107b84c;
+    vtable = (unsigned int)&BSSimpleArray_PAD_0EAA_vtable;
     BSSimpleArray_float_1024_InitialSetup(0, 0);
     return (AX*)this;
 }
 
-namespace fnv_00822630 {
-struct GlobalObject_00869f00
+namespace fnv_BSSimpleArray_char_1024 {
+struct ConstructNavMeshArray_GlobalObject
 {
     int* m_data;
     void Clear(bool);
-    void UpdateState_00822630();
+    void BSSimpleArray_char_1024_Destruct();
 };
 
-extern int DAT_0107b84c;
+extern int BSSimpleArray_PAD_0EAA_vtable;
 
 // @fnv 0x00822630
-// src: GUESS 0x00822630 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00822630
 // pdb: BSSimpleArray<char *,1024>::~BSSimpleArray<char *,1024> | MagicShaderHitEffect.obj | debug, call graph, medium
-void GlobalObject_00869f00::UpdateState_00822630()
+void ConstructNavMeshArray_GlobalObject::BSSimpleArray_char_1024_Destruct()
 {
-    m_data = &DAT_0107b84c;
+    m_data = &BSSimpleArray_PAD_0EAA_vtable;
     Clear(true);
 }
-}  // namespace fnv_00822630
+}  // namespace fnv_BSSimpleArray_char_1024
 
 TESEffectShader* __cdecl MagicSystem_GetDetectLifeShaderEffect(void);
 
 // @fnv 0x00822010
-// src: COMMUNITY 0x00822010
-bool MagicShaderHitEffect::CheckShouldSave_00822010()
+// src: GUESS 0x00822010 (confidence: high)
+bool MagicShaderHitEffect::ShouldSaveShaderHitEffect()
 {
     if (pEffect != 0)
         return false;
@@ -774,24 +777,24 @@ bool MagicShaderHitEffect::CheckShouldSave_00822010()
     return true;
 }
 
-extern int DAT_0107b824;
-struct Caller00822860
+extern int BSSimpleArray_V_NiPointer_VParticleShaderProperty_vtable;
+struct BSScrapArray_NiPointer_NiAVObject_1024_Caller
 {
     void BSSimpleArray_NiPointer_ObstacleUndoData_1024_InitialSetup(unsigned int, bool);
 };
-struct FUN_00822530_shell
+struct BSSimpleArray_NiPointer_ParticleShaderProperty_1024
 {
     void* vtable;
-    FUN_00822530_shell* InitializeArrayView();
+    BSSimpleArray_NiPointer_ParticleShaderProperty_1024* InitializeArrayView();
 };
-// Sets the object's vtable to DAT_0107b824, calls FUN_00822860 with 0 and false, and returns this.
+// Sets the object's vtable to BSSimpleArray_V_NiPointer_VParticleShaderProperty_vtable, calls BSSimpleArray_NiPointer_ObstacleUndoData_1024_InitialSetup with 0 and false, and returns this.
 // @fnv 0x00822530
-// src: GUESS 0x00822530 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00822530
 // pdb: BSSimpleArray<NiPointer<ParticleShaderProperty>,1024>::BSSimpleArray<NiPointer<ParticleShaderProperty>,1024> | MagicShaderHitEffect.obj | debug, call graph, medium
-FUN_00822530_shell* FUN_00822530_shell::InitializeArrayView()
+BSSimpleArray_NiPointer_ParticleShaderProperty_1024* BSSimpleArray_NiPointer_ParticleShaderProperty_1024::InitializeArrayView()
 {
-    vtable = &DAT_0107b824;
-    reinterpret_cast<Caller00822860*>(this)->BSSimpleArray_NiPointer_ObstacleUndoData_1024_InitialSetup(0, false);
+    vtable = &BSSimpleArray_V_NiPointer_VParticleShaderProperty_vtable;
+    reinterpret_cast<BSScrapArray_NiPointer_NiAVObject_1024_Caller*>(this)->BSSimpleArray_NiPointer_ObstacleUndoData_1024_InitialSetup(0, false);
     return this;
 }
 
@@ -799,11 +802,12 @@ void __fastcall Object_ResetVirtualTableAndRemoveAll(void*);
 void __cdecl _Deallocate(void*);
 struct S008226F0
 {
-    void* FUN_008226f0(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x008226f0
+// src: EXE 0x008226f0
 // pdb: BSSimpleArray<NiPointer<ParticleShaderProperty>,1024>::`scalar deleting destructor' | MagicShaderHitEffect.obj | retail, vtable slot, high
-void* S008226F0::FUN_008226f0(unsigned int flags)
+void* S008226F0::ScalarDeletingDestructor(unsigned int flags)
 {
     Object_ResetVirtualTableAndRemoveAll(this);
     if (flags & 1)
@@ -814,81 +818,84 @@ void* S008226F0::FUN_008226f0(unsigned int flags)
 void __cdecl _Deallocate(void*);
 struct ThisHolder
 {
-    void UpdateState_008225b0();
-    void* FUN_00822720(unsigned int);
+    void DestroySimpleArray();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_008225b0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls DestroySimpleArray_Class, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00822720
+// src: EXE 0x00822720
 // pdb: BSSimpleArray<NiPointer<NiAVObject>,1024>::`scalar deleting destructor' | MagicShaderHitEffect.obj | retail, vtable slot, high
-void* ThisHolder::FUN_00822720(unsigned int flags)
+void* ThisHolder::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateState_008225b0();
+    DestroySimpleArray();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct Struct00822750
+struct BSSimpleArray_char_1024_Struct
 {
-    void UpdateState_00822630();
-    void* FUN_00822750(unsigned int);
+    void BSSimpleArray_char_1024_Destruct();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_00822630, deallocates this when flags has bit 0 set, and returns this.
+// Calls BSSimpleArray_char_1024, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00822750
+// src: EXE 0x00822750
 // pdb: BSSimpleArray<char *,1024>::`scalar deleting destructor' | MagicShaderHitEffect.obj | retail, vtable slot, high
-void* Struct00822750::FUN_00822750(unsigned int flags)
+void* BSSimpleArray_char_1024_Struct::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateState_00822630();
+    BSSimpleArray_char_1024_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-namespace fnv_0087d230 {
+namespace fnv_DestroyDerivedSimpleArray {
 struct Arr3520
 {
     virtual ~Arr3520();
     void RemoveAll(bool);
 };
-struct FUN_008225b0 : Arr3520
+struct DestroySimpleArray_Class : Arr3520
 {
-    virtual ~FUN_008225b0();
+    virtual ~DestroySimpleArray_Class();
 };
-struct FUN_0087d230 : FUN_008225b0
+struct DestroyDerivedSimpleArray_Class : DestroySimpleArray_Class
 {
-    virtual ~FUN_0087d230();
+    virtual ~DestroyDerivedSimpleArray_Class();
 };
 // @fnv 0x0087d230
+// src: GUESS 0x0087d230 (confidence: low)
 // pdb: operator delete | BGSDehydration.obj | debug, call graph (shared callers), medium
 // pdb params: apPtr
-FUN_0087d230::~FUN_0087d230()
+DestroyDerivedSimpleArray_Class::~DestroyDerivedSimpleArray_Class()
 {
     Arr3520::RemoveAll(true);
 }
-}  // namespace fnv_0087d230
+}  // namespace fnv_DestroyDerivedSimpleArray
 
-struct FUN_00820bd0_shell
+struct SetByteAtOffset6C_Class
 {
     void SetByteAtOffset6C(unsigned char a);
 };
 
 // @fnv 0x00820bd0
-void FUN_00820bd0_shell::SetByteAtOffset6C(unsigned char aucValue)
+void SetByteAtOffset6C_Class::SetByteAtOffset6C(unsigned char aucValue)
 {
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x6c) = aucValue;
 }
 
-struct FUN_0081be80_s
+struct MagicHitEffect_SaveGameBGS_Class
 {
     void MagicHitEffect_SaveGameBGS(BGSSaveFormBuffer*);
 };
 
 // @fnv 0x00822250
-// src: COMMUNITY 0x00822250
-void MagicShaderHitEffect::SaveGameBGS_00822250(BGSSaveFormBuffer* pBuffer)
+// src: GUESS 0x00822250 (confidence: high)
+void MagicShaderHitEffect::SaveShaderHitEffectToFormBuffer(BGSSaveFormBuffer* pBuffer)
 {
-    reinterpret_cast<FUN_0081be80_s*>(this)->MagicHitEffect_SaveGameBGS(pBuffer);
+    reinterpret_cast<MagicHitEffect_SaveGameBGS_Class*>(this)->MagicHitEffect_SaveGameBGS(pBuffer);
     pBuffer->SaveData(reinterpret_cast<char*>(this) + 0x28, 1, 0);
     pBuffer->SaveData(reinterpret_cast<char*>(this) + 0x34, 4, 0);
     pBuffer->SaveData(reinterpret_cast<char*>(this) + 0x60, 4, 0);
@@ -914,7 +921,7 @@ unsigned short MagicShaderHitEffect::GetReferenceSaveSize()
 
 // Returns the process light intensity when a process is set, otherwise returns 1.0f.
 // @fnv 0x008c4850
-// src: XBOX_PDB 0x008c4850
+// src: XBOX_DEBUG_PDB 0x008c4850
 // pdb: Actor::GetAlphaMult | Actor_Magic.obj | debug, upstream name already matches, high
 float Actor::GetAlphaMult()
 {
@@ -926,33 +933,33 @@ struct ShaderBaseSave
     void MagicHitEffect_SaveGame(ActiveEffect*, TESObjectREFR*);
 };
 
-namespace fnv_00821e40 {
+namespace fnv_SaveShaderHitEffect {
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
 
 
-}  // namespace fnv_00821e40
+}  // namespace fnv_SaveShaderHitEffect
 
 // @fnv 0x00821e40
-// src: COMMUNITY 0x00821e40
+// src: GUESS 0x00821e40 (confidence: high)
 // pdb: MagicShaderHitEffect::SaveGame | MagicShaderHitEffect.obj | debug, object-file run extension, low
 // pdb params: apEffect, apTarget
 // pdb locals: iwornObjectID
-void MagicShaderHitEffect::SaveGame_00821e40(ActiveEffect* pEffect, TESObjectREFR* a2)
+void MagicShaderHitEffect::SaveShaderHitEffect(ActiveEffect* pEffect, TESObjectREFR* a2)
 {
     reinterpret_cast<ShaderBaseSave*>(this)->MagicHitEffect_SaveGame(pEffect, a2);
-    fnv_00821e40::g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD((char*)this + 0x34, 4);
-    if (fnv_00821e40::g_TESSaveLoadGame->FUN_008df040() >= 0x37)
+    fnv_SaveShaderHitEffect::g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD((char*)this + 0x34, 4);
+    if (fnv_SaveShaderHitEffect::g_TESSaveLoadGame->Version() >= 0x37)
     {
-        fnv_00821e40::g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD((char*)this + 0x28, 1);
+        fnv_SaveShaderHitEffect::g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD((char*)this + 0x28, 1);
         int v = 0;
         if (m_pAffectedArmorObject)
             v = m_pAffectedArmorObject->GetFormID();
-        fnv_00821e40::g_TESSaveLoadGame->TESSaveLoadGame_SaveNumericID(&v, 4);
+        fnv_SaveShaderHitEffect::g_TESSaveLoadGame->TESSaveLoadGame_SaveNumericID(&v, 4);
     }
 }
 
-struct FUN_0081bed0_s
+struct LoadFormData_Class
 {
     void LoadFormData(BGSLoadFormBuffer*);
 };
@@ -961,10 +968,10 @@ struct TESBoundObject;
 TESForm* GetFormByID(unsigned int);
 // Loads the base form data, then reads several fields from the buffer and resolves two form IDs into a TESBoundObject and a TESEffectShader.
 // @fnv 0x008222f0
-// src: XBOX_PDB 0x008222f0
-void MagicShaderHitEffect::LoadGame_008222f0(BGSLoadGameBuffer* buffer)
+// src: GUESS 0x008222f0 (confidence: high)
+void MagicShaderHitEffect::LoadShaderHitEffectFromBuffer(BGSLoadGameBuffer* buffer)
 {
-    reinterpret_cast<FUN_0081bed0_s*>(this)->LoadFormData((BGSLoadFormBuffer*)buffer);
+    reinterpret_cast<LoadFormData_Class*>(this)->LoadFormData((BGSLoadFormBuffer*)buffer);
     ((BGSLoadFormBuffer*)buffer)->ReadTypedData((char*)this + 0x28, 1);
     ((BGSLoadFormBuffer*)buffer)->ReadTypedData((char*)this + 0x34, 4);
     if (buffer->GetVersion() >= 8)
@@ -981,7 +988,7 @@ void MagicShaderHitEffect::LoadGame_008222f0(BGSLoadGameBuffer* buffer)
 
 extern unsigned int __cdecl RandomUnsignedInt(void*);
 
-struct FUN_00822650_shell : InventoryItem
+struct FindFirstItemExceedingRemaining_Class : InventoryItem
 {
     unsigned int FindFirstItemExceedingRemaining();
 };
@@ -989,7 +996,7 @@ struct FUN_00822650_shell : InventoryItem
 // @fnv 0x00822650
 // pdb: BSSimpleArray<NiPointer<NiAVObject>,1024>::~BSSimpleArray<NiPointer<NiAVObject>,1024> | MagicShaderHitEffect.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSWeightedRandom<char *>::PickResult
-unsigned int FUN_00822650_shell::FindFirstItemExceedingRemaining()
+unsigned int FindFirstItemExceedingRemaining_Class::FindFirstItemExceedingRemaining()
 {
     unsigned int result = 0;
     bool found = false;
@@ -1006,7 +1013,7 @@ unsigned int FUN_00822650_shell::FindFirstItemExceedingRemaining()
     return result;
 }
 
-namespace fnv_00695230 {
+namespace fnv_BSSimpleArray_NiPointer_1024_SetSize {
 typedef void* NavMeshPtr;
 
 struct Elem4
@@ -1024,17 +1031,17 @@ struct S2f850
     void BSSimpleArray_NavMeshPtr_1024_ConstructItems(NavMeshPtr*, int);
 };
 
-struct FUN_0042fc00_shell
+struct ReallocateBuffer_Class
 {
-    void FUN_0042fc00(void*, unsigned int);
+    void ReallocateBuffer(void*, unsigned int);
 };
 
-struct FUN_006c6200_cls
+struct BSSimpleArray_NiPointer_NiNode_1024
 {
-    void FUN_00822820(Elem4*, unsigned int);
+    void ReleaseElements(Elem4*, unsigned int);
 };
 
-struct FUN_00695230_shell
+struct BSSimpleArray_NiPointer_1024_SetSize_Class
 {
     virtual void unused()
     {}
@@ -1056,7 +1063,7 @@ struct FUN_00695230_shell
 // pdb: BSSimpleArray<NavMeshTriangleDoorPortal,1024>::Remove | NavMesh_LoadSave.obj | debug, object-file run extension, low
 // pdb params: aiIndex, abShrink
 // pdb locals: inewSize, pnewBuffer
-void FUN_00695230_shell::BSSimpleArray_NiPointer_1024_SetSize(unsigned int uiNewSize, bool flag)
+void BSSimpleArray_NiPointer_1024_SetSize_Class::BSSimpleArray_NiPointer_1024_SetSize(unsigned int uiNewSize, bool flag)
 {
     if (uiNewSize == 0)
     {
@@ -1073,7 +1080,7 @@ void FUN_00695230_shell::BSSimpleArray_NiPointer_1024_SetSize(unsigned int uiNew
         }
         else
         {
-            reinterpret_cast<FUN_0042fc00_shell*>(this)->FUN_0042fc00(reinterpret_cast<void*>(uiNewSize), count);
+            reinterpret_cast<ReallocateBuffer_Class*>(this)->ReallocateBuffer(reinterpret_cast<void*>(uiNewSize), count);
             capacity = uiNewSize;
         }
 
@@ -1084,13 +1091,13 @@ void FUN_00695230_shell::BSSimpleArray_NiPointer_1024_SetSize(unsigned int uiNew
     }
     else if (uiNewSize < count)
     {
-        reinterpret_cast<FUN_006c6200_cls*>(this)->FUN_00822820(
+        reinterpret_cast<BSSimpleArray_NiPointer_NiNode_1024*>(this)->ReleaseElements(
             reinterpret_cast<Elem4*>(static_cast<unsigned char*>(data) + uiNewSize * sizeof(Elem4)), count - uiNewSize);
         count = uiNewSize;
 
         if (flag && uiNewSize <= capacity / 4)
         {
-            reinterpret_cast<FUN_0042fc00_shell*>(this)->FUN_0042fc00(reinterpret_cast<void*>(uiNewSize), uiNewSize);
+            reinterpret_cast<ReallocateBuffer_Class*>(this)->ReallocateBuffer(reinterpret_cast<void*>(uiNewSize), uiNewSize);
             capacity = uiNewSize;
         }
     }
@@ -1102,9 +1109,9 @@ void FUN_00695230_shell::BSSimpleArray_NiPointer_1024_SetSize(unsigned int uiNew
         count = uiNewSize;
     }
 }
-}  // namespace fnv_00695230
+}  // namespace fnv_BSSimpleArray_NiPointer_1024_SetSize
 
-struct MI_0081c630
+struct MagicItem_MI
 {
     TESChallenge* GetEffectSettingForRange(int);
 };
@@ -1117,11 +1124,11 @@ void MagicShaderHitEffect::InitHitEffect(ActiveEffect* apEffect, TESObjectREFR* 
     bool btempFinished;
     float ftempAge;
 
-    DoNothing_008d05e0(apEffect, apTarget, 0);
+    ScalarDeletingDestructor(apEffect, apTarget, 0);
 
     if (apEffect != 0)
     {
-        m_pEffectShader = reinterpret_cast<TESEffectShader*>(reinterpret_cast<MI_0081c630*>(reinterpret_cast<InventoryItem*>(apEffect)->GetObject())
+        m_pEffectShader = reinterpret_cast<TESEffectShader*>(reinterpret_cast<MagicItem_MI*>(reinterpret_cast<InventoryItem*>(apEffect)->GetObject())
                               ->GetEffectSettingForRange(0)
                               ->GetFormTwo());
     }
@@ -1149,6 +1156,7 @@ void MagicShaderHitEffect::InitHitEffect(ActiveEffect* apEffect, TESObjectREFR* 
 
 // Initializes an effect-shader hit effect: stores the shader and duration, sets up third-person state for the player, and loads the shader's addon models.
 // @fnv 0x0081f580
+// src: XBOX_RETAIL_PDB 0x0081f580
 // pdb: MagicShaderHitEffect::MagicShaderHitEffect | MagicShaderHitEffect.obj | retail, call graph, high
 MagicShaderHitEffect::MagicShaderHitEffect(TESObjectREFR* apTarget, TESEffectShader* apEffectData, float afTime)
     : MagicHitEffect(apTarget, 0), m_pParticleShaderNode(0), spTexEffectData(0)
@@ -1163,7 +1171,7 @@ MagicShaderHitEffect::MagicShaderHitEffect(TESObjectREFR* apTarget, TESEffectSha
     m_fAddonModelScale = 1.0f;
     if (pTarget == g_thePlayer)
     {
-        b3rdPerson = g_thePlayer->GetNode(false) && !g_thePlayer->GetNode(false)->GetAppCulled_00456610();
+        b3rdPerson = g_thePlayer->GetNode(false) && !g_thePlayer->GetNode(false)->NiAVObject_GetAppCulled();
     }
     else
     {
@@ -1188,24 +1196,24 @@ MagicShaderHitEffect::MagicShaderHitEffect(TESObjectREFR* apTarget, TESEffectSha
     }
 }
 
-struct FUN_008220c0_mgr
+struct TESSaveLoadGame_mgr
 {
     void TESSaveLoadGame_SaveNumericID(unsigned int* apFormID, int aiSize);
 };
-extern FUN_008220c0_mgr* DAT_011de45c;
-unsigned int __fastcall GetHavokWorldObjectCountInSceneGraph_0084e3a0(void* p);
+extern TESSaveLoadGame_mgr* g_TESSaveLoadGame_011de45c_2;
+unsigned int __fastcall GetFormID_0084e3a0_2(void* p);
 
 
 
-// Writes the values returned by FUN_0084e3a0 for m_1c and m_30 to DAT_011de45c, then calls v53(0, m_1c).
+// Writes the values returned by GetFormID for m_1c and m_30 to g_TESSaveLoadGame_011de45c_2, then calls v53(0, m_1c).
 // @fnv 0x008220c0
-// src: COMMUNITY 0x008220c0
-void MagicShaderHitEffect::SaveGameTES_008220c0()
+// src: GUESS 0x008220c0 (confidence: high)
+void MagicShaderHitEffect::SaveShaderHitEffectWithTargetIDs()
 {
-    unsigned int a = (unsigned int)GetHavokWorldObjectCountInSceneGraph_0084e3a0(pTarget);
-    DAT_011de45c->TESSaveLoadGame_SaveNumericID(&a, 4);
-    unsigned int b = (unsigned int)GetHavokWorldObjectCountInSceneGraph_0084e3a0(m_pEffectShader);
-    DAT_011de45c->TESSaveLoadGame_SaveNumericID(&b, 4);
+    unsigned int a = (unsigned int)GetFormID_0084e3a0_2(pTarget);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&a, 4);
+    unsigned int b = (unsigned int)GetFormID_0084e3a0_2(m_pEffectShader);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&b, 4);
     SaveGame(0, pTarget);
 }
 
@@ -1213,17 +1221,17 @@ void MagicShaderHitEffect::SaveGameTES_008220c0()
 
 struct ShaderBaseApplyLoad
 {
-    void FUN_009dace0(void*);
+    void InitLoadGame(void*);
 };
 
-// Calls FUN_009dace0 with a1, saves m_20 and m_24, calls vfn_c4, restores both fields, then calls vfn_94(0.0f).
+// Calls InitLoadGame with a1, saves m_20 and m_24, calls vfn_c4, restores both fields, then calls vfn_94(0.0f).
 // @fnv 0x008223d0
 // src: GUESS 0x008223d0 (confidence: medium)
 void MagicShaderHitEffect::LoadPreservingPlaybackState(unsigned int a1)
 {
     float saved;
     unsigned char savedFlag;
-    reinterpret_cast<ShaderBaseApplyLoad*>(this)->FUN_009dace0((void*)a1);
+    reinterpret_cast<ShaderBaseApplyLoad*>(this)->InitLoadGame((void*)a1);
     saved = m_fFirstFloatValue;
     savedFlag = bWasPlaying;
     Init();
@@ -1254,6 +1262,7 @@ struct HitEffActiveEffect : ActiveEffect
 
 
 // @fnv 0x0081f350
+// src: GUESS 0x0081f350 (confidence: high)
 // pdb: MagicShaderHitEffect::MagicShaderHitEffect | MagicShaderHitEffect.obj | retail, object-file run extension, low
 MagicShaderHitEffect::MagicShaderHitEffect(TESObjectREFR* apTarget, ActiveEffect* apEffect)
     : MagicHitEffect(apTarget, apEffect), m_pParticleShaderNode(0), spTexEffectData(0)
@@ -1269,7 +1278,7 @@ MagicShaderHitEffect::MagicShaderHitEffect(TESObjectREFR* apTarget, ActiveEffect
     m_fAddonModelTimer = 1.0f;
     m_fAddonModelScale = 1.0f;
     if (pTarget == (TESObjectREFR*)g_thePlayer)
-        b3rdPerson = g_thePlayer->GetNode(false) && !g_thePlayer->GetNode(false)->GetAppCulled_00456610();
+        b3rdPerson = g_thePlayer->GetNode(false) && !g_thePlayer->GetNode(false)->NiAVObject_GetAppCulled();
     else
         b3rdPerson = false;
 
@@ -1425,14 +1434,14 @@ struct xEffectBase
     ~xEffectBase();
 };
 
-struct FUN_0081f770 : xEffectBase
+struct MagicShaderHitEffect_View : xEffectBase
 {
     xArr<xPtr<NiNode> > m_kNodeArray;
     xPtr<NiNode> m_spNode;
     int m_4c;
     xArr2<xPtr<xProc> > m_kProcs;
     xPtr<NiNode> m_spRootNode;
-    ~FUN_0081f770();
+    ~MagicShaderHitEffect_View();
 };
 
 
@@ -1441,10 +1450,11 @@ extern xLoader* xg_pLoader;
 extern "C" int __cdecl sprintf_s(char* buf, size_t size, const char* fmt, ...);
 
 // @fnv 0x0081f770
+// src: XBOX_RETAIL_PDB 0x0081f770
 // pdb: LoadingMenu::SetNextSlide | LoadingMenu.obj | retail, string-set bridge, high
 // pdb params: apTSP
 // pdb locals: spTempSourceTextureTile, tempMemContext
-FUN_0081f770::~FUN_0081f770()
+MagicShaderHitEffect_View::~MagicShaderHitEffect_View()
 {
     if (!GetID() & (m_pReference != g_thePlayer))
         m_pReference = 0;
@@ -1524,7 +1534,7 @@ template <class T> struct Ref
 };
 struct Property
 {
-    float FUN_006a78f0();
+    float GetTargetRadius_006a78f0();
     void TileShaderProperty_SetTileAlpha(float);
     void BoltShaderProperty_SetBoltsRadius(float);
     void ParticleShaderProperty_UpdateParticles(float, bool, bool);
@@ -1536,14 +1546,14 @@ template <class T> struct Array
     T* data;
     unsigned int count;
     unsigned int capacity;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     T& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
 };
 struct TestRef
 {
     void* value;
     unsigned int unk4;
-    bool FUN_0052aa80(int);
+    bool IsNotEqualTo(int);
 };
 // TESEffectShader with the particle/texture-effect update members (0x00507da0 etc.) that TESEffectShader.h does not declare
 struct EffectShaderUpdateView : TESEffectShader
@@ -1559,12 +1569,12 @@ struct EffectShaderUpdateView : TESEffectShader
 };
 
 bool NiObject_IsKindOf(void*, Scene*);
-extern unsigned int DAT_011f9140;
-extern double DAT_0106d508, DAT_01012060, DAT_0101a6b0;
-extern float DAT_0106682c, DAT_01013ea4;
-unsigned int FUN_00ba52d0();
+extern unsigned int BSFadeNode_ms_RTTI;
+extern double kDouble_0p99, _gModifierZero_01012060, b4225_kCompareConst;
+extern float kFloat_0p99, kFloat_0p01_01013ea4;
+unsigned int GetNumParticles();
 float BSMIN(float, float);
-float BSMAX_00404010(float, float);
+float PrjMax_00404010(float, float);
 void RecursiveSetPropertyFadeAlpha(NiNode*, float);
 
 }  // namespace ParticleUpdate
@@ -1576,6 +1586,7 @@ struct ShaderHitEffectUpdateBase
 
 // Advances the effect timer, updates properties, addons and texture, and finishes the effect when all parts are done.
 // @fnv 0x00820f30
+// src: XBOX_RETAIL_PDB 0x00820f30
 // pdb: MagicShaderHitEffect::Update | MagicShaderHitEffect.obj | retail, upstream name already matches, high
 // pdb params: afTimeDelta
 // pdb locals: bdone, falpha, pref3D, fmult, pfadeNode, fparticleCount, flastParticleCount, i, fparticleCountForThisPass, pparticleProp, fscaleHigh, fscale, ffadeRate, fscaleLow
@@ -1593,13 +1604,13 @@ bool MagicShaderHitEffect::Update(float afTimeDelta)
     if (pTarget->IsActor() && m_pEffectShader != MagicSystem_GetDetectLifeShaderEffect())
     {
         if (static_cast<BSShaderPPLightingProperty::TextureEffectData*>(spTexEffectData) && static_cast<NiSourceTexture*>(static_cast<BSShaderPPLightingProperty::TextureEffectData*>(spTexEffectData)->spTexture) && pTarget->IsActor() &&
-            static_cast<Actor*>(pTarget)->GetAlphaMult() > ParticleUpdate::DAT_0106d508)
+            static_cast<Actor*>(pTarget)->GetAlphaMult() > ParticleUpdate::kDouble_0p99)
         {
-            static_cast<Actor*>(pTarget)->GetLightIntensity(ParticleUpdate::DAT_0106682c);
+            static_cast<Actor*>(pTarget)->GetLightIntensity(ParticleUpdate::kFloat_0p99);
             static_cast<Actor*>(pTarget)->UpdateActorPresentation();
         }
         ParticleUpdate::Scene* scene = reinterpret_cast<ParticleUpdate::Scene*>(pTarget->GetNiNode());
-        if (ParticleUpdate::NiObject_IsKindOf(&ParticleUpdate::DAT_011f9140, scene))
+        if (ParticleUpdate::NiObject_IsKindOf(&ParticleUpdate::BSFadeNode_ms_RTTI, scene))
         {
             ParticleUpdate::Scene* castScene = scene;
             multiplier = castScene->GetFieldB4Float();
@@ -1611,23 +1622,23 @@ bool MagicShaderHitEffect::Update(float afTimeDelta)
             __asm fstp multiplier
         }
         float actorScale = static_cast<Actor*>(pTarget)->GetAlphaMult();
-        if (actorScale > ParticleUpdate::DAT_01012060)
+        if (actorScale > ParticleUpdate::_gModifierZero_01012060)
             multiplier /= actorScale;
     }
-    if (m_kParticleShaderProperties.GetSize() > 0 && reinterpret_cast<ParticleUpdate::TestRef*>(&m_pParticleShaderNode)->FUN_0052aa80(0))
+    if (m_kParticleShaderProperties.GetSize() > 0 && reinterpret_cast<ParticleUpdate::TestRef*>(&m_pParticleShaderNode)->IsNotEqualTo(0))
     {
         float total = 0.0f;
         for (unsigned int index = 0; index < m_kParticleShaderProperties.GetSize(); index++)
-            total += reinterpret_cast<ParticleUpdate::Property*>(static_cast<ParticleShaderProperty*>(m_kParticleShaderProperties.GetAt(index)))->FUN_006a78f0() * ParticleUpdate::FUN_00ba52d0();
+            total += reinterpret_cast<ParticleUpdate::Property*>(static_cast<ParticleShaderProperty*>(m_kParticleShaderProperties.GetAt(index)))->GetTargetRadius_006a78f0() * ParticleUpdate::GetNumParticles();
         float available = static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->TESEffectShader_BirthParticles(total, afTimeDelta, m_fEffectShaderScale, bWasPlaying);
-        if (available > ParticleUpdate::DAT_01012060)
+        if (available > ParticleUpdate::_gModifierZero_01012060)
             done = false;
         for (unsigned int index2 = 0; index2 < m_kParticleShaderProperties.GetSize(); index2++)
         {
-            float amount = ParticleUpdate::BSMIN(available, float(ParticleUpdate::FUN_00ba52d0()));
+            float amount = ParticleUpdate::BSMIN(available, float(ParticleUpdate::GetNumParticles()));
             available -= amount;
             ParticleUpdate::Property* propertySlot1 = reinterpret_cast<ParticleUpdate::Property*>(static_cast<ParticleShaderProperty*>(m_kParticleShaderProperties.GetAt(index2)));
-            propertySlot1->TileShaderProperty_SetTileAlpha(amount / ParticleUpdate::FUN_00ba52d0());
+            propertySlot1->TileShaderProperty_SetTileAlpha(amount / ParticleUpdate::GetNumParticles());
             propertySlot1->BoltShaderProperty_SetBoltsRadius(multiplier);
             propertySlot1->ParticleShaderProperty_UpdateParticles(m_fEffectShaderScale, false, true);
             if (propertySlot1->EffectSetting_GetLight() > 0)
@@ -1635,15 +1646,15 @@ bool MagicShaderHitEffect::Update(float afTimeDelta)
         }
         if (m_kAddonModelObjects.GetSize() > 0)
         {
-            float delta = afTimeDelta / (!bWasPlaying ? static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->TESObjectWEAP_GetShotsPerSecond() : static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->GetFootWeight() * ParticleUpdate::DAT_0101a6b0);
-            m_fAddonModelTimer = ParticleUpdate::BSMAX_00404010(0.0f, ParticleUpdate::BSMIN(1.0f, m_fAddonModelTimer + delta));
-            if (m_fAddonModelTimer > ParticleUpdate::DAT_01012060)
+            float delta = afTimeDelta / (!bWasPlaying ? static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->TESObjectWEAP_GetShotsPerSecond() : static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->GetFootWeight() * ParticleUpdate::b4225_kCompareConst);
+            m_fAddonModelTimer = ParticleUpdate::PrjMax_00404010(0.0f, ParticleUpdate::BSMIN(1.0f, m_fAddonModelTimer + delta));
+            if (m_fAddonModelTimer > ParticleUpdate::_gModifierZero_01012060)
                 done = false;
-            delta = afTimeDelta / (!bWasPlaying ? static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->GetFloatAt144() : static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->GetValue() * ParticleUpdate::DAT_0101a6b0);
-            m_fAddonModelScale = ParticleUpdate::BSMAX_00404010(0.0f, ParticleUpdate::BSMIN(1.0f, m_fAddonModelScale + delta));
+            delta = afTimeDelta / (!bWasPlaying ? static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->GetFloatAt144() : static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->GetValue() * ParticleUpdate::b4225_kCompareConst);
+            m_fAddonModelScale = ParticleUpdate::PrjMax_00404010(0.0f, ParticleUpdate::BSMIN(1.0f, m_fAddonModelScale + delta));
             float maximumSlot16 = 1.0f;
-            float minimum = !bWasPlaying ? ParticleUpdate::BSMAX_00404010(ParticleUpdate::DAT_01013ea4, static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->TESEffectShader_GetAddOnScaleStart())
-                                      : ParticleUpdate::BSMAX_00404010(ParticleUpdate::DAT_01013ea4, static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->TESObjectWEAP_GetFiringRumbleRightMotorStrength());
+            float minimum = !bWasPlaying ? ParticleUpdate::PrjMax_00404010(ParticleUpdate::kFloat_0p01_01013ea4, static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->TESEffectShader_GetAddOnScaleStart())
+                                      : ParticleUpdate::PrjMax_00404010(ParticleUpdate::kFloat_0p01_01013ea4, static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->TESObjectWEAP_GetFiringRumbleRightMotorStrength());
             float factorSlot13 = minimum + (maximumSlot16 - minimum) * m_fAddonModelScale;
             for (unsigned int index3 = 0; index3 < m_kAddonModelObjects.GetSize(); index3++)
             {
@@ -1657,7 +1668,7 @@ bool MagicShaderHitEffect::Update(float afTimeDelta)
         static_cast<ParticleUpdate::EffectShaderUpdateView*>(m_pEffectShader)->UpdateShaderState(static_cast<BSShaderPPLightingProperty::TextureEffectData*>(spTexEffectData), afTimeDelta, m_fEffectShaderScale, m_fFirstFloatValue, bWasPlaying);
         *reinterpret_cast<float*>(static_cast<BSShaderPPLightingProperty::TextureEffectData*>(spTexEffectData)->data + 0x18) *= multiplier;
         *reinterpret_cast<float*>(static_cast<BSShaderPPLightingProperty::TextureEffectData*>(spTexEffectData)->data + 0x28) *= multiplier;
-        if (*reinterpret_cast<float*>(static_cast<BSShaderPPLightingProperty::TextureEffectData*>(spTexEffectData)->data + 0x48) > ParticleUpdate::DAT_01012060 || *reinterpret_cast<float*>(static_cast<BSShaderPPLightingProperty::TextureEffectData*>(spTexEffectData)->data + 0x38) > ParticleUpdate::DAT_01012060)
+        if (*reinterpret_cast<float*>(static_cast<BSShaderPPLightingProperty::TextureEffectData*>(spTexEffectData)->data + 0x48) > ParticleUpdate::_gModifierZero_01012060 || *reinterpret_cast<float*>(static_cast<BSShaderPPLightingProperty::TextureEffectData*>(spTexEffectData)->data + 0x38) > ParticleUpdate::_gModifierZero_01012060)
             done = false;
     }
     if (bWasPlaying && done)
@@ -1677,7 +1688,7 @@ template <class T> struct ShaderPointerInequality : NiPointer<T>
 
 
 
-struct BSAudioX_821bd0
+struct BSAudio_BSAudioX
 {
     void BSAudio_StopMovingSounds(NiNode*, float, bool);
 };
@@ -1691,8 +1702,8 @@ struct BSAudioX_821bd0
 void MagicShaderHitEffect::ApplyAndCleanup()
 {
     if (pTarget && m_pEffectShader &&
-        (GetHavokWorldObjectCountInSceneGraph_0084e3a0(m_pEffectShader) == 0x852fe || GetHavokWorldObjectCountInSceneGraph_0084e3a0(m_pEffectShader) == 0x84a51))
-        ((BSAudioX_821bd0*)BSAudio::GetSingleton())->BSAudio_StopMovingSounds(pTarget->GetNiNode(), 1.0f, false);
+        (GetFormID_0084e3a0_2(m_pEffectShader) == 0x852fe || GetFormID_0084e3a0_2(m_pEffectShader) == 0x84a51))
+        ((BSAudio_BSAudioX*)BSAudio::GetSingleton())->BSAudio_StopMovingSounds(pTarget->GetNiNode(), 1.0f, false);
 
     if (spTexEffectData)
     {
@@ -1726,7 +1737,7 @@ void MagicShaderHitEffect::ApplyAndCleanup()
     pTarget = 0;
 }
 
-extern unsigned char DAT_011f4428;
+extern unsigned char xNodeRTTI;
 extern "C" NiNode* __cdecl NiObject_DynamicCast(const void*, NiAVObject*);
 
 // These out-of-line matrix operations use a trivial copy; the shared matrix
@@ -1759,7 +1770,7 @@ void __fastcall UpdateEffectNode(EffView* pEffectView)
     bool bInitTmp = (pEffectView->GetTarget() == g_thePlayer);
     bool pTargetObj5 = (bInitTmp && g_thePlayer != 0 && g_thePlayer->GetField6A4() == pEffectView) ? 1 : 0;
     bool pActor1 = (bInitTmp && g_thePlayer != 0 && g_thePlayer->GetNode(false) != 0 &&
-                    g_thePlayer->GetNode(false)->GetAppCulled_00456610())
+                    g_thePlayer->GetNode(false)->NiAVObject_GetAppCulled())
                        ? 1
                        : 0;
     NiAVObject* pRef4 = 0;
@@ -1787,7 +1798,7 @@ void __fastcall UpdateEffectNode(EffView* pEffectView)
     if (((PtrCheck*)&pEffectView->m_pParticleShaderNode)->operator!=(0) && pRef4 != 0)
     {
         ShaderEffectMatrix mat = pEffectView->m_bUseActorParticleEffects ? reinterpret_cast<const ShaderEffectMatrix&>(pRef4->NiAVObject_GetWorldRotate())
-                                                                : *(const ShaderEffectMatrix*)&DAT_011a9448;
+                                                                : *(const ShaderEffectMatrix*)&IDENTITY_011a9448_2;
         if (pTargetObj5)
         {
         }
@@ -1795,14 +1806,14 @@ void __fastcall UpdateEffectNode(EffView* pEffectView)
         {
             if (pActor1 && g_thePlayer->GetNode(true) != 0)
             {
-                NiNode* pCastNode = NiObject_DynamicCast(&DAT_011f4428, g_thePlayer->GetNode(true));
+                NiNode* pCastNode = NiObject_DynamicCast(&xNodeRTTI, g_thePlayer->GetNode(true));
                 if (pCastNode != 0 && pCastNode != pEffectView->m_pParticleShaderNode->GetParent())
                 {
                     pCastNode->AttachChildInAvailableSlot(static_cast<NiAVObject*>(pEffectView->m_pParticleShaderNode), true);
                 }
                 if (pActor1)
                 {
-                    pEffectView->m_pParticleShaderNode->SetRotate_0043fa80(
+                    pEffectView->m_pParticleShaderNode->NiPointer_NiGeometryData_Destruct(
                         &(reinterpret_cast<const ShaderEffectMatrix&>(pEffectView->m_pParticleShaderNode->GetParent()->NiAVObject_GetWorldRotate()).Transpose() *
                           static_cast<const ShaderEffectMatrix&>(mat)));
                     ((NiAVObject*)pEffectView->m_pParticleShaderNode)
@@ -1816,7 +1827,7 @@ void __fastcall UpdateEffectNode(EffView* pEffectView)
                 }
                 else
                 {
-                    pEffectView->m_pParticleShaderNode->SetRotate_0043fa80(&mat);
+                    pEffectView->m_pParticleShaderNode->NiPointer_NiGeometryData_Destruct(&mat);
                     ((NiAVObject*)pEffectView->m_pParticleShaderNode)
                         ->NiAVObject_SetTranslate(pRef4->NiAVObject_GetWorldTranslate());
                 }
@@ -1825,7 +1836,7 @@ void __fastcall UpdateEffectNode(EffView* pEffectView)
             {
                 ((NiAVObject*)pEffectView->m_pParticleShaderNode)
                     ->NiAVObject_SetTranslate(pRef4->NiAVObject_GetWorldTranslate());
-                pEffectView->m_pParticleShaderNode->SetRotate_0043fa80(&mat);
+                pEffectView->m_pParticleShaderNode->NiPointer_NiGeometryData_Destruct(&mat);
             }
         }
     }
@@ -1840,36 +1851,36 @@ void __fastcall UpdateEffectNode(EffView* pEffectView)
     }
 }
 
-namespace fnv_00822130 {
+namespace fnv_LoadGame {
 struct Node
 {
     bool TESObjectCELL_GetAttached();
 };
 struct Manager
 {
-    void FUN_00857aa0(void**, int);
+    void LoadNumericID_Class(void**, int);
 };
-extern Manager* DAT_011de45c;
-extern char DAT_011841cc, DAT_01183918, DAT_01183028;
+extern Manager* g_TESSaveLoadGame_011de45c_2;
+extern char _FNV_RTTI_TESObjectREFR, RTTI_TESEffectShader, FNV_RTTI_TESForm;
 TESForm* __cdecl TESForm_GetFormByNumericID(void*);
-void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
+void* __cdecl FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
 
-}  // namespace fnv_00822130
+}  // namespace fnv_LoadGame
 
 // Reads two 4-byte values, resolves reference and shader forms, calls vfnd8, and calls vfndc and vfne0 when both resolve.
 // @fnv 0x00822130
-// src: XBOX_PDB 0x00822130
-bool MagicShaderHitEffect::LoadGame_00822130()
+// src: XBOX_RETAIL_PDB 0x00822130
+bool MagicShaderHitEffect::BSTempEffect_LoadGame()
 {
     bool result2 = true;
     void* firstB;
-    fnv_00822130::DAT_011de45c->FUN_00857aa0(&firstB, 4);
-    pTarget = dynamic_cast<TESObjectREFR*>(fnv_00822130::TESForm_GetFormByNumericID(firstB));
-    if (!pTarget || !reinterpret_cast<fnv_00822130::Node*>(pTarget->GetParentCell()) || !reinterpret_cast<fnv_00822130::Node*>(pTarget->GetParentCell())->TESObjectCELL_GetAttached())
+    fnv_LoadGame::g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&firstB, 4);
+    pTarget = dynamic_cast<TESObjectREFR*>(fnv_LoadGame::TESForm_GetFormByNumericID(firstB));
+    if (!pTarget || !reinterpret_cast<fnv_LoadGame::Node*>(pTarget->GetParentCell()) || !reinterpret_cast<fnv_LoadGame::Node*>(pTarget->GetParentCell())->TESObjectCELL_GetAttached())
         result2 = false;
     void* second;
-    fnv_00822130::DAT_011de45c->FUN_00857aa0(&second, 4);
-    TESEffectShader* other7 = dynamic_cast<TESEffectShader*>(fnv_00822130::TESForm_GetFormByNumericID(second));
+    fnv_LoadGame::g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&second, 4);
+    TESEffectShader* other7 = dynamic_cast<TESEffectShader*>(fnv_LoadGame::TESForm_GetFormByNumericID(second));
     if (!other7)
         result2 = false;
     LoadGame(0, pTarget);
@@ -1881,33 +1892,34 @@ bool MagicShaderHitEffect::LoadGame_00822130()
     return result2;
 }
 
-struct FUN_006e6da0
+struct Memory_ReturnPlacementAddress_Class
 {
     int a;
 };
-void* __cdecl operator new(unsigned int uiSize, FUN_006e6da0* pPlace);
-inline void __cdecl operator delete(void*, FUN_006e6da0*)
+void* __cdecl operator new(unsigned int uiSize, Memory_ReturnPlacementAddress_Class* pPlace);
+inline void __cdecl operator delete(void*, Memory_ReturnPlacementAddress_Class*)
 {}
-class FUN_00633c90
+class Init_Class_00633c90
 {
   public:
-    FUN_00633c90(int iArg);
+    Init_Class_00633c90(int iArg);
     int unk0;
 };
 class ArrX
 {
   public:
-    void ConstructElements(FUN_006e6da0* pData, unsigned int ItemUpdateArray);
+    void ConstructElements(Memory_ReturnPlacementAddress_Class* pData, unsigned int ItemUpdateArray);
 };
 // @fnv 0x00822780
+// src: XBOX_DEBUG_PDB 0x00822780
 // pdb: BSSimpleArray<NiPointer<ObstacleUndoData>,1024>::_ConstructItems | NavMesh.obj | debug, call graph, medium
 // pdb params: apFirstAddr, aiCount
 // pdb locals: i
-void ArrX::ConstructElements(FUN_006e6da0* pData, unsigned int ItemUpdateArray)
+void ArrX::ConstructElements(Memory_ReturnPlacementAddress_Class* pData, unsigned int ItemUpdateArray)
 {
     for (unsigned int i = 0; i < ItemUpdateArray; i++)
     {
-        new (&pData[i]) FUN_00633c90(0);
+        new (&pData[i]) Init_Class_00633c90(0);
     }
 }
 
@@ -1917,19 +1929,19 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 
 // Reads effect shader scale, particle effects flag, and affected armor object ID from the save stream.
 // @fnv 0x00821ed0
-// src: XBOX_PDB 0x00821ed0
+// src: GUESS 0x00821ed0 (confidence: high)
 // pdb: MagicShaderHitEffect::LoadGame | MagicShaderHitEffect.obj | debug, object-file run extension, low
 // pdb params: apEffect, apTarget
 // pdb locals: iwornObjectID
-void MagicShaderHitEffect::LoadGame_00821ed0(ActiveEffect* effect, TESObjectREFR* target)
+void MagicShaderHitEffect::LoadShaderHitEffect(ActiveEffect* effect, TESObjectREFR* target)
 {
     reinterpret_cast<ShaderBaseLoad*>(this)->SaveLoad(effect, target);
     g_TESSaveLoadGame->ReadTypedData(&m_fEffectShaderScale, 4);
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x37)
+    if (g_TESSaveLoadGame->Version() >= 0x37)
     {
         g_TESSaveLoadGame->ReadTypedData(&m_bUseActorParticleEffects, 1);
         unsigned int objectID;
-        g_TESSaveLoadGame->FUN_00857aa0(&objectID, 4);
+        g_TESSaveLoadGame->LoadNumericID_Class(&objectID, 4);
         if (objectID)
             m_pAffectedArmorObject = dynamic_cast<TESBoundObject*>(GetFormByID(objectID));
     }

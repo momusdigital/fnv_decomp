@@ -1,25 +1,25 @@
 
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_00658260_D
+struct BuildScaledValues_D
 {
     int unk00;
     int unk04;
 };
-struct S_00658260_E
+struct BuildScaledValues_E
 {
     int unk00;
     int unk04;
 };
-struct S_00658260_F
+struct BuildScaledValues_F
 {
     int unk00;
 };
-struct S_00658260_H
+struct BuildScaledValues_H
 {
     int unk00;
 };
-struct S_00658260_G
+struct BuildScaledValues_G
 {
     int unk00;
     int unk04;
@@ -29,34 +29,34 @@ struct S_00658260_G
     int unk14;
 };
 
-struct S_00658260_A
+struct BuildScaledValues_A
 {
-    S_00658260_A(int a, int b);
-    S_00658260_A(const S_00658260_A& o);
-    ~S_00658260_A();
+    BuildScaledValues_A(int a, int b);
+    BuildScaledValues_A(const BuildScaledValues_A& o);
+    ~BuildScaledValues_A();
     void Attach(void* p);
     int unk00;
     int unk04;
 };
 
-struct S_00658260_B
+struct BuildScaledValues_B
 {
-    void Begin(S_00658260_D* d, int v);
-    bool Next(S_00658260_F* f);
+    void Begin(BuildScaledValues_D* d, int v);
+    bool Next(BuildScaledValues_F* f);
     float* Value();
     int unk00;
     int unk04;
 };
 
-struct S_00658260_C
+struct BuildScaledValues_Class
 {
-    void Begin(S_00658260_E* e, int v);
+    void Begin(BuildScaledValues_E* e, int v);
     float* Slot();
     int unk00;
     int unk04;
 };
 
-struct S_00658260_Owner
+struct BuildScaledValues_Owner
 {
     int unk00;
     int unk04;
@@ -67,10 +67,10 @@ struct S_00658260_Owner
     int m18;
     int m1c;
 
-    void InitB(S_00658260_B* b);
-    S_00658260_F* GetF(S_00658260_F* f);
+    void InitB(BuildScaledValues_B* b);
+    BuildScaledValues_F* GetF(BuildScaledValues_F* f);
 
-    S_00658260_A BuildScaledValues(float d);
+    BuildScaledValues_A BuildScaledValues(float d);
 };
 
 // Iterates x over GetF(&info), writes each value times scale into it.Slot(), and returns a copy of a built from m18 and m1c.
@@ -78,16 +78,16 @@ struct S_00658260_Owner
 // pdb: FR2MatrixVTC<float>::operator* | BSFaceGenManager.obj | retail, object-file run extension, high
 // pdb params: d
 // pdb locals: dptr, newMat, nd
-S_00658260_A S_00658260_Owner::BuildScaledValues(float d)
+BuildScaledValues_A BuildScaledValues_Owner::BuildScaledValues(float d)
 {
-    S_00658260_F info;
-    S_00658260_H obj;
-    S_00658260_E arr;
-    S_00658260_D ent;
-    S_00658260_B x;
-    S_00658260_A a(m18, m1c);
-    S_00658260_G aa;
-    S_00658260_C it;
+    BuildScaledValues_F info;
+    BuildScaledValues_H obj;
+    BuildScaledValues_E arr;
+    BuildScaledValues_D ent;
+    BuildScaledValues_B x;
+    BuildScaledValues_A a(m18, m1c);
+    BuildScaledValues_G aa;
+    BuildScaledValues_Class it;
     for (InitB(&x), a.Attach(&it); x.Next(GetF(&info)); x.Begin(&ent, 0), it.Begin(&arr, 0))
     {
         *it.Slot() = (float)(*x.Value() * d);
@@ -107,7 +107,7 @@ struct Iterator
     void* unk04;
     void CopyPairTo(Cursor* pos, int flags);
     bool IsNotIdentical(void* handle);
-    float* ForwardCall_0064dbd0();
+    float* GetValueComponents();
 };
 
 class Mgr
@@ -129,7 +129,7 @@ Mgr* Mgr::ScaleAll(float scale)
     Cursor currentPos;
     for (this->SetIteratorDataAndOwner(&iter); iter.IsNotIdentical(this->CallWithSelf(&key)); iter.CopyPairTo(&currentPos, 0))
     {
-        *iter.ForwardCall_0064dbd0() *= scale;
+        *iter.GetValueComponents() *= scale;
     }
     return this;
 }

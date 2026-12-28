@@ -5,7 +5,7 @@
 // src/havok/physics/utilities/visualdebugger/viewer/dynamics/constraint/drawer/hkphingelimitsdrawer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/constraint/drawer/hkphingelimitsdrawer.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00de6d80 FUN_00de6d80: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00de6d80 DrawHingeLimits: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -65,7 +65,7 @@ struct Holder
     void hkpPrimitiveDrawer_setDisplayHandler(Visitor* a);
 };
 
-extern const double DAT_0106d4c8;
+extern const double kDouble_m2;
 
 // pdb: structure T, size 0x8 (here 0xd0), 1 members
 struct T
@@ -83,7 +83,7 @@ struct T
     void hkpConstraintDrawer_updateCommonParameters(Src* a, Mat4* refLocalToWorld, Mat4* attLocalToWorld);
     void hkpConstraintDrawer_drawPivots(int a, int b);
     void hkpConstraintDrawer_drawBodyFrames(int id, int tag);
-    void ProcessEntries_00de6d80(Src* a1, Visitor* a2, int a3, int a4);
+    void DrawHingeLimits(Src* a1, Visitor* a2, int a3, int a4);
 };
 
 int __cdecl PackColorBigEndian(float red, float green, float blue, float alpha);
@@ -91,8 +91,8 @@ int __cdecl PackColorBigEndian(float red, float green, float blue, float alpha);
 typedef void(__thiscall* DrawFn)(Visitor*, void*, void*, int, int, int);
 
 // @fnv 0x00de6d80
-// src: GUESS 0x00de6d80 (confidence: low)
-void T::ProcessEntries_00de6d80(Src* a1, Visitor* a2, int a3, int a4)
+// src: GUESS 0x00de6d80 (confidence: high)
+void T::DrawHingeLimits(Src* a1, Visitor* a2, int a3, int a4)
 {
     struct Work
     {
@@ -107,8 +107,8 @@ void T::ProcessEntries_00de6d80(Src* a1, Visitor* a2, int a3, int a4)
     hkpConstraintDrawer_updateCommonParameters(a1, &w.matA, &w.matB);
     // Mat4 has the hkTransform layout, HingeDrawRotation the hkRotation one; 0x00c7f640 = hkVector4::_setTransformedPos,
     // 0x00c7f700 = hkVector4::_setRotatedDir.
-    m50.setTransformedPos_00c7f640(reinterpret_cast<const hkTransform&>(w.matA), *reinterpret_cast<const hkVector4*>(e + 0x90));
-    m40.setTransformedPos_00c7f640(reinterpret_cast<const hkTransform&>(w.matB), *reinterpret_cast<const hkVector4*>(e + 0x50));
+    m50.SetTransformedPoint_00c7f640(reinterpret_cast<const hkTransform&>(w.matA), *reinterpret_cast<const hkVector4*>(e + 0x90));
+    m40.SetTransformedPoint_00c7f640(reinterpret_cast<const hkTransform&>(w.matB), *reinterpret_cast<const hkVector4*>(e + 0x50));
     hkpConstraintDrawer_drawPivots(a3, a4);
     hkpConstraintDrawer_drawBodyFrames(a3, a4);
     w.vb.hkVector4_setRotatedDir(reinterpret_cast<const hkRotation*>(&m90), reinterpret_cast<const hkVector4*>(e + ((((int)e[0xa2] + 1) % 3) + 6) * 16));
@@ -116,7 +116,7 @@ void T::ProcessEntries_00de6d80(Src* a1, Visitor* a2, int a3, int a4)
     float s = f1c * f00;
     float t = s;
     float sd = s + t;
-    float s2 = (float)(DAT_0106d4c8 * s);
+    float s2 = (float)(kDouble_m2 * s);
     LocalM128 base = m50.v;
     for (int i = 0; i < 2; ++i)
     {

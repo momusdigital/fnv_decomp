@@ -24,10 +24,10 @@ BSRenderedTexture* RefractionImageSpaceEffect::GetRefractionTexture(bool create)
 {
     if (!m_kRefractionTexture.GetTexture() && create)
     {
-        DAT_011bf400 = 0;
+        g_iTextureDiscardMode = 0;
         m_kRefractionTexture.ImageSpaceTexture_SetTexture(
-            DAT_011f91a8->CreateRenderTargetTexture(NiRenderer::ms_pRenderer, 31, 0, 0, 0));
-        DAT_011bf400 = 1;
+            g_pkBSTextureManager_011f91a8->CreateRenderTargetTexture(NiRenderer::ms_pRenderer, 31, 0, 0, 0));
+        g_iTextureDiscardMode = 1;
     }
     return m_kRefractionTexture.GetRenderedTexture();
 }
@@ -39,14 +39,14 @@ RefractionImageSpaceEffect::RefractionImageSpaceEffect()
 
 struct X
 {
-    void FUN_00bd9160();
+    void DestroyRenderedTextureHolder_Class();
     void* ReleaseIfFlagged(unsigned int);
 };
-// Calls FUN_00bd9160, then deallocates this via g_memoryManager if flag has bit 1 set, and returns this.
+// Calls DestroyRenderedTextureHolder_Class, then deallocates this via g_memoryManager if flag has bit 1 set, and returns this.
 // @fnv 0x00bd9400
 void* X::ReleaseIfFlagged(unsigned int flag)
 {
-    FUN_00bd9160();
+    DestroyRenderedTextureHolder_Class();
     if (flag & 1)
         g_memoryManager.Deallocate(this);
     return this;

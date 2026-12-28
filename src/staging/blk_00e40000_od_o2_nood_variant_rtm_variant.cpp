@@ -5,7 +5,7 @@
 #include "fnv_asm_helpers.h"
 // Keep the unit's intrinsic layout: SDK byte-array lanes trigger extra /GS code.
 #define _INCLUDED_MM2
-// Exe 0x00e4b810 FUN_00e4b810: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e4b810 FindClosestTetraFace: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; unsigned __int64 m128_u64[2]; } __m128, LocalM128;
 #include "../../include/V4.h"
@@ -33,11 +33,11 @@ static inline LocalM128 Dot3v(LocalM128 a, LocalM128 b)
     LocalM128 p = _mm_mul_ps(a, b);
     return _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p));
 }
-static inline LocalM128 Dot3_e4b570(LocalM128 p)
+static inline LocalM128 FindFacingTetraEdge(LocalM128 p)
 {
     return _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p));
 }
-int __cdecl Runtime_ProcessEntries_00e4b570(const LocalM128* point, const LocalM128* verts, float* out);
+int __cdecl FindFacingTetraEdge_00e4b570(const LocalM128* point, const LocalM128* verts, float* out);
 // stand-in for the local object whose method is called
 struct LocalObj {
     int m_unk00;
@@ -66,19 +66,19 @@ int __cdecl _hkMoppEarlyExitObbVirtualMachine_queryObb(void* a1, int a2, int a3,
 struct __declspec(align(16)) Vec4E5 { float x, y, z, w; };
 struct TmpE5CF40 { Vec4E5 a, b; void hkpMoppSphereVirtualMachine_querySphere(int a, int b, int primitiveResults); };
 void __cdecl _hkMoppSphereVirtualMachine_querySphere(int a, int b, int c);
-struct __declspec(align(16)) FUN_00e5d010_Block {
+struct __declspec(align(16)) hkpMoppObbVirtualMachine_Block {
     unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
     unsigned int unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c;
     void __thiscall hkpMoppObbVirtualMachine_queryAabb(int code,int aabb,int primitives_out);
 };
 // @fnv 0x00e5d010
-// src: HAVOK_LIB 0x00e5d010
+// src: XBOX_RETAIL_PDB 0x00e5d010
 // pdb: hkMoppObbVirtualMachine_queryAabb | hkpMoppMachine.obj | retail, upstream name already matches, high
 // pdb params: code, aabb, primitives_out
 // pdb locals: machine
 extern "C" void __cdecl _hkMoppObbVirtualMachine_queryAabb(int code,int aabb,int primitives_out)
 {
-    FUN_00e5d010_Block instance;
+    hkpMoppObbVirtualMachine_Block instance;
     instance.hkpMoppObbVirtualMachine_queryAabb(code,aabb,primitives_out);
 }
 #include <math.h>
@@ -105,9 +105,9 @@ extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 extern "C" float _mm_cvtss_f32(LocalM128);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
-struct hkQuatStore_e52d90 { LocalM128 m_vec; };
-struct Shorts_e52d90 { short a; short b; short c; };
-void __cdecl hkQuatStore_e52d90_ComputeValues_00e52d90(const unsigned short* in, hkQuatStore_e52d90* out);
+struct UnpackQuaternionFrom48Bits_hkQuatStore { LocalM128 m_vec; };
+struct UnpackQuaternionFrom48Bits_Shorts { short a; short b; short c; };
+void __cdecl hkQuatStore_UnpackQuaternionFrom48Bits_ComputeValues_00e52d90(const unsigned short* in, UnpackQuaternionFrom48Bits_hkQuatStore* out);
 extern "C" void _ReadWriteBarrier();
 static __forceinline int readPacked(const unsigned char* q) {int a=q[0]; int b=q[1]; int c=q[2]; return ((a<<8)+b<<8)+c;}
 static __forceinline int readUpper(const unsigned char* q) {return ((q[0]<<8)+q[1]<<8)+q[2];}
@@ -140,15 +140,15 @@ extern void ResizeAudioStream(void* mem, void* array, int sizeElem);
 static const __declspec(align(16)) unsigned int AbsMask[4] = { 0x7fffffff, 0x7fffffff, 0x7fffffff, 0x7fffffff };
 struct Diagnostic {
   int unk00, unk04, unk08;
-  void FUN_00cb1600(char*, int);
-  void ProcessAndReturnValue_00cc01c0(const char*);
-  void FUN_00cc00e0();
+  void hkErrStream_View(char*, int);
+  void Append(const char*);
+  void hkOstream_View();
 };
 struct ErrorReporter {
   virtual void ReportDiagnostic(); virtual void unused1(); virtual void unused2();
   virtual int report(int, unsigned int, const char*, const char*, int);
 };
-extern int DAT_01268360;
+extern int s_instance_01268360;
 struct Query {
   void queryOnTree(P1*, unsigned char*);
   __forceinline int classify(P1* state, unsigned char* stream, int offset, F8* bounds) {
@@ -258,12 +258,12 @@ struct AllocatorContext { int unk00; int unk04; int unk08; int unk0C; void* allo
 void ResizeAudioStream(void*, void*, int);
 struct DiagnosticStream {
     void* vtable; int flags; void* writer;
-    void FUN_00cb1600(void*, int);
-    void ProcessAndReturnValue_00cc01c0(const char*);
-    void FUN_00cc00e0();
+    void hkErrStream_View(void*, int);
+    void Append(const char*);
+    void hkOstream_View();
 };
-extern const char str_010d5100[];
-extern const char str_010ecd88[];
+extern const char str_UnknownCommandThisMoppDataHasBeen[];
+extern const char str_DBuild20091222000100AiAnBeClDePh[];
 struct __declspec(align(16)) PlanePacket { LocalM128 x,y,z,w; };
 struct CullMachine {
     int unk00; int unk04; int unk08; int unk0C; int count; int unk14; int unk18; int unk1C;
@@ -329,7 +329,7 @@ struct TreeDecoder {
     OutputArray* output;
     int unk04; int unk08; int unk0C; float scale; int unk14; int unk18; int unk1C;
     CullMachine cull;
-    void ProcessEntries_00e5e430(DecodeState*, const unsigned char*, BoundsPair*);
+    void QueryMoppTreePlanesOptimized(DecodeState*, const unsigned char*, BoundsPair*);
     __forceinline void emit(int value) {
         OutputArray* a = output;
         AllocatorContext* context = (AllocatorContext*)hkMemoryRouter_getInstance();
@@ -368,9 +368,9 @@ struct TreeDecoder {
 
 };
 extern "C" LocalM128 _mm_and_ps(LocalM128, LocalM128);
-extern const LocalM128 DAT_01017d10;
-struct hkQuatStore_e52190 { LocalM128 m_vec; };
-void __cdecl hkQuatStore_e52190_ComputeValues_00e52190(const hkQuatStore_e52190* q, unsigned char* out);
+extern const LocalM128 absMask_01017d10;
+struct PackQuaternionTo24Bits_hkQuatStore { LocalM128 m_vec; };
+void __cdecl hkQuatStore_PackQuaternionTo24Bits_ComputeValues_00e52190(const PackQuaternionTo24Bits_hkQuatStore* q, unsigned char* out);
 
 extern "C" {
 LocalM128 _mm_unpacklo_ps(LocalM128, LocalM128);
@@ -382,9 +382,9 @@ void _mm_store_ss(float*, LocalM128);
 LocalM128 _mm_and_ps(LocalM128, LocalM128);
 LocalM128 _mm_add_ps(LocalM128, LocalM128);
 }
-extern float DAT_0104da48;
-extern float DAT_010c6090;
-extern double DAT_010290f8;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern float kFloat_1em06_010c6090;
+extern double kDouble_1p1;
 
 class FaceScalar
 {
@@ -423,7 +423,7 @@ public:
         value = _mm_mul_ps(scalar, value);
     }
     __forceinline void absolute(const FaceVector& other)
-    { value = _mm_and_ps(other.value, DAT_01017d10); }
+    { value = _mm_and_ps(other.value, absMask_01017d10); }
     __forceinline void cross(const FaceVector& left, const FaceVector& right)
     {
         LocalM128 cyclic = _mm_mul_ps(_mm_shuffle_ps(left.value,left.value,0xc9),_mm_shuffle_ps(right.value,right.value,0xd2));
@@ -495,11 +495,11 @@ static __forceinline int edgeFallback(const FaceVector& query, const FaceVector*
 }
 
 // @fnv 0x00e4b810
-// src: GUESS 0x00e4b810 (confidence: low)
+// src: GUESS 0x00e4b810 (confidence: medium)
 // pdb: findClosestTriangle | hkGsk.obj | retail, object-file run extension, low
 // pdb params: a0, tetra, sign
 // pdb locals: normals, distanceSquared, dotsSquared, newdots
-int __cdecl Runtime_ProcessEntries_00e4b810(const FaceVector& query, const FaceVector* vertices, float orientation)
+int __cdecl FindClosestTetraFace(const FaceVector& query, const FaceVector* vertices, float orientation)
 {
     FaceVector firstEdge; firstEdge.difference(vertices[2], vertices[1]);
     FaceVector secondEdge; secondEdge.difference(vertices[0], vertices[2]);
@@ -530,8 +530,8 @@ int __cdecl Runtime_ProcessEntries_00e4b810(const FaceVector& query, const FaceV
         if (distances[0] > distances[1]) exchangeValues(distances[0], distances[1]);
     }
     else best = 2;
-    if (distances[2] < DAT_010c6090) return -1;
-    if (distances[1] * DAT_010290f8 < distances[2]) return best;
+    if (distances[2] < kFloat_1em06_010c6090) return -1;
+    if (distances[1] * kDouble_1p1 < distances[2]) return best;
     struct Four { float x,y,z,w; }; Four active = reinterpret_cast<const Four&>(projected);
     return edgeFallback(query, vertices, reinterpret_cast<FaceVector&>(active), orientation);
 }

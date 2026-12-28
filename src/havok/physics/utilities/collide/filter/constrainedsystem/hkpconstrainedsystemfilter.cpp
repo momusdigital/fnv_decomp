@@ -13,43 +13,44 @@
 extern int hkpConstrainedSystemFilterClass; // src: XBOX_RETAIL_PDB 0x0126d658 (old: g_0126d658/g_unk0126d658)
 
 // @fnv 0x00dffaf0
-// src: GUESS 0x00dffaf0 (confidence: low)
-void* __cdecl hkpConstrainedSystemFilter_GetUnk0126d658Address()
+// src: EXE 0x00dffaf0
+void* __cdecl hkpConstrainedSystemFilter_GetUnkhkpConstrainedSystemFilterClassAddress()
 {
     return &hkpConstrainedSystemFilterClass;
 }
 
-struct FnvCpu_FUN_00dffb00_CpuAllocator
+struct hkBaseObject_FnvCpu_FUN_CpuAllocator
 {
     virtual void slot00();
     virtual void slot04();
     virtual void Invoke(void* block, unsigned int size);
 };
-struct FnvCpu_FUN_00dffb00_CpuAllocatorHolder
+struct hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    FnvCpu_FUN_00dffb00_CpuAllocator* allocator;
+    hkBaseObject_FnvCpu_FUN_CpuAllocator* allocator;
 };
-FnvCpu_FUN_00dffb00_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00dffb00_CpuObject
+hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
+struct hkBaseObject_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void UpdateFields_00e46b80();
-    FnvCpu_FUN_00dffb00_CpuObject* FUN_00dffb00(unsigned int flags);
+    void DestroyConstrainedSystemFilter();
+    hkBaseObject_FnvCpu_FUN_CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00e46b80, then if bit 0 of flags is set, invokes the allocator's Invoke on this with size, and returns this.
+// Calls DestroyConstrainedSystemFilter, then if bit 0 of flags is set, invokes the allocator's Invoke on this with size, and returns this.
 // @fnv 0x00dffb00
+// src: EXE 0x00dffb00
 // pdb: hkpConstrainedSystemFilter::`scalar deleting destructor' | hkpConstrainedSystemFilterClass.obj | retail, vtable slot, high
-FnvCpu_FUN_00dffb00_CpuObject* FnvCpu_FUN_00dffb00_CpuObject::FUN_00dffb00(unsigned int flags)
+hkBaseObject_FnvCpu_FUN_CpuObject* hkBaseObject_FnvCpu_FUN_CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateFields_00e46b80();
+    DestroyConstrainedSystemFilter();
     if (flags & 1)
     {
-        FnvCpu_FUN_00dffb00_CpuAllocatorHolder* pAllocatorHolder = hkMemoryRouter_getInstance();
+        hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder* pAllocatorHolder = hkMemoryRouter_getInstance();
         pAllocatorHolder->allocator->Invoke(this, size);
     }
     return this;
@@ -84,6 +85,7 @@ class ConstrainedSystemCollidableFilterView
 
 // Returns false if the collidable filter rejects the pair or a non-type-11 constraint links the two rigid bodies; true otherwise.
 // @fnv 0x00e46bf0
+// src: XBOX_RETAIL_PDB 0x00e46bf0
 // pdb: hkpConstrainedSystemFilter::isCollisionEnabled | hkpConstrainedSystemFilter.obj | retail, vtable slot, high
 // pdb params: a, b
 hkBool ConstrainedSystemCollidableFilterView::IsCollisionEnabled(const hkpCollidable& a,
@@ -138,6 +140,7 @@ struct ConstraintFilter
     hkBool Evaluate(int, int, int, int, int);
 };
 // @fnv 0x00e46cf0
+// src: XBOX_RETAIL_PDB 0x00e46cf0
 // pdb: hkpConstrainedSystemFilter::isCollisionEnabled | hkpConstrainedSystemFilter.obj | retail, vtable slot, high
 // pdb params: a, b
 hkBool ConstraintFilter::Evaluate(int input, int a, int b, int bContainer, int bKey)
@@ -174,6 +177,7 @@ class hkObjE46D
 
 // Returns true if the object has no world or its world's filter accepts the two arguments.
 // @fnv 0x00e46df0
+// src: XBOX_RETAIL_PDB 0x00e46df0
 // pdb: hkpConstrainedSystemFilter::isCollisionEnabled | hkpConstrainedSystemFilter.obj | retail, vtable slot, high
 // pdb params: a, b
 hkBool hkObjE46D::IsInWorldFilter(void* a, void* collidableB)
@@ -211,7 +215,7 @@ class hkListE46C
 
 // Returns true when m_iFilter is null or when m_iFilter->IsCollisionEnabled(a, b, c, d, e, f, g) is true.
 // @fnv 0x00e46d40
-// src: HAVOK_LIB 0x00e46d40
+// src: XBOX_RETAIL_PDB 0x00e46d40
 // pdb: hkpConstrainedSystemFilter::isCollisionEnabled | hkpConstrainedSystemFilter.obj | retail, vtable slot, high
 // pdb params: a, b
 hkBool hkListE46C::hkpConstrainedSystemFilter_isCollisionEnabled(const void* input, const void* collectionBodyA, const void* collectionBodyB, const void* containerShapeA, const void* containerShapeB,
@@ -220,7 +224,7 @@ hkBool hkListE46C::hkpConstrainedSystemFilter_isCollisionEnabled(const void* inp
     return !m_iFilter || m_iFilter->IsCollisionEnabled(input, collectionBodyA, collectionBodyB, containerShapeA, containerShapeB, keyA, keyB);
 }
 
-namespace fnv_00e46da0 {
+namespace fnv_isCollisionEnabled {
 class hkBase0E46D
 {
   public:
@@ -244,25 +248,25 @@ class hkListE46D
     int unk00[9];
     hkFilterImplE46D* m_iFilter;
 
-    hkBool hkpConstrainedSystemFilter_isCollisionEnabled_00e46da0(const void* aInput, const void* shape, const void* bContainer, const void* bKey) const;
+    hkBool isCollisionEnabled(const void* aInput, const void* shape, const void* bContainer, const void* bKey) const;
 };
 
 // Returns true when m_iFilter is null or when m_iFilter->IsCollisionEnabled(a, b, c, d) is true.
 // @fnv 0x00e46da0
-// src: HAVOK_LIB 0x00e46da0
+// src: XBOX_RETAIL_PDB 0x00e46da0
 // pdb: hkpConstrainedSystemFilter::isCollisionEnabled | hkpConstrainedSystemFilter.obj | retail, vtable slot, high
 // pdb params: a, b
-hkBool hkListE46D::hkpConstrainedSystemFilter_isCollisionEnabled_00e46da0(const void* aInput, const void* shape, const void* bContainer, const void* bKey) const
+hkBool hkListE46D::isCollisionEnabled(const void* aInput, const void* shape, const void* bContainer, const void* bKey) const
 {
     return !m_iFilter || m_iFilter->IsCollisionEnabled(aInput, shape, bContainer, bKey);
 }
-}  // namespace fnv_00e46da0
+}  // namespace fnv_isCollisionEnabled
 
 int __cdecl CallA(void*, void*);
 void __cdecl CallB(void*);
 // If the owner at +0xc has type other than 11, calls CallA with the +0x10 offsets of the pointers at +0x14 and +0x18, and passes a nonzero result to CallB.
 // @fnv 0x00e46e30
-// src: HAVOK_LIB 0x00e46e30
+// src: XBOX_RETAIL_PDB 0x00e46e30
 // pdb: hkpConstrainedSystemFilter::constraintAddedCallback | hkpConstrainedSystemFilter.obj | retail, upstream name already matches, high
 // pdb params: constraint
 void __stdcall hkpConstrainedSystemFilter_constraintAddedCallback(void* constraint)
@@ -284,7 +288,7 @@ void __stdcall hkpConstrainedSystemFilter_constraintAddedCallback(void* constrai
 void __stdcall nullsub_88(int a)
 {}
 
-// Adjustor thunk for FUN_00dffb30: "sub ecx, 8; jmp FUN_00dffb00".
+// Adjustor thunk for DeleteSystemFilterViaPairBase: "sub ecx, 8; jmp ScalarDeletingDestructor".
 //
 // MSVC "this adjusting thunk" emitted for a virtual inherited from a secondary
 // base: it moves the secondary-base sub-object pointer back to the derived
@@ -296,38 +300,39 @@ void __stdcall nullsub_88(int a)
 // constructor, which is what makes the compiler emit the vtables and the thunk.
 struct PrimaryBase
 {
-    virtual void FUN_00dffb30();
+    virtual void DeleteSystemFilterViaPairBase();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00dffb30();
+    virtual void DeleteSystemFilterViaPairBase();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00dffb30
-    virtual void FUN_00dffb30();
+// src: GUESS 0x00dffb30 (confidence: low)
+    virtual void DeleteSystemFilterViaPairBase();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_00dffb40 {
-// sub ecx,0xc; jmp target  ==  MSVC adjustor thunk for FUN_00dffb40.
+namespace fnv_DeleteSystemFilterViaShapeBase {
+// sub ecx,0xc; jmp target  ==  MSVC adjustor thunk for DeleteSystemFilterViaShapeBase.
 // PrimaryBase is vptr + two int fields (size 0xc); SecondaryBase only declares the virtual.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00dffb40();
+    virtual void DeleteSystemFilterViaShapeBase();
     int unk04;
     int unk08;
 };
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00dffb40();
+    virtual void DeleteSystemFilterViaShapeBase();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -335,19 +340,19 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00dffb40
 // src: GUESS 0x00dffb40 (confidence: low)
-    virtual void AdjustThisAndForward_00dffb40();
+    virtual void DeleteSystemFilterViaShapeBase();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00dffb40
+}  // namespace fnv_DeleteSystemFilterViaShapeBase
 
 // Adjustor thunk: the secondary-base (+0x10) vtable entry for an override defined on the derived class.
 
 class DFFB50Primary
 {
   public:
-    virtual void FUN_00dffb50();
+    virtual void DeleteSystemFilterViaRayShapeBase();
     int unk04;
     int unk08;
     int unk0C;
@@ -356,7 +361,7 @@ class DFFB50Primary
 class DFFB50Secondary
 {
   public:
-    virtual void FUN_00dffb50();
+    virtual void DeleteSystemFilterViaRayShapeBase();
 };
 
 class DFFB50Listener : public DFFB50Primary, public DFFB50Secondary
@@ -364,50 +369,51 @@ class DFFB50Listener : public DFFB50Primary, public DFFB50Secondary
   public:
     DFFB50Listener();
 // @fnv 0x00dffb50
-    virtual void FUN_00dffb50();
+// src: GUESS 0x00dffb50 (confidence: low)
+    virtual void DeleteSystemFilterViaRayShapeBase();
 };
 
 DFFB50Listener::DFFB50Listener()
 {}
 
-// FUN_00dffb60 : MSVC this-adjusting thunk  (sub ecx, 0x30 ; jmp <impl>)
-struct A1_00dffb60
+// DeleteSystemFilterViaListenerBase : MSVC this-adjusting thunk  (sub ecx, 0x30 ; jmp <impl>)
+struct DeleteSystemFilterViaListenerBase_A1
 {
-    A1_00dffb60();
-    virtual void AdjustThisAndForward_00dffb60();
+    DeleteSystemFilterViaListenerBase_A1();
+    virtual void DeleteSystemFilterViaListenerBase_00dffb60();
     char pad[0x2c];
 };
-struct A2_00dffb60
+struct DeleteSystemFilterViaListenerBase_A2
 {
-    A2_00dffb60();
-    virtual void AdjustThisAndForward_00dffb60();
+    DeleteSystemFilterViaListenerBase_A2();
+    virtual void DeleteSystemFilterViaListenerBase_00dffb60();
 };
-struct Own_00dffb60 : A1_00dffb60, A2_00dffb60
+struct hkBaseObject_Own : DeleteSystemFilterViaListenerBase_A1, DeleteSystemFilterViaListenerBase_A2
 {
-    Own_00dffb60();
+    hkBaseObject_Own();
     virtual void key_fn();
 // @fnv 0x00dffb60
 // src: GUESS 0x00dffb60 (confidence: low)
-    void AdjustThisAndForward_00dffb60();
+    void DeleteSystemFilterViaListenerBase_00dffb60();
 };
-Own_00dffb60::Own_00dffb60()
+hkBaseObject_Own::hkBaseObject_Own()
 {}
-void Own_00dffb60::key_fn()
+void hkBaseObject_Own::key_fn()
 {}
-Own_00dffb60* make_00dffb60()
+hkBaseObject_Own* DeleteSystemFilterViaListenerBase()
 {
-    static Own_00dffb60 o;
+    static hkBaseObject_Own o;
     return &o;
 }
 
-namespace fnv_00dffb70 {
-// sub ecx,0x14; jmp FUN_00dffb00
+namespace fnv_DeleteSystemFilterViaRayBase {
+// sub ecx,0x14; jmp ScalarDeletingDestructor
 // MSVC adjustor thunk: a class derives from two bases that both declare the same
 // virtual, so the secondary base's vtable entry is an adjustor thunk that moves
 // `this` back by the size of the primary base (0x14 = vptr + four int fields).
 struct PrimaryBase
 {
-    virtual void FUN_00dffb70();
+    virtual void DeleteSystemFilterViaRayBase();
     int unk04;
     int unk08;
     int unk0C;
@@ -416,16 +422,17 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00dffb70();
+    virtual void DeleteSystemFilterViaRayBase();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00dffb70
-    virtual void FUN_00dffb70();
+// src: GUESS 0x00dffb70 (confidence: low)
+    virtual void DeleteSystemFilterViaRayBase();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00dffb70
+}  // namespace fnv_DeleteSystemFilterViaRayBase

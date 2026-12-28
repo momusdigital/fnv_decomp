@@ -22,10 +22,10 @@ struct ModelLoader
     void ModelLoader_QueueReference(TESObjectREFR*, void*, int);
 };
 extern ModelLoader* g_pModelLoader;
-extern TESObjectSTAT* DAT_011ca238;
-extern TESObjectSTAT* DAT_011ca230;
+extern TESObjectSTAT* markerB_011ca238;
+extern TESObjectSTAT* g_pMultiBoundMarkerStatic;
 // @fnv 0x005571a0
-// src: XBOX_PDB 0x005571a0
+// src: XBOX_RETAIL_PDB 0x005571a0
 // pdb: TESObjectCELL::QueueReferences | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb params: abHighPriorityOnly
 // pdb locals: plist, epriority, pref
@@ -33,39 +33,39 @@ void TESObjectCELL::QueueReferences(bool abHighPriorityOnly)
 {
     CellRefLockEnter();
     void* list = g_TES->TES_GetCellPriority(this, 0);
-    BSSimpleList<TESObjectREFR*>* terrain = reinterpret_cast<BSSimpleList<TESObjectREFR*>*>(GetRefList_009604f0());
+    BSSimpleList<TESObjectREFR*>* terrain = reinterpret_cast<BSSimpleList<TESObjectREFR*>*>(GetRefs_009604f0());
     while (terrain)
     {
         TESObjectREFR* reference = terrain->GetItem();
-        if (reference && (reference->BGSSaveFormBuffer_GetForm() == DAT_011ca238 || reference->BGSSaveFormBuffer_GetForm() == DAT_011ca230))
+        if (reference && (reference->BGSSaveFormBuffer_GetForm() == markerB_011ca238 || reference->BGSSaveFormBuffer_GetForm() == g_pMultiBoundMarkerStatic))
         {
             if (!reference->GetNiNode() || reference->TESObjectREFR_HasTemp3D())
             {
-                if (!reference->FUN_00440da0() && !reference->IsDeleted() && (!abHighPriorityOnly || reference->TESObjectREFR_Is3DHighPriority()))
+                if (!reference->GetDisabled_00440da0_2() && !reference->IsDeleted() && (!abHighPriorityOnly || reference->TESObjectREFR_Is3DHighPriority()))
                     g_pModelLoader->ModelLoader_QueueReference(reference, list, 1);
             }
             else
             {
-                if (reference->FUN_00440da0() || reference->IsDeleted())
+                if (reference->GetDisabled_00440da0_2() || reference->IsDeleted())
                     reference->Set3D(0, true);
             }
         }
         terrain = terrain->GetNext();
     }
-    terrain = reinterpret_cast<BSSimpleList<TESObjectREFR*>*>(GetRefList_009604f0());
+    terrain = reinterpret_cast<BSSimpleList<TESObjectREFR*>*>(GetRefs_009604f0());
     while (terrain)
     {
         TESObjectREFR* other = terrain->GetItem();
-        if (other && other->BGSSaveFormBuffer_GetForm() != DAT_011ca238 && other->BGSSaveFormBuffer_GetForm() != DAT_011ca230)
+        if (other && other->BGSSaveFormBuffer_GetForm() != markerB_011ca238 && other->BGSSaveFormBuffer_GetForm() != g_pMultiBoundMarkerStatic)
         {
             if (!other->GetNiNode() || other->TESObjectREFR_HasTemp3D())
             {
-                if (!other->FUN_00440da0() && !other->IsDeleted() && (!abHighPriorityOnly || other->TESObjectREFR_Is3DHighPriority()))
+                if (!other->GetDisabled_00440da0_2() && !other->IsDeleted() && (!abHighPriorityOnly || other->TESObjectREFR_Is3DHighPriority()))
                     g_pModelLoader->ModelLoader_QueueReference(other, list, 1);
             }
             else
             {
-                if (other->FUN_00440da0() || other->IsDeleted())
+                if (other->GetDisabled_00440da0_2() || other->IsDeleted())
                     other->Set3D(0, false);
             }
         }

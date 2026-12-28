@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 
 #pragma optimize("gty", on)
-// Exe 0x00cfdbe0 FUN_00cfdbe0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cfdbe0 hkAgentNnMachine_InvalidateTimInAgent: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct
@@ -14,7 +14,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     } lanes;
 } __m128, LocalM128;
 extern "C" LocalM128 _mm_setzero_ps();
-extern float DAT_01012054;
+extern float kFloat_m1_01012054;
 
 namespace InvalidateTimDetail {
 struct Node;
@@ -47,7 +47,7 @@ struct TimNode : Node
 }
 
 // @fnv 0x00cfdbe0
-// src: XBOX_PDB 0x00cfdbe0
+// src: XBOX_DEBUG_PDB 0x00cfdbe0
 // pdb: hkAgentNnMachine_InvalidateTimInAgent | hkpAgentNnMachine.obj | debug, upstream name already matches, high
 // pdb params: entry, input
 // pdb locals: assertBuf, ostr
@@ -68,7 +68,7 @@ void __cdecl hkAgentNnMachine_InvalidateTimInAgent(InvalidateTimDetail::Node* en
     case 4:
     case 12: {
         TimNode* pTimNode = static_cast<TimNode*>(entry);
-        pTimNode->time = DAT_01012054;
+        pTimNode->time = kFloat_m1_01012054;
         pTimNode->normal = _mm_setzero_ps();
         Invalidate action = input.methods[entry->agentType + 0x49].invalidate;
         if (action)

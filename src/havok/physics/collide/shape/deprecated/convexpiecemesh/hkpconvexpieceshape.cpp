@@ -10,11 +10,11 @@
 // src/havok/physics/collide/shape/deprecated/convexpiecemesh/hkpconvexpieceshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/convexpiecemesh/hkpconvexpieceshape.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern int DAT_010c6fb0;
-extern int DAT_010ece2c;
-extern int DAT_010ece08;
+extern int hkpShapeContainerD5E0_vtable;
+extern int hkpConvexPieceShape_vtable_010ece2c;
+extern int hkpConvexPieceShape_vtable;
 
-struct FUN_00e607c0
+struct ConstructConvexPieceShape_Class
 {
     void* m_p00;            // +0x00
     short m_s04;            // +0x04
@@ -24,29 +24,30 @@ struct FUN_00e607c0
     float m_f10;            // +0x10
     void* volatile m_p14;   // +0x14
 
-    FUN_00e607c0(float arg);
+    ConstructConvexPieceShape_Class(float arg);
 };
 
 // Initializes the object's fields from a float argument and assigns fixed globals to its pointers.
 // @fnv 0x00e607c0
-FUN_00e607c0::FUN_00e607c0(float afValue)
+// src: GUESS 0x00e607c0 (confidence: high)
+ConstructConvexPieceShape_Class::ConstructConvexPieceShape_Class(float afValue)
 {
     m_f10 = afValue;
     m_s06 = 1;
     m_i08 = 0;
     m_i0C = 0x14;
-    m_p14 = &DAT_010c6fb0;
-    m_p00 = &DAT_010ece2c;
-    m_p14 = &DAT_010ece08;
+    m_p14 = &hkpShapeContainerD5E0_vtable;
+    m_p00 = &hkpConvexPieceShape_vtable_010ece2c;
+    m_p14 = &hkpConvexPieceShape_vtable;
 }
 
-struct FUN_00e60680_class {
+struct GetNextIndex_Class {
     int unk00; int unk04; int unk08; int unk0c; int unk10;
     int capacity;
     int __thiscall GetNextIndex(int index);
 };
 // @fnv 0x00e60680
-int __thiscall FUN_00e60680_class::GetNextIndex(int index) {
+int __thiscall GetNextIndex_Class::GetNextIndex(int index) {
     int next = index + 1;
     if (next < capacity) return next;
     return -1;
@@ -56,19 +57,20 @@ struct InnerDispatch {
  virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void run(int,int);
 };
 struct Dispatch { int x0,x4,x8,xc; InnerDispatch inner; };
-struct FUN_00e60690_owner { int unk00; int unk04; int unk08; Dispatch* unk0c; int* unk10; void DispatchToInner(int index,int value); };
+struct hkpConvexPieceShape_owner { int unk00; int unk04; int unk08; Dispatch* unk0c; int* unk10; void DispatchToInner(int index,int value); };
 // Calls run on the inner dispatcher with the value from unk10 at index and the given value.
 // @fnv 0x00e60690
+// src: XBOX_DEBUG_PDB 0x00e60690
 // pdb: hkpConvexPieceShape::getChildShape | hkpConvexPieceShape.obj | debug, vtable slot, medium
 // pdb params: key, buffer
-void FUN_00e60690_owner::DispatchToInner(int index,int value) { unk0c->inner.run(unk10[index],value); }
+void hkpConvexPieceShape_owner::DispatchToInner(int index,int value) { unk0c->inner.run(unk10[index],value); }
 
-extern int DAT_010c6fb0;
-extern int DAT_0102e388;
+extern int hkpShapeContainerD5E0_vtable;
+extern int hkBaseObject_vtable;
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00e60c30_cls {
+struct Destroy_Class {
     int m_vptr;
     unsigned short m_uSize;
     unsigned short m_u06;
@@ -77,17 +79,17 @@ struct FUN_00e60c30_cls {
     int unk10;
     void* volatile m_p14;
 
-    FUN_00e60c30_cls* Destroy(unsigned char acFlags);
+    Destroy_Class* Destroy(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
 };
 
-// Sets the vtable and a global pointer, then, if acFlags has bit 0 set, frees this object through the allocator obtained from FUN_00c85750.
+// Sets the vtable and a global pointer, then, if acFlags has bit 0 set, frees this object through the allocator obtained from hkMemoryRouter_getInstance.
 // @fnv 0x00e60c30
 // pdb: hkpConvexPieceShape::`scalar deleting destructor' | hkpConvexPieceShape.obj | retail, vtable slot, high
-FUN_00e60c30_cls* FUN_00e60c30_cls::Destroy(unsigned char acFlags)
+Destroy_Class* Destroy_Class::Destroy(unsigned char acFlags)
 {
-    m_p14 = (void*)&DAT_010c6fb0;
-    m_vptr = (int)&DAT_0102e388;
+    m_p14 = (void*)&hkpShapeContainerD5E0_vtable;
+    m_vptr = (int)&hkBaseObject_vtable;
     if (acFlags & 1) {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -104,7 +106,7 @@ int Hkpconvexpieceshape_ReturnZero()
 }
 
 #include <xmmintrin.h>
-struct FUN_00e606c0_cls {
+struct hkpConvexPieceShape {
     int unk00;
     int unk04;
     int unk08;
@@ -117,9 +119,10 @@ struct FUN_00e606c0_cls {
 };
 
 // @fnv 0x00e606c0
+// src: XBOX_DEBUG_PDB 0x00e606c0
 // pdb: hkpConvexPieceShape::getFirstVertex | hkpConvexPieceShape.obj | debug, vtable slot, medium
 // pdb params: v
-void FUN_00e606c0_cls::Copy(__m128* apDst)
+void hkpConvexPieceShape::Copy(__m128* apDst)
 {
     *apDst = *m_pSrc;
 }
@@ -174,7 +177,7 @@ struct Holder {
     Sub sub10;
 };
 
-struct FUN_00e60730_cls {
+struct hkpConvexPieceShape_View {
     int unk00;
     int unk04;
     int unk08;
@@ -189,11 +192,11 @@ struct FUN_00e60730_cls {
 };
 
 // @fnv 0x00e60730
-// src: COMMUNITY 0x00e60730
+// src: XBOX_RETAIL_PDB 0x00e60730
 // pdb: hkpConvexPieceShape::convertVertexIdsToVerticesImpl | hkpConvexPieceShape.obj | retail, vtable slot, high
 // pdb params: ids, numIds, verticesOut
 // pdb locals: triangleBuffer
-void FUN_00e60730_cls::hkpConvexPieceShape_GetRTTI(const unsigned short* ids, int numIds, Vec4* verticesOut)
+void hkpConvexPieceShape_View::hkpConvexPieceShape_GetRTTI(const unsigned short* ids, int numIds, Vec4* verticesOut)
 {
     Scratch scratch;
     for (int i = numIds - 1; i >= 0; i--) {
@@ -235,7 +238,7 @@ public:
 
 // Computes the world-space AABB of the shape's vertices via kLocalToWorld, then expands it by m_fSphereRadius plus fTolerance into kOut.
 // @fnv 0x00e60800
-// src: GUESS 0x00e60800 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00e60800
 // pdb: hkpConvexPieceShape::getAabbImpl | hkpConvexPieceShape.obj | retail, vtable slot, high
 // pdb params: localToWorld, tolerance, out
 // pdb locals: tol4
@@ -260,7 +263,7 @@ extern "C" unsigned __int64 __rdtsc(void);
 #include "../../../../../../../include/hkBool.h"
 extern DWORD hkMonitorStreamTls;
 
-static inline void S_00e609c0_Timer(const char* name, int& t) {
+static inline void castRayImpl_Timer(const char* name, int& t) {
     hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(hkMonitorStreamTls);
     if (s->m_end.m_storage < s->m_capacityMinus16.m_storage) {
         hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)s->m_end.val();
@@ -272,20 +275,20 @@ static inline void S_00e609c0_Timer(const char* name, int& t) {
     }
 }
 
-struct S_00e609c0_Bool {
+struct hkpConvexPieceShape_Bool {
     char m_cBooleanValue;
-    S_00e609c0_Bool() {}
-    S_00e609c0_Bool(bool b) { m_cBooleanValue = (char)b; }
+    hkpConvexPieceShape_Bool() {}
+    hkpConvexPieceShape_Bool(bool b) { m_cBooleanValue = (char)b; }
     operator bool() const { return m_cBooleanValue != 0; }
 };
 
-struct __declspec(align(16)) S_00e609c0_ShapeBuffer {
+struct __declspec(align(16)) hkpConvexPieceShape_ShapeBuffer {
     unsigned int m_data[128];
 };
 
-struct S_00e609c0_RayInput;
+struct hkpConvexPieceShape_RayInput;
 
-struct S_00e609c0_RayOutput {
+struct hkpConvexPieceShape_RayOutput {
     int unk00;
     int unk04;
     int unk08;
@@ -301,8 +304,8 @@ struct S_00e609c0_RayOutput {
     void setKey(unsigned int key) { m_uiShapeKeys[m_uiShapeKeyIndex] = key; }
 };
 
-struct S_00e609c0_Shape {
-    virtual ~S_00e609c0_Shape();
+struct hkpConvexPieceShape_Shape {
+    virtual ~hkpConvexPieceShape_Shape();
     virtual void unk04();
     virtual void unk08();
     virtual void unk0C();
@@ -310,30 +313,30 @@ struct S_00e609c0_Shape {
     virtual void unk14();
     virtual void unk18();
     virtual void unk1C();
-    virtual S_00e609c0_Bool RayCast(const S_00e609c0_RayInput& input, S_00e609c0_RayOutput& results) const;
+    virtual hkpConvexPieceShape_Bool RayCast(const hkpConvexPieceShape_RayInput& input, hkpConvexPieceShape_RayOutput& results) const;
     int unk04_;
     int unk08_;
     int unk0C_;
 };
 
-struct S_00e609c0_ShapeContainer {
-    virtual ~S_00e609c0_ShapeContainer();
+struct hkpConvexPieceShape_ShapeContainer {
+    virtual ~hkpConvexPieceShape_ShapeContainer();
     virtual int GetNumChildShapes() const;
     virtual unsigned int GetFirstKey() const;
     virtual unsigned int GetNextShapeKey(unsigned int oldKey) const;
     virtual unsigned int GetFilterInfoForKey(unsigned int key) const;
-    virtual const S_00e609c0_Shape* GetShapeForKey(unsigned int key, S_00e609c0_ShapeBuffer& buffer) const;
+    virtual const hkpConvexPieceShape_Shape* GetShapeForKey(unsigned int key, hkpConvexPieceShape_ShapeBuffer& buffer) const;
 };
 
-struct S_00e609c0_ShapeCollection : S_00e609c0_Shape, S_00e609c0_ShapeContainer {
+struct hkpConvexPieceShape_ShapeCollection : hkpConvexPieceShape_Shape, hkpConvexPieceShape_ShapeContainer {
 };
 
-struct S_00e609c0_RayShapeCollectionFilter {
-    virtual S_00e609c0_Bool IsCollisionEnabled(const S_00e609c0_RayInput& input, const S_00e609c0_Shape& shape,
-        const S_00e609c0_ShapeContainer& container, unsigned int key) const = 0;
+struct hkpConvexPieceShape_RayShapeCollectionFilter {
+    virtual hkpConvexPieceShape_Bool IsCollisionEnabled(const hkpConvexPieceShape_RayInput& input, const hkpConvexPieceShape_Shape& shape,
+        const hkpConvexPieceShape_ShapeContainer& container, unsigned int key) const = 0;
 };
 
-struct S_00e609c0_RayInput {
+struct hkpConvexPieceShape_RayInput {
     int unk00;
     int unk04;
     int unk08;
@@ -343,42 +346,42 @@ struct S_00e609c0_RayInput {
     int unk18;
     int unk1C;
     int unk20;
-    const S_00e609c0_RayShapeCollectionFilter* m_pRayShapeCollectionFilter;
+    const hkpConvexPieceShape_RayShapeCollectionFilter* m_pRayShapeCollectionFilter;
 };
 
-struct S_00e609c0_ConvexPieceShape : S_00e609c0_Shape {
+struct hkpConvexPieceShape_ConvexPieceShape : hkpConvexPieceShape_Shape {
     int unk10;
     int unk14;
     int unk18;
     int unk1C;
-    const S_00e609c0_ShapeCollection* m_pShapeCollection;
+    const hkpConvexPieceShape_ShapeCollection* m_pShapeCollection;
     unsigned int* m_keys;
     int m_numKeys;
 
-    S_00e609c0_Bool hkpConvexPieceShape_castRayImpl(const S_00e609c0_RayInput& input, S_00e609c0_RayOutput& results) const;
+    hkpConvexPieceShape_Bool hkpConvexPieceShape_castRayImpl(const hkpConvexPieceShape_RayInput& input, hkpConvexPieceShape_RayOutput& results) const;
 };
 
 // Ray-casts each child shape whose filter allows it and, if any hit, sets results' key to the last hit index; returns whether any child was hit.
 // @fnv 0x00e609c0
-// src: HAVOK_LIB 0x00e609c0
+// src: XBOX_RETAIL_PDB 0x00e609c0
 // pdb: hkpConvexPieceShape::castRayImpl | hkpConvexPieceShape.obj | retail, upstream name already matches, high
 // pdb params: input, results
 // pdb locals: buffer, assertBuf, ostr
-S_00e609c0_Bool S_00e609c0_ConvexPieceShape::hkpConvexPieceShape_castRayImpl(const S_00e609c0_RayInput& input, S_00e609c0_RayOutput& results) const
+hkpConvexPieceShape_Bool hkpConvexPieceShape_ConvexPieceShape::hkpConvexPieceShape_castRayImpl(const hkpConvexPieceShape_RayInput& input, hkpConvexPieceShape_RayOutput& results) const
 {
     int hitIndex;
-    S_00e609c0_Timer("TtrcConvxPiece", hitIndex);
+    castRayImpl_Timer("TtrcConvxPiece", hitIndex);
     results.changeLevel(1);
     hitIndex = -1;
     for (int i = 0; i < m_numKeys; i++)
     {
         if (!input.m_pRayShapeCollectionFilter ||
             input.m_pRayShapeCollectionFilter->IsCollisionEnabled(input, *m_pShapeCollection,
-                *static_cast<const S_00e609c0_ShapeContainer*>(m_pShapeCollection), m_keys[i]))
+                *static_cast<const hkpConvexPieceShape_ShapeContainer*>(m_pShapeCollection), m_keys[i]))
         {
-            S_00e609c0_ShapeBuffer buffer;
-            const S_00e609c0_Shape* child = m_pShapeCollection->GetShapeForKey(m_keys[i], buffer);
-            S_00e609c0_Bool hit = child->RayCast(input, results);
+            hkpConvexPieceShape_ShapeBuffer buffer;
+            const hkpConvexPieceShape_Shape* child = m_pShapeCollection->GetShapeForKey(m_keys[i], buffer);
+            hkpConvexPieceShape_Bool hit = child->RayCast(input, results);
             if (hit)
             {
                 hitIndex = i;
@@ -391,15 +394,15 @@ S_00e609c0_Bool S_00e609c0_ConvexPieceShape::hkpConvexPieceShape_castRayImpl(con
         results.setKey(hitIndex);
     }
     int endTicks;
-    S_00e609c0_Timer("Et", endTicks);
+    castRayImpl_Timer("Et", endTicks);
     return hitIndex != -1;
 }
 
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 
 inline hkMonitorStream& hkMonitorStream::getInstance()
 {
-    return *(hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    return *(hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
 }
 
 // The original's timer helpers (expansions of Havok's timer macros), kept as members of a unit-local view so the
@@ -490,7 +493,7 @@ struct CdBody {
     const BodyB* m_parent;
 };
 
-struct FUN_00e60b00_cls {
+struct castRayWithCollectorImpl_Class {
     int unk00; int unk04; int unk08; int unk0c;
     int unk10; int unk14; int unk18; int unk1c;
     ShapeDerived* m_pCollisionShape;
@@ -502,10 +505,11 @@ struct FUN_00e60b00_cls {
 
 // For each key passing bodyA's filter, gets the child shape and calls its func24 with bodyA, a CdBody built from bodyB, and input, between profiler timers.
 // @fnv 0x00e60b00
+// src: XBOX_RETAIL_PDB 0x00e60b00
 // pdb: hkpConvexPieceShape::castRayWithCollectorImpl | hkpConvexPieceShape.obj | retail, vtable slot, high
 // pdb params: input, cdBody, collector
 // pdb locals: buffer, assertBuf, ostr, body
-void FUN_00e60b00_cls::ProcessCollisionShapes(const BodyA* bodyA, const BodyB* cdBody, void* collector) {
+void castRayWithCollectorImpl_Class::ProcessCollisionShapes(const BodyA* bodyA, const BodyB* cdBody, void* collector) {
     static_cast<StringCursor_hkpconvexpieceshape&>(hkMonitorStream::getInstance()).timerBegin("TtrcConvxPiece");
 
     for (int i = 0; i < this->m_uiItemCount; ++i) {
@@ -531,7 +535,7 @@ void FUN_00e60b00_cls::ProcessCollisionShapes(const BodyA* bodyA, const BodyB* c
 // sub ecx,0x14; jmp Destroy == MSVC adjustor thunk (Derived overrides a virtual both bases declare).
 struct AdjPrimaryBase
 {
-    virtual void AdjustThisAndForward_00e60c20();
+    virtual void hkpShapeContainer_ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0C;
@@ -540,15 +544,15 @@ struct AdjPrimaryBase
 
 struct AdjSecondaryBase
 {
-    virtual void AdjustThisAndForward_00e60c20();
+    virtual void hkpShapeContainer_ScalarDeletingDestructor();
 };
 
 struct AdjDerived : AdjPrimaryBase, AdjSecondaryBase
 {
     AdjDerived();
 // @fnv 0x00e60c20
-// src: GUESS 0x00e60c20 (confidence: low)
-    virtual void AdjustThisAndForward_00e60c20();
+// src: EXE 0x00e60c20
+    virtual void hkpShapeContainer_ScalarDeletingDestructor();
 };
 
 AdjDerived::AdjDerived()

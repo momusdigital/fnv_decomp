@@ -6,12 +6,12 @@
 // src/havok/animation/animation/animation/deltacompressed/hkadeltacompressedanimation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/deltacompressed/hkadeltacompressedanimation.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "havok/hkaDeltaCompressedAnimation.h"
-struct FUN_00e34b40_s
+struct hkaDeltaCompressedAnimation_getFullCacheKey_Class
 {
     unsigned int hkaDeltaCompressedAnimation_getFullCacheKey(unsigned int arg);
 };
 void __stdcall ZeroBuffer(int a, int b, unsigned int count, unsigned int* dst);
-struct FnvCpu_FUN_00e34990_CpuObject
+struct GetValue_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -26,7 +26,7 @@ struct FnvCpu_FUN_00e34990_CpuObject
     int value;
     int GetValue();
 };
-struct FUN_00e349a0_class : hkaDeltaCompressedAnimation
+struct hkaDeltaCompressedAnimation_getNumDataChunks_Class : hkaDeltaCompressedAnimation
 {
     int hkaDeltaCompressedAnimation_getNumDataChunks(unsigned int arg, int unused);
 };
@@ -54,7 +54,7 @@ struct e34b50_reader
     virtual void q10();
     virtual void read(void* dest, const void* src, int size);
 };
-struct FUN_00e34b50_s : hkaDeltaCompressedAnimation
+struct hkaDeltaCompressedAnimation_View : hkaDeltaCompressedAnimation
 {
     // base vtable has the dtor pair (slots 0,1); fill up to slot 8
     virtual void v08();
@@ -84,7 +84,7 @@ struct BlkInfo
     unsigned int b;
     unsigned char c;
 };
-struct FUN_00e34c90_s : hkaDeltaCompressedAnimation
+struct getMaxSizeOfCombinedDataChunks_Class : hkaDeltaCompressedAnimation
 {
     unsigned int GetCompressedBlockRange(unsigned int index, unsigned int count, BlkInfo* info);
     unsigned int GetMaxBlockSize();
@@ -131,15 +131,15 @@ struct StreamHolder
 {
     Stream* m_pBinaryStream;
 };
-static void releaseToCache_00e34ab0(Source* src, int a, StreamHolder* h, int count);
-void Caller_00e34ab0(Source* src, int a, StreamHolder* h, int count);
-struct S00e34c10_Block
+static void PutInCache_00e34ab0_2(Source* src, int a, StreamHolder* h, int count);
+void PutInCache_00e34ab0(Source* src, int a, StreamHolder* h, int count);
+struct hkaDeltaCompressedAnimation_Block
 {
     int unk00;
     int unk04;
     int unk08;
 };
-struct S00e34c10_Cache
+struct hkaDeltaCompressedAnimation_Cache
 {
     void* anim;
     int unk04;
@@ -153,21 +153,21 @@ struct S00e34c10_Cache
     unsigned char unk15;
     unsigned char unk16;
     unsigned char unk17;
-    S00e34c10_Block blocks[2];
+    hkaDeltaCompressedAnimation_Block blocks[2];
 };
-struct S00e34c10_Anim : hkaDeltaCompressedAnimation
+struct hkaDeltaCompressedAnimation_Anim : hkaDeltaCompressedAnimation
 {
-    void __thiscall GetCompressedBlockRange(unsigned int blockIndex, int numBlocks, S00e34c10_Block* apBlocks);
-    void __thiscall hkaDeltaCompressedAnimation_getDataChunks(unsigned int frame, int delta, S00e34c10_Cache* dataChunks, int numDataChunks);
+    void __thiscall GetCompressedBlockRange(unsigned int blockIndex, int numBlocks, hkaDeltaCompressedAnimation_Block* apBlocks);
+    void __thiscall hkaDeltaCompressedAnimation_getDataChunks(unsigned int frame, int delta, hkaDeltaCompressedAnimation_Cache* dataChunks, int numDataChunks);
 };
-// FUN_00e34d80 - hkaDeltaCompressedAnimation block decode launcher (Havok timer-wrapped)
-// Per-TU private conventions: anim arrives in eax; callee FUN_00e349c0 takes dst in eax.
+// decompressBlockToCache - hkaDeltaCompressedAnimation block decode launcher (Havok timer-wrapped)
+// Per-TU private conventions: anim arrives in eax; callee decompress takes dst in eax.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
-extern unsigned int DAT_0126835c;
-extern char DAT_010eb77c[];
-extern char DAT_010c41f8[];
+extern unsigned int g_pMonitorStream_0126835c;
+extern char str_TtdecompressBlockCacheD[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 struct DqEvt
 {
     const char* tag;
@@ -194,7 +194,7 @@ struct DqArgs
     unsigned int m_quantOff;                  // +0x1c
 };
 // src: HAVOK_LIB 0x00e349c0
-static __declspec(noinline) void _decompress_00e349c0(float* dst, DqArgs args)
+static __declspec(noinline) void decompress_00e349c0(float* dst, DqArgs args)
 {
     float* out = dst + args.m_offset;
     const float* offs = (const float*)args.m_offsetIdxOff;
@@ -209,7 +209,7 @@ static __declspec(noinline) void _decompress_00e349c0(float* dst, DqArgs args)
         out[i] = offs[i] + scale[i] * (float)((q & bitMask) * width);
     }
 }
-static void decompressBlockToCache_00e34d80(hkaDeltaCompressedAnimation* anim, unsigned int pose, float* dst, unsigned int count);
+static void decompressBlockToCache(hkaDeltaCompressedAnimation* anim, unsigned int pose, float* dst, unsigned int count);
 // dummy callers negotiating the private conventions (never byte-compared)
 extern "C" void dq_args_fill(DqArgs* out);
 extern "C" float* dq_dst2_src(void);
@@ -222,7 +222,7 @@ void dq_call2(void)
 {
     DqArgs a;
     dq_args_fill(&a);
-    _decompress_00e349c0(dq_dst2_src(), a);
+    decompress_00e349c0(dq_dst2_src(), a);
 }
 struct AnimationStatistics
 {
@@ -402,7 +402,7 @@ void __cdecl DecodeQuantizedBlock(const hkUint8*, const Quantization*, float*, i
 void __cdecl PrefixSum(float*, int);
 int __cdecl hkCalcQuantizedSize(int, const Quantization*);
 // src: HAVOK_LIB 0x00e349c0
-static void _decompress_00e349c0(float* output, DecodeParameters parameters)
+static void decompress_00e349c0(float* output, DecodeParameters parameters)
 {
     Quantization quantization;
     quantization.preserved = parameters.preserved;
@@ -429,11 +429,11 @@ void __cdecl hkaDeltaCompressedAnimation_samplePartialWithDataChunks(unsigned in
                           unsigned int maxNumFloatTracks, float* floatTracksOut, const Chunk* dataChunks, int numDataChunks);
 
 #include <xmmintrin.h>
-extern float DAT_01012068;
-extern __m128 DAT_010c71b0;
+extern float kFloat_1;
+extern __m128 g_hkQuadZero_010c71b0;
 
 // @fnv 0x00e34d30
-// src: HAVOK_SRC 0x00e34d30
+// src: XBOX_RETAIL_PDB 0x00e34d30
 // pdb: hkaDeltaCompressedAnimation::sampleIndividualTransformTracks | hkaDeltaCompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: time, tracks, numTracks, transformTracksOut
 // pdb locals: assertBuf, ostr
@@ -442,13 +442,13 @@ void __stdcall hkaDeltaCompressedAnimation_sampleIndividualTransformTracks(int t
     if (numTracks > 0)
     {
         __m128 zero = _mm_setzero_ps();
-        __m128 ones = _mm_load1_ps(&DAT_01012068);
+        __m128 ones = _mm_load1_ps(&kFloat_1);
         unsigned char* p = (unsigned char*)transformTracksOut + 0x20;
 
         do
         {
             _mm_store_ps((float*)(p - 0x20), zero);
-            _mm_store_ps((float*)(p - 0x10), DAT_010c71b0);
+            _mm_store_ps((float*)(p - 0x10), g_hkQuadZero_010c71b0);
             _mm_store_ps((float*)p, ones);
 
             p += 0x30;

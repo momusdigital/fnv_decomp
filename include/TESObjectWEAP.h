@@ -75,7 +75,7 @@ public:
     float GetField154();
     bool IsRangedWeapon();
     bool GetIsAutomaticWeapon();
-    unsigned int FUN_0051f5f0(); // 0x0051f5f0
+    unsigned int GetByteAt11D(); // 0x0051f5f0
     bool GetBurstShot();
     int GetClipRounds(bool bModValue);
     TESAmmo* GetCurrentAmmo(Actor* apWeaponHolder);
@@ -132,22 +132,22 @@ public:
     void SetImpactDataSet(BGSImpactDataSet* dataSet);
     float GetWeightForForm(bool modded);
 
-    int FUN_00446390();
+    int GetWeaponType_00446390();
     TESBoundObject* TESObjectWEAP_GetCurrentAmmo(PlayerCharacter* apWeaponHolder);
     void* TESObjectWEAP_GetCurrentAmmo(int apWeaponHolder);
-    int FUN_0051e2a0(unsigned char value);
+    int GetReloadAnim_0051e2a0(unsigned char value);
     float GetAttackSpeed(bool modded);
     float GetAmmoRegenRate(bool modded);
     float GetAmmoRegenRate(int value);
-    int FUN_00525b20(int bUseModValue, int bIgnoreAmmo, int apWeaponHolder);
+    int GetNumProjectiles(int bUseModValue, int bIgnoreAmmo, int apWeaponHolder);
     TESModel* TESCasino_GetData();
-    bool FUN_004c94d0();
+    bool GetFlag_004c94d0();
     bool IsTwoHandedWeapon();
     bool TESObjectWEAP_IsThrownWeapon();
-    bool FUN_004ad030();
+    bool GetFlag_004ad030();
     bool TESObjectWEAP_IsEmbeddedWeapon();
     void TESCreature_SetMaterialType(BGSProjectile* projectile);
-    void UpdateState_0051f4f0(SpellItem* effect);
+    void SetSpellItemAt1CC(SpellItem* effect);
     void TESObjectWEAP_SetVATSEffect(SpellItem* effect);
     void TESObjectWEAP_SetNumProjectiles(unsigned char value);
     void TESObjectWEAP_SetAttackLoop(TESSound* sound);

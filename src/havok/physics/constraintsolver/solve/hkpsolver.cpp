@@ -6,13 +6,13 @@ typedef ::__m128 LocalM128;
 // src/havok/physics/constraintsolver/solve/hkpsolver.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/solve/hkpsolver.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern unsigned char DAT_011b9434[128];
+extern unsigned char ms_aiSolverResultTempCounts[128];
 
 // @fnv 0x00d921d0
 // src: GUESS 0x00d921d0 (confidence: low)
-int __cdecl Hkpsolver_GetIndexedValue_00d921d0(const signed char* index)
+int __cdecl Hkpsolver_GetIndexedValue(const signed char* index)
 {
-    return DAT_011b9434[*index];
+    return ms_aiSolverResultTempCounts[*index];
 }
 
 typedef ::__m128 LocalM128;
@@ -27,8 +27,8 @@ extern "C" void __cdecl AddScalarFloat(LocalM128* pResult, const LocalM128* pLef
 }
 
 // @fnv 0x00d921c0
-// src: GUESS 0x00d921c0 (confidence: low)
-char* __cdecl Object_ComputeValue_00d921c0(char* dst, const char* src)
+// src: GUESS 0x00d921c0 (confidence: medium)
+char* __cdecl ReadSchemaTypeByte(char* dst, const char* src)
 {
     *dst = *src;
     return dst;
@@ -42,7 +42,7 @@ extern "C" void __cdecl SubtractScalarFloat(LocalM128* pResult, const LocalM128*
     *pResult = _mm_sub_ss(*pLeft, *pRight);
 }
 
-// FUN_00d892d0: single-ret __cdecl void function. Body is empty; the claimed
+// hkSolveUpload: single-ret __cdecl void function. Body is empty; the claimed
 // 17-byte extent is 15 int3 padding bytes plus the next function's ret.
 // @fnv 0x00d892d0
 // src: XBOX_PDB 0x00d892d0

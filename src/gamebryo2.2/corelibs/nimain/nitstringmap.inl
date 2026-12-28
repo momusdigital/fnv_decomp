@@ -3,6 +3,7 @@
 
 template <>
 // @fnv 0x00a642a0
+// src: XBOX_RETAIL_PDB 0x00a642a0
 // pdb: NiControllerManager::AddSequence | NiControllerManager.obj | retail, call graph, medium
 // pdb params: pkSequence, kName, bStoreTargets
 void NiTMapBase<NiTPointerAllocator<unsigned int>, const char*, NiShader*>::SetAt(
@@ -82,6 +83,7 @@ void NiTStringTemplateMap<NiTPointerMap<const char*, int>, int>::SetValue(NiTMap
 
 template <>
 // @fnv 0x00b7fc50
+// src: GUESS 0x00b7fc50 (confidence: high)
 NiTStringPointerMap<ShaderBufferRecord*>::~NiTStringPointerMap()
 {
     if (m_bCopy)
@@ -100,8 +102,8 @@ NiTStringPointerMap<ShaderBufferRecord*>::~NiTStringPointerMap()
 }
 
 // @fnv 0x00b7fce0
-// src: GUESS 0x00b7fce0 (confidence: low)
-bool __stdcall Object_ProcessAndTransformResult_00b7fce0(const char* left, const char* right)
+// src: EXE 0x00b7fce0
+bool __stdcall ScalarDeletingDestructor(const char* left, const char* right)
 {
     return NiStricmp(left, right) == 0;
 }

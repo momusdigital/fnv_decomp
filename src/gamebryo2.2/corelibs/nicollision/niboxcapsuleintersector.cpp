@@ -37,7 +37,7 @@ struct Struct3C
     Struct24 bounds;
 };
 
-float NiSqrDistance_Compute_00eb50f0(Struct24* b, Struct60* t, float* res, int* u1, int* u2, int* u3);
+float SqrDistSegBox(Struct24* b, Struct60* t, float* res, int* u1, int* u2, int* u3);
 
 struct TestClass
 {
@@ -52,9 +52,9 @@ struct TestClass
     float NiBoxCapsuleIntersector_Pseudodistance(const NiPoint3& kV0, const NiPoint3& kV1, float fTime);
 };
 
-// Scales both points by a3, offsets copies of unk38->data and unk3c->bounds, calls sub_eb50f0 and returns its result times unk40 minus 1.0.
+// Scales both points by a3, offsets copies of unk38->data and unk3c->bounds, calls SqrDistSegBox and returns its result times unk40 minus 1.0.
 // @fnv 0x00eb38f0
-// src: GAMEBRYO_LIB 0x00eb38f0
+// src: XBOX_RETAIL_PDB 0x00eb38f0
 // pdb: NiBoxCapsuleIntersector::Pseudodistance | NiBoxCapsuleIntersector.obj | retail, upstream name already matches, high
 // pdb params: kV0, kV1, fTime
 // pdb locals: kMSegment, fPseudodistance, fS, kMBox
@@ -71,7 +71,7 @@ float TestClass::NiBoxCapsuleIntersector_Pseudodistance(const NiPoint3& kV0, con
     boundsCopy.min += vOffset;
 
     float res;
-    return NiSqrDistance_Compute_00eb50f0(&boundsCopy, &dataCopy, &res, &unk44, &unk48, &unk4c) * unk40 - 1.0;
+    return SqrDistSegBox(&boundsCopy, &dataCopy, &res, &unk44, &unk48, &unk4c) * unk40 - 1.0;
 }
 
 struct Inner
@@ -82,7 +82,7 @@ struct Inner
     NiPoint3* Compute(const NiPoint3* p, int sx, int sy, int sz, NiPoint3 diff);
 };
 
-struct FUN_00eb3a00_cls
+struct NiBoxCapsuleIntersector
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
     float s0;
@@ -113,11 +113,11 @@ inline void Scale(NiPoint3& result, const NiPoint3& v, float s)
 
 // Sets pos from *a scaled by s0 plus in->a, b, c, and d weighted by k0, k1, and k2, then stores in->Compute's result in out.
 // @fnv 0x00eb3a00
-// src: GAMEBRYO_LIB 0x00eb3a00
+// src: XBOX_RETAIL_PDB 0x00eb3a00
 // pdb: NiBoxCapsuleIntersector::ComputeContactInformation | NiBoxCapsuleIntersector.obj | retail, upstream name already matches, high
 // pdb params: kV0, kV1
 // pdb locals: aiSign, i, kRelVel
-void FUN_00eb3a00_cls::NiBoxCapsuleIntersector_ComputeContactInformation(const NiPoint3* kV0, const NiPoint3* kV1)
+void NiBoxCapsuleIntersector::NiBoxCapsuleIntersector_ComputeContactInformation(const NiPoint3* kV0, const NiPoint3* kV1)
 {
     NiPoint3 t;
     Scale(t, *kV0, s0);

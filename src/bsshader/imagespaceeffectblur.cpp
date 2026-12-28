@@ -12,7 +12,7 @@ void ImageSpaceEffectFourTexturePass::Setup(ImageSpaceManager* manager, ImageSpa
     {
         ImageSpaceShaderParam* first = new ImageSpaceShaderParam;
         first->AllocateShaderConstants(0, 1);
-        first->SetShaderConstantVector4(0, 0.0f, DAT_011ae6c8, DAT_011ae6cc, 0.0f);
+        first->SetShaderConstantVector4(0, 0.0f, g_fFourTexturePassConstantY, g_fFourTexturePassConstantZ, 0.0f);
         ImageSpaceEffectParam* effectParam = first;
         pEffectParamList.SetAt(0, effectParam);
         SetEffectParamAt(0, 1, 1);

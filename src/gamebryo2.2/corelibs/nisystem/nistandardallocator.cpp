@@ -27,7 +27,7 @@ struct P03MM
 extern P03MM g_memoryManager;
 
 // @fnv 0x00aa3370
-// src: COMMUNITY 0x00aa3370
+// src: XBOX_DEBUG_PDB 0x00aa3370
 // pdb: NiStandardAllocator::DeallocateExternal | NiStandardAllocator.obj | debug, upstream name already matches, high
 // pdb params: pvMemory, eEventType, stSizeInBytes
 void __stdcall NiStandardAllocator_DeallocateExternal(void* pvMemory, int eEventType, unsigned int stSizeInBytes)
@@ -40,7 +40,7 @@ void __stdcall NiStandardAllocator_DeallocateExternal(void* pvMemory, int eEvent
     }
 }
 
-namespace fnv_00aa3430 {
+namespace fnv_AllocateStandardAllocator {
 extern int NiStandardAllocator_ms_pkSmallAlloc; // src: XBOX_RETAIL_PDB 0x011f622c (old: DAT_011f622c)
 
 struct P03MM
@@ -64,7 +64,7 @@ void __cdecl AllocateStandardAllocator()
         NiStandardAllocator_ms_pkSmallAlloc = 0;
     }
 }
-}  // namespace fnv_00aa3430
+}  // namespace fnv_AllocateStandardAllocator
 
 // Reads four bytes from pMemory into an unsigned int and returns it.
 // @fnv 0x00aa3090
@@ -91,7 +91,7 @@ extern SmallAlloc* NiStandardAllocator_ms_pkSmallAlloc; // src: XBOX_RETAIL_PDB 
 unsigned int __cdecl ReadUInt32(void* p);
 void __cdecl FreeAllocatorBlock(void* p);
 // @fnv 0x00aa3150
-// src: COMMUNITY 0x00aa3150
+// src: XBOX_RETAIL_PDB 0x00aa3150
 // pdb: NiStandardAllocator::Deallocate | NiStandardAllocator.obj | retail, upstream name already matches, high
 // pdb params: pvMemory, eEventType, stSizeInBytes
 void __stdcall NiStandardAllocator_Deallocate(void* pvMemory, int eEventType, unsigned int stSizeInBytes)
@@ -120,9 +120,9 @@ void __stdcall NiStandardAllocator_Deallocate(void* pvMemory, int eEventType, un
 // checker binds the call relocations to the addresses found in the original bytes.
 struct MemPool
 {
-    void* __thiscall FUN_00aa3810_x(unsigned int stNumBytes);
+    void* __thiscall Allocate_x(unsigned int stNumBytes);
 };
-void* __cdecl FUN_00aa1130_x(int count, int type);
+void* __cdecl NiExternalAlignedMalloc_x(int count, int type);
 
 // A 4-byte object that is written as a dword and read back one byte at a time.
 // The ARRAY member is what keeps the object in memory: with four named byte
@@ -137,7 +137,7 @@ union Pun
 // 0x00aa30c0: writes a 4-byte count into a buffer obtained from the memory
 // manager, when the record is a 4-byte type and the caller's flag is clear.
 // @fnv 0x00aa30c0
-// src: COMMUNITY 0x00aa30c0
+// src: XBOX_RETAIL_PDB 0x00aa30c0
 // pdb: NiStandardAllocator::Allocate | NiStandardAllocator.obj | retail, upstream name already matches, high
 // pdb params: stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcFile, iLine, pcFunction
 // pdb locals: pvMemory, bPrependSize
@@ -161,11 +161,11 @@ unsigned char* __stdcall NiStandardAllocator_Allocate(unsigned int* stSizeInByte
 
     if (eEventType != 7 && eEventType != 8 && *stSizeInBytes <= 0x100 && *stAlignment == 4)
     {
-        pBuffer = (unsigned char*)((MemPool*)NiStandardAllocator_ms_pkSmallAlloc)->FUN_00aa3810_x(*stSizeInBytes);
+        pBuffer = (unsigned char*)((MemPool*)NiStandardAllocator_ms_pkSmallAlloc)->Allocate_x(*stSizeInBytes);
     }
     else
     {
-        pBuffer = (unsigned char*)FUN_00aa1130_x(*stSizeInBytes, *stAlignment);
+        pBuffer = (unsigned char*)NiExternalAlignedMalloc_x(*stSizeInBytes, *stAlignment);
     }
 
     if (pBuffer && bWriteCount)
@@ -278,7 +278,7 @@ struct AA3460Pools
     }
 };
 
-// Deletes the AA3460Pools object at DAT_011f622c and clears the pointer.
+// Deletes the AA3460Pools object at NiStandardAllocator_ms_pkSmallAlloc and clears the pointer.
 // @fnv 0x00aa3460
 // pdb: NiStandardAllocator::Shutdown | NiStandardAllocator.obj | retail, object-file run extension, low
 void __cdecl DestroySmallAllocPools()
@@ -287,37 +287,37 @@ void __cdecl DestroySmallAllocPools()
     NiStandardAllocator_ms_pkSmallAlloc = 0;
 }
 
-struct FUN_00aa34b0_entry
+struct FindEntryContaining_entry
 {
     unsigned int m_base;
     unsigned int m_unk04;
 };
 
-struct FUN_00aa34b0_cls
+struct FindEntryContaining_Class
 {
     unsigned int m_00;
     unsigned char m_04;
     unsigned char m_unk05;
     unsigned char m_unk06;
     unsigned char m_unk07;
-    FUN_00aa34b0_entry* m_08;
+    FindEntryContaining_entry* m_08;
     unsigned int m_0c;
     unsigned int m_unk10;
     unsigned int m_unk14;
-    FUN_00aa34b0_entry* m_18;
+    FindEntryContaining_entry* m_18;
 
-    FUN_00aa34b0_entry* FindEntryContaining(unsigned int p);
+    FindEntryContaining_entry* FindEntryContaining(unsigned int p);
 };
 
 // Searches the entry array outward from m_18 for an entry whose [m_base, m_base + m_04*m_00) range contains p, returning it or null.
 // @fnv 0x00aa34b0
 // pdb: NiSmallObjectAllocator::`scalar deleting destructor' | NiStandardAllocator.obj | debug, object-file run extension, low
-FUN_00aa34b0_entry* FUN_00aa34b0_cls::FindEntryContaining(unsigned int auiAddress)
+FindEntryContaining_entry* FindEntryContaining_Class::FindEntryContaining(unsigned int auiAddress)
 {
-    FUN_00aa34b0_entry* back = m_18;
-    FUN_00aa34b0_entry* pForward = m_18 + 1;
+    FindEntryContaining_entry* back = m_18;
+    FindEntryContaining_entry* pForward = m_18 + 1;
     unsigned int uiRangeSize = (unsigned int)m_04 * m_00;
-    FUN_00aa34b0_entry* end = m_08 + m_0c;
+    FindEntryContaining_entry* end = m_08 + m_0c;
     if (pForward == end)
     {
         pForward = 0;
@@ -383,7 +383,7 @@ struct StdAllocator
 };
 
 // @fnv 0x00aa31b0
-// src: COMMUNITY 0x00aa31b0
+// src: XBOX_RETAIL_PDB 0x00aa31b0
 // pdb: NiStandardAllocator::Reallocate | NiStandardAllocator.obj | retail, upstream name already matches, high
 // pdb params: pvMemory, stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, stSizeCurrent, pcFile, iLine, pcFunction
 // pdb locals: bPrependSize, pvNewMemory, pvMemoryToCopy, stSizeToCopy
@@ -445,14 +445,14 @@ void* StdAllocator::NiStandardAllocator_Reallocate(void* pvMemory, unsigned int&
 
 struct MM
 {
-    void* FUN_00aa4150(void* pvMem, unsigned int uiSize);
+    void* Reallocate(void* pvMem, unsigned int uiSize);
 };
 extern MM _g_memoryManager;
 void* _fnv_zlib_memset(void* pvDest, int iValue, int iCount);
 
 // Allocates memory via the memory manager, applying alignment for type 0xe and zeroing the returned block.
 // @fnv 0x00aa33a0
-// src: COMMUNITY 0x00aa33a0
+// src: XBOX_RETAIL_PDB 0x00aa33a0
 // pdb: NiStandardAllocator::ReallocateExternal | NiStandardAllocator.obj | retail, upstream name already matches, high
 // pdb params: pvMemory, stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, stSizeCurrent, pcFile, iLine, pcFunction
 // pdb locals: pmem
@@ -463,7 +463,7 @@ void* __stdcall NiStandardAllocator_ReallocateExternal(void* pvMemory, unsigned 
     if (eEventType != 0xe)
     {
         unsigned int uiSize = *stSizeInBytes;
-        pNewMem = _g_memoryManager.FUN_00aa4150(pvMemory, uiSize);
+        pNewMem = _g_memoryManager.Reallocate(pvMemory, uiSize);
     }
     else
     {
@@ -472,7 +472,7 @@ void* __stdcall NiStandardAllocator_ReallocateExternal(void* pvMemory, unsigned 
         if (pvMemory)
         {
             pvMemory = (char*)pvMemory - ((unsigned char*)pvMemory)[-1];
-            pNewMem = _g_memoryManager.FUN_00aa4150(pvMemory, ucAlign + uiSize);
+            pNewMem = _g_memoryManager.Reallocate(pvMemory, ucAlign + uiSize);
             unsigned char ucOffset = ucAlign - ((ucAlign - 1) & (unsigned char)(unsigned int)pNewMem);
             pNewMem = (char*)pNewMem + ucOffset;
             ((unsigned char*)pNewMem)[-1] = ucOffset;
@@ -488,7 +488,7 @@ void* __stdcall NiStandardAllocator_ReallocateExternal(void* pvMemory, unsigned 
 #include <windows.h>
 void __cdecl FreeAlignedBlock(void*);
 void __cdecl FreeAllocatorBlock(void*);
-struct FUN_00aa3560
+struct Shutdown_Class
 {
     char _pad0[8];
     struct Entry
@@ -499,14 +499,14 @@ struct FUN_00aa3560
     unsigned int m_cnt;
     char _pad1[112];
     CRITICAL_SECTION m_cs;
-    ~FUN_00aa3560();
+    ~Shutdown_Class();
 };
 // Frees each allocated block in m_ptr, then frees the m_ptr array and deletes the critical section.
 // @fnv 0x00aa3560
 // pdb: NiFixedAllocator::~NiFixedAllocator | NiSmallObjectAllocator.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiFixedAllocator::Reserve
 // pdb locals: i
-FUN_00aa3560::~FUN_00aa3560()
+Shutdown_Class::~Shutdown_Class()
 {
     for (unsigned int i = 0; i < m_cnt; ++i)
         FreeAllocatorBlock(m_ptr[i].p);
@@ -521,7 +521,7 @@ struct MMHeap
 
 // Allocates and zeroes a block, applying the requested alignment when iType is 0xd.
 // @fnv 0x00aa3300
-// src: COMMUNITY 0x00aa3300
+// src: XBOX_RETAIL_PDB 0x00aa3300
 // pdb: NiStandardAllocator::AllocateExternal | NiStandardAllocator.obj | retail, upstream name already matches, high
 // pdb params: stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcFile, iLine, pcFunction
 // pdb locals: pmem

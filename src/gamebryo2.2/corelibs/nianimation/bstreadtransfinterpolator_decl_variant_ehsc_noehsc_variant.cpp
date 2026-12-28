@@ -59,6 +59,7 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(const NiPointer&
 extern "C" void NiKeyBasedInterpolator_CopyMembers();
 
 // @fnv 0x00a43690
+// src: XBOX_RETAIL_PDB 0x00a43690
 // pdb: BSTreadTransfInterpolator::CopyMembers | BSTreadTransfInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkDest, kCloning
 // pdb locals: ui

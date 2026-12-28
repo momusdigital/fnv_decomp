@@ -39,7 +39,7 @@ struct TailPairArray
     unsigned int m_uCapFlags;
 };
 
-struct FUN_00cb7550_cls
+struct hkpAllCdBodyPairCollector
 {
     int unk00;
     int unk04;
@@ -50,9 +50,10 @@ struct FUN_00cb7550_cls
 
 // Grows the TailPairArray if full, then appends a slot holding the tail node and value of each of the two lists.
 // @fnv 0x00cb7550
+// src: XBOX_RETAIL_PDB 0x00cb7550
 // pdb: hkpAllCdBodyPairCollector::addCdBodyPair | hkpAllCdBodyPairCollector.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB
-void FUN_00cb7550_cls::AppendTailPair(HkpallcdbodypaircollectorListNodeView* bodyA, HkpallcdbodypaircollectorListNodeView* bodyB)
+void hkpAllCdBodyPairCollector::AppendTailPair(HkpallcdbodypaircollectorListNodeView* bodyA, HkpallcdbodypaircollectorListNodeView* bodyB)
 {
     TailPairArray* list = &m_08;
     HkHolder* holder = reinterpret_cast<HkHolder*>(hkMemoryRouter_getInstance());

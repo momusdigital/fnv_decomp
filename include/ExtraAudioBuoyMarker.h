@@ -13,7 +13,7 @@ public:
     virtual ~ExtraAudioBuoyMarker();
 
     bool Compare(BSExtraData* extra) override;
-    bool Compare_00431710(BSExtraData* apCompare);
+    bool ExtraAudioBuoyMarker_Compare(BSExtraData* apCompare);
 
     union
     {

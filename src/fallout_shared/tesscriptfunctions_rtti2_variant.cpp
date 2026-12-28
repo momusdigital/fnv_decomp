@@ -554,19 +554,19 @@ struct FNVWipController_SV
     virtual void vf_7a8();
     virtual void v7ac(int);
 };
-struct Actor_5c98e0_Shell
+struct BSFile_Actor_Shell
 {
     FNVActorContext* BSFile_GetDevice();
-    FNVWipController_SV* FUN_008d8520();
+    FNVWipController_SV* BSShaderNoLightingProperty_GetBaseTexture();
     void ClearLookAtTarget();
 };
 
 extern "C" void* __cdecl FNV_DynamicCast(void*, long, const void*, const void*, int);
-extern char DAT_011841cc;
-extern char DAT_011846d4;
+extern char _FNV_RTTI_TESObjectREFR;
+extern char RTTI_Actor;
 
 // @fnv 0x005c98e0
-// src: EXE 0x005c98e0
+// src: XBOX_DEBUG_PDB 0x005c98e0
 // pdb: Script::StopLookFunction | TESScriptFunctions.obj | debug, object-file gap fill, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 // pdb locals: pActor
@@ -576,16 +576,16 @@ bool __cdecl Cmd_StopLook_Execute(const ScriptParameter* apParameters, const cha
 {
     if (apRefObject)
     {
-        Actor_5c98e0_Shell* actor =
-            static_cast<Actor_5c98e0_Shell*>(FNV_DynamicCast(apRefObject, 0, &DAT_011841cc, &DAT_011846d4, 0));
+        BSFile_Actor_Shell* actor =
+            static_cast<BSFile_Actor_Shell*>(FNV_DynamicCast(apRefObject, 0, &_FNV_RTTI_TESObjectREFR, &RTTI_Actor, 0));
         if (actor)
         {
             actor->BSFile_GetDevice()->ExtraDataList_SetHeadTrackTargetExtra(0);
-            if (actor->FUN_008d8520())
+            if (actor->BSShaderNoLightingProperty_GetBaseTexture())
             {
-                actor->FUN_008d8520()->v648(1);
+                actor->BSShaderNoLightingProperty_GetBaseTexture()->v648(1);
                 actor->ClearLookAtTarget();
-                actor->FUN_008d8520()->v7ac(0);
+                actor->BSShaderNoLightingProperty_GetBaseTexture()->v7ac(0);
             }
         }
     }

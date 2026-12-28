@@ -59,7 +59,7 @@ void NiScreenLODData::UpdateScreenBound(NiBound& bound)
     bound.TransformPoint(reinterpret_cast<const NiTransform&>(inverse));
 }
 
-struct FUN_00a95cb0_shell : public NiScreenLODData
+struct NiScreenLODData_GetRTTI_Class : public NiScreenLODData
 {
     void* NiScreenLODData_GetRTTI();
 };
@@ -68,18 +68,18 @@ extern "C" void* NiScreenLODData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5ee8 (ol
 
 // @fnv 0x00a95cb0
 // src: COMMUNITY 0x00a95cb0
-void* FUN_00a95cb0_shell::NiScreenLODData_GetRTTI()
+void* NiScreenLODData_GetRTTI_Class::NiScreenLODData_GetRTTI()
 {
     return &NiScreenLODData_ms_RTTI;
 }
 
-struct FUN_00a95c80_shell : public NiScreenLODData
+struct ClampToLODCount_Class : public NiScreenLODData
 {
     int ClampToLODCount(int v);
 };
 
 // @fnv 0x00a95c80
-int FUN_00a95c80_shell::ClampToLODCount(int aiIndex)
+int ClampToLODCount_Class::ClampToLODCount(int aiIndex)
 {
     if (aiIndex < 0)
         return 0;
@@ -87,12 +87,12 @@ int FUN_00a95c80_shell::ClampToLODCount(int aiIndex)
     return aiIndex < n ? aiIndex : n;
 }
 
-extern int DAT_010a051c;
+extern int NiScreenLODData_vtable;
 void _NiFreeAlias(void*);
 void _delete(void*, unsigned int);
 struct Holder
 {
-    void FUN_00aa09c0();
+    void DestroyEmptyRefObject();
 };
 struct Fake
 {
@@ -101,20 +101,20 @@ struct Fake
     float* prop;
     void* Destroy(unsigned int);
 };
-// Sets the vtable, frees prop, calls FUN_00aa09c0, and if f has bit 0 set deletes this with size 0x30, returning this.
+// Sets the vtable, frees prop, calls DestroyEmptyRefObject, and if f has bit 0 set deletes this with size 0x30, returning this.
 // @fnv 0x00a95d20
 // pdb: NiScreenLODData::`scalar deleting destructor' | NiScreenLODData.obj | retail, object-file gap fill, low
 void* Fake::Destroy(unsigned int auiFlags)
 {
-    vtable = (void*)&DAT_010a051c;
+    vtable = (void*)&NiScreenLODData_vtable;
     _NiFreeAlias(prop);
-    ((Holder*)this)->FUN_00aa09c0();
+    ((Holder*)this)->DestroyEmptyRefObject();
     if (auiFlags & 1)
         _delete(this, 0x30);
     return this;
 }
 
-namespace fnv_00a961a0 {
+namespace fnv_UpdateWorldBound {
 // The LOD node argument is read only for its world transform (NiAVObject::m_kWorld at 0x68): this unit's
 // ScreenObject view of a scene object.
 struct Helper
@@ -136,13 +136,13 @@ void Holder::UpdateWorldBound(ScreenObject* pkLOD)
     else
         m_kWorldBound.Update(m_kBound, reinterpret_cast<const NiTransform&>(pkLOD->world));
 }
-}  // namespace fnv_00a961a0
+}  // namespace fnv_UpdateWorldBound
 
 void* _NiMalloc(unsigned int);
 void _NiFree(void*);
 void* _memmove(void*, const void*, unsigned int);
 
-struct FUN_00a95d60_shell : public NiScreenLODData
+struct SetProportionCount_Class : public NiScreenLODData
 {
     void SetProportionCount(unsigned int count);
 };
@@ -152,7 +152,7 @@ struct FUN_00a95d60_shell : public NiScreenLODData
 // pdb: NiScreenLODData::SetNumProportions | NiScreenLODData.obj | retail, call graph, low
 // pdb params: uiNumProportions
 // pdb locals: pfNewProportions, uiDestSize
-void FUN_00a95d60_shell::SetProportionCount(unsigned int count)
+void SetProportionCount_Class::SetProportionCount(unsigned int count)
 {
     if (count != *(unsigned int*)((char*)this + 0x28))
     {
@@ -181,7 +181,7 @@ struct A51BF0Base
     static void* __cdecl operator new(unsigned int size);
 };
 
-struct FUN_00a95cc0_shell
+struct InitializeScreenLODData_Class
 {
     void* InitializeScreenLODData();
 };
@@ -190,7 +190,7 @@ struct FUN_00a95cc0_shell
 void* AllocateAndConstruct()
 {
     void* p = A51BF0Base::operator new(0x30);
-    return p ? reinterpret_cast<FUN_00a95cc0_shell*>(p)->InitializeScreenLODData() : 0;
+    return p ? reinterpret_cast<InitializeScreenLODData_Class*>(p)->InitializeScreenLODData() : 0;
 }
 
 struct ScreenObj_cls
@@ -215,7 +215,7 @@ struct ScreenSrc_cls
     void Prepare();
 };
 
-extern int DAT_011f4288;
+extern int g_defaultBound;
 
 struct LodPart_cls
 {
@@ -239,7 +239,7 @@ void LodPart_cls::MergeBoundsFromSource(ScreenSrc_cls* apSource)
             NiBound* b = o->m_20;
             if (b == 0)
             {
-                b = (NiBound*)&DAT_011f4288;
+                b = (NiBound*)&g_defaultBound;
             }
             m_18.Merge(b);
         }
@@ -469,7 +469,7 @@ class A960A0Data : public A960A0Object
 // SaveBinary
 // Saves the base object, both bounding spheres, the index count and each index to the stream.
 // @fnv 0x00a960a0
-// src: XBOX_PDB 0x00a960a0
+// src: XBOX_RETAIL_PDB 0x00a960a0
 // pdb: NiScreenLODData::SaveBinary | NiScreenLODData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: i
@@ -484,7 +484,7 @@ void A960A0Data::NiScreenLODData_SaveBinary(A960A0Stream& kStream)
 }
 
 
-struct FUN_00a96130_cls
+struct Equals_Class
 {
     int unk00;
     int unk04;
@@ -493,11 +493,11 @@ struct FUN_00a96130_cls
     unsigned int m_uiItemCount;
     float* m_iSlotIds;
 
-    bool Equals(FUN_00a96130_cls* other);
+    bool Equals(Equals_Class* other);
 };
 
 // @fnv 0x00a96130
-bool FUN_00a96130_cls::Equals(FUN_00a96130_cls* other)
+bool Equals_Class::Equals(Equals_Class* other)
 {
     if (m_08.IsDifferent(other->m_08))
     {
@@ -521,13 +521,13 @@ bool FUN_00a96130_cls::Equals(FUN_00a96130_cls* other)
     return true;
 }
 
-namespace fnv_00a95cc0 {
-extern int DAT_010a051c;
-extern int DAT_011f426c;
-extern int DAT_011f4270;
-extern int DAT_011f4274;
+namespace fnv_InitializeScreenLODData {
+extern int NiScreenLODData_vtable;
+extern int ZERO_011f426c;
+extern int g_fZeroVectorY;
+extern int g_fZeroVectorZ;
 
-struct S_00a95cc0_Foo
+struct InitializeScreenLODData_Foo
 {
     void* unk00;
     int unk04;
@@ -543,42 +543,42 @@ struct S_00a95cc0_Foo
     volatile int unk2c;
 };
 
-struct S_00aa09a0_Foo
+struct NiLODData_Foo
 {
-    void FUN_00aa09a0();
+    void NiLODData_Construct();
 };
 
-struct FUN_00a95cc0_shell : public NiScreenLODData
+struct InitializeScreenLODData_Class : public NiScreenLODData
 {
-    FUN_00a95cc0_shell* InitializeScreenLODData();
+    InitializeScreenLODData_Class* InitializeScreenLODData();
 };
 
 // @fnv 0x00a95cc0
 // pdb: NiScreenLODData::NiScreenLODData | NiScreenLODData.obj | retail, call graph, low
-FUN_00a95cc0_shell* FUN_00a95cc0_shell::InitializeScreenLODData()
+InitializeScreenLODData_Class* InitializeScreenLODData_Class::InitializeScreenLODData()
 {
-    S_00a95cc0_Foo* p = reinterpret_cast<S_00a95cc0_Foo*>(this);
-    S_00aa09a0_Foo* q = reinterpret_cast<S_00aa09a0_Foo*>(this);
+    InitializeScreenLODData_Foo* p = reinterpret_cast<InitializeScreenLODData_Foo*>(this);
+    NiLODData_Foo* q = reinterpret_cast<NiLODData_Foo*>(this);
 
-    q->FUN_00aa09a0();
+    q->NiLODData_Construct();
 
-    p->unk00 = reinterpret_cast<void*>(&DAT_010a051c);
-    p->unk08 = DAT_011f426c;
-    p->unk0c = DAT_011f4270;
-    p->unk10 = DAT_011f4274;
+    p->unk00 = reinterpret_cast<void*>(&NiScreenLODData_vtable);
+    p->unk08 = ZERO_011f426c;
+    p->unk0c = g_fZeroVectorY;
+    p->unk10 = g_fZeroVectorZ;
     p->unk14 = 0.0f;
-    p->unk18 = DAT_011f426c;
-    p->unk1c = DAT_011f4270;
-    p->unk20 = DAT_011f4274;
+    p->unk18 = ZERO_011f426c;
+    p->unk1c = g_fZeroVectorY;
+    p->unk20 = g_fZeroVectorZ;
     p->unk24 = 0.0f;
     p->unk28 = 0;
     p->unk2c = 0;
 
     return this;
 }
-}  // namespace fnv_00a95cc0
+}  // namespace fnv_InitializeScreenLODData
 
-struct FUN_00a96030_cls
+struct CloneWithBounds_Class
 {
     int unk00;
     int unk04;
@@ -592,7 +592,7 @@ struct FUN_00a96030_cls
     void* CloneWithBounds(unsigned int unused);
 };
 
-void* FUN_00ec44d0(void* dst, const void* src, unsigned int size);
+void* _memmove_00ec44d0(void* dst, const void* src, unsigned int size);
 void* InitializeScreenLODData();
 void SetProportionCount(unsigned int count);
 
@@ -600,14 +600,14 @@ void SetProportionCount(unsigned int count);
 // @fnv 0x00a96030
 // pdb: NiScreenLODData::Duplicate | NiScreenLODData.obj | retail, object-file run extension, low
 // pdb locals: pkData, uiDestSize
-void* FUN_00a96030_cls::CloneWithBounds(unsigned int unused)
+void* CloneWithBounds_Class::CloneWithBounds(unsigned int unused)
 {
-    FUN_00a96030_cls* result;
+    CloneWithBounds_Class* result;
     float radius;
     void* pMemory = A51BF0Base::operator new(0x30);
     if (pMemory != 0)
     {
-        result = (FUN_00a96030_cls*)((FUN_00a95cc0_shell*)pMemory)->InitializeScreenLODData();
+        result = (CloneWithBounds_Class*)((InitializeScreenLODData_Class*)pMemory)->InitializeScreenLODData();
     }
     else
     {
@@ -617,32 +617,32 @@ void* FUN_00a96030_cls::CloneWithBounds(unsigned int unused)
     *pRadius = m_08.m_fRadius;
     result->m_08.m_kCenter = m_08.m_kCenter;
     result->m_08.m_fRadius = radius;
-    ((FUN_00a95d60_shell*)result)->SetProportionCount(m_28);
-    FUN_00ec44d0(result->m_2c, m_2c, m_28 * 4);
+    ((SetProportionCount_Class*)result)->SetProportionCount(m_28);
+    _memmove_00ec44d0(result->m_2c, m_2c, m_28 * 4);
     return result;
 }
 
-struct S_00a58160_Stream
+struct NiBSplineInterpolator_Stream
 {
 };
-struct S_00a58160_Foo
+struct NiBSplineInterpolator_Foo
 {
-    void NiInterpolator_LinkObject(S_00a58160_Stream&);
+    void NiInterpolator_LinkObject(NiBSplineInterpolator_Stream&);
 };
-struct FUN_00a95ca0_shell : public S_00a58160_Foo
+struct NiKeyBasedInterpolator : public NiBSplineInterpolator_Foo
 {
-    void NiKeyBasedInterpolator_LinkObject(S_00a58160_Stream& kStream);
+    void NiKeyBasedInterpolator_LinkObject(NiBSplineInterpolator_Stream& kStream);
 };
 // @fnv 0x00a95ca0
-// src: COMMUNITY 0x00a95ca0
+// src: XBOX_DEBUG_PDB 0x00a95ca0
 // pdb: NiKeyBasedInterpolator::LinkObject | NiKeyBasedInterpolator.obj | debug, upstream name already matches, high
 // pdb params: kStream
-void FUN_00a95ca0_shell::NiKeyBasedInterpolator_LinkObject(S_00a58160_Stream& kStream)
+void NiKeyBasedInterpolator::NiKeyBasedInterpolator_LinkObject(NiBSplineInterpolator_Stream& kStream)
 {
     NiInterpolator_LinkObject(kStream);
 }
 
-struct FUN_00a95f40_cls
+struct Clone_Class
 {
     char unk00[8];
     unsigned int m_08;
@@ -657,13 +657,13 @@ struct FUN_00a95f40_cls
 
 // Allocates a 0x30-byte copy, copies m_08..m_14, calls SetProportionCount with m_28, then memmoves m_28*4 bytes from m_2c into the copy and returns it.
 // @fnv 0x00a95f40
-void* FUN_00a95f40_cls::Clone()
+void* Clone_Class::Clone()
 {
-    FUN_00a95f40_cls* dst;
+    Clone_Class* dst;
     void* raw = A51BF0Base::operator new(0x30);
     if (raw != 0)
     {
-        dst = (FUN_00a95f40_cls*)reinterpret_cast<FUN_00a95cc0_shell*>(raw)->InitializeScreenLODData();
+        dst = (Clone_Class*)reinterpret_cast<InitializeScreenLODData_Class*>(raw)->InitializeScreenLODData();
     }
     else
     {
@@ -674,7 +674,7 @@ void* FUN_00a95f40_cls::Clone()
     dst->m_0c = m_0c;
     dst->m_10 = m_10;
     dst->m_14 = fValue;
-    reinterpret_cast<FUN_00a95d60_shell*>(dst)->SetProportionCount(m_28);
+    reinterpret_cast<SetProportionCount_Class*>(dst)->SetProportionCount(m_28);
     _memmove(dst->m_2c, m_2c, m_28 * 4);
     return dst;
 }
@@ -835,7 +835,7 @@ template <class T> inline void ReadValue(A960A0BinaryStream& in, T* value)
     unsigned int size = sizeof(T);
     in.m_uiStreamFlags += in.m_pfnRead(&in, value, size, &size, 1);
 }
-struct FUN_00a961d0_cls
+struct BSTextureSet
 {
     int unk00;
     int unk04;
@@ -852,7 +852,7 @@ struct FUN_00a961d0_cls
 // pdb note: debug build links it to NiScreenLODData::IsEqual
 // pdb params: kStream
 // pdb locals: uiProportions, i
-void FUN_00a961d0_cls::LoadFromStream(StreamOwner* owner)
+void BSTextureSet::LoadFromStream(StreamOwner* owner)
 {
     BSTextureSet_LoadBinary(owner);
     m_08.LoadBinary(reinterpret_cast<NiStream*>(owner));
@@ -874,8 +874,8 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int uiSize);
-    void FUN_0096ae90(unsigned int uiIndex, char* const& element);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int uiSize);
+    void SetAt_0096ae90(unsigned int uiIndex, char* const& element);
     void SetAt(unsigned int uiIndex, char* const& element)
     {
         if (uiIndex >= m_usSize)
@@ -902,7 +902,7 @@ struct StrArray
     unsigned int SetAtGrow(unsigned int uiIndex, char* element)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + m_usGrowBy);
         SetAt(uiIndex, element);
         return uiIndex;
     }
@@ -914,14 +914,14 @@ struct StrArray
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + m_usGrowBy);
+        SetAt_0096ae90(uiIndex, element);
         return uiIndex;
     }
 };
 char* NiViewerStrings_NiGetViewerString_Title(const char* p);
-void* _NiMalloc_00aa1070(unsigned int size);
-int FUN_00a305b0(char* buf, unsigned int size, const char* fmt, ...);
+void* NiMalloc_00aa1070(unsigned int size);
+int NiSprintf_00a305b0(char* buf, unsigned int size, const char* fmt, ...);
 struct Obj96270
 {
     int unk00;
@@ -934,19 +934,19 @@ struct Obj96270
 };
 // Adds the global string, Bound and World Bound strings, and one formatted proportion string per m_28 entry into pkStrings.
 // @fnv 0x00a96270
-// src: XBOX_PDB 0x00a96270
+// src: XBOX_RETAIL_PDB 0x00a96270
 // pdb: NiScreenLODData::GetViewerStrings | NiScreenLODData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: i, pcString
 void Obj96270::NiScreenLODData_GetViewerStrings(StrArray* pkStrings)
 {
     pkStrings->AddCall(NiViewerStrings_NiGetViewerString_Title(*(const char**)&NiScreenLODData_ms_RTTI));
-    pkStrings->AddCall(m_08.GetViewerString_00a7fb20("Bound"));
-    pkStrings->AddCall(m_18.GetViewerString_00a7fb20("World Bound"));
+    pkStrings->AddCall(m_08.GetViewerString("Bound"));
+    pkStrings->AddCall(m_18.GetViewerString("World Bound"));
     for (unsigned int i = 0; i < m_28; i++)
     {
-        char* pBuffer = (char*)_NiMalloc_00aa1070(0x80);
-        FUN_00a305b0(pBuffer, 0x80, "Proportion[%d] = %g", i, m_2c[i]);
+        char* pBuffer = (char*)NiMalloc_00aa1070(0x80);
+        NiSprintf_00a305b0(pBuffer, 0x80, "Proportion[%d] = %g", i, m_2c[i]);
         pkStrings->Add(pBuffer);
     }
 }
@@ -1035,7 +1035,7 @@ struct WorkerScreen
 };
 // Computes a camera-scaled extent from the radius and returns the first threshold value less than or equal to it.
 // @fnv 0x00a95de0
-// src: XBOX_PDB 0x00a95de0
+// src: XBOX_DEBUG_PDB 0x00a95de0
 // pdb: NiScreenLODData::GetLODLevel | NiScreenLODData.obj | debug, upstream name already matches, high
 // pdb params: pkCamera, pkLOD
 // pdb locals: fBoundViewDist, fInvMinScreenDimmension, fProportion, fRatio, kFrustum, uiIndex

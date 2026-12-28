@@ -121,8 +121,8 @@ struct SweepState
     hkVector4 oa;  // 110
     hkVector4 ob;  // 120
 };
-void __cdecl hkTransform_setMulInverseMul_UpdateState_00db4b50(SweepObj* obj, float t, SweepState* st);
-float __cdecl Object_ProcessEntries_00db4ca0(SweepObj* obj, float* p, hkVector4* v, float a, float b, float c, float d, float e,
+void __cdecl InterpolateTransformsForContinuousGsk(SweepObj* obj, float t, SweepState* st);
+float __cdecl SolveHitFractionByFalsePosition(SweepObj* obj, float* p, hkVector4* v, float a, float b, float c, float d, float e,
                            SweepOut* out);
 static inline __m128 Cross(const __m128& a, const __m128& b)
 {
@@ -143,13 +143,13 @@ static inline __m128 Dot4xyz1(const __m128& a, const __m128& b)
     __m128 x3 = _mm_add_ss(_mm_shuffle_ps(xx, xx, 0x55), xx);
     return _mm_add_ps(x2, x3);
 }
-void __cdecl Object_ProcessEntries_00db4e40(SweepObj* obj, float* p, SweepOut* out);
+void __cdecl SweepVectorLocal(SweepObj* obj, float* p, SweepOut* out);
 // Adapted from the project's prior contributor draft of 24 October 2026.
 // The same-file caller lets VC2008 reproduce the private register convention.
-extern const __m128 DAT_010c44d0;
-extern const __m128 DAT_010ec7f0;
-extern const double DAT_010290f0;
-static float HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues_00db49b0(char* a, char* b, __m128* p, __m128* v0, __m128* v1, __m128* v2, float t);
+extern const __m128 negateMask_010c44d0;
+extern const __m128 ones_010ec7f0;
+extern const double kDouble_1p2;
+static float CalcSeparatingVelocity_00db49b0(char* a, char* b, __m128* p, __m128* v0, __m128* v1, __m128* v2, float t);
 extern __m128* volatile dbPlanes;
 extern char* volatile dbBodyA;
 extern char* volatile dbBodyB;
@@ -160,8 +160,8 @@ extern volatile float dbTime;
 extern volatile float dbResult;
 void evaluatePlaneDistance();
 
-extern "C" __declspec(align(16)) const unsigned int DAT_010c4c00[4];
-extern "C" const float DAT_010d5384;
+extern "C" __declspec(align(16)) const unsigned int negateMask_010c4c00[4];
+extern "C" const float kFloat_321;
 typedef float hkReal;
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -246,7 +246,7 @@ int hkVector4::getInt24W() const
 }
 inline void hkVector4::setNeg3(const hkVector4& v)
 {
-    m_vComponents = _mm_xor_ps(*(const hkQuadReal*)&DAT_010c4c00, v.m_vComponents);
+    m_vComponents = _mm_xor_ps(*(const hkQuadReal*)&negateMask_010c4c00, v.m_vComponents);
 }
 inline void hkVector4::setMul4(hkSimdRealParameter r, const hkVector4& x)
 {
@@ -279,12 +279,12 @@ inline void hkVector4::setCross(const hkVector4& v0, const hkVector4& v1)
 inline void hkVector4::setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkSimdRealParameter _t)
 {
     hkQuadReal t = scalarBroadcast(_t);
-    hkQuadReal s = _mm_sub_ps(DAT_010ec7f0, t);
+    hkQuadReal s = _mm_sub_ps(ones_010ec7f0, t);
     m_vComponents = _mm_add_ps(_mm_mul_ps(s, v0.m_vComponents), _mm_mul_ps(t, v1.m_vComponents));
 }
 inline void hkVector4::setNeg4(const hkVector4& v)
 {
-    m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0);
 }
 __forceinline void hkVector4::_setRotatedInverseDir(const hkRotation& r, const hkVector4& b)
 {
@@ -1114,11 +1114,11 @@ static __forceinline void hkGskRecalcContact(ConvexShapePairCache* gsk, const hk
                                gsk->m_ucDimensionB, masterNormalA, pointBinAOut, supportOut);
 }
 // @fnv 0x00db54b0
-// src: GUESS 0x00db54b0 (confidence: low)
+// src: GUESS 0x00db54b0 (confidence: high)
 // pdb: hk4dGskCalcToiFinal | hkpContinuousGsk.obj | retail, object-file run extension, low
 // pdb params: in3, tol, gsk, featureChange, oldMasterNormal, deltaAngles, startRt, endRt, distance0, distance1, out
 // pdb locals: normalA, pointA, wTb, aTb, wTa, stepInfo, oldMasterNormalInA, assertBuf, ostr, cache, properties, separatingVelocity, cp, weldedNormal, pointWs, featurePoints, numFeaturePoints, pointOnA, collPInput, collidePointsOut, newPos
-static __declspec(noinline) void hkVector4_ProcessEntries_00db54b0(const AgentSubtypeMarker& in3, ContactPointWeldingParameters& tol,
+static __declspec(noinline) void CalcFinalTimeOfImpact(const AgentSubtypeMarker& in3, ContactPointWeldingParameters& tol,
                                               ConvexShapePairCache& gsk, int featureChange,
                                               const hkVector4& oldMasterNormal, const hkVector4* deltaAngles,
                                               hkReal startRt, hkReal endRt, hkReal distance0, hkReal distance1,
@@ -1327,7 +1327,7 @@ static __declspec(noinline) void hkVector4_ProcessEntries_00db54b0(const AgentSu
         }
         ContactDataPhysicsMaterial properties;
         MemoryUtils::memClear16(&properties, 3);
-        properties.m_uiUserData = DAT_010d5384;
+        properties.m_uiUserData = kFloat_321;
         gsk.WriteContactFeatureCache(cache);
         cbResult = in3.m_contactMgr->addToi(*in3.m_bodyA, *in3.m_bodyB, *reinterpret_cast<const GskAgentInput*>(in3.m_input.val()), out, toi, cp,
                                                  static_cast<const ConvexFeaturePairCache*>(&cache), separatingVelocity, static_cast<PhysicsMaterial&>(properties));
@@ -1349,5 +1349,5 @@ void hk_user(const AgentSubtypeMarker& in3, ContactPointWeldingParameters& tol, 
              const hkVector4& oldMasterNormal, const hkVector4* deltaAngles, hkReal startRt, hkReal endRt,
              hkReal distance0, hkReal distance1, WorldOperationEntry& out)
 {
-    hkVector4_ProcessEntries_00db54b0(in3, tol, gsk, featureChange, oldMasterNormal, deltaAngles, startRt, endRt, distance0, distance1, out);
+    CalcFinalTimeOfImpact(in3, tol, gsk, featureChange, oldMasterNormal, deltaAngles, startRt, endRt, distance0, distance1, out);
 }

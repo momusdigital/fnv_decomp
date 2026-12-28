@@ -39,11 +39,11 @@ public:
     void ExtraWeaponModFlags_SetWeaponModFlags(unsigned char chance);
     bool GetCalcAllBelow();
     bool GetAllBelow();
-    bool FUN_004877e0();
+    bool GetAllBelow_004877e0();
     void SetCalcAllBelow(bool value);
     void SetMultCalc(bool value);
     bool GetUseAll();
-    bool FUN_004878a0();
+    bool GetUseAll_004878a0();
     void SetUseAll(bool value);
     TESGlobal* GetChanceGlobal();
     void SetChanceGlobal(TESGlobal* global);

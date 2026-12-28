@@ -24,7 +24,7 @@ struct CtlrStandin
     CtlrStandin* NiPSysModifierCtlr_NiPSysModifierCtlr();
 };
 // @fnv 0x00c31260
-// src: EXE 0x00c31260
+// src: XBOX_RETAIL_PDB 0x00c31260
 // pdb: NiPSysModifierCtlr::NiPSysModifierCtlr | NiPSysModifierCtlr.obj | retail, upstream name already matches, medium
 // pdb note: debug build links it to NiPSysEmitterCtlr::NiPSysEmitterCtlr
 // pdb params: kModifierName
@@ -37,9 +37,9 @@ CtlrStandin* CtlrStandin::NiPSysModifierCtlr_NiPSysModifierCtlr()
     return this;
 }
 
-extern unsigned int DAT_011f404c;
+extern unsigned int g_kBoolInterpolatorRTTI;
 // @fnv 0x00c32c70
-// src: XBOX_PDB 0x00c32c70
+// src: XBOX_RETAIL_PDB 0x00c32c70
 // pdb: NiPSysModifierBoolCtlr::SynchronizePoseInterpolator | NiPSysModifierBoolCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkInterp, usIndex
 // pdb locals: bValue, pkBoolInterp
@@ -50,15 +50,15 @@ void __fastcall NiPSysModifierBoolCtlr_SynchronizePoseInterpolator(NiPSysModifie
     if (pkInterp == 0)
         pkBoolInterp = 0;
     else
-        pkBoolInterp = (NiBoolInterpolator*)pkInterp->DynamicCast(&DAT_011f404c);
+        pkBoolInterp = (NiBoolInterpolator*)pkInterp->DynamicCast(&g_kBoolInterpolatorRTTI);
     controller->vf60(&bValue);
     pkBoolInterp->SetPoseValue(bValue);
 }
 
-namespace fnv_00c32d30 {
-char* __cdecl _FUN_00a7d330(char const*);
-extern char const* const g_012026d0_arg1;
-}  // namespace fnv_00c32d30
+namespace fnv_AppendModifierInfo {
+char* __cdecl NiGetViewerString_00a7d330(char const*);
+extern char const* const NiPSysModifierActiveCtlr_ms_RTTI_arg1;
+}  // namespace fnv_AppendModifierInfo
 
 // The base viewer-string routine is not declared in the shared base header.
 void __fastcall AppendBaseModifierInfo(NiPSysModifierCtlr*, void*, StrArr*);
@@ -71,7 +71,7 @@ void NiPSysModifierBoolCtlr::AppendModifierInfo(StrArr* pkStrings)
 {
     typedef void (__thiscall *AppendBaseInfo)(NiPSysModifierCtlr*, StrArr*);
     reinterpret_cast<AppendBaseInfo>(&AppendBaseModifierInfo)(this, pkStrings);
-    char* tmp = fnv_00c32d30::_FUN_00a7d330(fnv_00c32d30::g_012026d0_arg1);
+    char* tmp = fnv_AppendModifierInfo::NiGetViewerString_00a7d330(fnv_AppendModifierInfo::NiPSysModifierActiveCtlr_ms_RTTI_arg1);
     unsigned int size = pkStrings->m_usSize;
     unsigned int maxs = pkStrings->m_usMaxSize;
     if (size >= maxs)
@@ -141,7 +141,7 @@ class C32CB0Interpolator
 };
 
 // @fnv 0x00c32cb0
-// src: XBOX_PDB 0x00c32cb0
+// src: XBOX_RETAIL_PDB 0x00c32cb0
 // pdb: NiPSysModifierBoolCtlr::Update | NiPSysModifierBoolCtlr.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
 // pdb locals: bValue

@@ -120,6 +120,7 @@ hkpSimpleMeshShape::hkpSimpleMeshShape()
 {}
 
 // @fnv 0x00e3c240
+// src: XBOX_DEBUG_PDB 0x00e3c240
 // pdb: hkpSimpleMeshShape::setWeldingInfo | hkpSimpleMeshShape.obj | debug, vtable slot, medium
 // pdb params: key, weldingInfo
 // pdb locals: assertBuf, ostr
@@ -136,6 +137,7 @@ void hkpSimpleMeshShape::setWeldingType(unsigned char type)
 
 // Placement-constructs a triangle shape from the vertex indices in m_uiTriangleCount[uiKey] and returns it as a hkpShape pointer.
 // @fnv 0x00e3c430
+// src: XBOX_RETAIL_PDB 0x00e3c430
 // pdb: hkpSimpleMeshShape::getChildShape | hkpSimpleMeshShape.obj | retail, vtable slot, high
 // pdb params: key, buffer
 // pdb locals: assertBuf, ostr
@@ -149,25 +151,26 @@ const hkpShape* hkpSimpleMeshShape::GetShapeForKey(hkpShapeKey key, hkpShapeBuff
     return pkTriangle;
 }
 
-extern float DAT_011b2e90;
+extern float g_fDegenerateTriangleTolerance;
 hkBool __cdecl IsDegenerateTriangle(const hkVector4&, const hkVector4&, const hkVector4&, float);
 // These arrays are at +8/+20 from the container this pointer, unlike hkGeometry at +0/+12.
 // Returns the index of the first triangle in m_uiTriangleCount that is not degenerate, or -1 if all are degenerate.
 // @fnv 0x00e3c340
+// src: XBOX_RETAIL_PDB 0x00e3c340
 // pdb: hkpSimpleMeshShape::getFirstKey | hkpSimpleMeshShape.obj | retail, vtable slot, high
 hkpShapeKey hkpSimpleMeshShape::GetFirstKey() const
 {
     for (int i = 0; i < m_triangles.GetLogicalSize(); i++)
     {
         if (!IsDegenerateTriangle(m_vertices[m_triangles[i].m_a], m_vertices[m_triangles[i].m_b],
-                                  m_vertices[m_triangles[i].m_c], DAT_011b2e90))
+                                  m_vertices[m_triangles[i].m_c], g_fDegenerateTriangleTolerance))
             return i;
     }
     return -1;
 }
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(const void* p, int size);
-extern char DAT_01269198;
+extern char hkpShapeCollectionClass;
 
 template <class T> inline void CollectArray(hkStatisticsCollector* collector, const char* name, int type, const hkArray<T>& a)
 {
@@ -181,6 +184,7 @@ template <class T> inline void CollectArray(hkStatisticsCollector* collector, co
 
 // Reports the mesh arrays, then delegates to the collection statistics implementation.
 // @fnv 0x00e3c4e0
+// src: XBOX_RETAIL_PDB 0x00e3c4e0
 // pdb: hkpSimpleMeshShape::calcContentStatistics | hkpSimpleMeshShape.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void hkpSimpleMeshShape::calcContentStatistics(hkStatisticsCollector* collector, const hkClass* cls) const
@@ -188,10 +192,11 @@ void hkpSimpleMeshShape::calcContentStatistics(hkStatisticsCollector* collector,
     CollectArray(collector, "Vertices", 3, m_vertices);
     CollectArray(collector, "Triangles", 3, m_triangles);
     CollectArray(collector, "MaterialIds", 3, m_materialIndices);
-    CollectShapeStatistics(collector, reinterpret_cast<const hkClass*>(&DAT_01269198));
+    CollectShapeStatistics(collector, reinterpret_cast<const hkClass*>(&hkpShapeCollectionClass));
 }
 
 // @fnv 0x00e3c3b0
+// src: XBOX_RETAIL_PDB 0x00e3c3b0
 // pdb: hkpSimpleMeshShape::getNextKey | hkpSimpleMeshShape.obj | retail, vtable slot, high
 // pdb params: oldKey
 hkpShapeKey hkpSimpleMeshShape::GetNextShapeKey(hkpShapeKey oldKey) const
@@ -199,7 +204,7 @@ hkpShapeKey hkpSimpleMeshShape::GetNextShapeKey(hkpShapeKey oldKey) const
     for (int i = static_cast<int>(oldKey) + 1; i < m_triangles.GetLogicalSize(); ++i)
     {
         if (!IsDegenerateTriangle(m_vertices[m_triangles[i].m_a], m_vertices[m_triangles[i].m_b],
-                                  m_vertices[m_triangles[i].m_c], DAT_011b2e90))
+                                  m_vertices[m_triangles[i].m_c], g_fDegenerateTriangleTolerance))
             return i;
     }
     return 0xffffffffu;

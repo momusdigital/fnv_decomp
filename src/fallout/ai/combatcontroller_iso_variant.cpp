@@ -10,39 +10,39 @@ int __fastcall GetCurrentWeapon(int);
 
 struct TESAmmoInitCalls
 {
-    unsigned int FUN_0097ae90();
+    unsigned int GetFieldBC();
 };
 
-struct FUN_0097fc70_shell
+struct CombatController_View
 {
     int CombatController_GetAttackSkill();
 };
 
 // @fnv 0x0097fc70
-// src: XBOX_PDB 0x0097fc70
+// src: XBOX_RETAIL_PDB 0x0097fc70
 // pdb: CombatController::GetAttackSkill | CombatController.obj | retail, upstream name already matches, high
 // pdb locals: iresult, pcreature
-int FUN_0097fc70_shell::CombatController_GetAttackSkill()
+int CombatController_View::CombatController_GetAttackSkill()
 {
     int iresult = 0;
     Creature* pcreature;
 
-    if (!((Actor*)((TESAmmoInitCalls*)this)->FUN_0097ae90())->IsCreature())
+    if (!((Actor*)((TESAmmoInitCalls*)this)->GetFieldBC())->IsCreature())
     {
         if (GetCurrentWeapon((int)this))
         {
-            iresult = ((ActorValueOwner*)(((TESAmmoInitCalls*)this)->FUN_0097ae90() + 0xa4))
+            iresult = ((ActorValueOwner*)(((TESAmmoInitCalls*)this)->GetFieldBC() + 0xa4))
                           ->GetActorValueAsInteger(((MiddleHighProcess*)GetCurrentWeapon((int)this))->MiddleHighProcess::GetWeaponForm());
         }
         else
         {
             iresult =
-                ((ActorValueOwner*)(((TESAmmoInitCalls*)this)->FUN_0097ae90() + 0xa4))->GetActorValueAsInteger(0x2d);
+                ((ActorValueOwner*)(((TESAmmoInitCalls*)this)->GetFieldBC() + 0xa4))->GetActorValueAsInteger(0x2d);
         }
     }
     else
     {
-        pcreature = dynamic_cast<Creature*>((Actor*)((TESAmmoInitCalls*)this)->FUN_0097ae90());
+        pcreature = dynamic_cast<Creature*>((Actor*)((TESAmmoInitCalls*)this)->GetFieldBC());
         if (pcreature)
         {
             iresult = (int)pcreature->Creature_GetWeaponSkill();

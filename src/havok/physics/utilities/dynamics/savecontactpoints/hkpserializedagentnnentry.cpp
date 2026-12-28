@@ -4,7 +4,7 @@
 
 #include "havok/hkpSerializedAgentNnEntry.h"
 
-struct Hk_e05c20_alloc
+struct ReleaseSectorAndSubtrackArrays_Hk_alloc
 {
     virtual void slot0();
     virtual void slot1();
@@ -13,22 +13,22 @@ struct Hk_e05c20_alloc
     virtual void ReturnMemory(void* p, int size);
 };
 
-struct Hk_e05c20_router
+struct ReleaseSectorAndSubtrackArrays_Hk_router
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    Hk_e05c20_alloc* m_alloc;
-    Hk_e05c20_alloc& heap()
+    ReleaseSectorAndSubtrackArrays_Hk_alloc* m_alloc;
+    ReleaseSectorAndSubtrackArrays_Hk_alloc& heap()
     {
         return *m_alloc;
     }
 };
 
-Hk_e05c20_router* hkMemoryRouter_getInstance();
+ReleaseSectorAndSubtrackArrays_Hk_router* hkMemoryRouter_getInstance();
 
-struct Hk_e05c20_track
+struct ReleaseSectorAndSubtrackArrays_Hk_track
 {
     hkArray<hkpAgent1nSector*> m_kSectors;
     hkArray<hkpSerializedSubTrack1nInfo*> m_kSubTracks;
@@ -38,7 +38,7 @@ struct Hk_e05c20_track
 // Frees all hkpAgent1nSector and hkpSerializedSubTrack1nInfo entries, then returns the underlying array memory to the heap and resets both arrays.
 // @fnv 0x00e05c20
 // src: GUESS 0x00e05c20 (confidence: medium)
-void Hk_e05c20_track::ReleaseSectorAndSubtrackArrays()
+void ReleaseSectorAndSubtrackArrays_Hk_track::ReleaseSectorAndSubtrackArrays()
 {
     if ((m_kSectors.m_iCapacityState & 0x80000000) == 0)
     {
@@ -58,12 +58,12 @@ void Hk_e05c20_track::ReleaseSectorAndSubtrackArrays()
             hkpSerializedSubTrack1nInfo* p = m_kSubTracks.m_data[i];
             if (p)
             {
-                reinterpret_cast<Hk_e05c20_track*>(p)->ReleaseSectorAndSubtrackArrays();
+                reinterpret_cast<ReleaseSectorAndSubtrackArrays_Hk_track*>(p)->ReleaseSectorAndSubtrackArrays();
                 hkMemoryRouter_getInstance()->heap().deleteObj(p, 0x20);
             }
         }
     }
-    Hk_e05c20_alloc& a = hkMemoryRouter_getInstance()->heap();
+    ReleaseSectorAndSubtrackArrays_Hk_alloc& a = hkMemoryRouter_getInstance()->heap();
     m_kSubTracks.m_iElementCount = 0;
     if ((m_kSubTracks.m_iCapacityState & 0x80000000) == 0)
     {
@@ -72,7 +72,7 @@ void Hk_e05c20_track::ReleaseSectorAndSubtrackArrays()
     m_kSubTracks.m_data = 0;
     m_kSubTracks.m_iCapacityState = 0x80000000;
 
-    Hk_e05c20_alloc& b = hkMemoryRouter_getInstance()->heap();
+    ReleaseSectorAndSubtrackArrays_Hk_alloc& b = hkMemoryRouter_getInstance()->heap();
     m_kSectors.m_iElementCount = 0;
     if ((m_kSectors.m_iCapacityState & 0x80000000) == 0)
     {

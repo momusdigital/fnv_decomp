@@ -4,46 +4,47 @@
 
 #include "../../include/AutoMemHelper.h"
 
-struct S_004b0aa0_Found;
-struct S_004b0aa0_Cur
+struct BSClonePools_Found;
+struct BSClonePools_Cur
 {
-    bool FUN_008256d0();
-    S_004b0aa0_Found** FUN_006815c0();
-    S_004b0aa0_Cur* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    BSClonePools_Found** GetItem_Class_006815c0();
+    BSClonePools_Cur* BSstrcat_00726070();
 };
-struct S_004b0aa0_Sub
+struct BSSimpleList_NiPointer_BSTempEffect_Sub
 {
     bool BSSimpleList_NiRefObjectPtr_IsEmpty();
     void PopHead();
 };
-struct S_004b0aa0_Found
+struct BSClonePools_Found
 {
     int key;
-    S_004b0aa0_Sub sub;
+    BSSimpleList_NiPointer_BSTempEffect_Sub sub;
     void* BSClonePools_ClonePool_Destroy(int flag);
 };
-struct S_004b0aa0_Self : S_004b0aa0_Cur
+struct BSClonePools : BSClonePools_Cur
 {
-    void RemoveMatchingItem(S_004b0aa0_Found** pp);
+    void RemoveMatchingItem(BSClonePools_Found** pp);
     void ProcessKeyedEntry(int key, unsigned count);
 };
 // @fnv 0x004b0aa0
+// src: XBOX_DEBUG_PDB 0x004b0aa0
 // pdb: BSClonePools::KillClones | BSClonePool.obj | debug, object-file gap fill, medium
 // pdb params: apLoadedObject, aiCloneCount
 // pdb locals: plist, ppool, boldreporthit, pitem, i
-void S_004b0aa0_Self::ProcessKeyedEntry(int key, unsigned count)
+void BSClonePools::ProcessKeyedEntry(int key, unsigned count)
 {
     if (!key)
         return;
     {
-        S_004b0aa0_Found* found = 0;
-        S_004b0aa0_Cur* cur = this;
-        while (cur && !found && !cur->FUN_008256d0())
+        BSClonePools_Found* found = 0;
+        BSClonePools_Cur* cur = this;
+        while (cur && !found && !cur->IsEmpty_Class_008256d0())
         {
-            S_004b0aa0_Found* pEntry = *cur->FUN_006815c0();
+            BSClonePools_Found* pEntry = *cur->GetItem_Class_006815c0();
             if (pEntry && pEntry->key == key)
                 found = pEntry;
-            cur = cur->FUN_00726070();
+            cur = cur->BSstrcat_00726070();
         }
         if (found)
         {
@@ -53,8 +54,8 @@ void S_004b0aa0_Self::ProcessKeyedEntry(int key, unsigned count)
             if (found->sub.BSSimpleList_NiRefObjectPtr_IsEmpty())
             {
                 RemoveMatchingItem(&found);
-                S_004b0aa0_Found* pFoundCopy = found;
-                S_004b0aa0_Found* p3 = pFoundCopy;
+                BSClonePools_Found* pFoundCopy = found;
+                BSClonePools_Found* p3 = pFoundCopy;
                 (void)(p3 ? p3->BSClonePools_ClonePool_Destroy(1) : 0);
             }
         }
@@ -63,35 +64,35 @@ void S_004b0aa0_Self::ProcessKeyedEntry(int key, unsigned count)
 
 struct SpawnedObject
 {
-    bool FUN_008256d0();
-    unsigned int* FUN_006815c0();
-    unsigned int FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    unsigned int* GetItem_Class_006815c0();
+    unsigned int BSstrcat_00726070();
     bool BSSimpleList_NiRefObjectPtr_IsEmpty();
     unsigned int Modelloader_GetReferencedThis();
 };
 
-class FUN_004b0ba0_cls
+class RequestClone_Class
 {
   public:
     unsigned int BSClonePools_RequestClone(unsigned int apLoadedObject);
 };
 
 // @fnv 0x004b0ba0
-// src: COMMUNITY 0x004b0ba0
+// src: XBOX_DEBUG_PDB 0x004b0ba0
 // pdb: BSClonePools::RequestClone | BSClonePool.obj | debug, upstream name already matches, high
 // pdb params: apLoadedObject
 // pdb locals: plist, ppool, presult, pitem, pclones, pclone
-unsigned int FUN_004b0ba0_cls::BSClonePools_RequestClone(unsigned int apLoadedObject)
+unsigned int RequestClone_Class::BSClonePools_RequestClone(unsigned int apLoadedObject)
 {
     unsigned int result2;
     unsigned int found8 = 0;
     unsigned int cur = (unsigned int)this;
-    while (cur != 0 && found8 == 0 && !((SpawnedObject*)cur)->FUN_008256d0())
+    while (cur != 0 && found8 == 0 && !((SpawnedObject*)cur)->IsEmpty_Class_008256d0())
     {
-        unsigned int tmp = *((SpawnedObject*)cur)->FUN_006815c0();
+        unsigned int tmp = *((SpawnedObject*)cur)->GetItem_Class_006815c0();
         if (tmp != 0 && *(unsigned int*)tmp == apLoadedObject)
             found8 = tmp;
-        cur = ((SpawnedObject*)cur)->FUN_00726070();
+        cur = ((SpawnedObject*)cur)->BSstrcat_00726070();
     }
 
     result2 = 0;
@@ -100,10 +101,10 @@ unsigned int FUN_004b0ba0_cls::BSClonePools_RequestClone(unsigned int apLoadedOb
         unsigned int p3 = found8 + 4;
         while (result2 == 0 && p3 != 0 && !((SpawnedObject*)p3)->BSSimpleList_NiRefObjectPtr_IsEmpty())
         {
-            unsigned int r = ((SpawnedObject*)((SpawnedObject*)p3)->FUN_006815c0())->Modelloader_GetReferencedThis();
-            if (r != 0 && ((SpawnedObject*)r)->FUN_00726070() == 1)
+            unsigned int r = ((SpawnedObject*)((SpawnedObject*)p3)->GetItem_Class_006815c0())->Modelloader_GetReferencedThis();
+            if (r != 0 && ((SpawnedObject*)r)->BSstrcat_00726070() == 1)
                 result2 = r;
-            p3 = ((SpawnedObject*)p3)->FUN_00726070();
+            p3 = ((SpawnedObject*)p3)->BSstrcat_00726070();
         }
     }
     return result2;
@@ -121,82 +122,83 @@ struct B0C80List
     int unk08;
 };
 
-struct FUN_004b0c80
+struct BSClonePools_ClonePool_View
 {
-    FUN_004b0c80();
+    BSClonePools_ClonePool_View();
 
     int m_iArrayLength;
     B0C80List m_kList;
 };
 
 // @fnv 0x004b0c80
+// src: XBOX_DEBUG_PDB 0x004b0c80
 // pdb: BSClonePools::ClonePool::ClonePool | BSClonePool.obj | debug, object-file gap fill, medium
-FUN_004b0c80::FUN_004b0c80()
+BSClonePools_ClonePool_View::BSClonePools_ClonePool_View()
 {
     m_iArrayLength = 0;
     m_kList.Init();
 }
 
-extern const char DAT_0101fca0[];
+extern const char str_DFallout3PlatformsCommonCodeFallout[];
 
-struct FUN_004ad270
+struct BSCloningProcess_View
 {
-    ~FUN_004ad270();
+    ~BSCloningProcess_View();
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18;
 };
 
-struct FUN_004ad050 : public FUN_004ad270
+struct BSCloningProcess : public BSCloningProcess_View
 {
-    FUN_004ad050(float fValue);
+    BSCloningProcess(float fValue);
 };
 
-struct GlobalObject_00633c90
+struct Init_GlobalObject_00633c90
 {
-    GlobalObject_00633c90(int iObject);
-    ~GlobalObject_00633c90();
+    Init_GlobalObject_00633c90(int iObject);
+    ~Init_GlobalObject_00633c90();
     int m_pObject;
 };
 
-struct List4b0910_Ptrs
+struct BSSimpleList_NiPointer_bhkEntity_List_Ptrs
 {
-    void BSSimpleList_NiPointer_bhkAction_AddHead(const GlobalObject_00633c90& kItem);
+    void BSSimpleList_NiPointer_bhkAction_AddHead(const Init_GlobalObject_00633c90& kItem);
     int m_pInventoryEntryData;
-    List4b0910_Ptrs* m_pNext;
+    BSSimpleList_NiPointer_bhkEntity_List_Ptrs* m_pNext;
 };
 
-struct Key4b0910
+struct NiObject_Key
 {
-    int FUN_00a5d2c0(FUN_004ad050* pkArg);
+    int NiObject_Clone(BSCloningProcess* pkArg);
 };
 
-struct Entry4b0910
+struct BSClonePools_Entry
 {
-    Key4b0910* m_pkKey;
-    List4b0910_Ptrs m_kList;
+    NiObject_Key* m_pkKey;
+    BSSimpleList_NiPointer_bhkEntity_List_Ptrs m_kList;
 };
 
-struct List4b0910
+struct BSClonePools_List
 {
-    bool FUN_008256d0();
-    Entry4b0910** FUN_006815c0();
-    List4b0910* FUN_00726070();
-    void FUN_005ae3d0(Entry4b0910** ppkEntry);
-    Entry4b0910* m_pkItem;
-    List4b0910* m_pkNext;
+    bool IsEmpty_Class_008256d0();
+    BSClonePools_Entry** GetItem_Class_006815c0();
+    BSClonePools_List* BSstrcat_00726070();
+    void AddHead_005ae3d0(BSClonePools_Entry** ppkEntry);
+    BSClonePools_Entry* m_pkItem;
+    BSClonePools_List* m_pkNext;
 };
 
-namespace n4b0910 {
-struct FUN_004b0c80
+namespace BSClonePools_ClonePool {
+struct BSClonePools_ClonePool_View
 {
-    FUN_004b0c80();
-    Key4b0910* m_pkKey;
-    List4b0910_Ptrs m_kList;
+    BSClonePools_ClonePool_View();
+    NiObject_Key* m_pkKey;
+    BSSimpleList_NiPointer_bhkEntity_List_Ptrs m_kList;
 };
 }
 
-struct FUN_004b0910_cls : public List4b0910
+struct BSClonePools_View : public BSClonePools_List
 {
-    void BSClonePools_MakeClones(Key4b0910* apLoadedObject, unsigned int aiCloneCount);
+    void BSClonePools_MakeClones(NiObject_Key* apLoadedObject, unsigned int aiCloneCount);
 };
 
 // @fnv 0x004b0910
@@ -204,33 +206,33 @@ struct FUN_004b0910_cls : public List4b0910
 // pdb: BSClonePools::MakeClones | BSClonePool.obj | debug, unique string literal, high
 // pdb params: apLoadedObject, aiCloneCount
 // pdb locals: plist, ppool, tempMemContext, pitem, i, pclone, process
-void FUN_004b0910_cls::BSClonePools_MakeClones(Key4b0910* apLoadedObject, unsigned int aiCloneCount)
+void BSClonePools_View::BSClonePools_MakeClones(NiObject_Key* apLoadedObject, unsigned int aiCloneCount)
 {
     if (!apLoadedObject)
         return;
 
-    AutoMemHelper kMemVal(0x31, true, DAT_0101fca0, 0x38);
-    Entry4b0910* pkFound4 = 0;
-    List4b0910* pkIter = this;
-    while (pkIter && !pkFound4 && !pkIter->FUN_008256d0())
+    AutoMemHelper kMemVal(0x31, true, str_DFallout3PlatformsCommonCodeFallout, 0x38);
+    BSClonePools_Entry* pkFound4 = 0;
+    BSClonePools_List* pkIter = this;
+    while (pkIter && !pkFound4 && !pkIter->IsEmpty_Class_008256d0())
     {
-        Entry4b0910* pkEntry = *pkIter->FUN_006815c0();
+        BSClonePools_Entry* pkEntry = *pkIter->GetItem_Class_006815c0();
         if (pkEntry && pkEntry->m_pkKey == apLoadedObject)
             pkFound4 = pkEntry;
-        pkIter = pkIter->FUN_00726070();
+        pkIter = pkIter->BSstrcat_00726070();
     }
 
     if (!pkFound4)
     {
-        pkFound4 = (Entry4b0910*)new n4b0910::FUN_004b0c80;
+        pkFound4 = (BSClonePools_Entry*)new BSClonePools_ClonePool::BSClonePools_ClonePool_View;
         pkFound4->m_pkKey = apLoadedObject;
-        FUN_005ae3d0(&pkFound4);
+        AddHead_005ae3d0(&pkFound4);
     }
 
     for (unsigned int uiIndex = 0; uiIndex < aiCloneCount; uiIndex++)
     {
-        FUN_004ad050 kArgTmp(1.0f);
-        int iObject2 = apLoadedObject->FUN_00a5d2c0(&kArgTmp);
+        BSCloningProcess kArgTmp(1.0f);
+        int iObject2 = apLoadedObject->NiObject_Clone(&kArgTmp);
         pkFound4->m_kList.BSSimpleList_NiPointer_bhkAction_AddHead(iObject2);
     }
 }

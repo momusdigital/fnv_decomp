@@ -13,6 +13,7 @@ inline NiDepthStencilBuffer::NiDepthStencilBuffer() throw()
 
 // Creates a NiDepthStencilBuffer when its format is depth/stencil, sets width/height, and returns it or 0 if CreateRendererData fails.
 // @fnv 0x00a9fe90
+// src: XBOX_RETAIL_PDB 0x00a9fe90
 // pdb: NiDepthStencilBuffer::Create | NiDepthStencilBuffer.obj | retail, upstream name already matches, medium
 // pdb note: debug build links it to NiShaderLibraryDesc::NiShaderLibraryDesc
 // pdb params: uiWidth, uiHeight, pkRenderer, kFormat, eMSAAPref
@@ -36,8 +37,8 @@ NiDepthStencilBuffer* NiDepthStencilBuffer::Create(unsigned int width, unsigned 
 extern "C" void* NiSingleShaderMaterial_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f6048 (old: g_011f6048)
 
 // @fnv 0x00aa06e0
-// src: GUESS 0x00aa06e0 (confidence: low)
-void* NiSingleShaderMaterial::GetGlobalObjectAddress_00aa06e0()
+// src: GUESS 0x00aa06e0 (confidence: high)
+void* NiSingleShaderMaterial::GetMaterialRTTI()
 {
     return &NiSingleShaderMaterial_ms_RTTI;
 }
@@ -73,7 +74,7 @@ void NiSingleShaderMaterial::ReleaseShader()
     }
 }
 
-extern int DAT_010a21dc;
+extern int NiSingleShaderMaterial_vtable;
 
 // NiMaterial's named initialization entry is not yet declared in its shared header.
 void InitializeMaterial();
@@ -85,7 +86,7 @@ NiSingleShaderMaterial* NiSingleShaderMaterial::NiSingleShaderMaterial_00aa06f0(
     typedef void (__thiscall* InitializeMaterialEntry)(NiMaterial*, void*);
     reinterpret_cast<InitializeMaterialEntry>(InitializeMaterial)(this, arg1);
 
-    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&DAT_010a21dc);
+    *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&NiSingleShaderMaterial_vtable);
 
     if (!apcString)
     {
@@ -122,7 +123,7 @@ int __fastcall NiShader_GetImplementation(NiShader* shader);
 
 // Returns a compatible cached shader, or creates and initializes one through the shader factory.
 // @fnv 0x00aa07a0
-// src: XBOX_PDB 0x00aa07a0
+// src: XBOX_RETAIL_PDB 0x00aa07a0
 // pdb: NiSingleShaderMaterial::GetCurrentShader | NiSingleShaderMaterial.obj | retail, upstream name already matches, high
 // pdb params: pkGeom, pkSkin, pkPropState, pkEffectState, uiMaterialExtraData
 // pdb locals: pkShaderFactory, pkShader
@@ -156,7 +157,7 @@ NiShader* NiSingleShaderMaterial::GetCurrentShader(int pkGeom, int pkSkin, int p
     return 0;
 }
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl _delete_00aa1460(void* apMemory, unsigned int auiSize);
 
 // Releases the shader reference and string buffer, runs base cleanup, and optionally frees the 0x18-byte object.
 // @fnv 0x00aa0870
@@ -165,7 +166,7 @@ void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
 NiSingleShaderMaterial* NiSingleShaderMaterial::Destroy(unsigned char acFlags)
 {
     long(__stdcall * pfnRelease)(long volatile*) = InterlockedDecrement;
-    *(int volatile*)this = (int)&DAT_010a21dc;
+    *(int volatile*)this = (int)&NiSingleShaderMaterial_vtable;
     NiShader* sp = *(NiShader* volatile*)&m_spCachedShader;
     if (sp != 0)
     {
@@ -181,7 +182,7 @@ NiSingleShaderMaterial* NiSingleShaderMaterial::Destroy(unsigned char acFlags)
     BaseCleanup();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x18);
+        _delete_00aa1460(this, 0x18);
     }
     return this;
 }

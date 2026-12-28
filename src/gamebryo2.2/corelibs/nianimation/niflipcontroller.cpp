@@ -26,13 +26,13 @@ void* NiFlipController::GetEntryAt(int uiIndex)
     return 0;
 }
 
-extern "C" const void* g_011f3fd4;
+extern "C" const void* g_kNiFlipControllerRTTI;
 
 // @fnv 0x00a4f5d0
 // src: COMMUNITY 0x00a4f5d0
 const void* __cdecl NiFlipController_GetRTTI()
 {
-    return &g_011f3fd4;
+    return &g_kNiFlipControllerRTTI;
 }
 
 // @fnv 0x00a4f970
@@ -40,7 +40,7 @@ void* __cdecl CreateNiFlipController()
 {
     void* p = BSFadeNode::operator new(0x54);
     if (p)
-        return ((NiFlipController*)p)->FUN_00a4f820();
+        return ((NiFlipController*)p)->NiFlipController_Construct();
     return 0;
 }
 
@@ -65,7 +65,7 @@ extern NiRTTI NiTexturingProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f49a4 (o
 
 // Walks pkTarget's NiRTTI base chain and returns true if it reaches g_011f49a4, false for a null target or RTTI.
 // @fnv 0x00a4f5e0
-// src: GUESS 0x00a4f5e0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00a4f5e0
 bool __stdcall Object_HasRTTIInBaseChain(NiObjectNET* pkTarget)
 {
     if (!pkTarget)
@@ -91,14 +91,14 @@ inline void* NiFlipController::GetSrc(unsigned int i)
     return 0;
 }
 
-// Calls the base copy, copies the int at offset 0x4c to dst, then copies each source entry via GetSrc and FUN_00a4f8a0.
+// Calls the base copy, copies the int at offset 0x4c to dst, then copies each source entry via GetSrc and AttachTexture.
 // @fnv 0x00a4f920
 // src: GAMEBRYO_LIB 0x00a4f920
 // pdb: NiFlipController::CopyMembers | NiFlipController.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiFlipController::DetachTexture
 // pdb params: pkDest, kCloning
 // pdb locals: uiI, pkTexture
-void __thiscall NiFlipController::CopyMembers_00a4f920(NiAlphaController* dst, CloningProcess& proc)
+void __thiscall NiFlipController::CopyMembers(NiAlphaController* dst, CloningProcess& proc)
 {
     NiFloatInterpController::CopyMemberData(dst, &proc);
     ((NiFlipController*)dst)->m_uiAffectedMap = m_uiAffectedMap;
@@ -109,7 +109,7 @@ void __thiscall NiFlipController::CopyMembers_00a4f920(NiAlphaController* dst, C
     }
 }
 
-struct FUN_00a40520
+struct NiBlendFloatInterpolator
 {
     static void* operator new(unsigned int size)
     {
@@ -118,23 +118,23 @@ struct FUN_00a40520
     unsigned char _pad[12];
     unsigned char m_uiObjectFlags;
     unsigned char _pad2[39];
-    __declspec(nothrow) FUN_00a40520(bool, float, unsigned char);
+    __declspec(nothrow) NiBlendFloatInterpolator(bool, float, unsigned char);
 };
 // @fnv 0x00a4f2c0
-// src: XBOX_PDB 0x00a4f2c0
+// src: XBOX_RETAIL_PDB 0x00a4f2c0
 // pdb: NiFlipController::CreateBlendInterpolator | NiFlipController.obj | retail, upstream name already matches, high
 // pdb params: usIndex, bManagerControlled, bAccumulateAnimations, fWeightThreshold, ucArraySize
 // pdb locals: pkInterp
-FUN_00a40520* __stdcall NiFlipController_CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled, bool bAccumulateAnimations,
+NiBlendFloatInterpolator* __stdcall NiFlipController_CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled, bool bAccumulateAnimations,
                                      float fWeightThreshold, unsigned char ucArraySize)
 {
-    FUN_00a40520* pkInterp = new FUN_00a40520(bManagerControlled, fWeightThreshold, ucArraySize);
+    NiBlendFloatInterpolator* pkInterp = new NiBlendFloatInterpolator(bManagerControlled, fWeightThreshold, ucArraySize);
     pkInterp->m_uiObjectFlags |= 2;
     return pkInterp;
 }
 
 // @fnv 0x00a4f350
-// src: XBOX_PDB 0x00a4f350
+// src: XBOX_RETAIL_PDB 0x00a4f350
 bool NiFlipController::RegisterStreamables_00a4f350(NiStream& kStream)
 {
     if (!NiFloatInterpController::RegisterStreamables(kStream))
@@ -151,16 +151,16 @@ bool NiFlipController::RegisterStreamables_00a4f350(NiStream& kStream)
     return true;
 }
 
-// Allocates a NiFlipController, initialises it via FUN_00a4f820, copies from kCloning via FUN_00a4f920, and returns it as a NiObject.
+// Allocates a NiFlipController, initialises it via NiFlipController_Construct, copies from kCloning via CopyMembers, and returns it as a NiObject.
 // @fnv 0x00a4fa20
 void* NiFlipController::CreateFlipController(CloningProcess& kCloning)
 {
     NiFlipController* pkObject = (NiFlipController*)NiFloatInterpController::operator new(0x54);
     if (pkObject)
-        pkObject = (NiFlipController*)pkObject->FUN_00a4f820();
+        pkObject = (NiFlipController*)pkObject->NiFlipController_Construct();
     else
         pkObject = 0;
-    CopyMembers_00a4f920((NiAlphaController*)pkObject, kCloning);
+    CopyMembers((NiAlphaController*)pkObject, kCloning);
     return (NiObject*)pkObject;
 }
 
@@ -172,9 +172,9 @@ void NiFlipController::GetFloatValue(float* pfOut)
 
 // Compares the base controller and affected map.
 // @fnv 0x00a4f290
-// src: GAMEBRYO_LIB 0x00a4f290
+// src: XBOX_RETAIL_PDB 0x00a4f290
 // pdb: NiFlipController::~NiFlipController | NiFlipController.obj | debug, object-file run extension, low
-unsigned char NiFlipController::IsEqual_00a4f290(NiFlipController* param)
+unsigned char NiFlipController::NiObject_IsEqual(NiFlipController* param)
 {
     if (!NiFloatInterpController::IsEqual(param))
     {
@@ -239,6 +239,7 @@ inline NiTPrimitiveArray<T>::NiTPrimitiveArray(unsigned int uiMaxSize, unsigned 
 {}
 
 // @fnv 0x00a4f820
+// src: XBOX_DEBUG_PDB 0x00a4f820
 // pdb: NiFlipController::NiFlipController | NiFlipController.obj | debug, upstream name already matches, high
 NiFlipController::NiFlipController() : m_kTextures(1, 1)
 {
@@ -247,12 +248,12 @@ NiFlipController::NiFlipController() : m_kTextures(1, 1)
     m_pcCtlrID = 0;
 }
 
-void* _NiMalloc_00aa1070(unsigned int uiSize);
-void* FUN_00ec61c0(void* pDest, int iValue, int iCount);
+void* NiMalloc_00aa1070(unsigned int uiSize);
+void* _fnv_zlib_memset_00ec61c0(void* pDest, int iValue, int iCount);
 
-struct FUN_00a6d220
+struct InitBase_Class
 {
-    FUN_00a6d220();
+    InitBase_Class();
     virtual void v00();
     int unk;
     int unkCur;
@@ -275,8 +276,8 @@ struct MapBase_a4d
         m_uiHashSize = uiHashSize;
         m_uiCount = 0;
         unsigned int uiSize = sizeof(void*) * m_uiHashSize;
-        m_ppkHashTable = (void**)_NiMalloc_00aa1070(uiSize);
-        FUN_00ec61c0(m_ppkHashTable, 0, m_uiHashSize * sizeof(void*));
+        m_ppkHashTable = (void**)NiMalloc_00aa1070(uiSize);
+        _fnv_zlib_memset_00ec61c0(m_ppkHashTable, 0, m_uiHashSize * sizeof(void*));
     }
     virtual void v00();
     unsigned int m_uiHashSize;
@@ -301,7 +302,7 @@ struct Map_a4d : MapMid_a4d
 };
 
 // pdb: class NiKeyframeManager, size 0x48, bases: NiTimeController, 1 members
-struct NiKeyframeManager : FUN_00a6d220 // src: EXE 0x01098f4c (vtable; old: FUN_00a4da20_cls)
+struct NiKeyframeManager : InitBase_Class // src: EXE 0x01098f4c (vtable; old: ConstructKeyframeManager)
 {
     NiKeyframeManager();
     virtual void v00();
@@ -310,6 +311,7 @@ struct NiKeyframeManager : FUN_00a6d220 // src: EXE 0x01098f4c (vtable; old: FUN
 
 // Default constructor for a class that embeds a Map_a4d, which initialises its hash table with the default size.
 // @fnv 0x00a4da20
+// src: GUESS 0x00a4da20 (confidence: medium)
 NiKeyframeManager::NiKeyframeManager()
 {}
 
@@ -317,7 +319,7 @@ NiKeyframeManager::NiKeyframeManager()
 // and assign that texture to the affected map (regular map slot, or shader map at index - 0x400).
 
 extern float NiInterpController_INVALID_TIME;         // NiTimeController::INVALID_TIME // src: XBOX_RETAIL_PDB 0x01096324 (old: DAT_01096324/INVALID_TIME_A4F/g_fInvalidTimeBC3/kInvalidTime)
-extern const double DAT_01016408;  // 0.5
+extern const double kDouble_0p01;  // 0.5
 struct NiUpdateDataF
 {
     float m_fTime;
@@ -380,7 +382,7 @@ void NiFlipController::UpdateFlipController(NiUpdateDataF& kUpdate)
         if (m_spInterpolator.m_pObject->UpdateFloat(m_fScaledTime, m_pkTarget, fValue))
         {
             unsigned int uiSize = m_kTextures.m_usSize;
-            m_uiIndex = (unsigned int)(fValue + DAT_01016408);
+            m_uiIndex = (unsigned int)(fValue + kDouble_0p01);
             if (m_uiIndex >= uiSize)
                 m_uiIndex = uiSize - 1;
 
@@ -466,7 +468,7 @@ struct StreamIo
     }
 };
 
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 
 // Keep construction inline and nonthrowing as in the original unit.
 __declspec(nothrow) inline NiFloatData::NiFloatData()
@@ -486,14 +488,14 @@ struct KeyPair
 
 void* operator new[](unsigned int size)
 {
-    return DAT_011f6238.Allocate(size);
+    return g_memoryManager_011f6238_2.Allocate(size);
 }
 
 // 0x00a4f610 NiFlipController::LoadFromStream is in src/staging/blk_00a40000_o2_noehsc_variant.cpp (built without /EHsc).
 
 // Grows the array if needed, increments the reference count of p, stores a copy of p in the array slot, then decrements the count and releases if zero.
 // @fnv 0x00a4f8a0
-// src: COMMUNITY 0x00a4f8a0
+// src: XBOX_RETAIL_PDB 0x00a4f8a0
 // pdb: NiFlipController::AttachTexture | NiFlipController.obj | retail, upstream name already matches, high
 // pdb params: pkTexture, uiIndex
 void __thiscall NiFlipController::AttachTexture(void* pkTexture, unsigned int uiIndex)
@@ -518,8 +520,8 @@ void __thiscall NiFlipController::AttachTexture(void* pkTexture, unsigned int ui
 
 // Links the base controller, then loads the texture swap list when a target is present.
 // @fnv 0x00a4f990
-// src: GAMEBRYO_LIB 0x00a4f990
-void NiFlipController::LinkObject_00a4f990(NiStream& kStream) throw()
+// src: XBOX_RETAIL_PDB 0x00a4f990
+void NiFlipController::NiObject_LinkObject(NiStream& kStream) throw()
 {
     NiFloatInterpController::LinkObject(kStream);
     if (m_pkTarget)

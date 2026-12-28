@@ -24,9 +24,9 @@ class TESAmmoInitCalls
 
 extern "C"
 {
-    extern const char DAT_01026288[];
-    extern const char DAT_01026238[];
-    extern const char DAT_010261e8[];
+    extern const char str_MASTERFILECouldNotFindProjectileOn[];
+    extern const char str_MASTERFILECouldNotFindAmmoConsumed[];
+    extern const char str_MASTERFILECouldNotFindAmmoEffect[];
 }
 
 int Warning(const char*, ...);

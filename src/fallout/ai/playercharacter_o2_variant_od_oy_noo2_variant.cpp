@@ -15,7 +15,7 @@ struct PickTarget
     int GetState();
     float GetRange();
 };
-struct FUN_00c6fd20_class
+struct bhkCharacterController_View
 {
     void* m_60c;
     int bhkCharacterController_GetSupportBody();
@@ -25,7 +25,7 @@ struct FUN_00c6fd20_class
 struct GrabVector
 {
     __m128 value;
-    GrabVector& FUN_006815c0();
+    GrabVector& GetItem_Class_006815c0();
     void hkVector4_add4(const GrabVector*);
     void hkVector4_sub4(void*);
     void hkVector4_setRotatedInverseDir(const GrabVector*);
@@ -33,15 +33,15 @@ struct GrabVector
 struct GrabPoint
 {
     float x, y, z;
-    GrabPoint& FUN_006815c0();
+    GrabPoint& GetItem_Class_006815c0();
     GrabPoint operator*(float) const;
     GrabPoint operator+(const GrabPoint&) const;
     GrabPoint operator-(const GrabPoint&) const;
-    float FUN_00457990() const;
+    float Length_00457990() const;
 };
 struct GrabMatrix
 {
-    GrabPoint FUN_004b4500(const GrabPoint*) const;
+    GrabPoint Transform_004b4500(const GrabPoint*) const;
 };
 struct GrabPosition
 {
@@ -59,7 +59,7 @@ struct GrabConstraintData
     GrabPosition angular;
     GrabPosition position;
     float f30, f34, f38, f3c;
-    void FUN_004b4f40();
+    void hkMouseSpringActionCinfo();
 };
 struct GrabRay
 {
@@ -70,7 +70,7 @@ struct GrabRay
     int unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c;
     int unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c;
     int unka0, unka4, unka8, unkac;
-    void FUN_004a3c20();
+    void bhkPickData();
     void bhkPickData_SetFilter(int);
     void bhkPickData_SetFrom(const GrabPoint*);
     void bhkPickData_SetLength(const GrabPoint*);
@@ -94,18 +94,18 @@ struct GrabRef;
 struct GrabShape;
 struct GrabItem
 {
-    GrabShape* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    GrabShape* GetFormID_0084e3a0_2();
 };
 struct GrabItems
 {
     int GetShortAtOffset4();
-    GrabItem** GetElementAddress_0096a370(int);
+    GrabItem** GetElementAddress(int);
 };
 struct GrabBody
 {
-    void* FUN_0044ddc0();
+    void* GetFlags_0044ddc0_2();
     int hkpRigidBody_getMotionType();
-    GrabItems* GetRefList_009604f0();
+    GrabItems* GetRefs_009604f0();
     void* hkpRigidBody_getPosition();
     GrabVector* hkpRigidBody_getTransform(const GrabVector*);
 };
@@ -162,7 +162,7 @@ struct GrabWorld
     virtual void v0c0();
     virtual void v0c4();
     virtual bool Cast(GrabRay*);
-    void FUN_005533c0();
+    void GetLocalData_005533c0();
 };
 struct GrabShape
 {
@@ -445,9 +445,9 @@ struct GrabRef
     virtual bool IsStateValid();
 
     bool Projectile_IsFlagSet(int);
-    GrabCell* FUN_008d6f30();
+    GrabCell* GetParentCell_008d6f30_2();
     void* BSFile_GetDevice();
-    GrabRef* FUN_0044ddc0();
+    GrabRef* GetFlags_0044ddc0_2();
     GrabMatrix* NiAVObject_GetWorldRotate();
 };
 struct GrabCell
@@ -460,6 +460,7 @@ struct GrabSave
 };
 struct GrabConstraint
 {
+    static void operator delete(void* memory, unsigned int size);
     virtual void v000();
     virtual void v004();
     virtual void v008();
@@ -508,7 +509,7 @@ struct GrabConstraint
 struct GrabPointer
 {
     GrabConstraint* ptr;
-    GrabPointer& FUN_0066b0d0(GrabConstraint*);
+    GrabPointer& Reset_Class_0066b0d0(GrabConstraint*);
     GrabConstraint* Modelloader_GetReferencedThis();
 };
 struct GrabHost
@@ -917,47 +918,47 @@ struct GrabHost
     float mass;
     float distance;
     void GetCameraPosAndDir(GrabPoint*, GrabPoint*, bool);
-    GrabFilter* FUN_00931ed0(int*);
+    GrabFilter* MobileObject_DeleteCurrentProcess(int*);
     void SetEffectValue(int, float, GrabRef*);
     void PlayerCharacter_DestroyMouseSpring();
-    GrabController* FUN_009306d0();
+    GrabController* GetCharController_009306d0();
     void PlayerCharacter_CreateMouseSpring(GrabRef*, int, float);
 };
-extern Setting DAT_011e0b1c;
-extern Setting DAT_011d18a8, DAT_011d183c, DAT_011d1728, DAT_011d1604;
-extern Setting DAT_011d1a08, DAT_011d1c7c, DAT_011d1b44, DAT_011d177c;
-extern Setting DAT_011d1260, DAT_011d0048, DAT_011d0220, DAT_011d0e4c;
-extern Setting DAT_011d0358, DAT_011cfeec, DAT_011d08c8, DAT_011d0ffc;
-extern GrabSave* DAT_011ddf38;
-extern const GrabPoint DAT_011a9484;
-extern const float DAT_01017868;
-extern const double DAT_01020998, DAT_0101ffa0, DAT_01018a90, DAT_01011588;
+extern Setting bAllowHavokGrabTheLiving;
+extern Setting fMagicTelekinesisComplexSpringDamping, fMagicTelekinesisComplexSpringElasticity, fMagicTelekinesisComplexObjectDamping, fMagicTelekinesisComplexMaxForce;
+extern Setting fMagicTelekinesisSpringDamping, fMagicTelekinesisSpringElasticity, fMagicTelekinesisObjectDamping, fMagicTelekinesisMaxForce;
+extern Setting fZKeyMaxForceWeightLow, fZKeyMaxForceWeightHigh, fZKeyMaxForceScaleHigh, fZKeyMaxForceScaleLow;
+extern Setting fZKeySpringDamping, fZKeySpringElasticity, fZKeyObjectDamping, fZKeyMaxForce;
+extern GrabSave* g_BGSSaveLoadGame_011ddf38;
+extern const GrabPoint xkUp_011a9484;
+extern const float kFloat_20_01017868;
+extern const double kDouble_5, g_thresholdA, kDouble_0p2, kDouble_0p5_01011588;
 GrabPhysics* bhkRigidBody_FindHeaviestRigidBody(GrabRef*);
 int GetBSXFlags(GrabRef*, int);
 bool Script_SetActionFlag(int, void*, unsigned);
 void bhkRigidBody_CalculateTotalCenterOfMass(GrabRef*, GrabVector*, float*);
 bool Interface_IsActivatePickFuzzy();
 GrabPhysics* ViewCaster_GetFuzzyBody();
-GrabRef* FUN_004b5a20(GrabBody*);
+GrabRef* Getbhk(GrabBody*);
 GrabRef* TESObjectREFR_FindReferenceFor3D(GrabRef*);
 GrabPhysics* bhkEntity_Getbhk(GrabBody*);
 void Interface_GetActivatePickLocation(GrabPoint*);
-void FUN_00553fc0(GrabVector*, const GrabPoint*);
-void FUN_00458620(GrabPoint*, const GrabVector*);
+void NI2HKNS(GrabVector*, const GrabPoint*);
+void SetNiPoint3FromHkVector4_00458620(GrabPoint*, const GrabVector*);
 float HK2NI(float);
-float BSMAX_00404010(float, float);
+float PrjMax_00404010(float, float);
 float BSMIN(float, float);
 float TESHavokUtilities_GetSceneGraphMass(GrabRef*);
 float LinearInterpolate(float, float, float, float, float);
 
 // @fnv 0x0095f930
-// src: COMMUNITY 0x0095f930
+// src: XBOX_RETAIL_PDB 0x0095f930
 // pdb: PlayerCharacter::CreateMouseSpring | PlayerCharacter.obj | retail, upstream name already matches, high
 // pdb params: apObject, aeGrabType, afDistance
 // pdb locals: pprojectile, pgrenade, pbody, pav, pw, fmassTotal, dir, bcomplex, hkvCenterOfMass, hktemp, ci, hkv, phkbody, pcon, point, bnormalGrabSuccess, fltr, pd, ppickedAV, pcol, prb, ppickedRef, springLoc, pbhkbody ...
 void GrabHost::PlayerCharacter_CreateMouseSpring(GrabRef* apObject, int aeGrabType, float afDistance)
 {
-    if (!*DAT_011e0b1c.FUN_00408d60() && apObject->IsDead() && !apObject->AllowGrab(0))
+    if (!*bAllowHavokGrabTheLiving.Bool_00408d60() && apObject->IsDead() && !apObject->AllowGrab(0))
         return;
     if (apObject && apObject->IsActor())
     {
@@ -969,7 +970,7 @@ void GrabHost::PlayerCharacter_CreateMouseSpring(GrabRef* apObject, int aeGrabTy
                 return;
         }
     }
-    if (apObject && apObject->FUN_008d6f30())
+    if (apObject && apObject->GetParentCell_008d6f30_2())
     {
         GrabRef* root = apObject->Get3D();
         GrabPhysics* physics = bhkRigidBody_FindHeaviestRigidBody(root);
@@ -981,39 +982,39 @@ void GrabHost::PlayerCharacter_CreateMouseSpring(GrabRef* apObject, int aeGrabTy
             mode = aeGrabType;
             distance = afDistance;
             GrabConstraintData data;
-            data.FUN_004b4f40();
+            data.hkMouseSpringActionCinfo();
             float ignored = 0.0f;
             GrabVector center;
-            center.FUN_006815c0();
+            center.GetItem_Class_006815c0();
             if (character && apObject->IsDead())
                 bhkRigidBody_CalculateTotalCenterOfMass(root, &center, &ignored);
             else
                 physics->GetNavMeshData(&center);
             GrabPoint direction;
-            direction.FUN_006815c0();
+            direction.GetItem_Class_006815c0();
             GrabPoint origin;
-            origin.FUN_006815c0();
+            origin.GetItem_Class_006815c0();
             GetCameraPosAndDir(&origin, &direction, true);
             bool selected = false;
-            GrabWorld* world = apObject->FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
-            if (mode == 1 && world && !DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
+            GrabWorld* world = apObject->GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld();
+            if (mode == 1 && world && !g_BGSSaveLoadGame_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
             {
                 if (!Interface_IsActivatePickFuzzy() || !ViewCaster_GetFuzzyBody())
                 {
                     GrabRay ray;
-                    ray.FUN_004a3c20();
+                    ray.bhkPickData();
                     GrabFilter filter(0);
                     filter.CFilter_SetLayer(0x24);
                     int filterTemp;
-                    filter.CFilter_SetGroup(FUN_00931ed0(&filterTemp)->CFilter_GetGroup());
+                    filter.CFilter_SetGroup(MobileObject_DeleteCurrentProcess(&filterTemp)->CFilter_GetGroup());
                     ray.bhkPickData_SetFilter(filter.bits);
                     ray.bhkPickData_SetFrom(&origin);
                     ray.bhkPickData_SetLength(&(direction * distance));
                     if (world->Cast(&ray))
                     {
                         GrabBody* hit = ray.bhkPickData_GethkRigidBody();
-                        GrabRef* hitRef = FUN_004b5a20(hit);
-                        GrabRef* hitNode = hitRef ? hitRef->FUN_0044ddc0() : 0;
+                        GrabRef* hitRef = Getbhk(hit);
+                        GrabRef* hitNode = hitRef ? hitRef->GetFlags_0044ddc0_2() : 0;
                         GrabRef* resolved = TESObjectREFR_FindReferenceFor3D(hitNode);
                         if (hit && resolved == apObject)
                         {
@@ -1034,8 +1035,8 @@ void GrabHost::PlayerCharacter_CreateMouseSpring(GrabRef* apObject, int aeGrabTy
                 {
                     GrabPoint picked;
                     Interface_GetActivatePickLocation(&picked);
-                    if (!DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
-                        distance = (picked - origin).FUN_00457990();
+                    if (!g_BGSSaveLoadGame_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
+                        distance = (picked - origin).Length_00457990();
                     data.position.SetFromScaledVector3(picked);
                     GrabPhysics* pickedPhysics = ViewCaster_GetFuzzyBody();
                     data.body = pickedPhysics->Bipedanim_GetReferenceFlagsOrZero();
@@ -1046,39 +1047,39 @@ void GrabHost::PlayerCharacter_CreateMouseSpring(GrabRef* apObject, int aeGrabTy
             {
                 data.position.SetQuaternionComponentsFromVector(&center);
                 GrabVector position;
-                position.FUN_006815c0();
+                position.GetItem_Class_006815c0();
                 if (character)
                 {
                     GrabVector scratch;
-                    scratch.FUN_006815c0();
+                    scratch.GetItem_Class_006815c0();
                     GrabVector rotated;
-                    rotated.FUN_006815c0();
-                    FUN_00553fc0(&rotated, &(root->NiAVObject_GetWorldRotate()->FUN_004b4500(&DAT_011a9484)));
+                    rotated.GetItem_Class_006815c0();
+                    NI2HKNS(&rotated, &(root->NiAVObject_GetWorldRotate()->Transform_004b4500(&xkUp_011a9484)));
                     data.position.ApplyToAction(&position);
                     position.hkVector4_add4(&rotated);
                     data.position.SetQuaternionComponentsFromVector(&position);
                 }
-                if (!DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
+                if (!g_BGSSaveLoadGame_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
                 {
                     GrabPoint point;
-                    point.FUN_006815c0();
-                    FUN_00458620(&point, data.position.ApplyToAction(&position));
-                    distance = (point - origin).FUN_00457990();
+                    point.GetItem_Class_006815c0();
+                    SetNiPoint3FromHkVector4_00458620(&point, data.position.ApplyToAction(&position));
+                    distance = (point - origin).Length_00457990();
                 }
                 data.body = physics->Bipedanim_GetReferenceFlagsOrZero();
             }
             if (mode == 1)
-                SetEffectValue(5, DAT_01017868, apObject);
+                SetEffectValue(5, kFloat_20_01017868, apObject);
             GrabBody* body = data.body;
-            if (!body->FUN_0044ddc0() || body->hkpRigidBody_getMotionType() == 5 || body->hkpRigidBody_getMotionType() == 4)
+            if (!body->GetFlags_0044ddc0_2() || body->hkpRigidBody_getMotionType() == 5 || body->hkpRigidBody_getMotionType() == 4)
             {
                 PlayerCharacter_DestroyMouseSpring();
                 return;
             }
-            GrabController* controller = FUN_009306d0();
+            GrabController* controller = GetCharController_009306d0();
             if (controller)
             {
-                float minDistance = HK2NI(controller->GetSettingFloat()) + DAT_01020998;
+                float minDistance = HK2NI(controller->GetSettingFloat()) + kDouble_5;
                 if (distance < minDistance)
                     distance = minDistance;
             }
@@ -1086,17 +1087,17 @@ void GrabHost::PlayerCharacter_CreateMouseSpring(GrabRef* apObject, int aeGrabTy
             {
                 if (character)
                 {
-                    data.f30 = *DAT_011d18a8.Setting_Float_00403e20();
-                    data.f34 = *DAT_011d183c.Setting_Float_00403e20();
-                    data.f3c = *DAT_011d1728.Setting_Float_00403e20();
-                    data.f38 = *DAT_011d1604.Setting_Float_00403e20();
+                    data.f30 = *fMagicTelekinesisComplexSpringDamping.Float_00403e20();
+                    data.f34 = *fMagicTelekinesisComplexSpringElasticity.Float_00403e20();
+                    data.f3c = *fMagicTelekinesisComplexObjectDamping.Float_00403e20();
+                    data.f38 = *fMagicTelekinesisComplexMaxForce.Float_00403e20();
                 }
                 else
                 {
-                    data.f30 = *DAT_011d1a08.Setting_Float_00403e20();
-                    data.f34 = *DAT_011d1c7c.Setting_Float_00403e20();
-                    data.f3c = *DAT_011d1b44.Setting_Float_00403e20();
-                    data.f38 = *DAT_011d177c.Setting_Float_00403e20();
+                    data.f30 = *fMagicTelekinesisSpringDamping.Float_00403e20();
+                    data.f34 = *fMagicTelekinesisSpringElasticity.Float_00403e20();
+                    data.f3c = *fMagicTelekinesisObjectDamping.Float_00403e20();
+                    data.f38 = *fMagicTelekinesisMaxForce.Float_00403e20();
                 }
             }
             else
@@ -1105,48 +1106,48 @@ void GrabHost::PlayerCharacter_CreateMouseSpring(GrabRef* apObject, int aeGrabTy
                 float linearScale = 1.0f;
                 if (target->IsDead())
                 {
-                    float upper = *DAT_011d1260.Setting_Float_00403e20();
-                    float lower = *DAT_011d0048.Setting_Float_00403e20();
-                    float minScale = *DAT_011d0220.Setting_Float_00403e20();
-                    float maxScale = *DAT_011d0e4c.Setting_Float_00403e20();
-                    float clamped = BSMIN(lower, BSMAX_00404010(upper, TESHavokUtilities_GetSceneGraphMass(root)));
+                    float upper = *fZKeyMaxForceWeightLow.Float_00403e20();
+                    float lower = *fZKeyMaxForceWeightHigh.Float_00403e20();
+                    float minScale = *fZKeyMaxForceScaleHigh.Float_00403e20();
+                    float maxScale = *fZKeyMaxForceScaleLow.Float_00403e20();
+                    float clamped = BSMIN(lower, PrjMax_00404010(upper, TESHavokUtilities_GetSceneGraphMass(root)));
                     angularScale *= LinearInterpolate(maxScale, minScale, lower, upper, clamped);
                     bool allCharacter = true;
-                    for (int i = 0; i < body->GetRefList_009604f0()->GetShortAtOffset4() && allCharacter; ++i)
+                    for (int i = 0; i < body->GetRefs_009604f0()->GetShortAtOffset4() && allCharacter; ++i)
                     {
-                        GrabShape* shape = (*body->GetRefList_009604f0()->GetElementAddress_0096a370(i))->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                        GrabShape* shape = (*body->GetRefs_009604f0()->GetElementAddress(i))->GetFormID_0084e3a0_2();
                         allCharacter = shape->GetType() == 0xb;
                     }
                     if (allCharacter)
                     {
-                        linearScale *= DAT_0101ffa0;
-                        angularScale *= DAT_01018a90;
+                        linearScale *= g_thresholdA;
+                        angularScale *= kDouble_0p2;
                     }
                 }
                 else if (physics->bhkWorldObject_GetCollisionFilter().CFilter_GetLayer() == 0xe)
                 {
-                    linearScale *= DAT_0101ffa0;
-                    angularScale *= DAT_01011588;
+                    linearScale *= g_thresholdA;
+                    angularScale *= kDouble_0p5_01011588;
                 }
-                data.f30 = *DAT_011d0358.Setting_Float_00403e20();
-                data.f34 = *DAT_011cfeec.Setting_Float_00403e20() * linearScale;
-                data.f3c = *DAT_011d08c8.Setting_Float_00403e20();
-                data.f38 = *DAT_011d0ffc.Setting_Float_00403e20() * angularScale;
+                data.f30 = *fZKeySpringDamping.Float_00403e20();
+                data.f34 = *fZKeySpringElasticity.Float_00403e20() * linearScale;
+                data.f3c = *fZKeyObjectDamping.Float_00403e20();
+                data.f38 = *fZKeyMaxForce.Float_00403e20() * angularScale;
             }
             GrabVector localPosition;
-            localPosition.FUN_006815c0();
+            localPosition.GetItem_Class_006815c0();
             GrabVector localRotation;
-            localRotation.FUN_006815c0();
+            localRotation.GetItem_Class_006815c0();
             data.position.ApplyToAction(&localPosition);
             localPosition.hkVector4_sub4(body->hkpRigidBody_getPosition());
             data.angular.ApplyToAction(&localRotation)
-                ->hkVector4_setRotatedInverseDir(&body->hkpRigidBody_getTransform(&localPosition)->FUN_006815c0());
+                ->hkVector4_setRotatedInverseDir(&body->hkpRigidBody_getTransform(&localPosition)->GetItem_Class_006815c0());
             data.angular.SetQuaternionComponentsFromVector(&localRotation);
-            target->FUN_008d6f30()->TESObjectCELL_GetbhkWorld()->FUN_005533c0();
-            constraint.FUN_0066b0d0(new GrabConstraint(&data));
+            target->GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld()->GetLocalData_005533c0();
+            constraint.Reset_Class_0066b0d0(new GrabConstraint(&data));
             GrabConstraint* created = constraint.Modelloader_GetReferencedThis();
-            created->SetWorld(target->FUN_008d6f30()->TESObjectCELL_GetbhkWorld());
-            target->FUN_008d6f30()->TESObjectCELL_GetbhkWorld()->FUN_005533c0();
+            created->SetWorld(target->GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld());
+            target->GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld()->GetLocalData_005533c0();
             mass = TESHavokUtilities_GetSceneGraphMass(apObject->Get3D());
         }
         else if (aeGrabType == 2)
@@ -1160,7 +1161,7 @@ void GrabHost::PlayerCharacter_CreateMouseSpring(GrabRef* apObject, int aeGrabTy
 }
 
 #include <xmmintrin.h>
-namespace fnv_00960520 {
+namespace fnv_UpdateMouseSpring {
 #include <xmmintrin.h>
 /* UNVERIFIED previous contributor's C++ reconstruction, 2026-10-23; preserved for official recheck. */
 
@@ -1408,18 +1409,18 @@ struct RefHandle
 {
     VObj* Get();
 };
-extern VObj* DAT_011dea3c;
-extern Setting DAT_011d0664;
-extern Setting DAT_011cffc4;
-extern Setting DAT_011d1308;
-extern Setting DAT_011d0808;
-extern Setting DAT_011d04d8;
-extern Setting DAT_011d037c;
-extern const double DAT_01012070;
-extern const double DAT_01072f98;
-extern const double DAT_0101a6b0;
-extern const double DAT_01012060;
-extern const double DAT_01020998;
+extern VObj* g_thePlayer_011dea3c_2;
+extern Setting fZKeyMaxContactDistance;
+extern Setting fZKeyMaxContactMassRatio;
+extern Setting fZKeyComplexHelperMinDistance;
+extern Setting fZKeyComplexHelperScale;
+extern Setting fZKeyComplexHelperWeightMin;
+extern Setting fZKeyComplexHelperWeightMax;
+extern const double g_maxLen_01012070;
+extern const double kDouble_96;
+extern const double b4225_kCompareConst;
+extern const double _gModifierZero_01012060;
+extern const double kDouble_5;
 VObj* GetPf8(VObj* apEnt);
 VObj* LookupForm(int aphkCol);
 VObj* AsActor(VObj* p);
@@ -1432,19 +1433,19 @@ float MinF(float a, float b);
 float Lerp(float a, float b, float c, float d, float e);
 void ToNiPoint(NiPoint3* out, HkVec* in);
 void ApplyImpulse(VObj* p, NiPoint3* v, int flag);
-}  // namespace fnv_00960520
+}  // namespace fnv_UpdateMouseSpring
 
 
 // Legacy grab state referenced by this reconstruction lies beyond Projectile.
 // Keep its original offsets until the function's owning type is identified.
 // @fnv 0x00960520
-// src: XBOX_PDB 0x00960520
+// src: XBOX_RETAIL_PDB 0x00960520
 // pdb: PlayerCharacter::UpdateMouseSpring | PlayerCharacter.obj | retail, upstream name already matches, high
 // pdb params: afTimeDelta
 // pdb locals: pcollector, dir, origin, fpickLength, fmodelRadius, phkbody, springPos, pcon, filter, pd, pbhkbody, fhitFraction, i, pav, point, pref, lostPick, boundCenter, pObj, ppickedRef, connectionPoint, bcomplex, springPoint, fmassRatio ...
 void Projectile::PlayerCharacter_UpdateMouseSpring(int afTimeDelta)
 {
-    using namespace fnv_00960520;
+    using namespace fnv_UpdateMouseSpring;
     if ((*reinterpret_cast<VObj**>(reinterpret_cast<char*>(this) + 0x638)) == 0 || (*reinterpret_cast<RefHandle*>(reinterpret_cast<char*>(this) + 0x634)).Get() == 0 || (*reinterpret_cast<RefHandle*>(reinterpret_cast<char*>(this) + 0x634)).Get()->GetRace() == 0)
     {
         Explode();
@@ -1465,24 +1466,24 @@ void Projectile::PlayerCharacter_UpdateMouseSpring(int afTimeDelta)
     VObj* weapon = (*reinterpret_cast<RefHandle*>(reinterpret_cast<char*>(this) + 0x634)).Get()->GetBase();
     VObj* shooter = GetPf8(weapon);
     Handle owner = shooter->GetHandle();
-    owner.Assign(DAT_011dea3c->GetHandle2().Get());
+    owner.Assign(g_thePlayer_011dea3c_2->GetHandle2().Get());
     ray.SetHandle(owner);
     ray.SetOrigin(&pos);
     ray.SetDir(dir.Scale(speed));
     Obj430 hits;
     ray.Run(&hits);
-    VObj* world = DAT_011dea3c->GetCombat()->GetNode();
+    VObj* world = g_thePlayer_011dea3c_2->GetCombat()->GetNode();
     if (world->vTest(&ray))
     {
         float frac = 1.0f;
-        for (int i = 0; frac == DAT_01012070 && i < hits.GetList()->Count(); i++)
+        for (int i = 0; frac == g_maxLen_01012070 && i < hits.GetList()->Count(); i++)
         {
             Obj4A0 hit(hits.GetList()->At(i));
             VObj* form = LookupForm(hit.iRef);
             if (form != 0)
             {
                 VObj* actor = AsActor(form);
-                if (actor != 0 && actor != (*reinterpret_cast<VObj**>(reinterpret_cast<char*>(this) + 0x638)) && actor != DAT_011dea3c)
+                if (actor != 0 && actor != (*reinterpret_cast<VObj**>(reinterpret_cast<char*>(this) + 0x638)) && actor != g_thePlayer_011dea3c_2)
                 {
                     frac = hit.fValue;
                 }
@@ -1501,9 +1502,9 @@ void Projectile::PlayerCharacter_UpdateMouseSpring(int afTimeDelta)
         ray2.SetOrigin(&pos);
         NiPoint3 tgt = *(*reinterpret_cast<VObj**>(reinterpret_cast<char*>(this) + 0x638))->vGet1D0()->Get3D()->GetPos();
         ray2.SetTarget(&tgt);
-        if (DAT_011dea3c->GetCombat() != 0)
+        if (g_thePlayer_011dea3c_2->GetCombat() != 0)
         {
-            VObj* world2 = DAT_011dea3c->GetCombat()->GetNode();
+            VObj* world2 = g_thePlayer_011dea3c_2->GetCombat()->GetNode();
             if (world2->vTest(&ray2))
             {
                 VObj* hitId = ray2.GetHit();
@@ -1526,7 +1527,7 @@ void Projectile::PlayerCharacter_UpdateMouseSpring(int afTimeDelta)
     delta.SetTransformedPos(&xf, &vel);
     delta.AddVec(&dirv);
     float len = ClampF(delta.Delta().Length3());
-    if ((*reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x63c)) != 3 && len > DAT_01072f98)
+    if ((*reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x63c)) != 3 && len > kDouble_96)
     {
         Explode();
         return;
@@ -1550,7 +1551,7 @@ void Projectile::PlayerCharacter_UpdateMouseSpring(int afTimeDelta)
         }
     }
     float ratio = best / weapon->GetRadius();
-    if (len > *DAT_011d0664.Setting_Float_00403e20() && ratio > *DAT_011cffc4.Setting_Float_00403e20())
+    if (len > *fZKeyMaxContactDistance.Float_00403e20() && ratio > *fZKeyMaxContactMassRatio.Float_00403e20())
     {
         Explode();
         return;
@@ -1577,14 +1578,14 @@ void Projectile::PlayerCharacter_UpdateMouseSpring(int afTimeDelta)
             node = node->GetNext();
         }
     }
-    if (target != 0 && flagA && len > *DAT_011d1308.Setting_Float_00403e20())
+    if (target != 0 && flagA && len > *fZKeyComplexHelperMinDistance.Float_00403e20())
     {
-        float force = *DAT_011d0808.Setting_Float_00403e20() * (len - *DAT_011d1308.Setting_Float_00403e20()) / len;
-        float fScaledValue = *DAT_011d04d8.Setting_Float_00403e20();
-        float fMin = *DAT_011d037c.Setting_Float_00403e20();
-        float scale = MinF(fMin, MaxF(fScaledValue, fnv_00960520::GetScale(target)));
+        float force = *fZKeyComplexHelperScale.Float_00403e20() * (len - *fZKeyComplexHelperMinDistance.Float_00403e20()) / len;
+        float fScaledValue = *fZKeyComplexHelperWeightMin.Float_00403e20();
+        float fMin = *fZKeyComplexHelperWeightMax.Float_00403e20();
+        float scale = MinF(fMin, MaxF(fScaledValue, fnv_UpdateMouseSpring::GetScale(target)));
         float t = Lerp(0.0f, 1.0f, fMin, fScaledValue, scale);
-        HkVec mul(force * DAT_0101a6b0 * t);
+        HkVec mul(force * b4225_kCompareConst * t);
         delta.MulVec(&mul);
         if (flagB || (*reinterpret_cast<VObj**>(reinterpret_cast<char*>(this) + 0x638))->vIsDead())
         {
@@ -1609,11 +1610,11 @@ void Projectile::PlayerCharacter_UpdateMouseSpring(int afTimeDelta)
     if (pick != 0)
     {
         NiPoint3 step = dir.Scale(speed);
-        if (dir.z < DAT_01012060)
+        if (dir.z < _gModifierZero_01012060)
         {
             step.z = 0.0f;
-            float horiz = step.FUN_00457910();
-            float range = ClampF(pick->GetRange()) + fnv_00960520::DAT_01020998;
+            float horiz = step.NiPoint3_UnitizeGetLength();
+            float range = ClampF(pick->GetRange()) + fnv_UpdateMouseSpring::kDouble_5;
             if (horiz < range)
             {
                 float extra = range - horiz;

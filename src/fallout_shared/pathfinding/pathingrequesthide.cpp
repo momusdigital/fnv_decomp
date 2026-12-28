@@ -22,23 +22,24 @@ class HideActorView
 {
 public:
     PathingLocation* hkpAabbPhantom_getAabb();
-    float FUN_00885bd0();
+    float GetActorCombatMultiplier();
 };
 
 struct HidePathView
 {
-    void FUN_006d2c00();
+    void SetUnused();
 };
 
 // @fnv 0x006e5640
+// src: XBOX_DEBUG_PDB 0x006e5640
 // pdb: PathingRequestHide::PathingRequestHide | PathingRequestHide.obj | debug, call graph, high
 // pdb params: aRequest
 PathingRequestHide::PathingRequestHide(Actor* aRequest)
     : PathingRequest(reinterpret_cast<PathingRequestOwner*>(aRequest))
 {
     ThreatLocation = *reinterpret_cast<HideActorView*>(aRequest)->hkpAabbPhantom_getAabb();
-    fMinHideDistance = reinterpret_cast<HideActorView*>(aRequest)->FUN_00885bd0();
-    reinterpret_cast<HidePathView*>(&Destination)->FUN_006d2c00();
+    fMinHideDistance = reinterpret_cast<HideActorView*>(aRequest)->GetActorCombatMultiplier();
+    reinterpret_cast<HidePathView*>(&Destination)->SetUnused();
 }
 
 // The original cleanup entry omits a vtable write. Apply novtable after
@@ -47,12 +48,14 @@ class __declspec(novtable) PathingRequestHide;
 
 // Destroys the embedded location and the base request.
 // @fnv 0x006e55e0
+// src: XBOX_DEBUG_PDB 0x006e55e0
 // pdb: PathingRequestHide::~PathingRequestHide | PathingRequestHide.obj | debug, upstream name already matches, high
 PathingRequestHide::~PathingRequestHide()
 {}
 
 // Saves the base request, hide location, and hide distance.
 // @fnv 0x006e5740
+// src: XBOX_RETAIL_PDB 0x006e5740
 // pdb: PathingRequestHide::SaveGame | PathingRequestHide.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 void PathingRequestHide::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
@@ -64,6 +67,7 @@ void PathingRequestHide::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // Loads the base request, hide location, and hide distance.
 // @fnv 0x006e5790
+// src: XBOX_RETAIL_PDB 0x006e5790
 // pdb: PathingRequestHide::LoadGame | PathingRequestHide.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void PathingRequestHide::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -75,11 +79,11 @@ void PathingRequestHide::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // Copies the base request, hide location, and hide distance.
 // @fnv 0x006e56f0
-// src: XBOX_PDB 0x006e56f0
+// src: XBOX_RETAIL_PDB 0x006e56f0
 // pdb: PathingRequestHide::CopyTo | PathingRequestHide.obj | retail, vtable slot, high
 // pdb params: apDest
 // pdb locals: pdest
-void PathingRequestHide::CopyTo_006e56f0(PathingRequest* apDest)
+void PathingRequestHide::PathingRequestHide_CopyTo(PathingRequest* apDest)
 {
     PathingRequestHide* pdest = static_cast<PathingRequestHide*>(apDest);
     PathingRequest::CopyTo(pdest);

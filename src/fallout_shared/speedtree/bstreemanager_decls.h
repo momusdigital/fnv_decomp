@@ -9,13 +9,13 @@
 #include <new>
 #include "../../../include/BSTreeManager.h"
 #include "../../../include/NiPointer.h"
-extern BSTreeManager* DAT_011d5c48;
+extern BSTreeManager* g_pBSTreeManager;
 extern TES* g_TES;
 void BSTreeManager_Destroy();
 void* BSTreeManager_GetInstance(bool);
 void SetGlobalValue(bool);
 void SetGlobalFloatFromUInt(unsigned int);
 void ClampAndStoreValue(float);
-extern float DAT_011fd890;
-extern float DAT_011adce0;
+extern float g_fParticleShaderToggleValue;
+extern float g_fParticleConstantZ;
 #endif

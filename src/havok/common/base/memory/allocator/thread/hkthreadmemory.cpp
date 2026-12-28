@@ -2,7 +2,7 @@
 // src/havok/common/base/memory/allocator/thread/hkthreadmemory.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/thread/hkthreadmemory.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00d2c3a0_class
+struct hkThreadMemory_setMemory_Class
 {
     void* m0;
     void* m4;
@@ -12,7 +12,7 @@ struct FUN_00d2c3a0_class
 
 // @fnv 0x00d2c3a0
 // src: HAVOK_LIB 0x00d2c3a0
-void FUN_00d2c3a0_class::hkThreadMemory_setMemory(void* pFirst, void* pSecond)
+void hkThreadMemory_setMemory_Class::hkThreadMemory_setMemory(void* pFirst, void* pSecond)
 {
     if (pFirst)
     {
@@ -42,7 +42,7 @@ struct FUNClass
 };
 // If value is at most 0x2000, fills output with count values from generate(value); otherwise delegates to unk04->process.
 // @fnv 0x00d2c030
-// src: HAVOK_LIB 0x00d2c030
+// src: XBOX_RETAIL_PDB 0x00d2c030
 // pdb: hkThreadMemory::blockAllocBatch | hkThreadMemory.obj | retail, upstream name already matches, high
 // pdb params: ptrsOut, numPtrs, blockSize
 void FUNClass::hkThreadMemory_blockAllocBatch(int* ptrsOut, int numPtrs, int blockSize)
@@ -77,6 +77,7 @@ struct Owner
 };
 // If threshold is at most 0x2000, calls check on each value; otherwise forwards values, count and threshold to helper->dispatch.
 // @fnv 0x00d2c090
+// src: XBOX_RETAIL_PDB 0x00d2c090
 // pdb: hkThreadMemory::blockFreeBatch | hkThreadMemory.obj | retail, vtable slot, high
 // pdb params: ptrsIn, numPtrs, blockSize
 void Owner::ProcessValues(unsigned int* ptrsIn, int numPtrs, int blockSize)
@@ -96,7 +97,7 @@ struct ComponentValue
     int unk04;
 };
 
-struct Target : FUN_00d2c3a0_class
+struct Target : hkThreadMemory_setMemory_Class
 {
     int unk0C;
     ComponentValue values[16];
@@ -236,7 +237,7 @@ struct D2C520ThreadMemory
 };
 
 // @fnv 0x00d2c520
-// src: HAVOK_LIB 0x00d2c520
+// src: XBOX_RETAIL_PDB 0x00d2c520
 // pdb: hkThreadMemory::clearRow | hkThreadMemory.obj | retail, upstream name already matches, high
 // pdb params: rowIndex
 // pdb locals: ptrs
@@ -255,7 +256,7 @@ void D2C520ThreadMemory::hkThreadMemory_clearRow(int rowIndex)
     }
 }
 
-namespace fnv_00d2c5a0 {
+namespace fnv_hkThreadMemory_blockAlloc {
 struct FreeNode
 {
     FreeNode* next;
@@ -270,7 +271,7 @@ struct OverflowHandler
     virtual void f0();
     virtual FreeNode* f1(int);
 };
-struct Allocator : FUN_00d2c3a0_class
+struct Allocator : hkThreadMemory_setMemory_Class
 {
     FreeBlock blocks[25];
     int unkD4;
@@ -303,9 +304,9 @@ FreeNode* Allocator::hkThreadMemory_blockAlloc(int size)
     }
     return ((OverflowHandler*)m4)->f1(size);
 }
-}  // namespace fnv_00d2c5a0
+}  // namespace fnv_hkThreadMemory_blockAlloc
 
-extern void hkMemUtil_memCpy_00d2caa0(void* res, int a1, int n);
+extern void hkMemUtil_memCpy(void* res, int a1, int n);
 
 struct SelfCls
 {
@@ -313,47 +314,47 @@ struct SelfCls
     virtual void* vslot1(void* p);
     virtual void vslot2(int a, int b);
 
-    void* hkThreadMemory_bufRealloc(int pold, int oldNum, FUN_00d2c3a0_class* reqNumInOut);
+    void* hkThreadMemory_bufRealloc(int pold, int oldNum, hkThreadMemory_setMemory_Class* reqNumInOut);
 };
 
 // @fnv 0x00d2c6d0
-// src: HAVOK_LIB 0x00d2c6d0
+// src: XBOX_RETAIL_PDB 0x00d2c6d0
 // pdb: hkThreadMemory::bufRealloc | hkThreadMemory.obj | retail, upstream name already matches, high
 // pdb params: pold, oldNum, reqNumInOut
-void* SelfCls::hkThreadMemory_bufRealloc(int pold, int oldNum, FUN_00d2c3a0_class* reqNumInOut)
+void* SelfCls::hkThreadMemory_bufRealloc(int pold, int oldNum, hkThreadMemory_setMemory_Class* reqNumInOut)
 {
     void* res = this->vslot1(reqNumInOut->m0);
     int n = (int)reqNumInOut->m0 < oldNum ? (int)reqNumInOut->m0 : oldNum;
-    hkMemUtil_memCpy_00d2caa0(res, pold, n);
+    hkMemUtil_memCpy(res, pold, n);
     this->vslot2(pold, oldNum);
     return res;
 }
 
-struct FUN_00d2c7a0_Slot
+struct hkThreadMemory_Slot
 {
     void* object;
     int unk04;
 };
 
-struct FUN_00d2c7a0_class
+struct hkThreadMemory_View
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    FUN_00d2c7a0_Slot slots[17];
+    hkThreadMemory_Slot slots[17];
     void __thiscall hkThreadMemory_clearRow(int index);
     void __thiscall hkThreadMemory_releaseCachedMemory();
 };
 
-// Iterates the 17 slots backwards and calls FUN_00d2c520 on each index whose slot holds an object.
+// Iterates the 17 slots backwards and calls clearRow on each index whose slot holds an object.
 // @fnv 0x00d2c7a0
-// src: HAVOK_LIB 0x00d2c7a0
+// src: XBOX_RETAIL_PDB 0x00d2c7a0
 // pdb: hkThreadMemory::releaseCachedMemory | hkThreadMemory.obj | retail, upstream name already matches, high
-void FUN_00d2c7a0_class::hkThreadMemory_releaseCachedMemory()
+void hkThreadMemory_View::hkThreadMemory_releaseCachedMemory()
 {
     int index = 16;
-    FUN_00d2c7a0_Slot* slot = slots + 16;
+    hkThreadMemory_Slot* slot = slots + 16;
     while (index >= 0)
     {
         if (slot->object)
@@ -363,17 +364,18 @@ void FUN_00d2c7a0_class::hkThreadMemory_releaseCachedMemory()
     }
 }
 
-struct FUN_00d60500
+struct hkSystemMemoryBlockServer
 {
     virtual void placeholder();
     unsigned int capacity;
     unsigned int count;
     void* storage;
     void* owner;
-    FUN_00d60500(void* parent, unsigned int requested);
+    hkSystemMemoryBlockServer(void* parent, unsigned int requested);
 };
 // @fnv 0x00d60500
-FUN_00d60500::FUN_00d60500(void* apOwner, unsigned int requested) : owner(apOwner), count(0), storage(0)
+// src: GUESS 0x00d60500 (confidence: high)
+hkSystemMemoryBlockServer::hkSystemMemoryBlockServer(void* apOwner, unsigned int requested) : owner(apOwner), count(0), storage(0)
 {
     if (!requested)
     {
@@ -396,7 +398,7 @@ int DispatchInterface::DispatchValue(void* const& value)
     return Dispatch(value);
 }
 
-struct FUN_00d2c020_class
+struct hkThreadMemory_bufFree_Class
 {
     virtual void __fastcall slot00(unsigned int value);
     virtual void __fastcall slot04(unsigned int value);
@@ -407,12 +409,12 @@ struct FUN_00d2c020_class
 
 // @fnv 0x00d2c020
 // src: HAVOK_SRC 0x00d2c020
-void __fastcall FUN_00d2c020_class::hkThreadMemory_bufFree(unsigned int value)
+void __fastcall hkThreadMemory_bufFree_Class::hkThreadMemory_bufFree(unsigned int value)
 {
     slot08(value);
 }
 
-struct FnvCpu_FUN_00d2c0f0_CpuInterface
+struct hkThreadMemory_getMemoryStatistics_FnvCpu_FUN_CpuInterface
 {
     virtual void slot00();
     virtual void slot04();
@@ -426,15 +428,15 @@ struct FnvCpu_FUN_00d2c0f0_CpuInterface
     virtual void slot24();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00d2c0f0_CpuOwner
+struct hkThreadMemory_getMemoryStatistics_FnvCpu_FUN_CpuOwner
 {
     unsigned int unk00;
-    FnvCpu_FUN_00d2c0f0_CpuInterface* target;
+    hkThreadMemory_getMemoryStatistics_FnvCpu_FUN_CpuInterface* target;
     void hkThreadMemory_getMemoryStatistics(int arg0);
 };
 // @fnv 0x00d2c0f0
 // src: HAVOK_SRC 0x00d2c0f0
-void FnvCpu_FUN_00d2c0f0_CpuOwner::hkThreadMemory_getMemoryStatistics(int arg0)
+void hkThreadMemory_getMemoryStatistics_FnvCpu_FUN_CpuOwner::hkThreadMemory_getMemoryStatistics(int arg0)
 {
     target->Invoke(arg0);
 }
@@ -544,23 +546,23 @@ void SizeClassTable::InitSizeClasses()
     }
 }
 
-struct FUN_00d2c600_bucket
+struct Free_bucket
 {
     void* m_pFirstNode;
     volatile int m_uiItemCount;
 };
 
-struct FUN_00d2c600_obj
+struct Free_Class
 {
     virtual void unk00();
     virtual void unk04();
     virtual void unk08(void* p, int size);
 };
 
-struct FUN_00d2c600_cls
+struct hkThreadMemory
 {
     int unk00;
-    FUN_00d2c600_obj* m_04;
+    Free_Class* m_04;
     int m_08;
 
     void hkThreadMemory_onRowFull(int rowIndex, void* p);
@@ -568,7 +570,7 @@ struct FUN_00d2c600_cls
 };
 
 // @fnv 0x00d2c600
-void FUN_00d2c600_cls::Free(void* apBlock, int size)
+void hkThreadMemory::Free(void* apBlock, int size)
 {
     if (apBlock != 0)
     {
@@ -583,7 +585,7 @@ void FUN_00d2c600_cls::Free(void* apBlock, int size)
             {
                 idx = *(int*)((char*)this + 0x104 + (((size - 1) >> 10) * 4));
             }
-            FUN_00d2c600_bucket* bucket = (FUN_00d2c600_bucket*)((char*)this + 0xc + idx * 8);
+            Free_bucket* bucket = (Free_bucket*)((char*)this + 0xc + idx * 8);
             if (bucket->m_uiItemCount >= m_08)
             {
                 hkThreadMemory_onRowFull(idx, apBlock);
@@ -604,7 +606,7 @@ void FUN_00d2c600_cls::Free(void* apBlock, int size)
     }
 }
 
-struct FUN_00d2c670_inner
+struct hkThreadMemory_canAllocTotal_inner
 {
     virtual void v00();
     virtual void v01();
@@ -618,22 +620,22 @@ struct FUN_00d2c670_inner
     virtual void Forward(int a);
 };
 
-struct FUN_00d2c670_cls
+struct hkThreadMemory_canAllocTotal_Class
 {
     void* m_00;
-    FUN_00d2c670_inner* m_04;
+    hkThreadMemory_canAllocTotal_inner* m_04;
 
     void hkThreadMemory_canAllocTotal(int a);
 };
 
 // @fnv 0x00d2c670
 // src: HAVOK_LIB 0x00d2c670
-void FUN_00d2c670_cls::hkThreadMemory_canAllocTotal(int a)
+void hkThreadMemory_canAllocTotal_Class::hkThreadMemory_canAllocTotal(int a)
 {
     m_04->Forward(a);
 }
 
-struct S_00d2c680_Inner
+struct hkThreadMemory_getAllocatedSize_Inner
 {
     virtual void v00();
     virtual void v04();
@@ -649,10 +651,10 @@ struct S_00d2c680_Inner
     virtual int v2c(int a0, int a1);
 };
 
-struct S_00d2c680_Cls
+struct hkThreadMemory_getAllocatedSize_Class
 {
     int unk00;
-    S_00d2c680_Inner* unk04;
+    hkThreadMemory_getAllocatedSize_Inner* unk04;
     int unk08;
     int unk0c;
     int unk10;
@@ -697,7 +699,7 @@ struct S_00d2c680_Cls
 
 // @fnv 0x00d2c680
 // src: HAVOK_LIB 0x00d2c680
-int S_00d2c680_Cls::hkThreadMemory_getAllocatedSize(int aiArg, int a1)
+int hkThreadMemory_getAllocatedSize_Class::hkThreadMemory_getAllocatedSize(int aiArg, int a1)
 {
     if (a1 <= 0x2000)
     {
@@ -757,7 +759,7 @@ struct Owner219
 };
 // Uses blockSizes[index] to release out directly when batchThreshold is zero; otherwise trims cache batches and pushes out onto its head.
 // @fnv 0x00d2c450
-// src: HAVOK_LIB 0x00d2c450
+// src: XBOX_RETAIL_PDB 0x00d2c450
 // pdb: hkThreadMemory::onRowFull | hkThreadMemory.obj | retail, upstream name already matches, high
 // pdb params: rowIndex, p
 // pdb locals: ptrs
@@ -788,7 +790,7 @@ void Owner219::hkThreadMemory_onRowFull(int rowIndex, Node219* p)
     caches[rowIndex].head = p;
 }
 
-extern "C" char DAT_010cacd0;
+extern "C" char hkThreadMemory_vtable;
 
 struct BlockEntry
 {
@@ -910,13 +912,13 @@ __declspec(noinline) void HKThreadMemory::InitSizeClasses()
     }
 }
 
-// Sets m0, clears 17 block entries, calls FUN_00d2c100 and FUN_00d2c3a0(0, 8), then returns this.
+// Sets m0, clears 17 block entries, calls InitSizeClasses and hkThreadMemory_setMemory(0, 8), then returns this.
 // @fnv 0x00d2c720
-// src: HAVOK_LIB 0x00d2c720
+// src: XBOX_RETAIL_PDB 0x00d2c720
 // pdb: hkThreadMemory::hkThreadMemory | hkThreadMemory.obj | retail, object-file gap fill, high
 HKThreadMemory* HKThreadMemory::hkThreadMemory_hkThreadMemory()
 {
-    m0 = &DAT_010cacd0;
+    m0 = &hkThreadMemory_vtable;
     BlockEntry* p = blocks;
     int n = 16;
     while (n >= 0)
@@ -931,8 +933,8 @@ HKThreadMemory* HKThreadMemory::hkThreadMemory_hkThreadMemory()
     return this;
 }
 
-namespace fnv_00d2c760 {
-extern "C" char DAT_010cacd0;
+namespace fnv_hkThreadMemory {
+extern "C" char hkThreadMemory_vtable;
 
 struct BlockEntry
 {
@@ -942,7 +944,7 @@ struct BlockEntry
     {}
 };
 
-struct ThreadMemoryView : FUN_00d2c3a0_class
+struct ThreadMemoryView : hkThreadMemory_setMemory_Class
 {
     BlockEntry blocks[17];
     int blockTable[17];
@@ -950,13 +952,13 @@ struct ThreadMemoryView : FUN_00d2c3a0_class
     int bigBlocks[8];
     void InitSizeClasses();
     void hkThreadMemory_setMemory(void* allocator, int limit);
-    ThreadMemoryView* hkThreadMemory_hkThreadMemory_00d2c760(void* memoryInstance);
+    ThreadMemoryView* hkThreadMemory_Construct(void* memoryInstance);
 };
 
 // src: HAVOK_LIB 0x00d2c3a0
 __declspec(noinline) void ThreadMemoryView::hkThreadMemory_setMemory(void* allocator, int limit)
 {
-    FUN_00d2c3a0_class::hkThreadMemory_setMemory(allocator, (void*)limit);
+    hkThreadMemory_setMemory_Class::hkThreadMemory_setMemory(allocator, (void*)limit);
 }
 
 __declspec(noinline) void ThreadMemoryView::InitSizeClasses()
@@ -964,13 +966,13 @@ __declspec(noinline) void ThreadMemoryView::InitSizeClasses()
     ((SizeClassTable*)this)->InitSizeClasses();
 }
 
-// Zeroes the 17 BlockEntry slots, calls FUN_00d2c100 and FUN_00d2c3a0(allocator, 8), then returns this.
+// Zeroes the 17 BlockEntry slots, calls InitSizeClasses and hkThreadMemory_setMemory(allocator, 8), then returns this.
 // @fnv 0x00d2c760
-// src: HAVOK_LIB 0x00d2c760
+// src: XBOX_RETAIL_PDB 0x00d2c760
 // pdb: hkThreadMemory::hkThreadMemory | hkThreadMemory.obj | retail, object-file gap fill, high
-ThreadMemoryView* ThreadMemoryView::hkThreadMemory_hkThreadMemory_00d2c760(void* memoryInstance)
+ThreadMemoryView* ThreadMemoryView::hkThreadMemory_Construct(void* memoryInstance)
 {
-    m0 = &DAT_010cacd0;
+    m0 = &hkThreadMemory_vtable;
     BlockEntry* entry = blocks;
     int remaining = 16;
     do
@@ -983,4 +985,4 @@ ThreadMemoryView* ThreadMemoryView::hkThreadMemory_hkThreadMemory_00d2c760(void*
     hkThreadMemory_setMemory(memoryInstance, 8);
     return this;
 }
-}  // namespace fnv_00d2c760
+}  // namespace fnv_hkThreadMemory

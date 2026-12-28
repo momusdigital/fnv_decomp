@@ -38,8 +38,8 @@ class TESAnimGroup : public NiRefObject
     TESAnimGroup(unsigned short asType);
     virtual ~TESAnimGroup();
 
-    void __thiscall FUN_005f22d0();
-    void* __thiscall FUN_005f22a0(unsigned int flags);
+    void __thiscall TESAnimGroup_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
     void __thiscall Animation_ResetVtableAndFinishScriptRunLock();
 
     struct AnimGroupSound
@@ -112,12 +112,12 @@ class TESAnimGroup : public NiRefObject
     void SetDecal(unsigned char decal);
     char GetMorphKey();
     void SetMorphKey(unsigned char key);
-    unsigned short GetAnimGroupType_0047d3b0();
+    unsigned short GetCalcLevelMax_0047d3b0();
     unsigned short GetWeapon();
-    bool IsPowerAttack_005f26c0();
-    void FUN_005f2820(unsigned int count);
-    bool FUN_005f3740(unsigned int action, float time);
-    float FUN_005f3780(int action);
+    bool IsPowerAttack();
+    void ResizeSoundList_005f2820(unsigned int count);
+    bool SetActionTime_005f3740(unsigned int action, float time);
+    float GetTime(int action);
     static void ParseAnimationGroupFilename(const char* filename, ANIM_GROUP_MOVE_ENUM& move,
                                             ANIM_GROUP_WEAPON_ENUM& weapon, bool& flag);
 };

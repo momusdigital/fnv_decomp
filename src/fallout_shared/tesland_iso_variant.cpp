@@ -6,7 +6,7 @@ int TruncateFloatToInt(float value);
 
 struct CacheLookup
 {
-    bool FUN_00a53c30(const char*, void*&);
+    bool GetAt(const char*, void*&);
 };
 
 struct CacheEntry
@@ -29,16 +29,16 @@ struct CacheEntry
 CacheLookup* GetArrayHolder();
 
 // @fnv 0x00b61940
-// src: COMMUNITY 0x00b61940
+// src: XBOX_RETAIL_PDB 0x00b61940
 // pdb: TallGrassShaderProperty::ContainsChunk | TallGrassShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: apGrassParam, alTerrainChunkSeed
 bool TallGrassShaderProperty_ContainsChunk(void* aiGrassID, const char* alTerrainChunkSeed)
 {
     const char* groupName = static_cast<CacheEntry*>(aiGrassID)->name;
     aiGrassID = 0;
-    if (!GetArrayHolder()->FUN_00a53c30(groupName, aiGrassID))
+    if (!GetArrayHolder()->GetAt(groupName, aiGrassID))
         return false;
-    return static_cast<CacheEntry*>(aiGrassID)->lookup.FUN_00a53c30(alTerrainChunkSeed, aiGrassID);
+    return static_cast<CacheEntry*>(aiGrassID)->lookup.GetAt(alTerrainChunkSeed, aiGrassID);
 }
 
 struct LandscapeSpecularView
@@ -68,7 +68,7 @@ struct LandscapeSpecularView
                       unsigned char aucSpec4, unsigned char aucSpec5, unsigned char aucSpec6, unsigned char aucSpec7, unsigned char aucSpec8);
 };
 // @fnv 0x00b66640
-// src: COMMUNITY 0x00b66640
+// src: XBOX_RETAIL_PDB 0x00b66640
 // pdb: BSShaderPPLightingProperty::SetLandscapeSpecularExponents | BSShaderPPLightingProperty.obj | retail, upstream name already matches, high
 // pdb params: aucDefSpec, aucSpec0, aucSpec1, aucSpec2, aucSpec3, aucSpec4, aucSpec5, aucSpec6, aucSpec7, aucSpec8
 void LandscapeSpecularView::BSShaderPPLightingProperty_SetLandscapeSpecularExponents(unsigned char aucDefSpec, unsigned char aucSpec0, unsigned char aucSpec1, unsigned char aucSpec2,
@@ -91,9 +91,9 @@ void LandscapeSpecularView::BSShaderPPLightingProperty_SetLandscapeSpecularExpon
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
-extern bool DAT_0126f0d0;
+extern bool g_bUseDynamicTextures;
 
-void __cdecl FUN_00aa1460(void* p, unsigned int s);
+void __cdecl _delete_00aa1460(void* p, unsigned int s);
 
 struct UploadBatchHeader
 {
@@ -208,7 +208,7 @@ class UploadBatchDispatch
     virtual void unka0();
     virtual void unka4();
     virtual void unka8();
-    virtual int FUN_00e74288(void* p1, void* p2, void* p3, int p4, UploadBatchPart* p5, unsigned int p6,
+    virtual int UploadBatchPartVirtual(void* p1, void* p2, void* p3, int p4, UploadBatchPart* p5, unsigned int p6,
                              unsigned int p7, int p8, int p9);
 };
 
@@ -225,26 +225,26 @@ struct UploadBatchItem
     UploadBatchItem* next;
 };
 
-struct Mgr_e74120_CS
+struct NiXenonRenderer_Mgr_CS
 {
     int f00, f04, f08, f0c, f10, f14;
 };
 
-struct Mgr_e74120_MapItem
+struct NiXenonRenderer_Mgr_MapItem
 {
-    Mgr_e74120_MapItem* m_pkNext;
+    NiXenonRenderer_Mgr_MapItem* m_pkNext;
     void* m_key;
     UploadBatchItem* m_val;
 };
 
-class Mgr_e74120_Map
+class NiXenonRenderer_Mgr_Map
 {
   public:
     virtual void dummy_vfunc0();
     virtual unsigned int KeyToHashIndex(void* key) const;
 
     unsigned int m_uiHashSize;
-    Mgr_e74120_MapItem** m_ppkHashTable;
+    NiXenonRenderer_Mgr_MapItem** m_ppkHashTable;
     unsigned int m_uiCount;
 
     void RemoveAll();
@@ -261,7 +261,7 @@ class Mgr_e74120_Map
 
     __forceinline void GetNext(void*& pos, void*& key, UploadBatchItem*& val) const
     {
-        Mgr_e74120_MapItem* pkItem = (Mgr_e74120_MapItem*)pos;
+        NiXenonRenderer_Mgr_MapItem* pkItem = (NiXenonRenderer_Mgr_MapItem*)pos;
         key = pkItem->m_key;
         val = pkItem->m_val;
         if (pkItem->m_pkNext)
@@ -283,22 +283,22 @@ class Mgr_e74120_Map
     }
 };
 
-class S_00e8c0d0
+class NiXenonVertexBufferManager
 {
   public:
     unsigned int NiDX9VertexBufferManager_LockVB(void* p1, unsigned int p2, unsigned int p3, int p4);
     bool NiDX9VertexBufferManager_PackSkinnedVB(void* p1, void* p2, void* p3, int p4, UploadBatchPart* p5, unsigned int p6);
     bool NiDX9VertexBufferManager_PackUntransformedVB(void* p1, void* p2, int p3, UploadBatchPart* p4, unsigned int p5);
-    bool FUN_00e8c0d0(void* p1);
+    bool CopyAndRelease(void* p1);
 };
 
-class Helper_00e8f200
+class PackBuffer_Helper
 {
   public:
-    unsigned int FUN_00e8f200(void* p1, int p2, int p3, unsigned int p4, int* p5, int p6, int p7);
+    unsigned int PackBuffer(void* p1, int p2, int p3, unsigned int p4, int* p5, int p6, int p7);
 };
 
-class Mgr_e74120
+class NiXenonRenderer_Mgr
 {
   public:
     int unk000;
@@ -333,7 +333,7 @@ class Mgr_e74120
     int unk074;
     int unk078;
     int unk07c;
-    Mgr_e74120_CS cs80;
+    NiXenonRenderer_Mgr_CS cs80;
     int unk098;
     int unk09c;
     int unk0a0;
@@ -360,7 +360,7 @@ class Mgr_e74120
     int unk0f4;
     int unk0f8;
     int unk0fc;
-    Mgr_e74120_CS cs100;
+    NiXenonRenderer_Mgr_CS cs100;
     int unk118;
     int unk11c;
     int unk120;
@@ -679,7 +679,7 @@ class Mgr_e74120
     int unk604;
     int unk608;
     int unk60c;
-    Mgr_e74120_Map map;
+    NiXenonRenderer_Mgr_Map map;
     int unk620;
     int unk624;
     int unk628;
@@ -847,21 +847,21 @@ class Mgr_e74120
     int unk8b0;
     int unk8b4;
     int unk8b8;
-    S_00e8c0d0* helper8bc;
-    Helper_00e8f200* helper8c0;
+    NiXenonVertexBufferManager* helper8bc;
+    PackBuffer_Helper* helper8c0;
 
-    void FUN_00e6d780(void* p1, void* p2, void* p3, void* p4, void* p5, int p6);
-    void FUN_00e71fe0(void* p1, void* p2, void* p3, void* p4, int p5);
-    void FUN_00e6fa90(UploadBatchHeader* p1, void* p2, void* p3);
+    void UpdatePackingPacket(void* p1, void* p2, void* p3, void* p4, void* p5, int p6);
+    void PrepareGeometryPacket(void* p1, void* p2, void* p3, void* p4, int p5);
+    void ApplyPacketUpdate(UploadBatchHeader* p1, void* p2, void* p3);
 
     void NiDX9Renderer_PerformPrecache();
 };
 
 // @fnv 0x00e74120
-// src: COMMUNITY 0x00e74120
+// src: XBOX_RETAIL_PDB 0x00e74120
 // pdb: NiXenonRenderer::PerformPrecache | NiXenonRenderer.obj | retail, call graph (shared callers), medium
 // pdb locals: pkDeleteList, kIter, pkPrePack, pkVBBlock, uiLockBegin, pkIterator, pvLockedBuff, pkChip, uiLockSize, uiLockEnd, pkNext, pvDest, pkNewChip, akVertexElements, pkBuffData, pusIndexArray, pusIndexCount, uiIBSize, pkIB, uiIndexCount, uiMaxIndexCount, uiNumArrays, eType, pkData
-void Mgr_e74120::NiDX9Renderer_PerformPrecache()
+void NiXenonRenderer_Mgr::NiDX9Renderer_PerformPrecache()
 {
     EnterCriticalSection(&cs80);
     EnterCriticalSection(&cs100);
@@ -908,7 +908,7 @@ void Mgr_e74120::NiDX9Renderer_PerformPrecache()
                     sub = arr->GetPart(index);
                     unsigned int offset = sub->firstByte + base;
                     if (!it->unk0c ||
-                        !it->unk0c->FUN_00e74288(it->unk00, it->unk04, it->unk08, 0xfff, sub, index, offset, 0, 0))
+                        !it->unk0c->UploadBatchPartVirtual(it->unk00, it->unk04, it->unk08, 0xfff, sub, index, offset, 0, 0))
                     {
                         if (it->unk08)
                             helper8bc->NiDX9VertexBufferManager_PackSkinnedVB(it->unk00, it->unk04, it->unk08, 0xfff, sub, offset);
@@ -947,7 +947,7 @@ void Mgr_e74120::NiDX9Renderer_PerformPrecache()
                             bool fl2 = arr->unk14;
                             unsigned int prev = arr->unk34;
                             arr->unk34 =
-                                helper8c0->FUN_00e8f200(data, a, b, prev, &tmp, DAT_0126f0d0 == 0, fl2 ? 0x10 : 0);
+                                helper8c0->PackBuffer(data, a, b, prev, &tmp, g_bUseDynamicTextures == 0, fl2 ? 0x10 : 0);
                             arr->unk2c = a;
                             arr->unk30 = tmp;
                         }
@@ -956,7 +956,7 @@ void Mgr_e74120::NiDX9Renderer_PerformPrecache()
                     delList = it;
                     it = nx;
                 } while (it);
-                helper8bc->FUN_00e8c0d0(sub->buffer);
+                helper8bc->CopyAndRelease(sub->buffer);
             }
         }
         else
@@ -968,9 +968,9 @@ void Mgr_e74120::NiDX9Renderer_PerformPrecache()
                 if (cur->unk1c == 0)
                 {
                     if (cur->unk08)
-                        FUN_00e6d780(cur->unk18, cur->unk00, cur->unk04, cur->unk08, cur->unk0c, 1);
+                        UpdatePackingPacket(cur->unk18, cur->unk00, cur->unk04, cur->unk08, cur->unk0c, 1);
                     else
-                        FUN_00e71fe0(cur->unk18, cur->unk00, cur->unk04, cur->unk0c, 1);
+                        PrepareGeometryPacket(cur->unk18, cur->unk00, cur->unk04, cur->unk0c, 1);
                 }
                 cur->next = delList;
                 delList = cur;
@@ -989,9 +989,9 @@ void Mgr_e74120::NiDX9Renderer_PerformPrecache()
         {
             UploadBatchHeader* h2 = delList->unk00;
             h2->ClearOwnership();
-            FUN_00e6fa90(h, delList->unk04, delList->unk08);
+            ApplyPacketUpdate(h, delList->unk04, delList->unk08);
         }
-        FUN_00aa1460(delList, sizeof(UploadBatchItem));
+        _delete_00aa1460(delList, sizeof(UploadBatchItem));
         delList = nx;
     }
 
@@ -999,7 +999,7 @@ void Mgr_e74120::NiDX9Renderer_PerformPrecache()
     LeaveCriticalSection(&cs80);
 }
 
-namespace fnv_00b61370 {
+namespace fnv_RemoveFromTerrainChunk {
 extern __declspec(thread) int g_iC8AD40AllocTag;
 struct CacheAllocationScope
 {
@@ -1016,7 +1016,7 @@ struct CacheAllocationScope
 struct CacheItem
 {
     int TallGrassGroup_RemoveTerrainChunk(const char*);
-    void FUN_00bd8f90();
+    void TallGrassGroup_View();
 };
 struct CacheListNode
 {
@@ -1030,21 +1030,21 @@ struct CacheLock
     unsigned int live;
     void BSSpinLock_Lock(const char*);
 };
-extern CacheLock DAT_011c5f80;
-extern CacheListNode* DAT_011c5f58;
-extern unsigned int DAT_011f9ef4;
+extern CacheLock ms_kPoolState;
+extern CacheListNode* ms_pFreeList_011c5f58;
+extern unsigned int g_uiGrassMemoryContextCount;
 struct CacheMemory
 {
     void MemoryManager_Deallocate(void*);
 };
-extern CacheMemory DAT_011f6238;
+extern CacheMemory g_memoryManager_011f6238_2;
 struct CacheList
 {
     CacheListNode* head;
     CacheListNode* tail;
     unsigned int count;
-    CacheItem* FUN_00b602d0();
-    CacheItem* FUN_00e7d5b0();
+    CacheItem* RemoveHead();
+    CacheItem* RemoveTail();
     CacheItem*& GetNext(CacheListNode*& position)
     {
         CacheItem*& ref = position->item;
@@ -1055,11 +1055,11 @@ struct CacheList
     {
         if (node == head)
         {
-            return FUN_00b602d0();
+            return RemoveHead();
         }
         else if (node == tail)
         {
-            return FUN_00e7d5b0();
+            return RemoveTail();
         }
         else
         {
@@ -1071,13 +1071,13 @@ struct CacheList
             if (next)
                 next->previous = previous;
             slot = 0;
-            DAT_011c5f80.BSSpinLock_Lock(0);
+            ms_kPoolState.BSSpinLock_Lock(0);
             node->previous = 0;
-            node->next = DAT_011c5f58;
-            DAT_011c5f80.live--;
-            DAT_011c5f58 = node;
-            if (!DAT_011c5f80.live)
-                DAT_011c5f80.state = 0;
+            node->next = ms_pFreeList_011c5f58;
+            ms_kPoolState.live--;
+            ms_pFreeList_011c5f58 = node;
+            if (!ms_kPoolState.live)
+                ms_kPoolState.state = 0;
             count--;
             return item;
         }
@@ -1085,8 +1085,8 @@ struct CacheList
 };
 struct CacheLookup
 {
-    bool FUN_00a53c30(const char*, void*&);
-    bool FUN_00e91fd0(const char*);
+    bool GetAt(const char*, void*&);
+    bool RemoveAt(const char*);
 };
 struct CacheBucket
 {
@@ -1124,11 +1124,11 @@ struct CacheMap
         }
         return 0;
     }
-    void FUN_00b57f20(void*&, unsigned int&, CacheBucket*&);
+    void GetNext(void*&, unsigned int&, CacheBucket*&);
 };
 CacheMap* GetArrayHolder();
 // @fnv 0x00b61370
-// src: COMMUNITY 0x00b61370
+// src: XBOX_RETAIL_PDB 0x00b61370
 // pdb: TallGrassShaderProperty::RemoveFromTerrainChunk | TallGrassShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: alTerrainChunkSeed
 // pdb locals: pcache, kiter, tempMemContext, pckey, pgroup, kprev, kgroupiter, iinstancesleft
@@ -1146,9 +1146,9 @@ void TallGrassShaderProperty_RemoveFromTerrainChunk(const char* alTerrainChunkSe
                 unsigned int key;
                 void* value;
             } kv;
-            GetArrayHolder()->FUN_00b57f20(position, kv.key, removed);
+            GetArrayHolder()->GetNext(position, kv.key, removed);
             CacheLookup* lookup = removed ? &removed->lookup : 0;
-            if (removed && lookup->FUN_00a53c30(alTerrainChunkSeed, kv.value))
+            if (removed && lookup->GetAt(alTerrainChunkSeed, kv.value))
             {
                 CacheList* entries;
                 entries = &removed->entries;
@@ -1161,18 +1161,18 @@ void TallGrassShaderProperty_RemoveFromTerrainChunk(const char* alTerrainChunkSe
                     if (item && !item->TallGrassGroup_RemoveTerrainChunk(alTerrainChunkSeed))
                     {
                         entries->Remove(bucket, slot);
-                        item->FUN_00bd8f90();
-                        DAT_011f6238.MemoryManager_Deallocate(item);
-                        DAT_011f9ef4--;
+                        item->TallGrassGroup_View();
+                        g_memoryManager_011f6238_2.MemoryManager_Deallocate(item);
+                        g_uiGrassMemoryContextCount--;
                     }
                 }
-                lookup->FUN_00e91fd0(alTerrainChunkSeed);
+                lookup->RemoveAt(alTerrainChunkSeed);
             }
         } while (position);
     }
 }
 
-void CacheMap::FUN_00b57f20(void*& position, unsigned& key, CacheBucket*& value)
+void CacheMap::GetNext(void*& position, unsigned& key, CacheBucket*& value)
 {
     CacheMapNode* node = (CacheMapNode*)position;
     key = node->key;
@@ -1193,4 +1193,4 @@ void CacheMap::FUN_00b57f20(void*& position, unsigned& key, CacheBucket*& value)
     }
     position = 0;
 }
-}  // namespace fnv_00b61370
+}  // namespace fnv_RemoveFromTerrainChunk

@@ -64,7 +64,7 @@ inline hkMemoryAllocator& BSAudio::heap()
     return *reinterpret_cast<hkMemoryAllocator*>(pListener);
 }
 
-struct FUN_00dc72e0_class
+struct setClassVersion_Class
 {
     void* m_p0;
     void* m_p1;
@@ -78,31 +78,31 @@ struct FUN_00dc72e0_class
 };
 
 // @fnv 0x00dc72e0
-// src: XBOX_PDB 0x00dc72e0
+// src: XBOX_DEBUG_PDB 0x00dc72e0
 // pdb: hkDataWorldDict::setClassVersion | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: klass, newVersion
-void FUN_00dc72e0_class::hkDataWorldDict_setClassVersion(void* klass, void* newVersion)
+void setClassVersion_Class::hkDataWorldDict_setClassVersion(void* klass, void* newVersion)
 {
     ((void**)(*(void***)klass))[5] = newVersion;
 }
 
-struct FUN_00dc8a60_class
+struct asArray_Class
 {
     char m_data[0x28];
     char* ArrayOfTuplesImplementation_asArray(int idx);
 };
 
 // @fnv 0x00dc8a60
-// src: XBOX_PDB 0x00dc8a60
+// src: XBOX_DEBUG_PDB 0x00dc8a60
 // pdb: ArrayOfTuplesImplementation::asArray | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: idx
-char* FUN_00dc8a60_class::ArrayOfTuplesImplementation_asArray(int idx)
+char* asArray_Class::ArrayOfTuplesImplementation_asArray(int idx)
 {
     *(int*)((char*)this + 0x1c) = *(int*)((char*)this + 0x24) * idx;
     return (char*)this + 0xc;
 }
 
-struct FUN_00dc8fc0_Class
+struct Reset_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -115,29 +115,29 @@ struct FUN_00dc8fc0_Class
     void Reset();
 };
 // @fnv 0x00dc8fc0
-void FUN_00dc8fc0_Class::Reset()
+void Reset_Class::Reset()
 {
     m_iWordAt04 = 0;
-    reinterpret_cast<FUN_00dc8fc0_Class*>(reinterpret_cast<char*>(this) + 0xc)->ResetEntries();
+    reinterpret_cast<Reset_Class*>(reinterpret_cast<char*>(this) + 0xc)->ResetEntries();
     m_18 = -1;
 }
 
-struct FUN_00dc9540_class
+struct getMemberName_Class
 {
     int __thiscall hkDataObjectDict_getMemberName(int it);
 };
 
 // @fnv 0x00dc9540
-// src: XBOX_PDB 0x00dc9540
+// src: XBOX_DEBUG_PDB 0x00dc9540
 // pdb: hkDataObjectDict::getMemberName | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: it
-int __thiscall FUN_00dc9540_class::hkDataObjectDict_getMemberName(int it)
+int __thiscall getMemberName_Class::hkDataObjectDict_getMemberName(int it)
 {
     int* p = *(int**)((char*)this + 0x10);
     return p[it * 4];
 }
 
-struct FUN_00dc9550_Class
+struct getMemberValue_Class
 {
     void* m_p0;
     void* m_p4;
@@ -148,33 +148,33 @@ struct FUN_00dc9550_Class
 };
 
 // @fnv 0x00dc9550
-// src: XBOX_PDB 0x00dc9550
+// src: XBOX_DEBUG_PDB 0x00dc9550
 // pdb: hkDataObjectDict::getMemberValue | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: it
-void FUN_00dc9550_Class::hkDataObjectDict_getMemberValue(void** out, int aiIndex)
+void getMemberValue_Class::hkDataObjectDict_getMemberValue(void** out, int aiIndex)
 {
     out[0] = this;
     void* base = *(void**)((char*)this + 0x10);
     out[1] = *(void**)((char*)base + (aiIndex << 4));
 }
 
-struct FUN_00dc9ab0_class
+struct asVec_Class
 {
     int* __thiscall VecArrayImplementation_asVec(int index);
 };
 
 // @fnv 0x00dc9ab0
-// src: XBOX_PDB 0x00dc9ab0
+// src: XBOX_DEBUG_PDB 0x00dc9ab0
 // pdb: VecArrayImplementation::asVec | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: index
-int* __thiscall FUN_00dc9ab0_class::VecArrayImplementation_asVec(int index)
+int* __thiscall asVec_Class::VecArrayImplementation_asVec(int index)
 {
     return *(int**)((char*)this + 0xc) + *(int*)((char*)this + 0x18) * index;
 }
 
-extern int DAT_010d707c;
+extern int ByteArrayImplementation_vtable;
 
-struct FUN_00dca1c0
+struct ConstructByteArrayImpl_Class
 {
     void* m0;
     unsigned short m4;
@@ -183,21 +183,22 @@ struct FUN_00dca1c0
     int m12;
     int m16;
     int m20;
-    FUN_00dca1c0();
+    ConstructByteArrayImpl_Class();
 };
 
 // @fnv 0x00dca1c0
-FUN_00dca1c0::FUN_00dca1c0()
+// src: GUESS 0x00dca1c0 (confidence: high)
+ConstructByteArrayImpl_Class::ConstructByteArrayImpl_Class()
 {
     m6 = 0;
     m8 = 0;
     m12 = 0;
     m16 = 0;
     m20 = 0x80000000;
-    m0 = &DAT_010d707c;
+    m0 = &ByteArrayImplementation_vtable;
 }
 
-struct FUN_00dca1f0
+struct ByteArrayImplementation
 {
     int m0;
     int m4;
@@ -207,22 +208,24 @@ struct FUN_00dca1f0
 };
 
 // @fnv 0x00dca1f0
+// src: XBOX_DEBUG_PDB 0x00dca1f0
 // pdb: ByteArrayImplementation::setInt | hkDataObjectDict.obj | debug, vtable slot, medium
 // pdb params: i, val
-void __thiscall FUN_00dca1f0::Set(char* pcBuffer, char cValue)
+void __thiscall ByteArrayImplementation::Set(char* pcBuffer, char cValue)
 {
     pcBuffer[mc] = cValue;
 }
 
-struct FUN_00dca5d0_Class
+struct RealArrayImplementation_View
 {
     float* SetFloatAt(int index, float value);
 };
 
 // @fnv 0x00dca5d0
+// src: XBOX_DEBUG_PDB 0x00dca5d0
 // pdb: RealArrayImplementation::setReal | hkDataObjectDict.obj | debug, vtable slot, medium
 // pdb params: i, val
-float* FUN_00dca5d0_Class::SetFloatAt(int index, float value)
+float* RealArrayImplementation_View::SetFloatAt(int index, float value)
 {
     float* p = *(float**)((char*)this + 0xc);
     p[index] = value;
@@ -243,27 +246,27 @@ int hkDataClassDict::getNumMembers() const
     return count;
 }
 
-struct FUN_00dcb0d0_class
+struct GetObjectImplementation_Class
 {
     int* m_p;
-    void UpdateState_00dcb0d0(int* p);
+    void GetObjectImplementation(int* p);
 };
 // @fnv 0x00dcb0d0
-// src: GUESS 0x00dcb0d0 (confidence: low)
-void __thiscall FUN_00dcb0d0_class::UpdateState_00dcb0d0(int* pOut)
+// src: GUESS 0x00dcb0d0 (confidence: medium)
+void __thiscall GetObjectImplementation_Class::GetObjectImplementation(int* pOut)
 {
     *pOut = (int)this;
     pOut[1] = 0;
 }
 
-struct FUN_00dcb170_class
+struct StructArrayImplementation_Object_isValid_Class
 {
     int __thiscall StructArrayImplementation_Object_isValid(int);
 };
 
 // @fnv 0x00dcb170
 // src: XBOX_PDB 0x00dcb170
-int __thiscall FUN_00dcb170_class::StructArrayImplementation_Object_isValid(int a)
+int __thiscall StructArrayImplementation_Object_isValid_Class::StructArrayImplementation_Object_isValid(int a)
 {
     int* p = *(int**)((char*)this + 0xc);
     int r = 0;
@@ -271,12 +274,12 @@ int __thiscall FUN_00dcb170_class::StructArrayImplementation_Object_isValid(int 
     return r;
 }
 
-struct FUN_00dcb2b0_StandIn
+struct find_Class
 {
     int __thiscall StructArrayImplementation__find(int);
 };
 
-struct FUN_00dcb490_Class
+struct swizzleObjectMember_Class
 {
     int m_00;
     int m_04;
@@ -286,12 +289,12 @@ struct FUN_00dcb490_Class
 };
 
 // @fnv 0x00dcb490
-// src: XBOX_PDB 0x00dcb490
+// src: XBOX_RETAIL_PDB 0x00dcb490
 // pdb: StructArrayImplementation::swizzleObjectMember | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: name
-int __thiscall FUN_00dcb490_Class::StructArrayImplementation_swizzleObjectMember(int name)
+int __thiscall swizzleObjectMember_Class::StructArrayImplementation_swizzleObjectMember(int name)
 {
-    int i = ((FUN_00dcb2b0_StandIn*)this)->StructArrayImplementation__find(name);
+    int i = ((find_Class*)this)->StructArrayImplementation__find(name);
     return ((int*)m_0c)[i * 2 + 1];
 }
 
@@ -302,7 +305,7 @@ void __stdcall hkDataWorldDict_getType(int* p)
     *p = 1;
 }
 
-struct FUN_00dc9530_StandIn
+struct hkDataObjectDict_isValid_Class
 {
     int m_00;
     int m_04;
@@ -314,12 +317,12 @@ struct FUN_00dc9530_StandIn
 };
 // @fnv 0x00dc9530
 // src: HAVOK_LIB 0x00dc9530
-char FUN_00dc9530_StandIn::hkDataObjectDict_isValid(int a)
+char hkDataObjectDict_isValid_Class::hkDataObjectDict_isValid(int a)
 {
     return a < m_14 ? 1 : 0;
 }
 
-struct FUN_00dca5c0_Class
+struct RealArrayImplementation
 {
     float* m_p0;
     float* m_p4;
@@ -329,10 +332,10 @@ struct FUN_00dca5c0_Class
 };
 
 // @fnv 0x00dca5c0
-// src: HAVOK_LIB 0x00dca5c0
+// src: XBOX_DEBUG_PDB 0x00dca5c0
 // pdb: RealArrayImplementation::asReal | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: i
-float FUN_00dca5c0_Class::RealArrayImplementation_asReal(int i)
+float RealArrayImplementation::RealArrayImplementation_asReal(int i)
 {
     return m_pc[i];
 }
@@ -359,7 +362,7 @@ hkDataMemberInfo* hkDataClassDict::FindEntry(const char* value)
     return 0;
 }
 
-struct FUN_00dca2b0_Class
+struct IntArrayImplementation_View
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -369,15 +372,15 @@ struct FUN_00dca2b0_Class
 };
 
 // @fnv 0x00dca2b0
-// src: XBOX_PDB 0x00dca2b0
+// src: XBOX_DEBUG_PDB 0x00dca2b0
 // pdb: IntArrayImplementation::asInt64 | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: i
-__int64 FUN_00dca2b0_Class::IntArrayImplementation_asInt64(int i)
+__int64 IntArrayImplementation_View::IntArrayImplementation_asInt64(int i)
 {
     return m_iThirdValue[i];
 }
 
-struct FUN_00dcb0c0_class
+struct SetPair_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -385,75 +388,75 @@ struct FUN_00dcb0c0_class
 };
 
 // @fnv 0x00dcb0c0
-void FUN_00dcb0c0_class::SetPair(void** out, int value)
+void SetPair_Class::SetPair(void** out, int value)
 {
     out[0] = this;
     out[1] = (void*)value;
 }
 
-struct FUN_00dcb190_Elem
+struct StructArrayImplementation_Object_Elem
 {
     void* m0;
     void* m4;
 };
 
-struct FUN_00dcb190_Inner
+struct getMemberName_Inner
 {
     void* m0;
     void* m4;
     void* m8;
-    FUN_00dcb190_Elem* m_data;
+    StructArrayImplementation_Object_Elem* m_data;
 };
 
-struct FUN_00dcb190_Class
+struct getMemberName_Class_00dcb190
 {
     void* m0;
     void* m4;
     void* m8;
-    FUN_00dcb190_Inner* m_iThirdValue;
+    getMemberName_Inner* m_iThirdValue;
     void* __thiscall StructArrayImplementation_Object_getMemberName(int it);
 };
 
 // Returns the m0 pointer of the element at the given index in the inner object's m_data array.
 // @fnv 0x00dcb190
-// src: XBOX_PDB 0x00dcb190
+// src: XBOX_DEBUG_PDB 0x00dcb190
 // pdb: StructArrayImplementation::Object::getMemberName | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: it
-void* FUN_00dcb190_Class::StructArrayImplementation_Object_getMemberName(int it)
+void* getMemberName_Class_00dcb190::StructArrayImplementation_Object_getMemberName(int it)
 {
     return m_iThirdValue->m_data[it].m0;
 }
 
-struct FUN_00dc6fd0_VTable
+struct ArrayOfTuplesImplementation_View_clear_VTable
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void(__thiscall* m_8)(void*);
 };
 
-struct FUN_00dc6fd0_Intermediate
+struct ArrayOfTuplesImplementation_View_clear_Intermediate
 {
     char m_00[0x20];
     void* m_20;
 };
 
-struct FUN_00dc6fd0_class
+struct ArrayOfTuplesImplementation_View_clear_Class
 {
     char m_00[0x0C];
-    FUN_00dc6fd0_Intermediate* m_0C;
+    ArrayOfTuplesImplementation_View_clear_Intermediate* m_0C;
     void ArrayOfTuplesImplementation_View_clear();
 };
 
 // @fnv 0x00dc6fd0
 // src: XBOX_PDB 0x00dc6fd0
-void FUN_00dc6fd0_class::ArrayOfTuplesImplementation_View_clear()
+void ArrayOfTuplesImplementation_View_clear_Class::ArrayOfTuplesImplementation_View_clear()
 {
     void* object = m_0C->m_20;
-    FUN_00dc6fd0_VTable* vtable = *(FUN_00dc6fd0_VTable**)object;
+    ArrayOfTuplesImplementation_View_clear_VTable* vtable = *(ArrayOfTuplesImplementation_View_clear_VTable**)object;
     vtable->m_8(object);
 }
 
-struct FUN_00dc6ff0_Stream
+struct ArrayOfTuplesImplementation_View_Stream
 {
     virtual void f0()
     {}
@@ -493,7 +496,7 @@ struct FUN_00dc6ff0_Stream
     {}
 };
 
-struct FUN_00dc6ff0_Wrapper
+struct ArrayOfTuplesImplementation_View_Wrapper
 {
     void* m00;
     void* m04;
@@ -503,31 +506,31 @@ struct FUN_00dc6ff0_Wrapper
     void* m14;
     void* m18;
     void* m1c;
-    FUN_00dc6ff0_Stream* m20;
+    ArrayOfTuplesImplementation_View_Stream* m20;
 };
 
-struct FUN_00dc6ff0_class
+struct ArrayOfTuplesImplementation_View
 {
     void* m00;
     void* m04;
     void* m08;
-    FUN_00dc6ff0_Wrapper* m0c;
+    ArrayOfTuplesImplementation_View_Wrapper* m0c;
     unsigned char* m10;
 
     void ArrayOfTuplesImplementation_View_setAll(const unsigned char* v, int n);
 };
 
 // @fnv 0x00dc6ff0
-// src: XBOX_PDB 0x00dc6ff0
+// src: XBOX_RETAIL_PDB 0x00dc6ff0
 // pdb: ArrayOfTuplesImplementation::View::setAll | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: v, n
-void FUN_00dc6ff0_class::ArrayOfTuplesImplementation_View_setAll(const unsigned char* v, int n)
+void ArrayOfTuplesImplementation_View::ArrayOfTuplesImplementation_View_setAll(const unsigned char* v, int n)
 {
     for (int i = 0; i < n; ++i)
         m0c->m20->call(m10 + i, v[i]);
 }
 
-struct FUN_00dc7030_Target
+struct ArrayOfTuplesImplementation_View_Target
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -542,10 +545,10 @@ struct FUN_00dc7030_Target
     virtual void va() = 0;
     virtual void vb() = 0;
     virtual void vc() = 0;
-    virtual void FUN_00dc7030_virtual(unsigned char* p, float value) = 0;
+    virtual void setAll_virtual(unsigned char* p, float value) = 0;
 };
 
-struct FUN_00dc7030_Holder
+struct ArrayOfTuplesImplementation_View_Holder
 {
     void* m00;
     void* m04;
@@ -555,46 +558,46 @@ struct FUN_00dc7030_Holder
     void* m14;
     void* m18;
     void* m1c;
-    FUN_00dc7030_Target* m20;
+    ArrayOfTuplesImplementation_View_Target* m20;
 };
 
-struct FUN_00dc7030_StandIn
+struct ArrayOfTuplesImplementation_View_View
 {
     void* m00;
     void* m04;
     void* m08;
-    FUN_00dc7030_Holder* m0c;
+    ArrayOfTuplesImplementation_View_Holder* m0c;
     unsigned char* m10;
 
-    void __thiscall ArrayOfTuplesImplementation_View_setAll_00dc7030(float* v, int n);
+    void __thiscall setAll(float* v, int n);
 };
 
 // @fnv 0x00dc7030
-// src: XBOX_PDB 0x00dc7030
+// src: XBOX_RETAIL_PDB 0x00dc7030
 // pdb: ArrayOfTuplesImplementation::View::setAll | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: v, n
-void FUN_00dc7030_StandIn::ArrayOfTuplesImplementation_View_setAll_00dc7030(float* v, int n)
+void ArrayOfTuplesImplementation_View_View::setAll(float* v, int n)
 {
     for (int i = 0; i < n; ++i)
     {
-        m0c->m20->FUN_00dc7030_virtual(m10 + i, v[i]);
+        m0c->m20->setAll_virtual(m10 + i, v[i]);
     }
 }
 
-struct FUN_00dc7070_target
+struct ArrayOfTuplesImplementation_View_asVec_target
 {
-    virtual void FUN_00dc7070_v0() = 0;
-    virtual void FUN_00dc7070_v1() = 0;
-    virtual void FUN_00dc7070_v2() = 0;
-    virtual void FUN_00dc7070_v3() = 0;
-    virtual void FUN_00dc7070_v4() = 0;
-    virtual void FUN_00dc7070_v5() = 0;
-    virtual void FUN_00dc7070_v6() = 0;
-    virtual void FUN_00dc7070_v7() = 0;
-    virtual void* FUN_00dc7070_v8(int) = 0;
+    virtual void ArrayOfTuplesImplementation_View_asVec_v0() = 0;
+    virtual void ArrayOfTuplesImplementation_View_asVec_v1() = 0;
+    virtual void ArrayOfTuplesImplementation_View_asVec_v2() = 0;
+    virtual void ArrayOfTuplesImplementation_View_asVec_v3() = 0;
+    virtual void ArrayOfTuplesImplementation_View_asVec_v4() = 0;
+    virtual void ArrayOfTuplesImplementation_View_asVec_v5() = 0;
+    virtual void ArrayOfTuplesImplementation_View_asVec_v6() = 0;
+    virtual void ArrayOfTuplesImplementation_View_asVec_v7() = 0;
+    virtual void* ArrayOfTuplesImplementation_View_asVec_v8(int) = 0;
 };
 
-struct FUN_00dc7070_holder
+struct ArrayOfTuplesImplementation_View_asVec_holder
 {
     void* m_00;
     void* m_04;
@@ -604,15 +607,15 @@ struct FUN_00dc7070_holder
     void* m_14;
     void* m_18;
     void* m_1c;
-    FUN_00dc7070_target* m_20;
+    ArrayOfTuplesImplementation_View_asVec_target* m_20;
 };
 
-struct FUN_00dc7070_class
+struct ArrayOfTuplesImplementation_View_asVec_Class
 {
     void* m_00;
     int m_04;
     void* m_08;
-    FUN_00dc7070_holder* m_0c;
+    ArrayOfTuplesImplementation_View_asVec_holder* m_0c;
     int m_10;
 
     void* ArrayOfTuplesImplementation_View_asVec(int a);
@@ -620,22 +623,22 @@ struct FUN_00dc7070_class
 
 // @fnv 0x00dc7070
 // src: XBOX_PDB 0x00dc7070
-void* FUN_00dc7070_class::ArrayOfTuplesImplementation_View_asVec(int aiOffset)
+void* ArrayOfTuplesImplementation_View_asVec_Class::ArrayOfTuplesImplementation_View_asVec(int aiOffset)
 {
-    return m_0c->m_20->FUN_00dc7070_v8(m_10 + aiOffset);
+    return m_0c->m_20->ArrayOfTuplesImplementation_View_asVec_v8(m_10 + aiOffset);
 }
 
-struct FUN_00dc7090_vtable
+struct InvokeTargetMethod_vtable
 {
     void* m_slots[10];
 };
 
-struct FUN_00dc7090_target
+struct InvokeTargetMethod_target
 {
-    FUN_00dc7090_vtable* m_ppVirtualMethodTable;
+    InvokeTargetMethod_vtable* m_ppVirtualMethodTable;
 };
 
-struct FUN_00dc7090_wrapper
+struct InvokeTargetMethod_wrapper
 {
     void* m_00;
     void* m_04;
@@ -645,30 +648,30 @@ struct FUN_00dc7090_wrapper
     void* m_14;
     void* m_18;
     void* m_1c;
-    FUN_00dc7090_target* m_20;
+    InvokeTargetMethod_target* m_20;
 };
 
-struct FUN_00dc7090_class
+struct InvokeTargetMethod_Class
 {
     void* m_00;
     void* m_04;
     void* m_08;
-    FUN_00dc7090_wrapper* m_0c;
+    InvokeTargetMethod_wrapper* m_0c;
     int m_10;
     void __thiscall InvokeTargetMethod(int a, int b);
 };
 
-typedef void(__thiscall* FUN_00dc7090_call)(void*, int, int);
+typedef void(__thiscall* InvokeTargetMethod_call)(void*, int, int);
 
 // @fnv 0x00dc7090
-void __thiscall FUN_00dc7090_class::InvokeTargetMethod(int aiOffset, int b)
+void __thiscall InvokeTargetMethod_Class::InvokeTargetMethod(int aiOffset, int b)
 {
-    FUN_00dc7090_call fn = reinterpret_cast<FUN_00dc7090_call>(reinterpret_cast<void**>(m_0c->m_20->m_ppVirtualMethodTable)[9]);
+    InvokeTargetMethod_call fn = reinterpret_cast<InvokeTargetMethod_call>(reinterpret_cast<void**>(m_0c->m_20->m_ppVirtualMethodTable)[9]);
 
     fn(m_0c->m_20, m_10 + aiOffset, b);
 }
 
-struct FUN_00dc70e0_Virtual
+struct ForwardElementAtOffset_Virtual
 {
     virtual void F0() = 0;
     virtual void F1() = 0;
@@ -684,16 +687,16 @@ struct FUN_00dc70e0_Virtual
     virtual void Call(int value, void* data) = 0;
 };
 
-struct FUN_00dc70e0_Intermediate
+struct ForwardElementAtOffset_Intermediate
 {
     char m_00[0x20];
-    FUN_00dc70e0_Virtual* m_20;
+    ForwardElementAtOffset_Virtual* m_20;
 };
 
-struct FUN_00dc70e0_class
+struct ForwardElementAtOffset_Class
 {
     char m_00[0x0c];
-    FUN_00dc70e0_Intermediate* m_0c;
+    ForwardElementAtOffset_Intermediate* m_0c;
     int m_10;
 
     void __thiscall CallAtOffset(int offset, void* data);
@@ -701,12 +704,13 @@ struct FUN_00dc70e0_class
 
 // Forwards the sum of m_10 and offset, with data, to the Call method of the object reached through m_0c->m_20.
 // @fnv 0x00dc70e0
-void __thiscall FUN_00dc70e0_class::CallAtOffset(int offset, void* data)
+// src: GUESS 0x00dc70e0 (confidence: low)
+void __thiscall ForwardElementAtOffset_Class::CallAtOffset(int offset, void* data)
 {
     m_0c->m_20->Call(m_10 + offset, data);
 }
 
-struct FUN_00dc7110_Target
+struct GetVirtualResult_Target
 {
     virtual void f0() = 0;
     virtual void f1() = 0;
@@ -720,10 +724,10 @@ struct FUN_00dc7110_Target
     virtual void f9() = 0;
     virtual void f10() = 0;
     virtual void f11() = 0;
-    virtual int FUN_00dc7110_virtual(int) = 0;
+    virtual int GetVirtualResult_virtual(int) = 0;
 };
 
-struct FUN_00dc7110_Intermediate
+struct GetVirtualResult_Intermediate
 {
     void* m_00;
     void* m_04;
@@ -733,26 +737,26 @@ struct FUN_00dc7110_Intermediate
     void* m_14;
     void* m_18;
     void* m_1c;
-    FUN_00dc7110_Target* m_20;
+    GetVirtualResult_Target* m_20;
 };
 
-struct FUN_00dc7110_Class
+struct GetVirtualResult_Class
 {
     void* m_00;
     void* m_04;
     void* m_08;
-    FUN_00dc7110_Intermediate* m_0c;
+    GetVirtualResult_Intermediate* m_0c;
     int m_10;
     int GetVirtualResult(int a);
 };
 
 // @fnv 0x00dc7110
-int FUN_00dc7110_Class::GetVirtualResult(int aiOffset)
+int GetVirtualResult_Class::GetVirtualResult(int aiOffset)
 {
-    return m_0c->m_20->FUN_00dc7110_virtual(m_10 + aiOffset);
+    return m_0c->m_20->GetVirtualResult_virtual(m_10 + aiOffset);
 }
 
-struct FUN_00dc7180_callee
+struct ArrayOfTuplesImplementation_View_setInt_callee
 {
     virtual void f00() = 0;
     virtual void f01() = 0;
@@ -774,16 +778,16 @@ struct FUN_00dc7180_callee
     virtual int ArrayOfTuplesImplementation_View_setInt(int, int) = 0;
 };
 
-struct FUN_00dc7180_middle
+struct ArrayOfTuplesImplementation_View_setInt_middle
 {
     char m_ucUnknownByte[0x20];
-    FUN_00dc7180_callee* m_callee;
+    ArrayOfTuplesImplementation_View_setInt_callee* m_callee;
 };
 
-struct FUN_00dc7180_class
+struct ArrayOfTuplesImplementation_View_setInt_Class
 {
     char m_ucUnknownByte[0x0c];
-    FUN_00dc7180_middle* m_middle;
+    ArrayOfTuplesImplementation_View_setInt_middle* m_middle;
     int m_uiFilterValue;
 
     int __thiscall ArrayOfTuplesImplementation_View_setInt(int a, int b);
@@ -791,12 +795,12 @@ struct FUN_00dc7180_class
 
 // @fnv 0x00dc7180
 // src: XBOX_PDB 0x00dc7180
-int __thiscall FUN_00dc7180_class::ArrayOfTuplesImplementation_View_setInt(int aiOffset, int b)
+int __thiscall ArrayOfTuplesImplementation_View_setInt_Class::ArrayOfTuplesImplementation_View_setInt(int aiOffset, int b)
 {
     return m_middle->m_callee->ArrayOfTuplesImplementation_View_setInt(m_uiFilterValue + aiOffset, b);
 }
 
-struct FUN_00dc71b0_target
+struct GetOffsetValue_target
 {
     virtual void m00() = 0;
     virtual void m04() = 0;
@@ -819,7 +823,7 @@ struct FUN_00dc71b0_target
     virtual int m48(int) = 0;
 };
 
-struct FUN_00dc71b0_inner
+struct GetOffsetValue_inner
 {
     void* m00;
     void* m04;
@@ -829,79 +833,79 @@ struct FUN_00dc71b0_inner
     void* m14;
     void* m18;
     void* m1c;
-    FUN_00dc71b0_target* m20;
+    GetOffsetValue_target* m20;
 };
 
-struct FUN_00dc71b0_class
+struct GetOffsetValue_Class
 {
     void* m00;
     void* m04;
     void* m08;
-    FUN_00dc71b0_inner* m0c;
+    GetOffsetValue_inner* m0c;
     int m10;
     int __thiscall GetOffsetValue(int);
 };
 
 // @fnv 0x00dc71b0
-int __thiscall FUN_00dc71b0_class::GetOffsetValue(int aiOffset)
+int __thiscall GetOffsetValue_Class::GetOffsetValue(int aiOffset)
 {
     return m0c->m20->m48(m10 + aiOffset);
 }
 
-struct FUN_00dc7220_VirtualBase
+struct ArrayOfTuplesImplementation_View_setObject_VirtualBase
 {
 // @fnv 0x00dc7220
-    virtual void FUN_00dc7220_v00()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v00()
     {}
-    virtual void FUN_00dc7220_v01()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v01()
     {}
-    virtual void FUN_00dc7220_v02()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v02()
     {}
-    virtual void FUN_00dc7220_v03()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v03()
     {}
-    virtual void FUN_00dc7220_v04()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v04()
     {}
-    virtual void FUN_00dc7220_v05()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v05()
     {}
-    virtual void FUN_00dc7220_v06()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v06()
     {}
-    virtual void FUN_00dc7220_v07()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v07()
     {}
-    virtual void FUN_00dc7220_v08()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v08()
     {}
-    virtual void FUN_00dc7220_v09()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v09()
     {}
-    virtual void FUN_00dc7220_v10()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v10()
     {}
-    virtual void FUN_00dc7220_v11()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v11()
     {}
-    virtual void FUN_00dc7220_v12()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v12()
     {}
-    virtual void FUN_00dc7220_v13()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v13()
     {}
-    virtual void FUN_00dc7220_v14()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v14()
     {}
-    virtual void FUN_00dc7220_v15()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v15()
     {}
-    virtual void FUN_00dc7220_v16()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v16()
     {}
-    virtual void FUN_00dc7220_v17()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v17()
     {}
-    virtual void FUN_00dc7220_v18()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v18()
     {}
-    virtual void FUN_00dc7220_v19()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v19()
     {}
-    virtual void FUN_00dc7220_v20()
+    virtual void ArrayOfTuplesImplementation_View_setObject_v20()
     {}
 };
 
-struct FUN_00dc7220_Virtual : FUN_00dc7220_VirtualBase
+struct ArrayOfTuplesImplementation_View_setObject_Virtual : ArrayOfTuplesImplementation_View_setObject_VirtualBase
 {
-    virtual void FUN_00dc7220_virtual(int, int)
+    virtual void ArrayOfTuplesImplementation_View_setObject_virtual(int, int)
     {}
 };
 
-struct FUN_00dc7220_Holder
+struct ArrayOfTuplesImplementation_View_setObject_Holder
 {
     void* m_00;
     void* m_04;
@@ -911,27 +915,27 @@ struct FUN_00dc7220_Holder
     void* m_14;
     void* m_18;
     void* m_1c;
-    FUN_00dc7220_Virtual* m_20;
+    ArrayOfTuplesImplementation_View_setObject_Virtual* m_20;
 };
 
-struct FUN_00dc7220_class
+struct ArrayOfTuplesImplementation_View_setObject_Class
 {
     void* m_00;
     void* m_04;
     void* m_08;
-    FUN_00dc7220_Holder* m_0c;
+    ArrayOfTuplesImplementation_View_setObject_Holder* m_0c;
     int m_10;
 
     void ArrayOfTuplesImplementation_View_setObject(int a, int b);
 };
 
 // src: XBOX_PDB 0x00dc7220
-void FUN_00dc7220_class::ArrayOfTuplesImplementation_View_setObject(int a, int b)
+void ArrayOfTuplesImplementation_View_setObject_Class::ArrayOfTuplesImplementation_View_setObject(int a, int b)
 {
-    m_0c->m_20->FUN_00dc7220_virtual(m_10 + a, b);
+    m_0c->m_20->ArrayOfTuplesImplementation_View_setObject_virtual(m_10 + a, b);
 }
 
-struct FUN_00dc7270_virtual
+struct DispatchOffsetCall_virtual
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -956,10 +960,10 @@ struct FUN_00dc7270_virtual
     virtual void v20() = 0;
     virtual void v21() = 0;
     virtual void v22() = 0;
-    virtual void FUN_00dc7270_virtual_call(int, int) = 0;
+    virtual void DispatchOffsetCall_virtual_call(int, int) = 0;
 };
 
-struct FUN_00dc7270_manager
+struct DispatchOffsetCall_manager
 {
     void* m_00;
     void* m_04;
@@ -969,86 +973,88 @@ struct FUN_00dc7270_manager
     void* m_14;
     void* m_18;
     void* m_1c;
-    FUN_00dc7270_virtual* m_20;
+    DispatchOffsetCall_virtual* m_20;
 };
 
-struct FUN_00dc7270_class
+struct DispatchOffsetCall_Class
 {
     void* m_00;
     void* m_04;
     void* m_08;
-    FUN_00dc7270_manager* m_0c;
+    DispatchOffsetCall_manager* m_0c;
     int m_10;
     void __thiscall DispatchOffsetCall(int, int);
 };
 
 // Forwards m_10 + a and b to the virtual call on m_0c->m_20.
 // @fnv 0x00dc7270
-void __thiscall FUN_00dc7270_class::DispatchOffsetCall(int aiOffset, int b)
+void __thiscall DispatchOffsetCall_Class::DispatchOffsetCall(int aiOffset, int b)
 {
-    m_0c->m_20->FUN_00dc7270_virtual_call(m_10 + aiOffset, b);
+    m_0c->m_20->DispatchOffsetCall_virtual_call(m_10 + aiOffset, b);
 }
 
 struct Receiver
 {
-    void FUN_009ba760(void* pArg);
+    void ApplyEntrySound(void* pArg);
 };
 
-struct FUN_00dc72a0_data
+struct hkDataWorldDict_data
 {
     char m_00[0x2c];
     void* m_2c;
 };
 
-struct FUN_00dc72a0_class
+struct hkDataWorldDict_View
 {
     char m_00[8];
-    FUN_00dc72a0_data* m_08;
+    hkDataWorldDict_data* m_08;
 
     void* __thiscall ForwardToReceiver(Receiver* m_pReceiver);
 };
 
 // @fnv 0x00dc72a0
+// src: XBOX_RETAIL_PDB 0x00dc72a0
 // pdb: hkDataWorldDict::getContents | hkDataObjectDict.obj | retail, vtable slot, high
-void* FUN_00dc72a0_class::ForwardToReceiver(Receiver* m_pReceiver)
+void* hkDataWorldDict_View::ForwardToReceiver(Receiver* m_pReceiver)
 {
-    m_pReceiver->FUN_009ba760(m_08->m_2c);
+    m_pReceiver->ApplyEntrySound(m_08->m_2c);
     return m_pReceiver;
 }
 
-namespace fnv_00dc72c0 {
+namespace fnv_findObject {
 struct Receiver
 {
-    void FUN_009ba760(void* pArg);
+    void ApplyEntrySound(void* pArg);
 };
 
 // @fnv 0x00dc72c0
+// src: XBOX_RETAIL_PDB 0x00dc72c0
 // pdb: hkDataWorldDict::findObject | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: handle
 void* __stdcall DispatchToReceiver(void* pObject, void** pValue)
 {
     Receiver* m_pReceiver = static_cast<Receiver*>(pObject);
-    m_pReceiver->FUN_009ba760(*pValue);
+    m_pReceiver->ApplyEntrySound(*pValue);
     return pObject;
 }
-}  // namespace fnv_00dc72c0
+}  // namespace fnv_findObject
 
-// FUN_00dcaaf0 placeholder: __thiscall member taking two pointer args (ret 8)
-struct FUN_00dcaaf0_Class
+// UpdateObjectKeyMapping placeholder: __thiscall member taking two pointer args (ret 8)
+struct UpdateObjectKeyMapping_Class
 {
     void UpdateObjectKeyMapping(void* a, void* b);
 };
 
 // Stand-in for the refcounted object at [edi+8] with virtual dtor (vtable slot 0)
-struct FUN_00dc7cc0_RefCounted
+struct hkDataWorldDict_RefCounted
 {
-    virtual void FUN_00dc7cc0_vtbl0(int);
+    virtual void setClassParent_vtbl0(int);
     int m_auiShapeKeys;       // +0x4
     int m_refcount;  // +0x8
 };
 
 // Object whose vtable slot at +0x10 is called with no args, returns a pointer
-struct FUN_00dc7cc0_VtblObj
+struct hkDataWorldDict_VtblObj
 {
     virtual void v0();
     virtual void v1();
@@ -1057,44 +1063,45 @@ struct FUN_00dc7cc0_VtblObj
     virtual void* get();  // +0x10
 };
 
-struct FUN_00dc7cc0_Class
+struct setClassParent_Class
 {
     void AssignRefCountedSlot(void** klass, void** parent);
 };
 
-// Increments the new reference's count, releases the old one at offset 0x18, stores the new pointer, then calls FUN_00dcaaf0 with the object's get() result.
+// Increments the new reference's count, releases the old one at offset 0x18, stores the new pointer, then calls UpdateObjectKeyMapping with the object's get() result.
 // @fnv 0x00dc7cc0
+// src: XBOX_RETAIL_PDB 0x00dc7cc0
 // pdb: hkDataWorldDict::setClassParent | hkDataObjectDict.obj | retail, object-file gap fill, high
 // pdb params: klass, parent
-void FUN_00dc7cc0_Class::AssignRefCountedSlot(void** klass, void** parent)
+void setClassParent_Class::AssignRefCountedSlot(void** klass, void** parent)
 {
-    FUN_00dc7cc0_VtblObj* obj = *(FUN_00dc7cc0_VtblObj**)klass;
+    hkDataWorldDict_VtblObj* obj = *(hkDataWorldDict_VtblObj**)klass;
     void* result = obj->get();
 
-    FUN_00dc7cc0_RefCounted** ppRefSlot = (FUN_00dc7cc0_RefCounted**)((char*)*(void**)klass + 0x18);
-    FUN_00dc7cc0_RefCounted* newRef = *(FUN_00dc7cc0_RefCounted**)parent;
+    hkDataWorldDict_RefCounted** ppRefSlot = (hkDataWorldDict_RefCounted**)((char*)*(void**)klass + 0x18);
+    hkDataWorldDict_RefCounted* newRef = *(hkDataWorldDict_RefCounted**)parent;
 
     if (newRef)
         newRef->m_refcount++;
 
-    FUN_00dc7cc0_RefCounted* old = *ppRefSlot;
+    hkDataWorldDict_RefCounted* old = *ppRefSlot;
     if (old)
     {
         if (--old->m_refcount == 0)
-            old->FUN_00dc7cc0_vtbl0(1);
+            old->setClassParent_vtbl0(1);
     }
     *ppRefSlot = newRef;
 
-    FUN_00dcaaf0_Class* self = *(FUN_00dcaaf0_Class**)((char*)this + 8);
+    UpdateObjectKeyMapping_Class* self = *(UpdateObjectKeyMapping_Class**)((char*)this + 8);
     self->UpdateObjectKeyMapping(result, *(void**)klass);
 }
 
-struct FUN_00dc89d0_vt
+struct ArrayOfTuplesImplementation_vt
 {
     virtual void v0();
     virtual int v1();
 };
-struct FUN_00dc89d0
+struct ArrayOfTuplesImplementation
 {
     void* m0;
     void* m4;
@@ -1104,28 +1111,29 @@ struct FUN_00dc89d0
     void* m14;
     void* m18;
     void* m1c;
-    FUN_00dc89d0_vt* m20;
+    ArrayOfTuplesImplementation_vt* m20;
     int __thiscall getType();
 };
 // @fnv 0x00dc89d0
+// src: XBOX_RETAIL_PDB 0x00dc89d0
 // pdb: ArrayOfTuplesImplementation::getType | hkDataObjectDict.obj | retail, vtable slot, high
-int FUN_00dc89d0::getType()
+int ArrayOfTuplesImplementation::getType()
 {
-    return ((FUN_00dc89d0_vt*)m20)->v1() | 0x20;
+    return ((ArrayOfTuplesImplementation_vt*)m20)->v1() | 0x20;
 }
 
-struct FUN_00dc8a00_Array
+struct ArrayOfTuplesImplementation_reserve_Array
 {
-    virtual void FUN_00dc8a00_0() = 0;
-    virtual void FUN_00dc8a00_1() = 0;
-    virtual void FUN_00dc8a00_2() = 0;
+    virtual void ArrayOfTuplesImplementation_reserve_0() = 0;
+    virtual void ArrayOfTuplesImplementation_reserve_1() = 0;
+    virtual void ArrayOfTuplesImplementation_reserve_2() = 0;
     virtual void ArrayOfTuplesImplementation_reserve(int value) = 0;
 };
 
-struct FUN_00dc8a00_class
+struct ArrayOfTuplesImplementation_reserve_Class
 {
     char m_00[0x20];
-    FUN_00dc8a00_Array* m_p20;
+    ArrayOfTuplesImplementation_reserve_Array* m_p20;
     int m_24;
 
     void ArrayOfTuplesImplementation_reserve(int value);
@@ -1133,21 +1141,21 @@ struct FUN_00dc8a00_class
 
 // @fnv 0x00dc8a00
 // src: XBOX_PDB 0x00dc8a00
-void FUN_00dc8a00_class::ArrayOfTuplesImplementation_reserve(int value)
+void ArrayOfTuplesImplementation_reserve_Class::ArrayOfTuplesImplementation_reserve(int value)
 {
     m_p20->ArrayOfTuplesImplementation_reserve(m_24 * value);
 }
 
-struct FUN_00dc8a20_impl
+struct ArrayOfTuplesImplementation_setSize_impl
 {
-    virtual void FUN_00dc8a20_0();
-    virtual void FUN_00dc8a20_1();
-    virtual void FUN_00dc8a20_2();
-    virtual void FUN_00dc8a20_3();
-    virtual void FUN_00dc8a20_4(int value);
+    virtual void ArrayOfTuplesImplementation_setSize_0();
+    virtual void ArrayOfTuplesImplementation_setSize_1();
+    virtual void ArrayOfTuplesImplementation_setSize_2();
+    virtual void ArrayOfTuplesImplementation_setSize_3();
+    virtual void ArrayOfTuplesImplementation_setSize_4(int value);
 };
 
-struct FUN_00dc8a20_class
+struct ArrayOfTuplesImplementation_setSize_Class
 {
     void* m_00;
     void* m_04;
@@ -1157,7 +1165,7 @@ struct FUN_00dc8a20_class
     void* m_14;
     void* m_18;
     void* m_1c;
-    FUN_00dc8a20_impl* m_20;
+    ArrayOfTuplesImplementation_setSize_impl* m_20;
     int m_24;
 
     void ArrayOfTuplesImplementation_setSize(int value);
@@ -1165,12 +1173,12 @@ struct FUN_00dc8a20_class
 
 // @fnv 0x00dc8a20
 // src: XBOX_PDB 0x00dc8a20
-void FUN_00dc8a20_class::ArrayOfTuplesImplementation_setSize(int value)
+void ArrayOfTuplesImplementation_setSize_Class::ArrayOfTuplesImplementation_setSize(int value)
 {
-    m_20->FUN_00dc8a20_4(value * m_24);
+    m_20->ArrayOfTuplesImplementation_setSize_4(value * m_24);
 }
 
-struct FUN_00dc8a40_Inner
+struct ArrayOfTuplesImplementation_Inner
 {
     int m0;
     int m4;
@@ -1185,73 +1193,74 @@ struct FUN_00dc8a40_Inner
     int m28;
     int m2c;
     virtual int ArrayOfTuplesImplementation_getSize();
-    virtual int FUN_00dc8a40_b();
-    virtual int FUN_00dc8a40_c();
-    virtual int FUN_00dc8a40_d();
-    virtual int FUN_00dc8a40_e();
-    virtual int FUN_00dc8a40_f();
+    virtual int getSize_b();
+    virtual int getSize_c();
+    virtual int getSize_d();
+    virtual int getSize_e();
+    virtual int getSize_f();
 };
 
-struct FUN_00dc8a40_Class
+struct getSize_Class
 {
     char m_data[0x20];
-    FUN_00dc8a40_Inner* m_p20;
+    ArrayOfTuplesImplementation_Inner* m_p20;
     int m_24;
     int ArrayOfTuplesImplementation_getSize();
 };
 
 // @fnv 0x00dc8a40
-// src: XBOX_PDB 0x00dc8a40
+// src: XBOX_RETAIL_PDB 0x00dc8a40
 // pdb: ArrayOfTuplesImplementation::getSize | hkDataObjectDict.obj | retail, upstream name already matches, high
-int FUN_00dc8a40_Class::ArrayOfTuplesImplementation_getSize()
+int getSize_Class::ArrayOfTuplesImplementation_getSize()
 {
-    int r = m_p20->FUN_00dc8a40_f();
+    int r = m_p20->getSize_f();
     return r / m_24;
 }
 
-struct FUN_00dc9a20_Allocator
+struct hkDataRefCounted_Allocator
 {
-    virtual void FUN_00dc9a20_0() = 0;
-    virtual void FUN_00dc9a20_1() = 0;
-    virtual void FUN_00dc9a20_Deallocate(void* object, unsigned short size) = 0;
+    virtual void ScalarDeletingDestructor_0() = 0;
+    virtual void ScalarDeletingDestructor_1() = 0;
+    virtual void ScalarDeletingDestructor_Deallocate(void* object, unsigned short size) = 0;
 };
 
-struct FUN_00dc9a20_Router
+struct hkDataRefCounted_Router
 {
     void* m_p0;
     void* m_p4;
     void* m_p8;
     void* m_pc;
-    FUN_00dc9a20_Allocator* m_pThreadAllocator;
+    hkDataRefCounted_Allocator* m_pThreadAllocator;
 };
 
-FUN_00dc9a20_Router* _D1A0E0GetMemoryRouter();
+hkDataRefCounted_Router* _D1A0E0GetMemoryRouter();
 
-struct FUN_00dc9a20_class
+struct ScalarDeletingDestructor_Class
 {
     void* m_p0;
     unsigned short m_iElementCount;
 
-    void __thiscall FUN_00dc96a0();
-    unsigned long* __thiscall FUN_00dc9a20(unsigned long flags);
+    void __thiscall hkDataObjectDict_View();
+    unsigned long* __thiscall ScalarDeletingDestructor(unsigned long flags);
 };
 
 // @fnv 0x00dc9a20
+// src: EXE 0x00dc9a20
 // pdb: hkDataObjectDict::`scalar deleting destructor' | hkDataObjectDict.obj | retail, vtable slot, high
-unsigned long* __thiscall FUN_00dc9a20_class::FUN_00dc9a20(unsigned long flags)
+unsigned long* __thiscall ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned long flags)
 {
-    FUN_00dc96a0();
+    hkDataObjectDict_View();
 
     if (flags & 1)
     {
-        FUN_00dc9a20_Router* router = _D1A0E0GetMemoryRouter();
-        router->m_pThreadAllocator->FUN_00dc9a20_Deallocate(this, m_iElementCount);
+        hkDataRefCounted_Router* router = _D1A0E0GetMemoryRouter();
+        router->m_pThreadAllocator->ScalarDeletingDestructor_Deallocate(this, m_iElementCount);
     }
 
     return reinterpret_cast<unsigned long*>(this);
 }
 
-struct FUN_00dc9ad0_class
+struct setVec_Class
 {
     char m_000[0x0c];
     float* m_p0c;
@@ -1263,30 +1272,31 @@ struct FUN_00dc9ad0_class
 
 // Copies m_18 floats from source into the row at index multiplier of the float array m_p0c.
 // @fnv 0x00dc9ad0
+// src: XBOX_DEBUG_PDB 0x00dc9ad0
 // pdb: VecArrayImplementation::setVec | hkDataObjectDict.obj | debug, vtable slot, medium
 // pdb params: index, val
-void __thiscall FUN_00dc9ad0_class::CopyRow(int aiRowIndex, const float* source)
+void __thiscall setVec_Class::CopyRow(int aiRowIndex, const float* source)
 {
     for (int i = 0; i < m_18; ++i)
         m_p0c[aiRowIndex * m_18 + i] = source[i];
 }
 
-namespace fnv_00dc9b20 {
+namespace fnv_reserve {
 void* __cdecl _D1A0E0GetMemoryRouter();
-void __cdecl _FUN_00c908c0(void* mem, void* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil_reserve(void* mem, void* array, int numElem, int sizeElem);
 
 // pdb: structure VecArrayImplementation, size 0x1c, bases: hkDataArrayImpl, 2 members
 struct VecArrayImplementation
 {
-    void reserve_00dc9b20(int n);
+    void reserve(int n);
 };
 
 // Ensures the array's capacity (low 30 bits of the third int at offset 0xc) is at least elementSize*n, doubling or growing it via the memory router's allocator.
 // @fnv 0x00dc9b20
-// src: XBOX_PDB 0x00dc9b20
+// src: XBOX_RETAIL_PDB 0x00dc9b20
 // pdb: VecArrayImplementation::reserve | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: n
-void VecArrayImplementation::reserve_00dc9b20(int n)
+void VecArrayImplementation::reserve(int n)
 {
     int size = *(int*)((char*)this + 0x18) * n;
     int* p = (int*)((char*)this + 0xc);
@@ -1298,12 +1308,12 @@ void VecArrayImplementation::reserve_00dc9b20(int n)
         cap += cap;
         if (size >= cap)
             cap = size;
-        _FUN_00c908c0(alloc, p, cap, 4);
+        hkArrayUtil_reserve(alloc, p, cap, 4);
     }
 }
-}  // namespace fnv_00dc9b20
+}  // namespace fnv_reserve
 
-namespace fnv_00dc9b60 {
+namespace fnv_setSize {
 struct VecArrayImplementation
 {
     void* m_data;         // +0x0
@@ -1317,9 +1327,10 @@ struct VecArrayImplementation
 };
 
 void* __cdecl _D1A0E0GetMemoryRouter();
-void __cdecl _FUN_00c908c0(void* mem, void* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil_reserve(void* mem, void* array, int numElem, int sizeElem);
 
 // @fnv 0x00dc9b60
+// src: XBOX_RETAIL_PDB 0x00dc9b60
 // pdb: VecArrayImplementation::setSize | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: n
 void VecArrayImplementation::Resize(int count)
@@ -1334,7 +1345,7 @@ void VecArrayImplementation::Resize(int count)
         int newcap = cap + cap;
         if (total >= newcap)
             newcap = total;
-        _FUN_00c908c0(allocator, base, newcap, 4);
+        hkArrayUtil_reserve(allocator, base, newcap, 4);
     }
     int oldsize = base[1];
     int* data = (int*)base[0];
@@ -1349,13 +1360,13 @@ void VecArrayImplementation::Resize(int count)
     }
     base[1] = total;
 }
-}  // namespace fnv_00dc9b60
+}  // namespace fnv_setSize
 
-namespace fnv_00dc9cd0 {
+namespace fnv_reserve_00dc9cd0 {
 void* __cdecl _D1A0E0GetMemoryRouter();
-void __cdecl _FUN_00c908c0(void* mem, void* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil_reserve(void* mem, void* array, int numElem, int sizeElem);
 
-struct FUN_00dc9cd0_Class
+struct BasicArrayImplementation_unsigned_char_1
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -1368,10 +1379,10 @@ struct FUN_00dc9cd0_Class
 
 // Grows the array at offset 0xc to hold at least count elements, doubling capacity or using count, via the memory router's allocator.
 // @fnv 0x00dc9cd0
-// src: XBOX_PDB 0x00dc9cd0
+// src: XBOX_RETAIL_PDB 0x00dc9cd0
 // pdb: BasicArrayImplementation<unsigned char,1>::reserve | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: n
-void FUN_00dc9cd0_Class::BasicArrayImplementation_unsigned_char_1_reserve(int n)
+void BasicArrayImplementation_unsigned_char_1::BasicArrayImplementation_unsigned_char_1_reserve(int n)
 {
     int* arr = (int*)((char*)this + 0xc);
     void* router = _D1A0E0GetMemoryRouter();
@@ -1382,16 +1393,16 @@ void FUN_00dc9cd0_Class::BasicArrayImplementation_unsigned_char_1_reserve(int n)
         int newcap = cap * 2;
         if (n >= newcap)
             newcap = n;
-        _FUN_00c908c0((void*)alloc, arr, newcap, 1);
+        hkArrayUtil_reserve((void*)alloc, arr, newcap, 1);
     }
 }
-}  // namespace fnv_00dc9cd0
+}  // namespace fnv_reserve_00dc9cd0
 
-namespace fnv_00dc9d70 {
+namespace fnv_reserve_00dc9d70 {
 void* __cdecl _D1A0E0GetMemoryRouter();
-void __cdecl _FUN_00c908c0(void* mem, void* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil_reserve(void* mem, void* array, int numElem, int sizeElem);
 
-struct FUN_00dc9d70_Class
+struct BasicArrayImplementation___int64_2
 {
     int m_00;
     int m_04;
@@ -1404,10 +1415,10 @@ struct FUN_00dc9d70_Class
 
 // Grows the array at offset 0xc to hold newCap elements, doubling the current capacity unless newCap is smaller, then reallocates via the memory router.
 // @fnv 0x00dc9d70
-// src: XBOX_PDB 0x00dc9d70
+// src: XBOX_RETAIL_PDB 0x00dc9d70
 // pdb: BasicArrayImplementation<__int64,2>::reserve | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: n
-void FUN_00dc9d70_Class::BasicArrayImplementation_int64_2_reserve(int n)
+void BasicArrayImplementation___int64_2::BasicArrayImplementation_int64_2_reserve(int n)
 {
     int* arr = (int*)((char*)this + 0xc);
     void* router = _D1A0E0GetMemoryRouter();
@@ -1420,29 +1431,29 @@ void FUN_00dc9d70_Class::BasicArrayImplementation_int64_2_reserve(int n)
             cap = n;
         else
             cap = iDoubledCapacity;
-        _FUN_00c908c0(alloc, arr, cap, 8);
+        hkArrayUtil_reserve(alloc, arr, cap, 8);
     }
 }
-}  // namespace fnv_00dc9d70
+}  // namespace fnv_reserve_00dc9d70
 
-struct FUN_00dca080_StandIn
+struct hkDataArrayImpl
 {
     int m_iWordAt00;
     int m_iWordAt04;
     int m_8;
     int* m_iThirdValue;
-    int __thiscall GetIndexedValue_00dca080(int i);
+    int __thiscall asObject(int i);
 };
 
 // @fnv 0x00dca080
-// src: GUESS 0x00dca080 (confidence: low)
-int __thiscall FUN_00dca080_StandIn::GetIndexedValue_00dca080(int i)
+// src: XBOX_RETAIL_PDB 0x00dca080
+int __thiscall hkDataArrayImpl::asObject(int i)
 {
     return m_iThirdValue[i];
 }
 
-extern int DAT_010d7114;
-struct FUN_00dca260_Class
+extern int IntArrayImplementation_vtable;
+struct ConstructIntArrayImpl_Class
 {
     int m0;
     unsigned short m4;
@@ -1451,20 +1462,21 @@ struct FUN_00dca260_Class
     int mc;
     int m10;
     int m14;
-    FUN_00dca260_Class();
+    ConstructIntArrayImpl_Class();
 };
 // @fnv 0x00dca260
-FUN_00dca260_Class::FUN_00dca260_Class()
+// src: GUESS 0x00dca260 (confidence: high)
+ConstructIntArrayImpl_Class::ConstructIntArrayImpl_Class()
 {
     m6 = 0;
     m8 = 0;
     mc = 0;
     m10 = 0;
     m14 = 0x80000000;
-    m0 = (int)&DAT_010d7114;
+    m0 = (int)&IntArrayImplementation_vtable;
 }
 
-struct FUN_00dca280_Class
+struct IntArrayImplementation
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -1473,15 +1485,15 @@ struct FUN_00dca280_Class
     int __thiscall IntArrayImplementation_asInt(int i);
 };
 // @fnv 0x00dca280
-// src: HAVOK_LIB 0x00dca280
+// src: XBOX_DEBUG_PDB 0x00dca280
 // pdb: IntArrayImplementation::asInt | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: i
-int __thiscall FUN_00dca280_Class::IntArrayImplementation_asInt(int i)
+int __thiscall IntArrayImplementation::IntArrayImplementation_asInt(int i)
 {
     return (int)m_iThirdValue[i];
 }
 
-struct FUN_00dca290_StandIn
+struct setInt_Class
 {
     void* m_00;
     void* m_04;
@@ -1491,19 +1503,19 @@ struct FUN_00dca290_StandIn
 };
 
 // @fnv 0x00dca290
-// src: XBOX_PDB 0x00dca290
+// src: XBOX_DEBUG_PDB 0x00dca290
 // pdb: IntArrayImplementation::setInt | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: i, val
-void FUN_00dca290_StandIn::IntArrayImplementation_setInt(int i, int val)
+void setInt_Class::IntArrayImplementation_setInt(int i, int val)
 {
     m_0c[i] = val;
 }
 
-namespace fnv_00dca4e0 {
+namespace fnv_setAll_00dca4e0 {
 void* __cdecl _D1A0E0GetMemoryRouter();
-void __cdecl _FUN_00c908c0(void* mem, void* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil_reserve(void* mem, void* array, int numElem, int sizeElem);
 
-struct FUN_00dca4e0_Class
+struct setAll_Class
 {
     void* m_iWordAt00;
     int m_iWordAt04;
@@ -1513,9 +1525,10 @@ struct FUN_00dca4e0_Class
 
 // Grows the array at this+0xc to hold count 8-byte elements, sets its size, then copies each int from src widened to 64 bits.
 // @fnv 0x00dca4e0
+// src: XBOX_RETAIL_PDB 0x00dca4e0
 // pdb: IntArrayImplementation::setAll | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: vals, n
-void FUN_00dca4e0_Class::AssignIntArray(int* vals, int n)
+void setAll_Class::AssignIntArray(int* vals, int n)
 {
     char* base = (char*)this + 0xc;
     void* router = _D1A0E0GetMemoryRouter();
@@ -1526,7 +1539,7 @@ void FUN_00dca4e0_Class::AssignIntArray(int* vals, int n)
         int newCap = cap + cap;
         if (n >= newCap)
             newCap = n;
-        _FUN_00c908c0(alloc, base, newCap, 8);
+        hkArrayUtil_reserve(alloc, base, newCap, 8);
     }
     *(int*)(base + 4) = n;
     for (int i = 0; i < n; ++i)
@@ -1535,11 +1548,11 @@ void FUN_00dca4e0_Class::AssignIntArray(int* vals, int n)
         ((__int64*)*(void**)base)[i] = v;
     }
 }
-}  // namespace fnv_00dca4e0
+}  // namespace fnv_setAll_00dca4e0
 
-extern int DAT_010d71ac;
+extern int RealArrayImplementation_vtable;
 
-struct FUN_00dca5a0_Class
+struct ConstructRealArrayImpl_Class
 {
     void* m0;
     unsigned short m4;
@@ -1548,23 +1561,24 @@ struct FUN_00dca5a0_Class
     int m12;
     int m16;
     int m20;
-    FUN_00dca5a0_Class();
+    ConstructRealArrayImpl_Class();
 };
 
 // @fnv 0x00dca5a0
-FUN_00dca5a0_Class::FUN_00dca5a0_Class()
+// src: GUESS 0x00dca5a0 (confidence: high)
+ConstructRealArrayImpl_Class::ConstructRealArrayImpl_Class()
 {
     m6 = 0;
     m8 = 0;
     m12 = 0;
     m16 = 0;
     m20 = 0x80000000;
-    m0 = &DAT_010d71ac;
+    m0 = &RealArrayImplementation_vtable;
 }
 
-extern int DAT_010d7244;
+extern int CstringArrayImplementation_vtable;
 
-struct FUN_00dca650
+struct ConstructCstringArrayImpl_Class
 {
     int* m0;
     unsigned short m4;
@@ -1574,67 +1588,68 @@ struct FUN_00dca650
     int m16;
     int m20;
 
-    FUN_00dca650();
+    ConstructCstringArrayImpl_Class();
 };
 
 // @fnv 0x00dca650
-FUN_00dca650::FUN_00dca650()
+// src: GUESS 0x00dca650 (confidence: high)
+ConstructCstringArrayImpl_Class::ConstructCstringArrayImpl_Class()
 {
     m6 = 0;
     m8 = 0;
     m12 = 0;
     m16 = 0;
     m20 = 0x80000000;
-    m0 = &DAT_010d7244;
+    m0 = &CstringArrayImplementation_vtable;
 }
 
-namespace fnv_00dca720 {
-struct FUN_00dca720_Manager
+namespace fnv_DestroyIfFlagged {
+struct DestroyIfFlagged_Manager
 {
-    virtual void FUN_00dca720_Dummy0();
-    virtual void FUN_00dca720_Dummy1();
+    virtual void DestroyIfFlagged_Dummy0();
+    virtual void DestroyIfFlagged_Dummy1();
     virtual void Free(void* p, unsigned short size);
 };
 
-struct FUN_00dca720_Router
+struct DestroyIfFlagged_Router
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
     void* m_iThirdValue;
-    FUN_00dca720_Manager* m_manager;
+    DestroyIfFlagged_Manager* m_manager;
 };
 
-extern FUN_00dca720_Router* __cdecl _D1A0E0GetMemoryRouter();
+extern DestroyIfFlagged_Router* __cdecl _D1A0E0GetMemoryRouter();
 
-struct FUN_00dca720_class
+struct CstringArrayImplementation_View
 {
     void* m_iWordAt00;
     unsigned short m_iWordAt04;
 
-    void FUN_00dca6b0();
+    void CstringArrayImplementation();
     void* DestroyIfFlagged(unsigned char flag);
 };
 
-// Calls FUN_00dca6b0, then if bit 0 of flag is set frees this through the memory router's manager, and returns this.
+// Calls CstringArrayImplementation, then if bit 0 of flag is set frees this through the memory router's manager, and returns this.
 // @fnv 0x00dca720
 // pdb: CstringArrayImplementation::`scalar deleting destructor' | hkDataObjectDict.obj | retail, vtable slot, high
-void* FUN_00dca720_class::DestroyIfFlagged(unsigned char flag)
+void* CstringArrayImplementation_View::DestroyIfFlagged(unsigned char flag)
 {
-    FUN_00dca6b0();
+    CstringArrayImplementation();
 
     if (flag & 1)
     {
-        FUN_00dca720_Router* router = _D1A0E0GetMemoryRouter();
+        DestroyIfFlagged_Router* router = _D1A0E0GetMemoryRouter();
         router->m_manager->Free(this, m_iWordAt04);
     }
 
     return this;
 }
-}  // namespace fnv_00dca720
+}  // namespace fnv_DestroyIfFlagged
 
-namespace fnv_00dcb0e0 {
-struct FUN_00dcb0e0_Object
+namespace fnv_asObject {
+struct asObject_Class_00dcb0e0
 {
     void* vtable;
     unsigned short m_iElementCount;
@@ -1644,57 +1659,58 @@ struct FUN_00dcb0e0_Object
     void* m_arg;
 };
 
-struct FUN_00dcb0e0_Allocator
+struct StructArrayImplementation_Allocator
 {
     // Virtual destructor for the allocator stand-in; does nothing.
 // @fnv 0x00dcb0e0
+// src: XBOX_RETAIL_PDB 0x00dcb0e0
 // pdb: StructArrayImplementation::asObject | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: i
-    virtual ~FUN_00dcb0e0_Allocator()
+    virtual ~StructArrayImplementation_Allocator()
     {}
-    virtual FUN_00dcb0e0_Object* FUN_00dcb0e0_alloc(unsigned int size);
+    virtual asObject_Class_00dcb0e0* asObject_alloc(unsigned int size);
 };
 
-struct FUN_00dcb0e0_Router
+struct StructArrayImplementation_Router
 {
     void* m_00;
     void* m_04;
     void* m_08;
     void* m_0c;
-    FUN_00dcb0e0_Allocator* m_10;
+    StructArrayImplementation_Allocator* m_10;
 };
 
-extern char DAT_010d7494;
-extern FUN_00dcb0e0_Router* __cdecl _D1A0E0GetMemoryRouter();
+extern char Object_vtable;
+extern StructArrayImplementation_Router* __cdecl _D1A0E0GetMemoryRouter();
 
-struct FUN_00dcb0e0_class
+struct asObject_Class
 {
     void* __thiscall StructArrayImplementation_asObject(void* i);
 };
 
 // src: XBOX_PDB 0x00dcb0e0
-void* FUN_00dcb0e0_class::StructArrayImplementation_asObject(void* i)
+void* asObject_Class::StructArrayImplementation_asObject(void* i)
 {
-    FUN_00dcb0e0_Router* router = _D1A0E0GetMemoryRouter();
-    FUN_00dcb0e0_Object* object = router->m_10->FUN_00dcb0e0_alloc(0x14);
+    StructArrayImplementation_Router* router = _D1A0E0GetMemoryRouter();
+    asObject_Class_00dcb0e0* object = router->m_10->asObject_alloc(0x14);
 
     object->m_iElementCount = 0x14;
     object->m_pOwnerObject = this;
     object->m_flag = 0;
     object->m_zero = 0;
-    object->vtable = &DAT_010d7494;
+    object->vtable = &Object_vtable;
     object->m_arg = i;
 
     return object;
 }
-}  // namespace fnv_00dcb0e0
+}  // namespace fnv_asObject
 
-struct FUN_00dcb120_InternedString
+struct StructArrayImplementation_Object_InternedString
 {
     int m_iOwnerObjectOffset;
 };
 
-struct FUN_00dcb120_Inner
+struct StructArrayImplementation_Object_Inner
 {
     void* m0;
     void* m4;
@@ -1703,26 +1719,27 @@ struct FUN_00dcb120_Inner
     int m_10;
 };
 
-struct FUN_00dcb120_Class
+struct StructArrayImplementation_Object_View
 {
     void* m0;
     void* m4;
     void* m8;
-    FUN_00dcb120_Inner* m_iThirdValue;
+    StructArrayImplementation_Object_Inner* m_iThirdValue;
     int __thiscall HasMember(int name);
 };
 
 // Interns the given member name via a virtual call, then scans the inner array of up to m_10 entries for a matching id and returns 1 if found, else 0.
 // @fnv 0x00dcb120
+// src: XBOX_RETAIL_PDB 0x00dcb120
 // pdb: StructArrayImplementation::Object::hasMember | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name
 // pdb locals: internedMemberName
-int FUN_00dcb120_Class::HasMember(int name)
+int StructArrayImplementation_Object_View::HasMember(int name)
 {
-    FUN_00dcb120_InternedString internedName;
-    ((void(__thiscall*)(FUN_00dcb120_Class*, FUN_00dcb120_InternedString*, int)) *
+    StructArrayImplementation_Object_InternedString internedName;
+    ((void(__thiscall*)(StructArrayImplementation_Object_View*, StructArrayImplementation_Object_InternedString*, int)) *
      (void**)((char*)m0 + 0x60))(this, &internedName, name);
-    FUN_00dcb120_Inner* inner = m_iThirdValue;
+    StructArrayImplementation_Object_Inner* inner = m_iThirdValue;
     int count = inner->m_10;
     int i = 0;
     if (count > 0)
@@ -1740,61 +1757,62 @@ int FUN_00dcb120_Class::HasMember(int name)
     return 0;
 }
 
-struct FUN_00dcb250_item
+struct StructArrayImplementation_item
 {
-    virtual void FUN_00dcb250_item_v0();
-    virtual void FUN_00dcb250_item_v1();
-    virtual void FUN_00dcb250_item_v2();
-    virtual void FUN_00dcb250_item_call(void* arg);
+    virtual void reserve_item_v0();
+    virtual void reserve_item_v1();
+    virtual void reserve_item_v2();
+    virtual void reserve_item_call(void* arg);
 };
 
-struct FUN_00dcb250_entry
+struct StructArrayImplementation_entry
 {
     void* m_iWordAt00;
-    FUN_00dcb250_item* m_iWordAt04;
+    StructArrayImplementation_item* m_iWordAt04;
 };
 
-struct FUN_00dcb250_class
+struct reserve_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
-    FUN_00dcb250_entry* m_iThirdValue;
+    StructArrayImplementation_entry* m_iThirdValue;
     int m_10;
 
     void CallItems(void* n);
 };
 
 // @fnv 0x00dcb250
+// src: XBOX_RETAIL_PDB 0x00dcb250
 // pdb: StructArrayImplementation::reserve | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: n
-void FUN_00dcb250_class::CallItems(void* n)
+void reserve_Class::CallItems(void* n)
 {
     for (int i = 0; i < m_10; ++i)
-        m_iThirdValue[i].m_iWordAt04->FUN_00dcb250_item_call(n);
+        m_iThirdValue[i].m_iWordAt04->reserve_item_call(n);
 }
 
-struct FUN_00dcb280_Elem
+struct StructArrayImplementation_Elem
 {
-    virtual void FUN_00dcb280_0();
-    virtual void FUN_00dcb280_1();
-    virtual void FUN_00dcb280_2();
-    virtual void FUN_00dcb280_3();
-    virtual void FUN_00dcb280_4(int value);
+    virtual void setSize_0();
+    virtual void setSize_1();
+    virtual void setSize_2();
+    virtual void setSize_3();
+    virtual void setSize_4(int value);
 };
 
-struct FUN_00dcb280_Item
+struct StructArrayImplementation_Item
 {
     void* m_00;
-    FUN_00dcb280_Elem* m_04;
+    StructArrayImplementation_Elem* m_04;
 };
 
-struct FUN_00dcb280_Class
+struct setSize_Class
 {
     void* m_00;
     void* m_04;
     void* m_08;
-    FUN_00dcb280_Item* m_0c;
+    StructArrayImplementation_Item* m_0c;
     int m_10;
     int m_14;
     int m_18;
@@ -1805,22 +1823,22 @@ struct FUN_00dcb280_Class
 
 // Stores value in m_1c, then forwards it to the element of each of the m_10 items in m_0c.
 // @fnv 0x00dcb280
-// src: XBOX_PDB 0x00dcb280
+// src: XBOX_RETAIL_PDB 0x00dcb280
 // pdb: StructArrayImplementation::setSize | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: n
-void FUN_00dcb280_Class::StructArrayImplementation_setSize(int n)
+void setSize_Class::StructArrayImplementation_setSize(int n)
 {
     m_1c = n;
     for (int i = 0; i < m_10; ++i)
-        m_0c[i].m_04->FUN_00dcb280_4(n);
+        m_0c[i].m_04->setSize_4(n);
 }
 
-struct FUN_00dc9570_StandIn
+struct GetPooledNameOrEmpty_Class
 {
     void __thiscall GetPooledNameOrEmpty(int a, int b);
 };
 
-struct FUN_00dcb320_Class
+struct intern_Class
 {
     int m_00;
     int m_04;
@@ -1830,22 +1848,23 @@ struct FUN_00dcb320_Class
 };
 
 // @fnv 0x00dcb320
+// src: XBOX_RETAIL_PDB 0x00dcb320
 // pdb: StructArrayImplementation::Object::intern | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name
-int FUN_00dcb320_Class::CallWithArgs(int aiArg1, int aiArg2)
+int intern_Class::CallWithArgs(int aiArg1, int aiArg2)
 {
-    FUN_00dc9570_StandIn* p = *(FUN_00dc9570_StandIn**)(m_0c + 0x18);
+    GetPooledNameOrEmpty_Class* p = *(GetPooledNameOrEmpty_Class**)(m_0c + 0x18);
     p->GetPooledNameOrEmpty(aiArg1, aiArg2);
     return aiArg1;
 }
 
-struct FUN_00dcb3a0_Entry
+struct StructArrayImplementation_Object_Entry
 {
     void* m_iWordAt00;
     void* m_cByteAtOffset1;
 };
 
-struct FUN_00dcb3a0_Element
+struct StructArrayImplementation_Object_Element
 {
     virtual void f0()
     {}
@@ -1897,33 +1916,33 @@ struct FUN_00dcb3a0_Element
     }
 };
 
-struct FUN_00dcb3a0_class
+struct asArray_Class_00dcb3a0
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
-    FUN_00dcb2b0_StandIn* m_iThirdValue;
+    find_Class* m_iThirdValue;
     int m_10;
 
     int __thiscall StructArrayImplementation_Object_asArray(int name);
 };
 
 // @fnv 0x00dcb3a0
-// src: XBOX_PDB 0x00dcb3a0
+// src: XBOX_RETAIL_PDB 0x00dcb3a0
 // pdb: StructArrayImplementation::Object::asArray | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: name
-int __thiscall FUN_00dcb3a0_class::StructArrayImplementation_Object_asArray(int name)
+int __thiscall asArray_Class_00dcb3a0::StructArrayImplementation_Object_asArray(int name)
 {
     int result = m_iThirdValue->StructArrayImplementation__find(name);
 
     int* entries = *reinterpret_cast<int**>(reinterpret_cast<char*>(m_iThirdValue) + 0xc);
 
-    FUN_00dcb3a0_Element* element = reinterpret_cast<FUN_00dcb3a0_Element*>(entries[result * 2 + 1]);
+    StructArrayImplementation_Object_Element* element = reinterpret_cast<StructArrayImplementation_Object_Element*>(entries[result * 2 + 1]);
 
     return element->f22(m_10);
 }
 
-struct FUN_00dcb3d0_virtual
+struct StructArrayImplementation_Object_virtual
 {
     virtual int f00(int) = 0;
     virtual int f01(int) = 0;
@@ -1944,30 +1963,31 @@ struct FUN_00dcb3d0_virtual
     virtual int f16(int) = 0;
 };
 
-struct FUN_00dcb3d0_class
+struct asInt_Class
 {
     void* m_00;
     void* m_04;
     void* m_08;
-    FUN_00dcb2b0_StandIn* m_0c;
+    find_Class* m_0c;
     int m_10;
     __int64 __thiscall CallVirtualOnElement(int);
 };
 
 // Looks up the element at index via m_0c, fetches the object pointer from the element array, and calls its virtual slot 16 with m_10.
 // @fnv 0x00dcb3d0
+// src: XBOX_RETAIL_PDB 0x00dcb3d0
 // pdb: StructArrayImplementation::Object::asInt | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name
-__int64 __thiscall FUN_00dcb3d0_class::CallVirtualOnElement(int name)
+__int64 __thiscall asInt_Class::CallVirtualOnElement(int name)
 {
     int element = m_0c->StructArrayImplementation__find(name);
     void** elements = *reinterpret_cast<void***>(reinterpret_cast<char*>(m_0c) + 0x0c);
     void* object = *reinterpret_cast<void**>(reinterpret_cast<char*>(elements) + element * 8 + 4);
-    FUN_00dcb3d0_virtual* virtualObject = reinterpret_cast<FUN_00dcb3d0_virtual*>(object);
+    StructArrayImplementation_Object_virtual* virtualObject = reinterpret_cast<StructArrayImplementation_Object_virtual*>(object);
     return virtualObject->f16(m_10);
 }
 
-struct FUN_00dcb400_Target
+struct StructArrayImplementation_Object_Target
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -1984,102 +2004,104 @@ struct FUN_00dcb400_Target
     virtual void target(int value) = 0;
 };
 
-struct FUN_00dcb400_Class
+struct asReal_Class
 {
     void* m_00;
     void* m_04;
     void* m_08;
-    FUN_00dcb2b0_StandIn* m_0c;
+    find_Class* m_0c;
     int m_10;
     void __thiscall DispatchToIndexedTarget(int name);
 };
 
 // Looks up an index via m_0c, fetches a target pointer from the table at that index, and calls its target method with m_10.
 // @fnv 0x00dcb400
+// src: XBOX_RETAIL_PDB 0x00dcb400
 // pdb: StructArrayImplementation::Object::asReal | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name
-void __thiscall FUN_00dcb400_Class::DispatchToIndexedTarget(int name)
+void __thiscall asReal_Class::DispatchToIndexedTarget(int name)
 {
     int index = m_0c->StructArrayImplementation__find(name);
 
     void* table = *(void**)((char*)m_0c + 0x0c);
-    FUN_00dcb400_Target* target = *(FUN_00dcb400_Target**)((char*)table + index * 8 + 4);
+    StructArrayImplementation_Object_Target* target = *(StructArrayImplementation_Object_Target**)((char*)table + index * 8 + 4);
 
     return target->target(m_10);
 }
 
-struct FUN_00dcb6f0_Object
+struct assign_Class_00dcb6f0_2
 {
 // @fnv 0x00dcb6f0
+// src: XBOX_RETAIL_PDB 0x00dcb6f0
 // pdb: StructArrayImplementation::Object::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name, valueIn
-    virtual void FUN_00dcb6f0_0()
+    virtual void assign_0()
     {}
-    virtual void FUN_00dcb6f0_1()
+    virtual void assign_1()
     {}
-    virtual void FUN_00dcb6f0_2()
+    virtual void assign_2()
     {}
-    virtual void FUN_00dcb6f0_3()
+    virtual void assign_3()
     {}
-    virtual void FUN_00dcb6f0_4()
+    virtual void assign_4()
     {}
-    virtual void FUN_00dcb6f0_5()
+    virtual void assign_5()
     {}
-    virtual void FUN_00dcb6f0_6()
+    virtual void assign_6()
     {}
-    virtual void FUN_00dcb6f0_7()
+    virtual void assign_7()
     {}
-    virtual void FUN_00dcb6f0_8()
+    virtual void assign_8()
     {}
-    virtual void FUN_00dcb6f0_9()
+    virtual void assign_9()
     {}
-    virtual void FUN_00dcb6f0_10()
+    virtual void assign_10()
     {}
-    virtual void FUN_00dcb6f0_11(int, int)
+    virtual void assign_11(int, int)
     {}
 };
 
-struct FUN_00dcb5d0_Entry
+struct findOrAdd_Entry
 {
     void* m_p0;
-    FUN_00dcb6f0_Object* m_p4;
+    assign_Class_00dcb6f0_2* m_p4;
 };
 
-struct FUN_00dcb5d0_Class
+struct findOrAdd_Class_00dcb5d0
 {
     void* m_p0;
     void* m_p4;
     void* m_p8;
-    FUN_00dcb5d0_Entry* m_iThirdValue;
+    findOrAdd_Entry* m_iThirdValue;
     int __thiscall StructArrayImplementation__findOrAdd(int);
 };
 
-struct FUN_00dcb6f0_Class
+struct assign_Class_00dcb6f0
 {
     void* m_p0;
     void* m_p4;
     void* m_p8;
-    FUN_00dcb5d0_Class* m_iThirdValue;
+    findOrAdd_Class_00dcb5d0* m_iThirdValue;
     int m_10;
-    void __thiscall StructArrayImplementation_Object_assign_00dcb6f0(int, int);
+    void __thiscall StructArrayImplementation_Object_assign(int, int);
 };
 
 // src: XBOX_PDB 0x00dcb6f0
-void __thiscall FUN_00dcb6f0_Class::StructArrayImplementation_Object_assign_00dcb6f0(int name, int valueIn)
+void __thiscall assign_Class_00dcb6f0::StructArrayImplementation_Object_assign(int name, int valueIn)
 {
     int index = m_iThirdValue->StructArrayImplementation__findOrAdd(name);
-    m_iThirdValue->m_iThirdValue[index].m_p4->FUN_00dcb6f0_11(m_10, valueIn);
+    m_iThirdValue->m_iThirdValue[index].m_p4->assign_11(m_10, valueIn);
 }
 
-struct FUN_00dcb790_Element;
+struct assign_Element_00dcb790;
 
-struct FUN_00dcb790_Pair
+struct StructArrayImplementation_Object_Pair
 {
     void* m_iWordAt00;
-    FUN_00dcb790_Element* m_iWordAt04;
+    assign_Element_00dcb790* m_iWordAt04;
 };
 
-struct FUN_00dcb790_Element
+struct assign_Element_00dcb790
 {
     virtual void f0()
     {}
@@ -2103,12 +2125,12 @@ struct FUN_00dcb790_Element
     {}
 };
 
-struct FUN_00dcb5d0_class
+struct findOrAdd_Class_00dcb5d0_2
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
-    FUN_00dcb790_Pair* m_iThirdValue;
+    StructArrayImplementation_Object_Pair* m_iThirdValue;
 
 // src: XBOX_PDB 0x00dcb5d0
     __declspec(noinline) int __thiscall StructArrayImplementation__findOrAdd(int name)
@@ -2117,121 +2139,124 @@ struct FUN_00dcb5d0_class
     }
 };
 
-struct FUN_00dcb790_class
+struct assign_Class_00dcb790
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
-    FUN_00dcb5d0_class* m_iThirdValue;
+    findOrAdd_Class_00dcb5d0_2* m_iThirdValue;
     int m_10;
 
     void __thiscall DispatchToElement(int name, int valueIn, int nreal);
 };
 
 // @fnv 0x00dcb790
+// src: XBOX_RETAIL_PDB 0x00dcb790
 // pdb: StructArrayImplementation::Object::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name, valueIn
-void __thiscall FUN_00dcb790_class::DispatchToElement(int name, int valueIn, int nreal)
+void __thiscall assign_Class_00dcb790::DispatchToElement(int name, int valueIn, int nreal)
 {
     int index = m_iThirdValue->StructArrayImplementation__findOrAdd(name);
     m_iThirdValue->m_iThirdValue[index].m_iWordAt04->f9(m_10, valueIn);
 }
 
-namespace fnv_00dcb960 {
-struct FUN_00d1a0e0_vtable
+namespace fnv_ScalarDeletingDestructor_00dcb960 {
+struct hkp3AxisSweep_hkpBpAxis_removeBatch_1_vtable
 {
     void* m_00;
     void* m_04;
     void(__thiscall* m_08)(void* self, void* object, unsigned short size);
 };
 
-struct FUN_00d1a0e0_memory
+struct hkp3AxisSweep_hkpBpAxis_removeBatch_1_memory
 {
-    FUN_00d1a0e0_vtable* m_ppVirtualMethodTable;
+    hkp3AxisSweep_hkpBpAxis_removeBatch_1_vtable* m_ppVirtualMethodTable;
 };
 
-struct FUN_00d1a0e0_router
+struct hkp3AxisSweep_hkpBpAxis_removeBatch_1_router
 {
     unsigned char m_00[0x10];
-    FUN_00d1a0e0_memory* m_10;
+    hkp3AxisSweep_hkpBpAxis_removeBatch_1_memory* m_10;
 };
 
-extern FUN_00d1a0e0_router* __cdecl _D1A0E0GetMemoryRouter();
+extern hkp3AxisSweep_hkpBpAxis_removeBatch_1_router* __cdecl _D1A0E0GetMemoryRouter();
 
 struct StructArrayImplementation
 {
     void* m_00;
     unsigned short m_04;
-    void ProcessEntries_00dcb890();
-    void* __thiscall FUN_00dcb960(unsigned int flags);
+    void StructArrayImplementation_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00dcb960
+// src: EXE 0x00dcb960
 // pdb: StructArrayImplementation::`scalar deleting destructor' | hkDataObjectDict.obj | retail, vtable slot, high
-void* __thiscall StructArrayImplementation::FUN_00dcb960(unsigned int flags)
+void* __thiscall StructArrayImplementation::ScalarDeletingDestructor(unsigned int flags)
 {
-    ProcessEntries_00dcb890();
+    StructArrayImplementation_Destruct();
 
     if (flags & 1)
     {
-        FUN_00d1a0e0_router* router = _D1A0E0GetMemoryRouter();
-        FUN_00d1a0e0_memory* memory = router->m_10;
+        hkp3AxisSweep_hkpBpAxis_removeBatch_1_router* router = _D1A0E0GetMemoryRouter();
+        hkp3AxisSweep_hkpBpAxis_removeBatch_1_memory* memory = router->m_10;
         memory->m_ppVirtualMethodTable->m_08(memory, this, m_04);
     }
 
     return this;
 }
-}  // namespace fnv_00dcb960
+}  // namespace fnv_ScalarDeletingDestructor_00dcb960
 
-namespace fnv_00dcbf90 {
-struct FUN_00dc8080_Class
+namespace fnv_ScalarDeletingDestructor_00dcbf90 {
+struct hkDataWorldDict_Class_00dc8080
 {
     void* m_00;
     unsigned short m_04;
-    void ReleaseStorage_00dc8080();
+    void hkDataWorldDict_Destruct();
 };
 
-struct FUN_00dcbf90_router
+struct hkBaseObject_router
 {
-    virtual void FUN_00dcbf90_router_0();
-    virtual void FUN_00dcbf90_router_1();
-    virtual void FUN_00dcbf90_router_2(void* object, unsigned short size);
+    virtual void ScalarDeletingDestructor_router_0();
+    virtual void ScalarDeletingDestructor_router_1();
+    virtual void ScalarDeletingDestructor_router_2(void* object, unsigned short size);
 };
 
-struct FUN_00dcbf90_manager
+struct hkBaseObject_manager
 {
     void* m_00;
     void* m_04;
     void* m_08;
     void* m_0c;
-    FUN_00dcbf90_router* m_10;
+    hkBaseObject_router* m_10;
 };
 
-FUN_00dcbf90_manager* _D1A0E0GetMemoryRouter();
+hkBaseObject_manager* _D1A0E0GetMemoryRouter();
 
-struct FUN_00dcbf90_class : FUN_00dc8080_Class
+struct hkBaseObject_View : hkDataWorldDict_Class_00dc8080
 {
-    FUN_00dcbf90_class* FUN_00dcbf90(char flags);
+    hkBaseObject_View* ScalarDeletingDestructor(char flags);
 };
 
-// Calls FUN_00dc8080, then if flags bit 0 is set, passes this and m_04 to the memory router's virtual function, and returns this.
+// Calls hkDataWorldDict::~hkDataWorldDict, then if flags bit 0 is set, passes this and m_04 to the memory router's virtual function, and returns this.
 // @fnv 0x00dcbf90
+// src: EXE 0x00dcbf90
 // pdb: hkDataWorldDict::`scalar deleting destructor' | hkDataObjectDict.obj | retail, vtable slot, high
-FUN_00dcbf90_class* FUN_00dcbf90_class::FUN_00dcbf90(char flags)
+hkBaseObject_View* hkBaseObject_View::ScalarDeletingDestructor(char flags)
 {
-    ReleaseStorage_00dc8080();
+    hkDataWorldDict_Destruct();
 
     if (flags & 1)
     {
-        FUN_00dcbf90_manager* manager = _D1A0E0GetMemoryRouter();
-        manager->m_10->FUN_00dcbf90_router_2(this, m_04);
+        hkBaseObject_manager* manager = _D1A0E0GetMemoryRouter();
+        manager->m_10->ScalarDeletingDestructor_router_2(this, m_04);
     }
 
     return this;
 }
-}  // namespace fnv_00dcbf90
+}  // namespace fnv_ScalarDeletingDestructor_00dcbf90
 
-struct FUN_00dc6fe0_inner
+struct ArrayOfTuplesImplementation_View_getSize_inner
 {
     int m_00;
     int m_04;
@@ -2245,36 +2270,36 @@ struct FUN_00dc6fe0_inner
     int m_24;
 };
 
-struct FUN_00dc6fe0_cls
+struct ArrayOfTuplesImplementation_View_getSize_Class
 {
     int m_00;
     int m_04;
     int m_08;
-    FUN_00dc6fe0_inner* m_0c;
+    ArrayOfTuplesImplementation_View_getSize_inner* m_0c;
     int ArrayOfTuplesImplementation_View_getSize();
 };
 
 // @fnv 0x00dc6fe0
 // src: XBOX_PDB 0x00dc6fe0
-int FUN_00dc6fe0_cls::ArrayOfTuplesImplementation_View_getSize()
+int ArrayOfTuplesImplementation_View_getSize_Class::ArrayOfTuplesImplementation_View_getSize()
 {
     return m_0c->m_24;
 }
 
-struct FnvCpu_FUN_00dc7390_CpuTarget
+struct hkDataWorldDict_ObjectTracker_FnvCpu_FUN_CpuTarget
 {
     void hkDataWorldDict_ObjectTracker_findTrackedClasses();
 };
-struct FnvCpu_FUN_00dc7390_CpuOwner
+struct hkDataWorldDict_findAllClasses_FnvCpu_FUN_CpuOwner
 {
     unsigned int unk00;
     unsigned int unk04;
-    FnvCpu_FUN_00dc7390_CpuTarget* target;
+    hkDataWorldDict_ObjectTracker_FnvCpu_FUN_CpuTarget* target;
     void hkDataWorldDict_findAllClasses();
 };
 // @fnv 0x00dc7390
 // src: HAVOK_SRC 0x00dc7390
-void FnvCpu_FUN_00dc7390_CpuOwner::hkDataWorldDict_findAllClasses()
+void hkDataWorldDict_findAllClasses_FnvCpu_FUN_CpuOwner::hkDataWorldDict_findAllClasses()
 {
     target->hkDataWorldDict_ObjectTracker_findTrackedClasses();
 }
@@ -2309,7 +2334,7 @@ void CpuObject::ArrayOfTuplesImplementation_getClass()
     target->Invoke();
 }
 
-namespace fnv_00dc89f0 {
+namespace fnv_ArrayOfTuplesImplementation_clear {
 struct CpuInterface
 {
     virtual void slot00();
@@ -2335,9 +2360,9 @@ void CpuObject::ArrayOfTuplesImplementation_clear()
 {
     target->Invoke();
 }
-}  // namespace fnv_00dc89f0
+}  // namespace fnv_ArrayOfTuplesImplementation_clear
 
-struct FUN_00dc9b00_cls
+struct VecArrayImplementation_getSize_Class
 {
     int m_00;
     int m_04;
@@ -2352,12 +2377,12 @@ struct FUN_00dc9b00_cls
 
 // @fnv 0x00dc9b00
 // src: XBOX_PDB 0x00dc9b00
-int FUN_00dc9b00_cls::VecArrayImplementation_getSize()
+int VecArrayImplementation_getSize_Class::VecArrayImplementation_getSize()
 {
     return m_10 / m_18;
 }
 
-struct FUN_00dc9b10_cls
+struct ClearFieldAt10_Class
 {
     int m_00;
     int m_04;
@@ -2369,26 +2394,26 @@ struct FUN_00dc9b10_cls
 
 // @fnv 0x00dc9b10
 // src: GUESS 0x00dc9b10 (confidence: low)
-void FUN_00dc9b10_cls::ClearField10()
+void ClearFieldAt10_Class::ClearField10()
 {
     m_10 = 0;
 }
 
-namespace fnv_00dcac10 {
+namespace fnv_getName {
 struct CpuScalar
 {
     unsigned int unk00;
     unsigned int unk04;
     int value;
 };
-}  // namespace fnv_00dcac10
+}  // namespace fnv_getName
 // @fnv 0x00dcac10
 const char* hkDataClassDict::getName() const
 {
-    return reinterpret_cast<const char*>(reinterpret_cast<const fnv_00dcac10::CpuScalar*>(m_name)->value);
+    return reinterpret_cast<const char*>(reinterpret_cast<const fnv_getName::CpuScalar*>(m_name)->value);
 }
 
-struct FUN_00dc70c0_Target
+struct ArrayOfTuplesImplementation_View_asString_Target
 {
     virtual void V0();
     virtual void V1();
@@ -2403,7 +2428,7 @@ struct FUN_00dc70c0_Target
     virtual int V10(unsigned char* pucData);
 };
 
-struct FUN_00dc70c0_Holder
+struct ArrayOfTuplesImplementation_View_asString_Holder
 {
     void* m_00;
     void* m_04;
@@ -2413,15 +2438,15 @@ struct FUN_00dc70c0_Holder
     void* m_14;
     void* m_18;
     void* m_1c;
-    FUN_00dc70c0_Target* m_20;
+    ArrayOfTuplesImplementation_View_asString_Target* m_20;
 };
 
-struct FUN_00dc70c0_cls
+struct ArrayOfTuplesImplementation_View_asString_Class
 {
     void* m_00;
     void* m_04;
     void* m_08;
-    FUN_00dc70c0_Holder* m_0c;
+    ArrayOfTuplesImplementation_View_asString_Holder* m_0c;
     unsigned char* m_10;
 
     int ArrayOfTuplesImplementation_View_asString(int iOffset);
@@ -2429,12 +2454,12 @@ struct FUN_00dc70c0_cls
 
 // @fnv 0x00dc70c0
 // src: XBOX_PDB 0x00dc70c0
-int FUN_00dc70c0_cls::ArrayOfTuplesImplementation_View_asString(int iOffset)
+int ArrayOfTuplesImplementation_View_asString_Class::ArrayOfTuplesImplementation_View_asString(int iOffset)
 {
     return m_0c->m_20->V10(m_10 + iOffset);
 }
 
-struct FUN_00dc7130_Target
+struct ArrayOfTuplesImplementation_View_setReal_Target
 {
     virtual void V0();
     virtual void V1();
@@ -2452,7 +2477,7 @@ struct FUN_00dc7130_Target
     virtual int V13(unsigned char* pucData, float fValue);
 };
 
-struct FUN_00dc7130_Holder
+struct ArrayOfTuplesImplementation_View_setReal_Holder
 {
     void* m_00;
     void* m_04;
@@ -2462,15 +2487,15 @@ struct FUN_00dc7130_Holder
     void* m_14;
     void* m_18;
     void* m_1c;
-    FUN_00dc7130_Target* m_20;
+    ArrayOfTuplesImplementation_View_setReal_Target* m_20;
 };
 
-struct FUN_00dc7130_cls
+struct ArrayOfTuplesImplementation_View_setReal_Class
 {
     void* m_00;
     void* m_04;
     void* m_08;
-    FUN_00dc7130_Holder* m_0c;
+    ArrayOfTuplesImplementation_View_setReal_Holder* m_0c;
     unsigned char* m_10;
 
     int ArrayOfTuplesImplementation_View_setReal(int iOffset, float fValue);
@@ -2479,7 +2504,7 @@ struct FUN_00dc7130_cls
 // Forwards to the target's V13 with the buffer at m_10 plus iOffset and fValue, returning its result.
 // @fnv 0x00dc7130
 // src: XBOX_PDB 0x00dc7130
-int FUN_00dc7130_cls::ArrayOfTuplesImplementation_View_setReal(int iOffset, float fValue)
+int ArrayOfTuplesImplementation_View_setReal_Class::ArrayOfTuplesImplementation_View_setReal(int iOffset, float fValue)
 {
     return m_0c->m_20->V13(m_10 + iOffset, fValue);
 }
@@ -2532,7 +2557,7 @@ int DispatchAdapter::DispatchAtOffset(int offset)
     return pInterface->Dispatch(member10 + offset);
 }
 
-struct FUN_00dc71d0_target
+struct InvokeTargetVirtual_target
 {
     virtual void v00() = 0;
     virtual void v01() = 0;
@@ -2555,7 +2580,7 @@ struct FUN_00dc71d0_target
     virtual void v18() = 0;
     virtual int v19(int, int, int) = 0;
 };
-struct FUN_00dc71d0_holder
+struct InvokeTargetVirtual_holder
 {
     void* m_00;
     void* m_04;
@@ -2565,21 +2590,21 @@ struct FUN_00dc71d0_holder
     void* m_14;
     void* m_18;
     void* m_1c;
-    FUN_00dc71d0_target* m_20;
+    InvokeTargetVirtual_target* m_20;
 };
-struct FUN_00dc71d0_class
+struct InvokeTargetVirtual_Class
 {
     void* m_00;
     void* m_04;
     void* m_08;
-    FUN_00dc71d0_holder* m_0c;
+    InvokeTargetVirtual_holder* m_0c;
     int m_10;
 
     int InvokeTargetVirtual(int a, int b, int c);
 };
 // Forwards the call to the target object's v19 with m_10 added to the first argument.
 // @fnv 0x00dc71d0
-int FUN_00dc71d0_class::InvokeTargetVirtual(int aiOffset, int aiArg2, int aiArg3)
+int InvokeTargetVirtual_Class::InvokeTargetVirtual(int aiOffset, int aiArg2, int aiArg3)
 {
     return m_0c->m_20->v19(m_10 + aiOffset, aiArg2, aiArg3);
 }
@@ -2727,45 +2752,46 @@ void* DC7300Owner::hkDataWorldDict_findClass(void* p)
     return 0;
 }
 
-struct FUN_00dc92d0_Obj
+struct hkDataWorldDict_ObjectTracker
 {
     int __thiscall CollectShapes(int className, int baseClass, int addStructs, int* objectsOut);
 };
 
-struct FUN_00dc73a0_Holder
+struct CollectWithClearedCount_Holder
 {
     int unk00;
     int unk04;
-    FUN_00dc92d0_Obj* unk08;
+    hkDataWorldDict_ObjectTracker* unk08;
     void __thiscall CallWithReset(int a, int* b);
 };
 
 // Resets b[1] to 0 and forwards a, 0, 1 and b to the object stored at unk08.
 // @fnv 0x00dc73a0
-void FUN_00dc73a0_Holder::CallWithReset(int a, int* pBuffer)
+// src: GUESS 0x00dc73a0 (confidence: low)
+void CollectWithClearedCount_Holder::CallWithReset(int a, int* pBuffer)
 {
-    FUN_00dc92d0_Obj* o = unk08;
+    hkDataWorldDict_ObjectTracker* o = unk08;
     o->CollectShapes(a, (pBuffer[1] = 0, 0), 1, pBuffer);
 }
 
-struct FUN_00dc92d0_StandIn
+struct findTrackedObjectsByBase_Class
 {
     int CollectShapes(int, int, int, int);
 };
 
-struct FUN_00dc73c0_class
+struct InitAndRun_Class
 {
     void* m0;
     void* m4;
-    FUN_00dc92d0_StandIn* m8;
+    findTrackedObjectsByBase_Class* m8;
     int InitAndRun(int a, int b);
 };
 
 // Clears the int at offset 4 of b, then calls CollectShapes on m8 with a, 1, 1, b and returns its result.
 // @fnv 0x00dc73c0
-int FUN_00dc73c0_class::InitAndRun(int aiArg, int b)
+int InitAndRun_Class::InitAndRun(int aiArg, int b)
 {
-    FUN_00dc92d0_StandIn* m = m8;
+    findTrackedObjectsByBase_Class* m = m8;
     *(int*)(b + 4) = 0;
     return m->CollectShapes(aiArg, 1, 1, b);
 }
@@ -2792,7 +2818,7 @@ struct hkMemoryRouterDC76
     }
 };
 extern "C" hkMemoryRouterDC76* __cdecl hkMemoryRouter_getInstance() throw();
-extern "C" char* __cdecl hkString_strDup_00cb1410(const char* pcStr) throw();
+extern "C" char* __cdecl strDup(const char* pcStr) throw();
 
 template <typename T>
 __forceinline void hkArrayUtil::destruct(T* t, int n, hkTypeIsClass)
@@ -2870,7 +2896,7 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& kAlloc, int n)
     m_iElementCount = n;
 }
 
-class FUN_00d47a80_class
+class isValid_Class
 {
   public:
     void* GetValue(const void* pvKey, int iDefault) throw();
@@ -2894,7 +2920,7 @@ class StructArrayMemberRemoval
     void RemoveKeyedEntry(const char* s) throw();
 };
 
-class FUN_00dba680_cls
+class hkDataClass_getName_Class
 {
   public:
     hkDataClassDict* m_pClassImpl;
@@ -2906,7 +2932,7 @@ class DictionaryMemberRemovalTracker
 {
   public:
     int m_00[0x13];
-    FUN_00d47a80_class m_stringPool;
+    isValid_Class m_stringPool;
 
     void CollectShapes(const void* className, int baseClass, int addStructs,
                        hkArray<ObjectDictionaryMemberRemoval*>& objectsOut) throw();
@@ -2920,7 +2946,7 @@ class DictionaryMemberRemovalTracker
             const char* pcPooled = (const char*)m_stringPool.GetValue(pcStr, 0);
             if (pcPooled == 0)
             {
-                pcPooled = hkString_strDup_00cb1410(pcStr);
+                pcPooled = strDup(pcStr);
                 m_stringPool.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(pcPooled, pcPooled);
             }
             return pcPooled;
@@ -2942,15 +2968,15 @@ class DictionaryWorldMemberRemoval
     int m_04;
     DictionaryMemberRemovalTracker* m_pClassImpl;
 
-    void ProcessEntries_00dc7600(FUN_00dba680_cls& klass, const char* name) throw();
+    void removeClassMember(hkDataClass_getName_Class& klass, const char* name) throw();
 };
 
 // @fnv 0x00dc7600
-// src: GUESS 0x00dc7600 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00dc7600
 // pdb: hkDataWorldDict::removeClassMember | hkDataObjectDict.obj | retail, object-file gap fill, high
 // pdb params: klass, name
 // pdb locals: objs, arrays, internedName
-void DictionaryWorldMemberRemoval::ProcessEntries_00dc7600(FUN_00dba680_cls& klass, const char* name) throw()
+void DictionaryWorldMemberRemoval::removeClassMember(hkDataClass_getName_Class& klass, const char* name) throw()
 {
     hkDataClassDict* pkClassImpl = klass.m_pClassImpl;
     const char* pcNewName = m_pClassImpl->InternString(name);
@@ -2962,17 +2988,17 @@ void DictionaryWorldMemberRemoval::ProcessEntries_00dc7600(FUN_00dba680_cls& kla
     m_pClassImpl->CollectSlotIdsRecursively(pkClassImpl, 1, kArrays);
     for (int i = 0; i < kArrays.GetLogicalSize(); i++)
         kArrays[i]->RemoveKeyedEntry(pcNewName);
-    pkClassImpl->FUN_00dc9470(pcNewName);
+    pkClassImpl->removeMember(pcNewName);
 }
 
-struct FUN_00dcab50_StandIn
+struct RenameMappedObject_Class
 {
     int m0;
     int m4;
     int m8;
     void __thiscall RenameMappedObject(int a, int b);
 };
-struct FUN_00dc7dc0_StandIn
+struct castObject_Class
 {
     int m0;
     int m4;
@@ -2980,56 +3006,56 @@ struct FUN_00dc7dc0_StandIn
     void __thiscall hkDataWorldDict_castObject(int obj, int castClass);
 };
 // @fnv 0x00dc7dc0
-// src: XBOX_PDB 0x00dc7dc0
+// src: XBOX_DEBUG_PDB 0x00dc7dc0
 // pdb: hkDataWorldDict::castObject | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: obj, castClass
-void FUN_00dc7dc0_StandIn::hkDataWorldDict_castObject(int obj, int castClass)
+void castObject_Class::hkDataWorldDict_castObject(int obj, int castClass)
 {
-    ((FUN_00dcab50_StandIn*)*(int**)((char*)this + 8))->RenameMappedObject(*(int*)obj, *(int*)castClass);
+    ((RenameMappedObject_Class*)*(int**)((char*)this + 8))->RenameMappedObject(*(int*)obj, *(int*)castClass);
 }
 
-namespace fnv_00dc8030 {
-extern "C" void* DAT_010d7510[];
-struct FUN_00dc8030_Allocator
+namespace fnv_hkDataWorldDict {
+extern "C" void* hkDataWorldDict_vtable[];
+struct hkDataWorldDict_Allocator
 {
     virtual void slot0();
     virtual void* Allocate(unsigned int bytes);
 };
-struct FUN_00dc8030_Memory
+struct hkDataWorldDict_Memory
 {
     int unk00, unk04, unk08, unk0c;
-    FUN_00dc8030_Allocator* allocator;
+    hkDataWorldDict_Allocator* allocator;
 };
-extern "C" FUN_00dc8030_Memory* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00dc7fd0_Class
+extern "C" hkDataWorldDict_Memory* __cdecl hkMemoryRouter_getInstance();
+struct ObjectTracker_Class
 {
     int unk00;
 };
-extern "C" FUN_00dc7fd0_Class* __fastcall Initialize(FUN_00dc7fd0_Class*);
-struct FUN_00dc8030_Class
+extern "C" ObjectTracker_Class* __fastcall Initialize(ObjectTracker_Class*);
+struct hkDataWorldDict_Class
 {
     void** vtable;
     unsigned short allocationSize, refCount;
-    FUN_00dc7fd0_Class* owned;
-    FUN_00dc8030_Class* __thiscall hkDataWorldDict_hkDataWorldDict();
+    ObjectTracker_Class* owned;
+    hkDataWorldDict_Class* __thiscall hkDataWorldDict_hkDataWorldDict();
 };
 // Sets refCount to 1 and the vtable, then allocates 0x88 bytes and stores the constructed object in owned.
 // @fnv 0x00dc8030
-// src: XBOX_PDB 0x00dc8030
+// src: XBOX_RETAIL_PDB 0x00dc8030
 // pdb: hkDataWorldDict::hkDataWorldDict | hkDataObjectDict.obj | retail, upstream name already matches, high
-FUN_00dc8030_Class* __thiscall FUN_00dc8030_Class::hkDataWorldDict_hkDataWorldDict()
+hkDataWorldDict_Class* __thiscall hkDataWorldDict_Class::hkDataWorldDict_hkDataWorldDict()
 {
     refCount = 1;
-    vtable = DAT_010d7510;
-    FUN_00dc8030_Memory* pMemory = hkMemoryRouter_getInstance();
-    FUN_00dc8030_Allocator* allocator = pMemory->allocator;
-    FUN_00dc7fd0_Class* p = (FUN_00dc7fd0_Class*)allocator->Allocate(0x88);
-    owned = p ? Initialize(p) : (FUN_00dc7fd0_Class*)0;
+    vtable = hkDataWorldDict_vtable;
+    hkDataWorldDict_Memory* pMemory = hkMemoryRouter_getInstance();
+    hkDataWorldDict_Allocator* allocator = pMemory->allocator;
+    ObjectTracker_Class* p = (ObjectTracker_Class*)allocator->Allocate(0x88);
+    owned = p ? Initialize(p) : (ObjectTracker_Class*)0;
     return this;
 }
-}  // namespace fnv_00dc8030
+}  // namespace fnv_hkDataWorldDict
 
-namespace fnv_00dc80c0 {
+namespace fnv_newClass {
 
 struct SkRefPtr
 {
@@ -3055,9 +3081,9 @@ struct SkRefPtr
 };
 
 BSAudio* hkMemoryRouter_getInstance();
-extern "C" char* hkString_strDup_00cb1410(const char* str) throw();
+extern "C" char* strDup(const char* str) throw();
 
-struct FUN_00d47a80_class
+struct isValid_Class
 {
     int m_00;
     int m_04;
@@ -3086,7 +3112,7 @@ inline hkDataClassDict* AllocateDataClassDict(int size)
 
 struct SkStore
 {
-    FUN_00d47a80_class m_map;
+    isValid_Class m_map;
     int unk10;
     int unk14;
     int unk18;
@@ -3102,7 +3128,7 @@ struct SkStore
     int unk40;
     int unk44;
     int unk48;
-    FUN_00d47a80_class m_ppNames;
+    isValid_Class m_ppNames;
 
     void RegisterObject(hkDataClassDict* klass);
     SkRefPtr* FindOrCreateTypeEntry(SkRefPtr* out, void* key) throw();
@@ -3117,7 +3143,7 @@ struct SkStore
         char* name = (char*)m_ppNames.GetValue(str, 0);
         if (!name)
         {
-            name = hkString_strDup_00cb1410(str);
+            name = strDup(str);
             m_ppNames.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(name, (int)name);
         }
         return name;
@@ -3150,8 +3176,9 @@ struct SkOwner
     hkDataClassDict* CreateItem(SkDesc* cinfo);
 };
 
-// Allocates a hkDataClassDict from desc, resolves and reference-counts its shared object, registers it in the store, then adds each desc entry via Intern and FUN_00dc8d70.
+// Allocates a hkDataClassDict from desc, resolves and reference-counts its shared object, registers it in the store, then adds each desc entry via Intern and internClassNameHandle.
 // @fnv 0x00dc80c0
+// src: XBOX_RETAIL_PDB 0x00dc80c0
 // pdb: hkDataWorldDict::newClass | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: cinfo
 hkDataClassDict* SkOwner::CreateItem(SkDesc* cinfo)
@@ -3182,11 +3209,11 @@ hkDataClassDict* SkOwner::CreateItem(SkDesc* cinfo)
         SkEntry* entry = &cinfo->entries[i];
         char* name = m_store->Intern(entry->name);
         SkRefPtr ref;
-        item->FUN_00dc9f20(name, entry->unk04, *reinterpret_cast<const hkRefPtrDC82<hkRefObjDC82>*>(m_store->FindOrCreateTypeEntry(&ref, entry->key)), entry->unk08);
+        item->addMember(name, entry->unk04, *reinterpret_cast<const hkRefPtrDC82<hkRefObjDC82>*>(m_store->FindOrCreateTypeEntry(&ref, entry->key)), entry->unk08);
     }
     return item;
 }
-}  // namespace fnv_00dc80c0
+}  // namespace fnv_newClass
 
 struct hkRefObjDC88
 {
@@ -3195,18 +3222,18 @@ struct hkRefObjDC88
     int m_iObjectReferenceCount;
 };
 
-struct FUN_00dba660
+struct DoNothingDataObjectStub_Class
 {
     hkRefObjDC88* m_ptr;
-    ~FUN_00dba660() throw();
+    ~DoNothingDataObjectStub_Class() throw();
 };
 
-struct FUN_00dba650 : public FUN_00dba660
+struct hkDataClass : public DoNothingDataObjectStub_Class
 {
-    FUN_00dba650(hkRefObjDC88* p) throw();
+    hkDataClass(hkRefObjDC88* p) throw();
 };
 
-struct FUN_00dcbdd0_cls
+struct hkDataWorldDict_ObjectTracker_View
 {
     void hkDataWorldDict_ObjectTracker_untrackClass(hkRefObjDC88* klass);
 };
@@ -3215,20 +3242,21 @@ struct hkObjDC88
 {
     int unk00;
     int unk04;
-    FUN_00dcbdd0_cls* m_08;
+    hkDataWorldDict_ObjectTracker_View* m_08;
 
-    void ReleaseRef(FUN_00dba660& klass);
+    void ReleaseRef(DoNothingDataObjectStub_Class& klass);
 };
 
 // Clears the handle, notifies m_08 with the old pointer, and destroys the referenced object when its reference count reaches zero.
 // @fnv 0x00dc8870
+// src: XBOX_RETAIL_PDB 0x00dc8870
 // pdb: hkDataWorldDict::removeClass | hkDataObjectDict.obj | retail, object-file gap fill, high
 // pdb params: klass
-void hkObjDC88::ReleaseRef(FUN_00dba660& klass)
+void hkObjDC88::ReleaseRef(DoNothingDataObjectStub_Class& klass)
 {
     hkRefObjDC88* p = klass.m_ptr;
     {
-        FUN_00dba650 empty(0);
+        hkDataClass empty(0);
         klass = empty;
     }
     m_08->hkDataWorldDict_ObjectTracker_untrackClass(p);
@@ -3236,7 +3264,7 @@ void hkObjDC88::ReleaseRef(FUN_00dba660& klass)
         p->deletingDtor(1);
 }
 
-namespace fnv_00dc88c0 {
+namespace fnv_ReleaseDataValues {
 struct hkAllocatorDC88
 {
     virtual void V0();
@@ -3312,17 +3340,17 @@ void __cdecl ReleaseDataValues(int typeIn, hkDataValueDC88* u, int n)
         break;
     }
 }
-}  // namespace fnv_00dc88c0
+}  // namespace fnv_ReleaseDataValues
 
-namespace fnv_00dc8d20 {
-extern "C" char* __cdecl hkString_strDup_00cb1410(const char* s) throw();
+namespace fnv_intern {
+extern "C" char* __cdecl strDup(const char* s) throw();
 
-struct FUN_00d47a80_class
+struct isValid_Class
 {
     void* GetValue(void* a, int b);
 };
 
-struct FUN_00d874d0_s : public FUN_00d47a80_class
+struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_View : public isValid_Class
 {
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val);
 };
@@ -3355,13 +3383,14 @@ struct hkObjDC8D
     int unk40;
     int unk44;
     int unk48;
-    FUN_00d874d0_s m_kNodePool;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_View m_kNodePool;
 
     hkPooledStringDC8D GetPooledString(const char* sin);
 };
 
-// Looks up name in the string pool, inserting it via FUN_00cb1410 if absent, and returns a pooled string holding the result (or null when name is null).
+// Looks up name in the string pool, inserting it via strDup if absent, and returns a pooled string holding the result (or null when name is null).
 // @fnv 0x00dc8d20
+// src: XBOX_RETAIL_PDB 0x00dc8d20
 // pdb: hkDataWorldDict::ObjectTracker::intern | hkDataObjectDict.obj | retail, object-file gap fill, high
 // pdb params: sin
 hkPooledStringDC8D hkObjDC8D::GetPooledString(const char* sin)
@@ -3372,7 +3401,7 @@ hkPooledStringDC8D hkObjDC8D::GetPooledString(const char* sin)
         char* s = (char*)m_kNodePool.GetValue((void*)sin, 0);
         if (!s)
         {
-            s = hkString_strDup_00cb1410(sin);
+            s = strDup(sin);
             m_kNodePool.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(s, (int)s);
         }
         result.m_kStringBuffer = s;
@@ -3383,17 +3412,17 @@ hkPooledStringDC8D hkObjDC8D::GetPooledString(const char* sin)
     }
     return result;
 }
-}  // namespace fnv_00dc8d20
+}  // namespace fnv_intern
 
-struct FUN_00dc8fe0_entry
+struct hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_entry
 {
     int key;
     int next;
 };
 
-struct FUN_00dc8fe0_class
+struct removeByValue_Class
 {
-    FUN_00dc8fe0_entry* m_iWordAt00;
+    hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_entry* m_iWordAt00;
 
     void hkSerializeMultiMap_hkDataClassDict_hkDataArrayImpl_removeByIndex(void* key, int index);
     void __thiscall hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_removeByValue(void* key, int* value);
@@ -3402,11 +3431,11 @@ struct FUN_00dc8fe0_class
 int __stdcall LookupWithDefault(void* key);
 
 // @fnv 0x00dc8fe0
-// src: XBOX_PDB 0x00dc8fe0
+// src: XBOX_RETAIL_PDB 0x00dc8fe0
 // pdb: hkSerializeMultiMap<hkDataClassDict *,hkDataClassDict *>::removeByValue | hkDataObjectDict.obj | retail, call graph, medium
 // pdb params: key, v
 // pdb locals: assertBuf, ostr
-void FUN_00dc8fe0_class::hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_removeByValue(void* key, int* piValue)
+void removeByValue_Class::hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_removeByValue(void* key, int* piValue)
 {
     int index = LookupWithDefault(key);
 
@@ -3414,7 +3443,7 @@ void FUN_00dc8fe0_class::hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_rem
         return;
 
     int wanted = *piValue;
-    FUN_00dc8fe0_entry* entries = m_iWordAt00;
+    hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_entry* entries = m_iWordAt00;
 
 compare:
     if (entries[index].key == wanted)
@@ -3434,7 +3463,7 @@ struct hkMapPairDC90
     int val;
 };
 
-struct FUN_00cb18f0_t
+struct hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long
 {
     hkMapPairDC90* m_kPrimitiveElement;
     int m_iCapacityFlags;
@@ -3456,7 +3485,7 @@ class hkMultiMapDC90
     hkLinkDC90* m_ppLinks;
     int unk04;
     int unk08;
-    FUN_00cb18f0_t m_pHashFunction;
+    hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long m_pHashFunction;
     int m_kFreeListEntries;
 
     void RemoveKey(int key);
@@ -3464,6 +3493,7 @@ class hkMultiMapDC90
 
 // Looks up key in the map, unlinks its entry, and moves the entry's chain to the front of the free list.
 // @fnv 0x00dc9030
+// src: XBOX_RETAIL_PDB 0x00dc9030
 // pdb: hkSerializeMultiMap<hkDataClassDict *,hkDataClassDict *>::removeKey | hkDataObjectDict.obj | retail, call graph (shared callers), high
 // pdb params: key
 void hkMultiMapDC90::RemoveKey(int key)
@@ -3481,7 +3511,7 @@ void hkMultiMapDC90::RemoveKey(int key)
     }
 }
 
-namespace fnv_00dc96a0 {
+namespace fnv_hkDataObjectDict {
 class hkMemoryAllocatorDC96
 {
   public:
@@ -3523,10 +3553,10 @@ class hkBaseDC96
     {}
 };
 
-class FUN_00dc96a0 : public hkBaseDC96
+class hkDataObjectDict_View : public hkBaseDC96
 {
   public:
-    virtual ~FUN_00dc96a0() throw();
+    virtual ~hkDataObjectDict_View() throw();
     void selfDestruct() throw();
 
     int m_04;
@@ -3537,8 +3567,9 @@ class FUN_00dc96a0 : public hkBaseDC96
 
 // Releases the entry array, decrements the reference count and deletes the referenced object when it reaches zero, then clears m_ref.
 // @fnv 0x00dc96a0
+// src: XBOX_RETAIL_PDB 0x00dc96a0
 // pdb: hkDataObjectDict::~hkDataObjectDict | hkDataObjectDict.obj | retail, object-file gap fill, high
-FUN_00dc96a0::~FUN_00dc96a0() throw()
+hkDataObjectDict_View::~hkDataObjectDict_View() throw()
 {
     selfDestruct();
     m_entries._clearAndDeallocate(reinterpret_cast<hkMemoryAllocator&>(hkMemoryRouter_getInstance().heap()));
@@ -3549,14 +3580,14 @@ FUN_00dc96a0::~FUN_00dc96a0() throw()
     }
     m_ref = 0;
 }
-}  // namespace fnv_00dc96a0
+}  // namespace fnv_hkDataObjectDict
 
-struct FUN_00dc9710_Obj
+struct writeAccess_Class
 {
     void __thiscall hkDataObjectDict__writeAccess(int* name, int type, int count);
 };
 
-struct FUN_00dc97f0_Class : public FUN_00dc9710_Obj
+struct assign_Class_00dc97f0 : public writeAccess_Class
 {
     void* m_00;
     void* m_04;
@@ -3568,10 +3599,11 @@ struct FUN_00dc97f0_Class : public FUN_00dc9710_Obj
 };
 
 // @fnv 0x00dc97f0
+// src: XBOX_RETAIL_PDB 0x00dc97f0
 // pdb: hkDataObjectDict::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: nameIn, value
 // pdb locals: mem
-void FUN_00dc97f0_Class::SetSlotValue(int nameIn, void* value)
+void assign_Class_00dc97f0::SetSlotValue(int nameIn, void* value)
 {
     int local[2];
 
@@ -3585,20 +3617,20 @@ void FUN_00dc97f0_Class::SetSlotValue(int nameIn, void* value)
     *(int*)((char*)m_10 + local[1] * 16 + 8) = (int)value;
 }
 
-struct FUN_00dc9830_Object
+struct assign_Class_00dc9830_2
 {
     virtual void vf00();
     virtual int vf04();
     int m_08;
 };
 
-struct FUN_00dc9830_Local
+struct hkDataObjectDict_Local
 {
     int unk00;
     int unk04;
 };
 
-struct FUN_00dc9830_Class
+struct assign_Class_00dc9830
 {
     void* m_00;
     void* m_04;
@@ -3607,27 +3639,28 @@ struct FUN_00dc9830_Class
     void* m_10;
 
     void __thiscall hkDataObjectDict__writeAccess(void* name, int type, int c);
-    void __thiscall AddObjectToSlot(int nameIn, FUN_00dc9830_Object* obj);
+    void __thiscall AddObjectToSlot(int nameIn, assign_Class_00dc9830_2* obj);
 };
 
-// Increments obj's counter, calls obj->vf04(), runs FUN_00dc9710 with value and result|0x10, then stores obj in m_10 at the slot indexed by local.unk04.
+// Increments obj's counter, calls obj->vf04(), runs writeAccess with value and result|0x10, then stores obj in m_10 at the slot indexed by local.unk04.
 // @fnv 0x00dc9830
+// src: XBOX_RETAIL_PDB 0x00dc9830
 // pdb: hkDataObjectDict::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: nameIn, value
 // pdb locals: mem
-void __thiscall FUN_00dc9830_Class::AddObjectToSlot(int nameIn, FUN_00dc9830_Object* pObject)
+void __thiscall assign_Class_00dc9830::AddObjectToSlot(int nameIn, assign_Class_00dc9830_2* pObject)
 {
     ++*(int*)((char*)pObject + 8);
 
     int result = pObject->vf04();
 
-    FUN_00dc9830_Local local;
+    hkDataObjectDict_Local local;
     hkDataObjectDict__writeAccess(&local, nameIn, result | 0x10);
 
     *(int*)((char*)m_10 + (local.unk04 << 4) + 8) = (int)pObject;
 }
 
-extern "C" char* __cdecl hkString_strDup_00cb1410(const char* pcString);
+extern "C" char* __cdecl strDup(const char* pcString);
 
 struct hkResultDC98
 {
@@ -3660,22 +3693,23 @@ class hkObjDC98
 };
 
 // @fnv 0x00dc9880
+// src: XBOX_RETAIL_PDB 0x00dc9880
 // pdb: hkDataObjectDict::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: nameIn, value
 // pdb locals: mem
 void hkObjDC98::SetStringEntry(int nameIn, const char* value) throw()
 {
     hkResultDC98 kRes = hkDataObjectDict__writeAccess(nameIn, 10);
-    m_entries[kRes.m_uiEdgeIndex].m_uiFilterValue = value ? hkString_strDup_00cb1410(value) : 0;
+    m_entries[kRes.m_uiEdgeIndex].m_uiFilterValue = value ? strDup(value) : 0;
 }
 
-struct FUN_00dc98d0_Local
+struct assign_Local
 {
     float value;
     int index;
 };
 
-struct FUN_00dc98d0_StandIn
+struct assign_Class_00dc98d0
 {
     void* m0;
     void* m4;
@@ -3687,14 +3721,15 @@ struct FUN_00dc98d0_StandIn
     void SetValueAt(int nameIn, float r);
 };
 
-// Looks up the slot for index via FUN_00dc9710 and writes value into the float at offset 8 of that slot in m10.
+// Looks up the slot for index via writeAccess and writes value into the float at offset 8 of that slot in m10.
 // @fnv 0x00dc98d0
+// src: XBOX_RETAIL_PDB 0x00dc98d0
 // pdb: hkDataObjectDict::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: nameIn, value
 // pdb locals: mem
-void FUN_00dc98d0_StandIn::SetValueAt(int nameIn, float r)
+void assign_Class_00dc98d0::SetValueAt(int nameIn, float r)
 {
-    FUN_00dc98d0_Local result;
+    assign_Local result;
 
     this->hkDataObjectDict__writeAccess(&result.value, nameIn, 3);
 
@@ -3743,6 +3778,7 @@ class hkObjDC99
 
 // Looks up the entry for iKey with type 3 and stores kValue into that entry's float field.
 // @fnv 0x00dc9910
+// src: XBOX_RETAIL_PDB 0x00dc9910
 // pdb: hkDataObjectDict::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: nameIn, value
 // pdb locals: mem
@@ -3791,16 +3827,16 @@ class hkObjDC99C
     IntegerOrRealMemberData* m_entries;
 
     hkResultDC99C hkDataObjectDict__writeAccess(int name, int type) throw();
-    void hkDataObjectDict_assign_00dc99c0(int nameIn, __int64 valueIn) throw();
+    void hkDataObjectDict_assign(int nameIn, __int64 valueIn) throw();
 };
 
 // Looks up the entry for iKey, then stores iValue into it as an integer or float depending on the member type.
 // @fnv 0x00dc99c0
-// src: XBOX_PDB 0x00dc99c0
+// src: XBOX_RETAIL_PDB 0x00dc99c0
 // pdb: hkDataObjectDict::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: nameIn, value
 // pdb locals: mem
-void hkObjDC99C::hkDataObjectDict_assign_00dc99c0(int nameIn, __int64 valueIn) throw()
+void hkObjDC99C::hkDataObjectDict_assign(int nameIn, __int64 valueIn) throw()
 {
     hkResultDC99C kRes = hkDataObjectDict__writeAccess(nameIn, 0);
     IntegerOrRealMemberData& kEntry = m_entries[kRes.m_uiEdgeIndex];
@@ -3829,11 +3865,11 @@ class hkBaseDC9A
     int m_08;
 };
 
-class FUN_00dc9a50 : public hkBaseDC9A
+class VecArrayImplementation_View : public hkBaseDC9A
 {
   public:
-    FUN_00dc9a50(int iArg) throw();
-    virtual ~FUN_00dc9a50() throw();
+    VecArrayImplementation_View(int iArg) throw();
+    virtual ~VecArrayImplementation_View() throw();
 
     hkArray<int> m_data; // src: XBOX_RETAIL_PDB +0xc (old: m_ppData)
     int m_numReal; // src: XBOX_RETAIL_PDB +0x18 (old: m_18)
@@ -3841,10 +3877,11 @@ class FUN_00dc9a50 : public hkBaseDC9A
 
 // Constructs the object, storing iArg into m_18; the base and array members are default-initialised.
 // @fnv 0x00dc9a50
-FUN_00dc9a50::FUN_00dc9a50(int iArg) throw() : m_numReal(iArg)
+// src: GUESS 0x00dc9a50 (confidence: low)
+VecArrayImplementation_View::VecArrayImplementation_View(int iArg) throw() : m_numReal(iArg)
 {}
 
-struct FUN_00dc9a80_cls
+struct getType_Class
 {
     int m_00;
     int m_04;
@@ -3859,8 +3896,9 @@ struct FUN_00dc9a80_cls
 
 // Maps m_type (4, 12, 16) to 4, 6, 7 respectively, returning 0 for any other value.
 // @fnv 0x00dc9a80
+// src: XBOX_DEBUG_PDB 0x00dc9a80
 // pdb: VecArrayImplementation::getType | hkDataObjectDict.obj | debug, vtable slot, medium
-int FUN_00dc9a80_cls::GetTypeCode() const
+int getType_Class::GetTypeCode() const
 {
     switch (m_type)
     {
@@ -3875,7 +3913,7 @@ int FUN_00dc9a80_cls::GetTypeCode() const
     }
 }
 
-namespace fnv_00dc9c20 {
+namespace fnv_AddNodeEntry {
 struct FnvAllocator;
 struct FnvMemoryRouter
 {
@@ -3975,7 +4013,7 @@ int FnvObjectHolder::AddNodeEntry(FnvNode* node)
     ++created->m_refs;
     return m_entries.m_iElementCount - 1;
 }
-}  // namespace fnv_00dc9c20
+}  // namespace fnv_AddNodeEntry
 
 extern "C" void __movsd(unsigned long* pDst, const unsigned long* pSrc, unsigned int ItemUpdateArray);
 
@@ -4039,6 +4077,7 @@ class hkObjDC9D
 
 // Resizes the m_pairs array to n elements, zero-initialising any newly added pairs.
 // @fnv 0x00dc9db0
+// src: XBOX_RETAIL_PDB 0x00dc9db0
 // pdb: BasicArrayImplementation<__int64,2>::setSize | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: n
 void hkObjDC9D::SetPairCount(int n)
@@ -4096,14 +4135,15 @@ class hkBufferDC9F : public hkRefObjDC9F
     {
         hkRouterDC9F::hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<hkBufferDC9F*>(p)->m_usMemSizeAndFlags);
     }
-    hkBufferDC9F* FUN_00dc9fd0(unsigned int uiFlags) throw();
+    hkBufferDC9F* ScalarDeletingDestructor(unsigned int uiFlags) throw();
 };
 
 // Clears m_data, destroys the hkRefObjDC9F base, and frees this via operator delete when uiFlags has bit 0 set; returns this.
 // @fnv 0x00dc9fd0
+// src: EXE 0x00dc9fd0
 // pdb: VecArrayImplementation::`scalar deleting destructor' | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: this
-hkBufferDC9F* hkBufferDC9F::FUN_00dc9fd0(unsigned int uiFlags) throw()
+hkBufferDC9F* hkBufferDC9F::ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
     m_data._clearAndDeallocate(reinterpret_cast<hkMemoryAllocator&>(hkRouterDC9F::hkMemoryRouter_getInstance().heap()));
     this->hkRefObjDC9F::~hkRefObjDC9F();
@@ -4126,6 +4166,7 @@ class hkHolderDCA0
 
 // Adds a reference to p, releases the element currently stored at index i, then stores p in the array at index i.
 // @fnv 0x00dca090
+// src: XBOX_RETAIL_PDB 0x00dca090
 // pdb: PointerArrayImplementation::setObject | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: i, val
 void hkHolderDCA0::SetElement(int i, hkDataRefCounted* val)
@@ -4137,7 +4178,7 @@ void hkHolderDCA0::SetElement(int i, hkDataRefCounted* val)
     m_kTrackedObjects[i] = val;
 }
 
-namespace fnv_00dca0f0 {
+namespace fnv_PointerArrayImplementation {
 class hkMemoryAllocatorDCA0
 {
   public:
@@ -4167,19 +4208,20 @@ struct hkMemoryRouterDCA0
 };
 extern "C" hkMemoryRouterDCA0& __cdecl hkMemoryRouter_getInstance();
 
-class FUN_00dca0f0 : public hkDataRefCounted
+class PointerArrayImplementation : public hkDataRefCounted
 {
   public:
     hkArray<hkDataRefCounted*> m_members;
     hkDataRefCounted* m_class;
 
-    virtual ~FUN_00dca0f0() throw();
+    virtual ~PointerArrayImplementation() throw();
 };
 
 // Releases references held by each member in m_members and by m_class, then clears m_class.
 // @fnv 0x00dca0f0
+// src: XBOX_RETAIL_PDB 0x00dca0f0
 // pdb: PointerArrayImplementation::~PointerArrayImplementation | hkDataObjectDict.obj | retail, object-file gap fill, high
-FUN_00dca0f0::~FUN_00dca0f0() throw()
+PointerArrayImplementation::~PointerArrayImplementation() throw()
 {
     for (int i = 0; i < m_members.m_iElementCount; i++)
     {
@@ -4190,15 +4232,15 @@ FUN_00dca0f0::~FUN_00dca0f0() throw()
         m_class->removeReference();
     m_class = 0;
 }
-}  // namespace fnv_00dca0f0
+}  // namespace fnv_PointerArrayImplementation
 
-namespace fnv_00dca190 {
-struct FUN_00dca190_Base
+namespace fnv_ScalarDeletingDestructor {
+struct PointerArrayImplementation_Base
 {
-    void FUN_00dca0f0();
+    void PointerArrayImplementation();
 };
 
-struct FUN_00dca190_Virtual
+struct hkDataRefCounted_Virtual
 {
     virtual void v00()
     {}
@@ -4208,47 +4250,48 @@ struct FUN_00dca190_Virtual
     {}
 };
 
-struct FUN_00dca190_VirtualImpl : public FUN_00dca190_Virtual
+struct hkDataRefCounted_VirtualImpl : public hkDataRefCounted_Virtual
 {
 };
 
-struct FUN_00dca190_Holder
+struct hkDataRefCounted_Holder
 {
     void* m00;
     void* m04;
     void* m08;
     void* m0c;
-    FUN_00dca190_Virtual* m10;
+    hkDataRefCounted_Virtual* m10;
 };
 
 void* __cdecl hkMemoryRouter_getInstance(void);
 
-struct FUN_00dca190_class : public FUN_00dca190_Base
+struct hkDataRefCounted_View : public PointerArrayImplementation_Base
 {
     void* m00;
     unsigned short m04;
 
-    void* __thiscall FUN_00dca190(unsigned char flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned char flags);
 };
 
 // @fnv 0x00dca190
+// src: EXE 0x00dca190
 // pdb: PointerArrayImplementation::`scalar deleting destructor' | hkDataObjectDict.obj | retail, vtable slot, high
-void* __thiscall FUN_00dca190_class::FUN_00dca190(unsigned char flags)
+void* __thiscall hkDataRefCounted_View::ScalarDeletingDestructor(unsigned char flags)
 {
-    FUN_00dca0f0();
+    PointerArrayImplementation();
 
     if ((flags & 1) != 0)
     {
-        FUN_00dca190_Holder* holder = reinterpret_cast<FUN_00dca190_Holder*>(hkMemoryRouter_getInstance());
+        hkDataRefCounted_Holder* holder = reinterpret_cast<hkDataRefCounted_Holder*>(hkMemoryRouter_getInstance());
 
         holder->m10->v08(this, m04);
     }
 
     return this;
 }
-}  // namespace fnv_00dca190
+}  // namespace fnv_ScalarDeletingDestructor
 
-struct FUN_00dca1e0_class
+struct ByteArrayImplementation_View
 {
     int unk00;
     int unk04;
@@ -4257,15 +4300,15 @@ struct FUN_00dca1e0_class
     unsigned int ByteArrayImplementation_asInt(int i);
 };
 // @fnv 0x00dca1e0
-// src: HAVOK_LIB 0x00dca1e0
+// src: XBOX_DEBUG_PDB 0x00dca1e0
 // pdb: ByteArrayImplementation::asInt | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: i
-unsigned int FUN_00dca1e0_class::ByteArrayImplementation_asInt(int i)
+unsigned int ByteArrayImplementation_View::ByteArrayImplementation_asInt(int i)
 {
     return unk0C[i];
 }
 
-namespace fnv_00dca210 {
+namespace fnv_setAll {
 class hkMemoryAllocatorDCA2;
 
 struct hkMemoryRouterDCA2
@@ -4298,6 +4341,7 @@ class hkObjDCA2
 
 // Resizes m_data to n elements and copies n bytes from src into it.
 // @fnv 0x00dca210
+// src: XBOX_RETAIL_PDB 0x00dca210
 // pdb: ByteArrayImplementation::setAll | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: vals, n
 void hkObjDCA2::AssignFromBuffer(const void* vals, int n)
@@ -4305,7 +4349,7 @@ void hkObjDCA2::AssignFromBuffer(const void* vals, int n)
     m_data.setSize(n);
     hkString_memCpy(m_data.m_data, vals, n);
 }
-}  // namespace fnv_00dca210
+}  // namespace fnv_setAll
 
 // 0x00dca2d0 copies two words with an 8-byte array stride; hkEntry is 12 bytes.
 struct TwoWordArrayValue
@@ -4326,7 +4370,7 @@ class hkObjDCA2
 };
 
 // @fnv 0x00dca2d0
-// src: XBOX_PDB 0x00dca2d0
+// src: XBOX_DEBUG_PDB 0x00dca2d0
 // pdb: IntArrayImplementation::setInt64 | hkDataObjectDict.obj | debug, upstream name already matches, high
 // pdb params: i, val
 void hkObjDCA2::IntArrayImplementation_setInt64(int i, TwoWordArrayValue val)
@@ -4366,6 +4410,7 @@ class hkObjDCA3
 };
 
 // @fnv 0x00dca2f0
+// src: XBOX_RETAIL_PDB 0x00dca2f0
 // pdb: IntArrayImplementation::setAll | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: vals, n
 void hkObjDCA3::CopyBoolArray(const hkBool* vals, int n)
@@ -4375,7 +4420,7 @@ void hkObjDCA3::CopyBoolArray(const hkBool* vals, int n)
         m_iSlotIds.m_data[i] = vals[i];
 }
 
-namespace fnv_00dca360 {
+namespace fnv_setAll_00dca360 {
 class hkMemoryAllocatorDCA3;
 
 struct hkMemoryRouterDCA3
@@ -4406,6 +4451,7 @@ class hkInt64ArrayDCA3
 
 // Resizes the embedded int64 array to iCount and copies each byte of pSrc into it as an element.
 // @fnv 0x00dca360
+// src: XBOX_RETAIL_PDB 0x00dca360
 // pdb: IntArrayImplementation::setAll | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: vals, n
 void hkInt64ArrayDCA3::AssignFromByteArray(const signed char* vals, int n)
@@ -4414,9 +4460,9 @@ void hkInt64ArrayDCA3::AssignFromByteArray(const signed char* vals, int n)
     for (int i = 0; i < n; i++)
         m_iSlotIds[i] = vals[i];
 }
-}  // namespace fnv_00dca360
+}  // namespace fnv_setAll_00dca360
 
-namespace fnv_00dca3c0 {
+namespace fnv_setAll_00dca3c0 {
 class hkMemoryAllocatorDCA4;
 
 struct hkMemoryRouterDCA4
@@ -4447,7 +4493,7 @@ class hkInt64ArrayDCA4
 
 // Reserves room for iCount elements in the array and copies each byte of pSrc into it as an __int64 element.
 // @fnv 0x00dca3c0
-// src: XBOX_PDB 0x00dca3c0
+// src: XBOX_RETAIL_PDB 0x00dca3c0
 // pdb: IntArrayImplementation::setAll | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: vals, n
 void hkInt64ArrayDCA4::IntArrayImplementation_setAll(const unsigned char* vals, int n)
@@ -4456,7 +4502,7 @@ void hkInt64ArrayDCA4::IntArrayImplementation_setAll(const unsigned char* vals, 
     for (int i = 0; i < n; i++)
         m_iSlotIds[i] = vals[i];
 }
-}  // namespace fnv_00dca3c0
+}  // namespace fnv_setAll_00dca3c0
 
 class hkMemoryAllocatorDCA4;
 
@@ -4491,6 +4537,7 @@ class hkObjDCA4
 
 // Resizes the array to n elements, then copies n shorts from src into it as 64-bit values.
 // @fnv 0x00dca420
+// src: XBOX_RETAIL_PDB 0x00dca420
 // pdb: IntArrayImplementation::setAll | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: vals, n
 void hkObjDCA4::CopyShortsToArray(const short* vals, int n)
@@ -4500,7 +4547,7 @@ void hkObjDCA4::CopyShortsToArray(const short* vals, int n)
         m_iSlotIds.m_data[i] = vals[i];
 }
 
-namespace fnv_00dca5f0 {
+namespace fnv_setAll_00dca5f0 {
 struct C85750Router
 {
     void* unk00;
@@ -4528,6 +4575,7 @@ struct DCA5F0Owner
 };
 // Grows the elements array if its capacity is below count, sets count, then copies count 4-byte items from source into the array data.
 // @fnv 0x00dca5f0
+// src: XBOX_RETAIL_PDB 0x00dca5f0
 // pdb: RealArrayImplementation::setAll | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: vals, n
 void DCA5F0Owner::AssignElements(const void* vals, int n)
@@ -4546,10 +4594,10 @@ void DCA5F0Owner::AssignElements(const void* vals, int n)
     array->count = n;
     hkString_memCpy(array->data, vals, n * 4);
 }
-}  // namespace fnv_00dca5f0
+}  // namespace fnv_setAll_00dca5f0
 
 void __cdecl hkString_strFree(int s);
-extern "C" char* __cdecl hkString_strDup_00cb1410(const char* pcString);
+extern "C" char* __cdecl strDup(const char* pcString);
 
 class hkObjDCA6
 {
@@ -4563,12 +4611,13 @@ class hkObjDCA6
 };
 
 // @fnv 0x00dca670
+// src: XBOX_RETAIL_PDB 0x00dca670
 // pdb: CstringArrayImplementation::setString | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: i, val
 void hkObjDCA6::SetStringAt(int i, const char* val)
 {
     hkString_strFree(reinterpret_cast<int>(m_pStringFunctions[i]));
-    m_pStringFunctions[i] = val ? hkString_strDup_00cb1410(val) : 0;
+    m_pStringFunctions[i] = val ? strDup(val) : 0;
 }
 
 class hkMemoryAllocatorDCA6
@@ -4608,18 +4657,19 @@ class hkRefObjDCA6
 
 void __cdecl hkString_strFree(int s) throw();
 
-class FUN_00dca6b0 : public hkRefObjDCA6
+class CstringArrayImplementation : public hkRefObjDCA6
 {
   public:
     int unk08;
     hkArrayBase<int> m_pStringFunctions;
 
-    virtual ~FUN_00dca6b0() throw();
+    virtual ~CstringArrayImplementation() throw();
 };
 
 // @fnv 0x00dca6b0
+// src: XBOX_RETAIL_PDB 0x00dca6b0
 // pdb: CstringArrayImplementation::~CstringArrayImplementation | hkDataObjectDict.obj | retail, object-file gap fill, high
-FUN_00dca6b0::~FUN_00dca6b0() throw()
+CstringArrayImplementation::~CstringArrayImplementation() throw()
 {
     for (int i = 0; i < m_pStringFunctions.m_iElementCount; i++)
         hkString_strFree(m_pStringFunctions.m_data[i]);
@@ -4676,13 +4726,14 @@ class hkBufferDCA7 : public hkRefObjDCA7
     {
         hkRouterDCA7::hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<hkBufferDCA7*>(p)->m_usMemSizeAndFlags);
     }
-    hkBufferDCA7* FUN_00dca750(unsigned int uiFlags) throw();
+    hkBufferDCA7* ScalarDeletingDestructor(unsigned int uiFlags) throw();
 };
 
 // Clears m_data, destroys the hkRefObjDCA7 base, and if uiFlags has bit 0 set, frees this via operator delete; returns this.
 // @fnv 0x00dca750
+// src: EXE 0x00dca750
 // pdb: ByteArrayImplementation::`scalar deleting destructor' | hkDataObjectDict.obj | retail, vtable slot, high
-hkBufferDCA7* hkBufferDCA7::FUN_00dca750(unsigned int uiFlags) throw()
+hkBufferDCA7* hkBufferDCA7::ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
     m_data._clearAndDeallocate(reinterpret_cast<hkMemoryAllocator&>(hkRouterDCA7::hkMemoryRouter_getInstance().heap()));
     this->hkRefObjDCA7::~hkRefObjDCA7();
@@ -4741,13 +4792,14 @@ class hkBufferDCB7 : public hkRefObjDCB7
     {
         hkRouterDCB7::hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<hkBufferDCB7*>(p)->m_usMemSizeAndFlags);
     }
-    hkBufferDCB7* FUN_00dca7b0(unsigned int uiFlags) throw();
+    hkBufferDCB7* ScalarDeletingDestructor(unsigned int uiFlags) throw();
 };
 
 // Clears m_data, destroys the hkRefObjDCB7 base, and frees this via operator delete when uiFlags has bit 0 set; returns this.
 // @fnv 0x00dca7b0
+// src: EXE 0x00dca7b0
 // pdb: IntArrayImplementation::`scalar deleting destructor' | hkDataObjectDict.obj | retail, vtable slot, high
-hkBufferDCB7* hkBufferDCB7::FUN_00dca7b0(unsigned int uiFlags) throw()
+hkBufferDCB7* hkBufferDCB7::ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
     m_data._clearAndDeallocate(reinterpret_cast<hkMemoryAllocator&>(hkRouterDCB7::hkMemoryRouter_getInstance().heap()));
     this->hkRefObjDCB7::~hkRefObjDCB7();
@@ -4777,7 +4829,7 @@ __forceinline void InitializeClassArray(hkArrayBase<int>& array)
     array.m_iElementCount = 0;
     array.m_iCapacityState = 0x80000000;
 }
-extern "C" void* DAT_010d73c8[];
+extern "C" void* hkDataClassDict_vtable[];
 // The shared base has no initializing constructor; initialize the game's base fields here.
 // @fnv 0x00dcabb0
 hkDataClassDict* __fastcall ConstructDataClassDict(hkDataClassDict* pkClass, void*, hkDataWorldDict* pkOwner,
@@ -4785,7 +4837,7 @@ hkDataClassDict* __fastcall ConstructDataClassDict(hkDataClassDict* pkClass, voi
 {
     pkClass->m_externalCount = 0;
     pkClass->m_count = 0;
-    *reinterpret_cast<void***>(pkClass) = DAT_010d73c8;
+    *reinterpret_cast<void***>(pkClass) = hkDataClassDict_vtable;
     pkClass->m_pOwningWorld = pkOwner;
     reinterpret_cast<hkTypeOwnerDCAB*>(pkOwner)->m_registry->FindOrCreateTypeEntry(&pkClass->unk10, reinterpret_cast<int>(pcName));
     pkClass->m_version = iFlags;
@@ -4796,8 +4848,8 @@ hkDataClassDict* __fastcall ConstructDataClassDict(hkDataClassDict* pkClass, voi
     return pkClass;
 }
 
-namespace fnv_00dcac20 {
-class FUN_00d47a80_class
+namespace fnv_getDeclaredMemberInfo {
+class isValid_Class
 {
   public:
     void* GetValue(void* pvObject, int iFlags);
@@ -4829,27 +4881,28 @@ struct hkTrackerDCAC
 {
     int unk00;
     int unk04;
-    FUN_00d47a80_class* m_registry;
+    isValid_Class* m_registry;
 };
 
 
 // Copies the entry at iIndex into kOut, resolving its object through the registry lookup.
 // @fnv 0x00dcac20
+// src: XBOX_RETAIL_PDB 0x00dcac20
 // pdb: hkDataClassDict::getDeclaredMemberInfo | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: i, info
-}  // namespace fnv_00dcac20
+}  // namespace fnv_getDeclaredMemberInfo
 void hkDataClassDict::getDeclaredMemberInfo(int i, hkDataClassMemberInfo& info) const
 {
-    const fnv_00dcac20::DictionaryMemberDeclaration& kEntry = reinterpret_cast<const fnv_00dcac20::DictionaryMemberDeclaration*>(members)[i];
+    const fnv_getDeclaredMemberInfo::DictionaryMemberDeclaration& kEntry = reinterpret_cast<const fnv_getDeclaredMemberInfo::DictionaryMemberDeclaration*>(members)[i];
     info.m_key = kEntry.m_key;
     info.m_table = this;
-    info.m_object = reinterpret_cast<fnv_00dcac20::hkTrackerDCAC*>(m_pOwningWorld)->m_registry->lookup(kEntry.m_ref->m_object);
+    info.m_object = reinterpret_cast<fnv_getDeclaredMemberInfo::hkTrackerDCAC*>(m_pOwningWorld)->m_registry->lookup(kEntry.m_ref->m_object);
     info.m_uiFilterValue = kEntry.m_uiFilterValue;
     info.m_flags = kEntry.m_flags;
 }
 
-namespace fnv_00dcad10 {
-extern "C" void* hkString_strDup_00cb1410(const char* str);
+namespace fnv_getDeclaredMemberIndexByName {
+extern "C" void* strDup(const char* str);
 
 struct MapTarget
 {
@@ -4887,7 +4940,7 @@ struct InnerContext
             void* key = map.GetValue(name, 0);
             if (!key)
             {
-                key = hkString_strDup_00cb1410(name);
+                key = strDup(name);
                 map.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(key, key);
             }
             return key;
@@ -4906,13 +4959,14 @@ struct OuterContext
 
 // Interns name through the context, then scans m_items for a matching key and returns its index, or -1 if not found.
 // @fnv 0x00dcad10
+// src: XBOX_RETAIL_PDB 0x00dcad10
 // pdb: hkDataClassDict::getDeclaredMemberIndexByName | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: nameIn
 // pdb locals: internedMemberName
-}  // namespace fnv_00dcad10
+}  // namespace fnv_getDeclaredMemberIndexByName
 int hkDataClassDict::getDeclaredMemberIndexByName(const char* nameIn) const
 {
-    void* key = reinterpret_cast<fnv_00dcad10::OuterContext*>(m_pOwningWorld)->inner->Intern(nameIn);
+    void* key = reinterpret_cast<fnv_getDeclaredMemberIndexByName::OuterContext*>(m_pOwningWorld)->inner->Intern(nameIn);
 
     for (int i = 0; i < count; ++i)
     {
@@ -4924,8 +4978,8 @@ int hkDataClassDict::getDeclaredMemberIndexByName(const char* nameIn) const
     return -1;
 }
 
-namespace fnv_00dcae30 {
-class FUN_00d47a80_class
+namespace fnv_getMemberInfo {
+class isValid_Class
 {
   public:
     void* GetValue(void* pvObject, int iFlags);
@@ -4957,15 +5011,16 @@ struct hkTrackerDCAE
 {
     int unk00;
     int unk04;
-    FUN_00d47a80_class* m_registry;
+    isValid_Class* m_registry;
 };
 
 
 // @fnv 0x00dcae30
+// src: XBOX_RETAIL_PDB 0x00dcae30
 // pdb: hkDataClassDict::getMemberInfo | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: memberIndex, info
 // pdb locals: assertBuf, ostr
-}  // namespace fnv_00dcae30
+}  // namespace fnv_getMemberInfo
 void hkDataClassDict::getMemberInfo(int memberIndex, hkDataClassMemberInfo& info) const
 {
     const hkDataClassDict* pkTable = this;
@@ -4975,34 +5030,34 @@ void hkDataClassDict::getMemberInfo(int memberIndex, hkDataClassMemberInfo& info
         iIndex += pkTable->count;
         if (iIndex >= 0)
         {
-            const fnv_00dcae30::DictionaryMemberDeclaration& kEntry = reinterpret_cast<const fnv_00dcae30::DictionaryMemberDeclaration*>(pkTable->members)[iIndex];
+            const fnv_getMemberInfo::DictionaryMemberDeclaration& kEntry = reinterpret_cast<const fnv_getMemberInfo::DictionaryMemberDeclaration*>(pkTable->members)[iIndex];
             info.m_key = kEntry.m_key;
             info.m_table = this;
             info.m_uiFilterValue = kEntry.m_uiFilterValue;
-            info.m_object = reinterpret_cast<fnv_00dcae30::hkTrackerDCAE*>(m_pOwningWorld)->m_registry->lookup(kEntry.m_ref->m_object);
+            info.m_object = reinterpret_cast<fnv_getMemberInfo::hkTrackerDCAE*>(m_pOwningWorld)->m_registry->lookup(kEntry.m_ref->m_object);
             info.m_flags = kEntry.m_flags;
             return;
         }
     }
 }
 
-struct Obj00dcb210
+struct clear_Class
 {
     virtual void a0();
     virtual void a1();
     virtual void a2();
 };
-struct Entry00dcb210
+struct StructArrayImplementation_Entry
 {
     int unk00;
-    Obj00dcb210* p;
+    clear_Class* p;
 };
-struct Cls00dcb210
+struct StructArrayImplementation_View
 {
     int unk00;
     int unk04;
     int unk08;
-    Entry00dcb210* m_aiIndexedValues;
+    StructArrayImplementation_Entry* m_aiIndexedValues;
     int m_uiItemCount;
     int unk14;
     int unk18;
@@ -5011,9 +5066,9 @@ struct Cls00dcb210
 };
 
 // @fnv 0x00dcb210
-// src: XBOX_PDB 0x00dcb210
+// src: XBOX_RETAIL_PDB 0x00dcb210
 // pdb: StructArrayImplementation::clear | hkDataObjectDict.obj | retail, upstream name already matches, high
-void Cls00dcb210::StructArrayImplementation_clear()
+void StructArrayImplementation_View::StructArrayImplementation_clear()
 {
     int i = 0;
     if (m_uiItemCount > 0)
@@ -5076,6 +5131,7 @@ class hkObjDCB3
 
 // Looks up the member index by name in the implementation and returns the accessor's int value for m_10.
 // @fnv 0x00dcb340
+// src: XBOX_RETAIL_PDB 0x00dcb340
 // pdb: StructArrayImplementation::Object::asVec | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: nameIn, n
 int hkObjDCB3::GetMemberInt(int nameIn, int n) throw()
@@ -5131,7 +5187,7 @@ class hkOwnerDCB3
 
 // Looks up the table entry for iKey and returns the object's V10 result for m_10.
 // @fnv 0x00dcb370
-// src: XBOX_PDB 0x00dcb370
+// src: XBOX_RETAIL_PDB 0x00dcb370
 // pdb: StructArrayImplementation::Object::asString | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: name
 int hkOwnerDCB3::StructArrayImplementation_Object_asString(int name)
@@ -5199,6 +5255,7 @@ class hkObjDCB4
 
 // Looks up the member index for iName in the implementation and returns the value its accessor reads from m_10.
 // @fnv 0x00dcb430
+// src: XBOX_RETAIL_PDB 0x00dcb430
 // pdb: StructArrayImplementation::Object::asHalf | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name
 hkValueDCB4 hkObjDCB4::GetMemberValue(int name) throw()
@@ -5250,7 +5307,7 @@ class hkObjDCB6
 
 // Looks up the member index for iName in the implementation and passes m_10 and v to that member's accessor.
 // @fnv 0x00dcb650
-// src: XBOX_PDB 0x00dcb650
+// src: XBOX_RETAIL_PDB 0x00dcb650
 // pdb: StructArrayImplementation::Object::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name, valueIn
 void hkObjDCB6::StructArrayImplementation_Object_assign(int name, const hkPairDCB6& valueIn) throw()
@@ -5259,7 +5316,7 @@ void hkObjDCB6::StructArrayImplementation_Object_assign(int name, const hkPairDC
     m_pClassImpl->m_members[idx].m_accessor->hkDataArrayImpl_set(m_10, valueIn);
 }
 
-struct FUN_00dcb690_Object
+struct assign_Class_00dcb690_2
 {
     virtual void vf00();
     virtual void vf01();
@@ -5284,25 +5341,26 @@ struct FUN_00dcb690_Object
     virtual void vf20();
     virtual void vf21(int, int);
 };
-struct FUN_00dcb690_Class
+struct assign_Class_00dcb690
 {
     void* m_p0;
     void* m_p4;
     void* m_p8;
-    FUN_00dcb5d0_Class* m_iThirdValue;
+    findOrAdd_Class_00dcb5d0* m_iThirdValue;
     int m_10;
     void __thiscall DispatchToIndexedObject(int name, int valueIn);
 };
 // @fnv 0x00dcb690
+// src: XBOX_RETAIL_PDB 0x00dcb690
 // pdb: StructArrayImplementation::Object::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name, valueIn
-void __thiscall FUN_00dcb690_Class::DispatchToIndexedObject(int name, int valueIn)
+void __thiscall assign_Class_00dcb690::DispatchToIndexedObject(int name, int valueIn)
 {
     int index = m_iThirdValue->StructArrayImplementation__findOrAdd(name);
-    reinterpret_cast<FUN_00dcb690_Object*>(m_iThirdValue->m_iThirdValue[index].m_p4)->vf21(m_10, valueIn);
+    reinterpret_cast<assign_Class_00dcb690_2*>(m_iThirdValue->m_iThirdValue[index].m_p4)->vf21(m_10, valueIn);
 }
 
-struct FUN_00dcb6c0_Target
+struct assign_Target
 {
     virtual void f0()
     {}
@@ -5355,52 +5413,52 @@ struct FUN_00dcb6c0_Target
     {}
 };
 
-struct FUN_00dcb6c0_Element
+struct assign_Element
 {
-    FUN_00dcb6c0_Target* m_p0;
+    assign_Target* m_p0;
     void* m_p4;
 };
 
-struct FUN_00dcb6c0_Array
+struct StructArrayImplementation_Object_Array
 {
     void* m_p0;
-    FUN_00dcb6c0_Element m_p4;
+    assign_Element m_p4;
 };
 
-struct FUN_00dcb5d0_Obj
+struct findOrAdd_Class
 {
     void* m_p0;
     void* m_p4;
     void* m_p8;
-    FUN_00dcb6c0_Array* m_pC;
+    StructArrayImplementation_Object_Array* m_pC;
 
     int __thiscall StructArrayImplementation__findOrAdd(int name);
 };
 
-struct FUN_00dcb6c0_Obj
+struct StructArrayImplementation_Object
 {
     void* m_p0;
     void* m_p4;
     void* m_p8;
-    FUN_00dcb5d0_Obj* m_pC;
+    findOrAdd_Class* m_pC;
     int m_p10;
 
-    void __thiscall StructArrayImplementation_Object_assign_00dcb6c0(int name, int valueIn);
+    void __thiscall StructArrayImplementation_Object_assign(int name, int valueIn);
 };
 
-// Looks up an index from m_pC, gets the target element at that index, and calls its FUN_00dcb650 with m_p10 and b.
+// Looks up an index from m_pC, gets the target element at that index, and calls its assign with m_p10 and b.
 // @fnv 0x00dcb6c0
-// src: XBOX_PDB 0x00dcb6c0
+// src: XBOX_RETAIL_PDB 0x00dcb6c0
 // pdb: StructArrayImplementation::Object::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name, valueIn
-void __thiscall FUN_00dcb6c0_Obj::StructArrayImplementation_Object_assign_00dcb6c0(int name, int valueIn)
+void __thiscall StructArrayImplementation_Object::StructArrayImplementation_Object_assign(int name, int valueIn)
 {
     int index = m_pC->StructArrayImplementation__findOrAdd(name);
-    FUN_00dcb6c0_Target* target = (&m_pC->m_pC->m_p4)[index].m_p0;
+    assign_Target* target = (&m_pC->m_pC->m_p4)[index].m_p0;
     target->StructArrayImplementation_Object_assign(m_p10, valueIn);
 }
 
-class hkAccessorXdcb720
+class StructArrayImplementation_Object_hkAccessorX
 {
   public:
     virtual void v00() throw();
@@ -5419,47 +5477,47 @@ class hkAccessorXdcb720
     virtual void target(int obj, float v) throw();
 };
 
-struct hkMemberXdcb720
+struct StructArrayImplementation_Object_hkMemberX
 {
     const char* m_name;
-    hkAccessorXdcb720* m_accessor;
+    StructArrayImplementation_Object_hkAccessorX* m_accessor;
 };
 
-class hkImplXdcb720
+class StructArrayImplementation_hkImplX
 {
   public:
     int m_00;
     int m_04;
     int m_08;
-    hkMemberXdcb720* m_members;
+    StructArrayImplementation_Object_hkMemberX* m_members;
 
     int StructArrayImplementation__findOrAdd(int name) throw();
 };
 
-class hkObjXdcb720
+class StructArrayImplementation_Object_hkObjX
 {
   public:
     void* m_00;
     void* m_04;
     void* m_08;
-    hkImplXdcb720* m_pClassImpl;
+    StructArrayImplementation_hkImplX* m_pClassImpl;
     int m_10;
 
-    void StructArrayImplementation_Object_assign_00dcb720(int name, float valueIn) throw();
+    void StructArrayImplementation_Object_assign(int name, float valueIn) throw();
 };
 
 // Looks up a member by name in the implementation and forwards the value to that member's accessor target.
 // @fnv 0x00dcb720
-// src: XBOX_PDB 0x00dcb720
+// src: XBOX_RETAIL_PDB 0x00dcb720
 // pdb: StructArrayImplementation::Object::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name, valueIn
-void hkObjXdcb720::StructArrayImplementation_Object_assign_00dcb720(int name, float valueIn) throw()
+void StructArrayImplementation_Object_hkObjX::StructArrayImplementation_Object_assign(int name, float valueIn) throw()
 {
     int idx = m_pClassImpl->StructArrayImplementation__findOrAdd(name);
     m_pClassImpl->m_members[idx].m_accessor->target(m_10, valueIn);
 }
 
-class hkAccessorXdcb760
+class assign_hkAccessorX
 {
   public:
     virtual void v00() throw();
@@ -5480,47 +5538,47 @@ class hkAccessorXdcb760
     virtual void target(int obj, int v) throw();
 };
 
-struct hkMemberXdcb760
+struct assign_hkMemberX
 {
     const char* m_name;
-    hkAccessorXdcb760* m_accessor;
+    assign_hkAccessorX* m_accessor;
 };
 
-class hkImplXdcb760
+class assign_hkImplX
 {
   public:
     int m_00;
     int m_04;
     int m_08;
-    hkMemberXdcb760* m_members;
+    assign_hkMemberX* m_members;
 
     int StructArrayImplementation__findOrAdd(int name) throw();
 };
 
-class hkObjXdcb760
+class assign_hkObjX
 {
   public:
     void* m_00;
     void* m_04;
     void* m_08;
-    hkImplXdcb760* m_pClassImpl;
+    assign_hkImplX* m_pClassImpl;
     int m_10;
 
-    void StructArrayImplementation_Object_assign_00dcb760(int name, int valueIn) throw();
+    void StructArrayImplementation_Object_assign(int name, int valueIn) throw();
 };
 
 // Looks up the member index for iName in the implementation and forwards the value to that member's accessor target with m_10.
 // @fnv 0x00dcb760
-// src: XBOX_PDB 0x00dcb760
+// src: XBOX_RETAIL_PDB 0x00dcb760
 // pdb: StructArrayImplementation::Object::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name, valueIn
-void hkObjXdcb760::StructArrayImplementation_Object_assign_00dcb760(int name, int valueIn) throw()
+void assign_hkObjX::StructArrayImplementation_Object_assign(int name, int valueIn) throw()
 {
     int idx = m_pClassImpl->StructArrayImplementation__findOrAdd(name);
     m_pClassImpl->m_members[idx].m_accessor->target(m_10, valueIn);
 }
 
-struct FUN_00dcb7c0_Object
+struct assign_Class_00dcb7c0_2
 {
     virtual void slot00();
     virtual void slot01();
@@ -5539,27 +5597,28 @@ struct FUN_00dcb7c0_Object
     virtual void slot14();
     virtual void slot15();
     virtual void slot16();
-    virtual void FUN_00dcb7c0_17(int a, int b);
+    virtual void assign_17(int a, int b);
 };
-struct FUN_00dcb7c0_Class
+struct assign_Class_00dcb7c0
 {
     void* m_p0;
     void* m_p4;
     void* m_p8;
-    FUN_00dcb5d0_Class* m_iThirdValue;
+    findOrAdd_Class_00dcb5d0* m_iThirdValue;
     int m_10;
     void __thiscall CallObjectVirtual(int name, int valueIn);
 };
 // @fnv 0x00dcb7c0
+// src: XBOX_RETAIL_PDB 0x00dcb7c0
 // pdb: StructArrayImplementation::Object::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name, valueIn
-void __thiscall FUN_00dcb7c0_Class::CallObjectVirtual(int name, int valueIn)
+void __thiscall assign_Class_00dcb7c0::CallObjectVirtual(int name, int valueIn)
 {
     int index = m_iThirdValue->StructArrayImplementation__findOrAdd(name);
-    reinterpret_cast<FUN_00dcb7c0_Object*>(m_iThirdValue->m_iThirdValue[index].m_p4)->FUN_00dcb7c0_17(m_10, (signed char)valueIn);
+    reinterpret_cast<assign_Class_00dcb7c0_2*>(m_iThirdValue->m_iThirdValue[index].m_p4)->assign_17(m_10, (signed char)valueIn);
 }
 
-class hkAccessorXdcb7f0
+class assign_hkAccessorX_00dcb7f0
 {
   public:
     virtual void v00() throw();
@@ -5582,47 +5641,47 @@ class hkAccessorXdcb7f0
     virtual void target(int obj, int v) throw();
 };
 
-struct hkMemberXdcb7f0
+struct assign_hkMemberX_00dcb7f0
 {
     const char* m_name;
-    hkAccessorXdcb7f0* m_accessor;
+    assign_hkAccessorX_00dcb7f0* m_accessor;
 };
 
-class hkImplXdcb7f0
+class assign_hkImplX_00dcb7f0
 {
   public:
     int m_00;
     int m_04;
     int m_08;
-    hkMemberXdcb7f0* m_members;
+    assign_hkMemberX_00dcb7f0* m_members;
 
     int StructArrayImplementation__findOrAdd(int name) throw();
 };
 
-class hkObjXdcb7f0
+class assign_hkObjX_00dcb7f0
 {
   public:
     void* m_00;
     void* m_04;
     void* m_08;
-    hkImplXdcb7f0* m_pClassImpl;
+    assign_hkImplX_00dcb7f0* m_pClassImpl;
     int m_10;
 
-    void StructArrayImplementation_Object_assign_00dcb7f0(int name, short valueIn) throw();
+    void StructArrayImplementation_Object_assign(int name, short valueIn) throw();
 };
 
 // Looks up the member index by name and forwards the value to that member's accessor target with m_10.
 // @fnv 0x00dcb7f0
-// src: XBOX_PDB 0x00dcb7f0
+// src: XBOX_RETAIL_PDB 0x00dcb7f0
 // pdb: StructArrayImplementation::Object::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name, valueIn
-void hkObjXdcb7f0::StructArrayImplementation_Object_assign_00dcb7f0(int name, short valueIn) throw()
+void assign_hkObjX_00dcb7f0::StructArrayImplementation_Object_assign(int name, short valueIn) throw()
 {
     int idx = m_pClassImpl->StructArrayImplementation__findOrAdd(name);
     m_pClassImpl->m_members[idx].m_accessor->target(m_10, valueIn);
 }
 
-class hkAccessorXdcb820
+class assign_hkAccessorX_00dcb820
 {
   public:
     virtual void v00() throw();
@@ -5645,41 +5704,41 @@ class hkAccessorXdcb820
     virtual void target(int obj, int v) throw();
 };
 
-struct hkMemberXdcb820
+struct assign_hkMemberX_00dcb820
 {
     const char* m_name;
-    hkAccessorXdcb820* m_accessor;
+    assign_hkAccessorX_00dcb820* m_accessor;
 };
 
-class hkImplXdcb820
+class assign_hkImplX_00dcb820
 {
   public:
     int m_00;
     int m_04;
     int m_08;
-    hkMemberXdcb820* m_members;
+    assign_hkMemberX_00dcb820* m_members;
 
     int StructArrayImplementation__findOrAdd(int name) throw();
 };
 
-class hkObjXdcb820
+class assign_hkObjX_00dcb820
 {
   public:
     void* m_00;
     void* m_04;
     void* m_08;
-    hkImplXdcb820* m_pClassImpl;
+    assign_hkImplX_00dcb820* m_pClassImpl;
     int m_10;
 
-    void StructArrayImplementation_Object_assign_00dcb820(int name, int valueIn) throw();
+    void StructArrayImplementation_Object_assign(int name, int valueIn) throw();
 };
 
 // Looks up the member index by name and forwards the value to that member's accessor target with m_10.
 // @fnv 0x00dcb820
-// src: XBOX_PDB 0x00dcb820
+// src: XBOX_RETAIL_PDB 0x00dcb820
 // pdb: StructArrayImplementation::Object::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name, valueIn
-void hkObjXdcb820::StructArrayImplementation_Object_assign_00dcb820(int name, int valueIn) throw()
+void assign_hkObjX_00dcb820::StructArrayImplementation_Object_assign(int name, int valueIn) throw()
 {
     int idx = m_pClassImpl->StructArrayImplementation__findOrAdd(name);
     m_pClassImpl->m_members[idx].m_accessor->target(m_10, valueIn);
@@ -5741,6 +5800,7 @@ class hkOwnerDCB8
 
 // Looks up iKey in m_table and forwards iArg0/iArg1 to the entry object's V19 with m_10 as owner.
 // @fnv 0x00dcb850
+// src: XBOX_RETAIL_PDB 0x00dcb850
 // pdb: StructArrayImplementation::Object::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: name, valueIn
 int hkOwnerDCB8::DispatchToEntryObject(int name, int valueIn, int nreal)
@@ -5749,7 +5809,7 @@ int hkOwnerDCB8::DispatchToEntryObject(int name, int valueIn, int nreal)
     return m_table->m_entries[iIndex].m_object->V19(m_10, valueIn, nreal);
 }
 
-struct FUN_00dcba40_class
+struct readAccess_Class
 {
     int m_00;
     int m_04;
@@ -5760,13 +5820,13 @@ struct FUN_00dcba40_class
     int hkDataObjectDict_asArray(int nameIn);
 };
 
-// Calls FUN_00dcba40 with a and 0x10, then returns the int at index out[1]*4+2 in the array at m_10.
+// Calls readAccess with a and 0x10, then returns the int at index out[1]*4+2 in the array at m_10.
 // @fnv 0x00dcbbf0
-// src: XBOX_PDB 0x00dcbbf0
+// src: XBOX_RETAIL_PDB 0x00dcbbf0
 // pdb: hkDataObjectDict::asArray | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: nameIn
 // pdb locals: mem
-int FUN_00dcba40_class::hkDataObjectDict_asArray(int nameIn)
+int readAccess_Class::hkDataObjectDict_asArray(int nameIn)
 {
     int out[2];
     hkDataObjectDict__readAccess(out, nameIn, 0x10);
@@ -5804,7 +5864,7 @@ class hkObjDCB
 };
 
 // @fnv 0x00dcbc20
-// src: XBOX_PDB 0x00dcbc20
+// src: XBOX_RETAIL_PDB 0x00dcbc20
 // pdb: hkDataObjectDict::asString | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: nameIn
 // pdb locals: mem
@@ -5814,14 +5874,14 @@ int hkObjDCB::hkDataObjectDict_asString(int nameIn) throw()
     return m_entries[kRes.m_uiEdgeIndex].m_uiFilterValue;
 }
 
-struct FUN_00dcbc50_Item
+struct ItemChange_Item
 {
     int unk00;
     int unk04;
     __int64 value;
 };
 
-struct FUN_00dcbc50_Argument
+struct ItemChange_Argument
 {
     int unk00;
     int unk04;
@@ -5830,30 +5890,31 @@ struct FUN_00dcbc50_Argument
     int count;
 };
 
-struct FUN_00dcbc50_Result
+struct ItemChange_Result
 {
-    FUN_00dcbc50_Argument* entry;
+    ItemChange_Argument* entry;
     int index;
 };
 
-struct FUN_00dcbc50_Class
+struct ItemChange
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    FUN_00dcbc50_Item* items;
+    ItemChange_Item* items;
 
-    void hkDataObjectDict__readAccess(FUN_00dcbc50_Result* name, FUN_00dcbc50_Argument* type, int mode);
-    __int64 GetItemValue(FUN_00dcbc50_Argument* argument);
+    void hkDataObjectDict__readAccess(ItemChange_Result* name, ItemChange_Argument* type, int mode);
+    __int64 GetItemValue(ItemChange_Argument* argument);
 };
 
 // @fnv 0x00dcbc50
+// src: XBOX_RETAIL_PDB 0x00dcbc50
 // pdb: ItemChange::GetItemValue | InventoryChanges.obj | retail, upstream name already matches, high
 // pdb locals: pWeap, fvalue, cSlots
-__int64 FUN_00dcbc50_Class::GetItemValue(FUN_00dcbc50_Argument* argument)
+__int64 ItemChange::GetItemValue(ItemChange_Argument* argument)
 {
-    FUN_00dcbc50_Result result;
+    ItemChange_Result result;
     hkDataObjectDict__readAccess(&result, argument, 0);
 
     if ((unsigned int)(result.entry->count - 1) <= 1)
@@ -5862,7 +5923,7 @@ __int64 FUN_00dcbc50_Class::GetItemValue(FUN_00dcbc50_Argument* argument)
     return 0;
 }
 
-namespace fnv_00dcbca0 {
+namespace fnv_asObject_00dcbca0 {
 struct hkResultDCB
 {
     void* m_item;
@@ -5894,7 +5955,7 @@ class hkObjDCB
 };
 
 // @fnv 0x00dcbca0
-// src: XBOX_PDB 0x00dcbca0
+// src: XBOX_RETAIL_PDB 0x00dcbca0
 // pdb: hkDataObjectDict::asObject | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: nameIn
 // pdb locals: mem
@@ -5903,9 +5964,9 @@ int hkObjDCB::hkDataObjectDict_asObject(int nameIn) throw()
     hkResultDCB kRes = hkDataObjectDict__readAccess(nameIn, 8);
     return m_entries[kRes.m_uiEdgeIndex].m_uiFilterValue;
 }
-}  // namespace fnv_00dcbca0
+}  // namespace fnv_asObject_00dcbca0
 
-namespace fnv_00dcbd10 {
+namespace fnv_asReal {
 struct hkResultDCB
 {
     void* m_item;
@@ -5938,6 +5999,7 @@ class hkObjDCB
 
 // Looks up iKey with type 3 and returns the float field of the resulting entry.
 // @fnv 0x00dcbd10
+// src: XBOX_RETAIL_PDB 0x00dcbd10
 // pdb: hkDataObjectDict::asReal | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: nameIn
 // pdb locals: mem
@@ -5946,9 +6008,9 @@ float hkObjDCB::GetEntryFloat(int nameIn) throw()
     hkResultDCB kRes = hkDataObjectDict__readAccess(nameIn, 3);
     return m_entries[kRes.m_uiEdgeIndex].m_uiFilterValue;
 }
-}  // namespace fnv_00dcbd10
+}  // namespace fnv_asReal
 
-namespace fnv_00dcbfc0 {
+namespace fnv_hkDataClassDict {
 
 struct hkAllocatorDCBF
 {
@@ -6010,7 +6072,7 @@ template <typename T> struct hkSharedPtrDCBF
 };
 
 
-}  // namespace fnv_00dcbfc0
+}  // namespace fnv_hkDataClassDict
 void __fastcall ClearDataClassDict(hkDataClassDict* pkClass, void*);
 
 template <class T> __forceinline void DestroyClassArray(hkArrayBase<T>& array)
@@ -6024,18 +6086,19 @@ template <class T> __forceinline void DestroyClassArray(hkArrayBase<T>& array)
 }
 
 // @fnv 0x00dcbfc0
+// src: XBOX_RETAIL_PDB 0x00dcbfc0
 // pdb: hkDataClassDict::~hkDataClassDict | hkDataObjectDict.obj | retail, upstream name already matches, high
 hkDataClassDict::~hkDataClassDict()
 {
     reinterpret_cast<void (__thiscall*)(hkDataClassDict*)>(ClearDataClassDict)(this);
-    DestroyClassArray(*reinterpret_cast<hkArrayBase<fnv_00dcbfc0::EntryDCBF>*>(&m_hiddenMemberInfo));
-    DestroyClassArray(*reinterpret_cast<hkArrayBase<fnv_00dcbfc0::EntryDCBF>*>(&members));
+    DestroyClassArray(*reinterpret_cast<hkArrayBase<fnv_hkDataClassDict::EntryDCBF>*>(&m_hiddenMemberInfo));
+    DestroyClassArray(*reinterpret_cast<hkArrayBase<fnv_hkDataClassDict::EntryDCBF>*>(&members));
     DestroyClassArray(*reinterpret_cast<hkArrayBase<int>*>(&m_enums));
-    reinterpret_cast<fnv_00dcbfc0::hkSharedPtrDCBF<hkDataRefCounted>*>(&m_parent)->~hkSharedPtrDCBF();
-    reinterpret_cast<fnv_00dcbfc0::hkRefPtrDCBF<hkReferencedObject>*>(&m_name)->~hkRefPtrDCBF();
+    reinterpret_cast<fnv_hkDataClassDict::hkSharedPtrDCBF<hkDataRefCounted>*>(&m_parent)->~hkSharedPtrDCBF();
+    reinterpret_cast<fnv_hkDataClassDict::hkRefPtrDCBF<hkReferencedObject>*>(&m_name)->~hkRefPtrDCBF();
 }
 
-namespace fnv_00dcc100 {
+namespace fnv_DestroyAndFree {
 class hkMemoryAllocatorDCC1
 {
   public:
@@ -6058,12 +6121,12 @@ struct hkMemoryRouterDCC1
 };
 extern "C" hkMemoryRouterDCC1& __cdecl hkMemoryRouter_getInstance();
 
-}  // namespace fnv_00dcc100
+}  // namespace fnv_DestroyAndFree
 
 // hkDataClassDict's scalar deleting destructor at 0x00dcc100 is compiler generated.
 inline void hkDataRefCounted::operator delete(void* p)
 {
-    fnv_00dcc100::hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<hkDataRefCounted*>(p)->m_memSize);
+    fnv_DestroyAndFree::hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<hkDataRefCounted*>(p)->m_memSize);
 }
 
 
@@ -6131,7 +6194,7 @@ class Owner7320
 
 // Renames the class in the registry from its current name to pcNewName, pooling the old name first if it is not already pooled.
 // @fnv 0x00dc7320
-// src: XBOX_PDB 0x00dc7320
+// src: XBOX_RETAIL_PDB 0x00dc7320
 // pdb: hkDataWorldDict::renameClass | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: klass, newName
 // pdb locals: oldName
@@ -6145,14 +6208,14 @@ void Owner7320::hkDataWorldDict_renameClass(const ClassInfo7320* klass, const ch
 
 // @fnv 0x00dc73e0
 // src: GUESS 0x00dc73e0 (confidence: low)
-static __declspec(noinline) unsigned int Object_ComputeValue_00dc73e0(unsigned int value)
+static __declspec(noinline) unsigned int ComputeQuarterPlusThree(unsigned int value)
 {
     return (value >> 2) + 3;
 }
 
 unsigned int AllocationBlockCount(unsigned int value)
 {
-    return Object_ComputeValue_00dc73e0(value);
+    return ComputeQuarterPlusThree(value);
 }
 
 struct Memory7DE0
@@ -6276,7 +6339,7 @@ struct ShapeG7DE0 : public Shape7DE0
 
 // Creates a Shape7DE0 subclass based on uiType, wrapping the result in Wrapper7DE0 when the 0x20 flag is set.
 // @fnv 0x00dc7de0
-// src: XBOX_PDB 0x00dc7de0
+// src: XBOX_RETAIL_PDB 0x00dc7de0
 // pdb: hkDataArrayDict_create | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: t, c, tupleCount
 Shape7DE0* hkDataArrayDict_create(unsigned int t, int c, int tupleCount)
@@ -6365,6 +6428,7 @@ hkObjDC82* __cdecl hkDataArrayDict_create(unsigned int t, void* c, void* tupleCo
 
 // Creates an object from desc->m_type, sets its target, and registers it in ctx->m_registry under desc->m_key.
 // @fnv 0x00dc8210
+// src: XBOX_RETAIL_PDB 0x00dc8210
 // pdb: hkDataWorldDict::newArray | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: obj, minfo
 hkObjDC82* __stdcall CreateAndRegisterObject(hkCtxDC82* ctx, hkDescDC82* minfo)
@@ -6455,6 +6519,7 @@ struct DC8A80
 };
 // Copies m_24 elements from src into m_0c using the setter matching src's type, and stores m_24 * a in m_1c.
 // @fnv 0x00dc8a80
+// src: XBOX_RETAIL_PDB 0x00dc8a80
 // pdb: ArrayOfTuplesImplementation::setArray | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: idx, src
 void __thiscall DC8A80::CopyFromSource(int idx, Src80* src)
@@ -6589,13 +6654,14 @@ class hkObjDC8C : public hkRefObjDC8C
         m_pSharedObject->release();
     }
 
-    hkObjDC8C* FUN_00dc8cd0(unsigned int flags);
+    hkObjDC8C* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls the hkObjDC8C destructor and, when the low bit of flags is set, frees the object via operator delete, then returns this.
 // @fnv 0x00dc8cd0
+// src: EXE 0x00dc8cd0
 // pdb: ArrayOfTuplesImplementation::`scalar deleting destructor' | hkDataObjectDict.obj | retail, vtable slot, high
-hkObjDC8C* hkObjDC8C::FUN_00dc8cd0(unsigned int flags)
+hkObjDC8C* hkObjDC8C::ScalarDeletingDestructor(unsigned int flags)
 {
     this->hkObjDC8C::~hkObjDC8C();
     if (flags & 1)
@@ -6603,7 +6669,7 @@ hkObjDC8C* hkObjDC8C::FUN_00dc8cd0(unsigned int flags)
     return this;
 }
 
-char* __cdecl hkString_strDup_00cb1410(const char* pcString);
+char* __cdecl strDup(const char* pcString);
 
 struct StringMapDC8F20
 {
@@ -6650,7 +6716,7 @@ struct NameRegistryDC8F20
         const char* pcPooled = (const char*)m_kNodePool.FindValueForKey(pcName, 0);
         if (!pcPooled)
         {
-            pcPooled = hkString_strDup_00cb1410(pcName);
+            pcPooled = strDup(pcName);
             m_kNodePool.insert(pcPooled, (void*)pcPooled);
         }
         return pcPooled;
@@ -6678,14 +6744,14 @@ void NameRegistryDC8F20::RenameRegisteredEntry(const char* pcOldName, const char
     m_iSlotIds.insert(pcPooled, pvValue);
 }
 
-struct Entry_dc90f0
+struct hkDataObjectDict_Entry
 {
     int key;
     int flags;
     __int64 value;
 };
 
-struct Metadata_dc90f0
+struct hkDataObjectDict_Metadata
 {
     int unk00, unk04, unk08, unk0C;
     void* type;
@@ -6694,11 +6760,11 @@ struct Metadata_dc90f0
 
 void __cdecl ReleaseDataValues(void* typeIn, __int64* u, int n);
 
-struct Object_dc90f0
+struct removeMember_Class_00dc90f0
 {
     int unk00, unk04, unk08;
     hkDataClassDict* registry;
-    Entry_dc90f0* entries;
+    hkDataObjectDict_Entry* entries;
     int count;
 
     void RemoveEntryAndCompact(int name);
@@ -6706,28 +6772,28 @@ struct Object_dc90f0
 
 // Finds the matching entry, releases its value when metadata exists, decrements count, and copies the last entry into its position when needed.
 // @fnv 0x00dc90f0
-// src: GUESS 0x00dc90f0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00dc90f0
 // pdb: hkDataObjectDict::removeMember | hkDataObjectDict.obj | retail, object-file gap fill, high
 // pdb params: name
-void Object_dc90f0::RemoveEntryAndCompact(int name)
+void removeMember_Class_00dc90f0::RemoveEntryAndCompact(int name)
 {
     const int n = count;
     int i = 0;
     if (n > 0)
     {
-        Entry_dc90f0* base = entries;
-        Entry_dc90f0* current = base;
+        hkDataObjectDict_Entry* base = entries;
+        hkDataObjectDict_Entry* current = base;
         do
         {
             if (current->key == name)
             {
-                const unsigned int byteOffset = i * sizeof(Entry_dc90f0);
-                Metadata_dc90f0* metadata = reinterpret_cast<Metadata_dc90f0*>(registry->FindEntry(
-                    reinterpret_cast<const char*>(reinterpret_cast<Entry_dc90f0*>(reinterpret_cast<char*>(base) + byteOffset)->key)));
+                const unsigned int byteOffset = i * sizeof(hkDataObjectDict_Entry);
+                hkDataObjectDict_Metadata* metadata = reinterpret_cast<hkDataObjectDict_Metadata*>(registry->FindEntry(
+                    reinterpret_cast<const char*>(reinterpret_cast<hkDataObjectDict_Entry*>(reinterpret_cast<char*>(base) + byteOffset)->key)));
                 if (metadata)
                     ReleaseDataValues(
                         metadata->type,
-                        &reinterpret_cast<Entry_dc90f0*>(reinterpret_cast<char*>(base) + byteOffset)->value, 1);
+                        &reinterpret_cast<hkDataObjectDict_Entry*>(reinterpret_cast<char*>(base) + byteOffset)->value, 1);
 
                 --count;
                 if (count != i)
@@ -6786,7 +6852,7 @@ class hkMapDC92
 
 // Iterates over all used slots in the map and appends each slot's value to the output array.
 // @fnv 0x00dc9240
-// src: XBOX_PDB 0x00dc9240
+// src: XBOX_RETAIL_PDB 0x00dc9240
 // pdb: hkDataWorldDict::ObjectTracker::findTrackedClasses | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: classesOut
 void hkMapDC92::hkDataWorldDict_ObjectTracker_findTrackedClasses(hkArray<int>& classesOut)
@@ -6906,6 +6972,7 @@ class ShapeRegistryDC9
 
 // Collects ShapeDC9 pointers for pkKey's owner into pkShapesOut, optionally including object groups and recursing through linked keys.
 // @fnv 0x00dc92d0
+// src: XBOX_RETAIL_PDB 0x00dc92d0
 // pdb: hkDataWorldDict::ObjectTracker::findTrackedObjectsByBase | hkDataObjectDict.obj | retail, call graph (shared callers), high
 // pdb params: className, baseClass, addStructs, objectsOut
 void ShapeRegistryDC9::CollectShapes(KeyDC9* className, int baseClass, int addStructs, hkArray<ShapeDC9*>* objectsOut)
@@ -7095,11 +7162,11 @@ void OwnerDC9E::hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(unsig
     m_kFormatEntries.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(*heap, key, iNewIndex);
 }
 
-extern int DAT_010d6fe4;
+extern int PointerArrayImplementation_vtable;
 
 extern "C" void _ReadWriteBarrier(void);
 
-struct FUN_00dca040_class
+struct Init_Class
 {
     void* m0;
     unsigned short m4;
@@ -7113,7 +7180,7 @@ struct FUN_00dca040_class
 };
 
 // @fnv 0x00dca040
-void* FUN_00dca040_class::Init(void* arg)
+void* Init_Class::Init(void* arg)
 {
     m6 = 0;
     _ReadWriteBarrier();
@@ -7121,7 +7188,7 @@ void* FUN_00dca040_class::Init(void* arg)
     mc = 0;
     m10 = 0;
     m14 = 0x80000000;
-    m0 = (void*)&DAT_010d6fe4;
+    m0 = (void*)&PointerArrayImplementation_vtable;
     if (arg != 0)
         ((int*)arg)[2]++;
     m18 = (int)arg;
@@ -7161,6 +7228,7 @@ class hkObjDCA5
 
 // Sets m_data to n elements, then stores each source value after converting it to int.
 // @fnv 0x00dca540
+// src: XBOX_RETAIL_PDB 0x00dca540
 // pdb: IntArrayImplementation::setAll | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: vals, n
 void hkObjDCA5::CopyFrom(const __int64* vals, int n)
@@ -7201,6 +7269,7 @@ struct Registry
 };
 // Looks up the object's name and, if absent, calls the add routine and adds it to the map when its iterator key is non-null.
 // @fnv 0x00dca820
+// src: XBOX_RETAIL_PDB 0x00dca820
 // pdb: hkDataWorldDict::ObjectTracker::trackClass | hkDataObjectDict.obj | retail, call graph, high
 // pdb params: klass
 void Registry::RegisterObject(Obj* volatile klass)
@@ -7336,6 +7405,7 @@ struct NameHolderDCAC
 
 // Walks the class hierarchy, pooling each name and comparing it with the retained name.
 // @fnv 0x00dcac80
+// src: XBOX_RETAIL_PDB 0x00dcac80
 // pdb: hkDataClassDict::isSuperClass | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: k
 hkBool hkDataClassDict::isSuperClass(const hkDataClassImpl* k) const
@@ -7408,6 +7478,7 @@ struct RegistryHolderADA0
 
 // Searches the class hierarchy for a member by name and returns its computed index, or -1 if not found.
 // @fnv 0x00dcada0
+// src: XBOX_RETAIL_PDB 0x00dcada0
 // pdb: hkDataClassDict::getMemberIndexByName | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: nameIn
 // pdb locals: internedMemberName
@@ -7447,7 +7518,7 @@ struct EntryDCB1
     TargetDCB1* pkTarget;
 };
 
-class FUN_00dcb1c0_C
+class setObject_Class
 {
   public:
     int unk00;
@@ -7461,9 +7532,10 @@ class FUN_00dcb1c0_C
 
 // Iterates m_pEntries, calling each entry's target with the source's value for that entry's key.
 // @fnv 0x00dcb1c0
+// src: XBOX_RETAIL_PDB 0x00dcb1c0
 // pdb: StructArrayImplementation::setObject | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: index, val
-void FUN_00dcb1c0_C::ApplySourceToEntries(void* index, SourceDCB1* val)
+void setObject_Class::ApplySourceToEntries(void* index, SourceDCB1* val)
 {
     for (int i = 0; i < m_iNumEntries; i++)
     {
@@ -7556,7 +7628,7 @@ class TableB2B0
 
 // Pools pcName via m_pkContext's registry and returns the index of the matching entry in m_pkEntryArray, or -1 if not found.
 // @fnv 0x00dcb2b0
-// src: XBOX_PDB 0x00dcb2b0
+// src: XBOX_RETAIL_PDB 0x00dcb2b0
 // pdb: StructArrayImplementation::_find | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: s
 int TableB2B0::StructArrayImplementation__find(const char* nameIn)
@@ -7644,6 +7716,7 @@ extern hkReferencedObject g_kDefaultDCB990;
 
 // Clears class members and owned objects, then resets the retained name handle.
 // @fnv 0x00dcb990
+// src: XBOX_RETAIL_PDB 0x00dcb990
 // pdb: hkDataClassDict::selfDestruct | hkDataObjectDict.obj | retail, call graph (shared callers), high
 void __fastcall ClearDataClassDict(hkDataClassDict* pkClass, void*)
 {
@@ -7695,7 +7768,7 @@ struct RegistryDC7
         const char* pcPooled = (const char*)m_kNodePool.GetValue(pcName, 0);
         if (!pcPooled)
         {
-            pcPooled = hkString_strDup_00cb1410(pcName);
+            pcPooled = strDup(pcName);
             m_kNodePool.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(pcPooled, (void*)pcPooled);
         }
         return pcPooled;
@@ -7766,7 +7839,7 @@ class hkDataWorldDictDC7
 
 // Renames a member from pcOldName to pcNewName in object, array, and class member declarations of the given class.
 // @fnv 0x00dc73f0
-// src: GUESS 0x00dc73f0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00dc73f0
 // pdb: hkDataWorldDict::renameClassMember | hkDataObjectDict.obj | retail, call graph, high
 // pdb params: klass, oldName, newName
 // pdb locals: objs, internedNewName, arrays, internedOldName
@@ -7814,7 +7887,7 @@ void hkDataWorldDictDC7::RenameClassMember(hkDataClassDC7& klass, const char* ol
     pkClass->members[FindMemberDeclDC7(pkClass, pcOld)].name = pcNew;
 }
 
-extern int DAT_010d6ee4;
+extern int hkDataObjectDict_vtable;
 
 struct RefCounted_dc7c
 {
@@ -7844,7 +7917,7 @@ struct Node_dc7c : RefCounted_dc7c
     {
         m_flags = 0;
         m_sReferenceCount = 0;
-        m_vtbl = &DAT_010d6ee4;
+        m_vtbl = &hkDataObjectDict_vtable;
         if (parent)
             parent->RetainReference();
         m_parent = parent;
@@ -7885,7 +7958,7 @@ struct Builder_dc7c
 
 // Allocates a Node_dc7c under parent, registers it in the registry's NameMap by name, and sets it as the head node if the registry is empty.
 // @fnv 0x00dc7c40
-// src: HAVOK_SRC 0x00dc7c40
+// src: XBOX_RETAIL_PDB 0x00dc7c40
 // pdb: hkDataWorldDict::newObject | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: klass
 Node_dc7c* Builder_dc7c::hkDataWorldDict_newObject(RefCounted_dc7c* const& klass)
@@ -7911,8 +7984,8 @@ struct Alloc_dc8d
     virtual void* AllocateMemoryBlock(int numBytes);
 };
 
-extern hkReferencedObject DAT_011b7c00;
-extern int DAT_010d6da0;
+extern hkReferencedObject g_kDefaultDCB990_011b7c00;
+extern int InternedStringRefCounted_vtable;
 
 struct StringPtr_dc8d
 {
@@ -7971,7 +8044,7 @@ struct Registry_dc8d
 
 // For a nonzero type-name pointer, looks up or creates a registry entry and stores it in pvHandleOut.
 // @fnv 0x00dc8d70
-// src: GUESS 0x00dc8d70 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00dc8d70
 // pdb: hkDataWorldDict::ObjectTracker::internClassNameHandle | hkDataObjectDict.obj | retail, call graph, high
 // pdb params: sin
 void* Registry_dc8d::FindOrCreateTypeEntry(void* pvDataTypeOut, int pcTypeName) throw()
@@ -7980,11 +8053,11 @@ void* Registry_dc8d::FindOrCreateTypeEntry(void* pvDataTypeOut, int pcTypeName) 
     RegistryImpl_dc8d* impl = reinterpret_cast<RegistryImpl_dc8d*>(this);
 
     *(void**)pvDataTypeOut = 0;
-    DAT_011b7c00.addReference();
+    g_kDefaultDCB990_011b7c00.addReference();
     if (*(void**)pvDataTypeOut != 0)
         reinterpret_cast<hkReferencedObject*>(*(void**)pvDataTypeOut)->removeReference();
 
-    *(void**)pvDataTypeOut = &DAT_011b7c00;
+    *(void**)pvDataTypeOut = &g_kDefaultDCB990_011b7c00;
 
     if (pcTypeName != 0)
     {
@@ -8003,7 +8076,7 @@ void* Registry_dc8d::FindOrCreateTypeEntry(void* pvDataTypeOut, int pcTypeName) 
             StringPtr_dc8d* result = impl->GetPooledString(&local, name);
 
             dataType->m_referenceCount = 1;
-            *reinterpret_cast<void**>(dataType) = &DAT_010d6da0;
+            *reinterpret_cast<void**>(dataType) = &InternedStringRefCounted_vtable;
 
             const char* typeName = result->m_kStringBuffer;
             dataType->m_name = typeName;
@@ -8040,7 +8113,7 @@ inline void memMove4_dc8e(void* dst, const void* src, int nbytes)
         *(int*)((char*)dst + i) = *(const int*)((const char*)src + i);
 }
 
-struct S00dc8ea0_Obj
+struct removeMember_Class
 {
     int m_00;
     int m_04;
@@ -8052,10 +8125,10 @@ struct S00dc8ea0_Obj
 
 // Finds the Pair entry with the given key, releases its reference, shifts the remaining entries down, and decrements the count.
 // @fnv 0x00dc8ea0
-// src: GUESS 0x00dc8ea0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00dc8ea0
 // pdb: StructArrayImplementation::removeMember | hkDataObjectDict.obj | retail, call graph, high
 // pdb params: s
-void S00dc8ea0_Obj::RemoveKeyedEntry(int s)
+void removeMember_Class::RemoveKeyedEntry(int s)
 {
     int count = m_iElementCount;
     for (int i = 0; i < count; i++)
@@ -8097,7 +8170,7 @@ struct Registry_dc91
 
 // Collects slot IDs for a key from m_iSlotIds into out, and if recurse is set, recurses into m_children to gather their slot IDs as well.
 // @fnv 0x00dc9180
-// src: GUESS 0x00dc9180 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00dc9180
 // pdb: hkDataWorldDict::ObjectTracker::getTrackedStructArrays | hkDataObjectDict.obj | retail, object-file gap fill, high
 // pdb params: c, baseClass, arraysOut
 void Registry_dc91::CollectSlotIdsRecursively(const void* c, int baseClass, hkArray<void*>& arraysOut)
@@ -8168,6 +8241,7 @@ template <class T> struct hkArrDCLocalForm
 // Searches backward for name, passes the matching index or -1 to removeAtAndCopy, then returns whether FindEntry finds name.
 // The shared method returns void; this helper retains the game's computed EAX result.
 // @fnv 0x00dc9470
+// src: XBOX_RETAIL_PDB 0x00dc9470
 // pdb: hkDataClassDict::removeMember | hkDataObjectDict.obj | retail, call graph (shared callers), medium
 // pdb params: name
 // pdb locals: assertBuf, ostr
@@ -8200,21 +8274,21 @@ tail:
 
 void __cdecl hkString_memCpy(void*, void const*, int);
 // src: GUESS 0x00dc73e0 (confidence: low)
-static __declspec(noinline) void* Object_ComputeValue_00dc73e0(int c)
+static __declspec(noinline) void* ComputeQuarterPlusThree(int c)
 {
     return (void*)(c + 1);
 }
-struct S00dc9950_heap
+struct hkDataObjectDict_heap
 {
     virtual void* V0() throw();
     virtual void* alloc(int size) throw();
 };
-struct S00dc9950_pair
+struct hkDataObjectDict_pair
 {
     int m_iWordAt00;
     int m_iWordAt04;
 };
-struct S00dc9950_cls
+struct assign_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -8223,29 +8297,29 @@ struct S00dc9950_cls
     char* m_10;
     void __thiscall hkDataObjectDict_assign(int nameIn, int r, int nreal);
 };
-struct S00dc9950_9710
+struct hkDataObjectDict_9710
 {
     int m_iWordAt00;
     void __thiscall hkDataObjectDict__writeAccess(void* name, int type, void* b);
 };
-// Calls FUN_00dc9710, allocates c*4 bytes, copies b there, and stores the pointer through m_10 at an indexed offset.
+// Calls writeAccess, allocates c*4 bytes, copies b there, and stores the pointer through m_10 at an indexed offset.
 // @fnv 0x00dc9950
-// src: XBOX_PDB 0x00dc9950
+// src: XBOX_RETAIL_PDB 0x00dc9950
 // pdb: hkDataObjectDict::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: nameIn, value
 // pdb locals: mem
-void __thiscall S00dc9950_cls::hkDataObjectDict_assign(int nameIn, int r, int nreal)
+void __thiscall assign_Class::hkDataObjectDict_assign(int nameIn, int r, int nreal)
 {
-    S00dc9950_pair out;
-    ((S00dc9950_9710*)this)->hkDataObjectDict__writeAccess(&out, nameIn, Object_ComputeValue_00dc73e0(nreal));
+    hkDataObjectDict_pair out;
+    ((hkDataObjectDict_9710*)this)->hkDataObjectDict__writeAccess(&out, nameIn, ComputeQuarterPlusThree(nreal));
     hkAllocatorDC76& kAlloc = hkMemoryRouter_getInstance()->heap();
-    void* data = ((S00dc9950_heap*)&kAlloc)->alloc(nreal * 4);
+    void* data = ((hkDataObjectDict_heap*)&kAlloc)->alloc(nreal * 4);
     hkString_memCpy(data, (void*)r, nreal * 4);
     *(void**)(this->m_10 + out.m_iWordAt04 * 16 + 8) = data;
 }
 
-namespace fnv_00dc9f20 {
-extern hkReferencedObject DAT_011b7c00;
+namespace fnv_addMember {
+extern hkReferencedObject g_kDefaultDCB990_011b7c00;
 
 void __cdecl ResizeAudioStream(void* alloc, void* arr, int elemSize) throw();
 
@@ -8262,12 +8336,12 @@ struct RefPtrX
     }
     __forceinline void set(const RefPtrX& o) throw()
     {
-        DAT_011b7c00.addReference();
+        g_kDefaultDCB990_011b7c00.addReference();
         if (o.m_pRetainedObject)
             o.m_pRetainedObject->addReference();
         if (m_pRetainedObject)
             m_pRetainedObject->removeReference();
-        DAT_011b7c00.removeReference();
+        g_kDefaultDCB990_011b7c00.removeReference();
         m_pRetainedObject = o.m_pRetainedObject;
     }
     ~RefPtrX() throw()
@@ -8328,24 +8402,25 @@ inline void* operator new(unsigned int, void* p) throw()
 
 // Adds a class member declaration with its retained type and tuple information.
 // @fnv 0x00dc9f20
+// src: XBOX_RETAIL_PDB 0x00dc9f20
 // pdb: hkDataClassDict::addMember | hkDataObjectDict.obj | retail, call graph, medium
 // pdb params: name, type, typeName, tupleCount
 // pdb locals: m, assertBuf, ostr
 // The game takes its key by value here; keep that ABI in a free helper over the shared class.
 void __fastcall AddClassMember(hkDataClassDict* pkClass, void*, KeyX key, int aiInfo10, RefPtrX& ref, int aiInfo14)
 {
-    DAT_011b7c00.addReference();
+    g_kDefaultDCB990_011b7c00.addReference();
     EntryX e;
     e.m_key = key;
     if (ref.m_pRetainedObject)
         ref.m_pRetainedObject->addReference();
-    DAT_011b7c00.removeReference();
+    g_kDefaultDCB990_011b7c00.removeReference();
     e.m_ref.m_pRetainedObject = ref.m_pRetainedObject;
     e.m_info.m_10 = aiInfo10;
     e.m_info.m_14 = aiInfo14;
     reinterpret_cast<ArrayXLocalForm<EntryX>*>(&pkClass->members)->AddBack(e);
 }
-}  // namespace fnv_00dc9f20
+}  // namespace fnv_addMember
 
 void __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, void* array, int numElem, int sizeElem);
 
@@ -8353,15 +8428,15 @@ struct Table_dca4
 {
     int unk00, unk04, unk08;
     hkArray<__int64> m_iSlotIds;
-    void IntArrayImplementation_setAll_00dca480(const unsigned short* vals, int n);
+    void setAll(const unsigned short* vals, int n);
 };
 
 // Grows m_iSlotIds to n elements and copies n unsigned short values from src into it.
 // @fnv 0x00dca480
-// src: XBOX_PDB 0x00dca480
+// src: XBOX_RETAIL_PDB 0x00dca480
 // pdb: IntArrayImplementation::setAll | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: vals, n
-void Table_dca4::IntArrayImplementation_setAll_00dca480(const unsigned short* vals, int n)
+void Table_dca4::setAll(const unsigned short* vals, int n)
 {
     m_iSlotIds.setSize(n);
     for (int i = 0; i < n; i++)
@@ -8427,14 +8502,14 @@ void DCAB_Owner::RenameMappedObject(DCAB_Object* object, const char* newName)
     } while (name);
 }
 
-extern char DAT_010d73fc;
+extern char StructArrayImplementation_vtable;
 
-struct FUN_00dc9ec0_Obj
+struct hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert_Class
 {
     __declspec(noalias) void hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(void* a, void** b);
 };
 
-struct S00dcaeb0_Iface
+struct StructArrayImplementation_Iface
 {
     virtual void f0() = 0;
     virtual void f1() = 0;
@@ -8478,7 +8553,7 @@ struct DcaeBase2 : DcaeBase
 {
     __forceinline DcaeBase2()
     {
-        m0 = &DAT_010d73fc;
+        m0 = &StructArrayImplementation_vtable;
     }
 };
 
@@ -8491,21 +8566,22 @@ struct DcaeArray
     {}
 };
 
-struct FUN_00dcaeb0 : DcaeBase2
+struct StructArrayImplementation_Class : DcaeBase2
 {
     DcaeArray m_aiIndexedValues;
     DcaeRefPtr m18;
     void* m1c;
 
     void AddNodeEntry(void* p);
-    FUN_00dcaeb0(hkDataClassDict* klass);
+    StructArrayImplementation_Class(hkDataClassDict* klass);
 };
 
 // Initializes entries from the retained node, then passes this object and a value to a function reached through the retained node.
 // @fnv 0x00dcaeb0
+// src: XBOX_RETAIL_PDB 0x00dcaeb0
 // pdb: StructArrayImplementation::StructArrayImplementation | hkDataObjectDict.obj | retail, object-file gap fill, high
 // pdb params: klass
-FUN_00dcaeb0::FUN_00dcaeb0(hkDataClassDict* klass) : m18(klass), m1c(0)
+StructArrayImplementation_Class::StructArrayImplementation_Class(hkDataClassDict* klass) : m18(klass), m1c(0)
 {
     for (int index = 0; index < m18->getNumMembers(); index++)
     {
@@ -8526,35 +8602,35 @@ FUN_00dcaeb0::FUN_00dcaeb0(hkDataClassDict* klass) : m18(klass), m1c(0)
             element = reinterpret_cast<char*>(root->members) - 0x18;
         AddNodeEntry(element);
     }
-    FUN_00dcaeb0* argument = this;
+    StructArrayImplementation_Class* argument = this;
     const void* holder = m18->getWorld();
     void* tracker = *(void**)((const char*)holder + 8);
-    void* value = ((S00dcaeb0_Iface*)this)->f6();
-    ((FUN_00dc9ec0_Obj*)((char*)tracker + 0x6c))->hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(value, (void**)&argument);
+    void* value = ((StructArrayImplementation_Iface*)this)->f6();
+    ((hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert_Class*)((char*)tracker + 0x6c))->hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(value, (void**)&argument);
 }
 
-class FUN_00dbab70
+class hkDataArray_View
 {
   public:
     void* m_p;
-    ~FUN_00dbab70() throw();
+    ~hkDataArray_View() throw();
 };
-class FUN_00dba7f0
+class release_Class
 {
   public:
     void* m_p;
-    ~FUN_00dba7f0() throw();
+    ~release_Class() throw();
 };
 class AF70Variant
 {
   public:
     int m_iWordAt00;
     int m_iWordAt04;
-    FUN_00dbab70* GetResult(FUN_00dbab70* out) const throw();
-    int ForwardCall_00dba990() const throw();
-    float InvokeVirtualMethod_00dbaa00() const throw();
+    hkDataArray_View* GetResult(hkDataArray_View* out) const throw();
+    int S__Target() const throw();
+    float GetRealValue() const throw();
     int DispatchToInterface(int sz) const throw();
-    FUN_00dba7f0* GetWrappedDataObject(FUN_00dba7f0* out) const throw();
+    release_Class* GetWrappedDataObject(release_Class* out) const throw();
     int hkDataObject_Value_asString() const throw();
 };
 class AF70Owner
@@ -8588,15 +8664,15 @@ class AF70Owner
 };
 // Stores an AF70Variant value at index idx by dispatching on GetType() to the matching SetXX accessor.
 // @fnv 0x00dcaf70
-// src: XBOX_PDB 0x00dcaf70
+// src: XBOX_RETAIL_PDB 0x00dcaf70
 // pdb: hkDataArrayImpl::set | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: index, val
 void AF70Owner::hkDataArrayImpl_set(int index, AF70Variant val)
 {
     if (GetType() & 0x20)
     {
-        FUN_00dbab70 t;
-        FUN_00dbab70* r = val.GetResult(&t);
+        hkDataArray_View t;
+        hkDataArray_View* r = val.GetResult(&t);
         Set5c(index, r->m_p);
         return;
     }
@@ -8604,10 +8680,10 @@ void AF70Owner::hkDataArrayImpl_set(int index, AF70Variant val)
     {
     case 1:
     case 2:
-        Set44(index, val.ForwardCall_00dba990());
+        Set44(index, val.S__Target());
         break;
     case 3:
-        Set34(index, val.InvokeVirtualMethod_00dbaa00());
+        Set34(index, val.GetRealValue());
         break;
     case 4:
     case 5:
@@ -8619,8 +8695,8 @@ void AF70Owner::hkDataArrayImpl_set(int index, AF70Variant val)
     break;
     case 8:
     case 9: {
-        FUN_00dba7f0 t;
-        FUN_00dba7f0* r = val.GetWrappedDataObject(&t);
+        release_Class t;
+        release_Class* r = val.GetWrappedDataObject(&t);
         Set54(index, r->m_p);
     }
     break;
@@ -8637,7 +8713,7 @@ struct hkSerializeMultiMapDC90 : hkMultiMapDC90
 
 // Removes the entry at index from its hash chain, adds it to the free list, and returns the next chain index.
 // @fnv 0x00dcb4b0
-// src: XBOX_PDB 0x00dcb4b0
+// src: XBOX_RETAIL_PDB 0x00dcb4b0
 // pdb: hkDataWorldDict::ObjectTracker::untrackStructArray | hkDataObjectDict.obj | retail, object-file gap fill, high
 // pdb params: a
 int hkSerializeMultiMapDC90::hkSerializeMultiMap_hkDataClassDict_hkDataArrayImpl_removeByIndex(int key, int index)
@@ -8679,9 +8755,9 @@ int hkSerializeMultiMapDC90::hkSerializeMultiMap_hkDataClassDict_hkDataArrayImpl
     return next;
 }
 
-namespace fnv_00dcbcd0 {
+namespace fnv_asVec {
 // src: GUESS 0x00dc73e0 (confidence: low)
-__declspec(noinline) static int Object_ComputeValue_00dc73e0(int x)
+__declspec(noinline) static int ComputeQuarterPlusThree(int x)
 {
     return (x >> 2) + 3;
 }
@@ -8692,17 +8768,17 @@ struct MyObj : hkObjDCB
 };
 
 // @fnv 0x00dcbcd0
-// src: XBOX_PDB 0x00dcbcd0
+// src: XBOX_RETAIL_PDB 0x00dcbcd0
 // pdb: hkDataObjectDict::asVec | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: nameIn, nreal
 // pdb locals: mem
 int MyObj::hkDataObjectDict_asVec(int nameIn, int nreal)
 {
-    int mode = Object_ComputeValue_00dc73e0(nreal);
+    int mode = ComputeQuarterPlusThree(nreal);
     hkResultDCB res = hkDataObjectDict__readAccess(nameIn, mode);
     return m_entries[res.m_uiEdgeIndex].m_uiFilterValue;
 }
-}  // namespace fnv_00dcbcd0
+}  // namespace fnv_asVec
 
 hkBool __cdecl CheckMagicPair(unsigned int magic0, unsigned int magic1);
 
@@ -8728,7 +8804,7 @@ struct Format_dcca
 
 // Seeks to offset 16, reads 16 bytes of magic, and returns a Format_dcca indicating which magic pair matched.
 // @fnv 0x00dcca60
-// src: XBOX_PDB 0x00dcca60
+// src: XBOX_RETAIL_PDB 0x00dcca60
 // pdb: hkTagfileReader::detectFormat | hkTagfileReader.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: buf, assertBuf, ostr
@@ -8744,7 +8820,7 @@ Format_dcca __cdecl hkTagfileReader_detectFormat(Stream_dcca* stream)
     return Format_dcca(1);
 }
 
-char* __cdecl hkString_strDup_00cb1410(const char*);
+char* __cdecl strDup(const char*);
 struct Crux53_StringMap
 {
     void* GetValue(const char*, int);
@@ -8761,7 +8837,7 @@ struct Crux53_MapBody
             void* value = map4c.GetValue(key, 0);
             if (!value)
             {
-                value = hkString_strDup_00cb1410(key);
+                value = strDup(key);
                 map4c.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(value, value);
             }
             return value;
@@ -8801,7 +8877,7 @@ struct Crux53_Owner
 };
 // Interns key, scans entries for a matching key, returns its index if found, otherwise calls SetItemContextByKey and returns its result.
 // @fnv 0x00dcb5d0
-// src: XBOX_PDB 0x00dcb5d0
+// src: XBOX_RETAIL_PDB 0x00dcb5d0
 // pdb: StructArrayImplementation::_findOrAdd | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: name
 int Crux53_Owner::StructArrayImplementation__findOrAdd(const char* name)
@@ -8828,7 +8904,7 @@ int Crux53_Owner::StructArrayImplementation__findOrAdd(const char* name)
 
 void ResizeAudioStream(void* mem, void* array, int sizeElem) throw();
 
-struct FUN_00d479e0_class
+struct hkTypeInfoRegistry_getTypeInfo_Class
 {
     int m_unk00;
     int m_unk04;
@@ -8836,7 +8912,7 @@ struct FUN_00d479e0_class
     int m_unk0c;
 
     void* GetValue(const void* key, const void* defVal) throw();
-    void ProcessAndReturnValue_00d87820(const void* key) throw();
+    void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove(const void* key) throw();
 };
 
 struct TargetInfo
@@ -8971,10 +9047,10 @@ template <typename T> struct StackAllocatedArray : public hkArray<T>
     }
 };
 
-struct ManagerClass : public FUN_00d479e0_class
+struct ManagerClass : public hkTypeInfoRegistry_getTypeInfo_Class
 {
     Multimap m_multimap;
-    FUN_00d479e0_class m_map5c;
+    hkTypeInfoRegistry_getTypeInfo_Class m_map5c;
 
     void hkDataWorldDict_ObjectTracker_untrackClass(Node* klass) throw();
     void hkDataWorldDict_ObjectTracker_removeClassContent(Node* klass) throw();
@@ -8982,7 +9058,7 @@ struct ManagerClass : public FUN_00d479e0_class
 
 // Recursively removes a Node from the multimap and reference maps, releasing child nodes and their references.
 // @fnv 0x00dcbdd0
-// src: XBOX_PDB 0x00dcbdd0
+// src: XBOX_RETAIL_PDB 0x00dcbdd0
 // pdb: hkDataWorldDict::ObjectTracker::untrackClass | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: klass
 // pdb locals: classes, derived, assertBuf, ostr
@@ -9025,9 +9101,9 @@ void ManagerClass::hkDataWorldDict_ObjectTracker_untrackClass(Node* klass) throw
     }
 
     hkReferencedObject* refObj = (hkReferencedObject*)this->m_map5c.GetValue(target, 0);
-    this->m_map5c.ProcessAndReturnValue_00d87820(target);
+    this->m_map5c.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove(target);
     refObj->removeReference();
-    this->ProcessAndReturnValue_00d87820(target);
+    this->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove(target);
 }
 
 // pdb: class hkDataObjectImpl, size 0xc, bases: hkDataRefCounted, 0 members
@@ -9060,7 +9136,7 @@ struct hkDataObjectDict : hkDataObjectImpl
 };
 // Iterates over each member in the hkArray, releases its data value using the type from the class dictionary, then clears the array.
 // @fnv 0x00dc90a0
-// src: XBOX_PDB 0x00dc90a0
+// src: XBOX_RETAIL_PDB 0x00dc90a0
 // pdb: hkDataObjectDict::selfDestruct | hkDataObjectDict.obj | retail, upstream name already matches, high
 void hkDataObjectDict::selfDestruct()
 {
@@ -9209,7 +9285,7 @@ class hkDataWorldDictTrackerDCA
 
 // Recursively removes pkObject and its children from the tracker, clearing members and releasing references while warning about external references.
 // @fnv 0x00dca890
-// src: XBOX_PDB 0x00dca890
+// src: XBOX_RETAIL_PDB 0x00dca890
 // pdb: hkDataWorldDict::ObjectTracker::removeClassContent | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: klass
 // pdb locals: objs, obj, assertBuf, ostr
@@ -9260,20 +9336,20 @@ void hkDataWorldDictTrackerDCA::hkDataWorldDict_ObjectTracker_removeClassContent
     }
 }
 
-namespace fnv_00dc95d0 {
-// FUN_00dc95d0: string-table lookup + registered-entry scan.
+namespace fnv_hasMember {
+// hasMember: string-table lookup + registered-entry scan.
 
-struct FUN_00d874d0_s
+struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_View
 {
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(char const* key, int val);
 };
 
-struct FUN_00d479e0_class : FUN_00d874d0_s
+struct hkTypeInfoRegistry_getTypeInfo_Class : hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_View
 {
     void* GetValue(void const* key, void const* fallback);
 };
 
-struct Holder_dc95d0
+struct hkDataObjectDict_Holder
 {
     int m_00;
     int m_04;
@@ -9294,26 +9370,26 @@ struct Holder_dc95d0
     int m_40;
     int m_44;
     int m_48;
-    FUN_00d479e0_class m_4c;
+    hkTypeInfoRegistry_getTypeInfo_Class m_4c;
 };
 
-struct ChainB_dc95d0
+struct hkDataObjectDict_ChainB
 {
     void* m_00;
     void* m_04;
-    Holder_dc95d0* volatile m_08;
+    hkDataObjectDict_Holder* volatile m_08;
     void* m_0c;
 };
 
-struct ChainA_dc95d0
+struct hkDataObjectDict_ChainA
 {
     void* m_00;
     void* m_04;
     void* m_08;
-    ChainB_dc95d0* m_0c;
+    hkDataObjectDict_ChainB* m_0c;
 };
 
-struct Entry_dc95d0
+struct hasMember_Entry
 {
     void* key;
     void* m_04;
@@ -9321,29 +9397,29 @@ struct Entry_dc95d0
     void* m_0c;
 };
 
-struct Ctx_dc95d0
+struct hkDataObjectDict_Ctx
 {
     void* m_00;
     void* m_04;
     void* m_08;
-    ChainA_dc95d0* m_0c;
-    Entry_dc95d0* m_10;
+    hkDataObjectDict_ChainA* m_0c;
+    hasMember_Entry* m_10;
     int m_14;
     int hkDataObjectDict_hasMember(void const* name);
 };
 
-extern "C" void* hkString_strDup_00cb1410(void const* key);
+extern "C" void* strDup(void const* key);
 
-inline void* Intern_dc95d0(Holder_dc95d0* holder, const void* key)
+inline void* hasMember(hkDataObjectDict_Holder* holder, const void* key)
 {
     void* value;
     if (key)
     {
-        FUN_00d479e0_class* t = &holder->m_4c;
+        hkTypeInfoRegistry_getTypeInfo_Class* t = &holder->m_4c;
         value = t->GetValue(key, 0);
         if (!value)
         {
-            value = hkString_strDup_00cb1410(key);
+            value = strDup(key);
             t->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((const char*)value, (int)value);
         }
         return value;
@@ -9351,14 +9427,14 @@ inline void* Intern_dc95d0(Holder_dc95d0* holder, const void* key)
     return 0;
 }
 
-// Interns the key via Intern_dc95d0 and returns 1 if the interned value matches any entry key in the m_10 array, else 0.
+// Interns the key via hasMember and returns 1 if the interned value matches any entry key in the m_10 array, else 0.
 // @fnv 0x00dc95d0
-// src: XBOX_PDB 0x00dc95d0
+// src: XBOX_RETAIL_PDB 0x00dc95d0
 // pdb: hkDataObjectDict::hasMember | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: name
-int Ctx_dc95d0::hkDataObjectDict_hasMember(void const* name)
+int hkDataObjectDict_Ctx::hkDataObjectDict_hasMember(void const* name)
 {
-    void* value = Intern_dc95d0(m_0c->m_0c->m_08, name);
+    void* value = hasMember(m_0c->m_0c->m_08, name);
     int count = m_14;
     for (int i = 0; i < count; i++)
     {
@@ -9367,16 +9443,16 @@ int Ctx_dc95d0::hkDataObjectDict_hasMember(void const* name)
     }
     return 0;
 }
-}  // namespace fnv_00dc95d0
+}  // namespace fnv_hasMember
 
-namespace fnv_00dc9640 {
-struct FUN_00d47a80_class
+namespace fnv_accessByName {
+struct isValid_Class
 {
     void* GetValue(void* key, int def);
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val);
 };
 
-extern "C" char* __cdecl hkString_strDup_00cb1410(const char* s);
+extern "C" char* __cdecl strDup(const char* s);
 
 struct hkWorldDC96
 {
@@ -9399,7 +9475,7 @@ struct hkWorldDC96
     int unk40;
     int unk44;
     int unk48;
-    FUN_00d47a80_class m_pStringFunctions;
+    isValid_Class m_pStringFunctions;
 };
 
 struct hkHolderDC96
@@ -9432,7 +9508,7 @@ inline char* internDC96(hkWorldDC96* world, const char* name)
         char* s = static_cast<char*>(world->m_pStringFunctions.GetValue(const_cast<char*>(name), 0));
         if (!s)
         {
-            s = hkString_strDup_00cb1410(name);
+            s = strDup(name);
             world->m_pStringFunctions.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(s, reinterpret_cast<int>(s));
         }
         return s;
@@ -9453,7 +9529,7 @@ class hkNameDC96
 
 // Interns the given name string in the owning world and returns a hkNameRefDC96 pointing to this hkNameDC96.
 // @fnv 0x00dc9640
-// src: XBOX_PDB 0x00dc9640
+// src: XBOX_RETAIL_PDB 0x00dc9640
 // pdb: hkDataObjectDict::accessByName | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: name
 // pdb locals: internedName
@@ -9465,9 +9541,9 @@ hkNameRefDC96 hkNameDC96::hkDataObjectDict_accessByName(const char* name)
     r.m_pOwnerObject = this;
     return r;
 }
-}  // namespace fnv_00dc9640
+}  // namespace fnv_accessByName
 
-namespace fnv_00dc9d10 {
+namespace fnv_setSize_00dc9d10 {
 extern "C" void* __cdecl fnv_zlib_memset(void* pvDest, int iValue, unsigned int iCount);
 extern "C" void _ReadWriteBarrier(void);
 
@@ -9512,49 +9588,49 @@ class hkStreamBufferDC9D
 
 // Sets the buffer size to iSize, zero-filling any newly added bytes.
 // @fnv 0x00dc9d10
-// src: XBOX_PDB 0x00dc9d10
+// src: XBOX_RETAIL_PDB 0x00dc9d10
 // pdb: BasicArrayImplementation<unsigned char,1>::setSize | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: n
 void hkStreamBufferDC9D::BasicArrayImplementation_unsigned_char_1_setSize(int n)
 {
     SetByteBufferSize(m_buffer, n, 0);
 }
-}  // namespace fnv_00dc9d10
+}  // namespace fnv_setSize_00dc9d10
 
-namespace fnv_00dcb890 {
-extern int DAT_010d73fc;
-extern int DAT_010d62f4;
+namespace fnv_StructArrayImplementation {
+extern int StructArrayImplementation_vtable;
+extern int hkDataRefCounted_vtable;
 void* hkMemoryRouter_getInstance();
-struct FUN_00dcb890_Owner
+struct StructArrayImplementation_Owner
 {
     int unk00;
     int unk04;
     int unk08;
 };
-struct FUN_00dcb890_Node
+struct StructArrayImplementation_Node
 {
     void* key;
     int next;
 };
-struct FUN_00dcb890_Table
+struct hkDataWorldDict_ObjectTracker_Table
 {
-    FUN_00dcb890_Node* m_kNodeCollection;
+    StructArrayImplementation_Node* m_kNodeCollection;
     int LookupWithDefault(int key);
     void hkSerializeMultiMap_hkDataClassDict_hkDataArrayImpl_removeByIndex(int key, int idx);
 };
-struct FUN_00dcb890_Ref
+struct StructArrayImplementation_Ref
 {
     virtual void Destroy(int flags);
-    virtual FUN_00dcb890_Owner* Lookup();
+    virtual StructArrayImplementation_Owner* Lookup();
     int unk04;
     int refCount;
 };
-struct FUN_00dcb890_Pair
+struct StructArrayImplementation_Pair
 {
     int key;
-    FUN_00dcb890_Ref* ref;
+    StructArrayImplementation_Ref* ref;
 };
-struct FUN_00dcb890_Alloc
+struct StructArrayImplementation_Alloc
 {
     virtual void s0();
     virtual void s1();
@@ -9562,45 +9638,45 @@ struct FUN_00dcb890_Alloc
     virtual void s3();
     virtual void Free(void* p, int size);
 };
-struct FUN_00dcb890_Holder
+struct StructArrayImplementation_Holder
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    FUN_00dcb890_Alloc* m10;
+    StructArrayImplementation_Alloc* m10;
 };
-struct FUN_00dcb890_cls
+struct StructArrayImplementation_Class_00dcb890
 {
     void* unk00;
     int unk04;
     int unk08;
-    FUN_00dcb890_Pair* unk0c;
+    StructArrayImplementation_Pair* unk0c;
     int unk10;
     int unk14;
-    FUN_00dcb890_Ref* unk18;
-    void ProcessEntries_00dcb890();
+    StructArrayImplementation_Ref* unk18;
+    void StructArrayImplementation_Destruct();
 };
 // Releases the pair array, decrements refcounts on contained refs and unk18, and unlinks this object from the owning table.
 // @fnv 0x00dcb890
-// src: GUESS 0x00dcb890 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00dcb890
 // pdb: StructArrayImplementation::~StructArrayImplementation | hkDataObjectDict.obj | retail, object-file gap fill, high
-void FUN_00dcb890_cls::ProcessEntries_00dcb890()
+void StructArrayImplementation_Class_00dcb890::StructArrayImplementation_Destruct()
 {
-    unk00 = &DAT_010d73fc;
+    unk00 = &StructArrayImplementation_vtable;
     for (int i = 0; i < unk10; ++i)
     {
-        FUN_00dcb890_Ref* r = unk0c[i].ref;
+        StructArrayImplementation_Ref* r = unk0c[i].ref;
         if (--r->refCount == 0)
             r->Destroy(1);
     }
     int base = unk18->Lookup()->unk08;
-    int key = ((int(__thiscall*)(FUN_00dcb890_cls*))((void**)unk00)[6])(this);
-    FUN_00dcb890_Table* tbl = reinterpret_cast<FUN_00dcb890_Table*>(base + 0x6c);
+    int key = ((int(__thiscall*)(StructArrayImplementation_Class_00dcb890*))((void**)unk00)[6])(this);
+    hkDataWorldDict_ObjectTracker_Table* tbl = reinterpret_cast<hkDataWorldDict_ObjectTracker_Table*>(base + 0x6c);
     int idx = tbl->LookupWithDefault(key);
     if (idx != -1)
     {
-        FUN_00dcb890_Node* nodes = tbl->m_kNodeCollection;
+        StructArrayImplementation_Node* nodes = tbl->m_kNodeCollection;
         do
         {
             if ((void*)this == nodes[idx].key)
@@ -9611,15 +9687,15 @@ void FUN_00dcb890_cls::ProcessEntries_00dcb890()
             idx = nodes[idx].next;
         } while (idx != -1);
     }
-    FUN_00dcb890_Ref* ref = unk18;
+    StructArrayImplementation_Ref* ref = unk18;
     if (ref)
     {
         if (--ref->refCount == 0)
             ref->Destroy(1);
     }
     unk18 = 0;
-    FUN_00dcb890_Holder* pHolder = (FUN_00dcb890_Holder*)hkMemoryRouter_getInstance();
-    FUN_00dcb890_Alloc* a = pHolder->m10;
+    StructArrayImplementation_Holder* pHolder = (StructArrayImplementation_Holder*)hkMemoryRouter_getInstance();
+    StructArrayImplementation_Alloc* a = pHolder->m10;
     int cap = unk14;
     unk10 = 0;
     if (!(cap & 0x80000000))
@@ -9627,9 +9703,9 @@ void FUN_00dcb890_cls::ProcessEntries_00dcb890()
     unk0c = 0;
     int& flag = unk14;
     flag = (int)0x80000000;
-    unk00 = &DAT_010d62f4;
+    unk00 = &hkDataRefCounted_vtable;
 }
-}  // namespace fnv_00dcb890
+}  // namespace fnv_StructArrayImplementation
 
 struct MemberReset
 {
@@ -9651,7 +9727,7 @@ struct ReferencedObject
     short externalReferences;
     int references;
     void selfDestruct();
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
     void release()
     {
         if (--references == 0)
@@ -9759,10 +9835,10 @@ struct StringStream
     void* buffer;
     int position;
     int capacity;
-    void FUN_00cb1600(void* buf, int bufSize);
-    StringStream& ProcessAndReturnValue_00cc01c0(const char* text);
+    void hkErrStream_View(void* buf, int bufSize);
+    StringStream& Append(const char* text);
     StringStream& WriteInt(int i);
-    void FUN_00cc00e0();
+    void hkOstream_View();
 };
 struct ErrorReporter
 {
@@ -9771,7 +9847,7 @@ struct ErrorReporter
     virtual void slot08();
     virtual void report(int severity, int id, const char* text, const char* file, int line);
 };
-extern ErrorReporter* DAT_01268360;
+extern ErrorReporter* s_instance_01268360;
 void hkString_strFree(ReferencedObject* s);
 struct WorldData
 {
@@ -9789,7 +9865,7 @@ struct WorldData
 };
 // Processes pending objects and clears the value, reference, string, chain, member, and object containers.
 // @fnv 0x00dc7750
-// src: GUESS 0x00dc7750 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00dc7750
 // pdb: hkDataWorldDict::ObjectTracker::~ObjectTracker | hkDataObjectDict.obj | retail, object-file gap fill, high
 // pdb locals: objs, classes, c, obj, assertBuf, ostr
 void WorldData::ClearWorldContainers()
@@ -9826,16 +9902,16 @@ void WorldData::ClearWorldContainers()
             {
                 int errorText[128];
                 StringStream stream;
-                stream.FUN_00cb1600(errorText, 512);
-                stream.ProcessAndReturnValue_00cc01c0("The object of class ")
-                    .ProcessAndReturnValue_00cc01c0(pendingObjects.data[i]->type()->name())
-                    .ProcessAndReturnValue_00cc01c0(
+                stream.hkErrStream_View(errorText, 512);
+                stream.Append("The object of class ")
+                    .Append(pendingObjects.data[i]->type()->name())
+                    .Append(
                         " is about to be removed and all references to it will be invalid.\nHowever, the object is referenced (")
                     .WriteInt(pendingObjects.data[i]->externalReferences)
-                    .ProcessAndReturnValue_00cc01c0(") from outside the world and it will lead to unexpected behavior or crash.");
-                DAT_01268360->report(1, 0x760d3795, (const char*)errorText, ".\\Data\\Dict\\hkDataObjectDict.cpp",
+                    .Append(") from outside the world and it will lead to unexpected behavior or crash.");
+                s_instance_01268360->report(1, 0x760d3795, (const char*)errorText, ".\\Data\\Dict\\hkDataObjectDict.cpp",
                                      1780);
-                stream.FUN_00cc00e0();
+                stream.hkOstream_View();
             }
             pendingObjects.data[i]->selfDestruct();
         }
@@ -9847,7 +9923,7 @@ void WorldData::ClearWorldContainers()
         references.SetBoolFromThreshold(&valid, iterator);
         while (valid)
         {
-            references.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(iterator)->FUN_00c905b0();
+            references.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(iterator)->hkReferencedObject_removeReference();
             iterator = references.FindNextUsedSlot(iterator);
             references.SetBoolFromThreshold(&valid, iterator);
         }
@@ -9968,7 +10044,7 @@ struct VarSet
 };
 // Looks up a VarRecord by key, adds a new VarEntry to m_kEntries if missing, and returns a VarResult with the record and entry index.
 // @fnv 0x00dcba40
-// src: XBOX_PDB 0x00dcba40
+// src: XBOX_RETAIL_PDB 0x00dcba40
 // pdb: hkDataObjectDict::_readAccess | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: name, type
 // pdb locals: assertBuf, ostr
@@ -10019,15 +10095,15 @@ VarResult VarSet::hkDataObjectDict__readAccess(int name, int type)
     return VarResult(0, -1);
 }
 
-struct S00dcbd40_Destination;
+struct hkDataObjectDict_Destination;
 
-struct S00dcbd40_Id
+struct hkDataObjectDict_Id
 {
-    S00dcbd40_Destination* dictionary;
+    hkDataObjectDict_Destination* dictionary;
     int id;
 };
 
-struct S00dcbd40_Info
+struct hkDataObjectDict_Info
 {
 
     int unk00;
@@ -10041,7 +10117,7 @@ struct S00dcbd40_Info
     int flags;
 };
 
-struct S00dcbd40_Shared
+struct hkDataObjectDict_Shared
 {
 
     int unk00;
@@ -10051,71 +10127,71 @@ struct S00dcbd40_Shared
     int references;
 };
 
-struct S00dcbd40_Pair
+struct hkDataObjectDict_Pair
 {
 
-    S00dcbd40_Shared* object;
+    hkDataObjectDict_Shared* object;
 
     int value;
 };
 
-struct S00dcbd40_Entry
+struct assign_Entry
 {
 
     int key;
 
     int unk04;
 
-    S00dcbd40_Pair data;
+    hkDataObjectDict_Pair data;
 
-    S00dcbd40_Entry() : key(0)
+    assign_Entry() : key(0)
     {}
 };
 
-struct S00dcbd40_Result
+struct hkDataObjectDict_Result
 {
 
-    S00dcbd40_Info* info;
+    hkDataObjectDict_Info* info;
 
     int index;
 
-    S00dcbd40_Result()
+    hkDataObjectDict_Result()
     {}
 
-    S00dcbd40_Result(S00dcbd40_Info* p, int i) : info(p), index(i)
+    hkDataObjectDict_Result(hkDataObjectDict_Info* p, int i) : info(p), index(i)
     {}
 };
 
-struct S00dcbd40_Handle
+struct hkDataObjectDict_Handle
 {
 
     int v;
 
-    S00dcbd40_Handle(int x) : v(x)
+    hkDataObjectDict_Handle(int x) : v(x)
     {}
 };
 
-struct S00dcbd40_Array
+struct hkDataObjectDict_Array
 {
 
-    S00dcbd40_Entry* data;
+    assign_Entry* data;
 
     int size;
 
     int capacityAndFlags;
 
-    S00dcbd40_Entry& operator[](int i)
+    assign_Entry& operator[](int i)
     {
         return data[i];
     }
 };
 
 
-void __cdecl ResizeAudioStream(hkAllocatorDC76*, S00dcbd40_Array*, int) throw();
+void __cdecl ResizeAudioStream(hkAllocatorDC76*, hkDataObjectDict_Array*, int) throw();
 
-void __cdecl ReleaseDataValues(int, S00dcbd40_Pair*, int) throw();
+void __cdecl ReleaseDataValues(int, hkDataObjectDict_Pair*, int) throw();
 
-struct S00dcbd40_Destination
+struct hkDataObjectDict_Destination
 {
 
     int unk00;
@@ -10126,41 +10202,41 @@ struct S00dcbd40_Destination
 
     hkDataClassDict* pClassInfo;
 
-    S00dcbd40_Array entries;
+    hkDataObjectDict_Array entries;
 
-    S00dcbd40_Result __thiscall hkDataObjectDict__writeAccess(S00dcbd40_Handle name, int type) throw();
+    hkDataObjectDict_Result __thiscall hkDataObjectDict__writeAccess(hkDataObjectDict_Handle name, int type) throw();
 
-    S00dcbd40_Result __thiscall hkDataObjectDict__readAccess(S00dcbd40_Handle name, int type) throw();
+    hkDataObjectDict_Result __thiscall hkDataObjectDict__readAccess(hkDataObjectDict_Handle name, int type) throw();
 
-    void __thiscall hkDataObjectDict_assign_00dcbd40(int nameIn, S00dcbd40_Id* value) throw();
+    void __thiscall hkDataObjectDict_assign(int nameIn, hkDataObjectDict_Id* value) throw();
 };
 
 // Copies source entry data into a destination entry and increments its object reference count when flags & 0x18 is nonzero.
 // @fnv 0x00dcbd40
-// src: XBOX_PDB 0x00dcbd40
+// src: XBOX_RETAIL_PDB 0x00dcbd40
 // pdb: hkDataObjectDict::assign | hkDataObjectDict.obj | retail, vtable slot, high
 // pdb params: nameIn, value
 // pdb locals: mem
-void S00dcbd40_Destination::hkDataObjectDict_assign_00dcbd40(int nameIn, S00dcbd40_Id* value)
+void hkDataObjectDict_Destination::hkDataObjectDict_assign(int nameIn, hkDataObjectDict_Id* value)
 
 {
 
-    S00dcbd40_Destination* src = value->dictionary;
+    hkDataObjectDict_Destination* src = value->dictionary;
 
     int iSourceIndex;
 
-    S00dcbd40_Info* info;
+    hkDataObjectDict_Info* info;
 
     {
 
-        S00dcbd40_Result r = src->hkDataObjectDict__readAccess(value->id, 0);
+        hkDataObjectDict_Result r = src->hkDataObjectDict__readAccess(value->id, 0);
 
         iSourceIndex = r.index;
 
         info = r.info;
     }
 
-    S00dcbd40_Pair p = src->entries[iSourceIndex].data;
+    hkDataObjectDict_Pair p = src->entries[iSourceIndex].data;
 
     if ((info->flags & 0x18) != 0 && p.object != 0)
     {
@@ -10170,41 +10246,41 @@ void S00dcbd40_Destination::hkDataObjectDict_assign_00dcbd40(int nameIn, S00dcbd
 
     {
 
-        S00dcbd40_Result result = hkDataObjectDict__writeAccess(nameIn, info->flags);
+        hkDataObjectDict_Result result = hkDataObjectDict__writeAccess(nameIn, info->flags);
 
         int dst = result.index;
 
-        S00dcbd40_Entry* pSourceEntries = src->entries.data;
+        assign_Entry* pSourceEntries = src->entries.data;
 
         entries[dst].data = pSourceEntries[iSourceIndex].data;
     }
 }
 
 // src: XBOX_PDB 0x00dc9710
-S00dcbd40_Result S00dcbd40_Destination::hkDataObjectDict__writeAccess(S00dcbd40_Handle name, int type)
+hkDataObjectDict_Result hkDataObjectDict_Destination::hkDataObjectDict__writeAccess(hkDataObjectDict_Handle name, int type)
 {
-    S00dcbd40_Info* info = reinterpret_cast<S00dcbd40_Info*>(pClassInfo->FindEntry(reinterpret_cast<const char*>(name.v)));
+    hkDataObjectDict_Info* info = reinterpret_cast<hkDataObjectDict_Info*>(pClassInfo->FindEntry(reinterpret_cast<const char*>(name.v)));
     if (!info)
-        return S00dcbd40_Result(0, -1);
+        return hkDataObjectDict_Result(0, -1);
     int index = 0;
     for (; index < entries.size; ++index)
     {
         if (entries.data[index].key == name.v)
         {
             ReleaseDataValues(info->flags, &entries.data[index].data, 1);
-            return S00dcbd40_Result(info, index);
+            return hkDataObjectDict_Result(info, index);
         }
     }
     int oldSize = entries.size;
     hkMemoryRouterDC76* router = hkMemoryRouter_getInstance();
     if (entries.size == (entries.capacityAndFlags & 0x3fffffff))
-        ResizeAudioStream(router->m_pkHeap, &entries, sizeof(S00dcbd40_Entry));
-    S00dcbd40_Entry* entry = new (entries.data + entries.size) S00dcbd40_Entry;
+        ResizeAudioStream(router->m_pkHeap, &entries, sizeof(assign_Entry));
+    assign_Entry* entry = new (entries.data + entries.size) assign_Entry;
     ++entries.size;
     entry->key = name.v;
     entry->data.object = 0;
     entry->data.value = 0;
-    return S00dcbd40_Result(info, oldSize);
+    return hkDataObjectDict_Result(info, oldSize);
 }
 
 
@@ -10245,7 +10321,7 @@ struct DictWriteAccessDC97
 };
 // If the finder returns a node, searches entries, copies its type into a match or appends one; otherwise returns index -1.
 // @fnv 0x00dc9710
-// src: XBOX_PDB 0x00dc9710
+// src: XBOX_RETAIL_PDB 0x00dc9710
 // pdb: hkDataObjectDict::_writeAccess | hkDataObjectDict.obj | retail, upstream name already matches, high
 // pdb params: name, type
 // pdb locals: assertBuf, ostr

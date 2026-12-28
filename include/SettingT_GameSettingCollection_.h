@@ -20,7 +20,7 @@ public:
     SETTING_VALUE* Int();
     const char* String();
 
-    bool* FUN_00408d60();
+    bool* Bool_00408d60();
     int* Setting_Int();
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };

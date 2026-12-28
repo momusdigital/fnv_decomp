@@ -5,4 +5,4 @@ struct NiMemoryManagerState
 {
     NiAllocator* allocator;
 };
-extern NiMemoryManagerState* DAT_011f6080;
+extern NiMemoryManagerState* g_pkAA1110MemManager;

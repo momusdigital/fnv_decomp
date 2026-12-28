@@ -340,7 +340,7 @@ class BaseProcess
     virtual DIALOGUE_EMOTION GetCurrentDialogueEmotion() const;                                     // PC vtable +0x2E8
     virtual void SetDialogueEmotion(DIALOGUE_EMOTION aeEmotion);                                    // PC vtable +0x2EC
     virtual void RunDetection();                                                                    // PC vtable +0x2F0
-    virtual double GetDetectionStrength();                                                          // PC vtable +0x2F4
+    virtual float GetDetectionStrength();                                                          // PC vtable +0x2F4
     virtual void ResetDetectionState();                                                             // PC vtable +0x2F8
     virtual void UpdateActorLighting(float afVal);                                                  // PC vtable +0x2FC
     virtual float UpdateProcessTiming() const;                                                      // PC vtable +0x300

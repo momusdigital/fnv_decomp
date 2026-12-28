@@ -74,7 +74,7 @@ class NiMatrix3_Xbox360
 {
   public:
     NiPoint4 m_afEntries[3];  // +0x0, 48 bytes
-    void FUN_004b4660(int, float, float, float);
+    void SetCol(int, float, float, float);
     // GetRow
     // SetRow
     // GetCol

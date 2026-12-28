@@ -7,11 +7,11 @@
 #include "../../include/BSSoundHandle.h"
 #include "../../include/Setting.h"
 
-extern BSAudio* DAT_011f6d98;
+extern BSAudio* audioInstance_011f6d98;
 
 __forceinline BSAudio* BSAudio::GetRandomGenerator()
 {
-    return DAT_011f6d98;
+    return audioInstance_011f6d98;
 }
 
 __forceinline bool BSAudio::IsAudioEnabled() const
@@ -20,6 +20,7 @@ __forceinline bool BSAudio::IsAudioEnabled() const
 }
 
 // @fnv 0x00ad8e60
+// src: XBOX_RETAIL_PDB 0x00ad8e60
 // pdb: BSSoundHandle::SetCompletionCallback | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: apfnCallback, apContext
 void BSSoundHandle::SetCompletionCallback(CompletionCallback apfnCallback, void* context)
@@ -36,6 +37,7 @@ void BSSoundHandle::SetCompletionCallback(CompletionCallback apfnCallback, void*
 
 // Returns false when the sound handle is invalid, otherwise checks the cached state or queries BSAudioManager::IsPlaying for the handle.
 // @fnv 0x00ad8930
+// src: XBOX_RETAIL_PDB 0x00ad8930
 // pdb: BSSoundHandle::IsPlaying | BSSoundHandle.obj | retail, upstream name already matches, high
 bool BSSoundHandle::IsPlaying()
 {
@@ -55,6 +57,7 @@ bool BSSoundHandle::IsPlaying()
 
 // If the stored sound handle is valid, sets the state to playing and forwards the handle, delay and start time to BSAudioManager.
 // @fnv 0x00ad8870
+// src: XBOX_RETAIL_PDB 0x00ad8870
 // pdb: BSSoundHandle::PlayAfter | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: aiDelay, aiPlayFlags
 bool BSSoundHandle::PlayAfter(unsigned int aiDelay, int aiPlayFlags)
@@ -69,6 +72,7 @@ bool BSSoundHandle::PlayAfter(unsigned int aiDelay, int aiPlayFlags)
 
 // If a sound handle is set, passes it with fadeTime and 0x26 to BSAudioManager, clears the handle, and returns true; otherwise returns false.
 // @fnv 0x00ad8da0
+// src: XBOX_RETAIL_PDB 0x00ad8da0
 // pdb: BSSoundHandle::FadeOutAndRelease | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: aiMilliseconds
 bool BSSoundHandle::FadeOutAndRelease(unsigned int aiMilliseconds)
@@ -83,6 +87,7 @@ bool BSSoundHandle::FadeOutAndRelease(unsigned int aiMilliseconds)
 }
 
 // @fnv 0x00719060
+// src: XBOX_RETAIL_PDB 0x00719060
 // pdb: SystemColorManager::GetColor | InterfaceManager.obj | retail, call graph, high
 // pdb params: aiID, aOutColor
 // pdb locals: pcolor
@@ -101,6 +106,7 @@ bool SystemColorManager::GetColor(int aiID, NiColor& aOutColor)
 }
 
 // @fnv 0x00ad8a90
+// src: XBOX_RETAIL_PDB 0x00ad8a90
 // pdb: BSSoundHandle::SetModFrequency | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: afNewFrequency
 bool BSSoundHandle::SetModFrequency(float afNewFrequency)
@@ -113,6 +119,7 @@ bool BSSoundHandle::SetModFrequency(float afNewFrequency)
 }
 
 // @fnv 0x00ad8ce0
+// src: XBOX_RETAIL_PDB 0x00ad8ce0
 // pdb: BSSoundHandle::IsValid | BSSoundHandle.obj | retail, upstream name already matches, high
 bool BSSoundHandle::IsValid()
 {
@@ -138,7 +145,7 @@ void __cdecl HUDMainMenu_RefreshInfoForRef()
 void __cdecl abs_0072fa80(int);
 
 // @fnv 0x0072fa60
-// src: XBOX_PDB 0x0072fa60
+// src: XBOX_DEBUG_PDB 0x0072fa60
 // pdb: BSAbs | BarterMenu.obj | debug, upstream name already matches, high
 // pdb params: alValue
 void __cdecl BSAbs(int alValue)
@@ -147,6 +154,7 @@ void __cdecl BSAbs(int alValue)
 }
 
 // @fnv 0x00ad8830
+// src: XBOX_RETAIL_PDB 0x00ad8830
 // pdb: BSSoundHandle::Play | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: abLoopPlayback
 bool BSSoundHandle::Play(bool abLoopPlayback)
@@ -158,6 +166,7 @@ bool BSSoundHandle::Play(bool abLoopPlayback)
 }
 
 // @fnv 0x00ad89b0
+// src: XBOX_RETAIL_PDB 0x00ad89b0
 // pdb: BSSoundHandle::SetStaticAttenuation | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: aiStaticAttenutation
 bool BSSoundHandle::SetStaticAttenuation(unsigned short aiStaticAttenutation)
@@ -168,6 +177,7 @@ bool BSSoundHandle::SetStaticAttenuation(unsigned short aiStaticAttenutation)
 }
 
 // @fnv 0x00ad89e0
+// src: XBOX_RETAIL_PDB 0x00ad89e0
 // pdb: BSSoundHandle::SetVolume | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: aiNewVolume
 bool BSSoundHandle::SetVolume(float aiNewVolume)
@@ -177,8 +187,9 @@ bool BSSoundHandle::SetVolume(float aiNewVolume)
     return BSAudioManager::GetRandomGenerator().BSAudioManager_SetVolume(static_cast<int>(iSoundID), aiNewVolume);
 }
 
-// If id is valid, forwards id and v to BSAudioManager's FUN_00adb8e0 and returns its result; otherwise returns false.
+// If id is valid, forwards id and v to BSAudioManager's SetFrequencyVariance and returns its result; otherwise returns false.
 // @fnv 0x00ad8ad0
+// src: XBOX_RETAIL_PDB 0x00ad8ad0
 // pdb: BSSoundHandle::SetFrequencyVariance | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: aiFreqVariance
 bool BSSoundHandle::SetFrequencyVariance(unsigned char aiFreqVariance)
@@ -191,6 +202,7 @@ bool BSSoundHandle::SetFrequencyVariance(unsigned char aiFreqVariance)
 }
 
 // @fnv 0x00ad8b60
+// src: XBOX_RETAIL_PDB 0x00ad8b60
 // pdb: BSSoundHandle::SetPosition | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: aPosition
 bool BSSoundHandle::SetPosition(float afX, float afY, float afZ)
@@ -201,6 +213,7 @@ bool BSSoundHandle::SetPosition(float afX, float afY, float afZ)
 }
 
 // @fnv 0x00ad8be0
+// src: XBOX_RETAIL_PDB 0x00ad8be0
 // pdb: BSSoundHandle::SetMinMax | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: afMin, afMax
 void BSSoundHandle::SetMinMax(float afMin, float afMax)
@@ -212,6 +225,7 @@ void BSSoundHandle::SetMinMax(float afMin, float afMax)
 }
 
 // @fnv 0x00ad8c20
+// src: XBOX_RETAIL_PDB 0x00ad8c20
 // pdb: BSSoundHandle::SetAttenuationCurve | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: aiPt1, aiPt2, aiPt3, aiPt4, aiPt5
 void BSSoundHandle::SetAttenuationCurve(unsigned short aiPt1, unsigned short aiPt2, unsigned short aiPt3,
@@ -223,6 +237,7 @@ void BSSoundHandle::SetAttenuationCurve(unsigned short aiPt1, unsigned short aiP
 }
 
 // @fnv 0x00ad8c70
+// src: XBOX_RETAIL_PDB 0x00ad8c70
 // pdb: BSSoundHandle::SetReverbAttenuation | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: aiReverbAtt
 void BSSoundHandle::SetReverbAttenuation(unsigned short aiReverbAtt)
@@ -232,21 +247,23 @@ void BSSoundHandle::SetReverbAttenuation(unsigned short aiReverbAtt)
     BSAudioManager::GetRandomGenerator().BSAudioManager_SetReverbAttenuation(iSoundID, aiReverbAtt);
 }
 
-extern void(__cdecl* DAT_011f6e08)(NiAVObject*);
-// If the stored id is valid and apObj is non-null, calls DAT_011f6e08 on apObj and then FUN_00adc1e0 with the stored id and apObj.
+extern void(__cdecl* g_pfnObjectFollowCallback)(NiAVObject*);
+// If the stored id is valid and apObj is non-null, calls g_pfnObjectFollowCallback on apObj and then SetObjectToFollow with the stored id and apObj.
 // @fnv 0x00ad8f20
+// src: XBOX_RETAIL_PDB 0x00ad8f20
 // pdb: BSSoundHandle::SetObjectToFollow | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: apObj
 void BSSoundHandle::SetObjectToFollow(NiAVObject* apObj)
 {
     if (iSoundID == 0xFFFFFFFF || !apObj)
         return;
-    if (DAT_011f6e08)
-        DAT_011f6e08(apObj);
+    if (g_pfnObjectFollowCallback)
+        g_pfnObjectFollowCallback(apObj);
     BSAudioManager::GetRandomGenerator().BSAudioManager_SetObjectToFollow(iSoundID, apObj);
 }
 
 // @fnv 0x00ad8f70
+// src: XBOX_DEBUG_PDB 0x00ad8f70
 // pdb: BSSoundHandle::Seek | BSSoundHandle.obj | debug, upstream name already matches, high
 // pdb params: aiMilliseconds
 void BSSoundHandle::Seek(unsigned int aiMilliseconds)
@@ -256,9 +273,9 @@ void BSSoundHandle::Seek(unsigned int aiMilliseconds)
     BSAudioManager::GetRandomGenerator().BSAudioManager_SetPriority(iSoundID, aiMilliseconds);
 }
 
-extern Setting originalRuntimeFloatSetting104;
+extern Setting fActorAlertSoundTimer;
 
-struct FUN_008bc240_h
+struct Actor_h
 {
     char pad[0x150];
     unsigned int f150;
@@ -266,26 +283,26 @@ struct FUN_008bc240_h
     void Actor_SetActionSoundValue(unsigned int aiValue);
 };
 
-// Stores v into f150 and copies the float from originalRuntimeFloatSetting104 into f154.
+// Stores v into f150 and copies the float from fActorAlertSoundTimer into f154.
 // @fnv 0x008bc240
-// src: COMMUNITY 0x008bc240
+// src: XBOX_DEBUG_PDB 0x008bc240
 // pdb: Actor::SetActionSoundValue | Actor.obj | debug, upstream name already matches, high
 // pdb params: aiValue
-void FUN_008bc240_h::Actor_SetActionSoundValue(unsigned int aiValue)
+void Actor_h::Actor_SetActionSoundValue(unsigned int aiValue)
 {
     f150 = aiValue;
-    f154 = *originalRuntimeFloatSetting104.Float();
+    f154 = *fActorAlertSoundTimer.Float();
 }
 
-struct Owner009b11c0
+struct Explosion_Owner
 {
     void Explosion_StopSounds();
 };
 
 // @fnv 0x009b11c0
-// src: XBOX_PDB 0x009b11c0
+// src: XBOX_RETAIL_PDB 0x009b11c0
 // pdb: Explosion::StopSounds | Explosion.obj | retail, upstream name already matches, high
-void Owner009b11c0::Explosion_StopSounds()
+void Explosion_Owner::Explosion_StopSounds()
 {
     if (((BSSoundHandle*)((char*)this + 0xac))->IsValid())
     {
@@ -306,6 +323,7 @@ void Owner009b11c0::Explosion_StopSounds()
 }
 
 // @fnv 0x00ad88b0
+// src: XBOX_RETAIL_PDB 0x00ad88b0
 // pdb: BSSoundHandle::Pause | BSSoundHandle.obj | retail, upstream name already matches, high
 bool BSSoundHandle::Pause()
 {
@@ -316,6 +334,7 @@ bool BSSoundHandle::Pause()
 }
 
 // @fnv 0x00ad88f0
+// src: XBOX_RETAIL_PDB 0x00ad88f0
 // pdb: BSSoundHandle::Stop | BSSoundHandle.obj | retail, upstream name already matches, high
 bool BSSoundHandle::Stop()
 {
@@ -326,6 +345,7 @@ bool BSSoundHandle::Stop()
 }
 
 // @fnv 0x00ad8980
+// src: XBOX_DEBUG_PDB 0x00ad8980
 // pdb: BSSoundHandle::GetSoundType | BSSoundHandle.obj | debug, upstream name already matches, high
 int BSSoundHandle::GetSoundType()
 {
@@ -335,6 +355,7 @@ int BSSoundHandle::GetSoundType()
 }
 
 // @fnv 0x00ad8a20
+// src: XBOX_RETAIL_PDB 0x00ad8a20
 // pdb: BSSoundHandle::GetVolume | BSSoundHandle.obj | retail, upstream name already matches, high
 float BSSoundHandle::GetVolume()
 {
@@ -343,8 +364,9 @@ float BSSoundHandle::GetVolume()
     return BSAudioManager::GetRandomGenerator().BSAudioManager_GetVolume(iSoundID);
 }
 
-// If the stored id is not -1, forwards the id and arg to BSAudioManager's FUN_00adb7c0 and returns its result; otherwise returns false.
+// If the stored id is not -1, forwards the id and arg to BSAudioManager's SetFrequency and returns its result; otherwise returns false.
 // @fnv 0x00ad8a50
+// src: XBOX_DEBUG_PDB 0x00ad8a50
 // pdb: BSSoundHandle::SetFrequency | BSSoundHandle.obj | debug, upstream name already matches, high
 // pdb params: afNewFrequency
 bool BSSoundHandle::SetFrequency(float afNewFrequency)
@@ -354,8 +376,9 @@ bool BSSoundHandle::SetFrequency(float afNewFrequency)
     return BSAudioManager::GetRandomGenerator().BSAudioManager_SetFrequency(iSoundID, afNewFrequency);
 }
 
-// Returns false if id is -1, otherwise forwards id and arg to FUN_00adb960 on the BSAudioManager singleton.
+// Returns false if id is -1, otherwise forwards id and arg to BSAudioManager_SetBalance on the BSAudioManager singleton.
 // @fnv 0x00ad8b00
+// src: XBOX_DEBUG_PDB 0x00ad8b00
 // pdb: BSSoundHandle::SetBalance | BSSoundHandle.obj | debug, upstream name already matches, high
 // pdb params: aiNewBalance
 bool BSSoundHandle::SetBalance(int aiNewBalance)
@@ -367,6 +390,7 @@ bool BSSoundHandle::SetBalance(int aiNewBalance)
 
 // Queries the duration through the audio manager when this handle is valid.
 // @fnv 0x00ad8b30
+// src: XBOX_RETAIL_PDB 0x00ad8b30
 // pdb: BSSoundHandle::GetDuration | BSSoundHandle.obj | retail, upstream name already matches, high
 int BSSoundHandle::GetDuration()
 {
@@ -375,8 +399,9 @@ int BSSoundHandle::GetDuration()
     return BSAudioManager::GetRandomGenerator().BSAudioManager_GetDuration(iSoundID);
 }
 
-// Returns false if id is -1, otherwise forwards id and the three floats to the audio manager's FUN_00adb9f0 and returns its result.
+// Returns false if id is -1, otherwise forwards id and the three floats to the audio manager's SetBeamEnd and returns its result.
 // @fnv 0x00ad8ba0
+// src: XBOX_RETAIL_PDB 0x00ad8ba0
 // pdb: BSSoundHandle::SetBeamEnd | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: afX, afY, afZ
 bool BSSoundHandle::SetBeamEnd(float afX, float afY, float afZ)
@@ -386,8 +411,9 @@ bool BSSoundHandle::SetBeamEnd(float afX, float afY, float afZ)
     return BSAudioManager::GetRandomGenerator().BSAudioManager_SetBeamEnd(iSoundID, afX, afY, afZ);
 }
 
-// If id is not -1, forwards id and the three floats to the audio manager's FUN_00adbf40 and returns its result; otherwise returns false.
+// If id is not -1, forwards id and the three floats to the audio manager's BSAudioManager_SetOrientation and returns its result; otherwise returns false.
 // @fnv 0x00ad8ca0
+// src: XBOX_DEBUG_PDB 0x00ad8ca0
 // pdb: BSSoundHandle::SetOrientation | BSSoundHandle.obj | debug, upstream name already matches, high
 // pdb params: afX, afY, afZ
 bool BSSoundHandle::SetOrientation(float afX, float afY, float afZ)
@@ -398,6 +424,7 @@ bool BSSoundHandle::SetOrientation(float afX, float afY, float afZ)
 }
 
 // @fnv 0x00ad8de0
+// src: XBOX_DEBUG_PDB 0x00ad8de0
 // pdb: BSSoundHandle::FadeOut | BSSoundHandle.obj | debug, upstream name already matches, high
 // pdb params: aiMilliseconds
 bool BSSoundHandle::FadeOut(unsigned int aiMilliseconds)
@@ -409,8 +436,9 @@ bool BSSoundHandle::FadeOut(unsigned int aiMilliseconds)
     return true;
 }
 
-// If id is not -1, forwards id and the two byte arguments to FUN_00adc4e0 on the BSAudioManager singleton.
+// If id is not -1, forwards id and the two byte arguments to SetTimeConstraints on the BSAudioManager singleton.
 // @fnv 0x00ad8e20
+// src: XBOX_RETAIL_PDB 0x00ad8e20
 // pdb: BSSoundHandle::SetTimeConstraints | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: aiStart, aiStop
 void BSSoundHandle::SetTimeConstraints(unsigned char aiStart, unsigned char aiStop)
@@ -423,11 +451,12 @@ void BSSoundHandle::SetTimeConstraints(unsigned char aiStart, unsigned char aiSt
 typedef void(__cdecl* LocalCb)(void*, unsigned int);
 
 // @fnv 0x00ad8ec0
+// src: XBOX_DEBUG_PDB 0x00ad8ec0
 // pdb: BSSoundHandle::SetPlayCallback | BSSoundHandle.obj | debug, upstream name already matches, high
 // pdb params: apfnCallback, apContext
 void BSSoundHandle::SetPlayCallback(CompletionCallback apfnCallback, void* apContext)
 {
-    BSAudio* audio = DAT_011f6d98;
+    BSAudio* audio = audioInstance_011f6d98;
     bool flag = audio->bAudioEnabled;
     if (!flag && apfnCallback)
     {
@@ -439,8 +468,9 @@ void BSSoundHandle::SetPlayCallback(CompletionCallback apfnCallback, void* apCon
     }
 }
 
-// If id is not -1, forwards id and arg to FUN_00adc260 on the BSAudioManager instance.
+// If id is not -1, forwards id and arg to Seek on the BSAudioManager instance.
 // @fnv 0x00ad8fd0
+// src: XBOX_RETAIL_PDB 0x00ad8fd0
 // pdb: BSSoundHandle::SetSynchStartTime | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: aiStartTime
 void BSSoundHandle::SetSynchStartTime(unsigned int aiStartTime)
@@ -450,8 +480,9 @@ void BSSoundHandle::SetSynchStartTime(unsigned int aiStartTime)
     BSAudioManager::GetRandomGenerator().BSAudioManager_Seek(iSoundID, aiStartTime);
 }
 
-// If the stored id is not -1, forwards it and arg to BSAudioManager's FUN_00adc2e0.
+// If the stored id is not -1, forwards it and arg to BSAudioManager's SetAtListener.
 // @fnv 0x00ad8fa0
+// src: XBOX_RETAIL_PDB 0x00ad8fa0
 // pdb: BSSoundHandle::SetFollowsListener | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: abFollowsListener
 void BSSoundHandle::SetFollowsListener(bool abFollowsListener)
@@ -461,8 +492,9 @@ void BSSoundHandle::SetFollowsListener(bool abFollowsListener)
     BSAudioManager::GetRandomGenerator().BSAudioManager_SetAtListener(iSoundID, static_cast<unsigned char>(abFollowsListener));
 }
 
-// If the stored id is not -1, forwards it and arg to BSAudioManager::FUN_00adc360.
+// If the stored id is not -1, forwards it and arg to BSAudioManager::SetSynchStartTime.
 // @fnv 0x00ad9030
+// src: XBOX_RETAIL_PDB 0x00ad9030
 // pdb: BSSoundHandle::SetPriority | BSSoundHandle.obj | retail, upstream name already matches, high
 // pdb params: aiPriority
 void BSSoundHandle::SetPriority(unsigned int aiPriority)
@@ -474,6 +506,7 @@ void BSSoundHandle::SetPriority(unsigned int aiPriority)
 
 // BSSoundHandle::ClearSynchStartTime (community FalloutNV.pdb at this address).
 // @fnv 0x00ad9000
+// src: XBOX_DEBUG_PDB 0x00ad9000
 // pdb: BSSoundHandle::ClearSynchStartTime | BSSoundHandle.obj | debug, upstream name already matches, high
 void BSSoundHandle::ClearSynchStartTime()
 {

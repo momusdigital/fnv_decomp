@@ -2,7 +2,7 @@
 // src/havok/physics/dynamics/collide/hkpsimpleconstraintcontactmgr.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/collide/hkpsimpleconstraintcontactmgr.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00cfcf80 FUN_00cfcf80: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cfcf80 addContactPointImpl: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -53,6 +53,7 @@ char* __fastcall GetSimpleContactPoint(hkpSimpleConstraintContactMgr* mgr, void*
 }
 
 // @fnv 0x00cfcc70
+// src: XBOX_DEBUG_PDB 0x00cfcc70
 // pdb: hkpSimpleConstraintContactMgr::reserveContactPointsImpl | hkpSimpleConstraintContactMgr.obj | debug, vtable slot, medium
 // pdb params: numPoints
 // pdb locals: assertBuf, ostr
@@ -115,19 +116,19 @@ unsigned char* __fastcall GetSimpleContactProperties(hkpSimpleConstraintContactM
         + (*(reinterpret_cast<unsigned char*>(base + 0xa)) * signedValue);
 }
 
-struct FUN_00cfda50_class {
-    void FUN_00cfda50();
+struct DestroyDynamicsCpIdMgr_Class {
+    void hkpSimpleContactConstraintData_View();
 };
 
-extern int DAT_010cc984;
-extern int _DAT_0102e388;
+extern int hkpSimpleConstraintContactMgr_vtable;
+extern int hkBaseObject_vtable;
 
 void __cdecl hkpWorldOperationUtil_removeConstraintImmediately(void*, void*, int);
 
 // @fnv 0x00cfd720
 // pdb: hkpSimpleConstraintContactMgr::~hkpSimpleConstraintContactMgr | hkpSimpleConstraintContactMgr.obj | retail, object-file run extension, low
 __declspec(noinline) void __fastcall DestroySimpleContactManager(hkpSimpleConstraintContactMgr* mgr) {
-    *(void**)mgr = (void*)&DAT_010cc984;
+    *(void**)mgr = (void*)&hkpSimpleConstraintContactMgr_vtable;
     if (mgr->m_kSimpleContactConstraintData.m_atom->m_numContactPoints != 0) {
         hkpWorldOperationUtil_removeConstraintImmediately(mgr->m_pOwningWorld, &mgr->m_pHavokConstraint, 1);
     }
@@ -135,11 +136,11 @@ __declspec(noinline) void __fastcall DestroySimpleContactManager(hkpSimpleConstr
     mgr->m_pHavokConstraint.m_entities[1] = 0;
     mgr->m_pHavokConstraint.m_data = 0;
     mgr->m_pHavokConstraint.hkpConstraintInstance::~hkpConstraintInstance();
-    reinterpret_cast<FUN_00cfda50_class*>(&mgr->m_kSimpleContactConstraintData)->FUN_00cfda50();
-    *(void**)mgr = (void*)&_DAT_0102e388;
+    reinterpret_cast<DestroyDynamicsCpIdMgr_Class*>(&mgr->m_kSimpleContactConstraintData)->hkpSimpleContactConstraintData_View();
+    *(void**)mgr = (void*)&hkBaseObject_vtable;
 }
 
-struct FUN_00cfd7d0_class {
+struct DecrementBytesAboveValue_Class {
     unsigned char* m_00;
     unsigned int m_04;
     void DecrementBytesAboveValue(unsigned int value);
@@ -147,7 +148,7 @@ struct FUN_00cfd7d0_class {
 
 // For each byte in m_00 up to m_04, if the byte is not 0xff and greater than value, decrements it by one.
 // @fnv 0x00cfd7d0
-void FUN_00cfd7d0_class::DecrementBytesAboveValue(unsigned int auiThreshold)
+void DecrementBytesAboveValue_Class::DecrementBytesAboveValue(unsigned int auiThreshold)
 {
     for (int i = (int)m_04 - 1; i >= 0; --i) {
         unsigned char c = m_00[i];
@@ -156,20 +157,20 @@ void FUN_00cfd7d0_class::DecrementBytesAboveValue(unsigned int auiThreshold)
     }
 }
 
-struct FUN_00cfdae0_class
+struct Destroy_Class
 {
 	unsigned int m_00;
 	unsigned short m_iElementCount;
 
-	void FUN_00cfda50();
-	FUN_00cfdae0_class* Destroy(unsigned char flags);
+	void hkpSimpleContactConstraintData_View();
+	Destroy_Class* Destroy(unsigned char flags);
 };
 
 // @fnv 0x00cfdae0
 // pdb: hkpSimpleContactConstraintData::`scalar deleting destructor' | hkpSimpleConstraintContactMgr.obj | retail, vtable slot, high
-FUN_00cfdae0_class* FUN_00cfdae0_class::Destroy(unsigned char flags)
+Destroy_Class* Destroy_Class::Destroy(unsigned char flags)
 {
-	FUN_00cfda50();
+	hkpSimpleContactConstraintData_View();
 
 	if (flags & 1)
 	{
@@ -188,24 +189,24 @@ void __fastcall ForwardSimpleContactVf40(hkpSimpleConstraintContactMgr* mgr, voi
         (*reinterpret_cast<void***>(data))[16])(data, forwardedArg);
 }
 
-// FUN_00cfd660 : a forwarding member  (add ecx, 0x20 ; jmp <base impl>)
-extern int g_sink_00cfd660;
-struct First_00cfd660 {
-    First_00cfd660();
+// hkpSimpleConstraintContactMgr_getAllContactPointIds : a forwarding member  (add ecx, 0x20 ; jmp <base impl>)
+extern int hkpSimpleConstraintContactMgr_getAllContactPointIds_00cfd660;
+struct hkpSimpleConstraintContactMgr_getAllContactPointIds_First {
+    hkpSimpleConstraintContactMgr_getAllContactPointIds_First();
     virtual void f0();
     char pad[0x1c];
 };
-struct Base_00cfd660 {
-    Base_00cfd660();
+struct hkpDynamicsCpIdMgr_Base {
+    hkpDynamicsCpIdMgr_Base();
     void target();
 };
-struct Derived_00cfd660 : First_00cfd660, Base_00cfd660 {
+struct hkpSimpleConstraintContactMgr_getAllContactPointIds_Derived : hkpSimpleConstraintContactMgr_getAllContactPointIds_First, hkpDynamicsCpIdMgr_Base {
     void hkpSimpleConstraintContactMgr_getAllContactPointIds();
 };
-__declspec(noinline) void Base_00cfd660::target() { g_sink_00cfd660 = 1; }
+__declspec(noinline) void hkpDynamicsCpIdMgr_Base::target() { hkpSimpleConstraintContactMgr_getAllContactPointIds_00cfd660 = 1; }
 // @fnv 0x00cfd660
 // src: HAVOK_SRC 0x00cfd660
-void Derived_00cfd660::hkpSimpleConstraintContactMgr_getAllContactPointIds() { Base_00cfd660::target(); }
+void hkpSimpleConstraintContactMgr_getAllContactPointIds_Derived::hkpSimpleConstraintContactMgr_getAllContactPointIds() { hkpDynamicsCpIdMgr_Base::target(); }
 
 extern int hkpSimpleConstraintContactMgrClass; // src: XBOX_RETAIL_PDB 0x01268798 (old: DAT_01268798/g_01268798)
 
@@ -244,6 +245,7 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointRemoved(void* handler, Contact
 void __cdecl hkpEntityCallbackUtil_fireContactPointRemovedInternal(unsigned short* entity, ContactRecord* event);
 // Builds and dispatches a ContactRecord, then processes each stored contact whose flag at index 0x102 is set.
 // @fnv 0x00cfccf0
+// src: XBOX_RETAIL_PDB 0x00cfccf0
 // pdb: hkpSimpleConstraintContactMgr::removeToiImpl | hkpSimpleConstraintContactMgr.obj | retail, vtable slot, high
 // pdb params: constraintOwner, properties
 // pdb locals: removedEvent
@@ -304,7 +306,7 @@ inline hkpContactPointPropertiesCFD* hkpSimpleContactConstraintData::GetContactP
 }
 
 // @fnv 0x00cfd200
-// src: HAVOK_LIB 0x00cfd200
+// src: XBOX_RETAIL_PDB 0x00cfd200
 // pdb: hkpSimpleContactConstraintData::freeContactPoint | hkpSimpleConstraintContactMgr.obj | retail, upstream name already matches, high
 // pdb params: constraintOwner, id
 // pdb locals: conInfo, atomReallocated, assertBuf, ostr
@@ -329,7 +331,7 @@ int hkpSimpleContactConstraintData::freeContactPoint(hkpConstraintOwner& constra
     reinterpret_cast<hkUint8*>(pkAtom->getContactPointPropertiesStream(static_cast<hkInt16>(iIndex)))[0xf] &= ~2;
     pkAtom = ShrinkBlockIfSparse(m_atom, 1, bAtomReallocated);
     m_atom = pkAtom;
-    ((FUN_00cfd7d0_class*)&m_idMgrA)->DecrementBytesAboveValue(iIndex);
+    ((DecrementBytesAboveValue_Class*)&m_idMgrA)->DecrementBytesAboveValue(iIndex);
 
     if (m_constraint->m_internal)
         constraintOwner.subConstraintInfo(m_constraint, kConInfo);
@@ -362,11 +364,11 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointRemoved(hkpWorldCFD* pkWorld, 
 void __cdecl hkpEntityCallbackUtil_fireContactPointRemovedInternal(hkpEntity* entity, hkpContactPointRemovedEvent& event) throw();
 
 // @fnv 0x00cfd320
-// src: HAVOK_LIB 0x00cfd320
+// src: XBOX_RETAIL_PDB 0x00cfd320
 // pdb: hkpSimpleConstraintContactMgr::removeContactPointImpl | hkpSimpleConstraintContactMgr.obj | retail, vtable slot, high
 // pdb params: cpId, constraintOwner
 // pdb locals: event
-void hkpSimpleConstraintContactMgr::removeContactPointImpl_00cfd320(hkUint16 cpId, hkpConstraintOwner& constraintOwner) throw()
+void hkpSimpleConstraintContactMgr::hkpSimpleConstraintContactMgr_removeContactPointImpl(hkUint16 cpId, hkpConstraintOwner& constraintOwner) throw()
 {
     hkpEntity* pkEntityA = m_pHavokConstraint.m_entities[0];
     hkpEntity* pkEntityB = m_pHavokConstraint.m_entities[1];
@@ -382,21 +384,22 @@ void hkpSimpleConstraintContactMgr::removeContactPointImpl_00cfd320(hkUint16 cpI
 
 class hkWorldCFD4;
 
-class FUN_00cfd450 : public hkReferencedObject {
+class ConstructSimpleContactMgrFactory_Class : public hkReferencedObject {
 public:
-    FUN_00cfd450(hkWorldCFD4* pkWorld);
-    virtual ~FUN_00cfd450();
+    ConstructSimpleContactMgrFactory_Class(hkWorldCFD4* pkWorld);
+    virtual ~ConstructSimpleContactMgrFactory_Class();
 
     hkWorldCFD4* m_pOwningWorld;
 };
 
 // @fnv 0x00cfd450
-FUN_00cfd450::FUN_00cfd450(hkWorldCFD4* pkWorld)
+// src: GUESS 0x00cfd450 (confidence: medium)
+ConstructSimpleContactMgrFactory_Class::ConstructSimpleContactMgrFactory_Class(hkWorldCFD4* pkWorld)
 {
     m_pOwningWorld = pkWorld;
 }
 
-extern int DAT_010cc984;
+extern int hkpSimpleConstraintContactMgr_vtable;
 
 struct ContactData;
 struct ContactCache
@@ -414,7 +417,7 @@ struct ContactCache
     unsigned int unk24;
     unsigned int unk28;
     unsigned int unk2C;
-    void FUN_00d92f20(ContactData* constraint, const unsigned char* bodyA, const unsigned char* bodyB);
+    void hkpSimpleContactConstraintData_Class(ContactData* constraint, const unsigned char* bodyA, const unsigned char* bodyB);
 };
 
 struct ContactData
@@ -450,8 +453,8 @@ hkpSimpleConstraintContactMgr* __fastcall InitSimpleContactManager(hkpSimpleCons
 {
     *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(&mgr->unk04) + 2) = 1;
     mgr->unk08 = 0;
-    *reinterpret_cast<void**>(mgr) = &DAT_010cc984;
-    reinterpret_cast<ContactCache*>(&mgr->m_kSimpleContactConstraintData)->FUN_00d92f20(reinterpret_cast<ContactData*>(&mgr->m_pHavokConstraint), second, third);
+    *reinterpret_cast<void**>(mgr) = &hkpSimpleConstraintContactMgr_vtable;
+    reinterpret_cast<ContactCache*>(&mgr->m_kSimpleContactConstraintData)->hkpSimpleContactConstraintData_Class(reinterpret_cast<ContactData*>(&mgr->m_pHavokConstraint), second, third);
     reinterpret_cast<ContactData*>(&mgr->m_pHavokConstraint)->hkpConstraintInstance_hkpConstraintInstance(1);
 
     mgr->m_pHavokConstraint.m_entities[0] = reinterpret_cast<hkpEntity*>(const_cast<unsigned char*>(second));
@@ -481,16 +484,17 @@ struct OffsetDescriptor {
     signed char relativeOffset;
 };
 
-struct FUN_00cfd780_class {
+struct hkpSimpleConstraintContactMgr_Factory {
     void* unk00;
     void* unk04;
     void* m_08;
     hkpSimpleConstraintContactMgr* AllocateContactObject(OffsetDescriptor* first, OffsetDescriptor* b, int input);
 };
 // @fnv 0x00cfd780
+// src: XBOX_RETAIL_PDB 0x00cfd780
 // pdb: hkpSimpleConstraintContactMgr::Factory::createContactMgr | hkpSimpleConstraintContactMgr.obj | retail, vtable slot, high
 // pdb params: a, b, input
-hkpSimpleConstraintContactMgr* FUN_00cfd780_class::AllocateContactObject(OffsetDescriptor* first, OffsetDescriptor* b, int input)
+hkpSimpleConstraintContactMgr* hkpSimpleConstraintContactMgr_Factory::AllocateContactObject(OffsetDescriptor* first, OffsetDescriptor* b, int input)
 {
     void* relativeFirst = (char*)first + first->relativeOffset;
     void* relativeSecond = (char*)b + b->relativeOffset;
@@ -502,7 +506,7 @@ hkpSimpleConstraintContactMgr* FUN_00cfd780_class::AllocateContactObject(OffsetD
         InitSimpleContactManager)(pContactObject, m_08, relativeFirst, relativeSecond);
 }
 
-namespace fnv_00cfd9f0 {
+namespace fnv_getAllUsedIds {
 
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
@@ -513,7 +517,7 @@ __forceinline void constructWithCopyCFD9(T* p, int n, const T& t)
         p[i] = t;
 }
 
-}  // namespace fnv_00cfd9f0
+}  // namespace fnv_getAllUsedIds
 
 __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
 {
@@ -524,12 +528,12 @@ template <class T>
 __forceinline void hkArrayBase<T>::_pushBack(hkMemoryAllocator& kAlloc, const T& t)
 {
     if (m_iElementCount == getCapacity())
-        fnv_00cfd9f0::ResizeAudioStream(&kAlloc, this, sizeof(T));
-    fnv_00cfd9f0::constructWithCopyCFD9(m_data + m_iElementCount, 1, t);
+        fnv_getAllUsedIds::ResizeAudioStream(&kAlloc, this, sizeof(T));
+    fnv_getAllUsedIds::constructWithCopyCFD9(m_data + m_iElementCount, 1, t);
     m_iElementCount++;
 }
 
-namespace fnv_00cfd9f0 {
+namespace fnv_getAllUsedIds {
 
 // distinct from hkArrayBase: mask filtering method 0x00cfd9f0 appends indices whose mask byte is not 0xff.
 class hkpShapeKeyMaskCFD9 {
@@ -543,7 +547,7 @@ public:
 
 // Appends each index whose mask byte is not 0xff to kIndicesOut.
 // @fnv 0x00cfd9f0
-// src: HAVOK_LIB 0x00cfd9f0
+// src: XBOX_RETAIL_PDB 0x00cfd9f0
 // pdb: hkpDynamicsCpIdMgr::getAllUsedIds | hkpSimpleConstraintContactMgr.obj | retail, upstream name already matches, high
 // pdb params: ids
 void hkpShapeKeyMaskCFD9::hkpDynamicsCpIdMgr_getAllUsedIds(hkArray<hkUint16>& kIndicesOut) const
@@ -553,7 +557,7 @@ void hkpShapeKeyMaskCFD9::hkpDynamicsCpIdMgr_getAllUsedIds(hkArray<hkUint16>& kI
             kIndicesOut.pushBack((hkUint16)i);
     }
 }
-}  // namespace fnv_00cfd9f0
+}  // namespace fnv_getAllUsedIds
 
 // Calls the destructor, then releases this allocation through the router heap when flags bit 0 is set.
 // @fnv 0x00cfdb10
@@ -596,6 +600,7 @@ struct ContactSource {
 extern "C" void __cdecl hkpWorldCallbackUtil_fireContactPointCallback(void*, ContactCallDescriptor*);
 extern "C" void __cdecl hkpEntityCallbackUtil_fireContactPointCallbackInternal(void*, int*);
 // @fnv 0x00cfcd70
+// src: XBOX_RETAIL_PDB 0x00cfcd70
 // pdb: hkpSimpleConstraintContactMgr::fireCallbacksForEarliestToi | hkpSimpleConstraintContactMgr.obj | retail, vtable slot, high
 // pdb params: event, rotateNormal
 // pdb locals: cpEvent
@@ -641,10 +646,10 @@ void hkStatisticsCollector::addArray(const char* pcName, const hkArray<T, Alloca
 // The pointer at +0x3c is a contact atom: +2 is its allocation size, not an agent count.
 // Reports the hkpSimpleConstraintContactMgr object to the statistics collector, dispatching the atom and contact ID array.
 // @fnv 0x00cfd5e0
-// src: HAVOK_LIB 0x00cfd5e0
+// src: XBOX_RETAIL_PDB 0x00cfd5e0
 // pdb: hkpSimpleConstraintContactMgr::calcContentStatistics | hkpSimpleConstraintContactMgr.obj | retail, string-set bridge, high
 // pdb params: collector, cls
-void hkpSimpleConstraintContactMgr::calcContentStatistics_00cfd5e0(hkStatisticsCollector* collector, const hkClass* cls) const throw()
+void hkpSimpleConstraintContactMgr::hkpSimpleConstraintContactMgr_calcContentStatistics(hkStatisticsCollector* collector, const hkClass* cls) const throw()
 {
     collector->beginObject("hkpSimpleConstraintContactMgr");
     collector->addNormalChunk("ContactAtom", m_kSimpleContactConstraintData.m_atom, m_kSimpleContactConstraintData.m_atom->m_sizeOfAllAtoms, 0);
@@ -675,20 +680,21 @@ struct hkBlockCFDA {
     unsigned short m_type;
 };
 
-class FUN_00cfda50 : public hkpConstraintData {
+class hkpSimpleContactConstraintData_View : public hkpConstraintData {
 public:
     hkArray<char> m_buffer;
     int unk18, unk1C, unk20, unk24;
     hkBlockCFDA* m_block;
 
-    virtual ~FUN_00cfda50() throw();
+    virtual ~hkpSimpleContactConstraintData_View() throw();
 };
 
 // Releases m_block through the shared router heap using its rounded-up bucket size.
 // @fnv 0x00cfda50
+// src: GUESS 0x00cfda50 (confidence: medium)
 // pdb: hkpDynamicsCpIdMgr::~hkpDynamicsCpIdMgr | hkpSimpleConstraintContactMgr.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkpSimpleContactConstraintData::~hkpSimpleContactConstraintData
-FUN_00cfda50::~FUN_00cfda50() throw()
+hkpSimpleContactConstraintData_View::~hkpSimpleContactConstraintData_View() throw()
 {
     hkBlockCFDA* pkBlock = m_block;
     if (pkBlock) {
@@ -751,7 +757,7 @@ struct hkRigidBodyStub
     hkSmallArray<void*> m_kContactListeners;
 
     void hkpRigidBody_getPointVelocity(const hkVector4& p, hkVector4& vecOut) const;
-    float ProcessAndReturnValue_00cac860() const;
+    float GetInverseMass() const;
 };
 
 struct hkContactPointAddedEventStub
@@ -786,7 +792,7 @@ inline T* hkSelectOther(T* a, T* pairA, T* pairB)
 }
 
 // @fnv 0x00cfcf80
-// src: HAVOK_SRC 0x00cfcf80
+// src: XBOX_RETAIL_PDB 0x00cfcf80
 // pdb: hkpSimpleConstraintContactMgr::addContactPointImpl | hkpSimpleConstraintContactMgr.obj | retail, upstream name already matches, high
 // pdb params: a, b, input, output, contactCache, cp
 // pdb locals: cpi, assertBuf, ostr, dcp, velA, velB, event
@@ -851,8 +857,8 @@ hkContactPointId hkpSimpleConstraintContactMgr::addContactPointImpl(const hkCdBo
     if (input.m_flag6d && cpi->getRestitution() == 0.0f
         && rbA->m_kContactListeners.getSize() <= 0 && rbB->m_kContactListeners.getSize() <= 0)
     {
-        float invMassB = rbB->ProcessAndReturnValue_00cac860();
-        float invMassSum = rbA->ProcessAndReturnValue_00cac860() + invMassB;
+        float invMassB = rbB->GetInverseMass();
+        float invMassSum = rbA->GetInverseMass() + invMassB;
         float f = 1.0f / (invMassSum + 1e-10f);
         cpi->m_fAccumulatedImpulse = f * -0.2f * projectedVel;
         cpi->m_fImpulseLimit = 0.0f;
@@ -920,7 +926,7 @@ struct CollisionFilterInfoQ {
 };
 
 // @fnv 0x00cfd800
-// src: HAVOK_LIB 0x00cfd800
+// src: XBOX_RETAIL_PDB 0x00cfd800
 // pdb: hkpSimpleConstraintContactMgr::setContactPointProperties | hkpSimpleConstraintContactMgr.obj | retail, upstream name already matches, high
 // pdb params: a, b, maxNumExtraDataInEvent, cpi
 // pdb locals: assertBuf, ostr
@@ -977,7 +983,7 @@ inline hkContactPoint& hkContactPoint::operator=(const hkContactPoint& cp)
     return *this;
 }
 
-namespace fnv_00cfd950 {
+namespace fnv_removeAtAndCopy {
 
 static __forceinline void memCpy4(void* dst, const void* src, int numWords)
 {
@@ -1013,7 +1019,7 @@ void __cdecl hkpSimpleContactConstraintAtomUtil_removeAtAndCopy(hkpSimpleContact
         cpp = nextCpp;
     }
 }
-}  // namespace fnv_00cfd950
+}  // namespace fnv_removeAtAndCopy
 
 struct Obj { unsigned unk000; unsigned unk004; unsigned unk008; unsigned unk00c; unsigned unk010; unsigned unk014; unsigned unk018; unsigned unk01c; unsigned unk020; unsigned unk024; unsigned unk028; unsigned unk02c; unsigned unk030; unsigned unk034; unsigned unk038; unsigned unk03c; unsigned unk040; unsigned unk044; unsigned unk048; unsigned unk04c; unsigned unk050; unsigned unk054; unsigned unk058; unsigned unk05c; unsigned unk060; unsigned unk064; unsigned unk068; unsigned unk06c; unsigned unk070; unsigned unk074; unsigned unk078; unsigned unk07c; unsigned unk080; unsigned unk084; unsigned unk088; unsigned unk08c; unsigned unk090; unsigned unk094; unsigned unk098; unsigned unk09c; unsigned unk0a0; unsigned unk0a4; unsigned unk0a8; unsigned unk0ac; unsigned unk0b0; unsigned unk0b4; unsigned unk0b8; unsigned unk0bc; unsigned unk0c0; unsigned unk0c4; unsigned unk0c8; unsigned unk0cc; unsigned unk0d0; unsigned unk0d4; unsigned unk0d8; unsigned unk0dc; unsigned unk0e0; unsigned unk0e4; unsigned unk0e8; unsigned unk0ec; unsigned unk0f0; unsigned unk0f4; unsigned unk0f8; unsigned unk0fc; unsigned unk100; unsigned unk104; unsigned unk108; unsigned unk10c; unsigned unk110; unsigned unk114; unsigned unk118; unsigned unk11c; unsigned unk120; unsigned unk124; unsigned unk128; unsigned unk12c; unsigned unk130; unsigned unk134; unsigned unk138; unsigned unk13c; unsigned unk140; unsigned unk144; unsigned unk148; unsigned unk14c; unsigned unk150; unsigned unk154; unsigned unk158; unsigned unk15c; unsigned unk160; unsigned unk164; unsigned unk168; unsigned unk16c; unsigned unk170; unsigned unk174; unsigned unk178; unsigned unk17c; unsigned unk180; unsigned unk184; unsigned unk188; unsigned unk18c; unsigned unk190; unsigned unk194; unsigned unk198; unsigned unk19c; unsigned unk1a0; unsigned unk1a4; unsigned unk1a8; unsigned unk1ac; unsigned unk1b0; unsigned unk1b4; unsigned unk1b8; unsigned unk1bc; unsigned unk1c0; unsigned unk1c4; unsigned unk1c8; unsigned unk1cc; unsigned unk1d0; unsigned unk1d4; unsigned unk1d8; unsigned unk1dc; unsigned unk1e0; unsigned unk1e4; unsigned unk1e8; unsigned unk1ec; unsigned unk1f0; unsigned unk1f4; unsigned unk1f8; unsigned unk1fc; unsigned unk200; unsigned short m204; };
 struct EventBase { int a1; int a2; int z18; int u1c; int a6; int a7; int a7b; float f; int result; void* self; EventBase(int a1, int a2, int a3, int* a4, float a5, int a6, int a7, float* a8, int a9, void* owner) : a1(a1), a2(a2), z18(0), a6(a6), a7(a7), a7b(a9), f(*a8), self(owner) {} };
@@ -1022,6 +1028,7 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointAdded(void*, Ctx*);
 void __cdecl hkpEntityCallbackUtil_fireContactPointAddedInternal(Obj*, Ctx*);
 // Dispatches an event to the world and bodies with listeners; a rejected event calls virtual slot 8, otherwise the projected velocity is updated.
 // @fnv 0x00cfce80
+// src: XBOX_RETAIL_PDB 0x00cfce80
 // pdb: hkpSimpleConstraintContactMgr::addToiImpl | hkpSimpleConstraintContactMgr.obj | retail, vtable slot, high
 // pdb params: a, b, input, output, toi, cp, gskCache, projectedVelocity, properties
 // pdb locals: event
@@ -1111,6 +1118,7 @@ extern "C" void __cdecl hkpEntityCallbackUtil_fireContactProcessInternal(void* e
 
 // When the callback delay expires, dispatches the contact event; then updates the delay and streams the contact vectors into the atom.
 // @fnv 0x00cfd470
+// src: XBOX_RETAIL_PDB 0x00cfd470
 // pdb: hkpSimpleConstraintContactMgr::processContactImpl | hkpSimpleConstraintContactMgr.obj | retail, vtable slot, high
 // pdb params: a, b, input, collisionData
 // pdb locals: assertBuf, ostr, event

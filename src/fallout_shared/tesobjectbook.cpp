@@ -21,7 +21,7 @@ struct BookLegacyFormIO : public TESForm
     void TESForm_SaveGame(unsigned int);
     void TESForm_LoadGame(unsigned int, unsigned int);
     void SaveIfChanged(BGSSaveFormBuffer*);
-    void FUN_00484da0(BGSLoadFormBuffer*);
+    void LoadGame_00484da0(BGSLoadFormBuffer*);
 };
 
 #include <malloc.h>
@@ -45,6 +45,7 @@ class TESFileChunkData16
 
 // Zeroes the two bytes at offset 0xc0, sets the byte at 0xc1 to 0xff, and calls the MagicCaster at offset 0x74 with 0.
 // @fnv 0x00514830
+// src: XBOX_RETAIL_PDB 0x00514830
 // pdb: TESObjectBOOK::InitializeData | TESObjectBOOK.obj | retail, vtable slot, high
 void TESObjectBOOK::ResetFormData()
 {
@@ -54,6 +55,7 @@ void TESObjectBOOK::ResetFormData()
 }
 
 // @fnv 0x00514870
+// src: XBOX_RETAIL_PDB 0x00514870
 // pdb: TESObjectBOOK::InitItem | TESObjectBOOK.obj | retail, upstream name already matches, high
 // pdb locals: eskill
 void TESObjectBOOK::InitItem()
@@ -82,6 +84,7 @@ void TESObjectBOOK::InitItem()
 }
 
 // @fnv 0x00514930
+// src: XBOX_RETAIL_PDB 0x00514930
 // pdb: TESObjectBOOK::Load | TESObjectBOOK.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, isize, pdata, tempint, stempval, itempint
@@ -187,6 +190,7 @@ bool TESObjectBOOK::Load(TESFile* apFile)
 }
 
 // @fnv 0x0051a6a0
+// src: XBOX_RETAIL_PDB 0x0051a6a0
 // pdb: TESObjectMISC::TESObjectMISC | TESObjectMISC.obj | retail, upstream name already matches, high
 TESObjectMISC::TESObjectMISC()
 {
@@ -196,6 +200,7 @@ TESObjectMISC::TESObjectMISC()
 }
 
 // @fnv 0x00514500
+// src: XBOX_RETAIL_PDB 0x00514500
 // pdb: TESObjectBOOK::TESObjectBOOK | TESObjectBOOK.obj | retail, upstream name already matches, high
 TESObjectBOOK::TESObjectBOOK()
 {
@@ -206,11 +211,11 @@ TESObjectBOOK::TESObjectBOOK()
 
 // Sums the save sizes of the base and the sub-object at offset 0x84, adding 1 when flags bit 0x20 is set, and returns the total.
 // @fnv 0x00515220
-// src: XBOX_PDB 0x00515220
+// src: XBOX_RETAIL_PDB 0x00515220
 // pdb: TESObjectBOOK::GetSaveSize | TESObjectBOOK.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: isize
-unsigned short __thiscall TESObjectBOOK::GetSaveSize_00515220(unsigned int aiFlags)
+unsigned short __thiscall TESObjectBOOK::TESObjectBOOK_GetSaveSize(unsigned int aiFlags)
 {
     unsigned short isize = 0;
     isize += static_cast<unsigned short>(TESForm::GetSaveSize(aiFlags));
@@ -234,78 +239,78 @@ struct BookSaveBufferFlags
 };
 
 // @fnv 0x00515340
-// src: XBOX_PDB 0x00515340
+// src: XBOX_RETAIL_PDB 0x00515340
 // pdb: TESObjectBOOK::SaveGame | TESObjectBOOK.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void TESObjectBOOK::SaveGame_00515340(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     reinterpret_cast<BookLegacyFormIO*>(this)->SaveIfChanged(apSaveGameBuffer);
-    TESValueForm::SaveGameBGS_0048ea40(apSaveGameBuffer);
+    TESValueForm::SaveGame_0048ea40(apSaveGameBuffer);
     if (reinterpret_cast<BookSaveBufferFlags*>(apSaveGameBuffer)->GetChangeFlags(0x20).operator bool())
         apSaveGameBuffer->SaveData(&Data.m_cCharacterAfterFlags, 1, 0);
 }
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 // @fnv 0x00515290
-// src: XBOX_PDB 0x00515290
+// src: XBOX_RETAIL_PDB 0x00515290
 // pdb: TESObjectBOOK::SaveGame | TESObjectBOOK.obj | retail, vtable slot, high
 // pdb params: aiFlags
-void TESObjectBOOK::SaveGame_00515290(unsigned int aiFlags)
+void TESObjectBOOK::TESObjectBOOK_SaveGame(unsigned int aiFlags)
 {
     reinterpret_cast<BookLegacyFormIO*>(this)->TESForm_SaveGame(aiFlags);
-    TESValueForm::SaveGame_0048e9e0(aiFlags);
+    TESValueForm::TESValueForm_SaveGame(aiFlags);
     if (aiFlags & 0x20)
         g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&Data.m_cCharacterAfterFlags, 1);
 }
 
-namespace fnv_005152e0 {
+namespace fnv_LoadGame {
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-}  // namespace fnv_005152e0
+}  // namespace fnv_LoadGame
 // @fnv 0x005152e0
-// src: XBOX_PDB 0x005152e0
+// src: XBOX_RETAIL_PDB 0x005152e0
 // pdb: TESObjectBOOK::LoadGame | TESObjectBOOK.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
-void TESObjectBOOK::LoadGame_005152e0(unsigned int aiFlags, unsigned int aiCurrentFlags)
+void TESObjectBOOK::TESObjectBOOK_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     reinterpret_cast<BookLegacyFormIO*>(this)->TESForm_LoadGame(aiFlags, aiCurrentFlags);
-    TESValueForm::LoadGame_0048ea10(aiFlags, aiCurrentFlags);
+    TESValueForm::TESValueForm_LoadGame(aiFlags, aiCurrentFlags);
     if (aiFlags & 0x20)
-        fnv_005152e0::g_TESSaveLoadGame->ReadTypedData(&Data.m_cCharacterAfterFlags, 1);
+        fnv_LoadGame::g_TESSaveLoadGame->ReadTypedData(&Data.m_cCharacterAfterFlags, 1);
 }
 
-struct S_00487010
+struct SaveName_Class
 {
-    void Save_00487010();
+    void SaveName_00487010();
 };
-struct S_0048a520
+struct TESModelTextureSwap_View
 {
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct FUN_0048e370_obj
+struct Save_Class
 {
     void TESTexture_Save(unsigned int);
 };
-struct FUN_0047a240_shell
+struct BGSMessageIcon_View
 {
-    void FUN_0047a240(unsigned int);
+    void BGSMessageIcon_Save(unsigned int);
 };
-struct S_0048cca0
+struct TESScriptableForm_View
 {
-    void Save_0048cca0();
+    void TESScriptableForm_Save();
 };
-struct FUN_0047bd70_shell
+struct TESEnchantableForm_View
 {
-    void FUN_0047bd70();
+    void TESEnchantableForm_Save();
 };
-struct FUN_00482cb0_shell
+struct TESDescription_View
 {
-    void Save_00482cb0();
+    void TESDescription_Save();
 };
-struct S_00477f20
+struct BGSDestructibleObjectForm_View
 {
-    void FUN_00477f20();
+    void BGSDestructibleObjectForm_Save();
 };
-struct FUN_0047b560_holder
+struct BGSPickupPutdownSounds_holder
 {
     void BGSPickupPutdownSounds_Save();
 };
@@ -317,19 +322,20 @@ struct Date
 bool __cdecl TESForm_QEndianSwapOnSave();
 
 // @fnv 0x00514de0
+// src: XBOX_RETAIL_PDB 0x00514de0
 // pdb: TESObjectBOOK::Save | TESObjectBOOK.obj | retail, vtable slot, high
 void TESObjectBOOK::Destroy()
 {
     TESForm::BeginFormRecord();
-    ((S_00487010*)((char*)this + 0x30))->Save_00487010();
-    ((S_0048a520*)((char*)this + 0x3c))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    ((FUN_0048e370_obj*)((char*)this + 0x5c))->TESTexture_Save(0x4e4f4349);
-    ((FUN_0047a240_shell*)((char*)this + 0xa4))->FUN_0047a240(0x4f43494d);
-    ((S_0048cca0*)((char*)this + 0x68))->Save_0048cca0();
-    ((FUN_0047bd70_shell*)((char*)this + 0x74))->FUN_0047bd70();
-    ((FUN_00482cb0_shell*)((char*)this + 0x94))->Save_00482cb0();
-    ((S_00477f20*)((char*)this + 0x9c))->FUN_00477f20();
-    ((FUN_0047b560_holder*)((char*)this + 0xb4))->BGSPickupPutdownSounds_Save();
+    ((SaveName_Class*)((char*)this + 0x30))->SaveName_00487010();
+    ((TESModelTextureSwap_View*)((char*)this + 0x3c))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    ((Save_Class*)((char*)this + 0x5c))->TESTexture_Save(0x4e4f4349);
+    ((BGSMessageIcon_View*)((char*)this + 0xa4))->BGSMessageIcon_Save(0x4f43494d);
+    ((TESScriptableForm_View*)((char*)this + 0x68))->TESScriptableForm_Save();
+    ((TESEnchantableForm_View*)((char*)this + 0x74))->TESEnchantableForm_Save();
+    ((TESDescription_View*)((char*)this + 0x94))->TESDescription_Save();
+    ((BGSDestructibleObjectForm_View*)((char*)this + 0x9c))->BGSDestructibleObjectForm_Save();
+    ((BGSPickupPutdownSounds_holder*)((char*)this + 0xb4))->BGSPickupPutdownSounds_Save();
     if (TESForm_QEndianSwapOnSave())
         ((Date*)((char*)this + 0xc0))->Date::~Date();
     TESForm::TESForm___SaveData((Date*)((char*)this + 0xc0), 2);
@@ -340,36 +346,38 @@ void TESObjectBOOK::Destroy()
 
 // Destructor of the object; the body is empty.
 // @fnv 0x005146d0
+// src: XBOX_RETAIL_PDB 0x005146d0
 // pdb: TESObjectBOOK::~TESObjectBOOK | TESObjectBOOK.obj | retail, upstream name already matches, high
 TESObjectBOOK::~TESObjectBOOK()
 {}
 
-struct FUN_005153a0_arg;
-struct FUN_005153a0_ret
+struct BGSLoadGameBuffer_arg;
+struct TESObjectBOOK_ret
 {
-    bool FUN_004280f0();
+    bool Test_004280f0();
 };
-struct FUN_005153a0_arg
+struct BGSLoadGameBuffer_arg
 {
-    FUN_005153a0_ret* FUN_00428110(unsigned int* out, int size);
+    TESObjectBOOK_ret* GetChangeFlags_00428110(unsigned int* out, int size);
     void LoadData(void* p, int n);
 };
 // @fnv 0x005153a0
-// src: XBOX_PDB 0x005153a0
+// src: XBOX_RETAIL_PDB 0x005153a0
 // pdb: TESObjectBOOK::LoadGame | TESObjectBOOK.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void TESObjectBOOK::LoadGame_005153a0(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     unsigned int local;
-    reinterpret_cast<BookLegacyFormIO*>(this)->FUN_00484da0(apLoadGameBuffer);
+    reinterpret_cast<BookLegacyFormIO*>(this)->LoadGame_00484da0(apLoadGameBuffer);
     TESValueForm::LoadGame(apLoadGameBuffer);
-    if (reinterpret_cast<FUN_005153a0_arg*>(apLoadGameBuffer)->FUN_00428110(&local, 0x20)->FUN_004280f0())
+    if (reinterpret_cast<BGSLoadGameBuffer_arg*>(apLoadGameBuffer)->GetChangeFlags_00428110(&local, 0x20)->Test_004280f0())
     {
-        reinterpret_cast<FUN_005153a0_arg*>(apLoadGameBuffer)->LoadData(&Data.m_cCharacterAfterFlags, 1);
+        reinterpret_cast<BGSLoadGameBuffer_arg*>(apLoadGameBuffer)->LoadData(&Data.m_cCharacterAfterFlags, 1);
     }
 }
 
 // @fnv 0x00514ed0
+// src: XBOX_RETAIL_PDB 0x00514ed0
 // pdb: TESObjectBOOK::Copy | TESObjectBOOK.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pbook
@@ -390,20 +398,20 @@ struct InventoryItem
 };
 struct InventoryMenuSetting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
-extern InventoryMenuSetting g_011d2748;
-extern InventoryMenuSetting g_011d2814;
-extern InventoryMenuSetting g_011d38b8;
-extern InventoryMenuSetting g_011d4e94;
-extern InventoryMenuSetting g_011d34f8;
-extern InventoryMenuSetting g_011d3684;
-extern const char DAT_0108b3b4[];
+extern InventoryMenuSetting sPoisonNoWeaponMessage;
+extern InventoryMenuSetting sPoisonAlreadyPoisonedMessage;
+extern InventoryMenuSetting sOk;
+extern InventoryMenuSetting sPoisonConfirmMessage;
+extern InventoryMenuSetting sYes;
+extern InventoryMenuSetting sNo;
+extern const char kPoisonConfirmPromptFormat[];
 void __cdecl PlayerCharacter_PoisonWeapon();
 void __cdecl Interface_CreateMessageMenu(const char*, int, int, void(__cdecl*)(), int, int, float, float, ...);
 // Checks the inventory item and weapon type, displays messages on failure, and stores action before formatting the final prompt.
 // @fnv 0x0095e6f0
-// src: XBOX_PDB 0x0095e6f0
+// src: XBOX_RETAIL_PDB 0x0095e6f0
 // pdb: PlayerCharacter::CheckPoisonWeapon | PlayerCharacter.obj | retail, string-set bridge, high
 // pdb params: apPoison
 // pdb locals: pweapon, string, pweaponItem
@@ -416,39 +424,39 @@ void Actor::PlayerCharacter_CheckPoisonWeapon(int apPoison)
         TESObjectWEAP* weapon = item ? dynamic_cast<TESObjectWEAP*>(item->GetObject()) : 0;
         if (!weapon)
         {
-            Interface_CreateMessageMenu(g_011d2748.FUN_00403df0(), 0, 0, PlayerCharacter_PoisonWeapon, 1, 23, 0.0f, 0.0f, g_011d38b8.FUN_00403df0(),
+            Interface_CreateMessageMenu(sPoisonNoWeaponMessage.String_00403df0(), 0, 0, PlayerCharacter_PoisonWeapon, 1, 23, 0.0f, 0.0f, sOk.String_00403df0(),
                          0);
             return;
         }
         if (weapon->GetUnk15C() != 45 && weapon->GetUnk15C() != 38)
         {
-            Interface_CreateMessageMenu(g_011d2748.FUN_00403df0(), 0, 0, PlayerCharacter_PoisonWeapon, 1, 23, 0.0f, 0.0f, g_011d38b8.FUN_00403df0(),
+            Interface_CreateMessageMenu(sPoisonNoWeaponMessage.String_00403df0(), 0, 0, PlayerCharacter_PoisonWeapon, 1, 23, 0.0f, 0.0f, sOk.String_00403df0(),
                          0);
             return;
         }
         if (item->ItemChange_GetPoison())
         {
-            Interface_CreateMessageMenu(g_011d2814.FUN_00403df0(), 0, 0, PlayerCharacter_PoisonWeapon, 1, 23, 0.0f, 0.0f, g_011d38b8.FUN_00403df0(),
+            Interface_CreateMessageMenu(sPoisonAlreadyPoisonedMessage.String_00403df0(), 0, 0, PlayerCharacter_PoisonWeapon, 1, 23, 0.0f, 0.0f, sOk.String_00403df0(),
                          0);
             return;
         }
         *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x758) = apPoison;
         char szPrompt[256];
-        sprintf(szPrompt, DAT_0108b3b4, g_011d4e94.FUN_00403df0(), weapon->TESFullName::GetFullName());
-        Interface_CreateMessageMenu(szPrompt, 0, 0, PlayerCharacter_PoisonWeapon, 2, 23, 0.0f, 0.0f, g_011d34f8.FUN_00403df0(),
-                     g_011d3684.FUN_00403df0(), 0);
+        sprintf(szPrompt, kPoisonConfirmPromptFormat, sPoisonConfirmMessage.String_00403df0(), weapon->TESFullName::GetFullName());
+        Interface_CreateMessageMenu(szPrompt, 0, 0, PlayerCharacter_PoisonWeapon, 2, 23, 0.0f, 0.0f, sYes.String_00403df0(),
+                     sNo.String_00403df0(), 0);
     }
 }
 
 extern "C" int __cdecl _memcmp(const void*, const void*, unsigned int);
 
-// Returns true if other is not a TESObjectBOOK or if FUN_00485270 or the BookData comparison is nonzero.
+// Returns true if other is not a TESObjectBOOK or if CompareAllComponents or the BookData comparison is nonzero.
 // @fnv 0x00514f50
-// src: XBOX_PDB 0x00514f50
+// src: XBOX_RETAIL_PDB 0x00514f50
 // pdb: TESObjectBOOK::Compare | TESObjectBOOK.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool TESObjectBOOK::Compare_00514f50(TESForm* apCompare)
+bool TESObjectBOOK::TESObjectBOOK_Compare(TESForm* apCompare)
 {
     TESObjectBOOK* book = dynamic_cast<TESObjectBOOK*>(apCompare);
     if (!book)

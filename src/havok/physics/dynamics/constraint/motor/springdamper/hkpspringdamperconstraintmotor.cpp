@@ -4,62 +4,62 @@
 
 #include "havok/hkpSpringDamperConstraintMotor.h"
 
-class S00d862a0_Heap
+class hkpSpringDamperConstraintMotor_Heap
 {
   public:
-    virtual ~S00d862a0_Heap() throw();
+    virtual ~hkpSpringDamperConstraintMotor_Heap() throw();
     virtual void* AllocateMemoryBlock(int iNumBytes) throw();
     virtual void ReleaseBlock(void* p, int iNumBytes) throw();
 };
 
-struct S00d862a0_Router
+struct hkpSpringDamperConstraintMotor_Router
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    S00d862a0_Heap* m_pStreamAllocator;
+    hkpSpringDamperConstraintMotor_Heap* m_pStreamAllocator;
 
-    S00d862a0_Heap& heap()
+    hkpSpringDamperConstraintMotor_Heap& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-namespace S00d862a0_Rt {
-extern "C" S00d862a0_Router& __cdecl hkMemoryRouter_getInstance() throw();
+namespace hkpSpringDamperConstraintMotor_Rt {
+extern "C" hkpSpringDamperConstraintMotor_Router& __cdecl hkMemoryRouter_getInstance() throw();
 }
 
-class S00d862a0_Base
+class hkBaseObject_Base
 {
   public:
-    virtual ~S00d862a0_Base() throw();
+    virtual ~hkBaseObject_Base() throw();
 };
 
-class S00d862a0_Ref : public S00d862a0_Base
+class hkReferencedObject_Ref : public hkBaseObject_Base
 {
   public:
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    S00d862a0_Ref() throw()
+    hkReferencedObject_Ref() throw()
     {
         m_sReferenceCount = 1;
     }
-    S00d862a0_Ref(const S00d862a0_Ref&) throw()
+    hkReferencedObject_Ref(const hkReferencedObject_Ref&) throw()
     {
         m_sReferenceCount = 1;
     }
 
     static void* operator new(unsigned int nbytes)
     {
-        S00d862a0_Ref* b = static_cast<S00d862a0_Ref*>(S00d862a0_Rt::hkMemoryRouter_getInstance().heap().AllocateMemoryBlock(nbytes));
+        hkReferencedObject_Ref* b = static_cast<hkReferencedObject_Ref*>(hkpSpringDamperConstraintMotor_Rt::hkMemoryRouter_getInstance().heap().AllocateMemoryBlock(nbytes));
         b->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return b;
     }
 };
 
-class S00d862a0_Motor : public S00d862a0_Ref
+class hkpConstraintMotor_Motor : public hkReferencedObject_Ref
 {
   public:
     char m_type;
@@ -67,39 +67,39 @@ class S00d862a0_Motor : public S00d862a0_Ref
     char unk0A;
     char unk0B;
 
-    S00d862a0_Motor(const S00d862a0_Motor& o) throw() : S00d862a0_Ref(o), m_type(o.m_type)
+    hkpConstraintMotor_Motor(const hkpConstraintMotor_Motor& o) throw() : hkReferencedObject_Ref(o), m_type(o.m_type)
     {}
 };
 
-class S00d862a0_Limited : public S00d862a0_Motor
+class hkpLimitedForceConstraintMotor_Limited : public hkpConstraintMotor_Motor
 {
   public:
     float m_fMinForce;
     float m_fMaxForce;
 
-    S00d862a0_Limited(const S00d862a0_Limited& o) throw()
-        : S00d862a0_Motor(o), m_fMinForce(o.m_fMinForce), m_fMaxForce(o.m_fMaxForce)
+    hkpLimitedForceConstraintMotor_Limited(const hkpLimitedForceConstraintMotor_Limited& o) throw()
+        : hkpConstraintMotor_Motor(o), m_fMinForce(o.m_fMinForce), m_fMaxForce(o.m_fMaxForce)
     {}
 };
 
-class S00d862a0_Spring : public S00d862a0_Limited
+class hkpSpringDamperConstraintMotor_Spring : public hkpLimitedForceConstraintMotor_Limited
 {
   public:
     float m_fSpringConstant;
     float m_fSpringDamping;
 
-    S00d862a0_Spring(const S00d862a0_Spring& o) throw()
-        : S00d862a0_Limited(o), m_fSpringConstant(o.m_fSpringConstant), m_fSpringDamping(o.m_fSpringDamping)
+    hkpSpringDamperConstraintMotor_Spring(const hkpSpringDamperConstraintMotor_Spring& o) throw()
+        : hkpLimitedForceConstraintMotor_Limited(o), m_fSpringConstant(o.m_fSpringConstant), m_fSpringDamping(o.m_fSpringDamping)
     {}
 
-    S00d862a0_Spring* hkpSpringDamperConstraintMotor_clone() const;
+    hkpSpringDamperConstraintMotor_Spring* hkpSpringDamperConstraintMotor_clone() const;
 };
 
-// Allocates a new S00d862a0_Spring via the Havok heap and initializes it as a copy of the current object.
+// Allocates a new hkpSpringDamperConstraintMotor_Spring via the Havok heap and initializes it as a copy of the current object.
 // @fnv 0x00d862a0
-// src: HAVOK_LIB 0x00d862a0
+// src: XBOX_RETAIL_PDB 0x00d862a0
 // pdb: hkpSpringDamperConstraintMotor::clone | hkpSpringDamperConstraintMotor.obj | retail, upstream name already matches, high
-S00d862a0_Spring* S00d862a0_Spring::hkpSpringDamperConstraintMotor_clone() const
+hkpSpringDamperConstraintMotor_Spring* hkpSpringDamperConstraintMotor_Spring::hkpSpringDamperConstraintMotor_clone() const
 {
-    return new S00d862a0_Spring(*this);
+    return new hkpSpringDamperConstraintMotor_Spring(*this);
 }

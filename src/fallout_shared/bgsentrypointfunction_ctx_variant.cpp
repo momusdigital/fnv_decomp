@@ -12,25 +12,25 @@
 
 extern "C" void* __cdecl memset(void* dest, int c, size_t count);
 
-extern ScriptVariableInfo* DAT_011cb0fc;
+extern ScriptVariableInfo* g_pLoadingScriptVariableActivateChoice;
 
-class FUN_00500910
+class SCRIPT_REFERENCED_OBJECT
 {
   public:
     BSStringT<char> name;
     unsigned int formID;
     unsigned int variableOrIndex;
 
-    FUN_00500910();
+    SCRIPT_REFERENCED_OBJECT();
 };
 
-class FUN_00472840_impl
+class TESFile_impl
 {
   public:
     bool ReadChunkData(unsigned short*);
 };
 
-class FUN_005e6c60_shell
+class EntryPointLabel_Class
 {
   public:
     void SetLabel(void* apLabel);
@@ -43,7 +43,7 @@ class ActivateChoice : public BGSEntryPointFunctionDataActivateChoice
 };
 
 // @fnv 0x005e6ee0
-// src: XBOX_PDB 0x005e6ee0
+// src: XBOX_RETAIL_PDB 0x005e6ee0
 // pdb: BGSEntryPointFunctionDataActivateChoice::Load | BGSEntryPointFunction.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: pMessage, tmpdata, n, pNewItem, tempID, pbuffer
@@ -53,9 +53,9 @@ bool ActivateChoice::BGSEntryPointFunctionDataActivateChoice_Load(TESFile* apFil
     unsigned int scdaSize4;
     void* scdaData;
     unsigned int scroRefID2;
-    FUN_00500910* scroObjVal;
+    SCRIPT_REFERENCED_OBJECT* scroObjVal;
     unsigned int scrvRefID3;
-    FUN_00500910* _scrvObj;
+    SCRIPT_REFERENCED_OBJECT* _scrvObj;
     void* epf2BufTmp;
 
     switch (static_cast<int>(apFile->GetChunkID()))
@@ -64,15 +64,15 @@ bool ActivateChoice::BGSEntryPointFunctionDataActivateChoice_Load(TESFile* apFil
     case 0x52564353:  // 'SCVR'
         if (apFile->GetChunkID() == 0x44534c53)
         {
-            DAT_011cb0fc = new ScriptVariableInfo();
-            DAT_011cb0fc->Load(apFile);
-            (&resultScript)->GetVariableList()->AddTail(DAT_011cb0fc);
+            g_pLoadingScriptVariableActivateChoice = new ScriptVariableInfo();
+            g_pLoadingScriptVariableActivateChoice->Load(apFile);
+            (&resultScript)->GetVariableList()->AddTail(g_pLoadingScriptVariableActivateChoice);
         }
-        else if (DAT_011cb0fc)
+        else if (g_pLoadingScriptVariableActivateChoice)
         {
             scvrBuf3 = _alloca(apFile->GetChunkSize());
             apFile->GetChunkData(scvrBuf3, 0x200);
-            DAT_011cb0fc->name.Set(reinterpret_cast<const char*>(scvrBuf3), 0);
+            g_pLoadingScriptVariableActivateChoice->name.Set(reinterpret_cast<const char*>(scvrBuf3), 0);
         }
         break;
 
@@ -93,7 +93,7 @@ bool ActivateChoice::BGSEntryPointFunctionDataActivateChoice_Load(TESFile* apFil
         break;
 
     case 0x4f524353:  // 'SCRO'
-        scroObjVal = new FUN_00500910();
+        scroObjVal = new SCRIPT_REFERENCED_OBJECT();
         apFile->GetChunkData(&scroRefID2);
         scroObjVal->formID = scroRefID2;
         (&resultScript)->GetReferencedObjectList()
@@ -101,7 +101,7 @@ bool ActivateChoice::BGSEntryPointFunctionDataActivateChoice_Load(TESFile* apFil
         break;
 
     case 0x56524353:  // 'SCRV'
-        _scrvObj = new FUN_00500910();
+        _scrvObj = new SCRIPT_REFERENCED_OBJECT();
         apFile->GetChunkData(&scrvRefID3);
         _scrvObj->variableOrIndex = scrvRefID3;
         (&resultScript)->GetReferencedObjectList()
@@ -111,11 +111,11 @@ bool ActivateChoice::BGSEntryPointFunctionDataActivateChoice_Load(TESFile* apFil
     case 0x32465045:  // 'EPF2'
         epf2BufTmp = _alloca(apFile->GetChunkSize());
         apFile->GetChunkData(epf2BufTmp, 0);
-        reinterpret_cast<FUN_005e6c60_shell*>(this)->SetLabel(epf2BufTmp);
+        reinterpret_cast<EntryPointLabel_Class*>(this)->SetLabel(epf2BufTmp);
         break;
 
     case 0x33465045:  // 'EPF3'
-        reinterpret_cast<FUN_00472840_impl*>(apFile)->ReadChunkData(&cFlags);
+        reinterpret_cast<TESFile_impl*>(apFile)->ReadChunkData(&cFlags);
         break;
 
     default:

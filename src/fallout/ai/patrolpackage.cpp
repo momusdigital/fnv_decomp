@@ -39,16 +39,16 @@ bool PatrolPackage::TESRegionData_GetOverride()
     return *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 4);
 }
 
-extern int DAT_010933c8;
+extern int GuardActorPackageData_vtable;
 
 
-// Calls FUN_0067d920, installs the vtable at DAT_010933c8, and zeroes fields at offsets 0x4 through 0x10 before returning thisPtr.
+// Calls ConstructActorPackageData, installs the vtable at GuardActorPackageData_vtable, and zeroes fields at offsets 0x4 through 0x10 before returning thisPtr.
 // @fnv 0x009f27a0
 // pdb: GuardActorPackageData::GuardActorPackageData | GuardPackage.obj | debug, call graph, low
 void* __fastcall InitEscortPackageData(void* thisPtr)
 {
-    reinterpret_cast<EscortActorPackageData*>(thisPtr)->FUN_0067d920();
-    *reinterpret_cast<void**>(thisPtr) = &DAT_010933c8;
+    reinterpret_cast<EscortActorPackageData*>(thisPtr)->ConstructActorPackageData();
+    *reinterpret_cast<void**>(thisPtr) = &GuardActorPackageData_vtable;
     *reinterpret_cast<int*>(reinterpret_cast<char*>(thisPtr) + 0x8) = 0;
     *reinterpret_cast<int*>(reinterpret_cast<char*>(thisPtr) + 0xc) = 0;
     *reinterpret_cast<float*>(reinterpret_cast<char*>(thisPtr) + 0x10) = 0.0f;
@@ -65,6 +65,7 @@ PTYPE PatrolActorPackageData::GetPackageType()
 
 // Stores the actor and package, resets counters, and if the package is valid and has patrol data, initializes the patrol from the actor's position.
 // @fnv 0x009f2ba0
+// src: XBOX_RETAIL_PDB 0x009f2ba0
 // pdb: PatrolActorPackageData::Init | PatrolPackage.obj | retail, upstream name already matches, high
 // pdb params: apActor, apPackage
 // pdb locals: bvalid
@@ -95,6 +96,7 @@ class BGSMessageInitAccess
 
 // Returns the reference from the pack's icon form if it resolves to one, otherwise falls back to the actor's linked reference.
 // @fnv 0x009f2d40
+// src: XBOX_DEBUG_PDB 0x009f2d40
 // pdb: PatrolActorPackageData::GetCurrentReference | PatrolPackage.obj | debug, call graph, medium
 TESObjectREFR* __cdecl PatrolActorPackageData::GetPatrolReference(Actor* apActor, TESPackage* apPack)
 {
@@ -123,7 +125,7 @@ TESObjectREFR* __cdecl PatrolActorPackageData::GetPatrolReference(Actor* apActor
     return pinitialReference;
 }
 
-namespace fnv_009f30d0 {
+namespace fnv_SetCurrentReference {
 struct RefExtraHelper
 {
     const ExtraDataList* GetExtra() const;
@@ -139,11 +141,11 @@ struct PatrolHelper
 };
 void __cdecl ClampInt(unsigned int*, int, int);
 
-}  // namespace fnv_009f30d0
-using fnv_009f30d0::RefExtraHelper;
-using fnv_009f30d0::ExtraHelper;
-using fnv_009f30d0::PatrolHelper;
-using fnv_009f30d0::ClampInt;
+}  // namespace fnv_SetCurrentReference
+using fnv_SetCurrentReference::RefExtraHelper;
+using fnv_SetCurrentReference::ExtraHelper;
+using fnv_SetCurrentReference::PatrolHelper;
+using fnv_SetCurrentReference::ClampInt;
 
 // @fnv 0x009f30d0
 // src: XBOX_RETAIL_PDB 0x009f30d0
@@ -205,6 +207,7 @@ struct PatrolCleanupAccess
     void PatrolActorPackageData_ClearReservedPatrolRef();
 };
 // @fnv 0x009f2a70
+// src: XBOX_RETAIL_PDB 0x009f2a70
 // pdb: PatrolActorPackageData::~PatrolActorPackageData | PatrolPackage.obj | retail, upstream name already matches, high
 PatrolActorPackageData::~PatrolActorPackageData()
 {
@@ -219,6 +222,7 @@ PatrolActorPackageData::~PatrolActorPackageData()
 
 
 // @fnv 0x009f33d0
+// src: XBOX_RETAIL_PDB 0x009f33d0
 // pdb: PatrolActorPackageData::SaveGame | PatrolPackage.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 // pdb locals: isaveGameCount, i, pref
@@ -346,7 +350,7 @@ bool PatrolActorPackageData::SetNextReferenceForPatrol(bool abWaitForOccupiedPoi
     return bResult;
 }
 
-namespace fnv_009f31c0 {
+namespace fnv_ResumeRepeatablePatrol {
 struct PatrolRefStub
 {
     virtual void v000();
@@ -477,13 +481,14 @@ struct PatrolRefStub
     virtual NiPoint3* GetPos();
     PatrolTarget* GetTarget();
 };
-extern float DAT_01016970;
+extern float g_fPrjMaxDistance_01016970;
 
-}  // namespace fnv_009f31c0
-using fnv_009f31c0::PatrolRefStub;
-using fnv_009f31c0::DAT_01016970;
+}  // namespace fnv_ResumeRepeatablePatrol
+using fnv_ResumeRepeatablePatrol::PatrolRefStub;
+using fnv_ResumeRepeatablePatrol::g_fPrjMaxDistance_01016970;
 
 // @fnv 0x009f31c0
+// src: XBOX_RETAIL_PDB 0x009f31c0
 // pdb: PatrolActorPackageData::ResumeRepeatablePatrol | PatrolPackage.obj | retail, call graph (shared callers), high
 // pdb params: aActorPos
 // pdb locals: iSegmentStartRef, psegmentEndRef, bbestOverallDirection, ibestOverallStartRef, psegmentStartPos, psegmentEndPos, bfoundOverallSolution, bSegmentDirection, count, fbestOverallFlatDistSqrToSegment, psegmentStartRef, i, pnewExtra, pnewRef, patrolSegment, actorToSegment, fflatDistSqrToSegment
@@ -502,7 +507,7 @@ void PatrolActorPackageData::SelectClosestPatrolPoint(const NiPoint3& aActorPos)
     if (!pR)
         return;
     NiPoint3* pPt = pR->GetPos();
-    float afThirdFloatArgument = DAT_01016970;
+    float afThirdFloatArgument = g_fPrjMaxDistance_01016970;
     int iWinner = 0;
     bool bBest = true;
     bool bSuccess = false;
@@ -678,6 +683,7 @@ struct PatrolReferenceArrayAccess : BSSimpleArray<unsigned int, 1024>
 };
 // Removes a patrol reference: if it is the active one, resets state; otherwise erases it from the array and adjusts the active index.
 // @fnv 0x009f2c30
+// src: XBOX_RETAIL_PDB 0x009f2c30
 // pdb: PatrolActorPackageData::HandleDeletedReference | PatrolPackage.obj | retail, vtable slot, high
 // pdb params: apDeletedObj
 // pdb locals: i

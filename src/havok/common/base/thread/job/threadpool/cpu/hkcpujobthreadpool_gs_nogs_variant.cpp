@@ -7,22 +7,22 @@
 
 // src/havok/common/base/thread/job/threadpool/cpu/hkcpujobthreadpool.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/thread/job/threadpool/cpu/hkcpujobthreadpool.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00d2ced0
+struct PerformVoidOperation_Class
 {
     void PerformVoidOperation();
 };
-struct FUN_00d2d330_shell
+struct setNumThreads_Class
 {
     void hkCpuJobThreadPool_addThread();
     void hkCpuJobThreadPool_removeThread();
     void hkCpuJobThreadPool_setNumThreads(int numThreads);
 };
-struct FUN_00d2ce30_shell
+struct hkCpuJobThreadPool_isProcessing_Class
 {
     unsigned char m_ucValue;
     bool hkCpuJobThreadPool_isProcessing();
 };
-struct FUN_00d2ce90_class
+struct waitForCompletion_Class
 {
     unsigned char padding_000[0x12c];
     void* m_uiFilterValue;
@@ -33,7 +33,7 @@ struct FUN_00d2ce90_class
     void hkCpuJobThreadPool_waitForCompletion();
 };
 int __fastcall hkSemaphore_acquire(void*);
-struct FUN_00d2d380
+struct ConstructThreadPoolCinfo_Class
 {
     int m0;
     int m4;
@@ -43,46 +43,46 @@ struct FUN_00d2d380
     int m14;
     int m18;
     const char* m1c;
-    FUN_00d2d380();
+    ConstructThreadPoolCinfo_Class();
 };
-struct FUN_00d2ce40_cls
+struct hkCpuJobThreadPool_getNumThreads_Class
 {
     int hkCpuJobThreadPool_getNumThreads();
 };
-class FUN_00d2cf00
+class DestroyCpuJobThreadPool_Class
 {
   public:
-    ~FUN_00d2cf00() throw();
+    ~DestroyCpuJobThreadPool_Class() throw();
 };
-class hkMemoryAllocatorXd2d3b0
+class DestroyIfFlagged_hkMemoryAllocatorX
 {
   public:
-    virtual ~hkMemoryAllocatorXd2d3b0() throw();
+    virtual ~DestroyIfFlagged_hkMemoryAllocatorX() throw();
     virtual void* AllocateMemoryBlock(int iNumBytes) throw();
     virtual void ReleaseBlock(void* p, int iNumBytes) throw();
 };
-struct hkMemoryRouterXd2d3b0
+struct DestroyIfFlagged_hkMemoryRouterX
 {
     int m_00;
     int m_04;
     int m_08;
     int m_0c;
-    hkMemoryAllocatorXd2d3b0* m_pStreamAllocator;
+    DestroyIfFlagged_hkMemoryAllocatorX* m_pStreamAllocator;
 
-    hkMemoryAllocatorXd2d3b0& heap()
+    DestroyIfFlagged_hkMemoryAllocatorX& heap()
     {
         return *m_pStreamAllocator;
     }
 };
-extern "C" hkMemoryRouterXd2d3b0& __cdecl hkMemoryRouter_getInstance() throw();
-class hkObjd2d3b0 : public FUN_00d2cf00
+extern "C" DestroyIfFlagged_hkMemoryRouterX& __cdecl hkMemoryRouter_getInstance() throw();
+class DestroyIfFlagged_hkObj : public DestroyCpuJobThreadPool_Class
 {
   public:
-    hkObjd2d3b0* DestroyIfFlagged(unsigned int uiFlags) throw();
+    DestroyIfFlagged_hkObj* DestroyIfFlagged(unsigned int uiFlags) throw();
 
     static void operator delete(void* p) throw()
     {
-        hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<hkObjd2d3b0*>(p)->GetAllocationSize());
+        hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<DestroyIfFlagged_hkObj*>(p)->GetAllocationSize());
     }
     int GetAllocationSize() const
     {
@@ -92,7 +92,7 @@ class hkObjd2d3b0 : public FUN_00d2cf00
 class ElemD2CD
 {
   public:
-    void FUN_00d04390(int flag);
+    void wait_Class(int flag);
     int unk00[12];
 };
 class OwnerD2CD
@@ -109,13 +109,13 @@ class OwnerD2CD
 
     void hkCpuJobThreadPool_processAllJobs(int queue, int firstJobType_unused);
 };
-extern char DAT_010ce774;
-extern char DAT_0102e388;
+extern char hkCpuJobThreadPool_vtable;
+extern char hkBaseObject_vtable;
 void hkReferencedObject_setLockMode(int);
 struct EventObjD2C
 {
-    void ForwardCall_00d04370();
-    void FUN_00d04390(int);
+    void CloseSemaphoreHandle();
+    void wait_Class(int);
 };
 struct ThreadObjD2C
 {
@@ -132,7 +132,7 @@ struct ThreadObjD2C
     int unk24;
     int unk28;
     EventObjD2C m_pTail;
-    void hkThread_stopThread_ForwardCall_00d87a70();
+    void StopThread();
 };
 struct VBaseD2C
 {
@@ -149,7 +149,7 @@ struct ClsD2C : VBaseD2C, ArrBaseD2C
 {
     int m_uiItemCount;
     void hkCpuJobThreadPool_waitForCompletion();
-    void ProcessEntries_00d2cf00();
+    void DestroyCpuJobThreadPool();
 };
 
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* lpThreadAttributes, unsigned long dwStackSize,
@@ -170,7 +170,7 @@ struct THREADNAME_INFO
     unsigned long dwFlags;
 };
 
-struct Thr_00d87940
+struct hkThread_Thr
 {
     unsigned int m0;
     unsigned int m4;
@@ -180,11 +180,11 @@ struct Thr_00d87940
 };
 
 // @fnv 0x00d87940
-// src: HAVOK_LIB 0x00d87940
+// src: XBOX_RETAIL_PDB 0x00d87940
 // pdb: hkThread::startThread | hkWin32Thread.obj | retail, upstream name already matches, high
 // pdb params: func, arg, name, stackSize
 // pdb locals: tempThreadId, info
-int Thr_00d87940::hkThread_startThread(unsigned long func, unsigned long arg, const char* name, unsigned long stackSize)
+int hkThread_Thr::hkThread_startThread(unsigned long func, unsigned long arg, const char* name, unsigned long stackSize)
 {
     m0 = (unsigned int)CreateThread(0, stackSize, (unsigned long(__stdcall*)(void*))func, (void*)arg, 0, &arg);
     if (m0 == 0)

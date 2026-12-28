@@ -18,11 +18,11 @@ public:
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
-    virtual int GetTexture_00e902d0();
+    virtual int ScalarDeletingDestructor();
     virtual char IsTextureLocked();
     virtual void SetTextureLocked(bool v);
 
-    const NiPixelFormatStandIn* CreateSurf_00e90340(DynamicTextureStandIn* pkTexture, bool bDynamic);
+    const NiPixelFormatStandIn* CreateSurf(DynamicTextureStandIn* pkTexture, bool bDynamic);
 
     NiDX9RendererStandIn* m_pOwnerShader;
     TextureSurface* m_pkCubeMapTexture;

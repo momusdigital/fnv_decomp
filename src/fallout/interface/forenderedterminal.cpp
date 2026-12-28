@@ -5,10 +5,10 @@
 #include "../../../include/FORenderedTerminal.h"
 #define FNV_FOURFLOATVECTOR_NO_SSE
 // 0x007feeb0 constructs four-float color/viewport values with four-byte alignment (shared SIMD extent 1897 vs 1940).
-struct TerminalColorViewport_007feeb0
+struct FORenderedTerminal_TerminalColorViewport
 {
     float x, y, z, w;
-    TerminalColorViewport_007feeb0(float, float, float, float);
+    FORenderedTerminal_TerminalColorViewport(float, float, float, float);
 };
 
 #undef FNV_FOURFLOATVECTOR_NO_SSE
@@ -52,10 +52,10 @@ public:
     void Normalize();
     float Length() const;
 
-    LocalVector3 Diff_00b13040(const LocalVector3& other) const;
-    LocalVector3 FUN_00b12890(const FloatMatrix3& matrix) const;
-    LocalVector3 FUN_00b12810(const LocalVector3& other) const;
-    void Normalize_00b12790();
+    LocalVector3 Compute(const LocalVector3& other) const;
+    LocalVector3 TransformByMatrix(const FloatMatrix3& matrix) const;
+    LocalVector3 Cross_fnv(const LocalVector3& other) const;
+    void CVec3_Normalize();
     void __thiscall SubtractIntoVector(LocalVector3* dest, void* context);
     void __thiscall Unitize_004a0c10();
 // src: GUESS 0x00439ef0 (confidence: high)
@@ -63,7 +63,7 @@ public:
     {
         return LocalVector3(x - other.x, y - other.y, z - other.z);
     }
-    float FUN_004a7290() const
+    float BSMultiBound_QShape() const
     {
         return x * x + y * y + z * z;
     }
@@ -76,167 +76,169 @@ struct ShadowSceneNode;
 
 
 // @fnv 0x007ffad0
-// src: COMMUNITY 0x007ffad0
+// src: XBOX_DEBUG_PDB 0x007ffad0
 // pdb: FORenderedTerminal::GetParentNodeToRender | FORenderedTerminal.obj | debug, upstream name already matches, high
 NiAVObject* FORenderedTerminal::GetParentNodeToRender()
 {
     return NiAdditionalGeometryData::GetShadowSceneNodeForIndex(1);
 }
 
-struct GlobalObjectO2_0045cfe0
+struct ConstructIntSetting_GlobalObjectO2
 {
-    void ProcessAndReturnValue_0045ce80(int);
+    void SetValue_0045ce80(int);
 };
 
-GlobalObjectO2_0045cfe0 g_011f9148;
+ConstructIntSetting_GlobalObjectO2 iFadeNodeMinNearDistance;
 
 // @fnv 0x007ffb60
+// src: XBOX_DEBUG_PDB 0x007ffb60
 // pdb: BSFadeNode::SetMinNearDistance | FORenderedTerminal.obj | debug, call graph, medium
 // pdb params: aiDist
 void ForwardToGlobalObject(int aiValue)
 {
-    g_011f9148.ProcessAndReturnValue_0045ce80(aiValue);
+    iFadeNodeMinNearDistance.SetValue_0045ce80(aiValue);
 }
 
-namespace fnv_007ffb80 {
-struct GlobalObject2_0040c150
+namespace fnv_QMinNearDistance {
+struct SettingT_GameSettingCollection_GlobalObject2
 {
     int* Int(void);
 };
-struct GlobalObjectO2_0045cfe0
+struct ConstructIntSetting_GlobalObjectO2
 {
     int* Int(void);
 };
-extern GlobalObjectO2_0045cfe0 g_011f9148;
+extern ConstructIntSetting_GlobalObjectO2 iFadeNodeMinNearDistance;
 
 // @fnv 0x007ffb80
-// src: XBOX_PDB 0x007ffb80
+// src: XBOX_DEBUG_PDB 0x007ffb80
 // pdb: BSFadeNode::QMinNearDistance | FORenderedTerminal.obj | debug, upstream name already matches, high
 int BSFadeNode_QMinNearDistance()
 {
-    return *g_011f9148.Int();
+    return *iFadeNodeMinNearDistance.Int();
 }
-}  // namespace fnv_007ffb80
+}  // namespace fnv_QMinNearDistance
 
-struct FUN_00456630_helper
+struct NiAVObject_helper
 {
     bool __thiscall NiAVObject_GetBit(unsigned int);
 };
 
-struct FUN_007ff8e0_shell
+struct QFadedIn_Class
 {
     bool NiAVObject_QFadedIn();
 };
 
 // @fnv 0x007ff8e0
-// src: XBOX_PDB 0x007ff8e0
+// src: XBOX_DEBUG_PDB 0x007ff8e0
 // pdb: NiAVObject::QFadedIn | FORenderedTerminal.obj | debug, upstream name already matches, high
-bool FUN_007ff8e0_shell::NiAVObject_QFadedIn()
+bool QFadedIn_Class::NiAVObject_QFadedIn()
 {
-    return reinterpret_cast<FUN_00456630_helper*>(this)->NiAVObject_GetBit(0x4000);
+    return reinterpret_cast<NiAVObject_helper*>(this)->NiAVObject_GetBit(0x4000);
 }
 
-struct FUN_007ff8c0_shell : public FUN_007ff8e0_shell
+struct BSFadeNode_View : public QFadedIn_Class
 {
     bool BSFadeNode_IsFadedIn();
 };
 // @fnv 0x007ff8c0
-// src: COMMUNITY 0x007ff8c0
+// src: XBOX_DEBUG_PDB 0x007ff8c0
 // pdb: BSFadeNode::QFadingFlag | FORenderedTerminal.obj | debug, object-file gap fill, medium
-bool FUN_007ff8c0_shell::BSFadeNode_IsFadedIn()
+bool BSFadeNode_View::BSFadeNode_IsFadedIn()
 {
     return NiAVObject_QFadedIn();
 }
 
-struct FUN_004bc1f0_S
+struct SetTranslate_Class
 {
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    void SetTranslate_004bc1f0(float, float, float);
 };
-extern float DAT_01078bb0;
-struct FUN_007ff900_This
+extern float kFloat_30490;
+struct FORenderedTerminal_View
 {
     void UpdateSynchTimeNode();
 };
 // @fnv 0x007ff900
+// src: XBOX_RETAIL_PDB 0x007ff900
 // pdb: FORenderedTerminal::PostDraw | FORenderedTerminal.obj | retail, object-file run extension, high
 // pdb locals: proot, UpdateData
-void FUN_007ff900_This::UpdateSynchTimeNode()
+void FORenderedTerminal_View::UpdateSynchTimeNode()
 {
     NiAVObject* proot;
     proot = (NiAVObject*)((BSAudio*)this)->GetSynchTime();
     if (proot)
     {
-        ((FUN_004bc1f0_S*)proot)->NiAVObject_SetTranslate_004bc1f0(DAT_01078bb0, 0.0f, 0.0f);
+        ((SetTranslate_Class*)proot)->SetTranslate_004bc1f0(kFloat_30490, 0.0f, 0.0f);
         NiUpdateData UpdateData(0.0f, 0, 0);
         ((NiNode*)proot)->Update(UpdateData);
     }
 }
 
 struct V3;
-struct FUN_00440460_S
+struct NiAVObject_View
 {
     void NiAVObject_SetTranslate(V3 const*);
 };
 struct BSRenderedTexture;
-struct FUN_007ff7c0_shell : public BSAudio, public FUN_00440460_S
+struct FORenderedMenu_View : public BSAudio, public NiAVObject_View
 {
     void FORenderedTerminal_Draw(BSRenderedTexture* apTarget, NiRenderer::ClearFlags aeClearMode, BSRenderedTexture* apSwapTarget);
-    void Render_007fba00(BSRenderedTexture*, int, int);
+    void FORenderedMenu_Draw(BSRenderedTexture*, int, int);
 };
 // @fnv 0x007ff7c0
-// src: COMMUNITY 0x007ff7c0
+// src: XBOX_RETAIL_PDB 0x007ff7c0
 // pdb: FORenderedTerminal::Draw | FORenderedTerminal.obj | retail, upstream name already matches, high
 // pdb params: apTarget, aeClearMode, apSwapTarget
 // pdb locals: proot, UpdateData
-void FUN_007ff7c0_shell::FORenderedTerminal_Draw(BSRenderedTexture* apTarget, NiRenderer::ClearFlags aeClearMode,
+void FORenderedMenu_View::FORenderedTerminal_Draw(BSRenderedTexture* apTarget, NiRenderer::ClearFlags aeClearMode,
                                       BSRenderedTexture* apSwapTarget)
 {
     NiAVObject* proot = (NiAVObject*)GetSynchTime();
     if (proot)
     {
-        ((FUN_00440460_S*)proot)->NiAVObject_SetTranslate((V3 const*)((char*)this + 0xd8));
+        ((NiAVObject_View*)proot)->NiAVObject_SetTranslate((V3 const*)((char*)this + 0xd8));
         NiUpdateData UpdateData(0.0f, false, false);
         ((NiNode*)proot)->Update(UpdateData);
     }
-    Render_007fba00(apTarget, 1, 0);
+    FORenderedMenu_Draw(apTarget, 1, 0);
 }
 
 struct Flt
 {
     operator unsigned int();
 };
-extern Flt g_011db63c;
+extern Flt g_spTerminalStaticGeometry;
 void ForwardToGlobalObject(int param);
 int __cdecl BSFadeNode_QMinNearDistance();
-struct FUN_007ffaf0_shell
+struct FadeOut_Class
 {
     void FORenderedTerminal_FadeOut();
 };
 
-// If g_011db63c is set, saves and restores the value from FUN_007ffb80 around ForwardToGlobalObject(0) and SetRange(0,0); then sets byte 0xec to 1 and float 0xe8 to 1.0.
+// If g_spTerminalStaticGeometry is set, saves and restores the value from QMinNearDistance around ForwardToGlobalObject(0) and SetRange(0,0); then sets byte 0xec to 1 and float 0xe8 to 1.0.
 // @fnv 0x007ffaf0
-// src: XBOX_PDB 0x007ffaf0
+// src: XBOX_RETAIL_PDB 0x007ffaf0
 // pdb: FORenderedTerminal::FadeOut | FORenderedTerminal.obj | retail, upstream name already matches, high
 // pdb locals: iminNear
-void FUN_007ffaf0_shell::FORenderedTerminal_FadeOut()
+void FadeOut_Class::FORenderedTerminal_FadeOut()
 {
-    if ((unsigned int)g_011db63c)
+    if ((unsigned int)g_spTerminalStaticGeometry)
     {
         int iSavedValue = BSFadeNode_QMinNearDistance();
         ForwardToGlobalObject(0);
-        ((BSFadeNode*)(unsigned int)g_011db63c)->SetRange(0.0f, 0.0f);
+        ((BSFadeNode*)(unsigned int)g_spTerminalStaticGeometry)->SetRange(0.0f, 0.0f);
         ForwardToGlobalObject(iSavedValue);
     }
     ((char*)this)[0xec] = 1;
     *(float*)((char*)this + 0xe8) = 1.0f;
 }
 
-struct FUN_007ff820_shell : public FUN_007ff7c0_shell
+struct OnIdle_Class : public FORenderedMenu_View
 {
     bool UpdateAudioFallback();
 };
 
-struct AudioClock : public FUN_007ff8c0_shell
+struct AudioClock : public BSFadeNode_View
 {
 };
 struct AudioFallback
@@ -244,25 +246,26 @@ struct AudioFallback
 };
 
 float __fastcall GetFieldB4Float(AudioClock* clock);
-bool __fastcall UpdateScreenEffect(FUN_007ff820_shell* surface);
+bool __fastcall UpdateScreenEffect(OnIdle_Class* surface);
 void __fastcall SetRenderedMenu(AudioFallback* fallback);
 AudioFallback* __stdcall InterfaceManager_GetSingleton(int mode);
 
 // @fnv 0x007ff820
+// src: XBOX_RETAIL_PDB 0x007ff820
 // pdb: FORenderedTerminal::OnIdle | FORenderedTerminal.obj | retail, object-file run extension, high
-bool FUN_007ff820_shell::UpdateAudioFallback()
+bool OnIdle_Class::UpdateAudioFallback()
 {
     if (*((unsigned char*)this + 0xec))
     {
-        if (!g_011db63c || !((AudioClock*)(unsigned int)g_011db63c)->BSFadeNode_IsFadedIn() ||
-            *((float*)((char*)this + 0xe8)) == GetFieldB4Float((AudioClock*)(unsigned int)g_011db63c))
+        if (!g_spTerminalStaticGeometry || !((AudioClock*)(unsigned int)g_spTerminalStaticGeometry)->BSFadeNode_IsFadedIn() ||
+            *((float*)((char*)this + 0xe8)) == GetFieldB4Float((AudioClock*)(unsigned int)g_spTerminalStaticGeometry))
         {
             SetRenderedMenu(InterfaceManager_GetSingleton(0));
             return true;
         }
         else
         {
-            *((float*)((char*)this + 0xe8)) = GetFieldB4Float((AudioClock*)(unsigned int)g_011db63c);
+            *((float*)((char*)this + 0xe8)) = GetFieldB4Float((AudioClock*)(unsigned int)g_spTerminalStaticGeometry);
         }
     }
     return UpdateScreenEffect(this);
@@ -440,14 +443,14 @@ bool RenderedTerminalStandIn::HandleClick(bool abDown, int aiX, int aiY)
 
 struct FloatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern FloatSetting g_011db674, g_011db65c, g_011db62c, g_011db614, g_01203144, g_01203150, g_011db5ec;
-extern unsigned DAT_011a0bb0;
-extern unsigned char DAT_011f9426;
-extern int DAT_011f9434;
-extern float DAT_010559cc, DAT_01016264;
-extern double DAT_0101de30, DAT_01023128, DAT_01021928;
+extern FloatSetting fRenderedTerminalScanlineScale, fRenderedTerminalZoom, fRenderedTerminalHPos, fRenderedTerminalVPos, fNearDistance, fDefaultFOV, fRenderedTerminalFOV;
+extern unsigned g_pTerminalModelPath;
+extern unsigned char xg_b_11f9426;
+extern int xg_i_11f9434;
+extern float kFloat_1p57_010559cc, kFloat_0p75_01016264;
+extern double kDouble_0p75, kDouble_0p0174533, kDouble_3;
 struct Name
 {
     unsigned interned;
@@ -530,12 +533,13 @@ struct Manager
 {
     Resource* Load(unsigned, int, int, int, int, int);
 };
-extern Manager* DAT_011c3b3c;
+extern Manager* g_modelLoader_011c3b3c;
 void __cdecl MarkLoaded(Resource*);
 void* __cdecl operator new(unsigned);
 void __cdecl operator delete(void*);
 struct Camera : Resource
 {
+    static void operator delete(void* memory, unsigned int size);
     int f04, f08, f0c, f10, f14, f18, f1c, f20, f24, f28, f2c, f30, f34, f38, f3c;
     int f40, f44, f48, f4c, f50, f54, f58, f5c, f60, f64, f68, f6c, f70, f74, f78, f7c;
     int f80, f84, f88, f8c, f90, f94, f98, f9c, fa0, fa4, fa8, fac, fb0, fb4, fb8, fbc;
@@ -543,13 +547,14 @@ struct Camera : Resource
     int f100, f104, f108, f10c, f110;
     static void* operator new(unsigned);
     Camera();
-    void SetViewport(const TerminalColorViewport_007feeb0&);
+    void SetViewport(const FORenderedTerminal_TerminalColorViewport&);
     void SetScale(float);
     void SetNearFar(float);
     void SetFrustum(const Frustum&);
 };
 struct Controller
 {
+    static void operator delete(void* memory, unsigned int size);
     int f00, f04, f08, f0c, f10, f14, f18;
     static void* operator new(unsigned);
     Controller();
@@ -636,10 +641,10 @@ struct Backend
 Backend* __cdecl GetBackend(int);
 struct Colors
 {
-    bool GetColor(TerminalColorViewport_007feeb0&);
+    bool GetColor(FORenderedTerminal_TerminalColorViewport&);
 };
 Colors* __stdcall GetColors(int);
-extern Matrix DAT_011a9448;
+extern Matrix IDENTITY_011a9448_2;
 struct RenderNode
 {
     void SetMode(int, float);
@@ -652,27 +657,28 @@ struct RenderNode
     void FORenderedTerminal_InitLight();
     void Enable(int);
     void Toggle(int);
-    void SetColor(const TerminalColorViewport_007feeb0&);
+    void SetColor(const FORenderedTerminal_TerminalColorViewport&);
     void SetupPowerButtonScreen();
 };
 // Loads the screen and PowerButton nodes, builds a camera with frustum, sets screen/root/camera, updates, and creates the backend render object.
 // @fnv 0x007feeb0
+// src: XBOX_RETAIL_PDB 0x007feeb0
 // pdb: FORenderedTerminal::Initialize | FORenderedTerminal.obj | retail, string-set bridge, high
 // pdb locals: theta, mat2, fzoom, faspectDelta, fradius, pscreen, fr, pscreenObj, rot, newcolor, fHeightByWidth, inumlights, bloaded, pgeom, pexitButtonObj, pcam, mat1, port, UpdateData1, UpdateData2
 void RenderNode::SetupPowerButtonScreen()
 {
-    SetMode(1, *g_011db674.Setting_Float_00403e20());
+    SetMode(1, *fRenderedTerminalScanlineScale.Float_00403e20());
     bool createdCur = false;
     Resource* rootP = 0;
-    if (!(unsigned)g_011db63c)
+    if (!(unsigned)g_spTerminalStaticGeometry)
     {
-        rootP = DAT_011c3b3c->Load(DAT_011a0bb0, 0, 1, 0, 0, 0);
-        ((NodeHolder*)&g_011db63c)->Assign(rootP);
+        rootP = g_modelLoader_011c3b3c->Load(g_pTerminalModelPath, 0, 1, 0, 0, 0);
+        ((NodeHolder*)&g_spTerminalStaticGeometry)->Assign(rootP);
         MarkLoaded(rootP);
         createdCur = true;
     }
     else
-        rootP = (Resource*)(unsigned)g_011db63c;
+        rootP = (Resource*)(unsigned)g_spTerminalStaticGeometry;
     Resource* screenX = rootP->Find(Name("screen"));
     Resource* screenNode = screenX->GetNode();
     if (!screenNode)
@@ -683,31 +689,31 @@ void RenderNode::SetupPowerButtonScreen()
     else
         ((NodeHolder*)((char*)this + 0xe4))->Assign(kPower->Child(0)->AsNode());
     Matrix rotAM, rotB;
-    rotAM.RotateX(DAT_010559cc);
-    rotB.RotateY(DAT_010559cc);
+    rotAM.RotateX(kFloat_1p57_010559cc);
+    rotB.RotateY(kFloat_1p57_010559cc);
     rootP->SetRotation(rotB * rotAM);
-    float rate9 = *g_011db65c.Setting_Float_00403e20();
-    if (!Renderer_GetWidescreen() && !DAT_011f9426)
-        rate9 = (float)(rate9 * DAT_0101de30);
-    rootP->SetTranslation(rate9, *g_011db614.Setting_Float_00403e20(), *g_011db62c.Setting_Float_00403e20());
+    float rate9 = *fRenderedTerminalZoom.Float_00403e20();
+    if (!Renderer_GetWidescreen() && !xg_b_11f9426)
+        rate9 = (float)(rate9 * kDouble_0p75);
+    rootP->SetTranslation(rate9, *fRenderedTerminalVPos.Float_00403e20(), *fRenderedTerminalHPos.Float_00403e20());
     LocalVector3 akStart(0.f, 0, 0);
     rootP->SetPosition(akStart);
     Camera* cameraK = new Camera;
-    TerminalColorViewport_007feeb0 viewport(0.f, 1.f, 1.f, 0.f);
+    FORenderedTerminal_TerminalColorViewport viewport(0.f, 1.f, 1.f, 0.f);
     cameraK->SetViewport(viewport);
     Matrix frame5;
     frame5.SetColumn(0, 0.f, 0.f, 1.f);
     frame5.SetColumn(1, 1.f, 0.f, 0.f);
     frame5.SetColumn(2, 0.f, 1.f, 0.f);
-    cameraK->SetRotation(DAT_011a9448);
+    cameraK->SetRotation(IDENTITY_011a9448_2);
     cameraK->SetScale(1.f);
     Frustum frustum(0);
     frustum.farPlane = GetInterface()->GetFar();
-    frustum.nearPlane = *g_01203144.Setting_Float_00403e20();
+    frustum.nearPlane = *fNearDistance.Float_00403e20();
     cameraK->SetNearFar(frustum.farPlane / frustum.nearPlane);
-    float aspect6 = (double)(DAT_011f9426 ? DAT_011f9434 : Renderer_GetScreenHeight()) / Renderer_GetScreenWidth();
-    float scale4 = DAT_01016264;
-    float angle7 = (float)(*g_01203150.Setting_Float_00403e20() * DAT_01023128 * *g_011db5ec.Setting_Float_00403e20());
+    float aspect6 = (double)(xg_b_11f9426 ? xg_i_11f9434 : Renderer_GetScreenHeight()) / Renderer_GetScreenWidth();
+    float scale4 = kFloat_0p75_01016264;
+    float angle7 = (float)(*fDefaultFOV.Float_00403e20() * kDouble_0p0174533 * *fRenderedTerminalFOV.Float_00403e20());
     frustum.left = -tan_0057dd70(angle7) * scale4;
     frustum.right = tan_0057dd70(angle7) * scale4;
     frustum.bottom = -tan_0057dd70(angle7) * aspect6 * scale4;
@@ -724,15 +730,15 @@ void RenderNode::SetupPowerButtonScreen()
     FORenderedMenu_SetCamera(cameraK);
     Update();
     *(LocalVector3*)((char*)this + 0xd8) = GetRenderObject()->GetPosition();
-    GetRenderObject()->SetTranslation(DAT_01078bb0, 0.f, 0.f);
-    float radius = (float)(rootP->GetBound()->GetRadius() * DAT_01021928);
+    GetRenderObject()->SetTranslation(kFloat_30490, 0.f, 0.f);
+    float radius = (float)(rootP->GetBound()->GetRadius() * kDouble_3);
     void* aBackend = GetBackend(1)->Create(rootP, radius);
     if (!aBackend)
         FORenderedTerminal_InitLight();
     Enable(0);
     Toggle(0);
-    ((Resource*)(unsigned)g_011db63c)->SetFlag(8);
-    TerminalColorViewport_007feeb0 colorF(0.f, 0.f, 0.f, 0.f);
+    ((Resource*)(unsigned)g_spTerminalStaticGeometry)->SetFlag(8);
+    FORenderedTerminal_TerminalColorViewport colorF(0.f, 0.f, 0.f, 0.f);
     if (GetColors(3)->GetColor(colorF))
         SetColor(colorF);
     *(float*)((char*)this + 0xe8) = 1.f;
@@ -745,17 +751,17 @@ struct Sound376
     unsigned int state;
     ~Sound376()
     {}
-    bool FUN_00ad8830(bool abLoopPlayback);
+    bool Play(bool abLoopPlayback);
 };
 struct Audio376
 {
     Sound376 ResolveAudioHandle(const char* editorID, unsigned int flags);
 };
-Audio376* BSAudioManager_QInstance_00ad9060();
+Audio376* QInstance();
 // @fnv 0x007ffe40
-// src: XBOX_PDB 0x007ffe40
+// src: XBOX_RETAIL_PDB 0x007ffe40
 // pdb: FORenderedTerminal::PlayShutdownSound | FORenderedTerminal.obj | retail, string-set bridge, high
 void FORenderedTerminal_PlayShutdownSound()
 {
-    BSAudioManager_QInstance_00ad9060()->ResolveAudioHandle("OBJComputerTerminalPowerDown", 0x121).FUN_00ad8830(false);
+    QInstance()->ResolveAudioHandle("OBJComputerTerminalPowerDown", 0x121).Play(false);
 }

@@ -30,141 +30,141 @@
 #include "../../include/Setting.h"
 #include "../../include/PathingSolution.h"
 #include "../../include/BGSTerrainManager.h"
-struct FUN_006427a0_Class
+struct SetValue_Class
 {
     void SetValue(float value);
 };
-struct FUN_00642890_Class
+struct Sun_StopSunOcclusion_Class
 {
     void Sun_StopSunOcclusion();
 };
-struct GlobalObject_0040e0b0
+struct ConstructGameFloatSetting_GlobalObject
 {
     float* Float();
 };
-GlobalObject_0040e0b0 g_011ce00c;
+ConstructGameFloatSetting_GlobalObject fFollowWalkZoneMult;
 float ScaleByGlobalFloat(float value);
-extern Setting originalRuntimeFloatSetting289;
-extern double DAT_01011588;
+extern Setting fFollowMatchSpeedZoneWidth;
+extern double kDouble_0p5_01011588;
 float AddScaledSetting(float a);
-struct Helper_00644400
+struct BSSimpleArray_NavMeshTriangle_1024_InitialSetup_Helper
 {
     void BSSimpleArray_NavMeshTriangle_1024_InitialSetup(int, int);
 };
-extern int DAT_0104f3e8;
-struct FUN_006442b0_class
+extern int BSSimpleArray_UFollowerDist_vtable;
+struct ConstructFollowerDistArray_Class
 {
     void* vftable;
     void* BSSimpleArray_FollowerDist_1024_BSSimpleArray_FollowerDist_1024(int a);
 };
-extern int DAT_0104f3e8;
-struct GlobalObject_00869f00
+extern int BSSimpleArray_UFollowerDist_vtable;
+struct ConstructNavMeshArray_GlobalObject
 {
     int* p;
     void Clear(bool);
     void ResetPointer();
 };
-void GlobalObject_00869f00::Clear(bool b)
+void ConstructNavMeshArray_GlobalObject::Clear(bool b)
 {
     delete[] p;
     if (b)
         p = 0;
 }
-struct FUN_00644790_class
+struct BGSProjectile_GetExplosionTimer_Class
 {
     float BGSProjectile_GetExplosionTimer();
 };
-struct FUN_00645c20_Class
+struct GetShortAtOffset1C0_Class
 {
     unsigned short GetShortAtOffset1C0();
 };
-struct FUN_00645c80_Class
+struct IsFlagSet_Class
 {
     bool __thiscall IsFlagSet() const;
 };
-struct FUN_00645ca0_Class
+struct GetField14C_Class
 {
     float GetField14C();
 };
-struct FUN_00645cc0_class
+struct GetField150Float_Class
 {
     float GetField150Float();
 };
-struct FUN_00645ce0_class
+struct GetField154_Class
 {
     float GetField154();
 };
-struct FUN_00647ac0_Class
+struct GetByteAt0x62_Class
 {
     unsigned char GetByteAt0x62();
 };
-struct FUN_0064db00_class
+struct IsEmpty_Class
 {
     int GetFieldAtOffset10();
-    bool ForwardCall_0064db00();
+    bool IsEmpty();
 };
-struct FUN_0064db50_class
+struct ForwardAssignToCopy_Class
 {
     void __thiscall ApplyToCopy(int a, int b);
     void __thiscall ApplyToCopy_Thunk(int a, int b);
 };
-struct FUN_0064dbd0_Class
+struct GetValueComponents_Class
 {
-    void ProcessEntries_0064dda0();
-    void ForwardCall_0064dbd0();
+    void Value_0064dda0();
+    void GetValueComponents();
 };
-struct FUN_0064dc30_class
+struct GetFieldAtOffset10_Class
 {
     int __thiscall GetFieldAtOffset10();
 };
-struct FUN_0064de50_class
+struct FaceGenData_Iterator_ClearsData_Class
 {
     void InitAndReturn();
     void* FaceGenData_Iterator_ClearsData();
 };
-struct CF_0081c630
+struct ConstructMagicModelHitEffect_CF
 {
     void Init();
 };
-void CF_0081c630::Init()
+void ConstructMagicModelHitEffect_CF::Init()
 {}
-CF_0081c630* __fastcall InitAndReturn(CF_0081c630* p);
-extern "C" void __cdecl UpdateState_0064e2d0();
-struct FUN_0064de90_class
+ConstructMagicModelHitEffect_CF* __fastcall InitAndReturn(ConstructMagicModelHitEffect_CF* p);
+extern "C" void __cdecl GetMaxCountFor16ByteElements();
+struct GetCount_Class_0064de90
 {
-    void __thiscall max_size_0064de90();
+    void __thiscall GetCount();
 };
-struct FUN_0064deb0_Class
+struct Apply_Class
 {
     void Insert(int, int, int, int);
-    void ForwardToFUN0064df50(int a, int b, int c, int d);
+    void Insert_0064df50(int a, int b, int c, int d);
 };
-extern "C" void __cdecl Range_ProcessWithMoveCategory_0064e3f0(int, int, int);
-struct FUN_0064dee0_Class
+extern "C" void __cdecl DestroyElementsInRange(int, int, int);
+struct ForwardToHelper_Class
 {
     void __thiscall ForwardToHelper(int, int);
 };
 extern "C" void __cdecl Array_AllocateElements16Checked(int, int);
-struct FUN_0064df30_class
+struct Reserve_Class
 {
-    void __thiscall ForwardCall_0064df30(int a);
+    void __thiscall Reserve_0064df30(int a);
 };
-extern "C" void __cdecl Range_ForwardWithCategoryAndFlags_0064e630(void* a, void* b, void* c, void* d);
-struct FUN_0064e480_Class
+extern "C" void __cdecl ForwardUninitializedCopy(void* a, void* b, void* c, void* d);
+struct CopyRangeToUninitialized16Byte_Class
 {
-    void __thiscall ForwardCall_0064e480(void* a, void* b, void* c);
+    void __thiscall CopyRangeToUninitialized16Byte(void* a, void* b, void* c);
 };
-struct FUN_0065e9a0_holder
+struct PrintLoadBufferDebugMessage_holder
 {
     void PrintDebugMessage_Thunk(int* p);
 };
-void Object_ProcessEntries_0064e600(int* a, int* b, FUN_0065e9a0_holder* c);
+void DestroyRange16ByteElements(int* a, int* b, PrintLoadBufferDebugMessage_holder* c);
 extern "C" void __cdecl CopyConstructBlock(void*, void*);
-struct FUN_0064e7d0_class
+struct ForwardCopyConstructBlock_Class
 {
     void __thiscall CopyConstructBlock_Thunk(void* a, void* b);
 };
-extern "C" void __cdecl Object_DispatchIteratorRange_0064e920(int, int, int, int);
+extern "C" void __cdecl ForwardUninitializedFill(int, int, int, int);
 void __cdecl ForwardToHandler(int a, int b, int c, int d);
 struct DecalStub
 {
@@ -172,368 +172,368 @@ struct DecalStub
     float m_f;
     void NiMaterialProperty_SetShine(float c);
 };
-struct FUN_00657880_class
+struct IsMatrixDifferent_Class
 {
-    bool ProcessAndReturnValue_00658160(int);
+    bool IsMatrixEqual(int);
     bool operator==(int other);
 };
-struct FUN_00657be0_class
+struct AddToA_Class
 {
     int a;
     int b;
     void AddToA();
 };
-struct FUN_00658100
+struct GetMaxCountFor60ByteElements_Class
 {
-    void __thiscall Method_00658100();
+    void __thiscall GetMaxCountFor60ByteElements();
 };
-struct FUN_00657fd0
+struct Count_Class
 {
-    void __thiscall Method_00657fd0();
+    void __thiscall Count_00657fd0();
 };
-extern "C" void __cdecl Range_ProcessWithMoveCategory_00658bd0(int a1, int a2, int a3);
-struct FUN_00657ff0_Class
+extern "C" void __cdecl DestroyFloatRange(int a1, int a2, int a3);
+struct DestroyResidualRange_Class
 {
-    void ForwardCall_00657ff0(int a1, int a2);
+    void DestroyResidualRange(int a1, int a2);
 };
 extern "C" void __cdecl Array_AllocateElements60Checked(int a, int b);
-struct FUN_00658020_Class
+struct Alloc_Class
 {
-    void __thiscall ForwardCall_00658020(int a);
+    void __thiscall Alloc_00658020(int a);
 };
-struct FUN_00658130
+struct GetMaxCountFor136ByteElements_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
     int m_8;
-    void __thiscall Call_00658130();
+    void __thiscall GetMaxCountFor136ByteElements();
 };
-struct FUN_00658040
+struct GetCount_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
     int m_8;
     int m_C;
-    void __thiscall Call_00658040();
+    void __thiscall GetCount();
 };
-extern "C" void __cdecl Object_DispatchIteratorRange_00658c60(int, int, int);
-struct FUN_00658060_Class
+extern "C" void __cdecl DestroyResidualRange_00658c60(int, int, int);
+struct DestroyVectorElementRange_Class
 {
-    void __thiscall ForwardCall_00658060(int a, int b);
+    void __thiscall DestroyVectorElementRange(int a, int b);
 };
-void __cdecl Object_AllocateStorage_00658ca0(int a, int b);
-struct FUN_00658090_Class
+void __cdecl AllocateModelElementArray(int a, int b);
+struct Grow_Class
 {
-    void __thiscall ForwardCall_00658090(int a);
+    void __thiscall Grow(int a);
 };
-struct FUN_00658930_class
+struct GetSize_Class
 {
     unsigned int GetShortAtOffsetA() const;
 };
-extern "C" void __cdecl FUN_00659230(int, int);
-extern int DAT_01065870;
-struct FUN_00658aa0_class
+extern "C" void __cdecl ConstructModelEntryMap_Class(int, int);
+extern int BSTCaseInsensitiveStringMap_V_NiPointer_VEntry_BSFaceGenModelMap_vtable;
+struct Initialize_Class
 {
     void* vtbl;
-    void FUN_00659230(int a, int b);
-    FUN_00658aa0_class* __thiscall Initialize(int a, unsigned char b);
+    void ConstructModelEntryMap_Class(int a, int b);
+    Initialize_Class* __thiscall Initialize(int a, unsigned char b);
 };
 extern "C" void* __cdecl NiFreeAlias(void*);
-struct FUN_00658d30_class
+struct NiTStringMap_NiPointer_BSFaceGenModelMap_Entry
 {
-    void __thiscall FUN_00658d50();
-    void __thiscall ForwardCall_00658d30();
+    void __thiscall NiTStringTemplateMap_NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_NiPointer_BSFaceGenModelMap_Entry();
+    void __thiscall NiTStringMap_NiPointer_BSFaceGenModelMap_Entry_Destruct();
 };
-struct FUN_00659170
+struct ConstructWithoutInit_Class
 {
     void DoNothing();
-    FUN_00659170();
+    ConstructWithoutInit_Class();
 };
-struct FUN_00659210_Class
+struct NiTStringTemplateMap_NiTMap_char_const_TESForm_TESForm_HashChar_Class
 {
     int __thiscall NiTStringTemplateMap_NiTMap_char_const_TESForm_TESForm_HashChar(char a, int b);
 };
-struct FUN_006592f0
+struct DestroyEntryThroughVisitor_Class
 {
     void __thiscall operator()(void*);
 };
-void Object_InvokeCallbackForRange(void* a, void* b, FUN_006592f0* c);
-struct FUN_00659310_
+void Object_InvokeCallbackForRange(void* a, void* b, DestroyEntryThroughVisitor_Class* c);
+struct DeleteItemThroughVisitor_Class
 {
-    void __thiscall ForwardCall_00659310(void*);
+    void __thiscall DeleteItemThroughVisitor(void*);
 };
-void __cdecl ForEachItem(void* obj, void* end, FUN_00659310_* item);
-extern int DAT_010658b0;
-struct FUN_00659490_cls
+void __cdecl ForEachItem(void* obj, void* end, DeleteItemThroughVisitor_Class* item);
+extern int _NiTMap_PBDV_NiPointer_VEntry_BSFaceGenModelMap_vtable;
+struct InitArray_Class
 {
     void InitArray(int);
 };
-struct FUN_00659460_cls
+struct Construct_Class
 {
     int* m;
-    FUN_00659460_cls* Construct(int a);
+    Construct_Class* Construct(int a);
 };
-extern "C" void* DAT_00fdf07c;
-struct FUN_00659540_class
+extern "C" void* g_pfnCloseHandle;
+struct CallImportOnFieldAt8_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
-    void ForwardCall_00659540();
+    void CallImportOnFieldAt8();
 };
-struct FUN_0065cc30_class
+struct GetCountOf56ByteElements_Class
 {
-    int __thiscall EvaluateValue_0065cc30();
+    int __thiscall GetCountOf56ByteElements();
 };
-struct FUN_0065cc50_Class
+struct GetFieldAtOffset10_Class_0065cc50
 {
     int GetFieldAtOffset10();
 };
-struct FUN_0065cea0_class
+struct GetCount_Class_0065cea0
 {
-    int __thiscall GetPointerSpanCount_0065cea0();
+    int __thiscall GetCount();
 };
-struct FUN_0065cf90_class
+struct ConstructClearedIterator_Class
 {
     void FaceGenData_Iterator_Clears();
-    void* EvaluateValue_0065cf90();
+    void* ConstructClearedIterator();
 };
-struct FUN_0065cfb0_Class
+struct ClearIteratorBase_Class_0065cfb0
 {
-    void __thiscall FUN_0065d6e0();
-    void __thiscall ForwardCall_0065cfb0();
+    void __thiscall VBQ_Clear_Class();
+    void __thiscall ClearIteratorBase();
 };
-struct FUN_0065db40_class
+struct FaceGenData_Iterator_Clears_Class
 {
     void FaceGenData_Iterator_ClearsData();
     void* FaceGenData_Iterator_Clears();
 };
-void __cdecl Runtime_UpdateState_0065e2d0(int, int, int);
-struct FUN_0065db60_class
+void __cdecl DispatchDestroy12ByteRange(int, int, int);
+struct DestroyRange12ByteElements_Class
 {
-    void __thiscall ForwardCall_0065db60(int a, int b);
+    void __thiscall DestroyRange12ByteElements(int a, int b);
 };
-struct FUN_0065e020_class
+struct GetMaxCountFor12ByteElements_Class_0065e020
 {
-    void __thiscall ComputeValue_0065e020();
+    void __thiscall GetMaxCountFor12ByteElements();
 };
-struct FUN_0065db90_class
+struct CountItems_Class
 {
-    void __thiscall ForwardCall_0065db90();
+    void __thiscall CountItems();
 };
 extern "C" void __cdecl Array_AllocateElements12Checked(int, int);
-struct FUN_0065dbb0_class
+struct Alloc_Class_0065dbb0
 {
-    void __thiscall ForwardCall_0065dbb0(int arg);
+    void __thiscall Alloc_0065dbb0(int arg);
 };
-extern "C" void __cdecl Object_DispatchIteratorRange_0065e360(int, int, int);
-struct FUN_0065dbf0_class
+extern "C" void __cdecl DestroyRangeWithAllocator(int, int, int);
+struct DestroyStoredElementRange_Class
 {
     void CallWithThisOffset(int a, int b);
 };
-extern "C" void __cdecl Object_UpdateFields_0065e3a0(int, int);
-struct FUN_0065dc20_class
+extern "C" void __cdecl AllocateArrayOf8ByteElements(int, int);
+struct AllocateEightByteElements_Class
 {
-    void __thiscall ForwardCall_0065dc20(int a);
+    void __thiscall AllocateEightByteElements(int a);
 };
-extern "C" void __cdecl Runtime_UpdateState_0065e3f0(int a, int b, int c);
-struct FUN_0065dc60Class
+extern "C" void __cdecl DispatchDestroy32ByteRange(int a, int b, int c);
+struct DestroyRange32ByteElements_Class
 {
-    void ForwardCall_0065dc60(int a, int b);
+    void DestroyRange32ByteElements(int a, int b);
 };
-extern "C" void __cdecl Runtime_UpdateState_0065e430(int, int);
-struct FUN_0065dd50_Class
+extern "C" void __cdecl AllocateArrayOf32ByteElements(int, int);
+struct Alloc_Class_0065dd50
 {
-    void __thiscall ForwardCall_0065dd50(int a);
+    void __thiscall Alloc_0065dd50(int a);
 };
-struct FUN_0065dd70_Class
+struct GetMaxSizeFor44ByteVector_Class
 {
-    void __thiscall Helper_0065dd70();
+    void __thiscall GetMaxSizeFor44ByteVector();
 };
-extern "C" void __cdecl UpdateState_0065e0b0(void*);
+extern "C" void __cdecl GetMaxCountFor44ByteElements(void*);
 extern "C" void __cdecl Object_AllocateElementStorage(int, int);
-struct FUN_0065ddc0_class
+struct AllocateElementsViaAllocator_Class
 {
-    void __thiscall ForwardCall_0065ddc0(int a);
+    void __thiscall AllocateElementsViaAllocator(int a);
 };
-struct FUN_0065dde0_Class
+struct GetCount_Class_0065dde0
 {
-    void ComputeValue_0065e0e0();
-    void ForwardCall_0065dde0();
+    void GetMaxCountFor52ByteElements();
+    void GetCount();
 };
-extern "C" void __cdecl Range_ProcessWithMoveCategory_0065e510(int, int, int);
-struct FUN_0065de00_Class
+extern "C" void __cdecl DestroyValueRange(int, int, int);
+struct DestroyVectorContentsRange_Class
 {
-    void ForwardCall_0065de00(int a, int b);
+    void DestroyVectorContentsRange(int a, int b);
 };
-extern "C" void __cdecl Object_DispatchIteratorRange_0065e5a0(int, int, int);
-struct FUN_0065de80_Class
+extern "C" void __cdecl DestroyEntryRange(int, int, int);
+struct DestroyRange56ByteElements_Class
 {
-    void ForwardCall_0065de80(int a, int b);
+    void DestroyRange56ByteElements(int a, int b);
 };
-extern "C" void __cdecl Object_ProcessAndReturnValue_0065e5e0(int, int);
-struct FUN_0065deb0_Class
+extern "C" void __cdecl AllocateArrayOf56ByteElements(int, int);
+struct Alloc_Class_0065deb0
 {
-    void __thiscall ForwardCall_0065deb0(int arg);
+    void __thiscall Alloc_0065deb0(int arg);
 };
-extern "C" void __cdecl Runtime_ForwardCall_0065e630(void*, void*, void*);
-struct FUN_0065df10_class
+extern "C" void __cdecl DispatchDestroy28ByteRange(void*, void*, void*);
+struct DestroyRange28ByteElements_Class
 {
-    void __thiscall ForwardCall_0065df10(void* b, void* c);
+    void __thiscall DestroyRange28ByteElements(void* b, void* c);
 };
-void __cdecl Runtime_UpdateState_0065e670(int a, int b);
-struct FUN_0065df40_class
+void __cdecl AllocateArrayOf28ByteElements(int a, int b);
+struct allocate_Class
 {
-    void __thiscall ForwardCall_0065df40(int a);
+    void __thiscall allocate(int a);
 };
-struct FUN_0065df60_class
+struct max_size_Class_0065df60
 {
-    void UpdateState_0065e170();
-    void ForwardCall_0065df60();
+    void GetMaxCountFor88ByteElements();
+    void max_size();
 };
 extern "C" void __cdecl CallWithByteResult(int, int, int);
-struct FUN_0065df80_class
+struct Store_Class
 {
     void __thiscall CallWithByteResult_Thunk(int a, int b);
 };
-struct FUN_0065dfb0_Class
+struct allocate_Class_0065dfb0
 {
-    void __thiscall ForwardCall_0065dfb0(int a);
+    void __thiscall allocate(int a);
 };
-extern "C" void __cdecl Object_AllocateElementStorage_0065e700(int a, int b);
-struct FUN_0065dfd0_class
+extern "C" void __cdecl AllocateArrayOf88ByteItems(int a, int b);
+struct IsNotIdentical_Class
 {
     bool __thiscall FaceGenData_Iterator_AreIdentical(int);
     bool __thiscall IsNotIdentical(int);
 };
-struct FUN_0065e000_class
+struct FaceGenData_Iterator_Set_Class
 {
     int __thiscall FaceGenData_Iterator_Set_(int a, int b);
     int __thiscall FaceGenData_Iterator_Set(int a, int b);
 };
-struct FUN_0065e9a0
+struct PrintLoadBufferDebugMessage_Class
 {
     void __thiscall Destroy(void* p);
 };
-void Object_DestroyElementRange(void* a, void* b, FUN_0065e9a0* c);
-struct FUN_0065e9a0_t
+void Object_DestroyElementRange(void* a, void* b, PrintLoadBufferDebugMessage_Class* c);
+struct PrintLoadBufferDebugMessage_Class_0065e9a0
 {
     void __thiscall PrintDebugMessage_Thunk(void*);
 };
-void __cdecl Runtime_ProcessEntries_0065e850(void* a, void* b, void* c);
-struct FUN_0065ea00_class
+void __cdecl DestroyEach8ByteElement(void* a, void* b, void* c);
+struct AllocatorDestroy52Byte_Class_0065ea00
 {
-    void __thiscall ForwardCall_0065ea00(void*);
+    void __thiscall AllocatorDestroy52Byte(void*);
 };
-void __cdecl Object_ProcessEntries_0065e8e0(void* first, void* last, FUN_0065ea00_class* obj);
-struct FUN_0065ea60_class
+void __cdecl DestroyEach52ByteElement(void* first, void* last, AllocatorDestroy52Byte_Class_0065ea00* obj);
+struct AllocatorDestroy88Byte_Class_0065ea60
 {
-    void __thiscall ForwardCall_0065ea60(void*);
+    void __thiscall AllocatorDestroy88Byte(void*);
 };
-void Runtime_ProcessEntries_0065e970(void* p, void* e, void* obj);
-extern "C" void __cdecl Object_ForwardCall_0065eb00(int);
-struct FUN_0065e9c0_class
+void DestroyEach88ByteElement(void* p, void* e, void* obj);
+extern "C" void __cdecl DestroyInPlace32Byte(int);
+struct AllocatorDestroy32Byte_Class
 {
-    void __thiscall ForwardCall_0065e9c0(int arg);
+    void __thiscall AllocatorDestroy32Byte(int arg);
 };
-extern "C" void __cdecl Object_ForwardCall_0065eb10(void*);
-struct FUN_0065e9e0_Class
+extern "C" void __cdecl DestroyInPlace44Byte(void*);
+struct AllocatorDestroy44Byte_Class
 {
-    void __thiscall ForwardCall_0065e9e0(void* a);
+    void __thiscall AllocatorDestroy44Byte(void* a);
 };
-extern "C" void __cdecl Runtime_ForwardCall_0065eb30(int);
-struct FUN_0065ea20_Class
+extern "C" void __cdecl DestroyInPlace56Byte(int);
+struct AllocatorDestroy56Byte_Class
 {
-    void __thiscall ForwardCall_0065ea20(int a);
+    void __thiscall AllocatorDestroy56Byte(int a);
 };
-void Object_ForwardCall_0065eb40(int a);
-struct FUN_0065ea40_class
+void DestroyInPlace28Byte(int a);
+struct AllocatorDestroy28Byte_Class
 {
-    void ForwardCall_0065ea40(int a);
+    void AllocatorDestroy28Byte(int a);
 };
-void __cdecl Runtime_ForwardCall_0065eb50(void* a);
-struct FUN_0065ea60_cls
+void __cdecl DestroyInPlace88Byte(void* a);
+struct AllocatorDestroy88Byte_Class
 {
-    void __thiscall ForwardCall_0065ea60(void* a);
+    void __thiscall AllocatorDestroy88Byte(void* a);
 };
-struct FUN_0065ee70_class
+struct DestroyVector6Byte_Class_0065ee70
 {
-    void __thiscall FUN_0065ee70();
+    void __thiscall DestroyVector6Byte_Class();
 };
-struct FUN_0065ee30_class
+struct DestroyMemberAt4_Class
 {
-    void __thiscall ForwardCall_0065ee30();
+    void __thiscall DestroyMemberAt4();
 };
 extern "C" void __cdecl CallInterfaceWithResult(int, int, int);
-struct FUN_0065f2b0_class
+struct std_vector_float_std_allocator_float_Destroy_Class
 {
     void __thiscall std_vector_float_std_allocator_float_Destroy(int a, int b);
 };
-extern "C" void __cdecl Object_DispatchIteratorRange_0065f9a0(int, int, int);
-struct FUN_0065f400_class
+extern "C" void __cdecl DestroyMiniValueRange(int, int, int);
+struct DestroyRange6ByteElements_Class
 {
-    void __thiscall ForwardCall_0065f400(int a, int b);
+    void __thiscall DestroyRange6ByteElements(int a, int b);
 };
-struct FUN_0065f7c0_Class
+struct GetMaxCountFor6ByteElements_Class_0065f7c0
 {
-    void ComputeValue_0065f7c0();
+    void GetMaxCountFor6ByteElements();
 };
-struct FUN_0065f580_Class
+struct GetMaxSizeFor6ByteVector_Class
 {
-    void ForwardCall_0065f580();
+    void GetMaxSizeFor6ByteVector();
 };
-extern "C" void __cdecl Object_AllocateElementStorage_0065f9e0(int a, int b);
-struct FUN_0065f6c0_class
+extern "C" void __cdecl AllocateArrayOf6ByteItems(int a, int b);
+struct AllocateSixByteElements_Class
 {
-    void __thiscall ForwardCall_0065f6c0(int a);
+    void __thiscall AllocateSixByteElements(int a);
 };
 extern "C" void* __cdecl AllocateChecked(void*, void*);
-struct FUN_0065f7a0_Class
+struct std_allocator_char_allocate_Class
 {
     void* __thiscall std_allocator_char_allocate(void* arg);
 };
-extern "C" void __cdecl Object_DispatchIteratorRange_0065fde0(int, int, int, int);
-struct FUN_0065f890_class
+extern "C" void __cdecl UninitializedCopyShortPoints(int, int, int, int);
+struct CopyElementRangeToDest_Class
 {
-    void __thiscall ForwardCall_0065f890(int a1, int a2, int a3);
+    void __thiscall CopyElementRangeToDest(int a1, int a2, int a3);
 };
-extern "C" void __cdecl Object_ProcessAndReturnValue_0065fea0(int, int, int, int);
-struct FUN_0065f930_Class
+extern "C" void __cdecl CopyByteRangeWithAllocator(int, int, int, int);
+struct _Ucopy_Class
 {
-    void __thiscall ForwardCall_0065f930(int a, int b, int c);
+    void __thiscall _Ucopy(int a, int b, int c);
 };
 extern "C" void _NiFreeAlias(void*);
-extern void* DAT_010658d0;
-struct FUN_00658e70_cls : public NiTPointerMap<int, int>
+extern void* NiTMapBase_V_DFALL_V_NiTMapItem_PBDV_NiPointer_VEntry_BSFaceGenModelMap_vtable;
+struct NiTMapBase_DFALL_NiTMapItem_char_const_NiPointer_BSFaceGenModelMap_Entry_char_const_NiPointer_BSFaceGenModelMap_Entry_View : public NiTPointerMap<int, int>
 {
-    void SetVtableAndProcessState_00658e70();
+    void NiTMapBase_DFALL_NiTMapItem_char_const_NiPointer_BSFaceGenModelMap_Entry_char_const_NiPointer_BSFaceGenModelMap_Entry_Destruct();
 };
 struct Flt
 {
     operator unsigned int();
 };
-struct FUN_00b64d60_Class
+struct UpdateQueries_Class
 {
     void __thiscall UpdateQueries();
 };
-struct FUN_00642860_Class
+struct Sun_View
 {
     void Sun_StartSunOcclusion();
 };
-extern Setting originalRuntimeFloatSetting332;
-extern Setting originalRuntimeFloatSetting333;
+extern Setting fAVDUnarmedDamageMult;
+extern Setting fAVDUnarmedDamageBase;
 float AiFormulas_AVDeriveUnarmedDamage(GameSettingCollection* apActor, int aiWhich);
-struct FUN_00644350_Class
+struct IsGreaterThan_Class_00644350
 {
     bool IsGreaterThan(int a);
 };
 int CompareObjects(int a, int b);
 void* __cdecl operator new(unsigned int size, void* placement);
-struct FUN_00644490_Class
+struct BSSimpleArray_NavMeshTriangle_1024_ConstructItems_Class
 {
     void __thiscall BSSimpleArray_NavMeshTriangle_1024_ConstructItems(char* items, unsigned int count);
 };
-struct FUN_006444e0_Class
+struct PerActivitySettings_PerActivitySettings_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -541,20 +541,20 @@ struct FUN_006444e0_Class
     int m_C;
     void* __thiscall PerActivitySettings_PerActivitySettings(int a, int b, int c, int d);
 };
-GlobalObject_0040e0b0 g_011ce840;
-GlobalObject_0040e0b0 g_011cfd8c;
+ConstructGameFloatSetting_GlobalObject fBlockSkillBase;
+ConstructGameFloatSetting_GlobalObject fBlockSkillMult;
 float CombatFormulas_CalcBlock(int aiSkill);
 void __cdecl ClampUInt(unsigned int* p, unsigned int low, unsigned int high);
 extern double g_d100;
-extern Setting g_011d17d0;
-extern Setting originalRuntimeFloatSetting1216;
+extern Setting fMagicMedicineSkillBase;
+extern Setting fMagicMedicineSkillMult;
 float __cdecl CalculateMagicMedicine(ActorValueOwner* p);
-struct S_0064dac0
+struct NiPixelData
 {
     int __thiscall NiPixelData_GetPixels(int, int);
 };
-unsigned int __cdecl FUN_00ec7c56(void);
-struct FUN_0064db20_Class
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
+struct GetEntryAt_Class
 {
     void* __thiscall GetEntryAt(unsigned int a);
 };
@@ -567,123 +567,123 @@ struct Tgt
     Pair m;
     int* __thiscall CopyPairAfterCallback(int* p1, int p2);
 };
-struct FUN_0064e2d0_Holder
+struct GetMaxCountFor16ByteElements_Holder
 {
-    unsigned int __thiscall UpdateState_0064e2d0() const;
+    unsigned int __thiscall GetMaxCountFor16ByteElements() const;
 };
-struct FUN_0064e300_Class
+struct GetPointerSpanCount_Class_0064e300
 {
-    int __thiscall GetPointerSpanCount_0064e300();
+    int __thiscall GetPointerSpanCount();
 };
 extern "C" void __cdecl Runtime_CopyToUninitializedStorage(int a, int b, int c, void* d);
-struct FUN_0064e340_class
+struct FillUninitialized16ByteElements_Class
 {
-    void* __thiscall ProcessAndReturnValue_0064e340(int a, int b, int c);
+    void* __thiscall FillUninitialized16ByteElements(int a, int b, int c);
 };
 char __cdecl std_Move_cat_unsigned_char(int*, int*);
-void __cdecl Object_ProcessEntries_0064e600(int, int, int, char);
-extern "C" void __cdecl Range_ProcessWithMoveCategory_0064e3f0(int, int, int);
+void __cdecl DestroyRange16ByteElements(int, int, int, char);
+extern "C" void __cdecl DestroyElementsInRange(int, int, int);
 // @fnv 0x0064e3f0
 // src: GUESS 0x0064e3f0 (confidence: low)
-extern "C" void __cdecl Range_ProcessWithMoveCategory_0064e3f0(int a, int b, int c)
+extern "C" void __cdecl DestroyElementsInRange(int a, int b, int c)
 {
     char v = std_Move_cat_unsigned_char(&a, &b);
-    Object_ProcessEntries_0064e600(a, b, c, v);
+    DestroyRange16ByteElements(a, b, c, v);
 }
 int __cdecl CallWithFlag(int* p);
-void __cdecl Object_ProcessEntries_0064e680(int a, int b, int c);
-void __cdecl Runtime_ProcessRangeWithCallFlags_0064e4b0(int a, int b, int c);
-struct FUN_0064e680_S
+void __cdecl FillElementRange(int a, int b, int c);
+void __cdecl FillRangeWithValue(int a, int b, int c);
+struct FillElementRange_Class
 {
     int m0;
     int m1;
     int m2;
     int m3;
 };
-void Object_ProcessEntries_0064e680(FUN_0064e680_S* a, FUN_0064e680_S* b, FUN_0064e680_S* c);
-struct FUN_0064e7f0_S
+void FillElementRange(FillElementRange_Class* a, FillElementRange_Class* b, FillElementRange_Class* c);
+struct CopyStructRange_Class
 {
     int f0;
     int f4;
     int f8;
     int fC;
 };
-FUN_0064e7f0_S* __cdecl CopyStructRange(FUN_0064e7f0_S* a, FUN_0064e7f0_S* b, FUN_0064e7f0_S* c);
-struct FUN_0064e980_Block
+CopyStructRange_Class* __cdecl CopyStructRange(CopyStructRange_Class* a, CopyStructRange_Class* b, CopyStructRange_Class* c);
+struct CopyBlocksBackward_Block
 {
     int m0;
     int m4;
     int m8;
     int mC;
 };
-void* __cdecl CopyBlocksBackward(void* a, FUN_0064e980_Block* b, FUN_0064e980_Block* c);
-struct Holder00aad6b0
+void* __cdecl CopyBlocksBackward(void* a, CopyBlocksBackward_Block* b, CopyBlocksBackward_Block* c);
+struct GenerateRandomSymmetricCoords_Holder
 {
-    void __thiscall ProcessEntries_00aad6b0();
+    void __thiscall GenerateRandomSymmetricCoords();
 };
-void __cdecl Object_ProcessState_00652fc0(float a1, int a2, int a3);
-struct Class_00658100
+void __cdecl RandomizeFaceCoord(float a1, int a2, int a3);
+struct GetMaxCountFor60ByteElements_Class_00658100
 {
-    unsigned int __thiscall ComputeValue_00658100();
+    unsigned int __thiscall GetMaxCountFor60ByteElements();
 };
-struct Dummy658130
+struct GetMaxCountFor136ByteElements_Dummy
 {
-    unsigned __thiscall UpdateState_00658130();
+    unsigned __thiscall GetMaxCountFor136ByteElements();
 };
 unsigned char __cdecl std_Move_cat_unsigned_char(void*, void*);
 void __cdecl Object_InvokeCallbackForRange(int, int, int, unsigned char);
-void Range_ProcessWithMoveCategory_00658bd0(int a1, int a2, int a3);
+void DestroyFloatRange(int a1, int a2, int a3);
 void __cdecl operator delete(void* p);
-struct FUN_00658bb0_Class
+struct BSTCaseInsensitiveStringMap_NiPointer_BSFaceGenModelMap_Entry_View
 {
-    void __thiscall FUN_00658bb0();
+    void __thiscall BSTCaseInsensitiveStringMap_NiPointer_BSFaceGenModelMap_Entry();
 };
-struct FUN_00658d00_Class
+struct ScalarDeletingDestructor_Class_00658d00
 {
-    void* __thiscall FUN_00658d00(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void _Deallocate(void*);
-struct FUN_00658ea0_cls
+struct ScalarDeletingDestructor_Class
 {
-    void* __thiscall FUN_00658ea0(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl operator delete(void* p);
-struct FUN_00658ed0_Class
+struct NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_View
 {
-    void __thiscall FUN_00658e10();
-    void* __thiscall FUN_00658ed0(unsigned int flags);
+    void __thiscall NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00658f00_Class : public FUN_00658d30_class
+struct ScalarDeletingDestructor_Class_00658f00 : public NiTStringMap_NiPointer_BSFaceGenModelMap_Entry
 {
-    FUN_00658f00_Class* __thiscall FUN_00658f00(unsigned int flags);
+    ScalarDeletingDestructor_Class_00658f00* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct S_006590c0
+struct CopyPairTo_Class
 {
     void* __thiscall CopyPairTo(void* p, int q);
 };
-struct FUN_006a68b0_Class
+struct DestroyMemberThunk_Class
 {
-    void ForwardCall_006a68b0();
+    void DestroyMemberThunk();
 };
 void __cdecl operator delete(void*);
-struct FUN_00659140_Class
+struct DeleteMapValueObject_Class
 {
-    void* __thiscall FUN_00659140(unsigned int flags);
+    void* __thiscall DeleteMapValueObject(unsigned int flags);
 };
-extern int DAT_010658f0;
-struct FUN_00659230
+extern int NiTStringMap_V_NiPointer_VEntry_BSFaceGenModelMap_vtable;
+struct ConstructModelEntryMap_Class
 {
     void* vptr;
     void __thiscall InitializeWithGlobal(int a, unsigned char b);
-    FUN_00659230(int a, unsigned char b);
+    ConstructModelEntryMap_Class(int a, unsigned char b);
 };
 void _Deallocate(void*);
-struct S_006592c0
+struct NiTMapBase_DFALL_NiTMapItem_char_const_NiPointer_BSFaceGenModelMap_Entry_char_const_NiPointer_BSFaceGenModelMap_Entry
 {
-    void* FUN_006592c0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-extern int DAT_01065890;
-struct FUN_00659330_class
+extern int _NiTStringTemplateMap_V_NiTMap_PBDV_NiPointer_VEntry_BSFaceGenModelMap_vtable;
+struct InitializeWithGlobal_Class
 {
     void* m_iWordAt00;
     int m_iWordAt04;
@@ -692,30 +692,30 @@ struct FUN_00659330_class
     unsigned char m_10;
     void* __thiscall InitializeWithGlobal(int a, unsigned char b);
 };
-struct FUN_00659380_cls
+struct Destroy_Class
 {
-    void __thiscall FUN_00659380(int a);
+    void __thiscall Destroy(int a);
 };
-void __cdecl Object_ForwardCall_00659360(int a);
-struct FUN_006593b0_class
+void __cdecl CallDestroyWithoutFree(int a);
+struct DeleteEntryObject_Class_006593b0
 {
-    void __thiscall FUN_006593b0(int a);
+    void __thiscall DeleteEntryObject(int a);
 };
-void __cdecl Runtime_ForwardCall_00659370(int a);
+void __cdecl CallDeletingDestructorNoFree(int a);
 void __cdecl operator delete(void*);
-struct FUN_00659380_class
+struct Destroy_Class_00659380
 {
-    void __thiscall FUN_006593e0();
-    void* __thiscall FUN_00659380(unsigned int flags);
+    void __thiscall DestroyEmptyBase_Class();
+    void* __thiscall Destroy(unsigned int flags);
 };
 void __cdecl Deallocate(void*);
-struct FUN_00659440_Class
+struct DestroyEmptyEntry_Class_00659440
 {
-    void __thiscall FUN_00659440();
+    void __thiscall DestroyEmptyEntry_Class();
 };
-struct FUN_006593b0_Class
+struct DeleteEntryObject_Class
 {
-    void* __thiscall FUN_006593b0(unsigned int flags);
+    void* __thiscall DeleteEntryObject(unsigned int flags);
 };
 struct NarrowString
 {
@@ -726,57 +726,57 @@ struct FaceGenMatrixStorage
 {
     ~FaceGenMatrixStorage();
 };
-struct FUN_006593e0_Class
+struct DestroyEmptyBase_Class_006593e0
 {
     FaceGenMatrixStorage m_iWordAt00;
     char m_20[28];
     NarrowString m_40;
-    ~FUN_006593e0_Class();
+    ~DestroyEmptyBase_Class_006593e0();
 };
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void*, long, long, const char*);
-struct FUN_00659500_Holder
+struct InitSemaphore_Holder
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
-    FUN_00659500_Holder* __thiscall InitSemaphore(int a, int b);
+    InitSemaphore_Holder* __thiscall InitSemaphore(int a, int b);
 };
-struct FUN_0065b3e0_Holder
+struct GetPointerByFlag_Holder
 {
     char _pad[16];
     void* m_10;
     void* m_14;
     void* __thiscall GetPointerByFlag(bool);
 };
-unsigned int __cdecl FUN_00ec7c56(void);
-struct FUN_0065cc70_Holder
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
+struct GetElementChecked_Holder
 {
     int m_iWordAt00;
     int m_iWordAt04;
     int m_8;
     int m_C;
-    int __thiscall GetElementChecked_0065cc70(unsigned int param);
+    int __thiscall GetElementChecked(unsigned int param);
 };
 struct TextureBasis
 {
-    unsigned int GetPointerSpanCount_0065cea0();
+    unsigned int GetCount();
 };
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 struct Holder : TextureBasis
 {
-    int ProcessEntries_0065cec0(unsigned int);
+    int GetItem(unsigned int);
 };
-struct Holder65cf50
+struct CopyDataAfterCallback_Holder
 {
     Pair data;
     void __thiscall FaceGenData_Iterator_IncBy6();
     void* __thiscall CopyDataAfterCallback(void* p, int q);
 };
-struct FUN_0064df10_helper
+struct deallocate_helper
 {
     void deallocate(void* p, unsigned int n);
 };
-struct FUN_0065d150_class
+struct ClearStorage_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -786,130 +786,130 @@ struct FUN_0065d150_class
     void* m_14;
     void __thiscall ClearStorage();
 };
-void __cdecl Object_DispatchIteratorRange_0065e480(int a1, int a2, void* a3);
-struct FUN_0065dd90_Class
+void __cdecl DestroyItemRange(int a1, int a2, void* a3);
+struct DestroyRange44ByteElements_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
     int m_8;
-    void __thiscall ForwardCall_0065dd90(int a1, int a2);
+    void __thiscall DestroyRange44ByteElements(int a1, int a2);
 };
-struct _Out_0044a170
+struct SetIteratorDataAndOwner_Out
 {
     void __thiscall FaceGenData_Iterator_Set(int, void*);
 };
-struct FUN_0065ded0_Class
+struct std_vector_float_std_allocator_float_Make_iter_Class
 {
-    _Out_0044a170* __thiscall std_vector_float_std_allocator_float_Make_iter(_Out_0044a170* a1, int a2, int a3);
+    SetIteratorDataAndOwner_Out* __thiscall std_vector_float_std_allocator_float_Make_iter(SetIteratorDataAndOwner_Out* a1, int a2, int a3);
 };
-struct FUN_0065e020_Cls
+struct GetMaxCountFor12ByteElements_Class
 {
-    int __thiscall ComputeValue_0065e020();
+    int __thiscall GetMaxCountFor12ByteElements();
 };
-struct FUN_0065e050_Holder
+struct GetMaxCountFor8ByteElements_Holder
 {
-    int __thiscall UpdateState_0065e050();
+    int __thiscall GetMaxCountFor8ByteElements();
 };
-struct FUN_0065e080_S
+struct GetMaxCountFor32ByteElements_Class
 {
-    int __thiscall ComputeValue_0065e080();
+    int __thiscall GetMaxCountFor32ByteElements();
 };
-struct FUN_0065e0b0_Class
+struct GetMaxCountFor44ByteElements_Class
 {
-    unsigned int UpdateState_0065e0b0();
+    unsigned int GetMaxCountFor44ByteElements();
 };
-struct FUN_0065e110_Holder
+struct GetPositiveValue_Holder
 {
     int GetPositiveValue();
 };
-struct S_0065e140
+struct GetMaxCountFor28ByteElements_Class
 {
-    unsigned int ComputeValue_0065e140();
+    unsigned int GetMaxCountFor28ByteElements();
 };
-struct FUN_0065e170_Cls
+struct GetMaxCountFor88ByteElements_Class
 {
-    unsigned __thiscall UpdateState_0065e170();
+    unsigned __thiscall GetMaxCountFor88ByteElements();
 };
 unsigned char __cdecl std_Move_cat_unsigned_char(void*, void*);
-void __cdecl Object_ProcessEntries_0065e8e0(int, int, int, unsigned char);
-void Range_ProcessWithMoveCategory_0065e510(int a, int b, int c);
+void __cdecl DestroyEach52ByteElement(int, int, int, unsigned char);
+void DestroyValueRange(int a, int b, int c);
 unsigned char __cdecl std_Move_cat_unsigned_char(void*, void*);
-void __cdecl Runtime_ProcessEntries_0065e910(int, int, int, int);
-void __cdecl Object_DispatchIteratorRange_0065e5a0(int a, int b, int c);
-void __cdecl Object_ProcessEntries_0065e880(int a1, int a2, FUN_0065e9c0_class* a3);
-void __cdecl Runtime_ProcessEntries_0065e8b0(char* a, char* b, FUN_0065e9e0_Class* c);
-void Runtime_ProcessEntries_0065e910(int _First, int _Last, FUN_0065ea20_Class* _Dest);
-void Object_ProcessEntries_0065e940(int a, int b, FUN_0065ea40_class* c);
-struct S_0065eb60
+void __cdecl DestroyEach56ByteElement(int, int, int, int);
+void __cdecl DestroyEntryRange(int a, int b, int c);
+void __cdecl DestroyEach32ByteElement(int a1, int a2, AllocatorDestroy32Byte_Class* a3);
+void __cdecl DestroyEach44ByteElement(char* a, char* b, AllocatorDestroy44Byte_Class* c);
+void DestroyEach56ByteElement(int _First, int _Last, AllocatorDestroy56Byte_Class* _Dest);
+void DestroyEach28ByteElement(int a, int b, AllocatorDestroy28Byte_Class* c);
+struct CopyFields_Class
 {
-    void __thiscall CopyFields_0065eb60(void* p);
+    void __thiscall CopyFields(void* p);
 };
-char* __cdecl Object_ProcessEntries_0065ea80(char* a, char* b, char* c);
-struct S_0065eb90
+char* __cdecl CopyElements28Byte(char* a, char* b, char* c);
+struct CopyAssignMorphRecord_Class
 {
-    void __thiscall FUN_0065eb90(int);
+    void __thiscall CopyAssignMorphRecord_Class_0065eb90(int);
 };
-int Object_ProcessEntries_0065eac0(int param_1, int param_2, int param_3);
-struct FUN_0065ec10_class
+int CopyElements88Byte(int param_1, int param_2, int param_3);
+struct DeleteStringElement32Byte_Class
 {
-    void __thiscall FUN_0065ec10(int b);
+    void __thiscall DeleteStringElement32Byte(int b);
 };
-void __cdecl Object_ForwardCall_0065eb00(int a);
-struct FUN_0065ec40_class
+void __cdecl DestroyInPlace32Byte(int a);
+struct DeleteElement44Byte_Class_0065ec40
 {
-    void FUN_0065ec40(int a);
+    void DeleteElement44Byte(int a);
 };
-void Object_ForwardCall_0065eb10(FUN_0065ec40_class* self, int a);
-struct FUN_0065ec70_class
+void DestroyInPlace44Byte(DeleteElement44Byte_Class_0065ec40* self, int a);
+struct DeleteElement52Byte_Class
 {
-    void FUN_0065ec70(int a);
+    void DeleteElement52Byte(int a);
 };
-void __cdecl Object_ForwardCall_0065eb20(FUN_0065ec70_class* self);
-struct FUN_0065ecd0_Class
+void __cdecl DestroyInPlace52Byte(DeleteElement52Byte_Class* self);
+struct DeleteElement28Byte_Class
 {
-    void FUN_0065ecd0(int a);
+    void DeleteElement28Byte(int a);
 };
-void Object_ForwardCall_0065eb40(int a);
-struct FUN_0065ed00_Class
+void DestroyInPlace28Byte(int a);
+struct DeleteElement88Byte_Class
 {
-    void __thiscall FUN_0065ed00(int a);
+    void __thiscall DeleteElement88Byte(int a);
 };
-void __cdecl Runtime_ForwardCall_0065eb50(int a);
-struct Sub_0065eed0
+void __cdecl DestroyInPlace88Byte(int a);
+struct AssignVectorContents_Sub
 {
-    void __thiscall AssignVectorContents(const Sub_0065eed0*);
+    void __thiscall AssignVectorContents(const AssignVectorContents_Sub*);
 };
-struct Owner_0065eb60
+struct CopyFields_Owner
 {
     float m_iWordAt00;
-    Sub_0065eed0 m_iWordAt04;
-    Owner_0065eb60& __thiscall CopyFields_0065eb60(const Owner_0065eb60&);
+    AssignVectorContents_Sub m_iWordAt04;
+    CopyFields_Owner& __thiscall CopyFields(const CopyFields_Owner&);
 };
 void __cdecl operator delete(void*);
-struct FUN_0065eca0_class
+struct DeleteElement56Byte_Class
 {
-    void __thiscall FUN_0065edd0();
-    void* __thiscall FUN_0065eca0(unsigned int flags);
+    void __thiscall DestroyVectorMemberAt20_Class();
+    void* __thiscall DeleteElement56Byte(unsigned int flags);
 };
-struct FUN_0065ecd0_class
+struct DeleteElement28Byte_Class_0065ecd0
 {
-    void* __thiscall FUN_0065ecd0(unsigned int flags);
+    void* __thiscall DeleteElement28Byte(unsigned int flags);
 };
 void __cdecl operator delete(void* p);
-struct FUN_0065ed00_class
+struct DeleteElement88Byte_Class_0065ed00
 {
-    void __thiscall ForwardCall_0065ee50();
-    void* __thiscall FUN_0065ed00(unsigned int flags);
+    void __thiscall DestroyThreeVectorArray();
+    void* __thiscall DeleteElement88Byte(unsigned int flags);
 };
-void FUN_0065f060();
-void __stdcall FUN_0065ee50_Helper(void*, unsigned int, int, void (*)());
-struct FUN_0065ee50_S
+void DestroyByteVector_Class();
+void __stdcall DestroyThreeVectorArray_Helper(void*, unsigned int, int, void (*)());
+struct DestroyThreeVectorArray_Class
 {
     char m_auiShapeKeys[16];
     char m_aiIndexedValues[72];
-    void ForwardCall_0065ee50();
+    void DestroyThreeVectorArray();
 };
-struct S_0065f2e0
+struct GetPointerSpanCount_Class
 {
     int _0;
     int _4;
@@ -917,9 +917,9 @@ struct S_0065f2e0
     int m_iThirdValue;
     int _10;
     int m_14;
-    int GetPointerSpanCount_0065f2e0();
+    int GetPointerSpanCount();
 };
-struct FUN_0065f4b0_Class
+struct capacity_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -929,40 +929,40 @@ struct FUN_0065f4b0_Class
     int m_14;
     int GetPointerRangeLengthOrZero();
 };
-struct S_0065f7c0
+struct GetMaxCountFor6ByteElements_Class
 {
-    unsigned int ComputeValue_0065f7c0();
+    unsigned int GetMaxCountFor6ByteElements();
 };
-struct FUN_0065f7f0_Class
+struct std_allocator_char_max_size_Class
 {
     unsigned int __thiscall std_allocator_char_max_size() const;
 };
 unsigned char __cdecl std_Move_cat_unsigned_char(void* a, void* b);
-void __cdecl Object_ProcessEntries_0065ff00(void* a, void* b, void* c, unsigned char d);
-void __cdecl Object_DispatchIteratorRange_0065f9a0(void* a, void* b, void* c);
-struct FUN_0065fb10_Class
+void __cdecl DestroyEach6ByteElement(void* a, void* b, void* c, unsigned char d);
+void __cdecl DestroyMiniValueRange(void* a, void* b, void* c);
+struct S__Alloc_Class_0065fb10
 {
-    void __thiscall FUN_0065fb10(const FUN_0065fb10_Class& other);
+    void __thiscall S__Alloc_Class(const S__Alloc_Class_0065fb10& other);
 };
-struct FUN_0065fa80_Holder
+struct AssignFields_Holder
 {
     float m_iWordAt00;
-    FUN_0065fb10_Class m_iWordAt04;
-    FUN_0065fa80_Holder& __thiscall AssignFields_0065fa80(const FUN_0065fa80_Holder& other);
+    S__Alloc_Class_0065fb10 m_iWordAt04;
+    AssignFields_Holder& __thiscall AssignFields(const AssignFields_Holder& other);
 };
-int __cdecl FUN_00ec7ce3(void* a1, unsigned int a2, void* a3, unsigned int a4);
-char* Object_ProcessAndReturnValue_0065fe60(char* a1, char* a2, char* a3);
-void __cdecl Object_ProcessEntries_0065ff00(char* _First, char* _Last, FUN_0065e9a0_holder* _Dest);
+int __cdecl C44E4A0MemMoveS_00ec7ce3(void* a1, unsigned int a2, void* a3, unsigned int a4);
+char* MoveByteRangeReturnEnd(char* a1, char* a2, char* a3);
+void __cdecl DestroyEach6ByteElement(char* _First, char* _Last, PrintLoadBufferDebugMessage_holder* _Dest);
 extern "C" void __cdecl Runtime_CopyCheckedRange(int a, int b, int c, int d, int e, int f);
-struct FUN_0065ff30_Class
+struct UninitializedCopyCheckedRange_Class
 {
-    void __thiscall ForwardCall_0065ff30(int a, int b, int c, int d, int e);
+    void __thiscall UninitializedCopyCheckedRange(int a, int b, int c, int d, int e);
 };
-struct FUN_0065ff60_class
+struct UninitializedCopyVectorRange_Class
 {
-    void __thiscall ForwardCall_0065ff60(int a, int b, int c, int d, int e);
+    void __thiscall UninitializedCopyVectorRange(int a, int b, int c, int d, int e);
 };
-extern "C" void __cdecl Runtime_EvaluateValue_00660190(int a, int b, int c, int d, int e, int f);
+extern "C" void __cdecl CopyCheckedIteratorRange(int a, int b, int c, int d, int e, int f);
 struct NiRTTI;
 struct NiProperty;
 struct PropHelper
@@ -970,9 +970,9 @@ struct PropHelper
     void* GetProperty(unsigned int);
 };
 void* DynamicCastByRTTI(const NiRTTI*, NiProperty*);
-extern int DAT_011f49e0;
+extern int g_kEmptyFixedString_011f49e0;
 extern const char* const SkyShaderProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012005b8 (old: DAT_012005b8/g_012005b8)
-struct FUN_00642940_class
+struct RemoveTextures_Class
 {
     int a;
     int b;
@@ -996,13 +996,13 @@ struct Arr16
 {
     void BSSimpleArray_NavMeshTriangle_1024_ConstructItems(int a, int b);
 };
-struct FUN_00644400_Class
+struct BSSimpleArray_NavMeshTriangle_1024_InitialSetup_Class
 {
     virtual void v0();
     virtual int v1(int a);
     void BSSimpleArray_NavMeshTriangle_1024_InitialSetup(unsigned int a, unsigned int b);
 };
-struct FUN_00657e60_Class
+struct Clear_Class_00657e60
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -1010,14 +1010,14 @@ struct FUN_00657e60_Class
     int m_iThirdValue;
     int m_10;
     int m_14;
-    void __thiscall ReleaseStorage_00657e60();
+    void __thiscall Clear();
 };
-struct H_0060b3b0
+struct FillMemory_Class
 {
     float* GetElementPointerChecked(unsigned int a) const;
 };
 int __cdecl _memcmp(const void* a, const void* b, unsigned int n);
-struct FUN_0065d460_Class
+struct TidyVector44Byte_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -1025,9 +1025,9 @@ struct FUN_0065d460_Class
     void* m_iThirdValue;
     void* m_10;
     void* m_14;
-    void __thiscall ReleaseStorage_0065d460();
+    void __thiscall TidyVector44Byte();
 };
-struct FUN_0065d660_Class
+struct TidyVector56Byte_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -1035,9 +1035,9 @@ struct FUN_0065d660_Class
     int m_iThirdValue;
     int m_10;
     int m_14;
-    void __thiscall ReleaseStorage_0065d660();
+    void __thiscall TidyVector56Byte();
 };
-struct FUN_0065d860_class
+struct TidyVector28Byte_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -1045,29 +1045,29 @@ struct FUN_0065d860_class
     void* m_iThirdValue;
     void* m_10;
     void* m_14;
-    void __thiscall ReleaseStorage_0065d860();
+    void __thiscall TidyVector28Byte();
 };
 struct EGMDeltaList;
-int __fastcall Object_GetPointerSpanCount_00657bc0(EGMDeltaList*);
-struct Elem_65eed0
+int __fastcall size_00657bc0(EGMDeltaList*);
+struct AssignVectorContents_Elem
 {
     short a, b, c;
 };
-Elem_65eed0* __cdecl Object_DispatchIteratorRange_0065f820(Elem_65eed0*, Elem_65eed0*, Elem_65eed0*);
-struct Vec_65eed0
+AssignVectorContents_Elem* __cdecl CopyVectorElementsForward(AssignVectorContents_Elem*, AssignVectorContents_Elem*, AssignVectorContents_Elem*);
+struct AssignVectorContents_Vec
 {
     void* unk00;
     void* _Myfirstiter;
-    FUN_0064df10_helper _Alval;
-    Elem_65eed0* _Myfirst;
-    Elem_65eed0* _Mylast;
-    Elem_65eed0* _Myend;
-    void UpdateFields_0065f320();
-    bool ProcessAndReturnValue_0065f380(unsigned int);
-    Elem_65eed0* ForwardCall_0065f890(Elem_65eed0*, Elem_65eed0*, Elem_65eed0*);
-    Vec_65eed0* AssignVectorContents(Vec_65eed0* _Right);
+    deallocate_helper _Alval;
+    AssignVectorContents_Elem* _Myfirst;
+    AssignVectorContents_Elem* _Mylast;
+    AssignVectorContents_Elem* _Myend;
+    void ClearVector6Byte();
+    bool AllocateStorage6ByteElements(unsigned int);
+    AssignVectorContents_Elem* CopyElementRangeToDest(AssignVectorContents_Elem*, AssignVectorContents_Elem*, AssignVectorContents_Elem*);
+    AssignVectorContents_Vec* AssignVectorContents(AssignVectorContents_Vec* _Right);
 };
-struct FUN_0065f430_class
+struct TidyVector6Byte_Class
 {
     void* m_iWordAt00;
     int m_iWordAt04;
@@ -1075,23 +1075,23 @@ struct FUN_0065f430_class
     void* m_iThirdValue;
     int m_10;
     int m_14;
-    void UpdateState_0065f430();
+    void TidyVector6Byte();
 };
-struct FUN_0064cc90_Class
+struct SetAnimHeadCulled_Class
 {
     void __thiscall BSFaceGenAnimationData_SetAnimHeadCulled(unsigned char abCulled);
 };
 void* __cdecl NiMalloc(unsigned int);
 void* __cdecl memset(void* dst, int value, unsigned int size);
-struct FUN_00659490_cls2
+struct InitArray_cls2
 {
     void* m_vtbl;
     int m_uiItemCount;
     void* m_data;
     int m_auiShapeKeys;
-    FUN_00659490_cls2* InitArray(int count);
+    InitArray_cls2* InitArray(int count);
 };
-struct FUN_0065d050
+struct TidyVector12Byte_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -1099,9 +1099,9 @@ struct FUN_0065d050
     int m_iThirdValue;
     int m_10;
     int m_14;
-    void __thiscall Clear_0065d050();
+    void __thiscall TidyVector12Byte();
 };
-struct FUN_0065f240
+struct Tidy_Class_0065f240
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -1111,15 +1111,15 @@ struct FUN_0065f240
     int m_cap;
     void Clear();
 };
-extern StartMenu g_011d30b4;
-extern StartMenu g_011d41a4;
+extern StartMenu sPartCrippledByPlayerMessage;
+extern StartMenu sFrenziedByPlayerMessage;
 int __cdecl _sprintf_s(char* buffer, unsigned int sizeOfBuffer, char const* format, ...);
 void __cdecl FormatMenuText(int menuType, char const* text, char* buffer, unsigned int bufferSize);
-struct FUN_0064da80_Class
+struct NiPixelData_View
 {
     int __thiscall NiPixelData_GetWidth(int uiMipmapLevel, int uiFace);
 };
-struct FUN_0064daa0_Class
+struct GetHeight_Class
 {
     int __thiscall NiPixelData_GetHeight(int uiMipmapLevel, int uiFace);
 };
@@ -1134,64 +1134,64 @@ struct Helper62d0
 {
     void* operator=(const void*);
 };
-struct FUN_00658ad0_arg
+struct NiTStringTemplateMap_NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_NiPointer_BSFaceGenModelMap_Entry_arg
 {
     int m_iWordAt00;
     char* m_iWordAt04;
     Helper62d0 m_8;
 };
-struct FUN_00658ad0_class
+struct NiTStringTemplateMap_NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_NiPointer_BSFaceGenModelMap_Entry_View
 {
-    void __thiscall AssignString(FUN_00658ad0_arg* pkItem, char* pcKey, GO val);
+    void __thiscall AssignString(NiTStringTemplateMap_NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_NiPointer_BSFaceGenModelMap_Entry_arg* pkItem, char* pcKey, GO val);
 };
 int __cdecl strcpy_s(char*, unsigned int, char*);
 int __cdecl strlen(char*);
 void* __cdecl _NiMalloc(unsigned int);
-extern unsigned int _data_011c16bc;
-struct FUN_00658bb0 : FUN_00658d30_class
+extern unsigned int g_uiSharedDword;
+struct BSTCaseInsensitiveStringMap_NiPointer_BSFaceGenModelMap_Entry : NiTStringMap_NiPointer_BSFaceGenModelMap_Entry
 {
-    ~FUN_00658bb0();
+    ~BSTCaseInsensitiveStringMap_NiPointer_BSFaceGenModelMap_Entry();
 };
-struct FUN_0065d240_class
+struct ClearAndFree_Class
 {
     void __thiscall ClearAndFree();
 };
-struct FUN_0065d560_Class
+struct ClearAndFreeBuffer_Class
 {
     void __thiscall ClearAndFreeBuffer();
 };
-struct FUN_0065da00_class
+struct RemoveAll_Class_0065da00
 {
-    void ReleaseStorage_0065da00();
+    void RemoveAll();
 };
-struct FUN_0065dbd0_Class
+struct GetMaxSizeFor8ByteVector_Class
 {
     int a0;
     int a4;
-    int ForwardCall_0065dbd0();
+    int GetMaxSizeFor8ByteVector();
 };
-struct FUN_0065dc40_Class
+struct GetCount_Class_0065dc40
 {
     int CallNestedMethod();
 };
-struct FUN_0065de60_Class
+struct Count_Class_0065de60
 {
     int m_iWordAt00;
     int m_iWordAt04;
     int GetPositiveValue_Thunk();
 };
-struct FUN_0065def0_class
+struct max_size_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
-    unsigned int ForwardCall_0065def0();
+    unsigned int max_size();
 };
-void* __cdecl Runtime_ForwardCall_0065eb30(unsigned int a);
+void* __cdecl DestroyInPlace56Byte(unsigned int a);
 struct CIdvFilenameDestructorHelper
 {
     void __thiscall NarrowString();
 };
-struct FUN_0065ed30_class
+struct NarrowFilenameAt4_Class
 {
     void __thiscall NarrowString_Thunk();
 };
@@ -1199,45 +1199,45 @@ struct CIdvFilenameDtorHelper
 {
     void Dtor();
 };
-struct FUN_0065ed50_Class
+struct DestroyFilenameAt10_Class
 {
     void Dtor_Thunk();
 };
-struct FUN_0044a9d0_Class
+struct GetAllocatorLimitMinusTerminator_Class
 {
     unsigned int std_allocator_char_max_size();
 };
-struct FUN_0065f6e0_Class
+struct GetNestedValue_Class
 {
     int m0;
     int m4;
-    FUN_0044a9d0_Class m8;
+    GetAllocatorLimitMinusTerminator_Class m8;
     unsigned int GetNestedValue();
 };
-extern const char DAT_0104f2ac;
-struct FUN_00404eb0
+extern const char str_DFallout3PlatformsCommonCodeFallout;
+struct AutoMemContext_View
 {
     int state;
-    FUN_00404eb0(int memContext, int overridable, const char* source, int aiLine);
-    ~FUN_00404eb0();
+    AutoMemContext_View(int memContext, int overridable, const char* source, int aiLine);
+    ~AutoMemContext_View();
 };
-struct FUN_00508050
+struct GetFieldAtOffset44_Class
 {
-    float FUN_00508050_value();
+    float GetFieldAtOffset44_value();
 };
-struct FUN_00559450
+struct ImageSpaceManager
 {
-    FUN_00508050* FUN_00559450_value();
+    GetFieldAtOffset44_Class* RenderEffect_value();
 };
-struct FUN_006427c0_Class
+struct Sun
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
-    FUN_00559450 unk28;
+    ImageSpaceManager unk28;
     float Sun_GetSunOcclusionPercent();
 };
-struct Value_006428b0
+struct GetLinkedValueFloat_Value
 {
-    int FUN_00441110();
+    int GetMinLevel_00441110();
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -1267,54 +1267,54 @@ struct Value_006428b0
     unsigned int unk68;
     float unk6c;
 };
-struct Link_006428b0
+struct NiAVObject_Link
 {
-    Value_006428b0* FUN_00a59d30();
+    GetLinkedValueFloat_Value* NiAVObject_GetProperty();
 };
-struct Container_006428b0
+struct ImageSpaceManager_Container
 {
-    Link_006428b0* Modelloader_GetReferencedThis(int index);
+    NiAVObject_Link* Modelloader_GetReferencedThis(int index);
 };
-struct Object_006428b0
+struct GetLinkedValueFloat_Class
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10;
-    Container_006428b0 unk14;
+    ImageSpaceManager_Container unk14;
     float GetLinkedValueFloat();
 };
-extern double DAT_010356d8;
-extern double DAT_01012060;
-float __cdecl FUN_00476b70(float afMin, float afMax);
+extern double kDouble_24;
+extern double _gModifierZero_01012060;
+float __cdecl RandomFloat_00476b70(float afMin, float afMax);
 float __cdecl AiFormulas_RandomHour(float afMin, float afMax);
-extern GlobalObject_0040e0b0 g_011cddec;
-extern Setting originalRuntimeFloatSetting112;
-extern Setting originalRuntimeFloatSetting117;
-extern Setting originalRuntimeFloatSetting113;
-extern Setting originalRuntimeFloatSetting114;
-extern GlobalObject_0040e0b0 g_011cdc28;
-extern GlobalObject_0040e0b0 g_011cdfa8;
-extern GlobalObject_0040e0b0 g_011cddc4;
-extern GlobalObject_0040e0b0 g_011cd890;
-extern Setting originalRuntimeFloatSetting116;
-extern GlobalObject_0040e0b0 g_011cd438;
+extern ConstructGameFloatSetting_GlobalObject fDispTargetCharBase;
+extern Setting fDispTargetCharMult;
+extern Setting fDispTargetCharOffset;
+extern Setting fDispTargetKarmaMult;
+extern Setting fDispActorRespBase;
+extern ConstructGameFloatSetting_GlobalObject fDispActorRespMult;
+extern ConstructGameFloatSetting_GlobalObject fDispTargetRaceMult;
+extern ConstructGameFloatSetting_GlobalObject fDispTargetFactionMult;
+extern ConstructGameFloatSetting_GlobalObject fDispTargetFactionRankBase;
+extern Setting fDispTargetWeaponBase;
+extern ConstructGameFloatSetting_GlobalObject fDispTargetDiseaseBase;
 int AiFormulas_GetActorDispositiontoTarget(int aiActorBaseDisp, int aiCharismaTarget, int aiResponActor, int aiKarmaTarget, int aiRaceReactionTarget, int aiFactionReactionTarget, int aiFactionRankTarget, int aiWeaponStatusTarget, int aiDiseaseStatusTarget, int aiTargetMod, bool abcreature);
-extern Setting DAT_011cdf78;
-extern Setting DAT_011cdf44;
-extern Setting DAT_011cde50;
-extern Setting DAT_011cdce8;
-struct FUN_0066ef50_Class
+extern Setting fAVDPoisonResistEnduranceOffset;
+extern Setting fAVDPoisonResistEnduranceMult;
+extern Setting fAVDRadResistEnduranceOffset;
+extern Setting fAVDRadResistEnduranceMult;
+struct ActorValueOwner_View
 {
-    double FUN_0066ef50(int aiWhich);
+    double GetClampedActorFloatValue(int aiWhich);
 };
-float __cdecl AiFormulas_AVDeriveResistance(FUN_0066ef50_Class* apActor, int aiWhich);
-class FUN_00644350_cls
+float __cdecl AiFormulas_AVDeriveResistance(ActorValueOwner_View* apActor, int aiWhich);
+class IsGreaterThan_Class
 {
   public:
     int m_iWordAt00;
     float m_iWordAt04;
     float m_8;
-    unsigned char IsGreaterThan(FUN_00644350_cls* other);
+    unsigned char IsGreaterThan(IsGreaterThan_Class* other);
 };
-struct AVOwnerStub_646400
+struct ActorValueOwner_AVOwnerStub
 {
     virtual float GetAV0(int index);
     virtual float GetBaseAV(int index);
@@ -1322,65 +1322,65 @@ struct AVOwnerStub_646400
     virtual float GetCurAV(int index);
     float GetScaledAV(int aiWhich);
 };
-struct FloatSetting_646400
+struct ActorValueOwner_ShouldDamageKnockdownTarget_FloatSetting
 {
     float* Float();
 };
-extern FloatSetting_646400 originalRuntimeFloatSetting762;
-extern FloatSetting_646400 originalRuntimeFloatSetting763;
-extern FloatSetting_646400 g_011ce78c;
-extern FloatSetting_646400 g_011ce064;
-extern FloatSetting_646400 g_011ceecc;
-extern FloatSetting_646400 gs_011cecd0;
-extern FloatSetting_646400 gs_011ce808;
+extern ActorValueOwner_ShouldDamageKnockdownTarget_FloatSetting fKnockdownBaseHealthThreshold;
+extern ActorValueOwner_ShouldDamageKnockdownTarget_FloatSetting fKnockdownCurrentHealthThreshold;
+extern ActorValueOwner_ShouldDamageKnockdownTarget_FloatSetting fKnockdownAgilBase;
+extern ActorValueOwner_ShouldDamageKnockdownTarget_FloatSetting fKnockdownAgilMult;
+extern ActorValueOwner_ShouldDamageKnockdownTarget_FloatSetting fKnockdownDamageBase;
+extern ActorValueOwner_ShouldDamageKnockdownTarget_FloatSetting gs_fKnockdownDamageMult;
+extern ActorValueOwner_ShouldDamageKnockdownTarget_FloatSetting gs_fKnockdownChance;
 unsigned int DialogueRandom();
-bool ActorValueOwner_ShouldDamageKnockdownTarget(AVOwnerStub_646400* owner, int value);
-extern double DAT_01012060;
-extern double DAT_01016408;
-extern double DAT_01017a40;
-struct FUN_00647a30_Obj
+bool ActorValueOwner_ShouldDamageKnockdownTarget(ActorValueOwner_AVOwnerStub* owner, int value);
+extern double _gModifierZero_01012060;
+extern double kDouble_0p01;
+extern double g_d100_01017a40;
+struct CombatFormulas
 {
     virtual void unk00();
     virtual float unk04(int arg);
 };
-struct FUN_00647a30_Flag
+struct CombatFormulas_Flag
 {
     unsigned char Check();
 };
-float __cdecl CombatFormulas_CalcTargetedLimbDamage(FUN_00647a30_Obj* apTarget, FUN_00647a30_Flag* apBodyPart, float afHealthDamage);
+float __cdecl CombatFormulas_CalcTargetedLimbDamage(CombatFormulas* apTarget, CombatFormulas_Flag* apBodyPart, float afHealthDamage);
 class SettingValue
 {
   public:
     float* GetValue();
 };
-extern SettingValue g_011cee24;
-extern SettingValue g_011cf314;
-extern SettingValue g_011ced28;
-extern SettingValue g_011ceb38;
-float __cdecl FUN_00476b70(float afMin, float afMax);
-int __cdecl BSMAX_00647b70(int a, int b);
+extern SettingValue fBloodSplatterCountBase;
+extern SettingValue fBloodSplatterCountDamageBase;
+extern SettingValue fBloodSplatterCountDamageMult;
+extern SettingValue fBloodSplatterCountRandomMargin;
+float __cdecl RandomFloat_00476b70(float afMin, float afMax);
+int __cdecl MaxI_00647b70(int a, int b);
 int __cdecl ComputeScaledSettingSum(float scale);
 // Scale a value by the remaining fraction (max - current) / max, clamped to [0, 1].
 float __cdecl E50Max(float fA, float fB);
 float __cdecl E50Min(float fA, float fB);
 float __cdecl ScaleByInverseRatio(float fValue, float fScaledValue, float fCurrentAmountNext);
-struct S_00648ea0_Setting
+struct GamePlayFormulas_Setting
 {
-    float* __thiscall Setting_Float_00403e20();
+    float* __thiscall Float_00403e20();
 };
-extern S_00648ea0_Setting DAT_011d0c90;
-extern S_00648ea0_Setting DAT_011d07c0;
-extern S_00648ea0_Setting DAT_011d1110;
-extern S_00648ea0_Setting DAT_011d0a24;
-extern S_00648ea0_Setting DAT_011d00f0;
-extern double DAT_01017a40;
-extern double DAT_01011588;
+extern GamePlayFormulas_Setting fSpeechChallengeMultiplier;
+extern GamePlayFormulas_Setting fSpeechChallengeSpeechBase;
+extern GamePlayFormulas_Setting fSpeechChallengeDispositionMultiplier;
+extern GamePlayFormulas_Setting fSpeechChallengeDispositionBase;
+extern GamePlayFormulas_Setting fSpeechAutoSuccessThreshold;
+extern double g_d100_01017a40;
+extern double kDouble_0p5_01011588;
 int __cdecl GamePlayFormulas_GetSpeechChallengeChance(float afPlayerSpeech, float afTargetDisposition, int aiTopicDifficulty);
-extern int DAT_011d5744;
+extern int g_pFixedStringFAD;
 int __cdecl Get_Ni_FAD();
-extern double DAT_01012060;
-extern double DAT_01012070;
-struct FUN_0064bda0_Class
+extern double _gModifierZero_01012060;
+extern double g_maxLen_01012070;
+struct BSFaceGenAnimationData_View
 {
     virtual void vf00();
     virtual void vf04();
@@ -1423,84 +1423,84 @@ struct FUN_0064bda0_Class
 
     int __thiscall BSFaceGenAnimationData_GetCurrentExpression();
 };
-inline void FUN_0064bda0_Class::vf04()
+inline void BSFaceGenAnimationData_View::vf04()
 {}
-inline void FUN_0064bda0_Class::vf08()
+inline void BSFaceGenAnimationData_View::vf08()
 {}
-inline void FUN_0064bda0_Class::vf0c()
+inline void BSFaceGenAnimationData_View::vf0c()
 {}
-inline void FUN_0064bda0_Class::vf10()
+inline void BSFaceGenAnimationData_View::vf10()
 {}
-inline void FUN_0064bda0_Class::vf14()
+inline void BSFaceGenAnimationData_View::vf14()
 {}
-inline void FUN_0064bda0_Class::vf18()
+inline void BSFaceGenAnimationData_View::vf18()
 {}
-inline void FUN_0064bda0_Class::vf1c()
+inline void BSFaceGenAnimationData_View::vf1c()
 {}
-inline void FUN_0064bda0_Class::vf20()
+inline void BSFaceGenAnimationData_View::vf20()
 {}
-inline void FUN_0064bda0_Class::vf24()
+inline void BSFaceGenAnimationData_View::vf24()
 {}
-inline void FUN_0064bda0_Class::vf28()
+inline void BSFaceGenAnimationData_View::vf28()
 {}
-inline void FUN_0064bda0_Class::vf2c()
+inline void BSFaceGenAnimationData_View::vf2c()
 {}
-inline void FUN_0064bda0_Class::vf30()
+inline void BSFaceGenAnimationData_View::vf30()
 {}
-inline void FUN_0064bda0_Class::vf34()
+inline void BSFaceGenAnimationData_View::vf34()
 {}
-inline void FUN_0064bda0_Class::vf38()
+inline void BSFaceGenAnimationData_View::vf38()
 {}
-inline void FUN_0064bda0_Class::vf3c()
+inline void BSFaceGenAnimationData_View::vf3c()
 {}
-inline void FUN_0064bda0_Class::vf40()
+inline void BSFaceGenAnimationData_View::vf40()
 {}
-inline void FUN_0064bda0_Class::vf44()
+inline void BSFaceGenAnimationData_View::vf44()
 {}
-inline void FUN_0064bda0_Class::vf48()
+inline void BSFaceGenAnimationData_View::vf48()
 {}
-inline void FUN_0064bda0_Class::vf4c()
+inline void BSFaceGenAnimationData_View::vf4c()
 {}
-inline void FUN_0064bda0_Class::vf50()
+inline void BSFaceGenAnimationData_View::vf50()
 {}
-inline void FUN_0064bda0_Class::vf54()
+inline void BSFaceGenAnimationData_View::vf54()
 {}
-inline void FUN_0064bda0_Class::vf58()
+inline void BSFaceGenAnimationData_View::vf58()
 {}
-inline void FUN_0064bda0_Class::vf5c()
+inline void BSFaceGenAnimationData_View::vf5c()
 {}
-inline void FUN_0064bda0_Class::vf60()
+inline void BSFaceGenAnimationData_View::vf60()
 {}
-inline void FUN_0064bda0_Class::vf64()
+inline void BSFaceGenAnimationData_View::vf64()
 {}
-inline void FUN_0064bda0_Class::vf68()
+inline void BSFaceGenAnimationData_View::vf68()
 {}
-inline void FUN_0064bda0_Class::vf6c()
+inline void BSFaceGenAnimationData_View::vf6c()
 {}
-inline void FUN_0064bda0_Class::vf70()
+inline void BSFaceGenAnimationData_View::vf70()
 {}
-inline void FUN_0064bda0_Class::vf74()
+inline void BSFaceGenAnimationData_View::vf74()
 {}
-inline void FUN_0064bda0_Class::vf78()
+inline void BSFaceGenAnimationData_View::vf78()
 {}
-inline void FUN_0064bda0_Class::vf7c()
+inline void BSFaceGenAnimationData_View::vf7c()
 {}
-inline void FUN_0064bda0_Class::vf80()
+inline void BSFaceGenAnimationData_View::vf80()
 {}
-inline void FUN_0064bda0_Class::vf84()
+inline void BSFaceGenAnimationData_View::vf84()
 {}
-inline void FUN_0064bda0_Class::vf88()
+inline void BSFaceGenAnimationData_View::vf88()
 {}
-inline void FUN_0064bda0_Class::vf8c()
+inline void BSFaceGenAnimationData_View::vf8c()
 {}
-inline void FUN_0064bda0_Class::vf90()
+inline void BSFaceGenAnimationData_View::vf90()
 {}
-inline float FUN_0064bda0_Class::vf94(int)
+inline float BSFaceGenAnimationData_View::vf94(int)
 {
     return 0.0f;
 }
 // src: XBOX_PDB 0x0064bda0
-int __thiscall FUN_0064bda0_Class::BSFaceGenAnimationData_GetCurrentExpression()
+int __thiscall BSFaceGenAnimationData_View::BSFaceGenAnimationData_GetCurrentExpression()
 {
     int result = -1;
 
@@ -1514,7 +1514,7 @@ int __thiscall FUN_0064bda0_Class::BSFaceGenAnimationData_GetCurrentExpression()
             {
                 float value = this->vf94(index);
 
-                if (value > DAT_01012060 && value >= DAT_01012060 && value <= DAT_01012070 && value > bestValue)
+                if (value > _gModifierZero_01012060 && value >= _gModifierZero_01012060 && value <= g_maxLen_01012070 && value > bestValue)
                 {
                     bestValue = value;
                     result = index;
@@ -1525,25 +1525,25 @@ int __thiscall FUN_0064bda0_Class::BSFaceGenAnimationData_GetCurrentExpression()
 
     return result;
 }
-struct FUN_0040fbf0_lock
+struct BSSpinLock_lock
 {
     void BSSpinLock_Lock(int);
     void BSSpinLock_Unlock();
 };
-struct FUN_0064be40_shell
+struct UpdateEyeTracking_Class
 {
     bool BSFaceGenAnimationData_UpdateEyeTracking(float afTime, int apHeadNode);
     int BSFaceGenAnimationData_GetCurrentExpression();
-    void FUN_0064bf90(int deltaY, float* deltaX, float* limit, float elapsed);
+    void ModifyEyeHeadingAndPitchBasedOnExpression(int deltaY, float* deltaX, float* limit, float elapsed);
     void SetEyeHeadingAndPitch(float x, float y);
 };
-struct FUN_00403e20_setting
+struct Float_setting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern FUN_00403e20_setting DAT_011d5924;
+extern Float_setting fTrackSpeed;
 void __cdecl BSClamp_float(float* value, float minimum, float maximum);
-struct S_0064ccf0_Obj
+struct S__Member_Class
 {
     virtual void vfn_0();
     virtual void vfn_4();
@@ -1585,21 +1585,21 @@ struct S_0064ccf0_Obj
     virtual int vfn_94();
     virtual int vfn_98();
 };
-struct S_0064ccf0_Base
+struct S__Member_Base
 {
     int unk04;
-    S_0064ccf0_Base();
-    virtual ~S_0064ccf0_Base();
+    S__Member_Base();
+    virtual ~S__Member_Base();
 };
-struct S_0064ccf0_Ptr
+struct S__Member_Ptr
 {
-    S_0064ccf0_Obj* unk00;
-    S_0064ccf0_Ptr(S_0064ccf0_Obj* p);
-    ~S_0064ccf0_Ptr();
-    S_0064ccf0_Ptr& operator=(S_0064ccf0_Obj* p);
-    operator S_0064ccf0_Obj*() const;
+    S__Member_Class* unk00;
+    S__Member_Ptr(S__Member_Class* p);
+    ~S__Member_Ptr();
+    S__Member_Ptr& operator=(S__Member_Class* p);
+    operator S__Member_Class*() const;
 };
-struct S_0064ccf0_Member
+struct S__Member_Member
 {
     int unk00;
     int unk04;
@@ -1607,19 +1607,19 @@ struct S_0064ccf0_Member
     int unk0c;
     int unk10;
     int unk14;
-    S_0064ccf0_Member();
-    ~S_0064ccf0_Member();
+    S__Member_Member();
+    ~S__Member_Member();
 };
-struct FUN_0064ccf0 : S_0064ccf0_Base
+struct BSFaceGenImage : S__Member_Base
 {
-    S_0064ccf0_Ptr unk08;
-    S_0064ccf0_Member unk0c;
+    S__Member_Ptr unk08;
+    S__Member_Member unk0c;
     int unk24;
     int unk28;
-    FUN_0064ccf0(S_0064ccf0_Obj* a);
-    virtual ~FUN_0064ccf0();
+    BSFaceGenImage(S__Member_Class* a);
+    virtual ~BSFaceGenImage();
 };
-extern unsigned char DAT_011f94b0;
+extern unsigned char g_bTintMipMaps;
 unsigned char __cdecl BSShaderManager_GetTintMipMaps();
 class ConstIter64D
 {
@@ -1649,8 +1649,8 @@ struct PairDword
     int b;
     bool IsNotIdentical(PairDword* other);
 };
-extern "C" int __cdecl Object_DispatchIteratorRange_0064e380(int, int, int);
-class FUN_0064dc50_cls
+extern "C" int __cdecl ForwardCopyRangeReturningEnd(int, int, int);
+class Combine_Class
 {
   public:
     int m_iWordAt00;
@@ -1660,7 +1660,7 @@ class FUN_0064dc50_cls
     int m_10;
     PairDword* std_vector_float_std_allocator_float_Make_iter(PairDword* out, int a, int b);
     void ForwardToHelper(int a, int b);
-    PairDword UpdateState_0064dc50(int p1, int p2, int p3, int p4);
+    PairDword Combine(int p1, int p2, int p3, int p4);
 };
 struct Vec2i
 {
@@ -1687,7 +1687,7 @@ struct Ret8
         y = other.y;
     }
 };
-class FUN_0064dcf0_cls
+class ApplyToCopy_Class
 {
   public:
     Vec2i* GetFirst(Vec2i* out);
@@ -1696,22 +1696,22 @@ class FUN_0064dcf0_cls
     void Apply(Vec2i c, int a1, BlkVector4fView* q);
     void ApplyToCopy(int a1, const BlkVector4fView* a2);
 };
-struct FUN_0064dda0_target
+struct Value_target
 {
     char pad_00[0x10];
     unsigned int m_10;
 };
-unsigned int __cdecl FUN_00ec7c56(void);
-struct FUN_0064dda0_cls
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
+struct Value_Class
 {
     unsigned int m_iWordAt00;
     unsigned int m_iWordAt04;
     unsigned char __thiscall CheckValid();
-    FUN_0064dda0_target* __thiscall GetTarget();
-    unsigned int __thiscall ProcessEntries_0064dda0();
+    Value_target* __thiscall GetTarget();
+    unsigned int __thiscall Value_0064dda0();
 };
-unsigned int __cdecl FUN_00ec7c56(void);
-struct S_0064ddf0_Container
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
+struct Increment_Container
 {
     int unk00;
     int unk04;
@@ -1719,20 +1719,20 @@ struct S_0064ddf0_Container
     int unk0c;
     unsigned int end;
 };
-struct S_0064ddf0_Elem
+struct Increment_Elem
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
 };
-struct S_0064ddf0_Iter
+struct Increment_Iter
 {
     int unk00;
-    S_0064ddf0_Elem* ptr;
+    Increment_Elem* ptr;
     bool ActorCause_IsValid();
-    S_0064ddf0_Container* FaceGenData_Iterator_FaceGenData_GetUnk00();
-    S_0064ddf0_Iter* Increment();
+    Increment_Container* FaceGenData_Iterator_FaceGenData_GetUnk00();
+    Increment_Iter* Increment();
 };
 namespace std {
 struct exception
@@ -1771,77 +1771,77 @@ void Runtime_CopyToUninitializedStorage(C64E550Element* first, C64E550Element* l
 void __cdecl ForwardToHandler(int a, int b, void* c, void* d, unsigned char r, unsigned char flag);
 unsigned char __cdecl std_Move_cat_unsigned_char(void* p);
 int __cdecl CallWithFlag(int* p);
-struct FUN_0064e630_flag
+struct ForwardUninitializedCopy_flag
 {
     bool m_flag;
 };
 // @fnv 0x0064e630
 // src: GUESS 0x0064e630 (confidence: low)
-extern "C" void __cdecl Range_ForwardWithCategoryAndFlags_0064e630(void* a, void* b, void* c, void* d)
+extern "C" void __cdecl ForwardUninitializedCopy(void* a, void* b, void* c, void* d)
 {
-    FUN_0064e630_flag aa = {};
+    ForwardUninitializedCopy_flag aa = {};
     unsigned char zz = std_Move_cat_unsigned_char(&c);
     ForwardToHandler(CallWithFlag((int*)&a), CallWithFlag((int*)&b), c, d, zz, aa.m_flag);
 }
-extern "C" void __cdecl Object_ProcessAndReturnValue_0064e860(void* a1, void* a2, void* a3, unsigned char a4, unsigned char a5,
+extern "C" void __cdecl CopyBlocksBackwardReturningStart(void* a1, void* a2, void* a3, unsigned char a4, unsigned char a5,
                                      unsigned char a6);
 struct SpawnedFlagBox
 {
     unsigned char v;
 };
 // @fnv 0x0064e6c0
-// src: GUESS 0x0064e6c0 (confidence: low)
-extern "C" void __cdecl Object_DispatchIteratorRange_0064e6c0(void* a1, void* a2, void* a3, unsigned char a4)
+// src: GUESS 0x0064e6c0 (confidence: medium)
+extern "C" void __cdecl ForwardCopyBackward(void* a1, void* a2, void* a3, unsigned char a4)
 {
     SpawnedFlagBox flagA3 = {};
     unsigned char flagB;
     flagB = std_Move_cat_unsigned_char(&a1, &a3);
-    Object_ProcessAndReturnValue_0064e860(a1, a2, a3, a4, flagB, flagA3.v);
+    CopyBlocksBackwardReturningStart(a1, a2, a3, a4, flagB, flagA3.v);
 }
-struct S_0064e860_Block
+struct CopyBlocksBackwardReturningStart_Block
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
 };
-struct S_0064e860_TagBase
+struct CopyBlocksBackwardReturningStart_TagBase
 {
 };
-struct S_0064e860_TagA : S_0064e860_TagBase
+struct CopyBlocksBackwardReturningStart_TagA : CopyBlocksBackwardReturningStart_TagBase
 {
 };
-struct S_0064e860_TagB
+struct CopyBlocksBackwardReturningStart_TagB
 {
 };
-struct S_0064e860_TagC
+struct CopyBlocksBackwardReturningStart_TagC
 {
 };
-void* __cdecl CopyBlocksBackward(S_0064e860_Block* a, S_0064e860_Block* b, int c, S_0064e860_TagA t1,
-                                 S_0064e860_TagB t2, S_0064e860_TagC t3);
-S_0064e860_Block* __cdecl Object_ProcessAndReturnValue_0064e860(S_0064e860_Block* first, S_0064e860_Block* last, S_0064e860_Block* dest);
-struct S_0064e8c0_Blk
+void* __cdecl CopyBlocksBackward(CopyBlocksBackwardReturningStart_Block* a, CopyBlocksBackwardReturningStart_Block* b, int c, CopyBlocksBackwardReturningStart_TagA t1,
+                                 CopyBlocksBackwardReturningStart_TagB t2, CopyBlocksBackwardReturningStart_TagC t3);
+CopyBlocksBackwardReturningStart_Block* __cdecl CopyBlocksBackwardReturningStart(CopyBlocksBackwardReturningStart_Block* first, CopyBlocksBackwardReturningStart_Block* last, CopyBlocksBackwardReturningStart_Block* dest);
+struct CopyConstructBlock_Blk
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
 };
-void __cdecl CopyConstructBlock(void* where, S_0064e8c0_Blk* src);
-extern "C" void __cdecl Object_ProcessEntries_0064e9c0(int a, int b, int c, int d, int e, int f);
+void __cdecl CopyConstructBlock(void* where, CopyConstructBlock_Blk* src);
+extern "C" void __cdecl UninitializedCopyWithRollback(int a, int b, int c, int d, int e, int f);
 struct FlagBox5317
 {
     unsigned char v;
 };
 // @fnv 0x0064e920
 // src: GUESS 0x0064e920 (confidence: low)
-extern "C" void __cdecl Object_DispatchIteratorRange_0064e920(int a, int b, int c, int d)
+extern "C" void __cdecl ForwardUninitializedFill(int a, int b, int c, int d)
 {
     FlagBox5317 flag1 = {};
     unsigned char flag2 = std_Move_cat_unsigned_char((void*)&a, (void*)&c);
-    Object_ProcessEntries_0064e9c0(CallWithFlag((int*)&a), CallWithFlag((int*)&b), c, d, flag2, flag1.v);
+    UninitializedCopyWithRollback(CallWithFlag((int*)&a), CallWithFlag((int*)&b), c, d, flag2, flag1.v);
 }
-struct FUN_0064fcd0_Other
+struct CopyFrom_Other
 {
     virtual int v00();
     virtual int v01();
@@ -1850,7 +1850,7 @@ struct FUN_0064fcd0_Other
     unsigned int __thiscall TESMain_GetThread(int flag);
     float __thiscall BSFaceGenKeyframeMultiple_GetQuantity(unsigned int index);
 };
-struct FUN_0064fcd0_Self
+struct CopyFrom_Class
 {
     virtual int v00();
     virtual int v01();
@@ -1878,18 +1878,18 @@ struct FUN_0064fcd0_Self
     int unk0c;
     unsigned int m_uiItemCount;
     void __thiscall SetQuantity_0064a4d0(unsigned int index, float value);
-    FUN_0064fcd0_Self* __thiscall CopyFrom(FUN_0064fcd0_Other* aOther);
+    CopyFrom_Class* __thiscall CopyFrom(CopyFrom_Other* aOther);
 };
-struct FUN_00438af0_cls
+struct RemoveAll_Class
 {
-    void FUN_00438af0();
+    void RemoveAll_00438af0();
 };
-struct FUN_0064fe10_cls
+struct BSFaceGenModelMap_View
 {
     virtual void unk00();
-    FUN_00658bb0 m_04;
+    BSTCaseInsensitiveStringMap_NiPointer_BSFaceGenModelMap_Entry m_04;
 
-    virtual ~FUN_0064fe10_cls();
+    virtual ~BSFaceGenModelMap_View();
 };
 struct PathingSolutionBase
 {
@@ -1899,39 +1899,39 @@ struct PathingSolutionBase
     virtual void Release()
     {}
 };
-struct FUN_00650100 : PathingSolutionBase
+struct BSFaceGenModelMap_Entry : PathingSolutionBase
 {
     NiPointer<PathingSolution> m_pPathingSolution;
-    FUN_00650100();
+    BSFaceGenModelMap_Entry();
 };
-struct S_006503b0_Elem;
-struct S_006503b0_Slot
+struct BSFaceGenModelMap_Elem;
+struct ImageSpaceManager_Slot
 {
     int unk00;
-    S_006503b0_Slot(int);
-    ~S_006503b0_Slot();
-    void FUN_0066b0d0(int);
-    S_006503b0_Elem* Modelloader_GetReferencedThis();
+    ImageSpaceManager_Slot(int);
+    ~ImageSpaceManager_Slot();
+    void Reset_Class_0066b0d0(int);
+    BSFaceGenModelMap_Elem* Modelloader_GetReferencedThis();
 };
-struct S_006503b0_Elem
+struct BSFaceGenModelMap_Elem
 {
     int unk00;
     int unk04;
-    S_006503b0_Slot slot08;
-    int FUN_00726070();
+    ImageSpaceManager_Slot slot08;
+    int BSstrcat_00726070();
 };
-struct S_006503b0_List
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BGSFormChanges_List
 {
-    int FUN_004b9ba0();
-    void NiTMap_Ptr_GetNext(int* pos, int* out, S_006503b0_Slot* slot);
+    int GetFirstPos_004b9ba0();
+    void NiTMap_Ptr_GetNext(int* pos, int* out, ImageSpaceManager_Slot* slot);
     void RemoveKey(int item);
 };
 void __cdecl BSFaceGenManager_LockFaceGenAccess();
 void __cdecl BSFaceGenManager_UnlockFaceGenAccess();
-struct S_006503b0_Owner
+struct BSFaceGenModelMap_Owner
 {
     int unk00;
-    S_006503b0_List list04;
+    NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_BGSFormChanges_List list04;
     void BSFaceGenModelMap_RemoveAllUnusedModels();
 };
 struct ModelHelper
@@ -1977,7 +1977,7 @@ struct Target
     void BSFaceGenModelMap_VerifyData(ModelRecord*);
     bool BSFaceGenModelMap_LoadEGMData(FileNames*);
 };
-struct Holder_657c50
+struct EditAtPositionAndReturnIterator_Holder
 {
     void __thiscall Fin();
 };
@@ -1987,25 +1987,25 @@ struct EntryOffsetCursor
     int m_iWordAt00;
     void* __thiscall Method(void* p);
 };
-struct Blk_657c50
+struct EditAtPositionAndReturnIterator_Blk
 {
     int m_iWordAt00;
     int m_iWordAt04;
 };
-struct FUN_00657c50_cls
+struct EditAtPositionAndReturnIterator_Class
 {
     int __thiscall Check();
     void* __thiscall Get1(void* out);
-    Holder_657c50* __thiscall Get3(void* out, void* a, void* x);
+    EditAtPositionAndReturnIterator_Holder* __thiscall Get3(void* out, void* a, void* x);
     void __thiscall Apply(int a, int b, int c, int d);
-    void* __thiscall UpdateState_00657c50(void* a, EntryOffsetCursor b, int c, int d);
+    void* __thiscall EditAtPositionAndReturnIterator(void* a, EntryOffsetCursor b, int c, int d);
 };
-struct Sub_657cd0_08
+struct ReserveEntries_Sub_08
 {
     int Alloc(unsigned int count);
 };
-extern "C" void __cdecl Grow_65f640(void);
-class FUN_00657cd0_cls
+extern "C" void __cdecl ThrowVectorTooLong_0065f640(void);
+class ReserveEntries_Class
 {
   public:
     int m_00;
@@ -2018,7 +2018,7 @@ class FUN_00657cd0_cls
     unsigned int Count();
     bool ReserveEntries(unsigned int idx);
 };
-struct FUN_00657d50_cls
+struct Clear_Class
 {
     int m_00;
     int m_04;
@@ -2026,23 +2026,23 @@ struct FUN_00657d50_cls
     int m_0c;
     int m_10;
     int m_14;
-    void __thiscall UpdateState_00657d50();
+    void __thiscall Clear();
 };
-struct FUN_00657d50_callee_a
+struct Clear_callee_a
 {
-    void __thiscall ForwardCall_00657ff0(int a1, int a2);
+    void __thiscall DestroyResidualRange(int a1, int a2);
 };
-struct FUN_00657d50_callee_b
+struct Clear_callee_b
 {
-    void __thiscall FUN_0064df10(int a1, int a2);
+    void __thiscall deallocate_0064df10(int a1, int a2);
 };
-void __cdecl OverflowAbort_0065f640();
+void __cdecl ThrowVectorTooLong_0065f640_2();
 struct SubPool_08
 {
     int m_00;
     char* Grow(unsigned int index);
 };
-struct FUN_00657dd0_cls
+struct AllocateResidualStorage_Class
 {
     int m_00;
     int m_04;
@@ -2051,18 +2051,18 @@ struct FUN_00657dd0_cls
     char* m_10;
     char* m_14;
     unsigned int GetCount();
-    bool UpdateState_00657dd0(unsigned int index);
+    bool AllocateResidualStorage(unsigned int index);
 };
-struct FUN_00657ee0_sub
+struct AllocateElementStorage_sub
 {
     int unk00;
     unsigned int __thiscall Alloc(unsigned int n);
 };
-struct FUN_00657ee0_cls
+struct AllocateElementStorage_Class
 {
     int unk00;
     int unk04;
-    FUN_00657ee0_sub m_08;
+    AllocateElementStorage_sub m_08;
     unsigned int m_0c;
     unsigned int m_10;
     unsigned int m_14;
@@ -2072,22 +2072,22 @@ struct FUN_00657ee0_cls
     bool __thiscall AllocateElementStorage(unsigned int a);
 };
 class SpanEntry;
-class FUN_006580b0_cls
+class GetEntryOffset_Class
 {
   public:
     int unk00;
     SpanEntry* m_pEntries;
 
     bool CheckState();
-    bool CheckEntry(FUN_006580b0_cls* other);
-    int GetEntryOffset(FUN_006580b0_cls* other);
+    bool CheckEntry(GetEntryOffset_Class* other);
+    int GetEntryOffset(GetEntryOffset_Class* other);
 };
 struct FNV_MapKey
 {
     int value;
     FNV_MapKey(const FNV_MapKey&);
     ~FNV_MapKey();
-    void FUN_006e5cc0(FNV_MapKey*);
+    void Assign(FNV_MapKey*);
 };
 struct FNV_MapNode
 {
@@ -2105,7 +2105,7 @@ struct FNV_HashMap
     FNV_MapNode** buckets;
     int count;
     bool keepExisting;
-    FNV_MapNode* InvokeVirtualMethod_006c63e0();
+    FNV_MapNode* CreateObjectAtOffsetC();
     void InsertOrUpdate(int id, FNV_MapKey key);
 };
 struct Hldr0044
@@ -2115,9 +2115,9 @@ struct Hldr0044
     int m_8;
     void std_bad_alloc_bad_alloc(int a);
 };
-extern "C" void __stdcall FUN_00ec7894(Hldr0044* p, void* dat);
+extern "C" void __stdcall __CxxThrowException_00ec7894(Hldr0044* p, void* dat);
 extern "C" void __cdecl FormHeap_Allocate(int scaled);
-extern "C" int DAT_01140ef8;
+extern "C" int g_kBadAllocThrowInfo;
 // @fnv 0x00658c10
 // src: GUESS 0x00658c10 (confidence: medium)
 // pdb: std::_Destroy_range<std::allocator<FanLinCtlS> > | BSFaceGenManager.obj | debug, object-file run extension, low
@@ -2135,7 +2135,7 @@ extern "C" void __cdecl Array_AllocateElements60Checked(int a, int b)
         if (0xFFFFFFFFu / (unsigned)a < 60)
         {
             h.std_bad_alloc_bad_alloc(0);
-            FUN_00ec7894(&h, &DAT_01140ef8);
+            __CxxThrowException_00ec7894(&h, &g_kBadAllocThrowInfo);
         }
     }
 
@@ -2154,7 +2154,7 @@ class Base_b9895
     int m_10;
     int m_14;
 };
-class FUN_00659000 : public Base_b9895
+class ConstructMatrixWithDimensions_Class : public Base_b9895
 {
   public:
     void unk_Alloc(int size);
@@ -2162,9 +2162,9 @@ class FUN_00659000 : public Base_b9895
     int m_18;
     int m_1c;
 
-    FUN_00659000(int a, int b);
+    ConstructMatrixWithDimensions_Class(int a, int b);
 };
-struct FUN_0065cd70_Elem
+struct ClearAllElements_Elem
 {
     int unk00;
     int unk04;
@@ -2174,14 +2174,14 @@ struct FUN_0065cd70_Elem
     int unk14;
 
     void ClearAllElements();
-    ~FUN_0065cd70_Elem();
+    ~ClearAllElements_Elem();
 };
-struct FUN_00659600
+struct DestroyEgtData_Class
 {
     int unk00;
-    FUN_0065cd70_Elem m_aiIndexedValues[2];
+    ClearAllElements_Elem m_aiIndexedValues[2];
 
-    ~FUN_00659600();
+    ~DestroyEgtData_Class();
 };
 struct PacketEntry
 {
@@ -2207,13 +2207,13 @@ struct PacketScope
     ~PacketScope();
 };
 void __cdecl fffReadEgtFile(PacketScope* fname, void* basisKey, PacketEntry* symm, PacketEntry* asym);
-struct FUN_00659670
+struct ConstructEgtDataFromFile_Class
 {
     unsigned int mode;
     PacketEntry entries[2];
-    FUN_00659670(unsigned int selector);
+    ConstructEgtDataFromFile_Class(unsigned int selector);
 };
-struct FUN_00659710_elem
+struct DestroyEgtModeSets_elem
 {
     int m_00;
     int m_04;
@@ -2222,14 +2222,14 @@ struct FUN_00659710_elem
     int m_10;
     int m_14;
     void Init();
-    ~FUN_00659710_elem();
+    ~DestroyEgtModeSets_elem();
 };
-class FUN_00659710_cls
+class DestroyEgtModeSets_Class
 {
   public:
     int m_00;
-    FUN_00659710_elem m_04[2];
-    ~FUN_00659710_cls();
+    DestroyEgtModeSets_elem m_04[2];
+    ~DestroyEgtModeSets_Class();
 };
 void* BSFaceGenModelExtraData_GetTag();
 class OwnerBase
@@ -2252,21 +2252,21 @@ class SubMember
     ~SubMember();
     void Apply(int value);
 };
-class FUN_0065be60 : public OwnerBase
+class BSFaceGenModelExtraData_View : public OwnerBase
 {
   public:
     SubMember m_iThirdValue;
 
-    FUN_0065be60(int a);
-    virtual ~FUN_0065be60();
+    BSFaceGenModelExtraData_View(int a);
+    virtual ~BSFaceGenModelExtraData_View();
 };
-struct FUN_0065cfb0
+struct ClearIteratorBase_Class
 {
-    ~FUN_0065cfb0();
+    ~ClearIteratorBase_Class();
 };
-struct FUN_0065c7c0 : FUN_0065cfb0
+struct vector_FutVect4TC_int_std_allocator_FutVect4TC_int_Class : ClearIteratorBase_Class
 {
-    ~FUN_0065c7c0();
+    ~vector_FutVect4TC_int_std_allocator_FutVect4TC_int_Class();
     void ClearStorage();
 };
 // Container default constructor: base storage takes a default allocator, then reserve nothing.
@@ -2285,21 +2285,21 @@ class C5C820Storage
     void* m_pLast;
     void* m_pRecordEnd;
 };
-class FUN_0065c820 : public C5C820Storage
+class std_vector_FR2Vect2TC_float_std_allocator_FR2Vect2TC_float_View : public C5C820Storage
 {
   public:
-    FUN_0065c820();
+    std_vector_FR2Vect2TC_float_std_allocator_FR2Vect2TC_float_View();
     void Buy(unsigned int uiCapacity);
 };
-struct FUN_0065cfb0_base
+struct ClearIteratorBase_base
 {
     int unk00;
-    ~FUN_0065cfb0_base();
+    ~ClearIteratorBase_base();
 };
-struct FUN_0065c890_cls : FUN_0065cfb0_base
+struct std_vector_FR2Vect2TC_float_std_allocator_FR2Vect2TC_float : ClearIteratorBase_base
 {
     void ClearAndFree();
-    ~FUN_0065c890_cls();
+    ~std_vector_FR2Vect2TC_float_std_allocator_FR2Vect2TC_float();
 };
 class ScopeBase_c960
 {
@@ -2307,57 +2307,57 @@ class ScopeBase_c960
     ~ScopeBase_c960();
     int unk04;
 };
-class FUN_0065c960_cls : public ScopeBase_c960
+class std_vector_FffTriVtxLabelS_std_allocator_FffTriVtxLabelS : public ScopeBase_c960
 {
   public:
-    ~FUN_0065c960_cls();
+    ~std_vector_FffTriVtxLabelS_std_allocator_FffTriVtxLabelS();
     void unk08();
 };
-struct Mem_65ca30
+struct std_vector_FffTriSurfLabelS_std_allocator_FffTriSurfLabelS_Mem
 {
-    ~Mem_65ca30();
+    ~std_vector_FffTriSurfLabelS_std_allocator_FffTriSurfLabelS_Mem();
 };
-struct FUN_0065ca30
+struct vector_FffTriSurfLabelS_std_allocator_FffTriSurfLabelS_Class
 {
-    Mem_65ca30 m_mem;
-    void ReleaseStorage_0065d460();
-    ~FUN_0065ca30();
+    std_vector_FffTriSurfLabelS_std_allocator_FffTriSurfLabelS_Mem m_mem;
+    void TidyVector44Byte();
+    ~vector_FffTriSurfLabelS_std_allocator_FffTriSurfLabelS_Class();
 };
-struct FUN_006815c0
+struct GetItem_Class_006815c0
 {
     void* object;
-    FUN_006815c0();
-    ~FUN_006815c0();
+    GetItem_Class_006815c0();
+    ~GetItem_Class_006815c0();
 };
-struct FUN_0065de30
+struct ConstructAllocatorCopy_Class
 {
     unsigned int value;
-    FUN_0065de30(const FUN_0065de30&);
-    unsigned int ForwardCall_0044abd0(int flag);
+    ConstructAllocatorCopy_Class(const ConstructAllocatorCopy_Class&);
+    unsigned int allocate(int flag);
 };
-struct FUN_008c71b0
+struct ConstructChangeFlags_Class
 {
     unsigned int value;
-    FUN_008c71b0(void* owner);
-    ~FUN_008c71b0();
+    ConstructChangeFlags_Class(void* owner);
+    ~ConstructChangeFlags_Class();
     static void* operator new(unsigned int, unsigned int);
     static void operator delete(void*, unsigned int);
 };
-struct FUN_0065dc90 : FUN_006815c0
+struct ConstructContainerWithProxy_Class : GetItem_Class_006815c0
 {
-    FUN_0065de30 member;
-    FUN_0065dc90(FUN_0065de30 argument);
+    ConstructAllocatorCopy_Class member;
+    ConstructContainerWithProxy_Class(ConstructAllocatorCopy_Class argument);
 };
 
-struct FUN_0065d3a0
+struct ConstructVectorWithAllocator_Class
 {
-    FUN_0065d3a0(FUN_006815c0 value);
-    ~FUN_0065d3a0();
+    ConstructVectorWithAllocator_Class(GetItem_Class_006815c0 value);
+    ~ConstructVectorWithAllocator_Class();
 };
-struct FUN_0065ca90 : FUN_0065d3a0
+struct std_vector_FffTriDiffMorphS_std_allocator_FffTriDiffMorphS_View : ConstructVectorWithAllocator_Class
 {
-    FUN_0065ca90();
-    void __thiscall AllocateElementStorage_0065d4e0(int value);
+    std_vector_FffTriDiffMorphS_std_allocator_FffTriDiffMorphS_View();
+    void __thiscall AllocateElementStorage(int value);
 };
 // Container default constructor: base storage takes a default allocator, then reserve nothing.
 class C5CB60Allocator
@@ -2375,20 +2375,20 @@ class C5CB60Storage
     void* m_pLast;
     void* m_pRecordEnd;
 };
-class FUN_0065cb60 : public C5CB60Storage
+class std_vector_FffTriStatMorphS_std_allocator_FffTriStatMorphS : public C5CB60Storage
 {
   public:
-    FUN_0065cb60();
+    std_vector_FffTriStatMorphS_std_allocator_FffTriStatMorphS();
     void Buy(unsigned int uiCapacity);
 };
-struct FUN_0065cfb0_Base
+struct ClearIteratorBase_Base
 {
-    ~FUN_0065cfb0_Base();
+    ~ClearIteratorBase_Base();
 };
-struct FUN_0065cd10 : FUN_0065cfb0_Base
+struct DestroyVector28Byte_Class : ClearIteratorBase_Base
 {
-    void ReleaseStorage_0065d860();
-    ~FUN_0065cd10();
+    void TidyVector28Byte();
+    ~DestroyVector28Byte_Class();
 };
 struct B65CD70ConstIterator
 {
@@ -2416,10 +2416,10 @@ class C65CE40List
     int unk00;
     int unk04;
 };
-class FUN_0065ce40 : public C65CE40List
+class DestroyElementList_Class : public C65CE40List
 {
   public:
-    ~FUN_0065ce40();
+    ~DestroyElementList_Class();
 
     void RemoveAll();
 };
@@ -2428,7 +2428,7 @@ struct FNVPair8
     unsigned int lo;
     unsigned int hi;
 };
-class FUN_0065cef0_cls
+class std_vector_FffModeTexS_std_allocator_FffModeTexS_clear_Class
 {
   public:
     FNVPair8* CallWithSelf(FNVPair8* out);
@@ -2436,17 +2436,17 @@ class FUN_0065cef0_cls
     void BuildAndComparePair(FNVPair8* out, FNVPair8 y, FNVPair8 x);
     void std_vector_FffModeTexS_std_allocator_FffModeTexS_clear();
 };
-struct FUN_0065cfd0_sub
+struct ReserveItems_sub
 {
     int m_iWordAt00;
     void* __thiscall Alloc(unsigned int n);
 };
 extern "C" void __cdecl ThrowVectorTooLong();
-struct FUN_0065cfd0_cls
+struct ReserveItems_Class
 {
     int m_00;
     int m_04;
-    FUN_0065cfd0_sub m_08;
+    ReserveItems_sub m_08;
     void* m_0c;
     void* m_10;
     void* m_14;
@@ -2454,16 +2454,16 @@ struct FUN_0065cfd0_cls
     bool ReserveItems(unsigned int n);
 };
 void __cdecl ClearSharedBuffers();
-struct FUN_0065d0d0_sub
+struct ReserveBuffers_sub
 {
     int unk00;
     void* Reserve(unsigned int count);
 };
-struct FUN_0065d0d0_cls
+struct ReserveBuffers_Class
 {
     unsigned int unk00;
     unsigned int unk04;
-    FUN_0065d0d0_sub m_08;
+    ReserveBuffers_sub m_08;
     char* m_0c;
     char* m_10;
     char* m_14;
@@ -2471,88 +2471,88 @@ struct FUN_0065d0d0_cls
     unsigned int GetCount();
     bool ReserveBuffers(unsigned int count);
 };
-struct S_0065d1c0_Element
+struct AllocateElements_Element
 {
-    int __thiscall ForwardCall_0065dc20(unsigned int a);
+    int __thiscall AllocateEightByteElements(unsigned int a);
 };
-struct S_0065d1c0_Class
+struct AllocateElements_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
-    S_0065d1c0_Element m_8;
+    AllocateElements_Element m_8;
     int m_iThirdValue;
     int m_10;
     int m_14;
 
-    unsigned int __thiscall ForwardCall_0065dbd0();
+    unsigned int __thiscall GetMaxSizeFor8ByteVector();
     bool __thiscall AllocateElements(unsigned int a);
 };
 extern void __cdecl ThrowVectorTooLong();
-struct FUN_0065d2b0_sub
+struct AllocateStorage32ByteElements_sub
 {
     int unk00;
     int Alloc(int n);
 };
 extern "C" void __cdecl ThrowVectorTooLong();
-struct FUN_0065d2b0_cls
+struct AllocateStorage32ByteElements_Class
 {
     int unk00;
     int unk04;
-    FUN_0065d2b0_sub m_8;
+    AllocateStorage32ByteElements_sub m_8;
     int m_iThirdValue;
     int m_10;
     int m_14;
     unsigned int GetCount();
-    bool UpdateState_0065d2b0(int n);
+    bool AllocateStorage32ByteElements(int n);
 };
-struct S_0065d3e0_Pool
+struct AllocateBuffer_Pool
 {
     int unk00;
-    char* ForwardCall_0065ddc0(unsigned n);
+    char* AllocateElementsViaAllocator(unsigned n);
 };
 void __cdecl ThrowVectorTooLong();
-struct S_0065d3e0_Class
+struct AllocateBuffer_Class
 {
     int unk00;
     int unk04;
-    S_0065d3e0_Pool unk08;
+    AllocateBuffer_Pool unk08;
     char* unk0c;
     char* unk10;
     char* unk14;
-    unsigned Helper_0065dd70();
+    unsigned GetMaxSizeFor44ByteVector();
     bool AllocateBuffer(unsigned n);
 };
-class FUN_0065d4e0_Pool
+class AllocateElementStorage_Pool
 {
   public:
     unsigned int unk00;
     unsigned int Alloc(unsigned int count);
 };
-class FUN_0065d4e0_cls
+class AllocateElementStorage_Class_0065d4e0
 {
   public:
     unsigned int unk00;
     unsigned int unk04;
-    FUN_0065d4e0_Pool m_08;
+    AllocateElementStorage_Pool m_08;
     unsigned int m_0c;
     unsigned int m_10;
     unsigned int m_14;
 
     unsigned int GetCount();
-    bool AllocateElementStorage_0065d4e0(unsigned int n);
+    bool AllocateElementStorage(unsigned int n);
 };
-void FUN_0065d4e0_GrowFail();
-struct FUN_0065d5e0_sub
+void AllocateElementStorage_GrowFail();
+struct AllocateEntries_sub
 {
     int m_iWordAt00;
     unsigned char* Alloc(unsigned int index);
 };
-void FUN_0065f640_reserve();
-struct FUN_0065d5e0_cls
+void ThrowVectorTooLong_reserve();
+struct AllocateEntries_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
-    FUN_0065d5e0_sub m_8;
+    AllocateEntries_sub m_8;
     unsigned char* m_iThirdValue;
     unsigned char* m_10;
     unsigned char* m_14;
@@ -2566,7 +2566,7 @@ struct Lay_d8e0_Pair
     bool IsLess(Lay_d8e0_Pair* other);
 };
 extern "C" int __cdecl Lay_d8e0_Combine(int a, int b, int c);
-struct FUN_0065d8e0_cls
+struct BuildAndComparePair_Class
 {
     int m_00;
     int m_04;
@@ -2617,33 +2617,33 @@ struct D980Vector
     D980Elem* _Myend;
 
     unsigned int max_size();
-    bool ProcessAndReturnValue_0065d980(unsigned int _Capacity);
+    bool AllocateVectorCapacity(unsigned int _Capacity);
 };
-struct FUN_0065dae0_target
+struct FaceGenData_Iterator_IncBy6_target
 {
     char pad_00[0x10];
     unsigned int m_10;
 };
-unsigned int __cdecl FUN_00ec7c56(void);
-struct FUN_0065dae0_cls
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
+struct FaceGenData_Iterator_IncBy6_Class
 {
     unsigned int m_iWordAt00;
     unsigned int m_iWordAt04;
     unsigned char __thiscall CheckValid();
-    FUN_0065dae0_target* __thiscall GetTarget();
-    FUN_0065dae0_cls* __thiscall FaceGenData_Iterator_IncBy6();
+    FaceGenData_Iterator_IncBy6_target* __thiscall GetTarget();
+    FaceGenData_Iterator_IncBy6_Class* __thiscall FaceGenData_Iterator_IncBy6();
 };
-struct FUN_0065e0e0_cls
+struct GetMaxCountFor52ByteElements_Class
 {
-    unsigned int ComputeValue_0065e0e0();
+    unsigned int GetMaxCountFor52ByteElements();
 };
-struct S_0065e1a0
+struct FaceGenData_Iterator_AreIdentical_Class
 {
     int unk00;
     int unk04;
     bool ActorCause_IsValid();
-    bool LightRefData_IsEqual(S_0065e1a0* other);
-    bool FaceGenData_Iterator_AreIdentical(S_0065e1a0* other);
+    bool LightRefData_IsEqual(FaceGenData_Iterator_AreIdentical_Class* other);
+    bool FaceGenData_Iterator_AreIdentical(FaceGenData_Iterator_AreIdentical_Class* other);
 };
 struct LengthErrorB9431
 {
@@ -2654,13 +2654,13 @@ struct LengthErrorB9431
     ~LengthErrorB9431() throw();
 };
 void* __cdecl Object_AllocateElementStorage(unsigned int count);
-struct S_0065e550_Err
+struct Runtime_AllocateElementArray52Checked_Err
 {
     virtual void vf00();
     int unk04;
     int unk08;
-    S_0065e550_Err(int code);
-    ~S_0065e550_Err();
+    Runtime_AllocateElementArray52Checked_Err(int code);
+    ~Runtime_AllocateElementArray52Checked_Err();
 };
 void* __cdecl operator new(unsigned int size);
 void* __cdecl Runtime_AllocateElementArray52Checked(unsigned int n);
@@ -2672,36 +2672,36 @@ struct LengthErrB9739
     LengthErrB9739(int msg);
     ~LengthErrB9739() throw();
 };
-void* __cdecl Object_AllocateElementStorage_0065e700(unsigned int count);
+void* __cdecl AllocateArrayOf88ByteItems(unsigned int count);
 unsigned char __cdecl std_Move_cat_unsigned_char(void* a, void* b);
 struct EmptyTag
 {
 };
 int __cdecl CallWithFlag(int*);
-int __cdecl Object_ProcessEntries_0065eac0(int, int, int, EmptyTag, EmptyTag, EmptyTag);
-int __cdecl Object_ProcessAndReturnValue_0065e7c0(int first, int last, int destination);
-class FUN_0065f060_base
+int __cdecl CopyElements88Byte(int, int, int, EmptyTag, EmptyTag, EmptyTag);
+int __cdecl UninitCopy65E_0065e7c0(int first, int last, int destination);
+class DestroyByteVector_base
 {
   public:
-    ~FUN_0065f060_base();
+    ~DestroyByteVector_base();
     int unk04;
 };
-class FUN_0065f060 : public FUN_0065f060_base
+class DestroyByteVector_Class : public DestroyByteVector_base
 {
   public:
-    ~FUN_0065f060();
+    ~DestroyByteVector_Class();
     void unk08();
 };
-struct Alloc_65f0c0
+struct CopyFields_Alloc
 {
     void deallocate(void* p, unsigned int n);
 };
-char* __cdecl Copy_65f8c0(char* first, char* last, char* dest);
-struct Vec_65f0c0
+char* __cdecl C65F700Unlink_0065f8c0(char* first, char* last, char* dest);
+struct CopyFields_Vec
 {
     void* unk00;
     void* _Myfirstiter;
-    Alloc_65f0c0 _Alval;
+    CopyFields_Alloc _Alval;
     char* _Myfirst;
     char* _Mylast;
     char* _Myend;
@@ -2712,18 +2712,18 @@ struct Vec_65f0c0
     void _Destroy(char* first, char* last);
     char* _Ucopy(char* first, char* last, char* dest);
     bool _Buy(unsigned int n);
-    Vec_65f0c0& CopyFields_0065f0c0(const Vec_65f0c0& _Right);
+    CopyFields_Vec& CopyFields(const CopyFields_Vec& _Right);
 };
 struct Pair8_b6530
 {
     int lo;
     int hi;
 };
-struct Vec_65eed0_callees_b6530
+struct AssignVectorContents_Vec_callees_b6530
 {
     Pair8_b6530* CallWithSelf(Pair8_b6530* out);
     Pair8_b6530* SetIteratorDataAndOwner(Pair8_b6530* out);
-    void ProcessAndReturnValue_0065f5a0(Pair8_b6530* out, Pair8_b6530 a, Pair8_b6530 b);
+    void EraseElementRange(Pair8_b6530* out, Pair8_b6530 a, Pair8_b6530 b);
 };
 struct C65F700Node;
 struct C65F700Iterator
@@ -2748,37 +2748,37 @@ class C65F700List
 
     C65F700Iterator UnlinkEqualIteratorRange(void* pvFirstCont, C65F700Node* pitFirst, void* pvLastCont, C65F700Node* pitLast);
 };
-struct S_0065f8c0_PtrTag
+struct C65F700Unlink_PtrTag
 {
     char v;
 };
-struct S_0065f8c0_ChkTag
+struct C65F700Unlink_ChkTag
 {
     char v;
 };
-struct S_0065f8c0_IterTag
+struct C65F700Unlink_IterTag
 {
     char v;
-    S_0065f8c0_IterTag()
+    C65F700Unlink_IterTag()
     {}
 };
-S_0065f8c0_PtrTag __cdecl std_Move_cat_unsigned_char(char** first, char** dest);
-S_0065f8c0_IterTag __cdecl return_value(char** first, char** dest);
+C65F700Unlink_PtrTag __cdecl std_Move_cat_unsigned_char(char** first, char** dest);
+C65F700Unlink_IterTag __cdecl return_value(char** first, char** dest);
 char* __cdecl CallWithFlag(char** p);
-char* __cdecl Object_ProcessAndReturnValue_0065fe60(char* first, char* last, char* dest, S_0065f8c0_IterTag a, S_0065f8c0_PtrTag b,
-                           S_0065f8c0_ChkTag c);
-char* __cdecl Object_DispatchIteratorRange_0065f8c0(char* first, char* last, char* dest);
-extern void FUN_0065f060();
-extern void FUN_0065fc10();
-void __stdcall FUN_00ecaebb(void* dst, void* src, unsigned int size, unsigned int count, void (*copyCtor)(),
+char* __cdecl MoveByteRangeReturnEnd(char* first, char* last, char* dest, C65F700Unlink_IterTag a, C65F700Unlink_PtrTag b,
+                           C65F700Unlink_ChkTag c);
+char* __cdecl C65F700Unlink_0065f8c0_2(char* first, char* last, char* dest);
+extern void DestroyByteVector_Class();
+extern void ConstructVectorCopy_Class();
+void __stdcall ConstructArrayCopies(void* dst, void* src, unsigned int size, unsigned int count, void (*copyCtor)(),
                             void (*dtor)());
-struct FUN_0065fab0_cls
+struct CopyFieldsAndConstructElementArray_Class
 {
     float m_iWordAt00;
     int m_iWordAt04;
     int m_8;
     int m_iThirdValue;
-    FUN_0065fab0_cls* CopyFieldsAndConstructElementArray(FUN_0065fab0_cls* src);
+    CopyFieldsAndConstructElementArray_Class* CopyFieldsAndConstructElementArray(CopyFieldsAndConstructElementArray_Class* src);
 };
 int __cdecl return_value(int a);
 int __cdecl CopyTripleShorts(int a, int b, int r, bool z, bool y, bool x);
@@ -2789,25 +2789,25 @@ struct FNVFlag7675
 };
 int __cdecl ComputeIndexAndCall(int a, int b, int c);
 // Candidate: CallWithFlag
-//   int CallWithFlag(int* p) { bool flag; return FUN_0043b1d0(p, flag); }
+//   int CallWithFlag(int* p) { bool flag; return GetString(p, flag); }
 int __cdecl NiGlobalStringTable_GetString(int* kHandle, bool flag);
 int __cdecl CallWithFlag(int* p);
 struct _DummyTag
 {
 };
-struct S_0065ff90_Tag
+struct DeclaredMoveTail_Tag
 {
 };
-struct S_0065ff90_Dest
+struct DeclaredMoveTail_Dest
 {
     int* m_ptr;
     unsigned int m_iElementCount;
 };
-_DummyTag __cdecl std_Move_cat_unsigned_char(S_0065ff90_Dest* dest);
-void __cdecl Runtime_ForwardCall_00660210(int first, int last, S_0065ff90_Dest dest, _DummyTag cat, S_0065ff90_Tag tag);
-void __cdecl Runtime_ProcessRangeWithCallFlags_0065ff90(int first, int last, S_0065ff90_Dest dest);
+_DummyTag __cdecl std_Move_cat_unsigned_char(DeclaredMoveTail_Dest* dest);
+void __cdecl ForwardIteratorRangeCopy(int first, int last, DeclaredMoveTail_Dest dest, _DummyTag cat, DeclaredMoveTail_Tag tag);
+void __cdecl DeclaredMoveTail_0065ff90(int first, int last, DeclaredMoveTail_Dest dest);
 #include "../../include/NiMemObject.h"
-struct FUN_0064ec10_obj
+struct BSFaceGenKeyframeMultiple
 {
     virtual void v00();
     virtual void v01();
@@ -2828,7 +2828,7 @@ struct FUN_0064ec10_obj
     virtual void v16();
     virtual bool IsCopyable();
     int value04, value08, value0c, value10;
-    FUN_0064ec10_obj(const FUN_0064ec10_obj&);
+    BSFaceGenKeyframeMultiple(const BSFaceGenKeyframeMultiple&);
 };
 struct CloneComponent
 {
@@ -2839,7 +2839,7 @@ struct LinkedList
 {
     int head, tail, count;
     void* Modelloader_GetReferencedThis();
-    FUN_0064ec10_obj*& AddEight(void*);
+    BSFaceGenKeyframeMultiple*& AddEight(void*);
     void* DereferenceIfNotNull(void*);
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(void* const&);
 };
@@ -2847,10 +2847,10 @@ struct CloneVector
 {
     float x, y, z;
 };
-struct FUN_00649680 : NiMemObject
+struct BSFaceGenAnimationData : NiMemObject
 {
     int value00, value04, value08;
-    FUN_0064ec10_obj* extra;
+    BSFaceGenKeyframeMultiple* extra;
     CloneComponent member10, member24, member38, member4c, member60, member74;
     LinkedList list88;
     CloneComponent member94, membera8;
@@ -2904,8 +2904,8 @@ struct FUN_00649680 : NiMemObject
     int value1b4;
     int value1b8;
     int value1bc;
-    FUN_00649680();
-    FUN_00649680* BSFaceGenAnimationData_CreateCopyBS();
+    BSFaceGenAnimationData();
+    BSFaceGenAnimationData* BSFaceGenAnimationData_CreateCopyBS();
 };
 template <class T> struct FGPointer
 {
@@ -2999,9 +2999,9 @@ class Ref653
 
     Obj653* GetHandleObject();
 };
-struct FUN_00657a80 : FUN_0065d3a0
+struct ConstructResidualVector_Class : ConstructVectorWithAllocator_Class
 {
-    FUN_00657a80();
+    ConstructResidualVector_Class();
 };
 // Destructor: clear the contents, then the base container is destroyed.
 class E7AF0Base
@@ -3012,10 +3012,10 @@ class E7AF0Base
     void* m_pResource;
     unsigned int m_uiSize;
 };
-class FUN_00657af0 : public E7AF0Base
+class DestroyResidualVector_Class : public E7AF0Base
 {
   public:
-    ~FUN_00657af0();
+    ~DestroyResidualVector_Class();
     void Clear();
 };
 void* __cdecl operator new(unsigned int uiSize);
@@ -3065,41 +3065,41 @@ struct C658CA0Element
     int unk80;
     int unk84;
 };
-C658CA0Element* __cdecl Object_AllocateStorage_00658ca0(unsigned int ItemUpdateArray, C658CA0Element*);
-struct Node_658d50
+C658CA0Element* __cdecl AllocateModelElementArray(unsigned int ItemUpdateArray, C658CA0Element*);
+struct NiTStringTemplateMap_NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_NiPointer_BSFaceGenModelMap_Entry_Node
 {
-    Node_658d50* next;
+    NiTStringTemplateMap_NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_NiPointer_BSFaceGenModelMap_Entry_Node* next;
     void* data;
 };
-struct Base_658d50
+struct NiTStringTemplateMap_NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_NiPointer_BSFaceGenModelMap_Entry_Base
 {
-    virtual ~Base_658d50();
+    virtual ~NiTStringTemplateMap_NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_NiPointer_BSFaceGenModelMap_Entry_Base();
 };
-struct FUN_00658d50 : Base_658d50
+struct NiTStringTemplateMap_NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_NiPointer_BSFaceGenModelMap_Entry : NiTStringTemplateMap_NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_NiPointer_BSFaceGenModelMap_Entry_Base
 {
     unsigned int count;
-    Node_658d50** buckets;
+    NiTStringTemplateMap_NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_NiPointer_BSFaceGenModelMap_Entry_Node** buckets;
     int unk0c;
     unsigned char flag;
-    ~FUN_00658d50();
+    ~NiTStringTemplateMap_NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_NiPointer_BSFaceGenModelMap_Entry();
 };
 void __cdecl NiFree(void* p);
-struct ObjectCleanupBase658e10
+struct NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_ObjectCleanupBase
 {
-    virtual ~ObjectCleanupBase658e10();
+    virtual ~NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_ObjectCleanupBase();
 };
-struct FUN_00658e10 : ObjectCleanupBase658e10
+struct NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry : NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry_ObjectCleanupBase
 {
-    void FUN_00438af0();
-    virtual ~FUN_00658e10();
+    void RemoveAll_00438af0();
+    virtual ~NiTMap_char_const_NiPointer_BSFaceGenModelMap_Entry();
 };
-struct FUN_00659080_Class
+struct DeleteMapValue_Class
 {
-    void __thiscall UpdateFields_00659080(FUN_00659140_Class* obj);
+    void __thiscall DeleteMapValue(DeleteMapValueObject_Class* obj);
 };
-struct FUN_0065c9c0 : FUN_0065d3a0
+struct std_vector_FffTriSurfLabelS_std_allocator_FffTriSurfLabelS_View : ConstructVectorWithAllocator_Class
 {
-    FUN_0065c9c0();
+    std_vector_FffTriSurfLabelS_std_allocator_FffTriSurfLabelS_View();
     void AllocateBuffer(unsigned int flag);
 };
 class B65CCA0List
@@ -3118,20 +3118,20 @@ class B65CCA0Base
 
     int unk04;
 };
-class FUN_0065cca0_cls : public B65CCA0Base
+class ConstructModeVector_Class : public B65CCA0Base
 {
   public:
-    FUN_0065cca0_cls();
+    ConstructModeVector_Class();
 
     void Reset(int iFlags);
 };
 unsigned char* __cdecl return_value(unsigned char* out, int* a1, int* a2);
-void __cdecl Object_ProcessAndReturnValue_0065e760(int a, int b, int c, unsigned char d, unsigned char e, unsigned char f);
+void __cdecl CopyRange28ByteReturnEnd(int a, int b, int c, unsigned char d, unsigned char e, unsigned char f);
 struct FlagA
 {
     bool v;
 };
-void __cdecl Runtime_UpdateState_0065e1f0(int a, int b, int c);
+void __cdecl ForwardCopy28ByteRange(int a, int b, int c);
 struct RangeCheckedTag65E
 {
 };
@@ -3149,14 +3149,14 @@ Iter65E __cdecl CheckedBase65E(Iter65E& kIter);
 void __cdecl UninitCopy65E(Iter65E pFirst, Iter65E pLast, Iter65E pDest, NonscalarPtrTag65E kPtrCat,
                            ScalarPtrTag65E kIterCat, RangeCheckedTag65E kTag);
 void __cdecl UninitializedCopy(Iter65E kFirst, Iter65E kLast, Iter65E kDest);
-struct FUN_0044d6c0_class
+struct std_bad_alloc_bad_alloc_Class
 {
     int unk00;
     int unk04;
     int unk08;
     void* __thiscall std_bad_alloc_bad_alloc(void** a);
 };
-void __cdecl Object_UpdateFields_0065e3a0(int param_1, int);
+void __cdecl AllocateArrayOf8ByteElements(int param_1, int);
 struct B65E760Item
 {
     int unk00;
@@ -3177,12 +3177,12 @@ struct B65E760CheckedTag
 {
 };
 B65E760Item* __cdecl B65E760Unchecked(B65E760Item** ppkIter);
-B65E760Item* __cdecl Object_ProcessEntries_0065ea80(B65E760Item* pkCurrentObject, B65E760Item* pkLast, B65E760Item* pkDest,
+B65E760Item* __cdecl CopyElements28Byte(B65E760Item* pkCurrentObject, B65E760Item* pkLast, B65E760Item* pkDest,
                                   B65E760IterCategory kCategory, B65E760ScalarTag kScalar, B65E760CheckedTag kChecked);
-B65E760Item* __cdecl Object_ProcessAndReturnValue_0065e760(B65E760Item* pkCurrentObject, B65E760Item* pkLast, B65E760Item* pkDest);
-struct FUN_0065ee70 : FUN_0065cfb0
+B65E760Item* __cdecl CopyRange28ByteReturnEnd(B65E760Item* pkCurrentObject, B65E760Item* pkLast, B65E760Item* pkDest);
+struct DestroyVector6Byte_Class : ClearIteratorBase_Class
 {
-    ~FUN_0065ee70();
+    ~DestroyVector6Byte_Class();
 };
 // Copy-style range helper: unwrap both iterators and forward them with the iterator-category and range tags.
 struct EA0RangeTag
@@ -3194,10 +3194,10 @@ struct EA0CategoryTag
 char* EA0Unwrap(char** ppcIter);
 EA0CategoryTag EA0Category(char** ppcFirst, char** ppcDest);
 char* EA0CopyImpl(char* pcFirst, char* pcLast, char* pcDest, int iCount, EA0CategoryTag kCategory, EA0RangeTag kRange);
-char* Object_ProcessAndReturnValue_0065fea0(char* pcFirst, char* pcLast, char* pcDest, int iCount);
-struct FUN_00657b50 : FUN_0065d3a0
+char* CopyByteRangeWithAllocator(char* pcFirst, char* pcLast, char* pcDest, int iCount);
+struct ConstructByteVector_Class : ConstructVectorWithAllocator_Class
 {
-    FUN_00657b50();
+    ConstructByteVector_Class();
 };
 namespace c820 {
 struct RCTag
@@ -3218,12 +3218,12 @@ struct RaTag : BiTag
 struct PtrCat
 {
 };
-typedef Elem_65eed0* It;
+typedef AssignVectorContents_Elem* It;
 PtrCat __cdecl std_Move_cat_unsigned_char(It& a, It& b);
 RaTag __cdecl return_value(const It& a, const It& b);
 It __cdecl ComputeIndexAndCall(int first, int last, It dest, RaTag cat, PtrCat pc, RCTag rc);
 }
-Elem_65eed0* __cdecl Object_DispatchIteratorRange_0065f820(Elem_65eed0* first, Elem_65eed0* last, Elem_65eed0* dest);
+AssignVectorContents_Elem* __cdecl CopyVectorElementsForward(AssignVectorContents_Elem* first, AssignVectorContents_Elem* last, AssignVectorContents_Elem* dest);
 namespace de {
 struct RCTag
 {
@@ -3235,8 +3235,8 @@ PtrCat __cdecl std_Move_cat_unsigned_char(int& a, int& b);
 int __cdecl CopyRange(int first, int last, int dest, int al, PtrCat pc, RCTag rc);
 }
 // @fnv 0x0065fde0
-// src: GUESS 0x0065fde0 (confidence: low)
-extern "C" void __cdecl Object_DispatchIteratorRange_0065fde0(int first, int last, int dest, int al)
+// src: GUESS 0x0065fde0 (confidence: medium)
+extern "C" void __cdecl UninitializedCopyShortPoints(int first, int last, int dest, int al)
 {
     using namespace de;
     de::CopyRange(CallWithFlag(&first), CallWithFlag(&last), dest, al, de::std_Move_cat_unsigned_char(first, dest), RCTag());
@@ -3246,16 +3246,16 @@ struct TagA
     char v;
 };
 TagA* __cdecl return_value(TagA* flag, int* a, int* b);
-int __cdecl Object_ProcessAndReturnValue_0064e5a0(int a, int b, int c, TagA d, unsigned char e, TagA f);
+int __cdecl CopyRangeReturnEnd16Byte(int a, int b, int c, TagA d, unsigned char e, TagA f);
 // @fnv 0x0064e380
 // src: GUESS 0x0064e380 (confidence: low)
-extern "C" int __cdecl Object_DispatchIteratorRange_0064e380(int arg1, int arg2, int arg3)
+extern "C" int __cdecl ForwardCopyRangeReturningEnd(int arg1, int arg2, int arg3)
 {
     TagA flag1 = {};
     char flag2 = std_Move_cat_unsigned_char(&arg1, &arg3);
     TagA flag3;
 
-    return Object_ProcessAndReturnValue_0064e5a0(CallWithFlag(&arg1), CallWithFlag(&arg2), arg3, *return_value(&flag3, &arg1, &arg3), flag2,
+    return CopyRangeReturnEnd16Byte(CallWithFlag(&arg1), CallWithFlag(&arg2), arg3, *return_value(&flag3, &arg1, &arg3), flag2,
                         flag1);
 }
 int __cdecl CallWithFlag(int* p);
@@ -3263,8 +3263,8 @@ struct Tag
 {
 };
 void __cdecl SpawnCallee6(int a1, int a2, int a3, Tag a4, Tag a5, Tag a6);
-int __cdecl Object_ProcessAndReturnValue_0064e5a0(int a1, int a2, int a3);
-void __cdecl ConstructArrayWithRollback(char* dst, unsigned int count, void* value, FUN_0064e7d0_class* obj);
+int __cdecl CopyRangeReturnEnd16Byte(int a1, int a2, int a3);
+void __cdecl ConstructArrayWithRollback(char* dst, unsigned int count, void* value, ForwardCopyConstructBlock_Class* obj);
 struct Elem64e9
 {
     char m_data[0x10];
@@ -3280,9 +3280,9 @@ struct NonscalarTag64e9
 struct CheckedTag64e9
 {
 };
-Elem64e9* __cdecl Object_ProcessEntries_0064e9c0(Elem64e9* _First, Elem64e9* _Last, Elem64e9* _Dest, Alloc64e9& _Al, NonscalarTag64e9,
+Elem64e9* __cdecl UninitializedCopyWithRollback(Elem64e9* _First, Elem64e9* _Last, Elem64e9* _Dest, Alloc64e9& _Al, NonscalarTag64e9,
                                CheckedTag64e9);
-class FUN_006624c0 : public NiMemObject
+class BSFaceGenBaseMorphExtraData : public NiMemObject
 {
   public:
     int unk00;
@@ -3291,7 +3291,7 @@ class FUN_006624c0 : public NiMemObject
     int unk0C;
     int unk10;
     int unk14;
-    FUN_006624c0(NiTriBasedGeom* apMesh, int apAdditionalVertices, int aiAdditionalVerticesCount);
+    BSFaceGenBaseMorphExtraData(NiTriBasedGeom* apMesh, int apAdditionalVertices, int aiAdditionalVerticesCount);
 };
 struct VecItem1C
 {
@@ -3313,55 +3313,55 @@ struct VecItemVector
 
     unsigned int max_size() const;
     static void _Xlen();
-    bool ProcessAndReturnValue_0065d7e0(unsigned int _Capacity);
+    bool Reset(unsigned int _Capacity);
 };
-struct S_0065fb10_Elem
+struct S__Alloc_Elem
 {
     short a;
     short b;
     short c;
 };
-struct S_0065fb10_Alloc
+struct S__Alloc_Alloc
 {
-    S_0065fb10_Alloc(const S_0065fb10_Alloc&);
+    S__Alloc_Alloc(const S__Alloc_Alloc&);
 };
-struct S_0065fb10_Iter
+struct S__Alloc_Iter
 {
-    S_0065fb10_Elem* ptr;
+    S__Alloc_Elem* ptr;
     void* cont;
 };
-struct S_0065fb10_Base
+struct S__Alloc_Base
 {
     int unk00;
     int unk04;
-    S_0065fb10_Alloc _Alval;
-    S_0065fb10_Elem* _Myfirst;
-    S_0065fb10_Elem* _Mylast;
-    S_0065fb10_Elem* _Myend;
-    S_0065fb10_Base(S_0065fb10_Alloc al);
-    ~S_0065fb10_Base();
-    unsigned int Object_GetPointerSpanCount_00657bc0() const;
-    bool ProcessAndReturnValue_0065f380(unsigned int n);
-    S_0065fb10_Iter EvaluateValue_0065fd10() const;
-    S_0065fb10_Iter ProcessAndReturnValue_0065fd40() const;
-    S_0065fb10_Elem* ForwardCall_0065ff30(S_0065fb10_Iter first, S_0065fb10_Iter last, S_0065fb10_Elem* dest);
-    void UpdateState_0065f430();
+    S__Alloc_Alloc _Alval;
+    S__Alloc_Elem* _Myfirst;
+    S__Alloc_Elem* _Mylast;
+    S__Alloc_Elem* _Myend;
+    S__Alloc_Base(S__Alloc_Alloc al);
+    ~S__Alloc_Base();
+    unsigned int size_00657bc0() const;
+    bool AllocateStorage6ByteElements(unsigned int n);
+    S__Alloc_Iter Begin() const;
+    S__Alloc_Iter GetF() const;
+    S__Alloc_Elem* UninitializedCopyCheckedRange(S__Alloc_Iter first, S__Alloc_Iter last, S__Alloc_Elem* dest);
+    void TidyVector6Byte();
 };
-struct FUN_0065fb10 : S_0065fb10_Base
+struct S__Alloc_Class : S__Alloc_Base
 {
-    FUN_0065fb10(const FUN_0065fb10& other);
+    S__Alloc_Class(const S__Alloc_Class& other);
 };
-struct Base64ce20
+struct BSFaceGenImage_Base
 {
     virtual void Slot00();
     unsigned int unk04;
-    ~Base64ce20();
+    ~BSFaceGenImage_Base();
 };
-struct ObjectPointer64ce20
+struct BSFaceGenImage_ObjectPointer
 {
     void* m_object;
-    ObjectPointer64ce20& operator=(void* object);
-    ~ObjectPointer64ce20();
+    BSFaceGenImage_ObjectPointer& operator=(void* object);
+    ~BSFaceGenImage_ObjectPointer();
 };
 // Three buffer pointers and destructor 0x0065c7c0 identify slot-ID storage rather than a four-float SIMD value.
 struct SlotIdStorage
@@ -3372,11 +3372,11 @@ struct SlotIdStorage
     void ClearAllElements();
     ~SlotIdStorage();
 };
-struct FUN_0064ce20 : Base64ce20
+struct BSFaceGenImage_View : BSFaceGenImage_Base
 {
-    ObjectPointer64ce20 m_object;
+    BSFaceGenImage_ObjectPointer m_object;
     SlotIdStorage m_iSlotIds;
-    ~FUN_0064ce20();
+    ~BSFaceGenImage_View();
 };
 struct ItE4E0
 {
@@ -3396,9 +3396,9 @@ struct PtrCatE4E0
 CatTagE4E0 __cdecl std_Move_cat_unsigned_char(const ItE4E0& it);
 PtrCatE4E0 __cdecl return_value(const ItE4E0& a, const ItE4E0& b);
 int* __cdecl CallWithFlag(ItE4E0& it);
-void __cdecl Object_DispatchIteratorRange_0064e6c0(int* pFirst, int* pLast, ItE4E0 kDest, PtrCatE4E0 kPtrCat, CatTagE4E0 kCat,
+void __cdecl ForwardCopyBackward(int* pFirst, int* pLast, ItE4E0 kDest, PtrCatE4E0 kPtrCat, CatTagE4E0 kCat,
                           RangeTagE4E0 kRange);
-void __cdecl Object_DispatchIteratorRange_0064e4e0(ItE4E0 kFirst, ItE4E0 kLast, ItE4E0 kDest);
+void __cdecl CopyInsertedRangeBackward(ItE4E0 kFirst, ItE4E0 kLast, ItE4E0 kDest);
 struct Allocator65C750
 {
     Allocator65C750();
@@ -3411,9 +3411,9 @@ struct Base65C750
     ~Base65C750();
     int unk00;
 };
-struct FUN_0065c750 : public Base65C750
+struct std_vector_FutVect4TC_int_std_allocator_FutVect4TC_int_View : public Base65C750
 {
-    FUN_0065c750();
+    std_vector_FutVect4TC_int_std_allocator_FutVect4TC_int_View();
     void Init(int iCount);
 };
 struct ItQ
@@ -3421,7 +3421,7 @@ struct ItQ
     int* p;
     int c;
 };
-struct FUN_0065fc10 : FUN_0065d3a0
+struct ConstructVectorCopy_Class : ConstructVectorWithAllocator_Class
 {
     int unk00;
     int unk04;
@@ -3431,79 +3431,81 @@ struct FUN_0065fc10 : FUN_0065d3a0
     int* m_kRayEnd;
     int GetFieldAtOffset10();
     bool AllocateElementStorage(unsigned int n);
-    ItQ ProcessAndReturnValue_0065fd40();
-    ItQ EvaluateValue_0065fd10();
-    int* ForwardCall_0065ff60(ItQ f, ItQ l, int* d);
-    void ReleaseStorage_00657f60();
-    FUN_0065fc10(FUN_0065fc10& r);
+    ItQ GetF();
+    ItQ Begin();
+    int* UninitializedCopyVectorRange(ItQ f, ItQ l, int* d);
+    void Tidy();
+    ConstructVectorCopy_Class(ConstructVectorCopy_Class& r);
 };
 class FloatSource
 {
   public:
-    float FUN_006a78f0();
+    float GetTargetRadius_006a78f0();
 };
 struct FloatGetterGlobal
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern FloatGetterGlobal DAT_011cfb5c, DAT_011cf264;
+extern FloatGetterGlobal fDamageGunWeapCondBase, fDamageGunWeapCondMult;
 float CombatFormulas_CalcExplosionDamage(FloatSource* pExplosion);
-namespace ctor_0065c8f0 {
+namespace std_vector_FffTriVtxLabelS_std_allocator_FffTriVtxLabelS_ctor {
 
-struct FUN_006815c0
+struct GetItem_Class_006815c0
 {
-    FUN_006815c0();
-    FUN_006815c0(const FUN_006815c0& other);
+    GetItem_Class_006815c0();
+    GetItem_Class_006815c0(const GetItem_Class_006815c0& other);
 };
 
-struct FUN_0065d3a0
+struct ConstructVectorWithAllocator_Class
 {
-    FUN_0065d3a0(FUN_006815c0 al) throw();
-    ~FUN_0065d3a0();
-    void UpdateState_0065d2b0(int value);
+    ConstructVectorWithAllocator_Class(GetItem_Class_006815c0 al) throw();
+    ~ConstructVectorWithAllocator_Class();
+    void AllocateStorage32ByteElements(int value);
 };
 
-struct FUN_0065c8f0 : FUN_0065d3a0
+struct std_vector_FffTriVtxLabelS_std_allocator_FffTriVtxLabelS_View : ConstructVectorWithAllocator_Class
 {
-    FUN_0065c8f0();
+    std_vector_FffTriVtxLabelS_std_allocator_FffTriVtxLabelS_View();
 };
 
 // @fnv 0x0065c8f0
+// src: XBOX_DEBUG_PDB 0x0065c8f0
 // pdb: std::vector<FffTriVtxLabelS,std::allocator<FffTriVtxLabelS> >::vector<FffTriVtxLabelS,std::allocator<FffTriVtxLabelS> > | BSFaceGenModel.obj | debug, call graph, medium
-FUN_0065c8f0::FUN_0065c8f0() : FUN_0065d3a0(FUN_006815c0())
+std_vector_FffTriVtxLabelS_std_allocator_FffTriVtxLabelS_View::std_vector_FffTriVtxLabelS_std_allocator_FffTriVtxLabelS_View() : ConstructVectorWithAllocator_Class(GetItem_Class_006815c0())
 {
-    UpdateState_0065d2b0(0);
+    AllocateStorage32ByteElements(0);
 }
 
 }
-namespace ctor_0065d3a0 {
+namespace ConstructVectorWithAllocator_ctor {
 
-struct FUN_0065de30
+struct ConstructAllocatorCopy_Class
 {
-    FUN_0065de30(const FUN_0065de30& other);
+    ConstructAllocatorCopy_Class(const ConstructAllocatorCopy_Class& other);
 };
 
 struct RebindAllocator
 {
-    RebindAllocator(const FUN_0065de30& other);
+    RebindAllocator(const ConstructAllocatorCopy_Class& other);
     ~RebindAllocator();
 };
 
-struct FUN_0065dc90
+struct ConstructContainerWithProxy_Class
 {
     int unk00;
     int unk04;
-    FUN_0065dc90(RebindAllocator al) throw();
+    ConstructContainerWithProxy_Class(RebindAllocator al) throw();
 };
 
-struct FUN_0065d3a0 : FUN_0065dc90
+struct ConstructVectorWithAllocator_Class : ConstructContainerWithProxy_Class
 {
-    FUN_0065de30 alval;
-    FUN_0065d3a0(FUN_0065de30 al) throw();
+    ConstructAllocatorCopy_Class alval;
+    ConstructVectorWithAllocator_Class(ConstructAllocatorCopy_Class al) throw();
 };
 
 // @fnv 0x0065d3a0
-FUN_0065d3a0::FUN_0065d3a0(FUN_0065de30 al) throw() : FUN_0065dc90(al), alval(al)
+// src: GUESS 0x0065d3a0 (confidence: medium)
+ConstructVectorWithAllocator_Class::ConstructVectorWithAllocator_Class(ConstructAllocatorCopy_Class al) throw() : ConstructContainerWithProxy_Class(al), alval(al)
 {}
 
 }
@@ -3513,7 +3515,7 @@ struct Elem6_f380
 };
 struct Alloc_f380
 {
-    Elem6_f380* ForwardCall_0065f6c0(unsigned int n);
+    Elem6_f380* AllocateSixByteElements(unsigned int n);
 };
 void __cdecl ThrowVectorTooLong();
 struct VecF380
@@ -3524,49 +3526,50 @@ struct VecF380
     Elem6_f380* _Myfirst;
     Elem6_f380* _Mylast;
     Elem6_f380* _Myend;
-    unsigned int ForwardCall_0065f580() const;
-    bool ProcessAndReturnValue_0065f380(unsigned int _Capacity);
+    unsigned int GetMaxSizeFor6ByteVector() const;
+    bool AllocateStorage6ByteElements(unsigned int _Capacity);
 };
 #include <math.h>
 using ::SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting86;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting87;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting90;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting92;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting93;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting97;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting98;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting99;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting100;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting101;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting102;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting150;
-extern GlobalObject_0040e0b0 g_011cd080;
-extern GlobalObject_0040e0b0 g_011cdb84;
-float BSMAX_00404010(float, float);
+extern SettingT<GameSettingCollection> fSneakBaseValue;
+extern SettingT<GameSettingCollection> fSneakMaxDistance;
+extern SettingT<GameSettingCollection> fSneakSoundLosMult;
+extern SettingT<GameSettingCollection> fSneakLightMult;
+extern SettingT<GameSettingCollection> fSneakSoundsMult;
+extern SettingT<GameSettingCollection> fSneakSleepBonus;
+extern SettingT<GameSettingCollection> fSneakAlertMod;
+extern SettingT<GameSettingCollection> fSneakPerceptionSkillMin;
+extern SettingT<GameSettingCollection> fSneakPerceptionSkillMax;
+extern SettingT<GameSettingCollection> fSneakExteriorDistanceMult;
+extern SettingT<GameSettingCollection> fSneakDistanceAttenuationExponent;
+extern SettingT<GameSettingCollection> fSneakCombatMod;
+extern ConstructGameFloatSetting_GlobalObject fSneakActionMult;
+extern ConstructGameFloatSetting_GlobalObject fDetectionSneakLightMod;
+float PrjMax_00404010(float, float);
 int __cdecl AiFormulas_GetDetectedEvent(int aiPercep, int aiLineofSite, float afDistance, int aiBlindess, int aiLightLevel, bool absleeping, bool abAlert,
                          bool abInCombat, int aiActionSound, int aiVisual, bool abExterior);
-struct FUN_006443d0 : GlobalObject_00869f00
+struct BSSimpleArray_FollowerDist_1024 : ConstructNavMeshArray_GlobalObject
 {
-    virtual ~FUN_006443d0();
+    virtual ~BSSimpleArray_FollowerDist_1024();
 };
 struct BGSLoadGameBuffer;
 void __cdecl PrintDebugMessage(BGSLoadGameBuffer*);
-struct FUN_0065e9a0_Class
+struct PrintLoadBufferDebugMessage_Class_0065e9a0_2
 {
     void __thiscall PrintDebugMessage_Thunk(BGSLoadGameBuffer* p);
 };
-void __cdecl Object_ForwardCall_0065eb20(void*);
-struct FUN_0065ea00_Class
+void __cdecl DestroyInPlace52Byte(void*);
+struct AllocatorDestroy52Byte_Class
 {
-    void __thiscall ForwardCall_0065ea00(void* a);
+    void __thiscall AllocatorDestroy52Byte(void* a);
 };
 
 void* __cdecl operator new(unsigned int size, unsigned int allocation);
 void __cdecl operator delete(void* object, unsigned int allocation);
 
 // @fnv 0x0065dc90
-FUN_0065dc90::FUN_0065dc90(FUN_0065de30 argument) : FUN_006815c0(), member(argument)
+// src: GUESS 0x0065dc90 (confidence: medium)
+ConstructContainerWithProxy_Class::ConstructContainerWithProxy_Class(ConstructAllocatorCopy_Class argument) : GetItem_Class_006815c0(), member(argument)
 {
-    object = new (member.ForwardCall_0044abd0(1)) FUN_008c71b0(this);
+    object = new (member.allocate(1)) ConstructChangeFlags_Class(this);
 }

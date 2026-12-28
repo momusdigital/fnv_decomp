@@ -8,12 +8,12 @@
 int __cdecl strcpy_s(char*, unsigned int, const char*);
 int __cdecl strcat_s(char*, unsigned int, const char*);
 unsigned int __cdecl BSStringLength(const char*);
-char* __cdecl FUN_00ecc104(char*, int, FILE*);
-extern char DAT_01082cb8[];
+char* __cdecl ReadLineFromFile(char*, int, FILE*);
+extern char kFileProbeOpenMode[];
 class TESFile;
 struct PluginListEntry
 {
-    void FUN_00471d00(bool);
+    void InvokeReadErrorFunc(bool);
 };
 struct PluginListHandler
 {
@@ -38,10 +38,10 @@ bool PluginListReader::TESMain_LoadPluginsFromFile(const char* pDir, const char*
         bool m_bHeaderParsed = false;
         strcpy_s(acPath, 260, pDir);
         strcat_s(acPath, 260, pName);
-        pFile = fopen(acPath, DAT_01082cb8);
+        pFile = fopen(acPath, kFileProbeOpenMode);
         if (pFile)
         {
-            while (FUN_00ecc104(acLine, 512, pFile))
+            while (ReadLineFromFile(acLine, 512, pFile))
             {
                 unsigned int uiLen = BSStringLength(acLine);
                 if (acLine[0] != '#' && uiLen > 1)
@@ -51,7 +51,7 @@ bool PluginListReader::TESMain_LoadPluginsFromFile(const char* pDir, const char*
                     TESFile* m_pFileEntry = ((PluginListHandler*)g_dataHandler)->GetListFile(acLine);
                     if (m_pFileEntry)
                     {
-                        ((PluginListEntry*)m_pFileEntry)->FUN_00471d00(true);
+                        ((PluginListEntry*)m_pFileEntry)->InvokeReadErrorFunc(true);
                         m_bHeaderParsed = true;
                     }
                 }

@@ -75,10 +75,10 @@ class GeometryBufferView
     unsigned int stride;
     unsigned int count;
     GeometryBufferView();
-    unsigned int* FUN_00717e50();
+    unsigned int* GetPosition_00717e50();
     void* Modelloader_GetReferencedThis();
     void NiGeometryDataIteratorNiPoint3_Get(unsigned int, NiPoint3&);
-    void FUN_0065b390(unsigned int, const NiPoint3&);
+    void SetVertex(unsigned int, const NiPoint3&);
 };
 class TESQuest;
 class NiSkinInstance;
@@ -139,7 +139,7 @@ class NarrowString
 };
 extern ModelLoader* g_modelLoader;
 extern TES* g_TES;
-extern const char* DAT_0119b734[];
+extern const char* g_apHairPartSuffixes[];
 int __cdecl BSstricmp(const char*, const char*);
 int Warning(const char*, ...);
 int NiTexturingProperty_GetType();

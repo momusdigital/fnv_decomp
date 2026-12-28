@@ -17,16 +17,16 @@ extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 
 extern "C" void _ReadWriteBarrier();
-struct S00d369a0_ShapeBase
+struct CollideEnabledListChildren_ShapeBase
 {
     virtual void v00();
     int unk04, unk08, unk0C;
 };
-struct S00d369a0_Container
+struct CollideEnabledListChildren_Container
 {
     virtual void v00();
 };
-struct S00d369a0_Bits : S00d369a0_ShapeBase, S00d369a0_Container
+struct CollideEnabledListChildren_Bits : CollideEnabledListChildren_ShapeBase, CollideEnabledListChildren_Container
 {
     int unk14;
     int unk18;
@@ -54,7 +54,7 @@ struct S00d369a0_Bits : S00d369a0_ShapeBase, S00d369a0_Container
     }
 };
 
-struct S00d369a0_Motion
+struct CollideEnabledListChildren_Motion
 {
     LocalM128 c0, c1, c2, translation;
     LocalM128 v40;
@@ -77,14 +77,14 @@ struct S00d369a0_Motion
     };
     float fa0;
 };
-struct S00d369a0_Body
+struct CollideEnabledListChildren_Body
 {
-    S00d369a0_Bits* m00;
+    CollideEnabledListChildren_Bits* m00;
     int unk04;
-    S00d369a0_Motion* m08;
+    CollideEnabledListChildren_Motion* m08;
     int unk0C;
 };
-struct S00d369a0_Config
+struct CollideEnabledListChildren_Config
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     int unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
@@ -92,45 +92,46 @@ struct S00d369a0_Config
     float f58;
 };
 
-struct S00d369a0_Transform
+struct CollideEnabledListChildren_Transform
 {
     LocalM128 c0, c1, c2, translation;
-    void __thiscall hkTransform_setMulInverseMul(S00d369a0_Motion* a, S00d369a0_Motion* b);
+    void __thiscall hkTransform_setMulInverseMul(CollideEnabledListChildren_Motion* a, CollideEnabledListChildren_Motion* b);
 };
-struct S00d369a0_ProcessInput
+struct CollideEnabledListChildren_ProcessInput
 {
-    S00d369a0_Body* a;
-    S00d369a0_Body* b;
+    CollideEnabledListChildren_Body* a;
+    CollideEnabledListChildren_Body* b;
     int zero;
-    S00d369a0_Config* config;
+    CollideEnabledListChildren_Config* config;
     void* cache;
     int unk14, unk18, unk1C;
-    S00d369a0_Transform transform;
+    CollideEnabledListChildren_Transform transform;
     LocalM128 unk60;
     LocalM128 tim;
 };
 extern "C" void* __cdecl hkMemoryRouter_getInstance();
-extern "C" void __cdecl hkAgent1nMachine_Process(void* a, S00d369a0_ProcessInput* b, S00d369a0_Container* c, void* d, int e);
+extern "C" void __cdecl hkAgent1nMachine_Process(void* a, CollideEnabledListChildren_ProcessInput* b, CollideEnabledListChildren_Container* c, void* d, int e);
 extern "C" unsigned int _rotl(unsigned int, int);
 extern "C" void _ReadWriteBarrier();
 // @fnv 0x00d369a0
+// src: GUESS 0x00d369a0 (confidence: medium)
 void hkpListAgent::vf03(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
                         const CollisionAgentContext& context, hkpCdBodyPairCollector& collector)
 {
-    S00d369a0_Body* a1 = (S00d369a0_Body*)&bodyA;
-    S00d369a0_Body* a2 = (S00d369a0_Body*)&bodyB;
-    S00d369a0_Config* a3 = (S00d369a0_Config*)&context;
+    CollideEnabledListChildren_Body* a1 = (CollideEnabledListChildren_Body*)&bodyA;
+    CollideEnabledListChildren_Body* a2 = (CollideEnabledListChildren_Body*)&bodyB;
+    CollideEnabledListChildren_Config* a3 = (CollideEnabledListChildren_Config*)&context;
     int a4 = (int)&collector;
-    S00d369a0_ProcessInput input;
-    S00d369a0_Bits* bits = a2->m00;
+    CollideEnabledListChildren_ProcessInput input;
+    CollideEnabledListChildren_Bits* bits = a2->m00;
     input.b = a2;
     input.zero = 0;
     input.a = a1;
     float dt = a3->f58;
     input.config = a3;
     input.cache = this->m_contactMgr;
-    S00d369a0_Motion* o = a1->m08;
-    S00d369a0_Motion* p = a2->m08;
+    CollideEnabledListChildren_Motion* o = a1->m08;
+    CollideEnabledListChildren_Motion* p = a2->m08;
     LocalM128 d0 = _mm_sub_ps(o->v40, o->v50);
     LocalM128 d1 = _mm_sub_ps(p->v50, p->v40);
     float f0 = dt * o->f5c;

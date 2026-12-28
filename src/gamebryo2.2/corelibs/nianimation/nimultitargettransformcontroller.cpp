@@ -49,6 +49,7 @@ inline bool TargetSelectiveUpdate(const NiAVObject* target)
 }
 
 // @fnv 0x00a2ffe0
+// src: XBOX_RETAIL_PDB 0x00a2ffe0
 // pdb: NiMultiTargetTransformController::CreatePoseInterpolator | NiMultiTargetTransformController.obj | retail, object-file gap fill, high
 // pdb params: usIndex
 // pdb locals: kTransform, pkTarget, kRotate
@@ -65,7 +66,7 @@ NiInterpolator* NiMultiTargetTransformController::GetInterpolatorAtIndex(unsigne
 }
 
 // @fnv 0x00a2fd40
-// src: XBOX_PDB 0x00a2fd40
+// src: XBOX_DEBUG_PDB 0x00a2fd40
 // pdb: NiMultiTargetTransformController::GetInterpolatorID | NiMultiTargetTransformController.obj | debug, upstream name already matches, high
 // pdb params: usIndex
 char* __fastcall NiMultiTargetTransformController_GetInterpolatorID(NiMultiTargetTransformController* self, int, unsigned short usIndex)
@@ -74,12 +75,13 @@ char* __fastcall NiMultiTargetTransformController_GetInterpolatorID(NiMultiTarge
 }
 
 void __fastcall DestroyInterpolatorArray(void* pThis);
-void __cdecl FUN_00aa1460(void* ptr, unsigned int size);
-void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* ptr, unsigned int size);
+void __cdecl _delete_00aa1460(void* ptr, unsigned int size);
+void __cdecl FreeNiAlignedBlock_00aa1490(void* ptr, unsigned int size);
 
 // @fnv 0x00a2ff70
+// src: EXE 0x00a2ff70
 // pdb: NiBlendTransformInterpolator::`vector deleting destructor' | NiMultiTargetTransformController.obj | retail, object-file gap fill, high
-void* __fastcall FUN_00a2ff70(char* pThis, int, unsigned int flags)
+void* __fastcall ScalarDeletingDestructor(char* pThis, int, unsigned int flags)
 {
     if (flags & 2)
     {
@@ -93,14 +95,14 @@ void* __fastcall FUN_00a2ff70(char* pThis, int, unsigned int flags)
         }
         if (flags & 1)
         {
-            NiMemObject_ReleaseStorage_00aa1490(base, 0x30);
+            FreeNiAlignedBlock_00aa1490(base, 0x30);
         }
         return base;
     }
     DestroyInterpolatorArray(pThis);
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x30);
+        _delete_00aa1460(pThis, 0x30);
     }
     return pThis;
 }
@@ -146,7 +148,7 @@ class ShaderBufferRecord;
 
 // Calls the base ProcessClone, then clones each target transform interpolator and remaps its target object through the cloning process's pointer map.
 // @fnv 0x00a300d0
-// src: XBOX_PDB 0x00a300d0
+// src: XBOX_RETAIL_PDB 0x00a300d0
 // pdb: NiMultiTargetTransformController::ProcessClone | NiMultiTargetTransformController.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: bCloned, pkClone, pkDest, us
@@ -176,12 +178,13 @@ void __fastcall DestroyMultiTargetController(NiMultiTargetTransformController* s
 
 // Destroys the controller and optionally frees its storage.
 // @fnv 0x00a30280
-void* __fastcall FUN_00a30280(void* pThis, int, unsigned int flags)
+// src: EXE 0x00a30280
+void* __fastcall NiRefObject_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
     DestroyMultiTargetController(static_cast<NiMultiTargetTransformController*>(pThis));
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x40);
+        _delete_00aa1460(pThis, 0x40);
     }
     return pThis;
 }
@@ -201,7 +204,7 @@ char* __fastcall NiMultiTargetTransformController_CreateBlendInterpolator(NiMult
 }
 
 // @fnv 0x00a2fa70
-// src: XBOX_PDB 0x00a2fa70
+// src: XBOX_RETAIL_PDB 0x00a2fa70
 // pdb: NiMultiTargetTransformController::GuaranteeTimeRange | NiMultiTargetTransformController.obj | retail, upstream name already matches, high
 // pdb params: fStartTime, fEndTime
 // pdb locals: us
@@ -211,12 +214,12 @@ void __fastcall NiMultiTargetTransformController_GuaranteeTimeRange(NiMultiTarge
         self->m_pkBlendInterpolators[us].SetActiveTimeRange(afValueA, afValueB);
 }
 
-extern int DAT_011f36bc;
+extern int resetControllerRTTI_011f36bc;
 // @fnv 0x00a2fbd0
 // src: COMMUNITY 0x00a2fbd0
 int* __cdecl NiMultiTargetTransformController_GetRTTI()
 {
-    return &DAT_011f36bc;
+    return &resetControllerRTTI_011f36bc;
 }
 
 // @fnv 0x00a30240
@@ -234,6 +237,7 @@ unsigned short __fastcall FindTargetIndex(NiMultiTargetTransformController* self
 
 extern const NiRTTI g_targetRTTI;
 // @fnv 0x00a302a0
+// src: XBOX_RETAIL_PDB 0x00a302a0
 bool __fastcall IsTargetOfType(NiTimeController* self)
 {
     NiObjectNET* target = self->m_pkTarget;
@@ -282,7 +286,7 @@ NiMultiTargetTransformController* __cdecl CreateCtl()
 }
 
 // @fnv 0x00a30370
-// src: XBOX_PDB 0x00a30370
+// src: XBOX_DEBUG_PDB 0x00a30370
 // pdb: NiStreamLoadBinary<unsigned short> | BSFurnitureMarker.obj | debug, call graph, medium
 // pdb params: kStream, value
 void __cdecl NiStreamLoadBinary_unsigned_short(NiStream* stream, const void* data)
@@ -294,7 +298,7 @@ void __cdecl NiStreamLoadBinary_unsigned_short(NiStream* stream, const void* dat
 }
 
 // @fnv 0x00a303a0
-// src: XBOX_PDB 0x00a303a0
+// src: XBOX_DEBUG_PDB 0x00a303a0
 // pdb: NiStreamSaveBinary<unsigned short> | BSFurnitureMarker.obj | debug, call graph, medium
 // pdb params: kStream, value
 void __cdecl NiStreamSaveBinary_unsigned_short(NiStream* stream, const void* data)
@@ -309,12 +313,13 @@ typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : -1];
 
 extern "C" double __cdecl fabs(double);
 
-extern NiPoint3 DAT_011a8400;
-extern NiQuaternion DAT_011f3704;
-extern float DAT_01096b8c;
+extern NiPoint3 g_kDefaultTranslate;
+extern NiQuaternion g_kDefaultRotate;
+extern float kInvalidTransformValue_01096b8c;
 
 // If active, iterates targets with selective update, blends each via Update, and applies non-sentinel translate, rotate and scale values.
 // @fnv 0x00a2fbe0
+// src: XBOX_RETAIL_PDB 0x00a2fbe0
 // pdb: CombatGroup::UpdateTargets | CombatGroup.obj | retail, upstream name already matches, high
 // pdb locals: itargetCount, plastRemoved, flastRemovedLastDetectedTimeStamp, i, pcombatTarget, pclosestMember
 void __fastcall UpdateTargets(NiMultiTargetTransformController* self, int, NiUpdateData* UpdateData)
@@ -322,9 +327,9 @@ void __fastcall UpdateTargets(NiMultiTargetTransformController* self, int, NiUpd
     if (ControllerActive(self))
     {
         NiQuatTransform kTransform;
-        memcpy(&kTransform.m_kTranslate, &DAT_011a8400, sizeof(NiPoint3));
-        memcpy(&kTransform.m_kRotate, &DAT_011f3704, sizeof(NiQuaternion));
-        kTransform.m_fScale = DAT_01096b8c;
+        memcpy(&kTransform.m_kTranslate, &g_kDefaultTranslate, sizeof(NiPoint3));
+        memcpy(&kTransform.m_kRotate, &g_kDefaultRotate, sizeof(NiQuaternion));
+        kTransform.m_fScale = kInvalidTransformValue_01096b8c;
         for (int us = 0; us < self->m_usNumInterps; us++)
         {
             if (self->m_ppTargetObjects[us] &&
@@ -365,12 +370,13 @@ bool __fastcall EqualMultiTargetControllers(NiMultiTargetTransformController* se
     return true;
 }
 
-extern float DAT_0109643c;
-extern float DAT_01015f5c;
-extern double DAT_010231b0;
-extern double DAT_010241b0;
+extern float kFloat_3p40282e38_0109643c;
+extern float g_fMaxFallDistance80F_01015f5c;
+extern double kDouble_3p40282e38;
+extern double kDouble_m3p40282e38_010241b0;
 
 // @fnv 0x00a2fde0
+// src: XBOX_RETAIL_PDB 0x00a2fde0
 // pdb: NiMultiTargetTransformController::ResetTimeExtrema | NiMultiTargetTransformController.obj | retail, object-file run extension, high
 // pdb locals: us, fHi, fLo
 void __fastcall ResetIfFlagClear(NiTimeController*);
@@ -379,19 +385,19 @@ void __fastcall UpdateTimeRange(NiMultiTargetTransformController* self)
 {
     if (!self->GetManagerControlled())
     {
-        self->m_fLoKeyTime = DAT_0109643c;
-        self->m_fHiKeyTime = DAT_01015f5c;
+        self->m_fLoKeyTime = kFloat_3p40282e38_0109643c;
+        self->m_fHiKeyTime = g_fMaxFallDistance80F_01015f5c;
         for (unsigned short index = 0; index < self->m_usNumInterps; ++index)
         {
-            float endTime = DAT_01015f5c;
-            float startTime = DAT_0109643c;
+            float endTime = g_fMaxFallDistance80F_01015f5c;
+            float startTime = kFloat_3p40282e38_0109643c;
             static_cast<NiBlendInterpolator*>(self->m_pkBlendInterpolators)[index].GetInterpolatorTimeRange(startTime, endTime);
             if (startTime < self->m_fLoKeyTime)
                 self->m_fLoKeyTime = startTime;
             if (endTime > self->m_fHiKeyTime)
                 self->m_fHiKeyTime = endTime;
         }
-        if (self->m_fLoKeyTime == DAT_010231b0 && self->m_fHiKeyTime == DAT_010241b0)
+        if (self->m_fLoKeyTime == kDouble_3p40282e38 && self->m_fHiKeyTime == kDouble_m3p40282e38_010241b0)
             ResetIfFlagClear(self);
     }
 }
@@ -446,7 +452,7 @@ void __fastcall SaveMultiTargetBinary(NiMultiTargetTransformController* self, in
         kStream.SaveLinkID(reinterpret_cast<const NiObject*>(self->m_ppTargetObjects[us]));
 }
 
-struct FUN_00a304b0_arr
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr
 {
     char pad00[8];
     unsigned short m_usCapacity;
@@ -454,42 +460,44 @@ struct FUN_00a304b0_arr
     unsigned short m_usPad0c;
     unsigned short m_usGrow;
 
-    void FUN_0096ad30(unsigned int ItemUpdateArray);
-    void FUN_0096ae90(unsigned int uiIndex, void** ppItem);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int ItemUpdateArray);
+    void SetAt_0096ae90(unsigned int uiIndex, void** ppItem);
 };
 
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(int);
 void* __cdecl NiGetViewerString_00a7d490(const char*, unsigned short);
-extern int DAT_011f36bc;
+extern int resetControllerRTTI_011f36bc;
 
-void __fastcall WriteManagerControlledFlag(NiMultiTargetTransformController*, int, FUN_00a304b0_arr*);
+void __fastcall WriteManagerControlledFlag(NiMultiTargetTransformController*, int, NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr*);
 
 // @fnv 0x00a304b0
+// src: XBOX_RETAIL_PDB 0x00a304b0
 // pdb: NiMultiTargetTransformController::GetViewerStrings | NiMultiTargetTransformController.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void __fastcall GetMultiTargetViewerStrings(NiMultiTargetTransformController* self, int, FUN_00a304b0_arr* pArr)
+void __fastcall GetMultiTargetViewerStrings(NiMultiTargetTransformController* self, int, NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr* pArr)
 {
-    reinterpret_cast<void (__thiscall*)(NiMultiTargetTransformController*, FUN_00a304b0_arr*)>(&WriteManagerControlledFlag)(self, pArr);
-    void* pItem = NiViewerStrings_NiGetViewerString_Title(DAT_011f36bc);
+    reinterpret_cast<void (__thiscall*)(NiMultiTargetTransformController*, NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr*)>(&WriteManagerControlledFlag)(self, pArr);
+    void* pItem = NiViewerStrings_NiGetViewerString_Title(resetControllerRTTI_011f36bc);
     unsigned int usIndex = pArr->m_usElementCount;
     if (usIndex >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(usIndex + pArr->m_usGrow);
+        pArr->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(usIndex + pArr->m_usGrow);
     }
-    pArr->FUN_0096ae90(usIndex, &pItem);
+    pArr->SetAt_0096ae90(usIndex, &pItem);
 
     pItem = NiGetViewerString_00a7d490("m_usNumInterps", self->m_usNumInterps);
     usIndex = pArr->m_usElementCount;
     if (usIndex >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(usIndex + pArr->m_usGrow);
+        pArr->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(usIndex + pArr->m_usGrow);
     }
-    pArr->FUN_0096ae90(usIndex, &pItem);
+    pArr->SetAt_0096ae90(usIndex, &pItem);
 }
 
 extern "C" int __cdecl strcmp(const char* pcA, const char* pcB);
 
 // @fnv 0x00a2fd60
+// src: XBOX_DEBUG_PDB 0x00a2fd60
 // pdb: NiMultiTargetTransformController::GetInterpolatorIndex | NiMultiTargetTransformController.obj | debug, object-file gap fill, medium
 // pdb params: pcID
 // pdb locals: us
@@ -521,7 +529,7 @@ inline void ReadBinaryValue(NiStream& kStream, unsigned short& usValue)
     NiBinaryStreamLoad(&kStream.Istr(), &usValue, 1);
 }
 
-// Calls FUN_00a2f910, reads m_usNumInterps, passes it to FUN_00a2feb0, then assigns returned pointers to m_ppTargetObjects.
+// Calls LoadBinary, reads m_usNumInterps, passes it to AllocateStorage, then assigns returned pointers to m_ppTargetObjects.
 // @fnv 0x00a303d0
 // pdb: NiMultiTargetTransformController::LoadBinary | NiMultiTargetTransformController.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiTObjectArray<FurnitureMark>::`scalar deleting destructor'

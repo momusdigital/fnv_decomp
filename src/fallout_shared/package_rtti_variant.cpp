@@ -15,10 +15,10 @@ void __cdecl operator delete(void*);
 struct P : TESPackage
 {
     int GetPackType();
-    bool FUN_00678610();
+    bool IsInterruptPackage();
     bool HasFlag400000();
     bool TESPackage_GetDrawWeaponFlag();
-    bool FUN_00441b00();
+    bool GetForceUnequipWeapon_00441b00();
     void SetPackageType(int);
     void SetDrawWeaponFlag(bool);
     void SetFlag200000(bool);
@@ -27,7 +27,7 @@ struct P : TESPackage
     void SetPackageLocation(Loc*);
     void SetPackageTarget(Target*);
     void SetProcedureType(int);
-    Target* FUN_00671d10();
+    Target* GetData_00671d10();
     bool IsSpellInList(A*);
     void AddHeadAtOffset(A*);
 };
@@ -49,8 +49,8 @@ struct Target
     int unk00, unk04, unk08, unk0c;
     Target();
     ~Target();
-    void FUN_006800b0(int);
-    void FUN_00680110(A*);
+    void SetTargetKind(int);
+    void SetTargReference(A*);
 };
 struct Cls
 {
@@ -65,7 +65,7 @@ struct Lists
     List* CollectActorsByPackage(A*, int, int);
 };
 extern Lists gLists;
-extern Setting g_011cd808;
+extern Setting iNumberGuardsCrimeResponse;
 extern A* player;
 struct Proc
 {
@@ -814,7 +814,7 @@ struct A
     int unk60;
     int unk64;
     Proc* process;
-    A* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    A* GetFormID_0084e3a0_2();
     Proc* GetCurrentProcess();
     unsigned char GetByteAt7C4();
     P* Actor_GetPackageSetAsPcurrent();
@@ -822,12 +822,12 @@ struct A
     P* BSFile_GetDevice();
     bool Actor_IsInCombat();
     bool Actor_IsFleeing(int);
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     bool ActiveEffect_IsActive();
     void Actor_EndInterruptPackage(int);
     Cls* GetClass();
-    void FUN_008bf4e0(int);
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    void SetDecal(int);
+    bool GetRefPersists_005653d0();
     void AddActor(A*);
     void Actor_InitiateAlarm(A*, int, bool, A*);
 };
@@ -836,7 +836,7 @@ struct Extra
     P* ExtraDataList_GetPackageExtra();
 };
 // @fnv 0x008bed50
-// src: COMMUNITY 0x008bed50
+// src: XBOX_DEBUG_PDB 0x008bed50
 // pdb: Actor::InitiateAlarm | Actor.obj | debug, upstream name already matches, high
 // pdb params: apCrime, aiProcedureIndex, abSendAlarm, apActor
 // pdb locals: palarm, pPack, plistchase, pCrim, ppack, pnew, pTempPack, ploc
@@ -847,14 +847,14 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
     if (IsSpecial())
     {
         if (apCrime && !apActor)
-            apActor = apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            apActor = apCrime->GetFormID_0084e3a0_2();
         List* val;
         val = gLists.CollectActorsByPackage(apActor, 21, 0);
         if (!val)
             apActor->GetCurrentProcess()->SetCount(0);
         else
             apActor->GetCurrentProcess()->SetCount(val->GetSize());
-        if (apActor && apActor->GetCurrentProcess()->GetCount() >= *g_011cd808.Int())
+        if (apActor && apActor->GetCurrentProcess()->GetCount() >= *iNumberGuardsCrimeResponse.Int())
         {
             return;
         }
@@ -874,15 +874,15 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
     P* v = 0;
     P* package2;
     package2 = Actor_GetPackageSetAsPcurrent();
-    if (package2 && package2->FUN_00678610())
+    if (package2 && package2->IsInterruptPackage())
         package2 = ((Extra*)BSFile_GetDevice())->ExtraDataList_GetPackageExtra();
     if ((Actor_IsInCombat() || IsState(0) || Actor_IsFleeing(0) ||
          (package2 && package2->HasFlag400000() && apCrime &&
-          apCrime->FUN_0044ddc0() != (unsigned int)process->GetTarget())) &&
+          apCrime->GetFlags_0044ddc0_2() != (unsigned int)process->GetTarget())) &&
         abSendAlarm)
     {
         if (!IsState(0) && !apCrime->ActiveEffect_IsActive())
-            process->React(this, apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), apCrime);
+            process->React(this, apCrime->GetFormID_0084e3a0_2(), apCrime);
         return;
     }
     process->Prepare();
@@ -890,17 +890,17 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
     {
         if (GetCurrentPackage()->GetPackType() == 21)
             v = GetCurrentPackage();
-        else if (GetCurrentPackage()->FUN_00678610())
+        else if (GetCurrentPackage()->IsInterruptPackage())
             Actor_EndInterruptPackage(0);
     }
     if (apCrime && GetClass()->IsGuard())
     {
-        apCrime->FUN_008bf4e0(1);
-        if (apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->IsActor() && apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0() != player &&
-            !apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->Actor_IsInCombat() && apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->TESObjectREFR_GetRefPersists_005653d0())
+        apCrime->SetDecal(1);
+        if (apCrime->GetFormID_0084e3a0_2()->IsActor() && apCrime->GetFormID_0084e3a0_2() != player &&
+            !apCrime->GetFormID_0084e3a0_2()->Actor_IsInCombat() && apCrime->GetFormID_0084e3a0_2()->GetRefPersists_005653d0())
         {
             A* locationX;
-            locationX = apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            locationX = apCrime->GetFormID_0084e3a0_2();
             if (!locationX->Actor_IsFleeing(0))
                 locationX->Flee(this, 0, 1, 1, 0, 0, -1.0f, -1.0f);
             FleePackage* flee;
@@ -918,13 +918,13 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
         if (tmp)
         {
             current->SetDrawWeaponFlag(tmp->TESPackage_GetDrawWeaponFlag());
-            current->SetFlag200000(tmp->FUN_00441b00());
+            current->SetFlag200000(tmp->GetForceUnequipWeapon_00441b00());
         }
         current->SetMustReachLocation(true);
         current->SetMustComplete(true);
         Loc* s = new Loc;
         if (apCrime)
-            s->PackageLocation_SetLocReference(apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            s->PackageLocation_SetLocReference(apCrime->GetFormID_0084e3a0_2());
         else
             s->PackageLocation_SetLocReference(apActor);
         current->SetPackageLocation(s);
@@ -934,11 +934,11 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
         current->SetPackageTarget(created);
         delete created;
         current->SetProcedureType(11);
-        current->FUN_00671d10()->FUN_006800b0(0);
+        current->GetData_00671d10()->SetTargetKind(0);
         if (apCrime)
-            current->FUN_00671d10()->FUN_00680110(apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            current->GetData_00671d10()->SetTargReference(apCrime->GetFormID_0084e3a0_2());
         else
-            current->FUN_00671d10()->FUN_00680110(apActor);
+            current->GetData_00671d10()->SetTargReference(apActor);
         GetCurrentProcess()->Reset();
         GetCurrentProcess()->Notify(this);
         SetPackage(current, 0, 1);
@@ -946,6 +946,6 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
             apCrime->AddActor(this);
         process->SetValue(aiProcedureIndex);
     }
-    else if (apCrime && process->GetTarget() == apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0() && !v->IsSpellInList(apCrime))
+    else if (apCrime && process->GetTarget() == apCrime->GetFormID_0084e3a0_2() && !v->IsSpellInList(apCrime))
         v->AddHeadAtOffset(apCrime);
 }

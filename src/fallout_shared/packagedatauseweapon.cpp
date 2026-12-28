@@ -12,6 +12,7 @@
 #include "../../include/BGSLoadFormBuffer.h"
 
 // @fnv 0x0067d1c0
+// src: XBOX_RETAIL_PDB 0x0067d1c0
 // pdb: TESUseWeaponPackageData::InitItem | PackageDataUseWeapon.obj | retail, upstream name already matches, high
 // pdb params: apOwner
 // pdb locals: ppackLoc, itempint, binit, ppack, plocRef, pboundObj, pextra, pattackTarget
@@ -28,7 +29,7 @@ void TESUseWeaponPackageData::InitItem(TESForm* apOwner)
             if (reference)
             {
                 TESBoundObject* object = reference->GetObjectReference();
-                if (object == DAT_011ca244 || object == DAT_011ca248)
+                if (object == g_pAlternateCombatMarker || object == g_pCombatMarker_011ca248)
                 {
                     ExtraDataList* extra = reference->GetExtraData();
                     if (extra)
@@ -71,29 +72,31 @@ void* TESUseWeaponPackageData::DestroyIfFlagged(unsigned int flags)
     return this;
 }
 
-struct FUN_00670b30
+struct Release_Class
 {
-    ~FUN_00670b30();
+    ~Release_Class();
 };
 
 // Deletes the target and location objects and clears both pointers.
 // @fnv 0x0067ccd0
+// src: XBOX_RETAIL_PDB 0x0067ccd0
 // pdb: TESUseWeaponPackageData::~TESUseWeaponPackageData | PackageDataUseWeapon.obj | retail, upstream name already matches, high
 TESUseWeaponPackageData::~TESUseWeaponPackageData()
 {
     delete m_pUseTarget;
     m_pUseTarget = 0;
-    delete reinterpret_cast<FUN_00670b30*>(pTargetLocation);
+    delete reinterpret_cast<Release_Class*>(pTargetLocation);
     pTargetLocation = 0;
 }
 
-struct FUN_0067fc50_impl
+struct PackageLocation_impl
 {
     void __thiscall PackageLocation_InitLoadGame(BGSLoadFormBuffer*);
 };
 
 // Resolves the optional target and location using the load game buffer.
 // @fnv 0x0067d8b0
+// src: XBOX_RETAIL_PDB 0x0067d8b0
 // pdb: TESUseWeaponPackageData::InitLoadGame | PackageDataUseWeapon.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
 void TESUseWeaponPackageData::LoadForm(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -101,7 +104,7 @@ void TESUseWeaponPackageData::LoadForm(BGSLoadFormBuffer* apLoadGameBuffer)
     if (m_pUseTarget)
         m_pUseTarget->InitLoadGame(apLoadGameBuffer);
     if (pTargetLocation)
-        ((FUN_0067fc50_impl*)pTargetLocation)->PackageLocation_InitLoadGame(apLoadGameBuffer);
+        ((PackageLocation_impl*)pTargetLocation)->PackageLocation_InitLoadGame(apLoadGameBuffer);
 }
 
 // @fnv 0x0067da20
@@ -110,27 +113,27 @@ void UseWeaponActorPackageData::InitLoadGame(BGSLoadFormBuffer* arg)
     m_pUseTarget = 0;
 }
 
-struct FUN_0067f600_shell
+struct Compare_Class
 {
     bool PackageLocation_Compare(void* apCompare);
 };
 
-void* FUN_00ec43fb(void* object, unsigned int flags, char* typeInfo1, char* typeInfo2, int reserved);
+void* FNV_DynamicCast_00ec43fb(void* object, unsigned int flags, char* typeInfo1, char* typeInfo2, int reserved);
 float __cdecl fabsf_00408860(float value);
 
-extern char DAT_0119bdec;
-extern char DAT_0119bf00;
+extern char RTTI_TESPackageData;
+extern char RTTI_TESUseWeaponPackageData;
 
 // Compares this use-weapon package data against apCompare field by field, returning true when any field differs or the cast fails.
 // @fnv 0x0067cfc0
-// src: XBOX_PDB 0x0067cfc0
+// src: XBOX_RETAIL_PDB 0x0067cfc0
 // pdb: TESUseWeaponPackageData::Compare | PackageDataUseWeapon.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool TESUseWeaponPackageData::Compare_0067cfc0(TESPackageData* apCompare)
+bool TESUseWeaponPackageData::TESUseWeaponPackageData_Compare(TESPackageData* apCompare)
 {
     TESUseWeaponPackageData* pOtherData =
-        static_cast<TESUseWeaponPackageData*>(FUN_00ec43fb(apCompare, 0, &DAT_0119bdec, &DAT_0119bf00, 0));
+        static_cast<TESUseWeaponPackageData*>(FNV_DynamicCast_00ec43fb(apCompare, 0, &RTTI_TESPackageData, &RTTI_TESUseWeaponPackageData, 0));
 
     if (!pOtherData)
         return true;
@@ -150,7 +153,7 @@ bool TESUseWeaponPackageData::Compare_0067cfc0(TESPackageData* apCompare)
 
     if (this->pTargetLocation)
     {
-        if (reinterpret_cast<FUN_0067f600_shell*>(this->pTargetLocation)
+        if (reinterpret_cast<Compare_Class*>(this->pTargetLocation)
                 ->PackageLocation_Compare(static_cast<void*>(pOtherData->pTargetLocation)))
             return true;
     }
@@ -223,10 +226,10 @@ struct FlaggedValueData
 };
 
 // @fnv 0x0067d350
-// src: XBOX_PDB 0x0067d350
+// src: XBOX_RETAIL_PDB 0x0067d350
 // pdb: TESUseWeaponPackageData::Save | PackageDataUseWeapon.obj | retail, vtable slot, high
 // pdb locals: diastruct
-void TESUseWeaponPackageData::Save_0067d350()
+void TESUseWeaponPackageData::TESUseWeaponPackageData_Save()
 {
     FlaggedValueData saveData;
 
@@ -263,6 +266,7 @@ void TESUseWeaponPackageData::Save_0067d350()
 
 // Initializes the parameter bytes and clears the target, location and weapon pointers.
 // @fnv 0x0067cc20
+// src: XBOX_DEBUG_PDB 0x0067cc20
 // pdb: TESUseWeaponPackageData::TESUseWeaponPackageData | PackageDataUseWeapon.obj | debug, call graph, high
 // pdb params: eDialData
 TESUseWeaponPackageData::TESUseWeaponPackageData(Color kColor, Info kInfo, Range kRange, float fStart, float m_fEndValue)
@@ -289,6 +293,7 @@ TESUseWeaponPackageData::TESUseWeaponPackageData(Color kColor, Info kInfo, Range
 void* __cdecl operator new(unsigned int uiSize);
 
 // @fnv 0x0067d470
+// src: XBOX_RETAIL_PDB 0x0067d470
 // pdb: TESUseWeaponPackageData::Copy | PackageDataUseWeapon.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -314,10 +319,11 @@ struct PackageLocationObj
     unsigned int location;
     unsigned int radius;
     PackageLocationObj();
-    void PackageLocation_LoadGame_0067fbe0(BGSLoadFormBuffer*);
+    void LoadGame(BGSLoadFormBuffer*);
 };
 // Reads the use-weapon package data from the buffer: fixed-size fields, a weapon form, and optional target and location objects.
 // @fnv 0x0067d6b0
+// src: XBOX_RETAIL_PDB 0x0067d6b0
 // pdb: TESUseWeaponPackageData::LoadGame | PackageDataUseWeapon.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
 // pdb locals: bhasLocation, bhasTarget
@@ -334,7 +340,7 @@ void TESUseWeaponPackageData::LoadUseWeaponData(BGSLoadFormBuffer* apLoadGameBuf
     apLoadGameBuffer->LoadData(&sVolleyShotsMax, 2);
     apLoadGameBuffer->LoadData(&fVolleyWaitMin, 4);
     apLoadGameBuffer->LoadData(&fVolleyWaitMax, 4);
-    pWeapon = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(apLoadGameBuffer->FUN_008648a0()));
+    pWeapon = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(apLoadGameBuffer->LoadFormID()));
     bool hasTarget;
     bool hasLocation = false;
     apLoadGameBuffer->LoadData(&hasLocation, 1);
@@ -348,19 +354,20 @@ void TESUseWeaponPackageData::LoadUseWeaponData(BGSLoadFormBuffer* apLoadGameBuf
     if (hasTarget)
     {
         pTargetLocation = reinterpret_cast<LocationDescriptor*>(new PackageLocationObj);
-        reinterpret_cast<PackageLocationObj*>(pTargetLocation)->PackageLocation_LoadGame_0067fbe0(apLoadGameBuffer);
+        reinterpret_cast<PackageLocationObj*>(pTargetLocation)->LoadGame(apLoadGameBuffer);
     }
 }
 
 // @fnv 0x0067d9c0
+// src: XBOX_DEBUG_PDB 0x0067d9c0
 // pdb: UseWeaponActorPackageData::~UseWeaponActorPackageData | PackageDataUseWeapon.obj | debug, upstream name already matches, high
 UseWeaponActorPackageData::~UseWeaponActorPackageData()
 {
 }
 
-void* FUN_00ec43fb(void* object, unsigned int flags, char* typeInfo1, char* typeInfo2, int reserved);
-extern char DAT_0119bdec;
-extern char DAT_0119bf00;
+void* FNV_DynamicCast_00ec43fb(void* object, unsigned int flags, char* typeInfo1, char* typeInfo2, int reserved);
+extern char RTTI_TESPackageData;
+extern char RTTI_TESUseWeaponPackageData;
 
 struct TargetLocation_Stub
 {
@@ -374,11 +381,11 @@ struct TargetLocation_Stub
 
 // Copies a TESUseWeaponPackageData obtained from apSource into this, deep-copying its two sub-objects and copying the remaining fields.
 // @fnv 0x0067cd90
-// src: XBOX_PDB 0x0067cd90
-void TESUseWeaponPackageData::Copy_0067cd90(TESPackageData* apSource)
+// src: XBOX_RETAIL_PDB 0x0067cd90
+void TESUseWeaponPackageData::TESPackageData_Copy(TESPackageData* apSource)
 {
     TESUseWeaponPackageData* target =
-        (TESUseWeaponPackageData*)FUN_00ec43fb(apSource, 0, &DAT_0119bdec, &DAT_0119bf00, 0);
+        (TESUseWeaponPackageData*)FNV_DynamicCast_00ec43fb(apSource, 0, &RTTI_TESPackageData, &RTTI_TESUseWeaponPackageData, 0);
     if (!target)
     {
         return;
@@ -422,11 +429,11 @@ struct LocationSave
     void PackageLocation_SaveGame(BGSSaveFormBuffer*);
 };
 // @fnv 0x0067d550
-// src: XBOX_PDB 0x0067d550
+// src: XBOX_RETAIL_PDB 0x0067d550
 // pdb: TESUseWeaponPackageData::SaveGame | PackageDataUseWeapon.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
 // pdb locals: bhasLocation, bhasTarget
-void TESUseWeaponPackageData::SaveGame_0067d550(BGSSaveFormBuffer* apSaveGameBuffer)
+void TESUseWeaponPackageData::TESUseWeaponPackageData_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveData(&bAlwaysHit, 1, 0);
     apSaveGameBuffer->SaveData(&bDoNoDamage, 1, 0);
@@ -439,7 +446,7 @@ void TESUseWeaponPackageData::SaveGame_0067d550(BGSSaveFormBuffer* apSaveGameBuf
     apSaveGameBuffer->SaveData(&sVolleyShotsMax, 2, 0);
     apSaveGameBuffer->SaveData(&fVolleyWaitMin, 4, 0);
     apSaveGameBuffer->SaveData(&fVolleyWaitMax, 4, 0);
-    apSaveGameBuffer->FUN_00865df0(pWeapon, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(pWeapon, 0);
     bool p = m_pUseTarget;
     apSaveGameBuffer->SaveData(&p, 1, 0);
     if (p)
@@ -452,6 +459,7 @@ void TESUseWeaponPackageData::SaveGame_0067d550(BGSSaveFormBuffer* apSaveGameBuf
 
 // Copies the raw parameter fields, clears target/location, and stores the weapon value.
 // @fnv 0x0067cb70
+// src: XBOX_DEBUG_PDB 0x0067cb70
 // pdb: TESUseWeaponPackageData::TESUseWeaponPackageData | PackageDataUseWeapon.obj | debug, object-file gap fill, medium
 // pdb params: eDialData
 TESUseWeaponPackageData::TESUseWeaponPackageData(Parameters kData, int iParam)

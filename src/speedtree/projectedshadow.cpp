@@ -4,7 +4,7 @@
 
 struct Sub
 {
-    void fopen_0044a730(int a, int b);
+    void _Tidy_0044a730(int a, int b);
 };
 struct V3
 {
@@ -16,18 +16,19 @@ struct V3
         z = 0.0f;
     }
 };
-struct FUN_00b3e6c0_cls
+struct CProjectedShadow
 {
     V3 a;
     V3 b;
     V3 c;
     Sub s;
-    FUN_00b3e6c0_cls* ClearVectors();
+    CProjectedShadow* ClearVectors();
 };
-// Zeroes the three V3 members a, b and c, calls FUN_0044a730(0, 0) on s, and returns this.
+// Zeroes the three V3 members a, b and c, calls _Tidy(0, 0) on s, and returns this.
 // @fnv 0x00b3e6c0
+// src: XBOX_DEBUG_PDB 0x00b3e6c0
 // pdb: CProjectedShadow::CProjectedShadow | ProjectedShadow.obj | debug, call graph, medium
-FUN_00b3e6c0_cls* FUN_00b3e6c0_cls::ClearVectors()
+CProjectedShadow* CProjectedShadow::ClearVectors()
 {
     unsigned char flag;
     unsigned char* r;
@@ -49,7 +50,7 @@ FUN_00b3e6c0_cls* FUN_00b3e6c0_cls::ClearVectors()
     {
         Sub* t = &s;
         r = &flag;
-        t->fopen_0044a730(0, 0);
+        t->_Tidy_0044a730(0, 0);
     }
     return this;
 }

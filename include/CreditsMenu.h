@@ -26,7 +26,7 @@ public:
     struct CreditNodePtr
     {
         CreditSceneNode* data;
-        void FUN_0066b0d0(CreditSceneNode*);
+        void Reset_Class_0066b0d0(CreditSceneNode*);
         CreditSceneNode* Modelloader_GetReferencedThis();
     };
 
@@ -49,7 +49,7 @@ public:
 
     struct CreditBackgrounds
     {
-        void FUN_007614c0(const CreditTextureName&);
+        void ReserveIndex(const CreditTextureName&);
     };
 
     CreditsMenu();
@@ -136,8 +136,8 @@ public:
     float fBackgroundSwapTimer; // src: XBOX_RETAIL_PDB +0x78 (old: m_fPackageValue)
     unsigned int uiBackgroundIndexCounter; // src: XBOX_RETAIL_PDB +0x7c (old: uiLineIndex)
 
-    int FUN_0075f1c0();
-    void FUN_0075f910();
+    int GetClass_0075f1c0();
+    void CreditsMenu_DoIdle();
     bool IsKeyHandled(int, int);
     bool IsWellFormedMenu();
     void InitCreditsRoot();

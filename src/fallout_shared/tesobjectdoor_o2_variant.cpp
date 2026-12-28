@@ -4,12 +4,12 @@
 
 #include "tesobjectdoor_decls.h"
 
-// Adjustor thunk: sub ecx,0x3c; jmp FUN_005174d0
+// Adjustor thunk: sub ecx,0x3c; jmp ScalarDeletingDestructor_005174d0
 // Both bases declare the same virtual; Derived overrides it, so the compiler
 // emits a this-adjusting thunk in Derived's vtable for the secondary base.
 struct PrimaryBase
 {
-    virtual void FUN_00519cb0();
+    virtual void ForwardDoorModelVirtual4();
     int unk04;
     int unk08;
     int unk0c;
@@ -28,14 +28,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00519cb0();
+    virtual void ForwardDoorModelVirtual4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00519cb0
-    virtual void FUN_00519cb0();
+// src: GUESS 0x00519cb0 (confidence: low)
+    virtual void ForwardDoorModelVirtual4();
 };
 
 Derived::Derived()

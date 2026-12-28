@@ -7,11 +7,11 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "../../../../../../../include/Vec4.h"
 
-struct FUN_00d97a10_Class
+struct hkKdTreeCollidableRayBundleCaster_getHitFractions_Class
 {
     void hkKdTreeCollidableRayBundleCaster_getHitFractions(float* p) const;
 };
-struct S_00d979e0_Inner
+struct hkpKdTreeCollidableRaycaster_getHitFraction_Inner
 {
     int unk0;
     int unk4;
@@ -19,16 +19,16 @@ struct S_00d979e0_Inner
     int unkC;
     float unk10;
 };
-struct S_00d979e0
+struct hkpKdTreeCollidableRaycaster_getHitFraction_Class
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d979e0_Inner* unk10;
+    hkpKdTreeCollidableRaycaster_getHitFraction_Inner* unk10;
     float hkpKdTreeCollidableRaycaster_getHitFraction() const;
 };
-struct S_00d98300_Entry
+struct ResetEntries_Entry
 {
     float m_00;
     int m_04;
@@ -58,13 +58,13 @@ struct S_00d98300_Entry
         m_10 = -1;
     }
 };
-struct S_00d98300
+struct ResetEntries_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    S_00d98300_Entry m_entries[4];
+    ResetEntries_Entry m_entries[4];
     void ResetEntries();
 };
 struct NestedFlagBlock
@@ -91,7 +91,7 @@ struct NestedFlagBlock
     unsigned long blk_4c;  // 0x4c
     unsigned long flag;    // 0x50
 };
-struct FUN_00d979c0_Class
+struct GetFlag_Class
 {
     unsigned long dword_00;   // 0x00
     unsigned long dword_04;   // 0x04
@@ -106,25 +106,26 @@ struct SpawnedBase
     virtual ~SpawnedBase()
     {}
 };
-struct FUN_00d979f0_cls : SpawnedBase
+struct ResetFields_Class : SpawnedBase
 {
     int m_i04;
     int m_i08;
     int m_i0C;
     int m_i10;
 
-    FUN_00d979f0_cls* ResetFields() throw();
+    ResetFields_Class* ResetFields() throw();
 };
 // Scalar deleting destructor of a small polymorphic Havok helper with an empty destructor.
 void __cdecl operator delete(void* pvMem);
-class FUN_00d979a0
+class hkKdTreeBundleCastCollector
 {
 // @fnv 0x00d979a0
+// src: EXE 0x00d979a0
 // pdb: hkKdTreeBundleCastCollector::`scalar deleting destructor' | hkpKdTreeCollidableRaycaster.obj | retail, vtable slot, high
   public:
-    FUN_00d979a0()
+    hkKdTreeBundleCastCollector()
     {}
-    virtual ~FUN_00d979a0()
+    virtual ~hkKdTreeBundleCastCollector()
     {}
 
     static void* operator new(unsigned int, void* p)
@@ -138,26 +139,26 @@ class FUN_00d979a0
 };
 void* D979A0Make(void* pvMem)
 {
-    return new (pvMem) FUN_00d979a0;
+    return new (pvMem) hkKdTreeBundleCastCollector;
 }
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-struct S00d97bf0_Rec
+struct hkpKdTreeCollidableRaycaster_Rec
 {
     const char* name;
     unsigned int tsc;
     unsigned int unk08;
 };
-struct S00d97bf0_Pool
+struct hkpKdTreeCollidableRaycaster_Pool
 {
     void* unk00;
-    S00d97bf0_Rec* cur;
+    hkpKdTreeCollidableRaycaster_Rec* cur;
     void* unk08;
-    S00d97bf0_Rec* end;
+    hkpKdTreeCollidableRaycaster_Rec* end;
 };
-struct S00d97bf0_Obj;
-void __cdecl hkKdTreeUtils_castRayIterative(int* p, int a, int b, int c, S00d97bf0_Obj* d);
-struct S00d97bf0_Obj
+struct hkpKdTreeCollidableRaycaster;
+void __cdecl hkKdTreeUtils_castRayIterative(int* p, int a, int b, int c, hkpKdTreeCollidableRaycaster* d);
+struct hkpKdTreeCollidableRaycaster
 {
     virtual void v0();
     virtual void v1();
@@ -197,27 +198,27 @@ struct D98360Base
 
     int unk04;
 };
-struct FUN_00d98360 : D98360Base
+struct hkKdTreeBundleCastCollector_View : D98360Base
 {
     int unk08;
     int unk0C;
     int unk10;
 
-    FUN_00d98360();
-    virtual ~FUN_00d98360();
+    hkKdTreeBundleCastCollector_View();
+    virtual ~hkKdTreeBundleCastCollector_View();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
         hkMemoryRouter_getInstance().heap().ReleaseBlock(p, nbytes);
     }
 };
-FUN_00d98360::FUN_00d98360()
+hkKdTreeBundleCastCollector_View::hkKdTreeBundleCastCollector_View()
 {}
 
 #include <xmmintrin.h>
-extern float DAT_01012054;
-extern float DAT_01012068;
-extern int DAT_010c92e0[4];
+extern float kFloat_m1_01012054;
+extern float kFloat_1;
+extern int kBitMasks[4];
 struct Mat4
 {
     __m128 r0;
@@ -357,7 +358,7 @@ struct ThisCls
     void hkKdTreeCollidableRayBundleCaster_addMidPhaseHit(Arg0* primId, __m128* a1);
 };
 // @fnv 0x00d97c90
-// src: HAVOK_SRC 0x00d97c90
+// src: XBOX_RETAIL_PDB 0x00d97c90
 // pdb: hkKdTreeCollidableRayBundleCaster::addMidPhaseHit | hkpKdTreeCollidableRaycaster.obj | retail, upstream name already matches, high
 // pdb params: primId, mask
 // pdb locals: filteredMask, bundleOutput, shapeInput, filterVec
@@ -381,7 +382,7 @@ void ThisCls::hkKdTreeCollidableRayBundleCaster_addMidPhaseHit(Arg0* primId, __m
             {
                 int mask = _mm_movemask_ps(*a1);
                 char outb;
-                if ((DAT_010c92e0[i] & mask) != 0 && *sub->Query(&outb, &entries[i], primId) != 0)
+                if ((kBitMasks[i] & mask) != 0 && *sub->Query(&outb, &entries[i], primId) != 0)
                     vals[i] = one;
                 else
                     vals[i] = -1.0f;

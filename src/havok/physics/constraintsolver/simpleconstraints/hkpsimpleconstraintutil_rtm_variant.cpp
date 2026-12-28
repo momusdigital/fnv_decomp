@@ -65,11 +65,11 @@ struct ContactParams
     bool m_clipped;        // 0x18
 };
 
-extern __m128 DAT_010c44d0;
-void __cdecl FUN_00df22f0(bool* flag);
-void __cdecl hkVector4_UpdateFields_00df5e80(ContactConstraint* c, void* bodyA, void* bodyB, hkVector4* outVel);
+extern __m128 negateMask_010c44d0;
+void __cdecl ValidateHavokKeyCode(bool* flag);
+void __cdecl ComputeRelativeJacobianValue(ContactConstraint* c, void* bodyA, void* bodyB, hkVector4* outVel);
 extern "C" __m128 _mm_and_ps(__m128, __m128);
-extern __m128 DAT_010cbfc0;
+extern __m128 g_mask;
 struct ContactBody
 {
     hkVector4 linear;
@@ -82,7 +82,7 @@ static __forceinline __m128 transform(const hkVector4& a, const hkVector4& b, co
                       _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), d.m_vComponents));
 }
 // src: GUESS 0x00df5d20 (confidence: low)
-__declspec(noinline) void __cdecl Object_ProcessAndReturnValue_00df5d20(ContactConstraint* c, hkVector4* impulse, void* bodyA, void* bodyB)
+__declspec(noinline) void __cdecl ApplyContactImpulseToBodies(ContactConstraint* c, hkVector4* impulse, void* bodyA, void* bodyB)
 {
     ContactBody* a = static_cast<ContactBody*>(bodyA);
     ContactBody* b = static_cast<ContactBody*>(bodyB);
@@ -97,10 +97,10 @@ __declspec(noinline) void __cdecl Object_ProcessAndReturnValue_00df5d20(ContactC
         _mm_add_ps(transform(c->unk030, c->unk040, c->unk050, impulse->m_vComponents), a->angular.m_vComponents);
     b->angular.m_vComponents =
         _mm_sub_ps(b->angular.m_vComponents, transform(c->unk0b0, c->unk0c0, c->unk0d0, impulse->m_vComponents));
-    a->angular.m_vComponents = _mm_and_ps(a->angular.m_vComponents, DAT_010cbfc0);
-    b->angular.m_vComponents = _mm_and_ps(b->angular.m_vComponents, DAT_010cbfc0);
-    a->linear.m_vComponents = _mm_and_ps(a->linear.m_vComponents, DAT_010cbfc0);
-    b->linear.m_vComponents = _mm_and_ps(b->linear.m_vComponents, DAT_010cbfc0);
+    a->angular.m_vComponents = _mm_and_ps(a->angular.m_vComponents, g_mask);
+    b->angular.m_vComponents = _mm_and_ps(b->angular.m_vComponents, g_mask);
+    a->linear.m_vComponents = _mm_and_ps(a->linear.m_vComponents, g_mask);
+    b->linear.m_vComponents = _mm_and_ps(b->linear.m_vComponents, g_mask);
 }
 
 static __forceinline float minSpeed(float a, float b)
@@ -111,7 +111,7 @@ static __forceinline float contactSolve(ContactConstraint* c, ContactParams* p, 
                                         hkVector4& relVel)
 {
     float rest = p->m_fElasticity;
-    relVel.m_vComponents = _mm_xor_ps(DAT_010c44d0, relVel.m_vComponents);
+    relVel.m_vComponents = _mm_xor_ps(negateMask_010c44d0, relVel.m_vComponents);
     float bounce = rest * (relVel.m_vComponents.m128_f32[0]);
     relVel.m_vComponents.m128_f32[0] = (p->m_targetVel + bounce) + (relVel.m_vComponents.m128_f32[0]);
 
@@ -221,18 +221,18 @@ static __forceinline float contactSolve(ContactConstraint* c, ContactParams* p, 
         finalImp = impulse.m_vComponents.m128_f32[0];
     }
 
-    Object_ProcessAndReturnValue_00df5d20(c, &impulse, bodyA, bodyB);
+    ApplyContactImpulseToBodies(c, &impulse, bodyA, bodyB);
     return finalImp;
 }
 
 // @fnv 0x00df5f80
-// src: GUESS 0x00df5f80 (confidence: low)
-float __cdecl Object_ProcessAndReturnValue_00df5f80(ContactConstraint* c, ContactParams* p, void* bodyA, void* bodyB)
+// src: GUESS 0x00df5f80 (confidence: medium)
+float __cdecl SolveSimpleContactImpulse(ContactConstraint* c, ContactParams* p, void* bodyA, void* bodyB)
 {
     static bool s_keyValid = false;
     if (!s_keyValid)
     {
-        FUN_00df22f0(&s_keyValid);
+        ValidateHavokKeyCode(&s_keyValid);
         if (!s_keyValid)
         {
             return 0.0f;
@@ -240,7 +240,7 @@ float __cdecl Object_ProcessAndReturnValue_00df5f80(ContactConstraint* c, Contac
     }
 
     hkVector4 relVel;
-    hkVector4_UpdateFields_00df5e80(c, bodyA, bodyB, &relVel);
+    ComputeRelativeJacobianValue(c, bodyA, bodyB, &relVel);
 
     if (relVel.m_vComponents.m128_f32[0] > p->m_minNormalVel)
     {

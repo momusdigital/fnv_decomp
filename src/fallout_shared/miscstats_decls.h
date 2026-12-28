@@ -11,7 +11,7 @@ struct MiscStatEntry
     const char* name;
     int value;
 };
-extern "C" MiscStatEntry* DAT_011c6d50[43];
+extern "C" MiscStatEntry* g_apMiscStats[43];
 int StatsMenu_GetClassStatic();
 int Warning(const char*, ...);
 class TESForm;

@@ -6,7 +6,7 @@
 #include "../../../../../../../include/hkArray.h"
 #include "../../../../../../../include/Transform.h"
 
-struct S_d2f5a0_Obj
+struct invalidateTim_Class
 {
     virtual void v0();
     virtual void v1();
@@ -19,29 +19,29 @@ struct S_d2f5a0_Obj
     virtual void v8();
     virtual void v9(int a);
 };
-struct S_d2f5a0_Entry
+struct hkpBvTreeAgent_Entry
 {
     int unk0;
     int unk4;
-    S_d2f5a0_Obj* m_obj;
+    invalidateTim_Class* m_obj;
 };
-typedef hkArrayBase<S_d2f5a0_Entry> S_d2f5a0_Array;
-struct S_d2f5a0
+typedef hkArrayBase<hkpBvTreeAgent_Entry> invalidateTim_Array;
+struct hkpBvTreeAgent_View
 {
     int unk0;
     int unk4;
     int unk8;
-    S_d2f5a0_Array m_aiIndexedValues;
+    invalidateTim_Array m_aiIndexedValues;
     void hkpBvTreeAgent_invalidateTim(int input);
 };
 // Iterates the entry array and calls v9(a) on each entry whose m_obj is non-null.
 // @fnv 0x00d2f5a0
-// src: HAVOK_LIB 0x00d2f5a0
+// src: XBOX_RETAIL_PDB 0x00d2f5a0
 // pdb: hkpBvTreeAgent::invalidateTim | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: input
-void S_d2f5a0::hkpBvTreeAgent_invalidateTim(int input)
+void hkpBvTreeAgent_View::hkpBvTreeAgent_invalidateTim(int input)
 {
-    for (S_d2f5a0_Entry *it = m_aiIndexedValues.begin(), *pEnd = m_aiIndexedValues.end(); it != pEnd; ++it)
+    for (hkpBvTreeAgent_Entry *it = m_aiIndexedValues.begin(), *pEnd = m_aiIndexedValues.end(); it != pEnd; ++it)
         if (it->m_obj)
             it->m_obj->v9(input);
 }
@@ -95,12 +95,12 @@ struct Built
     int field00;
     short field04;
     int field08;
-    void __thiscall FUN_00d2f980(int);
+    void __thiscall S__Array_Class(int);
 };
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-// Allocates a 0x40-byte Built from the global allocator, sets its field04 to 0x40, and calls FUN_00d2f980 with arg4.
+// Allocates a 0x40-byte Built from the global allocator, sets its field04 to 0x40, and calls S__Array_Class with arg4.
 // @fnv 0x00d2f9d0
-// src: HAVOK_LIB 0x00d2f9d0
+// src: XBOX_RETAIL_PDB 0x00d2f9d0
 // pdb: hkpBvTreeAgent::createShapeBvAgent | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, mgr
 void __cdecl hkpBvTreeAgent_createShapeBvAgent(int bodyA, int bodyB, int input, int mgr)
@@ -108,12 +108,12 @@ void __cdecl hkpBvTreeAgent_createShapeBvAgent(int bodyA, int bodyB, int input, 
     hkMemoryRouter* global = hkMemoryRouter_getInstance();
     Built* pBuilt = (Built*)global->m_heap->blockAlloc(0x40);
     pBuilt->field04 = 0x40;
-    pBuilt->FUN_00d2f980(mgr);
+    pBuilt->S__Array_Class(mgr);
 }
 
 void __cdecl hkpBvTreeAgent_staticLinearCast(void* apFirst, void* apSecond, void* apThird, void* apFourth, void* apFifth);
 
-// Calls FUN_00d30f50, passing along all five arguments unchanged.
+// Calls staticLinearCast, passing along all five arguments unchanged.
 // @fnv 0x00d315a0
 // src: HAVOK_SRC 0x00d315a0
 // pdb: hkAgentDispatchUtilHelper::getBodyB | hkpBvTreeAgent.obj | debug, object-file run extension, low
@@ -199,7 +199,7 @@ class D2FA00ShapeAgent : public D2FA00Agent
 
 // Allocates and constructs a D2FA00ShapeAgent from mgr and returns it; bodyA, bodyB and input are unused.
 // @fnv 0x00d2fa00
-// src: HAVOK_LIB 0x00d2fa00
+// src: XBOX_RETAIL_PDB 0x00d2fa00
 // pdb: hkpBvTreeAgent::createBvTreeShapeAgent | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, mgr
 D2FA00Agent* __cdecl hkpBvTreeAgent_createBvTreeShapeAgent(const void* bodyA, const void* bodyB, const void* input, void* mgr)
@@ -207,34 +207,34 @@ D2FA00Agent* __cdecl hkpBvTreeAgent_createBvTreeShapeAgent(const void* bodyA, co
     return new D2FA00ShapeAgent(mgr);
 }
 
-extern char str_010ce9a4[];
-extern char str_010ce9ac[];
+extern char str_Agent[];
+extern char str_AgentPtrs[];
 
 extern "C" void* __cdecl hkStatisticsCollector_getAllocatedSize(void* p, int size);
 
-struct S_00d2f8f0_Elem
+struct hkpBvTreeAgent_Elem
 {
     int unk00;
     int unk04;
     int unk08;
 };
 
-struct S_00d2f8f0_Array
+struct calcContentStatistics_Array
 {
-    S_00d2f8f0_Elem* m_pEntries;
+    hkpBvTreeAgent_Elem* m_pEntries;
     int m_iArrayLength;
 
-    S_00d2f8f0_Elem* begin() const
+    hkpBvTreeAgent_Elem* begin() const
     {
         return m_pEntries;
     }
-    S_00d2f8f0_Elem* end() const
+    hkpBvTreeAgent_Elem* end() const
     {
         return m_pEntries + m_iArrayLength;
     }
 };
 
-struct S_00d2f8f0_ArgVtbl
+struct hkpBvTreeAgent_ArgVtbl
 {
     void* unk00;
     void* unk04;
@@ -244,52 +244,53 @@ struct S_00d2f8f0_ArgVtbl
     void(__thiscall* unk14)(void*, int, char*, void*, int, void*);
 };
 
-struct S_00d2f8f0_Arg
+struct hkpBvTreeAgent_Arg
 {
-    S_00d2f8f0_ArgVtbl* m_pVtbl;
+    hkpBvTreeAgent_ArgVtbl* m_pVtbl;
     int unk04;
     int unk08;
     int unk0c;
     char m_bFlag10;
 };
 
-struct S_00d2f8f0
+struct hkpBvTreeAgent
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00d2f8f0_Array m_aiIndexedValues;
+    calcContentStatistics_Array m_aiIndexedValues;
     int m_iFlags;
 
-    void WriteToStream(S_00d2f8f0_Arg* collector, int cls);
+    void WriteToStream(hkpBvTreeAgent_Arg* collector, int cls);
 };
 
 // @fnv 0x00d2f8f0
+// src: XBOX_RETAIL_PDB 0x00d2f8f0
 // pdb: hkpBvTreeAgent::calcContentStatistics | hkpBvTreeAgent.obj | retail, string-set bridge, high
 // pdb params: collector, cls
-void S_00d2f8f0::WriteToStream(S_00d2f8f0_Arg* collector, int cls)
+void hkpBvTreeAgent::WriteToStream(hkpBvTreeAgent_Arg* collector, int cls)
 {
     if ((m_iFlags & 0x80000000u) == 0 || collector->m_bFlag10 != 0)
     {
         void* pEntries = m_aiIndexedValues.m_pEntries;
         unsigned int uiByteCount = (unsigned int)m_iFlags & 0x3fffffffu;
-        uiByteCount *= sizeof(S_00d2f8f0_Elem);
+        uiByteCount *= sizeof(hkpBvTreeAgent_Elem);
 
         void* pResult = hkStatisticsCollector_getAllocatedSize(pEntries, (int)uiByteCount);
 
         unsigned int uiArrayBytes = (unsigned int)m_aiIndexedValues.m_iArrayLength;
-        uiArrayBytes *= sizeof(S_00d2f8f0_Elem);
+        uiArrayBytes *= sizeof(hkpBvTreeAgent_Elem);
 
-        collector->m_pVtbl->unk14(collector, 3, str_010ce9ac, m_aiIndexedValues.m_pEntries, (int)uiArrayBytes, pResult);
+        collector->m_pVtbl->unk14(collector, 3, str_AgentPtrs, m_aiIndexedValues.m_pEntries, (int)uiArrayBytes, pResult);
     }
 
-    S_00d2f8f0_Elem* p = m_aiIndexedValues.begin();
-    S_00d2f8f0_Elem* pEnd = m_aiIndexedValues.end();
+    hkpBvTreeAgent_Elem* p = m_aiIndexedValues.begin();
+    hkpBvTreeAgent_Elem* pEnd = m_aiIndexedValues.end();
     while (p != pEnd)
     {
         if (p->unk08 != 0)
         {
-            collector->m_pVtbl->unk0c(collector, str_010ce9a4, p->unk08, 0);
+            collector->m_pVtbl->unk0c(collector, str_Agent, p->unk08, 0);
         }
         ++p;
     }
@@ -328,7 +329,7 @@ class OwnerD2F5
 
 // Invokes vf1C on each non-null listener in m_entries with pArg, then deletes this object.
 // @fnv 0x00d2f550
-// src: HAVOK_LIB 0x00d2f550
+// src: XBOX_RETAIL_PDB 0x00d2f550
 // pdb: hkpBvTreeAgent::cleanup | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: info
 void OwnerD2F5::hkpBvTreeAgent_cleanup(void* info)
@@ -367,7 +368,7 @@ struct CUpdateList
 
 // Iterates the SElement array and calls the vtable slot 10 on each non-null SUpdated pointer with the given float and int arguments.
 // @fnv 0x00d2f5e0
-// src: HAVOK_LIB 0x00d2f5e0
+// src: XBOX_RETAIL_PDB 0x00d2f5e0
 // pdb: hkpBvTreeAgent::warpTime | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: oldTime, newTime, input
 void CUpdateList::hkpBvTreeAgent_warpTime(float oldTime, float newTime, int input)
@@ -671,7 +672,7 @@ class ShapeCollectionAgent
 
 // Iterates m_pAgents, creating or cleaning up collision agents per shape key based on filter results, and processes contact points when enabled.
 // @fnv 0x00d2f760
-// src: HAVOK_LIB 0x00d2f760
+// src: XBOX_RETAIL_PDB 0x00d2f760
 // pdb: hkpBvTreeAgent::updateShapeCollectionFilter | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, constraintOwner
 // pdb locals: shapeBuffer, shapeContainer, modifiedBodyB
@@ -712,7 +713,7 @@ void ShapeCollectionAgent::hkpBvTreeAgent_updateShapeCollectionFilter(const CdBo
 }
 
 #include <xmmintrin.h>
-struct S_00d2f980_Vec
+struct S__Array_Vec
 {
     float x, y, z, w;
     void SetAllComponents(float a)
@@ -723,48 +724,48 @@ struct S_00d2f980_Vec
     {
         reinterpret_cast<__m128&>(*this) = _mm_load1_ps(&a);
     }
-    S_00d2f980_Vec& operator=(const S_00d2f980_Vec& o)
+    S__Array_Vec& operator=(const S__Array_Vec& o)
     {
         reinterpret_cast<__m128&>(*this) = reinterpret_cast<const __m128&>(o);
         return *this;
     }
 };
-struct S_00d2f980_Base
+struct S__Array_Base
 {
     unsigned short m_usMemSizeAndFlags;
     unsigned short m_sReferenceCount;
-    S_00d2f980_Base()
+    S__Array_Base()
     {
         m_sReferenceCount = 1;
     }
     virtual void vfn_00();
 };
-struct S_00d2f980_Array
+struct S__Array_Array
 {
     void* m_data;
     int m_iElementCount;
     int m_iCapacityState;
-    S_00d2f980_Array() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
+    S__Array_Array() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
     {}
 };
-struct S_00d2f980_Mid : S_00d2f980_Base
+struct S__Array_Mid : S__Array_Base
 {
     int m8;
-    S_00d2f980_Mid(int p) : m8(p)
+    S__Array_Mid(int p) : m8(p)
     {}
 };
-struct FUN_00d2f980 : S_00d2f980_Mid
+struct S__Array_Class : S__Array_Mid
 {
-    S_00d2f980_Array m_aiIndexedValues;
+    S__Array_Array m_aiIndexedValues;
     int unk18;
     int unk1C;
-    __declspec(align(16)) S_00d2f980_Vec m20;
-    S_00d2f980_Vec m30;
-    FUN_00d2f980(int p);
+    __declspec(align(16)) S__Array_Vec m20;
+    S__Array_Vec m30;
+    S__Array_Class(int p);
 };
-// Initializes m30 and m20 to FLT_MAX, delegating to the S_00d2f980_Mid base constructor with p.
+// Initializes m30 and m20 to FLT_MAX, delegating to the S__Array_Mid base constructor with p.
 // @fnv 0x00d2f980
-FUN_00d2f980::FUN_00d2f980(int p) : S_00d2f980_Mid(p)
+S__Array_Class::S__Array_Class(int p) : S__Array_Mid(p)
 {
     m30.SetAllComponents(3.40282e+38f);
     m20 = m30;
@@ -774,9 +775,9 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 #include <windows.h>
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
-struct S_00d30f50_TimerCommand
+struct hkpBvTreeAgent_TimerCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
@@ -788,20 +789,20 @@ struct S_00d30f50_TimerCommand
     }
 };
 
-struct S_00d30f50_TimerBeginListCommand : S_00d30f50_TimerCommand
+struct hkpBvTreeAgent_TimerBeginListCommand : hkpBvTreeAgent_TimerCommand
 {
     const char* m_pFirst;
 };
 
-struct S_00d30f50_MonitorStream
+struct hkpBvTreeAgent_MonitorStream
 {
     char* m_kRayStart;
     char* m_kRayEnd;
     char* m_pRayCursor;
     char* m_pCurrentCommand;
-    static S_00d30f50_MonitorStream& GetMonitorStream()
+    static hkpBvTreeAgent_MonitorStream& GetMonitorStream()
     {
-        return *(S_00d30f50_MonitorStream*)TlsGetValue(DAT_0126835c);
+        return *(hkpBvTreeAgent_MonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     }
     bool memoryAvailable() const
     {
@@ -809,12 +810,12 @@ struct S_00d30f50_MonitorStream
     }
 };
 
-static inline void S_00d30f50_TimerBeginList(const char* name, const char* split, unsigned int& t)
+static inline void staticLinearCast_TimerBeginList(const char* name, const char* split, unsigned int& t)
 {
-    S_00d30f50_MonitorStream& mStream = S_00d30f50_MonitorStream::GetMonitorStream();
+    hkpBvTreeAgent_MonitorStream& mStream = hkpBvTreeAgent_MonitorStream::GetMonitorStream();
     if (mStream.memoryAvailable())
     {
-        S_00d30f50_TimerBeginListCommand* h = (S_00d30f50_TimerBeginListCommand*)mStream.m_kRayEnd;
+        hkpBvTreeAgent_TimerBeginListCommand* h = (hkpBvTreeAgent_TimerBeginListCommand*)mStream.m_kRayEnd;
         h->m_pCommandName = name;
         h->m_pFirst = split;
         _ReadWriteBarrier();
@@ -823,12 +824,12 @@ static inline void S_00d30f50_TimerBeginList(const char* name, const char* split
     }
 }
 
-static inline void S_00d30f50_Timer(const char* name, unsigned int& t)
+static inline void staticLinearCast_Timer(const char* name, unsigned int& t)
 {
-    S_00d30f50_MonitorStream& mStream = S_00d30f50_MonitorStream::GetMonitorStream();
+    hkpBvTreeAgent_MonitorStream& mStream = hkpBvTreeAgent_MonitorStream::GetMonitorStream();
     if (mStream.memoryAvailable())
     {
-        S_00d30f50_TimerCommand* h = (S_00d30f50_TimerCommand*)mStream.m_kRayEnd;
+        hkpBvTreeAgent_TimerCommand* h = (hkpBvTreeAgent_TimerCommand*)mStream.m_kRayEnd;
         h->m_pCommandName = name;
         _ReadWriteBarrier();
         h->setTime(t);
@@ -836,7 +837,7 @@ static inline void S_00d30f50_Timer(const char* name, unsigned int& t)
     }
 }
 
-struct S_00d30f50_Heap
+struct hkpBvTreeAgent_Heap
 {
     virtual void v00();
     virtual void v04();
@@ -849,7 +850,7 @@ namespace fnv_linear_cast {
 hkMemoryRouter& __cdecl hkMemoryRouter_getInstance();
 }
 
-template <class T> struct S_00d30f50_ArrayLocalForm
+template <class T> struct hkpBvTreeAgent_ArrayLocalForm
 { // local form of hkArray: 0x00d30f50 needs the original inline/out-of-line helper split; shared replacement changes bytes.
     T* m_data;
     int m_iElementCount;
@@ -870,7 +871,7 @@ template <class T> struct S_00d30f50_ArrayLocalForm
     {
         m_iElementCount = 0;
     }
-    void _clearAndDeallocate(S_00d30f50_Heap& alloc) throw()
+    void _clearAndDeallocate(hkpBvTreeAgent_Heap& alloc) throw()
     {
         clear();
         if ((m_iCapacityState & 0x80000000) == 0)
@@ -880,41 +881,41 @@ template <class T> struct S_00d30f50_ArrayLocalForm
         m_data = 0;
         m_iCapacityState = 0x80000000;
     }
-    ~S_00d30f50_ArrayLocalForm() throw()
+    ~hkpBvTreeAgent_ArrayLocalForm() throw()
     {
-        _clearAndDeallocate(*reinterpret_cast<S_00d30f50_Heap*>((&fnv_linear_cast::hkMemoryRouter_getInstance().heap())));
+        _clearAndDeallocate(*reinterpret_cast<hkpBvTreeAgent_Heap*>((&fnv_linear_cast::hkMemoryRouter_getInstance().heap())));
     }
 };
 
-template <class T, int N> struct S_00d30f50_InplaceArray : S_00d30f50_ArrayLocalForm<T>
+template <class T, int N> struct staticLinearCast_InplaceArray : hkpBvTreeAgent_ArrayLocalForm<T>
 {
     T m_kStorage[N];
-    S_00d30f50_InplaceArray() throw()
+    staticLinearCast_InplaceArray() throw()
     {
         this->m_data = m_kStorage;
         this->m_iElementCount = 0;
         this->m_iCapacityState = N | 0x80000000;
     }
-    ~S_00d30f50_InplaceArray() throw()
+    ~staticLinearCast_InplaceArray() throw()
     {}
 };
 
-struct __declspec(align(16)) S_00d30f50_ShapeBuffer
+struct __declspec(align(16)) hkpBvTreeAgent_ShapeBuffer
 {
     unsigned int m_data[128];
 };
 
-struct __declspec(align(16)) S_00d30f50_Aabb
+struct __declspec(align(16)) staticLinearCast_Aabb
 {
     float m_kMinimumCorner[4];
     float m_kMaximumCorner[4];
 };
 
-struct S_00d30f50_ShapeContainer;
+struct hkpBvTreeAgent_ShapeContainer;
 
-struct S_00d30f50_Shape
+struct staticLinearCast_Shape
 {
-    virtual ~S_00d30f50_Shape();
+    virtual ~staticLinearCast_Shape();
     int unk04;
     int unk08;
     int m_type;
@@ -924,22 +925,22 @@ struct S_00d30f50_Shape
     }
 };
 
-struct S_00d30f50_ShapeContainer
+struct hkpBvTreeAgent_ShapeContainer
 {
-    virtual ~S_00d30f50_ShapeContainer();
+    virtual ~hkpBvTreeAgent_ShapeContainer();
     virtual int GetNumChildShapes() const;
     virtual unsigned int GetFirstKey() const;
     virtual unsigned int GetNextShapeKey(unsigned int oldKey) const;
     virtual unsigned int GetFilterInfoForKey(unsigned int key) const;
-    virtual const S_00d30f50_Shape* GetShapeForKey(unsigned int key, S_00d30f50_ShapeBuffer& buffer) const;
+    virtual const staticLinearCast_Shape* GetShapeForKey(unsigned int key, hkpBvTreeAgent_ShapeBuffer& buffer) const;
 };
 
-struct S_00d30f50_BvTreeShape : S_00d30f50_Shape
+struct hkpBvTreeAgent_BvTreeShape : staticLinearCast_Shape
 {
     virtual void v04();
     virtual void v08();
     virtual void v0C();
-    virtual const S_00d30f50_ShapeContainer* GetShapeContainer() const;
+    virtual const hkpBvTreeAgent_ShapeContainer* GetShapeContainer() const;
     virtual void v14();
     virtual void v18();
     virtual void v1C();
@@ -947,52 +948,52 @@ struct S_00d30f50_BvTreeShape : S_00d30f50_Shape
     virtual void v24();
     virtual void v28();
     virtual void v2C();
-    virtual void GetAabbHits(const S_00d30f50_Aabb& aabb, S_00d30f50_ArrayLocalForm<unsigned int>& hits) const;
+    virtual void GetAabbHits(const staticLinearCast_Aabb& aabb, hkpBvTreeAgent_ArrayLocalForm<unsigned int>& hits) const;
 };
 
-struct S_00d30f50_MotionState;
+struct hkpBvTreeAgent_MotionState;
 
-struct S_00d30f50_CdBody
+struct hkpBvTreeAgent_CdBody
 {
-    const S_00d30f50_Shape* m_pCollisionShape;
+    const staticLinearCast_Shape* m_pCollisionShape;
     unsigned int m_uiCollisionShapeKey;
-    const S_00d30f50_MotionState* m_pMotionState;
-    const S_00d30f50_CdBody* m_parent;
+    const hkpBvTreeAgent_MotionState* m_pMotionState;
+    const hkpBvTreeAgent_CdBody* m_parent;
 
-    S_00d30f50_CdBody(const S_00d30f50_CdBody* parent)
+    hkpBvTreeAgent_CdBody(const hkpBvTreeAgent_CdBody* parent)
     {
         m_parent = parent;
         m_pMotionState = parent->m_pMotionState;
     }
-    void SetCollisionShapeAndKey(const S_00d30f50_Shape* shape, unsigned int key)
+    void SetCollisionShapeAndKey(const staticLinearCast_Shape* shape, unsigned int key)
     {
         m_pCollisionShape = shape;
         m_uiCollisionShapeKey = key;
     }
-    const S_00d30f50_Shape* getShape() const
+    const staticLinearCast_Shape* getShape() const
     {
         return m_pCollisionShape;
     }
 };
 
-struct S_00d30f50_LinearCastInput;
-struct S_00d30f50_CdPointCollector;
+struct hkpBvTreeAgent_LinearCastInput;
+struct hkpBvTreeAgent_CdPointCollector;
 
-typedef void(__cdecl* S_00d30f50_LinearCastFunc)(const S_00d30f50_CdBody& bodyA, const S_00d30f50_CdBody& bodyB,
-                                                 const S_00d30f50_LinearCastInput& input,
-                                                 S_00d30f50_CdPointCollector& collector,
-                                                 S_00d30f50_CdPointCollector* startCollector);
+typedef void(__cdecl* staticLinearCast_LinearCastFunc)(const hkpBvTreeAgent_CdBody& bodyA, const hkpBvTreeAgent_CdBody& bodyB,
+                                                 const hkpBvTreeAgent_LinearCastInput& input,
+                                                 hkpBvTreeAgent_CdPointCollector& collector,
+                                                 hkpBvTreeAgent_CdPointCollector* startCollector);
 
-struct S_00d30f50_Agent2Funcs
+struct hkpBvTreeAgent_Agent2Funcs
 {
     void* m_pCreateFunc;
     void* m_pQueryPenetrationsFunc;
     void* m_getClosestPointsFunc;
-    S_00d30f50_LinearCastFunc m_pLinearCastFunc;
+    staticLinearCast_LinearCastFunc m_pLinearCastFunc;
     void* unk10;
 };
 
-struct S_00d30f50_Dispatcher
+struct staticLinearCast_Dispatcher
 {
     int unk000;
     int unk004;
@@ -1100,70 +1101,70 @@ struct S_00d30f50_Dispatcher
     int unk19C;
     unsigned char m_agent2TypeMap[32][32];
     unsigned char m_agent3TypeMap[32][32];
-    S_00d30f50_Agent2Funcs m_agent2Funcs[32];
+    hkpBvTreeAgent_Agent2Funcs m_agent2Funcs[32];
 
-    S_00d30f50_LinearCastFunc getLinearCastFunc(int typeA, int typeB) const
+    staticLinearCast_LinearCastFunc getLinearCastFunc(int typeA, int typeB) const
     {
         int idx = m_agent2TypeMap[typeA][typeB];
         return m_agent2Funcs[idx].m_pLinearCastFunc;
     }
 };
 
-struct S_00d30f50_LinearCastInput
+struct hkpBvTreeAgent_LinearCastInput
 {
-    S_00d30f50_Dispatcher* m_pCollisionDispatcher;
+    staticLinearCast_Dispatcher* m_pCollisionDispatcher;
 };
 
-void __cdecl hkpBvTreeAgent_calcAabbLinearCast(const S_00d30f50_CdBody& bodyA, const S_00d30f50_CdBody& bodyB,
-                          const S_00d30f50_LinearCastInput& input, S_00d30f50_Aabb& aabbOut);
+void __cdecl hkpBvTreeAgent_calcAabbLinearCast(const hkpBvTreeAgent_CdBody& bodyA, const hkpBvTreeAgent_CdBody& bodyB,
+                          const hkpBvTreeAgent_LinearCastInput& input, staticLinearCast_Aabb& aabbOut);
 
-void __cdecl hkpBvTreeAgent_staticLinearCast(const S_00d30f50_CdBody& bodyA, const S_00d30f50_CdBody& bodyB,
-                          const S_00d30f50_LinearCastInput& input, S_00d30f50_CdPointCollector& collector,
-                          S_00d30f50_CdPointCollector* startCollector) throw();
+void __cdecl hkpBvTreeAgent_staticLinearCast(const hkpBvTreeAgent_CdBody& bodyA, const hkpBvTreeAgent_CdBody& bodyB,
+                          const hkpBvTreeAgent_LinearCastInput& input, hkpBvTreeAgent_CdPointCollector& collector,
+                          hkpBvTreeAgent_CdPointCollector* startCollector) throw();
 
 // Performs a linear cast against a BvTree shape by querying AABB hits and dispatching narrow-phase linear cast for each hit shape.
 // @fnv 0x00d30f50
-// src: XBOX_PDB 0x00d30f50
+// src: XBOX_RETAIL_PDB 0x00d30f50
 // pdb: hkpBvTreeAgent::staticLinearCast | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: aabb, hitList, modifiedBodyB, shapeBuffer
-void __cdecl hkpBvTreeAgent_staticLinearCast(const S_00d30f50_CdBody& bodyA, const S_00d30f50_CdBody& bodyB,
-                          const S_00d30f50_LinearCastInput& input, S_00d30f50_CdPointCollector& collector,
-                          S_00d30f50_CdPointCollector* startCollector) throw()
+void __cdecl hkpBvTreeAgent_staticLinearCast(const hkpBvTreeAgent_CdBody& bodyA, const hkpBvTreeAgent_CdBody& bodyB,
+                          const hkpBvTreeAgent_LinearCastInput& input, hkpBvTreeAgent_CdPointCollector& collector,
+                          hkpBvTreeAgent_CdPointCollector* startCollector) throw()
 {
     unsigned int timerTmp;
-    S_00d30f50_TimerBeginList("LtBvTree", "StQueryTree", timerTmp);
+    staticLinearCast_TimerBeginList("LtBvTree", "StQueryTree", timerTmp);
 
-    S_00d30f50_Aabb aabb;
+    staticLinearCast_Aabb aabb;
     hkpBvTreeAgent_calcAabbLinearCast(bodyA, bodyB, input, aabb);
 
-    const S_00d30f50_BvTreeShape* pBvTreeShapeB = static_cast<const S_00d30f50_BvTreeShape*>(bodyB.getShape());
-    S_00d30f50_InplaceArray<unsigned int, 128> hitList;
+    const hkpBvTreeAgent_BvTreeShape* pBvTreeShapeB = static_cast<const hkpBvTreeAgent_BvTreeShape*>(bodyB.getShape());
+    staticLinearCast_InplaceArray<unsigned int, 128> hitList;
     pBvTreeShapeB->GetAabbHits(aabb, hitList);
 
-    S_00d30f50_Timer("StNarrowPhase", timerTmp);
+    staticLinearCast_Timer("StNarrowPhase", timerTmp);
 
     {
         int typeA = bodyA.getShape()->getType();
         unsigned int* itr = hitList.begin();
         unsigned int* end = hitList.end();
-        S_00d30f50_CdBody modifiedBodyB(&bodyB);
-        const S_00d30f50_ShapeContainer* shapeContainer = pBvTreeShapeB->GetShapeContainer();
+        hkpBvTreeAgent_CdBody modifiedBodyB(&bodyB);
+        const hkpBvTreeAgent_ShapeContainer* shapeContainer = pBvTreeShapeB->GetShapeContainer();
         for (; itr != end; itr++)
         {
-            S_00d30f50_ShapeBuffer shapeBuffer;
-            const S_00d30f50_Shape* shape = shapeContainer->GetShapeForKey(*itr, shapeBuffer);
+            hkpBvTreeAgent_ShapeBuffer shapeBuffer;
+            const staticLinearCast_Shape* shape = shapeContainer->GetShapeForKey(*itr, shapeBuffer);
             modifiedBodyB.SetCollisionShapeAndKey(shape, *itr);
-            S_00d30f50_LinearCastFunc linCastFunc =
+            staticLinearCast_LinearCastFunc linCastFunc =
                 input.m_pCollisionDispatcher->getLinearCastFunc(typeA, shape->getType());
             linCastFunc(bodyA, modifiedBodyB, input, collector, startCollector);
         }
     }
 
-    S_00d30f50_Timer("lt", timerTmp);
+    staticLinearCast_Timer("lt", timerTmp);
 }
 
-namespace fnv_00d2fa40 {
+namespace fnv_createBvBvAgent {
 struct FloatSub
 {
     int unk00;
@@ -1228,14 +1229,14 @@ struct SpawnedObject
     virtual ~SpawnedObject()
     {}
     unsigned short m_04;
-    SpawnedObject* FUN_00d2f980(int arg);
+    SpawnedObject* S__Array_Class(int arg);
 };
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
 
-// Allocates a 0x40-byte object and calls FUN_00d2f980 with a4; unless the first m_a0 is less than the second, it then calls the destructor; returns the object.
+// Allocates a 0x40-byte object and calls S__Array_Class with a4; unless the first m_a0 is less than the second, it then calls the destructor; returns the object.
 // @fnv 0x00d2fa40
-// src: HAVOK_LIB 0x00d2fa40
+// src: XBOX_RETAIL_PDB 0x00d2fa40
 // pdb: hkpBvTreeAgent::createBvBvAgent | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, mgr
 SpawnedObject* hkpBvTreeAgent_createBvBvAgent(FloatOwner* bodyA, FloatOwner* bodyB, int input, int mgr)
@@ -1248,19 +1249,19 @@ SpawnedObject* hkpBvTreeAgent_createBvBvAgent(FloatOwner* bodyA, FloatOwner* bod
         SlotAllocator* alloc = (SlotAllocator*)holder->m_heap;
         SpawnedObject* obj = (SpawnedObject*)alloc->Alloc(0x40);
         obj->m_04 = 0x40;
-        return obj->FUN_00d2f980(mgr);
+        return obj->S__Array_Class(mgr);
     }
     hkMemoryRouter* holder = hkMemoryRouter_getInstance();
     SlotAllocator* alloc = (SlotAllocator*)holder->m_heap;
     SpawnedObject* obj = (SpawnedObject*)alloc->Alloc(0x40);
     obj->m_04 = 0x40;
-    obj->FUN_00d2f980(mgr);
+    obj->S__Array_Class(mgr);
     obj->SpawnedObject::~SpawnedObject();
     return obj;
 }
-}  // namespace fnv_00d2fa40
+}  // namespace fnv_createBvBvAgent
 
-namespace fnv_00d314e0 {
+namespace fnv_registerAgent {
 // Descriptor record built on the stack: four callback slots plus two flag bytes.
 struct DescRecord
 {
@@ -1279,18 +1280,18 @@ struct SpawnedObject
 };
 
 extern "C" void hkpBvTreeAgent_createBvTreeShapeAgent();
-extern "C" void hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970();
-extern "C" void hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0();
-extern "C" void hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0();
+extern "C" void GetBvTreePenetrationsFlipped();
+extern "C" void GetBvTreeClosestPointsFlipped();
+extern "C" void LinearCastBvTreeFlipped();
 extern "C" void hkpBvTreeAgent_createShapeBvAgent();
 extern "C" void hkpBvTreeAgent_staticGetPenetrations();
 extern "C" void hkpBvTreeAgent_staticGetClosestPoints();
 extern "C" void hkpBvTreeAgent_staticLinearCast();
 extern "C" void hkpBvTreeAgent_createBvBvAgent();
 
-// Sets up three DescRecord entries with function pointers and flags, then passes each to self->FUN_00cfbbe0 with different index pairs.
+// Sets up three DescRecord entries with function pointers and flags, then passes each to self->hkpCollisionDispatcher with different index pairs.
 // @fnv 0x00d314e0
-// src: HAVOK_LIB 0x00d314e0
+// src: XBOX_RETAIL_PDB 0x00d314e0
 // pdb: hkpBvTreeAgent::registerAgent | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: af
@@ -1298,9 +1299,9 @@ void hkpBvTreeAgent_registerAgent(SpawnedObject* dispatcher)
 {
     DescRecord desc;
     desc.fn0 = hkpBvTreeAgent_createBvTreeShapeAgent;
-    desc.fn1 = hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970;
-    desc.fn2 = hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0;
-    desc.fn3 = hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0;
+    desc.fn1 = GetBvTreePenetrationsFlipped;
+    desc.fn2 = GetBvTreeClosestPointsFlipped;
+    desc.fn3 = LinearCastBvTreeFlipped;
     desc.flagA = 1;
     desc.flagB = 1;
     dispatcher->AppendRecordAndRegisterAgents(&desc, 8, -1);
@@ -1321,15 +1322,15 @@ void hkpBvTreeAgent_registerAgent(SpawnedObject* dispatcher)
     desc.flagB = 1;
     dispatcher->AppendRecordAndRegisterAgents(&desc, 8, 8);
 }
-}  // namespace fnv_00d314e0
+}  // namespace fnv_registerAgent
 
 extern "C" void __cdecl hkpBvTreeAgent_staticCalcAabb(void*, void*, void*, void*);
-extern char str_010cea04[];
-extern char str_010ce7e0[];
-extern char str_010ce9f4[];
-extern char str_01076f38[];
+extern char str_LtBvTree[];
+extern char str_StQueryTree[];
+extern char str_StNarrowPhase[];
+extern char str_Lt_01076f38[];
 
-struct S00d31110_Stream
+struct hkpBvTreeAgent_Stream
 {
     char* m_kRayStart;
     unsigned int* m_cur;
@@ -1337,104 +1338,104 @@ struct S00d31110_Stream
     unsigned int* m_kRayEnd;
 };
 
-struct S00d31110_Shape;
+struct hkpBvTreeAgent_Shape;
 
-struct S00d31110_Body
+struct hkpBvTreeAgent_Body
 {
-    S00d31110_Shape* m_pCollisionShape;
+    hkpBvTreeAgent_Shape* m_pCollisionShape;
     unsigned int m_key;
     void* m_pMotionState;
-    S00d31110_Body* m_parent;
+    hkpBvTreeAgent_Body* m_parent;
 
-    void SetCollisionShapeAndKey(S00d31110_Shape* shape, unsigned int key)
+    void SetCollisionShapeAndKey(hkpBvTreeAgent_Shape* shape, unsigned int key)
     {
         m_pCollisionShape = shape;
         m_key = key;
     }
 };
 
-struct S00d31110_Array
+struct hkpBvTreeAgent_Array
 {
     unsigned int* m_data;
     int m_iElementCount;
     int m_capFlags;
 };
 
-struct S00d31110_InplaceArray : S00d31110_Array
+struct hkpBvTreeAgent_InplaceArray : hkpBvTreeAgent_Array
 {
     unsigned int m_kStorage[128];
 };
 
-struct S00d31110_Shape
+struct hkpBvTreeAgent_Shape
 {
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0c();
-    virtual S00d31110_Shape* GetShapeContainer();
-    virtual S00d31110_Shape* GetShapeForKey(unsigned int key, void* buffer);
+    virtual hkpBvTreeAgent_Shape* GetShapeContainer();
+    virtual hkpBvTreeAgent_Shape* GetShapeForKey(unsigned int key, void* buffer);
     virtual void v18();
     virtual void v1c();
     virtual void v20();
     virtual void v24();
     virtual void v28();
     virtual void v2c();
-    virtual void GetAabbHits(void* aabb, S00d31110_Array* hits);
+    virtual void GetAabbHits(void* aabb, hkpBvTreeAgent_Array* hits);
     int unk04;
     int unk08;
     int m_type;
 };
 
-struct S00d31110_Filter
+struct hkpBvTreeAgent_Filter
 {
     virtual void v00();
-    virtual const bool* IsCollisionEnabled(bool* result, void* input, S00d31110_Body* a, S00d31110_Body* b,
-                                           S00d31110_Shape* container, unsigned int key);
+    virtual const bool* IsCollisionEnabled(bool* result, void* input, hkpBvTreeAgent_Body* a, hkpBvTreeAgent_Body* b,
+                                           hkpBvTreeAgent_Shape* container, unsigned int key);
 };
 
-struct S00d31110_RefObj
+struct hkpBvTreeAgent_RefObj
 {
     virtual void v00();
     int unk04;
     int unk08;
 };
 
-struct S00d31110_FilterHolder : S00d31110_RefObj, S00d31110_Filter
+struct hkpBvTreeAgent_FilterHolder : hkpBvTreeAgent_RefObj, hkpBvTreeAgent_Filter
 {
 };
 
-typedef void(__cdecl* S00d31110_Func)(S00d31110_Body* a, S00d31110_Body* b, void* input, void* collector);
+typedef void(__cdecl* staticGetClosestPoints_Func)(hkpBvTreeAgent_Body* a, hkpBvTreeAgent_Body* b, void* input, void* collector);
 
-struct S00d31110_FuncEntry
+struct hkpBvTreeAgent_FuncEntry
 {
-    S00d31110_Func m_func;
+    staticGetClosestPoints_Func m_func;
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
 };
 
-struct S00d31110_Dispatcher
+struct hkpBvTreeAgent_Dispatcher
 {
     unsigned char m_types[0x9a8];
-    S00d31110_FuncEntry m_entries[1];
+    hkpBvTreeAgent_FuncEntry m_entries[1];
 };
 
-struct S00d31110_Input
+struct hkpBvTreeAgent_Input
 {
-    S00d31110_Dispatcher* m_pCollisionDispatcher;
+    hkpBvTreeAgent_Dispatcher* m_pCollisionDispatcher;
     int unk04;
     int unk08;
-    S00d31110_FilterHolder* m_iFilter;
+    hkpBvTreeAgent_FilterHolder* m_iFilter;
 };
 
-struct S00d31110_Aabb
+struct hkpBvTreeAgent_Aabb
 {
     __declspec(align(16)) float m_kMinimumCorner[4];
     float m_kMaximumCorner[4];
 };
 
-struct S00d31110_Free
+struct hkpBvTreeAgent_Free
 {
     virtual void v00();
     virtual void v04();
@@ -1445,22 +1446,22 @@ struct S00d31110_Free
 
 // Computes the AABB of bodyB, collects shape hits, and dispatches collision callbacks for each enabled child shape via the dispatcher.
 // @fnv 0x00d31110
-// src: HAVOK_LIB 0x00d31110
+// src: XBOX_RETAIL_PDB 0x00d31110
 // pdb: hkpBvTreeAgent::staticGetClosestPoints | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: aabb, hitList, modifiedBodyB, shapeBuffer
 extern "C" void __cdecl hkpBvTreeAgent_staticGetClosestPoints(void* bodyA, void* apBodyB, void* apInput, void* collector)
 {
-    S00d31110_Input* input = (S00d31110_Input*)apInput;
+    hkpBvTreeAgent_Input* input = (hkpBvTreeAgent_Input*)apInput;
     volatile unsigned int tick;
 
     {
-        S00d31110_Stream* pStream = (S00d31110_Stream*)TlsGetValue(DAT_0126835c);
+        hkpBvTreeAgent_Stream* pStream = (hkpBvTreeAgent_Stream*)TlsGetValue(g_pMonitorStream_0126835c);
         unsigned int* p = pStream->m_cur;
         if (p < pStream->m_kRayEnd)
         {
-            p[0] = (unsigned int)str_010cea04;
-            p[3] = (unsigned int)str_010ce7e0;
+            p[0] = (unsigned int)str_LtBvTree;
+            p[3] = (unsigned int)str_StQueryTree;
             _ReadWriteBarrier();
             tick = (unsigned int)__rdtsc();
             p[1] = tick;
@@ -1468,23 +1469,23 @@ extern "C" void __cdecl hkpBvTreeAgent_staticGetClosestPoints(void* bodyA, void*
         }
     }
 
-    S00d31110_Aabb aabb;
-    S00d31110_Body* bodyB = (S00d31110_Body*)apBodyB;
+    hkpBvTreeAgent_Aabb aabb;
+    hkpBvTreeAgent_Body* bodyB = (hkpBvTreeAgent_Body*)apBodyB;
     hkpBvTreeAgent_staticCalcAabb(bodyA, bodyB, input, &aabb);
 
-    S00d31110_Shape* shape = bodyB->m_pCollisionShape;
-    S00d31110_InplaceArray hits;
+    hkpBvTreeAgent_Shape* shape = bodyB->m_pCollisionShape;
+    hkpBvTreeAgent_InplaceArray hits;
     hits.m_data = hits.m_kStorage;
     hits.m_iElementCount = 0;
     hits.m_capFlags = 0x80000080;
     shape->GetAabbHits(&aabb, &hits);
 
     {
-        S00d31110_Stream* pStream = (S00d31110_Stream*)TlsGetValue(DAT_0126835c);
+        hkpBvTreeAgent_Stream* pStream = (hkpBvTreeAgent_Stream*)TlsGetValue(g_pMonitorStream_0126835c);
         unsigned int* p = pStream->m_cur;
         if (p < pStream->m_kRayEnd)
         {
-            p[0] = (unsigned int)str_010ce9f4;
+            p[0] = (unsigned int)str_StNarrowPhase;
             _ReadWriteBarrier();
             tick = (unsigned int)__rdtsc();
             p[1] = tick;
@@ -1492,36 +1493,36 @@ extern "C" void __cdecl hkpBvTreeAgent_staticGetClosestPoints(void* bodyA, void*
         }
     }
 
-    int typeA = ((S00d31110_Body*)bodyA)->m_pCollisionShape->m_type;
+    int typeA = ((hkpBvTreeAgent_Body*)bodyA)->m_pCollisionShape->m_type;
     {
         unsigned int* it = hits.m_data;
         unsigned int* end = it + hits.m_iElementCount;
-        S00d31110_Body child;
-        child.m_pMotionState = ((S00d31110_Body*)apBodyB)->m_pMotionState;
-        child.m_parent = (S00d31110_Body*)apBodyB;
-        S00d31110_Shape* container = shape->GetShapeContainer();
+        hkpBvTreeAgent_Body child;
+        child.m_pMotionState = ((hkpBvTreeAgent_Body*)apBodyB)->m_pMotionState;
+        child.m_parent = (hkpBvTreeAgent_Body*)apBodyB;
+        hkpBvTreeAgent_Shape* container = shape->GetShapeContainer();
         unsigned int childBuffer[128];
         bool enabled;
         for (; it != end; ++it)
         {
-            if (*input->m_iFilter->IsCollisionEnabled(&enabled, input, (S00d31110_Body*)bodyA,
-                                                      (S00d31110_Body*)apBodyB, container, *it))
+            if (*input->m_iFilter->IsCollisionEnabled(&enabled, input, (hkpBvTreeAgent_Body*)bodyA,
+                                                      (hkpBvTreeAgent_Body*)apBodyB, container, *it))
             {
-                S00d31110_Shape* childShape = container->GetShapeForKey(*it, childBuffer);
+                hkpBvTreeAgent_Shape* childShape = container->GetShapeForKey(*it, childBuffer);
                 child.SetCollisionShapeAndKey(childShape, *it);
                 unsigned char t = input->m_pCollisionDispatcher->m_types[(typeA + 13) * 32 + childShape->m_type];
-                input->m_pCollisionDispatcher->m_entries[t].m_func((S00d31110_Body*)bodyA, &child, input,
+                input->m_pCollisionDispatcher->m_entries[t].m_func((hkpBvTreeAgent_Body*)bodyA, &child, input,
                                                                    collector);
             }
         }
     }
 
     {
-        S00d31110_Stream* pStream = (S00d31110_Stream*)TlsGetValue(DAT_0126835c);
+        hkpBvTreeAgent_Stream* pStream = (hkpBvTreeAgent_Stream*)TlsGetValue(g_pMonitorStream_0126835c);
         unsigned int* p = pStream->m_cur;
         if (p < pStream->m_kRayEnd)
         {
-            p[0] = (unsigned int)str_01076f38;
+            p[0] = (unsigned int)str_Lt_01076f38;
             _ReadWriteBarrier();
             tick = (unsigned int)__rdtsc();
             p[1] = tick;
@@ -1531,7 +1532,7 @@ extern "C" void __cdecl hkpBvTreeAgent_staticGetClosestPoints(void* bodyA, void*
 
     hkMemoryRouter* g = hkMemoryRouter_getInstance();
     int iCapFlags = hits.m_capFlags;
-    S00d31110_Free* pAllocator = (S00d31110_Free*)g->m_heap;
+    hkpBvTreeAgent_Free* pAllocator = (hkpBvTreeAgent_Free*)g->m_heap;
     hits.m_iElementCount = 0;
     if ((iCapFlags & 0x80000000) == 0)
         pAllocator->deallocate(hits.m_data, (iCapFlags & 0x3fffffff) * 4);

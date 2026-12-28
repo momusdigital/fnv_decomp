@@ -1,10 +1,10 @@
 class SettingT_GameSettingCollection_;
-namespace fnv_008c7da0 { void __cdecl AILinearTaskThreadManager_AIThread1TaskFunc(); }
-namespace fnv_008c7f50 { void __cdecl AILinearTaskThreadManager_AIThread2TaskFunc(); }
-namespace fnv_008c7bd0 { void __cdecl AILinearTaskThreadManager_AIThreadCombined(); }
-extern "C" SettingT_GameSettingCollection_ DAT_011c3ea4;
-extern "C" SettingT_GameSettingCollection_ DAT_011dfb34;
-extern "C" SettingT_GameSettingCollection_ DAT_011dfb18;
+namespace fnv_AIThread1TaskFunc { void __cdecl AILinearTaskThreadManager_AIThread1TaskFunc(); }
+namespace fnv_AIThread2TaskFunc { void __cdecl AILinearTaskThreadManager_AIThread2TaskFunc(); }
+namespace fnv_AIThreadCombined { void __cdecl AILinearTaskThreadManager_AIThreadCombined(); }
+extern "C" SettingT_GameSettingCollection_ iNumHWThreads_011c3ea4;
+extern "C" SettingT_GameSettingCollection_ iAIThread1HWThread;
+extern "C" SettingT_GameSettingCollection_ iAIThread2HWThread;
 
 // fallout/ai/ailineartaskthreadmanager.cpp: AIThreadManager (21 functions)
 
@@ -65,17 +65,17 @@ void AILinearTaskThreadManager::CreateThreads()
     for (; j <= 7; ++j)
         threadHandles2[j] = CreateEventA(0, 1, 0, 0);
 
-    if (*reinterpret_cast<int*>(DAT_011c3ea4.Int()) > 2)
+    if (*reinterpret_cast<int*>(iNumHWThreads_011c3ea4.Int()) > 2)
     {
-        AddThread(AI_THREAD_1, *reinterpret_cast<int*>(DAT_011dfb34.Int()),
-                           (AIThreadFunction)&fnv_008c7da0::AILinearTaskThreadManager_AIThread1TaskFunc, "AI Linear Task Thread 1", (BSThread::StackSize)0x10000);
-        AddThread(AI_THREAD_2, *reinterpret_cast<int*>(DAT_011dfb18.Int()),
-                           (AIThreadFunction)&fnv_008c7f50::AILinearTaskThreadManager_AIThread2TaskFunc, "AI Linear Task Thread 2", (BSThread::StackSize)0x10000);
+        AddThread(AI_THREAD_1, *reinterpret_cast<int*>(iAIThread1HWThread.Int()),
+                           (AIThreadFunction)&fnv_AIThread1TaskFunc::AILinearTaskThreadManager_AIThread1TaskFunc, "AI Linear Task Thread 1", (BSThread::StackSize)0x10000);
+        AddThread(AI_THREAD_2, *reinterpret_cast<int*>(iAIThread2HWThread.Int()),
+                           (AIThreadFunction)&fnv_AIThread2TaskFunc::AILinearTaskThreadManager_AIThread2TaskFunc, "AI Linear Task Thread 2", (BSThread::StackSize)0x10000);
     }
     else
     {
-        AddThread(AI_THREAD_1, *reinterpret_cast<int*>(DAT_011dfb34.Int()),
-                           (AIThreadFunction)&fnv_008c7bd0::AILinearTaskThreadManager_AIThreadCombined, "AI Linear Task Thread", (BSThread::StackSize)0x10000);
+        AddThread(AI_THREAD_1, *reinterpret_cast<int*>(iAIThread1HWThread.Int()),
+                           (AIThreadFunction)&fnv_AIThreadCombined::AILinearTaskThreadManager_AIThreadCombined, "AI Linear Task Thread", (BSThread::StackSize)0x10000);
     }
 
     gPreferredMoveMode = ((ActorMover*)m_pTaskThreads[0])->GetCurrentMoveModeType();
@@ -106,32 +106,32 @@ void AILinearTaskThreadManager::AddThread(AI_THREAD_INDEX aiThreadIndex, unsigne
     }
 }
 
-// Updates DAT_011dfa18 to the rendering flag and, when it was set and rendering is false, calls FUN_008c80c0.
+// Updates g_bMainRendering to the rendering flag and, when it was set and rendering is false, calls RenderSemaphore_Lock.
 // @fnv 0x008c80e0
 // src: XBOX_DEBUG_PDB 0x008c80e0
 // pdb: AILinearTaskThreadManager::SetMainRendering | AILinearTaskThreadManager.obj | debug, call graph (shared callers), high
 // pdb params: abVal
 void AILinearTaskThreadManager::SetMainRendering(bool abVal)
 {
-    if (DAT_011dfa18 && !abVal)
+    if (g_bMainRendering && !abVal)
     {
-        DAT_011dfa18 = abVal;
+        g_bMainRendering = abVal;
         RenderSemaphore_Lock();
     }
-    DAT_011dfa18 = abVal;
+    g_bMainRendering = abVal;
 }
 
 
-struct FUN_008c7490_this
+struct WaitForCompletion_Class
 {
     char pad[0x3c];
     CountingSemaphore sem;
 };
 
 // @fnv 0x008c7490
-// src: XBOX_PDB 0x008c7490
+// src: XBOX_DEBUG_PDB 0x008c7490
 // pdb: AITaskThread::WaitForCompletion | AITaskManager.obj | debug, upstream name already matches, high
-void __fastcall AITaskThread_WaitForCompletion(FUN_008c7490_this* pThis)
+void __fastcall AITaskThread_WaitForCompletion(WaitForCompletion_Class* pThis)
 {
     pThis->sem.Wait();
 }
@@ -237,19 +237,19 @@ bool __fastcall TaskQueueInterface_QQueueFurtherTasks(void*);
 bool __cdecl AILinearTaskThreadManager_GetMainRendering(void);
 void* __stdcall AILinearTaskThreadManager_GetSingleton(int);
 unsigned int __fastcall GetValueWithItemResult(void*);
-unsigned long __fastcall _ref_0084e3a0(void*);
-extern SettingT_GameSettingCollection_ g_011c3ea4;
+unsigned long __fastcall GetFormID_0084e3a0(void*);
+extern SettingT_GameSettingCollection_ iNumHWThreads;
 extern BSAudio* g_osGlobals;
 
 // @fnv 0x008c7aa0
-// src: XBOX_PDB 0x008c7aa0
+// src: XBOX_RETAIL_PDB 0x008c7aa0
 // pdb: AILinearTaskThreadManager::ShouldQueue3DTask | AILinearTaskThreadManager.obj | retail, upstream name already matches, high
 // pdb locals: bretvalBug44071, bretval, icurrthread, pqueueInterface, iprocessthread
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask()
 {
     bool bretval = false;
     bool bretvalBug44071 = false;
-    if (*reinterpret_cast<int*>(g_011c3ea4.Int()) > 1 && AILinearTaskThreadManager_QRunningThreads())
+    if (*reinterpret_cast<int*>(iNumHWThreads.Int()) > 1 && AILinearTaskThreadManager_QRunningThreads())
     {
         TaskQueueInterface* pqueueInterface = TaskQueueInterface::GetInstance();
         if (TaskQueueInterface_QQueueFurtherTasks(pqueueInterface))
@@ -274,7 +274,7 @@ bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask()
 
         if (!bretval)
         {
-            unsigned long iprocessthread = _ref_0084e3a0(TaskQueueInterface::GetInstance());
+            unsigned long iprocessthread = GetFormID_0084e3a0(TaskQueueInterface::GetInstance());
             if (iprocessthread != 0 && icurrthread != iprocessthread)
                 bretval = true;
         }
@@ -291,43 +291,43 @@ int TESObjectREFR_GetBackgroundLoadingRef()
     return DAT_tls_0264;
 }
 
-struct FUN_0086c600_shell
+struct SignalAtOffset_Class
 {
     void SignalAtOffset();
 };
-struct FUN_0087a6b0_shell
+struct TaskQueueInterface_View
 {
-    FUN_0086c600_shell* p;
+    SignalAtOffset_Class* p;
     void TaskQueueInterface_ThreadBeginInput();
 };
 // @fnv 0x0087a6b0
-// src: XBOX_PDB 0x0087a6b0
+// src: XBOX_RETAIL_PDB 0x0087a6b0
 // pdb: TaskQueueInterface::ThreadBeginInput | TaskQueueInterface.obj | retail, upstream name already matches, high
-void FUN_0087a6b0_shell::TaskQueueInterface_ThreadBeginInput()
+void TaskQueueInterface_View::TaskQueueInterface_ThreadBeginInput()
 {
     p->SignalAtOffset();
 }
 
-struct FUN_0086cdd0_shell
+struct ThreadEndInput_Class_0086cdd0
 {
-    void FUN_0086cdd0();
+    void ThreadEndInput_Class();
 };
-struct FUN_0087a6d0_shell
+struct ThreadEndInput_Class_0087a6d0
 {
-    FUN_0086cdd0_shell* p;
+    ThreadEndInput_Class_0086cdd0* p;
     void TaskQueueInterface_ThreadEndInput();
 };
 // @fnv 0x0087a6d0
-// src: COMMUNITY 0x0087a6d0
+// src: XBOX_RETAIL_PDB 0x0087a6d0
 // pdb: TaskQueueInterface::ThreadEndInput | TaskQueueInterface.obj | retail, upstream name already matches, high
-void FUN_0087a6d0_shell::TaskQueueInterface_ThreadEndInput()
+void ThreadEndInput_Class_0087a6d0::TaskQueueInterface_ThreadEndInput()
 {
-    p->FUN_0086cdd0();
+    p->ThreadEndInput_Class();
 }
 
-namespace fnv_008c74b0 {
+namespace fnv_SignalThread {
 
-struct FUN_008c74b0_shell
+struct SignalThread_Class
 {
     unsigned char layoutPadding[0x48];
     CountingSemaphore semaphore;
@@ -336,49 +336,49 @@ struct FUN_008c74b0_shell
 
 // @fnv 0x008c74b0
 // pdb: BSLinearTaskThread::Shutdown | AILinearTaskThreadManager.obj | debug, object-file run extension, low
-void FUN_008c74b0_shell::SignalThread()
+void SignalThread_Class::SignalThread()
 {
     ((unsigned char*)this)[0x48] = 1;
     ((CountingSemaphore*)((unsigned char*)this + 0x30))->Signal();
 }
-}  // namespace fnv_008c74b0
+}  // namespace fnv_SignalThread
 
-extern bool DAT_011dfa18;
+extern bool g_bMainRendering;
 
 // @fnv 0x008c7bc0
 // src: COMMUNITY 0x008c7bc0
 bool AILinearTaskThreadManager_GetMainRendering()
 {
-    return DAT_011dfa18;
+    return g_bMainRendering;
 }
 
-namespace fnv_008c80b0 {
+namespace fnv_RenderSemaphore_Wait {
 
-extern CountingSemaphore g_011dfafc;
+extern CountingSemaphore g_kRenderSemaphore;
 
 // @fnv 0x008c80b0
 // src: COMMUNITY 0x008c80b0
 void RenderSemaphore_Wait()
 {
-    g_011dfafc.Wait();
+    g_kRenderSemaphore.Wait();
 }
-}  // namespace fnv_008c80b0
+}  // namespace fnv_RenderSemaphore_Wait
 
-namespace fnv_008c80c0 {
-extern CountingSemaphore g_011dfafc;
+namespace fnv_RenderSemaphore_Lock {
+extern CountingSemaphore g_kRenderSemaphore;
 
 // @fnv 0x008c80c0
 // src: COMMUNITY 0x008c80c0
 void RenderSemaphore_Lock()
 {
-    g_011dfafc.Signal();
+    g_kRenderSemaphore.Signal();
 }
-}  // namespace fnv_008c80c0
+}  // namespace fnv_RenderSemaphore_Lock
 
 void __cdecl RenderSemaphore_Wait();
 
 // @fnv 0x008c80d0
-// src: COMMUNITY 0x008c80d0
+// src: XBOX_DEBUG_PDB 0x008c80d0
 // pdb: AILinearTaskThreadManager::WaitMainRendering | AILinearTaskThreadManager.obj | debug, upstream name already matches, high
 void __cdecl AILinearTaskThreadManager_WaitMainRendering()
 {
@@ -387,7 +387,7 @@ void __cdecl AILinearTaskThreadManager_WaitMainRendering()
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
-struct FUN_008c79e0_shell
+struct AILinearTaskThreadManager_View
 {
     void* apThreads[3];
     int aiCurrent[2];
@@ -400,7 +400,7 @@ struct FUN_008c79e0_shell
 // src: XBOX_RETAIL_PDB 0x008c79e0
 // pdb: AILinearTaskThreadManager::SignalThreadSema | AILinearTaskThreadManager.obj | retail, call graph (shared callers), high
 // pdb params: aiThread
-void FUN_008c79e0_shell::AILinearTaskThreadManager_SignalThreadSema(int aiIndex, int aiEvent)
+void AILinearTaskThreadManager_View::AILinearTaskThreadManager_SignalThreadSema(int aiIndex, int aiEvent)
 {
     if (aiIndex < 2 && apThreads[aiIndex])
     {
@@ -411,7 +411,7 @@ void FUN_008c79e0_shell::AILinearTaskThreadManager_SignalThreadSema(int aiIndex,
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
-struct FUN_008c7a70_shell
+struct WaitOnThreadStage_Class
 {
     char pad[0x8c];
     void** ppEvents[2];
@@ -419,14 +419,15 @@ struct FUN_008c7a70_shell
 };
 // Waits indefinitely on the event at ppEvents[aiIndex][aiEvent].
 // @fnv 0x008c7a70
+// src: XBOX_RETAIL_PDB 0x008c7a70
 // pdb: AILinearTaskThreadManager::WaitOnThreadStage | AILinearTaskThreadManager.obj | retail, call graph (shared callers), medium
 // pdb params: aiThreadIndex, aiStage
-void FUN_008c7a70_shell::WaitForEvent(int aiIndex, int aiEvent)
+void WaitOnThreadStage_Class::WaitForEvent(int aiIndex, int aiEvent)
 {
     WaitForSingleObject(ppEvents[aiIndex][aiEvent], 0xffffffff);
 }
 
-struct FUN_008c7d80_shell
+struct BSRangeNode
 {
     void* m_pObjectPointers[3];
     int aiCurrent[2];
@@ -434,10 +435,11 @@ struct FUN_008c7d80_shell
     void SetCurrent(int aiIndex, int aiValue);
 };
 // @fnv 0x008c7d80
+// src: XBOX_RETAIL_PDB 0x008c7d80
 // pdb: BSRangeNode::SetCurrent | BSRangeNode.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: acVal
 // pdb locals: boldEnabled, bEnabled
-void FUN_008c7d80_shell::SetCurrent(int aiIndex, int aiValue)
+void BSRangeNode::SetCurrent(int aiIndex, int aiValue)
 {
     aiCurrent[aiIndex] = aiValue;
 }
@@ -450,29 +452,29 @@ struct Arr
 {
     unsigned int* GetAt(int);
 };
-struct Twin_0084d030
+struct BSPerformanceTimer_Twin
 {
     float GetStoredFloatValue();
 };
-struct FUN_00986c40_obj
+struct CombatGroup
 {
     bool CombatGroup_IsEmpty();
     void CombatGroup_Update();
 };
-extern Twin_0084d030 g_timeGlobal;
+extern BSPerformanceTimer_Twin g_timeGlobal;
 void __cdecl CombatTimer_UpdateTimer(float);
-struct FUN_00991500_shell
+struct CombatManager
 {
     char pad[0x14];
     CombatTargetMap* m_pTargetMap;
     void CombatManager_Update(bool abTimeStopped);
 };
 // @fnv 0x00991500
-// src: COMMUNITY 0x00991500
+// src: XBOX_RETAIL_PDB 0x00991500
 // pdb: CombatManager::Update | CombatManager.obj | retail, upstream name already matches, high
 // pdb params: abTimeStopped
 // pdb locals: tempMemContext, i, pgroup
-void FUN_00991500_shell::CombatManager_Update(bool abTimeStopped)
+void CombatManager::CombatManager_Update(bool abTimeStopped)
 {
     AutoMemHelper kMem(0x2b, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\AI\\Combat\\CombatManager.cpp",
                        0x8b);
@@ -481,7 +483,7 @@ void FUN_00991500_shell::CombatManager_Update(bool abTimeStopped)
         CombatTimer_UpdateTimer(g_timeGlobal.GetStoredFloatValue());
         for (unsigned int i = 0; i < ((ArrHelper*)this)->GetSize(); i++)
         {
-            FUN_00986c40_obj* pEntry = (FUN_00986c40_obj*)*((Arr*)this)->GetAt(i);
+            CombatGroup* pEntry = (CombatGroup*)*((Arr*)this)->GetAt(i);
             if (pEntry && !pEntry->CombatGroup_IsEmpty())
                 pEntry->CombatGroup_Update();
         }
@@ -491,7 +493,7 @@ void FUN_00991500_shell::CombatManager_Update(bool abTimeStopped)
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 
-void __fastcall FUN_008c74b0(void*);
+void __fastcall SignalThread_008c74b0(void*);
 void __fastcall AITaskThread_WaitForCompletion(void*);
 
 struct TaskThreadStandin
@@ -499,7 +501,7 @@ struct TaskThreadStandin
     virtual ~TaskThreadStandin();
 };
 
-struct FUN_008c73a0_shell : public AILinearTaskThreadManager
+struct AILinearTaskThreadManager_Kill_Class : public AILinearTaskThreadManager
 {
     void AILinearTaskThreadManager_Kill();
 };
@@ -508,7 +510,7 @@ struct FUN_008c73a0_shell : public AILinearTaskThreadManager
 // src: COMMUNITY 0x008c73a0
 // pdb: AILinearTaskThreadManager::DestroyThreads | AILinearTaskThreadManager.obj | debug, object-file run extension, low
 // pdb locals: ithreadIdx
-void FUN_008c73a0_shell::AILinearTaskThreadManager_Kill()
+void AILinearTaskThreadManager_Kill_Class::AILinearTaskThreadManager_Kill()
 {
     unsigned int i;
     int j;
@@ -518,7 +520,7 @@ void FUN_008c73a0_shell::AILinearTaskThreadManager_Kill()
     {
         if (m_pTaskThreads[i])
         {
-            FUN_008c74b0(m_pTaskThreads[i]);
+            SignalThread_008c74b0(m_pTaskThreads[i]);
             AITaskThread_WaitForCompletion(m_pTaskThreads[i]);
             delete (TaskThreadStandin*)m_pTaskThreads[i];
             m_pTaskThreads[i] = 0;
@@ -536,7 +538,7 @@ void FUN_008c73a0_shell::AILinearTaskThreadManager_Kill()
     }
 }
 
-namespace fnv_008c7bd0 {
+namespace fnv_AIThreadCombined {
 
 
 
@@ -552,42 +554,42 @@ struct TaskQueueInterface
 
 
 
-struct FUN_008c79e0_shell
+struct AILinearTaskThreadManager_View
 {
     void AILinearTaskThreadManager_SignalThreadSema(int);
 };
 
-struct FUN_008c7d80_shell
+struct BSRangeNode
 {
     void SetCurrent(int);
 };
 
-struct FUN_0087a6b0_shell
+struct TaskQueueInterface_View
 {
     void TaskQueueInterface_ThreadBeginInput();
 };
 
-struct FUN_0087a6d0_shell
+struct ThreadEndInput_Class_0087a6d0
 {
     void TaskQueueInterface_ThreadEndInput();
 };
 
-struct FUN_00991500_shell
+struct CombatManager
 {
     void CombatManager_Update(bool);
 };
 
-struct FUN_0096cb50_shell
+struct RunActorRagdollAnimationUpdates_Class
 {
     void ProcessLists_RunActorRagdollAnimationUpdates();
 };
 
-struct FUN_009784c0_shell
+struct RunActorMagicUpdates_Class
 {
     void ProcessLists_RunActorMagicUpdates();
 };
 
-struct FUN_00455640_shell
+struct RunAnimations_Class
 {
     void TES_RunAnimations();
 };
@@ -599,7 +601,7 @@ struct ProcessListsView
     void RunActorUpdates();
 };
 
-struct GlobalObject_0096d020
+struct ProcessLists_GlobalObject
 {
     void ProcessLists_RunActorAnimationUpdates();
     void ProcessLists_ParallelActorAnimationMovementUpdates();
@@ -620,85 +622,85 @@ void __fastcall CombatManager_UpdateCombatants(void*);
 
 extern BSAudio* g_osGlobals;
 extern int g_TES;
-extern SettingT_GameSettingCollection_ g_011d73e4;
-extern int DAT_011e0e80;
-extern RecursiveSpinLock DAT_011f11a0;
+extern SettingT_GameSettingCollection_ bUseObstacleAvoidance;
+extern int g_processLists_011e0e80_2;
+extern RecursiveSpinLock resetLock_011f11a0;
 extern void* BGSSaveLoadGlobalDataWorldspacePtr;
 
 // @fnv 0x008c7bd0
-// src: COMMUNITY 0x008c7bd0
+// src: XBOX_RETAIL_PDB 0x008c7bd0
 // pdb: AILinearTaskThreadManager::AIThreadCombined | AILinearTaskThreadManager.obj | retail, upstream name already matches, high
 void __cdecl AILinearTaskThreadManager_AIThreadCombined()
 {
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton(0))->AILinearTaskThreadManager_SignalThreadSema(0);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton(0))->AILinearTaskThreadManager_SignalThreadSema(0);
     TESMain_OnIdle_DoInterfaceIdle(g_osGlobals);
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton(0))->AILinearTaskThreadManager_SignalThreadSema(1);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton(0))->AILinearTaskThreadManager_SignalThreadSema(1);
 
-    reinterpret_cast<FUN_0087a6b0_shell*>(TaskQueueInterface::GetInstance())->TaskQueueInterface_ThreadBeginInput();
+    reinterpret_cast<TaskQueueInterface_View*>(TaskQueueInterface::GetInstance())->TaskQueueInterface_ThreadBeginInput();
 
-    reinterpret_cast<FUN_00991500_shell*>(BGSSaveLoadGlobalDataWorldspacePtr)->CombatManager_Update(TESMain_GetIsInPauseFade());
+    reinterpret_cast<CombatManager*>(BGSSaveLoadGlobalDataWorldspacePtr)->CombatManager_Update(TESMain_GetIsInPauseFade());
 
-    DAT_011f11a0.Lock(0);
-    reinterpret_cast<GlobalObject_0096d020*>(&DAT_011e0e80)->ProcessLists_RunActorAnimationUpdates();
-    reinterpret_cast<GlobalObject_0096d020*>(&DAT_011e0e80)->ProcessLists_ParallelActorAnimationMovementUpdates();
-    DAT_011f11a0.Unlock();
+    resetLock_011f11a0.Lock(0);
+    reinterpret_cast<ProcessLists_GlobalObject*>(&g_processLists_011e0e80_2)->ProcessLists_RunActorAnimationUpdates();
+    reinterpret_cast<ProcessLists_GlobalObject*>(&g_processLists_011e0e80_2)->ProcessLists_ParallelActorAnimationMovementUpdates();
+    resetLock_011f11a0.Unlock();
 
-    reinterpret_cast<FUN_00455640_shell*>(g_TES)->TES_RunAnimations();
+    reinterpret_cast<RunAnimations_Class*>(g_TES)->TES_RunAnimations();
 
-    DAT_011f11a0.Lock(0);
-    reinterpret_cast<FUN_009784c0_shell*>(&DAT_011e0e80)->ProcessLists_RunActorMagicUpdates();
-    DAT_011f11a0.Unlock();
+    resetLock_011f11a0.Lock(0);
+    reinterpret_cast<RunActorMagicUpdates_Class*>(&g_processLists_011e0e80_2)->ProcessLists_RunActorMagicUpdates();
+    resetLock_011f11a0.Unlock();
 
     CombatManager_UpdateCombatants(BGSSaveLoadGlobalDataWorldspacePtr);
 
-    DAT_011f11a0.Lock(0);
-    reinterpret_cast<GlobalObject_0096d020*>(&DAT_011e0e80)->MiddleHighProcess_CalculateLightValue(0.0f, 0);
+    resetLock_011f11a0.Lock(0);
+    reinterpret_cast<ProcessLists_GlobalObject*>(&g_processLists_011e0e80_2)->MiddleHighProcess_CalculateLightValue(0.0f, 0);
     ProcessPlayerCellActors();
-    reinterpret_cast<GlobalObject_0096d020*>(&DAT_011e0e80)->ProcessLists_RunDetectionForAllActors();
-    reinterpret_cast<GlobalObject_0096d020*>(&DAT_011e0e80)->ProcessLists_UpdateActorsMovement(0.0f, 0, 0);
-    reinterpret_cast<SkyObject*>(&DAT_011e0e80)->Update(0.0f, 0);
-    reinterpret_cast<ProcessListsView*>(&DAT_011e0e80)->RunActorUpdates();
-    reinterpret_cast<FUN_0096cb50_shell*>(&DAT_011e0e80)->ProcessLists_RunActorRagdollAnimationUpdates();
+    reinterpret_cast<ProcessLists_GlobalObject*>(&g_processLists_011e0e80_2)->ProcessLists_RunDetectionForAllActors();
+    reinterpret_cast<ProcessLists_GlobalObject*>(&g_processLists_011e0e80_2)->ProcessLists_UpdateActorsMovement(0.0f, 0, 0);
+    reinterpret_cast<SkyObject*>(&g_processLists_011e0e80_2)->Update(0.0f, 0);
+    reinterpret_cast<ProcessListsView*>(&g_processLists_011e0e80_2)->RunActorUpdates();
+    reinterpret_cast<RunActorRagdollAnimationUpdates_Class*>(&g_processLists_011e0e80_2)->ProcessLists_RunActorRagdollAnimationUpdates();
     BGSDestructibleObjectForm::UpdateDestructibleObjects();
-    DAT_011f11a0.Unlock();
+    resetLock_011f11a0.Unlock();
 
     reinterpret_cast<Zt5TES*>(g_TES)->TES_UpdateCellAnimations(Main_QFrameAnimTime());
 
-    reinterpret_cast<FUN_008c7d80_shell*>(AILinearTaskThreadManager_GetSingleton(1))->SetCurrent(6);
+    reinterpret_cast<BSRangeNode*>(AILinearTaskThreadManager_GetSingleton(1))->SetCurrent(6);
     AILinearTaskThreadManager_WaitMainRendering();
 
-    if (*reinterpret_cast<unsigned char*>(g_011d73e4.Bool()))
+    if (*reinterpret_cast<unsigned char*>(bUseObstacleAvoidance.Bool()))
         NavMeshObstacleManager::GetSingleton()->Update();
 
-    reinterpret_cast<FUN_0087a6d0_shell*>(TaskQueueInterface::GetInstance())->TaskQueueInterface_ThreadEndInput();
+    reinterpret_cast<ThreadEndInput_Class_0087a6d0*>(TaskQueueInterface::GetInstance())->TaskQueueInterface_ThreadEndInput();
     Script_ClearOptimizations();
     ScriptLocals_ClearOptimizations();
 
-    reinterpret_cast<FUN_008c7d80_shell*>(AILinearTaskThreadManager_GetSingleton(0))->SetCurrent(11);
-    reinterpret_cast<FUN_008c7d80_shell*>(AILinearTaskThreadManager_GetSingleton(1))->SetCurrent(7);
+    reinterpret_cast<BSRangeNode*>(AILinearTaskThreadManager_GetSingleton(0))->SetCurrent(11);
+    reinterpret_cast<BSRangeNode*>(AILinearTaskThreadManager_GetSingleton(1))->SetCurrent(7);
 }
-}  // namespace fnv_008c7bd0
+}  // namespace fnv_AIThreadCombined
 
 class Sky;
-namespace fnv_008c7f50 {
+namespace fnv_AIThread2TaskFunc {
 
 struct Zt5TES
 {
     void TES_UpdateCellAnimations(float);
 };
 
-struct FUN_0096c330_shell
+struct ProcessLists
 {
     void ProcessLists_RunDetectionForAllActors();
     void ProcessLists_UpdateActorsMovement(float, int, int);
 };
 
-struct FUN_0087a6b0_shell
+struct TaskQueueInterface_View
 {
     void TaskQueueInterface_ThreadBeginInput();
 };
 
-struct FUN_0087a6d0_shell
+struct ThreadEndInput_Class_0087a6d0
 {
     void TaskQueueInterface_ThreadEndInput();
 };
@@ -709,19 +711,19 @@ class TaskQueueInterface
     static TaskQueueInterface* __cdecl GetInstance();
 };
 
-struct FUN_008c79e0_shell
+struct AILinearTaskThreadManager_View
 {
     void AILinearTaskThreadManager_SignalThreadSema(int);
 };
 
-struct FUN_008c7a70_shell
+struct WaitOnThreadStage_Class
 {
     void WaitForEvent(int);
 };
 
 
 
-struct FUN_0096cb50_shell
+struct RunActorRagdollAnimationUpdates_Class
 {
     void ProcessLists_RunActorRagdollAnimationUpdates();
 };
@@ -731,83 +733,83 @@ float __cdecl Main_QFrameAnimTime(void);
 void __cdecl Script_ClearOptimizations(void);
 void __cdecl ScriptLocals_ClearOptimizations(void);
 extern int g_TES;
-extern int DAT_011e0e80;
+extern int g_processLists_011e0e80_2;
 
 // @fnv 0x008c7f50
-// src: COMMUNITY 0x008c7f50
+// src: XBOX_RETAIL_PDB 0x008c7f50
 // pdb: AILinearTaskThreadManager::AIThread2TaskFunc | AILinearTaskThreadManager.obj | retail, upstream name already matches, high
 void AILinearTaskThreadManager_AIThread2TaskFunc()
 {
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(0);
-    reinterpret_cast<FUN_008c7a70_shell*>(AILinearTaskThreadManager_GetSingleton(0))->WaitForEvent(1);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(0);
+    reinterpret_cast<WaitOnThreadStage_Class*>(AILinearTaskThreadManager_GetSingleton(0))->WaitForEvent(1);
 
-    reinterpret_cast<FUN_0087a6b0_shell*>(TaskQueueInterface::GetInstance())->TaskQueueInterface_ThreadBeginInput();
-    reinterpret_cast<FUN_0096c330_shell*>(&DAT_011e0e80)->ProcessLists_RunDetectionForAllActors();
+    reinterpret_cast<TaskQueueInterface_View*>(TaskQueueInterface::GetInstance())->TaskQueueInterface_ThreadBeginInput();
+    reinterpret_cast<ProcessLists*>(&g_processLists_011e0e80_2)->ProcessLists_RunDetectionForAllActors();
 
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(1);
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(2);
-    reinterpret_cast<FUN_008c7a70_shell*>(AILinearTaskThreadManager_GetSingleton(0))->WaitForEvent(2);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(1);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(2);
+    reinterpret_cast<WaitOnThreadStage_Class*>(AILinearTaskThreadManager_GetSingleton(0))->WaitForEvent(2);
 
-    reinterpret_cast<FUN_0096c330_shell*>(&DAT_011e0e80)->ProcessLists_UpdateActorsMovement(0.0f, 0, 0);
+    reinterpret_cast<ProcessLists*>(&g_processLists_011e0e80_2)->ProcessLists_UpdateActorsMovement(0.0f, 0, 0);
 
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(3);
-    reinterpret_cast<SkyObject*>(&DAT_011e0e80)->Update(0.0f, 0);
-    reinterpret_cast<FUN_0096cb50_shell*>(&DAT_011e0e80)->ProcessLists_RunActorRagdollAnimationUpdates();
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(3);
+    reinterpret_cast<SkyObject*>(&g_processLists_011e0e80_2)->Update(0.0f, 0);
+    reinterpret_cast<RunActorRagdollAnimationUpdates_Class*>(&g_processLists_011e0e80_2)->ProcessLists_RunActorRagdollAnimationUpdates();
 
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(4);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(4);
     BGSDestructibleObjectForm::UpdateDestructibleObjects();
 
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(5);
-    reinterpret_cast<FUN_008c7a70_shell*>(AILinearTaskThreadManager_GetSingleton(0))->WaitForEvent(4);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(5);
+    reinterpret_cast<WaitOnThreadStage_Class*>(AILinearTaskThreadManager_GetSingleton(0))->WaitForEvent(4);
 
     reinterpret_cast<Zt5TES*>(g_TES)->TES_UpdateCellAnimations(Main_QFrameAnimTime());
 
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(6);
-    reinterpret_cast<FUN_0087a6d0_shell*>(TaskQueueInterface::GetInstance())->TaskQueueInterface_ThreadEndInput();
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(6);
+    reinterpret_cast<ThreadEndInput_Class_0087a6d0*>(TaskQueueInterface::GetInstance())->TaskQueueInterface_ThreadEndInput();
 
-    reinterpret_cast<FUN_008c7a70_shell*>(AILinearTaskThreadManager_GetSingleton(0))->WaitForEvent(8);
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(7);
+    reinterpret_cast<WaitOnThreadStage_Class*>(AILinearTaskThreadManager_GetSingleton(0))->WaitForEvent(8);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton(1))->AILinearTaskThreadManager_SignalThreadSema(7);
 
     Script_ClearOptimizations();
     ScriptLocals_ClearOptimizations();
 
-    reinterpret_cast<FUN_008c7a70_shell*>(AILinearTaskThreadManager_GetSingleton(0))->WaitForEvent(9);
-    reinterpret_cast<FUN_008c7a70_shell*>(AILinearTaskThreadManager_GetSingleton(0))->WaitForEvent(11);
+    reinterpret_cast<WaitOnThreadStage_Class*>(AILinearTaskThreadManager_GetSingleton(0))->WaitForEvent(9);
+    reinterpret_cast<WaitOnThreadStage_Class*>(AILinearTaskThreadManager_GetSingleton(0))->WaitForEvent(11);
 }
-}  // namespace fnv_008c7f50
+}  // namespace fnv_AIThread2TaskFunc
 
-namespace fnv_008c7da0 {
-struct FUN_00455640_shell
+namespace fnv_AIThread1TaskFunc {
+struct RunAnimations_Class
 {
     void TES_RunAnimations();
 };
 
-struct FUN_0087a6b0_shell
+struct TaskQueueInterface_View
 {
     void TaskQueueInterface_ThreadBeginInput();
 };
 
-struct FUN_0087a6d0_shell
+struct ThreadEndInput_Class_0087a6d0
 {
     void TaskQueueInterface_ThreadEndInput();
 };
 
-struct FUN_008c79e0_shell
+struct AILinearTaskThreadManager_View
 {
     void AILinearTaskThreadManager_SignalThreadSema(int, int);
 };
 
-struct FUN_008c7a70_shell
+struct WaitOnThreadStage_Class
 {
     void WaitForEvent(int, int);
 };
 
-struct FUN_009784c0_shell
+struct RunActorMagicUpdates_Class
 {
     void ProcessLists_RunActorMagicUpdates();
 };
 
-struct FUN_00991500_shell
+struct CombatManager
 {
     void CombatManager_Update(bool);
 };
@@ -831,10 +833,10 @@ struct ProcessListsView
 
 
 extern BSAudio* g_osGlobals;
-extern FUN_00455640_shell* g_TES;
+extern RunAnimations_Class* g_TES;
 extern void* BGSSaveLoadGlobalDataWorldspacePtr;
-extern int DAT_011e0e80;
-extern SettingT_GameSettingCollection_ g_011d73e4;
+extern int g_processLists_011e0e80_2;
+extern SettingT_GameSettingCollection_ bUseObstacleAvoidance;
 
 void* __cdecl AILinearTaskThreadManager_GetSingleton();
 void __fastcall TESMain_OnIdle_DoInterfaceIdle(void*);
@@ -845,41 +847,41 @@ bool __cdecl TESMain_GetIsInPauseFade();
 void __cdecl AILinearTaskThreadManager_WaitMainRendering();
 
 // @fnv 0x008c7da0
-// src: COMMUNITY 0x008c7da0
+// src: XBOX_RETAIL_PDB 0x008c7da0
 // pdb: AILinearTaskThreadManager::AIThread1TaskFunc | AILinearTaskThreadManager.obj | retail, upstream name already matches, high
 void __cdecl AILinearTaskThreadManager_AIThread1TaskFunc()
 {
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 0);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 0);
     TESMain_OnIdle_DoInterfaceIdle(g_osGlobals);
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 1);
-    reinterpret_cast<FUN_0087a6b0_shell*>(TaskQueueInterface::GetInstance())->TaskQueueInterface_ThreadBeginInput();
-    reinterpret_cast<FUN_00991500_shell*>(BGSSaveLoadGlobalDataWorldspacePtr)->CombatManager_Update(TESMain_GetIsInPauseFade());
-    reinterpret_cast<ProcessListsView*>(&DAT_011e0e80)->ProcessLists_RunActorAnimationUpdates();
-    reinterpret_cast<ProcessListsView*>(&DAT_011e0e80)->ProcessLists_ParallelActorAnimationMovementUpdates();
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 2);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 1);
+    reinterpret_cast<TaskQueueInterface_View*>(TaskQueueInterface::GetInstance())->TaskQueueInterface_ThreadBeginInput();
+    reinterpret_cast<CombatManager*>(BGSSaveLoadGlobalDataWorldspacePtr)->CombatManager_Update(TESMain_GetIsInPauseFade());
+    reinterpret_cast<ProcessListsView*>(&g_processLists_011e0e80_2)->ProcessLists_RunActorAnimationUpdates();
+    reinterpret_cast<ProcessListsView*>(&g_processLists_011e0e80_2)->ProcessLists_ParallelActorAnimationMovementUpdates();
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 2);
     g_TES->TES_RunAnimations();
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 3);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 3);
     CombatManager_UpdateCombatants(BGSSaveLoadGlobalDataWorldspacePtr);
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 4);
-    reinterpret_cast<FUN_009784c0_shell*>(&DAT_011e0e80)->ProcessLists_RunActorMagicUpdates();
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 5);
-    reinterpret_cast<ProcessListsView*>(&DAT_011e0e80)->MiddleHighProcess_CalculateLightValue(0.0f, 0);
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 6);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 4);
+    reinterpret_cast<RunActorMagicUpdates_Class*>(&g_processLists_011e0e80_2)->ProcessLists_RunActorMagicUpdates();
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 5);
+    reinterpret_cast<ProcessListsView*>(&g_processLists_011e0e80_2)->MiddleHighProcess_CalculateLightValue(0.0f, 0);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 6);
     ProcessListsView::ProcessPlayerCellActors();
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 10);
-    reinterpret_cast<FUN_008c7a70_shell*>(AILinearTaskThreadManager_GetSingleton())->WaitForEvent(1, 1);
-    reinterpret_cast<FUN_008c7a70_shell*>(AILinearTaskThreadManager_GetSingleton())->WaitForEvent(1, 3);
-    reinterpret_cast<ProcessListsView*>(&DAT_011e0e80)->RunActorUpdates();
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 7);
-    reinterpret_cast<FUN_0087a6d0_shell*>(TaskQueueInterface::GetInstance())->TaskQueueInterface_ThreadEndInput();
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 8);
-    reinterpret_cast<FUN_008c7a70_shell*>(AILinearTaskThreadManager_GetSingleton())->WaitForEvent(1, 7);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 10);
+    reinterpret_cast<WaitOnThreadStage_Class*>(AILinearTaskThreadManager_GetSingleton())->WaitForEvent(1, 1);
+    reinterpret_cast<WaitOnThreadStage_Class*>(AILinearTaskThreadManager_GetSingleton())->WaitForEvent(1, 3);
+    reinterpret_cast<ProcessListsView*>(&g_processLists_011e0e80_2)->RunActorUpdates();
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 7);
+    reinterpret_cast<ThreadEndInput_Class_0087a6d0*>(TaskQueueInterface::GetInstance())->TaskQueueInterface_ThreadEndInput();
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 8);
+    reinterpret_cast<WaitOnThreadStage_Class*>(AILinearTaskThreadManager_GetSingleton())->WaitForEvent(1, 7);
     AILinearTaskThreadManager_WaitMainRendering();
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 9);
-    if (*reinterpret_cast<unsigned char*>(g_011d73e4.Bool()))
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 9);
+    if (*reinterpret_cast<unsigned char*>(bUseObstacleAvoidance.Bool()))
         NavMeshObstacleManager::GetSingleton()->Update();
     Script_ClearOptimizations();
     ScriptLocals_ClearOptimizations();
-    reinterpret_cast<FUN_008c79e0_shell*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 11);
+    reinterpret_cast<AILinearTaskThreadManager_View*>(AILinearTaskThreadManager_GetSingleton())->AILinearTaskThreadManager_SignalThreadSema(0, 11);
 }
-}  // namespace fnv_008c7da0
+}  // namespace fnv_AIThread1TaskFunc

@@ -9,7 +9,7 @@
 #include "../../include/layout_support.h"
 // Retain this unit's original SSE intrinsic representation and declarations.
 #define _INCLUDED_MM2
-// Exe 0x00e61e70 FUN_00e61e70: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e61e70 ComputeTriangleInverseLengths: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -43,11 +43,11 @@ extern "C" LocalM128 _mm_load_ps1(const float*);
 
 
 extern "C" double __cdecl sqrt(double);
-extern const LocalM128 DAT_01267e30;  // zero
-extern const LocalM128 DAT_010c44d0;  // sign mask xyzw
-extern const signed char DAT_010ececc[];
-extern const signed char DAT_010eced4[];
-extern const signed char DAT_010eced6[];
+extern const LocalM128 g_vZero_01267e30;  // zero
+extern const LocalM128 negateMask_010c44d0;  // sign mask xyzw
+extern const signed char g_acTriangleRegionIndexTable[];
+extern const signed char g_aiTriangleEdgeEndVertex[];
+extern const signed char g_aiTriangleEdgeStartVertex[];
 __forceinline hkSimdReal::hkSimdReal(const LocalM128& scalar)
 {
     m_vValue = scalar;
@@ -170,8 +170,8 @@ struct Comparison
     }
 };
 // @fnv 0x00e62100
-// src: GUESS 0x00e62100 (confidence: low)
-int __cdecl hkVector4_ProcessAndReturnValue_00e62100(const hkVector4* point, const hkVector4* tri, const float* plane, DistOut* out, Feature* feat)
+// src: GUESS 0x00e62100 (confidence: medium)
+int __cdecl GetPointTriangleDistance(const hkVector4* point, const hkVector4* tri, const float* plane, DistOut* out, Feature* feat)
 {
     if (feat)
         feat->m_type = 0;
@@ -191,7 +191,7 @@ int __cdecl hkVector4_ProcessAndReturnValue_00e62100(const hkVector4* point, con
     bary.m_vComponents.m128_f32[1] = 1.0f + eps - u - v;
     bary.m_vComponents.m128_f32[2] = v + eps;
     bary.m_vComponents.m128_f32[3] = eps;
-    Comparison mask = {_mm_cmplt_ps(DAT_01267e30, bary.m_vComponents)};
+    Comparison mask = {_mm_cmplt_ps(g_vZero_01267e30, bary.m_vComponents)};
     if (mask == 7)
     {
         LocalM128 negative = _mm_mul_ps(_mm_shuffle_ps(edge.m_vComponents, edge.m_vComponents, 0xc9),
@@ -206,7 +206,7 @@ int __cdecl hkVector4_ProcessAndReturnValue_00e62100(const hkVector4* point, con
         out->m_vHitNormal.m_vComponents = n;
         if (d > 0.0f)
         {
-            out->m_vHitNormal.m_vComponents = _mm_xor_ps(n, DAT_010c44d0);
+            out->m_vHitNormal.m_vComponents = _mm_xor_ps(n, negateMask_010c44d0);
         }
         else
         {
@@ -221,27 +221,27 @@ int __cdecl hkVector4_ProcessAndReturnValue_00e62100(const hkVector4* point, con
         }
         return 0;
     }
-    int idx = DAT_010ececc[mask];
+    int idx = g_acTriangleRegionIndexTable[mask];
     if (idx < 0)
     {
         idx += 8;
-        int r = hkLineSegmentUtil_closestPointLineSeg(point, &tri[DAT_010eced6[idx]], &tri[DAT_010eced4[idx]], &bary);
+        int r = hkLineSegmentUtil_closestPointLineSeg(point, &tri[g_aiTriangleEdgeStartVertex[idx]], &tri[g_aiTriangleEdgeEndVertex[idx]], &bary);
         if (feat)
         {
             if (r == 4)
             {
-                feat->m_idx[0] = DAT_010eced4[idx];
+                feat->m_idx[0] = g_aiTriangleEdgeEndVertex[idx];
                 feat->m_type = 1;
             }
             else if (r == 8)
             {
-                feat->m_idx[0] = DAT_010eced6[idx];
+                feat->m_idx[0] = g_aiTriangleEdgeStartVertex[idx];
                 feat->m_type = 1;
             }
             else
             {
-                feat->m_idx[0] = DAT_010eced4[idx];
-                feat->m_idx[1] = DAT_010eced6[idx];
+                feat->m_idx[0] = g_aiTriangleEdgeEndVertex[idx];
+                feat->m_idx[1] = g_aiTriangleEdgeStartVertex[idx];
                 feat->m_type = 2;
             }
         }
@@ -250,8 +250,8 @@ int __cdecl hkVector4_ProcessAndReturnValue_00e62100(const hkVector4* point, con
         return 1;
     }
     hkVector4 c1;
-    int r0 = hkLineSegmentUtil_closestPointLineSeg(point, &tri[idx], &tri[DAT_010eced6[idx]], &bary);
-    int r1 = hkLineSegmentUtil_closestPointLineSeg(point, &tri[DAT_010eced4[idx]], &tri[idx], &c1);
+    int r0 = hkLineSegmentUtil_closestPointLineSeg(point, &tri[idx], &tri[g_aiTriangleEdgeStartVertex[idx]], &bary);
+    int r1 = hkLineSegmentUtil_closestPointLineSeg(point, &tri[g_aiTriangleEdgeEndVertex[idx]], &tri[idx], &c1);
     hkVector4 d0v, d1v;
     d0v.m_vComponents = _mm_sub_ps(point->m_vComponents, bary.m_vComponents);
     d1v.m_vComponents = _mm_sub_ps(point->m_vComponents, c1.m_vComponents);
@@ -270,13 +270,13 @@ int __cdecl hkVector4_ProcessAndReturnValue_00e62100(const hkVector4* point, con
             else if (r0 == 8)
             {
                 feat->m_type = 1;
-                feat->m_idx[0] = DAT_010eced6[idx];
+                feat->m_idx[0] = g_aiTriangleEdgeStartVertex[idx];
             }
             else
             {
                 feat->m_type = 2;
                 feat->m_idx[0] = (short)idx;
-                feat->m_idx[1] = DAT_010eced6[idx];
+                feat->m_idx[1] = g_aiTriangleEdgeStartVertex[idx];
             }
         }
         out->m_fClosestPointDistanceSquared = l0 * inv;
@@ -296,13 +296,13 @@ int __cdecl hkVector4_ProcessAndReturnValue_00e62100(const hkVector4* point, con
             else if (r1 == 8)
             {
                 feat->m_type = 1;
-                feat->m_idx[0] = DAT_010eced4[idx];
+                feat->m_idx[0] = g_aiTriangleEdgeEndVertex[idx];
             }
             else
             {
                 feat->m_type = 2;
                 feat->m_idx[0] = (short)idx;
-                feat->m_idx[1] = DAT_010eced4[idx];
+                feat->m_idx[1] = g_aiTriangleEdgeEndVertex[idx];
             }
         }
         out->m_fClosestPointDistanceSquared = l1 * inv;
@@ -311,7 +311,7 @@ int __cdecl hkVector4_ProcessAndReturnValue_00e62100(const hkVector4* point, con
     }
 }
 
-namespace fnv_00e61fb0 {
+namespace fnv_BuildTriangleGradientMatrix {
 extern "C" void _ReadWriteBarrier(void);
 
 
@@ -328,7 +328,7 @@ template <typename T> inline void swapE6F(T& x, T& y)
 
 // @fnv 0x00e61fb0
 // src: GUESS 0x00e61fb0 (confidence: low)
-void __cdecl hkVector4_ComputeValues_00e61fb0(const hkVector4* pkTriangle, const float* afInputValues, hkMatrix4& kMatrixOut,
+void __cdecl BuildTriangleGradientMatrix(const hkVector4* pkTriangle, const float* afInputValues, hkMatrix4& kMatrixOut,
                           hkVector4& kNormalOut)
 {
     hkVector4 e12;
@@ -373,9 +373,9 @@ void __cdecl hkVector4_ComputeValues_00e61fb0(const hkVector4* pkTriangle, const
     kMatrixOut.m_col3.setZero4();
     kMatrixOut.m_col3(0) = -afInputValues[0] * afInputValues[4];
 }
-}  // namespace fnv_00e61fb0
+}  // namespace fnv_BuildTriangleGradientMatrix
 
-struct S00e62c10_List
+struct PushSimplexVertex_List
 {
     int unk00;
     int unk04;
@@ -406,12 +406,12 @@ struct S00e62c10_List
     LocalM128* unk68;
     int unk6c;
 
-    void UpdateState_00e62c10(const LocalM128* param);
+    void PushSimplexVertex(const LocalM128* param);
 };
 
 // @fnv 0x00e62c10
-// src: GUESS 0x00e62c10 (confidence: low)
-void S00e62c10_List::UpdateState_00e62c10(const LocalM128* param)
+// src: GUESS 0x00e62c10 (confidence: medium)
+void PushSimplexVertex_List::PushSimplexVertex(const LocalM128* param)
 {
     int index = unk6c;
     unk68[index] = param[0];
@@ -420,7 +420,7 @@ void S00e62c10_List::UpdateState_00e62c10(const LocalM128* param)
     unk6c = index + 1;
 }
 
-namespace fnv_00e63ba0 {
+namespace fnv_InitializeTetrahedron {
 
 
 
@@ -447,13 +447,13 @@ struct TetraHull
     int unk1C;
     TetraVertex m_kVertices[4];
 
-    void ProcessEntries_00e679d0();
-    void ProcessEntries_00e63ba0(const hkVector4* a, const hkVector4* b, const hkVector4* c);
+    void BuildTetrahedronFaces();
+    void InitializeTetrahedron(const hkVector4* a, const hkVector4* b, const hkVector4* c);
 };
 
 // @fnv 0x00e63ba0
-// src: GUESS 0x00e63ba0 (confidence: low)
-void TetraHull::ProcessEntries_00e63ba0(const hkVector4* a, const hkVector4* b, const hkVector4* c)
+// src: GUESS 0x00e63ba0 (confidence: high)
+void TetraHull::InitializeTetrahedron(const hkVector4* a, const hkVector4* b, const hkVector4* c)
 {
     m_iStridedVertexCount = 4;
     TetraVertex* v = m_kVertices;
@@ -464,10 +464,10 @@ void TetraHull::ProcessEntries_00e63ba0(const hkVector4* a, const hkVector4* b, 
         v->m_vContactPosition = c[i];
         v->m_flags = 0;
     }
-    ProcessEntries_00e679d0();
+    BuildTetrahedronFaces();
     m_iResultCode = 0;
 }
-}  // namespace fnv_00e63ba0
+}  // namespace fnv_InitializeTetrahedron
 
 struct MoppQueryState
 {
@@ -493,15 +493,15 @@ struct MoppErrorSink
     virtual void unknown2();
     virtual int Report(int severity, unsigned int id, const char* message, const char* file, int line);
 };
-extern MoppErrorSink* DAT_01268360;
+extern MoppErrorSink* s_instance_01268360;
 struct MoppFormatter
 {
     void* vtable;
     unsigned short memorySize, referenceCount;
     void* writer;
-    void FUN_00cb1600(char* buf, int bufSize);
-    void ProcessAndReturnValue_00cc01c0(const char* text);
-    void FUN_00cc00e0();
+    void hkErrStream_View(char* buf, int bufSize);
+    void Append(const char* text);
+    void hkOstream_View();
 };
 struct MoppFindAllVM
 {
@@ -529,7 +529,7 @@ static unsigned int readBig32(const unsigned char* p)
     return (readBig24(p) << 8) + p[3];
 }
 // @fnv 0x00e66290
-// src: HAVOK_LIB 0x00e66290
+// src: XBOX_RETAIL_PDB 0x00e66290
 // pdb: hkpMoppFindAllVirtualMachine::queryOnTreeRight | hkpMoppFindAllVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: query, PC
 // pdb locals: scaledQuery, assertBuf, ostr
@@ -663,13 +663,13 @@ void MoppFindAllVM::hkpMoppFindAllVirtualMachine_queryOnTreeRight(const MoppQuer
             MoppFormatter formatter;
             unsigned __int64 buffer[64];
             char* text = reinterpret_cast<char*>(buffer);
-            formatter.FUN_00cb1600(text, 512);
-            formatter.ProcessAndReturnValue_00cc01c0(
+            formatter.hkErrStream_View(text, 512);
+            formatter.Append(
                 "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
-            if (DAT_01268360->Report(3, 0x1298fedd, text, ".\\Collide\\Mopp\\Machine\\hkpMoppFindAllVirtualMachine.cpp",
+            if (s_instance_01268360->Report(3, 0x1298fedd, text, ".\\Collide\\Mopp\\Machine\\hkpMoppFindAllVirtualMachine.cpp",
                                      211))
                 __debugbreak();
-            formatter.FUN_00cc00e0();
+            formatter.hkOstream_View();
             break;
         }
         case 0x50:
@@ -739,12 +739,12 @@ void MoppFindAllVM::hkpMoppFindAllVirtualMachine_queryOnTreeRight(const MoppQuer
     }
 }
 
-namespace fnv_00e67740 {
+namespace fnv_ProcessAndTransformResult {
 
 
-extern const float DAT_01011d78 = 0.0f;
-extern const float DAT_01017718;
-extern const float DAT_01016248;
+extern const float g_fZeroE36120_01011d78 = 0.0f;
+extern const float kFloat_3_01017718;
+extern const float kFloat_0p5_01016248;
 static __forceinline void SetHullCross(hkVector4& result, const hkVector4& a, const hkVector4& b)
     {
         LocalM128 a0 = _mm_shuffle_ps(a.quad, a.quad, 0xc9);
@@ -802,7 +802,7 @@ struct Hull
         for (int i = 0; i < num; ++i)
             result[i] = getEdge(edgeCount++);
     }
-    int ProcessAndTransformResult_00e67740(int count, HullLink* links, const HullVertex* endpoint);
+    int ProcessAndTransformResult(int count, HullLink* links, const HullVertex* endpoint);
     __forceinline HullResult buildFan(int count, HullLink* links, const HullVertex* endpoint);
 };
 __forceinline HullResult Hull::buildFan(int count, HullLink* links, const HullVertex* endpoint)
@@ -886,13 +886,13 @@ __forceinline HullResult Hull::buildFan(int count, HullLink* links, const HullVe
 // pdb: hkWingedEdge::patchInBoundaryToPointOfViewExpansion | hkWingedEdge.obj | retail, object-file run extension, low
 // pdb params: chainLength, edgeChain, pointOfView
 // pdb locals: newTriangles
-int Hull::ProcessAndTransformResult_00e67740(int count, HullLink* links, const HullVertex* endpoint)
+int Hull::ProcessAndTransformResult(int count, HullLink* links, const HullVertex* endpoint)
 {
     return buildFan(count, links, endpoint).value;
 }
-}  // namespace fnv_00e67740
+}  // namespace fnv_ProcessAndTransformResult
 
-namespace fnv_00e679d0 {
+namespace fnv_BuildTetrahedronFaces {
 
 
 
@@ -944,7 +944,7 @@ struct TetraEdgeInit
     int m_edgeOffset;
 };
 
-extern TetraEdgeInit DAT_010ed0f0[12];
+extern TetraEdgeInit g_aTetrahedronEdgeInitTable[12];
 
 struct TetraHull
 {
@@ -963,7 +963,7 @@ struct TetraHull
     int unkF6C;
     TetraFace m_faces[4];
 
-    void ProcessEntries_00e679d0();
+    void BuildTetrahedronFaces();
 };
 
 // src: GUESS 0x00e67570 (confidence: high)
@@ -983,11 +983,11 @@ void TetraFace::ComputePlaneNormalAndDistance()
 }
 
 // @fnv 0x00e679d0
-// src: GUESS 0x00e679d0 (confidence: low)
-void TetraHull::ProcessEntries_00e679d0()
+// src: GUESS 0x00e679d0 (confidence: high)
+void TetraHull::BuildTetrahedronFaces()
 {
     m_numFaces = 4;
-    const TetraEdgeInit* init = DAT_010ed0f0;
+    const TetraEdgeInit* init = g_aTetrahedronEdgeInitTable;
     TetraFace* end = &m_faces[4];
     TetraFace* first = m_faces;
     for (TetraFace* f = m_faces; f != end; f++)
@@ -1031,16 +1031,16 @@ void TetraHull::ProcessEntries_00e679d0()
         f++;
     }
 }
-}  // namespace fnv_00e679d0
+}  // namespace fnv_BuildTetrahedronFaces
 
 extern "C" LocalM128 _mm_rsqrt_ps(LocalM128);
 
-extern LocalM128 DAT_010c71c0;
-extern LocalM128 DAT_010c71d0;
+extern LocalM128 kQuadThree;
+extern LocalM128 kVectorHalf;
 
 // @fnv 0x00e61e70
-// src: GUESS 0x00e61e70 (confidence: low)
-void __cdecl hkVector4_ComputeValues_00e61e70(const float* p, float* out)
+// src: GUESS 0x00e61e70 (confidence: medium)
+void __cdecl ComputeTriangleInverseLengths(const float* p, float* out)
 {
     hkVector4 b;
     b.m_vComponents = _mm_sub_ps(_mm_load_ps(p + 8), _mm_load_ps(p + 4));
@@ -1057,7 +1057,7 @@ void __cdecl hkVector4_ComputeValues_00e61e70(const float* p, float* out)
     float nl = LengthSquared3(n);
     len.m128_f32[3] = nl;
     LocalM128 r = _mm_rsqrt_ps(len);
-    len = _mm_mul_ps(_mm_sub_ps(DAT_010c71c0, _mm_mul_ps(_mm_mul_ps(r, len), r)), _mm_mul_ps(DAT_010c71d0, r));
+    len = _mm_mul_ps(_mm_sub_ps(kQuadThree, _mm_mul_ps(_mm_mul_ps(r, len), r)), _mm_mul_ps(kVectorHalf, r));
     out[0] = len.m128_f32[0];
     out[1] = len.m128_f32[1];
     out[2] = len.m128_f32[2];

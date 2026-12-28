@@ -17,8 +17,8 @@ class MenuFormList
 public:
     int unk00;
     int unk04;
-    MenuForm** FUN_006815c0();
-    MenuFormList* FUN_00726070();
+    MenuForm** GetItem_Class_006815c0();
+    MenuFormList* BSstrcat_00726070();
 };
 
 class __declspec(novtable) MenuList
@@ -46,7 +46,7 @@ public:
     int unk28;
     int unk2C;
 
-    void FUN_007312e0();
+    void Reset_007312e0();
     MenuEntry* ListBox_ItemChange_AddItem(InventoryStackRecord*, const char*, int, int);
     void PopulateInventoryList(MenuReference*, void (*)(), int, int, int, int);
     void ListBox_ItemChange_Traverse(void (*)(), int, int);
@@ -94,7 +94,7 @@ public:
     };
 
     InventoryMenu();
-    Tile* FUN_00726070();
+    Tile* BSstrcat_00726070();
     void UpdateButtons();
     void ClearCurrentItem();
     void UpdateItemDisplay(int, Tile*);
@@ -103,7 +103,7 @@ public:
     void UpdateItemInList(MenuForm*, void*, MenuList*);
     void ContainerMenu_UpdateLists(MenuForm*);
     bool DoGamepad(int aiButton, int afValue);
-    bool IsWellFormedMenu_0077ff90();
+    bool IsWellFormedMenu();
     void Menu_SetRenderedMenu();
 
     static Tile* Create();

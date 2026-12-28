@@ -12,8 +12,8 @@ template <class NodeDataType, class LinkDataType> struct AStarNode
 };
 // Returns true when the int at offset 0xdc of the node's m_p is zero, otherwise false.
 // @fnv 0x00995800
-// src: XBOX_PDB 0x00995800
-bool CombatPlanner::IsGoalNode_00995800(const AStarNode<CombatPlanNode*, CombatPlanLink*>* apNode)
+// src: GUESS 0x00995800 (confidence: high)
+bool CombatPlanner::IsGoalNode(const AStarNode<CombatPlanNode*, CombatPlanLink*>* apNode)
 {
     if (*(const int*)((const char*)apNode->m_p + 0xdc) == 0)
         return true;
@@ -23,8 +23,8 @@ bool CombatPlanner::IsGoalNode_00995800(const AStarNode<CombatPlanNode*, CombatP
 void* operator new(unsigned int uiSize, void* pvWhere);
 void operator delete(void* pvMem, void* pvWhere);
 
-extern unsigned int DAT_010a2720;
-extern const float DAT_0108dbf0;  // FLT_MAX
+extern unsigned int g_navTag_010a2720;
+extern const float kFloat_3p40282e38_0108dbf0;  // FLT_MAX
 
 class CPTarget;
 
@@ -32,15 +32,15 @@ class CPCond
 {
   public:
     int Modelloader_GetReferencedThis();
-    CPTarget* FUN_00726070();
+    CPTarget* BSstrcat_00726070();
 };
 
 struct CPCondList
 {
     CPCond* m_pkItem;
     CPCondList* m_pkNext;
-    CPCond** FUN_006815c0();
-    CPCondList* FUN_0062d990();
+    CPCond** GetItem_Class_006815c0();
+    CPCondList* QNextEntry();
 };
 
 struct CPEntry
@@ -70,13 +70,13 @@ class CPNode
 class CPGoals
 {
   public:
-    void FUN_006ecd40(class FUN_00995760_Aim* pkAim);
+    void Initialize_006ecd40(class ConstructInvalidIndex_Aim* pkAim);
 };
 
 class CPOwner
 {
   public:
-    CPGoals* FUN_005e3fc0();
+    CPGoals* GetInterfaceAuxiliaryNode();
 };
 
 class CPAction
@@ -89,8 +89,8 @@ class CPAction
 
     bool HasFlags(bool bValue);
     bool CombatAction_HasTargetState(CPCond* pkCond);
-    CPCondList* FUN_007d6bb0();
-    CPCondList* FUN_00409140();
+    CPCondList* GetTargetList();
+    CPCondList* GetConditions();
     CPCondList* GetOffsetC();
 };
 
@@ -98,66 +98,67 @@ struct CPActionList
 {
     CPAction* m_pkItem;
     CPActionList* m_pkNext;
-    CPAction** FUN_006815c0();
-    CPActionList* FUN_00726070();
+    CPAction** GetItem_Class_006815c0();
+    CPActionList* BSstrcat_00726070();
 };
 
 CPActionList* CombatAction_GetActionsForTargetState(int iCond);
 bool IsValidCode(CPTarget* pkTarget);
 
-class FUN_00995760_Aim
+class ConstructInvalidIndex_Aim
 {
   public:
     int m_iValue;
-    FUN_00995760_Aim();
+    ConstructInvalidIndex_Aim();
 };
 
-class FUN_004b0680_Pair
+class Build_Pair
 {
   public:
     int m_iKey;
     int m_iNext;
-    FUN_004b0680_Pair(int iItem, int iNext);
+    Build_Pair(int iItem, int iNext);
 };
 
-class FUN_00994e60_State
+class CombatWorldStateArray_State
 {
   public:
     int unk00[57];
-    FUN_00994e60_State(CombatPlanner::WorldState* pkState);
+    CombatWorldStateArray_State(CombatPlanner::WorldState* pkState);
     int CombatWorldStateArray_GetStateValue(CPTarget* pkFrom, CPTarget* pkTo);
     void CombatWorldStateArray_ApplyWorldState(int aeWorldState, int aiDesiredValue);
     bool CombatWorldStateArray_IsTrue(int aeWorldState, int aiDesiredValue);
-    void AppendPair(FUN_004b0680_Pair* pkPair, void* pvValue);
+    void AppendPair(Build_Pair* pkPair, void* pvValue);
 };
 
-class FUN_00995780_Plan
+class CombatPlanLink_Plan
 {
   public:
     int unk00;
     int unk04;
     int unk08;
     int m_iAim;
-    FUN_00995780_Plan(CPAction* apAction, CPTarget* aiDesiredValue, void* apParentNode);
+    CombatPlanLink_Plan(CPAction* apAction, CPTarget* aiDesiredValue, void* apParentNode);
 };
 
 struct CPOutItem
 {
     int unk00;
     float m_fCost;
-    FUN_00994e60_State* m_pkState;
-    FUN_00995780_Plan* m_pkPlan;
+    CombatWorldStateArray_State* m_pkState;
+    CombatPlanLink_Plan* m_pkPlan;
 };
 
 class CPOutArray
 {
   public:
     void BSSimpleArray_TESObjectREFR_1024_SetReservedSize(unsigned int uiSize);
-    void FUN_007cb2e0(CPOutItem*& rpkItem);
-    void FUN_008454f0(bool bFree);
+    void AddUninitialized(CPOutItem*& rpkItem);
+    void Clear_Class_008454f0(bool bFree);
 };
 
 // @fnv 0x009950c0
+// src: XBOX_RETAIL_PDB 0x009950c0
 // pdb: CombatPlanner::GetNodeConnections | CombatPlanner.obj | retail, vtable slot, high
 // pdb params: apNode, apRetNodes
 // pdb locals: bfirstLink, fparentCost, i, pactionList, punsatisfiedState, bactionFound, paction, linkData, bactionMatches, iunsatisfiedStateValue, fcost, pnewNode, peffectsList, ikey, ppossibleEffectsList, pnode, ppreconditionsList, ivalue, pstate, j, plink
@@ -173,87 +174,87 @@ bool CombatPlanner::ExpandNode(CPNode* apNode, CPOutArray* apRetNodes)
         CPCond* pkCond = apNode->m_pUserData->m_aEntries[i].m_pkCond;
         CPActionList* pkNodeIter = CombatAction_GetActionsForTargetState(pkCond->Modelloader_GetReferencedThis());
         bool bFound = false;
-        while (pkNodeIter && *pkNodeIter->FUN_006815c0())
+        while (pkNodeIter && *pkNodeIter->GetItem_Class_006815c0())
         {
-            CPAction* pkAction = *pkNodeIter->FUN_006815c0();
+            CPAction* pkAction = *pkNodeIter->GetItem_Class_006815c0();
             if (!pkAction->HasFlags(true) || bFirst)
             {
                 bool bValid = pkAction->CombatAction_HasTargetState(pkCond);
-                CPTarget* pkTarget = pkCond->FUN_00726070();
+                CPTarget* pkTarget = pkCond->BSstrcat_00726070();
                 if (IsValidCode(pkTarget))
                     pkTarget = apNode->m_pUserData->GetCombatGoal(pkTarget);
-                FUN_00995760_Aim kAim;
-                ((CPOwner*)field_2058)->FUN_005e3fc0()->FUN_006ecd40(&kAim);
+                ConstructInvalidIndex_Aim kAim;
+                ((CPOwner*)field_2058)->GetInterfaceAuxiliaryNode()->Initialize_006ecd40(&kAim);
                 if (bValid)
                 {
                     if (pkAction->IsValid(((CPOwner*)field_2058), &field_205c, pkTarget))
                     {
                         float fActionCost = pkAction->GetCost(((CPOwner*)field_2058), pkTarget);
-                        if (fActionCost < DAT_0108dbf0)
+                        if (fActionCost < kFloat_3p40282e38_0108dbf0)
                         {
-                            FUN_00994e60_State* pkState =
-                                new (field_20b8.ScrapHeap_Allocate(sizeof(FUN_00994e60_State), DAT_010a2720))
-                                    FUN_00994e60_State(&field_205c);
+                            CombatWorldStateArray_State* pkState =
+                                new (field_20b8.ScrapHeap_Allocate(sizeof(CombatWorldStateArray_State), g_navTag_010a2720))
+                                    CombatWorldStateArray_State(&field_205c);
 
-                            CPCondList* pkEffect = pkAction->FUN_007d6bb0();
-                            while (pkEffect && *pkEffect->FUN_006815c0())
+                            CPCondList* pkEffect = pkAction->GetTargetList();
+                            while (pkEffect && *pkEffect->GetItem_Class_006815c0())
                             {
-                                CPCond* pkEffectCond = *pkEffect->FUN_006815c0();
-                                int iCondValue = pkState->CombatWorldStateArray_GetStateValue(pkEffectCond->FUN_00726070(), pkTarget);
+                                CPCond* pkEffectCond = *pkEffect->GetItem_Class_006815c0();
+                                int iCondValue = pkState->CombatWorldStateArray_GetStateValue(pkEffectCond->BSstrcat_00726070(), pkTarget);
                                 pkState->CombatWorldStateArray_ApplyWorldState(pkEffectCond->Modelloader_GetReferencedThis(), iCondValue);
-                                pkEffect = pkEffect->FUN_0062d990();
+                                pkEffect = pkEffect->QNextEntry();
                             }
 
-                            CPCondList* pkSide = pkAction->FUN_00409140();
-                            while (pkSide && *pkSide->FUN_006815c0())
+                            CPCondList* pkSide = pkAction->GetConditions();
+                            while (pkSide && *pkSide->GetItem_Class_006815c0())
                             {
-                                CPCond* pkSideCond = *pkSide->FUN_006815c0();
-                                int iCondValue = pkState->CombatWorldStateArray_GetStateValue(pkSideCond->FUN_00726070(), pkTarget);
+                                CPCond* pkSideCond = *pkSide->GetItem_Class_006815c0();
+                                int iCondValue = pkState->CombatWorldStateArray_GetStateValue(pkSideCond->BSstrcat_00726070(), pkTarget);
                                 pkState->CombatWorldStateArray_ApplyWorldState(pkSideCond->Modelloader_GetReferencedThis(), iCondValue);
-                                pkSide = pkSide->FUN_0062d990();
+                                pkSide = pkSide->QNextEntry();
                             }
 
                             for (unsigned int j = 0; j < apNode->m_pUserData->m_uiNumEntries; j++)
                             {
                                 CPCond* pkGoalCond = apNode->m_pUserData->m_aEntries[j].m_pkCond;
-                                int iCondValue = pkState->CombatWorldStateArray_GetStateValue(pkGoalCond->FUN_00726070(), pkTarget);
+                                int iCondValue = pkState->CombatWorldStateArray_GetStateValue(pkGoalCond->BSstrcat_00726070(), pkTarget);
                                 if (!pkState->CombatWorldStateArray_IsTrue(pkGoalCond->Modelloader_GetReferencedThis(), iCondValue))
                                     pkState->AppendPair(
-                                        new (field_20b8.ScrapHeap_Allocate(sizeof(FUN_004b0680_Pair), DAT_010a2720))
-                                            FUN_004b0680_Pair(pkGoalCond->Modelloader_GetReferencedThis(), iCondValue),
+                                        new (field_20b8.ScrapHeap_Allocate(sizeof(Build_Pair), g_navTag_010a2720))
+                                            Build_Pair(pkGoalCond->Modelloader_GetReferencedThis(), iCondValue),
                                         apNode->m_pUserData->m_aEntries[j].m_pAssociatedData);
                             }
 
                             CPCondList* pkRequire = pkAction->GetOffsetC();
-                            while (pkRequire && *pkRequire->FUN_006815c0())
+                            while (pkRequire && *pkRequire->GetItem_Class_006815c0())
                             {
-                                CPCond* pkPreCond = *pkRequire->FUN_006815c0();
-                                int iCondValue = pkState->CombatWorldStateArray_GetStateValue(pkPreCond->FUN_00726070(), pkTarget);
+                                CPCond* pkPreCond = *pkRequire->GetItem_Class_006815c0();
+                                int iCondValue = pkState->CombatWorldStateArray_GetStateValue(pkPreCond->BSstrcat_00726070(), pkTarget);
                                 if (!pkState->CombatWorldStateArray_IsTrue(pkPreCond->Modelloader_GetReferencedThis(), iCondValue))
                                     pkState->AppendPair(
-                                        new (field_20b8.ScrapHeap_Allocate(sizeof(FUN_004b0680_Pair), DAT_010a2720))
-                                            FUN_004b0680_Pair(pkPreCond->Modelloader_GetReferencedThis(), iCondValue),
+                                        new (field_20b8.ScrapHeap_Allocate(sizeof(Build_Pair), g_navTag_010a2720))
+                                            Build_Pair(pkPreCond->Modelloader_GetReferencedThis(), iCondValue),
                                         pkState);
-                                pkRequire = pkRequire->FUN_0062d990();
+                                pkRequire = pkRequire->QNextEntry();
                             }
 
                             fActionCost += m_fPathingCostCur;
                             bFound = true;
                             int iState = CombatPlanner_GetNodeKey(&pkState);
                             CPOutItem* pkResult;
-                            switch (FUN_006b8fe0(iState, fActionCost, &pkResult))
+                            switch (CreateOrUpdateNode_006b8fe0(iState, fActionCost, &pkResult))
                             {
                             case 0:
                                 pkResult->m_pkState = pkState;
                                 pkResult->m_fCost = 0.0f;
                             case 1: {
-                                FUN_00995780_Plan* pkPlan =
-                                    new (field_20b8.ScrapHeap_Allocate(sizeof(FUN_00995780_Plan), DAT_010a2720))
-                                        FUN_00995780_Plan(pkAction, pkTarget,
+                                CombatPlanLink_Plan* pkPlan =
+                                    new (field_20b8.ScrapHeap_Allocate(sizeof(CombatPlanLink_Plan), g_navTag_010a2720))
+                                        CombatPlanLink_Plan(pkAction, pkTarget,
                                                           apNode->m_pUserData->m_aEntries[i].m_pAssociatedData);
                                 pkPlan->m_iAim = kAim.m_iValue;
                                 pkResult->m_pkPlan = pkPlan;
-                                apRetNodes->FUN_007cb2e0(pkResult);
+                                apRetNodes->AddUninitialized(pkResult);
                             }
                             break;
                             }
@@ -261,11 +262,11 @@ bool CombatPlanner::ExpandNode(CPNode* apNode, CPOutArray* apRetNodes)
                     }
                 }
             }
-            pkNodeIter = pkNodeIter->FUN_00726070();
+            pkNodeIter = pkNodeIter->BSstrcat_00726070();
         }
         if (!bFound)
         {
-            apRetNodes->FUN_008454f0(false);
+            apRetNodes->Clear_Class_008454f0(false);
             return false;
         }
     }

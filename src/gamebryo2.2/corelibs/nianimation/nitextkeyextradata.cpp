@@ -8,20 +8,20 @@
 #include "../../../../include/NiTextKeyExtraData.h"
 #include "../../../../include/BSFadeNode.h"
 
-extern void* g_011f3f28;
+extern void* g_kNiTextKeyExtraDataRTTI;
 
-// Returns the address of the global pointer g_011f3f28.
+// Returns the address of the global pointer g_kNiTextKeyExtraDataRTTI.
 // @fnv 0x00a46b60
 // src: COMMUNITY 0x00a46b60
 void* __cdecl NiTextKeyExtraData_GetRTTI()
 {
-    return &g_011f3f28;
+    return &g_kNiTextKeyExtraDataRTTI;
 }
 
-extern void* DAT_0109827c;
+extern void* NiPSysDerivedA46_vtable;
 
 // @fnv 0x00a46b70
-// src: EXE 0x00a46b70
+// src: XBOX_RETAIL_PDB 0x00a46b70
 // pdb: NiTextKeyExtraData::CreateObject | NiTextKeyExtraData.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiTextKeyExtraData_CreateObject()
@@ -29,8 +29,8 @@ void* __cdecl NiTextKeyExtraData_CreateObject()
     NiTextKeyExtraData* p = static_cast<NiTextKeyExtraData*>(BSFadeNode::operator new(sizeof(NiTextKeyExtraData)));
     if (p)
     {
-        p->FUN_00a7b2e0();
-        *reinterpret_cast<void**>(p) = &DAT_0109827c;
+        p->NiExtraData_Class();
+        *reinterpret_cast<void**>(p) = &NiPSysDerivedA46_vtable;
         p->m_uiNumKeys = 0;
         p->m_pKeys = 0;
         return p;
@@ -39,7 +39,7 @@ void* __cdecl NiTextKeyExtraData_CreateObject()
 }
 
 void __fastcall NiTextKeyExtraData_dtor(NiTextKeyExtraData* self, void*);
-extern "C" void __cdecl __Dummy_00b6fef0(void* p, unsigned int flags);
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* p, unsigned int flags);
 
 // @fnv 0x00a46ed0
 // pdb: NiTextKeyExtraData::`scalar deleting destructor' | NiTextKeyExtraData.obj | retail, object-file gap fill, high
@@ -47,7 +47,7 @@ void* __fastcall DeleteTextKeyExtraData(NiTextKeyExtraData* self, void*, unsigne
 {
     reinterpret_cast<void (__thiscall*)(NiTextKeyExtraData*)>(&NiTextKeyExtraData_dtor)(self);
     if (flags & 1)
-        __Dummy_00b6fef0(self, 0x14);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(self, 0x14);
     return self;
 }
 
@@ -81,6 +81,7 @@ bool __fastcall LoadFromStream(NiTextKeyExtraData* _this, void* _edx, NiStream* 
 
 // Checks that pkObject is non-null, base-equal, has the same key count, and that every key's time and value match; returns true if so.
 // @fnv 0x00a46bb0
+// src: XBOX_RETAIL_PDB 0x00a46bb0
 // pdb: NiTextKeyExtraData::IsEqual | NiTextKeyExtraData.obj | retail, object-file gap fill, high
 // pdb params: pObject
 // pdb locals: pExtra, uiI
@@ -112,7 +113,7 @@ extern MM g_memoryManager;
 // pdb: NiTextKeyExtraData::~NiTextKeyExtraData | NiTextKeyExtraData.obj | retail, object-file gap fill, high
 void __fastcall NiTextKeyExtraData_dtor(NiTextKeyExtraData* self, void*)
 {
-    *(void**)self = &DAT_0109827c;
+    *(void**)self = &NiPSysDerivedA46_vtable;
     void* keys = self->m_pKeys;
     if (keys)
     {
@@ -130,15 +131,15 @@ void __fastcall NiTextKeyExtraData_dtor(NiTextKeyExtraData* self, void*)
         }
         g_memoryManager.Deallocate((char*)keys - 4);
     }
-    self->NiExtraData::DestroyFields_00a7b300();
+    self->NiExtraData::NiExtraData_Destruct_00a7b300();
 }
 
-extern int DAT_0109b220;
+extern int ms_pcEmptyString_0109b220_2;
 
 // @fnv 0x00a46b50
 NiTextKeyExtraData* __fastcall InitializeTextKeyRefCount(NiTextKeyExtraData* self, void*)
 {
-    self->m_uiRefCount = DAT_0109b220;
+    self->m_uiRefCount = ms_pcEmptyString_0109b220_2;
     return self;
 }
 
@@ -151,21 +152,21 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int uiMaxSize);
-    void FUN_0096ae90(unsigned int uiIndex, char* const& element);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int uiMaxSize);
+    void SetAt_0096ae90(unsigned int uiIndex, char* const& element);
     unsigned int Add(char* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + m_usGrowBy);
+        SetAt_0096ae90(uiIndex, element);
         return uiIndex;
     }
     __forceinline unsigned int AddInline(char* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + m_usGrowBy);
         if (uiIndex >= m_usSize)
         {
             m_usSize = (unsigned short)(uiIndex + 1);
@@ -202,13 +203,14 @@ void __cdecl GetExtraDataViewerStrings();
 
 // Appends the base strings, the key count, and one formatted "Time : Text" entry per text key to pkStrings.
 // @fnv 0x00a46ef0
+// src: XBOX_RETAIL_PDB 0x00a46ef0
 // pdb: NiTextKeyExtraData::GetViewerStrings | NiTextKeyExtraData.obj | retail, unique string literal, high
 // pdb params: pStrings
 // pdb locals: uiLoop, pcTime, pcTextString, pcText, uiLen
 void __fastcall WriteTextKeyStrings(NiTextKeyExtraData* self, void*, StrArray* pkStrings)
 {
     reinterpret_cast<void (__thiscall*)(NiExtraData*, StrArray*)>(&GetExtraDataViewerStrings)(self, pkStrings);
-    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title((const char*)g_011f3f28));
+    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title((const char*)g_kNiTextKeyExtraDataRTTI));
     pkStrings->Add(NiGetViewerString_00a7d510("m_uiNumKeys", self->m_uiNumKeys));
 
     for (unsigned int i = 0; i < self->m_uiNumKeys; i++)
@@ -230,14 +232,15 @@ void __cdecl NiTextKeyExtraData_CopyMembers();
 
 __forceinline NiTextKeyExtraData* __fastcall InitializeTextKeyExtraData(NiTextKeyExtraData* self) throw()
 {
-    self->FUN_00a7b2e0();
-    *reinterpret_cast<void**>(self) = &DAT_0109827c;
+    self->NiExtraData_Class();
+    *reinterpret_cast<void**>(self) = &NiPSysDerivedA46_vtable;
     self->m_uiNumKeys = 0;
     self->m_pKeys = 0;
     return self;
 }
 
 // @fnv 0x00a46da0
+// src: XBOX_RETAIL_PDB 0x00a46da0
 // pdb: NiTextKeyExtraData::CreateClone | NiTextKeyExtraData.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -250,13 +253,13 @@ NiExtraData* __fastcall CloneTextKeyExtraData(NiTextKeyExtraData* self, void*, v
     return pkClone;
 }
 
-class S00a46cf0_BinaryStream
+class NiTextKeyExtraData_BinaryStream
 {
   public:
     void* m_ppVirtualMethodTable;
     unsigned int m_uiStreamFlags;
     unsigned int m_unk08;
-    unsigned int(__cdecl* m_pfnRead)(S00a46cf0_BinaryStream*, void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnRead)(NiTextKeyExtraData_BinaryStream*, void*, unsigned int, unsigned int*, unsigned int);
 
     unsigned int BinaryRead(void* p, unsigned int n, unsigned int* sizes, unsigned int count)
     {
@@ -266,7 +269,7 @@ class S00a46cf0_BinaryStream
     }
 };
 
-template <class T> inline void NiBinaryStreamLoad(S00a46cf0_BinaryStream* pkIstr, T* pValue, unsigned int uiNumEls)
+template <class T> inline void NiBinaryStreamLoad(NiTextKeyExtraData_BinaryStream* pkIstr, T* pValue, unsigned int uiNumEls)
 {
     unsigned int uiComponentSize = sizeof(T);
     pkIstr->BinaryRead(pValue, uiNumEls * sizeof(T), &uiComponentSize, 1);
@@ -279,13 +282,14 @@ inline NiBinaryStream* NiStream::GetBinaryStream()
 
 template <class T> inline void ReadBinaryValue(NiStream& kStream, T& value)
 {
-    NiBinaryStreamLoad(reinterpret_cast<S00a46cf0_BinaryStream*>(kStream.GetBinaryStream()), &value, 1);
+    NiBinaryStreamLoad(reinterpret_cast<NiTextKeyExtraData_BinaryStream*>(kStream.GetBinaryStream()), &value, 1);
 }
 
 void __cdecl LoadExtraDataBinary();
 
 // Loads the base extra data, the key count, and each text key from the stream.
 // @fnv 0x00a46cf0
+// src: XBOX_RETAIL_PDB 0x00a46cf0
 // pdb: NiTextKeyExtraData::SaveBinary | NiTextKeyExtraData.obj | retail, object-file gap fill, high
 // pdb params: stream
 // pdb locals: uiI

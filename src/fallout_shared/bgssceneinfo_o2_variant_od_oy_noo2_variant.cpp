@@ -9,7 +9,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "../../include/Script.h"
 
-struct FUN_004a7cf0_shell
+struct GetValueAt_Class
 {
     int m_0000;
     int m_0004;
@@ -34,40 +34,40 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct FUN_004a8070_shell
+struct GetTextures_Class
 {
     int NiGeometry_GetTextures();
 };
-extern unsigned char DAT_0118868c;
+extern unsigned char g_bSceneAggregateInstances;
 unsigned char __cdecl BGSSceneInfo_GetAggregateInstances();
 int __cdecl MinInt(int iA, int iB);
-struct FUN_004a8f50_shell
+struct BGSTextureUseMap
 {
     void NiTMap_NiTexture_TEX_USER_DATA_NiTMap(int a);
     void* BGSTextureUseMap_BGSTextureUseMap();
 };
-struct GlobalObject2_0040c150
+struct SettingT_GameSettingCollection_GlobalObject2
 {
     int* Int();
 };
-struct GlobalObject2_0045cfe0
+struct ConstructIntSetting_GlobalObject2
 {
     int* Int();
 };
-extern GlobalObject2_0045cfe0 g_011c59e0;
+extern ConstructIntSetting_GlobalObject2 uActorMemoryBudgetCap;
 int BGSSceneInfo_GetActorMemoryBudgetCap();
 struct DummyArr
 {
     int GetBufferElementAddress(unsigned int);
-    int FUN_004a95b0(unsigned int);
+    int GetAt(unsigned int);
 };
-struct FUN_004a9630_shell
+struct NiTMapBase_DFALL_NiTMapItem_NiTexture_TEX_USER_DATA_NiTexture_TEX_USER_DATA
 {
-    void* FUN_004a9630(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_004a9850_shell
+struct NiTMap_NiTexture_TEX_USER_DATA_View
 {
-    void FUN_004a9850();
+    void NiTMap_NiTexture_TEX_USER_DATA();
 };
 void __cdecl _Deallocate(void* p);
 
@@ -101,7 +101,7 @@ struct Node
 };
 
 // @fnv 0x004a9240
-// src: XBOX_PDB 0x004a9240
+// src: XBOX_RETAIL_PDB 0x004a9240
 // pdb: BGSSceneInfo::GetHavokFaceCount | BGSSceneInfo.obj | retail, upstream name already matches, high
 // pdb params: apShape
 // pdb locals: ret, ptreeshape, key, pcont, buffer, pshape, plistshape, pcoll

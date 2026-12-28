@@ -18,48 +18,48 @@
 #include "../../include/hkVector4.h"
 #include "../../include/hkReferencedObject.h"
 #include "../../include/hkpBroadPhaseListener.h"
-extern int DAT_010cc164;
-void __cdecl FUN_00d86220();
-struct FUN_00cf45d0_class
+extern int bhkSpringDamperConstraintMotor_vtable;
+void __cdecl ConstructSpringDamperMotor();
+struct ConstructSpringDamperMotor_Class
 {
     int vtable;
-    FUN_00cf45d0_class();
+    ConstructSpringDamperMotor_Class();
 };
-struct FUN_00cf4ca0_class
+struct hkpBinaryAction
 {
     int m_auiShapeKeys[6];
     hkReferencedObject* m_kPointA;
     hkReferencedObject* m_kPointB;
     void hkpBinaryAction__referenceBodies();
 };
-struct FUN_00d06d50_cls
+struct FindClass_Class
 {
     int __thiscall FindClass(int);
 };
 extern "C" void __cdecl hkStatisticsCollectorUtil_addClassContentsAll(int, int, int);
-void __cdecl hkStatisticsCollectorUtil_addClassContentsAll_00cf6950(int a, int apObject);
-struct FUN_00cf86f0_class
+void __cdecl AddClassContentsForObject(int a, int apObject);
+struct IsFieldEqual_Class
 {
     int IsFieldEqual();
 };
 unsigned short hkMath_min2_unsigned_short(unsigned short a, unsigned short b);
-extern int DAT_010cb864;
-struct FUN_00ce4ae0_cls
+extern int hkaSkeletonMapper_vtable;
+struct AssignFields_Class
 {
-    int __thiscall AssignFields_00ce4ae0(int);
+    int __thiscall AssignFields(int);
     void __thiscall hkaSkeletonMapperData_hkaSkeletonMapperData();
 };
-struct FUN_00ce4a20_cls
+struct ConstructSkeletonMapper_Class
 {
     int m_kPointA;
     short m_kPointB;
     short m_iThirdValue;
     int m_iFourthElementInteger;
-    int __thiscall ProcessAndReturnValue_00ce4a20(int a);
+    int __thiscall ConstructSkeletonMapper(int a);
 };
-extern int DAT_0102e378;
-void __cdecl Object_UpdateFields_00cf69a0(int* a);
-struct FUN_00cf69c0_class
+extern int getVtablehkReferencedObject;
+void __cdecl finishLoadedObjecthkReferencedObject(int* a);
+struct hkSingletonInitNode
 {
     int m_kPointA;
     int m_auiShapeKeys;
@@ -67,44 +67,44 @@ struct FUN_00cf69c0_class
     int __thiscall hkSingletonInitNode_findByName(int name);
 };
 int __cdecl hkString_strCmp(int a, int b);
-struct FUN_00cf86e0_class
+struct hkpSimulation_setFrameTimeMarker_Class
 {
     void hkpSimulation_setFrameTimeMarker(float f);
 };
-extern int DAT_010cc2e0;
-struct FUN_00cf4820_class
+extern int hkPointToPathConstraintCinfo_vtable;
+struct ConstructPointToPathCinfo_Class
 {
     int* vtbl;
     int m1;
     int m2;
     int m3;
     int m4;
-    FUN_00cf4820_class();
+    ConstructPointToPathCinfo_Class();
 };
-extern int DAT_0102e388;
-struct FUN_00cf86d0_cls
+extern int hkBaseObject_vtable;
+struct DestroyBaseObject_Class
 {
-    void SetVtableAndProcessState_00cf86d0();
+    void DestroyBaseObject();
 };
-// FUN_00ce29e0: member function that (re)initialises the object.
+// DestroySkeletonMapper: member function that (re)initialises the object.
 //   - installs the base vtable pointer at [this],
 //   - calls the constructor of the sub-object living at this+0x10,
 //   - then installs the vtable pointer of the derived class at [this].
-extern int DAT_010cb864;
-extern int DAT_0102e388;
-// Sub-object at +0x10; FUN_00ce5370 is the game's constructor for it.
-struct FUN_00ce5370_cls
+extern int hkaSkeletonMapper_vtable;
+extern int hkBaseObject_vtable;
+// Sub-object at +0x10; ReleaseMapperDataArrays is the game's constructor for it.
+struct ReleaseMapperDataArrays_Class
 {
-    void UpdateState_00ce5370();
+    void ReleaseMapperDataArrays();
 };
-struct FUN_00ce29e0_cls
+struct DestroySkeletonMapper_Class
 {
     int* m_pVTable;          // +0x00
     int unk04;               // +0x04
     int unk08;               // +0x08
     int unk0C;               // +0x0C
-    FUN_00ce5370_cls m_sub;  // +0x10
-    void UpdateFields_00ce29e0();
+    ReleaseMapperDataArrays_Class m_sub;  // +0x10
+    void DestroySkeletonMapper();
 };
 struct FnvSpawnedObject;
 struct FnvProbe
@@ -127,7 +127,7 @@ struct FnvSpawnedObject
     unsigned char* Check(FnvSpawnedObject** ref);
 };
 bool __cdecl hkaSkeletonMapper_checkTransform(int type, FnvSpawnedObject* q);
-void __cdecl Object_UpdateFields_00ce2ca0(int a1, int a2, int* a3, int a4);
+void __cdecl MultiplyQsTransforms(int a1, int a2, int* a3, int a4);
 void __cdecl hkaSkeletonMapper_mapExtractedMotion(int pObject, int param_2, int param_3);
 void __cdecl hkaSkeletonMapper_mapPoseLocalSpace(int poseALocalSpaceOriginal, int poseBLocalSpaceInOut, int boneToTrackIndicesA, int boneToTrackIndicesB, int a5, int a6);
 void __cdecl hkaSkeletonMapper_mapPoseLocalSpace_00ce4330(int a1, int a2, int a3, int a4);
@@ -150,16 +150,16 @@ struct FnvKeyRec
     int unk38;
     int unk3c;
 };
-struct FUN_00ce5480_cls
+struct FindKeyRecord_Class
 {
     int unk00;
     int unk04;
     FnvKeyRec* m_pRecords;
     int m_uiItemCount;
 };
-void* __cdecl FindKeyRecord(unsigned short aKey, FUN_00ce5480_cls* pKeyBox);
+void* __cdecl FindKeyRecord(unsigned short aKey, FindKeyRecord_Class* pKeyBox);
 void __cdecl bhkLimitedForceConstraintMotor_SaveBinary(void* arStream, void* arMotor);
-struct FUN_00cf4490_cls
+struct bhkVelocityConstraintMotor
 {
     char unk00[0x14];
     unsigned int m_14;
@@ -234,15 +234,15 @@ class CF4BC0Saver
 };
 CF4BC0Saver* __cdecl CF4BC0CreateSaver(unsigned int aiType);
 void __cdecl bhkConstraintManager_SaveBinary(NiStream& arStream, CF4BC0Object* apData);
-extern int DAT_010cc2fc;
-extern int DAT_0102e388;
+extern int hkpAction_vtable;
+extern int hkBaseObject_vtable;
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 struct SubObject_b3813
 {
     int unk00;
     void Release();
 };
-struct FUN_00cf4eb0_cls
+struct Destroy_Class
 {
     int m_vptr;
     unsigned short m_uSize;
@@ -252,9 +252,9 @@ struct FUN_00cf4eb0_cls
     int unk10;
     SubObject_b3813 m_sub;
 
-    FUN_00cf4eb0_cls* Destroy(unsigned char acFlags);
+    Destroy_Class* Destroy(unsigned char acFlags);
 };
-struct S_00cf4f00
+struct ClearBit_Class
 {
     int unk00;
     int unk04;
@@ -280,7 +280,7 @@ struct S_00cf4f00
     unsigned int m_bits[1];
     void __thiscall ClearBit(unsigned int idx);
 };
-struct FUN_00cf4f30_class
+struct SetBit_Class
 {
     int unk00;
     int unk04;
@@ -306,13 +306,13 @@ struct FUN_00cf4f30_class
     unsigned int bits[8];
     void SetBit(unsigned int index);
 };
-struct FUN_00cf4f70_src
+struct InitFromSource_src
 {
     int* m_00;
     int m_04;
 };
 int __cdecl CountBitsInWords(int* data, int count);
-class FUN_00cf4f70_cls
+class InitFromSource_Class
 {
   public:
     int unk00;
@@ -338,21 +338,21 @@ class FUN_00cf4f70_cls
     int unk4c;
     int m_50;
 
-    void InitFromSource(FUN_00cf4f70_src* src);
+    void InitFromSource(InitFromSource_src* src);
 };
-struct FUN_00cf6980_class
+struct cleanupLoadedObjecthkReferencedObject_Class
 {
-    virtual void Object_ForwardCall_00cf6980(int);
+    virtual void cleanupLoadedObjecthkReferencedObject(int);
 };
-void __cdecl Object_ForwardCall_00cf6980(FUN_00cf6980_class* object);
-extern int DAT_01268748;
-int* __cdecl Runtime_GetDAT01268748Address();
-extern int DAT_0102e378;
-int* __cdecl Runtime_GetDAT0102e378Address();
-extern int DAT_01268794;
-extern "C" __declspec(dllimport) void __stdcall FUN_00fdf05c(int value);
-extern "C" __declspec(dllimport) void __stdcall FUN_00fdf100(int value);
-struct S_00cf6b50_Foo
+void __cdecl cleanupLoadedObjecthkReferencedObject(cleanupLoadedObjecthkReferencedObject_Class* object);
+extern int g_kDefaultStatisticsObject;
+int* __cdecl Runtime_Getg_kDefaultStatisticsObjectAddress();
+extern int getVtablehkReferencedObject;
+int* __cdecl Runtime_GetgetVtablehkReferencedObjectAddress();
+extern int g_pMultiThreadCheckCritSec;
+extern "C" __declspec(dllimport) void __stdcall g_pEnterCriticalSection_00fdf05c(int value);
+extern "C" __declspec(dllimport) void __stdcall __imp__LeaveCriticalSection(int value);
+struct MarkForRead_Foo
 {
     int m_iWordAt00;
     short m_iWordAt04;
@@ -360,20 +360,20 @@ struct S_00cf6b50_Foo
 
     void __thiscall UpdateState(int a);
 };
-struct FUN_00cf6d50_cls
+struct ClearHighFlagBit_Class
 {
     int m_00;
     unsigned short m_04;
     unsigned short m_06;
-    void UpdateState_00cf6d50();
+    void ClearHighFlagBit();
 };
-struct FUN_00cf6f80_cls
+struct GetFirstQword_Class
 {
     unsigned int m_ucLowNibble;
     unsigned int m_ucHighNibble;
-    unsigned __int64 ComputeValue_00cf6f80();
+    unsigned __int64 GetFirstQword();
 };
-// FUN_00cf8710 : thiscall member returning a bool.
+// Tail : thiscall member returning a bool.
 //
 // Original shape (24 bytes):
 //   fld  dword ptr [ecx+0x18]
@@ -388,7 +388,7 @@ struct FUN_00cf6f80_cls
 //
 // i.e. a plain float equality test between the two float members at +0x14 and
 // +0x18 of the object, with the +0x18 member loaded first.
-struct FUN_00cf8710_cls
+struct Tail_Class
 {
     int unk00;
     int unk04;
@@ -506,32 +506,33 @@ class F4A30Creator
 F4A30Creator* __cdecl F4A30FindCreator(int aiType);
 F4A30Result* bhkConstraintManager_Clone(F4A30Node* apData, void* arCloneData);
 void __cdecl BuildMatrixFromRotationScaleAndPosition();
-void __cdecl Object_ForwardCall_00ce5300();
-class FUN_00ce5360_This
+void __cdecl ForwardToBuildRotationMatrix();
+class ReturnArgumentValue_Class
 {
   public:
 // @fnv 0x00ce5360
-    virtual ~FUN_00ce5360_This()
+// src: GUESS 0x00ce5360 (confidence: low)
+    virtual ~ReturnArgumentValue_Class()
     {}
-    unsigned int ComputeValue_00ce5360(unsigned int arg);
+    unsigned int ReturnArgumentValue(unsigned int arg);
 };
 // src: GUESS 0x00ce5360 (confidence: low)
-unsigned int FUN_00ce5360_This::ComputeValue_00ce5360(unsigned int arg)
+unsigned int ReturnArgumentValue_Class::ReturnArgumentValue(unsigned int arg)
 {
     return reinterpret_cast<unsigned int>(this);
 }
-class FUN_00ce9800_obj
+class DeleteObjectIfNotNull_Class
 {
   public:
-    virtual ~FUN_00ce9800_obj();
+    virtual ~DeleteObjectIfNotNull_Class();
 };
-void __cdecl DeleteObjectIfNotNull(FUN_00ce9800_obj* pkObject);
-struct FUN_00ce9820_vt
+void __cdecl DeleteObjectIfNotNull(DeleteObjectIfNotNull_Class* pkObject);
+struct CallFirstVirtualWithOne_vt
 {
-    virtual void FUN_00ce9820_v0(int a);
-    virtual void FUN_00ce9820_v1(int a);
+    virtual void CallFirstVirtualWithOne_v0(int a);
+    virtual void CallFirstVirtualWithOne_v1(int a);
 };
-void __cdecl CallVirtualMethodWithOne(FUN_00ce9820_vt* pObject);
+void __cdecl CallVirtualMethodWithOne(CallFirstVirtualWithOne_vt* pObject);
 struct Record
 {
     int unk00;
@@ -554,6 +555,7 @@ struct ArrayData
     int m_iElementCount;
 };
 // @fnv 0x00cf0e90
+// src: XBOX_RETAIL_PDB 0x00cf0e90
 // pdb: bhkStream::SaveBinary | bhkStream.obj | retail, object-file gap fill, high
 // pdb params: arStream, arArray
 // pdb locals: isize, ielements, I, hke
@@ -580,17 +582,17 @@ extern "C" unsigned int __cdecl SaveUIntArray(NiStream& arStream, const ArrayDat
 
     return totalSize;
 }
-extern int DAT_010cc064;
-struct FUN_00cdf560
+extern int bhkPositionConstraintMotor_vtable;
+struct hkpPositionConstraintMotor
 {
     int m0;
     int m4;
     int m8;
-    FUN_00cdf560(float);
+    hkpPositionConstraintMotor(float);
 };
-struct FUN_00cf4190 : FUN_00cdf560
+struct ConstructPositionMotor_Class : hkpPositionConstraintMotor
 {
-    FUN_00cf4190();
+    ConstructPositionMotor_Class();
 };
 extern int bhkPositionConstraintMotor_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268730 (old: DAT_01268730/g_01268730)
 int* bhkPositionConstraintMotor_GetRTTI();
@@ -620,23 +622,23 @@ class hkObjCF46
 };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs) throw();
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs) throw();
-unsigned int __cdecl Object_ForwardCall_00d87a40() throw();
+unsigned int __cdecl GetCurrentThreadIdValue() throw();
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs) throw();
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs) throw();
-unsigned int __cdecl Object_ForwardCall_00d87a40() throw();
+unsigned int __cdecl GetCurrentThreadIdValue() throw();
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs) throw();
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs) throw();
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs) throw();
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs) throw();
 struct CC9F10Shape
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
-struct FUN_00cf7490_class
+struct ForwardAddReference_Class
 {
     void j_hkReferencedObject_addReference();
 };
-void __cdecl FUN_00c905b0(void);
+void __cdecl hkReferencedObject_removeReference(void);
 void __cdecl j_hkReferencedObject_removeReference(void);
 struct hkOwnerCF74;
 // 0x00cf74b0 orders these records by owner at +0, owner key at +0xD4, and subindex at +8.
@@ -729,19 +731,19 @@ struct hkPairCF74
     hkEntityCF74* m_kPointB;
 };
 hkBool __cdecl LessThanPairPriority(const hkPairCF74& aPairA, const hkPairCF74& aPairB);
-void* __cdecl Runtime_UpdateState_00cfb050(void* pvUnused, bool* pbOut, void* pvResult);
+void* __cdecl ClearFlagAndReturnResult(void* pvUnused, bool* pbOut, void* pvResult);
 void nullsub_7();
 int __cdecl Runtime_GetC(int a, int b, int c);
 void __stdcall nullsub_59(int, int, int, int, int);
-extern int DAT_0102e388;
-struct FUN_00cfc590_class
+extern int hkBaseObject_vtable;
+struct SetVtable_Class
 {
     int* vtable;
 
     void __thiscall SetVtable();
 };
-extern int DAT_010cc86c;
-struct S_00cfc5a0
+extern int hkpReportContactMgr_vtable;
+struct ConstructReportContactMgr_Class
 {
     int unk00;
     int unk04;
@@ -788,20 +790,20 @@ struct S_00cfc5a0
     unsigned short unkA8;
     unsigned short unkAA;
 };
-struct FUN_00cfc5a0
+struct ConstructReportContactMgr_Class_00cfc5a0
 {
     int* vtbl;
     unsigned short unk04;
     unsigned short unk06;
     int unk08;
     int unk0c;
-    S_00cfc5a0* unk10;
-    S_00cfc5a0* unk14;
+    ConstructReportContactMgr_Class* unk10;
+    ConstructReportContactMgr_Class* unk14;
     unsigned short unk18;
 
-    FUN_00cfc5a0(int a1, S_00cfc5a0* a2, S_00cfc5a0* a3);
+    ConstructReportContactMgr_Class_00cfc5a0(int a1, ConstructReportContactMgr_Class* a2, ConstructReportContactMgr_Class* a3);
 };
-void Object_DoNothing_00cfdb40();
+void EmptyFunction();
 // Per-thread profiler ring: TlsGetValue(index) -> buffer with head@+4 / end@+0xc,
 // 0xc-byte events {tag, timestamp, pad}.
 struct CE0020Event
@@ -817,15 +819,15 @@ struct CE0020Buffer
     int m_unk08;
     CE0020Event* m_pRecordEnd;
 };
-extern unsigned int DAT_0126835c;
-extern char DAT_010cb81c[];
-extern char DAT_010c41f8[];
+extern unsigned int g_pMonitorStream_0126835c;
+extern char str_TtEnblConstr[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
 __forceinline void CE0020TimerMark(const char* pTag)
 {
-    CE0020Buffer* pBuffer = (CE0020Buffer*)TlsGetValue(DAT_0126835c);
+    CE0020Buffer* pBuffer = (CE0020Buffer*)TlsGetValue(g_pMonitorStream_0126835c);
     CE0020Event* pEvent = pBuffer->m_pHead;
     if (pEvent < pBuffer->m_pRecordEnd)
     {
@@ -892,8 +894,8 @@ class CE0020Subject
 };
 void __cdecl hkpWorldConstraintUtil_removeAndDeleteModifier(CE0020Target* pTarget, CE0020Subject* constraintOwner, int type);
 void __cdecl hkpResponseModifier_enableConstraint(CE0020Target* instance, CE0020Subject* constraintOwner);
-void __cdecl Runtime_ProcessEntries_00ce2d10();
-void __cdecl Runtime_ForwardCall_00ce2f30();
+void __cdecl ConvertLocalPoseToModelPose();
+void __cdecl ForwardToLocalPoseToModel();
 class SerializableCF42;
 void __cdecl bhkLimitedForceConstraintMotor_SaveBinary(NiStream& arStream, SerializableCF42* arMotor);
 class SerializableCF42
@@ -909,9 +911,9 @@ class SerializableCF42
 };
 // bhkVelocityConstraintMotor ctor (hkpVelocityConstraintMotor chain):
 // vptr(0), memSizeAndFlags(4), referenceCount(6), motor type(8), min/max force, tau, damping, velocity-clamp bool.
-const void* DAT_010cc0ec[];
+const void* bhkVelocityConstraintMotor_vtable[];
 extern "C" void _ReadWriteBarrier();
-class FUN_00cf43b0
+class ConstructVelocityMotor_Class
 {
   public:
     const void** m_vftable;              // 0x00
@@ -927,7 +929,7 @@ class FUN_00cf43b0
     float m_fMotorDamping;    // 0x18
     char m_useVelocityClamp;  // 0x1c
 
-    FUN_00cf43b0();
+    ConstructVelocityMotor_Class();
 };
 class SerializableCF44;
 void __cdecl bhkLimitedForceConstraintMotor_LoadBinary(NiStream& arStream, SerializableCF44* arMotor);
@@ -973,7 +975,7 @@ struct AllocScope
     }
 };
 hkReferencedObject* __cdecl bhkConstraintManager_LoadBinary(NiStream& arStream);
-void Runtime_DoNothing_00cf6d10();
+void DoNothingNoInline();
 class hkRefObjCF70 : public hkBaseObject
 {
   public:
@@ -986,7 +988,7 @@ class ListenerCF70 : public hkRefObjCF70, public hkpBroadPhaseListener
     virtual void AddCollisionPair(void* pair);
     virtual void RemoveCollisionPair(void* pair);
 };
-class FUN_00cf7060
+class DestroyEmptyObject_Class
 {
   public:
     int unk000, unk004, unk008, unk00C, unk010, unk014, unk018, unk01C, unk020, unk024, unk028, unk02C;
@@ -997,7 +999,7 @@ class FUN_00cf7060
     int unk0F0, unk0F4, unk0F8, unk0FC;
     ListenerCF70 m_kListener;
 
-    ~FUN_00cf7060();
+    ~DestroyEmptyObject_Class();
 };
 #include <xmmintrin.h>
 extern const __m128 g_vectorConstantQuaternionIdentity;
@@ -1061,7 +1063,7 @@ struct hkElementCE98
     hkVector4CE98 m_vector;
 };
 void __cdecl CopyVectors(hkElementCE98* pkDst, const hkElementCE98* pkSrc, int iCount);
-struct FUN_00cf0820
+struct CopyMassProperties_Class
 {
     float field00;
     float field04;
@@ -1071,16 +1073,16 @@ struct FUN_00cf0820
     __m128 field20;
     __m128 field30;
     __m128 field40;
-    FUN_00cf0820(const FUN_00cf0820& input);
+    CopyMassProperties_Class(const CopyMassProperties_Class& input);
 };
-extern __declspec(align(16)) float DAT_01017d10[4];
-extern float DAT_01017d00;
-struct FUN_00cf08c0_VectorArray
+extern __declspec(align(16)) float absMask_01017d10[4];
+extern float kFloat_0p001_01017d00;
+struct bhkStream_VectorArray
 {
     float* values;
     int count;
 };
-bool __cdecl bhkStream_IsEqual(const FUN_00cf08c0_VectorArray* arArray1, const FUN_00cf08c0_VectorArray* arArray2);
+bool __cdecl bhkStream_IsEqual(const bhkStream_VectorArray* arArray1, const bhkStream_VectorArray* arArray2);
 struct hkMatrixCF0
 {
     hkVector4 m_kColumn0;
@@ -1088,17 +1090,17 @@ struct hkMatrixCF0
     hkVector4 m_kColumn2;
 };
 void __cdecl NiStream_ReadTransformColumns(NiStream* pkView, hkMatrixCF0* pkDest);
-struct S00cf0cf0_Arr
+struct bhkStream_Arr
 {
     __m128* data;
     unsigned int count;
 };
-static unsigned int S00cf0cf0_SaveRaw(NiBinaryStream* s, const void* p, unsigned int n, unsigned int elemSize)
+static unsigned int SaveBinary_SaveRaw(NiBinaryStream* s, const void* p, unsigned int n, unsigned int elemSize)
 {
     unsigned int uiSize = elemSize;
     return s->m_pfnWrite(s, p, n * elemSize, &uiSize, 1);
 }
-int __cdecl bhkStream_SaveBinary(NiStream* arStream, S00cf0cf0_Arr* arArray);
+int __cdecl bhkStream_SaveBinary(NiStream* arStream, bhkStream_Arr* arArray);
 struct TargetType
 {
     int unk00;
@@ -1111,10 +1113,10 @@ struct TargetType
 };
 unsigned int NiStream_WriteObjectBuffer(NiStream& arStream, TargetType* apMoppCode);
 const char* __cdecl GetConstraintTypeName(int eType);
-void __stdcall Object_DoNothing_00cf6d00(int);
-extern void* DAT_010c63bc;
-extern void* DAT_010cc4e0;
-extern void* DAT_010cc4d0;
+void __stdcall IgnoreOneArgument(int);
+extern void* hkpBroadPhaseListener_vtable;
+extern void* hkpNullBroadPhaseListener_vtable_010cc4e0;
+extern void* hkpNullBroadPhaseListener_vtable;
 struct NodeBaseA
 {
     void* m_vtbl;
@@ -1130,25 +1132,25 @@ struct NodeBaseB
     void* m_vtbl;
     NodeBaseB()
     {
-        m_vtbl = &DAT_010c63bc;
+        m_vtbl = &hkpBroadPhaseListener_vtable;
     }
 };
 struct NodeObj : NodeBaseA, NodeBaseB
 {
     NodeObj()
     {
-        NodeBaseA::m_vtbl = &DAT_010cc4e0;
-        NodeBaseB::m_vtbl = &DAT_010cc4d0;
+        NodeBaseA::m_vtbl = &hkpNullBroadPhaseListener_vtable_010cc4e0;
+        NodeBaseB::m_vtbl = &hkpNullBroadPhaseListener_vtable;
     }
 };
-struct FUN_00cf6f90
+struct ConstructDispatchTableDefaults_Class
 {
     NodeBaseB* m_apSlots[8][8];
     NodeObj m_kDefault;
-    FUN_00cf6f90();
+    ConstructDispatchTableDefaults_Class();
 };
-void __stdcall Runtime_DoNothing_00cf8810(int a);
-extern char DAT_010cc688[];
+void __stdcall DiscardSingleArgument(int a);
+extern char str_TtRayCstFSPSim[];
 struct VecCFAD
 {
     union
@@ -1254,28 +1256,28 @@ struct CE1700Owner
     int count;
     int hkaRagdollInstance_removeFromWorld();
 };
-struct Slot_cfdb70
+struct LinkEdge_Slot
 {
     void* m_p;
     int m_04;
 };
-struct Node_cfdb70
+struct LinkEdge_Node
 {
     char pad[0x50];
-    Slot_cfdb70* m_slots;
+    LinkEdge_Slot* m_slots;
 };
-struct Edge_cfdb70
+struct LinkEdge_Edge
 {
     void* m_vtbl;
     unsigned short m_idxA;
     unsigned short m_idxB;
     int m_08;
     int m_0c;
-    Node_cfdb70* m_kPointA;
-    Node_cfdb70* m_kPointB;
+    LinkEdge_Node* m_kPointA;
+    LinkEdge_Node* m_kPointB;
 };
-static void LinkEdge(Edge_cfdb70* e);
-void zz_probe_cfdb70(Edge_cfdb70* e);
+static void LinkEdge(LinkEdge_Edge* e);
+void LinkEdge_00cfdb70(LinkEdge_Edge* e);
 struct BlockArr_cfd
 {
     unsigned* m_data;
@@ -1352,8 +1354,8 @@ struct BlockStack_cfde
     int m_uiBufferCapacity;
     BlockArr_cfde m_kBlocks;
 };
-static void hkMemoryRouter_UpdateState_00cfdeb0(BlockStack_cfde* s);
-void zz_probe_cfdeb0(BlockStack_cfde* s);
+static void PopBlockStackFrame_00cfdeb0(BlockStack_cfde* s);
+void PopBlockStackFrame(BlockStack_cfde* s);
 // Havok: build index maps for a selection and propagate it through records and links (hkArray<hkInt16> maps).
 typedef short hkInt16;
 typedef unsigned short hkUint16;
@@ -1400,15 +1402,15 @@ struct SelectionMapper
 #include <xmmintrin.h>
 #include <xmmintrin.h>
 extern "C" bool __cdecl hkaSkeletonMapper_checkTransform(int type, const FnvSpawnedObject* q);
-struct FUN_00cb1600
+struct hkErrStream_View
 {
     void* vtable;
     void* writer;
     int flags;
-    FUN_00cb1600(char*, int) throw();
-    void __thiscall FUN_00cc00e0() throw();
-    FUN_00cb1600& __thiscall ProcessAndReturnValue_00cc01c0(const char*) throw();
-    FUN_00cb1600& __thiscall WriteName(const void*) throw();
+    hkErrStream_View(char*, int) throw();
+    void __thiscall hkOstream_View() throw();
+    hkErrStream_View& __thiscall Append(const char*) throw();
+    hkErrStream_View& __thiscall WriteName(const void*) throw();
 };
 struct CEError
 {
@@ -1417,9 +1419,9 @@ struct CEError
     virtual void v2();
     virtual void report(int, unsigned int, const char*, const char*, int) throw();
 };
-extern int DAT_01268360;
-extern const char DAT_010cba14, DAT_010cb9f8, DAT_010cb9d8, DAT_010cb9c4;
-extern const char DAT_010cb9b0, DAT_010cb98c, DAT_010cb964, DAT_010cb8d0;
+extern int s_instance_01268360;
+extern const char str_ImproperMappingTransformFound, str_InvalidMappedBoneFound, str_ImproperlyMappedBoneFound, str_InvalidChainFound;
+extern const char str_InvalidBoneFound, str_HasBeenMappedMoreThanOnce, str_ImproperlyMappedBoneFoundBone, str_MapperHkaSkeletonMapperCpp;
 struct CEBoneName
 {
     void* name;
@@ -1478,8 +1480,8 @@ struct CECountArray
     int* m_pStackAllocation;
 };
 void __cdecl hkaSkeletonMapper_checkMappingLocalSpace(CEMap* m_mapping);
-extern __m128 DAT_010c71b0;
-extern float DAT_01012068;
+extern __m128 g_hkQuadZero_010c71b0;
+extern float kFloat_1;
 struct MapperInitialization
 {
     int unk00;
@@ -1570,8 +1572,8 @@ struct ScaleObj
 };
 
 // @fnv 0x00ce54c0
-// src: GUESS 0x00ce54c0 (confidence: low)
-void __cdecl Object_ProcessEntries_00ce54c0(ScaleObj* obj, float scale)
+// src: GUESS 0x00ce54c0 (confidence: high)
+void __cdecl ScaleVectorArrays(ScaleObj* obj, float scale)
 {
     for (int i = 0; i < obj->m_nCallbackId; i++)
     {
@@ -1614,12 +1616,12 @@ struct QsTransform
     VectorValue m_vScale;
 };
 
-extern float DAT_01011d78;
-extern float DAT_01017718;
-extern float DAT_01016248;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
 
-extern const __m128 DAT_010c71c0;
-extern const __m128 DAT_010c71d0;
+extern const __m128 kQuadThree;
+extern const __m128 kVectorHalf;
 
 static __forceinline float LengthSquared4(__m128 v, float& out)
 {
@@ -1649,8 +1651,8 @@ static __forceinline void Normalize4(QsTransform* p)
     __m128 x = _mm_load_ps(len2);
     __m128 y0 = _mm_rsqrt_ps(x);
     __m128 ree = _mm_mul_ps(_mm_mul_ps(y0, x), y0);
-    __m128 t = _mm_sub_ps(DAT_010c71c0, ree);
-    y0 = _mm_mul_ps(y0, DAT_010c71d0);
+    __m128 t = _mm_sub_ps(kQuadThree, ree);
+    y0 = _mm_mul_ps(y0, kVectorHalf);
     __m128 inv = _mm_mul_ps(t, y0);
     __m128 s0 = _mm_shuffle_ps(inv, inv, 0);
     p[0].m_rotation = _mm_mul_ps(s0, p[0].m_rotation);
@@ -1667,16 +1669,16 @@ static __forceinline void Normalize4(QsTransform* p)
 }
 
 // @fnv 0x00ce4e20
-// src: GUESS 0x00ce4e20 (confidence: low)
+// src: GUESS 0x00ce4e20 (confidence: medium)
 // pdb: hkQsTransform::fastRenormalizeBatch | hkQsTransform.obj | retail, object-file run extension, low
 // pdb params: poseOut, weight, numTransforms
-void __cdecl Object_ProcessEntries_00ce4e20(QsTransform* xforms, const float* volatile weights, unsigned int count)
+void __cdecl NormalizeWeightedPose(QsTransform* xforms, const float* volatile weights, unsigned int count)
 {
     unsigned int i = 0;
     if (count > 0)
     {
         const float* input = weights;
-        __m128 one = _mm_load_ss(&DAT_01012068);
+        __m128 one = _mm_load_ss(&kFloat_1);
         QsTransform* scaled = xforms;
         do
         {
@@ -1702,9 +1704,9 @@ void __cdecl Object_ProcessEntries_00ce4e20(QsTransform* xforms, const float* vo
     unsigned int rem = count & 3;
     if (rem > 0)
     {
-        __m128 zero = _mm_set_ss(DAT_01011d78);
-        __m128 three = _mm_set_ss(DAT_01017718);
-        __m128 half = _mm_set_ss(DAT_01016248);
+        __m128 zero = _mm_set_ss(g_fZeroE36120_01011d78);
+        __m128 three = _mm_set_ss(kFloat_3_01017718);
+        __m128 half = _mm_set_ss(kFloat_0p5_01016248);
         unsigned int n = rem;
         do
         {

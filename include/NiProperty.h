@@ -35,6 +35,6 @@ class NiProperty : public NiObjectNET
     void NiMaterialProperty_SetEmittance(const NiColor* color);
     void NiMaterialProperty_SetAlpha(float c);
     void BSShaderProperty_SetFlag(int, int);
-    int FUN_00441110();
+    int GetMinLevel_00441110();
     void* DestroyAndFree(unsigned int flags);
 };

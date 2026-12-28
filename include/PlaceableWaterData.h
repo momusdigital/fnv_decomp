@@ -11,7 +11,7 @@ public:
 
     void Reinitialize();
     void Reset();
-    void FUN_004019f0();
+    void Initialize_004019f0();
     void OBJ_WEAP_CRITICAL_Endian();
     void TwoValues_Endian();
 };

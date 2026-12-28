@@ -13,36 +13,36 @@ struct B2_4fe
     virtual ~B2_4fe();
     unsigned char pad[0x1c];
 };
-struct FUN_00511950 : public TESForm, public B2_4fe
+struct TESObjectANIO_View : public TESForm, public B2_4fe
 {
     int pAnim;
-    FUN_00511950();
-    virtual ~FUN_00511950();
+    TESObjectANIO_View();
+    virtual ~TESObjectANIO_View();
 };
 void operator delete(void*);
-struct FUN_005119e0_obj
+struct Destroy_Class
 {
-    void FUN_00511a10();
+    void TESObjectANIO_Destruct();
     void* Destroy(unsigned int flags);
 };
-struct FUN_004855a0
+struct StartForm_Class
 {
     void __thiscall M();
 };
-struct FUN_00485680
+struct CloseForm_Class
 {
     void __thiscall M();
 };
-struct S_0048a520
+struct TESModelTextureSwap_View
 {
     void __thiscall ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct _ref_0084e3a0_t
+struct GetFormID_ref_t
 {
-    unsigned int __thiscall _ref_0084e3a0();
+    unsigned int __thiscall GetFormID_0084e3a0();
 };
-unsigned int __cdecl _FUN_00485910(unsigned int, unsigned int);
-struct FUN_00511d10_shell
+unsigned int __cdecl AddChunk(unsigned int, unsigned int);
+struct Save_Class
 {
     void __thiscall TESObjectANIO_Save();
 };
@@ -71,10 +71,10 @@ class B511A10TextureSwap
     void* m_pkSwapItem;
     void* m_pkSwapNext;
 };
-class FUN_00511a10_cls : public B511A10Form, public B511A10TextureSwap
+class TESObjectANIO_Class : public B511A10Form, public B511A10TextureSwap
 {
   public:
-    virtual ~FUN_00511a10_cls();
+    virtual ~TESObjectANIO_Class();
     void ClearData();
 };
 
@@ -84,7 +84,7 @@ struct AnimationObjectComparison : TESObjectANIO
 };
 
 // @fnv 0x00511dc0
-// src: XBOX_PDB 0x00511dc0
+// src: XBOX_RETAIL_PDB 0x00511dc0
 // pdb: TESObjectANIO::Compare | TESObjectANIO.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -100,7 +100,7 @@ bool AnimationObjectComparison::TESObjectANIO_Compare(TESForm* apCompare)
     return false;
 }
 
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void __thiscall TESForm_CopyAllComponents(TESForm*);
 };
@@ -109,7 +109,7 @@ struct AnimationCopyEntry : TESObjectANIO
     void __thiscall TESObjectANIO_Copy(TESForm* apCopy);
 };
 // @fnv 0x00511d70
-// src: XBOX_PDB 0x00511d70
+// src: XBOX_RETAIL_PDB 0x00511d70
 // pdb: TESObjectANIO::Copy | TESObjectANIO.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: panimObj
@@ -118,6 +118,6 @@ void AnimationCopyEntry::TESObjectANIO_Copy(TESForm* apCopy)
     TESObjectANIO* panimObj = dynamic_cast<TESObjectANIO*>(apCopy);
     if (panimObj == 0)
         return;
-    ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents(apCopy);
+    ((Copy_Class_005e78f0*)this)->TESForm_CopyAllComponents(apCopy);
     pIdleAnim = panimObj->pIdleAnim;
 }

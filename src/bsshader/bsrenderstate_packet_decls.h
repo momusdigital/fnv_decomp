@@ -40,7 +40,7 @@ class GraphicsRenderer
     BSRenderStateDevice* device;
 };
 extern GraphicsRenderer* g_pkRenderer;
-extern int DAT_011ff9d8[];
-extern unsigned int DAT_011ffa9c;
-extern unsigned int DAT_011ffcd0;
+extern int g_aiB7DE0PushCounts_011ff9d8[];
+extern unsigned int g_uiDepthBufferStateIndex;
+extern unsigned int g_uiColorWriteStateIndex;
 #endif

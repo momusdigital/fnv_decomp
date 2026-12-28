@@ -19,7 +19,7 @@
 void __fastcall RemoveLightEffect(LightEffect* effect);
 
 // @fnv 0x0080ee50
-// src: XBOX_PDB 0x0080ee50
+// src: XBOX_RETAIL_PDB 0x0080ee50
 // pdb: LightEffect::AttachBestLightEffect | LightEffect.obj | retail, upstream name already matches, high
 // pdb params: apTarget
 // pdb locals: plist, pbestLightEffect, peffect, plightEffect

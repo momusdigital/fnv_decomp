@@ -6,7 +6,7 @@
 
 #include <string.h>
 
-extern NiGlobalStringTable* DAT_011f42c0;
+extern NiGlobalStringTable* ms_pStringTable;
 extern "C" volatile unsigned _tls_index;
 extern "C" unsigned long __readfsdword(unsigned long);
 #pragma intrinsic(__readfsdword)
@@ -47,9 +47,9 @@ class NiPlaybackManager
     bool GetNameByKey(const char*, char*);
     void MoviePlayer_SignalBinkOpen();
 };
-extern NiPlaybackManager* DAT_0126fac4;
-extern NiPlaybackTimestamp DAT_0126fad4;
-extern int DAT_01202800;
+extern NiPlaybackManager* reloadRuntime;
+extern NiPlaybackTimestamp iPreloadSizeLimit;
+extern int g_bAD6F40DefaultEnabled;
 class NiPlaybackFile
 {
   public:
@@ -58,8 +58,8 @@ class NiPlaybackFile
     char pad[28];
     unsigned state;
 };
-char* FUN_00ec6380(char*, const char*);
-int FUN_00ec923c(const char*, NiPlaybackStat*);
+char* BNStrcat(char*, const char*);
+int GetFileStatus(const char*, NiPlaybackStat*);
 int Warning(const char*, ...);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void* __stdcall BinkOpen(const char*, unsigned);

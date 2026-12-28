@@ -48,7 +48,7 @@
 #include "../../include/TESSpellList.h"
 #include "../../include/TESTopic.h"
 
-// Adjustor thunk for FUN_0060c440: "sub ecx, 0xdc; jmp FUN_00601370".
+// Adjustor thunk for ForwardNpcModelVirtual4: "sub ecx, 0xdc; jmp ScalarDeletingDestructor".
 //
 // This is the MSVC this-adjusting thunk that the compiler emits for a virtual
 // function inherited from a secondary base: it converts the secondary base
@@ -62,7 +62,7 @@
 // the vtables and the adjusting thunk.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_0060c440();
+    virtual void ForwardNpcModelVirtual4();
     int unk04;
     int unk08;
     int unk0C;
@@ -121,7 +121,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_0060c440();
+    virtual void ForwardNpcModelVirtual4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -129,29 +129,29 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x0060c440
 // src: GUESS 0x0060c440 (confidence: low)
-    virtual void AdjustThisAndForward_0060c440();
+    virtual void ForwardNpcModelVirtual4();
 };
 
 Derived::Derived()
 {}
 
-// FUN_0060c450 is a MSVC this-adjusting thunk (adjustor thunk).
+// ForwardNpcSpellListVirtual4 is a MSVC this-adjusting thunk (adjustor thunk).
 //
 // The class AdjustorThunkHolder inherits AdjustorSecondaryBase at offset
 // 0x7c (the primary base is 0x7c bytes long), and overrides the virtual
-// function FUN_0060c450 that AdjustorSecondaryBase declares.  For that
+// function ForwardNpcSpellListVirtual4 that AdjustorSecondaryBase declares.  For that
 // override the compiler emits a thunk that moves `this` back to the
 // secondary base sub-object and jumps to the implementation:
 //
 //     sub ecx, 0x7c
-//     jmp AdjustorThunkHolder::FUN_0060c450
+//     jmp AdjustorThunkHolder::ForwardNpcSpellListVirtual4
 //
 // The overriding implementation itself lives in another translation unit,
 // so it is only declared here.
 
 struct AdjustorPrimaryBase
 {
-    virtual void FUN_0060c450();
+    virtual void ForwardNpcSpellListVirtual4();
     int unk04;
     int unk08;
     int unk0c;
@@ -186,23 +186,24 @@ struct AdjustorPrimaryBase
 
 struct AdjustorSecondaryBase
 {
-    virtual void FUN_0060c450();
+    virtual void ForwardNpcSpellListVirtual4();
 };
 
 struct AdjustorThunkHolder : AdjustorPrimaryBase, AdjustorSecondaryBase
 {
 // @fnv 0x0060c450
-    virtual void FUN_0060c450();
+// src: GUESS 0x0060c450 (confidence: low)
+    virtual void ForwardNpcSpellListVirtual4();
     AdjustorThunkHolder();
 };
 
 AdjustorThunkHolder::AdjustorThunkHolder()
 {}
 
-namespace fnv_0060c460 {
+namespace fnv_ForwardNpcAIFormVirtual6 {
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_0060c460();
+    virtual void ForwardNpcAIFormVirtual6();
     int unk04;
     int unk08;
     int unk0C;
@@ -242,7 +243,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_0060c460();
+    virtual void ForwardNpcAIFormVirtual6();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -250,16 +251,16 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x0060c460
 // src: GUESS 0x0060c460 (confidence: low)
-    virtual void AdjustThisAndForward_0060c460();
+    virtual void ForwardNpcAIFormVirtual6();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_0060c460
+}  // namespace fnv_ForwardNpcAIFormVirtual6
 
-namespace fnv_0060c470 {
-// Adjustor (this-adjusting) thunk for FUN_0060c470:
-//     sub ecx, 0x90 ; jmp FUN_00608e00
+namespace fnv_ForwardNpcAIFormVirtual5 {
+// Adjustor (this-adjusting) thunk for ForwardNpcAIFormVirtual5:
+//     sub ecx, 0x90 ; jmp SaveGame
 // MSVC emits such a thunk in the vftable of a class that inherits the same
 // virtual from two bases: the thunk converts the secondary base sub-object
 // pointer back to the primary base pointer by subtracting the size of the
@@ -269,7 +270,7 @@ namespace fnv_0060c470 {
 // emit the vtables and the adjusting thunk.
 struct PrimaryBase
 {
-    virtual void FUN_0060c470();
+    virtual void ForwardNpcAIFormVirtual5();
     int unk04;
     int unk08;
     int unk0C;
@@ -309,19 +310,20 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_0060c470();
+    virtual void ForwardNpcAIFormVirtual5();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x0060c470
-    virtual void FUN_0060c470();
+// src: GUESS 0x0060c470 (confidence: low)
+    virtual void ForwardNpcAIFormVirtual5();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_0060c470
+}  // namespace fnv_ForwardNpcAIFormVirtual5
 
 // Adjustor thunk: sub ecx,0x90 ; jmp <base virtual>.
 // The primary base occupies 0x90 bytes, so the secondary base sub-object starts
@@ -329,7 +331,7 @@ Derived::Derived()
 // virtual slot, moving 'this' back onto the secondary base before the jump.
 struct AdjPrimaryBase
 {
-    virtual void FUN_0060c490();
+    virtual void ForwardNpcAIFormVirtual4();
     int unk04;
     int unk08;
     int unk0C;
@@ -369,27 +371,28 @@ struct AdjPrimaryBase
 
 struct AdjSecondaryBase
 {
-    virtual void FUN_0060c490();
+    virtual void ForwardNpcAIFormVirtual4();
 };
 
 struct AdjDerived : AdjPrimaryBase, AdjSecondaryBase
 {
     AdjDerived();
 // @fnv 0x0060c490
-    virtual void FUN_0060c490();
+// src: GUESS 0x0060c490 (confidence: low)
+    virtual void ForwardNpcAIFormVirtual4();
 };
 
 AdjDerived::AdjDerived()
 {}
 
-namespace fnv_0060c4a0 {
-// Adjustor (this-adjusting) thunk for FUN_0060c4a0: "sub ecx, 0x7c; jmp FUN_00608e00".
+namespace fnv_ForwardNpcSpellListVirtual5 {
+// Adjustor (this-adjusting) thunk for ForwardNpcSpellListVirtual5: "sub ecx, 0x7c; jmp SaveGame".
 // PrimaryBase is the first base (vptr + 30 int fields = 0x7c bytes); SecondaryBase
 // declares the same virtual; Derived derives from both, redeclares the virtual and
 // defines only its constructor, so the compiler emits the adjusting thunk.
 struct PrimaryBase
 {
-    virtual void* FUN_0060c4a0(unsigned int flags);
+    virtual void* ForwardNpcSpellListVirtual5(unsigned int flags);
     int unk04;
     int unk08;
     int unk0C;
@@ -424,16 +427,17 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void* FUN_0060c4a0(unsigned int flags);
+    virtual void* ForwardNpcSpellListVirtual5(unsigned int flags);
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x0060c4a0
-    virtual void* FUN_0060c4a0(unsigned int flags);
+// src: GUESS 0x0060c4a0 (confidence: low)
+    virtual void* ForwardNpcSpellListVirtual5(unsigned int flags);
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_0060c4a0
+}  // namespace fnv_ForwardNpcSpellListVirtual5

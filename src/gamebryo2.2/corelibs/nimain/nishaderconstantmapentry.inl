@@ -1,6 +1,7 @@
 #include "nishaderconstantmapentry_decls.h"
 
 // @fnv 0x00e81ba0
+// src: XBOX_DEBUG_PDB 0x00e81ba0
 // pdb: NiShaderConstantMapEntry::NiShaderConstantMapEntry | NiD3DShaderConstantMap.obj | debug, upstream name already matches, high
 NiShaderConstantMapEntry::NiShaderConstantMapEntry() throw()
     : m_kKey((reinterpret_cast<unsigned char*>(&m_bEnabled)[0] = 1,

@@ -4,7 +4,7 @@
 #include "../../../../include/hkRotation.h"
 
 extern "C" void _ReadWriteBarrier(void);
-extern const float DAT_01011d78;
+extern const float g_fZeroE36120_01011d78;
 
 struct __declspec(align(16)) VUC_Vector4
 {
@@ -27,7 +27,7 @@ typedef ::__m128 WheelUpdateSimd;
 using ::VUC_Vector4;
 using ::VUC_Data;
 using ::hkpVehicleInstance;
-using ::DAT_01011d78;
+using ::g_fZeroE36120_01011d78;
 
 
 
@@ -104,9 +104,9 @@ struct __declspec(align(16)) WheelUpdateCdWheel
 };
 
 
-extern float DAT_01017718;
-extern float DAT_01016248;
-extern VUC_Vector4 DAT_010c71e0;
+extern float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
+extern VUC_Vector4 g_rotationOffset_010c71e0;
 
 }
 
@@ -119,9 +119,9 @@ void hkpVehicleInstance::UpdateVehicle(hkReal dt, const hkpVehicleWheelCollide::
     int i = 0;
     if (i < ((VUC_Data*)self->m_data)->m_iWheelCount)
     {
-        WheelUpdateSimd zero128 = _mm_set_ss(DAT_01011d78);
-        WheelUpdateSimd three128 = _mm_set_ss(DAT_01017718);
-        WheelUpdateSimd half128 = _mm_set_ss(DAT_01016248);
+        WheelUpdateSimd zero128 = _mm_set_ss(g_fZeroE36120_01011d78);
+        WheelUpdateSimd three128 = _mm_set_ss(kFloat_3_01017718);
+        WheelUpdateSimd half128 = _mm_set_ss(kFloat_0p5_01016248);
         const WheelUpdateCdWheel* cdInfo = (const WheelUpdateCdWheel*)det;
         int ci = 0;
         do
@@ -175,7 +175,7 @@ void hkpVehicleInstance::UpdateVehicle(hkReal dt, const hkpVehicleWheelCollide::
                              ::_mm_mul_ps(::_mm_shuffle_ps(v, v, 0xc9), ::_mm_shuffle_ps(qq, qq, 0xd2)));
             cross = ::_mm_mul_ps(cross, w);
             WheelUpdateSimd ww = ::_mm_mul_ps(w, w);
-            ww = ::_mm_add_ps(ww, *(WheelUpdateSimd*)&DAT_010c71e0);
+            ww = ::_mm_add_ps(ww, *(WheelUpdateSimd*)&g_rotationOffset_010c71e0);
             ww = ::_mm_mul_ps(ww, v);
             WheelUpdateSimd term = ::_mm_add_ps(ww, ::_mm_mul_ps(::_mm_shuffle_ps(dot, dot, 0), qq));
             WheelUpdateSimd result = ::_mm_add_ps(cross, term);
@@ -219,7 +219,7 @@ struct Accumulator
     hkVector4 m_vec40;
     hkRotation m_rotation;
 
-    void InitializeFields_00d72030(const Accumulator& other);
+    void CopyVelocityAccumulator(const Accumulator& other);
 };
 
 class AxleParams
@@ -436,7 +436,7 @@ class Vehicle : public hkpVehicleInstance
         reinterpret_cast<Prepare>((*reinterpret_cast<void***>(this))[15])(this, body, contact);
     }
 
-    void ProcessEntries_00e37d60(void* arg1, GroundBody** arg2, Accumulator* arg3, Accumulator* arg4, AxleParams* arg5);
+    void PrepareWheelGroundAccumulators(void* arg1, GroundBody** arg2, Accumulator* arg3, Accumulator* arg4, AxleParams* arg5);
 };
 
 __forceinline void normalizeDirection(hkVector4& v)
@@ -475,11 +475,11 @@ __forceinline void rotateDirection(hkVector4& out, const hkRotation& a, const Ax
 }
 
 // @fnv 0x00e37d60
-// src: GUESS 0x00e37d60 (confidence: low)
+// src: GUESS 0x00e37d60 (confidence: medium)
 // pdb: hkpVehicleInstance::getAxleParams | hkpVehicleInstance.obj | retail, object-file run extension, low
 // pdb params: stepInfo, groundBody, groundAccum, groundAccumAtIntegration, axleParams
 // pdb locals: ax_it, motion, f
-void Vehicle::ProcessEntries_00e37d60(void* arg1, GroundBody** arg2, Accumulator* arg3, Accumulator* arg4, AxleParams* arg5)
+void Vehicle::PrepareWheelGroundAccumulators(void* arg1, GroundBody** arg2, Accumulator* arg3, Accumulator* arg4, AxleParams* arg5)
 {
     int i = 0;
     if (reinterpret_cast<AxleDataView*>(m_data)->m_iWheelCount <= 0)
@@ -541,7 +541,7 @@ void Vehicle::ProcessEntries_00e37d60(void* arg1, GroundBody** arg2, Accumulator
             VelocityVector angVel;
             angVel.setMul4(motion->getInvDeltaTime(), motion->unkA0);
 
-            out2->InitializeFields_00d72030(*out1);
+            out2->CopyVelocityAccumulator(*out1);
             wheelInfo->m_contactBody2 = out2;
 
             rotateDirection(out2->m_contactNormal, out1->m_rotation, angVel.q);

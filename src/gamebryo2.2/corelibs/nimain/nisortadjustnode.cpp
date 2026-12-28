@@ -8,9 +8,9 @@
 #include "../../../../include/NiStream.h"
 
 extern "C" void* NiSortAdjustNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5ed8 (old: g_011f5ed8)
-extern int DAT_010a0384;
-void __fastcall UpdateFields_00c5faa0(void*);
-void __cdecl __Dummy_00b6fef0(void*, unsigned int);
+extern int S_00a953b0_Sort_vtable;
+void __fastcall DestroyDerivedSceneNode(void*);
+void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 
 inline void* __cdecl operator new(unsigned int, void* p) throw()
@@ -84,7 +84,7 @@ inline int& SortAdjustMode(NiSortAdjustNode* node)
 inline NiSortAdjustNode* ConstructSortAdjustNode(void* storage) throw()
 {
     ::new (storage) NiNode(0);
-    *(void**)storage = &DAT_010a0384;
+    *(void**)storage = &S_00a953b0_Sort_vtable;
     NiSortAdjustNode* node = (NiSortAdjustNode*)storage;
     SortAdjustMode(node) = 0;
     return node;
@@ -104,15 +104,15 @@ void* __cdecl NiSortAdjustNode_GetRTTI()
 // @fnv 0x00a95320
 void* __thiscall NiSortAdjustNode::Destructor(unsigned int flags)
 {
-    *(void**)this = &DAT_010a0384;
-    UpdateFields_00c5faa0(this);
+    *(void**)this = &S_00a953b0_Sort_vtable;
+    DestroyDerivedSceneNode(this);
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0xb0);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0xb0);
     return this;
 }
 
 // @fnv 0x00a952a0
-// src: EXE 0x00a952a0
+// src: XBOX_RETAIL_PDB 0x00a952a0
 // pdb: NiSortAdjustNode::CreateObject | NiSortAdjustNode.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiSortAdjustNode_CreateObject()
@@ -121,7 +121,7 @@ void* __cdecl NiSortAdjustNode_CreateObject()
     if (p)
     {
         ::new (p) NiNode(0);
-        *(void**)p = (void*)&DAT_010a0384;
+        *(void**)p = (void*)&S_00a953b0_Sort_vtable;
         SortAdjustMode((NiSortAdjustNode*)p) = 0;
         return p;
     }
@@ -201,7 +201,7 @@ void __fastcall CullSortAdjustNode(NiSortAdjustNode* self, void*, SortAdjustCull
 
 void __cdecl NiNode_ProcessClone();
 // @fnv 0x00a95290
-// src: XBOX_PDB 0x00a95290
+// src: XBOX_DEBUG_PDB 0x00a95290
 // pdb: NiSortAdjustNode::ProcessClone | NiSortAdjustNode.obj | debug, upstream name already matches, high
 // pdb params: kCloning
 void __cdecl NiSortAdjustNode_ProcessClone()

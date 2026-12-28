@@ -1,6 +1,7 @@
 
 #include "tesimagespacemodifiablecountform_decls.h"
 // @fnv 0x005820a0
+// src: XBOX_DEBUG_PDB 0x005820a0
 // pdb: TESImageSpaceModifiableCountForm<6>::InitItem | TESWeather.obj | debug, object-file gap fill, medium
 // pdb params: apOwner
 // pdb locals: i, uitemp
@@ -15,11 +16,11 @@ void TESImageSpaceModifiableCountForm_6_::InitItem(TESForm* owner)
             if (!m_pImageSpaceModifier[i]) {
                 if (owner) {
                     if (((BGSCameraPath*)owner)->HasNameForWarning())
-                        Warning(DAT_0101cc80, formID, owner->GetName());
+                        Warning(str_MASTERFILEUnableToFind_0101cc80, formID, owner->GetName());
                     else
-                        Warning(DAT_0101cc30, formID, owner->GetFormID());
+                        Warning(str_MASTERFILEUnableToFind_0101cc30, formID, owner->GetFormID());
                 } else
-                    Warning(DAT_0101cbe8, formID);
+                    Warning(str_MASTERFILEUnableToFind, formID);
             }
         }
     }

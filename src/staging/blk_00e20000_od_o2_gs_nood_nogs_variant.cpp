@@ -40,8 +40,8 @@ struct SupportResult
 static const __m128 kNegMask = {-0.0f, -0.0f, -0.0f, -0.0f};
 
 // @fnv 0x00e2da40
-// src: GUESS 0x00e2da40 (confidence: low)
-static void hkTransform_UpdateFields_00e2da40(ConvexShapeStub* self, ConvexShapeStub* other, SupportResult* result, const __m128* dir,
+// src: GUESS 0x00e2da40 (confidence: medium)
+static void UpdateBestSupportSeparation(ConvexShapeStub* self, ConvexShapeStub* other, SupportResult* result, const __m128* dir,
                          const hkTransform* xf)
 {
     __m128 negDir = _mm_xor_ps(*dir, kNegMask);
@@ -81,14 +81,14 @@ static void hkTransform_UpdateFields_00e2da40(ConvexShapeStub* self, ConvexShape
 
 void CallerOfIt(ConvexShapeStub* s, ConvexShapeStub* o, SupportResult* r, const __m128* d, const hkTransform* x)
 {
-    hkTransform_UpdateFields_00e2da40(s, o, r, d, x);
-    hkTransform_UpdateFields_00e2da40(o, s, r, d + 1, x);
-    hkTransform_UpdateFields_00e2da40(s, s, r, d + 2, x);
+    UpdateBestSupportSeparation(s, o, r, d, x);
+    UpdateBestSupportSeparation(o, s, r, d + 1, x);
+    UpdateBestSupportSeparation(s, s, r, d + 2, x);
 }
 
 // @fnv 0x00e31180
-// src: GUESS 0x00e31180 (confidence: low)
-void Object_ProcessEntries_00e31180(const float* base, int stride, int count, int mul, int offset, __m128** dst)
+// src: GUESS 0x00e31180 (confidence: high)
+void LoadStridedScalarsAsVectors(const float* base, int stride, int count, int mul, int offset, __m128** dst)
 {
     for (int i = 0; i < count; i++)
         (*dst)[i] = _mm_setr_ps(base[(stride * mul + offset) + i * stride], 0.0f, 0.0f, 0.0f);
@@ -117,17 +117,17 @@ inline void hkRotation::setIdentity()
 class FrameE3B
 {
   public:
-    void ProcessState_00e3b630(const void* pSource);
+    void SetFrameRotationFromQuaternion(const void* pSource);
 
     int m_unk[8];
     hkRotation m_rotation;
-    // 0x00cb2d90 is hkRotation::FUN_00cb2d90 in the shared rotation bindings.
+    // 0x00cb2d90 is hkRotation::hkRotation_set in the shared rotation bindings.
     hkRotation m_pChildAtom;
 };
 
 // @fnv 0x00e3b630
-// src: GUESS 0x00e3b630 (confidence: low)
-void FrameE3B::ProcessState_00e3b630(const void* pSource)
+// src: GUESS 0x00e3b630 (confidence: medium)
+void FrameE3B::SetFrameRotationFromQuaternion(const void* pSource)
 {
     m_rotation.setIdentity();
     m_pChildAtom.hkRotation_set(*static_cast<const hkQuaternion*>(pSource));

@@ -25,6 +25,7 @@ unsigned int BaseProcess::GetAttackChance(Actor* apActor, float afValue1, float 
 }
 
 // @fnv 0x008d1050
+// src: XBOX_DEBUG_PDB 0x008d1050
 // pdb: BaseProcess::FinishLoadGame | BaseProcess.obj | debug, call graph, high
 // pdb params: apLoadGameBuffer
 void BaseProcess::ApplyLoadBuffer(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -33,11 +34,12 @@ void BaseProcess::ApplyLoadBuffer(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x008d1000
+// src: XBOX_RETAIL_PDB 0x008d1000
 // pdb: BaseProcess::InitLoadGame | BaseProcess.obj | retail, upstream name already matches, high
 // pdb params: aiFlags, aiOldFlags, pmob
 void BaseProcess::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    reinterpret_cast<ActorPackageCall*>(&m_kProcessData)->FUN_008c6970(apLoadGameBuffer);
+    reinterpret_cast<ActorPackageCall*>(&m_kProcessData)->InitLoadGame(apLoadGameBuffer);
     if (m_pCachedValues)
         reinterpret_cast<CachedValuesCall*>(m_pCachedValues)->ClearField44();
 }
@@ -66,18 +68,20 @@ void BaseProcess::SetReferenceTarget(Actor* reference)
 }
 
 // @fnv 0x008d1070
+// src: XBOX_RETAIL_PDB 0x008d1070
 // pdb: BaseProcess::Revert | BaseProcess.obj | retail, upstream name already matches, high
 // pdb params: aiFlags, pmob
 void BaseProcess::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     m_fValue1 = -1.0F;
     m_uiStateFlags = 0;
-    reinterpret_cast<ActorPackageCall*>(&m_kProcessData)->FUN_008c6c80(apLoadGameBuffer);
+    reinterpret_cast<ActorPackageCall*>(&m_kProcessData)->Revert(apLoadGameBuffer);
     if (m_pCachedValues)
         reinterpret_cast<CachedValuesCall*>(m_pCachedValues)->ClearField44();
 }
 
 // @fnv 0x008d0f90
+// src: XBOX_RETAIL_PDB 0x008d0f90
 // pdb: BaseProcess::LoadGame | BaseProcess.obj | retail, object-file run extension, high
 // pdb params: aiFlags, aiCurrentFlags, pmob
 // pdb locals: istartBufferPosition, iblockSize, iblockHeader, pheader, pform, icurrentBufferPosition
@@ -93,6 +97,7 @@ void BaseProcess::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x008d0660
+// src: XBOX_RETAIL_PDB 0x008d0660
 // pdb: BaseProcess::Copy | BaseProcess.obj | retail, upstream name already matches, high
 // pdb params: apProcess
 // pdb locals: pcopyHigh, pcopyMiddleLow, phigh, pcopyMiddleHigh, pmiddleHigh, pcopyLow, pmiddleLow, plow
@@ -108,14 +113,14 @@ void BaseProcess::Copy(BaseProcess* apProcess)
     void* sourceThird;
     void* sourceLow;
     void* thisLow;
-    thisThird = __RTDynamicCast(apProcess, 0, &DAT_0118a6b8, &DAT_0118a6d4, 0);
-    sourceLow = __RTDynamicCast(apProcess, 0, &DAT_0118a6b8, &DAT_0118c64c, 0);
-    thisMiddleHigh = __RTDynamicCast(apProcess, 0, &DAT_0118a6b8, &DAT_011a3668, 0);
-    sourceMiddleHigh = __RTDynamicCast(apProcess, 0, &DAT_0118a6b8, &DAT_011a364c, 0);
-    thisSecond = __RTDynamicCast(this, 0, &DAT_0118a6b8, &DAT_0118a6d4, 0);
-    sourceSecond = __RTDynamicCast(this, 0, &DAT_0118a6b8, &DAT_0118c64c, 0);
-    sourceThird = __RTDynamicCast(this, 0, &DAT_0118a6b8, &DAT_011a3668, 0);
-    thisLow = __RTDynamicCast(this, 0, &DAT_0118a6b8, &DAT_011a364c, 0);
+    thisThird = __RTDynamicCast(apProcess, 0, &RTTI_BaseProcess, &RTTI_HighProcess, 0);
+    sourceLow = __RTDynamicCast(apProcess, 0, &RTTI_BaseProcess, &RTTI_MiddleHighProcess, 0);
+    thisMiddleHigh = __RTDynamicCast(apProcess, 0, &RTTI_BaseProcess, &RTTI_MiddleLowProcess, 0);
+    sourceMiddleHigh = __RTDynamicCast(apProcess, 0, &RTTI_BaseProcess, &RTTI_LowProcess, 0);
+    thisSecond = __RTDynamicCast(this, 0, &RTTI_BaseProcess, &RTTI_HighProcess, 0);
+    sourceSecond = __RTDynamicCast(this, 0, &RTTI_BaseProcess, &RTTI_MiddleHighProcess, 0);
+    sourceThird = __RTDynamicCast(this, 0, &RTTI_BaseProcess, &RTTI_MiddleLowProcess, 0);
+    thisLow = __RTDynamicCast(this, 0, &RTTI_BaseProcess, &RTTI_LowProcess, 0);
     if (thisThird)
     {
         if (reinterpret_cast<BaseProcess*>(thisThird)->GetProcessBlendAmount() > 0.0)
@@ -136,7 +141,7 @@ void BaseProcess::Copy(BaseProcess* apProcess)
         reinterpret_cast<MiddleHighProcessCall*>(thisSecond)
             ->CopyProcessDataFrom(reinterpret_cast<MiddleHighProcessCall*>(thisThird));
     if (sourceSecond && sourceLow)
-        reinterpret_cast<CopyCall00914c60*>(sourceSecond)->MiddleHighProcess_MiddleHighCopy(reinterpret_cast<CopyCall00914c60*>(sourceLow));
+        reinterpret_cast<MiddleHighProcess_CopyCall*>(sourceSecond)->MiddleHighProcess_MiddleHighCopy(reinterpret_cast<MiddleHighProcess_CopyCall*>(sourceLow));
     if (sourceThird && thisMiddleHigh)
         reinterpret_cast<CachedValuesCopyCall*>(sourceThird)
             ->Copy(reinterpret_cast<CachedValuesCopyCall*>(thisMiddleHigh));
@@ -148,29 +153,29 @@ void BaseProcess::Copy(BaseProcess* apProcess)
             ->HandlePackageChange(reinterpret_cast<LowProcessCachedCopyCall*>(apProcess->m_pCachedValues));
 }
 
-struct FUN_0049bb50_shell : public ActorPackageContext
+struct AddToProcedureIndex_Class : public ActorPackageContext
 {
     void AddToOffset(int);
 };
 
 // @fnv 0x0049bb50
-void FUN_0049bb50_shell::AddToOffset(int aiOffset)
+void AddToProcedureIndex_Class::AddToOffset(int aiOffset)
 {
     *(int*)((char*)this + 0xc) += aiOffset;
 }
 
-struct Dummy_00527770
+struct NiTMap_unsigned_int_TESObjectREFR_NiTMap_Dummy
 {
     void NiTMap_unsigned_int_TESObjectREFR_NiTMap(int arg);
 };
 
-// Calls FUN_00527770 with 0x25, sets the first pointer to "@kR", and zeroes the ints at offsets 16 and 20 before returning pThis.
+// Calls NiTMap_unsigned_int_TESObjectREFR_NiTMap with 0x25, sets the first pointer to "@kR", and zeroes the ints at offsets 16 and 20 before returning pThis.
 // @fnv 0x00526b00
-// src: EXE 0x00526b00
+// src: XBOX_RETAIL_PDB 0x00526b00
 // pdb: LoadedReferenceMap::LoadedReferenceMap | BGSLoadedReferenceCollection.obj | retail, upstream name already matches, high
 void* __fastcall LoadedReferenceMap_LoadedReferenceMap(void* pThis)
 {
-    ((Dummy_00527770*)pThis)->NiTMap_unsigned_int_TESObjectREFR_NiTMap(0x25);
+    ((NiTMap_unsigned_int_TESObjectREFR_NiTMap_Dummy*)pThis)->NiTMap_unsigned_int_TESObjectREFR_NiTMap(0x25);
     *(const char**)pThis = "@kR";
     *((int*)pThis + 4) = 0;
     *((int*)pThis + 5) = 0;
@@ -189,6 +194,7 @@ int BaseProcess::GetCurrentProcedure() const
 void __fastcall DeleteData(void* pThis);
 
 // @fnv 0x008d0640
+// src: XBOX_DEBUG_PDB 0x008d0640
 // pdb: BaseProcess::~BaseProcess | BaseProcess.obj | debug, upstream name already matches, high
 BaseProcess::~BaseProcess()
 {
@@ -201,18 +207,18 @@ void __fastcall ClearField44(int param_1)
     *reinterpret_cast<int*>(param_1 + 0x44) = 0;
 }
 
-struct FUN_00524b60_shell
+struct GetAmmoPerShot_Class
 {
     unsigned char __thiscall GetByteAt102();
 };
 
 // @fnv 0x00524b60
-unsigned char __thiscall FUN_00524b60_shell::GetByteAt102()
+unsigned char __thiscall GetAmmoPerShot_Class::GetByteAt102()
 {
     return *(unsigned char*)((char*)this + 0x102);
 }
 
-extern float DAT_01085df0;
+extern float kFloat_3p40282e38;
 
 
 // @fnv 0x008d02d0
@@ -220,7 +226,7 @@ double BaseProcess::GetActorValueAtIndex(Actor* apActor, DetectionListType abWhi
 {
     (void)apActor;
     (void)abWhichList;
-    return -DAT_01085df0;
+    return -kFloat_3p40282e38;
 }
 
 struct TESIdleForm;
@@ -403,6 +409,7 @@ typedef char _sizecheck_TESChildCell[sizeof(TESChildCell) == 4 ? 1 : -1];
 #line 400
 
 // @fnv 0x008d0370
+// src: XBOX_RETAIL_PDB 0x008d0370
 bool BaseProcess::SetCurrentAmmunition(InventoryStackRecord* apForm)
 {
     return 0;
@@ -417,6 +424,7 @@ float BaseProcess::GetDistanceBetweenActors(Actor* apActor, Actor* apTarget)
 
 
 // @fnv 0x008d05f0
+// src: EXE 0x008d05f0
 float BaseProcess::GetPermanentActorValueFloat(ActorValue::Index aiWhich)
 {
     return 0.0f;
@@ -443,6 +451,7 @@ int BaseProcess::GetKnockedState()
 }
 
 // @fnv 0x008cc730
+// src: XBOX_RETAIL_PDB 0x008cc730
 void BaseProcess::Move(MobileObject* apRef, NiPoint3 akSource)
 {}
 
@@ -462,13 +471,13 @@ NiPoint3 BaseProcess::GetActorNodePosition(Actor* apActor, DetectionListType abW
 
 
 struct DetectionViewData;
-struct FUN_008d0340_s
+struct BaseProcess_InsertIntoDetectionList_Class
 {
     DetectionViewData* BaseProcess_InsertIntoDetectionList(Actor*, int, bool, int, int, bool, bool);
 };
 // @fnv 0x008d0340
 // src: COMMUNITY 0x008d0340
-DetectionViewData* FUN_008d0340_s::BaseProcess_InsertIntoDetectionList(Actor* apactor, int aedetect, bool abLineSight, int aiLevel,
+DetectionViewData* BaseProcess_InsertIntoDetectionList_Class::BaseProcess_InsertIntoDetectionList(Actor* apactor, int aedetect, bool abLineSight, int aiLevel,
                                                 int abWhichList, bool ab360view, bool abcombat)
 {
     return 0;
@@ -482,14 +491,14 @@ void BaseProcess::ProcessEquipmentRequest(Actor* apActor, bool abEquip, TESBound
 
 // The shared AssignCharacterController takes a reference, but this entry destroys
 // a value parameter. Keep only this unsupported declaration until that signature is shared.
-struct FUN_008d04d0_s
+struct BaseProcess_SetCharacterController_Class
 {
     void BaseProcess_SetCharacterController(GO apCon);
 };
 
 // @fnv 0x008d04d0
 // src: COMMUNITY 0x008d04d0
-void FUN_008d04d0_s::BaseProcess_SetCharacterController(GO apCon)
+void BaseProcess_SetCharacterController_Class::BaseProcess_SetCharacterController(GO apCon)
 {}
 
 // @fnv 0x008d04f0
@@ -535,28 +544,31 @@ void BaseProcess::SetActorSoundHandle(unsigned int a, BSSoundHandle d)
 {}
 
 // @fnv 0x008d0600
+// src: EXE 0x008d0600
 void BaseProcess::SetTargetReferenceByIndex(HeadTrackType a, TESObjectREFR* b)
 {}
 
-struct FUN_008c64d0_target
+struct ActorPackage_target
 {
     void ActorPackage_InitLoadGame(unsigned int, unsigned int);
 };
 
 // Forwards the new and old flag values to the object at offset 4 of this shell.
 // @fnv 0x008d0e60
+// src: XBOX_DEBUG_PDB 0x008d0e60
 // pdb: BaseProcess::InitLoadGame | BaseProcess.obj | debug, object-file gap fill, medium
 // pdb params: aiFlags, aiOldFlags, pmob
 void BaseProcess::InitLoadGameTES(unsigned int aiFlags, unsigned int aiOldFlags, MobileObject* pmob)
 {
-    ((FUN_008c64d0_target*)((char*)this + 4))->ActorPackage_InitLoadGame(aiFlags, aiOldFlags);
+    ((ActorPackage_target*)((char*)this + 4))->ActorPackage_InitLoadGame(aiFlags, aiOldFlags);
 }
 
-struct FUN_008c65d0_target
+struct SaveGame_target
 {
     void SavePackage(BGSSaveFormBuffer*);
 };
 // @fnv 0x008d0f30
+// src: XBOX_RETAIL_PDB 0x008d0f30
 // pdb: BaseProcess::SaveGame | BaseProcess.obj | retail, object-file run extension, high
 // pdb params: aiFlags, pmob
 // pdb locals: itempStartPosition, iblockSize, pblockSize, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition
@@ -565,22 +577,23 @@ void BaseProcess::SaveGameBGS(BGSSaveGameBuffer* apSaveGameBuffer)
     reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->SaveData((char*)this + 0x1c, 4, 0);
     reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->SaveData((char*)this + 0x20, 4, 0);
     reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->SaveData((char*)this + 0x24, 4, 0);
-    ((FUN_008c65d0_target*)((char*)this + 4))->SavePackage(reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer));
+    ((SaveGame_target*)((char*)this + 4))->SavePackage(reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer));
 }
 
-struct FUN_008c65a0_shell
+struct ActorPackage_View
 {
     void ActorPackage_Revert(int);
 };
 // @fnv 0x008d0f10
+// src: XBOX_DEBUG_PDB 0x008d0f10
 // pdb: BaseProcess::Revert | BaseProcess.obj | debug, object-file gap fill, medium
 // pdb params: aiFlags, pmob
 void BaseProcess::RevertTES(unsigned int aiFlags, MobileObject* pmob)
 {
-    ((FUN_008c65a0_shell*)&m_kProcessData)->ActorPackage_Revert(aiFlags);
+    ((ActorPackage_View*)&m_kProcessData)->ActorPackage_Revert(aiFlags);
 }
 
-namespace fnv_008d0900 {
+namespace fnv_GetSaveSize {
 struct FormIDEntry
 {
     unsigned int iFormID;
@@ -592,14 +605,14 @@ struct FormIDEntry
 
 typedef TESSaveLoadGame SaveManager;
 
-extern SaveManager* DAT_011de45c;
+extern SaveManager* g_TESSaveLoadGame_011de45c_2;
 
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* Bool();
 };
 
-extern GlobalObject_0045cf30 g_011de4e8;
+extern ConstructBoolSetting_GlobalObject bDebugSaveBuffer;
 
 // Exe 0x008d0900: unit-local BaseprocessInterfaceView view used by this matched implementation.
 struct BaseprocessInterfaceView
@@ -607,47 +620,48 @@ struct BaseprocessInterfaceView
     static void __cdecl PrintDebugMessage(const char* format, ...);
 };
 
-struct FUN_008c61a0_Class
+struct ActorPackage
 {
     unsigned short ComputeTotal(unsigned int aiFlags);
 };
 
-TESForm* _ref_004839c0(unsigned int iFormID);
+TESForm* GetFormByNumericID_004839c0(unsigned int iFormID);
 
 
 // Accumulates a save-size value from the save manager, a virtual call on this+4, and a constant, logging the delta when the debug flag is set.
 // @fnv 0x008d0900
+// src: XBOX_RETAIL_PDB 0x008d0900
 // pdb: BaseProcess::GetSaveSize | BaseProcess.obj | retail, upstream name already matches, high
 // pdb params: aiFlags, pmob
 // pdb locals: isize, itempStartSize, pheader, pform
-}  // namespace fnv_008d0900
+}  // namespace fnv_GetSaveSize
 
 unsigned short BaseProcess::GetSaveSize(unsigned int aiFlags, MobileObject* pmob)
 {
     unsigned short pform;
     unsigned short pheader;
-    fnv_008d0900::FormIDEntry* isize;
+    fnv_GetSaveSize::FormIDEntry* isize;
     TESForm* itempStartSize;
 
     pform = 0;
     pheader = pform;
 
-    if (fnv_008d0900::DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (fnv_GetSaveSize::g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         pform += 4;
         pform += 2;
     }
 
-    pform += reinterpret_cast<fnv_008d0900::FUN_008c61a0_Class*>(reinterpret_cast<unsigned char*>(this) + 4)->ComputeTotal(aiFlags);
+    pform += reinterpret_cast<fnv_GetSaveSize::ActorPackage*>(reinterpret_cast<unsigned char*>(this) + 4)->ComputeTotal(aiFlags);
     pform += 4;
 
-    if (*fnv_008d0900::g_011de4e8.Bool())
+    if (*fnv_GetSaveSize::bDebugSaveBuffer.Bool())
     {
-        isize = static_cast<fnv_008d0900::FormIDEntry*>(fnv_008d0900::DAT_011de45c->GetHitSound());
+        isize = static_cast<fnv_GetSaveSize::FormIDEntry*>(fnv_GetSaveSize::g_TESSaveLoadGame_011de45c_2->GetHitSound());
         if (isize)
         {
-            itempStartSize = fnv_008d0900::_ref_004839c0(isize->iFormID);
-            fnv_008d0900::BaseprocessInterfaceView::PrintDebugMessage(
+            itempStartSize = fnv_GetSaveSize::GetFormByNumericID_004839c0(isize->iFormID);
+            fnv_GetSaveSize::BaseprocessInterfaceView::PrintDebugMessage(
                 "GetSaveSize(): %-5i for form %08X %s with flags %08X ending at line %i in file %s",
                 static_cast<unsigned int>(pform) - pheader, isize->iFormID, itempStartSize->GetName(),
                 *reinterpret_cast<unsigned int*>(isize->iFlags), 0xE8,
@@ -655,7 +669,7 @@ unsigned short BaseProcess::GetSaveSize(unsigned int aiFlags, MobileObject* pmob
         }
         else
         {
-            fnv_008d0900::BaseprocessInterfaceView::PrintDebugMessage("GetSaveSize(): %-5i ending at line %i in file %s",
+            fnv_GetSaveSize::BaseprocessInterfaceView::PrintDebugMessage("GetSaveSize(): %-5i ending at line %i in file %s",
                                          static_cast<unsigned int>(pform) - pheader, 0xE8,
                                          "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\AI\\BaseProcess.cpp");
         }
@@ -676,29 +690,30 @@ void BaseProcess::SetProcessTarget(MobileObject*, int aiValue)
     SetPackageExecutionState(aiValue);
 }
 
-extern char DAT_01184920[];
-extern char DAT_011846d4[];
-extern void* DAT_011dea3c;
+extern char RTTI_MobileObject[];
+extern char RTTI_Actor[];
+extern void* g_thePlayer_011dea3c_2;
 
-void* __cdecl FUN_00ec43fb(void*, int, char*, char*, int);
+void* __cdecl FNV_DynamicCast_00ec43fb(void*, int, char*, char*, int);
 
-struct FUN_008a6ce0_shell
+struct Actor_View
 {
     void Actor_EvaluatePackage(int, int);
 };
 
 
 // @fnv 0x008d0e80
+// src: XBOX_DEBUG_PDB 0x008d0e80
 // pdb: BaseProcess::FinishInitLoadGame | BaseProcess.obj | debug, object-file gap fill, medium
 // pdb params: aiFlags, aiOldFlags, pmob
 // pdb locals: pactor
 void BaseProcess::FinishLoadGameTES(unsigned int aiUnused1, unsigned int aiUnused2, MobileObject* p3)
 {
-    void* t = FUN_00ec43fb(p3, 0, DAT_01184920, DAT_011846d4, 0);
-    if (t != 0 && t != DAT_011dea3c && this->GetCurrentPackage() == 0 && static_cast<const BaseProcess*>(this)->GetPackageInfoValue() == -1)
+    void* t = FNV_DynamicCast_00ec43fb(p3, 0, RTTI_MobileObject, RTTI_Actor, 0);
+    if (t != 0 && t != g_thePlayer_011dea3c_2 && this->GetCurrentPackage() == 0 && static_cast<const BaseProcess*>(this)->GetPackageInfoValue() == -1)
     {
         this->SetAnimationState(0u);
-        ((FUN_008a6ce0_shell*)t)->Actor_EvaluatePackage(1, 1);
+        ((Actor_View*)t)->Actor_EvaluatePackage(1, 1);
     }
 }
 
@@ -721,16 +736,16 @@ class TimeGlobal
   public:
     unsigned int GetTimeStamp();
 };
-class GlobalObject_0045cf30
+class ConstructBoolSetting_GlobalObject
 {
   public:
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
-extern const char DAT_010865e0[];
-extern const char DAT_010153a0[];
-extern const char DAT_0101536c[];
-extern const char DAT_01015318[];
+extern ConstructBoolSetting_GlobalObject bDebugSaveBuffer;
+extern const char str_DFallout3PlatformsCommonCodeFallout[];
+extern const char str_SaveGameForFormWithFlagsEndingAtLine[];
+extern const char str_SaveGameEndingAtLineInFile[];
+extern const char str_SAVELOADSaveGameBlockInFileOnLineIs[];
 void __cdecl ProgramFlow(const char*, ...);
 void __cdecl FNV_Warning(const char*, ...);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
@@ -827,7 +842,7 @@ struct FormView
     virtual const char* Describe();
 };
 // @fnv 0x008d0a10
-// src: COMMUNITY 0x008d0a10
+// src: XBOX_RETAIL_PDB 0x008d0a10
 // pdb: BaseProcess::SaveGame | BaseProcess.obj | retail, object-file gap fill, high
 // pdb params: aiFlags, pmob
 // pdb locals: itempStartPosition, iblockSize, pblockSize, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition
@@ -836,7 +851,7 @@ void SavedProcess::BaseProcess_SaveGameTES(unsigned int aiFlags, unsigned int pm
     unsigned short length = 0;
     unsigned int* begin = 0;
     unsigned int initial = ((TimeGlobal*)g_TESSaveLoadGame)->GetTimeStamp();
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
         initial = ((TimeGlobal*)g_TESSaveLoadGame)->GetTimeStamp();
     if (((TESSaveLoadGameHelper*)g_TESSaveLoadGame)->TESSaveLoadGame_UseSaveGameBlocks())
     {
@@ -847,42 +862,42 @@ void SavedProcess::BaseProcess_SaveGameTES(unsigned int aiFlags, unsigned int pm
     }
     data.TESSaveLoadGame_SaveGameDataOLDEndian(aiFlags);
     ((TESSaveLoadGameHelper*)g_TESSaveLoadGame)->TESSaveLoadGame_SaveGameDataOLD(&unk1c, 4);
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
         unsigned int header = ((TimeGlobal*)g_TESSaveLoadGame)->GetTimeStamp();
         SaveHeaderView* end = ((TESSaveLoadGameHelper*)g_TESSaveLoadGame)->GetHitSound();
         if (end)
         {
             TESForm* form = TESForm_GetFormByNumericID(end->id);
-            ProgramFlow(DAT_010153a0, header - initial, end->id, ((FormView*)form)->Describe(),
-                         *(unsigned int*)&end->flags, 0xf9, DAT_010865e0);
+            ProgramFlow(str_SaveGameForFormWithFlagsEndingAtLine, header - initial, end->id, ((FormView*)form)->Describe(),
+                         *(unsigned int*)&end->flags, 0xf9, str_DFallout3PlatformsCommonCodeFallout);
         }
         else
-            ProgramFlow(DAT_0101536c, header - initial, 0xf9, DAT_010865e0);
+            ProgramFlow(str_SaveGameEndingAtLineInFile, header - initial, 0xf9, str_DFallout3PlatformsCommonCodeFallout);
     }
     if (((TESSaveLoadGameHelper*)g_TESSaveLoadGame)->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int uiTimestamp = ((TimeGlobal*)g_TESSaveLoadGame)->GetTimeStamp();
         unsigned int finalPosition = (unsigned int)begin;
         if (uiTimestamp > finalPosition + 65535)
-            FNV_Warning(DAT_01015318, DAT_010865e0, 0xf9);
+            FNV_Warning(str_SAVELOADSaveGameBlockInFileOnLineIs, str_DFallout3PlatformsCommonCodeFallout, 0xf9);
         *(unsigned short*)begin = (unsigned short)(uiTimestamp - finalPosition);
     }
 }
 
-namespace fnv_008d0bc0 {
-extern "C" char DAT_011de45c;
+namespace fnv_LoadGame {
+extern "C" char g_TESSaveLoadGame_011de45c_2;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" char DAT_010865e0 __asm__("_DAT_010865e0");
+extern "C++" char str_DFallout3PlatformsCommonCodeFallout __asm__("_DAT_010865e0");
 #else
-extern "C" char DAT_010865e0;
+extern "C" char str_DFallout3PlatformsCommonCodeFallout;
 #endif
-extern "C" char DAT_01015718;
-extern "C" char DAT_010156a8;
-extern "C" char DAT_01015588;
-extern "C" char DAT_01015500;
-extern "C" char DAT_010154a0;
-extern "C" char DAT_01015440;
+extern "C" char str_SAVELOADLoadGameBufferErrorBlock_01015718;
+extern "C" char str_SAVELOADLoadGameBufferErrorBlock;
+extern "C" char str_SAVELOADLoadGameBufferOverrunOfBytes_01015588;
+extern "C" char str_SAVELOADLoadGameBufferUnderrunOf_01015500;
+extern "C" char str_SAVELOADLoadGameBufferOverrunOfBytes;
+extern "C" char str_SAVELOADLoadGameBufferUnderrunOf;
 struct Record8d
 {
     unsigned id;
@@ -893,8 +908,8 @@ struct Reader8d
     bool TESSaveLoadGame_UseSaveGameBlocks();
     void TESSaveLoadGame_LoadGameDataOLD(void*, unsigned);
     Record8d* BGSProjectile_GetExplosion();
-    unsigned char FUN_008df040();
-    unsigned FUN_00825c00();
+    unsigned char Version();
+    unsigned GetSection_00825c00();
 };
 struct Object8d
 {
@@ -980,7 +995,7 @@ Object8d* __cdecl TESForm_GetFormByNumericID(unsigned);
 void __cdecl Warning_005b5e40(const char*, ...);
 struct Base8d
 {
-    void FUN_008c6320(void*, void*);
+    void LoadGame_008c6320(void*, void*);
 };
 struct Target8d
 {
@@ -990,8 +1005,9 @@ struct Target8d
     unsigned field;
     void LoadAndValidate(void*, void*, void*);
 };
-// Reads a tag and count from the reader, calls base.FUN_008c6320, reads field, then logs size mismatches between the recorded and actual block length.
+// Reads a tag and count from the reader, calls base.LoadGame_008c6320, reads field, then logs size mismatches between the recorded and actual block length.
 // @fnv 0x008d0bc0
+// src: XBOX_RETAIL_PDB 0x008d0bc0
 // pdb: BaseProcess::LoadGame | BaseProcess.obj | retail, string-set bridge, high
 // pdb params: aiFlags, aiCurrentFlags, pmob
 // pdb locals: istartBufferPosition, iblockSize, iblockHeader, pheader, pform, icurrentBufferPosition
@@ -999,44 +1015,44 @@ void Target8d::LoadAndValidate(void* aiFlags, void* aiCurrentFlags, void* pmob)
 {
     unsigned short count = 0;
     unsigned start = 0;
-    if ((*(Reader8d**)&DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    if ((*(Reader8d**)&g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned tag;
-        (*(Reader8d**)&DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&tag, 4);
+        (*(Reader8d**)&g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_LoadGameDataOLD(&tag, 4);
         if (tag != 0x424c4f4b)
         {
-            Record8d* record = (*(Reader8d**)&DAT_011de45c)->BGSProjectile_GetExplosion();
+            Record8d* record = (*(Reader8d**)&g_TESSaveLoadGame_011de45c_2)->BGSProjectile_GetExplosion();
             if (record)
             {
                 Object8d* object = TESForm_GetFormByNumericID(record->id);
-                Warning_005b5e40(&DAT_01015718, &DAT_010865e0, 0x104, record->id, object->name(),
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferErrorBlock_01015718, &str_DFallout3PlatformsCommonCodeFallout, 0x104, record->id, object->name(),
                              *(unsigned char*)((char*)record + 9), *(unsigned*)((char*)record + 5));
             }
             else
             {
-                Warning_005b5e40(&DAT_010156a8, &DAT_010865e0, 0x104, (*(Reader8d**)&DAT_011de45c)->FUN_008df040());
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferErrorBlock, &str_DFallout3PlatformsCommonCodeFallout, 0x104, (*(Reader8d**)&g_TESSaveLoadGame_011de45c_2)->Version());
             }
         }
-        start = (*(Reader8d**)&DAT_011de45c)->FUN_00825c00();
-        (*(Reader8d**)&DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&count, 2);
+        start = (*(Reader8d**)&g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        (*(Reader8d**)&g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_LoadGameDataOLD(&count, 2);
     }
-    base.FUN_008c6320(aiFlags, aiCurrentFlags);
-    (*(Reader8d**)&DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&field, 4);
-    if ((*(Reader8d**)&DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    base.LoadGame_008c6320(aiFlags, aiCurrentFlags);
+    (*(Reader8d**)&g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_LoadGameDataOLD(&field, 4);
+    if ((*(Reader8d**)&g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned end = (*(Reader8d**)&DAT_011de45c)->FUN_00825c00();
-        Record8d* record = (*(Reader8d**)&DAT_011de45c)->BGSProjectile_GetExplosion();
+        unsigned end = (*(Reader8d**)&g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        Record8d* record = (*(Reader8d**)&g_TESSaveLoadGame_011de45c_2)->BGSProjectile_GetExplosion();
         if (record)
         {
             Object8d* object = TESForm_GetFormByNumericID(record->id);
             if (end > start + count)
             {
-                Warning_005b5e40(&DAT_01015588, end - (start + count), &DAT_010865e0, 0x109, record->id, object->name(),
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferOverrunOfBytes_01015588, end - (start + count), &str_DFallout3PlatformsCommonCodeFallout, 0x109, record->id, object->name(),
                              *(unsigned char*)((char*)record + 9), *(unsigned*)((char*)record + 5));
             }
             else if (end < start + count)
             {
-                Warning_005b5e40(&DAT_01015500, start + count - end, &DAT_010865e0, 0x109, record->id, object->name(),
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferUnderrunOf_01015500, start + count - end, &str_DFallout3PlatformsCommonCodeFallout, 0x109, record->id, object->name(),
                              *(unsigned char*)((char*)record + 9), *(unsigned*)((char*)record + 5));
             }
         }
@@ -1044,16 +1060,16 @@ void Target8d::LoadAndValidate(void* aiFlags, void* aiCurrentFlags, void* pmob)
         {
             if (end > start + count)
             {
-                Warning_005b5e40(&DAT_010154a0, end - (start + count), &DAT_010865e0, 0x109,
-                             (*(Reader8d**)&DAT_011de45c)->FUN_008df040());
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferOverrunOfBytes, end - (start + count), &str_DFallout3PlatformsCommonCodeFallout, 0x109,
+                             (*(Reader8d**)&g_TESSaveLoadGame_011de45c_2)->Version());
             }
             else if (end < start + count)
             {
-                Warning_005b5e40(&DAT_01015440, start + count - end, &DAT_010865e0, 0x109,
-                             (*(Reader8d**)&DAT_011de45c)->FUN_008df040());
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferUnderrunOf, start + count - end, &str_DFallout3PlatformsCommonCodeFallout, 0x109,
+                             (*(Reader8d**)&g_TESSaveLoadGame_011de45c_2)->Version());
             }
         }
     }
 }
-}  // namespace fnv_008d0bc0
+}  // namespace fnv_LoadGame
 

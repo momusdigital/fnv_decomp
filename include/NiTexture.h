@@ -82,11 +82,11 @@ class NiTexture : public NiObjectNET
     unsigned int GetRenderedWidth();
     unsigned int GetRenderedHeight();
 
-    NiFixedString* FUN_00413f40();
-    TextureAccessor* FUN_0059bb30();
+    NiFixedString* GetName_Class();
+    TextureAccessor* GetThreadID_0059bb30();
     int NiTexture_GetTextureQualityLevel();
-    int FUN_00726070();
-    NiTexture* FUN_0055b980();
+    int BSstrcat_00726070();
+    NiTexture* GetText_0055b980();
     NiTexture* BSFaceGenImage_GetCompressedImage(float afUncompressedMin, float afUncompressedMax, float afScale, void* aFormat);
     const ExtraName& GetFilename_00a62660();
 

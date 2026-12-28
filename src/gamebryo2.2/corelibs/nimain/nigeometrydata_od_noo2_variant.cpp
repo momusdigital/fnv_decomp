@@ -70,7 +70,7 @@ class ShaderOwner
 };
 
 // @fnv 0x00539ef0
-// src: COMMUNITY 0x00539ef0
+// src: XBOX_DEBUG_PDB 0x00539ef0
 // pdb: NiGeometry::SetAdditionalGeometryData | TESLand.obj | debug, upstream name already matches, high
 // pdb params: pkData
 void ShaderOwner::NiGeometry_SetAdditionalGeometryData(NiGPUProgram* pkData)

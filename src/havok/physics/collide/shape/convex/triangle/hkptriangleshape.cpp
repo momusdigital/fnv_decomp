@@ -61,7 +61,7 @@ extern "C" LocalM128 _mm_setzero_ps(void);
 #include "../../../../../../../include/hkSimdReal.h"
 #include "../../../../../../../include/hkVector4_S.h"
 
-extern char const* const g_01268970_arg1;
+extern char const* const hkpConvexTransformShapeBaseClass_arg1;
 
 void __cdecl hkReferencedObject_calcContentStatistics(char const*, char const* const*);
 
@@ -69,7 +69,7 @@ void __cdecl hkReferencedObject_calcContentStatistics(char const*, char const* c
 // src: XBOX_PDB 0x00d1fee0
 void __cdecl hkpTriangleShape_calcContentStatistics(char const* arg1, char const* const* arg2)
 {
-    hkReferencedObject_calcContentStatistics(arg1, &g_01268970_arg1);
+    hkReferencedObject_calcContentStatistics(arg1, &hkpConvexTransformShapeBaseClass_arg1);
 }
 
 // The triangle has three collision spheres, plus three for its extrusion.
@@ -93,9 +93,9 @@ int __cdecl ExtractEdge(unsigned short weldingInfo, int edge)
     return getSingleEdgeBitcode(weldingInfo, edge);
 }
 
-extern float DAT_0106c2e0;
+extern float kFloat_0p333333;
 
-// Stores the sum of the three vertices multiplied by DAT_0106c2e0 into out.
+// Stores the sum of the three vertices multiplied by kFloat_0p333333 into out.
 // The shared triangle header omits GetCentre; this adapter adds its declaration without storage.
 class TriangleCentre : public hkpTriangleShape {
 public:
@@ -108,7 +108,7 @@ void TriangleCentre::GetCentre(hkVector4* out)
     _mm_store_ps(&out->x, sum);
     LocalM128 total = _mm_add_ps(*(const LocalM128*)&m_kVertexC, sum);
     _mm_store_ps(&out->x, total);
-    LocalM128 half = _mm_load_ss(&DAT_0106c2e0);
+    LocalM128 half = _mm_load_ss(&kFloat_0p333333);
     half = _mm_shuffle_ps(half, half, 0);
     _mm_store_ps(&out->x, _mm_mul_ps(half, total));
 }
@@ -120,9 +120,9 @@ void hkpTriangleShape::GetFirstVertex(hkVector4& dst) const
     *(LocalM128*)&dst = v;
 }
 
-extern const float DAT_01011d78;
-extern const float DAT_01017718;
-extern const float DAT_01016248;
+extern const float g_fZeroE36120_01011d78;
+extern const float kFloat_3_01017718;
+extern const float kFloat_0p5_01016248;
 
 // Computes the normalized cross product of two edge vectors and writes the result to out.
 // @fnv 0x00d1ff80
@@ -145,10 +145,10 @@ static __declspec(noinline) void Object_ComputeNormalizedCrossProduct(const Loca
     LocalM128 length = _mm_add_ss(_mm_shuffle_ps(squaredComponents, squaredComponents, 0xaa), xy);
     LocalM128 r = _mm_rsqrt_ss(length);
     LocalM128 r2 = _mm_mul_ss(_mm_mul_ss(length, r), r);
-    LocalM128 zero = _mm_set_ss(DAT_01011d78);
+    LocalM128 zero = _mm_set_ss(g_fZeroE36120_01011d78);
     LocalM128 mask = _mm_cmpeq_ss(length, zero);
-    LocalM128 delta = _mm_sub_ss(_mm_set_ss(DAT_01017718), r2);
-    LocalM128 newtonFactor = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248), r), delta);
+    LocalM128 delta = _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), r2);
+    LocalM128 newtonFactor = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248), r), delta);
     LocalM128 scale = _mm_andnot_ps(mask, newtonFactor);
     *apNormal = _mm_mul_ps(_mm_shuffle_ps(scale, scale, 0), crossProduct);
 }
@@ -160,7 +160,7 @@ void invokeTriangleNormal() { Object_ComputeNormalizedCrossProduct(inputA, input
 
 struct SimdVector {
     union { LocalM128 value; float component[4]; };
-    void setTransformedPos_00c7f640(const void* transform, const SimdVector& vertex);
+    void SetTransformedPoint_00c7f640(const void* transform, const SimdVector& vertex);
     __forceinline void lower(const SimdVector& a, const SimdVector& b) { value = _mm_min_ps(a.value, b.value); }
     __forceinline void upper(const SimdVector& a, const SimdVector& b) { value = _mm_max_ps(a.value, b.value); }
     __forceinline void sum(const SimdVector& a, const SimdVector& b) { value = _mm_add_ps(a.value, b.value); }
@@ -173,7 +173,7 @@ struct TriangleBounds : hkpTriangleShape {
 };
 // Computes the axis-aligned bounding box of the triangle (and extrusion) under a transform, expanded by the sphere radius plus tolerance.
 // @fnv 0x00d20050
-// src: XBOX_PDB 0x00d20050
+// src: XBOX_RETAIL_PDB 0x00d20050
 // pdb: hkpTriangleShape::getAabbImpl | hkpTriangleShape.obj | retail, upstream name already matches, high
 // pdb params: localToWorld, tolerance, out
 // pdb locals: v0, v2, tol4, v1
@@ -181,9 +181,9 @@ void TriangleBounds::hkpTriangleShape_getAabbImpl(const void* localToWorld, floa
     SimdVector extent;
     extent.broadcast(m_radius + tolerance);
     SimdVector a, b, c;
-    a.setTransformedPos_00c7f640(localToWorld, reinterpret_cast<const SimdVector&>(m_kVertexA));
-    b.setTransformedPos_00c7f640(localToWorld, reinterpret_cast<const SimdVector&>(m_kVertexB));
-    c.setTransformedPos_00c7f640(localToWorld, reinterpret_cast<const SimdVector&>(m_kVertexC));
+    a.SetTransformedPoint_00c7f640(localToWorld, reinterpret_cast<const SimdVector&>(m_kVertexA));
+    b.SetTransformedPoint_00c7f640(localToWorld, reinterpret_cast<const SimdVector&>(m_kVertexB));
+    c.SetTransformedPoint_00c7f640(localToWorld, reinterpret_cast<const SimdVector&>(m_kVertexC));
     SimdVector* bounds = reinterpret_cast<SimdVector*>(&out.m_kMinimumCorner.x);
     bounds[0].lower(a,b);
     bounds[1].upper(a,b);
@@ -284,12 +284,12 @@ void hkpTriangleShape::GetSupportVertex(const hkVector4& direction, Vector4WithI
 #include "../../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../../include/hkMemoryAllocator.h"
 
-extern int DAT_011b3b4c[];
-extern int DAT_011b3b50[];
-extern float DAT_011b3b38[];
+extern int g_aiFeaturePointToVertexTable[];
+extern int g_aiTriangleNextVertexTable[];
+extern float g_afWeldingFaceSignTable[];
 // hkpWeldingUtility sin/cos table: cosAccept0, sinAccept0, cosSnap0, cosSnap1, cosAccept1, sinAccept1
 struct FloatArray6 { float value[6]; };
-extern FloatArray6 DAT_01269210[];
+extern FloatArray6 weldingEdgeAngleTable[];
 
 static __forceinline float scalar(LocalM128 v) { float out; _mm_store_ss(&out, v); return out; }
 static __forceinline LocalM128 splat(LocalM128 v) { return _mm_shuffle_ps(v, v, 0); }
@@ -308,9 +308,9 @@ static __forceinline LocalM128 cross3(LocalM128 a, LocalM128 b) {
 static __forceinline LocalM128 normalized3(LocalM128 v) {
     LocalM128 length = dot3(v, v);
     LocalM128 estimate = _mm_rsqrt_ss(length);
-    LocalM128 zero = _mm_set_ss(DAT_01011d78);
-    LocalM128 three = _mm_set_ss(DAT_01017718);
-    LocalM128 half = _mm_set_ss(DAT_01016248);
+    LocalM128 zero = _mm_set_ss(g_fZeroE36120_01011d78);
+    LocalM128 three = _mm_set_ss(kFloat_3_01017718);
+    LocalM128 half = _mm_set_ss(kFloat_0p5_01016248);
     LocalM128 zeroMask = _mm_cmpeq_ss(length, zero);
     LocalM128 product = _mm_mul_ss(_mm_mul_ss(length, estimate), estimate);
     LocalM128 correction = _mm_mul_ss(_mm_mul_ss(half, estimate), _mm_sub_ss(three, product));
@@ -325,10 +325,10 @@ static __forceinline bool shouldSnapOneSided(unsigned int type, const LocalM128&
 static __forceinline int getSector(unsigned int code, const LocalM128& face, const LocalM128& normal) {
     float alignment = scalar(dot3(face, normal));
     int cone;
-    if (alignment >= DAT_01269210[code].value[0]) cone = 1;
-    else if (alignment >= DAT_01269210[code].value[2]) cone = 0;
-    else if (alignment >= DAT_01269210[code].value[3]) cone = 2;
-    else if (alignment >= DAT_01269210[code].value[4]) cone = 4;
+    if (alignment >= weldingEdgeAngleTable[code].value[0]) cone = 1;
+    else if (alignment >= weldingEdgeAngleTable[code].value[2]) cone = 0;
+    else if (alignment >= weldingEdgeAngleTable[code].value[3]) cone = 2;
+    else if (alignment >= weldingEdgeAngleTable[code].value[4]) cone = 4;
     else cone = 3;
     return cone;
 }
@@ -336,7 +336,7 @@ struct VectorOperations {
     LocalM128 value;
     void hkVector4_setRotatedDir(const hkRotation*, const LocalM128*);
     void hkVector4_setTransformedInversePos(const hkTransform*, const hkVector4*);
-    void setTransformedPos_00c7f640(const hkTransform*, const VectorOperations&);
+    void SetTransformedPoint_00c7f640(const hkTransform*, const VectorOperations&);
 };
 // Welding calls the original support callback at vtable +0x44, absent from the common convex declaration.
 struct SupportShape {
@@ -360,6 +360,7 @@ public:
 
 // Welds a triangle edge against a support shape, adjusting the face normal and separation based on welding type and sector cone.
 // @fnv 0x00d203f0
+// src: XBOX_RETAIL_PDB 0x00d203f0
 // pdb: hkpTriangleShape::weldContactPointImpl | hkpTriangleShape.obj | retail, vtable slot, high
 // pdb params: featurePoints, numFeaturePoints, contactPointWs, thisObjTransform, collidingShape, collidingTransform, separatingNormalInOut
 // pdb locals: sepNormalLocal, sepNormal, assertBuf, ostr, contactPointLocal, centreOfObjectA
@@ -368,18 +369,18 @@ int TriangleWelding::WeldContactPoint(unsigned short* featurePoints, unsigned ch
     SupportShape* collidingShape, const hkTransform* collidingTransform, hkVector4* separatingNormalInOut) {
     unsigned int weldingType = *(const unsigned char*)&m_weldingType;
     if (weldingType == 6) return 2;
-    int edge = DAT_011b3b4c[featurePoints[0]];
+    int edge = g_aiFeaturePointToVertexTable[featurePoints[0]];
     unsigned char sectors = *numFeaturePoints;
     if (sectors > 1) {
-        int other = DAT_011b3b4c[featurePoints[1]];
+        int other = g_aiFeaturePointToVertexTable[featurePoints[1]];
         if (sectors == 3) {
             if (featurePoints[0] + featurePoints[1] + featurePoints[2] == 3) return 2;
-            if (other == edge) other = DAT_011b3b4c[featurePoints[2]];
+            if (other == edge) other = g_aiFeaturePointToVertexTable[featurePoints[2]];
             *numFeaturePoints = 2;
             featurePoints[0] = (unsigned short)edge;
             featurePoints[1] = (unsigned short)other;
         }
-        if (DAT_011b3b50[edge] != other) edge = other;
+        if (g_aiTriangleNextVertexTable[edge] != other) edge = other;
     }
 
     VectorOperations corrected;
@@ -413,12 +414,12 @@ int TriangleWelding::WeldContactPoint(unsigned short* featurePoints, unsigned ch
     LocalM128 face = faceTemporary.value;
     LocalM128 faceProduct = _mm_mul_ps(face, localNormal);
     float separation = (float)fabs(scalar(horizontal3(faceProduct))) * ((const hkVector4*)&corrected)->w;
-    LocalM128 edgeDirection = normalized3(_mm_sub_ps(((const LocalM128*)&m_kVertexA)[DAT_011b3b50[edge]], ((const LocalM128*)&m_kVertexA)[edge]));
+    LocalM128 edgeDirection = normalized3(_mm_sub_ps(((const LocalM128*)&m_kVertexA)[g_aiTriangleNextVertexTable[edge]], ((const LocalM128*)&m_kVertexA)[edge]));
     unsigned int code = (m_weldingInfo >> ((signed char)edge * (signed char)5)) & 31;
 
     if (weldingType != 5) {
-        if (!shouldSnapOneSided(weldingType, face, localNormal, DAT_01269210[code].value)) return 2;
-        const float* limits = DAT_01269210[code].value;
+        if (!shouldSnapOneSided(weldingType, face, localNormal, weldingEdgeAngleTable[code].value)) return 2;
+        const float* limits = weldingEdgeAngleTable[code].value;
         LocalM128 angleCos = _mm_load_ss(limits + weldingType);
         LocalM128 angleSin = _mm_load_ss(limits + weldingType + 1);
         corrected.value = normalized3(_mm_add_ps(
@@ -426,14 +427,14 @@ int TriangleWelding::WeldContactPoint(unsigned short* featurePoints, unsigned ch
             _mm_mul_ps(splat(angleCos), face)));
         corrected.hkVector4_setRotatedDir(&thisObjTransform->m_rotation, &corrected.value);
         if (m_isExtruded) {
-            faceTemporary.value = _mm_mul_ps(_mm_load_ps1(DAT_011b3b38 + weldingType), faceTemporary.value);
+            faceTemporary.value = _mm_mul_ps(_mm_load_ps1(g_afWeldingFaceSignTable + weldingType), faceTemporary.value);
             VectorOperations localPosition;
             localPosition.hkVector4_setTransformedInversePos(thisObjTransform, contactPointWs);
             separation = NiMin(scalar(dot3(_mm_sub_ps(localPosition.value, *(const LocalM128*)&m_kVertexA), faceTemporary.value)), separation);
         } else {
             VectorOperations support;
             collidingShape->getSupport(&support);
-            support.setTransformedPos_00c7f640(collidingTransform, support);
+            support.SetTransformedPoint_00c7f640(collidingTransform, support);
             LocalM128 projection = dot3(_mm_sub_ps(*(const LocalM128*)contactPointWs, support.value), corrected.value);
             if ((_mm_movemask_ps(projection) & 1) == 0) return 0;
         }
@@ -446,7 +447,7 @@ int TriangleWelding::WeldContactPoint(unsigned short* featurePoints, unsigned ch
         default: return 2;
         }
         if (*numFeaturePoints == 1) return 0;
-        const FloatArray6& entry = DAT_01269210[code];
+        const FloatArray6& entry = weldingEdgeAngleTable[code];
         LocalM128 angleCos = _mm_load_ss(&entry.value[cone]);
         LocalM128 angleSin = _mm_load_ss(&entry.value[cone + 1]);
         LocalM128 correction = normalized3(_mm_add_ps(
@@ -806,6 +807,7 @@ public:
     Vector4Comparison CastRayBundle(const ShapeRayBundleCastInput&, ShapeRayCastOutputArray&, hkVector4ComparisonParameter) const;
 };
 // @fnv 0x00d20e70
+// src: XBOX_RETAIL_PDB 0x00d20e70
 // pdb: hkpTriangleShape::castRayBundleImpl | hkpTriangleShape.obj | retail, string-set bridge, high
 // pdb params: input, results, mask
 // pdb locals: distance, assertBuf, ostr
@@ -933,7 +935,7 @@ public:
 
 // @fnv 0x00d201a0
 // src: GUESS 0x00d201a0 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00d201a0(const LaneVector& first,const LaneVector& second,const LaneVector* rows,const LaneVector& weight,LaneVector& output)
+static __declspec(noinline) void diffCrossDiffDotNormal_00d201a0(const LaneVector& first,const LaneVector& second,const LaneVector* rows,const LaneVector& weight,LaneVector& output)
 {
     LaneVector left[3];
     LaneVector right[3];
@@ -958,7 +960,7 @@ static __declspec(noinline) void Object_UpdateFields_00d201a0(const LaneVector& 
 
 extern const LaneVector* obtainVector();
 extern LaneVector* obtainOutput();
-void keepEdgeTest() { Object_UpdateFields_00d201a0(*obtainVector(),*obtainVector(),obtainVector(),*obtainVector(),*obtainOutput()); }
+void keepEdgeTest() { diffCrossDiffDotNormal_00d201a0(*obtainVector(),*obtainVector(),obtainVector(),*obtainVector(),*obtainOutput()); }
 
 struct ShapeRayCastQuery {
     hkVector4_S m_vFrom;

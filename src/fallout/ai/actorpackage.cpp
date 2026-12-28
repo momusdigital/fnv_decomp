@@ -64,6 +64,7 @@ void GuardActorPackageData::SetReferenceTarget(TESObjectREFR* apReference)
 }
 
 // @fnv 0x008c5ef0
+// src: XBOX_RETAIL_PDB 0x008c5ef0
 // pdb: ActorPackage::Clear | ActorPackage.obj | retail, call graph (shared callers), medium
 // pdb locals: pdelPack
 void ActorPackageContext::Clear()
@@ -119,6 +120,7 @@ void ActorPackageContext::ActorPackage_InitFromPackage(TESPackage* apPackage, TE
 
 // Reads a package form ID, package type and package data from the buffer, then reads flags and target, creating the package if needed.
 // @fnv 0x008c6730
+// src: XBOX_DEBUG_PDB 0x008c6730
 // pdb: ActorPackage::LoadGame | ActorPackage.obj | debug, call graph, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: ipackageID, bforcedToZero, cpackDataType, bshared, cpackType
@@ -202,22 +204,22 @@ TESSound* EffectSetting::GetHitSound()
     return data.m_pContactSound;
 }
 
-extern int DAT_01031fac;
+extern int _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
 
-struct FUN_00527770_arg
+struct NiTMap_unsigned_int_TESObjectREFR_NiTMap_arg
 {
     unsigned int val;
 };
 
-void __fastcall FUN_005890c0(int* self, FUN_00527770_arg a);
+void __fastcall ConstructReferenceListMap_Class(int* self, NiTMap_unsigned_int_TESObjectREFR_NiTMap_arg a);
 
-// Calls FUN_005890c0 on self, then stores the address of DAT_01031fac into *self and returns self.
+// Calls ConstructReferenceListMap_Class on self, then stores the address of _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable into *self and returns self.
 // @fnv 0x00527770
 // src: EXE 0x00527770
-int* __fastcall NiTMap_unsigned_int_TESObjectREFR_NiTMap(int* self, FUN_00527770_arg a)
+int* __fastcall NiTMap_unsigned_int_TESObjectREFR_NiTMap(int* self, NiTMap_unsigned_int_TESObjectREFR_NiTMap_arg a)
 {
-    FUN_005890c0(self, a);
-    *self = (int)&DAT_01031fac;
+    ConstructReferenceListMap_Class(self, a);
+    *self = (int)&_NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
     return self;
 }
 
@@ -244,13 +246,12 @@ unsigned int __cdecl InitScriptRunLock(void*);
 
 // Calls InitScriptRunLock on the object at offset 0x7c and returns its result.
 // @fnv 0x008c6100
-// pdb: TESPackage::IncRefCount | ActorPackage.obj | debug, call graph, medium
+// src: XBOX_DEBUG_PDB 0x008c6100
 // pdb locals: newRefCount
-void TESPackage::AddRef()
+unsigned int TESPackage::AddRef()
 {
     unsigned int newRefCount = InitScriptRunLock(&uiRefCount);
-    // The original leaves the updated count in EAX, despite the shared void return.
-    __asm mov eax, newRefCount
+    return newRefCount;
 }
 
 // @fnv 0x008c6130
@@ -274,6 +275,7 @@ bool ActorPackageContext::GetFlag(int aeFlag)
 }
 
 // @fnv 0x008c6060
+// src: GUESS 0x008c6060 (confidence: medium)
 void ActorPackageContext::NullInstanceData()
 {
     pData = NULL;
@@ -292,6 +294,7 @@ void ActorPackageContext::ActorPackage_Revert(unsigned int aiFlags)
 int __cdecl Procedure_GetProcedureCount(int);
 
 // @fnv 0x008c6970
+// src: XBOX_DEBUG_PDB 0x008c6970
 // pdb: ActorPackage::InitLoadGame | ActorPackage.obj | debug, call graph (shared callers), medium
 // pdb params: apLoadGameBuffer
 // pdb locals: ipackageID, irange
@@ -323,6 +326,7 @@ void ActorPackageContext::InitLoadGame(BGSLoadFormBuffer* apBuffer)
 }
 
 // @fnv 0x008c61a0
+// src: XBOX_DEBUG_PDB 0x008c61a0
 // pdb: ActorPackage::GetSaveSize | ActorPackage.obj | debug, call graph (shared callers), medium
 // pdb params: aiFlags
 // pdb locals: isize, ipackageID, cpacktype
@@ -356,6 +360,7 @@ unsigned short ActorPackageContext::GetSaveSize(unsigned int aiFlags)
 
 // Saves the package's type, data, flags and target to the buffer, writing -1 for the type when the package data is invalid for the buffer version.
 // @fnv 0x008c65d0
+// src: XBOX_DEBUG_PDB 0x008c65d0
 // pdb: ActorPackage::SaveGame | ActorPackage.obj | debug, call graph, medium
 // pdb params: apSaveGameBuffer
 // pdb locals: pactor, cpackDataType, cpackType
@@ -461,7 +466,7 @@ void ActorPackageContext::LoadGame(unsigned int aiFlags, unsigned int aiUnused)
     unsigned int auiFormId;
     // The legacy caller consumes AL from LoadNumericID despite the shared void return.
     typedef bool (TESSaveLoadGame::*LoadNumericIDResult)(unsigned int*, int);
-    bool bRead = (g_TESSaveLoadGame->*reinterpret_cast<LoadNumericIDResult>(static_cast<void (TESSaveLoadGame::*)(unsigned int*, int)>(&TESSaveLoadGame::FUN_00857aa0)))(&auiFormId, 4);
+    bool bRead = (g_TESSaveLoadGame->*reinterpret_cast<LoadNumericIDResult>(static_cast<void (TESSaveLoadGame::*)(unsigned int*, int)>(&TESSaveLoadGame::LoadNumericID_Class)))(&auiFormId, 4);
     Clear();
     bool bFailed = false;
     if (auiFormId)

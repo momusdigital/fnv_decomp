@@ -35,12 +35,12 @@ class NiBound
     void SetGridPosition(void* position);
     NiPoint3& GetNavMeshData();
     const NiPoint3& GetNavMeshData() const;
-    NiPoint3* FUN_006815c0();
+    NiPoint3* GetItem_Class_006815c0();
     void SetRadius(float radius);
     float GetRadius();
     float GetRadius() const;
-    float FUN_0084d030();
-    float FUN_0084d030() const;
+    float BSPerformanceTimer_Start();
+    float BSPerformanceTimer_Start() const;
     void SetCenterAndRadius(void* center, float radius);
     void SetCenterAndRadius(const NiPoint3& center, float radius);
     void Set(const NiPoint3& center, float radius);
@@ -76,7 +76,7 @@ class NiBound
     void SaveBinary(NiStream& kStream);
     char* FormatToBuffer(char* buffer);
     char* FormatToBuffer(const char* prefix);
-    char* GetViewerString_00a7fb20(const char* prefix);
+    char* GetViewerString(const char* prefix);
 };
 
 typedef char NiBound_size_check[(sizeof(NiBound) == 16) ? 1 : -1];

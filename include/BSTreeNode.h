@@ -46,11 +46,11 @@ class BSTreeNode : public BSFadeNode
     bhkSimpleShapePhantom* GetLeafObject();
     bool CheckForCollision(float);
     NiAVObject* __thiscall GetFirstChild();
-    NiAVObject* __thiscall FUN_0066b5e0();
-    NiAVObject* FUN_0066b600();
-    void __thiscall FUN_0066b6c0();
-    void* __thiscall FUN_0066b680(unsigned int);
-    bool FUN_0066be30(unsigned char);
+    NiAVObject* __thiscall GetLeafNode();
+    NiAVObject* GetBillboardNode();
+    void __thiscall BSTreeNode_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
+    bool SetVisibilityOnBillboard(unsigned char);
 
     union
     {

@@ -30,7 +30,7 @@ public:
     bool Load(TESFile* apFile);
     TESRegion* Clone(TESRegion* apCopyInto);
     void WarnCopyUnsupported(TESRegion* destination);
-    ListProxy* FUN_00441110();
+    ListProxy* GetMinLevel_00441110();
     DataProxy* NiAVObject_GetParent();
     void UpdateWeather();
     RegionDataList* GetRegionDataList() const;

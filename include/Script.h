@@ -73,11 +73,11 @@ public:
                                                void* argument, double& result);
     static bool __cdecl IsConsolePlatform();
 
-    void* FUN_0055b980();
-    ScriptLocals* FUN_005abf60();
-    bool FUN_005ac1e0(TESObjectREFR*, ScriptLocals*, TESObjectREFR*, bool);
+    void* GetText_0055b980();
+    ScriptLocals* Script_CloneLocals();
+    bool Script_Run(TESObjectREFR*, ScriptLocals*, TESObjectREFR*, bool);
     static bool HandleScriptLocals(TESObjectREFR*, void*, void*, double&);
-    Data* FUN_00671d10();
+    Data* GetData_00671d10();
     char GetByteAt(unsigned int i);
     char GetNavMeshAndTriangleForIndex(unsigned int aiIndex, unsigned int aRetNavMesh, unsigned int aRetTriangle);
     void RunScriptEffectStart(TESObjectREFR*, ScriptLocals*);
@@ -103,7 +103,7 @@ public:
     void ClearVariableList();
     void ClearLocalVariableRefObjects();
     void PathManagerImpl_Update();
-    ScriptHeaderView* FUN_00500940();
+    ScriptHeaderView* GetHeader_00500940();
     void InitFromCompileData(CStringArgument*);
     static bool OnHitWithFunction(const ScriptParameter*, const char*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, double&, unsigned int&);
     static bool StopQuestFunction(const ScriptParameter*, const char*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, double&, unsigned int&);

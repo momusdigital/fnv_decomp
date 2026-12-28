@@ -39,6 +39,7 @@ public:
 };
 // Stores skill into data.m_aeTaggedSkills[index] and marks the class modified when skill is a skill or ActorValue__Index_VALUE_NONE.
 // @fnv 0x005f6e80
+// src: XBOX_DEBUG_PDB 0x005f6e80
 // pdb: TESClass::SetTagSkill | TESClass.obj | debug, call graph, medium
 // pdb params: aiIndex, aeSkill
 void TESClass::SetClassSkillAtIndex(int index, ActorValue::Index skill)
@@ -51,6 +52,7 @@ void TESClass::SetClassSkillAtIndex(int index, ActorValue::Index skill)
 }
 // Clears the 28-byte data block and sets all four actor value slots to ActorValue::ActorValue__Index_VALUE_NONE.
 // @fnv 0x005f67c0
+// src: XBOX_RETAIL_PDB 0x005f67c0
 // pdb: TESClass::InitializeData | TESClass.obj | retail, vtable slot, high
 // pdb locals: n
 void TESClass::ResetFormData()
@@ -61,6 +63,7 @@ void TESClass::ResetFormData()
 }
 // Loads the base form data, then reads four skill values from the buffer when change flag 2 is set.
 // @fnv 0x005f71c0
+// src: XBOX_RETAIL_PDB 0x005f71c0
 // pdb: TESClass::LoadGame | TESClass.obj | retail, vtable slot, high
 // pdb locals: clength, pfullName, ptextureName
 void TESClass::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -74,6 +77,7 @@ void TESClass::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 // Reads a TESClass record from the file, handling EDID, OBND, FULL, DESC, ICON, DATA and ATTR chunks, then warns if the class data is invalid.
 // @fnv 0x005f6930
+// src: XBOX_RETAIL_PDB 0x005f6930
 // pdb: TESClass::Load | TESClass.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage, tempData, i, cAttribData
@@ -186,23 +190,24 @@ void TESClassData::CLASS_DATA_Endian()
         BSEndian(reinterpret_cast<int*>(&m_aeTaggedSkills[i]), EndianSizeTag<3>());
 }
 
-namespace fnv_005f6c90 {
+namespace fnv_Endian {
 template <int N> class EndianSizeTag
 {
 };
 
 void __cdecl BSEndian(int*, EndianSizeTag<3>);
 
-struct FUN_005f6c90_shell
+struct OLD_CLASS_DATA
 {
     int m_data[4];
     void SwapEndianData();
 };
 
 // @fnv 0x005f6c90
+// src: XBOX_DEBUG_PDB 0x005f6c90
 // pdb: OLD_CLASS_DATA::Endian | TESClass.obj | debug, object-file gap fill, medium
 // pdb locals: n
-void FUN_005f6c90_shell::SwapEndianData()
+void OLD_CLASS_DATA::SwapEndianData()
 {
     BSEndian(&m_data[4], EndianSizeTag<3>());
     for (int i = 0; i < 3; ++i)
@@ -210,7 +215,7 @@ void FUN_005f6c90_shell::SwapEndianData()
         BSEndian(&m_data[i], EndianSizeTag<3>());
     }
 }
-}  // namespace fnv_005f6c90
+}  // namespace fnv_Endian
 
 // @fnv 0x005f6dd0
 int TESClass::GetTrainingSkill()
@@ -221,6 +226,7 @@ int TESClass::GetTrainingSkill()
 
 // If index is a skill, stores index minus 0x20 into the byte at offset 0x5c of this object.
 // @fnv 0x005f6df0
+// src: XBOX_DEBUG_PDB 0x005f6df0
 // pdb: TESClass::SetTrainingSkill | TESClass.obj | debug, upstream name already matches, high
 // pdb params: aeSkill
 void TESClass::SetTrainingSkill(ActorValue::Index aeSkill)
@@ -232,6 +238,7 @@ void TESClass::SetTrainingSkill(ActorValue::Index aeSkill)
 }
 
 // @fnv 0x005f7150
+// src: XBOX_RETAIL_PDB 0x005f7150
 // pdb: TESClass::SaveGame | TESClass.obj | retail, vtable slot, high
 // pdb locals: clength
 void __thiscall TESClass::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
@@ -249,28 +256,29 @@ void __thiscall TESClass::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 extern "C"
 {
-    unsigned char __cdecl _FUN_00401500();
+    unsigned char __cdecl TESForm_QEndianSwapOnSave_00401500();
 }
 
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
-void __cdecl _FUN_00485990(unsigned int, void*, unsigned int);
+void __cdecl AddChunkData(unsigned int, void*, unsigned int);
 
 // @fnv 0x005f6810
+// src: XBOX_RETAIL_PDB 0x005f6810
 // pdb: TESClass::Save | TESClass.obj | retail, vtable slot, high
 // pdb locals: cAttribData
 void __thiscall TESClass::SaveForm(void)
 {
     char cAttribData[7];
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
-    TESDescription::Save_00482cb0();
+    TESFullName::SaveName_00487010();
+    TESDescription::TESDescription_Save();
     TESTexture::Save(0x4e4f4349);
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
     {
         data.CLASS_DATA_Endian();
     }
-    _FUN_00485990(0x41544144, &data, 0x1c);
-    if (_FUN_00401500())
+    AddChunkData(0x41544144, &data, 0x1c);
+    if (TESForm_QEndianSwapOnSave_00401500())
     {
         data.CLASS_DATA_Endian();
     }
@@ -293,6 +301,7 @@ void* TESClass::DestroyIfFlagged(unsigned int flags)
 
 void* __memcpy(void*, const void*, unsigned int);
 // @fnv 0x005f6d70
+// src: XBOX_RETAIL_PDB 0x005f6d70
 // pdb: TESClass::Copy | TESClass.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: cl
@@ -307,14 +316,16 @@ void TESClass::CopyFromTESClass(TESForm* apCopy)
 
 // Tears down the class component bases.
 // @fnv 0x005f6710
+// src: XBOX_RETAIL_PDB 0x005f6710
 // pdb: TESClass::~TESClass | TESClass.obj | retail, upstream name already matches, high
 TESClass::~TESClass()
 {}
 
 extern "C" int __cdecl _memcmp(const void*, const void*, unsigned int);
 
-// Returns true if the cast fails, FUN_00485270 returns true, or the two TESClassData byte ranges differ.
+// Returns true if the cast fails, CompareAllComponents returns true, or the two TESClassData byte ranges differ.
 // @fnv 0x005f6cf0
+// src: XBOX_RETAIL_PDB 0x005f6cf0
 // pdb: TESClass::Compare | TESClass.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp

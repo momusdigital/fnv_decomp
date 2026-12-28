@@ -46,10 +46,10 @@ class TESFile;
 class BGSReconstructFormsInFileMap;
 class INISettingCollection;
 using ::SettingT;
-class GlobalObject_0045cf30
+class ConstructBoolSetting_GlobalObject
 {
 };
-extern GlobalObject_0045cf30 g_011d71a0;
+extern ConstructBoolSetting_GlobalObject bBackgroundNavmeshUpdate;
 class BGSPerkEntry;
 class ActorCause;
 class BGSCameraShot;
@@ -97,6 +97,7 @@ extern DebugTES* g_TES;
 
 // Locks the manager's lock, appends task to the array at offset 0x14c, then unlocks.
 // @fnv 0x006c4f70
+// src: XBOX_RETAIL_PDB 0x006c4f70
 // pdb: NavMeshObstacleManager::AddProcessedTask | NavMeshObstacleManager.obj | retail, string-set bridge, high
 // pdb params: apTaskData
 void NavMeshObstacleManager::AddProcessedTask(ObstacleTaskData* apTaskData)
@@ -106,6 +107,7 @@ void NavMeshObstacleManager::AddProcessedTask(ObstacleTaskData* apTaskData)
     ((RecursiveSpinLock*)((char*)this + 0x160))->Unlock();
 }
 // @fnv 0x006c4540
+// src: XBOX_DEBUG_PDB 0x006c4540
 // pdb: NavMeshObstacleManager::DeleteCurrentTasks | NavMeshObstacleManager.obj | debug, call graph, high
 // pdb locals: icount, t
 bool NavMeshObstacleManager::ClearBackgroundTasks()
@@ -121,6 +123,7 @@ bool NavMeshObstacleManager::ClearBackgroundTasks()
     return true;
 }
 // @fnv 0x006c4ec0
+// src: XBOX_DEBUG_PDB 0x006c4ec0
 // pdb: NavMeshObstacleManager::QueueTasks | NavMeshObstacleManager.obj | debug, call graph, high
 // pdb locals: taskIt, formID, ptaskData
 void NavMeshObstacleManager::QueueObstacleTasks()
@@ -136,7 +139,7 @@ void NavMeshObstacleManager::QueueObstacleTasks()
     {
         ((NiTMap<unsigned int, ObstacleTaskData*>*)((char*)this + 0x12c))
             ->GetNext(locals.iterator, locals.key, locals.task);
-        if (((SettingT<INISettingCollection>*)&g_011d71a0)->Bool()[0])
+        if (((SettingT<INISettingCollection>*)&bBackgroundNavmeshUpdate)->Bool()[0])
             ProcessObstacleTask(locals.task);
         else
         {
@@ -149,6 +152,7 @@ void NavMeshObstacleManager::QueueObstacleTasks()
     ((NiTPointerMap<unsigned int, unsigned int>*)((char*)this + 0x12c))->RemoveAll();
 }
 // @fnv 0x006c47e0
+// src: XBOX_RETAIL_PDB 0x006c47e0
 // pdb: NavMeshObstacleManager::ProcessRemovedReferences | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb locals: plist2, prefID, spArray, i
 void NavMeshObstacleManager::ClearObstacles()
@@ -181,20 +185,20 @@ void NavMeshObstacleManager::ClearObstacles()
     ((BSSimpleList<ActorCause*>*)((char*)this + 0x34))->RemoveAll();
 }
 
-struct S4ee810
+struct BSSimpleList_NiPointer_bhkSerializable
 {
     int base;
     int x;
-    void GlobalObject_00633c90(int);
-    S4ee810* UpdateState_004ee810();
+    void Init_GlobalObject_00633c90(int);
+    BSSimpleList_NiPointer_bhkSerializable* BSSimpleList_NiPointer_bhkSerializable_Construct();
 };
-// Calls GlobalObject_00633c90 with 0, sets x to 0, and returns this.
+// Calls Init_GlobalObject_00633c90 with 0, sets x to 0, and returns this.
 // @fnv 0x004ee810
-// src: GUESS 0x004ee810 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x004ee810
 // pdb: BSSimpleList<NiPointer<bhkSerializable> >::BSSimpleList<NiPointer<bhkSerializable> > | TESObjectREFR.obj | debug, call graph, medium
-S4ee810* S4ee810::UpdateState_004ee810()
+BSSimpleList_NiPointer_bhkSerializable* BSSimpleList_NiPointer_bhkSerializable::BSSimpleList_NiPointer_bhkSerializable_Construct()
 {
-    GlobalObject_00633c90(0);
+    Init_GlobalObject_00633c90(0);
     x = 0;
     return this;
 }
@@ -202,7 +206,7 @@ S4ee810* S4ee810::UpdateState_004ee810()
 // @fnv 0x00631820
 template bool NiPointer<ObstacleData>::operator!=(const NiPointer& aOther) const;
 
-struct FUN_006c07d0_shell : public NavMeshObstacleManager
+struct Initialize_Class : public NavMeshObstacleManager
 {
     bool NavMeshObstacleManager_CreateListeners();
 };
@@ -221,9 +225,9 @@ struct Struct_120
     int dummy;
     Struct_120()
     {
-        FUN_006c00b0();
+        bhkObstacleDeactivationListener_Construct();
     }
-    void FUN_006c00b0();
+    void bhkObstacleDeactivationListener_Construct();
 };
 
 struct Struct_124
@@ -231,16 +235,16 @@ struct Struct_124
     int dummy;
     Struct_124()
     {
-        FUN_006c0210();
+        bhkObstacleRemovalListener_Construct();
     }
-    void FUN_006c0210();
+    void bhkObstacleRemovalListener_Construct();
 };
 
 // Checks the tasklet manager and the object at offset 0x128, then allocates two objects stored at offsets 0x120 and 0x124; returns false on either check failing.
 // @fnv 0x006c07d0
-// src: COMMUNITY 0x006c07d0
+// src: XBOX_DEBUG_PDB 0x006c07d0
 // pdb: NavMeshObstacleManager::Initialize | NavMeshObstacleManager.obj | debug, object-file gap fill, medium
-bool FUN_006c07d0_shell::NavMeshObstacleManager_CreateListeners()
+bool Initialize_Class::NavMeshObstacleManager_CreateListeners()
 {
     if (!GetTaskletManager().GetTaskletValue((char*)this + 0x128))
         return false;
@@ -254,7 +258,7 @@ bool FUN_006c07d0_shell::NavMeshObstacleManager_CreateListeners()
 void __fastcall AcquireTaskletItem(BSWin32TaskletManager*, int, void*);
 
 // @fnv 0x006c08e0
-// src: COMMUNITY 0x006c08e0
+// src: XBOX_DEBUG_PDB 0x006c08e0
 // pdb: BSTaskletGroup::Open | NavMeshObstacleManager.obj | debug, upstream name already matches, high
 void __fastcall BSTaskletGroup_Open(void* pThis)
 {
@@ -263,14 +267,14 @@ void __fastcall BSTaskletGroup_Open(void* pThis)
 
 void __fastcall BSTaskletManager_CloseTaskGroup(BSWin32TaskletManager*, int, void*);
 
-struct Dummy006c09d0
+struct BSTaskletGroup_Dummy
 {
     void f();
 };
-typedef void (Dummy006c09d0::*MemFn)(void*);
+typedef void (BSTaskletGroup_Dummy::*MemFn)(void*);
 
 // @fnv 0x006c09d0
-// src: COMMUNITY 0x006c09d0
+// src: XBOX_DEBUG_PDB 0x006c09d0
 // pdb: BSTaskletGroup::Close | NavMeshObstacleManager.obj | debug, upstream name already matches, high
 void __fastcall BSTaskletGroup_Close(void* pThis)
 {
@@ -373,7 +377,7 @@ struct blob48
 {
     char b[48];
 };
-struct FUN_006c0f10_shell : public NavMeshObstacleManager
+struct OnDoorClose_Class : public NavMeshObstacleManager
 {
     void UpdateDoorObstacle(TESObjectREFR*);
 };
@@ -382,69 +386,69 @@ struct TESObjectDOOR;
 unsigned int __fastcall _FNV_GetFormType(TESBoundObject*);
 bool __fastcall IsSlidingDoor(TESObjectDOOR*);
 
-struct Call_006c0c80
+struct NavMeshObstacleManager_Call
 {
     void NavMeshObstacleManager_RemoveObstacleForReference(TESObjectREFR*);
 };
-struct Call_00905330
+struct BSSimpleList_VATS_COMMAND_Call
 {
-    void _ref_00905330(bhkRigidBody**);
+    void BSSimpleList_VATS_COMMAND_ref(bhkRigidBody**);
 };
-class GlobalObject_0044fae0
+class BSCriticalSection_GlobalObject
 {
   public:
-    GlobalObject_0044fae0();
-    ~GlobalObject_0044fae0();
+    BSCriticalSection_GlobalObject();
+    ~BSCriticalSection_GlobalObject();
     char m_acData[0x18];
 };
-class FUN_006c5fc0
+class ConstructReferenceObstacleArrayMap_Class
 {
   public:
-    FUN_006c5fc0(unsigned int uiSize);
-    ~FUN_006c5fc0();
+    ConstructReferenceObstacleArrayMap_Class(unsigned int uiSize);
+    ~ConstructReferenceObstacleArrayMap_Class();
     int m_kNextStreamField[4];
 };
-class GlobalObject2_0096a2d0
+class BSSimpleList_VATS_COMMAND_GlobalObject2
 {
   public:
-    GlobalObject2_0096a2d0();
-    ~GlobalObject2_0096a2d0();
+    BSSimpleList_VATS_COMMAND_GlobalObject2();
+    ~BSSimpleList_VATS_COMMAND_GlobalObject2();
     void* m_pkItem;
     void* m_pkNext;
 };
-class GlobalObject_004ee810
+class BSSimpleList_NiPointer_bhkSerializable_GlobalObject
 {
   public:
-    GlobalObject_004ee810();
-    ~GlobalObject_004ee810();
+    BSSimpleList_NiPointer_bhkSerializable_GlobalObject();
+    ~BSSimpleList_NiPointer_bhkSerializable_GlobalObject();
     int m_kNextStreamField[9];
 };
-class FUN_006c6070
+class ConstructRigidBodyObstacleMap_Class
 {
   public:
-    FUN_006c6070(unsigned int uiSize);
-    ~FUN_006c6070();
+    ConstructRigidBodyObstacleMap_Class(unsigned int uiSize);
+    ~ConstructRigidBodyObstacleMap_Class();
     int m_kNextStreamField[4];
 };
-class GlobalObject_0044dee0
+class Init_GlobalObject
 {
   public:
-    GlobalObject_0044dee0();
-    ~GlobalObject_0044dee0();
+    Init_GlobalObject();
+    ~Init_GlobalObject();
     int m_iData;
 };
-class FUN_006c60a0
+class ConstructReferenceListMap_Class_006c60a0
 {
   public:
-    FUN_006c60a0(unsigned int uiSize);
-    ~FUN_006c60a0();
+    ConstructReferenceListMap_Class_006c60a0(unsigned int uiSize);
+    ~ConstructReferenceListMap_Class_006c60a0();
     int m_kNextStreamField[4];
 };
-class FUN_006c6c10
+class ConstructNavMeshInfoArray_Class
 {
   public:
-    FUN_006c6c10();
-    ~FUN_006c6c10();
+    ConstructNavMeshInfoArray_Class();
+    ~ConstructNavMeshInfoArray_Class();
     int m_kNextStreamField[4];
 };
 class StrList
@@ -454,65 +458,66 @@ class StrList
     void* m_pkItem;
     void* m_pkNext;
 };
-class GlobalObject_00633c90
+class Init_GlobalObject_00633c90
 {
   public:
-    GlobalObject_00633c90(int iValue);
-    ~GlobalObject_00633c90();
+    Init_GlobalObject_00633c90(int iValue);
+    ~Init_GlobalObject_00633c90();
     void* m_pPointer;
 };
-class GlobalObject_0045d260
+class TutorialMenu_GlobalObject
 {
   public:
-    GlobalObject_0045d260(const char* pcCategory, const char* pcName, int iEnabled, int iVisible);
+    TutorialMenu_GlobalObject(const char* pcCategory, const char* pcName, int iEnabled, int iVisible);
     bool m_bValue;
 };
 
-struct GlobalObject_0044dee0_d00483710 : GlobalObject_0044dee0
+struct Init_GlobalObject_d00483710 : Init_GlobalObject
 {
-    ~GlobalObject_0044dee0_d00483710();
+    ~Init_GlobalObject_d00483710();
 };
-class FUN_006c02c0 : public GlobalObject_0044fae0
+class NavMeshObstacleManager_Class : public BSCriticalSection_GlobalObject
 {
   public:
-    FUN_006c02c0();
+    NavMeshObstacleManager_Class();
     bool m_bModifierActive;
-    FUN_006c5fc0 m_kTasks;
-    GlobalObject2_0096a2d0 m_kAdded;
-    GlobalObject2_0096a2d0 m_kRemoved;
-    GlobalObject_004ee810 m_kLock;
+    ConstructReferenceObstacleArrayMap_Class m_kTasks;
+    BSSimpleList_VATS_COMMAND_GlobalObject2 m_kAdded;
+    BSSimpleList_VATS_COMMAND_GlobalObject2 m_kRemoved;
+    BSSimpleList_NiPointer_bhkSerializable_GlobalObject m_kLock;
     LockFreeQueue<bhkRigidBody*> m_kAddQueue;
     LockFreeQueue<bhkRigidBody*> m_kRemoveQueue;
-    FUN_006c6070 m_kObstacles;
-    GlobalObject2_0096a2d0 m_kPending;
-    GlobalObject2_0096a2d0 m_kProcessed;
-    FUN_006c5fc0 m_kTasksB;
-    FUN_006c5fc0 m_kTasksC;
+    ConstructRigidBodyObstacleMap_Class m_kObstacles;
+    BSSimpleList_VATS_COMMAND_GlobalObject2 m_kPending;
+    BSSimpleList_VATS_COMMAND_GlobalObject2 m_kProcessed;
+    ConstructReferenceObstacleArrayMap_Class m_kTasksB;
+    ConstructReferenceObstacleArrayMap_Class m_kTasksC;
     int m_iCount120;
     int m_iCount124;
-    GlobalObject_0044dee0_d00483710 m_kTimer;
-    FUN_006c60a0 m_kRefMap;
-    FUN_006c6c10 m_kQueueA;
-    FUN_006c6c10 m_kQueueB;
+    Init_GlobalObject_d00483710 m_kTimer;
+    ConstructReferenceListMap_Class_006c60a0 m_kRefMap;
+    ConstructNavMeshInfoArray_Class m_kQueueA;
+    ConstructNavMeshInfoArray_Class m_kQueueB;
     int m_iPad15C;
     StrList m_kRefs;
     int m_aiPad168[6];
-    GlobalObject2_0096a2d0 m_kCurrent;
-    GlobalObject2_0096a2d0 m_kDone;
+    BSSimpleList_VATS_COMMAND_GlobalObject2 m_kCurrent;
+    BSSimpleList_VATS_COMMAND_GlobalObject2 m_kDone;
     int m_iTask190;
     float m_fInterval;
     bool m_bPaused;
     char m_acPad199[3];
-    GlobalObject_00633c90 m_spTask;
-    GlobalObject_0045d260 m_kUpdateTimer;
-    GlobalObject_0045d260 m_kBackgroundTimer;
+    Init_GlobalObject_00633c90 m_spTask;
+    TutorialMenu_GlobalObject m_kUpdateTimer;
+    TutorialMenu_GlobalObject m_kBackgroundTimer;
 };
 
 // @fnv 0x006c0f10
+// src: XBOX_RETAIL_PDB 0x006c0f10
 // pdb: NavMeshObstacleManager::OnDoorClose | NavMeshObstacleManager.obj | retail, call graph, high
 // pdb params: apDoorRef
 // pdb locals: spdummy, pbaseObject, pdoor
-void FUN_006c0f10_shell::UpdateDoorObstacle(TESObjectREFR* apDoorRef)
+void OnDoorClose_Class::UpdateDoorObstacle(TESObjectREFR* apDoorRef)
 {
     typedef NiTMapBase<DFALL<NiTMapItem<bhkRigidBody*, NiPointer<ObstacleData> > >, bhkRigidBody*,
                        NiPointer<ObstacleData> >
@@ -524,23 +529,23 @@ void FUN_006c0f10_shell::UpdateDoorObstacle(TESObjectREFR* apDoorRef)
         TESObjectDOOR* pdoor = (TESObjectDOOR*)pbaseObject;
         if (!IsSlidingDoor(pdoor))
         {
-            ((Call_006c0c80*)this)->NavMeshObstacleManager_RemoveObstacleForReference(apDoorRef);
+            ((NavMeshObstacleManager_Call*)this)->NavMeshObstacleManager_RemoveObstacleForReference(apDoorRef);
         }
     }
 
-    GlobalObject_00633c90 spdummy(0);
-    if (!((DoorMapType*)((char*)this + 0x100))->GetAt((bhkRigidBody*)apDoorRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
+    Init_GlobalObject_00633c90 spdummy(0);
+    if (!((DoorMapType*)((char*)this + 0x100))->GetAt((bhkRigidBody*)apDoorRef->GetFormID_0084e3a0_2(),
                                                                 *(NiPointer<ObstacleData>*)&spdummy))
     {
-        Actor* id1 = (Actor*)apDoorRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        Actor* id1 = (Actor*)apDoorRef->GetFormID_0084e3a0_2();
         if (((BSSimpleList<Actor*>*)((char*)this + 0xf8))->IsInList(id1))
         {
-            bhkRigidBody* id2 = (bhkRigidBody*)apDoorRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            ((Call_00905330*)((char*)this + 0xf8))->_ref_00905330(&id2);
+            bhkRigidBody* id2 = (bhkRigidBody*)apDoorRef->GetFormID_0084e3a0_2();
+            ((BSSimpleList_VATS_COMMAND_Call*)((char*)this + 0xf8))->BSSimpleList_VATS_COMMAND_ref(&id2);
         }
     }
 
-    if (!((DoorMapType*)((char*)this + 0x110))->GetAt((bhkRigidBody*)apDoorRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
+    if (!((DoorMapType*)((char*)this + 0x110))->GetAt((bhkRigidBody*)apDoorRef->GetFormID_0084e3a0_2(),
                                                                 *(NiPointer<ObstacleData>*)&spdummy))
     {
         if (!((BSSimpleList<Actor*>*)((char*)this + 0xf0))->IsInList(*(Actor**)&apDoorRef))
@@ -557,22 +562,22 @@ void __fastcall NavMeshObstacleManager_QueueUpdateAllObstacle(char* pThis)
     pThis[0x18] = 1;
 }
 
-namespace fnv_006c34f0 {
+namespace fnv_NavMeshObstacleManager_AddObstaclesForReference {
 
-void* __fastcall _ref_0084e3a0(void* _this);
+void* __fastcall GetFormID_0084e3a0(void* _this);
 void __cdecl ClearStringAndCheck(void* param1, BSStringT<char>* param2);
 
-// Stores the result of _ref_0084e3a0(param1) at offset 8 of param2's string, then calls ClearStringAndCheck(param1, param2).
+// Stores the result of GetFormID_0084e3a0(param1) at offset 8 of param2's string, then calls ClearStringAndCheck(param1, param2).
 // @fnv 0x006c34f0
 // src: COMMUNITY 0x006c34f0
 // pdb: NavMeshObstacleManager::GetFirstObstacleForReference | NavMeshObstacleManager.obj | debug, object-file run extension, low
 // pdb params: apRef, apRetObstacle
 void __cdecl NavMeshObstacleManager_AddObstaclesForReference(void* param1, BSStringT<char>* pString)
 {
-    *(void**)(const_cast<char*>(pString->operator char const*()) + 8) = _ref_0084e3a0(param1);
+    *(void**)(const_cast<char*>(pString->operator char const*()) + 8) = GetFormID_0084e3a0(param1);
     ClearStringAndCheck(param1, pString);
 }
-}  // namespace fnv_006c34f0
+}  // namespace fnv_NavMeshObstacleManager_AddObstaclesForReference
 
 
 struct Arr3520
@@ -597,186 +602,186 @@ bool ClearStringAndCheck(Obj3520* pObj, ::BSStringT<char>* pString)
         return false;
 }
 
-struct S6c4350
+struct FastNavMeshEdgeHandle_FastNavMeshEdgeHandle_Class
 {
     int a;
     short b;
     int c;
-    void _ref_006815c0();
-    S6c4350* FastNavMeshEdgeHandle_FastNavMeshEdgeHandle(const S6c4350& o);
+    void GetItem_ref_006815c0();
+    FastNavMeshEdgeHandle_FastNavMeshEdgeHandle_Class* FastNavMeshEdgeHandle_FastNavMeshEdgeHandle(const FastNavMeshEdgeHandle_FastNavMeshEdgeHandle_Class& o);
 };
-// Calls _ref_006815c0, then copies fields a, b and c from o into this and returns this.
+// Calls GetItem_ref_006815c0, then copies fields a, b and c from o into this and returns this.
 // @fnv 0x006c4350
 // src: XBOX_PDB 0x006c4350
 // pdb: bhkObstacleRemovalListener::`scalar deleting destructor' | NavMeshObstacleManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NavMeshEdgeHandle::NavMeshEdgeHandle
 // pdb params: this
-S6c4350* S6c4350::FastNavMeshEdgeHandle_FastNavMeshEdgeHandle(const S6c4350& aOther)
+FastNavMeshEdgeHandle_FastNavMeshEdgeHandle_Class* FastNavMeshEdgeHandle_FastNavMeshEdgeHandle_Class::FastNavMeshEdgeHandle_FastNavMeshEdgeHandle(const FastNavMeshEdgeHandle_FastNavMeshEdgeHandle_Class& aOther)
 {
-    _ref_006815c0();
+    GetItem_ref_006815c0();
     a = aOther.a;
     b = aOther.b;
     c = aOther.c;
     return this;
 }
 
-namespace fnv_006c44d0 {
-struct FUN_006c44d0_shell : public NavMeshObstacleManager
+namespace fnv_SwapNavmeshes {
+struct SwapNavmeshes_Class : public NavMeshObstacleManager
 {
     bool NavMeshObstacleManager_SwapNavmeshes();
 };
 
-bool __fastcall FUN_006c85e0(unsigned int);
+bool __fastcall CommitObstacleTask(unsigned int);
 
 
-// Iterates the task array at this+0x14c, calls FUN_006c85e0 on each task, and returns whether any call succeeded.
+// Iterates the task array at this+0x14c, calls CommitObstacleTask on each task, and returns whether any call succeeded.
 // @fnv 0x006c44d0
-// src: XBOX_PDB 0x006c44d0
+// src: XBOX_RETAIL_PDB 0x006c44d0
 // pdb: NavMeshObstacleManager::SwapNavmeshes | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb locals: icount, bNavmeshesUpdated, t, ptask
-bool FUN_006c44d0_shell::NavMeshObstacleManager_SwapNavmeshes()
+bool SwapNavmeshes_Class::NavMeshObstacleManager_SwapNavmeshes()
 {
     bool bNavmeshesUpdated = false;
     unsigned int icount = ((BSSimpleArray<SandboxProcedureData, 1024>*)((char*)this + 0x14c))->GetSize();
     for (unsigned int t = 0; t < icount; ++t)
     {
         unsigned int ptask = ((BSSimpleArray<unsigned int, 1024>*)((char*)this + 0x14c))->GetAt(t);
-        if (FUN_006c85e0(ptask))
+        if (CommitObstacleTask(ptask))
         {
             bNavmeshesUpdated = true;
         }
     }
     return bNavmeshesUpdated;
 }
-}  // namespace fnv_006c44d0
+}  // namespace fnv_SwapNavmeshes
 
-struct FUN_006c4900_shell : public NavMeshObstacleManager
+struct ProcessEnabledNavMeshes_Class : public NavMeshObstacleManager
 {
     bool NavMeshObstacleManager_ProcessEnabledNavMeshes();
 };
 
-bool __fastcall _ref_008256d0(void* pThis);
-int* __fastcall _ref_006815c0(void* pThis);
+bool __fastcall IsEmpty_008256d0(void* pThis);
+int* __fastcall GetItem_ref_006815c0(void* pThis);
 void __cdecl NavMesh_SetDisableNavMesh(int, int);
-BSSimpleList<int>* __fastcall _ref_00726070(void* pThis);
+BSSimpleList<int>* __fastcall BSstrcat_00726070_2(void* pThis);
 
-// Iterates the list at this+0x180, calls FUN_00694500 on each entry's value, then removes all entries and returns true.
+// Iterates the list at this+0x180, calls SetDisableNavMesh on each entry's value, then removes all entries and returns true.
 // @fnv 0x006c4900
-// src: COMMUNITY 0x006c4900
+// src: XBOX_RETAIL_PDB 0x006c4900
 // pdb: NavMeshObstacleManager::ProcessEnabledNavMeshes | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb locals: plist, meshID
-bool FUN_006c4900_shell::NavMeshObstacleManager_ProcessEnabledNavMeshes()
+bool ProcessEnabledNavMeshes_Class::NavMeshObstacleManager_ProcessEnabledNavMeshes()
 {
     BSSimpleList<int>* pCurrentElementNext = reinterpret_cast<BSSimpleList<int>*>(reinterpret_cast<char*>(this) + 0x180);
-    while (pCurrentElementNext && !_ref_008256d0(pCurrentElementNext))
+    while (pCurrentElementNext && !IsEmpty_008256d0(pCurrentElementNext))
     {
-        int meshID = *_ref_006815c0(pCurrentElementNext);
+        int meshID = *GetItem_ref_006815c0(pCurrentElementNext);
         NavMesh_SetDisableNavMesh(meshID, 0);
-        pCurrentElementNext = _ref_00726070(pCurrentElementNext);
+        pCurrentElementNext = BSstrcat_00726070_2(pCurrentElementNext);
     }
     reinterpret_cast<BSSimpleList<int>*>(reinterpret_cast<char*>(this) + 0x180)->RemoveAll();
     return true;
 }
 
-extern int DAT_0106c5d8;
+extern int BSTasklet_vtable;
 
-// Sets pThis[0] to the address of DAT_0106c5d8 and pThis[1] to 0, then returns pThis.
+// Sets pThis[0] to the address of BSTasklet_vtable and pThis[1] to 0, then returns pThis.
 // @fnv 0x006c5e40
 // src: XBOX_PDB 0x006c5e40
 int* __fastcall BSTasklet_BSTasklet(int* pObject)
 {
-    pObject[0] = (int)&DAT_0106c5d8;
+    pObject[0] = (int)&BSTasklet_vtable;
     pObject[1] = 0;
     return pObject;
 }
 
-extern int DAT_0106c5d8;
+extern int BSTasklet_vtable;
 
 // @fnv 0x006c5e70
-// src: GUESS 0x006c5e70 (confidence: low)
-void __fastcall NavMeshObstacleManager_UpdateState_006c5e70(int** ppObject)
+// src: GUESS 0x006c5e70 (confidence: medium)
+void __fastcall ConstructTaskletBase(int** ppObject)
 {
-    *ppObject = &DAT_0106c5d8;
+    *ppObject = &BSTasklet_vtable;
 }
 
-namespace fnv_006c5ec0 {
+namespace fnv_AttachTask {
 
 using ::GetTaskletManager;
 void __fastcall ProcessTaskletPair(BSWin32TaskletManager*, int, void*, void*, bool);
-struct S6c5ec0
+struct BSTaskletGroup
 {
     void BSTaskletGroup_AttachTask(void* aTask, bool abLastTask);
 };
 // Forwards this object, task and last to the tasklet manager's TryProcessPair.
 // @fnv 0x006c5ec0
-// src: XBOX_PDB 0x006c5ec0
+// src: XBOX_DEBUG_PDB 0x006c5ec0
 // pdb: BSTaskletGroup::AttachTask | NavMeshObstacleManager.obj | debug, upstream name already matches, high
 // pdb params: aTask, abLastTask
-void S6c5ec0::BSTaskletGroup_AttachTask(void* aTask, bool abLastTask)
+void BSTaskletGroup::BSTaskletGroup_AttachTask(void* aTask, bool abLastTask)
 {
     ((void(__thiscall*)(BSWin32TaskletManager*, void*, void*, bool)) &ProcessTaskletPair)(&GetTaskletManager(), this, aTask, abLastTask);
 }
-}  // namespace fnv_006c5ec0
+}  // namespace fnv_AttachTask
 
-extern int DAT_0106c5e0;
+extern int _NiTMap_IV_NiPointer_VReferenceObstacleArray_vtable;
 
-struct FUN_006c5fc0_shell
+struct ConstructReferenceObstacleArrayMap_Class_006c5fc0
 {
     void* vftable;
-    void FUN_006c6260(unsigned int uiHashSize);
-    FUN_006c5fc0_shell* InitializeFields_006c5fc0(unsigned int uiHashSize);
+    void ConstructReferenceObstacleMap(unsigned int uiHashSize);
+    ConstructReferenceObstacleArrayMap_Class_006c5fc0* ConstructReferenceObstacleArrayMap(unsigned int uiHashSize);
 };
 
-// Calls FUN_006c6260 with uiHashSize, sets the vftable to DAT_0106c5e0, and returns this.
+// Calls ConstructReferenceObstacleMap with uiHashSize, sets the vftable to _NiTMap_IV_NiPointer_VReferenceObstacleArray_vtable, and returns this.
 // @fnv 0x006c5fc0
-// src: GUESS 0x006c5fc0 (confidence: low)
+// src: GUESS 0x006c5fc0 (confidence: medium)
 // pdb: BSSimpleList<NiPointer<ObstacleData> >::BSSimpleList<NiPointer<ObstacleData> > | NavMeshObstacleManager.obj | debug, object-file run extension, low
-FUN_006c5fc0_shell* FUN_006c5fc0_shell::InitializeFields_006c5fc0(unsigned int uiHashSize)
+ConstructReferenceObstacleArrayMap_Class_006c5fc0* ConstructReferenceObstacleArrayMap_Class_006c5fc0::ConstructReferenceObstacleArrayMap(unsigned int uiHashSize)
 {
-    FUN_006c6260(uiHashSize);
-    vftable = &DAT_0106c5e0;
+    ConstructReferenceObstacleMap(uiHashSize);
+    vftable = &_NiTMap_IV_NiPointer_VReferenceObstacleArray_vtable;
     return this;
 }
 
-extern int DAT_0106c600;
+extern int _NiTMap_PAVbhkRigidBody_vtable;
 
-struct FUN_006c6070_Class
+struct ConstructRigidBodyObstacleMap_Class_006c6070
 {
     void* vftable;
     void NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData(unsigned int);
-    void* SetVtableAndProcessState_006c6070(unsigned int uiHashSize);
+    void* ConstructRigidBodyObstacleMap(unsigned int uiHashSize);
 };
 
-// Calls FUN_006c68b0 with uiHashSize, sets the vftable to DAT_0106c600, and returns this.
+// Calls NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData with uiHashSize, sets the vftable to _NiTMap_PAVbhkRigidBody_vtable, and returns this.
 // @fnv 0x006c6070
-// src: GUESS 0x006c6070 (confidence: low)
+// src: GUESS 0x006c6070 (confidence: high)
 // pdb: NiTMap<bhkRigidBody *,NiPointer<ObstacleData> >::NiTMap<bhkRigidBody *,NiPointer<ObstacleData> > | NavMeshObstacleManager.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
-void* FUN_006c6070_Class::SetVtableAndProcessState_006c6070(unsigned int uiHashSize)
+void* ConstructRigidBodyObstacleMap_Class_006c6070::ConstructRigidBodyObstacleMap(unsigned int uiHashSize)
 {
     NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData(uiHashSize);
-    vftable = &DAT_0106c600;
+    vftable = &_NiTMap_PAVbhkRigidBody_vtable;
     return this;
 }
 
-extern int DAT_01031fac;
+extern int _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
 
-struct FUN_006c60a0_arg
+struct ConstructReferenceListMap_arg
 {
     unsigned int val;
 };
 
-void __fastcall FUN_005890c0(int* self, FUN_006c60a0_arg a);
+void __fastcall ConstructReferenceListMap_Class(int* self, ConstructReferenceListMap_arg a);
 
-// Calls FUN_005890c0 on self, then stores the address of DAT_01031fac into *self and returns self.
+// Calls ConstructReferenceListMap_Class on self, then stores the address of _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable into *self and returns self.
 // @fnv 0x006c60a0
-// src: GUESS 0x006c60a0 (confidence: low)
+// src: GUESS 0x006c60a0 (confidence: medium)
 // pdb: NiTMap<unsigned int,ObstacleTaskData *>::NiTMap<unsigned int,ObstacleTaskData *> | NavMeshObstacleManager.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
-int* __fastcall Object_InitializeFields_006c60a0(int* self, FUN_006c60a0_arg aArg)
+int* __fastcall ConstructReferenceListMap(int* self, ConstructReferenceListMap_arg aArg)
 {
-    FUN_005890c0(self, aArg);
-    *self = (int)&DAT_01031fac;
+    ConstructReferenceListMap_Class(self, aArg);
+    *self = (int)&_NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
     return self;
 }
 
@@ -801,7 +806,7 @@ struct Helper62d0
 };
 // Hashes the key, scans that bucket's chain for a matching key, and if found writes its value to out and returns true.
 // @fnv 0x006c62d0
-// src: XBOX_PDB 0x006c62d0
+// src: XBOX_RETAIL_PDB 0x006c62d0
 // pdb: NiTMapBase<DFALL<NiTMapItem<bhkRigidBody *,NiPointer<ObstacleData> > >,bhkRigidBody *,NiPointer<ObstacleData> >::GetAt | NavMeshObstacleManager.obj | retail, call graph (shared callers), medium
 // pdb params: key, val
 // pdb locals: pkItem, uiIndex
@@ -824,65 +829,66 @@ bool Map62d0::NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bh
 }
 
 class NavMeshInfo;
-namespace fnv_006c6c10 {
+namespace fnv_ConstructNavMeshInfoArray {
 
-// Sets the object's first field to the string "0rl" and calls FUN_006b3eb0(0, false) on the array, returning pThis.
+// Sets the object's first field to the string "0rl" and calls BSSimpleArray_float_1024_InitialSetup(0, false) on the array, returning pThis.
 // @fnv 0x006c6c10
-// src: GUESS 0x006c6c10 (confidence: low)
-void* __fastcall BSSimpleArray_UpdateState_006c6c10(void* pThis)
+// src: GUESS 0x006c6c10 (confidence: medium)
+void* __fastcall ConstructNavMeshInfoArray(void* pThis)
 {
     *reinterpret_cast<const char**>(pThis) = "0rl";
     reinterpret_cast<BSSimpleArray<NavMeshInfo*, 1024>*>(pThis)->BSSimpleArray_float_1024_InitialSetup(0, false);
     return pThis;
 }
-}  // namespace fnv_006c6c10
+}  // namespace fnv_ConstructNavMeshInfoArray
 
-extern int DAT_0106c708;
+extern int BSSimpleArray_PAVTESObjectCELL_vtable;
 
-struct GlobalObject_00869f00
+struct ConstructNavMeshArray_GlobalObject
 {
     void Clear(bool);
 };
 
 // @fnv 0x006c6de0
-// src: GUESS 0x006c6de0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x006c6de0
 // pdb: BSSimpleArray<TESObjectCELL *,1024>::~BSSimpleArray<TESObjectCELL *,1024> | NavMeshObstacleManager.obj | debug, call graph, medium
-void __fastcall Object_ResetVirtualTableAndClear_006c6de0(GlobalObject_00869f00* pThis)
+void __fastcall BSSimpleArray_TESObjectCELL_1024_Destruct(ConstructNavMeshArray_GlobalObject* pThis)
 {
-    *(int**)pThis = &DAT_0106c708;
+    *(int**)pThis = &BSSimpleArray_PAVTESObjectCELL_vtable;
     pThis->Clear(true);
 }
 
 
-struct FUN_006c6160_cls
+struct BSSimpleArray_NiPointer_ObstacleData_1024_BSSimpleArray_Class
 {
-    FUN_006c6160_cls();
+    BSSimpleArray_NiPointer_ObstacleData_1024_BSSimpleArray_Class();
     char pad[4];
 };
-struct FUN_006c1480_holder : public NiRefObject
+struct ReferenceObstacleArray_holder : public NiRefObject
 {
     int f8;
-    FUN_006c6160_cls m;
-    FUN_006c1480_holder();
+    BSSimpleArray_NiPointer_ObstacleData_1024_BSSimpleArray_Class m;
+    ReferenceObstacleArray_holder();
     virtual void v0();
 };
 // Initializes the holder by setting its f8 field to 0.
 // @fnv 0x006c1480
+// src: GUESS 0x006c1480 (confidence: medium)
 // pdb: ReferenceObstacleArray::~ReferenceObstacleArray | NavMeshObstacleManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ReferenceObstacleArray::ReferenceObstacleArray
-FUN_006c1480_holder::FUN_006c1480_holder()
+ReferenceObstacleArray_holder::ReferenceObstacleArray_holder()
 {
     f8 = 0;
 }
 
-namespace fnv_006c3570 {
+namespace fnv_IsPointInBox {
 struct Flt
 {
     operator unsigned int() const;
 };
 NiPoint3* __cdecl NiPoint3_TransformByMatrix3(NiPoint3*, const NiPoint3&, const float*);
 // @fnv 0x006c3570
-// src: XBOX_PDB 0x006c3570
+// src: XBOX_DEBUG_PDB 0x006c3570
 // pdb: NavMeshObstacleManager::IsPointInBox | NavMeshObstacleManager.obj | debug, upstream name already matches, high
 // pdb params: aPoint, aBox, afMaxHeightAbove, afMaxHeightBelow
 // pdb locals: newPointCoord
@@ -899,7 +905,7 @@ bool NavMeshObstacleManager_IsPointInBox(NiPoint3* aPoint, Flt* aBox, float afMa
         return false;
     return true;
 }
-}  // namespace fnv_006c3570
+}  // namespace fnv_IsPointInBox
 
 // Exe 0x006c4540: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct NavmeshobstaclemanagerOffset08View
@@ -910,9 +916,9 @@ struct Arr
 {
     unsigned int* GetAt(int);
 };
-struct FUN_006c4540_obj
+struct DeleteCurrentTasks_Class
 {
-    virtual ~FUN_006c4540_obj();
+    virtual ~DeleteCurrentTasks_Class();
 };
 // Deletes every object stored in the array at this+0x14c, then clears the containers at this+0x14c and this+0x13c, returning true.
 // @fnv 0x006c4540
@@ -924,14 +930,14 @@ bool __fastcall NavMeshObstacleManager_DeleteCurrentTasks(char* this_ptr)
     unsigned int icount = ((NavmeshobstaclemanagerOffset08View*)(this_ptr + 0x14c))->GetFlags();
     for (unsigned int t = 0; t < icount; t++)
     {
-        delete (FUN_006c4540_obj*)*((Arr*)(this_ptr + 0x14c))->GetAt(t);
+        delete (DeleteCurrentTasks_Class*)*((Arr*)(this_ptr + 0x14c))->GetAt(t);
     }
-    ((GlobalObject_00869f00*)(this_ptr + 0x14c))->Clear(true);
-    ((GlobalObject_00869f00*)(this_ptr + 0x13c))->Clear(true);
+    ((ConstructNavMeshArray_GlobalObject*)(this_ptr + 0x14c))->Clear(true);
+    ((ConstructNavMeshArray_GlobalObject*)(this_ptr + 0x13c))->Clear(true);
     return true;
 }
 
-struct FUN_006c4ec0_vt
+struct NavMeshObstacleManager_vt
 {
     virtual void v0();
     virtual void v1();
@@ -951,7 +957,7 @@ void __fastcall NavMeshObstacleManager_QueueTasks(NavMeshObstacleManager* pObsta
         unsigned int formID;
         ((NiTMap<unsigned int, ObstacleTaskData*>*)((char*)pObstacleManager + 0x12c))
             ->GetNext(taskIt, formID, ptaskData);
-        if (((SettingT<INISettingCollection>*)&g_011d71a0)->Bool()[0])
+        if (((SettingT<INISettingCollection>*)&bBackgroundNavmeshUpdate)->Bool()[0])
         {
             pObstacleManager->ProcessObstacleTask(ptaskData);
         }
@@ -960,48 +966,48 @@ void __fastcall NavMeshObstacleManager_QueueTasks(NavMeshObstacleManager* pObsta
             ((RecursiveSpinLock*)((char*)pObstacleManager + 0x160))->Lock(0);
             ((BSSimpleArray<void*, 1024>*)((char*)pObstacleManager + 0x13c))->Add((void*&)ptaskData);
             ((RecursiveSpinLock*)((char*)pObstacleManager + 0x160))->Unlock();
-            ((FUN_006c4ec0_vt*)ptaskData)->v2();
+            ((NavMeshObstacleManager_vt*)ptaskData)->v2();
         }
     }
     ((NiTPointerMap<unsigned int, unsigned int>*)((char*)pObstacleManager + 0x12c))->RemoveAll();
 }
 
-namespace fnv_006c5ef0 {
+namespace fnv_GetTaskForNavMesh {
 struct Flt
 {
     operator unsigned int() const;
 };
-struct FUN_006c77a0_cls
+struct ConstructObstacleTaskData_Class
 {
-    FUN_006c77a0_cls(Flt*);
+    ConstructObstacleTaskData_Class(Flt*);
     char pad[0x58];
 };
-struct FUN_006c5ef0_arg
+struct NavMeshObstacleManager_arg
 {
     Flt* nav;
 };
 // @fnv 0x006c5ef0
-// src: COMMUNITY 0x006c5ef0
+// src: XBOX_DEBUG_PDB 0x006c5ef0
 // pdb: NavMeshObstacleManager::GetTaskForNavMesh | NavMeshObstacleManager.obj | debug, call graph (shared callers), high
 // pdb params: apNavMesh
 // pdb locals: ptask
-FUN_006c77a0_cls* __fastcall NavMeshObstacleManager_AddTask(char* this_ptr, FUN_006c5ef0_arg aNavArg)
+ConstructObstacleTaskData_Class* __fastcall NavMeshObstacleManager_AddTask(char* this_ptr, NavMeshObstacleManager_arg aNavArg)
 {
-    FUN_006c77a0_cls* ptask = 0;
+    ConstructObstacleTaskData_Class* ptask = 0;
     if (!((const DummyPointerMap*)(this_ptr + 0x12c))->GetAt(*aNavArg.nav, (unsigned int&)ptask))
     {
-        ptask = new FUN_006c77a0_cls(aNavArg.nav);
+        ptask = new ConstructObstacleTaskData_Class(aNavArg.nav);
         ((DummyPointerMap*)(this_ptr + 0x12c))->SetAt(*aNavArg.nav, (unsigned int)ptask);
     }
     return ptask;
 }
-}  // namespace fnv_006c5ef0
+}  // namespace fnv_GetTaskForNavMesh
 
 void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
@@ -1012,14 +1018,14 @@ struct DelStandIn
 // pdb: BSSimpleList<NiPointer<BSTempEffect> >::`scalar deleting destructor' | BGSDecalNode.obj | debug, call graph, high
 void* DelStandIn::BSSimpleList_NiPointer_BSTempEffect_ScalarDtor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 }
 
-struct FUN_0042f830_struct
+struct BSSimpleArray_NavMeshPtr_1024_struct
 {
     void BSSimpleArray_NavMeshPtr_1024_Clear(unsigned char);
 };
@@ -1028,27 +1034,28 @@ struct NavMeshArr
     virtual void Unused0();
     ~NavMeshArr();
 };
-namespace FUN_006c6ce0 {
-struct FUN_006c6c60 : public NavMeshArr
+namespace BSScrapArray_NavMeshPtr_1024 {
+struct BSSimpleArray_NavMeshPtr_1024 : public NavMeshArr
 {
-    ~FUN_006c6c60();
+    ~BSSimpleArray_NavMeshPtr_1024();
 };
 }
 
-// Destructor that calls FUN_0042f9c0 with argument 1 on this object.
+// Destructor that calls Clear with argument 1 on this object.
 // @fnv 0x006c6ce0
+// src: XBOX_DEBUG_PDB 0x006c6ce0
 // pdb: BSScrapArray<NavMeshPtr,1024>::~BSScrapArray<NavMeshPtr,1024> | NavMeshObstacleManager.obj | debug, call graph, high
-FUN_006c6ce0::FUN_006c6c60::~FUN_006c6c60()
+BSScrapArray_NavMeshPtr_1024::BSSimpleArray_NavMeshPtr_1024::~BSSimpleArray_NavMeshPtr_1024()
 {
-    ((FUN_0042f830_struct*)this)->BSSimpleArray_NavMeshPtr_1024_Clear(1);
+    ((BSSimpleArray_NavMeshPtr_1024_struct*)this)->BSSimpleArray_NavMeshPtr_1024_Clear(1);
 }
 
 
 
-struct B006815c0
+struct NiMatrix3_View
 {
     int a, b, c;
-    B006815c0();
+    NiMatrix3_View();
 };
 
 struct SA0
@@ -1061,34 +1068,35 @@ struct SA0
 // ObstacleData lifetime migration is blocked: the shared rigid-body and mesh-array
 // member types lack the construction/destruction declarations used at 0x006c23c0/0x006c24d0.
 // The 0x004968b0 base constructor is NiRefObject; the source pointer belongs to ObstacleData at +0x08.
-struct FUN_006c23c0 : NiRefObject
+struct ObstacleData_View : NiRefObject
 {
     ObstacleSource* source;
     GO go1;
-    B006815c0 b0;
-    B006815c0 b1;
+    NiMatrix3_View b0;
+    NiMatrix3_View b1;
     int pad1[6];
-    B006815c0 b2;
-    B006815c0 b3;
-    B006815c0 b4;
-    B006815c0 b5;
+    NiMatrix3_View b2;
+    NiMatrix3_View b3;
+    NiMatrix3_View b4;
+    NiMatrix3_View b5;
     int pad2;
     bool flag;
     SA0 arr;
     GO go2;
-    FUN_006c23c0();
-    virtual ~FUN_006c23c0();
+    ObstacleData_View();
+    virtual ~ObstacleData_View();
 };
 
 // Constructs the object, initialising go1 and go2 to 0 and setting flag to true.
 // @fnv 0x006c23c0
+// src: GUESS 0x006c23c0 (confidence: medium)
 // pdb: NavMeshObstacleManager::UpdateObstacleDataForReference | NavMeshObstacleManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ObstacleData::ObstacleData
 // pdb params: apRef, apRetObstacleArray
-FUN_006c23c0::FUN_006c23c0() : go1(0), flag(true), go2(0)
+ObstacleData_View::ObstacleData_View() : go1(0), flag(true), go2(0)
 {}
 
-struct FUN_006c4c30_shell : public NavMeshObstacleManager
+struct ProcessAllObstacles_Class : public NavMeshObstacleManager
 {
     void NavMeshObstacleManager_ProcessAllObstacles();
 };
@@ -1121,10 +1129,10 @@ struct MgrX
 };
 
 // @fnv 0x006c4c30
-// src: COMMUNITY 0x006c4c30
+// src: XBOX_RETAIL_PDB 0x006c4c30
 // pdb: NavMeshObstacleManager::ProcessAllObstacles | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb locals: it, formID, spArray, i, spObstacle
-void FUN_006c4c30_shell::NavMeshObstacleManager_ProcessAllObstacles()
+void ProcessAllObstacles_Class::NavMeshObstacleManager_ProcessAllObstacles()
 {
     void* it = ((MapX*)((char*)this + 0x1c))->GetFirstPos();
     while (it)
@@ -1140,27 +1148,27 @@ void FUN_006c4c30_shell::NavMeshObstacleManager_ProcessAllObstacles()
     }
 }
 
-extern int DAT_011d6e2c;
+extern int g_pNavMeshRender;
 
 // @fnv 0x00552ba0
 // src: COMMUNITY 0x00552ba0
 int __cdecl NavMeshRender_GetSingleton()
 {
-    return DAT_011d6e2c;
+    return g_pNavMeshRender;
 }
 
-extern int DAT_0106c3c4;
+extern int hkpEntityActivationListener_vtable;
 
-struct FUN_006c0150_shell
+struct RestoreActivationListenerVtable_Class
 {
-    void SetVtableAndProcessState_006c0150();
+    void RestoreActivationListenerVtable();
 };
 
 // @fnv 0x006c0150
-// src: GUESS 0x006c0150 (confidence: low)
-void FUN_006c0150_shell::SetVtableAndProcessState_006c0150()
+// src: GUESS 0x006c0150 (confidence: medium)
+void RestoreActivationListenerVtable_Class::RestoreActivationListenerVtable()
 {
-    *reinterpret_cast<int*>(this) = (int)&DAT_0106c3c4;
+    *reinterpret_cast<int*>(this) = (int)&hkpEntityActivationListener_vtable;
 }
 
 struct G2
@@ -1168,7 +1176,7 @@ struct G2
     void AddHead(int**);
 };
 
-struct FUN_006c1150_shell
+struct Cmd_DisableNavMeshAlt_Execute_Class
 {
     void Cmd_DisableNavMeshAlt_Execute(int* apParam);
 };
@@ -1177,67 +1185,68 @@ struct FUN_006c1150_shell
 // src: COMMUNITY 0x006c1150
 // pdb: NavMeshObstacleManager::DisableNavMesh | NavMeshObstacleManager.obj | debug, object-file run extension, low
 // pdb params: aiNavMeshID
-void FUN_006c1150_shell::Cmd_DisableNavMeshAlt_Execute(int* apParam)
+void Cmd_DisableNavMeshAlt_Execute_Class::Cmd_DisableNavMeshAlt_Execute(int* apParam)
 {
     ((G2*)((char*)this + 0x188))->AddHead(&apParam);
 }
 
-struct FUN_006c5ff0_cls
+struct LockFreeQueue_bhkRigidBody_View
 {
     void LockFreeQueue_bhkRigidBody_Push(int* aData);
 };
 
-struct FUN_006c1c70_shell
+struct AddObstacleToUpdateList_Class
 {
     char pad[0x60];
     void NavMeshObstacleManager_AddObstacleToUpdateList(int apRigidBody);
 };
 
 // @fnv 0x006c1c70
-// src: XBOX_PDB 0x006c1c70
+// src: XBOX_DEBUG_PDB 0x006c1c70
 // pdb: NavMeshObstacleManager::AddObstacleToUpdateList | NavMeshObstacleManager.obj | debug, upstream name already matches, high
 // pdb params: apRigidBody
-void FUN_006c1c70_shell::NavMeshObstacleManager_AddObstacleToUpdateList(int apRigidBody)
+void AddObstacleToUpdateList_Class::NavMeshObstacleManager_AddObstacleToUpdateList(int apRigidBody)
 {
-    ((FUN_006c5ff0_cls*)((char*)this + 0x60))->LockFreeQueue_bhkRigidBody_Push(&apRigidBody);
+    ((LockFreeQueue_bhkRigidBody_View*)((char*)this + 0x60))->LockFreeQueue_bhkRigidBody_Push(&apRigidBody);
 }
 
-struct FUN_006c5ff0_shell
+struct Push_Class
 {
     void __thiscall LockFreeQueue_bhkRigidBody_Push(void* aData);
 };
 
 // src: XBOX_PDB 0x006c5ff0
-void FUN_006c5ff0_shell::LockFreeQueue_bhkRigidBody_Push(void* aData)
+void Push_Class::LockFreeQueue_bhkRigidBody_Push(void* aData)
 {}
 
-struct FUN_006c1c90_shell
+struct RemoveObstacleFromUpdateList_Class
 {
     void __thiscall ForwardToSubObject(void* apArg);
 };
 
 // @fnv 0x006c1c90
+// src: XBOX_DEBUG_PDB 0x006c1c90
 // pdb: NavMeshObstacleManager::RemoveObstacleFromUpdateList | NavMeshObstacleManager.obj | debug, object-file gap fill, medium
 // pdb params: apRigidBody
-void FUN_006c1c90_shell::ForwardToSubObject(void* apArg)
+void RemoveObstacleFromUpdateList_Class::ForwardToSubObject(void* apArg)
 {
-    ((FUN_006c5ff0_shell*)((char*)this + 0xa0))->LockFreeQueue_bhkRigidBody_Push(&apArg);
+    ((Push_Class*)((char*)this + 0xa0))->LockFreeQueue_bhkRigidBody_Push(&apArg);
 }
 
-// Havok listener access: GetLocalData binds to bhkWorldObject::FUN_004ae750 (0x004ae750), not ScriptLocals.
+// Havok listener access: GetLocalData binds to bhkWorldObject::Bipedanim_GetReferenceFlagsOrZero (0x004ae750), not ScriptLocals.
 struct HavokBodyListenerAccess
 {
     void* GetLocalData();
     void bhkEntity_AddEntityActivationListener(void* apList);
 };
 
-struct FUN_00c9c700_target
+struct hkpEntity_target
 {
     void hkpEntity_addEntityActivationListener(void* arg);
 };
 
 // @fnv 0x006c1dd0
-// src: XBOX_PDB 0x006c1dd0
+// src: XBOX_DEBUG_PDB 0x006c1dd0
 // pdb: bhkEntity::AddEntityActivationListener | NavMeshObstacleManager.obj | debug, upstream name already matches, high
 // pdb params: apList
 // pdb locals: pe
@@ -1245,184 +1254,188 @@ void HavokBodyListenerAccess::bhkEntity_AddEntityActivationListener(void* apList
 {
     void* result = GetLocalData();
     if (result)
-        ((FUN_00c9c700_target*)result)->hkpEntity_addEntityActivationListener(apList);
+        ((hkpEntity_target*)result)->hkpEntity_addEntityActivationListener(apList);
 }
 
-namespace fnv_006c1e40 {
+namespace fnv_RemoveEntityListener {
 
 
-struct FUN_006c1e40_shell
+struct bhkEntity
 {
-    void RemoveEntityListener_006c1e40(void* arg1);
+    void RemoveEntityListener(void* arg1);
 };
 
 // @fnv 0x006c1e40
-// src: GUESS 0x006c1e40 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x006c1e40
 // pdb: bhkEntity::RemoveEntityListener | NavMeshObstacleManager.obj | debug, object-file gap fill, medium
 // pdb params: apList
 // pdb locals: pe
-void FUN_006c1e40_shell::RemoveEntityListener_006c1e40(void* arg1)
+void bhkEntity::RemoveEntityListener(void* arg1)
 {
     void* result = ((bhkWorldObject*)this)->Bipedanim_GetReferenceFlagsOrZero();
     if (result)
     {
-        ((hkpEntity*)result)->removeEntityListener_00c9c670(arg1);
+        ((hkpEntity*)result)->hkpEntity_removeEntityListener(arg1);
     }
 }
-}  // namespace fnv_006c1e40
+}  // namespace fnv_RemoveEntityListener
 
-namespace fnv_006c1e70 {
+namespace fnv_RemoveEntityActivationListener {
 
-struct FUN_00c9c0f0_shell
+struct RemoveEntityListener_Class
 {
     void RemoveListener(int a1);
 };
 
-struct FUN_006c1e70_shell
+struct bhkEntity_View
 {
     void RemoveWorldObjectListener(int a1);
 };
 
 // @fnv 0x006c1e70
-// src: GUESS 0x006c1e70 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x006c1e70
 // pdb: bhkEntity::RemoveEntityActivationListener | NavMeshObstacleManager.obj | debug, object-file gap fill, medium
 // pdb params: apList
 // pdb locals: pe
-void FUN_006c1e70_shell::RemoveWorldObjectListener(int a1)
+void bhkEntity_View::RemoveWorldObjectListener(int a1)
 {
     int result = (int)((bhkWorldObject*)this)->Bipedanim_GetReferenceFlagsOrZero();
     if (result)
     {
-        ((FUN_00c9c0f0_shell*)result)->RemoveListener(a1);
+        ((RemoveEntityListener_Class*)result)->RemoveListener(a1);
     }
 }
-}  // namespace fnv_006c1e70
+}  // namespace fnv_RemoveEntityActivationListener
 
-extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
 
 struct ObstacleData_shell
 {
     void __thiscall DestroyMembers();
-    void* __thiscall FUN_006c2490(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x006c2490
+// src: EXE 0x006c2490
 // pdb: ObstacleData::`scalar deleting destructor' | NavMeshObstacleManager.obj | retail, vtable slot, high
-void* __thiscall ObstacleData_shell::FUN_006c2490(unsigned int flags)
+void* __thiscall ObstacleData_shell::ScalarDeletingDestructor(unsigned int flags)
 {
     this->DestroyMembers();
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0x8c);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0x8c);
     return this;
 }
 
-void __fastcall NavMeshObstacleManager_UpdateState_006c5e70(int**);
+void __fastcall ConstructTaskletBase(int**);
 void __cdecl operator delete(void*);
 
-struct FUN_006c5e90_shell
+struct BSTasklet
 {
-    void* __thiscall FUN_006c5e90(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_006c5e70 on this object, deletes it when flags has bit 0 set, and returns this.
+// Calls ConstructTaskletBase_Class on this object, deletes it when flags has bit 0 set, and returns this.
 // @fnv 0x006c5e90
+// src: EXE 0x006c5e90
 // pdb: BSTasklet::`scalar deleting destructor' | NavMeshObstacleManager.obj | retail, vtable slot, high
-void* __thiscall FUN_006c5e90_shell::FUN_006c5e90(unsigned int flags)
+void* __thiscall BSTasklet::ScalarDeletingDestructor(unsigned int flags)
 {
-    NavMeshObstacleManager_UpdateState_006c5e70((int**)this);
+    ConstructTaskletBase((int**)this);
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-namespace fnv_006c0120 {
-struct FUN_006c0150_shell
+namespace fnv_ScalarDeletingDestructor {
+struct RestoreActivationListenerVtable_Class
 {
-    void SetVtableAndProcessState_006c0150(void);
+    void RestoreActivationListenerVtable(void);
 };
 
 extern void _Deallocate(void*);
 
-struct FUN_006c0120_shell : FUN_006c0150_shell
+struct hkpEntityActivationListener_View : RestoreActivationListenerVtable_Class
 {
-    void* FUN_006c0120(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_006c0150, then deallocates this when bit 0 of flags is set, and returns this.
+// Calls RestoreActivationListenerVtable, then deallocates this when bit 0 of flags is set, and returns this.
 // @fnv 0x006c0120
+// src: EXE 0x006c0120
 // pdb: hkpEntityActivationListener::`scalar deleting destructor' | NavMeshObstacleManager.obj | debug, vtable slot, medium
-void* FUN_006c0120_shell::FUN_006c0120(unsigned int flags)
+void* hkpEntityActivationListener_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_006c0150();
+    RestoreActivationListenerVtable();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
-}  // namespace fnv_006c0120
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_006c0170 {
-struct FUN_006c0150_shell
+namespace fnv_DestroyEntityActivationListener {
+struct RestoreActivationListenerVtable_Class
 {
-    void SetVtableAndProcessState_006c0150();
-    void ForwardCall_006c0170();
+    void RestoreActivationListenerVtable();
+    void DestroyEntityActivationListener();
 };
 
 // @fnv 0x006c0170
-// src: GUESS 0x006c0170 (confidence: low)
-void FUN_006c0150_shell::ForwardCall_006c0170()
+// src: GUESS 0x006c0170 (confidence: medium)
+void RestoreActivationListenerVtable_Class::DestroyEntityActivationListener()
 {
-    SetVtableAndProcessState_006c0150();
+    RestoreActivationListenerVtable();
 }
-}  // namespace fnv_006c0170
+}  // namespace fnv_DestroyEntityActivationListener
 
-namespace fnv_006c1d60 {
-// Havok listener access: GetLocalData binds to bhkWorldObject::FUN_004ae750 (0x004ae750), not ScriptLocals.
+namespace fnv_AddActivationListener {
+// Havok listener access: GetLocalData binds to bhkWorldObject::Bipedanim_GetReferenceFlagsOrZero (0x004ae750), not ScriptLocals.
 struct HavokBodyListenerAccess
 {
     void __thiscall bhkEntity_AddEntityActivationListener(void*);
     void __thiscall bhkEntity_AddEntityListener(void*);
 };
 
-struct FUN_006c1d60_shell
+struct AddActivationListener_Class
 {
     void __thiscall NavMeshObstacleManager_AddListeners(HavokBodyListenerAccess* arg);
 };
 
 // Calls two methods on arg, passing the pointers stored at this+0x120 and this+0x124.
 // @fnv 0x006c1d60
-// src: COMMUNITY 0x006c1d60
+// src: XBOX_DEBUG_PDB 0x006c1d60
 // pdb: NavMeshObstacleManager::AddActivationListener | NavMeshObstacleManager.obj | debug, object-file gap fill, medium
 // pdb params: apRigidBody
-void __thiscall FUN_006c1d60_shell::NavMeshObstacleManager_AddListeners(HavokBodyListenerAccess* arg)
+void __thiscall AddActivationListener_Class::NavMeshObstacleManager_AddListeners(HavokBodyListenerAccess* arg)
 {
     arg->bhkEntity_AddEntityActivationListener(*(void**)(this + 0x120));
     arg->bhkEntity_AddEntityListener(*(void**)(this + 0x124));
 }
-}  // namespace fnv_006c1d60
+}  // namespace fnv_AddActivationListener
 
-struct FUN_0061f580_shell
+struct SetLiteralPointerAndReturnThis_Class_0061f580
 {
     const char* m_p;
-    hkpEntity* ComputeValue_0061f580();
+    hkpEntity* SetLiteralPointerAndReturnThis();
 };
 // @fnv 0x0061f580
 // src: GUESS 0x0061f580 (confidence: low)
-hkpEntity* FUN_0061f580_shell::ComputeValue_0061f580()
+hkpEntity* SetLiteralPointerAndReturnThis_Class_0061f580::SetLiteralPointerAndReturnThis()
 {
     m_p = "pFU";
     return (hkpEntity*)this;
 }
 
-struct FUN_006923c0
+struct ConstructEdgeExtraInfo_Class
 {
     int f0;
     NavMeshClosedDoorInfo f4;
-    FUN_006923c0();
+    ConstructEdgeExtraInfo_Class();
 };
 // Initializes the object by setting f0 to -1.
 // @fnv 0x006923c0
+// src: GUESS 0x006923c0 (confidence: medium)
 // pdb: EdgeExtraInfo::EdgeExtraInfo | NavMesh.obj | debug, call graph (shared callers), low
-FUN_006923c0::FUN_006923c0()
+ConstructEdgeExtraInfo_Class::ConstructEdgeExtraInfo_Class()
 {
     f0 = -1;
 }
@@ -1430,15 +1443,16 @@ FUN_006923c0::FUN_006923c0()
 void __cdecl _Deallocate(void*);
 struct Dummy
 {
-    void ForwardCall_006c0170();
-    void* FUN_006c00d0(unsigned int);
+    void DestroyEntityActivationListener();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_006c0170, then if the low bit of flags is set calls _Deallocate on this, and returns this.
+// Calls DestroyEntityActivationListener, then if the low bit of flags is set calls _Deallocate on this, and returns this.
 // @fnv 0x006c00d0
+// src: EXE 0x006c00d0
 // pdb: bhkObstacleDeactivationListener::`scalar deleting destructor' | NavMeshObstacleManager.obj | debug, vtable slot, medium
-void* Dummy::FUN_006c00d0(unsigned int flags)
+void* Dummy::ScalarDeletingDestructor(unsigned int flags)
 {
-    ForwardCall_006c0170();
+    DestroyEntityActivationListener();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -1453,6 +1467,7 @@ struct ActivationObstacleManager
 
 NavMeshObstacleManager* __cdecl MyGetSingleton();
 // @fnv 0x006c01d0
+// src: XBOX_RETAIL_PDB 0x006c01d0
 // pdb: bhkObstacleDeactivationListener::entityActivatedCallback | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb params: entity
 // pdb locals: pb
@@ -1466,42 +1481,44 @@ void bhkObstacleDeactivationListener::entityActivatedCallback(hkpEntity* entity)
     }
 }
 
-struct FUN_006c0210_shell
+struct bhkObstacleRemovalListener_View
 {
     int* vtbl;
-    FUN_006c0210_shell();
-    void ComputeValue_0061f580();
+    bhkObstacleRemovalListener_View();
+    void SetLiteralPointerAndReturnThis();
 };
 
-extern int DAT_0106c3d4;
+extern int bhkObstacleRemovalListener_vtable;
 
 // @fnv 0x006c0210
+// src: XBOX_DEBUG_PDB 0x006c0210
 // pdb: bhkObstacleRemovalListener::bhkObstacleRemovalListener | NavMeshObstacleManager.obj | debug, object-file gap fill, medium
-FUN_006c0210_shell::FUN_006c0210_shell()
+bhkObstacleRemovalListener_View::bhkObstacleRemovalListener_View()
 {
-    ComputeValue_0061f580();
-    vtbl = &DAT_0106c3d4;
+    SetLiteralPointerAndReturnThis();
+    vtbl = &bhkObstacleRemovalListener_vtable;
 }
 
-void __fastcall UpdateFields_006c0260(void*);
+void __fastcall bhkObstacleRemovalListener_Destruct(void*);
 void __cdecl _Deallocate(void*);
-struct FUN_006c0230_shell
+struct hkpEntityListener_View
 {
-    void* FUN_006c0230(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x006c0230
+// src: EXE 0x006c0230
 // pdb: bhkObstacleRemovalListener::`scalar deleting destructor' | NavMeshObstacleManager.obj | debug, vtable slot, medium
-void* FUN_006c0230_shell::FUN_006c0230(unsigned int flags)
+void* hkpEntityListener_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateFields_006c0260(this);
+    bhkObstacleRemovalListener_Destruct(this);
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 class Actor;
-namespace fnv_006c0c30 {
-extern GlobalObject_0045cf30 g_011d73e4;
+namespace fnv_AddObstacleForReference {
+extern ConstructBoolSetting_GlobalObject bUseObstacleAvoidance;
 struct LH
 {
     bool IsInList(Actor*&);
@@ -1510,30 +1527,30 @@ struct G2
 {
     void AddHead(int*);
 };
-struct Mgr006c0c30
+struct NavMeshObstacleManager_Mgr
 {
     void NavMeshObstacleManager_AddObstacleForReference(Actor*);
 };
 // If the game setting is enabled and apRef is not already in the list at this+0x2c, adds apRef to the head of that list.
 // @fnv 0x006c0c30
-// src: XBOX_PDB 0x006c0c30
+// src: XBOX_RETAIL_PDB 0x006c0c30
 // pdb: NavMeshObstacleManager::AddObstacleForReference | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb params: apRef
-void Mgr006c0c30::NavMeshObstacleManager_AddObstacleForReference(Actor* apRef)
+void NavMeshObstacleManager_Mgr::NavMeshObstacleManager_AddObstacleForReference(Actor* apRef)
 {
-    if (!*(unsigned char*)(((SettingT_GameSettingCollection_*)&g_011d73e4)->Bool()))
+    if (!*(unsigned char*)(((SettingT_GameSettingCollection_*)&bUseObstacleAvoidance)->Bool()))
         return;
     if (!((LH*)((char*)this + 0x2c))->IsInList(apRef))
         ((G2*)((char*)this + 0x2c))->AddHead((int*)&apRef);
 }
-}  // namespace fnv_006c0c30
+}  // namespace fnv_AddObstacleForReference
 
-namespace fnv_006c1130 {
+namespace fnv_Cmd_EnableNavMeshAlt_Execute {
 struct G2
 {
     void AddHead(int**);
 };
-struct FUN_006c1130_shell
+struct Cmd_EnableNavMeshAlt_Execute_Class
 {
     G2 m;
     void Cmd_EnableNavMeshAlt_Execute(int* p);
@@ -1542,11 +1559,11 @@ struct FUN_006c1130_shell
 // src: COMMUNITY 0x006c1130
 // pdb: NavMeshObstacleManager::EnableNavMesh | NavMeshObstacleManager.obj | debug, object-file run extension, low
 // pdb params: aiNavMeshID
-void FUN_006c1130_shell::Cmd_EnableNavMeshAlt_Execute(int* pItem)
+void Cmd_EnableNavMeshAlt_Execute_Class::Cmd_EnableNavMeshAlt_Execute(int* pItem)
 {
     ((G2*)((char*)this + 0x180))->AddHead(&pItem);
 }
-}  // namespace fnv_006c1130
+}  // namespace fnv_Cmd_EnableNavMeshAlt_Execute
 
 void __fastcall DestroyReferenceObstacleArray(ReferenceObstacleArray*);
 void _delete(void*, unsigned int);
@@ -1560,19 +1577,19 @@ void* ReferenceObstacleArray::DestroyIfFlagged(unsigned int flags)
     return this;
 }
 
-namespace fnv_006c1da0 {
-// Havok listener access: GetLocalData binds to bhkWorldObject::FUN_004ae750 (0x004ae750), not ScriptLocals.
+namespace fnv_AddEntityListener {
+// Havok listener access: GetLocalData binds to bhkWorldObject::Bipedanim_GetReferenceFlagsOrZero (0x004ae750), not ScriptLocals.
 struct HavokBodyListenerAccess
 {
     void* GetLocalData();
     void bhkEntity_AddEntityListener(int);
 };
-struct S_00c9c5b0
+struct hkpEntity_View
 {
     void hkpEntity_addEntityListener(int);
 };
 // @fnv 0x006c1da0
-// src: XBOX_PDB 0x006c1da0
+// src: XBOX_DEBUG_PDB 0x006c1da0
 // pdb: bhkEntity::AddEntityListener | NavMeshObstacleManager.obj | debug, upstream name already matches, high
 // pdb params: apList
 // pdb locals: pe
@@ -1580,14 +1597,14 @@ void HavokBodyListenerAccess::bhkEntity_AddEntityListener(int apList)
 {
     void* p = GetLocalData();
     if (p)
-        ((S_00c9c5b0*)p)->hkpEntity_addEntityListener(apList);
+        ((hkpEntity_View*)p)->hkpEntity_addEntityListener(apList);
 }
-}  // namespace fnv_006c1da0
+}  // namespace fnv_AddEntityListener
 
 struct S_param
 {
     void RemoveWorldObjectListener(int);
-    void RemoveEntityListener_006c1e40(int);
+    void RemoveEntityListener(int);
 };
 struct S_this
 {
@@ -1597,67 +1614,67 @@ struct S_this
     void NavMeshObstacleManager_RemoveActivationListener(S_param*);
 };
 // @fnv 0x006c1e00
-// src: COMMUNITY 0x006c1e00
+// src: XBOX_RETAIL_PDB 0x006c1e00
 // pdb: NavMeshObstacleManager::RemoveActivationListener | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb params: apRigidBody
 void S_this::NavMeshObstacleManager_RemoveActivationListener(S_param* apRigidBody)
 {
     apRigidBody->RemoveWorldObjectListener(f120);
-    apRigidBody->RemoveEntityListener_006c1e40(f124);
+    apRigidBody->RemoveEntityListener(f124);
 }
 
-struct C006c6fe0
+struct PopQueueValue_Class
 {
     bool PopQueueValue();
 };
-struct C00449f80
+struct LockFreeMap_GetInterface_0_Class
 {
-    C006c6fe0* LockFreeMap_GetInterface_0(void*);
+    PopQueueValue_Class* LockFreeMap_GetInterface_0(void*);
 };
-struct C006c6030
+struct LockFreeQueue_bhkRigidBody
 {
     bool LockFreeQueue_bhkRigidBody_Pop(void*);
 };
-// Locks the object at offset 0x20, calls FUN_00449f80 on a1 and FUN_006c6fe0 on the result, unlocks, and returns that bool.
+// Locks the object at offset 0x20, calls LockFreeMap_GetInterface_0 on a1 and PopQueueValue on the result, unlocks, and returns that bool.
 // @fnv 0x006c6030
-// src: COMMUNITY 0x006c6030
+// src: XBOX_DEBUG_PDB 0x006c6030
 // pdb: LockFreeQueue<bhkRigidBody *>::Pop | NavMeshObstacleManager.obj | debug, call graph, high
 // pdb params: arData
 // pdb locals: bResult
-bool C006c6030::LockFreeQueue_bhkRigidBody_Pop(void* arData)
+bool LockFreeQueue_bhkRigidBody::LockFreeQueue_bhkRigidBody_Pop(void* arData)
 {
     ((RecursiveSpinLock*)((char*)this + 0x20))->Lock(0);
-    bool b = ((C00449f80*)this)->LockFreeMap_GetInterface_0(arData)->PopQueueValue();
+    bool b = ((LockFreeMap_GetInterface_0_Class*)this)->LockFreeMap_GetInterface_0(arData)->PopQueueValue();
     ((RecursiveSpinLock*)((char*)this + 0x20))->Unlock();
     return b;
 }
 
-namespace fnv_006c0260 {
-extern void* DAT_0106c3d4;
-struct FUN_00554650_shell
+namespace fnv_bhkObstacleRemovalListener {
+extern void* bhkObstacleRemovalListener_vtable;
+struct SetEntityListenerVtable_Class
 {
-    void UpdateState_00554650();
+    void SetEntityListenerVtable();
 };
-struct FUN_006c0260_shell
+struct bhkObstacleRemovalListener_Class
 {
-    void UpdateFields_006c0260();
+    void bhkObstacleRemovalListener_Destruct();
 };
 // @fnv 0x006c0260
-// src: GUESS 0x006c0260 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x006c0260
 // pdb: bhkObstacleRemovalListener::~bhkObstacleRemovalListener | NavMeshObstacleManager.obj | debug, object-file gap fill, medium
-void FUN_006c0260_shell::UpdateFields_006c0260()
+void bhkObstacleRemovalListener_Class::bhkObstacleRemovalListener_Destruct()
 {
-    *(void**)this = &DAT_0106c3d4;
-    ((FUN_00554650_shell*)this)->UpdateState_00554650();
+    *(void**)this = &bhkObstacleRemovalListener_vtable;
+    ((SetEntityListenerVtable_Class*)this)->SetEntityListenerVtable();
 }
-}  // namespace fnv_006c0260
+}  // namespace fnv_bhkObstacleRemovalListener
 
-namespace fnv_006c1ea0 {
-struct GlobalObject_00869f00
+namespace fnv_GetCellListForObstacle {
+struct ConstructNavMeshArray_GlobalObject
 {
     void Clear(bool);
 };
-bool __fastcall FUN_00425fd0(TESObjectCELL*);
+bool __fastcall GetSeenData(TESObjectCELL*);
 class DoorCell
 {
   public:
@@ -1668,7 +1685,7 @@ struct Flt
     operator unsigned int();
 };
 bool __cdecl DoBoundsOverlap(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&);
-extern float _DAT_01015f5c;
+extern float g_fMaxFallDistance80F;
 
 // @fnv 0x006c1ea0
 // src: XBOX_RETAIL_PDB 0x006c1ea0
@@ -1677,11 +1694,11 @@ extern float _DAT_01015f5c;
 // pdb locals: pcell, celly, cellx, x, y, pgridCell, gridcellMax, gridcellMin
 bool __cdecl NavMeshObstacleManager_GetCellListForObstacle(Flt& apData, BSSimpleArray<void*, 1024>* apReturnCellArray)
 {
-    ((GlobalObject_00869f00*)apReturnCellArray)->Clear(false);
+    ((ConstructNavMeshArray_GlobalObject*)apReturnCellArray)->Clear(false);
     TESObjectCELL* pCell = reinterpret_cast<TES*>(::g_TES)->GetDetailedActorPathHandler();
     if (!pCell)
         return false;
-    if (FUN_00425fd0(pCell))
+    if (GetSeenData(pCell))
     {
         apReturnCellArray->Add(reinterpret_cast<void*&>(pCell));
     }
@@ -1696,7 +1713,7 @@ bool __cdecl NavMeshObstacleManager_GetCellListForObstacle(Flt& apData, BSSimple
                 TESObjectCELL* pAdjCell = ((DoorCell*)pCell)->GetParentWorldSpace()->GetCellAtGridPosition(x, y);
                 if (pAdjCell && pAdjCell->IsOutdoorCell())
                 {
-                    NiPoint3 kMinBoundsCur((float)(x << 12), (float)(y << 12), _DAT_01015f5c);
+                    NiPoint3 kMinBoundsCur((float)(x << 12), (float)(y << 12), g_fMaxFallDistance80F);
                     NiPoint3 kMaxPoint((float)(kMinBoundsCur.x + 4096.0), (float)(kMinBoundsCur.y + 4096.0), 3.402823466e+38F);
                     if (DoBoundsOverlap(*(NiPoint3*)&kMinBoundsCur, *(NiPoint3*)&kMaxPoint,
                                         *(NiPoint3*)((unsigned int)apData + 0x58),
@@ -1708,9 +1725,9 @@ bool __cdecl NavMeshObstacleManager_GetCellListForObstacle(Flt& apData, BSSimple
     }
     return true;
 }
-}  // namespace fnv_006c1ea0
+}  // namespace fnv_GetCellListForObstacle
 
-namespace fnv_006c2050 {
+namespace fnv_GetNavMeshListForObstacle {
 struct Flt
 {
     void* p;
@@ -1751,7 +1768,7 @@ bool __cdecl NavMeshObstacleManager_GetCellListForObstacle(const Flt*, CellArr*)
 bool __cdecl DoBoundsOverlap(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&);
 
 // @fnv 0x006c2050
-// src: COMMUNITY 0x006c2050
+// src: XBOX_RETAIL_PDB 0x006c2050
 // pdb: NavMeshObstacleManager::GetNavMeshListForObstacle | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb params: apData, apReturnNavMeshArray
 // pdb locals: cells, navmeshMax, navmeshMin, i, parray, j
@@ -1785,10 +1802,10 @@ bool GetNavMeshListForObstacle(const Flt* apData, S2f850* apReturnNavMeshArray)
     }
     return true;
 }
-}  // namespace fnv_006c2050
+}  // namespace fnv_GetNavMeshListForObstacle
 
 #include "../../../include/bhkFilter.h"
-namespace fnv_006c2210 {
+namespace fnv_AddObstaclesFor3DRecursive {
 
 struct Flt
 {
@@ -1796,7 +1813,7 @@ struct Flt
     operator unsigned int();
 };
 
-struct Obj_006c2210
+struct AddObstaclesFor3DRecursive_Class
 {
     virtual void v0();
     virtual void v1();
@@ -1805,14 +1822,14 @@ struct Obj_006c2210
 };
 // ObstacleData construction still uses the local lifetime declaration above;
 // its allocation calls use the checked shared allocator declarations.
-struct FUN_006c23c0
+struct ObstacleData_View
 {
     static void* operator new(unsigned int size) { return BSFadeNode::operator new(size); }
     static void operator delete(void* pointer, unsigned int size) { BSFadeNode::operator delete(pointer, size); }
-    FUN_006c23c0();
+    ObstacleData_View();
     char pad[0x8c];
 };
-struct Obstacle_006c2210
+struct NavMeshObstacleManager_Obstacle
 {
     char pad[8];
     unsigned int uiOwner;
@@ -1822,7 +1839,7 @@ struct S2f850
 {
     unsigned int BSSimpleArray_NiPointer_NiAVObject_1024_Add(const NavMeshPtr&);
 };
-struct Owner_006c2210
+struct NavMeshObstacleManager_Owner
 {
     char pad[0xc];
     S2f850 kArray;
@@ -1847,16 +1864,16 @@ bool __cdecl NavMeshObstacleManager_AddObstaclesFor3DRecursive(NiAVObject* ap3D,
                 int iLayer = pWorldObject->GetFilter().CFilter_GetLayer();
                 if (iLayer == 2 || iLayer == 4 || iLayer == 10 || iLayer == 0x14 || iLayer == 0x1c)
                 {
-                    GO m_spRegisteredObstacle((int)new FUN_006c23c0);
-                    ((Obstacle_006c2210*)(unsigned int)m_spRegisteredObstacle)->uiOwner = (unsigned int)*apRetObstacleArray;
-                    ((Obstacle_006c2210*)(unsigned int)m_spRegisteredObstacle)->m_pGameObject = pWorldObject;
+                    GO m_spRegisteredObstacle((int)new ObstacleData_View);
+                    ((NavMeshObstacleManager_Obstacle*)(unsigned int)m_spRegisteredObstacle)->uiOwner = (unsigned int)*apRetObstacleArray;
+                    ((NavMeshObstacleManager_Obstacle*)(unsigned int)m_spRegisteredObstacle)->m_pGameObject = pWorldObject;
                     UpdateObstacleBounds((unsigned int)m_spRegisteredObstacle);
-                    ((Owner_006c2210*)(unsigned int)*apRetObstacleArray)->kArray.BSSimpleArray_NiPointer_NiAVObject_1024_Add(*(NavMeshPtr*)&m_spRegisteredObstacle);
+                    ((NavMeshObstacleManager_Owner*)(unsigned int)*apRetObstacleArray)->kArray.BSSimpleArray_NiPointer_NiAVObject_1024_Add(*(NavMeshPtr*)&m_spRegisteredObstacle);
                 }
             }
         }
     }
-    pkNode = ((Obj_006c2210*)ap3D)->IsSceneNode();
+    pkNode = ((AddObstaclesFor3DRecursive_Class*)ap3D)->IsSceneNode();
     if (pkNode)
     {
         for (unsigned int i = 0; i < pkNode->GetNumChildren(); i++)
@@ -1867,18 +1884,18 @@ bool __cdecl NavMeshObstacleManager_AddObstaclesFor3DRecursive(NiAVObject* ap3D,
     }
     return true;
 }
-}  // namespace fnv_006c2210
+}  // namespace fnv_AddObstaclesFor3DRecursive
 
 class BSTempEffect;
-namespace fnv_006c47e0 {
-struct FUN_006c47e0_shell : public NavMeshObstacleManager
+namespace fnv_ProcessRemovedReferences {
+struct ProcessRemovedReferences_Class : public NavMeshObstacleManager
 {
     void NavMeshObstacleManager_ProcessRemovedReferences();
 };
 
 struct UList;
-bool __fastcall _ref_008256d0(UList*);
-unsigned int* __fastcall _ref_006815c0(UList*);
+bool __fastcall IsEmpty_008256d0(UList*);
+unsigned int* __fastcall GetItem_ref_006815c0(UList*);
 struct FGModelMap
 {
     bool GetAt(void*, GO&);
@@ -1896,20 +1913,20 @@ struct Arr
 {
     unsigned int* GetAt(int);
 };
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
     void RemoveAll();
 };
 // @fnv 0x006c47e0
-// src: COMMUNITY 0x006c47e0
+// src: XBOX_RETAIL_PDB 0x006c47e0
 // pdb: NavMeshObstacleManager::ProcessRemovedReferences | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb locals: plist2, prefID, spArray, i
-void FUN_006c47e0_shell::NavMeshObstacleManager_ProcessRemovedReferences()
+void ProcessRemovedReferences_Class::NavMeshObstacleManager_ProcessRemovedReferences()
 {
     UList* pNode = (UList*)((char*)this + 0x34);
-    while (pNode && !_ref_008256d0(pNode))
+    while (pNode && !IsEmpty_008256d0(pNode))
     {
-        unsigned int prefID = *_ref_006815c0(pNode);
+        unsigned int prefID = *GetItem_ref_006815c0(pNode);
         pNode = (UList*)((const GridArray*)pNode)->GetCenterX();
         GO spArray(0);
         if (((FGModelMap*)((char*)this + 0x1c))->GetAt((void*)prefID, spArray))
@@ -1920,20 +1937,20 @@ void FUN_006c47e0_shell::NavMeshObstacleManager_ProcessRemovedReferences()
         }
         RemoveObstaclesForReference(prefID);
     }
-    ((List_009e03e0*)((char*)this + 0x34))->RemoveAll();
+    ((DetailedActorPathHandler_List*)((char*)this + 0x34))->RemoveAll();
 }
-}  // namespace fnv_006c47e0
+}  // namespace fnv_ProcessRemovedReferences
 
-namespace fnv_006c4fb0 {
-struct FUN_006c4fb0_shell : public NavMeshObstacleManager
+namespace fnv_ProcessRemovedDoors {
+struct ProcessRemovedDoors_Class : public NavMeshObstacleManager
 {
     bool NavMeshObstacleManager_ProcessRemovedDoors();
 };
 
 struct UNode;
-bool __fastcall _ref_008256d0(void*);
-unsigned int* __fastcall _ref_006815c0(UNode*);
-UNode* __fastcall _ref_00726070(UNode*);
+bool __fastcall IsEmpty_008256d0(void*);
+unsigned int* __fastcall GetItem_ref_006815c0(UNode*);
+UNode* __fastcall BSstrcat_00726070_2(UNode*);
 struct Flt
 {
     operator unsigned int();
@@ -1960,7 +1977,7 @@ struct Map6920
 {
     void SetAt(unsigned int, NiPointer<ObstacleData>);
 };
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
     void RemoveAll();
 };
@@ -1968,7 +1985,7 @@ struct ObstacleTaskData_Op : ObstacleTaskData
 {
     bool AddOperation(const unsigned int&, int);
 };
-struct FUN_006c5ef0_shell
+struct GetTaskForNavMesh_Class
 {
     ObstacleTaskData_Op* NavMeshObstacleManager_AddTask(unsigned int);
 };
@@ -1978,16 +1995,16 @@ struct FUN_006c5ef0_shell
 // src: XBOX_RETAIL_PDB 0x006c4fb0
 // pdb: NavMeshObstacleManager::ProcessRemovedDoors | NavMeshObstacleManager.obj | retail, call graph, high
 // pdb locals: plist, doorId, spArray, i, j
-bool FUN_006c4fb0_shell::NavMeshObstacleManager_ProcessRemovedDoors()
+bool ProcessRemovedDoors_Class::NavMeshObstacleManager_ProcessRemovedDoors()
 {
     UNode* pCurrentElementNext;
-    if (_ref_008256d0((char*)this + 0xf8))
+    if (IsEmpty_008256d0((char*)this + 0xf8))
         return false;
     pCurrentElementNext = (UNode*)((char*)this + 0xf8);
     while (pCurrentElementNext)
     {
-        unsigned int doorId = *_ref_006815c0(pCurrentElementNext);
-        pCurrentElementNext = _ref_00726070(pCurrentElementNext);
+        unsigned int doorId = *GetItem_ref_006815c0(pCurrentElementNext);
+        pCurrentElementNext = BSstrcat_00726070_2(pCurrentElementNext);
         GO spArray(0);
         if (((FGModelMap*)((char*)this + 0x110))->GetAt((void*)doorId, spArray))
         {
@@ -2000,7 +2017,7 @@ bool FUN_006c4fb0_shell::NavMeshObstacleManager_ProcessRemovedDoors()
                              ->GetFlags();
                      j++)
                 {
-                    ((FUN_006c5ef0_shell*)this)
+                    ((GetTaskForNavMesh_Class*)this)
                         ->NavMeshObstacleManager_AddTask(
                             *((Arr*)((unsigned int)*(Flt*)((Arr*)((unsigned int)*(Flt*)&spArray + 0xc))->GetAt(i) +
                                      0x78))
@@ -2012,14 +2029,14 @@ bool FUN_006c4fb0_shell::NavMeshObstacleManager_ProcessRemovedDoors()
             ((Map6920*)((char*)this + 0x100))->SetAt(doorId, *reinterpret_cast<NiPointer<ObstacleData>*>(&spArray));
         }
     }
-    ((List_009e03e0*)((char*)this + 0xf8))->RemoveAll();
+    ((DetailedActorPathHandler_List*)((char*)this + 0xf8))->RemoveAll();
     return true;
 }
-}  // namespace fnv_006c4fb0
+}  // namespace fnv_ProcessRemovedDoors
 
 class BSTaskletData;
-namespace fnv_006c5ce0 {
-struct FUN_006c5ce0_shell : public NavMeshObstacleManager
+namespace fnv_PushTask {
+struct PushTask_Class : public NavMeshObstacleManager
 {
     bool NavMeshObstacleManager_PushTask(ObstacleTaskData*);
 };
@@ -2027,40 +2044,40 @@ struct FUN_006c5ce0_shell : public NavMeshObstacleManager
 void BSSleep(unsigned long);
 bool Actor_AreReferencedValuesEqual(const int*, const int*);
 namespace BSTasklet_BSTasklet {
-struct FUN_006c5e70
+struct ConstructTaskletBase_Class
 {
     unsigned int data[2];
-    FUN_006c5e70();
-    ~FUN_006c5e70();
+    ConstructTaskletBase_Class();
+    ~ConstructTaskletBase_Class();
 };
 }
 struct LS3de0
 {
     unsigned int Find(unsigned int&, unsigned int, bool (*)(const int*, const int*));
 };
-struct GlobalObject_00869f00
+struct ConstructNavMeshArray_GlobalObject
 {
     void Remove(unsigned int, bool);
 };
-struct FUN_006c5ec0_s
+struct BSTaskletGroup_View
 {
-    bool BSTaskletGroup_AttachTask(BSTasklet_BSTasklet::FUN_006c5e70&, int);
+    bool BSTaskletGroup_AttachTask(BSTasklet_BSTasklet::ConstructTaskletBase_Class&, int);
 };
 // @fnv 0x006c5ce0
-// src: XBOX_PDB 0x006c5ce0
+// src: XBOX_RETAIL_PDB 0x006c5ce0
 // pdb: NavMeshObstacleManager::PushTask | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb params: apTaskData
 // pdb locals: task, iMaxAttachTaskAttempts, itryCount, iremoveIndex
-bool FUN_006c5ce0_shell::NavMeshObstacleManager_PushTask(ObstacleTaskData* apTaskData)
+bool PushTask_Class::NavMeshObstacleManager_PushTask(ObstacleTaskData* apTaskData)
 {
-    BSTasklet_BSTasklet::FUN_006c5e70 task;
+    BSTasklet_BSTasklet::ConstructTaskletBase_Class task;
     reinterpret_cast<TESRaceForm*>(&task)->Initialize((unsigned int)apTaskData);
     ((RecursiveSpinLock*)((char*)this + 0x160))->Lock(0);
     ((BSSimpleArray<void*, 1024>*)((char*)this + 0x13c))->Add((void*&)apTaskData);
     ((RecursiveSpinLock*)((char*)this + 0x160))->Unlock();
     const unsigned int iMaxAttachTaskAttempts = 100;
     unsigned int itryCount = 0;
-    while (!((FUN_006c5ec0_s*)((char*)this + 0x128))->BSTaskletGroup_AttachTask(task, 0))
+    while (!((BSTaskletGroup_View*)((char*)this + 0x128))->BSTaskletGroup_AttachTask(task, 0))
     {
         itryCount++;
         if (itryCount >= iMaxAttachTaskAttempts)
@@ -2069,7 +2086,7 @@ bool FUN_006c5ce0_shell::NavMeshObstacleManager_PushTask(ObstacleTaskData* apTas
             unsigned int iremoveIndex =
                 ((LS3de0*)((char*)this + 0x13c))->Find((unsigned int&)apTaskData, 0, Actor_AreReferencedValuesEqual);
             if (iremoveIndex != -1)
-                ((GlobalObject_00869f00*)((char*)this + 0x13c))->Remove(iremoveIndex, true);
+                ((ConstructNavMeshArray_GlobalObject*)((char*)this + 0x13c))->Remove(iremoveIndex, true);
             ((RecursiveSpinLock*)((char*)this + 0x160))->Unlock();
             return false;
         }
@@ -2077,10 +2094,10 @@ bool FUN_006c5ce0_shell::NavMeshObstacleManager_PushTask(ObstacleTaskData* apTas
     }
     return true;
 }
-}  // namespace fnv_006c5ce0
+}  // namespace fnv_PushTask
 
-namespace fnv_006c39c0 {
-struct FUN_006c39c0_shell : public NavMeshObstacleManager
+namespace fnv_ForceUpdateAllObstacles {
+struct ForceUpdateAllObstacles_Class : public NavMeshObstacleManager
 {
     void NavMeshObstacleManager_ForceUpdate();
 };
@@ -2096,11 +2113,11 @@ struct PathManager
     static PathManager* GetRandomGenerator();
     void PathManager_Resume();
 };
-struct FUN_006ebc70_shell
+struct Pause_Class
 {
     void PathManager_Pause();
 };
-struct FUN_006ebc90_shell
+struct QPaused_Class
 {
     bool PathManager_QPaused();
 };
@@ -2123,19 +2140,19 @@ struct NMOM
     void NavMeshObstacleManager_ProcessNewDoors();
     void NavMeshObstacleManager_QueueTasks();
 };
-struct FUN_006c4c30_shell
+struct ProcessAllObstacles_Class
 {
     void NavMeshObstacleManager_ProcessAllObstacles();
 };
 bool __fastcall NavMeshObstacleManager_DeleteCurrentTasks(char*);
-extern float DAT_0106c398;
+extern float kFloat_0p5;
 
 // Waits for processed and background task counts to match, runs path manager and navmesh update steps, resets offset 0x190/0x194, and waits for rendering tasks.
 // @fnv 0x006c39c0
-// src: EXE 0x006c39c0
+// src: XBOX_DEBUG_PDB 0x006c39c0
 // pdb: NavMeshObstacleManager::ForceUpdateAllObstacles | NavMeshObstacleManager.obj | debug, unique string literal, high
 // pdb locals: iProcessedTaskCount, iBackgroundTaskCount
-void FUN_006c39c0_shell::NavMeshObstacleManager_ForceUpdate()
+void ForceUpdateAllObstacles_Class::NavMeshObstacleManager_ForceUpdate()
 {
     unsigned int iProcessedTaskCount;
     unsigned int iBackgroundTaskCount;
@@ -2148,8 +2165,8 @@ void FUN_006c39c0_shell::NavMeshObstacleManager_ForceUpdate()
         iProcessedTaskCount = ((NMOM*)this)->GetProcessedTaskCount();
         iBackgroundTaskCount = ((NMOM*)this)->GetBackgroundTaskCount();
     }
-    ((FUN_006ebc70_shell*)PathManager::GetRandomGenerator())->PathManager_Pause();
-    while (!((FUN_006ebc90_shell*)PathManager::GetRandomGenerator())->PathManager_QPaused())
+    ((Pause_Class*)PathManager::GetRandomGenerator())->PathManager_Pause();
+    while (!((QPaused_Class*)PathManager::GetRandomGenerator())->PathManager_QPaused())
         // This call site passes the generator in ECX; the shared static declaration
         // needs an explicit calling convention adapter to preserve that ABI.
         reinterpret_cast<void (__thiscall*)(void*)>(&ScriptLocals::ProcessPendingTasks)(
@@ -2171,7 +2188,7 @@ void FUN_006c39c0_shell::NavMeshObstacleManager_ForceUpdate()
     NavMeshObstacleManager_DeleteCurrentTasks((char*)this);
     ((NMOM*)this)->NavMeshObstacleManager_ProcessRemovedReferences();
     ((NMOM*)this)->NavMeshObstacleManager_ProcessNewReferences();
-    ((FUN_006c4c30_shell*)this)->NavMeshObstacleManager_ProcessAllObstacles();
+    ((ProcessAllObstacles_Class*)this)->NavMeshObstacleManager_ProcessAllObstacles();
     ((NMOM*)this)->NavMeshObstacleManager_ProcessMovingReferences();
     ((NMOM*)this)->NavMeshObstacleManager_ProcessRemovedDoors();
     ((NMOM*)this)->NavMeshObstacleManager_ProcessNewDoors();
@@ -2188,13 +2205,13 @@ void FUN_006c39c0_shell::NavMeshObstacleManager_ForceUpdate()
     ((NMOM*)this)->NavMeshObstacleManager_SwapNavmeshes();
     NavMeshObstacleManager_DeleteCurrentTasks((char*)this);
     *(int*)((char*)this + 0x190) = 0;
-    *(float*)((char*)this + 0x194) = DAT_0106c398;
+    *(float*)((char*)this + 0x194) = kFloat_0p5;
     if (NavMeshRender_GetSingleton()->NavMeshRender_GetDraw())
         NavMeshRender_GetSingleton()->NavMeshRender_UpdateRenderOnlyNavMeshes();
     PathManager::GetRandomGenerator()->PathManager_Resume();
     ((ATM*)this)->WaitForTasksDuringRendering();
 }
-}  // namespace fnv_006c39c0
+}  // namespace fnv_ForceUpdateAllObstacles
 
 class Actor;
 struct BGSEncounterZone;
@@ -2246,7 +2263,7 @@ class TESTopic;
 class TESTopicInfo;
 class TargetEntry;
 class bhkNiCollisionObject;
-namespace fnv_006c45e0 {
+namespace fnv_ProcessNewReferences {
 struct ActorCause;
 struct Animation;
 struct TwoIntegerValues;
@@ -2291,65 +2308,65 @@ typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -
 typedef char _sizecheck_TESChildCell[sizeof(TESChildCell) == 4 ? 1 : -1];
 #endif
 #line 2290
-struct FUN_006c45e0_shell : public NavMeshObstacleManager
+struct ProcessNewReferences_Class : public NavMeshObstacleManager
 {
     void NavMeshObstacleManager_ProcessNewReferences();
 };
 
-namespace FUN_005e04c0 {
-struct FUN_005e04f0
+namespace BSSimpleArray_TESObjectREFR_1024 {
+struct BSSimpleArray_TESObjectREFR_1024_View
 {
     unsigned int unk00;
     void* pBuffer;
     unsigned int uiSize;
     unsigned int uiAllocSize;
-    FUN_005e04f0();
-    ~FUN_005e04f0();
+    BSSimpleArray_TESObjectREFR_1024_View();
+    ~BSSimpleArray_TESObjectREFR_1024_View();
 };
 }
 struct Flt
 {
     operator unsigned int();
 };
-namespace FUN_006c23c0 {
-struct FUN_006c24d0
+namespace ObstacleData_View {
+struct ObstacleData_Class
 {
     unsigned int unk00, unk04, unk08;
     Flt form;
     unsigned int unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44,
         unk48, unk4C, unk50, unk54, unk58, unk5C, unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84,
         unk88;
-    FUN_006c24d0();
-    ~FUN_006c24d0();
+    ObstacleData_Class();
+    ~ObstacleData_Class();
 };
 }
-struct FUN_008256d0_s
+struct IsEmpty_Class
 {
-    bool FUN_008256d0();
+    bool IsEmpty_Class_008256d0();
 };
-struct FUN_006815c0_s
+struct GetItem_Class
 {
-    TESObjectREFR** FUN_006815c0();
+    TESObjectREFR** GetItem_Class_006815c0();
 };
 struct Map62d0
 {
     bool NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_GetAt(unsigned int, GO&);
 };
-struct FUN_006c1920_s
+struct UpdateObstaclesForReference_Class
 {
     void NavMeshObstacleManager_UpdateObstaclesForReference(unsigned int, TESObjectREFR*);
 };
-struct FUN_006c1190_s
+struct RegisterKey_Class
 {
     void RegisterKey(TESObjectREFR*);
 };
-struct FUN_00905330_s
+struct BSSimpleList_VATS_COMMAND
 {
     void RemoveMatchingItem(unsigned int*);
 };
 struct ListStand
 {
-    ListStand* FUN_00726070();
+    ListStand* BSstrcat_00726070();
 };
 // Exe 0x006c45e0: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct NavmeshobstaclemanagerOffset08View
@@ -2401,42 +2418,42 @@ struct FormStand
     virtual void v36();
     virtual int IsQuestItem();
 };
-bool FindNodeData(void*, FUN_006c23c0::FUN_006c24d0*);
+bool FindNodeData(void*, ObstacleData_View::ObstacleData_Class*);
 // @fnv 0x006c45e0
 // src: XBOX_RETAIL_PDB 0x006c45e0
 // pdb: NavMeshObstacleManager::ProcessNewReferences | NavMeshObstacleManager.obj | retail, call graph, high
 // pdb locals: addedRefs, plist, pref, spArray, tempData, i
-void FUN_006c45e0_shell::NavMeshObstacleManager_ProcessNewReferences()
+void ProcessNewReferences_Class::NavMeshObstacleManager_ProcessNewReferences()
 {
-    FUN_005e04c0::FUN_005e04f0 addedRefs;
+    BSSimpleArray_TESObjectREFR_1024::BSSimpleArray_TESObjectREFR_1024_View addedRefs;
     ListStand* pCurrentElementNext = (ListStand*)((char*)this + 0x2c);
-    while (pCurrentElementNext && !((FUN_008256d0_s*)pCurrentElementNext)->FUN_008256d0())
+    while (pCurrentElementNext && !((IsEmpty_Class*)pCurrentElementNext)->IsEmpty_Class_008256d0())
     {
-        TESObjectREFR* pref = *((FUN_006815c0_s*)pCurrentElementNext)->FUN_006815c0();
-        pCurrentElementNext = pCurrentElementNext->FUN_00726070();
+        TESObjectREFR* pref = *((GetItem_Class*)pCurrentElementNext)->GetItem_Class_006815c0();
+        pCurrentElementNext = pCurrentElementNext->BSstrcat_00726070();
         GO spArray(0);
         if (((Map62d0*)((char*)this + 0x1c))->NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_GetAt(pref->GetFormID(), spArray))
         {
-            ((FUN_006c1920_s*)this)->NavMeshObstacleManager_UpdateObstaclesForReference(pref->GetFormID(), pref);
+            ((UpdateObstaclesForReference_Class*)this)->NavMeshObstacleManager_UpdateObstaclesForReference(pref->GetFormID(), pref);
             ((BSSimpleArray<void*, 1024>*)&addedRefs)->Add((void*&)pref);
         }
         else if (pref->GetNiNode())
         {
-            FUN_006c23c0::FUN_006c24d0 refData;
+            ObstacleData_View::ObstacleData_Class refData;
             if (FindNodeData(pref->GetNiNode(), &refData))
             {
                 if (((FormStand*)(unsigned int)refData.form)->IsQuestItem())
                 {
-                    ((FUN_006c1190_s*)this)->RegisterKey(pref);
+                    ((RegisterKey_Class*)this)->RegisterKey(pref);
                     ((BSSimpleArray<void*, 1024>*)&addedRefs)->Add((void*&)pref);
                 }
             }
         }
     }
     for (unsigned int i = 0; i < ((NavmeshobstaclemanagerOffset08View*)&addedRefs)->GetFlags(); i++)
-        ((FUN_00905330_s*)((char*)this + 0x2c))->RemoveMatchingItem(((Arr*)&addedRefs)->GetAt(i));
+        ((BSSimpleList_VATS_COMMAND*)((char*)this + 0x2c))->RemoveMatchingItem(((Arr*)&addedRefs)->GetAt(i));
 }
-}  // namespace fnv_006c45e0
+}  // namespace fnv_ProcessNewReferences
 
 class Flt
 {
@@ -2451,13 +2468,13 @@ class TL : public Flt
 
 int GetTileValueID(const char* name, int id);
 int __stricmp(const char* a, const char* b);
-const char* FUN_00ec7750(const char* s, const char* sub);
-extern const double DAT_01074f60;
-extern int DAT_011da348;
-extern int DAT_011da34c;
-extern int DAT_011da350;
+const char* strstr_00ec7750(const char* s, const char* sub);
+extern const double kDouble_26;
+extern int g_iMapSelectedTrait;
+extern int g_iMapYTrait;
+extern int g_iMapXTrait;
 
-struct FUN_00799dc0_class
+struct MapMenu
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -2518,9 +2535,10 @@ struct FUN_00799dc0_class
 
 // Finds the nearest map marker tile to the cursor within range, marks it highlighted, plays a sound and updates the title and highlight state.
 // @fnv 0x00799dc0
+// src: XBOX_DEBUG_PDB 0x00799dc0
 // pdb: MapMenu::HighlightCenterMarker | MapMenu.obj | debug, object-file gap fill, medium
 // pdb locals: xelem, fnearestDist, pnearestTile, highlightCenter, pcurrTile, currPoint, fcurrDist
-void FUN_00799dc0_class::UpdateMapHighlight()
+void MapMenu::UpdateMapHighlight()
 {
     if (!m_pMapTile)
         return;
@@ -2536,9 +2554,9 @@ void FUN_00799dc0_class::UpdateMapHighlight()
         while (pos)
         {
             Tile* pTile = ((TL*)&m_pMapTile->xChildren)->GetNext(pos);
-            if (pTile->GetFloat(0xfaa) == DAT_01074f60 && !FUN_00ec7750(pTile->GetName_00700300(), " Marker"))
+            if (pTile->GetFloat(0xfaa) == kDouble_26 && !strstr_00ec7750(pTile->Tile_GetName(), " Marker"))
             {
-                NiPoint2 kPos(pTile->GetFloat(DAT_011da350), pTile->GetFloat(DAT_011da34c));
+                NiPoint2 kPos(pTile->GetFloat(g_iMapXTrait), pTile->GetFloat(g_iMapYTrait));
                 float fDist = 0.0f;
                 kPos.Scale(m_pMapTile->GetFloat(0xfb1));
                 fDist = kCursor.Subtract(kPos).NiPoint3_XYLength();
@@ -2547,13 +2565,13 @@ void FUN_00799dc0_class::UpdateMapHighlight()
                     fClosest = fDist;
                     pBest = pTile;
                 }
-                pTile->Set(DAT_011da348, 0);
+                pTile->Set(g_iMapSelectedTrait, 0);
             }
         }
     }
     if (pBest)
     {
-        pBest->Set(DAT_011da348, 1);
+        pBest->Set(g_iMapSelectedTrait, 1);
         if (pBest != m_pHighlighted)
         {
             BSAudio::GetSingleton()->GetSoundHandleByEditorID("UIPipBoyHighlight", 0x121).Play(false);
@@ -2572,23 +2590,23 @@ void FUN_00799dc0_class::UpdateMapHighlight()
     }
 }
 
-namespace fnv_00807790 {
-struct FUN_006234b0
+namespace fnv_bhkTelekinesisListener {
+struct ConstructContactListener_Class
 {
-    FUN_006234b0();
-    ~FUN_006234b0();
+    ConstructContactListener_Class();
+    ~ConstructContactListener_Class();
     virtual void v0();
 };
-struct FUN_0061f580
+struct SetLiteralPointerAndReturnThis_Class
 {
-    FUN_0061f580();
-    ~FUN_0061f580();
+    SetLiteralPointerAndReturnThis_Class();
+    ~SetLiteralPointerAndReturnThis_Class();
     virtual void v0();
 };
-struct FUN_006c0100
+struct ConstructEntityActivationListener_Class
 {
-    FUN_006c0100();
-    ~FUN_006c0100();
+    ConstructEntityActivationListener_Class();
+    ~ConstructEntityActivationListener_Class();
     virtual void v0();
 };
 struct CF845
@@ -2596,39 +2614,40 @@ struct CF845
     unsigned int uiFlags;
     CF845(int i);
 };
-// Havok listener access: GetLocalData binds to bhkWorldObject::FUN_004ae750 (0x004ae750), not ScriptLocals.
+// Havok listener access: GetLocalData binds to bhkWorldObject::Bipedanim_GetReferenceFlagsOrZero (0x004ae750), not ScriptLocals.
 struct HavokBodyListenerAccess
 {
     void bhkEntity_AddContactListener(void* apList);
     void bhkEntity_AddEntityListener(void* apList);
     void bhkEntity_AddEntityActivationListener(void* apList);
 };
-struct FUN_00807790 : public FUN_006234b0, public FUN_0061f580, public FUN_006c0100
+struct bhkTelekinesisListener : public ConstructContactListener_Class, public SetLiteralPointerAndReturnThis_Class, public ConstructEntityActivationListener_Class
 {
     int m_0c;
     HavokBodyListenerAccess* m_10;
     CF845 m_kFlags;
     bool m_18;
-    FUN_00807790(int apRef, HavokBodyListenerAccess* apBody, unsigned int aDefaultFilter);
+    bhkTelekinesisListener(int apRef, HavokBodyListenerAccess* apBody, unsigned int aDefaultFilter);
 };
 
 // @fnv 0x00807790
+// src: XBOX_DEBUG_PDB 0x00807790
 // pdb: bhkTelekinesisListener::bhkTelekinesisListener | bhkTelekinesisListener.obj | debug, call graph, high
 // pdb params: apRef, apBody, aDefaultFilter
-FUN_00807790::FUN_00807790(int apRef, HavokBodyListenerAccess* apBody, unsigned int aDefaultFilter) : m_kFlags(0)
+bhkTelekinesisListener::bhkTelekinesisListener(int apRef, HavokBodyListenerAccess* apBody, unsigned int aDefaultFilter) : m_kFlags(0)
 {
     m_0c = apRef;
     m_10 = apBody;
     m_kFlags.uiFlags = aDefaultFilter;
     m_18 = false;
     m_10->bhkEntity_AddContactListener(this);
-    m_10->bhkEntity_AddEntityListener(static_cast<FUN_0061f580*>(this));
-    m_10->bhkEntity_AddEntityActivationListener(static_cast<FUN_006c0100*>(this));
+    m_10->bhkEntity_AddEntityListener(static_cast<SetLiteralPointerAndReturnThis_Class*>(this));
+    m_10->bhkEntity_AddEntityActivationListener(static_cast<ConstructEntityActivationListener_Class*>(this));
 }
-}  // namespace fnv_00807790
+}  // namespace fnv_bhkTelekinesisListener
 
 class bhkRigidBody;
-namespace fnv_006c1cb0 {
+namespace fnv_OnObstacleLost3D {
 
 
 struct FGModelMap
@@ -2636,13 +2655,13 @@ struct FGModelMap
     bool GetAt(void*, GO&);
 };
 
-struct Call_006c0c80
+struct NavMeshObstacleManager_Call
 {
     void NavMeshObstacleManager_RemoveObstacleForReference(TESObjectREFR*);
     void HandleRigidBodyObstacle(bhkRigidBody*);
 };
 
-extern unsigned int _data_011c16bc;
+extern unsigned int g_uiSharedDword;
 
 TESObjectREFR* _GetFormByNumericID(unsigned int);
 
@@ -2653,15 +2672,16 @@ bool FGModelMap::GetAt(void*, GO&)
 }
 
 // src: XBOX_PDB 0x006c0c80
-void Call_006c0c80::NavMeshObstacleManager_RemoveObstacleForReference(TESObjectREFR*)
+void NavMeshObstacleManager_Call::NavMeshObstacleManager_RemoveObstacleForReference(TESObjectREFR*)
 {}
 
-// Looks up the rigid body in the model map at offset 0xe0, resolves the referenced form by its formID and passes it to FUN_006c0c80 if found.
+// Looks up the rigid body in the model map at offset 0xe0, resolves the referenced form by its formID and passes it to RemoveObstacleForReference if found.
 // @fnv 0x006c1cb0
+// src: XBOX_DEBUG_PDB 0x006c1cb0
 // pdb: NavMeshObstacleManager::OnObstacleLost3D | NavMeshObstacleManager.obj | debug, object-file gap fill, medium
 // pdb params: apRigidBody
 // pdb locals: spobstacle, pref
-void Call_006c0c80::HandleRigidBodyObstacle(bhkRigidBody* apRigidBody)
+void NavMeshObstacleManager_Call::HandleRigidBodyObstacle(bhkRigidBody* apRigidBody)
 {
     TESObjectREFR* pref;
     GO go(0);
@@ -2675,21 +2695,21 @@ void Call_006c0c80::HandleRigidBodyObstacle(bhkRigidBody* apRigidBody)
             this->NavMeshObstacleManager_RemoveObstacleForReference(pref);
     }
 }
-}  // namespace fnv_006c1cb0
+}  // namespace fnv_OnObstacleLost3D
 
-extern int DAT_0106c3c4;
+extern int hkpEntityActivationListener_vtable;
 
-struct FUN_006c0100_t
+struct ConstructEntityActivationListener_Class_006c0100
 {
     int v;
-    void* __thiscall InitializeFields_006c0100();
+    void* __thiscall ConstructEntityActivationListener();
 };
 
 // @fnv 0x006c0100
-// src: GUESS 0x006c0100 (confidence: low)
-void* __thiscall FUN_006c0100_t::InitializeFields_006c0100()
+// src: GUESS 0x006c0100 (confidence: high)
+void* __thiscall ConstructEntityActivationListener_Class_006c0100::ConstructEntityActivationListener()
 {
-    v = (int)&DAT_0106c3c4;
+    v = (int)&hkpEntityActivationListener_vtable;
     return this;
 }
 
@@ -2702,7 +2722,7 @@ class TargetObj
 void* __cdecl UnkLookup(int apEnt);
 TargetObj* __stdcall UnkResolve(void* obj);
 
-class FUN_006c0280_cls
+class bhkObstacleRemovalListener
 {
   public:
     void CallResolvedObject(int entity);
@@ -2710,10 +2730,11 @@ class FUN_006c0280_cls
 
 // Looks up an object by id; if found, resolves it and calls UnkCall on the result.
 // @fnv 0x006c0280
+// src: XBOX_RETAIL_PDB 0x006c0280
 // pdb: bhkObstacleRemovalListener::entityRemovedCallback | NavMeshObstacleManager.obj | retail, vtable slot, high
 // pdb params: entity
 // pdb locals: pb
-void FUN_006c0280_cls::CallResolvedObject(int entity)
+void bhkObstacleRemovalListener::CallResolvedObject(int entity)
 {
     void* obj = UnkLookup(entity);
     if (obj != 0)
@@ -2722,12 +2743,12 @@ void FUN_006c0280_cls::CallResolvedObject(int entity)
     }
 }
 
-struct S_006c0900_release
+struct NavMeshObstacleManager_release
 {
     virtual int Release(bool);
 };
 
-struct S_006c0900
+struct Release_Class
 {
     int unk00;
     int unk04;
@@ -2801,8 +2822,8 @@ struct S_006c0900
     int unk114;
     int unk118;
     int unk11C;
-    S_006c0900_release* unk120;
-    S_006c0900_release* unk124;
+    NavMeshObstacleManager_release* unk120;
+    NavMeshObstacleManager_release* unk124;
     int unk128;
 
     void NavMeshObstacleManager_Release();
@@ -2810,34 +2831,34 @@ struct S_006c0900
 
 void __fastcall NavMeshObstacleManager_ClearAllObstacles(void* pThis);
 void __fastcall BSTaskletGroup_Close(void* pThis);
-void* __stdcall FUN_00b00a00(void* pObject);
+void* __stdcall BSTaskletManager_QInstance(void* pObject);
 void __fastcall BSTaskletManager_DestroyTaskGroup(void* aGroup);
 
 // @fnv 0x006c0900
-// src: COMMUNITY 0x006c0900
+// src: XBOX_RETAIL_PDB 0x006c0900
 // pdb: NavMeshObstacleManager::Release | NavMeshObstacleManager.obj | retail, upstream name already matches, high
-void S_006c0900::NavMeshObstacleManager_Release()
+void Release_Class::NavMeshObstacleManager_Release()
 {
     NavMeshObstacleManager_ClearAllObstacles(this);
 
     if (this->unk120)
     {
-        S_006c0900_release* a = this->unk120;
-        S_006c0900_release* p = a;
+        NavMeshObstacleManager_release* a = this->unk120;
+        NavMeshObstacleManager_release* p = a;
         p ? p->Release(true) : 0;
         this->unk120 = 0;
     }
 
     if (this->unk124)
     {
-        S_006c0900_release* b = this->unk124;
-        S_006c0900_release* q = b;
+        NavMeshObstacleManager_release* b = this->unk124;
+        NavMeshObstacleManager_release* q = b;
         q ? q->Release(true) : 0;
         this->unk124 = 0;
     }
 
     BSTaskletGroup_Close(&this->unk128);
-    BSTaskletManager_DestroyTaskGroup(FUN_00b00a00(&this->unk128));
+    BSTaskletManager_DestroyTaskGroup(BSTaskletManager_QInstance(&this->unk128));
 }
 
 // ReferenceObstacleArray lifetime migration is blocked: its shared header omits the
@@ -2858,17 +2879,18 @@ struct FNV_NiRefObjectStandIn
     int m_iObjectReferenceCount;
 };
 
-struct FUN_006c1520_Class : public FNV_NiRefObjectStandIn
+struct ReferenceObstacleArray_View : public FNV_NiRefObjectStandIn
 {
-    virtual ~FUN_006c1520_Class();
+    virtual ~ReferenceObstacleArray_View();
     int m_08;
     FNV_RobArrayStandIn m_0c;
 };
 
 // Destructor that resets the m_08 field to zero.
 // @fnv 0x006c1520
+// src: XBOX_DEBUG_PDB 0x006c1520
 // pdb: ReferenceObstacleArray::~ReferenceObstacleArray | NavMeshObstacleManager.obj | debug, call graph, medium
-FUN_006c1520_Class::~FUN_006c1520_Class()
+ReferenceObstacleArray_View::~ReferenceObstacleArray_View()
 {
     m_08 = 0;
 }
@@ -3012,7 +3034,7 @@ struct ObstacleMgrX
 };
 
 // @fnv 0x006c1760
-// src: COMMUNITY 0x006c1760
+// src: XBOX_RETAIL_PDB 0x006c1760
 // pdb: NavMeshObstacleManager::UpdateObstacle | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb params: spObstacle
 // pdb locals: i, navmeshes, j
@@ -3047,43 +3069,44 @@ void ObstacleMgrX::NavMeshObstacleManager_UpdateObstacle(const NiPointer<Obstacl
     }
 }
 
-struct FUN_00496910_Base
+struct Animation_ResetVtableAndFinishScriptRunLock_Base
 {
-    ~FUN_00496910_Base();
+    ~Animation_ResetVtableAndFinishScriptRunLock_Base();
 };
 
-struct Member_45cec0
+struct Reset_Member
 {
-    ~Member_45cec0();
+    ~Reset_Member();
 };
 
-struct Member_69af10
+struct BSSimpleArray_NavMeshInfo_1024_Member
 {
-    ~Member_69af10();
+    ~BSSimpleArray_NavMeshInfo_1024_Member();
 };
 
-struct FUN_006c24d0 : FUN_00496910_Base
+struct ObstacleData_Class : Animation_ResetVtableAndFinishScriptRunLock_Base
 {
     char pad00[0x0c];
-    Member_45cec0 m1;
-    char pad0c[0x78 - 0x0c - sizeof(Member_45cec0)];
-    Member_69af10 m2;
-    char pad78[0x88 - 0x78 - sizeof(Member_69af10)];
-    Member_45cec0 m3;
+    Reset_Member m1;
+    char pad0c[0x78 - 0x0c - sizeof(Reset_Member)];
+    BSSimpleArray_NavMeshInfo_1024_Member m2;
+    char pad78[0x88 - 0x78 - sizeof(BSSimpleArray_NavMeshInfo_1024_Member)];
+    Reset_Member m3;
 
-    ~FUN_006c24d0();
+    ~ObstacleData_Class();
 };
 
 // @fnv 0x006c24d0
+// src: XBOX_RETAIL_PDB 0x006c24d0
 // pdb: ObstacleData::~ObstacleData | NavMeshObstacleManager.obj | retail, call graph (shared callers), high
-FUN_006c24d0::~FUN_006c24d0()
+ObstacleData_Class::~ObstacleData_Class()
 {}
 
 struct FNVNode;
 struct FNVNodeList
 {
     unsigned int NiNode_GetChildCount();
-    FNVNode* func_0x0043b4a0(unsigned int i);
+    FNVNode* GetAt(unsigned int i);
 };
 struct FNVNode
 {
@@ -3097,10 +3120,10 @@ struct FNVType
     int CFilter_GetLayer();
 };
 
-bhkCollisionObject* __cdecl func_0x0043b610(FNVNode* node);
+bhkCollisionObject* __cdecl GetbhkCollisionObject(FNVNode* node);
 struct FNVResultMember
 {
-    void func_0x0066b0d0(bhkWorldObject* data);
+    void Reset(bhkWorldObject* data);
 };
 struct FNVResult
 {
@@ -3109,16 +3132,17 @@ struct FNVResult
     int unk08;
     FNVResultMember record;
 };
-void __cdecl func_0x006c2650(FNVResult* apObstacle);
+void __cdecl UpdateObstacleData(FNVResult* apObstacle);
 // Looks up a node's data; if its type is one of 2,1,4,10,20,28, stores it in result and returns true, otherwise recurses over children.
 // @fnv 0x006c2550
+// src: XBOX_DEBUG_PDB 0x006c2550
 // pdb: NavMeshObstacleManager::FindFirstObstacleFor3D | NavMeshObstacleManager.obj | debug, object-file gap fill, medium
 // pdb params: ap3D, apRetObstacle
 // pdb locals: pcol, pnode, prb, layer, i
 bool __cdecl FindNodeData(FNVNode* node, FNVResult* result)
 {
     FNVNodeList* children5;
-    bhkCollisionObject* object5 = func_0x0043b610(node);
+    bhkCollisionObject* object5 = GetbhkCollisionObject(node);
     bhkWorldObject* data;
     int type_2;
     unsigned int indexVal;
@@ -3131,8 +3155,8 @@ bool __cdecl FindNodeData(FNVNode* node, FNVResult* result)
             if (type_2 == 2 || type_2 == 1 || type_2 == 4 || type_2 == 10 || type_2 == 20 || type_2 == 28)
             {
                 result->unk08 = 0;
-                result->record.func_0x0066b0d0(data);
-                func_0x006c2650(result);
+                result->record.Reset(data);
+                UpdateObstacleData(result);
                 return true;
             }
         }
@@ -3142,9 +3166,9 @@ bool __cdecl FindNodeData(FNVNode* node, FNVResult* result)
     {
         for (indexVal = 0; indexVal < children5->NiNode_GetChildCount(); ++indexVal)
         {
-            if (children5->func_0x0043b4a0(indexVal))
+            if (children5->GetAt(indexVal))
             {
-                if (FindNodeData(children5->func_0x0043b4a0(indexVal), result))
+                if (FindNodeData(children5->GetAt(indexVal), result))
                     return true;
             }
         }
@@ -3187,7 +3211,7 @@ struct SrcC
     short w4;
 };
 
-struct FUN_006c4460_cls
+struct AddAndRunFromSources_Class
 {
     bool AddAndRunFromSources(ObjA* p1, SrcB* p2, SrcC* p3);
 };
@@ -3198,7 +3222,7 @@ struct FUN_006c4460_cls
 // pdb note: debug build links it to NavMeshObstacleManager::CreateOneWayPortal
 // pdb params: aspNavMesh1, aEdge1, aspNavMesh2, aEdge2
 // pdb locals: edge1InfoIndex, pedge1Info, edge2InfoIndex, pedge2Info
-bool FUN_006c4460_cls::AddAndRunFromSources(ObjA* apObjA, SrcB* apSrcB, SrcC* apSrcC)
+bool AddAndRunFromSources_Class::AddAndRunFromSources(ObjA* apObjA, SrcB* apSrcB, SrcC* apSrcC)
 {
     KeyX key4;
     key4.b = apSrcC->d0;
@@ -3208,48 +3232,49 @@ bool FUN_006c4460_cls::AddAndRunFromSources(ObjA* apObjA, SrcB* apSrcB, SrcC* ap
     return true;
 }
 
-struct FUN_006c6d40_base
+struct ConstructNavMeshPtrScrapArray_base
 {
   public:
     virtual void unk00();
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
-    FUN_006c6d40_base();
-    ~FUN_006c6d40_base();
+    ConstructNavMeshPtrScrapArray_base();
+    ~ConstructNavMeshPtrScrapArray_base();
 };
-struct FUN_006c6d40_helper
+struct MemoryManager_helper
 {
   public:
-    void* FUN_00aa42e0();
+    void* GetThreadScrapHeap();
 };
 void* __cdecl MemoryManager_Instance();
-struct FUN_006c6d40_cls : public FUN_006c6d40_base
+struct ConstructNavMeshPtrScrapArray_Class : public ConstructNavMeshPtrScrapArray_base
 {
   public:
     virtual void unk00();
     void* m_10;
     void BSSimpleArray_float_1024_InitialSetup(unsigned int a, unsigned int b);
-    FUN_006c6d40_cls(unsigned int a, unsigned int b, void* p);
+    ConstructNavMeshPtrScrapArray_Class(unsigned int a, unsigned int b, void* p);
 };
-// Sets m_10 to p or a default from FUN_00401020, then calls FUN_006b3eb0 with a and b.
+// Sets m_10 to p or a default from MemoryManager_Instance, then calls BSSimpleArray_float_1024_InitialSetup with a and b.
 // @fnv 0x006c6d40
+// src: GUESS 0x006c6d40 (confidence: medium)
 // pdb: BSScrapArray<NavMeshPtr,1024>::_Allocate | NavMeshObstacleManager.obj | debug, object-file run extension, low
 // pdb params: aiSizeInItem
 // pdb locals: pnewBuffer
-FUN_006c6d40_cls::FUN_006c6d40_cls(unsigned int auiParam1, unsigned int auiParam2, void* p)
+ConstructNavMeshPtrScrapArray_Class::ConstructNavMeshPtrScrapArray_Class(unsigned int auiParam1, unsigned int auiParam2, void* p)
 {
-    m_10 = p ? p : ((FUN_006c6d40_helper*)MemoryManager_Instance())->FUN_00aa42e0();
+    m_10 = p ? p : ((MemoryManager_helper*)MemoryManager_Instance())->GetThreadScrapHeap();
     BSSimpleArray_float_1024_InitialSetup(auiParam1, auiParam2);
 }
 
-// FUN_006c0190
+// entityDeactivatedCallback
 //
 // A member function that takes one 4-byte parameter, resolves it through a
 // cdecl lookup helper, and, when the lookup succeeds, hands the resolved
 // pointer to a singleton object's member routine.
 
-struct FUN_006c0190_cls
+struct bhkObstacleDeactivationListener_View
 {
     void bhkObstacleDeactivationListener_entityDeactivatedCallback(void* entity);
 };
@@ -3261,16 +3286,16 @@ extern void* __cdecl bhkEntity_Getbhk(void* apEnt);
 extern void* __cdecl GetNavMeshObstacleManager();
 
 // @fnv 0x006c0190
-// src: XBOX_PDB 0x006c0190
+// src: XBOX_RETAIL_PDB 0x006c0190
 // pdb: bhkObstacleDeactivationListener::entityDeactivatedCallback | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb params: entity
 // pdb locals: pb
-void FUN_006c0190_cls::bhkObstacleDeactivationListener_entityDeactivatedCallback(void* entity)
+void bhkObstacleDeactivationListener_View::bhkObstacleDeactivationListener_entityDeactivatedCallback(void* entity)
 {
     void* pResolved = bhkEntity_Getbhk(entity);
     if (pResolved != 0)
     {
-        ((FUN_006c1c90_shell*)GetNavMeshObstacleManager())->ForwardToSubObject(pResolved);
+        ((RemoveObstacleFromUpdateList_Class*)GetNavMeshObstacleManager())->ForwardToSubObject(pResolved);
     }
 }
 
@@ -3370,7 +3395,7 @@ struct ObstacleOwnedObject
 {
     virtual ~ObstacleOwnedObject();
 };
-struct FUN_006c0510 : ObstacleManagerBase
+struct NavMeshObstacleManager_Class_006c0510 : ObstacleManagerBase
 {
     ObstaclePointerMap obstacles;        // 0x1C
     ObstacleList pending;                // 0x2C
@@ -3405,12 +3430,13 @@ struct FUN_006c0510 : ObstacleManagerBase
     bool unk198;
     ObstacleOwner owner;  // 0x19C
     void NavMeshObstacleManager_ClearAllObstacles();
-    ~FUN_006c0510();
+    ~NavMeshObstacleManager_Class_006c0510();
 };
-// Runs cleanup via FUN_006c09f0, then deletes currentTasks and finishedTasks if they are set.
+// Runs cleanup via ClearAllObstacles, then deletes currentTasks and finishedTasks if they are set.
 // @fnv 0x006c0510
+// src: XBOX_DEBUG_PDB 0x006c0510
 // pdb: NavMeshObstacleManager::~NavMeshObstacleManager | NavMeshObstacleManager.obj | debug, object-file gap fill, medium
-FUN_006c0510::~FUN_006c0510()
+NavMeshObstacleManager_Class_006c0510::~NavMeshObstacleManager_Class_006c0510()
 {
     NavMeshObstacleManager_ClearAllObstacles();
     if (currentTasks)
@@ -3419,12 +3445,12 @@ FUN_006c0510::~FUN_006c0510()
         delete finishedTasks;
 }
 
-namespace fnv_006c09f0 {
+namespace fnv_ClearAllObstacles {
 
 void __fastcall ResetNavMeshObstacleData(::NavMesh*);
 struct MeshInfoView
 {
-    bool FUN_00690860(NavMeshPtr& mesh);
+    bool AcquireNavMesh(NavMeshPtr& mesh);
 };
 struct MeshInfoArray
 {
@@ -3552,7 +3578,7 @@ struct ManagerView
     void SetEnabled(bool value);
 };
 // @fnv 0x006c09f0
-// src: XBOX_PDB 0x006c09f0
+// src: XBOX_RETAIL_PDB 0x006c09f0
 // pdb: NavMeshObstacleManager::ClearAllObstacles | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb locals: formID, spArray, it, i, spObstacle, n, spmesh
 void ManagerView::NavMeshObstacleManager_ClearAllObstacles()
@@ -3574,7 +3600,7 @@ void ManagerView::NavMeshObstacleManager_ClearAllObstacles()
             for (unsigned int j = 0; j < obstacle->meshes.GetFlags(); ++j)
             {
                 NavMeshPtr mesh;
-                if (((MeshInfoView*)obstacle->meshes.GetAt(j))->FUN_00690860(mesh))
+                if (((MeshInfoView*)obstacle->meshes.GetAt(j))->AcquireNavMesh(mesh))
                 {
                     ResetNavMeshObstacleData(mesh.Modelloader_GetReferencedThis());
                 }
@@ -3595,7 +3621,7 @@ void ManagerView::NavMeshObstacleManager_ClearAllObstacles()
     if (active)
         SetEnabled(false);
 }
-}  // namespace fnv_006c09f0
+}  // namespace fnv_ClearAllObstacles
 
 struct TESBoundObject;
 struct TESObjectDOOR;
@@ -3701,7 +3727,7 @@ struct ObstMgr0dc0
 };
 
 // @fnv 0x006c0dc0
-// src: XBOX_PDB 0x006c0dc0
+// src: XBOX_RETAIL_PDB 0x006c0dc0
 // pdb: NavMeshObstacleManager::OnDoorOpen | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb params: apDoorRef
 // pdb locals: spdummy, pbaseObject, pdoor
@@ -3715,15 +3741,15 @@ void ObstMgr0dc0::NavMeshObstacleManager_OnDoorOpen(TESObjectREFR* apDoorRef)
             HandleDoor(apDoorRef);
     }
     NiPointer<ReferenceObstacleArray> spScreenData(0);
-    if (!kMap110.GetAt(apDoorRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), spScreenData))
+    if (!kMap110.GetAt(apDoorRef->GetFormID_0084e3a0_2(), spScreenData))
     {
         if (kRemovedRefs.IsInList(apDoorRef))
             kRemovedRefs.Remove(apDoorRef);
     }
-    if (!kMap100.GetAt(apDoorRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), spScreenData))
+    if (!kMap100.GetAt(apDoorRef->GetFormID_0084e3a0_2(), spScreenData))
     {
-        if (!kPendingIDs.IsInList(apDoorRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
-            kPendingIDs.AddHead(apDoorRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        if (!kPendingIDs.IsInList(apDoorRef->GetFormID_0084e3a0_2()))
+            kPendingIDs.AddHead(apDoorRef->GetFormID_0084e3a0_2());
     }
 }
 
@@ -3743,17 +3769,17 @@ struct MeshArr_c1190
     int unk10;
     MeshArr_c1190();
     ~MeshArr_c1190();
-    unsigned int FUN_0044ddc0();
-    NiPointer<Mesh_c1190>& FUN_00877a30(unsigned int i);
+    unsigned int GetFlags_0044ddc0_2();
+    NiPointer<Mesh_c1190>& NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int i);
 };
 struct InfoArr_c1190
 {
     int unk00;
-    unsigned int FUN_007cb2e0(Info_c1190* const& item);
+    unsigned int AddUninitialized(Info_c1190* const& item);
 };
 struct Kind_c1190
 {
-    bool IsActive_005609b0();
+    bool IsActive();
 };
 struct ObsArr_c1190;
 struct Obs_c1190
@@ -3794,8 +3820,8 @@ struct Obs_c1190
 };
 struct ObsArr_c1190
 {
-    unsigned int FUN_0044ddc0();
-    NiPointer<Obs_c1190>& FUN_00877a30(unsigned int i);
+    unsigned int GetFlags_0044ddc0_2();
+    NiPointer<Obs_c1190>& NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int i);
 };
 struct Holder_c1190
 {
@@ -3814,11 +3840,11 @@ struct Holder_c1190
 };
 struct Task_c1190
 {
-    bool FUN_006c7a30(const NiPointer<Obs_c1190>& apObstacle, int aeType);
+    bool AddOperation(const NiPointer<Obs_c1190>& apObstacle, int aeType);
 };
 struct Key_c1190
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct HolderMap_c1190
 {
@@ -3847,18 +3873,18 @@ struct Mgr_c1190
 void Mgr_c1190::RegisterKey(Key_c1190* key)
 {
     NiPointer<Holder_c1190> spHolder(0);
-    if (!((HolderMap_c1190*)((char*)this + 0x1c))->NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_GetAt(key->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), &spHolder))
+    if (!((HolderMap_c1190*)((char*)this + 0x1c))->NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_GetAt(key->GetFormID_0084e3a0_2(), &spHolder))
     {
         spHolder = new Holder_c1190;
         NavMeshObstacleManager_AddObstaclesForReference(key, spHolder);
-        ((HolderMap_c1190*)((char*)this + 0x1c))->SetAt(key->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), spHolder);
+        ((HolderMap_c1190*)((char*)this + 0x1c))->SetAt(key->GetFormID_0084e3a0_2(), spHolder);
     }
-    for (unsigned int i = 0; i < spHolder->kObstacles.FUN_0044ddc0(); i++)
+    for (unsigned int i = 0; i < spHolder->kObstacles.GetFlags_0044ddc0_2(); i++)
     {
-        NiPointer<Obs_c1190> spObst(spHolder->kObstacles.FUN_00877a30(i));
+        NiPointer<Obs_c1190> spObst(spHolder->kObstacles.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i));
         ((ObsMap_c1190*)((char*)this + 0xe0))->SetAt(spObst->m_spKind, spObst);
         NavMeshObstacleManager_AddListeners(spObst->m_spKind);
-        if (spObst->m_spKind->IsActive_005609b0())
+        if (spObst->m_spKind->IsActive())
         {
             NavMeshObstacleManager_AddObstacleToUpdateList(spObst->m_spKind);
         }
@@ -3872,10 +3898,10 @@ void Mgr_c1190::RegisterKey(Key_c1190* key)
             MeshArr_c1190 kMeshes;
             if (GetNavMeshListForObstacle(spObst, kMeshes))
             {
-                for (unsigned int j = 0; j < kMeshes.FUN_0044ddc0(); j++)
+                for (unsigned int j = 0; j < kMeshes.GetFlags_0044ddc0_2(); j++)
                 {
-                    NavMeshObstacleManager_AddTask(kMeshes.FUN_00877a30(j)->GetNavMeshInfo_0068efb0())->FUN_006c7a30(spObst, 0x10);
-                    spObst->kInfos.FUN_007cb2e0(kMeshes.FUN_00877a30(j)->GetNavMeshInfo_0068efb0());
+                    NavMeshObstacleManager_AddTask(kMeshes.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(j)->GetNavMeshInfo_0068efb0())->AddOperation(spObst, 0x10);
+                    spObst->kInfos.AddUninitialized(kMeshes.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(j)->GetNavMeshInfo_0068efb0());
                 }
             }
         }
@@ -3888,10 +3914,10 @@ struct InnerPtr
 };
 struct InnerArr
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
-    unsigned int* FUN_00877a30(unsigned int);
-    void FUN_008454f0(bool);
+    unsigned int* NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int);
+    void Clear_Class_008454f0(bool);
 };
 struct ObView
 {
@@ -3930,7 +3956,7 @@ struct ObView
 
 struct TaskView
 {
-    bool FUN_006c7a30(NiPointer<ObstacleData>&, int);
+    bool AddOperation(NiPointer<ObstacleData>&, int);
 };
 struct MapView
 {
@@ -4055,6 +4081,7 @@ struct HostA
     void RemoveEntry(unsigned int);
 };
 // @fnv 0x006c1590
+// src: XBOX_DEBUG_PDB 0x006c1590
 // pdb: NavMeshObstacleManager::ReallyRemoveObstaclesForReference | NavMeshObstacleManager.obj | debug, object-file gap fill, medium
 // pdb params: aiFormID
 // pdb locals: spArray, i, spObstacle, j
@@ -4073,9 +4100,9 @@ void HostA::RemoveEntry(unsigned int key)
             AttachChildFromSource(item);
         if (!reinterpret_cast<ObView*>(item.operator->())->arr.NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
         {
-            for (unsigned int j = 0; j < reinterpret_cast<ObView*>(item.operator->())->arr.FUN_0044ddc0(); j++)
-                NavMeshObstacleManager_AddTask(*reinterpret_cast<ObView*>(item.operator->())->arr.FUN_00877a30(j))->FUN_006c7a30(item, 0x20);
-            reinterpret_cast<ObView*>(item.operator->())->arr.FUN_008454f0(true);
+            for (unsigned int j = 0; j < reinterpret_cast<ObView*>(item.operator->())->arr.GetFlags_0044ddc0_2(); j++)
+                NavMeshObstacleManager_AddTask(*reinterpret_cast<ObView*>(item.operator->())->arr.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(j))->AddOperation(item, 0x20);
+            reinterpret_cast<ObView*>(item.operator->())->arr.Clear_Class_008454f0(true);
         }
     }
 }
@@ -4352,10 +4379,10 @@ struct Mat
     Mat();
     void DecomposeToEulerAngles(float&, float&, float&);
     void NiMatrix3_GetCol(unsigned int, NiPoint3&);
-    void FUN_004769c0(int, const NiPoint3&);
-    Mat FUN_004768c0();
-    Mat FUN_0043f8d0(const Mat&);
-    NiPoint3 FUN_004b4500(const NiPoint3&);
+    void SetCol(int, const NiPoint3&);
+    Mat NiMatrix3_Transpose();
+    Mat Multiply_0043f8d0(const Mat&);
+    NiPoint3 Transform_004b4500(const NiPoint3&);
 };
 // NiTransform (ctor 0x00476a80, filled by 0x00624ad0) over this namespace's Mat/PlainVec stand-ins; the shared NiTransform would pull NiMatrix3/NiPoint3 into this unit's forward-declared stand-ins.
 struct ObstacleNiTransform
@@ -4399,21 +4426,22 @@ struct Obstacle
     unsigned int generation;
 };
 void HK2NI_00624ad0(ObstacleNiTransform&, const HkTransform&);
-void FUN_00458620(NiPoint3&, const HkVec&);
-float FUN_00408840(float);
+void SetNiPoint3FromHkVector4_00458620(NiPoint3&, const HkVec&);
+float FloatAbs_00408840(float);
 float fmod_004b1500(float, float);
 float BSMIN(float, float);
-float BSMAX_00404010(float, float);
+float PrjMax_00404010(float, float);
 struct Manager
 {
-    unsigned int FUN_00825c00();
+    unsigned int GetSection_00825c00();
 };
-extern Manager DAT_011f6394;
-extern NiPoint3 DAT_011a9484;
-extern double DAT_01012060;
-extern float DAT_01017a3c, DAT_0106c3ac, DAT_01016970, DAT_01015f5c;
+extern Manager g_timeGlobal_011f6394_2;
+extern NiPoint3 xkUp_011a9484;
+extern double _gModifierZero_01012060;
+extern float kFloat_4096_01017a3c, kFloat_15, g_fPrjMaxDistance_01016970, g_fMaxFallDistance80F_01015f5c;
 // Rebuilds an obstacle's position, rotation, local and world bounds from its collision body's transform and bounds, then bumps the generation counter.
 // @fnv 0x006c2650
+// src: XBOX_RETAIL_PDB 0x006c2650
 // pdb: NavMeshObstacleManager::UpdateObstacleData | NavMeshObstacleManager.obj | retail, call graph (shared callers), high
 // pdb params: apObstacle
 // pdb locals: hktransform, max, xaxis, axes, localToNewLocalSpace, aabb, fy, fz, inverseRot, prb, yaxis, phkrb, min, wTransform, fx, worldspaceCorners, zaxis, newLocalSpaceCorners, i
@@ -4434,16 +4462,16 @@ bool UpdateObstacleBounds(Obstacle* apObstacle)
     float angleX, angleY, angleZ;
     transform.rotation.DecomposeToEulerAngles(angleX, angleY, angleZ);
     NiPoint3 minimum, maximum;
-    FUN_00458620(minimum, reinterpret_cast<const HkVec&>(bounds.m_kMinimumCorner));
-    FUN_00458620(maximum, reinterpret_cast<const HkVec&>(bounds.m_kMaximumCorner));
+    SetNiPoint3FromHkVector4_00458620(minimum, reinterpret_cast<const HkVec&>(bounds.m_kMinimumCorner));
+    SetNiPoint3FromHkVector4_00458620(maximum, reinterpret_cast<const HkVec&>(bounds.m_kMaximumCorner));
     apObstacle->position = reinterpret_cast<const NiPoint3&>(transform.position);
     NiPoint3 axisVectors[3];
     for (unsigned int axis = 0; axis < 3; axis++)
         transform.rotation.NiMatrix3_GetCol(axis, axisVectors[axis]);
     NiPoint3 upAxis, sideAxis, forwardAxis;
-    if (FUN_00408840(axisVectors[0].z) > FUN_00408840(axisVectors[1].z))
+    if (FloatAbs_00408840(axisVectors[0].z) > FloatAbs_00408840(axisVectors[1].z))
     {
-        if (FUN_00408840(axisVectors[0].z) > FUN_00408840(axisVectors[2].z))
+        if (FloatAbs_00408840(axisVectors[0].z) > FloatAbs_00408840(axisVectors[2].z))
         {
             upAxis = axisVectors[0];
             forwardAxis = axisVectors[1];
@@ -4458,7 +4486,7 @@ bool UpdateObstacleBounds(Obstacle* apObstacle)
     }
     else
     {
-        if (FUN_00408840(axisVectors[1].z) > FUN_00408840(axisVectors[2].z))
+        if (FloatAbs_00408840(axisVectors[1].z) > FloatAbs_00408840(axisVectors[2].z))
         {
             upAxis = axisVectors[1];
             forwardAxis = axisVectors[2];
@@ -4471,68 +4499,68 @@ bool UpdateObstacleBounds(Obstacle* apObstacle)
             sideAxis = axisVectors[1];
         }
     }
-    if (upAxis.z < DAT_01012060)
+    if (upAxis.z < _gModifierZero_01012060)
     {
         upAxis = upAxis.GetNegatedVector();
         forwardAxis = forwardAxis.GetNegatedVector();
     }
-    upAxis = DAT_011a9484;
-    sideAxis = upAxis.FUN_0053d1a0(forwardAxis);
-    forwardAxis = sideAxis.FUN_004b3800(upAxis).GetNegatedVector();
-    apObstacle->rotation.FUN_004769c0(0, forwardAxis);
-    apObstacle->rotation.FUN_004769c0(1, sideAxis);
-    apObstacle->rotation.FUN_004769c0(2, upAxis);
-    Mat toLocalMat = apObstacle->rotation.FUN_004768c0().FUN_0043f8d0(transform.rotation);
+    upAxis = xkUp_011a9484;
+    sideAxis = upAxis.NiPoint3_UnitCross(forwardAxis);
+    forwardAxis = sideAxis.NiPoint3_Cross(upAxis).GetNegatedVector();
+    apObstacle->rotation.SetCol(0, forwardAxis);
+    apObstacle->rotation.SetCol(1, sideAxis);
+    apObstacle->rotation.SetCol(2, upAxis);
+    Mat toLocalMat = apObstacle->rotation.NiMatrix3_Transpose().Multiply_0043f8d0(transform.rotation);
     NiPoint3 localCorners[8];
-    localCorners[0] = toLocalMat.FUN_004b4500(NiPoint3(minimum.x, minimum.y, minimum.z));
-    localCorners[1] = toLocalMat.FUN_004b4500(NiPoint3(maximum.x, minimum.y, minimum.z));
-    localCorners[2] = toLocalMat.FUN_004b4500(NiPoint3(minimum.x, maximum.y, minimum.z));
-    localCorners[3] = toLocalMat.FUN_004b4500(NiPoint3(maximum.x, maximum.y, minimum.z));
-    localCorners[4] = toLocalMat.FUN_004b4500(NiPoint3(minimum.x, minimum.y, maximum.z));
-    localCorners[5] = toLocalMat.FUN_004b4500(NiPoint3(maximum.x, minimum.y, maximum.z));
-    localCorners[6] = toLocalMat.FUN_004b4500(NiPoint3(minimum.x, maximum.y, maximum.z));
-    localCorners[7] = toLocalMat.FUN_004b4500(NiPoint3(maximum.x, maximum.y, maximum.z));
+    localCorners[0] = toLocalMat.Transform_004b4500(NiPoint3(minimum.x, minimum.y, minimum.z));
+    localCorners[1] = toLocalMat.Transform_004b4500(NiPoint3(maximum.x, minimum.y, minimum.z));
+    localCorners[2] = toLocalMat.Transform_004b4500(NiPoint3(minimum.x, maximum.y, minimum.z));
+    localCorners[3] = toLocalMat.Transform_004b4500(NiPoint3(maximum.x, maximum.y, minimum.z));
+    localCorners[4] = toLocalMat.Transform_004b4500(NiPoint3(minimum.x, minimum.y, maximum.z));
+    localCorners[5] = toLocalMat.Transform_004b4500(NiPoint3(maximum.x, minimum.y, maximum.z));
+    localCorners[6] = toLocalMat.Transform_004b4500(NiPoint3(minimum.x, maximum.y, maximum.z));
+    localCorners[7] = toLocalMat.Transform_004b4500(NiPoint3(maximum.x, maximum.y, maximum.z));
     NiPoint3 worldCorners[8];
     for (unsigned int worldIndex = 0; worldIndex < 8; worldIndex++)
         worldCorners[worldIndex] =
-            apObstacle->rotation.FUN_004b4500(localCorners[worldIndex]).FUN_00439e90(apObstacle->position);
-    Mat fromWorldMat = apObstacle->rotation.FUN_004768c0();
+            apObstacle->rotation.Transform_004b4500(localCorners[worldIndex]).ProjectileLaunched_00439e90(apObstacle->position);
+    Mat fromWorldMat = apObstacle->rotation.NiMatrix3_Transpose();
     for (unsigned int snap = 0; snap < 8; snap++)
     {
-        if (FUN_00408840(fmod_004b1500(worldCorners[snap].x, DAT_01017a3c)) < DAT_0106c3ac)
+        if (FloatAbs_00408840(fmod_004b1500(worldCorners[snap].x, kFloat_4096_01017a3c)) < kFloat_15)
         {
-            worldCorners[snap].x += DAT_0106c3ac * 2.0f;
-            localCorners[snap] = fromWorldMat.FUN_004b4500(worldCorners[snap].SubtractIntoVector(apObstacle->position));
+            worldCorners[snap].x += kFloat_15 * 2.0f;
+            localCorners[snap] = fromWorldMat.Transform_004b4500(worldCorners[snap].SubtractIntoVector(apObstacle->position));
         }
-        if (FUN_00408840(fmod_004b1500(worldCorners[snap].y, DAT_01017a3c)) < DAT_0106c3ac)
+        if (FloatAbs_00408840(fmod_004b1500(worldCorners[snap].y, kFloat_4096_01017a3c)) < kFloat_15)
         {
-            worldCorners[snap].y += DAT_0106c3ac * 2.0f;
-            localCorners[snap] = fromWorldMat.FUN_004b4500(worldCorners[snap].SubtractIntoVector(apObstacle->position));
+            worldCorners[snap].y += kFloat_15 * 2.0f;
+            localCorners[snap] = fromWorldMat.Transform_004b4500(worldCorners[snap].SubtractIntoVector(apObstacle->position));
         }
     }
-    apObstacle->localMin = NiPoint3(DAT_01016970, DAT_01016970, DAT_01016970);
-    apObstacle->localMax = NiPoint3(DAT_01015f5c, DAT_01015f5c, DAT_01015f5c);
+    apObstacle->localMin = NiPoint3(g_fPrjMaxDistance_01016970, g_fPrjMaxDistance_01016970, g_fPrjMaxDistance_01016970);
+    apObstacle->localMax = NiPoint3(g_fMaxFallDistance80F_01015f5c, g_fMaxFallDistance80F_01015f5c, g_fMaxFallDistance80F_01015f5c);
     for (unsigned int localIndex = 0; localIndex < 8; localIndex++)
     {
         apObstacle->localMin.x = BSMIN(apObstacle->localMin.x, localCorners[localIndex].x);
         apObstacle->localMin.y = BSMIN(apObstacle->localMin.y, localCorners[localIndex].y);
         apObstacle->localMin.z = BSMIN(apObstacle->localMin.z, localCorners[localIndex].z);
-        apObstacle->localMax.x = BSMAX_00404010(apObstacle->localMax.x, localCorners[localIndex].x);
-        apObstacle->localMax.y = BSMAX_00404010(apObstacle->localMax.y, localCorners[localIndex].y);
-        apObstacle->localMax.z = BSMAX_00404010(apObstacle->localMax.z, localCorners[localIndex].z);
+        apObstacle->localMax.x = PrjMax_00404010(apObstacle->localMax.x, localCorners[localIndex].x);
+        apObstacle->localMax.y = PrjMax_00404010(apObstacle->localMax.y, localCorners[localIndex].y);
+        apObstacle->localMax.z = PrjMax_00404010(apObstacle->localMax.z, localCorners[localIndex].z);
     }
-    apObstacle->worldMin = NiPoint3(DAT_01016970, DAT_01016970, DAT_01016970);
-    apObstacle->worldMax = NiPoint3(DAT_01015f5c, DAT_01015f5c, DAT_01015f5c);
+    apObstacle->worldMin = NiPoint3(g_fPrjMaxDistance_01016970, g_fPrjMaxDistance_01016970, g_fPrjMaxDistance_01016970);
+    apObstacle->worldMax = NiPoint3(g_fMaxFallDistance80F_01015f5c, g_fMaxFallDistance80F_01015f5c, g_fMaxFallDistance80F_01015f5c);
     for (unsigned int boundIndex = 0; boundIndex < 8; boundIndex++)
     {
         apObstacle->worldMin.x = BSMIN(apObstacle->worldMin.x, worldCorners[boundIndex].x);
         apObstacle->worldMin.y = BSMIN(apObstacle->worldMin.y, worldCorners[boundIndex].y);
         apObstacle->worldMin.z = BSMIN(apObstacle->worldMin.z, worldCorners[boundIndex].z);
-        apObstacle->worldMax.x = BSMAX_00404010(apObstacle->worldMax.x, worldCorners[boundIndex].x);
-        apObstacle->worldMax.y = BSMAX_00404010(apObstacle->worldMax.y, worldCorners[boundIndex].y);
-        apObstacle->worldMax.z = BSMAX_00404010(apObstacle->worldMax.z, worldCorners[boundIndex].z);
+        apObstacle->worldMax.x = PrjMax_00404010(apObstacle->worldMax.x, worldCorners[boundIndex].x);
+        apObstacle->worldMax.y = PrjMax_00404010(apObstacle->worldMax.y, worldCorners[boundIndex].y);
+        apObstacle->worldMax.z = PrjMax_00404010(apObstacle->worldMax.z, worldCorners[boundIndex].z);
     }
-    apObstacle->generation = DAT_011f6394.FUN_00825c00();
+    apObstacle->generation = g_timeGlobal_011f6394_2.GetSection_00825c00();
     return true;
 }
 }
@@ -4714,10 +4742,10 @@ struct DebugObstacleMap
 };
 struct DebugTES
 {
-    DebugSceneObject* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    DebugSceneObject* GetFormID_0084e3a0_2();
 };
 extern DebugTES* g_TES;
-extern const float DAT_0101622c;
+extern const float kFloat_0p25_0101622c;
 struct DebugObstacleManager
 {
     unsigned int unk000;
@@ -4844,12 +4872,12 @@ void DebugObstacleManager::SetEnabled(bool show)
             h->NiAlphaProperty_SetAlphaBlending(true);
             NiPointer<DebugMaterialProperty> p = new DebugMaterialProperty;
             p->NiMaterialProperty_SetEmittance(&NiColor(1.0f, 0.0f, 1.0f));
-            p->NiMaterialProperty_SetAlpha(DAT_0101622c);
+            p->NiMaterialProperty_SetAlpha(kFloat_0p25_0101622c);
             scene->AttachProperty(h);
             scene->AttachProperty(p);
-            g_TES->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->AttachChildInAvailableSlot(scene, true);
+            g_TES->GetFormID_0084e3a0_2()->AttachChildInAvailableSlot(scene, true);
             NiUpdateData a(0.0f, false, false);
-            g_TES->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->NiAVObject_Update(a);
+            g_TES->GetFormID_0084e3a0_2()->NiAVObject_Update(a);
         }
         void* position = obstacles.GetFirstPos();
         while (position)
@@ -4880,13 +4908,13 @@ void DebugObstacleManager::SetEnabled(bool show)
     }
 }
 
-namespace fnv_006c5840 {
+namespace fnv_CreateBoundingBox3DNode {
 
 AnimIdle* __cdecl CreateBoxMesh(NiPoint3& a, NiPoint3& b, NiPoint3& c, NiPoint3& d,
                                 NiPoint3& e, NiPoint3& f, NiPoint3& g, NiPoint3& h,
                                 NiColorA& kColor, bool bFlag);
 
-class FUN_006c5840_Class
+class CreateBoundingBox3DNode_Class
 {
   public:
     void CreateObstacleBox(NiPointer<ObstacleData>& aBox, NiPointer<AnimIdle>& aspTriShape);
@@ -4894,10 +4922,11 @@ class FUN_006c5840_Class
 
 // Builds a box geometry from the obstacle's two corner points, applies its translate and rotate, stores it in the obstacle and returns it.
 // @fnv 0x006c5840
+// src: XBOX_RETAIL_PDB 0x006c5840
 // pdb: NavMeshObstacleManager::CreateBoundingBox3DNode | NavMeshObstacleManager.obj | retail, object-file run extension, high
 // pdb params: aBox, aspTriShape
 // pdb locals: dfRight, spBox, ubLeft, ufRight, ubRight, size, dbRight, colora, dbLeft, dfLeft, ufLeft
-void FUN_006c5840_Class::CreateObstacleBox(NiPointer<ObstacleData>& aBox, NiPointer<AnimIdle>& aspTriShape)
+void CreateBoundingBox3DNode_Class::CreateObstacleBox(NiPointer<ObstacleData>& aBox, NiPointer<AnimIdle>& aspTriShape)
 {
     NiPoint3 kSize = *(NiPoint3*)&((ObstacleData*)aBox)->kMaxPoint - *(NiPoint3*)&((ObstacleData*)aBox)->kMinBoundsCur;
     NiColorA kBoxColor(1.0f, 0.0f, 1.0f, 0.5f);
@@ -4924,7 +4953,7 @@ void FUN_006c5840_Class::CreateObstacleBox(NiPointer<ObstacleData>& aBox, NiPoin
     ((ObstacleData*)aBox)->m_kGeometry = spBoxGeom;
     aspTriShape = spBoxGeom;
 }
-}  // namespace fnv_006c5840
+}  // namespace fnv_CreateBoundingBox3DNode
 
 
 
@@ -5039,7 +5068,7 @@ struct Owner88
     int unk84;
     NiPointer<NiAVObject> pSceneObject;
 };
-struct ObstMgr6c5b20
+struct NavMeshObstacleManager_ObstMgr
 {
     int unk000;
     int unk004;
@@ -5150,11 +5179,11 @@ struct ObstMgr6c5b20
 };
 
 // @fnv 0x006c5b20
-// src: COMMUNITY 0x006c5b20
+// src: XBOX_RETAIL_PDB 0x006c5b20
 // pdb: NavMeshObstacleManager::AddBoundingBox3DNode | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb params: aBox
 // pdb locals: spnode, UpdateData
-void ObstMgr6c5b20::NavMeshObstacleManager_AddBoundingBox3DNode(NiPointer<Owner88>& aBox)
+void NavMeshObstacleManager_ObstMgr::NavMeshObstacleManager_AddBoundingBox3DNode(NiPointer<Owner88>& aBox)
 {
     if (aBox->pSceneObject)
     {
@@ -5391,6 +5420,7 @@ class Owner6C5
 
 // If both this object and the source hold a child, attaches the source's child to this object and clears the source's child handle.
 // @fnv 0x006c5c50
+// src: XBOX_DEBUG_PDB 0x006c5c50
 // pdb: NavMeshObstacleManager::RemoveBoundingBox3DNode | NavMeshObstacleManager.obj | debug, object-file gap fill, medium
 // pdb params: aBox
 void Owner6C5::AttachChildFromSource(Handle6C5& kSource)
@@ -5430,6 +5460,7 @@ struct InfoEntryArrY
 };
 
 // @fnv 0x006dfba0
+// src: XBOX_DEBUG_PDB 0x006dfba0
 // pdb: PathingLOSGrid::Setup | PathingLOSGridMap.obj | debug, call graph (shared callers), high
 // pdb params: aspNavMesh
 // pdb locals: igridCellCount, i
@@ -5449,7 +5480,7 @@ void InfoEntryArrY::RebuildFromNavMesh(const NavMeshPtr& aspNavMesh)
     }
 }
 
-struct FUN_00963d60_shell
+struct PlayerCharacter_View
 {
 
     int unk000;
@@ -5845,11 +5876,11 @@ struct FUN_00963d60_shell
 };
 // Walks the list at unk60c and deletes each entry whose stored value at offset 8 equals param_2, restarting from the head after each removal.
 // @fnv 0x00963d60
-// src: COMMUNITY 0x00963d60
+// src: XBOX_RETAIL_PDB 0x00963d60
 // pdb: PlayerCharacter::RemoveAllActionsForObject | PlayerCharacter.obj | retail, upstream name already matches, high
 // pdb params: apActObject
 // pdb locals: plist, pAction
-void FUN_00963d60_shell::PlayerCharacter_RemoveAllActionsForObject(int apActObject)
+void PlayerCharacter_View::PlayerCharacter_RemoveAllActionsForObject(int apActObject)
 {
     BSSimpleList<int>* pNode;
     int pEntry;
@@ -5859,19 +5890,19 @@ void FUN_00963d60_shell::PlayerCharacter_RemoveAllActionsForObject(int apActObje
         return;
     pNode = unk60c;
     pEntry = 0;
-    while (pNode != 0 && *_ref_006815c0(pNode) != 0)
+    while (pNode != 0 && *GetItem_ref_006815c0(pNode) != 0)
     {
-        pEntry = *_ref_006815c0(pNode);
+        pEntry = *GetItem_ref_006815c0(pNode);
         if (pEntry != 0 && apActObject == *(int*)((char*)pEntry + 8))
         {
-            ((Call_00905330*)pNode)->_ref_00905330((bhkRigidBody**)&pEntry);
+            ((BSSimpleList_VATS_COMMAND_Call*)pNode)->BSSimpleList_VATS_COMMAND_ref((bhkRigidBody**)&pEntry);
             pEntryCopy = pEntry;
             ::operator delete((void*)pEntryCopy);
             pNode = unk60c;
         }
         else
         {
-            pNode = _ref_00726070(pNode);
+            pNode = BSstrcat_00726070_2(pNode);
         }
     }
 }
@@ -5879,7 +5910,7 @@ void FUN_00963d60_shell::PlayerCharacter_RemoveAllActionsForObject(int apActObje
 namespace s60 {
 struct Form;
 struct Door;
-int __fastcall FUN_00401170(Form* f);
+int __fastcall GetFormType_00401170(Form* f);
 bool __fastcall IsSlidingDoor(Door* d);
 struct L1
 {
@@ -5893,7 +5924,7 @@ struct L2
     void* a;
     void* b;
     bool BSSimpleList_TESLevSpell_IsInList(const unsigned int& r);
-    void FUN_005ae3d0(const unsigned int& r);
+    void AddHead_005ae3d0(const unsigned int& r);
 };
 }
 using namespace s60;  // Form below is spelled s60:: (include/Actor.h forward-declares a global one)
@@ -5909,14 +5940,14 @@ class Own60
     void NavMeshObstacleManager_OnDoorRemove(TESObjectREFR* apDoorRef);
 };
 // @fnv 0x006c1060
-// src: XBOX_PDB 0x006c1060
+// src: XBOX_RETAIL_PDB 0x006c1060
 // pdb: NavMeshObstacleManager::OnDoorRemove | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb params: apDoorRef
 // pdb locals: pbaseObject, pdoor
 void Own60::NavMeshObstacleManager_OnDoorRemove(TESObjectREFR* apDoorRef)
 {
     s60::Form* pForm = (s60::Form*)apDoorRef->BGSSaveFormBuffer_GetForm();
-    if (FUN_00401170(pForm) == 0x1c)
+    if (GetFormType_00401170(pForm) == 0x1c)
     {
         Door* door = (Door*)pForm;
         if (!IsSlidingDoor(door))
@@ -5927,9 +5958,9 @@ void Own60::NavMeshObstacleManager_OnDoorRemove(TESObjectREFR* apDoorRef)
     {
         m_f0.RemoveMatchingItem(apDoorRef);
     }
-    else if (!m_f8.BSSimpleList_TESLevSpell_IsInList(apDoorRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+    else if (!m_f8.BSSimpleList_TESLevSpell_IsInList(apDoorRef->GetFormID_0084e3a0_2()))
     {
-        m_f8.FUN_005ae3d0(apDoorRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        m_f8.AddHead_005ae3d0(apDoorRef->GetFormID_0084e3a0_2());
     }
 }
 
@@ -5945,11 +5976,11 @@ struct Reference
     WorldObject* Modelloader_GetReferencedThis();
 };
 
-extern float g_0106c3a4;
-extern float g_0106c3a8;
+extern float kFloat_48;
+extern float kFloat_16;
 
 // @fnv 0x006c3440
-// src: COMMUNITY 0x006c3440
+// src: XBOX_DEBUG_PDB 0x006c3440
 // pdb: NavMeshObstacleManager::UpdateObstacleActiveStatus | NavMeshObstacleManager.obj | debug, upstream name already matches, high
 // pdb params: aspObstacle
 // pdb locals: dimensions
@@ -5961,14 +5992,14 @@ void __cdecl NavMeshObstacleManager_UpdateObstacleActiveStatus(Reference* aspObs
         ->SubtractIntoVector(reinterpret_cast<NiPoint3*>(transformed),
                        reinterpret_cast<const NiPoint3*>(reinterpret_cast<char*>(aspObstacle->Modelloader_GetReferencedThis()) + 0x58));
 
-    if (transformed[2] < g_0106c3a4)
+    if (transformed[2] < kFloat_48)
     {
         *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(aspObstacle->Modelloader_GetReferencedThis()) + 0x74) = 0;
     }
     else
     {
-        float zLimit = g_0106c3a4 * 2.0;
-        if (zLimit > transformed[2] && transformed[0] < g_0106c3a8 && transformed[1] < g_0106c3a8)
+        float zLimit = kFloat_48 * 2.0;
+        if (zLimit > transformed[2] && transformed[0] < kFloat_16 && transformed[1] < kFloat_16)
         {
             *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(aspObstacle->Modelloader_GetReferencedThis()) + 0x74) = 0;
         }
@@ -5979,27 +6010,27 @@ void __cdecl NavMeshObstacleManager_UpdateObstacleActiveStatus(Reference* aspObs
     }
 }
 
-namespace fnv_006c3640 {
-extern "C" char DAT_0106c3f0;
-extern "C" char DAT_0106c498;
-extern "C" char DAT_011d73e4;
-extern "C" char DAT_011f6394;
-extern "C" char DAT_0106c398;
+namespace fnv_Update {
+extern "C" char str_DFallout3PlatformsCommonCodeFallout;
+extern "C" char str_NavMeshObstacleManagerUpdate;
+extern "C" char bUseObstacleAvoidance_011d73e4;
+extern "C" char g_timeGlobal_011f6394_2;
+extern "C" char kFloat_0p5;
 struct SettingShell
 {
-    bool* FUN_00408d60();
+    bool* Bool_00408d60();
 };
 struct TimeShell
 {
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };
 struct TimerShell
 {
-    bool FUN_00483710();
+    bool DoIdle_Class();
 };
 struct ArrayShell
 {
-    unsigned GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned GetFormID_0084e3a0_2();
 };
 struct PathShell
 {
@@ -6014,7 +6045,7 @@ struct CellShell
     void NavMeshRender_UpdateRenderOnlyNavMeshes();
 };
 CellShell* NavMeshRender_GetSingleton();
-struct C006c3640
+struct NavMeshObstacleManager_View
 {
     char pad0[0x18];
     bool flag;
@@ -6024,7 +6055,7 @@ struct C006c3640
     char pad198[8];
     TimerShell timer;
     void BSCriticalSection_Enter(char*);
-    void FUN_004538c0();
+    void Leave();
     void NavMeshObstacleManager_ProcessRemovedReferences();
     void NavMeshObstacleManager_ProcessNewReferences();
     void NavMeshObstacleManager_ProcessRemovedDoors();
@@ -6033,10 +6064,10 @@ struct C006c3640
     bool NavMeshObstacleManager_ProcessEnabledNavMeshes();
     void NavMeshObstacleManager_ProcessAllObstacles();
     void NavMeshObstacleManager_ProcessDeactivatedObstacles();
-    void FUN_006c49e0();
+    void ProcessActivatedObstacles();
     void NavMeshObstacleManager_ProcessMovingReferences();
-    unsigned FUN_006c3920();
-    unsigned FUN_006c3970();
+    unsigned GetProcessedTaskCount();
+    unsigned GetBackgroundTaskCount();
     void NavMeshObstacleManager_ReconnectPortals();
     bool NavMeshObstacleManager_SwapNavmeshes();
     bool NavMeshObstacleManager_DeleteCurrentTasks();
@@ -6044,18 +6075,18 @@ struct C006c3640
     void NavMeshObstacleManager_Update();
 };
 // @fnv 0x006c3640
-// src: EXE 0x006c3640
+// src: XBOX_RETAIL_PDB 0x006c3640
 // pdb: NavMeshObstacleManager::Update | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext, bupdatedObstacles, bSwitchState, bneedsToQueueNewTasks, iProcessedTaskCount, iBackgroundTaskCount
-void C006c3640::NavMeshObstacleManager_Update()
+void NavMeshObstacleManager_View::NavMeshObstacleManager_Update()
 {
-    AutoMemHelper mem(0x2e, true, &DAT_0106c3f0, 0x508);
-    if (!*((SettingShell*)&DAT_011d73e4)->FUN_00408d60())
+    AutoMemHelper mem(0x2e, true, &str_DFallout3PlatformsCommonCodeFallout, 0x508);
+    if (!*((SettingShell*)&bUseObstacleAvoidance_011d73e4)->Bool_00408d60())
         return;
-    BSCriticalSection_Enter(&DAT_0106c498);
-    timer.FUN_00483710();
+    BSCriticalSection_Enter(&str_NavMeshObstacleManagerUpdate);
+    timer.DoIdle_Class();
     bool changed = false;
-    time -= ((TimeShell*)&DAT_011f6394)->FUN_0084d030();
+    time -= ((TimeShell*)&g_timeGlobal_011f6394_2)->BSPerformanceTimer_Start();
     switch (state)
     {
     case 0: {
@@ -6073,12 +6104,12 @@ void C006c3640::NavMeshObstacleManager_Update()
         else
         {
             NavMeshObstacleManager_ProcessDeactivatedObstacles();
-            FUN_006c49e0();
+            ProcessActivatedObstacles();
         }
         NavMeshObstacleManager_ProcessMovingReferences();
-        unsigned c = FUN_006c3920();
-        unsigned l = FUN_006c3970();
-        bool e = ((ArrayShell*)((char*)this + 0x12c))->GetHavokWorldObjectCountInSceneGraph_0084e3a0() > 0;
+        unsigned c = GetProcessedTaskCount();
+        unsigned l = GetBackgroundTaskCount();
+        bool e = ((ArrayShell*)((char*)this + 0x12c))->GetFormID_0084e3a0_2() > 0;
         bool j = false;
         if (e)
         {
@@ -6102,8 +6133,8 @@ void C006c3640::NavMeshObstacleManager_Update()
     case 1:
         if (GetPathManager()->PathManager_QPaused())
         {
-            unsigned processed = FUN_006c3920();
-            unsigned background = FUN_006c3970();
+            unsigned processed = GetProcessedTaskCount();
+            unsigned background = GetBackgroundTaskCount();
             if (background > 0)
             {
                 NavMeshObstacleManager_ReconnectPortals();
@@ -6113,18 +6144,18 @@ void C006c3640::NavMeshObstacleManager_Update()
             NavMeshObstacleManager_QueueTasks();
             GetPathManager()->PathManager_Resume();
             state = 0;
-            time = *(float*)&DAT_0106c398;
+            time = *(float*)&kFloat_0p5;
             if (changed && NavMeshRender_GetSingleton()->NavMeshRender_GetDraw())
                 NavMeshRender_GetSingleton()->NavMeshRender_UpdateRenderOnlyNavMeshes();
         }
         break;
     }
-    timer.FUN_00483710();
-    FUN_004538c0();
+    timer.DoIdle_Class();
+    Leave();
 }
-}  // namespace fnv_006c3640
+}  // namespace fnv_Update
 
-namespace fnv_006c5190 {
+namespace fnv_ProcessNewDoors {
 struct ObjX
 {
     virtual void v0(), v1(), v2(), v3(), v4(), v5(), v6(), v7(), v8(), v9(), v10(), v11(), v12(), v13(), v14(), v15(),
@@ -6136,7 +6167,7 @@ struct ObjX
         v96(), v97(), v98(), v99(), v100(), v101(), v102(), v103(), v104(), v105(), v106(), v107(), v108(), v109(),
         v110(), v111(), v112(), v113(), v114(), v115();
     virtual int F1d0();
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
 };
 struct ElemX
 {
@@ -6146,7 +6177,7 @@ struct ElemX
     char pad[0x78];
     struct SetX
     {
-        void FUN_007cb2e0(const int& k);
+        void AddUninitialized(const int& k);
     } m78;
 };
 
@@ -6163,8 +6194,8 @@ struct NewX
 };
 struct ArrX
 {
-    NiPointer<ElemX>& FUN_00877a30(unsigned i);
-    unsigned FUN_0044ddc0();
+    NiPointer<ElemX>& NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned i);
+    unsigned GetFlags_0044ddc0_2();
 };
 struct HolderX
 {
@@ -6181,14 +6212,14 @@ bool NavMeshObstacleManager_AddObstaclesForReference(ObjX* o, NiPointer<ElemX>* 
 bool GetNavMeshListForObstacle(NiPointer<ElemX>& e, QArrX* q);
 struct NodeX
 {
-    bool FUN_008256d0();
-    ObjX** FUN_006815c0();
-    NodeX* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    ObjX** GetItem_Class_006815c0();
+    NodeX* BSstrcat_00726070();
     void RemoveMatchingItem(ObjX** o);
 };
 struct TblX
 {
-    void FUN_006c7a30(NiPointer<ElemX>& apObstacle, int aeType);
+    void AddOperation(NiPointer<ElemX>& apObstacle, int aeType);
 };
 struct M100
 {
@@ -6210,43 +6241,43 @@ class SelfX
     TblX* NavMeshObstacleManager_AddTask(int k);
     bool NavMeshObstacleManager_ProcessNewDoors();
 };
-// For each object passing F1d0, builds data, updates entries through FUN_006c5ef0, removes its key from m100, and passes the data to m110.
+// For each object passing F1d0, builds data, updates entries through GetTaskForNavMesh, removes its key from m100, and passes the data to m110.
 // @fnv 0x006c5190
-// src: XBOX_PDB 0x006c5190
+// src: XBOX_RETAIL_PDB 0x006c5190
 // pdb: NavMeshObstacleManager::ProcessNewDoors | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb locals: bupdated, plist, pdoor, spArray, i, navmeshes, j
 bool SelfX::NavMeshObstacleManager_ProcessNewDoors()
 {
-    if (m_kList.FUN_008256d0())
+    if (m_kList.IsEmpty_Class_008256d0())
         return false;
     bool bChanged = false;
     NodeX* pkNode = &m_kList;
-    while (pkNode && !pkNode->FUN_008256d0())
+    while (pkNode && !pkNode->IsEmpty_Class_008256d0())
     {
-        ObjX* pkObj = *pkNode->FUN_006815c0();
+        ObjX* pkObj = *pkNode->GetItem_Class_006815c0();
         if (pkObj->F1d0())
         {
             NiPointer<ElemX> spScreenData(reinterpret_cast<ElemX*>(new NewX));
             if (NavMeshObstacleManager_AddObstaclesForReference(pkObj, &spScreenData))
             {
-                for (unsigned i = 0; i < ((HolderX*)spScreenData.operator->())->arr.FUN_0044ddc0(); i++)
+                for (unsigned i = 0; i < ((HolderX*)spScreenData.operator->())->arr.GetFlags_0044ddc0_2(); i++)
                 {
                     QArrX kArr;
-                    if (GetNavMeshListForObstacle(((HolderX*)spScreenData.operator->())->arr.FUN_00877a30(i), &kArr))
+                    if (GetNavMeshListForObstacle(((HolderX*)spScreenData.operator->())->arr.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i), &kArr))
                     {
-                        for (unsigned j = 0; j < kArr.FUN_0044ddc0(); j++)
+                        for (unsigned j = 0; j < kArr.GetFlags_0044ddc0_2(); j++)
                         {
-                            NavMeshObstacleManager_AddTask(kArr.FUN_00877a30(j).operator->()->GetNavMeshInfo_0068efb0())
-                                ->FUN_006c7a30(((HolderX*)spScreenData.operator->())->arr.FUN_00877a30(i), 0x30);
+                            NavMeshObstacleManager_AddTask(kArr.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(j).operator->()->GetNavMeshInfo_0068efb0())
+                                ->AddOperation(((HolderX*)spScreenData.operator->())->arr.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i), 0x30);
                             ((HolderX*)spScreenData.operator->())
-                                ->arr.FUN_00877a30(i)
+                                ->arr.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i)
                                 .operator->()
-                                ->m78.FUN_007cb2e0(kArr.FUN_00877a30(j).operator->()->GetNavMeshInfo_0068efb0());
+                                ->m78.AddUninitialized(kArr.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(j).operator->()->GetNavMeshInfo_0068efb0());
                         }
                     }
                 }
-                m100.RemoveKey(pkObj->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-                m110.SetAt(pkObj->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), spScreenData);
+                m100.RemoveKey(pkObj->GetFormID_0084e3a0_2());
+                m110.SetAt(pkObj->GetFormID_0084e3a0_2(), spScreenData);
                 bChanged = true;
             }
             m_kList.RemoveMatchingItem(&pkObj);
@@ -6254,17 +6285,17 @@ bool SelfX::NavMeshObstacleManager_ProcessNewDoors()
         }
         else
         {
-            pkNode = pkNode->FUN_00726070();
+            pkNode = pkNode->BSstrcat_00726070();
         }
     }
     return bChanged;
 }
-}  // namespace fnv_006c5190
+}  // namespace fnv_ProcessNewDoors
 
 
-namespace s6c3ba0 {
+namespace BGSDistantTreeBlock_InstanceData {
 
-extern const float DAT_0106c3a0;
+extern const float kFloat_2500;
 
 void Warning_005b5e40(const char* pcFormat, ...);
 
@@ -6274,7 +6305,7 @@ static const char s_szBadTriangle[] =
 
 struct Triangle
 {
-    bool FUN_00691140(unsigned int uiFlag);
+    bool GetFlag_00691140(unsigned int uiFlag);
 };
 
 
@@ -6319,8 +6350,8 @@ struct PortalArray
     int unk08;
     int unk0c;
 
-    unsigned int FUN_0044ddc0();
-    Portal* Object_GetIndexedValue_006a1440(unsigned int uiIndex);
+    unsigned int GetFlags_0044ddc0_2();
+    Portal* GetAt_006a1440(unsigned int uiIndex);
     void BSSimpleArray_RemoveFast_0(unsigned int uiIndex, bool bShift);
 };
 
@@ -6351,8 +6382,8 @@ struct Obstacle
 
 struct ObstacleArray
 {
-    unsigned int FUN_0044ddc0();
-    Obstacle*& FUN_00877a30(unsigned int uiIndex);
+    unsigned int GetFlags_0044ddc0_2();
+    Obstacle*& NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int uiIndex);
 };
 
 struct ObstacleManager
@@ -6455,16 +6486,16 @@ struct ObstacleManager
 // pdb locals: icount, t, ptask1, pswap1, j, edge1Vert1, bFoundMatchingEdge, navmesh1Edge, edge1Vert2, u, ptask2, pswap2, l, edge2Vert2, navmesh2Edge, edge2Vert1, k, hnewEdge, holdEdge, spotherMesh, pmodifedNavmeshTask, p, poldEdgeExtraInfo, matchingTri
 bool ObstacleManager::NavMeshObstacleManager_ReconnectPortals()
 {
-    unsigned int ItemUpdateArray = m_kObstacles.FUN_0044ddc0();
+    unsigned int ItemUpdateArray = m_kObstacles.GetFlags_0044ddc0_2();
     for (unsigned int i = 0; i < ItemUpdateArray; i++)
     {
-        Obstacle* pkOwner = m_kObstacles.FUN_00877a30(i);
+        Obstacle* pkOwner = m_kObstacles.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i);
         if (!pkOwner->m_spNavMesh.operator->())
             continue;
         PortalSet* pkSet = &pkOwner->m_kPortalSet;
-        for (unsigned int j = 0; j < pkSet->m_kPortals.FUN_0044ddc0(); j++)
+        for (unsigned int j = 0; j < pkSet->m_kPortals.GetFlags_0044ddc0_2(); j++)
         {
-            PortalInfo kFirstPortal(pkSet->m_kPortals.Object_GetIndexedValue_006a1440(j));
+            PortalInfo kFirstPortal(pkSet->m_kPortals.GetAt_006a1440(j));
             if (kFirstPortal.m_usTriangle >= GetNavMeshTriangleCount((NavMesh*)pkOwner->m_spNavMesh))
             {
                 Warning_005b5e40(s_szBadTriangle);
@@ -6481,13 +6512,13 @@ bool ObstacleManager::NavMeshObstacleManager_ReconnectPortals()
             {
                 if (k == i)
                     continue;
-                Obstacle* pkOtherObstacle = m_kObstacles.FUN_00877a30(k);
+                Obstacle* pkOtherObstacle = m_kObstacles.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(k);
                 if (!pkOtherObstacle->m_spNavMesh.operator->())
                     continue;
                 PortalSet* pkOtherPortals = &pkOtherObstacle->m_kPortalSet;
-                for (unsigned int l = 0; l < pkOtherPortals->m_kPortals.FUN_0044ddc0(); l++)
+                for (unsigned int l = 0; l < pkOtherPortals->m_kPortals.GetFlags_0044ddc0_2(); l++)
                 {
-                    PortalInfo kOther(pkOtherPortals->m_kPortals.Object_GetIndexedValue_006a1440(l));
+                    PortalInfo kOther(pkOtherPortals->m_kPortals.GetAt_006a1440(l));
                     if (kOther.m_usTriangle >= GetNavMeshTriangleCount((NavMesh*)pkOtherObstacle->m_spNavMesh))
                     {
                         Warning_005b5e40(s_szBadTriangle);
@@ -6499,8 +6530,8 @@ bool ObstacleManager::NavMeshObstacleManager_ReconnectPortals()
                     NiPoint3 kB2 = *(NiPoint3*)((NavMesh*)pkOtherObstacle->m_spNavMesh)
                                         ->GetEdgeVertices(kOther.m_usTriangle, kOther.m_iEdge)
                                         .p2;
-                    if (kCornerB.SubtractIntoVector(kStartA).GetSquaredXYLength() < DAT_0106c3a0 &&
-                        kEdgeStart.SubtractIntoVector(kB2).GetSquaredXYLength() < DAT_0106c3a0)
+                    if (kCornerB.SubtractIntoVector(kStartA).GetSquaredXYLength() < kFloat_2500 &&
+                        kEdgeStart.SubtractIntoVector(kB2).GetSquaredXYLength() < kFloat_2500)
                     {
                         ConnectEdges(pkOwner->m_spNavMesh, kFirstPortal, pkOtherObstacle->m_spNavMesh, kOther);
                         if (1)
@@ -6523,9 +6554,9 @@ bool ObstacleManager::NavMeshObstacleManager_ReconnectPortals()
             }
             if (!bPortalEdgeMatched)
             {
-                for (unsigned int m = 0; m < pkSet->m_kOpenPortals.FUN_0044ddc0(); m++)
+                for (unsigned int m = 0; m < pkSet->m_kOpenPortals.GetFlags_0044ddc0_2(); m++)
                 {
-                    PortalInfo kOpenInfo(pkSet->m_kOpenPortals.Object_GetIndexedValue_006a1440(m));
+                    PortalInfo kOpenInfo(pkSet->m_kOpenPortals.GetAt_006a1440(m));
                     PortalInfo kLinked;
                     if (((NavMesh*)pkOwner->m_spSourceNavMesh)->GetMatchingEdge_1((const NavMeshEdgeRef*)&kOpenInfo, (NavMeshEdgeOut*)&kLinked))
                     {
@@ -6535,21 +6566,21 @@ bool ObstacleManager::NavMeshObstacleManager_ReconnectPortals()
                         Obstacle* pkMatched = 0;
                         for (unsigned int n = 0; n < ItemUpdateArray; n++)
                         {
-                            if (m_kObstacles.FUN_00877a30(n)->m_pkInfo == kLinked.m_pkInfo)
+                            if (m_kObstacles.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(n)->m_pkInfo == kLinked.m_pkInfo)
                             {
-                                apSearchNavMesh.operator=(m_kObstacles.FUN_00877a30(n)->m_spNavMesh);
-                                pkMatched = m_kObstacles.FUN_00877a30(n);
+                                apSearchNavMesh.operator=(m_kObstacles.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(n)->m_spNavMesh);
+                                pkMatched = m_kObstacles.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(n);
                                 break;
                             }
                         }
                         if (!(NavMesh*)apSearchNavMesh)
                         {
-                            kLinked.m_pkInfo->FUN_0069ad00(apSearchNavMesh);
+                            kLinked.m_pkInfo->GetNavMesh(apSearchNavMesh);
                             pkMatched = 0;
                         }
                         if (!(NavMesh*)apSearchNavMesh)
                         {
-                            PortalInfo kInfo2(pkSet->m_kOpenPortals.Object_GetIndexedValue_006a1440(m));
+                            PortalInfo kInfo2(pkSet->m_kOpenPortals.GetAt_006a1440(m));
                             EdgeLink* pkEdge = (EdgeLink*)((NavMesh*)pkOwner->m_spSourceNavMesh)
                                                   ->GetEdgeExtraInfo(kInfo2.m_usTriangle, kInfo2.m_iEdge);
                             if (pkEdge)
@@ -6569,7 +6600,7 @@ bool ObstacleManager::NavMeshObstacleManager_ReconnectPortals()
                         {
                             if (kLinked.m_usTriangle >= GetNavMeshTriangleCount((NavMesh*)apSearchNavMesh))
                                 continue;
-                            if (((Triangle*)((NavMesh*)apSearchNavMesh)->GetTriangle(kLinked.m_usTriangle))->FUN_00691140(0x20))
+                            if (((Triangle*)((NavMesh*)apSearchNavMesh)->GetTriangle(kLinked.m_usTriangle))->GetFlag_00691140(0x20))
                                 continue;
                             NiPoint3 kA3 = *(NiPoint3*)((NavMesh*)apSearchNavMesh)
                                                 ->GetEdgeVertices(kLinked.m_usTriangle, kLinked.m_iEdge)
@@ -6577,8 +6608,8 @@ bool ObstacleManager::NavMeshObstacleManager_ReconnectPortals()
                             NiPoint3 kB3 = *(NiPoint3*)((NavMesh*)apSearchNavMesh)
                                                 ->GetEdgeVertices(kLinked.m_usTriangle, kLinked.m_iEdge)
                                                 .p2;
-                            if (kCornerB.SubtractIntoVector(kA3).GetSquaredXYLength() < DAT_0106c3a0 &&
-                                kEdgeStart.SubtractIntoVector(kB3).GetSquaredXYLength() < DAT_0106c3a0)
+                            if (kCornerB.SubtractIntoVector(kA3).GetSquaredXYLength() < kFloat_2500 &&
+                                kEdgeStart.SubtractIntoVector(kB3).GetSquaredXYLength() < kFloat_2500)
                             {
                                 ConnectEdges(pkOwner->m_spNavMesh, kFirstPortal, apSearchNavMesh, kLinked);
                                 if (1)
@@ -6654,7 +6685,7 @@ bool LocalConnector::ConnectEdges(NiPointer<LocalMesh>& first, const LocalEdge& 
 }
 
 #include <xmmintrin.h>
-namespace fnv_006c4d30 {
+namespace fnv_ProcessMovingReferences {
 struct BodyRef
 {
     void* hkpRigidBody_getPosition();
@@ -6703,25 +6734,25 @@ struct ObstData1920
 
 struct ObstList
 {
-    NiPointer<ObstData1920>& FUN_006815c0();
-    ObstList* FUN_00726070();
+    NiPointer<ObstData1920>& GetItem_Class_006815c0();
+    ObstList* BSstrcat_00726070();
     bool BSSimpleList_NiRefObjectPtr_IsEmpty();
 };
 __declspec(align(16)) struct Holder3
 {
     __m128 q;
-    void FUN_004a3c90(void* n);
+    void assignQuad_Class(void* n);
 };
-extern "C" void __cdecl FUN_00458620(NiPoint3* out, Holder3* in);
+extern "C" void __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3* out, Holder3* in);
 extern const float kObsDist;
-struct GlobalObject_0044f440
+struct ConstructRegisteredFloatSetting_GlobalObject
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern GlobalObject_0044f440 g_011d71b0;
+extern ConstructRegisteredFloatSetting_GlobalObject fObstacleUpdateDeltaWhenMoving;
 struct TimeGlobal
 {
-    unsigned int FUN_00825c00();
+    unsigned int GetSection_00825c00();
 };
 extern TimeGlobal g_timeGlobal;
 struct ObsMgr
@@ -6748,34 +6779,35 @@ struct ObsMgr
 
 // For each obstacle, compares a converted vector with its position and calls a method when distance and elapsed-time thresholds are met.
 // @fnv 0x006c4d30
-// src: COMMUNITY 0x006c4d30
+// src: XBOX_RETAIL_PDB 0x006c4d30
 // pdb: NavMeshObstacleManager::ProcessMovingReferences | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb locals: plist, itimeDelta, pos, spObstacle, hkPos
 void ObsMgr::NavMeshObstacleManager_ProcessMovingReferences()
 {
-    unsigned int uiTimeLimitMs = (unsigned int)(*g_011d71b0.Setting_Float_00403e20() * 1000.0);
+    unsigned int uiTimeLimitMs = (unsigned int)(*fObstacleUpdateDeltaWhenMoving.Float_00403e20() * 1000.0);
     for (ObstList* node = &list3C; node && !node->BSSimpleList_NiRefObjectPtr_IsEmpty();)
     {
-        NiPointer<ObstData1920> item(node->FUN_006815c0());
-        node = node->FUN_00726070();
+        NiPointer<ObstData1920> item(node->GetItem_Class_006815c0());
+        node = node->BSstrcat_00726070();
         Holder3 h;
-        h.FUN_004a3c90(item.operator->()->m_pRigidBody.Modelloader_GetReferencedThis()->GetReferenceFlags()->hkpRigidBody_getPosition());
+        h.assignQuad_Class(item.operator->()->m_pRigidBody.Modelloader_GetReferencedThis()->GetReferenceFlags()->hkpRigidBody_getPosition());
         NiPoint3 v;
-        FUN_00458620(&v, &h);
-        if (v.SubtractIntoVector(item.operator->()->pos).FUN_004a7290() > kObsDist &&
-            g_timeGlobal.FUN_00825c00() - item.operator->()->lastUpdate >= uiTimeLimitMs)
+        SetNiPoint3FromHkVector4_00458620(&v, &h);
+        if (v.SubtractIntoVector(item.operator->()->pos).BSMultiBound_QShape() > kObsDist &&
+            g_timeGlobal.GetSection_00825c00() - item.operator->()->lastUpdate >= uiTimeLimitMs)
             NavMeshObstacleManager_UpdateObstacle(&item);
     }
 }
-}  // namespace fnv_006c4d30
+}  // namespace fnv_ProcessMovingReferences
 
 static const float s_fDefaultInterval = 0.5f;
 
 // Initializes the NavMeshObstacleManager, setting up task queues, timers, and default update interval.
 // @fnv 0x006c02c0
+// src: XBOX_DEBUG_PDB 0x006c02c0
 // pdb: NavMeshObstacleManager::NavMeshObstacleManager | NavMeshObstacleManager.obj | debug, unique string literal, high
 // pdb locals: tempMemContext
-FUN_006c02c0::FUN_006c02c0()
+NavMeshObstacleManager_Class::NavMeshObstacleManager_Class()
     : m_kTasks(0x25), m_kAddQueue(7, 8), m_kRemoveQueue(7, 8), m_kObstacles(0x25), m_kTasksB(0x25), m_kTasksC(0x25),
       m_kRefMap(0x25), m_spTask(0), m_kUpdateTimer("Pathing", "Obstacle Manager Update", 1, 1),
       m_kBackgroundTimer("Pathing", "Navmesh Background Update", 0, 1)
@@ -6791,7 +6823,7 @@ FUN_006c02c0::FUN_006c02c0()
     m_bModifierActive = false;
 }
 
-namespace fnv_006c0720 {
+namespace fnv_GetSingleton {
 struct NavMeshObstacleManagerObj
 {
     unsigned char data[0x1c0];
@@ -6812,32 +6844,32 @@ NavMeshObstacleManagerObj* GetNavMeshObstacleManager()
     static NavMeshObstacleManagerObj kInstance;
     return &kInstance;
 }
-}  // namespace fnv_006c0720
+}  // namespace fnv_GetSingleton
 
-namespace fnv_006c5ff0 {
-struct FUN_006c6e60_shell
+namespace fnv_Push {
+struct Push_Class_006c6e60
 {
     void Push();
 };
-struct FUN_006c5ff0_shell
+struct Push_Class
 {
     char _pad0[32];
     RecursiveSpinLock _lock20;
-    FUN_006c6e60_shell* LockFreeMap_GetInterface_0(int*);
+    Push_Class_006c6e60* LockFreeMap_GetInterface_0(int*);
     void LockFreeQueue_bhkRigidBody_Push(int*);
 };
-// Locks _lock20, calls Push on the object returned by FUN_00449f80(a1), then unlocks _lock20.
+// Locks _lock20, calls Push on the object returned by LockFreeMap_GetInterface_0(a1), then unlocks _lock20.
 // @fnv 0x006c5ff0
-// src: XBOX_PDB 0x006c5ff0
+// src: XBOX_DEBUG_PDB 0x006c5ff0
 // pdb: LockFreeQueue<bhkRigidBody *>::Push | NavMeshObstacleManager.obj | debug, call graph (shared callers), high
 // pdb params: aData
-void FUN_006c5ff0_shell::LockFreeQueue_bhkRigidBody_Push(int* aData)
+void Push_Class::LockFreeQueue_bhkRigidBody_Push(int* aData)
 {
     _lock20.Lock(0);
     LockFreeMap_GetInterface_0(aData)->Push();
     _lock20.Unlock();
 }
-}  // namespace fnv_006c5ff0
+}  // namespace fnv_Push
 
 struct PendingRefs0c80
 {
@@ -6880,13 +6912,13 @@ struct RemoveObstacleManagerView
 
 // Adds ref to pending; if its FormID is not removed and has a map entry, processes each obstacle and records the FormID.
 // @fnv 0x006c0c80
-// src: XBOX_PDB 0x006c0c80
+// src: XBOX_RETAIL_PDB 0x006c0c80
 // pdb: NavMeshObstacleManager::RemoveObstacleForReference | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: spArray, i
 void RemoveObstacleManagerView::NavMeshObstacleManager_RemoveObstacleForReference(::TESObjectREFR* apRef)
 {
-    if (!reinterpret_cast< ::SettingT< ::INISettingCollection>*>(&::fnv_006c0c30::g_011d73e4)->Bool()[0])
+    if (!reinterpret_cast< ::SettingT< ::INISettingCollection>*>(&::fnv_AddObstacleForReference::bUseObstacleAvoidance)->Bool()[0])
         return;
     pending.RemoveMatchingItem(&apRef);
     if (!removed.IsInList(reinterpret_cast< ::TESForm*>(apRef)->GetFormID()))

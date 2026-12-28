@@ -102,6 +102,7 @@ unsigned int GetEncodedIntegerSize(unsigned int value)
 
 // Checks the form type: stores the form as world if type 0x41, as cell if type 0x39, and returns whether either matched.
 // @fnv 0x00846190
+// src: XBOX_DEBUG_PDB 0x00846190
 // pdb: GetLocationCellOrWorld | BGSSaveLoadDefines.obj | debug, call graph, medium
 // pdb params: apLocation, arpCell, arpWorld
 bool GetCellAndWorldspaceForForm(TESForm* form, TESObjectCELL*& cell, TESWorldSpace*& world)
@@ -215,9 +216,9 @@ unsigned int LoadVariableSizedValueFromBuffer(char* apBuffer, unsigned int& ariV
 MemoryManager* __cdecl MemoryManager_Instance(void);
 
 // @fnv 0x00401030
-// src: COMMUNITY 0x00401030
+// src: XBOX_RETAIL_PDB 0x00401030
 // pdb: TESFile::FreeDecompressedBuffer | TESFile.obj | retail, call graph, medium
-void __cdecl FormHeapFreeAndLog_00401030(void* ptr)
+void __cdecl TESFile_FreeDecompressedBuffer(void* ptr)
 {
     MemoryManager_Instance()->Deallocate(ptr);
 }
@@ -228,13 +229,13 @@ void ReadFileIntoBuffer(SaveLoadFile* file, unsigned int* apuiBuffer, unsigned i
     file->Read(apuiBuffer, size);
 }
 
-extern unsigned int DAT_011a2040[];
+extern unsigned int g_auiSizeTypeByteSizes[];
 
 // @fnv 0x00845d70
 // src: XBOX_PDB 0x00845d70
 unsigned int GetSizeTypeSize(unsigned int index)
 {
-    return DAT_011a2040[index];
+    return g_auiSizeTypeByteSizes[index];
 }
 
 void* __cdecl _memcpy(void* dst, const void* src, unsigned int size);
@@ -265,20 +266,20 @@ void __cdecl WriteTypedValue(void* apDest, unsigned int value, unsigned int size
     }
 }
 
-struct FUN_00846330_shell
+struct BGSSaveLoadFile_View
 {
     void BGSSaveLoadFile_Write(int a, int b);
 };
 
 // @fnv 0x00845d00
-void ForwardToShell(FUN_00846330_shell* apShell, int aiArg1, int aiArg2)
+void ForwardToShell(BGSSaveLoadFile_View* apShell, int aiArg1, int aiArg2)
 {
     apShell->BGSSaveLoadFile_Write(aiArg1, aiArg2);
 }
 
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 // @fnv 0x00845cc0
-// src: XBOX_PDB 0x00845cc0
+// src: XBOX_RETAIL_PDB 0x00845cc0
 // pdb: SaveGameWarning | BGSSaveLoadDefines.obj | retail, upstream name already matches, high
 // pdb params: apMessage, varArgs
 void __cdecl SaveGameWarning(const char* apMessage, ...)
@@ -305,6 +306,7 @@ void* __cdecl __memcpy(void* dest, const void* src, unsigned int size);
 
 // Copies 1, 2 or 4 bytes from source into value according to sizeType and returns the number of bytes copied, or 0 for other size types.
 // @fnv 0x00845ee0
+// src: XBOX_DEBUG_PDB 0x00845ee0
 // pdb: LoadGameSizeFromBuffer | BGSSaveLoadDefines.obj | debug, call graph, medium
 // pdb params: apBuffer, ariSize, aeSizeType
 // pdb locals: csize, ssize
@@ -332,8 +334,8 @@ unsigned int ReadValueBySizeType(const void* source, unsigned int* value, unsign
     }
 }
 
-namespace fnv_00845d80 {
-struct FUN_00846330_shell
+namespace fnv_WriteValueByType {
+struct BGSSaveLoadFile_View
 {
     void BGSSaveLoadFile_Write(int, int);
 };
@@ -342,7 +344,7 @@ struct FUN_00846330_shell
 // pdb: LoadGameDataFromFileFunction | BGSSaveLoadDefines.obj | retail, object-file run extension, low
 // pdb note: debug build links it to SaveGameSizeToFile
 // pdb params: apFile, apData, aiSize
-void WriteValueByType(FUN_00846330_shell* self, unsigned short ausValue, int type)
+void WriteValueByType(BGSSaveLoadFile_View* self, unsigned short ausValue, int type)
 {
     switch (type)
     {
@@ -361,4 +363,4 @@ void WriteValueByType(FUN_00846330_shell* self, unsigned short ausValue, int typ
         break;
     }
 }
-}  // namespace fnv_00845d80
+}  // namespace fnv_WriteValueByType

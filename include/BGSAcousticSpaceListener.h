@@ -23,7 +23,7 @@ public:
     virtual void vf10();
     virtual void vf11();
 
-    void __thiscall FUN_0061f5d0();
+    void __thiscall BGSAcousticSpaceListener_Destruct();
     void* __thiscall Destroy(unsigned int flags);
     void CheckPlayerReference(TESObjectREFR* apEntity);
     void SetCopyMapEntry(TESObjectREFR* apEntity);

@@ -7,7 +7,7 @@
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
 
-struct S_00e028e0_Alloc
+struct hkRelocationInfo_Alloc
 {
     virtual void unk0();
     virtual void unk4();
@@ -15,30 +15,30 @@ struct S_00e028e0_Alloc
     virtual void unkc();
     virtual void ReturnMemory(void* p, int n);
 };
-struct S_00e028e0_Base
+struct hkRelocationInfo_Base
 {
     int unk0;
     int unk4;
     int unk8;
     int unkc;
-    ~S_00e028e0_Base() throw();
+    ~hkRelocationInfo_Base() throw();
 };
-struct S_00e028e0_Obj : S_00e028e0_Base
+struct hkStorageStringMap_int_hkContainerHeapAllocator : hkRelocationInfo_Base
 {
     void hkStorageStringMap_int_struct_hkContainerHeapAllocator_clear() throw();
-    ~S_00e028e0_Obj() throw()
+    ~hkStorageStringMap_int_hkContainerHeapAllocator() throw()
     {
         hkStorageStringMap_int_struct_hkContainerHeapAllocator_clear();
     }
     void operator delete(void* p, unsigned int n)
     {
-        reinterpret_cast<S_00e028e0_Alloc*>((&hkMemoryRouter_getInstance()->heap()))->ReleaseBlock(p, n);
+        reinterpret_cast<hkRelocationInfo_Alloc*>((&hkMemoryRouter_getInstance()->heap()))->ReleaseBlock(p, n);
     }
 };
 
 template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
 {
-        { S_00e028e0_Alloc& a = *reinterpret_cast<S_00e028e0_Alloc*>((&hkMemoryRouter_getInstance()->heap()));
+        { hkRelocationInfo_Alloc& a = *reinterpret_cast<hkRelocationInfo_Alloc*>((&hkMemoryRouter_getInstance()->heap()));
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
             a.ReturnMemory(m_data, (m_iCapacityState & 0x3fffffff) * sizeof(T));
@@ -48,12 +48,12 @@ template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
     
 }
 
-struct S_00e028e0_8
+struct hkRelocationInfo_8
 {
     int unk0;
     int unk4;
 };
-struct S_00e028e0_16
+struct hkRelocationInfo_16
 {
     int unk0;
     int unk4;
@@ -61,25 +61,26 @@ struct S_00e028e0_16
     int unkc;
 };
 
-struct FUN_00e028e0
+struct hkRelocationInfo
 {
-    hkArray<S_00e028e0_8> m_a0;
-    hkArray<S_00e028e0_16> m_ac;
-    hkArray<S_00e028e0_8> m_a18;
-    hkArray<S_00e028e0_8> m_a24;
-    S_00e028e0_Obj* m_obj;
-    ~FUN_00e028e0() throw();
+    hkArray<hkRelocationInfo_8> m_a0;
+    hkArray<hkRelocationInfo_16> m_ac;
+    hkArray<hkRelocationInfo_8> m_a18;
+    hkArray<hkRelocationInfo_8> m_a24;
+    hkStorageStringMap_int_hkContainerHeapAllocator* m_obj;
+    ~hkRelocationInfo() throw();
 };
 
 // Destructor that deletes the owned m_obj object; the array members are destroyed automatically afterwards.
 // @fnv 0x00e028e0
+// src: XBOX_RETAIL_PDB 0x00e028e0
 // pdb: hkRelocationInfo::~hkRelocationInfo | hkRelocationInfo.obj | retail, call graph, high
-FUN_00e028e0::~FUN_00e028e0() throw()
+hkRelocationInfo::~hkRelocationInfo() throw()
 {
     delete m_obj;
 }
 
-struct FUN_00e029d0_cls
+struct hkStorageStringMap_int_hkContainerHeapAllocator_View
 {
     unsigned int hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator();
     unsigned int GetEntry(unsigned int a1);
@@ -92,11 +93,11 @@ struct FUN_00e029d0_cls
 
 void CallSwappedArgs(unsigned int a1, int a2);
 
-// Iterates handles from FUN_00d87410, passing each item with the holder's allocator to CallSwappedArgs, then returns ClearEntries().
+// Iterates handles from hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator, passing each item with the holder's allocator to CallSwappedArgs, then returns ClearEntries().
 // @fnv 0x00e029d0
-// src: HAVOK_LIB 0x00e029d0
+// src: XBOX_RETAIL_PDB 0x00e029d0
 // pdb: hkStorageStringMap<int,hkContainerHeapAllocator>::clear | hkRelocationInfo.obj | retail, call graph, high
-unsigned int FUN_00e029d0_cls::hkStorageStringMap_int_struct_hkContainerHeapAllocator_clear()
+unsigned int hkStorageStringMap_int_hkContainerHeapAllocator_View::hkStorageStringMap_int_struct_hkContainerHeapAllocator_clear()
 {
     unsigned int handle = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator();
     {

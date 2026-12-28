@@ -4,6 +4,7 @@
 #include "../../../include/BSTaskletData.h"
 // Validates the operation against existing entries by type, then appends it to Operations if the navmesh is available.
 // @fnv 0x006c7a30
+// src: XBOX_RETAIL_PDB 0x006c7a30
 // pdb: ObstacleTaskData::AddOperation | NavMeshObstacleTask.obj | retail, upstream name already matches, high
 // pdb params: apObstacle, aeType
 // pdb locals: spmesh, baddNewTask, i
@@ -88,6 +89,7 @@ bool ObstacleTaskData::AddOperation(const NiPointer<ObstacleData>& apObstacle, O
 }
 
 // @fnv 0x006c8170
+// src: XBOX_RETAIL_PDB 0x006c8170
 // pdb: ObstacleTaskData::Process | NavMeshObstacleTask.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext, eventName, i
 void ObstacleTaskData::Process()
@@ -153,35 +155,37 @@ void ObstacleTaskData::Process()
 }
 
 // @fnv 0x006c79a0
+// src: XBOX_RETAIL_PDB 0x006c79a0
 // pdb: ObstacleTaskData::~ObstacleTaskData | NavMeshObstacleTask.obj | retail, upstream name already matches, high
 ObstacleTaskData::~ObstacleTaskData()
 {}
 
-struct FUN_006c7e00
+struct ObstacleTaskNavMeshOperation
 {
     NiPointer<ObstacleData> node;
     int pad[2];
     NavMeshPtr mesh;
-    ~FUN_006c7e00();
+    ~ObstacleTaskNavMeshOperation();
 };
 // @fnv 0x006c7e00
+// src: XBOX_DEBUG_PDB 0x006c7e00
 // pdb: ObstacleTaskNavMeshOperation::~ObstacleTaskNavMeshOperation | NavMeshObstacleTask.obj | debug, call graph, high
-FUN_006c7e00::~FUN_006c7e00()
+ObstacleTaskNavMeshOperation::~ObstacleTaskNavMeshOperation()
 {}
 
 void __cdecl CompareObstacleEntries();
 
-struct Helper_006c8980
+struct BSSimpleArray_Sort_0_Helper
 {
     void BSSimpleArray_Sort_0(void(__cdecl*)());
 };
 
 // @fnv 0x006c8150
-// src: COMMUNITY 0x006c8150
+// src: XBOX_DEBUG_PDB 0x006c8150
 // pdb: ObstacleTaskData::SortOperations | NavMeshObstacleTask.obj | debug, upstream name already matches, high
 void ObstacleTaskData::SortOperations()
 {
-    ((Helper_006c8980*)((char*)this + 0x24))->BSSimpleArray_Sort_0(CompareObstacleEntries);
+    ((BSSimpleArray_Sort_0_Helper*)((char*)this + 0x24))->BSSimpleArray_Sort_0(CompareObstacleEntries);
 }
 
 struct Elem16
@@ -199,6 +203,7 @@ struct Arr16
 };
 // Appends a new element at the end of the array, initializes it with the given value, and returns its index.
 // @fnv 0x006c8810
+// src: XBOX_DEBUG_PDB 0x006c8810
 // pdb: BSSimpleArray<ObstacleTaskNavMeshOperation,1024>::Add | NavMeshObstacleTask.obj | debug, call graph, high
 // pdb params: aValue
 // pdb locals: iindex
@@ -223,58 +228,60 @@ void* BSTaskletData::DestroyIfFlagged(unsigned int flags)
     return this;
 }
 
-namespace fnv_006c7940 {
+namespace fnv_ScalarDeletingDestructor {
 struct BaseT
 {
     virtual ~BaseT();
 };
-struct FUN_006c7940_shell : BaseT
+struct BSTaskletData_View : BaseT
 {
-    void* FUN_006c7940(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // Runs the base destructor, frees this when bit 0 of flags is set, and returns this.
 // @fnv 0x006c7940
+// src: EXE 0x006c7940
 // pdb: BSXenonTaskletData::`scalar deleting destructor' | NavMeshObstacleTask.obj | retail, object-file run extension, high
-void* FUN_006c7940_shell::FUN_006c7940(unsigned int flags)
+void* BSTaskletData_View::ScalarDeletingDestructor(unsigned int flags)
 {
     BaseT::~BaseT();
     if (flags & 1)
         operator delete(this);
     return this;
 }
-}  // namespace fnv_006c7940
+}  // namespace fnv_ScalarDeletingDestructor
 
-struct FUN_006c85c0_shell
+struct BSPerformanceTimer
 {
     char* GetCharPtrAtOffset();
 };
 
 // @fnv 0x006c85c0
+// src: XBOX_DEBUG_PDB 0x006c85c0
 // pdb: BSPerformanceTimer::Stop | TES.obj | debug, call graph, medium
-char* FUN_006c85c0_shell::GetCharPtrAtOffset()
+char* BSPerformanceTimer::GetCharPtrAtOffset()
 {
     return reinterpret_cast<char*>(this) + 0x1A1;
 }
 
-extern int DAT_0106c8d4;
-struct S_006c87c0
+extern int BSSimpleArray_VObstacleTaskNavMeshOperation_vtable;
+struct ConstructObstacleOperationArray_Class
 {
     int BSSimpleArray_ObstacleTaskNavMeshOperation_1024_InitialSetup(int, int);
-    S_006c87c0* InitializeFields_006c87c0();
+    ConstructObstacleOperationArray_Class* ConstructObstacleOperationArray();
 };
-// Sets the object's vtable pointer to DAT_0106c8d4, calls FUN_006c8c70(0, 0), and returns this.
+// Sets the object's vtable pointer to BSSimpleArray_VObstacleTaskNavMeshOperation_vtable, calls BSSimpleArray_ObstacleTaskNavMeshOperation_1024_InitialSetup(0, 0), and returns this.
 // @fnv 0x006c87c0
-// src: GUESS 0x006c87c0 (confidence: low)
+// src: GUESS 0x006c87c0 (confidence: high)
 // pdb: BSSimpleArray<ObstacleTaskNavMeshOperation,1024>::BSSimpleArray<ObstacleTaskNavMeshOperation,1024> | NavMeshObstacleTask.obj | debug, object-file run extension, low
-S_006c87c0* S_006c87c0::InitializeFields_006c87c0()
+ConstructObstacleOperationArray_Class* ConstructObstacleOperationArray_Class::ConstructObstacleOperationArray()
 {
-    *(int*)this = (int)&DAT_0106c8d4;
+    *(int*)this = (int)&BSSimpleArray_VObstacleTaskNavMeshOperation_vtable;
     BSSimpleArray_ObstacleTaskNavMeshOperation_1024_InitialSetup(0, 0);
     return this;
 }
 
-extern int DAT_0106c8d4;
-struct FUN_006c87f0_shell
+extern int BSSimpleArray_VObstacleTaskNavMeshOperation_vtable;
+struct BSSimpleArray_ObstacleTaskNavMeshOperation_1024
 {
     void* vftable;
     void __thiscall BSSimpleArray_ObstacleTaskNavMeshOperation_1024_Clear(int a);
@@ -283,13 +290,14 @@ struct FUN_006c87f0_shell
 // @fnv 0x006c87f0
 // src: XBOX_RETAIL_PDB 0x006c87f0
 // pdb: BSSimpleArray<ObstacleTaskNavMeshOperation,1024>::~BSSimpleArray<ObstacleTaskNavMeshOperation,1024> | NavMeshObstacleTask.obj | retail, call graph (shared callers), high
-void __thiscall FUN_006c87f0_shell::BSSimpleArray_ObstacleTaskNavMeshOperation_1024_dtor()
+void __thiscall BSSimpleArray_ObstacleTaskNavMeshOperation_1024::BSSimpleArray_ObstacleTaskNavMeshOperation_1024_dtor()
 {
-    vftable = &DAT_0106c8d4;
+    vftable = &BSSimpleArray_VObstacleTaskNavMeshOperation_vtable;
     BSSimpleArray_ObstacleTaskNavMeshOperation_1024_Clear(1);
 }
 
 // @fnv 0x006c7e60
+// src: XBOX_DEBUG_PDB 0x006c7e60
 // pdb: ObstacleTaskData::SortOperationsFunction | NavMeshObstacleTask.obj | debug, object-file gap fill, medium
 // pdb params: apOp1, apOp2
 // pdb locals: pOp2, pOp1, spnavMesh, iindex1, iindex2
@@ -372,7 +380,7 @@ struct Element16
     int c;
     int d;
 };
-class FUN_006c8860_Class
+class BSSimpleArray_CombatSearchDoor_1024
 {
   public:
     virtual void v0();
@@ -384,7 +392,7 @@ class FUN_006c8860_Class
     unsigned int BSSimpleArray_GetOptimalCapacity();
     void BSSimpleArray_NiColorA_1024_CopyItems(Element16*, const Element16*, unsigned int);
     void BSSimpleArray_ObstacleTaskNavMeshOperation_1024_DestructItems(Element16*, unsigned int);
-    void FUN_006a8500();
+    void DeallocateBuffer();
     void RemoveAt(unsigned int index, bool shrink);
 };
 // Removes the element at index, optionally reallocating a smaller buffer first, then shifts the remaining elements down and decrements size.
@@ -392,7 +400,7 @@ class FUN_006c8860_Class
 // pdb: BSSimpleArray<ObstacleTaskNavMeshOperation,1024>::Remove | NavMeshObstacleTask.obj | debug, object-file run extension, low
 // pdb params: aiIndex, abShrink
 // pdb locals: inewSize, pnewBuffer
-void FUN_006c8860_Class::RemoveAt(unsigned int index, bool shrink)
+void BSSimpleArray_CombatSearchDoor_1024::RemoveAt(unsigned int index, bool shrink)
 {
     if (shrink && BSSimpleArray_HasSufficientCapacity())
     {
@@ -401,7 +409,7 @@ void FUN_006c8860_Class::RemoveAt(unsigned int index, bool shrink)
         BSSimpleArray_NiColorA_1024_CopyItems(pNewData, data, index);
         BSSimpleArray_ObstacleTaskNavMeshOperation_1024_DestructItems(data + index, 1);
         BSSimpleArray_NiColorA_1024_CopyItems(pNewData + index, data + index + 1, size - 1);
-        FUN_006a8500();
+        DeallocateBuffer();
         data = pNewData;
         capacity = uiNewCapacity;
     }
@@ -453,7 +461,7 @@ bool __fastcall CommitObstacleTask(ObstacleTaskData* task)
     }
     if (bFound)
     {
-        unsigned int formID = ((NavMesh*)task->m_spSourceNavMesh)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        unsigned int formID = ((NavMesh*)task->m_spSourceNavMesh)->GetFormID_0084e3a0_2();
         ObstacleCell* pCell = reinterpret_cast<ObstacleCell*>(((NavMesh*)task->m_spSourceNavMesh)->GetParentCell());
         if (pCell)
         {

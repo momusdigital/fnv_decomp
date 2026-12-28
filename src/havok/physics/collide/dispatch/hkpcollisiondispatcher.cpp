@@ -5,12 +5,12 @@
 // src/havok/physics/collide/dispatch/hkpcollisiondispatcher.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/dispatch/hkpcollisiondispatcher.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00cfb1e0
+struct SetEnableChecks_Class
 {
     void Set(bool b);
 };
 // @fnv 0x00cfb1e0
-void FUN_00cfb1e0::Set(bool b)
+void SetEnableChecks_Class::Set(bool b)
 {
     *(reinterpret_cast<char*>(this) + 0x1e23) = b;
 }
@@ -63,32 +63,32 @@ void Owner::hkpCollisionDispatcher_disableDebugging()
     }
 }
 
-struct S_00cfb1f0_Ref
+struct hkReferencedObject_Ref
 {
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 };
 
-struct S_00cfb1f0_Obj
+struct SetSlotPair_Class
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00cfb1f0_Ref* m_slot[64];
-    void SetSlotPair(S_00cfb1f0_Ref* p, int a, int b);
+    hkReferencedObject_Ref* m_slot[64];
+    void SetSlotPair(hkReferencedObject_Ref* p, int a, int b);
 };
 
 // @fnv 0x00cfb1f0
 // pdb: hkpCollisionDispatcher::registerContactMgrFactory | hkpCollisionDispatcher.obj | retail, object-file run extension, low
 // pdb params: fac, responseA, responseB
 // pdb locals: assertBuf, ostr
-void S_00cfb1f0_Obj::SetSlotPair(S_00cfb1f0_Ref* pRef, int iIndexA, int iIndexB)
+void SetSlotPair_Class::SetSlotPair(hkReferencedObject_Ref* pRef, int iIndexA, int iIndexB)
 {
-    pRef->FUN_00c90510();
-    m_slot[iIndexA + iIndexB * 8]->FUN_00c905b0();
+    pRef->hkReferencedObject_addReference();
+    m_slot[iIndexA + iIndexB * 8]->hkReferencedObject_removeReference();
     m_slot[iIndexA + iIndexB * 8] = pRef;
-    pRef->FUN_00c90510();
-    m_slot[iIndexB + iIndexA * 8]->FUN_00c905b0();
+    pRef->hkReferencedObject_addReference();
+    m_slot[iIndexB + iIndexA * 8]->hkReferencedObject_removeReference();
     m_slot[iIndexB + iIndexA * 8] = pRef;
 }
 
@@ -144,6 +144,7 @@ struct CollisionAgentEntry
 };
 
 // @fnv 0x00cfb2a0
+// src: XBOX_RETAIL_PDB 0x00cfb2a0
 // pdb: hkpCollisionDispatcher::internalRegisterCollisionAgent | hkpCollisionDispatcher.obj | retail, string-set bridge, high
 // pdb params: agentTypesTable, agentType, typeA, typeB, origA, origB, debugTable, depth
 // pdb locals: assertBuf, ostr, beginB, endA, endB, a, buffer
@@ -212,30 +213,31 @@ void hkpCollisionDispatcher::RegisterAgentType(signed char (*agentTypesTable)[32
     }
 }
 
-struct FUN_00cfb510_cls
+struct hkpCollisionDispatcher_View
 {
     void MergeBitsRecursive(unsigned int primaryType, unsigned int alternateType, int depth);
 };
 
-struct FUN_00cfb510_entry
+struct hkpCollisionDispatcher_entry
 {
     unsigned int unk00;
     unsigned int unk04;
 };
 
 // @fnv 0x00cfb510
+// src: XBOX_RETAIL_PDB 0x00cfb510
 // pdb: hkpCollisionDispatcher::updateHasAlternateType | hkpCollisionDispatcher.obj | retail, object-file gap fill, high
 // pdb params: primaryType, alternateType, depth
 // pdb locals: assertBuf, ostr
-void FUN_00cfb510_cls::MergeBitsRecursive(unsigned int primaryType, unsigned int alternateType, int depth)
+void hkpCollisionDispatcher_View::MergeBitsRecursive(unsigned int primaryType, unsigned int alternateType, int depth)
 {
     unsigned int* bits = (unsigned int*)((char*)this + 0x110);
     bits[primaryType] |= bits[alternateType];
 
     for (int i = 0; i < *(int*)((char*)this + 0x1e28); ++i)
     {
-        FUN_00cfb510_entry* pEntries = *(FUN_00cfb510_entry**)((char*)this + 0x1e24);
-        FUN_00cfb510_entry* e = &pEntries[i];
+        hkpCollisionDispatcher_entry* pEntries = *(hkpCollisionDispatcher_entry**)((char*)this + 0x1e24);
+        hkpCollisionDispatcher_entry* e = &pEntries[i];
         if (e->unk04 == primaryType)
         {
             this->MergeBitsRecursive(e->unk00, e->unk04, depth + 1);
@@ -244,7 +246,7 @@ void FUN_00cfb510_cls::MergeBitsRecursive(unsigned int primaryType, unsigned int
 }
 
 // Record passed by pointer: five dwords, byte 0x11 is a flag.
-struct FUN_00cfbbe0_rec
+struct hkpCollisionDispatcher_rec
 {
     int unk00;
     int unk04;
@@ -253,27 +255,27 @@ struct FUN_00cfbbe0_rec
     int unk10;
 };
 
-class FUN_00cfbbe0_cls
+class registerCollisionAgent_Class
 {
   public:
     void __thiscall RegisterAgentType(void* agentTypesTable, int flag, int a2, int a3, int origA, int origB, int debugTable, int g);
-    void __thiscall AppendRecordAndRegisterAgents(FUN_00cfbbe0_rec* f, int typeA, int typeB);
+    void __thiscall AppendRecordAndRegisterAgents(hkpCollisionDispatcher_rec* f, int typeA, int typeB);
 };
 
 // Copies a record into the array at offset 0x9a0 at the current index, calls RegisterAgentType on several sub-objects, and increments the index.
 // @fnv 0x00cfbbe0
-// src: GUESS 0x00cfbbe0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00cfbbe0
 // pdb: hkpCollisionDispatcher::registerCollisionAgent | hkpCollisionDispatcher.obj | retail, call graph, high
 // pdb params: f, typeA, typeB
 // pdb locals: assertBuf, ostr
-void FUN_00cfbbe0_cls::AppendRecordAndRegisterAgents(FUN_00cfbbe0_rec* f, int typeA, int typeB)
+void registerCollisionAgent_Class::AppendRecordAndRegisterAgents(hkpCollisionDispatcher_rec* f, int typeA, int typeB)
 {
     char* base = (char*)this;
     Owner* o = (Owner*)this;
     int idx = *(int*)(base + 0x190);
-    FUN_00cfbbe0_rec* arr = (FUN_00cfbbe0_rec*)(base + 0x9a0);
+    hkpCollisionDispatcher_rec* arr = (hkpCollisionDispatcher_rec*)(base + 0x9a0);
     arr[idx].unk00 = f->unk00;
-    FUN_00cfbbe0_rec* slot = &arr[idx];
+    hkpCollisionDispatcher_rec* slot = &arr[idx];
     slot->unk04 = f->unk04;
     slot->unk08 = f->unk08;
     slot->unk0c = f->unk0c;
@@ -317,7 +319,7 @@ struct SpawnEntry
     int unk10;
 };
 
-struct FUN_00cfbcc0_cls
+struct registerCollisionAgent2_Class
 {
     void hkpCollisionDispatcher_registerCollisionAgent2(SpawnRequest* f, int typeA, int typeB);
     void RegisterAgentType(char* agentTypesTable, int idx, int a, int b, int origA, int origB, int debugTable, int f);
@@ -328,7 +330,7 @@ struct FUN_00cfbcc0_cls
 // pdb: hkpCollisionDispatcher::registerCollisionAgent2 | hkpCollisionDispatcher.obj | retail, object-file gap fill, high
 // pdb params: f, typeA, typeB
 // pdb locals: assertBuf, ostr
-void FUN_00cfbcc0_cls::hkpCollisionDispatcher_registerCollisionAgent2(SpawnRequest* f, int typeA, int typeB)
+void registerCollisionAgent2_Class::hkpCollisionDispatcher_registerCollisionAgent2(SpawnRequest* f, int typeA, int typeB)
 {
     char* self = (char*)this;
     int idx = *(int*)(self + 0x190);
@@ -385,7 +387,7 @@ struct Ent
     int u4C;
 };
 
-struct FUN_00cfbd60_cls
+struct registerAgent3_Class
 {
     void RegisterAgentType(void* agentTypesTable, int i, int a, int b, int origA, int origB, int debugTable, int f);
     int hkpCollisionDispatcher_registerAgent3(SrcRec* f, int typeA, int typeB);
@@ -396,7 +398,7 @@ struct FUN_00cfbd60_cls
 // pdb: hkpCollisionDispatcher::registerAgent3 | hkpCollisionDispatcher.obj | retail, call graph (shared callers), high
 // pdb params: f, typeA, typeB
 // pdb locals: f3, assertBuf, ostr
-int FUN_00cfbd60_cls::hkpCollisionDispatcher_registerAgent3(SrcRec* f, int typeA, int typeB)
+int registerAgent3_Class::hkpCollisionDispatcher_registerAgent3(SrcRec* f, int typeA, int typeB)
 {
     __declspec(align(16)) Ent e;
     *((unsigned char*)this + 0x1e21) = 1;
@@ -2347,6 +2349,7 @@ struct CFBED0Dispatcher
 
 // Adds the shapeInheritanceArray and all 8x8 contactMgrFactory child objects to the statistics collector.
 // @fnv 0x00cfbed0
+// src: XBOX_RETAIL_PDB 0x00cfbed0
 // pdb: hkpCollisionDispatcher::calcContentStatistics | hkpCollisionDispatcher.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void CFBED0Dispatcher::CollectStatistics(CFBED0StatisticsCollector* collector, const void* cls) const
@@ -2408,7 +2411,7 @@ static __forceinline CFBF60ShapeInheritance& CFBF60InheritanceArray_AllocatePair
 
 // Removes all entries matching primaryType/alternateType from the inheritance array, then updates inheritance and appends a new entry for the pair.
 // @fnv 0x00cfbf60
-// src: HAVOK_LIB 0x00cfbf60
+// src: XBOX_RETAIL_PDB 0x00cfbf60
 // pdb: hkpCollisionDispatcher::registerAlternateShapeType | hkpCollisionDispatcher.obj | retail, upstream name already matches, high
 // pdb params: primaryType, alternateType
 // pdb locals: assertBuf, ostr
@@ -2429,8 +2432,8 @@ void hkpCollisionDispatcher::registerAlternateShapeType(int primaryType, int alt
     si.m_iSecond = primaryType;
 }
 
-extern "C" int DAT_010cc7c0;
-extern "C" int DAT_0102e388;
+extern "C" int hkpCollisionDispatcher_vtable;
+extern "C" int hkBaseObject_vtable;
 struct CleanupAllocator
 {
     virtual void Slot0();
@@ -2444,7 +2447,7 @@ struct Holder
     unsigned unk00, unk04, unk08, unk0c;
     CleanupAllocator* allocator;
 };
-Holder* _FUN_00c85750();
+Holder* hkMemoryRouter_getInstance_00c85750();
 struct CleanupBuffer
 {
     void* data;
@@ -2461,7 +2464,7 @@ struct Cleanup
 // pdb: hkpCollisionDispatcher::~hkpCollisionDispatcher | hkpCollisionDispatcher.obj | retail, object-file gap fill, high
 void Cleanup::hkpCollisionDispatcher_dtor()
 {
-    *reinterpret_cast<int**>(this) = &DAT_010cc7c0;
+    *reinterpret_cast<int**>(this) = &hkpCollisionDispatcher_vtable;
     reinterpret_cast<Owner*>(this)->hkpCollisionDispatcher_disableDebugging();
     hkReferencedObject*(*grid)[8] = reinterpret_cast<hkReferencedObject*(*)[8]>(reinterpret_cast<char*>(this) + 0xc);
     for (int r = 0; r < 8; ++r)
@@ -2471,7 +2474,7 @@ void Cleanup::hkpCollisionDispatcher_dtor()
                 grid[r][c]->removeReference();
         }
     CleanupBuffer& buffer = *reinterpret_cast<CleanupBuffer*>(reinterpret_cast<char*>(this) + 0x1e24);
-    Holder* audio = _FUN_00c85750();
+    Holder* audio = hkMemoryRouter_getInstance_00c85750();
     CleanupAllocator* allocator = audio->allocator;
     unsigned flags = buffer.capacityFlags;
     buffer.count = 0;
@@ -2479,10 +2482,10 @@ void Cleanup::hkpCollisionDispatcher_dtor()
         allocator->Free(buffer.data, (flags & 0x3fffffffu) * 8u);
     buffer.data = 0;
     buffer.capacityFlags = 0x80000000u;
-    *reinterpret_cast<int**>(this) = &DAT_0102e388;
+    *reinterpret_cast<int**>(this) = &hkBaseObject_vtable;
 }
 
-extern "C" int DAT_010cc7c0;
+extern "C" int hkpCollisionDispatcher_vtable;
 
 struct RefCounted
 {
@@ -2494,29 +2497,29 @@ template <class T> static inline volatile T& At(void* base, unsigned int off)
     return *(volatile T*)((char*)base + off);
 }
 
-struct FUN_00cfc030_cls
+struct hkpCollisionDispatcher_Class
 {
     void* unk00;
     unsigned short unk04;
     unsigned short unk06;
     unsigned int unk08;
-    void Reset_cfb080();
-    FUN_00cfc030_cls* hkpCollisionDispatcher_hkpCollisionDispatcher(unsigned int defaultCollisionAgent, unsigned int defaultContactMgrFactory);
+    void resetCreationFunctions();
+    hkpCollisionDispatcher_Class* hkpCollisionDispatcher_hkpCollisionDispatcher(unsigned int defaultCollisionAgent, unsigned int defaultContactMgrFactory);
 };
 
 // Initializes the object by zeroing arrays, setting up a reference-counted pointer array from v, and initializing a bit rotation sequence.
 // @fnv 0x00cfc030
-// src: HAVOK_LIB 0x00cfc030
+// src: XBOX_RETAIL_PDB 0x00cfc030
 // pdb: hkpCollisionDispatcher::hkpCollisionDispatcher | hkpCollisionDispatcher.obj | retail, upstream name already matches, high
 // pdb params: defaultCollisionAgent, defaultContactMgrFactory
-FUN_00cfc030_cls* FUN_00cfc030_cls::hkpCollisionDispatcher_hkpCollisionDispatcher(unsigned int defaultCollisionAgent, unsigned int defaultContactMgrFactory)
+hkpCollisionDispatcher_Class* hkpCollisionDispatcher_Class::hkpCollisionDispatcher_hkpCollisionDispatcher(unsigned int defaultCollisionAgent, unsigned int defaultContactMgrFactory)
 {
     *(volatile unsigned short*)&unk06 = 1;
 
     unk08 = defaultCollisionAgent;
     unsigned int one = 1;
     int n = one + 0x3e;
-    unk00 = (void*)&DAT_010cc7c0;
+    unk00 = (void*)&hkpCollisionDispatcher_vtable;
 
     char* p = (char*)this + 0x9b1;
     for (; n >= 0; --n)
@@ -2578,14 +2581,14 @@ FUN_00cfc030_cls* FUN_00cfc030_cls::hkpCollisionDispatcher_hkpCollisionDispatche
         bit = (bit << 1) | (bit >> 31);
     }
 
-    Reset_cfb080();
+    resetCreationFunctions();
     At<unsigned char>(this, 0x1e21) = 0;
     return this;
 }
 
 typedef void (*Callback)();
 
-void Runtime_UpdateState_00cfb050();
+void ClearFlagAndReturnResult();
 void nullsub_7();
 void Runtime_GetC();
 void Runtime_GetD107A0RTTIAddress();
@@ -2593,7 +2596,7 @@ void nullsub_12();
 void nullsub_11();
 void nullsub_13();
 
-struct S00cfb080_IO
+struct hkpCollisionDispatcher_IO
 {
     Callback m_pfnRead;
     Callback m_pfnWrite;
@@ -2613,7 +2616,7 @@ struct S00cfb080_IO
     }
 };
 
-struct S00cfb080_State
+struct hkpCollisionDispatcher_State
 {
     int unk0000;
     int unk0004;
@@ -2721,7 +2724,7 @@ struct S00cfb080_State
     int unk019C;
     unsigned char m_aucMapA[32][32];  // 0x1A0
     unsigned char m_aucMapC[32][32];  // 0x5A0
-    S00cfb080_IO m_kIO;               // 0x9A0
+    hkpCollisionDispatcher_IO m_kIO;               // 0x9A0
     int unk09B4;
     int unk09B8;
     int unk09BC;
@@ -3531,13 +3534,13 @@ struct S00cfb080_State
     void hkpCollisionDispatcher_resetCreationFunctions();
 };
 
-void __cdecl hkAgent3Bridge_registerAgent3(S00cfb080_State* dispatcher);
+void __cdecl hkAgent3Bridge_registerAgent3(hkpCollisionDispatcher_State* dispatcher);
 
-// Initializes the state by zeroing map arrays, setting color buffers to 100, assigning allocation and notification callbacks, and calling FUN_00d923b0.
+// Initializes the state by zeroing map arrays, setting color buffers to 100, assigning allocation and notification callbacks, and calling registerAgent3.
 // @fnv 0x00cfb080
-// src: HAVOK_LIB 0x00cfb080
+// src: XBOX_RETAIL_PDB 0x00cfb080
 // pdb: hkpCollisionDispatcher::resetCreationFunctions | hkpCollisionDispatcher.obj | retail, upstream name already matches, high
-void S00cfb080_State::hkpCollisionDispatcher_resetCreationFunctions()
+void hkpCollisionDispatcher_State::hkpCollisionDispatcher_resetCreationFunctions()
 {
     m_iDirtyA = 1;
     m_iDirtyB = 1;
@@ -3562,7 +3565,7 @@ void S00cfb080_State::hkpCollisionDispatcher_resetCreationFunctions()
 
     m_kIO.Init();
 
-    m_pfnAlloc = Runtime_UpdateState_00cfb050;
+    m_pfnAlloc = ClearFlagAndReturnResult;
     m_pfnFree = nullsub_7;
     m_i16B8 = 0;
     m_i16BC = 0;
@@ -3847,7 +3850,7 @@ struct Big
 
 // Fills the 7 Block entries in blk from src with conditional overrides based on src flags, and fills the 100-byte table with fixed values.
 // @fnv 0x00cfb570
-// src: HAVOK_LIB 0x00cfb570
+// src: XBOX_RETAIL_PDB 0x00cfb570
 // pdb: hkpCollisionDispatcher::initCollisionQualityInfo | hkpCollisionDispatcher.obj | retail, upstream name already matches, high
 // pdb params: input
 // pdb locals: assertBuf, ostr
@@ -4045,51 +4048,52 @@ void Big::hkpCollisionDispatcher_initCollisionQualityInfo(Src* input)
     table[88] = 3;
 }
 
-struct S_00cfc550_Alloc
+struct hkBaseObject_Alloc
 {
     virtual void unk0();
     virtual void unk4();
     virtual void ReleaseBlock(void* p, int n);
 };
-struct S_00cfc550_Router
+struct hkBaseObject_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkc;
-    S_00cfc550_Alloc* m_pStreamAllocator;
-    static S_00cfc550_Router& hkMemoryRouter_getInstance();
-    S_00cfc550_Alloc& heap()
+    hkBaseObject_Alloc* m_pStreamAllocator;
+    static hkBaseObject_Router& hkMemoryRouter_getInstance();
+    hkBaseObject_Alloc& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-struct S_00cfc550_RefObj
+struct hkBaseObject_RefObj
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    virtual ~S_00cfc550_RefObj()
+    virtual ~hkBaseObject_RefObj()
     {}
     void operator delete(void* p)
     {
-        S_00cfc550_RefObj* b = static_cast<S_00cfc550_RefObj*>(p);
-        S_00cfc550_Router::hkMemoryRouter_getInstance().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
+        hkBaseObject_RefObj* b = static_cast<hkBaseObject_RefObj*>(p);
+        hkBaseObject_Router::hkMemoryRouter_getInstance().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
-struct FUN_00cfc550 : S_00cfc550_RefObj
+struct hkBaseObject_View : hkBaseObject_RefObj
 {
-    FUN_00cfc550();
-    virtual ~FUN_00cfc550();
+    hkBaseObject_View();
+    virtual ~hkBaseObject_View();
 };
 
 // @fnv 0x00cfc550
+// src: EXE 0x00cfc550
 // pdb: hkpCollisionDispatcher::`scalar deleting destructor' | hkpCollisionDispatcher.obj | retail, vtable slot, high
-FUN_00cfc550::FUN_00cfc550()
+hkBaseObject_View::hkBaseObject_View()
 {}
 
-struct Src_cfcba0
+struct hkpManifoldPointAddedEvent_Src
 {
     int unk00;
     int unk04;
@@ -4098,7 +4102,7 @@ struct Src_cfcba0
     unsigned short unk10;
     unsigned short unk12;
 };
-struct Cls_cfcba0
+struct hkpManifoldPointAddedEvent
 {
     int unk00;
     int unk04;
@@ -4109,20 +4113,20 @@ struct Cls_cfcba0
     int unk18;
     float unk1c;
     int unk20;
-    Src_cfcba0* unk24;
+    hkpManifoldPointAddedEvent_Src* unk24;
     int unk28;
     int unk2c;
     unsigned short unk30;
     unsigned short unk32;
-    Cls_cfcba0* hkpManifoldPointAddedEvent_hkpManifoldPointAddedEvent(unsigned short contactPointId, Src_cfcba0* contactMgr, int collisionInput, int collisionOutput, int a4, int b, int cp, int gskCache, int a8,
+    hkpManifoldPointAddedEvent* hkpManifoldPointAddedEvent_hkpManifoldPointAddedEvent(unsigned short contactPointId, hkpManifoldPointAddedEvent_Src* contactMgr, int collisionInput, int collisionOutput, int a4, int b, int cp, int gskCache, int a8,
                              float projectedVelocity);
 };
 // Sets fields from parameters, stores a1 in unk24, sets unk32 from a1->unk12 when a1->unk08 is zero, and returns this.
 // @fnv 0x00cfcba0
-// src: HAVOK_LIB 0x00cfcba0
+// src: XBOX_DEBUG_PDB 0x00cfcba0
 // pdb: hkpManifoldPointAddedEvent::hkpManifoldPointAddedEvent | hkpReportContactMgr.obj | debug, upstream name already matches, high
 // pdb params: contactPointId, contactMgr, collisionInput, collisionOutput, a, b, cp, gskCache, cpp, projectedVelocity
-Cls_cfcba0* Cls_cfcba0::hkpManifoldPointAddedEvent_hkpManifoldPointAddedEvent(unsigned short contactPointId, Src_cfcba0* contactMgr, int collisionInput, int collisionOutput, int a4, int b, int cp, int gskCache,
+hkpManifoldPointAddedEvent* hkpManifoldPointAddedEvent::hkpManifoldPointAddedEvent_hkpManifoldPointAddedEvent(unsigned short contactPointId, hkpManifoldPointAddedEvent_Src* contactMgr, int collisionInput, int collisionOutput, int a4, int b, int cp, int gskCache,
                                      int a8, float projectedVelocity)
 {
     unk00 = a4;

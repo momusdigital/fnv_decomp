@@ -3,7 +3,7 @@
 
 // Returns value multiplied or offset by a small factor depending on mode, or 0 for unknown modes.
 // @fnv 0x00e60cb0
-// src: XBOX_PDB 0x00e60cb0
+// src: XBOX_DEBUG_PDB 0x00e60cb0
 // pdb: hkMeshPrimitiveUtil::calculateNumIndices | hkMeshPrimitiveUtil.obj | debug, upstream name already matches, high
 // pdb params: type, numPrims
 int __cdecl hkMeshPrimitiveUtil_calculateNumIndices(int mode, int numPrims)

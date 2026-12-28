@@ -2,7 +2,7 @@
 // src/havok/physics/internal/collide/gjk/hkpgskcache.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/hkpgskcache.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00dafcd0 FUN_00dafcd0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00dafcd0 init: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -27,7 +27,7 @@ extern "C"
     void _mm_store_ps(float*, LocalM128);
 }
 
-extern LocalM128 DAT_010c44d0;
+extern LocalM128 negateMask_010c44d0;
 
 __forceinline Vec4::Vec4(const LocalM128& q) : m_vComponents(q)
 {}
@@ -69,7 +69,7 @@ struct Xform
     LocalM128 t;
 };
 
-class Cls_dafcd0
+class hkpGskCache
 {
   public:
     short m_00;
@@ -86,11 +86,11 @@ class Cls_dafcd0
 
 // Queries both nodes via v3c, v38 and the matrix m, then stores two shorts and flag bytes, two clamped v2c nibbles, and zeroes m_04, m_06 and m_0b.
 // @fnv 0x00dafcd0
-// src: XBOX_PDB 0x00dafcd0
+// src: XBOX_RETAIL_PDB 0x00dafcd0
 // pdb: hkpGskCache::init | hkpGskCache.obj | retail, upstream name already matches, high
 // pdb params: shapeA, shapeB, aTb
 // pdb locals: centerA, zero, support, centerB, supportingVertexA, supportingVertexB, supportB
-void Cls_dafcd0::hkpGskCache_init(Node* shapeA, Node* shapeB, const Vec4Blk* aTb)
+void hkpGskCache::hkpGskCache_init(Node* shapeA, Node* shapeB, const Vec4Blk* aTb)
 {
     Vec4Blk Q;
     Vec4Blk P;
@@ -127,7 +127,7 @@ void Cls_dafcd0::hkpGskCache_init(Node* shapeA, Node* shapeB, const Vec4Blk* aTb
         _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(D, D, 0x55), c1), _mm_mul_ps(_mm_shuffle_ps(D, D, 0), c0)),
                    _mm_mul_ps(_mm_shuffle_ps(D, D, 0xaa), c2));
     C.m_vComponents = D;
-    S = _mm_xor_ps(S, DAT_010c44d0);
+    S = _mm_xor_ps(S, negateMask_010c44d0);
     shapeB->v38(Vec4(S), &out60);
 
     m_02 = *(short*)((char*)&out60 + 0xc);
@@ -227,7 +227,7 @@ struct Src
     LocalM128 m_v40;
 };
 
-class FUN_00dafe70_cls
+class hkpGskCache_View
 {
   public:
     unsigned short unk00;
@@ -266,11 +266,11 @@ __declspec(align(16)) struct Frame3
 };
 
 // @fnv 0x00dafe70
-// src: XBOX_PDB 0x00dafe70
+// src: XBOX_RETAIL_PDB 0x00dafe70
 // pdb: hkpGskCache::initTriangle | hkpGskCache.obj | retail, upstream name already matches, high
 // pdb params: shapeA, shapeB, btoa
 // pdb locals: centerA, suportingVertex, support, verticesBinB
-void FUN_00dafe70_cls::hkpGskCache_initTriangle(Iface* shapeA, Src* shapeB, const unsigned int* btoa)
+void hkpGskCache_View::hkpGskCache_initTriangle(Iface* shapeA, Src* shapeB, const unsigned int* btoa)
 {
     if (shapeB->m_flag17 != 0)
     {
@@ -329,7 +329,7 @@ void FUN_00dafe70_cls::hkpGskCache_initTriangle(Iface* shapeA, Src* shapeB, cons
     LocalM128 vSum = _mm_add_ss(_mm_shuffle_ps(dt, dt, 0x55), dt);
     vSum = _mm_add_ss(_mm_shuffle_ps(dt, dt, 0xaa), vSum);
     LocalM128 bc = _mm_shuffle_ps(vSum, vSum, 0);
-    nq.v = _mm_xor_ps(_mm_and_ps(bc, DAT_010c44d0), nq.v);
+    nq.v = _mm_xor_ps(_mm_and_ps(bc, negateMask_010c44d0), nq.v);
 
     shapeA->v0E(&nq, &vResult);
 

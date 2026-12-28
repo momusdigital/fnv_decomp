@@ -26,17 +26,17 @@ bool TESRegionList::AddRegion(TESRegion* apRegion)
 }
 
 void __cdecl operator delete(void*);
-struct FUN_004f6480_shell
+struct DestroyIfFlagged_Class
 {
-    void FUN_004f64b0();
+    void TESRegionList_View();
     void* DestroyIfFlagged(unsigned int flags);
 };
-// Calls FUN_004f64b0, then deletes this object if bit 0 of flags is set, and returns this.
+// Calls TESRegionList_View, then deletes this object if bit 0 of flags is set, and returns this.
 // @fnv 0x004f6480
 // pdb: TESRegionList::`scalar deleting destructor' | TESRegionList.obj | retail, vtable slot, high
-void* FUN_004f6480_shell::DestroyIfFlagged(unsigned int flags)
+void* DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_004f64b0();
+    TESRegionList_View();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -59,16 +59,17 @@ struct CachePair
 };
 extern CachePair caches[9];
 extern unsigned int instanceCount;
-struct FUN_004f64b0
+struct TESRegionList_View
 {
-    virtual ~FUN_004f64b0();
+    virtual ~TESRegionList_View();
     IntList regions;
     bool ownsCache;
     void TESRegionList_Clear();
 };
-// Calls FUN_004f6640, then if ownsCache and the instance count drops to zero, deletes both caches in each of the 9 slots.
+// Calls Clear, then if ownsCache and the instance count drops to zero, deletes both caches in each of the 9 slots.
 // @fnv 0x004f64b0
-FUN_004f64b0::~FUN_004f64b0()
+// src: GUESS 0x004f64b0 (confidence: high)
+TESRegionList_View::~TESRegionList_View()
 {
     TESRegionList_Clear();
     if (ownsCache && --instanceCount == 0)
@@ -93,7 +94,7 @@ FUN_004f64b0::~FUN_004f64b0()
     }
 }
 
-extern float DAT_01017d00;
+extern float kFloat_0p001_01017d00;
 extern bool __cdecl FloatEQ(float a, float b, float c);
 struct PointObject;
 struct RegionNode
@@ -111,7 +112,7 @@ bool PointObject::IsInRegion(RegionNode* region, float value)
 {
     if (region == 0)
         return false;
-    if (FloatEQ(value, position, DAT_01017d00))
+    if (FloatEQ(value, position, kFloat_0p001_01017d00))
     {
         if (region->j_8TESRegionPoint_QEBA_NAEBV0_Z(this))
             return true;

@@ -10,18 +10,18 @@ struct FNVVector
 };
 struct FNVAccessor
 {
-    FNVVector* GetTranslate_0043c490();
+    FNVVector* NiAVObject_GetTranslate();
 };
 struct FNVNested;
 struct FNVNestedProxy
 {
-    int GetName_00700300();
+    int Tile_GetName();
 };
 struct FNVNested
 {
-    FNVNestedProxy* FUN_0045cd60();
-    int GetName_00700300();
-    FNVAccessor* GetModel_0056c7f0();
+    FNVNestedProxy* GetNext_0045cd60();
+    int Tile_GetName();
+    FNVAccessor* GetNode_0056c7f0();
 };
 struct FNVEntry
 {
@@ -33,32 +33,32 @@ struct FNVEntry
     float value14;
     FNVNested* member18;
 };
-extern const char UNK_0106e8ac[];
-extern const char UNK_0106e87c[];
-extern const char UNK_0106e84c[];
-extern const char UNK_0106e820[];
-extern const char UNK_0106e800[];
+extern const char str_BeginPACKAREAOutput[];
+extern const char str_FinalPackingForGlowBranchOfTile[];
+extern const char str_PosOriginalPos[];
+extern const char str_DimNodePos[];
+extern const char str_EndPACKAREAOutput[];
 int __cdecl Interface_PrintLine(const char*, ...);
 struct FNVCollection
 {
     int GetShortAtOffsetA();
-    FNVEntry** FUN_00877a30(int);
+    FNVEntry** NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(int);
     void BGSMenuPacker_DumpInfo();
 };
 // @fnv 0x00700350
-// src: XBOX_PDB 0x00700350
+// src: XBOX_RETAIL_PDB 0x00700350
 // pdb: BGSMenuPacker::DumpInfo | BGSMenuPacker.obj | retail, string-set bridge, high
 // pdb locals: i, pm
 void FNVCollection::BGSMenuPacker_DumpInfo()
 {
-    Interface_PrintLine(UNK_0106e8ac);
+    Interface_PrintLine(str_BeginPACKAREAOutput);
     for (int index = 0; index < GetShortAtOffsetA(); ++index)
     {
-        FNVEntry* entry = *FUN_00877a30(index);
-        Interface_PrintLine(UNK_0106e87c, entry->member18->GetName_00700300(), entry->member18->FUN_0045cd60()->GetName_00700300());
-        Interface_PrintLine(UNK_0106e84c, entry->value00, entry->value04, entry->value10, entry->value14);
-        Interface_PrintLine(UNK_0106e820, entry->value08, entry->value0c, entry->member18->GetModel_0056c7f0()->GetTranslate_0043c490()->x,
-                     entry->member18->GetModel_0056c7f0()->GetTranslate_0043c490()->z);
+        FNVEntry* entry = *NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(index);
+        Interface_PrintLine(str_FinalPackingForGlowBranchOfTile, entry->member18->Tile_GetName(), entry->member18->GetNext_0045cd60()->Tile_GetName());
+        Interface_PrintLine(str_PosOriginalPos, entry->value00, entry->value04, entry->value10, entry->value14);
+        Interface_PrintLine(str_DimNodePos, entry->value08, entry->value0c, entry->member18->GetNode_0056c7f0()->NiAVObject_GetTranslate()->x,
+                     entry->member18->GetNode_0056c7f0()->NiAVObject_GetTranslate()->z);
     }
-    Interface_PrintLine(UNK_0106e800);
+    Interface_PrintLine(str_EndPACKAREAOutput);
 }

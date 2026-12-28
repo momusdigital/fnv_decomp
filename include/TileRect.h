@@ -19,7 +19,7 @@ class TileRect : public Tile
     const char* GetTypeName();
     NiNode* GetAttachModel() const;
     NiAVObject* GetExtraDataModel() const;
-    const char* FUN_00709970();
+    const char* NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_Construct();
 
     bool bIsScissor; // src: XBOX_RETAIL_PDB +0x38 (old: m_bTextureLoaded)
     unsigned char layoutPadding39[3];

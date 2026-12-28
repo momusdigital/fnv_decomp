@@ -34,6 +34,7 @@ struct NiDefaultPaletteNodeChildren
 };
 
 // @fnv 0x00a6e870
+// src: XBOX_RETAIL_PDB 0x00a6e870
 // pdb: RecurseAndAddObjectsToPalette | NiDefaultAVObjectPalette.obj | retail, call graph (shared callers), high
 // pdb params: apObj3D, apPalette
 // pdb locals: pnode, i
@@ -70,6 +71,7 @@ void NiDefaultAVObjectPalette::ResetAndFillFromScenegraph()
 
 // Loads the scene object and a count-prefixed list of name/object pairs from the stream, registering each pair in the palette.
 // @fnv 0x00a6ea40
+// src: XBOX_RETAIL_PDB 0x00a6ea40
 // pdb: NiDefaultAVObjectPalette::LoadBinary | NiDefaultAVObjectPalette.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: uiCount, pkObj, pcString
@@ -138,20 +140,20 @@ void __stdcall AssignSharedPtr(void* apTarget, void* apSource, void* apValue)
     *(void**)((char*)apTarget + 8) = apValue;
 }
 
-extern int DAT_0109ca08;
-extern int DAT_0109ca18;
-struct FUN_00a6eb20_Holder
+extern int NiTFixedStringMapBase_V_DFALL_V_NiTMapItem_VNiFixedString_vtable_0109ca08;
+extern int NiTFixedStringMap_PBD_vtable;
+struct DestroyHolder_Holder
 {
     void* __thiscall DestroyHolder(unsigned int);
 };
 // Resets the two embedded maps, frees the pointer at offset 8, and optionally deallocates the object when flag bit 0 is set.
 // @fnv 0x00a6eb20
-void* __thiscall FUN_00a6eb20_Holder::DestroyHolder(unsigned int auiFlags)
+void* __thiscall DestroyHolder_Holder::DestroyHolder(unsigned int auiFlags)
 {
     PaletteObjectMapView* p = (PaletteObjectMapView*)this;
-    *(void**)this = (void*)&DAT_0109ca18;
+    *(void**)this = (void*)&NiTFixedStringMap_PBD_vtable;
     p->RemoveAll();
-    *(void**)this = (void*)&DAT_0109ca08;
+    *(void**)this = (void*)&NiTFixedStringMapBase_V_DFALL_V_NiTMapItem_VNiFixedString_vtable_0109ca08;
     p->RemoveAll();
     NiFree(*(void**)((char*)this + 8));
     if (auiFlags & 1)
@@ -207,6 +209,7 @@ struct NodeChildrenView_cls
 };
 
 // @fnv 0x00a6e870
+// src: XBOX_RETAIL_PDB 0x00a6e870
 // pdb: RecurseAndAddObjectsToPalette | NiDefaultAVObjectPalette.obj | retail, call graph (shared callers), high
 // pdb params: apObj3D, apPalette
 // pdb locals: pnode, i
@@ -233,7 +236,7 @@ void __cdecl AddObjectToPaletteRecursive(NiAVObject* apObj3D, NiDefaultAVObjectP
 }
 
 // @fnv 0x00a6e8e0
-// src: COMMUNITY 0x00a6e8e0
+// src: XBOX_RETAIL_PDB 0x00a6e8e0
 // pdb: RecurseAndRemoveObjectsFromPalette | NiDefaultAVObjectPalette.obj | retail, upstream name already matches, high
 // pdb params: apObj3D, apPalette
 // pdb locals: pnode, i
@@ -253,11 +256,11 @@ void __cdecl RecurseAndRemoveObjectsFromPalette(NiAVObject* apObj3D, NiDefaultAV
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern "C" void* __cdecl _NiMalloc_00aa1070(unsigned int size);
-extern "C" void* __cdecl FUN_00ec61c0(void* buffer, int value, unsigned int size);
-extern "C" unsigned char DAT_01096284;
-extern "C" unsigned char DAT_01096114;
-extern "C" unsigned char DAT_0109618c;
+extern "C" void* __cdecl NiMalloc_00aa1070(unsigned int size);
+extern "C" void* __cdecl _fnv_zlib_memset_00ec61c0(void* buffer, int value, unsigned int size);
+extern "C" unsigned char NiDefaultAVObjectPalette_vtable;
+extern "C" unsigned char NiTFixedStringMapBase_V_DFALL_V_NiTMapItem_VNiFixedString_vtable;
+extern "C" unsigned char NiTFixedStringMap_PAVNiAVObject_vtable;
 // The shared class has no initializing constructor declaration; this adapter adds initialization only.
 struct PaletteObject : NiDefaultAVObjectPalette
 {
@@ -267,14 +270,14 @@ struct PaletteObject : NiDefaultAVObjectPalette
     }
     __forceinline PaletteObject() throw()
     {
-        *(void**)this = &DAT_01096284;
+        *(void**)this = &NiDefaultAVObjectPalette_vtable;
         PaletteObjectMapView& hash = reinterpret_cast<PaletteObjectMapView&>(m_kObjectMap);
-        hash.m_ppVirtualMethodTable = (void**)&DAT_01096114;
+        hash.m_ppVirtualMethodTable = (void**)&NiTFixedStringMapBase_V_DFALL_V_NiTMapItem_VNiFixedString_vtable;
         hash.m_uiHashSize = 37;
         hash.m_kItemCount.m_uiCount = 0;
-        hash.m_ppkHashTable = (NiTMapItem<NiFixedString, NiAVObject*>**)_NiMalloc_00aa1070(148);
-        FUN_00ec61c0(hash.m_ppkHashTable, 0, hash.m_uiHashSize * 4);
-        hash.m_ppVirtualMethodTable = (void**)&DAT_0109618c;
+        hash.m_ppkHashTable = (NiTMapItem<NiFixedString, NiAVObject*>**)NiMalloc_00aa1070(148);
+        _fnv_zlib_memset_00ec61c0(hash.m_ppkHashTable, 0, hash.m_uiHashSize * 4);
+        hash.m_ppVirtualMethodTable = (void**)&NiTFixedStringMap_PAVNiAVObject_vtable;
         m_pkScene = 0;
     }
 };
@@ -283,7 +286,7 @@ struct PaletteOwner
     void __thiscall NiCollisionObject_CopyMembers(PaletteObject* palette, void* argument);
     PaletteObject* __thiscall CreatePalette(void* argument);
 };
-// Allocates a PaletteObject, initializes it via FUN_00aa1000 with argument, and returns it.
+// Allocates a PaletteObject, initializes it via CopyMembers with argument, and returns it.
 // @fnv 0x00a6ef70
 // pdb: NiDefaultAVObjectPalette::CreateClone | NiDefaultAVObjectPalette.obj | retail, object-file run extension, low
 // pdb params: kCloning
@@ -382,11 +385,11 @@ class BC1F550Emitter
     int unk50;
 };
 
-class FUN_00c1f550_cls : public BC1F550Emitter
+class NiPSysMeshEmitter : public BC1F550Emitter
 {
   public:
-    FUN_00c1f550_cls() throw();
-    virtual ~FUN_00c1f550_cls();
+    NiPSysMeshEmitter() throw();
+    virtual ~NiPSysMeshEmitter();
 
     BC1F550ObjectArray<BC1F550GeometryPointer<BC1F550Geometry> > m_kGeometryEmitters;
     BC1F550PrimitiveArray<unsigned int> m_kEmitterTypes;
@@ -396,9 +399,10 @@ class FUN_00c1f550_cls : public BC1F550Emitter
 };
 
 // @fnv 0x00c1f550
+// src: XBOX_RETAIL_PDB 0x00c1f550
 // pdb: NiPSysMeshEmitter::NiPSysMeshEmitter | NiPSysMeshEmitter.obj | retail, call graph, high
 // pdb params: pcName, pkGeomEmitter, eMeshEmissionType, eInitialVelocityType, kEmitAxis, fSpeed, fSpeedVar, fDeclination, fDeclinationVar, fPlanarAngle, fPlanarAngleVar, kInitialColor, fInitialRadius, fLifeSpan, fLifeSpanVar, fRadiusVar
-FUN_00c1f550_cls::FUN_00c1f550_cls() throw()
+NiPSysMeshEmitter::NiPSysMeshEmitter() throw()
     : m_kGeometryEmitters(1, 2), m_kEmitterTypes(0, 1), m_eInitVelocityType(0), m_eEmissionType(0),
       m_kEmitterPoint(g_kC1F550Zero)
 {}
@@ -425,6 +429,7 @@ inline void* FirstPos(const PaletteObjectMapView& m)
 }
 
 // @fnv 0x00a6e5b0
+// src: XBOX_RETAIL_PDB 0x00a6e5b0
 // pdb: NiDefaultAVObjectPalette::ProcessClone | NiDefaultAVObjectPalette.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: bCloned, pkClone, pkDest, kIter, pkValue, key, pkClonedValue
@@ -467,7 +472,7 @@ void NiDefaultAVObjectPalette::ProcessClone(CloningProcess& kCloning)
 bool __stdcall BSAnimNote_RegisterStreamables(void*);
 
 // @fnv 0x00a6e540
-// src: XBOX_PDB 0x00a6e540
+// src: XBOX_DEBUG_PDB 0x00a6e540
 // pdb: NiDefaultAVObjectPalette::RegisterStreamables | NiDefaultAVObjectPalette.obj | debug, upstream name already matches, high
 // pdb params: stream
 bool __stdcall NiDefaultAVObjectPalette_RegisterStreamables(void* stream)
@@ -475,8 +480,8 @@ bool __stdcall NiDefaultAVObjectPalette_RegisterStreamables(void* stream)
     return BSAnimNote_RegisterStreamables(stream);
 }
 
-extern char* DAT_0109b220;
-extern "C" void(__stdcall* DAT_00fdf1c4)(void*);
+extern char* ms_pcEmptyString_0109b220_2;
+extern "C" void(__stdcall* LocalDecrement_00fdf1c4)(void*);
 
 struct PaletteMap
 {
@@ -485,7 +490,7 @@ struct PaletteMap
     void* unk08;
     unsigned int m_uiItemCount;
     void* NiTMapIterator_GetFirstPos();
-    void FUN_00a8f770(void** iterator, char** key, void** object);
+    void GetNext(void** iterator, char** key, void** object);
 };
 // Keep the equality implementation here until the shared class declares its override and base call.
 struct PaletteEquality : NiDefaultAVObjectPalette
@@ -494,6 +499,7 @@ struct PaletteEquality : NiDefaultAVObjectPalette
     bool Equals(PaletteEquality* pObject);
 };
 // @fnv 0x00a6e7b0
+// src: XBOX_RETAIL_PDB 0x00a6e7b0
 // pdb: NiDefaultAVObjectPalette::IsEqual | NiDefaultAVObjectPalette.obj | retail, object-file gap fill, high
 // pdb params: pObject
 // pdb locals: pkDest, kIter, pkValue, pkDestValue, key
@@ -509,19 +515,19 @@ bool PaletteEquality::Equals(PaletteEquality* pObject)
         void* iterator = reinterpret_cast<PaletteMap&>(m_kObjectMap).NiTMapIterator_GetFirstPos();
         if (iterator)
         {
-            void(__stdcall * deallocate)(void*) = DAT_00fdf1c4;
+            void(__stdcall * deallocate)(void*) = LocalDecrement_00fdf1c4;
             do
             {
-                char* key = DAT_0109b220;
+                char* key = ms_pcEmptyString_0109b220_2;
                 void* object;
-                reinterpret_cast<PaletteMap&>(m_kObjectMap).FUN_00a8f770(&iterator, &key, &object);
+                reinterpret_cast<PaletteMap&>(m_kObjectMap).GetNext(&iterator, &key, &object);
                 if (!pObject->FindAVObject(reinterpret_cast<const NiFixedString&>(key)))
                 {
-                    if (key != DAT_0109b220)
+                    if (key != ms_pcEmptyString_0109b220_2)
                         deallocate(key - 8);
                     return false;
                 }
-                if (key != DAT_0109b220)
+                if (key != ms_pcEmptyString_0109b220_2)
                     deallocate(key - 8);
             } while (iterator != 0);
         }
@@ -548,7 +554,7 @@ template <class T> void WriteBinaryArray(NiBinaryStream& kOstr, const T* pValue,
 }
 
 // @fnv 0x00a6e6c0
-// src: XBOX_PDB 0x00a6e6c0
+// src: XBOX_RETAIL_PDB 0x00a6e6c0
 // pdb: NiDefaultAVObjectPalette::SaveBinary | NiDefaultAVObjectPalette.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: uiCount, kIter, pkValue, pcKey, key
@@ -583,7 +589,7 @@ void PaletteSaveShell::NiDefaultAVObjectPalette_SaveBinary(NiStream& stream)
 
 void __cdecl CreateVertexBufferSet();
 // @fnv 0x00aa1000
-// src: XBOX_PDB 0x00aa1000
+// src: XBOX_DEBUG_PDB 0x00aa1000
 // pdb: NiCollisionObject::CopyMembers | NiCollisionObject.obj | debug, upstream name already matches, high
 // pdb params: pDest, kCloning
 void __cdecl NiCollisionObject_CopyMembers()
@@ -673,7 +679,7 @@ struct NiDefaultAVObjectPaletteViewer : public NiDefaultAVObjectPalette
 };
 // Adds a formatted scene-name line and object-map keys to pkStrings, decrementing non-sentinel key handles.
 // @fnv 0x00a6ed90
-// src: XBOX_PDB 0x00a6ed90
+// src: XBOX_RETAIL_PDB 0x00a6ed90
 // pdb: NiDefaultAVObjectPalette::GetViewerStrings | NiDefaultAVObjectPalette.obj | retail, string-set bridge, high
 // pdb params: pStrings
 // pdb locals: message, kIter, pkValue, key
@@ -706,12 +712,12 @@ void NiDefaultAVObjectPaletteViewer::NiDefaultAVObjectPalette_GetViewerStrings(V
 
 #include <string.h>
 #include "NiRefObject_inline.h"
-extern int DAT_0109ca08;
-extern int DAT_0109ca18;
+extern int NiTFixedStringMapBase_V_DFALL_V_NiTMapItem_VNiFixedString_vtable_0109ca08;
+extern int NiTFixedStringMap_PBD_vtable;
 extern NiFixedString EmptyFS;
 
 void* __cdecl NiMalloc(unsigned int);
-void __cdecl _NiFree_00aa10f0(void*);
+void __cdecl NiFree_00aa10f0(void*);
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 // pdb: class Key, size 0x8 (here 0x4), 2 members
 struct Key
@@ -723,7 +729,7 @@ struct Key
     __forceinline void Release()
     {
         if (text != EmptyFS.m_kHandle)
-            DAT_00fdf1c4((long*)text - 2);
+            LocalDecrement_00fdf1c4((long*)text - 2);
     }
 };
 struct StringPool
@@ -749,21 +755,21 @@ struct NidefaultavobjectpaletteMapView
     unsigned int count;
     __forceinline NidefaultavobjectpaletteMapView()
     {
-        vtable = &DAT_0109ca08;
+        vtable = &NiTFixedStringMapBase_V_DFALL_V_NiTMapItem_VNiFixedString_vtable_0109ca08;
         size = 37;
         count = 0;
         buckets = (Item**)NiMalloc(148);
         fnv_zlib_memset(buckets, 0, size * 4);
-        vtable = &DAT_0109ca18;
+        vtable = &NiTFixedStringMap_PBD_vtable;
     }
-    void __thiscall FUN_00aa01f0();
+    void __thiscall RemoveAll();
     __forceinline void Destroy()
     {
-        vtable = &DAT_0109ca18;
-        FUN_00aa01f0();
-        vtable = &DAT_0109ca08;
-        FUN_00aa01f0();
-        _NiFree_00aa10f0(buckets);
+        vtable = &NiTFixedStringMap_PBD_vtable;
+        RemoveAll();
+        vtable = &NiTFixedStringMapBase_V_DFALL_V_NiTMapItem_VNiFixedString_vtable_0109ca08;
+        RemoveAll();
+        NiFree_00aa10f0(buckets);
     }
     __forceinline void* First() const
     {
@@ -772,8 +778,8 @@ struct NidefaultavobjectpaletteMapView
                 return buckets[index];
         return 0;
     }
-    void __thiscall FUN_00a8f770(void*&, Key&, NiAVObject*&);
-    void __thiscall FUN_00a6e980(const Key&, const void*);
+    void __thiscall GetNext(void*&, Key&, NiAVObject*&);
+    void __thiscall SetAt(const Key&, const void*);
     void __thiscall RemoveKey(const Key&);
     __forceinline bool GetAt(const Key& key, NiAVObject*& value)
     {
@@ -791,7 +797,7 @@ struct NidefaultavobjectpaletteMapView
     }
 };
 
-extern "C" void(__stdcall* DAT_00fdf1c0)(void*);
+extern "C" void(__stdcall* g_pfnInterlockedIncrement)(void*);
 struct MapDispatch
 {
     void* destroy;
@@ -804,14 +810,14 @@ __declspec(noinline) void __stdcall AssignEntry(Item* item, const Key& key, cons
     if (item->key != fresh)
     {
         if (fresh != EmptyFS.m_kHandle)
-            DAT_00fdf1c0((long*)fresh - 2);
+            g_pfnInterlockedIncrement((long*)fresh - 2);
         if (item->key != EmptyFS.m_kHandle)
-            DAT_00fdf1c4((long*)item->key - 2);
+            LocalDecrement_00fdf1c4((long*)item->key - 2);
         item->key = fresh;
     }
     item->value = (NiAVObject*)value;
 }
-__declspec(noinline) void NidefaultavobjectpaletteMapView::FUN_00a6e980(const Key& key, const void* value)
+__declspec(noinline) void NidefaultavobjectpaletteMapView::SetAt(const Key& key, const void* value)
 {
     unsigned int hash = (unsigned int)key.text % size;
     Item* cursor = buckets[hash];
@@ -857,7 +863,7 @@ struct Palette : NiDefaultAVObjectPalette
 };
 // Clones the base object, then renames palette entries whose key differs from the object name by moving them in the map under the new key.
 // @fnv 0x00a6eb60
-// src: XBOX_PDB 0x00a6eb60
+// src: XBOX_RETAIL_PDB 0x00a6eb60
 // pdb: NiDefaultAVObjectPalette::LinkObject | NiDefaultAVObjectPalette.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: swapThese, iter, obj, key, badKey, goodKey, gk
@@ -871,17 +877,17 @@ void Palette::NiDefaultAVObjectPalette_LinkObject(void* stream)
         Key key;
         key.text = EmptyFS.m_kHandle;
         NiAVObject* object;
-        reinterpret_cast<NidefaultavobjectpaletteMapView&>(m_kObjectMap).FUN_00a8f770(stream, key, object);
+        reinterpret_cast<NidefaultavobjectpaletteMapView&>(m_kObjectMap).GetNext(stream, key, object);
         const char* pcKey;
         const char* name;
         if (key.text && object && (pcKey = key.text, (name = object->m_kName.m_kHandle) != 0) && strcmp(pcKey, name))
         {
-            changes.FUN_00a6e980(key, name);
+            changes.SetAt(key, name);
             if (pcKey != EmptyFS.m_kHandle)
-                DAT_00fdf1c4((long*)pcKey - 2);
+                LocalDecrement_00fdf1c4((long*)pcKey - 2);
         }
         else if (key.text != EmptyFS.m_kHandle)
-            DAT_00fdf1c4((long*)key.text - 2);
+            LocalDecrement_00fdf1c4((long*)key.text - 2);
     }
     stream = changes.First();
     while (stream)
@@ -890,7 +896,7 @@ void Palette::NiDefaultAVObjectPalette_LinkObject(void* stream)
         key.text = EmptyFS.m_kHandle;
         NiAVObject* name;
         NiAVObject* object = 0;
-        changes.FUN_00a8f770(stream, key, name);
+        changes.GetNext(stream, key, name);
         if (key.text && name)
         {
             const char* pcKey = key.text;
@@ -899,15 +905,15 @@ void Palette::NiDefaultAVObjectPalette_LinkObject(void* stream)
             keyOld.text = pcKey;
             reinterpret_cast<NidefaultavobjectpaletteMapView&>(m_kObjectMap).GetAt(keyOld, object);
             const char* pcNewKey = keyNew.text;
-            reinterpret_cast<NidefaultavobjectpaletteMapView&>(m_kObjectMap).FUN_00a6e980(keyNew, object);
+            reinterpret_cast<NidefaultavobjectpaletteMapView&>(m_kObjectMap).SetAt(keyNew, object);
             reinterpret_cast<NidefaultavobjectpaletteMapView&>(m_kObjectMap).RemoveKey(key);
             if (pcNewKey != EmptyFS.m_kHandle)
-                DAT_00fdf1c4((long*)pcNewKey - 2);
+                LocalDecrement_00fdf1c4((long*)pcNewKey - 2);
             if (pcKey != EmptyFS.m_kHandle)
-                DAT_00fdf1c4((long*)pcKey - 2);
+                LocalDecrement_00fdf1c4((long*)pcKey - 2);
         }
         else if (key.text != EmptyFS.m_kHandle)
-            DAT_00fdf1c4((long*)key.text - 2);
+            LocalDecrement_00fdf1c4((long*)key.text - 2);
     }
     changes.Destroy();
 }

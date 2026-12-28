@@ -10,20 +10,20 @@ struct ReleaseHolder_cls
     ReleaseTarget_cls* std_locale_facet__Decref();
 };
 
-struct FUN_00acb720_cls
+struct DestroyLocale_Class
 {
     ReleaseHolder_cls* m_00;
 
-    void UpdateFields_00acb720();
+    void DestroyLocale();
 };
 
-// If m_00 is set, gets its target via FUN_00acb770 and, when non-null, calls vDel(1) on it.
+// If m_00 is set, gets its target via Decref and, when non-null, calls vDel(1) on it.
 // @fnv 0x00acb720
-// src: GUESS 0x00acb720 (confidence: low)
+// src: GUESS 0x00acb720 (confidence: medium)
 // pdb: std::locale::facet::_Incref | algs.obj | retail, object-file run extension, low
 // pdb note: debug build links it to std::locale::~locale
 // pdb locals: _Lock
-void FUN_00acb720_cls::UpdateFields_00acb720()
+void DestroyLocale_Class::DestroyLocale()
 {
     ReleaseTarget_cls* tmp;
     ReleaseTarget_cls* blk;

@@ -48,7 +48,7 @@ class NiGeometryGroupManager
 class NiD3DGeometryGroupManager : public NiMemObject
 {
   public:
-    void FUN_00a7f810();
+    void Initialize_Class();
     void** vtable;
     NiStreamLinkIDSet groups;
     Direct3DDeviceInterface* device;
@@ -57,4 +57,4 @@ class NiD3DGeometryGroupManager : public NiMemObject
     NiGeometryGroup* CreateGroup(NiGeometryGroupManager::RepackingBehavior);
     static NiD3DGeometryGroupManager* Create(Direct3DDeviceInterface*, VertexDeclarationLayout*);
 };
-extern void* DAT_010ef718[];
+extern void* NiD3DGeometryGroupManager_vtable[];

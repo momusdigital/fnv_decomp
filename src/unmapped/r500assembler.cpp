@@ -5,14 +5,15 @@
 #include "../../include/SL.h"
 #include "../../include/StartMenu.h"
 
-struct FUN_0085fbb0 : public BSFile
+struct DestroySaveGameFile_Class : public BSFile
 {
-    void Method_0085fbb0();
+    void DestroySaveGameFile();
 };
 
 // @fnv 0x0085fbb0
+// src: GUESS 0x0085fbb0 (confidence: high)
 // pdb: SaveGameFile::~SaveGameFile | TESSaveLoadGame.obj | debug, object-file run extension, low
-void FUN_0085fbb0::Method_0085fbb0()
+void DestroySaveGameFile_Class::DestroySaveGameFile()
 {
     BSFile::~BSFile();
 }
@@ -37,7 +38,7 @@ extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char*, _WI
 extern "C" __declspec(dllimport) int __stdcall FindNextFileA(void*, _WIN32_FIND_DATAA*);
 extern "C" __declspec(dllimport) int __stdcall FindClose(void*);
 struct DebrisData;
-extern StartMenu g_011c3f74;
+extern StartMenu sLocalSavePath;
 const char* __cdecl PrepareScriptMessage(const char*, bool);
 char* __cdecl BSUtilities_GetPersonalPath();
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
@@ -45,7 +46,7 @@ struct AEList
 {
     void Insert(DebrisData*, int(__cdecl*)(DebrisData*, DebrisData*));
 };
-struct FUN_0085fb40
+struct ConstructSaveGameFile_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -136,7 +137,7 @@ struct FUN_0085fb40
     unsigned int unk158;
     unsigned int unk15C;
     unsigned int unk160;
-    FUN_0085fb40(const char* path, int mode, int bufSize);
+    ConstructSaveGameFile_Class(const char* path, int mode, int bufSize);
 };
 int __cdecl CompareFileWriteTimes(DebrisData*, DebrisData*);
 struct SaveLoadList
@@ -182,7 +183,7 @@ void SaveLoadList::LoadSaveFiles()
     {
         char fullPath[260];
         {
-            FUN_0085fb40* file;
+            ConstructSaveGameFile_Class* file;
             {
                 FindData_t findData;
                 {
@@ -191,7 +192,7 @@ void SaveLoadList::LoadSaveFiles()
                         DeleteAllItems();
                     list = new SL;
                     lstrcpyA(path, BSUtilities_GetPersonalPath());
-                    lstrcatA(path, PrepareScriptMessage(static_cast<const StartMenu&>(g_011c3f74).GetMenuTitle(), false));
+                    lstrcatA(path, PrepareScriptMessage(static_cast<const StartMenu&>(sLocalSavePath).GetMenuTitle(), false));
                     lstrcatA(path, "*.ess");
                     handle = FindFirstFileA(path, (_WIN32_FIND_DATAA*)&findData);
                     if (handle != (void*)-1)
@@ -201,8 +202,8 @@ void SaveLoadList::LoadSaveFiles()
                             if (findData.nFileSizeHigh || findData.nFileSizeLow)
                             {
                                 _sprintf_s(fullPath, 260, "%s%s%s", BSUtilities_GetPersonalPath(),
-                                           PrepareScriptMessage(static_cast<const StartMenu&>(g_011c3f74).GetMenuTitle(), false), findData.cFileName);
-                                file = new FUN_0085fb40(fullPath, 0, 0x20000);
+                                           PrepareScriptMessage(static_cast<const StartMenu&>(sLocalSavePath).GetMenuTitle(), false), findData.cFileName);
+                                file = new ConstructSaveGameFile_Class(fullPath, 0, 0x20000);
                                 ((AEList*)list)->Insert((DebrisData*)file, CompareFileWriteTimes);
                             }
                         } while (FindNextFileA(handle, (_WIN32_FIND_DATAA*)&findData));
@@ -214,7 +215,7 @@ void SaveLoadList::LoadSaveFiles()
     }
 }
 
-extern "C" char DAT_01081a5c;
+extern "C" char SaveGameFile_vtable;
 
 struct SpawnedObject
 {
@@ -306,17 +307,17 @@ struct SpawnedObject
     unsigned int unk154;
     unsigned char m_158;
     void Init(int a, int b, int c, int d);
-    SpawnedObject* InitializeFields_0085fb40(int a1, int a2, int a3);
+    SpawnedObject* ConstructSaveGameFile(int a1, int a2, int a3);
 };
 
 // @fnv 0x0085fb40
-// src: GUESS 0x0085fb40 (confidence: low)
+// src: GUESS 0x0085fb40 (confidence: high)
 // pdb: SaveGameFile::SaveGameFile | TESSaveLoadGame.obj | debug, object-file run extension, low
 // pdb params: apName, aeMode, aiBufferSize
-SpawnedObject* SpawnedObject::InitializeFields_0085fb40(int a1, int a2, int a3)
+SpawnedObject* SpawnedObject::ConstructSaveGameFile(int a1, int a2, int a3)
 {
     this->Init(a1, a2, a3, 0);
-    *(void* volatile*)this = &DAT_01081a5c;
+    *(void* volatile*)this = &SaveGameFile_vtable;
     this->m_158 = 0;
     return this;
 }
@@ -339,7 +340,7 @@ struct List
     ~List();
 };
 
-struct FUN_0085fbd0_class
+struct DeleteAllItems_Class
 {
     char pad[0x70];
     List* m_kNode;
@@ -351,7 +352,7 @@ struct FUN_0085fbd0_class
 // @fnv 0x0085fbd0
 // pdb: TESSaveLoadGame::DeleteSaveGameList | TESSaveLoadGame.obj | debug, object-file run extension, low
 // pdb locals: plist, pfile
-void __thiscall FUN_0085fbd0_class::DeleteAllItems()
+void __thiscall DeleteAllItems_Class::DeleteAllItems()
 {
     if (m_kNode)
     {
@@ -373,17 +374,18 @@ void __thiscall FUN_0085fbd0_class::DeleteAllItems()
 
 void __cdecl operator delete(void*);
 
-struct SaveGameFileDeleteEntry85 : public FUN_0085fbb0
+struct SaveGameFileDeleteEntry85 : public DestroySaveGameFile_Class
 {
-    void* __thiscall FUN_0085fb80(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls Method_0085fbb0 of the base, deletes this when bit 0 of flags is set, and returns this.
+// Calls DestroySaveGameFile of the base, deletes this when bit 0 of flags is set, and returns this.
 // @fnv 0x0085fb80
+// src: EXE 0x0085fb80
 // pdb: SaveGameFile::`scalar deleting destructor' | TESSaveLoadGame.obj | debug, vtable slot, medium
-void* __thiscall SaveGameFileDeleteEntry85::FUN_0085fb80(unsigned int flags)
+void* __thiscall SaveGameFileDeleteEntry85::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0085fbb0::Method_0085fbb0();
+    DestroySaveGameFile_Class::DestroySaveGameFile();
     if (flags & 1)
         ::operator delete(this);
     return this;

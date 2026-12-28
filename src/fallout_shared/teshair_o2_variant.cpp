@@ -6,13 +6,13 @@
 #include "teshair_decls.h"
 #include <malloc.h>
 
-// sub ecx,0x24; jmp FUN_005fdb60  ==  MSVC adjustor thunk (multiple inheritance).
+// sub ecx,0x24; jmp ScalarDeletingDestructor  ==  MSVC adjustor thunk (multiple inheritance).
 // The primary base occupies 0x24 bytes; both bases declare the same virtual, and the
 // derived class defines only its constructor, so the compiler emits the this-adjusting
 // thunk for the secondary base's vtable slot.
 struct PrimaryBase
 {
-    virtual void FUN_005fe030();
+    virtual void ForwardHairModelSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -25,14 +25,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_005fe030();
+    virtual void ForwardHairModelSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x005fe030
-    virtual void FUN_005fe030();
+// src: GUESS 0x005fe030 (confidence: low)
+    virtual void ForwardHairModelSlot4();
 };
 
 Derived::Derived()

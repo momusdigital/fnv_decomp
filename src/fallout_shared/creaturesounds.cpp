@@ -11,6 +11,7 @@ void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 
 // @fnv 0x005f0360
+// src: XBOX_RETAIL_PDB 0x005f0360
 // pdb: CreatureSounds::CreatureSounds | CreatureSounds.obj | retail, upstream name already matches, high
 CreatureSounds::CreatureSounds()
 {
@@ -19,6 +20,7 @@ CreatureSounds::CreatureSounds()
 
 // Copies text into the BSStringT<char> at offset 0x1c and returns true.
 // @fnv 0x005f0040
+// src: XBOX_RETAIL_PDB 0x005f0040
 // pdb: BGSVoiceType::SetFormEditorID | BGSVoiceType.obj | retail, vtable slot, high
 // pdb params: apEditorID
 bool CreatureSounds::SetSoundName(const char* apEditorID)
@@ -28,6 +30,7 @@ bool CreatureSounds::SetSoundName(const char* apEditorID)
 }
 
 // @fnv 0x005f0380
+// src: XBOX_DEBUG_PDB 0x005f0380
 // pdb: CreatureSounds::~CreatureSounds | CreatureSounds.obj | debug, object-file gap fill, medium
 void CreatureSounds::ClearSounds()
 {
@@ -46,6 +49,7 @@ void* CreatureSounds::CreatureSounds_ScalarDtor(unsigned int flags)
 }
 
 // @fnv 0x005f0900
+// src: XBOX_DEBUG_PDB 0x005f0900
 // pdb: CreatureSounds::AddCreatureSound | CreatureSounds.obj | debug, call graph, medium
 // pdb params: apSound, aeType
 // pdb locals: plist, plastlist
@@ -94,7 +98,7 @@ bool CreatureSounds::LoadCreatureSound(TESFile* apFile, CREATURE_SOUND_TYPE aeTy
                 TESForm::RemapFormIDForFile(id, apFile);
                 sound->SoundAssetTmp = dynamic_cast<TESSound*>(GetFormByID(id));
                 if (!sound->SoundAssetTmp)
-                    Warning(DAT_010475a0, id, apOwner->GetName(), apOwner->GetFormID());
+                    Warning(str_AUDIOUnableToFindCreatureSoundIDFor, id, apOwner->GetName(), apOwner->GetFormID());
             }
             else
             {
@@ -127,27 +131,27 @@ bool CreatureSounds::LoadCreatureSound(TESFile* apFile, CREATURE_SOUND_TYPE aeTy
     return result;
 }
 
-struct FUN_005f0860_helper
+struct TESRegionDataSound_helper
 {
     void ClearSoundList(int);
 };
 
 // Calls ClearSoundList for each index from 0 to 21 on this object.
 // @fnv 0x005f0820
-// src: COMMUNITY 0x005f0820
+// src: XBOX_RETAIL_PDB 0x005f0820
 // pdb: CreatureSounds::FreeAllCreatureSoundLists | CreatureSounds.obj | retail, upstream name already matches, high
 // pdb locals: i
 void CreatureSounds::FreeAllCreatureSoundLists()
 {
     for (char i = 0; i < 22; ++i)
     {
-        ((FUN_005f0860_helper*)this)->ClearSoundList(i);
+        ((TESRegionDataSound_helper*)this)->ClearSoundList(i);
     }
 }
 
 struct SoundListView_helper : SoundListView
 {
-    void _ref_0063f7b0();
+    void RemoveHead_0063f7b0();
 };
 
 struct CreatureSounds_shell : CreatureSounds
@@ -156,6 +160,7 @@ struct CreatureSounds_shell : CreatureSounds
 };
 
 // @fnv 0x005f0860
+// src: XBOX_RETAIL_PDB 0x005f0860
 // pdb: TESRegionDataSound::ClearSoundList | TESRegionDataSound.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb locals: psnd, tmpList
 void CreatureSounds_shell::ClearSoundList(CREATURE_SOUND_TYPE type)
@@ -165,7 +170,7 @@ void CreatureSounds_shell::ClearSoundList(CREATURE_SOUND_TYPE type)
     {
         SoundListEntry* item = list->GetItem();
         operator delete(item);
-        ((SoundListView_helper*)list)->_ref_0063f7b0();
+        ((SoundListView_helper*)list)->RemoveHead_0063f7b0();
     }
     delete ((BSSimpleList<const char*>**)this)[type];
     ((BSSimpleList<SoundListEntry*>**)this)[type] = 0;
@@ -197,7 +202,7 @@ void CopyPointerAndByte(void* apDest, void* apSource)
 
 void __cdecl CopyPointerAndByte(void*, void*);
 
-struct FUN_005f0640_shell : public CreatureSounds
+struct CreatureSounds_View : public CreatureSounds
 {
     void CreatureSounds_Copy(CreatureSounds* apCopy);
 };
@@ -207,7 +212,7 @@ struct FUN_005f0640_shell : public CreatureSounds
 // pdb: CreatureSounds::Copy | CreatureSounds.obj | debug, call graph, high
 // pdb params: apCopy
 // pdb locals: i, plist, pnewdata, pdata
-void FUN_005f0640_shell::CreatureSounds_Copy(CreatureSounds* apCopy)
+void CreatureSounds_View::CreatureSounds_Copy(CreatureSounds* apCopy)
 {
     FreeAllCreatureSoundLists();
     if (apCopy)
@@ -229,7 +234,7 @@ void FUN_005f0640_shell::CreatureSounds_Copy(CreatureSounds* apCopy)
 
 unsigned int __cdecl DialogueRandom(void);
 
-struct FUN_005f0a30_shell : CreatureSounds
+struct PickCreatureSound_Class : CreatureSounds
 {
     unsigned int CreatureSounds_PickCreatureSound(CREATURE_SOUND_TYPE aeType);
 };
@@ -240,7 +245,7 @@ struct FUN_005f0a30_shell : CreatureSounds
 // pdb: CreatureSounds::PickCreatureSound | CreatureSounds.obj | debug, call graph, high
 // pdb params: aeType
 // pdb locals: plist, presult, pdata
-unsigned int FUN_005f0a30_shell::CreatureSounds_PickCreatureSound(CREATURE_SOUND_TYPE aeType)
+unsigned int PickCreatureSound_Class::CreatureSounds_PickCreatureSound(CREATURE_SOUND_TYPE aeType)
 {
     unsigned int result2 = 0;
     BSSimpleList<SoundListEntry*>* pSoundList = GetSoundListForType(aeType);
@@ -255,20 +260,20 @@ unsigned int FUN_005f0a30_shell::CreatureSounds_PickCreatureSound(CREATURE_SOUND
 }
 
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
-void __cdecl _FUN_00485910(unsigned int, unsigned int);
+void __cdecl AddChunk(unsigned int, unsigned int);
 
-struct FUN_005f03a0_shell : public CreatureSounds
+struct SaveCreatureSounds_Class : public CreatureSounds
 {
-    void ProcessEntries_005f03a0();
+    void SaveCreatureSounds();
 };
 
 // @fnv 0x005f03a0
-// src: GUESS 0x005f03a0 (confidence: low)
+// src: GUESS 0x005f03a0 (confidence: high)
 // pdb: CreatureSounds::AddCreatureSound | CreatureSounds.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CreatureSounds::Save
 // pdb params: apSound, aeType
 // pdb locals: plist, plastlist
-void FUN_005f03a0_shell::ProcessEntries_005f03a0()
+void SaveCreatureSounds_Class::SaveCreatureSounds()
 {
     for (int i = 0; i < 22; ++i)
     {
@@ -276,7 +281,7 @@ void FUN_005f03a0_shell::ProcessEntries_005f03a0()
 
         if (pSoundList && !pSoundList->IsEmpty())
         {
-            _FUN_00485910(0x54445343, i);
+            AddChunk(0x54445343, i);
 
             while (pSoundList && !pSoundList->IsEmpty())
             {
@@ -286,7 +291,7 @@ void FUN_005f03a0_shell::ProcessEntries_005f03a0()
                 if (SoundAssetTmp->SoundAssetTmp)
                     formID = SoundAssetTmp->SoundAssetTmp->GetFormID();
 
-                _FUN_00485910(0x49445343, formID);
+                AddChunk(0x49445343, formID);
                 TESForm_AddChunk_3(0x43445343, SoundAssetTmp->m_ucSortOrder);
 
                 pSoundList = pSoundList->GetNext();
@@ -295,7 +300,7 @@ void FUN_005f03a0_shell::ProcessEntries_005f03a0()
     }
 }
 
-struct FUN_005f06f0_shell : CreatureSounds
+struct Compare_Class : CreatureSounds
 {
     bool CreatureSounds_Compare(CreatureSounds* apCompare);
 };
@@ -306,7 +311,7 @@ struct FUN_005f06f0_shell : CreatureSounds
 // pdb: CreatureSounds::Compare | CreatureSounds.obj | debug, call graph, high
 // pdb params: apCompare
 // pdb locals: i, plist, pcomplist, pdata, pcompdata
-bool FUN_005f06f0_shell::CreatureSounds_Compare(CreatureSounds* apCompare)
+bool Compare_Class::CreatureSounds_Compare(CreatureSounds* apCompare)
 {
     char i;
 

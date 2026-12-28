@@ -2,4 +2,4 @@
 
 #include "NiSkinPartition.h"
 
-extern const void* g_011f5b1c;
+extern const void* g_kSkinPartitionRTTI_011f5b1c;

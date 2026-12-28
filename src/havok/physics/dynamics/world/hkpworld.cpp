@@ -1,4 +1,4 @@
-extern "C" void* const DAT_010c5ce4[];
+extern "C" void* const bhkLimitedHingeConstraint_vtable[];
 
 #include "../../../../../include/BSThreadCriticalSectionPC.h"
 #include "../../../../../include/hkArray.h"
@@ -27,7 +27,7 @@ public:
 };
 #include "../../../../../include/hkBool.h"
 #define _INCLUDED_MM2
-// Exe 0x00c96a20 FUN_00c96a20: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00c96a20 shiftBroadPhase: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; } __m128, LocalM128;
 extern "C" LocalM128 __cdecl _mm_load_ss(const float*);
@@ -177,22 +177,22 @@ inline unsigned int NiBinaryStream::BinaryWrite(const void* buffer, unsigned int
 }
 
 
-struct FUN_00cf7c10 {
+struct PerformThisObjectOperation_Class {
     void __thiscall PerformThisObjectOperation();
 };
 
-struct FUN_00c91120 {
+struct ExecutePendingOperations_Class {
     void __thiscall ExecutePendingOperations();
 };
 
 // @fnv 0x00c91120
-void __thiscall FUN_00c91120::ExecutePendingOperations()
+void __thiscall ExecutePendingOperations_Class::ExecutePendingOperations()
 {
     *(int*)((char*)this + 0x8c) = 0;
-    ((FUN_00cf7c10*)*(void**)((char*)this + 0x88))->PerformThisObjectOperation();
+    ((PerformThisObjectOperation_Class*)*(void**)((char*)this + 0x88))->PerformThisObjectOperation();
 }
 
-struct FUN_00c91180_Class {
+struct IncrementCounter_Class {
     void hkReferencedObject_lockAll();
     void IncrementCounter();
 };
@@ -200,47 +200,47 @@ struct FUN_00c91180_Class {
 // @fnv 0x00c91180
 // pdb: hkpWorld::lock | hkpWorld.obj | retail, call graph, low
 // pdb note: debug build links it to IOTask::IncrementCounter
-void FUN_00c91180_Class::IncrementCounter()
+void IncrementCounter_Class::IncrementCounter()
 {
     hkReferencedObject_lockAll();
     ++(*(int*)((char*)this + 0xbc));
 }
 
-struct FUN_00c91250_Class {
+struct hkpWorld_markTreeDirty_Class {
     void* m_p;
     void hkpWorld_markTreeDirty();
 };
 
 // @fnv 0x00c91250
 // src: HAVOK_LIB 0x00c91250
-void FUN_00c91250_Class::hkpWorld_markTreeDirty()
+void hkpWorld_markTreeDirty_Class::hkpWorld_markTreeDirty()
 {
     if (*(void**)((char*)this + 0x5c))
         ((void (__thiscall*)(void*, int))(*(void***)*(void**)((char*)this + 0x5c))[5])(*(void**)((char*)this + 0x5c), 0);
 }
 
-struct FUN_00cf6d20_Class {
+struct hkMultiThreadCheck_disableChecks_Class {
     void __thiscall hkMultiThreadCheck_disableChecks();
 };
-struct FUN_00cf6d30_Class {
+struct ResetThreadCheck_Class {
     void __thiscall ResetThreadCheck();
 };
-struct FUN_00c91280_Class {
+struct setMultithreadedAccessChecking_Class {
     void __thiscall hkpWorld_setMultithreadedAccessChecking(int);
 };
-// Calls ResetThreadCheck on this+0xa8 and on the object at this+0x58+8 when a is zero, otherwise calls FUN_00cf6d20 on both.
+// Calls ResetThreadCheck on this+0xa8 and on the object at this+0x58+8 when a is zero, otherwise calls hkMultiThreadCheck_disableChecks on both.
 // @fnv 0x00c91280
-// src: HAVOK_LIB 0x00c91280
+// src: XBOX_RETAIL_PDB 0x00c91280
 // pdb: hkpWorld::setMultithreadedAccessChecking | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: accessCheckState
-void __thiscall FUN_00c91280_Class::hkpWorld_setMultithreadedAccessChecking(int accessCheckState)
+void __thiscall setMultithreadedAccessChecking_Class::hkpWorld_setMultithreadedAccessChecking(int accessCheckState)
 {
     if (!accessCheckState) {
-        ((FUN_00cf6d30_Class*)((char*)this + 0xa8))->ResetThreadCheck();
-        ((FUN_00cf6d30_Class*)(*(char**)((char*)this + 0x58) + 8))->ResetThreadCheck();
+        ((ResetThreadCheck_Class*)((char*)this + 0xa8))->ResetThreadCheck();
+        ((ResetThreadCheck_Class*)(*(char**)((char*)this + 0x58) + 8))->ResetThreadCheck();
     } else {
-        ((FUN_00cf6d20_Class*)((char*)this + 0xa8))->hkMultiThreadCheck_disableChecks();
-        ((FUN_00cf6d20_Class*)(*(char**)((char*)this + 0x58) + 8))->hkMultiThreadCheck_disableChecks();
+        ((hkMultiThreadCheck_disableChecks_Class*)((char*)this + 0xa8))->hkMultiThreadCheck_disableChecks();
+        ((hkMultiThreadCheck_disableChecks_Class*)(*(char**)((char*)this + 0x58) + 8))->hkMultiThreadCheck_disableChecks();
     }
 }
 
@@ -283,7 +283,7 @@ struct ConstraintStreamStorage {
     int m_c8;
 };
 
-struct FUN_00caa840_shell {
+struct hkConstraintCinfo {
     void* m_iWordAt00;
     ConstraintStreamStorage* m_data;
     void hkConstraintCinfo_SaveBinary(NiStream* arStream);
@@ -292,7 +292,7 @@ struct FUN_00caa840_shell {
 };
 
 // @fnv 0x00caa840
-void FUN_00caa840_shell::WriteToStream(void* streamContext)
+void hkConstraintCinfo::WriteToStream(void* streamContext)
 {
     NiStream* ctx = (NiStream*)streamContext;
     hkConstraintCinfo_SaveBinary(ctx);
@@ -309,7 +309,7 @@ void FUN_00caa840_shell::WriteToStream(void* streamContext)
 
 // Calls the virtual at offset 0x18 with "hkpContactMgrFactory", then the virtual at offset 0x1c on self.
 // @fnv 0x00c90e40
-// src: XBOX_PDB 0x00c90e40
+// src: XBOX_RETAIL_PDB 0x00c90e40
 // pdb: hkpContactMgrFactory::calcContentStatistics | hkpWorld.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void __stdcall hkpContactMgrFactory_calcContentStatistics(void* collector, int cls)
@@ -318,19 +318,19 @@ void __stdcall hkpContactMgrFactory_calcContentStatistics(void* collector, int c
     (*(void (__thiscall**)(void*))(*(unsigned int*)collector + 0x1c))(collector);
 }
 
-struct FUN_00cf86e0_class {
+struct hkpSimulation_setFrameTimeMarker_Class {
     void hkpSimulation_setFrameTimeMarker(float);
 };
 // @fnv 0x00c91040
 // src: HAVOK_LIB 0x00c91040
 void __fastcall hkpWorld_setFrameTimeMarker(void* p, int edx, float afValue)
 {
-    ((FUN_00cf86e0_class*)*((char**)p + 2))->hkpSimulation_setFrameTimeMarker(afValue);
+    ((hkpSimulation_setFrameTimeMarker_Class*)*((char**)p + 2))->hkpSimulation_setFrameTimeMarker(afValue);
 }
 
-struct RefObj { void FUN_00c90510(); };
+struct RefObj { void hkReferencedObject_addReference(); };
 struct DDCC60World { void removeReference(); };
-struct FUN_00c910d0_Class {
+struct SetRefObject_Class {
     void* m_iWordAt00; void* m_iWordAt04; void* m_8; void* m_iThirdValue; void* m_10; void* m_14; void* m_18;
     void* m_1c; void* m_20; void* m_24; void* m_28; void* m_2c; void* m_30; void* m_34;
     void* m_38; void* m_3c; void* m_40; void* m_44; void* m_48; void* m_4c; void* m_50;
@@ -351,7 +351,7 @@ struct FUN_00c910d0_Class {
     void SetRefObject(void*);
 };
 // @fnv 0x00c910d0
-void FUN_00c910d0_Class::SetRefObject(void* p)
+void SetRefObject_Class::SetRefObject(void* p)
 {
     void* old = m_1bc;
     if (old) {
@@ -359,13 +359,13 @@ void FUN_00c910d0_Class::SetRefObject(void* p)
         ((DDCC60World*)m_1bc)->removeReference();
     }
     m_1bc = p;
-    if (p) ((RefObj*)p)->FUN_00c90510();
+    if (p) ((RefObj*)p)->hkReferencedObject_addReference();
 }
 
-struct FUN_00cf7ae0_Class {
+struct hkpWorldOperationQueue {
     void hkpWorldOperationQueue_executeAllPendingBodyOperations();
 };
-struct FUN_00c91140_Class {
+struct ExecutePendingOperationQueues_Class {
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
@@ -403,39 +403,39 @@ struct FUN_00c91140_Class {
     unsigned int m_88;
     unsigned int m_8C;
     int m_90;
-    void UpdateFields_00c91140();
+    void ExecutePendingOperationQueues_00c91140();
 };
 // @fnv 0x00c91140
 // src: GUESS 0x00c91140 (confidence: low)
-void FUN_00c91140_Class::UpdateFields_00c91140()
+void ExecutePendingOperationQueues_Class::ExecutePendingOperationQueues_00c91140()
 {
     m_90 = 0;
-    ((FUN_00cf7ae0_Class*)m_88)->hkpWorldOperationQueue_executeAllPendingBodyOperations();
+    ((hkpWorldOperationQueue*)m_88)->hkpWorldOperationQueue_executeAllPendingBodyOperations();
 }
 
-struct S_00cf7540_Ref {
+struct hkReferencedObject_Ref {
     void* m_p;
 };
-struct S_00cf7540 {
-    void __thiscall AddEntry(S_00cf7540_Ref*, S_00cf7540_Ref*, int, int);
+struct AddEntry_Class {
+    void __thiscall AddEntry(hkReferencedObject_Ref*, hkReferencedObject_Ref*, int, int);
 };
-struct FUN_00c91170_Class {
-    void hkpWorld_addBodyOperation(S_00cf7540_Ref*, S_00cf7540_Ref*, int, int);
+struct hkpWorld_addBodyOperation_Class {
+    void hkpWorld_addBodyOperation(hkReferencedObject_Ref*, hkReferencedObject_Ref*, int, int);
 };
 // @fnv 0x00c91170
 // src: COMMUNITY 0x00c91170
-void FUN_00c91170_Class::hkpWorld_addBodyOperation(S_00cf7540_Ref* a, S_00cf7540_Ref* b, int c, int d)
+void hkpWorld_addBodyOperation_Class::hkpWorld_addBodyOperation(hkReferencedObject_Ref* a, hkReferencedObject_Ref* b, int c, int d)
 {
-    (*(S_00cf7540**)((char*)this + 0x88))->AddEntry(a, b, c, d);
+    (*(AddEntry_Class**)((char*)this + 0x88))->AddEntry(a, b, c, d);
 }
 
 void __cdecl hkReferencedObject_unlockAll();
-struct FUN_00c91190_Class {
+struct hkpWorld_unlock_Class {
     void __thiscall hkpWorld_unlock();
 };
 // @fnv 0x00c91190
 // src: XBOX_PDB 0x00c91190
-void __thiscall FUN_00c91190_Class::hkpWorld_unlock()
+void __thiscall hkpWorld_unlock_Class::hkpWorld_unlock()
 {
     --*(int*)((char*)this + 0xbc);
     hkReferencedObject_unlockAll();
@@ -443,12 +443,12 @@ void __thiscall FUN_00c91190_Class::hkpWorld_unlock()
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 
-struct FUN_00c911d0_Class {
+struct EnterLock_Class {
     void __thiscall EnterLock(void*);
 };
 
 // @fnv 0x00c911d0
-void __thiscall FUN_00c911d0_Class::EnterLock(void* unused)
+void __thiscall EnterLock_Class::EnterLock(void* unused)
 {
     void* cs = *(void**)(this + 0xb8);
     if (cs)
@@ -458,77 +458,77 @@ void __thiscall FUN_00c911d0_Class::EnterLock(void* unused)
     }
 }
 
-extern void (__stdcall *DAT_00fdf05c)(void*);
+extern void (__stdcall *g_pEnterCriticalSection)(void*);
 
-struct FUN_00c911f0_Class {
-    void UpdateState_00c911f0(void*);
+struct LockIslandCriticalSection_Class {
+    void LockIslandCriticalSection(void*);
 };
 
 // @fnv 0x00c911f0
-// src: GUESS 0x00c911f0 (confidence: low)
-void FUN_00c911f0_Class::UpdateState_00c911f0(void* p)
+// src: GUESS 0x00c911f0 (confidence: medium)
+void LockIslandCriticalSection_Class::LockIslandCriticalSection(void* p)
 {
     void* pStoredKey = *(void**)((char*)this + 0xb8);
     if (pStoredKey)
-        DAT_00fdf05c(pStoredKey);
+        g_pEnterCriticalSection(pStoredKey);
 }
 
-namespace fnv_00c91f40 {
+namespace fnv_setMemoryWatchDog {
 struct RefObj { void RetainReference(); void removeReference(); };
-struct FUN_00c91f40_Class {
+struct setMemoryWatchDog_Class {
     void hkpWorld_setMemoryWatchDog(RefObj* watchDog);
 };
 // @fnv 0x00c91f40
 // src: XBOX_RETAIL_PDB 0x00c91f40
 // pdb: hkpWorld::setMemoryWatchDog | hkpWorld.obj | retail, object-file gap fill, high
 // pdb params: watchDog
-void FUN_00c91f40_Class::hkpWorld_setMemoryWatchDog(RefObj* watchDog)
+void setMemoryWatchDog_Class::hkpWorld_setMemoryWatchDog(RefObj* watchDog)
 {
     if (watchDog) watchDog->RetainReference();
     RefObj* old = *(RefObj**)((char*)this + 0x50);
     if (old) old->removeReference();
     *(RefObj**)((char*)this + 0x50) = watchDog;
 }
-}  // namespace fnv_00c91f40
+}  // namespace fnv_setMemoryWatchDog
 
 
-struct FUN_00c928c0_ActionList
+struct enumerateAllActionsInWorld_ActionList
 {
     hkpAction** m_ppActions;
     int m_uiItemCount;
 };
 
-struct FUN_00c928c0_ActionOwner
+struct enumerateAllActionsInWorld_ActionOwner
 {
     unsigned char m_auiShapeKeys[0x38];
-    FUN_00c928c0_ActionList m_actionList;
+    enumerateAllActionsInWorld_ActionList m_actionList;
 };
 
-struct FUN_00c928c0_Context
+struct enumerateAllActionsInWorld_Context
 {
     unsigned char m_pad00[0x28];
-    FUN_00c928c0_ActionOwner** m_owners1;
+    enumerateAllActionsInWorld_ActionOwner** m_owners1;
     unsigned int m_ownerCount1;
     unsigned char m_pad30[0x04];
-    FUN_00c928c0_ActionOwner** m_owners2;
+    enumerateAllActionsInWorld_ActionOwner** m_owners2;
     unsigned int m_ownerCount2;
 };
 
-// Iterates both owner arrays in context and calls physicsSystem->FUN_00d06590 on every action in each owner's action list.
+// Iterates both owner arrays in context and calls physicsSystem->addAction on every action in each owner's action list.
 // @fnv 0x00c928c0
-// src: HAVOK_LIB 0x00c928c0
+// src: XBOX_RETAIL_PDB 0x00c928c0
 // pdb: enumerateAllActionsInWorld | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: world, sys
 void enumerateAllActionsInWorld(
-    FUN_00c928c0_Context* context,
+    enumerateAllActionsInWorld_Context* context,
     hkpPhysicsSystem* sys)
 {
-    FUN_00c928c0_ActionOwner** owner = context->m_owners1;
-    FUN_00c928c0_ActionOwner** end = owner + context->m_ownerCount1;
+    enumerateAllActionsInWorld_ActionOwner** owner = context->m_owners1;
+    enumerateAllActionsInWorld_ActionOwner** end = owner + context->m_ownerCount1;
 
     while (owner != end)
     {
-        FUN_00c928c0_ActionList* actions = &(*owner)->m_actionList;
+        enumerateAllActionsInWorld_ActionList* actions = &(*owner)->m_actionList;
         int action = 0;
 
         while (action < actions->m_uiItemCount)
@@ -546,7 +546,7 @@ void enumerateAllActionsInWorld(
 
     while (owner != end)
     {
-        FUN_00c928c0_ActionList* actions = &(*owner)->m_actionList;
+        enumerateAllActionsInWorld_ActionList* actions = &(*owner)->m_actionList;
         int action = 0;
 
         while (action < actions->m_uiItemCount)
@@ -561,7 +561,7 @@ void enumerateAllActionsInWorld(
 }
 
 
-struct FUN_00c92b50_Class {
+struct ComputeMemoryUsage_Class {
     char pad[0x28];
     void* m_data;   // +0x28
     int m_iElementCount;     // +0x2c
@@ -572,7 +572,7 @@ struct FUN_00c92b50_Class {
 // @fnv 0x00c92b50
 // pdb: hkpWorld::getMemUsageForIntegration | hkpWorld.obj | retail, object-file run extension, low
 // pdb params: infoOut
-void FUN_00c92b50_Class::ComputeMemoryUsage(hkpWorld_MemUsageOut_hkpworld* out)
+void ComputeMemoryUsage_Class::ComputeMemoryUsage(hkpWorld_MemUsageOut_hkpworld* out)
 {
     out->m_maxSize = 0;
     out->m_totalSize = 0;
@@ -602,10 +602,10 @@ struct CA8B80Command {
 struct CA8B80Queue {
     void __thiscall Push(CA8B80Command*);
 };
-struct FUN_00c97510 {
+struct removeActionImmediately_Class {
     void __thiscall ProcessPointer(void*);
 };
-struct FUN_00c97f50_Class {
+struct removeAction_Class {
     void hkpWorld_removeAction(void* action);
 };
 // @fnv 0x00c97f50
@@ -613,7 +613,7 @@ struct FUN_00c97f50_Class {
 // pdb: hkpWorld::removeAction | hkpWorld.obj | retail, call graph, high
 // pdb params: action
 // pdb locals: op, assertBuf, ostr
-void FUN_00c97f50_Class::hkpWorld_removeAction(void* action)
+void removeAction_Class::hkpWorld_removeAction(void* action)
 {
     if (*(unsigned int*)((char*)this + 0x94)) {
         CA8B80Command cmd;
@@ -621,12 +621,12 @@ void FUN_00c97f50_Class::hkpWorld_removeAction(void* action)
         cmd.m_p = action;
         ((CA8B80Queue*)this)->Push(&cmd);
     } else {
-        ((FUN_00c97510*)this)->ProcessPointer(action);
+        ((removeActionImmediately_Class*)this)->ProcessPointer(action);
     }
 }
 
-extern int DAT_010c3bb8;
-struct FUN_00c98350_Class {
+extern int hkpBroadPhaseCastCollector_vtable;
+struct InitAndMaybeFree_Class {
     void* m_p;
     void* __thiscall InitAndMaybeFree(int);
 };
@@ -634,9 +634,9 @@ void __cdecl _Deallocate(void*);
 // @fnv 0x00c98350
 // pdb: hkpSimpleWorldRayCaster::`scalar deleting destructor' | hkpWorld.obj | retail, vtable slot, high
 // pdb params: this
-void* __thiscall FUN_00c98350_Class::InitAndMaybeFree(int flags)
+void* __thiscall InitAndMaybeFree_Class::InitAndMaybeFree(int flags)
 {
-    m_p = &DAT_010c3bb8;
+    m_p = &hkpBroadPhaseCastCollector_vtable;
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -645,7 +645,7 @@ void* __thiscall FUN_00c98350_Class::InitAndMaybeFree(int flags)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
-struct FUN_00c983e0_Class {
+struct ForEachCall_Class {
     void ForEachCall(int a, int b, int c, int d, int e);
 };
 
@@ -653,7 +653,7 @@ struct FUN_00c983e0_Class {
 // @fnv 0x00c983e0
 // pdb: hkDebugDisplay::addGeometry | hkDebugDisplay.obj | retail, object-file run extension, low
 // pdb params: geometries, transform, id, tag, shapeIdHint
-void FUN_00c983e0_Class::ForEachCall(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
+void ForEachCall_Class::ForEachCall(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
 {
     EnterCriticalSection(*(void**)((char*)this + 0x14));
     for (int i = 0; i < *(int*)((char*)this + 0xc); ++i) {
@@ -668,7 +668,7 @@ void FUN_00c983e0_Class::ForEachCall(int aiArg1, int aiArg2, int aiArg3, int aiA
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
-struct FUN_00c984a0_Class {
+struct setGeometryColor_Class {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -680,10 +680,10 @@ struct FUN_00c984a0_Class {
 
 // Locks the critical section, calls virtual method slot 3 on each of unk0C objects in the unk08 array with a1, a2, a3, then unlocks.
 // @fnv 0x00c984a0
-// src: HAVOK_LIB 0x00c984a0
+// src: XBOX_RETAIL_PDB 0x00c984a0
 // pdb: hkDebugDisplay::setGeometryColor | hkDebugDisplay.obj | retail, upstream name already matches, high
 // pdb params: color, id, tag
-void FUN_00c984a0_Class::hkDebugDisplay_setGeometryColor(int color, int id, int tag)
+void setGeometryColor_Class::hkDebugDisplay_setGeometryColor(int color, int id, int tag)
 {
     EnterCriticalSection((void*)unk14);
     for (int i = 0; i < unk0C; ++i) {
@@ -694,7 +694,7 @@ void FUN_00c984a0_Class::hkDebugDisplay_setGeometryColor(int color, int id, int 
     LeaveCriticalSection((void*)unk14);
 }
 
-struct FUN_00c98540_Class {
+struct removeGeometry_Class {
     void hkDebugDisplay_removeGeometry(int id, int tag, int shapeIdHint);
 };
 
@@ -705,7 +705,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 // src: XBOX_RETAIL_PDB 0x00c98540
 // pdb: hkDebugDisplay::removeGeometry | hkDebugDisplay.obj | retail, object-file gap fill, high
 // pdb params: id, tag, shapeIdHint
-void FUN_00c98540_Class::hkDebugDisplay_removeGeometry(int id, int tag, int shapeIdHint)
+void removeGeometry_Class::hkDebugDisplay_removeGeometry(int id, int tag, int shapeIdHint)
 {
     void* pLock = *(void**)((char*)this + 0x14);
     EnterCriticalSection(pLock);
@@ -726,7 +726,7 @@ void FUN_00c98540_Class::hkDebugDisplay_removeGeometry(int id, int tag, int shap
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
-struct FUN_00c98600_Class {
+struct updateBehavior_Class {
     unsigned int unk00;
     unsigned int unk04;
     void* m_ppData;      // +0x08
@@ -740,7 +740,7 @@ struct FUN_00c98600_Class {
 // src: XBOX_RETAIL_PDB 0x00c98600
 // pdb: hkDebugDisplay::updateBehavior | hkDebugDisplay.obj | retail, object-file gap fill, high
 // pdb params: wordVarIdx, wordStack, quadVarIdx, quadStack, activeNodes, activeStateIds, activeTransitions, transforms
-void FUN_00c98600_Class::hkDebugDisplay_updateBehavior(int wordVarIdx, int wordStack, int quadVarIdx, int quadStack, int activeNodes, int activeStateIds, int activeTransitions, int transforms)
+void updateBehavior_Class::hkDebugDisplay_updateBehavior(int wordVarIdx, int wordStack, int quadVarIdx, int quadStack, int activeNodes, int activeStateIds, int activeTransitions, int transforms)
 {
     EnterCriticalSection(m_cs);
     for (int i = 0; i < m_uiItemCount; ++i) {
@@ -754,7 +754,7 @@ void FUN_00c98600_Class::hkDebugDisplay_updateBehavior(int wordVarIdx, int wordS
     LeaveCriticalSection(m_cs);
 }
 
-struct FUN_00c990b0_Class {
+struct displayText_Class {
     void hkDebugDisplay_displayText(int text, int color, int id, int tag);
 };
 
@@ -763,10 +763,10 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
 // Locks the critical section, calls virtual method at vtable offset 0x2c on each element of the array, then unlocks.
 // @fnv 0x00c990b0
-// src: HAVOK_LIB 0x00c990b0
+// src: XBOX_RETAIL_PDB 0x00c990b0
 // pdb: hkDebugDisplay::displayText | hkDebugDisplay.obj | retail, upstream name already matches, high
 // pdb params: text, color, id, tag
-void FUN_00c990b0_Class::hkDebugDisplay_displayText(int text, int color, int id, int tag)
+void displayText_Class::hkDebugDisplay_displayText(int text, int color, int id, int tag)
 {
     EnterCriticalSection(*(void**)((char*)this + 0x14));
     int i = 0;
@@ -782,33 +782,33 @@ void FUN_00c990b0_Class::hkDebugDisplay_displayText(int text, int color, int id,
     LeaveCriticalSection(*(void**)((char*)this + 0x14));
 }
 
-extern "C" __declspec(dllimport) void __stdcall FUN_00fdf05c(void*);
-extern "C" __declspec(dllimport) void __stdcall FUN_00fdf100(void*);
+extern "C" __declspec(dllimport) void __stdcall g_pEnterCriticalSection_00fdf05c(void*);
+extern "C" __declspec(dllimport) void __stdcall __imp__LeaveCriticalSection(void*);
 
-struct FUN_00c995f0_Class {
+struct clear_Class {
     void hkDebugDisplay_clear();
 };
 
-// Calls FUN_00fdf05c and FUN_00fdf100 on the pointer at offset 0x14 and clears the int at offset 0xc.
+// Calls g_pEnterCriticalSection_00fdf05c and __imp__LeaveCriticalSection on the pointer at offset 0x14 and clears the int at offset 0xc.
 // @fnv 0x00c995f0
-// src: HAVOK_LIB 0x00c995f0
+// src: XBOX_RETAIL_PDB 0x00c995f0
 // pdb: hkDebugDisplay::clear | hkDebugDisplay.obj | retail, upstream name already matches, high
-void FUN_00c995f0_Class::hkDebugDisplay_clear()
+void clear_Class::hkDebugDisplay_clear()
 {
     void* p = *(void**)((char*)this + 0x14);
-    FUN_00fdf05c(p);
+    g_pEnterCriticalSection_00fdf05c(p);
     p = *(void**)((char*)this + 0x14);
     *(int*)((char*)this + 0xc) = 0;
-    FUN_00fdf100(p);
+    __imp__LeaveCriticalSection(p);
 }
 
-struct FUN_00c90f30_Class {
+struct SetUnk00_Class {
     int unk00;
     void* __thiscall SetUnk00();
 };
 // @fnv 0x00c90f30
 // src: GUESS 0x00c90f30 (confidence: low)
-void* FUN_00c90f30_Class::SetUnk00() { unk00 = 70; return this; }
+void* SetUnk00_Class::SetUnk00() { unk00 = 70; return this; }
 
 struct CpuScalar {
     unsigned int unk00;
@@ -831,7 +831,7 @@ float CpuObject::hkpWorld_getCurrentTime()
     return value->value;
 }
 
-namespace fnv_00c91030 {
+namespace fnv_hkpWorld_getCurrentPsiTime {
 struct CpuScalar {
     unsigned int unk00;
     unsigned int unk04;
@@ -853,22 +853,22 @@ float CpuObject::hkpWorld_getCurrentPsiTime()
 {
     return value->value;
 }
-}  // namespace fnv_00c91030
+}  // namespace fnv_hkpWorld_getCurrentPsiTime
 
-struct FUN_00cf86f0_Class {
+struct IsFieldEqual_Class {
     void __thiscall IsFieldEqual();
 };
 
-struct FUN_00c91060_Class {
+struct hkpWorld_isSimulationAtMarker_Class {
     void* m_iWordAt00;
     void* m_iWordAt04;
-    FUN_00cf86f0_Class* m_8;
+    IsFieldEqual_Class* m_8;
     void __thiscall hkpWorld_isSimulationAtMarker();
 };
 
 // @fnv 0x00c91060
 // src: COMMUNITY 0x00c91060
-void __thiscall FUN_00c91060_Class::hkpWorld_isSimulationAtMarker()
+void __thiscall hkpWorld_isSimulationAtMarker_Class::hkpWorld_isSimulationAtMarker()
 {
     m_8->IsFieldEqual();
 }
@@ -878,22 +878,22 @@ struct Inner
     void Tail();
 };
 
-struct FUN_00c91070_cls
+struct ForwardTailCallToMember_Class
 {
     int unk00;
     int unk04;
     Inner* m_08;
-    void ForwardCall_00c91070();
+    void ForwardTailCallToMember();
 };
 
 // @fnv 0x00c91070
 // src: GUESS 0x00c91070 (confidence: low)
-void FUN_00c91070_cls::ForwardCall_00c91070()
+void ForwardTailCallToMember_Class::ForwardTailCallToMember()
 {
     m_08->Tail();
 }
 
-namespace fnv_00c91080 {
+namespace fnv_ForwardArgumentToMember {
 struct Inner
 {
     virtual void v00();
@@ -918,23 +918,23 @@ struct Inner
     virtual int Tail(int a);
 };
 
-struct FUN_00c91080_cls
+struct ForwardArgumentToMember_Class
 {
     int unk00;
     int unk04;
     Inner* m_08;
-    int InvokeVirtualMethod_00c91080(int a);
+    int ForwardArgumentToMember(int a);
 };
 
 // @fnv 0x00c91080
 // src: GUESS 0x00c91080 (confidence: low)
-int FUN_00c91080_cls::InvokeVirtualMethod_00c91080(int a)
+int ForwardArgumentToMember_Class::ForwardArgumentToMember(int a)
 {
     return m_08->Tail(a);
 }
-}  // namespace fnv_00c91080
+}  // namespace fnv_ForwardArgumentToMember
 
-struct FnvCpu_FUN_00c91090_CpuInterface {
+struct InvokeTargetWithArgument_FnvCpu_FUN_CpuInterface {
     virtual void slot00();
     virtual void slot04();
     virtual void slot08();
@@ -957,20 +957,20 @@ struct FnvCpu_FUN_00c91090_CpuInterface {
     virtual void slot4c();
     virtual void Invoke(int arg0);
 };
-struct FnvCpu_FUN_00c91090_CpuOwner {
+struct InvokeTargetWithArgument_FnvCpu_FUN_CpuOwner {
     unsigned int unk00;
     unsigned int unk04;
-    FnvCpu_FUN_00c91090_CpuInterface* target;
-    void ForwardCall_00c91090(int arg0);
+    InvokeTargetWithArgument_FnvCpu_FUN_CpuInterface* target;
+    void InvokeTargetWithArgument(int arg0);
 };
 // @fnv 0x00c91090
 // src: GUESS 0x00c91090 (confidence: low)
-void FnvCpu_FUN_00c91090_CpuOwner::ForwardCall_00c91090(int arg0)
+void InvokeTargetWithArgument_FnvCpu_FUN_CpuOwner::InvokeTargetWithArgument(int arg0)
 {
     target->Invoke(arg0);
 }
 
-namespace fnv_00c91110 {
+namespace fnv_GetValue {
 struct CpuObject {
     unsigned int unk00;
     unsigned int unk04;
@@ -1092,10 +1092,10 @@ int CpuObject::GetValue()
 {
     return value;
 }
-}  // namespace fnv_00c91110
+}  // namespace fnv_GetValue
 
 struct PendingOperations {
-    void __thiscall FUN_00cf7690();
+    void __thiscall queueOperation();
 };
 
 struct WorldWithPending : hkpWorld {
@@ -1106,7 +1106,7 @@ struct WorldWithPending : hkpWorld {
 // src: XBOX_PDB 0x00c91160
 void __thiscall WorldWithPending::hkpWorld_queueOperation()
 {
-    ((PendingOperations*)m_pendingOperations)->FUN_00cf7690();
+    ((PendingOperations*)m_pendingOperations)->queueOperation();
 }
 
 struct Target
@@ -1117,7 +1117,7 @@ struct Target
     virtual void Forward(int a);
 };
 
-struct FUN_00c91270_cls
+struct ahkpWorld_updateKdTree_Class
 {
     int unk00;
     int unk04;
@@ -1148,12 +1148,12 @@ struct FUN_00c91270_cls
 
 // @fnv 0x00c91270
 // src: COMMUNITY 0x00c91270
-void FUN_00c91270_cls::ahkpWorld_updateKdTree(int a)
+void ahkpWorld_updateKdTree_Class::ahkpWorld_updateKdTree(int a)
 {
     m_5C->Forward(a);
 }
 
-struct FUN_00c98250_Class {
+struct hkpNullContactMgrFactory_createContactMgr_Class {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
@@ -1162,19 +1162,19 @@ struct FUN_00c98250_Class {
 
 // @fnv 0x00c98250
 // src: XBOX_PDB 0x00c98250
-void* __thiscall FUN_00c98250_Class::hkpNullContactMgrFactory_createContactMgr(int, int, int)
+void* __thiscall hkpNullContactMgrFactory_createContactMgr_Class::hkpNullContactMgrFactory_createContactMgr(int, int, int)
 {
     return (void*)((char*)this + 8);
 }
 
 // @fnv 0x00c982a0
-// src: GUESS 0x00c982a0 (confidence: low)
-void __stdcall Object_UpdateFields_00c982a0(char* pFlag, int a2, int a3, int a4, int a5, int a6)
+// src: EXE 0x00c982a0
+void __stdcall hkpShapeCollectionFilter_ScalarDeletingDestructor(char* pFlag, int a2, int a3, int a4, int a5, int a6)
 {
     *pFlag = 1;
 }
 
-// FUN_00c982b0: stdcall with 8 stack parameters; writes 1 through the first parameter pointer.
+// hkpWorld_SetOutputFlag: stdcall with 8 stack parameters; writes 1 through the first parameter pointer.
 // @fnv 0x00c982b0
 // src: GUESS 0x00c982b0 (confidence: high)
 void __stdcall hkpWorld_SetOutputFlag(unsigned char* flag, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
@@ -1183,7 +1183,7 @@ void __stdcall hkpWorld_SetOutputFlag(unsigned char* flag, int a2, int a3, int a
 }
 
 extern __declspec(thread) int g_tlsMemContext;
-extern unsigned int DAT_011afe7c;
+extern unsigned int g_uiEntityBatchRemoveRate;
 
 struct ScopedMemContext {
     int m_saved;
@@ -1240,7 +1240,7 @@ struct C67Sink {
     void hkpWorld_removeEntityBatch(C67Entry** entries, unsigned int count);
 };
 
-class FUN_00c67aa0_Class {
+class bhkWorld_View {
 public:
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
     virtual void vf04(); virtual void vf05(); virtual void vf06(); virtual void vf07();
@@ -1262,16 +1262,17 @@ public:
 };
 
 // @fnv 0x00c67aa0
+// src: XBOX_RETAIL_PDB 0x00c67aa0
 // pdb: bhkWorld::RemoveBatchedEntitiesPartial | bhkWorld.obj | retail, call graph, high
 // pdb locals: tempMemContext, pw, inum, istart, i, pbody, pcol
-void FUN_00c67aa0_Class::FlushEntries()
+void bhkWorld_View::FlushEntries()
 {
     ScopedMemContext ctx(0x10);
     if (m_iNumberOfEntries > 0) {
         if (m_iNumberOfEntries >= 3000)
             m_iNumberOfEntries = 3000;
         unsigned int count = m_iNumberOfEntries;
-        unsigned int num = DAT_011afe7c;
+        unsigned int num = g_uiEntityBatchRemoveRate;
         if (count < num)
             num = count;
         unsigned int start = count - num;
@@ -1301,11 +1302,11 @@ struct WorldExt : public hkpWorld {
     float hkpWorld_getCurrentPsiTime() throw();
     void hkpWorld_stepDeltaTime(float physicsDeltaTime) throw();
     void hkpWorld_stepMultithreaded(int jobQueue, int threadPool, float physicsDeltaTime) throw();
-    void FUN_00c91120() throw();
-    void UpdateFields_00c91140() throw();
+    void ExecutePendingOperations_Class() throw();
+    void ExecutePendingOperationQueues_00c91140() throw();
 };
 
-struct Class_012677d0 {
+struct g_pkSingletonC68_Class {
     int unk00;
     int unk04;
     int unk08;
@@ -1316,19 +1317,19 @@ struct Class_012677d0 {
     void EnsureObjectsCreated(unsigned char val) throw();
 };
 
-extern float DAT_012677c4;
-extern char DAT_012677a0;
-extern int DAT_012677c8;
-extern unsigned char DAT_012677a2;
-extern unsigned int DAT_011afe80;
-extern float DAT_011afe68;
-extern unsigned char DAT_01267b2c;
-extern Class_012677d0* DAT_012677d0;
-extern float DAT_01267b38;
-extern float DAT_011ac3a0;
-extern float DAT_012677ac;
-extern float DAT_011afe64;
-extern char DAT_012677cd;
+extern float g_fAccumulatedPickTime;
+extern char g_bWorldSteppingSimulation;
+extern int g_iPickCount;
+extern unsigned char g_bC6B540Processing;
+extern unsigned int g_uiC6B540MaxPerFrame;
+extern float g_fRawDeltaTime;
+extern unsigned char g_bEnsureWorldObjectsFlag;
+extern g_pkSingletonC68_Class* g_pkSingletonC68;
+extern float g_fTargetStepTime;
+extern float g_fGlobalTimeMultiplier;
+extern float g_fPhysicsStepTime;
+extern float g_fAccumulatedDeltaTime;
+extern char g_bWorldStepRequestPending;
 
 // This world operation uses the existing slot-37 dispatch.
 inline WorldExt* bhkWorld::GetHkpWorld() throw()
@@ -1351,64 +1352,64 @@ struct BhkWorldOperations : bhkWorld {
 // pdb: bhkWorld::Update | bhkWorld.obj | retail, object-file run extension, low
 // pdb locals: bPartialAdding, bres, fprevTime, phkWorld, fnewTime, uinumPhysicsSteps, bmultithreadedSimC, fnextStepTime, ffraction
 bool bhkWorld::StepSimulation() {
-    DAT_012677c4 = 0.0f;
-    DAT_012677a0 = 1;
-    DAT_012677c8 = 0;
+    g_fAccumulatedPickTime = 0.0f;
+    g_bWorldSteppingSimulation = 1;
+    g_iPickCount = 0;
     bool result = false;
 
     if (this->iEntityBatchCount > 0) {
-        if (!DAT_012677a2) {
+        if (!g_bC6B540Processing) {
             if (this->iEntityBatchCount >= 0xbb8) {
                 this->iEntityBatchCount = 0xbb8;
             }
             unsigned int val = this->iEntityBatchCount;
-            unsigned int count = DAT_011afe80;
+            unsigned int count = g_uiC6B540MaxPerFrame;
             if (val < count) {
                 count = val;
             }
             unsigned int remaining = val - count;
             ((BhkWorldOperations*)this)->bhkWorld_AddEntities(&((void**)this->pEntityBatch)[remaining], count);
             this->iEntityBatchCount = remaining;
-            DAT_012677a2 = 1;
+            g_bC6B540Processing = 1;
         }
         this->AddBatchedConstraints();
         ((BhkWorldOperations*)this)->bhkWorld_AddBatchedActions();
     }
 
-    if (this->bEnabled != 0 && DAT_011afe68 > 0.0f) {
+    if (this->bEnabled != 0 && g_fRawDeltaTime > 0.0f) {
         WorldExt* world = this->GetHkpWorld();
         bool isMultithreaded = (world->m_simulationType == 3);
         if (isMultithreaded) {
-            DAT_012677d0->EnsureObjectsCreated(DAT_01267b2c);
+            g_pkSingletonC68->EnsureObjectsCreated(g_bEnsureWorldObjectsFlag);
         }
-        DAT_012677ac = DAT_011ac3a0 * DAT_01267b38;
-        ((BhkWorldOperations*)this)->bhkWorld_UpdateActions(DAT_011afe64);
+        g_fPhysicsStepTime = g_fGlobalTimeMultiplier * g_fTargetStepTime;
+        ((BhkWorldOperations*)this)->bhkWorld_UpdateActions(g_fAccumulatedDeltaTime);
         ((BhkWorldOperations*)this)->bhkWorld_ScaleSolverInfo();
 
         this->GetHkpWorld();
         if (world->m_criticalOperationsLockCount == 0 && world->m_blockExecutingPendingOperations == 0) {
             if (world->m_pendingOperationsCount != 0) {
-                world->FUN_00c91120();
+                world->ExecutePendingOperations_Class();
             }
             if (world->m_pendingOperationQueueCount == 1 && world->m_pendingBodyOperationsCount != 0) {
-                world->UpdateFields_00c91140();
+                world->ExecutePendingOperationQueues_00c91140();
             }
         }
 
         this->GetHkpWorld();
         world->hkpWorld_getCurrentTime();
-        world->hkpWorld_setFrameTimeMarker(DAT_011afe64);
+        world->hkpWorld_setFrameTimeMarker(g_fAccumulatedDeltaTime);
         world->hkpWorld_advanceTime();
         while (!world->hkpWorld_isSimulationAtMarker()) {
             world->hkpWorld_getCurrentPsiTime();
             if (!isMultithreaded) {
-                world->hkpWorld_stepDeltaTime(DAT_012677ac);
+                world->hkpWorld_stepDeltaTime(g_fPhysicsStepTime);
             } else {
-                world->hkpWorld_stepMultithreaded(DAT_012677d0->unk14, DAT_012677d0->unk18, DAT_012677ac);
+                world->hkpWorld_stepMultithreaded(g_pkSingletonC68->unk14, g_pkSingletonC68->unk18, g_fPhysicsStepTime);
             }
         }
 
-        ((BhkWorldOperations*)this)->bhkWorld_UpdateListeners(DAT_011afe68);
+        ((BhkWorldOperations*)this)->bhkWorld_UpdateListeners(g_fRawDeltaTime);
         ((BhkWorldOperations*)this)->bhkWorld_UpdateDebugger();
         result = true;
     }
@@ -1417,12 +1418,12 @@ bool bhkWorld::StepSimulation() {
         this->FlushEntries();
     }
 
-    if (DAT_012677cd != 0) {
+    if (g_bWorldStepRequestPending != 0) {
         this->SetProcessEnabled(1);
-        DAT_012677cd = 0;
+        g_bWorldStepRequestPending = 0;
     }
 
-    DAT_012677a0 = 0;
+    g_bWorldSteppingSimulation = 0;
     return result;
 }
 
@@ -1434,32 +1435,32 @@ void __stdcall nullsub_5(int) {
 
 // @fnv 0x00c911a0
 // src: GUESS 0x00c911a0 (confidence: high)
-void Object_DoNothing_00c911a0()
+void DoNothingWorld()
 {
 }
 
-extern void (__stdcall *DAT_00fdf100)(void*);
+extern void (__stdcall *__imp__LeaveCriticalSection_00fdf100)(void*);
 
-struct FUN_00c91230_World : hkpWorld {
-    void __thiscall ProcessState_00c91230(void* param);
+struct UnlockConstraintCriticalSection_World : hkpWorld {
+    void __thiscall UnlockConstraintCriticalSection(void* param);
 };
 
 // @fnv 0x00c91230
-// src: GUESS 0x00c91230 (confidence: low)
-void __thiscall FUN_00c91230_World::ProcessState_00c91230(void* param) {
+// src: GUESS 0x00c91230 (confidence: high)
+void __thiscall UnlockConstraintCriticalSection_World::UnlockConstraintCriticalSection(void* param) {
     if (m_modifyConstraintCriticalSection != 0) {
-        DAT_00fdf100(m_modifyConstraintCriticalSection);
+        __imp__LeaveCriticalSection_00fdf100(m_modifyConstraintCriticalSection);
     }
 }
 
-struct FUN_00c912c0_Class : hkpWorld {
+struct getMultithreadedAccessChecking_Class : hkpWorld {
     unsigned int hkpWorld_getMultithreadedAccessChecking();
 };
 // @fnv 0x00c912c0
-// src: HAVOK_LIB 0x00c912c0
+// src: XBOX_DEBUG_PDB 0x00c912c0
 // pdb: hkpWorld::getMultithreadedAccessChecking | hkpWorld.obj | debug, upstream name already matches, high
 // pdb locals: assertBuf, ostr
-unsigned int FUN_00c912c0_Class::hkpWorld_getMultithreadedAccessChecking()
+unsigned int getMultithreadedAccessChecking_Class::hkpWorld_getMultithreadedAccessChecking()
 {
     volatile unsigned short* markCount = &m_multiThreadCheck.m_markCount;
     unsigned char highBit = static_cast<unsigned char>(*markCount >> 15);
@@ -1507,7 +1508,7 @@ struct EventSink {
     void hkpTypedBroadPhaseDispatcher_addPairs(const Pair* newPairs, int numNewPairs, FilterCore* core);
 };
 int __cdecl FindEntryValue(const void*, const void*);
-struct FUN_00c913b0_Class {
+struct reenableCollisionBetweenEntityPair_Class {
     void* unknown_00;
     void* unknown_04;
     void* unknown_08;
@@ -1554,7 +1555,7 @@ struct FUN_00c913b0_Class {
 // pdb: hkpWorld::reenableCollisionBetweenEntityPair | hkpWorld.obj | retail, object-file run extension, high
 // pdb params: entityA, entityB
 // pdb locals: newPair, assertBuf, ostr, op
-void FUN_00c913b0_Class::hkpWorld_reenableCollisionBetweenEntityPair(const void* entityA, const void* entityB)
+void reenableCollisionBetweenEntityPair_Class::hkpWorld_reenableCollisionBetweenEntityPair(const void* entityA, const void* entityB)
 {
     OpPacket command;
     int pairStorage[2];
@@ -1585,7 +1586,7 @@ void FUN_00c913b0_Class::hkpWorld_reenableCollisionBetweenEntityPair(const void*
     }
 }
 
-struct Sh00c91160 { void hkpWorld_queueOperation(void* rec); };
+struct hkpWorld_queueOperation_Sh { void hkpWorld_queueOperation(void* rec); };
 
 
 struct SimVtbl
@@ -1623,7 +1624,7 @@ void WorldQ::hkpWorld_reintegrateAndRecollideEntities(int entityBatch, int numEn
         op.m_p = entityBatch;
         op.m_kPointA = (short)numEntities;
         op.m_kPointB = (unsigned char)mode;
-        ((Sh00c91160*)this)->hkpWorld_queueOperation(&op);
+        ((hkpWorld_queueOperation_Sh*)this)->hkpWorld_queueOperation(&op);
         return;
     }
     Sim* sim = m_pSimulation;
@@ -1864,14 +1865,14 @@ public:
         m_iCriticalOperationsLockCount--;
         if (m_iCriticalOperationsLockCount == 0 && !m_bBlockExecutingPendingOperations) {
             if (m_iPendingOperationCount)
-                FUN_00c91120();
+                ExecutePendingOperations_Class();
             if (m_iPendingOperationQueueCount == 1 && m_iQueuedOperationCount)
-                UpdateFields_00c91140();
+                ExecutePendingOperationQueues_00c91140();
         }
     }
 
-    void FUN_00c91120() throw();
-    void UpdateFields_00c91140() throw();
+    void ExecutePendingOperations_Class() throw();
+    void ExecutePendingOperationQueues_00c91140() throw();
     void hkpWorld_queueOperation(const hkWorldOperationBaseC914& kOperation) throw();
 
     hkpEntity* hkpWorld_addEntity(hkpEntity* entity, int initialActivationState) throw();
@@ -1883,7 +1884,7 @@ void __cdecl hkpWorldCallbackUtil_fireEntityAdded(hkpWorldC914* pkWorld, hkpEnti
 void __cdecl hkpEntityCallbackUtil_fireEntityAdded(hkpEntity* entity) throw();
 
 // @fnv 0x00c914d0
-// src: HAVOK_LIB 0x00c914d0
+// src: XBOX_RETAIL_PDB 0x00c914d0
 // pdb: hkpWorld::addEntity | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: entity, initialActivationState
 // pdb locals: assertBuf, ostr, op
@@ -2143,15 +2144,15 @@ struct EntryListNode {
         return -1;
     }
 };
-struct FUN_00c919d0_Class {
+struct removeIslandPostIntegrateListener_Class {
     void hkpWorld_removeIslandPostIntegrateListener(int islandListener);
 };
 // @fnv 0x00c919d0
-// src: HAVOK_LIB 0x00c919d0
+// src: XBOX_DEBUG_PDB 0x00c919d0
 // pdb: hkpWorld::removeIslandPostIntegrateListener | hkpWorld.obj | debug, upstream name already matches, high
 // pdb params: islandListener
 // pdb locals: assertBuf, ostr
-void FUN_00c919d0_Class::hkpWorld_removeIslandPostIntegrateListener(int islandListener) {
+void removeIslandPostIntegrateListener_Class::hkpWorld_removeIslandPostIntegrateListener(int islandListener) {
     EntryListNode& list=*(EntryListNode*)((char*)this+0x188);
     list.entries[list.findIndex(islandListener)]=0;
 }
@@ -2169,7 +2170,7 @@ struct CD22Registry {
 };
 
 // @fnv 0x00c91ba0
-// src: HAVOK_LIB 0x00c91ba0
+// src: XBOX_RETAIL_PDB 0x00c91ba0
 // pdb: hkpWorld::collide | hkpWorld.obj | retail, upstream name already matches, high
 int CD22Registry::hkpWorld_collide()
 {
@@ -2215,7 +2216,7 @@ public:
 };
 
 // @fnv 0x00c927f0
-// src: HAVOK_LIB 0x00c927f0
+// src: XBOX_RETAIL_PDB 0x00c927f0
 // pdb: enumerateAllConstraintsInIsland | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: island, sys
 void __cdecl enumerateAllConstraintsInIsland(hkWorldC927* island, hkSetC927* sys)
@@ -2304,45 +2305,45 @@ struct ObjectWriter {
     void hkStatisticsCollector_addNormalChunk(char* name, void* p, unsigned int size, int allocated);
 };
 void* __cdecl hkStatisticsCollector_getAllocatedSize(void* p, unsigned int size);
-extern char str_010c6700;
-extern char str_0109c938;
-extern char str_010c66f0;
-extern char str_010c66e4;
-extern char str_010c6084;
-extern char str_010c66d8;
-extern char str_010c41a4;
-extern char str_010c66b8;
-extern char str_010c6698;
-extern char str_010c6684;
-extern char str_010c6664;
-extern char str_010c664c;
-extern char str_010c6630;
-extern char str_010c6624;
-extern char str_010c6618;
-extern char str_010c660c;
-extern char str_010c6600;
-extern char str_010c65f8;
-extern char str_010c65e8;
-extern char str_010c65d8;
-extern char str_010c65c4;
-extern char str_010c65bc;
-extern char str_010c65b0;
-extern char str_010c65a4;
-extern char str_010c6598;
-extern char str_010c6580;
-extern char str_010c6578;
-extern char str_010c6564;
-extern char str_010c6558;
-extern char str_010c654c;
-extern char str_010c6540;
-extern char str_010c6534;
-extern char str_010c6524;
-extern char str_010c6514;
-extern char str_010c6504;
-extern char str_010c64f4;
-extern char str_010c64e4;
-extern char str_010c64d4;
-extern char str_010c64c8;
+extern char str_ActiveIslands;
+extern char str_Active;
+extern char str_InactiveIslands;
+extern char str_Inactive;
+extern char str_Fixed;
+extern char str_PhantomPtrs;
+extern char str_Phantoms;
+extern char str_ModifyConstraintCriticalSection;
+extern char str_IslandDirtyListCriticalSection;
+extern char str_PropertyMasterLock;
+extern char str_MultithreadedSimulationJobData;
+extern char str_PendingOperationQueues;
+extern char str_PendingOperationQueuesArray;
+extern char str_Internal;
+extern char str_Simulation;
+extern char str_DirtyIslPtr;
+extern char str_MaintnceMgr;
+extern char str_OpQueue;
+extern char str_IslandMerges;
+extern char str_BodyOperations;
+extern char str_BroadPhaseBorder;
+extern char str_Collide;
+extern char str_Broadphase;
+extern char str_BpDispatch;
+extern char str_CollInput;
+extern char str_CollisionAgentConfig;
+extern char str_Filter;
+extern char str_ConvexListFilter;
+extern char str_Dispatcher;
+extern char str_Listeners;
+extern char str_EntLisPtr;
+extern char str_PhantLisPtr;
+extern char str_ConstrLisPtr;
+extern char str_WldDelLisPtr;
+extern char str_IslActLisPtr;
+extern char str_PstSimLisPtr;
+extern char str_PstIntLisPtr;
+extern char str_PstColLisPtr;
+extern char str_CollLisPtr;
 static __forceinline void SaveArray(ObjectWriter* writer,hkArray<void*>& array,char* name,unsigned int stride) {
     if ((array.m_iCapacityState & 0x80000000u) == 0 || writer->m_writeAll10) {
         void* ptr = array.m_data;
@@ -2357,68 +2358,68 @@ static __forceinline void SaveBlob(ObjectWriter* writer,char* name,void* address
 
 // Serializes the WorldSave to the writer: writes arrays, blobs and nested blocks for its members, then clears the writer reference.
 // @fnv 0x00c92db0
-// src: XBOX_PDB 0x00c92db0
+// src: XBOX_RETAIL_PDB 0x00c92db0
 // pdb: hkpWorld::calcContentStatistics | hkpWorld.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void WorldSave::hkpWorld_calcContentStatistics(ObjectWriter* collector,void* cls) {
     collector->m_reference08 = m_pCollisionInput;
-    SaveArray(collector, m_kActiveSimulationIslands, &str_010c6700, 4);
-    for (int i = m_kActiveSimulationIslands.m_iElementCount - 1; i >= 0; --i) collector->WriteValue(&str_0109c938, m_kActiveSimulationIslands.m_data[i], 0);
-    SaveArray(collector, m_kInactiveSimulationIslands, &str_010c66f0, 4);
-    for (int i = m_kInactiveSimulationIslands.m_iElementCount - 1; i >= 0; --i) collector->WriteValue(&str_010c66e4, m_kInactiveSimulationIslands.m_data[i], 0);
-    collector->WriteValue(&str_010c6084, reinterpret_cast<void*>(m_pFixedIsland), 0);
-    SaveArray(collector, m_kPhantoms, &str_010c66d8, 4);
-    for (int i = 0; i < m_kPhantoms.m_iElementCount; ++i) collector->WriteValue(&str_010c41a4, m_kPhantoms.m_data[i], 0);
-    if (m_pModifyConstraintCriticalSection) {    SaveBlob(collector,&str_010c66b8, reinterpret_cast<void*>(m_pModifyConstraintCriticalSection), 0x18);}
-    SaveBlob(collector,&str_010c6698, reinterpret_cast<void*>(m_pIslandDirtyListCriticalSection), 0x18);
-    if (m_pPropertyMasterLock) {    SaveBlob(collector,&str_010c6684, reinterpret_cast<void*>(m_pPropertyMasterLock), 0x18);}
-    SaveBlob(collector,&str_010c6664, reinterpret_cast<void*>(m_pMultithreadedSimulationJobData), 0x120);
+    SaveArray(collector, m_kActiveSimulationIslands, &str_ActiveIslands, 4);
+    for (int i = m_kActiveSimulationIslands.m_iElementCount - 1; i >= 0; --i) collector->WriteValue(&str_Active, m_kActiveSimulationIslands.m_data[i], 0);
+    SaveArray(collector, m_kInactiveSimulationIslands, &str_InactiveIslands, 4);
+    for (int i = m_kInactiveSimulationIslands.m_iElementCount - 1; i >= 0; --i) collector->WriteValue(&str_Inactive, m_kInactiveSimulationIslands.m_data[i], 0);
+    collector->WriteValue(&str_Fixed, reinterpret_cast<void*>(m_pFixedIsland), 0);
+    SaveArray(collector, m_kPhantoms, &str_PhantomPtrs, 4);
+    for (int i = 0; i < m_kPhantoms.m_iElementCount; ++i) collector->WriteValue(&str_Phantoms, m_kPhantoms.m_data[i], 0);
+    if (m_pModifyConstraintCriticalSection) {    SaveBlob(collector,&str_ModifyConstraintCriticalSection, reinterpret_cast<void*>(m_pModifyConstraintCriticalSection), 0x18);}
+    SaveBlob(collector,&str_IslandDirtyListCriticalSection, reinterpret_cast<void*>(m_pIslandDirtyListCriticalSection), 0x18);
+    if (m_pPropertyMasterLock) {    SaveBlob(collector,&str_PropertyMasterLock, reinterpret_cast<void*>(m_pPropertyMasterLock), 0x18);}
+    SaveBlob(collector,&str_MultithreadedSimulationJobData, reinterpret_cast<void*>(m_pMultithreadedSimulationJobData), 0x120);
     if (m_pPendingOperationQueues) {
        HandlerRegistration* position = m_pPendingOperationQueues;
        do {
-    SaveBlob(collector,&str_010c664c, reinterpret_cast<void*>(m_pPendingOperationQueues), 0x10);
+    SaveBlob(collector,&str_PendingOperationQueues, reinterpret_cast<void*>(m_pPendingOperationQueues), 0x10);
           if (m_pPendingOperationQueues->data) {
               hkArray<void*>* batch = static_cast<hkArray<void*>*>(m_pPendingOperationQueues->data);
-    SaveArray(collector, (*batch), &str_010c6630, 20);
+    SaveArray(collector, (*batch), &str_PendingOperationQueuesArray, 20);
           }
           position = position->next;
        } while (position);
     }
-    collector->OpenBlock(&str_010c6624);
-    collector->WriteValue(&str_010c6618, reinterpret_cast<void*>(m_pSimulation), 0);
-    SaveArray(collector, m_kDirtySimulationIslands, &str_010c660c, 4);
-    collector->WriteValue(&str_010c6600, reinterpret_cast<void*>(m_pMaintenanceManager), 0);
-    SaveBlob(collector,&str_010c65f8, reinterpret_cast<void*>(m_pPendingOperations), 0x28);
-    collector->OpenBlock(&str_010c65f8);
-    SaveArray(collector, m_pPendingOperations->m_10, &str_010c65e8, 20);
-    SaveArray(collector, m_pPendingOperations->m_1c, &str_010c65d8, 16);
+    collector->OpenBlock(&str_Internal);
+    collector->WriteValue(&str_Simulation, reinterpret_cast<void*>(m_pSimulation), 0);
+    SaveArray(collector, m_kDirtySimulationIslands, &str_DirtyIslPtr, 4);
+    collector->WriteValue(&str_MaintnceMgr, reinterpret_cast<void*>(m_pMaintenanceManager), 0);
+    SaveBlob(collector,&str_OpQueue, reinterpret_cast<void*>(m_pPendingOperations), 0x28);
+    collector->OpenBlock(&str_OpQueue);
+    SaveArray(collector, m_pPendingOperations->m_10, &str_IslandMerges, 20);
+    SaveArray(collector, m_pPendingOperations->m_1c, &str_BodyOperations, 16);
     collector->CloseBlock();
-    collector->WriteValue(&str_010c65c4, reinterpret_cast<void*>(m_pBroadPhaseBorder), 0);
-    collector->OpenBlock(&str_010c65bc);
-    collector->WriteValue(&str_010c65b0, reinterpret_cast<void*>(m_pJobSemaphore), 0);
-    SaveBlob(collector,&str_010c65a4, reinterpret_cast<void*>(m_pBroadPhaseDispatcher), 0x10c);
-    SaveBlob(collector,&str_010c65a4, reinterpret_cast<void*>(m_pEntityEntityBroadPhaseListener), 0x10);
-    SaveBlob(collector,&str_010c65a4, reinterpret_cast<void*>(m_pPhantomBroadPhaseListener), 0xc);
-    SaveBlob(collector,&str_010c65a4, reinterpret_cast<void*>(m_pBroadPhaseBorderListener), 0xc);
-    SaveBlob(collector,&str_010c6598, reinterpret_cast<void*>(m_pCollisionInput), 0x80);
+    collector->WriteValue(&str_BroadPhaseBorder, reinterpret_cast<void*>(m_pBroadPhaseBorder), 0);
+    collector->OpenBlock(&str_Collide);
+    collector->WriteValue(&str_Broadphase, reinterpret_cast<void*>(m_pJobSemaphore), 0);
+    SaveBlob(collector,&str_BpDispatch, reinterpret_cast<void*>(m_pBroadPhaseDispatcher), 0x10c);
+    SaveBlob(collector,&str_BpDispatch, reinterpret_cast<void*>(m_pEntityEntityBroadPhaseListener), 0x10);
+    SaveBlob(collector,&str_BpDispatch, reinterpret_cast<void*>(m_pPhantomBroadPhaseListener), 0xc);
+    SaveBlob(collector,&str_BpDispatch, reinterpret_cast<void*>(m_pBroadPhaseBorderListener), 0xc);
+    SaveBlob(collector,&str_CollInput, reinterpret_cast<void*>(m_pCollisionInput), 0x80);
     if (m_pCollisionInput) {
-      SaveBlob(collector,&str_010c6580,*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(m_pCollisionInput)+0x70),0x10);
+      SaveBlob(collector,&str_CollisionAgentConfig,*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(m_pCollisionInput)+0x70),0x10);
     }
-    collector->WriteValue(&str_010c6578, reinterpret_cast<void*>(m_pCollisionFilter), 0);
-    collector->WriteValue(&str_010c6564, reinterpret_cast<void*>(m_pConvexListCollisionFilter), 0);
-    collector->WriteValue(&str_010c6558, reinterpret_cast<void*>(m_pDispatcher), 0);
+    collector->WriteValue(&str_Filter, reinterpret_cast<void*>(m_pCollisionFilter), 0);
+    collector->WriteValue(&str_ConvexListFilter, reinterpret_cast<void*>(m_pConvexListCollisionFilter), 0);
+    collector->WriteValue(&str_Dispatcher, reinterpret_cast<void*>(m_pDispatcher), 0);
     collector->CloseBlock(); collector->CloseBlock();
-    collector->OpenBlock(&str_010c654c);
-    SaveArray(collector, m_kEntityListenerArray, &str_010c6540, 4);
-    SaveArray(collector, m_kPhantomListeners, &str_010c6534, 4);
-    SaveArray(collector, m_kConstraintListeners, &str_010c6524, 4);
-    SaveArray(collector, m_kWorldDeletionListeners, &str_010c6514, 4);
-    SaveArray(collector, m_kIslandActivationListeners, &str_010c6504, 4);
-    SaveArray(collector, m_kWorldPostSimulationListeners, &str_010c64f4, 4);
-    SaveArray(collector, m_kWorldPostIntegrateListeners, &str_010c64e4, 4);
-    SaveArray(collector, m_kWorldPostCollideListeners, &str_010c64d4, 4);
-    SaveArray(collector, m_kIslandPostIntegrateListeners, &str_010c64e4, 4);
-    SaveArray(collector, m_kContactListeners, &str_010c64c8, 4);
+    collector->OpenBlock(&str_Listeners);
+    SaveArray(collector, m_kEntityListenerArray, &str_EntLisPtr, 4);
+    SaveArray(collector, m_kPhantomListeners, &str_PhantLisPtr, 4);
+    SaveArray(collector, m_kConstraintListeners, &str_ConstrLisPtr, 4);
+    SaveArray(collector, m_kWorldDeletionListeners, &str_WldDelLisPtr, 4);
+    SaveArray(collector, m_kIslandActivationListeners, &str_IslActLisPtr, 4);
+    SaveArray(collector, m_kWorldPostSimulationListeners, &str_PstSimLisPtr, 4);
+    SaveArray(collector, m_kWorldPostIntegrateListeners, &str_PstIntLisPtr, 4);
+    SaveArray(collector, m_kWorldPostCollideListeners, &str_PstColLisPtr, 4);
+    SaveArray(collector, m_kIslandPostIntegrateListeners, &str_PstIntLisPtr, 4);
+    SaveArray(collector, m_kContactListeners, &str_CollLisPtr, 4);
     collector->CloseBlock();
     collector->m_reference08 = 0;
 }
@@ -2459,20 +2460,20 @@ struct PendingOperation {
 };
 
 
-struct FUN_00c936a0_World : hkpWorld {
+struct hkpWorld_World : hkpWorld {
     void hkpWorld_queueOperation(PendingOperation* op);
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void ExecutePendingOperations_Class();
+    void ExecutePendingOperationQueues_00c91140();
 
     hkpPhantom* hkpWorld_addPhantom(hkpPhantom* phantom);
 };
 
 // @fnv 0x00c936a0
-// src: HAVOK_LIB 0x00c936a0
+// src: XBOX_RETAIL_PDB 0x00c936a0
 // pdb: hkpWorld::addPhantom | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: phantom
 // pdb locals: assertBuf, ostr, op
-hkpPhantom* FUN_00c936a0_World::hkpWorld_addPhantom(hkpPhantom* phantom)
+hkpPhantom* hkpWorld_World::hkpWorld_addPhantom(hkpPhantom* phantom)
 {
     if (m_criticalOperationsLockCount + m_criticalOperationsLockCountForPhantoms) {
         PendingOperation op;
@@ -2489,7 +2490,7 @@ hkpPhantom* FUN_00c936a0_World::hkpWorld_addPhantom(hkpPhantom* phantom)
     }
 
     phantom->m_world = this;
-    ((RefObj*)phantom)->FUN_00c90510();
+    ((RefObj*)phantom)->hkReferencedObject_addReference();
 
     hkArray<hkpPhantom*>& phantoms = m_phantoms;
     ThreadMemHolder* mem = (ThreadMemHolder*)hkMemoryRouter_getInstance();
@@ -2508,21 +2509,21 @@ hkpPhantom* FUN_00c936a0_World::hkpWorld_addPhantom(hkpPhantom* phantom)
 
     if (--m_criticalOperationsLockCount == 0 && !m_blockExecutingPendingOperations) {
         if (m_pendingOperationsCount) {
-            FUN_00c91120();
+            ExecutePendingOperations_Class();
         }
         if (m_pendingOperationQueueCount == 1 && m_pendingBodyOperationsCount) {
-            UpdateFields_00c91140();
+            ExecutePendingOperationQueues_00c91140();
         }
     }
 
     return phantom;
 }
 
-namespace fnv_00c937e0 {
+namespace fnv_addConstraintListener {
 
-class hkpEntityListenerXc937e0;
+class hkpWorld_hkpEntityListenerX;
 
-class hkpWorldXc937e0 {
+class hkpWorld_hkpWorldX {
 public:
     int unk000;
     int unk004;
@@ -2606,22 +2607,22 @@ public:
     int unk13C;
     hkArray<void*> m_kEntityListenerArray;
 
-    void hkpWorld_addConstraintListener(hkpEntityListenerXc937e0* worldListener);
+    void hkpWorld_addConstraintListener(hkpWorld_hkpEntityListenerX* worldListener);
 };
 
 // Appends pkListener to the world's entity listener array, growing it if needed.
 // @fnv 0x00c937e0
-// src: HAVOK_LIB 0x00c937e0
+// src: XBOX_RETAIL_PDB 0x00c937e0
 // pdb: hkpWorld::addConstraintListener | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
-void hkpWorldXc937e0::hkpWorld_addConstraintListener(hkpEntityListenerXc937e0* worldListener)
+void hkpWorld_hkpWorldX::hkpWorld_addConstraintListener(hkpWorld_hkpEntityListenerX* worldListener)
 {
     m_kEntityListenerArray.pushBack(worldListener);
 }
-}  // namespace fnv_00c937e0
+}  // namespace fnv_addConstraintListener
 
-namespace fnv_00c93820 {
+namespace fnv_addEntityListener {
 class hkpEntityListenerC938;
 
 class hkpWorldC938 {
@@ -2706,7 +2707,7 @@ public:
 };
 
 // @fnv 0x00c93820
-// src: HAVOK_LIB 0x00c93820
+// src: XBOX_RETAIL_PDB 0x00c93820
 // pdb: hkpWorld::addEntityListener | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
@@ -2714,13 +2715,13 @@ void hkpWorldC938::hkpWorld_addEntityListener(hkpEntityListenerC938* worldListen
 {
     m_kEntityListenerArray.pushBack(worldListener);
 }
-}  // namespace fnv_00c93820
+}  // namespace fnv_addEntityListener
 
-namespace fnv_00c93860 {
+namespace fnv_addPhantomListener {
 
-class hkpEntityListenerXc93860;
+class addPhantomListener_hkpEntityListenerX;
 
-class hkpWorldXc93860 {
+class addPhantomListener_hkpWorldX {
 public:
     int unk000;
     int unk004;
@@ -2801,25 +2802,25 @@ public:
     int unk130;
     hkArray<void*> m_kEntityListenerArray;
 
-    void hkpWorld_addPhantomListener(hkpEntityListenerXc93860* worldListener);
+    void hkpWorld_addPhantomListener(addPhantomListener_hkpEntityListenerX* worldListener);
 };
 
 // @fnv 0x00c93860
-// src: HAVOK_LIB 0x00c93860
+// src: XBOX_RETAIL_PDB 0x00c93860
 // pdb: hkpWorld::addPhantomListener | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
-void hkpWorldXc93860::hkpWorld_addPhantomListener(hkpEntityListenerXc93860* worldListener)
+void addPhantomListener_hkpWorldX::hkpWorld_addPhantomListener(addPhantomListener_hkpEntityListenerX* worldListener)
 {
     m_kEntityListenerArray.pushBack(worldListener);
 }
-}  // namespace fnv_00c93860
+}  // namespace fnv_addPhantomListener
 
-namespace fnv_00c938a0 {
+namespace fnv_addIslandActivationListener {
 
-class hkpEntityListenerXc938a0;
+class addIslandActivationListener_hkpEntityListenerX;
 
-class hkpWorldXc938a0 {
+class addIslandActivationListener_hkpWorldX {
 public:
     int unk000;
     int unk004;
@@ -2909,22 +2910,22 @@ public:
     int unk154;
     hkArray<void*> m_kEntityListenerArray;
 
-    void hkpWorld_addIslandActivationListener(hkpEntityListenerXc938a0* worldListener);
+    void hkpWorld_addIslandActivationListener(addIslandActivationListener_hkpEntityListenerX* worldListener);
 };
 
 // Appends pkListener to the world's entity listener array, growing it if needed.
 // @fnv 0x00c938a0
-// src: HAVOK_LIB 0x00c938a0
+// src: XBOX_RETAIL_PDB 0x00c938a0
 // pdb: hkpWorld::addIslandActivationListener | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
-void hkpWorldXc938a0::hkpWorld_addIslandActivationListener(hkpEntityListenerXc938a0* worldListener)
+void addIslandActivationListener_hkpWorldX::hkpWorld_addIslandActivationListener(addIslandActivationListener_hkpEntityListenerX* worldListener)
 {
     m_kEntityListenerArray.pushBack(worldListener);
 }
-}  // namespace fnv_00c938a0
+}  // namespace fnv_addIslandActivationListener
 
-namespace fnv_00c938e0 {
+namespace fnv_addWorldPostCollideListener {
 class hkpWorldPostCollideListenerC938;
 
 class hkpWorldC938 {
@@ -3025,13 +3026,13 @@ void hkpWorldC938::hkpWorld_addWorldPostCollideListener(hkpWorldPostCollideListe
 {
     m_kWorldPostCollideListeners.pushBack(worldListener);
 }
-}  // namespace fnv_00c938e0
+}  // namespace fnv_addWorldPostCollideListener
 
-namespace fnv_00c93920 {
+namespace fnv_addWorldPostSimulationListener {
 
-class hkpEntityListenerXc93920;
+class addWorldPostSimulationListener_hkpEntityListenerX;
 
-class hkpWorldXc93920 {
+class addWorldPostSimulationListener_hkpWorldX {
 public:
     int unk000;
     int unk004;
@@ -3124,22 +3125,22 @@ public:
     int unk160;
     hkArray<void*> m_kEntityListenerArray;
 
-    void hkpWorld_addWorldPostSimulationListener(hkpEntityListenerXc93920* worldListener);
+    void hkpWorld_addWorldPostSimulationListener(addWorldPostSimulationListener_hkpEntityListenerX* worldListener);
 };
 
 // Appends pkListener to the world's entity listener array, growing it if needed.
 // @fnv 0x00c93920
-// src: HAVOK_LIB 0x00c93920
+// src: XBOX_RETAIL_PDB 0x00c93920
 // pdb: hkpWorld::addWorldPostSimulationListener | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
-void hkpWorldXc93920::hkpWorld_addWorldPostSimulationListener(hkpEntityListenerXc93920* worldListener)
+void addWorldPostSimulationListener_hkpWorldX::hkpWorld_addWorldPostSimulationListener(addWorldPostSimulationListener_hkpEntityListenerX* worldListener)
 {
     m_kEntityListenerArray.pushBack(worldListener);
 }
-}  // namespace fnv_00c93920
+}  // namespace fnv_addWorldPostSimulationListener
 
-namespace fnv_00c93960 {
+namespace fnv_addWorldPostIntegrateListener {
 class hkpWorldPostIntegrateListenerC939;
 
 class hkpWorldC939 {
@@ -3231,7 +3232,7 @@ public:
 
 // Appends pkListener to the world's post-integrate listener array.
 // @fnv 0x00c93960
-// src: HAVOK_LIB 0x00c93960
+// src: XBOX_RETAIL_PDB 0x00c93960
 // pdb: hkpWorld::addWorldPostIntegrateListener | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
@@ -3239,9 +3240,9 @@ void hkpWorldC939::hkpWorld_addWorldPostIntegrateListener(hkpWorldPostIntegrateL
 {
     m_kWorldPostIntegrateListeners.pushBack(worldListener);
 }
-}  // namespace fnv_00c93960
+}  // namespace fnv_addWorldPostIntegrateListener
 
-namespace fnv_00c939e0 {
+namespace fnv_addIslandPostIntegrateListener {
 class hkpIslandPostIntegrateListenerC939;
 
 class hkpWorldC939 {
@@ -3335,7 +3336,7 @@ public:
 
 // Appends pkListener to the world's post-integrate listener array.
 // @fnv 0x00c939e0
-// src: HAVOK_LIB 0x00c939e0
+// src: XBOX_RETAIL_PDB 0x00c939e0
 // pdb: hkpWorld::addIslandPostIntegrateListener | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: islandListener
 // pdb locals: assertBuf, ostr
@@ -3343,13 +3344,13 @@ void hkpWorldC939::hkpWorld_addIslandPostIntegrateListener(hkpIslandPostIntegrat
 {
     m_kIslandPostIntegrateListeners.pushBack(islandListener);
 }
-}  // namespace fnv_00c939e0
+}  // namespace fnv_addIslandPostIntegrateListener
 
-namespace fnv_00c93a20 {
+namespace fnv_addContactListener {
 
-class hkpEntityListenerXc93a20;
+class addContactListener_hkpEntityListenerX;
 
-class hkpWorldXc93a20 {
+class addContactListener_hkpWorldX {
 public:
     int unk000;
     int unk004;
@@ -3457,22 +3458,22 @@ public:
     int unk19C;
     hkArray<void*> m_kEntityListenerArray;
 
-    void hkpWorld_addContactListener(hkpEntityListenerXc93a20* collisionListener);
+    void hkpWorld_addContactListener(addContactListener_hkpEntityListenerX* collisionListener);
 };
 
 // Appends pkListener to the world's entity listener array, growing it if it is full.
 // @fnv 0x00c93a20
-// src: HAVOK_LIB 0x00c93a20
+// src: XBOX_RETAIL_PDB 0x00c93a20
 // pdb: hkpWorld::addContactListener | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: collisionListener
 // pdb locals: assertBuf, ostr
-void hkpWorldXc93a20::hkpWorld_addContactListener(hkpEntityListenerXc93a20* collisionListener)
+void addContactListener_hkpWorldX::hkpWorld_addContactListener(addContactListener_hkpEntityListenerX* collisionListener)
 {
     m_kEntityListenerArray.pushBack(collisionListener);
 }
-}  // namespace fnv_00c93a20
+}  // namespace fnv_addContactListener
 
-struct FUN_00c93ae0_Vt {
+struct hkpWorld_Vt {
     virtual void slot00();
     virtual void slot04();
     virtual void slot08();
@@ -3480,36 +3481,36 @@ struct FUN_00c93ae0_Vt {
     virtual void slot10();
 };
 
-struct FUN_00c93ae0_Dtm {
+struct hkJobQueue_Dtm {
     void hkJobQueue_processAllJobs();
 };
 
-struct FUN_00c93ae0_Cb {
+struct hkpWorld_Cb {
     int hkpWorld_initMtStep(void* p, float f);
 };
 
-struct FUN_00c93ae0_Pair {
+struct hkpWorld_Pair {
     void hkpWorld_finishMtStep(void* jobQueue, void* threadPool);
 };
 
-struct FUN_00c93ae0_class {
+struct stepMultithreaded_Class {
     void hkpWorld_stepMultithreaded(void* jobQueue, void* threadPool, float physicsDeltaTime);
 };
 
-// Calls FUN_00c92d70 on this with p1 and f; if it returns 0, invokes slot0c(p1, 11), FUN_00d051b0 on p1, slot10, then FUN_00c91c00(p1, p2).
+// Calls initMtStep on this with p1 and f; if it returns 0, invokes slot0c(p1, 11), processAllJobs on p1, slot10, then finishMtStep(p1, p2).
 // @fnv 0x00c93ae0
-// src: HAVOK_LIB 0x00c93ae0
+// src: XBOX_RETAIL_PDB 0x00c93ae0
 // pdb: hkpWorld::stepMultithreaded | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: jobQueue, threadPool, physicsDeltaTime
-void FUN_00c93ae0_class::hkpWorld_stepMultithreaded(void* jobQueue, void* threadPool, float physicsDeltaTime) {
-    if (reinterpret_cast<FUN_00c93ae0_Cb*>(this)->hkpWorld_initMtStep(jobQueue, physicsDeltaTime)) {
+void stepMultithreaded_Class::hkpWorld_stepMultithreaded(void* jobQueue, void* threadPool, float physicsDeltaTime) {
+    if (reinterpret_cast<hkpWorld_Cb*>(this)->hkpWorld_initMtStep(jobQueue, physicsDeltaTime)) {
         return;
     }
-    FUN_00c93ae0_Vt* o = reinterpret_cast<FUN_00c93ae0_Vt*>(threadPool);
+    hkpWorld_Vt* o = reinterpret_cast<hkpWorld_Vt*>(threadPool);
     o->slot0c(jobQueue, 11);
-    reinterpret_cast<FUN_00c93ae0_Dtm*>(jobQueue)->hkJobQueue_processAllJobs();
+    reinterpret_cast<hkJobQueue_Dtm*>(jobQueue)->hkJobQueue_processAllJobs();
     o->slot10();
-    reinterpret_cast<FUN_00c93ae0_Pair*>(this)->hkpWorld_finishMtStep(jobQueue, threadPool);
+    reinterpret_cast<hkpWorld_Pair*>(this)->hkpWorld_finishMtStep(jobQueue, threadPool);
 }
 
 
@@ -3517,7 +3518,7 @@ void FUN_00c93ae0_class::hkpWorld_stepMultithreaded(void* jobQueue, void* thread
 
 
 
-class FUN_00c93d10 : public hkReferencedObject {
+class hkpWorld_View : public hkReferencedObject {
 public:
     void* m_pSimulation;
     char m_padC[0x4];
@@ -3547,18 +3548,18 @@ public:
     hkArray<void*> m_kIslandPostCollideListeners;
     hkArray<void*> m_kContactListeners;
 
-    FUN_00c93d10(int iUnused) throw();
+    hkpWorld_View(int iUnused) throw();
     virtual void calcContentStatistics() throw();
 };
 
 // Initializes the object by setting the pointer member at offset 0x50 to null.
 // @fnv 0x00c93d10
-FUN_00c93d10::FUN_00c93d10(int iUnused) throw()
+hkpWorld_View::hkpWorld_View(int iUnused) throw()
     : m_pMemoryWatchDog(0)
 {
 }
 
-namespace fnv_00c976a0 {
+namespace fnv_detachActionFromEntity {
 template <typename T>
 struct hkSmallArrayC976 {
     T* m_data;
@@ -3611,6 +3612,7 @@ public:
 };
 
 // @fnv 0x00c976a0
+// src: XBOX_RETAIL_PDB 0x00c976a0
 // pdb: hkpWorld::detachActionFromEntity | hkpWorld.obj | retail, call graph, high
 // pdb params: action, entity
 // pdb locals: assertBuf, ostr, entities
@@ -3637,7 +3639,7 @@ void __stdcall RemoveActionFromEntity(hkpActionC976* action, hkpEntity* entity) 
         pkNewIsland->AddItem(action);
     }
 }
-}  // namespace fnv_00c976a0
+}  // namespace fnv_detachActionFromEntity
 
 struct SystemObject {
     unsigned int unk00;
@@ -3676,7 +3678,7 @@ struct SystemWorld : hkpWorld {
 };
 // Updates the physics system's entities, phantoms, actions and constraints, using bulk calls when no null entries are present and per-entry calls otherwise.
 // @fnv 0x00c97f80
-// src: HAVOK_LIB 0x00c97f80
+// src: XBOX_RETAIL_PDB 0x00c97f80
 // pdb: hkpWorld::addPhysicsSystem | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: sys
 // pdb locals: assertBuf, ostr
@@ -3747,7 +3749,7 @@ public:
 };
 
 // @fnv 0x00c980d0
-// src: HAVOK_LIB 0x00c980d0
+// src: XBOX_RETAIL_PDB 0x00c980d0
 // pdb: hkpWorld::removePhysicsSystem | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: sys
 // pdb locals: assertBuf, ostr
@@ -3779,7 +3781,7 @@ void hkpWorldC980::hkpWorld_removePhysicsSystem(const hkpPhysicsSystem* sys) thr
     }
 }
 
-namespace fnv_00c98260 {
+namespace fnv_DestroyAndMaybeFree {
 
 
 
@@ -3808,43 +3810,43 @@ hkListenerPairC982* hkListenerPairC982::DestroyAndMaybeFree(unsigned int uiFlags
         hkPrimaryC982::operator delete(this);
     return this;
 }
-}  // namespace fnv_00c98260
+}  // namespace fnv_DestroyAndMaybeFree
 
-namespace fnv_00c982e0 {
+namespace fnv_hkpNullCollisionFilter_Destroy {
 
 
 
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
-class FUN_00cfa860 {
+class DestroyNullCollisionFilter_Class {
 public:
     virtual void V0() throw();
-    ~FUN_00cfa860() throw();
+    ~DestroyNullCollisionFilter_Class() throw();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
     static void operator delete(void* p) throw()
     {
-        hkMemoryRouter_getInstance().heap().blockFree(p, static_cast<FUN_00cfa860*>(p)->m_usMemSizeAndFlags);
+        hkMemoryRouter_getInstance().heap().blockFree(p, static_cast<DestroyNullCollisionFilter_Class*>(p)->m_usMemSizeAndFlags);
     }
 
-    FUN_00cfa860* hkpNullCollisionFilter_Destroy(unsigned int uiFlags) throw();
+    DestroyNullCollisionFilter_Class* hkpNullCollisionFilter_Destroy(unsigned int uiFlags) throw();
 };
 
 // Runs the destructor, then frees the object through operator delete when bit 0 of uiFlags is set, and returns this.
 // @fnv 0x00c982e0
 // src: COMMUNITY 0x00c982e0
 // pdb: hkpNullCollisionFilter::`scalar deleting destructor' | hkpWorld.obj | retail, vtable slot, high
-FUN_00cfa860* FUN_00cfa860::hkpNullCollisionFilter_Destroy(unsigned int uiFlags) throw()
+DestroyNullCollisionFilter_Class* DestroyNullCollisionFilter_Class::hkpNullCollisionFilter_Destroy(unsigned int uiFlags) throw()
 {
-    this->FUN_00cfa860::~FUN_00cfa860();
+    this->DestroyNullCollisionFilter_Class::~DestroyNullCollisionFilter_Class();
     if (uiFlags & 1)
-        FUN_00cfa860::operator delete(this);
+        DestroyNullCollisionFilter_Class::operator delete(this);
     return this;
 }
-}  // namespace fnv_00c982e0
+}  // namespace fnv_hkpNullCollisionFilter_Destroy
 
-namespace fnv_00c98370 {
+namespace fnv_ScalarDeletingDestructor_00c98370 {
 
 
 
@@ -3863,54 +3865,56 @@ public:
 
 class hkListenerPairC983 : public hkPrimaryC983, public hkSecondaryC983 {
 public:
-    hkListenerPairC983* FUN_00c98370(unsigned int uiFlags) throw();
+    hkListenerPairC983* ScalarDeletingDestructor(unsigned int uiFlags) throw();
 };
 
 // Destroys the object and, when bit 0 of uiFlags is set, frees its memory via operator delete; returns this.
 // @fnv 0x00c98370
+// src: EXE 0x00c98370
 // pdb: hkpEntityEntityBroadPhaseListener::`scalar deleting destructor' | hkpEntityEntityBroadPhaseListener.obj | retail, vtable slot, high
 // pdb params: this
-hkListenerPairC983* hkListenerPairC983::FUN_00c98370(unsigned int uiFlags) throw()
+hkListenerPairC983* hkListenerPairC983::ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
     this->hkListenerPairC983::~hkListenerPairC983();
     if (uiFlags & 1)
         hkPrimaryC983::operator delete(this);
     return this;
 }
-}  // namespace fnv_00c98370
+}  // namespace fnv_ScalarDeletingDestructor_00c98370
 
-namespace fnv_00c983b0 {
-struct FnvCpu_FUN_00c983b0_CpuAllocator {
+namespace fnv_ScalarDeletingDestructor_00c983b0 {
+struct hkBaseObject_FnvCpu_FUN_CpuAllocator {
     virtual void slot00();
     virtual void slot04();
     virtual void Invoke(void* block, unsigned int size);
 };
-struct FnvCpu_FUN_00c983b0_CpuAllocatorHolder {
+struct hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    FnvCpu_FUN_00c983b0_CpuAllocator* allocator;
+    hkBaseObject_FnvCpu_FUN_CpuAllocator* allocator;
 };
-FnvCpu_FUN_00c983b0_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00c983b0_CpuObject {
+hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
+struct hkBaseObject_FnvCpu_FUN_CpuObject {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00c93e50();
-    FnvCpu_FUN_00c983b0_CpuObject* FUN_00c983b0(unsigned int flags);
+    void BaseRelease_Class();
+    hkBaseObject_FnvCpu_FUN_CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c983b0
+// src: EXE 0x00c983b0
 // pdb: hkpWorld::`scalar deleting destructor' | hkpWorld.obj | retail, vtable slot, high
-FnvCpu_FUN_00c983b0_CpuObject* FnvCpu_FUN_00c983b0_CpuObject::FUN_00c983b0(unsigned int flags)
+hkBaseObject_FnvCpu_FUN_CpuObject* hkBaseObject_FnvCpu_FUN_CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c93e50();
+    BaseRelease_Class();
     if (flags & 1) {
-        FnvCpu_FUN_00c983b0_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
+        hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
         holder->allocator->Invoke(this, size);
     }
     return this;
 }
-}  // namespace fnv_00c983b0
+}  // namespace fnv_ScalarDeletingDestructor_00c983b0
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
@@ -3945,7 +3949,7 @@ void hkDispatcherC984::DispatchEvent(int aiArg0, int aiArg1, int aiArg2, int aiA
     LeaveCriticalSection(m_kCriticalSection);
 }
 
-namespace fnv_00c984f0 {
+namespace fnv_updateGeometry {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs) throw();
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs) throw();
 
@@ -3970,7 +3974,7 @@ struct hkObjC984 {
 
 // Enters the critical section, calls v10 on each listener with the three arguments, then leaves the critical section.
 // @fnv 0x00c984f0
-// src: HAVOK_LIB 0x00c984f0
+// src: XBOX_RETAIL_PDB 0x00c984f0
 // pdb: hkDebugDisplay::updateGeometry | hkDebugDisplay.obj | retail, upstream name already matches, high
 // pdb params: transform, id, tag
 void hkObjC984::hkDebugDisplay_updateGeometry(void* transform, void* id, void* tag)
@@ -3980,10 +3984,10 @@ void hkObjC984::hkDebugDisplay_updateGeometry(void* transform, void* id, void* t
         m_kListeners[i]->v10(transform, id, tag);
     LeaveCriticalSection(m_kCriticalSection);
 }
-}  // namespace fnv_00c984f0
+}  // namespace fnv_updateGeometry
 
-extern void(__stdcall* DAT_00fdf05c)(void* pvSection);
-extern void(__stdcall* DAT_00fdf100)(void* pvSection);
+extern void(__stdcall* g_pEnterCriticalSection)(void* pvSection);
+extern void(__stdcall* __imp__LeaveCriticalSection_00fdf100)(void* pvSection);
 
 struct hkVector3C985 {
     float x;
@@ -4015,7 +4019,7 @@ public:
 };
 
 // @fnv 0x00c98590
-// src: HAVOK_LIB 0x00c98590
+// src: XBOX_RETAIL_PDB 0x00c98590
 // pdb: hkDebugDisplay::updateCamera | hkDebugDisplay.obj | retail, upstream name already matches, high
 // pdb params: from, to, up, nearPlane, farPlane, fov, name
 void hkDispatcherC985::hkDebugDisplay_updateCamera(void* from, void* to, void* up, float nearPlane, float farPlane, float fov, void* name)
@@ -4052,7 +4056,7 @@ public:
 };
 
 // @fnv 0x00c98670
-// src: HAVOK_LIB 0x00c98670
+// src: XBOX_RETAIL_PDB 0x00c98670
 // pdb: hkDebugDisplay::displayPoint | hkDebugDisplay.obj | retail, upstream name already matches, high
 // pdb params: position, color, id, tag
 void hkpListenerListC986::hkDebugDisplay_displayPoint(int position, int color, int id, int tag)
@@ -4090,7 +4094,7 @@ public:
 };
 
 // @fnv 0x00c986c0
-// src: HAVOK_LIB 0x00c986c0
+// src: XBOX_RETAIL_PDB 0x00c986c0
 // pdb: hkDebugDisplay::displayLine | hkDebugDisplay.obj | retail, upstream name already matches, high
 // pdb params: start, end, color, id, tag
 void hkpListenerListC98B::hkDebugDisplay_displayLine(int start, int end, int color, int id, int tag)
@@ -4107,7 +4111,7 @@ void hkpListenerListC98B::hkDebugDisplay_displayLine(int start, int end, int col
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
-struct Listener00c98720 {
+struct hkDebugDisplay_Listener {
     virtual void s00();
     virtual void s04();
     virtual void s08();
@@ -4121,9 +4125,9 @@ struct Listener00c98720 {
     virtual void s28(int, int, int, int, int, int);
 };
 
-struct C00c98720 {
+struct hkDebugDisplay_View {
     char pad00[0x8];
-    Listener00c98720** arr08;
+    hkDebugDisplay_Listener** arr08;
     int count0c;
     char pad10[0x4];
     void* pCS14;
@@ -4133,10 +4137,10 @@ struct C00c98720 {
 
 // Locks the critical section, calls s28 with the six arguments on each listener in arr08, then unlocks it.
 // @fnv 0x00c98720
-// src: HAVOK_LIB 0x00c98720
+// src: XBOX_RETAIL_PDB 0x00c98720
 // pdb: hkDebugDisplay::displayTriangle | hkDebugDisplay.obj | retail, upstream name already matches, high
 // pdb params: a, b, c, color, id, tag
-void C00c98720::hkDebugDisplay_displayTriangle(int aiArg0, int b, int aiArg2, int color, int id, int tag) {
+void hkDebugDisplay_View::hkDebugDisplay_displayTriangle(int aiArg0, int b, int aiArg2, int color, int id, int tag) {
     EnterCriticalSection(pCS14);
     for (int i = 0; i < count0c; ++i) {
         arr08[i]->s28(aiArg0, b, aiArg2, color, id, tag);
@@ -4149,18 +4153,18 @@ extern "C" LocalM128 __cdecl _mm_setzero_ps(void);
 extern "C" LocalM128 __cdecl _mm_add_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 __cdecl _mm_sub_ps(LocalM128 a, LocalM128 b);
 
-struct FUN_00c986c0_Obj {
+struct displayLine_Class {
     void hkDebugDisplay_displayLine(LocalM128* start, LocalM128* end, int color, int id, int tag);
 };
 
-struct FUN_00c98b60_Class {
+struct DrawAxisLines_Class {
     void DrawAxisLines(LocalM128* v, float f, int c, int d, int e);
 };
 
-// For each of the first three axes, builds a vector with f on that axis and calls FUN_00c986c0 with the sum and difference against *v.
+// For each of the first three axes, builds a vector with f on that axis and calls displayLine with the sum and difference against *v.
 // @fnv 0x00c98b60
 // src: GUESS 0x00c98b60 (confidence: medium)
-void FUN_00c98b60_Class::DrawAxisLines(LocalM128* v, float f, int c, int d, int e)
+void DrawAxisLines_Class::DrawAxisLines(LocalM128* v, float f, int c, int d, int e)
 {
     int i = 0;
     LocalM128 vecZero = _mm_setzero_ps();
@@ -4173,7 +4177,7 @@ void FUN_00c98b60_Class::DrawAxisLines(LocalM128* v, float f, int c, int d, int 
         vecAxis.f[i] = f;
         LocalM128 vecSum = _mm_add_ps(*v, vecAxis.v);
         LocalM128 diff = _mm_sub_ps(*v, vecAxis.v);
-        reinterpret_cast<FUN_00c986c0_Obj*>(this)->hkDebugDisplay_displayLine(&vecSum, &diff, c, d, e);
+        reinterpret_cast<displayLine_Class*>(this)->hkDebugDisplay_displayLine(&vecSum, &diff, c, d, e);
     }
 }
 
@@ -4205,7 +4209,7 @@ struct ListenerManager {
 };
 
 // @fnv 0x00c99100
-// src: HAVOK_LIB 0x00c99100
+// src: XBOX_RETAIL_PDB 0x00c99100
 // pdb: hkDebugDisplay::display3dText | hkDebugDisplay.obj | retail, upstream name already matches, high
 // pdb params: text, pos, color, id, tag
 void ListenerManager::hkDebugDisplay_display3dText(void* text, void* pos, void* color, void* id, void* tag) {
@@ -4216,9 +4220,9 @@ void ListenerManager::hkDebugDisplay_display3dText(void* text, void* pos, void* 
     LeaveCriticalSection(m_cs);
 }
 
-extern "C" __declspec(dllimport) void __stdcall FUN_00fdf05c(void*);
-extern "C" __declspec(dllimport) void __stdcall FUN_00fdf100(void*);
-struct FUN_00c99160_Dispatch {
+extern "C" __declspec(dllimport) void __stdcall g_pEnterCriticalSection_00fdf05c(void*);
+extern "C" __declspec(dllimport) void __stdcall __imp__LeaveCriticalSection(void*);
+struct hkDebugDisplay_Dispatch {
     virtual void fn00();
     virtual void fn04();
     virtual void fn08();
@@ -4236,10 +4240,10 @@ struct FUN_00c99160_Dispatch {
     virtual void fn38();
     virtual void fn3c(int a, int b, int c, int d, int e);
 };
-struct FUN_00c99160_Owner {
+struct hkDebugDisplay_Owner {
     int unk00;
     int unk04;
-    FUN_00c99160_Dispatch** listeners;
+    hkDebugDisplay_Dispatch** listeners;
     int listenerCount;
     int unk10;
     void* mutex;
@@ -4249,15 +4253,15 @@ struct FUN_00c99160_Owner {
 // src: XBOX_RETAIL_PDB 0x00c99160
 // pdb: hkDebugDisplay::displayGeometry | hkDebugDisplay.obj | retail, object-file gap fill, high
 // pdb params: geometries, transform, color, id, tag
-void FUN_00c99160_Owner::hkDebugDisplay_displayGeometry(int geometries, int transform, int color, int id, int tag) {
-    FUN_00fdf05c(mutex);
+void hkDebugDisplay_Owner::hkDebugDisplay_displayGeometry(int geometries, int transform, int color, int id, int tag) {
+    g_pEnterCriticalSection_00fdf05c(mutex);
     for(int i = 0; i < listenerCount; ++i) {
         listeners[i]->fn3c(geometries, transform, color, id, tag);
     }
-    FUN_00fdf100(mutex);
+    __imp__LeaveCriticalSection(mutex);
 }
 
-struct FUN_00c991c0_Interface {
+struct hkDebugDisplay_Interface {
     virtual void vf00();
     virtual void vf04();
     virtual void vf08();
@@ -4275,10 +4279,10 @@ struct FUN_00c991c0_Interface {
     virtual void __thiscall slot38(int, int, int, int);
 };
 
-struct FUN_00c991c0_Class {
+struct displayGeometry_Class {
     void* m_iWordAt00;
     void* m_iWordAt04;
-    FUN_00c991c0_Interface** m_8;
+    hkDebugDisplay_Interface** m_8;
     int m_iThirdValue;
     void* m_10;
     void* m_14;
@@ -4286,26 +4290,26 @@ struct FUN_00c991c0_Class {
     void __thiscall hkDebugDisplay_displayGeometry(int, int, int, int);
 };
 
-extern void (__stdcall *DAT_00fdf05c)(void*);
-extern void (__stdcall *DAT_00fdf100)(void*);
+extern void (__stdcall *g_pEnterCriticalSection)(void*);
+extern void (__stdcall *__imp__LeaveCriticalSection_00fdf100)(void*);
 
 // @fnv 0x00c991c0
 // src: XBOX_RETAIL_PDB 0x00c991c0
 // pdb: hkDebugDisplay::displayGeometry | hkDebugDisplay.obj | retail, object-file gap fill, high
 // pdb params: geometries, transform, color, id, tag
-void __thiscall FUN_00c991c0_Class::hkDebugDisplay_displayGeometry(int geometries, int color, int id, int tag) {
-    FUN_00c991c0_Class* self = this;
+void __thiscall displayGeometry_Class::hkDebugDisplay_displayGeometry(int geometries, int color, int id, int tag) {
+    displayGeometry_Class* self = this;
 
-    DAT_00fdf05c(self->m_14);
+    g_pEnterCriticalSection(self->m_14);
 
     int index = 0;
     while (index < self->m_iThirdValue) {
-        FUN_00c991c0_Interface* object = self->m_8[index];
+        hkDebugDisplay_Interface* object = self->m_8[index];
         object->slot38(geometries, color, id, tag);
         ++index;
     }
 
-    DAT_00fdf100(self->m_14);
+    __imp__LeaveCriticalSection_00fdf100(self->m_14);
 }
 
 struct HavokHelper {
@@ -4327,7 +4331,7 @@ void HavokHelper::hkDebugDisplayHandler_displayFrame(const hkQuaternion& aQuat, 
     DrawAxes(rot, afValue, aiArg3, aiArg4);
 }
 
-namespace fnv_00c99eb0 {
+namespace fnv_hkDebugDisplay {
 struct FNV_Allocator {
     virtual void reserved();
     virtual void* allocate(unsigned int bytes);
@@ -4343,8 +4347,8 @@ FNV_AllocatorContext* __cdecl hkMemoryRouter_getInstance();
 struct FNV_Subobject {
     void* hkCriticalSection_ctor(unsigned int value);
 };
-extern void* DAT_010c69cc;
-struct FUN_00c99eb0 {
+extern void* hkDebugDisplay_vtable;
+struct hkDebugDisplay_Class {
     void* m_ppVirtualMethodTable;
     unsigned short m_04;
     unsigned short m_flag06;
@@ -4352,14 +4356,15 @@ struct FUN_00c99eb0 {
     unsigned int m_0C;
     unsigned int m_10;
     void* m_14;
-    FUN_00c99eb0();
+    hkDebugDisplay_Class();
 };
-// Initialises the object's fields, allocates 0x18 bytes from the allocator and stores the result of FUN_00cf6da0(1000) in m_14.
+// Initialises the object's fields, allocates 0x18 bytes from the allocator and stores the result of hkCriticalSection_View(1000) in m_14.
 // @fnv 0x00c99eb0
+// src: XBOX_RETAIL_PDB 0x00c99eb0
 // pdb: hkDebugDisplay::hkDebugDisplay | hkDebugDisplay.obj | retail, object-file gap fill, high
-FUN_00c99eb0::FUN_00c99eb0() {
+hkDebugDisplay_Class::hkDebugDisplay_Class() {
     m_flag06 = 1;
-    m_ppVirtualMethodTable = &DAT_010c69cc;
+    m_ppVirtualMethodTable = &hkDebugDisplay_vtable;
     m_08 = 0;
     m_0C = 0;
     m_10 = 0x80000000u;
@@ -4370,9 +4375,9 @@ FUN_00c99eb0::FUN_00c99eb0() {
         : 0;
     m_14 = pSubobject;
 }
-}  // namespace fnv_00c99eb0
+}  // namespace fnv_hkDebugDisplay
 
-struct FUN_00ca8420_Local {
+struct hkpRigidBody_Local {
     unsigned char unk00;
     unsigned int unk04;
     unsigned char unk08;
@@ -4380,7 +4385,7 @@ struct FUN_00ca8420_Local {
     unsigned char unk0A;
 };
 
-struct FUN_00ca8420_Target {
+struct hkpRigidBody_Target {
     void* unk00;
     void* unk04;
     void* unk08;
@@ -4420,13 +4425,13 @@ struct FUN_00ca8420_Target {
     int unk90;
     int unk94;
 
-    void __thiscall hkpWorld_queueOperation(FUN_00ca8420_Local* local);
+    void __thiscall hkpWorld_queueOperation(hkpRigidBody_Local* local);
 };
 
-struct FUN_00ca8420_Class {
+struct hkpRigidBody_View {
     void* unk00;
     void* unk04;
-    FUN_00ca8420_Target* unk08;
+    hkpRigidBody_Target* unk08;
 
     void __thiscall hkpRigidBody_setMotionType(int newState, int preferredActivationState, int collisionFilterUpdateMode);
 };
@@ -4436,14 +4441,14 @@ void __cdecl hkpWorldCallbackUtil_fireEntitySetMotionType(void* param1, void* pa
 void __cdecl hkpEntityCallbackUtil_fireEntitySetMotionType(void* entity);
 
 // @fnv 0x00ca8420
-// src: HAVOK_LIB 0x00ca8420
+// src: XBOX_RETAIL_PDB 0x00ca8420
 // pdb: hkpRigidBody::setMotionType | hkpRigidBody.obj | retail, upstream name already matches, high
 // pdb params: newState, preferredActivationState, collisionFilterUpdateMode
 // pdb locals: op
-void __thiscall FUN_00ca8420_Class::hkpRigidBody_setMotionType(int newState, int preferredActivationState, int collisionFilterUpdateMode)
+void __thiscall hkpRigidBody_View::hkpRigidBody_setMotionType(int newState, int preferredActivationState, int collisionFilterUpdateMode)
 {
     if (unk08 != 0 && unk08->unk94 != 0) {
-        FUN_00ca8420_Local local;
+        hkpRigidBody_Local local;
         local.unk08 = (unsigned char)newState;
         local.unk09 = (unsigned char)preferredActivationState;
         local.unk00 = 4;
@@ -4521,7 +4526,7 @@ public:
 };
 
 // @fnv 0x00ca8a80
-// src: HAVOK_LIB 0x00ca8a80
+// src: XBOX_RETAIL_PDB 0x00ca8a80
 // pdb: hkpRigidBody::applyLinearImpulseAsCriticalOperation | hkpRigidBody.obj | retail, upstream name already matches, high
 // pdb params: imp
 // pdb locals: op
@@ -4536,19 +4541,19 @@ void EntityVelocityAccess::hkpRigidBody_applyLinearImpulseAsCriticalOperation(co
         ((hkpWorldCA8A*)m_world)->hkpWorld_queueOperation(kOp);
         return;
     }
-    activate_00c9c1d0();
+    Update_00c9c1d0();
     ((hkpMotionCA8A*)&m_motion)->SetTranslationalVelocity(imp);
 }
 
-struct FUN_00ca94c0_Ctx {
+struct hkpPhantom_Ctx {
     void* self;
     unsigned int arg;
     unsigned int result;
 };
-struct FUN_00ca94c0_Elem {
-    virtual void Visit(FUN_00ca94c0_Ctx* ctx);
+struct hkpPhantom_Elem {
+    virtual void Visit(hkpPhantom_Ctx* ctx);
 };
-struct FUN_00ca94c0_Class {
+struct hkpPhantom_View {
     int unk00;
     int unk04;
     int unk08;
@@ -4584,18 +4589,18 @@ struct FUN_00ca94c0_Class {
     int unk80;
     int unk84;
     int unk88;
-    FUN_00ca94c0_Elem** m_pElements;
+    hkpPhantom_Elem** m_pElements;
     int m_uiItemCount;
     int hkpPhantom_fireCollidableAdded(unsigned int collidable);
 };
 // Iterates the element array backwards, calling Visit on each non-null element with a context holding self and arg, and returns the accumulated result.
 // @fnv 0x00ca94c0
-// src: HAVOK_LIB 0x00ca94c0
+// src: XBOX_RETAIL_PDB 0x00ca94c0
 // pdb: hkpPhantom::fireCollidableAdded | bhkAvoidBox.obj | retail, upstream name already matches, high
 // pdb params: collidable
 // pdb locals: event, i
-int FUN_00ca94c0_Class::hkpPhantom_fireCollidableAdded(unsigned int collidable) {
-    FUN_00ca94c0_Ctx ctx;
+int hkpPhantom_View::hkpPhantom_fireCollidableAdded(unsigned int collidable) {
+    hkpPhantom_Ctx ctx;
     ctx.self = this;
     ctx.arg = collidable;
     ctx.result = 0;
@@ -4603,7 +4608,7 @@ int FUN_00ca94c0_Class::hkpPhantom_fireCollidableAdded(unsigned int collidable) 
     if (i >= 0) {
         do {
             if (m_pElements[i]) {
-                FUN_00ca94c0_Elem** slot = &m_pElements[i];
+                hkpPhantom_Elem** slot = &m_pElements[i];
                 (*slot)->Visit(&ctx);
             }
         } while (--i >= 0);
@@ -4612,8 +4617,8 @@ int FUN_00ca94c0_Class::hkpPhantom_fireCollidableAdded(unsigned int collidable) 
 }
 
 struct Allocator9 { void* __thiscall Game_DoHeapAlloc(unsigned int size); };
-extern Allocator9 DAT_011f6238;
-extern "C" int DAT_010c5dc0;
+extern Allocator9 g_memoryManager_011f6238_2;
+extern "C" int hkLimitedHingeConstraintCinfo_vtable;
 extern __declspec(thread) unsigned char threadContext9;
 struct Guard9 {
     int previous;
@@ -4641,14 +4646,14 @@ int* Class9::GetOrCreateData(unsigned char* wasEmpty) {
     Guard9 guard;
     *wasEmpty = (data == 0);
     if (*wasEmpty) {
-        Node9* allocated = (Node9*)DAT_011f6238.Game_DoHeapAlloc(20);
+        Node9* allocated = (Node9*)g_memoryManager_011f6238_2.Game_DoHeapAlloc(20);
         int* nextData;
         if (allocated) {
             int* contents = &allocated->value;
             allocated->references = 1;
             allocated->previous = 0;
             allocated->next = 0;
-            allocated->vtable = &DAT_010c5dc0;
+            allocated->vtable = &hkLimitedHingeConstraintCinfo_vtable;
             *contents = 0;
             nextData = contents;
         } else nextData = 0;
@@ -4699,7 +4704,7 @@ inline void ByteSwapBlk(Blk40& blk)
     SwapEndianBlocks(&blk);
 }
 
-struct FUN_00d1df70 {
+struct hkReferencedObject_View {
     void removeReference();
 };
 
@@ -4708,7 +4713,7 @@ struct MotorConstraintStreamStorage : ConstraintStreamStorage {
     void SetReferencedObject(hkReferencedObject* obj);
 };
 
-struct FUN_00d53200_class {
+struct LoadBinary_Class_00d53200 {
     void* m_unk00;
     MotorConstraintStreamStorage* m_data;
 
@@ -4720,7 +4725,7 @@ struct FUN_00d53200_class {
 
 // Reads the object's data blocks and floats from the stream, byte-swaps them when needed, and loads a referenced object for stream versions above 0x1d.
 // @fnv 0x00caa6a0
-void FUN_00d53200_class::ReadFromStream(void* streamContext)
+void LoadBinary_Class_00d53200::ReadFromStream(void* streamContext)
 {
     NiStream& stream = *(NiStream*)streamContext;
     hkConstraintCinfo_LoadBinary(stream);
@@ -4744,7 +4749,7 @@ void FUN_00d53200_class::ReadFromStream(void* streamContext)
         data->SetReferencedObject(obj);
         if (obj) {
             ReadBinaryValue(stream, data->m_a2);
-            ((FUN_00d1df70*)obj)->removeReference();
+            ((hkReferencedObject_View*)obj)->removeReference();
         }
     }
 
@@ -4942,12 +4947,12 @@ char* NiGetViewerString_00a7d5e0(const char*,const char*);
 struct Strings {
  void* unk00; char** unk04;
  unsigned short unk08,unk0A,unk0C,unk0E;
- void FUN_0096ad30(unsigned);
- void FUN_0096ae90(unsigned,char*&);
+ void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned);
+ void SetAt_0096ae90(unsigned,char*&);
  void Append(char* text) {
   unsigned n=unk0A;
-  if(n>=unk08) FUN_0096ad30(n+unk0E);
-  FUN_0096ae90(n,text);
+  if(n>=unk08) NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(n+unk0E);
+  SetAt_0096ae90(n,text);
  }
 };
 struct Constraint {
@@ -4994,6 +4999,7 @@ struct Owner {
  void AppendConstraintToStrings(Strings*);
 };
 // @fnv 0x00caa960
+// src: XBOX_DEBUG_PDB 0x00caa960
 // pdb: hkLimitedHingeConstraintCinfo::GetViewerStrings | bhkLimitedHingeConstraint.obj | debug, unique string literal, high
 // pdb params: apStrings
 // pdb locals: tempMemContext, pd, pnt
@@ -5004,15 +5010,15 @@ void Owner::AppendConstraintToStrings(Strings* apStrings) {
  if(constraint) {
   NiPoint3 temp;
   HK2NINS(temp,constraint->unk50);
-  apStrings->Append(temp.GetViewerString_00a59af0("PivotInA"));
+  apStrings->Append(temp.NiPoint3_GetViewerString("PivotInA"));
   HK2NINS(temp,constraint->unk90);
-  apStrings->Append(temp.GetViewerString_00a59af0("PivotInB"));
+  apStrings->Append(temp.NiPoint3_GetViewerString("PivotInB"));
   HK2NINS(temp,constraint->unk60);
-  apStrings->Append(temp.GetViewerString_00a59af0("AxleInB"));
+  apStrings->Append(temp.NiPoint3_GetViewerString("AxleInB"));
   HK2NINS(temp,constraint->unk30);
-  apStrings->Append(temp.GetViewerString_00a59af0("Perp2AxleInA1"));
+  apStrings->Append(temp.NiPoint3_GetViewerString("Perp2AxleInA1"));
   HK2NINS(temp,constraint->unk40);
-  apStrings->Append(temp.GetViewerString_00a59af0("Perp2AxleInA2"));
+  apStrings->Append(temp.NiPoint3_GetViewerString("Perp2AxleInA2"));
   apStrings->Append(NiGetViewerString_00a7d550("MinAngle",float(constraint->unkC4*57.2957763671875)));
   apStrings->Append(NiGetViewerString_00a7d550("MaxAngle",float(constraint->unkC8*57.2957763671875)));
   apStrings->Append(NiGetViewerString_00a7d550("MaxFrictionTrq",constraint->unkBC));
@@ -5050,14 +5056,14 @@ public:
     virtual void d0() = 0;
 };
 
-class FUN_00cbfba0 : public hkRefObjCBFB, public hkListenerACBFB, public hkListenerBCBFB, public hkListenerCCBFB, public hkListenerDCBFB {
+class hkpCollisionFilter_View : public hkRefObjCBFB, public hkListenerACBFB, public hkListenerBCBFB, public hkListenerCCBFB, public hkListenerDCBFB {
 public:
     int unk18;
     int unk1C;
     int m_20;
 
-    FUN_00cbfba0() throw();
-    virtual ~FUN_00cbfba0() throw();
+    hkpCollisionFilter_View() throw();
+    virtual ~hkpCollisionFilter_View() throw();
     virtual void a0();
     virtual void b0();
     virtual void c0();
@@ -5066,7 +5072,8 @@ public:
 
 // Initializes the object's m_20 field to 0.
 // @fnv 0x00cbfba0
-FUN_00cbfba0::FUN_00cbfba0() throw()
+// src: GUESS 0x00cbfba0 (confidence: low)
+hkpCollisionFilter_View::hkpCollisionFilter_View() throw()
     : m_20(0)
 {
 }
@@ -5184,8 +5191,8 @@ struct Guard676 {
 };
 
 extern GC676* bhkWorldObject_GetProperty(GC676* out, Elem676* obj, void* rtti);
-extern void* FUN_00ec61c0(void* dst, int value, unsigned int size);
-extern unsigned char DAT_01267b70;
+extern void* _fnv_zlib_memset_00ec61c0(void* dst, int value, unsigned int size);
+extern unsigned char bhkNiCollisionObject_ms_RTTI;
 
 // Caps the count at 200, then for each array element updates it via the v37 queue, calls g36, removes its reference, and finally zeroes the array and count.
 // @fnv 0x00c676e0
@@ -5219,7 +5226,7 @@ body_cont:
                 ;
                 Elem676* e2 = m_aiIndexedValues[i];
                 GC676 slot;
-                GC676* r = bhkWorldObject_GetProperty(&slot, e2, &DAT_01267b70);
+                GC676* r = bhkWorldObject_GetProperty(&slot, e2, &bhkNiCollisionObject_ms_RTTI);
                 GCObj676* o = (GCObj676*)r->m_p;
                 if (o != 0)
                 {
@@ -5228,7 +5235,7 @@ body_cont:
                 }
                 m_aiIndexedValues[i]->removeReference();
             }
-            FUN_00ec61c0(m_aiIndexedValues, 0, m_uiItemCount * 4);
+            _fnv_zlib_memset_00ec61c0(m_aiIndexedValues, 0, m_uiItemCount * 4);
             m_uiItemCount = 0;
         }
     }
@@ -5249,7 +5256,7 @@ struct HkWorldC68BF0 {
     BoolC68BF0 ProcessTarget(EntityC68BF0* pkEntity);
 };
 struct EntityC68BF0 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
     int unk00;
     int unk04;
     int unk08;
@@ -5343,7 +5350,7 @@ bool WorldC68BF0::bhkWorld_Remove(EntityC68BF0* pkEntity)
                 ClearReferences();
                 FlushEntries();
             }
-            pkEntity->FUN_00c90510();
+            pkEntity->hkReferencedObject_addReference();
             m_ppkPendingAdds[m_uiNumPendingAdds] = pkEntity;
             m_uiNumPendingAdds++;
             bResult = true;
@@ -5359,35 +5366,35 @@ bool WorldC68BF0::bhkWorld_Remove(EntityC68BF0* pkEntity)
     return bResult;
 }
 
-struct FUN_00c91000_Class
+struct SetVectorAt10_Class
 {
     LocalM128 m_iWordAt00;
     LocalM128 m_10;
 
-    void __thiscall UpdateFields_00c91000(const LocalM128* value);
+    void __thiscall SetVectorAt10(const LocalM128* value);
 };
 
 // @fnv 0x00c91000
 // src: GUESS 0x00c91000 (confidence: low)
-void FUN_00c91000_Class::UpdateFields_00c91000(const LocalM128* value)
+void SetVectorAt10_Class::SetVectorAt10(const LocalM128* value)
 {
     m_10 = *value;
 }
 
-struct FUN_00c91620_Target;
+struct hkReferencedObject_Target;
 
-struct FUN_00c91620_Args {
+struct hkpWorld_Args {
     unsigned char type;
-    FUN_00c91620_Target* target;
+    hkReferencedObject_Target* target;
 };
 
-struct FUN_00c91620_Aux {
+struct hkpCollidable_BoundingVolumeData_Aux {
     void* m_00; void* m_04; void* m_08; void* m_0c;
     void* m_10; void* m_14; void* m_18; void* m_1c; void* m_20;
     void FreeStorage();
 };
 
-struct FUN_00c91620_Target {
+struct hkReferencedObject_Target {
     virtual void vf00(); virtual void vf04(); virtual void vf08();
     virtual void vf0c(); virtual void vf10(); virtual void vf14();
 
@@ -5395,13 +5402,13 @@ struct FUN_00c91620_Target {
     void* m_08; void* m_0c; void* m_10; void* m_14;
     void* m_18; void* m_1c; void* m_20; void* m_24;
     void* m_28; void* m_2c;
-    FUN_00c91620_Aux m_30;
+    hkpCollidable_BoundingVolumeData_Aux m_30;
     int m_54;
 
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
-struct FUN_00c91620_Class {
+struct removeEntity_Class {
     void* m_00; void* m_04; void* m_08; void* m_0c;
     void* m_10; void* m_14; void* m_18; void* m_1c;
     void* m_20; void* m_24; void* m_28; void* m_2c;
@@ -5418,27 +5425,28 @@ struct FUN_00c91620_Class {
     unsigned char m_9d;
     void* m_a0;
     int m_a4;
-    void hkpWorld_queueOperation(FUN_00c91620_Args* args);
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
-    unsigned char* ProcessTarget(unsigned char* result, FUN_00c91620_Target* target);
+    void hkpWorld_queueOperation(hkpWorld_Args* args);
+    void ExecutePendingOperations_Class();
+    void ExecutePendingOperationQueues_00c91140();
+    unsigned char* ProcessTarget(unsigned char* result, hkReferencedObject_Target* target);
 };
 
-void __cdecl hkpWorldOperationUtil_removeEntityBP(FUN_00c91620_Class* self, FUN_00c91620_Target* entity);
-void __cdecl hkpWorldCallbackUtil_fireEntityRemoved(FUN_00c91620_Class* self, FUN_00c91620_Target* target);
-void __cdecl hkpEntityCallbackUtil_fireEntityRemoved(FUN_00c91620_Target* entity);
-void __cdecl hkpWorldOperationUtil_removeEntitySI(FUN_00c91620_Class* self, FUN_00c91620_Target* entity);
+void __cdecl hkpWorldOperationUtil_removeEntityBP(removeEntity_Class* self, hkReferencedObject_Target* entity);
+void __cdecl hkpWorldCallbackUtil_fireEntityRemoved(removeEntity_Class* self, hkReferencedObject_Target* target);
+void __cdecl hkpEntityCallbackUtil_fireEntityRemoved(hkReferencedObject_Target* entity);
+void __cdecl hkpWorldOperationUtil_removeEntitySI(removeEntity_Class* self, hkReferencedObject_Target* entity);
 
-// If m_94 is nonzero, calls FUN_00c91160 with type 2 and writes 0 to *result; otherwise runs the helper calls on target and writes 1 to *result.
+// If m_94 is nonzero, calls hkpWorld_queueOperation with type 2 and writes 0 to *result; otherwise runs the helper calls on target and writes 1 to *result.
 // @fnv 0x00c91620
+// src: XBOX_RETAIL_PDB 0x00c91620
 // pdb: hkpWorld::removeEntity | hkpWorld.obj | retail, call graph, high
 // pdb params: entity
 // pdb locals: op, assertBuf, ostr
-unsigned char* FUN_00c91620_Class::ProcessTarget(
-    unsigned char* result, FUN_00c91620_Target* target)
+unsigned char* removeEntity_Class::ProcessTarget(
+    unsigned char* result, hkReferencedObject_Target* target)
 {
     if (m_94 != 0) {
-        FUN_00c91620_Args args;
+        hkpWorld_Args args;
         args.type = 2;
         args.target = target;
         hkpWorld_queueOperation(&args);
@@ -5460,23 +5468,23 @@ unsigned char* FUN_00c91620_Class::ProcessTarget(
     if (target->m_04 == 0) {
         target->vf14();
     }
-    target->FUN_00c905b0();
+    target->hkReferencedObject_removeReference();
 
     --m_94;
     m_9d = 1;
 
     if (m_94 == 0 && m_9c == 0) {
         if (m_8c != 0)
-            FUN_00c91120();
+            ExecutePendingOperations_Class();
         if (m_a4 == 1 && m_90 != 0)
-            UpdateFields_00c91140();
+            ExecutePendingOperationQueues_00c91140();
     }
     *result = 1;
     return result;
 }
 
 
-class hkWorldXc91700 {
+class hkpWorld_hkWorldX {
 public:
     int unk000[71];
     hkArray<void*> m_entries;
@@ -5486,11 +5494,11 @@ public:
 
 // Sets the array slot containing the given entry to null by looking up its index in m_entries.
 // @fnv 0x00c91700
-// src: HAVOK_LIB 0x00c91700
+// src: XBOX_DEBUG_PDB 0x00c91700
 // pdb: hkpWorld::removeActionListener | hkpWorld.obj | debug, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
-void hkWorldXc91700::hkpWorld_removeActionListener(void* worldListener)
+void hkpWorld_hkWorldX::hkpWorld_removeActionListener(void* worldListener)
 {
     m_entries.m_data[m_entries.indexOf(worldListener)] = 0;
 }
@@ -5506,7 +5514,7 @@ public:
 
 // Sets the entry at the index found by indexOf to 0, clearing it from the m_entries array.
 // @fnv 0x00c91750
-// src: HAVOK_LIB 0x00c91750
+// src: XBOX_DEBUG_PDB 0x00c91750
 // pdb: hkpWorld::removeConstraintListener | hkpWorld.obj | debug, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
@@ -5526,7 +5534,7 @@ public:
 
 // Sets the m_entries slot at indexOf(entry) to null.
 // @fnv 0x00c917a0
-// src: HAVOK_LIB 0x00c917a0
+// src: XBOX_DEBUG_PDB 0x00c917a0
 // pdb: hkpWorld::removeEntityListener | hkpWorld.obj | debug, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
@@ -5546,7 +5554,7 @@ public:
 
 // Sets the array slot containing the given entry to null.
 // @fnv 0x00c917f0
-// src: HAVOK_LIB 0x00c917f0
+// src: XBOX_DEBUG_PDB 0x00c917f0
 // pdb: hkpWorld::removePhantomListener | hkpWorld.obj | debug, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
@@ -5566,7 +5574,7 @@ public:
 
 // Sets the array slot at indexOf(entry) to 0, clearing the entry from m_entries.
 // @fnv 0x00c91890
-// src: HAVOK_LIB 0x00c91890
+// src: XBOX_DEBUG_PDB 0x00c91890
 // pdb: hkpWorld::removeWorldPostCollideListener | hkpWorld.obj | debug, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
@@ -5576,7 +5584,7 @@ void hkWorldC918::hkpWorld_removeWorldPostCollideListener(void* worldListener)
 }
 
 
-class hkWorldXc91930 {
+class removeWorldPostIntegrateListener_hkWorldX {
 public:
     int unk000[92];
     hkArray<void*> m_entries;
@@ -5586,17 +5594,17 @@ public:
 
 // Sets the entry at the index found by indexOf to 0, clearing the slot in the m_entries array.
 // @fnv 0x00c91930
-// src: HAVOK_LIB 0x00c91930
+// src: XBOX_DEBUG_PDB 0x00c91930
 // pdb: hkpWorld::removeWorldPostIntegrateListener | hkpWorld.obj | debug, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
-void hkWorldXc91930::hkpWorld_removeWorldPostIntegrateListener(void* worldListener)
+void removeWorldPostIntegrateListener_hkWorldX::hkpWorld_removeWorldPostIntegrateListener(void* worldListener)
 {
     m_entries.m_data[m_entries.indexOf(worldListener)] = 0;
 }
 
 
-class hkWorldXc91980 {
+class removeIslandPostCollideListener_hkWorldX {
 public:
     int unk000[101];
     hkArray<void*> m_entries;
@@ -5606,17 +5614,17 @@ public:
 
 // Sets the entry at the index found by indexOf to 0, clearing it from the m_entries array.
 // @fnv 0x00c91980
-// src: HAVOK_LIB 0x00c91980
+// src: XBOX_DEBUG_PDB 0x00c91980
 // pdb: hkpWorld::removeIslandPostCollideListener | hkpWorld.obj | debug, upstream name already matches, high
 // pdb params: islandListener
 // pdb locals: assertBuf, ostr
-void hkWorldXc91980::hkpWorld_removeIslandPostCollideListener(void* islandListener)
+void removeIslandPostCollideListener_hkWorldX::hkpWorld_removeIslandPostCollideListener(void* islandListener)
 {
     m_entries.m_data[m_entries.indexOf(islandListener)] = 0;
 }
 
 
-class hkWorldXc91a20 {
+class removeContactListener_hkWorldX {
 public:
     int unk000[104];
     hkArray<void*> m_entries;
@@ -5626,17 +5634,17 @@ public:
 
 // Sets the entry at the index found by indexOf to 0, clearing the slot in m_entries.
 // @fnv 0x00c91a20
-// src: HAVOK_LIB 0x00c91a20
+// src: XBOX_DEBUG_PDB 0x00c91a20
 // pdb: hkpWorld::removeContactListener | hkpWorld.obj | debug, upstream name already matches, high
 // pdb params: collisionListener
 // pdb locals: assertBuf, ostr
-void hkWorldXc91a20::hkpWorld_removeContactListener(void* collisionListener)
+void removeContactListener_hkWorldX::hkpWorld_removeContactListener(void* collisionListener)
 {
     m_entries.m_data[m_entries.indexOf(collisionListener)] = 0;
 }
 
 
-class hkWorldXc91a70 {
+class removeWorldDeletionListener_hkWorldX {
 public:
     int unk000[83];
     hkArray<void*> m_entries;
@@ -5646,17 +5654,17 @@ public:
 
 // Sets the m_entries slot at indexOf(entry) to null.
 // @fnv 0x00c91a70
-// src: HAVOK_LIB 0x00c91a70
+// src: XBOX_DEBUG_PDB 0x00c91a70
 // pdb: hkpWorld::removeWorldDeletionListener | hkpWorld.obj | debug, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
-void hkWorldXc91a70::hkpWorld_removeWorldDeletionListener(void* worldListener)
+void removeWorldDeletionListener_hkWorldX::hkpWorld_removeWorldDeletionListener(void* worldListener)
 {
     m_entries.m_data[m_entries.indexOf(worldListener)] = 0;
 }
 
 
-class hkWorldXc91ac0 {
+class removeContactImpulseLimitBreachedListener_hkWorldX {
 public:
     int unk000[107];
     hkArray<void*> m_entries;
@@ -5666,11 +5674,11 @@ public:
 
 // Sets the entry at the index found by indexOf to null.
 // @fnv 0x00c91ac0
-// src: HAVOK_LIB 0x00c91ac0
+// src: XBOX_DEBUG_PDB 0x00c91ac0
 // pdb: hkpWorld::removeContactImpulseLimitBreachedListener | hkpWorld.obj | debug, upstream name already matches, high
 // pdb params: listener
 // pdb locals: assertBuf, ostr
-void hkWorldXc91ac0::hkpWorld_removeContactImpulseLimitBreachedListener(void* listener)
+void removeContactImpulseLimitBreachedListener_hkWorldX::hkpWorld_removeContactImpulseLimitBreachedListener(void* listener)
 {
     m_entries.m_data[m_entries.indexOf(listener)] = 0;
 }
@@ -5802,7 +5810,7 @@ struct hkpWorldHelper : hkpWorld {
     void hkpWorld_castRayMt(RayCastCommand* commandArray, int numCommands, JobQueue* jobQueue, ThreadPool* jobThreadPool, void* semaphore, int numCommandsPerJob);
 };
 
-// Splits the commands into jobs of numCommandsPerJob queued on jobQueue, runs the thread pool, then calls FUN_00d04380 on semaphore.
+// Splits the commands into jobs of numCommandsPerJob queued on jobQueue, runs the thread pool, then calls acquire on semaphore.
 // @fnv 0x00c92110
 // src: XBOX_RETAIL_PDB 0x00c92110
 // pdb: hkpWorld::castRayMt | hkpWorld.obj | retail, object-file gap fill, high
@@ -5838,7 +5846,7 @@ void hkpWorldHelper::hkpWorld_castRayMt(RayCastCommand* commandArray, int numCom
     ts->m_pThreadAllocator->Deallocate(jobHeader, sizeof(JobDoneHeader));
 }
 
-namespace fnv_00c92290 {
+namespace fnv_getClosestPointsMt {
 struct Allocator {
     virtual void v00();
     virtual void* Allocate(int size);
@@ -5965,7 +5973,7 @@ struct hkpWorldHelper : hkpWorld {
     void hkpWorld_getClosestPointsMt(ClosestPointsCommand* commandArray, int numCommands, JobQueue* jobQueue, ThreadPool* jobThreadPool, void* semaphore, int numCommandsPerJob);
 };
 
-// Splits commandArray into ClosestPointsJob batches, queues them on jobQueue, runs threadPool, calls FUN_00d04380(semaphore), and frees the job header.
+// Splits commandArray into ClosestPointsJob batches, queues them on jobQueue, runs threadPool, calls acquire(semaphore), and frees the job header.
 // @fnv 0x00c92290
 // src: XBOX_RETAIL_PDB 0x00c92290
 // pdb: hkpWorld::getClosestPointsMt | hkpWorld.obj | retail, object-file gap fill, high
@@ -6002,16 +6010,16 @@ void hkpWorldHelper::hkpWorld_getClosestPointsMt(ClosestPointsCommand* commandAr
     ts = (ThreadStorage*)hkMemoryRouter_getInstance();
     ts->m_pThreadAllocator->Deallocate(jobHeader, sizeof(JobDoneHeader));
 }
-}  // namespace fnv_00c92290
+}  // namespace fnv_getClosestPointsMt
 
 extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
-extern const char str_010c64b8[];
-extern const char str_010c41f8[];
-extern void* DAT_010c6488;
-extern float DAT_0104da4c;
+extern const char str_TtworldLinCast[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
+extern void* hkpWorldLinearCaster_vtable;
+extern float LC_EPS;
 struct TimerEntry { const char* name; unsigned int ticks; unsigned int unk08; };
 struct TimerBuffer { unsigned int unk00; TimerEntry* current; unsigned int unk08; TimerEntry* end; };
 struct __declspec(align(16)) LinearCaster {
@@ -6048,7 +6056,7 @@ struct __declspec(align(16)) LinearCaster {
     unsigned int unk78;
     unsigned int unk7C;
     float unk80;
-    void ComputeValues_00cfaed0(void*,void*,void*,void*,void*,int,int,void*,void*);
+    void S__LengthV(void*,void*,void*,void*,void*,int,int,void*,void*);
 };
 struct QueryTree {
     virtual void slot00(); virtual void slot04(); virtual void slot08(); virtual void slot0C();
@@ -6090,15 +6098,15 @@ struct CollisionInput {
 struct WorldQuery : hkpWorld { void hkpWorld_linearCast(void*,void*,void*,void*); };
 // Records a timer, then performs a collision cast via the KD-tree manager if enabled, otherwise via a linear caster, and records a second timer.
 // @fnv 0x00c92430
-// src: COMMUNITY 0x00c92430
+// src: XBOX_RETAIL_PDB 0x00c92430
 // pdb: hkpWorld::linearCast | hkpWorld.obj | retail, string-set bridge, high
 // pdb params: collA, input, castCollector, startPointCollector
 // pdb locals: linearCaster, assertBuf, ostr
 void WorldQuery::hkpWorld_linearCast(void* collA,void* b,void* castCollector,void* startPointCollector) {
-    TimerBuffer* timer = (TimerBuffer*)TlsGetValue(DAT_0126835c);
+    TimerBuffer* timer = (TimerBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
     TimerEntry* entry = timer->current;
     if (entry < timer->end) {
-        entry->name = str_010c64b8;
+        entry->name = str_TtworldLinCast;
         _ReadWriteBarrier();
         volatile unsigned int ticks = (unsigned int)__rdtsc();
         entry->ticks = ticks;
@@ -6110,15 +6118,15 @@ void WorldQuery::hkpWorld_linearCast(void* collA,void* b,void* castCollector,voi
         ((QueryTree*)m_kdTreeManager)->cast(collA,b,filter,input,input->unk70,castCollector,startPointCollector);
     } else {
         LinearCaster caster;
-        caster.unk80 = DAT_0104da4c;
-        caster.unk00 = &DAT_010c6488;
+        caster.unk80 = LC_EPS;
+        caster.unk00 = &hkpWorldLinearCaster_vtable;
         caster.unk24 = 0;
-        caster.ComputeValues_00cfaed0(m_broadPhase,collA,b,m_collisionFilter ? (char*)m_collisionFilter+8 : 0,m_collisionInput,((CollisionInput*)m_collisionInput)->unk70,0,castCollector,startPointCollector);
+        caster.S__LengthV(m_broadPhase,collA,b,m_collisionFilter ? (char*)m_collisionFilter+8 : 0,m_collisionInput,((CollisionInput*)m_collisionInput)->unk70,0,castCollector,startPointCollector);
     }
-    timer = (TimerBuffer*)TlsGetValue(DAT_0126835c);
+    timer = (TimerBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
     entry = timer->current;
     if (entry < timer->end) {
-        entry->name = str_010c41f8;
+        entry->name = g_CFFCF0TimerEnd_010c41f8_2;
         _ReadWriteBarrier();
         volatile unsigned int ticks = (unsigned int)__rdtsc();
         entry->ticks = ticks;
@@ -6126,7 +6134,7 @@ void WorldQuery::hkpWorld_linearCast(void* collA,void* b,void* castCollector,voi
     }
 }
 
-namespace fnv_00c92540 {
+namespace fnv_linearCastMt {
 struct Allocator {
     virtual void v00();
     virtual void* Allocate(int size);
@@ -6243,7 +6251,7 @@ struct hkpWorldHelper : hkpWorld {
     void hkpWorld_linearCastMt(LinearCastCommand* commandArray, int numCommands, JobQueue* jobQueue, ThreadPool* jobThreadPool, void* semaphore, int numCommandsPerJob);
 };
 
-// Splits the commands into jobs of numCommandsPerJob queued on jobQueue, runs the thread pool, then calls FUN_00d04380 on semaphore.
+// Splits the commands into jobs of numCommandsPerJob queued on jobQueue, runs the thread pool, then calls acquire on semaphore.
 // @fnv 0x00c92540
 // src: XBOX_RETAIL_PDB 0x00c92540
 // pdb: hkpWorld::linearCastMt | hkpWorld.obj | retail, object-file gap fill, high
@@ -6279,21 +6287,21 @@ void hkpWorldHelper::hkpWorld_linearCastMt(LinearCastCommand* commandArray, int 
     ts = (ThreadStorage*)hkMemoryRouter_getInstance();
     ts->m_pThreadAllocator->Deallocate(jobHeader, sizeof(JobDoneHeader));
 }
-}  // namespace fnv_00c92540
+}  // namespace fnv_linearCastMt
 
 extern "C" void __cdecl enumerateAllConstraintsInIsland(void* island, void* sys);
 
-struct zzVal_c92860 { void* v; };
+struct enumerateAllConstraintsInWorld_zzVal { void* v; };
 
-// Calls FUN_00c927f0 on each owner in m_owners1 and m_owners2 with the given value.
+// Calls enumerateAllConstraintsInIsland on each owner in m_owners1 and m_owners2 with the given value.
 // @fnv 0x00c92860
 // src: XBOX_RETAIL_PDB 0x00c92860
 // pdb: enumerateAllConstraintsInWorld | hkpWorld.obj | retail, object-file gap fill, high
 // pdb params: world, sys
-static __declspec(noinline) void enumerateAllConstraintsInWorld(FUN_00c928c0_Context* ctx, zzVal_c92860 sys)
+static __declspec(noinline) void enumerateAllConstraintsInWorld(enumerateAllActionsInWorld_Context* ctx, enumerateAllConstraintsInWorld_zzVal sys)
 {
     void* v = sys.v;
-    FUN_00c928c0_ActionOwner** p = ctx->m_owners1;
+    enumerateAllActionsInWorld_ActionOwner** p = ctx->m_owners1;
     while (p != ctx->m_owners1 + ctx->m_ownerCount1)
     {
         enumerateAllConstraintsInIsland(*p, v);
@@ -6308,14 +6316,14 @@ static __declspec(noinline) void enumerateAllConstraintsInWorld(FUN_00c928c0_Con
     }
 }
 
-FUN_00c928c0_Context* volatile zz_ctx_c92860 = 0;
-void* volatile zz_val_c92860 = 0;
+enumerateAllActionsInWorld_Context* volatile enumerateAllConstraintsInWorld_00c92860 = 0;
+void* volatile enumerateAllConstraintsInWorld_00c92860_2 = 0;
 
-void zz_call_c92860(void)
+void enumerateAllConstraintsInWorld_00c92860_3(void)
 {
-    zzVal_c92860 s;
-    s.v = zz_val_c92860;
-    enumerateAllConstraintsInWorld(zz_ctx_c92860, s);
+    enumerateAllConstraintsInWorld_zzVal s;
+    s.v = enumerateAllConstraintsInWorld_00c92860_2;
+    enumerateAllConstraintsInWorld(enumerateAllConstraintsInWorld_00c92860, s);
 }
 
 void __cdecl hkSmallArrayUtil__reserveMore(void* array, int sizeElem);
@@ -6371,9 +6379,9 @@ public:
 
 void __cdecl hkpWorldOperationUtil_mergeIslands(ListenerC92B* pkThis, WorldC92B* entityA, int* entityB);
 
-// Appends pkEntity to m_kActorEntries; moves it to the fixed island if its island's storage index is 0xffff, else calls FUN_00cb5570 if islands differ.
+// Appends pkEntity to m_kActorEntries; moves it to the fixed island if its island's storage index is 0xffff, else calls mergeIslands if islands differ.
 // @fnv 0x00c92bd0
-// src: HAVOK_LIB 0x00c92bd0
+// src: XBOX_RETAIL_PDB 0x00c92bd0
 // pdb: hkpWorld::attachActionToEntity | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: action, entity
 // pdb locals: assertBuf, ostr
@@ -6429,20 +6437,20 @@ public:
     {
         if (--m_iCriticalOperationsLockCount == 0 && !m_bBlockExecutingPendingOperations) {
             if (m_iPendingOperationCount)
-                FUN_00c91120();
+                ExecutePendingOperations_Class();
             if (m_iPendingOperationQueueCount == 1 && m_iQueuedOperationCount)
-                UpdateFields_00c91140();
+                ExecutePendingOperationQueues_00c91140();
         }
     }
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void ExecutePendingOperations_Class();
+    void ExecutePendingOperationQueues_00c91140();
     void hkpWorld_queueOperation(const RemoveActionOpC92C& kOp);
     void hkpWorld_removePhantom(hkpPhantom* phantom);
 };
 
 // Removes pkAction from the world's action list, either by queueing a deferred removal or by executing it immediately under a critical lock.
 // @fnv 0x00c92c70
-// src: HAVOK_LIB 0x00c92c70
+// src: XBOX_RETAIL_PDB 0x00c92c70
 // pdb: hkpWorld::removePhantom | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: phantom
 // pdb locals: assertBuf, ostr, op
@@ -6484,7 +6492,7 @@ __forceinline void copyAlignedWords(void* dst, const void* src)
     } while (++i < SIZE / 4);
 }
 
-class hkOwnerXc937a0 {
+class hkpWorld_hkOwnerX {
 public:
     int unk00[71];
     hkArray<void*> m_kNode;
@@ -6493,11 +6501,11 @@ public:
 };
 
 // @fnv 0x00c937a0
-// src: HAVOK_LIB 0x00c937a0
+// src: XBOX_RETAIL_PDB 0x00c937a0
 // pdb: hkpWorld::addActionListener | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
-void hkOwnerXc937a0::hkpWorld_addActionListener(void* worldListener)
+void hkpWorld_hkOwnerX::hkpWorld_addActionListener(void* worldListener)
 {
     m_kNode.pushBack(worldListener);
 }
@@ -6889,9 +6897,9 @@ struct ViolatedConstraintArrayC93 {
 };
 
 
-class FUN_00c93e50 : public hkReferencedObject {
+class BaseRelease_Class : public hkReferencedObject {
 public:
-    virtual ~FUN_00c93e50() throw();
+    virtual ~BaseRelease_Class() throw();
     void hkpWorld_removeAll() throw();
     hkBool IsEntityAdded(void* pkEntity) throw();
 
@@ -6977,14 +6985,14 @@ public:
     hkReferencedObject* m_pBroadPhaseBorder;
 };
 
-void __cdecl ClearSlotReference(FUN_00c93e50* pkWorld, WorldDeletableC93* pkIsland) throw();
-void __cdecl hkpWorldCallbackUtil_fireWorldDeleted(FUN_00c93e50* pkWorld) throw();
+void __cdecl ClearSlotReference(BaseRelease_Class* pkWorld, WorldDeletableC93* pkIsland) throw();
+void __cdecl hkpWorldCallbackUtil_fireWorldDeleted(BaseRelease_Class* pkWorld) throw();
 
-// Releases owned resources, removes references to simulation components, and calls FUN_00c93580 and FUN_00d00e80 during cleanup.
+// Releases owned resources, removes references to simulation components, and calls removeAll and fireWorldDeleted during cleanup.
 // @fnv 0x00c93e50
 // pdb: hkpWorld::~hkpWorld | hkpWorld.obj | retail, object-file run extension, low
 // pdb locals: assertBuf, ostr
-FUN_00c93e50::~FUN_00c93e50() throw()
+BaseRelease_Class::~BaseRelease_Class() throw()
 {
     delete m_pMultithreadedSimulationJobData;
 
@@ -7183,7 +7191,7 @@ public:
 };
 
 // @fnv 0x00c97370
-// src: HAVOK_LIB 0x00c97370
+// src: XBOX_RETAIL_PDB 0x00c97370
 // pdb: hkpWorld::addAction | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: action
 // pdb locals: entities, op, assertBuf, ostr
@@ -7242,29 +7250,29 @@ struct InfoC97E {
     int m_08;
 };
 
-class FUN_00cf3ea0 : public hkReferencedObject {
+class hkpConstraintInstance_View : public hkReferencedObject {
 public:
     int unk08[9];
     int m_2c;
     int unk30[2];
 
-    FUN_00cf3ea0(void* a1, void* a2, InfoC97E* a3, bool a4) throw();
+    hkpConstraintInstance_View(void* a1, void* a2, InfoC97E* a3, bool a4) throw();
 };
 
-class FUN_00c97e30_C {
+class createAndAddConstraintInstance_Class {
 public:
-    void hkpWorld_addConstraint(FUN_00cf3ea0* constraint);
-    FUN_00cf3ea0* hkpWorld_createAndAddConstraintInstance(void* bodyA, void* bodyB, InfoC97E* constraintData);
+    void hkpWorld_addConstraint(hkpConstraintInstance_View* constraint);
+    hkpConstraintInstance_View* hkpWorld_createAndAddConstraintInstance(void* bodyA, void* bodyB, InfoC97E* constraintData);
 };
 
-// Allocates a FUN_00cf3ea0 built from the arguments, copies a3->m_08 into its m_2c, passes it to FUN_00c97d30, and returns it.
+// Allocates a hkpConstraintInstance_View built from the arguments, copies a3->m_08 into its m_2c, passes it to addConstraint, and returns it.
 // @fnv 0x00c97e30
 // src: XBOX_RETAIL_PDB 0x00c97e30
 // pdb: hkpWorld::createAndAddConstraintInstance | hkpWorld.obj | retail, object-file gap fill, high
 // pdb params: bodyA, bodyB, constraintData
-FUN_00cf3ea0* FUN_00c97e30_C::hkpWorld_createAndAddConstraintInstance(void* bodyA, void* bodyB, InfoC97E* constraintData)
+hkpConstraintInstance_View* createAndAddConstraintInstance_Class::hkpWorld_createAndAddConstraintInstance(void* bodyA, void* bodyB, InfoC97E* constraintData)
 {
-    FUN_00cf3ea0* p = new FUN_00cf3ea0(bodyA, bodyB, constraintData, true);
+    hkpConstraintInstance_View* p = new hkpConstraintInstance_View(bodyA, bodyB, constraintData, true);
     p->m_2c = constraintData->m_08;
     hkpWorld_addConstraint(p);
     return p;
@@ -7300,11 +7308,11 @@ struct C97E80ActionChangeShell {
     void __thiscall RemoveReferenceFromSlots(hkpWorld* world);
 };
 struct C97E80ReleaseShell {
-    void __thiscall FUN_00c905b0();
+    void __thiscall hkReferencedObject_removeReference();
 };
 struct C97E80CleanupShell {
-    void __thiscall FUN_00c91120();
-    void __thiscall UpdateFields_00c91140();
+    void __thiscall ExecutePendingOperations_Class();
+    void __thiscall ExecutePendingOperationQueues_00c91140();
 };
 void __cdecl hkpWorldOperationUtil_removeConstraintImmediately(hkpWorld* world, C97E80Action* constraint, int flags);
 struct C97E80Return { bool m_iResultCode; };
@@ -7313,7 +7321,7 @@ struct C97E80World : hkpWorld {
 };
 // If m_iCriticalOperationsLockCount is nonzero, queues a type-9 pending operation and returns false; otherwise runs helper calls on action and returns true.
 // @fnv 0x00c97e80
-// src: HAVOK_LIB 0x00c97e80
+// src: XBOX_RETAIL_PDB 0x00c97e80
 // pdb: hkpWorld::removeConstraint | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: constraint
 // pdb locals: op, assertBuf, ostr
@@ -7332,17 +7340,17 @@ C97E80Return __thiscall C97E80World::hkpWorld_removeConstraint(C97E80Action* con
         ((C97E80Owner*)constraint->m_owner44)->m_pOwningWorld == this) {
         ((C97E80RemoveShell*)this)->RemoveActionFromWorld(constraint->m_owner44);
     }
-    ((RefObj*)constraint)->FUN_00c90510();
+    ((RefObj*)constraint)->hkReferencedObject_addReference();
     hkpWorldOperationUtil_removeConstraintImmediately(this, constraint, 1);
     ((C97E80ActionChangeShell*)constraint)->RemoveReferenceFromSlots(this);
-    ((C97E80ReleaseShell*)constraint)->FUN_00c905b0();
+    ((C97E80ReleaseShell*)constraint)->hkReferencedObject_removeReference();
     --m_criticalOperationsLockCount;
     if (m_criticalOperationsLockCount == 0 && !m_blockExecutingPendingOperations) {
         if (m_pendingOperationsCount) {
-            ((C97E80CleanupShell*)this)->FUN_00c91120();
+            ((C97E80CleanupShell*)this)->ExecutePendingOperations_Class();
         }
         if (m_pendingOperationQueueCount == 1 && m_pendingBodyOperationsCount) {
-            ((C97E80CleanupShell*)this)->UpdateFields_00c91140();
+            ((C97E80CleanupShell*)this)->ExecutePendingOperationQueues_00c91140();
         }
     }
     C97E80Return r = {true};
@@ -7357,30 +7365,30 @@ float __cdecl NiMax(float fA, float fB)
     return (fA > fB) ? fA : fB;
 }
 
-struct __declspec(align(16)) FUN_00c987e0_Pose {
+struct __declspec(align(16)) DisplayLineModelSpace_Pose {
     hkVector4 translation;
     hkQuaternion rotation;
     hkVector4 scale;
     void SetFromInput_Thunk(int a1);
 };
-struct FUN_00c98780_Obj {
-    void hkDebugDisplay_displayLineModelSpace(FUN_00c987e0_Pose* pose, int a2,int a3,int a4,int a5,int a6);
+struct hkDebugDisplay_displayLineModelSpace_Class_00c98780 {
+    void hkDebugDisplay_displayLineModelSpace(DisplayLineModelSpace_Pose* pose, int a2,int a3,int a4,int a5,int a6);
 };
-struct FUN_00c987e0_Cls {
-    void UpdateFields_00c987e0(int a1,int a2,int a3,int a4,int a5,int a6);
+struct DisplayLineModelSpace_Class {
+    void DisplayLineModelSpace(int a1,int a2,int a3,int a4,int a5,int a6);
 };
-// Builds a pose via FUN_00ce52e0(a1) and passes its address with a2 through a6 to FUN_00c98780 on this.
+// Builds a pose via SetFromInput_Thunk(a1) and passes its address with a2 through a6 to hkDebugDisplay_displayLineModelSpace on this.
 // @fnv 0x00c987e0
-// src: GUESS 0x00c987e0 (confidence: low)
+// src: GUESS 0x00c987e0 (confidence: medium)
 // pdb: hkDebugDisplay::displayLineModelSpace | hkDebugDisplay.obj | retail, object-file run extension, low
 // pdb params: worldFromModel, start, end, color, id, tag
 // pdb locals: startWorld, endWorld
-void FUN_00c987e0_Cls::UpdateFields_00c987e0(int a1,int a2,int a3,int a4,int a5,int a6)
+void DisplayLineModelSpace_Class::DisplayLineModelSpace(int a1,int a2,int a3,int a4,int a5,int a6)
 {
     struct __declspec(align(16)) { LocalM128 x, y, z; } poseStorage;
-    FUN_00c987e0_Pose& pose = *(FUN_00c987e0_Pose*)&poseStorage;
+    DisplayLineModelSpace_Pose& pose = *(DisplayLineModelSpace_Pose*)&poseStorage;
     pose.SetFromInput_Thunk(a1);
-    reinterpret_cast<FUN_00c98780_Obj*>(this)->hkDebugDisplay_displayLineModelSpace(&pose,a2,a3,a4,a5,a6);
+    reinterpret_cast<hkDebugDisplay_displayLineModelSpace_Class_00c98780*>(this)->hkDebugDisplay_displayLineModelSpace(&pose,a2,a3,a4,a5,a6);
 }
 
 struct __declspec(align(16)) EC98BE0Vector {
@@ -7388,38 +7396,38 @@ struct __declspec(align(16)) EC98BE0Vector {
     float y;
     float z;
     float w;
-    void __thiscall FUN_00c7f7a0(int a, int b);
+    void __thiscall SetTransformedPoint(int a, int b);
 };
 struct EC98BE0Owner {
     void __thiscall DrawAxisLines(EC98BE0Vector* position, float scalar, int a, int b, int c);
     void __thiscall DrawAxisLinesAtPosition(int x, int y, float scalar, int a, int b, int c);
 };
-// Constructs a position vector from x and y, then calls FUN_00c98b60 with that position, scalar, and the remaining arguments.
+// Constructs a position vector from x and y, then calls DrawAxisLines with that position, scalar, and the remaining arguments.
 // @fnv 0x00c98be0
 // src: GUESS 0x00c98be0 (confidence: medium)
 void EC98BE0Owner::DrawAxisLinesAtPosition(int x, int y, float scalar, int a, int b, int c)
 {
     EC98BE0Vector position;
-    position.FUN_00c7f7a0(x, y);
+    position.SetTransformedPoint(x, y);
     DrawAxisLines(&position, scalar, a, b, c);
 }
 
-struct __declspec(align(16)) FUN_00c7f640_Class {
-    void setTransformedPos_00c7f640(const void* m, const void* p);
+struct __declspec(align(16)) SetTransformedPoint_Class {
+    void SetTransformedPoint_00c7f640(const void* m, const void* p);
 };
 
-struct FUN_00c98c30_Class {
+struct DisplayTransformedAxes_Class {
     void DrawAxisLines(const void* p, float c, int d, int e, int f);
-    void ProcessState_00c98c30(const void* a, const void* b, float c, int d, int e, int f);
+    void DisplayTransformedAxes(const void* a, const void* b, float c, int d, int e, int f);
 };
 
-// Builds a temporary via FUN_00c7f640(a, b), then calls FUN_00c98b60 with its address and c, d, e, f.
+// Builds a temporary via SetTransformedPoint(a, b), then calls DrawAxisLines with its address and c, d, e, f.
 // @fnv 0x00c98c30
-// src: GUESS 0x00c98c30 (confidence: low)
-void FUN_00c98c30_Class::ProcessState_00c98c30(const void* a, const void* b, float c, int d, int e, int f)
+// src: GUESS 0x00c98c30 (confidence: medium)
+void DisplayTransformedAxes_Class::DisplayTransformedAxes(const void* a, const void* b, float c, int d, int e, int f)
 {
-    FUN_00c7f640_Class v;
-    v.setTransformedPos_00c7f640(a, b);
+    SetTransformedPoint_Class v;
+    v.SetTransformedPoint_00c7f640(a, b);
     DrawAxisLines(&v, c, d, e, f);
 }
 
@@ -7452,8 +7460,8 @@ void hkListenerListC995::hkDebugDisplay_removeDebugDisplayHandler(void* debugDis
     LeaveCriticalSection(m_pWorldLock);
 }
 
-namespace fnv_00c99ce0 {
-extern void (__stdcall* DAT_00fdf100)(int* pLock);
+namespace fnv_Dispatch {
+extern void (__stdcall* __imp__LeaveCriticalSection_00fdf100)(int* pLock);
 
 
 
@@ -7461,7 +7469,7 @@ extern void (__stdcall* DAT_00fdf100)(int* pLock);
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
 
-class hkOwnerXc99ce0 {
+class Dispatch_hkOwnerX {
 public:
     int unk00[2];
     hkArray<void*> m_kNode;
@@ -7474,13 +7482,13 @@ public:
 // pdb: hkDebugDisplay::addDebugDisplayHandler | hkDebugDisplay.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkDebugDisplay::displayFrame
 // pdb params: debugDisplay
-void hkOwnerXc99ce0::Add(void* item)
+void Dispatch_hkOwnerX::Add(void* item)
 {
-    DAT_00fdf05c(m_lock);
+    g_pEnterCriticalSection(m_lock);
     m_kNode.pushBack(item);
-    DAT_00fdf100(m_lock);
+    __imp__LeaveCriticalSection_00fdf100(m_lock);
 }
-}  // namespace fnv_00c99ce0
+}  // namespace fnv_Dispatch
 
 class Ce52e0Helper
 {
@@ -7502,7 +7510,7 @@ class hkpWorldD0AD;
 
 class hkMemberD0AD {
 public:
-    void ClearValue_Thunk_00d9e280(hkpWorldD0AD* pkWorld);
+    void ClearValue_Thunk(hkpWorldD0AD* pkWorld);
 };
 
 class hkListenerAD0AD {
@@ -7541,7 +7549,7 @@ public:
     void hkpWorld_removeWorldDeletionListener(hkListenerBD0AD* worldListener);
 };
 
-// Decrements the shared object's m_useCount and at zero calls FUN_00d9e280 on its member, FUN_00c91750 and FUN_00c91a70 on the world, then FUN_00c905b0.
+// Decrements the shared object's m_useCount and at zero calls ClearValue_Thunk on its member, removeConstraintListener and removeWorldDeletionListener on the world, then hkReferencedObject_removeReference.
 // @fnv 0x00d0adf0
 // pdb: hkpCollisionCallbackUtil::removeCollisionCallbackUtil | hkpCollisionCallbackUtil.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkArray<int,hkContainerTempAllocator>::clearAndDeallocate
@@ -7551,7 +7559,7 @@ void __cdecl ReleaseSharedObject(hkpWorldD0AD* pkWorld)
 {
     hkSharedD0AD* pkShared = pkWorld->m_pSharedObject;
     if (--pkShared->m_useCount == 0) {
-        pkShared->m_kMemberDescriptor.ClearValue_Thunk_00d9e280(pkWorld);
+        pkShared->m_kMemberDescriptor.ClearValue_Thunk(pkWorld);
         pkWorld->hkpWorld_removeConstraintListener(pkShared);
         pkWorld->hkpWorld_removeWorldDeletionListener(pkShared);
         pkShared->removeReference();
@@ -7662,8 +7670,8 @@ void __cdecl hkpWorld_unlockReadOnly(void)
 }
 
 namespace c912 { inline hkMemoryRouter* router() { return (hkMemoryRouter*)hkMemoryRouter_getInstance(); } }
-extern int DAT_010c6420;
-extern int DAT_010c6378;
+extern int hkpNullContactMgrFactory_vtable;
+extern int hkpNullContactMgr_vtable;
 
 struct CFB240ContactMgrFactory {
     virtual ~CFB240ContactMgrFactory();
@@ -7678,17 +7686,17 @@ struct CFB240ContactMgrFactory {
     void removeReference() throw();
     CFB240ContactMgrFactory() throw() { m_sReferenceCount = 1; }
 };
-struct FUN_00cfd450 : CFB240ContactMgrFactory {
+struct ConstructSimpleContactMgrFactory_Class : CFB240ContactMgrFactory {
     int unk08;
-    FUN_00cfd450(void*) throw();
+    ConstructSimpleContactMgrFactory_Class(void*) throw();
 };
-struct FUN_00cfca20 : CFB240ContactMgrFactory {
+struct ConstructReportContactMgrFactory_Class : CFB240ContactMgrFactory {
     int unk08;
-    FUN_00cfca20(void*) throw();
+    ConstructReportContactMgrFactory_Class(void*) throw();
 };
 struct OtherC912 {
     void* vtable; short unknown; short refs; int kind;
-    OtherC912() throw() { refs = 1; kind = 3; vtable = &DAT_010c6378; }
+    OtherC912() throw() { refs = 1; kind = 3; vtable = &hkpNullContactMgr_vtable; }
 };
 struct FactoryThreeC912 : CFB240ContactMgrFactory {
     OtherC912 other;
@@ -7708,15 +7716,15 @@ struct CFB240Dispatcher {
 // pdb params: world, dis
 static void hkWorld_setupContactMgrFactories(CFB240Dispatcher* dispatcher, void* dis)
 {
-    FUN_00cfd450* first = new FUN_00cfd450(dis);
-    FUN_00cfca20* second = new FUN_00cfca20(dis);
+    ConstructSimpleContactMgrFactory_Class* first = new ConstructSimpleContactMgrFactory_Class(dis);
+    ConstructReportContactMgrFactory_Class* second = new ConstructReportContactMgrFactory_Class(dis);
     FactoryThreeC912* third = new FactoryThreeC912;
     dispatcher->SetContactMgrFactory(first, 1);
     dispatcher->SetContactMgrFactory(second, 2);
     dispatcher->SetContactMgrFactory(third, 3);
-    ((FUN_00d1df70*)first)->removeReference();
-    ((FUN_00d1df70*)second)->removeReference();
-    ((FUN_00d1df70*)third)->removeReference();
+    ((hkReferencedObject_View*)first)->removeReference();
+    ((hkReferencedObject_View*)second)->removeReference();
+    ((hkReferencedObject_View*)third)->removeReference();
 }
 
 void c912e0_caller(CFB240Dispatcher* d, void* w)
@@ -7788,9 +7796,9 @@ struct PhantomWorld : hkpWorld {
 struct PhantomSink {
     void hkpPhysicsSystem_addPhantom(hkpPhantom* p);
 };
-// Iterates the world's phantoms and sends each to out->FUN_00d064f0, skipping the six border phantoms when a BorderSet is present.
+// Iterates the world's phantoms and sends each to out->addPhantom, skipping the six border phantoms when a BorderSet is present.
 // @fnv 0x00c92950
-// src: HAVOK_LIB 0x00c92950
+// src: XBOX_RETAIL_PDB 0x00c92950
 // pdb: enumerateAllPhantomsInWorld | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: world, sys
 static __declspec(noinline) void enumerateAllPhantomsInWorld(PhantomWorld* world, PhantomSink* sys)
@@ -7820,7 +7828,7 @@ struct MonitorRecord {
     unsigned int unused;
 };
 __forceinline void timer(const char* name, const char* first = 0) {
-    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* current = stream->m_end.m_storage;
     if (current < stream->m_capacityMinus16.m_storage) {
         volatile MonitorRecord* record = (volatile MonitorRecord*)current;
@@ -7851,7 +7859,7 @@ struct CollisionObject {
     BroadphaseHandle handle;
     unsigned int boundingVolume;
     void hkpLinkedCollidable_sortEntries();
-    hkArray<struct CollisionAgentEntry>* hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_00d081e0();
+    hkArray<struct CollisionAgentEntry>* hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked();
 };
 struct EntityState {
     unsigned int unk00;
@@ -8413,8 +8421,8 @@ struct FilterCommand {
 struct CallRet : hkpWorld {
     void hkpWorld_updateCollisionFilterOnEntity(hkpEntity*, int, int);
     void hkpWorld_queueOperation(FilterCommand*);
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void ExecutePendingOperations_Class();
+    void ExecutePendingOperationQueues_00c91140();
 };
 __forceinline void releasePairs(PairArray& pairs) {
 hkMemoryRouter* router = (hkMemoryRouter*)hkMemoryRouter_getInstance();
@@ -8432,7 +8440,7 @@ return pairs.data[pairs.size++];
 }
 // Updates collision filter state for entity, syncing phantom overlaps and agent pairs, then dispatches new collision pairs.
 // @fnv 0x00c946e0
-// src: HAVOK_LIB 0x00c946e0
+// src: XBOX_RETAIL_PDB 0x00c946e0
 // pdb: hkpWorld::updateCollisionFilterOnEntity | hkpWorld.obj | retail, string-set bridge, high
 // pdb params: entity, updateMode, updateShapeCollectionFilter
 // pdb locals: op, assertBuf, ostr, updatedPairs, presentPairs
@@ -8472,7 +8480,7 @@ copyAlignedWords<sizeof(OverlapPair)>(&pairs.data[i], &pairs.data[pairs.size]);
                 }
             }
         }
-        hkArray<CollisionAgentEntry>* agents = ((CollisionObject*)&entity->m_kCollidable)->hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_00d081e0();
+        hkArray<CollisionAgentEntry>* agents = ((CollisionObject*)&entity->m_kCollidable)->hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked();
         PairArray existing;
         existing.init();
         for (int i = 0; i < agents->m_iElementCount; ++i) {
@@ -8486,7 +8494,7 @@ copyAlignedWords<sizeof(OverlapPair)>(&pairs.data[i], &pairs.data[pairs.size]);
     timer("StcheckAgts");
     int quality = ((CollisionObject*)&entity->m_kCollidable)->handle.quality;
     CollisionObject* collidable = (CollisionObject*)&entity->m_kCollidable;
-    hkArray<CollisionAgentEntry>* agents = collidable->hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_00d081e0();
+    hkArray<CollisionAgentEntry>* agents = collidable->hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked();
     for (int i = 0; i < agents->m_iElementCount; ++i) {
         CollisionAgentEntry& entry = agents->m_data[i];
 CollisionObject* other; if(!((CollisionFilter*)m_collisionFilter)->filter.enabled(collidable, entry.other).value) goto ResetAgent; other=entry.other; if(!((CollisionDispatcher*)m_collisionDispatcher)->qualityEnabled[quality][other->handle.quality]) goto ResetAgent; if(updateShapeCollectionFilter==1) { EntityState* state; if((*(unsigned char*)&entity->m_motion.m_type)==5) state=((EntityState*)((hkpEntity*)((char*)other + other->ownerOffset))->m_simulationIsland); else state=((EntityState*)entity->m_simulationIsland); _hkAgentNnMachine_UpdateShapeCollectionFilter(entry.agent,m_collisionInput,state); } goto nextAgent; ResetAgent: hkpWorldAgentUtil_removeAgentAndItsToiEvents(entry.agent); --i; ((EntityState*)entity->m_simulationIsland)->flags = (((EntityState*)entity->m_simulationIsland)->flags & ~2) | 1; nextAgent:;
@@ -8497,8 +8505,8 @@ CollisionObject* other; if(!((CollisionFilter*)m_collisionFilter)->filter.enable
         ((BroadphaseDispatcher*)m_broadPhaseDispatcher)->hkpTypedBroadPhaseDispatcher_addPairs(pairs.data, pairs.size, filter ? &filter->filter : 0);
     }
     if (--m_criticalOperationsLockCount == 0 && !m_blockExecutingPendingOperations) {
-        if (m_pendingOperationsCount) FUN_00c91120();
-        if (m_pendingOperationQueueCount == 1 && m_pendingBodyOperationsCount) UpdateFields_00c91140();
+        if (m_pendingOperationsCount) ExecutePendingOperations_Class();
+        if (m_pendingOperationQueueCount == 1 && m_pendingBodyOperationsCount) ExecutePendingOperationQueues_00c91140();
     }
     releasePairs(pairs);
     timer("lt");
@@ -8513,7 +8521,7 @@ void probeOverlapCaller() { SyncOverlap(probePhantom, probeObject, probeFilter);
 extern "C" LocalM128 __cdecl _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 __cdecl _mm_add_ss(LocalM128, LocalM128);
 extern "C" LocalM128 __cdecl _mm_shuffle_ps(LocalM128, LocalM128, int);
-extern LocalM128 DAT_010c71e0;
+extern LocalM128 g_rotationOffset_010c71e0;
 
 struct RotationInput {
     LocalM128 translation;
@@ -8521,13 +8529,13 @@ struct RotationInput {
 };
 struct VectorTemporary {
     union { LocalM128 value; float components[4]; };
-    void FUN_00c7f7a0(const RotationInput*, const LocalM128*);
+    void SetTransformedPoint(const RotationInput*, const LocalM128*);
 };
 struct RotationOwner {
-    void ProcessEntries_00c98820(const VectorTemporary*, const LocalM128*, int, int, int);
+    void DisplayRay(const VectorTemporary*, const LocalM128*, int, int, int);
     void ApplyRotation(const RotationInput*, const LocalM128*, const LocalM128*, int, int, int);
 };
-// Transforms position via FUN_00c7f7a0, rotates direction by the transform's quaternion, then calls FUN_00c98820 with both plus a, b and c.
+// Transforms position via SetTransformedPoint, rotates direction by the transform's quaternion, then calls DisplayRay with both plus a, b and c.
 // @fnv 0x00c99610
 // pdb: hkDebugDisplay::displayFrame | hkDebugDisplay.obj | retail, object-file run extension, low
 // pdb params: worldFromLocal, size, id, tag
@@ -8537,7 +8545,7 @@ void RotationOwner::ApplyRotation(const RotationInput* transform, const LocalM12
 {
     VectorTemporary worldPosition;
     LocalM128 worldDirection;
-    worldPosition.FUN_00c7f7a0(transform, position);
+    worldPosition.SetTransformedPoint(transform, position);
     LocalM128 q = transform->rotation;
     LocalM128 v = *direction;
     LocalM128 w = _mm_shuffle_ps(q, q, 0xff);
@@ -8549,11 +8557,11 @@ void RotationOwner::ApplyRotation(const RotationInput* transform, const LocalM12
     LocalM128 cross = _mm_sub_ps(crossB, crossA);
     cross = _mm_mul_ps(cross, w);
     LocalM128 square = _mm_mul_ps(w, w);
-    LocalM128 weighted = _mm_mul_ps(_mm_add_ps(square, DAT_010c71e0), v);
+    LocalM128 weighted = _mm_mul_ps(_mm_add_ps(square, g_rotationOffset_010c71e0), v);
     LocalM128 projected = _mm_mul_ps(_mm_shuffle_ps(dot3, dot3, 0), q);
     LocalM128 rotated = _mm_add_ps(cross, _mm_add_ps(weighted, projected));
     worldDirection = _mm_add_ps(rotated, rotated);
-    ProcessEntries_00c98820(&worldPosition, &worldDirection, a, b, c);
+    DisplayRay(&worldPosition, &worldDirection, a, b, c);
 }
 
 extern "C" LocalM128 __cdecl _mm_setr_ps(float, float, float, float);
@@ -8570,7 +8578,7 @@ struct __declspec(align(16)) hkVector4C997 {
         getQuad() = _mm_setr_ps(a, b, c, d);
     }
     void setSub4(const hkVector4C997& a, const hkVector4C997& b) { getQuad() = _mm_sub_ps(*(LocalM128*)&a.x, *(LocalM128*)&b.x); }
-    void FUN_00c7f7a0(const hkTransformC997& kTransform, const hkVector4C997& kVector) throw();
+    void SetTransformedPoint(const hkTransformC997& kTransform, const hkVector4C997& kVector) throw();
 };
 
 
@@ -8582,15 +8590,15 @@ void hkDebugDisplay::displayFrame(const hkTransform_S& kWorldFromLocal, float af
     hkVector4C997 kTemp;
     kTemp.setZero4();
     hkVector4C997 akStart;
-    akStart.FUN_00c7f7a0(reinterpret_cast<const hkTransformC997&>(kWorldFromLocal), kTemp);
+    akStart.SetTransformedPoint(reinterpret_cast<const hkTransformC997&>(kWorldFromLocal), kTemp);
 
     hkVector4C997 akAxes[3];
     kTemp.set(afLength, 0.0f, 0.0f);
-    akAxes[0].FUN_00c7f7a0(reinterpret_cast<const hkTransformC997&>(kWorldFromLocal), kTemp);
+    akAxes[0].SetTransformedPoint(reinterpret_cast<const hkTransformC997&>(kWorldFromLocal), kTemp);
     kTemp.set(0.0f, afLength, 0.0f);
-    akAxes[1].FUN_00c7f7a0(reinterpret_cast<const hkTransformC997&>(kWorldFromLocal), kTemp);
+    akAxes[1].SetTransformedPoint(reinterpret_cast<const hkTransformC997&>(kWorldFromLocal), kTemp);
     kTemp.set(0.0f, 0.0f, afLength);
-    akAxes[2].FUN_00c7f7a0(reinterpret_cast<const hkTransformC997&>(kWorldFromLocal), kTemp);
+    akAxes[2].SetTransformedPoint(reinterpret_cast<const hkTransformC997&>(kWorldFromLocal), kTemp);
 
     hkVector4C997 akDirs[3];
     akDirs[0].setSub4(akAxes[0], akStart);
@@ -8693,113 +8701,115 @@ System_s* volatile retry_system;
 volatile char retry_result;
 void retryCaller() { retry_result = enumerateAllInactiveEntitiesInWorld(retry_context, retry_system).value; }
 
-// FUN_00c98240 : MSVC this-adjusting thunk  (sub ecx, 0x08 ; jmp <impl>)
-struct A1_00c98240 {
-    A1_00c98240();
-    virtual void AdjustThisAndForward_00c98240();
+// ScalarDeletingDestructor : MSVC this-adjusting thunk  (sub ecx, 0x08 ; jmp <impl>)
+struct hkpBroadPhaseListener_A1 {
+    hkpBroadPhaseListener_A1();
+    virtual void ScalarDeletingDestructor();
     char pad[0x04];
 };
-struct A2_00c98240 {
-    A2_00c98240();
-    virtual void AdjustThisAndForward_00c98240();
+struct hkpBroadPhaseListener_A2 {
+    hkpBroadPhaseListener_A2();
+    virtual void ScalarDeletingDestructor();
 };
-struct Own_00c98240 : A1_00c98240, A2_00c98240 {
-    Own_00c98240();
+struct hkBaseObject_Own : hkpBroadPhaseListener_A1, hkpBroadPhaseListener_A2 {
+    hkBaseObject_Own();
     virtual void key_fn();
 // @fnv 0x00c98240
-// src: GUESS 0x00c98240 (confidence: low)
-    void AdjustThisAndForward_00c98240();
+// src: EXE 0x00c98240
+    void ScalarDeletingDestructor();
 };
-Own_00c98240::Own_00c98240() { }
-void Own_00c98240::key_fn() { }
-Own_00c98240* make_00c98240() { static Own_00c98240 o; return &o; }
+hkBaseObject_Own::hkBaseObject_Own() { }
+void hkBaseObject_Own::key_fn() { }
+hkBaseObject_Own* hkpBroadPhaseListener_ScalarDeletingDestructor() { static hkBaseObject_Own o; return &o; }
 
-// FUN_00c98310 : MSVC this-adjusting thunk  (sub ecx, 0x14 ; jmp <impl>)
-struct A1_00c98310 {
-    A1_00c98310();
-    virtual void FUN_00c98310();
+// ScalarDeletingDestructor : MSVC this-adjusting thunk  (sub ecx, 0x14 ; jmp <impl>)
+struct hkpRayCollidableFilter_A1 {
+    hkpRayCollidableFilter_A1();
+    virtual void ScalarDeletingDestructor();
     char pad[0x10];
 };
-struct A2_00c98310 {
-    A2_00c98310();
-    virtual void FUN_00c98310();
+struct hkpRayCollidableFilter_A2 {
+    hkpRayCollidableFilter_A2();
+    virtual void ScalarDeletingDestructor();
 };
-struct Own_00c98310 : A1_00c98310, A2_00c98310 {
-    Own_00c98310();
+struct hkpRayCollidableFilter_Own : hkpRayCollidableFilter_A1, hkpRayCollidableFilter_A2 {
+    hkpRayCollidableFilter_Own();
     virtual void key_fn();
 // @fnv 0x00c98310
-    void FUN_00c98310();
+// src: EXE 0x00c98310
+    void ScalarDeletingDestructor();
 };
-Own_00c98310::Own_00c98310() { }
-void Own_00c98310::key_fn() { }
-Own_00c98310* make_00c98310() { static Own_00c98310 o; return &o; }
+hkpRayCollidableFilter_Own::hkpRayCollidableFilter_Own() { }
+void hkpRayCollidableFilter_Own::key_fn() { }
+hkpRayCollidableFilter_Own* hkpRayCollidableFilter_ScalarDeletingDestructor() { static hkpRayCollidableFilter_Own o; return &o; }
 
-// FUN_00c98320 : MSVC this-adjusting thunk  (sub ecx, 0x08 ; jmp <impl>)
-struct A1_00c98320 {
-    A1_00c98320();
-    virtual void AdjustThisAndForward_00c98320();
+// ScalarDeletingDestructor : MSVC this-adjusting thunk  (sub ecx, 0x08 ; jmp <impl>)
+struct hkpCollidableCollidableFilter_A1 {
+    hkpCollidableCollidableFilter_A1();
+    virtual void ScalarDeletingDestructor();
     char pad[0x04];
 };
-struct A2_00c98320 {
-    A2_00c98320();
-    virtual void AdjustThisAndForward_00c98320();
+struct hkpCollidableCollidableFilter_A2 {
+    hkpCollidableCollidableFilter_A2();
+    virtual void ScalarDeletingDestructor();
 };
-struct Own_00c98320 : A1_00c98320, A2_00c98320 {
-    Own_00c98320();
+struct hkpCollidableCollidableFilter_Own : hkpCollidableCollidableFilter_A1, hkpCollidableCollidableFilter_A2 {
+    hkpCollidableCollidableFilter_Own();
     virtual void key_fn();
 // @fnv 0x00c98320
-// src: GUESS 0x00c98320 (confidence: low)
-    void AdjustThisAndForward_00c98320();
+// src: EXE 0x00c98320
+    void ScalarDeletingDestructor();
 };
-Own_00c98320::Own_00c98320() { }
-void Own_00c98320::key_fn() { }
-Own_00c98320* make_00c98320() { static Own_00c98320 o; return &o; }
+hkpCollidableCollidableFilter_Own::hkpCollidableCollidableFilter_Own() { }
+void hkpCollidableCollidableFilter_Own::key_fn() { }
+hkpCollidableCollidableFilter_Own* hkpCollidableCollidableFilter_ScalarDeletingDestructor() { static hkpCollidableCollidableFilter_Own o; return &o; }
 
 // sub ecx,8; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (8).
 struct PrimaryBase
 {
-    virtual void FUN_00c98330();
+    virtual void ScalarDeletingDestructor();
     int unk04;
     int unk08;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00c98330();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00c98330
-    virtual void FUN_00c98330();
+// src: EXE 0x00c98330
+    virtual void ScalarDeletingDestructor();
 };
 
 Derived::Derived()
 {
 }
 
-// FUN_00c98340 : MSVC this-adjusting thunk  (sub ecx, 0x10 ; jmp <impl>)
-struct A1_00c98340 {
-    A1_00c98340();
-    virtual void AdjustThisAndForward_00c98340();
+// ScalarDeletingDestructor : MSVC this-adjusting thunk  (sub ecx, 0x10 ; jmp <impl>)
+struct hkpRayShapeCollectionFilter_A1 {
+    hkpRayShapeCollectionFilter_A1();
+    virtual void ScalarDeletingDestructor();
     char pad[0x0c];
 };
-struct A2_00c98340 {
-    A2_00c98340();
-    virtual void AdjustThisAndForward_00c98340();
+struct hkpRayShapeCollectionFilter_A2 {
+    hkpRayShapeCollectionFilter_A2();
+    virtual void ScalarDeletingDestructor();
 };
-struct Own_00c98340 : A1_00c98340, A2_00c98340 {
-    Own_00c98340();
+struct hkpRayShapeCollectionFilter_Own : hkpRayShapeCollectionFilter_A1, hkpRayShapeCollectionFilter_A2 {
+    hkpRayShapeCollectionFilter_Own();
     virtual void key_fn();
 // @fnv 0x00c98340
-// src: GUESS 0x00c98340 (confidence: low)
-    void AdjustThisAndForward_00c98340();
+// src: EXE 0x00c98340
+    void ScalarDeletingDestructor();
 };
-Own_00c98340::Own_00c98340() { }
-void Own_00c98340::key_fn() { }
-Own_00c98340* make_00c98340() { static Own_00c98340 o; return &o; }
+hkpRayShapeCollectionFilter_Own::hkpRayShapeCollectionFilter_Own() { }
+void hkpRayShapeCollectionFilter_Own::key_fn() { }
+hkpRayShapeCollectionFilter_Own* hkpRayShapeCollectionFilter_ScalarDeletingDestructor() { static hkpRayShapeCollectionFilter_Own o; return &o; }
 
 #include <math.h>
 
@@ -8839,7 +8849,7 @@ struct Sub_08 {
     float f24;
 };
 
-struct Dst_00c91c50 {
+struct hkpWorld_Dst {
     char pad00[0x10];
     LocalM128 v10;
     int i_20;
@@ -8904,7 +8914,7 @@ struct Dst_00c91c50 {
     unsigned char b_e0;
 };
 
-struct Src_00c91c50 {
+struct hkpWorld_Src {
     char pad00[0x08];
     Sub_08* p08;
     char pad0c[0x04];
@@ -8971,15 +8981,15 @@ struct Src_00c91c50 {
     int i_338;
     char pad33c[0x04];
     unsigned char b_340;
-    void hkpWorld_getCinfo(Dst_00c91c50* info);
+    void hkpWorld_getCinfo(hkpWorld_Dst* info);
 };
 
-// Copies fields from this into pOut, calling FUN_00c90510 on p50 and FUN_00c905b0 on pOut->p6c before transferring the reference.
+// Copies fields from this into pOut, calling hkReferencedObject_addReference on p50 and hkReferencedObject_removeReference on pOut->p6c before transferring the reference.
 // @fnv 0x00c91c50
-// src: XBOX_PDB 0x00c91c50
+// src: XBOX_RETAIL_PDB 0x00c91c50
 // pdb: hkpWorld::getCinfo | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: info
-void Src_00c91c50::hkpWorld_getCinfo(Dst_00c91c50* info)
+void hkpWorld_Src::hkpWorld_getCinfo(hkpWorld_Dst* info)
 {
     unsigned char unkZero;
 
@@ -9051,7 +9061,7 @@ struct MatchRouter {
     MatchAllocator* heap;
 };
 // Retained: the shared physics system lacks the default constructor and phantom-add call.
-struct FUN_00d065e0 {
+struct hkpPhysicsSystem_View {
     void* vtable;
     unsigned short memorySize;
     short referenceCount;
@@ -9071,11 +9081,11 @@ struct FUN_00d065e0 {
     unsigned int unk3C;
     unsigned char active;
     unsigned char unk41, unk42, unk43;
-    FUN_00d065e0() throw();
+    hkpPhysicsSystem_View() throw();
     static void* operator new(unsigned int size)
     {
         MatchRouter* router = (MatchRouter*)::hkMemoryRouter_getInstance();
-        FUN_00d065e0* memory = (FUN_00d065e0*)router->heap->allocate(size);
+        hkpPhysicsSystem_View* memory = (hkpPhysicsSystem_View*)router->heap->allocate(size);
         memory->memorySize = (unsigned short)size;
         return memory;
     }
@@ -9162,13 +9172,13 @@ struct MatchWorld {
     void** phantoms;
     int phantomCount;
     MatchPhantoms* GetValue();
-    void __thiscall hkpWorld_getWorldAsSystems(hkArray<FUN_00d065e0*>* systemsInOut);
+    void __thiscall hkpWorld_getWorldAsSystems(hkArray<hkpPhysicsSystem_View*>* systemsInOut);
 };
-struct FUN_00d065e0Value { FUN_00d065e0* p; };
-MatchStatus __cdecl enumerateAllInactiveEntitiesInWorld(MatchWorld*, FUN_00d065e0*);
-MatchStatus __cdecl enumerateAllActiveEntitiesInWorld(MatchWorld*, FUN_00d065e0*);
+struct hkpPhysicsSystem_Value { hkpPhysicsSystem_View* p; };
+MatchStatus __cdecl enumerateAllInactiveEntitiesInWorld(MatchWorld*, hkpPhysicsSystem_View*);
+MatchStatus __cdecl enumerateAllActiveEntitiesInWorld(MatchWorld*, hkpPhysicsSystem_View*);
 // src: HAVOK_LIB 0x00c92950
-static __declspec(noinline) void enumerateAllPhantomsInWorld(MatchWorld* world, FUN_00d065e0* sys)
+static __declspec(noinline) void enumerateAllPhantomsInWorld(MatchWorld* world, hkpPhysicsSystem_View* sys)
 {
     MatchPhantoms* excluded = world->GetValue();
     if (excluded) {
@@ -9183,40 +9193,40 @@ static __declspec(noinline) void enumerateAllPhantomsInWorld(MatchWorld* world, 
             sys->hkpPhysicsSystem_addPhantom(world->phantoms[i]);
     }
 }
-// Creates one or two FUN_00d065e0 objects, adds them to the systems array, then calls CollectShapes, FUN_00c92950, InvokeOnAllOwners and FUN_00c928c0 on the last.
+// Creates one or two hkpPhysicsSystem_View objects, adds them to the systems array, then calls CollectShapes, enumerateAllPhantomsInWorld, InvokeOnAllOwners and enumerateAllActionsInWorld on the last.
 // @fnv 0x00c93b30
 // src: XBOX_RETAIL_PDB 0x00c93b30
 // pdb: hkpWorld::getWorldAsSystems | hkpWorld.obj | retail, object-file gap fill, high
 // pdb params: systemsInOut
 // pdb locals: inactive, active
-void MatchWorld::hkpWorld_getWorldAsSystems(hkArray<FUN_00d065e0*>* systemsInOut)
+void MatchWorld::hkpWorld_getWorldAsSystems(hkArray<hkpPhysicsSystem_View*>* systemsInOut)
 {
-    FUN_00d065e0* first = new FUN_00d065e0;
-    FUN_00d065e0* system;
+    hkpPhysicsSystem_View* first = new hkpPhysicsSystem_View;
+    hkpPhysicsSystem_View* system;
     if (enumerateAllInactiveEntitiesInWorld(this, first)) {
         first->active = 0;
         systemsInOut->pushBack(first);
-        system = new FUN_00d065e0;
+        system = new hkpPhysicsSystem_View;
     } else {
-        system = first ? first : new FUN_00d065e0;
+        system = first ? first : new hkpPhysicsSystem_View;
     }
     systemsInOut->pushBack(system);
     enumerateAllActiveEntitiesInWorld(this, system);
     enumerateAllPhantomsInWorld(this, system);
-    zzVal_c92860 a = { system };
-    enumerateAllConstraintsInWorld((FUN_00c928c0_Context*)this, a);
-    enumerateAllActionsInWorld((FUN_00c928c0_Context*)this, (hkpPhysicsSystem*)system);
+    enumerateAllConstraintsInWorld_zzVal a = { system };
+    enumerateAllConstraintsInWorld((enumerateAllActionsInWorld_Context*)this, a);
+    enumerateAllActionsInWorld((enumerateAllActionsInWorld_Context*)this, (hkpPhysicsSystem*)system);
 }
 
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
-extern const char str_010c6758[];
-extern const char str_010c6748[];
-extern const char str_010c6734[];
-extern const char str_010c6720[];
-extern const char str_01076f38[];
+extern const char str_LtUpdateFilterOnPhantom[];
+extern const char str_Stbroadphase[];
+extern const char str_StUpdateOverlaps[];
+extern const char str_StcollectionFilter[];
+extern const char str_Lt_01076f38[];
 
 struct TimerEntryC944 { const char* name; unsigned int ticks; unsigned int unk08; };
 struct TimerEntryC9442 { const char* name; unsigned int ticks; unsigned int unk08; const char* name2; };
@@ -9339,7 +9349,7 @@ static __declspec(noinline) void SyncOverlap(PhantomC944* phantom,CollidableC944
 }
 
 struct PhantomArgC944 { PhantomC944* p; PhantomArgC944(PhantomC944* q) : p(q) {} };
-struct WorldC944 : hkpWorld { void hkpWorld_updateCollisionFilterOnPhantom(PhantomC944*, int); void hkpWorld_queueOperation(PendingOp*); void FUN_00c91120(); void UpdateFields_00c91140(); };
+struct WorldC944 : hkpWorld { void hkpWorld_updateCollisionFilterOnPhantom(PhantomC944*, int); void hkpWorld_queueOperation(PendingOp*); void ExecutePendingOperations_Class(); void ExecutePendingOperationQueues_00c91140(); };
 
 // Queries broad phase for overlaps with a phantom, applies collision filters, and optionally processes contact points.
 // @fnv 0x00c944a0
@@ -9360,12 +9370,12 @@ void WorldC944::hkpWorld_updateCollisionFilterOnPhantom(PhantomC944* phantom, in
     }
     m_criticalOperationsLockCount = 1;
 
-    TimerBufferC944* t1 = (TimerBufferC944*)TlsGetValue(DAT_0126835c);
+    TimerBufferC944* t1 = (TimerBufferC944*)TlsGetValue(g_pMonitorStream_0126835c);
     TimerEntryC9442* e1 = (TimerEntryC9442*)t1->current;
     if (e1 < t1->end)
     {
-        e1->name = str_010c6758;
-        e1->name2 = str_010c6748;
+        e1->name = str_LtUpdateFilterOnPhantom;
+        e1->name2 = str_Stbroadphase;
         _ReadWriteBarrier();
         volatile unsigned int ticks1 = (unsigned int)__rdtsc();
         e1->ticks = ticks1;
@@ -9377,11 +9387,11 @@ void WorldC944::hkpWorld_updateCollisionFilterOnPhantom(PhantomC944* phantom, in
     TempArray arr(queryCount);
     ((BroadPhaseC944*)m_broadPhase)->updateOverlaps(&ent->m_kCollidable.m_kBroadPhaseHandle, &arr);
 
-    TimerBufferC944* t2 = (TimerBufferC944*)TlsGetValue(DAT_0126835c);
+    TimerBufferC944* t2 = (TimerBufferC944*)TlsGetValue(g_pMonitorStream_0126835c);
     TimerEntryC944* e2 = (TimerEntryC944*)t2->current;
     if (e2 < t2->end)
     {
-        e2->name = str_010c6734;
+        e2->name = str_StUpdateOverlaps;
         _ReadWriteBarrier();
         volatile unsigned int ticks2 = (unsigned int)__rdtsc();
         e2->ticks = ticks2;
@@ -9405,11 +9415,11 @@ void WorldC944::hkpWorld_updateCollisionFilterOnPhantom(PhantomC944* phantom, in
 
     if (updateShapeCollectionFilter != 0)
     {
-        TimerBufferC944* t3 = (TimerBufferC944*)TlsGetValue(DAT_0126835c);
+        TimerBufferC944* t3 = (TimerBufferC944*)TlsGetValue(g_pMonitorStream_0126835c);
         TimerEntryC944* e3 = (TimerEntryC944*)t3->current;
         if (e3 < t3->end)
         {
-            e3->name = str_010c6720;
+            e3->name = str_StcollectionFilter;
                 _ReadWriteBarrier();
         volatile unsigned int ticks3 = (unsigned int)__rdtsc();
             e3->ticks = ticks3;
@@ -9423,17 +9433,17 @@ void WorldC944::hkpWorld_updateCollisionFilterOnPhantom(PhantomC944* phantom, in
         if (m_blockExecutingPendingOperations == 0)
         {
             if (m_pendingOperationsCount != 0)
-                FUN_00c91120();
+                ExecutePendingOperations_Class();
             if (m_pendingOperationQueueCount == 1 && m_pendingBodyOperationsCount != 0)
-                UpdateFields_00c91140();
+                ExecutePendingOperationQueues_00c91140();
         }
     }
 
-    TimerBufferC944* t4 = (TimerBufferC944*)TlsGetValue(DAT_0126835c);
+    TimerBufferC944* t4 = (TimerBufferC944*)TlsGetValue(g_pMonitorStream_0126835c);
     TimerEntryC944* e4 = (TimerEntryC944*)t4->current;
     if (e4 < t4->end)
     {
-        e4->name = str_01076f38;
+        e4->name = str_Lt_01076f38;
         _ReadWriteBarrier();
         volatile unsigned int ticks4 = (unsigned int)__rdtsc();
         e4->ticks = ticks4;
@@ -9458,11 +9468,11 @@ struct MyPendingQueue {
     void __thiscall hkpWorld_queueOperation(void* op) throw();
 };
 
-struct FUN_00cf70f0_Class {
+struct hkpTypedBroadPhaseDispatcher {
     void __thiscall DispatchPairs(void* deletedPairs, int numDeletedPairs) throw();
 };
 
-struct FUN_00d01a80_Class {
+struct hkpCollidable_BoundingVolumeData {
     void __thiscall FreeStorage() throw();
 };
 
@@ -9470,16 +9480,16 @@ struct FUN_00d01a80_Class {
 
 struct MyExecPending {
     void __thiscall ExecutePendingOperations() throw();
-    void __thiscall FUN_00c91120() throw();
+    void __thiscall ExecutePendingOperations_Class() throw();
 };
 
 struct MyExecBodyPending {
-    void __thiscall UpdateFields_00c91140() throw();
+    void __thiscall ExecutePendingOperationQueues_00c91140() throw();
 };
 
-class hkpSimulation_00c951b0 {
+class hkpWorld_hkpSimulation {
 public:
-    virtual ~hkpSimulation_00c951b0() throw();
+    virtual ~hkpWorld_hkpSimulation() throw();
     virtual void slot04() throw();
     virtual void slot08() throw();
     virtual void slot0c() throw();
@@ -9490,9 +9500,9 @@ public:
     virtual void removeEntities(void* const* entities, int numEntities, hkpWorld* world, int unk) throw();
 };
 
-class hkpBroadPhase_00c951b0 {
+class hkpWorld_hkpBroadPhase {
 public:
-    virtual ~hkpBroadPhase_00c951b0() throw();
+    virtual ~hkpWorld_hkpBroadPhase() throw();
     virtual void slot04() throw();
     virtual void slot08() throw();
     virtual void slot0c() throw();
@@ -9503,16 +9513,16 @@ public:
     virtual void DispatchCollisionPairs(void* array, void* pairs) throw();
 };
 
-class hkMemory_00c951b0 {
+class hkpWorld_hkMemory {
 public:
-    virtual ~hkMemory_00c951b0() throw();
+    virtual ~hkpWorld_hkMemory() throw();
     virtual void slot04() throw();
     virtual void slot08() throw();
     virtual void slot0c() throw();
     virtual void deallocate(void* p, int numBytes) throw();
 };
 
-struct DummyCollidable_00c951b0 {
+struct hkpWorld_DummyCollidable {
     void* m_pCollisionShape;
     void* m_04;
     void* m_08;
@@ -9528,7 +9538,7 @@ struct EntityMember {
 };
 
 
-struct WorldOp_00c951b0 {
+struct hkpWorld_WorldOp {
     unsigned char m_type;
     unsigned char pad0;
     unsigned short pad1;
@@ -9538,7 +9548,7 @@ struct WorldOp_00c951b0 {
 
 inline hkMonitorStream& hkMonitorStream::getInstance()
 {
-    return *static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    return *static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
 }
 
 struct MonitorCommand {
@@ -9583,7 +9593,7 @@ struct MyArray {
 
     inline ~MyArray() throw() {
         hkMemoryRouter* tm = (hkMemoryRouter*)getMemoryRouter();
-        hkMemory_00c951b0* memory = reinterpret_cast<hkMemory_00c951b0*>(tm->m_temp);
+        hkpWorld_hkMemory* memory = reinterpret_cast<hkpWorld_hkMemory*>(tm->m_temp);
         base.m_iElementCount = 0;
         if ((base.m_iCapacityState & 0x80000000) == 0) {
             memory->deallocate(base.m_data, (base.m_iCapacityState & 0x3fffffff) * sizeof(T));
@@ -9627,7 +9637,7 @@ struct MyLocalArray : public hkArrayBase<BroadPhaseHandlePair> {
         hkMemoryRouter* stackRouter = (hkMemoryRouter*)getMemoryRouter();
         stackRouter->m_stack.m_next.m_storage = (char*)savedStack;
         hkMemoryRouter* tm = (hkMemoryRouter*)getMemoryRouter();
-        hkMemory_00c951b0* memory = reinterpret_cast<hkMemory_00c951b0*>(tm->m_heap);
+        hkpWorld_hkMemory* memory = reinterpret_cast<hkpWorld_hkMemory*>(tm->m_heap);
         this->m_iElementCount = 0;
         if ((this->m_iCapacityState & 0x80000000) == 0) {
             memory->deallocate(this->m_data, (this->m_iCapacityState & 0x3fffffff) * sizeof(BroadPhaseHandlePair));
@@ -9637,11 +9647,11 @@ struct MyLocalArray : public hkArrayBase<BroadPhaseHandlePair> {
 
 // The pending operation and the handle array (an hkArray<void*>, constructed by MyArray) share one stack slot.
 union PendingOrHandles {
-    WorldOp_00c951b0 operation;
+    hkpWorld_WorldOp operation;
     void* handles[sizeof(hkArray<void*>) / sizeof(void*)];
 };
 union TimerOrEnd { volatile unsigned int stamp; void* const* end; };
-struct HostWorld_00c951b0 : hkpWorld {
+struct hkpWorld_HostWorld : hkpWorld {
     void hkpWorld_removeEntityBatch(void* const* entityBatch, int numEntities) throw();
 };
 
@@ -9651,7 +9661,7 @@ struct HostWorld_00c951b0 : hkpWorld {
 // pdb: hkpWorld::removeEntityBatch | hkpWorld.obj | retail, string-set bridge, high
 // pdb params: entityBatch, numEntities
 // pdb locals: op, collList, assertBuf, ostr, pairsOut
-void HostWorld_00c951b0::hkpWorld_removeEntityBatch(void* const* entityBatch, int numEntities) throw()
+void hkpWorld_HostWorld::hkpWorld_removeEntityBatch(void* const* entityBatch, int numEntities) throw()
 {
     PendingOrHandles pendingOrHandles;
     if (numEntities < 1)
@@ -9660,7 +9670,7 @@ void HostWorld_00c951b0::hkpWorld_removeEntityBatch(void* const* entityBatch, in
     if (m_criticalOperationsLockCount != 0)
     {
         {
-        WorldOp_00c951b0& op = pendingOrHandles.operation;
+        hkpWorld_WorldOp& op = pendingOrHandles.operation;
         op.m_type = 7;
         op.m_kActorEntries = (void*)entityBatch;
         op.m_iActorEntryCount = (short)numEntities;
@@ -9673,9 +9683,9 @@ void HostWorld_00c951b0::hkpWorld_removeEntityBatch(void* const* entityBatch, in
     void* const* it;
     TimerOrEnd timerOrEnd;
 
-    timerBeginList((hkMonitorStream*)TlsGetValue(DAT_0126835c), "LtRemEntities", "StInit+CallBck", timerOrEnd.stamp);
+    timerBeginList((hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c), "LtRemEntities", "StInit+CallBck", timerOrEnd.stamp);
 
-    ((hkpSimulation_00c951b0*)m_simulation)->removeEntities(entityBatch, numEntities, this, 1);
+    ((hkpWorld_hkpSimulation*)m_simulation)->removeEntities(entityBatch, numEntities, this, 1);
 
     {
         MyArray<void*> array(reinterpret_cast<hkArray<void*>&>(pendingOrHandles.handles));
@@ -9685,7 +9695,7 @@ void HostWorld_00c951b0::hkpWorld_removeEntityBatch(void* const* entityBatch, in
 
         for (; it != timerOrEnd.end; ++it)
         {
-            DummyCollidable_00c951b0* coll = (DummyCollidable_00c951b0*)&((hkpEntity*)*it)->m_kCollidable;
+            hkpWorld_DummyCollidable* coll = (hkpWorld_DummyCollidable*)&((hkpEntity*)*it)->m_kCollidable;
             if (coll->m_pCollisionShape != 0)
             {
                 array.pushBackUnchecked(&coll->m_kBroadPhaseHandle);
@@ -9694,19 +9704,19 @@ void HostWorld_00c951b0::hkpWorld_removeEntityBatch(void* const* entityBatch, in
 
         if (array.base.m_iElementCount != 0)
         {
-            timerSplitList((hkMonitorStream*)TlsGetValue(DAT_0126835c), "StBroadPhase");
+            timerSplitList((hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c), "StBroadPhase");
 
             MyLocalArray pairs(m_broadPhaseQuerySize);
 
-            ((hkpBroadPhase_00c951b0*)m_broadPhase)->DispatchCollisionPairs(&array.base, &pairs);
+            ((hkpWorld_hkpBroadPhase*)m_broadPhase)->DispatchCollisionPairs(&array.base, &pairs);
 
-            timerSplitList((hkMonitorStream*)TlsGetValue(DAT_0126835c), "StDelAgents");
+            timerSplitList((hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c), "StDelAgents");
 
-            ((FUN_00cf70f0_Class*)m_broadPhaseDispatcher)->DispatchPairs(pairs.m_data, pairs.m_iElementCount);
+            ((hkpTypedBroadPhaseDispatcher*)m_broadPhaseDispatcher)->DispatchPairs(pairs.m_data, pairs.m_iElementCount);
         }
     }
 
-    timerSplitList((hkMonitorStream*)TlsGetValue(DAT_0126835c), "StRemoveCb");
+    timerSplitList((hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c), "StRemoveCb");
 
     for (it = entityBatch; it != timerOrEnd.end; ++it)
     {
@@ -9727,7 +9737,7 @@ void HostWorld_00c951b0::hkpWorld_removeEntityBatch(void* const* entityBatch, in
         ((hkReferencedObject*)*it)->removeReference();
     }
 
-    timerEndList((hkMonitorStream*)TlsGetValue(DAT_0126835c), "lt");
+    timerEndList((hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c), "lt");
 
     --m_criticalOperationsLockCount;
     if (m_criticalOperationsLockCount == 0)
@@ -9736,11 +9746,11 @@ void HostWorld_00c951b0::hkpWorld_removeEntityBatch(void* const* entityBatch, in
         {
             if (m_pendingOperationsCount != 0)
             {
-                ((MyExecPending*)this)->FUN_00c91120();
+                ((MyExecPending*)this)->ExecutePendingOperations_Class();
             }
             if (m_pendingOperationQueueCount == 1 && m_pendingBodyOperationsCount != 0)
             {
-                ((MyExecBodyPending*)this)->UpdateFields_00c91140();
+                ((MyExecBodyPending*)this)->ExecutePendingOperationQueues_00c91140();
             }
         }
     }
@@ -9822,14 +9832,14 @@ struct Mgr {
   char unk9d, unk9e, unk9f; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108;
   unsigned int m_10c;
   void hkpWorld_queueOperation(Op* o);
-  void FUN_00c91120();
+  void ExecutePendingOperations_Class();
   void hkpWorld_addAction(Info* action);
   void* hkpWorld_addConstraint(Item* constraint);
 };
 extern void* __cdecl hkpWorldOperationUtil_addConstraintImmediately(Mgr*, Item*, unsigned int);
-// If m_94 is nonzero, queues an op of type 8 for it and returns 0; otherwise sets it up, calls FUN_00cb3ca0 and returns its result.
+// If m_94 is nonzero, queues an op of type 8 for it and returns 0; otherwise sets it up, calls addConstraintImmediately and returns its result.
 // @fnv 0x00c97d30
-// src: HAVOK_LIB 0x00c97d30
+// src: XBOX_RETAIL_PDB 0x00c97d30
 // pdb: hkpWorld::addConstraint | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: constraint
 // pdb locals: assertBuf, ostr, op, info
@@ -9860,16 +9870,16 @@ void* Mgr::hkpWorld_addConstraint(Item* constraint)
     constraint->m_0c->T40();
   }
   m_9c = 0;
-  if (!m_94 && m_8c) FUN_00c91120();
+  if (!m_94 && m_8c) ExecutePendingOperations_Class();
   return res;
 }
 
 // Calls AddBodiesToSystem, stores the result of CollectShapes into system->active, and returns that value.
 // @fnv 0x00c927c0
-// src: HAVOK_LIB 0x00c927c0
+// src: XBOX_RETAIL_PDB 0x00c927c0
 // pdb: enumerateAllEntitiesInWorld | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: world, sys
-static __declspec(noinline) unsigned char enumerateAllEntitiesInWorld(MatchWorld* world, FUN_00d065e0* sys)
+static __declspec(noinline) unsigned char enumerateAllEntitiesInWorld(MatchWorld* world, hkpPhysicsSystem_View* sys)
 {
     enumerateAllInactiveEntitiesInWorld(world, sys);
     unsigned char active = enumerateAllActiveEntitiesInWorld(world, sys).value;
@@ -9878,36 +9888,36 @@ static __declspec(noinline) unsigned char enumerateAllEntitiesInWorld(MatchWorld
 }
 
 MatchWorld* volatile g_matchWorld;
-FUN_00d065e0* volatile g_matchSystem;
+hkpPhysicsSystem_View* volatile g_matchSystem;
 volatile unsigned char g_matchResult;
 void CallMatchSystem() { g_matchResult = enumerateAllEntitiesInWorld(g_matchWorld, g_matchSystem); }
 
-namespace fnv_00c982c0 {
+namespace fnv_ScalarDeletingDestructor {
 #include <windows.h>
 
 
 // @fnv 0x00c982c0
-// src: GUESS 0x00c982c0 (confidence: low)
-void __stdcall Object_UpdateFields_00c982c0(unsigned char* out, int a1, int a2, int a3, int a4)
+// src: EXE 0x00c982c0
+void __stdcall ScalarDeletingDestructor_00c982c0(unsigned char* out, int a1, int a2, int a3, int a4)
 {
     *out = 1;
 }
-}  // namespace fnv_00c982c0
+}  // namespace fnv_ScalarDeletingDestructor
 
 
 // @fnv 0x00c982d0
-// src: GUESS 0x00c982d0 (confidence: low)
-void __stdcall hkpWorld_UpdateState_00c982d0(unsigned char* out, int a2, int a3)
+// src: EXE 0x00c982d0
+void __stdcall ScalarDeletingDestructor_00c982d0(unsigned char* out, int a2, int a3)
 {
     *out = 1;
 }
 
-namespace fnv_00c96df0 {
-extern double DAT_01012060;
-extern const char str_010c68ec[];
-extern const char str_010c6748[];
-extern const char str_010c68dc[];
-extern const char str_01076f38[];
+namespace fnv_getPenetrations {
+extern double _gModifierZero_01012060;
+extern const char str_LthkpWorldGetPenetrations[];
+extern const char str_Stbroadphase[];
+extern const char str_Stnarrowphase[];
+extern const char str_Lt_01076f38[];
 extern "C" unsigned __int64 __rdtsc() throw();
 extern "C" void _ReadWriteBarrier();
 
@@ -10196,7 +10206,7 @@ struct World {
 };
 
 // @fnv 0x00c96df0
-// src: EXE 0x00c96df0
+// src: XBOX_RETAIL_PDB 0x00c96df0
 // pdb: hkpWorld::getPenetrations | hkpWorld.obj | retail, string-set bridge, high
 // pdb params: collA, input, collector
 // pdb locals: aabb, hits, i
@@ -10205,8 +10215,8 @@ void World::hkpWorld_getPenetrations(Collidable* collA, const QueryCollisionInpu
     hkMonitorStream& ms1 = hkMonitorStream::getInstance();
     char* pos1 = ms1.m_end.m_storage;
     if (pos1 < ms1.m_capacityMinus16.m_storage) {
-        ((MonitorCommand*)pos1)->m_name = str_010c68ec;
-        ((MonitorCommand*)pos1)->m_category = str_010c6748;
+        ((MonitorCommand*)pos1)->m_name = str_LthkpWorldGetPenetrations;
+        ((MonitorCommand*)pos1)->m_category = str_Stbroadphase;
         _ReadWriteBarrier();
         unsigned int t;
         __asm {
@@ -10218,7 +10228,7 @@ void World::hkpWorld_getPenetrations(Collidable* collA, const QueryCollisionInpu
     }
 
     float diff = input->m_fScalar - this->m_pCollisionInput->m_fScalar * 0.5;
-    float tol = (diff < DAT_01012060) ? 0.0f : diff;
+    float tol = (diff < _gModifierZero_01012060) ? 0.0f : diff;
 
     Aabb aabb;
     collA->m_pCollisionShape->getAabb(collA->m_kMotionTransform, tol, aabb);
@@ -10232,7 +10242,7 @@ void World::hkpWorld_getPenetrations(Collidable* collA, const QueryCollisionInpu
     hkMonitorStream& ms2 = hkMonitorStream::getInstance();
     char* pos2 = ms2.m_end.m_storage;
     if (pos2 < ms2.m_capacityMinus16.m_storage) {
-        ((MonitorCommand*)pos2)->m_name = str_010c68dc;
+        ((MonitorCommand*)pos2)->m_name = str_Stnarrowphase;
         _ReadWriteBarrier();
         unsigned int t;
         __asm {
@@ -10265,7 +10275,7 @@ void World::hkpWorld_getPenetrations(Collidable* collA, const QueryCollisionInpu
     hkMonitorStream& ms3 = hkMonitorStream::getInstance();
     char* pos3 = ms3.m_end.m_storage;
     if (pos3 < ms3.m_capacityMinus16.m_storage) {
-        ((MonitorCommand*)pos3)->m_name = str_01076f38;
+        ((MonitorCommand*)pos3)->m_name = str_Lt_01076f38;
         _ReadWriteBarrier();
         unsigned int t;
         __asm {
@@ -10276,10 +10286,10 @@ void World::hkpWorld_getPenetrations(Collidable* collA, const QueryCollisionInpu
         ms3.m_end.m_storage = pos3 + 12;
     }
 }
-}  // namespace fnv_00c96df0
+}  // namespace fnv_getPenetrations
 
 struct S96_BoolResult {char value;};
-extern const char str_010c6908[];
+extern const char str_TtUpdateFilterOnWorld[];
 struct S96_TimerEntry {const char* name; unsigned tick; unsigned unk08;};
 struct S96_Timer {int unk00; S96_TimerEntry* unk04; int unk08; S96_TimerEntry* unk0C;};
 struct S96_Allocator {virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3(); virtual void Free(void*,int);};
@@ -10296,15 +10306,15 @@ void __cdecl _hkAgentNnMachine_UpdateShapeCollectionFilter(S96_Constraint*,void*
 void __cdecl hkpWorldAgentUtil_removeAgentAndItsToiEvents(S96_Constraint*);
 struct S96_RemovalList {S96_Constraint** data; int size; int capacity; S96_Constraint* local[32]; void clear(){size=0;} int GetLogicalSize() const {return size;} S96_Constraint*& back(){return data[size-1];} void popBack(){--size;}};
 struct S96_WorldShell : hkpWorld {
- void hkpWorld_queueOperation(const S96_Operation&); void hkpWorld_updateCollisionFilterOnEntity(void*,int,int); void hkpWorld_updateCollisionFilterOnPhantom(void*,int); void FUN_00c91120(); void UpdateFields_00c91140();
+ void hkpWorld_queueOperation(const S96_Operation&); void hkpWorld_updateCollisionFilterOnEntity(void*,int,int); void hkpWorld_updateCollisionFilterOnPhantom(void*,int); void ExecutePendingOperations_Class(); void ExecutePendingOperationQueues_00c91140();
  __forceinline void S96_attempt() {
   if(!m_criticalOperationsLockCount && !(*(char*)&m_blockExecutingPendingOperations)) {
-   if(m_pendingOperationsCount) FUN_00c91120();
-   if(m_pendingOperationQueueCount==1 && m_pendingBodyOperationsCount) UpdateFields_00c91140();
+   if(m_pendingOperationsCount) ExecutePendingOperations_Class();
+   if(m_pendingOperationQueueCount==1 && m_pendingBodyOperationsCount) ExecutePendingOperationQueues_00c91140();
   }
  }
  static __forceinline void S96_TimerBegin(const char* name) {
-  S96_Timer* timer=(S96_Timer*)TlsGetValue(DAT_0126835c);
+  S96_Timer* timer=(S96_Timer*)TlsGetValue(g_pMonitorStream_0126835c);
   if(timer->unk04<timer->unk0C) {
    S96_TimerEntry* entry=timer->unk04;
    entry->name=name;
@@ -10318,10 +10328,10 @@ struct S96_WorldShell : hkpWorld {
   }
  }
  static __forceinline void S96_TimerEnd() {
-  S96_Timer* timer=(S96_Timer*)TlsGetValue(DAT_0126835c);
+  S96_Timer* timer=(S96_Timer*)TlsGetValue(g_pMonitorStream_0126835c);
   if(timer->unk04<timer->unk0C) {
    S96_TimerEntry* entry=timer->unk04;
-   entry->name=str_010c41f8;
+   entry->name=g_CFFCF0TimerEnd_010c41f8_2;
    unsigned tick;
    __asm {
     rdtsc
@@ -10337,7 +10347,7 @@ struct S96_WorldShell : hkpWorld {
  void hkpWorld_updateCollisionFilterOnWorld(int updateMode,int updateShapeCollectionFilter);
 };
 // @fnv 0x00c96ff0
-// src: HAVOK_LIB 0x00c96ff0
+// src: XBOX_RETAIL_PDB 0x00c96ff0
 // pdb: hkpWorld::updateCollisionFilterOnWorld | hkpWorld.obj | retail, string-set bridge, high
 // pdb params: updateMode, updateShapeCollectionFilter
 // pdb locals: op, arrays, agentsToRemove, i, agentEntry
@@ -10351,7 +10361,7 @@ void S96_WorldShell::hkpWorld_updateCollisionFilterOnWorld(int updateMode,int up
   return;
  }
  (*(char*)&m_blockExecutingPendingOperations)=true;
- S96_TimerBegin(str_010c6908);
+ S96_TimerBegin(str_TtUpdateFilterOnWorld);
  if(updateMode==0) {
   for(int i=0;i<m_activeSimulationIslands.m_iElementCount;++i) {
    S96_EntityArray& entities=((S96_Island*)m_activeSimulationIslands.m_data[i])->unk48;
@@ -10406,16 +10416,16 @@ void S96_WorldShell::hkpWorld_updateCollisionFilterOnWorld(int updateMode,int up
  S96_TimerEnd();
 }
 
-extern double DAT_01011588;
-extern const char str_010c699c[];
-extern const char str_010c698c[];
-extern const char str_010c697c[];
-extern const char str_010c6970[];
-extern const char str_010c6964[];
-extern const char str_010c6938[];
-extern const char str_010c692c[];
-extern const char str_010c6920[];
-extern const char str_01076f38[];
+extern double kDouble_0p5_01011588;
+extern const char str_LthkpWorldGetClosestPointsTrees[];
+extern const char str_StAabbTreeBp[];
+extern const char str_StAabbTreeNp[];
+extern const char str_StKdTreeBp[];
+extern const char str_StKdTreeNp[];
+extern const char str_LthkpWorldGetClosestPointsBroadphase[];
+extern const char str_St3AxisBp[];
+extern const char str_St3AxisNp[];
+extern const char str_Lt_01076f38[];
 
 struct S97_Bool {
     char m_cBooleanValue;
@@ -10572,23 +10582,23 @@ struct S97_World {
 };
 
 // @fnv 0x00c97850
-// src: EXE 0x00c97850
+// src: XBOX_RETAIL_PDB 0x00c97850
 // pdb: hkpWorld::getClosestPoints | hkpWorld.obj | retail, string-set bridge, high
 // pdb params: collA, input, collector
 // pdb locals: aabb, hitArray, hits, assertBuf, ostr
 void S97_World::hkpWorld_getClosestPoints(const S97_Collidable* collA, const S97_CollisionInput& input, void* collector) const
 {
     S97_Aabb aabb;
-    collA->getShape()->getAabb(collA->getTransform(), input.getTolerance() - getCollisionInput()->getTolerance() * DAT_01011588, aabb);
+    collA->getShape()->getAabb(collA->getTransform(), input.getTolerance() - getCollisionInput()->getTolerance() * kDouble_0p5_01011588, aabb);
 
     if (m_pKdTreeManager && m_pKdTreeManager->isUpToDate()) {
-        S97_timerList(str_010c699c, str_010c698c);
+        S97_timerList(str_LthkpWorldGetClosestPointsTrees, str_StAabbTreeBp);
         const void* tree = m_pKdTreeManager->getAabbTree();
         const void* kdTree = m_pKdTreeManager->getKdTree();
         if (tree) {
             S97_InplaceArray<void*, 128> hits;
             CallWithDefaults(tree, aabb, hits);
-            S97_timer(str_010c697c);
+            S97_timer(str_StAabbTreeNp);
             int typeA = collA->getShape()->getType();
             for (int i = 0; i < hits.GetLogicalSize(); i++) {
                 const S97_Collidable* collB = (const S97_Collidable*)hits[i];
@@ -10603,10 +10613,10 @@ void S97_World::hkpWorld_getClosestPoints(const S97_Collidable* collA, const S97
             hits.ClearAndRelease();
         }
         if (kdTree) {
-            S97_timer(str_010c6970);
+            S97_timer(str_StKdTreeBp);
             S97_Array<unsigned long, S97_TempAllocator> hits;
             hkKdTreeAabbQueryUtils_queryAabbIterative(kdTree, aabb, hits);
-            S97_timer(str_010c6964);
+            S97_timer(str_StKdTreeNp);
             int typeA = collA->getShape()->getType();
             for (int i = 0; i < hits.GetLogicalSize(); i++) {
                 const S97_Collidable* collB = (const S97_Collidable*)hits[i];
@@ -10620,14 +10630,14 @@ void S97_World::hkpWorld_getClosestPoints(const S97_Collidable* collA, const S97
             }
             hits.ClearAndRelease();
         }
-        S97_timer(str_01076f38);
+        S97_timer(str_Lt_01076f38);
     } else {
-        S97_timerList(str_010c6938, str_010c692c);
+        S97_timerList(str_LthkpWorldGetClosestPointsBroadphase, str_St3AxisBp);
         S97_InplaceArray<S97_HandlePair, 128> hits;
         m_pJobSemaphore->FindOverlappingPairs(aabb, hits);
         S97_HandlePair* p = hits.begin();
         int typeA = collA->getShape()->getType();
-        S97_timer(str_010c6920);
+        S97_timer(str_St3AxisNp);
         for (int i = hits.GetLogicalSize() - 1; i >= 0; p++, i--) {
             const S97_TypedHandle* tp = p->m_kPointB;
             const S97_Collidable* collB = static_cast<const S97_Collidable*>(tp->getOwner());
@@ -10639,12 +10649,12 @@ void S97_World::hkpWorld_getClosestPoints(const S97_Collidable* collA, const S97
             S97_GetClosestPointsFunc func = input.m_pCollisionDispatcher->getGetClosestPointsFunc(typeA, typeB);
             func(*collA, *collB, input, collector);
         }
-        S97_timer(str_01076f38);
+        S97_timer(str_Lt_01076f38);
         hits.ClearAndRelease();
     }
     }
 
-namespace fnv_00c91f70 {
+namespace fnv_castRay {
 #pragma intrinsic(__rdtsc)
 #pragma intrinsic(_ReadWriteBarrier)
 extern "C" unsigned __int64 __rdtsc();
@@ -10685,7 +10695,7 @@ struct RayCaster {
 struct RayWorld : hkpWorld { void hkpWorld_castRay(const void* input,void* collector); };
 // Records ray timer markers, then dispatches the ray cast to the RayManager if enabled or to a local RayCaster otherwise.
 // @fnv 0x00c91f70
-// src: HAVOK_LIB 0x00c91f70
+// src: XBOX_RETAIL_PDB 0x00c91f70
 // pdb: hkpWorld::castRay | hkpWorld.obj | retail, string-set bridge, high
 // pdb params: input, collector
 // pdb locals: rayCaster, assertBuf, ostr
@@ -10699,26 +10709,26 @@ void RayWorld::hkpWorld_castRay(const void* input,void* collector) {
     }
     RecordRayTimer(g_rayEnd);
 }
-}  // namespace fnv_00c91f70
+}  // namespace fnv_castRay
 
-namespace fnv_00c92040 {
+namespace fnv_castRay_00c92040 {
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 
-struct S00c92040_Rec {
+struct hkpWorld_Rec {
     const char* name;
     unsigned int tsc;
     unsigned int unk08;
 };
 
-struct S00c92040_Pool {
+struct hkpWorld_Pool {
     void* unk00;
-    S00c92040_Rec* cur;
+    hkpWorld_Rec* cur;
     void* unk08;
-    S00c92040_Rec* end;
+    hkpWorld_Rec* end;
 };
 
-struct S00c92040_Ifc {
+struct hkpWorld_Ifc {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -10729,7 +10739,7 @@ struct S00c92040_Ifc {
     virtual void v7(int, int, int);
 };
 
-struct __declspec(align(16)) S00c92040_Arg {
+struct __declspec(align(16)) hkpSimpleWorldRayCaster_Arg {
     const char* p00;
     unsigned int u04;
     unsigned int u08;
@@ -10750,7 +10760,7 @@ struct __declspec(align(16)) S00c92040_Arg {
     void hkpSimpleWorldRayCaster_castRay(void* broadphase, int input, int filter, int cache, int output);
 };
 
-struct S00c92040_Obj {
+struct castRay_Class {
     void* unk00;
     void* unk04;
     void* unk08;
@@ -10774,7 +10784,7 @@ struct S00c92040_Obj {
     void* unk50;
     void* unk54;
     void* p58;
-    S00c92040_Ifc* p5C;
+    hkpWorld_Ifc* p5C;
     void* unk60;
     void* unk64;
     void* unk68;
@@ -10784,30 +10794,30 @@ struct S00c92040_Obj {
     void* unk78;
     int p7C;
 
-    void hkpWorld_castRay_00c92040(int input, int output);
+    void castRay(int input, int output);
 };
 
 // @fnv 0x00c92040
-// src: HAVOK_LIB 0x00c92040
+// src: XBOX_RETAIL_PDB 0x00c92040
 // pdb: hkpWorld::castRay | hkpWorld.obj | retail, string-set bridge, high
 // pdb params: input, collector
 // pdb locals: rayCaster, assertBuf, ostr
-void S00c92040_Obj::hkpWorld_castRay_00c92040(int input, int output)
+void castRay_Class::castRay(int input, int output)
 {
-    extern void* DAT_00fdf044;
-    extern unsigned long DAT_0126835c;
-    extern const char str_010c64a8[];
-    extern const char str_010c41f8[];
-    extern const char DAT_010c647c[];
+    extern void* g_pfnTlsGetValue;
+    extern unsigned long g_pMonitorStream_0126835c;
+    extern const char str_TtworldCastRay[];
+    extern const char g_CFFCF0TimerEnd_010c41f8_2[];
+    extern const char hkpSimpleWorldRayCaster_vtable[];
 
-    typedef S00c92040_Pool* (__stdcall* AllocFn)(unsigned long);
-    AllocFn alloc = (AllocFn)DAT_00fdf044;
+    typedef hkpWorld_Pool* (__stdcall* AllocFn)(unsigned long);
+    AllocFn alloc = (AllocFn)g_pfnTlsGetValue;
 
-    S00c92040_Pool* pool = alloc(DAT_0126835c);
-    S00c92040_Rec* rec = pool->cur;
+    hkpWorld_Pool* pool = alloc(g_pMonitorStream_0126835c);
+    hkpWorld_Rec* rec = pool->cur;
 
     if (rec < pool->end) {
-        rec->name = str_010c64a8;
+        rec->name = str_TtworldCastRay;
         _ReadWriteBarrier();
         volatile unsigned int ts = (unsigned int)__rdtsc();
         rec->tsc = ts;
@@ -10818,18 +10828,18 @@ void S00c92040_Obj::hkpWorld_castRay_00c92040(int input, int output)
     if (p5C != 0 && p5C->v4()) {
         p5C->v7(input, p7C, output);
     } else {
-        S00c92040_Arg arg;
-        arg.p00 = DAT_010c647c;
+        hkpSimpleWorldRayCaster_Arg arg;
+        arg.p00 = hkpSimpleWorldRayCaster_vtable;
         arg.f30 = 0;
         arg.f34 = 0;
         arg.hkpSimpleWorldRayCaster_castRay(p58, input, p7C, 0, output);
     }
 
-    pool = alloc(DAT_0126835c);
+    pool = alloc(g_pMonitorStream_0126835c);
     rec = pool->cur;
 
     if (rec < pool->end) {
-        rec->name = str_010c41f8;
+        rec->name = g_CFFCF0TimerEnd_010c41f8_2;
         _ReadWriteBarrier();
         volatile unsigned int ts = (unsigned int)__rdtsc();
         rec->tsc = ts;
@@ -10837,9 +10847,9 @@ void S00c92040_Obj::hkpWorld_castRay_00c92040(int input, int output)
         pool->cur = rec;
     }
 }
-}  // namespace fnv_00c92040
+}  // namespace fnv_castRay_00c92040
 
-namespace fnv_00c93c30 {
+namespace fnv_activateRegion {
 struct FnvBody;
 
 struct FnvBodyArrayEntry {
@@ -10888,7 +10898,7 @@ struct FnvAdjustedBody {
 };
 
 struct FnvActionTarget {
-    void __thiscall activate_00c9c1d0();
+    void __thiscall Update_00c9c1d0();
 };
 
 struct FnvAllocator {
@@ -10941,9 +10951,9 @@ struct FnvWorld : WorldWithPending {
     void __thiscall hkpWorld_activateRegion(int aabb);
 };
 
-// When locked, queues a message via FUN_00c91160; otherwise queries bodies from the broad phase and calls FUN_00c9c1d0 on each whose adjusted byte 0x18 is 1.
+// When locked, queues a message via hkpWorld_queueOperation; otherwise queries bodies from the broad phase and calls Update on each whose adjusted byte 0x18 is 1.
 // @fnv 0x00c93c30
-// src: HAVOK_LIB 0x00c93c30
+// src: XBOX_RETAIL_PDB 0x00c93c30
 // pdb: hkpWorld::activateRegion | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: aabb
 // pdb locals: pairs, op, assertBuf, ostr
@@ -10975,7 +10985,7 @@ void __thiscall FnvWorld::hkpWorld_activateRegion(int aabb) {
         if (pAdjusted[0x18] == 1) {
             FnvActionTarget* target = (FnvActionTarget*)(pAdjusted + (signed char)pAdjusted[0x10]);
             if (target != 0)
-                target->activate_00c9c1d0();
+                target->Update_00c9c1d0();
         }
         ++index;
     }
@@ -10986,7 +10996,7 @@ void __thiscall FnvWorld::hkpWorld_activateRegion(int aabb) {
     if ((bodies.m_pRayCursor & 0x80000000) == 0)
         alloc->vf10(bodies.m_data, (bodies.m_pRayCursor & 0x3FFFFFFF) * 8);
 }
-}  // namespace fnv_00c93c30
+}  // namespace fnv_activateRegion
 
 namespace std{ class type_info; } typedef float TR;
 typedef float TF32; typedef double TD64; typedef signed char TC; typedef signed char TI8;
@@ -11055,7 +11065,7 @@ return static_cast<TYPE*>(mem.stack().allocateStack((((n*TSOTOV<TYPE>::val)+((12
 } extern const TC1 TBOC; class TBO{ public:__forceinline virtual~TBO()throw();
 public:} ; extern const TC1 TROC; class TSC3;
 class TCS2; class TVCR; class TRO:public TBO{ public:virtual~TRO()throw();
-void FUN_00c90510()const throw(); enum LockMode{ LOCK_MODE_NONE,LOCK_MODE_AUTO,LOCK_MODE_MANUAL} ;
+void hkReferencedObject_addReference()const throw(); enum LockMode{ LOCK_MODE_NONE,LOCK_MODE_AUTO,LOCK_MODE_MANUAL} ;
 virtual void vs9()const throw(); virtual void vs10()const throw(); public:enum{ MASK_MEMSIZE=0x7fff}
 ; TU16 vmSAF; mutable TI16 vrC; public:}
 ; template<typename T>class TS3; extern struct TSIN*TSIL; struct TSIN;
@@ -11286,7 +11296,7 @@ vsOS=0; vnSR=0; vnSET=0; }
 } ; class TCQI1; class TCQO;
 class TCO; class TCI2; extern const TC1 TCDC; extern const TC1 TCIC;
 typedef void VoidTypeAlias; class TCD1; class TCD1; class TCD1;
-class EntityBatchAccess; class TRB; class TCO; class FUN_00d07830;
+class EntityBatchAccess; class TRB; class TCO; class hkpSimulationIsland_View;
 class TCL; class TW; extern const TC1 TCIC1; typedef void VoidTypeAlias;
 class TCI2; __declspec(align(16))struct TCI3; class TMS1{ public:inline TT1&getTransform()throw();
 inline const TT1&getTransform()const throw(); protected:TT1 vt4; class TST1 vsT3; public:TV4 vdA;
@@ -11320,7 +11330,7 @@ virtual void vs34()const throw(); virtual void vs35()throw(); virtual void vs36(
 virtual void vs38()throw(); virtual void vs39()throw(); virtual void vs40()throw(); protected:public:public:virtual void vs44()throw();
 virtual void vs45()throw(); public:} ; class TMSM:public TKRM{
 public:private:} ; class TEL; class TEAL;
-class TCL1; class TM5; class FUN_00d07830; class TW;
+class TCL1; class TM5; class hkpSimulationIsland_View; class TW;
 class TCI2; class TA1; class TDCM; class TSCCU1;
 class TLF; class TBB; class TdBB; extern const TC1 TEC;
 // Batch-only operations on the shared entity layout.
@@ -11341,11 +11351,11 @@ public:
 class TSI1{ public:public:__declspec(align(16))TPS<TT>vsT2; TPS<TT>veT;
 TPS<TR>vdT; TPS<TR>viDT; } ;
 class TS; typedef TS TSBW; class TW; class TSI1;
-class FUN_00d07830; class EntityBatchAccess; class TB; struct TTD;
-// A unit-local view: AddEntities reads the stream through hkThreadLocalData (OptMonitorStream__DAT_0126835c),
+class hkpSimulationIsland_View; class EntityBatchAccess; class TB; struct TTD;
+// A unit-local view: AddEntities reads the stream through hkThreadLocalData (OptMonitorStream__g_pMonitorStream),
 // while the rest of the unit uses TlsGetValue, so this one needs its own getInstance body.
 struct hkMonitorStream_tld : hkMonitorStream { static hkMonitorStream& getInstance()throw(); };
-__forceinline hkMonitorStream& hkMonitorStream_tld::getInstance()throw(){ extern TTLD<hkMonitorStream*>OptMonitorStream__DAT_0126835c; return*OptMonitorStream__DAT_0126835c.getData(); }
+__forceinline hkMonitorStream& hkMonitorStream_tld::getInstance()throw(){ extern TTLD<hkMonitorStream*>OptMonitorStream__g_pMonitorStream; return*OptMonitorStream__g_pMonitorStream.getData(); }
 // src: HAVOK_SRC (shape): the Havok forceinline accessors
 __forceinline char*__cdecl hkMonitorStream::getEnd(){ return m_end.val(); }
 __forceinline char*__cdecl hkMonitorStream::getCapacityMinus16(){ return m_capacityMinus16.val(); }
@@ -11397,7 +11407,7 @@ class TBP; class TBPH; class TA; class TWO;
 class EntityBatchAccess; class TEL; class TRB; class TP;
 class TPL; class TPBPL; class TEEBPL; class TBPBL;
 class TA1; class TAL; class TCI2; class TCD1;
-class TCL; class TPS1; class FUN_00d07830; class TCMF;
+class TCL; class TPS1; class hkpSimulationIsland_View; class TCMF;
 struct TMTS; class TWPSL; class TWPIL; class TWPCL;
 class TWDL; class TIAL; class TCILBL; class TIPIL;
 class TIPCL; class TSI1; class TWPBF; class TS2;
@@ -11412,13 +11422,13 @@ struct TWDSI{ TSI1 vsI4; TSI vsI2; }
 ; struct TMC2; enum TSR2{ KSRS,KSRMFBI,KSRMFDC,KSRMFDTS,}
 ; class TW:public TRO{ public:void hkpWorld_addEntityBatch(EntityBatchAccess*const*entityBatch,int numEntities,TEA initialActivationState=KEADA)throw(); enum ReintegrationRecollideMode{
 RR_MODE_REINTEGRATE=1,RR_MODE_RECOLLIDE_BROADPHASE=2,RR_MODE_RECOLLIDE_NARROWPHASE=4,RR_MODE_ALL=7} ; struct ReintegrationCollisionRequest{ int vmRBS;
-int vsRBS; FUN_00d07830*vlSI; } ;
+int vsRBS; hkpSimulationIsland_View*vlSI; } ;
 enum MtAccessChecking{ MT_ACCESS_CHECKING_ENABLED=0,MT_ACCESS_CHECKING_DISABLED} ; inline const EnumIntegerValue*getCollisionFilter()const throw();
-enum CachedAabbUpdate{ SHIFT_BROADPHASE_UPDATE_ENTITY_AABBS,SHIFT_BROADPHASE_IGNORE_ENTITY_AABBS} ; inline const TA2<FUN_00d07830*>&getActiveSimulationIslands()const throw();
+enum CachedAabbUpdate{ SHIFT_BROADPHASE_UPDATE_ENTITY_AABBS,SHIFT_BROADPHASE_IGNORE_ENTITY_AABBS} ; inline const TA2<hkpSimulationIsland_View*>&getActiveSimulationIslands()const throw();
 public:__forceinline void lockCriticalOperations()throw(); __forceinline void unlockCriticalOperations()throw(); __forceinline int areCriticalOperationsLocked()const throw(); __forceinline void unlockAndAttemptToExecutePendingOperations()throw();
-__forceinline void attemptToExecutePendingOperations(bool executeBodyOperations=true)throw(); void hkpWorld_queueOperation(const TWO1::TypeTag&operation)throw(); private:void FUN_00c91120()throw(); void UpdateFields_00c91140()throw();
-public:public:TS2*vs3; TV4 vg1; FUN_00d07830*vfI; TRB*vfRB;
-TA2<FUN_00d07830*>vaSI; TA2<FUN_00d07830*>viSI; TA2<FUN_00d07830*>vdSI; TWMM*vmM;
+__forceinline void attemptToExecutePendingOperations(bool executeBodyOperations=true)throw(); void hkpWorld_queueOperation(const TWO1::TypeTag&operation)throw(); private:void ExecutePendingOperations_Class()throw(); void ExecutePendingOperationQueues_00c91140()throw();
+public:public:TS2*vs3; TV4 vg1; hkpSimulationIsland_View*vfI; TRB*vfRB;
+TA2<hkpSimulationIsland_View*>vaSI; TA2<hkpSimulationIsland_View*>viSI; TA2<hkpSimulationIsland_View*>vdSI; TWMM*vmM;
 TRP<TWMAWD>vmWD; TB vaOROOSM; TBP*vbP; class TTWM*vkTM;
 TB vaUT; TTBPD*vbPD; TPBPL*vpBPL; TEEBPL*veEBPL;
 TBPBL*vbPBL; TMTS*vmSJD; TPCI*vcI; EnumIntegerValue*vcF;
@@ -11441,22 +11451,22 @@ TA2<TWPCL*>vwPCL; TA2<TIPIL*>viPIL; TA2<TIPCL*>viPCL; TA2<TCL1*>vcL1;
 TA2<TCILBL*>vcILBL; TVCA*vvCA; class TBPB*vbPB; class TCCU*vcCU;
 class TdW*vdW; public:struct TWDSI vdSI1; TV4 vbPE[2]; int vbPNM;
 int vsOTEQ; TI32 vbPQS; TI32 vbPUS; TE1<TWC::ContactPointGeneration,TI8>vcPG;
-} ; const TA2<FUN_00d07830*>&TW::getActiveSimulationIslands()const throw(){ return vaSI;
+} ; const TA2<hkpSimulationIsland_View*>&TW::getActiveSimulationIslands()const throw(){ return vaSI;
 } inline const EnumIntegerValue*TW::getCollisionFilter()const throw(){ ; return vcF;
 } void TW::lockCriticalOperations()throw(){ ; vcOLC++;
 ; } void TW::unlockCriticalOperations()throw(){ ;
 vcOLC--; ; } int TW::areCriticalOperationsLocked()const throw(){
 ; ; return vcOLC; }
 void TW::attemptToExecutePendingOperations(bool executeBodyOperations)throw(){ ; if(!vcOLC&&!vbEPO){ if(vpOC){
-FUN_00c91120(); } if(vpOQC==1&&executeBodyOperations){ if(vpBOC){
-UpdateFields_00c91140(); } } }
+ExecutePendingOperations_Class(); } if(vpOQC==1&&executeBodyOperations){ if(vpBOC){
+ExecutePendingOperationQueues_00c91140(); } } }
 } void TW::unlockAndAttemptToExecutePendingOperations()throw(){ unlockCriticalOperations(); attemptToExecutePendingOperations();
 } extern struct TCDU*g_checkDeterminismUtil; class TI; class TO1;
 class TCS2; class TMT; struct TCDU; class TVA;
 class TCO:public TRO{ public:public:virtual void vs55()throw(); virtual void vs56()throw(); virtual void vs57()throw();
 virtual void vs58()throw(); public:TCI1 vcI1; } ;
 class TCI2; class EntityBatchAccess; class TSI1; class TVA;
-class FUN_00d07830; class TVA; class TVA; class TCQSI;
+class hkpSimulationIsland_View; class TVA; class TVA; class TCQSI;
 class TCQI1; struct TCSI; struct TBJTH; struct TBJT;
 struct TBJTC; struct TSJTC; struct TBJTH; struct TSCBT;
 struct TCSR; class TCSS; struct TPCI; class TCM2;
@@ -11476,12 +11486,12 @@ class TBPL{ public:virtual~TBPL()throw(); virtual void vs59()throw(); virtual vo
 } ; class TUF; class TA1;
 class EntityBatchAccess; class TCI2; class TSI1; class TBP;
 class TW; class TCD; struct TWDSI; class TBPHP;
-struct TCI; struct TPCO; extern const TC1 FUN_00d07830Class; class FUN_00d07830:public TCO{
+struct TCI; struct TPCO; extern const TC1 ConstructSimulationIslandClass; class hkpSimulationIsland_View:public TCO{
 public:__forceinline void*__cdecl operator new(TS4 nbytes){ ; TRO*b=static_cast<TRO*>(TMR::hkMemoryRouter_getInstance().heap().AllocateMemoryBlock(static_cast<int>(nbytes))); b->vmSAF=static_cast<TU16>(nbytes);
 ; return b; } __forceinline void*__cdecl operator new(TS4,void*p){
 return p; } inline TB isFixed()const throw(); virtual void vs9()const throw();
 protected:friend class TW; friend class TWOU; friend class TWCU; friend class TS2;
-friend class TCS; friend class TAMU; FUN_00d07830(TW*world)throw(); ~FUN_00d07830()throw();
+friend class TCS; friend class TAMU; hkpSimulationIsland_View(TW*world)throw(); ~hkpSimulationIsland_View()throw();
 void hkpSimulationIsland_internalAddEntity(EntityBatchAccess*entity)throw(); virtual void vs55()throw(); virtual void vs56()throw(); virtual void vs57()throw();
 protected:public:public:public:public:TW*vw; int vnC1; TOI vsI5; TOI vdLI;
 TU vsCFC; bool vsCR:2; bool vsE:2; bool vaLCN:2;
@@ -11489,7 +11499,7 @@ bool vaIL:2; bool viIAIA:2; bool vaM:2; bool vtTIISM:2;
 bool viIJ:2; protected:mutable TMTC vmTC; public:TR vtSLHFC; TR vtSLLFC;
 TA2<TA1*>va1; TT vtOD; TIA<EntityBatchAccess*,1>ve1; TANT vaT;
 ; ; } ;
-inline TB FUN_00d07830::isFixed()const throw(){ return vsI5==0xffff; } class THC;
+inline TB hkpSimulationIsland_View::isFixed()const throw(){ return vsI5==0xffff; } class THC;
 class TLF; class TRBC; extern const TC1 TRBC1; class TRB:public EntityBatchAccess{
 public:virtual~TRB()throw(); inline const TT1&getTransform()const throw(); virtual void vs611()const throw(); public:inline TM5*getRigidMotion()const throw();
 public:protected:virtual TMS1*GetMotionState()throw(); public:} ; inline TM5*TRB::getRigidMotion()const throw(){
@@ -11515,7 +11525,7 @@ struct StructAfterForwardDeclaredType; struct OpaqueStructType; } struct TBOE;
 class TWOQ; struct TDIOPOQ; class TW; struct TCBE;
 struct TCRE; class TSI1; class TP; class TCILBL;
 class TCILBLI; class TSCCM; class TCE1; class TCP;
-class TCPP; class FUN_00d07830; class TCPE; class TC2;
+class TCPP; class hkpSimulationIsland_View; class TCPE; class TC2;
 struct TCI; class TCM2; class TSC3:public TRO{ public:enum MemoryType{
 MEM_OBJECT,MEM_NORMAL,MEM_ALLOCATED,MEM_ARRAY,MEM_OTHER,MEM_LAST,} ; enum Flag{ EXCLUDE_OBJECT_MEMORY=0x1,}
 ; virtual void vs62()throw(); virtual void vs63()throw(); virtual void vs64()throw();
@@ -11586,6 +11596,7 @@ return vlM!=this->vd1; } __forceinline~TLA1()throw(){ if(!wasReallocated()){
 TA2<T>::clear(); } TDS<T>(vlM); }
 T*vlM; } ; namespace TSTU{
 // @fnv 0x00c94bd0
+// src: XBOX_RETAIL_PDB 0x00c94bd0
 // pdb: hkpWorld::addEntityBatch | hkpWorld.obj | retail, string-set bridge, high
 // pdb params: entityBatch, numEntities, initialActivationState
 // pdb locals: aabbList, pairsOut, usedGabriola, gabriolaIsland, collList, op, assertBuf, ostr
@@ -11598,8 +11609,8 @@ op.vnE=(TU16)numEntities; op.va2=initialActivationState; hkpWorld_queueOperation
 hkMonitorStream::TimerBeginListCommand*h=reinterpret_cast<hkMonitorStream::TimerBeginListCommand*>(mStream.getEnd()); h->m_commandAndMonitor="L""t""AddEntities"; h->m_nameOfFirstSplit="S""t""init"; h->setTime();
 mStream.setEnd((char*)(h+1)); } } ;
 lockCriticalOperations(); TA2<TBPH*,TCTA>handles; handles.reserveExactly(numEntities); TA2<TA,TCTA>bounds;
-bounds.reserveExactly(numEntities); bool used=false; FUN_00d07830*island; if(vwSI){
-island=new FUN_00d07830(this); island->vsCR=true; if(initialActivationState==KEADA){ island->vsI5=(TOI)getActiveSimulationIslands().GetLogicalSize();
+bounds.reserveExactly(numEntities); bool used=false; hkpSimulationIsland_View*island; if(vwSI){
+island=new hkpSimulationIsland_View(this); island->vsCR=true; if(initialActivationState==KEADA){ island->vsI5=(TOI)getActiveSimulationIslands().GetLogicalSize();
 island->viIAIA=true; island->vaM=true; } else{
 island->vsI5=(TOI)viSI.GetLogicalSize(); island->viIAIA=false; island->vaM=false; }
 } else{ island=getActiveSimulationIslands()[0]; island->ve1.reserve(island->ve1.GetLogicalSize()+numEntities);
@@ -11611,7 +11622,7 @@ else{ used=true; island->hkpSimulationIsland_internalAddEntity(entity); }
 TC2*c=entity->getCollidableRw(); const TS1*shape=c->getShape(); c->vbVD.invalidate(); if(shape){
 TA*aabb=bounds.expandByUnchecked(1); c->getShape()->getAabb(c->getTransform(),radius,*aabb); handles.pushBackUnchecked(c->getBroadPhaseHandle()); entity->UpdateBoundingVolume(this,shape);
 } } } if(vwSI){
-if(used){ island->vsCFC=(TU)island->ve1[0]->m_uid; TA2<FUN_00d07830*>&islands=initialActivationState==KEADA?const_cast<TA2<FUN_00d07830*>&>(getActiveSimulationIslands()):viSI; islands.AddBack(island);
+if(used){ island->vsCFC=(TU)island->ve1[0]->m_uid; TA2<hkpSimulationIsland_View*>&islands=initialActivationState==KEADA?const_cast<TA2<hkpSimulationIsland_View*>&>(getActiveSimulationIslands()):viSI; islands.AddBack(island);
 } else delete island; } TLA1<TBPHP>pairs(vbPQS);
 { hkMonitorStream&mStream=hkMonitorStream_tld::getInstance(); if(mStream.memoryAvailable()){ hkMonitorStream::TimerCommand*h=reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
 h->m_commandAndMonitor="S""t""Broadphase"; h->setTime(); mStream.setEnd((char*)(h+1)); }
@@ -11629,8 +11640,8 @@ mStream.setEnd((char*)(h+1)); } } ;
 
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void __movsd(unsigned long*, unsigned long const*, size_t);
-extern const char str_010c68c8[];
-extern const char str_010c41f8[];
+extern const char str_TtBroadphaseShift[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 struct Sbp_TimerEntry { const char* name; unsigned int tick; unsigned int unk08; };
 struct Sbp_Timer { void* unk00; Sbp_TimerEntry* unk04; void* unk08; Sbp_TimerEntry* unk0C; };
 struct Sbp_Allocator {
@@ -11732,8 +11743,8 @@ static __forceinline void Sbp_initArray(Sbp_Island**& data, int& size, int& cap,
 
 struct Sbp_World : hkpWorld {
     void hkpWorld_shiftBroadPhase(const LocalM128& shiftDistance, LocalM128& effectiveShiftDistanceOut, int updateAabbs);
-    void FUN_00c91120();
-    void UpdateFields_00c91140();
+    void ExecutePendingOperations_Class();
+    void ExecutePendingOperationQueues_00c91140();
 };
 static __forceinline void doShift(Sbp_World* self,const LocalM128& rawShift, LocalM128& rawEffective, int update){
     const Sbp_Vec& shift = (const Sbp_Vec&)rawShift;
@@ -11741,10 +11752,10 @@ static __forceinline void doShift(Sbp_World* self,const LocalM128& rawShift, Loc
 
 
     {
-        Sbp_Timer* timer = (Sbp_Timer*)TlsGetValue(DAT_0126835c);
+        Sbp_Timer* timer = (Sbp_Timer*)TlsGetValue(g_pMonitorStream_0126835c);
         Sbp_TimerEntry* entry = timer->unk04;
         if (entry < timer->unk0C) {
-            entry->name = str_010c68c8;
+            entry->name = str_TtBroadphaseShift;
             unsigned int openingTick;
             __asm {
                 rdtsc
@@ -11802,14 +11813,14 @@ static __forceinline void doShift(Sbp_World* self,const LocalM128& rawShift, Loc
         entities.destroy();
     }
     if (--self->m_criticalOperationsLockCount == 0 && !self->m_blockExecutingPendingOperations) {
-        if (self->m_pendingOperationsCount) self->FUN_00c91120();
-        if (self->m_pendingOperationQueueCount == 1 && self->m_pendingBodyOperationsCount) self->UpdateFields_00c91140();
+        if (self->m_pendingOperationsCount) self->ExecutePendingOperations_Class();
+        if (self->m_pendingOperationQueueCount == 1 && self->m_pendingBodyOperationsCount) self->ExecutePendingOperationQueues_00c91140();
     }
     {
-        Sbp_Timer* timer = (Sbp_Timer*)TlsGetValue(DAT_0126835c);
+        Sbp_Timer* timer = (Sbp_Timer*)TlsGetValue(g_pMonitorStream_0126835c);
         Sbp_TimerEntry* entry = timer->unk04;
         if (entry < timer->unk0C) {
-            entry->name = str_010c41f8;
+            entry->name = g_CFFCF0TimerEnd_010c41f8_2;
             unsigned int closingTick;
             __asm {
                 rdtsc
@@ -11823,13 +11834,13 @@ static __forceinline void doShift(Sbp_World* self,const LocalM128& rawShift, Loc
 }
 
 // @fnv 0x00c96a20
-// src: XBOX_PDB 0x00c96a20
+// src: XBOX_RETAIL_PDB 0x00c96a20
 // pdb: hkpWorld::shiftBroadPhase | hkpWorld.obj | retail, string-set bridge, high
 // pdb params: shiftDistance, effectiveShiftDistanceOut, updateAabbs
 // pdb locals: newPairs, assertBuf, ostr, fixed, bodies
 void Sbp_World::hkpWorld_shiftBroadPhase(const LocalM128& shiftDistance, LocalM128& effectiveShiftDistanceOut, int updateAabbs) { doShift(this,shiftDistance,effectiveShiftDistanceOut,updateAabbs); }
 
-namespace fnv_00c977c0 {
+namespace fnv_setCollisionFilter {
 
 
 
@@ -11846,13 +11857,13 @@ class hkpShapeCollectionFilterC977 { public: virtual ~hkpShapeCollectionFilterC9
 class hkpRayShapeCollectionFilterC977 { public: virtual ~hkpRayShapeCollectionFilterC977() throw(); };
 class hkpRayCollidableFilterC977 { public: virtual ~hkpRayCollidableFilterC977() throw(); };
 
-class FUN_00cbfba0 : public hkReferencedObject,
+class hkpCollisionFilter_View : public hkReferencedObject,
                      public hkpCollidableCollidableFilterC977,
                      public hkpShapeCollectionFilterC977,
                      public hkpRayShapeCollectionFilterC977,
                      public hkpRayCollidableFilterC977 {
 public:
-    FUN_00cbfba0() throw();
+    hkpCollisionFilter_View() throw();
     int unk18;
     int unk1C;
     int m_type;
@@ -11868,7 +11879,7 @@ public:
     }
 };
 
-class hkpNullCollisionFilterC977 : public FUN_00cbfba0 {
+class hkpNullCollisionFilterC977 : public hkpCollisionFilter_View {
 public:
     hkpNullCollisionFilterC977() throw() { m_type = 1; }
     virtual ~hkpNullCollisionFilterC977() throw();
@@ -11878,7 +11889,7 @@ struct hkpCollisionInputC977 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00cbfba0* m_iFilter;
+    hkpCollisionFilter_View* m_iFilter;
 };
 
 class hkpWorldC977 {
@@ -11887,19 +11898,19 @@ public:
     int unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C;
     int unk60, unk64, unk68, unk6C, unk70, unk74;
     hkpCollisionInputC977* m_pCollisionInput;
-    FUN_00cbfba0* m_pCollisionFilter;
+    hkpCollisionFilter_View* m_pCollisionFilter;
 
     void hkpWorld_updateCollisionFilterOnWorld(int updateMode, int updateShapeCollectionFilter);
-    void hkpWorld_setCollisionFilter(FUN_00cbfba0* filter, hkBool runUpdateCollisionFilterOnWorld, int updateMode, int updateShapeCollectionFilter);
+    void hkpWorld_setCollisionFilter(hkpCollisionFilter_View* filter, hkBool runUpdateCollisionFilterOnWorld, int updateMode, int updateShapeCollectionFilter);
 };
 
-// Uses filter, or a new hkpNullCollisionFilterC977 if null, as m_pCollisionFilter and in m_pCollisionInput, optionally calling FUN_00c96ff0 when runUpdate.
+// Uses filter, or a new hkpNullCollisionFilterC977 if null, as m_pCollisionFilter and in m_pCollisionInput, optionally calling updateCollisionFilterOnWorld when runUpdate.
 // @fnv 0x00c977c0
-// src: HAVOK_LIB 0x00c977c0
+// src: XBOX_RETAIL_PDB 0x00c977c0
 // pdb: hkpWorld::setCollisionFilter | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: filter, runUpdateCollisionFilterOnWorld, updateMode, updateShapeCollectionFilter
 // pdb locals: assertBuf, ostr
-void hkpWorldC977::hkpWorld_setCollisionFilter(FUN_00cbfba0* filter, hkBool runUpdateCollisionFilterOnWorld, int updateMode, int updateShapeCollectionFilter)
+void hkpWorldC977::hkpWorld_setCollisionFilter(hkpCollisionFilter_View* filter, hkBool runUpdateCollisionFilterOnWorld, int updateMode, int updateShapeCollectionFilter)
 {
     if (filter == 0)
         filter = new hkpNullCollisionFilterC977();
@@ -11911,7 +11922,7 @@ void hkpWorldC977::hkpWorld_setCollisionFilter(FUN_00cbfba0* filter, hkBool runU
     if (runUpdateCollisionFilterOnWorld)
         hkpWorld_updateCollisionFilterOnWorld(updateMode, updateShapeCollectionFilter);
 }
-}  // namespace fnv_00c977c0
+}  // namespace fnv_setCollisionFilter
 
 typedef float hkReal_S;
 typedef signed short hkInt16_S;
@@ -12109,7 +12120,7 @@ class hkDisplayGeometry;
 
 // Renders bone hierarchy lines and local axis frames for a skeleton pose by transforming model-space positions and rotations into world space.
 // @fnv 0x00c998b0
-// src: XBOX_PDB 0x00c998b0
+// src: XBOX_RETAIL_PDB 0x00c998b0
 // pdb: hkDebugDisplay::displayModelSpacePose | hkDebugDisplay.obj | retail, upstream name already matches, high
 // pdb params: numTransforms, parentIndices, modelSpacePose, worldFromModel, id, tag, color, boneAxisSize, showRootTranslation
 // pdb locals: p1, p2
@@ -12197,7 +12208,7 @@ __forceinline hkSimdReal hkVector4::dot3(const hkVector4& x) const
 __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& quat, const hkVector4& direction)
 {
     __declspec(align(16)) hkVector4 qreal; qreal.setBroadcast3(quat.getImag());
-    __declspec(align(16)) hkVector4 q2minus1; q2minus1.m_vComponents = _mm_add_ps(_mm_mul_ps(qreal.m_vComponents, qreal.m_vComponents), DAT_010c71e0);
+    __declspec(align(16)) hkVector4 q2minus1; q2minus1.m_vComponents = _mm_add_ps(_mm_mul_ps(qreal.m_vComponents, qreal.m_vComponents), g_rotationOffset_010c71e0);
     __declspec(align(16)) hkVector4 ret; ret.setMul4(q2minus1, direction);
     __declspec(align(16)) hkVector4 imagDotDir; imagDotDir.m_vComponents = quat.getImag().dot3(direction).getQuad(); imagDotDir.m_vComponents = _mm_shuffle_ps(imagDotDir.m_vComponents, imagDotDir.m_vComponents, 0);
     __declspec(align(16)) hkVector4 imagCrossDir; imagCrossDir.setCross(quat.getImag(), direction);
@@ -12214,7 +12225,7 @@ __forceinline void hkQsTransform::SetProduct(const hkQsTransform& t1, const hkQs
     m_vScale.setMul4(t1.m_vScale, t2.m_vScale);
 }
 
-extern const hkQsTransform DAT_01268700;
+extern const hkQsTransform g_kIdentityQsTransform;
 
 
 
@@ -12236,9 +12247,9 @@ public:
     void hkDebugDisplay_displayLocalSpacePose(int numTransforms, const short* parentIndices, const hkQsTransform* localSpacePose, int worldFromModel, int id, int tag, int color, float boneAxisSize, int showRootTranslation);
 };
 
-// Converts local bone poses to model space on the stack and forwards them to FUN_00c998b0.
+// Converts local bone poses to model space on the stack and forwards them to displayModelSpacePose.
 // @fnv 0x00c99d40
-// src: XBOX_PDB 0x00c99d40
+// src: XBOX_RETAIL_PDB 0x00c99d40
 // pdb: hkDebugDisplay::displayLocalSpacePose | hkDebugDisplay.obj | retail, upstream name already matches, high
 // pdb params: numTransforms, parentIndices, localSpacePose, worldFromModel, id, tag, color, boneAxisSize, showRootTranslation
 void PoseUserDAD::hkDebugDisplay_displayLocalSpacePose(int numTransforms, const short* parentIndices, const hkQsTransform* localSpacePose, int worldFromModel, int id, int tag, int color, float boneAxisSize, int showRootTranslation)
@@ -12247,7 +12258,7 @@ void PoseUserDAD::hkDebugDisplay_displayLocalSpacePose(int numTransforms, const 
     hkQsTransform* poseModel = (hkQsTransform*)stack->m_stack.m_next.m_storage;
     stack->m_stack.m_next.m_storage = static_cast<char*>(stack->m_stack.m_next.m_storage) + ((numTransforms * sizeof(hkQsTransform) + 0x7f) & ~0x7f);
 
-    transformLocalPoseToModelPoseDAD(numTransforms, parentIndices, DAT_01268700, localSpacePose, poseModel);
+    transformLocalPoseToModelPoseDAD(numTransforms, parentIndices, g_kIdentityQsTransform, localSpacePose, poseModel);
     displayModelSpacePose(numTransforms, parentIndices, poseModel, worldFromModel, id, tag, color, boneAxisSize, showRootTranslation);
 
     hkMemoryRouter::getInstance().m_stack.m_next.m_storage = (char*)poseModel;
@@ -12266,7 +12277,7 @@ inline void hkpLimitedHingeConstraintData::operator delete(void* p)
     HingeAllocation::heap(HingeAllocation::hkMemoryRouter_getInstance()).blockFree(p, 0xe0);
 }
 
-namespace fnv_00caa3f0 {
+namespace fnv_CreateData {
 
 
 struct ThreadMemoryContext {
@@ -12457,7 +12468,7 @@ public: unsigned int unk00;hkpLimitedHingeConstraintData* data;
 };
 // Ensures the hkpLimitedHingeConstraintData is allocated and returns its size.
 // @fnv 0x00caa3f0
-// src: XBOX_PDB 0x00caa3f0
+// src: XBOX_RETAIL_PDB 0x00caa3f0
 // pdb: hkLimitedHingeConstraintCinfo::CreateData | bhkLimitedHingeConstraint.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext
 unsigned int LimitedHingeWrapper::hkLimitedHingeConstraintCinfo_CreateData()
@@ -12466,18 +12477,18 @@ unsigned int LimitedHingeWrapper::hkLimitedHingeConstraintCinfo_CreateData()
  if(!data) data=new hkpLimitedHingeConstraintData;
  return sizeof(hkpLimitedHingeConstraintData);
 }
-}  // namespace fnv_00caa3f0
+}  // namespace fnv_CreateData
 
 extern "C" void _ReadWriteBarrier();
 
-extern int DAT_0108febc;
-extern int DAT_01268188;
-extern int DAT_01268318;
+extern int bhkConstraint_vtable;
+extern int g_ctrA_01268188;
+extern int g_iC88380WrapperCount;
 void* Object_DispatchCommandFour(unsigned int size);
 void bhkSerializable_CloneCritLock(void);
 void bhkSerializable_CloneCritUnlock(void);
 
-struct TlsBlk_caa4a0 {
+struct bhkLimitedHingeConstraint_TlsBlk {
     unsigned int m_0000;
     unsigned int m_0004;
     unsigned int m_0008;
@@ -12653,41 +12664,39 @@ struct TlsBlk_caa4a0 {
     unsigned int m_02b0;
     int m_02b4;
 };
-__declspec(thread) TlsBlk_caa4a0 g_tlsBlock;
+__declspec(thread) bhkLimitedHingeConstraint_TlsBlk g_tlsBlock;
 
-class TlsGuard_caa4a0 {
+class bhkLimitedHingeConstraint_TlsGuard {
 public:
     int m_saved;
-    TlsGuard_caa4a0() { m_saved = g_tlsBlock.m_02b4; g_tlsBlock.m_02b4 = 0x10; }
-    ~TlsGuard_caa4a0() { g_tlsBlock.m_02b4 = m_saved; }
+    bhkLimitedHingeConstraint_TlsGuard() { m_saved = g_tlsBlock.m_02b4; g_tlsBlock.m_02b4 = 0x10; }
+    ~bhkLimitedHingeConstraint_TlsGuard() { g_tlsBlock.m_02b4 = m_saved; }
 };
 
 // Keep the allocation alive only after its inline initialization succeeds.
-struct RefObjectAllocationGuard
+struct NewRefObject
 {
-    void* allocation;
-    ~RefObjectAllocationGuard() { if (allocation) ::operator delete(allocation); }
-};
-__forceinline bhkRefObject* CreateRefObject()
-{
-    bhkRefObject* obj = static_cast<bhkRefObject*>(Object_DispatchCommandFour(16));
-    RefObjectAllocationGuard guard = { obj };
-    if (obj != 0) {
+    char data[16];
+    static void* operator new(unsigned int size) { return Object_DispatchCommandFour(size); }
+    static void operator delete(void* memory, unsigned int size);
+    __forceinline NewRefObject()
+    {
+        bhkRefObject* obj = (bhkRefObject*)this;
         obj->Initialize();
-        *(const void**)obj = (const void*)&DAT_0108febc;
+        *(const void**)obj = (const void*)&bhkConstraint_vtable;
         _ReadWriteBarrier();
         const int inc = 1;
         *(unsigned int*)((char*)obj + 12) = 0;
-        DAT_01268188 += inc;
+        g_ctrA_01268188 += inc;
         _ReadWriteBarrier();
-        *(const void**)obj = (const void*)DAT_010c5ce4;
+        *(const void**)obj = (const void*)bhkLimitedHingeConstraint_vtable;
         _ReadWriteBarrier();
-        DAT_01268318 += inc;
+        g_iC88380WrapperCount += inc;
     }
-    else
-        obj = 0;
-    guard.allocation = 0;
-    return obj;
+};
+__forceinline bhkRefObject* CreateRefObject()
+{
+    return (bhkRefObject*)new NewRefObject;
 }
 
 struct caa4a0_TblHost { void* m_00; void* m_04; void* m_08; unsigned int* m_0c; };
@@ -12754,14 +12763,14 @@ public:
     bhkRefObject* bhkLimitedHingeConstraint_CreateClone(unsigned int arCloneData);
 };
 
-// Allocates a bhkRefObject, calls FUN_00c89730, and if a table entry is set, invokes slot04 on the object from slotb4.
+// Allocates a bhkRefObject, calls CopyMembers, and if a table entry is set, invokes slot04 on the object from slotb4.
 // @fnv 0x00caa4a0
-// src: XBOX_PDB 0x00caa4a0
+// src: XBOX_RETAIL_PDB 0x00caa4a0
 // pdb: bhkLimitedHingeConstraint::CreateClone | bhkLimitedHingeConstraint.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj, cinfo
 bhkRefObject* caa4a0_Target::bhkLimitedHingeConstraint_CreateClone(unsigned int arCloneData) {
-    TlsGuard_caa4a0 guard;
+    bhkLimitedHingeConstraint_TlsGuard guard;
     bhkSerializable_CloneCritLock();
     bhkRefObject* obj = CreateRefObject();
     this->bhkConstraint_CopyMembers(obj, arCloneData);
@@ -12791,17 +12800,17 @@ static inline void** AddBack(hkArray<void*>* arr, void* listener) {
     return p;
 }
 
-struct FUN_00c939a0_Class : hkpWorld {
+struct addIslandPostCollideListener_Class : hkpWorld {
     void** hkpWorld_addIslandPostCollideListener(void* islandListener);
 };
 
 // Adds the given listener to the island post-collide listener array and returns a pointer to the new slot.
 // @fnv 0x00c939a0
-// src: HAVOK_LIB 0x00c939a0
+// src: XBOX_RETAIL_PDB 0x00c939a0
 // pdb: hkpWorld::addIslandPostCollideListener | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: islandListener
 // pdb locals: assertBuf, ostr
-void** FUN_00c939a0_Class::hkpWorld_addIslandPostCollideListener(void* islandListener) {
+void** addIslandPostCollideListener_Class::hkpWorld_addIslandPostCollideListener(void* islandListener) {
     return AddBack(&m_islandPostCollideListeners, islandListener);
 }
 
@@ -12812,9 +12821,9 @@ struct hkpWorld_Listener : hkpWorld {
     void*& hkpWorld_addWorldDeletionListener(void* worldListener);
 };
 
-// Appends a listener pointer to m_kWorldDeletionListeners, growing the array via FUN_00c90940 when full, and returns the stored pointer.
+// Appends a listener pointer to m_kWorldDeletionListeners, growing the array via reserveMore when full, and returns the stored pointer.
 // @fnv 0x00c93a60
-// src: HAVOK_LIB 0x00c93a60
+// src: XBOX_RETAIL_PDB 0x00c93a60
 // pdb: hkpWorld::addWorldDeletionListener | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: worldListener
 // pdb locals: assertBuf, ostr
@@ -12830,11 +12839,11 @@ void*& hkpWorld_Listener::hkpWorld_addWorldDeletionListener(void* worldListener)
     return *slot;
 }
 
-struct FUN_00c92c70_Class {
+struct removePhantom_Class {
     void __thiscall hkpWorld_removePhantom(void* phantom);
 };
 
-struct FUN_00c936a0_Class {
+struct addPhantom_Class {
     void __thiscall hkpWorld_addPhantom(void* phantom);
 };
 
@@ -12857,16 +12866,16 @@ struct ActionObj {
     virtual void v08();
     virtual void AssignEntity(void* entity);
     void* unk04;
-    FUN_00c92c70_Class* m_pOwningWorld;
+    removePhantom_Class* m_pOwningWorld;
     void* unk0C;
     void* m_pEntity;
 };
 
-struct FUN_00cac980_Holder {
+struct hkpCharacterProxy_getShapePhantom_Holder {
     void* __thiscall hkpCharacterProxy_getShapePhantom();
 };
 
-struct FUN_00cac910_shell : FUN_00cac980_Holder {
+struct hkpCharacterProxy_View : hkpCharacterProxy_getShapePhantom_Holder {
     const SavedPosition& __thiscall hkpCharacterProxy_getPosition();
     void* unk00;
     void* unk04;
@@ -12892,9 +12901,9 @@ struct ArgClass {
 extern const SavedPosition zeroPosition;
 
 struct HostClass : NiObject {
-    FUN_00cac910_shell* unk08;
+    hkpCharacterProxy_View* unk08;
     __forceinline const SavedPosition& getPosition() {
-        FUN_00cac910_shell* proxy = unk08;
+        hkpCharacterProxy_View* proxy = unk08;
         const SavedPosition* result = &zeroPosition;
         if (proxy) {
             this->NiObject::GetStreamableRTTI();
@@ -12906,28 +12915,28 @@ struct HostClass : NiObject {
     bool __thiscall bhkCharacterController_SetShape(ArgClass* apShape, int a2);
 };
 
-// If the action's current entity differs from a1->unk08, calls world->FUN_00c92c70, a virtual with a1->unk08, then FUN_00c936a0; returns true if so.
+// If the action's current entity differs from a1->unk08, calls world->removePhantom, a virtual with a1->unk08, then addPhantom; returns true if so.
 // @fnv 0x00c6d3f0
-// src: XBOX_PDB 0x00c6d3f0
+// src: XBOX_RETAIL_PDB 0x00c6d3f0
 // pdb: bhkCharacterController::SetShape | bhkCharacterController.obj | retail, upstream name already matches, high
 // pdb params: apShape, __formal
 // pdb locals: pworldForMark, pnewShape, pcurShape, pp, pw, curPos
 bool __thiscall HostClass::bhkCharacterController_SetShape(ArgClass* apShape, int aiUnused) {
-    FUN_00cac910_shell* obj = this->unk08;
+    hkpCharacterProxy_View* obj = this->unk08;
     if (obj) {
         ActionObj* action = (ActionObj*)obj->hkpCharacterProxy_getShapePhantom();
         if (action) {
             void* curEnt = action->m_pEntity;
             void* ent = apShape ? apShape->unk08 : 0;
             if (curEnt != ent) {
-                FUN_00c92c70_Class* world = action->m_pOwningWorld;
+                removePhantom_Class* world = action->m_pOwningWorld;
                 SavedPosition position(getPosition());
                 if (world) {
                     world->hkpWorld_removePhantom(action);
                 }
                 action->AssignEntity(apShape ? apShape->unk08 : 0);
                 if (world) {
-                    ((FUN_00c936a0_Class*)world)->hkpWorld_addPhantom(action);
+                    ((addPhantom_Class*)world)->hkpWorld_addPhantom(action);
                 }
                 return true;
             }
@@ -12957,17 +12966,17 @@ inline T* hkArrayPushBack(hkArray<T>& arr, hkThreadMemoryQ* mem, const T& t) {
     return p;
 }
 
-struct FUN_00c93aa0_Class : hkpWorld {
+struct addContactImpulseLimitBreachedListener_Class : hkpWorld {
     void* hkpWorld_addContactImpulseLimitBreachedListener(void* listener);
 };
 
 // Adds a listener to m_kContactImpulseLimitBreachedListeners via hkArrayPushBack and returns a pointer to the new element.
 // @fnv 0x00c93aa0
-// src: HAVOK_LIB 0x00c93aa0
+// src: XBOX_RETAIL_PDB 0x00c93aa0
 // pdb: hkpWorld::addContactImpulseLimitBreachedListener | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: listener
 // pdb locals: assertBuf, ostr
-void* FUN_00c93aa0_Class::hkpWorld_addContactImpulseLimitBreachedListener(void* listener) {
+void* addContactImpulseLimitBreachedListener_Class::hkpWorld_addContactImpulseLimitBreachedListener(void* listener) {
     hkArray<void*>* arr = &m_contactImpulseLimitBreachedListeners;
     return hkArrayPushBack(*arr, (hkThreadMemoryQ*)hkMemoryRouter_getInstance(), listener);
 }
@@ -13080,14 +13089,14 @@ struct BroadPhaseDispatcher {
 
 struct World_RemovePhantomBatch : hkpWorld {
     void hkpWorld_queueOperation(RemovePhantomBatchOp* op) throw();
-    void FUN_00c91120() throw();
-    void UpdateFields_00c91140() throw();
+    void ExecutePendingOperations_Class() throw();
+    void ExecutePendingOperationQueues_00c91140() throw();
     void hkpWorld_removePhantomBatch(hkpPhantom** phantomBatch, int numPhantoms);
 };
 
 // Removes a batch of phantoms from the world, updating broad-phase and phantom lists, and defers if a critical lock is held.
 // @fnv 0x00c95800
-// src: HAVOK_LIB 0x00c95800
+// src: XBOX_RETAIL_PDB 0x00c95800
 // pdb: hkpWorld::removePhantomBatch | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: phantomBatch, numPhantoms
 // pdb locals: collList, op, assertBuf, ostr, removedPairs
@@ -13128,50 +13137,50 @@ void World_RemovePhantomBatch::hkpWorld_removePhantomBatch(hkpPhantom** phantomB
         if (phantom->m_memSizeAndFlags == 0) {
             phantom->FreeListenerArrays();
         }
-        ((FUN_00d1df70*)phantom)->removeReference();
+        ((hkReferencedObject_View*)phantom)->removeReference();
     }
 
     if (--m_criticalOperationsLockCount == 0) {
         if (m_blockExecutingPendingOperations == 0) {
             if (m_pendingOperationsCount != 0) {
-                FUN_00c91120();
+                ExecutePendingOperations_Class();
             }
             if (m_pendingOperationQueueCount == 1 && m_pendingBodyOperationsCount != 0) {
-                UpdateFields_00c91140();
+                ExecutePendingOperationQueues_00c91140();
             }
         }
     }
     PhantomBatchLocalArray_release(handles);
 }
 
-struct __declspec(align(16)) Vec_00c98780 {
+struct __declspec(align(16)) hkDebugDisplay_displayLineModelSpace_Vec {
     LocalM128 q;
-    void FUN_00c7f7a0(const hkTransform& tr, const hkVector4& v);
+    void SetTransformedPoint(const hkTransform& tr, const hkVector4& v);
 };
 
-struct Cls_00c98780 {
-    void hkDebugDisplay_displayLine(Vec_00c98780& start, Vec_00c98780& end, int color, int id, int tag);
+struct hkDebugDisplay_displayLineModelSpace_Class {
+    void hkDebugDisplay_displayLine(hkDebugDisplay_displayLineModelSpace_Vec& start, hkDebugDisplay_displayLineModelSpace_Vec& end, int color, int id, int tag);
     void __thiscall hkDebugDisplay_displayLineModelSpace(const hkTransform& tr, const hkVector4& a, const hkVector4& b, int x, int y, int z);
 };
 
-// Builds two vectors from a and b with tr via FUN_00c7f7a0, then passes them with x, y and z to FUN_00c986c0.
+// Builds two vectors from a and b with tr via SetTransformedPoint, then passes them with x, y and z to displayLine.
 // @fnv 0x00c98780
 // src: HAVOK_LIB 0x00c98780
 // pdb: hkDebugDisplay::displayLineModelSpace | hkDebugDisplay.obj | retail, object-file run extension, low
 // pdb params: worldFromModel, start, end, color, id, tag
 // pdb locals: startWorld, endWorld
-void Cls_00c98780::hkDebugDisplay_displayLineModelSpace(const hkTransform& tr, const hkVector4& a, const hkVector4& b, int x, int y, int z)
+void hkDebugDisplay_displayLineModelSpace_Class::hkDebugDisplay_displayLineModelSpace(const hkTransform& tr, const hkVector4& a, const hkVector4& b, int x, int y, int z)
 {
-    Vec_00c98780 pa;
-    pa.FUN_00c7f7a0(tr, a);
-    Vec_00c98780 pb;
-    pb.FUN_00c7f7a0(tr, b);
+    hkDebugDisplay_displayLineModelSpace_Vec pa;
+    pa.SetTransformedPoint(tr, a);
+    hkDebugDisplay_displayLineModelSpace_Vec pb;
+    pb.SetTransformedPoint(tr, b);
     hkDebugDisplay_displayLine(pa, pb, x, y, z);
 }
 
-extern const float DAT_01011d78;
+extern const float g_fZeroE36120_01011d78;
 
-struct Vec_00c98c80 {
+struct DrawAABBEdges_Vec {
     LocalM128 m_vComponents;
     void set(const float& x, const float& y, const float& z, const float& w)
     {
@@ -13179,53 +13188,53 @@ struct Vec_00c98c80 {
     }
 };
 
-struct Aabb_00c98c80 {
-    Vec_00c98c80 m_kMinimumCorner;
-    Vec_00c98c80 m_kMaximumCorner;
+struct DrawAABBEdges_Aabb {
+    DrawAABBEdges_Vec m_kMinimumCorner;
+    DrawAABBEdges_Vec m_kMaximumCorner;
 };
 
-struct Line_00c98c80 {
-    Vec_00c98c80 a;
-    Vec_00c98c80 b;
+struct DrawAABBEdges_Line {
+    DrawAABBEdges_Vec a;
+    DrawAABBEdges_Vec b;
 };
 
-struct Disp_00c98c80 {
-    void hkDebugDisplay_displayLine(const Vec_00c98c80* start, const Vec_00c98c80* end, int color, int id, int tag);
-    void DrawAABBEdges(const Aabb_00c98c80* box, int p2, int p3, int p4);
+struct hkDebugDisplay_Disp {
+    void hkDebugDisplay_displayLine(const DrawAABBEdges_Vec* start, const DrawAABBEdges_Vec* end, int color, int id, int tag);
+    void DrawAABBEdges(const DrawAABBEdges_Aabb* box, int p2, int p3, int p4);
 };
 
-// Builds the 12 edge lines of the AABB box and draws each with FUN_00c986c0.
+// Builds the 12 edge lines of the AABB box and draws each with displayLine.
 // @fnv 0x00c98c80
 // src: GUESS 0x00c98c80 (confidence: medium)
-void Disp_00c98c80::DrawAABBEdges(const Aabb_00c98c80* box, int p2, int p3, int p4)
+void hkDebugDisplay_Disp::DrawAABBEdges(const DrawAABBEdges_Aabb* box, int p2, int p3, int p4)
 {
     const float* pMin = box->m_kMinimumCorner.m_vComponents.m128_f32;
     const float* pMax = box->m_kMaximumCorner.m_vComponents.m128_f32;
-    Line_00c98c80 aabbEdges[12];
-    aabbEdges[0].a.set(pMin[0], pMin[1], pMin[2], DAT_01011d78);
-    aabbEdges[0].b.set(pMin[0], pMax[1], pMin[2], DAT_01011d78);
-    aabbEdges[1].a.set(pMin[0], pMin[1], pMin[2], DAT_01011d78);
-    aabbEdges[1].b.set(pMin[0], pMin[1], pMax[2], DAT_01011d78);
-    aabbEdges[2].a.set(pMin[0], pMin[1], pMin[2], DAT_01011d78);
-    aabbEdges[2].b.set(pMax[0], pMin[1], pMin[2], DAT_01011d78);
-    aabbEdges[3].a.set(pMax[0], pMax[1], pMax[2], DAT_01011d78);
-    aabbEdges[3].b.set(pMax[0], pMax[1], pMin[2], DAT_01011d78);
-    aabbEdges[4].a.set(pMax[0], pMax[1], pMax[2], DAT_01011d78);
-    aabbEdges[4].b.set(pMin[0], pMax[1], pMax[2], DAT_01011d78);
-    aabbEdges[5].a.set(pMax[0], pMax[1], pMax[2], DAT_01011d78);
-    aabbEdges[5].b.set(pMax[0], pMin[1], pMax[2], DAT_01011d78);
-    aabbEdges[6].a.set(pMin[0], pMax[1], pMin[2], DAT_01011d78);
-    aabbEdges[6].b.set(pMax[0], pMax[1], pMin[2], DAT_01011d78);
-    aabbEdges[7].a.set(pMin[0], pMax[1], pMin[2], DAT_01011d78);
-    aabbEdges[7].b.set(pMin[0], pMax[1], pMax[2], DAT_01011d78);
-    aabbEdges[8].a.set(pMax[0], pMax[1], pMin[2], DAT_01011d78);
-    aabbEdges[8].b.set(pMax[0], pMin[1], pMin[2], DAT_01011d78);
-    aabbEdges[9].a.set(pMin[0], pMax[1], pMax[2], DAT_01011d78);
-    aabbEdges[9].b.set(pMin[0], pMin[1], pMax[2], DAT_01011d78);
-    aabbEdges[10].a.set(pMin[0], pMin[1], pMax[2], DAT_01011d78);
-    aabbEdges[10].b.set(pMax[0], pMin[1], pMax[2], DAT_01011d78);
-    aabbEdges[11].a.set(pMax[0], pMin[1], pMax[2], DAT_01011d78);
-    aabbEdges[11].b.set(pMax[0], pMin[1], pMin[2], DAT_01011d78);
+    DrawAABBEdges_Line aabbEdges[12];
+    aabbEdges[0].a.set(pMin[0], pMin[1], pMin[2], g_fZeroE36120_01011d78);
+    aabbEdges[0].b.set(pMin[0], pMax[1], pMin[2], g_fZeroE36120_01011d78);
+    aabbEdges[1].a.set(pMin[0], pMin[1], pMin[2], g_fZeroE36120_01011d78);
+    aabbEdges[1].b.set(pMin[0], pMin[1], pMax[2], g_fZeroE36120_01011d78);
+    aabbEdges[2].a.set(pMin[0], pMin[1], pMin[2], g_fZeroE36120_01011d78);
+    aabbEdges[2].b.set(pMax[0], pMin[1], pMin[2], g_fZeroE36120_01011d78);
+    aabbEdges[3].a.set(pMax[0], pMax[1], pMax[2], g_fZeroE36120_01011d78);
+    aabbEdges[3].b.set(pMax[0], pMax[1], pMin[2], g_fZeroE36120_01011d78);
+    aabbEdges[4].a.set(pMax[0], pMax[1], pMax[2], g_fZeroE36120_01011d78);
+    aabbEdges[4].b.set(pMin[0], pMax[1], pMax[2], g_fZeroE36120_01011d78);
+    aabbEdges[5].a.set(pMax[0], pMax[1], pMax[2], g_fZeroE36120_01011d78);
+    aabbEdges[5].b.set(pMax[0], pMin[1], pMax[2], g_fZeroE36120_01011d78);
+    aabbEdges[6].a.set(pMin[0], pMax[1], pMin[2], g_fZeroE36120_01011d78);
+    aabbEdges[6].b.set(pMax[0], pMax[1], pMin[2], g_fZeroE36120_01011d78);
+    aabbEdges[7].a.set(pMin[0], pMax[1], pMin[2], g_fZeroE36120_01011d78);
+    aabbEdges[7].b.set(pMin[0], pMax[1], pMax[2], g_fZeroE36120_01011d78);
+    aabbEdges[8].a.set(pMax[0], pMax[1], pMin[2], g_fZeroE36120_01011d78);
+    aabbEdges[8].b.set(pMax[0], pMin[1], pMin[2], g_fZeroE36120_01011d78);
+    aabbEdges[9].a.set(pMin[0], pMax[1], pMax[2], g_fZeroE36120_01011d78);
+    aabbEdges[9].b.set(pMin[0], pMin[1], pMax[2], g_fZeroE36120_01011d78);
+    aabbEdges[10].a.set(pMin[0], pMin[1], pMax[2], g_fZeroE36120_01011d78);
+    aabbEdges[10].b.set(pMax[0], pMin[1], pMax[2], g_fZeroE36120_01011d78);
+    aabbEdges[11].a.set(pMax[0], pMin[1], pMax[2], g_fZeroE36120_01011d78);
+    aabbEdges[11].b.set(pMax[0], pMin[1], pMin[2], g_fZeroE36120_01011d78);
 
     for (int i = 0; i < 12; i++)
     {
@@ -13233,27 +13242,27 @@ void Disp_00c98c80::DrawAABBEdges(const Aabb_00c98c80* box, int p2, int p3, int 
     }
 }
 
-struct Xf_00c996e0 {
+struct DisplayFrame_Xf {
     LocalM128 c0;
     LocalM128 c1;
     LocalM128 c2;
     void SetFromInput_Thunk(const hkQsTransform& a);
 };
 
-struct Pose_00c996e0 {
-    void ApplyRotation(const Xf_00c996e0& t, int b, int c, int d, int e, int g);
-    void ProcessState_00c996e0(const hkQsTransform& a, int b, int c, int d, int e, int g);
+struct DisplayFrame_Pose {
+    void ApplyRotation(const DisplayFrame_Xf& t, int b, int c, int d, int e, int g);
+    void DisplayFrame(const hkQsTransform& a, int b, int c, int d, int e, int g);
 };
 
-// Converts an hkQsTransform into a local Xf_00c996e0 and forwards it to ApplyRotation with the remaining parameters.
+// Converts an hkQsTransform into a local DisplayFrame_Xf and forwards it to ApplyRotation with the remaining parameters.
 // @fnv 0x00c996e0
-// src: GUESS 0x00c996e0 (confidence: low)
+// src: GUESS 0x00c996e0 (confidence: medium)
 // pdb: hkDebugDisplay::displayFrame | hkDebugDisplay.obj | retail, object-file run extension, low
 // pdb params: worldFromLocal, size, id, tag
 // pdb locals: ZERO, X, Y, dirY, dirZ, Z, vec, dirX
-void Pose_00c996e0::ProcessState_00c996e0(const hkQsTransform& a, int b, int c, int d, int e, int g)
+void DisplayFrame_Pose::DisplayFrame(const hkQsTransform& a, int b, int c, int d, int e, int g)
 {
-    Xf_00c996e0 t;
+    DisplayFrame_Xf t;
     t.SetFromInput_Thunk(a);
     ApplyRotation(t, b, c, d, e, g);
 }
@@ -13302,11 +13311,8 @@ public:
 
 class ShapeCAA : public hkReferencedObject {
 public:
-    ShapeCAA(); // FUN_00cb9090
-    static void operator delete(void* p, unsigned int nbytes)
-    {
-        hkReferencedObject::operator delete(p, nbytes);
-    }
+    ShapeCAA(); // hkpLimitedHingeConstraintData
+    static void operator delete(void* p);
 
     void SetReferencedObject(hkReferencedObject* obj);
 
@@ -13364,9 +13370,9 @@ public:
     ShapeCAA* m_pCollisionShape;
 };
 
-// Copies fields from m_pCollisionShape into dst (new if null), applies cinfo->m_vScale if not 1.0, copies the child atom, and returns FUN_00c8a1b0(dst, cinfo).
+// Copies fields from m_pCollisionShape into dst (new if null), applies cinfo->m_vScale if not 1.0, copies the child atom, and returns CloneData(dst, cinfo).
 // @fnv 0x00caa250
-// src: XBOX_PDB 0x00caa250
+// src: XBOX_RETAIL_PDB 0x00caa250
 // pdb: hkLimitedHingeConstraintCinfo::CloneData | bhkLimitedHingeConstraint.obj | retail, upstream name already matches, high
 // pdb params: apData, arCloneData
 // pdb locals: pnd, fscale, tempMemContext, pmotor, pd, pnewMotor
@@ -13499,15 +13505,15 @@ struct PendingOp {
 
 struct WorldHelper : public hkpWorld {
     void __thiscall hkpWorld_queueOperation(void* op) throw();
-    void __thiscall FUN_00c91120() throw();
-    void __thiscall UpdateFields_00c91140() throw();
+    void __thiscall ExecutePendingOperations_Class() throw();
+    void __thiscall ExecutePendingOperationQueues_00c91140() throw();
 
     void hkpWorld_addPhantomBatch(hkpPhantom* const* phantomBatch, int numPhantoms) throw();
 };
 
-// Adds a batch of phantoms to the world (queued as a pending op if locked), updates broad phase pairs, and passes them to FUN_00cf7080.
+// Adds a batch of phantoms to the world (queued as a pending op if locked), updates broad phase pairs, and passes them to addPairs.
 // @fnv 0x00c954e0
-// src: HAVOK_LIB 0x00c954e0
+// src: XBOX_RETAIL_PDB 0x00c954e0
 // pdb: hkpWorld::addPhantomBatch | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: phantomBatch, numPhantoms
 // pdb locals: aabbList, collList, newPairs, op, phantom, assertBuf, ostr
@@ -13555,17 +13561,17 @@ void WorldHelper::hkpWorld_addPhantomBatch(hkpPhantom* const* phantomBatch, int 
     m_criticalOperationsLockCount--;
     if (m_criticalOperationsLockCount == 0 && !m_blockExecutingPendingOperations) {
         if (m_pendingOperationsCount != 0) {
-            FUN_00c91120();
+            ExecutePendingOperations_Class();
         }
         if (m_pendingOperationQueueCount == 1 && m_pendingBodyOperationsCount != 0) {
-            UpdateFields_00c91140();
+            ExecutePendingOperationQueues_00c91140();
         }
     }
 }
 
 }
 
-struct PendingCalls_00c97510 { void FUN_00c91120(); void UpdateFields_00c91140(); };
+struct hkpWorld_PendingCalls { void ExecutePendingOperations_Class(); void ExecutePendingOperationQueues_00c91140(); };
 
 
 struct hkAllocQ70 {
@@ -13626,13 +13632,13 @@ struct hkpWorldDecomp : ::hkpWorld {
 
 // Removes an hkpAction from its owning world, detaches it from its entities and island, then flushes pending operations if the critical lock count reaches zero.
 // @fnv 0x00c97510
-// src: GUESS 0x00c97510 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00c97510
 // pdb: hkpWorld::removeActionImmediately | hkpWorld.obj | retail, call graph (shared callers), high
 // pdb params: action
 // pdb locals: assertBuf, ostr, entities
 void hkpWorldDecomp::RemoveActionFromWorld(hkpAction* action)
 {
-    action->FUN_00c90510();
+    action->hkReferencedObject_addReference();
     this->m_criticalOperationsLockCount++;
     hkpWorldCallbackUtil_fireActionRemoved(this, action);
 
@@ -13651,7 +13657,7 @@ void hkpWorldDecomp::RemoveActionFromWorld(hkpAction* action)
         island->RemoveEntry(action);
 
         action->m_world = 0;
-        action->FUN_00c905b0();
+        action->hkReferencedObject_removeReference();
 
         ::hkpWorld* w = *(::hkpWorld**)((char*)island + 0x18);
         if (*(unsigned short*)((char*)island + 0x22) == 0xffff)
@@ -13668,18 +13674,18 @@ void hkpWorldDecomp::RemoveActionFromWorld(hkpAction* action)
     {
         if (this->m_pendingOperationsCount != 0)
         {
-            ((PendingCalls_00c97510*)this)->FUN_00c91120();
+            ((hkpWorld_PendingCalls*)this)->ExecutePendingOperations_Class();
         }
         if (this->m_pendingOperationQueueCount == 1 && this->m_pendingBodyOperationsCount != 0)
         {
-            ((PendingCalls_00c97510*)this)->UpdateFields_00c91140();
+            ((hkpWorld_PendingCalls*)this)->ExecutePendingOperationQueues_00c91140();
         }
     }
 
-    action->FUN_00c905b0();
+    action->hkReferencedObject_removeReference();
 }
 
-struct FUN_00c91210_Class {
+struct hkpWorld_unlockIslandForConstraintUpdate_Class {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
@@ -13731,32 +13737,32 @@ struct FUN_00c91210_Class {
 };
 // @fnv 0x00c91210
 // src: XBOX_PDB 0x00c91210
-void FUN_00c91210_Class::hkpWorld_unlockIslandForConstraintUpdate(void* cs)
+void hkpWorld_unlockIslandForConstraintUpdate_Class::hkpWorld_unlockIslandForConstraintUpdate(void* cs)
 {
     if (m_b8)
         LeaveCriticalSection(m_b8);
 }
 
-struct FUN_00c91180_Helper {
+struct IncrementCounter_Helper {
     void IncrementCounter();
     void hkpWorld_unlock();
 };
-struct FUN_00c91b70_Class {
+struct integrate_Class {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
     void* hkpWorld_integrate(float physicsDeltaTime);
 };
-// Between FUN_00c91180 and FUN_00c91190, calls vtable entry 4 of the object at m_8 with f and returns its result.
+// Between IncrementCounter and hkpWorld_unlock, calls vtable entry 4 of the object at m_8 with f and returns its result.
 // @fnv 0x00c91b70
-// src: HAVOK_LIB 0x00c91b70
+// src: XBOX_RETAIL_PDB 0x00c91b70
 // pdb: hkpWorld::integrate | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: physicsDeltaTime
-void* FUN_00c91b70_Class::hkpWorld_integrate(float physicsDeltaTime)
+void* integrate_Class::hkpWorld_integrate(float physicsDeltaTime)
 {
-    ((FUN_00c91180_Helper*)this)->IncrementCounter();
+    ((IncrementCounter_Helper*)this)->IncrementCounter();
     void* p = ((void* (__thiscall*)(void*, float))(*((void***)m_8))[4])(m_8, physicsDeltaTime);
-    ((FUN_00c91180_Helper*)this)->hkpWorld_unlock();
+    ((IncrementCounter_Helper*)this)->hkpWorld_unlock();
     return p;
 }
 
@@ -13781,9 +13787,9 @@ struct WorldAdvanceEntry : hkpWorld {
     int hkpWorld_advanceTime();
 };
 
-// Calls FUN_00c91180, then a virtual method on m_pSimulation, then FUN_00c91190, and returns the virtual method's result.
+// Calls IncrementCounter, then a virtual method on m_pSimulation, then hkpWorld_unlock, and returns the virtual method's result.
 // @fnv 0x00c91bd0
-// src: HAVOK_LIB 0x00c91bd0
+// src: XBOX_RETAIL_PDB 0x00c91bd0
 // pdb: hkpWorld::advanceTime | hkpWorld.obj | retail, upstream name already matches, high
 int WorldAdvanceEntry::hkpWorld_advanceTime()
 {

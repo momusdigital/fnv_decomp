@@ -7,6 +7,7 @@
 
 // Casts apCopyFC to TESSoundFile and, if successful, copies its sound file name via SetSoundFile.
 // @fnv 0x0048cf00
+// src: XBOX_RETAIL_PDB 0x0048cf00
 // pdb: TESSoundFile::CopyComponent | TESSoundFile.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pcopy
@@ -20,6 +21,7 @@ void TESSoundFile::CopyFromBase(BaseFormComponent* apCopyFC)
 
 int _stricmp(const char*, const char*);
 // @fnv 0x0048cf50
+// src: XBOX_RETAIL_PDB 0x0048cf50
 // pdb: TESSoundFile::CompareComponent | TESSoundFile.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pcompare

@@ -8,7 +8,7 @@
 
 
 #include <xmmintrin.h>
-namespace fnv_009e71b0 {
+namespace fnv_UpdateAvoidNodesForPath {
 struct Point75
 {
     float x, y, z;
@@ -43,6 +43,7 @@ struct Area75
 };
 struct AvoidArray75
 {
+    static void operator delete(void* memory, unsigned int size);
     int unk00, unk04, unk08, unk0c, unk10, unk14;
     AvoidArray75();
     static void* operator new(unsigned int) throw();
@@ -565,7 +566,7 @@ extern const float g_factor75;
 void __cdecl Collect75(void*, Request75*, int, const Point75*, Handler75*, List75*);
 
 // @fnv 0x009e71b0
-// src: XBOX_PDB 0x009e71b0
+// src: XBOX_RETAIL_PDB 0x009e71b0
 // pdb: DetailedActorPathHandler::UpdateAvoidNodesForPath | DetailedActorPathHandler.obj | retail, upstream name already matches, high
 // pdb params: apActor, apRequest, apHandler
 // pdb locals: pavoidActor, fnodeRadius, avoidActors, ffudge, pavoidNodes, fourRadius, i, pavoidCon, targetWorldSpaceMoveDir, OneSecondDelta, nodeType, targetRot, avoidCenter, pconPos, pconPosNi
@@ -627,4 +628,4 @@ void __cdecl DetailedActorPathHandler_UpdateAvoidNodesForPath(void* apActor, Req
         }
     }
 }
-}  // namespace fnv_009e71b0
+}  // namespace fnv_UpdateAvoidNodesForPath

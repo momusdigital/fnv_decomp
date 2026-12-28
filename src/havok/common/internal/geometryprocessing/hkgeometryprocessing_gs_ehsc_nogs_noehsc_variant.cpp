@@ -13,27 +13,27 @@
 #include "../../../../../include/hkVector4.h"
 
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010d9fc4;
-struct FUN_00dee620
+extern int IFunction_VhkVector4_vtable;
+struct hkGeometryProcessing_IFunction_hkVector4_float
 {
     void* m_pVTable;
-    __thiscall FUN_00dee620(int testFlag);
+    __thiscall hkGeometryProcessing_IFunction_hkVector4_float(int testFlag);
 };
-extern "C" void __cdecl hkVector4_ProcessEntries_00dedf10(void*, void*, void*, void*, int, int);
+extern "C" void __cdecl S_generateRandomDistribution(void*, void*, void*, void*, int, int);
 void __cdecl hkGeometryProcessing_generateRandomDistribution(void* first, void* second, void* third, void* fourth);
-struct FUN_00dee6b0_Class
+struct GetUnk04_Class
 {
     int unk00;
     float unk04;
     float GetUnk04(int testFlag);
 };
-extern int DAT_010cd664;
+extern int Collector_vtable;
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-struct FUN_00dee6c0_cls
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector
 {
     int m_vptr;
 
-    FUN_00dee6c0_cls* FUN_00dee6c0(unsigned char acFlags);
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 #include <xmmintrin.h>
@@ -42,8 +42,8 @@ double __cdecl Atan2(float y, float x);
 
 
 // @fnv 0x00de98c0
-// src: GUESS 0x00de98c0 (confidence: low)
-void NiPoint3_UpdateFields_00de98c0(const NiPoint3* v, __m128* out)
+// src: GUESS 0x00de98c0 (confidence: high)
+void EncodeDirectionToOctahedron(const NiPoint3* v, __m128* out)
 {
     float ly = v->y;
     float lx = v->x;
@@ -187,7 +187,7 @@ static __forceinline void calcEdgeAxis(const hkVector4& a0, const hkVector4& a1,
 }
 
 // @fnv 0x00deab10
-// src: XBOX_PDB 0x00deab10
+// src: XBOX_RETAIL_PDB 0x00deab10
 // pdb: hkGeometryProcessing::checkTrianglesIntersection | hkGeometryProcessing.obj | retail, upstream name already matches, high
 // pdb params: triangleA, triangleB
 // pdb locals: spanB, spanA
@@ -348,16 +348,16 @@ int __cdecl hkGeometryProcessing_checkTrianglesIntersection(const hkVector4* tri
 }
 
 struct Point4;
-extern Point4 DAT_01267e30;
+extern Point4 g_vZero_01267e30;
 struct __declspec(align(16)) Point4
 {
     float x, y, z, w;
     __forceinline Point4()
     {
-        *this = DAT_01267e30;
+        *this = g_vZero_01267e30;
     }
 };
-extern Point4 DAT_01267e30;
+extern Point4 g_vZero_01267e30;
 struct VertexArray
 {
     Point4* data;
@@ -382,7 +382,7 @@ struct FourPointArray
 };
 void __cdecl hkArrayUtil__reserve(hkMemoryAllocator*, void*, int, int);
 // @fnv 0x00dedcf0
-// src: XBOX_PDB 0x00dedcf0
+// src: XBOX_RETAIL_PDB 0x00dedcf0
 // pdb: hkGeometryProcessing::buildTransposedArray | hkGeometryProcessing.obj | retail, upstream name already matches, high
 // pdb params: vertices, output
 // pdb locals: packet

@@ -24,6 +24,7 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 
 // Loads the base effect and stores the saved form ID until InitLoadGame resolves it.
 // @fnv 0x00806e30
+// src: XBOX_RETAIL_PDB 0x00806e30
 // pdb: AssociatedItemEffect::LoadGame | AssociatedItemEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: iformID
@@ -31,12 +32,13 @@ void AssociatedItemEffect::LoadGame(Actor* apActor)
 {
     unsigned int iformID;
     ActiveEffect::LoadGame(apActor);
-    g_TESSaveLoadGame->FUN_00857aa0(&iformID, 4u);
+    g_TESSaveLoadGame->LoadNumericID_Class(&iformID, 4u);
     pAssociatedItem = reinterpret_cast<TESForm*>(iformID);
 }
 
 // Resolves the saved form ID after initializing the base effect.
 // @fnv 0x00806e70
+// src: XBOX_RETAIL_PDB 0x00806e70
 // pdb: AssociatedItemEffect::InitLoadGame | AssociatedItemEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: iformID
@@ -49,6 +51,7 @@ void AssociatedItemEffect::InitLoadGame(Actor* apActor)
 }
 
 // @fnv 0x00806de0
+// src: XBOX_RETAIL_PDB 0x00806de0
 // pdb: AssociatedItemEffect::SaveGame | AssociatedItemEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: iformID
@@ -57,12 +60,13 @@ void AssociatedItemEffect::SaveGame(Actor* apActor)
     ActiveEffect::SaveGame(apActor);
     unsigned int iformID = 0;
     if (pAssociatedItem)
-        iformID = pAssociatedItem->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        iformID = pAssociatedItem->GetFormID_0084e3a0_2();
     g_TESSaveLoadGame->TESSaveLoadGame_SaveNumericID(&iformID, 4u);
 }
 
 // Allocates a new effect from this object's caster, spell and effect item, copies its data, and returns it.
 // @fnv 0x00806ca0
+// src: XBOX_RETAIL_PDB 0x00806ca0
 // pdb: AssociatedItemEffect::Copy | AssociatedItemEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
 ActiveEffect* AssociatedItemEffect::Copy()
@@ -72,34 +76,36 @@ ActiveEffect* AssociatedItemEffect::Copy()
     return pEffect;
 }
 
-struct FUN_00806c20_helper2
+struct AssociatedItemEffect_helper2
 {
-    void* FUN_005f5f80();
+    void* GetInterval_005f5f80();
 };
 
-struct FUN_00806c20_helper1
+struct AssociatedItemEffect_helper1
 {
-    FUN_00806c20_helper2* FUN_00825c00();
+    AssociatedItemEffect_helper2* GetSection_00825c00();
 };
 
 // Initializes the base effect and obtains the associated form from the effect item.
 // @fnv 0x00806c20
+// src: XBOX_RETAIL_PDB 0x00806c20
 // pdb: AssociatedItemEffect::AssociatedItemEffect | AssociatedItemEffect.obj | retail, upstream name already matches, high
 // pdb params: apCaster, apSpell, apEffect
 // pdb locals: psetting
 AssociatedItemEffect::AssociatedItemEffect(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffect)
     : ActiveEffect(apCaster, apSpell, apEffect)
 {
-    FUN_00806c20_helper2* tmp = reinterpret_cast<FUN_00806c20_helper1*>(apEffect)->FUN_00825c00();
-    pAssociatedItem = static_cast<TESForm*>(tmp->FUN_005f5f80());
+    AssociatedItemEffect_helper2* tmp = reinterpret_cast<AssociatedItemEffect_helper1*>(apEffect)->GetSection_00825c00();
+    pAssociatedItem = static_cast<TESForm*>(tmp->GetInterval_005f5f80());
 }
 
-extern "C" unsigned int DAT_011a0d1c;
-extern "C" unsigned int DAT_011a0d60;
-extern "C" void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
+extern "C" unsigned int RTTI_ActiveEffect;
+extern "C" unsigned int RTTI_AssociatedItemEffect;
+extern "C" void* __cdecl FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
 
 // Copies the base effect's data, then copies the associated form when the target has the correct type.
 // @fnv 0x00806d50
+// src: XBOX_RETAIL_PDB 0x00806d50
 // pdb: AssociatedItemEffect::CopyData | AssociatedItemEffect.obj | retail, upstream name already matches, high
 // pdb params: apDestination
 // pdb locals: paie
@@ -107,7 +113,7 @@ void AssociatedItemEffect::CopyData(ActiveEffect* apDestination)
 {
     ActiveEffect::CopyData(apDestination);
     AssociatedItemEffect* destination =
-        static_cast<AssociatedItemEffect*>(FUN_00ec43fb(apDestination, 0, &DAT_011a0d1c, &DAT_011a0d60, 0));
+        static_cast<AssociatedItemEffect*>(FNV_DynamicCast_00ec43fb(apDestination, 0, &RTTI_ActiveEffect, &RTTI_AssociatedItemEffect, 0));
     if (destination)
         destination->pAssociatedItem = pAssociatedItem;
 }

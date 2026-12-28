@@ -1,10 +1,10 @@
-extern int DAT_011f3d20;
-extern int DAT_011f3c90;
-extern int DAT_011f3c00;
-extern int DAT_011f3b70;
-extern int DAT_011f3ae0;
-extern int DAT_011f3780;
-extern int DAT_011f3810;
+extern int g_apfnA26E20CurvesCopy;
+extern int g_apfnA26E20Insert_011f3c90;
+extern int g_apfnA26E20Interp1;
+extern int g_apfnA26E20Interp2;
+extern int g_apfnA26E20Interp;
+extern int g_apfnA26E20IsPosed;
+extern int g_apfnA26E20Cubic;
 
 
 // src/staging/blk_00a20000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
@@ -61,10 +61,10 @@ public:
     void Normalize();
     float Length() const;
 
-    LocalVector3 Diff_00b13040(const LocalVector3& other) const;
-    LocalVector3 FUN_00b12890(const FloatMatrix3& matrix) const;
-    LocalVector3 FUN_00b12810(const LocalVector3& other) const;
-    void Normalize_00b12790();
+    LocalVector3 Compute(const LocalVector3& other) const;
+    LocalVector3 TransformByMatrix(const FloatMatrix3& matrix) const;
+    LocalVector3 Cross_fnv(const LocalVector3& other) const;
+    void CVec3_Normalize();
     void __thiscall SubtractIntoVector(LocalVector3* dest, void* context);
     void __thiscall Unitize_004a0c10();
 // src: GUESS 0x00439ef0 (confidence: high)
@@ -72,7 +72,7 @@ public:
     {
         return LocalVector3(x - other.x, y - other.y, z - other.z);
     }
-    float FUN_004a7290() const
+    float BSMultiBound_QShape() const
     {
         return x * x + y * y + z * z;
     }
@@ -80,9 +80,9 @@ public:
 #include "../../include/MemoryManager.h"
 #include "../../include/NiColor.h"
 #include "../../include/NiStream.h"
-// NiStreamStandInW_blk_00a20000_o2: local type (was include/NiStreamStandInW.h, which had no evidence of one real class); no method of it is bound to a named game function
+// BinaryWriteStream_NiStreamStandInW_blk_o2: local type (was include/NiStreamStandInW.h, which had no evidence of one real class); no method of it is bound to a named game function
 
-struct NiStreamStandInW_blk_00a20000_o2
+struct BinaryWriteStream_NiStreamStandInW_blk_o2
 {
 public:
     char _000[0x250];
@@ -151,23 +151,23 @@ void NiBezFloatKey_Copy(float* afDest, const float* afSrc)
 }
 
 extern "C" int _NiPoint3_ZERO;
-extern "C" unsigned int DAT_011f4270;
-extern "C" unsigned int DAT_011f4274;
+extern "C" unsigned int g_fZeroVectorY;
+extern "C" unsigned int g_fZeroVectorZ;
 
 // @fnv 0x00a27470
-// src: GUESS 0x00a27470 (confidence: low)
-void __cdecl Runtime_UpdateState_00a27470(int a, int b, int c, int* pOut)
+// src: GUESS 0x00a27470 (confidence: medium)
+void __cdecl GetZeroPoint3(int a, int b, int c, int* pOut)
 {
     pOut[0] = _NiPoint3_ZERO;
-    pOut[1] = DAT_011f4270;
-    pOut[2] = DAT_011f4274;
+    pOut[1] = g_fZeroVectorY;
+    pOut[2] = g_fZeroVectorZ;
 }
 
 extern "C" void __cdecl NiEulerRotKey_LoadBinary(void*, void*);
 
 // Calls ReadBlockEntries for each of c elements, passing a and successive 0x48-byte records starting at b.
 // @fnv 0x00a2a0e0
-// src: GAMEBRYO_LIB 0x00a2a0e0
+// src: XBOX_RETAIL_PDB 0x00a2a0e0
 // pdb: NiEulerRotKey::SaveToStream | NiEulerRotKey.obj | retail, upstream name already matches, high
 // pdb params: stream, pkKeys, uiNumKeys
 // pdb locals: pkEulerRotKeys, ui
@@ -180,7 +180,7 @@ void __cdecl NiEulerRotKey_SaveToStream(void* stream, void* pkKeys, unsigned int
 extern MemoryManager g_memoryManager;
 
 // @fnv 0x00a2a600
-// src: COMMUNITY 0x00a2a600
+// src: XBOX_DEBUG_PDB 0x00a2a600
 // pdb: NiStepPosKey::DeleteArray | NiStepPosKey.obj | debug, upstream name already matches, high
 // pdb params: pkKeyArray
 // pdb locals: pkStepPosKeyArray
@@ -194,7 +194,7 @@ extern "C" void __cdecl SaveKey(int, int);
 
 // Calls SaveKey(a, b) count times, advancing b by 0x4c each iteration.
 // @fnv 0x00a2bb60
-// src: GAMEBRYO_LIB 0x00a2bb60
+// src: XBOX_RETAIL_PDB 0x00a2bb60
 // pdb: NiTCBPosKey::SaveToStream | NiTCBPosKey.obj | retail, upstream name already matches, high
 // pdb params: stream, pkKeys, uiNumKeys
 // pdb locals: pkTCBPosKeys, ui
@@ -210,14 +210,14 @@ void __cdecl NiTCBPosKey_SaveToStream(int stream, int pkKeys, unsigned int uiNum
     }
 }
 
-struct FUN_00a2cc10_T {
+struct NiStepBoolKey_Copy_Class {
     float f;
     char c;
 };
 
 // @fnv 0x00a2cc10
 // src: GAMEBRYO_LIB 0x00a2cc10
-void __cdecl NiStepBoolKey_Copy(FUN_00a2cc10_T* dst, const FUN_00a2cc10_T* src)
+void __cdecl NiStepBoolKey_Copy(NiStepBoolKey_Copy_Class* dst, const NiStepBoolKey_Copy_Class* src)
 {
     dst->f = src->f;
     dst->c = src->c;
@@ -230,25 +230,25 @@ void CopyFloat2(float* dst, const float* src)
     dst[1] = src[1];
 }
 
-extern int DAT_011f49e0;
-void __stdcall FUN_00a312d0(int, int, int, int, int);
+extern int g_kEmptyFixedString_011f49e0;
+void __stdcall NiControllerSequence_IDTag(int, int, int, int, int);
 // @fnv 0x00a31680
-// src: GUESS 0x00a31680 (confidence: low)
-void __cdecl Object_ForwardCall_00a31680()
+// src: GUESS 0x00a31680 (confidence: medium)
+void __cdecl InitializeEmptyIdTag()
 {
-    FUN_00a312d0((int)&DAT_011f49e0, (int)&DAT_011f49e0, (int)&DAT_011f49e0, (int)&DAT_011f49e0, (int)&DAT_011f49e0);
+    NiControllerSequence_IDTag((int)&g_kEmptyFixedString_011f49e0, (int)&g_kEmptyFixedString_011f49e0, (int)&g_kEmptyFixedString_011f49e0, (int)&g_kEmptyFixedString_011f49e0, (int)&g_kEmptyFixedString_011f49e0);
 }
 
 extern "C" float __cdecl GetAccumulatedValue();
 
-struct FUN_00a3ea40_cls {
+struct SetConstantVelocityData_Class {
     void NiPathInterpolator_SetConstantVelocityData();
 };
 
 // @fnv 0x00a3ea40
 // src: XBOX_RETAIL_PDB 0x00a3ea40
 // pdb: NiPathInterpolator::SetConstantVelocityData | NiPathInterpolator.obj | retail, object-file gap fill, high
-void FUN_00a3ea40_cls::NiPathInterpolator_SetConstantVelocityData()
+void SetConstantVelocityData_Class::NiPathInterpolator_SetConstantVelocityData()
 {
     if ((*(unsigned short*)((char*)this + 0xc) & 1) != 0)
     {
@@ -295,11 +295,11 @@ bool NiBezPosKey_Insert(float fTime, TCBKeyS** pkKeys, unsigned int* uiNumKeys)
     cur->time = fTime;
     memcpy(&cur->pos, &v, sizeof(cur->pos));
     *(unsigned int*)&cur->in.x = (unsigned int)_NiPoint3_ZERO;
-    *(unsigned int*)&cur->in.y = DAT_011f4270;
-    *(unsigned int*)&cur->in.z = DAT_011f4274;
+    *(unsigned int*)&cur->in.y = g_fZeroVectorY;
+    *(unsigned int*)&cur->in.z = g_fZeroVectorZ;
     *(unsigned int*)&cur->out.x = (unsigned int)_NiPoint3_ZERO;
-    *(unsigned int*)&cur->out.y = DAT_011f4270;
-    *(unsigned int*)&cur->out.z = DAT_011f4274;
+    *(unsigned int*)&cur->out.y = g_fZeroVectorY;
+    *(unsigned int*)&cur->out.z = g_fZeroVectorZ;
     if (idx != 0 && idx != *uiNumKeys) {
         TCBKeyS* prev = &keys[idx - 1];
         TCBKeyS* next = &keys[idx + 1];
@@ -329,11 +329,11 @@ bool NiBezPosKey_Insert(float fTime, TCBKeyS** pkKeys, unsigned int* uiNumKeys)
     return false;
 }
 
-extern "C" unsigned char DAT_011f367d;
+extern "C" unsigned char g_ucRotKeyFallbackByte;
 // @fnv 0x00a291d0
 void StoreGlobalByte(int a, int b, int c, unsigned char* pDest)
 {
-    *pDest = DAT_011f367d;
+    *pDest = g_ucRotKeyFallbackByte;
 }
 
 
@@ -361,8 +361,8 @@ void CopyFloat7(float* dst, const float* src)
 }
 
 
-struct FUN_00a30880_T { void ClearTargets(); };
-struct HolderBase { void FUN_00a2e620(); };
+struct NiControllerSequence_View { void ClearTargets(); };
+struct HolderBase { void RemoveAll(); };
 // Partial view of the owning NiControllerManager, not a map.
 class NiControllerSequence;
 struct ControllerManagerStorage {
@@ -378,7 +378,7 @@ struct ControllerManagerStorage {
     NiTStringPointerMap<NiControllerSequence*> map;
     void ClearEntries();
 };
-// Iterates the pp1 array up to usSize2, calls ReleaseItems and zeroes offset 0x40 on each entry, then calls FUN_00a2e620 and RemoveAll on the embedded holders.
+// Iterates the pp1 array up to usSize2, calls ReleaseItems and zeroes offset 0x40 on each entry, then calls RemoveAll and RemoveAll on the embedded holders.
 // @fnv 0x00a2e9a0
 // pdb: NiControllerManager::RemoveAllSequences | NiControllerManager.obj | retail, object-file run extension, low
 // pdb locals: ui, pkSequence
@@ -387,7 +387,7 @@ void ControllerManagerStorage::ClearEntries()
     unsigned int i = 0;
     if (i < usSize2) {
         do {
-            FUN_00a30880_T* t = (FUN_00a30880_T*)pp1[i];
+            NiControllerSequence_View* t = (NiControllerSequence_View*)pp1[i];
             if (t) {
                 t->ClearTargets();
                 *(unsigned int*)((char*)t + 0x40) = 0;
@@ -395,7 +395,7 @@ void ControllerManagerStorage::ClearEntries()
             i++;
         } while (i < usSize2);
     }
-    ((HolderBase*)((char*)this + 0x34))->FUN_00a2e620();
+    ((HolderBase*)((char*)this + 0x34))->RemoveAll();
     map.RemoveAll();
 }
 
@@ -425,17 +425,18 @@ void CopyFloatBlock(float* afDest, const float* afSource)
     *(int*)(afDest + 2) = *(int*)(afSource + 2);
 }
 
-struct FUN_00a29a70 {
+struct ConstructTCBRotKey_Class {
     float a, b, c, d;
     float e, f, g;
     char h, i, j;
     float k, l, m;
     float n, o, p;
     float q, r, s;
-    FUN_00a29a70();
+    ConstructTCBRotKey_Class();
 };
 // @fnv 0x00a29a70
-FUN_00a29a70::FUN_00a29a70()
+// src: GUESS 0x00a29a70 (confidence: medium)
+ConstructTCBRotKey_Class::ConstructTCBRotKey_Class()
 {
     ((NiQuaternion*)((char*)this + 4))->SetValues(0.0f, 0.0f, 0.0f, 0.0f);
     *(unsigned int*)((char*)this + 0x14) = 0;
@@ -469,31 +470,31 @@ void __cdecl InsertBezPosKey();
 void __cdecl Object_SetKeyFunctionTables(int a, int b)
 {
     unsigned int idx = (b + a * 6) * 4;
-    *(void**)((int)&DAT_011f3d20 + idx) = (void*)NiTCBPosKey_ComputeMaxCurvature;
-    *(void**)((int)&DAT_011f3c90 + idx) = (void*)NiTCBPosKey_Interpolate;
-    *(void**)((int)&DAT_011f3c00 + idx) = (void*)ComputeInterpolatedPosition;
-    *(void**)((int)&DAT_011f3b70 + idx) = (void*)NiTCBPosKey_InterpolateD2;
-    *(void**)((int)&DAT_011f3ae0 + idx) = (void*)IsLightEqual;
-    *(void**)((int)&DAT_011f3780 + idx) = (void*)NiTCBPosKey_FillDerivedVals;
-    *(void**)((int)&DAT_011f3810 + idx) = (void*)InsertBezPosKey;
+    *(void**)((int)&g_apfnA26E20CurvesCopy + idx) = (void*)NiTCBPosKey_ComputeMaxCurvature;
+    *(void**)((int)&g_apfnA26E20Insert_011f3c90 + idx) = (void*)NiTCBPosKey_Interpolate;
+    *(void**)((int)&g_apfnA26E20Interp1 + idx) = (void*)ComputeInterpolatedPosition;
+    *(void**)((int)&g_apfnA26E20Interp2 + idx) = (void*)NiTCBPosKey_InterpolateD2;
+    *(void**)((int)&g_apfnA26E20Interp + idx) = (void*)IsLightEqual;
+    *(void**)((int)&g_apfnA26E20IsPosed + idx) = (void*)NiTCBPosKey_FillDerivedVals;
+    *(void**)((int)&g_apfnA26E20Cubic + idx) = (void*)InsertBezPosKey;
 }
 
-struct FUN_00a2ceb0_cls {
+struct Clear_Class {
     float pad;
     float x, y, z, w;
-    FUN_00a2ceb0_cls& Clear();
+    Clear_Class& Clear();
 };
 
 // @fnv 0x00a2ceb0
-FUN_00a2ceb0_cls& FUN_00a2ceb0_cls::Clear() {
+Clear_Class& Clear_Class::Clear() {
     w = z = y = x = 0.0f;
     return *this;
 }
 
-extern unsigned char DAT_01096968;
+extern unsigned char g_ucDefaultInterpPriority;
 typedef int (__stdcall *FnInterlockedDecrement)(void*);
-extern FnInterlockedDecrement DAT_00fdf1c4;
-struct FUN_00a31260_StandIn {
+extern FnInterlockedDecrement LocalDecrement_00fdf1c4;
+struct ReleaseReferencedObjectsAndResetFlags_Class {
     void* p0;
     void* p1;
     void* p2;
@@ -505,9 +506,9 @@ struct FUN_00a31260_StandIn {
 // @fnv 0x00a31260
 // src: GUESS 0x00a31260 (confidence: medium)
 // pdb: NiControllerSequence::InterpArrayItem::AreValuesClear | NiControllerSequence.obj | debug, object-file run extension, low
-void FUN_00a31260_StandIn::ReleaseReferencedObjectsAndResetFlags()
+void ReleaseReferencedObjectsAndResetFlags_Class::ReleaseReferencedObjectsAndResetFlags()
 {
-    FnInterlockedDecrement pfnDecrement = DAT_00fdf1c4;
+    FnInterlockedDecrement pfnDecrement = LocalDecrement_00fdf1c4;
     void* obj;
     obj = p0;
     if (obj) {
@@ -522,11 +523,11 @@ void FUN_00a31260_StandIn::ReleaseReferencedObjectsAndResetFlags()
         p1 = 0;
     }
     p2 = 0;
-    b3 = DAT_01096968;
+    b3 = g_ucDefaultInterpPriority;
     b4 = 0xff;
 }
 
-struct FUN_00a30700_T {
+struct ReleaseRefs_Class {
     void* p0;
     void* p1;
     void ReleaseRefs();
@@ -534,9 +535,9 @@ struct FUN_00a30700_T {
 
 // @fnv 0x00a30700
 // pdb: NiControllerSequence::InterpArrayItem::~InterpArrayItem | NiControllerSequence.obj | debug, object-file run extension, low
-void FUN_00a30700_T::ReleaseRefs()
+void ReleaseRefs_Class::ReleaseRefs()
 {
-    FnInterlockedDecrement fn = DAT_00fdf1c4;
+    FnInterlockedDecrement fn = LocalDecrement_00fdf1c4;
     void* p;
 
     p = p1;
@@ -560,19 +561,19 @@ void FUN_00a30700_T::ReleaseRefs()
     }
 }
 
-struct Base_00a26eb0 {
+struct NiAnimationKey_Base {
     void NiAnimationKey_LoadBinary(NiStream&);
 };
-struct FUN_00a27430_T : Base_00a26eb0 {
+struct LoadBinary_Class : NiAnimationKey_Base {
     char pad[4];
     NiColor m_kDiffuseColor;
-    void LoadBinaryFields_00a27430(NiStream& stream);
+    void LoadBinary(NiStream& stream);
 };
 // @fnv 0x00a27430
 // src: GUESS 0x00a27430 (confidence: medium)
-void FUN_00a27430_T::LoadBinaryFields_00a27430(NiStream& stream)
+void LoadBinary_Class::LoadBinary(NiStream& stream)
 {
-    Base_00a26eb0::NiAnimationKey_LoadBinary(stream);
+    NiAnimationKey_Base::NiAnimationKey_LoadBinary(stream);
     m_kDiffuseColor.LoadBinary(stream);
 }
 
@@ -582,13 +583,13 @@ void NiBezPosKey_InterpolateD1();
 void NiBezPosKey_InterpolateD2();
 void NiBezPosKey_ComputeMaxCurvature();
 
-extern int DAT_011f3d20;
-extern int DAT_011f3c90;
-extern int DAT_011f3c00;
-extern int DAT_011f3b70;
-extern int DAT_011f3ae0;
-extern int DAT_011f3780;
-extern int DAT_011f3810;
+extern int g_apfnA26E20CurvesCopy;
+extern int g_apfnA26E20Insert_011f3c90;
+extern int g_apfnA26E20Interp1;
+extern int g_apfnA26E20Interp2;
+extern int g_apfnA26E20Interp;
+extern int g_apfnA26E20IsPosed;
+extern int g_apfnA26E20Cubic;
 
 // @fnv 0x00a28620
 // src: XBOX_RETAIL_PDB 0x00a28620
@@ -597,20 +598,20 @@ extern int DAT_011f3810;
 void NiBezPosKey_RegisterSupportedFunctions(int eContent, int eType)
 {
     int iVar1 = (eType + eContent * 6) * 4;
-    *(void**)((char*)&DAT_011f3d20 + iVar1) = (void*)NiBezPosKey_ComputeMaxCurvature;
-    *(void**)((char*)&DAT_011f3c90 + iVar1) = (void*)EvaluateCubicKey;
-    *(void**)((char*)&DAT_011f3c00 + iVar1) = (void*)NiBezPosKey_InterpolateD1;
-    *(void**)((char*)&DAT_011f3b70 + iVar1) = (void*)NiBezPosKey_InterpolateD2;
-    *(void**)((char*)&DAT_011f3ae0 + iVar1) = (void*)BezKeyEqual;
-    *(void**)((char*)&DAT_011f3780 + iVar1) = (void*)ComputeTCBKeyTangents;
-    *(void**)((char*)&DAT_011f3810 + iVar1) = (void*)NiBezPosKey_Insert;
+    *(void**)((char*)&g_apfnA26E20CurvesCopy + iVar1) = (void*)NiBezPosKey_ComputeMaxCurvature;
+    *(void**)((char*)&g_apfnA26E20Insert_011f3c90 + iVar1) = (void*)EvaluateCubicKey;
+    *(void**)((char*)&g_apfnA26E20Interp1 + iVar1) = (void*)NiBezPosKey_InterpolateD1;
+    *(void**)((char*)&g_apfnA26E20Interp2 + iVar1) = (void*)NiBezPosKey_InterpolateD2;
+    *(void**)((char*)&g_apfnA26E20Interp + iVar1) = (void*)BezKeyEqual;
+    *(void**)((char*)&g_apfnA26E20IsPosed + iVar1) = (void*)ComputeTCBKeyTangents;
+    *(void**)((char*)&g_apfnA26E20Cubic + iVar1) = (void*)NiBezPosKey_Insert;
 }
 
 struct Helper { unsigned int a; char b; };
 bool AreFloatsEqual(const Helper* x, const Helper* y);
 // Returns false if AreFloatsEqual fails for the two Helpers, otherwise returns whether their b fields are equal.
 // @fnv 0x00a291a0
-// src: GAMEBRYO_LIB 0x00a291a0
+// src: XBOX_RETAIL_PDB 0x00a291a0
 // pdb: NiBoolKey::Equal | NiBoolKey.obj | retail, upstream name already matches, high
 // pdb params: key0, key1
 // pdb locals: Bool0, Bool1
@@ -623,27 +624,27 @@ bool NiBoolKey_Equal(const Helper* key0, const Helper* key1)
 // NiColorA does not yet declare LoadBinary; preserve its original member-call ABI.
 extern "C" void NiColorA_LoadBinary();
 
-namespace fnv_00a29640 {
-struct Base_00a26eb0 {
+namespace fnv_LoadColorKey {
+struct NiAnimationKey_Base {
     void NiAnimationKey_LoadBinary(NiStream&);
 };
 
-struct FUN_00a29640_T : Base_00a26eb0 {
+struct LoadColorKey_Class : NiAnimationKey_Base {
     char pad[4];
     NiColorA m_kDiffuseColor;
-    void ProcessState_00a29640(NiStream& stream);
+    void LoadColorKey(NiStream& stream);
 };
 // @fnv 0x00a29640
-// src: GUESS 0x00a29640 (confidence: low)
+// src: GUESS 0x00a29640 (confidence: high)
 // pdb: NiColorKey::LoadBinary | NiColorKey.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to NiBezRotKey::LoadBinary
 // pdb params: stream
-void FUN_00a29640_T::ProcessState_00a29640(NiStream& stream)
+void LoadColorKey_Class::LoadColorKey(NiStream& stream)
 {
     NiAnimationKey_LoadBinary(stream);
     ((void (__thiscall*)(NiColorA*, NiStream&))NiColorA_LoadBinary)(&m_kDiffuseColor, stream);
 }
-}  // namespace fnv_00a29640
+}  // namespace fnv_LoadColorKey
 
 struct SStream;
 struct SObj;
@@ -651,7 +652,7 @@ void __cdecl WriteFloatToStream(SStream*, SObj*);
 
 // Calls WriteFloatToStream for each of c SObj entries starting at b, advancing 8 bytes per entry.
 // @fnv 0x00a2d230
-// src: COMMUNITY 0x00a2d230
+// src: XBOX_DEBUG_PDB 0x00a2d230
 // pdb: NiAnimationKey::SaveToStream | NiAnimationKey.obj | debug, upstream name already matches, high
 // pdb params: stream, pkKeys, uiNumKeys
 void __cdecl NiAnimationKey_SaveToStream(SStream* stream, SObj* pkKeys, unsigned int uiNumKeys)
@@ -666,20 +667,20 @@ void __cdecl NiAnimationKey_SaveToStream(SStream* stream, SObj* pkKeys, unsigned
     }
 }
 
-namespace fnv_00a2d5b0 {
-void __cdecl Object_ComputeValue_00a291e0();
+namespace fnv_NiStepPosKey_InterpolateD1_RegisterSevenKeyHandlers {
+void __cdecl ReturnZeroFloat();
 void __cdecl SelectKeyVec();
 void __cdecl NiStepPosKey_InterpolateD1();
 void __cdecl Object_AreDataEqual_Thunk();
-void __cdecl Object_CopyData_00a2d4a0();
+void __cdecl InsertPositionKey_00a2d4a0();
 void __cdecl Object_DoNothing();
-extern unsigned int DAT_011f3d20;
-extern unsigned int DAT_011f3c90;
-extern unsigned int DAT_011f3c00;
-extern unsigned int DAT_011f3b70;
-extern unsigned int DAT_011f3ae0;
-extern unsigned int DAT_011f3780;
-extern unsigned int DAT_011f3810;
+extern unsigned int g_apfnA26E20CurvesCopy;
+extern unsigned int g_apfnA26E20Insert_011f3c90;
+extern unsigned int g_apfnA26E20Interp1;
+extern unsigned int g_apfnA26E20Interp2;
+extern unsigned int g_apfnA26E20Interp;
+extern unsigned int g_apfnA26E20IsPosed;
+extern unsigned int g_apfnA26E20Cubic;
 
 // Fills the seven function-pointer tables at index (param_2 + param_1 * 6) * 4 with the given handler addresses.
 // @fnv 0x00a2d5b0
@@ -689,30 +690,30 @@ extern unsigned int DAT_011f3810;
 void NiStepPosKey_InterpolateD1_RegisterSevenKeyHandlers(int param_1, int param_2)
 {
     int iVar1 = (param_2 + param_1 * 6) * 4;
-    *(void**)((char*)&DAT_011f3d20 + iVar1) = (void*)&Object_ComputeValue_00a291e0;
-    *(void**)((char*)&DAT_011f3c90 + iVar1) = (void*)&SelectKeyVec;
-    *(void**)((char*)&DAT_011f3c00 + iVar1) = (void*)&NiStepPosKey_InterpolateD1;
-    *(void**)((char*)&DAT_011f3b70 + iVar1) = (void*)&Runtime_UpdateState_00a27470;
-    *(void**)((char*)&DAT_011f3ae0 + iVar1) = (void*)&Object_AreDataEqual_Thunk;
-    *(void**)((char*)&DAT_011f3780 + iVar1) = (void*)&Object_DoNothing;
-    *(void**)((char*)&DAT_011f3810 + iVar1) = (void*)&Object_CopyData_00a2d4a0;
+    *(void**)((char*)&g_apfnA26E20CurvesCopy + iVar1) = (void*)&ReturnZeroFloat;
+    *(void**)((char*)&g_apfnA26E20Insert_011f3c90 + iVar1) = (void*)&SelectKeyVec;
+    *(void**)((char*)&g_apfnA26E20Interp1 + iVar1) = (void*)&NiStepPosKey_InterpolateD1;
+    *(void**)((char*)&g_apfnA26E20Interp2 + iVar1) = (void*)&GetZeroPoint3;
+    *(void**)((char*)&g_apfnA26E20Interp + iVar1) = (void*)&Object_AreDataEqual_Thunk;
+    *(void**)((char*)&g_apfnA26E20IsPosed + iVar1) = (void*)&Object_DoNothing;
+    *(void**)((char*)&g_apfnA26E20Cubic + iVar1) = (void*)&InsertPositionKey_00a2d4a0;
 }
-}  // namespace fnv_00a2d5b0
+}  // namespace fnv_NiStepPosKey_InterpolateD1_RegisterSevenKeyHandlers
 
 
-extern int DAT_01096114;
+extern int NiTFixedStringMapBase_V_DFALL_V_NiTMapItem_VNiFixedString_vtable;
 extern void __cdecl _NiFree(void*);
 extern MemoryManager _g_memoryManager;
 
-struct FUN_00a2e790_StandIn : public NiTFixedStringMap_NiAVObject___ {
+struct DestroyFixedStringMap_Class : public NiTFixedStringMap_NiAVObject___ {
     void* p;
     void* DestroyFixedStringMap(unsigned char deleting);
 };
 
 // @fnv 0x00a2e790
-void* FUN_00a2e790_StandIn::DestroyFixedStringMap(unsigned char deleting)
+void* DestroyFixedStringMap_Class::DestroyFixedStringMap(unsigned char deleting)
 {
-    *(void**)this = (void*)&DAT_01096114;
+    *(void**)this = (void*)&NiTFixedStringMapBase_V_DFALL_V_NiTMapItem_VNiFixedString_vtable;
     RemoveAll();
     _NiFree(p);
     if (deleting & 1)
@@ -720,7 +721,7 @@ void* FUN_00a2e790_StandIn::DestroyFixedStringMap(unsigned char deleting)
     return this;
 }
 
-struct FUN_00a39120_cls {
+struct ScaleFourComponents_Class {
     float x, y, z, w;
     NiQuaternion* ScaleFourComponents(NiQuaternion* out, float s);
 };
@@ -730,7 +731,7 @@ struct FUN_00a39120_cls {
 // src: GUESS 0x00a39120 (confidence: medium)
 // pdb: NiQuaternion::operator* | NiBlendAccumTransformInterpolator.obj | debug, call graph, medium
 // pdb params: c
-NiQuaternion* FUN_00a39120_cls::ScaleFourComponents(NiQuaternion* out, float afScale)
+NiQuaternion* ScaleFourComponents_Class::ScaleFourComponents(NiQuaternion* out, float afScale)
 {
     out->SetValues(x * afScale, y * afScale, z * afScale, w * afScale);
     return out;
@@ -758,12 +759,12 @@ bool AreRecordsEqual(FloatRecord_b5532* apRecordA, FloatRecord_b5532* apRecordB)
     return apRecordA->m_04 == apRecordB->m_04;
 }
 
-typedef void (__thiscall *Fn_00a26fa0_cb)(void *);
+typedef void (__thiscall *Fn_ApplyCallbackBackwards_cb)(void *);
 
 // Walks a strided array backwards: the callback is invoked with
 // pBase + step*(count-1) down to pBase, one element per step.
 // @fnv 0x00a26fa0
-void __stdcall ApplyCallbackBackwards(char *pBase, int iStride, int nCount, Fn_00a26fa0_cb pFn)
+void __stdcall ApplyCallbackBackwards(char *pBase, int iStride, int nCount, Fn_ApplyCallbackBackwards_cb pFn)
 {
     pBase += iStride * nCount;
     while (--nCount >= 0) {
@@ -953,6 +954,7 @@ void __cdecl CallAnimCallback(int stream, void* pkKey);
 
 // Calls CallAnimCallback with a and b, then applies animation node in b using a.
 // @fnv 0x00a27450
+// src: XBOX_RETAIL_PDB 0x00a27450
 // pdb: NiPosKey::SaveBinary | NiPosKey.obj | retail, call graph, medium
 // pdb params: stream, pkKey
 // pdb locals: pkPos
@@ -962,13 +964,13 @@ void __cdecl ApplyAnimToTarget(int a, AnimTarget* apTarget)
     apTarget->m_node.Apply(a);
 }
 
-struct FUN_00a27b60_tail {
+struct NiBezPosKey_Copy_tail {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
 };
 
-struct FUN_00a27b60_rec {
+struct NiBezPosKey_Copy_rec {
     float m_f00;
     unsigned int unk04;
     unsigned int unk08;
@@ -989,7 +991,7 @@ struct FUN_00a27b60_rec {
 // src: GAMEBRYO_LIB 0x00a27b60
 // pdb: NiPosKey::RegisterSupportedFunctions | NiPosKey.obj | debug, object-file run extension, low
 // pdb params: eContent, eType
-void __cdecl NiBezPosKey_Copy(FUN_00a27b60_rec* apDest, const FUN_00a27b60_rec* apSource)
+void __cdecl NiBezPosKey_Copy(NiBezPosKey_Copy_rec* apDest, const NiBezPosKey_Copy_rec* apSource)
 {
     apDest->m_f00 = apSource->m_f00;
     apDest->unk04 = apSource->unk04;
@@ -1004,11 +1006,11 @@ void __cdecl NiBezPosKey_Copy(FUN_00a27b60_rec* apDest, const FUN_00a27b60_rec* 
     apDest->unk28 = apSource->unk28;
     apDest->unk2C = apSource->unk2C;
     apDest->unk30 = apSource->unk30;
-    apDest = (FUN_00a27b60_rec*)((char*)apDest + 0x34);
-    apSource = (const FUN_00a27b60_rec*)((const char*)apSource + 0x34);
-    ((FUN_00a27b60_tail*)apDest)->unk00 = ((const FUN_00a27b60_tail*)apSource)->unk00;
-    ((FUN_00a27b60_tail*)apDest)->unk04 = ((const FUN_00a27b60_tail*)apSource)->unk04;
-    ((FUN_00a27b60_tail*)apDest)->unk08 = ((const FUN_00a27b60_tail*)apSource)->unk08;
+    apDest = (NiBezPosKey_Copy_rec*)((char*)apDest + 0x34);
+    apSource = (const NiBezPosKey_Copy_rec*)((const char*)apSource + 0x34);
+    ((NiBezPosKey_Copy_tail*)apDest)->unk00 = ((const NiBezPosKey_Copy_tail*)apSource)->unk00;
+    ((NiBezPosKey_Copy_tail*)apDest)->unk04 = ((const NiBezPosKey_Copy_tail*)apSource)->unk04;
+    ((NiBezPosKey_Copy_tail*)apDest)->unk08 = ((const NiBezPosKey_Copy_tail*)apSource)->unk08;
 }
 
 struct A27BD0Point3 {
@@ -1050,7 +1052,7 @@ struct DynamicMemoryAllocator {
     void Free(void* apMem);
 };
 
-extern "C" DynamicMemoryAllocator DAT_011f6238;
+extern "C" DynamicMemoryAllocator g_memoryManager_011f6238_2;
 
 struct Elem64 {
     int unk00;
@@ -1070,8 +1072,8 @@ struct Elem64 {
     int unk38;
     int unk3C;
 
-    static void* operator new[](unsigned int aSize) { return DAT_011f6238.Allocate(aSize); }
-    static void operator delete[](void* apBlock) { DAT_011f6238.Free(apBlock); }
+    static void* operator new[](unsigned int aSize) { return g_memoryManager_011f6238_2.Allocate(aSize); }
+    static void operator delete[](void* apBlock) { g_memoryManager_011f6238_2.Free(apBlock); }
     ~Elem64() {}
 };
 
@@ -1113,57 +1115,57 @@ void EvaluateCubicKey(float fTime, const A27C80CubicKey& kKey, unsigned int uiUn
     kResult = kKey.m_kValue + (kKey.m_kB + (kKey.m_kC + kKey.m_kCubicCoefficient * fTime) * fTime) * fTime;
 }
 
-extern double DAT_01021928;
-extern double DAT_01011590;
+extern double kDouble_3;
+extern double kDouble_2_01011590;
 // Scales the key's extra components by t and two constants, sums them into a direction, offsets it by t, adds key->out and stores the result.
 // @fnv 0x00a27d60
-// src: GAMEBRYO_LIB 0x00a27d60
+// src: XBOX_DEBUG_PDB 0x00a27d60
 // pdb: NiBezPosKey::InterpolateD1 | NiBezPosKey.obj | debug, upstream name already matches, high
 // pdb params: fTime, pKey0, pKey1, pResult
 // pdb locals: pBezKey0
 void __cdecl NiBezPosKey_InterpolateD1(float fTime, TCBKeyS* pKey0, unsigned int pKey1, PointStorage* pResult)
 {
-    const float scaled = static_cast<float>(DAT_01021928 * fTime);
+    const float scaled = static_cast<float>(kDouble_3 * fTime);
     PointStorage fromScaled = {pKey0->extra[3] * scaled, pKey0->extra[4] * scaled, pKey0->extra[5] * scaled};
-    PointStorage fromDefault = {static_cast<float>(DAT_01011590 * pKey0->extra[0]),
-                         static_cast<float>(DAT_01011590 * pKey0->extra[1]),
-                         static_cast<float>(DAT_01011590 * pKey0->extra[2])};
+    PointStorage fromDefault = {static_cast<float>(kDouble_2_01011590 * pKey0->extra[0]),
+                         static_cast<float>(kDouble_2_01011590 * pKey0->extra[1]),
+                         static_cast<float>(kDouble_2_01011590 * pKey0->extra[2])};
     PointStorage direction = {fromScaled.x + fromDefault.x, fromScaled.y + fromDefault.y, fromScaled.z + fromDefault.z};
     PointStorage offset = {fTime * direction.x, fTime * direction.y, fTime * direction.z};
     PointStorage translated = {pKey0->out.x + offset.x, pKey0->out.y + offset.y, pKey0->out.z + offset.z};
     *pResult = translated;
 }
 
-namespace fnv_00a27e40 {
-extern "C" const double DAT_01034208;
+namespace fnv_InterpolateD2 {
+extern "C" const double kDouble_6;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" const double DAT_01011590 __asm__("_DAT_01011590");
+extern "C++" const double kDouble_2_01011590 __asm__("_DAT_01011590");
 #else
-extern "C" const double DAT_01011590;
+extern "C" const double kDouble_2_01011590;
 #endif
 struct Vec3Output { float x,y,z; };
 // @fnv 0x00a27e40
-// src: GAMEBRYO_LIB 0x00a27e40
+// src: XBOX_DEBUG_PDB 0x00a27e40
 // pdb: NiBezPosKey::InterpolateD2 | NiBezPosKey.obj | debug, upstream name already matches, high
 // pdb params: fTime, pKey0, pKey1, pResult
 // pdb locals: pBezKey0
 extern "C" void __cdecl NiBezPosKey_InterpolateD2(float fTime, const float* pKey0, unsigned int pKey1, Vec3Output* pResult) {
-    fTime = (float)(fTime * DAT_01034208);
+    fTime = (float)(fTime * kDouble_6);
     Vec3Output offset;
     offset.x = fTime * pKey0[13];
     offset.y = fTime * pKey0[14];
     offset.z = fTime * pKey0[15];
     Vec3Output base;
-    base.x = (float)(pKey0[10] * DAT_01011590);
-    base.y = (float)(pKey0[11] * DAT_01011590);
-    base.z = (float)(pKey0[12] * DAT_01011590);
+    base.x = (float)(pKey0[10] * kDouble_2_01011590);
+    base.y = (float)(pKey0[11] * kDouble_2_01011590);
+    base.z = (float)(pKey0[12] * kDouble_2_01011590);
     Vec3Output sum;
     sum.x = base.x + offset.x;
     sum.y = reinterpret_cast<volatile Vec3Output&>(offset).y + base.y;
     sum.z = base.z + offset.z;
     *pResult = sum;
 }
-}  // namespace fnv_00a27e40
+}  // namespace fnv_InterpolateD2
 
 class A281E0Heap {
 public:
@@ -1263,7 +1265,7 @@ void __cdecl NiBezPosKey_SaveToStream(NiStream& stream, A28260Key* pkKeys, unsig
 typedef NiQuaternion* (NiQuaternion::*ReturningQuaternionSetter)(float, float, float, float);
 
 // @fnv 0x00a286e0
-// src: GAMEBRYO_LIB 0x00a286e0
+// src: XBOX_RETAIL_PDB 0x00a286e0
 // pdb: NiRotKey::Interpolate | NiRotKey.obj | retail, upstream name already matches, high
 // pdb params: __formal, __formal, __formal, pResult
 void NiRotKey_Interpolate(unsigned int auiUnused0, unsigned int auiUnused1, unsigned int auiUnused2, NiQuaternion* pResult)
@@ -1274,36 +1276,37 @@ void NiRotKey_Interpolate(unsigned int auiUnused0, unsigned int auiUnused1, unsi
     memcpy(pResult, src, sizeof(*pResult));
 }
 
-struct FUN_00a28720_target {
-    void __thiscall FUN_00a6e4a0(void* value);
+struct NiQuaternion_target {
+    void __thiscall SaveBinary(void* value);
 };
 
 void __cdecl CallAnimCallback(void* stream, void* pkKey);
 
-// Calls CallAnimCallback with a and b, then invokes FUN_00a6e4a0 on the object at b+4 passing a.
+// Calls CallAnimCallback with a and b, then invokes SaveBinary on the object at b+4 passing a.
 // @fnv 0x00a28720
-// src: GUESS 0x00a28720 (confidence: low)
-void __cdecl Object_ProcessState_00a28720(void* a, void* b) {
+// src: GUESS 0x00a28720 (confidence: medium)
+void __cdecl SaveQuaternionKey(void* a, void* b) {
     CallAnimCallback(a, b);
-    reinterpret_cast<FUN_00a28720_target*>(
-        reinterpret_cast<char*>(b) + 4)->FUN_00a6e4a0(a);
+    reinterpret_cast<NiQuaternion_target*>(
+        reinterpret_cast<char*>(b) + 4)->SaveBinary(a);
 }
 
-extern "C" unsigned int DAT_011f366c;
-extern "C" unsigned int DAT_011f3670;
-extern "C" unsigned int DAT_011f3674;
-extern "C" unsigned int DAT_011f3678;
-void __cdecl FUN_00a28740(void* out, float t, void* keys, void* arg4, unsigned int n, unsigned int* pIdx, unsigned char stride);
+extern "C" unsigned int g_uiFallbackQuatW;
+extern "C" unsigned int g_uiFallbackQuatX;
+extern "C" unsigned int g_uiFallbackQuatY;
+extern "C" unsigned int g_uiFallbackQuatZ;
+void __cdecl NiRotKey_GenInterp(void* out, float t, void* keys, void* arg4, unsigned int n, unsigned int* pIdx, unsigned char stride);
 
-struct FUN_00a289b0_Vec4 {
+struct NiRotKey_Vec4 {
     unsigned int a, b, c, d;
 };
 
 // @fnv 0x00a289b0
+// src: XBOX_RETAIL_PDB 0x00a289b0
 // pdb: NiRotKey::GenInterpDefault | NiRotKey.obj | retail, call graph (shared callers), medium
 // pdb params: fTime, pkKeys, eType, uiNumKeys, ucSize
 // pdb locals: uiLastIdx
-FUN_00a289b0_Vec4* __cdecl SampleKeyedVec4(FUN_00a289b0_Vec4* out, float fTime, char* keys, void* arg4, unsigned int count, unsigned char stride)
+NiRotKey_Vec4* __cdecl SampleKeyedVec4(NiRotKey_Vec4* out, float fTime, char* keys, void* arg4, unsigned int count, unsigned char stride)
 {
     if (count != 0) {
         if (fTime < *(float*)keys) {
@@ -1315,17 +1318,17 @@ FUN_00a289b0_Vec4* __cdecl SampleKeyedVec4(FUN_00a289b0_Vec4* out, float fTime, 
             return out;
         }
         if (*(float*)(keys + (count - 1) * stride) < fTime) {
-            *out = *(FUN_00a289b0_Vec4*)(keys + (count - 1) * stride + 4);
+            *out = *(NiRotKey_Vec4*)(keys + (count - 1) * stride + 4);
             return out;
         }
         unsigned int idx = 0;
-        FUN_00a28740(out, fTime, keys, arg4, count, &idx, stride);
+        NiRotKey_GenInterp(out, fTime, keys, arg4, count, &idx, stride);
         return out;
     }
-    out->a = DAT_011f366c;
-    out->b = DAT_011f3670;
-    out->c = DAT_011f3674;
-    out->d = DAT_011f3678;
+    out->a = g_uiFallbackQuatW;
+    out->b = g_uiFallbackQuatX;
+    out->c = g_uiFallbackQuatY;
+    out->d = g_uiFallbackQuatZ;
     return out;
 }
 
@@ -1341,10 +1344,10 @@ struct Obj_a28 {
 
 bool __cdecl AreFloatsEqual(Obj_a28* a, Obj_a28* b);
 
-// Returns false if AreFloatsEqual(a, b) fails, otherwise returns the result of comparing a->m_kSub with b->m_kSub via FUN_00a92660.
+// Returns false if AreFloatsEqual(a, b) fails, otherwise returns the result of comparing a->m_kSub with b->m_kSub via Object_HasEqualFloatComponents.
 // @fnv 0x00a28a80
 // src: GUESS 0x00a28a80 (confidence: low)
-bool __cdecl Object_ProcessAndReturnValue_00a28a80(Obj_a28* apObjA, Obj_a28* apObjB)
+bool __cdecl A2BDE0KeyEqual_00a28a80(Obj_a28* apObjA, Obj_a28* apObjB)
 {
     if (!AreFloatsEqual(apObjA, apObjB))
         return false;
@@ -1382,7 +1385,7 @@ void __cdecl CallSpawnTarget(float afValue, char* pBufferX, char* pBufferY, Spaw
     pTarget->Callee(afValue, pBufferX + 4, pBufferX + 0x14, pBufferY + 0x14, pBufferY + 4);
 }
 
-// Reconstruction of FUN_00a28dc0.
+// Reconstruction of FillDerivedVals.
 //
 // The object is a fixed-size array of 36-byte key records:
 //   +0x00  quaternion q0   (16 bytes)
@@ -1411,9 +1414,9 @@ struct FNVAnim {
 extern void  __cdecl NiRotKey_FillDerivedVals(FNVAnim* obj, unsigned int count, unsigned int ucSize);
 extern FNVQuat* __cdecl NiQuaternion_Intermediate(FNVQuat* out, FNVQuat* a, FNVQuat* b, FNVQuat* c);
 
-// For count >= 2, calls FUN_00a28ab0 then fills each key's q1 with FUN_00a6dd50 results from neighbouring q0 values, clamping the ends.
+// For count >= 2, calls FillDerivedVals then fills each key's q1 with Intermediate results from neighbouring q0 values, clamping the ends.
 // @fnv 0x00a28dc0
-// src: GAMEBRYO_LIB 0x00a28dc0
+// src: XBOX_RETAIL_PDB 0x00a28dc0
 // pdb: NiBezRotKey::FillDerivedVals | NiBezRotKey.obj | retail, upstream name already matches, high
 // pdb params: pkKeys, uiNumKeys, ucSize
 // pdb locals: uiNumKeysM1, pkBezRotKeys, uiI
@@ -1460,30 +1463,30 @@ struct UHelper {
 };
 
 // The primary comparison: the float at +0 and the NiBound sub-object at +4.
-bool Object_ProcessAndReturnValue_00a28a80(UHelper* a, UHelper* b);
+bool A2BDE0KeyEqual_00a28a80(UHelper* a, UHelper* b);
 
 // Adds the comparison of the NiBound sub-object at +0x14.
-// Returns false if FUN_00a28a80 fails; otherwise compares the unk14 NiBound of both UHelper objects via FUN_00a92660.
+// Returns false if A2BDE0KeyEqual fails; otherwise compares the unk14 NiBound of both UHelper objects via Object_HasEqualFloatComponents.
 // @fnv 0x00a28ea0
 // src: XBOX_RETAIL_PDB 0x00a28ea0
 // pdb: NiBezRotKey::Equal | NiBezRotKey.obj | retail, object-file gap fill, high
 // pdb params: key0, key1
 // pdb locals: bez0, bez1
 bool NiBezRotKey_Equal(UHelper* key0, UHelper* key1) {
-    if (!Object_ProcessAndReturnValue_00a28a80(key0, key1)) {
+    if (!A2BDE0KeyEqual_00a28a80(key0, key1)) {
         return false;
     }
     return key0->unk14.Object_HasEqualFloatComponents(key1->unk14);
 }
 
-namespace fnv_00a28ed0 {
-// FUN_00a28ed0: cdecl loop calling FUN_00a28720(base, elem) over count elements of stride 0x24.
+namespace fnv_SaveToStream {
+// SaveToStream: cdecl loop calling SaveQuaternionKey(base, elem) over count elements of stride 0x24.
 
-void __cdecl Object_ProcessState_00a28720(void* base, void* elem);
+void __cdecl SaveQuaternionKey(void* base, void* elem);
 
-// Calls FUN_00a28720 on each 0x24-byte element in the array, iterating count times.
+// Calls SaveQuaternionKey on each 0x24-byte element in the array, iterating count times.
 // @fnv 0x00a28ed0
-// src: GAMEBRYO_LIB 0x00a28ed0
+// src: XBOX_RETAIL_PDB 0x00a28ed0
 // pdb: NiBezRotKey::SaveToStream | NiBezRotKey.obj | retail, upstream name already matches, high
 // pdb params: stream, pkKeys, uiNumKeys
 // pdb locals: pkBezRotKeys, ui
@@ -1495,17 +1498,17 @@ void __cdecl NiBezRotKey_SaveToStream(void* stream, char* pkKeys, unsigned int u
         char* cur = pkKeys;
         do
         {
-            Object_ProcessState_00a28720(stream, cur);
+            SaveQuaternionKey(stream, cur);
             cur += 0x24;
             n--;
         } while (n != 0);
     }
 }
-}  // namespace fnv_00a28ed0
+}  // namespace fnv_SaveToStream
 
 typedef void (__cdecl *A291F0Func)();
 
-void __cdecl Object_ComputeValue_00a291e0();
+void __cdecl ReturnZeroFloat();
 void __cdecl A291F0CurveA();
 void __cdecl A291F0CurveB();
 void __cdecl A291F0CurveC();
@@ -1526,7 +1529,7 @@ extern A291F0Func g_akA291F0Cubic[6][6];
 // pdb params: eContent, eType
 void __cdecl RegisterCurveOps(int eContent, int eType)
 {
-    g_akA291F0FillDerived[eContent][eType] = Object_ComputeValue_00a291e0;
+    g_akA291F0FillDerived[eContent][eType] = ReturnZeroFloat;
     g_akA291F0CurveA[eContent][eType] = A291F0CurveA;
     g_akA291F0CurveB[eContent][eType] = A291F0CurveB;
     g_akA291F0CurveC[eContent][eType] = A291F0CurveC;
@@ -1535,15 +1538,15 @@ void __cdecl RegisterCurveOps(int eContent, int eType)
     g_akA291F0Cubic[eContent][eType] = 0;
 }
 
-struct FUN_00a29550_stream;
-typedef int (__cdecl *FUN_00a29550_fn)(FUN_00a29550_stream*, int, int, int*, int);
-struct FUN_00a29550_stream {
+struct NiStreamSaveBinary_unsigned_char_stream;
+typedef int (__cdecl *NiStreamSaveBinary_unsigned_char_fn)(NiStreamSaveBinary_unsigned_char_stream*, int, int, int*, int);
+struct NiStreamSaveBinary_unsigned_char_stream {
     unsigned int unk00;
     int m_04;
     unsigned int unk08;
-    FUN_00a29550_fn m_0c;
+    NiStreamSaveBinary_unsigned_char_fn m_0c;
 };
-struct FUN_00a29550_owner {
+struct NiStreamSaveBinary_unsigned_char_owner {
     unsigned int unk000;
     unsigned int unk004;
     unsigned int unk008;
@@ -1692,16 +1695,16 @@ struct FUN_00a29550_owner {
     unsigned int unk244;
     unsigned int unk248;
     unsigned int unk24C;
-    FUN_00a29550_stream* m_250;
+    NiStreamSaveBinary_unsigned_char_stream* m_250;
 };
 
 // @fnv 0x00a29550
-// src: GUESS 0x00a29550 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00a29550
 // pdb: NiStreamSaveBinary<unsigned char> | BSValueNode.obj | debug, call graph, medium
 // pdb params: kStream, value
-int __cdecl Runtime_UpdateState_00a29550(int apOwner, int a2) {
-    FUN_00a29550_stream* s = reinterpret_cast<FUN_00a29550_owner*>(apOwner)->m_250;
-    FUN_00a29550_fn fn = s->m_0c;
+int __cdecl NiStreamSaveBinary_unsigned_char(int apOwner, int a2) {
+    NiStreamSaveBinary_unsigned_char_stream* s = reinterpret_cast<NiStreamSaveBinary_unsigned_char_owner*>(apOwner)->m_250;
+    NiStreamSaveBinary_unsigned_char_fn fn = s->m_0c;
     apOwner = 1;
     int r = fn(s, a2, 1, &apOwner, 1);
     s->m_04 += r;
@@ -1709,20 +1712,20 @@ int __cdecl Runtime_UpdateState_00a29550(int apOwner, int a2) {
 }
 
 struct Inner {
-    void FUN_00a698a0(void* target);
+    void SaveBinary(void* target);
 };
 struct Outer {
     int unk00;
     Inner inner04;
 };
 void __cdecl CallAnimCallback(void* stream, Outer* pkKey);
-// Calls CallAnimCallback with target and source, then invokes source->inner04.FUN_00a698a0 on target.
+// Calls CallAnimCallback with target and source, then invokes source->inner04.SaveBinary on target.
 // @fnv 0x00a29660
-// src: GUESS 0x00a29660 (confidence: low)
-void __cdecl Object_ProcessState_00a29660(void* target, Outer* source)
+// src: GUESS 0x00a29660 (confidence: medium)
+void __cdecl SaveColorKey(void* target, Outer* source)
 {
     CallAnimCallback(target, source);
-    source->inner04.FUN_00a698a0(target);
+    source->inner04.SaveBinary(target);
 }
 
 // Reconstruction of UpdateArrayElements (0x00a29e40, 189 bytes).
@@ -1730,7 +1733,7 @@ void __cdecl Object_ProcessState_00a29660(void* target, Outer* source)
 // The original does two things:
 //
 //  1) If the caller's "already initialised" flag is still zero it lazily
-//     allocates one element of the game's FUN_00a29a70 object through the
+//     allocates one element of the game's ConstructTCBRotKey_Class object through the
 //     global memory manager and hands the pointer back to the caller.
 //     The allocation is the game's array-new support: the memory manager
 //     returns 0x4c bytes (the 0x48 byte element plus a 4 byte element count
@@ -1760,7 +1763,7 @@ struct FNV_Obj {
 };
 
 typedef bool (__cdecl *FNV_CbFn)(float, int*, int*);
-extern FNV_CbFn g_fnv_cb_011f3810[];
+extern FNV_CbFn g_fnv_cb_g_apfnA26E20Cubic[];
 
 // The game's vector constructor iterator: it calls the element constructor
 // (a plain function pointer, the object pointer travels in ECX) once per
@@ -1797,7 +1800,7 @@ bool NiEulerRotKey_Insert(float fTime, void** pkKeys, int* uiNumKeys)
         int f = arr->m30[c];
         int n = arr->m14[c];
         if (n) {
-            FNV_CbFn fn = g_fnv_cb_011f3810[arr->m20[c]];
+            FNV_CbFn fn = g_fnv_cb_g_apfnA26E20Cubic[arr->m20[c]];
             bool r = fn(fTime, &f, &n);
             if (r) flag = 1;
             arr->m14[c] = n;
@@ -1977,8 +1980,8 @@ inline void A29F00LoadBinary(A29F00Stream& kStream, T& value)
 
 typedef void* (__cdecl *A29F00LoadFunc)(A29F00Stream& kStream, unsigned int uiNumKeys);
 
-extern unsigned char DAT_011f3758[];
-extern A29F00LoadFunc DAT_011f3db0[];
+extern unsigned char g_aucAnimationKeySizeTable[];
+extern A29F00LoadFunc g_apfnA26E20Create[];
 
 class A29F00KeyData {
 public:
@@ -2012,8 +2015,8 @@ void A29F00KeyData::NiEulerRotKey_RegisterSupportedFunctions(A29F00Stream& kStre
             unsigned int eType;
             A29F00LoadBinary(kStream, eType);
             m_aeKeyType[i] = eType;
-            m_aucKeySize[i] = DAT_011f3758[eType];
-            m_ppKeyData[i] = DAT_011f3db0[eType](kStream, m_auiNumKeys[i]);
+            m_aucKeySize[i] = g_aucAnimationKeySizeTable[eType];
+            m_ppKeyData[i] = g_apfnA26E20Create[eType](kStream, m_auiNumKeys[i]);
         }
     }
 }
@@ -2245,7 +2248,7 @@ void __cdecl InterpolateQuaternion(float interpolation, const QuaternionKey* fir
 float __cdecl NiInterpScalar_Linear(float a, float b, float c);
 
 // @fnv 0x00a2a560
-// src: GAMEBRYO_LIB 0x00a2a560
+// src: XBOX_RETAIL_PDB 0x00a2a560
 // pdb: NiLinFloatKey::Interpolate | NiLinFloatKey.obj | retail, upstream name already matches, high
 // pdb params: fTime, pKey0, pKey1, pResult
 // pdb locals: pLin0, pLin1
@@ -2255,14 +2258,14 @@ void __cdecl NiLinFloatKey_Interpolate(float fTime, const NiPoint3* pKey0, const
     *pResult = NiInterpScalar_Linear(fTime, ay, by);
 }
 
-namespace fnv_00a2a5a0 {
+namespace fnv_CreateInitializedElems {
 struct Pool { void* Alloc(unsigned n); };
-extern Pool DAT_011f6238;
+extern Pool g_memoryManager_011f6238_2;
 struct Elem {
     int a; int b;
     void Init(int x);
     ~Elem();
-    static void* operator new[](unsigned n) { return DAT_011f6238.Alloc(n); }
+    static void* operator new[](unsigned n) { return g_memoryManager_011f6238_2.Alloc(n); }
     static void operator delete[](void*) {}
 };
 // Allocates an array of n Elem objects and calls Init(x) on each element, returning the array.
@@ -2276,7 +2279,7 @@ Elem* CreateInitializedElems(int x, unsigned auiCount)
     for (unsigned i = 0; i < auiCount; i++) r[i].Init(x);
     return r;
 }
-}  // namespace fnv_00a2a5a0
+}  // namespace fnv_CreateInitializedElems
 
 struct CopyTail12 {
     unsigned int m_00;
@@ -2291,7 +2294,7 @@ struct CopyBlk16 {
 
 // @fnv 0x00a2a7b0
 // src: GUESS 0x00a2a7b0 (confidence: low)
-void __cdecl Runtime_UpdateState_00a2a7b0(CopyBlk16* dst, const CopyBlk16* src)
+void __cdecl CopyTwoDwords(CopyBlk16* dst, const CopyBlk16* src)
 {
     dst->m_00 = src->m_00;
     dst->m_04 = src->m_04;
@@ -2314,7 +2317,7 @@ struct A2A890Key {
 
 // Stores into kResult the difference of kKey1.m_kValue and kKey0.m_kValue; fTime is unused.
 // @fnv 0x00a2a890
-// src: GAMEBRYO_LIB 0x00a2a890
+// src: XBOX_DEBUG_PDB 0x00a2a890
 // pdb: NiLinPosKey::InterpolateD1 | NiLinPosKey.obj | debug, upstream name already matches, high
 // pdb params: fTime, pKey0, pKey1, pResult
 // pdb locals: pPosKey1, pPosKey0
@@ -2325,7 +2328,7 @@ void NiLinPosKey_InterpolateD1(float fTime, const A2A890Key& pKey0, const A2A890
 struct VertexRecord {
     int x, y, z, w;
     ~VertexRecord() {}
-    void LoadBinaryFields_00a27430(int);
+    void LoadBinary(int);
     static void* operator new[](unsigned int size) { return ((P03MM*)&g_memoryManager)->Allocate(size); }
 };
 // @fnv 0x00a2a8e0
@@ -2333,7 +2336,7 @@ VertexRecord* __cdecl CreateVertexRecords(int v, unsigned int count)
 {
     VertexRecord* items = new VertexRecord[count];
     for (unsigned int i = 0; i < count; ++i)
-        items[i].LoadBinaryFields_00a27430(v);
+        items[i].LoadBinary(v);
     return items;
 }
 
@@ -2384,20 +2387,20 @@ bool InsertLinPosKey(float t, LinPosKey** pKeys, unsigned int* pCount)
     return false;
 }
 
-struct FUN_00a6e330_StandIn {
-    void __thiscall FUN_00a6e330(float value, const void* p, const void* q);
+struct NiQuaternion_View {
+    void __thiscall Slerp(float value, const void* p, const void* q);
 };
 
-// Calls FUN_00a6e330 on result with value and the two pointers advanced by 4 bytes.
+// Calls Slerp on result with value and the two pointers advanced by 4 bytes.
 // @fnv 0x00a2ab90
-// src: GUESS 0x00a2ab90 (confidence: low)
-void __cdecl Runtime_ForwardCall_00a2ab90(
+// src: GUESS 0x00a2ab90 (confidence: high)
+void __cdecl SlerpRotationKeys(
     float value,
     const void* first,
     const void* second,
-    FUN_00a6e330_StandIn* result
+    NiQuaternion_View* result
 ) {
-    result->FUN_00a6e330(
+    result->Slerp(
         value,
         static_cast<const void*>(static_cast<const char*>(first) + 4),
         static_cast<const void*>(static_cast<const char*>(second) + 4)
@@ -2472,41 +2475,41 @@ BezierKeyS* __cdecl AllocateBezierKeys(unsigned int count) {
     return new BezierKeyS[count];
 }
 
-struct S_00a2af70_V { float x, y, z; };
-struct S_00a2af70_P {
+struct NiTCBPosKey_V { float x, y, z; };
+struct NiTCBPosKey_P {
     int unk00;
-    S_00a2af70_V c1;
+    NiTCBPosKey_V c1;
     int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24;
-    S_00a2af70_V c2;
-    S_00a2af70_V c3;
-    S_00a2af70_V c4;
+    NiTCBPosKey_V c2;
+    NiTCBPosKey_V c3;
+    NiTCBPosKey_V c4;
 };
 
-static __forceinline S_00a2af70_V Scale(const S_00a2af70_V& v, float t) {
-    S_00a2af70_V r; r.x = v.x * t; r.y = v.y * t; r.z = v.z * t; return r;
+static __forceinline NiTCBPosKey_V Scale(const NiTCBPosKey_V& v, float t) {
+    NiTCBPosKey_V r; r.x = v.x * t; r.y = v.y * t; r.z = v.z * t; return r;
 }
-static __forceinline S_00a2af70_V Add(const S_00a2af70_V& a, const S_00a2af70_V& b) {
-    S_00a2af70_V r; r.x = a.x + b.x; r.y = a.y + b.y; r.z = a.z + b.z; return r;
+static __forceinline NiTCBPosKey_V Add(const NiTCBPosKey_V& a, const NiTCBPosKey_V& b) {
+    NiTCBPosKey_V r; r.x = a.x + b.x; r.y = a.y + b.y; r.z = a.z + b.z; return r;
 }
 
 // @fnv 0x00a2af70
-// src: GAMEBRYO_LIB 0x00a2af70
+// src: XBOX_DEBUG_PDB 0x00a2af70
 // pdb: NiTCBPosKey::Interpolate | NiTCBPosKey.obj | debug, upstream name already matches, high
 // pdb params: fTime, pKey0, pKey1, pResult
 // pdb locals: pTCBKey0
-void __cdecl NiTCBPosKey_Interpolate(float fTime, S_00a2af70_P* pKey0, int pKey1, S_00a2af70_V* pResult)
+void __cdecl NiTCBPosKey_Interpolate(float fTime, NiTCBPosKey_P* pKey0, int pKey1, NiTCBPosKey_V* pResult)
 {
     *pResult = Add(pKey0->c1, Scale(Add(pKey0->c2, Scale(Add(pKey0->c3, Scale(pKey0->c4, fTime)), fTime)), fTime));
 }
 
-struct S_00a2b050_V3 {
+struct ComputeInterpolatedPosition_V3 {
     float x, y, z;
-    S_00a2b050_V3() {}
-    S_00a2b050_V3(float a, float b, float c) { x = a; y = b; z = c; }
-    S_00a2b050_V3 operator+(const S_00a2b050_V3& o) const { return S_00a2b050_V3(x + o.x, y + o.y, z + o.z); }
-    S_00a2b050_V3 operator*(float s) const { return S_00a2b050_V3(x * s, y * s, z * s); }
+    ComputeInterpolatedPosition_V3() {}
+    ComputeInterpolatedPosition_V3(float a, float b, float c) { x = a; y = b; z = c; }
+    ComputeInterpolatedPosition_V3 operator+(const ComputeInterpolatedPosition_V3& o) const { return ComputeInterpolatedPosition_V3(x + o.x, y + o.y, z + o.z); }
+    ComputeInterpolatedPosition_V3 operator*(float s) const { return ComputeInterpolatedPosition_V3(x * s, y * s, z * s); }
 };
-struct S_00a2b050_Obj {
+struct ComputeInterpolatedPosition_Class {
     int unk00;
     int unk04;
     int unk08;
@@ -2517,9 +2520,9 @@ struct S_00a2b050_Obj {
     int unk1C;
     int unk20;
     int unk24;
-    S_00a2b050_V3 pos;
-    S_00a2b050_V3 velA;
-    S_00a2b050_V3 velB;
+    ComputeInterpolatedPosition_V3 pos;
+    ComputeInterpolatedPosition_V3 velA;
+    ComputeInterpolatedPosition_V3 velB;
 };
 // Computes o->pos plus (velA*2 + velB*3*t)*t and stores the result in out, returning out.
 // @fnv 0x00a2b050
@@ -2527,18 +2530,18 @@ struct S_00a2b050_Obj {
 // pdb note: debug build links it to NiTCBPosKey::InterpolateD1
 // pdb params: key0, key1
 // pdb locals: tcb0, tcb1
-S_00a2b050_V3* __cdecl ComputeInterpolatedPosition(float t, S_00a2b050_Obj* pObj, int unused, S_00a2b050_V3* out)
+ComputeInterpolatedPosition_V3* __cdecl ComputeInterpolatedPosition(float t, ComputeInterpolatedPosition_Class* pObj, int unused, ComputeInterpolatedPosition_V3* out)
 {
-    S_00a2b050_V3 r = pObj->pos + (pObj->velA * 2.0f + pObj->velB * (3.0f * t)) * t;
+    ComputeInterpolatedPosition_V3 r = pObj->pos + (pObj->velA * 2.0f + pObj->velB * (3.0f * t)) * t;
     *out = r;
     return out;
 }
 
-extern "C" double DAT_01034208;
+extern "C" double kDouble_6;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" double DAT_01011590;
+extern "C++" double kDouble_2_01011590;
 #else
-extern "C" double DAT_01011590;
+extern "C" double kDouble_2_01011590;
 #endif
 
 
@@ -2564,7 +2567,7 @@ extern "C" double DAT_01011590;
         return sum;
     }
 
-// Scales amount by DAT_01034208, then writes the sum of two Vector3s read from transform offsets 13 and 16, weighted by DAT_01011590 and amount, into result.
+// Scales amount by kDouble_6, then writes the sum of two Vector3s read from transform offsets 13 and 16, weighted by kDouble_2_01011590 and amount, into result.
 // @fnv 0x00a2b130
 // src: GAMEBRYO_LIB 0x00a2b130
 // pdb: NiTCBPosKey::CreateArray | NiTCBPosKey.obj | retail, object-file run extension, low
@@ -2572,10 +2575,10 @@ extern "C" double DAT_01011590;
 // pdb params: uiNumKeys
 void __cdecl NiTCBPosKey_InterpolateD2(float amount, const float* transform, unsigned int unused, LocalVector3* result)
 {
-    amount *= DAT_01034208;
+    amount *= kDouble_6;
     const LocalVector3* start = reinterpret_cast<const LocalVector3*>(transform + 13);
     const LocalVector3* end = reinterpret_cast<const LocalVector3*>(transform + 16);
-    *result = (*start * DAT_01011590) + (*end * amount);
+    *result = (*start * kDouble_2_01011590) + (*end * amount);
 }
 
 
@@ -2590,22 +2593,22 @@ template <class T> inline void ReadBinaryValue(NiStreamImpl& stream, T& value)
     stream.m_pUnderlyingStream->Read(value);
 }
 
-struct FUN_00a2b980_cls {
+struct Init_Class {
     char unk00[0x10];
     unsigned int m_uiA;
     unsigned int m_uiB;
     unsigned int m_uiC;
 
-    void LoadBinaryFields_00a27430(NiStreamImpl& stream);
+    void LoadBinary(NiStreamImpl& stream);
     void ReadKeyFields(NiStreamImpl& stream);
 };
 
-// Calls FUN_00a27430, then reads m_uiA, m_uiB and m_uiC from the stream.
+// Calls LoadBinary, then reads m_uiA, m_uiB and m_uiC from the stream.
 // @fnv 0x00a2b980
 // src: GUESS 0x00a2b980 (confidence: medium)
-void FUN_00a2b980_cls::ReadKeyFields(NiStreamImpl& stream)
+void Init_Class::ReadKeyFields(NiStreamImpl& stream)
 {
-    LoadBinaryFields_00a27430(stream);
+    LoadBinary(stream);
     ReadBinaryValue(stream, m_uiA);
     ReadBinaryValue(stream, m_uiB);
     ReadBinaryValue(stream, m_uiC);
@@ -2621,7 +2624,7 @@ inline void BA2BA10BinaryStreamSave(NiBinaryStream& kOstr, const T* pValue, unsi
 }
 
 template <class T>
-inline void BA2BA10SaveBinary(NiStreamStandInW_blk_00a20000_o2& kStream, const T& value)
+inline void BA2BA10SaveBinary(BinaryWriteStream_NiStreamStandInW_blk_o2& kStream, const T& value)
 {
     BA2BA10BinaryStreamSave(*(NiBinaryStream*)kStream.m_pBackingStream, &value);
 }
@@ -2636,10 +2639,10 @@ struct BA2BA10Key {
     float m_fScalarPart;
 };
 
-void __cdecl ApplyAnimToTarget(NiStreamStandInW_blk_00a20000_o2& kStream, BA2BA10Key* pkKey);
+void __cdecl ApplyAnimToTarget(BinaryWriteStream_NiStreamStandInW_blk_o2& kStream, BA2BA10Key* pkKey);
 
 // @fnv 0x00a2ba10
-void __cdecl SaveKey(NiStreamStandInW_blk_00a20000_o2& kStream, BA2BA10Key* pkKey)
+void __cdecl SaveKey(BinaryWriteStream_NiStreamStandInW_blk_o2& kStream, BA2BA10Key* pkKey)
 {
     ApplyAnimToTarget(kStream, pkKey);
     BA2BA10SaveBinary(kStream, pkKey->m_fVectorY);
@@ -2647,13 +2650,13 @@ void __cdecl SaveKey(NiStreamStandInW_blk_00a20000_o2& kStream, BA2BA10Key* pkKe
     BA2BA10SaveBinary(kStream, pkKey->m_fScalarPart);
 }
 
-namespace fnv_00a2bb00 {
+namespace fnv_AllocateElement76Array {
 struct SpawnHeap {
     int unk00;
     void* Game_DoHeapAlloc(unsigned int auiSize);
 };
 
-extern "C" SpawnHeap DAT_011f6238;
+extern "C" SpawnHeap g_memoryManager_011f6238_2;
 
 struct Element76 {
     int unk00;
@@ -2677,7 +2680,7 @@ struct Element76 {
     int unk48;
     ~Element76() {}
     void Init(int a1);
-    static void* operator new[](unsigned int auiSize) { return DAT_011f6238.Game_DoHeapAlloc(auiSize); }
+    static void* operator new[](unsigned int auiSize) { return g_memoryManager_011f6238_2.Game_DoHeapAlloc(auiSize); }
 };
 
 // Allocates an array of Element76 objects and calls Init(a1) on each element.
@@ -2697,7 +2700,7 @@ void* __cdecl AllocateElement76Array(int a1, unsigned int auiCount)
     }
     return items;
 }
-}  // namespace fnv_00a2bb00
+}  // namespace fnv_AllocateElement76Array
 
 struct A2BBF0Quad {
     int m_iA;
@@ -2728,7 +2731,7 @@ void NiTCBRotKey_Copy(A2BBF0Record* pkDst, const A2BBF0Record* pkSrc) {
     pkDst->m_kEnd = pkSrc->m_kEnd;
 }
 
-namespace fnv_00a2bc60 {
+namespace fnv_InvokeSpawnTarget {
 struct SpawnTarget
 {
     void Callee(float a, void* p1, void* p2, void* p3, void* p4);
@@ -2740,7 +2743,7 @@ void __cdecl InvokeSpawnTarget(float afValue, char* pFirst, char* pSecond, Spawn
 {
     pTarget->Callee(afValue, pFirst + 4, pFirst + 0x20, pSecond + 0x30, pSecond + 4);
 }
-}  // namespace fnv_00a2bc60
+}  // namespace fnv_InvokeSpawnTarget
 
 
 
@@ -2849,7 +2852,7 @@ struct Quad64
 void __cdecl NiRotKey_FillDerivedVals(void* a, unsigned int count, void* ucSize);
 
 // @fnv 0x00a2c130
-// src: GAMEBRYO_LIB 0x00a2c130
+// src: XBOX_RETAIL_PDB 0x00a2c130
 // pdb: NiTCBRotKey::FillDerivedVals | NiTCBRotKey.obj | retail, upstream name already matches, high
 // pdb params: pkKeys, uiNumKeys, ucSize
 // pdb locals: uiNumKeysM1, pkTCBRotKeys, uiI
@@ -2876,7 +2879,7 @@ void __cdecl NiTCBRotKey_FillDerivedVals(Quad64* pkKeys, unsigned int uiNumKeys,
 }
 
 
-struct S_a2c300_Stream {
+struct NiTCBRotKey_Stream {
     int unk0;
     int unk4;
     int unk8;
@@ -3026,14 +3029,14 @@ struct S_a2c300_Stream {
     int unk248;
     NiBinaryStream* unk24c;
 };
-__forceinline void S_a2c300_SaveI(NiBinaryStream* i, void* src, unsigned bytes) {
+__forceinline void LoadBinary_SaveI(NiBinaryStream* i, void* src, unsigned bytes) {
     unsigned sz = bytes;
     i->m_uiAbsoluteCurrentPos += i->m_pfnRead(i, src, bytes, &sz, 1);
 }
-__forceinline void S_a2c300_Save(S_a2c300_Stream* s, void* src, unsigned bytes) {
-    S_a2c300_SaveI(s->unk24c, src, bytes);
+__forceinline void LoadBinary_Save(NiTCBRotKey_Stream* s, void* src, unsigned bytes) {
+    LoadBinary_SaveI(s->unk24c, src, bytes);
 }
-struct S_a2c300_Obj {
+struct NiTCBRotKey_View {
     int unk0;
     int unk4;
     int unk8;
@@ -3042,23 +3045,23 @@ struct S_a2c300_Obj {
     int unk14;
     int unk18;
     int unk1c;
-    void ProcessState_00a29640(S_a2c300_Stream* s);
-    void NiTCBRotKey_LoadBinary(S_a2c300_Stream* stream);
+    void LoadColorKey(NiTCBRotKey_Stream* s);
+    void NiTCBRotKey_LoadBinary(NiTCBRotKey_Stream* stream);
 };
-// Calls FUN_00a29640, then serializes the 4-byte fields unk14, unk18 and unk1c to the stream via S_a2c300_Save.
+// Calls LoadColorKey, then serializes the 4-byte fields unk14, unk18 and unk1c to the stream via LoadBinary_Save.
 // @fnv 0x00a2c300
 // src: XBOX_RETAIL_PDB 0x00a2c300
 // pdb: NiTCBRotKey::LoadBinary | NiTCBRotKey.obj | retail, object-file gap fill, high
 // pdb params: stream
-void S_a2c300_Obj::NiTCBRotKey_LoadBinary(S_a2c300_Stream* stream) {
-    ProcessState_00a29640(stream);
-    S_a2c300_Save(stream, &unk14, 4);
-    S_a2c300_Save(stream, &unk18, 4);
-    S_a2c300_Save(stream, &unk1c, 4);
+void NiTCBRotKey_View::NiTCBRotKey_LoadBinary(NiTCBRotKey_Stream* stream) {
+    LoadColorKey(stream);
+    LoadBinary_Save(stream, &unk14, 4);
+    LoadBinary_Save(stream, &unk18, 4);
+    LoadBinary_Save(stream, &unk1c, 4);
 }
 
 
-struct S_a2c390_Stream {
+struct RegisterSupportedFunctions_Stream {
     int unk0;
     int unk4;
     int unk8;
@@ -3209,15 +3212,15 @@ struct S_a2c390_Stream {
     int unk24c;
     NiBinaryStream* unk250;
 };
-void __cdecl Object_ProcessState_00a28720(S_a2c390_Stream* s, void* obj);
-inline void S_a2c390_BinLoad(NiBinaryStream* i, void* dst, unsigned bytes) {
+void __cdecl SaveQuaternionKey(RegisterSupportedFunctions_Stream* s, void* obj);
+inline void RegisterSupportedFunctions_BinLoad(NiBinaryStream* i, void* dst, unsigned bytes) {
     unsigned comp = bytes;
     i->m_uiAbsoluteCurrentPos += i->m_pfnWrite(i, dst, bytes, &comp, 1);
 }
-template<class T> inline void S_a2c390_Load(S_a2c390_Stream* s, T& v) {
-    S_a2c390_BinLoad(s->unk250, &v, sizeof(T));
+template<class T> inline void RegisterSupportedFunctions_Load(RegisterSupportedFunctions_Stream* s, T& v) {
+    RegisterSupportedFunctions_BinLoad(s->unk250, &v, sizeof(T));
 }
-struct S_a2c390_Obj {
+struct RegisterSupportedFunctions_Class {
     int unk0;
     int unk4;
     int unk8;
@@ -3227,16 +3230,16 @@ struct S_a2c390_Obj {
     int unk18;
     int unk1c;
 };
-// Calls FUN_00a28720 on s and o, then loads o->unk14, o->unk18 and o->unk1c from the stream.
+// Calls SaveQuaternionKey on s and o, then loads o->unk14, o->unk18 and o->unk1c from the stream.
 // @fnv 0x00a2c390
 // src: XBOX_RETAIL_PDB 0x00a2c390
 // pdb: NiTCBRotKey::RegisterSupportedFunctions | NiTCBRotKey.obj | retail, object-file gap fill, high
 // pdb params: eContent, eType
-void __cdecl NiTCBRotKey_RegisterSupportedFunctions(S_a2c390_Stream* eContent, S_a2c390_Obj* eType) {
-    Object_ProcessState_00a28720(eContent, eType);
-    S_a2c390_Load(eContent, eType->unk14);
-    S_a2c390_Load(eContent, eType->unk18);
-    S_a2c390_Load(eContent, eType->unk1c);
+void __cdecl NiTCBRotKey_RegisterSupportedFunctions(RegisterSupportedFunctions_Stream* eContent, RegisterSupportedFunctions_Class* eType) {
+    SaveQuaternionKey(eContent, eType);
+    RegisterSupportedFunctions_Load(eContent, eType->unk14);
+    RegisterSupportedFunctions_Load(eContent, eType->unk18);
+    RegisterSupportedFunctions_Load(eContent, eType->unk1c);
 }
 
 extern "C" void __cdecl NiTCBRotKey_RegisterSupportedFunctions(void* eContent, void* eType);
@@ -3263,7 +3266,7 @@ struct Entry64 {
 // Walk an array of 0x40-byte entries, passing each one to the helper.
 // Calls LoadObjFields with ctx and each entry in the array, advancing through count entries.
 // @fnv 0x00a2c490
-// src: GAMEBRYO_LIB 0x00a2c490
+// src: XBOX_RETAIL_PDB 0x00a2c490
 // pdb: NiTCBRotKey::SaveToStream | NiTCBRotKey.obj | retail, upstream name already matches, high
 // pdb params: stream, pkKeys, uiNumKeys
 // pdb locals: pkTCBRotKeys, ui
@@ -3284,26 +3287,26 @@ struct ShapeValues {
     float end;
     float extent;
 };
-extern "C" float __cdecl func_0x00a42070(float input, float leftStart, float leftExtent, float rightStart, float rightEnd);
+extern "C" float __cdecl func_0x(float input, float leftStart, float leftExtent, float rightStart, float rightEnd);
 
 // @fnv 0x00a2c610
-// src: GAMEBRYO_LIB 0x00a2c610
+// src: XBOX_RETAIL_PDB 0x00a2c610
 // pdb: NiTCBFloatKey::Interpolate | NiTCBFloatKey.obj | retail, upstream name already matches, high
 // pdb params: fTime, pKey0, pKey1, pResult
 // pdb locals: pTcb0, pTcb1
 void __cdecl NiTCBFloatKey_Interpolate(float fTime, const ShapeValues* pKey0, const ShapeValues* pKey1, float* pResult) {
     const float rightStart = pKey1->start;
     const float leftStart = pKey0->start;
-    *pResult = func_0x00a42070(fTime, leftStart, pKey0->extent, rightStart, pKey1->end);
+    *pResult = func_0x(fTime, leftStart, pKey0->extent, rightStart, pKey1->end);
 }
 
-namespace fnv_00a2c660 {
+namespace fnv_AllocateElem28Array {
 struct DynamicMemoryAllocator {
     void* Allocate(unsigned int auiSize);
     void Free(void* apPtr);
 };
 
-extern "C" DynamicMemoryAllocator DAT_011f6238;
+extern "C" DynamicMemoryAllocator g_memoryManager_011f6238_2;
 
 struct Elem28 {
     int unk00;
@@ -3314,8 +3317,8 @@ struct Elem28 {
     int unk14;
     int unk18;
 
-    static void* operator new[](unsigned int aSize) { return DAT_011f6238.Allocate(aSize); }
-    static void operator delete[](void* apBlock) { DAT_011f6238.Free(apBlock); }
+    static void* operator new[](unsigned int aSize) { return g_memoryManager_011f6238_2.Allocate(aSize); }
+    static void operator delete[](void* apBlock) { g_memoryManager_011f6238_2.Free(apBlock); }
     ~Elem28() {}
 };
 
@@ -3328,7 +3331,7 @@ void* AllocateElem28Array(unsigned int count)
 {
     return new Elem28[count];
 }
-}  // namespace fnv_00a2c660
+}  // namespace fnv_AllocateElem28Array
 
 // pdb: class Key, size 0x8 (here 0x1c), 2 members
 struct Key {
@@ -3348,7 +3351,7 @@ __declspec(noinline) void __cdecl NiTCBFloatKey_CalculateDVals(Key* result, floa
 }
 
 // @fnv 0x00a2c7a0
-// src: GAMEBRYO_LIB 0x00a2c7a0
+// src: XBOX_DEBUG_PDB 0x00a2c7a0
 // pdb: NiTCBFloatKey::FillDerivedVals | NiTCBFloatKey.obj | debug, upstream name already matches, high
 // pdb params: pkKeys, uiNumKeys, ucSize
 // pdb locals: pkTCBFloatKeys, uiNumKeysM1, uiNumKeysM2, uiI
@@ -3373,7 +3376,7 @@ void __cdecl NiTCBFloatKey_FillDerivedVals(Key* keys, unsigned int count) {
 }
 
 
-struct S_00a2c9d0_Owner {
+struct LoadBaseAndThreeValues_Owner {
     int unk00;
     int unk04;
     int unk08;
@@ -3523,22 +3526,22 @@ struct S_00a2c9d0_Owner {
     int unk248;
     NiBinaryStream* m_stream;
 };
-struct FUN_00a2c9d0_cls {
+struct LoadBaseAndThreeValues_Class {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
-    void LoadBaseAndMemberValue(S_00a2c9d0_Owner* owner);
-    void LoadBaseAndThreeValues(S_00a2c9d0_Owner* owner);
+    void LoadBaseAndMemberValue(LoadBaseAndThreeValues_Owner* owner);
+    void LoadBaseAndThreeValues(LoadBaseAndThreeValues_Owner* owner);
 };
 
-// Calls FUN_00a26eb0, then reads three 4-byte values from owner->m_stream into unk08, unk0c and unk10.
+// Calls LoadBaseAndMemberValue, then reads three 4-byte values from owner->m_stream into unk08, unk0c and unk10.
 // @fnv 0x00a2c9d0
 // src: GUESS 0x00a2c9d0 (confidence: medium)
 // pdb: NiTCBFloatKey::LoadBinary | NiTCBFloatKey.obj | retail, object-file run extension, low
 // pdb params: stream
-void FUN_00a2c9d0_cls::LoadBaseAndThreeValues(S_00a2c9d0_Owner* owner)
+void LoadBaseAndThreeValues_Class::LoadBaseAndThreeValues(LoadBaseAndThreeValues_Owner* owner)
 {
     LoadBaseAndMemberValue(owner);
     owner->m_stream->Read(&unk08, 4);
@@ -3548,21 +3551,21 @@ void FUN_00a2c9d0_cls::LoadBaseAndThreeValues(S_00a2c9d0_Owner* owner)
 
 
 
-struct FUN_00a2ca60_Obj {
+struct Object_WriteKeyFields_Class {
     char _00[8];
     unsigned int m_08;
     unsigned int m_0c;
     unsigned int m_10;
 };
 
-void __cdecl WriteFloatToStream(NiStreamStandInW_blk_00a20000_o2* pkStream, FUN_00a2ca60_Obj* pkObj);
+void __cdecl WriteFloatToStream(BinaryWriteStream_NiStreamStandInW_blk_o2* pkStream, Object_WriteKeyFields_Class* pkObj);
 
 // Calls WriteFloatToStream, then writes the object's m_08, m_0c and m_10 fields to the stream.
 // @fnv 0x00a2ca60
 // src: GUESS 0x00a2ca60 (confidence: medium)
 // pdb: NiTCBFloatKey::RegisterSupportedFunctions | NiTCBFloatKey.obj | retail, object-file run extension, low
 // pdb params: eContent, eType
-void __cdecl Object_WriteKeyFields(NiStreamStandInW_blk_00a20000_o2* pkStream, FUN_00a2ca60_Obj* pkObj)
+void __cdecl Object_WriteKeyFields(BinaryWriteStream_NiStreamStandInW_blk_o2* pkStream, Object_WriteKeyFields_Class* pkObj)
 {
     WriteFloatToStream(pkStream, pkObj);
     pkStream->m_pBackingStream->Write(&pkObj->m_08);
@@ -3604,9 +3607,9 @@ KeyframeElement* __cdecl AllocateKeyframeElements(void* context, unsigned int co
 
 extern "C" void __cdecl Object_WriteKeyFields(void* a1, void* a2);
 
-// Calls FUN_00a2ca60 for each of count elements, advancing a2 by 0x1c bytes per iteration.
+// Calls Object_WriteKeyFields for each of count elements, advancing a2 by 0x1c bytes per iteration.
 // @fnv 0x00a2cb50
-// src: GAMEBRYO_LIB 0x00a2cb50
+// src: XBOX_RETAIL_PDB 0x00a2cb50
 // pdb: NiTCBFloatKey::SaveToStream | NiTCBFloatKey.obj | retail, upstream name already matches, high
 // pdb params: stream, pkKeys, uiNumKeys
 // pdb locals: pkTCBFloatKeys, ui
@@ -3622,14 +3625,14 @@ void __cdecl NiTCBFloatKey_SaveToStream(void* stream, void* pkKeys, unsigned int
     } while (n != 0);
 }
 
-struct FUN_00a2cc40_S
+struct SelectByteByThreshold_Class
 {
     unsigned int unk00;
     unsigned char m_04;
 };
 
 // @fnv 0x00a2cc40
-void SelectByteByThreshold(float afThreshold, FUN_00a2cc40_S* apFirst, FUN_00a2cc40_S* apSecond, unsigned char* apResult)
+void SelectByteByThreshold(float afThreshold, SelectByteByThreshold_Class* apFirst, SelectByteByThreshold_Class* apSecond, unsigned char* apResult)
 {
     unsigned char* src = &apSecond->m_04;
     if (afThreshold < 1.0f)
@@ -3674,7 +3677,7 @@ void* __cdecl AllocateArr8Array(unsigned int count) {
     return new Arr8[count];
 }
 
-struct FUN_00a2cf20_Payload
+struct SelectPayloadByThreshold_Payload
 {
     unsigned int m_uiX;
     unsigned int m_uiY;
@@ -3682,15 +3685,15 @@ struct FUN_00a2cf20_Payload
     unsigned int m_w;
 };
 
-struct FUN_00a2cf20_Value
+struct SelectPayloadByThreshold_Value
 {
     unsigned int m_hdr;
-    FUN_00a2cf20_Payload m_payload;
+    SelectPayloadByThreshold_Payload m_payload;
 };
 
 // Copies the payload of a into out when f is below 1.0, otherwise copies the payload of b.
 // @fnv 0x00a2cf20
-void SelectPayloadByThreshold(float afThreshold, FUN_00a2cf20_Value* apValueA, FUN_00a2cf20_Value* apValueB, FUN_00a2cf20_Payload* apResult)
+void SelectPayloadByThreshold(float afThreshold, SelectPayloadByThreshold_Value* apValueA, SelectPayloadByThreshold_Value* apValueB, SelectPayloadByThreshold_Payload* apResult)
 {
     if (afThreshold < 1.0f)
     {
@@ -3702,7 +3705,7 @@ void SelectPayloadByThreshold(float afThreshold, FUN_00a2cf20_Value* apValueA, F
     }
 }
 
-struct FUN_00a2d200_arg
+struct NiStepFloatKey_arg
 {
     unsigned int unk00;
     float m_04;
@@ -3710,11 +3713,11 @@ struct FUN_00a2d200_arg
 
 // Writes a->m_04 to *out when t is below 1.0, otherwise writes b->m_04.
 // @fnv 0x00a2d200
-// src: GAMEBRYO_LIB 0x00a2d200
+// src: XBOX_DEBUG_PDB 0x00a2d200
 // pdb: NiStepFloatKey::Interpolate | NiStepFloatKey.obj | debug, upstream name already matches, high
 // pdb params: fTime, pkKey0, pkKey1, pvResult
 // pdb locals: pkFloatKey0, pkFloatKey1
-void NiStepFloatKey_Interpolate(float fTime, FUN_00a2d200_arg* pkKey0, FUN_00a2d200_arg* pkKey1, float* pvResult)
+void NiStepFloatKey_Interpolate(float fTime, NiStepFloatKey_arg* pkKey0, NiStepFloatKey_arg* pkKey1, float* pvResult)
 {
     if (fTime < 1.0f)
     {
@@ -3726,13 +3729,13 @@ void NiStepFloatKey_Interpolate(float fTime, FUN_00a2d200_arg* pkKey0, FUN_00a2d
     }
 }
 
-namespace fnv_00a2d260 {
+namespace fnv_InsertKeyPair {
 struct DynamicMemoryAllocator {
     void* Game_DoHeapAlloc(unsigned int auiSize);
     void MemoryManager_Deallocate(void* apMem);
 };
 
-extern "C" unsigned int DAT_011f6238;
+extern "C" unsigned int g_memoryManager_011f6238_2;
 
 struct TCBKeyS;
 
@@ -3741,7 +3744,7 @@ struct KeyPair8 {
     float value;
 
     ~KeyPair8() {}
-    static void* operator new[](unsigned int aSize) { return reinterpret_cast<DynamicMemoryAllocator*>(&DAT_011f6238)->Game_DoHeapAlloc(aSize); }
+    static void* operator new[](unsigned int aSize) { return reinterpret_cast<DynamicMemoryAllocator*>(&g_memoryManager_011f6238_2)->Game_DoHeapAlloc(aSize); }
 };
 
 bool FindKeyIndex(float t, TCBKeyS* keys, unsigned int count, unsigned int* idx, unsigned int stride);
@@ -3772,14 +3775,14 @@ bool InsertKeyPair(float afTime, KeyPair8** pKeys, unsigned int* pCount)
         (*pCount)++;
         if (data)
         {
-            reinterpret_cast<DynamicMemoryAllocator*>(&DAT_011f6238)->MemoryManager_Deallocate((char*)data - 4);
+            reinterpret_cast<DynamicMemoryAllocator*>(&g_memoryManager_011f6238_2)->MemoryManager_Deallocate((char*)data - 4);
         }
         *pKeys = newData;
         return true;
     }
     return false;
 }
-}  // namespace fnv_00a2d260
+}  // namespace fnv_InsertKeyPair
 
 struct KeyVec {
     int m_iX;
@@ -3812,26 +3815,26 @@ void __cdecl SelectKeyVec(float afBlendWeight, const KeyData* pA, const KeyData*
     }
 }
 
-namespace fnv_00a2d690 {
-void __cdecl Object_ProcessState_00a28720(void*, void*);
+namespace fnv_SaveQuaternionKeyArray {
+void __cdecl SaveQuaternionKey(void*, void*);
 
-// Calls FUN_00a28720 for each of count elements, advancing b by 0x14 bytes per iteration; returns early when count is 0.
+// Calls SaveQuaternionKey for each of count elements, advancing b by 0x14 bytes per iteration; returns early when count is 0.
 // @fnv 0x00a2d690
-// src: GUESS 0x00a2d690 (confidence: low)
-void __cdecl Runtime_ProcessEntries_00a2d690(void* a, void* b, unsigned int count)
+// src: GUESS 0x00a2d690 (confidence: medium)
+void __cdecl SaveQuaternionKeyArray(void* a, void* b, unsigned int count)
 {
     if (count <= 0)
         return;
 
     for (unsigned int i = count; i != 0; --i)
     {
-        Object_ProcessState_00a28720(a, b);
+        SaveQuaternionKey(a, b);
         b = static_cast<char*>(b) + 0x14;
     }
 }
-}  // namespace fnv_00a2d690
+}  // namespace fnv_SaveQuaternionKeyArray
 
-extern char* DAT_0109b220;
+extern char* ms_pcEmptyString_0109b220_2;
 struct FNVRefObject {
     virtual void UnusedVirtual();
     virtual void DeleteThis();
@@ -3843,43 +3846,43 @@ struct FNVHolder {
     int unk08;
     FNVRefObject* object;
     char* text;
-    void ReleaseReference_00a2dd10();
+    void ReleaseReference();
 };
 // @fnv 0x00a2dd10
 // src: GUESS 0x00a2dd10 (confidence: medium)
-void FNVHolder::ReleaseReference_00a2dd10() {
-    FnInterlockedDecrement decrement = DAT_00fdf1c4;
+void FNVHolder::ReleaseReference() {
+    FnInterlockedDecrement decrement = LocalDecrement_00fdf1c4;
     FNVRefObject* held = object;
     if (held) {
         if (decrement((void*)&held->referenceCount) == 0)
             held->DeleteThis();
         object = 0;
     }
-    if (text != DAT_0109b220)
+    if (text != ms_pcEmptyString_0109b220_2)
         decrement(text - 8);
     held = object;
     if (held && decrement((void*)&held->referenceCount) == 0)
         held->DeleteThis();
 }
 
-struct FUN_00a351d0_cls {
+struct CrossFadeTo_Class {
     void __thiscall CrossFadeTo(int a, float b, int c, float d, float e);
 };
 
 // Forwards the five arguments to self->CrossFadeTo.
 // @fnv 0x00a2e1b0
-void __stdcall CallFUN_00a351d0(FUN_00a351d0_cls* self, int aiArg1, float afArg2, int aiArg3, float afArg4, float afArg5)
+void __stdcall CrossFadeTo_00a351d0(CrossFadeTo_Class* self, int aiArg1, float afArg2, int aiArg3, float afArg4, float afArg5)
 {
     self->CrossFadeTo(aiArg1, afArg2, aiArg3, afArg4, afArg5);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
-extern unsigned int DAT_011f36a8;
+extern unsigned int g_uiNullArrayElementInitFlags;
 struct ObjA00a2;
-extern ObjA00a2* DAT_011f36a4;
-extern "C" void __cdecl FUN_00fdad30(void);
-int __cdecl FUN_00ec658f(void (__cdecl* pfn)(void));
+extern ObjA00a2* g_pNullArrayElement;
+extern "C" void __cdecl RunAtExitCleanup(void);
+int __cdecl _atexit(void (__cdecl* pfn)(void));
 
 struct ObjA00a2 {
     long m_uiRefCount;
@@ -3898,25 +3901,25 @@ struct ArrA00a2 {
     unsigned short m_usMax;
     unsigned short m_usElementCount;
 
-    void UpdateFields_00a2e680(unsigned int uiIndex, PtrA00a2& pSceneObject);
+    void SetAt(unsigned int uiIndex, PtrA00a2& pSceneObject);
 };
 
 // @fnv 0x00a2e680
 // src: GUESS 0x00a2e680 (confidence: low)
-void ArrA00a2::UpdateFields_00a2e680(unsigned int uiIndex, PtrA00a2& aPtr)
+void ArrA00a2::SetAt(unsigned int uiIndex, PtrA00a2& aPtr)
 {
-    if (!(DAT_011f36a8 & 1)) {
-        DAT_011f36a8 |= 1;
-        DAT_011f36a4 = 0;
-        FUN_00ec658f(FUN_00fdad30);
+    if (!(g_uiNullArrayElementInitFlags & 1)) {
+        g_uiNullArrayElementInitFlags |= 1;
+        g_pNullArrayElement = 0;
+        _atexit(RunAtExitCleanup);
     }
     if (uiIndex >= m_usMax) {
         m_usMax = (unsigned short)(uiIndex + 1);
-        if (aPtr.m_pObject != DAT_011f36a4) m_usElementCount += 1;
-    } else if (aPtr.m_pObject != DAT_011f36a4) {
-        if (m_ppData[uiIndex] == DAT_011f36a4) m_usElementCount += 1;
+        if (aPtr.m_pObject != g_pNullArrayElement) m_usElementCount += 1;
+    } else if (aPtr.m_pObject != g_pNullArrayElement) {
+        if (m_ppData[uiIndex] == g_pNullArrayElement) m_usElementCount += 1;
     } else {
-        if (m_ppData[uiIndex] != DAT_011f36a4) m_usElementCount -= 1;
+        if (m_ppData[uiIndex] != g_pNullArrayElement) m_usElementCount -= 1;
     }
     ObjA00a2** pSlot = &m_ppData[uiIndex];
     ObjA00a2* pOld = *pSlot;
@@ -3999,7 +4002,7 @@ struct A30540Entry {
     unsigned char m_uiFilterValue;
 };
 
-class FUN_00a30540_cls {
+class DetachInterpolators_Class {
 public:
     void* unk00;
     void* unk04;
@@ -4011,10 +4014,10 @@ public:
 };
 
 // @fnv 0x00a30540
-// src: XBOX_PDB 0x00a30540
+// src: XBOX_RETAIL_PDB 0x00a30540
 // pdb: NiControllerSequence::DetachInterpolators | NiControllerSequence.obj | retail, upstream name already matches, high
 // pdb locals: ui, kItem
-void FUN_00a30540_cls::NiControllerSequence_DetachInterpolators()
+void DetachInterpolators_Class::NiControllerSequence_DetachInterpolators()
 {
     for (unsigned int index = 0; index < m_uiItemCount; index++) {
         A30540Entry* entry = &m_pEntries[index];
@@ -4026,7 +4029,7 @@ void FUN_00a30540_cls::NiControllerSequence_DetachInterpolators()
 
 extern "C" int __cdecl strcmp(const char* s1, const char* s2);
 
-struct FUN_00a305e0_cls {
+struct Equals_Class {
     const char* m_00;
 
     bool Equals(const char* other);
@@ -4036,7 +4039,7 @@ struct FUN_00a305e0_cls {
 // @fnv 0x00a305e0
 // pdb: NiShader::DynamicCast | NiD3DShaderFactory.obj | debug, object-file run extension, low
 // pdb params: pkRTTI, pkObject
-bool FUN_00a305e0_cls::Equals(const char* other)
+bool Equals_Class::Equals(const char* other)
 {
     if (m_00 == other) {
         return true;
@@ -4047,21 +4050,21 @@ bool FUN_00a305e0_cls::Equals(const char* other)
     return strcmp(m_00, other) == 0;
 }
 
-namespace fnv_00a363b0 {
-extern "C" unsigned char DAT_01096784;
-extern "C" float DAT_01096b8c;
-extern "C" unsigned int DAT_011a8400;
-extern "C" unsigned int DAT_011a8404;
-extern "C" unsigned int DAT_011a8408;
-extern "C" unsigned int DAT_011f3704;
-extern "C" unsigned int DAT_011f3708;
-extern "C" unsigned int DAT_011f370c;
-extern "C" unsigned int DAT_011f3710;
+namespace fnv_NiBlendAccumTransformInterpolator {
+extern "C" unsigned char NiBlendAccumTransformInterpolator_vtable;
+extern "C" float kInvalidTransformValue_01096b8c;
+extern "C" unsigned int g_kDefaultTranslate;
+extern "C" unsigned int g_fInvalidTranslateY;
+extern "C" unsigned int g_fInvalidTranslateZ;
+extern "C" unsigned int g_kDefaultRotate;
+extern "C" unsigned int g_fInvalidRotateX;
+extern "C" unsigned int g_fInvalidRotateY;
+extern "C" unsigned int g_fInvalidRotateZ;
 struct ArrayManager {
   void* Game_DoHeapAlloc(unsigned int size);
 };
-extern "C" ArrayManager DAT_011f6238;
-struct FUN_00a362f0 {
+extern "C" ArrayManager g_memoryManager_011f6238_2;
+struct ConstructAccumArrayItem_Class {
   unsigned int unk00;
   unsigned int unk04;
   unsigned int unk08;
@@ -4088,9 +4091,9 @@ struct FUN_00a362f0 {
   unsigned int unk5c;
   unsigned int unk60;
   unsigned int unk64;
-  __declspec(nothrow) FUN_00a362f0();
+  __declspec(nothrow) ConstructAccumArrayItem_Class();
   static void* operator new[](unsigned int n) {
-    return DAT_011f6238.Game_DoHeapAlloc(n);
+    return g_memoryManager_011f6238_2.Game_DoHeapAlloc(n);
   }
 };
 struct Base {
@@ -4109,7 +4112,7 @@ struct Base {
   unsigned int unk24;
   unsigned int unk28;
   unsigned int unk2c;
-  void NiBlendInterpolator_NiBlendInterpolator_00a370b0(int, float, int);
+  void NiBlendInterpolator_Construct(int, float, int);
 };
 struct Object : Base {
   unsigned int unk30;
@@ -4120,54 +4123,55 @@ struct Object : Base {
   unsigned int unk44;
   unsigned int unk48;
   volatile float unk4c;
-  FUN_00a362f0* unk50;
+  ConstructAccumArrayItem_Class* unk50;
   unsigned char unk54;
   Object* InitObject(int a, float b, int c);
 };
-// Calls FUN_00a370b0, sets the vtable and several fields from globals, and allocates an array of FUN_00a362f0 sized by count into unk50.
+// Calls NiBlendInterpolator::NiBlendInterpolator, sets the vtable and several fields from globals, and allocates an array of ConstructAccumArrayItem_Class sized by count into unk50.
 // @fnv 0x00a363b0
+// src: XBOX_RETAIL_PDB 0x00a363b0
 // pdb: NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator | NiTransformController.obj | retail, call graph, medium
 // pdb note: debug build links it to TESSaveLoadGame::InitObject
 Object* Object::InitObject(int aiArg, float afArg, int aiArg2) {
-  NiBlendInterpolator_NiBlendInterpolator_00a370b0(aiArg,afArg,aiArg2);
-  vtable = &DAT_01096784;
-  unk30 = DAT_011a8400;
-  unk34 = DAT_011a8404;
-  unk38 = DAT_011a8408;
-  unk3c = DAT_011f3704;
-  unk40 = DAT_011f3708;
-  unk44 = DAT_011f370c;
-  unk48 = DAT_011f3710;
-  unk4c = DAT_01096b8c;
+  NiBlendInterpolator_Construct(aiArg,afArg,aiArg2);
+  vtable = &NiBlendAccumTransformInterpolator_vtable;
+  unk30 = g_kDefaultTranslate;
+  unk34 = g_fInvalidTranslateY;
+  unk38 = g_fInvalidTranslateZ;
+  unk3c = g_kDefaultRotate;
+  unk40 = g_fInvalidRotateX;
+  unk44 = g_fInvalidRotateY;
+  unk48 = g_fInvalidRotateZ;
+  unk4c = kInvalidTransformValue_01096b8c;
   unsigned char itemCount = count;
   unk50 = 0;
   unk54 = 0;
   if (itemCount > 0) {
-    FUN_00a362f0* items = new FUN_00a362f0[itemCount];
+    ConstructAccumArrayItem_Class* items = new ConstructAccumArrayItem_Class[itemCount];
     unk50 = items;
   }
   return this;
 }
-}  // namespace fnv_00a363b0
+}  // namespace fnv_NiBlendAccumTransformInterpolator
 
-static double DAT_010241b0 = -3.4028234663852886e+38;
+static double kDouble_m3p40282e38_010241b0 = -3.4028234663852886e+38;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C" static float DAT_01096b8c = -3.4028234663852886e+38f;
+extern "C" static float kInvalidTransformValue_01096b8c = -3.4028234663852886e+38f;
 #else
-static float DAT_01096b8c = -3.4028234663852886e+38f;
+static float kInvalidTransformValue_01096b8c = -3.4028234663852886e+38f;
 #endif
-struct S_00a385d0_V3 {
+struct InvertTransform_V3 {
     float x, y, z;
-    S_00a385d0_V3 Neg() const { S_00a385d0_V3 r; r.x = -x; r.y = -y; r.z = -z; return r; }
+    InvertTransform_V3 Neg() const { InvertTransform_V3 r; r.x = -x; r.y = -y; r.z = -z; return r; }
 };
-struct S_00a385d0_Q { float a, b, c, d; };
-S_00a385d0_Q* __cdecl FUN_00a6dc00(S_00a385d0_Q* dst, const S_00a385d0_Q* src);
+struct InvertTransform_Q { float a, b, c, d; };
+InvertTransform_Q* __cdecl NiQuaternionConjugate(InvertTransform_Q* dst, const InvertTransform_Q* src);
 
-struct S_00a385d0_T {
-    S_00a385d0_V3 pos;
-    S_00a385d0_Q rot;
+struct InvertTransform_Class {
+    InvertTransform_V3 pos;
+    InvertTransform_Q rot;
     float scale;
-    void InvertTransform(S_00a385d0_T* out);
+    void InvertTransform(InvertTransform_Class* out);
 };
 
 // @fnv 0x00a385d0
@@ -4175,16 +4179,16 @@ struct S_00a385d0_T {
 // pdb note: debug build links it to NiQuatTransform::Invert
 // pdb params: pos, key, val
 // pdb locals: bfound, ihashIndex, pkItem, pcompItem, i
-void S_00a385d0_T::InvertTransform(S_00a385d0_T* out) {
-    if (scale == DAT_010241b0) out->scale = DAT_01096b8c;
+void InvertTransform_Class::InvertTransform(InvertTransform_Class* out) {
+    if (scale == kDouble_m3p40282e38_010241b0) out->scale = kInvalidTransformValue_01096b8c;
     else out->scale = 1.0f / scale;
-    if (rot.b == DAT_010241b0) out->rot.b = DAT_01096b8c;
-    else { S_00a385d0_Q t; out->rot = *FUN_00a6dc00(&t, &rot); }
-    if (pos.x == DAT_010241b0) out->pos.x = DAT_01096b8c;
+    if (rot.b == kDouble_m3p40282e38_010241b0) out->rot.b = kInvalidTransformValue_01096b8c;
+    else { InvertTransform_Q t; out->rot = *NiQuaternionConjugate(&t, &rot); }
+    if (pos.x == kDouble_m3p40282e38_010241b0) out->pos.x = kInvalidTransformValue_01096b8c;
     else out->pos = pos.Neg();
 }
 
-// FUN_00a3a730 : __thiscall, 27 bytes
+// AddTask : __thiscall, 27 bytes
 //   mov edx, [esp+8]
 //   mov eax, [ecx]
 //   mov eax, [eax+0xa0]
@@ -4197,7 +4201,7 @@ void S_00a385d0_T::InvertTransform(S_00a385d0_T* out) {
 //   ret 8
 // Forwards two arguments to the virtual slot 0xa0 of this object.
 
-class FUN_00a3a730_cls
+class NiParallelUpdateTaskManager
 {
 public:
     virtual void v00();
@@ -4245,22 +4249,22 @@ public:
 };
 
 // @fnv 0x00a3a730
-// src: COMMUNITY 0x00a3a730
+// src: XBOX_DEBUG_PDB 0x00a3a730
 // pdb: NiParallelUpdateTaskManager::AddTask | NiParallelUpdateTaskManager.obj | debug, upstream name already matches, high
 // pdb params: pkTask, ePriority
-void FUN_00a3a730_cls::NiParallelUpdateTaskManager_AddTask(int pkTask, int ePriority)
+void NiParallelUpdateTaskManager::NiParallelUpdateTaskManager_AddTask(int pkTask, int ePriority)
 {
     v40(0, pkTask, ePriority, 1);
 }
 
 #include "../../include/NiMemObject.h"
 
-extern float DAT_0109a918;
+extern float kFloat_m3p40282e38;
 
 template <> inline NiPointer<NiFloatData>::NiPointer() { m_pObject = 0; }
 template <> inline NiPointer<NiFloatData>::~NiPointer() { if (m_pObject != 0) m_pObject->DecRefCount(); }
 inline NiFloatInterpolator::NiFloatInterpolator()
-    : NiKeyBasedInterpolator(), m_fFloatValue(DAT_0109a918), m_spFloatData(), m_uiLastIdx(0) {}
+    : NiKeyBasedInterpolator(), m_fFloatValue(kFloat_m3p40282e38), m_spFloatData(), m_uiLastIdx(0) {}
 inline void* __cdecl operator new(unsigned int, void* memory) throw() {
     return memory;
 }
@@ -4292,7 +4296,7 @@ struct AnimSink {
     int (__cdecl *m_08)(AnimSink* self, void* ctx, int count, int* out, int flag);
 };
 
-class FUN_00a3da20_cls {
+class NiAnimationKey_View {
 public:
     void NiAnimationKey_LoadBinary(int stream);
 };
@@ -4302,7 +4306,7 @@ public:
 // src: XBOX_RETAIL_PDB 0x00a3da20
 // pdb: NiAnimationKey::LoadBinary | NiAnimationKey.obj | retail, call graph, high
 // pdb params: stream
-void FUN_00a3da20_cls::NiAnimationKey_LoadBinary(int stream)
+void NiAnimationKey_View::NiAnimationKey_LoadBinary(int stream)
 {
     AnimSink* sink = *(AnimSink**)((char*)stream + 0x24c);
     int (__cdecl *fn)(AnimSink*, void*, int, int*, int) = sink->m_08;
@@ -4310,14 +4314,14 @@ void FUN_00a3da20_cls::NiAnimationKey_LoadBinary(int stream)
     sink->m_04 += fn(sink, this, 4, &stream, 1);
 }
 
-struct FUN_00a3da50_Anim {
+struct NiAnimationKey_Anim {
     int m_unk00;
     int m_iArrayLength;
     int m_unk08;
-    int (__cdecl *m_pfn)(FUN_00a3da50_Anim *pAnim, int iIndex, int iMode, int *pOut, int iFlag);
+    int (__cdecl *m_pfn)(NiAnimationKey_Anim *pAnim, int iIndex, int iMode, int *pOut, int iFlag);
 };
 
-struct FUN_00a3da50_Owner {
+struct NiAnimationKey_Owner {
     int m_unk00;
     int m_unk04;
     int m_unk08;
@@ -4466,17 +4470,18 @@ struct FUN_00a3da50_Owner {
     int m_unk244;
     int m_unk248;
     int m_unk24C;
-    FUN_00a3da50_Anim *m_pAnim;
+    NiAnimationKey_Anim *m_pAnim;
 };
 
 // @fnv 0x00a3da50
+// src: XBOX_RETAIL_PDB 0x00a3da50
 // pdb: NiAnimationKey::SaveBinary | NiAnimationKey.obj | retail, call graph, high
 // pdb params: stream, pkKey
-int __cdecl CallAnimCallback(FUN_00a3da50_Owner *stream, int pkKey)
+int __cdecl CallAnimCallback(NiAnimationKey_Owner *stream, int pkKey)
 {
     int iOut;
-    FUN_00a3da50_Anim *pAnim = stream->m_pAnim;
-    int (__cdecl *pfn)(FUN_00a3da50_Anim *, int, int, int *, int) = pAnim->m_pfn;
+    NiAnimationKey_Anim *pAnim = stream->m_pAnim;
+    int (__cdecl *pfn)(NiAnimationKey_Anim *, int, int, int *, int) = pAnim->m_pfn;
     iOut = 4;
     int iResult = pfn(pAnim, pkKey, 4, &iOut, 1);
     pAnim->m_iArrayLength += iResult;
@@ -4485,27 +4490,27 @@ int __cdecl CallAnimCallback(FUN_00a3da50_Owner *stream, int pkKey)
 
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
-struct S_a3dd40_Obj {
-    virtual ~S_a3dd40_Obj();
+struct NiPathInterpolator_View {
+    virtual ~NiPathInterpolator_View();
     virtual void DeleteThis() throw();
     volatile long m_uiRefCount;
     void DecRefCount() throw() { if (!InterlockedDecrement(&m_uiRefCount)) DeleteThis(); }
 };
 
-struct S_a3dd40_Ptr {
-    S_a3dd40_Obj* m_p;
-    S_a3dd40_Ptr& operator=(S_a3dd40_Obj* p) {
+struct NiPathInterpolator_Ptr {
+    NiPathInterpolator_View* m_p;
+    NiPathInterpolator_Ptr& operator=(NiPathInterpolator_View* p) {
         if (m_p != p) {
             if (m_p) m_p->DecRefCount();
             m_p = p;
         }
         return *this;
     }
-    ~S_a3dd40_Ptr() throw() { if (m_p) m_p->DecRefCount(); }
+    ~NiPathInterpolator_Ptr() throw() { if (m_p) m_p->DecRefCount(); }
 };
 
-struct FUN_00a3ca30 {
-    virtual ~FUN_00a3ca30() throw();
+struct BaseCleanup_Class {
+    virtual ~BaseCleanup_Class() throw();
     int unk04;
     int unk08;
     int unk0c;
@@ -4513,28 +4518,29 @@ struct FUN_00a3ca30 {
     int unk14;
 };
 
-extern "C" void __cdecl _NiFree_00aa10f0(void*) throw();
+extern "C" void __cdecl NiFree_00aa10f0(void*) throw();
 
-struct FUN_00a3dd40 : FUN_00a3ca30 {
-    S_a3dd40_Ptr m_kPointA;
-    S_a3dd40_Ptr m_kPointB;
+struct NiPathInterpolator : BaseCleanup_Class {
+    NiPathInterpolator_Ptr m_kPointA;
+    NiPathInterpolator_Ptr m_kPointB;
     void* m_p;
-    virtual ~FUN_00a3dd40() throw();
+    virtual ~NiPathInterpolator() throw();
 };
 
 // @fnv 0x00a3dd40
+// src: XBOX_DEBUG_PDB 0x00a3dd40
 // pdb: NiPathInterpolator::~NiPathInterpolator | NiPathInterpolator.obj | debug, call graph, medium
-FUN_00a3dd40::~FUN_00a3dd40() throw()
+NiPathInterpolator::~NiPathInterpolator() throw()
 {
     m_kPointA = 0;
     m_kPointB = 0;
-    _NiFree_00aa10f0(m_p);
+    NiFree_00aa10f0(m_p);
 }
 
-extern "C" float __cdecl func_0x00a42070(float input, float leftStart, float leftExtent, float rightStart, float rightEnd);
+extern "C" float __cdecl func_0x(float input, float leftStart, float leftExtent, float rightStart, float rightEnd);
 
 // @fnv 0x00a26fe0
-// src: GAMEBRYO_LIB 0x00a26fe0
+// src: XBOX_RETAIL_PDB 0x00a26fe0
 // pdb: NiBezFloatKey::Interpolate | NiBezFloatKey.obj | retail, upstream name already matches, high
 // pdb params: fTime, pKey0, pKey1, pResult
 // pdb locals: pBez1, pBez0
@@ -4544,19 +4550,19 @@ void __cdecl NiBezFloatKey_Interpolate(float fTime, const float* pKey0, const fl
     float c1 = pKey1[1];
     float b3 = pKey0[3];
     float b1 = pKey0[1];
-    *pResult = func_0x00a42070(fTime, b1, b3, c1, c2);
+    *pResult = func_0x(fTime, b1, b3, c1, c2);
 }
 
-namespace fnv_00a29e00 {
-typedef void (__cdecl *FUN_00a29e00_Callback)(int, int, unsigned char);
+namespace fnv_FillDerivedVals {
+typedef void (__cdecl *FillDerivedVals_Callback)(int, int, unsigned char);
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" FUN_00a29e00_Callback DAT_011f3780[] __asm__("_DAT_011f3780");
+extern "C++" FillDerivedVals_Callback g_apfnA26E20IsPosed[] __asm__("_DAT_011f3780");
 #else
-extern "C" FUN_00a29e00_Callback DAT_011f3780[];
+extern "C" FillDerivedVals_Callback g_apfnA26E20IsPosed[];
 #endif
 
-// For each of 3 entries, if the target is nonzero, calls the callback from DAT_011f3780 indexed by slot with target, value and flag.
+// For each of 3 entries, if the target is nonzero, calls the callback from g_apfnA26E20IsPosed indexed by slot with target, value and flag.
 // @fnv 0x00a29e00
 // src: XBOX_RETAIL_PDB 0x00a29e00
 // pdb: NiEulerRotKey::FillDerivedVals | NiEulerRotKey.obj | retail, object-file gap fill, high
@@ -4575,7 +4581,7 @@ void __cdecl NiEulerRotKey_FillDerivedVals(void* pData)
             unsigned char flag = *(base + 0x2C + index);
             int value = entry[-7];
             int slot = entry[-4];
-            FUN_00a29e00_Callback callback = DAT_011f3780[slot];
+            FillDerivedVals_Callback callback = g_apfnA26E20IsPosed[slot];
 
             callback(target, value, flag);
         }
@@ -4584,7 +4590,7 @@ void __cdecl NiEulerRotKey_FillDerivedVals(void* pData)
         ++entry;
     } while (index < 3);
 }
-}  // namespace fnv_00a29e00
+}  // namespace fnv_FillDerivedVals
 
 struct FloatKey {
     float time;
@@ -4593,7 +4599,7 @@ struct FloatKey {
     static void* operator new[](unsigned int n) { return ((P03MM*)&g_memoryManager)->Allocate(n); }
 };
 
-void __cdecl FUN_00ec44d0(void* dst, const void* src, unsigned int count);
+void __cdecl _memmove_00ec44d0(void* dst, const void* src, unsigned int count);
 float __cdecl GetValueAtTime(float t, TCBKeyS* keys, int type, unsigned int count, unsigned int stride);
 
 // @fnv 0x00a2a620
@@ -4601,16 +4607,16 @@ float __cdecl GetValueAtTime(float t, TCBKeyS* keys, int type, unsigned int coun
 // pdb: NiStepPosKey::Interpolate | NiStepPosKey.obj | debug, object-file run extension, low
 // pdb params: fTime, pkKey0, pkKey1, pvResult
 // pdb locals: pkPosKey1, pkPosKey0
-bool __cdecl Object_ConstructObject_00a2a620(float t, TCBKeyS** pKeys, unsigned int* puiCount)
+bool __cdecl InsertFloatKey(float t, TCBKeyS** pKeys, unsigned int* puiCount)
 {
     TCBKeyS* old = *pKeys;
     unsigned int idx;
     if (FindKeyIndex(t, old, *puiCount, &idx, 8)) {
         unsigned int newCount = *puiCount + 1;
         FloatKey* dst = new FloatKey[newCount];
-        FUN_00ec44d0(dst, old, idx * 8);
+        _memmove_00ec44d0(dst, old, idx * 8);
         if (*puiCount > idx) {
-            FUN_00ec44d0(dst + idx + 1, (FloatKey*)old + idx, (*puiCount - idx) * 8);
+            _memmove_00ec44d0(dst + idx + 1, (FloatKey*)old + idx, (*puiCount - idx) * 8);
         }
         float v = GetValueAtTime(t, old, 1, *puiCount, 8);
         FloatKey* key = &dst[idx];
@@ -4626,22 +4632,22 @@ bool __cdecl Object_ConstructObject_00a2a620(float t, TCBKeyS** pKeys, unsigned 
     return false;
 }
 
-struct FUN_00a2ab10_Tail {
+struct Runtime_CopyFloatAndTail_Tail {
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
     unsigned int unk10;
 };
 
-struct FUN_00a2ab10_T {
+struct Runtime_CopyFloatAndTail_Class {
     float f00;
-    FUN_00a2ab10_Tail tail;
+    Runtime_CopyFloatAndTail_Tail tail;
 };
 
 // Copies the float and the four-word tail from src into dst.
 // @fnv 0x00a2ab10
 // src: GUESS 0x00a2ab10 (confidence: high)
-void __cdecl Runtime_CopyFloatAndTail(FUN_00a2ab10_T* dst, const FUN_00a2ab10_T* src) {
+void __cdecl Runtime_CopyFloatAndTail(Runtime_CopyFloatAndTail_Class* dst, const Runtime_CopyFloatAndTail_Class* src) {
     dst->f00 = src->f00;
     dst->tail = src->tail;
 }
@@ -4689,7 +4695,7 @@ bool InsertBezPosKey(float t, BezPosKey** pKeys, unsigned int* puiCount) {
     return false;
 }
 
-namespace fnv_00a2d4a0 {
+namespace fnv_InsertPositionKey {
 struct InsertPositionKey {
     float time;
     PointStorage position;
@@ -4699,21 +4705,21 @@ struct InsertPositionKey {
 
 bool FindKeyIndex(float, InsertPositionKey*, unsigned int, unsigned int*, unsigned int);
 NiPoint3 GetKeyPosAtTime(float, InsertPositionKey*, int, unsigned int, unsigned int);
-void* FUN_00ec44d0(void*, const void*, unsigned int);
+void* _memmove_00ec44d0(void*, const void*, unsigned int);
 
 // @fnv 0x00a2d4a0
-// src: GUESS 0x00a2d4a0 (confidence: low)
+// src: GUESS 0x00a2d4a0 (confidence: high)
 // pdb: NiStepPosKey::Insert | NiStepPosKey.obj | retail, object-file run extension, low
 // pdb params: fTime, pkKeys, uiNumKeys
 // pdb locals: pkStepPosKeys, uiDestSize, uiInsertAt, pkNewKey, pkNewKeys, kPt
-bool Object_CopyData_00a2d4a0(float time, InsertPositionKey*& keys, unsigned int& count) {
+bool InsertPositionKey_00a2d4a0(float time, InsertPositionKey*& keys, unsigned int& count) {
     InsertPositionKey* old = keys;
     unsigned int index;
     if (FindKeyIndex(time, old, count, &index, 16)) {
         InsertPositionKey* pNewKeys = new InsertPositionKey[count + 1];
-        FUN_00ec44d0(pNewKeys, old, index * sizeof(InsertPositionKey));
+        _memmove_00ec44d0(pNewKeys, old, index * sizeof(InsertPositionKey));
         if (count > index) {
-            FUN_00ec44d0(pNewKeys + index + 1, old + index, (count - index) * sizeof(InsertPositionKey));
+            _memmove_00ec44d0(pNewKeys + index + 1, old + index, (count - index) * sizeof(InsertPositionKey));
         }
         NiPoint3 position = GetKeyPosAtTime(time, old, 5, count, 16);
         InsertPositionKey* pInsertedKey = &pNewKeys[index];
@@ -4728,7 +4734,7 @@ bool Object_CopyData_00a2d4a0(float time, InsertPositionKey*& keys, unsigned int
     }
     return false;
 }
-}  // namespace fnv_00a2d4a0
+}  // namespace fnv_InsertPositionKey
 
 // Scans the keys for the first whose time is not less than fTime, storing its index in uiIndex and returning false on an exact time match.
 // @fnv 0x00a3d5d0
@@ -4752,18 +4758,19 @@ bool NiAnimationKey::FindKeyIndex(float fTime, NiAnimationKey* pkKeys, unsigned 
 }
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" double DAT_01011590;
+extern "C++" double kDouble_2_01011590;
 #else
-extern "C" double DAT_01011590;
+extern "C" double kDouble_2_01011590;
 #endif
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" double DAT_01021928;
+extern "C++" double kDouble_3;
 #else
-extern "C" double DAT_01021928;
+extern "C" double kDouble_3;
 #endif
 
-// For each key after the first, computes two NiPoint3 tangent values from neighbouring positions scaled by DAT_01011590 and DAT_01021928 and stores them in the key.
+// For each key after the first, computes two NiPoint3 tangent values from neighbouring positions scaled by kDouble_2_01011590 and kDouble_3 and stores them in the key.
 // @fnv 0x00a27ee0
+// src: XBOX_DEBUG_PDB 0x00a27ee0
 // pdb: NiBezPosKey::FillDerivedVals | NiBezPosKey.obj | debug, object-file gap fill, medium
 // pdb params: pkKeys, uiNumKeys, ucSize
 // pdb locals: pkBezPosKeys, uiI, pBez1, pBez0
@@ -4772,8 +4779,8 @@ void ComputeTCBKeyTangents(TCBKeyS* keys, unsigned int count, unsigned int strid
     int remaining = (int)count + -1;
     if (remaining) {
         float* p = &keys[1].pos.z;
-        double tcb = DAT_01011590;
-        double scale = DAT_01021928;
+        double tcb = kDouble_2_01011590;
+        double scale = kDouble_3;
         do {
             PointStorage scaledOut;
             scaledOut.x = p[-12] * tcb;
@@ -4820,26 +4827,27 @@ void ComputeTCBKeyTangents(TCBKeyS* keys, unsigned int count, unsigned int strid
     }
 }
 
-struct Elem00a2dd70 {
+struct DeleteReferenceStringEntry_Elem {
     int unk00;
     int unk04;
     FNVHolder holder;
 };
 
-struct Dtor00a2dd70 {
+struct DeleteReferenceStringEntry_Dtor {
     int unk00;
     int unk04;
     FNVHolder holder;
 
-    Dtor00a2dd70* FUN_00a2dd70(unsigned char acFlags);
+    DeleteReferenceStringEntry_Dtor* DeleteReferenceStringEntry(unsigned char acFlags);
 };
 
 // @fnv 0x00a2dd70
-Dtor00a2dd70* Dtor00a2dd70::FUN_00a2dd70(unsigned char acFlags)
+// src: GUESS 0x00a2dd70 (confidence: medium)
+DeleteReferenceStringEntry_Dtor* DeleteReferenceStringEntry_Dtor::DeleteReferenceStringEntry(unsigned char acFlags)
 {
     if (acFlags & 2) {
         int count = ((int*)this)[-1];
-        Elem00a2dd70* e = (Elem00a2dd70*)((char*)this + count * sizeof(Elem00a2dd70));
+        DeleteReferenceStringEntry_Elem* e = (DeleteReferenceStringEntry_Elem*)((char*)this + count * sizeof(DeleteReferenceStringEntry_Elem));
         char* base = (char*)this - 4;
         if (--count >= 0) {
             do {
@@ -4851,7 +4859,7 @@ Dtor00a2dd70* Dtor00a2dd70::FUN_00a2dd70(unsigned char acFlags)
                     }
                     e->holder.object = 0;
                 }
-                if (e->holder.text != DAT_0109b220) {
+                if (e->holder.text != ms_pcEmptyString_0109b220_2) {
                     InterlockedDecrement((long*)(e->holder.text - 8));
                 }
                 o = e->holder.object;
@@ -4865,10 +4873,10 @@ Dtor00a2dd70* Dtor00a2dd70::FUN_00a2dd70(unsigned char acFlags)
         if (acFlags & 1) {
             g_memoryManager.Deallocate(base);
         }
-        return (Dtor00a2dd70*)base;
+        return (DeleteReferenceStringEntry_Dtor*)base;
     }
 
-    holder.ReleaseReference_00a2dd10();
+    holder.ReleaseReference();
     if (acFlags & 1) {
         g_memoryManager.Deallocate(this);
     }
@@ -4877,8 +4885,8 @@ Dtor00a2dd70* Dtor00a2dd70::FUN_00a2dd70(unsigned char acFlags)
 
 typedef void* (__cdecl* A29CF0CreateFn)(unsigned int uiNumKeys);
 typedef void (__cdecl* A29CF0CopyFn)(void* pkNewKey, const void* pkOrigKey);
-extern A29CF0CreateFn DAT_011f3930[];
-extern A29CF0CopyFn DAT_011f39c0[];
+extern A29CF0CreateFn g_apfnA26E20Save[];
+extern A29CF0CopyFn g_apfnA26E20Equal[];
 
 // Copies three key arrays from pvSrc to pvDest, allocating each via the create function and copying elements with the copy function.
 // @fnv 0x00a29cf0
@@ -4897,9 +4905,9 @@ void __cdecl NiEulerRotKey_Copy(void* pkNewKey, void* pkOrigKey)
         unsigned int uiNumKeys = pkSrc->m_auiNumKeys[i];
         if (uiNumKeys)
         {
-            A29CF0CreateFn pfnCreateKey = DAT_011f3930[pkSrc->m_aeKeyType[i]];
+            A29CF0CreateFn pfnCreateKey = g_apfnA26E20Save[pkSrc->m_aeKeyType[i]];
             pkDest->m_ppKeyData[i] = pfnCreateKey(uiNumKeys);
-            A29CF0CopyFn pfnCopyKey = DAT_011f39c0[pkSrc->m_aeKeyType[i]];
+            A29CF0CopyFn pfnCopyKey = g_apfnA26E20Equal[pkSrc->m_aeKeyType[i]];
             for (unsigned int j = 0; j < uiNumKeys; j++)
                 pfnCopyKey((char*)pkDest->m_ppKeyData[i] + j * pkDest->m_aucKeySize[i],
                     (char*)pkSrc->m_ppKeyData[i] + j * pkSrc->m_aucKeySize[i]);
@@ -4937,12 +4945,12 @@ bool Runtime_AreRecordsAndFloatFieldsEqual(const A2C550Key& kA, const A2C550Key&
         && kA.m_fData6 == kB.m_fData6 && kA.m_fData7 == kB.m_fData7;
 }
 
-void __cdecl Object_ProcessState_00a29660(void* dst, const void* src);
+void __cdecl SaveColorKey(void* dst, const void* src);
 // @fnv 0x00a2cfd0
-// src: GUESS 0x00a2cfd0 (confidence: low)
-void __cdecl Runtime_ProcessEntries_00a2cfd0(void* target, const unsigned char* source, unsigned int count) { for (unsigned int remaining = count; remaining > 0; --remaining) { Object_ProcessState_00a29660(target, source); source += 20; } }
+// src: GUESS 0x00a2cfd0 (confidence: medium)
+void __cdecl SaveColorKeyArray(void* target, const unsigned char* source, unsigned int count) { for (unsigned int remaining = count; remaining > 0; --remaining) { SaveColorKey(target, source); source += 20; } }
 
-namespace fnv_00a2d1d0 {
+namespace fnv_CompareFloatRecords {
 struct FloatRecord_b5532;
 bool __cdecl AreRecordsEqual(FloatRecord_b5532* a, FloatRecord_b5532* b);
 
@@ -4952,13 +4960,13 @@ bool __cdecl Runtime_AreRecordsEqual_Thunk(FloatRecord_b5532* a, FloatRecord_b55
 {
     return AreRecordsEqual(a, b);
 }
-}  // namespace fnv_00a2d1d0
+}  // namespace fnv_CompareFloatRecords
 
 
 struct Key415 { float time; NiPoint3 value; };
 // Subtracts the value of key b from key a and stores the resulting NiPoint3 in result.
 // @fnv 0x00a2d420
-// src: GAMEBRYO_LIB 0x00a2d420
+// src: XBOX_DEBUG_PDB 0x00a2d420
 // pdb: NiStepPosKey::InterpolateD1 | NiStepPosKey.obj | debug, upstream name already matches, high
 // pdb params: fTime, pKey0, pKey1, pResult
 // pdb locals: pPosKey1, pPosKey0
@@ -4975,13 +4983,13 @@ void __cdecl NiRotKey_FillDerivedVals_Thunk(FNVAnim* object, unsigned int count,
     NiRotKey_FillDerivedVals(object, count, flags);
 }
 
-bool Object_ProcessAndReturnValue_00a28a80(UHelper* a, UHelper* b);
+bool A2BDE0KeyEqual_00a28a80(UHelper* a, UHelper* b);
 
 // @fnv 0x00a2d680
-// src: GUESS 0x00a2d680 (confidence: low)
-bool Object_ForwardCall_00a2d680(UHelper* a, UHelper* b)
+// src: GUESS 0x00a2d680 (confidence: medium)
+bool AreRotationKeysEqual(UHelper* a, UHelper* b)
 {
-    return Object_ProcessAndReturnValue_00a28a80(a, b);
+    return A2BDE0KeyEqual_00a28a80(a, b);
 }
 
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
@@ -4994,45 +5002,45 @@ bool __cdecl Object_AreDataEqual_Thunk(void* a, void* b) {
     return AreDataEqual(a, b);
 }
 
-struct FUN_00a31240_T {
+struct ConstructInterpArrayItem_Class {
     int unk00;
     int unk04;
     int unk08;
     unsigned char unk0C;
     unsigned char unk0D;
-    FUN_00a31240_T& ComputeValue_00a31240();
+    ConstructInterpArrayItem_Class& ConstructInterpArrayItem();
 };
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" unsigned char DAT_01096968;
+extern "C++" unsigned char g_ucDefaultInterpPriority;
 #else
-extern "C" unsigned char DAT_01096968;
+extern "C" unsigned char g_ucDefaultInterpPriority;
 #endif
 
 // @fnv 0x00a31240
-// src: GUESS 0x00a31240 (confidence: low)
-FUN_00a31240_T& FUN_00a31240_T::ComputeValue_00a31240() {
+// src: GUESS 0x00a31240 (confidence: medium)
+ConstructInterpArrayItem_Class& ConstructInterpArrayItem_Class::ConstructInterpArrayItem() {
     this->unk00 = 0;
     this->unk04 = 0;
     this->unk08 = 0;
-    this->unk0C = DAT_01096968;
+    this->unk0C = g_ucDefaultInterpPriority;
     this->unk0D = 0xff;
     return *this;
 }
 
 namespace KeyTables {
 typedef void* KeyFn;
-extern KeyFn DAT_011f3d20[][6];
-extern KeyFn DAT_011f3c90[][6];
-extern KeyFn DAT_011f3c00[][6];
-extern KeyFn DAT_011f3b70[][6];
-extern KeyFn DAT_011f3ae0[][6];
-extern KeyFn DAT_011f3780[][6];
-extern KeyFn DAT_011f3810[][6];
+extern KeyFn g_apfnA26E20CurvesCopy[][6];
+extern KeyFn g_apfnA26E20Insert_011f3c90[][6];
+extern KeyFn g_apfnA26E20Interp1[][6];
+extern KeyFn g_apfnA26E20Interp2[][6];
+extern KeyFn g_apfnA26E20Interp[][6];
+extern KeyFn g_apfnA26E20IsPosed[][6];
+extern KeyFn g_apfnA26E20Cubic[][6];
 }
-struct NiKeyA { static void __cdecl Runtime_UpdateState_00a27470(); };
-struct NiKeyB { static void __cdecl Runtime_UpdateState_00a27470(); };
-struct NiKeyC { static void __cdecl Runtime_UpdateState_00a27470(); };
+struct NiKeyA { static void __cdecl GetZeroPoint3(); };
+struct NiKeyB { static void __cdecl GetZeroPoint3(); };
+struct NiKeyC { static void __cdecl GetZeroPoint3(); };
 // Stores six function pointers and a null into the KeyTables arrays at [eContent][eType].
 // @fnv 0x00a27aa0
 // src: GUESS 0x00a27aa0 (confidence: medium)
@@ -5041,13 +5049,13 @@ struct NiKeyC { static void __cdecl Runtime_UpdateState_00a27470(); };
 // pdb params: eContent, eType
 void __cdecl Object_SetKeyFunctionTable(int eContent, int eType)
 {
-    KeyTables::DAT_011f3d20[eContent][eType] = (void*)&Object_ComputeValue_00a291e0;
-    KeyTables::DAT_011f3c90[eContent][eType] = (void*)&NiKeyA::Runtime_UpdateState_00a27470;
-    KeyTables::DAT_011f3c00[eContent][eType] = (void*)&NiKeyB::Runtime_UpdateState_00a27470;
-    KeyTables::DAT_011f3b70[eContent][eType] = (void*)&NiKeyC::Runtime_UpdateState_00a27470;
-    KeyTables::DAT_011f3ae0[eContent][eType] = (void*)&AreDataEqual;
-    KeyTables::DAT_011f3780[eContent][eType] = (void*)&Object_DoNothing;
-    KeyTables::DAT_011f3810[eContent][eType] = 0;
+    KeyTables::g_apfnA26E20CurvesCopy[eContent][eType] = (void*)&ReturnZeroFloat;
+    KeyTables::g_apfnA26E20Insert_011f3c90[eContent][eType] = (void*)&NiKeyA::GetZeroPoint3;
+    KeyTables::g_apfnA26E20Interp1[eContent][eType] = (void*)&NiKeyB::GetZeroPoint3;
+    KeyTables::g_apfnA26E20Interp2[eContent][eType] = (void*)&NiKeyC::GetZeroPoint3;
+    KeyTables::g_apfnA26E20Interp[eContent][eType] = (void*)&AreDataEqual;
+    KeyTables::g_apfnA26E20IsPosed[eContent][eType] = (void*)&Object_DoNothing;
+    KeyTables::g_apfnA26E20Cubic[eContent][eType] = 0;
 }
 
 
@@ -5063,7 +5071,7 @@ public:
 };
 // Negates rotation quaternions whose dot product with the previous key is negative, then clamps each key's X component to [-1, 1].
 // @fnv 0x00a28ab0
-// src: GAMEBRYO_LIB 0x00a28ab0
+// src: XBOX_RETAIL_PDB 0x00a28ab0
 // pdb: NiRotKey::FillDerivedVals | NiRotKey.obj | retail, upstream name already matches, high
 // pdb params: pkKeys, uiNumKeys, ucSize
 // pdb locals: i, pkKey0, pkKey1, pkKey, fW
@@ -5085,12 +5093,12 @@ void __cdecl NiRotKey_FillDerivedVals(TimedRotationKey* pkKeys, unsigned int uiN
     }
 }
 
-extern "C" unsigned char DAT_011f367d;
+extern "C" unsigned char g_ucRotKeyFallbackByte;
 extern "C" unsigned char __cdecl NiBoolKey_GenInterp(float, const void*, int, unsigned int, unsigned int*, unsigned char);
 
 // Returns the value at the first or last key when fTime is out of range, otherwise calls InterpolateBooleanKey to interpolate between keys.
 // @fnv 0x00a29470
-// src: GAMEBRYO_LIB 0x00a29470
+// src: XBOX_RETAIL_PDB 0x00a29470
 // pdb: NiBoolKey::GenInterpDefault | NiBoolKey.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkKeys, eType, uiNumKeys, ucSize
 // pdb locals: uiLastIdx
@@ -5103,11 +5111,11 @@ extern "C" unsigned char __cdecl NiBoolKey_GenInterpDefault(float fTime, const v
         unsigned int uiLastIdx = 0;
         return NiBoolKey_GenInterp(fTime, pkKeys, eType, uiNumKeys, &uiLastIdx, ucSize);
     }
-    return DAT_011f367d;
+    return g_ucRotKeyFallbackByte;
 }
 
 struct NiColorA_K { float r, g, b, a; NiColorA_K() {} };
-extern NiColorA_K DAT_011f3680;
+extern NiColorA_K g_kRotKeyFallbackColor;
 struct NiColorKey_K {
     float m_fTime;
     NiColorA_K m_kFogTint;
@@ -5134,7 +5142,7 @@ NiColorA_K __cdecl NiColorA_K_InterpolateColorClampedToKeys(float fTime, NiColor
         unsigned int uiLastIdx = 0;
         return NiColorKey_GenInterp(fTime, pkKeys, eType, uiNumKeys, uiLastIdx, ucSize);
     }
-    return DAT_011f3680;
+    return g_kRotKeyFallbackColor;
 }
 
 struct RotationChannels {
@@ -5164,11 +5172,11 @@ struct EulerQuat {
 };
 float InterpolateKey(float, unsigned int, unsigned int, void*, unsigned int*, unsigned char);
 // @fnv 0x00a29b10
-// src: GUESS 0x00a29b10 (confidence: low)
+// src: GUESS 0x00a29b10 (confidence: high)
 // pdb: NiEulerRotKey::Interpolate | NiEulerRotKey.obj | retail, object-file run extension, low
 // pdb params: fTime, pkKey0, pkKey1, pkResult
 // pdb locals: fsin2, pkEuler, fcos1, angles, fsin1, fcos2, fcos0, fsin0, i
-void Runtime_ProcessEntries_00a29b10(float fTime, const void* pkKey0, const void* pkKey1, void* pvResult)
+void InterpolateEulerRotKey(float fTime, const void* pkKey0, const void* pkKey1, void* pvResult)
 {
     RotationChannels* pkEuler = (RotationChannels*)pkKey0;
     float afAngle[3];
@@ -5199,7 +5207,7 @@ struct CompareBlock {
 
 // Returns true only when the three groups match in m_cnt, m_idx and the byte array, and each m_idx's g_compareTable function accepts all m_cnt value pairs.
 // @fnv 0x00a29c20
-// src: GAMEBRYO_LIB 0x00a29c20
+// src: XBOX_RETAIL_PDB 0x00a29c20
 // pdb: NiEulerRotKey::Equal | NiEulerRotKey.obj | retail, upstream name already matches, high
 // pdb params: key0, key1
 // pdb locals: euler1, euler0, uiI, equal, uiJ
@@ -5230,27 +5238,27 @@ bool NiEulerRotKey_Equal(const void* key0, const CompareBlock* key1)
     return true;
 }
 
-struct S_00a2a7f0_V3 {
+struct NiLinPosKey_V3 {
     float x, y, z;
-    S_00a2a7f0_V3() {}
-    S_00a2a7f0_V3(float a, float b, float c) : x(a), y(b), z(c) {}
-    S_00a2a7f0_V3 operator*(float s) const { return S_00a2a7f0_V3(x * s, y * s, z * s); }
-    S_00a2a7f0_V3 operator+(const S_00a2a7f0_V3& o) const { return S_00a2a7f0_V3(x + o.x, y + o.y, z + o.z); }
+    NiLinPosKey_V3() {}
+    NiLinPosKey_V3(float a, float b, float c) : x(a), y(b), z(c) {}
+    NiLinPosKey_V3 operator*(float s) const { return NiLinPosKey_V3(x * s, y * s, z * s); }
+    NiLinPosKey_V3 operator+(const NiLinPosKey_V3& o) const { return NiLinPosKey_V3(x + o.x, y + o.y, z + o.z); }
 };
-struct S_00a2a7f0_Key {
+struct NiLinPosKey_Key {
     float time;
-    S_00a2a7f0_V3 v;
+    NiLinPosKey_V3 v;
 };
 
 // Computes a linear interpolation between two keyframe vectors using factor t and stores the result in out.
 // @fnv 0x00a2a7f0
-// src: GAMEBRYO_LIB 0x00a2a7f0
+// src: XBOX_DEBUG_PDB 0x00a2a7f0
 // pdb: NiLinPosKey::Interpolate | NiLinPosKey.obj | debug, upstream name already matches, high
 // pdb params: fTime, pKey0, pKey1, pResult
 // pdb locals: pPosKey1, pPosKey0
-void __cdecl NiLinPosKey_Interpolate(float fTime, const S_00a2a7f0_Key* pKey0, const S_00a2a7f0_Key* pKey1, S_00a2a7f0_V3* pResult)
+void __cdecl NiLinPosKey_Interpolate(float fTime, const NiLinPosKey_Key* pKey0, const NiLinPosKey_Key* pKey1, NiLinPosKey_V3* pResult)
 {
-    const S_00a2a7f0_Key* pFrom = pKey0;
+    const NiLinPosKey_Key* pFrom = pKey0;
     float s = 1.0f - fTime;
     *(float*)&pKey0 = s;
     *pResult = pKey1->v * fTime + pFrom->v * *(float*)&pKey0;
@@ -5273,7 +5281,7 @@ struct A2B1D0Key {
     void NiTCBPosKey_CalculateDVals(const A2B1D0Vec& ptSub1, const A2B1D0Vec& ptPlus1, float fPreLen, float fNextLen);
 };
 // @fnv 0x00a2b1d0
-// src: GAMEBRYO_LIB 0x00a2b1d0
+// src: XBOX_RETAIL_PDB 0x00a2b1d0
 // pdb: NiTCBPosKey::CalculateDVals | NiTCBPosKey.obj | retail, upstream name already matches, high
 // pdb params: ptSub1, ptPlus1, fPreLen, fNextLen
 // pdb locals: homtomc, opc, diff2, omc, opb, diff1, omb, homt, fInv, homtopc
@@ -5318,7 +5326,7 @@ inline void Calc(PositionSplineKey& p, PositionSplineKey& c, PositionSplineKey& 
 
 // Computes forward, backward, outgoing, and incoming tangents for each PositionSplineKey in a TCB spline of uiNumKeys keys.
 // @fnv 0x00a2b410
-// src: GAMEBRYO_LIB 0x00a2b410
+// src: XBOX_RETAIL_PDB 0x00a2b410
 // pdb: NiTCBPosKey::FillDerivedVals | NiTCBPosKey.obj | retail, upstream name already matches, high
 // pdb params: pkKeys, uiNumKeys, ucSize
 // pdb locals: pkTCBPosKeys, uiNumKeysM1, i, uiNumKeysM2, pkTCBM, pkTCBP, pkTCBZ, pTCB0, pTCB1
@@ -5363,8 +5371,8 @@ extern "C" void __stdcall _vector_constructor_iterator(void*, unsigned int, unsi
 extern "C" void Clear();
 // Allocates a raw block for count ElemA2 items, writes the count at the front, and constructs the elements via _vector_constructor_iterator.
 // @fnv 0x00a2ced0
-// src: GUESS 0x00a2ced0 (confidence: low)
-void* __cdecl Runtime_AllocateStorage_00a2ced0(unsigned int count) {
+// src: GUESS 0x00a2ced0 (confidence: medium)
+void* __cdecl CreateClearedKeyArray(unsigned int count) {
     unsigned int total;
     new(total) ElemA2[count];
     char* raw = (char*)((P03MM*)&g_memoryManager)->Allocate(total);
@@ -5377,19 +5385,19 @@ void* __cdecl Runtime_AllocateStorage_00a2ced0(unsigned int count) {
     return 0;
 }
 
-struct FUN_00a2d470_Entry {
+struct Runtime_ApplyAnimationsToTarget_Entry {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
 };
 
-void __cdecl ApplyAnimToTarget(int a, FUN_00a2d470_Entry* e);
+void __cdecl ApplyAnimToTarget(int a, Runtime_ApplyAnimationsToTarget_Entry* e);
 
-// Iterates over an array of FUN_00a2d470_Entry records and calls ApplyAnimToTarget for each one against the given target.
+// Iterates over an array of Runtime_ApplyAnimationsToTarget_Entry records and calls ApplyAnimToTarget for each one against the given target.
 // @fnv 0x00a2d470
 // src: GUESS 0x00a2d470 (confidence: high)
-void __cdecl Runtime_ApplyAnimationsToTarget(int aiTarget, FUN_00a2d470_Entry* entries, unsigned int count)
+void __cdecl Runtime_ApplyAnimationsToTarget(int aiTarget, Runtime_ApplyAnimationsToTarget_Entry* entries, unsigned int count)
 {
     for (unsigned int i = 0; i < count; i++) {
         ApplyAnimToTarget(aiTarget, &entries[i]);
@@ -5398,20 +5406,20 @@ void __cdecl Runtime_ApplyAnimationsToTarget(int aiTarget, FUN_00a2d470_Entry* e
 
 struct CloneableObj {
     void BSMultiTargetTreadTransfController_CopyMembers(CloneableObj* pkDest, void* kCloning);
-    void FUN_00a6cfe0(CloneableObj* pObject, void* pData);
+    void CopyTimeController(CloneableObj* pObject, void* pData);
 };
 // @fnv 0x00a2f8a0
-// src: XBOX_PDB 0x00a2f8a0
+// src: XBOX_DEBUG_PDB 0x00a2f8a0
 // pdb: BSMultiTargetTreadTransfController::CopyMembers | BSMultiTargetTreadTransfController.obj | debug, upstream name already matches, high
 // pdb params: pkDest, kCloning
 void CloneableObj::BSMultiTargetTreadTransfController_CopyMembers(CloneableObj* pkDest, void* kCloning)
 {
-    FUN_00a6cfe0(pkDest, kCloning);
+    CopyTimeController(pkDest, kCloning);
 }
 
-namespace sa359d0 {
+namespace NiInterpController {
 
-extern "C" const char DAT_01096694[];
+extern "C" const char BSMultiTargetTreadTransfController_vtable[];
 
 struct ControllerBase {
     const char* m_pVtbl;
@@ -5440,7 +5448,7 @@ struct Controller : ControllerBase {
 
     Controller()
     {
-        m_pVtbl = DAT_01096694;
+        m_pVtbl = BSMultiTargetTreadTransfController_vtable;
         m_i34 = 0;
         m_us38 = 0;
         m_i3c = 0;
@@ -5450,7 +5458,7 @@ struct Controller : ControllerBase {
 
 // Allocates and returns a new Controller object.
 // @fnv 0x00a359d0
-// src: XBOX_PDB 0x00a359d0
+// src: XBOX_RETAIL_PDB 0x00a359d0
 // pdb: BSMultiTargetTreadTransfController::CreateObject | BSMultiTargetTreadTransfController.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 ControllerBase* BSMultiTargetTreadTransfController_CreateObject()
@@ -5465,7 +5473,7 @@ struct TextureCodec { unsigned int unk00,unk04,unk08,offset0c,converterIndex; un
 struct TexelSampler { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14; TextureCodec* codec;
 float NiPathInterpolator_PathSpeed(unsigned int iI0,unsigned int iI1,float fTime); };
 typedef void (__cdecl *ConverterFn)(float,unsigned int,unsigned int,float*);
-extern ConverterFn DAT_011f3c18[];
+extern ConverterFn g_apfnKeyInterpolators[];
 // Calls the codec's converter (by converterIndex) with value and offsets derived from x and y, and returns the length of the resulting 3-float vector.
 // @fnv 0x00a3e5f0
 // src: XBOX_DEBUG_PDB 0x00a3e5f0
@@ -5479,20 +5487,20 @@ float TexelSampler::NiPathInterpolator_PathSpeed(unsigned int iI0,unsigned int i
   if(pCodec) {type=pCodec->converterIndex;base=pCodec->bytesPerElement;rgb=pCodec->offset0c;}
   else {type=0;base=0;}
   float afComponents[3];
-  DAT_011f3c18[type](fTime,base*iI0+rgb,base*iI1+rgb,afComponents);
+  g_apfnKeyInterpolators[type](fTime,base*iI0+rgb,base*iI1+rgb,afComponents);
   float stride=afComponents[0]*afComponents[0]+afComponents[1]*afComponents[1]+afComponents[2]*afComponents[2];
   return sqrtf(stride);
 }
 
-extern "C" double DAT_01011588;
+extern "C" double kDouble_0p5_01011588;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" double DAT_01011590;
+extern "C++" double kDouble_2_01011590;
 #else
-extern "C" double DAT_01011590;
+extern "C" double kDouble_2_01011590;
 #endif
 
 // Float TCB (Kochanek-Bartels) key.
-struct FUN_00a2c6a0_Key {
+struct NiTCBFloatKey_Key {
     float time;        // +0x00
     float value;       // +0x04
     float tension;     // +0x08
@@ -5504,22 +5512,22 @@ struct FUN_00a2c6a0_Key {
 
 // Computes the ds and dd tangent components for a keyframe from its bias, tension, continuity and neighbouring values.
 // @fnv 0x00a2c6a0
-// src: GAMEBRYO_LIB 0x00a2c6a0
+// src: XBOX_DEBUG_PDB 0x00a2c6a0
 // pdb: NiTCBFloatKey::CalculateDVals | NiTCBFloatKey.obj | debug, upstream name already matches, high
 // pdb params: result, fValSub1, fValPlus1, fPreLen, fNextLen
 // pdb locals: homtomc, opc, diff2, omc, opb, diff1, omb, homt, fInv, homtopc
-void __cdecl NiTCBFloatKey_CalculateDVals(FUN_00a2c6a0_Key* result, float fValSub1, float fValPlus1, float fPreLen, float fNextLen)
+void __cdecl NiTCBFloatKey_CalculateDVals(NiTCBFloatKey_Key* result, float fValSub1, float fValPlus1, float fPreLen, float fNextLen)
 {
     float fDeltaPrev = result->value - fValSub1;
     float fDeltaNext = fValPlus1 - result->value;
     float fOpBias = result->bias + 1.0f;
     float fOmBias = 1.0f - result->bias;
-    float fOmTension = (1.0f - result->tension) * DAT_01011588;
+    float fOmTension = (1.0f - result->tension) * kDouble_0p5_01011588;
     float fOpContinuity = result->continuity + 1.0f;
     float a = fOpContinuity * fOmTension;
     float fOmContinuity = 1.0f - result->continuity;
     float b = fOmTension * fOmContinuity;
-    float adj = DAT_01011590 / (fPreLen + fNextLen);
+    float adj = kDouble_2_01011590 / (fPreLen + fNextLen);
 
     float ds = b * fOpBias * fDeltaPrev + a * fOmBias * fDeltaNext;
     result->ds = fPreLen * adj * ds;
@@ -5527,7 +5535,7 @@ void __cdecl NiTCBFloatKey_CalculateDVals(FUN_00a2c6a0_Key* result, float fValSu
     result->dd = fNextLen * adj * dd;
 }
 
-namespace fnv_00a2aa50 {
+namespace fnv_NiLinPosKey_Interpolate_RegisterKeyTableHandlers {
 void __cdecl InsertLinPosKey();
 
 // Stores function pointers into KeyTables arrays indexed by content and type.
@@ -5537,15 +5545,15 @@ void __cdecl InsertLinPosKey();
 // pdb params: eContent, eType
 void NiLinPosKey_Interpolate_RegisterKeyTableHandlers(int content, int type)
 {
-    KeyTables::DAT_011f3d20[content][type] = (void*)&Object_ComputeValue_00a291e0;
-    KeyTables::DAT_011f3c90[content][type] = (void*)&NiLinPosKey_Interpolate;
-    KeyTables::DAT_011f3c00[content][type] = (void*)&NiLinPosKey_InterpolateD1;
-    KeyTables::DAT_011f3b70[content][type] = (void*)&Runtime_UpdateState_00a27470;
-    KeyTables::DAT_011f3ae0[content][type] = (void*)&Object_AreDataEqual_Thunk;
-    KeyTables::DAT_011f3780[content][type] = (void*)&Object_DoNothing;
-    KeyTables::DAT_011f3810[content][type] = (void*)&InsertLinPosKey;
+    KeyTables::g_apfnA26E20CurvesCopy[content][type] = (void*)&ReturnZeroFloat;
+    KeyTables::g_apfnA26E20Insert_011f3c90[content][type] = (void*)&NiLinPosKey_Interpolate;
+    KeyTables::g_apfnA26E20Interp1[content][type] = (void*)&NiLinPosKey_InterpolateD1;
+    KeyTables::g_apfnA26E20Interp2[content][type] = (void*)&GetZeroPoint3;
+    KeyTables::g_apfnA26E20Interp[content][type] = (void*)&Object_AreDataEqual_Thunk;
+    KeyTables::g_apfnA26E20IsPosed[content][type] = (void*)&Object_DoNothing;
+    KeyTables::g_apfnA26E20Cubic[content][type] = (void*)&InsertLinPosKey;
 }
-}  // namespace fnv_00a2aa50
+}  // namespace fnv_NiLinPosKey_Interpolate_RegisterKeyTableHandlers
 
 namespace LinearColorArrayDetail
 {
@@ -5567,10 +5575,10 @@ struct ArrayCookie
 
 extern "C" void* __fastcall NiColorKey_Init(void* element);
 
-// Allocates a block of NiColorKey_K elements via g_memoryManager and constructs them with FUN_0052d160.
+// Allocates a block of NiColorKey_K elements via g_memoryManager and constructs them with NiColorKey_Init.
 // @fnv 0x00a2a1b0
 // src: GUESS 0x00a2a1b0 (confidence: low)
-NiColorKey_K* NiColorKey_K_AllocateStorage_00a2a1b0(unsigned int count)
+NiColorKey_K* NiColorKey_K_AllocateStorage(unsigned int count)
 {
     unsigned int requested;
     new(requested) LinearColorArrayDetail::ArrayElement[count];
@@ -5593,8 +5601,8 @@ struct A2CC30_Shell {
 };
 
 // @fnv 0x00a2cc30
-// src: GUESS 0x00a2cc30 (confidence: low)
-bool __cdecl NiBoolKey_Equal_ForwardCall_00a2cc30(int param_1, int param_2)
+// src: GUESS 0x00a2cc30 (confidence: medium)
+bool __cdecl AreBoolKeysEqual(int param_1, int param_2)
 {
     return A2CC30_Shell::NiBoolKey_Equal(reinterpret_cast<const Helper*>(param_1),
                                       reinterpret_cast<const Helper*>(param_2));

@@ -5,7 +5,7 @@
 
 // src/havok/common/internal/convexhull/hkgeometryutility.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00d5a5e0_ctxA
+struct hkgpConvexHull_ctxA
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -18,7 +18,7 @@ struct FUN_00d5a5e0_ctxA
     void SetB(int inputs, int geometry);
     void FinishA();
 };
-struct FUN_00d5a5e0_ctxB
+struct InitAndSetB_ctxB
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -30,7 +30,7 @@ struct FUN_00d5a5e0_ctxB
     void InitB();
 };
 void __cdecl InitAndSetB(void* a1, int a2);
-struct FUN_00d5a630_ctxA
+struct hkGeometryUtility_createConvexGeometry_ctxA
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -45,7 +45,7 @@ struct FUN_00d5a630_ctxA
     void SetC(int a3);
     void FinishA();
 };
-struct FUN_00d5a630_ctxB
+struct hkGeometryUtility_createConvexGeometry_ctxB
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -56,21 +56,21 @@ struct FUN_00d5a630_ctxB
 
     void InitB();
 };
-extern float DAT_0106ea1c;
+extern float s_faderClearedAlpha_0106ea1c;
 void __cdecl hkGeometryUtility_createConvexGeometry(void* a1, int a2, int a3);
-struct S_00d5a6b0_Elem
+struct SubtractFromW_Elem
 {
     float x;
     float y;
     float z;
     float w;
 };
-struct S_00d5a6b0_Array
+struct SubtractFromW_Array
 {
-    S_00d5a6b0_Elem* m_data;
+    SubtractFromW_Elem* m_data;
     int m_iElementCount;
 };
-void SubtractFromW(S_00d5a6b0_Array* arr, float val);
+void SubtractFromW(SubtractFromW_Array* arr, float val);
 struct D5C110Allocator
 {
     virtual void unk00();
@@ -140,42 +140,42 @@ void __cdecl ProcessArg(const void* shape, D5C110VertexArray& vertices);
 void __cdecl hkGeometryUtility_createVerticesFromPlaneEquations(const void* shape, D5C110VertexArray& vertices);
 
 #include <xmmintrin.h>
-struct S_00d5ac50_R
+struct ComputePrincipalAxes_R
 {
     char v;
-    S_00d5ac50_R()
+    ComputePrincipalAxes_R()
     {}
 };
 
-struct __declspec(align(16)) S_00d5ac50_V
+struct __declspec(align(16)) ComputePrincipalAxes_V
 {
     float x, y, z, w;
 };
 
-struct S_00d5ac50_M
+struct ComputePrincipalAxes_M
 {
-    S_00d5ac50_V c0, c1, c2;
+    ComputePrincipalAxes_V c0, c1, c2;
 };
 
-struct S_00d5ac50_P
+struct ComputePrincipalAxes_P
 {
-    S_00d5ac50_V* p;
-    S_00d5ac50_V& get() const
+    ComputePrincipalAxes_V* p;
+    ComputePrincipalAxes_V& get() const
     {
         return *p;
     }
 };
 
-extern __m128 DAT_010c44d0;
+extern __m128 negateMask_010c44d0;
 
-S_00d5ac50_R Object_ProcessEntries_00d5a6e0(S_00d5ac50_M& m, int iters);
+ComputePrincipalAxes_R S_FindCol(ComputePrincipalAxes_M& m, int iters);
 
-static __forceinline __m128& S_q(S_00d5ac50_V& v)
+static __forceinline __m128& S_q(ComputePrincipalAxes_V& v)
 {
     return reinterpret_cast<__m128&>(v);
 }
 
-static __forceinline void S_set(S_00d5ac50_V& v, float x, float y, float z, float w)
+static __forceinline void S_set(ComputePrincipalAxes_V& v, float x, float y, float z, float w)
 {
     S_q(v) = _mm_setr_ps(x, y, z, w);
 }
@@ -186,13 +186,13 @@ static __forceinline float S_dot3(__m128 x)
 }
 
 // @fnv 0x00d5ac50
-// src: GUESS 0x00d5ac50 (confidence: low)
-S_00d5ac50_R HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(S_00d5ac50_M& m, S_00d5ac50_V* p0, S_00d5ac50_V* p1, S_00d5ac50_V* p2)
+// src: GUESS 0x00d5ac50 (confidence: medium)
+ComputePrincipalAxes_R ComputePrincipalAxes(ComputePrincipalAxes_M& m, ComputePrincipalAxes_V* p0, ComputePrincipalAxes_V* p1, ComputePrincipalAxes_V* p2)
 {
-    S_00d5ac50_R r = Object_ProcessEntries_00d5a6e0(m, 30);
-    S_00d5ac50_V& o0 = *p0;
-    S_00d5ac50_V& o1 = *p1;
-    S_00d5ac50_V& o2 = *p2;
+    ComputePrincipalAxes_R r = S_FindCol(m, 30);
+    ComputePrincipalAxes_V& o0 = *p0;
+    ComputePrincipalAxes_V& o1 = *p1;
+    ComputePrincipalAxes_V& o2 = *p2;
     if (r.v == 0)
     {
         S_set(o0, 1.0f, 0.0f, 0.0f, 0.0f);
@@ -212,7 +212,7 @@ S_00d5ac50_R HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(S_00d5ac50
     _mm_store_ss(&det, _mm_add_ss(_mm_shuffle_ps(pr, pr, 0xaa), _mm_add_ss(_mm_shuffle_ps(pr, pr, 0x55), pr)));
     if (det < 0.0f)
     {
-        S_q(o2) = _mm_xor_ps(S_q(o2), DAT_010c44d0);
+        S_q(o2) = _mm_xor_ps(S_q(o2), negateMask_010c44d0);
     }
     return r;
 }

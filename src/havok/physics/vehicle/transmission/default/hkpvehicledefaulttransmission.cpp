@@ -4,19 +4,19 @@
 
 #include "../../../../../../include/hkBool.h"
 
-struct FUN_00e43d00_arg1
+struct calcMainTransmittedTorque_arg1
 {
     char pad_00[0xb4];
     float value;
 };
 
-struct FUN_00e43d00_arg2
+struct hkpVehicleDefaultTransmission_arg2
 {
     char pad_00[0x0f];
     unsigned char flag;
 };
 
-struct FUN_00e43d00_class
+struct calcMainTransmittedTorque_Class
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -26,17 +26,17 @@ struct FUN_00e43d00_class
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual void v7() = 0;
-    virtual float v8(FUN_00e43d00_arg1*, FUN_00e43d00_arg2*) = 0;
+    virtual float v8(calcMainTransmittedTorque_arg1*, hkpVehicleDefaultTransmission_arg2*) = 0;
 
-    float hkpVehicleDefaultTransmission_calcMainTransmittedTorque(FUN_00e43d00_arg1*, FUN_00e43d00_arg2*);
+    float hkpVehicleDefaultTransmission_calcMainTransmittedTorque(calcMainTransmittedTorque_arg1*, hkpVehicleDefaultTransmission_arg2*);
 };
 
 // Returns zero when the flag is set, otherwise multiplies the value from arg1 by the result of v8.
 // @fnv 0x00e43d00
-// src: HAVOK_LIB 0x00e43d00
+// src: XBOX_RETAIL_PDB 0x00e43d00
 // pdb: hkpVehicleDefaultTransmission::calcMainTransmittedTorque | hkpVehicleDefaultTransmission.obj | retail, upstream name already matches, high
 // pdb params: vehicle, transmissionOut
-float FUN_00e43d00_class::hkpVehicleDefaultTransmission_calcMainTransmittedTorque(FUN_00e43d00_arg1* vehicle, FUN_00e43d00_arg2* transmissionOut)
+float calcMainTransmittedTorque_Class::hkpVehicleDefaultTransmission_calcMainTransmittedTorque(calcMainTransmittedTorque_arg1* vehicle, hkpVehicleDefaultTransmission_arg2* transmissionOut)
 {
     if (transmissionOut->flag)
         return 0.0f;
@@ -46,17 +46,17 @@ float FUN_00e43d00_class::hkpVehicleDefaultTransmission_calcMainTransmittedTorqu
     return result;
 }
 
-struct FUN_00e43c30_arg1
+struct hkpVehicleDefaultTransmission_arg1
 {
     char pad_00[0x10];
 };
-struct FUN_00e43c30_state
+struct hkpVehicleDefaultTransmission_state
 {
     char pad_00[0x0d];
     unsigned char m_reverse;
     signed char m_iGearCapacity;
 };
-struct FUN_00e43c30_class
+struct getCurrentRatio_Class
 {
     char pad_00[0x10];
     float m_fPrimaryRatio;
@@ -64,13 +64,14 @@ struct FUN_00e43c30_class
     float m_fReverseRatio;
     float* m_pfGearRatios;
 
-    float GetGearRatio(FUN_00e43c30_arg1* pUnused, FUN_00e43c30_state* pState);
+    float GetGearRatio(hkpVehicleDefaultTransmission_arg1* pUnused, hkpVehicleDefaultTransmission_state* pState);
 };
 
 // @fnv 0x00e43c30
+// src: XBOX_DEBUG_PDB 0x00e43c30
 // pdb: hkpVehicleDefaultTransmission::getCurrentRatio | hkpVehicleDefaultTransmission.obj | debug, vtable slot, medium
 // pdb params: vehicle, transmissionOut
-float FUN_00e43c30_class::GetGearRatio(FUN_00e43c30_arg1* pUnused, FUN_00e43c30_state* pState)
+float getCurrentRatio_Class::GetGearRatio(hkpVehicleDefaultTransmission_arg1* pUnused, hkpVehicleDefaultTransmission_state* pState)
 {
     if (pState->m_reverse)
     {
@@ -98,7 +99,7 @@ struct StatusResult
 {
     unsigned char value;
 };
-struct FUN_00e43c80_s
+struct hkpVehicleDefaultTransmission_View
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -115,9 +116,10 @@ struct FUN_00e43c80_s
 };
 // Computes status, scale and primary values into pOutput, fills m_outputValues scaled by the scale value, then finalizes.
 // @fnv 0x00e43c80
+// src: XBOX_RETAIL_PDB 0x00e43c80
 // pdb: hkpVehicleDefaultTransmission::calcTransmission | hkpVehicleDefaultTransmission.obj | retail, vtable slot, high
 // pdb params: deltaTime, vehicle, transmissionOut
-void FUN_00e43c80_s::ComputeOutput(float deltaTime, E43Arg* vehicle, E43Result* transmissionOut)
+void hkpVehicleDefaultTransmission_View::ComputeOutput(float deltaTime, E43Arg* vehicle, E43Result* transmissionOut)
 {
     transmissionOut->m_byte13 = m_compute_status(vehicle, transmissionOut).value;
     transmissionOut->m_vScale = m_scale_value(vehicle, transmissionOut);
@@ -130,7 +132,7 @@ void FUN_00e43c80_s::ComputeOutput(float deltaTime, E43Arg* vehicle, E43Result* 
     m_finalize(deltaTime, vehicle, transmissionOut);
 }
 
-struct FUN_00e43ea0_State
+struct hkpVehicleDefaultTransmission_updateCurrentGear_State
 {
     float unk00;
     int unk04;
@@ -142,7 +144,7 @@ struct FUN_00e43ea0_State
     float unk10;
 };
 
-struct FUN_00e43ea0_Class
+struct hkpVehicleDefaultTransmission_updateCurrentGear_Class
 {
     int unk00;
     int unk04;
@@ -153,12 +155,12 @@ struct FUN_00e43ea0_Class
     int unk18;
     int unk1C;
     int unk20;
-    void hkpVehicleDefaultTransmission_updateCurrentGear(float a, int b, FUN_00e43ea0_State* st);
+    void hkpVehicleDefaultTransmission_updateCurrentGear(float a, int b, hkpVehicleDefaultTransmission_updateCurrentGear_State* st);
 };
 
 // @fnv 0x00e43ea0
 // src: HAVOK_LIB 0x00e43ea0
-void FUN_00e43ea0_Class::hkpVehicleDefaultTransmission_updateCurrentGear(float afDelta, int aiUnused, FUN_00e43ea0_State* pState)
+void hkpVehicleDefaultTransmission_updateCurrentGear_Class::hkpVehicleDefaultTransmission_updateCurrentGear(float afDelta, int aiUnused, hkpVehicleDefaultTransmission_updateCurrentGear_State* pState)
 {
     float fRemaining = pState->unk10 - afDelta;
     pState->unk10 = fRemaining;

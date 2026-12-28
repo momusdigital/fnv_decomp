@@ -30,39 +30,40 @@ void NiD3DRenderState::ApplyMaterial(void* apData)
     ((NiD3DShaderFactory*)((char*)this + 0xf8))->NiDX9MaterialManager_UpdateToDevice(*(void**)((char*)this + 0x10f8));
 }
 
-struct FUN_009ba5f0_shell
+struct hkConstraintCinfo_Class
 {
     void SetChildObject(int);
 };
 
-struct FUN_00c89c80_obj
+struct bhkConstraint
 {
     void CopyFromSource(unsigned int arInfo);
 };
 
 // @fnv 0x00c89c80
+// src: XBOX_RETAIL_PDB 0x00c89c80
 // pdb: bhkConstraint::CopyCinfo | bhkConstraint.obj | retail, call graph (shared callers), high
 // pdb params: arInfo
 // pdb locals: pc
-void FUN_00c89c80_obj::CopyFromSource(unsigned int arInfo)
+void bhkConstraint::CopyFromSource(unsigned int arInfo)
 {
     if (this && *(void**)((char*)this + 8))
     {
         void* p = *(void**)((char*)this + 8);
-        ((FUN_009ba5f0_shell*)arInfo)->SetChildObject(*(int*)((char*)p + 0xc));
+        ((hkConstraintCinfo_Class*)arInfo)->SetChildObject(*(int*)((char*)p + 0xc));
         *(int*)((char*)arInfo + 0xc) = *(int*)((char*)p + 0x14);
         *(int*)((char*)arInfo + 0x10) = *(int*)((char*)p + 0x18);
         *(unsigned int*)((char*)arInfo + 8) = *(unsigned char*)((char*)p + 0x1c);
     }
     else
     {
-        ((FUN_009ba5f0_shell*)arInfo)->SetChildObject(0);
+        ((hkConstraintCinfo_Class*)arInfo)->SetChildObject(0);
         *(int*)((char*)arInfo + 0xc) = 0;
         *(int*)((char*)arInfo + 0x10) = 0;
     }
 }
 
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 
 struct KeyPair
 {
@@ -71,7 +72,7 @@ struct KeyPair
 
     static void* operator new(unsigned int auiSize) throw()
     {
-        return DAT_011f6238.Allocate(auiSize);
+        return g_memoryManager_011f6238_2.Allocate(auiSize);
     }
 
     KeyPair(void* apFirst, void* apSecond) throw() : m_pFirst(apFirst), m_pSecond(apSecond)
@@ -89,7 +90,7 @@ struct KeyPairArray : NiTPrimitiveArray<KeyPair*>
 };
 
 // @fnv 0x00a41520
-// src: COMMUNITY 0x00a41520
+// src: XBOX_RETAIL_PDB 0x00a41520
 // pdb: BSAnimNoteListener::Register | BSAnimNoteListener.obj | retail, upstream name already matches, high
 // pdb params: aeType, apReceiver
 // pdb locals: bret, pReceiverType
@@ -129,12 +130,12 @@ void __cdecl DeleteNiNodePointerArray(NiPointer<NiNode>* pNodePointerArray)
     }
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int auiSize);
-void __cdecl _NiFree_00aa10f0(void* apMemory);
+void* __cdecl NiMalloc_00aa1070(unsigned int auiSize);
+void __cdecl NiFree_00aa10f0(void* apMemory);
 
 template <> inline KeyPair** NiTMallocInterface<KeyPair*>::Allocate(unsigned int auiCount)
 {
-    return (KeyPair**)_NiMalloc_00aa1070(sizeof(KeyPair*) * auiCount);
+    return (KeyPair**)NiMalloc_00aa1070(sizeof(KeyPair*) * auiCount);
 }
 
 // Resizes the key-pair array to auiNewSize, clearing dropped entries, reallocating, copying old entries and freeing the old buffer.
@@ -175,7 +176,7 @@ template <> void NiTArray<KeyPair*, NiTMallocInterface<KeyPair*> >::SetSize(unsi
         this->m_pBase = 0;
     }
 
-    _NiFree_00aa10f0(oldEntries);
+    NiFree_00aa10f0(oldEntries);
 }
 
 // Stores the entry pointer at the given index, growing the count and adjusting the non-null entry counter when the slot's nullness changes.
@@ -229,6 +230,7 @@ struct C89CD0Holder
 };
 
 // @fnv 0x00c89cd0
+// src: XBOX_RETAIL_PDB 0x00c89cd0
 // pdb: bhkConstraint::SetEntityA | bhkConstraint.obj | retail, vtable slot, high
 // pdb params: apEntity
 // pdb locals: pc
@@ -245,10 +247,10 @@ void C89CD0Holder::ProcessTarget(void* apEntity)
 
 struct Target
 {
-    void UpdateState_00c89bf0(void* apArg);
+    void SetReferencedObject(void* apArg);
 };
 
-struct FUN_00c89cf0_cls
+struct bhkConstraint_View
 {
     int unk00;
     int unk04;
@@ -258,15 +260,16 @@ struct FUN_00c89cf0_cls
 };
 
 // @fnv 0x00c89cf0
+// src: XBOX_RETAIL_PDB 0x00c89cf0
 // pdb: bhkConstraint::SetEntityB | bhkConstraint.obj | retail, vtable slot, high
 // pdb params: apEntity
 // pdb locals: pc
-void FUN_00c89cf0_cls::DispatchToTarget(void* apEntity)
+void bhkConstraint_View::DispatchToTarget(void* apEntity)
 {
     if (this != 0)
     {
         if (m_pFlagTarget != 0)
-            m_pFlagTarget->UpdateState_00c89bf0(apEntity);
+            m_pFlagTarget->SetReferencedObject(apEntity);
     }
 }
 
@@ -357,23 +360,23 @@ template <> void NiTArray<ObjectPtr, NiTNewInterface<ObjectPtr> >::SetSize(unsig
     ReleaseObjectArray(pSaveBase);
 }
 
-extern char* DAT_0109b220;
-extern long DAT_011f4400;
+extern char* ms_pcEmptyString_0109b220_2;
+extern long ms_lObjectCount_011f4400;
 void __cdecl NiShaderFactory_ReleaseGlobalShaderConstant(char** kKey);
 
 inline __declspec(nothrow) NiFixedString::NiFixedString(const NiFixedString& o)
 {
-    if (o.m_kHandle != DAT_0109b220)
+    if (o.m_kHandle != ms_pcEmptyString_0109b220_2)
         InterlockedIncrement((long*)(o.m_kHandle - 8));
     m_kHandle = o.m_kHandle;
 }
 inline NiFixedString::~NiFixedString()
 {
-    if (m_kHandle != DAT_0109b220)
+    if (m_kHandle != ms_pcEmptyString_0109b220_2)
         InterlockedDecrement((long*)(m_kHandle - 8));
 }
 
-struct S_00e87690_Com
+struct DestroyShaderConstantMap_Com
 {
     virtual long __stdcall v0() throw();
     virtual long __stdcall v1() throw();
@@ -393,7 +396,7 @@ template <> inline ShaderEntryArray::~NiTArray() throw()
 
 inline NiRefObject::~NiRefObject() throw()
 {
-    InterlockedDecrement(&DAT_011f4400);
+    InterlockedDecrement(&ms_lObjectCount_011f4400);
 }
 
 // The shader-map base adds its program-type word at +8 to NiRefObject's vtable and reference count.
@@ -403,22 +406,23 @@ struct ShaderConstantMapBase : NiRefObject
     virtual ~ShaderConstantMapBase() throw() {}
 };
 
-struct FUN_00e87690 : ShaderConstantMapBase
+struct NiD3DShaderConstantMap_View : ShaderConstantMapBase
 {
     ShaderEntryArray a1;
     ShaderEntryArray a2;
     int unk2c;
     int unk30;
     int unk34;
-    S_00e87690_Com* unk38;
+    DestroyShaderConstantMap_Com* unk38;
     int unk3c;
     int unk40;
-    virtual ~FUN_00e87690() throw();
+    virtual ~NiD3DShaderConstantMap_View() throw();
 };
 
 // Walks a1 and a2 entries, adjusting refcounts and calling RemoveGlobalConstant on the name for flag type 4, then clears unk3c, releases unk38 and zeros unk40.
 // @fnv 0x00e87690
-FUN_00e87690::~FUN_00e87690() throw()
+// src: GUESS 0x00e87690 (confidence: medium)
+NiD3DShaderConstantMap_View::~NiD3DShaderConstantMap_View() throw()
 {
     for (unsigned int i = 0; i < a1.m_usMaxSize; i++)
     {
@@ -456,7 +460,7 @@ FUN_00e87690::~FUN_00e87690() throw()
     unk40 = 0;
 }
 
-struct FUN_00e878c0_cls
+struct NiD3DShaderConstantMap
 {
     int unk00;
     int unk04;
@@ -476,12 +480,12 @@ struct FUN_00e878c0_cls
     int NiD3DShaderConstantMap_InsertEntry(NiShaderConstantMapEntry* pkEntry);
 };
 
-// Holds a reference on apObj while calling FUN_00e87800 on the sub-object at unk0c; sets m_34 to 0x30 if it returns -1, and returns m_34.
+// Holds a reference on apObj while calling AddFirstEmpty on the sub-object at unk0c; sets m_34 to 0x30 if it returns -1, and returns m_34.
 // @fnv 0x00e878c0
-// src: COMMUNITY 0x00e878c0
+// src: XBOX_RETAIL_PDB 0x00e878c0
 // pdb: NiD3DShaderConstantMap::InsertEntry | NiD3DShaderConstantMap.obj | retail, upstream name already matches, high
 // pdb params: pkEntry
-int FUN_00e878c0_cls::NiD3DShaderConstantMap_InsertEntry(NiShaderConstantMapEntry* pkEntry)
+int NiD3DShaderConstantMap::NiD3DShaderConstantMap_InsertEntry(NiShaderConstantMapEntry* pkEntry)
 {
     NiShaderConstantMapEntry* pObj = pkEntry;
     *(NiShaderConstantMapEntry* volatile*)&pkEntry = pObj;
@@ -502,9 +506,9 @@ int FUN_00e878c0_cls::NiD3DShaderConstantMap_InsertEntry(NiShaderConstantMapEntr
     return m_34;
 }
 
-namespace fnv_00e87920 {
+namespace fnv_InsertDefinedEntry {
 
-struct FUN_00e87920_cls
+struct InsertDefinedEntry_Class
 {
     int unk00;
     int unk04;
@@ -521,15 +525,15 @@ struct FUN_00e87920_cls
     int unk30;
     int m_34;
 
-    int NiD3DShaderConstantMap_InsertEntry_00e87920(NiShaderConstantMapEntry* apObj);
+    int InsertDefinedEntry(NiShaderConstantMapEntry* apObj);
 };
 
-// Holds a reference on apObj while calling FUN_00e87800 on the sub-object at unk1c; sets m_34 to 0x30 if it returns -1, and returns m_34.
+// Holds a reference on apObj while calling AddFirstEmpty on the sub-object at unk1c; sets m_34 to 0x30 if it returns -1, and returns m_34.
 // @fnv 0x00e87920
-// src: GAMEBRYO_LIB 0x00e87920
+// src: GUESS 0x00e87920 (confidence: medium)
 // pdb: NiD3DShaderConstantMap::InsertDefinedEntry | NiD3DShaderConstantMap.obj | debug, object-file run extension, low
 // pdb params: pkEntry
-int FUN_00e87920_cls::NiD3DShaderConstantMap_InsertEntry_00e87920(NiShaderConstantMapEntry* apObj)
+int InsertDefinedEntry_Class::InsertDefinedEntry(NiShaderConstantMapEntry* apObj)
 {
     NiShaderConstantMapEntry* pObj = apObj;
     *(NiShaderConstantMapEntry* volatile*)&apObj = pObj;
@@ -549,7 +553,7 @@ int FUN_00e87920_cls::NiD3DShaderConstantMap_InsertEntry_00e87920(NiShaderConsta
     }
     return m_34;
 }
-}  // namespace fnv_00e87920
+}  // namespace fnv_InsertDefinedEntry
 
 class TextureMapTransform
 {
@@ -575,7 +579,7 @@ class TextureMapTransform
 
     static void* operator new(size_t size) throw()
     {
-        return DAT_011f6238.Allocate(size);
+        return g_memoryManager_011f6238_2.Allocate(size);
     }
     TextureMapTransform(const NiPoint2& kTranslate, float m_fRotation, const NiPoint2& kScale,
                        const NiPoint2& kTargetCenter, int eMethod) throw();
@@ -628,12 +632,12 @@ NiTexturingProperty::Map::Map(const Map& kMap) : m_uFlags(kMap.m_uFlags), m_spTe
 }
 
 #include <string.h>
-void __cdecl FUN_00ec61c0(void* apDst, int aiValue, unsigned int auiSize);
+void __cdecl _fnv_zlib_memset_00ec61c0(void* apDst, int aiValue, unsigned int auiSize);
 
-struct FUN_004eba20
+struct ConstructImageSpaceEffectParam_Class
 {
-    FUN_004eba20();
-    virtual ~FUN_004eba20();
+    ConstructImageSpaceEffectParam_Class();
+    virtual ~ConstructImageSpaceEffectParam_Class();
     int unk04;
     int unk08;
     int unk0c;
@@ -673,8 +677,8 @@ template <class T> struct TFixedArray
     int unk0c;
     TFixedArray(unsigned int uiSize) : m_uiSize(uiSize), unk0c(0)
     {
-        m_pData = (T*)_NiMalloc_00aa1070(uiSize * sizeof(T));
-        FUN_00ec61c0(m_pData, 0, m_uiSize * sizeof(T));
+        m_pData = (T*)NiMalloc_00aa1070(uiSize * sizeof(T));
+        _fnv_zlib_memset_00ec61c0(m_pData, 0, m_uiSize * sizeof(T));
     }
     virtual ~TFixedArray();
 };
@@ -692,7 +696,7 @@ struct ColorA
     {}
 };
 
-struct FUN_00b8a9e0 : FUN_004eba20
+struct ImageSpaceShaderParam : ConstructImageSpaceEffectParam_Class
 {
     int m_24;
     int m_28;
@@ -708,15 +712,16 @@ struct FUN_00b8a9e0 : FUN_004eba20
     NiTPrimitiveArray<int> m_68;
     RenderStateGroup<int> m_78;
 
-    FUN_00b8a9e0();
-    virtual ~FUN_00b8a9e0();
+    ImageSpaceShaderParam();
+    virtual ~ImageSpaceShaderParam();
 };
 
 // Zero-initializes m_24, m_28, m_3c, m_40, m_44, m_48 and the m_abFlags array; other members use their default constructors.
 // @fnv 0x00b8a9e0
+// src: XBOX_RETAIL_PDB 0x00b8a9e0
 // pdb: ImageSpaceShaderParam::ImageSpaceShaderParam | ImageSpaceShaderParam.obj | retail, call graph, high
 // pdb locals: i
-FUN_00b8a9e0::FUN_00b8a9e0() : m_24(0), m_28(0), m_3c(0), m_40(0), m_44(0), m_48(0)
+ImageSpaceShaderParam::ImageSpaceShaderParam() : m_24(0), m_28(0), m_3c(0), m_40(0), m_44(0), m_48(0)
 {
     memset(m_abFlags, 0, sizeof(m_abFlags));
 }
@@ -725,10 +730,10 @@ FUN_00b8a9e0::FUN_00b8a9e0() : m_24(0), m_28(0), m_3c(0), m_40(0), m_44(0), m_48
 
 typedef NiPointer<NiGeometry> GeometryPtr;
 
-GeometryPtr* FUN_00c1d740(unsigned int ItemUpdateArray);
+GeometryPtr* Allocate_00c1d740(unsigned int ItemUpdateArray);
 void ReleaseObjectArray(GeometryPtr* pBase);
 
-// Sets the array capacity to uiMaxSize, clearing entries past it, copying entries into a new buffer from FUN_00c1d740 and releasing the old buffer.
+// Sets the array capacity to uiMaxSize, clearing entries past it, copying entries into a new buffer from Allocate_00c1d740 and releasing the old buffer.
 // @fnv 0x00c1e9a0
 // pdb: NiPSysMeshEmitter::IsEqual | NiPSysMeshEmitter.obj | debug, object-file run extension, low
 // pdb params: pkObject
@@ -756,7 +761,7 @@ template <> void NiTArray<GeometryPtr, NiTNewInterface<GeometryPtr> >::SetSize(u
     this->m_usMaxSize = (unsigned short)uiCapacity;
     if (uiCapacity > 0)
     {
-        this->m_pBase = FUN_00c1d740(this->m_usMaxSize);
+        this->m_pBase = Allocate_00c1d740(this->m_usMaxSize);
         for (i = 0; i < this->m_usSize; i++)
             this->m_pBase[i] = pSaveBase[i];
         for (i = this->m_usSize; i < this->m_usMaxSize; i++)
@@ -769,15 +774,15 @@ template <> void NiTArray<GeometryPtr, NiTNewInterface<GeometryPtr> >::SetSize(u
     ReleaseObjectArray(pSaveBase);
 }
 
-void __cdecl FUN_00aa1460(void* apSelf, unsigned int auiSize);
+void __cdecl _delete_00aa1460(void* apSelf, unsigned int auiSize);
 void __cdecl NiShaderFactory_ReleaseGlobalShaderConstant(void** kKey);
 
-struct FUN_00e7de30_cls
+struct UpdateReferenceState_Class
 {
-    void UpdateReferenceState_00e7de30();
+    void UpdateReferenceState();
 };
 
-struct FUN_00e891f0_cls
+struct NiD3DTextureStageGroup_RemoveAllStageStates_Class
 {
     void NiD3DTextureStageGroup_RemoveAllStageStates();
     void ClearFields();
@@ -787,7 +792,7 @@ struct GlobalRefOwner
 {
     void FindOrAdd(void* apRef);
 };
-extern GlobalRefOwner* DAT_0126f6cc;
+extern GlobalRefOwner* g_pStagePool;
 
 struct RefHolder
 {
@@ -796,13 +801,13 @@ struct RefHolder
     void* m_08;
 };
 
-struct FUN_00e7ecd0_cls
+struct NiD3DTextureStage
 {
     int unk00;
     int m_04;
     void* m_08;
     int m_0c;
-    FUN_00e891f0_cls* m_10;
+    NiD3DTextureStageGroup_RemoveAllStageStates_Class* m_10;
     int m_14;
     RefHolder* m_18;
     int unk1C;
@@ -828,22 +833,22 @@ struct FUN_00e7ecd0_cls
     void NiD3DTextureStage_ReturnStageToPool();
 };
 
-// If m_5f is 0, calls FUN_00e7de30 then FUN_00aa1460(this, 0x68); otherwise resets m_10, m_18 and other fields and passes this to DAT_0126f6cc->FindOrAdd.
+// If m_5f is 0, calls UpdateReferenceState then _delete_00aa1460(this, 0x68); otherwise resets m_10, m_18 and other fields and passes this to g_pStagePool->FindOrAdd.
 // @fnv 0x00e7ecd0
-// src: COMMUNITY 0x00e7ecd0
+// src: XBOX_DEBUG_PDB 0x00e7ecd0
 // pdb: NiD3DTextureStage::ReturnStageToPool | NiD3DTextureStage.obj | debug, upstream name already matches, high
-void FUN_00e7ecd0_cls::NiD3DTextureStage_ReturnStageToPool()
+void NiD3DTextureStage::NiD3DTextureStage_ReturnStageToPool()
 {
     void* ref;
 
     if (m_5f == 0)
     {
-        ((FUN_00e7de30_cls*)this)->UpdateReferenceState_00e7de30();
-        FUN_00aa1460(this, 0x68);
+        ((UpdateReferenceState_Class*)this)->UpdateReferenceState();
+        _delete_00aa1460(this, 0x68);
         return;
     }
 
-    FUN_00e891f0_cls* obj = m_10;
+    NiD3DTextureStageGroup_RemoveAllStageStates_Class* obj = m_10;
     m_08 = 0;
     obj->NiD3DTextureStageGroup_RemoveAllStageStates();
     m_10->ClearFields();
@@ -851,13 +856,13 @@ void FUN_00e7ecd0_cls::NiD3DTextureStage_ReturnStageToPool()
     RefHolder* holder = m_18;
     if (holder != 0)
     {
-        if (holder->m_08 != DAT_0109b220)
+        if (holder->m_08 != ms_pcEmptyString_0109b220_2)
         {
             InterlockedIncrement((LONG*)((char*)holder->m_08 - 8));
         }
         ref = holder->m_08;
         NiShaderFactory_ReleaseGlobalShaderConstant(&ref);
-        if (ref != DAT_0109b220)
+        if (ref != ms_pcEmptyString_0109b220_2)
         {
             InterlockedDecrement((LONG*)((char*)ref - 8));
         }
@@ -871,7 +876,7 @@ void FUN_00e7ecd0_cls::NiD3DTextureStage_ReturnStageToPool()
     m_5e = 0;
 
     ref = this;
-    DAT_0126f6cc->FindOrAdd(&ref);
+    g_pStagePool->FindOrAdd(&ref);
 }
 
 NiPointer<NiShaderConstantMapEntry>* AllocateGOArray(unsigned int auiCount);
@@ -919,7 +924,7 @@ template <> void ShaderEntryArray::SetSize(unsigned int uiMaxSize)
     DeleteNiNodePointerArray(pSaveBase);
 }
 
-struct S_00e98aa0_Holder
+struct SetObject_Holder
 {
     NiPointer<NiRefObject> m_sp0;
     NiPointer<NiRefObject> m_sp4;
@@ -930,7 +935,7 @@ struct S_00e98aa0_Holder
 // @fnv 0x00e98aa0
 // pdb: NiD3DShaderConstantManager::GetVertexShaderConstantB | NiD3DShaderConstantManager.obj | debug, object-file run extension, low
 // pdb params: uiStartRegister, pbConstantData, uiBoolCount
-void S_00e98aa0_Holder::SetObject(NiRefObject* apRefObj)
+void SetObject_Holder::SetObject(NiRefObject* apRefObj)
 {
     m_sp0 = apRefObj;
     m_sp4 = 0;
@@ -946,6 +951,7 @@ inline unsigned int NiTArray<T, TAlloc>::SetAtGrow(unsigned int uiSlot, const T&
 }
 
 // @fnv 0x00c1f360
+// src: XBOX_RETAIL_PDB 0x00c1f360
 // pdb: NiTArray<NiPointer<NiGeometry>,NiTNewInterface<NiPointer<NiGeometry> > >::AddFirstEmpty | NiPSysMeshEmitter.obj | retail, call graph, high
 // pdb params: element
 // pdb locals: i

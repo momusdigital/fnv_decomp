@@ -17,38 +17,38 @@ extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 #pragma intrinsic(memcpy)
 
 // @fnv 0x00884c60
-// src: COMMUNITY 0x00884c60
+// src: XBOX_DEBUG_PDB 0x00884c60
 // pdb: Actor::ClearMoveModeAll | Actor.obj | debug, upstream name already matches, high
 void Actor::ClearMoveModeAll()
 {
     StopMoving();
 }
 
-struct FUN_00885a30_Class
+struct IsFlag20000000Set_Class
 {
     bool __thiscall IsFlag20000000Set();
 };
 
 // @fnv 0x00885a30
-bool FUN_00885a30_Class::IsFlag20000000Set()
+bool IsFlag20000000Set_Class::IsFlag20000000Set()
 {
     return ((*(int*)((char*)this + 8)) & 0x20000000) ? true : false;
 }
 
-struct FUN_00888a20_Class
+struct SetFloats_Class
 {
     void SetFloats(float a, float b);
 };
 
 // Stores two float arguments at offsets 0x150 and 0x154 of this object.
 // @fnv 0x00888a20
-void FUN_00888a20_Class::SetFloats(float afFirst, float afSecond)
+void SetFloats_Class::SetFloats(float afFirst, float afSecond)
 {
     *(float*)((char*)this + 0x150) = afFirst;
     *(float*)((char*)this + 0x154) = afSecond;
 }
 
-struct FUN_00888a70_class
+struct bhkRagdollController_GetEyeAngles_Class
 {
     void __thiscall bhkRagdollController_GetEyeAngles(float* a, float* b);
 };
@@ -56,29 +56,29 @@ struct FUN_00888a70_class
 // Reads the two floats at offsets 0x19c and 0x1a0 of this object and writes them to the output pointers.
 // @fnv 0x00888a70
 // src: COMMUNITY 0x00888a70
-void __thiscall FUN_00888a70_class::bhkRagdollController_GetEyeAngles(float* a, float* b)
+void __thiscall bhkRagdollController_GetEyeAngles_Class::bhkRagdollController_GetEyeAngles(float* a, float* b)
 {
     *a = *(float*)((char*)this + 0x19c);
     *b = *(float*)((char*)this + 0x1a0);
 }
 
-struct FUN_00888aa0_Class
+struct ClearField23C_Class
 {
     void ClearField23C();
 };
 
 // @fnv 0x00888aa0
-void FUN_00888aa0_Class::ClearField23C()
+void ClearField23C_Class::ClearField23C()
 {
     *(float*)((char*)this + 0x23c) = 0.0f;
 }
 
-struct FUN_00620760_class
+struct SetValue_Class
 {
     void SetFlags(int, int);
 };
 
-struct FUN_00891130_class
+struct TargetEntry
 {
     void TargetEntry_SetHit(unsigned char abTF);
 };
@@ -87,24 +87,24 @@ struct FUN_00891130_class
 // src: XBOX_DEBUG_PDB 0x00891130
 // pdb: TargetEntry::SetHit | Actor.obj | debug, call graph, high
 // pdb params: abTF
-void FUN_00891130_class::TargetEntry_SetHit(unsigned char abTF)
+void TargetEntry::TargetEntry_SetHit(unsigned char abTF)
 {
-    ((FUN_00620760_class*)((char*)this + 0x10))->SetFlags(1, (int)abTF);
+    ((SetValue_Class*)((char*)this + 0x10))->SetFlags(1, (int)abTF);
 }
 
 
-struct FUN_008859e0_Class
+struct CanChildUseObject_Class
 {
     bool __thiscall Actor_CanChildUseObject(TESObject* apObjectRef);
 };
 
 // Returns true unless the next form's type is 0x15, 0x27 or 0x30, in which case it returns the result of IsFlag20000000Set on that form.
 // @fnv 0x008859e0
-// src: XBOX_PDB 0x008859e0
+// src: XBOX_DEBUG_PDB 0x008859e0
 // pdb: Actor::CanChildUseObject | Actor.obj | debug, upstream name already matches, high
 // pdb params: apObjectRef
 // pdb locals: bcanuseit
-bool __thiscall FUN_008859e0_Class::Actor_CanChildUseObject(TESObject* apObjectRef)
+bool __thiscall CanChildUseObject_Class::Actor_CanChildUseObject(TESObject* apObjectRef)
 {
     bool result = true;
     switch (apObjectRef->GetNext()->FNV_GetFormType())
@@ -112,26 +112,26 @@ bool __thiscall FUN_008859e0_Class::Actor_CanChildUseObject(TESObject* apObjectR
     case 0x15:
     case 0x27:
     case 0x30:
-        result = ((FUN_00885a30_Class*)apObjectRef->GetNext())->IsFlag20000000Set();
+        result = ((IsFlag20000000Set_Class*)apObjectRef->GetNext())->IsFlag20000000Set();
         break;
     }
     return result;
 }
 
-struct FUN_008c1be0_Class
+struct bhkTTNode_TESObjectREFR_GetFlags_Class
 {
     unsigned int bhkTTNode_TESObjectREFR_GetFlags(unsigned int);
 };
-struct FUN_00891150_Class
+struct TargetEntry_View
 {
     bool TargetEntry_QHit();
 };
 // @fnv 0x00891150
-// src: XBOX_PDB 0x00891150
+// src: XBOX_DEBUG_PDB 0x00891150
 // pdb: TargetEntry::QHit | Actor.obj | debug, upstream name already matches, high
-bool FUN_00891150_Class::TargetEntry_QHit()
+bool TargetEntry_View::TargetEntry_QHit()
 {
-    return ((FUN_008c1be0_Class*)((char*)this + 0x10))->bhkTTNode_TESObjectREFR_GetFlags(1) != 0;
+    return ((bhkTTNode_TESObjectREFR_GetFlags_Class*)((char*)this + 0x10))->bhkTTNode_TESObjectREFR_GetFlags(1) != 0;
 }
 
 void* operator new(unsigned int);
@@ -150,7 +150,7 @@ struct LocationDescriptor
 };
 
 // @fnv 0x008984c0
-// src: COMMUNITY 0x008984c0
+// src: XBOX_RETAIL_PDB 0x008984c0
 // pdb: Actor::InitiateSurfacePackage | Actor.obj | retail, upstream name already matches, high
 // pdb locals: ploc, ppack
 void TESObjectREFR::Actor_InitiateSurfacePackage()
@@ -174,7 +174,7 @@ void TESObjectREFR::Actor_InitiateSurfacePackage()
 }
 
 class B5512Target;
-class FUN_00884ae0_cls;
+class Actor_View;
 class B5512Target
 {
   public:
@@ -318,9 +318,9 @@ class B5512Target
     virtual void v89();
     virtual void v8a();
     virtual B5512Target* v8b();
-    int FUN_0041ca90();
+    int GetPackType_Class();
 };
-class FUN_00884ae0_cls
+class Actor_View
 {
   public:
     int unk00;
@@ -353,16 +353,16 @@ class FUN_00884ae0_cls
     bool Actor_IsFightingOrAlarmed();
 };
 // @fnv 0x00884ae0
-// src: COMMUNITY 0x00884ae0
+// src: XBOX_RETAIL_PDB 0x00884ae0
 // pdb: Actor::IsFightingOrAlarmed | Actor.obj | retail, upstream name already matches, high
 // pdb locals: ppackage, bretval
-bool FUN_00884ae0_cls::Actor_IsFightingOrAlarmed()
+bool Actor_View::Actor_IsFightingOrAlarmed()
 {
     bool result = false;
     B5512Target* t = (m_pFlagTarget != 0) ? m_pFlagTarget->v8b() : 0;
     if (t != 0)
     {
-        if (t->FUN_0041ca90() == 0x12 || t->FUN_0041ca90() == 0x15)
+        if (t->GetPackType_Class() == 0x12 || t->GetPackType_Class() == 0x15)
         {
             result = true;
         }
@@ -370,12 +370,12 @@ bool FUN_00884ae0_cls::Actor_IsFightingOrAlarmed()
     return result;
 }
 
-struct FUN_004939d0_Class
+struct Animation_View
 {
     void __thiscall Animation_UpdateMovementNoWorldUpdate(void*);
 };
 
-struct FUN_008885a0_Class
+struct UpdateAnimationMovement_Class
 {
     virtual void d000();
     virtual void d001();
@@ -498,16 +498,16 @@ struct FUN_008885a0_Class
     virtual void d118();
     virtual void d119();
     virtual void d120();
-    virtual FUN_004939d0_Class* FUN_008885a0_Get();
+    virtual Animation_View* UpdateAnimationMovement_Get();
 
     void __thiscall Actor_UpdateAnimMovement();
 };
 
 // @fnv 0x008885a0
-// src: COMMUNITY 0x008885a0
-void __thiscall FUN_008885a0_Class::Actor_UpdateAnimMovement()
+// src: GUESS 0x008885a0 (confidence: high)
+void __thiscall UpdateAnimationMovement_Class::Actor_UpdateAnimMovement()
 {
-    FUN_004939d0_Class* result = FUN_008885a0_Get();
+    Animation_View* result = UpdateAnimationMovement_Get();
     if (result)
         result->Animation_UpdateMovementNoWorldUpdate(this);
 }
@@ -531,7 +531,7 @@ struct AnimGroup
 };
 struct AnimSequence
 {
-    AnimGroup* FUN_0048f7f0();
+    AnimGroup* BSAnimGroupSequence_GetAnimGroup();
 };
 struct AnimView
 {
@@ -543,19 +543,19 @@ struct NodeView
     const Bound& NiAVObject_GetWorldBound();
     float NiAVObject_GetWorldScale();
     NodeView* NiNode_GetAtChecked(int);
-    NodeView* FUN_0043b4a0(int);
-    MeshParts* FUN_00a5bdd0(const NiFixedString&);
+    NodeView* NiNode_GetAt(int);
+    MeshParts* NiObjectNET_GetExtraData(const NiFixedString&);
 };
 struct BipedView
 {
-    NodeView* FUN_004ab230();
+    NodeView* GetBoneNode();
 };
 struct EffectView
 {
     float BGSImpactData_GetDecalMinWidth();
     float BGSImpactData_GetDecalMaxWidth();
-    float FUN_004a40e0();
-    float FUN_00598040();
+    float GetHealthRegeneration_Class();
+    float GetScale_00598040();
     float TESCombatStyle_GetWeaponMinRangeMult();
     bool CallMemberAtOffset54();
     bool BGSImpactData_GetIsAlphaBlend();
@@ -564,11 +564,11 @@ struct EffectView
 // 0x0058e9d0 selects BGSImpactData by material; 0x006733e0 returns its decal texture set.
 struct MaterialImpactRecord : EffectView
 {
-    EffectView* FUN_006733e0();
+    EffectView* GetParentQuest_006733e0();
 };
 struct EffectList
 {
-    MaterialImpactRecord* FUN_0058e9d0(int);
+    MaterialImpactRecord* GetImpactData(int);
 };
 struct WeaponView
 {
@@ -597,7 +597,7 @@ struct HitSource
     NiPoint3 normal;
 };
 struct BaseData;
-struct FUN_004a37b0;
+struct ConstructDecalCreationData_Class;
 struct AppliedEffect;
 struct ProcessView
 {
@@ -713,9 +713,9 @@ struct ProcessView
 };
 struct AppliedEffect
 {
-    void TESObjectCELL_AddDecal(FUN_004a37b0*, int, char);
+    void TESObjectCELL_AddDecal(ConstructDecalCreationData_Class*, int, char);
 };
-struct FUN_004a37b0
+struct ConstructDecalCreationData_Class
 {
     NiPoint3 point, normal;
     int unk18, unk1c, unk20, unk24;
@@ -730,7 +730,7 @@ struct FUN_004a37b0
     int unk6c;
     unsigned char f70, f71, f72, f73, f74, f75, f76, f77, f78, f79, f7a, f7b;
     int unk7c;
-    FUN_004a37b0();
+    ConstructDecalCreationData_Class();
 };
 struct BaseData
 {
@@ -1082,101 +1082,101 @@ struct SpellActor
     int unk60;
     int unk64;
     OwnerInfo* owner;
-    TESActorBase* FUN_004181e0();
-    ProcessView* FUN_008d8520();
+    TESActorBase* Actor_GetActorBase();
+    ProcessView* BSShaderNoLightingProperty_GetBaseTexture();
     NiPoint3 GetNodePosition(bool);
     BipedView* GetBiped(bool, bool);
     bool PlayerCharacter_Is3rdPerson();
     AnimView* PlayerCharacter_GetAnimation();
     AnimView* Actor_GetAnimation();
-    AppliedEffect* FUN_008d6f30();
+    AppliedEffect* GetParentCell_008d6f30_2();
     void Actor_CreateBloodOnWeapon(float, HitSource*, SpellActor*);
 };
 struct TargetView
 {
-    BaseData* FUN_004181e0();
+    BaseData* Actor_GetActorBase();
     bool Actor_IsPowerArmorHelmetWorn();
     bool Actor_IsPowerBodyArmorWorn();
 };
 struct WeaponHolder
 {
-    WeaponView* FUN_0044ddc0();
+    WeaponView* GetFlags_0044ddc0_2();
 };
 struct BoolSetting
 {
-    bool* FUN_00408d60();
+    bool* Bool_00408d60();
 };
 struct FloatSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern BoolSetting DAT_011df7f8;
-extern FloatSetting DAT_011df748;
-extern SpellActor* DAT_011dea3c;
-float BSMAX_00404010(float, float);
-float FUN_00476b70(float, float);
-float FUN_00406cc0(float);
+extern BoolSetting bDisableAllGore_011df7f8;
+extern FloatSetting fMinBloodDamage;
+extern SpellActor* g_thePlayer_011dea3c_2;
+float PrjMax_00404010(float, float);
+float RandomFloat_00476b70(float, float);
+float floor_00406cc0(float);
 float RandomFloatTwoPi();
-unsigned int FUN_00944460(int, int);
+unsigned int RandomInt(int, int);
 // @fnv 0x0088fb00
-// src: XBOX_PDB 0x0088fb00
+// src: XBOX_RETAIL_PDB 0x0088fb00
 // pdb: Actor::CreateBloodOnWeapon | Actor.obj | retail, string-set bridge, high
 // pdb params: afDamage, apHitData, apTarget
 // pdb locals: bhitHead, bpowerArmorOnTarget, pbodyPart, pcreature, iindex, bbloodyMess, pbodyPartData, pset, pimpactdata, pprocess, pimpactSet, eimpactMaterial, pcurrweapon, pweaponBone, csubtex, frotation, data, fdecalSize, bloodvector, kdummyorigin, radius, pcloneweap, kpos, kBloodDirection ...
 void SpellActor::Actor_CreateBloodOnWeapon(float afDamage, HitSource* apHitData, SpellActor* apTarget)
 {
-    TESCreature* creature5 = dynamic_cast<TESCreature*>(FUN_004181e0());
-    if (((creature5 && creature5->IsHumanoidCreature()) || isCreature()) && *DAT_011df7f8.FUN_00408d60())
+    TESCreature* creature5 = dynamic_cast<TESCreature*>(Actor_GetActorBase());
+    if (((creature5 && creature5->IsHumanoidCreature()) || isCreature()) && *bDisableAllGore_011df7f8.Bool_00408d60())
         return;
     bool specialTmp = apHitData->node && ((ValueView*)((char*)apHitData->node + 0xa4))->get(55) > 0 ? true : false;
     int index7 = -1;
-    ProcessView* process = FUN_008d8520();
+    ProcessView* process = BSShaderNoLightingProperty_GetBaseTexture();
     bool alternateVal = apHitData && (apHitData->kind == 1 || apHitData->kind == 2);
     bool invalid3 = alternateVal ? ((TargetView*)apTarget)->Actor_IsPowerArmorHelmetWorn() : ((TargetView*)apTarget)->Actor_IsPowerBodyArmorWorn();
-    int type = invalid3 ? 4 : ((const TESActorBaseData*)((char*)apTarget->FUN_004181e0() + 0x30))->GetBloodImpactMaterial();
-    EquipmentView* equipment3 = apTarget ? ((TargetView*)apTarget)->FUN_004181e0()->equipment() : 0;
+    int type = invalid3 ? 4 : ((const TESActorBaseData*)((char*)apTarget->Actor_GetActorBase() + 0x30))->GetBloodImpactMaterial();
+    EquipmentView* equipment3 = apTarget ? ((TargetView*)apTarget)->Actor_GetActorBase()->equipment() : 0;
     InventoryView* item = equipment3 ? equipment3->GetValueByIndex(apHitData->kind) : 0;
     EffectList* effects2 = item ? item->GetAVEffect() : 0;
-    MaterialImpactRecord* _projectile = effects2 ? effects2->FUN_0058e9d0(type) : 0;
-    EffectView* effect = _projectile ? _projectile->FUN_006733e0() : 0;
+    MaterialImpactRecord* _projectile = effects2 ? effects2->GetImpactData(type) : 0;
+    EffectView* effect = _projectile ? _projectile->GetParentQuest_006733e0() : 0;
     if (apHitData && apTarget && effect && !invalid3 && !process->blocked())
     {
         NodeView* node2;
         node2 = process ? node2 = process->getNode(mode()) : 0;
-        WeaponView* weapon = owner->weapon() ? owner->weapon()->FUN_0044ddc0() : 0;
-        if (node2 && weapon && !weapon->TESObjectWEAP_IsRangedWeapon() && afDamage > BSMAX_00404010(1.0f, *DAT_011df748.Setting_Float_00403e20()))
+        WeaponView* weapon = owner->weapon() ? owner->weapon()->GetFlags_0044ddc0_2() : 0;
+        if (node2 && weapon && !weapon->TESObjectWEAP_IsRangedWeapon() && afDamage > PrjMax_00404010(1.0f, *fMinBloodDamage.Float_00403e20()))
         {
             NodeView* other_2 = 0;
             NiPoint3 point, playerNormal4, FlushUsageData;
             float scale = 0.0f;
-            if (this == DAT_011dea3c)
+            if (this == g_thePlayer_011dea3c_2)
             {
-                NodeView* bipedNode5 = DAT_011dea3c->GetBiped(true, true)->FUN_004ab230();
-                memcpy(&point, &(node2->NiAVObject_GetWorldTranslate() - GetNodePosition(true)).ProcessAndReturnValue_0053d280(2.0f), sizeof(point));
-                other_2 = DAT_011dea3c->PlayerCharacter_Is3rdPerson() ? bipedNode5 : node2;
-                node2 = DAT_011dea3c->PlayerCharacter_Is3rdPerson() ? node2 : bipedNode5;
+                NodeView* bipedNode5 = g_thePlayer_011dea3c_2->GetBiped(true, true)->GetBoneNode();
+                memcpy(&point, &(node2->NiAVObject_GetWorldTranslate() - GetNodePosition(true)).Divide_0053d280_2(2.0f), sizeof(point));
+                other_2 = g_thePlayer_011dea3c_2->PlayerCharacter_Is3rdPerson() ? bipedNode5 : node2;
+                node2 = g_thePlayer_011dea3c_2->PlayerCharacter_Is3rdPerson() ? node2 : bipedNode5;
                 Bound bound = node2->NiAVObject_GetWorldBound();
-                scale = bound.FUN_0084d030() / node2->NiAVObject_GetWorldScale();
-                NiPoint3 origin6 = bound.FUN_006815c0() - node2->NiAVObject_GetWorldTranslate();
+                scale = bound.BSPerformanceTimer_Start() / node2->NiAVObject_GetWorldScale();
+                NiPoint3 origin6 = bound.GetItem_Class_006815c0() - node2->NiAVObject_GetWorldTranslate();
                 int h = 0;
-                AnimView* s = DAT_011dea3c->PlayerCharacter_GetAnimation();
+                AnimView* s = g_thePlayer_011dea3c_2->PlayerCharacter_GetAnimation();
                 if (s)
                 {
                     AnimSequence* sequence = s->Animation_GetCurrentSequence(4);
                     if (sequence)
                     {
-                        AnimGroup* group = sequence->FUN_0048f7f0();
+                        AnimGroup* group = sequence->BSAnimGroupSequence_GetAnimGroup();
                         if (group)
                             h = group->TESAnimGroup_GetDecal();
                     }
                 }
                 MeshParts* parts3 =
-                    node2->NiNode_GetAtChecked(0) ? node2->FUN_0043b4a0(0)->FUN_00a5bdd0(NiFixedString("DVPG")) : 0;
+                    node2->NiNode_GetAtChecked(0) ? node2->NiNode_GetAt(0)->NiObjectNET_GetExtraData(NiFixedString("DVPG")) : 0;
                 if (!parts3)
-                    parts3 = node2->FUN_00a5bdd0(FixedStrings_QDVPG());
+                    parts3 = node2->NiObjectNET_GetExtraData(FixedStrings_QDVPG());
                 if (parts3 && h < parts3->count)
                 {
-                    unsigned int choice = FUN_00944460(0, parts3->entries[h]->count - 1);
+                    unsigned int choice = RandomInt(0, parts3->entries[h]->count - 1);
                     memcpy(&point, &parts3->entries[h]->positions[choice], sizeof(point));
                     memcpy(&playerNormal4, &parts3->entries[h]->normals[choice], sizeof(playerNormal4));
                 }
@@ -1188,19 +1188,19 @@ void SpellActor::Actor_CreateBloodOnWeapon(float afDamage, HitSource* apHitData,
                 AnimView* s = Actor_GetAnimation();
                 if (s && s->Animation_GetCurrentSequence(4))
                 {
-                    int h = s->Animation_GetCurrentSequence(4)->FUN_0048f7f0()->TESAnimGroup_GetDecal();
-                    memcpy(&point, &(node2->NiAVObject_GetWorldTranslate() + (GetNodePosition(false) - node2->NiAVObject_GetWorldTranslate()).ProcessAndReturnValue_0053d280(2.0f)), sizeof(point));
+                    int h = s->Animation_GetCurrentSequence(4)->BSAnimGroupSequence_GetAnimGroup()->TESAnimGroup_GetDecal();
+                    memcpy(&point, &(node2->NiAVObject_GetWorldTranslate() + (GetNodePosition(false) - node2->NiAVObject_GetWorldTranslate()).Divide_0053d280_2(2.0f)), sizeof(point));
                 }
             }
-            char randomIndex2 = (char)(int)FUN_00406cc0(FUN_00476b70(0.0f, 4.0f));
+            char randomIndex2 = (char)(int)floor_00406cc0(RandomFloat_00476b70(0.0f, 4.0f));
             float global = RandomFloatTwoPi();
-            float size = FUN_00476b70(_projectile->BGSImpactData_GetDecalMinWidth(), _projectile->BGSImpactData_GetDecalMaxWidth());
+            float size = RandomFloat_00476b70(_projectile->BGSImpactData_GetDecalMinWidth(), _projectile->BGSImpactData_GetDecalMaxWidth());
             NiPoint3 normal9;
-            if (this == DAT_011dea3c)
+            if (this == g_thePlayer_011dea3c_2)
                 memcpy(&normal9, &playerNormal4, sizeof(normal9));
             else
                 memcpy(&normal9, &apHitData->normal.GetNegatedVector(), sizeof(normal9));
-            FUN_004a37b0 data;
+            ConstructDecalCreationData_Class data;
             memcpy(&data.point, &point, sizeof(data.point));
             memcpy(&data.normal, &normal9, sizeof(data.normal));
             data.node = node2;
@@ -1212,9 +1212,9 @@ void SpellActor::Actor_CreateBloodOnWeapon(float afDamage, HitSource* apHitData,
             data.minSize = size;
             data.maxSize = size;
             data.unk40 = 48.0f;
-            data.radius = _projectile->FUN_004a40e0();
+            data.radius = _projectile->GetHealthRegeneration_Class();
             data.f72 = 0;
-            data.f5c = _projectile->FUN_00598040();
+            data.f5c = _projectile->GetScale_00598040();
             data.f58 = _projectile->TESCombatStyle_GetWeaponMinRangeMult();
             data.f77 = 1;
             data.f74 = _projectile->CallMemberAtOffset54();
@@ -1228,9 +1228,9 @@ void SpellActor::Actor_CreateBloodOnWeapon(float afDamage, HitSource* apHitData,
                 data.minSize *= 1.5;
                 data.maxSize *= 1.5;
             }
-            FUN_008d6f30()->TESObjectCELL_AddDecal(&data, 1, 0);
+            GetParentCell_008d6f30_2()->TESObjectCELL_AddDecal(&data, 1, 0);
             data.node = other_2;
-            FUN_008d6f30()->TESObjectCELL_AddDecal(&data, 1, 0);
+            GetParentCell_008d6f30_2()->TESObjectCELL_AddDecal(&data, 1, 0);
         }
     }
 }
@@ -1357,7 +1357,7 @@ struct FnvActorProxy
     virtual int vfn_01CC();
     virtual int vfn_01D0();
 
-    FnvHolder* FUN_008d6f30();
+    FnvHolder* GetParentCell_008d6f30_2();
     void TESObjectREFR_MarkAsPickedUp();
 };
 
@@ -1370,7 +1370,7 @@ void __cdecl bhkWorld_Activate(int apObject, int abActivate, int abRecurse, int 
 void __cdecl GarbageCollector_Add_TESObjectREFR(FnvActorProxy* apRef);
 
 // @fnv 0x00892460
-// src: COMMUNITY 0x00892460
+// src: XBOX_RETAIL_PDB 0x00892460
 // pdb: Actor::RemovePickedUpObjectFromWorld | Actor.obj | retail, upstream name already matches, high
 // pdb params: apPickedUpRef, abDelete
 // pdb locals: pparentcell
@@ -1380,7 +1380,7 @@ void __cdecl Actor_RemovePickedUpObjectFromWorld(FnvActorProxy* apPickedUpRef, u
     bhkWorld_Activate(apPickedUpRef->vfn_01D0(), 1, 1, 0);
     if (abDelete != 0)
     {
-        holder = apPickedUpRef->FUN_008d6f30();
+        holder = apPickedUpRef->GetParentCell_008d6f30_2();
         apPickedUpRef->vfn_01C0();
         GarbageCollector_Add_TESObjectREFR(apPickedUpRef);
         if (holder != 0)
@@ -1394,10 +1394,10 @@ void __cdecl Actor_RemovePickedUpObjectFromWorld(FnvActorProxy* apPickedUpRef, u
     }
 }
 
-struct S981990
+struct CombatController_View
 {
-    bool IsFleeing_00981990();
-    bool FUN_0047c850();
+    bool IsFleeing();
+    bool GetCanBeAllRaces();
 };
 
 bool __fastcall TESPackage_GetAllowsSwim(B5512Target*);
@@ -1670,7 +1670,7 @@ struct SubActor
     virtual void v_107();
     virtual void v_108();
     virtual void v_109();
-    virtual S981990* v428();
+    virtual CombatController_View* v428();
 
     int unk04;
     int unk08;
@@ -1763,7 +1763,7 @@ struct SubActor
 };
 
 // @fnv 0x00884b50
-// src: COMMUNITY 0x00884b50
+// src: XBOX_RETAIL_PDB 0x00884b50
 // pdb: Actor::IsAllowedToSwim | Actor.obj | retail, upstream name already matches, high
 // pdb locals: bretval, pcont, ppackage
 bool SubActor::Actor_IsAllowedToSwim()
@@ -1774,14 +1774,14 @@ bool SubActor::Actor_IsAllowedToSwim()
     }
     if (this->Actor_IsFightingOrAlarmed())
     {
-        S981990* target = this->v428();
+        CombatController_View* target = this->v428();
         if (target)
         {
-            if (!this->Actor_FightsInWater() && !target->IsFleeing_00981990())
+            if (!this->Actor_FightsInWater() && !target->IsFleeing())
             {
                 return false;
             }
-            else if (!target->FUN_0047c850())
+            else if (!target->GetCanBeAllRaces())
             {
                 return false;
             }
@@ -1808,19 +1808,19 @@ struct TargetInfo;
 struct World;
 struct Cell
 {
-    bool __thiscall FUN_00425fd0();
+    bool __thiscall GetSeenData();
 };
-extern FloatSetting DAT_011cd744;
-extern FloatSetting DAT_011cd9b4;
-extern FloatSetting DAT_011cd5f0;
-extern FloatSetting DAT_011cdf9c;
-extern FloatSetting DAT_011cd354;
-extern double DAT_01021798;
+extern FloatSetting fFollowRunMaxSpeedupMultiplier;
+extern FloatSetting fFollowWalkMaxSpeedupMultiplier;
+extern FloatSetting fFollowRunMinSlowdownMultiplier;
+extern FloatSetting fFollowWalkMinSlowdownMultiplier;
+extern FloatSetting fFollowExtraCatchUpSpeedMult;
+extern double kDouble_1p25;
 
 float __cdecl AiFormulas_GetFollowRadiusStop(float afbasePackRadius);
 float __cdecl fSelf(float a);
 float __cdecl AddRuntimeFloatSetting(float a);
-float __cdecl BSMAX_00404010(float a, float b);
+float __cdecl PrjMax_00404010(float a, float b);
 float __cdecl BSMIN(float a, float b);
 void __cdecl BSClamp_float(float* a, float b, float c);
 
@@ -1891,32 +1891,32 @@ struct Refr
     virtual void fn62();
     virtual void fn63();
     virtual bool fn64();
-    TargetInfo* __thiscall FUN_009344a0();
+    TargetInfo* __thiscall MobileObject_GetCurrentPackage();
     Refr* __thiscall Actor_GetCurrentPackageTarget();
-    Cell* __thiscall FUN_008d6f30();
+    Cell* __thiscall GetParentCell_008d6f30_2();
     World* __thiscall TESObjectREFR_GetWorldSpace();
     float __thiscall Actor_GetCurrentSpeed();
-    float __thiscall TESObjectREFR_GetScale_00567400();
+    float __thiscall GetScale_00567400();
     unsigned int __thiscall GetVtbl20Result();
     void __thiscall Actor_AdjustSpeedForFollowing(float* fspeed, float afBaseRadius, float afDistToTarget);
 };
 
 // @fnv 0x008855f0
-// src: COMMUNITY 0x008855f0
+// src: XBOX_RETAIL_PDB 0x008855f0
 // pdb: Actor::AdjustSpeedForFollowing | Actor.obj | retail, upstream name already matches, high
 // pdb params: fspeed, afBaseRadius, afDistToTarget
 // pdb locals: ptarg, pmyWorld, pmyCell, ptargCell, ptargWorld, bsameCell, binterior, ppack, fslowdownZoneOuterRadius, eMoveModeMovingAndRunning, fminSpeed, bRunning, fstopZoneOuterRadius, fmaxSpeed, ftargspeed, fmatchSpeedZoneOuterRadius, fdistFromStopZone, fslowdownZoneWidth, fmatchSpeedZoneWidth, fdistFromSlowDownZone
 void __thiscall Refr::Actor_AdjustSpeedForFollowing(float* fspeed, float afBaseRadius, float afDistToTarget)
 {
-    TargetInfo* tInfoX = FUN_009344a0();
+    TargetInfo* tInfoX = MobileObject_GetCurrentPackage();
     Refr* obj3 = Actor_GetCurrentPackageTarget();
     if (!obj3 || !obj3->fn64() || obj3 == this)
         return;
-    Cell* cellThis = FUN_008d6f30();
-    Cell* cellObj5 = obj3->FUN_008d6f30();
+    Cell* cellThis = GetParentCell_008d6f30_2();
+    Cell* cellObj5 = obj3->GetParentCell_008d6f30_2();
     World* worldThis = TESObjectREFR_GetWorldSpace();
     World* worldObj6 = obj3->TESObjectREFR_GetWorldSpace();
-    bool b8 = (cellObj5 && cellObj5->FUN_00425fd0()) || (cellThis && cellThis->FUN_00425fd0());
+    bool b8 = (cellObj5 && cellObj5->GetSeenData()) || (cellThis && cellThis->GetSeenData());
     bool b2 = b8 ? (cellObj5 == cellThis) : (worldObj6 == TESObjectREFR_GetWorldSpace());
     if (b2)
     {
@@ -1924,26 +1924,26 @@ void __thiscall Refr::Actor_AdjustSpeedForFollowing(float* fspeed, float afBaseR
         float f7 = fSelf(afBaseRadius);
         float fd0 = AddRuntimeFloatSetting(afBaseRadius);
         float scale = obj3->fn64() ? obj3->Actor_GetCurrentSpeed() : 0.0f;
-        scale = (obj3->TESObjectREFR_GetScale_00567400() / TESObjectREFR_GetScale_00567400()) * scale;
+        scale = (obj3->GetScale_00567400() / GetScale_00567400()) * scale;
         int mask9 = 0x20f;
         bool flag = (GetVtbl20Result() & mask9) == mask9;
-        float out28 = *fspeed * (flag ? *DAT_011cd744.Setting_Float_00403e20() : *DAT_011cd9b4.Setting_Float_00403e20());
-        float out34 = *fspeed * (flag ? *DAT_011cd5f0.Setting_Float_00403e20() : *DAT_011cdf9c.Setting_Float_00403e20());
+        float out28 = *fspeed * (flag ? *fFollowRunMaxSpeedupMultiplier.Float_00403e20() : *fFollowWalkMaxSpeedupMultiplier.Float_00403e20());
+        float out34 = *fspeed * (flag ? *fFollowRunMinSlowdownMultiplier.Float_00403e20() : *fFollowWalkMinSlowdownMultiplier.Float_00403e20());
         if (afDistToTarget < f7)
         {
-            float rA = BSMAX_00404010(0.0f, afDistToTarget - f2);
+            float rA = PrjMax_00404010(0.0f, afDistToTarget - f2);
             float denomA3 = f7 - f2;
             *fspeed = BSMIN(*fspeed, scale) * (rA / denomA3);
         }
         else if (afDistToTarget >= fd0 && flag)
         {
-            *fspeed = scale * DAT_01021798;
+            *fspeed = scale * kDouble_1p25;
         }
         else
         {
             float d8 = afDistToTarget - f7;
             float d2 = fd0 - f7;
-            *fspeed = (1.0f + *DAT_011cd354.Setting_Float_00403e20() * (d8 / d2)) * scale;
+            *fspeed = (1.0f + *fFollowExtraCatchUpSpeedMult.Float_00403e20() * (d8 / d2)) * scale;
         }
         BSClamp_float(fspeed, out34, out28);
     }

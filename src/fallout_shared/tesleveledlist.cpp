@@ -34,7 +34,7 @@
 
 // Remaining declarations cover types not yet supported by the shared headers.
 
-extern unsigned int DAT_010a2480;
+extern unsigned int kSeekFromStart;
 
 // pdb: class ContainerItemExtra, size 0xc, 5 members
 class ContainerItemExtra
@@ -92,6 +92,7 @@ void TESLeveledList::InitializeComponent()
 }
 
 // @fnv 0x00487770
+// src: XBOX_DEBUG_PDB 0x00487770
 // pdb: TESLeveledList::ClearDataComponent | TESLeveledList.obj | debug, call graph, medium
 void TESLeveledList::ClearComponent()
 {
@@ -99,6 +100,7 @@ void TESLeveledList::ClearComponent()
 }
 
 // @fnv 0x00488f10
+// src: XBOX_DEBUG_PDB 0x00488f10
 // pdb: TESLeveledList::Revert | TESLeveledList.obj | debug, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void TESLeveledList::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -120,7 +122,7 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short asLevel, unsigned s
     if (apOutCont && asCount > 0)
     {
         unsigned int selectionLevel = asLevel;
-        if ((FUN_004877e0() && aiAllBelowForce == 0) || aiAllBelowForce > 0)
+        if ((GetAllBelow_004877e0() && aiAllBelowForce == 0) || aiAllBelowForce > 0)
         {
             struct LevelScan
             {
@@ -183,7 +185,7 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short asLevel, unsigned s
                 result.form = 0;
                 result.quantity = 0;
                 result.extra = 0;
-                if (FUN_004878a0())
+                if (GetUseAll_004878a0())
                 {
                     int roll;
                     {
@@ -272,7 +274,7 @@ void TESLeveledList::CalculateCurrentForm(unsigned short asLevel, TESForm*& apOu
                 return;
         }
         range.minimumLevel = asLevel;
-        if ((FUN_004877e0() && aiAllBelowForce == 0) || aiAllBelowForce > 0)
+        if ((GetAllBelow_004877e0() && aiAllBelowForce == 0) || aiAllBelowForce > 0)
         {
             int difference = vfn_18();
             if (difference)
@@ -361,6 +363,7 @@ void TESLeveledList::CalculateCurrentForm(unsigned short asLevel, TESForm*& apOu
 
 // Resolves each perk entry's form and the chance global against the owner's file, removing and warning about entries that fail to resolve.
 // @fnv 0x00488570
+// src: XBOX_RETAIL_PDB 0x00488570
 // pdb: TESLeveledList::InitItem | TESLeveledList.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: pdata, pList, pLastList, pownerFile, tempint
@@ -441,6 +444,7 @@ void TESLeveledList::InitItem(TESForm* apOwner)
 }
 
 // @fnv 0x00488d70
+// src: XBOX_RETAIL_PDB 0x00488d70
 // pdb: TESLeveledList::LoadGame | TESLeveledList.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: isaveGameCount, iloop, scount, slevel, pform, fhealthPercent, pextra
@@ -485,6 +489,7 @@ void TESLeveledList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x004726f0
+// src: XBOX_RETAIL_PDB 0x004726f0
 // pdb: TESFile::NextChunk | TESFile.obj | retail, upstream name already matches, high
 // pdb locals: currentoffset, iformlength
 bool TESFile::NextChunk()
@@ -499,14 +504,14 @@ bool TESFile::NextChunk()
     m_formoffset += m_actualChunkSize + 6;
     if (m_formoffset >= chunkPos.formSize)
     {
-        FUN_004720d0();
+        ClearCurrentChunk_004720d0();
         return false;
     }
     chunkPos.offset = m_fileoffset + reinterpret_cast<bhkLiquidAction*>(this)->GetInstanceSize() + m_formoffset;
     if (!IsCurrentFormCompressed())
-        m_pFile->Seek(chunkPos.offset, DAT_010a2480);
+        m_pFile->Seek(chunkPos.offset, kSeekFromStart);
     m_chunkoffset = 0;
-    FUN_004720d0();
+    ClearCurrentChunk_004720d0();
     GetChunkID();
     return true;
 }
@@ -558,6 +563,7 @@ bool TESLeveledList::GetUseAll()
 }
 
 // @fnv 0x00487f50
+// src: XBOX_DEBUG_PDB 0x00487f50
 // pdb: Random | TESLeveledList.obj | debug, call graph, high
 unsigned int DialogueRandom()
 {
@@ -572,6 +578,7 @@ typedef char _sizecheck_BaseFormComponent[sizeof(BaseFormComponent) == 4 ? 1 : -
 
 // Returns the value of the TESGlobalValueReader at offset 0x10 if present, otherwise the byte at offset 0x0c.
 // @fnv 0x00487790
+// src: XBOX_DEBUG_PDB 0x00487790
 // pdb: TESLeveledList::GetChanceNone | TESLeveledList.obj | debug, upstream name already matches, high
 unsigned char TESLeveledList::GetChanceNone()
 {
@@ -601,12 +608,13 @@ bool TESLeveledList::UsesAllEntries()
 typedef char _sizecheck_LEVELED_OBJECT[sizeof(LeveledObject) == 12 ? 1 : -1];
 #endif
 #line 592
-struct FUN_00487ba0_shell : public LeveledObject
+struct TESLeveledList_View : public LeveledObject
 {
     void InitLeveledObject();
 };
 
 // @fnv 0x00487ba0
+// src: XBOX_DEBUG_PDB 0x00487ba0
 // pdb: TESLeveledList::DeleteLeveledObject | TESLeveledList.obj | debug, object-file gap fill, medium
 // pdb params: apObject
 LeveledObject* __fastcall InitLeveledObject(LeveledObject* pThis)
@@ -645,7 +653,7 @@ void TESLeveledList::CalculateCurrentFormListForRef(TESObjectREFR* apRef, TESCon
     CalculateCurrentFormList((unsigned short)ilevel, 1, apOutCont, iallbelowforce);
 }
 
-namespace fnv_0050ad90 {
+namespace fnv_Creature {
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 638
@@ -657,20 +665,20 @@ struct LeveledListLevelDifference
     static int __thiscall Creature(TESLeveledList* list);
 };
 
-struct GlobalObject2_0040c150
+struct SettingT_GameSettingCollection_GlobalObject2
 {
     int* Int();
 };
-extern GlobalObject2_0040c150 g_011c8e1c;
+extern SettingT_GameSettingCollection_GlobalObject2 iLevCharLevelDifferenceMax;
 
 // @fnv 0x0050ad90
 int __thiscall LeveledListLevelDifference::Creature(TESLeveledList* list)
 {
-    return *g_011c8e1c.Int();
+    return *iLevCharLevelDifferenceMax.Int();
 }
-}  // namespace fnv_0050ad90
+}  // namespace fnv_Creature
 
-namespace fnv_0050b370 {
+namespace fnv_Character {
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 659
@@ -682,29 +690,29 @@ struct LeveledListLevelDifference
     static int __thiscall Character(TESLeveledList* list);
 };
 
-struct GlobalObject2_0040c150
+struct SettingT_GameSettingCollection_GlobalObject2
 {
     int* Int();
 };
-extern GlobalObject2_0040c150 g_011c8ed4;
+extern SettingT_GameSettingCollection_GlobalObject2 iLevCreaLevelDifferenceMax;
 
 // @fnv 0x0050b370
 int __thiscall LeveledListLevelDifference::Character(TESLeveledList* list)
 {
-    return *g_011c8ed4.Int();
+    return *iLevCreaLevelDifferenceMax.Int();
 }
-}  // namespace fnv_0050b370
+}  // namespace fnv_Character
 
 #include "../../include/NiMemObject.h"
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
-struct FUN_00526ac0_shell : public TESGlobal
+struct GetValue_Class : public TESGlobal
 {
     float BSMultiBoundCapsule_QMultiBoundRadius();
 };
 
 // @fnv 0x00526ac0
 // src: XBOX_PDB 0x00526ac0
-float FUN_00526ac0_shell::BSMultiBoundCapsule_QMultiBoundRadius()
+float GetValue_Class::BSMultiBoundCapsule_QMultiBoundRadius()
 {
     return *(float*)((char*)this + 0x24);
 }
@@ -729,95 +737,95 @@ void TESLeveledList::SetMultCalc(bool set)
         cLLFlags &= ~2;
 }
 
-struct FUN_00c611d0_shell
+struct GetFour_Class
 {
     int GetFour();
 };
 
 // @fnv 0x00c611d0
-int FUN_00c611d0_shell::GetFour()
+int GetFour_Class::GetFour()
 {
     return 4;
 }
 
-struct FUN_00c611e0_shell
+struct CheckBound_Class
 {
     int __thiscall BSMultiBoundCapsule_CheckBound(int aTargetBound);
 };
 
 // @fnv 0x00c611e0
-// src: COMMUNITY 0x00c611e0
+// src: XBOX_RETAIL_PDB 0x00c611e0
 // pdb: BSMultiBoundCapsule::CheckBound | BSMultiBoundCapsule.obj | retail, upstream name already matches, high
 // pdb params: aTargetBound
-int __thiscall FUN_00c611e0_shell::BSMultiBoundCapsule_CheckBound(int aTargetBound)
+int __thiscall CheckBound_Class::BSMultiBoundCapsule_CheckBound(int aTargetBound)
 {
     return 0;
 }
 
-struct FUN_00c61230_shell
+struct WithinFrustum_Class
 {
     bool BSMultiBoundCapsule_WithinFrustum(int);
 };
 
 // @fnv 0x00c61230
-// src: XBOX_PDB 0x00c61230
+// src: XBOX_DEBUG_PDB 0x00c61230
 // pdb: BSMultiBoundCapsule::WithinFrustum | BSMultiBoundCapsule.obj | debug, upstream name already matches, high
 // pdb params: aPlanes
-bool FUN_00c61230_shell::BSMultiBoundCapsule_WithinFrustum(int)
+bool WithinFrustum_Class::BSMultiBoundCapsule_WithinFrustum(int)
 {
     return false;
 }
 
-struct FUN_00c61240_shell
+struct CompletelyWithinFrustum_Class
 {
     bool __thiscall BSMultiBoundCapsule_CompletelyWithinFrustum(int);
 };
 
 // @fnv 0x00c61240
-// src: XBOX_PDB 0x00c61240
+// src: XBOX_DEBUG_PDB 0x00c61240
 // pdb: BSMultiBoundCapsule::CompletelyWithinFrustum | BSMultiBoundCapsule.obj | debug, upstream name already matches, high
 // pdb params: aPlanes
-bool __thiscall FUN_00c61240_shell::BSMultiBoundCapsule_CompletelyWithinFrustum(int)
+bool __thiscall CompletelyWithinFrustum_Class::BSMultiBoundCapsule_CompletelyWithinFrustum(int)
 {
     return 0;
 }
 
-struct FUN_00c61250_shell
+struct GetNiBound_Class
 {
     void __thiscall BSMultiBoundCapsule_GetNiBound(int aBound);
 };
 
 // @fnv 0x00c61250
-// src: COMMUNITY 0x00c61250
+// src: XBOX_DEBUG_PDB 0x00c61250
 // pdb: BSMultiBoundCapsule::GetNiBound | BSMultiBoundCapsule.obj | debug, upstream name already matches, high
 // pdb params: aBound
-void __thiscall FUN_00c61250_shell::BSMultiBoundCapsule_GetNiBound(int aBound)
+void __thiscall GetNiBound_Class::BSMultiBoundCapsule_GetNiBound(int aBound)
 {}
 
-struct FUN_00c61260_shell
+struct MakeDebugGeom_Class
 {
     void BSMultiBoundCapsule_CreateDebugGeometry(int a, int b, int c, int d, int e, int f);
 };
 
 // @fnv 0x00c61260
-// src: COMMUNITY 0x00c61260
+// src: XBOX_DEBUG_PDB 0x00c61260
 // pdb: BSMultiBoundCapsule::MakeDebugGeom | BSMultiBoundCapsule.obj | debug, vtable slot, medium
 // pdb params: apLines, apShape, akBaseColor
-void __thiscall FUN_00c61260_shell::BSMultiBoundCapsule_CreateDebugGeometry(int a, int b, int c, int d, int e, int f)
+void __thiscall MakeDebugGeom_Class::BSMultiBoundCapsule_CreateDebugGeometry(int a, int b, int c, int d, int e, int f)
 {}
 
-extern "C" void* g_01204398;
+extern "C" void* BSMultiBoundCapsule_ms_RTTI;
 
-struct FUN_00c61270_shell
+struct BSMultiBoundCapsule_GetRTTI_Class
 {
     void* __thiscall BSMultiBoundCapsule_GetRTTI();
 };
 
 // @fnv 0x00c61270
 // src: COMMUNITY 0x00c61270
-void* __thiscall FUN_00c61270_shell::BSMultiBoundCapsule_GetRTTI()
+void* __thiscall BSMultiBoundCapsule_GetRTTI_Class::BSMultiBoundCapsule_GetRTTI()
 {
-    return &g_01204398;
+    return &BSMultiBoundCapsule_ms_RTTI;
 }
 
 // Keep the scalar-deletion entry's explicit thiscall ABI outside NiRefObject.
@@ -826,7 +834,7 @@ struct NiRefObjectDeletion
     static void* __thiscall Delete(NiRefObject* obj, unsigned int flags);
 };
 
-extern "C" void __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* p, unsigned int size);
 
 // @fnv 0x00c61280
 // pdb: BSMultiBoundCapsule::`scalar deleting destructor' | BSMultiBoundCapsule.obj | retail, vtable slot, high
@@ -834,7 +842,7 @@ void* __thiscall NiRefObjectDeletion::Delete(NiRefObject* obj, unsigned int flag
 {
     obj->NiRefObject::~NiRefObject();
     if (flags & 1)
-        __Dummy_00b6fef0(obj, 0x28);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(obj, 0x28);
     return obj;
 }
 
@@ -847,17 +855,17 @@ void __thiscall TESLeveledList::SetUseAll(bool abSet)
         cLLFlags &= ~4;
 }
 
-extern void __fastcall FUN_00c4f980(void*);
-extern int DAT_010c34ac;
+extern void __fastcall BSMultiBoundShape_Construct(void*);
+extern int BSMultiBoundCapsule_vtable;
 
 // Initialize the capsule without introducing calls to its empty point constructors.
 // @fnv 0x00c60d50
-// src: EXE 0x00c60d50
+// src: XBOX_DEBUG_PDB 0x00c60d50
 // pdb: BSMultiBoundCapsule::BSMultiBoundCapsule | BSMultiBoundCapsule.obj | debug, upstream name already matches, high
 BSMultiBoundCapsule* __fastcall BSMultiBoundCapsule_BSMultiBoundCapsule(BSMultiBoundCapsule* capsule)
 {
-    FUN_00c4f980(capsule);
-    *reinterpret_cast<int**>(capsule) = &DAT_010c34ac;
+    BSMultiBoundShape_Construct(capsule);
+    *reinterpret_cast<int**>(capsule) = &BSMultiBoundCapsule_vtable;
     return capsule;
 }
 
@@ -891,13 +899,13 @@ struct ColorStreamIO
     static void __thiscall Load(NiColor* color, void* stream);
     static void __thiscall Save(NiColor* color, void* stream);
 };
-struct FUN_00c4f9f0_shell
+struct LoadBinary_Class_00c4f9f0
 {
     char _pad[12];
     void BSMultiBoundShape_LoadBinary(void*);
 };
 template <typename T> void ReadBinaryValue(void*, T&);
-struct FUN_00c60e70_shell : public FUN_00c4f9f0_shell
+struct LoadBinary_Class : public LoadBinary_Class_00c4f9f0
 {
     NiColor c1;
     NiColor c2;
@@ -905,10 +913,10 @@ struct FUN_00c60e70_shell : public FUN_00c4f9f0_shell
     void BSMultiBoundCapsule_LoadBinary(void*);
 };
 // @fnv 0x00c60e70
-// src: XBOX_PDB 0x00c60e70
+// src: XBOX_RETAIL_PDB 0x00c60e70
 // pdb: BSMultiBoundCapsule::LoadBinary | BSMultiBoundCapsule.obj | retail, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c60e70_shell::BSMultiBoundCapsule_LoadBinary(void* arStream)
+void LoadBinary_Class::BSMultiBoundCapsule_LoadBinary(void* arStream)
 {
     BSMultiBoundShape_LoadBinary(arStream);
     ColorStreamIO::Load(&c1, arStream);
@@ -916,45 +924,45 @@ void FUN_00c60e70_shell::BSMultiBoundCapsule_LoadBinary(void* arStream)
     ReadBinaryValue<unsigned int>(arStream, u);
 }
 
-struct FUN_00c60ec0_shell
+struct BSMultiBoundShape_View
 {
     void BSMultiBoundShape_LinkObject(int);
     void BSMultiBoundCapsule_LinkObject(int arStream);
 };
 
 // @fnv 0x00c60ec0
-// src: XBOX_PDB 0x00c60ec0
+// src: XBOX_DEBUG_PDB 0x00c60ec0
 // pdb: BSMultiBoundCapsule::LinkObject | BSMultiBoundCapsule.obj | debug, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c60ec0_shell::BSMultiBoundCapsule_LinkObject(int arStream)
+void BSMultiBoundShape_View::BSMultiBoundCapsule_LinkObject(int arStream)
 {
     BSMultiBoundShape_LinkObject(arStream);
 }
 
-struct FUN_00c38020_shell
+struct RegisterStreamables_Class
 {
     unsigned char BSMultiBoundShape_RegisterStreamables(int);
     bool BSMultiBoundCapsule_RegisterStreamables(int);
 };
 // @fnv 0x00c60ee0
-// src: XBOX_PDB 0x00c60ee0
+// src: XBOX_DEBUG_PDB 0x00c60ee0
 // pdb: BSMultiBoundCapsule::RegisterStreamables | BSMultiBoundCapsule.obj | debug, upstream name already matches, high
 // pdb params: arStream
-bool FUN_00c38020_shell::BSMultiBoundCapsule_RegisterStreamables(int arStream)
+bool RegisterStreamables_Class::BSMultiBoundCapsule_RegisterStreamables(int arStream)
 {
     if (!BSMultiBoundShape_RegisterStreamables(arStream))
         return false;
     return true;
 }
 
-namespace fnv_00c60f10 {
-struct FUN_00c38050_Holder
+namespace fnv_SaveBinary {
+struct BSMultiBoundShape_Holder
 {
     void BSMultiBoundShape_SaveBinary(void*);
     unsigned char data[12];
 };
 void __cdecl CallAnimCallback(void*, int*);
-struct Host : FUN_00c38050_Holder
+struct Host : BSMultiBoundShape_Holder
 {
     NiColor c1;
     NiColor c2;
@@ -962,19 +970,20 @@ struct Host : FUN_00c38050_Holder
     void BSMultiBoundCapsule_SaveBinary(void*);
 };
 // @fnv 0x00c60f10
-// src: XBOX_PDB 0x00c60f10
+// src: XBOX_RETAIL_PDB 0x00c60f10
 // pdb: BSMultiBoundCapsule::SaveBinary | BSMultiBoundCapsule.obj | retail, upstream name already matches, high
 // pdb params: arStream
 void Host::BSMultiBoundCapsule_SaveBinary(void* arStream)
 {
-    FUN_00c38050_Holder::BSMultiBoundShape_SaveBinary(arStream);
+    BSMultiBoundShape_Holder::BSMultiBoundShape_SaveBinary(arStream);
     ColorStreamIO::Save(&c1, arStream);
     ColorStreamIO::Save(&c2, arStream);
     CallAnimCallback(arStream, &f24);
 }
-}  // namespace fnv_00c60f10
+}  // namespace fnv_SaveBinary
 
 // @fnv 0x00488c50
+// src: XBOX_RETAIL_PDB 0x00488c50
 // pdb: TESLeveledList::SaveGame | TESLeveledList.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 // pdb locals: plist, isaveGameBufferPos, isaveGameCount, pitem, fhealthPercent
@@ -1001,7 +1010,7 @@ void TESLeveledList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
             }
             pCurrentElementNext = pCurrentElementNext->GetNext();
         }
-        apSaveGameBuffer->SaveVariableSizedValue_00865ff0(isaveGameCount, isaveGameBufferPos);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(isaveGameCount, isaveGameBufferPos);
     }
 }
 
@@ -1016,7 +1025,7 @@ struct Shell
 };
 // Calls CopyMembersStreamWithField on dest, then copies m0c, m18 and m24 from this into dest.
 // @fnv 0x00c60e00
-// src: XBOX_PDB 0x00c60e00
+// src: XBOX_RETAIL_PDB 0x00c60e00
 // pdb: BSMultiBoundShape::CopyMembers | BSMultiBoundShape.obj | retail, upstream name already matches, high
 // pdb params: pDest, arCloneData
 void Shell::BSMultiBoundShape_CopyMembers(Shell* pDest, int arCloneData)
@@ -1030,7 +1039,7 @@ void Shell::BSMultiBoundShape_CopyMembers(Shell* pDest, int arCloneData)
     pDest->m24 = f;
 }
 
-namespace fnv_00c60d70 {
+namespace fnv_CreateClone {
 struct A51BF0Base
 {
     char padding[4];
@@ -1045,30 +1054,30 @@ struct Shell : public A51BF0Base
     void BSMultiBoundShape_CopyMembers(Shell* pDest, int arCloneData);
 };
 
-struct FUN_00c60d70_shell : public Shell
+struct CreateClone_Class : public Shell
 {
     Shell* BSMultiBoundCapsule_CreateClone(int arCloneData);
 };
 
 // Allocates a BSMultiBoundCapsule, copies the members, and returns the new object.
 // @fnv 0x00c60d70
-// src: XBOX_PDB 0x00c60d70
+// src: XBOX_RETAIL_PDB 0x00c60d70
 // pdb: BSMultiBoundCapsule::CreateClone | BSMultiBoundCapsule.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: pobj
-Shell* FUN_00c60d70_shell::BSMultiBoundCapsule_CreateClone(int arCloneData)
+Shell* CreateClone_Class::BSMultiBoundCapsule_CreateClone(int arCloneData)
 {
     Shell* shell = reinterpret_cast<Shell*>(new BSMultiBoundCapsule);
     BSMultiBoundShape_CopyMembers(shell, arCloneData);
     return shell;
 }
-}  // namespace fnv_00c60d70
+}  // namespace fnv_CreateClone
 
 struct ScriptAddedEntries
 {
-    unsigned char FUN_008256d0();
-    LeveledObject*& FUN_006815c0();
-    void FUN_0063f7b0();
+    unsigned char IsEmpty_Class_008256d0();
+    LeveledObject*& GetItem_Class_006815c0();
+    void RemoveHead();
 };
 struct CurrentLeveledEntries
 {
@@ -1081,10 +1090,10 @@ struct CurrentLeveledEntries
 // pdb locals: plev
 void TESLeveledList::RemoveAllScriptAddedLeveledObjects()
 {
-    while (!reinterpret_cast<ScriptAddedEntries*>(&ScriptAddedList)->FUN_008256d0())
+    while (!reinterpret_cast<ScriptAddedEntries*>(&ScriptAddedList)->IsEmpty_Class_008256d0())
     {
-        LeveledObject* entryToDestroy = reinterpret_cast<ScriptAddedEntries*>(&ScriptAddedList)->FUN_006815c0();
-        reinterpret_cast<ScriptAddedEntries*>(&ScriptAddedList)->FUN_0063f7b0();
+        LeveledObject* entryToDestroy = reinterpret_cast<ScriptAddedEntries*>(&ScriptAddedList)->GetItem_Class_006815c0();
+        reinterpret_cast<ScriptAddedEntries*>(&ScriptAddedList)->RemoveHead();
         reinterpret_cast<CurrentLeveledEntries*>(&leveledList)->RemoveMatchingItem(entryToDestroy);
 
         LeveledObject* item = entryToDestroy;
@@ -1094,22 +1103,23 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects()
 }
 
 extern void __cdecl TESForm_AddChunk_3(unsigned int, unsigned int);
-extern void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+extern void __cdecl AddChunk_00485910(unsigned int, unsigned int);
 extern void __cdecl AppendChunk(unsigned int, const void*, unsigned int);
 extern unsigned char __cdecl TESForm_QEndianSwapOnSave();
 
-struct LevelNode_00488400
+struct TESLeveledList_LevelNode
 {
-    LeveledObject** FUN_006815c0();
-    LevelNode_00488400* FUN_00726070();
+    LeveledObject** GetItem_Class_006815c0();
+    TESLeveledList_LevelNode* BSstrcat_00726070();
 };
 
-struct ExtraSaver_00488400 : ContainerItemExtra
+struct TESLeveledList_ExtraSaver : ContainerItemExtra
 {
     void WriteToChunk();
 };
 
 // @fnv 0x00488400
+// src: XBOX_RETAIL_PDB 0x00488400
 // pdb: TESLeveledList::Save | TESLeveledList.obj | retail, upstream name already matches, high
 // pdb locals: pdata, pList, itempint, fileLevObj
 void TESLeveledList::Save()
@@ -1119,11 +1129,11 @@ void TESLeveledList::Save()
     if (pChanceGlobal)
     {
         unsigned int chanceFormID = pChanceGlobal->GetFormID();
-        TESForm_AddChunk_00485910(0x474c564c, chanceFormID);
+        AddChunk_00485910(0x474c564c, chanceFormID);
     }
-    LevelNode_00488400* pEntryNode = static_cast<LevelNode_00488400*>(GetLeveledList());
+    TESLeveledList_LevelNode* pEntryNode = static_cast<TESLeveledList_LevelNode*>(GetLeveledList());
     LeveledObject* entry;
-    while (pEntryNode && (entry = *pEntryNode->FUN_006815c0()) != 0)
+    while (pEntryNode && (entry = *pEntryNode->GetItem_Class_006815c0()) != 0)
     {
         TmpEndian levelEntryData;
         levelEntryData.f1 = entry->pForm->GetFormID();
@@ -1135,8 +1145,8 @@ void TESLeveledList::Save()
         if (TESForm_QEndianSwapOnSave())
             levelEntryData.LEVELED_OBJECT_FILE_Endian();
         if (entry->m_pExtraData)
-            static_cast<ExtraSaver_00488400*>(entry->m_pExtraData)->WriteToChunk();
-        pEntryNode = pEntryNode->FUN_00726070();
+            static_cast<TESLeveledList_ExtraSaver*>(entry->m_pExtraData)->WriteToChunk();
+        pEntryNode = pEntryNode->BSstrcat_00726070();
     }
 }
 
@@ -1160,7 +1170,7 @@ struct TCColorEq : public TCEq
 
 // Calls the base equality check, then compares m0c, m18 and m24 against the same fields of pObject cast to TCColorEq.
 // @fnv 0x00c60f60
-// src: XBOX_PDB 0x00c60f60
+// src: XBOX_RETAIL_PDB 0x00c60f60
 // pdb: BSMultiBoundCapsule::IsEqual | BSMultiBoundCapsule.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bres, pobj
@@ -1236,18 +1246,18 @@ struct Struct08
     VTarget* unk0c;
 };
 
-struct C00c611f0
+struct BSMultiBoundCapsule_View
 {
-    int BSMultiBoundCapsule_CheckBound_00c611f0(Struct08* arg);
+    int CheckBound(Struct08* arg);
 };
 
 // Calls v8c on the VTarget pointer stored in arg->unk0c and returns 0.
 // @fnv 0x00c611f0
-// src: XBOX_PDB 0x00c611f0
+// src: XBOX_DEBUG_PDB 0x00c611f0
 // pdb: BSMultiBoundCapsule::CheckBound | BSMultiBoundCapsule.obj | debug, vtable slot, medium
 // pdb params: aTargetBound
 // pdb locals: kshape
-int C00c611f0::BSMultiBoundCapsule_CheckBound_00c611f0(Struct08* apStruct)
+int BSMultiBoundCapsule_View::CheckBound(Struct08* apStruct)
 {
     int res;
     VTarget* volatile form = apStruct->unk0c;
@@ -1260,7 +1270,7 @@ struct ListExtra
     TESForm* owner;
     unsigned int rank;
     float health;
-    bool FUN_0040e9c0();
+    bool IsDefault_0040e9c0();
     bool Compare(ListExtra*);
 };
 struct LeveledEntry
@@ -1274,14 +1284,15 @@ struct TesleveledlistListNodeView
 {
     LeveledEntry* item;
     TesleveledlistListNodeView* next;
-    bool FUN_008256d0();
-    TesleveledlistListNodeView* FUN_00726070();
-    LeveledEntry*& FUN_006815c0();
+    bool IsEmpty_Class_008256d0();
+    TesleveledlistListNodeView* BSstrcat_00726070();
+    LeveledEntry*& GetItem_Class_006815c0();
 };
 // The external leaf consumes the component receiver in ECX and returns its embedded head.
-TesleveledlistListNodeView* __fastcall FUN_00717e50(TESLeveledList*);
+TesleveledlistListNodeView* __fastcall GetPosition_00717e50(TESLeveledList*);
 // Compares this leveled list against another, returning true if any property or entry differs.
 // @fnv 0x004889d0
+// src: XBOX_RETAIL_PDB 0x004889d0
 // pdb: TESLeveledList::CompareComponent | TESLeveledList.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pCompare, pList, pCompareList, pCompareLevO, pLevO
@@ -1300,16 +1311,16 @@ bool TESLeveledList::IsEqualToBase(BaseFormComponent* apCompareFC)
         return true;
     if (pChanceGlobal != pOtherList->pChanceGlobal)
         return true;
-    TesleveledlistListNodeView* first = FUN_00717e50(this);
-    TesleveledlistListNodeView* pSecondNode = FUN_00717e50(pOtherList);
-    if (first->FUN_008256d0() != pSecondNode->FUN_008256d0())
+    TesleveledlistListNodeView* first = GetPosition_00717e50(this);
+    TesleveledlistListNodeView* pSecondNode = GetPosition_00717e50(pOtherList);
+    if (first->IsEmpty_Class_008256d0() != pSecondNode->IsEmpty_Class_008256d0())
         return true;
-    if (!first->FUN_008256d0())
+    if (!first->IsEmpty_Class_008256d0())
     {
         while (first && pSecondNode)
         {
-            LeveledEntry* a = first->FUN_006815c0();
-            LeveledEntry* b = pSecondNode->FUN_006815c0();
+            LeveledEntry* a = first->GetItem_Class_006815c0();
+            LeveledEntry* b = pSecondNode->GetItem_Class_006815c0();
             if (a && b)
             {
                 if (a->form != b->form)
@@ -1320,12 +1331,12 @@ bool TESLeveledList::IsEqualToBase(BaseFormComponent* apCompareFC)
                     return true;
                 if (a->extra && !b->extra)
                 {
-                    if (!a->extra->FUN_0040e9c0())
+                    if (!a->extra->IsDefault_0040e9c0())
                         return true;
                 }
                 if (!a->extra && b->extra)
                 {
-                    if (!b->extra->FUN_0040e9c0())
+                    if (!b->extra->IsDefault_0040e9c0())
                         return true;
                 }
                 if (a->extra && b->extra)
@@ -1334,15 +1345,15 @@ bool TESLeveledList::IsEqualToBase(BaseFormComponent* apCompareFC)
                         return true;
                 }
             }
-            first = first->FUN_00726070();
-            pSecondNode = pSecondNode->FUN_00726070();
+            first = first->BSstrcat_00726070();
+            pSecondNode = pSecondNode->BSstrcat_00726070();
         }
         if (first || pSecondNode)
             return true;
     }
     else
     {
-        if (!pSecondNode->FUN_008256d0())
+        if (!pSecondNode->IsEmpty_Class_008256d0())
             return true;
     }
     return false;
@@ -1350,16 +1361,16 @@ bool TESLeveledList::IsEqualToBase(BaseFormComponent* apCompareFC)
 
 // Allocates and returns a new BSMultiBoundCapsule instance on the heap.
 // @fnv 0x00c610a0
-// src: EXE 0x00c610a0
+// src: XBOX_RETAIL_PDB 0x00c610a0
 // pdb: BSMultiBoundCapsule::CreateObject | BSMultiBoundCapsule.obj | retail, upstream name already matches, high
 BSMultiBoundCapsule* __cdecl BSMultiBoundCapsule_CreateObject(void)
 {
     return new BSMultiBoundCapsule();
 }
 
-extern "C" void* __cdecl FUN_00ec43fb(void* in, int vfDelta, void* srcType, void* targetType, int isReference);
-extern char DAT_01183040[]; /* .?AVBaseFormComponent@@ */
-extern char DAT_01186c1c[]; /* .?AVTESLeveledList@@ */
+extern "C" void* __cdecl FNV_DynamicCast_00ec43fb(void* in, int vfDelta, void* srcType, void* targetType, int isReference);
+extern char RTTI_BaseFormComponent[]; /* .?AVBaseFormComponent@@ */
+extern char RTTI_TESLeveledList[]; /* .?AVTESLeveledList@@ */
 
 class LevObjX
 {
@@ -1375,28 +1386,29 @@ class LevObjX
 class LLNode_cls
 {
   public:
-    LevObjX** FUN_006815c0();
-    LLNode_cls* FUN_00726070();
-    bool FUN_008256d0();
-    void FUN_005ae3d0(LevObjX*& obj);
-    void FUN_00905820(LevObjX*& obj);
+    LevObjX** GetItem_Class_006815c0();
+    LLNode_cls* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
+    void AddHead_005ae3d0(LevObjX*& obj);
+    void AddTail_00905820(LevObjX*& obj);
 };
 
 class CIE_cls : public ContainerItemExtra
 {
   public:
-    bool FUN_0040e9c0();
-    void FUN_0040e980(ContainerItemExtra* src3);
+    bool IsDefault_0040e9c0();
+    void Copy_0040e980(ContainerItemExtra* src3);
 };
 
 // Copies the leveled list entries and properties from another TESLeveledList instance into this one.
 // @fnv 0x004887a0
+// src: XBOX_RETAIL_PDB 0x004887a0
 // pdb: TESLeveledList::CopyComponent | TESLeveledList.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pList, pCopy, pCopyList, pcopydata, pdata
 void TESLeveledList::BaseFormRecord(BaseFormComponent* apCopyFC)
 {
-    TESLeveledList* src3 = (TESLeveledList*)FUN_00ec43fb(apCopyFC, 0, &DAT_01183040, &DAT_01186c1c, 0);
+    TESLeveledList* src3 = (TESLeveledList*)FNV_DynamicCast_00ec43fb(apCopyFC, 0, &RTTI_BaseFormComponent, &RTTI_TESLeveledList, 0);
     if (src3 == 0)
     {
         return;
@@ -1405,31 +1417,31 @@ void TESLeveledList::BaseFormRecord(BaseFormComponent* apCopyFC)
     LLNode_cls* it = static_cast<LLNode_cls*>(src3->GetLeveledList());
     LevObjX* cell5;
     LLNode_cls* dst = static_cast<LLNode_cls*>(GetLeveledList());
-    while (it != 0 && (cell5 = *it->FUN_006815c0()) != 0)
+    while (it != 0 && (cell5 = *it->GetItem_Class_006815c0()) != 0)
     {
         LevObjX* newObj = new LevObjX();
         newObj->form = cell5->form;
         newObj->count = cell5->count;
         newObj->level = cell5->level;
-        if (cell5->extra != 0 && !static_cast<CIE_cls*>(cell5->extra)->FUN_0040e9c0())
+        if (cell5->extra != 0 && !static_cast<CIE_cls*>(cell5->extra)->IsDefault_0040e9c0())
         {
             newObj->extra = new ContainerItemExtra();
-            static_cast<CIE_cls*>(newObj->extra)->FUN_0040e980(cell5->extra);
+            static_cast<CIE_cls*>(newObj->extra)->Copy_0040e980(cell5->extra);
         }
-        if (static_cast<LLNode_cls*>(GetLeveledList())->FUN_008256d0())
+        if (static_cast<LLNode_cls*>(GetLeveledList())->IsEmpty_Class_008256d0())
         {
-            dst->FUN_005ae3d0(newObj);
+            dst->AddHead_005ae3d0(newObj);
         }
         else
         {
-            dst->FUN_00905820(newObj);
-            dst = dst->FUN_00726070();
+            dst->AddTail_00905820(newObj);
+            dst = dst->BSstrcat_00726070();
         }
-        it = it->FUN_00726070();
+        it = it->BSstrcat_00726070();
     }
     pChanceGlobal = src3->pChanceGlobal;
     ExtraWeaponModFlags_SetWeaponModFlags(src3->vfn_10());
-    SetCalcAllBelow(src3->FUN_004877e0());
+    SetCalcAllBelow(src3->GetAllBelow_004877e0());
     SetMultCalc(src3->vfn_14());
-    SetUseAll(src3->FUN_004878a0());
+    SetUseAll(src3->GetUseAll_004878a0());
 }

@@ -214,21 +214,21 @@ class TESFormList
 extern BSSimpleList<BGSPerkEntry*>* g_dataHandler;
 
 int BSstricmp(const char*, const char*);
-extern TESObjectDOOR* DAT_011ca258;
-extern TESObjectSTAT* DAT_011ca220;
-extern TESObjectSTAT* DAT_011ca250;
-extern TESObjectSTAT* DAT_011ca25c;
-extern TESObjectSTAT* DAT_011ca260;
-extern TESObjectSTAT* DAT_011ca254;
-extern TESObjectSTAT* DAT_011ca224;
-extern TESObjectSTAT* DAT_011ca26c;
-extern TESBoundObject* DAT_011ca244;
-extern TESBoundObject* DAT_011ca248;
-extern TESObjectSTAT* DAT_011ca24c;
-extern TESObjectSTAT* DAT_011ca230;
-extern TESObjectSTAT* DAT_011ca264;
-extern TESObjectSTAT* DAT_011ca228;
-extern TESObjectSTAT* DAT_011ca22c;
+extern TESObjectDOOR* g_pkDoorMarker54D_011ca258;
+extern TESObjectSTAT* g_pSkipModelFormA_011ca220;
+extern TESObjectSTAT* g_pSkipModelFormB_011ca250;
+extern TESObjectSTAT* g_pTempleMarkerStatic;
+extern TESObjectSTAT* g_pDivineMarkerStatic;
+extern TESObjectSTAT* g_pNorthMarkerStatic;
+extern TESObjectSTAT* g_pMapMarkerStatic;
+extern TESObjectSTAT* g_pHorseMarkerStatic;
+extern TESBoundObject* g_pAlternateCombatMarker;
+extern TESBoundObject* g_pCombatMarker_011ca248;
+extern TESObjectSTAT* g_pCOCMarkerHeadingStatic;
+extern TESObjectSTAT* g_pMultiBoundMarkerStatic;
+extern TESObjectSTAT* g_pRadiationMarkerStatic;
+extern TESObjectSTAT* g_pAudioMarkerStatic;
+extern TESObjectSTAT* g_pAudioBuoyMarkerStatic;
 
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
@@ -237,12 +237,12 @@ class SceneObjectLookup
   public:
     static NiAVObject* GetObjectByName(NiAVObject*, const char*);
 };
-class GlobalObject_00a7b610
+class NiObject_GlobalObject
 {
 };
-extern GlobalObject_00a7b610 g_011dfeac;
+extern NiObject_GlobalObject BSPlayerDistanceCheckController_ms_RTTI;
 const NiFixedString& BSXFlags_Tag();
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting35;
+extern SettingT<GameSettingCollection> fAutoDoorActivateDistance;
 // 0x3c bytes (TESObjectDOOR::Create3DModel pushes 0x3c before the constructor 0x008d15d0).
 class TESObjectDoorController : public NiTimeController
 {

@@ -15,6 +15,7 @@ class ActionPoints
 };
 
 // @fnv 0x0066dda0
+// src: XBOX_DEBUG_PDB 0x0066dda0
 // pdb: ActionPoints::GetActionPoints | ActionPoints.obj | debug, upstream name already matches, high
 // pdb params: aeAction, abVATS, afWeaponZoomFOV, abSpecialAttack
 // pdb locals: fresult
@@ -97,13 +98,13 @@ int ActionPoints_GetAttackAction(int aeWeaponType)
     return result;
 }
 
-extern StartMenu* DAT_0119bb50[];
+extern StartMenu* g_apActionPointsStringTable[];
 
 // @fnv 0x0066ddc0
-// src: COMMUNITY 0x0066ddc0
+// src: XBOX_DEBUG_PDB 0x0066ddc0
 // pdb: ActionPoints::GetActionPointsString | ActionPoints.obj | debug, upstream name already matches, high
 // pdb params: aeAction
 char const* ActionPoints_GetActionPointsString(int aeAction)
 {
-    return reinterpret_cast<char const*>(DAT_0119bb50[aeAction]->GetMenuTitle());
+    return reinterpret_cast<char const*>(g_apActionPointsStringTable[aeAction]->GetMenuTitle());
 }

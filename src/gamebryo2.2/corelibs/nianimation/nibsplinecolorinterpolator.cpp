@@ -16,13 +16,13 @@ unsigned int NiBSplineColorInterpolator::GetControlHandle(unsigned short usChann
     return m_kColorACPHandle;
 }
 
-extern char const* const g_011f4024_arg1;
+extern char const* const g_kBSplineColorInterpolatorRTTI_arg1;
 
 // @fnv 0x00a51aa0
 // src: COMMUNITY 0x00a51aa0
 char const* const* __cdecl NiBSplineColorInterpolator_GetRTTI()
 {
-    return &g_011f4024_arg1;
+    return &g_kBSplineColorInterpolatorRTTI_arg1;
 }
 
 // Declarations for base operations absent from the shared spline header.
@@ -34,9 +34,9 @@ struct SplineBaseOperations
     void AppendStrings(struct StringArray*);
     bool IsEqual(NiBSplineInterpolator*);
 };
-extern int DAT_01099d3c;
+extern int A51BF0Property_vtable;
 // @fnv 0x00a51c60
-// src: EXE 0x00a51c60
+// src: XBOX_RETAIL_PDB 0x00a51c60
 // pdb: NiBSplineColorInterpolator::CreateObject | NiBSplineColorInterpolator.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* NiBSplineColorInterpolator_CreateObject()
@@ -45,7 +45,7 @@ void* NiBSplineColorInterpolator_CreateObject()
     if (p)
     {
         new (p) SplineBaseOperations(0, 0);
-        *(volatile int*)p = (int)&DAT_01099d3c;
+        *(volatile int*)p = (int)&A51BF0Property_vtable;
         ((volatile NiColorA*)&p->m_kColorAValue)->a =
             ((volatile NiColorA*)&p->m_kColorAValue)->b =
             ((volatile NiColorA*)&p->m_kColorAValue)->g =
@@ -70,7 +70,7 @@ __forceinline void NiBSplineColorInterpolator::CopyTo(NiBSplineColorInterpolator
 }
 
 // @fnv 0x00a51bf0
-// src: XBOX_PDB 0x00a51bf0
+// src: XBOX_RETAIL_PDB 0x00a51bf0
 // pdb: NiBSplineColorInterpolator::CreateClone | NiBSplineColorInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -80,7 +80,7 @@ NiBSplineInterpolator* __fastcall NiBSplineColorInterpolator_CreateClone(NiBSpli
     if (pkClone)
     {
         new (pkClone) SplineBaseOperations(0, 0);
-        *(volatile int*)pkClone = (int)&DAT_01099d3c;
+        *(volatile int*)pkClone = (int)&A51BF0Property_vtable;
         ((volatile NiColorA*)&pkClone->m_kColorAValue)->r = 0.0f;
         ((volatile NiColorA*)&pkClone->m_kColorAValue)->g = 0.0f;
         ((volatile NiColorA*)&pkClone->m_kColorAValue)->b = 0.0f;
@@ -103,7 +103,7 @@ struct FNVStreamBuffer
 };
 
 // @fnv 0x00a51ca0
-// src: XBOX_PDB 0x00a51ca0
+// src: XBOX_RETAIL_PDB 0x00a51ca0
 // pdb: NiBSplineColorInterpolator::SaveBinary | NiBSplineColorInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void __fastcall NiBSplineColorInterpolator_SaveBinary(NiBSplineColorInterpolator* self, void* unused, NiStream* stream)
@@ -117,7 +117,7 @@ void __fastcall NiBSplineColorInterpolator_SaveBinary(NiBSplineColorInterpolator
     }
 }
 
-extern char const* const g_011f4024_arg1;
+extern char const* const g_kBSplineColorInterpolatorRTTI_arg1;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(char const*);
 char* __cdecl NiGetViewerString_00a7d510(char const*, unsigned int);
 template <class T> struct FnvStringMallocInterface
@@ -136,12 +136,13 @@ template <class T, class I> struct FnvStringPrimitiveArray
 };
 struct StringArray : FnvStringPrimitiveArray<char*, FnvStringMallocInterface<char*> > {};
 // @fnv 0x00a51d80
+// src: XBOX_RETAIL_PDB 0x00a51d80
 // pdb: NiBSplineColorInterpolator::GetViewerStrings | NiBSplineColorInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall AppendColorACPHandleStrings(NiBSplineColorInterpolator* self, void* unused, StringArray* array)
 {
     ((SplineBaseOperations*)self)->AppendStrings(array);
-    char* value = NiViewerStrings_NiGetViewerString_Title(g_011f4024_arg1);
+    char* value = NiViewerStrings_NiGetViewerString_Title(g_kBSplineColorInterpolatorRTTI_arg1);
     unsigned int index = array->size;
     if (index >= array->capacity)
         array->SetSize(index + array->growth);
@@ -169,7 +170,7 @@ bool __fastcall NiBSplineColorInterpolator_IsChannelZeroAndEmpty(NiBSplineColorI
 extern "C++" unsigned char __stdcall LoadNiBSplineInterpolator(int value);
 
 // @fnv 0x00a50b10
-// src: XBOX_PDB 0x00a50b10
+// src: XBOX_RETAIL_PDB 0x00a50b10
 // pdb: NiBSplineColorInterpolator::RegisterStreamables | NiBSplineColorInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 unsigned char __stdcall NiBSplineColorInterpolator_RegisterStreamables(int kStream)
@@ -232,7 +233,7 @@ bool __fastcall EvaluateColorAtTime(NiBSplineColorInterpolator* self, void* unus
 }
 
 // @fnv 0x00a51cf0
-// src: GAMEBRYO_LIB 0x00a51cf0
+// src: XBOX_RETAIL_PDB 0x00a51cf0
 // pdb: NiBSplineColorInterpolator::IsEqual | NiBSplineColorInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -266,7 +267,7 @@ struct A51D30Input
 
 // Loads the base spline data and colour, then reads the colour control-point handle.
 // @fnv 0x00a51d30
-// src: XBOX_PDB 0x00a51d30
+// src: XBOX_RETAIL_PDB 0x00a51d30
 // pdb: NiBSplineColorInterpolator::LoadBinary | NiBSplineColorInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void __fastcall NiBSplineColorInterpolator_LoadBinary(NiBSplineColorInterpolator* self, void* unused, NiStream* stream)

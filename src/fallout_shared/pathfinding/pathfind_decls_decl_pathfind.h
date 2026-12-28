@@ -19,7 +19,7 @@
 class PathfindQueueStorage
 {
   public:
-    void ProcessArray_RemoveActor_0096aaf0(MobileObject*, int);
+    void RemoveActor(MobileObject*, int);
 };
 class ActorDeletionQueue
 {
@@ -147,7 +147,7 @@ class TESPackage
 class PathingGraphNode
 {
   public:
-    PathingLocation& FUN_00717e50();
+    PathingLocation& GetPosition_00717e50();
 };
 class PacketNodeRecord : public PathingGraphNode
 {

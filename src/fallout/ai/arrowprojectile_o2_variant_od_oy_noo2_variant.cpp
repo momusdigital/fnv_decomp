@@ -93,20 +93,20 @@ struct WorldObj
     Shape* __thiscall bhkWorldObject_GetShape();
     Filter __thiscall bhkWorldObject_GetCollisionFilter();
     bool __thiscall bhkWorldObject_IsAddedToWorld();
-    void* __thiscall FUN_00436aa0();
-    void* __thiscall FUN_00891170();
+    void* __thiscall GetAddTopicList_00436aa0();
+    void* __thiscall GetFilename();
 };
 
 struct CollObj
 {
     WorldObj* __thiscall bhkNiCollisionObject_GetWorldObject();
-    float __thiscall FUN_004a7bd0();
+    float __thiscall GetRadius();
 };
 
-CollObj* __cdecl FUN_0043b610(void* p);
+CollObj* __cdecl GetbhkCollisionObject(void* p);
 bool __cdecl NiObject_IsKindOf(const void* rtti, void* obj);
-extern char RTTI_01267e64;
-extern char RTTI_012683c8;
+extern char RTTI_g_kBlendCollisionRTTI9C;
+extern char RTTI_g_kPhantomRTTI9C;
 
 struct EObj
 {
@@ -130,7 +130,7 @@ struct GObj
     GObj(EObj* e);
 };
 
-void __cdecl FUN_0056df80(EObj* e, void* child);
+void __cdecl FromHK(EObj* e, void* child);
 
 struct CSub
 {
@@ -156,7 +156,7 @@ struct ResObj
 struct Sub2
 {
     bool value;
-    bool __thiscall FUN_005609f0();
+    bool __thiscall IsHit();
 };
 
 struct __declspec(align(16)) DObj
@@ -185,7 +185,7 @@ struct P1Obj
 };
 
 // @fnv 0x008cfbc0
-// src: COMMUNITY 0x008cfbc0
+// src: XBOX_RETAIL_PDB 0x008cfbc0
 // pdb: ArrowProjectile::PickSceneGraph | ArrowProjectile.obj | retail, upstream name already matches, high
 // pdb params: apObject, aPickFrom, aDirection, afPickLength, abIgnoreHead
 // pdb locals: bhit, pcol, pnode, prb, pshape, rci, from, rco, to, hkt, pblend, hkpWorld, hklocal, prbt, i, ptarget, pchild
@@ -194,7 +194,7 @@ void* __cdecl ArrowProjectile_PickSceneGraph(void* apObject, NiPoint3 aPickFrom,
     bool flag = false;
     if (apObject)
     {
-        CollObj* coll = FUN_0043b610(apObject);
+        CollObj* coll = GetbhkCollisionObject(apObject);
         if (coll)
         {
             WorldObj* world = coll->bhkNiCollisionObject_GetWorldObject();
@@ -212,25 +212,25 @@ void* __cdecl ArrowProjectile_PickSceneGraph(void* apObject, NiPoint3 aPickFrom,
                                 Vec4 va;
                                 NI2HK(&va, aPickFrom);
                                 Vec4 vb;
-                                NI2HK(&vb, aPickFrom.FUN_00439e90(aDirection.ApplyScaled(*afPickLength)));
+                                NI2HK(&vb, aPickFrom.ProjectileLaunched_00439e90(aDirection.ApplyScaled(*afPickLength)));
                                 CObj oc;
                                 oc.hkpShapeRayCastInput_hkpShapeRayCastInput();
                                 DObj od;
                                 od.hkpShapeRayCastOutput_hkpShapeRayCastOutput();
                                 EObj oe;
-                                if (NiObject_IsKindOf(&RTTI_01267e64, coll))
+                                if (NiObject_IsKindOf(&RTTI_g_kBlendCollisionRTTI9C, coll))
                                 {
                                     CollObj* scaledColl = coll;
-                                    if (!world->bhkWorldObject_IsAddedToWorld() || scaledColl->FUN_004a7bd0() == 1.0)
+                                    if (!world->bhkWorldObject_IsAddedToWorld() || scaledColl->GetRadius() == 1.0)
                                     {
-                                        FUN_0056df80(&oe, ((P1Obj*)apObject)->NiAVObject_GetWorldRotate());
-                                        if (NiObject_IsKindOf(&RTTI_012683c8, world))
+                                        FromHK(&oe, ((P1Obj*)apObject)->NiAVObject_GetWorldRotate());
+                                        if (NiObject_IsKindOf(&RTTI_g_kPhantomRTTI9C, world))
                                         {
                                             WorldObj* transformedWorld = world;
                                             EObj of;
                                             GObj og(&oe);
-                                            of.hkTransform_set(transformedWorld->FUN_00891170(),
-                                                            transformedWorld->FUN_00436aa0());
+                                            of.hkTransform_set(transformedWorld->GetFilename(),
+                                                            transformedWorld->GetAddTopicList_00436aa0());
                                             oe.hkTransform_setMul(&og, &of);
                                         }
                                     }
@@ -248,7 +248,7 @@ void* __cdecl ArrowProjectile_PickSceneGraph(void* apObject, NiPoint3 aPickFrom,
                                 Sub2 bt;
                                 shape->Bipedanim_GetReferenceFlagsOrZero()->hkpShape_castRay(&bt, &oc, &od);
                                 Sub2 bt2;
-                                if (od.hkpShapeRayCastCollectorOutput_hasHit(&bt2)->FUN_005609f0())
+                                if (od.hkpShapeRayCastCollectorOutput_hasHit(&bt2)->IsHit())
                                 {
                                     *afPickLength *= od.fraction;
                                     flag = true;
@@ -263,9 +263,9 @@ void* __cdecl ArrowProjectile_PickSceneGraph(void* apObject, NiPoint3 aPickFrom,
         if (node)
         {
             unsigned int i;
-            for (i = 0; i < node->FUN_0043b480(); i++)
+            for (i = 0; i < node->GetArrayCount(); i++)
             {
-                void* childItem = node->FUN_0043b4a0(i);
+                void* childItem = node->NiNode_GetAt(i);
                 void* r = ArrowProjectile_PickSceneGraph(childItem, aPickFrom, aDirection, afPickLength, abIgnoreHead);
                 if (r)
                     return r;

@@ -5,23 +5,23 @@
 
 #include "../../../../../include/Pair.h"
 
-struct FUN_00d87210_class
+struct asPointer_Class
 {
     char* m_p;
     char* __thiscall hkClassMemberAccessor_asPointer(int index);
 };
 
 // @fnv 0x00d87210
-// src: XBOX_PDB 0x00d87210
+// src: XBOX_DEBUG_PDB 0x00d87210
 // pdb: hkClassMemberAccessor::asPointer | hkClassMemberAccessor.obj | debug, upstream name already matches, high
 // pdb params: index
-char* __thiscall FUN_00d87210_class::hkClassMemberAccessor_asPointer(int index)
+char* __thiscall asPointer_Class::hkClassMemberAccessor_asPointer(int index)
 {
     return m_p + index * 4;
 }
 
 // @fnv 0x00d87220
-// src: XBOX_PDB 0x00d87220
+// src: XBOX_DEBUG_PDB 0x00d87220
 // pdb: hkClassMemberAccessor::asCstring | hkClassMemberAccessor.obj | debug, upstream name already matches, high
 // pdb params: index
 char* __fastcall hkClassMemberAccessor_asCstring(char* self, int edx, int index)
@@ -29,16 +29,16 @@ char* __fastcall hkClassMemberAccessor_asCstring(char* self, int edx, int index)
     return *(char**)self + index * 4;
 }
 
-struct FUN_00d87260_cls
+struct hkClassMemberAccessor_View
 {
     char* __thiscall hkClassMemberAccessor_asHalf(int index);
 };
 
 // @fnv 0x00d87260
-// src: XBOX_PDB 0x00d87260
+// src: XBOX_DEBUG_PDB 0x00d87260
 // pdb: hkClassMemberAccessor::asHalf | hkClassMemberAccessor.obj | debug, upstream name already matches, high
 // pdb params: index
-char* __thiscall FUN_00d87260_cls::hkClassMemberAccessor_asHalf(int index)
+char* __thiscall hkClassMemberAccessor_View::hkClassMemberAccessor_asHalf(int index)
 {
     return *reinterpret_cast<char**>(this) + index * 2;
 }
@@ -50,34 +50,34 @@ const void* __fastcall Hkclassmemberaccessor_GetElementPointer8(const void* pThi
     return (const char*)(*(const char**)pThis) + index * 8;
 }
 
-struct FUN_00d872a0_t
+struct GetEightByteElementAddress_Class
 {
-    void* __thiscall ComputeValue_00d872a0(int arg);
+    void* __thiscall GetEightByteElementAddress(int arg);
 };
 
 // @fnv 0x00d872a0
-// src: GUESS 0x00d872a0 (confidence: low)
-void* __thiscall FUN_00d872a0_t::ComputeValue_00d872a0(int arg)
+// src: GUESS 0x00d872a0 (confidence: medium)
+void* __thiscall GetEightByteElementAddress_Class::GetEightByteElementAddress(int arg)
 {
     return (char*)*(void**)this + 8 * arg;
 }
 
 // @fnv 0x00d872c0
-// src: GUESS 0x00d872c0 (confidence: low)
-int __fastcall Object_ComputeValue_00d872c0(int* self, int edx, int offset)
+// src: GUESS 0x00d872c0 (confidence: medium)
+int __fastcall GetShortElementAddress(int* self, int edx, int offset)
 {
     int base = *self;
     return base + offset * 2;
 }
 
-struct FUN_00d87300_class
+struct GetElementAddress_Class
 {
-    int* GetElementAddress_00d87300(int index);
+    int* GetElementAddress(int index);
 };
 
 // @fnv 0x00d87300
 // src: GUESS 0x00d87300 (confidence: low)
-int* FUN_00d87300_class::GetElementAddress_00d87300(int index)
+int* GetElementAddress_Class::GetElementAddress(int index)
 {
     return *(int**)this + index * 4;
 }
@@ -90,7 +90,7 @@ void* __fastcall Hkclassmemberaccessor_GetElementPointer48(void* self, int, int 
 }
 
 // @fnv 0x00d87350
-// src: XBOX_PDB 0x00d87350
+// src: XBOX_DEBUG_PDB 0x00d87350
 // pdb: hkClassMemberAccessor::asHomogeneousArray | hkClassMemberAccessor.obj | debug, upstream name already matches, high
 // pdb params: index
 int __fastcall hkClassMemberAccessor_asHomogeneousArray(int* self, int, int idx)
@@ -102,29 +102,29 @@ int __fastcall hkClassMemberAccessor_asHomogeneousArray(int* self, int, int idx)
 struct IntArrayView
 {
     int* data;
-    int* GetElementPointer_00d87270(int index);
+    int* GetElementPointer(int index);
 };
 // @fnv 0x00d87270
 // src: GUESS 0x00d87270 (confidence: medium)
-int* IntArrayView::GetElementPointer_00d87270(int index)
+int* IntArrayView::GetElementPointer(int index)
 {
     return data + index;
 }
 
-struct FUN_00d87280_class
+struct GetIntElementAddress_Class
 {
     int* m_p;
-    int* __thiscall ComputeValue_00d87280(int index);
+    int* __thiscall GetIntElementAddress(int index);
 };
 
 // @fnv 0x00d87280
-// src: GUESS 0x00d87280 (confidence: low)
-int* __thiscall FUN_00d87280_class::ComputeValue_00d87280(int index)
+// src: GUESS 0x00d87280 (confidence: medium)
+int* __thiscall GetIntElementAddress_Class::GetIntElementAddress(int index)
 {
     return m_p + index;
 }
 
-struct FUN_00d872b0_class
+struct GetElementPointer_Class
 {
     int* data;
     int* GetElementPointer_00d872b0(int index);
@@ -132,12 +132,12 @@ struct FUN_00d872b0_class
 
 // @fnv 0x00d872b0
 // src: GUESS 0x00d872b0 (confidence: medium)
-int* FUN_00d872b0_class::GetElementPointer_00d872b0(int index)
+int* GetElementPointer_Class::GetElementPointer_00d872b0(int index)
 {
     return &data[index];
 }
 
-struct FUN_00d872d0_class
+struct GetElementPointer2_Class
 {
     char* m_p;
     char* __thiscall GetElementPointer2(int index);
@@ -145,7 +145,7 @@ struct FUN_00d872d0_class
 
 // @fnv 0x00d872d0
 // src: GUESS 0x00d872d0 (confidence: medium)
-char* __thiscall FUN_00d872d0_class::GetElementPointer2(int index)
+char* __thiscall GetElementPointer2_Class::GetElementPointer2(int index)
 {
     return m_p + index * 2;
 }
@@ -153,25 +153,25 @@ char* __thiscall FUN_00d872d0_class::GetElementPointer2(int index)
 struct CpuObject
 {
     int value;
-    int ComputeValue_00d872e0(int amount);
+    int GetByteElementAddress(int amount);
 };
 // @fnv 0x00d872e0
 // src: GUESS 0x00d872e0 (confidence: low)
-int CpuObject::ComputeValue_00d872e0(int amount)
+int CpuObject::GetByteElementAddress(int amount)
 {
     return value + amount;
 }
 
-struct FUN_00d87360_class
+struct asVariant_Class
 {
     char* m_p;
     char* hkClassMemberAccessor_asVariant(int index);
 };
 // @fnv 0x00d87360
-// src: XBOX_PDB 0x00d87360
+// src: XBOX_DEBUG_PDB 0x00d87360
 // pdb: hkClassMemberAccessor::asVariant | hkClassMemberAccessor.obj | debug, upstream name already matches, high
 // pdb params: index
-char* FUN_00d87360_class::hkClassMemberAccessor_asVariant(int index)
+char* asVariant_Class::hkClassMemberAccessor_asVariant(int index)
 {
     return m_p + index * 8;
 }
@@ -212,12 +212,12 @@ D871A0Buffer& D871A0Buffer::hkClassMemberAccessor_ctor(const D871A0Array& var, i
 struct TargetClass
 {
     void* ptr;
-    bool* __thiscall ComputeValue_00d871e0(bool* out);
+    bool* __thiscall GetIsPointerSet(bool* out);
 };
 
 // @fnv 0x00d871e0
-// src: GUESS 0x00d871e0 (confidence: low)
-bool* __thiscall TargetClass::ComputeValue_00d871e0(bool* out)
+// src: GUESS 0x00d871e0 (confidence: high)
+bool* __thiscall TargetClass::GetIsPointerSet(bool* out)
 {
     *out = (this->ptr != 0);
     return out;
@@ -241,7 +241,7 @@ template<> int& hkArrayBase<int>::hkClassMemberAccessor_asReal(int i)
     return m_data[i];
 }
 
-struct FUN_00d872f0_class
+struct GetFilterValueWithOffset_Class
 {
     int m_uiFilterValue;
     int __thiscall GetFilterValueWithOffset(int offset);
@@ -249,7 +249,7 @@ struct FUN_00d872f0_class
 
 // @fnv 0x00d872f0
 // src: GUESS 0x00d872f0 (confidence: medium)
-int __thiscall FUN_00d872f0_class::GetFilterValueWithOffset(int offset)
+int __thiscall GetFilterValueWithOffset_Class::GetFilterValueWithOffset(int offset)
 {
     return m_uiFilterValue + offset;
 }
@@ -257,16 +257,16 @@ int __thiscall FUN_00d872f0_class::GetFilterValueWithOffset(int offset)
 struct SearchObject
 {
     unsigned int field00;
-    int ComputeShiftedFieldValue_00d87320(unsigned int arg0);
+    int ComputeShiftedFieldValue(unsigned int arg0);
 };
 // @fnv 0x00d87320
 // src: GUESS 0x00d87320 (confidence: low)
-int SearchObject::ComputeShiftedFieldValue_00d87320(unsigned int arg0)
+int SearchObject::ComputeShiftedFieldValue(unsigned int arg0)
 {
     return (int)((arg0 << (6u & 31u)) + field00);
 }
 
-struct FUN_00d87330_class
+struct GetElementPointer48_Class
 {
     char* m_p;
     char* GetElementPointer48(int index);
@@ -274,12 +274,12 @@ struct FUN_00d87330_class
 
 // @fnv 0x00d87330
 // src: GUESS 0x00d87330 (confidence: medium)
-char* FUN_00d87330_class::GetElementPointer48(int index)
+char* GetElementPointer48_Class::GetElementPointer48(int index)
 {
     return m_p + index * 0x30;
 }
 
-struct FUN_00d87340_cls
+struct asSimpleArray_Class
 {
     Pair* m_p;
 
@@ -287,36 +287,36 @@ struct FUN_00d87340_cls
 };
 
 // @fnv 0x00d87340
-// src: XBOX_PDB 0x00d87340
+// src: XBOX_DEBUG_PDB 0x00d87340
 // pdb: hkClassMemberAccessor::asSimpleArray | hkClassMemberAccessor.obj | debug, upstream name already matches, high
 // pdb params: index
-Pair* FUN_00d87340_cls::hkClassMemberAccessor_asSimpleArray(int index)
+Pair* asSimpleArray_Class::hkClassMemberAccessor_asSimpleArray(int index)
 {
     return m_p + index;
 }
 
-struct FnvCpu_FUN_00d871f0_CpuObject
+struct GetValue_FnvCpu_FUN_CpuObject
 {
     int value;
     int GetValue();
 };
 // @fnv 0x00d871f0
 // src: GUESS 0x00d871f0 (confidence: low)
-int FnvCpu_FUN_00d871f0_CpuObject::GetValue()
+int GetValue_FnvCpu_FUN_CpuObject::GetValue()
 {
     return value;
 }
 
-struct FUN_00d87200_cls
+struct hkClassMemberAccessor
 {
     void* m_data;
     void* hkClassMemberAccessor_getAddress();
 };
 
 // @fnv 0x00d87200
-// src: XBOX_PDB 0x00d87200
+// src: XBOX_DEBUG_PDB 0x00d87200
 // pdb: hkClassMemberAccessor::getAddress | hkClassMemberAccessor.obj | debug, upstream name already matches, high
-void* FUN_00d87200_cls::hkClassMemberAccessor_getAddress()
+void* hkClassMemberAccessor::hkClassMemberAccessor_getAddress()
 {
     return m_data;
 }
@@ -329,7 +329,7 @@ struct D87370Obj
 };
 
 // @fnv 0x00d87370
-// src: XBOX_PDB 0x00d87370
+// src: XBOX_DEBUG_PDB 0x00d87370
 // pdb: hkClassMemberAccessor::getClassMember | hkClassMemberAccessor.obj | debug, upstream name already matches, high
 int __thiscall D87370Obj::hkClassMemberAccessor_getClassMember()
 {
@@ -343,7 +343,7 @@ struct StringMemberAccessor
 };
 
 // @fnv 0x00d87230
-// src: XBOX_PDB 0x00d87230
+// src: XBOX_DEBUG_PDB 0x00d87230
 // pdb: hkClassMemberAccessor::asStringPtr | hkClassMemberAccessor.obj | debug, upstream name already matches, high
 // pdb params: index
 int* StringMemberAccessor::hkClassMemberAccessor_asStringPtr(int index)

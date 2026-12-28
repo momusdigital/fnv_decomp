@@ -20,26 +20,26 @@
 // against, for verified matches whose own declarations clash with the unit's current types.
 // src/fallout/interface/menus/blackjackmenu.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/blackjackmenu.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_007316f0_shell
+struct ClearField_Class
 {
     void ClearField();
 };
 int __cdecl Object_Return0x439();
-struct FUN_007399d0_shell
+struct BlackJackMenu_Shuffle_Class
 {
     void BlackJackMenu_Shuffle();
 };
-struct FUN_00734d30_shell
+struct HasFlag_Class
 {
     int __thiscall HasFlag(int aFlag);
 };
-struct FUN_007317d0_shell
+struct DestroyIfFlagged_Class
 {
     void* __thiscall DestroyIfFlagged(unsigned int);
 };
-struct Helper731800
+struct DestroyBlackJackMenu_Helper
 {
-    void __thiscall FUN_00731800();
+    void __thiscall DestroyBlackJackMenu_Class();
 };
 void _Deallocate(void*);
 struct Proc_S
@@ -47,37 +47,37 @@ struct Proc_S
     void* GetNext();
 };
 void* __cdecl InterfaceManager_GetSingleton();
-struct DAT_011d9050_S
+struct g_d9050_Class
 {
     char _pad[0x28];
     int v28;
 };
-extern DAT_011d9050_S* DAT_011d9050;
+extern g_d9050_Class* g_d9050_011d9050;
 void BlackJackMenu_Close();
 struct Helper62d0
 {
     void* operator=(const void*);
 };
-struct FUN_007324f0_shell
+struct AssignCardData_Class
 {
     int m0;
     int m4;
     int m8;
     int mC;
-    FUN_007324f0_shell& operator=(const FUN_007324f0_shell&);
+    AssignCardData_Class& operator=(const AssignCardData_Class&);
 };
-struct FUN_00733f50_shell
+struct ClearFields_Class_00733f50
 {
     int m0;
     int m1;
     short m2;
-    FUN_00733f50_shell* ClearFields_00733f50();
+    ClearFields_Class_00733f50* ClearFields();
 };
-struct FUN_00733f90_shell
+struct BlackJackMenu_HasTiles_Class
 {
     char __thiscall BlackJackMenu_HasTiles();
 };
-struct FUN_00738fb0_shell
+struct GetAdjustedValue_Class
 {
     int __thiscall GetAdjustedValue(int a1);
 };
@@ -85,19 +85,19 @@ struct SceneObjectLookup
 {
     static NiAVObject* __cdecl GetObjectByName(NiAVObject*, char const*);
 };
-struct FUN_00739ad0_Holder
+struct BlackJackMenu_Holder
 {
     char _pad[0xDB4];
     NiAVObject* m_pTreeNode;
     void __thiscall BlackJackMenu_ClearDeckHighlight();
 };
-struct FUN_00733fd0_shell
+struct NiCamera_SetMinNearPlaneDist_Class
 {
     char _pad_0[0xf8];
     float m_fMinimum;  // +0xf8
     void __thiscall NiCamera_SetMinNearPlaneDist(float fMin);
 };
-struct FUN_00734d50_holder
+struct SetFlag_holder
 {
     unsigned char _pad[0xDB0];
     int _flags;
@@ -109,44 +109,44 @@ struct S148c0
     void RendererClearBufferHook(int, int);
 };
 S148c0* NiXenonRenderer_GetRenderer();
-struct Accum_00733500
+struct BSCullingProcess_Accum
 {
     void BSCullingProcess_PushCullMode(int);
     void BSCullingProcess_SetAccumulator(AnimIdle*);
     void BSCullingProcess_PopCullMode();
 };
-struct Node_00733500
+struct BSFaceGenNiNode_Node
 {
-    Accum_00733500* GetProcessInteger();
+    BSCullingProcess_Accum* GetProcessInteger();
     AnimIdle* GetAnimationData();
 };
-Node_00733500* Main_GetWorldSceneGraph();
-struct Mgr_00733500
+BSFaceGenNiNode_Node* Main_GetWorldSceneGraph();
+struct RaceSexMenu_Mgr
 {
     AnimIdle* RaceSexMenu_GetProjectorFile();
 };
 void __cdecl UpdateCameraFrustum(AnimIdle*, float);
-void* __cdecl FUN_00450b80(int);
-void __cdecl BSShaderUtil_AccumulateScene(AnimIdle*, void*, Accum_00733500*);
-extern const float g_011db5ec_arg1;
-extern NiPointer<AnimIdle> g_011d90bc;
+void* __cdecl GetShadowSceneNodeForIndex_00450b80(int);
+void __cdecl BSShaderUtil_AccumulateScene(AnimIdle*, void*, BSCullingProcess_Accum*);
+extern const float fRenderedTerminalFOV_default;
+extern NiPointer<AnimIdle> g_rootA_011d90bc;
 void __cdecl BlackJackMenu_DrawScene();
-struct FUN_00739650_shell : FUN_00734d50_holder
+struct CanDoubleDown_Class : SetFlag_holder
 {
     bool BlackJackMenu_CanDoubleDown(bool isSplitHand);
 };
-extern GO g_011d9098;
-extern char str_01070e34[];
-extern char str_01070e20[];
-extern char str_01070e0c[];
-extern char str_01070dfc[];
-extern char str_01070de8[];
-extern char str_01070dd4[];
-extern char str_01070dc4[];
-extern char str_01070db0[];
-extern char str_01070d9c[];
+extern GO g_rootB_011d9098;
+extern char str_Hand10[];
+extern char str_Hand10Back0[];
+extern char str_Hand10Shadow0[];
+extern char str_Dealer00[];
+extern char str_Dealer0Back0[];
+extern char str_Dealer0Shadow0[];
+extern char str_Hand20[];
+extern char str_Hand20Back0[];
+extern char str_Hand20Shadow0[];
 int _sprintf_s(char*, unsigned int, const char*, ...);
-struct FUN_00738270_shell
+struct UncullCardObjects_Class
 {
     unsigned char _pad[0xdb8];
     NiAVObject* m_pCardObject1;
@@ -156,17 +156,17 @@ struct FUN_00738270_shell
     void __thiscall UncullCardObjects();
 };
 class StartMenu;
-extern StartMenu g_011d25ec;
-extern StartMenu g_011d30fc;
-extern StartMenu g_011d3354;
-extern StartMenu g_011d33fc;
-extern StartMenu g_011d37f8;
-extern StartMenu g_011d3da8;
-extern StartMenu g_011d4234;
-extern StartMenu g_011d487c;
-extern StartMenu g_011d4c78;
-extern StartMenu g_011d4e28;
-struct FUN_00738c30_shell
+extern StartMenu sSurrenderText;
+extern StartMenu sStayText;
+extern StartMenu sIncreaseBetText;
+extern StartMenu sExit;
+extern StartMenu sBetMax;
+extern StartMenu sDealText;
+extern StartMenu sSplitText;
+extern StartMenu sDecreaseBetText;
+extern StartMenu sDoubleDownText;
+extern StartMenu sSwitchHandsText;
+struct SetTileTextAlpha_Class
 {
     void __thiscall BlackJackMenu_SetTileTextAlpha(int, float);
 };
@@ -187,15 +187,15 @@ struct Padding16ByteBlock
 };
 struct G2
 {
-    bool __thiscall _ref_008256d0();
-    void __thiscall _ref_00726c60(Padding16ByteBlock* const& value);
+    bool __thiscall IsEmpty_008256d0();
+    void __thiscall SetItem(Padding16ByteBlock* const& value);
     void __thiscall AddHead(Padding16ByteBlock* const& value);
 };
 struct SoundListView
 {
     void __thiscall AddTail(Padding16ByteBlock* const& value);
 };
-struct FUN_007393f0_shell
+struct DealHand_Class
 {
     unsigned char _pad0[0x2c];
     int _handResult0;
@@ -242,18 +242,18 @@ struct SetMgr
 };
 struct SetMgrB
 {
-    int FUN_00575610(int);
+    int GetInventoryItemCount_00575610(int);
 };
 struct SetMgrC
 {
     void ClearField();
 };
-extern SetMgr* DAT_011d9058;
-extern SetMgrB* DAT_011dea3c;
-extern void* DAT_011d9044;
-extern void* DAT_011d9048;
+extern SetMgr* g_pBlackJackCasino;
+extern SetMgrB* g_thePlayer_011dea3c_2;
+extern void* g_iBlackJackValueTrait;
+extern void* g_iBlackJackXTrait;
 void* __cdecl Tile_AddUserTrait(const char*, int);
-class FUN_007315e0 : public SetBase
+class BlackJackMenu_View : public SetBase
 {
   public:
     unsigned int unk28;
@@ -284,43 +284,43 @@ class FUN_007315e0 : public SetBase
     unsigned int unk8C;
     SetElem m90[208];
 
-    FUN_007315e0();
-    virtual ~FUN_007315e0();
+    BlackJackMenu_View();
+    virtual ~BlackJackMenu_View();
     void ClearField();
 };
-struct Member731710A
+struct BlackJackMenu_CardData_MemberA
 {
     int m_00;
-    Member731710A(int v);
-    ~Member731710A();
+    BlackJackMenu_CardData_MemberA(int v);
+    ~BlackJackMenu_CardData_MemberA();
 };
-struct Member731710B
+struct BlackJackMenu_CardData_MemberB
 {
     int m_00;
-    Member731710B(int v);
+    BlackJackMenu_CardData_MemberB(int v);
 };
-struct FUN_00731710_cls
+struct BlackJackMenu_CardData
 {
     int m_00;
     int m_04;
-    Member731710A m_08;
-    Member731710B m_0c;
+    BlackJackMenu_CardData_MemberA m_08;
+    BlackJackMenu_CardData_MemberB m_0c;
 
-    FUN_00731710_cls();
+    BlackJackMenu_CardData();
 };
 struct Tail1_cls
 {
-    NiAVObject* __thiscall FUN_0043b4a0();
+    NiAVObject* __thiscall NiNode_GetAt();
 };
 struct Mgr_cls
 {
     Tail1_cls* __thiscall Modelloader_GetReferencedThis(int, NiUpdateData*);
 };
-extern Mgr_cls DAT_011d9098;
-extern char str_01070e58[];
-extern char str_01070e44[];
+extern Mgr_cls g_rootB_011d9098_2;
+extern char str_Hand1Arrow0[];
+extern char str_Hand1Arrow02[];
 NiAVObject* __cdecl BSUtilities_GetObjectByName(int value, char const* name);
-struct FUN_007399f0_cls
+struct HighlightSelectedDeck_Class
 {
     unsigned char _pad0[0xdb4];
     int m_db4;
@@ -338,13 +338,13 @@ struct BlackJackChipsX
     void BlackJackMenu_SetBetChips();
 };
 struct Property90;
-extern NiPointer<NiNode> DAT_011d90bc;
-extern int DAT_011f36ac;
+extern NiPointer<NiNode> g_rootA_011d90bc_2;
+extern int controllerType_011f36ac;
 struct Loader90
 {
     NiNode* ModelLoader_LoadFile(const char*, int, int, int, int, int);
 };
-extern Loader90* DAT_011c3b3c;
+extern Loader90* g_modelLoader_011c3b3c;
 NiNode* __cdecl BSUtilities_GetObjectByName(NiNode*, const char*);
 void __cdecl NiTimeController_StartAnimations(NiNode*);
 struct Menu90
@@ -1269,20 +1269,20 @@ struct Menu90
     void BlackJackMenu_ClearDeckHighlight();
     NiNode* BlackJackMenu_SetupCamera();
 };
-struct FUN_00733f50
+struct ClearFields_Class
 {
     int id;
     int amount;
     short flags;
-    FUN_00733f50();
+    ClearFields_Class();
 };
 struct Node129
 {
-    FUN_00733f50** FUN_006815c0();
-    Node129* FUN_00726070();
-    bool FUN_008256d0();
-    void FUN_00726c60(FUN_00733f50* const&);
-    void FUN_005ae3d0(FUN_00733f50* const&);
+    ClearFields_Class** GetItem_Class_006815c0();
+    Node129* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
+    void SetItem(ClearFields_Class* const&);
+    void AddHead_005ae3d0(ClearFields_Class* const&);
 };
 BSAudio* BSAudio_QInstance();
 struct Name129
@@ -1374,13 +1374,13 @@ struct Casino129
     int unk10;
     int unk14;
     Name129 name;
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
     EndianConvertibleData* TESCasino_GetData();
 };
 Tile* Tile_GetTileByName(Tile*, const char*);
 struct Mode129
 {
-    int FUN_0066ef20(int);
+    int ActorValueOwner_GetClampedActorValue(int);
 };
 struct Player129
 {
@@ -1430,22 +1430,22 @@ struct Player129
     bool IsCasinoAntiCheat();
     int GetAntiCheatTimeRemaining();
 };
-extern FUN_00733f50* DAT_011d9054;
-extern int DAT_0119fe40, DAT_0119fe3c;
-extern Setting DAT_011d451c, DAT_011d3abc, DAT_011d2424, DAT_011d3594, DAT_011d3804, DAT_011d3300, DAT_011d3e08,
-    DAT_011d4c84;
-extern const float DAT_010162c0;
-extern const double DAT_010704f0, DAT_010704e8;
-extern const char DAT_01070c58[], DAT_01049638[], DAT_01025cc4[], DAT_01070c38[], DAT_01070be0[], DAT_01070bc0[],
-    DAT_01012058[], DAT_01070ba8[];
+extern ClearFields_Class* g_piBlackJackCasinoEarnings;
+extern int g_iBlackJackMinBet, g_iBlackJackMaxBet;
+extern Setting sBlackjackAntiCheatText, sGamblingBannedText_011d3abc, sGamblingBrokeText_011d2424, sGamblingMinWinText, sCurrentBetText, sChipCountText, sCasinoEarningsText_011d3e08,
+    sHitText;
+extern const float kFloat_2_010162c0;
+extern const double kDouble_6006, kDouble_102;
+extern const char str_TimeRemaining[], str_InterfaceIconsMessageIconsGlow_01049638[], str_UIPopUpMessageGeneral[], str_DataMenusBlackJackMenuXml[], str_MENUSBlackJackMenuCreationFailedAre[], str_GAMEBlackJackCardShuffle[],
+    kItemNameFormat[], str_BJMTotalEarningsValue[];
 int BSsprintf(char*, unsigned int, const char*, ...);
 void DispatchMessageToSink(const char*, int, const char*, int, float, int);
 void Warning_005b5e40(const char*);
-float __stdcall FUN_00a01530(int);
+float __stdcall GetInterfaceScale_00a01530(int);
 int BSstrlen(const char*);
 Tile* BlackJackMenu_Create(SetMgr* casino, int minimum, int maximum, int required);
 NiAVObject* __cdecl BSUtilities_GetObjectByName(NiAVObject*, const char*);
-extern float DAT_0101e704, DAT_01023cd8;
+extern float kFloat_128_0101e704, kFloat_255;
 struct BlackjackButtonMenu
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24;
@@ -1465,7 +1465,7 @@ struct BJCard
     BJCard& operator=(const BJCard&);
 };
 int __cdecl GetRandomNumberInRange(int, int);
-int __cdecl FUN_00ec7d40(int);
+int __cdecl ConvertFloatToInt(int);
 struct BJDeck
 {
     int unk00;
@@ -1540,14 +1540,14 @@ struct OwnQ
 };
 struct CardHand
 {
-    CardInfo** FUN_006815c0();
-    CardHand* FUN_00726070();
-    bool FUN_008256d0();
-    void FUN_00726c60(CardInfo* const&);
-    void FUN_005ae3d0(CardInfo* const&);
-    void FUN_00905820(CardInfo* const&);
+    CardInfo** GetItem_Class_006815c0();
+    CardHand* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
+    void SetItem(CardInfo* const&);
+    void AddHead_005ae3d0(CardInfo* const&);
+    void AddTail_00905820(CardInfo* const&);
 };
-extern const char DAT_01070cc0[], DAT_01070ca4[], DAT_01070c88[];
+extern const char str_YouVeReachedTheMaxHandSize[], str_GAMEBlackJackIncreaseBet[], str_GAMEBlackJackDecreaseBet[];
 struct InputMenu
 {
     int unk00;
@@ -1609,15 +1609,15 @@ struct InputMenu
 
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
-struct FUN_0096a2d0
+struct BSSimpleList_VATS_COMMAND_View
 {
     BJCard* item;
-    FUN_0096a2d0* next;
-    FUN_0096a2d0();
-    BJCard** FUN_006815c0();
-    FUN_0096a2d0* FUN_00726070();
-    void FUN_00470470();
-    void FUN_00905820(BJCard* const&);
+    BSSimpleList_VATS_COMMAND_View* next;
+    BSSimpleList_VATS_COMMAND_View();
+    BJCard** GetItem_Class_006815c0();
+    BSSimpleList_VATS_COMMAND_View* BSstrcat_00726070();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
+    void AddTail_00905820(BJCard* const&);
 };
 template <> class BlackjackStringT<char>
 {
@@ -1733,18 +1733,18 @@ struct PlayerUpdate
     virtual void v174();
     virtual void v178();
     virtual void Remove(void*, int, int, int, int, int, int, int, int, int);
-    int FUN_00575610(void*);
+    int GetInventoryItemCount_00575610(void*);
     const char* Actor_GetPickUpSoundName(void*, int, bool);
 };
 struct TimeUpdate
 {
-    int FUN_00825c00();
+    int GetSection_00825c00();
 };
 extern TimeUpdate g_timeGlobal;
 bool __cdecl Interface_IsTopMenuID(int);
 struct InterfaceUpdate
 {
-    Tile* FUN_0045cd60();
+    Tile* GetNext_0045cd60();
 };
 BSAudio* __cdecl BSAudio_QInstance();
 // BSAudio's shared declaration still returns the old handle type. Both return
@@ -1752,14 +1752,14 @@ BSAudio* __cdecl BSAudio_QInstance();
 typedef BSSoundHandle (BSAudio::*EditorSoundHandleFunction)(const char*, unsigned int);
 const char* __cdecl TESFullName_GetFullName(void*);
 int __cdecl BSStringT_char_SPrintF(BlackjackStringT<char>*, const char*, ...);
-void __cdecl FUN_004d5c60(int);
-extern Setting DAT_011d3db4, DAT_011d3114, DAT_011d4e7c, DAT_011d5050, DAT_011d3a98, DAT_011d2ff4, DAT_011d25e0,
-    DAT_011d3474, DAT_011d3f88;
-extern float DAT_011d90e0;
-extern int DAT_011d90dc;
-extern const double DAT_01070d18;
-extern const char DAT_0101c178[], DAT_01070d8c[], DAT_010208a0[], DAT_0103a830[], DAT_01070d74[], DAT_01070d5c[],
-    DAT_01070d40[], DAT_01070d20[], DAT_01070d0c[], DAT_01070cf8[], DAT_01070ce4[], DAT_01019f08[];
+void __cdecl IncrementMiscStat_004d5c60(int);
+extern Setting sRemoveItemfromInventory, sPlural, sAddItemtoInventory, sCasinoChipText, sLuckyWinText, sYouWin, sUnluckyLoseText,
+    sYouLose, sYouBreakEvenText;
+extern float g_fBlackJackAnimTime;
+extern int g_iBlackJackLastState;
+extern const double kDouble_0p51;
+extern const char kCountAndItemNameFormat[], kBlackJackDifferenceFormat[], str_InterfaceIconsMessageIconsGlow[], str_InterfaceIconsMessageIconsGlow_0103a830[], str_GAMEBlackJackCardDeal[], str_GAMEBlackJackCardFlip[],
+    str_GAMEBlackJackCardCollect[], str_GAMEBlackJackCardCollectDealer[], kBlackJackPayoutFormat[], str_GAMEBlackJackWin[], str_GAMEBlackJackLose[], ammoStringFormat[];
 struct BlackjackUpdate
 {
     virtual void v00();
@@ -1813,9 +1813,9 @@ struct BlackjackUpdate
     int counts[3];
     BJCard cards[208];
 
-    FUN_0096a2d0* dealer;
-    FUN_0096a2d0* player;
-    FUN_0096a2d0* split;
+    BSSimpleList_VATS_COMMAND_View* dealer;
+    BSSimpleList_VATS_COMMAND_View* player;
+    BSSimpleList_VATS_COMMAND_View* split;
     int decks;
     int remaining;
     bool sounded;
@@ -1850,12 +1850,12 @@ struct BlackjackUpdate
     NiControllerSequence* splitSeq[8];
     NiControllerSequence* dealerSeq[8];
     NiControllerSequence* revealSeq;
-    Tile* FUN_00726070();
-    int FUN_0059bb30();
-    void FUN_00a1d910();
+    Tile* BSstrcat_00726070();
+    int GetThreadID_0059bb30();
+    void StartFadeOut();
     bool HasFlag(int);
     void SetFlag(int, bool);
-    int BlackJackMenu_GetHandValue(FUN_0096a2d0*);
+    int BlackJackMenu_GetHandValue(BSSimpleList_VATS_COMMAND_View*);
     void BlackJackMenu_SwapCardTextures(int, int, BJCard*);
     void BlackJackMenu_CanSplitHand();
     void BlackJackMenu_UpdateTileAlpha(int);
@@ -1864,14 +1864,14 @@ struct BlackjackUpdate
     void UncullCardObjects();
     void ClearField();
     void BlackJackMenu_ClearDeckHighlight();
-    int DrawCard(FUN_0096a2d0*, bool, bool);
+    int DrawCard(BSSimpleList_VATS_COMMAND_View*, bool, bool);
     void BlackJackMenu_UpdateEarningsString();
     void BlackJackMenu_Shuffle();
     void BlackJackMenu_DoIdle();
 };
 
 // @fnv 0x00734db0
-// src: XBOX_PDB 0x00734db0
+// src: XBOX_RETAIL_PDB 0x00734db0
 // pdb: BlackJackMenu::DoIdle | BlackJackMenu.obj | retail, upstream name already matches, high
 // pdb locals: ielaspedMillis, bisMenuOnTop, fxAxisRatio, i, pstring, tempcont, pScript, animOffset, UpdateData1, UpdateData0, pD, pPl, UpdateData2, UpdateData3, hValue, useSplit, counter, cd, ihand, update0, update1, iWinningLevel, iMax, iCurrentWinnings ...
 void BlackjackUpdate::BlackJackMenu_DoIdle()
@@ -1882,163 +1882,163 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
     bool active = Interface_IsTopMenuID(GetID());
     if (!lastTime)
     {
-        player = new FUN_0096a2d0;
-        split = new FUN_0096a2d0;
-        dealer = new FUN_0096a2d0;
+        player = new BSSimpleList_VATS_COMMAND_View;
+        split = new BSSimpleList_VATS_COMMAND_View;
+        dealer = new BSSimpleList_VATS_COMMAND_View;
         dt = 0;
-        DAT_011d90e0 = 0.0f;
-        DAT_011d90dc = 0;
+        g_fBlackJackAnimTime = 0.0f;
+        g_iBlackJackLastState = 0;
     }
     else if (active)
     {
-        dt = g_timeGlobal.FUN_00825c00() - lastTime;
+        dt = g_timeGlobal.GetSection_00825c00() - lastTime;
         if (dt > 1000)
             dt = 0;
-        if (DAT_011d90dc != state)
-            DAT_011d90e0 = 0.0f;
+        if (g_iBlackJackLastState != state)
+            g_fBlackJackAnimTime = 0.0f;
         else
-            DAT_011d90e0 += dt / 1000.0;
+            g_fBlackJackAnimTime += dt / 1000.0;
     }
-    lastTime = g_timeGlobal.FUN_00825c00();
-    DAT_011d90dc = state;
+    lastTime = g_timeGlobal.GetSection_00825c00();
+    g_iBlackJackLastState = state;
     if (!active)
-        ((InterfaceUpdate*)InterfaceManager_GetSingleton())->FUN_0045cd60()->Tile_Set(0xfa9, 255.0f, true);
+        ((InterfaceUpdate*)InterfaceManager_GetSingleton())->GetNext_0045cd60()->Tile_Set(0xfa9, 255.0f, true);
     switch (state)
     {
     case 13:
-        if (DAT_011d90e0 < 1.0)
+        if (g_fBlackJackAnimTime < 1.0)
             break;
-        if (FUN_0059bb30() != 2)
+        if (GetThreadID_0059bb30() != 2)
         {
-            ((InterfaceUpdate*)InterfaceManager_GetSingleton())->FUN_0045cd60()->Tile_Set(0xfa9, 255.0f, true);
-            FUN_00726070()->FUN_00700320(0x1772, 1);
-            FUN_00a1d910();
+            ((InterfaceUpdate*)InterfaceManager_GetSingleton())->GetNext_0045cd60()->Tile_Set(0xfa9, 255.0f, true);
+            BSstrcat_00726070()->Set_00700320(0x1772, 1);
+            StartFadeOut();
             int difference =
-                balance - ((PlayerUpdate*)DAT_011dea3c)->FUN_00575610(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType());
+                balance - ((PlayerUpdate*)g_thePlayer_011dea3c_2)->GetInventoryItemCount_00575610(((CasinoUpdate*)g_pBlackJackCasino)->TESCasino_GetChipType());
             if (difference < 0)
             {
-                ((PlayerUpdate*)DAT_011dea3c)
-                    ->Remove(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType(), 0, -difference, 0, 0, 0, 0, 0, 1, 0);
+                ((PlayerUpdate*)g_thePlayer_011dea3c_2)
+                    ->Remove(((CasinoUpdate*)g_pBlackJackCasino)->TESCasino_GetChipType(), 0, -difference, 0, 0, 0, 0, 0, 1, 0);
                 BlackjackStringT<char> msg;
-                BSStringT_char_SPrintF(&msg, DAT_0101c178, -difference,
-                             TESFullName_GetFullName(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType()), DAT_011d3114.FUN_00403df0(),
-                             DAT_011d3db4.FUN_00403df0());
-                DispatchMessageToSink(msg, 0, DAT_010208a0,
-                                      (int)((PlayerUpdate*)DAT_011dea3c)
-                                          ->Actor_GetPickUpSoundName(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType(), 1, false),
-                                      DAT_010162c0, 0);
+                BSStringT_char_SPrintF(&msg, kCountAndItemNameFormat, -difference,
+                             TESFullName_GetFullName(((CasinoUpdate*)g_pBlackJackCasino)->TESCasino_GetChipType()), sPlural.String_00403df0(),
+                             sRemoveItemfromInventory.String_00403df0());
+                DispatchMessageToSink(msg, 0, str_InterfaceIconsMessageIconsGlow,
+                                      (int)((PlayerUpdate*)g_thePlayer_011dea3c_2)
+                                          ->Actor_GetPickUpSoundName(((CasinoUpdate*)g_pBlackJackCasino)->TESCasino_GetChipType(), 1, false),
+                                      kFloat_2_010162c0, 0);
             }
             else if (difference > 0)
             {
                 TESContainer inventory;
-                inventory.FUN_004818e0(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType(), difference, 0);
-                if (DAT_011d9054->amount < ((CasinoUpdate*)DAT_011d9058)->GetFieldAt210())
-                    inventory.AddContainerToReference(DAT_011dea3c, false);
+                inventory.TESContainer_AddObject(((CasinoUpdate*)g_pBlackJackCasino)->TESCasino_GetChipType(), difference, 0);
+                if (g_piBlackJackCasinoEarnings->amount < ((CasinoUpdate*)g_pBlackJackCasino)->GetFieldAt210())
+                    inventory.AddContainerToReference(g_thePlayer_011dea3c_2, false);
                 else
                 {
-                    inventory.AddContainerToReference(DAT_011dea3c, true);
+                    inventory.AddContainerToReference(g_thePlayer_011dea3c_2, true);
                     BlackjackStringT<char> msg2;
-                    BSStringT_char_SPrintF(&msg2, DAT_01070d8c, difference,
-                                 TESFullName_GetFullName(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType()),
-                                 DAT_011d3114.FUN_00403df0(), DAT_011d4e7c.FUN_00403df0(), DAT_011d3abc.FUN_00403df0());
-                    DispatchMessageToSink(msg2, 0, DAT_0103a830,
-                                          (int)((PlayerUpdate*)DAT_011dea3c)
-                                              ->Actor_GetPickUpSoundName(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType(), 1, false),
-                                          DAT_010162c0, 0);
+                    BSStringT_char_SPrintF(&msg2, kBlackJackDifferenceFormat, difference,
+                                 TESFullName_GetFullName(((CasinoUpdate*)g_pBlackJackCasino)->TESCasino_GetChipType()),
+                                 sPlural.String_00403df0(), sAddItemtoInventory.String_00403df0(), sGamblingBannedText_011d3abc.String_00403df0());
+                    DispatchMessageToSink(msg2, 0, str_InterfaceIconsMessageIconsGlow_0103a830,
+                                          (int)((PlayerUpdate*)g_thePlayer_011dea3c_2)
+                                              ->Actor_GetPickUpSoundName(((CasinoUpdate*)g_pBlackJackCasino)->TESCasino_GetChipType(), 1, false),
+                                          kFloat_2_010162c0, 0);
                 }
             }
             if (reward)
             {
-                TESQuest* quest = ((CasinoUpdate*)DAT_011d9058)->TESCasino_GetQuest();
+                TESQuest* quest = ((CasinoUpdate*)g_pBlackJackCasino)->TESCasino_GetQuest();
                 if (quest)
-                    quest->FUN_0060c9c0(true);
+                    quest->TESQuest_SetEnabled(true);
             }
         }
         break;
     case 1: {
         int previous = counts[2];
-        float half = playerSeq[previous]->GetEndKeyTime_00508100() / 2.0;
-        static float endTime = playerSeq[1]->GetEndKeyTime_00508100();
+        float half = playerSeq[previous]->GetEndTime() / 2.0;
+        static float endTime = playerSeq[1]->GetEndTime();
         if (dealerSeq[previous] && playerSeq[previous])
         {
-            if (DAT_011d90e0 > 1.0)
-                message->FUN_00700320(0xfa3, 0);
-            NiUpdateData scene(DAT_011d90e0, true, false);
-            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(0)->NiAVObject_Update(scene);
-            if (DAT_011d90e0 == 0.0)
+            if (g_fBlackJackAnimTime > 1.0)
+                message->Set_00700320(0xfa3, 0);
+            NiUpdateData scene(g_fBlackJackAnimTime, true, false);
+            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(0)->NiAVObject_Update(scene);
+            if (g_fBlackJackAnimTime == 0.0)
             {
                 NiUpdateData reset(0.0f, true, false);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->NiAVObject_Update(reset);
-                (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(DAT_01070d74, 0x121).Play(false);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiAVObject_Update(reset);
+                (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(str_GAMEBlackJackCardDeal, 0x121).Play(false);
                 sounded = true;
-                FUN_0096a2d0* p = player;
-                FUN_0096a2d0* dealerNode = dealer;
-                BlackJackMenu_SwapCardTextures(0, 1, *p->FUN_006815c0());
-                p = p->FUN_00726070();
-                BlackJackMenu_SwapCardTextures(0, 2, *p->FUN_006815c0());
-                BlackJackMenu_SwapCardTextures(2, 1, *dealerNode->FUN_006815c0());
-                dealerNode = dealerNode->FUN_00726070();
-                BlackJackMenu_SwapCardTextures(2, 2, *dealerNode->FUN_006815c0());
-                playerAnim->FUN_0047aab0(playerSeq[1], 0, 0, 1.0f, 0.0f, 0);
-                dealerAnim->FUN_0047aab0(dealerSeq[1], 0, 0, 1.0f, 0.0f, 0);
-                endTime = playerSeq[1]->GetEndKeyTime_00508100();
+                BSSimpleList_VATS_COMMAND_View* p = player;
+                BSSimpleList_VATS_COMMAND_View* dealerNode = dealer;
+                BlackJackMenu_SwapCardTextures(0, 1, *p->GetItem_Class_006815c0());
+                p = p->BSstrcat_00726070();
+                BlackJackMenu_SwapCardTextures(0, 2, *p->GetItem_Class_006815c0());
+                BlackJackMenu_SwapCardTextures(2, 1, *dealerNode->GetItem_Class_006815c0());
+                dealerNode = dealerNode->BSstrcat_00726070();
+                BlackJackMenu_SwapCardTextures(2, 2, *dealerNode->GetItem_Class_006815c0());
+                playerAnim->ActivateSequence(playerSeq[1], 0, 0, 1.0f, 0.0f, 0);
+                dealerAnim->ActivateSequence(dealerSeq[1], 0, 0, 1.0f, 0.0f, 0);
+                endTime = playerSeq[1]->GetEndTime();
             }
             if (counts[0] == 1)
             {
-                NiUpdateData pu(DAT_011d90e0, true, false);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(1)->NiAVObject_Update(pu);
+                NiUpdateData pu(g_fBlackJackAnimTime, true, false);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(1)->NiAVObject_Update(pu);
             }
-            if (counts[2] == 1 && DAT_011d90e0 >= half)
+            if (counts[2] == 1 && g_fBlackJackAnimTime >= half)
             {
-                if (sounded && DAT_011d90e0 < playerSeq[1]->GetEndKeyTime_00508100())
+                if (sounded && g_fBlackJackAnimTime < playerSeq[1]->GetEndTime())
                 {
                     sounded = false;
-                    (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(DAT_01070d74, 0x121).Play(false);
+                    (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(str_GAMEBlackJackCardDeal, 0x121).Play(false);
                 }
-                NiUpdateData du(DAT_011d90e0 - half, true, false);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(3)->NiAVObject_Update(du);
+                NiUpdateData du(g_fBlackJackAnimTime - half, true, false);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(3)->NiAVObject_Update(du);
             }
-            if (counts[0] == 2 && DAT_011d90e0 >= playerSeq[1]->GetEndKeyTime_00508100())
+            if (counts[0] == 2 && g_fBlackJackAnimTime >= playerSeq[1]->GetEndTime())
             {
-                if (!sounded && DAT_011d90e0 < playerSeq[1]->GetEndKeyTime_00508100() + half)
+                if (!sounded && g_fBlackJackAnimTime < playerSeq[1]->GetEndTime() + half)
                 {
                     sounded = true;
-                    (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(DAT_01070d74, 0x121).Play(false);
+                    (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(str_GAMEBlackJackCardDeal, 0x121).Play(false);
                 }
-                NiUpdateData pu2(DAT_011d90e0 - playerSeq[previous]->GetEndKeyTime_00508100(), true, false);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(1)->NiAVObject_Update(pu2);
+                NiUpdateData pu2(g_fBlackJackAnimTime - playerSeq[previous]->GetEndTime(), true, false);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(1)->NiAVObject_Update(pu2);
             }
-            if (counts[2] == 2 && DAT_011d90e0 >= playerSeq[1]->GetEndKeyTime_00508100() + half)
+            if (counts[2] == 2 && g_fBlackJackAnimTime >= playerSeq[1]->GetEndTime() + half)
             {
                 if (sounded)
                 {
                     sounded = false;
-                    (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(DAT_01070d5c, 0x121).Play(false);
+                    (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(str_GAMEBlackJackCardFlip, 0x121).Play(false);
                 }
-                NiUpdateData du2(DAT_011d90e0 - (playerSeq[1]->GetEndKeyTime_00508100() + half), true, false);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(3)->NiAVObject_Update(du2);
+                NiUpdateData du2(g_fBlackJackAnimTime - (playerSeq[1]->GetEndTime() + half), true, false);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(3)->NiAVObject_Update(du2);
             }
-            if (DAT_011d90e0 >= endTime)
+            if (g_fBlackJackAnimTime >= endTime)
             {
                 if (counts[0] == 1)
                 {
                     counts[0]++;
-                    playerAnim->FUN_0047b220(playerSeq[previous], 0.0f);
-                    playerAnim->FUN_0047aab0(playerSeq[counts[0]], 0, 0, 1.0f, 0.0f, 0);
-                    endTime = dealerSeq[1]->GetEndKeyTime_00508100() + half;
+                    playerAnim->StopSequence_0047b220(playerSeq[previous], 0.0f);
+                    playerAnim->ActivateSequence(playerSeq[counts[0]], 0, 0, 1.0f, 0.0f, 0);
+                    endTime = dealerSeq[1]->GetEndTime() + half;
                 }
                 else if (counts[2] == 1)
                 {
                     counts[2]++;
-                    dealerAnim->FUN_0047b220(dealerSeq[previous], 0.0f);
-                    dealerAnim->FUN_0047aab0(dealerSeq[counts[2]], 0, 0, 1.0f, 0.0f, 0);
-                    endTime = playerSeq[1]->GetEndKeyTime_00508100() + dealerSeq[1]->GetEndKeyTime_00508100();
+                    dealerAnim->StopSequence_0047b220(dealerSeq[previous], 0.0f);
+                    dealerAnim->ActivateSequence(dealerSeq[counts[2]], 0, 0, 1.0f, 0.0f, 0);
+                    endTime = playerSeq[1]->GetEndTime() + dealerSeq[1]->GetEndTime();
                 }
                 else if (counts[0] == 2)
                 {
                     counts[0]++;
-                    playerAnim->FUN_0047b220(playerSeq[previous], 0.0f);
-                    endTime = dealerSeq[1]->GetEndKeyTime_00508100() + half + dealerSeq[2]->GetEndKeyTime_00508100();
+                    playerAnim->StopSequence_0047b220(playerSeq[previous], 0.0f);
+                    endTime = dealerSeq[1]->GetEndTime() + half + dealerSeq[2]->GetEndTime();
                 }
                 else
                 {
@@ -2074,7 +2074,7 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
                     BlackJackMenu_UpdateTileAlpha(10);
                     endTime = 0.0f;
                     counts[2]++;
-                    dealerAnim->FUN_0047b220(dealerSeq[previous], 0.0f);
+                    dealerAnim->StopSequence_0047b220(dealerSeq[previous], 0.0f);
                     if (HasFlag(0x20))
                         state = 8;
                     else
@@ -2096,64 +2096,64 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
             if (!playerSeq[counts[0]])
                 break;
         }
-        if (DAT_011d90e0 > 1.0)
-            message->FUN_00700320(0xfa3, 0);
-        NiUpdateData scene(DAT_011d90e0, true, false);
-        static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(0)->NiAVObject_Update(scene);
-        if (DAT_011d90e0 == 0.0)
+        if (g_fBlackJackAnimTime > 1.0)
+            message->Set_00700320(0xfa3, 0);
+        NiUpdateData scene(g_fBlackJackAnimTime, true, false);
+        static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(0)->NiAVObject_Update(scene);
+        if (g_fBlackJackAnimTime == 0.0)
         {
-            (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(DAT_01070d74, 0x121).Play(false);
-            FUN_0096a2d0* curr = 0;
+            (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(str_GAMEBlackJackCardDeal, 0x121).Play(false);
+            BSSimpleList_VATS_COMMAND_View* curr = 0;
             BJCard* last = 0;
             int drawn = 0;
             int handId = 0;
             if (onSplit)
             {
                 handId = 1;
-                splitAnim->FUN_0047aab0(splitSeq[counts[1]], 0, 0, 1.0f, 0.0f, 0);
+                splitAnim->ActivateSequence(splitSeq[counts[1]], 0, 0, 1.0f, 0.0f, 0);
                 curr = split;
-                while (curr && *curr->FUN_006815c0() && drawn != counts[1])
+                while (curr && *curr->GetItem_Class_006815c0() && drawn != counts[1])
                 {
-                    last = *curr->FUN_006815c0();
-                    curr = curr->FUN_00726070();
+                    last = *curr->GetItem_Class_006815c0();
+                    curr = curr->BSstrcat_00726070();
                     drawn++;
                 }
             }
             else
             {
-                playerAnim->FUN_0047aab0(playerSeq[counts[0]], 0, 0, 1.0f, 0.0f, 0);
+                playerAnim->ActivateSequence(playerSeq[counts[0]], 0, 0, 1.0f, 0.0f, 0);
                 curr = player;
-                while (curr && *curr->FUN_006815c0() && drawn != counts[0])
+                while (curr && *curr->GetItem_Class_006815c0() && drawn != counts[0])
                 {
-                    last = *curr->FUN_006815c0();
-                    curr = curr->FUN_00726070();
+                    last = *curr->GetItem_Class_006815c0();
+                    curr = curr->BSstrcat_00726070();
                     drawn++;
                 }
             }
-            while (curr && *curr->FUN_006815c0() && drawn)
+            while (curr && *curr->GetItem_Class_006815c0() && drawn)
             {
-                last = *curr->FUN_006815c0();
-                curr = curr->FUN_00726070();
+                last = *curr->GetItem_Class_006815c0();
+                curr = curr->BSstrcat_00726070();
                 drawn++;
             }
             BlackJackMenu_SwapCardTextures(handId, drawn, last);
         }
-        NiUpdateData hu(DAT_011d90e0, true, false);
+        NiUpdateData hu(g_fBlackJackAnimTime, true, false);
         if (onSplit)
-            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(2)->NiAVObject_Update(hu);
+            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(2)->NiAVObject_Update(hu);
         else
-            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(1)->NiAVObject_Update(hu);
-        if ((onSplit && DAT_011d90e0 >= splitSeq[counts[1]]->GetEndKeyTime_00508100()) ||
-            (!onSplit && DAT_011d90e0 >= playerSeq[counts[0]]->GetEndKeyTime_00508100()))
+            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(1)->NiAVObject_Update(hu);
+        if ((onSplit && g_fBlackJackAnimTime >= splitSeq[counts[1]]->GetEndTime()) ||
+            (!onSplit && g_fBlackJackAnimTime >= playerSeq[counts[0]]->GetEndTime()))
         {
             if (onSplit)
             {
-                splitAnim->FUN_0047b220(splitSeq[counts[1]], 0.0f);
+                splitAnim->StopSequence_0047b220(splitSeq[counts[1]], 0.0f);
                 counts[1]++;
             }
             else
             {
-                playerAnim->FUN_0047b220(playerSeq[counts[0]], 0.0f);
+                playerAnim->StopSequence_0047b220(playerSeq[counts[0]], 0.0f);
                 counts[0]++;
             }
             if (HasFlag(0x4000))
@@ -2176,11 +2176,11 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
         {
             SetFlag(0x4000, true);
             BlackJackMenu_SetSideHandVisibility(true);
-            playerAnim->FUN_0047aab0(playerSeq[2], 0, 0, 1.0f, 0.0f, 0);
+            playerAnim->ActivateSequence(playerSeq[2], 0, 0, 1.0f, 0.0f, 0);
             NiUpdateData pu(0.0f, true, false);
             NiUpdateData du(0.0f, true, false);
-            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(3)->NiAVObject_Update(du);
-            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(1)->NiAVObject_Update(pu);
+            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(3)->NiAVObject_Update(du);
+            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(1)->NiAVObject_Update(pu);
             SetFlag(0x10, true);
             counts[0]--;
             state = 2;
@@ -2208,70 +2208,70 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
     case 7:
         if (playerSeq[0] && splitSeq[0] && dealerSeq[0])
         {
-            if (DAT_011d90e0 > 1.0)
-                message->FUN_00700320(0xfa3, 0);
-            if (DAT_011d90e0 == 0.0 && !sounded)
+            if (g_fBlackJackAnimTime > 1.0)
+                message->Set_00700320(0xfa3, 0);
+            if (g_fBlackJackAnimTime == 0.0 && !sounded)
             {
-                (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(DAT_01070d40, 0x121).Play(false);
+                (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(str_GAMEBlackJackCardCollect, 0x121).Play(false);
                 NiUpdateData reset(0.0f, true, false);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->NiAVObject_Update(reset);
-                tableAnim->FUN_0047aab0(tableStart, 0, 0, 1.0f, 0.0f, 0);
-                playerAnim->FUN_0047aab0(playerSeq[0], 0, 0, 1.0f, 0.0f, 0);
-                splitAnim->FUN_0047aab0(splitSeq[0], 0, 0, 1.0f, 0.0f, 0);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiAVObject_Update(reset);
+                tableAnim->ActivateSequence(tableStart, 0, 0, 1.0f, 0.0f, 0);
+                playerAnim->ActivateSequence(playerSeq[0], 0, 0, 1.0f, 0.0f, 0);
+                splitAnim->ActivateSequence(splitSeq[0], 0, 0, 1.0f, 0.0f, 0);
                 UpdateCulledNodes();
             }
-            if (!sounded && DAT_011d90e0 < playerSeq[0]->GetEndKeyTime_00508100())
+            if (!sounded && g_fBlackJackAnimTime < playerSeq[0]->GetEndTime())
             {
-                NiUpdateData tableUpdate(DAT_011d90e0, true, false);
-                NiUpdateData playerUpdate(DAT_011d90e0, true, false);
-                NiUpdateData splitUpdate(DAT_011d90e0, true, false);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(0)->NiAVObject_Update(tableUpdate);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(1)->NiAVObject_Update(playerUpdate);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(2)->NiAVObject_Update(splitUpdate);
+                NiUpdateData tableUpdate(g_fBlackJackAnimTime, true, false);
+                NiUpdateData playerUpdate(g_fBlackJackAnimTime, true, false);
+                NiUpdateData splitUpdate(g_fBlackJackAnimTime, true, false);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(0)->NiAVObject_Update(tableUpdate);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(1)->NiAVObject_Update(playerUpdate);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(2)->NiAVObject_Update(splitUpdate);
             }
-            else if (sounded && DAT_011d90e0 - soundTime < dealerSeq[0]->GetEndKeyTime_00508100())
+            else if (sounded && g_fBlackJackAnimTime - soundTime < dealerSeq[0]->GetEndTime())
             {
-                NiUpdateData tableUpdate2(DAT_011d90e0 - soundTime, true, false);
-                NiUpdateData dealerUpdate(DAT_011d90e0 - soundTime, true, false);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(0)->NiAVObject_Update(tableUpdate2);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(3)->NiAVObject_Update(dealerUpdate);
+                NiUpdateData tableUpdate2(g_fBlackJackAnimTime - soundTime, true, false);
+                NiUpdateData dealerUpdate(g_fBlackJackAnimTime - soundTime, true, false);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(0)->NiAVObject_Update(tableUpdate2);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(3)->NiAVObject_Update(dealerUpdate);
             }
-            if (DAT_011d90e0 >= playerSeq[0]->GetEndKeyTime_00508100() && !sounded)
+            if (g_fBlackJackAnimTime >= playerSeq[0]->GetEndTime() && !sounded)
             {
-                tableAnim->FUN_0047b220(tableStart, 0.0f);
-                tableAnim->FUN_0047aab0(tableEnd, 0, 0, 1.0f, 0.0f, 0);
-                dealerAnim->FUN_0047aab0(dealerSeq[0], 0, 0, 1.0f, 0.0f, 0);
-                (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(DAT_01070d20, 0x121).Play(false);
+                tableAnim->StopSequence_0047b220(tableStart, 0.0f);
+                tableAnim->ActivateSequence(tableEnd, 0, 0, 1.0f, 0.0f, 0);
+                dealerAnim->ActivateSequence(dealerSeq[0], 0, 0, 1.0f, 0.0f, 0);
+                (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(str_GAMEBlackJackCardCollectDealer, 0x121).Play(false);
                 sounded = true;
-                soundTime = DAT_011d90e0;
+                soundTime = g_fBlackJackAnimTime;
                 NiUpdateData tableUpdate2(0.0f, true, false);
                 NiUpdateData dealerUpdate(0.0f, true, false);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(0)->NiAVObject_Update(tableUpdate2);
-                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(3)->NiAVObject_Update(dealerUpdate);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(0)->NiAVObject_Update(tableUpdate2);
+                static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(3)->NiAVObject_Update(dealerUpdate);
             }
-            else if (DAT_011d90e0 - soundTime >= dealerSeq[0]->GetEndKeyTime_00508100() && sounded)
+            else if (g_fBlackJackAnimTime - soundTime >= dealerSeq[0]->GetEndTime() && sounded)
             {
-                tableAnim->FUN_0047b220(tableEnd, 0.0f);
-                dealerAnim->FUN_0047b220(dealerSeq[0], 0.0f);
-                tableAnim->FUN_0048fef0(0.0f);
-                dealerAnim->FUN_0048fef0(0.0f);
-                playerAnim->FUN_0048fef0(0.0f);
-                splitAnim->FUN_0048fef0(0.0f);
+                tableAnim->StopSequence_0047b220(tableEnd, 0.0f);
+                dealerAnim->StopSequence_0047b220(dealerSeq[0], 0.0f);
+                tableAnim->DeactivateAll(0.0f);
+                dealerAnim->DeactivateAll(0.0f);
+                playerAnim->DeactivateAll(0.0f);
+                splitAnim->DeactivateAll(0.0f);
                 UncullCardObjects();
                 ClearField();
                 BlackJackMenu_SetSideHandVisibility(false);
                 sounded = false;
                 BlackJackMenu_SetBetTiles(true);
-                int limit = ((CasinoUpdate*)DAT_011d9058)->TESCasino_GetData()->m_iFourthIntegerValue;
-                int winnings = DAT_011d9054->amount;
-                int curTier = DAT_011d9054->flags;
+                int limit = ((CasinoUpdate*)g_pBlackJackCasino)->TESCasino_GetData()->m_iFourthIntegerValue;
+                int winnings = g_piBlackJackCasinoEarnings->amount;
+                int curTier = g_piBlackJackCasinoEarnings->flags;
                 for (int i = 1; i < 5; i++)
                 {
                     if (i <= curTier)
                         reward = false;
                     else if (limit * (i * 0.25) <= winnings)
                     {
-                        DAT_011d9054->flags = (short)i;
+                        g_piBlackJackCasinoEarnings->flags = (short)i;
                         reward = true;
                     }
                 }
@@ -2287,38 +2287,38 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
             state = 10;
         break;
     case 8: {
-        if (DAT_011d90e0 > 1.0)
-            message->FUN_00700320(0xfa3, 0);
+        if (g_fBlackJackAnimTime > 1.0)
+            message->Set_00700320(0xfa3, 0);
         if (!revealSeq)
         {
             state = 11;
             break;
         }
-        NiUpdateData su(DAT_011d90e0, true, false);
-        static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(0)->NiAVObject_Update(su);
-        if (DAT_011d90e0 == 0.0)
+        NiUpdateData su(g_fBlackJackAnimTime, true, false);
+        static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(0)->NiAVObject_Update(su);
+        if (g_fBlackJackAnimTime == 0.0)
         {
             SetFlag(0x400, true);
             SetFlag(0x800, true);
             BlackJackMenu_ClearDeckHighlight();
-            (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(DAT_01070d5c, 0x121).Play(false);
-            dealerAnim->FUN_0047aab0(revealSeq, 0, 0, 1.0f, 0.0f, 0);
+            (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(str_GAMEBlackJackCardFlip, 0x121).Play(false);
+            dealerAnim->ActivateSequence(revealSeq, 0, 0, 1.0f, 0.0f, 0);
         }
-        if (DAT_011d90e0 < revealSeq->GetEndKeyTime_00508100())
+        if (g_fBlackJackAnimTime < revealSeq->GetEndTime())
         {
-            NiUpdateData du(DAT_011d90e0, true, false);
-            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(3)->NiAVObject_Update(du);
+            NiUpdateData du(g_fBlackJackAnimTime, true, false);
+            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(3)->NiAVObject_Update(du);
         }
-        if (DAT_011d90e0 >= revealSeq->GetEndKeyTime_00508100())
+        if (g_fBlackJackAnimTime >= revealSeq->GetEndTime())
         {
-            dealerAnim->FUN_0047b220(revealSeq, 0.0f);
+            dealerAnim->StopSequence_0047b220(revealSeq, 0.0f);
             state = 11;
         }
         break;
     }
     case 9: {
-        if (DAT_011d90e0 > 1.0)
-            message->FUN_00700320(0xfa3, 0);
+        if (g_fBlackJackAnimTime > 1.0)
+            message->Set_00700320(0xfa3, 0);
         if (!dealerSeq[counts[2]])
         {
             if (BlackJackMenu_GetHandValue(dealer) > 21 || HasFlag(0x2000))
@@ -2327,33 +2327,33 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
                 state = 11;
             break;
         }
-        NiUpdateData su(DAT_011d90e0, true, false);
-        static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(0)->NiAVObject_Update(su);
-        if (DAT_011d90e0 == 0.0)
+        NiUpdateData su(g_fBlackJackAnimTime, true, false);
+        static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(0)->NiAVObject_Update(su);
+        if (g_fBlackJackAnimTime == 0.0)
         {
-            (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(DAT_01070d5c, 0x121).Play(false);
+            (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(str_GAMEBlackJackCardFlip, 0x121).Play(false);
             BlackJackMenu_ClearDeckHighlight();
-            FUN_0096a2d0* curr = dealer;
+            BSSimpleList_VATS_COMMAND_View* curr = dealer;
             BJCard* last = 0;
             int drawn = 0;
-            while (curr && *curr->FUN_006815c0())
+            while (curr && *curr->GetItem_Class_006815c0())
             {
-                last = *curr->FUN_006815c0();
-                curr = curr->FUN_00726070();
+                last = *curr->GetItem_Class_006815c0();
+                curr = curr->BSstrcat_00726070();
                 drawn++;
             }
             if (last)
                 BlackJackMenu_SwapCardTextures(2, drawn, last);
-            dealerAnim->FUN_0047aab0(dealerSeq[counts[2]], 0, 0, 1.0f, 0.0f, 0);
+            dealerAnim->ActivateSequence(dealerSeq[counts[2]], 0, 0, 1.0f, 0.0f, 0);
         }
-        if (DAT_011d90e0 < dealerSeq[counts[2]]->GetEndKeyTime_00508100())
+        if (g_fBlackJackAnimTime < dealerSeq[counts[2]]->GetEndTime())
         {
-            NiUpdateData du(DAT_011d90e0, true, false);
-            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_011d9098))->FUN_0043b4a0(3)->NiAVObject_Update(du);
+            NiUpdateData du(g_fBlackJackAnimTime, true, false);
+            static_cast<NiNode*>(*reinterpret_cast<NiPointer<NiNode>*>(&g_rootB_011d9098))->NiNode_GetAt(3)->NiAVObject_Update(du);
         }
-        if (DAT_011d90e0 >= dealerSeq[counts[2]]->GetEndKeyTime_00508100())
+        if (g_fBlackJackAnimTime >= dealerSeq[counts[2]]->GetEndTime())
         {
-            dealerAnim->FUN_0047b220(dealerSeq[counts[2]], 0.0f);
+            dealerAnim->StopSequence_0047b220(dealerSeq[counts[2]], 0.0f);
             counts[2]++;
             if (BlackJackMenu_GetHandValue(dealer) > 21 || HasFlag(0x2000))
                 state = 12;
@@ -2409,19 +2409,19 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
         int dealerTotal = BlackJackMenu_GetHandValue(dealer);
         int chosen = 0;
         int count = 0;
-        FUN_0096a2d0* node = dealer;
+        BSSimpleList_VATS_COMMAND_View* node = dealer;
         bool soft = false;
-        while (node && *node->FUN_006815c0())
+        while (node && *node->GetItem_Class_006815c0())
         {
             count++;
-            if ((*node->FUN_006815c0())->rank == 12)
+            if ((*node->GetItem_Class_006815c0())->rank == 12)
                 soft = true;
-            node = node->FUN_00726070();
+            node = node->BSstrcat_00726070();
         }
         if ((dealerTotal < 17 || (dealerTotal == 17 && soft && !standSoft17)) && count < 7)
         {
             chosen = DrawCard(dealer, true, true);
-            dealer->FUN_00905820(&cards[chosen]);
+            dealer->AddTail_00905820(&cards[chosen]);
             state = 9;
         }
         else
@@ -2429,7 +2429,7 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
         break;
     }
     case 12: {
-        FUN_004d5c60(41);
+        IncrementMiscStat_004d5c60(41);
         int playerValue = BlackJackMenu_GetHandValue(player);
         int dealerValue = BlackJackMenu_GetHandValue(dealer);
         int payout = 0;
@@ -2466,10 +2466,10 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
             payout += bet;
             break;
         case 5:
-            payout += (int)(bet * payoutMultiplier + DAT_01070d18);
+            payout += (int)(bet * payoutMultiplier + kDouble_0p51);
             break;
         case 6:
-            payout += -(int)(bet / 2.0 + DAT_01070d18);
+            payout += -(int)(bet / 2.0 + kDouble_0p51);
             break;
         }
         switch (splitResult)
@@ -2486,63 +2486,63 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
             break;
         }
         balance += payout;
-        ((BlackjackUpdate*)DAT_011d9050)->tile38->SetTraitFloat((int)DAT_011d9048, 1.0f);
-        ((BlackjackUpdate*)DAT_011d9050)->tile38->FUN_00700320((int)DAT_011d9048, balance);
-        DAT_011d9054->amount += payout;
+        ((BlackjackUpdate*)g_d9050_011d9050)->tile38->SetTraitFloat((int)g_iBlackJackXTrait, 1.0f);
+        ((BlackjackUpdate*)g_d9050_011d9050)->tile38->Set_00700320((int)g_iBlackJackXTrait, balance);
+        g_piBlackJackCasinoEarnings->amount += payout;
         BlackJackMenu_UpdateEarningsString();
         if (payout > 0)
         {
             if (luckyWin)
-                BSsprintf(buf, 260, DAT_01070d0c, DAT_011d3a98.FUN_00403df0(), payout, DAT_011d5050.FUN_00403df0(),
-                             DAT_011d3114.FUN_00403df0());
+                BSsprintf(buf, 260, kBlackJackPayoutFormat, sLuckyWinText.String_00403df0(), payout, sCasinoChipText.String_00403df0(),
+                             sPlural.String_00403df0());
             else
-                BSsprintf(buf, 260, DAT_01070d0c, DAT_011d2ff4.FUN_00403df0(), payout, DAT_011d5050.FUN_00403df0(),
-                             DAT_011d3114.FUN_00403df0());
-            (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(DAT_01070cf8, 0x121).Play(false);
-            ((BlackjackUpdate*)DAT_011d9050)->message->SetTraitFloat(0xfc4, 1.0f);
-            ((BlackjackUpdate*)DAT_011d9050)->message->Tile_Set_00a01350(0xfc4, buf, true);
-            ((BlackjackUpdate*)DAT_011d9050)->message->FUN_00700320(0xfa3, 1);
+                BSsprintf(buf, 260, kBlackJackPayoutFormat, sYouWin.String_00403df0(), payout, sCasinoChipText.String_00403df0(),
+                             sPlural.String_00403df0());
+            (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(str_GAMEBlackJackWin, 0x121).Play(false);
+            ((BlackjackUpdate*)g_d9050_011d9050)->message->SetTraitFloat(0xfc4, 1.0f);
+            ((BlackjackUpdate*)g_d9050_011d9050)->message->Set_00a01350(0xfc4, buf, true);
+            ((BlackjackUpdate*)g_d9050_011d9050)->message->Set_00700320(0xfa3, 1);
         }
         else if (payout < 0)
         {
             if (luckyLose)
-                BSsprintf(buf, 260, DAT_01070d0c, DAT_011d25e0.FUN_00403df0(), -payout, DAT_011d5050.FUN_00403df0(),
-                             DAT_011d3114.FUN_00403df0());
+                BSsprintf(buf, 260, kBlackJackPayoutFormat, sUnluckyLoseText.String_00403df0(), -payout, sCasinoChipText.String_00403df0(),
+                             sPlural.String_00403df0());
             else
-                BSsprintf(buf, 260, DAT_01070d0c, DAT_011d3474.FUN_00403df0(), -payout, DAT_011d5050.FUN_00403df0(),
-                             DAT_011d3114.FUN_00403df0());
-            (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(DAT_01070ce4, 0x121).Play(false);
-            ((BlackjackUpdate*)DAT_011d9050)->message->SetTraitFloat(0xfc4, 1.0f);
-            ((BlackjackUpdate*)DAT_011d9050)->message->Tile_Set_00a01350(0xfc4, buf, true);
-            ((BlackjackUpdate*)DAT_011d9050)->message->FUN_00700320(0xfa3, 1);
+                BSsprintf(buf, 260, kBlackJackPayoutFormat, sYouLose.String_00403df0(), -payout, sCasinoChipText.String_00403df0(),
+                             sPlural.String_00403df0());
+            (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(str_GAMEBlackJackLose, 0x121).Play(false);
+            ((BlackjackUpdate*)g_d9050_011d9050)->message->SetTraitFloat(0xfc4, 1.0f);
+            ((BlackjackUpdate*)g_d9050_011d9050)->message->Set_00a01350(0xfc4, buf, true);
+            ((BlackjackUpdate*)g_d9050_011d9050)->message->Set_00700320(0xfa3, 1);
         }
         else
         {
-            BSsprintf(buf, 260, DAT_01019f08, DAT_011d3f88.FUN_00403df0());
-            ((BlackjackUpdate*)DAT_011d9050)->message->SetTraitFloat(0xfc4, 1.0f);
-            ((BlackjackUpdate*)DAT_011d9050)->message->Tile_Set_00a01350(0xfc4, buf, true);
-            ((BlackjackUpdate*)DAT_011d9050)->message->FUN_00700320(0xfa3, 1);
+            BSsprintf(buf, 260, ammoStringFormat, sYouBreakEvenText.String_00403df0());
+            ((BlackjackUpdate*)g_d9050_011d9050)->message->SetTraitFloat(0xfc4, 1.0f);
+            ((BlackjackUpdate*)g_d9050_011d9050)->message->Set_00a01350(0xfc4, buf, true);
+            ((BlackjackUpdate*)g_d9050_011d9050)->message->Set_00700320(0xfa3, 1);
         }
-        player->FUN_00470470();
-        dealer->FUN_00470470();
+        player->BSSimpleList_VATS_COMMAND_RemoveAll();
+        dealer->BSSimpleList_VATS_COMMAND_RemoveAll();
         if (HasFlag(8))
         {
-            split->FUN_00470470();
-            ((BlackjackUpdate*)DAT_011d9050)->tile34->SetTraitFloat((int)DAT_011d9048, 1.0f);
-            ((BlackjackUpdate*)DAT_011d9050)->tile34->FUN_00700320((int)DAT_011d9048, bet);
+            split->BSSimpleList_VATS_COMMAND_RemoveAll();
+            ((BlackjackUpdate*)g_d9050_011d9050)->tile34->SetTraitFloat((int)g_iBlackJackXTrait, 1.0f);
+            ((BlackjackUpdate*)g_d9050_011d9050)->tile34->Set_00700320((int)g_iBlackJackXTrait, bet);
             splitBet = 0;
         }
         if (HasFlag(0x80))
         {
             bet /= 2;
-            ((BlackjackUpdate*)DAT_011d9050)->tile34->SetTraitFloat((int)DAT_011d9048, 1.0f);
-            ((BlackjackUpdate*)DAT_011d9050)->tile34->FUN_00700320((int)DAT_011d9048, bet);
+            ((BlackjackUpdate*)g_d9050_011d9050)->tile34->SetTraitFloat((int)g_iBlackJackXTrait, 1.0f);
+            ((BlackjackUpdate*)g_d9050_011d9050)->tile34->Set_00700320((int)g_iBlackJackXTrait, bet);
         }
         if (balance < bet)
         {
             bet = balance;
-            ((BlackjackUpdate*)DAT_011d9050)->tile34->SetTraitFloat((int)DAT_011d9048, 1.0f);
-            ((BlackjackUpdate*)DAT_011d9050)->tile34->FUN_00700320((int)DAT_011d9048, bet);
+            ((BlackjackUpdate*)g_d9050_011d9050)->tile34->SetTraitFloat((int)g_iBlackJackXTrait, 1.0f);
+            ((BlackjackUpdate*)g_d9050_011d9050)->tile34->Set_00700320((int)g_iBlackJackXTrait, bet);
         }
         state = 7;
         break;
@@ -2550,20 +2550,20 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
     case 10:
         if (remaining < decks * 52 * shuffleThreshold)
             BlackJackMenu_Shuffle();
-        if (DAT_011d90e0 > 1.0)
-            message->FUN_00700320(0xfa3, 0);
+        if (g_fBlackJackAnimTime > 1.0)
+            message->Set_00700320(0xfa3, 0);
         if (balance < bet)
         {
             bet = balance;
-            ((BlackjackUpdate*)DAT_011d9050)->tile34->SetTraitFloat((int)DAT_011d9048, 1.0f);
-            ((BlackjackUpdate*)DAT_011d9050)->tile34->FUN_00700320((int)DAT_011d9048, bet);
+            ((BlackjackUpdate*)g_d9050_011d9050)->tile34->SetTraitFloat((int)g_iBlackJackXTrait, 1.0f);
+            ((BlackjackUpdate*)g_d9050_011d9050)->tile34->Set_00700320((int)g_iBlackJackXTrait, bet);
         }
-        if (balance < DAT_0119fe40)
+        if (balance < g_iBlackJackMinBet)
         {
             char warning[260];
-            BSsprintf(warning, 260, DAT_011d2424.FUN_00403df0());
-            DispatchMessageToSink(warning, 0, DAT_01049638, 0, DAT_010162c0, 0);
-            (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(DAT_01025cc4, 0x121).Play(false);
+            BSsprintf(warning, 260, sGamblingBrokeText_011d2424.String_00403df0());
+            DispatchMessageToSink(warning, 0, str_InterfaceIconsMessageIconsGlow_01049638, 0, kFloat_2_010162c0, 0);
+            (BSAudio_QInstance()->*reinterpret_cast<EditorSoundHandleFunction>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(str_UIPopUpMessageGeneral, 0x121).Play(false);
             BlackJackMenu_Close();
         }
         break;

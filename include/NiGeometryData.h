@@ -80,13 +80,13 @@ class NiGeometryData : public NiObject
     unsigned short GetVertexCount() const;
     unsigned short GetUVSetCount() const;
 
-    int GetConsistency_00457b80();
-    void FUN_004410f0(int);
+    int GetConsistency();
+    void SetCompressFlags_004410f0(int);
     NiPoint2* NiGeometryData_GetTextureSet(unsigned short);
-    unsigned short* FUN_00a75f10();
+    unsigned short* GetTriangleStripData_00a75f10();
     void NiGeometryData_ReplaceData(unsigned short, TangentPoint3*, TangentPoint3*, NiColorA*,
                       NiPoint2*, unsigned short, unsigned int);
-    void FUN_00a67050(int);
+    void NiGeometryData_SetConsistency(int);
     void NiGeometryData_UnlockPackedVertexData();
     void NiGeometryData_GetVerticesIterator(GeometryBufferView&);
     void NiGeometryData_GetVerticesIterator(GeometryVertexBuffer&);

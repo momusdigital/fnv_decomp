@@ -38,19 +38,19 @@ struct CollisionFilter
     void CFilter_SetGroup(unsigned int);
     void* Modelloader_GetReferencedThis() const;
 };
-class FUN_0056e2d0 : public NiMemObject
+class bhkSimpleShapePhantom : public NiMemObject
 {
   public:
     void* vtable;
     unsigned int references;
     void* object;
     unsigned int flags, unk10, unk14;
-    FUN_0056e2d0(const void*);
+    bhkSimpleShapePhantom(const void*);
 };
 struct CollisionPointer
 {
-    FUN_0056e2d0* object;
-    void operator=(FUN_0056e2d0*);
+    bhkSimpleShapePhantom* object;
+    void operator=(bhkSimpleShapePhantom*);
 };
 unsigned int __cdecl bhkCollisionFilter_GetNewSystemGroup();
 struct CollisionPair
@@ -119,15 +119,15 @@ class xPick
     unsigned int m_ui3a8;
     void HitCaster_Init(float afRadius, unsigned int aiGroup);
 };
-extern float DAT_0104e148;
-extern float DAT_0104da48;
-struct __declspec(align(16)) Box_006286f0
+extern float emptyMaximum_0104e148;
+extern float g_D2E9B0MaxDistance_0104da48;
+struct __declspec(align(16)) LoadedAreaBound_Box
 {
     hkVector4 lo;
     hkVector4 hi;
-    Box_006286f0();
+    LoadedAreaBound_Box();
 };
-struct Shape_006286f0
+struct LoadedAreaBound_Shape
 {
     int unk00;
     int unk04;
@@ -143,32 +143,32 @@ struct Shape_006286f0
     float unk34[3];
     unsigned int GetKind();
 };
-struct Node_006286f0
+struct LoadedAreaBound_Node
 {
-    Shape_006286f0* GetShape();
+    LoadedAreaBound_Shape* GetShape();
 };
-struct Obj_006286f0
+struct TESObjectCELL_View
 {
-    Node_006286f0* Get3D();
+    LoadedAreaBound_Node* Get3D();
 };
-struct Src_006286f0
+struct bhkAabbPhantom_Src
 {
-    void GetBox(Box_006286f0* arB);
+    void GetBox(LoadedAreaBound_Box* arB);
 };
-struct Ptr_006286f0
+struct LoadedAreaBound_Ptr
 {
-    Src_006286f0* p;
-    Src_006286f0* operator->() const;
+    bhkAabbPhantom_Src* p;
+    bhkAabbPhantom_Src* operator->() const;
 };
-// FUN_006286f0 unions six source AABBs; AddShape binds 0x00628df0 in loadedareabound.cpp.
+// CheckForDynamicBodiesOutsideBound unions six source AABBs; AddShape binds 0x00628df0 in loadedareabound.cpp.
 struct LoadedAreaBoundsAccumulator
 {
     int unk00;
     int unk04;
-    Ptr_006286f0 sources[6];
-    Obj_006286f0* unk20;
-    void AddShape(Box_006286f0* box, unsigned int kind, Shape_006286f0* shape);
-    void AddPoint(Box_006286f0* box, float* pt);
+    LoadedAreaBound_Ptr sources[6];
+    TESObjectCELL_View* unk20;
+    void AddShape(LoadedAreaBound_Box* box, unsigned int kind, LoadedAreaBound_Shape* shape);
+    void AddPoint(LoadedAreaBound_Box* box, float* pt);
     void LoadedAreaBound_CheckForDynamicBodiesOutsideBound();
 };
 class TESForm620;
@@ -198,7 +198,7 @@ class CollisionInfo620
     void* m_pvBodyB;
     int m_iBodyIndex;
 };
-// The 0x00560dc0 accessor returns a physics hkVector4 in tesobjectrefr.cpp (fnv_00560d80).
+// The 0x00560dc0 accessor returns a physics hkVector4 in tesobjectrefr.cpp (fnv_GetLinearVelocity).
 class PhysicsVectorSource
 {
   public:
@@ -322,7 +322,7 @@ class bhkNode620
     virtual bhkCharacter620* GetCharacter();
     void* GetBody();
 };
-// Shape lookup at 0x004ae6a0 is also bound as bhkWorldObject::FUN_004ae6a0 in bipedanim.cpp.
+// Shape lookup at 0x004ae6a0 is also bound as bhkWorldObject::GetShape in bipedanim.cpp.
 class PhysicsShapeSource
 {
   public:
@@ -358,12 +358,12 @@ class ImpactManager620
     ImpactHandler620* BGSZoneTargetListener_AddZoneTargetPair(CollisionInfo620* arPoint, void* apZone, void* apTarget, void* aiFlags,
                                    bool abTrap);
 };
-void xFUN_004a3e00(hkVector4*, const NiPoint3&);
-float xFUN_004a3e90(float);
-const NiPoint3* __fastcall xFUN_0045bb80(void*);
+void NI2HK_004a3e00(hkVector4*, const NiPoint3&);
+float xClampHeight(float);
+const NiPoint3* __fastcall GetWorldTranslate_0045bb80(void*);
 struct xFltSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 extern xFltSetting xg_11cc188;
 struct xMid
@@ -809,13 +809,13 @@ struct xMid
 };
 struct xPlayer
 {
-    xMid* FUN_008d8520();
-    void* FUN_009306d0();
+    xMid* BSShaderNoLightingProperty_GetBaseTexture();
+    void* GetCharController_009306d0();
 };
 extern xPlayer* xg_player_11dea3c;
 struct xQty
 {
-    void FUN_00537e90(unsigned int);
+    void SetQuantity_Class(unsigned int);
     int m_q[3];
 };
 struct xEvent
@@ -829,7 +829,7 @@ struct xEvent
 struct xTag
 {
     xTag();
-    bool FUN_005609f0();
+    bool IsHit();
     char m_iThirdValue;
 };
 struct xCollector
@@ -858,22 +858,22 @@ struct xMotion
     float ActorPackage_GetPackageStartTime();
     void NiTimeController_SetPhase(float);
 };
-xMotion* __fastcall xFUN_004ae6c0(xBody*);
+xMotion* __fastcall GetStringCStr(xBody*);
 typedef void (*xCastFn)(xModelPtr*, xModelPtr*, xEvent*, xCollector*);
 struct xEffect
 {
     xCastFn GetIndexedValue(xNode*, xNode*);
-    unsigned int FUN_00407840();
+    unsigned int GetRefCount();
 };
 struct xEffItem
 {
-    xEffect* FUN_004fb070();
-    unsigned int FUN_00407840();
+    xEffect* bhkWorld_UnMarkForRead();
+    unsigned int GetRefCount();
 };
 struct xCaster2
 {
     void bhkWorld_MarkForRead();
-    xEffItem* FUN_00541c80();
+    xEffItem* GetLocalData();
 };
 struct xSrc
 {
@@ -914,7 +914,7 @@ struct MotionPointer
 };
 struct MotionStatus
 {
-    bool FUN_005609f0();
+    bool IsHit();
 };
 void NI2HK(void*, const void*);
 struct MotionOwner
@@ -987,13 +987,13 @@ struct MotionOwner
     void DecalCaster_GetNumCollisions();
     void DecalCaster_Pick(const void*, const void*, float);
 };
-class S006230f0_Source;
-const hkVector4* __cdecl NI2HK(hkVector4* pOut, const S006230f0_Source* pSource);
-class S006230f0_Object
+class bhkShapePhantom_Source;
+const hkVector4* __cdecl NI2HK(hkVector4* pOut, const bhkShapePhantom_Source* pSource);
+class bhkShapePhantom
 {
   public:
     void bhkShapePhantom_SetPosition(const hkVector4* arPos);
-    void bhkShapePhantom_setPositionNi(const S006230f0_Source* pSource);
+    void bhkShapePhantom_setPositionNi(const bhkShapePhantom_Source* pSource);
 };
 class hkAabbB
 {
@@ -1202,59 +1202,59 @@ class SpawnAreaB
 };
 const hkVector4& hkVector4_getZero();
 // shared zero vector
-struct S006288c0_Aabb
+struct hkAabb_Aabb
 {
-    S006288c0_Aabb(const hkVector4& min, const hkVector4& max);  // FUN_00628950
+    hkAabb_Aabb(const hkVector4& min, const hkVector4& max);  // hkAabb::hkAabb
     hkVector4 m_kMinimumCorner;
     hkVector4 m_kMaximumCorner;
 };
-class S006288c0_Shape
+class bhkAabbPhantom_Shape
 {
   public:
-    const S006288c0_Aabb& hkpAabbPhantom_getAabb() const;
+    const hkAabb_Aabb& hkpAabbPhantom_getAabb() const;
 };
-class S006288c0_Bounds
+class bhkAabbPhantom_Bounds
 {
   public:
-    void AssignFields_006281a0(const S006288c0_Aabb& aabb);
+    void AssignFields(const hkAabb_Aabb& aabb);
 };
-class S006288c0_Object
+class hkDataArrayNative
 {
   public:
-    S006288c0_Shape* Bipedanim_GetReferenceFlagsOrZero();
+    bhkAabbPhantom_Shape* Bipedanim_GetReferenceFlagsOrZero();
     void Object_DoNothing();
-    void bhkAabbPhantom_GetAabb(S006288c0_Bounds* arB);
+    void bhkAabbPhantom_GetAabb(bhkAabbPhantom_Bounds* arB);
 };
-struct __declspec(align(16)) Text628980
+struct __declspec(align(16)) ExtraFollowerSwimBreadcrumb_Text
 {
     char field_00[32];
     void Init();
 };
-struct List628980
+struct hkArray_bhkEntityListener_hkContainerHeapAllocator_List
 {
     int field_00, field_04, field_08;
-    List628980();
-    ~List628980();
+    hkArray_bhkEntityListener_hkContainerHeapAllocator_List();
+    ~hkArray_bhkEntityListener_hkContainerHeapAllocator_List();
     int Count();
     void*& At(unsigned int);
     void Append(void* const*);
     int Find(void**, int, int);
 };
-struct Topic628980
+struct AddPoint_Topic
 {
     void* Topic();
-    List628980* Responses();
+    hkArray_bhkEntityListener_hkContainerHeapAllocator_List* Responses();
 };
-struct Response628980
+struct AddPoint_Response
 {
     void* Voice();
 };
-struct Voice628980
+struct ImageSpaceManager_Voice
 {
     int Valid();
     void* Effects();
 };
-struct Threshold628980
+struct AddPoint_Threshold
 {
     virtual void v00();
     virtual void v04();
@@ -1271,43 +1271,43 @@ struct Threshold628980
     virtual void v30();
     virtual void v34();
     virtual void v38();
-    virtual void Format(void*, Text628980*);
+    virtual void Format(void*, ExtraFollowerSwimBreadcrumb_Text*);
 };
-struct Challenge628980
+struct AddPoint_Challenge
 {
-    Threshold628980* Threshold();
+    AddPoint_Threshold* Threshold();
 };
-struct Predicate628980
+struct AddPoint_Predicate
 {
     bool Test();
 };
-struct Filter628980
+struct hkAabb_Filter
 {
-    Predicate628980* Lookup(char*, Text628980*);
-    int Check(Text628980*);
+    AddPoint_Predicate* Lookup(char*, ExtraFollowerSwimBreadcrumb_Text*);
+    int Check(ExtraFollowerSwimBreadcrumb_Text*);
 };
-struct Owner628980
+struct AddPoint_Owner
 {
-    void Expand(void*, List628980*);
-    void ProcessEntries_00628980(Filter628980*, List628980*);
+    void Expand(void*, hkArray_bhkEntityListener_hkContainerHeapAllocator_List*);
+    void AddPoint(hkAabb_Filter*, hkArray_bhkEntityListener_hkContainerHeapAllocator_List*);
 };
 void* __cdecl hkpGetRigidBody(const void*);
 void* __cdecl bhkEntity_Getbhk(const void*);
 int __fastcall hkpRigidBody_getMotionType(void*);
-struct S00628c50_Vector
+struct hkAabb_Vector
 {
     __m128 m_vComponents;
-    void hkVector4Comparison_setAnd(const S00628c50_Vector* a, const S00628c50_Vector* b);  // setAnd
+    void hkVector4Comparison_setAnd(const hkAabb_Vector* a, const hkAabb_Vector* b);  // setAnd
     bool hkVector4Comparison_allAreSet(int mask) const;
 };
-class S00628c50_Box
+class hkAabb_Box
 {
   public:
-    void hkVector4_compareLessThanEqual4(S00628c50_Vector* out, const S00628c50_Vector* point) const;
-    bool hkAabb_overlaps(const S00628c50_Box* other) const;
+    void hkVector4_compareLessThanEqual4(hkAabb_Vector* out, const hkAabb_Vector* point) const;
+    bool hkAabb_overlaps(const hkAabb_Box* other) const;
 
     __m128 unk00;
-    S00628c50_Vector m_kCenter;
+    hkAabb_Vector m_kCenter;
 };
 void __cdecl NI2HK(hkVector4* pkOut, const NiPoint3* pkIn);
 class TESObjectCELLP;
@@ -1554,20 +1554,20 @@ class SpawnPlacerP
 
     void LoadedAreaBound_GetGroundPos(TESObjectREFRP* pkRef, const NiPoint3* pkPos, NiPoint3* pkOut);
 };
-struct S00629930_Vector
+struct containsPoint_Vector
 {
     __m128 m_vComponents;
-    void hkVector4Comparison_setAnd(const S00629930_Vector* a, const S00629930_Vector* b);  // setAnd
+    void hkVector4Comparison_setAnd(const containsPoint_Vector* a, const containsPoint_Vector* b);  // setAnd
     bool hkVector4Comparison_allAreSet(int mask) const;
 };
-class S00629930_Box
+class containsPoint_Box
 {
   public:
-    void hkVector4_compareLessThanEqual4(S00629930_Vector* out, const S00629930_Vector* point) const;
-    bool hkAabb_containsPoint(const S00629930_Box* other) const;
+    void hkVector4_compareLessThanEqual4(containsPoint_Vector* out, const containsPoint_Vector* point) const;
+    bool hkAabb_containsPoint(const containsPoint_Box* other) const;
 
-    S00629930_Vector m_kStartPoint;
-    S00629930_Vector m_kCenter;
+    containsPoint_Vector m_kStartPoint;
+    containsPoint_Vector m_kCenter;
 };
 class hkSimdRealV
 {
@@ -1679,7 +1679,7 @@ class NodeV
   public:
     BodyV* GetBody();
 };
-NodeV* __cdecl FUN_0043b610(void* pvRef);
+NodeV* __cdecl GetbhkCollisionObject(void* pvRef);
 struct SmoothEntryV
 {
     static void* operator new(unsigned int uiSize);
@@ -1699,13 +1699,13 @@ class SmoothListV
 extern SmoothListV g_kSmoothListV;
 void __cdecl TESArrowTargetListener_AddArrowTarget(const hkVector4& aArrowCenterOfMassWorld, void* apTargetObject);
 hkVector4& NI2HK(hkVector4& arhkTran, const NiPoint3& arNiTran);
-void TESHavokUtilities_AddAngularVelocity_0062bae0(void* apObject, hkVector4& aVelocity, int abReset);
+void AddAngularVelocity(void* apObject, hkVector4& aVelocity, int abReset);
 void TESHavokUtilities_AddAngularVelocity(void* obj, const NiPoint3& pos, bool flag);
 // These arguments are hkVector4: component access binds 0x00560d30 and addition binds 0x00553f70.
 struct WorldObject62BAE0
 {
     void* bhkRigidBody_GetAngularVelocity();
-    void bhkRigidBody_SetAngularVelocity_005617c0(hkVector4& arVel);
+    void SetAngularVelocity(hkVector4& arVel);
 };
 struct Collision62BAE0
 {
@@ -1721,24 +1721,24 @@ struct Object62BAE0
 };
 struct Node62BAE0 : public Object62BAE0
 {
-    unsigned int FUN_0043b480();
-    Object62BAE0* FUN_0043b4a0(unsigned int i);
+    unsigned int GetArrayCount();
+    Object62BAE0* NiNode_GetAt(unsigned int i);
 };
-Collision62BAE0* __cdecl FUN_0043b610(Object62BAE0* pkObject);
-void __cdecl TESHavokUtilities_AddAngularVelocity_0062bae0(Object62BAE0* apObject, hkVector4* aVelocity, bool abReset);
-class S00632b40_Rotation
+Collision62BAE0* __cdecl GetbhkCollisionObject(Object62BAE0* pkObject);
+void __cdecl AddAngularVelocity(Object62BAE0* apObject, hkVector4* aVelocity, bool abReset);
+class hkTransform_Rotation
 {
   public:
-    S00632b40_Rotation();  // FUN_0056df00
+    hkTransform_Rotation();  // hkRotation::hkRotation
     hkVector4 m_kColumn0;
     hkVector4 m_kColumn1;
     hkVector4 m_kColumn2;
 };
-class FUN_00632b40 : public S00632b40_Rotation
+class hkTransform_View : public hkTransform_Rotation
 {
   public:
-    FUN_00632b40(const FUN_00632b40& t);
-    hkVector4& getColumn(int i) const;  // FUN_004b4cf0
+    hkTransform_View(const hkTransform_View& t);
+    hkVector4& getColumn(int i) const;  // GetPlaneS
 
     hkVector4 m_vTranslation;
 };
@@ -1757,7 +1757,7 @@ struct xHitFlag
 };
 struct xHitRes
 {
-    bool FUN_005609f0();
+    bool IsHit();
 };
 class ShapePhantom;
 template <class T> class ShapeCastPointer
@@ -2016,19 +2016,19 @@ class ShapeCaster
     bool HitCaster_CastShape(const NiPoint3& aOrigin, const NiPoint3& aDirection, float afPickDistance);
 };
 extern "C" __m128 _mm_min_ps(__m128, __m128);
-const __m128* __fastcall FUN_006815c0(const void* obj);
+const __m128* __fastcall GetItem_Class_006815c0(const void* obj);
 extern "C" __m128 __cdecl _mm_set_ss(float);
 extern "C" __m128 __cdecl _mm_cmpeq_ss(__m128, __m128);
 extern "C" __m128 __cdecl _mm_rsqrt_ss(__m128);
 extern "C" __m128 __cdecl _mm_mul_ss(__m128, __m128);
 extern "C" __m128 __cdecl _mm_sub_ss(__m128, __m128);
 extern "C" __m128 __cdecl _mm_andnot_ps(__m128, __m128);
-extern float DAT_01016248;
-extern float DAT_01017718;
-extern float DAT_01011d78;
+extern float kFloat_0p5_01016248;
+extern float kFloat_3_01017718;
+extern float g_fZeroE36120_01011d78;
 
 
-class S0062aea0_Result
+class hkVector4_Result
 {
   public:
     void hkSimdReal_broadcast();
@@ -2038,14 +2038,14 @@ class S0062aea0_Result
 // Declaration for the helper missing from hkVector4.h; no vector layout is duplicated.
 struct VectorNormalizeOperations
 {
-    S0062aea0_Result* hkVector4_lengthInverse3(hkVector4* temp, hkVector4* scale) const;
+    hkVector4_Result* hkVector4_lengthInverse3(hkVector4* temp, hkVector4* scale) const;
 };
 
 // @fnv 0x0062aea0
-// src: XBOX_PDB 0x0062aea0
+// src: XBOX_DEBUG_PDB 0x0062aea0
 // pdb: hkVector4::normalize3 | TESArrowTargetListener.obj | debug, call graph, high
 // pdb locals: scale
-void hkVector4::normalize3_0062aea0()
+void hkVector4::hkVector4_normalize3()
 {
     // The helper writes these SIMD temporaries without calling vector constructors.
     __m128 kScale;

@@ -6,7 +6,7 @@
 
 // Keep the original SIMD type: CRT byte-array lanes change /GS instrumentation.
 #define _INCLUDED_MM2
-// Exe 0x00cd58b0 FUN_00cd58b0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cd58b0 hkCollideCapsuleUtilManifoldCapsVsCaps: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -55,11 +55,11 @@ inline float fabs(float _X)
     return ((float)fabs((double)(_X)));
 }
 
-extern float DAT_01011d78;
-extern const float DAT_01017718;
-extern float DAT_01016248;
-extern float DAT_0104da4c;
-extern const LocalM128 DAT_010c44d0;
+extern float g_fZeroE36120_01011d78;
+extern const float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
+extern float LC_EPS;
+extern const LocalM128 negateMask_010c44d0;
 
 
 inline void hkVector4::operator=(const hkVector4& v)
@@ -104,7 +104,7 @@ __forceinline LocalM128 hkVector4::lengthSquared3q() const
 }
 __forceinline void hkVector4::setNeg4(const hkVector4& v)
 {
-    m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0);
 }
 __forceinline void hkVector4::setZero4()
 {
@@ -122,10 +122,10 @@ __forceinline void hkVector4::normalize3()
     const LocalM128 s = _mm_add_ss(_mm_shuffle_ps(x2, x2, 0x55), x2);
     const LocalM128 lenSq = _mm_add_ss(_mm_shuffle_ps(x2, x2, 0xaa), s);
     const LocalM128 e = _mm_rsqrt_ss(lenSq);
-    const LocalM128 equalsZero = _mm_cmpeq_ss(lenSq, _mm_set_ss(DAT_01011d78));
+    const LocalM128 equalsZero = _mm_cmpeq_ss(lenSq, _mm_set_ss(g_fZeroE36120_01011d78));
     const LocalM128 ree = _mm_mul_ss(_mm_mul_ss(lenSq, e), e);
-    const LocalM128 t = _mm_sub_ss(_mm_set_ss(DAT_01017718), ree);
-    const LocalM128 he = _mm_mul_ss(_mm_set_ss(DAT_01016248), e);
+    const LocalM128 t = _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), ree);
+    const LocalM128 he = _mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248), e);
     const LocalM128 inv = _mm_andnot_ps(equalsZero, _mm_mul_ss(he, t));
     m_vComponents = _mm_mul_ps(_mm_shuffle_ps(inv, inv, 0), q);
 }
@@ -171,9 +171,9 @@ static __forceinline void calcPerpendicular(const hkVector4& vectorIn, hkVector4
     biVectorOut(ok2) = -vectorIn(ok1);
 }
 
-// Tests two capsules for collision using FUN_00d22e40, then fills cpOut with the separating normal and contact point.
+// Tests two capsules for collision using closestLineSegLineSeg, then fills cpOut with the separating normal and contact point.
 // @fnv 0x00cd6260
-// src: XBOX_PDB 0x00cd6260
+// src: XBOX_RETAIL_PDB 0x00cd6260
 // pdb: hkCollideCapsuleUtilClostestPointCapsVsCaps | hkpCollideCapsuleUtil.obj | retail, upstream name already matches, high
 // pdb params: capsA, capsARadius, capsB, capsBRadius, collisionTolerance, cpoint
 // pdb locals: result, dA, dB
@@ -244,8 +244,8 @@ static __forceinline LocalM128 broadcastFloat(float f)
 
 // Computes the triangle normal scaled by p[3], builds m from the edges scaled by p[0..2] crossed with the normal (transposed), and sets m's last column from p.
 // @fnv 0x00cd6120
-// src: GUESS 0x00cd6120 (confidence: low)
-static __declspec(noinline) void hkVector4_UpdateFields_00cd6120(const float* apParams, const hkVector4* apVertices, hkVector4& normal,
+// src: GUESS 0x00cd6120 (confidence: medium)
+static __declspec(noinline) void BuildTriangleProjectionMatrix(const float* apParams, const hkVector4* apVertices, hkVector4& normal,
                                               hkMatrix4& m)
 {
     hkVector4 e1;
@@ -296,11 +296,11 @@ volatile void* g_m;
 
 void dummy_caller()
 {
-    hkVector4_UpdateFields_00cd6120((const float*)g_p, (const hkVector4*)g_v, *(hkVector4*)g_n, *(hkMatrix4*)g_m);
+    BuildTriangleProjectionMatrix((const float*)g_p, (const hkVector4*)g_v, *(hkVector4*)g_n, *(hkMatrix4*)g_m);
 }
 
-extern const double DAT_010c9300;
-extern const double DAT_010cb420;
+extern const double g_dD6C180Offset_010c9300;
+extern const double kDouble_9p53674em07;
 
 inline float capsuleAbs(float value)
 {
@@ -379,7 +379,7 @@ class ManifoldVector
     }
     __forceinline void setNeg4(const ManifoldVector& a)
     {
-        value = _mm_xor_ps(a.value, DAT_010c44d0);
+        value = _mm_xor_ps(a.value, negateMask_010c44d0);
     }
     __forceinline void setZero4()
     {
@@ -467,7 +467,7 @@ inline float addRadii(const float& a, const float& b)
 }
 // Computes the closest points between two capsules defined by endpoints and radii, writing contact normals and positions into points.
 // @fnv 0x00cd58b0
-// src: XBOX_PDB 0x00cd58b0
+// src: XBOX_RETAIL_PDB 0x00cd58b0
 // pdb: hkCollideCapsuleUtilManifoldCapsVsCaps | hkpCollideCapsuleUtil.obj | retail, upstream name already matches, high
 // pdb params: capsAPointsIn, capsARadius, capsBPoints, capsBRadius, points
 // pdb locals: t, dA, u, lengthInv
@@ -534,7 +534,7 @@ int __cdecl hkCollideCapsuleUtilManifoldCapsVsCaps(const ManifoldVector* capsAPo
 
     else
     {
-        float threshold = (capsuleAbs(lengthA * lengthB) + cosine * cosine) * DAT_010cb420;
+        float threshold = (capsuleAbs(lengthA * lengthB) + cosine * cosine) * kDouble_9p53674em07;
         if (determinant > threshold)
         {
             alongA /= determinant;
@@ -616,7 +616,7 @@ closestReady:
     if (contactDistance < referenceDistance)
     {
 
-        if (distance < DAT_0104da4c)
+        if (distance < LC_EPS)
         {
 
             distance = 0.0f;
@@ -800,8 +800,8 @@ closestReady:
     return features;
 }
 
-extern const LocalM128 DAT_010ec7f0, DAT_01267e30;
-extern const signed char DAT_010cb440[3], DAT_010cb442[3];
+extern const LocalM128 ones_010ec7f0, g_vZero_01267e30;
+extern const signed char g_aiCyclicVertexIndexTable[3], g_aiCyclicVertexIndexTableFromTwo[3];
 
 class ContactScalar
 {
@@ -906,7 +906,7 @@ class ContactVector
     }
     __forceinline void setNeg4(const ContactVector& a)
     {
-        values = _mm_xor_ps(a.values, DAT_010c44d0);
+        values = _mm_xor_ps(a.values, negateMask_010c44d0);
     }
     __forceinline void mul4(const ContactScalar& scale)
     {
@@ -925,7 +925,7 @@ class ContactVector
     __forceinline void setInterpolate4(const ContactVector& a, const ContactVector& b, const ContactScalar& scale)
     {
         LocalM128 factor = scale.splat();
-        LocalM128 other = _mm_sub_ps(DAT_010ec7f0, factor);
+        LocalM128 other = _mm_sub_ps(ones_010ec7f0, factor);
         values = _mm_add_ps(_mm_mul_ps(other, a.values), _mm_mul_ps(factor, b.values));
     }
     __forceinline ContactCompare compareLessThan4(const ContactVector& b) const
@@ -946,7 +946,7 @@ class ContactVector
     }
     __forceinline static const ContactVector& getZero()
     {
-        return reinterpret_cast<const ContactVector&>(DAT_01267e30);
+        return reinterpret_cast<const ContactVector&>(g_vZero_01267e30);
     }
     __forceinline ContactScalar dot3(const ContactVector& b) const
     {
@@ -1167,7 +1167,7 @@ static __forceinline void makePlanes(const ContactVector* v, const float* cache,
 }
 // Tests a capsule (two positions, radius, thickness) against a triangle, filling up to three ContactRecords and optional Feature data.
 // @fnv 0x00cd6520
-// src: XBOX_PDB 0x00cd6520
+// src: XBOX_RETAIL_PDB 0x00cd6520
 // pdb: hkCollideCapsuleUtilCapsVsTri | hkpCollideCapsuleUtil.obj | retail, upstream name already matches, high
 // pdb params: capsAPoints, capsARadius, triVertices, triBRadius, cache, collisionTolerance, searchManifold, points, featuresOut
 // pdb locals: diffcapsAPoints, mask, planeDirections, distances, checkRadius4, f, dir, dirW, project, prevCp, pB, result, edge
@@ -1303,7 +1303,7 @@ void __cdecl hkCollideCapsuleUtilCapsVsTri(const ContactVector* capsAPoints, flo
             {
                 if (mask & combined)
                     continue;
-                int left = DAT_010cb442[j], right = DAT_010cb440[j];
+                int left = g_aiCyclicVertexIndexTableFromTwo[j], right = g_aiCyclicVertexIndexTable[j];
                 pair[0] = triVertices[left];
                 pair[1] = triVertices[right];
                 int kind = hkCollideCapsuleUtilManifoldCapsVsCaps(capsAPoints, capsARadius, pair, triBRadius, points);
@@ -1373,7 +1373,7 @@ void __cdecl hkCollideCapsuleUtilCapsVsTri(const ContactVector* capsAPoints, flo
                     if (signs[0] & signs[1] & mask)
                         continue;
                 }
-                int left = DAT_010cb440[e], right = DAT_010cb442[e];
+                int left = g_aiCyclicVertexIndexTable[e], right = g_aiCyclicVertexIndexTableFromTwo[e];
                 const ContactVector& trianglePoint = triVertices[right];
                 ContactVector edge;
                 edge.setSub4(triVertices[left], trianglePoint);

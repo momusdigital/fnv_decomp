@@ -16,6 +16,7 @@ inline unsigned int NiBinaryStream::Read(void* buffer, unsigned int bytes)
 }
 
 // @fnv 0x00a2f910
+// src: XBOX_RETAIL_PDB 0x00a2f910
 // pdb: NiInterpController::LoadBinary | NiInterpController.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bManagerControlled
@@ -33,6 +34,7 @@ void NiInterpController::LoadBinary(NiStream& kStream)
     }
 }
 // @fnv 0x00c9a6b0
+// src: XBOX_DEBUG_PDB 0x00c9a6b0
 // pdb: NiInterpController::LinkObject | NiInterpController.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiInterpController::LinkObject(NiStream& kStream)
@@ -73,7 +75,7 @@ struct NiTimeControllerViewerStrings : NiTimeController
 {
     void WriteControllerStrings(StrArr*);
 };
-extern const char* g_011f36bc_arg1;
+extern const char* resetControllerRTTI_arg1;
 extern char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 extern "C" char* __cdecl NiGetViewerString(const char*, int);
 struct NiInterpControllerViewerStrings : NiTimeControllerViewerStrings
@@ -82,12 +84,13 @@ struct NiInterpControllerViewerStrings : NiTimeControllerViewerStrings
 };
 // Calls the base writer, then appends a string and an "IsManagerControlled" entry derived from bit 5 of flags to the stream.
 // @fnv 0x00a2f980
+// src: XBOX_RETAIL_PDB 0x00a2f980
 // pdb: NiInterpController::GetViewerStrings | NiInterpController.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiInterpControllerViewerStrings::WriteManagerControlledFlag(StrArr* pkStrings)
 {
     WriteControllerStrings(pkStrings);
-    char* value = NiViewerStrings_NiGetViewerString_Title(g_011f36bc_arg1);
+    char* value = NiViewerStrings_NiGetViewerString_Title(resetControllerRTTI_arg1);
     unsigned int index = pkStrings->m_usSize;
     if (index >= pkStrings->m_usMaxSize)
     {

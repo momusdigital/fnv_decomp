@@ -5,12 +5,12 @@
 #include "../../../include/NiRTTI.h"
 #include "../../../include/BSPlayerDistanceCheckController.h"
 
-extern "C" const NiRTTI* const g_011dfeac;
+extern "C" const NiRTTI* const BSPlayerDistanceCheckController_ms_RTTI;
 
-struct FUN_00a6d290
+struct NiTimeController_Class
 {
     virtual void v00();
-    ~FUN_00a6d290();
+    ~NiTimeController_Class();
 };
 
 // The shared controller header does not yet declare these methods or the callback at 0x38.
@@ -18,7 +18,7 @@ struct FUN_00a6d290
 // @fnv 0x008d1610
 const NiRTTI* const* BSPlayerDistanceCheckController::GetNiRTTI()
 {
-    return &g_011dfeac;
+    return &BSPlayerDistanceCheckController_ms_RTTI;
 }
 
 // Runs the destructor and, when bit 0 of flags is set, frees this with operator delete; returns this.
@@ -35,7 +35,7 @@ void* __thiscall BSPlayerDistanceCheckController::ScalarDeletingDestructor(unsig
 struct TESObjectDoorController
 {
     static void* operator new(unsigned int);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     TESObjectDoorController();
     void* vtable;
     unsigned int references;
@@ -60,6 +60,7 @@ struct ControllerFactory
     TESObjectDoorController* CreateController(void*);
 };
 // @fnv 0x008d1740
+// src: XBOX_RETAIL_PDB 0x008d1740
 // pdb: BSPlayerDistanceCheckController::CreateClone | BSPlayerDistanceCheckController.obj | retail, vtable slot, high
 // pdb params: kCloning
 // pdb locals: pkClone
@@ -70,8 +71,8 @@ TESObjectDoorController* ControllerFactory::CreateController(void* kCloning)
     return result;
 }
 
-extern "C" const double DAT_01012060;
-extern char DAT_011f4280;
+extern "C" const double _gModifierZero_01012060;
+extern char NiAVObject_ms_RTTI;
 
 struct DoorSpawnRequest
 {
@@ -83,7 +84,7 @@ struct ItemHandle
     unsigned int raw;
     unsigned int unk04;
     unsigned int unk08;
-    double FUN_00457990();
+    double Length_00457990();
 };
 struct ItemRef
 {
@@ -219,10 +220,11 @@ struct Manager
     virtual void v7c();
     virtual ItemRef* v1f4(ItemHandle* out, void* h);
 };
-extern Manager* DAT_011dea3c;
+extern Manager* g_thePlayer_011dea3c_2;
 DoorSpawnRequest* __cdecl NiObject_DynamicCast(char* tag, void* owner);
 
 // @fnv 0x008d1670
+// src: XBOX_RETAIL_PDB 0x008d1670
 // pdb: BSPlayerDistanceCheckController::Update | BSPlayerDistanceCheckController.obj | retail, vtable slot, high
 // pdb params: UpdateData
 // pdb locals: ptarget, diff
@@ -230,16 +232,16 @@ void BSPlayerDistanceCheckController::UpdateDoorSpawn(unsigned int UpdateData)
 {
     DoorSpawnRequest* req;
     ItemHandle handle;
-    if (NiControllerSequence_GetLastTime() < DAT_01012060 || !GetField38() || DAT_011dea3c == 0)
+    if (NiControllerSequence_GetLastTime() < _gModifierZero_01012060 || !GetField38() || g_thePlayer_011dea3c_2 == 0)
     {
     }
     else
     {
-        req = NiObject_DynamicCast((char*)&DAT_011f4280, m_pkTarget);
+        req = NiObject_DynamicCast((char*)&NiAVObject_ms_RTTI, m_pkTarget);
         if (req != 0)
         {
-            DAT_011dea3c->v1f4(&handle, req->NiAVObject_GetWorldTranslate())->SubtractIntoVector();
-            if (handle.FUN_00457990() < NiControllerSequence_GetLastTime())
+            g_thePlayer_011dea3c_2->v1f4(&handle, req->NiAVObject_GetWorldTranslate())->SubtractIntoVector();
+            if (handle.Length_00457990() < NiControllerSequence_GetLastTime())
             {
                 pfnCallback(req);
             }
@@ -247,22 +249,23 @@ void BSPlayerDistanceCheckController::UpdateDoorSpawn(unsigned int UpdateData)
     }
 }
 
-namespace fnv_008d1720 {
-extern int DAT_011f4280;
+namespace fnv_TargetIsRequiredType {
+extern int NiAVObject_ms_RTTI;
 
 void __cdecl NiObject_IsKindOf(int* apTarget, void* apValue);
 
-}  // namespace fnv_008d1720
+}  // namespace fnv_TargetIsRequiredType
 
 // @fnv 0x008d1720
-// src: XBOX_PDB 0x008d1720
+// src: XBOX_DEBUG_PDB 0x008d1720
 // pdb: BSPlayerDistanceCheckController::TargetIsRequiredType | BSPlayerDistanceCheckController.obj | debug, upstream name already matches, high
 void BSPlayerDistanceCheckController::TargetIsRequiredType()
 {
-    fnv_008d1720::NiObject_IsKindOf(&fnv_008d1720::DAT_011f4280, m_pkTarget);
+    fnv_TargetIsRequiredType::NiObject_IsKindOf(&fnv_TargetIsRequiredType::NiAVObject_ms_RTTI, m_pkTarget);
 }
 
 // @fnv 0x008d1650
+// src: XBOX_DEBUG_PDB 0x008d1650
 // pdb: BSPlayerDistanceCheckController::~BSPlayerDistanceCheckController | BSPlayerDistanceCheckController.obj | debug, upstream name already matches, high
 BSPlayerDistanceCheckController::~BSPlayerDistanceCheckController()
 {}

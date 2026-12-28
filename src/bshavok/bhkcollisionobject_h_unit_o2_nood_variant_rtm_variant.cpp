@@ -12,11 +12,11 @@
 
 #include <xmmintrin.h>
 
-extern __m128 DAT_01267e30;
-extern __m128 DAT_01017d10;
-extern float DAT_01017d00;
+extern __m128 g_vZero_01267e30;
+extern __m128 absMask_01017d10;
+extern float kFloat_0p001_01017d00;
 
-struct Node_00c658c0
+struct hkpRigidBody_Node
 {
     int unk000;
     int unk004;
@@ -132,52 +132,52 @@ struct Node_00c658c0
     void hkpRigidBody_setAngularVelocity(const __m128* newVel);
 };
 
-struct Owner_00c658c0
+struct hkDataArrayNative_Owner
 {
     int unk00;
     int unk04;
-    Node_00c658c0* m_node;
+    hkpRigidBody_Node* m_node;
     void Object_DoNothing();
 };
 
-struct Cls_00c658c0
+struct bhkCollisionObject
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    Owner_00c658c0* m_pOwnerObject;
+    hkDataArrayNative_Owner* m_pOwnerObject;
     void bhkCollisionObject_ClearVelocities();
 };
 
 // @fnv 0x00c658c0
-// src: XBOX_PDB 0x00c658c0
+// src: XBOX_RETAIL_PDB 0x00c658c0
 // pdb: bhkCollisionObject::ClearVelocities | bhkCollisionObject.obj | retail, upstream name already matches, high
 // pdb locals: prb
-void Cls_00c658c0::bhkCollisionObject_ClearVelocities()
+void bhkCollisionObject::bhkCollisionObject_ClearVelocities()
 {
-    Owner_00c658c0* o = m_pOwnerObject;
+    hkDataArrayNative_Owner* o = m_pOwnerObject;
     if (o)
     {
-        Node_00c658c0* n = o->m_node;
-        const __m128* p = n ? &n->m_kPointA : &DAT_01267e30;
-        __m128 eps = _mm_shuffle_ps(_mm_load_ss(&DAT_01017d00), _mm_load_ss(&DAT_01017d00), 0);
-        __m128 d = _mm_sub_ps(*p, DAT_01267e30);
-        __m128 ok = _mm_cmple_ps(_mm_and_ps(d, DAT_01017d10), eps);
+        hkpRigidBody_Node* n = o->m_node;
+        const __m128* p = n ? &n->m_kPointA : &g_vZero_01267e30;
+        __m128 eps = _mm_shuffle_ps(_mm_load_ss(&kFloat_0p001_01017d00), _mm_load_ss(&kFloat_0p001_01017d00), 0);
+        __m128 d = _mm_sub_ps(*p, g_vZero_01267e30);
+        __m128 ok = _mm_cmple_ps(_mm_and_ps(d, absMask_01017d10), eps);
         if ((_mm_movemask_ps(ok) & 7) != 7 && n)
         {
             o->Object_DoNothing();
-            n->OnTrigger(&DAT_01267e30);
+            n->OnTrigger(&g_vZero_01267e30);
             o->Object_DoNothing();
         }
         n = o->m_node;
-        p = n ? &n->m_kPointB : &DAT_01267e30;
-        d = _mm_sub_ps(*p, DAT_01267e30);
-        ok = _mm_cmple_ps(_mm_and_ps(d, DAT_01017d10), eps);
+        p = n ? &n->m_kPointB : &g_vZero_01267e30;
+        d = _mm_sub_ps(*p, g_vZero_01267e30);
+        ok = _mm_cmple_ps(_mm_and_ps(d, absMask_01017d10), eps);
         if ((_mm_movemask_ps(ok) & 7) != 7 && n)
         {
             o->Object_DoNothing();
-            n->hkpRigidBody_setAngularVelocity(&DAT_01267e30);
+            n->hkpRigidBody_setAngularVelocity(&g_vZero_01267e30);
             o->Object_DoNothing();
         }
     }
@@ -189,13 +189,13 @@ inline unsigned char NiAVObject::flagSet(unsigned bit) const
     return (m_uFlags >> bit) & 1;
 }
 
-namespace fnv_00c65b00 {
+namespace fnv_NitohkTransform {
 #include <xmmintrin.h>
 
 struct Quaternion
 {
     float w, x, y, z;
-    void FUN_00a6df40(const NiMatrix3*);
+    void FromRotation(const NiMatrix3*);
 };
 struct __declspec(align(16)) HavokQuaternion
 {
@@ -392,10 +392,10 @@ struct PhysicsLock
             owner = 0;
     }
 };
-extern PhysicsLock DAT_01267b80;
-extern hkVector4 DAT_01267e30;
-extern float DAT_01017d00;
-extern hkVector4 DAT_01017d10;
+extern PhysicsLock g_kPhysicsSyncLock;
+extern hkVector4 g_vZero_01267e30;
+extern float kFloat_0p001_01017d00;
+extern hkVector4 absMask_01017d10;
 struct Body
 {
     BodyVTable* vtable;
@@ -403,10 +403,10 @@ struct Body
     MotionData* data;
     void* bhkWorldObject_GethkWorld();
     void bhkRigidBody_ApplyHardKeyframe(const NiPoint3*, const Quaternion*, PhysicsLock*);
-    hkVector4* bhkRigidBody_GetLinearVelocity_00560d80();
+    hkVector4* GetLinearVelocity();
     hkVector4* bhkRigidBody_GetAngularVelocity();
-    void bhkRigidBody_SetLinearVelocity_00561690(const hkVector4*);
-    void bhkRigidBody_SetAngularVelocity_005617c0(const hkVector4*);
+    void SetLinearVelocity(const hkVector4*);
+    void SetAngularVelocity(const hkVector4*);
 };
 char __cdecl bhkRigidBody_IsMotionTypeDynamic(int*);
 struct CollisionSync
@@ -426,8 +426,8 @@ struct CollisionSync
 // src: COMMUNITY 0x00560e10
 __declspec(noinline) hkVector4* Body::bhkRigidBody_GetAngularVelocity()
 {
-    hkVector4* p = data ? &data->angularVelocity : &DAT_01267e30;
-    __m128 m = _mm_and_ps(p->quad, DAT_01017d10.quad);
+    hkVector4* p = data ? &data->angularVelocity : &g_vZero_01267e30;
+    __m128 m = _mm_and_ps(p->quad, absMask_01017d10.quad);
     __m128 v0 = _mm_mul_ps(_mm_shuffle_ps(m, m, 0), _mm_set1_ps(1.0f));
     __m128 v1 = _mm_mul_ps(_mm_shuffle_ps(m, m, 85), _mm_set1_ps(2.0f));
     __m128 v2 = _mm_mul_ps(_mm_shuffle_ps(m, m, 170), _mm_set1_ps(3.0f));
@@ -452,10 +452,10 @@ __declspec(noinline) hkVector4* Body::bhkRigidBody_GetAngularVelocity()
                 v9),
             v10),
         v11);
-    return _mm_movemask_ps(_mm_cmpeq_ps(total, DAT_01267e30.quad)) == 15 ? &DAT_01267e30 : p;
+    return _mm_movemask_ps(_mm_cmpeq_ps(total, g_vZero_01267e30.quad)) == 15 ? &g_vZero_01267e30 : p;
 }
 // @fnv 0x00c65b00
-// src: XBOX_PDB 0x00c65b00
+// src: XBOX_RETAIL_PDB 0x00c65b00
 // pdb: bhkCollisionObject::NitohkTransform | bhkCollisionObject.obj | retail, upstream name already matches, high
 // pdb locals: prb, pobj, emt, pbody, niq, nit, hkr, hkv, bodyTrans, deltaPos, hkpos
 void CollisionSync::bhkCollisionObject_NitohkTransform()
@@ -485,7 +485,7 @@ void CollisionSync::bhkCollisionObject_NitohkTransform()
         return;
     const NiTransform* world = &n->m_kWorld;
     Quaternion rot;
-    rot.FUN_00a6df40(&world->m_Rotate);
+    rot.FromRotation(&world->m_Rotate);
     if (flagSet(6))
     {
 
@@ -496,9 +496,9 @@ void CollisionSync::bhkCollisionObject_NitohkTransform()
         forcedQ.z = rot.z;
         forcedQ.w = rot.w;
         forcedQ.hkQuaternion_normalize();
-        DAT_01267b80.BSSpinLock_Lock(0);
+        g_kPhysicsSyncLock.BSSpinLock_Lock(0);
         b->vtable->SetGeometryTransform(b, reinterpret_cast<hkVector4*>(&forcedPos), &forcedQ);
-        DAT_01267b80.unlock();
+        g_kPhysicsSyncLock.unlock();
     }
     else if (!n->flagSet(22) && !n->flagSet(27) && !n->flagSet(3) && !n->flagSet(4))
     {
@@ -515,12 +515,12 @@ void CollisionSync::bhkCollisionObject_NitohkTransform()
         {
             if (bhkCollisionObject_QUseVel())
             {
-                b->bhkRigidBody_ApplyHardKeyframe(&world->m_Translate, &rot, &DAT_01267b80);
+                b->bhkRigidBody_ApplyHardKeyframe(&world->m_Translate, &rot, &g_kPhysicsSyncLock);
                 return;
             }
             if (bhkRigidBody_IsMotionTypeDynamic(&type))
             {
-                b->bhkRigidBody_ApplyHardKeyframe(&world->m_Translate, &rot, &DAT_01267b80);
+                b->bhkRigidBody_ApplyHardKeyframe(&world->m_Translate, &rot, &g_kPhysicsSyncLock);
                 return;
             }
 
@@ -532,35 +532,35 @@ void CollisionSync::bhkCollisionObject_NitohkTransform()
             nearQ.z = rot.z;
             nearQ.w = rot.w;
             nearQ.hkQuaternion_normalize();
-            DAT_01267b80.BSSpinLock_Lock(0);
+            g_kPhysicsSyncLock.BSSpinLock_Lock(0);
             b->vtable->SetGeometryTransform(b, reinterpret_cast<hkVector4*>(&nearPos), &nearQ);
-            DAT_01267b80.unlock();
+            g_kPhysicsSyncLock.unlock();
         }
         else
         {
-            const hkVector4* linearPtr = b->bhkRigidBody_GetLinearVelocity_00560d80();
-            __m128 scalarTolerance = _mm_load_ss(&DAT_01017d00);
+            const hkVector4* linearPtr = b->GetLinearVelocity();
+            __m128 scalarTolerance = _mm_load_ss(&kFloat_0p001_01017d00);
             __m128 tolerance = _mm_shuffle_ps(scalarTolerance, scalarTolerance, 0);
             __m128 cmp =
-                _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(linearPtr->quad, DAT_01267e30.quad), DAT_01017d10.quad), tolerance);
+                _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(linearPtr->quad, g_vZero_01267e30.quad), absMask_01017d10.quad), tolerance);
             if ((_mm_movemask_ps(cmp) & 15) != 15)
-                b->bhkRigidBody_SetLinearVelocity_00561690(&DAT_01267e30);
+                b->SetLinearVelocity(&g_vZero_01267e30);
             __m128 angular = b->bhkRigidBody_GetAngularVelocity()->quad;
-            cmp = _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(angular, DAT_01267e30.quad), DAT_01017d10.quad), tolerance);
+            cmp = _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(angular, g_vZero_01267e30.quad), absMask_01017d10.quad), tolerance);
             if ((_mm_movemask_ps(cmp) & 15) != 15)
-                b->bhkRigidBody_SetAngularVelocity_005617c0(&DAT_01267e30);
+                b->SetAngularVelocity(&g_vZero_01267e30);
         }
     }
     else
     {
         if (bhkCollisionObject_QUseVel())
         {
-            b->bhkRigidBody_ApplyHardKeyframe(&world->m_Translate, &rot, &DAT_01267b80);
+            b->bhkRigidBody_ApplyHardKeyframe(&world->m_Translate, &rot, &g_kPhysicsSyncLock);
             return;
         }
         if (bhkRigidBody_IsMotionTypeDynamic(&type))
         {
-            b->bhkRigidBody_ApplyHardKeyframe(&world->m_Translate, &rot, &DAT_01267b80);
+            b->bhkRigidBody_ApplyHardKeyframe(&world->m_Translate, &rot, &g_kPhysicsSyncLock);
             return;
         }
 
@@ -571,9 +571,9 @@ void CollisionSync::bhkCollisionObject_NitohkTransform()
         flaggedQ.z = rot.z;
         flaggedQ.w = rot.w;
         flaggedQ.hkQuaternion_normalize();
-        DAT_01267b80.BSSpinLock_Lock(0);
+        g_kPhysicsSyncLock.BSSpinLock_Lock(0);
         b->vtable->SetGeometryTransform(b, reinterpret_cast<hkVector4*>(&flaggedPos), &flaggedQ);
-        DAT_01267b80.unlock();
+        g_kPhysicsSyncLock.unlock();
     }
 }
-}  // namespace fnv_00c65b00
+}  // namespace fnv_NitohkTransform

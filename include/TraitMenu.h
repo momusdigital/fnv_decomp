@@ -100,8 +100,8 @@ public:
     virtual bool HandleMenuInput(int, float);
     virtual bool HandleControllerInput(int, Tile*);
 
-    int GetMenuID_007e68a0();
-    void DoIdle_007e73c0();
+    int ScalarDeletingDestructor();
+    void DoIdle();
     bool HasAllNineTiles();
     void SetTileById(int, Tile*);
     void PopulatePerkList();

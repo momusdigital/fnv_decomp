@@ -17,10 +17,10 @@ typedef char _sizecheck_TESIcon[sizeof(TESIcon) == 12 ? 1 : -1];
 #endif
 #line 15
 
-extern "C" unsigned char DAT_011c54ba;
+extern "C" unsigned char g_bEndianSwapOnSave;
 unsigned char TESForm_QEndianSwapOnSave();
 
-extern int DAT_011c5490;
+extern int g_pLastLoadedDescription;
 void __cdecl TESDescription_SaveDescriptionData(void*, int);
 
 // Adjustor thunk: the secondary-base (+0x3c) vtable entry for an override defined on the derived class.
@@ -28,7 +28,7 @@ void __cdecl TESDescription_SaveDescriptionData(void*, int);
 class D1CC0Primary
 {
   public:
-    virtual void AdjustThisAndForward_00501cc0(unsigned int uiValue);
+    virtual void ForwardTerminalModelSlot4(unsigned int uiValue);
     int unk04;
     int unk08;
     int unk0C;
@@ -48,7 +48,7 @@ class D1CC0Primary
 class D1CC0Secondary
 {
   public:
-    virtual void AdjustThisAndForward_00501cc0(unsigned int uiValue);
+    virtual void ForwardTerminalModelSlot4(unsigned int uiValue);
 };
 
 class D1CC0Derived : public D1CC0Primary, public D1CC0Secondary
@@ -57,7 +57,7 @@ class D1CC0Derived : public D1CC0Primary, public D1CC0Secondary
     D1CC0Derived();
 // @fnv 0x00501cc0
 // src: GUESS 0x00501cc0 (confidence: low)
-    virtual void AdjustThisAndForward_00501cc0(unsigned int uiValue);
+    virtual void ForwardTerminalModelSlot4(unsigned int uiValue);
 };
 
 D1CC0Derived::D1CC0Derived()
@@ -65,7 +65,7 @@ D1CC0Derived::D1CC0Derived()
 
 // Synthetic thunk emitter: 0x88 bytes and two primary virtual slots, unlike TESObjectBOOK's 0xc4-byte layout and BookData at 0xc0.
 // Its secondary base models only the +0x84 adjustment into the owner; the override
-// target is TESObjectBOOK::FUN_00515220 (0x00515220), also bound in tesobjectbook.cpp.
+// target is TESObjectBOOK::GetSaveSize (0x00515220), also bound in tesobjectbook.cpp.
 struct SaveSizeThunkPrimary
 {
     virtual void Slot0();

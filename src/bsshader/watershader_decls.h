@@ -128,7 +128,7 @@ class NiD3DVertexDeclaration : public NiD3DShaderDeclaration
   public:
     static NiD3DVertexDeclaration* Create(NiRenderer*, unsigned int, unsigned int);
 };
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* g_pkRenderer_011f9508;
 
 struct WaterShaderThreadState
 {
@@ -167,39 +167,39 @@ class WaterShaderMemContext
 extern "C" int __cdecl sprintf_s(char*, unsigned int, const char*, ...);
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 extern "C" int fnv_particle_shader_renderer_level;
-extern NiPointer<NiShaderConstantMapEntry> DAT_011ff4a0;
-extern NiPointer<NiShaderConstantMapEntry> DAT_011ff4a4;
-extern NiPointer<NiShaderConstantMapEntry> DAT_011ff4a8;
-extern NiPointer<NiShaderConstantMapEntry> DAT_011ff4ac;
-extern NiPointer<NiShaderConstantMapEntry> DAT_011ff4b0;
-extern NiPointer<NiShaderConstantMapEntry> DAT_011ff4b4;
-extern NiPointer<NiShaderConstantMapEntry> DAT_011ff4b8;
-extern NiPointer<NiShaderConstantMapEntry> DAT_011ff4bc;
-extern NiPointer<NiShaderConstantMapEntry> DAT_011ff4c0;
-extern float DAT_011ff548[12];
-extern float DAT_011ff588[28];
-extern float DAT_011ff5f8[4];
-extern float DAT_011ff608[8];
-extern float DAT_011ff628[4];
-extern float DAT_011ff638[8];
-extern float DAT_011ff658[68];
+extern NiPointer<NiShaderConstantMapEntry> g_aPtrA_011ff4a0;
+extern NiPointer<NiShaderConstantMapEntry> g_spWaterWorldTransposeConstant;
+extern NiPointer<NiShaderConstantMapEntry> g_spWaterCommonDataConstant;
+extern NiPointer<NiShaderConstantMapEntry> g_aPtrB_011ff4ac;
+extern NiPointer<NiShaderConstantMapEntry> g_spWaterVarAmountsConstant;
+extern NiPointer<NiShaderConstantMapEntry> g_spWaterFogDataConstant;
+extern NiPointer<NiShaderConstantMapEntry> g_spWaterDepthDataConstant;
+extern NiPointer<NiShaderConstantMapEntry> g_spWaterSunLightDataConstant;
+extern NiPointer<NiShaderConstantMapEntry> g_spWaterLightDataConstant;
+extern float g_afWaterVertexCommonData[12];
+extern float g_afWaterPixelCommonData[28];
+extern float g_afWaterVarAmounts[4];
+extern float g_afWaterFogData[8];
+extern float g_afWaterDepthData[4];
+extern float g_afWaterSunLightData[8];
+extern float g_afWaterLightData[68];
 
-extern WaterShader* DAT_011ff370;
-extern NiColorA DAT_011ff458;
-extern bool DAT_011ff100;
-extern bool DAT_011ff102;
-extern bool DAT_011ff103;
-extern bool DAT_011ff104;
+extern WaterShader* g_pWaterShader;
+extern NiColorA g_kWaterZeroColor;
+extern bool g_bUseWaterDepth;
+extern bool g_bWaterShaderStartFlag;
+extern bool g_bWaterShaderOverride;
+extern bool waterShaderUnder;
 struct WaterShaderFrameState
 {
     unsigned int frame;
     short flags;
 };
-extern WaterShaderFrameState DAT_011ff110;
+extern WaterShaderFrameState g_bWaterFrameFlag_0;
 struct WaterShaderUpdateState
 {
     unsigned short count;
     unsigned char active;
 };
-extern WaterShaderUpdateState DAT_011ff118;
+extern WaterShaderUpdateState g_bWaterUpdateFlag_0;
 #endif

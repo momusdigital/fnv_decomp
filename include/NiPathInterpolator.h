@@ -38,7 +38,7 @@ class NiPathInterpolator : public NiKeyBasedInterpolator
     virtual unsigned char GetColorKeySize(unsigned short usChannel) const;
     virtual void vf61(unsigned short usChannel);
 
-    void GuaranteeTimeRange_00a3dc50(float m_fStartTime, float m_fMaximumDistance);
+    void GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance);
     void* GetKeyCount(short usChannel);
     int GetValueByIndex(short arg);
     int GetKeyArray(short usChannel);
@@ -53,9 +53,9 @@ class NiPathInterpolator : public NiKeyBasedInterpolator
     void WriteToStream(NiStream* pStream);
     void AppendString(StrArr* pkStrings);
     void CopyMemberData(NiPathInterpolator* pDest, CloningProcess& kCloning);
-    void CopyMembers_00a3f2f0(NiPathInterpolator* pDest, CloningProcess& kCloning);
-    void LinkObject_00a3ee80(NiStream& stream);
-    bool IsEqual_00a3e7b0(NiObject* pkObject);
+    void CopyMemberData_00a3f2f0(NiPathInterpolator* pDest, CloningProcess& kCloning);
+    void NiObject_LinkObject(NiStream& stream);
+    bool NiPathInterpolator_IsEqual(NiObject* pkObject);
     bool BaseIsEqual(NiObject* pkObject);
     bool PartialLengthsEqual(NiPathInterpolator* pkPath);
     int GetPathKeys(int& uiNumKeys, int& eType, char& ucSize);

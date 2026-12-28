@@ -74,7 +74,7 @@ void hkpVehicleRayCastWheelCollide::SetUserInfo(int aiValue)
         p->m_kCollidable.m_broadPhaseHandle.m_collisionFilterInfo = aiValue;
 }
 
-struct FUN_00c936a0_host
+struct addPhantom_Class
 {
     void* hkpWorld_addPhantom(void* phantom);
 };
@@ -82,10 +82,11 @@ struct FUN_00c936a0_host
 // @fnv 0x00e41ef0
 void* hkpVehicleRayCastWheelCollide::AddToWorld(void* world)
 {
-    return ((FUN_00c936a0_host*)world)->hkpWorld_addPhantom(m_phantom);
+    return ((addPhantom_Class*)world)->hkpWorld_addPhantom(m_phantom);
 }
 
 // @fnv 0x00e41e70
+// src: XBOX_RETAIL_PDB 0x00e41e70
 // pdb: hkpVehicleRayCastWheelCollide::updateBeforeCollisionDetection | hkpVehicleRayCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: vehicle
 // pdb locals: aabb
@@ -96,21 +97,22 @@ void hkpVehicleRayCastWheelCollide::UpdatePhantom(const hkpVehicleInstance* vehi
     this->m_phantom->hkpAabbPhantom_setAabb(aabb);
 }
 
-struct FUN_00c92c70_host
+struct hkpWorld_View
 {
     void hkpWorld_removePhantom(void* phantom);
 };
 // @fnv 0x00e41f00
+// src: XBOX_DEBUG_PDB 0x00e41f00
 // pdb: hkpVehicleRayCastWheelCollide::removeFromWorld | hkpVehicleRayCastWheelCollide.obj | debug, vtable slot, medium
 // pdb locals: assertBuf, ostr
 void hkpVehicleRayCastWheelCollide::RemoveFromWorld()
 {
     void* p = m_phantom;
-    ((FUN_00c92c70_host*)*(void**)((char*)p + 8))->hkpWorld_removePhantom(p);
+    ((hkpWorld_View*)*(void**)((char*)p + 8))->hkpWorld_removePhantom(p);
 }
 
-extern int DAT_010e5ae4;
-extern int DAT_0102e388;
+extern int hkpVehicleRayCastWheelCollide_vtable;
+extern int hkBaseObject_vtable;
 
 // 0x00e360f0 destroys the embedded hkpRejectChassisListener.
 struct RejectChassisListenerMethods : public hkpRejectChassisListener
@@ -122,20 +124,20 @@ struct RejectChassisListenerMethods : public hkpRejectChassisListener
 void hkpVehicleRayCastWheelCollide::Destroy()
 {
     hkpAabbPhantom* phantom = this->m_phantom;
-    *(int**)this = &DAT_010e5ae4;
+    *(int**)this = &hkpVehicleRayCastWheelCollide_vtable;
 
     if (phantom)
     {
         if (this->m_rejectRayChassisListener.m_chassis)
         {
-            phantom->removePhantomOverlapListener_00d07c80(&m_rejectRayChassisListener);
+            phantom->hkpPhantom_removePhantomOverlapListener(&m_rejectRayChassisListener);
         }
 
         this->m_phantom->removeReference();
     }
 
     static_cast<RejectChassisListenerMethods*>(&this->m_rejectRayChassisListener)->Destroy();
-    *(int**)this = &DAT_0102e388;
+    *(int**)this = &hkBaseObject_vtable;
 }
 
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
@@ -147,6 +149,7 @@ template <typename T> __forceinline void ConstructWithCopy(T* destination, int c
 }
 
 // @fnv 0x00e42610
+// src: XBOX_RETAIL_PDB 0x00e42610
 // pdb: hkpVehicleRayCastWheelCollide::getPhantoms | hkpVehicleRayCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: phantomsOut
 void hkpVehicleRayCastWheelCollide::AppendPhantom(hkArray<hkpAabbPhantom*>& phantomsOut)
@@ -160,6 +163,7 @@ void hkpVehicleRayCastWheelCollide::AppendPhantom(hkArray<hkpAabbPhantom*>& phan
 }
 
 // @fnv 0x00e41f30
+// src: XBOX_RETAIL_PDB 0x00e41f30
 // pdb: hkpVehicleRayCastWheelCollide::init | hkpVehicleRayCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: vehicle
 // pdb locals: aabb, assertBuf, ostr
@@ -176,24 +180,24 @@ void hkpVehicleRayCastWheelCollide::CreateWheelPhantom(const hkpVehicleInstance*
     allocated->m_memSizeAndFlags = 0xe0;
 
     hkpAabbPhantom* pPhantom =
-        allocated->FUN_00cf2cb0(reinterpret_cast<const hkAabb&>(aabb), this->m_wheelCollisionFilterInfo);
+        allocated->hkpAabbPhantom_View(reinterpret_cast<const hkAabb&>(aabb), this->m_wheelCollisionFilterInfo);
 
     this->m_phantom = pPhantom;
 
     this->m_rejectRayChassisListener.m_chassis = &reinterpret_cast<hkpWorldObject*>(vehicle->m_entity)->m_kCollidable;
 
-    pPhantom->addPhantomOverlapListener_00d07de0(&this->m_rejectRayChassisListener);
+    pPhantom->hkpPhantom_addPhantomOverlapListener(&this->m_rejectRayChassisListener);
 }
 
 extern "C" LocalM128 _mm_xor_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_unpackhi_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128 a, LocalM128 b, unsigned int imm);
 
-extern const LocalM128 DAT_010c44d0;
+extern const LocalM128 negateMask_010c44d0;
 
 inline void hkVector4::setNeg4(const hkVector4& v)
 {
-    m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0);
 }
 inline void hkVector4::setXYZ(const hkVector4& v)
 {
@@ -215,6 +219,7 @@ public:
 
 // Copies WheelInfo+0x60 (m_vContactNormal), negates the hard point, and stores the rest length.
 // @fnv 0x00e423d0
+// src: XBOX_DEBUG_PDB 0x00e423d0
 // pdb: hkpVehicleRayCastWheelCollide::getCollisionOutputWithoutHit | hkpVehicleRayCastWheelCollide.obj | debug, vtable slot, medium
 // pdb params: vehicle, wheelNum, cdInfo
 void __stdcall InitializeMissedWheelContact(const hkpVehicleInstance* pkVehicle, unsigned char ucWheelNum,
@@ -237,6 +242,7 @@ void __stdcall InitializeMissedWheelContact(const hkpVehicleInstance* pkVehicle,
 // The calls at 0x00d07c80/0x00d07de0 remove/add phantom overlap listeners,
 // and chassis+0x10 is hkpWorldObject::m_kCollidable, not simulation-island data.
 // @fnv 0x00e42590
+// src: XBOX_RETAIL_PDB 0x00e42590
 // pdb: hkpVehicleRayCastWheelCollide::clone | hkpVehicleRayCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: newChassis, newPhantoms
 // pdb locals: assertBuf, ostr
@@ -245,8 +251,8 @@ hkpVehicleRayCastWheelCollide* hkpVehicleRayCastWheelCollide::Clone(hkpWorldObje
     hkpVehicleRayCastWheelCollide* clone = new hkpVehicleRayCastWheelCollide();
     clone->m_phantom = newPhantoms.m_data[0];
     clone->m_phantom->addReference();
-    clone->m_phantom->removePhantomOverlapListener_00d07c80(&m_rejectRayChassisListener);
-    clone->m_phantom->addPhantomOverlapListener_00d07de0(&clone->m_rejectRayChassisListener);
+    clone->m_phantom->hkpPhantom_removePhantomOverlapListener(&m_rejectRayChassisListener);
+    clone->m_phantom->hkpPhantom_addPhantomOverlapListener(&clone->m_rejectRayChassisListener);
     clone->m_rejectRayChassisListener.m_chassis = &newChassis->m_kCollidable;
     clone->m_wheelCollisionFilterInfo = m_wheelCollisionFilterInfo;
     return clone;
@@ -268,8 +274,9 @@ struct __declspec(align(16)) WheelRayInput
     unsigned int m_uiFilterInfo;
 };
 
-// Builds an input from vectors at source offsets 0x50 and 0x60 (filter info = m_uiWheelCount) and passes it with output to m_pPhantom's FUN_00cf26b0.
+// Builds an input from vectors at source offsets 0x50 and 0x60 (filter info = m_uiWheelCount) and passes it with output to m_pPhantom's hkpAabbPhantom_castRay.
 // @fnv 0x00e41eb0
+// src: XBOX_RETAIL_PDB 0x00e41eb0
 // pdb: hkpVehicleRayCastWheelCollide::castSingleWheel | hkpVehicleRayCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: wheelInfo, output
 // pdb locals: input
@@ -285,6 +292,7 @@ void __thiscall hkpVehicleRayCastWheelCollide::CastWheelRay(const hkpVehicleInst
 
 // Iterates over vehicle wheels, casts a ray for each, and processes or finalizes the collision output based on whether the ray hit.
 // @fnv 0x00e420c0
+// src: XBOX_RETAIL_PDB 0x00e420c0
 // pdb: hkpVehicleRayCastWheelCollide::collideWheels | hkpVehicleRayCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: deltaTime, vehicle, cdInfoOut
 // pdb locals: assertBuf, ostr, rayCastOutput
@@ -317,6 +325,7 @@ extern "C" void _mm_store_ps(float* p, LocalM128 a);
 
 // Computes wheel bounds from WheelInfo vectors at offsets 0x50 and 0x60.
 // @fnv 0x00e42010
+// src: XBOX_DEBUG_PDB 0x00e42010
 // pdb: hkpVehicleRayCastWheelCollide::calcWheelsAABB | hkpVehicleRayCastWheelCollide.obj | debug, vtable slot, medium
 // pdb params: vehicle, aabbOut
 void __stdcall ComputeWheelAabb(const hkpVehicleInstance* self, hkAabbQ* aabb)
@@ -364,6 +373,7 @@ struct CollidableRayCastCommand
 
 // Sets up one ray-cast command per wheel from the vehicle instance and returns the wheel count, or 0 when no collidables overlap.
 // @fnv 0x00e42460
+// src: XBOX_RETAIL_PDB 0x00e42460
 // pdb: hkpVehicleRayCastWheelCollide::buildRayCastCommands | hkpVehicleRayCastWheelCollide.obj | retail, vtable slot, high
 // pdb params: vehicle, collisionFilter, filterSize, commandStorage, outputStorage
 // pdb locals: numOfCollidables, assertBuf, ostr

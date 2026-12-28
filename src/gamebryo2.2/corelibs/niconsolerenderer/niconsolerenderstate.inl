@@ -7,6 +7,7 @@ extern char g_NiObjectNETExtraDataLock;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 // @fnv 0x00a5bdd0
+// src: XBOX_RETAIL_PDB 0x00a5bdd0
 // pdb: NiObjectNET::GetExtraData | NiObjectNET.obj | retail, call graph, high
 // pdb params: kKey
 // pdb locals: sBottom, sTop, sMiddle, dtCompare

@@ -14,14 +14,14 @@ void* __cdecl NiPSysUpdateTask_GetRTTI()
     return &NiPSysUpdateTask_ms_RTTI;
 }
 
-extern int DAT_010be45c;
-extern int DAT_01069674;
-extern int(__stdcall* DAT_00fdf1c4)(void*);
+extern int NiPSysUpdateTask_vtable;
+extern int NiTask_vtable;
+extern int(__stdcall* LocalDecrement_00fdf1c4)(void*);
 // @fnv 0x00c25880
 void NiPSysUpdateTask::Destroy()
 {
-    int(__stdcall * f)(void*) = DAT_00fdf1c4;
-    *(void* volatile*)this = (void*)&DAT_010be45c;
+    int(__stdcall * f)(void*) = LocalDecrement_00fdf1c4;
+    *(void* volatile*)this = (void*)&NiPSysUpdateTask_vtable;
     NiRefObject* p = reinterpret_cast<NiRefObject*>(reinterpret_cast<NiParticleSystem* volatile&>(m_pkParticleSystem));
     if (p)
     {
@@ -35,7 +35,7 @@ void NiPSysUpdateTask::Destroy()
         if (f(&p->m_uiRefCount) == 0)
             p->DeleteThis();
     }
-    *(void* volatile*)this = (void*)&DAT_01069674;
+    *(void* volatile*)this = (void*)&NiTask_vtable;
     this->NiRefObject::~NiRefObject();
 }
 
@@ -64,13 +64,13 @@ void NiPSysUpdateTask::AssignRefAndValue(NiParticleSystem* pkObject, float afVal
     m_fUpdateTime = afValue;
 }
 
-extern unsigned char DAT_011f5b08;
+extern unsigned char g_bDeferUpdateTaskRelease;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 // @fnv 0x00c25930
 void NiPSysUpdateTask::ReleaseSysAndDispatch()
 {
     NiParticleSystem* p = m_pkParticleSystem;
-    if (p && !DAT_011f5b08)
+    if (p && !g_bDeferUpdateTaskRelease)
     {
         ((void(__thiscall*)(NiParticleSystem*, float))(*(void***)p)[61])(p, m_fUpdateTime);
         NiRefObject* pSysRef = reinterpret_cast<NiRefObject*>(m_pkParticleSystem);
@@ -90,24 +90,24 @@ struct PoolHelper
 {
     void __thiscall AppendRecords(int);
 };
-extern void* DAT_011aeb98;
-extern int DAT_011aeba0;
-extern int DAT_011aeba8;
-extern int DAT_01202600;
+extern void* g_pParticleUpdateTaskPool;
+extern int g_C25AC0Count_011aeba0;
+extern int g_C25AC0Current_011aeba8;
+extern int g_kParticleUpdateTaskLock;
 // Under a critical section, grows the pool when empty, pops the last task into slot 0 and returns the previous slot-0 task.
 // @fnv 0x00c25c40
 NiPSysUpdateTask* PopNiPSysUpdateTask()
 {
-    EnterCriticalSection((void*)&DAT_01202600);
-    if (DAT_011aeba0 == 0)
+    EnterCriticalSection((void*)&g_kParticleUpdateTaskLock);
+    if (g_C25AC0Count_011aeba0 == 0)
     {
-        ((PoolHelper*)&DAT_011aeb98)->AppendRecords(DAT_011aeba8);
-        DAT_011aeba8 = DAT_011aeba8 * 2;
+        ((PoolHelper*)&g_pParticleUpdateTaskPool)->AppendRecords(g_C25AC0Current_011aeba8);
+        g_C25AC0Current_011aeba8 = g_C25AC0Current_011aeba8 * 2;
     }
-    NiPSysUpdateTask* pkTask = ((NiPSysUpdateTask**)DAT_011aeb98)[0];
-    DAT_011aeba0--;
-    ((NiPSysUpdateTask**)DAT_011aeb98)[0] = ((NiPSysUpdateTask**)DAT_011aeb98)[DAT_011aeba0];
-    LeaveCriticalSection((void*)&DAT_01202600);
+    NiPSysUpdateTask* pkTask = ((NiPSysUpdateTask**)g_pParticleUpdateTaskPool)[0];
+    g_C25AC0Count_011aeba0--;
+    ((NiPSysUpdateTask**)g_pParticleUpdateTaskPool)[0] = ((NiPSysUpdateTask**)g_pParticleUpdateTaskPool)[g_C25AC0Count_011aeba0];
+    LeaveCriticalSection((void*)&g_kParticleUpdateTaskLock);
     return pkTask;
 }
 
@@ -163,6 +163,7 @@ extern int g_C25AC0Default;
 
 // Resets the count to zero, deletes the global manager instance, and restores the current value from the default.
 // @fnv 0x00c25ac0
+// src: XBOX_DEBUG_PDB 0x00c25ac0
 // pdb: NiPSysUpdateTask::_SDMShutdown | NiPSysUpdateTask.obj | debug, call graph, medium
 void __cdecl DestroyManager()
 {
@@ -173,30 +174,30 @@ void __cdecl DestroyManager()
 }
 
 // The per-count link record the game allocates: { data, count, next }.
-struct LinkRec_00c25b30
+struct AppendRecords_LinkRec
 {
     unsigned char* m_data;
     unsigned int m_uiItemCount;
-    LinkRec_00c25b30* m_next;
+    AppendRecords_LinkRec* m_next;
 };
 
 // The game's global memory manager object.
-struct PoolAlloc_00c25b30
+struct MemoryManager_PoolAlloc
 {
     void* Alloc(unsigned int size);
 };
-extern PoolAlloc_00c25b30 DAT_011f6238;
+extern MemoryManager_PoolAlloc g_memoryManager_011f6238_2;
 
 // Builds the array of 20-byte link records (lives in another unit of the game).
 void* __cdecl NiTNewInterface_NiPSysUpdateTask_Allocate(unsigned int count);
 
 // The link-id set: { items, capacity, size, head }.
-struct LinkIDSet_00c25b30
+struct NiTSet_NiGeometryGroup_NiTMallocInterface_NiGeometryGroup_LinkIDSet
 {
     void** m_items;
     unsigned int m_cap;
     unsigned int m_iElementCount;
-    LinkRec_00c25b30* m_pFirstNode;
+    AppendRecords_LinkRec* m_pFirstNode;
 
     void Grow(unsigned int newCapacity);
     void AppendRecords(unsigned int count);
@@ -204,11 +205,11 @@ struct LinkIDSet_00c25b30
 
 // Allocates a record block of count entries, appends a pointer to each entry to m_items (growing as needed), and links the block at the head of the list.
 // @fnv 0x00c25b30
-void LinkIDSet_00c25b30::AppendRecords(unsigned int count)
+void NiTSet_NiGeometryGroup_NiTMallocInterface_NiGeometryGroup_LinkIDSet::AppendRecords(unsigned int count)
 {
-    LinkRec_00c25b30* pBlock;
+    AppendRecords_LinkRec* pBlock;
     unsigned int i;
-    LinkRec_00c25b30* pNewBlock = (LinkRec_00c25b30*)DAT_011f6238.Alloc(0xc);
+    AppendRecords_LinkRec* pNewBlock = (AppendRecords_LinkRec*)g_memoryManager_011f6238_2.Alloc(0xc);
     if (pNewBlock != 0)
     {
         pNewBlock->m_uiItemCount = count;
@@ -253,23 +254,23 @@ void LinkIDSet_00c25b30::AppendRecords(unsigned int count)
     m_pFirstNode = pBlock;
 }
 
-struct S_00e7ec00
+struct NiControllerManager_View
 {
     void __thiscall FindOrAdd(void*);
 };
 
-extern void(__stdcall* DAT_00fdf05c)(void*);
-extern void(__stdcall* DAT_00fdf100)(void*);
+extern void(__stdcall* g_pEnterCriticalSection)(void*);
+extern void(__stdcall* __imp__LeaveCriticalSection_00fdf100)(void*);
 
 // @fnv 0x00c25be0
-// src: XBOX_PDB 0x00c25be0
-bool NiPSysUpdateTask::Clear_00c25be0()
+// src: GUESS 0x00c25be0 (confidence: high)
+bool NiPSysUpdateTask::ReleaseSystemAndReturnToPool()
 {
     NiRefObject* pObj = reinterpret_cast<NiRefObject*>(reinterpret_cast<NiParticleSystem* volatile&>(m_pkParticleSystem));
 
     if (pObj != 0)
     {
-        if (DAT_00fdf1c4(&pObj->m_uiRefCount) == 0)
+        if (LocalDecrement_00fdf1c4(&pObj->m_uiRefCount) == 0)
         {
             pObj->DeleteThis();
         }
@@ -277,22 +278,22 @@ bool NiPSysUpdateTask::Clear_00c25be0()
         m_pkParticleSystem = 0;
     }
 
-    DAT_00fdf05c(&DAT_01202600);
+    g_pEnterCriticalSection(&g_kParticleUpdateTaskLock);
 
     NiPSysUpdateTask* pSelf = this;
-    reinterpret_cast<S_00e7ec00*>(&DAT_011aeb98)->FindOrAdd(&pSelf);
+    reinterpret_cast<NiControllerManager_View*>(&g_pParticleUpdateTaskPool)->FindOrAdd(&pSelf);
 
-    DAT_00fdf100(&DAT_01202600);
+    __imp__LeaveCriticalSection_00fdf100(&g_kParticleUpdateTaskLock);
 
     return true;
 }
 
 void __cdecl operator delete(void* pv, int iSize);
-void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* pv, unsigned int uiSize);
+void __cdecl FreeNiAlignedBlock_00aa1490(void* pv, unsigned int uiSize);
 
 __forceinline void NiPSysUpdateTask::Destruct()
 {
-    *(int* volatile*)this = &DAT_010be45c;
+    *(int* volatile*)this = &NiPSysUpdateTask_vtable;
     NiRefObject* pkObj = reinterpret_cast<NiRefObject*>(reinterpret_cast<NiParticleSystem* volatile&>(m_pkParticleSystem));
     if (pkObj)
     {
@@ -306,7 +307,7 @@ __forceinline void NiPSysUpdateTask::Destruct()
         if (InterlockedDecrement((volatile long*)&pkObjCur->m_uiRefCount) == 0)
             pkObjCur->DeleteThis();
     }
-    *(int**)this = &DAT_01069674;
+    *(int**)this = &NiTask_vtable;
     this->NiRefObject::~NiRefObject();
 }
 
@@ -324,7 +325,7 @@ void* NiPSysUpdateTask::DestroyElements(unsigned int uiFlags)
             pkElem->Destruct();
         }
         if (uiFlags & 1)
-            NiMemObject_ReleaseStorage_00aa1490(piCount, 0x14);
+            FreeNiAlignedBlock_00aa1490(piCount, 0x14);
         return piCount;
     }
     Destroy();

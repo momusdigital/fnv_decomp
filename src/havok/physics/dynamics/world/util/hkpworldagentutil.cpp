@@ -4,7 +4,7 @@
 
 #include "../../../../../../include/BSAudio.h"
 
-struct S_00cc10b0_World
+struct hkpWorldAgentUtil_World
 {
     int unk00;
     int unk04;
@@ -41,7 +41,7 @@ struct S_00cc10b0_World
     int m_80;
 };
 
-struct S_00cc10b0_Island
+struct hkpWorldAgentUtil_Island
 {
     int unk00;
     int unk04;
@@ -49,7 +49,7 @@ struct S_00cc10b0_Island
     int unk0c;
     int unk10;
     int unk14;
-    S_00cc10b0_World* m_pOwningWorld;
+    hkpWorldAgentUtil_World* m_pOwningWorld;
     int unk1c;
     int unk20;
     unsigned char unk24;
@@ -76,7 +76,7 @@ struct S_00cc10b0_Island
     }
 };
 
-struct S_00cc10b0_Entity
+struct hkpWorldAgentUtil_Entity
 {
     int unk00;
     int unk04;
@@ -129,7 +129,7 @@ struct S_00cc10b0_Entity
     int unkc0;
     int unkc4;
     int unkc8;
-    S_00cc10b0_Island* m_pCurrentSimulationIsland;
+    hkpWorldAgentUtil_Island* m_pCurrentSimulationIsland;
     int unkd0;
     int unkd4;
     int unkd8;
@@ -141,7 +141,7 @@ struct S_00cc10b0_Entity
     unsigned short unkea;
 };
 
-struct S_00cc10b0_Collidable
+struct hkpWorldAgentUtil_Collidable
 {
     int unk00;
     int unk04;
@@ -149,13 +149,13 @@ struct S_00cc10b0_Collidable
     int unk0c;
     signed char m_iOwnerOffset;
 
-    S_00cc10b0_Entity* getOwner()
+    hkpWorldAgentUtil_Entity* getOwner()
     {
-        return (S_00cc10b0_Entity*)((char*)this + m_iOwnerOffset);
+        return (hkpWorldAgentUtil_Entity*)((char*)this + m_iOwnerOffset);
     }
 };
 
-struct S_00cc10b0_Listener
+struct hkpWorldAgentUtil_Listener
 {
     virtual void v00();
     virtual void v04();
@@ -169,30 +169,30 @@ struct S_00cc10b0_Listener
     virtual void v24();
 };
 
-struct S_00cc10b0_Agent
+struct hkpWorldAgentUtil_Agent
 {
     int unk00;
     int unk04;
-    S_00cc10b0_Listener* m_kListener;
+    hkpWorldAgentUtil_Listener* m_kListener;
     int unk0c;
-    S_00cc10b0_Collidable* m_pCollidableA;
-    S_00cc10b0_Collidable* m_pCollidableB;
+    hkpWorldAgentUtil_Collidable* m_pCollidableA;
+    hkpWorldAgentUtil_Collidable* m_pCollidableB;
 };
 
-S_00cc10b0_Island* __cdecl PickIslandByValue(S_00cc10b0_Agent* agent, S_00cc10b0_Island* a, S_00cc10b0_Island* b);
-void __cdecl hkAgentNnMachine_DestroyAgent(int* p, S_00cc10b0_Agent* agent, int dispatcher, S_00cc10b0_Island* island);
+hkpWorldAgentUtil_Island* __cdecl PickIslandByValue(hkpWorldAgentUtil_Agent* agent, hkpWorldAgentUtil_Island* a, hkpWorldAgentUtil_Island* b);
+void __cdecl hkAgentNnMachine_DestroyAgent(int* p, hkpWorldAgentUtil_Agent* agent, int dispatcher, hkpWorldAgentUtil_Island* island);
 
 // @fnv 0x00cc10b0
-// src: HAVOK_LIB 0x00cc10b0
+// src: XBOX_RETAIL_PDB 0x00cc10b0
 // pdb: hkpWorldAgentUtil::removeAgent | hkpWorldAgentUtil.obj | retail, upstream name already matches, high
 // pdb params: agent
-void __cdecl hkpWorldAgentUtil_removeAgent(S_00cc10b0_Agent* agent)
+void __cdecl hkpWorldAgentUtil_removeAgent(hkpWorldAgentUtil_Agent* agent)
 {
-    S_00cc10b0_Entity* entityA = agent->m_pCollidableA->getOwner();
-    S_00cc10b0_Island* islandA = entityA->m_pCurrentSimulationIsland;
-    S_00cc10b0_Entity* entityB = agent->m_pCollidableB->getOwner();
-    S_00cc10b0_Island* islandB = entityB->m_pCurrentSimulationIsland;
-    S_00cc10b0_Island* island;
+    hkpWorldAgentUtil_Entity* entityA = agent->m_pCollidableA->getOwner();
+    hkpWorldAgentUtil_Island* islandA = entityA->m_pCurrentSimulationIsland;
+    hkpWorldAgentUtil_Entity* entityB = agent->m_pCollidableB->getOwner();
+    hkpWorldAgentUtil_Island* islandB = entityB->m_pCurrentSimulationIsland;
+    hkpWorldAgentUtil_Island* island;
     if (islandA == islandB)
     {
         island = islandA;
@@ -212,7 +212,7 @@ void __cdecl hkpWorldAgentUtil_removeAgent(S_00cc10b0_Agent* agent)
         islandA->markForCheck();
         entityB->m_pCurrentSimulationIsland->markForCheck();
     }
-    S_00cc10b0_Listener* listener = agent->m_kListener;
+    hkpWorldAgentUtil_Listener* listener = agent->m_kListener;
     hkAgentNnMachine_DestroyAgent(&island->m_58, agent, island->m_pOwningWorld->m_80, island);
     listener->v24();
 }
@@ -314,9 +314,9 @@ struct Owner
     Root* root;
 };
 void __cdecl hkpWorldAgentUtil_removeAgent(Owner* owner);
-// Calls Invoke on the interface object reached through root's displacement-indexed entry, then calls FUN_00cc10b0.
+// Calls Invoke on the interface object reached through root's displacement-indexed entry, then calls removeAgent.
 // @fnv 0x00cc1160
-// src: HAVOK_LIB 0x00cc1160
+// src: XBOX_RETAIL_PDB 0x00cc1160
 // pdb: hkpWorldAgentUtil::removeAgentAndItsToiEvents | hkpWorldAgentUtil.obj | retail, upstream name already matches, high
 // pdb params: agent
 void __cdecl hkpWorldAgentUtil_removeAgentAndItsToiEvents(Owner* agent)
@@ -470,7 +470,7 @@ struct ItemOwner
 void __cdecl hkAgentNnMachine_InvalidateTimInAgent(void* entry, void* pContext);
 
 // @fnv 0x00cc0ea0
-// src: HAVOK_LIB 0x00cc0ea0
+// src: XBOX_RETAIL_PDB 0x00cc0ea0
 // pdb: hkpWorldAgentUtil::invalidateTim | hkpWorldAgentUtil.obj | retail, upstream name already matches, high
 // pdb params: entity, collisionInput
 void __cdecl hkpWorldAgentUtil_invalidateTim(ItemOwner* entity, void* collisionInput)
@@ -481,14 +481,14 @@ void __cdecl hkpWorldAgentUtil_invalidateTim(ItemOwner* entity, void* collisionI
     }
 }
 
-struct S_00cc0ed0_Rec
+struct hkpWorldAgentUtil_Rec
 {
     unsigned char unk00;
     unsigned char unk01;
     unsigned char unk02;
     unsigned char size;
 };
-struct S_00cc0ed0_Blocks
+struct hkpWorldAgentUtil_Blocks
 {
     int unk00;
     int unk04;
@@ -513,25 +513,25 @@ struct S_00cc0ed0_Blocks
     int unk50;
     int unk54;
     int m58;
-    S_00cc0ed0_Rec** volatile m5c;
+    hkpWorldAgentUtil_Rec** volatile m5c;
     int m60;
 };
 
-void __cdecl DispatchSlotCallback(S_00cc0ed0_Rec* r, float a, float b, int c);
+void __cdecl DispatchSlotCallback(hkpWorldAgentUtil_Rec* r, float a, float b, int c);
 
 // Iterates over the block pointers in m5c, calling DispatchSlotCallback on each record up to the block end (m58 for the last block, 0x200 otherwise).
 // @fnv 0x00cc0ed0
 // src: XBOX_RETAIL_PDB 0x00cc0ed0
 // pdb: hkpWorldAgentUtil::warpTime | hkpWorldAgentUtil.obj | retail, call graph, high
 // pdb params: island, oldTime, newTime, collisionInput
-void __cdecl hkpWorldAgentUtil_warpTime(S_00cc0ed0_Blocks* island, float oldTime, float newTime, int collisionInput)
+void __cdecl hkpWorldAgentUtil_warpTime(hkpWorldAgentUtil_Blocks* island, float oldTime, float newTime, int collisionInput)
 {
     int i = 0;
     if (island->m60 > 0)
     {
         do
         {
-            S_00cc0ed0_Rec* p = island->m5c[i];
+            hkpWorldAgentUtil_Rec* p = island->m5c[i];
             i++;
             char* end;
             if (i == island->m60)
@@ -545,13 +545,13 @@ void __cdecl hkpWorldAgentUtil_warpTime(S_00cc0ed0_Blocks* island, float oldTime
             while ((char*)p < end)
             {
                 DispatchSlotCallback(p, oldTime, newTime, collisionInput);
-                p = (S_00cc0ed0_Rec*)((char*)p + p->size);
+                p = (hkpWorldAgentUtil_Rec*)((char*)p + p->size);
             }
         } while (i < island->m60);
     }
 }
 
-struct S_00cc0f40_Prop
+struct hkpWorldAgentUtil_Prop
 {
     int unk00;
     int unk04;
@@ -563,7 +563,7 @@ struct S_00cc0f40_Prop
     int unk1C;
     unsigned short w20;
 };
-struct S_00cc0f40_Body
+struct hkpWorldAgentUtil_Body
 {
     int unk00;
     int unk04;
@@ -616,7 +616,7 @@ struct S_00cc0f40_Body
     int unkC0;
     int unkC4;
     int unkC8;
-    S_00cc0f40_Prop* prop;
+    hkpWorldAgentUtil_Prop* prop;
     int unkD0;
     int unkD4;
     int unkD8;
@@ -625,67 +625,67 @@ struct S_00cc0f40_Body
     int unkE4;
     char kind;
 };
-struct S_00cc0f40_Flag
+struct hkpWorldAgentUtil_Flag
 {
     char v;
 };
-struct S_00cc0f40_Type
+struct hkpWorldAgentUtil
 {
     int unk00;
     int unk04;
     int unk08;
     int kind;
 };
-struct S_00cc0f40_Coll
+struct hkpWorldAgentUtil_Coll
 {
-    S_00cc0f40_Type* type;
+    hkpWorldAgentUtil* type;
     int unk04;
     int unk08;
     int unk0c;
     signed char off;
 };
-struct S_00cc0f40_Fn
+struct hkpWorldAgentUtil_Fn
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual int v3(S_00cc0f40_Coll* a, S_00cc0f40_Coll* b, struct S_00cc0f40_In* in);
+    virtual int v3(hkpWorldAgentUtil_Coll* a, hkpWorldAgentUtil_Coll* b, struct hkpWorldAgentUtil_In* in);
 };
-struct S_00cc0f40_Tbl
+struct hkpWorldAgentUtil_Tbl
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00cc0f40_Fn* fn[64];
+    hkpWorldAgentUtil_Fn* fn[64];
 };
-struct S_00cc0f40_In
+struct hkpWorldAgentUtil_In
 {
-    S_00cc0f40_Tbl* table;
+    hkpWorldAgentUtil_Tbl* table;
 };
-void __cdecl hkpWorldOperationUtil_mergeIslands(int a, S_00cc0f40_Body* entityA, S_00cc0f40_Body* entityB);
-S_00cc0f40_Coll* __cdecl hkAgentMachine_processTransformedShapes(S_00cc0f40_Coll* cdBody, void* newCdBodies, void* newMotionStates, int numSlots, char* cdBodyHasTransformFlag);
-void __cdecl GetNodePairValue(S_00cc0f40_Coll* a, S_00cc0f40_Coll* b, S_00cc0f40_In* in, int* o1, int* o2);
-void __cdecl hkAgentNnMachine_CreateAgent(S_00cc0f40_Body* track, S_00cc0f40_Coll* collA, S_00cc0f40_Coll* firstNonTransformBodyA, S_00cc0f40_Coll* collB,
-                          S_00cc0f40_Coll* firstNonTransformBodyB, S_00cc0f40_Flag cdBodyHasTransformFlag, int v, S_00cc0f40_In* in, int mgr);
-// Resolves the bodies behind two collision objects, swaps them if needed, calls the table's v3 handler and passes the result to FUN_00cfe8a0.
+void __cdecl hkpWorldOperationUtil_mergeIslands(int a, hkpWorldAgentUtil_Body* entityA, hkpWorldAgentUtil_Body* entityB);
+hkpWorldAgentUtil_Coll* __cdecl hkAgentMachine_processTransformedShapes(hkpWorldAgentUtil_Coll* cdBody, void* newCdBodies, void* newMotionStates, int numSlots, char* cdBodyHasTransformFlag);
+void __cdecl GetNodePairValue(hkpWorldAgentUtil_Coll* a, hkpWorldAgentUtil_Coll* b, hkpWorldAgentUtil_In* in, int* o1, int* o2);
+void __cdecl hkAgentNnMachine_CreateAgent(hkpWorldAgentUtil_Body* track, hkpWorldAgentUtil_Coll* collA, hkpWorldAgentUtil_Coll* firstNonTransformBodyA, hkpWorldAgentUtil_Coll* collB,
+                          hkpWorldAgentUtil_Coll* firstNonTransformBodyB, hkpWorldAgentUtil_Flag cdBodyHasTransformFlag, int v, hkpWorldAgentUtil_In* in, int mgr);
+// Resolves the bodies behind two collision objects, swaps them if needed, calls the table's v3 handler and passes the result to hkAgentNnMachine_CreateAgent.
 // @fnv 0x00cc0f40
-// src: HAVOK_LIB 0x00cc0f40
+// src: XBOX_RETAIL_PDB 0x00cc0f40
 // pdb: hkpWorldAgentUtil::addAgent | hkpWorldAgentUtil.obj | retail, upstream name already matches, high
 // pdb params: collA, collB, input
 // pdb locals: modBodyB, isFlipped, cdBodyHasTransformFlag, agentType, modMotionB, modBodyA, modMotionA, assertBuf, ostr
-void __cdecl hkpWorldAgentUtil_addAgent(S_00cc0f40_Coll* collA, S_00cc0f40_Coll* collB, S_00cc0f40_In* input)
+void __cdecl hkpWorldAgentUtil_addAgent(hkpWorldAgentUtil_Coll* collA, hkpWorldAgentUtil_Coll* collB, hkpWorldAgentUtil_In* input)
 {
-    S_00cc0f40_Body* a = (S_00cc0f40_Body*)((char*)collA + collA->off);
-    S_00cc0f40_Body* b = (S_00cc0f40_Body*)((char*)collB + collB->off);
+    hkpWorldAgentUtil_Body* a = (hkpWorldAgentUtil_Body*)((char*)collA + collA->off);
+    hkpWorldAgentUtil_Body* b = (hkpWorldAgentUtil_Body*)((char*)collB + collB->off);
     if (a->kind != 5 && b->kind != 5 && a->prop != b->prop)
         hkpWorldOperationUtil_mergeIslands((int)a->unk08, a, b);
-    S_00cc0f40_Prop* pPropA = a->prop;
-    S_00cc0f40_Prop* pPropB = b->prop;
-    S_00cc0f40_Prop* z = pPropA->w20 == 0xffff ? (pPropB->w20 == 0xffff ? pPropA : pPropB) : pPropA;
-    S_00cc0f40_Flag flag;
+    hkpWorldAgentUtil_Prop* pPropA = a->prop;
+    hkpWorldAgentUtil_Prop* pPropB = b->prop;
+    hkpWorldAgentUtil_Prop* z = pPropA->w20 == 0xffff ? (pPropB->w20 == 0xffff ? pPropA : pPropB) : pPropA;
+    hkpWorldAgentUtil_Flag flag;
     flag.v = 0;
-    S_00cc0f40_Coll* s1 = collA;
-    S_00cc0f40_Coll* s2 = collB;
+    hkpWorldAgentUtil_Coll* s1 = collA;
+    hkpWorldAgentUtil_Coll* s2 = collB;
     __declspec(align(16)) unsigned int bufA[0x2b4 / 4];
     __declspec(align(16)) unsigned int bufB[0x2b4 / 4];
     unsigned int outA[16];
@@ -698,7 +698,7 @@ void __cdecl hkpWorldAgentUtil_addAgent(S_00cc0f40_Coll* collA, S_00cc0f40_Coll*
     GetNodePairValue(s1, s2, input, &o, &swap);
     if (swap)
     {
-        S_00cc0f40_Coll* pTemp = collA;
+        hkpWorldAgentUtil_Coll* pTemp = collA;
         collA = collB;
         collB = pTemp;
         pTemp = s1;
@@ -706,7 +706,7 @@ void __cdecl hkpWorldAgentUtil_addAgent(S_00cc0f40_Coll* collA, S_00cc0f40_Coll*
         s2 = pTemp;
     }
     int r = input->table->fn[a->b8c * 8 + b->b8c]->v3(collA, collB, input);
-    hkAgentNnMachine_CreateAgent((S_00cc0f40_Body*)((char*)z + 0x58), collA, s1, collB, s2, flag, o, input, r);
+    hkAgentNnMachine_CreateAgent((hkpWorldAgentUtil_Body*)((char*)z + 0x58), collA, s1, collB, s2, flag, o, input, r);
 }
 
 struct Island
@@ -718,6 +718,7 @@ struct Island
 
 // Returns the island with the smaller count if val falls within 0x200 of an entry in its array, otherwise the island with the larger count.
 // @fnv 0x00cc0e20
+// src: XBOX_RETAIL_PDB 0x00cc0e20
 // pdb: hkpWorldAgentUtil::getIslandFromAgentEntry | hkpWorldAgentUtil.obj | retail, call graph, medium
 // pdb params: entry, candidateA, candidateB
 Island* __cdecl PickIslandByValue(unsigned int val, Island* apIslandA, Island* apIslandB)

@@ -9,7 +9,7 @@ struct hkpAabbTreeCollidableRaycaster
     float addLeaf(int);
 };
 // @fnv 0x00d9a220
-// src: HAVOK_LIB 0x00d9a220
+// src: XBOX_RETAIL_PDB 0x00d9a220
 // pdb: hkpAabbTreeCollidableRaycaster::addLeaf | hkpAabbTreeCollidableRaycaster.obj | retail, vtable slot, high
 // pdb params: leaf
 // pdb locals: assertBuf, ostr
@@ -19,23 +19,23 @@ float hkpAabbTreeCollidableRaycaster::addLeaf(int leaf)
     return *(float*)((char*)this + 0x1c);
 }
 
-namespace fnv_00d9a240 {
+namespace fnv_addLeaf {
 struct hkpAabbTreeCollidableRaycaster
 {
     void __thiscall testCollidable(void*);
-    float __thiscall addLeaf_00d9a240(void* leaf);
+    float __thiscall addLeaf(void* leaf);
 };
 // @fnv 0x00d9a240
-// src: HAVOK_LIB 0x00d9a240
+// src: XBOX_RETAIL_PDB 0x00d9a240
 // pdb: hkpAabbTreeCollidableRaycaster::addLeaf | hkpAabbTreeCollidableRaycaster.obj | retail, vtable slot, high
 // pdb params: leaf
 // pdb locals: assertBuf, ostr
-float __thiscall hkpAabbTreeCollidableRaycaster::addLeaf_00d9a240(void* leaf)
+float __thiscall hkpAabbTreeCollidableRaycaster::addLeaf(void* leaf)
 {
     ((hkpAabbTreeCollidableRaycaster*)((char*)this - 4))->testCollidable(*(void**)((char*)leaf + 12));
     return *(float*)((char*)this + 0x18);
 }
-}  // namespace fnv_00d9a240
+}  // namespace fnv_addLeaf
 
 #include <xmmintrin.h>
 struct FnvRayInput
@@ -163,62 +163,62 @@ void hkpAabbTreeCollidableRaycaster::testCollidable(int col)
 // sub ecx,4; jmp target  ==  MSVC adjustor thunk for a virtual overridden in a class with two bases.
 struct PrimaryBaseA
 {
-    virtual void AdjustThisAndForward_00d9a260();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct SecondaryBaseA
 {
-    virtual void AdjustThisAndForward_00d9a260();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct DerivedA : PrimaryBaseA, SecondaryBaseA
 {
     DerivedA();
 // @fnv 0x00d9a260
-// src: GUESS 0x00d9a260 (confidence: low)
-    virtual void AdjustThisAndForward_00d9a260();
+// src: EXE 0x00d9a260
+    virtual void ScalarDeletingDestructor();
 };
 
 DerivedA::DerivedA()
 {}
 
-struct S_00d9a270_Heap
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Heap
 {
     virtual void unk0();
     virtual void unk4();
     virtual void ReleaseBlock(void* p, int nbytes);
 };
 
-struct S_00d9a270_Router
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d9a270_Heap* m_pStreamAllocator;
-    static S_00d9a270_Router* hkMemoryRouter_getInstance();
-    S_00d9a270_Heap& heap()
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Heap* m_pStreamAllocator;
+    static hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Router* hkMemoryRouter_getInstance();
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Heap& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-struct S_00d9a270_Base
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Base
 {
-    virtual ~S_00d9a270_Base()
+    virtual ~hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Base()
     {}
     void operator delete(void* p, unsigned int nbytes)
     {
-        S_00d9a270_Router::hkMemoryRouter_getInstance()->heap().ReleaseBlock(p, nbytes);
+        hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Router::hkMemoryRouter_getInstance()->heap().ReleaseBlock(p, nbytes);
     }
 };
 
-struct S_00d9a270_Second
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Second
 {
     virtual void unk0();
 };
 
-struct FUN_00d9a270 : S_00d9a270_Base, S_00d9a270_Second
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector : hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Base, hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Second
 {
     int unk8;
     int unkC;
@@ -226,13 +226,14 @@ struct FUN_00d9a270 : S_00d9a270_Base, S_00d9a270_Second
     int unk14;
     int unk18;
     int unk1C;
-    FUN_00d9a270();
-    // Empty virtual destructor for FUN_00d9a270, which inherits from S_00d9a270_Base and S_00d9a270_Second.
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector();
+    // Empty virtual destructor for hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector, which inherits from hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Base and hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_Second.
 // @fnv 0x00d9a270
+// src: EXE 0x00d9a270
 // pdb: hkpAabbTreeCollidableRaycaster::`scalar deleting destructor' | hkpAabbTreeCollidableRaycaster.obj | retail, vtable slot, high
-    virtual ~FUN_00d9a270()
+    virtual ~hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector()
     {}
 };
 
-FUN_00d9a270::FUN_00d9a270()
+hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector::hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector()
 {}

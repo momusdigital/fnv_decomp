@@ -22,7 +22,7 @@ struct Updater
 
 // Copies src into dest, calling self->update and other->update for each changed component and storing results in out1 and out2.
 // @fnv 0x00da4a50
-// src: HAVOK_LIB 0x00da4a50
+// src: XBOX_RETAIL_PDB 0x00da4a50
 // pdb: extractChildShapes | hkpAgent1nMachineProcess.obj | retail, object-file gap fill, high
 // pdb params: shapeKey, shapeContainerB, shapeBufferB, modifiedBodyB
 static __declspec(noinline) void extractChildShapes_00da4a50(Updater* shapeKeyPair, int extractedShapeKeys, Pair* shapeContainerA, Pair* shapeContainerB, Updater* shapeBufferA, int shapeBufferB,
@@ -46,14 +46,14 @@ static __declspec(noinline) void extractChildShapes_00da4a50(Updater* shapeKeyPa
     }
 }
 
-void S00da4a50_Wrap(Updater* self, int flag, Pair* dest, Pair* src, Updater* other, int y, Out* out2, Out* out1)
+void extractChildShapes_Wrap(Updater* self, int flag, Pair* dest, Pair* src, Updater* other, int y, Out* out2, Out* out1)
 {
     extractChildShapes_00da4a50(self, flag, dest, src, other, y, out2, out1);
 }
 
 // @fnv 0x00da4960
-// src: GUESS 0x00da4960 (confidence: low)
-static __declspec(noinline) int Object_ProcessAndReturnValue_00da4960(int savedValue, Out* out, Updater* obj, int value)
+// src: GUESS 0x00da4960 (confidence: medium)
+static __declspec(noinline) int StoreUpdateResult(int savedValue, Out* out, Updater* obj, int value)
 {
     int result = obj->update(savedValue, value);
     out->res = result;
@@ -67,17 +67,17 @@ extern int volatile probeValue;
 extern int volatile probeSink;
 void callProbe()
 {
-    probeSink = Object_ProcessAndReturnValue_00da4960(probeSaved, probeOut, probeObj, probeValue);
+    probeSink = StoreUpdateResult(probeSaved, probeOut, probeObj, probeValue);
 }
 
-struct Entry00da4970
+struct fixupPotentialContactPointers_Entry
 {
     int m_00;
     int m_04;
     int m_08;
 };
 
-struct Owner00da4970
+struct fixupPotentialContactPointers_Owner
 {
     int* m_kRayEnd;
     int m_unk04;
@@ -339,27 +339,27 @@ struct Owner00da4970
     int unk404;
 };
 
-struct CParam00da4970
+struct fixupPotentialContactPointers_CParam
 {
     int m_uiFilterValue;
 };
 
-extern "C" Owner00da4970* d4970_self(void);
+extern "C" fixupPotentialContactPointers_Owner* d4970_self(void);
 extern "C" int d4970_a(void);
 extern "C" int d4970_b(void);
-extern "C" CParam00da4970 d4970_c(void);
+extern "C" fixupPotentialContactPointers_CParam d4970_c(void);
 
-// For each Entry00da4970 between self+0x408 and m_kRayEnd, if m_04 minus a is in range, set m_04 to that value plus b and add b minus a to m_08.
+// For each fixupPotentialContactPointers_Entry between self+0x408 and m_kRayEnd, if m_04 minus a is in range, set m_04 to that value plus b and add b minus a to m_08.
 // @fnv 0x00da4970
 // src: HAVOK_LIB 0x00da4970
 // pdb: extractChildShapes | hkpAgent1nMachineProcess.obj | retail, object-file run extension, low
 // pdb params: shapeKey, shapeContainerB, shapeBufferB, modifiedBodyB
-static __declspec(noinline) void fixupPotentialContactPointers_00da4970(Owner00da4970* self, int a, int b, CParam00da4970 c)
+static __declspec(noinline) void fixupPotentialContactPointers(fixupPotentialContactPointers_Owner* self, int a, int b, fixupPotentialContactPointers_CParam c)
 {
     int iLimit = *(volatile int*)&c.m_uiFilterValue;
     if (self == 0)
         return;
-    Entry00da4970* p = (Entry00da4970*)((char*)self + 0x408);
+    fixupPotentialContactPointers_Entry* p = (fixupPotentialContactPointers_Entry*)((char*)self + 0x408);
     if ((int*)p >= self->m_kRayEnd)
         return;
     do
@@ -376,7 +376,7 @@ static __declspec(noinline) void fixupPotentialContactPointers_00da4970(Owner00d
 
 void d4970_caller(void)
 {
-    fixupPotentialContactPointers_00da4970(d4970_self(), d4970_a(), d4970_b(), d4970_c());
+    fixupPotentialContactPointers(d4970_self(), d4970_a(), d4970_b(), d4970_c());
 }
 
 extern "C" void _ReadWriteBarrier();
@@ -447,9 +447,9 @@ struct DaResultArg
     DaResult* p;
 };
 void* __cdecl hkSweptTransformUtil_lerp2(void*, float, void*);
-// Calls FUN_00cf1510 to fill dest+0x20 and dest+0x60, sets up dest, its node and result from source, then calls FUN_00cb22f0 on result+0x20.
+// Calls lerp2 to fill dest+0x20 and dest+0x60, sets up dest, its node and result from source, then calls hkTransform_setMulInverseMul on result+0x20.
 // @fnv 0x00da49b0
-// src: HAVOK_LIB 0x00da49b0
+// src: XBOX_RETAIL_PDB 0x00da49b0
 // pdb: hkAgent1nMachine_initInputAtTime | hkpAgent1nMachineProcess.obj | retail, upstream name already matches, high
 // pdb params: in, temp, out
 static __declspec(noinline) void hkAgent1nMachine_initInputAtTime(DaDest* in, DaSource* temp, void* out)

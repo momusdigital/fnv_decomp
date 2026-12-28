@@ -12,27 +12,27 @@
 #include "../../../../../include/Vec4.h"
 
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010d9fc4;
-struct FUN_00dee620
+extern int IFunction_VhkVector4_vtable;
+struct hkGeometryProcessing_IFunction_hkVector4_float
 {
     void* m_pVTable;
-    __thiscall FUN_00dee620(int testFlag);
+    __thiscall hkGeometryProcessing_IFunction_hkVector4_float(int testFlag);
 };
-extern "C" void __cdecl hkVector4_ProcessEntries_00dedf10(void*, void*, void*, void*, int, int);
+extern "C" void __cdecl S_generateRandomDistribution(void*, void*, void*, void*, int, int);
 void __cdecl hkGeometryProcessing_generateRandomDistribution(void* first, void* second, void* third, void* fourth);
-struct FUN_00dee6b0_Class
+struct GetUnk04_Class
 {
     int unk00;
     float unk04;
     float GetUnk04(int testFlag);
 };
-extern int DAT_010cd664;
+extern int Collector_vtable;
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-struct FUN_00dee6c0_cls
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector
 {
     int m_vptr;
 
-    FUN_00dee6c0_cls* FUN_00dee6c0(unsigned char acFlags);
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector* ScalarDeletingDestructor(unsigned char acFlags);
 };
 #include <xmmintrin.h>
 #include <math.h>
@@ -148,21 +148,21 @@ struct Vec4Array
 };
 struct Owner
 {
-    void ProcessEntries_00e11530(Vec4Pair* out);
-    float ProcessAndReturnValue_00e13660(Vec4* p, Vec4* q, unsigned char* ok);
+    void S__Owner(Vec4Pair* out);
+    float GetSquaredDistanceToPoint(Vec4* p, Vec4* q, unsigned char* ok);
 };
 struct Obj
 {
     void NextFloat4(Vec4* p);
 };
 void __cdecl ResizeAudioStream(void* mem, Vec4Array* array, int sizeElem);
-extern Vec4 DAT_01267e30;
+extern Vec4 g_vZero_01267e30;
 bool __cdecl hkGeometryProcessingInternals_generateRandomDistribution(Owner* mesh, int numPoints, Vec4Array* points, Obj* rndGenerator);
 
 #include <xmmintrin.h>
 
-extern __declspec(align(16)) float DAT_010c7160[4];
-extern float DAT_01012054;
+extern __declspec(align(16)) float kFloat_0[4];
+extern float kFloat_m1_01012054;
 
 // @fnv 0x00de9e10
 // src: XBOX_PDB 0x00de9e10
@@ -177,7 +177,7 @@ float __cdecl hkGeometryProcessing_squaredDistanceFromPointToLine(float* arg1, f
     __m128 m = _mm_mul_ps(d2, d1);
     __m128 xy = _mm_add_ss(_mm_shuffle_ps(m, m, 0x55), m);
     __m128 sum = _mm_add_ss(_mm_shuffle_ps(m, m, 0xaa), xy);
-    __m128 num = _mm_sub_ss(_mm_load_ps(DAT_010c7160), sum);
+    __m128 num = _mm_sub_ss(_mm_load_ps(kFloat_0), sum);
     __m128 nxy = _mm_add_ss(_mm_shuffle_ps(n2, n2, 0x55), n2);
     __m128 nsum = _mm_add_ss(_mm_shuffle_ps(n2, n2, 0xaa), nxy);
     float t;
@@ -185,7 +185,7 @@ float __cdecl hkGeometryProcessing_squaredDistanceFromPointToLine(float* arg1, f
     float k = t < 0.0f ? 0.0f : t > 1.0f ? 1.0f : t;
     __m128 factor = _mm_load_ss(&k);
     __m128 v = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(factor, factor, 0), d2), d1);
-    __m128 neg = _mm_load_ss(&DAT_01012054);
+    __m128 neg = _mm_load_ss(&kFloat_m1_01012054);
     _mm_store_ps(result, _mm_mul_ps(_mm_shuffle_ps(neg, neg, 0), v));
     if (optionalResult)
         *optionalResult = k;

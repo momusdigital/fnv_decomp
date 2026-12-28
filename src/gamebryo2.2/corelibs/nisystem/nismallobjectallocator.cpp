@@ -17,7 +17,7 @@ struct PointerCountProcessor
     void NiSmallObjectAllocator_Deallocate(void*, unsigned int);
 };
 // @fnv 0x00aa3830
-// src: COMMUNITY 0x00aa3830
+// src: XBOX_RETAIL_PDB 0x00aa3830
 // pdb: NiSmallObjectAllocator::Deallocate | NiSmallObjectAllocator.obj | retail, upstream name already matches, high
 // pdb params: p, stNumBytes
 void PointerCountProcessor::NiSmallObjectAllocator_Deallocate(void* p, unsigned int stNumBytes)
@@ -33,7 +33,7 @@ void PointerCountProcessor::NiSmallObjectAllocator_Deallocate(void* p, unsigned 
 
 extern void(__stdcall* g_pfnEntryInit)(void*);
 
-struct FUN_00aa3760_entry
+struct InitEntries_entry
 {
     unsigned int unk00;
     unsigned char unk04;
@@ -104,12 +104,12 @@ struct FUN_00aa3760_entry
     unsigned int unkfc;
 };
 
-struct FUN_00aa3760_cls
+struct InitEntries_Class
 {
-    FUN_00aa3760_entry m_entries[256];
+    InitEntries_entry m_entries[256];
     unsigned int m_10000;
 
-    FUN_00aa3760_cls* InitEntries(unsigned int a1);
+    InitEntries_Class* InitEntries(unsigned int a1);
 };
 
 // @fnv 0x00aa3760
@@ -117,12 +117,12 @@ struct FUN_00aa3760_cls
 // pdb note: debug build links it to NiSmallObjectAllocator::NiSmallObjectAllocator
 // pdb params: p
 // pdb locals: pkLastChunk
-FUN_00aa3760_cls* FUN_00aa3760_cls::InitEntries(unsigned int auiValue)
+InitEntries_Class* InitEntries_Class::InitEntries(unsigned int auiValue)
 {
-    FUN_00aa3760_cls* self = this;
+    InitEntries_Class* self = this;
     void(__stdcall * pfnInit)(void*) = g_pfnEntryInit;
     int iRemaining = 0xff;
-    FUN_00aa3760_entry* pEntry = m_entries;
+    InitEntries_entry* pEntry = m_entries;
     do
     {
         pEntry->unk00 = 0;
@@ -138,7 +138,7 @@ FUN_00aa3760_cls* FUN_00aa3760_cls::InitEntries(unsigned int auiValue)
     self->m_10000 = auiValue;
     for (unsigned int uiIndex = 1; uiIndex <= 256; uiIndex++)
     {
-        FUN_00aa3760_entry* pEntry = &self->m_entries[uiIndex - 1];
+        InitEntries_entry* pEntry = &self->m_entries[uiIndex - 1];
         unsigned int v = 0x6400 / uiIndex;
         pEntry->unk0c = 0;
         pEntry->unk10 = 0;
@@ -161,22 +161,22 @@ FUN_00aa3760_cls* FUN_00aa3760_cls::InitEntries(unsigned int auiValue)
 // A single allocator block owns a sub-allocator header and a critical section.
 struct AllocBlock
 {
-    int FUN_00aa35a0();
+    int Allocate();
 };
 
 // The allocator keeps its blocks in a 0x100 sized array.
-class FUN_00aa3810_cls
+class NiSmallObjectAllocator
 {
   public:
     int NiSmallObjectAllocator_Allocate(unsigned int stNumBytes);
 };
 
 // @fnv 0x00aa3810
-// src: COMMUNITY 0x00aa3810
+// src: XBOX_DEBUG_PDB 0x00aa3810
 // pdb: NiSmallObjectAllocator::Allocate | NiSmallObjectAllocator.obj | debug, upstream name already matches, high
 // pdb params: stNumBytes
-int FUN_00aa3810_cls::NiSmallObjectAllocator_Allocate(unsigned int stNumBytes)
+int NiSmallObjectAllocator::NiSmallObjectAllocator_Allocate(unsigned int stNumBytes)
 {
     AllocBlock* block = (AllocBlock*)((char*)this + (stNumBytes << 8) - 0x100);
-    return block->FUN_00aa35a0();
+    return block->Allocate();
 }

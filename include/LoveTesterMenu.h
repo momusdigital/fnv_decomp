@@ -30,9 +30,9 @@ public:
     struct ClickArray
     {
         int count, capacity, data, grow;
-        unsigned int FUN_0044ddc0();
+        unsigned int GetFlags_0044ddc0_2();
         ClickNode** BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
-        void FUN_008454f0(bool);
+        void Clear_Class_008454f0(bool);
     };
 
     struct ClickGroup
@@ -43,7 +43,7 @@ public:
     struct CbArr_WM
     {
         int a, b, c, d;
-        unsigned int FUN_0044ddc0();
+        unsigned int GetFlags_0044ddc0_2();
         Cb_WM*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
     };
 
@@ -55,26 +55,26 @@ public:
     struct LvlArr_WM
     {
         int a, b, c, d;
-        unsigned int FUN_0044ddc0();
+        unsigned int GetFlags_0044ddc0_2();
         Lvl_WM*& BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
     };
 
     struct DigitList109
     {
         int unk00, unk04, unk08, unk0C;
-        void FUN_007cb2e0(Digit109* const&);
+        void AddUninitialized(Digit109* const&);
     };
 
     struct ButtonList109
     {
         int unk00, unk04, unk08, unk0C;
-        void FUN_007cb2e0(Button109* const&);
+        void AddUninitialized(Button109* const&);
     };
 
     struct LabelList109
     {
         int unk00, unk04, unk08, unk0C;
-        void FUN_007cb2e0(Label109* const&);
+        void AddUninitialized(Label109* const&);
     };
 
     union
@@ -202,5 +202,5 @@ public:
     int SPECIALBookMenu_GetTotalPointsUsed();
     void RefreshPage();
     void LoadButtonAndTextImages();
-    void FUN_00a1d910();
+    void StartFadeOut();
 };

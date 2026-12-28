@@ -11,6 +11,7 @@ template<class T> BSSimpleList<T>::BSSimpleList()
 }
 
 // @fnv 0x00470440
+// src: GUESS 0x00470440 (confidence: high)
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,TESForm *,bool>::`scalar deleting destructor' | TESDataHandler.obj | debug, object-file run extension, low
 template<class T> BSSimpleList<T>::BSSimpleList(T& item)
     : m_item(item), m_pkNext(0)
@@ -42,6 +43,7 @@ template<class T> T& BSSimpleList<T>::GetItem()
 }
 
 // @fnv 0x00726070
+// src: XBOX_DEBUG_PDB 0x00726070
 // pdb: BSstrcat | EffectItemList.obj | debug, call graph, medium
 // pdb params: apString1, aiSize, apString2
 template<class T> BSSimpleList<T>* BSSimpleList<T>::GetNext()
@@ -57,6 +59,7 @@ template<class T> bool BSSimpleList<T>::IsEmpty()
 }
 
 // @fnv 0x00470470
+// src: XBOX_RETAIL_PDB 0x00470470
 // pdb: BSSimpleList<VATS_COMMAND *>::RemoveAll | VATS.obj | retail, call graph, medium
 // pdb locals: pkSave
 template<class T> void BSSimpleList<T>::RemoveAll()
@@ -72,6 +75,7 @@ template<class T> void BSSimpleList<T>::RemoveAll()
 }
 
 // @fnv 0x0046ffb0
+// src: GUESS 0x0046ffb0 (confidence: high)
 template<class T> BSSimpleList<T>::~BSSimpleList()
 {
     RemoveAll();
@@ -119,22 +123,27 @@ PerkEntryConditionSet* BGSCameraPath::GetConditions() { return &Conditions; }
 // @fnv 0x00891170
 BSSimpleList<BGSCameraShot*>* BGSCameraPath::GetShotList() { return &ShotList; }
 // @fnv 0x005a7be0
+// src: XBOX_DEBUG_PDB 0x005a7be0
 // pdb: TESRecipeComponent::TESRecipeComponent | TESRecipe.obj | debug, call graph, high
 QuantityData::QuantityData() { SetQuantity(0); }
 // @fnv 0x00519550
+// src: XBOX_DEBUG_PDB 0x00519550
 // pdb: TESObjectDOOR::ClearRandomTeleportList | TESObjectDOOR.obj | debug, upstream name already matches, high
 void TESObjectDOOR::ClearRandomTeleportList() { reinterpret_cast<BSSimpleList<ActorCause*>*>(&m_kRandomTeleportTargets)->RemoveAll(); }
 // @fnv 0x00944460
+// src: XBOX_DEBUG_PDB 0x00944460
 // pdb: RandomInt | TESRegionDataSound.obj | debug, call graph, medium
 // pdb params: aiMin, aiMax
 unsigned int GetRandomNumberInRange(int min, int max) { return MersenneTwister::GetRandomGenerator()->IntInRange(min,max); }
 // @fnv 0x005e7790
+// src: XBOX_DEBUG_PDB 0x005e7790
 // pdb: BGSHeadPart::AddExtraPart | BGSHeadPart.obj | debug, upstream name already matches, high
 // pdb params: apPart
 void BGSHeadPart::AddExtraPart(BGSHeadPart* apPart) { reinterpret_cast<BSSimpleList<SpellItem*>*>(&ExtraParts)->AddHead(reinterpret_cast<SpellItem*&>(apPart)); }
 // @fnv 0x004b0680
 template <> BSSimpleList<TESWeather::WeatherSound*>::BSSimpleList(TESWeather::WeatherSound* item, BSSimpleList* next) : m_item(item),m_pkNext(next) {}
 // @fnv 0x00501170
+// src: XBOX_DEBUG_PDB 0x00501170
 // pdb: BGSTerminal::AddMenuItem | BGSTerminal.obj | debug, upstream name already matches, high
 // pdb params: apItem
 void BGSTerminal::AddMenuItem(TerminalMenuItem* apItem) { if(apItem) reinterpret_cast<BSSimpleList<ScriptVariableInfo*>*>(&m_kMenuItems)->AddTail(reinterpret_cast<ScriptVariableInfo* const&>(apItem)); }

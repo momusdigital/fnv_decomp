@@ -5,22 +5,22 @@
 
 #include "../../include/Tile.h"
 
-struct Twin_0080f7d0 : public Tile
+struct IsPointInside_Twin : public Tile
 {
     bool IsPointInside(float x, float y);
 };
 // @fnv 0x0080f7d0
-bool Twin_0080f7d0::IsPointInside(float x, float y)
+bool IsPointInside_Twin::IsPointInside(float x, float y)
 {
     return true;
 }
 
-struct Twin_00b004c0 : public Tile
+struct IsPointInside_Twin_00b004c0 : public Tile
 {
     bool IsPointInside(float x, float y);
 };
 // @fnv 0x00b004c0
-bool Twin_00b004c0::IsPointInside(float x, float y)
+bool IsPointInside_Twin_00b004c0::IsPointInside(float x, float y)
 {
     return true;
 }

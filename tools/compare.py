@@ -39,6 +39,9 @@ class Coff:
         strptr = symptr + symcount * 18
         strlen, = struct.unpack_from('<I', self.data, strptr)
         strings = self.data[strptr:strptr + strlen]
+        for s in self.sections[1:]:
+            if s['name'].startswith('/'):       # a name longer than eight characters
+                s['name'] = strings[int(s['name'][1:]):].split(b'\0', 1)[0].decode()
         self.symbols = {}
         self.by_name = {}
         i = 0
@@ -83,9 +86,15 @@ class Pe:
             self.names.append(name.rstrip(b'\0').decode(errors='replace'))
 
     def tls_start(self):
-        """Virtual address of the .tls section (the TLS template), or None."""
-        for (rva, _, _, _), name in zip(self.sections, self.names):
-            if name == '.tls':
+        """Virtual address of the section holding the TLS template, or None. The TLS directory gives it: tools that
+        unwrap an executable can leave stray characters in its section names."""
+        pe, = struct.unpack_from('<I', self.data, 0x3c)
+        directory, = struct.unpack_from('<I', self.data, pe + 24 + 96 + 9 * 8)
+        if not directory:
+            return None
+        template, = struct.unpack('<I', self.read(self.base + directory, 4))
+        for rva, virtual_size, _, _ in self.sections:
+            if self.base + rva <= template < self.base + rva + max(virtual_size, 1):
                 return self.base + rva
         return None
 
@@ -95,7 +104,7 @@ class Pe:
         start = self.tls_start()
         for (rva, virtual_size, _, _), name in zip(self.sections, self.names):
             if self.base + rva <= address < self.base + rva + max(virtual_size, 1):
-                if name != '.tls':
+                if self.base + rva != start:
                     raise ValueError('SECREL target is not thread-local (section %s)' % name)
                 return address - start
         raise ValueError('SECREL target outside the image')
@@ -128,6 +137,17 @@ def same_literal(coff, pe, symbol, expected, observed):
         return False
 
 
+def anonymous_string(coff, pe, symbol, address):
+    """A string the compiler numbers ($SG123). The number changes with every edit of the source, so the recipe does not
+    give its address: the original must hold the same bytes where its code points. Zeros after the string's terminator only
+    align the object's next symbol, so they are not compared."""
+    data = coff.sections[symbol['section']]['data']
+    end = min([s['value'] for s in coff.symbols.values() if s['section'] == symbol['section'] and s['value'] > symbol['value']] + [len(data)])
+    data = data[symbol['value']:end]
+    data = data[:len(data.rstrip(b'\0')) + 1]
+    return len(data) > 0 and pe.read(address, len(data)) == data
+
+
 def compare(coff, pe, manifest, spans=None):
     if spans is not None:
         for spec in manifest['functions']:
@@ -150,7 +170,12 @@ def compare(coff, pe, manifest, spans=None):
                 raise ValueError('one object entry mapped to different original addresses')
             placements[key] = (address, number(spec['size']))
 
-    def resolve(symbol, addend):
+    def resolve(symbol, addend, observed=None):
+        if observed is not None and symbol['name'].startswith('$SG') and symbol['section'] > 0:
+            address = (observed - addend) & 0xffffffff
+            if not anonymous_string(coff, pe, symbol, address):
+                raise ValueError('the original holds other bytes than string %s at 0x%08x' % (symbol['name'], address))
+            return address + addend
         if symbol['name'] in mappings:
             return mappings[symbol['name']] + addend
         if symbol['section'] > 0:
@@ -205,8 +230,8 @@ def compare(coff, pe, manifest, spans=None):
                     expected = resolve(target_symbol, signed_addend) & 0xffffffff
                     observed = (address + relative + 4 + displacement) & 0xffffffff
                 elif kind == 0x06: # IMAGE_REL_I386_DIR32
-                    expected = resolve(target_symbol, addend) & 0xffffffff
                     observed, = struct.unpack_from('<I', original, relative)
+                    expected = resolve(target_symbol, addend, observed) & 0xffffffff
                 elif kind == 0x07: # IMAGE_REL_I386_DIR32NB
                     expected = resolve(target_symbol, addend) & 0xffffffff
                     observed = (struct.unpack_from('<I', original, relative)[0] + pe.base) & 0xffffffff

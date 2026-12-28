@@ -10,7 +10,7 @@
 class MobileObjectCellAccess
 {
   public:
-    bool FUN_004518e0() const;
+    bool HasWater_004518e0() const;
 };
 
 struct MobileObjectWaterPositionHeight
@@ -19,9 +19,9 @@ struct MobileObjectWaterPositionHeight
     float heightOffset;
 };
 
-extern "C" double DAT_010241b0;
-extern const double DAT_01020998;
-extern const double DAT_0101de30;
-extern int DAT_011df880;
-extern NiPoint3 DAT_011df7a0[5];
+extern "C" double kDouble_m3p40282e38_010241b0;
+extern const double kDouble_5;
+extern const double kDouble_0p75;
+extern int g_iWaterHeightSampleIndex;
+extern NiPoint3 g_akTempPositionBuffer[5];
 #endif

@@ -6,20 +6,22 @@
 #include "../../../include/PathingRequest.h"
 #include "../../../include/PathingRequestClosePoint.h"
 
-extern float g_011c7b14_arg1;
+extern float fSurfaceTileSize_default;
 
 // @fnv 0x006e3f30
+// src: XBOX_RETAIL_PDB 0x006e3f30
 // pdb: PathingRequestClosePoint::PathingRequestClosePoint | PathingRequestClosePoint.obj | retail, call graph, high
 PathingRequestClosePoint::PathingRequestClosePoint() : PathingRequest()
 {
     fPointHeight = 128.0f;
-    m_fUnknownValue2 = g_011c7b14_arg1;
+    m_fUnknownValue2 = fSurfaceTileSize_default;
 }
 
 // Runs the destructor and, when bit 0 of flags is set, frees the object with operator delete; returns this.
 // @fnv 0x006e3f70
+// src: EXE 0x006e3f70
 // pdb: PathingRequestClosePoint::`scalar deleting destructor' | PathingRequestClosePoint.obj | retail, vtable slot, high
-void* __thiscall PathingRequestClosePoint::FUN_006e3f70(unsigned int flags)
+void* __thiscall PathingRequestClosePoint::ScalarDeletingDestructor(unsigned int flags)
 {
     this->PathingRequestClosePoint::~PathingRequestClosePoint();
     if (flags & 1)
@@ -29,7 +31,7 @@ void* __thiscall PathingRequestClosePoint::FUN_006e3f70(unsigned int flags)
 
 // Calls the base save routine, then writes the two close-point fields to the save buffer.
 // @fnv 0x006e5f00
-// src: XBOX_PDB 0x006e5f00
+// src: XBOX_RETAIL_PDB 0x006e5f00
 // pdb: PathingRequestOptimalLocation::SaveGame | PathingRequestOptimalLocation.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 void __thiscall PathingRequestClosePoint::PathingRequestOptimalLocation_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
@@ -41,7 +43,7 @@ void __thiscall PathingRequestClosePoint::PathingRequestOptimalLocation_SaveGame
 
 // Calls the base load routine, then reads the two close-point fields from the buffer.
 // @fnv 0x006e5f50
-// src: XBOX_PDB 0x006e5f50
+// src: XBOX_RETAIL_PDB 0x006e5f50
 // pdb: PathingRequestOptimalLocation::LoadGame | PathingRequestOptimalLocation.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void PathingRequestClosePoint::PathingRequestOptimalLocation_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -52,6 +54,7 @@ void PathingRequestClosePoint::PathingRequestOptimalLocation_LoadGame(BGSLoadFor
 }
 
 // @fnv 0x006e4030
+// src: XBOX_RETAIL_PDB 0x006e4030
 // pdb: PathingRequestClosePoint::CopyTo | PathingRequestClosePoint.obj | retail, vtable slot, high
 // pdb params: apDest
 // pdb locals: pdest
@@ -60,10 +63,11 @@ void __thiscall PathingRequestClosePoint::CopyToWithClosePoint(PathingRequest* a
     PathingRequestClosePoint* pdest = (PathingRequestClosePoint*)apDest;
     PathingRequest::CopyTo((PathingRequest*)pdest);
     pdest->PathingRequestClosePoint_SetMinDistance(this->fPointHeight);
-    pdest->SetMaxDistance_006e5ee0(this->m_fUnknownValue2);
+    pdest->SetFadeAmount(this->m_fUnknownValue2);
 }
 
 // @fnv 0x006e3fb0
+// src: GUESS 0x006e3fb0 (confidence: high)
 // pdb: PathingRequestClosePoint::PathingRequestClosePoint | PathingRequestClosePoint.obj | retail, object-file run extension, low
 PathingRequestClosePoint::PathingRequestClosePoint(PathingRequestClosePoint* src) : PathingRequest(src)
 {

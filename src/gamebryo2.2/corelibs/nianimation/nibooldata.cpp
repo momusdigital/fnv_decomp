@@ -5,6 +5,7 @@
 #include "../../../../include/StrArr.h"
 
 // @fnv 0x00a53a50
+// src: XBOX_RETAIL_PDB 0x00a53a50
 // pdb: NiBoolData::LoadBinary | NiBoolData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiNumKeys, eBoolType, pfnCreateFunc, pkBoolKeys, pfnFillDerivedFunc
@@ -59,15 +60,15 @@ void __fastcall GuaranteeBoolKeys(NiBoolData* data, void*, float m_fStartTime, f
     data->m_pkKeys = static_cast<BooleanKey*>(pkKeys);
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     void* pObject;
 };
 
-extern GlobalObjectO2_00a7b610 NiBoolData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4054 (old: g_011f4054)
+extern ConstructRtti_GlobalObjectO2 NiBoolData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4054 (old: g_011f4054)
 
 void __stdcall AppendCameraPathEntries(StrArr*);
-void* __cdecl _FUN_00a7d330(void*);
+void* __cdecl NiGetViewerString_00a7d330(void*);
 char* __cdecl NiGetViewerString_00a7d510(char const*, unsigned int);
 
 // @fnv 0x00a53ba0
@@ -77,7 +78,7 @@ void __fastcall GetBoolViewerStrings(NiBoolData* data, void*, StrArr* apViewerSt
 {
     AppendCameraPathEntries(apViewerStrings);
 
-    char* pString = static_cast<char*>(_FUN_00a7d330(NiBoolData_ms_RTTI.pObject));
+    char* pString = static_cast<char*>(NiGetViewerString_00a7d330(NiBoolData_ms_RTTI.pObject));
     unsigned int uiIndex = apViewerStrings->m_usSize;
     unsigned int uiCapacity = apViewerStrings->m_usMaxSize;
 
@@ -96,8 +97,8 @@ void __fastcall GetBoolViewerStrings(NiBoolData* data, void*, StrArr* apViewerSt
     apViewerStrings->SetAt(uiIndex, pString);
 }
 
-typedef bool(__cdecl* FUN_00a53830_elemcmp)(void* a, void* b);
-extern FUN_00a53830_elemcmp DAT_011f3b58[];
+typedef bool(__cdecl* Equals_elemcmp)(void* a, void* b);
+extern Equals_elemcmp g_apfnBoolEqualsTable[];
 
 // Compares the base object, key count, type and stride, then compares each key with the type-specific function.
 // @fnv 0x00a53830
@@ -122,7 +123,7 @@ bool __fastcall EqualsBoolData(NiBoolData* data, void*, NiBoolData* other)
     {
         return false;
     }
-    FUN_00a53830_elemcmp pElemCmp = DAT_011f3b58[data->m_eType];
+    Equals_elemcmp pElemCmp = g_apfnBoolEqualsTable[data->m_eType];
     for (unsigned int uiIndex = 0; uiIndex < data->m_uiNumKeys; ++uiIndex)
     {
         unsigned int off = (unsigned int)data->m_ucKeySize * uiIndex;
@@ -137,7 +138,7 @@ bool __fastcall EqualsBoolData(NiBoolData* data, void*, NiBoolData* other)
 }
 
 typedef void(__cdecl* NiBoolSaveKeysFunction)(NiStream&, BooleanKey*, unsigned int);
-extern "C" NiBoolSaveKeysFunction DAT_011f3ac8[NiAnimationKey::NUMKEYTYPES];
+extern "C" NiBoolSaveKeysFunction g_apfnBoolSaveKeysTable[NiAnimationKey::NUMKEYTYPES];
 template <class T> inline void BinaryWriteValue(NiBinaryStream* output, const T& value)
 {
     unsigned int size = sizeof(T);
@@ -158,7 +159,7 @@ void __fastcall SaveBoolData(NiBoolData* data, void*, NiStream& stream)
     if (data->m_uiNumKeys > 0)
     {
         WriteValue(stream, data->m_eType);
-        DAT_011f3ac8[data->m_eType](stream, data->m_pkKeys, data->m_uiNumKeys);
+        g_apfnBoolSaveKeysTable[data->m_eType](stream, data->m_pkKeys, data->m_uiNumKeys);
     }
 }
 

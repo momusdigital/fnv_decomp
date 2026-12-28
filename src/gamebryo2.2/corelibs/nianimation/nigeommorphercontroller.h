@@ -14,8 +14,8 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 int NiStricmp(const char* s1, const char* s2);
-extern const NiColorA DAT_011a9430;
-extern bool DAT_011f3724;
+extern const NiColorA g_kInvalidColor;
+extern bool g_bShareMorpherData;
 
 inline void NiInterpolator::IncRefCount()
 {

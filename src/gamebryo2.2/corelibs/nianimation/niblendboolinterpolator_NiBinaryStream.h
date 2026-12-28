@@ -3,8 +3,8 @@
 #define FNV_NIBLENDBOOLINTERPOLATOR_NIBINARYSTREAM_H
 
 
-extern float DAT_0109696c;
-extern unsigned char DAT_0109a914;
+extern float INVALID_TIME_0109696c;
+extern unsigned char kInvalidBoolValue;
 
 class NiBinaryStream;
 #pragma pack(push, 4)

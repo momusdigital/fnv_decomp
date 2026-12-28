@@ -9,10 +9,11 @@
 #include "../../../../include/NiStream.h"
 #include "NiRefObject_inline.h"
 
-extern float DAT_0109696c;
-extern unsigned char DAT_0109a914;
+extern float INVALID_TIME_0109696c;
+extern unsigned char kInvalidBoolValue;
 
 // @fnv 0x00a56880
+// src: XBOX_RETAIL_PDB 0x00a56880
 // pdb: NiBlendBoolInterpolator::Update | NiBlendBoolInterpolator.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkInterpTarget, bValue
 // pdb locals: bReturnValue
@@ -39,10 +40,10 @@ bool __fastcall SupportsBoolInterpolator(NiBlendBoolInterpolator* self, int, NiI
 }
 
 void __fastcall NiBlendInterpolator_NiBlendInterpolator(void* pThis);
-extern int DAT_0109a67c;
+extern int NiBlendBoolInterpolator_vtable;
 
 // @fnv 0x00a565c0
-// src: EXE 0x00a565c0
+// src: XBOX_RETAIL_PDB 0x00a565c0
 // pdb: NiBlendBoolInterpolator::CreateObject | NiBlendBoolInterpolator.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiBlendBoolInterpolator_CreateObject()
@@ -51,14 +52,15 @@ void* __cdecl NiBlendBoolInterpolator_CreateObject()
     if (p)
     {
         NiBlendInterpolator_NiBlendInterpolator(p);
-        *reinterpret_cast<void**>(p) = &DAT_0109a67c;
-        reinterpret_cast<unsigned char*>(p)[0x30] = DAT_0109a914;
+        *reinterpret_cast<void**>(p) = &NiBlendBoolInterpolator_vtable;
+        reinterpret_cast<unsigned char*>(p)[0x30] = kInvalidBoolValue;
         return p;
     }
     return 0;
 }
 
 // @fnv 0x00a568e0
+// src: XBOX_RETAIL_PDB 0x00a568e0
 // pdb: NiBlendBoolInterpolator::LoadBinary | NiBlendBoolInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiBlendBoolInterpolator::LoadBinary(NiStream& kStream)
@@ -69,16 +71,17 @@ void NiBlendBoolInterpolator::LoadBinary(NiStream& kStream)
     input->m_uiAbsoluteCurrentPos += input->m_pfnRead(input, &m_bBoolValue, 1, &size, 1);
 }
 
-// Constructs a NiBlendInterpolator with the given arguments, installs the vtable at DAT_0109a67c and sets byte 0x30 from DAT_0109a914.
+// Constructs a NiBlendInterpolator with the given arguments, installs the vtable at NiBlendBoolInterpolator_vtable and sets byte 0x30 from kInvalidBoolValue.
 // @fnv 0x00a56560
+// src: XBOX_RETAIL_PDB 0x00a56560
 // pdb: NiBlendBoolInterpolator::NiBlendBoolInterpolator | NiBlendBoolInterpolator.obj | retail, call graph, medium
 // pdb params: bManagerControlled, fWeightThreshold, ucArraySize
 NiBlendInterpolator* __fastcall ConstructBlendInterpolator(NiBlendInterpolator* self, int unused, bool a, float b,
                                                            unsigned char c)
 {
     self->NiBlendInterpolator::NiBlendInterpolator(a, b, c);
-    *(int**)self = &DAT_0109a67c;
-    *((unsigned char*)self + 0x30) = DAT_0109a914;
+    *(int**)self = &NiBlendBoolInterpolator_vtable;
+    *((unsigned char*)self + 0x30) = kInvalidBoolValue;
     return self;
 }
 
@@ -90,27 +93,28 @@ bool __fastcall IsBoolValueEqual(NiBlendBoolInterpolator* self, int, NiBlendBool
     return self->m_bBoolValue == object->m_bBoolValue ? true : false;
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     int pad;
 };
-extern GlobalObjectO2_00a7b610 g_011f407c;
+extern ConstructRtti_GlobalObjectO2 g_kNiBlendBoolInterpolatorRTTI;
 // @fnv 0x00a56620
 // src: COMMUNITY 0x00a56620
 void* __cdecl NiBlendBoolInterpolator_GetRTTI()
 {
-    return &g_011f407c;
+    return &g_kNiBlendBoolInterpolatorRTTI;
 }
 
 void __fastcall DestroyInterpolatorArray(void*);
-void __cdecl __Dummy_00b6fef0(void*, unsigned int);
-// Calls DestroyInterpolatorArray on self, then if flags has bit 0 set calls __Dummy_00b6fef0 with self and 0x34, and returns self.
+void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
+// Calls DestroyInterpolatorArray on self, then if flags has bit 0 set calls BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2 with self and 0x34, and returns self.
 // @fnv 0x00a56630
-void* __fastcall FUN_00a56630(void* self, int, unsigned int flags)
+// src: EXE 0x00a56630
+void* __fastcall ScalarDeletingDestructor(void* self, int, unsigned int flags)
 {
     DestroyInterpolatorArray(self);
     if (flags & 1)
-        __Dummy_00b6fef0(self, 0x34);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(self, 0x34);
     return self;
 }
 
@@ -126,8 +130,8 @@ NiBlendBoolInterpolator* __fastcall CloneBoolInterpolator(NiBlendBoolInterpolato
     if (object)
     {
         NiBlendInterpolator_NiBlendInterpolator(object);
-        *reinterpret_cast<void**>(object) = &DAT_0109a67c;
-        object->m_bBoolValue = DAT_0109a914;
+        *reinterpret_cast<void**>(object) = &NiBlendBoolInterpolator_vtable;
+        object->m_bBoolValue = kInvalidBoolValue;
     }
     else
     {
@@ -147,7 +151,7 @@ bool NiBlendBoolInterpolator::StoreSingleValue(float fTime, NiObjectNET* pkInter
 {
     if (m_uFlags & 1)
         fTime = m_fSingleTime;
-    if (fTime == DAT_0109696c)
+    if (fTime == INVALID_TIME_0109696c)
         return false;
     if (m_pkSingleInterpolator->UpdateBool(fTime, pkInterpTarget, bValue))
     {
@@ -155,11 +159,12 @@ bool NiBlendBoolInterpolator::StoreSingleValue(float fTime, NiObjectNET* pkInter
         return true;
     }
     bValue = false;
-    m_bBoolValue = DAT_0109a914;
+    m_bBoolValue = kInvalidBoolValue;
     return false;
 }
 
 // @fnv 0x00a56920
+// src: XBOX_RETAIL_PDB 0x00a56920
 // pdb: NiBlendBoolInterpolator::SaveBinary | NiBlendBoolInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void __fastcall SaveBoolInterpolator(NiBlendBoolInterpolator* self, int, NiStream* stream)
@@ -170,7 +175,7 @@ void __fastcall SaveBoolInterpolator(NiBlendBoolInterpolator* self, int, NiStrea
     out->m_uiAbsoluteCurrentPos += out->m_pfnWrite(out, &self->m_bBoolValue, 1, &size, 1);
 }
 
-namespace fnv_00a56960 {
+namespace fnv_GetViewerStrings {
 struct M76Arr
 {
     void* vtbl;
@@ -193,20 +198,21 @@ struct M76Glob
 {
     int pad;
 };
-extern M76Glob* g_011f407c;
+extern M76Glob* g_kNiBlendBoolInterpolatorRTTI;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(M76Glob*);
 char* __cdecl NiGetViewerString_00a7d410(const char*, unsigned int);
-// Calls FUN_00a38080, then appends the result of FUN_00a7d330 and the formatted "m_bBoolValue" string to pkStrings.
+// Calls GetViewerStrings, then appends the result of NiGetViewerString and the formatted "m_bBoolValue" string to pkStrings.
 // @fnv 0x00a56960
+// src: XBOX_RETAIL_PDB 0x00a56960
 // pdb: NiBlendBoolInterpolator::GetViewerStrings | NiBlendBoolInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall AddBoolValueStrings(NiBlendBoolInterpolator* self, int, M76Arr* pkStrings)
 {
     self->NiBlendInterpolator::AppendInterpolatorStrings(reinterpret_cast<StrArr*>(pkStrings));
-    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(g_011f407c));
+    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(g_kNiBlendBoolInterpolatorRTTI));
     pkStrings->Add(NiGetViewerString_00a7d410("m_bBoolValue", self->m_bBoolValue));
 }
-}  // namespace fnv_00a56960
+}  // namespace fnv_GetViewerStrings
 
 struct NiInterpolatorPtr
 {
@@ -240,7 +246,7 @@ inline bool GetUpdateTimeForItem(NiBlendBoolInterpolator* self, float& time,
     {
         if (self->m_uFlags & 1)
             time = item.m_fLastEvaluationTime;
-        if (time == DAT_0109696c)
+        if (time == INVALID_TIME_0109696c)
             return false;
         return true;
     }
@@ -288,7 +294,7 @@ bool NiBlendBoolInterpolator::BlendValues(float fTime, NiObjectNET* pkInterpTarg
     if (!bModifiedValue)
     {
         bValue = false;
-        m_bBoolValue = DAT_0109a914;
+        m_bBoolValue = kInvalidBoolValue;
         return false;
     }
     float fValue = fTotalValue / fTotalWeight;

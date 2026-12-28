@@ -6,4 +6,4 @@
 #include "../../include/NiFrustumPlanes.h"
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 extern "C" const NiPoint3 NiPoint3_ZERO;
-extern const float runtimeFloatSettingDefault100;
+extern const float kFloat_90_010249d8;

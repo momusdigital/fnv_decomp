@@ -36,11 +36,11 @@ public:
     NiAVObject* Get3DObject(TESObjectREFR* apRef);
 
     void ResetFormData();
-    void FUN_0050c9e0(int);
+    void SetSound_0050c9e0(int);
     void SetSound(TESSound* sound);
     bool GetCanCarry();
     bool InvokeAction(unsigned int, unsigned int, bool, unsigned int, unsigned int);
-    bool Activate_0050e4b0(unsigned int, unsigned int, bool, unsigned int, unsigned int);
+    bool TESForm_Activate(unsigned int, unsigned int, bool, unsigned int, unsigned int);
     NiNode* Create3DModel(TESObjectREFR* pRequester);
     NiLight* GenDynamic(TESObjectREFR* pRequester, NiAVObject* pModel, bool abForceDynamic);
     void* GenDynamic(void* pRequester, void* pModel, bool abForceDynamic);
@@ -48,7 +48,7 @@ public:
     NiColor* GetLightColor();
     bool GetDynamic();
     float GetRadius();
-    int FUN_0087eaa0();
+    int Endian_0087eaa0();
 
     LightSourceData data;
     float fFade; // src: XBOX_RETAIL_PDB +0xb4 (old: fFadeAmount)

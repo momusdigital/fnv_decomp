@@ -6,19 +6,19 @@
 #include "havok/hkpVehicleLinearCastBatchingManager.h"
 #include "../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../include/hkMonitorStream.h"
-struct FUN_00e42fe0
+struct GetCount_Class
 {
     int __thiscall GetCount();
 };
-struct FUN_00e43060
+struct DoWork_Class
 {
     void __thiscall DoWork(int a, int b, int* out);
 };
-struct FUN_00e43010
+struct hkpVehicleLinearCastBatchingManager_View
 {
     int __thiscall ConvertReferences(int numJobs);
 };
-struct FUN_00e42fe0_counted
+struct GetCount_counted
 {
     virtual void f00() = 0;
     virtual void f01() = 0;
@@ -34,16 +34,16 @@ struct FUN_00e42fe0_counted
     virtual void f11() = 0;
     virtual int GetCount() = 0;
 };
-struct FUN_00e42fe0_vehicle
+struct GetCount_vehicle
 {
     unsigned char pad[0x3c];
-    FUN_00e42fe0_counted* counted;
+    GetCount_counted* counted;
 };
-struct FUN_00e42fe0_impl
+struct GetCount_impl
 {
     virtual void f00() = 0;
     void* field04;
-    FUN_00e42fe0_vehicle** vehicles;
+    GetCount_vehicle** vehicles;
     int count;
 
     int __thiscall GetTotalVehicleCount();
@@ -52,7 +52,7 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 struct AllocV;
 struct CharacterBufferState
 {
@@ -140,9 +140,9 @@ struct Vehicle433
 	Counted433 *m_counted;
     void hkpVehicleInstance_stepVehicleUsingWheelCollideOutput(void*,void*);
 };
-static __forceinline void S00e43320_timerB(const char *name, volatile DWORD &tick)
+static __forceinline void stepVehiclesUsingCastResults_timerB(const char *name, volatile DWORD &tick)
 {
-	hkMonitorStream *pBuf = (hkMonitorStream *)TlsGetValue(DAT_0126835c);
+	hkMonitorStream *pBuf = (hkMonitorStream *)TlsGetValue(g_pMonitorStream_0126835c);
 	hkMonitorStream::TimerCommand *pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
 	if (reinterpret_cast<char*>(pRec) < pBuf->m_capacityMinus16.m_storage)
 	{
@@ -153,9 +153,9 @@ static __forceinline void S00e43320_timerB(const char *name, volatile DWORD &tic
 		pBuf->m_end.m_storage = reinterpret_cast<char*>(pRec + 1);
 	}
 }
-static __forceinline void S00e43320_timer(const char *name)
+static __forceinline void stepVehiclesUsingCastResults_timer(const char *name)
 {
-	hkMonitorStream *pBuf = (hkMonitorStream *)TlsGetValue(DAT_0126835c);
+	hkMonitorStream *pBuf = (hkMonitorStream *)TlsGetValue(g_pMonitorStream_0126835c);
 	hkMonitorStream::TimerCommand *pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
 	if (reinterpret_cast<char*>(pRec) < pBuf->m_capacityMinus16.m_storage)
 	{
@@ -178,21 +178,21 @@ struct Out433
 	int m_08;
 	int m_0c;
 };
-struct S00e43320_Mgr
+struct hkpVehicleLinearCastBatchingManager_Mgr
 {
 	void *vtbl;
 	int unk04;
 	Vehicle433 **m_ppVehicles;
 	int m_uiItemCount;
-	void FUN_00e43060(void *a, void *b, Out433 *out);
+	void DoWork_Class(void *a, void *b, Out433 *out);
 	void hkpVehicleLinearCastBatchingManager_stepVehiclesUsingCastResults(void* stepInfo, void* numJobs, void* buffer);
 };
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern float DAT_0104da4c;
-extern float DAT_01013ea4;
+extern float LC_EPS;
+extern float kFloat_0p01_01013ea4;
 
 struct E430B0Coll
 {
@@ -394,7 +394,7 @@ __declspec(align(16)) struct E430B0Job : public E430B0QueryJob
 		: E430B0QueryJob(3, 0x40)
 	{
 		tolerance = 0.0f;
-		maxExtraPenetration = DAT_0104da4c;
+		maxExtraPenetration = LC_EPS;
 		earlyOutDistance = 0.01f;
 		collisionInput = input;
 		semaphore = sem;
@@ -407,12 +407,12 @@ __declspec(align(16)) struct E430B0Job : public E430B0QueryJob
 	}
 };
 
-struct FUN_00d05db0_class
+struct DoNothing_Class
 {
 	void nullsub_8();
 };
 
-struct FUN_00d04b90_class
+struct AddObjectCopy_Class
 {
 	void AddObjectCopy(void* job, int priority);
 };
@@ -424,7 +424,7 @@ struct E430B0Mgr
 	E430B0Vehicle** vehicles;
 	int count;
 
-	int __thiscall hkpVehicleLinearCastBatchingManager_buildAndAddCastJobs(E430B0World* world, int filterSize, int numJobs, FUN_00d04b90_class* jobQueue, void* semaphore, void* buffer);
+	int __thiscall hkpVehicleLinearCastBatchingManager_buildAndAddCastJobs(E430B0World* world, int filterSize, int numJobs, AddObjectCopy_Class* jobQueue, void* semaphore, void* buffer);
 };
 
 static inline void E430B0Timer(hkMonitorStream* mon, const char* name)
@@ -444,23 +444,23 @@ static inline void E430B0Timer(hkMonitorStream* mon, const char* name)
 }
 
 // @fnv 0x00e430b0
-// src: HAVOK_SRC 0x00e430b0
+// src: XBOX_RETAIL_PDB 0x00e430b0
 // pdb: hkpVehicleLinearCastBatchingManager::buildAndAddCastJobs | hkpVehicleLinearCastBatchingManager.obj | retail, string-set bridge, high
 // pdb params: world, filterSize, numJobs, jobQueue, semaphore, buffer
 // pdb locals: batch, commandsPerJob, assertBuf, ostr, unevenOffset, commandPtr, headerPtr, i, pairLinearCastJob
-int __thiscall E430B0Mgr::hkpVehicleLinearCastBatchingManager_buildAndAddCastJobs(E430B0World* world, int filterSize, int numJobs, FUN_00d04b90_class* jobQueue, void* semaphore, void* buffer)
+int __thiscall E430B0Mgr::hkpVehicleLinearCastBatchingManager_buildAndAddCastJobs(E430B0World* world, int filterSize, int numJobs, AddObjectCopy_Class* jobQueue, void* semaphore, void* buffer)
 {
 
-	E430B0Timer((hkMonitorStream*)TlsGetValue(DAT_0126835c), "TtBuildAndAddLinearCastJobs");
+	E430B0Timer((hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c), "TtBuildAndAddLinearCastJobs");
 
 	void* filter = world->collisionFilter;
 	int vehicleCount = count;
 	const int& countRef = vehicleCount;
 	E430B0Batch batch;
-	((FUN_00e43060*)this)->DoWork((int)buffer, numJobs, (int*)&batch);
+	((DoWork_Class*)this)->DoWork((int)buffer, numJobs, (int*)&batch);
 
 	int total = 0;
-	E430B0Timer((hkMonitorStream*)TlsGetValue(DAT_0126835c), "TtBuildCommands");
+	E430B0Timer((hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c), "TtBuildCommands");
 
 	E430B0Coll* collidable = batch.collidable;
 	E430B0Cmd* command = batch.command;
@@ -475,7 +475,7 @@ int __thiscall E430B0Mgr::hkpVehicleLinearCastBatchingManager_buildAndAddCastJob
 		output += n;
 	}
 
-	E430B0Timer((hkMonitorStream*)TlsGetValue(DAT_0126835c), "Et");
+	E430B0Timer((hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c), "Et");
 
 	if (numJobs >= total)
 	{
@@ -490,12 +490,12 @@ int __thiscall E430B0Mgr::hkpVehicleLinearCastBatchingManager_buildAndAddCastJob
 	{
 		int n = perJob + (j < rem);
 		E430B0Job job(world->collisionInput, header, cmdPtr, n, semaphore, 128);
-		((FUN_00d05db0_class*)&job)->nullsub_8();
+		((DoNothing_Class*)&job)->nullsub_8();
 		jobQueue->AddObjectCopy(&job, 1);
 		cmdPtr += n;
 		header++;
 	}
 
-	E430B0Timer((hkMonitorStream*)TlsGetValue(DAT_0126835c), "Et");
+	E430B0Timer((hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c), "Et");
 	return numJobs;
 }

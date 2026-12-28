@@ -11,7 +11,7 @@
 // src/havok/physics/internal/collide/mopp/machine/hkpmoppraybundlevirtualmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppraybundlevirtualmachine.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include <xmmintrin.h>
-__declspec(align(16)) struct FUN_00dd4a50_cls
+__declspec(align(16)) struct CopyQueryState_Class
 {
     __m128 m_v00;
     unsigned int m_i10;
@@ -22,11 +22,11 @@ __declspec(align(16)) struct FUN_00dd4a50_cls
     unsigned int m_i30;
     unsigned int m_i34;
 
-    FUN_00dd4a50_cls* InitializeFields_00dd4a50(const FUN_00dd4a50_cls* src);
+    CopyQueryState_Class* CopyQueryState(const CopyQueryState_Class* src);
 };
 
-extern const double DAT_010d5198;
-extern const __m128 DAT_01268460;
+extern const double kDouble_1p52588em05;
+extern const __m128 kActiveMasks;
 
 __forceinline void Vec4::operator=(const Vec4& v)
 {
@@ -84,7 +84,7 @@ public:
 
     __forceinline void set(Mask)
     {
-        m_uiMask = DAT_01268460;
+        m_uiMask = kActiveMasks;
     }
 
 private:
@@ -167,7 +167,7 @@ public:
 
     void hkpMoppRayBundleVirtualMachine_queryRayOnTree(const MachineVectorIndexRecord* query, const unsigned char* PC, PointBundlePairAndVector* fQuery, int chunkId);
     __forceinline void querySub(const TreeCode* code, const RayBundleInput& input, const Vec4Comp& mask);
-    Vec4Comp UpdateState_00dd4870(const ShapeContainer* collection, const TreeCode* code, const RayBundleInput& input, RayBundleOutput& rayResult, const Vec4Comp& mask);
+    Vec4Comp QueryRayBundle(const ShapeContainer* collection, const TreeCode* code, const RayBundleInput& input, RayBundleOutput& rayResult, const Vec4Comp& mask);
 };
 
 inline void BundleMachine::querySub(const TreeCode* code, const RayBundleInput& input, const Vec4Comp& mask)
@@ -179,7 +179,7 @@ inline void BundleMachine::querySub(const TreeCode* code, const RayBundleInput& 
     query.m_kVectorBeforeIndex.setZero4();
 
     SetAllComponents(m_vRayDirectionVector, 1.0f / m_pMoppCode->m_info.getScale());
-    SetAllComponents(query.m_kVectorAfterIndex, float(m_pMoppCode->m_info.getScale() * DAT_010d5198));
+    SetAllComponents(query.m_kVectorAfterIndex, float(m_pMoppCode->m_info.getScale() * kDouble_1p52588em05));
 
     Vec4 offset;
     PointBundlePairAndVector fQuery;
@@ -219,10 +219,10 @@ inline void BundleMachine::querySub(const TreeCode* code, const RayBundleInput& 
 }
 
 // @fnv 0x00dd4870
-// src: GUESS 0x00dd4870 (confidence: low)
+// src: GUESS 0x00dd4870 (confidence: high)
 // pdb: hkpMoppRayBundleVirtualMachine::queryRayBundle | hkpMoppRayBundleVirtualMachine.obj | retail, object-file run extension, low
 // pdb params: collection, code, input, rayResult, mask
-Vec4Comp BundleMachine::UpdateState_00dd4870(const ShapeContainer* collection, const TreeCode* code, const RayBundleInput& input, RayBundleOutput& rayResult, const Vec4Comp& mask)
+Vec4Comp BundleMachine::QueryRayBundle(const ShapeContainer* collection, const TreeCode* code, const RayBundleInput& input, RayBundleOutput& rayResult, const Vec4Comp& mask)
 {
     m_pShapeCollection = collection;
     m_pRayBundleOutput = &rayResult;

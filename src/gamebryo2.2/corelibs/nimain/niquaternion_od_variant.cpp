@@ -3,14 +3,14 @@
 // produce (ebp frame in an /O2 unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 
 #include "niquaternion_decls.h"
-extern const unsigned int DAT_011a9e98[3];
+extern const unsigned int g_auiNextAxisTable[3];
 
 struct M3_
 {
-    void FUN_004b4660(unsigned int, float, float, float);
+    void SetCol(unsigned int, float, float, float);
 };
 
-struct FUN_004f0180_Class
+struct NiQuaternion_View
 {
     float w;
     float x;
@@ -21,11 +21,11 @@ struct FUN_004f0180_Class
 };
 
 // @fnv 0x004f0180
-// src: XBOX_PDB 0x004f0180
+// src: XBOX_DEBUG_PDB 0x004f0180
 // pdb: NiQuaternion::ToRotation | BSBipNode.obj | debug, upstream name already matches, high
 // pdb params: rot
 // pdb locals: tx, twy, tyz, twz, tz, txx, txy, tyy, txz, ty, twx, tzz
-void FUN_004f0180_Class::NiQuaternion_ToRotation(M3_* rot)
+void NiQuaternion_View::NiQuaternion_ToRotation(M3_* rot)
 {
     float tx;
     float twy;
@@ -54,7 +54,7 @@ void FUN_004f0180_Class::NiQuaternion_ToRotation(M3_* rot)
     tyz = tz * y;
     tzz = tz * z;
 
-    rot->FUN_004b4660(0, 1.0f - (tyy + tzz), txy + twz, txz - twy);
-    rot->FUN_004b4660(1, txy - twz, 1.0f - (txx + tzz), tyz + twx);
-    rot->FUN_004b4660(2, txz + twy, tyz - twx, 1.0f - (txx + tyy));
+    rot->SetCol(0, 1.0f - (tyy + tzz), txy + twz, txz - twy);
+    rot->SetCol(1, txy - twz, 1.0f - (txx + tzz), tyz + twx);
+    rot->SetCol(2, txz + twy, tyz - twx, 1.0f - (txx + tyy));
 }

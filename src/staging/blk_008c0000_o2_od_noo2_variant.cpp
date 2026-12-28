@@ -13,11 +13,11 @@
 
 #include <xmmintrin.h>
 // Aligned sphere: xyz center and radius in one SIMD vector.
-class __declspec(align(16)) FUN_006240d0
+class __declspec(align(16)) hkSphere
 {
   public:
     __m128 centerAndRadius;
-    FUN_006240d0();
+    hkSphere();
     void hkSphere_setPosition(const hkVector4&);
     void hkSphere_setRadius(float);
 };
@@ -30,16 +30,16 @@ struct Material8;
 struct Node8
 {
     Node8* NiAVObject_GetWorldRotate();
-    NiPoint3 FUN_004b4500(const NiPoint3&);
-    void FUN_004b4880(NiTransform*);
-    void FUN_004b46a0(NiMatrix3*);
+    NiPoint3 Transform_004b4500(const NiPoint3&);
+    void Invert_004b4880(NiTransform*);
+    void NiMatrix3_Inverse(NiMatrix3*);
     void NiAVObject_Update(const NiUpdateData&);
     NiPoint3* NiAVObject_GetWorldTranslate();
 };
 struct Form8
 {
     Link8* bhkNiCollisionObject_GetWorldObject();
-    Node8* FUN_0044ddc0();
+    Node8* GetFlags_0044ddc0_2();
 };
 struct Link8
 {
@@ -52,16 +52,16 @@ struct Material8
 };
 struct Controller8
 {
-    void FUN_008d0600(NiPoint3*, int);
+    void TESForm_ScalarDeletingDestructor(NiPoint3*, int);
 };
-struct FUN_008cc6f0
+struct ArrowProjectile_CollisionInfo
 {
     int mode;
     NiPoint3 target, end, direction;
     Ref8* victim;
     Node8* node;
     NiMatrix3 rotation;
-    FUN_008cc6f0();
+    ArrowProjectile_CollisionInfo();
 };
 struct Ref8
 {
@@ -366,7 +366,7 @@ struct Ref8
     unsigned int unk07c;
     unsigned int unk080;
     unsigned int unk084;
-    FUN_008cc6f0* state;
+    ArrowProjectile_CollisionInfo* state;
     int active;
     unsigned int unk090;
     unsigned int unk094;
@@ -383,18 +383,18 @@ struct Ref8
     unsigned char unk0c0;
     bool requested;
     unsigned short unk0c2;
-    Ref8* FUN_009306d0();
+    Ref8* GetCharController_009306d0();
     hkVector4* bhkCharacterProxy_GethkLinearVelocity();
     Node8* TESObjectREFR_Get3D();
-    Node8* PlayerCharacter_Get3D_00950bb0(int);
+    Node8* PlayerCharacter_Get3D(int);
     void CallProcessAt778();
     void* BSFile_GetDevice();
     int BGSSaveFormBuffer_GetForm();
     bool Actor_IsInCombat();
-    float FUN_00931d70();
+    float MobileObject_GetLooking();
     bool GetBlocked();
-    void* FUN_008d8520();
-    NiPoint3* FUN_00436aa0();
+    void* BSShaderNoLightingProperty_GetBaseTexture();
+    NiPoint3* GetAddTopicList_00436aa0();
     float GetActorHeight();
     void ArrowProjectile_Simulate(Ref8*);
     void ArrowProjectile_ApplyCollisionForce(NiPoint3, NiPoint3, Link8*);
@@ -405,20 +405,20 @@ struct Ref8
 };
 struct FloatSetting8
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 struct IntSetting8
 {
     unsigned int* Setting_Int();
 };
-extern FloatSetting8 DAT_011cf624;
-extern IntSetting8 DAT_011cf510;
-extern NiPoint3 DAT_011a9478, DAT_011f426c;
-extern NiMatrix3 DAT_011a9448;
-extern Ref8* DAT_011dea3c;
-extern float DAT_01085910, DAT_01085c58, DAT_010231a0, DAT_010162c0, DAT_0102226c, DAT_01047224;
-extern double DAT_010356f0, DAT_01011590;
-void FUN_00458620(void*, const void*);
+extern FloatSetting8 fDeathForceRangedDamageMax;
+extern IntSetting8 iArrowInventoryChance;
+extern NiPoint3 xg_11a9478_011a9478, ZERO_011f426c;
+extern NiMatrix3 IDENTITY_011a9448_2;
+extern Ref8* g_thePlayer_011dea3c_2;
+extern float xg_1085910_01085910, kFloat_m1024, kFloat_512_010231a0, kFloat_2_010162c0, kFloat_200_0102226c, kFloat_18;
+extern double kDouble_18, kDouble_2_01011590;
+void SetNiPoint3FromHkVector4_00458620(void*, const void*);
 void Script_SetActionFlag(int, void*, int);
 float RemapValueBySettings(float, int);
 void bhkForceController_RemoveForce(Node8*);
@@ -430,50 +430,50 @@ Node8* ArrowProjectile_PickSceneGraph(Node8*, NiPoint3, NiPoint3, float*, bool);
 Form8* FindFirstCollisionObject(Node8*);
 bool CombatUtilities_IsTargetWithinStrikeAngle(Ref8*, Ref8*, int);
 Link8* FindPhysicsBodyByLayer(Node8*, int);
-Link8* bhkUtilFunctions_GetClosestBody(Node8*, const FUN_006240d0*, bool);
-Form8* FUN_004b5a20(Form8*);
-Form8* FUN_0043b610(Node8*);
-unsigned int FUN_00487f50();
+Link8* bhkUtilFunctions_GetClosestBody(Node8*, const hkSphere*, bool);
+Form8* Getbhk(Form8*);
+Form8* GetbhkCollisionObject(Node8*);
+unsigned int Random_00487f50();
 
 // @fnv 0x008cba30
-// src: XBOX_PDB 0x008cba30
+// src: XBOX_DEBUG_PDB 0x008cba30
 // pdb: ArrowProjectile::CollideActor | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: aContactPoint, aContactNormal, apCollidee
 // pdb locals: velocity, dir, tmpRot, rb, origin, fpickLength, rotation, proot, parrow3D, btryHandleBlock, bsuccess, ptargetObject, bdead, p3d, fmagnitude, UpdateData, moveBack, loc, invertTrans, move, pcol, invertRot, location, pos ...
 void Ref8::ArrowProjectile_CollideActor(const NiPoint3* aContactPoint, const NiPoint3* aContactNormal, Ref8* apCollidee)
 {
-    state = new FUN_008cc6f0;
+    state = new ArrowProjectile_CollisionInfo;
     state->mode = 0;
     state->node = 0;
     state->victim = 0;
     state->end = *aContactNormal;
     state->target = *aContactPoint;
-    state->rotation = DAT_011a9448;
-    state->direction = DAT_011f426c;
-    if (FUN_009306d0())
+    state->rotation = IDENTITY_011a9448_2;
+    state->direction = ZERO_011f426c;
+    if (GetCharController_009306d0())
     {
-        hkVector4 direction(*FUN_009306d0()->bhkCharacterProxy_GethkLinearVelocity());
-        if (direction.getComponent(0).getReal() == -DAT_01085910)
+        hkVector4 direction(*GetCharController_009306d0()->bhkCharacterProxy_GethkLinearVelocity());
+        if (direction.getComponent(0).getReal() == -xg_1085910_01085910)
         {
             if (v1d0())
-                state->direction = v1d0()->NiAVObject_GetWorldRotate()->FUN_004b4500(DAT_011a9478 * angle);
+                state->direction = v1d0()->NiAVObject_GetWorldRotate()->Transform_004b4500(xg_11a9478_011a9478 * angle);
         }
         else
-            FUN_00458620(&state->direction, &direction);
+            SetNiPoint3FromHkVector4_00458620(&state->direction, &direction);
     }
     active = 1;
     if (apCollidee)
     {
         Node8* root = v1d0();
         if (actor && actor->v428())
-            actor->v428()->FUN_008d0600(apCollidee->v1f4(), 1);
+            actor->v428()->TESForm_ScalarDeletingDestructor(apCollidee->v1f4(), 1);
         state->victim = apCollidee;
         if (apCollidee)
             apCollidee->CallProcessAt778();
         Script_SetActionFlag(BGSSaveFormBuffer_GetForm(), state->victim->BSFile_GetDevice(), 0x100);
         if (actor)
         {
-            if (actor != DAT_011dea3c && !actor->Actor_IsInCombat())
+            if (actor != g_thePlayer_011dea3c_2 && !actor->Actor_IsInCombat())
                 goto sceneReady;
             bool blocked = apCollidee->v22c(0);
             if (!blocked && apCollidee->v22c(0) && (!apCollidee->v21c() || apCollidee->v38c()))
@@ -481,14 +481,14 @@ void Ref8::ArrowProjectile_CollideActor(const NiPoint3* aContactPoint, const NiP
                 Node8* scene = apCollidee->TESObjectREFR_Get3D();
                 if (scene)
                 {
-                    float setting = RemapValueBySettings(*DAT_011cf624.Setting_Float_00403e20(), 1);
+                    float setting = RemapValueBySettings(*fDeathForceRangedDamageMax.Float_00403e20(), 1);
                     bhkForceController_RemoveForce(scene);
                     bhkWorld_SetMotion(scene, 1, 1, 0, 1);
                     NiUpdateData zero(0.0f, false, false);
                     scene->NiAVObject_Update(zero);
-                    NiPoint3 offset = root->NiAVObject_GetWorldRotate()->FUN_004b4500(DAT_011a9478);
+                    NiPoint3 offset = root->NiAVObject_GetWorldRotate()->Transform_004b4500(xg_11a9478_011a9478);
                     offset.Unitize_004a0c10();
-                    offset = *v1f4() + (offset * DAT_01085c58);
+                    offset = *v1f4() + (offset * kFloat_m1024);
                     hkVector4 position;
                     NI2HK(&position, &offset);
                     SetCollisionScale(scene, position, setting, 0);
@@ -498,30 +498,30 @@ void Ref8::ArrowProjectile_CollideActor(const NiPoint3* aContactPoint, const NiP
     sceneReady:
         Link8* linked = 0;
         Node8* victimScene;
-        if (apCollidee == DAT_011dea3c)
-            victimScene = DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(0);
+        if (apCollidee == g_thePlayer_011dea3c_2)
+            victimScene = g_thePlayer_011dea3c_2->PlayerCharacter_Get3D(0);
         else
             victimScene = apCollidee->TESObjectREFR_Get3D();
-        float range = DAT_010231a0;
+        float range = kFloat_512_010231a0;
         NiPoint3 direction;
         NiMatrix3 pitch;
         NiMatrix3 heading;
         pitch.MakeZRotation(v2bc(0));
-        heading.MakeXRotation(FUN_00931d70());
+        heading.MakeXRotation(MobileObject_GetLooking());
         pitch = pitch.operator*(heading);
         pitch.GetCol(1, direction);
         NiPoint3_UnitizeVector(&direction);
-        NiPoint3 ray = *v1f4() - (direction * range).ProcessAndReturnValue_0053d280(DAT_010162c0);
+        NiPoint3 ray = *v1f4() - (direction * range).Divide_0053d280_2(kFloat_2_010162c0);
         bool found = false;
         Node8* hit = ArrowProjectile_PickSceneGraph(apCollidee->v1d0(), ray, direction, &range, !apCollidee->v22c(1));
         if (hit)
         {
-            NiPoint3 scaled = direction * (float)(range + DAT_010356f0);
+            NiPoint3 scaled = direction * (float)(range + kDouble_18);
             NiTransform transform;
-            hit->NiAVObject_GetWorldRotate()->FUN_004b4880(&transform);
-            state->target = transform.ComputeValue_00524c40(ray + scaled);
+            hit->NiAVObject_GetWorldRotate()->Invert_004b4880(&transform);
+            state->target = transform.position_00524c40(ray + scaled);
             NiMatrix3 inverse;
-            hit->NiAVObject_GetWorldRotate()->FUN_004b46a0(&inverse);
+            hit->NiAVObject_GetWorldRotate()->NiMatrix3_Inverse(&inverse);
             state->rotation = inverse.operator*(*reinterpret_cast<NiMatrix3*>(root->NiAVObject_GetWorldRotate()));
             state->node = hit;
             Form8* form = FindFirstCollisionObject(hit);
@@ -530,20 +530,20 @@ void Ref8::ArrowProjectile_CollideActor(const NiPoint3* aContactPoint, const NiP
             found = true;
         }
         bool overrideHit = false;
-        if (apCollidee->GetBlocked() && apCollidee->FUN_008d8520() && CombatUtilities_IsTargetWithinStrikeAngle(apCollidee, this, 0))
+        if (apCollidee->GetBlocked() && apCollidee->BSShaderNoLightingProperty_GetBaseTexture() && CombatUtilities_IsTargetWithinStrikeAngle(apCollidee, this, 0))
         {
-            NiPoint3 position = *apCollidee->FUN_00436aa0();
-            float top = apCollidee->GetActorHeight() / DAT_01011590 + position.z;
+            NiPoint3 position = *apCollidee->GetAddTopicList_00436aa0();
+            float top = apCollidee->GetActorHeight() / kDouble_2_01011590 + position.z;
             if (top <= aContactPoint->z)
                 overrideHit = true;
         }
         if (!found || overrideHit)
         {
-            FUN_006240d0 bound;
+            hkSphere bound;
             hkVector4 center;
             NI2HK(&center, aContactPoint);
             bound.hkSphere_setPosition(center);
-            bound.hkSphere_setRadius(DAT_0102226c);
+            bound.hkSphere_setRadius(kFloat_200_0102226c);
             Link8* candidate = 0;
             if (overrideHit)
                 candidate = FindPhysicsBodyByLayer(victimScene, 7);
@@ -552,16 +552,16 @@ void Ref8::ArrowProjectile_CollideActor(const NiPoint3* aContactPoint, const NiP
             if (candidate)
             {
                 linked = candidate;
-                Form8* object = FUN_004b5a20(linked->Bipedanim_GetReferenceFlagsOrZero());
+                Form8* object = Getbhk(linked->Bipedanim_GetReferenceFlagsOrZero());
                 if (object)
                 {
-                    hit = object->FUN_0044ddc0();
-                    NiPoint3 scaled = direction * DAT_01047224;
+                    hit = object->GetFlags_0044ddc0_2();
+                    NiPoint3 scaled = direction * kFloat_18;
                     NiTransform transform;
-                    hit->NiAVObject_GetWorldRotate()->FUN_004b4880(&transform);
-                    state->target = transform.ComputeValue_00524c40(*hit->NiAVObject_GetWorldTranslate() + scaled);
+                    hit->NiAVObject_GetWorldRotate()->Invert_004b4880(&transform);
+                    state->target = transform.position_00524c40(*hit->NiAVObject_GetWorldTranslate() + scaled);
                     NiMatrix3 inverse;
-                    hit->NiAVObject_GetWorldRotate()->FUN_004b46a0(&inverse);
+                    hit->NiAVObject_GetWorldRotate()->NiMatrix3_Inverse(&inverse);
                     state->rotation = inverse.operator*(*reinterpret_cast<NiMatrix3*>(root->NiAVObject_GetWorldRotate()));
                     state->node = hit;
                 }
@@ -573,10 +573,10 @@ void Ref8::ArrowProjectile_CollideActor(const NiPoint3* aContactPoint, const NiP
             }
         }
         if (linked)
-            ArrowProjectile_ApplyCollisionForce(*aContactPoint, root->NiAVObject_GetWorldRotate()->FUN_004b4500(DAT_011a9478), linked);
+            ArrowProjectile_ApplyCollisionForce(*aContactPoint, root->NiAVObject_GetWorldRotate()->Transform_004b4500(xg_11a9478_011a9478), linked);
         if (state->node)
         {
-            Form8* form = FUN_0043b610(state->node);
+            Form8* form = GetbhkCollisionObject(state->node);
             Link8* object = form ? form->bhkNiCollisionObject_GetWorldObject() : 0;
             Material8* material = object ? object->bhkWorldObject_GetShape() : 0;
             if (material)
@@ -605,7 +605,7 @@ void Ref8::ArrowProjectile_CollideActor(const NiPoint3* aContactPoint, const NiP
         }
         else
         {
-            if (!DialoguePackage_GetCurrentDialogItem() && FUN_00487f50() % 100 < *DAT_011cf510.Setting_Int())
+            if (!DialoguePackage_GetCurrentDialogItem() && Random_00487f50() % 100 < *iArrowInventoryChance.Setting_Int())
             {
                 apCollidee->v190(BGSSaveFormBuffer_GetForm(), 0, 1);
                 requested = true;

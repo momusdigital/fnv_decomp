@@ -13,29 +13,29 @@
 #include "../../include/NiPoint3.h"
 #include "../../include/NiPoint3.h"
 
-extern int DAT_011ad14c;
-struct FUN_00b14ae0_class
+extern int g_iFrondBranchLevel;
+struct ComputeHighLevelVertexWeight_Class
 {
     float CIdvBranch_ComputeHighLevelVertexWeight(int id, float a, float b);
 };
-unsigned int __cdecl FUN_00ec7c56(void);
-struct FUN_00b15170
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
+struct D3DXShader_CFragmentRegisterAllocator
 {
     char m_00[0xc];
     char* m_0c;
     char* m_10;
     char* GetElement(unsigned int a);
 };
-struct FUN_00b2a180
+struct DotProduct_Class
 {
     float a;
     float b;
     float c;
     float Dot(const NiPoint3& point);
 };
-double __cdecl FUN_00ec6054(double);
-extern double __cdecl FUN_00eca190(double value);
-struct This : FUN_00b2a180
+double __cdecl SquareRoot(double);
+extern double __cdecl ArcCosine(double value);
+struct This : DotProduct_Class
 {
     float CVec3_AngleBetween(const NiPoint3& cVec);
 };
@@ -56,12 +56,12 @@ struct State
     float upper;
     int count;
 };
-extern State* DAT_011f8bf4;
-struct GlobalObject_00b3f100
+extern State* g_pBranchTreeSettings;
+struct CIdvRandom_GlobalObject
 {
-    float FUN_00b3f130(float, float);
+    float GetUniform(float, float);
 };
-extern GlobalObject_00b3f100 g_011f8c05;
+extern CIdvRandom_GlobalObject g_kBranchRandom;
 struct Link
 {
     Link* next;
@@ -79,12 +79,12 @@ struct B4230Point3
 
     float FastSqrt() const;
 };
-// FUN_00b14b10 - blends the first argument towards zero by the second one
+// LerpTowardZero - blends the first argument towards zero by the second one
 // (value - value * factor).  The double literal 0.0 is what makes MSVC 2008
 // build the x87 register-to-register multiply instead of the memory-operand one.
-struct FUN_00b14b10_class
+struct LerpTowardZero_Class
 {
-    float UpdateState_00b14b10(float value, float factor);
+    float LerpTowardZero(float value, float factor);
 };
 struct b14_sub
 {
@@ -107,7 +107,7 @@ struct b14_ctx
     float unk30;
     void CIdvBranch_ComputeVolume();
 };
-struct FUN_00b14be0_cls;
+struct FindSegment_Class;
 struct SegmentEntry
 {
     int unk00;
@@ -134,7 +134,7 @@ struct OutPair
     int idx;
     float t;
 };
-struct FUN_00b14be0_cls
+struct FindSegment_Class
 {
     int unk00;
     int unk04;
@@ -148,7 +148,7 @@ struct FUN_00b14be0_cls
     int m_24;
     void FindSegment(OutPair* out, float v);
 };
-float __cdecl Branch_UpdateState_00b15110(Link* link);
+float __cdecl AccumulateParentChainBlend(Link* link);
 // The class that owns ProjectOntoLine (in the game it derives from the vector
 // class, so `this` points at the three floats a, b and c).
 struct MyThis
@@ -156,12 +156,12 @@ struct MyThis
     float a, b, c;
     NiPoint3* ProjectOntoLine(NiPoint3* out, NiPoint3* a, NiPoint3* b, NiPoint3* c);
 };
-extern unsigned int __cdecl FUN_00ec7c56(void);
+extern unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
 struct NiPoint3x
 {
     float x, y, z;
 };
-struct S_00b14280_Entry
+struct IsPointClearOfEntries_Entry
 {
     int unk00;
     int unk04;
@@ -185,40 +185,40 @@ struct S_00b14280_Entry
     float m_ucHighNibble;
     int unk50;
 };
-struct S_00b14280_Entries
+struct IsPointClearOfEntries_Entries
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00b14280_Entry* m_pRayStart;
-    S_00b14280_Entry* m_kRayEnd;
+    IsPointClearOfEntries_Entry* m_pRayStart;
+    IsPointClearOfEntries_Entry* m_kRayEnd;
 };
-struct S_00b14280_Obj
+struct IsPointClearOfEntries_Class
 {
     int unk00;
     NiPoint3x m_pos;
 };
-struct S_00b14280_List
+struct IsPointClearOfEntries_List
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00b14280_Obj** m_pRayStart;
-    S_00b14280_Obj** m_kRayEnd;
+    IsPointClearOfEntries_Class** m_pRayStart;
+    IsPointClearOfEntries_Class** m_kRayEnd;
 };
-struct S_00b14280_State
+struct IsPointClearOfEntries_State
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S_00b14280_Entries m_entries;
+    IsPointClearOfEntries_Entries m_entries;
     int unk24;
     float m_threshold;
 };
-struct S_00b14280_This
+struct IsPointClearOfEntries_Class_00b14280
 {
-    bool IsPointClearOfEntries(const NiPoint3x& pt, unsigned int index, S_00b14280_List* list);
+    bool IsPointClearOfEntries(const NiPoint3x& pt, unsigned int index, IsPointClearOfEntries_List* list);
 };
 
 
@@ -237,21 +237,21 @@ NiPoint3 NiPoint3::Cross(const NiPoint3& pt) const
     return NiPoint3(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
 }
 
-extern float runtimeInitializationFloat4160;
-extern const double DAT_010a4d90;
-extern int __cdecl FUN_00ecadb8();
-extern const double DAT_01029790;
+extern float NI_TWO_PI_011f8c14;
+extern const double kDouble_57p2958;
+extern int __cdecl GetRandomNumber_00ecadb8();
+extern const double g_C273D0RandMax_01029790;
 // src: GUESS 0x00b14e90 (confidence: high)
 inline float __cdecl Branch_GetRandomFloatInRange(float lower, float upper)
 {
-    float fraction = FUN_00ecadb8() / DAT_01029790;
+    float fraction = GetRandomNumber_00ecadb8() / g_C273D0RandMax_01029790;
     float range = upper - lower;
     return fraction * range + lower;
 }
 
 inline float radians(float degrees)
 {
-    return degrees / DAT_010a4d90;
+    return degrees / kDouble_57p2958;
 }
 
 struct CreationValues
@@ -277,7 +277,7 @@ struct OutputIterator
     int operator-(const OutputIterator& other) const
     {
         if (!owner || owner != other.owner)
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return position - other.position;
     }
     OutputIterator& operator+=(int offset);
@@ -330,7 +330,7 @@ struct CreationValuesVector
         return begin() + offset;
     }
 // src: GUESS 0x00b15280 (confidence: low)
-    void UpdateFields_00b15280(CreationValues* values)
+    void push_back(CreationValues* values)
     {
         unsigned used = size();
         if (used < capacity())
@@ -347,7 +347,7 @@ struct CreationValuesVector
 inline OutputIterator::OutputIterator(CreationValues* ptr, CreationValuesVector* object) : owner(0), position(ptr)
 {
     if (!object || ptr < object->first || ptr > object->last)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     owner = object->owner;
 }
 
@@ -356,12 +356,12 @@ inline OutputIterator& OutputIterator::operator+=(int offset)
     IteratorProxy* proxy = owner;
     CreationValuesVector* container = proxy ? proxy->container : 0;
     if (!container)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     CreationValues* candidate = position + offset;
     CreationValues* lower = container->first;
     CreationValues* upper = container->last;
     if (candidate < lower || candidate > upper)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     position = candidate;
     return *this;
 }
@@ -411,7 +411,7 @@ struct ParticleEmitter
 };
 
 // @fnv 0x00b14ca0
-// src: COMMUNITY 0x00b14ca0
+// src: XBOX_RETAIL_PDB 0x00b14ca0
 // pdb: CIdvBranch::ComputeFlareEntries | Branch.obj | retail, upstream name already matches, high
 // pdb params: sInfo
 // pdb locals: fInitialAngle, fBalanceAngle, i, sFlare
@@ -419,14 +419,14 @@ void ParticleEmitter::CIdvBranch_ComputeFlareEntries(CreationSettings* sInfo)
 {
     if (sInfo->count != 0)
     {
-        float initial = Branch_GetRandomFloatInRange(0.0f, runtimeInitializationFloat4160);
-        float perStep = runtimeInitializationFloat4160 / (float)sInfo->count;
+        float initial = Branch_GetRandomFloatInRange(0.0f, NI_TWO_PI_011f8c14);
+        float perStep = NI_TWO_PI_011f8c14 / (float)sInfo->count;
         for (int i = 0; i < sInfo->count; ++i)
         {
             CreationValues values = {0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f};
             values.angle = (float)i * Branch_GetRandomFloatInRange(sInfo->interval * perStep, perStep) + initial;
-            if (values.angle > runtimeInitializationFloat4160)
-                values.angle -= runtimeInitializationFloat4160;
+            if (values.angle > NI_TWO_PI_011f8c14)
+                values.angle -= NI_TWO_PI_011f8c14;
             values.forward = sInfo->forward;
             values.magnitude = sInfo->verticalDeviation;
             values.spread =
@@ -434,7 +434,7 @@ void ParticleEmitter::CIdvBranch_ComputeFlareEntries(CreationSettings* sInfo)
             values.vertical = Branch_GetRandomFloatInRange(sInfo->vertical - sInfo->verticalRange,
                                            sInfo->vertical + sInfo->verticalRange);
             values.sideways = Branch_GetRandomFloatInRange(sInfo->tilt - sInfo->sideways, sInfo->tilt + sInfo->sideways);
-            channel.UpdateFields_00b15280(&values);
+            channel.push_back(&values);
         }
     }
 }
@@ -478,23 +478,23 @@ struct FNV_scratch_t
     int a00, a04, a08, a0c, a10, a14, a18, a1c;
 };
 
-struct FUN_00b151a0_class
+struct ReleaseArrayAndBuffer_Class
 {
     void* m_p00;
-    void ReleaseStorage_00b1fca0();
-    void UpdateFields_00b151a0();
+    void ReleaseVectorStorage();
+    void ReleaseArrayAndBuffer();
 };
 
 // @fnv 0x00b151a0
-// src: GUESS 0x00b151a0 (confidence: low)
+// src: GUESS 0x00b151a0 (confidence: medium)
 // pdb: D3DXShader::CAssembler::NonNull | cassembler.obj | retail, object-file run extension, low
 // pdb note: debug build links it to D3DXShader::CFragmentRegisterAllocator::GetElements
 // pdb params: pNode
-void FUN_00b151a0_class::UpdateFields_00b151a0()
+void ReleaseArrayAndBuffer_Class::ReleaseArrayAndBuffer()
 {
     {
         FNV_scratch_t tmp;
-        this->ReleaseStorage_00b1fca0();
+        this->ReleaseVectorStorage();
     }
     {
         void* q = this->m_p00;
@@ -502,16 +502,16 @@ void FUN_00b151a0_class::UpdateFields_00b151a0()
     }
 }
 
-extern double __cdecl FUN_00eca060(double);
-extern double __cdecl FUN_00ec9f30(double);
-extern double __cdecl FUN_00eca190(double);
-extern const double DAT_010a4d90;
-extern double __cdecl FUN_00ec9ac0(double, double);
+extern double __cdecl Sine(double);
+extern double __cdecl Cosine(double);
+extern double __cdecl ArcCosine(double);
+extern const double kDouble_57p2958;
+extern double __cdecl Power_00ec9ac0(double, double);
 extern double __cdecl fabs(double);
-extern float runtimeInitializationFloat4160, DAT_010a54a0, DAT_010a549c, DAT_010a5498;
+extern float NI_TWO_PI_011f8c14, kFloat_m180, kFloat_0p85, kFloat_0p0111111;
 inline float BranchPower(float a, float b)
 {
-    return (float)(double)(float)FUN_00ec9ac0(a, b);
+    return (float)(double)(float)Power_00ec9ac0(a, b);
 }
 inline float BranchAbsolute(float a)
 {
@@ -519,7 +519,7 @@ inline float BranchAbsolute(float a)
 }
 inline float BranchFalloff(float p)
 {
-    return 1.0f - DAT_010a5498 * p;
+    return 1.0f - kFloat_0p0111111 * p;
 }
 inline float BranchInterpolate(float a, float b, float t)
 {
@@ -527,7 +527,7 @@ inline float BranchInterpolate(float a, float b, float t)
 }
 inline float BranchDegrees(float a)
 {
-    return a * DAT_010a4d90;
+    return a * kDouble_57p2958;
 }
 struct CRotTransform;
 struct BranchPoint
@@ -538,10 +538,10 @@ struct BranchPoint
     BranchPoint(float a, float b, float c) : x(a), y(b), z(c)
     {}
 // src: COMMUNITY 0x00b12790
-    void Normalize_00b12790()
+    void CVec3_Normalize()
     {
         float magnitude = x * x + y * y + z * z;
-        float inverse = 1.0f / (float)FUN_00ec6054(magnitude);
+        float inverse = 1.0f / (float)SquareRoot(magnitude);
         x *= inverse;
         y *= inverse;
         z *= inverse;
@@ -558,9 +558,9 @@ struct BranchPoint
             dot = -1.0f;
         if (dot > 1.0)
             dot = 1.0f;
-        return (float)FUN_00eca190(dot);
+        return (float)ArcCosine(dot);
     }
-    BranchPoint FUN_00b12810(const BranchPoint& p)
+    BranchPoint Cross_fnv(const BranchPoint& p)
     {
         return BranchPoint(p.y * z - p.z * y, p.z * x - p.x * z, p.x * y - p.y * x);
     }
@@ -661,13 +661,13 @@ struct BranchMesh
     }
     void CIndexedGeometry_AddStrip(int, unsigned short*, unsigned short);
 };
-struct FUN_00b130a0
+struct ConstructVectorsAndMatrix_Class
 {
     BranchPoint direction, position;
     float radius;
     CRotTransform matrix;
     float distance, weight;
-    FUN_00b130a0()
+    ConstructVectorsAndMatrix_Class()
     {
         direction.x = direction.y = direction.z = 0.0f;
         BranchPoint* point = &position;
@@ -676,34 +676,34 @@ struct FUN_00b130a0
 };
 struct BranchRandom
 {
-    float FUN_00b3f130(float, float);
+    float GetUniform(float, float);
     void Reseed(unsigned int);
 };
-extern BranchRandom DAT_011f8c05;
-extern BranchPoint DAT_011f8c08;
+extern BranchRandom g_kBranchRandom_011f8c05;
+extern BranchPoint g_kBranchReferenceAxis;
 struct BranchTransform
 {
     float x, y, z;
-    BranchPoint FUN_00b12890(const CRotTransform& cTransform)
+    BranchPoint TransformByMatrix(const CRotTransform& cTransform)
     {
         return BranchPoint(cTransform.m20 * z + (cTransform.m10 * y + cTransform.m_afData * x), cTransform.m21 * z + (cTransform.m11 * y + cTransform.m01 * x),
                            cTransform.m22 * z + (cTransform.m12 * y + cTransform.m02 * x));
     }
 };
-extern BranchTransform DAT_011f8c40;
+extern BranchTransform g_kBranchForwardAxis;
 struct BranchManager
 {
     bool GetByteAtOffset4C();
     int CFrondEngine_GetLevel();
     void CFrondEngine_AddGuideVertex();
-    void UpdateFields_00b18a60(BranchPoint, CRotTransform, float, unsigned int);
+    void AppendGuideVertex(BranchPoint, CRotTransform, float, unsigned int);
     void CFrondEngine_EndGuide(float);
 };
-extern BranchManager* DAT_011f8c00;
-extern unsigned int DAT_011f8bfc;
-extern bool DAT_011f8c04, DAT_011ad148;
-extern BranchConfig** DAT_011f8c5c;
-extern BranchConfig** DAT_011f8c60;
+extern BranchManager* g_pFrondEngine;
+extern unsigned int g_uiNextWindGroup;
+extern bool g_bFrondLevelOverride, g_bBuildLastLevelBranches;
+extern BranchConfig** g_ppBranchLevelFirst;
+extern BranchConfig** g_ppBranchLevelLast;
 struct BranchConfigList
 {
     int unk00, unk04, unk08;
@@ -713,16 +713,16 @@ struct BranchConfigList
     BranchConfig*& GetElement(unsigned int index)
     {
         if (index >= (unsigned int)(end - begin))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return begin[index];
     }
 };
-extern BranchConfigList DAT_011f8c50;
-extern float runtimeInitializationFloat4160, DAT_010a54a0, DAT_010a549c, DAT_010a5498;
-extern const double DAT_010a4d90, DAT_01066808;
-extern double __cdecl FUN_00ec9ac0(double, double);
+extern BranchConfigList g_kBranchLevelSettingsVector;
+extern float NI_TWO_PI_011f8c14, kFloat_m180, kFloat_0p85, kFloat_0p0111111;
+extern const double kDouble_57p2958, kDouble_90;
+extern double __cdecl Power_00ec9ac0(double, double);
 extern double __cdecl fabs(double);
-extern float runtimeInitializationFloat4160, DAT_010a54a0, DAT_010a549c, DAT_010a5498;
+extern float NI_TWO_PI_011f8c14, kFloat_m180, kFloat_0p85, kFloat_0p0111111;
 struct CIdvBranch;
 struct BranchChild
 {
@@ -745,7 +745,7 @@ struct BranchIterator
     int operator-(const BranchIterator& other) const
     {
         if (!proxy || proxy != other.proxy)
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return position - other.position;
     }
 };
@@ -775,12 +775,12 @@ struct BranchChildren
     {
         return BranchIterator(end, this);
     }
-    void InsertFilledElements_00b21e00(BranchIterator, unsigned int, const BranchChild&);
+    void InsertFilledElements(BranchIterator, unsigned int, const BranchChild&);
 // src: GUESS 0x00b1fab0 (confidence: low)
-    BranchIterator UpdateState_00b1fab0(BranchIterator where, const BranchChild& value)
+    BranchIterator InsertFrondPoint(BranchIterator where, const BranchChild& value)
     {
         int offset = size() == 0 ? 0 : where - Begin();
-        InsertFilledElements_00b21e00(where, 1, value);
+        InsertFilledElements(where, 1, value);
         return Begin() + offset;
     }
 // src: GUESS 0x00b1e4c0 (confidence: medium)
@@ -795,20 +795,20 @@ struct BranchChildren
             end = oldEnd + 1;
         }
         else
-            UpdateState_00b1fab0(End(), value);
+            InsertFrondPoint(End(), value);
     }
 };
 inline BranchIterator::BranchIterator(BranchChild* p, BranchChildren* v) : proxy(0), position(p)
 {
     if (!v || v->begin > p || p > v->end)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     proxy = v->unk00;
 }
 struct BranchLeaves
 {
     void std_vector_clear();
 };
-extern BranchLeaves DAT_011f8c80;
+extern BranchLeaves g_kPlacedLeafVector;
 // src: COMMUNITY 0x00b13000
 inline BranchPoint* __cdecl VecInterpolate(BranchPoint* out, const BranchPoint* a, const BranchPoint* b, float t)
 {
@@ -821,12 +821,12 @@ inline BranchPoint* __cdecl VecInterpolate(BranchPoint* out, const BranchPoint* 
     return out;
 }
 // pdb: class CIdvBranch, size 0x40 (here 0x50), 10 members
-struct CIdvBranch // src: XBOX_DEBUG_PDB 0x00b10dc0 (first debug link of 2 high-tier links to its methods; old: FUN_00b10dc0)
+struct CIdvBranch // src: XBOX_DEBUG_PDB 0x00b10dc0 (first debug link of 2 high-tier links to its methods; old: CIdvBranch)
 {
     int unk00;
     float time;
     BranchChildren childList;
-    FUN_00b130a0* entries;
+    ConstructVectorsAndMatrix_Class* entries;
     int entryCount;
     unsigned short type, unk2a;
     unsigned int firstVertex;
@@ -837,12 +837,12 @@ struct CIdvBranch // src: XBOX_DEBUG_PDB 0x00b10dc0 (first debug link of 2 high-
     void CIdvBranch_BuildBlossomVectors();
     void CIdvBranch_ComputeFlareEntries(BranchConfig*);
     float ComputeHighLevelVertexWeight(int, float, float);
-    float UpdateState_00b14b10(float, float);
-    void ProcessEntries_00b14450(FUN_00b130a0*, float, float, unsigned short, BranchMesh*, const BranchPoint&, float, unsigned int,
+    float LerpTowardZero(float, float);
+    void BuildCrossSection(ConstructVectorsAndMatrix_Class*, float, float, unsigned short, BranchMesh*, const BranchPoint&, float, unsigned int,
                       float, int);
     void CIdvBranch_ComputeBranchNormals(BranchMesh*, unsigned short);
     void FindSegment(BranchChild*, float);
-    void CIdvBranch_ComputeBud(CIdvBranch*, float, int, BranchPoint*, float, const CRotTransform*, FUN_00b130a0*, void*, float,
+    void CIdvBranch_ComputeBud(CIdvBranch*, float, int, BranchPoint*, float, const CRotTransform*, ConstructVectorsAndMatrix_Class*, void*, float,
                       unsigned int);
     void CIdvBranch_ComputeVolume();
     void CIdvBranch_Compute(unsigned int, float, int, const BranchPoint&, float, float, const CRotTransform&,
@@ -865,8 +865,8 @@ inline CRotTransform CRotTransform::Multiply(const CRotTransform& a)
 // src: XBOX_RETAIL_PDB 0x00b12ec0
 inline void CRotTransform::RotateAxisFromIdentity(float fAngle, BranchPoint cAxis)
 {
-    float sine = (float)FUN_00eca060((float)(fAngle / DAT_010a4d90));
-    float cosine = (float)FUN_00ec9f30((float)(fAngle / DAT_010a4d90));
+    float sine = (float)Sine((float)(fAngle / kDouble_57p2958));
+    float cosine = (float)Cosine((float)(fAngle / kDouble_57p2958));
     float complement = 1.0f - cosine;
     float x = cAxis.x, y = cAxis.y, z = cAxis.z;
     m_afData = complement * x * x + cosine;
@@ -883,8 +883,8 @@ inline void CRotTransform::RotateAxisFromIdentity(float fAngle, BranchPoint cAxi
 inline void CRotTransform::RotateAxis(float fAngle, BranchPoint cAxis)
 {
     CRotTransform rotation;
-    float sine = (float)FUN_00eca060((float)(fAngle / DAT_010a4d90));
-    float cosine = (float)FUN_00ec9f30((float)(fAngle / DAT_010a4d90));
+    float sine = (float)Sine((float)(fAngle / kDouble_57p2958));
+    float cosine = (float)Cosine((float)(fAngle / kDouble_57p2958));
     float complement = 1.0f - cosine;
     float x = cAxis.x, y = cAxis.y, z = cAxis.z;
     rotation.m_afData = complement * x * x + cosine;
@@ -902,10 +902,10 @@ inline void CRotTransform::RotateAxis(float fAngle, BranchPoint cAxis)
 inline void CRotTransform::RotateYZ(float fYangle, float fZangle)
 {
     CRotTransform rotation;
-    float c1 = (float)FUN_00ec9f30((float)(fYangle / DAT_010a4d90));
-    float s1 = (float)FUN_00eca060((float)(fYangle / DAT_010a4d90));
-    float c2 = (float)FUN_00ec9f30((float)(fZangle / DAT_010a4d90));
-    float s2 = (float)FUN_00eca060((float)(fZangle / DAT_010a4d90));
+    float c1 = (float)Cosine((float)(fYangle / kDouble_57p2958));
+    float s1 = (float)Sine((float)(fYangle / kDouble_57p2958));
+    float c2 = (float)Cosine((float)(fZangle / kDouble_57p2958));
+    float s2 = (float)Sine((float)(fZangle / kDouble_57p2958));
     rotation.m_afData = c1 * c2;
     rotation.m01 = c1 * s2;
     rotation.m02 = -s1;
@@ -918,7 +918,7 @@ inline void CRotTransform::RotateYZ(float fYangle, float fZangle)
     *this = rotation.Multiply(*this);
 }
 // @fnv 0x00b11050
-// src: COMMUNITY 0x00b11050
+// src: XBOX_RETAIL_PDB 0x00b11050
 // pdb: CIdvBranch::Compute | Branch.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: nSeed, fSize, nLevel, cBasePos, fPercentOfParent, fCombinedPercentOfParent, cBaseTransform, cZAxis, pBranchGeometry, vLeaves, fWindWeight, nWindGroup, fParentRadius
 // pdb locals: cTile, bFrond, fFlexibility, sInfo, fLength, fSegmentLength, fGravity, fTileOffset, fAzimuth, fStartAngle, fRadius, fFirstRadius, pFirstVertex, cAdjustmentAxis, bChildrenAreBuds, fFacingFactor, cTransformAdjustment, fGravityAngle, fCrossSectionWeight, fRunningLength, nNumChildBranches, fGravityProfile, fAzimuthDisturbance, pLastVertex ...
@@ -926,13 +926,13 @@ void CIdvBranch::CIdvBranch_Compute(unsigned int nSeed, float fSize, int nLevel,
                                 float fCombinedPercentOfParent, const CRotTransform& cBaseTransform, const BranchPoint& cZAxis,
                                 BranchMesh* pBranchGeometry, void* vLeaves, float fWindWeight, unsigned int nWindGroup, float fParentRadius)
 {
-    bool animation = DAT_011f8c00->GetByteAtOffset4C() && nLevel >= DAT_011f8c00->CFrondEngine_GetLevel();
-    if (nLevel == DAT_011ad14c)
-        nWindGroup = DAT_011f8bfc++;
+    bool animation = g_pFrondEngine->GetByteAtOffset4C() && nLevel >= g_pFrondEngine->CFrondEngine_GetLevel();
+    if (nLevel == g_iFrondBranchLevel)
+        nWindGroup = g_uiNextWindGroup++;
     if (nLevel == 0)
         CIdvBranch_BuildBlossomVectors();
     float thickness;
-    BranchConfig* material = DAT_011f8c50.GetElement(nLevel);
+    BranchConfig* material = g_kBranchLevelSettingsVector.GetElement(nLevel);
     if (!animation)
         firstVertex = pBranchGeometry->GetVertices();
     time = fPercentOfParent;
@@ -940,26 +940,26 @@ void CIdvBranch::CIdvBranch_Compute(unsigned int nSeed, float fSize, int nLevel,
         CIdvBranch_ComputeFlareEntries(material);
     float angle = material->length->CIdvBezierSpline_Evaluate(fPercentOfParent) * fSize;
     float radius = angle / material->segments;
-    float base = DAT_011f8c05.FUN_00b3f130(DAT_010a54a0, 180.0f);
+    float base = g_kBranchRandom_011f8c05.GetUniform(kFloat_m180, 180.0f);
     float config = material->base->CIdvBezierSpline_Evaluate(fPercentOfParent);
     float managed = material->bend->CIdvBezierSpline_Evaluate(fPercentOfParent);
     float length = material->thickness->CIdvBezierSpline_Evaluate(fPercentOfParent) * fSize;
     thickness = material->material->CIdvBezierSpline_Evaluate(fPercentOfParent);
     type = (unsigned short)material->sides;
     float step = material->animate ? base + 0.5 + fPercentOfParent : 0.0;
-    BranchPoint shape(material->fixedWidth ? material->width : material->width * length * runtimeInitializationFloat4160,
+    BranchPoint shape(material->fixedWidth ? material->width : material->width * length * NI_TWO_PI_011f8c14,
                       material->fixedHeight ? material->height : angle / fSize * material->height,
                       (childList.size() + nSeed) % 2 == 0 ? material->twist : -material->twist);
     float bend = material->radius->CIdvBezierSpline_Evaluate(0.0f) * length;
-    if (fParentRadius > 0.0 && bend > fParentRadius * DAT_010a549c)
+    if (fParentRadius > 0.0 && bend > fParentRadius * kFloat_0p85)
     {
-        bend = fParentRadius * DAT_010a549c;
+        bend = fParentRadius * kFloat_0p85;
         length = bend;
     }
     entryCount = material->segments + 1;
     if (entryCount >= 2)
     {
-        entries = new FUN_00b130a0[entryCount];
+        entries = new ConstructVectorsAndMatrix_Class[entryCount];
         if (!animation)
         {
             unsigned short index = (entryCount - 1) * (material->sides * 2 + 4);
@@ -986,7 +986,7 @@ void CIdvBranch::CIdvBranch_Compute(unsigned int nSeed, float fSize, int nLevel,
             pBranchGeometry->CIndexedGeometry_AddStrip(0, indices, index);
             pBranchGeometry->groups++;
         }
-        FUN_00b130a0* qhxpxJd = entries;
+        ConstructVectorsAndMatrix_Class* qhxpxJd = entries;
         qhxpxJd->position = cBasePos;
         float qSVM = material->orientation->Sample(0.0f);
         float qrEZrs = material->orientation->Sample(0.0f);
@@ -994,32 +994,32 @@ void CIdvBranch::CIdvBranch_Compute(unsigned int nSeed, float fSize, int nLevel,
         BranchPoint qsSDDgz = cBaseTransform.TransformVector(cZAxis);
         qhxpxJd->matrix.RotateAxis(base, qsSDDgz);
         qhxpxJd->matrix.RotateYZ(config + qrEZrs, qSVM);
-        qhxpxJd->direction = DAT_011f8c40.FUN_00b12890(qhxpxJd->matrix);
+        qhxpxJd->direction = g_kBranchForwardAxis.TransformByMatrix(qhxpxJd->matrix);
         qhxpxJd->radius = material->radius->CIdvBezierSpline_Evaluate(0.0f) * length;
         float qfTOqo = material->variation->CIdvBezierSpline_Evaluate(0.0f) * thickness;
-        float qbGYp = BranchDegrees(qhxpxJd->direction.CVec3_AngleBetween(DAT_011f8c08));
-        float qSuoDt = BranchFalloff((float)(double)(float)fabs((float)(DAT_01066808 - qbGYp)));
-        BranchPoint qkbsJ = qhxpxJd->direction.FUN_00b12810(DAT_011f8c08);
-        qkbsJ.Normalize_00b12790();
+        float qbGYp = BranchDegrees(qhxpxJd->direction.CVec3_AngleBetween(g_kBranchReferenceAxis));
+        float qSuoDt = BranchFalloff((float)(double)(float)fabs((float)(kDouble_90 - qbGYp)));
+        BranchPoint qkbsJ = qhxpxJd->direction.Cross_fnv(g_kBranchReferenceAxis);
+        qkbsJ.CVec3_Normalize();
         float qdqWL = (material->noise->CIdvBezierSpline_Evaluate(0.0f) - 0.5) * 2.0 * -1.0;
         CRotTransform qnuVZg;
         qnuVZg.RotateAxisFromIdentity(qdqWL * managed * qbGYp * qSuoDt, qkbsJ);
         qhxpxJd->matrix = qhxpxJd->matrix.Multiply(qnuVZg);
-        qhxpxJd->direction = DAT_011f8c40.FUN_00b12890(qhxpxJd->matrix);
+        qhxpxJd->direction = g_kBranchForwardAxis.TransformByMatrix(qhxpxJd->matrix);
         if (pBranchGeometry && nLevel == 0)
         {
             pBranchGeometry->SetDiameter(qhxpxJd->radius * 2.0f);
             pBranchGeometry->SetStart(material->lower * angle);
         }
         float qHXYKT = fWindWeight;
-        if (nLevel <= DAT_011ad14c)
+        if (nLevel <= g_iFrondBranchLevel)
         {
             qhxpxJd->weight = ComputeHighLevelVertexWeight(nLevel, 0.0f, qfTOqo);
             qHXYKT = qhxpxJd->weight;
         }
-        else if (DAT_011f8c04)
+        else if (g_bFrondLevelOverride)
         {
-            qhxpxJd->weight = UpdateState_00b14b10(fWindWeight, qfTOqo);
+            qhxpxJd->weight = LerpTowardZero(fWindWeight, qfTOqo);
             qHXYKT = qhxpxJd->weight;
         }
         if (!animation)
@@ -1027,47 +1027,47 @@ void CIdvBranch::CIdvBranch_Compute(unsigned int nSeed, float fSize, int nLevel,
             float factor = 0.0f;
             if (nLevel != 0)
                 factor = fCombinedPercentOfParent;
-            ProcessEntries_00b14450(qhxpxJd, 0.0f, factor, type, pBranchGeometry, shape, qHXYKT, nWindGroup, step, nLevel);
+            BuildCrossSection(qhxpxJd, 0.0f, factor, type, pBranchGeometry, shape, qHXYKT, nWindGroup, step, nLevel);
         }
         else
         {
-            DAT_011f8c00->CFrondEngine_AddGuideVertex();
-            DAT_011f8c00->UpdateFields_00b18a60(qhxpxJd->position, qhxpxJd->matrix, qHXYKT, nWindGroup);
+            g_pFrondEngine->CFrondEngine_AddGuideVertex();
+            g_pFrondEngine->AppendGuideVertex(qhxpxJd->position, qhxpxJd->matrix, qHXYKT, nWindGroup);
         }
         float qvyWyw = 0.0f;
         entries->distance = 0.0f;
-        FUN_00b130a0* qpqRa = qhxpxJd;
+        ConstructVectorsAndMatrix_Class* qpqRa = qhxpxJd;
         for (int segment = 1; segment < entryCount; segment++)
         {
-            FUN_00b130a0* qGfbX = &entries[segment];
+            ConstructVectorsAndMatrix_Class* qGfbX = &entries[segment];
             float qAhbO = (float)segment / (entryCount - 1);
             float qZAdkzg = BranchPower(qAhbO, material->exponent);
             radius = qZAdkzg * angle - qvyWyw;
             qGfbX->radius = material->radius->CIdvBezierSpline_Evaluate(qZAdkzg) * length;
             float qrKBG = material->variation->CIdvBezierSpline_Evaluate(qZAdkzg) * thickness;
             qGfbX->matrix = qpqRa->matrix;
-            qGfbX->direction = DAT_011f8c40.FUN_00b12890(qGfbX->matrix);
-            float qbXcw = BranchDegrees(qGfbX->direction.CVec3_AngleBetween(DAT_011f8c08));
-            float qRqUtp = BranchFalloff((float)(double)(float)fabs((float)(DAT_01066808 - qbXcw)));
-            BranchPoint qArxcFu = qGfbX->direction.FUN_00b12810(DAT_011f8c08);
-            qArxcFu.Normalize_00b12790();
+            qGfbX->direction = g_kBranchForwardAxis.TransformByMatrix(qGfbX->matrix);
+            float qbXcw = BranchDegrees(qGfbX->direction.CVec3_AngleBetween(g_kBranchReferenceAxis));
+            float qRqUtp = BranchFalloff((float)(double)(float)fabs((float)(kDouble_90 - qbXcw)));
+            BranchPoint qArxcFu = qGfbX->direction.Cross_fnv(g_kBranchReferenceAxis);
+            qArxcFu.CVec3_Normalize();
             float qsTDDg = (material->noise->CIdvBezierSpline_Evaluate(qZAdkzg) - 0.5) * 2.0 * -1.0;
             qnuVZg.RotateAxisFromIdentity(qsTDDg * managed * qbXcw * qRqUtp, qArxcFu);
             qGfbX->matrix = qGfbX->matrix.Multiply(qnuVZg);
             float qBCzzXA = material->orientation->Sample(qZAdkzg);
             float qxQHW = material->orientation->Sample(qZAdkzg);
             qGfbX->matrix.RotateYZ(qxQHW, qBCzzXA);
-            qGfbX->direction = DAT_011f8c40.FUN_00b12890(qGfbX->matrix);
+            qGfbX->direction = g_kBranchForwardAxis.TransformByMatrix(qGfbX->matrix);
             qGfbX->position = qpqRa ? qpqRa->position + qpqRa->direction * radius : cBasePos;
             float qrzAir = fWindWeight;
-            if (nLevel <= DAT_011ad14c)
+            if (nLevel <= g_iFrondBranchLevel)
             {
                 qGfbX->weight = ComputeHighLevelVertexWeight(nLevel, qZAdkzg, qrKBG);
                 qrzAir = qGfbX->weight;
             }
-            else if (DAT_011f8c04)
+            else if (g_bFrondLevelOverride)
             {
-                qGfbX->weight = UpdateState_00b14b10(fWindWeight, qrKBG);
+                qGfbX->weight = LerpTowardZero(fWindWeight, qrKBG);
                 qrzAir = qGfbX->weight;
             }
             if (!animation)
@@ -1083,16 +1083,16 @@ void CIdvBranch::CIdvBranch_Compute(unsigned int nSeed, float fSize, int nLevel,
                 }
                 else
                     currentFactor = fCombinedPercentOfParent;
-                ProcessEntries_00b14450(qGfbX, qZAdkzg, currentFactor, type, pBranchGeometry, shape, qrzAir, nWindGroup, step, nLevel);
+                BuildCrossSection(qGfbX, qZAdkzg, currentFactor, type, pBranchGeometry, shape, qrzAir, nWindGroup, step, nLevel);
             }
             else
-                DAT_011f8c00->UpdateFields_00b18a60(qGfbX->position, qGfbX->matrix, qrzAir, nWindGroup);
+                g_pFrondEngine->AppendGuideVertex(qGfbX->position, qGfbX->matrix, qrzAir, nWindGroup);
             qpqRa = qGfbX;
             qvyWyw += radius;
             entries[segment].distance = qvyWyw;
         }
         if (animation)
-            DAT_011f8c00->CFrondEngine_EndGuide(bend);
+            g_pFrondEngine->CFrondEngine_EndGuide(bend);
         else
         {
             pBranchGeometry->SetVertices((unsigned short)firstVertex);
@@ -1100,8 +1100,8 @@ void CIdvBranch::CIdvBranch_Compute(unsigned int nSeed, float fSize, int nLevel,
         }
         int qpTd = (int)(material->children / fSize * angle);
         nLevel++;
-        bool qzzQr = nLevel >= (int)(DAT_011f8c60 - DAT_011f8c5c) - 1;
-        if (!qzzQr || DAT_011ad148)
+        bool qzzQr = nLevel >= (int)(g_ppBranchLevelLast - g_ppBranchLevelFirst) - 1;
+        if (!qzzQr || g_bBuildLastLevelBranches)
         {
             for (int child = 0; child < qpTd; child++)
             {
@@ -1112,26 +1112,26 @@ void CIdvBranch::CIdvBranch_Compute(unsigned int nSeed, float fSize, int nLevel,
                 if (!qzzQr)
                 {
                     nSeed += 3;
-                    DAT_011f8c05.Reseed(nSeed);
+                    g_kBranchRandom_011f8c05.Reseed(nSeed);
                 }
                 float qDdzMIp = 0.0f;
                 if (!qzzQr && child == 0)
                 {
-                    qDdzMIp = DAT_011f8c05.FUN_00b3f130(BranchInterpolate(material->lower, material->upper, 0.85f),
+                    qDdzMIp = g_kBranchRandom_011f8c05.GetUniform(BranchInterpolate(material->lower, material->upper, 0.85f),
                                                         BranchInterpolate(material->lower, material->upper, 0.95f));
                 }
                 else
-                    qDdzMIp = DAT_011f8c05.FUN_00b3f130(material->lower, material->upper);
+                    qDdzMIp = g_kBranchRandom_011f8c05.GetUniform(material->lower, material->upper);
                 FindSegment(&qHVMR, qDdzMIp * angle);
                 float qQMZREG = fWindWeight;
-                if (nLevel - 1 == DAT_011ad14c || DAT_011f8c04)
+                if (nLevel - 1 == g_iFrondBranchLevel || g_bFrondLevelOverride)
                 {
                     qQMZREG = BranchInterpolate(entries[qHVMR.idx].weight, entries[qHVMR.idx + 1].weight, qHVMR.t);
                 }
                 if (!qzzQr)
                 {
-                    DAT_011f8c05.Reseed(nSeed);
-                    DAT_011f8c05.FUN_00b3f130(0.0f, 100.0f);
+                    g_kBranchRandom_011f8c05.Reseed(nSeed);
+                    g_kBranchRandom_011f8c05.GetUniform(0.0f, 100.0f);
                 }
                 BranchPoint qJDuOZ;
                 VecInterpolate(&qJDuOZ, &entries[qHVMR.idx].position, &entries[qHVMR.idx + 1].position, qHVMR.t);
@@ -1152,7 +1152,7 @@ void CIdvBranch::CIdvBranch_Compute(unsigned int nSeed, float fSize, int nLevel,
                         qpia *= qpia;
                     qHVMR.object->CIdvBranch_Compute(nSeed, fSize, nLevel, qJDuOZ, qxWmVch, qpia, entries[qHVMR.idx].matrix,
                                                entries[qHVMR.idx].direction, pBranchGeometry, vLeaves, qQMZREG, nWindGroup, qZWI);
-                    if (!DAT_011f8c00->GetByteAtOffset4C() || nLevel < DAT_011f8c00->CFrondEngine_GetLevel())
+                    if (!g_pFrondEngine->GetByteAtOffset4C() || nLevel < g_pFrondEngine->CFrondEngine_GetLevel())
                         childList.AppendElementWithGrowth(qHVMR);
                     else
                     {
@@ -1163,19 +1163,19 @@ void CIdvBranch::CIdvBranch_Compute(unsigned int nSeed, float fSize, int nLevel,
             }
         }
         if (qzzQr)
-            DAT_011f8c80.std_vector_clear();
+            g_kPlacedLeafVector.std_vector_clear();
         CIdvBranch_ComputeVolume();
     }
 }
 
-struct S_00b13a40_Elem
+struct CIdvBranch_Elem
 {
     unsigned char m_flag;
 };
 
-unsigned int __cdecl FUN_00ec7c56(void);
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
 
-struct S_00b13a40_Vec
+struct CIdvBranch_Vec
 {
     int unk00;
     int unk04;
@@ -1187,23 +1187,23 @@ struct S_00b13a40_Vec
     {
         return (m_kRayEnd - m_pRayStart) / 0x54;
     }
-    S_00b13a40_Elem& At(unsigned int i)
+    CIdvBranch_Elem& At(unsigned int i)
     {
         if (i >= Size())
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
-        return *(S_00b13a40_Elem*)(m_pRayStart + i * 0x54);
+        return *(CIdvBranch_Elem*)(m_pRayStart + i * 0x54);
     }
 };
 
-struct S_00b13a40_Holder
+struct CIdvBranch_Holder
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S_00b13a40_Vec m_vec;
+    CIdvBranch_Vec m_vec;
 };
 
 struct IndexSet;
@@ -1297,7 +1297,7 @@ struct ConstIndexIterator : IndexIteratorBase
             if (!(owner != 0 && same_container(other)))
             {
                 {
-                    FUN_00ec7c56();
+                    InvalidParameterNoInfoS_00ec7c56();
                 }
             }
         }
@@ -1367,7 +1367,7 @@ struct IndexSet : IndexValues
         erase(begin(), end());
     }
 // src: GUESS 0x00b15390 (confidence: low)
-    void UpdateState_00b15390(const unsigned& value)
+    void push_back(const unsigned& value)
     {
         if (size() < capacity())
         {
@@ -1389,7 +1389,7 @@ inline ConstIndexIterator::ConstIndexIterator(unsigned* ptr, IndexSet* object)
         if (!(object != 0 && object->first <= ptr && ptr <= object->last))
         {
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
     }
@@ -1402,7 +1402,7 @@ inline ConstIndexIterator& ConstIndexIterator::operator+=(int offset)
         if (!(has_container()))
         {
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
     }
@@ -1410,46 +1410,46 @@ inline ConstIndexIterator& ConstIndexIterator::operator+=(int offset)
         if (!(position + offset <= get_container()->last && position + offset >= get_container()->first))
         {
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
     }
     position += offset;
     return *this;
 }
-extern IndexSet DAT_011f8c68;
-extern IndexSet DAT_011f8c18;
+extern IndexSet g_kBlossomIndexVectorA;
+extern IndexSet g_kBlossomIndexVectorB;
 
-struct S_00b13a40_Obj
+struct CIdvBranch_View
 {
     void CIdvBranch_BuildBlossomVectors();
 };
 
 // @fnv 0x00b13a40
-// src: COMMUNITY 0x00b13a40
+// src: XBOX_RETAIL_PDB 0x00b13a40
 // pdb: CIdvBranch::BuildBlossomVectors | Branch.obj | retail, upstream name already matches, high
 // pdb locals: i
-void S_00b13a40_Obj::CIdvBranch_BuildBlossomVectors()
+void CIdvBranch_View::CIdvBranch_BuildBlossomVectors()
 {
-    DAT_011f8c68.std_vector_clear();
-    DAT_011f8c18.std_vector_clear();
-    for (unsigned int i = 0; i < ((S_00b13a40_Holder*)DAT_011f8bf4)->m_vec.Size(); i++)
+    g_kBlossomIndexVectorA.std_vector_clear();
+    g_kBlossomIndexVectorB.std_vector_clear();
+    for (unsigned int i = 0; i < ((CIdvBranch_Holder*)g_pBranchTreeSettings)->m_vec.Size(); i++)
     {
-        if (((S_00b13a40_Holder*)DAT_011f8bf4)->m_vec.At(i).m_flag)
+        if (((CIdvBranch_Holder*)g_pBranchTreeSettings)->m_vec.At(i).m_flag)
         {
-            DAT_011f8c68.UpdateState_00b15390(i * 2);
-            DAT_011f8c68.UpdateState_00b15390(i * 2 + 1);
+            g_kBlossomIndexVectorA.push_back(i * 2);
+            g_kBlossomIndexVectorA.push_back(i * 2 + 1);
         }
         else
         {
-            DAT_011f8c18.UpdateState_00b15390(i * 2);
-            DAT_011f8c18.UpdateState_00b15390(i * 2 + 1);
+            g_kBlossomIndexVectorB.push_back(i * 2);
+            g_kBlossomIndexVectorB.push_back(i * 2 + 1);
         }
     }
 }
 
-namespace fnv_00b13c10 {
-// FUN_00b13c10 v1 - worker20 full transcription (from worker2 v1 head + tail blocks 5-8)
+namespace fnv_MakeLeaf {
+// MakeLeaf v1 - worker20 full transcription (from worker2 v1 head + tail blocks 5-8)
 struct Vec54
 {
     int m_00;
@@ -1468,15 +1468,15 @@ struct Vec54
     inline void* at(unsigned index)
     {
         if (index >= size())
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return m_0c + index * 0x54;
     }
 };
 struct Obj80
 {
-    void UpdateState_00b15390(void* p);
+    void push_back(void* p);
 };
-extern Obj80 DAT_011f8c80;
+extern Obj80 g_kPlacedLeafVector;
 struct Elem54
 {
     int m_00;
@@ -1538,9 +1538,9 @@ struct ResObj
     }
     void CBillboardLeaf_SetColor(NiPoint3* cColor, int bApplyDimming);
 };
-struct FUN_00b40070 : ResObj
+struct ConstructBillboardLeaf_Class : ResObj
 {
-    FUN_00b40070(int a, int b, int c);
+    ConstructBillboardLeaf_Class(int a, int b, int c);
 };
 struct ResHolder
 {
@@ -1561,22 +1561,22 @@ struct MathPoint : NiPoint3
         return approx.f;
     }
 // src: COMMUNITY 0x00b12790
-    inline void Normalize_00b12790()
+    inline void CVec3_Normalize()
     {
         float sum = x * x + y * y + z * z;
-        float scale = 1.0f / (float)FUN_00ec6054(sum);
+        float scale = 1.0f / (float)SquareRoot(sum);
         x *= scale;
         y *= scale;
         z *= scale;
     }
-    MathPoint Diff_00b13040(const MathPoint& p);
+    MathPoint Compute(const MathPoint& p);
     MathPoint ScaleSwizzled(float f);
     MathPoint AddVector(const MathPoint& p);
 };
 struct CrossObj
 {
     float x, y, z;
-    inline void FUN_00b12810(NiPoint3* out, NiPoint3* p)
+    inline void Cross_fnv(NiPoint3* out, NiPoint3* p)
     {
         float a = y * p->z - z * p->y;
         float b = z * p->x - x * p->z;
@@ -1588,13 +1588,13 @@ struct CrossObj
 };
 struct G4Obj
 {
-    float FUN_00b3f130(float a, float fMax, float c, int d);
+    float GetUniform(float a, float fMax, float c, int d);
 };
-extern float DAT_01017130;
-extern float DAT_0108cb00;
-extern float DAT_01022958;
-extern double DAT_01030f28;
-float __cdecl Branch_UpdateState_00b15110(int a);
+extern float kFloat_100000;
+extern float kFloat_1e06;
+extern float kFloat_10000_01022958;
+extern double kDouble_0p0001;
+float __cdecl AccumulateParentChainBlend(int a);
 struct Host : Owner
 {
     inline bool IsPointClearOfEntries(int a, int b, void* c);
@@ -1615,21 +1615,21 @@ struct IndexList
     inline int at(unsigned index)
     {
         if (index >= size())
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return begin[index];
     }
 };
-extern int* DAT_011f8c74;
-extern int* DAT_011f8c78;
-extern int* DAT_011f8c24;
-extern int* DAT_011f8c28;
+extern int* g_piLeafIdFirstA;
+extern int* g_piLeafIdLastA;
+extern int* g_piLeafIdFirstB;
+extern int* g_piLeafIdLastB;
 inline unsigned sizeA()
 {
-    return DAT_011f8c78 - DAT_011f8c74;
+    return g_piLeafIdLastA - g_piLeafIdFirstA;
 }
 inline unsigned sizeB()
 {
-    return DAT_011f8c28 - DAT_011f8c24;
+    return g_piLeafIdLastB - g_piLeafIdFirstB;
 }
 inline bool emptyA()
 {
@@ -1642,8 +1642,8 @@ inline bool emptyB()
 inline int atB(unsigned i)
 {
     if (i >= sizeB())
-        FUN_00ec7c56();
-    return i[DAT_011f8c24];
+        InvalidParameterNoInfoS_00ec7c56();
+    return i[g_piLeafIdFirstB];
 }
 struct IntVecG
 {
@@ -1658,12 +1658,12 @@ struct IntVecG
     inline int& operator[](unsigned _Pos)
     {
         if (!(_Pos < size()))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return *(_Myfirst + _Pos);
     }
 };
-extern IntVecG DAT_011f8c70;
-extern IntVecG DAT_011f8c20;
+extern IntVecG g_kLeafIdVectorA;
+extern IntVecG g_kLeafIdVectorB;
 
 struct LocalPoint : NiPoint3
 {
@@ -1676,7 +1676,7 @@ struct LocalPoint : NiPoint3
 };
 inline MathPoint interpolate(MathPoint* a, MathPoint* b, float f)
 {
-    return b->AddVector(a->Diff_00b13040(*b).ScaleSwizzled(f));
+    return b->AddVector(a->Compute(*b).ScaleSwizzled(f));
 }
 struct Settings
 {
@@ -1714,18 +1714,18 @@ struct ReferenceListNode
     inline ObjectRef& at(unsigned i)
     {
         if (i >= size())
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return begin[i];
     }
 };
 inline bool Host::IsPointClearOfEntries(int a, int b, void* c)
 {
     bool allowed = true;
-    if (!((Vec54*)&DAT_011f8bf4->unk10)->empty())
+    if (!((Vec54*)&g_pBranchTreeSettings->unk10)->empty())
     {
-        Elem54* e = (Elem54*)((Vec54*)&DAT_011f8bf4->unk10)->at(b);
+        Elem54* e = (Elem54*)((Vec54*)&g_pBranchTreeSettings->unk10)->at(b);
         float radius = e->m_48 > e->m_4c ? e->m_48 : e->m_4c;
-        radius *= ((Settings*)DAT_011f8bf4)->unk28;
+        radius *= ((Settings*)g_pBranchTreeSettings)->unk28;
         for (unsigned i = 0; i < ((ReferenceListNode*)c)->size() && allowed; ++i)
         {
             NiPoint3* pos = (NiPoint3*)&((ReferenceListNode*)c)->at(i)->m_04;
@@ -1746,7 +1746,7 @@ inline bool Host::IsPointClearOfEntries(int a, int b, void* c)
 // pdb locals: bValid, bIsBlossom, nTextureIndex, nIndex, fRandom, cTangent, sTexture, cAdjustedNormal, fDimPercent, cColor, cBinormal, fColorScale, pLeaf, fOffset
 void Host::CIdvBranch_MakeLeaf(int cPos, float fPercent, Link* pParent, MathPoint* cNormal, MathPoint* cParentDir, float fWindWeight, int nWindGroup, void* vLeaves)
 {
-    if (!((Vec54*)&DAT_011f8bf4->unk10)->empty())
+    if (!((Vec54*)&g_pBranchTreeSettings->unk10)->empty())
     {
         int id = 0;
         bool flag20 = emptyA() ? false : CIdvBranch_IsBlossom(pParent, fPercent);
@@ -1755,18 +1755,18 @@ void Host::CIdvBranch_MakeLeaf(int cPos, float fPercent, Link* pParent, MathPoin
             unsigned idx = 0;
             if (sizeA() > 1)
             {
-                idx = (int)((unsigned int)g_011f8c05.FUN_00b3f130(0.0f, DAT_01017130) % sizeA());
+                idx = (int)((unsigned int)g_kBranchRandom.GetUniform(0.0f, kFloat_100000) % sizeA());
             }
-            id = DAT_011f8c70[idx];
+            id = g_kLeafIdVectorA[idx];
         }
         else
         {
             unsigned idx = 0;
             if (sizeB() > 1)
             {
-                float fr = g_011f8c05.FUN_00b3f130(0.0f, DAT_0108cb00);
+                float fr = g_kBranchRandom.GetUniform(0.0f, kFloat_1e06);
                 idx = (int)((unsigned int)fr % sizeB());
-                id = DAT_011f8c20[idx];
+                id = g_kLeafIdVectorB[idx];
             }
             else
             {
@@ -1774,18 +1774,18 @@ void Host::CIdvBranch_MakeLeaf(int cPos, float fPercent, Link* pParent, MathPoin
                     return;
                 else
                 {
-                    id = DAT_011f8c20[0];
+                    id = g_kLeafIdVectorB[0];
                 }
             }
         }
         bool ok = true;
-        switch (DAT_011f8bf4->unk0c)
+        switch (g_pBranchTreeSettings->unk0c)
         {
         default:
             break;
             break;
         case 1:
-            ok = IsPointClearOfEntries(cPos, id / 2, &DAT_011f8c80);
+            ok = IsPointClearOfEntries(cPos, id / 2, &g_kPlacedLeafVector);
             break;
         case 2:
             ok = IsPointClearOfEntries(cPos, id / 2, vLeaves);
@@ -1796,28 +1796,28 @@ void Host::CIdvBranch_MakeLeaf(int cPos, float fPercent, Link* pParent, MathPoin
         {
             float scale7 = 1.0f;
             float vZ = fPercent;
-            if (((Settings*)DAT_011f8bf4)->enabled != 0)
+            if (((Settings*)g_pBranchTreeSettings)->enabled != 0)
             {
-                vZ = Branch_UpdateState_00b15110((int)pParent);
+                vZ = AccumulateParentChainBlend((int)pParent);
                 vZ = vZ + (1.0f - vZ) * fPercent;
                 vZ = vZ * vZ * vZ;
-                scale7 = (float)(1.0 - ((Settings*)DAT_011f8bf4)->factor) * (1.0f - vZ) + vZ;
+                scale7 = (float)(1.0 - ((Settings*)g_pBranchTreeSettings)->factor) * (1.0f - vZ) + vZ;
             }
-            ResObj* res = new FUN_00b40070(cPos, (unsigned short)(int)(scale7 * 255.0),
-                                           (int)((G4Obj*)&g_011f8c05)->FUN_00b3f130(0.0f, DAT_01022958, fWindWeight, nWindGroup) %
-                                               ((Settings*)DAT_011f8bf4)->count);
-            ((Obj80*)vLeaves)->UpdateState_00b15390(&res);
-            if (DAT_011f8bf4->unk0c == 1)
+            ResObj* res = new ConstructBillboardLeaf_Class(cPos, (unsigned short)(int)(scale7 * 255.0),
+                                           (int)((G4Obj*)&g_kBranchRandom)->GetUniform(0.0f, kFloat_10000_01022958, fWindWeight, nWindGroup) %
+                                               ((Settings*)g_pBranchTreeSettings)->count);
+            ((Obj80*)vLeaves)->push_back(&res);
+            if (g_pBranchTreeSettings->unk0c == 1)
             {
-                DAT_011f8c80.UpdateState_00b15390(&res);
+                g_kPlacedLeafVector.push_back(&res);
             }
-            Elem54* elem4 = (Elem54*)((Vec54*)&DAT_011f8bf4->unk10)->at(id / 2);
+            Elem54* elem4 = (Elem54*)((Vec54*)&g_pBranchTreeSettings->unk10)->at(id / 2);
             res->setId(id);
             NiPoint3 pT;
             pT.z = 0.0f;
             pT.y = 0.0f;
             pT.x = 0.0f;
-            if (cNormal->FastSqrt() < DAT_01030f28)
+            if (cNormal->FastSqrt() < kDouble_0p0001)
             {
                 pT = *cParentDir;
             }
@@ -1825,44 +1825,44 @@ void Host::CIdvBranch_MakeLeaf(int cPos, float fPercent, Link* pParent, MathPoin
             {
                 pT = interpolate(cNormal, cParentDir, elem4->m_10);
             }
-            ((MathPoint*)&pT)->Normalize_00b12790();
+            ((MathPoint*)&pT)->CVec3_Normalize();
             res->setA(pT);
             NiPoint3 varCX = pT;
             res->setB(varCX);
             NiPoint3 cross2;
-            ((CrossObj*)&varCX)->FUN_00b12810(&cross2, &pT);
-            ((MathPoint*)&cross2)->Normalize_00b12790();
+            ((CrossObj*)&varCX)->Cross_fnv(&cross2, &pT);
+            ((MathPoint*)&cross2)->CVec3_Normalize();
             res->setC(cross2);
-            float w = g_011f8c05.FUN_00b3f130(-elem4->m_10, elem4->m_10);
+            float w = g_kBranchRandom.GetUniform(-elem4->m_10, elem4->m_10);
             LocalPoint fp(elem4->m_04 + w, elem4->m_08 + w, elem4->m_0c + w);
             res->CBillboardLeaf_SetColor(&fp, 1);
         }
     }
 }
-}  // namespace fnv_00b13c10
+}  // namespace fnv_MakeLeaf
 
-void* __cdecl FUN_00ec44d0(void*, const void*, unsigned int);
+void* __cdecl _memmove_00ec44d0(void*, const void*, unsigned int);
 
 struct RingSettings
 {
     int unk00, unk04;
     float strength;
 };
-extern float runtimeInitializationFloat4160;
-extern float runtimeInitializationFloat4161;
-double __cdecl FUN_00ec9f30(double);
-double __cdecl FUN_00ec6054(double);
-double __cdecl FUN_00ec6cde(double);
-double __cdecl FUN_00ec9ac0(double, double);
-extern float runtimeInitializationFloat2066;
-double __cdecl FUN_00eca060(double);
+extern float NI_TWO_PI_011f8c14;
+extern float NI_HALF_PI_011f8c30;
+double __cdecl Cosine(double);
+double __cdecl SquareRoot(double);
+double __cdecl fabs_00ec6cde(double);
+double __cdecl Power_00ec9ac0(double, double);
+extern float NI_PI_010a5494;
+double __cdecl Sine(double);
 inline double ringCos(float a)
 {
-    return (float)FUN_00ec9f30(a);
+    return (float)Cosine(a);
 }
 inline double ringSin(float a)
 {
-    return (float)FUN_00eca060(a);
+    return (float)Sine(a);
 }
 
 struct RingPoint
@@ -1883,15 +1883,15 @@ struct RingPoint
         return (&x)[index];
     }
 // src: COMMUNITY 0x00b12790
-    void Normalize_00b12790()
+    void CVec3_Normalize()
     {
         float fLengthSq = x * x + y * y + z * z;
-        float fInvLength = 1.0f / (float)FUN_00ec6054(fLengthSq);
+        float fInvLength = 1.0f / (float)SquareRoot(fLengthSq);
         x *= fInvLength;
         y *= fInvLength;
         z *= fInvLength;
     }
-    RingPoint FUN_00b12810(const RingPoint& rhs)
+    RingPoint Cross_fnv(const RingPoint& rhs)
     {
         float fX = y * rhs.z - z * rhs.y;
         float fY = z * rhs.x - x * rhs.z;
@@ -1923,19 +1923,19 @@ struct RingModifier
 {
     float fAngleDifference, fImpulseRadiusSquared, fAngleFalloff, fDuration, fTimeFalloff, fWaterLevelItem;
 // src: GUESS 0x00b14980 (confidence: low)
-    float ProcessAndReturnValue_00b14980(float afAngle, float afTime)
+    float ComputeFlareDistance(float afAngle, float afTime)
     {
         float fResult = 0.0f;
         float m_kCenter = fAngleDifference;
-        float fTimeSinceScaleStart = (float)FUN_00ec6cde(afAngle - m_kCenter);
-        if (runtimeInitializationFloat2066 < fTimeSinceScaleStart)
+        float fTimeSinceScaleStart = (float)fabs_00ec6cde(afAngle - m_kCenter);
+        if (NI_PI_010a5494 < fTimeSinceScaleStart)
         {
             if (m_kCenter > afAngle)
-                afAngle += runtimeInitializationFloat4160;
+                afAngle += NI_TWO_PI_011f8c14;
             else
-                m_kCenter += runtimeInitializationFloat4160;
+                m_kCenter += NI_TWO_PI_011f8c14;
         }
-        fTimeSinceScaleStart = (float)FUN_00ec6cde(afAngle - m_kCenter);
+        fTimeSinceScaleStart = (float)fabs_00ec6cde(afAngle - m_kCenter);
         if (fImpulseRadiusSquared > fTimeSinceScaleStart)
         {
             float fRemaining = fDuration - afTime;
@@ -1943,10 +1943,10 @@ struct RingModifier
             {
                 float fAngleWeight = 1.0f - fTimeSinceScaleStart / fImpulseRadiusSquared;
                 float fAngleExponent = fAngleFalloff;
-                fAngleWeight = (float)FUN_00ec9ac0(fAngleWeight, fAngleExponent);
+                fAngleWeight = (float)Power_00ec9ac0(fAngleWeight, fAngleExponent);
                 float fTimeWeight = fRemaining / fDuration;
                 float fTimeExponent = fTimeFalloff;
-                fTimeWeight = (float)FUN_00ec9ac0(fTimeWeight, fTimeExponent);
+                fTimeWeight = (float)Power_00ec9ac0(fTimeWeight, fTimeExponent);
                 fResult = fWaterLevelItem * fAngleWeight * fTimeWeight;
             }
         }
@@ -1966,7 +1966,7 @@ struct RingModifiers
     RingModifier& operator[](unsigned int index)
     {
         if (index >= (unsigned int)(last - first))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return first[index];
     }
 };
@@ -1980,10 +1980,10 @@ struct RingBuilder
     unsigned short unk20;
     unsigned short count;
     void CIndexedGeometry_AddVertexTexCoord0(const RingUV* pTexCoord, int sIndex);
-    void UpdateState_00b305f0(const RingPoint* point);
-    void UpdateFields_00b30660(const float* point);
-    void UpdateFields_00b300c0(const PlainPoint* point);
-    void UpdateFields_00b30020(const RingColor* color);
+    void AddVertexTangent(const RingPoint* point);
+    void AddVertexBinormal(const float* point);
+    void AddVertexCoord(const PlainPoint* point);
+    void AddVertexColor(const RingColor* color);
     void AppendInvertedValueAndDispatchIndex(float value, bool flag);
     bool isEnabled() const
     {
@@ -1995,28 +1995,28 @@ struct RingOwner
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
     int unk1c, unk20, unk24, unk28, unk2c, unk30, unk34;
     RingModifiers modifiers;
-    void ProcessEntries_00b14450(RingGeometry* geometry, float amount, float fade, int segments, RingBuilder* builder,
+    void BuildCrossSection(RingGeometry* geometry, float amount, float fade, int segments, RingBuilder* builder,
                       RingPoint* uvScale, float value, bool flag, float uvOffset, int linear);
 };
 
 // @fnv 0x00b14450
-// src: GUESS 0x00b14450 (confidence: low)
+// src: GUESS 0x00b14450 (confidence: medium)
 // pdb: CIdvBranch::BuildCrossSection | Branch.obj | debug, object-file run extension, low
 // pdb params: pVertex, fBranchProgress, fCombinedBranchProgress, nSegments, pBranchGeometry, cTile, fWindWeight, nWindGroup, fTileOffset, nLevel
 // pdb locals: fProgress, fProgressInc, afColor, fcolorVal, i, cTangent, afTexCoords, fFlareAdditions, afOriginalPos, fFlareAdjust, fAngle, cNormal, fCosine, fSine, j, afPos, cNewNormal
-void RingOwner::ProcessEntries_00b14450(RingGeometry* geometry, float amount, float fade, int segments, RingBuilder* builder,
+void RingOwner::BuildCrossSection(RingGeometry* geometry, float amount, float fade, int segments, RingBuilder* builder,
                              RingPoint* uvScale, float value, bool flag, float uvOffset, int linear)
 {
     float fProgress = 0.0f;
     float aIncrement = 1.0f / segments;
     float intensity5;
-    if (DAT_011f8bf4)
+    if (g_pBranchTreeSettings)
     {
         intensity5 = (1.0f - fade) * amount + fade;
         if (!linear)
             intensity5 *= intensity5;
-        intensity5 = intensity5 * reinterpret_cast<RingSettings*>(DAT_011f8bf4)->strength +
-                     (1.0f - reinterpret_cast<RingSettings*>(DAT_011f8bf4)->strength);
+        intensity5 = intensity5 * reinterpret_cast<RingSettings*>(g_pBranchTreeSettings)->strength +
+                     (1.0f - reinterpret_cast<RingSettings*>(g_pBranchTreeSettings)->strength);
     }
     else
     {
@@ -2029,7 +2029,7 @@ void RingOwner::ProcessEntries_00b14450(RingGeometry* geometry, float amount, fl
     color.a = 1.0f;
     for (int i = 0; i <= segments; ++i)
     {
-        float angle5 = runtimeInitializationFloat4160 * fProgress;
+        float angle5 = NI_TWO_PI_011f8c14 * fProgress;
         RingUV uv_;
         uv_.u = fProgress * uvScale->x;
         uv_.u += uvScale->z * amount;
@@ -2041,19 +2041,19 @@ void RingOwner::ProcessEntries_00b14450(RingGeometry* geometry, float amount, fl
         direction3[0] = cosine6 * geometry->axisU.x + fSin * geometry->axisV.x;
         direction3[1] = cosine6 * geometry->axisU.y + fSin * geometry->axisV.y;
         direction3[2] = cosine6 * geometry->axisU.z + fSin * geometry->axisV.z;
-        cosine6 = ringCos(angle5 + runtimeInitializationFloat4161);
-        fSin = ringSin(angle5 + runtimeInitializationFloat4161);
+        cosine6 = ringCos(angle5 + NI_HALF_PI_011f8c30);
+        fSin = ringSin(angle5 + NI_HALF_PI_011f8c30);
         RingPoint tangentTmp;
         tangentTmp[0] = cosine6 * geometry->axisU.x + fSin * geometry->axisV.x;
         tangentTmp[1] = cosine6 * geometry->axisU.y + fSin * geometry->axisV.y;
         tangentTmp[2] = cosine6 * geometry->axisU.z + fSin * geometry->axisV.z;
-        builder->UpdateState_00b305f0(&tangentTmp);
-        builder->UpdateFields_00b30660(tangentTmp.FUN_00b12810(direction3));
+        builder->AddVertexTangent(&tangentTmp);
+        builder->AddVertexBinormal(tangentTmp.Cross_fnv(direction3));
         float fScale = 1.0f;
         float displacement = 0.0f;
         for (unsigned int uiModifier = 0; uiModifier < modifiers.size(); ++uiModifier)
         {
-            displacement += modifiers[uiModifier].ProcessAndReturnValue_00b14980(angle5, amount);
+            displacement += modifiers[uiModifier].ComputeFlareDistance(angle5, amount);
         }
         fScale += displacement;
         PlainPoint kPosition;
@@ -2067,12 +2067,12 @@ void RingOwner::ProcessEntries_00b14450(RingGeometry* geometry, float amount, fl
             delta4.y = direction3[1] * geometry->radius * fScale + geometry->center.y;
             delta4.z = direction3[2] * geometry->radius * fScale + geometry->center.z;
             RingPoint kIntersectionOffset(delta4.x - kPosition.x, delta4.y - kPosition.y, delta4.z - kPosition.z);
-            kIntersectionOffset.Normalize_00b12790();
+            kIntersectionOffset.CVec3_Normalize();
             direction3 = kIntersectionOffset;
-            FUN_00ec44d0(&kPosition, &delta4, sizeof(kPosition));
+            _memmove_00ec44d0(&kPosition, &delta4, sizeof(kPosition));
         }
-        builder->UpdateFields_00b300c0(&kPosition);
-        builder->UpdateFields_00b30020(&color);
+        builder->AddVertexCoord(&kPosition);
+        builder->AddVertexColor(&color);
         if (builder->isEnabled())
             builder->AppendInvertedValueAndDispatchIndex(value, flag);
         ++builder->count;
@@ -2146,68 +2146,69 @@ class VectorValB25210 : public AuxBaseB25210
     ElemB25210* m_pkLast;
     ElemB25210* m_pkEnd;
 };
-class FUN_00b15210 : public VectorValB25210
+class DestroyValueVector_Class : public VectorValB25210
 {
   public:
-    ~FUN_00b15210();
+    ~DestroyValueVector_Class();
 };
 
 // @fnv 0x00b15210
-FUN_00b15210::~FUN_00b15210()
+// src: GUESS 0x00b15210 (confidence: medium)
+DestroyValueVector_Class::~DestroyValueVector_Class()
 {
     Tidy();
 }
 
-struct ElQ_acda90
+struct push_back_ElQ_00acda90
 {
     int m[6];
 };
-struct AlQ_acda90
+struct push_back_AlQ_00acda90
 {
 };
-struct CatQ_acda90
+struct push_back_CatQ_00acda90
 {
 };
-struct TagQ_acda90
+struct push_back_TagQ_00acda90
 {
 };
-struct ElQ_acda90;
-inline CatQ_acda90 PtrCat_acda90(ElQ_acda90*&, ElQ_acda90*&)
+struct push_back_ElQ_00acda90;
+inline push_back_CatQ_00acda90 push_back_00acda90_2(push_back_ElQ_00acda90*&, push_back_ElQ_00acda90*&)
 {
-    CatQ_acda90 c;
+    push_back_CatQ_00acda90 c;
     return c;
 }
-void __cdecl CopyStructArray(ElQ_acda90* _First, unsigned int _Count, const ElQ_acda90& _Val, AlQ_acda90& _Al,
-                             CatQ_acda90, TagQ_acda90);
-inline void UFillN_acda90(ElQ_acda90* _First, unsigned int _Count, const ElQ_acda90& _Val, AlQ_acda90& _Al)
+void __cdecl CopyStructArray(push_back_ElQ_00acda90* _First, unsigned int _Count, const push_back_ElQ_00acda90& _Val, push_back_AlQ_00acda90& _Al,
+                             push_back_CatQ_00acda90, push_back_TagQ_00acda90);
+inline void push_back_00acda90_3(push_back_ElQ_00acda90* _First, unsigned int _Count, const push_back_ElQ_00acda90& _Val, push_back_AlQ_00acda90& _Al)
 {
-    CopyStructArray(_First, _Count, _Val, _Al, PtrCat_acda90(_First, _First), TagQ_acda90());
+    CopyStructArray(_First, _Count, _Val, _Al, push_back_00acda90_2(_First, _First), push_back_TagQ_00acda90());
 }
-struct VecQ_acda90;
-struct CItQ_acda90
+struct std_vector_SIdvBranchFlare_std_allocator_SIdvBranchFlare_VecQ;
+struct push_back_CItQ_00acda90
 {
     void* _Myaux;
-    ElQ_acda90* _Myptr;
-    CItQ_acda90()
+    push_back_ElQ_00acda90* _Myptr;
+    push_back_CItQ_00acda90()
     {}
-    CItQ_acda90(ElQ_acda90* _Ptr, const VecQ_acda90* _Pvector);
+    push_back_CItQ_00acda90(push_back_ElQ_00acda90* _Ptr, const std_vector_SIdvBranchFlare_std_allocator_SIdvBranchFlare_VecQ* _Pvector);
 };
-struct ItQ_acda90 : CItQ_acda90
+struct push_back_ItQ_00acda90 : push_back_CItQ_00acda90
 {
-    ItQ_acda90()
+    push_back_ItQ_00acda90()
     {}
-    ItQ_acda90(ElQ_acda90* _Ptr, const VecQ_acda90* _Pvector) : CItQ_acda90(_Ptr, _Pvector)
+    push_back_ItQ_00acda90(push_back_ElQ_00acda90* _Ptr, const std_vector_SIdvBranchFlare_std_allocator_SIdvBranchFlare_VecQ* _Pvector) : push_back_CItQ_00acda90(_Ptr, _Pvector)
     {}
 };
-struct VecQ_acda90
+struct std_vector_SIdvBranchFlare_std_allocator_SIdvBranchFlare_VecQ
 {
     void* _Myownedaux;
     int m04;
-    AlQ_acda90 _Alval;
+    push_back_AlQ_00acda90 _Alval;
     char p09[3];
-    ElQ_acda90* _Myfirst;
-    ElQ_acda90* _Mylast;
-    ElQ_acda90* _Myend;
+    push_back_ElQ_00acda90* _Myfirst;
+    push_back_ElQ_00acda90* _Mylast;
+    push_back_ElQ_00acda90* _Myend;
     unsigned int size() const
     {
         return _Mylast - _Myfirst;
@@ -2216,26 +2217,26 @@ struct VecQ_acda90
     {
         return _Myfirst == 0 ? 0 : _Myend - _Myfirst;
     }
-    ItQ_acda90 end()
+    push_back_ItQ_00acda90 end()
     {
-        return ItQ_acda90(_Mylast, this);
+        return push_back_ItQ_00acda90(_Mylast, this);
     }
-    ElQ_acda90* _Ufill(ElQ_acda90* _Ptr, unsigned int _Count, const ElQ_acda90& _Val)
+    push_back_ElQ_00acda90* _Ufill(push_back_ElQ_00acda90* _Ptr, unsigned int _Count, const push_back_ElQ_00acda90& _Val)
     {
-        UFillN_acda90(_Ptr, _Count, _Val, _Alval);
+        push_back_00acda90_3(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_acda90 UpdateState_00b154d0(CItQ_acda90 _Where, const ElQ_acda90& _Val);
-    void UpdateFields_00b15280(const ElQ_acda90& _Val);
+    push_back_ItQ_00acda90 InsertOneElement(push_back_CItQ_00acda90 _Where, const push_back_ElQ_00acda90& _Val);
+    void push_back(const push_back_ElQ_00acda90& _Val);
 };
-inline CItQ_acda90::CItQ_acda90(ElQ_acda90* _Ptr, const VecQ_acda90* _Pvector) : _Myaux(0)
+inline push_back_CItQ_00acda90::push_back_CItQ_00acda90(push_back_ElQ_00acda90* _Ptr, const std_vector_SIdvBranchFlare_std_allocator_SIdvBranchFlare_VecQ* _Pvector) : _Myaux(0)
 {
     if (!(_Pvector != 0 && _Pvector->_Myfirst <= _Ptr && _Ptr <= _Pvector->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myaux = _Pvector->_Myownedaux;
     _Myptr = _Ptr;
 }
-inline void Dead12_acda90()
+inline void push_back_00acda90()
 {
     int d0;
     int d1;
@@ -2250,74 +2251,74 @@ inline void Dead12_acda90()
     int d10;
 }
 // @fnv 0x00b15280
-// src: GUESS 0x00b15280 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00b15280
 // pdb: std::vector<SIdvBranchFlare,std::allocator<SIdvBranchFlare> >::push_back | Branch.obj | retail, call graph, medium
 // pdb params: _Val
 // pdb locals: _Idx
-void VecQ_acda90::UpdateFields_00b15280(const ElQ_acda90& _Val)
+void std_vector_SIdvBranchFlare_std_allocator_SIdvBranchFlare_VecQ::push_back(const push_back_ElQ_00acda90& _Val)
 {
     if (size() < capacity())
         _Mylast = _Ufill(_Mylast, 1, _Val);
     else
     {
-        UpdateState_00b154d0(end(), _Val);
-        Dead12_acda90();
+        InsertOneElement(end(), _Val);
+        push_back_00acda90();
     }
 }
 
-inline void Dead8_acad60()
+inline void AppendCharacter()
 {
     int a[8];
 }
-inline void Dead11_acad60()
+inline void AppendCharacter_00acad60()
 {
     int a[11];
 }
-struct AlQ_acad60
+struct AppendCharacter_AlQ
 {
 };
-struct CatQ_acad60
+struct AppendCharacter_CatQ
 {
 };
-struct TagQ_acad60
+struct AppendCharacter_TagQ
 {
 };
-inline CatQ_acad60 PtrCat_acad60(int*&, int*&)
+inline AppendCharacter_CatQ AppendCharacter_00acad60_2(int*&, int*&)
 {
-    CatQ_acad60 c;
+    AppendCharacter_CatQ c;
     return c;
 }
-void __cdecl Runtime_ProcessState_00b36b10(int* _First, unsigned int _Count, const int& _Val);
-inline void UFill2_acad60(int* _First, unsigned int _Count, const int& _Val, AlQ_acad60& _Al, CatQ_acad60, TagQ_acad60)
+void __cdecl FillUninitializedInts(int* _First, unsigned int _Count, const int& _Val);
+inline void AppendCharacter_00acad60_3(int* _First, unsigned int _Count, const int& _Val, AppendCharacter_AlQ& _Al, AppendCharacter_CatQ, AppendCharacter_TagQ)
 {
-    Dead8_acad60();
-    Runtime_ProcessState_00b36b10(_First, _Count, _Val);
+    AppendCharacter();
+    FillUninitializedInts(_First, _Count, _Val);
 }
-inline void UFillN_acad60(int* _First, unsigned int _Count, const int& _Val, AlQ_acad60& _Al)
+inline void AppendCharacter_00acad60_4(int* _First, unsigned int _Count, const int& _Val, AppendCharacter_AlQ& _Al)
 {
-    UFill2_acad60(_First, _Count, _Val, _Al, PtrCat_acad60(_First, _First), TagQ_acad60());
+    AppendCharacter_00acad60_3(_First, _Count, _Val, _Al, AppendCharacter_00acad60_2(_First, _First), AppendCharacter_TagQ());
 }
-struct VecQ_acad60;
-struct CItQ_acad60
+struct AppendCharacter_VecQ;
+struct AppendCharacter_CItQ
 {
     void* _Myaux;
     int* _Myptr;
-    CItQ_acad60()
+    AppendCharacter_CItQ()
     {}
-    CItQ_acad60(int* _Ptr, const VecQ_acad60* _Pvector);
+    AppendCharacter_CItQ(int* _Ptr, const AppendCharacter_VecQ* _Pvector);
 };
-struct ItQ_acad60 : CItQ_acad60
+struct AppendCharacter_ItQ : AppendCharacter_CItQ
 {
-    ItQ_acad60()
+    AppendCharacter_ItQ()
     {}
-    ItQ_acad60(int* _Ptr, const VecQ_acad60* _Pvector) : CItQ_acad60(_Ptr, _Pvector)
+    AppendCharacter_ItQ(int* _Ptr, const AppendCharacter_VecQ* _Pvector) : AppendCharacter_CItQ(_Ptr, _Pvector)
     {}
 };
-struct VecQ_acad60
+struct AppendCharacter_VecQ
 {
     void* _Myownedaux;
     int m04;
-    AlQ_acad60 _Alval;
+    AppendCharacter_AlQ _Alval;
     char p09[3];
     int* _Myfirst;
     int* _Mylast;
@@ -2330,22 +2331,22 @@ struct VecQ_acad60
     {
         return _Myfirst == 0 ? 0 : _Myend - _Myfirst;
     }
-    ItQ_acad60 end()
+    AppendCharacter_ItQ end()
     {
-        return ItQ_acad60(_Mylast, this);
+        return AppendCharacter_ItQ(_Mylast, this);
     }
     int* _Ufill(int* _Ptr, unsigned int _Count, const int& _Val)
     {
-        UFillN_acad60(_Ptr, _Count, _Val, _Alval);
+        AppendCharacter_00acad60_4(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_acad60 UpdateState_00b156b0(CItQ_acad60 _Where, const int& _Val);
-    void UpdateState_00b15390(const int& _Val);
+    AppendCharacter_ItQ InsertOneInt(AppendCharacter_CItQ _Where, const int& _Val);
+    void push_back(const int& _Val);
 };
-inline CItQ_acad60::CItQ_acad60(int* _Ptr, const VecQ_acad60* _Pvector) : _Myaux(0)
+inline AppendCharacter_CItQ::AppendCharacter_CItQ(int* _Ptr, const AppendCharacter_VecQ* _Pvector) : _Myaux(0)
 {
     if (!(_Pvector != 0 && _Pvector->_Myfirst <= _Ptr && _Ptr <= _Pvector->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myaux = _Pvector->_Myownedaux;
     _Myptr = _Ptr;
 }
@@ -2355,18 +2356,18 @@ inline CItQ_acad60::CItQ_acad60(int* _Ptr, const VecQ_acad60* _Pvector) : _Myaux
 // pdb note: debug build links it to std::vector<CBillboardLeaf *,std::allocator<CBillboardLeaf *> >::push_back
 // pdb params: _Val
 // pdb locals: _Idx
-void VecQ_acad60::UpdateState_00b15390(const int& _Val)
+void AppendCharacter_VecQ::push_back(const int& _Val)
 {
     if (size() < capacity())
         _Mylast = _Ufill(_Mylast, 1, _Val);
     else
     {
-        UpdateState_00b156b0(end(), _Val);
-        Dead11_acad60();
+        InsertOneInt(end(), _Val);
+        AppendCharacter_00acad60();
     }
 }
 
-namespace fnv_00b32350 {
+namespace fnv_std_vector_clear {
 struct input_iterator_tagS
 {
 };
@@ -2704,7 +2705,7 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
     pointer _Mylast;
     pointer _Myend;
 };
-class FUN_00b32350_Vector : public vectorS<int>
+class std_vector_clear_Vector : public vectorS<int>
 {
   public:
     void std_vector_clear();
@@ -2715,11 +2716,11 @@ class FUN_00b32350_Vector : public vectorS<int>
 // pdb: std::vector<unsigned char,std::allocator<unsigned char> >::push_back | IndexedGeometry.obj | debug, object-file run extension, low
 // pdb params: _Val
 // pdb locals: _Idx
-void FUN_00b32350_Vector::std_vector_clear()
+void std_vector_clear_Vector::std_vector_clear()
 {
     erase(begin(), end());
 }
-}  // namespace fnv_00b32350
+}  // namespace fnv_std_vector_clear
 
 void* __cdecl FormHeap_Allocate(unsigned int size);
 struct B13970Tmp
@@ -2731,13 +2732,13 @@ struct B13970Tmp
     int unk10;
     int unk14;
     int unk18;
-    void fopen_0044a730(int a, int b);
+    void _Tidy_0044a730(int a, int b);
     ~B13970Tmp()
     {
-        fopen_0044a730(1, 0);
+        _Tidy_0044a730(1, 0);
     }
 };
-struct FUN_00b37660
+struct CIdvBezierSpline
 {
     int unk00;
     int unk04;
@@ -2772,7 +2773,7 @@ struct FUN_00b37660
     int unk78;
     int unk7c;
     int unk80;
-    FUN_00b37660(const B13970Tmp& strInput);
+    CIdvBezierSpline(const B13970Tmp& strInput);
     static void* operator new(unsigned int size)
     {
         return FormHeap_Allocate(size);
@@ -2791,14 +2792,14 @@ static __forceinline void Dead5()
 struct B13970Self
 {
     B13970Tmp CTreeFileAccess_ParseString();
-    FUN_00b37660* CTreeFileAccess_ParseBranchParameter();
+    CIdvBezierSpline* CTreeFileAccess_ParseBranchParameter();
 };
 // @fnv 0x00b13970
-// src: COMMUNITY 0x00b13970
+// src: XBOX_RETAIL_PDB 0x00b13970
 // pdb: CTreeFileAccess::ParseBranchParameter | Branch.obj | retail, upstream name already matches, high
-FUN_00b37660* B13970Self::CTreeFileAccess_ParseBranchParameter()
+CIdvBezierSpline* B13970Self::CTreeFileAccess_ParseBranchParameter()
 {
-    FUN_00b37660* p = new FUN_00b37660(CTreeFileAccess_ParseString());
+    CIdvBezierSpline* p = new CIdvBezierSpline(CTreeFileAccess_ParseString());
     Dead5();
     return p;
 }
@@ -2808,8 +2809,8 @@ inline float difference(float a, float b)
     return a - b;
 }
 extern "C" double __cdecl pow(double, double);
-extern float runtimeInitializationFloat2066;
-extern float runtimeInitializationFloat4160;
+extern float NI_PI_010a5494;
+extern float NI_TWO_PI_011f8c14;
 struct ParticleFalloff
 {
     float unk00;
@@ -2818,27 +2819,27 @@ struct ParticleFalloff
     float unk0c;
     float unk10;
     float unk14;
-    float ProcessAndReturnValue_00b14980(float a, float b);
+    float ComputeFlareDistance(float a, float b);
 };
 // @fnv 0x00b14980
-// src: GUESS 0x00b14980 (confidence: low)
+// src: GUESS 0x00b14980 (confidence: medium)
 // pdb: SIdvBranchFlare::Distance | Branch.obj | debug, object-file run extension, low
 // pdb params: fInputAngle, fInputProgress
 // pdb locals: fTestAngle, fAngleDifference, fDistance, fProgressDifference, fVerticalContribution, fRadialContribution
-float ParticleFalloff::ProcessAndReturnValue_00b14980(float a, float b)
+float ParticleFalloff::ComputeFlareDistance(float a, float b)
 {
     float result2 = 0.0f;
     float loTmp;
     float x = (float)(double)(float)fabs((double)(float)(a - (loTmp = unk00)));
-    if (x > runtimeInitializationFloat2066)
+    if (x > NI_PI_010a5494)
     {
         if (a < loTmp)
         {
-            a = a + runtimeInitializationFloat4160;
+            a = a + NI_TWO_PI_011f8c14;
         }
         else
         {
-            loTmp = loTmp + runtimeInitializationFloat4160;
+            loTmp = loTmp + NI_TWO_PI_011f8c14;
         }
     }
     x = (float)(double)(float)fabs((double)(float)difference(a, loTmp));
@@ -2875,7 +2876,7 @@ struct Pt3X
         return Pt3X(x - p.x, y - p.y, z - p.z);
     }
 // src: COMMUNITY 0x00b12790
-    void Normalize_00b12790()
+    void CVec3_Normalize()
     {
         float fScaleMultiplier = x * x + y * y + z * z;
         if (fScaleMultiplier > 0.0f)
@@ -2886,7 +2887,7 @@ struct Pt3X
             z *= fRecip;
         }
     }
-    Pt3X FUN_00b12810(const Pt3X& p) const
+    Pt3X Cross_fnv(const Pt3X& p) const
     {
         return Pt3X(y * p.z - z * p.y, z * p.x - x * p.z, x * p.y - y * p.x);
     }
@@ -2908,7 +2909,7 @@ struct StripDataX
 };
 
 // @fnv 0x00b14ed0
-// src: COMMUNITY 0x00b14ed0
+// src: XBOX_RETAIL_PDB 0x00b14ed0
 // pdb: CIdvBranch::ComputeBranchNormals | Branch.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: pBranchGeometry, usSegments
 // pdb locals: i, nBase, j, cHoriz, nHorizPrev, nVertNext, cVert, pHorizNext, nHorizNext, pHorizPrev, pVertPrev, nVertPrev, cNormal, pVertNext
@@ -2934,7 +2935,7 @@ void CIdvBranch::CIdvBranch_ComputeBranchNormals(BranchMesh* pBranchGeometry, un
             Pt3X* a5 = ((StripDataX*)pBranchGeometry)->CIndexedGeometry_GetVertexCoord(left4);
             Pt3X* b_ = ((StripDataX*)pBranchGeometry)->CIndexedGeometry_GetVertexCoord(right);
             Pt3X dx = *b_ - *a5;
-            dx.Normalize_00b12790();
+            dx.CVec3_Normalize();
             int up3;
             if (i == 0)
                 up3 = rowStart2 + j3;
@@ -2950,8 +2951,8 @@ void CIdvBranch::CIdvBranch_ComputeBranchNormals(BranchMesh* pBranchGeometry, un
             Pt3X* c5 = ((StripDataX*)pBranchGeometry)->CIndexedGeometry_GetVertexCoord(up3);
             Pt3X* d2 = ((StripDataX*)pBranchGeometry)->CIndexedGeometry_GetVertexCoord(down2);
             Pt3X dy3 = *d2 - *c5;
-            dy3.Normalize_00b12790();
-            Pt3X n3 = dx.FUN_00b12810(dy3);
+            dy3.CVec3_Normalize();
+            Pt3X n3 = dx.Cross_fnv(dy3);
             ((StripDataX*)pBranchGeometry)->CIndexedGeometry_AddVertexNormal(n3);
             ((StripDataX*)pBranchGeometry)->m_22++;
         }

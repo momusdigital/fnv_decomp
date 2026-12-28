@@ -94,6 +94,7 @@ bool SandBoxActorPackageData::IsActivityTime()
 }
 
 // @fnv 0x009f40c0
+// src: XBOX_RETAIL_PDB 0x009f40c0
 // pdb: SandBoxActorPackageData::HandleDeletedReference | SandBoxPackage.obj | retail, vtable slot, high
 // pdb params: pDeletedObj
 // pdb locals: breset, i, count
@@ -215,6 +216,7 @@ bool SandBoxActorPackageData::HasProcessTarget(Actor* apActor)
 
 // Reads the sandbox actor package data fields from the load buffer, adjusts the timestamp against g_timeGlobal, and loads the choice array entries.
 // @fnv 0x009f5ca0
+// src: XBOX_RETAIL_PDB 0x009f5ca0
 // pdb: SandBoxActorPackageData::LoadGame | SandBoxPackage.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: iprevTargetDelta, isaveGameCount, i, potentialTarget
@@ -257,6 +259,7 @@ void SandBoxActorPackageData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x009f5ea0
+// src: XBOX_RETAIL_PDB 0x009f5ea0
 // pdb: SandBoxActorPackageData::InitLoadGame | SandBoxPackage.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: breset, i, count, isaveGameCount, potentialTarget, item, prefData
@@ -457,16 +460,16 @@ bool SandboxPackageOperations::IsObjectWithinLocationRadius(MobileObject* object
     state.position = static_cast<const TESObjectREFR*>(pLocation)->GetPos();
     if (state.radius == 0.0)
     {
-        if (pLocation->GetObjectReference() == DAT_011ca248 || pLocation->GetObjectReference() == DAT_011ca244)
+        if (pLocation->GetObjectReference() == g_pCombatMarker_011ca248 || pLocation->GetObjectReference() == g_pAlternateCombatMarker)
         {
-            state.radius = runtimeFloatSettingDefault94;
+            state.radius = kFloat_20_01017868;
         }
         else if (pLocation->IsActor())
         {
             state.locationActor = (Actor*)pLocation;
             if (state.locationActor->GetSitSleepState() == 9)
             {
-                state.radius = DAT_010249d8;
+                state.radius = kFloat_90_010249d8;
                 state.special = true;
             }
             else
@@ -476,7 +479,7 @@ bool SandboxPackageOperations::IsObjectWithinLocationRadius(MobileObject* object
         }
         else
         {
-            state.adjustment = runtimeFloatSettingDefault94;
+            state.adjustment = kFloat_20_01017868;
             switch (((TESForm*)pLocation->GetObjectReference())->GetFormType())
             {
             case 21:
@@ -492,7 +495,7 @@ bool SandboxPackageOperations::IsObjectWithinLocationRadius(MobileObject* object
         }
     }
     if (state.radius == 0.0)
-        state.radius = (float)g_011cde98.Int()->i;
+        state.radius = (float)iAIDistanceRadiusMinLocation.Int()->i;
     if (object->IsWithinDistance(state.position, state.radius, !state.special, true))
     {
         if (iNextTimeToChangeLocations == 0xffffffff && pLocation->GetExtraData() &&
@@ -523,39 +526,39 @@ void __thiscall SandboxPackageOperations::BeginGettingUp()
     eState = SANDBOX_STATE_GETTING_UP;
 }
 
-namespace fnv_009f4700 {
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting255;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting256;
-extern int g_011cdb3c;
-extern int g_011cd0a4;
-extern int g_011cdf60;
+namespace fnv_SelectSandboxActivity {
+extern SettingT<GameSettingCollection> fSandBoxSearchRadius;
+extern SettingT<GameSettingCollection> fSandBoxExtraDialogueRange;
+extern int iSandBoxPreventRepeatedActionTime;
+extern int iMinSandboxRescanSeconds;
+extern int iMaxSandboxRescanSeconds;
 int& __fastcall Setting_Int(int*);
 unsigned int GetRandomNumberInRange(int, int);
-int BSMAX_00647b70(int, int);
+int MaxI_00647b70(int, int);
 int GetRandomNumber();
 
 struct DurationData
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
 };
 struct SandBoxChoiceListItem_ext : public SandboxProcedureData
 {
-    void FUN_0041fd00(int);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    unsigned int FUN_0044ddc0();
+    void QFrozenCamera(int);
+    unsigned int GetFormID_0084e3a0_2();
+    unsigned int GetFlags_0044ddc0_2();
 };
-struct FUN_005682c0_caller
+struct TESObjectREFR_caller
 {
     int TESObjectREFR_GetFirstFreeMarkerIndex(bool);
 };
 
-}  // namespace fnv_009f4700
+}  // namespace fnv_SelectSandboxActivity
 
 // Scores sandbox choice list items by procedure probability and distance, picks one by weighted random, and stores the chosen procedure, target and energy.
 // @fnv 0x009f4700
 void SandboxPackageOperations::SelectSandboxActivity(Actor* apActor, TESPackage* apOriginalPackage)
 {
-    using namespace fnv_009f4700;
+    using namespace fnv_SelectSandboxActivity;
     int isandboxProceduresProbabilities[6];
     int inumTargets;
     float fsearchDialogueDistSqr;
@@ -576,13 +579,13 @@ void SandboxPackageOperations::SelectSandboxActivity(Actor* apActor, TESPackage*
     if (fTotalTime == 0.0)
     {
         if (apOriginalPackage && apOriginalPackage->TESPackage_GetPackageSchedule())
-            fTotalTime = (float)reinterpret_cast<fnv_009f4700::DurationData*>(apOriginalPackage->TESPackage_GetPackageSchedule())->FUN_00726070();
+            fTotalTime = (float)reinterpret_cast<fnv_SelectSandboxActivity::DurationData*>(apOriginalPackage->TESPackage_GetPackageSchedule())->BSstrcat_00726070();
         if (fTotalTime == 0.0)
             fTotalTime = 24.0f;
     }
     if (pCurrentTargetObject && pPrevTargetObject != pCurrentTargetObject)
     {
-        iPrevTargetChangedTimeStamp = g_timeGlobal.GetTimeStamp() + Setting_Int(&g_011cdb3c) * 1000;
+        iPrevTargetChangedTimeStamp = g_timeGlobal.GetTimeStamp() + Setting_Int(&iSandBoxPreventRepeatedActionTime) * 1000;
         pPrevTargetObject = pCurrentTargetObject;
     }
     if (pPrevTargetObject && g_timeGlobal.GetTimeStamp() > iPrevTargetChangedTimeStamp)
@@ -598,7 +601,7 @@ void SandboxPackageOperations::SelectSandboxActivity(Actor* apActor, TESPackage*
         SandBoxActorPackageData_ReleaseTargetObject();
         ScanSandboxTargets(apActor);
         iNextTimeToScanWorld = g_timeGlobal.GetTimeStamp() +
-                             GetRandomNumberInRange(Setting_Int(&g_011cd0a4) * 1000, Setting_Int(&g_011cdf60) * 1000);
+                             GetRandomNumberInRange(Setting_Int(&iMinSandboxRescanSeconds) * 1000, Setting_Int(&iMaxSandboxRescanSeconds) * 1000);
     }
     bcanPerformActivity = IsActivityTime() && IsActivityProcedure();
     if (bcanPerformActivity)
@@ -621,9 +624,9 @@ void SandboxPackageOperations::SelectSandboxActivity(Actor* apActor, TESPackage*
             isandboxProceduresProbabilities[SANDBOX_PROCEDURE_DIALOGUE] = 0;
     }
     itotalProb = 0;
-    inumTargets = reinterpret_cast<SandBoxChoiceListItem_ext*>(&PotentialTargets)->FUN_0044ddc0();
+    inumTargets = reinterpret_cast<SandBoxChoiceListItem_ext*>(&PotentialTargets)->GetFlags_0044ddc0_2();
     process = apActor->GetProcess();
-    fsearchDist = *originalRuntimeFloatSetting255.Float();
+    fsearchDist = *fSandBoxSearchRadius.Float();
     memcpy(packageLoc, static_cast<const TESObjectREFR*>(apActor)->GetPos(), sizeof(packageLoc));
     ppackageCell = apActor->GetParentCell();
     ppack = reinterpret_cast<TESPackage*>(apActor->GetCurrentPackage());
@@ -632,7 +635,7 @@ void SandboxPackageOperations::SelectSandboxActivity(Actor* apActor, TESPackage*
         int ipackageLocRadius;
         memcpy(packageLoc, &ppack->GetPackageLocationPosition(apActor), sizeof(packageLoc));
         ppackageCell = ppack->GetPackageLocationCell(apActor);
-        ipackageLocRadius = ppack->FUN_00676280(apActor);
+        ipackageLocRadius = ppack->GetLocationRadius(apActor);
         fsearchDist = ipackageLocRadius > 0 ? (float)ipackageLocRadius : fsearchDist;
     }
     if (pLocation)
@@ -642,7 +645,7 @@ void SandboxPackageOperations::SelectSandboxActivity(Actor* apActor, TESPackage*
     }
     ppackageWorldSpace = ppackageCell ? ppackageCell->GetParentWorldSpace()
                                       : apActor->GetParentWorldSpace();
-    fsearchDialogueDistSqr = fsearchDist + *originalRuntimeFloatSetting256.Float();
+    fsearchDialogueDistSqr = fsearchDist + *fSandBoxExtraDialogueRange.Float();
     fsearchDistSqr = fsearchDist * fsearchDist;
     fsearchDialogueDistSqr = fsearchDialogueDistSqr * fsearchDialogueDistSqr;
     for (i = 0; i < inumTargets; i++)
@@ -652,8 +655,8 @@ void SandboxPackageOperations::SelectSandboxActivity(Actor* apActor, TESPackage*
         int score;
         TESPackage* ppack;
         item = static_cast<SandBoxChoiceListItem_ext*>(&PotentialTargets.GetAt(i));
-        score = item->FUN_0044ddc0() * isandboxProceduresProbabilities[item->GetProcedure()];
-        score = BSMAX_00647b70(score, 0);
+        score = item->GetFlags_0044ddc0_2() * isandboxProceduresProbabilities[item->GetProcedure()];
+        score = MaxI_00647b70(score, 0);
         ppack = reinterpret_cast<TESPackage*>(apActor->GetCurrentPackage());
         ptargObject = item->GetTarget();
         if (ptargObject)
@@ -664,7 +667,7 @@ void SandboxPackageOperations::SelectSandboxActivity(Actor* apActor, TESPackage*
             bool binterior;
             if (ptargObject == pPrevTargetObject)
             {
-                item->FUN_0041fd00(0);
+                item->QFrozenCamera(0);
                 continue;
             }
             binterior = false;
@@ -690,14 +693,14 @@ void SandboxPackageOperations::SelectSandboxActivity(Actor* apActor, TESPackage*
             if (fmaxDistSqr <
                 reinterpret_cast<const NiPoint3&>(reinterpret_cast<NiPoint3*>(static_cast<const TESObjectREFR*>(ptargObject)->GetPos())
                                                          ->operator-(reinterpret_cast<const NiPoint3&>(packageLoc)))
-                    .FUN_004a7290())
+                    .BSMultiBound_QShape())
             {
-                item->FUN_0041fd00(0);
+                item->QFrozenCamera(0);
                 continue;
             }
             if (!ptargObject->IsReferenceActive(false))
             {
-                item->FUN_0041fd00(0);
+                item->QFrozenCamera(0);
                 continue;
             }
             if (bisDialogue)
@@ -707,19 +710,19 @@ void SandboxPackageOperations::SelectSandboxActivity(Actor* apActor, TESPackage*
                 if (!apActor->GetProcess() ||
                     !apActor->GetProcess()->IsValidCombatTarget(apActor, ptargetActor))
                 {
-                    item->FUN_0041fd00(0);
+                    item->QFrozenCamera(0);
                     continue;
                 }
                 ereaction = 0;
                 if (apActor->IsHostileToActor(ptargetActor, 0, &ereaction, false) ||
                     ptargetActor->IsHostileToActor(apActor, 0, &ereaction, false))
                 {
-                    item->FUN_0041fd00(0);
+                    item->QFrozenCamera(0);
                     continue;
                 }
             }
         }
-        item->FUN_0041fd00(score);
+        item->QFrozenCamera(score);
         itotalProb += score;
     }
     if (itotalProb > 0)
@@ -732,13 +735,13 @@ void SandboxPackageOperations::SelectSandboxActivity(Actor* apActor, TESPackage*
         for (i = 0; i < inumTargets; i++)
         {
             SandBoxChoiceListItem_ext* item = static_cast<SandBoxChoiceListItem_ext*>(&PotentialTargets.GetAt(i));
-            if ((irandom -= item->GetHavokWorldObjectCountInSceneGraph_0084e3a0()) < 0)
+            if ((irandom -= item->GetFormID_0084e3a0_2()) < 0)
                 break;
         }
         ritem = PotentialTargets.GetAt(i);
         eProcedure = ritem.GetProcedure();
         pCurrentTargetObject = ritem.GetTarget();
-        iIndex = pCurrentTargetObject ? reinterpret_cast<FUN_005682c0_caller*>(pCurrentTargetObject)->TESObjectREFR_GetFirstFreeMarkerIndex(false) : -1;
+        iIndex = pCurrentTargetObject ? reinterpret_cast<TESObjectREFR_caller*>(pCurrentTargetObject)->TESObjectREFR_GetFirstFreeMarkerIndex(false) : -1;
         cCurrentTargetMarker = iIndex < 0 ? 0 : (unsigned char)iIndex;
         iactorEnergy = reinterpret_cast<int>(static_cast<SandboxActorEnergySource*>(apActor)->Actor_GetActorBaseEnergyLevel());
         fProcedureDuration = AiFormulas_ComputeRandomSandboxSubProcessDuration((void*)iactorEnergy, eProcedure);
@@ -762,19 +765,20 @@ void SandboxPackageOperations::SelectSandboxActivity(Actor* apActor, TESPackage*
     fLastTimeChanged = g_calendar.GetGameTime();
 }
 
-struct FUN_009f3800
+struct ConstructSandBoxChoice_Class
 {
     TESObjectREFRHelper* f0;
     int f1;
     int f2;
     int f3;
-    FUN_009f3800(TESObjectREFRHelper* a, int b, int c);
+    ConstructSandBoxChoice_Class(TESObjectREFRHelper* a, int b, int c);
 };
 // Stores the helper pointer and two ints, zeroes the third field, and if the helper is non-null calls its method with true.
 // @fnv 0x009f3800
+// src: GUESS 0x009f3800 (confidence: medium)
 // pdb: SandBoxChoiceListItem::SandBoxChoiceListItem | SandBoxPackage.obj | debug, object-file run extension, low
 // pdb params: aptarget, aeProcedure, aiScore
-FUN_009f3800::FUN_009f3800(TESObjectREFRHelper* pHelper, int b, int c)
+ConstructSandBoxChoice_Class::ConstructSandBoxChoice_Class(TESObjectREFRHelper* pHelper, int b, int c)
 {
     f0 = pHelper;
     f1 = b;
@@ -811,42 +815,43 @@ struct TESObjectREFR_GetFlags_Helper
 {
     unsigned int __thiscall CallGetFlags();
 };
-extern int DAT_010935dc[];
-struct FUN_009f4640_holder
+extern int g_aiFlagsMappedValueTable[];
+struct GetFlagsMappedValue_holder
 {
     int __thiscall GetFlagsMappedValue();
 };
 // @fnv 0x009f4640
-int __thiscall FUN_009f4640_holder::GetFlagsMappedValue()
+int __thiscall GetFlagsMappedValue_holder::GetFlagsMappedValue()
 {
     return ((TESObjectREFR_GetFlags_Helper*)this)->CallGetFlags() == 0xffffffff
                ? -1
-               : DAT_010935dc[((TESObjectREFR_GetFlags_Helper*)this)->CallGetFlags()];
+               : g_aiFlagsMappedValueTable[((TESObjectREFR_GetFlags_Helper*)this)->CallGetFlags()];
 }
 
 struct Arr16
 {
     unsigned int BSSimpleArray_TeleportLink_1024_AddUninitialized();
 };
-struct Elem9f6340
+struct BSSimpleArray_SandBoxChoiceListItem_1024_Elem
 {
     int f0;
     int f4;
     int f8;
     int fC;
 };
-struct Host9f6340
+struct BSSimpleArray_SandBoxChoiceListItem_1024_View
 {
     int f00;
-    Elem9f6340* f04;
-    void __thiscall BSSimpleArray_SandBoxChoiceListItem_1024_ConstructItems(Elem9f6340* apFirstAddr, int aiCount);
-    unsigned int __thiscall AppendElement(Elem9f6340* p);
+    BSSimpleArray_SandBoxChoiceListItem_1024_Elem* f04;
+    void __thiscall BSSimpleArray_SandBoxChoiceListItem_1024_ConstructItems(BSSimpleArray_SandBoxChoiceListItem_1024_Elem* apFirstAddr, int aiCount);
+    unsigned int __thiscall AppendElement(BSSimpleArray_SandBoxChoiceListItem_1024_Elem* p);
 };
 // @fnv 0x009f6340
+// src: XBOX_DEBUG_PDB 0x009f6340
 // pdb: BSSimpleArray<SandBoxChoiceListItem,1024>::Add | SandBoxPackage.obj | debug, object-file gap fill, medium
 // pdb params: aValue
 // pdb locals: iindex
-unsigned int __thiscall Host9f6340::AppendElement(Elem9f6340* apElement)
+unsigned int __thiscall BSSimpleArray_SandBoxChoiceListItem_1024_View::AppendElement(BSSimpleArray_SandBoxChoiceListItem_1024_Elem* apElement)
 {
     unsigned int uiIndex = ((Arr16*)this)->BSSimpleArray_TeleportLink_1024_AddUninitialized();
     BSSimpleArray_SandBoxChoiceListItem_1024_ConstructItems(f04 + uiIndex, 1);
@@ -889,29 +894,29 @@ bool __fastcall IsSandboxFlag8Clear(TESPackage* package)
     return (*reinterpret_cast<unsigned short*>(&package->specificFlags) & 8) ? false : true;
 }
 
-struct S006949d0
+struct BSSimpleArray_TeleportLink_1024
 {
     void* __thiscall GetAt(int);
 };
-struct FUN_009f6190_shell : S006949d0
+struct BSSimpleArray_SandBoxChoiceListItem_1024 : BSSimpleArray_TeleportLink_1024
 {
     void* __thiscall BSSimpleArray_SandBoxChoiceListItem_1024_GetAt(int a);
 };
 // @fnv 0x009f6190
-// src: XBOX_PDB 0x009f6190
+// src: XBOX_DEBUG_PDB 0x009f6190
 // pdb: BSSimpleArray<SandBoxChoiceListItem,1024>::GetAt | SandBoxPackage.obj | debug, call graph, medium
 // pdb params: aiIndex
-void* __thiscall FUN_009f6190_shell::BSSimpleArray_SandBoxChoiceListItem_1024_GetAt(int aiIndex)
+void* __thiscall BSSimpleArray_SandBoxChoiceListItem_1024::BSSimpleArray_SandBoxChoiceListItem_1024_GetAt(int aiIndex)
 {
     return GetAt(aiIndex);
 }
 
 struct EdgeArr
 {
-    char* Object_GetIndexedValue_006a1440(unsigned int);
+    char* GetAt_006a1440(unsigned int);
 };
 
-struct FUN_00693d30_shell
+struct NavMesh
 {
     char pad[0x48];
     EdgeArr m_kEdges;
@@ -919,12 +924,13 @@ struct FUN_00693d30_shell
 };
 
 // @fnv 0x00693d30
+// src: XBOX_DEBUG_PDB 0x00693d30
 // pdb: NavMesh::GetEdge | NavMesh.obj | debug, upstream name already matches, high
 // pdb params: ausTriIndex, aiEdgeIndex
 // pdb locals: edge, otherEdgeVertexIndex
-char* FUN_00693d30_shell::GetEdge(unsigned short index)
+char* NavMesh::GetEdge(unsigned short index)
 {
-    return m_kEdges.Object_GetIndexedValue_006a1440(index);
+    return m_kEdges.GetAt_006a1440(index);
 }
 
 // @fnv 0x009f3e20
@@ -945,16 +951,16 @@ bool __thiscall SandBoxActorPackageData::IsActivityProcedure()
     }
 }
 
-unsigned int __cdecl FUN_0042f5a0(unsigned int a, unsigned int b);
-struct FUN_0072ba80_shell
+unsigned int __cdecl SpanIndex_0042f5a0(unsigned int a, unsigned int b);
+struct DestructItems_Class
 {
-    void __thiscall FUN_0072ba80(void*, unsigned int);
+    void __thiscall DestructItems(void*, unsigned int);
 };
-struct FUN_006c8bd0_Class
+struct BSSimpleArray_NiColorA_1024_CopyItems_Class
 {
     void __thiscall BSSimpleArray_NiColorA_1024_CopyItems(const char*, const char*, unsigned int);
 };
-struct FUN_009f63a0_shell
+struct RemoveAt_Class
 {
     char* f00;
     char* f04;
@@ -967,21 +973,22 @@ struct FUN_009f63a0_shell
 // pdb note: debug build links it to BSSimpleArray<SandBoxChoiceListItem,1024>::RemoveFast
 // pdb params: apDestAddr, apSrcAddr, aiCount
 // pdb locals: i
-void __thiscall FUN_009f63a0_shell::BSSimpleArray_SandBoxChoiceListItem_1024_RemoveFast(char* apSrcAddr, unsigned int aiCount)
+void __thiscall RemoveAt_Class::BSSimpleArray_SandBoxChoiceListItem_1024_RemoveFast(char* apSrcAddr, unsigned int aiCount)
 {
-    unsigned int i = FUN_0042f5a0(f08 - (unsigned int)apSrcAddr - aiCount, aiCount);
-    ((FUN_0072ba80_shell*)this)->FUN_0072ba80(f04 + (unsigned int)apSrcAddr * 16, aiCount);
-    ((FUN_006c8bd0_Class*)this)->BSSimpleArray_NiColorA_1024_CopyItems(f04 + (unsigned int)apSrcAddr * 16, f04 + f08 * 16 - i * 16, i);
+    unsigned int i = SpanIndex_0042f5a0(f08 - (unsigned int)apSrcAddr - aiCount, aiCount);
+    ((DestructItems_Class*)this)->DestructItems(f04 + (unsigned int)apSrcAddr * 16, aiCount);
+    ((BSSimpleArray_NiColorA_1024_CopyItems_Class*)this)->BSSimpleArray_NiColorA_1024_CopyItems(f04 + (unsigned int)apSrcAddr * 16, f04 + f08 * 16 - i * 16, i);
     f08 -= aiCount;
 }
 
-struct FUN_009f3850_shell
+struct SandBoxChoiceListItem
 {
     void __thiscall SandBoxChoiceListItem_SaveGame(BGSSaveFormBuffer*);
 };
 
 // Serializes sandbox state, target references and procedure entries into the save buffer.
 // @fnv 0x009f5a60
+// src: XBOX_RETAIL_PDB 0x009f5a60
 // pdb: SandBoxActorPackageData::SaveGame | SandBoxPackage.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 // pdb locals: iprevTargetDelta, isaveGameCount, i, potentialTarget
@@ -1031,18 +1038,18 @@ void __thiscall SandBoxActorPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameB
     for (i = 0; i < isaveGameCount_2; ++i)
     {
         potentialTarget = &PotentialTargets.GetAt(i);
-        reinterpret_cast<FUN_009f3850_shell*>(potentialTarget)->SandBoxChoiceListItem_SaveGame(apSaveGameBuffer);
+        reinterpret_cast<SandBoxChoiceListItem*>(potentialTarget)->SandBoxChoiceListItem_SaveGame(apSaveGameBuffer);
     }
 }
 
 struct ActionSource
 {
-    NiPoint3* __thiscall FUN_00439e90();
+    NiPoint3* __thiscall ProjectileLaunched_00439e90();
 };
 struct ObjectPart
 {
-    ActionSource* __thiscall FUN_005c3420(NiPoint3*, NiPoint3*, NiPoint3*);
-    void* __thiscall FUN_006dd4f0();
+    ActionSource* __thiscall GetLocation_005c3420(NiPoint3*, NiPoint3*, NiPoint3*);
+    void* __thiscall GetCell();
 };
 struct Object
 {
@@ -1056,9 +1063,9 @@ struct ElevationProvider
 };
 extern bool __cdecl Pathing_FindClosePointViaNavMesh(Object*, NiPoint3*);
 extern float __cdecl RandomFloatTwoPi();
-extern float __cdecl FUN_00476b70(float, float);
-extern float __cdecl FUN_004e44d0(float);
-extern float __cdecl cosf_004e4490(float);
+extern float __cdecl RandomFloat_00476b70(float, float);
+extern float __cdecl SinFloat(float);
+extern float __cdecl CosineFloat(float);
 // Computes a position from the object's parts and elevation provider, writing it into result and overriding z with the provider's height.
 // @fnv 0x006d33c0
 // pdb: Pathing::FindClosePoint | Pathfind.obj | debug, object-file run extension, low
@@ -1070,14 +1077,14 @@ void __cdecl GetObjectPosition(Object* object, NiPoint3* result)
         return;
     float a = RandomFloatTwoPi();
     float g;
-    float b = FUN_00476b70(object->GetFloatAtOffsetB0(), object->GetFieldB4Float());
+    float b = RandomFloat_00476b70(object->GetFloatAtOffsetB0(), object->GetFieldB4Float());
     float f[sizeof(NiPoint3) / sizeof(float)];
-    reinterpret_cast<NiPoint3*>(f)->SetComponents(cosf_004e4490(a) * b, FUN_004e44d0(a) * b, 0.0f);
+    reinterpret_cast<NiPoint3*>(f)->SetComponents(CosineFloat(a) * b, SinFloat(a) * b, 0.0f);
     float c[sizeof(NiPoint3) / sizeof(float)];
     float e[sizeof(NiPoint3) / sizeof(float)];
-    memcpy(result, object->GetOffsetC()->FUN_005c3420(reinterpret_cast<NiPoint3*>(c), reinterpret_cast<NiPoint3*>(e),
-                                                 reinterpret_cast<NiPoint3*>(f))->FUN_00439e90(), sizeof(NiPoint3));
-    ElevationProvider* d = static_cast<ElevationProvider*>(object->GetOffsetC()->FUN_006dd4f0());
+    memcpy(result, object->GetOffsetC()->GetLocation_005c3420(reinterpret_cast<NiPoint3*>(c), reinterpret_cast<NiPoint3*>(e),
+                                                 reinterpret_cast<NiPoint3*>(f))->ProjectileLaunched_00439e90(), sizeof(NiPoint3));
+    ElevationProvider* d = static_cast<ElevationProvider*>(object->GetOffsetC()->GetCell());
     if (!d)
         return;
     if (!d->TESObjectCELL_GetLandHeight(result, &g))
@@ -1089,7 +1096,7 @@ struct FalloffPair
 {
     float first;
     float second;
-    void __thiscall FUN_006815c0();
+    void __thiscall GetItem_Class_006815c0();
 };
 
 struct FalloffController
@@ -1120,7 +1127,7 @@ struct FalloffController
     void __thiscall UpdateFalloff(float currentTime);
 };
 
-float __cdecl FUN_004e44d0(float value);
+float __cdecl SinFloat(float value);
 void __cdecl ImageSpaceShaderMenuUnpack_SetOffset(float first, float second);
 
 // @fnv 0x007f7970
@@ -1135,11 +1142,11 @@ void __thiscall FalloffController::UpdateFalloff(float currentTime)
     else
     {
         FalloffPair falloffPair;
-        falloffPair.FUN_006815c0();
+        falloffPair.GetItem_Class_006815c0();
         falloffPair.first = 1.0f - elapsed / firstDuration;
         falloffPair.second = 1.0f - elapsed / secondDuration;
-        firstOutput = FUN_004e44d0(elapsed * firstRate) * firstStrength * falloffPair.first;
-        secondOutput = FUN_004e44d0(elapsed * secondRate) * secondStrength * falloffPair.second;
+        firstOutput = SinFloat(elapsed * firstRate) * firstStrength * falloffPair.first;
+        secondOutput = SinFloat(elapsed * secondRate) * secondStrength * falloffPair.second;
     }
 }
 
@@ -1151,7 +1158,7 @@ struct SandboxTimerGlobal
 };
 extern SandboxTimerGlobal g_sandboxTimerGlobal;
 
-extern const double DAT_010356d8;
+extern const double kDouble_24;
 
 // @fnv 0x009f3c90
 // pdb: SandBoxActorPackageData::IsActivityFinished | SandBoxPackage.obj | debug, object-file run extension, low
@@ -1170,9 +1177,9 @@ bool SandBoxActorPackageData::HasActivityEnded(bool* pucOut)
     }
     unsigned int k = iActivityStartDay;
     float lim = fActivityStartHour + fActivityDuration;
-    while (lim >= DAT_010356d8)
+    while (lim >= kDouble_24)
     {
-        lim -= DAT_010356d8;
+        lim -= kDouble_24;
         k++;
     }
     if (ratio == k)
@@ -1301,7 +1308,7 @@ void SandboxPackageOperations::SelectActivity()
     }
 }
 
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting255;
+extern SettingT<GameSettingCollection> fSandBoxSearchRadius;
 struct SandboxTarget
 {
     TESObjectREFRHelper* pRef;
@@ -1342,14 +1349,14 @@ void SandboxPackageOperations::ScanSandboxTargets(Actor* apActor)
     bBed = false;
     bChair = false;
     bFood = false;
-    float fRadius = *originalRuntimeFloatSetting255.Float();
+    float fRadius = *fSandBoxSearchRadius.Float();
     TESObjectCELL* pCell = apActor->GetParentCell();
     NiPoint3 kPos7 = *static_cast<const TESObjectREFR*>(apActor)->GetPos();
     TESPackage* pPackage9 = reinterpret_cast<TESPackage*>(apActor->GetCurrentPackage());
     if (pPackage9)
     {
         kPos7 = pPackage9->GetPackageLocationPosition(apActor);
-        int iRadius4 = pPackage9->FUN_00676280(apActor);
+        int iRadius4 = pPackage9->GetLocationRadius(apActor);
         fRadius = (iRadius4 > 0) ? (float)iRadius4 : fRadius;
     }
     if (pLocation)
@@ -1375,8 +1382,8 @@ void SandboxPackageOperations::ScanSandboxTargets(Actor* apActor)
     }
 }
 
-extern double DAT_01012638;
-int __cdecl FUN_00ec7d40(int);
+extern double kDouble_60;
+int __cdecl ConvertFloatToInt(int);
 
 // @fnv 0x009f41f0
 float __thiscall SandBoxActorPackageData::GetHourDifference(float f1, float f2)
@@ -1390,12 +1397,12 @@ float __thiscall SandBoxActorPackageData::GetHourDifference(float f1, float f2)
     float fres;
 
     cA = (char)f1;
-    c2 = (char)((f1 - cA) * DAT_01012638);
-    cG = (char)(((f1 - cA) * DAT_01012638 - (float)c2) * DAT_01012638);
+    c2 = (char)((f1 - cA) * kDouble_60);
+    cG = (char)(((f1 - cA) * kDouble_60 - (float)c2) * kDouble_60);
     cK = (char)f2;
-    cW = (char)((f2 - cA) * DAT_01012638);
-    c6 = (char)(((f2 - cA) * DAT_01012638 - (float)c2) * DAT_01012638);
-    fres = (float)FUN_00ec7d40((int)cK - (int)cA);
+    cW = (char)((f2 - cA) * kDouble_60);
+    c6 = (char)(((f2 - cA) * kDouble_60 - (float)c2) * kDouble_60);
+    fres = (float)ConvertFloatToInt((int)cK - (int)cA);
     if (cW > c2)
     {
         fres += (int)cW - (int)c2;
@@ -1529,20 +1536,20 @@ struct ChoiceTargetRef
     virtual void slot1c8();
     virtual void slot1cc();
     virtual void* GetFurnitureSlot();
-    bool FUN_00440d80();
+    bool IsDeleted_00440d80_2();
     bool TESForm_GetTemporary();
-    bool FUN_00440da0();
+    bool GetDisabled_00440da0_2();
     bool Actor_CanChildUseObject(ChoiceTargetRef*);
     bool TESObjectREFR_GetIgnoredBySandbox();
     ChoiceBaseForm* BGSSaveFormBuffer_GetForm();
-    TESPackage* FUN_009344a0();
+    TESPackage* MobileObject_GetCurrentPackage();
     void* TESObjectREFR_GetOwner();
     bool TESObjectREFR_IsAnOwner(ChoiceTargetRef*, int);
 };
 struct ChoiceMarkerData
 {
     unsigned GetByte5();
-    unsigned FUN_00479e80();
+    unsigned GetPickType();
     bool BGSIdleCollection_HasIdleForActor(ChoiceTargetRef*, ChoiceTargetRef*);
 };
 struct ChoiceBaseForm
@@ -1560,9 +1567,9 @@ struct ChoiceBaseForm
     unsigned unknown28;
     unsigned unknown2c;
     ChoiceMarkerData markers;
-    unsigned FUN_00401170();
-    bool FUN_00509420();
-    bool FUN_005093f0();
+    unsigned GetFormType_00401170();
+    bool GetCanSleepOn();
+    bool GetCanSitOn();
 };
 struct ChoiceFurniture
 {
@@ -1571,50 +1578,50 @@ struct ChoiceFurniture
 ChoiceFurniture* __cdecl BSFurnitureMarker_Find(void*);
 struct ChoiceCollection
 {
-    unsigned AppendElement(const FUN_009f3800&);
+    unsigned AppendElement(const ConstructSandBoxChoice_Class&);
 };
 struct ChoiceContext
 {
-    SandboxPackageOperations* FUN_00726070();
+    SandboxPackageOperations* BSstrcat_00726070();
     ChoiceTargetRef* Modelloader_GetReferencedThis();
 };
-extern ChoiceTargetRef* DAT_011dea3c;
+extern ChoiceTargetRef* g_thePlayer_011dea3c_2;
 // Validates the target and actor, then adds a planner choice based on the target's form type and permission checks; always returns false.
 // @fnv 0x009f5070
 bool __cdecl AddActivationChoice(ChoiceTargetRef* target, ChoiceContext* pContext)
 {
     ChoiceContext* context = pContext;
-    SandboxPackageOperations* planner = context->FUN_00726070();
+    SandboxPackageOperations* planner = context->BSstrcat_00726070();
     ChoiceTargetRef* actor = context->Modelloader_GetReferencedThis();
     if (!planner)
         return false;
     if (!actor || !actor->BGSSaveFormBuffer_GetForm())
         return false;
-    if (!target || target->FUN_00440d80() || target->TESForm_GetTemporary() || target->FUN_00440da0() ||
+    if (!target || target->IsDeleted_00440d80_2() || target->TESForm_GetTemporary() || target->GetDisabled_00440da0_2() ||
         (actor->CanActivateSlot(0) && !actor->Actor_CanChildUseObject(target)))
         return false;
-    TESPackage* permissions = actor->FUN_009344a0();
+    TESPackage* permissions = actor->MobileObject_GetCurrentPackage();
     if (!permissions)
         return false;
     if (target->TESObjectREFR_GetIgnoredBySandbox())
         return false;
-    switch (target->BGSSaveFormBuffer_GetForm()->FUN_00401170())
+    switch (target->BGSSaveFormBuffer_GetForm()->GetFormType_00401170())
     {
     case 48:
         if (IsSandboxFlag8Clear(permissions) && (!target->TESObjectREFR_GetOwner() || target->TESObjectREFR_IsAnOwner(actor, 1)))
         {
             ChoiceBaseForm* markerBase = target->BGSSaveFormBuffer_GetForm();
             unsigned markerCount2 = markerBase->markers.GetByte5();
-            unsigned markerFlags = markerBase->markers.FUN_00479e80();
+            unsigned markerFlags = markerBase->markers.GetPickType();
             bool markerUsed = false;
             if (markerBase->markers.BGSIdleCollection_HasIdleForActor(actor, target))
-                reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(FUN_009f3800(reinterpret_cast<TESObjectREFRHelper*>(target), 4, 1));
+                reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(ConstructSandBoxChoice_Class(reinterpret_cast<TESObjectREFRHelper*>(target), 4, 1));
         }
         break;
     case 42:
     case 43:
-        if (permissions->IsFlag4Clear() && target->IsActorSlot() && target != DAT_011dea3c && target != actor)
-            reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(FUN_009f3800(reinterpret_cast<TESObjectREFRHelper*>(target), 5, 1));
+        if (permissions->IsFlag4Clear() && target->IsActorSlot() && target != g_thePlayer_011dea3c_2 && target != actor)
+            reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(ConstructSandBoxChoice_Class(reinterpret_cast<TESObjectREFRHelper*>(target), 5, 1));
         break;
     case 39: {
         void* object8 = target->GetFurnitureSlot();
@@ -1627,22 +1634,22 @@ bool __cdecl AddActivationChoice(ChoiceTargetRef* target, ChoiceContext* pContex
         if (!data)
             return false;
         ChoiceBaseForm* furnitureBase2 = target->BGSSaveFormBuffer_GetForm();
-        if (IsSandboxFlag2Clear(permissions) && furnitureBase2->FUN_00509420() &&
+        if (IsSandboxFlag2Clear(permissions) && furnitureBase2->GetCanSleepOn() &&
             (!target->TESObjectREFR_GetOwner() || target->TESObjectREFR_IsAnOwner(actor, 1)))
         {
-            reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(FUN_009f3800(reinterpret_cast<TESObjectREFRHelper*>(target), 1, 1));
+            reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(ConstructSandBoxChoice_Class(reinterpret_cast<TESObjectREFRHelper*>(target), 1, 1));
             planner->bBed = true;
         }
-        else if (IsSandboxFlag10Clear(permissions) && furnitureBase2->FUN_005093f0() &&
+        else if (IsSandboxFlag10Clear(permissions) && furnitureBase2->GetCanSitOn() &&
                  (!target->TESObjectREFR_GetOwner() || target->TESObjectREFR_IsAnOwner(actor, 1)))
         {
-            reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(FUN_009f3800(reinterpret_cast<TESObjectREFRHelper*>(target), 0, 1));
+            reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(ConstructSandBoxChoice_Class(reinterpret_cast<TESObjectREFRHelper*>(target), 0, 1));
             planner->bChair = true;
         }
-        else if (IsSandboxFlag10Clear(permissions) && !furnitureBase2->FUN_005093f0() && !furnitureBase2->FUN_00509420() &&
+        else if (IsSandboxFlag10Clear(permissions) && !furnitureBase2->GetCanSitOn() && !furnitureBase2->GetCanSleepOn() &&
                  (!target->TESObjectREFR_GetOwner() || target->TESObjectREFR_IsAnOwner(actor, 1)))
         {
-            reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(FUN_009f3800(reinterpret_cast<TESObjectREFRHelper*>(target), 0, 1));
+            reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(ConstructSandBoxChoice_Class(reinterpret_cast<TESObjectREFRHelper*>(target), 0, 1));
             planner->bChair = true;
         }
         break;
@@ -1651,7 +1658,7 @@ bool __cdecl AddActivationChoice(ChoiceTargetRef* target, ChoiceContext* pContex
     case 47:
         if (IsSandboxFlag1Clear(permissions) && (!target->TESObjectREFR_GetOwner() || target->TESObjectREFR_IsAnOwner(actor, 1)))
         {
-            reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(FUN_009f3800(reinterpret_cast<TESObjectREFRHelper*>(target), 2, 1));
+            reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(ConstructSandBoxChoice_Class(reinterpret_cast<TESObjectREFRHelper*>(target), 2, 1));
             planner->bFood = true;
         }
         break;
@@ -1661,6 +1668,7 @@ bool __cdecl AddActivationChoice(ChoiceTargetRef* target, ChoiceContext* pContex
 
 // Releases the current target and clears the procedure list before member destruction.
 // @fnv 0x009f3a70
+// src: XBOX_RETAIL_PDB 0x009f3a70
 // pdb: SandBoxActorPackageData::~SandBoxActorPackageData | SandBoxPackage.obj | retail, upstream name already matches, high
 SandBoxActorPackageData::~SandBoxActorPackageData()
 {

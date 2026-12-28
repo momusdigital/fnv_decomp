@@ -12,5 +12,5 @@ public:
 
     virtual void vfn_0();
 
-    void Execute_0097ccf0(CombatController* apCombatController, int aiActionValue);
+    void Execute(CombatController* apCombatController, int aiActionValue);
 };

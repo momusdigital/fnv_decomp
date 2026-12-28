@@ -24,39 +24,39 @@ bool __fastcall BGSProjectile_GetHasMuzzleFlash(const BGSProjectile* projectile)
 }
 
 void __cdecl Deallocate(void*);
-struct FUN_009badc0_shell
+struct DestroyMuzzleFlash_Class_009badc0
 {
-    void FUN_009badc0();
+    void DestroyMuzzleFlash_Class();
     void* MuzzleFlash_ScalarDtor(unsigned int flags);
 };
-// Calls FUN_009badc0, then if flags has bit 1 set calls Deallocate on this, and returns this.
+// Calls DestroyMuzzleFlash_Class, then if flags has bit 1 set calls Deallocate on this, and returns this.
 // @fnv 0x008d9f70
 // src: XBOX_DEBUG_PDB 0x008d9f70
 // pdb: MuzzleFlash::`scalar deleting destructor' | HighProcess.obj | debug, call graph, high
-void* FUN_009badc0_shell::MuzzleFlash_ScalarDtor(unsigned int flags)
+void* DestroyMuzzleFlash_Class_009badc0::MuzzleFlash_ScalarDtor(unsigned int flags)
 {
-    FUN_009badc0();
+    DestroyMuzzleFlash_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_009baee0_owner
+struct MuzzleFlash_owner
 {
     char _pad[0x14];
     BGSProjectile* pItem;
     void* MuzzleFlash_GetMuzzleFlashModel();
 };
 // @fnv 0x009baee0
-// src: COMMUNITY 0x009baee0
+// src: XBOX_DEBUG_PDB 0x009baee0
 // pdb: MuzzleFlash::GetMuzzleFlashModel | MuzzleFlash.obj | debug, upstream name already matches, high
-void* FUN_009baee0_owner::MuzzleFlash_GetMuzzleFlashModel()
+void* MuzzleFlash_owner::MuzzleFlash_GetMuzzleFlashModel()
 {
     return (pItem && BGSProjectile_GetHasMuzzleFlash(pItem)) ? reinterpret_cast<BSMultiBoundRoom*>(pItem)->TESCombatStyle_GetAdvancedData() : 0;
 }
 
 extern double _gModifierZero;
-struct FUN_009bb690_shell
+struct Enable_Class
 {
     unsigned char unk0;
     char pad1;
@@ -68,11 +68,11 @@ struct FUN_009bb690_shell
     PathingRequest* ptr14;
     void MuzzleFlash_Enable();
 };
-// If unk4 is at or below _gModifierZero, sets unk0 and unk2 to 1 and stores ptr14->FUN_00507e10() into unk8.
+// If unk4 is at or below _gModifierZero, sets unk0 and unk2 to 1 and stores ptr14->BGSProjectile_GetMuzzleFlashDuration() into unk8.
 // @fnv 0x009bb690
-// src: COMMUNITY 0x009bb690
+// src: XBOX_DEBUG_PDB 0x009bb690
 // pdb: MuzzleFlash::Enable | MuzzleFlash.obj | debug, upstream name already matches, high
-void FUN_009bb690_shell::MuzzleFlash_Enable()
+void Enable_Class::MuzzleFlash_Enable()
 {
     if (unk4 <= _gModifierZero)
     {
@@ -86,7 +86,7 @@ struct ProjectileData
 {
     float BGSProjectile_GetMuzzleFlashDuration();
 };
-struct FUN_009bacb0
+struct ConstructMuzzleFlash_Class
 {
     unsigned char flagsA, flagsB, flagsC, state;
     float elapsed, total;
@@ -94,16 +94,17 @@ struct FUN_009bacb0
     ProjectileData* data;
     unsigned int handle;
     void* context;
-    FUN_009bacb0(Projectile*, void*);
+    ConstructMuzzleFlash_Class(Projectile*, void*);
     void MuzzleFlash_Init(void*);
 };
 // @fnv 0x009bacb0
+// src: GUESS 0x009bacb0 (confidence: high)
 // pdb: MuzzleFlash::MuzzleFlash | MuzzleFlash.obj | retail, call graph (shared callers), low
-FUN_009bacb0::FUN_009bacb0(Projectile* projectile, void* pContext) : first(0), second(0)
+ConstructMuzzleFlash_Class::ConstructMuzzleFlash_Class(Projectile* projectile, void* pContext) : first(0), second(0)
 {
     first = 0;
     second = 0;
-    data = projectile ? projectile->FUN_004181e0() : 0;
+    data = projectile ? projectile->Actor_GetActorBase() : 0;
     handle = projectile ? projectile->Sky_GetMode() : 0;
     context = pContext;
     flagsA = 0;
@@ -114,7 +115,7 @@ FUN_009bacb0::FUN_009bacb0(Projectile* projectile, void* pContext) : first(0), s
     MuzzleFlash_Init(pContext);
 }
 
-struct S_009baf50_Item
+struct MuzzleFlash_Item
 {
     virtual void v0();
     virtual void v1();
@@ -122,37 +123,37 @@ struct S_009baf50_Item
     virtual void v3();
     virtual void v4();
     virtual unsigned int v5();
-    int FUN_0048cee0();
+    int GetModelLength();
 };
-struct S_009baf50_Obj
+struct NiObject_View
 {
-    NiNode* FUN_00a5d680();
+    NiNode* Clone();
 };
-struct S_009baf50_Mgr
+struct ModelLoader_Mgr
 {
-    S_009baf50_Obj* ModelLoader_LoadFile(unsigned int, int, int, int, int, int);
+    NiObject_View* ModelLoader_LoadFile(unsigned int, int, int, int, int, int);
 };
-extern S_009baf50_Mgr* DAT_011c3b3c;
-struct S_009baf50_Vec
+extern ModelLoader_Mgr* g_modelLoader_011c3b3c;
+struct MuzzleFlash_Vec
 {
     float x, y, z;
-    S_009baf50_Vec(float, int, int);
+    MuzzleFlash_Vec(float, int, int);
 };
-struct S_009baf50_Node
+struct NiAVObject_Node
 {
     void UpdateProperties();
-    void NiAVObject_Update(const S_009baf50_Vec&);
+    void NiAVObject_Update(const MuzzleFlash_Vec&);
 };
-struct S_009baf50_Ptr
+struct ImageSpaceManager_Ptr
 {
     NiNode* raw;
-    S_009baf50_Node* Modelloader_GetReferencedThis();
+    NiAVObject_Node* Modelloader_GetReferencedThis();
 };
-extern float DAT_011c3c08;
-extern double DAT_01090008;
-void __cdecl TESHavokUtilities_RemoveHavokFromSceneGraph(S_009baf50_Node*);
-void __cdecl NiTimeController_StartAnimations(S_009baf50_Node*);
-struct S_009baf50_Self : FUN_009bacb0
+extern float g_fB17A0CurrentTime;
+extern double kDouble_0p033;
+void __cdecl TESHavokUtilities_RemoveHavokFromSceneGraph(NiAVObject_Node*);
+void __cdecl NiTimeController_StartAnimations(NiAVObject_Node*);
+struct Init_Class : ConstructMuzzleFlash_Class
 {
     void* MuzzleFlash_GetMuzzleFlashModel();
     void MuzzleFlash_Position3D(void*);
@@ -164,40 +165,40 @@ struct S_009baf50_Self : FUN_009bacb0
 // pdb: MuzzleFlash::Init | MuzzleFlash.obj | retail, object-file run extension, high
 // pdb params: apParentRef
 // pdb locals: UpdateData, pmodel, part
-void FUN_009bacb0::MuzzleFlash_Init(void* apParentRef)
+void ConstructMuzzleFlash_Class::MuzzleFlash_Init(void* apParentRef)
 {
-    S_009baf50_Item* item = (S_009baf50_Item*)static_cast<S_009baf50_Self*>(this)->MuzzleFlash_GetMuzzleFlashModel();
+    MuzzleFlash_Item* item = (MuzzleFlash_Item*)static_cast<Init_Class*>(this)->MuzzleFlash_GetMuzzleFlashModel();
     if (item)
     {
-        if (item->FUN_0048cee0())
+        if (item->GetModelLength())
         {
-            S_009baf50_Obj* obj = DAT_011c3b3c->ModelLoader_LoadFile(item->v5(), 0, 1, 0, 0, 0);
+            NiObject_View* obj = g_modelLoader_011c3b3c->ModelLoader_LoadFile(item->v5(), 0, 1, 0, 0, 0);
             if (obj)
             {
-                first = obj->FUN_00a5d680();
+                first = obj->Clone();
             }
         }
     }
-    if (!((S_009baf50_Ptr*)&first)->Modelloader_GetReferencedThis())
+    if (!((ImageSpaceManager_Ptr*)&first)->Modelloader_GetReferencedThis())
         return;
-    TESHavokUtilities_RemoveHavokFromSceneGraph(((S_009baf50_Ptr*)&first)->Modelloader_GetReferencedThis());
-    static_cast<S_009baf50_Self*>(this)->MuzzleFlash_Position3D(apParentRef);
-    static_cast<S_009baf50_Self*>(this)->UpdateLightFromChallenge();
-    NiTimeController_StartAnimations(((S_009baf50_Ptr*)&first)->Modelloader_GetReferencedThis());
-    ((S_009baf50_Ptr*)&first)->Modelloader_GetReferencedThis()->UpdateProperties();
-    S_009baf50_Vec pos((float)(DAT_011c3c08 - DAT_01090008), 1, 0);
-    ((S_009baf50_Ptr*)&first)->Modelloader_GetReferencedThis()->NiAVObject_Update(pos);
-    pos.x = DAT_011c3c08;
-    ((S_009baf50_Ptr*)&first)->Modelloader_GetReferencedThis()->NiAVObject_Update(pos);
+    TESHavokUtilities_RemoveHavokFromSceneGraph(((ImageSpaceManager_Ptr*)&first)->Modelloader_GetReferencedThis());
+    static_cast<Init_Class*>(this)->MuzzleFlash_Position3D(apParentRef);
+    static_cast<Init_Class*>(this)->UpdateLightFromChallenge();
+    NiTimeController_StartAnimations(((ImageSpaceManager_Ptr*)&first)->Modelloader_GetReferencedThis());
+    ((ImageSpaceManager_Ptr*)&first)->Modelloader_GetReferencedThis()->UpdateProperties();
+    MuzzleFlash_Vec pos((float)(g_fB17A0CurrentTime - kDouble_0p033), 1, 0);
+    ((ImageSpaceManager_Ptr*)&first)->Modelloader_GetReferencedThis()->NiAVObject_Update(pos);
+    pos.x = g_fB17A0CurrentTime;
+    ((ImageSpaceManager_Ptr*)&first)->Modelloader_GetReferencedThis()->NiAVObject_Update(pos);
 }
 
-struct S_009bb080_Sub
+struct MuzzleFlash_Sub
 {
     virtual void vfn0();
     virtual void vfn4();
     virtual int FUN_vfn8(int);
 };
-struct S_009bb080_Base0
+struct MuzzleFlash_Base0
 {
     virtual void vfn00();
     virtual void vfn04();
@@ -304,54 +305,54 @@ struct S_009bb080_Base0
     int unk98;
     int unk9c;
     int unka0;
-    S_009bb080_Sub sub;
+    MuzzleFlash_Sub sub;
 };
-struct S_009bb080_Node
+struct Update_Node
 {
     virtual void vfn0();
     virtual void vfn4();
     virtual void vfn8();
     virtual void* FUN_vfnc();
-    void FUN_00450f90(bool);
+    void NiAVObject_SetAppCulled(bool);
 };
-struct S_009bb080_Ptr
+struct Update_Ptr
 {
-    S_009bb080_Node* node;
-    S_009bb080_Node* Modelloader_GetReferencedThis();
+    Update_Node* node;
+    Update_Node* Modelloader_GetReferencedThis();
 };
-struct S_009bb080_Global
+struct MuzzleFlash_Global
 {
-    int FUN_0044ddc0();
+    int GetFlags_0044ddc0_2();
 };
-extern S_009bb080_Global DAT_011f2250;
-extern double DAT_01012060;
-extern float DAT_0101e2bc;
-float FUN_00716440();
+extern MuzzleFlash_Global actorVats_011f2250;
+extern double _gModifierZero_01012060;
+extern float kFloat_0p1_0101e2bc;
+float GetReferenceTimeStep_00716440();
 void __cdecl TESObjectREFR_AddMasterParticleAddonNodes(void*);
 void __cdecl TESObjectREFR_RemoveMasterParticleAddonNodes(void*);
-struct S_009bb080
+struct MuzzleFlash_View
 {
     unsigned char unk0, unk1, unk2, unk3;
     float unk4, unk8;
-    S_009bb080_Ptr unkc;
+    Update_Ptr unkc;
     int unk10;
     PathingRequest* unk14;
-    void MuzzleFlash_Position3D(S_009bb080_Base0*);
+    void MuzzleFlash_Position3D(MuzzleFlash_Base0*);
     void UpdateLightVisibility();
-    void MuzzleFlash_Update(float afDelta, S_009bb080_Base0* apParentRef);
+    void MuzzleFlash_Update(float afDelta, MuzzleFlash_Base0* apParentRef);
 };
 // @fnv 0x009bb080
-// src: XBOX_PDB 0x009bb080
+// src: XBOX_RETAIL_PDB 0x009bb080
 // pdb: MuzzleFlash::Update | MuzzleFlash.obj | retail, upstream name already matches, high
 // pdb params: afDelta, apParentRef
 // pdb locals: pActor
-void S_009bb080::MuzzleFlash_Update(float afDelta, S_009bb080_Base0* apParentRef)
+void MuzzleFlash_View::MuzzleFlash_Update(float afDelta, MuzzleFlash_Base0* apParentRef)
 {
-    S_009bb080_Base0* q;
+    MuzzleFlash_Base0* q;
     if (!unkc.Modelloader_GetReferencedThis())
         return;
     MuzzleFlash_Position3D(apParentRef);
-    unkc.Modelloader_GetReferencedThis()->FUN_00450f90(unk0 == 0);
+    unkc.Modelloader_GetReferencedThis()->NiAVObject_SetAppCulled(unk0 == 0);
     if (unk0 && !unk1)
     {
         TESObjectREFR_AddMasterParticleAddonNodes(unkc.Modelloader_GetReferencedThis()->FUN_vfnc());
@@ -364,24 +365,24 @@ void S_009bb080::MuzzleFlash_Update(float afDelta, S_009bb080_Base0* apParentRef
     }
     if (unk2)
         UpdateLightVisibility();
-    if (DAT_011f2250.FUN_0044ddc0() == 4 && FUN_00716440() > DAT_01012060)
+    if (actorVats_011f2250.GetFlags_0044ddc0_2() == 4 && GetReferenceTimeStep_00716440() > _gModifierZero_01012060)
     {
-        afDelta = afDelta / FUN_00716440();
+        afDelta = afDelta / GetReferenceTimeStep_00716440();
     }
     else if (apParentRef->FUN_vfn100())
     {
         q = apParentRef;
         if (q->sub.FUN_vfn8(0x33) > 0)
-            afDelta = afDelta / FUN_00716440();
+            afDelta = afDelta / GetReferenceTimeStep_00716440();
     }
     unk4 = unk4 - afDelta;
     if (unk0)
     {
         unk8 = unk8 - afDelta;
-        if (unk8 <= DAT_01012060)
+        if (unk8 <= _gModifierZero_01012060)
         {
             unk8 = unk14->BGSProjectile_GetMuzzleFlashDuration();
-            unk4 = DAT_0101e2bc;
+            unk4 = kFloat_0p1_0101e2bc;
             unk0 = 0;
             unk2 = 1;
         }
@@ -390,9 +391,9 @@ void S_009bb080::MuzzleFlash_Update(float afDelta, S_009bb080_Base0* apParentRef
 
 struct AnimCls
 {
-    float FUN_00453700();
+    float GetCoverOffset();
 };
-struct FUN_009611e0_shell
+struct NiAVObject_GetParent_Class_009611e0
 {
     int NiAVObject_GetParent();
 };
@@ -462,7 +463,7 @@ struct NodeCls
 };
 struct ParamCls
 {
-    void* FUN_008d6f30();
+    void* GetParentCell_008d6f30_2();
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -599,8 +600,8 @@ struct ParamCls
 struct PlayerCls
 {
     bool PlayerCharacter_IsActually3rdPerson();
-    void* PlayerCharacter_Get3D_00950bb0(bool);
-    AnimCls* FUN_00950a60(bool);
+    void* PlayerCharacter_Get3D(bool);
+    AnimCls* PlayerCharacter_GetAnimation(bool);
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -734,18 +735,18 @@ struct NodeSrc
 };
 struct HolderCls
 {
-    ObjCls* FUN_005497a0();
+    ObjCls* TESObjectCELL_DynamicNode();
 };
 struct TaskQ
 {
     void TaskQueueInterface_QueueNodeAttach(NiAVObject*, ObjCls*, int, int);
 };
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
-TaskQ* FUN_004537b0();
+TaskQ* GetInstance_004537b0();
 void RecursiveSetPropertyFadeAlpha(void*, float);
 void Warning_005b5e40(const char*);
-extern PlayerCls* DAT_011dea3c;
-extern unsigned char DAT_011a59bc;
+extern PlayerCls* g_thePlayer_011dea3c_2;
+extern unsigned char g_bMuzzleFlashRepositionPending;
 struct ThisCls
 {
     int m_00;
@@ -761,13 +762,13 @@ struct ThisCls
 // pdb locals: bupdate, pprojectileNode, fupdateTime, psceneParent, ktrans, kplayerInvTransform, pcell, UpdateData
 void ThisCls::MuzzleFlash_Position3D(ParamCls* apParentRef)
 {
-    if (!(m_0c.Modelloader_GetReferencedThis() && apParentRef && apParentRef->FUN_008d6f30() && apParentRef->v116()))
+    if (!(m_0c.Modelloader_GetReferencedThis() && apParentRef && apParentRef->GetParentCell_008d6f30_2() && apParentRef->v116()))
         return;
     NodeCls* node2 =
         apParentRef->v64()
             ? (NodeCls*)apParentRef->v131()
-            : (((FUN_009611e0_shell*)this)->NiAVObject_GetParent()
-                   ? (NodeCls*)((NodeSrc*)((FUN_009611e0_shell*)this)->NiAVObject_GetParent())->TESObjectWEAP_GetFireNode(apParentRef->v116())
+            : (((NiAVObject_GetParent_Class_009611e0*)this)->NiAVObject_GetParent()
+                   ? (NodeCls*)((NodeSrc*)((NiAVObject_GetParent_Class_009611e0*)this)->NiAVObject_GetParent())->TESObjectWEAP_GetFireNode(apParentRef->v116())
                    : (NodeCls*)0);
     bool _flag = false;
     float fResultTmp = 0.0f;
@@ -775,46 +776,46 @@ void ThisCls::MuzzleFlash_Position3D(ParamCls* apParentRef)
     {
         NiTransform A_2;
         ObjCls* target2;
-        if (apParentRef == (ParamCls*)DAT_011dea3c)
+        if (apParentRef == (ParamCls*)g_thePlayer_011dea3c_2)
         {
-            if (!DAT_011dea3c->PlayerCharacter_IsActually3rdPerson())
+            if (!g_thePlayer_011dea3c_2->PlayerCharacter_IsActually3rdPerson())
             {
-                target2 = (ObjCls*)DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(true);
+                target2 = (ObjCls*)g_thePlayer_011dea3c_2->PlayerCharacter_Get3D(true);
             }
             else
             {
-                target2 = (ObjCls*)DAT_011dea3c->v116();
+                target2 = (ObjCls*)g_thePlayer_011dea3c_2->v116();
             }
             NiTransform B;
             if (target2)
             {
-                B.m_Rotate = target2->NiAVObject_GetWorldRotate()->FUN_004768c0();
+                B.m_Rotate = target2->NiAVObject_GetWorldRotate()->NiMatrix3_Transpose();
                 B.m_fScale = 1.0f / target2->NiAVObject_GetWorldRotate()->m_fScale;
                 // Explicit copies preserve the original trivial-assignment code under /Od.
                 memcpy(&B.m_Translate, &target2->NiAVObject_GetWorldRotate()->m_Translate.GetNegatedVector(), sizeof(B.m_Translate));
-                memcpy(&B.m_Translate, &B.FUN_004b4500(&B.m_Translate), sizeof(B.m_Translate));
+                memcpy(&B.m_Translate, &B.Transform_004b4500(&B.m_Translate), sizeof(B.m_Translate));
                 B.m_Translate.ScaleComponents(B.m_fScale);
             }
-            memcpy(&A_2, &B.FUN_0062c250(node2->NiAVObject_GetWorldRotate()), sizeof(A_2));
+            memcpy(&A_2, &B.Multiply_0062c250(node2->NiAVObject_GetWorldRotate()), sizeof(A_2));
             _flag = true;
-            if (!DAT_011dea3c->PlayerCharacter_IsActually3rdPerson())
+            if (!g_thePlayer_011dea3c_2->PlayerCharacter_IsActually3rdPerson())
             {
-                fResultTmp = DAT_011dea3c->FUN_00950a60(true) ? DAT_011dea3c->FUN_00950a60(true)->FUN_00453700() : 0.0f;
+                fResultTmp = g_thePlayer_011dea3c_2->PlayerCharacter_GetAnimation(true) ? g_thePlayer_011dea3c_2->PlayerCharacter_GetAnimation(true)->GetCoverOffset() : 0.0f;
             }
             else
             {
-                fResultTmp = DAT_011dea3c->v121() ? ((AnimCls*)DAT_011dea3c->v121())->FUN_00453700() : 0.0f;
+                fResultTmp = g_thePlayer_011dea3c_2->v121() ? ((AnimCls*)g_thePlayer_011dea3c_2->v121())->GetCoverOffset() : 0.0f;
             }
         }
         else
         {
             memcpy(&A_2, node2->NiAVObject_GetWorldRotate(), sizeof(A_2));
-            HolderCls* holder6 = (HolderCls*)apParentRef->FUN_008d6f30();
-            target2 = holder6->FUN_005497a0();
+            HolderCls* holder6 = (HolderCls*)apParentRef->GetParentCell_008d6f30_2();
+            target2 = holder6->TESObjectCELL_DynamicNode();
         }
         if (target2)
         {
-            if (target2 != (void*)((FUN_009611e0_shell*)m_0c.Modelloader_GetReferencedThis())->NiAVObject_GetParent())
+            if (target2 != (void*)((NiAVObject_GetParent_Class_009611e0*)m_0c.Modelloader_GetReferencedThis())->NiAVObject_GetParent())
             {
                 if (!AILinearTaskThreadManager_ShouldQueue3DTask())
                 {
@@ -822,13 +823,13 @@ void ThisCls::MuzzleFlash_Position3D(ParamCls* apParentRef)
                 }
                 else
                 {
-                    FUN_004537b0()->TaskQueueInterface_QueueNodeAttach(m_0c.Modelloader_GetReferencedThis(), target2, 1, 0);
+                    GetInstance_004537b0()->TaskQueueInterface_QueueNodeAttach(m_0c.Modelloader_GetReferencedThis(), target2, 1, 0);
                 }
                 RecursiveSetPropertyFadeAlpha(m_0c.Modelloader_GetReferencedThis()->IsSceneNode(), 1.0f);
             }
         }
         m_0c.Modelloader_GetReferencedThis()->NiAVObject_SetTranslate(&A_2.m_Translate);
-        m_0c.Modelloader_GetReferencedThis()->SetRotate_0043fa80(&A_2);
+        m_0c.Modelloader_GetReferencedThis()->NiPointer_NiGeometryData_Destruct(&A_2);
         m_0c.Modelloader_GetReferencedThis()->NiAVObject_SetScale(A_2.m_fScale);
         if (_flag)
         {
@@ -839,10 +840,10 @@ void ThisCls::MuzzleFlash_Position3D(ParamCls* apParentRef)
             }
             else
             {
-                if (DAT_011a59bc)
+                if (g_bMuzzleFlashRepositionPending)
                 {
                     Warning_005b5e40("Trying to update a Muzzle Flash when not in the main thread");
-                    DAT_011a59bc = 0;
+                    g_bMuzzleFlashRepositionPending = 0;
                 }
             }
         }
@@ -917,7 +918,7 @@ struct ProjTarget
     virtual void v0f8();
     virtual void v0fc();
     virtual bool v100();
-    SpawnedItem* FUN_008d8520();
+    SpawnedItem* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct SpawnedItem
 {
@@ -1356,22 +1357,22 @@ struct SpawnedItem
     virtual void v6c0();
     virtual void v6c4();
 };
-struct FUN_00825c00_cls
+struct GetSection_Class
 {
-    void* FUN_00825c00();
+    void* GetSection_00825c00();
 };
-struct FUN_009611e0_cls
+struct NiAVObject_GetParent_Class
 {
     unsigned int NiAVObject_GetParent();
 };
-struct FUN_00978740_cls
+struct ProcessLists
 {
     void ProcessLists_SpawnReferenceMuzzleFlash(Projectile* apProjectile, ProjTarget* apParentRef);
 };
-extern FUN_00978740_cls DAT_011e0e80;
+extern ProcessLists g_processLists_011e0e80_2;
 
 // @fnv 0x009bb6d0
-// src: XBOX_PDB 0x009bb6d0
+// src: XBOX_RETAIL_PDB 0x009bb6d0
 // pdb: MuzzleFlash::SpawnMuzzleFlash | MuzzleFlash.obj | retail, upstream name already matches, high
 // pdb params: apParentRef, apProjectile
 // pdb locals: pactor, pprocess
@@ -1383,23 +1384,23 @@ void __cdecl MuzzleFlash_SpawnMuzzleFlash(ProjTarget* apParentRef, Projectile* a
         {
             SpawnedItem* item;
             ProjTarget* node = apParentRef;
-            item = node->FUN_008d8520();
+            item = node->BSShaderNoLightingProperty_GetBaseTexture();
             if (item != 0)
             {
                 if (!(item->v6b8() != 0 &&
-                      ((FUN_00825c00_cls*)item->v6b8())->FUN_00825c00() == apProjectile->FUN_004181e0() &&
-                      ((FUN_009611e0_cls*)item->v6b8())->NiAVObject_GetParent() == apProjectile->Sky_GetMode()))
+                      ((GetSection_Class*)item->v6b8())->GetSection_00825c00() == apProjectile->Actor_GetActorBase() &&
+                      ((NiAVObject_GetParent_Class*)item->v6b8())->NiAVObject_GetParent() == apProjectile->Sky_GetMode()))
                 {
                     item->v6c4();
                     item->v6b4(apProjectile, apParentRef);
                 }
                 if (item->v6b8() != 0)
-                    ((FUN_009bb690_shell*)item->v6b8())->MuzzleFlash_Enable();
+                    ((Enable_Class*)item->v6b8())->MuzzleFlash_Enable();
             }
         }
         else
         {
-            DAT_011e0e80.ProcessLists_SpawnReferenceMuzzleFlash(apProjectile, apParentRef);
+            g_processLists_011e0e80_2.ProcessLists_SpawnReferenceMuzzleFlash(apProjectile, apParentRef);
         }
     }
 }
@@ -1490,7 +1491,7 @@ struct NodeX
     virtual void Release3D(unsigned int);
 };
 
-struct FUN_009badc0
+struct DestroyMuzzleFlash_Class
 {
     bool bEnabled;
     unsigned char unk01;
@@ -1500,17 +1501,18 @@ struct FUN_009badc0
     float fFlashDuration;
     GO m_pController;
     GO spOther;
-    ~FUN_009badc0();
+    ~DestroyMuzzleFlash_Class();
     void MuzzleFlash_DetachLight();
 };
 
-// For nonzero model length, passes its path to the loader; conditionally calls Release3D or FUN_0087ac60, then clears m_pController.
+// For nonzero model length, passes its path to the loader; conditionally calls Release3D or QueueNodeDetach, then clears m_pController.
 // @fnv 0x009badc0
+// src: GUESS 0x009badc0 (confidence: high)
 // pdb: MuzzleFlash::~MuzzleFlash | MuzzleFlash.obj | debug, object-file run extension, low
 // pdb locals: pmodel
-FUN_009badc0::~FUN_009badc0()
+DestroyMuzzleFlash_Class::~DestroyMuzzleFlash_Class()
 {
-    TESModel* m_kModelObjectsItem = (TESModel*)((FUN_009baee0_owner*)this)->MuzzleFlash_GetMuzzleFlashModel();
+    TESModel* m_kModelObjectsItem = (TESModel*)((MuzzleFlash_owner*)this)->MuzzleFlash_GetMuzzleFlashModel();
     if (m_kModelObjectsItem->GetModelLength())
         ((ModelLoader*)g_modelLoader)->ModelLoader_ReleaseFile(m_kModelObjectsItem->GetModelFilePath());
     if (*(Flt*)&m_pController && ((Calendar*)(unsigned int)*(Flt*)&m_pController)->GetDaysPassed())

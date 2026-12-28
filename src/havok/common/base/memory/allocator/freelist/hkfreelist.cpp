@@ -49,7 +49,7 @@ class hkFreeList
     void freeAllFreeBlocks();
     void CollectFreeNodes(Block** blocks, int unused);
     __declspec(noinline) void _init(int, int, int, int);
-    void init_00dd7510(int, int, int, int);
+    void hkFreeList_init(int, int, int, int);
     bool* ValidateFreeList(bool* result);
     unsigned int _calcNumFreeElements();
     __declspec(noinline) int SumNodeCounts(Block* node);
@@ -59,7 +59,7 @@ class hkFreeList
     void ResetFreeList();
     __declspec(noinline) void _walkMemoryBlockList(Block*, FreeBlockWalkCallback, int, void*);
     int findGarbage();
-    void walkMemory_00dd78f0(hkMemoryWalkCallback callback, int pool, void* param);
+    void walkMemory(hkMemoryWalkCallback callback, int pool, void* param);
     void* AllocateElement();
     int _calcBlockFree(Block*);
     hkBool incrementalFindGarbage(int, int&) throw();
@@ -78,7 +78,7 @@ __declspec(noinline) int __cdecl SumFreeListSizes(hkFreeList::Block* node)
 }
 
 // @fnv 0x00dd7360
-// src: HAVOK_LIB 0x00dd7360
+// src: XBOX_RETAIL_PDB 0x00dd7360
 // pdb: hkFreeList::freeAllFreeBlocks | hkFreeList.obj | retail, upstream name already matches, high
 void hkFreeList::freeAllFreeBlocks()
 {
@@ -95,12 +95,12 @@ __declspec(noinline) void* hkFreeList_bestBlockSize(void* p, unsigned int n)
     return (char*)p + n;
 }
 
-// Calls FUN_00dd7200, then forwards the four int arguments to FUN_00dd74b0.
+// Calls freeAllMemory, then forwards the four int arguments to init.
 // @fnv 0x00dd7510
-// src: HAVOK_LIB 0x00dd7510
+// src: XBOX_DEBUG_PDB 0x00dd7510
 // pdb: hkFreeList::init | hkFreeList.obj | debug, object-file gap fill, medium
 // pdb params: elementSize, align, blockSize, memoryServer
-void hkFreeList::init_00dd7510(int a, int b, int c, int d)
+void hkFreeList::hkFreeList_init(int a, int b, int c, int d)
 {
     freeAllMemory();
     _init(a, b, c, d);
@@ -134,7 +134,7 @@ int hkFreeList::_freeBlocks(Block* cur)
 }
 
 // @fnv 0x00dd7200
-// src: HAVOK_LIB 0x00dd7200
+// src: XBOX_RETAIL_PDB 0x00dd7200
 // pdb: hkFreeList::freeAllMemory | hkFreeList.obj | retail, upstream name already matches, high
 void hkFreeList::freeAllMemory()
 {
@@ -306,6 +306,7 @@ void hkFreeList::_walkMemoryBlockList(hkFreeList::Block* block, FreeBlockWalkCal
 
 // Returns an element from a reused free block or a newly allocated server block.
 // @fnv 0x00dd7540
+// src: XBOX_RETAIL_PDB 0x00dd7540
 // pdb: hkFreeList::addSpace | hkFreeList.obj | retail, call graph (shared callers), medium
 // pdb locals: assertBuf, ostr
 void* hkFreeList::AllocateElement()
@@ -392,7 +393,7 @@ void __cdecl hkAlgorithm_quickSortRecursive_hkFreeList_Block_hkBool_cdecl_hkFree
 
 // Removes elements in the block range, then sorts and relinks them; returns 1 for a fully free block.
 // @fnv 0x00dd7b40
-// src: HAVOK_LIB 0x00dd7b40
+// src: XBOX_RETAIL_PDB 0x00dd7b40
 // pdb: hkFreeList::_calcBlockFree | hkFreeList.obj | retail, upstream name already matches, high
 // pdb params: block
 int hkFreeList::_calcBlockFree(hkFreeList::Block* block)
@@ -449,7 +450,7 @@ int hkFreeList::_calcBlockFree(hkFreeList::Block* block)
 }
 
 // @fnv 0x00dd7c40
-// src: HAVOK_LIB 0x00dd7c40
+// src: XBOX_RETAIL_PDB 0x00dd7c40
 // pdb: hkFreeList::incrementalFindGarbage | hkFreeList.obj | retail, upstream name already matches, high
 // pdb params: numBlocks, numBlocksOut
 hkBool hkFreeList::incrementalFindGarbage(int numBlocks, int& numBlocksOut) throw()
@@ -607,7 +608,7 @@ empty:
 }
 
 // @fnv 0x00dd7380
-// src: HAVOK_LIB 0x00dd7380
+// src: XBOX_RETAIL_PDB 0x00dd7380
 // pdb: hkFreeList::freeSmallFreeBlocks | hkFreeList.obj | retail, upstream name already matches, high
 // pdb params: minSize
 void hkFreeList::freeSmallFreeBlocks(unsigned int minSize)
@@ -646,7 +647,7 @@ struct FreeListStatistics
 
 // Fills the statistics record from the block lists, element size and element counts.
 // @fnv 0x00dd7430
-// src: HAVOK_LIB 0x00dd7430
+// src: XBOX_RETAIL_PDB 0x00dd7430
 // pdb: hkFreeList::calculateStatistics | hkFreeList.obj | retail, upstream name already matches, high
 // pdb params: stats
 void hkFreeList::calculateStatistics(FreeListStatistics* stats)
@@ -849,10 +850,10 @@ inline void quickSortPointers(void** arr, int numElem)
 
 // Walks free blocks, then reports slots in active blocks through the callback with their allocation status.
 // @fnv 0x00dd78f0
-// src: HAVOK_LIB 0x00dd78f0
+// src: XBOX_RETAIL_PDB 0x00dd78f0
 // pdb: hkFreeList::walkMemory | hkFreeList.obj | retail, object-file gap fill, high
 // pdb params: callback, pool, param
-void hkFreeList::walkMemory_00dd78f0(hkMemoryWalkCallback callback, int pool, void* param)
+void hkFreeList::walkMemory(hkMemoryWalkCallback callback, int pool, void* param)
 {
     _walkMemoryBlockList(m_freeBlocks, reinterpret_cast<FreeBlockWalkCallback>(callback), pool, param);
 
@@ -951,7 +952,7 @@ void hkFreeList::walkMemory_00dd78f0(hkMemoryWalkCallback callback, int pool, vo
 
 // Initializes the list, rounds the element size to its alignment, and records the block-server settings.
 // @fnv 0x00dd74b0
-// src: HAVOK_LIB 0x00dd74b0
+// src: XBOX_DEBUG_PDB 0x00dd74b0
 // pdb: hkFreeList::_init | hkFreeList.obj | debug, upstream name already matches, high
 // pdb params: elementSize, align, blockSize, memoryServer
 void hkFreeList::_init(int elementSize, int align, int blockSize, int memoryServer)

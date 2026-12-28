@@ -7,17 +7,18 @@
 #include "../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../include/hkMonitorStream.h"
 
-struct FUN_00e34b40_s {
+struct hkaDeltaCompressedAnimation_getFullCacheKey_Class {
     unsigned int hkaDeltaCompressedAnimation_getFullCacheKey(unsigned int arg);
 };
 // @fnv 0x00e34b40
 // src: HAVOK_LIB 0x00e34b40
-unsigned int FUN_00e34b40_s::hkaDeltaCompressedAnimation_getFullCacheKey(unsigned int arg)
+unsigned int hkaDeltaCompressedAnimation_getFullCacheKey_Class::hkaDeltaCompressedAnimation_getFullCacheKey(unsigned int arg)
 {
     return (arg / *(unsigned int*)((char*)this + 0x2c)) + *(unsigned int*)((char*)this + 0x6c);
 }
 
 // @fnv 0x00e34a90
+// src: XBOX_DEBUG_PDB 0x00e34a90
 // pdb: hkaDeltaCompressedAnimation::sampleIndividualFloatTracks | hkaDeltaCompressedAnimation.obj | debug, vtable slot, medium
 // pdb params: time, tracks, numTracks, floatTracksOut
 // pdb locals: assertBuf, ostr
@@ -31,7 +32,7 @@ void __stdcall ZeroBuffer(int aiUnused1, int aiUnused2, unsigned int count, unsi
     }
 }
 
-struct FnvCpu_FUN_00e34990_CpuObject {
+struct GetValue_FnvCpu_FUN_CpuObject {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -47,18 +48,18 @@ struct FnvCpu_FUN_00e34990_CpuObject {
 };
 // @fnv 0x00e34990
 // src: GUESS 0x00e34990 (confidence: low)
-int FnvCpu_FUN_00e34990_CpuObject::GetValue()
+int GetValue_FnvCpu_FUN_CpuObject::GetValue()
 {
     return value;
 }
 
-struct FUN_00e349a0_class : hkaDeltaCompressedAnimation {
+struct hkaDeltaCompressedAnimation_getNumDataChunks_Class : hkaDeltaCompressedAnimation {
     int hkaDeltaCompressedAnimation_getNumDataChunks(unsigned int arg, int unused);
 };
 
 // @fnv 0x00e349a0
 // src: HAVOK_SRC 0x00e349a0
-int FUN_00e349a0_class::hkaDeltaCompressedAnimation_getNumDataChunks(unsigned int auiValue, int unused) {
+int hkaDeltaCompressedAnimation_getNumDataChunks_Class::hkaDeltaCompressedAnimation_getNumDataChunks(unsigned int auiValue, int unused) {
     unsigned int blk = (unsigned int)m_iDofCount;
     unsigned int r = auiValue % blk;
     return (r + 1 == blk) ? 4 : 3;
@@ -94,7 +95,7 @@ struct e34b50_reader {
     virtual void read(void* dest, const void* src, int size);
 };
 
-struct FUN_00e34b50_s : hkaDeltaCompressedAnimation {
+struct hkaDeltaCompressedAnimation_View : hkaDeltaCompressedAnimation {
     // base vtable has the dtor pair (slots 0,1); fill up to slot 8
     virtual void v08();
     virtual void v0c();
@@ -109,10 +110,10 @@ struct FUN_00e34b50_s : hkaDeltaCompressedAnimation {
 
 // For each block, calls reader->read with buf + 3, m_kCompressedData.m_data + i, and size.
 // @fnv 0x00e34b50
-// src: HAVOK_LIB 0x00e34b50
+// src: XBOX_RETAIL_PDB 0x00e34b50
 // pdb: hkaDeltaCompressedAnimation::clearAllCacheKeys | hkaDeltaCompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: cache
-void FUN_00e34b50_s::hkaDeltaCompressedAnimation_clearAllCacheKeys(e34b50_reader* cache) {
+void hkaDeltaCompressedAnimation_View::hkaDeltaCompressedAnimation_clearAllCacheKeys(e34b50_reader* cache) {
     int buf;
     int blockSize = m_iDofCount;
     int count = vf08();
@@ -152,14 +153,15 @@ struct BlkInfo {
     unsigned char c;
 };
 
-struct FUN_00e34c90_s : hkaDeltaCompressedAnimation {
+struct getMaxSizeOfCombinedDataChunks_Class : hkaDeltaCompressedAnimation {
     unsigned int GetCompressedBlockRange(unsigned int index, unsigned int count, BlkInfo* info);
     unsigned int GetMaxBlockSize();
 };
 
 // @fnv 0x00e34c90
+// src: XBOX_RETAIL_PDB 0x00e34c90
 // pdb: hkaDeltaCompressedAnimation::getMaxSizeOfCombinedDataChunks | hkaDeltaCompressedAnimation.obj | retail, vtable slot, high
-unsigned int FUN_00e34c90_s::GetMaxBlockSize()
+unsigned int getMaxSizeOfCombinedDataChunks_Class::GetMaxBlockSize()
 {
     int maxSize = 0;
     unsigned int numBlocks = (unsigned int)((m_numberOfPoses + m_iDofCount - 1) / m_iDofCount);
@@ -209,7 +211,7 @@ struct StreamHolder {
 // Reads an element from src, computes its byte size, and writes it to the binary stream wrapped by h.
 // @fnv 0x00e34ab0
 // src: XBOX_PDB 0x00e34ab0
-static __declspec(noinline) void releaseToCache_00e34ab0(Source* apSource, int aiElementIndex, StreamHolder* apStreamHolder, int aiElementCount)
+static __declspec(noinline) void PutInCache_00e34ab0_2(Source* apSource, int aiElementIndex, StreamHolder* apStreamHolder, int aiElementCount)
 {
     int data = apSource->GetData(aiElementIndex);
     int size = apSource->m_iElementIndex * aiElementCount * 4;
@@ -218,19 +220,19 @@ static __declspec(noinline) void releaseToCache_00e34ab0(Source* apSource, int a
     apStreamHolder->m_pBinaryStream->End();
 }
 
-void Caller_00e34ab0(Source* src, int a, StreamHolder* h, int count)
+void PutInCache_00e34ab0(Source* src, int a, StreamHolder* h, int count)
 {
-    releaseToCache_00e34ab0(src, a, h, count);
-    releaseToCache_00e34ab0(src, count, h, a);
+    PutInCache_00e34ab0_2(src, a, h, count);
+    PutInCache_00e34ab0_2(src, count, h, a);
 }
 
-struct S00e34c10_Block {
+struct hkaDeltaCompressedAnimation_Block {
     int unk00;
     int unk04;
     int unk08;
 };
 
-struct S00e34c10_Cache {
+struct hkaDeltaCompressedAnimation_Cache {
     void* anim;
     int unk04;
     unsigned char animAlign;
@@ -243,24 +245,24 @@ struct S00e34c10_Cache {
     unsigned char unk15;
     unsigned char unk16;
     unsigned char unk17;
-    S00e34c10_Block blocks[2];
+    hkaDeltaCompressedAnimation_Block blocks[2];
 };
 
-struct S00e34c10_Anim : hkaDeltaCompressedAnimation {
+struct hkaDeltaCompressedAnimation_Anim : hkaDeltaCompressedAnimation {
     void __thiscall GetCompressedBlockRange(unsigned int blockIndex, int numBlocks,
-                                 S00e34c10_Block* apBlocks);
+                                 hkaDeltaCompressedAnimation_Block* apBlocks);
     void __thiscall hkaDeltaCompressedAnimation_getDataChunks(unsigned int frame, int delta,
-                                 S00e34c10_Cache* dataChunks, int numDataChunks);
+                                 hkaDeltaCompressedAnimation_Cache* dataChunks, int numDataChunks);
 };
 
 // Stores animation pointers and alignment in cache, computes block indices, and calls GetCompressedBlockRange to fill cache blocks.
 // @fnv 0x00e34c10
-// src: HAVOK_LIB 0x00e34c10
+// src: XBOX_RETAIL_PDB 0x00e34c10
 // pdb: hkaDeltaCompressedAnimation::getDataChunks | hkaDeltaCompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: frame, delta, dataChunks, numDataChunks
 // pdb locals: assertBuf, ostr
-void __thiscall S00e34c10_Anim::hkaDeltaCompressedAnimation_getDataChunks(
-    unsigned int frame, int delta, S00e34c10_Cache* dataChunks, int numDataChunks)
+void __thiscall hkaDeltaCompressedAnimation_Anim::hkaDeltaCompressedAnimation_getDataChunks(
+    unsigned int frame, int delta, hkaDeltaCompressedAnimation_Cache* dataChunks, int numDataChunks)
 {
     dataChunks->anim = this;
     dataChunks->animAlign = *(unsigned char*)&dataChunks->anim & 0xf;
@@ -281,16 +283,16 @@ void __thiscall S00e34c10_Anim::hkaDeltaCompressedAnimation_getDataChunks(
     }
 }
 
-// FUN_00e34d80 - hkaDeltaCompressedAnimation block decode launcher (Havok timer-wrapped)
-// Per-TU private conventions: anim arrives in eax; callee FUN_00e349c0 takes dst in eax.
+// decompressBlockToCache - hkaDeltaCompressedAnimation block decode launcher (Havok timer-wrapped)
+// Per-TU private conventions: anim arrives in eax; callee decompress takes dst in eax.
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 
-extern unsigned int DAT_0126835c;
-extern char DAT_010eb77c[];
-extern char DAT_010c41f8[];
+extern unsigned int g_pMonitorStream_0126835c;
+extern char str_TtdecompressBlockCacheD[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 
 struct DqArgs {
     unsigned int m_uiItemCount;          // +0x00
@@ -306,7 +308,7 @@ struct DqArgs {
 
 // simplified stand-in body; never byte-compared, only its convention + clobber set matter
 // src: HAVOK_LIB 0x00e349c0
-static __declspec(noinline) void _decompress_00e349c0(float* dst, DqArgs args)
+static __declspec(noinline) void decompress_00e349c0(float* dst, DqArgs args)
 {
     float* out = dst + args.m_offset;
     const float* offs = (const float*)args.m_offsetIdxOff;
@@ -321,19 +323,19 @@ static __declspec(noinline) void _decompress_00e349c0(float* dst, DqArgs args)
     }
 }
 
-// Decompresses delta-compressed animation data into dst by calling FUN_00e349c0 with quantization parameters and offsets from anim.
+// Decompresses delta-compressed animation data into dst by calling decompress with quantization parameters and offsets from anim.
 // @fnv 0x00e34d80
-// src: HAVOK_LIB 0x00e34d80
+// src: XBOX_RETAIL_PDB 0x00e34d80
 // pdb: decompressBlockToCache | hkaDeltaCompressedAnimation.obj | retail, unique string literal, high
 // pdb params: animation, pose, data, numD
 // pdb locals: params
-static __declspec(noinline) void decompressBlockToCache_00e34d80(hkaDeltaCompressedAnimation* anim, unsigned int pose, float* dst, unsigned int count)
+static __declspec(noinline) void decompressBlockToCache(hkaDeltaCompressedAnimation* anim, unsigned int pose, float* dst, unsigned int count)
 {
     {
-        hkMonitorStream* prof = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        hkMonitorStream* prof = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         if (prof->m_end.m_storage < prof->m_capacityMinus16.m_storage) {
             hkMonitorStream::TimerCommand* ev = (hkMonitorStream::TimerCommand*)prof->m_end.val();
-            ev->m_commandAndMonitor = DAT_010eb77c;
+            ev->m_commandAndMonitor = str_TtdecompressBlockCacheD;
             _ReadWriteBarrier();
             volatile unsigned int stamped = (unsigned int)__rdtsc();
             ev->m_time0 = stamped;
@@ -363,13 +365,13 @@ static __declspec(noinline) void decompressBlockToCache_00e34d80(hkaDeltaCompres
         args.m_bitWidthIdxOff = (unsigned int)(data + anim->m_qFormat.m_uiBitWidthIndexOffset);
         args.m_quantOff = (unsigned int)(data + (anim->m_totalBlockSize * q + anim->m_quantizedDataIdx));
         args.m_iDofCount = (unsigned int)anim->m_iDofCount;
-        _decompress_00e349c0(dst, args);
+        decompress_00e349c0(dst, args);
     }
     {
-        hkMonitorStream* prof = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        hkMonitorStream* prof = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         if (prof->m_end.m_storage < prof->m_capacityMinus16.m_storage) {
             hkMonitorStream::TimerCommand* ev = (hkMonitorStream::TimerCommand*)prof->m_end.val();
-            ev->m_commandAndMonitor = DAT_010c41f8;
+            ev->m_commandAndMonitor = g_CFFCF0TimerEnd_010c41f8;
             _ReadWriteBarrier();
             volatile unsigned int stamped = (unsigned int)__rdtsc();
             ev->m_time0 = stamped;
@@ -389,14 +391,14 @@ unsigned int volatile dq_count_g;
 
 void dq_call(void)
 {
-    decompressBlockToCache_00e34d80(dq_anim_g, dq_time_g, dq_dst_g, dq_count_g);
+    decompressBlockToCache(dq_anim_g, dq_time_g, dq_dst_g, dq_count_g);
 }
 
 void dq_call2(void)
 {
     DqArgs a;
     dq_args_fill(&a);
-    _decompress_00e349c0(dq_dst2_src(), a);
+    decompress_00e349c0(dq_dst2_src(), a);
 }
 
 struct AnimationStatistics {
@@ -437,7 +439,7 @@ struct AnimationEndian : hkaDeltaCompressedAnimation {
 };
 // Swaps byte order of masks, static values, and dynamic offsets and scales when the first data byte is nonzero.
 // @fnv 0x00e35050
-// src: HAVOK_LIB 0x00e35050
+// src: XBOX_RETAIL_PDB 0x00e35050
 // pdb: hkaDeltaCompressedAnimation::handleEndian | hkaDeltaCompressedAnimation.obj | retail, upstream name already matches, high
 // pdb locals: stats
 void AnimationEndian::hkaDeltaCompressedAnimation_handleEndian() {
@@ -466,14 +468,14 @@ void AnimationEndian::hkaDeltaCompressedAnimation_handleEndian() {
 
 #include <string.h>
 #include <windows.h>
-namespace fnv_00e34e80 {
-extern DWORD DAT_0126835c;
+namespace fnv_retrieveFromCache {
+extern DWORD g_pMonitorStream_0126835c;
 extern unsigned int* g_escape;
 extern int g_never;
 
 __forceinline void hkTimer(const char* name)
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (s->m_end.m_storage < s->m_capacityMinus16.m_storage) {
         hkMonitorStream::TimerCommand* c = (hkMonitorStream::TimerCommand*)s->m_end.val();
         c->m_commandAndMonitor = name;
@@ -519,15 +521,15 @@ struct hkaDeltaAnimExt : hkaDeltaCompressedAnimation {
 
 struct ChunkCacheRef { ChunkAccessManager* m_pAccessManager; };
 
-static void decompressBlockToCache_00e34d80(const hkaDeltaCompressedAnimation* anim, int pose, void* out, int numPoses);
+static void decompressBlockToCache(const hkaDeltaCompressedAnimation* anim, int pose, void* out, int numPoses);
 
 // Locks the chunk access manager, retrieves or allocates a chunk, and returns its data pointer or null.
 // @fnv 0x00e34e80
-// src: XBOX_PDB 0x00e34e80
+// src: XBOX_RETAIL_PDB 0x00e34e80
 // pdb: retrieveFromCache | hkaDeltaCompressedAnimation.obj | retail, unique string literal, high
 // pdb params: animation, poseIdx, numD, cache
 // pdb locals: assertBuf, ostr
-static void* retrieveFromCache_00e34e80(ChunkCacheRef* cache, const hkaDeltaCompressedAnimation* poseIdx, int block, int numPoses)
+static void* retrieveFromCache(ChunkCacheRef* cache, const hkaDeltaCompressedAnimation* poseIdx, int block, int numPoses)
 {
     hkTimer("TtcacheD");
     hkUint32 key = ((hkaDeltaAnimExt*)poseIdx)->getBlockKey(block);
@@ -550,7 +552,7 @@ static void* retrieveFromCache_00e34e80(ChunkCacheRef* cache, const hkaDeltaComp
         cache->m_pAccessManager->markForRead(key, size);
         cache->m_pAccessManager->MarkForWrite(key, size);
         cache->m_pAccessManager->unlock();
-        decompressBlockToCache_00e34d80(poseIdx, block, data, numPoses);
+        decompressBlockToCache(poseIdx, block, data, numPoses);
         cache->m_pAccessManager->lock();
         cache->m_pAccessManager->unmarkForWrite(key, size);
         cache->m_pAccessManager->unlock();
@@ -564,7 +566,7 @@ static void* retrieveFromCache_00e34e80(ChunkCacheRef* cache, const hkaDeltaComp
 
 extern int g_sink;
 // src: HAVOK_LIB 0x00e34d80
-static void decompressBlockToCache_00e34d80(const hkaDeltaCompressedAnimation* anim, int pose, void* out, int numPoses)
+static void decompressBlockToCache(const hkaDeltaCompressedAnimation* anim, int pose, void* out, int numPoses)
 {
     hkTimer("TtcacheD");
     g_sink = anim->m_iDofCount + anim->m_numberOfPoses * pose + (int)out + numPoses + anim->m_quantizedDataIdx;
@@ -575,9 +577,9 @@ void* SampleCaller(const hkaDeltaCompressedAnimation* anim, int block, int numPo
 {
     ChunkCacheRef ref;
     ref.m_pAccessManager = (ChunkAccessManager*)anim->m_extractedMotion;
-    return retrieveFromCache_00e34e80(&ref, anim, block, numPoses);
+    return retrieveFromCache(&ref, anim, block, numPoses);
 }
-}  // namespace fnv_00e34e80
+}  // namespace fnv_retrieveFromCache
 
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
@@ -658,7 +660,7 @@ void __cdecl PrefixSum(float*, int);
 int __cdecl hkCalcQuantizedSize(int, const Quantization*);
 
 // src: HAVOK_LIB 0x00e349c0
-static void _decompress_00e349c0(float* output, DecodeParameters parameters)
+static void decompress_00e349c0(float* output, DecodeParameters parameters)
 {
     Quantization quantization;
     quantization.preserved = parameters.preserved;
@@ -681,7 +683,7 @@ __forceinline void UpdateBlockTail(unsigned int f, const int& step, int total, i
 }
 // Decodes delta-compressed animation chunks, interpolates between frames, and recomposes transforms and floats into output buffers.
 // @fnv 0x00e354b0
-// src: HAVOK_LIB 0x00e354b0
+// src: XBOX_RETAIL_PDB 0x00e354b0
 // pdb: hkaDeltaCompressedAnimation::samplePartialWithDataChunks | hkaDeltaCompressedAnimation.obj | retail, string-set bridge, high
 // pdb params: frameIndex, delta, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut, dataChunks, numDataChunks
 // pdb locals: params, combiner, assertBuf, ostr, stats
@@ -693,7 +695,7 @@ void __cdecl hkaDeltaCompressedAnimation_samplePartialWithDataChunks(unsigned in
     SampleScratch scratch;
     const hkaDeltaCompressedAnimation* r = reinterpret_cast<const hkaDeltaCompressedAnimation*>(dataChunks[0].data + dataChunks[0].offset);
     const hkaDeltaCompressedAnimation* it = r;
-    hkMonitorStream* pStream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    hkMonitorStream* pStream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     if (pStream->m_end.m_storage < pStream->m_capacityMinus16.m_storage) {
         volatile hkMonitorStream::TimerBeginListCommand* record = reinterpret_cast<volatile hkMonitorStream::TimerBeginListCommand*>(pStream->m_end.m_storage);
         record->m_commandAndMonitor = "LtSampleDeltaChunk";
@@ -720,7 +722,7 @@ void __cdecl hkaDeltaCompressedAnimation_samplePartialWithDataChunks(unsigned in
             numDOFs = statistics.selectedScales + statistics.selectedFloats + statistics.selectedRotations + statistics.selectedTranslations;
         }
     }
-    pStream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    pStream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     if (pStream->m_end.m_storage < pStream->m_capacityMinus16.m_storage) {
         volatile hkMonitorStream::TimerBeginListCommand* record = reinterpret_cast<volatile hkMonitorStream::TimerBeginListCommand*>(pStream->m_end.m_storage);
         record->m_commandAndMonitor = "StDecompressDChunk";
@@ -766,7 +768,7 @@ void __cdecl hkaDeltaCompressedAnimation_samplePartialWithDataChunks(unsigned in
     unsigned int i;
     if (numDataChunks == 3) {
         parameters.data = dataChunks[2].data + dataChunks[2].offset;
-        _decompress_00e349c0(decompressed, parameters);
+        decompress_00e349c0(decompressed, parameters);
         unsigned int blockSize = it->m_iDofCount;
         unsigned int value;
         float* destination = interpolated;
@@ -777,7 +779,7 @@ void __cdecl hkaDeltaCompressedAnimation_samplePartialWithDataChunks(unsigned in
         }
     } else {
         parameters.data = dataChunks[2].data + dataChunks[2u].offset;
-        _decompress_00e349c0(decompressed, parameters);
+        decompress_00e349c0(decompressed, parameters);
         unsigned int blockSize = it->m_iDofCount;
         unsigned int value;
         value = frameIndex % blockSize;
@@ -792,7 +794,7 @@ void __cdecl hkaDeltaCompressedAnimation_samplePartialWithDataChunks(unsigned in
         const hkaDeltaCompressedAnimation* k = it;
         if ((block + 1) * k->m_iDofCount > k->m_numberOfPoses)
             parameters.numValues = k->m_numberOfPoses - block * blockSize;
-        _decompress_00e349c0(decompressed, parameters);
+        decompress_00e349c0(decompressed, parameters);
         unsigned int uiValue;
         uiValue = 0;
         const hkaDeltaCompressedAnimation* __restrict loopAnimation =
@@ -805,7 +807,7 @@ void __cdecl hkaDeltaCompressedAnimation_samplePartialWithDataChunks(unsigned in
         }
     }
     }
-    pStream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    pStream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     if (pStream->m_end.m_storage < pStream->m_capacityMinus16.m_storage) {
         volatile hkMonitorStream::TimerBeginListCommand* record = reinterpret_cast<volatile hkMonitorStream::TimerBeginListCommand*>(pStream->m_end.m_storage);
         record->m_commandAndMonitor = "StRecomposeDChunk";
@@ -829,7 +831,7 @@ void __cdecl hkaDeltaCompressedAnimation_samplePartialWithDataChunks(unsigned in
     hkaTrackAnalysis_recompose(&m_kRecomposeParameters, transformTracksOut, floatTracksOut);
     hkMemoryRouter_getInstance()->current = reinterpret_cast<char*>(interpolated);
     hkMemoryRouter_getInstance()->current = reinterpret_cast<char*>(decompressed);
-    pStream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    pStream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     if (pStream->m_end.m_storage < pStream->m_capacityMinus16.m_storage) {
         volatile hkMonitorStream::TimerBeginListCommand* record = reinterpret_cast<volatile hkMonitorStream::TimerBeginListCommand*>(pStream->m_end.m_storage);
         record->m_commandAndMonitor = "lt";
@@ -841,7 +843,7 @@ void __cdecl hkaDeltaCompressedAnimation_samplePartialWithDataChunks(unsigned in
     }
 }
 
-namespace fnv_00e359f0 {
+namespace fnv_samplePartialTracks {
 #include <windows.h>
 #include <intrin.h>
 
@@ -851,7 +853,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 static __forceinline void TimerBeginList(const char* name, const char* first)
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* p = s->m_end.m_storage;
     if (p < s->m_capacityMinus16.m_storage) {
         hkMonitorStream::TimerBeginListCommand* h = (hkMonitorStream::TimerBeginListCommand*)p;
@@ -870,7 +872,7 @@ static __forceinline void TimerBeginList(const char* name, const char* first)
 
 static __forceinline void TimerSplit(const char* name)
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* p = s->m_end.m_storage;
     if (p < s->m_capacityMinus16.m_storage) {
         hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)p;
@@ -1027,7 +1029,7 @@ public:
                       hkUint32 maxNumFloatTracks, float* floatTracksOut, ChunkCache* cache) const;
 };
 
-void __cdecl _decompress_00e349c0(int a, int b, int c, int d, int e, int f, int g, int h);
+void __cdecl decompress_00e349c0(int a, int b, int c, int d, int e, int f, int g, int h);
 
 static __declspec(noinline) void Decompress(const DeltaSampler* anim, hkUint32 pose, float* out, hkUint32 count)
 {
@@ -1036,7 +1038,7 @@ static __declspec(noinline) void Decompress(const DeltaSampler* anim, hkUint32 p
     hkUint32 b = pose / block;
     int n = block;
     if (n > anim->m_numberOfPoses) { n = anim->m_numberOfPoses; b = 0; }
-    _decompress_00e349c0(b * block, n, anim->m_qFormat.m_uiDynamicDofCount, anim->m_dataBuffer.m_iElementCount, (int)out, count, 0, 0);
+    decompress_00e349c0(b * block, n, anim->m_qFormat.m_uiDynamicDofCount, anim->m_dataBuffer.m_iElementCount, (int)out, count, 0, 0);
     TimerSplit("StInterpD");
 }
 
@@ -1094,7 +1096,7 @@ __declspec(noinline) void DeltaSampler::hkaAnimation_getFrameAndDelta(float time
     else { *deltaOut = position - *frameOut; }
 }
 // @fnv 0x00e359f0
-// src: HAVOK_LIB 0x00e359f0
+// src: XBOX_RETAIL_PDB 0x00e359f0
 // pdb: hkaDeltaCompressedAnimation::samplePartialTracks | hkaDeltaCompressedAnimation.obj | retail, string-set bridge, high
 // pdb params: time, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut, cache
 // pdb locals: delta, poseIdx, poseData, tmpCache, assertBuf, ostr, stats, combiner
@@ -1198,4 +1200,4 @@ void DeltaSampler::hkaDeltaCompressedAnimation_samplePartialTracks(float time, h
     block.destroyLocal();
     dynamicDOFs.destroyLocal();
 }
-}  // namespace fnv_00e359f0
+}  // namespace fnv_samplePartialTracks

@@ -2,15 +2,15 @@
 // src/fallout_shared/pathfinding/navmeshbounds.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/navmeshbounds.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-int __cdecl FUN_00ec3bad(int);
-// Replaces the integer pointed to by p with the result of calling FUN_00ec3bad on its current value.
+int __cdecl ConvertByteOrder(int);
+// Replaces the integer pointed to by p with the result of calling ConvertByteOrder on its current value.
 // @fnv 0x00401080
 // src: XBOX_PDB 0x00401080
 // pdb: BGSDehydrationStageData::BGSDehydrationStageData | BGSDehydration.obj | debug, object-file run extension, low
 void BSEndian_00401080(int* piValue)
 {
     int* q = piValue;
-    *q = FUN_00ec3bad(*q);
+    *q = ConvertByteOrder(*q);
 }
 
 struct Vec3i
@@ -38,9 +38,9 @@ struct Arr12
     Elem12* m_data;
     unsigned int m_uiItemCount;
     int f12;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
-    Elem12* Object_GetIndexedValue_006a1440(unsigned int);
+    Elem12* GetAt_006a1440(unsigned int);
 };
 struct Arr6
 {
@@ -48,8 +48,8 @@ struct Arr6
     Elem6* m_data;
     unsigned int m_uiItemCount;
     int f12;
-    unsigned int FUN_0044ddc0();
-    Elem6* FUN_0069ccf0(unsigned int);
+    unsigned int GetFlags_0044ddc0_2();
+    Elem6* GetAt(unsigned int);
 };
 struct ByteArg
 {
@@ -60,7 +60,7 @@ void BSEndian_00401080(int* p, ByteArg b);
 void BSEndian_00407a90(short* p, ByteArg b);
 void* memcpy(void* dst, const void* src, unsigned int n);
 
-struct Owner69c4c0
+struct NavMeshBounds_Owner
 {
     Vec3i m_kPointA;
     Vec3i m_kPointB;
@@ -70,10 +70,11 @@ struct Owner69c4c0
 };
 
 // @fnv 0x0069c4c0
+// src: XBOX_DEBUG_PDB 0x0069c4c0
 // pdb: NavMeshBounds::FillBoundsChunk | NavMeshBounds.obj | debug, object-file gap fill, medium
 // pdb params: apChunkBuffer
 // pdb locals: temppoint, stempshort, ptriarray, itempsize, pptarray, itempcount, i, j
-void Owner69c4c0::WriteToBuffer(char* apBuffer)
+void NavMeshBounds_Owner::WriteToBuffer(char* apBuffer)
 {
     unsigned short w;
     Vec3i v;
@@ -103,14 +104,14 @@ void Owner69c4c0::WriteToBuffer(char* apBuffer)
     }
     memcpy(apBuffer, &v, 12);
     apBuffer += 12;
-    w = (unsigned short)m_arr12.FUN_0044ddc0();
+    w = (unsigned short)m_arr12.GetFlags_0044ddc0_2();
     if (TESForm_QEndianSwapOnSave())
     {
         BSEndian_00407a90((short*)&w, ByteArg());
     }
     memcpy(apBuffer, &w, 2);
     apBuffer += 2;
-    w = (unsigned short)m_arr6.FUN_0044ddc0();
+    w = (unsigned short)m_arr6.GetFlags_0044ddc0_2();
     if (TESForm_QEndianSwapOnSave())
     {
         BSEndian_00407a90((short*)&w, ByteArg());
@@ -119,10 +120,10 @@ void Owner69c4c0::WriteToBuffer(char* apBuffer)
     apBuffer += 2;
     if (!m_arr12.NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
     {
-        count2 = m_arr12.FUN_0044ddc0();
+        count2 = m_arr12.GetFlags_0044ddc0_2();
         bytes5 = count2 * 12;
         arr = new Elem12[count2];
-        memcpy(arr, m_arr12.Object_GetIndexedValue_006a1440(0), bytes5);
+        memcpy(arr, m_arr12.GetAt_006a1440(0), bytes5);
         if (TESForm_QEndianSwapOnSave())
         {
             for (i3 = 0; i3 < count2; i3++)
@@ -136,10 +137,10 @@ void Owner69c4c0::WriteToBuffer(char* apBuffer)
         apBuffer += bytes5;
         delete[] arr;
         arr = 0;
-        count2 = m_arr6.FUN_0044ddc0();
+        count2 = m_arr6.GetFlags_0044ddc0_2();
         bytes5 = count2 * 6;
         arr2_2 = new Elem6[count2];
-        memcpy(arr2_2, m_arr6.FUN_0069ccf0(0), bytes5);
+        memcpy(arr2_2, m_arr6.GetAt(0), bytes5);
         if (TESForm_QEndianSwapOnSave())
         {
             for (i4 = 0; i4 < count2; i4++)

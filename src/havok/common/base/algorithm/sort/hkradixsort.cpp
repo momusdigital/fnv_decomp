@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 // Counts two byte positions, then stably sorts words from data through temp and back to data.
 // @fnv 0x00d9fcf0
-// src: XBOX_PDB 0x00d9fcf0
+// src: XBOX_RETAIL_PDB 0x00d9fcf0
 // pdb: hkRadixSort::sort16 | hkRadixSort.obj | retail, upstream name already matches, high
 // pdb params: data, numObjects, buffer
 // pdb locals: table0, c1, table1, c0, assertBuf, ostr

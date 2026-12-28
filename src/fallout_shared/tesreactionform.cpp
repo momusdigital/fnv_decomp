@@ -28,6 +28,7 @@ void TESReactionForm::InitializeComponent()
 }
 
 // @fnv 0x0048baf0
+// src: XBOX_DEBUG_PDB 0x0048baf0
 // pdb: TESReactionForm::ClearDataComponent | TESReactionForm.obj | debug, vtable slot, medium
 void TESReactionForm::ClearComponent()
 {
@@ -56,6 +57,7 @@ void TESReactionForm::FreeReactionList()
 // Constructs the map base by forwarding the given size to the TESReactionMapStorage base constructor.
 // Constructs a BSMapBase<int, DistantTreeTextureInfo*> with the given size, delegating to TESReactionMapStorage.
 // @fnv 0x0048b380
+// src: XBOX_DEBUG_PDB 0x0048b380
 // pdb: BSMap<int,TEX_SWAP *>::BSMap<int,TEX_SWAP *> | TESModelTextureSwap.obj | debug, object-file gap fill, medium
 // pdb params: uiHashSize
 template <> BSMapBase<int, DistantTreeTextureInfo*>::BSMapBase(unsigned int size) : TESReactionMapStorage(size)
@@ -114,6 +116,7 @@ void TESReactionForm::InitLoadGame(BGSLoadFormBuffer* buffer)
 
 // Resolves each reaction entry's formID against the given form's file, warns and removes entries whose form cannot be found.
 // @fnv 0x0048bc30
+// src: XBOX_RETAIL_PDB 0x0048bc30
 // pdb: TESReactionForm::InitItem | TESReactionForm.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: pList, pLastList, pownerFile, reaction, tempID
@@ -155,6 +158,7 @@ void TESReactionForm::InitItem(TESForm* apOwner)
 
 // Searches the reaction list for a matching form and returns its fight reaction, or 0 if not found.
 // @fnv 0x0048c1b0
+// src: XBOX_DEBUG_PDB 0x0048c1b0
 // pdb: TESReactionForm::GetFactionCombatRelation | TESReactionForm.obj | debug, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: pList, fr
@@ -175,6 +179,7 @@ int TESReactionForm::GetFactionCombatRelation(TESForm* apForm)
 }
 
 // @fnv 0x0048bfc0
+// src: XBOX_RETAIL_PDB 0x0048bfc0
 // pdb: TESReactionForm::SetReaction | TESReactionForm.obj | retail, call graph (shared callers), high
 // pdb params: apForm, aiReaction
 // pdb locals: foundit, pList, fr
@@ -213,6 +218,7 @@ void TESReactionForm::SetReactionValue(TESForm* apForm, int aiReaction)
 }
 
 // @fnv 0x0048ba00
+// src: XBOX_DEBUG_PDB 0x0048ba00
 // pdb: TESReactionForm::TESReactionForm | TESReactionForm.obj | debug, upstream name already matches, high
 TESReactionForm::TESReactionForm()
 {
@@ -220,6 +226,7 @@ TESReactionForm::TESReactionForm()
 }
 
 // @fnv 0x0048ba70
+// src: XBOX_RETAIL_PDB 0x0048ba70
 // pdb: TESReactionForm::~TESReactionForm | TESReactionForm.obj | retail, upstream name already matches, high
 TESReactionForm::~TESReactionForm()
 {
@@ -254,6 +261,7 @@ bool TESForm_QEndianSwapOnSave();
 void AppendChunk(unsigned int, void*, unsigned int);
 
 // @fnv 0x0048bb70
+// src: XBOX_RETAIL_PDB 0x0048bb70
 // pdb: TESReactionForm::Save | TESReactionForm.obj | retail, upstream name already matches, high
 // pdb locals: pList, fr, fileReact
 void TESReactionForm::Save()
@@ -285,17 +293,18 @@ void TESReactionForm::Save()
     }
 }
 
-extern int DAT_01183040;
-extern int DAT_01186b30;
-void* __cdecl FUN_00ec43fb(TESForm* form, unsigned int a, void* b, void* c, unsigned int d);
+extern int RTTI_BaseFormComponent;
+extern int RTTI_TESReactionForm;
+void* __cdecl FNV_DynamicCast_00ec43fb(TESForm* form, unsigned int a, void* b, void* c, unsigned int d);
 
 // @fnv 0x0048bd50
+// src: XBOX_RETAIL_PDB 0x0048bd50
 // pdb: TESReactionForm::CopyComponent | TESReactionForm.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: reaction, pReactionList, pCopyReactionList, pCopy, newreaction
 void TESReactionForm::BaseFormRecord(BaseFormComponent* apCopyFC)
 {
-    TESReactionForm* p = (TESReactionForm*)FUN_00ec43fb(reinterpret_cast<TESForm*>(apCopyFC), 0, &DAT_01183040, &DAT_01186b30, 0);
+    TESReactionForm* p = (TESReactionForm*)FNV_DynamicCast_00ec43fb(reinterpret_cast<TESForm*>(apCopyFC), 0, &RTTI_BaseFormComponent, &RTTI_TESReactionForm, 0);
     if (p == 0)
     {
         return;
@@ -323,6 +332,7 @@ void TESReactionForm::BaseFormRecord(BaseFormComponent* apCopyFC)
 
 // Compares this reaction form's list against another TESReactionForm's list entry by entry, returning true when they differ or the other list is longer.
 // @fnv 0x0048be40
+// src: XBOX_RETAIL_PDB 0x0048be40
 // pdb: TESReactionForm::CompareComponent | TESReactionForm.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pCompare, pCompList, pList, reaction, compReaction
@@ -361,6 +371,7 @@ bool TESReactionForm::IsEqualToBase(BaseFormComponent* apCompareFC)
 // Adjust the stored count for a form: add a new entry if missing, remove the entry when its count reaches zero.
 
 // @fnv 0x0048c0b0
+// src: XBOX_RETAIL_PDB 0x0048c0b0
 // pdb: TESReactionForm::ModReaction | TESReactionForm.obj | retail, upstream name already matches, high
 // pdb params: apForm, aiReaction
 // pdb locals: bFound, fr, pList
@@ -403,6 +414,7 @@ void TESReactionForm::ModReaction(TESForm* apForm, int aiReaction)
 
 // If apForm is non-null, updates the matching list entry's reaction or appends a new entry when aiReaction is non-zero.
 // @fnv 0x0048c220
+// src: XBOX_RETAIL_PDB 0x0048c220
 // pdb: TESReactionForm::SetFightReaction | TESReactionForm.obj | retail, upstream name already matches, high
 // pdb params: apForm, aiFightReaction
 // pdb locals: foundit, pList, fr
@@ -435,28 +447,29 @@ void TESReactionForm::SetFightReaction(TESForm* apForm, int aiFightReaction)
     }
 }
 
-namespace fnv_0048c2e0 {
-extern "C" char str_01012c78[];
-extern "C" char str_0101d4c8[];
-extern "C" char str_01012cb0[];
-extern void* DAT_011de45c;
-extern unsigned char DAT_011de4e8;
-struct Global_011de45c
+namespace fnv_GetSaveSize {
+extern "C" char str_GetSaveSizeEndingAtLineInFile[];
+extern "C" char str_DFallout3PlatformsCommonCodeFallout[];
+extern "C" char str_GetSaveSizeForFormWithFlagsEndingAt[];
+extern void* g_TESSaveLoadGame_011de45c_2;
+extern unsigned char bDebugSaveBuffer_011de4e8;
+struct TESSaveLoadGame_Global
 {
     bool TESSaveLoadGame_UseSaveGameBlocks();
-    unsigned int* FUN_004fd3e0();
+    unsigned int* GetHitSound_004fd3e0();
 };
-struct Global_011de4e8
+struct bDebugSaveBuffer_Global
 {
-    const unsigned char* FUN_00408d60();
+    const unsigned char* Bool_00408d60();
 };
 // The shared context has no declaration for the entry-count routine at this address.
-int __fastcall _ref_005ae380(ActorPackageContext* context);
+int __fastcall srand_005ae380_2(ActorPackageContext* context);
 void __cdecl ProgramFlow(const char*, ...);
-}  // namespace fnv_0048c2e0
+}  // namespace fnv_GetSaveSize
 
 // Computes the serialized size of the reaction data when flag bit 4 is set.
 // @fnv 0x0048c2e0
+// src: XBOX_RETAIL_PDB 0x0048c2e0
 // pdb: TESReactionForm::GetSaveSize | TESReactionForm.obj | retail, upstream name already matches, high
 // pdb params: aiFlags
 // pdb locals: isize, itempStartSize, plist, pheader, pform
@@ -466,26 +479,26 @@ unsigned short TESReactionForm::GetSaveSize(unsigned int aiFlags)
     if ((aiFlags & 4) != 0)
     {
         unsigned short start = count;
-        if (((fnv_0048c2e0::Global_011de45c*)fnv_0048c2e0::DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+        if (((fnv_GetSaveSize::TESSaveLoadGame_Global*)fnv_GetSaveSize::g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_UseSaveGameBlocks())
         {
             count += 4;
             count += 2;
         }
         ActorPackageContext* package = reinterpret_cast<ActorPackageContext*>(GetReactionList());
         count += 2;
-        count += fnv_0048c2e0::_ref_005ae380(package) * 8;
-        if (*((fnv_0048c2e0::Global_011de4e8*)&fnv_0048c2e0::DAT_011de4e8)->FUN_00408d60() != 0)
+        count += fnv_GetSaveSize::srand_005ae380_2(package) * 8;
+        if (*((fnv_GetSaveSize::bDebugSaveBuffer_Global*)&fnv_GetSaveSize::bDebugSaveBuffer_011de4e8)->Bool_00408d60() != 0)
         {
-            unsigned int* formID = ((fnv_0048c2e0::Global_011de45c*)fnv_0048c2e0::DAT_011de45c)->FUN_004fd3e0();
+            unsigned int* formID = ((fnv_GetSaveSize::TESSaveLoadGame_Global*)fnv_GetSaveSize::g_TESSaveLoadGame_011de45c_2)->GetHitSound_004fd3e0();
             if (formID != 0)
             {
                 TESForm* form = TESForm::GetFormByID(*formID);
-                fnv_0048c2e0::ProgramFlow(fnv_0048c2e0::str_01012cb0, count - start, *formID, form->GetName(),
-                             *(unsigned int*)((unsigned char*)formID + 5), 0x557, fnv_0048c2e0::str_0101d4c8);
+                fnv_GetSaveSize::ProgramFlow(fnv_GetSaveSize::str_GetSaveSizeForFormWithFlagsEndingAt, count - start, *formID, form->GetName(),
+                             *(unsigned int*)((unsigned char*)formID + 5), 0x557, fnv_GetSaveSize::str_DFallout3PlatformsCommonCodeFallout);
             }
             else
             {
-                fnv_0048c2e0::ProgramFlow(fnv_0048c2e0::str_01012c78, count - start, 0x557, fnv_0048c2e0::str_0101d4c8);
+                fnv_GetSaveSize::ProgramFlow(fnv_GetSaveSize::str_GetSaveSizeEndingAtLineInFile, count - start, 0x557, fnv_GetSaveSize::str_DFallout3PlatformsCommonCodeFallout);
             }
         }
     }
@@ -500,31 +513,32 @@ struct ObjC400
 };
 struct SaveC400
 {
-    unsigned int FUN_00825c00();
+    unsigned int GetSection_00825c00();
     bool TESSaveLoadGame_UseSaveGameBlocks();
     void TESSaveLoadGame_SaveGameDataOLD(void*, int);
     void TESSaveLoadGame_SaveNumericID(void*, int);
-    ObjC400* FUN_004fd3e0();
+    ObjC400* GetHitSound_004fd3e0();
 };
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* Bool();
 };
-extern SaveC400* DAT_011de45c;
-extern GlobalObject_0045cf30 DAT_011de4e8;
+extern SaveC400* g_TESSaveLoadGame_011de45c_2;
+extern ConstructBoolSetting_GlobalObject bDebugSaveBuffer_011de4e8;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C" const char str_0101d4c8[];
+extern "C" const char str_DFallout3PlatformsCommonCodeFallout[];
 #else
-extern const char str_0101d4c8[];
+extern const char str_DFallout3PlatformsCommonCodeFallout[];
 #endif
-extern const char str_010153a0[];
-extern const char str_0101536c[];
-extern const char str_01015318[];
+extern const char str_SaveGameForFormWithFlagsEndingAtLine[];
+extern const char str_SaveGameEndingAtLineInFile[];
+extern const char str_SAVELOADSaveGameBlockInFileOnLineIs[];
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void __cdecl ProgramFlow(const char*, ...);
 int Warning(const char*, ...);
 
 // @fnv 0x0048c400
+// src: XBOX_RETAIL_PDB 0x0048c400
 // pdb: TESReactionForm::SaveGame | TESReactionForm.obj | retail, object-file run extension, high
 // pdb params: aiFlags
 // pdb locals: icount, plist, itempStartPosition, iblockSize, pcount, pblockSize, iblockHeader, preaction, iformID, icurrentBufferPosition, pheader, pform, istartBufferPosition
@@ -534,21 +548,21 @@ void TESReactionForm::SaveGame(unsigned int aiFlags)
     {
         unsigned short sizeWord = 0;
         unsigned int posSize4 = 0;
-        unsigned int startPos = DAT_011de45c->FUN_00825c00();
-        if (*DAT_011de4e8.Bool())
+        unsigned int startPos = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+        if (*bDebugSaveBuffer_011de4e8.Bool())
         {
-            startPos = DAT_011de45c->FUN_00825c00();
+            startPos = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
         }
-        if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+        if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
         {
             int tag = 0x424c4f4b;
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&tag, 4);
-            posSize4 = DAT_011de45c->FUN_00825c00();
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&sizeWord, 2);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&tag, 4);
+            posSize4 = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&sizeWord, 2);
         }
         unsigned short kCount = 0;
-        unsigned int posCountC = DAT_011de45c->FUN_00825c00();
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&kCount, 2);
+        unsigned int posCountC = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&kCount, 2);
         BSSimpleList<GROUP_REACTION*>* node = reinterpret_cast<BSSimpleList<GROUP_REACTION*>*>(GetReactionList());
         while (node)
         {
@@ -556,35 +570,35 @@ void TESReactionForm::SaveGame(unsigned int aiFlags)
             if (item)
             {
                 unsigned int formID = item->pForm->GetFormID();
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&formID, 4);
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&item->iReaction, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&formID, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&item->iReaction, 4);
                 kCount++;
             }
             node = node->GetNext();
         }
         *(unsigned short*)posCountC = kCount;
-        if (*DAT_011de4e8.Bool())
+        if (*bDebugSaveBuffer_011de4e8.Bool())
         {
-            unsigned int endPos2 = DAT_011de45c->FUN_00825c00();
-            ObjC400* kObj = DAT_011de45c->FUN_004fd3e0();
+            unsigned int endPos2 = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+            ObjC400* kObj = g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
             if (kObj)
             {
                 TESForm* form = TESForm_GetFormByNumericID(kObj->formID);
-                ProgramFlow(str_010153a0, endPos2 - startPos, kObj->formID, form->GetName(),
-                             *(int*)((char*)kObj + 5), 1403, str_0101d4c8);
+                ProgramFlow(str_SaveGameForFormWithFlagsEndingAtLine, endPos2 - startPos, kObj->formID, form->GetName(),
+                             *(int*)((char*)kObj + 5), 1403, str_DFallout3PlatformsCommonCodeFallout);
             }
             else
             {
-                ProgramFlow(str_0101536c, endPos2 - startPos, 1403, str_0101d4c8);
+                ProgramFlow(str_SaveGameEndingAtLineInFile, endPos2 - startPos, 1403, str_DFallout3PlatformsCommonCodeFallout);
             }
         }
-        if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+        if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
         {
-            unsigned int endPos = DAT_011de45c->FUN_00825c00();
+            unsigned int endPos = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
             unsigned int blockStart = posSize4;
             if (endPos > blockStart + 0xffff)
             {
-                Warning(str_01015318, str_0101d4c8, 1403);
+                Warning(str_SAVELOADSaveGameBlockInFileOnLineIs, str_DFallout3PlatformsCommonCodeFallout, 1403);
             }
             *(unsigned short*)posSize4 = (unsigned short)(endPos - blockStart);
         }
@@ -616,6 +630,7 @@ extern SaveLoadGameStub* g_TESSaveLoadGame;
 TESForm* LookupFormByID(unsigned int auiFormID);
 
 // @fnv 0x0048c640
+// src: XBOX_RETAIL_PDB 0x0048c640
 // pdb: TESReactionForm::LoadGame | TESReactionForm.obj | retail, string-set bridge, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: icount, istartBufferPosition, iblockSize, iblockHeader, pheader, pform, i, iformID, ireaction, icurrentBufferPosition
@@ -711,11 +726,11 @@ void TESReactionForm::LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags
     }
 }
 
-void* __fastcall _ref_00717e50(void* pList);
-void __fastcall _ref_0063f7b0(void* pList);
-unsigned int __cdecl _ref_004839c0(unsigned int aFormID);
+void* __fastcall GetPosition_00717e50_2(void* pList);
+void __fastcall RemoveHead_0063f7b0(void* pList);
+unsigned int __cdecl GetFormByNumericID_004839c0(unsigned int aFormID);
 
-// When flags has bit 4, walks the list, resolves each entry's pForm via _ref_004839c0, and deletes entries whose form resolves to null.
+// When flags has bit 4, walks the list, resolves each entry's pForm via GetFormByNumericID_004839c0, and deletes entries whose form resolves to null.
 // @fnv 0x0048c930
 // pdb: TESReactionForm::InitLoadGame | TESReactionForm.obj | retail, object-file run extension, low
 // pdb params: aiFlags, aiOldFlags
@@ -724,7 +739,7 @@ void TESReactionForm::InitLoadGame(unsigned int flags, unsigned int unused)
 {
     if (flags & 4)
     {
-        void* iter = _ref_00717e50(this);
+        void* iter = GetPosition_00717e50_2(this);
         int count = 0;
         while (iter != 0)
         {
@@ -732,10 +747,10 @@ void TESReactionForm::InitLoadGame(unsigned int flags, unsigned int unused)
             if (entry != 0)
             {
                 unsigned int formID = (unsigned int)entry->pForm;
-                entry->pForm = (TESForm*)_ref_004839c0(formID);
+                entry->pForm = (TESForm*)GetFormByNumericID_004839c0(formID);
                 if (entry->pForm == 0)
                 {
-                    _ref_0063f7b0(iter);
+                    RemoveHead_0063f7b0(iter);
                     GROUP_REACTION* dead = entry;
                     operator delete(dead);
                 }
@@ -752,18 +767,18 @@ void TESReactionForm::InitLoadGame(unsigned int flags, unsigned int unused)
     }
 }
 
-struct FUN_0048c9d0_ChangeFlags
+struct SaveGame_ChangeFlags
 {
-    bool FUN_004280f0();
+    bool Test_004280f0();
 };
 
-struct FUN_0048c9d0_SaveBuffer
+struct BGSSaveGameBuffer_SaveBuffer
 {
-    FUN_0048c9d0_ChangeFlags* FUN_00428110(int* value, int size);
+    SaveGame_ChangeFlags* GetChangeFlags_00428110(int* value, int size);
     unsigned int StartVariableSizedValue();
-    void FUN_00865df0(int value, int flag);
-    void FUN_00865e50(void* data, unsigned int size, int flag);
-    void SaveVariableSizedValue_00865ff0(int aiVariableValue, unsigned int aiPosition);
+    void BGSSaveGameBuffer_SaveFormID(int value, int flag);
+    void SaveData_00865e50(void* data, unsigned int size, int flag);
+    void BGSSaveGameBuffer_SaveVariableSizedValue(int aiVariableValue, unsigned int aiPosition);
 };
 
 // @fnv 0x0048c9d0
@@ -780,24 +795,24 @@ void TESReactionForm::SaveGame(BGSSaveFormBuffer* apBuffer)
 
     {
         int temp;
-        if (reinterpret_cast<FUN_0048c9d0_SaveBuffer*>(apBuffer)->FUN_00428110(&temp, 4)->FUN_004280f0())
+        if (reinterpret_cast<BGSSaveGameBuffer_SaveBuffer*>(apBuffer)->GetChangeFlags_00428110(&temp, 4)->Test_004280f0())
         {
             count = 0;
-            value = reinterpret_cast<FUN_0048c9d0_SaveBuffer*>(apBuffer)->StartVariableSizedValue();
+            value = reinterpret_cast<BGSSaveGameBuffer_SaveBuffer*>(apBuffer)->StartVariableSizedValue();
             cursor = reinterpret_cast<BSSimpleList<GROUP_REACTION*>*>(&m_kReactionList);
             while (cursor != 0)
             {
                 item = cursor->GetItem();
                 if (item != 0)
                 {
-                    reinterpret_cast<FUN_0048c9d0_SaveBuffer*>(apBuffer)->FUN_00865df0(*(int*)item, 0);
-                    reinterpret_cast<FUN_0048c9d0_SaveBuffer*>(apBuffer)->FUN_00865e50((char*)item + 4, 4, 0);
-                    reinterpret_cast<FUN_0048c9d0_SaveBuffer*>(apBuffer)->FUN_00865e50((char*)item + 8, 4, 0);
+                    reinterpret_cast<BGSSaveGameBuffer_SaveBuffer*>(apBuffer)->BGSSaveGameBuffer_SaveFormID(*(int*)item, 0);
+                    reinterpret_cast<BGSSaveGameBuffer_SaveBuffer*>(apBuffer)->SaveData_00865e50((char*)item + 4, 4, 0);
+                    reinterpret_cast<BGSSaveGameBuffer_SaveBuffer*>(apBuffer)->SaveData_00865e50((char*)item + 8, 4, 0);
                     count = count + 1;
                 }
                 cursor = cursor->GetNext();
             }
-            reinterpret_cast<FUN_0048c9d0_SaveBuffer*>(apBuffer)->SaveVariableSizedValue_00865ff0(count, value);
+            reinterpret_cast<BGSSaveGameBuffer_SaveBuffer*>(apBuffer)->BGSSaveGameBuffer_SaveVariableSizedValue(count, value);
         }
     }
 }

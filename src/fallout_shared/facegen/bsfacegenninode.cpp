@@ -44,6 +44,7 @@ const NiRTTI* BSFaceGenNiNode::GetRTTI() const
 }
 
 // @fnv 0x006629f0
+// src: XBOX_DEBUG_PDB 0x006629f0
 // pdb: BSFaceGenNiNode::GetAnimationData | BSFaceGenNiNode.obj | debug, upstream name already matches, high
 BSFaceGenAnimationData* BSFaceGenNiNode::GetAnimationData()
 {
@@ -51,6 +52,7 @@ BSFaceGenAnimationData* BSFaceGenNiNode::GetAnimationData()
 }
 
 // @fnv 0x00439920
+// src: XBOX_DEBUG_PDB 0x00439920
 // pdb: BSFaceGenNiNode::SetAnimationData | BSFaceGenNiNode.obj | debug, upstream name already matches, high
 // pdb params: apData
 void BSFaceGenNiNode::SetAnimationData(BSFaceGenAnimationData* apData)
@@ -70,15 +72,15 @@ void BSFaceGenNiNode::SetApplyRotToParent(bool abApply)
     bApplyRotationToParent = abApply;
 }
 
-extern NiNode* DAT_011d59ec;
+extern NiNode* g_pFaceGenWorldCamera;
 extern const NiPoint3 _NiPoint3_ZERO;
 
 // @fnv 0x006633f0
-// src: XBOX_PDB 0x006633f0
+// src: XBOX_DEBUG_PDB 0x006633f0
 // pdb: BSFaceGenManager::GetCameraPosition | BSFaceGenNiNode.obj | debug, upstream name already matches, high
 const NiPoint3& BSFaceGenManager_GetCameraPosition()
 {
-    return DAT_011d59ec ? static_cast<const NiNode*>(DAT_011d59ec)->NiAVObject_GetWorldTranslate() : _NiPoint3_ZERO;
+    return g_pFaceGenWorldCamera ? static_cast<const NiNode*>(g_pFaceGenWorldCamera)->NiAVObject_GetWorldTranslate() : _NiPoint3_ZERO;
 }
 
 struct GeometryVertexBuffer
@@ -86,15 +88,16 @@ struct GeometryVertexBuffer
     char b[12];
     GeometryVertexBuffer();
 };
-struct FUN_00663430
+struct FaceGenUpdateData
 {
     char* ptri;
     GeometryVertexBuffer iter;
-    FUN_00663430();
+    FaceGenUpdateData();
 };
 // @fnv 0x00663430
+// src: XBOX_DEBUG_PDB 0x00663430
 // pdb: FaceGenUpdateData::FaceGenUpdateData | BSFaceGenNiNode.obj | debug, call graph, high
-FUN_00663430::FUN_00663430()
+FaceGenUpdateData::FaceGenUpdateData()
 {}
 
 // @fnv 0x006639f0
@@ -104,19 +107,19 @@ char __fastcall BSFaceGenAnimationData_ShouldHeadTrack(char* pThis)
     return pThis[0x189];
 }
 
-struct FUN_00663a10_shell : public BSFaceGenAnimationData
+struct BSFaceGenAnimationData_SetShouldHeadTrack_Class : public BSFaceGenAnimationData
 {
     void BSFaceGenAnimationData_SetShouldHeadTrack(bool);
 };
 
 // @fnv 0x00663a10
 // src: COMMUNITY 0x00663a10
-void FUN_00663a10_shell::BSFaceGenAnimationData_SetShouldHeadTrack(bool abShouldHeadTrack)
+void BSFaceGenAnimationData_SetShouldHeadTrack_Class::BSFaceGenAnimationData_SetShouldHeadTrack(bool abShouldHeadTrack)
 {
     *((bool*)((char*)this + 0x189)) = abShouldHeadTrack;
 }
 
-// 0x00408d60 is a folded byte-pointer getter (also ProcessLists::GetLifeStateControlFlag); g_011d5a5c and g_011df6d0
+// 0x00408d60 is a folded byte-pointer getter (also ProcessLists::GetLifeStateControlFlag); bUseFaceGenLOD and bDisableHeadTracking
 // are not the ProcessLists singleton 0x011e0e80
 class FlagGetterView
 {
@@ -124,14 +127,14 @@ class FlagGetterView
     unsigned char* GetLifeStateControlFlag(void);
 };
 
-extern FlagGetterView g_011d5a5c;
+extern FlagGetterView bUseFaceGenLOD;
 
 // @fnv 0x00663a30
-// src: XBOX_PDB 0x00663a30
+// src: XBOX_DEBUG_PDB 0x00663a30
 // pdb: BSFaceGenManager::GetUseLOD | BSFaceGenNiNode.obj | debug, upstream name already matches, high
 unsigned char BSFaceGenManager_GetUseLOD()
 {
-    return *g_011d5a5c.GetLifeStateControlFlag();
+    return *bUseFaceGenLOD.GetLifeStateControlFlag();
 }
 
 // @fnv 0x00663a50
@@ -140,9 +143,9 @@ char __fastcall GetByteAt1D(char* pThis)
     return pThis[0x1d];
 }
 
-namespace fnv_00663a70 {
+namespace fnv_UpdateDownwardPass {
 typedef char _sizecheck_NiUpdateData[sizeof(NiUpdateData) == 12 ? 1 : -1];
-struct FUN_00663a70_shell : public BSFaceGenNiNode
+struct UpdateDownwardPass_Class : public BSFaceGenNiNode
 {
     void UpdateFaceGenNode(NiUpdateData*, unsigned int);
 };
@@ -152,15 +155,16 @@ struct Stand663
     void BSFaceGenNiNode_UpdateMorphing(NiUpdateData*);
 };
 // @fnv 0x00663a70
+// src: XBOX_RETAIL_PDB 0x00663a70
 // pdb: BSFaceGenNiNode::UpdateDownwardPass | BSFaceGenNiNode.obj | retail, object-file run extension, high
 // pdb params: UpdateData, uFlags
-void FUN_00663a70_shell::UpdateFaceGenNode(NiUpdateData* UpdateData, unsigned int uFlags)
+void UpdateDownwardPass_Class::UpdateFaceGenNode(NiUpdateData* UpdateData, unsigned int uFlags)
 {
-    if (!((NiAVObject*)this)->GetAppCulled_00456610())
+    if (!((NiAVObject*)this)->NiAVObject_GetAppCulled())
         ((Stand663*)this)->BSFaceGenNiNode_UpdateMorphing(UpdateData);
     ((NiNode*)this)->NiNode::UpdateDownwardPass(*UpdateData, uFlags);
 }
-}  // namespace fnv_00663a70
+}  // namespace fnv_UpdateDownwardPass
 
 struct BSFadeNode;
 struct BSMultiBoundNode;
@@ -180,7 +184,7 @@ struct bhkRigidBody;
 #include "../../../include/NiMemObject.h"
 #include "../../../include/ProcessLists.h"
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
-struct FUN_00663ae0_shell : public BSFaceGenNiNode
+struct OnVisible_Class : public BSFaceGenNiNode
 {
     void CullWithBoundAccum(NiCullingProcess*);
 };
@@ -197,10 +201,11 @@ struct DummyAccum
 DummyAccum* __fastcall GetStringAtOffsetC4(NiCullingProcess*);
 
 // @fnv 0x00663ae0
+// src: XBOX_DEBUG_PDB 0x00663ae0
 // pdb: BSFaceGenNiNode::OnVisible | BSFaceGenNiNode.obj | debug, vtable slot, medium
 // pdb params: arCuller
 // pdb locals: kmode, paccum
-void FUN_00663ae0_shell::CullWithBoundAccum(NiCullingProcess* arCuller)
+void OnVisible_Class::CullWithBoundAccum(NiCullingProcess* arCuller)
 {
     DummyAccum* paccum = GetStringAtOffsetC4(arCuller);
     int kmode = GetStringAtOffsetC4(arCuller)->GetField19C();
@@ -220,6 +225,7 @@ struct BSStrHelper663
     operator const char*() const;
 };
 // @fnv 0x00663b40
+// src: XBOX_DEBUG_PDB 0x00663b40
 // pdb: TESAmmo::GetShortDesc | Interface.obj | debug, call graph, medium
 const char* __fastcall GetStringAtOffsetC4(void* p)
 {
@@ -233,63 +239,63 @@ unsigned int __fastcall GetField19C(char* pThis)
     return *(unsigned int*)(pThis + 0x19c);
 }
 
-struct FUN_00662a40_shell
+struct GetByteAtOffsetD6_Class
 {
     char __thiscall GetByteAtOffsetD6();
 };
 
 // @fnv 0x00662a40
-char __thiscall FUN_00662a40_shell::GetByteAtOffsetD6()
+char __thiscall GetByteAtOffsetD6_Class::GetByteAtOffsetD6()
 {
     return *(char*)((char*)this + 0xd6);
 }
 
-struct GlobalObject_0044f440
+struct ConstructRegisteredFloatSetting_GlobalObject
 {
-    void FUN_00450410(void);
+    void real_00450410(void);
 };
 
-GlobalObject_0044f440 g_011d5b28;
+ConstructRegisteredFloatSetting_GlobalObject fLodDistance;
 
 // @fnv 0x006633d0
-// src: COMMUNITY 0x006633d0
+// src: XBOX_DEBUG_PDB 0x006633d0
 // pdb: BSFaceGenManager::GetLodDistance | BSFaceGenNiNode.obj | debug, call graph, medium
 void BSFaceGenManager_GetLODDistance(void)
 {
-    g_011d5b28.FUN_00450410();
+    fLodDistance.real_00450410();
 }
 
-namespace fnv_006633e0 {
-struct GlobalObject_0044f440
+namespace fnv_GetTalkingLodDistance {
+struct ConstructRegisteredFloatSetting_GlobalObject
 {
-    void FUN_00450410(void);
+    void real_00450410(void);
 };
 
-GlobalObject_0044f440 g_011d5b34;
+ConstructRegisteredFloatSetting_GlobalObject fTalkingDistance;
 
 // @fnv 0x006633e0
-// src: COMMUNITY 0x006633e0
+// src: XBOX_DEBUG_PDB 0x006633e0
 // pdb: BSFaceGenManager::GetTalkingLodDistance | BSFaceGenNiNode.obj | debug, object-file gap fill, medium
 void BSFaceGenManager_GetTalkingDistance()
 {
-    g_011d5b34.FUN_00450410();
+    fTalkingDistance.real_00450410();
 }
-}  // namespace fnv_006633e0
+}  // namespace fnv_GetTalkingLodDistance
 
-struct FUN_00662aa0_shell : BSFaceGenNiNode
+struct SetFixedNormals_Class : BSFaceGenNiNode
 {
     void SetFixedNormals(bool abFixedNormals);
 };
 
 // @fnv 0x00662aa0
-void FUN_00662aa0_shell::SetFixedNormals(bool abFixedNormals)
+void SetFixedNormals_Class::SetFixedNormals(bool abFixedNormals)
 {
     *reinterpret_cast<char*>(reinterpret_cast<unsigned char*>(this) + 0xd5) = abFixedNormals;
 }
 
-namespace fnv_00663ab0 {
+namespace fnv_UpdateTransformAndBounds {
 
-struct FUN_00663ab0_class : NiNode
+struct UpdateTransformAndBounds_Class : NiNode
 {
     void BSFaceGenNiNode_UpdateMorphing(NiUpdateData&);
     void BSFaceGenNiNode_UpdateTransformAndBounds(NiUpdateData&);
@@ -297,21 +303,21 @@ struct FUN_00663ab0_class : NiNode
 
 // Calls UpdateFaceGenAnimation with updateData, then NiNode::UpdateTransformAndBounds with updateData.
 // @fnv 0x00663ab0
-// src: XBOX_PDB 0x00663ab0
+// src: XBOX_RETAIL_PDB 0x00663ab0
 // pdb: BSFaceGenNiNode::UpdateTransformAndBounds | BSFaceGenNiNode.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
-void FUN_00663ab0_class::BSFaceGenNiNode_UpdateTransformAndBounds(NiUpdateData& UpdateData)
+void UpdateTransformAndBounds_Class::BSFaceGenNiNode_UpdateTransformAndBounds(NiUpdateData& UpdateData)
 {
     this->BSFaceGenNiNode_UpdateMorphing(UpdateData);
     NiNode::UpdateTransformAndBounds(UpdateData);
 }
-}  // namespace fnv_00663ab0
+}  // namespace fnv_UpdateTransformAndBounds
 
 struct Ret36
 {
     unsigned int v[9];
 };
-struct FUN_00662a10_shell
+struct GetRet36_Class
 {
     char _pad[0xB0];
     Ret36 _m;
@@ -319,37 +325,37 @@ struct FUN_00662a10_shell
 };
 // Returns the stored Ret36 value (_m) by value.
 // @fnv 0x00662a10
-Ret36 FUN_00662a10_shell::GetRet36()
+Ret36 GetRet36_Class::GetRet36()
 {
     return _m;
 }
 
-struct FUN_00662a80_shell : BSFaceGenNiNode
+struct BSFaceGenNiNode_GetApplyRotToParent_Class : BSFaceGenNiNode
 {
     unsigned char BSFaceGenNiNode_GetApplyRotToParent();
 };
 
 // @fnv 0x00662a80
 // src: XBOX_PDB 0x00662a80
-unsigned char FUN_00662a80_shell::BSFaceGenNiNode_GetApplyRotToParent()
+unsigned char BSFaceGenNiNode_GetApplyRotToParent_Class::BSFaceGenNiNode_GetApplyRotToParent()
 {
     return *(unsigned char*)((char*)this + 0xd8);
 }
 
-struct FUN_009a0240_shell : BSFaceGenNiNode
+struct HasTarget_Class : BSFaceGenNiNode
 {
     char GetFixedNormals();
 };
 
 // @fnv 0x009a0240
-char FUN_009a0240_shell::GetFixedNormals()
+char HasTarget_Class::GetFixedNormals()
 {
     return reinterpret_cast<const unsigned char*>(this)[0xd5];
 }
 
 class Actor;
 class PlayerCharacter;
-namespace fnv_00663510 {
+namespace fnv_UpdateMorphing {
 extern PlayerCharacter* g_thePlayer;
 
 class FaceGenAnimData
@@ -432,7 +438,7 @@ class FaceGenAnimData
     virtual bool UpdateAnimation(float);
     bool BSFaceGenAnimationData_UpdateEyeTracking(float, unsigned int);
 };
-struct FUN_00663a10_shell
+struct BSFaceGenAnimationData_SetShouldHeadTrack_Class
 {
     void BSFaceGenAnimationData_SetShouldHeadTrack(bool);
 };
@@ -514,7 +520,7 @@ class Calendar
   public:
     unsigned int GetDaysPassed();
 };
-class Twin_0084d030
+class BSPerformanceTimer_Twin
 {
   public:
     float GetStoredFloatValue();
@@ -525,16 +531,16 @@ class BsfacegenninodeInterfaceView
   public:
     static bool __cdecl IsSaveLoadActive();
 };
-extern Setting g_011c5724;
-extern Twin_0084d030 g_timeGlobal;
-extern FlagGetterView g_011df6d0;
-extern ProcessLists DAT_011e0e80;
+extern Setting fAnimationMult;
+extern BSPerformanceTimer_Twin g_timeGlobal;
+extern FlagGetterView bDisableHeadTracking;
+extern ProcessLists g_processLists_011e0e80_2;
 unsigned char __cdecl BSFaceGenManager_GetUseLOD();
 unsigned char __fastcall BSFaceGenAnimationData_ShouldHeadTrack(char*);
 unsigned char __fastcall GetByteAt1D(char*);
 void __cdecl BSFaceGenManager_CycleFaceGenCoordValue(Actor*);
 
-struct FUN_00663510_t
+struct UpdateMorphing_Class
 {
     void BSFaceGenNiNode_UpdateMorphing(NiUpdateData* UpdateData);
 };
@@ -544,9 +550,9 @@ struct FUN_00663510_t
 // pdb: BSFaceGenNiNode::UpdateMorphing | BSFaceGenNiNode.obj | retail, call graph, high
 // pdb params: UpdateData
 // pdb locals: bchanged, bdead, beyeTrackingChanged, bupdate, inumallowedtoupdate
-void FUN_00663510_t::BSFaceGenNiNode_UpdateMorphing(NiUpdateData* UpdateData)
+void UpdateMorphing_Class::BSFaceGenNiNode_UpdateMorphing(NiUpdateData* UpdateData)
 {
-    if (((NiAVObject*)this)->GetAppCulled_00456610())
+    if (((NiAVObject*)this)->NiAVObject_GetAppCulled())
         return;
 
     bool bchanged = false;
@@ -570,7 +576,7 @@ void FUN_00663510_t::BSFaceGenNiNode_UpdateMorphing(NiUpdateData* UpdateData)
         else
             bchanged = ((FaceGenNode*)this)
                            ->GetAnimationData()
-                           ->UpdateAnimation(g_timeGlobal.GetStoredFloatValue() * *g_011c5724.Float());
+                           ->UpdateAnimation(g_timeGlobal.GetStoredFloatValue() * *fAnimationMult.Float());
     }
     else
     {
@@ -581,7 +587,7 @@ void FUN_00663510_t::BSFaceGenNiNode_UpdateMorphing(NiUpdateData* UpdateData)
         ((MobileObject*)*(Actor**)((char*)this + 0xe8))->GetCurrentAIProcess() &&
         ((MobileObject*)*(Actor**)((char*)this + 0xe8))->GetCurrentAIProcess()->GetPrimaryTargetReference() &&
         BSFaceGenAnimationData_ShouldHeadTrack((char*)((FaceGenNode*)this)->GetAnimationData()) &&
-        ((BSFaceGenNiNode*)this)->bApplyRotationToParent && !*g_011df6d0.GetLifeStateControlFlag() &&
+        ((BSFaceGenNiNode*)this)->bApplyRotationToParent && !*bDisableHeadTracking.GetLifeStateControlFlag() &&
         ((NiAVObject*)this)->GetSelectiveUpdate())
     {
         bool beyeTrackingChanged;
@@ -603,7 +609,7 @@ void FUN_00663510_t::BSFaceGenNiNode_UpdateMorphing(NiUpdateData* UpdateData)
         if (((NiAVObject*)this)->GetSelectiveUpdate())
         {
             if (((FaceGenNode*)this)->GetAnimationData()->IsDead() ||
-                DAT_011e0e80.CanAddActorToList(*(Actor**)((char*)this + 0xe8), inumallowedtoupdate) ||
+                g_processLists_011e0e80_2.CanAddActorToList(*(Actor**)((char*)this + 0xe8), inumallowedtoupdate) ||
                 *(Actor**)((char*)this + 0xe8) == (Actor*)g_thePlayer || BsfacegenninodeInterfaceView::IsSaveLoadActive())
                 bupdate = true;
             if (*(Actor**)((char*)this + 0xe8) &&
@@ -625,11 +631,11 @@ void FUN_00663510_t::BSFaceGenNiNode_UpdateMorphing(NiUpdateData* UpdateData)
         }
     }
 
-    ((FUN_00663a10_shell*)((FaceGenNode*)this)->GetAnimationData())->BSFaceGenAnimationData_SetShouldHeadTrack(true);
+    ((BSFaceGenAnimationData_SetShouldHeadTrack_Class*)((FaceGenNode*)this)->GetAnimationData())->BSFaceGenAnimationData_SetShouldHeadTrack(true);
     if (*(bool*)((char*)this + 0xec) && *(Actor**)((char*)this + 0xe8))
         BSFaceGenManager_CycleFaceGenCoordValue(*(Actor**)((char*)this + 0xe8));
 }
-}  // namespace fnv_00663510
+}  // namespace fnv_UpdateMorphing
 
 struct CloningProcess
 {
@@ -641,11 +647,11 @@ struct A51BF0Base
     static void operator delete(void*, unsigned int);
 };
 
-struct FUN_006628c0 : A51BF0Base
+struct BSFaceGenNiNode_View : A51BF0Base
 {
-    FUN_006628c0();
+    BSFaceGenNiNode_View();
 
-    void BSFaceGenNiNode_CopyMembers(FUN_006628c0* apDest, CloningProcess& arCloneData);
+    void BSFaceGenNiNode_CopyMembers(BSFaceGenNiNode_View* apDest, CloningProcess& arCloneData);
 
     virtual void v00();
     virtual void v01();
@@ -677,17 +683,17 @@ struct FUN_006628c0 : A51BF0Base
 
     unsigned char padding[0xec];
 
-    FUN_006628c0* BSFaceGenNiNode_CreateClone(CloningProcess& arCloneData);
+    BSFaceGenNiNode_View* BSFaceGenNiNode_CreateClone(CloningProcess& arCloneData);
 };
 
 // @fnv 0x00663b80
-// src: XBOX_PDB 0x00663b80
+// src: XBOX_RETAIL_PDB 0x00663b80
 // pdb: BSFaceGenNiNode::CreateClone | BSFaceGenNiNode.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: pnode
-FUN_006628c0* FUN_006628c0::BSFaceGenNiNode_CreateClone(CloningProcess& arCloneData)
+BSFaceGenNiNode_View* BSFaceGenNiNode_View::BSFaceGenNiNode_CreateClone(CloningProcess& arCloneData)
 {
-    FUN_006628c0* pnode = new FUN_006628c0;
+    BSFaceGenNiNode_View* pnode = new BSFaceGenNiNode_View;
 
     BSFaceGenNiNode_CopyMembers(pnode, arCloneData);
     v26(arCloneData);
@@ -701,7 +707,7 @@ struct Helper62d0
     void* value;
 };
 
-struct FUN_00663c30_shell : NiNode
+struct CopyMembers_Class : NiNode
 {
     struct Block36
     {
@@ -719,14 +725,14 @@ struct FUN_00663c30_shell : NiNode
     unsigned char value_e0;
     unsigned char value_e1;
 
-    void BSFaceGenNiNode_CopyMembers(FUN_00663c30_shell*, void*);
+    void BSFaceGenNiNode_CopyMembers(CopyMembers_Class*, void*);
 };
 
 // @fnv 0x00663c30
-// src: XBOX_PDB 0x00663c30
+// src: XBOX_RETAIL_PDB 0x00663c30
 // pdb: BSFaceGenNiNode::CopyMembers | BSFaceGenNiNode.obj | retail, upstream name already matches, high
 // pdb params: apDest, arCloneData
-void FUN_00663c30_shell::BSFaceGenNiNode_CopyMembers(FUN_00663c30_shell* apDest, void* arCloneData)
+void CopyMembers_Class::BSFaceGenNiNode_CopyMembers(CopyMembers_Class* apDest, void* arCloneData)
 {
     if (apDest == 0)
     {
@@ -751,7 +757,7 @@ void FUN_00663c30_shell::BSFaceGenNiNode_CopyMembers(FUN_00663c30_shell* apDest,
     }
 }
 
-struct FUN_00662b70_cls
+struct NiPointer_NiGeometryData
 {
     struct Block36
     {
@@ -833,16 +839,16 @@ struct FUN_00662b70_cls
     unsigned char unkD6;
     unsigned char flagD7;
 
-    void SetRotate_0043fa80(unsigned int value);
+    void NiPointer_NiGeometryData_Destruct(unsigned int value);
     void BSFaceGenNiNode_SetBaseRotation(Block36* aRot);
 };
 
-// Copies the 36-byte block from src, sets flagD7 to 1, then calls FUN_0043fa80 with the result of v108(&local).
+// Copies the 36-byte block from src, sets flagD7 to 1, then calls NiPointer_NiGeometryData::~NiPointer_NiGeometryData with the result of v108(&local).
 // @fnv 0x00662b70
-// src: XBOX_PDB 0x00662b70
+// src: XBOX_RETAIL_PDB 0x00662b70
 // pdb: BSFaceGenNiNode::SetBaseRotation | BSFaceGenNiNode.obj | retail, upstream name already matches, high
 // pdb params: aRot
-void FUN_00662b70_cls::BSFaceGenNiNode_SetBaseRotation(Block36* aRot)
+void NiPointer_NiGeometryData::BSFaceGenNiNode_SetBaseRotation(Block36* aRot)
 {
     unsigned int pad1;
     unsigned int pad2;
@@ -856,18 +862,18 @@ void FUN_00662b70_cls::BSFaceGenNiNode_SetBaseRotation(Block36* aRot)
         unsigned int local;
         block = *aRot;
         flagD7 = 1;
-        SetRotate_0043fa80(v108(&local));
+        NiPointer_NiGeometryData_Destruct(v108(&local));
     }
 }
 
 // ApplyParamValues candidate
-class FUN_00662bc0_Sub;
-class FUN_00662bc0_Holder
+class BSFaceGenNiNode_Sub;
+class BSFaceGenMorphDataHead_Holder
 {
   public:
     void ApplyMorph(int aeType, int a1, void* apGeom, int apBaseMorph, float afModifier);
 };
-class FUN_00662bc0_Obj
+class ApplyFacialExpressions_Class
 {
   public:
     virtual void v00();
@@ -909,22 +915,22 @@ class FUN_00662bc0_Obj
     virtual void v36();
     virtual float v37(int i);
 };
-class FUN_00662bc0_Param
+class BSFaceGenNiNode_Param
 {
   public:
     void* m_00;
     int m_04;
     int unk08;
     int unk0c;
-    FUN_00662bc0_Holder* m_10;
+    BSFaceGenMorphDataHead_Holder* m_10;
     int m_14;
     int unk18;
     unsigned char m_1c;
 };
 extern "C" void __cdecl BSFaceGenUtils_RefreshMeshFromBaseMorphExtraData(void* a, void* b);
-extern const double DAT_01012060;
-extern const double DAT_01012070;
-class FUN_00662bc0_cls
+extern const double _gModifierZero_01012060;
+extern const double g_maxLen_01012070;
+class ApplyFacialExpressions_Class_00662bc0
 {
   public:
     virtual void v00();
@@ -991,21 +997,21 @@ class FUN_00662bc0_cls
     virtual void v61();
     virtual void v62();
     virtual void v63();
-    virtual FUN_00662bc0_Obj* v64();
-    void BSFaceGenNiNode_ApplyFacialExpressions(FUN_00662bc0_Param* arObjData);
+    virtual ApplyFacialExpressions_Class* v64();
+    void BSFaceGenNiNode_ApplyFacialExpressions(BSFaceGenNiNode_Param* arObjData);
 };
 // @fnv 0x00662bc0
 // src: XBOX_RETAIL_PDB 0x00662bc0
 // pdb: BSFaceGenNiNode::ApplyFacialExpressions | BSFaceGenNiNode.obj | retail, call graph, high
 // pdb params: arObjData
 // pdb locals: eexp, fval
-void FUN_00662bc0_cls::BSFaceGenNiNode_ApplyFacialExpressions(FUN_00662bc0_Param* arObjData)
+void ApplyFacialExpressions_Class_00662bc0::BSFaceGenNiNode_ApplyFacialExpressions(BSFaceGenNiNode_Param* arObjData)
 {
     for (int i = 0; i < 15; i++)
     {
         float val;
         val = v64()->v37(i);
-        if (val > DAT_01012060 && val >= DAT_01012060 && val <= DAT_01012070)
+        if (val > _gModifierZero_01012060 && val >= _gModifierZero_01012060 && val <= g_maxLen_01012070)
         {
             if (arObjData->m_1c == 0)
             {
@@ -1018,9 +1024,9 @@ void FUN_00662bc0_cls::BSFaceGenNiNode_ApplyFacialExpressions(FUN_00662bc0_Param
 }
 
 struct Sub10Obj;
-struct FUN_00662f70_cls;
-struct FUN_00662f70_arg;
-struct FUN_00662f70_p
+struct ApplyFacialCustomMorphs_Class;
+struct BSFaceGenNiNode_arg;
+struct BSFaceGenNiNode_p
 {
     virtual void v00();
     virtual void v01();
@@ -1073,7 +1079,7 @@ struct Sub10Obj
     void ApplyMorph(int, int, int, int, float);
 };
 
-struct FUN_00662f70_arg
+struct BSFaceGenNiNode_arg
 {
     int m_00;
     int m_04;
@@ -1085,7 +1091,7 @@ struct FUN_00662f70_arg
     unsigned char m_1c;
 };
 
-struct FUN_00662f70_cls
+struct ApplyFacialCustomMorphs_Class
 {
     virtual void v00();
     virtual void v01();
@@ -1151,18 +1157,18 @@ struct FUN_00662f70_cls
     virtual void v3D();
     virtual void v3E();
     virtual void v3F();
-    virtual FUN_00662f70_p* v40();
-    void BSFaceGenNiNode_ApplyFacialCustomMorphs(FUN_00662f70_arg* arObjData);
+    virtual BSFaceGenNiNode_p* v40();
+    void BSFaceGenNiNode_ApplyFacialCustomMorphs(BSFaceGenNiNode_arg* arObjData);
 };
 
 void __cdecl BSFaceGenUtils_RefreshMeshFromBaseMorphExtraData(int a, int b);
 
 // @fnv 0x00662f70
-// src: COMMUNITY 0x00662f70
+// src: XBOX_RETAIL_PDB 0x00662f70
 // pdb: BSFaceGenNiNode::ApplyFacialCustomMorphs | BSFaceGenNiNode.obj | retail, upstream name already matches, high
 // pdb params: arObjData
 // pdb locals: ecust, fval
-void FUN_00662f70_cls::BSFaceGenNiNode_ApplyFacialCustomMorphs(FUN_00662f70_arg* arObjData)
+void ApplyFacialCustomMorphs_Class::BSFaceGenNiNode_ApplyFacialCustomMorphs(BSFaceGenNiNode_arg* arObjData)
 {
     int i;
     float f;
@@ -1182,14 +1188,14 @@ void FUN_00662f70_cls::BSFaceGenNiNode_ApplyFacialCustomMorphs(FUN_00662f70_arg*
 }
 
 
-const NiPoint3& B663450GetCenter();
-float B663450GetRadius();
+const NiPoint3& CheckLODGetCenter();
+float CheckLODGetRadius();
 
-class B663450Actor;
+class BSFaceGenNiNode_Actor;
 
-void __cdecl BSFaceGenManager_ReplaceFaceMeshLOD(B663450Actor* apNode, int aDetail);
+void __cdecl BSFaceGenManager_ReplaceFaceMeshLOD(BSFaceGenNiNode_Actor* apNode, int aDetail);
 
-class B663450Actor
+class BSFaceGenNiNode_Actor
 {
   public:
     const NiPoint3& GetPosition();
@@ -1197,27 +1203,28 @@ class B663450Actor
     void UpdateStateByDistance(int iState);
 };
 
-// Compares the actor's distance to the center against the radius plus or minus a margin and calls FUN_00653e50 with state 0 or 1 accordingly.
+// Compares the actor's distance to the center against the radius plus or minus a margin and calls ReplaceFaceMeshLOD with state 0 or 1 accordingly.
 // @fnv 0x00663450
+// src: XBOX_DEBUG_PDB 0x00663450
 // pdb: BSFaceGenNiNode::CheckLOD | BSFaceGenNiNode.obj | debug, object-file gap fill, medium
 // pdb params: aiForceLOD
 // pdb locals: buffer, dist, cameraloc
-void B663450Actor::UpdateStateByDistance(int iState)
+void BSFaceGenNiNode_Actor::UpdateStateByDistance(int iState)
 {
-    NiPoint3 kCenter3 = B663450GetCenter();
+    NiPoint3 kCenter3 = CheckLODGetCenter();
     float fMargin = 10.0f;
     float fDist = (kCenter3 - GetPosition()).Length();
-    if ((fDist > B663450GetRadius() + fMargin && !GetByteAtE0()) || iState == 0)
+    if ((fDist > CheckLODGetRadius() + fMargin && !GetByteAtE0()) || iState == 0)
         BSFaceGenManager_ReplaceFaceMeshLOD(this, 0);
-    else if ((fDist < B663450GetRadius() - fMargin && GetByteAtE0()) || iState == 1)
+    else if ((fDist < CheckLODGetRadius() - fMargin && GetByteAtE0()) || iState == 1)
         BSFaceGenManager_ReplaceFaceMeshLOD(this, 1);
 }
 
-struct FUN_00662ca0_Data
+struct BSFaceGenAnimationData_Data
 {
     float GetValue(int aeModifier);
 };
-class FUN_00662ca0_cls
+class ApplyFacialModifiers_Class
 {
   public:
     virtual void v00();
@@ -1284,8 +1291,8 @@ class FUN_00662ca0_cls
     virtual void v61();
     virtual void v62();
     virtual void v63();
-    virtual FUN_00662ca0_Data* GetData();
-    void BSFaceGenNiNode_ApplyFacialModifiers(FUN_00662bc0_Param* arObjData);
+    virtual BSFaceGenAnimationData_Data* GetData();
+    void BSFaceGenNiNode_ApplyFacialModifiers(BSFaceGenNiNode_Param* arObjData);
 };
 void __cdecl SplitSignedDifference(float a, float b, float* pA, float* pB);
 
@@ -1294,7 +1301,7 @@ void __cdecl SplitSignedDifference(float a, float b, float* pA, float* pB);
 // pdb: BSFaceGenNiNode::ApplyFacialModifiers | BSFaceGenNiNode.obj | retail, call graph, high
 // pdb params: arObjData
 // pdb locals: feyeSetPos, feyeSetNeg, fval, emod
-void FUN_00662ca0_cls::BSFaceGenNiNode_ApplyFacialModifiers(FUN_00662bc0_Param* arObjData)
+void ApplyFacialModifiers_Class::BSFaceGenNiNode_ApplyFacialModifiers(BSFaceGenNiNode_Param* arObjData)
 {
     float aFValue;
     float fFirst;
@@ -1321,7 +1328,7 @@ void FUN_00662ca0_cls::BSFaceGenNiNode_ApplyFacialModifiers(FUN_00662bc0_Param* 
             aFValue = GetData()->GetValue(iIndex);
             break;
         }
-        if (aFValue > DAT_01012060 && aFValue >= DAT_01012060 && aFValue <= 1.0)
+        if (aFValue > _gModifierZero_01012060 && aFValue >= _gModifierZero_01012060 && aFValue <= 1.0)
         {
             if (!arObjData->m_1c)
             {
@@ -1335,19 +1342,19 @@ void FUN_00662ca0_cls::BSFaceGenNiNode_ApplyFacialModifiers(FUN_00662bc0_Param* 
 
 struct BoneName
 {
-    const char* FUN_0043b1b0();
+    const char* BSstrnicmp();
 };
 struct SceneNode;
 struct SkinData
 {
-    unsigned int FUN_008041a0();
+    unsigned int GetState_008041a0();
 };
 struct SkinInstance
 {
-    SkinData* FUN_005585e0();
-    SceneNode** FUN_00825c00();
+    SkinData* GetMapName();
+    SceneNode** GetSection_00825c00();
     void SetBone(unsigned int, SceneNode*);
-    void FUN_00437730(void*);
+    void SetOwnerQuest(void*);
 };
 struct Geometry
 {
@@ -1395,16 +1402,17 @@ struct SceneNode
     virtual void unk94();
     virtual void unk98();
     virtual SceneNode* FindBone(BoneName*);
-    BoneName* FUN_00413f40();
+    BoneName* GetName_Class();
 };
 void FNV_Warning(const char*, ...);
 struct FaceNode
 {
-    unsigned int FUN_0043b480();
-    SceneNode* FUN_0043b4a0(unsigned int);
+    unsigned int GetArrayCount();
+    SceneNode* NiNode_GetAt(unsigned int);
     void AttachBones(SceneNode*, bool);
 };
 // @fnv 0x006642e0
+// src: XBOX_RETAIL_PDB 0x006642e0
 // pdb: BSFaceGenNiNode::FixSkinInstances | BSFaceGenNiNode.obj | retail, string-set bridge, high
 // pdb params: apRoot, abWarnOnFail
 // pdb locals: iobjCount, pobjTemp, iboneCount, ptri, pbones, pbone, ibone, iobj, pskin
@@ -1419,48 +1427,48 @@ void FaceNode::AttachBones(SceneNode* apRoot, bool abWarnOnFail)
     SceneNode* child;
     if (!apRoot)
         return;
-    numBones = FUN_0043b480();
+    numBones = GetArrayCount();
     for (count = 0; count < numBones; count++)
     {
-        j = FUN_0043b4a0(count);
+        j = NiNode_GetAt(count);
         if (!j)
             continue;
         skin = j->AsGeometry();
         if (!skin)
             continue;
         bone = skin->NiGeometry_GetSkinInstance();
-        if (!bone || !bone->FUN_005585e0())
+        if (!bone || !bone->GetMapName())
             continue;
-        bones = bone->FUN_005585e0()->FUN_008041a0();
-        geometry = bone->FUN_00825c00();
+        bones = bone->GetMapName()->GetState_008041a0();
+        geometry = bone->GetSection_00825c00();
         if (!geometry || !bones)
             continue;
         for (i = 0; i < bones; i++)
         {
-            child = apRoot->FindBone(geometry[i]->FUN_00413f40());
+            child = apRoot->FindBone(geometry[i]->GetName_Class());
             if (child)
                 bone->SetBone(i, child);
             else if (abWarnOnFail)
                 FNV_Warning("MODELS: Could not find bone \"%s\" for the head node.",
-                            geometry[i]->FUN_00413f40()->FUN_0043b1b0());
+                            geometry[i]->GetName_Class()->BSstrnicmp());
         }
-        bone->FUN_00437730(this);
+        bone->SetOwnerQuest(this);
     }
 }
 
-namespace fnv_00663050 {
+namespace fnv_UpdateAllChildrenMorphData {
 class MorphGeometryData
 {
   public:
-    bool FUN_00a67360(bool);
+    bool LockPackedVertexData(bool);
     void NiGeometryData_GetVerticesIterator(BSFaceGenMorphData::Buffers*);
     void NiGeometryData_UnlockPackedVertexData();
 };
-struct FUN_00663430
+struct FaceGenUpdateData
 {
     NiTriBasedGeom* geometry;
     BSFaceGenMorphData::Buffers morph;
-    FUN_00663430();
+    FaceGenUpdateData();
 };
 class AnimationState
 {
@@ -1655,14 +1663,14 @@ class FaceGenNode
     unsigned int unkD8, unkDC;
     bool unkE0, unkE1;
     bool forceUpdate, skipUpdate, refreshMorph;
-    unsigned int FUN_0043b480();
-    NiAVObject* FUN_0043b4a0(unsigned int);
+    unsigned int GetArrayCount();
+    NiAVObject* NiNode_GetAt(unsigned int);
     const NiPoint3& NiAVObject_GetWorldTranslate() const;
     FaceGenParent* NiAVObject_GetParent();
-    void BSFaceGenNiNode_ApplyFacialPhonemes(FUN_00663430*);
-    void BSFaceGenNiNode_ApplyFacialExpressions(FUN_00663430*);
-    void BSFaceGenNiNode_ApplyFacialModifiers(FUN_00663430*);
-    void BSFaceGenNiNode_ApplyFacialCustomMorphs(FUN_00663430*);
+    void BSFaceGenNiNode_ApplyFacialPhonemes(FaceGenUpdateData*);
+    void BSFaceGenNiNode_ApplyFacialExpressions(FaceGenUpdateData*);
+    void BSFaceGenNiNode_ApplyFacialModifiers(FaceGenUpdateData*);
+    void BSFaceGenNiNode_ApplyFacialCustomMorphs(FaceGenUpdateData*);
     void BSFaceGenNiNode_UpdateAllChildrenMorphData(bool);
 };
 void* BSFaceGenUtils_GetFaceGenMorphDataHead(void*);
@@ -1675,14 +1683,14 @@ unsigned char Main_GetSceneIsComplex();
 bool Interface_IsInMenuMode();
 
 // @fnv 0x00663050
-// src: COMMUNITY 0x00663050
+// src: XBOX_RETAIL_PDB 0x00663050
 // pdb: BSFaceGenNiNode::UpdateAllChildrenMorphData | BSFaceGenNiNode.obj | retail, upstream name already matches, high
 // pdb params: abChanged
 // pdb locals: iobjCount, objdata, pobj, i, buffer, morphdist, bdomodifiers, dist, bphoAdded, bdophonemes, bmodAdded, cameraloc, talkdist, spdata
 void FaceGenNode::BSFaceGenNiNode_UpdateAllChildrenMorphData(bool abChanged)
 {
-    FUN_00663430 context_2;
-    unsigned int count4 = FUN_0043b480();
+    FaceGenUpdateData context_2;
+    unsigned int count4 = GetArrayCount();
     unsigned int index_;
     __declspec(align(4)) bool done2;  // Whether the morph was refreshed.
     NiAVObject* aUnknownObject;
@@ -1692,7 +1700,7 @@ void FaceGenNode::BSFaceGenNiNode_UpdateAllChildrenMorphData(bool abChanged)
     for (index_ = 0; index_ < count4; index_++)
     {
         done2 = false;
-        aUnknownObject = FUN_0043b4a0(index_);
+        aUnknownObject = NiNode_GetAt(index_);
         if (!aUnknownObject)
             continue;
         context_2.geometry = aUnknownObject->IsTriBasedGeometry();
@@ -1706,7 +1714,7 @@ void FaceGenNode::BSFaceGenNiNode_UpdateAllChildrenMorphData(bool abChanged)
         extra2 = GetExtraDataIfPresent((NiAVObject*)context_2.geometry);
         if (!extra2)
             continue;
-        if (!((MorphGeometryData*)context_2.geometry->GetModelData())->FUN_00a67360(true))
+        if (!((MorphGeometryData*)context_2.geometry->GetModelData())->LockPackedVertexData(true))
             continue;
         ((MorphGeometryData*)context_2.geometry->GetModelData())->NiGeometryData_GetVerticesIterator(&context_2.morph);
         kTotal = context_2.geometry->GetVertexCount();
@@ -1720,7 +1728,7 @@ void FaceGenNode::BSFaceGenNiNode_UpdateAllChildrenMorphData(bool abChanged)
         bool active5 = false;   // Partial update completed.
         NiPoint3 origin6 = BSFaceGenManager_GetCameraPosition();
         float radius3 = 10.0f;
-        float kRadius = (origin6 - NiAVObject_GetWorldTranslate()).FUN_00457990();
+        float kRadius = (origin6 - NiAVObject_GetWorldTranslate()).Length_00457990();
         float radiusX = BSFaceGenManager_GetLODDistance();
         float aMaximum = BSFaceGenManager_GetTalkingDistance();
         if (Main_GetSceneIsComplex())
@@ -1769,12 +1777,12 @@ void FaceGenNode::BSFaceGenNiNode_UpdateAllChildrenMorphData(bool abChanged)
     }
     refreshMorph = false;
 }
-}  // namespace fnv_00663050
+}  // namespace fnv_UpdateAllChildrenMorphData
 
-extern const char DAT_01066238[];
+extern const char str_PActor[];
 struct DumpArray
 {
-    void FUN_0096a610(char* const&);
+    void AddFirstEmpty(char* const&);
 };
 struct DumpAnimation
 {
@@ -1828,13 +1836,13 @@ struct DumpPointer
 };
 struct DumpActor
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct DumpString
 {
     const char* Modelloader_GetReferencedThis();
 };
-extern DumpString DAT_011d5bf8;
+extern DumpString BSFaceGenNiNode_ms_RTTI;
 char* NiViewerStrings_NiGetViewerString_Title(const char*);
 char* NiGetViewerString_00a7d550(const char*, float);
 const char* BSFaceGenManager_GetFaceGenExpressionText(int);
@@ -1907,6 +1915,7 @@ struct DumpNode
 };
 // Appends formatted debug strings describing the node's flags, lastTime, actor, and animation data to the DumpArray.
 // @fnv 0x00663d10
+// src: XBOX_RETAIL_PDB 0x00663d10
 // pdb: BSFaceGenNiNode::GetViewerStrings | BSFaceGenNiNode.obj | retail, string-set bridge, high
 // pdb params: apStrings
 // pdb locals: message, eexp, emod, ephon
@@ -1914,75 +1923,76 @@ void DumpNode::DumpToArray(DumpArray* apStrings)
 {
     NiNode_GetViewerStrings(apStrings);
     int i, k, buffer;
-    char* j = NiViewerStrings_NiGetViewerString_Title(DAT_011d5bf8.Modelloader_GetReferencedThis());
-    apStrings->FUN_0096a610(j);
+    char* j = NiViewerStrings_NiGetViewerString_Title(BSFaceGenNiNode_ms_RTTI.Modelloader_GetReferencedThis());
+    apStrings->AddFirstEmpty(j);
     char* title;
     title = new char[32];
     BSsprintf(title, 32, "bForceBaseMorph = %s", forceBaseMorph ? "true" : "false");
-    apStrings->FUN_0096a610(title);
+    apStrings->AddFirstEmpty(title);
     title = new char[32];
     BSsprintf(title, 32, "bFixedNormals = %s", fixedNormals ? "true" : "false");
-    apStrings->FUN_0096a610(title);
+    apStrings->AddFirstEmpty(title);
     title = new char[32];
     BSsprintf(title, 32, "bAnimationUpdate = %s", animationUpdate ? "true" : "false");
-    apStrings->FUN_0096a610(title);
+    apStrings->AddFirstEmpty(title);
     title = new char[32];
     BSsprintf(title, 32, "bRotatedLastUpdate = %s", rotatedLastUpdate ? "true" : "false");
-    apStrings->FUN_0096a610(title);
+    apStrings->AddFirstEmpty(title);
     title = new char[32];
     BSsprintf(title, 32, "bApplyRotationToParent = %s", applyRotationToParent ? "true" : "false");
-    apStrings->FUN_0096a610(title);
+    apStrings->AddFirstEmpty(title);
     title = new char[32];
     BSsprintf(title, 32, "bUsingLoResHead = %s", usingLoResHead ? "true" : "false");
-    apStrings->FUN_0096a610(title);
+    apStrings->AddFirstEmpty(title);
     title = new char[32];
     BSsprintf(title, 32, "bIAmPlayerCharacter = %s", playerCharacter ? "true" : "false");
-    apStrings->FUN_0096a610(title);
+    apStrings->AddFirstEmpty(title);
     title = new char[32];
     BSsprintf(title, 32, "bIAmInDialogue = %s", inDialogue ? "true" : "false");
-    apStrings->FUN_0096a610(title);
+    apStrings->AddFirstEmpty(title);
     title = new char[32];
     BSsprintf(title, 32, "fLastTime = %0.3f", lastTime);
-    apStrings->FUN_0096a610(title);
+    apStrings->AddFirstEmpty(title);
     title = new char[32];
-    BSsprintf(title, 32, DAT_01066238, actor);
-    apStrings->FUN_0096a610(title);
+    BSsprintf(title, 32, str_PActor, actor);
+    apStrings->AddFirstEmpty(title);
     if (actor)
     {
         title = new char[32];
-        BSsprintf(title, 32, "pActor->iFormID = %08X", actor->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-        apStrings->FUN_0096a610(title);
+        BSsprintf(title, 32, "pActor->iFormID = %08X", actor->GetFormID_0084e3a0_2());
+        apStrings->AddFirstEmpty(title);
     }
     title = new char[32];
     BSsprintf(title, 32, "spAnimationData = %08X", animation.Modelloader_GetReferencedThis());
-    apStrings->FUN_0096a610(title);
+    apStrings->AddFirstEmpty(title);
     if (animation.Modelloader_GetReferencedThis())
     {
         for (i = 0; i < 15; i++)
         {
             if (animation.Modelloader_GetReferencedThis()->v25(i) != 3.4028234663852886e+38)
             {
-                apStrings->FUN_0096a610(NiGetViewerString_00a7d550(BSFaceGenManager_GetFaceGenExpressionText(i), animation.Modelloader_GetReferencedThis()->v25(i)));
+                apStrings->AddFirstEmpty(NiGetViewerString_00a7d550(BSFaceGenManager_GetFaceGenExpressionText(i), animation.Modelloader_GetReferencedThis()->v25(i)));
             }
         }
         for (k = 0; k < 17; k++)
         {
             if (animation.Modelloader_GetReferencedThis()->BSFaceGenAnimationData_GetModifierValue(k) != 3.4028234663852886e+38)
             {
-                apStrings->FUN_0096a610(NiGetViewerString_00a7d550(BSFaceGenManager_GetFaceGenModifierText(k), animation.Modelloader_GetReferencedThis()->BSFaceGenAnimationData_GetModifierValue(k)));
+                apStrings->AddFirstEmpty(NiGetViewerString_00a7d550(BSFaceGenManager_GetFaceGenModifierText(k), animation.Modelloader_GetReferencedThis()->BSFaceGenAnimationData_GetModifierValue(k)));
             }
         }
         for (buffer = 0; buffer < 16; buffer++)
         {
             if (animation.Modelloader_GetReferencedThis()->v29(buffer) != 3.4028234663852886e+38)
             {
-                apStrings->FUN_0096a610(NiGetViewerString_00a7d550(BSFaceGenManager_GetFaceGenPhonemeText(buffer), animation.Modelloader_GetReferencedThis()->v29(buffer)));
+                apStrings->AddFirstEmpty(NiGetViewerString_00a7d550(BSFaceGenManager_GetFaceGenPhonemeText(buffer), animation.Modelloader_GetReferencedThis()->v29(buffer)));
             }
         }
     }
 }
 
 // @fnv 0x00662b00
+// src: XBOX_RETAIL_PDB 0x00662b00
 // pdb: BSFaceGenNiNode::~BSFaceGenNiNode | BSFaceGenNiNode.obj | retail, upstream name already matches, high
 BSFaceGenNiNode::~BSFaceGenNiNode()
 {
@@ -2011,13 +2021,13 @@ struct Block6628
     Block6628();
 };
 
-extern Block6628 DAT_011a9448;
+extern Block6628 IDENTITY_011a9448_2;
 
 namespace fg6628 {
-struct FUN_006628c0 : NiNode
+struct BSFaceGenNiNode_View : NiNode
 {
-    FUN_006628c0();
-    virtual ~FUN_006628c0();
+    BSFaceGenNiNode_View();
+    virtual ~BSFaceGenNiNode_View();
 
     NiPtr6628 spAnimationData;
     Block6628 block;
@@ -2036,10 +2046,11 @@ struct FUN_006628c0 : NiNode
 };
 }
 
-// Constructs the node, initializes spAnimationData, copies DAT_011a9448 into block, and assigns the listed fields.
+// Constructs the node, initializes spAnimationData, copies IDENTITY_011a9448_2 into block, and assigns the listed fields.
 // @fnv 0x006628c0
+// src: XBOX_RETAIL_PDB 0x006628c0
 // pdb: BSFaceGenNiNode::BSFaceGenNiNode | BSFaceGenNiNode.obj | retail, call graph, high
-fg6628::FUN_006628c0::FUN_006628c0() : NiNode(0), spAnimationData(0)
+fg6628::BSFaceGenNiNode_View::BSFaceGenNiNode_View() : NiNode(0), spAnimationData(0)
 {
     unkD5 = false;
     unkD4 = false;
@@ -2050,13 +2061,13 @@ fg6628::FUN_006628c0::FUN_006628c0() : NiNode(0), spAnimationData(0)
     unkE0 = false;
     unkE1 = false;
     spAnimationData = 0;
-    block = DAT_011a9448;
+    block = IDENTITY_011a9448_2;
     unkE2 = false;
     unkE8 = 0;
     unkEC = false;
 }
 
-struct S_00662e90_Result
+struct BSFaceGenNiNode_Result
 {
     virtual void* f00()
     {
@@ -2228,7 +2239,7 @@ struct S_00662e90_Result
     }
 };
 
-struct S_00662e90_This
+struct ApplyFacialPhonemes_Class
 {
     virtual void* f00()
     {
@@ -2486,47 +2497,47 @@ struct S_00662e90_This
     {
         return 0;
     }
-    virtual S_00662e90_Result* f64()
+    virtual BSFaceGenNiNode_Result* f64()
     {
         return 0;
     }
 };
 
-struct S_00662e90_Object
+struct ApplyFacialPhonemes_Class_00662e90_2
 {
     void* unk00;
     void* unk04;
 };
 
-struct S_00662e90_Callee
+struct BSFaceGenMorphDataHead_Callee
 {
     void __thiscall ApplyMorph(int, int, void*, int, float);
 };
 
-struct S_00662e90_Argument
+struct BSFaceGenNiNode_Argument
 {
-    S_00662e90_Object* unk00;
+    ApplyFacialPhonemes_Class_00662e90_2* unk00;
     void* unk04;
     int unk08;
     int unk0c;
-    S_00662e90_Callee* unk10;
+    BSFaceGenMorphDataHead_Callee* unk10;
     int unk14;
     int unk18;
     unsigned char unk1c;
 };
 
-class S_00662e90_Class : public S_00662e90_This
+class ApplyFacialPhonemes_Class_00662e90 : public ApplyFacialPhonemes_Class
 {
   public:
-    void __thiscall BSFaceGenNiNode_ApplyFacialPhonemes(S_00662e90_Argument*);
+    void __thiscall BSFaceGenNiNode_ApplyFacialPhonemes(BSFaceGenNiNode_Argument*);
 };
 
 // @fnv 0x00662e90
-// src: COMMUNITY 0x00662e90
+// src: XBOX_RETAIL_PDB 0x00662e90
 // pdb: BSFaceGenNiNode::ApplyFacialPhonemes | BSFaceGenNiNode.obj | retail, upstream name already matches, high
 // pdb params: arObjData
 // pdb locals: ephon, fval
-void S_00662e90_Class::BSFaceGenNiNode_ApplyFacialPhonemes(S_00662e90_Argument* arObjData)
+void ApplyFacialPhonemes_Class_00662e90::BSFaceGenNiNode_ApplyFacialPhonemes(BSFaceGenNiNode_Argument* arObjData)
 {
     int i8;
     float value;
@@ -2534,7 +2545,7 @@ void S_00662e90_Class::BSFaceGenNiNode_ApplyFacialPhonemes(S_00662e90_Argument* 
     for (i8 = 0; i8 < 16; i8 = i8 + 1)
     {
         value = this->f64()->f41(i8);
-        if (value > DAT_01012060 && value >= DAT_01012060 && value <= DAT_01012070)
+        if (value > _gModifierZero_01012060 && value >= _gModifierZero_01012060 && value <= g_maxLen_01012070)
         {
             if (!arObjData->unk1c)
             {

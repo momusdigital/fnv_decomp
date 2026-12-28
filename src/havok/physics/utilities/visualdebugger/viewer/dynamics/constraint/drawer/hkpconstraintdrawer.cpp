@@ -52,7 +52,7 @@ struct EmbeddedState
     int unkB8;
     int unkBC;
 };
-struct FUN_00de4470_class
+struct InitializeDefaults_Class
 {
     float unk00;
     float unk04;
@@ -69,7 +69,7 @@ struct FUN_00de4470_class
 // Resets the embedded state, then sets the float fields to fixed values and unk18 to 24, returning this.
 // @fnv 0x00de4470
 // pdb: hkpConstraintDrawer::hkpConstraintDrawer | hkpConstraintDrawer.obj | debug, object-file run extension, low
-void* __thiscall FUN_00de4470_class::InitializeDefaults()
+void* __thiscall InitializeDefaults_Class::InitializeDefaults()
 {
     reset.return_input_and_0_it_1();
     unk08 = 0.25f;
@@ -85,7 +85,7 @@ void* __thiscall FUN_00de4470_class::InitializeDefaults()
 
 struct DE44C0Display
 {
-    void UpdateState_00e10bf0(const Vec4* a, const Vec4* b, float radius, unsigned int color, int id,
+    void DrawAxisCross(const Vec4* a, const Vec4* b, float radius, unsigned int color, int id,
                       int tag);
 };
 
@@ -125,30 +125,30 @@ struct DE44C0Object
 };
 
 // @fnv 0x00de44c0
-// src: HAVOK_LIB 0x00de44c0
+// src: XBOX_RETAIL_PDB 0x00de44c0
 // pdb: hkpConstraintDrawer::drawPivots | hkpConstraintDrawer.obj | retail, upstream name already matches, high
 // pdb params: id, tag
 void DE44C0Object::hkpConstraintDrawer_drawPivots(int id, int tag)
 {
-    m_display.UpdateState_00e10bf0(&m_vFirstVector, &m_dirA, getScaledRadius(), 0xffff0000, id, tag);
-    m_display.UpdateState_00e10bf0(&m_vSecondVector, &m_dirB, getScaledRadius(), 0xffffffff, id, tag);
+    m_display.DrawAxisCross(&m_vFirstVector, &m_dirA, getScaledRadius(), 0xffff0000, id, tag);
+    m_display.DrawAxisCross(&m_vSecondVector, &m_dirB, getScaledRadius(), 0xffffffff, id, tag);
 }
 
-struct FUN_00de4780_cls
+struct SetValue_Class
 {
     float m_fValue;
 
-    void SetValue_00de4780(float afValue);
+    void SetValue(float afValue);
 };
 
 // @fnv 0x00de4780
 // src: GUESS 0x00de4780 (confidence: medium)
-void FUN_00de4780_cls::SetValue_00de4780(float afValue)
+void SetValue_Class::SetValue(float afValue)
 {
     m_fValue = afValue;
 }
 
-struct FUN_00de4790_Class
+struct SetValue04_Class
 {
     int unk00;
     float value04;
@@ -156,7 +156,7 @@ struct FUN_00de4790_Class
 };
 // @fnv 0x00de4790
 // src: GUESS 0x00de4790 (confidence: low)
-void FUN_00de4790_Class::SetValue04(float value)
+void SetValue04_Class::SetValue04(float value)
 {
     value04 = value;
 }
@@ -183,16 +183,16 @@ struct CpuObject
     unsigned int unk04;
     unsigned int unk08;
     float value;
-    void SetValue_00de47c0(float input);
+    void SetValue(float input);
 };
 // @fnv 0x00de47c0
 // src: GUESS 0x00de47c0 (confidence: medium)
-void CpuObject::SetValue_00de47c0(float input)
+void CpuObject::SetValue(float input)
 {
     value = input;
 }
 
-struct FUN_00de47d0_cls
+struct hkpConstraintDrawer_setScale_Class
 {
     int unk00;
     int unk04;
@@ -207,12 +207,12 @@ struct FUN_00de47d0_cls
 
 // @fnv 0x00de47d0
 // src: COMMUNITY 0x00de47d0
-void FUN_00de47d0_cls::hkpConstraintDrawer_setScale(float afValue)
+void hkpConstraintDrawer_setScale_Class::hkpConstraintDrawer_setScale(float afValue)
 {
     m_fValue = afValue;
 }
 
-struct FUN_00de47a0_cls
+struct SetField18_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -222,27 +222,27 @@ struct FUN_00de47a0_cls
     unsigned int unk14;
     unsigned int m_18;
 
-    void SetField18_00de47a0(unsigned int value);
+    void SetField18(unsigned int value);
 };
 
 // @fnv 0x00de47a0
 // src: GUESS 0x00de47a0 (confidence: low)
-void FUN_00de47a0_cls::SetField18_00de47a0(unsigned int value)
+void SetField18_Class::SetField18(unsigned int value)
 {
     m_18 = value;
 }
 
-extern float DAT_01016248;
+extern float kFloat_0p5_01016248;
 
 unsigned int PackColorBigEndian(float red, float green, float blue, float alpha);
 
-struct Struct00e10d50
+struct Hk__splat_Struct
 {
-    void ComputeValues_00e10d50(const void* origin, const Vec4* from, const Vec4* to, unsigned int color, float width, int arg6,
+    void Hk__splat(const void* origin, const Vec4* from, const Vec4* to, unsigned int color, float width, int arg6,
                       int arg7);
 };
 
-struct FUN_00de4530Owner
+struct hkpConstraintDrawer_Owner
 {
     int unk00;
     int unk04;
@@ -262,21 +262,21 @@ struct FUN_00de4530Owner
     Vec4 unk90;
     Vec4 unka0;
     Vec4 unkb0;
-    Struct00e10d50 unkc0;
+    Hk__splat_Struct unkc0;
 
     void hkpConstraintDrawer_drawBodyFrames(int id, int tag);
 };
 
-// Draws two triangles as six lines through unkc0.FUN_00e10d50, with width unk1c * unk0c * 0.2 and fixed or PackColorBigEndian colors.
+// Draws two triangles as six lines through unkc0.Hk__splat, with width unk1c * unk0c * 0.2 and fixed or PackColorBigEndian colors.
 // @fnv 0x00de4530
-// src: COMMUNITY 0x00de4530
+// src: XBOX_RETAIL_PDB 0x00de4530
 // pdb: hkpConstraintDrawer::drawBodyFrames | hkpConstraintDrawer.obj | retail, upstream name already matches, high
 // pdb params: id, tag
 // pdb locals: Bz, Ay, Ax, Az, Bx, By
-void FUN_00de4530Owner::hkpConstraintDrawer_drawBodyFrames(int id, int tag)
+void hkpConstraintDrawer_Owner::hkpConstraintDrawer_drawBodyFrames(int id, int tag)
 {
     unsigned int color1 = PackColorBigEndian(1.0f, 1.0f, 0.0f, 1.0f);
-    unsigned int color2 = PackColorBigEndian(1.0f, DAT_01016248, 0.0f, 1.0f);
+    unsigned int color2 = PackColorBigEndian(1.0f, kFloat_0p5_01016248, 0.0f, 1.0f);
     unsigned int color3 = PackColorBigEndian(1.0f, 0.0f, 1.0f, 1.0f);
 
     Vec4 a0;
@@ -295,25 +295,25 @@ void FUN_00de4530Owner::hkpConstraintDrawer_drawBodyFrames(int id, int tag)
     float width;
     width = unk1c * unk0c;
     width = width * (double)0.2f;
-    unkc0.ComputeValues_00e10d50(&unk20, &a0, &a1, 0xffff0000, width, id, tag);
+    unkc0.Hk__splat(&unk20, &a0, &a1, 0xffff0000, width, id, tag);
     width = unk1c * unk0c;
     width = width * (double)0.2f;
-    unkc0.ComputeValues_00e10d50(&unk20, &a1, &a2, 0xff008000, width, id, tag);
+    unkc0.Hk__splat(&unk20, &a1, &a2, 0xff008000, width, id, tag);
     width = unk1c * unk0c;
     width = width * (double)0.2f;
-    unkc0.ComputeValues_00e10d50(&unk20, &a2, &a0, 0xff0000ff, width, id, tag);
+    unkc0.Hk__splat(&unk20, &a2, &a0, 0xff0000ff, width, id, tag);
     width = unk1c * unk0c;
     width = width * (double)0.2f;
-    unkc0.ComputeValues_00e10d50(&unk30, &b0, &b1, color1, width, id, tag);
+    unkc0.Hk__splat(&unk30, &b0, &b1, color1, width, id, tag);
     width = unk1c * unk0c;
     width = width * (double)0.2f;
-    unkc0.ComputeValues_00e10d50(&unk30, &b1, &b2, color2, width, id, tag);
+    unkc0.Hk__splat(&unk30, &b1, &b2, color2, width, id, tag);
     width = unk1c * unk0c;
     width = width * (double)0.2f;
-    unkc0.ComputeValues_00e10d50(&unk30, &b2, &b0, color3, width, id, tag);
+    unkc0.Hk__splat(&unk30, &b2, &b0, color3, width, id, tag);
 }
 
-class FUN_00de47e0_cls
+class hkpConstraintDrawer
 {
   public:
     void hkpConstraintDrawer_updateCommonParameters(char* a1, __m128* refLocalToWorld, __m128* attLocalToWorld);
@@ -321,10 +321,10 @@ class FUN_00de47e0_cls
 
 // Copies 16-byte blocks from two objects at offset 0xf0 into a2 and a3, then stores them into this object at scattered offsets.
 // @fnv 0x00de47e0
-// src: COMMUNITY 0x00de47e0
+// src: XBOX_RETAIL_PDB 0x00de47e0
 // pdb: hkpConstraintDrawer::updateCommonParameters | hkpConstraintDrawer.obj | retail, upstream name already matches, high
 // pdb params: constraint, refLocalToWorld, attLocalToWorld
-void FUN_00de47e0_cls::hkpConstraintDrawer_updateCommonParameters(char* a1, __m128* refLocalToWorld, __m128* attLocalToWorld)
+void hkpConstraintDrawer::hkpConstraintDrawer_updateCommonParameters(char* a1, __m128* refLocalToWorld, __m128* attLocalToWorld)
 {
     char* pFirst = *(char**)(a1 + 0x18);
     char* pSecond = *(char**)(a1 + 0x14);

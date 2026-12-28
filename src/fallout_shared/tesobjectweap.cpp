@@ -18,6 +18,7 @@
 #include "tesobjectweap_decls.h"
 // Reads a weapon record from the file: validates form type 40, then dispatches each chunk to its loader and fixes up invalid weapon data.
 // @fnv 0x0051f630
+// src: XBOX_RETAIL_PDB 0x0051f630
 // pdb: TESObjectWEAP::Load | TESObjectWEAP.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, isize, pdata, tempint, stempval, itempint, pfilename, ptemp, itemp
@@ -94,7 +95,7 @@ bool TESObjectWEAP::LoadForm(TESFile* apFile)
         {
             unsigned short enchantmentAmount = 0;
             ((TESFileChunkData16*)apFile)->GetChunkData(&enchantmentAmount);
-            FUN_00483170(enchantmentAmount);
+            SetFormEnchantmentAmount_00483170(enchantmentAmount);
             break;
         }
         case 0x304d414e: // NAM0
@@ -535,6 +536,7 @@ bool TESObjectWEAP::LoadForm(TESFile* apFile)
 }
 
 // @fnv 0x0051e420
+// src: XBOX_RETAIL_PDB 0x0051e420
 // pdb: TESObjectWEAP::InitItem | TESObjectWEAP.obj | retail, string-set bridge, high
 // pdb locals: itempInt
 void TESObjectWEAP::InitItem()
@@ -563,7 +565,7 @@ void TESObjectWEAP::InitItem()
     formID = (unsigned int)GetField1CC();
     if(formID) {
         TESForm::RemapFormIDForFile(formID,GetFile(-1));
-        UpdateState_0051f4f0(dynamic_cast<SpellItem*>(TESForm::GetFormByID(formID)));
+        SetSpellItemAt1CC(dynamic_cast<SpellItem*>(TESForm::GetFormByID(formID)));
         if(!GetField1CC()) Warning("MASTERFILE: Could not find Spell Item (%08X) on weapon '%s' (%08X).",formID,GetName(),GetFormID());
     }
     formID = (unsigned int)GetVATSSpecialEffect();
@@ -718,7 +720,7 @@ void TESObjectWEAP::InitItem()
     }
     if(data.fSpeed <= 0.0) data.fSpeed = 1.0f;
     if(data.m_fAnimationAttackMultiplier <= 0.0) data.m_fAnimationAttackMultiplier = 1.0f;
-    if(*DAT_011c94d0.Bool()) SetNPCsUseAmmo(true);
+    if(*bForceNPCsUseAmmo.Bool()) SetNPCsUseAmmo(true);
     bIsLoopingReload = false;
     if(data.m_ucReloadAnimation >= 19) bIsLoopingReload = true;
     SetInitializationState(true);
@@ -726,6 +728,7 @@ void TESObjectWEAP::InitItem()
 
 // Resets the weapon's data block to defaults, initializes embedded sub-structures, sets casting type and sound level, and flags a reload-anim condition.
 // @fnv 0x0051ddf0
+// src: XBOX_RETAIL_PDB 0x0051ddf0
 // pdb: TESObjectWEAP::InitializeData | TESObjectWEAP.obj | retail, vtable slot, high
 void TESObjectWEAP::ResetFormData()
 {
@@ -819,6 +822,7 @@ void TESObjectWEAP::ResetFormData()
 }
 
 // @fnv 0x0051d770
+// src: XBOX_RETAIL_PDB 0x0051d770
 // pdb: TESObjectWEAP::TESObjectWEAP | TESObjectWEAP.obj | retail, upstream name already matches, high
 TESObjectWEAP::TESObjectWEAP()
 {
@@ -827,6 +831,7 @@ TESObjectWEAP::TESObjectWEAP()
 }
 
 // @fnv 0x0051e300
+// src: XBOX_RETAIL_PDB 0x0051e300
 // pdb: TESObjectWEAP::ClearData | TESObjectWEAP.obj | retail, upstream name already matches, high
 void TESObjectWEAP::ClearData()
 {
@@ -867,6 +872,7 @@ void TESObjectWEAP::QueueResourceLoad(int priority, QueuedFile* file, bool inclu
 }
 
 // @fnv 0x00525b20
+// src: XBOX_RETAIL_PDB 0x00525b20
 // pdb: TESObjectWEAP::GetNumProjectiles | TESObjectWEAP.obj | retail, call graph, high
 // pdb params: bUseModValue, bIgnoreAmmo, apWeaponHolder
 // pdb locals: cNumProjectiles
@@ -898,17 +904,17 @@ int TESObjectWEAP::GetReloadAnim(bool modValue) {
     }
 }
 
-struct FUN_0051f570_shell : public TESObjectWEAP {
+struct SetEffectShader_Class : public TESObjectWEAP {
     void SetEffectShader(TESEffectShader*);
 };
 
 // @fnv 0x0051f570
-void FUN_0051f570_shell::SetEffectShader(TESEffectShader* apEffect)
+void SetEffectShader_Class::SetEffectShader(TESEffectShader* apEffect)
 {
     pScopeEffect = apEffect;
 }
 
-struct FUN_005214d0_shell : public TESObjectWEAP {
+struct SetFirstPersonModObject_Class : public TESObjectWEAP {
     void SetFirstPersonModObject(unsigned char, TESObjectSTAT*);
 };
 
@@ -916,7 +922,7 @@ struct FUN_005214d0_shell : public TESObjectWEAP {
 // @fnv 0x005214d0
 // pdb: TESObjectWEAP::GetSpreadDegrees | TESObjectWEAP.obj | retail, object-file run extension, low
 // pdb params: bModValue
-void FUN_005214d0_shell::SetFirstPersonModObject(unsigned char iModSlots, TESObjectSTAT* apObject)
+void SetFirstPersonModObject_Class::SetFirstPersonModObject(unsigned char iModSlots, TESObjectSTAT* apObject)
 {
     if (iModSlots & 1) {
         if (iModSlots & 2) {
@@ -940,17 +946,17 @@ void FUN_005214d0_shell::SetFirstPersonModObject(unsigned char iModSlots, TESObj
     }
 }
 
-struct FUN_005215a0_shell : public TESObjectWEAP {
+struct BSAudio_View : public TESObjectWEAP {
     TESSound* TESObjectWEAP_GetAttackSound(bool);
 };
 
 // Returns one of two TESSound pointers depending on bModSound.
 // @fnv 0x005215a0
-// src: XBOX_PDB 0x005215a0
+// src: XBOX_RETAIL_PDB 0x005215a0
 // pdb: BSAudio::Precache | BSAudio.obj | retail, call graph, medium
 // pdb params: apSoundName, aiFlags
 // pdb locals: tempMemContext
-TESSound* FUN_005215a0_shell::TESObjectWEAP_GetAttackSound(bool bModSound)
+TESSound* BSAudio_View::TESObjectWEAP_GetAttackSound(bool bModSound)
 {
     if (bModSound)
         return pModSilencedSound;
@@ -958,107 +964,108 @@ TESSound* FUN_005215a0_shell::TESObjectWEAP_GetAttackSound(bool bModSound)
         return pAttackSound;
 }
 
-struct FUN_005215d0_shell : public TESObjectWEAP {
+struct SetAttackSound_Class : public TESObjectWEAP {
     void TESObjectWEAP_SetAttackSound(TESSound*);
 };
 
 // @fnv 0x005215d0
 // src: XBOX_PDB 0x005215d0
-void FUN_005215d0_shell::TESObjectWEAP_SetAttackSound(TESSound* apSnd)
+void SetAttackSound_Class::TESObjectWEAP_SetAttackSound(TESSound* apSnd)
 {
     pAttackSound = apSnd;
 }
 
-struct FUN_005215f0_shell : public TESObjectWEAP {
+struct TESObjectWEAP_SetAttackSound2_Class : public TESObjectWEAP {
     void TESObjectWEAP_SetAttackSound2(TESSound*);
 };
 
 // @fnv 0x005215f0
 // src: XBOX_PDB 0x005215f0
-void FUN_005215f0_shell::TESObjectWEAP_SetAttackSound2(TESSound* apSnd)
+void TESObjectWEAP_SetAttackSound2_Class::TESObjectWEAP_SetAttackSound2(TESSound* apSnd)
 {
     pAttackSound2 = apSnd;
 }
 
-struct FUN_00521610_shell : public TESObjectWEAP {
+struct TESObjectWEAP_SetModAttackSound_Class : public TESObjectWEAP {
     void TESObjectWEAP_SetModAttackSound(TESSound*);
 };
 
 // @fnv 0x00521610
 // src: XBOX_PDB 0x00521610
-void FUN_00521610_shell::TESObjectWEAP_SetModAttackSound(TESSound* apSnd)
+void TESObjectWEAP_SetModAttackSound_Class::TESObjectWEAP_SetModAttackSound(TESSound* apSnd)
 {
     pModSilencedSound = apSnd;
 }
 
-struct FUN_00521650_shell : public TESObjectWEAP {
+struct TESObjectWEAP_SetAttackLoop_Class : public TESObjectWEAP {
     void TESObjectWEAP_SetAttackLoop(TESSound*);
 };
 
 // @fnv 0x00521650
 // src: XBOX_PDB 0x00521650
-void FUN_00521650_shell::TESObjectWEAP_SetAttackLoop(TESSound* apSnd)
+void TESObjectWEAP_SetAttackLoop_Class::TESObjectWEAP_SetAttackLoop(TESSound* apSnd)
 {
     pAttackLoop = apSnd;
 }
 
-struct FUN_00521670_shell : public TESObjectWEAP {
+struct SetAttackFailSound_Class : public TESObjectWEAP {
     void TESObjectWEAP_SetAttackFailSound(TESSound*);
 };
 
 // @fnv 0x00521670
 // src: XBOX_PDB 0x00521670
-void FUN_00521670_shell::TESObjectWEAP_SetAttackFailSound(TESSound* apSnd)
+void SetAttackFailSound_Class::TESObjectWEAP_SetAttackFailSound(TESSound* apSnd)
 {
     pAttackFailSound = apSnd;
 }
 
-struct FUN_005216b0_shell : public TESObjectWEAP {
+struct SetIdleSound_Class : public TESObjectWEAP {
     void TESObjectWEAP_SetIdleSound(TESSound*);
 };
 
 // @fnv 0x005216b0
 // src: XBOX_PDB 0x005216b0
-void FUN_005216b0_shell::TESObjectWEAP_SetIdleSound(TESSound* apSnd)
+void SetIdleSound_Class::TESObjectWEAP_SetIdleSound(TESSound* apSnd)
 {
     pIdleSound = apSnd;
 }
 
-struct FUN_005216d0_shell : public TESObjectWEAP {
+struct SetEquipSound_Class : public TESObjectWEAP {
     void TESObjectWEAP_SetEquipSound(TESSound*);
 };
 
 // @fnv 0x005216d0
 // src: XBOX_PDB 0x005216d0
-void FUN_005216d0_shell::TESObjectWEAP_SetEquipSound(TESSound* apSnd)
+void SetEquipSound_Class::TESObjectWEAP_SetEquipSound(TESSound* apSnd)
 {
     pEquipSound = apSnd;
 }
 
-struct FUN_005216f0_shell : public TESObjectWEAP {
+struct SetUnequipSound_Class : public TESObjectWEAP {
     void TESObjectWEAP_SetUnEquipSound(TESSound*);
 };
 
 // @fnv 0x005216f0
 // src: XBOX_PDB 0x005216f0
-void FUN_005216f0_shell::TESObjectWEAP_SetUnEquipSound(TESSound* apSnd)
+void SetUnequipSound_Class::TESObjectWEAP_SetUnEquipSound(TESSound* apSnd)
 {
     pUnEquipSound = apSnd;
 }
 
-void __cdecl NiSinCos_004169a0(float, float &, float &);
+void __cdecl NiSinCos(float, float &, float &);
 
 // one matrix row per macro use, entries in column order (the exe stores them in this order)
 #define WEAP_M3_ROW(r, a, b, c) m_pEntry[r][0] = a; m_pEntry[r][1] = b; m_pEntry[r][2] = c;
 // Builds a rotation matrix about the X axis from the sine and cosine of the given angle.
 // @fnv 0x00524ac0
+// src: XBOX_RETAIL_PDB 0x00524ac0
 // pdb: NiMatrix3::MakeXRotation | TESObjectWEAP.obj | retail, upstream name already matches, high
 // pdb params: fAngle
 // pdb locals: cs, sn
 void NiMatrix3::MakeXRotation(float fAngle)
 {
     float sn, cs;
-    NiSinCos_004169a0(fAngle, sn, cs);
+    NiSinCos(fAngle, sn, cs);
 
     WEAP_M3_ROW(0, 1.0f, 0.0f, 0.0f)
     WEAP_M3_ROW(1, 0.0f, cs, sn)
@@ -1067,7 +1074,7 @@ void NiMatrix3::MakeXRotation(float fAngle)
 #undef WEAP_M3_ROW
 
 // @fnv 0x00524cf0
-// src: COMMUNITY 0x00524cf0
+// src: XBOX_DEBUG_PDB 0x00524cf0
 // pdb: TESObjectCELL::MarkerNode | TESObjectWEAP.obj | debug, call graph, medium
 NiAVObject* __fastcall TESObjectCELL_GetMarkerNode(TESObjectCELL* apCell)
 {
@@ -1173,7 +1180,7 @@ class bhkNiCollisionObject;
 class bhkRagdollController;
 class bhkRigidBody;
 class hkpRigidBody;
-namespace fnv_00524d70 {
+namespace fnv_PlayerCharacter_ClearAutoAim {
 struct ActorCause;
 struct ActorCombatEntry;
 struct Animation;
@@ -1226,27 +1233,27 @@ void __fastcall PlayerCharacter_ClearAutoAim(char* this_ptr)
     *(int*)(this_ptr + 0xd2c) = 0;
     *(blob12*)(this_ptr + 0xd30) = NiPoint3_ZERO;
 }
-}  // namespace fnv_00524d70
+}  // namespace fnv_PlayerCharacter_ClearAutoAim
 
 struct Flt { BSFaceGenNiNode* GetNode() const; };
-struct GlobalObject_00633c90 { char pad[4]; };
-extern GlobalObject_00633c90 g_011deb7c;
+struct Init_GlobalObject_00633c90 { char pad[4]; };
+extern Init_GlobalObject_00633c90 g_spWorldSceneGraph;
 // @fnv 0x00524c90
-// src: XBOX_PDB 0x00524c90
+// src: XBOX_DEBUG_PDB 0x00524c90
 // pdb: Main::WorldRootCamera | TESObjectWEAP.obj | debug, upstream name already matches, high
 BSFaceGenAnimationData* Main_WorldRootCamera()
 {
-    return ((BSFaceGenNiNode*)(((Flt*)&g_011deb7c)->GetNode()))->BSFaceGenNiNode::GetAnimationData();
+    return ((BSFaceGenNiNode*)(((Flt*)&g_spWorldSceneGraph)->GetNode()))->BSFaceGenNiNode::GetAnimationData();
 }
 
-struct FUN_00522440_shell
+struct GetValueByFlag_Class
 {
     int __thiscall GetValueByFlag(bool bUse);
 };
 
 // Returns the int at offset 0x244 when bUse is true, otherwise the int at offset 0x220.
 // @fnv 0x00522440
-int __thiscall FUN_00522440_shell::GetValueByFlag(bool bUse)
+int __thiscall GetValueByFlag_Class::GetValueByFlag(bool bUse)
 {
     if (bUse)
     {
@@ -1258,7 +1265,7 @@ int __thiscall FUN_00522440_shell::GetValueByFlag(bool bUse)
     }
 }
 
-struct FUN_00522500_shell
+struct GetField234_Class
 {
     char pad[0x234];
     unsigned int field234;
@@ -1266,31 +1273,31 @@ struct FUN_00522500_shell
 };
 
 // @fnv 0x00522500
-unsigned int FUN_00522500_shell::GetField234()
+unsigned int GetField234_Class::GetField234()
 {
     return field234;
 }
 
-struct FUN_00522520_shell
+struct GetField238_Class
 {
     int __thiscall GetField238();
 };
 
 // @fnv 0x00522520
-int __thiscall FUN_00522520_shell::GetField238()
+int __thiscall GetField238_Class::GetField238()
 {
     return *(int*)((char*)this + 0x238);
 }
 
-struct FUN_00522560_shell
+struct GetSoundLevel_Class
 {
-    int __thiscall ComputeValue_00522560(bool param);
+    int __thiscall GetSoundLevel(bool param);
 };
 
 // Returns 2 when param is true, otherwise returns the int stored at offset 0x364 of this object.
 // @fnv 0x00522560
-// src: GUESS 0x00522560 (confidence: low)
-int __thiscall FUN_00522560_shell::ComputeValue_00522560(bool abReturnTwo)
+// src: GUESS 0x00522560 (confidence: medium)
+int __thiscall GetSoundLevel_Class::GetSoundLevel(bool abReturnTwo)
 {
     if (abReturnTwo)
         return 2;
@@ -1300,143 +1307,144 @@ int __thiscall FUN_00522560_shell::ComputeValue_00522560(bool abReturnTwo)
 
 class BGSLoadFormBuffer;
 
-struct FUN_0048ea80_t {
-    void FUN_0048ea80(BGSLoadFormBuffer* b);
+struct TESValueForm_View {
+    void LoadGame(BGSLoadFormBuffer* b);
 };
 
-void FUN_0048ea80_t::FUN_0048ea80(BGSLoadFormBuffer* b) {}
+void TESValueForm_View::LoadGame(BGSLoadFormBuffer* b) {}
 
-struct FUN_00523120_shell : public TESForm {
+struct LoadGame_Class : public TESForm {
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // @fnv 0x00523120
+// src: XBOX_RETAIL_PDB 0x00523120
 // pdb: TESObjectWEAP::LoadGame | TESObjectWEAP.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
-void FUN_00523120_shell::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void LoadGame_Class::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::LoadGame(apLoadGameBuffer);
-    reinterpret_cast<FUN_0048ea80_t*>(reinterpret_cast<char*>(this) + 0x84)->FUN_0048ea80(apLoadGameBuffer);
+    reinterpret_cast<TESValueForm_View*>(reinterpret_cast<char*>(this) + 0x84)->LoadGame(apLoadGameBuffer);
 }
 
-extern void* DAT_011c621c;
+extern void* g_pLaserSightNodeName;
 
 // @fnv 0x00524cb0
 // src: COMMUNITY 0x00524cb0
 void* get_g_LaserSight()
 {
-    return DAT_011c621c;
+    return g_pLaserSightNodeName;
 }
 
 struct NiFixedString;
-extern NiFixedString* DAT_011c6220;
+extern NiFixedString* g_pAimSightNodeName;
 
 // @fnv 0x00524cc0
 // src: COMMUNITY 0x00524cc0
 NiFixedString* get_g_AimSight()
 {
-    return DAT_011c6220;
+    return g_pAimSightNodeName;
 }
 
-struct FUN_00524d30_shell {
+struct SetByteAtOffset1F8_Class {
     void SetByteAtOffset1F8(char arg);
 };
 
 // @fnv 0x00524d30
-void FUN_00524d30_shell::SetByteAtOffset1F8(char acValue) {
+void SetByteAtOffset1F8_Class::SetByteAtOffset1F8(char acValue) {
     ((char*)this)[0x1f8] = acValue;
 }
 
-struct FUN_00525be0_shell
+struct GetByteAtOffsetB0_Class
 {
     char GetByteAtOffsetB0();
 };
 
 // @fnv 0x00525be0
-char FUN_00525be0_shell::GetByteAtOffsetB0()
+char GetByteAtOffsetB0_Class::GetByteAtOffsetB0()
 {
     return *reinterpret_cast<char*>(reinterpret_cast<unsigned char*>(this) + 0xb0);
 }
 
-struct FUN_00645c60_shell
+struct GetField178Float_Class
 {
     virtual float GetField178Float() const;
 };
 
 // @fnv 0x00645c60
-float FUN_00645c60_shell::GetField178Float() const
+float GetField178Float_Class::GetField178Float() const
 {
     return *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(this) + 0x178);
 }
 
-struct FUN_008bffa0_shell
+struct GetField228_Class
 {
     int __thiscall GetField228();
 };
 
 // @fnv 0x008bffa0
-int __thiscall FUN_008bffa0_shell::GetField228()
+int __thiscall GetField228_Class::GetField228()
 {
     return *(int*)((char*)this + 0x228);
 }
 
-struct FUN_0051f5f0_shell
+struct GetByteAt11D_Class
 {
     unsigned int GetByteAt11D();
 };
 
 // @fnv 0x0051f5f0
-unsigned int FUN_0051f5f0_shell::GetByteAt11D()
+unsigned int GetByteAt11D_Class::GetByteAt11D()
 {
     return ((unsigned char*)this)[0x11d];
 }
 
-struct FUN_0051f610_shell {
+struct GetByteAtOffset101_Class {
     unsigned int GetByteAtOffset101();
 };
 
 // @fnv 0x0051f610
-unsigned int FUN_0051f610_shell::GetByteAtOffset101()
+unsigned int GetByteAtOffset101_Class::GetByteAtOffset101()
 {
     return ((unsigned char*)this)[0x101];
 }
 
-struct FUN_00521580_shell {
+struct TESObjectWEAP_SetNumProjectiles_Class {
     char m_011e; // placeholder
     void TESObjectWEAP_SetNumProjectiles(bool bVal);
 };
 
 // @fnv 0x00521580
 // src: XBOX_PDB 0x00521580
-void FUN_00521580_shell::TESObjectWEAP_SetNumProjectiles(bool bVal)
+void TESObjectWEAP_SetNumProjectiles_Class::TESObjectWEAP_SetNumProjectiles(bool bVal)
 {
     *(char*)((char*)this + 0x11E) = bVal;
 }
 
-struct FUN_00522540_shell {
+struct GetField23C_Class {
     int __thiscall GetField23C();
 };
 
 // @fnv 0x00522540
-int __thiscall FUN_00522540_shell::GetField23C()
+int __thiscall GetField23C_Class::GetField23C()
 {
     return *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x23c);
 }
 
-namespace fnv_00522c00 {
+namespace fnv_GetEmbeddedWeaponNode {
 struct Flt {
     operator unsigned int() const;
 };
 
-struct FUN_00522c00_shell {
+struct GetEmbeddedWeaponNode_Class {
     unsigned char TESObjectWEAP_IsEmbeddedWeapon();
     unsigned int TESObjectWEAP_GetEmbeddedWeaponNode();
 };
 
 // @fnv 0x00522c00
-// src: XBOX_PDB 0x00522c00
+// src: XBOX_DEBUG_PDB 0x00522c00
 // pdb: TESObjectWEAP::GetEmbeddedWeaponNode | TESObjectWEAP.obj | debug, call graph (shared callers), medium
-unsigned int FUN_00522c00_shell::TESObjectWEAP_GetEmbeddedWeaponNode()
+unsigned int GetEmbeddedWeaponNode_Class::TESObjectWEAP_GetEmbeddedWeaponNode()
 {
     if (TESObjectWEAP_IsEmbeddedWeapon())
     {
@@ -1444,7 +1452,7 @@ unsigned int FUN_00522c00_shell::TESObjectWEAP_GetEmbeddedWeaponNode()
     }
     return 0;
 }
-}  // namespace fnv_00522c00
+}  // namespace fnv_GetEmbeddedWeaponNode
 
 // The base-form loader at 0x00484c50 needs two flags; TESForm has no declaration for this overload.
 struct FormRecordLoadAccess : TESForm {
@@ -1457,165 +1465,168 @@ struct WeaponRecordLoadAccess : TESObjectWEAP {
 
 // Loads the base form and value component using the same change flags.
 // @fnv 0x005230b0
+// src: XBOX_RETAIL_PDB 0x005230b0
 // pdb: TESObjectWEAP::LoadGame | TESObjectWEAP.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void WeaponRecordLoadAccess::LoadRecordArguments(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     reinterpret_cast<FormRecordLoadAccess*>(this)->LoadRecordArguments(aiFlags, aiCurrentFlags);
-    TESValueForm::LoadGame_0048ea10(aiFlags, aiCurrentFlags);
+    TESValueForm::TESValueForm_LoadGame(aiFlags, aiCurrentFlags);
 }
 
 struct BGSSaveFormBuffer;
 
-struct FUN_00484d60_holder {
+struct TESForm_holder {
     void SaveIfChanged(BGSSaveFormBuffer*);
 };
 
-struct FUN_005230f0_shell : TESObjectWEAP {
-    void TESObjectWEAP_SaveGame_005230f0(BGSSaveFormBuffer* apSaveGameBuffer);
+struct SaveGame_Class_005230f0 : TESObjectWEAP {
+    void TESObjectWEAP_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
 // @fnv 0x005230f0
-// src: XBOX_PDB 0x005230f0
+// src: XBOX_RETAIL_PDB 0x005230f0
 // pdb: TESObjectWEAP::SaveGame | TESObjectWEAP.obj | retail, vtable slot, high
 // pdb params: aiFlags
-void FUN_005230f0_shell::TESObjectWEAP_SaveGame_005230f0(BGSSaveFormBuffer* apSaveGameBuffer)
+void SaveGame_Class_005230f0::TESObjectWEAP_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    reinterpret_cast<FUN_00484d60_holder*>(this)->SaveIfChanged(apSaveGameBuffer);
-    TESValueForm::SaveGameBGS_0048ea40(apSaveGameBuffer);
+    reinterpret_cast<TESForm_holder*>(this)->SaveIfChanged(apSaveGameBuffer);
+    TESValueForm::SaveGame_0048ea40(apSaveGameBuffer);
 }
 
-struct FUN_00524cd0_shell
+struct GetByteAt0D_Class
 {
     unsigned char GetByteAt0D();
 };
 
 // @fnv 0x00524cd0
-unsigned char FUN_00524cd0_shell::GetByteAt0D()
+unsigned char GetByteAt0D_Class::GetByteAt0D()
 {
     return ((unsigned char*)this)[0x0d];
 }
 
-struct FUN_00524d50_shell
+struct GetByteAtOffset1F8_Class
 {
     char GetByteAtOffset1F8();
 };
 
 // @fnv 0x00524d50
-char FUN_00524d50_shell::GetByteAtOffset1F8()
+char GetByteAtOffset1F8_Class::GetByteAtOffset1F8()
 {
     return ((char*)this)[0x1f8];
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_0051dad0_This {
-    void FUN_0051db00();
-    void* FUN_0051dad0(unsigned int);
+struct ScalarDeletingDestructor_Class {
+    void TESObjectWEAP_View();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_0051db00 on this, frees this with _Deallocate when flags has bit 1 set, and returns this.
+// Calls TESObjectWEAP_View on this, frees this with _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x0051dad0
+// src: EXE 0x0051dad0
 // pdb: TESObjectWEAP::`scalar deleting destructor' | TESObjectWEAP.obj | retail, vtable slot, high
-void* FUN_0051dad0_This::FUN_0051dad0(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_0051db00();
+    this->TESObjectWEAP_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_004fb7a0_obj { int BGSImpactDataSet_GetImpactData(int); };
-struct FUN_00522ba0_obj { int TESObjectWEAP_GetImpactData(int); };
-// If the object at offset 0x24C is non-null, forwards a1 to its FUN_004fb7a0 and returns the result; otherwise returns 0.
+struct BGSImpactDataSet_View { int BGSImpactDataSet_GetImpactData(int); };
+struct GetImpactData_Class { int TESObjectWEAP_GetImpactData(int); };
+// If the object at offset 0x24C is non-null, forwards a1 to its GetImpactData and returns the result; otherwise returns 0.
 // @fnv 0x00522ba0
-// src: XBOX_PDB 0x00522ba0
+// src: XBOX_RETAIL_PDB 0x00522ba0
 // pdb: TESObjectWEAP::GetImpactData | TESObjectWEAP.obj | retail, upstream name already matches, high
 // pdb params: aehkMatType
 // pdb locals: pimpactData
-int FUN_00522ba0_obj::TESObjectWEAP_GetImpactData(int aehkMatType)
+int GetImpactData_Class::TESObjectWEAP_GetImpactData(int aehkMatType)
 {
     int val = 0;
-    if (*reinterpret_cast<FUN_004fb7a0_obj**>(reinterpret_cast<char*>(this) + 0x24C) != 0)
-        val = (*reinterpret_cast<FUN_004fb7a0_obj**>(reinterpret_cast<char*>(this) + 0x24C))->BGSImpactDataSet_GetImpactData(aehkMatType);
+    if (*reinterpret_cast<BGSImpactDataSet_View**>(reinterpret_cast<char*>(this) + 0x24C) != 0)
+        val = (*reinterpret_cast<BGSImpactDataSet_View**>(reinterpret_cast<char*>(this) + 0x24C))->BGSImpactDataSet_GetImpactData(aehkMatType);
     return val;
 }
 
-namespace fnv_00522be0 {
+namespace fnv_GetVATSAttackName {
 struct Flt { operator unsigned int(); };
-struct FUN_00522be0_shell {
+struct GetVATSAttackName_Class {
     unsigned int TESObjectWEAP_GetVATSAttackName();
 };
 // @fnv 0x00522be0
-// src: COMMUNITY 0x00522be0
+// src: XBOX_DEBUG_PDB 0x00522be0
 // pdb: TESObjectWEAP::GetVATSAttackName | TESObjectWEAP.obj | debug, upstream name already matches, high
-unsigned int FUN_00522be0_shell::TESObjectWEAP_GetVATSAttackName()
+unsigned int GetVATSAttackName_Class::TESObjectWEAP_GetVATSAttackName()
 {
     return ((Flt*)((char*)this + 0x368))->operator unsigned int();
 }
-}  // namespace fnv_00522be0
+}  // namespace fnv_GetVATSAttackName
 
-struct FUN_0051b070_shell { void TESForm_SaveGame(unsigned int); void SaveGame_0048e9e0(unsigned int); };
-struct FUN_00523080_shell { void TESObjectWEAP_SaveGame(unsigned int); };
-// Forwards aiFlags to FUN_00484c20 on this and to FUN_0048e9e0 on the object at offset 0x84.
+struct SaveGame_Class_0051b070 { void TESForm_SaveGame(unsigned int); void TESValueForm_SaveGame(unsigned int); };
+struct SaveGame_Class { void TESObjectWEAP_SaveGame(unsigned int); };
+// Forwards aiFlags to SaveGame on this and to SaveGame on the object at offset 0x84.
 // @fnv 0x00523080
-// src: XBOX_PDB 0x00523080
+// src: XBOX_RETAIL_PDB 0x00523080
 // pdb: TESObjectWEAP::SaveGame | TESObjectWEAP.obj | retail, vtable slot, high
 // pdb params: aiFlags
-void FUN_00523080_shell::TESObjectWEAP_SaveGame(unsigned int aiFlags)
+void SaveGame_Class::TESObjectWEAP_SaveGame(unsigned int aiFlags)
 {
-    ((FUN_0051b070_shell*)this)->TESForm_SaveGame(aiFlags);
-    ((FUN_0051b070_shell*)((char*)this + 0x84))->SaveGame_0048e9e0(aiFlags);
+    ((SaveGame_Class_0051b070*)this)->TESForm_SaveGame(aiFlags);
+    ((SaveGame_Class_0051b070*)((char*)this + 0x84))->TESValueForm_SaveGame(aiFlags);
 }
 
-float __cdecl BSMAX_00404010(float, float);
-struct FUN_00524b80_This : TESObjectWEAP { float TESObjectWEAP_GetMinSpreadDegrees(bool); };
+float __cdecl PrjMax_00404010(float, float);
+struct GetMinSpreadDegrees_Class : TESObjectWEAP { float TESObjectWEAP_GetMinSpreadDegrees(bool); };
 // Returns the weapon's spread at offset 0x104, reduced by the weapon-mod decrease-spread effect when bModValue is set.
 // @fnv 0x00524b80
-// src: XBOX_DEBUG_PDB 0x00524b80 (was COMMUNITY)
+// src: XBOX_DEBUG_PDB 0x00524b80
 // pdb: TESObjectWEAP::GetMinSpreadDegrees | TESObjectWEAP.obj | debug, call graph (shared callers), high
 // pdb params: bModValue
-float FUN_00524b80_This::TESObjectWEAP_GetMinSpreadDegrees(bool bModValue)
+float GetMinSpreadDegrees_Class::TESObjectWEAP_GetMinSpreadDegrees(bool bModValue)
 {
 	if (bModValue)
-		return BSMAX_00404010(0.0f, *(float*)((char*)this + 0x104) - GetModdedWeaponValue(WEAPON_MOD_EFFECT_WEAPON_MOD_DECREASE_SPREAD, 0));
+		return PrjMax_00404010(0.0f, *(float*)((char*)this + 0x104) - GetModdedWeaponValue(WEAPON_MOD_EFFECT_WEAPON_MOD_DECREASE_SPREAD, 0));
 	else
 		return *(float*)((char*)this + 0x104);
 }
 
-float __cdecl BSMAX_00404010(float, float);
-struct FUN_00524be0_shell : TESObjectWEAP { float TESObjectWEAP_GetSpread(bool); };
+float __cdecl PrjMax_00404010(float, float);
+struct TESObjectWEAP_GetSpread_Class : TESObjectWEAP { float TESObjectWEAP_GetSpread(bool); };
 // Returns the weapon's spread at offset 0x108, reduced by the weapon-mod decrease-spread effect when bModValue is set.
 // @fnv 0x00524be0
 // src: COMMUNITY 0x00524be0
 // pdb: TESObjectWEAP::GetSpreadDegrees | TESObjectWEAP.obj | debug, object-file run extension, low
 // pdb params: bModValue
-float FUN_00524be0_shell::TESObjectWEAP_GetSpread(bool abApplyMod)
+float TESObjectWEAP_GetSpread_Class::TESObjectWEAP_GetSpread(bool abApplyMod)
 {
 	if (abApplyMod)
-		return BSMAX_00404010(0.0f, *(float *)((char *)this + 0x108) - GetModdedWeaponValue(WEAPON_MOD_EFFECT_WEAPON_MOD_DECREASE_SPREAD, 0));
+		return PrjMax_00404010(0.0f, *(float *)((char *)this + 0x108) - GetModdedWeaponValue(WEAPON_MOD_EFFECT_WEAPON_MOD_DECREASE_SPREAD, 0));
 	else
 		return *(float *)((char *)this + 0x108);
 }
 
-namespace fnv_00524c40 {
-struct TransHolder { NiMatrix3 rot; NiPoint3 pos; float scl; NiPoint3 ComputeValue_00524c40(NiPoint3 const &) const; };
+namespace fnv_position {
+struct TransHolder { NiMatrix3 rot; NiPoint3 pos; float scl; NiPoint3 position_00524c40(NiPoint3 const &) const; };
 // Applies the holder's rotation and scale to a point, then adds its position offset.
 // @fnv 0x00524c40
 // src: GUESS 0x00524c40 (confidence: low)
-NiPoint3 TransHolder::ComputeValue_00524c40(NiPoint3 const &aPoint) const
+NiPoint3 TransHolder::position_00524c40(NiPoint3 const &aPoint) const
 {
     return (rot * aPoint) * scl + pos;
 }
-}  // namespace fnv_00524c40
+}  // namespace fnv_position
 
-struct Unk005256b0 {
+struct TESObjectWEAP_Unk {
     bool TESObjectWEAP_IsEmbeddedWeapon();
     const char* TESObjectWEAP_GetEmbeddedWeaponNode();
     const char* GetProjectileNodeName();
 };
-// Returns the result of FUN_00522c00 if FUN_0046e8c0 and FUN_00522c00 succeed and the string is non-empty, otherwise "ProjectileNode".
+// Returns the result of GetEmbeddedWeaponNode if Special and GetEmbeddedWeaponNode succeed and the string is non-empty, otherwise "ProjectileNode".
 // @fnv 0x005256b0
+// src: XBOX_DEBUG_PDB 0x005256b0
 // pdb: TESObjectWEAP::GetFireNodeName | TESObjectWEAP.obj | debug, call graph, medium
-const char* Unk005256b0::GetProjectileNodeName()
+const char* TESObjectWEAP_Unk::GetProjectileNodeName()
 {
     return TESObjectWEAP_IsEmbeddedWeapon() && TESObjectWEAP_GetEmbeddedWeaponNode() && *TESObjectWEAP_GetEmbeddedWeaponNode() ? TESObjectWEAP_GetEmbeddedWeaponNode() : "ProjectileNode";
 }
@@ -1623,7 +1634,7 @@ const char* Unk005256b0::GetProjectileNodeName()
 struct SceneObjectLookup { static NiAVObject* __cdecl GetObjectByName(NiAVObject*, char const*); };
 struct UnkClass25700 { const char* GetProjectileNodeName(); NiAVObject* TESObjectWEAP_GetFireNode(NiAVObject*); };
 // @fnv 0x00525700
-// src: XBOX_PDB 0x00525700
+// src: XBOX_RETAIL_PDB 0x00525700
 // pdb: TESObjectWEAP::GetFireNode | TESObjectWEAP.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: pfireObject, pfireNodeName
@@ -1638,7 +1649,7 @@ NiAVObject* UnkClass25700::TESObjectWEAP_GetFireNode(NiAVObject* apObject)
     return pFoundObject;
 }
 
-struct S_00522470
+struct GetPointerByFlag_Class
 {
     char pad0[0x224];
     void* p224;
@@ -1648,7 +1659,7 @@ struct S_00522470
 };
 // Returns p248 when the flag is true, otherwise returns p224.
 // @fnv 0x00522470
-void* S_00522470::GetPointerByFlag(bool a)
+void* GetPointerByFlag_Class::GetPointerByFlag(bool a)
 {
     if (a)
         return p248;
@@ -1656,17 +1667,17 @@ void* S_00522470::GetPointerByFlag(bool a)
         return p224;
 }
 
-struct S522c30
+struct GetWeaponSkillIndex_Class
 {
     unsigned char _pad[0x11F];
     unsigned char field_11F;
     bool TESObjectWEAP_IsEmbeddedWeapon();
     int TESObjectWEAP_GetEmbeddedWeaponConditionValue();
 };
-// Returns -1 unless FUN_0046e8c0 succeeds, otherwise field_11F + 0x19 clamped to at most 0x1F.
+// Returns -1 unless Special succeeds, otherwise field_11F + 0x19 clamped to at most 0x1F.
 // @fnv 0x00522c30
 // src: COMMUNITY 0x00522c30
-int S522c30::TESObjectWEAP_GetEmbeddedWeaponConditionValue()
+int GetWeaponSkillIndex_Class::TESObjectWEAP_GetEmbeddedWeaponConditionValue()
 {
     int model = -1;
     if (TESObjectWEAP_IsEmbeddedWeapon())
@@ -1678,7 +1689,7 @@ int S522c30::TESObjectWEAP_GetEmbeddedWeaponConditionValue()
     return model;
 }
 
-struct FUN_00484bf0 {
+struct TESForm_View {
     unsigned short GetSaveSize(unsigned int);
 };
 struct WeaponRecordSaveSizeAccess : TESObjectWEAP {
@@ -1687,13 +1698,14 @@ struct WeaponRecordSaveSizeAccess : TESObjectWEAP {
 
 // Returns the sum of the save sizes reported by the two embedded objects for the given flags.
 // @fnv 0x00523020
+// src: XBOX_RETAIL_PDB 0x00523020
 // pdb: TESObjectWEAP::GetSaveSize | TESObjectWEAP.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: isize
 unsigned short WeaponRecordSaveSizeAccess::GetRecordSaveSize(unsigned int aiFlags)
 {
     unsigned short usSize = 0;
-    usSize += reinterpret_cast<FUN_00484bf0*>(this)->GetSaveSize(aiFlags);
+    usSize += reinterpret_cast<TESForm_View*>(this)->GetSaveSize(aiFlags);
     usSize += TESValueForm::GetFlaggedDataSize(aiFlags);
     return usSize;
 }
@@ -1706,8 +1718,8 @@ struct ModelPathIface {
     virtual void v10();
     virtual char* GetModelFilePath();
 };
-struct FUN_00522df0_shell : public TESObjectWEAP {
-    int FUN_00446390();
+struct GetModTESModel_Class : public TESObjectWEAP {
+    int GetWeaponType_00446390();
     TESModel* TESObjectWEAP_GetModTESModel(unsigned char acModFlags, bool abNoWorldModel);
 };
 
@@ -1716,10 +1728,10 @@ struct FUN_00522df0_shell : public TESObjectWEAP {
 // pdb: TESObjectWEAP::GetModTESModel | TESObjectWEAP.obj | retail, call graph, high
 // pdb params: iSlots
 // pdb locals: pmodel
-TESModel* FUN_00522df0_shell::TESObjectWEAP_GetModTESModel(unsigned char acModFlags, bool abNoWorldModel)
+TESModel* GetModTESModel_Class::TESObjectWEAP_GetModTESModel(unsigned char acModFlags, bool abNoWorldModel)
 {
     TESModel* m_kModelObjectsItem = 0;
-    if (FUN_00446390() == 0 && !abNoWorldModel)
+    if (GetWeaponType_00446390() == 0 && !abNoWorldModel)
     {
         if (*((ModelPathIface*)&WorldModel)->GetModelFilePath())
             return &WorldModel;
@@ -1781,14 +1793,15 @@ TESModel* FUN_00522df0_shell::TESObjectWEAP_GetModTESModel(unsigned char acModFl
     return m_kModelObjectsItem;
 }
 
-struct FUN_00525450_shell {
+struct QueueFiles_Class {
     void QueueModelsForLoad(int, class QueuedFile*);
 };
 
 // @fnv 0x00525450
+// src: XBOX_RETAIL_PDB 0x00525450
 // pdb: TESObjectWEAP::QueueFiles | TESObjectWEAP.obj | retail, vtable slot, high
 // pdb params: aePriority, apParent
-void FUN_00525450_shell::QueueModelsForLoad(int aePriority, class QueuedFile* apParent)
+void QueueFiles_Class::QueueModelsForLoad(int aePriority, class QueuedFile* apParent)
 {
     if (reinterpret_cast<TESModel*>(reinterpret_cast<char*>(this) + 0x104)->GetModelLength())
         g_modelLoader->ProcessModelRequest(reinterpret_cast<TESModel*>(reinterpret_cast<char*>(this) + 0x104), aePriority, apParent, 0, true, false, false);
@@ -1798,30 +1811,31 @@ void FUN_00525450_shell::QueueModelsForLoad(int aePriority, class QueuedFile* ap
         reinterpret_cast<BGSPreloadable*>(reinterpret_cast<char*>(*reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x180)) + 0x18)->QueueResourceLoad((IO_TASK_PRIORITY)aePriority, apParent);
 }
 
-struct GlobalObject_0045cfe0 { int* Int(); };
-extern GlobalObject_0045cfe0 g_011cd3b4;
-extern GlobalObject_0045cfe0 g_011cd538;
-extern GlobalObject_0045cfe0 g_011cdde0;
-struct FUN_00525620_shell { int GetStateValue(bool a, bool b); };
+struct ConstructIntSetting_GlobalObject { int* Int(); };
+extern ConstructIntSetting_GlobalObject iSoundLevelSilent;
+extern ConstructIntSetting_GlobalObject iSoundLevelNormal;
+extern ConstructIntSetting_GlobalObject iSoundLevelLoud;
+struct CombatWorldStateArray { int GetStateValue(bool a, bool b); };
 // Reads a state value from offset 0x364, overridden to 2 or 1 by the flags, and returns the int from the matching global.
 // @fnv 0x00525620
+// src: XBOX_DEBUG_PDB 0x00525620
 // pdb: CombatWorldStateArray::GetStateValue | CombatPlan.obj | debug, upstream name already matches, high; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): aiValue, aiUnsatisfiedValue
-int FUN_00525620_shell::GetStateValue(bool abForceState2, bool abForceState1)
+int CombatWorldStateArray::GetStateValue(bool abForceState2, bool abForceState1)
 {
     int r7 = 0;
     int s = *(int*)((char*)this + 0x364);
     if (abForceState2) s = 2;
     if (abForceState1) s = 1;
     switch (s) {
-    case 2: r7 = *g_011cd3b4.Int(); break;
-    case 1: r7 = *g_011cd538.Int(); break;
-    case 0: r7 = *g_011cdde0.Int(); break;
+    case 2: r7 = *iSoundLevelSilent.Int(); break;
+    case 1: r7 = *iSoundLevelNormal.Int(); break;
+    case 0: r7 = *iSoundLevelLoud.Int(); break;
     }
     return r7;
 }
 
-struct FUN_0051db00 :
+struct TESObjectWEAP_View :
     public TESBoundObject,
     public TESFullName,
     public TESModelTextureSwap,
@@ -1886,18 +1900,19 @@ struct FUN_0051db00 :
     bool m_bHasReloadAnimation;
     unsigned char layoutPadding385[3];
 
-    ~FUN_0051db00();
+    ~TESObjectWEAP_View();
 };
 
 // Destructor that clears the weapon's data via TESObjectWEAP::ClearData.
 // @fnv 0x0051db00
+// src: XBOX_DEBUG_PDB 0x0051db00
 // pdb: TESObjectWEAP::~TESObjectWEAP | TESObjectWEAP.obj | debug, object-file gap fill, medium
-FUN_0051db00::~FUN_0051db00()
+TESObjectWEAP_View::~TESObjectWEAP_View()
 {
     reinterpret_cast<TESObjectWEAP*>(this)->TESObjectWEAP::ClearData();
 }
 
-class FUN_0051f590_cls {
+class SetFlag2_Class {
 public:
     unsigned int m_000;
     unsigned int m_004;
@@ -1979,7 +1994,7 @@ public:
 };
 
 // @fnv 0x0051f590
-void FUN_0051f590_cls::SetFlag2(bool abSet)
+void SetFlag2_Class::SetFlag2(bool abSet)
 {
     abSet ? (m_flags |= 2) : (m_flags &= 0xfffffffd);
 }
@@ -2085,6 +2100,7 @@ struct Weapon
 };
 
 // @fnv 0x00521730
+// src: XBOX_RETAIL_PDB 0x00521730
 // pdb: TESObjectWEAP::Save | TESObjectWEAP.obj | retail, vtable slot, high
 // pdb locals: psaveProjectile, psaveVATSSpecialEffect, psaveCriticalEffect, itempint
 void Weapon::Save()
@@ -2187,65 +2203,66 @@ void Weapon::Save()
 }
 
 extern "C" void* __cdecl memcpy(void*, const void*, size_t);
-extern unsigned char DAT_01183028;
-extern unsigned char DAT_01183998;
-TESObjectWEAP* __cdecl FUN_00ec43fb(unsigned int, unsigned int, void*, void*, unsigned int);
+extern unsigned char FNV_RTTI_TESForm;
+extern unsigned char RTTI_TESObjectWEAP;
+TESObjectWEAP* __cdecl FNV_DynamicCast_00ec43fb(unsigned int, unsigned int, void*, void*, unsigned int);
 struct StringCopyAccess : BSStringT<char> {
     const char* Modelloader_GetReferencedThis(bool);
-    void FUN_004037f0(const char*);
+    void Set(const char*);
 };
 struct StackWord { unsigned int word; };
 struct WeaponCopyAccess;
 extern "C" void __fastcall TESForm_CopyAllComponents(WeaponCopyAccess*, StackWord);
-extern "C" void* __fastcall FUN_008d8ac0(WeaponCopyAccess*);
+extern "C" void* __fastcall GetFormID_008d8ac0(WeaponCopyAccess*);
 struct WeaponCopyAccess : TESObjectWEAP {
     void CopyFromWeapon(unsigned int apCopy);
-    void FUN_008d8ae0(void*);
-    BGSImpactDataSet* FUN_008d8b00();
+    void SetFaceGenHeadNode(void*);
+    BGSImpactDataSet* GetAnimationObject();
     TESObjectSTAT* GetModSlotStat(unsigned char);
-    TESObjectIMOD* FUN_004bd570(unsigned char);
+    TESObjectIMOD* GetModObjectForSlot(unsigned char);
     TESSound* GetValueByFlag(bool);
     TESSound* GetPointerByFlag(bool);
     TESSound* GetField228();
     TESSound* GetField230();
     TESSound* GetField22C();
-    TESSound* FUN_00522500();
+    TESSound* GetField234();
     TESSound* GetField238();
     TESSound* GetField23C();
-    TESSound* FUN_00521630();
+    TESSound* RefreshActorRuntimeData();
     TESSound* GetField244();
-    TESSound* FUN_005224a0();
+    TESSound* GetFacialAnimationNode();
     void TESObjectWEAP_SetAttackSound2(TESSound*);
-    void FUN_005c8a30(TESSound*);
-    void FUN_00521710(BGSImpactDataSet*);
+    void SetBoundingBox(TESSound*);
+    void SetAnimationNode(BGSImpactDataSet*);
     void TESObjectWEAP_SetModAttackSound(TESSound*);
-    void FUN_008d8a80(TESSound*);
-    void FUN_008d8aa0(TESSound*);
-    SOUND_LEVEL ComputeValue_00522560(bool);
-    unsigned int FUN_00401170();
-    void FUN_004f15a0(unsigned int);
+    void SetKnockdownStage(TESSound*);
+    void AttachFaceGenerationNode(TESSound*);
+    SOUND_LEVEL GetSoundLevel(bool);
+    unsigned int GetFormType_00401170();
+    void SetFormType_004f15a0(unsigned int);
 };
 // Copies weapon data, strings, mods, sounds and flags from the weapon with the given id into this object.
 // @fnv 0x00522020
+// src: XBOX_RETAIL_PDB 0x00522020
 // pdb: TESObjectWEAP::Copy | TESObjectWEAP.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: weap
 void WeaponCopyAccess::CopyFromWeapon(unsigned int apCopy)
 {
-    WeaponCopyAccess* source = (WeaponCopyAccess*)FUN_00ec43fb(apCopy, 0, &DAT_01183028, &DAT_01183998, 0);
+    WeaponCopyAccess* source = (WeaponCopyAccess*)FNV_DynamicCast_00ec43fb(apCopy, 0, &FNV_RTTI_TESForm, &RTTI_TESObjectWEAP, 0);
     if (source == 0) return;
     {
         TESForm_CopyAllComponents(this, *(StackWord*)&apCopy);
         ShellCasingModel.CopyFromBase(static_cast<BaseFormComponent*>(&source->ShellCasingModel));
-        ((StringCopyAccess*)&EmbeddedWeaponNode)->FUN_004037f0(
+        ((StringCopyAccess*)&EmbeddedWeaponNode)->Set(
             ((StringCopyAccess*)&source->EmbeddedWeaponNode)->Modelloader_GetReferencedThis(false));
-        ((StringCopyAccess*)&VATSAttackName)->FUN_004037f0(
+        ((StringCopyAccess*)&VATSAttackName)->Set(
             ((StringCopyAccess*)&source->VATSAttackName)->Modelloader_GetReferencedThis(false));
         WorldModel.CopyFromBase(static_cast<BaseFormComponent*>(&source->WorldModel));
         ScopeModel.CopyFromBase(static_cast<BaseFormComponent*>(&source->ScopeModel));
         SetEffectShader(source->GetScopeEffect());
-        FUN_008d8ae0(FUN_008d8ac0(source));
-        FUN_00521710(source->FUN_008d8b00());
+        SetFaceGenHeadNode(GetFormID_008d8ac0(source));
+        SetAnimationNode(source->GetAnimationObject());
         SetModObject(1, source->GetModSlotStat(1));
         SetModObject(2, source->GetModSlotStat(2));
         SetModObject(3, source->GetModSlotStat(3));
@@ -2253,9 +2270,9 @@ void WeaponCopyAccess::CopyFromWeapon(unsigned int apCopy)
         SetModObject(5, source->GetModSlotStat(5));
         SetModObject(6, source->GetModSlotStat(6));
         SetModObject(7, source->GetModSlotStat(7));
-        SetModItem((unsigned char)1, source->FUN_004bd570(1));
-        SetModItem((unsigned char)2, source->FUN_004bd570(2));
-        SetModItem((unsigned char)4, source->FUN_004bd570(4));
+        SetModItem((unsigned char)1, source->GetModObjectForSlot(1));
+        SetModItem((unsigned char)2, source->GetModObjectForSlot(2));
+        SetModItem((unsigned char)4, source->GetModObjectForSlot(4));
         WorldModelMod1.CopyFromBase(static_cast<BaseFormComponent*>(&source->WorldModelMod1));
         WorldModelMod2.CopyFromBase(static_cast<BaseFormComponent*>(&source->WorldModelMod2));
         WorldModelMod3.CopyFromBase(static_cast<BaseFormComponent*>(&source->WorldModelMod3));
@@ -2268,22 +2285,22 @@ void WeaponCopyAccess::CopyFromWeapon(unsigned int apCopy)
         memcpy(&specialVATSData, &source->specialVATSData, sizeof(specialVATSData));
         SetAttackSound(source->GetAttackSound(false));
         TESObjectWEAP_SetAttackSound2(source->GetValueByFlag(false));
-        FUN_005c8a30(source->GetPointerByFlag(false));
+        SetBoundingBox(source->GetPointerByFlag(false));
         TESObjectWEAP_SetAttackLoop(source->GetField228());
         SetMeleeBlockSound(source->GetField230());
         SetAttackFailSound(source->GetField22C());
-        SetIdleSound(source->FUN_00522500());
+        SetIdleSound(source->GetField234());
         SetEquipSound(source->GetField238());
         SetUnequipSound(source->GetField23C());
-        TESObjectWEAP_SetModAttackSound(source->FUN_00521630());
-        FUN_008d8a80(source->GetField244());
-        FUN_008d8aa0(source->FUN_005224a0());
-        eSoundLevel = source->ComputeValue_00522560(false);
-        FUN_004f15a0(source->FUN_00401170());
+        TESObjectWEAP_SetModAttackSound(source->RefreshActorRuntimeData());
+        SetKnockdownStage(source->GetField244());
+        AttachFaceGenerationNode(source->GetFacialAnimationNode());
+        eSoundLevel = source->GetSoundLevel(false);
+        SetFormType_004f15a0(source->GetFormType_00401170());
     }
 }
 
-struct FUN_00522d80_virtual_object {
+struct TESObjectWEAP_virtual_object {
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -2292,22 +2309,22 @@ struct FUN_00522d80_virtual_object {
     virtual char* v05();
 };
 
-struct FUN_00522d80_shell {
+struct GetWorldTESModel_Class {
     unsigned char field00[0x3C];
-    FUN_00522d80_virtual_object field3C;
+    TESObjectWEAP_virtual_object field3C;
     unsigned char field40[0x1C0];
-    FUN_00522d80_virtual_object field200;
+    TESObjectWEAP_virtual_object field200;
 
-    FUN_00522d80_virtual_object* TESObjectWEAP_GetWorldTESModel();
+    TESObjectWEAP_virtual_object* TESObjectWEAP_GetWorldTESModel();
 };
 
 // Returns field200 if its v05()[0] is nonzero, otherwise returns field3C (or null if this is null).
 // @fnv 0x00522d80
-// src: XBOX_PDB 0x00522d80
+// src: XBOX_RETAIL_PDB 0x00522d80
 // pdb: TESObjectWEAP::GetWorldTESModel | TESObjectWEAP.obj | retail, upstream name already matches, high
 // pdb locals: pmodel
-FUN_00522d80_virtual_object* FUN_00522d80_shell::TESObjectWEAP_GetWorldTESModel() {
-    FUN_00522d80_virtual_object* result = 0;
+TESObjectWEAP_virtual_object* GetWorldTESModel_Class::TESObjectWEAP_GetWorldTESModel() {
+    TESObjectWEAP_virtual_object* result = 0;
 
     if (field200.v05()[0] != 0) {
         result = &field200;
@@ -2378,7 +2395,7 @@ struct ResetAccess {
 };
 // Calls SwapField on most of the object's int fields, skipping field00, field0C, field20, field24, field28, fieldA4 and fieldAC.
 // @fnv 0x00520ff0
-// src: XBOX_PDB 0x00520ff0
+// src: XBOX_RETAIL_PDB 0x00520ff0
 // pdb: OBJ_WEAP::Endian | TESObjectWEAP.obj | retail, upstream name already matches, high
 void ResetAccess::OBJ_WEAP_Endian() {
     SwapField(&field04, ConversionTag());
@@ -2430,22 +2447,22 @@ void ResetAccess::OBJ_WEAP_Endian() {
 struct WeaponCompareAccess : TESObjectWEAP {
     bool IsDifferentFrom(TESForm*);
     bool TESForm_CompareAllComponents(TESForm*);
-    void* FUN_008d8ac0();
-    void* FUN_008d8b00();
+    void* GetFormID_008d8ac0();
+    void* GetAnimationObject();
     void* GetModSlotStat(unsigned char);
-    void* FUN_004bd570(unsigned char);
+    void* GetModObjectForSlot(unsigned char);
     void* GetOffsetF4();
     int GetValueByFlag(bool);
     int GetPointerByFlag(bool);
-    int ComputeValue_00522560(bool);
+    int GetSoundLevel(bool);
     int GetField228();
     int GetField22C();
     int GetField230();
-    int FUN_00522500();
+    int GetField234();
     int GetField238();
     int GetField23C();
     int GetField244();
-    int FUN_005224a0();
+    int GetFacialAnimationNode();
 };
 struct WeaponStringCompare {
     int CompareString(const BSStringT<char>*, bool);
@@ -2453,6 +2470,7 @@ struct WeaponStringCompare {
 int __cdecl memcmp(const void*, const void*, unsigned int);
 // Compares this weapon against another TESObjectWEAP across many fields and accessors, returning true on the first difference or when the form is not a weapon.
 // @fnv 0x00522590
+// src: XBOX_RETAIL_PDB 0x00522590
 // pdb: TESObjectWEAP::Compare | TESObjectWEAP.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp
@@ -2471,8 +2489,8 @@ bool WeaponCompareAccess::IsDifferentFrom(TESForm* apCompare) {
     if (WorldModelMod123.CompareWithBase(static_cast<BaseFormComponent*>(&other->WorldModelMod123))) return true;
     if (ScopeModel.CompareWithBase(static_cast<BaseFormComponent*>(&other->ScopeModel))) return true;
     if (GetScopeEffect() != other->GetScopeEffect()) return true;
-    if (FUN_008d8ac0() != other->FUN_008d8ac0()) return true;
-    if (FUN_008d8b00() != other->FUN_008d8b00()) return true;
+    if (GetFormID_008d8ac0() != other->GetFormID_008d8ac0()) return true;
+    if (GetAnimationObject() != other->GetAnimationObject()) return true;
     if (GetModSlotStat(1) != other->GetModSlotStat(1)) return true;
     if (GetModSlotStat(2) != other->GetModSlotStat(2)) return true;
     if (GetModSlotStat(3) != other->GetModSlotStat(3)) return true;
@@ -2480,9 +2498,9 @@ bool WeaponCompareAccess::IsDifferentFrom(TESForm* apCompare) {
     if (GetModSlotStat(5) != other->GetModSlotStat(5)) return true;
     if (GetModSlotStat(6) != other->GetModSlotStat(6)) return true;
     if (GetModSlotStat(7) != other->GetModSlotStat(7)) return true;
-    if (FUN_004bd570(1) != other->FUN_004bd570(1)) return true;
-    if (FUN_004bd570(2) != other->FUN_004bd570(2)) return true;
-    if (FUN_004bd570(4) != other->FUN_004bd570(4)) return true;
+    if (GetModObjectForSlot(1) != other->GetModObjectForSlot(1)) return true;
+    if (GetModObjectForSlot(2) != other->GetModObjectForSlot(2)) return true;
+    if (GetModObjectForSlot(4) != other->GetModObjectForSlot(4)) return true;
     if (((WeaponStringCompare*)&EmbeddedWeaponNode)->CompareString(&other->EmbeddedWeaponNode, true)) return true;
     if (((WeaponStringCompare*)&VATSAttackName)->CompareString(&other->VATSAttackName, true)) return true;
     if (memcmp(&data, other->GetOffsetF4(), 0xcc)) return true;
@@ -2494,13 +2512,13 @@ bool WeaponCompareAccess::IsDifferentFrom(TESForm* apCompare) {
     if (GetField228() != other->GetField228()) return true;
     if (GetField22C() != other->GetField22C()) return true;
     if (GetField230() != other->GetField230()) return true;
-    if (FUN_00522500() != other->FUN_00522500()) return true;
+    if (GetField234() != other->GetField234()) return true;
     if (GetField238() != other->GetField238()) return true;
     if (GetField23C() != other->GetField23C()) return true;
     if (GetModDistantAttackSound() != other->GetModDistantAttackSound()) return true;
     if (GetField244() != other->GetField244()) return true;
-    if (FUN_005224a0() != other->FUN_005224a0()) return true;
-    if (eSoundLevel != other->ComputeValue_00522560(false)) return true;
+    if (GetFacialAnimationNode() != other->GetFacialAnimationNode()) return true;
+    if (eSoundLevel != other->GetSoundLevel(false)) return true;
     return false;
 }
 
@@ -2611,14 +2629,14 @@ struct WeapProcess {
 
 extern PlayerCharacter* g_thePlayer;
 struct WeapAimShell : public TESObjectWEAP {
-    int FUN_00446390();
+    int GetWeaponType_00446390();
     WeapNode* TESObjectWEAP_GetFireNode(void* root);
     NiPoint3 TESObjectWEAP_CalculateReleasePoint(TESObjectREFR* apSource);
 };
 
 // Returns the reference's position raised by its height, or the world position of its weapon or 3D node when a process exists.
 // @fnv 0x005257a0
-// src: COMMUNITY 0x005257a0
+// src: XBOX_RETAIL_PDB 0x005257a0
 // pdb: TESObjectWEAP::CalculateReleasePoint | TESObjectWEAP.obj | retail, upstream name already matches, high
 // pdb params: apSource
 // pdb locals: pactorAIProcess, pfireObject, releasePoint, bisPlayer, pactor, pbiped, pweapBone
@@ -2631,7 +2649,7 @@ NiPoint3 WeapAimShell::TESObjectWEAP_CalculateReleasePoint(TESObjectREFR* apSour
     if (actor2)
         pos5.z += actor2->GetHeight();
     WeapNode* node9 = 0;
-    if (actor2 && process && (FUN_00446390() == 10 || FUN_00446390() == 11 || FUN_00446390() == 12 || FUN_00446390() == 13)) {
+    if (actor2 && process && (GetWeaponType_00446390() == 10 || GetWeaponType_00446390() == 11 || GetWeaponType_00446390() == 12 || GetWeaponType_00446390() == 13)) {
         void* biped = isPlayer_2 ? g_thePlayer->GetBipedAnim(g_thePlayer->PlayerCharacter_Is3rdPerson()) : (void*)actor2->CallGetValidBip01Names();
         WeapNode* weapNode = process->GetWeaponNode(biped);
         if (weapNode)
@@ -2651,8 +2669,8 @@ struct CombatSettingF
 {
 	float* Float();
 };
-extern CombatSettingF DAT_011cf3f0;
-extern CombatSettingF DAT_011cea74;
+extern CombatSettingF fDangerousProjectileExplosionDamage;
+extern CombatSettingF fDangerousProjectileExplosionRadius;
 
 struct CombatExplosion
 {
@@ -2673,7 +2691,7 @@ struct CombatWeapon
 };
 
 // @fnv 0x00522c80
-// src: EXE 0x00522c80
+// src: XBOX_RETAIL_PDB 0x00522c80
 // pdb: TESObjectWEAP::GetCombatWeaponType | TESObjectWEAP.obj | retail, string-set bridge, high
 // pdb locals: pprojectile
 int CombatWeapon::TESObjectWEAP_GetCombatWeaponType()
@@ -2695,8 +2713,8 @@ int CombatWeapon::TESObjectWEAP_GetCombatWeaponType()
 		{
 			CombatProjectile* pkProjectile = GetProjectileData(0);
 			if (pkProjectile && pkProjectile->GetExplosion()
-				&& pkProjectile->GetExplosion()->GetRadius() > *DAT_011cf3f0.Float()
-				&& pkProjectile->GetExplosion()->GetForce() > *DAT_011cea74.Float())
+				&& pkProjectile->GetExplosion()->GetRadius() > *fDangerousProjectileExplosionDamage.Float()
+				&& pkProjectile->GetExplosion()->GetForce() > *fDangerousProjectileExplosionRadius.Float())
 			{
 				return 0;
 			}
@@ -2717,7 +2735,7 @@ struct NiFixedString;
 BSFaceGenAnimationData* __cdecl Main_WorldRootCamera();
 NiAVObject* __fastcall TESObjectCELL_GetMarkerNode(TESObjectCELL*);
 NiFixedString* __cdecl get_g_AimSight();
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl PrjMax_00404010(float, float);
 
 struct FirePoint {
  float x,y,z;
@@ -2791,25 +2809,25 @@ struct FireNode {
  virtual void detach(FireNode*);
  FirePoint* NiAVObject_GetWorldTranslate();
  FirePoint* NiAVObject_GetWorldRotate();
- FireNode* FUN_0043b4a0(int);
+ FireNode* NiNode_GetAt(int);
  FireNode* NiNode_GetAtChecked(int);
- void FUN_00450f90(bool);
+ void NiAVObject_SetAppCulled(bool);
  FireNode* NiAVObject_GetParent();
  void SetName(void*);
- void SetRotate_0043fa80(void*);
+ void NiPointer_NiGeometryData_Destruct(void*);
  void UpdateProperties();
  void Update(struct FireUpdate&);
  void NiMatrix3_ToEulerAnglesZXY(float*,float*,float*);
 };
 struct FireExtra {
  bool HasEffect(int);
- bool FUN_004bd8d0(int,float*);
- int FUN_00726070();
+ bool HasModEffectActive(int,float*);
+ int BSstrcat_00726070();
  TESForm* CurrentObject();
 };
 struct FirePackage {
  int GetPackType();
- FireRef* GetLocationReference_00676140(FireRef*);
+ FireRef* GetLocationReference(FireRef*);
  struct FireUse* TESPackage_GetUseWeaponPackageData();
 };
 struct FireRef {
@@ -3193,10 +3211,10 @@ struct FireRef {
  bool Actor_GetIronSights();
  bool PlayerCharacter_IsActually3rdPerson();
  float Actor_GetGunSkill(int);
- void* FUN_008d6f30();
+ void* GetParentCell_008d6f30_2();
  FirePackage* GetCurrentPackage();
  char GetByteAtOffset1F8(); void SetByteAtOffset1F8(char);
- void FUN_00571b50();
+ void TESObjectREFR_RemoveWeapon();
 };
 struct FireProcess {
  virtual void unused000();
@@ -3549,7 +3567,7 @@ struct FireWeapon : TESObjectWEAP {
  void TESObjectWEAP_Fire(FireRef*);
  int GetWeaponType() const;
  FireNode* TESObjectWEAP_GetFireNode(FireNode*);
- bool FUN_004ad030();
+ bool GetFlag_004ad030();
  struct FireString* TESCasino_GetData();
  float TESObjectWEAP_GetMinSpreadDegrees(bool); float TESObjectWEAP_GetSpread(bool);
  bool TESObjectWEAP_IsThrownWeapon();
@@ -3562,21 +3580,21 @@ struct FireWeapon : TESObjectWEAP {
 };
 struct FireString { int GetModelLength(); };
 struct FireVats {
- int FUN_0044ddc0(); struct FireShot* VATS_GetCurrentAction();
- int FUN_00441110();
+ int GetFlags_0044ddc0_2(); struct FireShot* VATS_GetCurrentAction();
+ int GetMinLevel_00441110();
  void VATS_SetFirstProjectile(struct FireRefData*); void SetValue(struct FireRefData*);
 };
-extern FireVats DAT_011f2250;
+extern FireVats actorVats_011f2250;
 FirePoint* FireRefPosition(FireRef*);
-struct FirePositionRef { FirePoint* FUN_00436aa0(); const FirePoint& GetAngleOnReference() const; };
-extern FirePoint DAT_011a9484;
+struct FirePositionRef { FirePoint* GetAddTopicList_00436aa0(); const FirePoint& GetAngleOnReference() const; };
+extern FirePoint xkUp_011a9484;
 struct FireFace {
  struct FireTransform* NiAVObject_GetWorldRotate();
 };
-struct FireTransform { FirePoint ComputeValue_00524c40(const FirePoint&); };
+struct FireTransform { FirePoint position_00524c40(const FirePoint&); };
 
 struct FireSetting { float* Float(); unsigned char* Bool(); };
-extern FireSetting g_011c94a0, g_011c94b0, g_011ce23c;
+extern FireSetting bLaserSights, bAimSights, fGunReferenceSkill;
 struct FireSmart {
  FireNode* ptr;
  FireSmart(FireNode*); ~FireSmart();
@@ -3584,31 +3602,31 @@ struct FireSmart {
  FireSmart& operator=(FireNode*);
 };
 struct FireColor { float r,g,b,a; FireColor(float,float,float,float); };
-struct FireMatrix { float xx,xy,xz,yx,yy,yz,zx,zy,zz; FireMatrix(); void FUN_00524ac0(float); };
+struct FireMatrix { float xx,xy,xz,yx,yy,yz,zx,zy,zz; FireMatrix(); void NiMatrix3_MakeXRotation(float); };
 struct FireUpdate { float time; bool a,b; int flags; FireUpdate(float,bool,bool); };
 void* get_g_LaserSight();
 FireNode* BSTestObjects_CreateCylinder(float,float,float,int,int,FireColor*);
 void AddNoLightingPropertyRecurse(FireNode*);
-void FUN_00b57e30(FireNode*,int,int);
+void PrepareObject(FireNode*,int,int);
 void ImpactMixer_PlayGunshot(FireWeapon*,FireRef*,FireNode*,bool);
 
 struct FireTarget { bool CallHelperFoo(FirePoint*,FirePoint*); };
 struct FireList {
  virtual void ReportDiagnostic(); virtual void unused4(); virtual int type();
- FireRef* FUN_00726070();
+ FireRef* BSstrcat_00726070();
 };
 struct FireRefData {
  float GetFloatAtOffset68(); void SetWhich(int);
 };
-extern FireSetting originalRuntimeFloatSetting375, originalRuntimeFloatSetting393;
-float FUN_004b1550(FirePoint*);
-float NiASin_004b54c0(float);
+extern FireSetting fGrenadeHighArcSpeedPercentage, fNPCMaxGunWobbleAngle;
+float GetUnclampedZAngleFromVector(FirePoint*);
+float NiASin(float);
 
 
 FireNode* BSTestObjects_CreateBox(FirePoint*,FirePoint*,float,float,float,float,FireColor*,int);
 FirePoint ComputeTrajectory(FireRef*,FireRef*,int,FireRefData*,float,bool);
 FirePoint CombatUtilities_GetTargetFiringLocation(FireRef*,bool);
-void NiSinCos_004169a0(float,float&,float&);
+void NiSinCos(float,float&,float&);
 struct FireControls { void Controls_Rumble(float,float,int,int,int,int,int); };
 struct FireOS { FireControls* Main_GetControls(); };
 extern FireOS* g_osGlobals;
@@ -3620,21 +3638,21 @@ struct FireAmmoFlag { bool BGSAmmoForm_IsRockItLauncher(); };
 struct WeaponAmmoView { int field000; int field004; int field008; int field00c; int field010; int field014; int field018; int field01c; int field020; int field024; int field028; int field02c; int field030; int field034; int field038; int field03c; int field040; int field044; int field048; int field04c; int field050; int field054; int field058; int field05c; int field060; int field064; int field068; int field06c; int field070; int field074; int field078; int field07c; int field080; int field084; int field088; int field08c; int field090; int field094; int field098; int field09c; int field0a0; FireAmmoFlag ammoForm; };
 struct FireShot { int id; int field04; unsigned char ammo, special,field0a,field0b; FireRef* target; };
 struct FireUse { bool InterfaceManager_GetMenuMode(); unsigned char GetByteAt0D(); };
-extern FireRef* DAT_011f21f0;
-extern FireRef* DAT_011f21e8;
-extern FireRef* DAT_011f21ec;
-extern float DAT_011c9508;
+extern FireRef* g_pkPlayer9c9_011f21f0;
+extern FireRef* xpSpecialA;
+extern FireRef* xpSpecialB;
+extern float g_fAmmoUseAccumulator;
 bool ActionPoints_IsAttackAction(int);
 float RandomFloat(float,float);
-float sin_004e44b0(float);
+float PFSin(float);
 float FireCos(float);
 FireRefData* Projectile_Launch(FireRefData*,FireRef*,FireTarget*,FireWeapon*,FirePoint,float,float,FireNode*,FireRef*,bool,bool,float,float,int);
-extern FireSetting originalRuntimeFloatSetting538,originalRuntimeFloatSetting539;
+extern FireSetting fVATSShotBurstTime,fVATSShotLongBurstTime;
 float CombatFormulas_CalcDamageToWeapon(FireRef*);
 
 // Fires the weapon for the given reference: resolves ammo and muzzle, computes spread and aim, spawns projectiles per shot, and updates ammo counts and recoil.
 // @fnv 0x00523150
-// src: XBOX_PDB 0x00523150
+// src: XBOX_RETAIL_PDB 0x00523150
 // pdb: TESObjectWEAP::Fire | TESObjectWEAP.obj | retail, upstream name already matches, high
 // pdb params: apSource
 // pdb locals: psnd, soundHand, apMod, pactorAIProcess, pcombatController, bstranger, bUseSpreadMod, pweapon, cnumShots, faimLooking, fdriftRad, irealShots, pfireObject, bdoNoDamage, itotalProjectiles, pweaponItem, releasePoint, fskill, spcache, bisPlayer, pactor, pforcedTarget, bfakeShots, faimHeading ...
@@ -3664,15 +3682,15 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
   FireProcess* process39 = actor19 ? actor19->GetCurrentAIProcess() : 0;
   const int unusedResult10 = 0;
   FireExtra* extra13 = process39 ? process39->extra() : 0;
-  FirePoint position6 = actor19 ? *((FirePositionRef*)apSource)->FUN_00436aa0() + DAT_011a9484 * 96.0f : *((FirePositionRef*)apSource)->FUN_00436aa0();
+  FirePoint position6 = actor19 ? *((FirePositionRef*)apSource)->GetAddTopicList_00436aa0() + xkUp_011a9484 * 96.0f : *((FirePositionRef*)apSource)->GetAddTopicList_00436aa0();
   float pitch37 = actor19 ? actor19->GetLooking() : ((FirePositionRef*)apSource)->GetAngleOnReference().x;
   float yaw21 = actor19 ? actor19->heading(0) : ((FirePositionRef*)apSource)->GetAngleOnReference().z;
   FireNode* muzzle11 = 0;
   if (process39 && (GetWeaponType()==10 || GetWeaponType()==11 || GetWeaponType()==12 || GetWeaponType()==13)) {
    float unusedPad[18];
-   if (player12 && process39 && process39->weapons() && process39->weapons()->FUN_00726070()>1) {
+   if (player12 && process39 && process39->weapons() && process39->weapons()->BSstrcat_00726070()>1) {
     muzzle11 = process39->muzzle(_g_thePlayer->GetBipedAnim(_g_thePlayer->PlayerCharacter_Is3rdPerson()));
-    if (muzzle11 && muzzle11->node() && muzzle11->node()->NiNode_GetAtChecked(0)) muzzle11->node()->FUN_0043b4a0(0)->FUN_00450f90(true);
+    if (muzzle11 && muzzle11->node() && muzzle11->node()->NiNode_GetAtChecked(0)) muzzle11->node()->NiNode_GetAt(0)->NiAVObject_SetAppCulled(true);
    }
    muzzle11 = process39->muzzle(actor19->biped());
    if (muzzle11) position6 = *muzzle11->NiAVObject_GetWorldTranslate();
@@ -3682,16 +3700,16 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
    else muzzle11 = TESObjectWEAP_GetFireNode(player12 ? _g_thePlayer->PlayerCharacter_GetCurrentNode() : apSource->root());
    if (muzzle11) {
     position6 = *muzzle11->NiAVObject_GetWorldTranslate();
-    if (DAT_011f2250.FUN_0044ddc0()!=4 && actor19==_g_thePlayer && _g_thePlayer->Actor_GetIronSights() && TESCasino_GetData()->GetModelLength()) {
+    if (actorVats_011f2250.GetFlags_0044ddc0_2()!=4 && actor19==_g_thePlayer && _g_thePlayer->Actor_GetIronSights() && TESCasino_GetData()->GetModelLength()) {
      bool useFace2 = false;
-     if (FUN_004ad030()) {
+     if (GetFlag_004ad030()) {
       FireProcess* faceProcess = _g_thePlayer->GetCurrentAIProcess();
       if (faceProcess && faceProcess->extra() && faceProcess->extra()->HasEffect(14)) useFace2 = true;
      } else useFace2 = true;
      FireFace* face31 = (FireFace*)Main_WorldRootCamera();
      if (useFace2 && face31) {
       static FirePoint offset(0.0f,-5.0f,0.0f);
-      position6 = face31->NiAVObject_GetWorldRotate()->ComputeValue_00524c40(offset);
+      position6 = face31->NiAVObject_GetWorldRotate()->position_00524c40(offset);
      }
     }
     if (apSource && apSource==_g_thePlayer && !_g_thePlayer->PlayerCharacter_IsActually3rdPerson()) {
@@ -3701,7 +3719,7 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
      float roll4;
      ((FireNode*)muzzle11->NiAVObject_GetWorldRotate())->NiMatrix3_ToEulerAnglesZXY(&yaw21,&pitch37,&roll4);
     }
-    if (*g_011c94a0.Bool()) {
+    if (*bLaserSights.Bool()) {
      FireNode* root = muzzle11->node();
      if (!root) root = muzzle11->NiAVObject_GetParent()->node();
      if (root) {
@@ -3711,10 +3729,10 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
        marker = BSTestObjects_CreateCylinder(1,1,4096.0f,10,10,&color);
        ((FireNode*)marker)->SetName(get_g_LaserSight());
        FireMatrix rotation;
-       rotation.FUN_00524ac0(1.57079637f);
-       ((FireNode*)marker)->SetRotate_0043fa80(&rotation);
+       rotation.NiMatrix3_MakeXRotation(1.57079637f);
+       ((FireNode*)marker)->NiPointer_NiGeometryData_Destruct(&rotation);
        AddNoLightingPropertyRecurse(marker);
-       FUN_00b57e30(marker,0,0);
+       PrepareObject(marker,0,0);
        root->attach(marker,true);
        ((FireNode*)marker)->UpdateProperties();
        FireUpdate update(0,false,false);
@@ -3726,7 +3744,7 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
    }
   }
 
-  float accuracy5 = actor19 ? actor19->Actor_GetGunSkill(1) : *g_011ce23c.Float();
+  float accuracy5 = actor19 ? actor19->Actor_GetGunSkill(1) : *fGunReferenceSkill.Float();
   bool modSpread31 = false;
   if (actor19 && actor19->GetCurrentAIProcess() && extra13 && extra13->HasEffect(3)) modSpread31 = true;
   float spread50 = (TESObjectWEAP_GetMinSpreadDegrees(modSpread31) + TESObjectWEAP_GetSpread(modSpread31)*accuracy5) * 0.01745329238474369;
@@ -3744,10 +3762,10 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
      return;
     }
     FirePoint direction = targetPosition-position6;
-    yaw21 = FUN_004b1550(&direction);
-    pitch37 = -NiASin_004b54c0(direction.z/direction.Length());
-    if (*g_011c94b0.Bool()) {
-     FireNode* cellNode = (FireNode*)TESObjectCELL_GetMarkerNode((TESObjectCELL*)actor19->FUN_008d6f30());
+    yaw21 = GetUnclampedZAngleFromVector(&direction);
+    pitch37 = -NiASin(direction.z/direction.Length());
+    if (*bAimSights.Bool()) {
+     FireNode* cellNode = (FireNode*)TESObjectCELL_GetMarkerNode((TESObjectCELL*)actor19->GetParentCell_008d6f30_2());
      if (cellNode) {
       FireSmart cellMarker31(cellNode->find((void*)get_g_AimSight()));
       if ((FireNode*)cellMarker31) ((FireNode*)cellMarker31)->NiAVObject_GetParent()->detach(cellMarker31);
@@ -3764,27 +3782,27 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
     FireList* data = process39->data();
     if (data) {
      FireList* list = data;
-     FireRef* packageTarget = list->FUN_00726070();
+     FireRef* packageTarget = list->BSstrcat_00726070();
      if (!packageTarget) return;
      bool lob = false;
      FireRefData* projectile = GetOrFallback(0);
      if (projectile) {
-      float speed = projectile->GetFloatAtOffset68()*(lob ? *originalRuntimeFloatSetting375.Float() : 1.0f);
+      float speed = projectile->GetFloatAtOffset68()*(lob ? *fGrenadeHighArcSpeedPercentage.Float() : 1.0f);
       targetPosition = ComputeTrajectory(actor19,packageTarget,0,projectile,speed,lob);
      } else targetPosition = CombatUtilities_GetTargetFiringLocation(packageTarget,true);
      FirePoint direction = targetPosition-position6;
-     if (process39->package()->GetLocationReference_00676140(actor19)==packageTarget) {
+     if (process39->package()->GetLocationReference(actor19)==packageTarget) {
       direction.z=0;
-      NiSinCos_004169a0(actor19->heading(0),direction.x,direction.y);
+      NiSinCos(actor19->heading(0),direction.x,direction.y);
       direction *= 512.0f;
       targetPosition=position6+direction;
      }
-     yaw21=FUN_004b1550(&direction);
-     pitch37=-NiASin_004b54c0(direction.z/direction.Length());
+     yaw21=GetUnclampedZAngleFromVector(&direction);
+     pitch37=-NiASin(direction.z/direction.Length());
     }
    }
    float aim = actor19->Actor_GetGunSkill(2);
-   spread50 += aim * *originalRuntimeFloatSetting393.Float() * 0.01745329238474369;
+   spread50 += aim * *fNPCMaxGunWobbleAngle.Float() * 0.01745329238474369;
    processSpread1 = actor19->GetCurrentAIProcess()->spread();
    spread50 += processSpread1;
   }
@@ -3804,7 +3822,7 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
   int projectileCount11 = GetDamageForActor(false,false,(Actor*)actor19) * shots14;
   int usedAmmo26=unusedResult10;
   FireSmart lastNode23(0);
-  if (DAT_011f2250.FUN_0044ddc0()==4 && actor19==DAT_011f21f0) shot16=DAT_011f2250.VATS_GetCurrentAction();
+  if (actorVats_011f2250.GetFlags_0044ddc0_2()==4 && actor19==g_pkPlayer9c9_011f21f0) shot16=actorVats_011f2250.VATS_GetCurrentAction();
   bool aimed26=false;
   unsigned char specialFlag19=0;
   FirePackage* package3 = actor19 ? actor19->GetCurrentPackage() : 0;
@@ -3817,18 +3835,18 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
   if (actor19 && process39) process39->shotsCount(projectileCount11);
   bool vatTarget22=false;
   FireRef* aimTarget25=0;
-  if (shot16 && actor19 && (actor19==DAT_011f21e8 || actor19==DAT_011f21ec)) {
+  if (shot16 && actor19 && (actor19==xpSpecialA || actor19==xpSpecialB)) {
    vatTarget22=true; aimed26=true; aimTarget25=shot16->target;
   }
   if (aimed26 && !vatTarget22) {
    FireList* data=process39->data();
    if (data && data->type()==16) {
     FireList* list=data;
-    aimTarget25=list->FUN_00726070();
+    aimTarget25=list->BSstrcat_00726070();
    }
   }
   while (shots14) {
-   bool useSpecial62 = specialAmmo35 && ((DAT_011c9508<0.0 && shot16->special>0) || !shot16->ammo);
+   bool useSpecial62 = specialAmmo35 && ((g_fAmmoUseAccumulator<0.0 && shot16->special>0) || !shot16->ammo);
    bool firstProjectile43=true;
    FireRefData* spawned19=0;
    unsigned char count3=GetDamageForActor(split2,false,(Actor*)actor19);
@@ -3840,7 +3858,7 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
     if (!aimed26) {
      float radius=RandomFloat(0,spread50);
      float angle=RandomFloat(0,6.28318548f);
-     pitchOffset13=sin_004e44b0(angle)*radius;
+     pitchOffset13=PFSin(angle)*radius;
      yawOffset5=FireCos(angle)*radius;
      shotPitch5+=pitchOffset13;
      shotYaw16+=yawOffset5;
@@ -3849,7 +3867,7 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
     if (apSource->isActor()) shooter2=apSource;
     spawned19=Projectile_Launch(GetOrFallback(shooter2),apSource,target20,this,position6,shotYaw16,shotPitch5,lastNode23,aimTarget25,aimed26,(bool)(specialFlag19 || useSpecial62),yawOffset5,pitchOffset13,0);
     if (shot16 && (shot16->ammo || shot16->special) && ActionPoints_IsAttackAction(shot16->id) && !useSpecial62) {
-     if (!GetIsAutomaticWeapon() || (!DAT_011f2250.FUN_00441110() && GetIsAutomaticWeapon())) DAT_011f2250.VATS_SetFirstProjectile(spawned19);
+     if (!GetIsAutomaticWeapon() || (!actorVats_011f2250.GetMinLevel_00441110() && GetIsAutomaticWeapon())) actorVats_011f2250.VATS_SetFirstProjectile(spawned19);
     }
     if (!firstProjectile43) spawned19->SetWhich(0);
     else firstProjectile43=false;
@@ -3863,10 +3881,10 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
      if (ammoPerShot<1) ammoPerShot=1;
      shot16->ammo-=ammoPerShot;
     }
-    float ratio=*originalRuntimeFloatSetting538.Float()/BSMAX_00404010(*originalRuntimeFloatSetting538.Float(),*originalRuntimeFloatSetting539.Float());
-    DAT_011c9508+=ratio;
-    if (DAT_011c9508>=ratio) DAT_011c9508-=1.0;
-    if (!useSpecial62 && !shot16->ammo) DAT_011f2250.SetValue(spawned19);
+    float ratio=*fVATSShotBurstTime.Float()/PrjMax_00404010(*fVATSShotBurstTime.Float(),*fVATSShotLongBurstTime.Float());
+    g_fAmmoUseAccumulator+=ratio;
+    if (g_fAmmoUseAccumulator>=ratio) g_fAmmoUseAccumulator-=1.0;
+    if (!useSpecial62 && !shot16->ammo) actorVats_011f2250.SetValue(spawned19);
    }
    --shots14;
   }
@@ -3876,7 +3894,7 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
     FireProcess* playerProcess=_g_thePlayer->GetCurrentAIProcess();
     if (playerProcess && playerProcess->extra()) {
      float chance1=0;
-     if (playerProcess->extra()->FUN_004bd8d0(5,&chance1)) {
+     if (playerProcess->extra()->HasModEffectActive(5,&chance1)) {
       _g_thePlayer->SetByteAtOffset1F8(_g_thePlayer->GetByteAtOffset1F8()+usedAmmo26);
       const int threshold=4;
       if (_g_thePlayer->GetByteAtOffset1F8()>=threshold) {
@@ -3889,10 +3907,10 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
    actor19->count(usedAmmo26-savedAmmo);
   }
   if ((process39 && GetWeaponType()==10) || GetWeaponType()==11 || GetWeaponType()==12 || GetWeaponType()==13) {
-   if (!process39->weapons() || process39->weapons()->FUN_00726070()<=0) actor19->FUN_00571b50();
+   if (!process39->weapons() || process39->weapons()->BSstrcat_00726070()<=0) actor19->TESObjectREFR_RemoveWeapon();
    else if (muzzle11) {
     FireNode* child=muzzle11->node()->NiNode_GetAtChecked(0);
-    if (child) child->FUN_00450f90(true);
+    if (child) child->NiAVObject_SetAppCulled(true);
    }
   }
   lastNode23=0;
@@ -3910,10 +3928,10 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
 }
 
 // @fnv 0x004169a0
-// src: XBOX_PDB 0x004169a0
+// src: XBOX_DEBUG_PDB 0x004169a0
 // pdb: NiSinCos | TESObjectWEAP.obj | debug, call graph, medium
 // pdb params: fRadians, fSin, fCos
-void __cdecl NiSinCos_004169a0(float fRadians, float& fSin, float& fCos)
+void __cdecl NiSinCos(float fRadians, float& fSin, float& fCos)
 {
     float s, c;
     __asm {
@@ -3926,24 +3944,24 @@ void __cdecl NiSinCos_004169a0(float fRadians, float& fSin, float& fCos)
     fCos = c;
 }
 
-namespace fnv_00524db0 {
+namespace fnv_ExpelShellCasing {
 struct P12 {
     float x, y, z;
-    void FUN_006815c0();
+    void GetItem_Class_006815c0();
     void SubtractIntoVector(P12*, P12*);
-    double FUN_00457990();
+    double Length_00457990();
     P12* SetComponents(float, float, float);
-    void ComputeValue_0063c8a0(P12*);
+    void AddTo_0063c8a0(P12*);
     void ScaleComponents(float);
 };
 struct Mat36 { float m00, m01, m02, m10, m11, m12, m20, m21, m22; };
-struct Sub461130 {
+struct NiMatrix3_Sub {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     void NiMatrix3_GetCol(int, P12*);
-    P12* FUN_004b4500(P12*, P12*);
+    P12* Transform_004b4500(P12*, P12*);
 };
 struct GetterBase { P12* NiAVObject_GetWorldTranslate(); };
-struct NodeObj : GetterBase { Sub461130* NiAVObject_GetWorldRotate(); };
+struct NodeObj : GetterBase { NiMatrix3_Sub* NiAVObject_GetWorldRotate(); };
 struct SubA {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -3951,7 +3969,7 @@ struct SubA {
     virtual void Unk_03();
     virtual void Unk_04();
     virtual int vfn_14();
-    unsigned int FUN_0048cee0();
+    unsigned int GetModelLength();
 };
 struct Param {
     virtual void Unk_00();
@@ -4071,48 +4089,48 @@ struct Param {
     virtual void Unk_72();
     virtual void Unk_73();
     virtual void* Unk_74();
-    int FUN_009306d0();
-    void* FUN_008d6f30();
+    int GetCharController_009306d0();
+    void* GetParentCell_008d6f30_2();
     void* PlayerCharacter_GetCurrentNode();
     bool PlayerCharacter_Is3rdPerson();
 };
-extern Param* DAT_011dea3c;
-struct SettingObj { float* Setting_Float_00403e20(); };
-extern SettingObj DAT_011cf57c;
-extern SettingObj DAT_011cf4b0;
-extern SettingObj DAT_011cf498;
-extern SettingObj DAT_011ce0e4;
-extern SettingObj DAT_011cf1d4;
-extern SettingObj DAT_011ce7c0;
+extern Param* g_thePlayer_011dea3c_2;
+struct SettingObj { float* Float_00403e20(); };
+extern SettingObj fGunShellCameraDistance;
+extern SettingObj fGunShellDirectionRandomize;
+extern SettingObj fGunShellEjectSpeed;
+extern SettingObj fGunShellRotateRandomize;
+extern SettingObj fGunShellRotateSpeed;
+extern SettingObj fGunShellLifetime;
 struct Obj2250 { bool VATS_IsInVats(); };
-extern Obj2250 DAT_011f2250;
-extern float DAT_0101e704;
-extern float DAT_010162c0;
-extern P12 DAT_011a946c;
-extern char DAT_0102cb00;
+extern Obj2250 actorVats_011f2250;
+extern float kFloat_128_0101e704;
+extern float kFloat_2_010162c0;
+extern P12 g_kOBUnitX_011a946c;
+extern char str_ShellCasingNode;
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 struct XObj {
     static void* __cdecl operator new(unsigned int size) { return Object_DispatchCommandFour(size); } static void operator delete(void*, unsigned int);
     void* pEffect; void* pSource; void* pTransform; unsigned int flags; float intensity; float x; float y; float z; unsigned int lifetime;
     XObj(void*, float, int, Param*, P12*, Mat36*, P12*, P12*, float, int, int);
-    void FUN_007e6580(int);
+    void SetIsForegroundEffect(int);
 };
 BSFaceGenAnimationData* __cdecl Main_WorldRootCamera();
 bool __cdecl Main_GetSceneIsComplex();
 NodeObj* __cdecl BSUtilities_GetObjectByName(void*, const char*);
 bool __cdecl PointInFrustum(P12, BSFaceGenAnimationData*, float);
-float __cdecl FUN_00476b70(float, float);
-void __cdecl FUN_00458620(P12*, int);
+float __cdecl RandomFloat_00476b70(float, float);
+void __cdecl SetNiPoint3FromHkVector4_00458620(P12*, int);
 float __cdecl BSMIN(float, float);
 void __cdecl NiPoint3_UnitizeVector(P12*);
 struct ThisObj {
-    SubA* FUN_004600d0();
+    SubA* GetMediaLocationControllerList();
     void TESObjectWEAP_ExpelShellCasing(Param* apSource);
 };
 
 // Creates an XObj using node data, settings, and a call on param when the conditions pass.
 // @fnv 0x00524db0
-// src: XBOX_RETAIL_PDB 0x00524db0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00524db0
 // pdb: TESObjectWEAP::ExpelShellCasing | TESObjectWEAP.obj | retail, string-set bridge, high
 // pdb params: apSource
 // pdb locals: pfireNode, pactor, p3d, bshootCasing, distance, shellAngularVelocity, pfilename, shellLocation, shellRotation, shellLinearVelocity, flower, fupper, actorVelocity, force, angle
@@ -4120,7 +4138,7 @@ void ThisObj::TESObjectWEAP_ExpelShellCasing(Param* apSource)
 {
     if (apSource != 0) {
     if (apSource->Unk_40()) {
-    if (this->FUN_004600d0()->FUN_0048cee0() > 0) {
+    if (this->GetMediaLocationControllerList()->GetModelLength() > 0) {
     if (!Main_GetSceneIsComplex()) {
     P12 bufC3;
     P12 tempBCz;
@@ -4144,43 +4162,43 @@ void ThisObj::TESObjectWEAP_ExpelShellCasing(Param* apSource)
     Param* paramHome8;
     void* pR;
     paramHome8 = apSource;
-    pR = (paramHome8 == DAT_011dea3c) ? DAT_011dea3c->PlayerCharacter_GetCurrentNode() : paramHome8->Unk_74();
-    node3 = BSUtilities_GetObjectByName(pR, (const char*)&DAT_0102cb00);
+    pR = (paramHome8 == g_thePlayer_011dea3c_2) ? g_thePlayer_011dea3c_2->PlayerCharacter_GetCurrentNode() : paramHome8->Unk_74();
+    node3 = BSUtilities_GetObjectByName(pR, (const char*)&str_ShellCasingNode);
     if (node3 != 0) {
     flag7 = true;
-    if (!PointInFrustum(*node3->NiAVObject_GetWorldTranslate(), Main_WorldRootCamera(), DAT_0101e704))
+    if (!PointInFrustum(*node3->NiAVObject_GetWorldTranslate(), Main_WorldRootCamera(), kFloat_128_0101e704))
         flag7 = false;
     node3->NiAVObject_GetWorldTranslate()->SubtractIntoVector(&aVec24, (P12*)&((NiAVObject*)Main_WorldRootCamera())->NiAVObject_GetWorldTranslate());
-    if (aVec24.FUN_00457990() > *DAT_011cf57c.Setting_Float_00403e20())
+    if (aVec24.Length_00457990() > *fGunShellCameraDistance.Float_00403e20())
         flag7 = false;
     if (flag7) {
-    dword4 = this->FUN_004600d0()->vfn_14();
+    dword4 = this->GetMediaLocationControllerList()->vfn_14();
     point1 = *node3->NiAVObject_GetWorldTranslate();
     matTmp = *(Mat36*)node3->NiAVObject_GetWorldRotate();
-    obj34.FUN_006815c0();
+    obj34.GetItem_Class_006815c0();
     node3->NiAVObject_GetWorldRotate()->NiMatrix3_GetCol(2, &obj34);
-    f7c5 = -*DAT_011cf4b0.Setting_Float_00403e20();
-    f9 = *DAT_011cf4b0.Setting_Float_00403e20();
-    obj34.ComputeValue_0063c8a0(tempBCz.SetComponents(FUN_00476b70(f7c5, f9), FUN_00476b70(f7c5, f9), FUN_00476b70(f7c5, f9)));
-    obj34.ScaleComponents(*DAT_011cf498.Setting_Float_00403e20());
-    if (paramHome8->FUN_009306d0()) {
-        ob88.FUN_006815c0();
-        FUN_00458620(&ob88, paramHome8->FUN_009306d0() + 0x4f0);
-        obj34.ComputeValue_0063c8a0(&ob88);
+    f7c5 = -*fGunShellDirectionRandomize.Float_00403e20();
+    f9 = *fGunShellDirectionRandomize.Float_00403e20();
+    obj34.AddTo_0063c8a0(tempBCz.SetComponents(RandomFloat_00476b70(f7c5, f9), RandomFloat_00476b70(f7c5, f9), RandomFloat_00476b70(f7c5, f9)));
+    obj34.ScaleComponents(*fGunShellEjectSpeed.Float_00403e20());
+    if (paramHome8->GetCharController_009306d0()) {
+        ob88.GetItem_Class_006815c0();
+        SetNiPoint3FromHkVector4_00458620(&ob88, paramHome8->GetCharController_009306d0() + 0x4f0);
+        obj34.AddTo_0063c8a0(&ob88);
     }
-    obj14.FUN_006815c0();
-    vecA0 = DAT_011a946c;
-    _fa8 = -*DAT_011ce0e4.Setting_Float_00403e20();
-    f8c2 = *DAT_011ce0e4.Setting_Float_00403e20();
-    vecA0.ScaleComponents(1.0f + FUN_00476b70(_fa8, f8c2));
+    obj14.GetItem_Class_006815c0();
+    vecA0 = g_kOBUnitX_011a946c;
+    _fa8 = -*fGunShellRotateRandomize.Float_00403e20();
+    f8c2 = *fGunShellRotateRandomize.Float_00403e20();
+    vecA0.ScaleComponents(1.0f + RandomFloat_00476b70(_fa8, f8c2));
     NiPoint3_UnitizeVector(&vecA0);
-    temp6.SetComponents(*DAT_011cf1d4.Setting_Float_00403e20() * vecA0.x, 0.0f, *DAT_011cf1d4.Setting_Float_00403e20() * vecA0.z);
-    obj14 = *node3->NiAVObject_GetWorldRotate()->FUN_004b4500(&bufC3, &temp6);
-    if (paramHome8 == DAT_011dea3c && !DAT_011dea3c->PlayerCharacter_Is3rdPerson() && !DAT_011f2250.VATS_IsInVats()) {
-        qA7 = new XObj(apSource->FUN_008d6f30(), BSMIN(*DAT_011ce7c0.Setting_Float_00403e20(), DAT_010162c0), dword4, apSource, &point1, &matTmp, &obj34, &obj14, 1.0f, 0, 1);
-        qA7->FUN_007e6580(1);
+    temp6.SetComponents(*fGunShellRotateSpeed.Float_00403e20() * vecA0.x, 0.0f, *fGunShellRotateSpeed.Float_00403e20() * vecA0.z);
+    obj14 = *node3->NiAVObject_GetWorldRotate()->Transform_004b4500(&bufC3, &temp6);
+    if (paramHome8 == g_thePlayer_011dea3c_2 && !g_thePlayer_011dea3c_2->PlayerCharacter_Is3rdPerson() && !actorVats_011f2250.VATS_IsInVats()) {
+        qA7 = new XObj(apSource->GetParentCell_008d6f30_2(), BSMIN(*fGunShellLifetime.Float_00403e20(), kFloat_2_010162c0), dword4, apSource, &point1, &matTmp, &obj34, &obj14, 1.0f, 0, 1);
+        qA7->SetIsForegroundEffect(1);
     } else {
-        qB7 = new XObj(apSource->FUN_008d6f30(), *DAT_011ce7c0.Setting_Float_00403e20(), dword4, apSource, &point1, &matTmp, &obj34, &obj14, 1.0f, 0, 1);
+        qB7 = new XObj(apSource->GetParentCell_008d6f30_2(), *fGunShellLifetime.Float_00403e20(), dword4, apSource, &point1, &matTmp, &obj34, &obj14, 1.0f, 0, 1);
     }
     }
     }
@@ -4189,5 +4207,5 @@ void ThisObj::TESObjectWEAP_ExpelShellCasing(Param* apSource)
     }
     }
 }
-}  // namespace fnv_00524db0
+}  // namespace fnv_ExpelShellCasing
 

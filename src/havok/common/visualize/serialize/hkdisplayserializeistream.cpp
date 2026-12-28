@@ -37,7 +37,7 @@ hkDisplaySerializeIStream* __fastcall ConstructDisplaySerializeIStream(
 }
 
 // @fnv 0x00ddac60
-// src: HAVOK_LIB 0x00ddac60
+// src: XBOX_RETAIL_PDB 0x00ddac60
 // pdb: hkDisplaySerializeIStream::readQuadVector4 | hkDisplaySerializeIStream.obj | retail, upstream name already matches, high
 // pdb params: v
 __declspec(noinline) void hkDisplaySerializeIStream::readQuadVector4(hkVector4& v)
@@ -65,7 +65,7 @@ __declspec(noinline) void __fastcall ReadDisplayTriangle(hkDisplaySerializeIStre
 typedef void (__thiscall* DisplayTriangleReader)(hkDisplaySerializeIStream*, void*);
 
 // @fnv 0x00ddacd0
-// src: HAVOK_LIB 0x00ddacd0
+// src: XBOX_RETAIL_PDB 0x00ddacd0
 // pdb: hkDisplaySerializeIStream::readGeometry | hkDisplaySerializeIStream.obj | retail, upstream name already matches, high
 // pdb params: g
 void hkDisplaySerializeIStream::readGeometry(hkGeometry* g)
@@ -158,7 +158,7 @@ void hkDisplaySerializeIStream::readTransform(hkTransform* t)
     t->m_rotation.hkRotation_set(reinterpret_cast<const hkQuaternion&>(destination));
 }
 
-// Reads three 4-byte integers via FUN_00dd8fe0 and stores them sequentially into the output buffer.
+// Reads three 4-byte integers via readArrayGeneric and stores them sequentially into the output buffer.
 // @fnv 0x00ddac00
 // pdb: hkDisplaySerializeIStream::readTriangle | hkDisplaySerializeIStream.obj | retail, object-file run extension, low
 // pdb params: ti

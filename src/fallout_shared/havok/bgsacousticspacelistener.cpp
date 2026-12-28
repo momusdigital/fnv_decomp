@@ -8,12 +8,12 @@
 
 void __cdecl _Deallocate(void* ptr);
 
-// Calls FUN_0061f5d0, then frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls BGSAcousticSpaceListener_Destruct, then frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x0061f5a0
 // pdb: BGSAcousticSpaceListener::`scalar deleting destructor' | BGSAcousticSpaceListener.obj | retail, vtable slot, high
 void* __thiscall BGSAcousticSpaceListener::Destroy(unsigned int flags)
 {
-    FUN_0061f5d0();
+    BGSAcousticSpaceListener_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -25,7 +25,7 @@ struct Flt
 };
 
 // @fnv 0x0061f6c0
-// src: XBOX_PDB 0x0061f6c0
+// src: XBOX_DEBUG_PDB 0x0061f6c0
 // pdb: PlayerCharacter::QCameraRigidBody | BGSAcousticSpaceListener.obj | debug, upstream name already matches, high
 unsigned int PlayerCharacter::QCameraRigidBody()
 {
@@ -38,7 +38,7 @@ struct SoundPlaybackManager
     static void __cdecl ClearAcousticSpace(BGSAcousticSpace*);
 };
 // @fnv 0x0061f8e0
-// src: COMMUNITY 0x0061f8e0
+// src: XBOX_RETAIL_PDB 0x0061f8e0
 // pdb: BGSAcousticSpaceListener::DequeueAllRemovals | BGSAcousticSpaceListener.obj | retail, upstream name already matches, high
 // pdb params: abDoRemoval
 // pdb locals: iter, icount, pref
@@ -56,12 +56,13 @@ void BGSAcousticSpaceListener::DequeueAllRemovals(bool abDoRemoval)
 }
 
 extern PlayerCharacter* _g_thePlayer;
-struct W_0043b4f0
+struct bhkWorldObject_W
 {
     unsigned int GetSourceFilesFromObject();
 };
 TESObjectREFR* __cdecl TESHavokUtilities_FindCollidableRef(void*);
 // @fnv 0x0061f7b0
+// src: XBOX_RETAIL_PDB 0x0061f7b0
 // pdb: BGSAcousticSpaceListener::contactPointRemovedCallback | BGSAcousticSpaceListener.obj | retail, vtable slot, high
 // pdb params: CPoint
 // pdb locals: pAcousticSpaceLeft, apTestRef
@@ -71,7 +72,7 @@ bool BGSAcousticSpaceListener::CheckAcousticSpaceListener(RootContactPoint* CPoi
     if (_g_thePlayer->PlayerCharacter_Is3rdPerson())
     {
         if (CPoint->m_pRootCollidableB ==
-            reinterpret_cast<void*>(reinterpret_cast<W_0043b4f0*>(_g_thePlayer->QCameraRigidBody())
+            reinterpret_cast<void*>(reinterpret_cast<bhkWorldObject_W*>(_g_thePlayer->QCameraRigidBody())
                 ->GetSourceFilesFromObject()))
             apTestRef = TESHavokUtilities_FindCollidableRef((void*)CPoint->m_pRootCollidableA);
     }
@@ -92,6 +93,7 @@ bool BGSAcousticSpaceListener::CheckAcousticSpaceListener(RootContactPoint* CPoi
 }
 
 // @fnv 0x0061f940
+// src: XBOX_RETAIL_PDB 0x0061f940
 // pdb: BGSAcousticSpaceListener::Update | BGSAcousticSpaceListener.obj | retail, vtable slot, high
 // pdb params: afTime
 // pdb locals: iter, bloop, icount, pref
@@ -131,6 +133,7 @@ struct TgtOps
     void* GetSourceFiles();
 };
 // @fnv 0x0061f630
+// src: XBOX_RETAIL_PDB 0x0061f630
 // pdb: BGSAcousticSpaceListener::entityRemovedCallback | BGSAcousticSpaceListener.obj | retail, vtable slot, high
 // pdb params: apEntity
 // pdb locals: apTestRef
@@ -141,7 +144,7 @@ void BGSAcousticSpaceListener::CheckPlayerReference(TESObjectREFR* apEntity)
     if (_g_thePlayer->PlayerCharacter_Is3rdPerson())
     {
         if (((TgtOps*)apEntity)->GetSourceFiles() ==
-            (void*)((W_0043b4f0*)(_g_thePlayer->QCameraRigidBody()))->GetSourceFilesFromObject())
+            (void*)((bhkWorldObject_W*)(_g_thePlayer->QCameraRigidBody()))->GetSourceFilesFromObject())
             SoundPlaybackManager::ClearAcousticSpace(0);
     }
     else
@@ -152,7 +155,7 @@ void BGSAcousticSpaceListener::CheckPlayerReference(TESObjectREFR* apEntity)
     }
 }
 
-struct FUN_0082eae0_shell
+struct FalloutAudio
 {
     static void __cdecl SetAcousticSpace(BGSAcousticSpace*);
 };
@@ -163,6 +166,7 @@ struct FNV_GetObjectReference_shell
 };
 
 // @fnv 0x0061f6e0
+// src: XBOX_RETAIL_PDB 0x0061f6e0
 // pdb: BGSAcousticSpaceListener::contactPointAddedCallback | BGSAcousticSpaceListener.obj | retail, vtable slot, high
 // pdb params: CPoint
 // pdb locals: pAcousticSpaceEntered, apTestRef
@@ -172,7 +176,7 @@ bool __thiscall BGSAcousticSpaceListener::CheckAcousticSpaceEntered(RootContactP
 
     if (_g_thePlayer->PlayerCharacter_Is3rdPerson())
     {
-        if (CPoint->m_pRootCollidableB == reinterpret_cast<void*>(reinterpret_cast<W_0043b4f0*>(_g_thePlayer->QCameraRigidBody())->GetSourceFilesFromObject()))
+        if (CPoint->m_pRootCollidableB == reinterpret_cast<void*>(reinterpret_cast<bhkWorldObject_W*>(_g_thePlayer->QCameraRigidBody())->GetSourceFilesFromObject()))
         {
             pAcousticSpaceRef = TESHavokUtilities_FindCollidableRef((void*)CPoint->m_pRootCollidableA);
         }
@@ -190,7 +194,7 @@ bool __thiscall BGSAcousticSpaceListener::CheckAcousticSpaceEntered(RootContactP
     {
         if (!bBufferRemovalOperations || !BGSAcousticSpaceListener_DequeueRemoval(pAcousticSpaceRef, false))
         {
-            FUN_0082eae0_shell::SetAcousticSpace(
+            FalloutAudio::SetAcousticSpace(
                 reinterpret_cast<FNV_GetObjectReference_shell*>(pAcousticSpaceRef)->_FNV_GetObjectReference());
         }
         return true;
@@ -201,41 +205,42 @@ bool __thiscall BGSAcousticSpaceListener::CheckAcousticSpaceEntered(RootContactP
 
 // Destructor of the class; the body is empty, so the compiler-generated member destructors run.
 // @fnv 0x0061f5d0
+// src: XBOX_RETAIL_PDB 0x0061f5d0
 // pdb: BGSAcousticSpaceListener::~BGSAcousticSpaceListener | BGSAcousticSpaceListener.obj | retail, upstream name already matches, high
 BGSAcousticSpaceListener::~BGSAcousticSpaceListener()
 {}
 
-struct S_00620260_A
+struct BGSZoneTargetListener_A
 {
     virtual void vfn_00();
 };
-struct S_00620260_B
+struct BGSZoneTargetListener_B
 {
-    void FUN_006ecd40(S_00620260_B* other);
+    void Initialize_006ecd40(BGSZoneTargetListener_B* other);
 };
-struct S_00620260_T : S_00620260_A, S_00620260_B
+struct ZoneEntry : BGSZoneTargetListener_A, BGSZoneTargetListener_B
 {
-    S_00620260_T* FindDerivedByKey(int b);
+    ZoneEntry* FindDerivedByKey(int b);
 };
-struct S_00620260_C
+struct BGSZoneTargetListener
 {
     virtual void vfn_00();
-    virtual S_00620260_T* vfn_04(int a, int b);
-    S_00620260_T* cur;
-    S_00620260_T* BGSZoneTargetListener_AddZone(int apZone, int apCol);
+    virtual ZoneEntry* vfn_04(int a, int b);
+    ZoneEntry* cur;
+    ZoneEntry* BGSZoneTargetListener_AddZone(int apZone, int apCol);
 };
 // @fnv 0x00620260
-// src: COMMUNITY 0x00620260
+// src: XBOX_RETAIL_PDB 0x00620260
 // pdb: BGSZoneTargetListener::AddZone | BGSZoneTargetListener.obj | retail, upstream name already matches, high
 // pdb params: apZone, apCol
 // pdb locals: pt
-S_00620260_T* S_00620260_C::BGSZoneTargetListener_AddZone(int apZone, int apCol)
+ZoneEntry* BGSZoneTargetListener::BGSZoneTargetListener_AddZone(int apZone, int apCol)
 {
-    S_00620260_T* r = cur ? cur->FindDerivedByKey(apCol) : 0;
+    ZoneEntry* r = cur ? cur->FindDerivedByKey(apCol) : 0;
     if (!r)
     {
         r = vfn_04(apZone, apCol);
-        r->FUN_006ecd40(cur);
+        r->Initialize_006ecd40(cur);
         cur = r;
     }
     return r;

@@ -36,6 +36,7 @@ inline void NiBinaryStream::Write(void* buffer, unsigned int bytes)
 
 // Calls the base LoadBinary, then reads 8 bytes from the stream's input into the interpolator's data.
 // @fnv 0x00a51400
+// src: XBOX_RETAIL_PDB 0x00a51400
 // pdb: NiBSplineCompPoint3Interpolator::LoadBinary | NiBSplineCompPoint3Interpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiBSplineCompPoint3Interpolator::LoadBinary(NiStream& kStream)
@@ -55,6 +56,7 @@ void* __cdecl NiBSplineCompPoint3Interpolator_GetRTTI()
 }
 
 // @fnv 0x00a51230
+// src: XBOX_RETAIL_PDB 0x00a51230
 // pdb: NiBSplineCompPoint3Interpolator::IsEqual | NiBSplineCompPoint3Interpolator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest, ui
@@ -73,17 +75,17 @@ bool __fastcall NiBSplineCompPoint3Interpolator_IsEqual(NiBSplineCompPoint3Inter
     return true;
 }
 
-void __stdcall FUN_00a50960(StrArr*);
-char* __cdecl _FUN_00a7d330(const char*);
-// Grows the string array if it is full, then appends the string returned by _FUN_00a7d330(g_011f4014) at the current size index.
+void __stdcall NiBSplinePoint3Interpolator_GetViewerStrings(StrArr*);
+char* __cdecl NiGetViewerString_00a7d330(const char*);
+// Grows the string array if it is full, then appends the string returned by NiGetViewerString_00a7d330(g_011f4014) at the current size index.
 // @fnv 0x00a51480
-// src: XBOX_PDB 0x00a51480
+// src: XBOX_RETAIL_PDB 0x00a51480
 // pdb: NiBSplineCompPoint3Interpolator::GetViewerStrings | NiBSplineCompPoint3Interpolator.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiBSplineCompPoint3Interpolator_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a50960(pkStrings);
-    char* pszStr = _FUN_00a7d330((const char*)NiBSplineCompPoint3Interpolator_ms_RTTI);
+    NiBSplinePoint3Interpolator_GetViewerStrings(pkStrings);
+    char* pszStr = NiGetViewerString_00a7d330((const char*)NiBSplineCompPoint3Interpolator_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMax = pkStrings->m_usMaxSize;
     if (uiSize >= uiMax)
@@ -119,6 +121,7 @@ bool __fastcall NiBSplineCompPoint3Interpolator_EvaluateSplineAtTime(NiBSplineCo
 
 // Saves the base point3 interpolator and the two compression parameters.
 // @fnv 0x00a51440
+// src: XBOX_RETAIL_PDB 0x00a51440
 // pdb: NiBSplineCompPoint3Interpolator::SaveBinary | NiBSplineCompPoint3Interpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void __fastcall NiBSplineCompPoint3Interpolator_SaveBinary(NiBSplineCompPoint3Interpolator* self, void*, NiStream& stream)
@@ -128,7 +131,7 @@ void __fastcall NiBSplineCompPoint3Interpolator_SaveBinary(NiBSplineCompPoint3In
     pBinaryStream->Write(&self->m_afCompScalars, 8);
 }
 
-const float DAT_01099a1c = 3.402823466e+38f;
+const float kInvalidSplinePoint3Scalar = 3.402823466e+38f;
 extern const void* NiBSplineCompPoint3Interpolator_vtable[];
 
 // Allocates a compressed point3 interpolator and copies its base and compression fields.
@@ -148,7 +151,7 @@ NiBSplineCompPoint3Interpolator* __fastcall NiBSplineCompPoint3Interpolator_Clon
     }
     if (pNew)
     {
-        pNew->m_fDecodeScale = pNew->m_afCompScalars = DAT_01099a1c;
+        pNew->m_fDecodeScale = pNew->m_afCompScalars = kInvalidSplinePoint3Scalar;
     }
     else
     {

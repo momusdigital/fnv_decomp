@@ -135,6 +135,7 @@ void MagicItem::MagicItemInitItem(TESForm* apForm)
 }
 
 // @fnv 0x0040b470
+// src: XBOX_RETAIL_PDB 0x0040b470
 // pdb: MagicItem::IsLoaded | MagicItem.obj | retail, upstream name already matches, high
 // pdb locals: plist, pavEffectSetting, pitem, pes
 bool MagicItem::IsLoaded()
@@ -160,6 +161,7 @@ bool MagicItem::IsLoaded()
 
 // Scans the effect list for the best non-detrimental effect by range then cost and returns its EffectSetting, or null if none.
 // @fnv 0x0040a300
+// src: XBOX_RETAIL_PDB 0x0040a300
 // pdb: MagicItem::GetAVEffect | MagicItem.obj | retail, call graph, high
 // pdb params: aeRange
 // pdb locals: plist, erange, pavEffect, imaxCost, pitem, ithisCost, ethisRange
@@ -202,6 +204,7 @@ EffectSetting* MagicItem::GetEffectSettingForRange(MagicSystem::Range aeRange)
 }
 
 // @fnv 0x0040b6b0
+// src: XBOX_RETAIL_PDB 0x0040b6b0
 // pdb: MagicItem::IsLoading | MagicItem.obj | retail, upstream name already matches, high
 // pdb locals: plist, bfinished, pavEffectSetting, pitem, pes
 bool MagicItem::IsLoading()
@@ -238,6 +241,7 @@ bool MagicItem::IsLoading()
 }
 
 // @fnv 0x0040a420
+// src: XBOX_RETAIL_PDB 0x0040a420
 // pdb: MagicItem::Preload | MagicItem.obj | retail, upstream name already matches, high
 // pdb params: abNow
 // pdb locals: brunNow, pavEffectSetting, bloadNow, plist, pitem, pes, pform, pweapon, parmor, pcreature, pnpc, modelList, pfilename, path, pfilelist, plastBackSlash, pcreatureFileList, plastSlash, pkfList, pFilenameList, pspecialList
@@ -283,8 +287,8 @@ void MagicItem::Preload(bool abNow)
             {
                 if (bLoad)
                 {
-                    TESForm* form = current.effect->FUN_005f5f80();
-                    if (form && current.effect->IsFlagSet_00403e60(0x10000))
+                    TESForm* form = current.effect->GetInterval_005f5f80();
+                    if (form && current.effect->EffectSetting_IsFlagSet(0x10000))
                     {
                         TESObjectWEAP* weapon = dynamic_cast<TESObjectWEAP*>(form);
                         // Address the TESModel base from shared layout without nullable base-cast temporaries.
@@ -295,7 +299,7 @@ void MagicItem::Preload(bool abNow)
                                     offsetof(TESModel, m_kModelFilePath))->GetModelFilePath(),
                                 0, true, false, false, false);
                     }
-                    else if (form && current.effect->IsFlagSet_00403e60(0x20000))
+                    else if (form && current.effect->EffectSetting_IsFlagSet(0x20000))
                     {
                         TESObjectARMO* armor = dynamic_cast<TESObjectARMO*>(form);
                         if (armor)
@@ -304,7 +308,7 @@ void MagicItem::Preload(bool abNow)
                             g_modelLoader->LoadFile(armor->GetBipedModel(1), 0, true, false, false, false);
                         }
                     }
-                    else if (form && current.effect->IsFlagSet_00403e60(0x40000))
+                    else if (form && current.effect->EffectSetting_IsFlagSet(0x40000))
                     {
                         TESNPC* pNPC = dynamic_cast<TESNPC*>(form);
                         if (pNPC)
@@ -338,7 +342,7 @@ void MagicItem::Preload(bool abNow)
                                 const char* filename;
                             } modelPaths;
                             modelPaths.filename = creature->GetModelFilePath();
-                            modelPaths.files = creature->TESModelList::FUN_00717e50();
+                            modelPaths.files = creature->TESModelList::GetPosition_00717e50();
                             char path[260];
                             TaskQueueInterface::CopyStringToBuffer(path, 260, modelPaths.filename);
                             modelPaths.slash = strrchr_0040ab30(path, '\\');
@@ -394,7 +398,7 @@ void MagicItem::Preload(bool abNow)
                     }
                 }
                 if (!current.effect->HasEffectID() && !current.effect->UsesAssociatedActorValue() &&
-                    current.effect->IsFlagSet_00403e60(0x40000))
+                    current.effect->EffectSetting_IsFlagSet(0x40000))
                     MagicItem_IncrementGlobalCounter();
                 current.effect->UpdateCounter();
             }
@@ -404,7 +408,7 @@ void MagicItem::Preload(bool abNow)
 }
 
 // @fnv 0x0040ab30
-// src: XBOX_PDB 0x0040ab30
+// src: XBOX_DEBUG_PDB 0x0040ab30
 // pdb: strrchr | MagicItem.obj | debug, call graph, medium
 // pdb params: _Str, _Ch
 char* strrchr_0040ab30(char* pcString, int cChar)
@@ -412,13 +416,13 @@ char* strrchr_0040ab30(char* pcString, int cChar)
     return (char*)strrchr((const char*)pcString, cChar);
 }
 
-struct FUN_0040c110_obj
+struct NiPointer_Model
 {
     void Model_DecRefCount();
 };
 void __fastcall Model_DecRefCount(void*);
 
-struct FUN_0040c110_ptr
+struct NiPointer_Model_ptr
 {
     struct Target
     {
@@ -426,66 +430,67 @@ struct FUN_0040c110_ptr
     }* m_pObject;
 };
 
-void __fastcall Model_DecRefCount(FUN_0040c110_ptr::Target*);
+void __fastcall Model_DecRefCount(NiPointer_Model_ptr::Target*);
 
 // @fnv 0x0040c110
 // src: XBOX_DEBUG_PDB 0x0040c110
 // pdb: NiPointer<Model>::~NiPointer<Model> | MagicItem.obj | debug, call graph, high
-void __fastcall NiPointer_Model_dtor(FUN_0040c110_ptr* _this)
+void __fastcall NiPointer_Model_dtor(NiPointer_Model_ptr* _this)
 {
     if (_this->m_pObject)
         Model_DecRefCount(_this->m_pObject);
 }
 
-extern int DAT_01202800;
+extern int g_bAD6F40DefaultEnabled;
 
-// Returns pThis[1] when pThis is non-null, otherwise resets DAT_01202800 to 0 and returns it.
+// Returns pThis[1] when pThis is non-null, otherwise resets g_bAD6F40DefaultEnabled to 0 and returns it.
 // @fnv 0x0043d4d0
 // src: XBOX_PDB 0x0043d4d0
 int& __fastcall Setting_Int(int* pThis)
 {
-    return pThis ? pThis[1] : (DAT_01202800 = 0, DAT_01202800);
+    return pThis ? pThis[1] : (g_bAD6F40DefaultEnabled = 0, g_bAD6F40DefaultEnabled);
 }
 
-struct FUN_004047f0_arg
+struct BSStringT_char_arg
 {
     const BSStringT<char>* s;
 };
 const char* __fastcall Modelloader_GetReferencedThis(const BSStringT<char>*);
-void __fastcall FUN_00403970(BSStringT<char>*);
+void __fastcall BSStringT_char_Init(BSStringT<char>*);
 // @fnv 0x004047f0
+// src: XBOX_DEBUG_PDB 0x004047f0
 // pdb: BSStringT<char>::BSStringT<char> | EffectItem.obj | debug, call graph, medium
 // pdb params: aString
-BSStringT<char>* __fastcall AssignFromString(BSStringT<char>* this_ptr, FUN_004047f0_arg aStringArg)
+BSStringT<char>* __fastcall AssignFromString(BSStringT<char>* this_ptr, BSStringT_char_arg aStringArg)
 {
-    FUN_00403970(this_ptr);
+    BSStringT_char_Init(this_ptr);
     this_ptr->Set(Modelloader_GetReferencedThis(aStringArg.s), 0);
     return this_ptr;
 }
 
-struct FUN_0040c0e0_arg
+struct BSStringT_char_arg_0040c0e0
 {
     const char* s;
 };
-void __fastcall FUN_00403970(BSStringT<char>*);
+void __fastcall BSStringT_char_Init(BSStringT<char>*);
 // @fnv 0x0040c0e0
-// src: GUESS 0x0040c0e0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x0040c0e0
 // pdb: BSStringT<char>::BSStringT<char> | MagicItem.obj | debug, call graph, medium
 // pdb params: apString
-BSStringT<char>* __fastcall BSStringT_InitializeCString(BSStringT<char>* this_ptr, FUN_0040c0e0_arg aCString)
+BSStringT<char>* __fastcall BSStringT_InitializeCString(BSStringT<char>* this_ptr, BSStringT_char_arg_0040c0e0 aCString)
 {
-    FUN_00403970(this_ptr);
+    BSStringT_char_Init(this_ptr);
     this_ptr->Set(aCString.s, 0);
     return this_ptr;
 }
 
-extern int DAT_011c3438;
+extern int g_iMagicItemCounter;
 
 // @fnv 0x0040ab50
 // src: GUESS 0x0040ab50 (confidence: medium)
 void MagicItem_IncrementGlobalCounter()
 {
-    DAT_011c3438 += 1;
+    g_iMagicItemCounter += 1;
 }
 
 void operator delete(void*);
@@ -509,7 +514,7 @@ void __fastcall PreloadModels(MagicItem* magicItem)
     {
         int icount = 0;
         if (pavEffectSetting->HasNoAssociatedActorValue())
-            icount = pavEffectSetting->FUN_004089c0();
+            icount = pavEffectSetting->NormalizeEffectLoadedCount_004089c0();
         if (pavEffectSetting->TESModel::GetModelLength() > 0)
         {
             NiPointer<Model> spmodel(0);
@@ -526,13 +531,13 @@ void __fastcall PreloadModels(MagicItem* magicItem)
         {
             EffectItem* pitem = pCurrentElementNext->GetItem();
             EffectSetting* pes = pitem->GetEffectSetting();
-            TESForm* pform = pes->FUN_005f5f80();
+            TESForm* pform = pes->GetInterval_005f5f80();
             int icount = 0;
             if (pes->UsesAssociatedActorValue())
-                icount = pes->FUN_004087e0();
+                icount = pes->NormalizeEffectCounter_004087e0();
             if (icount)
             {
-                if (pform && pes->IsFlagSet_00403e60(0x10000))
+                if (pform && pes->EffectSetting_IsFlagSet(0x10000))
                 {
                     TESObjectWEAP* pweapon = dynamic_cast<TESObjectWEAP*>(pform);
                     if (pweapon && pweapon->TESModel::GetModelLength() > 0)
@@ -546,7 +551,7 @@ void __fastcall PreloadModels(MagicItem* magicItem)
                             ((Model*)spmodel)->SetManualRefCount(icount);
                     }
                 }
-                else if (pform && pes->IsFlagSet_00403e60(0x20000))
+                else if (pform && pes->EffectSetting_IsFlagSet(0x20000))
                 {
                     TESObjectARMO* parmor = dynamic_cast<TESObjectARMO*>(pform);
                     if (parmor)
@@ -562,7 +567,7 @@ void __fastcall PreloadModels(MagicItem* magicItem)
                             ((Model*)spmodel)->SetManualRefCount(icount);
                     }
                 }
-                else if (pform && pes->IsFlagSet_00403e60(0x40000))
+                else if (pform && pes->EffectSetting_IsFlagSet(0x40000))
                 {
                     TESNPC* pnpc = dynamic_cast<TESNPC*>(pform);
                     if (pnpc)
@@ -598,7 +603,7 @@ void __fastcall PreloadModels(MagicItem* magicItem)
                             for (int i = 0; i < icount; i++)
                                 ((Model*)spmodel)->Model_IncManualRefCount();
                             pfilename = ((Model*)spmodel)->Modelloader_GetReferencedThis();
-                            pfilelist = pcreature->TESModelList::FUN_00717e50();
+                            pfilelist = pcreature->TESModelList::GetPosition_00717e50();
                             TaskQueueInterface::CopyStringToBuffer(path, 260, pfilename);
                             plastSlash = strrchr_0040ab30(path, '\\');
                             pcreatureFileList = pfilelist;
@@ -668,12 +673,12 @@ void __fastcall PreloadModels(MagicItem* magicItem)
     }
 }
 
-extern int DAT_011c3438;
+extern int g_iMagicItemCounter;
 
 // @fnv 0x0040bed0
 void DecrementGlobalCounter()
 {
-    --DAT_011c3438;
+    --g_iMagicItemCounter;
 }
 
 // @fnv 0x0040b580
@@ -703,6 +708,7 @@ bool __fastcall MagicItem_IsLoadingOrLoaded(MagicItem* magicItem)
 
 // Casts this MagicItem to MagicItemForm or MagicItemObject and calls TESSound::Deallocate on it, returning 0 if neither cast succeeds.
 // @fnv 0x0040a1e0
+// src: XBOX_RETAIL_PDB 0x0040a1e0
 // pdb: MagicItem::GetMagicItemFormID | MagicItem.obj | retail, call graph, high
 // pdb locals: pmagicItemForm, pmagicItemObject
 int __fastcall MagicItemDeallocate(MagicItem* magicItem)
@@ -725,8 +731,8 @@ struct UnloadLoader : ModelLoader
     void ModelLoader_ReleaseModel(const char*, bool, bool);
     void ModelLoader_ReleaseKF(const char*, bool);
 };
-extern UnloadLoader* DAT_011c3b3c;
-int FUN_00406d30(char*, unsigned int, const char*);
+extern UnloadLoader* g_modelLoader_011c3b3c;
+int BSstrcpy(char*, unsigned int, const char*);
 
 // @fnv 0x0040b800
 void MagicItem::Unload(bool immediate)
@@ -740,7 +746,7 @@ void MagicItem::Unload(bool immediate)
     if (primary && primary->TESModel::GetModelLength())
     {
         if (!queued)
-            DAT_011c3b3c->ModelLoader_ReleaseModel(primary->GetModelFilePath(), immediate, true);
+            g_modelLoader_011c3b3c->ModelLoader_ReleaseModel(primary->GetModelFilePath(), immediate, true);
         StepEffectLoadedCountTowardZero(primary);
     }
     EffectItemList* effects = this;
@@ -754,26 +760,26 @@ void MagicItem::Unload(bool immediate)
             {
                 if (!queued)
                 {
-                    TESForm* associated = effect->FUN_005f5f80();
-                    if (associated && effect->IsFlagSet_00403e60(0x10000))
+                    TESForm* associated = effect->GetInterval_005f5f80();
+                    if (associated && effect->EffectSetting_IsFlagSet(0x10000))
                     {
                         TESObjectWEAP* weapon = dynamic_cast<TESObjectWEAP*>(associated);
                         if (weapon && weapon->TESModel::GetModelLength() > 0)
-                            DAT_011c3b3c->ModelLoader_ReleaseModel(
+                            g_modelLoader_011c3b3c->ModelLoader_ReleaseModel(
                                 reinterpret_cast<TESModel*>(reinterpret_cast<char*>(weapon) +
                                     offsetof(TESObjectWEAP, m_kModelFilePath) -
                                     offsetof(TESModel, m_kModelFilePath))->GetModelFilePath(), immediate, true);
                     }
-                    else if (associated && effect->IsFlagSet_00403e60(0x20000))
+                    else if (associated && effect->EffectSetting_IsFlagSet(0x20000))
                     {
                         TESObjectARMO* armor = dynamic_cast<TESObjectARMO*>(associated);
                         if (armor)
                         {
-                            DAT_011c3b3c->ModelLoader_ReleaseModel(armor->GetBipedModel(0), immediate, true);
-                            DAT_011c3b3c->ModelLoader_ReleaseModel(armor->GetBipedModel(1), immediate, true);
+                            g_modelLoader_011c3b3c->ModelLoader_ReleaseModel(armor->GetBipedModel(0), immediate, true);
+                            g_modelLoader_011c3b3c->ModelLoader_ReleaseModel(armor->GetBipedModel(1), immediate, true);
                         }
                     }
-                    else if (associated && effect->IsFlagSet_00403e60(0x40000))
+                    else if (associated && effect->EffectSetting_IsFlagSet(0x40000))
                     {
                         TESNPC* npc3 = dynamic_cast<TESNPC*>(associated);
                         if (npc3)
@@ -783,7 +789,7 @@ void MagicItem::Unload(bool immediate)
                             while (model15 && !model15->IsEmpty())
                             {
                                 const char* path = model15->GetItem();
-                                DAT_011c3b3c->ModelLoader_ReleaseModel(path, immediate, true);
+                                g_modelLoader_011c3b3c->ModelLoader_ReleaseModel(path, immediate, true);
                                 model15 = model15->GetNext();
                             }
                             models71->RemoveAll();
@@ -792,13 +798,13 @@ void MagicItem::Unload(bool immediate)
                         TESCreature* creature11 = dynamic_cast<TESCreature*>(associated);
                         if (creature11)
                         {
-                            DAT_011c3b3c->ModelLoader_ReleaseModel(creature11->GetModelFilePath(), immediate, true);
+                            g_modelLoader_011c3b3c->ModelLoader_ReleaseModel(creature11->GetModelFilePath(), immediate, true);
                             const char* modelPath6 = creature11->GetModelFilePath();
-                            BSSimpleList<const char*>* modelList6 = creature11->TESModelList::FUN_00717e50();
+                            BSSimpleList<const char*>* modelList6 = creature11->TESModelList::GetPosition_00717e50();
                             BSSimpleList<const char*>* modelNode29;
                             const char* fileName12;
                             char buffer4[260];
-                            FUN_00406d30(buffer4, 260, modelPath6);
+                            BSstrcpy(buffer4, 260, modelPath6);
                             char* separator10 = strrchr_0040ab30(buffer4, '\\');
                             modelNode29 = modelList6;
                             while (separator10 && modelNode29)
@@ -808,7 +814,7 @@ void MagicItem::Unload(bool immediate)
                                 if (path)
                                 {
                                     AppendModelPath(buffer4, 260, path);
-                                    DAT_011c3b3c->ModelLoader_ReleaseModel(buffer4, immediate, true);
+                                    g_modelLoader_011c3b3c->ModelLoader_ReleaseModel(buffer4, immediate, true);
                                 }
                                 modelNode29 = modelNode29->GetNext();
                             }
@@ -816,13 +822,13 @@ void MagicItem::Unload(bool immediate)
                             if (fileName12 && !_strnicmp(fileName12 + 1, "Skeleton", 8))
                             {
                                 BSSimpleList<const char*>* files =
-                                    DAT_011c3b3c->GetModelFileList(modelPath6, false, false, 0);
+                                    g_modelLoader_011c3b3c->GetModelFileList(modelPath6, false, false, 0);
                                 BSSimpleList<const char*>* file = files;
                                 while (file)
                                 {
                                     const char* path = file->GetItem();
                                     if (path)
-                                        DAT_011c3b3c->ModelLoader_ReleaseKF(path, immediate);
+                                        g_modelLoader_011c3b3c->ModelLoader_ReleaseKF(path, immediate);
                                     delete[] path;
                                     file = file->GetNext();
                                 }
@@ -843,7 +849,7 @@ void MagicItem::Unload(bool immediate)
                                     if (path)
                                     {
                                         AppendModelPath(buffer4, 260, path);
-                                        DAT_011c3b3c->ModelLoader_ReleaseKF(buffer4, immediate);
+                                        g_modelLoader_011c3b3c->ModelLoader_ReleaseKF(buffer4, immediate);
                                     }
                                     animation = animation->GetNext();
                                 }
@@ -852,7 +858,7 @@ void MagicItem::Unload(bool immediate)
                     }
                 }
                 ClampEffectCounterTowardZero(effect);
-                if (!effect->HasEffectID() && !effect->UsesAssociatedActorValue() && effect->IsFlagSet_00403e60(0x40000))
+                if (!effect->HasEffectID() && !effect->UsesAssociatedActorValue() && effect->EffectSetting_IsFlagSet(0x40000))
                     DecrementGlobalCounter();
             }
             effects = (EffectItemList*)effects->GetNext();
@@ -862,28 +868,28 @@ void MagicItem::Unload(bool immediate)
 
 struct StringSetting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
-extern StringSetting DAT_011c34c0;
-extern StringSetting DAT_011c348c;
-extern StringSetting DAT_011c34a0;
-extern StringSetting DAT_011c344c;
-extern StringSetting DAT_011c3458;
-extern StringSetting DAT_011c34d8;
-extern StringSetting DAT_011c3474;
-struct FUN_0040c0e0
+extern StringSetting sMagicCastInsufficientMagicka;
+extern StringSetting sMagicCastInsufficientSkill;
+extern StringSetting sMagicCastPowerUsed;
+extern StringSetting sMagicCastSilenced;
+extern StringSetting sMagicCastMultipleBoundEffects;
+extern StringSetting sMagicCastRangedUnderwater;
+extern StringSetting sMagicCastOKText;
+struct ImageSpaceManager
 {
     char* data;
     unsigned short length, capacity;
-    FUN_0040c0e0(const char*);
-    ~FUN_0040c0e0();
+    ImageSpaceManager(const char*);
+    ~ImageSpaceManager();
 };
-typedef struct FUN_0040c0e0 ReturnString;
+typedef struct ImageSpaceManager ReturnString;
 struct MagicLabel
 {
     ReturnString MagicItem_GetCannotCastString(unsigned int);
 };
-// Returns a string setting's value chosen by type, falling back to DAT_011c3474 for any other value.
+// Returns a string setting's value chosen by type, falling back to sMagicCastOKText for any other value.
 // @fnv 0x0040bef0
 // src: XBOX_RETAIL_PDB 0x0040bef0
 // pdb: MagicItem::GetCannotCastString | MagicItem.obj | retail, call graph (shared callers), high
@@ -893,18 +899,18 @@ ReturnString MagicLabel::MagicItem_GetCannotCastString(unsigned int aeReason)
     switch (aeReason)
     {
     case 1:
-        return ReturnString(DAT_011c34c0.FUN_00403df0());
+        return ReturnString(sMagicCastInsufficientMagicka.String_00403df0());
     case 3:
-        return ReturnString(DAT_011c348c.FUN_00403df0());
+        return ReturnString(sMagicCastInsufficientSkill.String_00403df0());
     case 4:
-        return ReturnString(DAT_011c34a0.FUN_00403df0());
+        return ReturnString(sMagicCastPowerUsed.String_00403df0());
     case 2:
-        return ReturnString(DAT_011c344c.FUN_00403df0());
+        return ReturnString(sMagicCastSilenced.String_00403df0());
     case 5:
-        return ReturnString(DAT_011c3458.FUN_00403df0());
+        return ReturnString(sMagicCastMultipleBoundEffects.String_00403df0());
     case 6:
-        return ReturnString(DAT_011c34d8.FUN_00403df0());
+        return ReturnString(sMagicCastRangedUnderwater.String_00403df0());
     default:
-        return ReturnString(DAT_011c3474.FUN_00403df0());
+        return ReturnString(sMagicCastOKText.String_00403df0());
     }
 }

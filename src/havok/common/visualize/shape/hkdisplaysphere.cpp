@@ -23,9 +23,9 @@ inline void hkVector4::operator=(const hkVector4& v)
     m_vComponents = v.m_vComponents;
 }
 
-extern float DAT_012683b0;
+extern float g_kIdentityQuaternion;
 
-struct FUN_008cd6a0_Class
+struct set_Class
 {
     hkVector4 m_kColumn0;
     hkVector4 m_kColumn1;
@@ -52,7 +52,7 @@ struct FUN_008cd6a0_Class
 struct __declspec(align(16)) ShapeBase : hkReferencedObject
 {
     int m_ulUserData;
-    FUN_008cd6a0_Class m_kMotionTransform;
+    set_Class m_kMotionTransform;
     int m_type;
 
     ShapeBase()
@@ -63,19 +63,20 @@ struct __declspec(align(16)) ShapeBase : hkReferencedObject
     }
 };
 
-struct __declspec(align(16)) FUN_00e0af50 : ShapeBase
+struct __declspec(align(16)) hkDisplaySphere : ShapeBase
 {
     hkVector4 m_vec;
     int m_kPointA;
     int m_kPointB;
 
-    FUN_00e0af50(const hkVector4& v, int a, int b);
+    hkDisplaySphere(const hkVector4& v, int a, int b);
 };
 
 // @fnv 0x00e0af50
+// src: GUESS 0x00e0af50 (confidence: high)
 // pdb: hkDisplaySphere::hkDisplaySphere | hkDisplaySphere.obj | retail, object-file run extension, low
 // pdb params: sphere, xRes, yRes
-FUN_00e0af50::FUN_00e0af50(const hkVector4& aVec, int a, int b)
+hkDisplaySphere::hkDisplaySphere(const hkVector4& aVec, int a, int b)
 {
     m_vec.m_vComponents.m128_i32[0] = aVec.m_vComponents.m128_i32[0];
     m_vec.m_vComponents.m128_i32[1] = aVec.m_vComponents.m128_i32[1];
@@ -83,8 +84,8 @@ FUN_00e0af50::FUN_00e0af50(const hkVector4& aVec, int a, int b)
     m_vec.m_vComponents.m128_i32[3] = aVec.m_vComponents.m128_i32[3];
     m_kPointA = a;
     m_kPointB = b;
-    FUN_008cd6a0_Class& t = m_kMotionTransform;
-    t.hkRotation_set(&DAT_012683b0);
+    set_Class& t = m_kMotionTransform;
+    t.hkRotation_set(&g_kIdentityQuaternion);
     t.m_vTranslation = aVec;
 }
 

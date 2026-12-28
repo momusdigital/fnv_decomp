@@ -23,66 +23,69 @@ void __fastcall FreeSimpleArrayStorage(void* array);
 
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern int DAT_0106b8a0;
+extern int BSSimpleArray_UNavMeshSearchNode_vtable;
 
-struct FUN_006cf9d0
+struct BSSimpleArray_NavMeshSearchNode_1024
 {
     int* vfptr;
     void BSSimpleArray_WeaponData_1024_InitialSetup(unsigned int maxSize, unsigned int growBy);
-    FUN_006cf9d0(unsigned int aiReserveSize, unsigned int aiInitialSize);
+    BSSimpleArray_NavMeshSearchNode_1024(unsigned int aiReserveSize, unsigned int aiInitialSize);
 };
 
-// Initializes the object's vfptr to DAT_0106b8a0 and calls FUN_009a3d00 with maxSize and growBy.
+// Initializes the object's vfptr to BSSimpleArray_UNavMeshSearchNode_vtable and calls InitialSetup with maxSize and growBy.
 // @fnv 0x006cf9d0
+// src: XBOX_DEBUG_PDB 0x006cf9d0
 // pdb: BSSimpleArray<NavMeshSearchNode,1024>::BSSimpleArray<NavMeshSearchNode,1024> | PathBuilder.obj | debug, call graph, high
 // pdb params: aiReserveSize, aiInitialSize
-FUN_006cf9d0::FUN_006cf9d0(unsigned int aiReserveSize, unsigned int aiInitialSize) : vfptr(&DAT_0106b8a0)
+BSSimpleArray_NavMeshSearchNode_1024::BSSimpleArray_NavMeshSearchNode_1024(unsigned int aiReserveSize, unsigned int aiInitialSize) : vfptr(&BSSimpleArray_UNavMeshSearchNode_vtable)
 {
     this->BSSimpleArray_WeaponData_1024_InitialSetup(aiReserveSize, aiInitialSize);
 }
 
-extern int DAT_0106b91c;
-struct FUN_006cf180
+extern int BSSimpleArray_VPathingLocation_vtable;
+struct BSSimpleArray_PathingLocation_1024
 {
     void* vfptr;
     void BSSimpleArray_PathingLocation_1024__InitialSetup(int aiReserveSize, int aiInitialSize);
-    FUN_006cf180();
+    BSSimpleArray_PathingLocation_1024();
 };
-// Sets the vtable pointer to DAT_0106b91c and calls ResizeAndConstruct with 0, 0.
+// Sets the vtable pointer to BSSimpleArray_VPathingLocation_vtable and calls ResizeAndConstruct with 0, 0.
 // @fnv 0x006cf180
+// src: XBOX_DEBUG_PDB 0x006cf180
 // pdb: BSSimpleArray<PathingLocation,1024>::BSSimpleArray<PathingLocation,1024> | PathBuilder.obj | debug, object-file gap fill, medium
-FUN_006cf180::FUN_006cf180()
+BSSimpleArray_PathingLocation_1024::BSSimpleArray_PathingLocation_1024()
 {
-    vfptr = &DAT_0106b91c;
+    vfptr = &BSSimpleArray_VPathingLocation_vtable;
     BSSimpleArray_PathingLocation_1024__InitialSetup(0, 0);
 }
 
-struct FUN_006cf250_Class
+struct Allocate_Class_006cf250
 {
     void* __thiscall AllocateBuffer(unsigned int count);
 };
 
 // Allocates count * 0x18 bytes with operator new and returns the pointer.
 // @fnv 0x006cf250
+// src: XBOX_DEBUG_PDB 0x006cf250
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::_Allocate | PathBuilder.obj | debug, vtable slot, medium
 // pdb params: aiSizeInItem
 // pdb locals: pnewBuffer
-void* __thiscall FUN_006cf250_Class::AllocateBuffer(unsigned int count)
+void* __thiscall Allocate_Class_006cf250::AllocateBuffer(unsigned int count)
 {
     void* buffer = operator new(count * 0x18);
     return buffer;
 }
 
 extern "C" void* __cdecl _Reallocate(void* p, unsigned int size);
-struct FUN_006cf280_Class
+struct Reallocate_Class
 {
-    void* __thiscall _Reallocate_Thunk_006cf280(void* p, unsigned int n);
+    void* __thiscall Reallocate(void* p, unsigned int n);
 };
 // @fnv 0x006cf280
-// src: GUESS 0x006cf280 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x006cf280
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::_Reallocate | PathBuilder.obj | debug, vtable slot, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* __thiscall FUN_006cf280_Class::_Reallocate_Thunk_006cf280(void* p, unsigned int n)
+void* __thiscall Reallocate_Class::Reallocate(void* p, unsigned int n)
 {
     return _Reallocate(p, n * 0x18);
 }
@@ -95,56 +98,58 @@ bool AreBytesEqual(const unsigned char* pucA, const unsigned char* pucB)
     return *pucA == *pucB;
 }
 
-extern int DAT_0106b8c8;
-struct Dummy_0061bf20
+extern int BSSimpleArray_UNavMeshSearchLink_vtable;
+struct BSSimpleArray_NavMeshSearchLink_1024_Dummy
 {
     void BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(int, int);
 };
-struct FUN_006cf9a0 : Dummy_0061bf20
+struct BSSimpleArray_NavMeshSearchLink_1024 : BSSimpleArray_NavMeshSearchLink_1024_Dummy
 {
     int* vfptr;
-    FUN_006cf9a0(int aiReserveSize, int aiInitialSize);
+    BSSimpleArray_NavMeshSearchLink_1024(int aiReserveSize, int aiInitialSize);
 };
-// Sets the vtable pointer to DAT_0106b8c8 and forwards maxSize and growBy to FUN_006b3f40.
+// Sets the vtable pointer to BSSimpleArray_UNavMeshSearchLink_vtable and forwards maxSize and growBy to InitialSetup.
 // @fnv 0x006cf9a0
+// src: XBOX_DEBUG_PDB 0x006cf9a0
 // pdb: BSSimpleArray<NavMeshSearchLink,1024>::BSSimpleArray<NavMeshSearchLink,1024> | PathBuilder.obj | debug, call graph, high
 // pdb params: aiReserveSize, aiInitialSize
-FUN_006cf9a0::FUN_006cf9a0(int aiReserveSize, int aiInitialSize)
+BSSimpleArray_NavMeshSearchLink_1024::BSSimpleArray_NavMeshSearchLink_1024(int aiReserveSize, int aiInitialSize)
 {
-    vfptr = &DAT_0106b8c8;
+    vfptr = &BSSimpleArray_UNavMeshSearchLink_vtable;
     BSSimpleArray_NavMeshPOVSearchNode_1024_InitialSetup(aiReserveSize, aiInitialSize);
 }
 
-extern int DAT_0106c9e0;
-struct GlobalObject_00869f00
+extern int BSSimpleArray_UFastNavMeshTriHandle_vtable;
+struct ConstructNavMeshArray_GlobalObject
 {
     void Clear(bool);
 };
-struct FUN_006cfaa0
+struct BSSimpleArray_FastNavMeshTriHandle_1024
 {
     int* vfptr;
-    void ResetVirtualTableAndClear_006cfaa0();
+    void BSSimpleArray_FastNavMeshTriHandle_1024_Destruct();
 };
 // @fnv 0x006cfaa0
-// src: GUESS 0x006cfaa0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x006cfaa0
 // pdb: BSSimpleArray<FastNavMeshTriHandle,1024>::~BSSimpleArray<FastNavMeshTriHandle,1024> | PathBuilder.obj | debug, call graph (shared callers), medium
-void FUN_006cfaa0::ResetVirtualTableAndClear_006cfaa0()
+void BSSimpleArray_FastNavMeshTriHandle_1024::BSSimpleArray_FastNavMeshTriHandle_1024_Destruct()
 {
-    vfptr = &DAT_0106c9e0;
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    vfptr = &BSSimpleArray_UFastNavMeshTriHandle_vtable;
+    ((ConstructNavMeshArray_GlobalObject*)this)->Clear(true);
 }
 
-struct FUN_006e91e0_cls
+struct Allocate_Class
 {
     void* __thiscall AllocateBlock(int count);
 };
 
 // Allocates count * 0x30 bytes with operator new and returns the pointer.
 // @fnv 0x006e91e0
+// src: XBOX_DEBUG_PDB 0x006e91e0
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::_Allocate | PathingSolution.obj | debug, vtable slot, medium
 // pdb params: aiSizeInItem
 // pdb locals: pnewBuffer
-void* __thiscall FUN_006e91e0_cls::AllocateBlock(int count)
+void* __thiscall Allocate_Class::AllocateBlock(int count)
 {
     void* p = operator new(count * 0x30);
     return p;
@@ -152,56 +157,59 @@ void* __thiscall FUN_006e91e0_cls::AllocateBlock(int count)
 
 void* __cdecl _Reallocate(void* p, unsigned int size);
 
-struct FUN_006e9210
+struct BSSimpleArray_VirtualPathingNode_1024_View
 {
     void Reallocate(void* p, unsigned int size);
 };
 
 // @fnv 0x006e9210
+// src: XBOX_DEBUG_PDB 0x006e9210
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::_Reallocate | PathingSolution.obj | debug, vtable slot, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void FUN_006e9210::Reallocate(void* p, unsigned int auiCount)
+void BSSimpleArray_VirtualPathingNode_1024_View::Reallocate(void* p, unsigned int auiCount)
 {
     _Reallocate(p, auiCount * 0x30);
 }
 
-extern int DAT_0106d4e8;
-struct FUN_006e9230_class
+extern int BSSimpleArray_VPathingNode_vtable;
+struct BSSimpleArray_PathingNode_1024_Class
 {
     int* vfptr;
     void BSSimpleArray_PathingNode_1024_InitialSetup(int a, int b);
-    FUN_006e9230_class();
+    BSSimpleArray_PathingNode_1024_Class();
 };
-// Sets the vtable pointer to DAT_0106d4e8 and calls FUN_006e97a0 with 0, 0.
+// Sets the vtable pointer to BSSimpleArray_VPathingNode_vtable and calls BSSimpleArray_PathingNode_1024_InitialSetup with 0, 0.
 // @fnv 0x006e9230
+// src: XBOX_DEBUG_PDB 0x006e9230
 // pdb: BSSimpleArray<PathingNode,1024>::BSSimpleArray<PathingNode,1024> | PathingSolution.obj | debug, object-file gap fill, medium
-FUN_006e9230_class::FUN_006e9230_class()
+BSSimpleArray_PathingNode_1024_Class::BSSimpleArray_PathingNode_1024_Class()
 {
-    vfptr = &DAT_0106d4e8;
+    vfptr = &BSSimpleArray_VPathingNode_vtable;
     BSSimpleArray_PathingNode_1024_InitialSetup(0, 0);
 }
 
-extern int DAT_0106d4e8;
+extern int BSSimpleArray_VPathingNode_vtable;
 struct PSNodeStub
 {
     int* vfptr;
-    void FUN_006cf120(bool);
+    void Clear(bool);
 };
-struct FUN_006e9260Class : PSNodeStub
+struct BSSimpleArray_PathingNode_1024_View : PSNodeStub
 {
     void BSSimpleArray_PathingNode_1024_dtor();
 };
 // @fnv 0x006e9260
 // src: XBOX_RETAIL_PDB 0x006e9260
 // pdb: BSSimpleArray<PathingNode,1024>::~BSSimpleArray<PathingNode,1024> | PathingSolution.obj | retail, call graph (shared callers), high
-void FUN_006e9260Class::BSSimpleArray_PathingNode_1024_dtor()
+void BSSimpleArray_PathingNode_1024_View::BSSimpleArray_PathingNode_1024_dtor()
 {
-    vfptr = (int*)&DAT_0106d4e8;
-    FUN_006cf120(true);
+    vfptr = (int*)&BSSimpleArray_VPathingNode_vtable;
+    Clear(true);
 }
 
 // Allocates count * 0x3c bytes with operator new and returns the resulting pointer.
 // @fnv 0x006e93c0
+// src: XBOX_DEBUG_PDB 0x006e93c0
 // pdb: BSSimpleArray<PathingNode,1024>::_Allocate | PathingSolution.obj | debug, vtable slot, medium
 // pdb params: aiSizeInItem
 // pdb locals: pnewBuffer
@@ -214,16 +222,16 @@ PathingGraphNode* BSSimpleArray<PathingGraphNode, 1024>::_Allocate(unsigned int 
 
 void* __cdecl Reallocate(void* p, int size);
 
-struct FUN_006e93f0
+struct BSSimpleArray_PathingNode_1024
 {
     void* __thiscall Reallocate_Thunk(void* p, int n);
 };
 
 // @fnv 0x006e93f0
-// src: GUESS 0x006e93f0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x006e93f0
 // pdb: BSSimpleArray<PathingNode,1024>::_Reallocate | PathingSolution.obj | debug, vtable slot, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* __thiscall FUN_006e93f0::Reallocate_Thunk(void* p, int aiCount)
+void* __thiscall BSSimpleArray_PathingNode_1024::Reallocate_Thunk(void* p, int aiCount)
 {
     return Reallocate(p, aiCount * 0x3c);
 }
@@ -237,7 +245,7 @@ bool NiPoint3::HasEqualComponents(const NiPoint3& aPoint)
     return x == aPoint.x && y == aPoint.y && z == aPoint.z;
 }
 
-struct FUN_00691820_arr
+struct Append_arr
 {
     int m0;
     unsigned short* pBuffer;
@@ -245,7 +253,7 @@ struct FUN_00691820_arr
     unsigned int Append(const unsigned short* aValue);
 };
 // @fnv 0x00691820
-unsigned int FUN_00691820_arr::Append(const unsigned short* aValue)
+unsigned int Append_arr::Append(const unsigned short* aValue)
 {
     unsigned int iElementIndex = GetNextPosition();
     ((BSSimpleArray<unsigned short, 1024>*)this)->InitializeItems((unsigned short*)((unsigned int)pBuffer + iElementIndex * 2), 1);
@@ -255,7 +263,7 @@ unsigned int FUN_00691820_arr::Append(const unsigned short* aValue)
 
 struct PacketNodeRecord
 {
-    void FUN_006a8500();
+    void DeallocateBuffer();
 };
 // @fnv 0x006cefa0
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::_DestructItems | PathBuilder.obj | retail, call graph, low
@@ -302,6 +310,7 @@ void BSSimpleArray<PathingGraphNode, 1024>::Clear(bool bFreeStorage)
 
 // Appends a copy of aValue to the array at the next free index and returns that index.
 // @fnv 0x006cf1b0
+// src: XBOX_DEBUG_PDB 0x006cf1b0
 // pdb: BSSimpleArray<PathingLocation,1024>::Add | PathBuilder.obj | debug, call graph (shared callers), high
 // pdb params: aValue
 // pdb locals: iindex
@@ -322,14 +331,15 @@ struct PolyDetailedPathInfos
     void Clear(bool);
     virtual ~PolyDetailedPathInfos();
 };
-struct FUN_006cf340 : PolyDetailedPathInfos
+struct BSSimpleArray_NavMeshInfo_const_1024 : PolyDetailedPathInfos
 {
-    virtual ~FUN_006cf340();
+    virtual ~BSSimpleArray_NavMeshInfo_const_1024();
 };
 // Destructor that calls Clear(true) on the PolyDetailedPathInfos base.
 // @fnv 0x006cf340
+// src: XBOX_DEBUG_PDB 0x006cf340
 // pdb: BSScrapArray<NavMeshInfo const *,1024>::~BSScrapArray<NavMeshInfo const *,1024> | PathBuilder.obj | debug, call graph (shared callers), high
-FUN_006cf340::~FUN_006cf340()
+BSSimpleArray_NavMeshInfo_const_1024::~BSSimpleArray_NavMeshInfo_const_1024()
 {
     Clear(true);
 }
@@ -341,16 +351,17 @@ struct _Mem_20a4
     _Mem_20a4(int, int, int);
     virtual ~_Mem_20a4();
 };
-struct FUN_006cf440 : _Mem_20a4
+struct BSScrapArray_TESObjectREFR_1024_View : _Mem_20a4
 {
     int m_08;
-    virtual ~FUN_006cf440();
+    virtual ~BSScrapArray_TESObjectREFR_1024_View();
 };
 // @fnv 0x006cf440
+// src: XBOX_DEBUG_PDB 0x006cf440
 // pdb: BSScrapArray<TESObjectREFR *,1024>::~BSScrapArray<TESObjectREFR *,1024> | PathBuilder.obj | debug, call graph (shared callers), high
-FUN_006cf440::~FUN_006cf440()
+BSScrapArray_TESObjectREFR_1024_View::~BSScrapArray_TESObjectREFR_1024_View()
 {
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    ((ConstructNavMeshArray_GlobalObject*)this)->Clear(true);
 }
 
 // pdb: structure ParentSpaceNode, size 0xc, 3 members
@@ -368,7 +379,7 @@ struct S5460
 {
     unsigned int __thiscall BSSimpleArray_NiPoint3_1024_AddUninitialized();
 };
-struct FUN_006cf4c0_Array
+struct BSSimpleArray_ParentSpaceNode_1024_Add_Array
 {
     ParentSpaceNode* pDummy;
     ParentSpaceNode* pBuffer;
@@ -379,7 +390,7 @@ struct FUN_006cf4c0_Array
 // src: XBOX_PDB 0x006cf4c0
 // pdb: BSSimpleArray<PathBuilder::VirtualNodeSegment,1024>::Clear | PathBuilder.obj | debug, object-file run extension, low
 // pdb params: abFreeMemory
-unsigned int FUN_006cf4c0_Array::BSSimpleArray_ParentSpaceNode_1024_Add(const ParentSpaceNode& aValue)
+unsigned int BSSimpleArray_ParentSpaceNode_1024_Add_Array::BSSimpleArray_ParentSpaceNode_1024_Add(const ParentSpaceNode& aValue)
 {
     unsigned int iElementIndex = ((S5460*)this)->BSSimpleArray_NiPoint3_1024_AddUninitialized();
     ((ArrHelper*)this)->ConstructParentSpaceNodes((ParentSpaceNode*)((char*)pBuffer + iElementIndex * 12), 1);
@@ -387,20 +398,21 @@ unsigned int FUN_006cf4c0_Array::BSSimpleArray_ParentSpaceNode_1024_Add(const Pa
     return iElementIndex;
 }
 
-extern int DAT_0106c990;
-struct FUN_0069b1d0
+extern int _BSScrapArray__N_0EAA_vtable;
+struct BSSimpleArray_TESObjectWEAP_1024
 {
-    virtual ~FUN_0069b1d0();
+    virtual ~BSSimpleArray_TESObjectWEAP_1024();
     void Clear(bool);
 };
-struct FUN_006cf610 : FUN_0069b1d0
+struct DestroyScrapBoolArray_Class : BSSimpleArray_TESObjectWEAP_1024
 {
-    ~FUN_006cf610();
+    ~DestroyScrapBoolArray_Class();
 };
 // Destructor that calls Clear(true) on the base object.
 // @fnv 0x006cf610
+// src: GUESS 0x006cf610 (confidence: medium)
 // pdb: BSScrapArray<bool,1024>::~BSScrapArray<bool,1024> | PathBuilder.obj | debug, object-file run extension, low
-FUN_006cf610::~FUN_006cf610()
+DestroyScrapBoolArray_Class::~DestroyScrapBoolArray_Class()
 {
     Clear(true);
 }
@@ -416,17 +428,18 @@ struct BssimplearrayOffset08View
 {
     unsigned int GetFlags();
 };
-extern unsigned int DAT_010a2720;
+extern unsigned int g_navTag_010a2720;
 void* __cdecl __memcpy(void* dst, const void* src, unsigned int size);
 // Allocates size bytes from the allocator at this+0x10, copies GetFlags() bytes from src into it, frees src, and returns the new buffer.
 // @fnv 0x006cf6a0
+// src: XBOX_RETAIL_PDB 0x006cf6a0
 // pdb: BSScrapArray<bool,1024>::_Reallocate | PathBuilder.obj | retail, vtable slot, high
 // pdb params: apBuffer, aiNewSizeInItem
 // pdb locals: pnewBuffer
 template <>
 unsigned char* BSScrapArray<unsigned char>::_Reallocate(unsigned char* apBuffer, unsigned int aiNewSizeInItem)
 {
-    void* result = m_pPoolBase->Allocate(aiNewSizeInItem, DAT_010a2720);
+    void* result = m_pPoolBase->Allocate(aiNewSizeInItem, g_navTag_010a2720);
     __memcpy(result, apBuffer, reinterpret_cast<BssimplearrayOffset08View*>(this)->GetFlags());
     m_pPoolBase->Deallocate(apBuffer);
     return static_cast<unsigned char*>(result);
@@ -434,13 +447,14 @@ unsigned char* BSScrapArray<unsigned char>::_Reallocate(unsigned char* apBuffer,
 
 // Allocates count*4 bytes, copies GetFlags()*4 bytes from src, frees src, and returns the new buffer.
 // @fnv 0x006cfc20
+// src: XBOX_RETAIL_PDB 0x006cfc20
 // pdb: BSScrapArray<CombatPlanNode *,1024>::_Reallocate | CombatPlanner.obj | retail, vtable slot, high
 // pdb params: apBuffer, aiNewSizeInItem
 // pdb locals: pnewBuffer
 template <>
 unsigned int* BSScrapArray<unsigned int>::_Reallocate(unsigned int* apBuffer, unsigned int aiNewSizeInItem)
 {
-    void* p = m_pPoolBase->Allocate(aiNewSizeInItem * 4, DAT_010a2720);
+    void* p = m_pPoolBase->Allocate(aiNewSizeInItem * 4, g_navTag_010a2720);
     __memcpy(p, apBuffer, ((BssimplearrayOffset08View*)this)->GetFlags() * 4);
     m_pPoolBase->Deallocate((void*)apBuffer);
     return static_cast<unsigned int*>(p);
@@ -448,120 +462,125 @@ unsigned int* BSScrapArray<unsigned int>::_Reallocate(unsigned int* apBuffer, un
 
 void __cdecl Deallocate(void* p);
 
-struct FUN_006cf230_Class
+struct BSSimpleArray_NavMeshEdgeLocation_1024_Class
 {
-    void* __thiscall FUN_006cf230();
+    void* __thiscall BSSimpleArray_TESObjectWEAP_1024_View();
 };
 
-struct FUN_006cfc80_Class
+struct ScalarDeletingDestructor_Class_006cfc80
 {
-    void* __thiscall FUN_006cfc80(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_006cf230 on this, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BSSimpleArray_TESObjectWEAP_1024_View on this, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006cfc80
+// src: EXE 0x006cfc80
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::`scalar deleting destructor' | PathBuilder.obj | retail, vtable slot, high
-void* __thiscall FUN_006cfc80_Class::FUN_006cfc80(unsigned int flags)
+void* __thiscall ScalarDeletingDestructor_Class_006cfc80::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_006cf230_Class*)this)->FUN_006cf230();
+    ((BSSimpleArray_NavMeshEdgeLocation_1024_Class*)this)->BSSimpleArray_TESObjectWEAP_1024_View();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 void __cdecl Deallocate(void* p);
-struct FUN_006cf340_Class
+struct BSScrapArray_NavMeshInfo_const_1024_View
 {
-    void* __thiscall FUN_006cf340();
+    void* __thiscall BSSimpleArray_NavMeshInfo_const_1024();
 };
-struct FUN_006cfcb0_Class
+struct BSSimpleArray_NavMeshInfo_const_1024_View
 {
-    void* __thiscall FUN_006cfcb0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_006cf340 on this, then frees this when flags has bit 0 set, and returns this.
+// Calls BSSimpleArray_NavMeshInfo_const_1024 on this, then frees this when flags has bit 0 set, and returns this.
 // @fnv 0x006cfcb0
+// src: EXE 0x006cfcb0
 // pdb: BSScrapArray<NavMeshInfo const *,1024>::`scalar deleting destructor' | PathBuilder.obj | retail, vtable slot, high
-void* __thiscall FUN_006cfcb0_Class::FUN_006cfcb0(unsigned int flags)
+void* __thiscall BSSimpleArray_NavMeshInfo_const_1024_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_006cf340_Class*)this)->FUN_006cf340();
+    ((BSScrapArray_NavMeshInfo_const_1024_View*)this)->BSSimpleArray_NavMeshInfo_const_1024();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-namespace fnv_006cfce0 {
-struct FUN_006cf440_class
+namespace fnv_ScalarDeletingDestructor {
+struct BSScrapArray_TESObjectREFR_1024_Class
 {
-    void FUN_006cf440();
+    void BSScrapArray_TESObjectREFR_1024_View();
 };
 void* __cdecl Deallocate(void*);
-struct FUN_006cfce0_class
+struct BSSimpleArray_TESObjectREFR_1024_View
 {
-    void* __thiscall FUN_006cfce0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x006cfce0
+// src: EXE 0x006cfce0
 // pdb: BSScrapArray<TESObjectREFR *,1024>::`scalar deleting destructor' | PathBuilder.obj | retail, vtable slot, high
-void* __thiscall FUN_006cfce0_class::FUN_006cfce0(unsigned int flags)
+void* __thiscall BSSimpleArray_TESObjectREFR_1024_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_006cf440_class*)this)->FUN_006cf440();
+    ((BSScrapArray_TESObjectREFR_1024_Class*)this)->BSScrapArray_TESObjectREFR_1024_View();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
-}  // namespace fnv_006cfce0
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_006cfd10 {
+namespace fnv_ScalarDeletingDestructor_006cfd10 {
 void* __cdecl Deallocate(void* p);
 
-struct FUN_006cf820_Class
+struct DestroyVirtualNodeSegmentArray_Class_006cf820
 {
-    void* __thiscall FUN_006cf820();
+    void* __thiscall DestroyVirtualNodeSegmentArray_Class();
 };
 
-struct FUN_006cfd10_Class
+struct BSSimpleArray_PathBuilder_VirtualNodeSegment_1024
 {
-    void* __thiscall FUN_006cfd10(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_006cf820 on this, frees this when flags has bit 0 set, and returns this.
+// Calls DestroyVirtualNodeSegmentArray_Class on this, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x006cfd10
+// src: EXE 0x006cfd10
 // pdb: BSSimpleArray<PathBuilder::VirtualNodeSegment,1024>::`scalar deleting destructor' | PathBuilder.obj | retail, vtable slot, high
-void* __thiscall FUN_006cfd10_Class::FUN_006cfd10(unsigned int flags)
+void* __thiscall BSSimpleArray_PathBuilder_VirtualNodeSegment_1024::ScalarDeletingDestructor(unsigned int flags)
 {
-    reinterpret_cast<FUN_006cf820_Class*>(this)->FUN_006cf820();
+    reinterpret_cast<DestroyVirtualNodeSegmentArray_Class_006cf820*>(this)->DestroyVirtualNodeSegmentArray_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
-}  // namespace fnv_006cfd10
+}  // namespace fnv_ScalarDeletingDestructor_006cfd10
 
 void __cdecl operator delete(void* p);
-struct FUN_006cfd40_Class
+struct BSSimpleArray_bool_1024
 {
-    void __thiscall FUN_006cf610();
-    void* __thiscall FUN_006cfd40(unsigned int flags);
+    void __thiscall DestroyScrapBoolArray_Class();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_006cf610, deletes this when flags has bit 0 set, and returns this.
+// Calls DestroyScrapBoolArray_Class, deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x006cfd40
+// src: EXE 0x006cfd40
 // pdb: BSScrapArray<bool,1024>::`scalar deleting destructor' | PathBuilder.obj | retail, vtable slot, high
-void* __thiscall FUN_006cfd40_Class::FUN_006cfd40(unsigned int flags)
+void* __thiscall BSSimpleArray_bool_1024::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006cf610();
+    DestroyScrapBoolArray_Class();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_006e9410_shell
+struct BSSimpleArray_VirtualPathingNode_1024_Copy_Class_006e9410
 {
-    void FUN_006e90a0(int a, int b);
-    void* GetElementAddress30_006e8f40(int a, void* b);
+    void SetSize(int a, int b);
+    void* GetB(int a, void* b);
 };
-struct FUN_006e9530_shell
+struct VirtualPathingNode
 {
     void VirtualPathingNode_Copy();
 };
-struct FUN_006e9410_class
+struct BSSimpleArray_VirtualPathingNode_1024_Copy_Class
 {
     void __thiscall BSSimpleArray_VirtualPathingNode_1024_Copy(void* arg);
 };
@@ -570,27 +589,27 @@ struct FUN_006e9410_class
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::CopyTo<1024> | PathingSolution.obj | retail, object-file run extension, low
 // pdb params: aDestArray
 // pdb locals: i
-void __thiscall FUN_006e9410_class::BSSimpleArray_VirtualPathingNode_1024_Copy(void* arg)
+void __thiscall BSSimpleArray_VirtualPathingNode_1024_Copy_Class::BSSimpleArray_VirtualPathingNode_1024_Copy(void* arg)
 {
-    ((FUN_006e9410_shell*)arg)->FUN_006e90a0(*(int*)((char*)this + 8), 1);
+    ((BSSimpleArray_VirtualPathingNode_1024_Copy_Class_006e9410*)arg)->SetSize(*(int*)((char*)this + 8), 1);
     for (unsigned int i = 0; i < *(unsigned int*)((char*)this + 8); ++i)
-        ((FUN_006e9530_shell*)((FUN_006e9410_shell*)arg)->GetElementAddress30_006e8f40(i, (char*)*(void**)((char*)this + 4) + i * 0x30))
+        ((VirtualPathingNode*)((BSSimpleArray_VirtualPathingNode_1024_Copy_Class_006e9410*)arg)->GetB(i, (char*)*(void**)((char*)this + 4) + i * 0x30))
             ->VirtualPathingNode_Copy();
 }
 
-namespace fnv_007a1c30 {
-struct FUN_007a86b0_Item
+namespace fnv_Clear {
+struct DeleteString_Item
 {
     int a;
 };
-struct FUN_007a63b0_holder
+struct BSSimpleArray_BSStringT_char_1024_DestructItems_holder
 {
-    void BSSimpleArray_BSStringT_char_1024_DestructItems(FUN_007a86b0_Item*, unsigned int);
+    void BSSimpleArray_BSStringT_char_1024_DestructItems(DeleteString_Item*, unsigned int);
 };
-struct FUN_007a1c30_holder
+struct Clear_holder
 {
     int pad;
-    FUN_007a86b0_Item* pBuffer;
+    DeleteString_Item* pBuffer;
     unsigned int iSize;
     unsigned int SimpleArrayStorage;
     void ClearBuffer(bool freeStorage);
@@ -600,11 +619,11 @@ struct FUN_007a1c30_holder
 // pdb note: debug build links it to NiXenonRenderer::ClearBuffer
 // pdb params: apFirstAddr, aiCount
 // pdb locals: i
-void FUN_007a1c30_holder::ClearBuffer(bool freeStorage)
+void Clear_holder::ClearBuffer(bool freeStorage)
 {
     if (pBuffer)
     {
-        ((FUN_007a63b0_holder*)this)->BSSimpleArray_BSStringT_char_1024_DestructItems(pBuffer, iSize);
+        ((BSSimpleArray_BSStringT_char_1024_DestructItems_holder*)this)->BSSimpleArray_BSStringT_char_1024_DestructItems(pBuffer, iSize);
         if (freeStorage)
         {
             FreeSimpleArrayStorage(this);
@@ -614,14 +633,14 @@ void FUN_007a1c30_holder::ClearBuffer(bool freeStorage)
         iSize = 0;
     }
 }
-}  // namespace fnv_007a1c30
+}  // namespace fnv_Clear
 
-namespace fnv_008454f0 {
-struct FUN_0072ba80_shell
+namespace fnv_Clear_008454f0 {
+struct DestructItems_Class
 {
-    void FUN_0072ba80(void* p, unsigned int n);
+    void DestructItems(void* p, unsigned int n);
 };
-struct FUN_008454f0
+struct Clear_Class_008454f0
 {
     void* vfptr;
     void* pBuffer;
@@ -630,13 +649,14 @@ struct FUN_008454f0
     void Clear(bool freeStorage);
 };
 // @fnv 0x008454f0
+// src: XBOX_DEBUG_PDB 0x008454f0
 // pdb: BSSimpleArray<TESObjectWEAP *,1024>::Clear | CombatState.obj | debug, call graph, medium
 // pdb params: abFreeMemory
-void FUN_008454f0::Clear(bool freeStorage)
+void Clear_Class_008454f0::Clear(bool freeStorage)
 {
     if (pBuffer)
     {
-        ((FUN_0072ba80_shell*)this)->FUN_0072ba80(pBuffer, iSize);
+        ((DestructItems_Class*)this)->DestructItems(pBuffer, iSize);
         if (freeStorage)
         {
             FreeSimpleArrayStorage(this);
@@ -646,55 +666,56 @@ void FUN_008454f0::Clear(bool freeStorage)
         iSize = 0;
     }
 }
-}  // namespace fnv_008454f0
+}  // namespace fnv_Clear_008454f0
 
-void* __cdecl FUN_00ec7230(char* dst, const char* src, unsigned int size);
+void* __cdecl CopyMemoryBlock(char* dst, const char* src, unsigned int size);
 
-struct FUN_006dc6e0_Class
+struct BSSimpleArray_CombatSearchDoor_1024_View
 {
     void __thiscall BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_MoveItems(char* apDestAddr, char* apSrcAddr, unsigned int aiCount);
 };
 
 // @fnv 0x006dc6e0
-// src: XBOX_PDB 0x006dc6e0
+// src: XBOX_RETAIL_PDB 0x006dc6e0
 // pdb: BSSimpleArray<CombatSearchDoor,1024>::_MoveItems | CombatGroup.obj | retail, call graph (shared callers), high
 // pdb params: apDestAddr, apSrcAddr, aiCount
 // pdb locals: i
-void __thiscall FUN_006dc6e0_Class::BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_MoveItems(char* apDestAddr, char* apSrcAddr, unsigned int aiCount)
+void __thiscall BSSimpleArray_CombatSearchDoor_1024_View::BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_MoveItems(char* apDestAddr, char* apSrcAddr, unsigned int aiCount)
 {
     if (aiCount <= 0)
         return;
     if (apDestAddr < apSrcAddr)
     {
         for (unsigned int i = 0; i < aiCount; ++i)
-            FUN_00ec7230(apDestAddr + i * 0xc, apSrcAddr + i * 0xc, 0xc);
+            CopyMemoryBlock(apDestAddr + i * 0xc, apSrcAddr + i * 0xc, 0xc);
     }
     else
     {
         if (apDestAddr > apSrcAddr)
         {
             for (int i = (int)aiCount - 1; i >= 0; --i)
-                FUN_00ec7230(apDestAddr + i * 0xc, apSrcAddr + i * 0xc, 0xc);
+                CopyMemoryBlock(apDestAddr + i * 0xc, apSrcAddr + i * 0xc, 0xc);
         }
     }
 }
 
-struct FUN_006cf820
+struct DestroyVirtualNodeSegmentArray_Class
 {
-    virtual ~FUN_006cf820();
+    virtual ~DestroyVirtualNodeSegmentArray_Class();
 };
-struct FUN_006cf840 : FUN_006cf820
+struct DestroyScrapSegmentArray_Class : DestroyVirtualNodeSegmentArray_Class
 {
-    virtual ~FUN_006cf840();
+    virtual ~DestroyScrapSegmentArray_Class();
 };
 // Destructor that calls Clear(true) on the object at this address.
 // @fnv 0x006cf840
+// src: GUESS 0x006cf840 (confidence: medium)
 // pdb: BSScrapArray<PathBuilder::VirtualNodeSegment,1024>::_Reallocate | PathBuilder.obj | debug, object-file run extension, low
 // pdb params: apBuffer, aiNewSizeInItem
 // pdb locals: pnewBuffer
-FUN_006cf840::~FUN_006cf840()
+DestroyScrapSegmentArray_Class::~DestroyScrapSegmentArray_Class()
 {
-    reinterpret_cast<GlobalObject_00869f00*>(this)->Clear(true);
+    reinterpret_cast<ConstructNavMeshArray_GlobalObject*>(this)->Clear(true);
 }
 
 struct TypeValueCount
@@ -702,20 +723,20 @@ struct TypeValueCount
     int a;
     float b;
 };
-struct FUN_006dc590
+struct BSSimpleArray_CombatSearchDoor_1024
 {
     int* vfptr;
     TypeValueCount* pBuffer;
     unsigned int iSize;
     unsigned int SimpleArrayStorage;
-    void __thiscall UpdateState_006dc590(unsigned int aiNewSize, unsigned int aiCopyCount);
+    void __thiscall ReallocateBuffer(unsigned int aiNewSize, unsigned int aiCopyCount);
 };
 // @fnv 0x006dc590
-// src: GUESS 0x006dc590 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x006dc590
 // pdb: BSSimpleArray<CombatSearchDoor,1024>::_ReallocateBuffer | CombatGroup.obj | retail, call graph (shared callers), high
 // pdb params: aiNewSize, aiCopyCount
 // pdb locals: pnewBuffer
-void __thiscall FUN_006dc590::UpdateState_006dc590(unsigned int aiNewSize, unsigned int aiCopyCount)
+void __thiscall BSSimpleArray_CombatSearchDoor_1024::ReallocateBuffer(unsigned int aiNewSize, unsigned int aiCopyCount)
 {
     if (pBuffer)
     {
@@ -728,7 +749,7 @@ void __thiscall FUN_006dc590::UpdateState_006dc590(unsigned int aiNewSize, unsig
         {
             TypeValueCount* pnewBuffer =
                 (TypeValueCount*)((void*(__thiscall*)(void*, unsigned int))vfptr[1])(this, aiNewSize);
-            ((FUN_006dc6e0_Class*)this)->BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_MoveItems((char*)pnewBuffer, (char*)pBuffer, aiCopyCount);
+            ((BSSimpleArray_CombatSearchDoor_1024_View*)this)->BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_MoveItems((char*)pnewBuffer, (char*)pBuffer, aiCopyCount);
             FreeSimpleArrayStorage(this);
             pBuffer = pnewBuffer;
         }
@@ -740,15 +761,15 @@ void __thiscall FUN_006dc590::UpdateState_006dc590(unsigned int aiNewSize, unsig
     }
 }
 
-struct FUN_0072ba80_shell
+struct DestructItems_Class
 {
-    void FUN_0072ba80(char* dst, unsigned int count);
+    void DestructItems(char* dst, unsigned int count);
 };
-struct FUN_006f9eb0_class
+struct BSSimpleArray_Resize_0_Class
 {
     void BSSimpleArray_Resize_0(unsigned int newSize, int oldSize);
 };
-struct FUN_006f9790_class
+struct SetCapacity_Class
 {
     void* vfptr;
     char* pBuffer;
@@ -760,7 +781,7 @@ struct FUN_006f9790_class
 // src: COMMUNITY 0x006f9790
 // pdb: BSSimpleArray<BGSDistantTreeBlock::InstanceData,1024>::SetReservedSize | BGSDistantTreeBlock.obj | debug, object-file run extension, low
 // pdb params: aiReserveSize
-void FUN_006f9790_class::BSSimpleArray_SetAllocSize(unsigned int aiReserveSize)
+void SetCapacity_Class::BSSimpleArray_SetAllocSize(unsigned int aiReserveSize)
 {
     if (aiReserveSize == SimpleArrayStorage)
     {
@@ -769,25 +790,25 @@ void FUN_006f9790_class::BSSimpleArray_SetAllocSize(unsigned int aiReserveSize)
     {
         if (aiReserveSize < iSize)
         {
-            ((FUN_0072ba80_shell*)this)->FUN_0072ba80(pBuffer + aiReserveSize * 32, iSize - aiReserveSize);
+            ((DestructItems_Class*)this)->DestructItems(pBuffer + aiReserveSize * 32, iSize - aiReserveSize);
             iSize = aiReserveSize;
         }
-        ((FUN_006f9eb0_class*)this)->BSSimpleArray_Resize_0(aiReserveSize, iSize);
+        ((BSSimpleArray_Resize_0_Class*)this)->BSSimpleArray_Resize_0(aiReserveSize, iSize);
         SimpleArrayStorage = aiReserveSize;
     }
 }
 
-namespace fnv_0084b5c0 {
-struct FUN_0042fc00_shell
+namespace fnv_GrowCapacity {
+struct ReallocateBuffer_Class
 {
-    void FUN_0042fc00(unsigned int a, unsigned int b);
+    void ReallocateBuffer(unsigned int a, unsigned int b);
 };
-struct FUN_0072ba80_shell
+struct DestructItems_Class
 {
-    void FUN_0072ba80(void* p, unsigned int n);
+    void DestructItems(void* p, unsigned int n);
 };
 
-struct FUN_0084b5c0_Array
+struct GrowCapacity_Array
 {
     void* m_00;
     void** pBuffer;
@@ -801,37 +822,37 @@ struct FUN_0084b5c0_Array
 // pdb: BSSimpleArray<Actor *,1024>::SetReservedSize | SpectatorPackage.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to BSSimpleArray<BGSLoadFormBuffer *,1024>::SetReservedSize
 // pdb params: aiReserveSize
-void FUN_0084b5c0_Array::BSSimpleArray_TESObjectREFR_1024_SetReservedSize(unsigned int aiReserveSize)
+void GrowCapacity_Array::BSSimpleArray_TESObjectREFR_1024_SetReservedSize(unsigned int aiReserveSize)
 {
     if (aiReserveSize == SimpleArrayStorage)
         return;
     if (aiReserveSize < iSize)
     {
-        ((FUN_0072ba80_shell*)this)->FUN_0072ba80(pBuffer + aiReserveSize, iSize - aiReserveSize);
+        ((DestructItems_Class*)this)->DestructItems(pBuffer + aiReserveSize, iSize - aiReserveSize);
         iSize = aiReserveSize;
     }
-    ((FUN_0042fc00_shell*)this)->FUN_0042fc00(aiReserveSize, iSize);
+    ((ReallocateBuffer_Class*)this)->ReallocateBuffer(aiReserveSize, iSize);
     SimpleArrayStorage = aiReserveSize;
 }
-}  // namespace fnv_0084b5c0
+}  // namespace fnv_GrowCapacity
 
-namespace fnv_009a4320 {
-unsigned int __cdecl FUN_0042f5a0(unsigned int, unsigned int);
-struct FUN_0072ba80_shell
+namespace fnv_BSSimpleArray_Actor_1024_RemoveFast {
+unsigned int __cdecl SpanIndex_0042f5a0(unsigned int, unsigned int);
+struct DestructItems_Class
 {
-    void FUN_0072ba80(void*, unsigned int);
+    void DestructItems(void*, unsigned int);
 };
-struct FUN_0042fb60_shell
+struct BSSimpleArray_BGSBodyPart_1024_View
 {
-    void FUN_0042fb60(char*, char*, unsigned int);
+    void MoveItems(char*, char*, unsigned int);
 };
-struct FUN_009a4320_arr
+struct BSSimpleArray_BGSBodyPart_1024_arr
 {
     int* vfptr;
     void* pBuffer;
     unsigned int iSize;
-    void FUN_0072ba80(void* p, unsigned int n);
-    void FUN_0042fb60(char* a, char* b, unsigned int n);
+    void DestructItems(void* p, unsigned int n);
+    void MoveItems(char* a, char* b, unsigned int n);
     void BSSimpleArray_Actor_1024_RemoveFast(unsigned int aiIndex, unsigned int aiHowMany);
 };
 // Removes aiHowMany elements at aiIndex from the buffer, shifting the trailing elements down and shrinking iSize.
@@ -841,71 +862,71 @@ struct FUN_009a4320_arr
 // pdb note: debug build links it to BSSimpleArray<unsigned int,1024>::RemoveFast
 // pdb params: aiIndex, aiHowMany
 // pdb locals: iitemsToMove
-void FUN_009a4320_arr::BSSimpleArray_Actor_1024_RemoveFast(unsigned int aiIndex, unsigned int aiHowMany)
+void BSSimpleArray_BGSBodyPart_1024_arr::BSSimpleArray_Actor_1024_RemoveFast(unsigned int aiIndex, unsigned int aiHowMany)
 {
-    unsigned int iitemsToMove = FUN_0042f5a0(iSize - aiIndex - aiHowMany, aiHowMany);
-    FUN_0072ba80((char*)pBuffer + aiIndex * 4, aiHowMany);
-    FUN_0042fb60((char*)pBuffer + aiIndex * 4, (char*)pBuffer + iSize * 4 - iitemsToMove * 4, iitemsToMove);
+    unsigned int iitemsToMove = SpanIndex_0042f5a0(iSize - aiIndex - aiHowMany, aiHowMany);
+    DestructItems((char*)pBuffer + aiIndex * 4, aiHowMany);
+    MoveItems((char*)pBuffer + aiIndex * 4, (char*)pBuffer + iSize * 4 - iitemsToMove * 4, iitemsToMove);
     iSize -= aiHowMany;
 }
-}  // namespace fnv_009a4320
+}  // namespace fnv_BSSimpleArray_Actor_1024_RemoveFast
 
-namespace fnv_009f6540 {
-struct FUN_006c8bd0_Class
+namespace fnv_ReallocateBuffer {
+struct BSSimpleArray_NiColorA_1024_CopyItems_Class
 {
     void BSSimpleArray_NiColorA_1024_CopyItems(const char*, const char*, unsigned int);
 };
-struct FUN_009f6540_Class
+struct ReallocateBuffer_Class_009f6540
 {
-    virtual void* FUN_009f6540_0();
-    virtual void* FUN_009f6540_1(unsigned int);
-    virtual void FUN_009f6540_2();
-    virtual void* FUN_009f6540_3(unsigned int, unsigned int);
+    virtual void* ReallocateBuffer_0();
+    virtual void* ReallocateBuffer_1(unsigned int);
+    virtual void ReallocateBuffer_2();
+    virtual void* ReallocateBuffer_3(unsigned int, unsigned int);
     void* pBuffer;
     unsigned int iSize;
     unsigned int SimpleArrayStorage;
     void BSSimpleArray_TeleportLink_1024_ReallocateBuffer(unsigned int aiNewSize, unsigned int aiCopyCount);
 };
 // @fnv 0x009f6540
-// src: XBOX_PDB 0x009f6540
+// src: XBOX_RETAIL_PDB 0x009f6540
 // pdb: BSSimpleArray<SandBoxChoiceListItem,1024>::_ReallocateBuffer | SandBoxPackage.obj | retail, call graph (shared callers), medium
 // pdb params: aiNewSize, aiCopyCount
 // pdb locals: pnewBuffer
-void FUN_009f6540_Class::BSSimpleArray_TeleportLink_1024_ReallocateBuffer(unsigned int aiNewSize, unsigned int aiCopyCount)
+void ReallocateBuffer_Class_009f6540::BSSimpleArray_TeleportLink_1024_ReallocateBuffer(unsigned int aiNewSize, unsigned int aiCopyCount)
 {
     if (pBuffer)
     {
         if (aiCopyCount == SimpleArrayStorage)
         {
-            pBuffer = FUN_009f6540_3((unsigned int)pBuffer, aiNewSize);
+            pBuffer = ReallocateBuffer_3((unsigned int)pBuffer, aiNewSize);
         }
         else
         {
-            unsigned int pnewBuffer = (unsigned int)FUN_009f6540_1(aiNewSize);
-            ((FUN_006c8bd0_Class*)this)->BSSimpleArray_NiColorA_1024_CopyItems((const char*)pnewBuffer, (const char*)pBuffer, aiCopyCount);
+            unsigned int pnewBuffer = (unsigned int)ReallocateBuffer_1(aiNewSize);
+            ((BSSimpleArray_NiColorA_1024_CopyItems_Class*)this)->BSSimpleArray_NiColorA_1024_CopyItems((const char*)pnewBuffer, (const char*)pBuffer, aiCopyCount);
             FreeSimpleArrayStorage(this);
             pBuffer = (void*)pnewBuffer;
         }
     }
     else
     {
-        pBuffer = FUN_009f6540_1(aiNewSize);
+        pBuffer = ReallocateBuffer_1(aiNewSize);
         SimpleArrayStorage = aiNewSize;
     }
 }
-}  // namespace fnv_009f6540
+}  // namespace fnv_ReallocateBuffer
 
-struct FUN_006e1280_Class
+struct VisitPlacementAddresses_Class
 {
     void VisitPlacementAddresses(char* p, unsigned int n);
 };
 
-struct FUN_006cf520_Class
+struct BSScrapArray_bool_1024_Add_Class
 {
     int __thiscall BSScrapArray_bool_1024_Add(const unsigned char* aValue);
 };
 
-struct FUN_006d0450_Class
+struct BSStripPSysData
 {
     int __thiscall GetNextIndex();
 };
@@ -915,17 +936,18 @@ struct FUN_006d0450_Class
 // pdb: BSSimpleArray<bool,1024>::Add | PathBuilder.obj | debug, object-file run extension, low
 // pdb params: aValue
 // pdb locals: iindex
-int __thiscall FUN_006cf520_Class::BSScrapArray_bool_1024_Add(const unsigned char* aValue)
+int __thiscall BSScrapArray_bool_1024_Add_Class::BSScrapArray_bool_1024_Add(const unsigned char* aValue)
 {
     int iVar1;
-    iVar1 = ((FUN_006d0450_Class*)this)->GetNextIndex();
-    ((FUN_006e1280_Class*)this)->VisitPlacementAddresses((char*)(*(int*)((char*)this + 4) + iVar1), 1);
+    iVar1 = ((BSStripPSysData*)this)->GetNextIndex();
+    ((VisitPlacementAddresses_Class*)this)->VisitPlacementAddresses((char*)(*(int*)((char*)this + 4) + iVar1), 1);
     *(unsigned char*)(*(int*)((char*)this + 4) + iVar1) = *aValue;
     return iVar1;
 }
 
 
 // @fnv 0x005eee80
+// src: XBOX_RETAIL_PDB 0x005eee80
 // pdb: BSSimpleArray<unsigned short,1024>::SetSize | NavMesh_LoadSave.obj | retail, call graph (shared callers), medium
 // pdb params: aiNewSize, abFreeMemory
 template <>
@@ -997,17 +1019,17 @@ struct NavMeshEdgeReference
     int m_iEdgeIndex;
 };
 
-struct FUN_006f3170_Class
+struct BSSimpleArray_HasSufficientCapacity_Class
 {
     bool BSSimpleArray_HasSufficientCapacity();
 };
 
-struct FUN_00869600_Class
+struct BSSimpleArray_GetOptimalCapacity_Class
 {
     unsigned int BSSimpleArray_GetOptimalCapacity();
 };
 
-typedef BSSimpleArray<NavMeshEdgeReference, 1024> FUN_0061bf70_Class;
+typedef BSSimpleArray<NavMeshEdgeReference, 1024> RemoveAt_Class;
 
 
 // @fnv 0x0061bf70
@@ -1020,17 +1042,17 @@ template <> void BSSimpleArray<NavMeshEdgeReference, 1024>::RemoveAt(unsigned in
     unsigned int inewSize;
     NavMeshEdgeReference* pnewBuffer;
 
-    if (abShrink && reinterpret_cast<FUN_006f3170_Class*>(this)->BSSimpleArray_HasSufficientCapacity())
+    if (abShrink && reinterpret_cast<BSSimpleArray_HasSufficientCapacity_Class*>(this)->BSSimpleArray_HasSufficientCapacity())
     {
-        inewSize = reinterpret_cast<FUN_00869600_Class*>(this)->BSSimpleArray_GetOptimalCapacity();
+        inewSize = reinterpret_cast<BSSimpleArray_GetOptimalCapacity_Class*>(this)->BSSimpleArray_GetOptimalCapacity();
         pnewBuffer = this->_Allocate(inewSize);
 
-        reinterpret_cast<FUN_006dc6e0_Class*>(this)->BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_MoveItems(reinterpret_cast<char*>(pnewBuffer),
+        reinterpret_cast<BSSimpleArray_CombatSearchDoor_1024_View*>(this)->BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_MoveItems(reinterpret_cast<char*>(pnewBuffer),
                                                                   reinterpret_cast<char*>(this->pBuffer), aiIndex);
 
-        reinterpret_cast<FUN_0072ba80_shell*>(this)->FUN_0072ba80(reinterpret_cast<char*>(this->pBuffer + aiIndex), 1);
+        reinterpret_cast<DestructItems_Class*>(this)->DestructItems(reinterpret_cast<char*>(this->pBuffer + aiIndex), 1);
 
-        reinterpret_cast<FUN_006dc6e0_Class*>(this)->BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_MoveItems(reinterpret_cast<char*>(pnewBuffer + aiIndex),
+        reinterpret_cast<BSSimpleArray_CombatSearchDoor_1024_View*>(this)->BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_MoveItems(reinterpret_cast<char*>(pnewBuffer + aiIndex),
                                                                   reinterpret_cast<char*>(this->pBuffer + aiIndex + 1),
                                                                   this->iSize - 1);
 
@@ -1041,9 +1063,9 @@ template <> void BSSimpleArray<NavMeshEdgeReference, 1024>::RemoveAt(unsigned in
     }
     else
     {
-        reinterpret_cast<FUN_0072ba80_shell*>(this)->FUN_0072ba80(reinterpret_cast<char*>(this->pBuffer + aiIndex), 1);
+        reinterpret_cast<DestructItems_Class*>(this)->DestructItems(reinterpret_cast<char*>(this->pBuffer + aiIndex), 1);
 
-        reinterpret_cast<FUN_006dc6e0_Class*>(this)->BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_MoveItems(reinterpret_cast<char*>(this->pBuffer + aiIndex),
+        reinterpret_cast<BSSimpleArray_CombatSearchDoor_1024_View*>(this)->BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_MoveItems(reinterpret_cast<char*>(this->pBuffer + aiIndex),
                                                                   reinterpret_cast<char*>(this->pBuffer + aiIndex + 1),
                                                                   this->iSize - aiIndex - 1);
     }
@@ -1055,6 +1077,7 @@ template <> void BSSimpleArray<NavMeshEdgeReference, 1024>::RemoveAt(unsigned in
 
 
 // @fnv 0x0069cea0
+// src: XBOX_DEBUG_PDB 0x0069cea0
 // pdb: BSSimpleArray<NiPoint3,1024>::SetSize | NavMeshBounds.obj | debug, call graph, medium
 // pdb params: aiNewSize, abFreeMemory
 template <>
@@ -1144,26 +1167,28 @@ void BSSimpleArray<NiColorA, 1024>::SetSize(unsigned int newSize, bool freeMemor
 }
 
 
-extern int DAT_0106c954;
-struct FUN_006d0310_Class
+extern int _BSSimpleArray_UNavMeshEdgeLocation_vtable;
+struct BSSimpleArray_NavMeshEdgeLocation_1024_InitialSetup_Class
 {
     void BSSimpleArray_NavMeshEdgeLocation_1024_InitialSetup(unsigned int, unsigned int);
 };
-struct FUN_006cf200
+struct BSSimpleArray_NavMeshEdgeLocation_1024
 {
     int* vfptr;
-    FUN_006cf200();
+    BSSimpleArray_NavMeshEdgeLocation_1024();
 };
 
 // @fnv 0x006cf200
+// src: XBOX_DEBUG_PDB 0x006cf200
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::BSSimpleArray<NavMeshEdgeLocation,1024> | PathBuilder.obj | debug, call graph, high
-FUN_006cf200::FUN_006cf200()
+BSSimpleArray_NavMeshEdgeLocation_1024::BSSimpleArray_NavMeshEdgeLocation_1024()
 {
-    vfptr = (int*)&DAT_0106c954;
-    ((FUN_006d0310_Class*)this)->BSSimpleArray_NavMeshEdgeLocation_1024_InitialSetup(0, 0);
+    vfptr = (int*)&_BSSimpleArray_UNavMeshEdgeLocation_vtable;
+    ((BSSimpleArray_NavMeshEdgeLocation_1024_InitialSetup_Class*)this)->BSSimpleArray_NavMeshEdgeLocation_1024_InitialSetup(0, 0);
 }
 
 // @fnv 0x006cf670
+// src: XBOX_DEBUG_PDB 0x006cf670
 // pdb: BSScrapArray<bool,1024>::_Allocate | PathBuilder.obj | debug, vtable slot, medium
 // pdb params: aiSizeInItem
 // pdb locals: pnewBuffer
@@ -1172,11 +1197,12 @@ template <>
 void* __thiscall BSScrapArray<unsigned char>::BSScrapArray_bool_1024_Allocate(unsigned int size)
 {
     void* result;
-    result = m_pPoolBase->Allocate(size, DAT_010a2720);
+    result = m_pPoolBase->Allocate(size, g_navTag_010a2720);
     return result;
 }
 
 // @fnv 0x006cf820
+// src: GUESS 0x006cf820 (confidence: high)
 // pdb: BSScrapArray<PathBuilder::VirtualNodeSegment,1024>::_Deallocate | PathBuilder.obj | debug, object-file run extension, low
 // pdb params: apBuffer
 template <>
@@ -1195,7 +1221,7 @@ struct EH
     EH& operator=(const EH&);
 };
 
-struct FUN_006cf900_Class : EH
+struct CopyFields_Class : EH
 {
     struct Location
     {
@@ -1204,7 +1230,7 @@ struct FUN_006cf900_Class : EH
         int m_08;
     } m_Location;
 
-    FUN_006cf900_Class& CopyFields_006cf900(const FUN_006cf900_Class* aLocation);
+    CopyFields_Class& CopyFields(const CopyFields_Class* aLocation);
 };
 
 // Copies the base EH part and the m_Location sub-object from aLocation into this object and returns *this.
@@ -1212,7 +1238,7 @@ struct FUN_006cf900_Class : EH
 // src: GUESS 0x006cf900 (confidence: medium)
 // pdb: FastNavMeshEdgeLocation::operator= | NavMeshPOVSearch.obj | debug, call graph, medium
 // pdb params: aLocation
-FUN_006cf900_Class& FUN_006cf900_Class::CopyFields_006cf900(const FUN_006cf900_Class* aLocation)
+CopyFields_Class& CopyFields_Class::CopyFields(const CopyFields_Class* aLocation)
 {
     EH::operator=(*aLocation);
     m_Location = aLocation->m_Location;
@@ -1234,10 +1260,11 @@ struct S5460Helper
     void __thiscall BSSimpleArray_VirtualPathingNode_1024_ReallocateBuffer(unsigned int aiNewSize, unsigned int aiCopyCount);
 };
 
-typedef BSSimpleArray<PacketNodeRecord, 1024> FUN_006e90a0_class;
+typedef BSSimpleArray<PacketNodeRecord, 1024> SetSize_Class;
 
 
 // @fnv 0x006e90a0
+// src: XBOX_RETAIL_PDB 0x006e90a0
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::SetSize | PathingSolution.obj | retail, object-file run extension, high
 // pdb params: aiNewSize, abFreeMemory
 template <> void BSSimpleArray<PacketNodeRecord, 1024>::SetSize(unsigned int aiNewSize, bool abFreeMemory)
@@ -1283,19 +1310,20 @@ template <> void BSSimpleArray<PacketNodeRecord, 1024>::SetSize(unsigned int aiN
     }
 }
 
-struct FUN_006e9080
+struct BSSimpleArray_VirtualPathingNode_1024
 {
-    virtual ~FUN_006e9080();
+    virtual ~BSSimpleArray_VirtualPathingNode_1024();
 };
-struct FUN_006e94d0 : FUN_006e9080
+struct ScalarDeletingDestructor_Class : BSSimpleArray_VirtualPathingNode_1024
 {
-    void* FUN_006e94d0_006e94d0(unsigned int flags);
+    void* ScalarDeletingDestructor_006e94d0(unsigned int flags);
 };
 // @fnv 0x006e94d0
+// src: EXE 0x006e94d0
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::`scalar deleting destructor' | PathingSolution.obj | retail, vtable slot, high
-void* FUN_006e94d0::FUN_006e94d0_006e94d0(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor_006e94d0(unsigned int flags)
 {
-    this->FUN_006e9080::~FUN_006e9080();
+    this->BSSimpleArray_VirtualPathingNode_1024::~BSSimpleArray_VirtualPathingNode_1024();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -1304,6 +1332,7 @@ void* FUN_006e94d0::FUN_006e94d0_006e94d0(unsigned int flags)
 class NavMeshInfo;
 
 // @fnv 0x006f2290
+// src: XBOX_DEBUG_PDB 0x006f2290
 // pdb: BSSimpleArray<unsigned int,1024>::SetSize | ExtraDataList.obj | debug, call graph, medium
 // pdb params: aiNewSize, abFreeMemory
 template <>
@@ -1395,15 +1424,15 @@ void BSSimpleArray<PathSmoother::AvoidNode, 1024>::SetSize(unsigned int count, b
 }
 
 
-struct FUN_0042fb60_shell
+struct BSSimpleArray_BGSBodyPart_1024_View
 {
-    void __thiscall FUN_0042fb60(char* dst, char* src, unsigned int count);
+    void __thiscall MoveItems(char* dst, char* src, unsigned int count);
 };
 
-struct FUN_006bf8f0_Class
+struct BSSimpleArray_ItemChange_1024
 {
-    virtual void FUN_006bf8f0_slot0() = 0;
-    virtual char* FUN_006bf8f0_reallocate(unsigned int size) = 0;
+    virtual void Remove_slot0() = 0;
+    virtual char* Remove_reallocate(unsigned int size) = 0;
 
     char* pBuffer;
     unsigned int iSize;
@@ -1414,25 +1443,25 @@ struct FUN_006bf8f0_Class
 
 // Removes the element at aiIndex from the buffer, optionally reallocating to a smaller size and shifting the remaining elements down.
 // @fnv 0x006bf8f0
-// src: XBOX_PDB 0x006bf8f0
+// src: XBOX_RETAIL_PDB 0x006bf8f0
 // pdb: BSSimpleArray<ItemChange *,1024>::Remove | PlayerCharacter.obj | retail, call graph, medium
 // pdb params: aiIndex, abShrink
 // pdb locals: inewSize, pnewBuffer
-void __thiscall FUN_006bf8f0_Class::BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(unsigned int aiIndex, bool abShrink)
+void __thiscall BSSimpleArray_ItemChange_1024::BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(unsigned int aiIndex, bool abShrink)
 {
     unsigned int inewSize;
     char* pnewBuffer;
 
-    if (abShrink && reinterpret_cast<FUN_006f3170_Class*>(this)->BSSimpleArray_HasSufficientCapacity())
+    if (abShrink && reinterpret_cast<BSSimpleArray_HasSufficientCapacity_Class*>(this)->BSSimpleArray_HasSufficientCapacity())
     {
-        inewSize = reinterpret_cast<FUN_00869600_Class*>(this)->BSSimpleArray_GetOptimalCapacity();
-        pnewBuffer = FUN_006bf8f0_reallocate(inewSize);
+        inewSize = reinterpret_cast<BSSimpleArray_GetOptimalCapacity_Class*>(this)->BSSimpleArray_GetOptimalCapacity();
+        pnewBuffer = Remove_reallocate(inewSize);
 
-        reinterpret_cast<FUN_0042fb60_shell*>(this)->FUN_0042fb60(pnewBuffer, pBuffer, aiIndex);
+        reinterpret_cast<BSSimpleArray_BGSBodyPart_1024_View*>(this)->MoveItems(pnewBuffer, pBuffer, aiIndex);
 
-        reinterpret_cast<FUN_0072ba80_shell*>(this)->FUN_0072ba80(pBuffer + aiIndex * 4, 1);
+        reinterpret_cast<DestructItems_Class*>(this)->DestructItems(pBuffer + aiIndex * 4, 1);
 
-        reinterpret_cast<FUN_0042fb60_shell*>(this)->FUN_0042fb60(pnewBuffer + aiIndex * 4, pBuffer + aiIndex * 4 + 4,
+        reinterpret_cast<BSSimpleArray_BGSBodyPart_1024_View*>(this)->MoveItems(pnewBuffer + aiIndex * 4, pBuffer + aiIndex * 4 + 4,
                                                                   iSize - 1);
 
         FreeSimpleArrayStorage(this);
@@ -1442,21 +1471,22 @@ void __thiscall FUN_006bf8f0_Class::BSSimpleArray_HUDMainMenu_SubtitleData_1024_
     }
     else
     {
-        reinterpret_cast<FUN_0072ba80_shell*>(this)->FUN_0072ba80(pBuffer + aiIndex * 4, 1);
+        reinterpret_cast<DestructItems_Class*>(this)->DestructItems(pBuffer + aiIndex * 4, 1);
 
-        reinterpret_cast<FUN_0042fb60_shell*>(this)->FUN_0042fb60(pBuffer + aiIndex * 4, pBuffer + aiIndex * 4 + 4,
+        reinterpret_cast<BSSimpleArray_BGSBodyPart_1024_View*>(this)->MoveItems(pBuffer + aiIndex * 4, pBuffer + aiIndex * 4 + 4,
                                                                   iSize - aiIndex - 1);
     }
 
     iSize--;
 }
 
-struct FUN_006a2270_class
+struct MoveItems_Class
 {
     void BSSimpleArray_PathingNode_1024_CopyItems(char* apDestAddr, char* apSrcAddr, unsigned int aiCount);
 };
 
 // @fnv 0x006cf000
+// src: XBOX_DEBUG_PDB 0x006cf000
 // pdb: BSSimpleArray<PathingNode,1024>::Remove | PathBuilder.obj | debug, call graph (shared callers), high
 // pdb params: aiIndex, abShrink
 // pdb locals: inewSize, pnewBuffer
@@ -1465,17 +1495,17 @@ void BSSimpleArray<PathingGraphNode, 1024>::RemoveAt(unsigned int aiIndex, bool 
 {
     PathingGraphNode* newBuffer;
 
-    if (abShrink && reinterpret_cast<FUN_006f3170_Class*>(this)->BSSimpleArray_HasSufficientCapacity())
+    if (abShrink && reinterpret_cast<BSSimpleArray_HasSufficientCapacity_Class*>(this)->BSSimpleArray_HasSufficientCapacity())
     {
-        unsigned int newSize = reinterpret_cast<FUN_00869600_Class*>(this)->BSSimpleArray_GetOptimalCapacity();
+        unsigned int newSize = reinterpret_cast<BSSimpleArray_GetOptimalCapacity_Class*>(this)->BSSimpleArray_GetOptimalCapacity();
         newBuffer = this->_Allocate(newSize);
 
-        reinterpret_cast<FUN_006a2270_class*>(this)->BSSimpleArray_PathingNode_1024_CopyItems(reinterpret_cast<char*>(newBuffer),
+        reinterpret_cast<MoveItems_Class*>(this)->BSSimpleArray_PathingNode_1024_CopyItems(reinterpret_cast<char*>(newBuffer),
                                                                   reinterpret_cast<char*>(this->pBuffer), aiIndex);
 
         ReleaseElements(this->pBuffer + aiIndex, 1);
 
-        reinterpret_cast<FUN_006a2270_class*>(this)->BSSimpleArray_PathingNode_1024_CopyItems(reinterpret_cast<char*>(newBuffer + aiIndex),
+        reinterpret_cast<MoveItems_Class*>(this)->BSSimpleArray_PathingNode_1024_CopyItems(reinterpret_cast<char*>(newBuffer + aiIndex),
                                                                   reinterpret_cast<char*>(this->pBuffer + aiIndex + 1),
                                                                   this->iSize - 1);
 
@@ -1488,7 +1518,7 @@ void BSSimpleArray<PathingGraphNode, 1024>::RemoveAt(unsigned int aiIndex, bool 
     {
         ReleaseElements(this->pBuffer + aiIndex, 1);
 
-        reinterpret_cast<FUN_006a2270_class*>(this)->BSSimpleArray_PathingNode_1024_CopyItems(reinterpret_cast<char*>(this->pBuffer + aiIndex),
+        reinterpret_cast<MoveItems_Class*>(this)->BSSimpleArray_PathingNode_1024_CopyItems(reinterpret_cast<char*>(this->pBuffer + aiIndex),
                                                                   reinterpret_cast<char*>(this->pBuffer + aiIndex + 1),
                                                                   this->iSize - aiIndex - 1);
     }
@@ -1496,7 +1526,7 @@ void BSSimpleArray<PathingGraphNode, 1024>::RemoveAt(unsigned int aiIndex, bool 
     this->iSize = this->iSize - 1;
 }
 
-struct S5460_FUN_006e3d30_Helper
+struct BSSimpleArray_PathingAvoidNode_1024_S5460_FUN_Helper
 {
     void* __thiscall BSSimpleArray_PathingAvoidNode_1024_ReallocateBuffer(unsigned int aiNewSize, unsigned int aiCopyCount);
 };
@@ -1535,7 +1565,7 @@ void BSSimpleArray_PathingAvoidNode_1024::BSSimpleArray_PathingAvoidNode_1024_Se
         }
         else
         {
-            ((S5460_FUN_006e3d30_Helper*)this)->BSSimpleArray_PathingAvoidNode_1024_ReallocateBuffer(aiNewSize, iSize);
+            ((BSSimpleArray_PathingAvoidNode_1024_S5460_FUN_Helper*)this)->BSSimpleArray_PathingAvoidNode_1024_ReallocateBuffer(aiNewSize, iSize);
             SimpleArrayStorage = aiNewSize;
         }
 
@@ -1546,12 +1576,12 @@ void BSSimpleArray_PathingAvoidNode_1024::BSSimpleArray_PathingAvoidNode_1024_Se
     {
         if (aiNewSize < iSize)
         {
-            ((FUN_0072ba80_shell*)this)->FUN_0072ba80((char*)(pBuffer + aiNewSize), iSize - aiNewSize);
+            ((DestructItems_Class*)this)->DestructItems((char*)(pBuffer + aiNewSize), iSize - aiNewSize);
             iSize = aiNewSize;
 
             if (abFreeMemory && aiNewSize <= SimpleArrayStorage / 4)
             {
-                ((S5460_FUN_006e3d30_Helper*)this)->BSSimpleArray_PathingAvoidNode_1024_ReallocateBuffer(aiNewSize, aiNewSize);
+                ((BSSimpleArray_PathingAvoidNode_1024_S5460_FUN_Helper*)this)->BSSimpleArray_PathingAvoidNode_1024_ReallocateBuffer(aiNewSize, aiNewSize);
                 SimpleArrayStorage = aiNewSize;
             }
         }
@@ -1565,20 +1595,20 @@ void BSSimpleArray_PathingAvoidNode_1024::BSSimpleArray_PathingAvoidNode_1024_Se
 
 class SandBoxChoiceListItem;
 
-struct FUN_009f6540_Helper
+struct BSSimpleArray_SandBoxChoiceListItem_1024_Helper
 {
     void __thiscall BSSimpleArray_TeleportLink_1024_ReallocateBuffer(unsigned int, unsigned int);
 };
 
-struct Host9f6340
+struct BSSimpleArray_SandBoxChoiceListItem_1024_View
 {
     void __thiscall BSSimpleArray_SandBoxChoiceListItem_1024_ConstructItems(int, int);
 };
 
-struct FUN_009f6200_Class
+struct BSSimpleArray_SandBoxChoiceListItem_1024
 {
-    virtual void FUN_009f6200_v0();
-    virtual void* FUN_009f6200_v1(unsigned int);
+    virtual void SetSize_v0();
+    virtual void* SetSize_v1(unsigned int);
 
     char* pBuffer;
     unsigned int iSize;
@@ -1588,10 +1618,10 @@ struct FUN_009f6200_Class
 };
 
 // @fnv 0x009f6200
-// src: XBOX_PDB 0x009f6200
+// src: XBOX_DEBUG_PDB 0x009f6200
 // pdb: BSSimpleArray<SandBoxChoiceListItem,1024>::SetSize | SandBoxPackage.obj | debug, call graph, high
 // pdb params: aiNewSize, abFreeMemory
-void FUN_009f6200_Class::BSSimpleArray_SandBoxChoiceListItem_1024_SetSize(unsigned int aiNewSize, bool abFreeMemory)
+void BSSimpleArray_SandBoxChoiceListItem_1024::BSSimpleArray_SandBoxChoiceListItem_1024_SetSize(unsigned int aiNewSize, bool abFreeMemory)
 {
     if (aiNewSize == 0)
     {
@@ -1603,142 +1633,145 @@ void FUN_009f6200_Class::BSSimpleArray_SandBoxChoiceListItem_1024_SetSize(unsign
     {
         if (SimpleArrayStorage == 0)
         {
-            pBuffer = static_cast<char*>(FUN_009f6200_v1(aiNewSize));
+            pBuffer = static_cast<char*>(SetSize_v1(aiNewSize));
             SimpleArrayStorage = aiNewSize;
         }
         else
         {
-            reinterpret_cast<FUN_009f6540_Helper*>(this)->BSSimpleArray_TeleportLink_1024_ReallocateBuffer(aiNewSize, iSize);
+            reinterpret_cast<BSSimpleArray_SandBoxChoiceListItem_1024_Helper*>(this)->BSSimpleArray_TeleportLink_1024_ReallocateBuffer(aiNewSize, iSize);
             SimpleArrayStorage = aiNewSize;
         }
 
-        reinterpret_cast<Host9f6340*>(this)->BSSimpleArray_SandBoxChoiceListItem_1024_ConstructItems(reinterpret_cast<int>(pBuffer + iSize * 16),
+        reinterpret_cast<BSSimpleArray_SandBoxChoiceListItem_1024_View*>(this)->BSSimpleArray_SandBoxChoiceListItem_1024_ConstructItems(reinterpret_cast<int>(pBuffer + iSize * 16),
                                                           static_cast<int>(aiNewSize - iSize));
         iSize = aiNewSize;
     }
     else if (aiNewSize < iSize)
     {
-        reinterpret_cast<FUN_0072ba80_shell*>(this)->FUN_0072ba80(pBuffer + aiNewSize * 16, iSize - aiNewSize);
+        reinterpret_cast<DestructItems_Class*>(this)->DestructItems(pBuffer + aiNewSize * 16, iSize - aiNewSize);
         iSize = aiNewSize;
 
         if (abFreeMemory && aiNewSize <= (SimpleArrayStorage >> 2))
         {
-            reinterpret_cast<FUN_009f6540_Helper*>(this)->BSSimpleArray_TeleportLink_1024_ReallocateBuffer(aiNewSize, aiNewSize);
+            reinterpret_cast<BSSimpleArray_SandBoxChoiceListItem_1024_Helper*>(this)->BSSimpleArray_TeleportLink_1024_ReallocateBuffer(aiNewSize, aiNewSize);
             SimpleArrayStorage = aiNewSize;
         }
     }
     else
     {
-        reinterpret_cast<Host9f6340*>(this)->BSSimpleArray_SandBoxChoiceListItem_1024_ConstructItems(reinterpret_cast<int>(pBuffer + iSize * 16),
+        reinterpret_cast<BSSimpleArray_SandBoxChoiceListItem_1024_View*>(this)->BSSimpleArray_SandBoxChoiceListItem_1024_ConstructItems(reinterpret_cast<int>(pBuffer + iSize * 16),
                                                           static_cast<int>(aiNewSize - iSize));
         iSize = aiNewSize;
     }
 }
 
-struct FUN_0069cfe0_Elem
+struct BSSimpleArray_NiPoint3_1024_Elem
 {
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
 };
 
-struct FUN_0069cfe0_Dst
+struct BSSimpleArray_NiPoint3_1024_Dst
 {
-    void FUN_0069cea0(unsigned int count, int flag);
-    FUN_0069cfe0_Elem* Object_GetIndexedValue_006a1440(unsigned int index);
+    void SetSize(unsigned int count, int flag);
+    BSSimpleArray_NiPoint3_1024_Elem* GetAt_006a1440(unsigned int index);
 };
 
-struct FUN_0069cfe0_cls
+struct BSSimpleArray_NiPoint3_1024
 {
     int m_00;
-    FUN_0069cfe0_Elem* m_04;
+    BSSimpleArray_NiPoint3_1024_Elem* m_04;
     unsigned int m_08;
 
-    void CopyElementsTo(FUN_0069cfe0_Dst* aDestArray);
+    void CopyElementsTo(BSSimpleArray_NiPoint3_1024_Dst* aDestArray);
 };
 
 // @fnv 0x0069cfe0
+// src: XBOX_RETAIL_PDB 0x0069cfe0
 // pdb: BSSimpleArray<NiPoint3,1024>::CopyTo<1024> | NavMeshBounds.obj | retail, call graph (shared callers), high
 // pdb params: aDestArray
 // pdb locals: i
-void FUN_0069cfe0_cls::CopyElementsTo(FUN_0069cfe0_Dst* aDestArray)
+void BSSimpleArray_NiPoint3_1024::CopyElementsTo(BSSimpleArray_NiPoint3_1024_Dst* aDestArray)
 {
-    aDestArray->FUN_0069cea0(this->m_08, 1);
+    aDestArray->SetSize(this->m_08, 1);
     for (unsigned int i = 0; i < this->m_08; i++)
     {
-        *aDestArray->Object_GetIndexedValue_006a1440(i) = *(this->m_04 + i);
+        *aDestArray->GetAt_006a1440(i) = *(this->m_04 + i);
     }
 }
 
-struct FUN_005e0510
+struct BSSimpleArray_BGSBodyPart_1024
 {
     void* m_vftable;
     unsigned int m_uiItemCount;
     unsigned int m_pRayCursor;
     unsigned int m_flags;
-    FUN_005e0510();
-    ~FUN_005e0510();
+    BSSimpleArray_BGSBodyPart_1024();
+    ~BSSimpleArray_BGSBodyPart_1024();
 };
 
-extern int DAT_0106c968;
+extern int _BSScrapArray_PBVNavMeshInfo_vtable;
 
 struct HeapProvider
 {
-    void* FUN_00aa42e0();
+    void* GetThreadScrapHeap();
 };
 
 HeapProvider* __cdecl MemoryManager_Instance();
 
-struct FUN_006cf2a0 : FUN_005e0510
+struct BSScrapArray_NavMeshInfo_const_1024 : BSSimpleArray_BGSBodyPart_1024
 {
     void* m_pStreamAllocator;
-    FUN_006cf2a0(int aiReserveSize, int aiInitialSize, void* apHeap);
+    BSScrapArray_NavMeshInfo_const_1024(int aiReserveSize, int aiInitialSize, void* apHeap);
     void BSSimpleArray_float_1024_InitialSetup(int first, int second);
 };
 
-// Sets the vtable, stores heap or a default heap from FUN_00401020, then calls FUN_006b3eb0 with first and second.
+// Sets the vtable, stores heap or a default heap from MemoryManager_Instance, then calls BSSimpleArray_float_1024_InitialSetup with first and second.
 // @fnv 0x006cf2a0
+// src: XBOX_DEBUG_PDB 0x006cf2a0
 // pdb: BSScrapArray<NavMeshInfo const *,1024>::BSScrapArray<NavMeshInfo const *,1024> | PathBuilder.obj | debug, call graph, high
 // pdb params: aiReserveSize, aiInitialSize, apHeap
-FUN_006cf2a0::FUN_006cf2a0(int aiReserveSize, int aiInitialSize, void* apHeap)
+BSScrapArray_NavMeshInfo_const_1024::BSScrapArray_NavMeshInfo_const_1024(int aiReserveSize, int aiInitialSize, void* apHeap)
 {
-    m_vftable = &DAT_0106c968;
-    m_pStreamAllocator = apHeap ? apHeap : MemoryManager_Instance()->FUN_00aa42e0();
+    m_vftable = &_BSScrapArray_PBVNavMeshInfo_vtable;
+    m_pStreamAllocator = apHeap ? apHeap : MemoryManager_Instance()->GetThreadScrapHeap();
     BSSimpleArray_float_1024_InitialSetup(aiReserveSize, aiInitialSize);
 }
 
-namespace fnv_006cf3a0 {
+namespace fnv_BSScrapArray_TESObjectREFR_1024 {
 struct DefaultPathSource
 {
-    void* FUN_00aa42e0();
+    void* GetThreadScrapHeap();
 };
 DefaultPathSource* __cdecl MemoryManager_Instance();
-struct FUN_005e04c0
+struct BSSimpleArray_TESObjectREFR_1024
 {
-    FUN_005e04c0();
-    virtual ~FUN_005e04c0();
+    BSSimpleArray_TESObjectREFR_1024();
+    virtual ~BSSimpleArray_TESObjectREFR_1024();
 };
-struct FUN_006cf3a0 : FUN_005e04c0
+struct BSScrapArray_TESObjectREFR_1024 : BSSimpleArray_TESObjectREFR_1024
 {
     int unk04;
     int unk08;
     int unk0c;
     void* unk10;
-    FUN_006cf3a0(int aiReserveSize, int aiInitialSize, void* apHeap);
-    virtual ~FUN_006cf3a0();
+    BSScrapArray_TESObjectREFR_1024(int aiReserveSize, int aiInitialSize, void* apHeap);
+    virtual ~BSScrapArray_TESObjectREFR_1024();
     void BSSimpleArray_float_1024_InitialSetup(int arg1, int arg2);
 };
 // @fnv 0x006cf3a0
+// src: XBOX_DEBUG_PDB 0x006cf3a0
 // pdb: BSScrapArray<TESObjectREFR *,1024>::BSScrapArray<TESObjectREFR *,1024> | PathBuilder.obj | debug, call graph, high
 // pdb params: aiReserveSize, aiInitialSize, apHeap
-FUN_006cf3a0::FUN_006cf3a0(int aiReserveSize, int aiInitialSize, void* apHeap) : FUN_005e04c0()
+BSScrapArray_TESObjectREFR_1024::BSScrapArray_TESObjectREFR_1024(int aiReserveSize, int aiInitialSize, void* apHeap) : BSSimpleArray_TESObjectREFR_1024()
 {
-    unk10 = apHeap ? apHeap : MemoryManager_Instance()->FUN_00aa42e0();
+    unk10 = apHeap ? apHeap : MemoryManager_Instance()->GetThreadScrapHeap();
     BSSimpleArray_float_1024_InitialSetup(aiReserveSize, aiInitialSize);
 }
-}  // namespace fnv_006cf3a0
+}  // namespace fnv_BSScrapArray_TESObjectREFR_1024
 
-struct FUN_006cf700_cls
+struct Find_Class
 {
     int m_00;
     int m_04;
@@ -1751,7 +1784,7 @@ struct FUN_006cf700_cls
 // pdb: BSScrapArray<PathBuilder::VirtualNodeSegment,1024>::BSScrapArray<PathBuilder::VirtualNodeSegment,1024> | PathBuilder.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSSimpleArray<bool,1024>::Find<bool>
 // pdb params: aiReserveSize, aiInitialSize, apHeap
-int FUN_006cf700_cls::FindIndexIf(int aiValue, unsigned int start, bool (*pred)(int, int))
+int Find_Class::FindIndexIf(int aiValue, unsigned int start, bool (*pred)(int, int))
 {
     unsigned int i;
     for (i = start; i < m_08; i++)
@@ -1785,10 +1818,10 @@ struct ParamHost
 
 struct ItemFinish
 {
-    void CopyFields_006cf900();
+    void CopyFields();
 };
 
-struct FUN_006cf8a0_cls
+struct BSSimpleArray_NavMeshEdgeLocation_1024_View
 {
     int unk00;
     ItemRaw* pItems;
@@ -1797,58 +1830,59 @@ struct FUN_006cf8a0_cls
     void ProcessItems(ParamHost* aDestArray);
 };
 
-// Calls Prepare with iCount and 1, then for each item calls ProcessItem and invokes FUN_006cf900 on the result.
+// Calls Prepare with iCount and 1, then for each item calls ProcessItem and invokes CopyFields on the result.
 // @fnv 0x006cf8a0
+// src: XBOX_DEBUG_PDB 0x006cf8a0
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::CopyTo<1024> | PathBuilder.obj | debug, call graph (shared callers), high
 // pdb params: aDestArray
 // pdb locals: i
-void FUN_006cf8a0_cls::ProcessItems(ParamHost* aDestArray)
+void BSSimpleArray_NavMeshEdgeLocation_1024_View::ProcessItems(ParamHost* aDestArray)
 {
     aDestArray->Prepare(iCount, 1);
     for (unsigned int i = 0; i < iCount; i++)
     {
-        ((ItemFinish*)aDestArray->ProcessItem(i, &pItems[i]))->CopyFields_006cf900();
+        ((ItemFinish*)aDestArray->ProcessItem(i, &pItems[i]))->CopyFields();
     }
 }
 
-struct FUN_006cf940_Item
+struct BSSimpleArray_PathingLocation_1024_Item
 {
-    void FUN_006dcce0();
+    void Apply();
 };
 
-struct FUN_006cf940_Owner
+struct BSSimpleArray_PathingLocation_1024_Owner
 {
     void ResizeArrayStorage(unsigned int count, int flag);
-    FUN_006cf940_Item* FUN_00691750(unsigned int index, char* pItem);
+    BSSimpleArray_PathingLocation_1024_Item* GetAt_00691750(unsigned int index, char* pItem);
 };
 
-struct FUN_006cf940_cls
+struct BSSimpleArray_PathingLocation_1024_View
 {
     int unk00;
     char* m_04;
     unsigned int m_08;
 
-    void BSSimpleArray_CopyTo_0(FUN_006cf940_Owner* aDestArray);
+    void BSSimpleArray_CopyTo_0(BSSimpleArray_PathingLocation_1024_Owner* aDestArray);
 };
 
 // @fnv 0x006cf940
-// src: COMMUNITY 0x006cf940
+// src: XBOX_DEBUG_PDB 0x006cf940
 // pdb: BSSimpleArray<PathingLocation,1024>::CopyTo<1024> | PathBuilder.obj | debug, call graph, high
 // pdb params: aDestArray
 // pdb locals: i
-void FUN_006cf940_cls::BSSimpleArray_CopyTo_0(FUN_006cf940_Owner* aDestArray)
+void BSSimpleArray_PathingLocation_1024_View::BSSimpleArray_CopyTo_0(BSSimpleArray_PathingLocation_1024_Owner* aDestArray)
 {
     aDestArray->ResizeArrayStorage(this->m_08, 1);
     for (unsigned int i = 0; i < this->m_08; ++i)
     {
-        aDestArray->FUN_00691750(i, this->m_04 + i * 0x28)->FUN_006dcce0();
+        aDestArray->GetAt_00691750(i, this->m_04 + i * 0x28)->Apply();
     }
 }
 
-namespace fnv_006cfa00 {
-extern int DAT_0106c9cc;
+namespace fnv_ConstructScrapTriHandleArray {
+extern int _BSScrapArray_UFastNavMeshTriHandle_vtable;
 
-class FUN_006cfa00_base
+class ConstructScrapTriHandleArray_base
 {
   public:
     virtual void v00();
@@ -1856,75 +1890,77 @@ class FUN_006cfa00_base
     int m_08;
     int m_0c;
 
-    FUN_006cfa00_base();
-    ~FUN_006cfa00_base();
+    ConstructScrapTriHandleArray_base();
+    ~ConstructScrapTriHandleArray_base();
 };
 
-struct FUN_00aa42e0_cls
+struct MemoryManager_View
 {
-    int FUN_00aa42e0();
+    int GetThreadScrapHeap();
 };
 
 void* __cdecl MemoryManager_Instance();
 
-class FUN_006cfa00 : public FUN_006cfa00_base
+class ConstructScrapTriHandleArray_Class : public ConstructScrapTriHandleArray_base
 {
   public:
     int m_10;
 
     void BSSimpleArray_NavMeshTriHandle_1024_InitialSetup(int a, int b);
 
-    FUN_006cfa00(int a1, int a2, int a3);
+    ConstructScrapTriHandleArray_Class(int a1, int a2, int a3);
 };
 
-// Sets m_10 to a3, or to the result of FUN_00aa42e0 when a3 is zero, then calls FUN_006dc440 with a1 and a2.
+// Sets m_10 to a3, or to the result of GetThreadScrapHeap when a3 is zero, then calls BSSimpleArray_NavMeshTriHandle_1024_InitialSetup with a1 and a2.
 // @fnv 0x006cfa00
+// src: GUESS 0x006cfa00 (confidence: high)
 // pdb: BSScrapArray<FastNavMeshTriHandle,1024>::BSScrapArray<FastNavMeshTriHandle,1024> | PathBuilder.obj | debug, object-file run extension, low
 // pdb params: aiReserveSize, aiInitialSize, apHeap
-FUN_006cfa00::FUN_006cfa00(int aiFirst, int aiSecond, int aiValue)
+ConstructScrapTriHandleArray_Class::ConstructScrapTriHandleArray_Class(int aiFirst, int aiSecond, int aiValue)
 {
-    m_10 = (aiValue != 0) ? aiValue : ((FUN_00aa42e0_cls*)MemoryManager_Instance())->FUN_00aa42e0();
+    m_10 = (aiValue != 0) ? aiValue : ((MemoryManager_View*)MemoryManager_Instance())->GetThreadScrapHeap();
     BSSimpleArray_NavMeshTriHandle_1024_InitialSetup(aiFirst, aiSecond);
 }
-}  // namespace fnv_006cfa00
+}  // namespace fnv_ConstructScrapTriHandleArray
 
-struct FUN_006cfac0_base
+struct BSScrapArray_FastNavMeshTriHandle_1024_base
 {
     int* vfptr;
-    virtual ~FUN_006cfac0_base();
+    virtual ~BSScrapArray_FastNavMeshTriHandle_1024_base();
 };
 
-struct FUN_006cfac0_cls : FUN_006cfac0_base
+struct BSScrapArray_FastNavMeshTriHandle_1024_Class : BSScrapArray_FastNavMeshTriHandle_1024_base
 {
-    virtual ~FUN_006cfac0_cls();
-    void FUN_008454f0(int flag);
+    virtual ~BSScrapArray_FastNavMeshTriHandle_1024_Class();
+    void Clear_Class_008454f0(int flag);
 };
 
-// Destructor that calls FUN_008454f0 with flag 1.
+// Destructor that calls Clear_Class_008454f0 with flag 1.
 // @fnv 0x006cfac0
+// src: XBOX_DEBUG_PDB 0x006cfac0
 // pdb: BSScrapArray<FastNavMeshTriHandle,1024>::~BSScrapArray<FastNavMeshTriHandle,1024> | PathBuilder.obj | debug, call graph (shared callers), medium
-FUN_006cfac0_cls::~FUN_006cfac0_cls()
+BSScrapArray_FastNavMeshTriHandle_1024_Class::~BSScrapArray_FastNavMeshTriHandle_1024_Class()
 {
-    this->FUN_008454f0(1);
+    this->Clear_Class_008454f0(1);
 }
 
-namespace fnv_006cfb20 {
-extern int DAT_0106c9f4;
+namespace fnv_ConstructScrapIntArray {
+extern int _BSScrapArray_H_0EAA_vtable;
 
-struct FUN_00694de0_base
+struct BSSimpleArray_int_1024_base
 {
-    FUN_00694de0_base();
-    ~FUN_00694de0_base();
+    BSSimpleArray_int_1024_base();
+    ~BSSimpleArray_int_1024_base();
 };
 
-struct FUN_00aa42e0_obj
+struct GetThreadScrapHeap_Class
 {
-    void* __thiscall FUN_00aa42e0();
+    void* __thiscall GetThreadScrapHeap();
 };
 
-FUN_00aa42e0_obj* __cdecl MemoryManager_Instance();
+GetThreadScrapHeap_Class* __cdecl MemoryManager_Instance();
 
-struct FUN_006cfb20_cls : FUN_00694de0_base
+struct ConstructScrapIntArray_Class : BSSimpleArray_int_1024_base
 {
     int* vfptr;
     int unk04;
@@ -1933,22 +1969,23 @@ struct FUN_006cfb20_cls : FUN_00694de0_base
     void* m_10;
 
     void BSSimpleArray_float_1024_InitialSetup(int a, int b);
-    FUN_006cfb20_cls(int a, int b, void* c);
+    ConstructScrapIntArray_Class(int a, int b, void* c);
 };
 
-// Constructor: sets vfptr, stores c (or a default from FUN_00401020) in m_10, then calls FUN_006b3eb0(a, b).
+// Constructor: sets vfptr, stores c (or a default from MemoryManager_Instance) in m_10, then calls BSSimpleArray_float_1024_InitialSetup(a, b).
 // @fnv 0x006cfb20
+// src: GUESS 0x006cfb20 (confidence: high)
 // pdb: BSScrapArray<int,1024>::BSScrapArray<int,1024> | PathBuilder.obj | debug, object-file run extension, low
 // pdb params: aiReserveSize, aiInitialSize, apHeap
-FUN_006cfb20_cls::FUN_006cfb20_cls(int aiArg1, int aiArg2, void* apData)
+ConstructScrapIntArray_Class::ConstructScrapIntArray_Class(int aiArg1, int aiArg2, void* apData)
 {
-    vfptr = (int*)&DAT_0106c9f4;
-    m_10 = apData != 0 ? apData : MemoryManager_Instance()->FUN_00aa42e0();
+    vfptr = (int*)&_BSScrapArray_H_0EAA_vtable;
+    m_10 = apData != 0 ? apData : MemoryManager_Instance()->GetThreadScrapHeap();
     BSSimpleArray_float_1024_InitialSetup(aiArg1, aiArg2);
 }
-}  // namespace fnv_006cfb20
+}  // namespace fnv_ConstructScrapIntArray
 
-struct FUN_006d0540_shell
+struct CopyOverlappingElements30_Class
 {
     virtual void vf00();
     virtual void* vf04(int value);
@@ -1962,17 +1999,17 @@ struct FUN_006d0540_shell
     void __thiscall CopyOverlappingElements30(void* newItem, void* oldItem, unsigned int count);
 };
 
-struct FUN_006cfe70_Class : public FUN_006d0540_shell
+struct ReallocateBuffer_Class_006cfe70 : public CopyOverlappingElements30_Class
 {
     void __thiscall BSSimpleArray_VirtualPathingNode_1024_ReallocateBuffer(int aiNewSize, int aiCopyCount);
 };
 
 // @fnv 0x006cfe70
-// src: COMMUNITY 0x006cfe70
+// src: XBOX_DEBUG_PDB 0x006cfe70
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::_ReallocateBuffer | PathBuilder.obj | debug, call graph, high
 // pdb params: aiNewSize, aiCopyCount
 // pdb locals: pnewBuffer
-void __thiscall FUN_006cfe70_Class::BSSimpleArray_VirtualPathingNode_1024_ReallocateBuffer(int aiNewSize, int aiCopyCount)
+void __thiscall ReallocateBuffer_Class_006cfe70::BSSimpleArray_VirtualPathingNode_1024_ReallocateBuffer(int aiNewSize, int aiCopyCount)
 {
     if (this->unk04 != 0)
     {
@@ -2013,7 +2050,7 @@ struct SpawnedObject9
     SpawnedObject9();
 };
 
-struct FUN_006e3c90_cls
+struct InitializeItems_Class
 {
     void ConstructSpawnedObjects(char* base, unsigned int count);
 };
@@ -2022,7 +2059,7 @@ struct FUN_006e3c90_cls
 // @fnv 0x006e3c90
 // pdb: BSSimpleArrayRefCounted<PathingAvoidNode,1024>::~BSSimpleArrayRefCounted<PathingAvoidNode,1024> | PathingRequest.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSSimpleArray<PathingAvoidNode,1024>::_ConstructItems
-void FUN_006e3c90_cls::ConstructSpawnedObjects(char* base, unsigned int count)
+void InitializeItems_Class::ConstructSpawnedObjects(char* base, unsigned int count)
 {
     for (unsigned int i = 0; i < count; i++)
     {
@@ -2030,24 +2067,24 @@ void FUN_006e3c90_cls::ConstructSpawnedObjects(char* base, unsigned int count)
     }
 }
 
-struct FUN_006e9470_Helper
+struct BSSimpleArray_PathingNode_1024_Helper
 {
     void BSSimpleArray_PathingNode_1024_SetSize(unsigned int aiNewSize, int abFreeMemory);
     void* GetPathingGraphNodeAddress(int index, void* item);
 };
 
-struct FUN_006e9470_Obj
+struct BSSimpleArray_PathingNode_1024_Copy_Class
 {
-    void FUN_006e9570();
+    void CopyAssignPathingNode();
 };
 
-struct FUN_006e9470_cls
+struct BSSimpleArray_PathingNode_1024_Copy_Class_006e9470
 {
     int m_00;
     char* m_04;
     unsigned int m_08;
 
-    void BSSimpleArray_PathingNode_1024_Copy(FUN_006e9470_Helper* pHelper);
+    void BSSimpleArray_PathingNode_1024_Copy(BSSimpleArray_PathingNode_1024_Helper* pHelper);
 };
 
 // @fnv 0x006e9470
@@ -2055,31 +2092,31 @@ struct FUN_006e9470_cls
 // pdb: BSSimpleArray<PathingNode,1024>::CopyTo<1024> | PathingSolution.obj | retail, object-file run extension, low
 // pdb params: aDestArray
 // pdb locals: i
-void FUN_006e9470_cls::BSSimpleArray_PathingNode_1024_Copy(FUN_006e9470_Helper* pHelper)
+void BSSimpleArray_PathingNode_1024_Copy_Class_006e9470::BSSimpleArray_PathingNode_1024_Copy(BSSimpleArray_PathingNode_1024_Helper* pHelper)
 {
     pHelper->BSSimpleArray_PathingNode_1024_SetSize(m_08, 1);
     for (unsigned int i = 0; i < m_08; i++)
     {
-        ((FUN_006e9470_Obj*)pHelper->GetPathingGraphNodeAddress(i, m_04 + i * 60))->FUN_006e9570();
+        ((BSSimpleArray_PathingNode_1024_Copy_Class*)pHelper->GetPathingGraphNodeAddress(i, m_04 + i * 60))->CopyAssignPathingNode();
     }
 }
 
-struct S_00a0d000_Class
+struct ReserveIndex_Class
 {
     virtual unsigned int ReserveSlotAndIncrementSize();
-    virtual void* FUN_00a0d010(unsigned int size);
+    virtual void* AllocateBuffer_00a0d010(unsigned int size);
 
     void* pBuffer;
     unsigned int m_uiSize;
     unsigned int m_uiReservedSize;
 
-    void UpdateFields_00a0d0c0(unsigned int newCapacity, unsigned int copyCount);
+    void ReallocateStorage(unsigned int newCapacity, unsigned int copyCount);
 };
 
 // Grows the buffer when size equals reserved size, then increments m_uiSize and returns the index of the newly added slot.
 // @fnv 0x00a0d000
 // src: GUESS 0x00a0d000 (confidence: medium)
-unsigned int S_00a0d000_Class::ReserveSlotAndIncrementSize()
+unsigned int ReserveIndex_Class::ReserveSlotAndIncrementSize()
 {
     unsigned int allocationSize;
     unsigned int newCapacity;
@@ -2101,13 +2138,13 @@ unsigned int S_00a0d000_Class::ReserveSlotAndIncrementSize()
         if (this->m_uiReservedSize == 0)
         {
             allocationSize = 4;
-            this->pBuffer = this->FUN_00a0d010(allocationSize);
+            this->pBuffer = this->AllocateBuffer_00a0d010(allocationSize);
             this->m_uiReservedSize = allocationSize;
         }
         else
         {
             newCapacity = (this->m_uiReservedSize > 8) ? this->m_uiReservedSize + 8 : this->m_uiReservedSize << 1;
-            this->UpdateFields_00a0d0c0(newCapacity, this->m_uiSize);
+            this->ReallocateStorage(newCapacity, this->m_uiSize);
             this->m_uiReservedSize = newCapacity;
         }
     }
@@ -2116,15 +2153,16 @@ unsigned int S_00a0d000_Class::ReserveSlotAndIncrementSize()
     return this->m_uiSize - 1;
 }
 
-struct FUN_006cf230
+struct BSSimpleArray_TESObjectWEAP_1024_View
 {
-    virtual ~FUN_006cf230();
+    virtual ~BSSimpleArray_TESObjectWEAP_1024_View();
     void Clear(bool abFree);
 };
 
 // @fnv 0x006cf230
+// src: XBOX_DEBUG_PDB 0x006cf230
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::~BSSimpleArray<NavMeshEdgeLocation,1024> | PathBuilder.obj | debug, call graph (shared callers), high
-FUN_006cf230::~FUN_006cf230()
+BSSimpleArray_TESObjectWEAP_1024_View::~BSSimpleArray_TESObjectWEAP_1024_View()
 {
     Clear(true);
 }
@@ -2140,11 +2178,11 @@ class ContainerBase6CF
     int unk0C;
 };
 
-class FUN_006cf780_Pool : public ContainerBase6CF
+class BSSimpleArray_NavMeshSearchLink_1024_Pool : public ContainerBase6CF
 {
   public:
-    FUN_006cf780_Pool(int iCapacity, int iGrowBy, ScrapHeapBuffer* pkAllocator);
-    virtual ~FUN_006cf780_Pool();
+    BSSimpleArray_NavMeshSearchLink_1024_Pool(int iCapacity, int iGrowBy, ScrapHeapBuffer* pkAllocator);
+    virtual ~BSSimpleArray_NavMeshSearchLink_1024_Pool();
 
     void Initialize(int iCapacity, int iGrowBy);
 
@@ -2153,10 +2191,11 @@ class FUN_006cf780_Pool : public ContainerBase6CF
 
 // Stores the given allocator, or the memory manager's default allocator when none is given, then initializes the pool with the capacity and grow-by values.
 // @fnv 0x006cf780
+// src: GUESS 0x006cf780 (confidence: medium)
 // pdb: BSScrapArray<PathBuilder::VirtualNodeSegment,1024>::_Allocate | PathBuilder.obj | debug, object-file run extension, low
 // pdb params: aiSizeInItem
 // pdb locals: pnewBuffer
-FUN_006cf780_Pool::FUN_006cf780_Pool(int iCapacity, int iGrowBy, ScrapHeapBuffer* pkAllocator)
+BSSimpleArray_NavMeshSearchLink_1024_Pool::BSSimpleArray_NavMeshSearchLink_1024_Pool(int iCapacity, int iGrowBy, ScrapHeapBuffer* pkAllocator)
 {
     m_pHeapAllocator = pkAllocator ? pkAllocator : MemoryManager::GetSingleton().GetGeneralAllocator();
     Initialize(iCapacity, iGrowBy);
@@ -2171,47 +2210,48 @@ class CFBC0Base
     int unk04;
 };
 
-class FUN_006cfbc0 : public CFBC0Base
+class BSScrapArray_int_1024_Class : public CFBC0Base
 {
   public:
-    virtual ~FUN_006cfbc0();
+    virtual ~BSScrapArray_int_1024_Class();
     void Clear(bool bFree);
 };
 
 // Destructor that calls Clear(true) to free the object's resources.
 // @fnv 0x006cfbc0
+// src: XBOX_DEBUG_PDB 0x006cfbc0
 // pdb: BSScrapArray<int,1024>::~BSScrapArray<int,1024> | PathBuilder.obj | debug, call graph, high
-FUN_006cfbc0::~FUN_006cfbc0()
+BSScrapArray_int_1024_Class::~BSScrapArray_int_1024_Class()
 {
     Clear(true);
 }
 
-struct FUN_006e9280_Item
+struct BSSimpleArray_PathingNode_1024_Item
 {
     char data[0x3c];
 };
-struct FUN_006e9280_shell
+struct SetSize_Class_006e9280
 {
     virtual void Unk_00();
-    virtual FUN_006e9280_Item* Allocate(unsigned int ItemUpdateArray);
-    FUN_006e9280_Item* m_pBuffer;
+    virtual BSSimpleArray_PathingNode_1024_Item* Allocate(unsigned int ItemUpdateArray);
+    BSSimpleArray_PathingNode_1024_Item* m_pBuffer;
     unsigned int m_uiSize;
     unsigned int m_uiCapacity;
     void BSSimpleArray_PathingNode_1024_ReallocateBuffer(unsigned int aiNewSize, unsigned int aiCopyCount);
-    void BSSimpleArray_PathingNode_1024__ConstructItems(FUN_006e9280_Item* apFirstAddr, unsigned int aiCount);
-    void FUN_006cff20(FUN_006e9280_Item* apFirstAddr, unsigned int aiCount);
+    void BSSimpleArray_PathingNode_1024__ConstructItems(BSSimpleArray_PathingNode_1024_Item* apFirstAddr, unsigned int aiCount);
+    void DestructItems(BSSimpleArray_PathingNode_1024_Item* apFirstAddr, unsigned int aiCount);
     void BSSimpleArray_PathingNode_1024_SetSize(unsigned int aiNewSize, bool abFreeMemory);
 };
 
 // @fnv 0x006e9280
-// src: XBOX_PDB 0x006e9280
+// src: XBOX_RETAIL_PDB 0x006e9280
 // pdb: BSSimpleArray<PathingNode,1024>::SetSize | PathingSolution.obj | retail, object-file run extension, high
 // pdb params: aiNewSize, abFreeMemory
-void FUN_006e9280_shell::BSSimpleArray_PathingNode_1024_SetSize(unsigned int aiNewSize, bool abFreeMemory)
+void SetSize_Class_006e9280::BSSimpleArray_PathingNode_1024_SetSize(unsigned int aiNewSize, bool abFreeMemory)
 {
     if (aiNewSize == 0)
     {
-        ((PSNodeStub*)this)->FUN_006cf120(abFreeMemory);
+        ((PSNodeStub*)this)->Clear(abFreeMemory);
     }
     else if (aiNewSize > m_uiCapacity)
     {
@@ -2230,7 +2270,7 @@ void FUN_006e9280_shell::BSSimpleArray_PathingNode_1024_SetSize(unsigned int aiN
     }
     else if (aiNewSize < m_uiSize)
     {
-        FUN_006cff20(&m_pBuffer[aiNewSize], m_uiSize - aiNewSize);
+        DestructItems(&m_pBuffer[aiNewSize], m_uiSize - aiNewSize);
         m_uiSize = aiNewSize;
         if (abFreeMemory && aiNewSize <= m_uiCapacity >> 2)
         {
@@ -2245,79 +2285,80 @@ void FUN_006e9280_shell::BSSimpleArray_PathingNode_1024_SetSize(unsigned int aiN
     }
 }
 
-struct FUN_006d0420_Base
+struct ConstructByteArray_Base
 {
-    virtual ~FUN_006d0420_Base();
+    virtual ~ConstructByteArray_Base();
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    FUN_006d0420_Base();
+    ConstructByteArray_Base();
 };
-struct FUN_006cf570 : FUN_006d0420_Base
+struct ConstructScrapBoolArray_Class : ConstructByteArray_Base
 {
     void* m_pThreadAllocator;
-    FUN_006cf570(unsigned int initialSize, unsigned int growth, void* allocator);
-    virtual ~FUN_006cf570();
+    ConstructScrapBoolArray_Class(unsigned int initialSize, unsigned int growth, void* allocator);
+    virtual ~ConstructScrapBoolArray_Class();
     void __thiscall BSSimpleArray_char_1024_InitialSetup(unsigned int initialSize, unsigned int growth);
 };
 // @fnv 0x006cf570
+// src: GUESS 0x006cf570 (confidence: high)
 // pdb: BSScrapArray<bool,1024>::BSScrapArray<bool,1024> | PathBuilder.obj | debug, object-file run extension, low
 // pdb params: aiReserveSize, aiInitialSize, apHeap
-FUN_006cf570::FUN_006cf570(unsigned int initialSize, unsigned int growth, void* allocator) : FUN_006d0420_Base()
+ConstructScrapBoolArray_Class::ConstructScrapBoolArray_Class(unsigned int initialSize, unsigned int growth, void* allocator) : ConstructByteArray_Base()
 {
-    m_pThreadAllocator = allocator ? allocator : MemoryManager_Instance()->FUN_00aa42e0();
+    m_pThreadAllocator = allocator ? allocator : MemoryManager_Instance()->GetThreadScrapHeap();
     BSSimpleArray_char_1024_InitialSetup(initialSize, growth);
 }
 
-struct FUN_0069f920_Sub
+struct BSSimpleArray_PathingNode_1024_Sub
 {
     void* __thiscall BSSimpleArray_PathingNode_1024_AddUninitialized();
     void* __thiscall GetPathingGraphNodeAddress(unsigned int);
 };
-struct FUN_006e2280
+struct ConstructLocationWithPoint_Class
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38;
-    FUN_006e2280(int, int);
+    ConstructLocationWithPoint_Class(int, int);
 };
 void* __cdecl operator new(unsigned int, void*);
 void __cdecl operator delete(void*, void*);
-struct FUN_0069f920_cls
+struct PathingSolution_View
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
-    FUN_0069f920_Sub unk20;
+    BSSimpleArray_PathingNode_1024_Sub unk20;
     void* __thiscall PathingSolution_AddPathingNode(int, int);
 };
-// Calls unk20.FUN_006a1920 for a node, constructs FUN_006e2280(a, b) at the address FUN_006e8f80 returns for it, and returns the node.
+// Calls unk20.AddUninitialized for a node, constructs ConstructLocationWithPoint_Class(a, b) at the address GetPathingGraphNodeAddress returns for it, and returns the node.
 // @fnv 0x0069f920
-// src: COMMUNITY 0x0069f920
+// src: XBOX_DEBUG_PDB 0x0069f920
 // pdb: PathingSolution::AddPathingNode | NavMeshPOVSearch.obj | debug, upstream name already matches, high
 // pdb params: aLocation, aTangent
 // pdb locals: pnode, inewNodeIndex
-void* __thiscall FUN_0069f920_cls::PathingSolution_AddPathingNode(int aLocation, int aTangent)
+void* __thiscall PathingSolution_View::PathingSolution_AddPathingNode(int aLocation, int aTangent)
 {
     void* pNode = unk20.BSSimpleArray_PathingNode_1024_AddUninitialized();
     void* pPlace = unk20.GetPathingGraphNodeAddress((unsigned int)pNode);
-    new (pPlace) FUN_006e2280(aLocation, aTangent);
+    new (pPlace) ConstructLocationWithPoint_Class(aLocation, aTangent);
     return pNode;
 }
 
-struct FUN_009f6500
+struct ConstructSandBoxChoiceItem_Class
 {
     char data[16];
-    FUN_009f6500();
+    ConstructSandBoxChoiceItem_Class();
 };
 
-// Calls the FUN_009f6500 placement constructor on each 16-byte element of the arr array, count times.
+// Calls the ConstructSandBoxChoiceItem_Class placement constructor on each 16-byte element of the arr array, count times.
 // @fnv 0x009f6460
-// src: XBOX_PDB 0x009f6460
+// src: XBOX_DEBUG_PDB 0x009f6460
 // pdb: BSSimpleArray<SandBoxChoiceListItem,1024>::_ConstructItems | SandBoxPackage.obj | debug, call graph (shared callers), high
 // pdb params: apFirstAddr, aiCount
 // pdb locals: i
-void Host9f6340::BSSimpleArray_SandBoxChoiceListItem_1024_ConstructItems(int apFirstAddr, int aiCount)
+void BSSimpleArray_SandBoxChoiceListItem_1024_View::BSSimpleArray_SandBoxChoiceListItem_1024_ConstructItems(int apFirstAddr, int aiCount)
 {
     for (unsigned int i = 0; i < (unsigned int)aiCount; ++i)
     {
-        new ((void*)(apFirstAddr + i * 16)) FUN_009f6500();
+        new ((void*)(apFirstAddr + i * 16)) ConstructSandBoxChoiceItem_Class();
     }
 }

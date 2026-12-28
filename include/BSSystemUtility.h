@@ -10,7 +10,7 @@ public:
     virtual int ResetSystemUtility(int);
     virtual void Initialize(const char*, const char*, unsigned int);
     virtual void Destroy();
-    virtual void Update_00af3340();
+    virtual void UpdateSystemUtilities();
     virtual bool vf10(void*);
 
     unsigned char cTitle[0x94]; // src: XBOX_RETAIL_PDB +0x4 (old: storage)
@@ -21,7 +21,7 @@ public:
     void Update();
     void SetValue(unsigned char);
     void* DestroyIfFlagged(unsigned int);
-    void SetVirtualTable_00af3120();
+    void BSSystemUtility_Destruct();
     DownloadableContentManager& QDLCUtility();
     PathingRequest* QDLCUtility() const;
     void* QDLCUtility() volatile;

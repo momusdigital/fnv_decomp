@@ -4,14 +4,14 @@
 
 #include "teslevcharacter_unit.h"
 
-// Adjustor thunk for FUN_0050ade0: sub ecx,0x4c; jmp FUN_0050a820.
+// Adjustor thunk for ForwardLeveledCharacterModelSlot4: sub ecx,0x4c; jmp ScalarDeletingDestructor.
 // The derived class overrides a virtual that both of its bases declare, so the
 // secondary base's vtable slot holds a thunk that moves `this` back by the size
 // of the primary base.
 // sizeof(PrimaryBase) = vptr (4) + 18 int fields (72) = 0x4c.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_0050ade0();
+    virtual void ForwardLeveledCharacterModelSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -34,7 +34,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_0050ade0();
+    virtual void ForwardLeveledCharacterModelSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -42,14 +42,14 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x0050ade0
 // src: GUESS 0x0050ade0 (confidence: low)
-    virtual void AdjustThisAndForward_0050ade0();
+    virtual void ForwardLeveledCharacterModelSlot4();
 };
 
 Derived::Derived()
 {}
 
-// FUN_0050b3f0 : 8-byte MSVC this-adjusting (virtual) thunk.
-//     sub ecx, 0x4c ; jmp FUN_0050aea0
+// ForwardLeveledCreatureModelSlot4 : 8-byte MSVC this-adjusting (virtual) thunk.
+//     sub ecx, 0x4c ; jmp ScalarDeletingDestructor
 //
 // MSVC emits such a stub in the vtable of a class that inherits the same
 // virtual slot through two bases: the slot of the second base holds a tiny
@@ -62,7 +62,7 @@ Derived::Derived()
 // which is what makes the compiler emit the vtables and the adjusting thunk.
 struct LevCharPrimaryBase
 {
-    virtual void FUN_0050b3f0();
+    virtual void ForwardLeveledCreatureModelSlot4();
     int m_04;
     int m_08;
     int m_0c;
@@ -85,14 +85,15 @@ struct LevCharPrimaryBase
 
 struct LevCharSecondaryBase
 {
-    virtual void FUN_0050b3f0();
+    virtual void ForwardLeveledCreatureModelSlot4();
 };
 
 struct LevCharDerived : LevCharPrimaryBase, LevCharSecondaryBase
 {
     LevCharDerived();
 // @fnv 0x0050b3f0
-    virtual void FUN_0050b3f0();
+// src: GUESS 0x0050b3f0 (confidence: low)
+    virtual void ForwardLeveledCreatureModelSlot4();
 };
 
 LevCharDerived::LevCharDerived()

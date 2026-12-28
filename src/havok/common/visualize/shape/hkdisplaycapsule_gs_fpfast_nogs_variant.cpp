@@ -15,7 +15,7 @@ struct StaticHelper
 void __stdcall nullsub_74(int, int);
 
 #include <xmmintrin.h>
-extern float DAT_0104ffb8;
+extern float kFloat_m0p001_0104ffb8;
 
 struct Plane
 {
@@ -24,21 +24,21 @@ struct Plane
 };
 
 // @fnv 0x00d23480
-// src: GUESS 0x00d23480 (confidence: low)
-static __declspec(noinline) hkBool* hkBool_ProcessAndReturnValue_00d23480(hkBool* out, const __m128* p, const Plane* pl)
+// src: GUESS 0x00d23480 (confidence: high)
+static __declspec(noinline) hkBool* IsPlaneViolatedByVelocity_00d23480(hkBool* out, const __m128* p, const Plane* pl)
 {
     __m128 m = _mm_mul_ps(_mm_sub_ps(*p, pl->m_kPoint), pl->m_vHitNormal);
     __m128 s = _mm_add_ss(_mm_shuffle_ps(m, m, 0xaa), _mm_add_ss(_mm_shuffle_ps(m, m, 0x55), m));
     float d;
     _mm_store_ss(&d, s);
-    if (d >= DAT_0104ffb8)
+    if (d >= kFloat_m0p001_0104ffb8)
         out->m_cBooleanValue = 0;
     else
         out->m_cBooleanValue = 1;
     return out;
 }
 
-hkBool* caller_d23480(hkBool* o, const __m128* v, const Plane* q)
+hkBool* IsPlaneViolatedByVelocity(hkBool* o, const __m128* v, const Plane* q)
 {
-    return hkBool_ProcessAndReturnValue_00d23480(o, v, q);
+    return IsPlaneViolatedByVelocity_00d23480(o, v, q);
 }

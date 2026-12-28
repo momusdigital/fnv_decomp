@@ -8,11 +8,11 @@
 
 // src/havok/physics/collide/query/multithreaded/raycastquery/cpu/hkpcpukdtreeraycastjob.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/multithreaded/raycastquery/cpu/hkpcpukdtreeraycastjob.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00e4dd90_shell
+struct hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions_Class
 {
     void __thiscall hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions(float* output);
 };
-struct FUN_00e4dde0
+struct hkKdTreeCpuBroadphaseBundleCastCollector
 {
     virtual void Vfn0();
     int unk04;
@@ -50,10 +50,10 @@ struct FUN_00e4dde0
     int unk84;
     int unk88;
     int unk8C;
-    FUN_00e4dde0();
+    hkKdTreeCpuBroadphaseBundleCastCollector();
 };
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00e4e3c0
+struct hkKdTreeBundleCastCollector
 {
     int m_i04;
     int m_i08;
@@ -91,26 +91,27 @@ struct FUN_00e4e3c0
     int m_i88;
     int m_i8c;
 
-    FUN_00e4e3c0();
+    hkKdTreeBundleCastCollector();
 
 // @fnv 0x00e4e3c0
+// src: EXE 0x00e4e3c0
 // pdb: hkKdTreeCpuBroadphaseBundleCastCollector::`scalar deleting destructor' | hkpCpuKdTreeRayCastJob.obj | retail, vtable slot, high
-    virtual ~FUN_00e4e3c0()
+    virtual ~hkKdTreeBundleCastCollector()
     {}
 
     static void operator delete(void* apMemory)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
-        reinterpret_cast<hkMemoryAllocator*>(pAllocator)->blockFree(apMemory, sizeof(FUN_00e4e3c0));
+        reinterpret_cast<hkMemoryAllocator*>(pAllocator)->blockFree(apMemory, sizeof(hkKdTreeBundleCastCollector));
     }
 };
-FUN_00e4e3c0::FUN_00e4e3c0()
+hkKdTreeBundleCastCollector::hkKdTreeBundleCastCollector()
 {
     m_i04 = 0;
 }
 
-// Exe 0x00e2acf0 FUN_00e2acf0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e2acf0 CastRayBundleKdTree: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -222,17 +223,17 @@ struct FloatMatrix3
     LocalM128 col2;
 };
 
-void __cdecl Object_ProcessAndReturnValue_00e2ab00(InputStruct* input, FloatMatrix3* m1, FloatMatrix3* m2);
-void __cdecl hkKdTreeUtils_castRayBundleIterative(unsigned char* out, void* a1, FloatMatrix3* end, FloatMatrix3* m2, FUN_00e4dde0* rayMask,
+void __cdecl TransposeRayBundleInputs(InputStruct* input, FloatMatrix3* m1, FloatMatrix3* m2);
+void __cdecl hkKdTreeUtils_castRayBundleIterative(unsigned char* out, void* a1, FloatMatrix3* end, FloatMatrix3* m2, hkKdTreeCpuBroadphaseBundleCastCollector* rayMask,
                           int flag);
-extern int DAT_011b3830[];
+extern int g_aiActiveRayMaskTable[];
 
 // @fnv 0x00e2acf0
-// src: GUESS 0x00e2acf0 (confidence: low)
+// src: GUESS 0x00e2acf0 (confidence: high)
 // pdb: hkTreeRayCastJobUtil::castRayBundleKdTree | hkpRayCastQueryJobUtils.obj | retail, object-file run extension, low
 // pdb params: kdTree, command, filter, earlyHitFractionInOut, collidableCache, shapeCache, transformCache, resultLocalArray, numResultsInOut
 // pdb locals: kdFromBundle, localResults, kdCurrentBundledCommand, kBundleCollector, kdToBundle
-void hkKdTreeUtils_castRayBundleIterative_ProcessEntries_00e2acf0(void* a1, InputStruct* a2, void* a3, float* a4)
+void CastRayBundleKdTree(void* a1, InputStruct* a2, void* a3, float* a4)
 {
     if (!a1)
         return;
@@ -252,7 +253,7 @@ void hkKdTreeUtils_castRayBundleIterative_ProcessEntries_00e2acf0(void* a1, Inpu
         local.saved[j] = a2->saved[j];
     }
 
-    FUN_00e4dde0 obj;
+    hkKdTreeCpuBroadphaseBundleCastCollector obj;
     obj.unk04 = (int)a3;
     obj.unk08 = (int)a2;
     obj.unk0C = (int)&local;
@@ -264,10 +265,10 @@ void hkKdTreeUtils_castRayBundleIterative_ProcessEntries_00e2acf0(void* a1, Inpu
 
     FloatMatrix3 m1;
     FloatMatrix3 m2;
-    Object_ProcessAndReturnValue_00e2ab00(a2, &m1, &m2);
+    TransposeRayBundleInputs(a2, &m1, &m2);
 
     unsigned char result;
-    hkKdTreeUtils_castRayBundleIterative(&result, a1, &m1, &m2, &obj, DAT_011b3830[a2->count]);
+    hkKdTreeUtils_castRayBundleIterative(&result, a1, &m1, &m2, &obj, g_aiActiveRayMaskTable[a2->count]);
 
     for (int k = 0; k < a2->count; k++)
     {
@@ -275,5 +276,5 @@ void hkKdTreeUtils_castRayBundleIterative_ProcessEntries_00e2acf0(void* a1, Inpu
         a2->saved[k] = local.saved[k];
     }
 
-    ((FUN_00e4dd90_shell*)&obj)->hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions(a4);
+    ((hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions_Class*)&obj)->hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions(a4);
 }

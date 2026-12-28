@@ -225,6 +225,7 @@ template <> NiTPrimitiveArray<NiTexturingProperty::ShaderMap*>::NiTPrimitiveArra
 
 // Loads the texturing property from a stream: apply mode, map array, optional shader maps, then calls UpdateMultiTexture.
 // @fnv 0x00a6ad60
+// src: XBOX_RETAIL_PDB 0x00a6ad60
 // pdb: NiTexturingProperty::LoadBinary | NiTexturingProperty.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiListSize, uiRealListSize, eApply, i, pkTemp, uiArrayIndex, bHasMap
@@ -336,6 +337,7 @@ void NiTexturingProperty::LoadBinary(NiStream& stream)
 }
 
 // @fnv 0x00a6b410
+// src: XBOX_RETAIL_PDB 0x00a6b410
 // pdb: NiTexturingProperty::_SDMInit | NiTexturingProperty.obj | retail, string-set bridge, high
 void NiTexturingProperty::InitializePoint3()
 {
@@ -354,6 +356,7 @@ void NiTexturingProperty::InitializePoint3()
 
 // Reads a texture map's clamp mode, filter mode, texture index, and optional transform from the stream based on its version.
 // @fnv 0x00a6b640
+// src: XBOX_RETAIL_PDB 0x00a6b640
 // pdb: NiTexturingProperty::Map::LoadBinary | NiTexturingProperty.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: eFilter, eClamp, uiTexCoord, sLandK, abManual, bTextureTransform
@@ -403,7 +406,7 @@ void NiTexturingProperty::Map::LoadBinary(NiStream& stream)
 }
 
 void __fastcall NiDynamicEffect_DetachAllUnaffectedNodes(void* pThis);
-void __fastcall ReleaseStorage_00a5a390(void* pThis);
+void __fastcall BaseTeardown(void* pThis);
 
 extern const void* const g_NiDynamicEffectVTable[];
 
@@ -415,13 +418,13 @@ void __fastcall DestroyDynamicEffect(NiDynamicEffect* apEffect)
     NiDynamicEffect_DetachAllUnaffectedNodes(apEffect);
     reinterpret_cast<BSShaderLightingProperty*>(&apEffect->unaffectedNodes)->ClearLights();
     reinterpret_cast<BSShaderLightingProperty*>(&apEffect->shadowGenerator)->ClearLights();
-    ReleaseStorage_00a5a390(apEffect);
+    BaseTeardown(apEffect);
 }
 
 bool __fastcall VisitSkinGraphLinks(void* pThis, int, NiStream& kStream);
 
 // @fnv 0x00a6c680
-// src: XBOX_PDB 0x00a6c680
+// src: XBOX_RETAIL_PDB 0x00a6c680
 // pdb: BSDismemberSkinInstance::RegisterStreamables | BSDismemberSkinInstance.obj | retail, upstream name already matches, high
 // pdb params: kStream
 bool __fastcall BSDismemberSkinInstance_RegisterStreamables(void* pThis, int edx, NiStream& kStream)
@@ -431,27 +434,28 @@ bool __fastcall BSDismemberSkinInstance_RegisterStreamables(void* pThis, int edx
     return true;
 }
 
-extern const char* const g_011f4a28_arg1;
+extern const char* const NiLight_ms_RTTI_base;
 // @fnv 0x00a69060
 // src: COMMUNITY 0x00a69060
 const char* const* NiDynamicEffect_GetRTTI()
 {
-    return &g_011f4a28_arg1;
+    return &NiLight_ms_RTTI_base;
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-struct FUN_00a69e00
+struct ConstructTextureMap_Class
 {
     unsigned short m_usFlags;
     void* m_spTexture;
     void* m_pkXform;
-    FUN_00a69e00(void* tex, unsigned short a, short b, unsigned short c, void* xf);
+    ConstructTextureMap_Class(void* tex, unsigned short a, short b, unsigned short c, void* xf);
     virtual void Dummy();
 };
 // @fnv 0x00a69e00
+// src: GUESS 0x00a69e00 (confidence: medium)
 // pdb: NiTexturingProperty::Map::Map | NiTexturingProperty.obj | debug, object-file run extension, low
 // pdb params: pkTexture, uiIndex, eClampMode, eFilterMode, pkTextureTransform
-FUN_00a69e00::FUN_00a69e00(void* apTexture, unsigned short ausLowFlags, short asMidFlags, unsigned short ausHighFlags,
+ConstructTextureMap_Class::ConstructTextureMap_Class(void* apTexture, unsigned short ausLowFlags, short asMidFlags, unsigned short ausHighFlags,
                            void* apXform)
 {
     m_usFlags = 0;
@@ -469,11 +473,11 @@ int NiShadeProperty_Type()
     return 3;
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiTexturingProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f49a4 (old: DAT_011f49a4/g_011f49a4/g_kTexturingPropertyRTTI)
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiTexturingProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f49a4 (old: DAT_011f49a4/g_011f49a4/g_kTexturingPropertyRTTI)
 // @fnv 0x00a6a140
 // src: COMMUNITY 0x00a6a140
-GlobalObjectO2_00a7b610* NiTexturingProperty_GetRTTI()
+ConstructRtti_GlobalObjectO2* NiTexturingProperty_GetRTTI()
 {
     return &NiTexturingProperty_ms_RTTI;
 }
@@ -522,20 +526,20 @@ struct Elem4
 };
 struct EqObj
 {
-    bool FUN_00a864d0(EqObj*);
+    bool IsEqual(EqObj*);
     unsigned int m_auiShapeKeys[13];
     unsigned int m_uiCount;
     Elem4* m_pElems;
 };
 // Returns true if the base comparison passes, the counts match, and every element's a, b and c fields are equal.
 // @fnv 0x00a6c6a0
-// src: XBOX_PDB 0x00a6c6a0
+// src: XBOX_RETAIL_PDB 0x00a6c6a0
 // pdb: BSDismemberSkinInstance::IsEqual | BSDismemberSkinInstance.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pinstance, ui
 bool __fastcall BSDismemberSkinInstance_IsEqual(EqObj* self, int, EqObj* other)
 {
-    if (!self->FUN_00a864d0(other))
+    if (!self->IsEqual(other))
         return false;
     if (self->m_uiCount != other->m_uiCount)
         return false;
@@ -555,6 +559,7 @@ extern "C" size_t __cdecl strlen(const char*);
 
 // Allocates a string and formats prefix with a texture address-mode suffix selected by mode, defaulting to UNKNOWN!!!.
 // @fnv 0x00a69b90
+// src: XBOX_RETAIL_PDB 0x00a69b90
 // pdb: NiTexturingProperty::GetViewerString | NiTexturingProperty.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, eMode
 // pdb locals: pcString, uiLen
@@ -635,7 +640,7 @@ struct DeallocHelper
 {
     void _DeallocateAlias(void*);
 };
-extern int DAT_0109c394;
+extern int NiTArray_PAVMap_NiTexturingProperty_vtable;
 // The scalar deleting destructors use the shared array layouts. Keep the
 // entry-point wrappers here because C++ cannot name a scalar deleting destructor.
 // @fnv 0x00a6a050
@@ -645,14 +650,14 @@ void* __fastcall DestroyTextureMapArrayBase(
     int, unsigned int flags)
 {
     void* elements = self->m_pBase;
-    *reinterpret_cast<void**>(self) = &DAT_0109c394;
+    *reinterpret_cast<void**>(self) = &NiTArray_PAVMap_NiTexturingProperty_vtable;
     _NiFreeAlias(elements);
     if (flags & 1)
         reinterpret_cast<DeallocHelper*>(&g_memoryManager)->_DeallocateAlias(self);
     return self;
 }
 
-extern int DAT_0109c39c;
+extern int NiTArray_PAVShaderMap_NiTexturingProperty_vtable;
 // @fnv 0x00a6a080
 // pdb: NiTexturingProperty::ParallaxMap::~ParallaxMap | NiTexturingProperty.obj | debug, object-file run extension, low
 void* __fastcall DestroyShaderMapArrayBase(
@@ -660,7 +665,7 @@ void* __fastcall DestroyShaderMapArrayBase(
     int, unsigned int flags)
 {
     void* elements = self->m_pBase;
-    *reinterpret_cast<void**>(self) = &DAT_0109c39c;
+    *reinterpret_cast<void**>(self) = &NiTArray_PAVShaderMap_NiTexturingProperty_vtable;
     _NiFreeAlias(elements);
     if (flags & 1)
         reinterpret_cast<DeallocHelper*>(&g_memoryManager)->_DeallocateAlias(self);
@@ -684,6 +689,7 @@ struct MyThis
 };
 // Loads the base map from the stream, then reads a 4-byte value into the object at offset 0x10.
 // @fnv 0x00a6ba80
+// src: XBOX_RETAIL_PDB 0x00a6ba80
 // pdb: NiTexturingProperty::ShaderMap::LoadBinary | NiTexturingProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void MyThis::LoadMapBinary(NiStream& stream)
@@ -695,8 +701,8 @@ void MyThis::LoadMapBinary(NiStream& stream)
 }
 
 // NiDX92DBufferData::ms_apkCurrentBuffer and ms_uiNumBuffers.
-extern void* DAT_0126f580[];
-extern int DAT_0126f594;
+extern void* g_apCurrentRenderTargets[];
+extern int g_dsAE7D6B0;
 struct FakeVT
 {
     void* _p[37];
@@ -714,16 +720,16 @@ bool NiDX92DBufferData::SetRenderTarget(IDirect3DDevice9* pkD3DDevice9, unsigned
     void* pSurface = m_pkSurface;
     if (pSurface)
     {
-        if (uiTarget > (unsigned int)DAT_0126f594)
+        if (uiTarget > (unsigned int)g_dsAE7D6B0)
             return false;
         if (m_pkMSAASurface)
             pSurface = m_pkMSAASurface;
-        if (pSurface != DAT_0126f580[uiTarget])
+        if (pSurface != g_apCurrentRenderTargets[uiTarget])
         {
             long hr = ((FakeDev*)pDev)->vt->SetRenderTarget(pDev, uiTarget, pSurface);
             if (hr < 0)
                 return false;
-            DAT_0126f580[uiTarget] = pSurface;
+            g_apCurrentRenderTargets[uiTarget] = pSurface;
         }
         return true;
     }
@@ -748,7 +754,7 @@ bool S_A69F80::MatchesValue(S_A69F80* pkObject)
     return true;
 }
 
-namespace fnv_00a6bac0 {
+namespace fnv_SaveBinary {
 struct MapBase
 {
     void NiTexturingProperty_Map_SaveBinary(NiStream&);
@@ -761,6 +767,7 @@ struct Holder
 };
 // Calls the base class stream writer, then writes the 4-byte value at this+16 to the stream and advances its position.
 // @fnv 0x00a6bac0
+// src: XBOX_RETAIL_PDB 0x00a6bac0
 // pdb: NiTexturingProperty::ShaderMap::SaveBinary | NiTexturingProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void Holder::WriteToStream(NiStream& aStream)
@@ -770,19 +777,19 @@ void Holder::WriteToStream(NiStream& aStream)
     unsigned int size = 4;
     ostr->BinaryWrite(&this->_v, 4, &size, 1);
 }
-}  // namespace fnv_00a6bac0
+}  // namespace fnv_SaveBinary
 
-namespace fnv_00a69ed0 {
+namespace fnv_IsMapEqual {
 struct S8
 {
     float m_kPointA[5];
     bool IsEquivalent(S8*);
-    bool EvaluateValue_00a69ed0(S8*);
+    bool IsMapEqual(S8*);
 };
 
 // @fnv 0x00a69ed0
-// src: GUESS 0x00a69ed0 (confidence: low)
-bool S8::EvaluateValue_00a69ed0(S8* apOther)
+// src: GUESS 0x00a69ed0 (confidence: medium)
+bool S8::IsMapEqual(S8* apOther)
 {
     if (IsEquivalent(apOther))
     {
@@ -792,13 +799,14 @@ bool S8::EvaluateValue_00a69ed0(S8* apOther)
     }
     return false;
 }
-}  // namespace fnv_00a69ed0
+}  // namespace fnv_IsMapEqual
 
 void* _NiMalloc(unsigned int);
 int _NiSprintf(char*, unsigned int, const char*, ...);
 
 // Allocates a string sized to pcPrefix plus 30 and formats it as "<pcPrefix> = FILTER_..." based on eMode, defaulting to UNKNOWN!!!.
 // @fnv 0x00a69c50
+// src: XBOX_RETAIL_PDB 0x00a69c50
 // pdb: NiTexturingProperty::GetViewerString | NiTexturingProperty.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, eMode
 // pdb locals: pcString, uiLen
@@ -871,6 +879,7 @@ struct TexturingStreamableBase
 };
 
 // @fnv 0x00a6a560
+// src: XBOX_RETAIL_PDB 0x00a6a560
 // pdb: NiTexturingProperty::RegisterStreamables | NiTexturingProperty.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: i, pkMap
@@ -980,6 +989,7 @@ done:
 }
 
 // @fnv 0x00a6abb0
+// src: XBOX_DEBUG_PDB 0x00a6abb0
 // pdb: NiTexturingProperty::NiTexturingProperty | NiTexturingProperty.obj | debug, call graph, medium
 // pdb params: pkPixelData, kName, arPrefs
 // pdb locals: pkMap, pkTexture
@@ -1007,6 +1017,7 @@ struct NiPropertySaveStub
 
 // Saves the base map array and optional shader map array to the stream, writing a count and a presence flag plus data for each map.
 // @fnv 0x00a6b250
+// src: XBOX_RETAIL_PDB 0x00a6b250
 // pdb: NiTexturingProperty::SaveBinary | NiTexturingProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: uiListSize, i, pkMap, bHasMap
@@ -1248,7 +1259,7 @@ class A6B830Helper
 
 // Writes the target link ID, flags, a child-present flag and, if present, the child's binary data to the stream.
 // @fnv 0x00a6b830
-// src: COMMUNITY 0x00a6b830
+// src: XBOX_RETAIL_PDB 0x00a6b830
 // pdb: NiTexturingProperty::Map::SaveBinary | NiTexturingProperty.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bTextureTransform
@@ -1271,7 +1282,7 @@ class A6B8C0BumpMap : public NiTexturingProperty::BumpMap
 
 // Loads the base map data from kStream, then reads six float values into the bump map's luma and matrix fields.
 // @fnv 0x00a6b8c0
-// src: COMMUNITY 0x00a6b8c0
+// src: XBOX_RETAIL_PDB 0x00a6b8c0
 // pdb: NiTexturingProperty::BumpMap::LoadBinary | NiTexturingProperty.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void A6B8C0BumpMap::NiTexturingProperty_BumpMap_LoadBinary(NiStream& kStream)
@@ -1285,7 +1296,7 @@ void A6B8C0BumpMap::NiTexturingProperty_BumpMap_LoadBinary(NiStream& kStream)
     ReadBinaryValue(kStream, m_fBumpMat11);
 }
 
-struct S_00a6b9a0_Stream
+struct NiTexturingProperty_BumpMap_Stream
 {
     int unk00;
     int unk04;
@@ -1437,7 +1448,7 @@ struct S_00a6b9a0_Stream
     int unk24c;
     NiBinaryStream* unk250;
 };
-struct S_00a6b9a0
+struct NiTexturingProperty_BumpMap
 {
     int unk00;
     int unk04;
@@ -1449,14 +1460,15 @@ struct S_00a6b9a0
     unsigned int unk1c;
     unsigned int unk20;
     unsigned int unk24;
-    void NiTexturingProperty_Map_SaveBinary(S_00a6b9a0_Stream*);
-    void ReadFromStream(S_00a6b9a0_Stream* s);
+    void NiTexturingProperty_Map_SaveBinary(NiTexturingProperty_BumpMap_Stream*);
+    void ReadFromStream(NiTexturingProperty_BumpMap_Stream* s);
 };
-// Calls FUN_00a6b830, then writes six 4-byte values from unk10 through unk24 to the stream.
+// Calls SaveBinary, then writes six 4-byte values from unk10 through unk24 to the stream.
 // @fnv 0x00a6b9a0
+// src: XBOX_RETAIL_PDB 0x00a6b9a0
 // pdb: NiTexturingProperty::BumpMap::SaveBinary | NiTexturingProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void S_00a6b9a0::ReadFromStream(S_00a6b9a0_Stream* pStream)
+void NiTexturingProperty_BumpMap::ReadFromStream(NiTexturingProperty_BumpMap_Stream* pStream)
 {
     NiTexturingProperty_Map_SaveBinary(pStream);
     NiBinaryWrite(pStream->unk250, &unk10, 4);
@@ -1555,12 +1567,12 @@ bool A9E60Desc::IsEquivalent(const A9E60Desc& kOther) const
     return true;
 }
 
-extern int DAT_0109c514;
+extern int NiTexturingProperty_vtable;
 // Sets the vtable, deletes the texture array elements and the second array, frees the base array and runs the NiProperty destructor.
 // @fnv 0x00a6a0b0
 void __fastcall NiTexturingPropertyDestructor(NiTexturingProperty* pThis)
 {
-    *reinterpret_cast<void**>(pThis) = &DAT_0109c514;
+    *reinterpret_cast<void**>(pThis) = &NiTexturingProperty_vtable;
     for (unsigned int i = 0; i < pThis->m_kMaps.m_usSize; ++i)
     {
         delete pThis->m_kMaps.m_pBase[i];
@@ -1573,7 +1585,7 @@ void __fastcall NiTexturingPropertyDestructor(NiTexturingProperty* pThis)
         }
         delete pThis->m_pkShaderMaps;
     }
-    *reinterpret_cast<void**>(&pThis->m_kMaps) = &DAT_0109c394;
+    *reinterpret_cast<void**>(&pThis->m_kMaps) = &NiTArray_PAVMap_NiTexturingProperty_vtable;
     _NiFreeAlias(pThis->m_kMaps.m_pBase);
     pThis->NiProperty::~NiProperty();
 }
@@ -1588,7 +1600,7 @@ struct Sub2c
 
 struct Elem5
 {
-    bool EvaluateValue_00a69ed0(Elem5*);
+    bool IsMapEqual(Elem5*);
 };
 
 struct TexturingEqualityBase
@@ -1597,6 +1609,7 @@ struct TexturingEqualityBase
 };
 
 // @fnv 0x00a6a5f0
+// src: XBOX_RETAIL_PDB 0x00a6a5f0
 // pdb: NiTexturingProperty::IsEqual | NiTexturingProperty.obj | retail, object-file gap fill, high
 // pdb params: pkObject
 // pdb locals: uiList2Size, uiList1Size, pkTex, i, pkMap1, pkMap2
@@ -1620,7 +1633,7 @@ bool __fastcall TexturingPropertiesEqual(NiTexturingProperty* self, int, NiTextu
                 goto fail;
             if (i == 5)
             {
-                if (!reinterpret_cast<Elem5*>(a)->EvaluateValue_00a69ed0(reinterpret_cast<Elem5*>(b)))
+                if (!reinterpret_cast<Elem5*>(a)->IsMapEqual(reinterpret_cast<Elem5*>(b)))
                     goto fail;
             }
             else if (i == 7)
@@ -1690,6 +1703,7 @@ template <> inline NiTArray<NiTexturingProperty::ShaderMap*, NiTMallocInterface<
 
 // Constructs the shader-map array with the original maximum size and growth increment.
 // @fnv 0x00a6a990
+// src: XBOX_RETAIL_PDB 0x00a6a990
 // pdb: NiTPrimitiveArray<NiD3DShaderDeclaration::NiPackerEntry *>::NiTPrimitiveArray<NiD3DShaderDeclaration::NiPackerEntry *> | NiD3DShaderDeclaration.obj | retail, call graph, high
 // pdb params: uiMaxSize, uiGrowBy
 template <> NiTPrimitiveArray<NiTexturingProperty::ShaderMap*>::NiTPrimitiveArray(unsigned int uiMaxSize, unsigned int uiGrowBy) throw()
@@ -1730,11 +1744,11 @@ __forceinline void AddString(NiTPrimitiveArray<char*>* strings, char*& value)
     strings->AddFirstEmpty(value);
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     char* m_pcName;
 };
-extern GlobalObjectO2_00a7b610 NiTexturingProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f49a4 (old: DAT_011f49a4/g_011f49a4/g_kTexturingPropertyRTTI)
+extern ConstructRtti_GlobalObjectO2 NiTexturingProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f49a4 (old: DAT_011f49a4/g_011f49a4/g_kTexturingPropertyRTTI)
 int __cdecl NiSprintf(char*, unsigned int, const char*, ...);
 char* BuildTextureAddressModeString(const char*, int);
 char* BuildFilterModeString(const char*, int);
@@ -1743,7 +1757,7 @@ char* NiGetViewerString_00a7d4d0(const char*, int);
 char* NiGetViewerString_00a7d510(const char*, unsigned int);
 char* NiGetViewerString_00a7d550(const char*, float);
 char* NiGetViewerString_00a7d5a0(const char*, void*);
-struct FUN_00a62a40_this
+struct NiProperty_View
 {
     void AppendString(NiTPrimitiveArray<char*>*);
 };
@@ -1782,12 +1796,13 @@ struct ShaderMapEx : NiTexturingProperty::ShaderMap
 
 // Appends the property name, apply mode, and per-map details (texture, clamp/filter mode, coord index) for each texture and shader map to strings.
 // @fnv 0x00a6bdd0
+// src: XBOX_RETAIL_PDB 0x00a6bdd0
 // pdb: NiTexturingProperty::GetViewerStrings | NiTexturingProperty.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: acPrefix2, uiListSize, i, pkMap, acPrefix, pkBump, pkParallax, acBuf
 void __fastcall AppendTexturingPropertyInfo(NiTexturingProperty* self, int, NiTPrimitiveArray<char*>* strings)
 {
-    reinterpret_cast<FUN_00a62a40_this*>(self)->AppendString(strings);
+    reinterpret_cast<NiProperty_View*>(self)->AppendString(strings);
     {
         char* header = NiViewerStrings_NiGetViewerString_Title(NiTexturingProperty_ms_RTTI.m_pcName);
         AppendString(strings, header);
@@ -1920,6 +1935,7 @@ void __fastcall AppendTexturingPropertyInfo(NiTexturingProperty* self, int, NiTP
 
 // Constructs a parallax map, initializing m_fParallaxOffset to 0.5f.
 // @fnv 0x00a6a010
+// src: XBOX_DEBUG_PDB 0x00a6a010
 // pdb: NiTexturingProperty::ParallaxMap::ParallaxMap | NiTexturingProperty.obj | debug, call graph, high
 NiTexturingProperty::ParallaxMap::ParallaxMap() throw() : m_fOffset(0.5f)
 {}
@@ -1950,7 +1966,7 @@ void __fastcall LinkTexturingProperty(NiTexturingProperty* self, int, NiStream& 
         if (stream.GetLinkID())
         {
             NiTexturingProperty::Map*& map = self->m_kMaps.m_pBase[i];
-            reinterpret_cast<NiPointer<NiTexture>&>(map->m_spTexture) = static_cast<NiTexture*>(stream.FUN_00a63430());
+            reinterpret_cast<NiPointer<NiTexture>&>(map->m_spTexture) = static_cast<NiTexture*>(stream.GetLoadedObject_00a63430());
             if (i >= 8)
                 IncrementTexturingMapCount(self);
         }
@@ -2009,14 +2025,14 @@ void __fastcall LinkTexturingProperty(NiTexturingProperty* self, int, NiStream& 
             if (stream.GetLinkID())
             {
                 NiTexturingProperty::ShaderMap*& map = self->m_pkShaderMaps->m_pBase[i];
-                reinterpret_cast<NiPointer<NiTexture>&>(map->m_spTexture) = static_cast<NiTexture*>(stream.FUN_00a63430());
+                reinterpret_cast<NiPointer<NiTexture>&>(map->m_spTexture) = static_cast<NiTexture*>(stream.GetLoadedObject_00a63430());
             }
         }
     }
 }
 
 // @fnv 0x00e7cd40
-// src: COMMUNITY 0x00e7cd40
+// src: GUESS 0x00e7cd40 (confidence: low)
 int __cdecl Ret0()
 {
     return 0;
@@ -2036,25 +2052,26 @@ int __cdecl Ret0()
 
 extern "C" void _ReadWriteBarrier();
 
-const void* DAT_0109c4c4[];
+const void* Map_vtable[];
 
-class FUN_00a69dd0_cls
+class NiTexturingProperty_Map
 {
   public:
     const void** m_vtbl;
     unsigned short m_usFlags;
     void* m_spTexture;
     void* m_pTextureTransform;
-    FUN_00a69dd0_cls();
+    NiTexturingProperty_Map();
 };
 
 // Initialises the object: sets m_vtbl, zeroes m_spTexture and m_pTextureTransform, and sets m_usFlags to 0x3100.
 // @fnv 0x00a69dd0
+// src: XBOX_DEBUG_PDB 0x00a69dd0
 // pdb: NiTexturingProperty::Map::Map | NiTexturingProperty.obj | debug, call graph, medium
-FUN_00a69dd0_cls::FUN_00a69dd0_cls() : m_usFlags(0)
+NiTexturingProperty_Map::NiTexturingProperty_Map() : m_usFlags(0)
 {
     _ReadWriteBarrier();
-    m_vtbl = DAT_0109c4c4;
+    m_vtbl = Map_vtable;
     _ReadWriteBarrier();
     m_spTexture = 0;
     _ReadWriteBarrier();
@@ -2137,7 +2154,7 @@ inline void* operator new(size_t size, TextureMapAllocation)
     return g_memoryManager.Allocate(size);
 }
 
-namespace fnv_00a6bb00 {
+namespace fnv_CopyMembers {
 struct CloneProc;
 typedef NiTexturingProperty::Map TexMap;
 typedef NiTexturingProperty::BumpMap TexBumpMap;
@@ -2166,6 +2183,7 @@ inline TexParallaxMap* GetParallaxMap(NiTexturingProperty* property)
 }
 // Copies texture map arrays and shader maps into the destination property.
 // @fnv 0x00a6bb00
+// src: XBOX_RETAIL_PDB 0x00a6bb00
 // pdb: NiTexturingProperty::CopyMembers | NiTexturingProperty.obj | retail, object-file gap fill, high
 // pdb params: pkDest, kCloning
 // pdb locals: uiMax, i
@@ -2204,33 +2222,34 @@ void __fastcall CopyTexturingProperty(NiTexturingProperty* self, int, NiTexturin
         }
     }
 }
-}  // namespace fnv_00a6bb00
+}  // namespace fnv_CopyMembers
 
-struct DeallocHelper00aa4060
+struct MemoryManager_DeallocHelper
 {
     void MemoryManager_Deallocate(void* apMem);
 };
 
 NiTexturingProperty::Map::~Map()
 {
-    reinterpret_cast<DeallocHelper00aa4060*>(&g_memoryManager)->MemoryManager_Deallocate(m_pkTextureTransform);
+    reinterpret_cast<MemoryManager_DeallocHelper*>(&g_memoryManager)->MemoryManager_Deallocate(m_pkTextureTransform);
     if (m_spTexture.m_pObject)
         m_spTexture.m_pObject->DecRefCount();
 }
 
 struct MapScalarDtorCandidate : NiTexturingProperty::Map
 {
-    void* FUN_00a6a9f0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls the base Map destructor, then frees this object via g_memoryManager when flags has bit 0 set, and returns this.
 // @fnv 0x00a6a9f0
+// src: EXE 0x00a6a9f0
 // pdb: NiTPrimitiveArray<NiD3DShaderDeclaration::NiPackerEntry *>::`scalar deleting destructor' | NiD3DShaderDeclaration.obj | retail, object-file run extension, low
 // pdb params: this
-void* MapScalarDtorCandidate::FUN_00a6a9f0(unsigned int flags)
+void* MapScalarDtorCandidate::ScalarDeletingDestructor(unsigned int flags)
 {
     this->NiTexturingProperty::Map::~Map();
     if (flags & 1)
-        reinterpret_cast<DeallocHelper00aa4060*>(&g_memoryManager)->MemoryManager_Deallocate(this);
+        reinterpret_cast<MemoryManager_DeallocHelper*>(&g_memoryManager)->MemoryManager_Deallocate(this);
     return this;
 }

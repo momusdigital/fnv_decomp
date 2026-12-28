@@ -39,13 +39,13 @@ public:
     void SetTabKnobPosition(int aiNewPos, bool abPlaySounds);
     bool CheckOrangeButtonsClicked(bool press, bool release, float& x, float& y, int& button);
     NiAVObject* SkyObject_GetNiNode();
-    void SetTarget_00705fc0(NiNode*);
+    void NiPick_SetTarget(NiNode*);
     void NiTexturingProperty_Map_SetTexture(NiNode*);
     void FORenderedMenu_SetupScreen(NiAVObject*);
     void FORenderedMenu_SetTintColor(const NiColorA&);
     void TESQuest_SetScriptProcessingDelay(float);
     void bhkCharacterControllerCinfo_SetAvoidBox(bool);
-    FORenderedMenu* FUN_00704370();
+    FORenderedMenu* GetPipboyManager_00704370();
     void ReInitialize();
 
     NiPointer<NiNode> spPipboyRoot; // src: XBOX_RETAIL_PDB +0xd8 (old: m_pPipBoyObject0)

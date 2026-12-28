@@ -15,8 +15,8 @@ typedef union __declspec(intrin_type) __declspec(align(16)) __m128
 } __m128;
 extern "C" __m128 _mm_setzero_ps(void);
 extern "C" __m128 _mm_xor_ps(__m128, __m128);
-extern float DAT_01012054;
-class FUN_00dabeb0_cls
+extern float kFloat_m1_01012054;
+class RemovePoint_Class
 {
   public:
     int unk00;
@@ -30,8 +30,8 @@ class FUN_00dabeb0_cls
 
     void Reset(bool flag);
 };
-extern float DAT_01012054;
-class FUN_00dabed0_cls
+extern float kFloat_m1_01012054;
+class hkpCollisionAgent
 {
   public:
     int unk00;
@@ -46,7 +46,7 @@ class FUN_00dabed0_cls
 
     void SetValueIfExpected(float expected, float value, int unused);
 };
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
@@ -100,7 +100,7 @@ struct hkpCdPointCollector
     virtual void AddCdPoint(const ContactPointPair& point);
 };
 int hkpGsk_getClosestPoint(const GskInput* input, void* status, __m128* out1, __m128* out2);
-class FUN_00dac9e0_cls
+class hkpGskBaseAgent_View
 {
   public:
     int unk00;
@@ -111,7 +111,7 @@ class FUN_00dac9e0_cls
     void ProcessGskContact(const hkpCdBody* bodyA, const hkpCdBody* bodyB, const GskAgentInput* input,
                            hkpCdPointCollector* collector);
 };
-void __stdcall FUN_00dabe80(int, int, int, int);
+void __stdcall processCollision(int, int, int, int);
 extern "C" __m128 _mm_shuffle_ps(__m128 a, __m128 b, unsigned int imm);
 extern "C" __m128 _mm_mul_ps(__m128 a, __m128 b);
 extern "C" __m128 _mm_add_ps(__m128 a, __m128 b);
@@ -175,13 +175,13 @@ struct hkpCdBodyDAC0
     const hkTransformDAC0* m_pMotionState;
 };
 struct hkpCollisionInputDAC0;
-struct FUN_00daad40_solver
+struct hkpGsk_solver
 {
     void hkpGsk_getClosestFeature(const hkpConvexShapeDAC0* pkShapeA, const hkpConvexShapeDAC0* pkShapeB,
                       const hkTransformDAC0& kAtB, hkVector4DAC0& kPointOut);
 };
-void __cdecl FUN_00dac020(const hkpCdBodyDAC0& kBodyA, const hkpCdBodyDAC0& kBodyB, const hkpCollisionInputDAC0& kInput,
-                          FUN_00daad40_solver* pkSolver, hkVector4DAC0& kSeparatingNormal);
+void __cdecl ComputeClosestPoint(const hkpCdBodyDAC0& kBodyA, const hkpCdBodyDAC0& kBodyB, const hkpCollisionInputDAC0& kInput,
+                          hkpGsk_solver* pkSolver, hkVector4DAC0& kSeparatingNormal);
 extern char g_gskBaseAgentVtbl;
 struct GskNode;
 __declspec(align(16)) struct GskTmp
@@ -235,7 +235,7 @@ struct GskNode
     int unk48;
     float m_4c;
 };
-struct FUN_00dabf10_cls
+struct ConstructGskBaseAgent_Class
 {
     void* m_00;
     short unk04;
@@ -249,7 +249,7 @@ struct FUN_00dabf10_cls
     float m_28;
     float m_2c;
 
-    FUN_00dabf10_cls* FUN_00dabf10(GskNode* a1, GskNode* a2, int a3);
+    ConstructGskBaseAgent_Class* ConstructGskBaseAgent(GskNode* a1, GskNode* a2, int a3);
 };
 struct hkBool
 {
@@ -351,11 +351,11 @@ struct GskAgentStandin : public hkpGskBaseAgent
     int unk08;
     GskCache m_pAccessManager;
 
-    hkBool FUN_00dac7f0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
+    hkBool hkpGskBaseAgent_getClosestPoint(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
                         hkContactPoint& pointOut);
 };
 #include <windows.h>
-struct S_00dac2b0_TimerCommand
+struct staticGetPenetrations_TimerCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
@@ -366,15 +366,15 @@ struct S_00dac2b0_TimerCommand
         m_uiStartTicks = t;
     }
 };
-struct S_00dac2b0_MonitorStream
+struct staticGetPenetrations_MonitorStream
 {
     char* m_kRayStart;
     char* m_kRayEnd;
     char* m_pRayCursor;
     char* m_pCurrentCommand;
-    static S_00dac2b0_MonitorStream& GetMonitorStream()
+    static staticGetPenetrations_MonitorStream& GetMonitorStream()
     {
-        return *(S_00dac2b0_MonitorStream*)TlsGetValue(DAT_0126835c);
+        return *(staticGetPenetrations_MonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     }
     bool memoryAvailable() const
     {
@@ -384,7 +384,7 @@ struct S_00dac2b0_MonitorStream
     {
         if (memoryAvailable())
         {
-            S_00dac2b0_TimerCommand* h = (S_00dac2b0_TimerCommand*)m_kRayEnd;
+            staticGetPenetrations_TimerCommand* h = (staticGetPenetrations_TimerCommand*)m_kRayEnd;
             h->m_pCommandName = name;
             _ReadWriteBarrier();
             h->setTime();
@@ -392,24 +392,24 @@ struct S_00dac2b0_MonitorStream
         }
     }
 };
-struct __declspec(align(16)) S_00dac2b0_Transform
+struct __declspec(align(16)) staticGetPenetrations_Transform
 {
     float m[16];
-    void hkTransform_setMulInverseMul(const S_00dac2b0_Transform* a, const S_00dac2b0_Transform* b);
+    void hkTransform_setMulInverseMul(const staticGetPenetrations_Transform* a, const staticGetPenetrations_Transform* b);
 };
-struct __declspec(align(16)) S_00dac2b0_Vec
+struct __declspec(align(16)) hkpGskBaseAgent_Vec
 {
     float x, y, z, w;
 };
-struct S_00dac2b0_Shape;
-struct S_00dac2b0_Cache
+struct staticGetPenetrations_Shape;
+struct hkpGskCache_Cache
 {
     unsigned short id0, id1, id2, id3;
     unsigned char dimA, dimB, dims;
-    void hkpGskCache_initTriangle(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t);
-    void hkpGskCache_init(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t);
+    void hkpGskCache_initTriangle(const staticGetPenetrations_Shape* a, const staticGetPenetrations_Shape* b, const staticGetPenetrations_Transform* t);
+    void hkpGskCache_init(const staticGetPenetrations_Shape* a, const staticGetPenetrations_Shape* b, const staticGetPenetrations_Transform* t);
 };
-struct S_00dac2b0_Shape
+struct staticGetPenetrations_Shape
 {
     virtual void v00();
     virtual void v01();
@@ -426,13 +426,13 @@ struct S_00dac2b0_Shape
     virtual void v12();
     virtual void v13();
     virtual void v14();
-    virtual void GetVerticesForIds(const unsigned short* ids, int numIds, S_00dac2b0_Vec* out) const;
+    virtual void GetVerticesForIds(const unsigned short* ids, int numIds, hkpGskBaseAgent_Vec* out) const;
     int unk04;
     int unk08;
     int m_type;
     float m_fSphereRadius;
 };
-struct __declspec(align(16)) S_00dac2b0_Gsk
+struct __declspec(align(16)) staticGetPenetrations_Gsk
 {
     int m_ucDimensionA;
     int m_ucDimensionB;
@@ -442,24 +442,24 @@ struct __declspec(align(16)) S_00dac2b0_Gsk
     int m_zero;
     int unk18;
     int unk1C;
-    S_00dac2b0_Vec m_vertsA[12];
-    S_00dac2b0_Vec m_vertsB[10];
-    int hkpGsk_getClosestFeature(const S_00dac2b0_Shape* a, const S_00dac2b0_Shape* b, const S_00dac2b0_Transform* t,
-                     S_00dac2b0_Vec* out);
+    hkpGskBaseAgent_Vec m_vertsA[12];
+    hkpGskBaseAgent_Vec m_vertsB[10];
+    int hkpGsk_getClosestFeature(const staticGetPenetrations_Shape* a, const staticGetPenetrations_Shape* b, const staticGetPenetrations_Transform* t,
+                     hkpGskBaseAgent_Vec* out);
 };
-struct S_00dac2b0_Body
+struct staticGetPenetrations_Body
 {
-    const S_00dac2b0_Shape* m_pCollisionShape;
+    const staticGetPenetrations_Shape* m_pCollisionShape;
     unsigned int m_uiCollisionShapeKey;
-    const S_00dac2b0_Transform* m_pMotionState;
+    const staticGetPenetrations_Transform* m_pMotionState;
 };
-struct S_00dac2b0_Collector
+struct hkpGskBaseAgent_Collector
 {
     virtual void v0();
-    virtual void AddCdBodyPair(const S_00dac2b0_Body& a, const S_00dac2b0_Body& b);
+    virtual void AddCdBodyPair(const staticGetPenetrations_Body& a, const staticGetPenetrations_Body& b);
 };
-void __cdecl TestGsk(const S_00dac2b0_Body& bodyA, const S_00dac2b0_Body& bodyB, const void* input,
-                     S_00dac2b0_Collector& collector);
+void __cdecl TestGsk(const staticGetPenetrations_Body& bodyA, const staticGetPenetrations_Body& bodyB, const void* input,
+                     hkpGskBaseAgent_Collector& collector);
 union EarlyScratch
 {
     volatile unsigned int ticks;
@@ -470,32 +470,32 @@ extern "C" __m128 _mm_add_ps(__m128, __m128);
 extern "C" __m128 _mm_mul_ps(__m128, __m128);
 extern "C" __m128 _mm_shuffle_ps(__m128, __m128, unsigned int);
 extern unsigned long hkMonitorStreamTls;
-struct S_00dac0b0_TimerCommand
+struct hkpGskBaseAgent_TimerCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
     unsigned int m_uiEndTicks;
 };
-struct S_00dac0b0_TimerBeginListCommand
+struct hkpGskBaseAgent_TimerBeginListCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
     unsigned int m_uiEndTicks;
     const char* m_pFirst;
 };
-struct S_00dac0b0_MonitorStream
+struct hkpGskBaseAgent_MonitorStream
 {
     char* m_kRayStart;
     char* m_kRayEnd;
     char* m_pRayCursor;
     char* m_pCurrentCommand;
 };
-static inline void S_00dac0b0_TimerBeginList(const char* name, const char* firstSplit, EarlyScratch& scratch)
+static inline void getPenetrations_TimerBeginList(const char* name, const char* firstSplit, EarlyScratch& scratch)
 {
-    S_00dac0b0_MonitorStream* s = (S_00dac0b0_MonitorStream*)TlsGetValue(hkMonitorStreamTls);
+    hkpGskBaseAgent_MonitorStream* s = (hkpGskBaseAgent_MonitorStream*)TlsGetValue(hkMonitorStreamTls);
     if (s->m_kRayEnd < s->m_pCurrentCommand)
     {
-        S_00dac0b0_TimerBeginListCommand* h = (S_00dac0b0_TimerBeginListCommand*)s->m_kRayEnd;
+        hkpGskBaseAgent_TimerBeginListCommand* h = (hkpGskBaseAgent_TimerBeginListCommand*)s->m_kRayEnd;
         h->m_pCommandName = name;
         h->m_pFirst = firstSplit;
         _ReadWriteBarrier();
@@ -504,12 +504,12 @@ static inline void S_00dac0b0_TimerBeginList(const char* name, const char* first
         s->m_kRayEnd = (char*)(h + 1);
     }
 }
-static inline void S_00dac0b0_Timer(const char* name, EarlyScratch& scratch)
+static inline void getPenetrations_Timer(const char* name, EarlyScratch& scratch)
 {
-    S_00dac0b0_MonitorStream* s = (S_00dac0b0_MonitorStream*)TlsGetValue(hkMonitorStreamTls);
+    hkpGskBaseAgent_MonitorStream* s = (hkpGskBaseAgent_MonitorStream*)TlsGetValue(hkMonitorStreamTls);
     if (s->m_kRayEnd < s->m_pCurrentCommand)
     {
-        S_00dac0b0_TimerCommand* h = (S_00dac0b0_TimerCommand*)s->m_kRayEnd;
+        hkpGskBaseAgent_TimerCommand* h = (hkpGskBaseAgent_TimerCommand*)s->m_kRayEnd;
         h->m_pCommandName = name;
         _ReadWriteBarrier();
         scratch.ticks = (unsigned int)__rdtsc();
@@ -517,13 +517,13 @@ static inline void S_00dac0b0_Timer(const char* name, EarlyScratch& scratch)
         s->m_kRayEnd = (char*)(h + 1);
     }
 }
-static inline void S_00dac0b0_TimerEnd()
+static inline void getPenetrations_TimerEnd()
 {
     {
-        S_00dac0b0_MonitorStream* s = (S_00dac0b0_MonitorStream*)TlsGetValue(hkMonitorStreamTls);
+        hkpGskBaseAgent_MonitorStream* s = (hkpGskBaseAgent_MonitorStream*)TlsGetValue(hkMonitorStreamTls);
         if (s->m_kRayEnd < s->m_pCurrentCommand)
         {
-            S_00dac0b0_TimerCommand* h = (S_00dac0b0_TimerCommand*)s->m_kRayEnd;
+            hkpGskBaseAgent_TimerCommand* h = (hkpGskBaseAgent_TimerCommand*)s->m_kRayEnd;
             h->m_pCommandName = "lt";
             _ReadWriteBarrier();
             struct Tk
@@ -537,19 +537,19 @@ static inline void S_00dac0b0_TimerEnd()
         }
     }
 }
-struct S_00dac0b0_Vertex
+struct hkpGskBaseAgent_Vertex
 {
     float x, y, z, w;
 };
-struct S_00dac0b0_Transform
+struct hkpGskBaseAgent_Transform
 {
-    S_00dac0b0_Vertex col0;
-    S_00dac0b0_Vertex col1;
-    S_00dac0b0_Vertex col2;
-    S_00dac0b0_Vertex trans;
-    void hkTransform_setMulInverseMul(const S_00dac0b0_Transform* a, const S_00dac0b0_Transform* b);
+    hkpGskBaseAgent_Vertex col0;
+    hkpGskBaseAgent_Vertex col1;
+    hkpGskBaseAgent_Vertex col2;
+    hkpGskBaseAgent_Vertex trans;
+    void hkTransform_setMulInverseMul(const hkpGskBaseAgent_Transform* a, const hkpGskBaseAgent_Transform* b);
 };
-struct S_00dac0b0_Shape
+struct hkpGskBaseAgent_Shape
 {
     virtual void v00();
     virtual void v04();
@@ -566,26 +566,26 @@ struct S_00dac0b0_Shape
     virtual void v30();
     virtual void v34();
     virtual void v38();
-    virtual void GetVerticesForIds(const unsigned short* ids, int numIds, S_00dac0b0_Vertex* out) const;
+    virtual void GetVerticesForIds(const unsigned short* ids, int numIds, hkpGskBaseAgent_Vertex* out) const;
     int unk04;
     int unk08;
     int unk0C;
     float m_fSphereRadius;
 };
-struct S_00dac0b0_Body
+struct hkpGskBaseAgent_Body
 {
-    S_00dac0b0_Shape* m_pCollisionShape;
+    hkpGskBaseAgent_Shape* m_pCollisionShape;
     int unk04;
-    const S_00dac0b0_Transform* m_kMotionTransform;
+    const hkpGskBaseAgent_Transform* m_kMotionTransform;
 };
-struct S_00dac0b0_PackedCache
+struct hkpGskBaseAgent_PackedCache
 {
     unsigned short id0, id1, id2, id3;
     unsigned char m_ucDimensionA;
     unsigned char m_ucDimensionB;
     unsigned char m_flags;
 };
-struct S_00dac0b0_Gsk
+struct hkpGsk_Gsk
 {
     int m_ucDimensionA;
     int m_ucDimensionB;
@@ -595,33 +595,33 @@ struct S_00dac0b0_Gsk
     int m_changed;
     int unk18;
     int unk1C;
-    S_00dac0b0_Vertex a00;
-    S_00dac0b0_Vertex a01;
-    S_00dac0b0_Vertex a02;
-    S_00dac0b0_Vertex a03;
-    S_00dac0b0_Vertex a04;
-    S_00dac0b0_Vertex a05;
-    S_00dac0b0_Vertex a06;
-    S_00dac0b0_Vertex a07;
-    S_00dac0b0_Vertex a08;
-    S_00dac0b0_Vertex a09;
-    S_00dac0b0_Vertex a10;
-    S_00dac0b0_Vertex a11;
-    S_00dac0b0_Vertex b00;
-    S_00dac0b0_Vertex b01;
-    S_00dac0b0_Vertex b02;
-    S_00dac0b0_Vertex b03;
-    S_00dac0b0_Vertex b04;
-    S_00dac0b0_Vertex b05;
-    S_00dac0b0_Vertex b06;
-    S_00dac0b0_Vertex b07;
-    S_00dac0b0_Vertex b08;
-    S_00dac0b0_Vertex b09;
-    S_00dac0b0_Transform aTb;
-    int hkpGsk_getClosestFeature(S_00dac0b0_Shape* a, S_00dac0b0_Shape* b, const S_00dac0b0_Transform& aTb, S_00dac0b0_Vertex* out);
-    void hkpGsk_exitAndExportCacheImpl(S_00dac0b0_PackedCache* dst);
+    hkpGskBaseAgent_Vertex a00;
+    hkpGskBaseAgent_Vertex a01;
+    hkpGskBaseAgent_Vertex a02;
+    hkpGskBaseAgent_Vertex a03;
+    hkpGskBaseAgent_Vertex a04;
+    hkpGskBaseAgent_Vertex a05;
+    hkpGskBaseAgent_Vertex a06;
+    hkpGskBaseAgent_Vertex a07;
+    hkpGskBaseAgent_Vertex a08;
+    hkpGskBaseAgent_Vertex a09;
+    hkpGskBaseAgent_Vertex a10;
+    hkpGskBaseAgent_Vertex a11;
+    hkpGskBaseAgent_Vertex b00;
+    hkpGskBaseAgent_Vertex b01;
+    hkpGskBaseAgent_Vertex b02;
+    hkpGskBaseAgent_Vertex b03;
+    hkpGskBaseAgent_Vertex b04;
+    hkpGskBaseAgent_Vertex b05;
+    hkpGskBaseAgent_Vertex b06;
+    hkpGskBaseAgent_Vertex b07;
+    hkpGskBaseAgent_Vertex b08;
+    hkpGskBaseAgent_Vertex b09;
+    hkpGskBaseAgent_Transform aTb;
+    int hkpGsk_getClosestFeature(hkpGskBaseAgent_Shape* a, hkpGskBaseAgent_Shape* b, const hkpGskBaseAgent_Transform& aTb, hkpGskBaseAgent_Vertex* out);
+    void hkpGsk_exitAndExportCacheImpl(hkpGskBaseAgent_PackedCache* dst);
 };
-template <class T> struct S_00dac0b0_Pad
+template <class T> struct hkpGskBaseAgent_Pad
 {
     T* m_p;
     T* val() const
@@ -629,19 +629,19 @@ template <class T> struct S_00dac0b0_Pad
         return m_p;
     }
 };
-struct S_00dac0b0_Out
+struct hkpGskBaseAgent_Out
 {
     virtual void v00();
-    virtual void v04(const S_00dac0b0_Body& a, const S_00dac0b0_Body& b);
+    virtual void v04(const hkpGskBaseAgent_Body& a, const hkpGskBaseAgent_Body& b);
 };
-struct S_00dac0b0_Agent : hkpGskBaseAgent
+struct hkpGskBaseAgent_Agent : hkpGskBaseAgent
 {
     int unk04;
     int unk08;
-    S_00dac0b0_PackedCache m_pAccessManager;
+    hkpGskBaseAgent_PackedCache m_pAccessManager;
     int unk18;
     int unk1C;
-    S_00dac0b0_Vertex m_sepNormal;
-    void FUN_00dac0b0(S_00dac0b0_Pad<const S_00dac0b0_Body> pA, S_00dac0b0_Pad<const S_00dac0b0_Body> pB,
-                      const void* input, S_00dac0b0_Pad<S_00dac0b0_Out> pOut);
+    hkpGskBaseAgent_Vertex m_sepNormal;
+    void getPenetrations(hkpGskBaseAgent_Pad<const hkpGskBaseAgent_Body> pA, hkpGskBaseAgent_Pad<const hkpGskBaseAgent_Body> pB,
+                      const void* input, hkpGskBaseAgent_Pad<hkpGskBaseAgent_Out> pOut);
 };

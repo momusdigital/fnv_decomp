@@ -6,13 +6,13 @@
 #pragma optimize("", on)
 #pragma optimize("", off)
 
-struct S_0051d080
+struct NiBillboardNode_SetFlags_Class
 {
     void NiBillboardNode_SetFlags(bool, unsigned short);
 };
 // @fnv 0x0051d080
 // src: COMMUNITY 0x0051d080
-void S_0051d080::NiBillboardNode_SetFlags(bool a1, unsigned short a2)
+void NiBillboardNode_SetFlags_Class::NiBillboardNode_SetFlags(bool a1, unsigned short a2)
 {
     if (a1)
         *(unsigned short*)((char*)this + 0xAC) |= a2;
@@ -35,15 +35,16 @@ struct SpawnedElem
     unsigned int m_04;
 };
 
-class FUN_0051d0d0 : public SpawnedBase
+class BSShaderTextureSet_View : public SpawnedBase
 {
   public:
     SpawnedElem m_08[6];
-    FUN_0051d0d0();
-    virtual ~FUN_0051d0d0();
+    BSShaderTextureSet_View();
+    virtual ~BSShaderTextureSet_View();
 };
 
 // @fnv 0x0051d0d0
+// src: XBOX_RETAIL_PDB 0x0051d0d0
 // pdb: BSShaderTextureSet::BSShaderTextureSet | TESObjectTREE.obj | retail, call graph, medium
-FUN_0051d0d0::FUN_0051d0d0()
+BSShaderTextureSet_View::BSShaderTextureSet_View()
 {}

@@ -76,6 +76,7 @@ const NiRTTI* BSFaceGenNiNode::GetRTTI() const
 }
 
 // @fnv 0x006629f0
+// src: XBOX_DEBUG_PDB 0x006629f0
 // pdb: BSFaceGenNiNode::GetAnimationData | BSFaceGenNiNode.obj | debug, upstream name already matches, high
 BSFaceGenAnimationData* BSFaceGenNiNode::GetAnimationData()
 {
@@ -83,6 +84,7 @@ BSFaceGenAnimationData* BSFaceGenNiNode::GetAnimationData()
 }
 
 // @fnv 0x00439920
+// src: XBOX_DEBUG_PDB 0x00439920
 // pdb: BSFaceGenNiNode::SetAnimationData | BSFaceGenNiNode.obj | debug, upstream name already matches, high
 // pdb params: apData
 void BSFaceGenNiNode::SetAnimationData(BSFaceGenAnimationData* apData)

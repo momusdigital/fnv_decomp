@@ -126,13 +126,13 @@ class SettingActivationText
   public:
     const char* IsContentAvailable();
 };
-extern SettingActivationText DAT_011d210c, DAT_011d2538, DAT_011d2394, DAT_011cf594;
+extern SettingActivationText sNoTalkUnConscious, sNoTalkFleeing, sNoPickPocketAgain, sActivateNPCCalmed;
 class ActivationMenuState
 {
   public:
     void SetEquipmentState(int, int);
 };
-extern ActivationMenuState DAT_011f2250;
+extern ActivationMenuState actorVats_011f2250;
 BSAudio* GetAudioSystem();
 extern PlayerCharacter* g_thePlayer;
 bool CompanionWheelMenu_GetShouldCompanionWheelOpen(Actor*);
@@ -163,7 +163,7 @@ struct ContainerItem
     unsigned int iFormID;
     void TwoValues_Endian();
 };
-extern InventoryItemEntry* DAT_011cb7d8;
+extern InventoryItemEntry* g_pLoadingNPCContainerItem;
 struct PackedRecordData
 {
     unsigned char m_ucField00, m_ucField01, m_ucField02, m_ucField03;
@@ -190,7 +190,7 @@ struct FaceGenCoordinateValue
 class FaceGenCoordinateBasis
 {
   public:
-    FaceGenCoordinateValue ForwardCall_0060b370(unsigned int, unsigned int);
+    FaceGenCoordinateValue GetRowCoordinates(unsigned int, unsigned int);
 };
 class NiTexture;
 class FaceGenUndo;
@@ -235,12 +235,12 @@ int Warning(const char*, ...);
 
 
 bool Actor_AreReferencedValuesEqual(BGSHeadPart*&, BGSHeadPart*&);
-extern unsigned char DAT_011a9448;
+extern unsigned char IDENTITY_011a9448_2;
 extern "C" const NiPoint3 NiPoint3_ZERO;
 class ActorAnimData
 {
   public:
-    class NiControllerManager* GetControllerManager_00496940();
+    class NiControllerManager* GetControllerManager();
 };
 struct BIPED_OBJECT_DATA
 {
@@ -268,10 +268,10 @@ void BSFaceGenAnimationData_GetTrackDeadZoneXYMinMax(float*, float*);
 void GetEyeAngleLimits(float*, float*);
 
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
-extern SettingT_GameSettingCollection_ DAT_011d0e7c, DAT_011cd6c0;
+extern SettingT_GameSettingCollection_ iClassCharactergenClass, iSkillPointsTagSkillMult;
 class GameSettingCollection;
 using ::SettingT;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting327;
+extern SettingT<GameSettingCollection> fAVDTagSkillBonus;
 int TruncateFloatToInt(float);
 double FloatFloor(float);
 int ComputeIntelligenceResult(int, bool);
@@ -290,8 +290,8 @@ struct DismembermentPart
 {
     bool bIsBody, bDismembered;
 };
-bool FUN_004abfa0();
-extern BSSimpleList<TESNPC*> DAT_011cb764;
+bool GetUseMultiThreading();
+extern BSSimpleList<TESNPC*> g_kNPCList_011cb764;
 TESCombatStyle* TESCombatStyle_GetDefaultCombatStyle();
 class SceneObjectLookup
 {
@@ -301,7 +301,7 @@ class SceneObjectLookup
 const char* TESRace_GetHeadPartNodeName(bool);
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 extern "C" void* __cdecl memcpy(void*, const void*, size_t);
-extern const char* DAT_01188b98[];
+extern const char* g_apBipedObjectNameTable[];
 
 
 #include "../../include/FurnitureMark.h"
@@ -309,6 +309,7 @@ extern const char* DAT_01188b98[];
 #include "../../include/TES.h"
 
 // @fnv 0x00601170
+// src: XBOX_RETAIL_PDB 0x00601170
 // pdb: TESNPC::TESNPC | TESNPC.obj | retail, upstream name already matches, high
 TESNPC::TESNPC() : m_pkPrimaryFaceGenNode(0), m_pkSecondaryFaceGenNode(0), m_pkFaceGenTexture(0), undoStates(0, true)
 {
@@ -322,6 +323,7 @@ TESNPC::TESNPC() : m_pkPrimaryFaceGenNode(0), m_pkSecondaryFaceGenNode(0), m_pkF
 }
 
 // @fnv 0x00601570
+// src: XBOX_RETAIL_PDB 0x00601570
 // pdb: TESNPC::InitializeData | TESNPC.obj | retail, vtable slot, high
 // pdb locals: etype, esymm, iskill
 void TESNPC::ResetFormData()
@@ -361,6 +363,7 @@ void TESNPC::ResetFormData()
 }
 
 // @fnv 0x00601750
+// src: XBOX_RETAIL_PDB 0x00601750
 // pdb: TESNPC::ClearData | TESNPC.obj | retail, upstream name already matches, high
 void TESNPC::ClearData()
 {
@@ -376,6 +379,7 @@ void TESNPC::ClearData()
 }
 
 // @fnv 0x00602190
+// src: XBOX_RETAIL_PDB 0x00602190
 // pdb: TESNPC::Load | TESNPC.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: pfloats, skipnext, chunkid, goodchunk, bfacewarned, formid, esymm, etype, pMessage, tempint, cfile, stempval, kAIData, temp, itempint, idatasize, isize, imemsize, i, iid, ppart, phair, flen, peyes ...
@@ -437,15 +441,15 @@ bool TESNPC::Load(TESFile* file)
                     file->GetChunkData(&item, 8);
                     if (file->IsEndianConversionRequired())
                         item.TwoValues_Endian();
-                    DAT_011cb7d8 = TESContainer::AddContainerObject(&item);
+                    g_pLoadingNPCContainerItem = TESContainer::AddContainerObject(&item);
                     break;
                 }
                 case 'DEOC':
-                    if (DAT_011cb7d8)
+                    if (g_pLoadingNPCContainerItem)
                     {
-                        DAT_011cb7d8->pExtra = new ContainerItemExtra;
-                        DAT_011cb7d8->pExtra->Load(file);
-                        DAT_011cb7d8 = 0;
+                        g_pLoadingNPCContainerItem->pExtra = new ContainerItemExtra;
+                        g_pLoadingNPCContainerItem->pExtra->Load(file);
+                        g_pLoadingNPCContainerItem = 0;
                     }
                     break;
                 }
@@ -453,7 +457,7 @@ bool TESNPC::Load(TESFile* file)
             case 'OLPS': {
                 unsigned int spell = 0;
                 file->GetChunkData(&spell);
-                TESSpellList::TESSpellList_AddSpell_0048d290(spell);
+                TESSpellList::TESSpellList_AddSpell(spell);
                 break;
             }
             case 'MTIE': {
@@ -465,7 +469,7 @@ bool TESNPC::Load(TESFile* file)
             case 'TMAE': {
                 unsigned short value = 0;
                 static_cast<TESFileChunkData16*>(file)->GetChunkData(&value);
-                BGSTouchSpellForm::FUN_00483170(value);
+                BGSTouchSpellForm::SetFormEnchantmentAmount_00483170(value);
                 break;
             }
             case 'TDIA': {
@@ -505,7 +509,7 @@ bool TESNPC::Load(TESFile* file)
                     }
                 if (static_cast<TESFileFormVersion*>(file)->GetFormVersion() < 7)
                     ai.m_ucField01 = 4 - ai.m_ucField01;
-                TESAIForm::FUN_0047f0b0(&ai);
+                TESAIForm::TESAIForm_SetAIData(&ai);
                 break;
             }
             case 'DIKP': {
@@ -610,7 +614,7 @@ bool TESNPC::Load(TESFile* file)
                     if (file->IsEndianConversionRequired())
                         BSEndian(&cursor.values[index], EndianSizeTag<4>());
                     *const_cast<float*>(
-                        reinterpret_cast<FaceGenCoordinateBasis*>(&m_kFaceGenCoordinates[cursor.row][cursor.column])->ForwardCall_0060b370(index, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt()) =
+                        reinterpret_cast<FaceGenCoordinateBasis*>(&m_kFaceGenCoordinates[cursor.row][cursor.column])->GetRowCoordinates(index, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt()) =
                         cursor.values[index];
                 }
                 break;
@@ -737,6 +741,7 @@ bool TESNPC::Load(TESFile* file)
 }
 
 // @fnv 0x00603370
+// src: XBOX_RETAIL_PDB 0x00603370
 // pdb: TESNPC::InitItem | TESNPC.obj | retail, string-set bridge, high
 // pdb locals: tempID, tempint, pforcerace
 void TESNPC::InitItem()
@@ -747,7 +752,7 @@ void TESNPC::InitItem()
     if (TESActorBaseData::GetFlag(4))
     {
         TESNPC* npc = this;
-        DAT_011cb764.AddHead(npc);
+        g_kNPCList_011cb764.AddHead(npc);
     }
     TESScriptableForm::InitItem(this);
     TESContainer::InitItem(this);
@@ -787,6 +792,7 @@ void TESNPC::InitItem()
 }
 
 // @fnv 0x006035e0
+// src: XBOX_RETAIL_PDB 0x006035e0
 // pdb: TESNPC::Copy | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: npc
@@ -818,6 +824,7 @@ void TESNPC::Copy(TESForm* apCopy)
 }
 
 // @fnv 0x00603790
+// src: XBOX_RETAIL_PDB 0x00603790
 // pdb: TESNPC::CopyHeadData | TESNPC.obj | retail, call graph (shared callers), high
 // pdb params: apNPC
 // pdb locals: phplist
@@ -826,7 +833,7 @@ void TESNPC::CopyActorBaseData(TESNPC* apNPC)
     InterfaceManager_GetVATSEffect()->RemoveAll();
     m_pHair = apNPC->GetHair();
     m_fHairLength = apNPC->GetHairLength();
-    m_pEyes = apNPC->FUN_00602150();
+    m_pEyes = apNPC->GetAnimation();
     iHairColor = apNPC->TESDataHandler_GetRegionList();
     BSSimpleList<BGSHeadPart*>* node = apNPC->InterfaceManager_GetVATSEffect();
     while (node && !node->IsEmpty())
@@ -841,6 +848,7 @@ void TESNPC::CopyActorBaseData(TESNPC* apNPC)
 
 // Fills coords with the mean face coordinates for the NPC's race and sex, or with the default face coordinates when no race is set.
 // @fnv 0x00603ad0
+// src: XBOX_RETAIL_PDB 0x00603ad0
 // pdb: TESNPC::GetFaceCoord | TESNPC.obj | retail, call graph, high
 // pdb params: aOutCoord
 void TESNPC::GetFaceGenCoords(FaceGenMatrix<float> (&aOutCoord)[2][2])
@@ -856,6 +864,7 @@ void TESNPC::GetFaceGenCoords(FaceGenMatrix<float> (&aOutCoord)[2][2])
 
 // Returns the NPC's hair form, using the race's hair for the current sex unless this is the player's object reference.
 // @fnv 0x00603b50
+// src: XBOX_RETAIL_PDB 0x00603b50
 // pdb: TESNPC::GetHair | TESNPC.obj | retail, upstream name already matches, high
 // pdb locals: prethair
 TESHair* TESNPC::GetHair()
@@ -867,6 +876,7 @@ TESHair* TESNPC::GetHair()
 }
 
 // @fnv 0x00603be0
+// src: XBOX_RETAIL_PDB 0x00603be0
 // pdb: TESNPC::InitValues | TESNPC.obj | retail, call graph (shared callers), high
 // pdb params: abPC
 // pdb locals: bUseclass, isPC, fvalue, ftagSkillBonus, ilevelBonus, itagSkillCount, fextraBonus, ucluck, ilevel, iattribute, eattribute, iskill, eskill, eprimaryAttribute
@@ -879,7 +889,7 @@ void TESNPC::UpdateActorBaseData(bool abPC)
     if (GetFormID() == 7)
         m_bFaceGenDataValid = true;
     bool bUseDefaults = true;
-    if (m_bFaceGenDataValid && DAT_011d0e7c.Int()->i == TESActorBase::GetClass()->GetFormID())
+    if (m_bFaceGenDataValid && iClassCharactergenClass.Int()->i == TESActorBase::GetClass()->GetFormID())
         bUseDefaults = false;
     if (static_cast<const TESObject*>(this)->IsAutoCalculated())
     {
@@ -910,7 +920,7 @@ void TESNPC::UpdateActorBaseData(bool abPC)
                 budget.iSkillPoints = (iLevel - 1) * budget.iSkillPoints;
                 budget.iRemainingTagSkills = (abPC ? 1 : 0) + 3;
                 budget.fPointsPerSkill =
-                    FloatFloor((float)budget.iSkillPoints / budget.iRemainingTagSkills) * DAT_011cd6c0.Int()->i;
+                    FloatFloor((float)budget.iSkillPoints / budget.iRemainingTagSkills) * iSkillPointsTagSkillMult.Int()->i;
                 budget.overflow = 0.0f;
                 --budget.iRemainingTagSkills;
                 for (int iIndex = 0; iIndex < 14; ++iIndex)
@@ -927,7 +937,7 @@ void TESNPC::UpdateActorBaseData(bool abPC)
                         if (bUseDefaults && m_pClass && m_pClass->IsTagSkill(eAttribute))
                         {
                             fValue = fValue + (budget.fPointsPerSkill + budget.overflow +
-                                               *originalRuntimeFloatSetting327.Float());
+                                               *fAVDTagSkillBonus.Float());
                             budget.overflow = 0.0f;
                             if (fValue > 100.0)
                             {
@@ -945,7 +955,7 @@ void TESNPC::UpdateActorBaseData(bool abPC)
                 if (m_pClass)
                 {
                     if (static_cast<const TESNPC*>(this)->GetNoHeadTracking())
-                        TESAIForm::SetServiceFlags(m_pClass->FUN_006286d0(), false);
+                        TESAIForm::SetServiceFlags(m_pClass->GetThreshold(), false);
                 }
                 else
                     TESAIForm::SetServiceFlags(0, false);
@@ -956,6 +966,7 @@ void TESNPC::UpdateActorBaseData(bool abPC)
 }
 
 // @fnv 0x006041d0
+// src: XBOX_RETAIL_PDB 0x006041d0
 // pdb: TESNPC::GetRaceHeight | TESNPC.obj | retail, call graph (shared callers), medium
 float TESNPC::GetDefaultHeight()
 {
@@ -966,6 +977,7 @@ float TESNPC::GetDefaultHeight()
 
 // Removes worn items, equips best armor and weapon for the given refr, and updates the actor's process state.
 // @fnv 0x006047c0
+// src: XBOX_RETAIL_PDB 0x006047c0
 // pdb: TESNPC::InitDefaultWorn | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: apRef, abArmor, abWeapon, abOnlyifClothes, abAllowChanges
 // pdb locals: pinv, brestoreAllowChanges, pitemChange, pextra, pactor, pupperModel, n, bwear, pobj, pmodel, pweapon, fval, bdelete, pact
@@ -982,7 +994,7 @@ void TESNPC::UpdateModel3D(TESObjectREFR* apRef, bool armor, bool weapon, bool u
     if (!allowChanges)
         bPreviousChanges = g_BGSSaveLoadGame->SetThreadAllowChanges(false);
     if (apRef->IsActor())
-        apRef->FUN_00571b50();
+        apRef->TESObjectREFR_RemoveWeapon();
     InventoryChanges* inventory = InventoryChanges::GetOrAddInventoryChanges(apRef);
     inventory->RemoveWornItems(true, apRef);
     equipment.pActorRefr = static_cast<Actor*>(apRef);
@@ -1001,7 +1013,7 @@ void TESNPC::UpdateModel3D(TESObjectREFR* apRef, bool armor, bool weapon, bool u
         if (equipment.pArmorItem)
         {
             bool bShouldEquip = true;
-            TESBoundObject* pItemObject = equipment.pArmorItem->FUN_0044ddc0();
+            TESBoundObject* pItemObject = equipment.pArmorItem->GetFlags_0044ddc0_2();
             if ((!equipment.pBodyModel || !equipment.pBodyModel->HasBipedModel(iBipedObject, false, 0)) &&
                 !apRef->TESObjectREFR_WearingObject(pItemObject))
             {
@@ -1031,7 +1043,7 @@ void TESNPC::UpdateModel3D(TESObjectREFR* apRef, bool armor, bool weapon, bool u
         if (pArmorItem)
         {
             bool bDeleteItem = true;
-            if (!apRef->TESObjectREFR_WearingObject(pArmorItem->FUN_0044ddc0()))
+            if (!apRef->TESObjectREFR_WearingObject(pArmorItem->GetFlags_0044ddc0_2()))
             {
                 ExtraDataList* pExtraData = 0;
                 if (pArmorItem->Modelloader_GetReferencedThis())
@@ -1042,13 +1054,13 @@ void TESNPC::UpdateModel3D(TESObjectREFR* apRef, bool armor, bool weapon, bool u
                 else
                     pExtraData = 0;
                 Actor* pActorRefr = static_cast<Actor*>(apRef);
-                pActorRefr->EquipObject(pArmorItem->FUN_0044ddc0(), pArmorItem->FUN_00726070(), pExtraData, true, false,
+                pActorRefr->EquipObject(pArmorItem->GetFlags_0044ddc0_2(), pArmorItem->BSstrcat_00726070(), pExtraData, true, false,
                                         true);
                 if (bDeleteItem)
                     delete pArmorItem;
             }
             else if (static_cast<Actor*>(apRef)->GetProcess() &&
-                     pArmorItem->FUN_0044ddc0() != static_cast<Actor*>(apRef)->GetActiveWeapon())
+                     pArmorItem->GetFlags_0044ddc0_2() != static_cast<Actor*>(apRef)->GetActiveWeapon())
                 static_cast<Actor*>(apRef)->GetProcess()->SetCurrentArmor(pArmorItem, apRef->GetNiNode(), false);
         }
     }
@@ -1059,12 +1071,15 @@ void TESNPC::UpdateModel3D(TESObjectREFR* apRef, bool armor, bool weapon, bool u
 }
 
 // @fnv 0x006055f0
+// src: XBOX_RETAIL_PDB 0x006055f0
 
 
 // @fnv 0x006061b0
+// src: XBOX_RETAIL_PDB 0x006061b0
 
 
 // @fnv 0x006062e0
+// src: XBOX_RETAIL_PDB 0x006062e0
 // pdb: TESNPC::FixDisplayedHeadParts | TESNPC.obj | retail, call graph (shared callers), high
 // pdb params: apRef, apNode
 // pdb locals: pinv, pitem, pheadBiped, pheadSkinned, bhideHair, bhideHatHair, phairObj, tempHairName, pearsObj, ehairPart
@@ -1090,14 +1105,14 @@ void TESNPC::AttachHeadParts(TESObjectREFR* apRef, NiNode* apNode)
     context.wornItem = context.inventory->GetInventoryEntryData(0, false);
     if (context.wornItem)
     {
-        context.biped->FUN_00450f90(true);
-        context.skinned->FUN_00450f90(true);
+        context.biped->NiAVObject_SetAppCulled(true);
+        context.skinned->NiAVObject_SetAppCulled(true);
         delete context.wornItem;
         context.wornItem = 0;
         return;
     }
-    context.biped->FUN_00450f90(false);
-    context.skinned->FUN_00450f90(false);
+    context.biped->NiAVObject_SetAppCulled(false);
+    context.skinned->NiAVObject_SetAppCulled(false);
     context.hair = SceneObjectLookup::GetObjectByName(apNode, TESRace_GetHeadPartNodeName(true));
     {
         char hairName[32];
@@ -1125,19 +1140,20 @@ void TESNPC::AttachHeadParts(TESObjectREFR* apRef, NiNode* apNode)
             }
         }
         if (context.hair)
-            context.hair->FUN_00450f90(bHairHidden);
+            context.hair->NiAVObject_SetAppCulled(bHairHidden);
         for (int i = 0; i < 2; ++i)
             if (hair[i])
             {
                 if (i == 0)
-                    hair[i]->FUN_00450f90(bHairHidden);
+                    hair[i]->NiAVObject_SetAppCulled(bHairHidden);
                 else
-                    hair[i]->FUN_00450f90(bHatVisible);
+                    hair[i]->NiAVObject_SetAppCulled(bHatVisible);
             }
     }
 }
 
 // @fnv 0x00606540
+// src: XBOX_RETAIL_PDB 0x00606540
 // pdb: TESNPC::InitParts | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: apRef, apBipedAnim, abForceInitDefaultWorn
 // pdb locals: bfix, pactor, n, brunInitDefaultWorn, pinv, i, pitem, pPack, bwearweapon
@@ -1194,12 +1210,12 @@ void TESNPC::RebuildHeadModel(TESObjectREFR* apRef, BipedAnim* apBipedAnim, bool
             {
                 bool bShouldEquipWeapon = true;
                 TESPackage* pActorPackage = pActorRefr->MobileObject::GetCurrentPackage();
-                if (pActorPackage && pActorPackage->FUN_00441b00())
+                if (pActorPackage && pActorPackage->GetForceUnequipWeapon_00441b00())
                     bShouldEquipWeapon = false;
                 UpdateModel3D(apRef, true, bShouldEquipWeapon, false, false);
             }
         }
-        if (!FUN_004abfa0())
+        if (!GetUseMultiThreading())
             UpdateBodyModel(apRef, apBipedAnim);
         UpdateHeadParts(apRef, apBipedAnim);
         bFixHead = true;
@@ -1226,6 +1242,7 @@ void TESNPC::InitHead(BSFaceGenNiNode*& headBiped, BSFaceGenNiNode*& headSkinned
 }
 
 // @fnv 0x00607420
+// src: XBOX_RETAIL_PDB 0x00607420
 
 
 // @fnv 0x00607950
@@ -1241,6 +1258,7 @@ void TESNPC::SetCombatStyle(TESCombatStyle* style)
 }
 
 // @fnv 0x006099f0
+// src: XBOX_RETAIL_PDB 0x006099f0
 // pdb: TESNPC::Revert | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: aiFlags
 
@@ -1254,17 +1272,18 @@ unsigned int TESNPC::TESDataHandler_GetRegionList()
 }
 
 
-void __cdecl NiSinCos_004169a0(float, float&, float&);
+void __cdecl NiSinCos(float, float&, float&);
 
 // Computes the sine and cosine of the angle and writes a 3x3 rotation matrix about Z into the object's fields.
 // @fnv 0x004a0c90
+// src: XBOX_RETAIL_PDB 0x004a0c90
 // pdb: NiMatrix3::MakeZRotation | BGSDecalManager.obj | retail, upstream name already matches, high
 // pdb params: fAngle
 // pdb locals: cs, sn
 void NiMatrix3::MakeZRotation(float fAngle)
 {
     float fSin, fCos;
-    NiSinCos_004169a0(fAngle, fSin, fCos);
+    NiSinCos(fAngle, fSin, fCos);
 
     *(float*)((char*)this + 0x00) = fCos;
     *(float*)((char*)this + 0x04) = fSin;
@@ -1358,19 +1377,19 @@ TESNPC* TESNPC::GetCopyFrom()
     return *(TESNPC**)((char*)this + 0x1f0);
 }
 
-struct FUN_006047a0_shell : public PlayerCharacter
+struct PlayerCharacter_IsPCYoung_Class : public PlayerCharacter
 {
     bool PlayerCharacter_IsPCYoung();
 };
 
 // @fnv 0x006047a0
 // src: XBOX_PDB 0x006047a0
-bool FUN_006047a0_shell::PlayerCharacter_IsPCYoung()
+bool PlayerCharacter_IsPCYoung_Class::PlayerCharacter_IsPCYoung()
 {
     return *((bool*)((char*)this + 0x7c5));
 }
 
-struct VN_00605d70
+struct TESNPC_VN
 {
     virtual void v0();
     virtual void v1();
@@ -1421,13 +1440,13 @@ struct VN_00605d70
     virtual void v46();
     virtual void* v47();
 };
-struct PC_00605d70 : PlayerCharacter
+struct PlayerCharacter_PC : PlayerCharacter
 {
     bool PlayerCharacter_Is3rdPerson();
     NiNode* GetNode(bool);
 };
-void FUN_004ac1e0_x();
-struct BA_00605d70
+void LoadBipedParts_x();
+struct BipedAnim_BA
 {
     void BipedAnim_LoadBipedParts(int);
 };
@@ -1436,7 +1455,7 @@ struct TESNPCSceneUpdates : TESNPC
     void TESNPC_ReplaceRefModel(TESObjectREFR* apRef);
 };
 // @fnv 0x00605d70
-// src: XBOX_PDB 0x00605d70
+// src: XBOX_RETAIL_PDB 0x00605d70
 // pdb: TESNPC::ReplaceRefModel | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: ibipedCount, pbiped, pobj, UpdateData
@@ -1454,15 +1473,15 @@ void TESNPCSceneUpdates::TESNPC_ReplaceRefModel(TESObjectREFR* apRef)
     {
         if (apRef == g_thePlayer && iPasses == 1)
         {
-            pbiped = g_thePlayer->GetBipedAnim(((PC_00605d70*)g_thePlayer)->PlayerCharacter_Is3rdPerson());
-            pobj = reinterpret_cast<NiAVObject*>(((PC_00605d70*)g_thePlayer)->GetNode(true));
+            pbiped = g_thePlayer->GetBipedAnim(((PlayerCharacter_PC*)g_thePlayer)->PlayerCharacter_Is3rdPerson());
+            pobj = reinterpret_cast<NiAVObject*>(((PlayerCharacter_PC*)g_thePlayer)->GetNode(true));
         }
         RebuildHeadModel(apRef, pbiped, false);
-        ((BA_00605d70*)pbiped)->BipedAnim_LoadBipedParts(0);
+        ((BipedAnim_BA*)pbiped)->BipedAnim_LoadBipedParts(0);
         if (pobj)
         {
             pobj->UpdateSceneObject();
-            ((VN_00605d70*)pobj)->v47();
+            ((TESNPC_VN*)pobj)->v47();
             NiUpdateData UpdateData(0.0f, false, false);
             reinterpret_cast<NiNode*>(pobj)->Update(static_cast<const NiUpdateData&>(UpdateData));
         }
@@ -1471,11 +1490,11 @@ void TESNPCSceneUpdates::TESNPC_ReplaceRefModel(TESObjectREFR* apRef)
 }
 
 
-bool __fastcall FUN_006061b0(TESNPC*, int, TESObjectREFR*, BipedAnim*, TESBoundObject*);
+bool __fastcall TESNPC_InitWornObject(TESNPC*, int, TESObjectREFR*, BipedAnim*, TESBoundObject*);
 
-struct FUN_006061b0_caller
+struct TESNPC_caller
 {
-    bool FUN_006061b0_call(TESObjectREFR*, BipedAnim*, TESBoundObject*);
+    bool InitWornObject_call(TESObjectREFR*, BipedAnim*, TESBoundObject*);
 };
 
 // The shared NPC interface does not yet declare InitWornObjects.
@@ -1484,6 +1503,7 @@ struct TESNPCWornObjectUpdates : TESNPC
     void InitWornObjects(TESObjectREFR*, BipedAnim*);
 };
 // @fnv 0x00606050
+// src: XBOX_RETAIL_PDB 0x00606050
 // pdb: TESNPC::InitWorn | TESNPC.obj | retail, string-set bridge, high
 // pdb params: apRef, apBipedAnim
 // pdb locals: pinv, pitem, pshield, ptorch, pobj, apactor, i
@@ -1517,16 +1537,16 @@ void TESNPCWornObjectUpdates::InitWornObjects(TESObjectREFR* apRef, BipedAnim* a
         pitem = pinv->GetInventoryEntryData(i, false);
         if (pitem)
         {
-            pobj = pitem->FUN_0044ddc0();
+            pobj = pitem->GetFlags_0044ddc0_2();
             delete pitem;
             if (pobj)
             {
-                if (!((bool(__thiscall*)(TESNPC*, TESObjectREFR*, BipedAnim*, TESBoundObject*))FUN_006061b0)(
+                if (!((bool(__thiscall*)(TESNPC*, TESObjectREFR*, BipedAnim*, TESBoundObject*))TESNPC_InitWornObject)(
                         this, apRef, apBipedAnim, pobj))
                 {
                     Warning(
                         "MODELS: Need to add support for BipedObject '%s' object name '%s' in TESNPC::InitWornObject.",
-                        DAT_01188b98[i], TESFullName::GetFullName(pobj));
+                        g_apBipedObjectNameTable[i], TESFullName::GetFullName(pobj));
                 }
             }
         }
@@ -1543,11 +1563,12 @@ void TESNPCWornObjectUpdates::InitWornObjects(TESObjectREFR* apRef, BipedAnim* a
 }
 
 
-bool __fastcall _ref_008256d0(BSSimpleList<TESForm*>*);
-TESForm** __fastcall _ref_006815c0(BSSimpleList<TESForm*>*);
+bool __fastcall IsEmpty_008256d0(BSSimpleList<TESForm*>*);
+TESForm** __fastcall GetItem_ref_006815c0(BSSimpleList<TESForm*>*);
 
 // Attaches the given object's biped model (or weapon) to the biped anim, then attaches models from the object's race form list.
 // @fnv 0x006061b0
+// src: XBOX_RETAIL_PDB 0x006061b0
 // pdb: TESNPC::InitWornObject | TESNPC.obj | retail, string-set bridge, high
 // pdb params: apRef, apBipedAnim, apObject
 // pdb locals: pformList, pbipedModel, tempAutoEvent, bresult, pweap, plist, plistItem
@@ -1576,9 +1597,9 @@ bool TESNPC::InitWornObject(TESObjectREFR* apRef, BipedAnim* apBipedAnim, TESBou
     {
         BSSimpleList<TESForm*>* pCurrentElementNext =
             reinterpret_cast<BGSListForm*>(reinterpret_cast<TESRaceForm*>(pformList)->GetFormRace())->GetList();
-        while (pCurrentElementNext && !_ref_008256d0(pCurrentElementNext))
+        while (pCurrentElementNext && !IsEmpty_008256d0(pCurrentElementNext))
         {
-            TESForm* plistItem = *_ref_006815c0(pCurrentElementNext);
+            TESForm* plistItem = *GetItem_ref_006815c0(pCurrentElementNext);
             pbipedModel = TESBipedModelForm::GetFormAsBipedModel(plistItem);
             if (pbipedModel)
             {
@@ -1594,14 +1615,14 @@ bool TESNPC::InitWornObject(TESObjectREFR* apRef, BipedAnim* apBipedAnim, TESBou
 }
 
 struct BipedAnimObject;
-struct FUN_00606800_shell : public BipedAnim
+struct BipedAnim_QBufferedObjects_Class : public BipedAnim
 {
     BipedAnimObject* BipedAnim_QBufferedObjects();
 };
 
 // @fnv 0x00606800
 // src: XBOX_PDB 0x00606800
-BipedAnimObject* FUN_00606800_shell::BipedAnim_QBufferedObjects()
+BipedAnimObject* BipedAnim_QBufferedObjects_Class::BipedAnim_QBufferedObjects()
 {
     return reinterpret_cast<BipedAnimObject*>(reinterpret_cast<char*>(this) + 0x16c);
 }
@@ -1626,7 +1647,7 @@ class NiFixedString;
 const NiFixedString& __cdecl BSFaceGenModelExtraData_GetTag();
 
 
-// Returns the extra data named by FUN_00607340 from apGeom, or null if apGeom is null.
+// Returns the extra data named by BSFaceGenModelExtraData_GetTag from apGeom, or null if apGeom is null.
 // @fnv 0x00607310
 // src: XBOX_DEBUG_PDB 0x00607310
 // pdb: BSFaceGenManager::GetFaceGenModelExtraData | TESNPC.obj | debug, call graph, high
@@ -1662,22 +1683,23 @@ void bhkRagdollController::SetMaxEyePitch(float afAngle)
     *(float*)(reinterpret_cast<char*>(this) + 0x1a8) = afAngle;
 }
 
-struct FUN_00608d80_shell : public Actor
+struct Actor_View : public Actor
 {
     bool Actor_IsReanimated();
 };
 
 
 // @fnv 0x00608d80
-// src: XBOX_PDB 0x00608d80
+// src: XBOX_DEBUG_PDB 0x00608d80
 // pdb: Actor::IsReanimated | TESNPC.obj | debug, upstream name already matches, high
-bool FUN_00608d80_shell::Actor_IsReanimated()
+bool Actor_View::Actor_IsReanimated()
 {
     return (int)((GameSettingCollection*)this)->GameSettingCollection_File() == 4 ? true : false;
 }
 
 
 // @fnv 0x006099f0
+// src: XBOX_RETAIL_PDB 0x006099f0
 // pdb: TESNPC::Revert | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: aiFlags
 void TESNPC::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -1714,17 +1736,17 @@ void TESNPC::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
         Reset3DForLoadedActors(cresetFlags);
 }
 
-struct S_0060af60
+struct NiTexturingProperty_Map
 {
     void SetMaskedBits(unsigned short, int, int);
     void NiTexturingProperty_Map_SetFilterMode(unsigned short eFilterMode);
 };
 // Calls SetMaskedBits with the given unsigned short, 0xf00 and 8.
 // @fnv 0x0060af60
-// src: XBOX_PDB 0x0060af60
+// src: XBOX_DEBUG_PDB 0x0060af60
 // pdb: NiTexturingProperty::Map::SetFilterMode | TESNPC.obj | debug, upstream name already matches, high
 // pdb params: eFilterMode
-void S_0060af60::NiTexturingProperty_Map_SetFilterMode(unsigned short eFilterMode)
+void NiTexturingProperty_Map::NiTexturingProperty_Map_SetFilterMode(unsigned short eFilterMode)
 {
     SetMaskedBits(eFilterMode, 0xf00, 8);
 }
@@ -1736,6 +1758,7 @@ struct FR2MatrixVTCData
 };
 
 // @fnv 0x0060b340
+// src: XBOX_DEBUG_PDB 0x0060b340
 // pdb: FR2MatrixVTC<float>::resize | TESNPC.obj | debug, call graph, medium
 // pdb params: nr, nc
 void FR2MatrixVTCData::SetDimensions(int aiRows, int aiCols)
@@ -1745,7 +1768,7 @@ void FR2MatrixVTCData::SetDimensions(int aiRows, int aiCols)
     SetElementCount(aiRows * aiCols);
 }
 
-struct H_0060b3b0
+struct FillMemory_Class
 {
     char pad[0x18];
     unsigned int a;
@@ -1753,43 +1776,43 @@ struct H_0060b3b0
     float* GetElementPointerChecked(unsigned int) const;
     void FillMemory_0060b3b0();
 };
-// Zeroes the buffer returned by FUN_006578b0(0), clearing a*b*4 bytes.
+// Zeroes the buffer returned by GetElementPointerChecked(0), clearing a*b*4 bytes.
 // @fnv 0x0060b3b0
 // src: GUESS 0x0060b3b0 (confidence: medium)
 // pdb: FR2MatrixVTC<float>::setZero | TESNPC.obj | debug, call graph (shared callers), low
-void H_0060b3b0::FillMemory_0060b3b0()
+void FillMemory_Class::FillMemory_0060b3b0()
 {
     memset(GetElementPointerChecked(0), 0, a * b * 4);
 }
 
-struct S_0060b3f0
+struct SetElementCount_Class
 {
-    void std_vector_float_std_allocator_float_resize_0060b410(unsigned int, float);
+    void resize_0060b410(unsigned int, float);
     void std_vector_float_std_allocator_float_resize(unsigned int a);
 };
 // @fnv 0x0060b3f0
 // src: COMMUNITY 0x0060b3f0
-void S_0060b3f0::std_vector_float_std_allocator_float_resize(unsigned int auiValue)
+void SetElementCount_Class::std_vector_float_std_allocator_float_resize(unsigned int auiValue)
 {
-    std_vector_float_std_allocator_float_resize_0060b410(auiValue, 0.0f);
+    resize_0060b410(auiValue, 0.0f);
 }
 
-struct S_0060ba10
+struct NiTObjectArray_NiPointer_NiTexture_Add_Class
 {
     char pad[0xa];
     unsigned short s;
     void NiTObjectArray_NiPointer_NiTexture_SetAtGrow(unsigned short, int);
     void NiTObjectArray_NiPointer_NiTexture_Add(int a);
 };
-// Forwards the stored short s and the given int to FUN_0060bd90.
+// Forwards the stored short s and the given int to NiTObjectArray_NiPointer_NiTexture_SetAtGrow.
 // @fnv 0x0060ba10
 // src: COMMUNITY 0x0060ba10
-void S_0060ba10::NiTObjectArray_NiPointer_NiTexture_Add(int aiValue)
+void NiTObjectArray_NiPointer_NiTexture_Add_Class::NiTObjectArray_NiPointer_NiTexture_Add(int aiValue)
 {
     NiTObjectArray_NiPointer_NiTexture_SetAtGrow(s, aiValue);
 }
 
-struct FUN_00629ab0_shell
+struct NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt_Class
 {
     float* p;
     float& NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(unsigned int i);
@@ -1799,41 +1822,41 @@ struct FUN_00629ab0_shell
 // src: XBOX_PDB 0x00629ab0
 // pdb: FR2MatrixVTC<float>::RowT::operator[] | TESNPC.obj | debug, call graph, medium
 // pdb params: i
-float& FUN_00629ab0_shell::NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(unsigned int uiIndex)
+float& NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt_Class::NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(unsigned int uiIndex)
 {
     return p[uiIndex];
 }
 
-struct GlobalObject_00528cb0
+struct ImageSpaceManager_GlobalObject
 {
-    GlobalObject_00528cb0(int);
-    ~GlobalObject_00528cb0();
+    ImageSpaceManager_GlobalObject(int);
+    ~ImageSpaceManager_GlobalObject();
     int v;
 };
 struct QueueHelper
 {
-    void QueueTaskByKey(int, GlobalObject_00528cb0*, int, int, int, bool, bool, bool);
-    void ModelLoader_QueueModel_00444040(int, int, int, int, bool, bool, bool);
+    void QueueTaskByKey(int, ImageSpaceManager_GlobalObject*, int, int, int, bool, bool, bool);
+    void QueueModel(int, int, int, int, bool, bool, bool);
 };
-// Constructs a GlobalObject_00528cb0 with 0 and forwards it with the remaining arguments to QueueTaskByKey.
+// Constructs a ImageSpaceManager_GlobalObject with 0 and forwards it with the remaining arguments to QueueTaskByKey.
 // @fnv 0x00444040
-// src: XBOX_PDB 0x00444040
+// src: XBOX_RETAIL_PDB 0x00444040
 // pdb: ModelLoader::QueueModel | ModelLoader.obj | retail, call graph (shared callers), high
 // pdb params: apModel, aePriority, apParent, aeLODFadeMult, abPrepareAfterLoad, abAddRefCount, abFaceGenModel
 // pdb locals: spqueuedModel
-void QueueHelper::ModelLoader_QueueModel_00444040(int apModelFileName, int aePriority, int apParent, int aiArg4, bool abFlag1, bool abFlag2, bool abFlag3)
+void QueueHelper::QueueModel(int apModelFileName, int aePriority, int apParent, int aiArg4, bool abFlag1, bool abFlag2, bool abFlag3)
 {
-    GlobalObject_00528cb0 obj(0);
+    ImageSpaceManager_GlobalObject obj(0);
     QueueTaskByKey(apModelFileName, &obj, aePriority, apParent, aiArg4, abFlag1, abFlag2, abFlag3);
 }
 
-extern BSFaceGenManager* DAT_011d59e8;
-// Returns FUN_00559450() of the NP at offset 0x119c of DAT_011d59e8, or of a default NP(0) when DAT_011d59e8 is null.
+extern BSFaceGenManager* g_pFaceGenManager;
+// Returns ImageSpaceManager() of the NP at offset 0x119c of g_pFaceGenManager, or of a default NP(0) when g_pFaceGenManager is null.
 // @fnv 0x006045f0
 // pdb: BSFaceGenManager::GetDefaultBaseModulationTexture | TESNPC.obj | debug, object-file run extension, low
 int __cdecl GetFaceGenManagerValue()
 {
-    return static_cast<const NP&>(DAT_011d59e8 ? *reinterpret_cast<NP*>(&DAT_011d59e8->m_spBaseTexture) : NP(0)).Modelloader_GetReferencedThis();
+    return static_cast<const NP&>(g_pFaceGenManager ? *reinterpret_cast<NP*>(&g_pFaceGenManager->m_spBaseTexture) : NP(0)).Modelloader_GetReferencedThis();
 }
 
 
@@ -1865,19 +1888,20 @@ BipedAnim* TESNPC::CreateBipedAnim(TESObjectREFR* apRef)
     return pExistingBipedAnim;
 }
 
-struct FUN_005d9f70_shell
+struct SetField1B4_Class
 {
     void SetField1B4(int value);
 };
 
 // @fnv 0x005d9f70
-void FUN_005d9f70_shell::SetField1B4(int value)
+void SetField1B4_Class::SetField1B4(int value)
 {
     *(int*)((char*)this + 0x1b4) = value;
 }
 
 
 // @fnv 0x005f1230
+// src: XBOX_DEBUG_PDB 0x005f1230
 // pdb: TESAttributes::GetEndurance | TESActorBase.obj | debug, call graph, high
 unsigned char TESAttributes::GetAttributeValue7()
 {
@@ -1887,7 +1911,7 @@ unsigned char TESAttributes::GetAttributeValue7()
 
 // Stores param at offset 0x130 of this and calls the virtual function at vtable offset 0x48 with 0x400.
 // @fnv 0x00601c70
-// src: COMMUNITY 0x00601c70
+// src: XBOX_DEBUG_PDB 0x00601c70
 // pdb: TESNPC::SetClass | TESNPC.obj | debug, upstream name already matches, high
 // pdb params: apClass
 void TESNPC::SetClass(TESClass* apClass)
@@ -1913,13 +1937,13 @@ TESRace* TESNPCRaceQueries::GetRaceOrNull()
     return race;
 }
 
-extern NiFixedString* DAT_011c6210;
+extern NiFixedString* g_pSkinNodeName;
 
 // @fnv 0x006041c0
 // src: GUESS 0x006041c0 (confidence: low)
-NiFixedString* __cdecl NiFixedString_GetDAT_011c6210_006041c0()
+NiFixedString* __cdecl NiFixedString_Getg_pSkinNodeName_006041c0()
 {
-    return DAT_011c6210;
+    return g_pSkinNodeName;
 }
 
 struct TESRaceVoiceQueries : TESRace
@@ -1935,35 +1959,35 @@ int __thiscall TESRaceVoiceQueries::TESRace_GetDefaultVoiceType(int index)
 }
 
 class BSFadeNode;
-namespace fnv_00607340 {
-extern BSFadeNode* DAT_011d5b50;
+namespace fnv_BSFaceGenModelExtraData_GetTag {
+extern BSFadeNode* g_pFaceGenModelExtraDataTag;
 
 // @fnv 0x00607340
 // src: COMMUNITY 0x00607340
 BSFadeNode* __cdecl BSFaceGenModelExtraData_GetTag()
 {
-    return DAT_011d5b50;
+    return g_pFaceGenModelExtraDataTag;
 }
-}  // namespace fnv_00607340
+}  // namespace fnv_BSFaceGenModelExtraData_GetTag
 
-extern unsigned char DAT_011871f8;
+extern unsigned char g_ucNPCSearchFormType;
 struct FileH
 {
     bool OpenTESFile(int, bool);
     bool SetOffset(unsigned int);
     unsigned int GetFormID();
 };
-struct FUN_00472660_shell
+struct TESFile_View
 {
-    int FUN_00472660();
+    int GetTESForm();
 };
 struct TESNPCFileQueries : TESNPC
 {
     bool TESNPC_FindInFileFast(TESFile* apFile);
 };
-// Checks apFile and the offset at this+0x1e8, seeks there, compares the read value to DAT_011871f8 and the form ID to GetFormID.
+// Checks apFile and the offset at this+0x1e8, seeks there, compares the read value to g_ucNPCSearchFormType and the form ID to GetFormID.
 // @fnv 0x00609bf0
-// src: COMMUNITY 0x00609bf0
+// src: XBOX_RETAIL_PDB 0x00609bf0
 // pdb: TESNPC::FindInFileFast | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: apFile
 bool TESNPCFileQueries::TESNPC_FindInFileFast(TESFile* apFile)
@@ -1972,7 +1996,7 @@ bool TESNPCFileQueries::TESNPC_FindInFileFast(TESFile* apFile)
         reinterpret_cast<FileH*>(apFile)->OpenTESFile(0, false) &&
         reinterpret_cast<FileH*>(apFile)->SetOffset(
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x1e8)) &&
-        reinterpret_cast<FUN_00472660_shell*>(apFile)->FUN_00472660() == DAT_011871f8 &&
+        reinterpret_cast<TESFile_View*>(apFile)->GetTESForm() == g_ucNPCSearchFormType &&
         reinterpret_cast<FileH*>(apFile)->GetFormID() == GetFormID())
         return true;
     return false;
@@ -2022,6 +2046,7 @@ struct TESNPCActorBaseQueries : public TESActorBase
 };
 
 // @fnv 0x009dace0
+// src: XBOX_RETAIL_PDB 0x009dace0
 void TESNPCActorBaseQueries::RevertFormOnly(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::Revert((unsigned int)apLoadGameBuffer);
@@ -2034,16 +2059,16 @@ struct TESNPCSaveSizeQueries : TESNPC
     unsigned short __thiscall TESNPC_GetSaveSize(unsigned int aiFlags);
 };
 
-// Accumulates the base size from FUN_005f16f0 and adds 0xe when aiFlags has 0x200 set, returning the total.
+// Accumulates the base size from GetSaveSize and adds 0xe when aiFlags has 0x200 set, returning the total.
 // @fnv 0x00608da0
-// src: XBOX_PDB 0x00608da0
+// src: XBOX_RETAIL_PDB 0x00608da0
 // pdb: TESNPC::GetSaveSize | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: aiFlags
 // pdb locals: isize
 unsigned short __thiscall TESNPCSaveSizeQueries::TESNPC_GetSaveSize(unsigned int aiFlags)
 {
     unsigned short isize = 0;
-    isize += TESActorBase::GetSaveSize_005f16f0(aiFlags);
+    isize += TESActorBase::TESActorBase_GetSaveSize(aiFlags);
     if (aiFlags & 0x200)
         isize += 0xe;
     if (aiFlags & 0)
@@ -2053,13 +2078,14 @@ unsigned short __thiscall TESNPCSaveSizeQueries::TESNPC_GetSaveSize(unsigned int
 
 struct TESNPCDeleteAccess : TESNPC
 {
-    void* FUN_00601370(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_006013c0, then frees this with _Deallocate when flags has bit 1 set, and returns this.
+// Calls TESNPC::~TESNPC, then frees this with _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x00601370
+// src: EXE 0x00601370
 // pdb: TESNPC::`scalar deleting destructor' | TESNPC.obj | retail, vtable slot, high
-void* TESNPCDeleteAccess::FUN_00601370(unsigned int flags)
+void* TESNPCDeleteAccess::ScalarDeletingDestructor(unsigned int flags)
 {
     this->TESNPC::~TESNPC();
     if (flags & 1)
@@ -2067,37 +2093,38 @@ void* TESNPCDeleteAccess::FUN_00601370(unsigned int flags)
     return this;
 }
 
-struct FUN_006013a0_shell
+struct NiTArray_FaceGenUndo_NiTMallocInterface_FaceGenUndo
 {
-    void __thiscall SetVtableAndProcessState_0060b9b0();
-    void __thiscall ForwardCall_006013a0();
+    void __thiscall NiTArray_FaceGenUndo_NiTMallocInterface_FaceGenUndo_Destruct();
+    void __thiscall NiTPrimitiveArray_FaceGenUndo_Destruct();
 };
 
 // @fnv 0x006013a0
-// src: GUESS 0x006013a0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x006013a0
 // pdb: NiTPrimitiveArray<FaceGenUndo *>::~NiTPrimitiveArray<FaceGenUndo *> | TESNPC.obj | debug, call graph (shared callers), medium
-void __thiscall FUN_006013a0_shell::ForwardCall_006013a0()
+void __thiscall NiTArray_FaceGenUndo_NiTMallocInterface_FaceGenUndo::NiTPrimitiveArray_FaceGenUndo_Destruct()
 {
-    SetVtableAndProcessState_0060b9b0();
+    NiTArray_FaceGenUndo_NiTMallocInterface_FaceGenUndo_Destruct();
 }
 
-extern SettingT_GameSettingCollection_ g_011d2718;
-extern SettingT_GameSettingCollection_ g_011d3e44;
-struct Struct00601c30
+extern SettingT_GameSettingCollection_ sNPCModelFemale;
+extern SettingT_GameSettingCollection_ sNPCModelMale;
+struct TESNPC_Struct
 {
     const char* GetSexBasedString();
 };
 // Returns the string from one of two game setting collections depending on whether the actor base at this-0xDC has sex 1.
 // @fnv 0x00601c30
+// src: XBOX_RETAIL_PDB 0x00601c30
 // pdb: TESNPC::GetModel | TESNPC.obj | retail, vtable slot, high
-const char* Struct00601c30::GetSexBasedString()
+const char* TESNPC_Struct::GetSexBasedString()
 {
     if (((TESActorBase*)((char*)this - 0xDC))->GetSex() == 1)
-        return g_011d2718.String();
-    return g_011d3e44.String();
+        return sNPCModelFemale.String();
+    return sNPCModelMale.String();
 }
 
-struct FUN_00603bb0_Owner
+struct TESNPC_ClearFaceGenModels_Owner
 {
     char pad[0x1C4];
     GO a;
@@ -2106,13 +2133,13 @@ struct FUN_00603bb0_Owner
 };
 // @fnv 0x00603bb0
 // src: COMMUNITY 0x00603bb0
-void FUN_00603bb0_Owner::TESNPC_ClearFaceGenModels()
+void TESNPC_ClearFaceGenModels_Owner::TESNPC_ClearFaceGenModels()
 {
     a = 0;
     b = 0;
 }
 
-namespace fnv_006072c0 {
+namespace fnv_GetSkinInstance {
 int __fastcall Modelloader_GetReferencedThis(int*);
 struct Inner6072
 {
@@ -2126,27 +2153,27 @@ struct Outer6072
     NiSkinInstance* BSFaceGenModel_GetSkinInstance();
 };
 // @fnv 0x006072c0
-// src: COMMUNITY 0x006072c0
+// src: XBOX_DEBUG_PDB 0x006072c0
 // pdb: BSFaceGenModel::GetSkinInstance | TESNPC.obj | debug, upstream name already matches, high
 NiSkinInstance* Outer6072::BSFaceGenModel_GetSkinInstance()
 {
     return (p && Modelloader_GetReferencedThis(&p->_v)) ? ((NiTriBasedGeom*)Modelloader_GetReferencedThis(&p->_v))->GetSkinInstance() : 0;
 }
-}  // namespace fnv_006072c0
+}  // namespace fnv_GetSkinInstance
 
-struct FUN_008b78c0_shell
+struct QueueReplacementLocomotions_Class
 {
     void Actor_QueueReplacementLocomotions(int);
 };
 struct TESNPCRaceUpdates : public TESNPC
 {
-    void SetRace(TESRace* race, FUN_008b78c0_shell* actor);
+    void SetRace(TESRace* race, QueueReplacementLocomotions_Class* actor);
 };
 // @fnv 0x0060b240
 // pdb: TESNPC::SwitchRace | TESNPC.obj | debug, object-file run extension, low
 // pdb params: apRace, apActor
 // pdb locals: pcurrentRace, bfixheight
-void TESNPCRaceUpdates::SetRace(TESRace* race, FUN_008b78c0_shell* actor)
+void TESNPCRaceUpdates::SetRace(TESRace* race, QueueReplacementLocomotions_Class* actor)
 {
     TESRace* current = TESRaceForm::GetFormRace();
     if (race != current)
@@ -2193,18 +2220,18 @@ S8* S8::FaceGenDataBuffer_SetsBufferUnk000Unk004toSelfPlusOffsetMultByFour(S8* o
 void __cdecl FillRange(int, int, int, void*);
 struct Unk060b8a0
 {
-    int ProcessAndReturnValue_0060b8a0(int, int, int);
+    int FillElementsAndReturnEnd(int, int, int);
 };
 // Calls FillRange with the three arguments and this+8, then returns a + b*4.
 // @fnv 0x0060b8a0
-// src: GUESS 0x0060b8a0 (confidence: low)
-int Unk060b8a0::ProcessAndReturnValue_0060b8a0(int aiFirst, int aiSecond, int aiThird)
+// src: GUESS 0x0060b8a0 (confidence: high)
+int Unk060b8a0::FillElementsAndReturnEnd(int aiFirst, int aiSecond, int aiThird)
 {
     FillRange(aiFirst, aiSecond, aiThird, (char*)this + 8);
     return aiFirst + aiSecond * 4;
 }
 
-struct FUN_0060b8e0_shell
+struct FaceGenDataBufferUnk000_SetUnk004toSelfPlusOffsetMultByFour__Class
 {
     void Advance(int);
     void* FaceGenDataBufferUnk000_SetUnk004toSelfPlusOffsetMultByFour_(int);
@@ -2212,41 +2239,41 @@ struct FUN_0060b8e0_shell
 
 // @fnv 0x0060b8e0
 // src: COMMUNITY 0x0060b8e0
-void* FUN_0060b8e0_shell::FaceGenDataBufferUnk000_SetUnk004toSelfPlusOffsetMultByFour_(int a)
+void* FaceGenDataBufferUnk000_SetUnk004toSelfPlusOffsetMultByFour__Class::FaceGenDataBufferUnk000_SetUnk004toSelfPlusOffsetMultByFour_(int a)
 {
     Advance(a);
     return this;
 }
 
 int __fastcall Modelloader_GetReferencedThis(int*);
-struct S_0060b980
+struct FaceGenData_Iterator_FaceGenData_GetUnk00_Class
 {
     int* p;
     int FaceGenData_Iterator_FaceGenData_GetUnk00();
 };
-// Returns the result of FUN_00559450 on the stored pointer, or 0 when the pointer is null.
+// Returns the result of ImageSpaceManager on the stored pointer, or 0 when the pointer is null.
 // @fnv 0x0060b980
 // src: COMMUNITY 0x0060b980
-int S_0060b980::FaceGenData_Iterator_FaceGenData_GetUnk00()
+int FaceGenData_Iterator_FaceGenData_GetUnk00_Class::FaceGenData_Iterator_FaceGenData_GetUnk00()
 {
     return p ? Modelloader_GetReferencedThis(p) : 0;
 }
 
-extern int DAT_0104aae0;
+extern int NiTArray_PAUFaceGenUndo_vtable;
 void __cdecl NiTMallocInterface_unsigned_int_Deallocate(void*);
-struct Holder_FUN_0060b9b0
+struct NiTArray_FaceGenUndo_NiTMallocInterface_FaceGenUndo_Holder_FUN
 {
     void* vfptr;
     void* m_data;
-    void SetVtableAndProcessState_0060b9b0();
+    void NiTArray_FaceGenUndo_NiTMallocInterface_FaceGenUndo_Destruct();
 };
-// Sets the vtable pointer to DAT_0104aae0 and calls FUN_004ede70 on m_data.
+// Sets the vtable pointer to NiTArray_PAUFaceGenUndo_vtable and calls Deallocate on m_data.
 // @fnv 0x0060b9b0
-// src: GUESS 0x0060b9b0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0060b9b0
 // pdb: NiTArray<FaceGenUndo *,NiTMallocInterface<FaceGenUndo *> >::~NiTArray<FaceGenUndo *,NiTMallocInterface<FaceGenUndo *> > | TESNPC.obj | debug, call graph (shared callers), medium
-void Holder_FUN_0060b9b0::SetVtableAndProcessState_0060b9b0()
+void NiTArray_FaceGenUndo_NiTMallocInterface_FaceGenUndo_Holder_FUN::NiTArray_FaceGenUndo_NiTMallocInterface_FaceGenUndo_Destruct()
 {
-    vfptr = (void*)&DAT_0104aae0;
+    vfptr = (void*)&NiTArray_PAUFaceGenUndo_vtable;
     NiTMallocInterface_unsigned_int_Deallocate(m_data);
 }
 
@@ -2257,7 +2284,7 @@ float TESRace::GetWeight(SEX aiIndex)
     return (aiIndex >= 0 && aiIndex < 2) ? Data.fWeight[aiIndex] : 0.0f;
 }
 
-struct FUN_0060b860_Cls
+struct FaceGenData_GetUnk014MinusMinDivBy4_Class
 {
     char _pad0[12];
     int _c;
@@ -2267,25 +2294,25 @@ struct FUN_0060b860_Cls
 };
 // @fnv 0x0060b860
 // src: COMMUNITY 0x0060b860
-int FUN_0060b860_Cls::FaceGenData_GetUnk014MinusMinDivBy4()
+int FaceGenData_GetUnk014MinusMinDivBy4_Class::FaceGenData_GetUnk014MinusMinDivBy4()
 {
     return _c == 0 ? 0 : (_t - _c) >> 2;
 }
 
-struct STR_0060b9e0
+struct NiTPrimitiveArray_FaceGenUndo_STR
 {
-    void FUN_0060bd20(unsigned int, unsigned int);
+    void ConstructFaceGenUndoArray(unsigned int, unsigned int);
     void* NiTPrimitiveArray_FaceGenUndo_NiTPrimitiveArray(unsigned int, unsigned int);
 };
-extern int DAT_0104aae8;
+extern int NiTPrimitiveArray_PAUFaceGenUndo_vtable;
 // @fnv 0x0060b9e0
-// src: EXE 0x0060b9e0
+// src: XBOX_RETAIL_PDB 0x0060b9e0
 // pdb: NiTPrimitiveArray<FaceGenUndo *>::NiTPrimitiveArray<FaceGenUndo *> | TESNPC.obj | retail, call graph (shared callers), medium
 // pdb params: uiMaxSize, uiGrowBy
-void* STR_0060b9e0::NiTPrimitiveArray_FaceGenUndo_NiTPrimitiveArray(unsigned int arg1, unsigned int arg2)
+void* NiTPrimitiveArray_FaceGenUndo_STR::NiTPrimitiveArray_FaceGenUndo_NiTPrimitiveArray(unsigned int arg1, unsigned int arg2)
 {
-    FUN_0060bd20(arg1, arg2);
-    *(void**)this = &DAT_0104aae8;
+    ConstructFaceGenUndoArray(arg1, arg2);
+    *(void**)this = &NiTPrimitiveArray_PAUFaceGenUndo_vtable;
     return this;
 }
 
@@ -2295,33 +2322,34 @@ struct NpcList_t
 };
 
 // @fnv 0x006013c0
+// src: XBOX_RETAIL_PDB 0x006013c0
 // pdb: TESNPC::~TESNPC | TESNPC.obj | retail, upstream name already matches, high
 TESNPC::~TESNPC()
 {
     TESNPC::ClearData();
     if (TESActorBaseData::GetFlag(4))
     {
-        ((NpcList_t*)&DAT_011cb764)->RemoveMatchingItem(this);
+        ((NpcList_t*)&g_kNPCList_011cb764)->RemoveMatchingItem(this);
     }
 }
 
-namespace fnv_006044e0 {
+namespace fnv_CreatePartTexture {
 struct TESNPCPartTextures : public TESNPC
 {
     void CreatePartTexture(int, void*);
 };
 
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011d5adc;
+extern ConstructBoolSetting_GlobalObject bLoadFaceGenHeadEGTFiles;
 struct Helper62d0
 {
     void* operator=(void const*);
 };
 extern TES* g_TES;
-struct FUN_00604310_shell
+struct GetHeadPartModTextureFileName_Class
 {
     bool TESNPC_GetHeadPartModTextureFileName(int, char*, unsigned int);
 };
@@ -2333,7 +2361,7 @@ void* GetFaceGenManagerValue();
 // pdb locals: filename, sptex
 void TESNPCPartTextures::CreatePartTexture(int aePart, void* aspTexture)
 {
-    if (*g_011d5adc.Bool() || (TESObject*)this == ((TESObject*)g_thePlayer)->GetNext())
+    if (*bLoadFaceGenHeadEGTFiles.Bool() || (TESObject*)this == ((TESObject*)g_thePlayer)->GetNext())
     {
         *(GO*)aspTexture = 0;
         return;
@@ -2344,7 +2372,7 @@ void TESNPCPartTextures::CreatePartTexture(int aePart, void* aspTexture)
         return;
     }
     char filename[260];
-    if (!((FUN_00604310_shell*)this)->TESNPC_GetHeadPartModTextureFileName(aePart, filename, 0x104))
+    if (!((GetHeadPartModTextureFileName_Class*)this)->TESNPC_GetHeadPartModTextureFileName(aePart, filename, 0x104))
     {
         *(GO*)aspTexture = 0;
         return;
@@ -2353,7 +2381,7 @@ void TESNPCPartTextures::CreatePartTexture(int aePart, void* aspTexture)
     g_TES->CreateTextureImage(filename, sTexture, true, false);
     *(Helper62d0*)aspTexture = &sTexture;
 }
-}  // namespace fnv_006044e0
+}  // namespace fnv_CreatePartTexture
 
 int __cdecl BSstrcmp(char const*, char const*);
 
@@ -2376,24 +2404,24 @@ struct PC7d
 {
     void TESForm_SaveGameDataOLD(unsigned int, int);
 };
-struct FUN_00484d20_Class
+struct TESForm_View
 {
     void ForwardToSaveLoadGame(int*, int);
 };
-struct FUN_00608e00_shell
+struct SaveGame_Class_00608e00
 {
-    void SaveGame_005f18c0(unsigned int);
+    void TESActorBase_SaveGame(unsigned int);
     void TESNPC_SaveGame(unsigned int aiFlags);
 };
 
 // @fnv 0x00608e00
-// src: XBOX_PDB 0x00608e00
+// src: XBOX_RETAIL_PDB 0x00608e00
 // pdb: TESNPC::SaveGame | TESNPC.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: icombatstyleID
-void FUN_00608e00_shell::TESNPC_SaveGame(unsigned int aiFlags)
+void SaveGame_Class_00608e00::TESNPC_SaveGame(unsigned int aiFlags)
 {
-    SaveGame_005f18c0(aiFlags);
+    TESActorBase_SaveGame(aiFlags);
     if (aiFlags & 0x200)
         reinterpret_cast<PC7d*>(this)->TESForm_SaveGameDataOLD(
             reinterpret_cast<unsigned int>(reinterpret_cast<char*>(this) + 0x114), 0xe);
@@ -2404,7 +2432,7 @@ void FUN_00608e00_shell::TESNPC_SaveGame(unsigned int aiFlags)
             icombatstyleID =
                 reinterpret_cast<TESForm*>(*reinterpret_cast<TESForm**>(reinterpret_cast<char*>(this) + 0x1d4))
                     ->GetFormID();
-        reinterpret_cast<FUN_00484d20_Class*>(this)->ForwardToSaveLoadGame(&icombatstyleID, 4);
+        reinterpret_cast<TESForm_View*>(this)->ForwardToSaveLoadGame(&icombatstyleID, 4);
     }
 }
 
@@ -2414,37 +2442,37 @@ struct STR00
 {
     void TESForm_LoadGameDataOLD(void*, unsigned int);
 };
-struct FUN_00484d40_Host
+struct LoadNumericID_Class_00484d40
 {
     void TESForm_LoadNumericID(unsigned int*, int);
 };
-struct FUN_00608e80_shell
+struct TESActorBase_View
 {
-    void LoadGame_005f1b30(unsigned int, unsigned int);
+    void TESActorBase_LoadGame(unsigned int, unsigned int);
     void TESNPC_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags);
 };
 // @fnv 0x00608e80
-// src: XBOX_PDB 0x00608e80
+// src: XBOX_RETAIL_PDB 0x00608e80
 // pdb: TESNPC::LoadGame | TESNPC.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: icombatstyleID
-void FUN_00608e80_shell::TESNPC_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
+void TESActorBase_View::TESNPC_LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
-    LoadGame_005f1b30(aiFlags, aiCurrentFlags);
+    TESActorBase_LoadGame(aiFlags, aiCurrentFlags);
     if (aiFlags & 0x200)
         ((STR00*)this)->TESForm_LoadGameDataOLD((char*)this + 0x114, 0xe);
     if (aiFlags & 0)
     {
         unsigned int icombatstyleID;
-        ((FUN_00484d40_Host*)this)->TESForm_LoadNumericID(&icombatstyleID, 4);
+        ((LoadNumericID_Class_00484d40*)this)->TESForm_LoadNumericID(&icombatstyleID, 4);
         *(TESCombatStyle**)((char*)this + 0x1d4) =
             (TESCombatStyle*)dynamic_cast<TESCombatStyle*>(GetFormByID(icombatstyleID));
     }
 }
 
-namespace fnv_006046a0 {
+namespace fnv_GetVoiceType {
 
-struct FUN_006047a0_shell : public TESObject
+struct PlayerCharacter_IsPCYoung_Class : public TESObject
 {
     bool PlayerCharacter_IsPCYoung();
 };
@@ -2455,18 +2483,19 @@ struct TESRaceVoiceQueries : TESRace
 };
 
 
-struct FUN_006046a0_shell
+struct GetVoiceType_Class
 {
     TESForm* GetHeadPartForm();
 };
 
-extern FUN_006047a0_shell* _g_thePlayer;
+extern PlayerCharacter_IsPCYoung_Class* _g_thePlayer;
 
-// For the player actor, picks a default head part form by sex and FUN_006047a0 state, then returns the stored form or resolves one from the list at +0xdc.
+// For the player actor, picks a default head part form by sex and PlayerCharacter_IsPCYoung state, then returns the stored form or resolves one from the list at +0xdc.
 // @fnv 0x006046a0
+// src: XBOX_RETAIL_PDB 0x006046a0
 // pdb: TESNPC::GetVoiceType | TESNPC.obj | retail, vtable slot, high
 // pdb locals: prace
-TESForm* FUN_006046a0_shell::GetHeadPartForm()
+TESForm* GetVoiceType_Class::GetHeadPartForm()
 {
     if (reinterpret_cast<TESObject*>(reinterpret_cast<char*>(this) - 0x30) == _g_thePlayer->GetNext())
     {
@@ -2502,10 +2531,11 @@ TESForm* FUN_006046a0_shell::GetHeadPartForm()
 
     return 0;
 }
-}  // namespace fnv_006046a0
+}  // namespace fnv_GetVoiceType
 
 
 // @fnv 0x006062e0
+// src: XBOX_RETAIL_PDB 0x006062e0
 // pdb: TESNPC::FixDisplayedHeadParts | TESNPC.obj | retail, call graph (shared callers), high
 // pdb params: apRef, apNode
 // pdb locals: pinv, pitem, pheadBiped, pheadSkinned, bhideHair, bhideHatHair, phairObj, tempHairName, pearsObj, ehairPart
@@ -2513,14 +2543,14 @@ TESForm* FUN_006046a0_shell::GetHeadPartForm()
 
 struct SaveField
 {
-    void Save_00487010();
+    void SaveName_00487010();
     void WriteToBuffer(unsigned int, unsigned int);
     void DestroySoundHandles();
     void TESRaceForm_Save();
     void TESSpellList_Save();
-    void FUN_0047bd70();
-    void FUN_00477f20();
-    void FUN_00483710();
+    void TESEnchantableForm_Save();
+    void BGSDestructibleObjectForm_Save();
+    void DoIdle_Class();
     unsigned int NiAVObject_GetParent();
 };
 struct FaceValue
@@ -2532,26 +2562,26 @@ struct FaceValue
 struct FaceMatrix
 {
     unsigned int NiAVObject_GetParent();
-    FaceValue ForwardCall_0060b370(unsigned int index, unsigned int column);
+    FaceValue GetRowCoordinates(unsigned int index, unsigned int column);
 };
 struct GameForm
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct HeadPartNode
 {
-    bool FUN_008256d0();
-    GameForm** FUN_006815c0();
-    HeadPartNode* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    GameForm** GetItem_Class_006815c0();
+    HeadPartNode* BSstrcat_00726070();
 };
-extern void __cdecl TESForm_AddChunk_00485910(unsigned int tag, unsigned int data);
-extern void __cdecl TESForm_AddChunk_00485910(unsigned int tag, float value);
-extern void __cdecl TESForm_AddChunk_00485950(unsigned int aeChunkID, unsigned int aiData);
+extern void __cdecl AddChunk_00485910(unsigned int tag, unsigned int data);
+extern void __cdecl AddChunk_00485910(unsigned int tag, float value);
+extern void __cdecl AddChunk_00485950(unsigned int aeChunkID, unsigned int aiData);
 extern void __cdecl AppendChunk(unsigned int tag, void* ptr, unsigned int length);
-extern void __cdecl TESForm_AddChunkArray_00485710(unsigned int aeChunkID, const void* apData, unsigned int aiCount);
+extern void __cdecl AddChunkArray(unsigned int aeChunkID, const void* apData, unsigned int aiCount);
 extern void __cdecl ourMemset(void*, int, unsigned int);
 extern void* __cdecl FormHeap_Allocate(unsigned int size);
-extern void __cdecl FormHeapFreeAndLog_00401030(void*);
+extern void __cdecl TESFile_FreeDecompressedBuffer(void*);
 extern bool __cdecl TESForm_QEndianSwapOnSave();
 
 struct NPCSerializer
@@ -2559,66 +2589,67 @@ struct NPCSerializer
     void BeginFormRecord();
     void TESForm_SaveData();
     HeadPartNode* InterfaceManager_GetVATSEffect();
-    GameForm* FUN_00603b50();
+    GameForm* TESNPC_GetHair();
     float GetHairLength();
-    GameForm* FUN_00602150();
+    GameForm* GetAnimation();
     void FinishFormRecord();
     void WriteToStream();
 };
 
 // Serializes the NPC record: writes sub-records, head parts, face morph values and extra fields to the save stream.
 // @fnv 0x00601ca0
+// src: XBOX_RETAIL_PDB 0x00601ca0
 // pdb: TESNPC::Save | TESNPC.obj | retail, vtable slot, high
 // pdb locals: phplist, isize, tempint, ppart, pfloats, imemsize, i
 void NPCSerializer::WriteToStream()
 {
     unsigned int count;
     BeginFormRecord();
-    ((SaveField*)((char*)this + 0xd0))->Save_00487010();
+    ((SaveField*)((char*)this + 0xd0))->SaveName_00487010();
     ((SaveField*)((char*)this + 0xdc))->WriteToBuffer(0x4c444f4d, 0x54444f4d);
     ((SaveField*)((char*)this + 0x30))->DestroySoundHandles();
     ((SaveField*)((char*)this + 0x10c))->TESRaceForm_Save();
     ((SaveField*)((char*)this + 0x7c))->TESSpellList_Save();
-    ((SaveField*)((char*)this + 0x70))->FUN_0047bd70();
-    ((SaveField*)((char*)this + 0x104))->FUN_00477f20();
+    ((SaveField*)((char*)this + 0x70))->TESEnchantableForm_Save();
+    ((SaveField*)((char*)this + 0x104))->BGSDestructibleObjectForm_Save();
 
     if (*(GameForm**)((char*)this + 0x130))
     {
-        count = (*(GameForm**)((char*)this + 0x130))->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e43, count);
+        count = (*(GameForm**)((char*)this + 0x130))->GetFormID_0084e3a0_2();
+        AddChunk_00485910(0x4d414e43, count);
     }
     TESForm_SaveData();
     if (TESForm_QEndianSwapOnSave())
-        ((SaveField*)((char*)this + 0x114))->FUN_00483710();
+        ((SaveField*)((char*)this + 0x114))->DoIdle_Class();
     AppendChunk(0x4d414e44, (char*)this + 0x114, 0x1c);
     if (TESForm_QEndianSwapOnSave())
-        ((SaveField*)((char*)this + 0x114))->FUN_00483710();
+        ((SaveField*)((char*)this + 0x114))->DoIdle_Class();
 
     HeadPartNode* head = InterfaceManager_GetVATSEffect();
-    while (head && !head->FUN_008256d0())
+    while (head && !head->IsEmpty_Class_008256d0())
     {
-        GameForm* item = *head->FUN_006815c0();
-        TESForm_AddChunk_00485910(0x4d414e50, item->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-        head = head->FUN_00726070();
+        GameForm* item = *head->GetItem_Class_006815c0();
+        AddChunk_00485910(0x4d414e50, item->GetFormID_0084e3a0_2());
+        head = head->BSstrcat_00726070();
     }
 
-    if (FUN_00603b50())
+    if (TESNPC_GetHair())
     {
-        TESForm_AddChunk_00485910(0x4d414e48, FUN_00603b50()->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-        TESForm_AddChunk_00485910(0x4d414e4c, GetHairLength());
+        AddChunk_00485910(0x4d414e48, TESNPC_GetHair()->GetFormID_0084e3a0_2());
+        AddChunk_00485910(0x4d414e4c, GetHairLength());
     }
-    if (FUN_00602150())
+    if (GetAnimation())
     {
-        TESForm_AddChunk_00485910(0x4d414e45, FUN_00602150()->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        AddChunk_00485910(0x4d414e45, GetAnimation()->GetFormID_0084e3a0_2());
     }
-    TESForm_AddChunk_00485910(0x524c4348, *(unsigned int*)((char*)this + 0x1d8));
+    AddChunk_00485910(0x524c4348, *(unsigned int*)((char*)this + 0x1d8));
 
     typedef GameForm*(__thiscall * GetExtraFace)(NPCSerializer*);
     if (((GetExtraFace)((*(void***)this)[0x188 / 4]))(this))
     {
-        TESForm_AddChunk_00485910(0x4d414e5a, ((GetExtraFace)((*(void***)this)[0x188 / 4]))(this)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+        AddChunk_00485910(0x4d414e5a, ((GetExtraFace)((*(void***)this)[0x188 / 4]))(this)->GetFormID_0084e3a0_2());
     }
-    TESForm_AddChunk_00485910(0x344d414e, *(unsigned int*)((char*)this + 0x1e4));
+    AddChunk_00485910(0x344d414e, *(unsigned int*)((char*)this + 0x1e4));
 
     unsigned int formID = ((FaceMatrix*)((char*)this + 0x134))->NiAVObject_GetParent();
     if (formID != 0)
@@ -2628,10 +2659,10 @@ void NPCSerializer::WriteToStream()
         ourMemset(bytes, 0, values);
         for (unsigned int index = 0; index < formID; ++index)
         {
-            bytes[index] = *((FaceMatrix*)((char*)this + 0x134))->ForwardCall_0060b370(index, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt();
+            bytes[index] = *((FaceMatrix*)((char*)this + 0x134))->GetRowCoordinates(index, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt();
         }
-        TESForm_AddChunkArray_00485710(0x53474746, bytes, formID);
-        FormHeapFreeAndLog_00401030(bytes);
+        AddChunkArray(0x53474746, bytes, formID);
+        TESFile_FreeDecompressedBuffer(bytes);
         bytes = 0;
     }
     formID = ((FaceMatrix*)((char*)this + 0x154))->NiAVObject_GetParent();
@@ -2643,10 +2674,10 @@ void NPCSerializer::WriteToStream()
         for (unsigned int indexSecond = 0; indexSecond < formID; ++indexSecond)
         {
             valuesSecond[indexSecond] =
-                *((FaceMatrix*)((char*)this + 0x154))->ForwardCall_0060b370(indexSecond, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt();
+                *((FaceMatrix*)((char*)this + 0x154))->GetRowCoordinates(indexSecond, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt();
         }
-        TESForm_AddChunkArray_00485710(0x41474746, valuesSecond, formID);
-        FormHeapFreeAndLog_00401030(valuesSecond);
+        AddChunkArray(0x41474746, valuesSecond, formID);
+        TESFile_FreeDecompressedBuffer(valuesSecond);
         valuesSecond = 0;
     }
     formID = ((FaceMatrix*)((char*)this + 0x174))->NiAVObject_GetParent();
@@ -2657,16 +2688,16 @@ void NPCSerializer::WriteToStream()
         ourMemset(valuesThird, 0, bytesThird);
         for (unsigned int indexThird = 0; indexThird < formID; ++indexThird)
         {
-            valuesThird[indexThird] = *((FaceMatrix*)((char*)this + 0x174))->ForwardCall_0060b370(indexThird, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt();
+            valuesThird[indexThird] = *((FaceMatrix*)((char*)this + 0x174))->GetRowCoordinates(indexThird, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt();
         }
-        TESForm_AddChunkArray_00485710(0x53544746, valuesThird, formID);
-        FormHeapFreeAndLog_00401030(valuesThird);
+        AddChunkArray(0x53544746, valuesThird, formID);
+        TESFile_FreeDecompressedBuffer(valuesThird);
         valuesThird = 0;
     }
 
-    TESForm_AddChunk_00485950(0x354d414e, *(unsigned short*)((char*)this + 0x1d0));
-    TESForm_AddChunk_00485910(0x364d414e, *(float*)((char*)this + 0x1f4));
-    TESForm_AddChunk_00485910(0x374d414e, *(float*)((char*)this + 0x1f8));
+    AddChunk_00485950(0x354d414e, *(unsigned short*)((char*)this + 0x1d0));
+    AddChunk_00485910(0x364d414e, *(float*)((char*)this + 0x1f4));
+    AddChunk_00485910(0x374d414e, *(float*)((char*)this + 0x1f8));
     FinishFormRecord();
 }
 
@@ -2678,7 +2709,7 @@ struct NpcFaceGenQueue
     int HasQueuedTextures();
     void QueueNPC(TESNPC* apNPC);
 };
-extern NpcFaceGenQueue* DAT_011dea3c;
+extern NpcFaceGenQueue* g_thePlayer_011dea3c_2;
 
 class NpcLoadShell : public TESNPC
 {
@@ -2687,7 +2718,7 @@ class NpcLoadShell : public TESNPC
 };
 
 // @fnv 0x00602190
-// src: XBOX_PDB 0x00602190
+// src: XBOX_RETAIL_PDB 0x00602190
 // pdb: TESNPC::Load | TESNPC.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: pfloats, skipnext, chunkid, goodchunk, bfacewarned, formid, esymm, etype, pMessage, tempint, cfile, stempval, kAIData, temp, itempint, idatasize, isize, imemsize, i, iid, ppart, phair, flen, peyes ...
@@ -2753,15 +2784,15 @@ bool NpcLoadShell::TESNPC_Load(TESFile* apFile)
                 apFile->GetChunkData(&kItem, sizeof(kItem));
                 if (apFile->IsEndianConversionRequired())
                     kItem.TwoValues_Endian();
-                DAT_011cb7d8 = TESContainer::AddContainerObject(&kItem);
+                g_pLoadingNPCContainerItem = TESContainer::AddContainerObject(&kItem);
                 break;
             }
             case 0x44454F43 /* COED */:
-                if (DAT_011cb7d8)
+                if (g_pLoadingNPCContainerItem)
                 {
-                    DAT_011cb7d8->pExtra = new ContainerItemExtra;
-                    DAT_011cb7d8->pExtra->Load(apFile);
-                    DAT_011cb7d8 = 0;
+                    g_pLoadingNPCContainerItem->pExtra = new ContainerItemExtra;
+                    g_pLoadingNPCContainerItem->pExtra->Load(apFile);
+                    g_pLoadingNPCContainerItem = 0;
                 }
                 break;
             }
@@ -2769,7 +2800,7 @@ bool NpcLoadShell::TESNPC_Load(TESFile* apFile)
         case 0x4F4C5053 /* SPLO */: {
             unsigned int uiSpell = 0;
             apFile->GetChunkData(&uiSpell);
-            TESSpellList::TESSpellList_AddSpell_0048d290(uiSpell);
+            TESSpellList::TESSpellList_AddSpell(uiSpell);
             break;
         }
         case 0x4D544945 /* EITM */: {
@@ -2781,7 +2812,7 @@ bool NpcLoadShell::TESNPC_Load(TESFile* apFile)
         case 0x544D4145 /* EAMT */: {
             unsigned short usAmount = 0;
             ((TESFileChunkData16*)apFile)->GetChunkData(&usAmount);
-            BGSTouchSpellForm::FUN_00483170(usAmount);
+            BGSTouchSpellForm::SetFormEnchantmentAmount_00483170(usAmount);
             break;
         }
         case 0x54444941 /* AIDT */: {
@@ -2826,7 +2857,7 @@ bool NpcLoadShell::TESNPC_Load(TESFile* apFile)
             }
             if (((TESFileFormVersion*)apFile)->GetFormVersion() < 7)
                 kAIData.m_ucField01 = 4 - kAIData.m_ucField01;
-            TESAIForm::FUN_0047f0b0(&kAIData);
+            TESAIForm::TESAIForm_SetAIData(&kAIData);
             break;
         }
         case 0x44494B50 /* PKID */: {
@@ -2928,7 +2959,7 @@ bool NpcLoadShell::TESNPC_Load(TESFile* apFile)
             {
                 if (apFile->IsEndianConversionRequired())
                     BSEndian(&buf3[i], EndianSizeTag<4>());
-                *(float*)reinterpret_cast<FaceGenCoordinateBasis*>(&m_kFaceGenCoordinates[iRow_2][aType])->ForwardCall_0060b370(i, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt() = buf3[i];
+                *(float*)reinterpret_cast<FaceGenCoordinateBasis*>(&m_kFaceGenCoordinates[iRow_2][aType])->GetRowCoordinates(i, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt() = buf3[i];
             }
             break;
         }
@@ -3033,8 +3064,8 @@ bool NpcLoadShell::TESNPC_Load(TESFile* apFile)
             break;
     }
 
-    if (GetFormID() == 7 && DAT_011dea3c && !DAT_011dea3c->HasQueuedTextures())
-        DAT_011dea3c->QueueNPC(this);
+    if (GetFormID() == 7 && g_thePlayer_011dea3c_2 && !g_thePlayer_011dea3c_2->HasQueuedTextures())
+        g_thePlayer_011dea3c_2->QueueNPC(this);
 
     if (!GetShortAtOffset12())
         MasterFileWarning("MASTERFILE: Speed multiplier is zero on NPC '%s' (%08X).", GetName(), GetFormID());
@@ -3042,26 +3073,26 @@ bool NpcLoadShell::TESNPC_Load(TESFile* apFile)
     return true;
 }
 
-namespace fnv_00603280 {
-struct FUN_00603280_Api
+namespace fnv_FillCharGenPresetList {
+struct TESForm_Api
 {
-    int FUN_00726070();
-    int FUN_00401170();
+    int BSstrcat_00726070();
+    int GetFormType_00401170();
     int TESNPC_GetRace();
-    int FUN_005f0cc0();
-    bool FUN_00461580(int);
+    int TESActorBase_GetSex();
+    bool TESForm_LoadGameDataOLD(int);
     int BGSSaveFormBuffer_GetForm();
-    void FUN_007cb2e0(int*);
+    void AddUninitialized(int*);
     bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
     void BSSimpleArray_Sort(int (*)(char**, char**));
 };
 
-extern int DAT_011c3f2c;
-extern int DAT_011dea3c;
+extern int g_dataHandler_011c3f2c_2;
+extern int g_thePlayer_011dea3c_2;
 int PresetIndexSortFunction(char** a, char** b);
 
 // @fnv 0x00603280
-// src: COMMUNITY 0x00603280
+// src: XBOX_RETAIL_PDB 0x00603280
 // pdb: TESNPC::FillCharGenPresetList | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: apRace, aeSex, apOutList
 // pdb locals: bcheckflag, pobj, pnpc
@@ -3074,27 +3105,27 @@ void TESNPC_FillCharGenPresetList(int apRace, int aeSex, int apOutList)
     bool flag = true;
     while (1)
     {
-        int pEntry = ((FUN_00603280_Api*)((FUN_00603280_Api*)DAT_011c3f2c)->FUN_00726070())->FUN_00726070();
+        int pEntry = ((TESForm_Api*)((TESForm_Api*)g_dataHandler_011c3f2c_2)->BSstrcat_00726070())->BSstrcat_00726070();
         while (pEntry != 0)
         {
-            if (((FUN_00603280_Api*)pEntry)->FUN_00401170() == 0x2a)
+            if (((TESForm_Api*)pEntry)->GetFormType_00401170() == 0x2a)
             {
                 int item = pEntry;
-                if (((FUN_00603280_Api*)item)->TESNPC_GetRace() == apRace &&
-                    ((FUN_00603280_Api*)item)->FUN_005f0cc0() == aeSex)
+                if (((TESForm_Api*)item)->TESNPC_GetRace() == apRace &&
+                    ((TESForm_Api*)item)->TESActorBase_GetSex() == aeSex)
                 {
-                    if (!flag || ((FUN_00603280_Api*)(item + 0x30))->FUN_00461580(4))
+                    if (!flag || ((TESForm_Api*)(item + 0x30))->TESForm_LoadGameDataOLD(4))
                     {
-                        if (item != ((FUN_00603280_Api*)DAT_011dea3c)->BGSSaveFormBuffer_GetForm())
+                        if (item != ((TESForm_Api*)g_thePlayer_011dea3c_2)->BGSSaveFormBuffer_GetForm())
                         {
-                            ((FUN_00603280_Api*)apOutList)->FUN_007cb2e0(&item);
+                            ((TESForm_Api*)apOutList)->AddUninitialized(&item);
                         }
                     }
                 }
             }
-            pEntry = ((FUN_00603280_Api*)pEntry)->BGSSaveFormBuffer_GetForm();
+            pEntry = ((TESForm_Api*)pEntry)->BGSSaveFormBuffer_GetForm();
         }
-        if (((FUN_00603280_Api*)apOutList)->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty() && flag)
+        if (((TESForm_Api*)apOutList)->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty() && flag)
         {
             flag = false;
         }
@@ -3103,9 +3134,9 @@ void TESNPC_FillCharGenPresetList(int apRace, int aeSex, int apOutList)
             break;
         }
     }
-    ((FUN_00603280_Api*)apOutList)->BSSimpleArray_Sort(PresetIndexSortFunction);
+    ((TESForm_Api*)apOutList)->BSSimpleArray_Sort(PresetIndexSortFunction);
 }
-}  // namespace fnv_00603280
+}  // namespace fnv_FillCharGenPresetList
 
 struct LevelProxy
 {
@@ -3116,7 +3147,7 @@ struct CountProxy
 {
     void* items;
     unsigned int count;
-    unsigned int FUN_00726070();
+    unsigned int BSstrcat_00726070();
 };
 struct AttributeProxy
 {
@@ -3124,9 +3155,9 @@ struct AttributeProxy
 };
 struct SettingProxy
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern SettingProxy DAT_011cd27c, DAT_011cd544, DAT_011cd908;
+extern SettingProxy fAVDNPCHealthEnduranceOffset, fAVDNPCHealthEnduranceMult, fAVDNPCHealthLevelMult;
 struct Context
 {
     unsigned int unk00;
@@ -3188,10 +3219,10 @@ int Context::ComputeAttributeValue(bool includeCount)
     if (a < 1)
         a = 1;
     int j =
-        count.FUN_00726070()
-            ? (int)((includeCount ? count.FUN_00726070() : 0) +
-                    (attributes.GetAttributeValue7() + *DAT_011cd27c.Setting_Float_00403e20()) * *DAT_011cd544.Setting_Float_00403e20() +
-                    (a - 1) * *DAT_011cd908.Setting_Float_00403e20())
+        count.BSstrcat_00726070()
+            ? (int)((includeCount ? count.BSstrcat_00726070() : 0) +
+                    (attributes.GetAttributeValue7() + *fAVDNPCHealthEnduranceOffset.Float_00403e20()) * *fAVDNPCHealthEnduranceMult.Float_00403e20() +
+                    (a - 1) * *fAVDNPCHealthLevelMult.Float_00403e20())
             : 0;
     if (j < 0)
         j = 0;
@@ -3236,31 +3267,32 @@ int NPCDerivedValueQueries::ComputeDerivedValue(bool bUseBase)
     return iResult;
 }
 
-extern const double DAT_01012060;
+extern const double _gModifierZero_01012060;
 struct WeightAccessor
 {
     float GetArrValue();
 };
 struct TESNPCWeightQueries : TESNPC
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
     WeightAccessor* TESNPC_GetRace();
     WeightAccessor* TESNPC_GetRace(void*);
-    void* FUN_005f0cc0();
+    void* TESActorBase_GetSex();
     float TESNPC_GetHeight();
 };
 // @fnv 0x00604250
+// src: XBOX_RETAIL_PDB 0x00604250
 // pdb: TESNPC::GetWeight | TESNPC.obj | retail, upstream name already matches, high
 float TESNPC::GetWeight()
 {
-    if (static_cast<TESNPCWeightQueries*>(this)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == 7)
+    if (static_cast<TESNPCWeightQueries*>(this)->GetFormID_0084e3a0_2() == 7)
     {
-        return fWeight == DAT_01012060 && static_cast<TESNPCWeightQueries*>(this)->TESNPC_GetRace() ? static_cast<TESNPCWeightQueries*>(this)->TESNPC_GetRace(static_cast<TESNPCWeightQueries*>(this)->FUN_005f0cc0())->GetArrValue() : fWeight;
+        return fWeight == _gModifierZero_01012060 && static_cast<TESNPCWeightQueries*>(this)->TESNPC_GetRace() ? static_cast<TESNPCWeightQueries*>(this)->TESNPC_GetRace(static_cast<TESNPCWeightQueries*>(this)->TESActorBase_GetSex())->GetArrValue() : fWeight;
     }
     return static_cast<TESNPCWeightQueries*>(this)->TESNPC_GetHeight();
 }
 
-struct FUN_00605fc0_obj
+struct BuildObjectArray_Class
 {
     virtual void v00();
     virtual void v04();
@@ -3322,36 +3354,37 @@ struct FUN_00605fc0_obj
     virtual bool vE4();
 };
 
-struct FUN_00605fc0_owner
+struct TESNPC_owner
 {
-    FUN_00605fc0_obj** GetSlot(unsigned int i);
+    BuildObjectArray_Class** GetSlot(unsigned int i);
 };
 
-struct FUN_00605fc0_disp
+struct BSSimpleArray_TESAmmo_1024_disp
 {
-    bool Process(FUN_00605fc0_obj** p);
-    void Release(FUN_00605fc0_obj** p);
+    bool Process(BuildObjectArray_Class** p);
+    void Release(BuildObjectArray_Class** p);
 };
 
-struct FUN_00605fc0_cls
+struct TESNPC_View
 {
     int unk00;
-    void ProcessSlots(int unk08, FUN_00605fc0_owner* a2, FUN_00605fc0_disp* a3);
+    void ProcessSlots(int unk08, TESNPC_owner* a2, BSSimpleArray_TESAmmo_1024_disp* a3);
 };
 
 // Iterates 20 slots from a2, and for each non-null slot whose vE4() is true, calls a3->Process and a3->Release if Process returns false.
 // @fnv 0x00605fc0
+// src: XBOX_DEBUG_PDB 0x00605fc0
 // pdb: TESNPC::BuildObjectArray | TESNPC.obj | debug, object-file gap fill, medium
 // pdb params: apRef, apBipedAnim, apObjectArray
 // pdb locals: tempAutoEvent, i, pbipObject, pboundObject
-void FUN_00605fc0_cls::ProcessSlots(int aiUnused, FUN_00605fc0_owner* pOwner, FUN_00605fc0_disp* pDisp)
+void TESNPC_View::ProcessSlots(int aiUnused, TESNPC_owner* pOwner, BSSimpleArray_TESAmmo_1024_disp* pDisp)
 {
     for (unsigned int i = 0; i < 20; i++)
     {
-        FUN_00605fc0_obj** slot = pOwner->GetSlot(i);
+        BuildObjectArray_Class** slot = pOwner->GetSlot(i);
         if (*slot != 0 && (*slot)->vE4())
         {
-            FUN_00605fc0_obj* obj = *slot;
+            BuildObjectArray_Class* obj = *slot;
             if (!pDisp->Process(&obj))
             {
                 pDisp->Release(&obj);
@@ -3490,7 +3523,7 @@ unsigned short SaveTrackedOwner::GetSaveSize(int iVersion)
     return usSize;
 }
 
-namespace fnv_0060a890 {
+namespace fnv_InitLoadFaceGen {
 struct CopyBlob9
 {
     unsigned int m_00;
@@ -3517,9 +3550,9 @@ struct OutBuf
     unsigned int m_20;
 };
 
-extern unsigned char DAT_011c5cb4;
-extern int DAT_011dea3c;
-extern unsigned char DAT_011a9448;
+extern unsigned char g_bBipedPartsForceLoad;
+extern int g_thePlayer_011dea3c_2;
+extern unsigned char IDENTITY_011a9448_2;
 
 struct VirtHolder
 {
@@ -3809,44 +3842,44 @@ struct VirtHolder
 
 struct ProcessHost
 {
-    void* FUN_008d8520();
-    void* PlayerCharacter_Get3D_00950bb0(int a);
+    void* BSShaderNoLightingProperty_GetBaseTexture();
+    void* PlayerCharacter_Get3D(int a);
     void* NiNode_GetAtChecked(int i);
     void* TESObjectREFR_MultipleMatrixByRace(OutBuf* apRotIn, CopyBlob9* blob);
-    void SetRotate_0043fa80(void* a);
+    void NiPointer_NiGeometryData_Destruct(void* a);
     void TESNPC_InitLoadFaceGen(int apCharacter);
 };
 
 // @fnv 0x0060a890
-// src: COMMUNITY 0x0060a890
+// src: XBOX_RETAIL_PDB 0x0060a890
 // pdb: TESNPC::InitLoadFaceGen | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: apCharacter
 // pdb locals: p1stPerson, p1stNode, pskeleton, rot
 void ProcessHost::TESNPC_InitLoadFaceGen(int apCharacter)
 {
     CopyBlob9 blob;
-    DAT_011c5cb4 = 1;
-    ((VirtHolder*)((ProcessHost*)apCharacter)->FUN_008d8520())->vfn_119(apCharacter);
-    DAT_011c5cb4 = 0;
-    if (apCharacter == DAT_011dea3c)
+    g_bBipedPartsForceLoad = 1;
+    ((VirtHolder*)((ProcessHost*)apCharacter)->BSShaderNoLightingProperty_GetBaseTexture())->vfn_119(apCharacter);
+    g_bBipedPartsForceLoad = 0;
+    if (apCharacter == g_thePlayer_011dea3c_2)
     {
         OutBuf out;
         int x;
         int y;
         int p;
-        x = (int)((ProcessHost*)DAT_011dea3c)->PlayerCharacter_Get3D_00950bb0(1);
+        x = (int)((ProcessHost*)g_thePlayer_011dea3c_2)->PlayerCharacter_Get3D(1);
         y = x != 0 ? x : 0;
         p = y != 0 ? (int)((ProcessHost*)y)->NiNode_GetAtChecked(0) : 0;
-        blob = *(CopyBlob9*)&DAT_011a9448;
+        blob = *(CopyBlob9*)&IDENTITY_011a9448_2;
         if (p != 0)
         {
-            ((ProcessHost*)p)->SetRotate_0043fa80(((ProcessHost*)DAT_011dea3c)->TESObjectREFR_MultipleMatrixByRace(&out, &blob));
+            ((ProcessHost*)p)->NiPointer_NiGeometryData_Destruct(((ProcessHost*)g_thePlayer_011dea3c_2)->TESObjectREFR_MultipleMatrixByRace(&out, &blob));
         }
     }
 }
-}  // namespace fnv_0060a890
+}  // namespace fnv_InitLoadFaceGen
 
-void __cdecl FUN_00ec7c56();
+void __cdecl InvalidParameterNoInfoS_00ec7c56();
 
 struct FaceCoordinateRange
 {
@@ -3872,7 +3905,7 @@ FaceCoordinateCursor* FaceCoordinateCursor::Advance(int count)
 {
     if (!ActorCause_IsValid())
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     do
     {
@@ -3880,7 +3913,7 @@ FaceCoordinateCursor* FaceCoordinateCursor::Advance(int count)
 
     if (current + count > FaceGenData_Iterator_FaceGenData_GetUnk00()->end || current + count < FaceGenData_Iterator_FaceGenData_GetUnk00()->begin)
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     do
     {
@@ -3892,17 +3925,17 @@ FaceCoordinateCursor* FaceCoordinateCursor::Advance(int count)
 
 struct FaceSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern FaceSetting DAT_011cb7a0;
+extern FaceSetting fNPCGeneticVariation;
 
 
-void FUN_006521f0(void*);
-void Object_ProcessState_00652fc0(float, void*, void*);
+void InitFaceGenCoord(void*);
+void RandomizeFaceCoord(float, void*, void*);
 float BSFaceGenManager_GetFaceCoordAttribute(void*, int, int);
 void BSFaceGenManager_SetFaceCoordAttribute(void*, int, int, float);
-float FUN_005c5420();
-float BSMAX_00404010(float, float);
+float RandomFloat0To1_005c5420();
+float PrjMax_00404010(float, float);
 float BSMIN(float, float);
 void BSFaceGenManager_OffsetFaceGenCoord(void*, void*, void*, int);
 bool BSFaceGenManager_CompareFaceGenCoord(void*, void*);
@@ -3936,17 +3969,17 @@ void FaceNpc::RandomizeFace(bool keepAge, bool keepShape, bool keepOther)
     FaceMatrixLocal source9[2][2];
     FaceMatrixLocal _result[2][2];
     float first2, second, value, other7;
-    FUN_006521f0(_result);
-    Object_ProcessState_00652fc0(*DAT_011cb7a0.Setting_Float_00403e20(), GetFormRace()->GetMeanFaceCoord(static_cast<SEX>(FUN_005f0cc0())), source9);
+    InitFaceGenCoord(_result);
+    RandomizeFaceCoord(*fNPCGeneticVariation.Float_00403e20(), GetFormRace()->GetMeanFaceCoord(static_cast<SEX>(TESActorBase_GetSex())), source9);
     first2 = BSFaceGenManager_GetFaceCoordAttribute(source9, 0, 0);
     second = BSFaceGenManager_GetFaceCoordAttribute(source9, 0, 1);
     if (keepAge)
         value = first2;
     else
-        value = FUN_005c5420() * 50.0 + 15.0;
+        value = RandomFloat0To1_005c5420() * 50.0 + 15.0;
     other7 = second - (first2 - value);
-    value = BSMIN(BSMAX_00404010(value, 15.0f), 65.0f);
-    other7 = BSMIN(BSMAX_00404010(other7, 15.0f), 65.0f);
+    value = BSMIN(PrjMax_00404010(value, 15.0f), 65.0f);
+    other7 = BSMIN(PrjMax_00404010(other7, 15.0f), 65.0f);
     BSFaceGenManager_SetFaceCoordAttribute(source9, 0, 0, value);
     BSFaceGenManager_SetFaceCoordAttribute(source9, 0, 1, other7);
     first2 = BSFaceGenManager_GetFaceCoordAttribute(source9, 1, 0);
@@ -3958,16 +3991,16 @@ void FaceNpc::RandomizeFace(bool keepAge, bool keepShape, bool keepOther)
     }
     else
     {
-        value = FUN_005c5420() * 4.0 - 2.0;
+        value = RandomFloat0To1_005c5420() * 4.0 - 2.0;
         other7 = second - (first2 - value);
     }
-    value = BSMIN(BSMAX_00404010(value, -2.0f), 2.0f);
-    other7 = BSMIN(BSMAX_00404010(other7, -2.0f), 2.0f);
+    value = BSMIN(PrjMax_00404010(value, -2.0f), 2.0f);
+    other7 = BSMIN(PrjMax_00404010(other7, -2.0f), 2.0f);
     BSFaceGenManager_SetFaceCoordAttribute(source9, 1, 0, value);
     BSFaceGenManager_SetFaceCoordAttribute(source9, 1, 1, other7);
     if (!keepOther)
-        SetHairLength(FUN_005c5420());
-    BSFaceGenManager_OffsetFaceGenCoord(GetFormRace()->GetMeanFaceCoord(static_cast<SEX>(FUN_005f0cc0())), source9, _result, 0);
+        SetHairLength(RandomFloat0To1_005c5420());
+    BSFaceGenManager_OffsetFaceGenCoord(GetFormRace()->GetMeanFaceCoord(static_cast<SEX>(TESActorBase_GetSex())), source9, _result, 0);
     if (BSFaceGenManager_CompareFaceGenCoord(_result, GetOffsetFaceCoord()))
     {
         BSFaceGenManager_CopyFaceGenCoord(_result, GetOffsetFaceCoord(), 0, 0);
@@ -3984,13 +4017,14 @@ struct NPCCompare : TESNPC
 };
 struct HeadPartCompare : HeadPartNode
 {
-    unsigned int FUN_005ae380();
+    unsigned int srand_005ae380();
     bool BSSimpleList_TESLevSpell_IsInList(GameForm*&);
 };
 bool __cdecl BSFaceGenManager_CompareFaceGenCoord(void*, void*);
 
 // Compares this NPC against another TESNPC, returning true if any class, hair, head part, combat style or related field differs.
 // @fnv 0x00603880
+// src: XBOX_RETAIL_PDB 0x00603880
 // pdb: TESNPC::Compare | TESNPC.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: phplist, pComp
@@ -4009,7 +4043,7 @@ bool NPCCompare::IsDifferentFrom(TESForm* apCompare)
         return true;
     if (m_fHairLength != npc->GetHairLength())
         return true;
-    if (m_pEyes != npc->FUN_00602150())
+    if (m_pEyes != npc->GetAnimation())
         return true;
     if (iHairColor != npc->TESDataHandler_GetRegionList())
         return true;
@@ -4020,15 +4054,15 @@ bool NPCCompare::IsDifferentFrom(TESForm* apCompare)
         return true;
     if (static_cast<const TESNPC*>(this)->GetBloodImpactMaterial() != static_cast<const TESNPC*>(npc)->GetBloodImpactMaterial())
         return true;
-    if (reinterpret_cast<HeadPartCompare*>(InterfaceManager_GetVATSEffect())->FUN_005ae380() !=
-        reinterpret_cast<HeadPartCompare*>(npc->InterfaceManager_GetVATSEffect())->FUN_005ae380())
+    if (reinterpret_cast<HeadPartCompare*>(InterfaceManager_GetVATSEffect())->srand_005ae380() !=
+        reinterpret_cast<HeadPartCompare*>(npc->InterfaceManager_GetVATSEffect())->srand_005ae380())
         return true;
     HeadPartNode* node = reinterpret_cast<HeadPartNode*>(InterfaceManager_GetVATSEffect());
-    while (node && !node->FUN_008256d0())
+    while (node && !node->IsEmpty_Class_008256d0())
     {
-        if (!reinterpret_cast<HeadPartCompare*>(npc->InterfaceManager_GetVATSEffect())->BSSimpleList_TESLevSpell_IsInList(*node->FUN_006815c0()))
+        if (!reinterpret_cast<HeadPartCompare*>(npc->InterfaceManager_GetVATSEffect())->BSSimpleList_TESLevSpell_IsInList(*node->GetItem_Class_006815c0()))
             return true;
-        node = node->FUN_00726070();
+        node = node->BSstrcat_00726070();
     }
     if (m_fGlyphExtent != npc->m_fGlyphExtent)
         return true;
@@ -4037,28 +4071,28 @@ bool NPCCompare::IsDifferentFrom(TESForm* apCompare)
     return false;
 }
 
-extern const char str_0104a714[], str_0104a704[], str_0104a6cc[], str_0104a694[], str_0104a660[];
-int __cdecl FUN_004564f0(const char*, const char*, unsigned int);
+extern const char str_Update[], str_FalloutNVESM[], str_DataTexturesCharactersFaceModsFDds[], str_DataTexturesCharactersFaceModsMDds[], str_DataTexturesCharactersFaceModsDds[];
+int __cdecl _mbsnicmp_004564f0(const char*, const char*, unsigned int);
 int __cdecl BSsprintf(char*, unsigned int, const char*, ...);
 struct FileName
 {
-    const char* FUN_00891170();
+    const char* GetFilename();
 };
 struct RaceID
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 
 // Extra texture-path helpers are still unit-specific; NPC storage is shared.
 struct Target : TESNPC
 {
     bool TESNPC_GetHeadPartModTextureFileName(const char*, char*, unsigned int);
-    FileName* FUN_00484ee0();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    FileName* TESForm_GetOwnerMaster();
+    unsigned int GetFormID_0084e3a0_2();
     RaceID* TESNPC_GetRace();
 };
 // @fnv 0x00604310
-// src: COMMUNITY 0x00604310
+// src: XBOX_RETAIL_PDB 0x00604310
 // pdb: TESNPC::GetHeadPartModTextureFileName | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: aePart, apFileName, aiSize
 // pdb locals: pmaster, imyID, iraceID, pfacenpc
@@ -4071,30 +4105,30 @@ bool Target::TESNPC_GetHeadPartModTextureFileName(const char* aePart, char* apFi
             face = static_cast<Target*>(face->GetCopyFrom());
         return face->TESNPC_GetHeadPartModTextureFileName(aePart, apFileName, aiSize);
     }
-    FileName* file = FUN_00484ee0();
+    FileName* file = TESForm_GetOwnerMaster();
     if (!file)
         return false;
-    unsigned int npcID = GetHavokWorldObjectCountInSceneGraph_0084e3a0() & 0x00ffffffu;
-    unsigned int raceID6 = TESNPC_GetRace()->GetHavokWorldObjectCountInSceneGraph_0084e3a0() & 0x00ffffffu;
+    unsigned int npcID = GetFormID_0084e3a0_2() & 0x00ffffffu;
+    unsigned int raceID6 = TESNPC_GetRace()->GetFormID_0084e3a0_2() & 0x00ffffffu;
     bool master = false;
-    if (!FUN_004564f0(file->FUN_00891170(), str_0104a714, 6))
+    if (!_mbsnicmp_004564f0(file->GetFilename(), str_Update, 6))
         master = true;
     if (reinterpret_cast<const TESActorBaseData*>(reinterpret_cast<const char*>(this) + 0x30)->GetCanBeAllRaces())
     {
-        if (FUN_005f0cc0() == 1)
+        if (TESActorBase_GetSex() == 1)
         {
-            BSsprintf(apFileName, aiSize, str_0104a6cc, !master ? file->FUN_00891170() : str_0104a704, raceID6, npcID,
+            BSsprintf(apFileName, aiSize, str_DataTexturesCharactersFaceModsFDds, !master ? file->GetFilename() : str_FalloutNVESM, raceID6, npcID,
                          aePart);
         }
         else
         {
-            BSsprintf(apFileName, aiSize, str_0104a694, !master ? file->FUN_00891170() : str_0104a704, raceID6, npcID,
+            BSsprintf(apFileName, aiSize, str_DataTexturesCharactersFaceModsMDds, !master ? file->GetFilename() : str_FalloutNVESM, raceID6, npcID,
                          aePart);
         }
     }
     else
     {
-        BSsprintf(apFileName, aiSize, str_0104a660, !master ? file->FUN_00891170() : str_0104a704, npcID, aePart);
+        BSsprintf(apFileName, aiSize, str_DataTexturesCharactersFaceModsDds, !master ? file->GetFilename() : str_FalloutNVESM, npcID, aePart);
     }
     return true;
 }
@@ -4105,18 +4139,18 @@ struct BaseFormRecord
 {
     int tag;
     void CopyFromScriptableForm(BaseFormRecord*);
-    void FUN_00481c80(BaseFormRecord*);
+    void TESContainer_CopyComponent(BaseFormRecord*);
     void CopyFullNameFrom(BaseFormRecord*);
-    void FUN_0047fb50(BaseFormRecord*);
-    void FUN_004786e0(BaseFormRecord*);
+    void TESAnimation_CopyComponent(BaseFormRecord*);
+    void BGSDestructibleObjectForm_CopyComponent(BaseFormRecord*);
     void CopyAttributesFromComponent(BaseFormRecord*);
     void CopyHealthForm(BaseFormRecord*);
     void TESSpellList_CopyComponent(BaseFormRecord*);
-    void FUN_0047bdd0(BaseFormRecord*);
+    void CopyComponent(BaseFormRecord*);
     void CopyAIData(BaseFormRecord*);
-    void FUN_0047f2d0(BaseFormRecord*);
-    void FUN_006ecd40(int);
-    int FUN_00726070();
+    void CopyAIPackageList(BaseFormRecord*);
+    void Initialize_006ecd40(int);
+    int BSstrcat_00726070();
 };
 
 struct CopyPrefix
@@ -4343,7 +4377,7 @@ struct CopyPrefix
 
     int unk02c;
 
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 
 struct CopyData
@@ -4519,71 +4553,71 @@ struct CopyData
 
     void TESNPC_CopyFromTemplateForm(CopyPrefix*);
 
-    CopyNpc* FUN_0059bb30();
-    bool FUN_0047cdd0();
-    bool FUN_0047cca0();
-    bool FUN_0047cd40(int);
-    unsigned int* FUN_00717e50();
-    void FUN_0047dd30(unsigned int);
-    int FUN_00441110();
-    void FUN_0050f9a0(int);
-    void FUN_0050f9c0(int);
-    bool FUN_00461580(bool, bool);
-    void FUN_0047dd50(bool, bool);
+    CopyNpc* GetThreadID_0059bb30();
+    bool IsTemplateLeveled();
+    bool QCopiedTemplate();
+    bool GetTemplateUseFlag(int);
+    unsigned int* GetPosition_00717e50();
+    void SetFlags(unsigned int);
+    int GetMinLevel_00441110();
+    void SetSpell_0050f9a0(int);
+    void SetSpeakerIdle(int);
+    bool TESForm_LoadGameDataOLD(bool, bool);
+    void SetFlagBit(bool, bool);
     void SetClampedValue(float);
-    unsigned short GetRefCount_0047d3d0();
+    unsigned short GetCount_0047d3d0();
     void TESActorBaseData_SetBaseDisposition(unsigned short);
-    unsigned short FUN_0047d370();
-    void FUN_0047dfe0(unsigned short);
-    bool FUN_00461560();
-    void FUN_005d1070(bool);
+    unsigned short GetLevel();
+    void SetLevel(unsigned short);
+    bool TESActorBaseData_GetMatchesPCLevel();
+    void SetMatchesPCLevel(bool);
     unsigned short GetCalcLevelMin_0047d390();
-    void FUN_0047de40(unsigned short);
-    unsigned short GetAnimGroupType_0047d3b0();
-    void FUN_0047de70(unsigned short);
+    void SetCalcLevelMin(unsigned short);
+    unsigned short GetCalcLevelMax_0047d3b0();
+    void SetCalcLevelMax(unsigned short);
     unsigned short GetShortAtOffset12();
     void SetSpeedMult(unsigned short);
-    void FUN_0047e010(unsigned short);
+    void SetFatigue(unsigned short);
     void CopyFactionRanks(CopyData*);
-    void FUN_007037c0(CopyNpc*);
-    void FUN_0047cd90(unsigned short);
-    void FUN_0047ccc0(bool);
+    void BGSMenuPacker_RecomputePacking(CopyNpc*);
+    void SetTemplateUseFlags(unsigned short);
+    void SetCopiedTemplate(bool);
 };
 
 struct CopyNpc : public CopyPrefix, public CopyData
 {
 
     void TESBoundObject_CopyBoundData(CopyNpc*);
-    void FUN_00603790(CopyNpc*);
+    void CopyHeadData(CopyNpc*);
     void SetClass(int);
     float TESNPC_GetHeight();
     void PlayerCharacter_SetTimeSinceLastAmmoRegenTick(float);
     float GetWeight();
     void TESNPC_SetWeight(float);
-    int FUN_00502430();
+    int GetClass();
     void InitAttributesAndSkills(int);
 };
 
 struct DefaultNpcValue
 {
-    int* FUN_006815c0();
+    int* GetItem_Class_006815c0();
 };
 
 struct DefaultNpcManager
 {
     DefaultNpcValue* BGSProjectile_GetData();
-    DefaultNpcValue* FUN_006130e0();
+    DefaultNpcValue* GetTESClassList();
 };
 
-extern DefaultNpcManager* DAT_011c3f2c;
+extern DefaultNpcManager* g_dataHandler_011c3f2c_2;
 
-void FUN_00401460(void*, const void*, unsigned int);
+void __memcpy_00401460(void*, const void*, unsigned int);
 
 CopyNpc* FindFirstNonActorBaseTemplate(CopyNpc*, unsigned short*);
 
 // Copies selected fields from a source NPC (or a default fallback) into this record according to the active copy flags, then applies the template form.
 // @fnv 0x00604ba0
-// src: COMMUNITY 0x00604ba0
+// src: XBOX_RETAIL_PDB 0x00604ba0
 // pdb: TESNPC::CopyFromTemplateForm | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: apForceTemplate
 // pdb locals: defaultnpc, scompositeflags, pleveledtemplate, pactor, ptemplate, iflags, imyflags
@@ -4596,7 +4630,7 @@ void CopyData::TESNPC_CopyFromTemplateForm(CopyPrefix* apForceTemplate)
     {
         unsigned short flags;
 
-        if (!FUN_0059bb30() && !apForceTemplate)
+        if (!GetThreadID_0059bb30() && !apForceTemplate)
             return;
 
         {
@@ -4605,10 +4639,10 @@ void CopyData::TESNPC_CopyFromTemplateForm(CopyPrefix* apForceTemplate)
 
             source9 = 0;
 
-            if (!FUN_0047cdd0())
-                source9 = FUN_0059bb30();
+            if (!IsTemplateLeveled())
+                source9 = GetThreadID_0059bb30();
 
-            if (apForceTemplate && apForceTemplate->FUN_00401170() == 42)
+            if (apForceTemplate && apForceTemplate->GetFormType_00401170() == 42)
                 source9 = static_cast<CopyNpc*>(apForceTemplate);
 
             if (!source9)
@@ -4616,58 +4650,58 @@ void CopyData::TESNPC_CopyFromTemplateForm(CopyPrefix* apForceTemplate)
 
                 source9 = reinterpret_cast<CopyNpc*>(&fallback);
 
-                source9->race.FUN_006ecd40(*DAT_011c3f2c->BGSProjectile_GetData()->FUN_006815c0());
+                source9->race.Initialize_006ecd40(*g_dataHandler_011c3f2c_2->BGSProjectile_GetData()->GetItem_Class_006815c0());
 
-                source9->SetClass(*DAT_011c3f2c->FUN_006130e0()->FUN_006815c0());
+                source9->SetClass(*g_dataHandler_011c3f2c_2->GetTESClassList()->GetItem_Class_006815c0());
             }
-            else if (source9->FUN_0059bb30() && !source9->FUN_0047cca0())
+            else if (source9->GetThreadID_0059bb30() && !source9->QCopiedTemplate())
                 source9->Reset(0);
 
-            if (FUN_0047cd40(9))
+            if (GetTemplateUseFlag(9))
                 model.CopyFromScriptableForm(source9 ? &source9->model : 0);
 
-            if (FUN_0047cd40(8))
-                container.FUN_00481c80(source9 ? &source9->container : 0);
+            if (GetTemplateUseFlag(8))
+                container.TESContainer_CopyComponent(source9 ? &source9->container : 0);
 
-            if (FUN_0047cd40(7))
+            if (GetTemplateUseFlag(7))
             {
 
                 fullName.CopyFullNameFrom(source9 ? &source9->fullName : 0);
 
-                unsigned int ownFlags = *FUN_00717e50();
+                unsigned int ownFlags = *GetPosition_00717e50();
                 ownFlags &= 0xef9f5df5;
 
-                unsigned int sourceFlags4 = *source9->FUN_00717e50();
+                unsigned int sourceFlags4 = *source9->GetPosition_00717e50();
                 sourceFlags4 &= 0x1060a20a;
 
-                FUN_0047dd30(sourceFlags4 | ownFlags);
+                SetFlags(sourceFlags4 | ownFlags);
             }
 
-            if (FUN_0047cd40(6))
+            if (GetTemplateUseFlag(6))
             {
 
-                animation.FUN_0047fb50(source9 ? &source9->animation : 0);
+                animation.TESAnimation_CopyComponent(source9 ? &source9->animation : 0);
 
                 reinterpret_cast<CopyNpc*>(reinterpret_cast<char*>(this) - sizeof(CopyPrefix))->TESBoundObject_CopyBoundData(source9);
 
                 reinterpret_cast<CopyNpc*>(reinterpret_cast<char*>(this) - sizeof(CopyPrefix))
                     ->SetValue(source9->GetValue());
 
-                reinterpret_cast<CopyNpc*>(reinterpret_cast<char*>(this) - sizeof(CopyPrefix))->FUN_00603790(source9);
+                reinterpret_cast<CopyNpc*>(reinterpret_cast<char*>(this) - sizeof(CopyPrefix))->CopyHeadData(source9);
 
-                destructible.FUN_004786e0(source9 ? &source9->destructible : 0);
+                destructible.BGSDestructibleObjectForm_CopyComponent(source9 ? &source9->destructible : 0);
             }
 
-            if (FUN_0047cd40(0))
+            if (GetTemplateUseFlag(0))
             {
 
-                FUN_0050f9a0(source9->FUN_00441110());
+                SetSpell_0050f9a0(source9->GetMinLevel_00441110());
 
-                FUN_0050f9c0(source9->GetData());
+                SetSpeakerIdle(source9->GetData());
 
-                FUN_0047dd50(true, source9->FUN_00461580(true, true));
+                SetFlagBit(true, source9->TESForm_LoadGameDataOLD(true, true));
 
-                race.FUN_006ecd40(source9->race.FUN_00726070());
+                race.Initialize_006ecd40(source9->race.BSstrcat_00726070());
 
                 reinterpret_cast<CopyNpc*>(reinterpret_cast<char*>(this) - sizeof(CopyPrefix))
                     ->PlayerCharacter_SetTimeSinceLastAmmoRegenTick(source9->TESNPC_GetHeight());
@@ -4676,26 +4710,26 @@ void CopyData::TESNPC_CopyFromTemplateForm(CopyPrefix* apForceTemplate)
                     ->TESNPC_SetWeight(source9->GetWeight());
 
                 reinterpret_cast<CopyNpc*>(reinterpret_cast<char*>(this) - sizeof(CopyPrefix))
-                    ->SetClass(source9->FUN_00502430());
+                    ->SetClass(source9->GetClass());
 
                 SetClampedValue(source9->GetFactor());
 
-                TESActorBaseData_SetBaseDisposition(GetRefCount_0047d3d0());
+                TESActorBaseData_SetBaseDisposition(GetCount_0047d3d0());
 
                 reinterpret_cast<CopyNpc*>(reinterpret_cast<char*>(this) - sizeof(CopyPrefix))
                     ->SetStyle(source9->GetStyle());
             }
 
-            if (FUN_0047cd40(1))
+            if (GetTemplateUseFlag(1))
             {
 
-                FUN_0047dfe0(source9->FUN_0047d370());
+                SetLevel(source9->GetLevel());
 
-                FUN_005d1070(source9->FUN_00461560());
+                SetMatchesPCLevel(source9->TESActorBaseData_GetMatchesPCLevel());
 
-                FUN_0047de40(source9->GetCalcLevelMin_0047d390());
+                SetCalcLevelMin(source9->GetCalcLevelMin_0047d390());
 
-                FUN_0047de70(source9->GetAnimGroupType_0047d3b0());
+                SetCalcLevelMax(source9->GetCalcLevelMax_0047d3b0());
 
                 attributes.CopyAttributesFromComponent(source9 ? &source9->attributes : 0);
 
@@ -4703,13 +4737,13 @@ void CopyData::TESNPC_CopyFromTemplateForm(CopyPrefix* apForceTemplate)
 
                 SetSpeedMult(source9->GetShortAtOffset12());
 
-                FUN_0047e010(source9->GetStat());
+                SetFatigue(source9->GetStat());
 
-                FUN_00401460(skills, source9->skills, 14);
+                __memcpy_00401460(skills, source9->skills, 14);
 
-                FUN_00401460(skillOffsets, source9->skillOffsets, 14);
+                __memcpy_00401460(skillOffsets, source9->skillOffsets, 14);
 
-                if (FUN_00461560())
+                if (TESActorBaseData_GetMatchesPCLevel())
                     reinterpret_cast<CopyNpc*>(reinterpret_cast<char*>(this) - sizeof(CopyPrefix))->SetFemale(true);
 
                 else
@@ -4717,22 +4751,22 @@ void CopyData::TESNPC_CopyFromTemplateForm(CopyPrefix* apForceTemplate)
                         ->SetFemale(source9->GetFemale());
             }
 
-            if (FUN_0047cd40(2))
+            if (GetTemplateUseFlag(2))
                 CopyFactionRanks(source9);
 
-            if (FUN_0047cd40(3))
+            if (GetTemplateUseFlag(3))
             {
 
                 spell.TESSpellList_CopyComponent(source9 ? &source9->spell : 0);
 
-                touch.FUN_0047bdd0(source9 ? &source9->touch : 0);
+                touch.CopyComponent(source9 ? &source9->touch : 0);
             }
 
-            if (FUN_0047cd40(4))
+            if (GetTemplateUseFlag(4))
                 ai.CopyAIData(source9 ? &source9->ai : 0);
 
-            if (FUN_0047cd40(5))
-                ai.FUN_0047f2d0(source9 ? &source9->ai : 0);
+            if (GetTemplateUseFlag(5))
+                ai.CopyAIPackageList(source9 ? &source9->ai : 0);
 
             if (reinterpret_cast<CopyNpc*>(reinterpret_cast<char*>(this) - sizeof(CopyPrefix))->GetFemale())
                 reinterpret_cast<CopyNpc*>(reinterpret_cast<char*>(this) - sizeof(CopyPrefix))
@@ -4745,11 +4779,11 @@ void CopyData::TESNPC_CopyFromTemplateForm(CopyPrefix* apForceTemplate)
 
             if (templateForm)
             {
-                FUN_007037c0(templateForm);
-                FUN_0047cd90(flags);
+                BGSMenuPacker_RecomputePacking(templateForm);
+                SetTemplateUseFlags(flags);
             }
 
-            FUN_0047ccc0(true);
+            SetCopiedTemplate(true);
         }
     }
 }
@@ -5224,24 +5258,24 @@ struct EqRef
 };
 struct EqActor : EqRef
 {
-    EqProcess* FUN_008d8520();
+    EqProcess* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct EqInventory
 {
-    void FUN_004ab250(int apRace, bool aeSex);
+    void InitNaked(int apRace, bool aeSex);
     void BipedAnim_LoadBipedParts(int abForceLoadImmediate);
 };
 struct EqItemList
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     int* BSSimpleArray_NiAVObject_1024_GetAt(unsigned int auiIndex);
 };
 struct EqSimpleList
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
 };
 
-struct FUN_00605e70_Owner
+struct TESNPC_Owner
 {
     int unk00;
     int unk04;
@@ -5312,7 +5346,7 @@ struct FUN_00605e70_Owner
     int unk108;
     EqSimpleList kList;
 
-    void FUN_006061b0(EqRef* apRef, EqInventory* apInventory, int aiItem);
+    void TESNPC_InitWornObject(EqRef* apRef, EqInventory* apInventory, int aiItem);
     void UpdateFaceGenHairVisibility(EqRef* apRef, int apNode);
     void TESNPC_LoadObjectArray(EqRef* apRef, EqInventory* apBipedAnim, EqItemList* apObjectArray);
 };
@@ -5323,27 +5357,27 @@ struct FUN_00605e70_Owner
 // pdb: TESNPC::LoadObjectArray | TESNPC.obj | debug, call graph, high
 // pdb params: apRef, apBipedAnim, apObjectArray
 // pdb locals: tempAutoEvent, pactor, p3D, i, pboundObject, UpdateData
-void FUN_00605e70_Owner::TESNPC_LoadObjectArray(EqRef* apRef, EqInventory* apBipedAnim, EqItemList* apObjectArray)
+void TESNPC_Owner::TESNPC_LoadObjectArray(EqRef* apRef, EqInventory* apBipedAnim, EqItemList* apObjectArray)
 {
     EqNode* pNode;
     EqActor* pActor6;
     unsigned int i4;
     int iItem7;
 
-    apBipedAnim->FUN_004ab250(kList.FUN_00726070(), (iFlags & 1) ? 1 : 0);
+    apBipedAnim->InitNaked(kList.BSstrcat_00726070(), (iFlags & 1) ? 1 : 0);
     pActor6 = static_cast<EqActor*>(apRef);
-    if (pActor6 && pActor6->FUN_008d8520())
-        pActor6->FUN_008d8520()->SetPaused(true);
+    if (pActor6 && pActor6->BSShaderNoLightingProperty_GetBaseTexture())
+        pActor6->BSShaderNoLightingProperty_GetBaseTexture()->SetPaused(true);
 
-    for (i4 = 0; i4 < apObjectArray->FUN_0044ddc0(); i4++)
+    for (i4 = 0; i4 < apObjectArray->GetFlags_0044ddc0_2(); i4++)
     {
         iItem7 = *apObjectArray->BSSimpleArray_NiAVObject_1024_GetAt(i4);
-        FUN_006061b0(apRef, apBipedAnim, iItem7);
+        TESNPC_InitWornObject(apRef, apBipedAnim, iItem7);
     }
 
     UpdateFaceGenHairVisibility(apRef, 0);
-    if (pActor6 && pActor6->FUN_008d8520())
-        pActor6->FUN_008d8520()->Resume();
+    if (pActor6 && pActor6->BSShaderNoLightingProperty_GetBaseTexture())
+        pActor6->BSShaderNoLightingProperty_GetBaseTexture()->Resume();
 
     apBipedAnim->BipedAnim_LoadBipedParts(1);
     pNode = apRef->Get3D();
@@ -5372,11 +5406,11 @@ struct FaceCloneProcess
 };
 struct FaceGeometryData
 {
-    void FUN_00a5d510(NiPointer<NiAVObject>&);
+    void CreateDeepCopy(NiPointer<NiAVObject>&);
 };
 struct FaceSkinData
 {
-    unsigned int FUN_008041a0();
+    unsigned int GetState_008041a0();
 };
 struct FaceExtraModel
 {
@@ -5558,24 +5592,24 @@ struct FaceObject
     unsigned int unk0e0;
     unsigned int unk0e4;
     TESObjectREFR* owner;
-    unsigned int FUN_0043b480();
+    unsigned int GetArrayCount();
     FaceObject* GetAt(unsigned int);
-    unsigned int FUN_00726070();
-    FaceObject* FUN_00a5d2c0(FaceCloneProcess&);
+    unsigned int BSstrcat_00726070();
+    FaceObject* NiObject_Clone(FaceCloneProcess&);
     FaceGeometryData* NiGeometry_GetModelData();
     NiSkinInstance* NiGeometry_GetSkinInstance();
     FaceObject* BSFaceGenAnimationData_CreateCopyBS();
     void NiAVObject_SetTranslate(const NiPoint3&);
-    void SetRotate_0043fa80(const void*);
+    void NiPointer_NiGeometryData_Destruct(const void*);
     void Update(const NiUpdateData&);
 };
 struct FacePointerCompare
 {
-    bool FUN_0052aa80(FaceObject*) const;
+    bool IsNotEqualTo(FaceObject*) const;
 };
 struct HeadBipedLookup
 {
-    FaceObject* FUN_004ab230(int);
+    FaceObject* GetBoneNode(int);
 };
 struct HeadPlayerCheck
 {
@@ -5715,7 +5749,7 @@ struct HeadMatrix
     float m[3][3];
     HeadMatrix();
 };
-int __cdecl FUN_00651b30();
+int __cdecl GetInstance();
 bool __cdecl BSFaceGenManager_GetUseFaceGenHeads();
 void __cdecl AddObjectToPaletteRecursive(FaceObject*, NiAVObjectPalette*);
 struct HeadNPC : TESNPC
@@ -5725,25 +5759,25 @@ struct HeadNPC : TESNPC
 
 // Creates and attaches the NPC head and duplicate head face geometry to the biped head node, cloning face data and updating the face animation.
 // @fnv 0x00606820
-// src: XBOX_PDB 0x00606820
+// src: XBOX_RETAIL_PDB 0x00606820
 // pdb: TESNPC::LinearFaceGenHeadLoad | TESNPC.obj | retail, string-set bridge, high
 // pdb params: apRef, apBipedAnim
 // pdb locals: spTempObject, ppal, pobjTemp, pHeadNode, matrot, pnodeBase, ptmpPal, UpdateData, spskinpart, pfaceBiped, panimdata, spdata, pobjTemp2, pfaceSkinned, ichild, pgeom, ichildcount, cloneData, pextraModel, pskinModel, pskinNew, pbones, ibonecount, ibone ...
 void HeadNPC::TESNPC_LinearFaceGenHeadLoad(TESObjectREFR* ref, NiPointer<BipedAnim>* apBipedAnim)
 {
     NiPointer<NiAVObject> copiedData(0);
-    if (FUN_00651b30() && (BipedAnim*)*apBipedAnim && BSFaceGenManager_GetUseFaceGenHeads() &&
-        (ref != (TESObjectREFR*)DAT_011dea3c || !((HeadPlayerCheck*)DAT_011dea3c)->PlayerCharacter_Is1stPersonBiped(apBipedAnim)))
+    if (GetInstance() && (BipedAnim*)*apBipedAnim && BSFaceGenManager_GetUseFaceGenHeads() &&
+        (ref != (TESObjectREFR*)g_thePlayer_011dea3c_2 || !((HeadPlayerCheck*)g_thePlayer_011dea3c_2)->PlayerCharacter_Is1stPersonBiped(apBipedAnim)))
     {
         FaceObject* node1_2 = (FaceObject*)ref->Get3DSimple();
         FaceObject* aNode2 = 0;
         if (node1_2)
             aNode2 = node1_2->IsSceneNode();
-        FaceObject* bipedNodeB = ((HeadBipedLookup*)apBipedAnim)->FUN_004ab230(0);
+        FaceObject* bipedNodeB = ((HeadBipedLookup*)apBipedAnim)->GetBoneNode(0);
         HeadMatrix a;
         NiAVObjectPalette* p = 0;
-        if (((HeadRefCalls*)ref)->GetAnimData() && ((HeadRefCalls*)ref)->GetAnimData()->GetControllerManager_00496940())
-            p = ((HeadRefCalls*)ref)->GetAnimData()->GetControllerManager_00496940()->GetStringAtOffset();
+        if (((HeadRefCalls*)ref)->GetAnimData() && ((HeadRefCalls*)ref)->GetAnimData()->GetControllerManager())
+            p = ((HeadRefCalls*)ref)->GetAnimData()->GetControllerManager()->GetStringAtOffset();
         NiAVObjectPalette* f = p;
         if (bipedNodeB && aNode2)
         {
@@ -5761,27 +5795,27 @@ void HeadNPC::TESNPC_LinearFaceGenHeadLoad(TESObjectREFR* ref, NiPointer<BipedAn
                 if ((BSFaceGenNiNode*)m_pkPrimaryFaceGenNode)
                 {
                     if ((BSFaceGenNiNode*)m_pkSecondaryFaceGenNode &&
-                        ((FaceObject*)(BSFaceGenNiNode*)m_pkSecondaryFaceGenNode)->FUN_00726070() <= 1)
+                        ((FaceObject*)(BSFaceGenNiNode*)m_pkSecondaryFaceGenNode)->BSstrcat_00726070() <= 1)
                         node9 = (FaceObject*)(BSFaceGenNiNode*)m_pkPrimaryFaceGenNode;
                     else
                     {
                         FaceCloneProcess cloning(1.0f);
-                        node9 = ((FaceObject*)(BSFaceGenNiNode*)m_pkPrimaryFaceGenNode)->FUN_00a5d2c0(cloning);
+                        node9 = ((FaceObject*)(BSFaceGenNiNode*)m_pkPrimaryFaceGenNode)->NiObject_Clone(cloning);
                     }
-                    count_2 = node9->FUN_0043b480();
+                    count_2 = node9->GetArrayCount();
                     for (index4 = 0; index4 < count_2; index4++)
                     {
                         node7_2 = node9->GetAt(index4);
                         aNode5 = node7_2 ? node7_2->IsTriBasedGeom() : 0;
-                        if (aNode5 && ((FacePointerCompare*)&m_pkPrimaryFaceGenNode)->FUN_0052aa80(node9))
+                        if (aNode5 && ((FacePointerCompare*)&m_pkPrimaryFaceGenNode)->IsNotEqualTo(node9))
                         {
-                            aNode5->NiGeometry_GetModelData()->FUN_00a5d510(copiedData);
+                            aNode5->NiGeometry_GetModelData()->CreateDeepCopy(copiedData);
                             bipedNode_2 = (NiAVObject*)copiedData;
                             if ((NiAVObject*)bipedNode_2)
                                 aNode5->SetGeometryData((NiAVObject*)bipedNode_2);
                         }
                     }
-                    if (((FacePointerCompare*)&m_pkPrimaryFaceGenNode)->FUN_0052aa80(node9))
+                    if (((FacePointerCompare*)&m_pkPrimaryFaceGenNode)->IsNotEqualTo(node9))
                     {
                         nodeB = node9->GetFaceAnimation()->BSFaceGenAnimationData_CreateCopyBS();
                         if (nodeB)
@@ -5790,23 +5824,23 @@ void HeadNPC::TESNPC_LinearFaceGenHeadLoad(TESObjectREFR* ref, NiPointer<BipedAn
                 }
                 if ((BSFaceGenNiNode*)m_pkSecondaryFaceGenNode)
                 {
-                    if (((FaceObject*)(BSFaceGenNiNode*)m_pkSecondaryFaceGenNode)->FUN_00726070() <= 1)
+                    if (((FaceObject*)(BSFaceGenNiNode*)m_pkSecondaryFaceGenNode)->BSstrcat_00726070() <= 1)
                         bipedNodeVal = (FaceObject*)(BSFaceGenNiNode*)m_pkSecondaryFaceGenNode;
                     else
                     {
                         FaceCloneProcess cloning(1.0f);
-                        bipedNodeVal = ((FaceObject*)(BSFaceGenNiNode*)m_pkSecondaryFaceGenNode)->FUN_00a5d2c0(cloning);
+                        bipedNodeVal = ((FaceObject*)(BSFaceGenNiNode*)m_pkSecondaryFaceGenNode)->NiObject_Clone(cloning);
                     }
-                    count_2 = bipedNodeVal->FUN_0043b480();
+                    count_2 = bipedNodeVal->GetArrayCount();
                     for (index4 = 0; index4 < count_2; index4++)
                     {
                         node7_2 = bipedNodeVal->GetAt(index4);
                         aNode5 = node7_2 ? node7_2->IsTriBasedGeom() : 0;
                         if (aNode5)
                         {
-                            if (((FacePointerCompare*)&m_pkSecondaryFaceGenNode)->FUN_0052aa80(bipedNodeVal))
+                            if (((FacePointerCompare*)&m_pkSecondaryFaceGenNode)->IsNotEqualTo(bipedNodeVal))
                             {
-                                aNode5->NiGeometry_GetModelData()->FUN_00a5d510(copiedData);
+                                aNode5->NiGeometry_GetModelData()->CreateDeepCopy(copiedData);
                                 bipedNode_2 = (NiAVObject*)copiedData;
                                 if ((NiAVObject*)bipedNode_2)
                                     aNode5->SetGeometryData((NiAVObject*)bipedNode_2);
@@ -5818,8 +5852,8 @@ void HeadNPC::TESNPC_LinearFaceGenHeadLoad(TESObjectREFR* ref, NiPointer<BipedAn
                                 {
                                     NiSkinInstance* l = extra->GetModelFilePath()->BSFaceGenModel_GetSkinInstance();
                                     NiSkinInstance* k = aNode5->NiGeometry_GetSkinInstance();
-                                    FaceObject** ba = l->FUN_00825c00();
-                                    unsigned int b = reinterpret_cast<FaceSkinData*>(l->GetSkinData())->FUN_008041a0();
+                                    FaceObject** ba = l->GetSection_00825c00();
+                                    unsigned int b = reinterpret_cast<FaceSkinData*>(l->GetSkinData())->GetState_008041a0();
                                     for (unsigned int j = 0; j < b; j++)
                                         k->SetBone(j, ba[j]);
                                 }
@@ -5829,14 +5863,14 @@ void HeadNPC::TESNPC_LinearFaceGenHeadLoad(TESObjectREFR* ref, NiPointer<BipedAn
                                         "MODELS: Could not correctly handle skinning for duplicate NPC \"%s\" (%08X).",
                                         GetName(), GetFormID());
                                 }
-                                ((FaceGeometryData*)aNode5->NiGeometry_GetSkinInstance()->GetControllers())->FUN_00a5d510(copiedData);
+                                ((FaceGeometryData*)aNode5->NiGeometry_GetSkinInstance()->GetControllers())->CreateDeepCopy(copiedData);
                                 aBipedNode = (NiAVObject*)copiedData;
                                 if ((NiAVObject*)aBipedNode)
                                     aNode5->NiGeometry_GetSkinInstance()->BSMultiBound_SetShape((NiSkinInstance*)(NiAVObject*)aBipedNode);
                             }
                         }
                     }
-                    if (((FacePointerCompare*)&m_pkSecondaryFaceGenNode)->FUN_0052aa80(bipedNodeVal))
+                    if (((FacePointerCompare*)&m_pkSecondaryFaceGenNode)->IsNotEqualTo(bipedNodeVal))
                     {
                         if (!nodeB)
                         {
@@ -5870,14 +5904,14 @@ void HeadNPC::TESNPC_LinearFaceGenHeadLoad(TESObjectREFR* ref, NiPointer<BipedAn
                     node9->SetFlag114(true);
                     node9->SetFlag11c(true);
                     node9->NiAVObject_SetTranslate(NiPoint3_ZERO);
-                    node9->SetRotate_0043fa80(&DAT_011a9448);
+                    node9->NiPointer_NiGeometryData_Destruct(&IDENTITY_011a9448_2);
                     bipedNodeB->AttachChildInAvailableSlot(node9, true);
                     node9->owner = ref;
                     AddObjectToPaletteRecursive(node9, f);
                 }
                 if (bipedNodeVal)
                 {
-                    a = *(HeadMatrix*)&DAT_011a9448;
+                    a = *(HeadMatrix*)&IDENTITY_011a9448_2;
                     bipedNodeVal->SetFlag114(node9 == 0);
                     bipedNodeVal->SetFlag11c(node9 == 0);
                     bipedNodeVal->NiAVObject_SetTranslate(NiPoint3_ZERO);
@@ -5906,6 +5940,7 @@ struct TESNPCFaceSerialization : public TESNPC
 };
 
 // @fnv 0x00609d60
+// src: XBOX_DEBUG_PDB 0x00609d60
 // pdb: TESNPC::SaveFaceGen | TESNPC.obj | debug, object-file gap fill, medium
 // pdb params: apCharacter
 // pdb locals: ieyeID, bfemale, ihairID, iraceID, i, j, inumrows, inumcolumns, k, l, foffset
@@ -5918,14 +5953,14 @@ void TESNPCFaceSerialization::SerializeFaceGenData(int unused)
         for (; j < 2; ++j)
         {
             unsigned int rows = this->m_kFaceGenCoordinates[i2][j].NiAVObject_GetParent();
-            unsigned int cols = this->m_kFaceGenCoordinates[i2][j].FUN_00441110();
+            unsigned int cols = this->m_kFaceGenCoordinates[i2][j].GetMinLevel_00441110();
             unsigned int row = 0;
             for (; row < rows; ++row)
             {
                 unsigned int col = 0;
                 for (; col < cols; ++col)
                 {
-                    float value = *reinterpret_cast<FaceGenCoordinateBasis*>(&m_kFaceGenCoordinates[i2][j])->ForwardCall_0060b370(row, col).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt();
+                    float value = *reinterpret_cast<FaceGenCoordinateBasis*>(&m_kFaceGenCoordinates[i2][j])->GetRowCoordinates(row, col).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt();
                     ((PC7d*)this)->TESForm_SaveGameDataOLD((unsigned int)&value, 4);
                 }
             }
@@ -5936,19 +5971,19 @@ void TESNPCFaceSerialization::SerializeFaceGenData(int unused)
     {
         hairID = (int)this->GetFormRace()->GetFormID();
     }
-    ((FUN_00484d20_Class*)this)->ForwardToSaveLoadGame(&hairID, 4);
+    ((TESForm_View*)this)->ForwardToSaveLoadGame(&hairID, 4);
     int raceID = 0;
     if (this->m_pHair != 0)
     {
         raceID = (int)this->m_pHair->GetFormID();
     }
-    ((FUN_00484d20_Class*)this)->ForwardToSaveLoadGame(&raceID, 4);
+    ((TESForm_View*)this)->ForwardToSaveLoadGame(&raceID, 4);
     int eyeID = 0;
     if (this->m_pEyes != 0)
     {
         eyeID = (int)this->m_pEyes->GetFormID();
     }
-    ((FUN_00484d20_Class*)this)->ForwardToSaveLoadGame(&eyeID, 4);
+    ((TESForm_View*)this)->ForwardToSaveLoadGame(&eyeID, 4);
     ((PC7d*)this)->TESForm_SaveGameDataOLD((unsigned int)&this->m_fHairLength, 4);
     ((PC7d*)this)->TESForm_SaveGameDataOLD((unsigned int)&this->iHairColor, 4);
     unsigned char sex = 0;
@@ -6049,12 +6084,12 @@ struct Vec410
     void Insert(unsigned int, unsigned int, unsigned int, float const&);
     Facade410 SetIteratorDataAndOwner();
     FoundPair std_vector_float_std_allocator_float_erase(int, int, int, int);
-    void std_vector_float_std_allocator_float_resize_0060b410(unsigned int level, float value);
+    void resize_0060b410(unsigned int level, float value);
 };
 
 // @fnv 0x0060b410
 // src: COMMUNITY 0x0060b410
-void Vec410::std_vector_float_std_allocator_float_resize_0060b410(unsigned int level, float value)
+void Vec410::resize_0060b410(unsigned int level, float value)
 {
     if (std_vector_float_std_allocator_float_size() < level)
     {
@@ -6072,35 +6107,35 @@ void Vec410::std_vector_float_std_allocator_float_resize_0060b410(unsigned int l
     }
 }
 
-extern "C" char DAT_011CB764;
-extern "C" char DAT_01186424;
-extern "C" char DAT_01183028;
-extern "C" char DAT_0118627c;
-extern "C" char DAT_0104a600;
+extern "C" char g_kNPCList;
+extern "C" char RTTI_TESClass;
+extern "C" char FNV_RTTI_TESForm;
+extern "C" char RTTI_TESCombatStyle;
+extern "C" char str_MASTERFILECombatStyleNotFoundIn;
 struct H3370
 {
-    bool FUN_004013e0();
-    bool FUN_00461580(int);
-    void FUN_005ae3d0(void*);
-    void FUN_0048cd90(void*);
-    void FUN_00481bb0(void*);
+    bool IsFormInitialized();
+    bool TESForm_LoadGameDataOLD(int);
+    void AddHead_005ae3d0(void*);
+    void TESScriptableForm_InitItem(void*);
+    void TESContainer_InitItem(void*);
     void TESAIForm_InitItem(void*);
-    void FUN_0048b920(void*);
-    void FUN_0047d8b0(void*);
-    void FUN_0048d400(void*);
-    void FUN_0047beb0(void*);
-    void FUN_00478be0(void*);
-    void* FUN_00484e60(int);
+    void TESRaceForm_InitItem(void*);
+    void TESActorBaseData_InitItem(void*);
+    void TESSpellList_InitItem(void*);
+    void BGSTouchSpellForm_InitItem(void*);
+    void BGSDestructibleObjectForm_InitItem(void*);
+    void* TESForm_GetFile(int);
     void InitAttributesAndSkills(bool);
-    void* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    unsigned FUN_00726070();
+    void* GetFormID_0084e3a0_2();
+    unsigned BSstrcat_00726070();
     void TESObjectREFR_SetHasTemp3D(bool);
-    float FUN_006041d0();
-    void FUN_00484ab0(bool);
+    float GetRaceHeight();
+    void SetInitializationState_00484ab0(bool);
 };
 void __cdecl ResolveFormID(void*, void*);
 TESForm* __cdecl TESForm_GetFormByNumericID(void*);
-void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
+void* __cdecl FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
 void __cdecl Warning_005b5e40(void*, void*, void*, void*);
 struct C3370
 {
@@ -6213,7 +6248,7 @@ struct C3370
     void TESNPC_InitItem();
 };
 // @fnv 0x00603370
-// src: XBOX_PDB 0x00603370
+// src: XBOX_RETAIL_PDB 0x00603370
 // pdb: TESNPC::InitItem | TESNPC.obj | retail, string-set bridge, high
 // pdb locals: tempID, tempint, pforcerace
 void C3370::TESNPC_InitItem()
@@ -6221,25 +6256,25 @@ void C3370::TESNPC_InitItem()
     C3370* c;
     void* a;
     void* b;
-    if (((H3370*)this)->FUN_004013e0())
+    if (((H3370*)this)->IsFormInitialized())
         return;
-    if (((H3370*)((char*)this + 0x30))->FUN_00461580(4))
+    if (((H3370*)((char*)this + 0x30))->TESForm_LoadGameDataOLD(4))
     {
         c = this;
-        ((H3370*)&DAT_011CB764)->FUN_005ae3d0(&c);
+        ((H3370*)&g_kNPCList)->AddHead_005ae3d0(&c);
     }
-    ((H3370*)((char*)this + 0xf4))->FUN_0048cd90(this);
-    ((H3370*)((char*)this + 0x64))->FUN_00481bb0(this);
+    ((H3370*)((char*)this + 0xf4))->TESScriptableForm_InitItem(this);
+    ((H3370*)((char*)this + 0x64))->TESContainer_InitItem(this);
     ((H3370*)((char*)this + 0x90))->TESAIForm_InitItem(this);
-    ((H3370*)((char*)this + 0x10c))->FUN_0048b920(this);
-    ((H3370*)((char*)this + 0x30))->FUN_0047d8b0(this);
-    ((H3370*)((char*)this + 0x7c))->FUN_0048d400(this);
-    ((H3370*)((char*)this + 0x70))->FUN_0047beb0(this);
-    ((H3370*)((char*)this + 0x104))->FUN_00478be0(this);
+    ((H3370*)((char*)this + 0x10c))->TESRaceForm_InitItem(this);
+    ((H3370*)((char*)this + 0x30))->TESActorBaseData_InitItem(this);
+    ((H3370*)((char*)this + 0x7c))->TESSpellList_InitItem(this);
+    ((H3370*)((char*)this + 0x70))->BGSTouchSpellForm_InitItem(this);
+    ((H3370*)((char*)this + 0x104))->BGSDestructibleObjectForm_InitItem(this);
     if (field130)
     {
         a = field130;
-        ResolveFormID(&a, ((H3370*)this)->FUN_00484e60(-1));
+        ResolveFormID(&a, ((H3370*)this)->TESForm_GetFile(-1));
         field130 = dynamic_cast<TESClass*>(TESForm_GetFormByNumericID(a));
     }
     if (v81())
@@ -6249,19 +6284,19 @@ void C3370::TESNPC_InitItem()
         b = v98();
         if (b)
         {
-            ResolveFormID(&b, ((H3370*)this)->FUN_00484e60(-1));
+            ResolveFormID(&b, ((H3370*)this)->TESForm_GetFile(-1));
             field1d4 = dynamic_cast<TESCombatStyle*>(TESForm_GetFormByNumericID(b));
             if (!field1d4)
-                Warning_005b5e40(&DAT_0104a600, b, ((H3370*)this)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), v76());
+                Warning_005b5e40(&str_MASTERFILECombatStyleNotFoundIn, b, ((H3370*)this)->GetFormID_0084e3a0_2(), v76());
         }
     }
     if (!v98())
         v99(TESCombatStyle_GetDefaultCombatStyle());
-    if (((H3370*)((char*)this + 0xb0))->FUN_00726070() <= 0)
+    if (((H3370*)((char*)this + 0xb0))->BSstrcat_00726070() <= 0)
         ((H3370*)this)->TESObjectREFR_SetHasTemp3D(true);
     if (field1f4 == 0.0)
-        field1f4 = ((H3370*)this)->FUN_006041d0();
-    ((H3370*)this)->FUN_00484ab0(true);
+        field1f4 = ((H3370*)this)->GetRaceHeight();
+    ((H3370*)this)->SetInitializationState_00484ab0(true);
 }
 
 class NPC_Helper : public TESNPC
@@ -6271,6 +6306,7 @@ class NPC_Helper : public TESNPC
 };
 
 // @fnv 0x00603be0
+// src: XBOX_RETAIL_PDB 0x00603be0
 // pdb: TESNPC::InitValues | TESNPC.obj | retail, call graph (shared callers), high
 // pdb params: abPC
 // pdb locals: bUseclass, isPC, fvalue, ftagSkillBonus, ilevelBonus, itagSkillCount, fextraBonus, ucluck, ilevel, iattribute, eattribute, iskill, eskill, eprimaryAttribute
@@ -6290,7 +6326,7 @@ void NPC_Helper::InitAttributesAndSkills(bool abPC)
     s = true;
     if (i)
     {
-        if (DAT_011d0e7c.Int()->i == TESActorBase::GetClass()->GetFormID())
+        if (iClassCharactergenClass.Int()->i == TESActorBase::GetClass()->GetFormID())
             s = false;
     }
 
@@ -6322,7 +6358,7 @@ void NPC_Helper::InitAttributesAndSkills(bool abPC)
         int kIter;
         kIter = (abPC ? 1 : 0) + 3;
         float q;
-        q = (float)(FloatFloor((float)tmp / kIter) * DAT_011cd6c0.Int()->i);
+        q = (float)(FloatFloor((float)tmp / kIter) * iSkillPointsTagSkillMult.Int()->i);
         float y;
         y = 0.0f;
         --kIter;
@@ -6347,7 +6383,7 @@ void NPC_Helper::InitAttributesAndSkills(bool abPC)
                     {
                         if (m_pClass->IsTagSkill(fPointsPerSkill))
                         {
-                            level += (q + y) + *originalRuntimeFloatSetting327.Float();
+                            level += (q + y) + *fAVDTagSkillBonus.Float();
                             y = 0.0f;
                             if (level > 100.0)
                             {
@@ -6374,7 +6410,7 @@ void NPC_Helper::InitAttributesAndSkills(bool abPC)
         {
             if (static_cast<const TESNPC*>(this)->GetNoHeadTracking())
             {
-                SetServiceFlags(m_pClass->FUN_006286d0(), false);
+                SetServiceFlags(m_pClass->GetThreshold(), false);
             }
         }
         else
@@ -6386,15 +6422,15 @@ void NPC_Helper::InitAttributesAndSkills(bool abPC)
     }
 }
 
-namespace fnv_00606540 {
-extern "C" char DAT_011846d4, DAT_011841cc, DAT_011dea3c;
+namespace fnv_InitParts {
+extern "C" char RTTI_Actor, _FNV_RTTI_TESObjectREFR, g_thePlayer_011dea3c_2;
 struct Part
 {
     bool a, b;
 };
 struct Count
 {
-    unsigned FUN_0044ddc0();
+    unsigned GetFlags_0044ddc0_2();
 };
 struct Extra
 {
@@ -6404,7 +6440,7 @@ struct Extra
 };
 struct Extras
 {
-    Extra* FUN_0042e8c0();
+    Extra* GetDismemberedLimbs_0042e8c0();
 };
 template <int N> struct Slots : Slots<N - 1>
 {
@@ -6415,20 +6451,20 @@ template <> struct Slots<0>
 };
 struct Process : Slots<282>
 {
-    virtual void FUN_00606540_slot(bool);
+    virtual void InitParts_slot(bool);
 };
 struct Ref
 {
-    Process* FUN_008d8520();
+    Process* BSShaderNoLightingProperty_GetBaseTexture();
     Extras* BSFile_GetDevice();
     void* TESObjectREFR_Get3D();
-    TESPackage* FUN_009344a0();
+    TESPackage* MobileObject_GetCurrentPackage();
 };
-struct FUN_004459e0
+struct ItemChange_View
 {
-    ~FUN_004459e0();
+    ~ItemChange_View();
 };
-typedef FUN_004459e0 Item;
+typedef ItemChange_View Item;
 struct Inventory
 {
     Item* InventoryChanges_GetWornItem(int, int);
@@ -6441,27 +6477,27 @@ struct BipedData
 struct Biped
 {
     BipedData* BipedAnim_QBufferedObjects();
-    void FUN_004ab250(void*);
+    void InitNaked(void*);
 };
 struct Field
 {
-    void* FUN_00726070(int);
+    void* BSstrcat_00726070(int);
 };
 struct Player
 {
     void* BGSSaveFormBuffer_GetForm();
     Biped* GetBiped(bool);
 };
-void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
-Inventory* __cdecl FUN_004bf220(Ref*);
-bool __cdecl FUN_004abfa0();
+void* __cdecl FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
+Inventory* __cdecl GetInventoryChanges(Ref*);
+bool __cdecl GetUseMultiThreading();
 struct Shell
 {
     char pad[52];
     unsigned flags;
     char pad2[212];
     Field field;
-    bool FUN_005f1590(Ref*);
+    bool ShouldRunInitDefaultWorn(Ref*);
     void InitDefaultWorn(Ref*, bool, bool, int, int);
     void TESNPC_LinearFaceGenHeadLoad(Ref*, Biped*);
     void InitWornObjects(Ref*, Biped*);
@@ -6469,7 +6505,7 @@ struct Shell
     void TESNPC_InitParts(Ref* apRef, Biped* apBipedAnim, bool abForceInitDefaultWorn);
 };
 // @fnv 0x00606540
-// src: XBOX_PDB 0x00606540
+// src: XBOX_RETAIL_PDB 0x00606540
 // pdb: TESNPC::InitParts | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: apRef, apBipedAnim, abForceInitDefaultWorn
 // pdb locals: bfix, pactor, n, brunInitDefaultWorn, pinv, i, pitem, pPack, bwearweapon
@@ -6485,16 +6521,16 @@ void Shell::TESNPC_InitParts(Ref* apRef, Biped* apBipedAnim, bool abForceInitDef
                     return;
             }
         }
-        apBipedAnim->FUN_004ab250(field.FUN_00726070((flags & 1) ? 1 : 0));
+        apBipedAnim->InitNaked(field.BSstrcat_00726070((flags & 1) ? 1 : 0));
     }
-    Ref* actor = (Ref*)FUN_00ec43fb(apRef, 0, &DAT_011841cc, &DAT_011846d4, 0);
-    if (actor && actor->FUN_008d8520())
+    Ref* actor = (Ref*)FNV_DynamicCast_00ec43fb(apRef, 0, &_FNV_RTTI_TESObjectREFR, &RTTI_Actor, 0);
+    if (actor && actor->BSShaderNoLightingProperty_GetBaseTexture())
     {
         bool valid = true;
-        Extra* extra = actor->BSFile_GetDevice()->FUN_0042e8c0();
-        if (extra && extra->count.FUN_0044ddc0() && extra->ExtraDismemberedLimbs_GetDismemberedLimb(0))
+        Extra* extra = actor->BSFile_GetDevice()->GetDismemberedLimbs_0042e8c0();
+        if (extra && extra->count.GetFlags_0044ddc0_2() && extra->ExtraDismemberedLimbs_GetDismemberedLimb(0))
         {
-            for (unsigned j = 0; j < extra->count.FUN_0044ddc0(); ++j)
+            for (unsigned j = 0; j < extra->count.GetFlags_0044ddc0_2(); ++j)
             {
                 Part* part = extra->ExtraDismemberedLimbs_GetDismemberedLimb(j);
                 if (!part->a && part->b)
@@ -6503,15 +6539,15 @@ void Shell::TESNPC_InitParts(Ref* apRef, Biped* apBipedAnim, bool abForceInitDef
         }
         if (valid)
         {
-            actor->FUN_008d8520()->FUN_00606540_slot(true);
+            actor->BSShaderNoLightingProperty_GetBaseTexture()->InitParts_slot(true);
         }
     }
     if (!apRef->TESObjectREFR_Get3D() || abForceInitDefaultWorn)
     {
-        bool update = FUN_005f1590(apRef) | abForceInitDefaultWorn;
-        if (this == (*(Player**)&DAT_011dea3c)->BGSSaveFormBuffer_GetForm())
+        bool update = ShouldRunInitDefaultWorn(apRef) | abForceInitDefaultWorn;
+        if (this == (*(Player**)&g_thePlayer_011dea3c_2)->BGSSaveFormBuffer_GetForm())
         {
-            Inventory* inv = FUN_004bf220(apRef);
+            Inventory* inv = GetInventoryChanges(apRef);
             if (inv)
             {
                 for (int k = 0; k < 20; ++k)
@@ -6530,22 +6566,22 @@ void Shell::TESNPC_InitParts(Ref* apRef, Biped* apBipedAnim, bool abForceInitDef
         if (update)
         {
             bool package = true;
-            TESPackage* equip = actor->FUN_009344a0();
-            if (equip && equip->FUN_00441b00())
+            TESPackage* equip = actor->MobileObject_GetCurrentPackage();
+            if (equip && equip->GetForceUnequipWeapon_00441b00())
                 package = false;
             InitDefaultWorn(apRef, true, package, 0, 0);
         }
     }
-    if (!FUN_004abfa0())
+    if (!GetUseMultiThreading())
         TESNPC_LinearFaceGenHeadLoad(apRef, apBipedAnim);
     InitWornObjects(apRef, apBipedAnim);
     bool other = true;
-    if (apBipedAnim == (*(Player**)&DAT_011dea3c)->GetBiped(true))
+    if (apBipedAnim == (*(Player**)&g_thePlayer_011dea3c_2)->GetBiped(true))
         other = false;
     if (other)
         UpdateFaceGenHairVisibility(apRef, 0);
 }
-}  // namespace fnv_00606540
+}  // namespace fnv_InitParts
 
 
 // @fnv 0x00607420
@@ -6571,9 +6607,9 @@ void TESNPC::AttachHead(TESObjectREFR* apRef, BipedAnim* apBipedAnim, BSFaceGenN
     NiAVObjectPalette* f54;
     NiMatrix3 ptr;
     f54 = NULL;
-    if (reinterpret_cast<ActorAnimData*>(apRef->GetAnimData()) && reinterpret_cast<ActorAnimData*>(apRef->GetAnimData())->GetControllerManager_00496940())
+    if (reinterpret_cast<ActorAnimData*>(apRef->GetAnimData()) && reinterpret_cast<ActorAnimData*>(apRef->GetAnimData())->GetControllerManager())
     {
-        f54 = reinterpret_cast<ActorAnimData*>(apRef->GetAnimData())->GetControllerManager_00496940()->GetStringAtOffset();
+        f54 = reinterpret_cast<ActorAnimData*>(apRef->GetAnimData())->GetControllerManager()->GetStringAtOffset();
     }
     NiDefaultAVObjectPalette* val;
     val = (NiDefaultAVObjectPalette*)f54;
@@ -6593,14 +6629,14 @@ void TESNPC::AttachHead(TESObjectREFR* apRef, BipedAnim* apBipedAnim, BSFaceGenN
             apOutNodeBiped->SetAnimationUpdate(true);
             apOutNodeBiped->SetApplyRotToParent(true);
             apOutNodeBiped->NiAVObject_SetTranslate(NiPoint3_ZERO);
-            apOutNodeBiped->SetLocalRotation(*(const NiMatrix3*)&DAT_011a9448);
+            apOutNodeBiped->SetLocalRotation(*(const NiMatrix3*)&IDENTITY_011a9448_2);
             idx->AttachChildInAvailableSlot(static_cast<NiAVObject*>(apOutNodeBiped), true);
             AddObjectToPalette(apOutNodeBiped, val);
         }
 
         if (apOutNodeSkinned)
         {
-            ptr = *(const NiMatrix3*)&DAT_011a9448;
+            ptr = *(const NiMatrix3*)&IDENTITY_011a9448_2;
             apOutNodeSkinned->SetAnimationUpdate(0 == apOutNodeBiped);
             apOutNodeSkinned->SetApplyRotToParent(apOutNodeBiped == 0);
             apOutNodeSkinned->NiAVObject_SetTranslate(NiPoint3_ZERO);
@@ -6661,8 +6697,8 @@ struct FloatInsertIterator
 struct FloatInsertAllocator
 {
     unsigned int state;
-    float* ForwardCall_0044abd0(unsigned int count);
-    void FUN_0064df10(float* first, unsigned int count);
+    float* allocate(unsigned int count);
+    void deallocate_0064df10(float* first, unsigned int count);
 };
 struct FloatInsertVector
 {
@@ -6675,14 +6711,14 @@ struct FloatInsertVector
     unsigned int FaceGenData_GetUnk014MinusMinDivBy4() const;
     unsigned int std_vector_float_std_allocator_float_size() const;
     unsigned int FaceGenData_Return1() const;
-    float* ForwardCall_0060bb40(float*, float*, float*);
-    float* ProcessAndReturnValue_0060b8a0(float*, unsigned int, const float&);
+    float* UninitializedCopyWithAllocator(float*, float*, float*);
+    float* FillElementsAndReturnEnd(float*, unsigned int, const float&);
     void std_vector_float_std_allocator_float_Destroy(float*, float*);
     void Insert(FloatInsertIterator where, unsigned int count, const float& value);
 };
 void __cdecl ThrowVectorTooLong();
 void __cdecl Runtime_ProcessRangeWithCallFlags(float*, float*, const float&);
-float* __cdecl Object_DispatchIteratorRange_0060bba0(float*, float*, float*);
+float* __cdecl CopyFloatRangeBackward(float*, float*, float*);
 
 // Inserts count copies of value at where, growing or reallocating the buffer when capacity is insufficient.
 // @fnv 0x0060b4d0
@@ -6698,25 +6734,25 @@ void FloatInsertVector::Insert(FloatInsertIterator where, unsigned int count, co
         capacity = FaceGenData_Return1() - capacity / 2 < capacity ? 0 : capacity + capacity / 2;
         if (capacity < std_vector_float_std_allocator_float_size() + count)
             capacity = std_vector_float_std_allocator_float_size() + count;
-        float* ptr = allocator.ForwardCall_0044abd0(capacity);
+        float* ptr = allocator.allocate(capacity);
         float* pWritePos = ptr;
         try
         {
-            pWritePos = ForwardCall_0060bb40(first, where.current, ptr);
-            pWritePos = ProcessAndReturnValue_0060b8a0(pWritePos, count, value);
-            ForwardCall_0060bb40(where.current, last, pWritePos);
+            pWritePos = UninitializedCopyWithAllocator(first, where.current, ptr);
+            pWritePos = FillElementsAndReturnEnd(pWritePos, count, value);
+            UninitializedCopyWithAllocator(where.current, last, pWritePos);
         }
         catch (...)
         {
             std_vector_float_std_allocator_float_Destroy(ptr, pWritePos);
-            allocator.FUN_0064df10(ptr, capacity);
+            allocator.deallocate_0064df10(ptr, capacity);
             throw;
         }
         count += std_vector_float_std_allocator_float_size();
         if (first != 0)
         {
             std_vector_float_std_allocator_float_Destroy(first, last);
-            allocator.FUN_0064df10(first, end - first);
+            allocator.deallocate_0064df10(first, end - first);
         }
         end = ptr + capacity;
         last = ptr + count;
@@ -6725,10 +6761,10 @@ void FloatInsertVector::Insert(FloatInsertIterator where, unsigned int count, co
     else if ((unsigned int)(last - where.current) < count)
     {
         float tmp = value;
-        ForwardCall_0060bb40(where.current, last, where.current + count);
+        UninitializedCopyWithAllocator(where.current, last, where.current + count);
         try
         {
-            ProcessAndReturnValue_0060b8a0(last, count - (last - where.current), tmp);
+            FillElementsAndReturnEnd(last, count - (last - where.current), tmp);
         }
         catch (...)
         {
@@ -6742,8 +6778,8 @@ void FloatInsertVector::Insert(FloatInsertIterator where, unsigned int count, co
     {
         float tmp = value;
         float* oldend = last;
-        last = ForwardCall_0060bb40(oldend - count, oldend, last);
-        Object_DispatchIteratorRange_0060bba0(where.current, oldend - count, oldend);
+        last = UninitializedCopyWithAllocator(oldend - count, oldend, last);
+        CopyFloatRangeBackward(where.current, oldend - count, oldend);
         Runtime_ProcessRangeWithCallFlags(where.current, where.current + count, tmp);
     }
 }
@@ -6751,16 +6787,16 @@ void FloatInsertVector::Insert(FloatInsertIterator where, unsigned int count, co
 struct Flag75
 {
     unsigned int value;
-    bool FUN_004280f0();
+    bool Test_004280f0();
 };
 
 struct Buffer75
 {
     virtual unsigned char Version();
-    Flag75 FUN_00428110(unsigned int);
+    Flag75 GetChangeFlags_00428110(unsigned int);
     void LoadData(void*, unsigned int);
-    unsigned int FUN_008648a0();
-    unsigned int FUN_00864a60();
+    unsigned int LoadFormID();
+    unsigned int LoadVariableSizedValue();
     bool BGSLoadFormBuffer_GetReconstructedForm();
 };
 
@@ -6770,7 +6806,7 @@ TESForm* TESForm_GetFormByNumericID(unsigned int);
 
 
 
-void FUN_006521f0(FaceGenMatrix<float> (*)[2]);
+void InitFaceGenCoord(FaceGenMatrix<float> (*)[2]);
 
 
 
@@ -6778,10 +6814,10 @@ struct Node75
 {
     BGSHeadPart* item;
     Node75* next;
-    BGSHeadPart*& FUN_006815c0();
-    Node75* FUN_00726070();
-    void FUN_00470470();
-    void FUN_005ae3d0(BGSHeadPart* const&);
+    BGSHeadPart*& GetItem_Class_006815c0();
+    Node75* BSstrcat_00726070();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
+    void AddHead_005ae3d0(BGSHeadPart* const&);
 };
 
 struct Saved75
@@ -6789,10 +6825,10 @@ struct Saved75
     int unk00, unk04, unk08, unk0c, unk10;
     Saved75();
     ~Saved75();
-    void FUN_007cb2e0(BGSHeadPart* const&);
-    int FUN_00719b20(BGSHeadPart*&, int, bool (*)(BGSHeadPart*&, BGSHeadPart*&));
+    void AddUninitialized(BGSHeadPart* const&);
+    int Find_00719b20(BGSHeadPart*&, int, bool (*)(BGSHeadPart*&, BGSHeadPart*&));
     void BSSimpleArray_Actor_1024_RemoveFast(int, int);
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
 };
 
 
@@ -6801,6 +6837,7 @@ struct Saved75
 
 // Reads actor data, race, face matrices, hair, eyes, head parts, and sex from a save buffer, updating fields and marking changes.
 // @fnv 0x00609220
+// src: XBOX_RETAIL_PDB 0x00609220
 // pdb: TESNPC::LoadGame | TESNPC.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 // pdb locals: icombatstyleID
@@ -6809,11 +6846,11 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
     TESActorBase::LoadGame(apLoadGameBuffer);
 
-    if (reinterpret_cast<Buffer75*>(apLoadGameBuffer)->FUN_00428110(0x200).FUN_004280f0())
+    if (reinterpret_cast<Buffer75*>(apLoadGameBuffer)->GetChangeFlags_00428110(0x200).Test_004280f0())
         reinterpret_cast<Buffer75*>(apLoadGameBuffer)->LoadData(&data, 28);
 
-    if (reinterpret_cast<Buffer75*>(apLoadGameBuffer)->FUN_00428110(0x400).FUN_004280f0())
-        m_pClass = dynamic_cast<TESClass*>(TESForm_GetFormByNumericID(reinterpret_cast<Buffer75*>(apLoadGameBuffer)->FUN_008648a0()));
+    if (reinterpret_cast<Buffer75*>(apLoadGameBuffer)->GetChangeFlags_00428110(0x400).Test_004280f0())
+        m_pClass = dynamic_cast<TESClass*>(TESForm_GetFormByNumericID(reinterpret_cast<Buffer75*>(apLoadGameBuffer)->LoadFormID()));
 
     unsigned char changed1 = 0;
 
@@ -6825,12 +6862,12 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (m_fGlyphExtent == GetDefaultHeight())
         updateHeight27 = true;
 
-    if (reinterpret_cast<Buffer75*>(apLoadGameBuffer)->FUN_00428110(0x2000000).FUN_004280f0())
+    if (reinterpret_cast<Buffer75*>(apLoadGameBuffer)->GetChangeFlags_00428110(0x2000000).Test_004280f0())
     {
 
         TESRace* newRace = 0;
 
-        newRace = dynamic_cast<TESRace*>(TESForm_GetFormByNumericID(reinterpret_cast<Buffer75*>(apLoadGameBuffer)->FUN_008648a0()));
+        newRace = dynamic_cast<TESRace*>(TESForm_GetFormByNumericID(reinterpret_cast<Buffer75*>(apLoadGameBuffer)->LoadFormID()));
 
         if (newRace != GetFormRace())
         {
@@ -6838,13 +6875,13 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             changed1 |= 0x1b;
         }
 
-        m_pAssignedRace = dynamic_cast<TESRace*>(TESForm_GetFormByNumericID(reinterpret_cast<Buffer75*>(apLoadGameBuffer)->FUN_008648a0()));
+        m_pAssignedRace = dynamic_cast<TESRace*>(TESForm_GetFormByNumericID(reinterpret_cast<Buffer75*>(apLoadGameBuffer)->LoadFormID()));
     }
 
     if (updateHeight27)
         m_fGlyphExtent = GetDefaultHeight();
 
-    if (reinterpret_cast<Buffer75*>(apLoadGameBuffer)->FUN_00428110(0x800).FUN_004280f0())
+    if (reinterpret_cast<Buffer75*>(apLoadGameBuffer)->GetChangeFlags_00428110(0x800).Test_004280f0())
     {
 
         bool useAlternate7 = false;
@@ -6858,7 +6895,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             if (!m_pOffsetFaceCoordinates)
             {
                 m_pOffsetFaceCoordinates = (FaceGenMatrix<float>(*)[2]) new FaceGenMatrix<float>[4];
-                FUN_006521f0(m_pOffsetFaceCoordinates);
+                InitFaceGenCoord(m_pOffsetFaceCoordinates);
             }
             coordinates20 = m_pOffsetFaceCoordinates;
         }
@@ -6871,7 +6908,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
                 unsigned int rows7 = coordinates20[set][group].NiAVObject_GetParent();
 
-                unsigned int cols2 = coordinates20[set][group].FUN_00441110();
+                unsigned int cols2 = coordinates20[set][group].GetMinLevel_00441110();
 
                 for (unsigned int row = 0; row < rows7; ++row)
                 {
@@ -6882,10 +6919,10 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                         float value = 0.0f;
                         reinterpret_cast<Buffer75*>(apLoadGameBuffer)->LoadData(&value, 4);
 
-                        if (*reinterpret_cast<FaceGenCoordinateBasis*>(&coordinates20[set][group])->ForwardCall_0060b370(row, col).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt() != value)
+                        if (*reinterpret_cast<FaceGenCoordinateBasis*>(&coordinates20[set][group])->GetRowCoordinates(row, col).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt() != value)
                         {
 
-                            *const_cast<float*>(reinterpret_cast<FaceGenCoordinateBasis*>(&coordinates20[set][group])->ForwardCall_0060b370(row, col).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt()) = value;
+                            *const_cast<float*>(reinterpret_cast<FaceGenCoordinateBasis*>(&coordinates20[set][group])->GetRowCoordinates(row, col).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt()) = value;
                             changed1 |= 8;
                         }
                     }
@@ -6898,8 +6935,8 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         float oldLength23 = m_fHairLength;
         float oldColor22 = (float)iHairColor;
 
-        m_pHair = dynamic_cast<TESHair*>(TESForm_GetFormByNumericID(reinterpret_cast<Buffer75*>(apLoadGameBuffer)->FUN_008648a0()));
-        m_pEyes = dynamic_cast<TESEyes*>(TESForm_GetFormByNumericID(reinterpret_cast<Buffer75*>(apLoadGameBuffer)->FUN_008648a0()));
+        m_pHair = dynamic_cast<TESHair*>(TESForm_GetFormByNumericID(reinterpret_cast<Buffer75*>(apLoadGameBuffer)->LoadFormID()));
+        m_pEyes = dynamic_cast<TESEyes*>(TESForm_GetFormByNumericID(reinterpret_cast<Buffer75*>(apLoadGameBuffer)->LoadFormID()));
 
         reinterpret_cast<Buffer75*>(apLoadGameBuffer)->LoadData(&m_fHairLength, 4);
         reinterpret_cast<Buffer75*>(apLoadGameBuffer)->LoadData(&iHairColor, 4);
@@ -6915,24 +6952,24 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
             while (node17)
             {
-                BGSHeadPart* part = node17->FUN_006815c0();
+                BGSHeadPart* part = node17->GetItem_Class_006815c0();
                 if (part)
-                    saved14.FUN_007cb2e0(part);
-                node17 = node17->FUN_00726070();
+                    saved14.AddUninitialized(part);
+                node17 = node17->BSstrcat_00726070();
             }
 
-            reinterpret_cast<Node75*>(&m_kHeadPartList)->FUN_00470470();
+            reinterpret_cast<Node75*>(&m_kHeadPartList)->BSSimpleList_VATS_COMMAND_RemoveAll();
 
             {
 
-                unsigned int count33 = reinterpret_cast<Buffer75*>(apLoadGameBuffer)->FUN_00864a60();
+                unsigned int count33 = reinterpret_cast<Buffer75*>(apLoadGameBuffer)->LoadVariableSizedValue();
 
                 for (unsigned int index = 0; index < count33; ++index)
                 {
                     BGSHeadPart* part = 0;
-                    part = dynamic_cast<BGSHeadPart*>(TESForm_GetFormByNumericID(reinterpret_cast<Buffer75*>(apLoadGameBuffer)->FUN_008648a0()));
+                    part = dynamic_cast<BGSHeadPart*>(TESForm_GetFormByNumericID(reinterpret_cast<Buffer75*>(apLoadGameBuffer)->LoadFormID()));
                     if (part)
-                        reinterpret_cast<Node75*>(&m_kHeadPartList)->FUN_005ae3d0(part);
+                        reinterpret_cast<Node75*>(&m_kHeadPartList)->AddHead_005ae3d0(part);
                 }
 
                 node17 = reinterpret_cast<Node75*>(&m_kHeadPartList);
@@ -6940,11 +6977,11 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 while (node17)
                 {
 
-                    BGSHeadPart* part = node17->FUN_006815c0();
+                    BGSHeadPart* part = node17->GetItem_Class_006815c0();
 
                     if (part)
                     {
-                        int found = saved14.FUN_00719b20(part, 0, Actor_AreReferencedValuesEqual);
+                        int found = saved14.Find_00719b20(part, 0, Actor_AreReferencedValuesEqual);
                         if (found == -1)
                         {
                             partsChanged41 = true;
@@ -6954,10 +6991,10 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                             saved14.BSSimpleArray_Actor_1024_RemoveFast(found, 1);
                     }
 
-                    node17 = node17->FUN_00726070();
+                    node17 = node17->BSstrcat_00726070();
                 }
 
-                if (saved14.FUN_0044ddc0())
+                if (saved14.GetFlags_0044ddc0_2())
                     partsChanged41 = true;
             }
         }
@@ -6967,7 +7004,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             changed1 |= 8;
     }
 
-    if (reinterpret_cast<Buffer75*>(apLoadGameBuffer)->FUN_00428110(0x1000000).FUN_004280f0())
+    if (reinterpret_cast<Buffer75*>(apLoadGameBuffer)->GetChangeFlags_00428110(0x1000000).Test_004280f0())
     {
 
         bool sex = false;
@@ -6988,34 +7025,34 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 #include "../../include/BGSChangeFlags.h"
-class Shell_00608f00_Base
+class TESActorBase_Base
 {
   public:
     void SaveGame_005f1f30(unsigned int);
 };
-class Shell_00608f00_Row
+class TESNPC_Row
 {
   public:
     float& NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(unsigned int);
 };
-struct Shell_00608f00_RowVal : public Shell_00608f00_Row
+struct TESNPC_RowVal : public TESNPC_Row
 {
     unsigned int a, b;
-    Shell_00608f00_RowVal();
+    TESNPC_RowVal();
 };
-class Shell_00608f00_Mat
+class TESNPC_Mat
 {
   public:
-    Shell_00608f00_RowVal ForwardCall_0060b370(int);
+    TESNPC_RowVal GetRowCoordinates(int);
 };
-class Shell_00608f00_Item
+class TESNPC_Item
 {
   public:
-    Shell_00608f00_Item();
+    TESNPC_Item();
 };
-struct Shell_00608f00_Node;
-Shell_00608f00_Node* __fastcall FUN_00726070(Shell_00608f00_Node*);
-class Shell_00608f00_Flag
+struct TESNPC_Node;
+TESNPC_Node* __fastcall BSstrcat_00726070(TESNPC_Node*);
+class TESForm_Flag
 {
   public:
     bool GetFlag(unsigned int) const;
@@ -7024,29 +7061,29 @@ class Shell_00608f00_Flag
 class TESNPCSaveBufferWriter : public TESNPC
 {
   public:
-    void TESNPC_SaveGame_00608f00(BGSSaveFormBuffer* apSaveGameBuffer);
+    void TESNPC_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
 // Writes NPC data to the buffer, including face coordinates, hair, eyes, head parts, and selected flag state.
 // @fnv 0x00608f00
-// src: XBOX_PDB 0x00608f00
+// src: XBOX_RETAIL_PDB 0x00608f00
 // pdb: TESNPC::SaveGame | TESNPC.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: icombatstyleID
-void TESNPCSaveBufferWriter::TESNPC_SaveGame_00608f00(BGSSaveFormBuffer* apSaveGameBuffer)
+void TESNPCSaveBufferWriter::TESNPC_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    ((Shell_00608f00_Base*)this)->SaveGame_005f1f30((unsigned int)apSaveGameBuffer);
-    if (apSaveGameBuffer->FUN_00428110().Test(0x200))
-        apSaveGameBuffer->FUN_00865e50(&data, 0x1c, 0);
-    if (apSaveGameBuffer->FUN_00428110().Test(0x400))
-        apSaveGameBuffer->FUN_00865df0(m_pClass, 0);
-    if (apSaveGameBuffer->FUN_00428110().Test(0x2000000))
+    ((TESActorBase_Base*)this)->SaveGame_005f1f30((unsigned int)apSaveGameBuffer);
+    if (apSaveGameBuffer->GetChangeFlags_00428110().Test(0x200))
+        apSaveGameBuffer->SaveData_00865e50(&data, 0x1c, 0);
+    if (apSaveGameBuffer->GetChangeFlags_00428110().Test(0x400))
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(m_pClass, 0);
+    if (apSaveGameBuffer->GetChangeFlags_00428110().Test(0x2000000))
     {
-        Shell_00608f00_Node* pRace = ::FUN_00726070((Shell_00608f00_Node*)((char*)this + 0x10c));
-        apSaveGameBuffer->FUN_00865df0(pRace, 0);
-        apSaveGameBuffer->FUN_00865df0(m_pAssignedRace, 0);
+        TESNPC_Node* pRace = ::BSstrcat_00726070((TESNPC_Node*)((char*)this + 0x10c));
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(pRace, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(m_pAssignedRace, 0);
     }
-    if (apSaveGameBuffer->FUN_00428110().Test(0x800))
+    if (apSaveGameBuffer->GetChangeFlags_00428110().Test(0x800))
     {
         bool a = false;
         FaceGenMatrix<float>(*pCoord)[2] = m_kFaceGenCoordinates;
@@ -7055,49 +7092,49 @@ void TESNPCSaveBufferWriter::TESNPC_SaveGame_00608f00(BGSSaveFormBuffer* apSaveG
             pCoord = m_pOffsetFaceCoordinates;
             a = true;
         }
-        apSaveGameBuffer->FUN_00865e50(&a, 1, 0);
+        apSaveGameBuffer->SaveData_00865e50(&a, 1, 0);
         for (unsigned int i = 0; i < 2; i++)
         {
             for (unsigned int j = 0; j < 2; j++)
             {
                 unsigned int uiRows = pCoord[i][j].NiAVObject_GetParent();
-                unsigned int cols = pCoord[i][j].FUN_00441110();
+                unsigned int cols = pCoord[i][j].GetMinLevel_00441110();
                 for (unsigned int k = 0; k < uiRows; k++)
                 {
                     for (unsigned int l = 0; l < cols; l++)
                     {
-                        float fValue = ((Shell_00608f00_Mat*)&pCoord[i][j])->ForwardCall_0060b370(k).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(l);
-                        apSaveGameBuffer->FUN_00865e50(&fValue, 4, 0);
+                        float fValue = ((TESNPC_Mat*)&pCoord[i][j])->GetRowCoordinates(k).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(l);
+                        apSaveGameBuffer->SaveData_00865e50(&fValue, 4, 0);
                     }
                 }
             }
         }
-        apSaveGameBuffer->FUN_00865df0(m_pHair, 0);
-        apSaveGameBuffer->FUN_00865df0(m_pEyes, 0);
-        apSaveGameBuffer->FUN_00865e50(&m_fHairLength, 4, 0);
-        apSaveGameBuffer->FUN_00865e50(&iHairColor, 4, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(m_pHair, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(m_pEyes, 0);
+        apSaveGameBuffer->SaveData_00865e50(&m_fHairLength, 4, 0);
+        apSaveGameBuffer->SaveData_00865e50(&iHairColor, 4, 0);
         {
             int iNumParts = 0;
             unsigned int uiElapsedMilliseconds = apSaveGameBuffer->StartVariableSizedValue();
-            Shell_00608f00_Node* pIter = (Shell_00608f00_Node*)&m_kHeadPartList;
+            TESNPC_Node* pIter = (TESNPC_Node*)&m_kHeadPartList;
             while (pIter)
             {
                 BGSHeadPart* pHeadPart =
-                    *(BGSHeadPart**)&((Shell_00608f00_Item*)pIter)->Shell_00608f00_Item::Shell_00608f00_Item();
+                    *(BGSHeadPart**)&((TESNPC_Item*)pIter)->TESNPC_Item::TESNPC_Item();
                 if (pHeadPart)
                 {
-                    apSaveGameBuffer->FUN_00865df0(pHeadPart, 0);
+                    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(pHeadPart, 0);
                     iNumParts++;
                 }
-                pIter = ::FUN_00726070(pIter);
+                pIter = ::BSstrcat_00726070(pIter);
             }
-            apSaveGameBuffer->SaveVariableSizedValue_00865ff0(iNumParts, uiElapsedMilliseconds);
+            apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(iNumParts, uiElapsedMilliseconds);
         }
     }
-    if (apSaveGameBuffer->FUN_00428110().Test(0x1000000))
+    if (apSaveGameBuffer->GetChangeFlags_00428110().Test(0x1000000))
     {
-        bool bFlag = ((Shell_00608f00_Flag*)((char*)this + 0x30))->GetFlag(1);
-        apSaveGameBuffer->FUN_00865e50(&bFlag, 1, 0);
+        bool bFlag = ((TESForm_Flag*)((char*)this + 0x30))->GetFlag(1);
+        apSaveGameBuffer->SaveData_00865e50(&bFlag, 1, 0);
     }
 }
 
@@ -7122,6 +7159,7 @@ bool __fastcall GetPackageDialogueNoHeadtrack(TESPackage* apPackage);
 
 // Handles NPC activation by checking combat, health, and dialogue conditions, then opening menus or transferring items between actors.
 // @fnv 0x00607990
+// src: XBOX_RETAIL_PDB 0x00607990
 // pdb: TESNPC::Activate | TESNPC.obj | retail, string-set bridge, high
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aicount
 // pdb locals: string, pActionActor, pactionpackage, potherpackage, pactor, pprocess, pcombat, peditorpack, pextra, ereaction, pgreetTopic, pgreetDialogue, ptopic, pspeaker, ppack, pact
@@ -7157,7 +7195,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
     {
         if (pTarget->Actor_IsUnConscious() || pTarget->GetHasKnockedState() || GetActorKnockState(pTarget) == 6)
         {
-            sprintf(szLine, "%s %s", pTarget->GetFullName(), DAT_011d210c.IsContentAvailable());
+            sprintf(szLine, "%s %s", pTarget->GetFullName(), sNoTalkUnConscious.IsContentAvailable());
             ShowMessage(szLine, 0, "Interfac\\Icons\\Message Icons\\glow_message_vaultboy_surprised.dds", 0, 2.0f,
                         false);
             return false;
@@ -7168,7 +7206,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
             if (!m_pCombatController || !m_pCombatController->SetActive(g_thePlayer) ||
                 g_thePlayer->GetBlocked())
             {
-                sprintf(szLine, "%s %s", pTarget->GetFullName(), DAT_011d2538.IsContentAvailable());
+                sprintf(szLine, "%s %s", pTarget->GetFullName(), sNoTalkFleeing.IsContentAvailable());
                 ShowMessage(szLine, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0, 2.0f,
                             false);
                 return false;
@@ -7202,7 +7240,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
         if (pTarget->Actor_IsInCombat() && pActivator == g_thePlayer &&
             pTarget->IsPlayerTeammate())
         {
-            DAT_011f2250.SetEquipmentState(0, 0);
+            actorVats_011f2250.SetEquipmentState(0, 0);
             OpenDialogueMenu(4, pTarget, 0, 0, 1, false);
         }
         else if (pTarget && (!pTarget->Actor_IsInCombat() || pTarget->GetHasKnockedState()) &&
@@ -7250,7 +7288,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                     {
                         if (!pTarget->GetHasKnockedState() && pTarget->GetProcess()->HasCaughtPlayerPickpocketing())
                         {
-                            sprintf(szLine, "%s %s", pTarget->GetFullName(), DAT_011d2394.IsContentAvailable());
+                            sprintf(szLine, "%s %s", pTarget->GetFullName(), sNoPickPocketAgain.IsContentAvailable());
                             ShowMessage(szLine, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0,
                                         2.0f, false);
                             return false;
@@ -7328,7 +7366,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                                     TESObjectREFR* pMenuOwner = pActivator;
                                     if (pMenuOwner == g_thePlayer)
                                         pMenuOwner = pTarget;
-                                    DAT_011f2250.SetEquipmentState(0, 0);
+                                    actorVats_011f2250.SetEquipmentState(0, 0);
                                     OpenDialogueMenu(4, pMenuOwner, pMenuTopic, 0, 1, false);
                                 }
                                 else
@@ -7366,7 +7404,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                                     pActivator->Actor_ForceIdleAnimation();
                                 else
                                     pActivator->GetProcess()->AddPostAnimAction(BaseProcess::_PostAnimAction::FORCE_IDLE_ANIMATION);
-                                DAT_011f2250.SetEquipmentState(0, 0);
+                                actorVats_011f2250.SetEquipmentState(0, 0);
                                 TESObjectREFR* m_pDialogueSpeaker = pActivator;
                                 if (m_pDialogueSpeaker == g_thePlayer)
                                     m_pDialogueSpeaker = pTarget;
@@ -7446,7 +7484,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                  pTarget->GetCombatController()->GetLoading())
         {
             char szMessage[200];
-            sprintf(szMessage, "%s %s", TESFullName::GetFullName(), DAT_011cf594.IsContentAvailable());
+            sprintf(szMessage, "%s %s", TESFullName::GetFullName(), sActivateNPCCalmed.IsContentAvailable());
             ShowMessage(szMessage, 0, 0, 0, 2.0f, false);
             return false;
         }

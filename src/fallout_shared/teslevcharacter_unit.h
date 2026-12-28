@@ -56,7 +56,7 @@ class LeveledObject
     ContainerItemExtra* extra;
     void LEVELED_OBJECT_FILE_Endian();
 };
-extern LeveledObject* DAT_011c8e64;
+extern LeveledObject* g_pLastLeveledObject;
 extern "C" void* memset(void*, int, size_t);
 void* operator new(unsigned int);
 extern "C" void* _alloca(size_t);

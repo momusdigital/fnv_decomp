@@ -45,15 +45,15 @@ public:
 
     SleepWaitMenu();
 
-    int GetClass_007bfbc0();
-    void* __thiscall FUN_007bfbd0(unsigned int flags);
-    void* __thiscall FUN_007bfc00();
-    void DoClick_007c0220(int aiID, int apTarget);
-    bool DoGamepad_007c04d0(int aiButton, int afValue);
+    int Menu_ScalarDeletingDestructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
+    void* __thiscall SleepWaitMenu_Destruct();
+    void DoClick(int aiID, int apTarget);
+    bool DoGamepad(int aiButton, int afValue);
     void UpdateGaugeDisplay();
     bool UpdateSleep();
     bool QuantityMenu_IsWellFormedMenu();
-    void FUN_00a1d910();
+    void StartFadeOut();
     int GetID();
 
     static SleepWaitMenu* ms_pInventoryMenu;

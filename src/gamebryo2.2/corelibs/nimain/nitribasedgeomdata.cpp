@@ -5,6 +5,7 @@
 #include "../../../../include/StrArr.h"
 // Constructs a NiTriBasedGeomData by initializing the NiGeometryData base and storing the triangle count in m_usTriangles.
 // @fnv 0x00a8a920
+// src: XBOX_RETAIL_PDB 0x00a8a920
 // pdb: NiTriBasedGeomData::NiTriBasedGeomData | NiTriBasedGeomData.obj | retail, call graph (shared callers), medium
 // pdb note: debug build links it to NiLinesData::`scalar deleting destructor'
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod, usTriangles
@@ -15,15 +16,16 @@ NiTriBasedGeomData::NiTriBasedGeomData(unsigned short ausVertexCount, NiPoint3* 
       m_usTriangles(ausTriangleCount)
 {}
 
-void __fastcall FUN_00a67c00(void* pThis);
+void __fastcall NiGeometryData_Class(void* pThis);
 extern void* vftable_NiTriBasedGeomData;
 
 // @fnv 0x00a8a970
+// src: XBOX_RETAIL_PDB 0x00a8a970
 // pdb: NiTriBasedGeomData::NiTriBasedGeomData | NiTriBasedGeomData.obj | retail, call graph, medium
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod, usTriangles
 NiTriBasedGeomData* __fastcall InitializeTriBasedGeomData(NiTriBasedGeomData* pThis)
 {
-    FUN_00a67c00(pThis);
+    NiGeometryData_Class(pThis);
     pThis->m_usTriangles = 0;
     *(void**)pThis = &vftable_NiTriBasedGeomData;
     return pThis;
@@ -38,6 +40,7 @@ struct FakeBinaryStream
 
 // Loads NiGeometryData binary data from the stream, then reads 2 bytes from the stream's binary reader into this+0x40.
 // @fnv 0x00a8aa30
+// src: XBOX_RETAIL_PDB 0x00a8aa30
 // pdb: NiTriBasedGeomData::LoadBinary | NiTriBasedGeomData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiTriBasedGeomData::LoadBinary(NiStream& kStream)
@@ -58,6 +61,7 @@ struct NiBinaryStream_Save
 };
 
 // @fnv 0x00a8aa70
+// src: XBOX_RETAIL_PDB 0x00a8aa70
 // pdb: NiTriBasedGeomData::SaveBinary | NiTriBasedGeomData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiTriBasedGeomData::SaveBinary(NiStream& kStream)
@@ -68,13 +72,13 @@ void NiTriBasedGeomData::SaveBinary(NiStream& kStream)
     output->m_uiStreamFlags += output->m_pfnWrite(output, &m_usTriangles, 2, &size, 1);
 }
 
-extern char const* const g_011f4a70_arg1;
+extern char const* const ms_kRTTI_arg1_011f4a70;
 
 // @fnv 0x00a8a9f0
 // src: COMMUNITY 0x00a8a9f0
 char const* const* __cdecl NiTriBasedGeomData_GetRTTI()
 {
-    return &g_011f4a70_arg1;
+    return &ms_kRTTI_arg1_011f4a70;
 }
 
 
@@ -84,19 +88,20 @@ char const* const* __cdecl NiTriBasedGeomData_GetRTTI()
 void RegisterGeometryFields();
 typedef void (__thiscall* RegisterGeometryFieldsFn)(NiGeometryData*, NiTPrimitiveArray<char*>*);
 
-extern char const* const g_011f4a70_arg1;
-char* __cdecl _FUN_00a7d330(char const* pString);
+extern char const* const ms_kRTTI_arg1_011f4a70;
+char* __cdecl NiGetViewerString_00a7d330(char const* pString);
 char* __cdecl NiGetViewerString_00a7d490(char const* pcPrefix, unsigned short usValue);
 
-// Calls RegisterFields, then appends a string from g_011f4a70_arg1 and a formatted m_usTriangles entry to pkStrings, growing it when full.
+// Calls RegisterFields, then appends a string from ms_kRTTI_arg1_011f4a70 and a formatted m_usTriangles entry to pkStrings, growing it when full.
 // @fnv 0x00a8aab0
+// src: XBOX_RETAIL_PDB 0x00a8aab0
 // pdb: NiTriBasedGeomData::GetViewerStrings | NiTriBasedGeomData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall AppendTrianglesInfo(NiTriBasedGeomData* pThis, void*, NiTPrimitiveArray<char*>* pkStrings)
 {
     reinterpret_cast<RegisterGeometryFieldsFn>(&RegisterGeometryFields)(pThis, pkStrings);
 
-    char* pString = _FUN_00a7d330(g_011f4a70_arg1);
+    char* pString = NiGetViewerString_00a7d330(ms_kRTTI_arg1_011f4a70);
 
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiCapacity = pkStrings->m_usMaxSize;
@@ -122,6 +127,7 @@ void __fastcall AppendTrianglesInfo(NiTriBasedGeomData* pThis, void*, NiTPrimiti
 }
 
 // @fnv 0x00a8a990
+// src: XBOX_DEBUG_PDB 0x00a8a990
 // pdb: NiTriBasedGeomData::~NiTriBasedGeomData | NiTriBasedGeomData.obj | debug, upstream name already matches, high
 NiTriBasedGeomData::~NiTriBasedGeomData()
 {}
@@ -131,6 +137,7 @@ void GeometryDataIsEqual();
 typedef bool (__thiscall* GeometryDataIsEqualFn)(NiGeometryData*, const NiGeometryData*);
 
 // @fnv 0x00a8a9c0
+// src: XBOX_RETAIL_PDB 0x00a8a9c0
 // pdb: NiTriBasedGeomData::IsEqual | NiTriBasedGeomData.obj | retail, call graph (shared callers), medium
 // pdb params: pkObject
 // pdb locals: pkData
@@ -142,6 +149,7 @@ unsigned char __fastcall MatchesTriangleCount(NiTriBasedGeomData* pThis, void*, 
 }
 
 // @fnv 0x00a8a9b0
+// src: XBOX_DEBUG_PDB 0x00a8a9b0
 // pdb: NiTriBasedGeomData::RegisterStreamables | NiTriBasedGeomData.obj | debug, upstream name already matches, high
 // pdb params: kStream
 bool NiTriBasedGeomData::RegisterStreamables(NiStream& kStream)
@@ -150,10 +158,12 @@ bool NiTriBasedGeomData::RegisterStreamables(NiStream& kStream)
 }
 
 // @fnv 0x00d3dd00
+// src: XBOX_RETAIL_PDB 0x00d3dd00
 void NiTriBasedGeomData::GetTriangles(unsigned short&, const unsigned short*&, const unsigned short*&, unsigned int&)
 {}
 
 // @fnv 0x00a8a9a0
+// src: XBOX_DEBUG_PDB 0x00a8a9a0
 // pdb: NiTriBasedGeomData::LinkObject | NiTriBasedGeomData.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiTriBasedGeomData::LinkObject(NiStream& kStream)

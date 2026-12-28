@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define UpdateShaderConstants UpdateShaderConstants_fnv_00bc4ed0
+#define UpdateShaderConstants CreateConstantMaps
 
 #define FNV64_NIPOINTER_INLINE_BODIES
 // bsshader/beamshader.cpp: BeamPassShader, BloodSplatterBeamShader, DistantLODShader (6 functions)
@@ -32,8 +32,8 @@ inline void NiD3DShaderConstantMap::DecRefCount()
 
 extern GraphicsRenderer* g_pkRenderer;
 extern const char g_emptyTopicInfoPrompt[1];
-extern "C" const char DAT_010A1E50[];
-extern "C" const char DAT_010af454[];
+extern "C" const char kDistantLODConstantName[];
+extern "C" const char str_FVars[];
 
 class BloodSplatterBeamShader : public BeamShader
 {
@@ -100,6 +100,7 @@ class DistantLODShader
 
 // Creates the shader constant maps for the shader if not already present, setting constants on the first map.
 // @fnv 0x00bc4ed0
+// src: XBOX_RETAIL_PDB 0x00bc4ed0
 // pdb: BeamShader::CreateConstantMaps | BeamShader.obj | retail, string-set bridge, high
 // pdb locals: uiDefinedMatrixFlags, uiConstantMatrixFlags
 void DistantLODShader::UpdateShaderConstants()
@@ -108,8 +109,8 @@ void DistantLODShader::UpdateShaderConstants()
     {
         NiD3DShaderConstantMap* map = new NiD3DShaderConstantMap(m_pShaderObject, 0u);
         m_spSecondShaderConstantMap = map;
-        m_spSecondShaderConstantMap.m_pShaderConstantMap->SetConstant(DAT_010A1E50, 0x20000009, 0, 0, 4, 0, 0, 0, 0, 0);
-        m_spSecondShaderConstantMap.m_pShaderConstantMap->SetConstant(DAT_010af454, 0x10000009, 0, 4, 4,
+        m_spSecondShaderConstantMap.m_pShaderConstantMap->SetConstant(kDistantLODConstantName, 0x20000009, 0, 0, 4, 0, 0, 0, 0, 0);
+        m_spSecondShaderConstantMap.m_pShaderConstantMap->SetConstant(str_FVars, 0x10000009, 0, 4, 4,
                                                                       g_emptyTopicInfoPrompt, 0x40, 4, &m_fVars[0], 0);
     }
     if (!m_spFirstShaderConstantMap.m_pShaderConstantMap)
@@ -164,26 +165,26 @@ bool BeamPassShader::BeamShader_LoadStagesAndPasses()
 
 struct Holder
 {
-    void FUN_00bc49a0();
+    void DestroyBeamShader_Class();
 };
 void __cdecl _delete(void*, unsigned int);
 struct S
 {
     void* BeamShader_ScalarDtor(unsigned int);
 };
-// Calls FUN_00bc49a0 on this, deletes this with size 0xc0 when flag has bit 0 set, and returns this.
+// Calls DestroyBeamShader_Class on this, deletes this with size 0xc0 when flag has bit 0 set, and returns this.
 // @fnv 0x00bc4e70
 // src: XBOX_RETAIL_PDB 0x00bc4e70
 // pdb: BeamShader::`scalar deleting destructor' | BeamShader.obj | retail, object-file gap fill, high
 void* S::BeamShader_ScalarDtor(unsigned int auiFlags)
 {
-    ((Holder*)this)->FUN_00bc49a0();
+    ((Holder*)this)->DestroyBeamShader_Class();
     if (auiFlags & 1)
         _delete(this, 0xc0);
     return this;
 }
 
-class FUN_00bc49a0 : public BSShader
+class DestroyBeamShader_Class : public BSShader
 {
   public:
     static NiPointer<NiRefObject> ms_spShared;
@@ -208,13 +209,14 @@ class FUN_00bc49a0 : public BSShader
     NiPointer<NiD3DPass> m_spPass;
     NiPointer<NiRefObject> m_spVertexShaderObject;
     NiPointer<NiRefObject> m_spPixelShaderObject;
-    virtual ~FUN_00bc49a0();
+    virtual ~DestroyBeamShader_Class();
 };
 
 // Clears the shared pointer and the pass and two other reference-counted pointers, releasing them.
 // @fnv 0x00bc49a0
+// src: GUESS 0x00bc49a0 (confidence: high)
 // pdb: BeamShader::~BeamShader | BeamShader.obj | retail, object-file run extension, low
-FUN_00bc49a0::~FUN_00bc49a0()
+DestroyBeamShader_Class::~DestroyBeamShader_Class()
 {
     ms_spShared = 0;
     m_spPass = 0;

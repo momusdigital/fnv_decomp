@@ -30,12 +30,12 @@ class TimeGlobal
 {
   public:
     unsigned int GetTimeStamp();
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };
 extern TimeGlobal g_timeGlobal;
-extern SettingT<GameSettingCollection> DAT_011d27fc, DAT_011d3fe8;
-extern SettingT<GameSettingCollection> DAT_011d0a24;
-extern int DAT_011d9504;
+extern SettingT<GameSettingCollection> sSpeechChallengeFailure, sSpeechChallengeSuccess;
+extern SettingT<GameSettingCollection> fSpeechChallengeDispositionBase;
+extern int g_iDialogCurrentValueTrait;
 
 class BGSImpactDataSet;
 
@@ -93,7 +93,7 @@ class PlayerQuestData
 };
 
 extern PlayerCharacterView* g_thePlayer;
-extern TESTopicInfo* DAT_011d9518;
+extern TESTopicInfo* g_pDialogCurrentTopicInfo;
 
 TESTopicInfo* FindFollowupTopicInfo(TESTopicInfo*, bool*, void*, PlayerCharacterView*, bool, bool);
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
@@ -107,18 +107,18 @@ int DialogMenu_GetClassStatic();
 bool Cmd_Default_Execute();
 
 class INISettingCollection;
-extern SettingT<INISettingCollection> DAT_011d8934;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1222;
-extern float DAT_011a008c;
-extern LocalDialogMenu* DAT_011d9510;
-extern int DAT_011d9508;
+extern SettingT<INISettingCollection> bDialogueSubtitles;
+extern SettingT<GameSettingCollection> fDialogFocalDepthRange;
+extern float g_fDialogCameraTransitionPercent;
+extern LocalDialogMenu* g_pDialogMenu;
+extern int g_iDialogVisibleTrait;
 
 FNV_STATIC_ASSERT(offsetof(InterfaceManager, kTutorialManager) == 0x4D4);
 
-extern SettingT<GameSettingCollection> DAT_011d3ee0, originalRuntimeFloatSetting1220, originalRuntimeFloatSetting1223;
-extern float DAT_011d951c;
-extern unsigned int DAT_011d9594;
-extern bool DAT_011f21d0, DAT_011f21d1;
+extern SettingT<GameSettingCollection> fDialogZoomInSeconds, fDialogZoomOutSeconds, fDialogFocalDepthStrength;
+extern float g_fDialogueAnimChangeTimer;
+extern unsigned int g_uiDialogDelayStartTime;
+extern bool g_bPlayerOneShotUpdatePending, g_bWasFirstPersonBeforeVATS;
 float BSMIN(float, float);
 class DialogMenuAudioCalls
 {
@@ -126,6 +126,6 @@ class DialogMenuAudioCalls
     void EnableAudio();
     void DeactivateAudio();
 };
-extern bool DAT_011d9514;
-extern SettingT<GameSettingCollection> DAT_011cd450;
+extern bool g_bDialogActive;
+extern SettingT<GameSettingCollection> fAIGreetingTimer;
 #endif

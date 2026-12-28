@@ -1,6 +1,6 @@
 
 // src/fallout_shared/testopic_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x0061af30: the skeleton of src/fallout_shared/testopic.cpp
-// with declarations corrected to what the original code does (TESTopicInfo.h: TESTopicInfo += TESQuest* FUN_006733e0();). Move the function to its real unit once
+// with declarations corrected to what the original code does (TESTopicInfo.h: TESTopicInfo += TESQuest* GetParentQuest_006733e0();). Move the function to its real unit once
 // that unit declares it this way.
 
 #include "../../include/BSSimpleList.h"
@@ -17,7 +17,7 @@ extern PlayerCharacter* g_thePlayer;
 extern unsigned int DialogueRandom();
 
 // @fnv 0x0061af30
-// src: XBOX_PDB 0x0061af30
+// src: XBOX_RETAIL_PDB 0x0061af30
 // pdb: TESTopic::GetMatchingFollowUpInfo | TESTopic.obj | retail, upstream name already matches, high
 // pdb params: apTopicInfo, abDispositionFailure, apSpeaker, apTarget, abIsConversation, apConversationList
 // pdb locals: pInfoRefusal, pchecktopicinfo, pUsedInfo, matchinginfolist, iinfocount, pList, bFinished, pinfo, pquest, bNotSaidOnce, bDispositionInfoFailure, pmob, bOK, pItem, info, pRandomList, plastInfo, dieRoll, count

@@ -13,7 +13,7 @@
 // src/staging/blk_00e20000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
 // (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
 #include "../../include/layout_support.h"
-// Exe 0x00e29b80 FUN_00e29b80: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e29b80 S_Comparison: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; } __m128, LocalM128;
 extern "C" {
@@ -47,9 +47,9 @@ struct Face {
     int unk4c;
     __declspec(noinline) Vertex* ComputePlane();
 };
-extern float DAT_01011d78;
-extern float DAT_01017718;
-extern float DAT_01016248;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
 static __forceinline LocalM128 dot3(LocalM128 a, LocalM128 b) {
     LocalM128 v = _mm_mul_ps(a,b);
     return _mm_add_ss(_mm_shuffle_ps(v,v,0xaa), _mm_add_ss(_mm_shuffle_ps(v,v,0x55),v));
@@ -61,8 +61,8 @@ Vertex* Face::ComputePlane() {
     LocalM128 n = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(a,a,0xc9),_mm_shuffle_ps(b,b,0xd2)),_mm_mul_ps(_mm_shuffle_ps(a,a,0xd2),_mm_shuffle_ps(b,b,0xc9)));
     LocalM128 len = dot3(n,n);
     LocalM128 inv = _mm_rsqrt_ss(len);
-    LocalM128 scale = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248),inv), _mm_sub_ss(_mm_set_ss(DAT_01017718), _mm_mul_ss(_mm_mul_ss(len,inv),inv)));
-    scale = _mm_andnot_ps(_mm_cmpeq_ss(len,_mm_set_ss(DAT_01011d78)), scale);
+    LocalM128 scale = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248),inv), _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), _mm_mul_ss(_mm_mul_ss(len,inv),inv)));
+    scale = _mm_andnot_ps(_mm_cmpeq_ss(len,_mm_set_ss(g_fZeroE36120_01011d78)), scale);
     normal = n;
     _ReadWriteBarrier();
     normal = _mm_mul_ps(n,_mm_shuffle_ps(scale,scale,0));
@@ -72,27 +72,27 @@ Vertex* Face::ComputePlane() {
     return first;
 }
 struct InitEntry { int vertexOffset; int faceOffset; int edgeOffset; };
-extern InitEntry DAT_010ed0f0[];
+extern InitEntry g_aTetrahedronEdgeInitTable[];
 struct Hull {
     int unk00; int unk04; int unk08; int unk0c;
     int faceCount; int unk14; int unk18; int unk1c;
     Vertex vertices[55];
     Face* freeFaces[100];
     Face faces[4];
-    void ProcessEntries_00e2d440();
+    void InitializeTetrahedronHull();
 };
 struct E29Src { int idx[4]; int n; };
 struct E29SrcList { E29Src* data; int count; };
 struct E29Item { LocalM128 a; LocalM128 b; char flag20; int val24; };
 struct E29Out1 { E29Item item; void* ptr30; int one34; int zero38; char unk3c; char flag3d; };
 struct E29Out2 { E29Item items[4]; int count; char flagC4; void* ptrs[4]; int unkD8; int unkDC; int zeros[4]; int unkF0; };
-void Runtime_ProcessEntries_00e29a10(E29SrcList* src, const LocalM128* posA, const LocalM128* posB, char* base, E29Out1* out1, int* outCount1, E29Out2* out2, int* outCount2);
+void BuildRaycastCommandClusters(E29SrcList* src, const LocalM128* posA, const LocalM128* posB, char* base, E29Out1* out1, int* outCount1, E29Out2* out2, int* outCount2);
 inline void* operator new(unsigned int, void* p) { return p; }
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 struct __declspec(align(16)) Key_e3a1 {
     float m_ax, m_ay, m_az, m_aw;
     float m_bx, m_by, m_bz, m_bw;
-    Key_e3a1* InitializeFields_00e39e50();
+    Key_e3a1* ZeroTwoVectors();
 };
 struct Track_e3a1 {
     int unk00, unk04;
@@ -105,11 +105,11 @@ extern "C" LocalM128 _mm_load_ss(const float*);
 extern "C" LocalM128 _mm_unpacklo_ps(LocalM128, LocalM128);
 extern "C" void _mm_store_ps(float*, LocalM128);
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
-extern int DAT_010dbacc, DAT_010dbad8, DAT_010dbae4, DAT_010dbaf8;
-extern int DAT_010ccfac, DAT_010ccfa0, DAT_010ccf8c, DAT_010c3bb8;
-extern void* DAT_011b3830[];
-void __cdecl Runtime_UpdateState_00d1bb50(void*, void*, void*, void*, void*, void*, void*, void*, void*, int) throw();
-void __cdecl hkAabbTreeQueryUtils_ForwardCall_00d1d490(void*, void*, int, void*, void*, void*) throw();
+extern int hkCpuWorldRayCastCollector_vtable, hkCpuWorldRayCastCollector_vtable_010dbad8, hkCpuWorldRayCastCollector_vtable_010dbae4, hkCpuWorldRayCastCollector_vtable_010dbaf8;
+extern int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_v0_vtable, Collector_hkAabbTreeQueryUtils_UhkAabbTreeAabb_hkAabbTreeData_vtable, hkKdTreeCastCollector_vtable, hkpBroadPhaseCastCollector_vtable;
+extern void* g_aiActiveRayMaskTable[];
+void __cdecl BundleRays(void*, void*, void*, void*, void*, void*, void*, void*, void*, int) throw();
+void __cdecl ForwardCollectRayTreeHits(void*, void*, int, void*, void*, void*) throw();
 typedef LocalM128 FourFloatVector;
 __forceinline FourFloatVector packFractions(float x,float y,float z,float w) { FourFloatVector v; v.m128_f32[0]=x; v.m128_f32[1]=y; v.m128_f32[2]=z; v.m128_f32[3]=w; return v; }
 struct RaySource {
@@ -161,7 +161,7 @@ struct Collector {
 ray.mode=m;         return r;
     }
     __forceinline void init() {
-        ray.fraction = 1.0f; vt0 = &DAT_010dbaf8; vt1 = &DAT_010dbae4; vt2 = &DAT_010dbad8; ray.vtable = &DAT_010dbacc;
+        ray.fraction = 1.0f; vt0 = &hkCpuWorldRayCastCollector_vtable_010dbaf8; vt1 = &hkCpuWorldRayCastCollector_vtable_010dbae4; vt2 = &hkCpuWorldRayCastCollector_vtable_010dbad8; ray.vtable = &hkCpuWorldRayCastCollector_vtable;
         unk50 = 0; unk54 = 0; unk60 = 0; ray.hit = 0;
     }
 };
@@ -172,9 +172,9 @@ struct Bundle {
 struct FractionValues { float x,y,z,w; };
 struct FractionArg { FourFloatVector* ptr; };
 struct Owner { unsigned unk00, unk04, unk08, unk0c; void* context; };
-void __cdecl Runtime_ProcessEntries_00e2b510(Owner* owner, RayBatch* input, int mode, FourFloatVector& fractions);
+void __cdecl CastRayBundleAgainstAabbTree(Owner* owner, RayBatch* input, int mode, FourFloatVector& fractions);
 extern "C" void _ReadWriteBarrier(void);
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 unsigned __int64 __cdecl __rdtsc(void);
 class ScrapAllocator
 {
@@ -278,10 +278,10 @@ struct SplitResult
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
 };
-void __cdecl Object_ProcessEntries_00e29b80(int a, int b, int n, void* p1, void* p2, void* p3, SplitResult* pOut);
+void __cdecl S_Comparison(int a, int b, int n, void* p1, void* p2, void* p3, SplitResult* pOut);
 __forceinline void ProfMark(const char* pName)
 {
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -297,7 +297,7 @@ pRec->m_time0 = ticks; }
 }
 __forceinline void ProfMark2(const char* pName, const char* pName2)
 {
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -345,7 +345,7 @@ template <class T> __forceinline void ArrClearFree(hkArray<T>& arr)
 void __cdecl hkTreeBundleRayCastUtil_startWorldRayCastWithAutoBundleJobs(int rayFrom, int rayTo, int numRays, float angleVariance, float distanceVariance2, JobSource* worldRayCastJob, JobQueue* jobQueue, JobWaiter* jobThreadPool, int resultBuffer, bool scanAllInJobs);
 extern "C" LocalM128 _mm_max_ps(LocalM128, LocalM128);
 namespace SplineMax {
-// Kept POD: FUN_00e314c0 returns this vector by value through the hidden pointer.
+// Kept POD: ComputeArrayMaximum returns this vector by value through the hidden pointer.
 struct MaxVec4 { LocalM128 value; };
 typedef hkArray<MaxVec4> Points;
 }
@@ -365,67 +365,67 @@ __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
     return reinterpret_cast<hkMemoryAllocator&>(hkMemoryRouter::getInstance().heap());
 }
 
-typedef LocalM128 S00e29b80_QuadReal;
+typedef LocalM128 S_Comparison_QuadReal;
 typedef float hkReal;
 typedef int hkBool32;
 
-class S00e29b80_SimdReal
+class S_Comparison_SimdReal
 {
 public:
-    S00e29b80_SimdReal(const S00e29b80_QuadReal& x) : m_vValue(x) {}
-    S00e29b80_SimdReal(hkReal x) { m_vValue = _mm_load_ss(&x); }
-    S00e29b80_SimdReal() {}
+    S_Comparison_SimdReal(const S_Comparison_QuadReal& x) : m_vValue(x) {}
+    S_Comparison_SimdReal(hkReal x) { m_vValue = _mm_load_ss(&x); }
+    S_Comparison_SimdReal() {}
     operator hkReal() const
     {
         hkReal s;
         _mm_store_ss(&s, m_vValue);
         return s;
     }
-    __forceinline const S00e29b80_QuadReal& getQuad() const { return m_vValue; }
+    __forceinline const S_Comparison_QuadReal& getQuad() const { return m_vValue; }
 private:
-    S00e29b80_QuadReal m_vValue;
+    S_Comparison_QuadReal m_vValue;
 };
 
-class S00e29b80_Comparison
+class S_Comparison_Comparison
 {
 public:
-    enum S00e29b80_Mask { MASK_NONE = 0, MASK_X = 1, MASK_Y = 2, MASK_Z = 4, MASK_W = 8 };
-    __forceinline hkBool32 anyIsSet(S00e29b80_Mask m) const { return _mm_movemask_ps(m_uiMask) & m; }
-    S00e29b80_QuadReal m_uiMask;
+    enum S_Comparison_Mask { MASK_NONE = 0, MASK_X = 1, MASK_Y = 2, MASK_Z = 4, MASK_W = 8 };
+    __forceinline hkBool32 anyIsSet(S_Comparison_Mask m) const { return _mm_movemask_ps(m_uiMask) & m; }
+    S_Comparison_QuadReal m_uiMask;
 };
 
-class S00e29b80_Vector4
+class S_Comparison_Vector4
 {
 public:
     __forceinline void setZero4() { m_vComponents = _mm_setzero_ps(); }
-    __forceinline void setSub4(const S00e29b80_Vector4& v0, const S00e29b80_Vector4& v1)
+    __forceinline void setSub4(const S_Comparison_Vector4& v0, const S_Comparison_Vector4& v1)
     {
         m_vComponents = _mm_sub_ps(v0.m_vComponents, v1.m_vComponents);
     }
-    __forceinline S00e29b80_SimdReal dot3(const S00e29b80_Vector4& a) const
+    __forceinline S_Comparison_SimdReal dot3(const S_Comparison_Vector4& a) const
     {
-        S00e29b80_QuadReal x2 = _mm_mul_ps(m_vComponents, a.m_vComponents);
-        S00e29b80_QuadReal xySum = _mm_add_ss(_mm_shuffle_ps(x2, x2, 0x55), x2);
+        S_Comparison_QuadReal x2 = _mm_mul_ps(m_vComponents, a.m_vComponents);
+        S_Comparison_QuadReal xySum = _mm_add_ss(_mm_shuffle_ps(x2, x2, 0x55), x2);
         return _mm_add_ss(_mm_shuffle_ps(x2, x2, 0xaa), xySum);
     }
-    __forceinline S00e29b80_Comparison compareLessThanZero4() const
+    __forceinline S_Comparison_Comparison compareLessThanZero4() const
     {
-        S00e29b80_Vector4 zero; zero.setZero4();
-        S00e29b80_Comparison m; m.m_uiMask = _mm_cmplt_ps(m_vComponents, zero.m_vComponents);
+        S_Comparison_Vector4 zero; zero.setZero4();
+        S_Comparison_Comparison m; m.m_uiMask = _mm_cmplt_ps(m_vComponents, zero.m_vComponents);
         return m;
     }
-    __forceinline S00e29b80_SimdReal fastNormalizeWithLength3()
+    __forceinline S_Comparison_SimdReal fastNormalizeWithLength3()
     {
-        S00e29b80_QuadReal len2 = this->dot3(*this).getQuad();
-        S00e29b80_QuadReal approx = _mm_rsqrt_ss(len2);
+        S_Comparison_QuadReal len2 = this->dot3(*this).getQuad();
+        S_Comparison_QuadReal approx = _mm_rsqrt_ss(len2);
         approx = _mm_shuffle_ps(approx, approx, 0);
         m_vComponents = _mm_mul_ps(m_vComponents, approx);
         return _mm_mul_ss(len2, approx);
     }
-    S00e29b80_QuadReal m_vComponents;
+    S_Comparison_QuadReal m_vComponents;
 };
 
-namespace S00e29b80_hkMath {
+namespace S_Comparison_hkMath {
     inline hkReal pow(hkReal r, hkReal s) { return ::powf(r, s); }
 }
 
@@ -457,14 +457,14 @@ __forceinline void hkArrayBase<T>::pushBackUnchecked(const T& t)
 // src: GUESS 0x00e29b80 (confidence: low)
 // pdb: hkTreeBundleRayCastUtil::splitToOctant | hkTreeBundleRaycastUtil.obj | retail, object-file run extension, low
 // pdb params: rayFrom, rayTo, numRays, rayVectorNormalized, rayLength, dividedRayIdx, numRaysEachOctant
-void __cdecl Object_ProcessEntries_00e29b80(int a, int b, int numRays, void* p1, void* p2, void* p3, SplitResult* pOut)
+void __cdecl S_Comparison(int a, int b, int numRays, void* p1, void* p2, void* p3, SplitResult* pOut)
 {
     for (int i = 0; i < numRays; i++)
     {
-        S00e29b80_Vector4& v = ((S00e29b80_Vector4*)p1)[i];
-        v.setSub4(((const S00e29b80_Vector4*)b)[i], ((const S00e29b80_Vector4*)a)[i]);
-        ((S00e29b80_SimdReal*)p2)[i] = v.fastNormalizeWithLength3();
-        ((S00e29b80_SimdReal*)p2)[i] = S00e29b80_hkMath::pow(((S00e29b80_SimdReal*)p2)[i], 2.0f);
+        S_Comparison_Vector4& v = ((S_Comparison_Vector4*)p1)[i];
+        v.setSub4(((const S_Comparison_Vector4*)b)[i], ((const S_Comparison_Vector4*)a)[i]);
+        ((S_Comparison_SimdReal*)p2)[i] = v.fastNormalizeWithLength3();
+        ((S_Comparison_SimdReal*)p2)[i] = S_Comparison_hkMath::pow(((S_Comparison_SimdReal*)p2)[i], 2.0f);
     }
 
     for (int i = 0; i < 8; i++)
@@ -475,11 +475,11 @@ void __cdecl Object_ProcessEntries_00e29b80(int a, int b, int numRays, void* p1,
 
     for (int i = 0; i < numRays; i++)
     {
-        S00e29b80_Comparison c = ((S00e29b80_Vector4*)p1)[i].compareLessThanZero4();
+        S_Comparison_Comparison c = ((S_Comparison_Vector4*)p1)[i].compareLessThanZero4();
         int octIdx = 0;
-        octIdx += c.anyIsSet(S00e29b80_Comparison::MASK_X) ? 1 : 0;
-        octIdx += c.anyIsSet(S00e29b80_Comparison::MASK_Y) ? 2 : 0;
-        octIdx += c.anyIsSet(S00e29b80_Comparison::MASK_Z) ? 4 : 0;
+        octIdx += c.anyIsSet(S_Comparison_Comparison::MASK_X) ? 1 : 0;
+        octIdx += c.anyIsSet(S_Comparison_Comparison::MASK_Y) ? 2 : 0;
+        octIdx += c.anyIsSet(S_Comparison_Comparison::MASK_Z) ? 4 : 0;
         ((int*)pOut)[octIdx]++;
         ((hkArray<int>*)p3)[octIdx].pushBackUnchecked(i);
     }
@@ -508,8 +508,8 @@ private:
 };
 typedef const S2db70_SimdReal& S2db70_SimdRealParameter;
 
-extern const LocalM128 DAT_010c44d0;
-extern float DAT_0104e148;
+extern const LocalM128 negateMask_010c44d0;
+extern float emptyMaximum_0104e148;
 
 class S2db70_Vector4
 {
@@ -520,7 +520,7 @@ public:
     inline void setAdd4(const S2db70_Vector4& v0, const S2db70_Vector4& v1) { m_vComponents = _mm_add_ps(v0.m_vComponents, v1.m_vComponents); }
     inline void setSub4(const S2db70_Vector4& v0, const S2db70_Vector4& v1) { m_vComponents = _mm_sub_ps(v0.m_vComponents, v1.m_vComponents); }
     inline void mul4(S2db70_SimdRealParameter s) { m_vComponents = _mm_mul_ps(s.broadcast(), m_vComponents); }
-    inline void setNeg4(const S2db70_Vector4& v) { m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0); }
+    inline void setNeg4(const S2db70_Vector4& v) { m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0); }
     inline void setCross(const S2db70_Vector4& v0, const S2db70_Vector4& v1)
     {
         hkQuadReal cross0;
@@ -558,7 +558,7 @@ public:
 };
 
 struct S2db70_Transform { S2db70_Vector4 m_kColumn0, m_kColumn1, m_kColumn2, m_vTranslation; };
-extern S2db70_Transform DAT_01268370;
+extern S2db70_Transform g_kIdentityTransformC8C;
 
 struct S2db70_Shape
 {
@@ -612,7 +612,7 @@ static __forceinline void S2db70_calculatePerpendicularVector(const S2db70_Vecto
 }
 
 // src: GUESS 0x00e2da40 (confidence: low)
-static __declspec(noinline) void hkTransform_UpdateFields_00e2da40(const S2db70_Shape* shapeA, const S2db70_Shape* shapeB, const S2db70_Transform& aTb, const S2db70_Vector4& dir, S2db70_Sample& sample)
+static __declspec(noinline) void UpdateBestSupportSeparation(const S2db70_Shape* shapeA, const S2db70_Shape* shapeB, const S2db70_Transform& aTb, const S2db70_Vector4& dir, S2db70_Sample& sample)
 {
     S2db70_Vector4 negDir; negDir.setNeg4(dir);
     S2db70_Vector4 dirInB;
@@ -647,16 +647,16 @@ extern "C" void Geometry_RefineClosestPointsByDirectionSampling(const S2db70_Sha
                   S2db70_Vector4& pointAinA, S2db70_Vector4& pointBinB, S2db70_Out& out)
 {
     S2db70_Sample sample;
-    sample.getDistance() = DAT_0104e148;
+    sample.getDistance() = emptyMaximum_0104e148;
 
-    const S2db70_Vector4* axis = &DAT_01268370.m_kColumn0;
+    const S2db70_Vector4* axis = &g_kIdentityTransformC8C.m_kColumn0;
     for (int i = 0; i < 3; i++)
     {
         S2db70_Vector4 dir = *axis;
         axis++;
-        hkTransform_UpdateFields_00e2da40(shapeA, shapeB, aTb, dir, sample);
+        UpdateBestSupportSeparation(shapeA, shapeB, aTb, dir, sample);
         dir.setNeg4(dir);
-        hkTransform_UpdateFields_00e2da40(shapeA, shapeB, aTb, dir, sample);
+        UpdateBestSupportSeparation(shapeA, shapeB, aTb, dir, sample);
     }
 
     for (hkReal eps = 1.0f; eps > 0.001f; )
@@ -679,10 +679,10 @@ extern "C" void Geometry_RefineClosestPointsByDirectionSampling(const S2db70_Sha
         d2.mul4(invLen);
         d3.mul4(invLen);
 
-        hkTransform_UpdateFields_00e2da40(shapeA, shapeB, aTb, d0, sample);
-        hkTransform_UpdateFields_00e2da40(shapeA, shapeB, aTb, d1, sample);
-        hkTransform_UpdateFields_00e2da40(shapeA, shapeB, aTb, d2, sample);
-        hkTransform_UpdateFields_00e2da40(shapeA, shapeB, aTb, d3, sample);
+        UpdateBestSupportSeparation(shapeA, shapeB, aTb, d0, sample);
+        UpdateBestSupportSeparation(shapeA, shapeB, aTb, d1, sample);
+        UpdateBestSupportSeparation(shapeA, shapeB, aTb, d2, sample);
+        UpdateBestSupportSeparation(shapeA, shapeB, aTb, d3, sample);
         eps *= 0.5f;
     }
 
@@ -704,8 +704,8 @@ extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_load_ps(const float*);
 
 // @fnv 0x00e31410
-// src: GUESS 0x00e31410 (confidence: low)
-LocalM128* Runtime_ProcessEntries_00e31410(LocalM128* out, AvgSrc* s)
+// src: GUESS 0x00e31410 (confidence: high)
+LocalM128* ComputeAverageVector(LocalM128* out, AvgSrc* s)
 {
     int m = s->count;
     LocalM128 sum = _mm_setzero_ps();
@@ -733,12 +733,12 @@ extern "C" {
 LocalM128 _mm_div_ss(LocalM128, LocalM128);
 LocalM128 _mm_add_ps(LocalM128, LocalM128);
 }
-extern float DAT_01012068;
-extern float DAT_01011d78;
-static __forceinline LocalM128 inverseSpan(LocalM128 a, LocalM128 b) { return _mm_div_ss(_mm_load_ss(&DAT_01012068),_mm_add_ss(a,b)); }
+extern float kFloat_1;
+extern float g_fZeroE36120_01011d78;
+static __forceinline LocalM128 inverseSpan(LocalM128 a, LocalM128 b) { return _mm_div_ss(_mm_load_ss(&kFloat_1),_mm_add_ss(a,b)); }
 // @fnv 0x00e33670
-// src: GUESS 0x00e33670 (confidence: low)
-void Runtime_ComputeValues_00e33670(float t, int unused, const float* knots, const LocalM128* ctrl, LocalM128* out)
+// src: GUESS 0x00e33670 (confidence: high)
+void EvaluateQuadraticSpline(float t, int unused, const float* knots, const LocalM128* ctrl, LocalM128* out)
 {
     float f;
     f = t - knots[1];
@@ -751,7 +751,7 @@ void Runtime_ComputeValues_00e33670(float t, int unused, const float* knots, con
     LocalM128 left2 = _mm_load_ss(&f);
     f = knots[3] - t;
     LocalM128 right2 = _mm_load_ss(&f);
-    LocalM128 zero = _mm_load_ss(&DAT_01011d78);
+    LocalM128 zero = _mm_load_ss(&g_fZeroE36120_01011d78);
     LocalM128 a = _mm_div_ss(_mm_add_ss(zero,n01), _mm_add_ss(right1,left2));
     LocalM128 b0 = _mm_add_ss(zero,_mm_mul_ss(right1,a));
     LocalM128 b1left = _mm_mul_ss(left2,a);

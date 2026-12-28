@@ -5,59 +5,59 @@
 
 // src/havok/physics/utilities/visualdebugger/viewer/hkpshapedisplaybuilder.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/hkpshapedisplaybuilder.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct S_00ddfcd0_Allocator
+struct hkpUserShapeDisplayBuildercreate_Allocator
 {
     virtual void v0();
     virtual void* AllocateMemoryBlock(int nbytes);
 };
-struct S_00ddfcd0_Router
+struct hkpUserShapeDisplayBuildercreate_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00ddfcd0_Allocator* m_pStreamAllocator;
-    S_00ddfcd0_Allocator& heap()
+    hkpUserShapeDisplayBuildercreate_Allocator* m_pStreamAllocator;
+    hkpUserShapeDisplayBuildercreate_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
-S_00ddfcd0_Router* hkMemoryRouter_getInstance();
-struct S_00ddfcd0_RefObj
+hkpUserShapeDisplayBuildercreate_Router* hkMemoryRouter_getInstance();
+struct hkpUserShapeDisplayBuildercreate_RefObj
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    S_00ddfcd0_RefObj() throw()
+    hkpUserShapeDisplayBuildercreate_RefObj() throw()
     {
         m_sReferenceCount = 1;
     }
-    virtual ~S_00ddfcd0_RefObj() throw()
+    virtual ~hkpUserShapeDisplayBuildercreate_RefObj() throw()
     {}
     void* operator new(unsigned int nbytes)
     {
-        S_00ddfcd0_RefObj* b = static_cast<S_00ddfcd0_RefObj*>(hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(nbytes));
+        hkpUserShapeDisplayBuildercreate_RefObj* b = static_cast<hkpUserShapeDisplayBuildercreate_RefObj*>(hkMemoryRouter_getInstance()->heap().AllocateMemoryBlock(nbytes));
         b->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return b;
     }
     void operator delete(void*)
     {}
 };
-struct S_00ddfcd0_Array
+struct hkpUserShapeDisplayBuildercreate_Array
 {
     void* m_data;
     int m_iElementCount;
     int m_iCapacityState;
-    S_00ddfcd0_Array() throw() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
+    hkpUserShapeDisplayBuildercreate_Array() throw() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
     {}
 };
-struct S_00ddfcd0_Obj : S_00ddfcd0_RefObj
+struct hkpUserShapeDisplayBuilder : hkpUserShapeDisplayBuildercreate_RefObj
 {
-    S_00ddfcd0_Array m_ppData;
-    S_00ddfcd0_Obj() throw()
+    hkpUserShapeDisplayBuildercreate_Array m_ppData;
+    hkpUserShapeDisplayBuilder() throw()
     {}
-    virtual ~S_00ddfcd0_Obj() throw();
+    virtual ~hkpUserShapeDisplayBuilder() throw();
 };
-S_00ddfcd0_RefObj* hkpUserShapeDisplayBuildercreate();
+hkpUserShapeDisplayBuildercreate_RefObj* hkpUserShapeDisplayBuildercreate();
 
 #include <xmmintrin.h>
 struct __declspec(align(16)) Mat4

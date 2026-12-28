@@ -28,13 +28,13 @@ __forceinline hkThreadMemory* getThreadMemory() throw()
 {
     return (hkThreadMemory*)hkMemoryRouter_getInstance();
 }
-void __cdecl FUN_00c90940(void* mem, void* array, int sizeElem) throw();
+void __cdecl reserveMore(void* mem, void* array, int sizeElem) throw();
 void __cdecl hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeElem) throw();
-extern const float DAT_01016248;
-extern const float DAT_01017718;
-extern const float DAT_01011d78;
-extern const __m128 DAT_010c71a0;
-extern const __m128 DAT_010c71e0;
+extern const float kFloat_0p5_01016248;
+extern const float kFloat_3_01017718;
+extern const float g_fZeroE36120_01011d78;
+extern const __m128 kDisplayUnitAxisZ;
+extern const __m128 g_rotationOffset_010c71e0;
 
 __forceinline hkSimdReal::hkSimdReal() {}
 __forceinline hkSimdReal::hkSimdReal(float x)
@@ -78,7 +78,7 @@ __forceinline void hkVector4::setAddMul4(const hkVector4& a, const hkVector4& b,
 }
 __forceinline void hkVector4::SetTransformedPoint(const hkTransform& t, const hkVector4& v)
 {
-    setTransformedPos_00c7f640(t, v);
+    SetTransformedPoint_00c7f640(t, v);
 }
 static __forceinline void capsuleMul4(hkVector4& vector, float s) throw()
 {
@@ -125,15 +125,15 @@ __forceinline void hkVector4::setCross(const hkVector4& a, const hkVector4& b)
     m_vComponents = _mm_sub_ps(_mm_mul_ps(a1, b1), _mm_mul_ps(a2, b2));
 }
 // local form of hkQuaternion: 0x00da16d0 needs the aligned m_vec type and no-throw call surface; canonical form changes size/scheduling (3603 vs 3551 bytes).
-struct __declspec(align(16)) GeometryQuaternionLocal_00da16d0
+struct __declspec(align(16)) hkQuaternion_GeometryQuaternionLocal
 {
     hkVector4 m_vec;
     void hkQuaternion_setAxisAngle(const hkVector4& axis, float angle) throw();
 };
-__forceinline void hkVector4::SetRotatedDirection(const GeometryQuaternionLocal_00da16d0& q, const hkVector4& v)
+__forceinline void hkVector4::SetRotatedDirection(const hkQuaternion_GeometryQuaternionLocal& q, const hkVector4& v)
 {
     hkVector4 offset;
-    offset.m_vComponents = DAT_010c71e0;
+    offset.m_vComponents = g_rotationOffset_010c71e0;
     hkVector4 real;
     real.m_vComponents = _mm_shuffle_ps(q.m_vec.m_vComponents, q.m_vec.m_vComponents, 0xff);
     hkVector4 factor;
@@ -149,11 +149,11 @@ __forceinline void hkVector4::SetRotatedDirection(const GeometryQuaternionLocal_
     result.addMul4(real, cross);
     setAdd4(result, result);
 }
-__forceinline void hkVector4::setRotatedCached(const GeometryQuaternionLocal_00da16d0& q, const hkVector4& v, const __m128& yz,
+__forceinline void hkVector4::setRotatedCached(const hkQuaternion_GeometryQuaternionLocal& q, const hkVector4& v, const __m128& yz,
                                                const __m128& zx) throw()
 {
     hkVector4 offset;
-    offset.m_vComponents = DAT_010c71e0;
+    offset.m_vComponents = g_rotationOffset_010c71e0;
     hkVector4 real;
     real.m_vComponents = _mm_shuffle_ps(q.m_vec.m_vComponents, q.m_vec.m_vComponents, 0xff);
     hkVector4 factor;
@@ -184,7 +184,7 @@ __forceinline void hkRotation::setIdentity()
 }
 __forceinline hkTransform::hkTransform() {}
 
-// FUN_00da16d0 reads its arrays through this plain layout view of hkArray (m_data, size, capacityAndFlags),
+// createCapsuleGeometry reads its arrays through this plain layout view of hkArray (m_data, size, capacityAndFlags),
 // reinterpreted straight from hkGeometry's hkArray members: any derived-to-hkArrayBase conversion in the body makes VC9
 // order two hoisted unitX shuffles of the bottom-hemisphere loop the other way round (4 bytes at +2033).
 template <typename T> struct CapsuleArrayView
@@ -215,7 +215,7 @@ template <typename T> static __forceinline void addBack(CapsuleArrayView<T>& arr
 {
     hkThreadMemory* memory = getThreadMemory();
     if (array.m_iElementCount == (array.m_iCapacityState & 0x3fffffff))
-        FUN_00c90940(memory->m_pMemoryAllocator, &array, sizeof(T));
+        reserveMore(memory->m_pMemoryAllocator, &array, sizeof(T));
     fillOne(array.m_data + array.m_iElementCount, 1, val);
     ++array.m_iElementCount;
 }
@@ -280,7 +280,7 @@ static __forceinline void appendCapsuleEnd(hkGeometry* geom, int numSides, int s
     }
 }
 // @fnv 0x00da16d0
-// src: XBOX_PDB 0x00da16d0
+// src: XBOX_RETAIL_PDB 0x00da16d0
 // pdb: hkGeometryUtils::createCapsuleGeometry | hkGeometryUtils.obj | retail, upstream name already matches, high
 // pdb params: start, end, radius, heightSamples, thetaSamples, transform, geometryOut
 // pdb locals: j, capsuleToLocal, currentBaseIndex, height, geom, binormalInGeom, axisNInGeom, normalInGeom, phiSamples, verts, tr, i, bottomInGeom, axisInGeom, axis, vert, topInGeom, canonicalZ, col0, rotation, col1, col2, toCentre, topElevation ...
@@ -298,7 +298,7 @@ void __cdecl hkGeometryUtils_createCapsuleGeometry(const hkVector4& start, const
     {
         axis.normalize3();
         hkVector4 zAxis;
-        zAxis.m_vComponents = DAT_010c71a0;
+        zAxis.m_vComponents = kDisplayUnitAxisZ;
         float dotZ = zAxis.dot3(axis);
         if (fabsf(dotZ) < 0.99999f)
         {
@@ -358,7 +358,7 @@ void __cdecl hkGeometryUtils_createCapsuleGeometry(const hkVector4& start, const
     for (i = halfSides - 1; i >= 0; --i)
     {
         float angle = (float)((float)i / (float)halfSides * 3.1415927410125732421875 * 0.5);
-        GeometryQuaternionLocal_00da16d0 qY;
+        hkQuaternion_GeometryQuaternionLocal qY;
         qY.hkQuaternion_setAxisAngle(negUnitY, angle);
         hkVector4 v3;
         v3.SetRotatedDirection(qY, unitX);
@@ -373,7 +373,7 @@ void __cdecl hkGeometryUtils_createCapsuleGeometry(const hkVector4& start, const
             for (; j < thetaSamples; ++j)
             {
                 float sideAngle = (float)((float)j / (float)thetaSamples * 3.1415927410125732421875 * 2.0);
-                GeometryQuaternionLocal_00da16d0 sideRotation;
+                hkQuaternion_GeometryQuaternionLocal sideRotation;
                 sideRotation.hkQuaternion_setAxisAngle(unitZ, sideAngle);
                 hkVector4 radial;
                 radial.setRotatedCached(sideRotation, v3, yz, zx);
@@ -392,7 +392,7 @@ void __cdecl hkGeometryUtils_createCapsuleGeometry(const hkVector4& start, const
         for (i = 0; i < thetaSamples; ++i)
         {
             float sideAngle = (float)((float)i / (float)thetaSamples * 3.1415927410125732421875 * 2.0);
-            GeometryQuaternionLocal_00da16d0 sideRotation;
+            hkQuaternion_GeometryQuaternionLocal sideRotation;
             sideRotation.hkQuaternion_setAxisAngle(unitZ, sideAngle);
             hkVector4 radial;
             radial.SetRotatedDirection(sideRotation, cylinderAxis);
@@ -410,14 +410,14 @@ void __cdecl hkGeometryUtils_createCapsuleGeometry(const hkVector4& start, const
     for (i = 0; i < halfSides; ++i)
     {
         float angle = (float)(-(float)i / (float)halfSides * 3.1415927410125732421875 * 0.5);
-        GeometryQuaternionLocal_00da16d0 qY;
+        hkQuaternion_GeometryQuaternionLocal qY;
         qY.hkQuaternion_setAxisAngle(negUnitY, angle);
         hkVector4 v3;
         v3.SetRotatedDirection(qY, unitX);
         for (j = 0; j < thetaSamples; ++j)
         {
             float sideAngle = (float)((float)j / (float)thetaSamples * 3.1415927410125732421875 * 2.0);
-            GeometryQuaternionLocal_00da16d0 sideRotation;
+            hkQuaternion_GeometryQuaternionLocal sideRotation;
             sideRotation.hkQuaternion_setAxisAngle(unitZ, sideAngle);
             hkVector4 radial;
             radial.SetRotatedDirection(sideRotation, v3);

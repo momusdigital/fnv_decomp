@@ -5,7 +5,7 @@
 class BaseForm_actor
 {
 public:
-    int FUN_00401170();
+    int GetFormType_00401170();
     unsigned int FormType();
     unsigned int GetFormType();
 };
@@ -226,17 +226,17 @@ struct FormType
 
 struct ProfileMarker
 {
-    void FUN_00483710();
+    void DoIdle_Class();
 };
 
 struct Clock
 {
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };
 
 struct ActorList
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     float GetTargetUpdateMult();
 };
 
@@ -281,7 +281,7 @@ struct Ragdoll
 
 struct AnimSequence
 {
-    float GetEndKeyTime_00508100();
+    float GetEndTime();
     void PathingLOSGridMap_SetSightRadius(float afTime);
 };
 
@@ -304,8 +304,8 @@ struct ChildPtr
 // Exe 0x00886cb0: unit-local ListNode view; declarations and layout are preserved.
 struct ActorListNodeView
 {
-    ChildPtr* FUN_006815c0();
-    ActorListNodeView* FUN_00726070();
+    ChildPtr* GetItem_Class_006815c0();
+    ActorListNodeView* BSstrcat_00726070();
 };
 
 struct ShaderProp
@@ -389,7 +389,7 @@ struct GeomData
     virtual void vz023();
     virtual void vz024();
     virtual int FUN_vt94();
-    ActorListNodeView* FUN_007d6bb0();
+    ActorListNodeView* GetTargetList();
     int bhkRigidBody_GetMotionType();
     void UpdateMatchingNodes(int apWorld);
     FormType bhkWorldObject_GetCollisionFilter();
@@ -407,19 +407,19 @@ struct FaceAnim
 };
 
 
-extern ProfileMarker DAT_011df69e;
-extern Clock DAT_011f6394;
-extern ActorList DAT_011f2250;
-extern Actor* DAT_011f21cc;
-extern Actor* DAT_011dea3c;
-extern NiPoint3 DAT_011f426c;
-extern NiPoint3 DAT_011a9484;
-extern CameraNode* DAT_011e07d4;
-extern CameraNode* DAT_011e07d0;
-extern int DAT_01267e64;
-extern int DAT_012683ec;
-extern const double DAT_01012060;
-extern const double DAT_01021798;
+extern ProfileMarker g_kUpdateMovementProfileMarker;
+extern Clock g_timeGlobal_011f6394_2;
+extern ActorList actorVats_011f2250;
+extern Actor* g_pkUAMVATSTarget_011f21cc;
+extern Actor* g_thePlayer_011dea3c_2;
+extern NiPoint3 ZERO_011f426c;
+extern NiPoint3 xkUp_011a9484;
+extern CameraNode* xpCameraA_011e07d4;
+extern CameraNode* xpCameraB_011e07d0;
+extern int g_kBlendCollisionRTTI9C_01267e64;
+extern int g_kOrientHingedBodyActionRTTI_012683ec;
+extern const double _gModifierZero_01012060;
+extern const double kDouble_1p25;
 
 float __cdecl BSFadeNode_GetFadeOutMultiplier(int aiSetting);
 LodManager* __cdecl BSShaderManager_GetAccumulator();
@@ -427,19 +427,19 @@ bool __cdecl Main_GetSceneIsComplex();
 void __cdecl bhkBlendController_DoKnockDown(NiNode* apObject, NiPoint3* arDirection, int abKill, float afTime, int abNoForce);
 const char* __cdecl FixedStrings_QBip01Yaw();
 const char* __cdecl FixedStrings_QBip01Pitch();
-NiAVObject* __cdecl BSUtilities_GetObjectByName_004ade00(NiNode* apScene, const char* apName);
+NiAVObject* __cdecl GetObjectByName_004ade00_2(NiNode* apScene, const char* apName);
 void* __cdecl NiObject_DynamicCast(int* apType, int aiObject);
 bool __cdecl bhkRigidBody_IsMotionTypeDynamic(int* areMotion);
 void __cdecl bhkWorld_SetMotion(NiAVObject* apObject, int aeType, int abRecurse, int abForce, int abAllowActivate);
 int __cdecl bhkWorld_Getbhk(int apWorld);
 void __cdecl bhkUtilFunctions_SetLayer(NiNode* apObject, int aeLayer);
 float __cdecl NiCos(float afValue);
-float __cdecl NiSin_005c53d0(float afValue);
+float __cdecl NiSin(float afValue);
 void __cdecl BSClamp_float(float* apValue, float afMin, float afMax);
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
-FaceAnim* __stdcall FUN_004537b0(Actor* apActor, NiAVObject* apObject);
+FaceAnim* __stdcall GetInstance_004537b0(Actor* apActor, NiAVObject* apObject);
 void __cdecl SetTlsValueAndReset(NiAVObject* apObject, int aeMode);
-NiPoint3 __cdecl FUN_004a3760(float afScale, const NiPoint3& arPoint);
+NiPoint3 __cdecl ComputePositionAtTime_004a3760(float afScale, const NiPoint3& arPoint);
 
 
 }
@@ -447,25 +447,25 @@ NiPoint3 __cdecl FUN_004a3760(float afScale, const NiPoint3& arPoint);
 using namespace ActorUpdate3D;
 
 // @fnv 0x00886cb0
-// src: XBOX_PDB 0x00886cb0
+// src: XBOX_DEBUG_PDB 0x00886cb0
 // pdb: Actor::UpdateMovement | Actor.obj | debug, object-file gap fill, medium
 // pdb params: afDelta, abSleeping
 // pdb locals: fdelta, pcharController, pparent, delta, imoveMode, panim, rot, pbound3d, pfade, fdistance, playerEye, paccum, bound, bfar, ffadeNodeDist, runtest, p3dObj, bshouldHaveRagDoll, pcreature, dr, pseq, ppivot, baddHavokChangeFlag, proot ...
-void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
+void Actor::Actor_UpdateMovement(float afDelta, int aiUnused)
 {
-    DAT_011df69e.FUN_00483710();
+    g_kUpdateMovementProfileMarker.DoIdle_Class();
     float fTimeSinceScaleStart = afDelta;
-    if (fTimeSinceScaleStart == DAT_01012060 && !FUN_00931850())
+    if (fTimeSinceScaleStart == _gModifierZero_01012060 && !GetCurrentProcessLevel_00931850())
     {
-        if (DAT_011f2250.FUN_0044ddc0() == 4 && this == DAT_011f21cc)
-            fTimeSinceScaleStart = DAT_011f6394.FUN_0084d030() * DAT_011f2250.GetTargetUpdateMult();
+        if (actorVats_011f2250.GetFlags_0044ddc0_2() == 4 && this == g_pkUAMVATSTarget_011f21cc)
+            fTimeSinceScaleStart = g_timeGlobal_011f6394_2.BSPerformanceTimer_Start() * actorVats_011f2250.GetTargetUpdateMult();
         else
-            fTimeSinceScaleStart = DAT_011f6394.FUN_0084d030();
+            fTimeSinceScaleStart = g_timeGlobal_011f6394_2.BSPerformanceTimer_Start();
     }
     UpdateFlag800State();
-    if (this != DAT_011dea3c)
+    if (this != g_thePlayer_011dea3c_2)
     {
-        NiPoint3 kTarget = DAT_011f426c;
+        NiPoint3 kTarget = ZERO_011f426c;
         int iTargetFlags = 0;
         if (!FUN_vt4b4() && !GetKnockedDownMovementDelta(&kTarget))
         {
@@ -477,40 +477,40 @@ void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
                     pMover->GetMovement(&kTarget, this, 0, 1);
             }
         }
-        LookTarget* pLook = FUN_008d6f30();
-        if (pLook && pLook->TESObjectCELL_GetAttached() && !DAT_011dea3c->FUN_0094df60())
+        LookTarget* pLook = GetParentCell_008d6f30_2();
+        if (pLook && pLook->TESObjectCELL_GetAttached() && !g_thePlayer_011dea3c_2->IsSleepingOrResting_0094df60())
         {
             Move(fTimeSinceScaleStart, &kTarget, iTargetFlags);
         }
         else
         {
             NiMatrix3 kRotate;
-            kRotate.MakeZRotation(FUN_00430830()->z);
-            TESObjectREFR_SetLocationOnReference(static_cast<const Actor*>(this)->GetPos()->FUN_00439e90(static_cast<const NiMatrix3&>(kRotate).operator*(kTarget)));
+            kRotate.MakeZRotation(GetAngleOnReference_00430830()->z);
+            TESObjectREFR_SetLocationOnReference(static_cast<const Actor*>(this)->GetPos()->ProjectileLaunched_00439e90(static_cast<const NiMatrix3&>(kRotate).operator*(kTarget)));
         }
     }
     if (Actor_IsInCombat())
         UpdateControllerFlag();
     CombatController* pCombat = pCurrentProcess ? ((Process*)pCurrentProcess)->FUN_vt28c() : 0;
-    if (this != DAT_011dea3c)
+    if (this != g_thePlayer_011dea3c_2)
     {
         NiNode* p3D = GetNiNode();
-        if (this != DAT_011dea3c && p3D)
+        if (this != g_thePlayer_011dea3c_2 && p3D)
         {
             NiPoint3 kCameraPos;
-            if (DAT_011dea3c->PlayerCharacter_Is3rdPerson() && DAT_011e07d4)
-                kCameraPos = *DAT_011e07d4->NiAVObject_GetWorldTranslate();
-            else if (DAT_011e07d0)
-                kCameraPos = *DAT_011e07d0->NiAVObject_GetWorldTranslate();
+            if (g_thePlayer_011dea3c_2->PlayerCharacter_Is3rdPerson() && xpCameraA_011e07d4)
+                kCameraPos = *xpCameraA_011e07d4->NiAVObject_GetWorldTranslate();
+            else if (xpCameraB_011e07d0)
+                kCameraPos = *xpCameraB_011e07d0->NiAVObject_GetWorldTranslate();
             else
-                kCameraPos = DAT_011dea3c->FUN_00436aa0()->FUN_00439e90(
-                    FUN_004a3760(DAT_011dea3c->Actor_GetEyeLevel(), DAT_011a9484));
+                kCameraPos = g_thePlayer_011dea3c_2->GetAddTopicList_00436aa0()->ProjectileLaunched_00439e90(
+                    ComputePositionAtTime_004a3760(g_thePlayer_011dea3c_2->Actor_GetEyeLevel(), xkUp_011a9484));
             // Preserve the original trivial snapshot copy of the bound.
             __declspec(align(4)) unsigned char boundStorage[sizeof(NiBound)];
             memcpy(boundStorage, p3D->NiAVObject_GetWorldBound(), sizeof(boundStorage));
             float fDistance =
-                kCameraPos.SubtractIntoVector(*reinterpret_cast<NiBound*>(boundStorage)->FUN_006815c0()).FUN_00457990() -
-                reinterpret_cast<NiBound*>(boundStorage)->FUN_0084d030() * DAT_01021798;
+                kCameraPos.SubtractIntoVector(*reinterpret_cast<NiBound*>(boundStorage)->GetItem_Class_006815c0()).Length_00457990() -
+                reinterpret_cast<NiBound*>(boundStorage)->BSPerformanceTimer_Start() * kDouble_1p25;
             bool bFar = false;
             NiObject* pFade = reinterpret_cast<NiObject*>(p3D->IsFadeNode());
             if (pFade)
@@ -521,8 +521,8 @@ void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
             LodManager* pLod = BSShaderManager_GetAccumulator();
             if (pLod && pLod->GetStringAtOffset13C())
             {
-                bool bVisible = bFar ? false : fDistance > DAT_01012060;
-                pLod->UpdateOrAddItem(GetHavokWorldObjectCountInSceneGraph_0084e3a0(), reinterpret_cast<NiBound*>(boundStorage), bVisible);
+                bool bVisible = bFar ? false : fDistance > _gModifierZero_01012060;
+                pLod->UpdateOrAddItem(GetFormID_0084e3a0_2(), reinterpret_cast<NiBound*>(boundStorage), bVisible);
             }
             if (pCombat)
                 pCombat->bhkCharacterController_SetFarAway(bFar);
@@ -530,22 +530,22 @@ void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
     }
     if (pCombat)
         pCombat->bhkCharacterController_SetQuickSimulate(Main_GetSceneIsComplex());
-    if (bDeadFlag && FUN_008d8520())
+    if (bDeadFlag && BSShaderNoLightingProperty_GetBaseTexture())
     {
         NiNode* pRoot = TESObjectREFR_Get3D();
         if (pRoot)
         {
             bool bUpright = true;
             Actor* pCreature = 0;
-            if (((BaseForm_actor*)BGSSaveFormBuffer_GetForm())->FUN_00401170() == 0x2b)
+            if (((BaseForm_actor*)BGSSaveFormBuffer_GetForm())->GetFormType_00401170() == 0x2b)
                 pCreature = this;
             if (pCreature && !pCreature->FUN_vt38c())
                 bUpright = false;
             if (m_pRagdollController && ((Havok*)m_pRagdollController)->bhkRagdollController_QRagdollAnimEnable())
                 ((Havok*)m_pRagdollController)->bhkRagdollController_DisableRagdollAnim(1);
             if (pPenetrationDetection)
-                ((Ragdoll*)pPenetrationDetection)->bhkRagdollPenetrationUtil_Initialize(pRoot, FUN_00931ed0().CFilter_GetGroup());
-            FUN_008a1800(1);
+                ((Ragdoll*)pPenetrationDetection)->bhkRagdollPenetrationUtil_Initialize(pRoot, MobileObject_DeleteCurrentProcess().CFilter_GetGroup());
+            Actor_SetLifeState(1);
             Unk_A8();
             if (bUpright)
             {
@@ -566,8 +566,8 @@ void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
                     AnimSequence* pSequence = pAnim->Animation_GetCurrentSequence(1);
                     if (pSequence)
                     {
-                        pSequence->PathingLOSGridMap_SetSightRadius(pSequence->GetEndKeyTime_00508100());
-                        pAnim->Animation_Update(this, 0.0f, pSequence->GetEndKeyTime_00508100());
+                        pSequence->PathingLOSGridMap_SetSightRadius(pSequence->GetEndTime());
+                        pAnim->Animation_Update(this, 0.0f, pSequence->GetEndTime());
                         pAnim->Animation_UpdateMovement(this);
                     }
                     TryMakeTargetThing();
@@ -579,16 +579,16 @@ void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
     if (GetTurretBehavior() && !HasHealth(0) && !Actor_IsUnConscious())
     {
         NiNode* pFaceRoot = GetNiNode();
-        NiAVObject* pObject = BSUtilities_GetObjectByName_004ade00(pFaceRoot, FixedStrings_QBip01Yaw());
+        NiAVObject* pObject = GetObjectByName_004ade00_2(pFaceRoot, FixedStrings_QBip01Yaw());
         bool bChanged = false;
         if (pObject)
         {
             NiObject* iObject = pObject->NiAVObject_GetCollisionObject();
-            Geometry* m_pShaderGeometry = (Geometry*)NiObject_DynamicCast(&DAT_01267e64, (int)pObject->NiAVObject_GetCollisionObject());
+            Geometry* m_pShaderGeometry = (Geometry*)NiObject_DynamicCast(&g_kBlendCollisionRTTI9C_01267e64, (int)pObject->NiAVObject_GetCollisionObject());
             if (m_pShaderGeometry)
             {
                 GeomData* pData = m_pShaderGeometry->bhkNiCollisionObject_GetWorldObject();
-                ActorListNodeView* pIter = pData->FUN_007d6bb0();
+                ActorListNodeView* pIter = pData->GetTargetList();
                 int iSkin = pData->bhkRigidBody_GetMotionType();
                 if (!bhkRigidBody_IsMotionTypeDynamic(&iSkin))
                 {
@@ -601,35 +601,35 @@ void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
                 if (kType.CFilter_GetLayer() == 0x1d)
                     bhkUtilFunctions_SetLayer(pFaceRoot, 8);
                 pData->bhkRigidBody_SetActive(1);
-                while (pIter && pIter->FUN_006815c0()->Modelloader_GetReferencedThis())
+                while (pIter && pIter->GetItem_Class_006815c0()->Modelloader_GetReferencedThis())
                 {
                     FaceProp* pFace =
-                        (FaceProp*)NiObject_DynamicCast(&DAT_012683ec, (int)pIter->FUN_006815c0()->Modelloader_GetReferencedThis());
+                        (FaceProp*)NiObject_DynamicCast(&g_kOrientHingedBodyActionRTTI_012683ec, (int)pIter->GetItem_Class_006815c0()->Modelloader_GetReferencedThis());
                     if (pFace)
                     {
                         float fDesiredHeadingAngle = GetCurrentTargetDistance(0);
-                        AlignedRotation kRotationBasis(NiSin_005c53d0(fDesiredHeadingAngle), NiCos(fDesiredHeadingAngle), 0.0f, 0.0f);
+                        AlignedRotation kRotationBasis(NiSin(fDesiredHeadingAngle), NiCos(fDesiredHeadingAngle), 0.0f, 0.0f);
                         pFace->ForwardToScriptLocals(1);
                         pFace->bhkOrientHingedBodyAction_SetTargetDir(&kRotationBasis);
                         break;
                     }
-                    pIter = pIter->FUN_00726070();
+                    pIter = pIter->BSstrcat_00726070();
                 }
                 if (AILinearTaskThreadManager_ShouldQueue3DTask())
-                    FUN_004537b0(this, pObject)->SetPairIfEnabled();
+                    GetInstance_004537b0(this, pObject)->SetPairIfEnabled();
                 else
                     SetTlsValueAndReset(pObject, 2);
             }
         }
-        pObject = BSUtilities_GetObjectByName_004ade00(pFaceRoot, FixedStrings_QBip01Pitch());
+        pObject = GetObjectByName_004ade00_2(pFaceRoot, FixedStrings_QBip01Pitch());
         if (pObject)
         {
             NiObject* iObject = pObject->NiAVObject_GetCollisionObject();
-            Geometry* m_pShaderGeometry = (Geometry*)NiObject_DynamicCast(&DAT_01267e64, (int)pObject->NiAVObject_GetCollisionObject());
+            Geometry* m_pShaderGeometry = (Geometry*)NiObject_DynamicCast(&g_kBlendCollisionRTTI9C_01267e64, (int)pObject->NiAVObject_GetCollisionObject());
             if (m_pShaderGeometry)
             {
                 GeomData* pData = m_pShaderGeometry->bhkNiCollisionObject_GetWorldObject();
-                ActorListNodeView* pIter = pData->FUN_007d6bb0();
+                ActorListNodeView* pIter = pData->GetTargetList();
                 int iSkin = pData->bhkRigidBody_GetMotionType();
                 if (!bhkRigidBody_IsMotionTypeDynamic(&iSkin))
                 {
@@ -642,9 +642,9 @@ void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
                 if (kType.CFilter_GetLayer() == 0x1d)
                     bhkUtilFunctions_SetLayer(pFaceRoot, 8);
                 pData->bhkRigidBody_SetActive(1);
-                while (pIter && pIter->FUN_006815c0()->Modelloader_GetReferencedThis())
+                while (pIter && pIter->GetItem_Class_006815c0()->Modelloader_GetReferencedThis())
                 {
-                    PropertyHolder* pProps = (PropertyHolder*)pIter->FUN_006815c0()->Modelloader_GetReferencedThis();
+                    PropertyHolder* pProps = (PropertyHolder*)pIter->GetItem_Class_006815c0()->Modelloader_GetReferencedThis();
                     ShaderProp* pShader = pProps->FUN_vt44();
                     if (pShader)
                     {
@@ -655,10 +655,10 @@ void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
                         pShader->bhkLimitedHingeConstraint_SetMotorTargetAngle(fScale);
                         break;
                     }
-                    pIter = pIter->FUN_00726070();
+                    pIter = pIter->BSstrcat_00726070();
                 }
                 if (AILinearTaskThreadManager_ShouldQueue3DTask())
-                    FUN_004537b0(this, pObject)->SetPairIfEnabled();
+                    GetInstance_004537b0(this, pObject)->SetPairIfEnabled();
                 else
                     SetTlsValueAndReset(pObject, 2);
             }
@@ -666,34 +666,34 @@ void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
         if (bChanged)
             MarkAsModified(4);
     }
-    DAT_011df69e.FUN_00483710();
+    g_kUpdateMovementProfileMarker.DoIdle_Class();
 }
 
-extern const char DAT_0102fdc8[];
+extern const char str_Lily[];
 struct P164Flags
 {
     unsigned int value;
-    bool FUN_004280f0(unsigned int);
+    bool Test_004280f0(unsigned int);
 };
 struct P164Buffer
 {
     virtual unsigned char GetVersion();
     void LoadData(void*, unsigned int);
-    void FUN_008648e0(void*);
-    unsigned int FUN_008648a0();
-    unsigned int FUN_00864a60();
-    P164Flags FUN_00428110();
+    void BGSLoadGameBuffer_LoadFormID(void*);
+    unsigned int LoadFormID();
+    unsigned int LoadVariableSizedValue();
+    P164Flags GetChangeFlags_00428110();
 };
 struct P164Item
 {
-    TESForm* FUN_0044ddc0();
+    TESForm* GetFlags_0044ddc0_2();
     ~P164Item();
 };
 struct P164Inventory
 {
     P164Item* InventoryChanges_GetWornItem(unsigned int, int);
 };
-P164Inventory* __cdecl FUN_004bf220(TESObjectREFR*);
+P164Inventory* __cdecl GetInventoryChanges(TESObjectREFR*);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 struct P164Modifier
 {
@@ -706,13 +706,13 @@ struct ActorListEntry
 };
 struct P164List
 {
-    void FUN_005ae3d0(ActorListEntry*&);
+    void AddHead_005ae3d0(ActorListEntry*&);
 };
 struct P164Clock
 {
     float ProcessLists_GetSystemTimeClock();
 };
-extern P164Clock DAT_011e0e80;
+extern P164Clock g_processLists_011e0e80_2;
 struct P164Biped
 {
     TESForm* BipedAnim_GetParent(int);
@@ -720,11 +720,11 @@ struct P164Biped
 // Declaration-only extension for load routines not yet exposed by the shared Actor header.
 struct ActorLoadGame : Actor
 {
-    void Actor_LoadGame_008ab3a0(P164Buffer*);
+    void Actor_LoadGame(P164Buffer*);
     void MobileObject_LoadGame(P164Buffer*);
     void Actor_SetActorRefEssential(bool);
     void SetFlag40000000(bool);
-    bool FUN_00566950();
+    bool IsPlayerTeammate();
     int GameSettingCollection_File();
 };
 struct P164Mover
@@ -1029,18 +1029,18 @@ struct P164Process
     virtual void Update(bool);
 };
 // @fnv 0x008ab3a0
-// src: XBOX_PDB 0x008ab3a0
+// src: XBOX_DEBUG_PDB 0x008ab3a0
 // pdb: Actor::LoadGame | Actor.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: eprevLifeState, clifestate, isaveGameCount, iloop, pmod, pinventory, pbipedAnim, icount, parts, i, pitemChange, pwornItem, ppartForm
-void ActorLoadGame::Actor_LoadGame_008ab3a0(P164Buffer* buffer)
+void ActorLoadGame::Actor_LoadGame(P164Buffer* buffer)
 {
     int oldState = GameSettingCollection_File();
     MobileObject_LoadGame(buffer);
     eLifeState = (ACTOR_LIFE_STATE)oldState;
     SetWalkRunFlagDirty();
     buffer->LoadData(&fLastUpdate, 4);
-    fLastUpdate = DAT_011e0e80.ProcessLists_GetSystemTimeClock() - fLastUpdate;
+    fLastUpdate = g_processLists_011e0e80_2.ProcessLists_GetSystemTimeClock() - fLastUpdate;
     buffer->LoadData(&bForceRun, 1);
     buffer->LoadData(&bForceSneak, 1);
     buffer->LoadData(&bProcessMe, 1);
@@ -1078,35 +1078,35 @@ void ActorLoadGame::Actor_LoadGame_008ab3a0(P164Buffer* buffer)
     }
     if (buffer->GetVersion() >= 13)
         buffer->LoadData(&iLastSeenTime, 4);
-    buffer->FUN_008648e0(&pMyKiller);
-    pTemplateActorBase = dynamic_cast<TESActorBase*>(TESForm_GetFormByNumericID(buffer->FUN_008648a0()));
-    buffer->FUN_008648e0(&pDialogueItemTarget);
-    if (buffer->FUN_00428110().FUN_004280f0(0x400))
+    buffer->BGSLoadGameBuffer_LoadFormID(&pMyKiller);
+    pTemplateActorBase = dynamic_cast<TESActorBase*>(TESForm_GetFormByNumericID(buffer->LoadFormID()));
+    buffer->BGSLoadGameBuffer_LoadFormID(&pDialogueItemTarget);
+    if (buffer->GetChangeFlags_00428110().Test_004280f0(0x400))
     {
         unsigned char lifeState = 0;
         buffer->LoadData(&lifeState, 1);
         eLifeState = (ACTOR_LIFE_STATE)lifeState;
     }
-    if (buffer->FUN_00428110().FUN_004280f0(0x80000))
+    if (buffer->GetChangeFlags_00428110().Test_004280f0(0x80000))
     {
-        unsigned int count = buffer->FUN_00864a60();
+        unsigned int count = buffer->LoadVariableSizedValue();
         for (unsigned int i = 0; i < count; ++i)
         {
             ActorListEntry* modifier = new ActorListEntry;
-            buffer->FUN_008648e0(&modifier->form);
+            buffer->BGSLoadGameBuffer_LoadFormID(&modifier->form);
             buffer->LoadData(modifier, 4);
-            ((P164List*)&DispModifierList)->FUN_005ae3d0(modifier);
+            ((P164List*)&DispModifierList)->AddHead_005ae3d0(modifier);
         }
     }
-    if (buffer->FUN_00428110().FUN_004280f0(0x800000))
+    if (buffer->GetChangeFlags_00428110().Test_004280f0(0x800000))
         ((P164Modifier*)&pPermanentModifiers)->LoadModifiers(buffer);
-    if (buffer->FUN_00428110().FUN_004280f0(0x400000))
+    if (buffer->GetChangeFlags_00428110().Test_004280f0(0x400000))
         ((P164Modifier*)&pBaseValueOverrides)->LoadModifiers(buffer);
     ((P164Mover*)pActorMover)->Load(buffer);
     if (Get3DSimple() && pCurrentProcess)
     {
         P164Biped* inventory = ((P164Biped*)GetValidBip01Names());
-        P164Inventory* biped = FUN_004bf220(this);
+        P164Inventory* biped = GetInventoryChanges(this);
         if (inventory && biped)
         {
             unsigned int slots[] = {0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
@@ -1115,10 +1115,10 @@ void ActorLoadGame::Actor_LoadGame_008ab3a0(P164Buffer* buffer)
             {
                 TESForm* current = inventory->BipedAnim_GetParent(slot);
                 P164Item* item = biped->InventoryChanges_GetWornItem(slot, 0);
-                TESForm* equipped = item ? item->FUN_0044ddc0() : 0;
+                TESForm* equipped = item ? item->GetFlags_0044ddc0_2() : 0;
                 if (current)
                 {
-                    if (((BaseForm_actor*)current)->FUN_00401170() == 12)
+                    if (((BaseForm_actor*)current)->GetFormType_00401170() == 12)
                         current = 0;
                     else if (current->Unk_3D())
                         current = 0;
@@ -1131,13 +1131,13 @@ void ActorLoadGame::Actor_LoadGame_008ab3a0(P164Buffer* buffer)
                 delete item;
             }
         }
-        else if (biped && IsCreature() && FUN_00566950() &&
-                 strstr(TESObjectREFR_GetFullName(), DAT_0102fdc8))
+        else if (biped && IsCreature() && IsPlayerTeammate() &&
+                 strstr(TESObjectREFR_GetFullName(), str_Lily))
         {
             P164Item* weapon = biped->InventoryChanges_GetWornItem(5, 0);
-            TESForm* weaponForm = weapon ? weapon->FUN_0044ddc0() : 0;
+            TESForm* weaponForm = weapon ? weapon->GetFlags_0044ddc0_2() : 0;
             if (((P164Process*)pCurrentProcess)->GetLoadedForm() &&
-                ((P164Process*)pCurrentProcess)->GetLoadedForm()->FUN_0044ddc0() != weaponForm)
+                ((P164Process*)pCurrentProcess)->GetLoadedForm()->GetFlags_0044ddc0_2() != weaponForm)
                 ((P164Process*)pCurrentProcess)->Update(true);
         }
     }

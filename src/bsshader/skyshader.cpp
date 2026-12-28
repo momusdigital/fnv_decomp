@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define DestroyIfFlagged DestroyIfFlagged_fnv_00b8a360
+#define DestroyIfFlagged DestroyIfFlagged_fnv
 
 #include "../../include/NiD3DGPUProgramCache.h"
 #include "../../include/NiD3DPass.h"
@@ -55,11 +55,11 @@ void* __cdecl SkyShader_GetRTTI()
 }
 
 extern void __cdecl BSRenderState_SetAlphaBlendFunc(int, int, int);
-extern void __cdecl _FUN_00b98070(int, int);
+extern void __cdecl SetStencilEnable(int, int);
 
 
 // @fnv 0x00b8a1a0
-// src: COMMUNITY 0x00b8a1a0
+// src: XBOX_RETAIL_PDB 0x00b8a1a0
 // pdb: SkyShader::PostGeometry | SkyShader.obj | retail, upstream name already matches, high
 // pdb params: apState
 // pdb locals: pkSkyProp
@@ -72,27 +72,27 @@ void __stdcall SkyShader_PostGeometry(const NiPropertyState* apState)
 
     void* rendererSpecific = apState->m_aspProps[4];
     if (rendererSpecific && (*(unsigned char*)((char*)rendererSpecific + 0x18) & 1))
-        _FUN_00b98070(0, 0);
+        SetStencilEnable(0, 0);
 }
 
 struct S
 {
-    void FUN_00b88670();
+    void SkyShader_View();
     void* DestroyIfFlagged(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_00b88670, then frees this with _delete when bit 0 of a1 is set, and returns this.
+// Calls SkyShader_View, then frees this with _delete when bit 0 of a1 is set, and returns this.
 // @fnv 0x00b8a360
 // pdb: SkyShader::`scalar deleting destructor' | SkyShader.obj | retail, object-file gap fill, high
 void* S::DestroyIfFlagged(unsigned int auiFlags)
 {
-    FUN_00b88670();
+    SkyShader_View();
     if (auiFlags & 1)
         _delete(this, 0xf0);
     return this;
 }
 
-struct Struct00b884b0
+struct AttachAll_Struct
 {
     virtual void f0();
     virtual void f1();
@@ -176,7 +176,7 @@ struct Struct00b884b0
 // @fnv 0x00b884b0
 // pdb: SkyShader::ClearPassStages | SkyShader.obj | retail, object-file run extension, low
 // pdb locals: i
-void Struct00b884b0::AttachAll()
+void AttachAll_Struct::AttachAll()
 {
     void** p = m_aiIndexedValues;
     int n = 11;
@@ -255,19 +255,20 @@ struct ShaderBase
     int unk68;
 };
 
-struct FUN_00b88670 : ShaderBase
+struct SkyShader_View : ShaderBase
 {
     NiPointer<NiD3DPass> m_aspPasses[11];
     NiPointer<NiD3DPixelShader> m_aspPixelShaders[11];
     NiPointer<NiD3DPixelShader> m_aspVertexShaders[8];
-    virtual ~FUN_00b88670();
+    virtual ~SkyShader_View();
 };
 
 // Releases the shader's 11 pass pointers, 11 pixel shaders and 8 vertex shaders by assigning null to each NiPointer slot.
 // @fnv 0x00b88670
+// src: XBOX_DEBUG_PDB 0x00b88670
 // pdb: SkyShader::~SkyShader | SkyShader.obj | debug, call graph, medium
 // pdb locals: i
-FUN_00b88670::~FUN_00b88670()
+SkyShader_View::~SkyShader_View()
 {
     unsigned int i;
     for (i = 0; i < 11; i++)
@@ -278,7 +279,7 @@ FUN_00b88670::~FUN_00b88670()
         m_aspVertexShaders[i] = 0;
 }
 
-extern unsigned int DAT_011f91e4;
+extern unsigned int g_iSh651Pass;
 struct Dev_Stand
 {
     void* unk00;
@@ -304,7 +305,7 @@ struct Mgr_Stand
     void* unk20;
     Pair_Stand* m_24;
 };
-extern Mgr_Stand* DAT_0126f74c;
+extern Mgr_Stand* g_pCurrentShaderObject_0126f74c;
 struct Node_Stand
 {
     virtual void f00();
@@ -401,13 +402,13 @@ struct Holder_Stand
 };
 
 // @fnv 0x00b89cc0
-// src: COMMUNITY 0x00b89cc0
+// src: XBOX_RETAIL_PDB 0x00b89cc0
 // pdb: SkyShader::SetupGeometryTextures | SkyShader.obj | retail, upstream name already matches, high
 // pdb params: apState
 // pdb locals: ptex, pcurrentpass, ecurrentPass, pprop, pstage
 void __stdcall SkyShader_SetupGeometryTextures(Holder_Stand* apState)
 {
-    Mgr_Stand* mgr = DAT_0126f74c;
+    Mgr_Stand* mgr = g_pCurrentShaderObject_0126f74c;
     Node_Stand* esi = apState->m_0c;
     if (esi->m_70 != 0)
     {
@@ -417,7 +418,7 @@ void __stdcall SkyShader_SetupGeometryTextures(Holder_Stand* apState)
         reinterpret_cast<NiD3DPass*>(d)->ApplyRenderStateChanges(false);
     }
     void* val;
-    unsigned int v = DAT_011f91e4;
+    unsigned int v = g_iSh651Pass;
     if (esi->m_80 != 0)
     {
         val = esi->m_80;
@@ -445,14 +446,14 @@ void __stdcall SkyShader_SetupGeometryTextures(Holder_Stand* apState)
 }
 
 class NiD3DVertexShader;
-namespace fnv_00b8a1f0 {
+namespace fnv_SkyShader {
 
-// Unit-local view of NiPointer for 0x00b8a1f0 (namespace fnv_00b8a1f0): built on the shared NiPointer, that code does not compile or does not match.
-template <class T> class NiPointer_00b8a1f0
+// Unit-local view of NiPointer for 0x00b8a1f0 (namespace fnv_SkyShader): built on the shared NiPointer, that code does not compile or does not match.
+template <class T> class SkyShader_NiPointer
 {
   public:
-    NiPointer_00b8a1f0();
-    ~NiPointer_00b8a1f0();
+    SkyShader_NiPointer();
+    ~SkyShader_NiPointer();
     T* m_pObject;
 };
 
@@ -497,20 +498,21 @@ struct ShaderBase
     int unk64;
 };
 
-struct FUN_00b8a1f0 : ShaderBase
+struct SkyShader_Class : ShaderBase
 {
-    FUN_00b8a1f0();
-    virtual ~FUN_00b8a1f0();
+    SkyShader_Class();
+    virtual ~SkyShader_Class();
     unsigned int m_uiPassCount;
-    NiPointer_00b8a1f0<NiD3DPass> m_aspPasses[11];
-    NiPointer_00b8a1f0<NiD3DPixelShader> m_aspPixelShaders[11];
-    NiPointer_00b8a1f0<NiD3DVertexShader> m_aspVertexShaders[8];
+    SkyShader_NiPointer<NiD3DPass> m_aspPasses[11];
+    SkyShader_NiPointer<NiD3DPixelShader> m_aspPixelShaders[11];
+    SkyShader_NiPointer<NiD3DVertexShader> m_aspVertexShaders[8];
 };
 
 // Initializes the shader: sets m_uiPassCount to 11, resets the global colors to g_kDefaultColor, and sets unk24 to true.
 // @fnv 0x00b8a1f0
+// src: XBOX_RETAIL_PDB 0x00b8a1f0
 // pdb: SkyShader::SkyShader | SkyShader.obj | retail, call graph, high
-FUN_00b8a1f0::FUN_00b8a1f0()
+SkyShader_Class::SkyShader_Class()
 {
     m_uiPassCount = 11;
     g_kColorD = g_kDefaultColor;
@@ -522,9 +524,9 @@ FUN_00b8a1f0::FUN_00b8a1f0()
     g_kColorG = g_kDefaultColor;
     unk24 = true;
 }
-}  // namespace fnv_00b8a1f0
+}  // namespace fnv_SkyShader
 
-extern void* g_011f9508;
+extern void* g_pkRenderer_011f9508;
 void* __cdecl NiDX9ShaderDeclaration_Create(void*, int, int);
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 
@@ -585,7 +587,7 @@ struct SpawnedObject
     {
         return Object_DispatchCommandFour(sz);
     }
-    void operator delete(void*)
+    void operator delete(void* memory, unsigned int size)
     {}
     virtual void v0();
     virtual void v1();
@@ -665,12 +667,12 @@ struct SpawnedObject
 };
 
 // @fnv 0x00b8a390
-// src: COMMUNITY 0x00b8a390
+// src: XBOX_RETAIL_PDB 0x00b8a390
 // pdb: SkyShader::CreateShader | SkyShader.obj | retail, upstream name already matches, high
 // pdb locals: spShaderDecl, pshader
 SpawnedObject* __cdecl SkyShader_CreateShader()
 {
-    SpawnedMgr* mgr = (SpawnedMgr*)NiDX9ShaderDeclaration_Create(g_011f9508, 3, 1);
+    SpawnedMgr* mgr = (SpawnedMgr*)NiDX9ShaderDeclaration_Create(g_pkRenderer_011f9508, 3, 1);
     mgr->v35(0, 0, 0, 2, 0);
     mgr->v35(1, 5, 4, 3, 0);
     mgr->v35(2, 7, 5, 1, 0);
@@ -874,9 +876,9 @@ struct ElemObj
     void __thiscall SetNodeValue(int a, int b, int c);
 };
 
-ElemObj* __cdecl FUN_00e7f5d0();
+ElemObj* __cdecl GetFreeRenderStateGroup();
 
-void __cdecl FUN_00e804d0(void*);
+void __cdecl CreateNewPass(void*);
 
 struct ClusterObj
 
@@ -1095,7 +1097,7 @@ static __forceinline void AddProp(ClusterObj*& slot, int t, int a)
 
     if (!cp->m_30)
 
-        cp->m_30 = FUN_00e7f5d0();
+        cp->m_30 = GetFreeRenderStateGroup();
 
     cp->m_30->SetNodeValue(t, a, 1);
 }
@@ -1103,15 +1105,16 @@ static __forceinline void AddProp(ClusterObj*& slot, int t, int a)
 static __forceinline void SetBlend(ClusterObj* cp, int source, int dest)
 {
     if (!cp->m_30)
-        cp->m_30 = FUN_00e7f5d0();
+        cp->m_30 = GetFreeRenderStateGroup();
     cp->m_30->SetNodeValue(0x13, source, 1);
     if (!cp->m_30)
-        cp->m_30 = FUN_00e7f5d0();
+        cp->m_30 = GetFreeRenderStateGroup();
     cp->m_30->SetNodeValue(0x14, dest, 1);
 }
 
 // Creates each shader pass object if missing, configures its properties and blend modes, then assigns its pixel and vertex shaders; returns true.
 // @fnv 0x00b887c0
+// src: XBOX_RETAIL_PDB 0x00b887c0
 // pdb: SkyShader::LoadStagesAndPasses | SkyShader.obj | retail, call graph, high
 // pdb locals: spStage
 bool ShaderPassBuilder::InitPasses()
@@ -1128,7 +1131,7 @@ bool ShaderPassBuilder::InitPasses()
 
     {
 
-        FUN_00e804d0(&pPass6c);
+        CreateNewPass(&pPass6c);
 
         AssignStageFromPool(stage.m_pObject);
 
@@ -1155,7 +1158,7 @@ bool ShaderPassBuilder::InitPasses()
 
     {
 
-        FUN_00e804d0(&pPass8c);
+        CreateNewPass(&pPass8c);
 
         AssignStageFromPool(stage.m_pObject);
 
@@ -1186,7 +1189,7 @@ bool ShaderPassBuilder::InitPasses()
 
     {
 
-        FUN_00e804d0(&pPass90);
+        CreateNewPass(&pPass90);
 
         AssignStageFromPool(stage.m_pObject);
 
@@ -1219,7 +1222,7 @@ bool ShaderPassBuilder::InitPasses()
 
     {
 
-        FUN_00e804d0(&pPass94);
+        CreateNewPass(&pPass94);
 
         AssignStageFromPool(stage.m_pObject);
 
@@ -1257,7 +1260,7 @@ bool ShaderPassBuilder::InitPasses()
 
     {
 
-        FUN_00e804d0(&pPass70);
+        CreateNewPass(&pPass70);
 
         AssignStageFromPool(stage.m_pObject);
 
@@ -1295,7 +1298,7 @@ bool ShaderPassBuilder::InitPasses()
 
     {
 
-        FUN_00e804d0(&pPass78);
+        CreateNewPass(&pPass78);
 
         AssignStageFromPool(stage.m_pObject);
 
@@ -1322,7 +1325,7 @@ bool ShaderPassBuilder::InitPasses()
 
     {
 
-        FUN_00e804d0(&pPass7c);
+        CreateNewPass(&pPass7c);
 
         AssignStageFromPool(stage.m_pObject);
 
@@ -1353,7 +1356,7 @@ bool ShaderPassBuilder::InitPasses()
 
     {
 
-        FUN_00e804d0(&c);
+        CreateNewPass(&c);
 
         AssignStageFromPool(stage.m_pObject);
 
@@ -1384,7 +1387,7 @@ bool ShaderPassBuilder::InitPasses()
 
     {
 
-        FUN_00e804d0(&pPass84);
+        CreateNewPass(&pPass84);
 
         AssignStageFromPool(stage.m_pObject);
 
@@ -1415,7 +1418,7 @@ bool ShaderPassBuilder::InitPasses()
 
     {
 
-        FUN_00e804d0(&val);
+        CreateNewPass(&val);
 
         AssignStageFromPool(stage.m_pObject);
 
@@ -1449,7 +1452,7 @@ bool ShaderPassBuilder::InitPasses()
 
     {
 
-        FUN_00e804d0(&pPass88);
+        CreateNewPass(&pPass88);
 
         AddProp(pPass88, 0xe, 0);
 
@@ -1487,10 +1490,10 @@ struct ConstantMapPointer
         }
     }
 };
-extern float DAT_011ff910;
-extern float DAT_011ff920;
-extern float DAT_011ff930;
-extern float DAT_011ff8c8;
+extern float g_kColorD_011ff910;
+extern float g_kColorE_011ff920;
+extern float g_kColorF_011ff930;
+extern float g_kColorG_011ff8c8;
 struct ConstantMapOwner
 {
     unsigned int unk00;
@@ -1571,47 +1574,44 @@ void ConstantMapOwner::SkyShader_CreateConstantMaps()
         vertexConstants = new NiD3DShaderConstantMap(reinterpret_cast<GraphicsRenderer*>(renderer), 0u);
         vertexConstants.object->SetConstant("WorldViewProjTranspose", 0x20000009, 0, 0, 4, 0, 0, 0, 0, 0);
         vertexConstants.object->SetConstant("WorldTranspose", 0x20000009, 0, 8, 4, 0, 0, 0, 0, 0);
-        vertexConstants.object->SetConstant("Color0", 0x10000007, 0, 4, 1, "", 16, 4, &DAT_011ff910, 0);
-        vertexConstants.object->SetConstant("Color1", 0x10000007, 0, 5, 1, "", 16, 4, &DAT_011ff920, 0);
-        vertexConstants.object->SetConstant("Color2", 0x10000007, 0, 6, 1, "", 16, 4, &DAT_011ff930, 0);
-        vertexConstants.object->SetConstant("eyepos", 0x10000007, 0, 7, 1, "", 16, 4, &DAT_011ff8c8, 0);
+        vertexConstants.object->SetConstant("Color0", 0x10000007, 0, 4, 1, "", 16, 4, &g_kColorD_011ff910, 0);
+        vertexConstants.object->SetConstant("Color1", 0x10000007, 0, 5, 1, "", 16, 4, &g_kColorE_011ff920, 0);
+        vertexConstants.object->SetConstant("Color2", 0x10000007, 0, 6, 1, "", 16, 4, &g_kColorF_011ff930, 0);
+        vertexConstants.object->SetConstant("eyepos", 0x10000007, 0, 7, 1, "", 16, 4, &g_kColorG_011ff8c8, 0);
         vertexConstants.object->SetConstant("Params", 0x10000004, 0, 12, 1, "", 4, 4, &unkE4, 0);
     }
 }
 
-struct Pool_b899a0
+struct MemoryManager_Pool
 {
     void* __thiscall Game_DoHeapAlloc(unsigned int size);
-    void __thiscall FUN_00aa3e90(void* p);
+    void __thiscall AcceptPointerArgument(void* p);
 };
-extern Pool_b899a0 DAT_011f6238;
-inline void* operator new[](unsigned int size, Pool_b899a0& pool)
-{
-    return pool.Game_DoHeapAlloc(size);
-}
-inline void operator delete[](void* p, Pool_b899a0& pool)
-{
-    pool.FUN_00aa3e90(p);
-}
-struct Pt3_b899a0
+extern MemoryManager_Pool g_memoryManager_011f6238_2;
+struct SkyShader_Pt3
 {
     float x;
     float y;
     float z;
-    Pt3_b899a0()
+    SkyShader_Pt3()
     {}
-    Pt3_b899a0(float _x, float _y, float _z) : x(_x), y(_y), z(_z)
+    SkyShader_Pt3(float _x, float _y, float _z) : x(_x), y(_y), z(_z)
     {}
 };
-struct Col_b899a0
+struct SkyShader_Col
 {
     float r;
     float g;
     float b;
     float a;
-    Col_b899a0();
+    SkyShader_Col();
+    static void* operator new[](unsigned int size)
+    {
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
+    }
+    static void operator delete[](void* memory);
 };
-extern Col_b899a0 DAT_011a9bd0;
+extern SkyShader_Col g_kDefaultColor_011a9bd0;
 // Geometry-data prefix: the sphere is at 0x10 (NiGeometryData::m_kBound), not at 0 as in Bound.
 struct SkyGeometryDataView
 {
@@ -1619,12 +1619,12 @@ struct SkyGeometryDataView
     int u04;
     int u08;
     int u0c;
-    Pt3_b899a0 m_kCenter;
+    SkyShader_Pt3 m_kCenter;
     float m_fBoundRadius;
 };
-struct Shape_b899a0 : NiRefObject
+struct SkyShader_Shape : NiRefObject
 {
-    Shape_b899a0(unsigned short usVertices, Pt3_b899a0* pkVertex, void* pkNormal, Col_b899a0* pkColor, void* pkTexture, unsigned short usNumTextureSets,
+    SkyShader_Shape(unsigned short usVertices, SkyShader_Pt3* pkVertex, void* pkNormal, SkyShader_Col* pkColor, void* pkTexture, unsigned short usNumTextureSets,
                  unsigned int eNBTMethod, unsigned short usTriangles, unsigned short* pusTriList);
     void* operator new(unsigned int size)
     {
@@ -1680,20 +1680,79 @@ struct Shape_b899a0 : NiRefObject
     int sbc;
     int sc0;
 };
-struct ShapePtr_b899a0
+struct ConstructTriShape_Shape : NiRefObject
 {
-    Shape_b899a0* m_p;
-    ShapePtr_b899a0(Shape_b899a0* p) : m_p(p)
+    ConstructTriShape_Shape(unsigned short usVertices, SkyShader_Pt3* pkVertex, void* pkNormal, SkyShader_Col* pkColor, void* pkTexture, unsigned short usNumTextureSets,
+                 unsigned int eNBTMethod, unsigned short usTriangles, unsigned short* pusTriList);
+    void* operator new(unsigned int size)
+    {
+        return Object_DispatchCommandFour(size);
+    }
+    void operator delete(void*, unsigned int size)
+    {}
+    int s08;
+    int s0c;
+    int s10;
+    int s14;
+    int s18;
+    int s1c;
+    int s20;
+    int s24;
+    int s28;
+    int s2c;
+    int s30;
+    int s34;
+    int s38;
+    int s3c;
+    int s40;
+    int s44;
+    int s48;
+    int s4c;
+    int s50;
+    int s54;
+    int s58;
+    int s5c;
+    int s60;
+    int s64;
+    int s68;
+    int s6c;
+    int s70;
+    int s74;
+    int s78;
+    int s7c;
+    int s80;
+    int s84;
+    int s88;
+    int s8c;
+    int s90;
+    int s94;
+    int s98;
+    int s9c;
+    int sa0;
+    int sa4;
+    int sa8;
+    int sac;
+    int sb0;
+    int sb4;
+    SkyGeometryDataView* m_spGeometryData;
+    int sbc;
+    int sc0;
+};
+
+struct SkyShader_ShapePtr
+{
+    SkyShader_Shape* m_p;
+    SkyShader_ShapePtr(SkyShader_Shape* p) : m_p(p)
     {
         if (m_p)
             InterlockedIncrement(reinterpret_cast<long volatile*>(&m_p->m_uiRefCount));
     }
-    ~ShapePtr_b899a0()
+    ~SkyShader_ShapePtr()
     {
         if (m_p)
             m_p->DecRefCount();
     }
-    void operator=(const ShapePtr_b899a0& o)
+    void operator=(const SkyShader_ShapePtr& o)
     {
         if (m_p != o.m_p)
         {
@@ -1704,16 +1763,16 @@ struct ShapePtr_b899a0
                 InterlockedIncrement(reinterpret_cast<long volatile*>(&m_p->m_uiRefCount));
         }
     }
-    Shape_b899a0* operator->() const
+    SkyShader_Shape* operator->() const
     {
         return m_p;
     }
-    operator Shape_b899a0*() const
+    operator SkyShader_Shape*() const
     {
         return m_p;
     }
 };
-struct Shell_b899a0
+struct BSShaderData_View
 {
     int f00;
     int f04;
@@ -1760,41 +1819,42 @@ struct Shell_b899a0
     int fac;
     int fb0;
     int fb4;
-    void FUN_00baf3c0();
-    void BSShaderData_Convert(Shape_b899a0* obj, unsigned int flag);
+    void BSShaderData();
+    void BSShaderData_Convert(SkyShader_Shape* obj, unsigned int flag);
 };
 // Allocates a 4-vertex quad shape with two triangles, sets its bound to origin with radius 1000, and stores it in rspOut.
 // @fnv 0x00b899a0
-// src: COMMUNITY 0x00b899a0
+// src: XBOX_RETAIL_PDB 0x00b899a0
 // pdb: SkyShader::CreateSkyQuad | SkyShader.obj | retail, upstream name already matches, high
 // pdb params: aspTriShape
 // pdb locals: pvert, pRes, pcolors, pconn, bound, bsshaderdata
-void __cdecl SkyShader_CreateSkyQuad(ShapePtr_b899a0& aspTriShape)
+void __cdecl SkyShader_CreateSkyQuad(SkyShader_ShapePtr& aspTriShape)
 {
-    Pt3_b899a0* pkVerts = (Pt3_b899a0*)DAT_011f6238.Game_DoHeapAlloc(0x30);
-    pkVerts[0] = Pt3_b899a0(-1.0f, -1.0f, 0.999999f);
-    pkVerts[1] = Pt3_b899a0(1.0f, -1.0f, 0.999999f);
-    pkVerts[2] = Pt3_b899a0(1.0f, 1.0f, 0.999999f);
-    pkVerts[3] = Pt3_b899a0(-1.0f, 1.0f, 0.999999f);
-    unsigned short* pusTris = (unsigned short*)DAT_011f6238.Game_DoHeapAlloc(0xc);
+    SkyShader_Pt3* pkVerts = (SkyShader_Pt3*)g_memoryManager_011f6238_2.Game_DoHeapAlloc(0x30);
+    pkVerts[0] = SkyShader_Pt3(-1.0f, -1.0f, 0.999999f);
+    pkVerts[1] = SkyShader_Pt3(1.0f, -1.0f, 0.999999f);
+    pkVerts[2] = SkyShader_Pt3(1.0f, 1.0f, 0.999999f);
+    pkVerts[3] = SkyShader_Pt3(-1.0f, 1.0f, 0.999999f);
+    unsigned short* pusTris = (unsigned short*)g_memoryManager_011f6238_2.Game_DoHeapAlloc(0xc);
     pusTris[0] = 0;
     pusTris[1] = 1;
     pusTris[2] = 2;
     pusTris[3] = 3;
     pusTris[4] = 0;
     pusTris[5] = 2;
-    Col_b899a0* pkColors = new (DAT_011f6238) Col_b899a0[4];
+    // allow-raw-new: matches the original
+    SkyShader_Col* pkColors = new SkyShader_Col[4];
     for (unsigned int i = 0; i < 4; i++)
     {
-        Col_b899a0 kColor = DAT_011a9bd0;
+        SkyShader_Col kColor = g_kDefaultColor_011a9bd0;
         pkColors[i] = kColor;
     }
-    ShapePtr_b899a0 pShape = new Shape_b899a0(4, pkVerts, 0, pkColors, 0, 0, 0, 2, pusTris);
+    SkyShader_ShapePtr pShape = (SkyShader_Shape*)new ConstructTriShape_Shape(4, pkVerts, 0, pkColors, 0, 0, 0, 2, pusTris);
     SkyGeometryDataView* pkGeometryData = pShape->m_spGeometryData;
-    pkGeometryData->m_kCenter = Pt3_b899a0(0.0f, 0.0f, 0.0f);
+    pkGeometryData->m_kCenter = SkyShader_Pt3(0.0f, 0.0f, 0.0f);
     pkGeometryData->m_fBoundRadius = 1000.0f;
-    Shell_b899a0 kShell;
-    kShell.FUN_00baf3c0();
+    BSShaderData_View kShell;
+    kShell.BSShaderData();
     kShell.f00 = 6;
     kShell.f90 = 4;
     kShell.BSShaderData_Convert(pShape, 1);
@@ -1808,7 +1868,7 @@ struct Shader447
     bool SkyShader_ReloadShaders();
 };
 // @fnv 0x00b89960
-// src: COMMUNITY 0x00b89960
+// src: XBOX_RETAIL_PDB 0x00b89960
 // pdb: SkyShader::ReloadShaders | SkyShader.obj | retail, upstream name already matches, high
 bool Shader447::SkyShader_ReloadShaders()
 {
@@ -2138,18 +2198,18 @@ struct ManagerAccess
     int unk58;
     void* pass5c;
 };
-extern Geometry** DAT_011f91e0;
-extern unsigned int DAT_011f91e4;
-extern Bound DAT_011f4288;
-extern Camera* DAT_011f95d8;
-extern Vec4 DAT_011fa2a0;
-extern NiPoint3 DAT_011f474c;
+extern Geometry** g_pkSh651Pass;
+extern unsigned int g_iSh651Pass;
+extern Bound g_defaultBound;
+extern Camera* g_spShadowSceneCamera;
+extern Vec4 g_kBSOrigin_011fa2a0;
+extern NiPoint3 g_kWorldPositionOffset;
 extern float waterCameraZ;
-extern float DAT_011ff8b4[];
-extern const double runtimeInitializationDouble6;
-extern bool DAT_011F941E;
-extern float DAT_011ad87c;
-extern Vec4 DAT_011ff8e0, DAT_011ff8f0, DAT_011ff900;
+extern float g_afSkyVertexParams[];
+extern const double kDouble_7_01015a40;
+extern bool g_bNoSky;
+extern float fLumRamp_011ad87c;
+extern Vec4 g_kColorA_011ff8e0, g_kColorB_011ff8f0, g_kColorC_011ff900;
 struct Shader
 {
     int unk00;
@@ -2216,20 +2276,20 @@ struct Shader
 };
 // Sets up transform and shader uniforms from a RenderArg, then dispatches the geometry to the first and second render passes and signals the end device.
 // @fnv 0x00b89d80
-// src: COMMUNITY 0x00b89d80
+// src: XBOX_RETAIL_PDB 0x00b89d80
 // pdb: SkyShader::SetupGeometryConstants | SkyShader.obj | retail, upstream name already matches, high
 // pdb params: apState
 // pdb locals: auiCurrentPass, pgeometry, keyeposcol, keyepos, worldTransform, apRenderPass, worldBound, pbufferData, pskin, pkSkyProp, trans, currpos, pcam
 void Shader::SkyShader_SetupGeometryConstants(float apState)
 {
-    Vec4& out8c8 = *(Vec4*)&DAT_011ff8c8;
-    Vec4& out910 = *(Vec4*)&DAT_011ff910;
-    Vec4& out920 = *(Vec4*)&DAT_011ff920;
-    Vec4& out930 = *(Vec4*)&DAT_011ff930;
-    unsigned int mode = DAT_011f91e4;
-    Geometry* geometry = *DAT_011f91e0;
+    Vec4& out8c8 = *(Vec4*)&g_kColorG_011ff8c8;
+    Vec4& out910 = *(Vec4*)&g_kColorD_011ff910;
+    Vec4& out920 = *(Vec4*)&g_kColorE_011ff920;
+    Vec4& out930 = *(Vec4*)&g_kColorF_011ff930;
+    unsigned int mode = g_iSh651Pass;
+    Geometry* geometry = *g_pkSh651Pass;
     NiTransform* world = &geometry->world;
-    Bound* bound = geometry->bound ? geometry->bound : &DAT_011f4288;
+    Bound* bound = geometry->bound ? geometry->bound : &g_defaultBound;
     void* data = geometry->geometryData->data;
     RenderArg* pRenderArg = *(RenderArg**)&apState;
     void* skin = geometry->skin;
@@ -2239,9 +2299,9 @@ void Shader::SkyShader_SetupGeometryConstants(float apState)
         NiTransform tTransform;
         tTransform = *world;
         NiPoint3 position = *reinterpret_cast<NiPoint3*>(&tTransform.m_Translate);
-        position.x -= DAT_011f95d8->position.x;
-        position.y -= DAT_011f95d8->position.y;
-        position.z -= DAT_011f95d8->position.z;
+        position.x -= g_spShadowSceneCamera->position.x;
+        position.y -= g_spShadowSceneCamera->position.y;
+        position.z -= g_spShadowSceneCamera->position.z;
         Camera* camera = BSShaderManager_GetCurrentAccumulator()->camera;
         if (camera)
         {
@@ -2254,27 +2314,27 @@ void Shader::SkyShader_SetupGeometryConstants(float apState)
     }
     else
         device->NiDX9Renderer_SetModelTransform(world, 0);
-    Vec4 value = DAT_011fa2a0;
+    Vec4 value = g_kBSOrigin_011fa2a0;
     NiPoint3 tDelta;
-    tDelta.x = value.x - DAT_011f474c.x;
-    tDelta.y = value.y - DAT_011f474c.y;
-    tDelta.z = value.z - DAT_011f474c.z;
+    tDelta.x = value.x - g_kWorldPositionOffset.x;
+    tDelta.y = value.y - g_kWorldPositionOffset.y;
+    tDelta.z = value.z - g_kWorldPositionOffset.z;
     value.x = tDelta.x;
     value.y = tDelta.y;
     value.z = tDelta.z;
     value.w = 0.0f;
     out8c8 = value;
     if (mode == 5)
-        out8c8.z = -waterCameraZ / runtimeInitializationDouble6;
+        out8c8.z = -waterCameraZ / kDouble_7_01015a40;
     if (property->kind == 3)
     {
         strength = property->strength;
-        sVertexIndex = DAT_011ff8b4[property->index];
+        sVertexIndex = g_afSkyVertexParams[property->index];
     }
     else
         strength = 0.0f;
-    if (DAT_011F941E)
-        setting = DAT_011ad87c;
+    if (g_bNoSky)
+        setting = fLumRamp_011ad87c;
     switch (property->kind)
     {
     case 0:
@@ -2286,9 +2346,9 @@ void Shader::SkyShader_SetupGeometryConstants(float apState)
         out910 = property->color;
         break;
     case 2:
-        out910 = DAT_011ff8e0;
-        out920 = DAT_011ff8f0;
-        out930 = DAT_011ff900;
+        out910 = g_kColorA_011ff8e0;
+        out920 = g_kColorB_011ff8f0;
+        out930 = g_kColorC_011ff900;
         break;
     default:
         out910.x = 0;
@@ -2304,13 +2364,13 @@ void Shader::SkyShader_SetupGeometryConstants(float apState)
     }
     if (first)
     {
-        void* pass = ((ManagerAccess*)DAT_0126f74c)->pass44;
+        void* pass = ((ManagerAccess*)g_pCurrentShaderObject_0126f74c)->pass44;
         if (pass)
             first->Render(pass, geometry, skin, 0, data, pRenderArg, 0, world, bound, 0, 1);
     }
     if (second)
     {
-        void* pass = ((ManagerAccess*)DAT_0126f74c)->pass5c;
+        void* pass = ((ManagerAccess*)g_pCurrentShaderObject_0126f74c)->pass5c;
         if (pass)
             second->Render(pass, geometry, skin, 0, data, pRenderArg, 0, world, bound, 0, 1);
     }
@@ -2325,10 +2385,10 @@ void Shader::SkyShader_SetupGeometryConstants(float apState)
 void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-void __cdecl FUN_00be0c00(const char*, char*);
+void __cdecl MakePath(const char*, char*);
 int __cdecl BSsprintf(char*, int, const char*, ...);
-extern float DAT_011ff8ac;
-extern float DAT_011ff8b0;
+extern float g_fSunBrightness;
+extern float g_fSkyBrightness;
 // pdb: class SkyShader, size 0xcc (here 0xe4), bases: BSShader, 5 members
 struct SkyShader
 {
@@ -2389,13 +2449,13 @@ struct SkyShader
     NiRefObject* m_d8;
     NiRefObject* m_dc;
     NiRefObject* m_e0;
-    NiRefObject* FUN_00be0fe0(const char*, const char**, const char*, const char*);
-    NiRefObject* FUN_00be1750(const char*, const char**, const char*, const char*);
+    NiRefObject* CompileVertexShaderHLSL(const char*, const char**, const char*, const char*);
+    NiRefObject* CompilePixelShaderHLSL(const char*, const char**, const char*, const char*);
     void LoadShaders();
 };
 // Requests vertex and pixel shader objects for sky shader variants and stores the returned pointers in member fields.
 // @fnv 0x00b874f0
-// src: XBOX_PDB 0x00b874f0
+// src: XBOX_RETAIL_PDB 0x00b874f0
 // pdb: SkyShader::LoadShaders | SkyShader.obj | retail, upstream name already matches, high
 // pdb locals: texPixelShaderParamsHorizonFade, cloudsVertexShaderParams, spPixelShaderSunOcclusionParams, ptempFName, occVertexShaderParams, tempBuff, noTexPixelShaderParams, vertexShaderParams, texVertexShaderParams, kHorizonFadePSParams, pcacheFName, kStarsParams, MMVertexShaderParams, cloudsVertexShaderParamsHorizonFade, texPixelShaderParams
 void SkyShader::LoadShaders()
@@ -2410,10 +2470,10 @@ void SkyShader::LoadShaders()
     shader0[1] = 0;
     shader0[2] = 0;
     fnv_zlib_memset(shader0 + 3, 0, 64);
-    FUN_00be0c00(shader0[0], sourceName);
+    MakePath(shader0[0], sourceName);
     BSsprintf(compiledName, 260, "SKY.vso");
     NiRefObject* next0 =
-        FUN_00be0fe0(sourceName, shader0 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
+        CompileVertexShaderHLSL(sourceName, shader0 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
     if (m_98 != next0)
     {
         if (m_98)
@@ -2429,10 +2489,10 @@ void SkyShader::LoadShaders()
     shader1[3] = 0;
     shader1[4] = 0;
     fnv_zlib_memset(shader1 + 5, 0, 56);
-    FUN_00be0c00(shader1[0], sourceName);
+    MakePath(shader1[0], sourceName);
     BSsprintf(compiledName, 260, "SKYT.vso");
     NiRefObject* next1 =
-        FUN_00be0fe0(sourceName, shader1 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
+        CompileVertexShaderHLSL(sourceName, shader1 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
     if (m_9c != next1)
     {
         if (m_9c)
@@ -2450,10 +2510,10 @@ void SkyShader::LoadShaders()
     shader2[5] = 0;
     shader2[6] = 0;
     fnv_zlib_memset(shader2 + 7, 0, 48);
-    FUN_00be0c00(shader2[0], sourceName);
+    MakePath(shader2[0], sourceName);
     BSsprintf(compiledName, 260, "SKYMM.vso");
     NiRefObject* next2 =
-        FUN_00be0fe0(sourceName, shader2 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
+        CompileVertexShaderHLSL(sourceName, shader2 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
     if (m_a0 != next2)
     {
         if (m_a0)
@@ -2470,10 +2530,10 @@ void SkyShader::LoadShaders()
     shader16[5] = 0;
     shader16[6] = 0;
     fnv_zlib_memset(shader16 + 7, 0, 48);
-    FUN_00be0c00(shader16[0], sourceName);
+    MakePath(shader16[0], sourceName);
     BSsprintf(compiledName, 260, "SKYSTARS.vso");
     NiRefObject* next3 =
-        FUN_00be0fe0(sourceName, shader16 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
+        CompileVertexShaderHLSL(sourceName, shader16 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
     if (m_a8 != next3)
     {
         if (m_a8)
@@ -2489,10 +2549,10 @@ void SkyShader::LoadShaders()
     shader4[3] = 0;
     shader4[4] = 0;
     fnv_zlib_memset(shader4 + 5, 0, 56);
-    FUN_00be0c00(shader4[0], sourceName);
+    MakePath(shader4[0], sourceName);
     BSsprintf(compiledName, 260, "SKYOCC.vso");
     NiRefObject* next4 =
-        FUN_00be0fe0(sourceName, shader4 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
+        CompileVertexShaderHLSL(sourceName, shader4 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
     if (m_ac != next4)
     {
         if (m_ac)
@@ -2510,10 +2570,10 @@ void SkyShader::LoadShaders()
     shader5[5] = 0;
     shader5[6] = 0;
     fnv_zlib_memset(shader5 + 7, 0, 48);
-    FUN_00be0c00(shader5[0], sourceName);
+    MakePath(shader5[0], sourceName);
     BSsprintf(compiledName, 260, "SKYCLOUDS.vso");
     NiRefObject* next5 =
-        FUN_00be0fe0(sourceName, shader5 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
+        CompileVertexShaderHLSL(sourceName, shader5 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
     if (m_b0 != next5)
     {
         if (m_b0)
@@ -2523,10 +2583,10 @@ void SkyShader::LoadShaders()
             InterlockedIncrement(reinterpret_cast<long volatile*>(&next5->m_uiRefCount));
     }
     const char* shader13[19] = {"sky\\v\\sky.v.hlsl", "HORIZFADE", 0, "TEX", 0, "CLOUDS", 0, 0, 0};
-    FUN_00be0c00(shader5[0], sourceName);
+    MakePath(shader5[0], sourceName);
     BSsprintf(compiledName, 260, "SKYCLOUDSFADE.vso");
     NiRefObject* next6 =
-        FUN_00be0fe0(sourceName, shader13 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
+        CompileVertexShaderHLSL(sourceName, shader13 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
     if (m_b4 != next6)
     {
         if (m_b4)
@@ -2540,10 +2600,10 @@ void SkyShader::LoadShaders()
     shader7[1] = 0;
     shader7[2] = 0;
     fnv_zlib_memset(shader7 + 3, 0, 64);
-    FUN_00be0c00(shader7[0], sourceName);
+    MakePath(shader7[0], sourceName);
     BSsprintf(compiledName, 260, "SKY.pso");
     NiRefObject* next7 =
-        FUN_00be1750(sourceName, shader7 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
+        CompilePixelShaderHLSL(sourceName, shader7 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
     if (m_c4 != next7)
     {
         if (m_c4)
@@ -2559,10 +2619,10 @@ void SkyShader::LoadShaders()
     shader8[3] = 0;
     shader8[4] = 0;
     fnv_zlib_memset(shader8 + 5, 0, 56);
-    FUN_00be0c00(shader8[0], sourceName);
+    MakePath(shader8[0], sourceName);
     BSsprintf(compiledName, 260, "SKYTEX.pso");
     NiRefObject* next8 =
-        FUN_00be1750(sourceName, shader8 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
+        CompilePixelShaderHLSL(sourceName, shader8 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
     if (m_c8 != next8)
     {
         if (m_c8)
@@ -2580,10 +2640,10 @@ void SkyShader::LoadShaders()
     shader9[5] = 0;
     shader9[6] = 0;
     fnv_zlib_memset(shader9 + 7, 0, 48);
-    FUN_00be0c00(shader8[0], sourceName);
+    MakePath(shader8[0], sourceName);
     BSsprintf(compiledName, 260, "SKYTEXFADE.pso");
     NiRefObject* next9 =
-        FUN_00be1750(sourceName, shader9 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
+        CompilePixelShaderHLSL(sourceName, shader9 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
     if (m_cc != next9)
     {
         if (m_cc)
@@ -2592,7 +2652,7 @@ void SkyShader::LoadShaders()
         if (next9)
             InterlockedIncrement(reinterpret_cast<long volatile*>(&next9->m_uiRefCount));
     }
-    _gcvt(DAT_011ff8ac, 12, numberBuffer);
+    _gcvt(g_fSunBrightness, 12, numberBuffer);
     const char* shader10[19];
     shader10[0] = "sky\\p\\sky.p.hlsl";
     shader10[1] = "OCCLUSION";
@@ -2600,10 +2660,10 @@ void SkyShader::LoadShaders()
     shader10[3] = 0;
     shader10[4] = 0;
     fnv_zlib_memset(shader10 + 5, 0, 56);
-    FUN_00be0c00(shader10[0], sourceName);
+    MakePath(shader10[0], sourceName);
     BSsprintf(compiledName, 260, "SKYSUNOCCL.pso");
     NiRefObject* next10 =
-        FUN_00be1750(sourceName, shader10 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
+        CompilePixelShaderHLSL(sourceName, shader10 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
     if (m_d0 != next10)
     {
         if (m_d0)
@@ -2619,10 +2679,10 @@ void SkyShader::LoadShaders()
     shader11[3] = 0;
     shader11[4] = 0;
     fnv_zlib_memset(shader11 + 5, 0, 56);
-    FUN_00be0c00(shader11[0], sourceName);
+    MakePath(shader11[0], sourceName);
     BSsprintf(compiledName, 260, "SKYSHORIZFADE.pso");
     NiRefObject* next11 =
-        FUN_00be1750(sourceName, shader11 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
+        CompilePixelShaderHLSL(sourceName, shader11 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
     if (m_d4 != next11)
     {
         if (m_d4)
@@ -2640,10 +2700,10 @@ void SkyShader::LoadShaders()
     shader12[5] = 0;
     shader12[6] = 0;
     fnv_zlib_memset(shader12 + 7, 0, 48);
-    FUN_00be0c00(shader12[0], sourceName);
+    MakePath(shader12[0], sourceName);
     BSsprintf(compiledName, 260, "SKYFAR.vso");
     NiRefObject* next12 =
-        FUN_00be0fe0(sourceName, shader12 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
+        CompileVertexShaderHLSL(sourceName, shader12 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
     if (m_b8 != next12)
     {
         if (m_b8)
@@ -2653,10 +2713,10 @@ void SkyShader::LoadShaders()
             InterlockedIncrement(reinterpret_cast<long volatile*>(&next12->m_uiRefCount));
     }
     const char* shader6[19] = {"sky\\v\\sky.v.hlsl", "DEPTH_VALUE", "0.999999", "SI", 0, "SI_CLOUDS", "", 0, 0};
-    FUN_00be0c00(shader6[0], sourceName);
+    MakePath(shader6[0], sourceName);
     BSsprintf(compiledName, 260, "SKYCLOUDSI.vso");
     NiRefObject* next13 =
-        FUN_00be0fe0(sourceName, shader6 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
+        CompileVertexShaderHLSL(sourceName, shader6 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
     if (m_bc != next13)
     {
         if (m_bc)
@@ -2672,10 +2732,10 @@ void SkyShader::LoadShaders()
     shader14[3] = 0;
     shader14[4] = 0;
     fnv_zlib_memset(shader14 + 5, 0, 56);
-    FUN_00be0c00(shader14[0], sourceName);
+    MakePath(shader14[0], sourceName);
     BSsprintf(compiledName, 260, "SKYQUADSI.vso");
     NiRefObject* next14 =
-        FUN_00be0fe0(sourceName, shader14 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
+        CompileVertexShaderHLSL(sourceName, shader14 + 1, NiD3DGPUProgramCache::GetVertexShaderProfile(), compiledName);
     if (m_c0 != next14)
     {
         if (m_c0)
@@ -2684,7 +2744,7 @@ void SkyShader::LoadShaders()
         if (next14)
             InterlockedIncrement(reinterpret_cast<long volatile*>(&next14->m_uiRefCount));
     }
-    _gcvt(DAT_011ff8b0, 12, numberBuffer);
+    _gcvt(g_fSkyBrightness, 12, numberBuffer);
     const char* shader15[19];
     shader15[0] = "sky\\p\\sky.p.hlsl";
     shader15[1] = "SI";
@@ -2692,10 +2752,10 @@ void SkyShader::LoadShaders()
     shader15[3] = 0;
     shader15[4] = 0;
     fnv_zlib_memset(shader15 + 5, 0, 56);
-    FUN_00be0c00(shader15[0], sourceName);
+    MakePath(shader15[0], sourceName);
     BSsprintf(compiledName, 260, "SKYSI.pso");
     NiRefObject* next15 =
-        FUN_00be1750(sourceName, shader15 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
+        CompilePixelShaderHLSL(sourceName, shader15 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
     if (m_e0 != next15)
     {
         if (m_e0)
@@ -2704,7 +2764,7 @@ void SkyShader::LoadShaders()
         if (next15)
             InterlockedIncrement(reinterpret_cast<long volatile*>(&next15->m_uiRefCount));
     }
-    _gcvt(DAT_011ff8ac, 12, numberBuffer);
+    _gcvt(g_fSunBrightness, 12, numberBuffer);
     shader3[0] = "sky\\p\\sky.p.hlsl";
     shader3[1] = "SI";
     shader3[2] = numberBuffer;
@@ -2713,10 +2773,10 @@ void SkyShader::LoadShaders()
     shader3[5] = 0;
     shader3[6] = 0;
     fnv_zlib_memset(shader3 + 7, 0, 48);
-    FUN_00be0c00(shader3[0], sourceName);
+    MakePath(shader3[0], sourceName);
     BSsprintf(compiledName, 260, "SKYSISUN.pso");
     NiRefObject* next16 =
-        FUN_00be1750(sourceName, shader3 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
+        CompilePixelShaderHLSL(sourceName, shader3 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
     if (m_d8 != next16)
     {
         if (m_d8)
@@ -2734,10 +2794,10 @@ void SkyShader::LoadShaders()
     shader17[5] = 0;
     shader17[6] = 0;
     fnv_zlib_memset(shader17 + 7, 0, 48);
-    FUN_00be0c00(shader17[0], sourceName);
+    MakePath(shader17[0], sourceName);
     BSsprintf(compiledName, 260, "SKYSICLOUDS.pso");
     NiRefObject* next17 =
-        FUN_00be1750(sourceName, shader17 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
+        CompilePixelShaderHLSL(sourceName, shader17 + 1, NiD3DGPUProgramCache::GetPixelShaderProfile(false), compiledName);
     if (m_dc != next17)
     {
         if (m_dc)

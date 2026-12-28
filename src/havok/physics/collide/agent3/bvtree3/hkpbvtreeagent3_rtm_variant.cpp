@@ -9,7 +9,7 @@
 // Preserve this RTM unit's intrinsic type; the SDK union adds array members
 // that make VC9 insert stack checks into the original unchecked routine.
 #define _INCLUDED_MM2
-// Exe 0x00d2d4f0 FUN_00d2d4f0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d2d4f0 calcAabbAndQueryTree: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct { float x, y, z, w; };
@@ -53,7 +53,7 @@ void __fastcall hkBvTreeAgent3_process(void* input, int, void*, int);
 void __fastcall CallWithValueSource(void* self, int, int, int);
 void __fastcall hkBvTreeAgent3_calcStatistics(void* entry, int, int, int);
 void __fastcall Object__hkAgent1nMachine_WarpTime_Thunk(void* self, int, int, int);
-void hkBvTreeAgent3_process_UpdateState_00d2d9d0(void* pObject);
+void InitBvTreeAgent3Functions(void* pObject);
 extern "C" void __cdecl _hkAgent1nMachine_WarpTime(void*, float, float, int);
 void __cdecl Object__hkAgent1nMachine_WarpTime_Thunk(void*, void* target, float first, float second, int flags);
 // Exe 0x00d2da70: unit-local Interface view; declarations and layout are preserved.
@@ -65,7 +65,7 @@ struct Hkpbvtreeagent3InterfaceView
     virtual void f3();
     virtual void f4();
 };
-void Hkpbvtreeagent3_ForwardCall_00d2d4b0(Hkpbvtreeagent3InterfaceView** a);
+void GetContainerFromBody_00d2d4b0(Hkpbvtreeagent3InterfaceView** a);
 struct LessU32
 {
     int pad;
@@ -165,36 +165,36 @@ struct Agent
     virtual void f7();
 };
 extern "C" void __cdecl hkpAgentMachineUtil_calc1nStatistics(int, int, void*);
-extern "C" void __cdecl hkpAgent1nSector_ProcessEntries_00da3510(int, int);
+extern "C" void __cdecl InvalidateAgentSeparationCaches(int, int);
 void __cdecl hkBvTreeAgent3_calcStatistics(int entry, int agentData, int input, Agent* collector);
 // src: GUESS 0x00d2d460 (confidence: low)
-void __cdecl Object_ForwardCall_00d2d460(int a, int b, int c)
+void __cdecl ForwardToSectorEntries(int a, int b, int c)
 {
-    hkpAgent1nSector_ProcessEntries_00da3510(b, c);
+    InvalidateAgentSeparationCaches(b, c);
 }
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" const char str_010ce7ec[];
-extern "C" const char str_010ce7e0[];
-extern "C" const char str_010ce7d4[];
-extern "C" const char str_01076f38[];
+extern "C" const char str_LtBvTree3[];
+extern "C" const char str_StQueryTree[];
+extern "C" const char str_StNarrow[];
+extern "C" const char str_Lt_01076f38[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
-struct S00d2d890_Rec
+extern unsigned long g_pMonitorStream_0126835c;
+struct hkBvTreeAgent3_Rec
 {
     const char* name;
     unsigned int stamp;
     unsigned int unk08;
     const char* tag;
 };
-struct S00d2d890_Buf
+struct hkBvTreeAgent3_Buf
 {
     int unk00;
     char* cur;
     int unk08;
     char* end;
 };
-struct S00d2d890_Hits
+struct hkBvTreeAgent3_Hits
 {
     int q000;
     int q001;
@@ -325,13 +325,13 @@ struct S00d2d890_Hits
     int q07e;
     int q07f;
 };
-struct S00d2d890_Rec3
+struct hkBvTreeAgent3_Rec3
 {
     const char* name;
     unsigned int stamp;
     unsigned int unk08;
 };
-struct S00d2d890_Obj
+struct hkBvTreeAgent3_View
 {
     int unk00;
     int unk04;
@@ -339,11 +339,11 @@ struct S00d2d890_Obj
     int unk0c;
 };
 char** hkMemoryRouter_getInstance();
-int hkpCdBody_UpdateState_00d2d4f0(int a, int b, hkTransform* l, void* c, int d, int e, char* f, int g);
-int Hkpbvtreeagent3_ForwardCall_00d2d4b0(int a, S00d2d890_Hits* h);
+int calcAabbAndQueryTree(int a, int b, hkTransform* l, void* c, int d, int e, char* f, int g);
+int GetContainerFromBody_00d2d4b0(int a, hkBvTreeAgent3_Hits* h);
 int hkAgent1nMachine_Process(int a, void* b, int c, char* d, int e);
 char* __cdecl hkBvTreeAgent3_process(char* input, int entry, char* agentData, int separatingNormal, int output);
-__declspec(noinline) void hkBvTreeAgent3_process_UpdateState_00d2d9d0(void* pObject);
+__declspec(noinline) void InitBvTreeAgent3Functions(void* pObject);
 void hkBvTreeAgent3_registerAgent3(hkpCollisionDispatcher* target);
 
 typedef float hkReal;
@@ -481,10 +481,10 @@ static __forceinline Vector4Comparison CompareLessThanEqual4(const hkVector4& v,
     m.m_uiMask = _mm_cmple_ps(v.m_vComponents, a.m_vComponents);
     return m;
 }
-extern __declspec(align(16)) const hkUint32 DAT_010c44d0[4];
+extern __declspec(align(16)) const hkUint32 negateMask_010c44d0[4];
 __forceinline void hkVector4::setNeg4(const hkVector4& v)
 {
-    m_vComponents = _mm_xor_ps(v.m_vComponents, *(const hkQuadReal*)&DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(v.m_vComponents, *(const hkQuadReal*)&negateMask_010c44d0);
 }
 __forceinline void hkVector4::setMin4(const hkVector4& a, const hkVector4& b)
 {

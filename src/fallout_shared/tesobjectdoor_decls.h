@@ -29,7 +29,7 @@
 #include "../../include/BSSimpleList.h"
 
 class NiFixedString;
-extern NiFixedString* DAT_011c61dc;
+extern NiFixedString* g_pkNodeNameOpen;
 class Script;
 class TESGlobal;
 #include "../../include/ENUM_FORM_ID.h"
@@ -80,9 +80,9 @@ class Animation
 extern PlayerCharacter* g_thePlayer;
 extern TES* g_TES;
 extern TESBoundObject* g_pLockpickItem;
-extern TESObjectREFR* DAT_011c9350;
-extern Setting DAT_011c9384, DAT_011d276c, DAT_011d5110;
-extern const float DAT_010162c0;
+extern TESObjectREFR* g_pPendingActivateDoor;
+extern Setting sRandomDoorTeleportFailureMessage, sImpossibleLock, sOpenWithKey;
+extern const float kFloat_2_010162c0;
 void TESObjectDOOR_LinkRandomTeleportDoors(TESObjectREFR*, TESObjectREFR*);
 void TESIdleManager_SetUsedItem(TESBoundObject*);
 void TESIdleManager_SetUsedItemLevel(int);

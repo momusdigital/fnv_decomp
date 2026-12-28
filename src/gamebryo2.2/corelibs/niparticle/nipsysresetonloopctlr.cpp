@@ -11,8 +11,8 @@ struct NiStream;
 class BaseHack_nipsysresetonloopctlr
 {
 public:
-    void __thiscall FUN_00a6d730(NiStream&);
-    bool FUN_00c31b80(NiObject*);
+    void __thiscall NiTimeController_SaveBinary(NiStream&);
+    bool NiPSysVolumeEmitter_IsEqual(NiObject*);
 };
 
 extern "C"
@@ -27,7 +27,7 @@ void* __cdecl NiPSysResetOnLoopCtlr_GetRTTI()
     return &NiPSysResetOnLoopCtlr_ms_RTTI;
 }
 
-void __cdecl FUN_00a6d290();
+void __cdecl NiTimeController_Class();
 void __cdecl _delete(void* p, unsigned int size);
 
 // pdb: class NiPSysResetOnLoopCtlr, size 0x38 (here 0x1), bases: NiTimeController, 1 members
@@ -36,59 +36,59 @@ struct NiPSysResetOnLoopCtlr
     NiPSysResetOnLoopCtlr* __thiscall Destroy(unsigned int flags);
 };
 
-// Calls FUN_00a6d290, frees this with _delete when flags has bit 0 set, and returns this.
+// Calls NiTimeController_Class, frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c28410
 NiPSysResetOnLoopCtlr* __thiscall NiPSysResetOnLoopCtlr::Destroy(unsigned int flags)
 {
-    FUN_00a6d290();
+    NiTimeController_Class();
     if (flags & 1)
         _delete(this, 0x38);
     return this;
 }
 
-extern char const* const g_01202538_arg1;
-struct RTTI_00c284f0
+extern char const* const NiMeshParticleSystem_ms_RTTI_arg1;
+struct IsTargetOfType_RTTI
 {
     int _00;
-    RTTI_00c284f0* m_pkBase;
+    IsTargetOfType_RTTI* m_pkBase;
 };
-struct Obj_00c284f0
+struct IsTargetOfType_Class_00c284f0
 {
     virtual void _u0();
     virtual void _u1();
-    virtual RTTI_00c284f0* GetRTTI();
+    virtual IsTargetOfType_RTTI* GetRTTI();
 };
-struct Cls_00c284f0
+struct IsTargetOfType_Class
 {
     bool __thiscall IsTargetOfType();
 };
-// Checks whether the object at offset 0x2c exists and its RTTI chain contains g_01202538_arg1, returning true if found.
+// Checks whether the object at offset 0x2c exists and its RTTI chain contains NiMeshParticleSystem_ms_RTTI_arg1, returning true if found.
 // @fnv 0x00c284f0
-bool __thiscall Cls_00c284f0::IsTargetOfType()
+bool __thiscall IsTargetOfType_Class::IsTargetOfType()
 {
-    Obj_00c284f0* pkTarget = *(Obj_00c284f0**)((char*)this + 0x2c);
+    IsTargetOfType_Class_00c284f0* pkTarget = *(IsTargetOfType_Class_00c284f0**)((char*)this + 0x2c);
     if (!pkTarget)
         return false;
-    RTTI_00c284f0* pkRTTI = pkTarget->GetRTTI();
+    IsTargetOfType_RTTI* pkRTTI = pkTarget->GetRTTI();
     for (; pkRTTI; pkRTTI = pkRTTI->m_pkBase)
     {
-        if (pkRTTI == (RTTI_00c284f0*)&g_01202538_arg1)
+        if (pkRTTI == (IsTargetOfType_RTTI*)&NiMeshParticleSystem_ms_RTTI_arg1)
             return true;
     }
     return false;
 }
 
-void __stdcall FUN_00a6d830(StrArr*);
-char* __cdecl _FUN_00a7d330(void*);
-// Appends the string returned by _FUN_00a7d330(g_012026a8) to pkStrings, growing the array if the position is at or past its size.
+void __stdcall NiTimeController_GetViewerStrings(StrArr*);
+char* __cdecl NiGetViewerString_00a7d330(void*);
+// Appends the string returned by NiGetViewerString_00a7d330(g_012026a8) to pkStrings, growing the array if the position is at or past its size.
 // @fnv 0x00c28520
-// src: XBOX_PDB 0x00c28520
+// src: XBOX_RETAIL_PDB 0x00c28520
 // pdb: NiPSysResetOnLoopCtlr::GetViewerStrings | NiPSysResetOnLoopCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiPSysResetOnLoopCtlr_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a6d830(pkStrings);
-    char* pcString = _FUN_00a7d330(NiPSysResetOnLoopCtlr_ms_RTTI);
+    NiTimeController_GetViewerStrings(pkStrings);
+    char* pcString = NiGetViewerString_00a7d330(NiPSysResetOnLoopCtlr_ms_RTTI);
     unsigned int uiPos = pkStrings->m_usSize;
     unsigned int uiSize = pkStrings->m_usMaxSize;
     if (uiPos >= uiSize)
@@ -99,9 +99,9 @@ void __stdcall NiPSysResetOnLoopCtlr_GetViewerStrings(StrArr* pkStrings)
 }
 
 #include "../../../../include/NiMemObject.h"
-void __fastcall FUN_00a6d220(void* object);
-extern float DAT_01015f5c;
-extern int DAT_010be8e4;
+void __fastcall InitBase_Class(void* object);
+extern float g_fMaxFallDistance80F_01015f5c;
+extern int NiPSysResetOnLoopCtlr_vtable;
 
 struct CloningProcess
 {
@@ -109,9 +109,9 @@ struct CloningProcess
 struct CloneableObj
 {
     void* vtable;
-    void FUN_00a6cfe0(CloneableObj* object, void* argument);
+    void CopyTimeController(CloneableObj* object, void* argument);
 };
-struct FUN_00c28430_Object : CloneableObj
+struct CreateCloneableObject_Class_00c28430 : CloneableObj
 {
     int unk04;
     int unk08;
@@ -127,36 +127,36 @@ struct FUN_00c28430_Object : CloneableObj
     int unk30;
     float value34;
 };
-struct FUN_00c28430_class : CloneableObj
+struct CreateCloneableObject_Class : CloneableObj
 {
-    FUN_00c28430_Object* CreateCloneableObject(void* volatile argument);
+    CreateCloneableObject_Class_00c28430* CreateCloneableObject(void* volatile argument);
 };
 // @fnv 0x00c28430
 // pdb: NiPSysResetOnLoopCtlr::CreateClone | NiPSysResetOnLoopCtlr.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPSysResetOnLoopCtlr::NiPSysResetOnLoopCtlr
 // pdb params: kCloning
 // pdb locals: pkObject
-FUN_00c28430_Object* FUN_00c28430_class::CreateCloneableObject(void* volatile argument)
+CreateCloneableObject_Class_00c28430* CreateCloneableObject_Class::CreateCloneableObject(void* volatile argument)
 {
-    FUN_00c28430_Object* object = (FUN_00c28430_Object*)NiMemObject::operator new(0x38);
+    CreateCloneableObject_Class_00c28430* object = (CreateCloneableObject_Class_00c28430*)NiMemObject::operator new(0x38);
     if (object)
     {
-        FUN_00a6d220(object);
-        object->value34 = DAT_01015f5c;
-        object->vtable = &DAT_010be8e4;
-        FUN_00a6cfe0(object, argument);
+        InitBase_Class(object);
+        object->value34 = g_fMaxFallDistance80F_01015f5c;
+        object->vtable = &NiPSysResetOnLoopCtlr_vtable;
+        CopyTimeController(object, argument);
     }
     else
     {
         object = 0;
         void* copy = argument;
-        FUN_00a6cfe0(object, copy);
+        CopyTimeController(object, copy);
     }
     return object;
 }
 
-extern double _DAT_010241b0;
-struct FUN_00c28490_shell
+extern double kDouble_m3p40282e38;
+struct NiTimeController
 {
     int unk00;
     int unk04;
@@ -176,19 +176,19 @@ struct FUN_00c28490_shell
     char DontDoUpdate(float value);
     void NiPSysResetOnLoopCtlr_Update(float* UpdateData);
 };
-// Clears two flags, and if unk2c is set and FUN_00a36250(*p) returns 0, resets unk34 to unk28 and sets unk2c[0xd8] when unk34 exceeds unk28.
+// Clears two flags, and if unk2c is set and DontDoUpdate(*p) returns 0, resets unk34 to unk28 and sets unk2c[0xd8] when unk34 exceeds unk28.
 // @fnv 0x00c28490
-// src: XBOX_PDB 0x00c28490
+// src: XBOX_RETAIL_PDB 0x00c28490
 // pdb: NiPSysResetOnLoopCtlr::Update | NiPSysResetOnLoopCtlr.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
-void FUN_00c28490_shell::NiPSysResetOnLoopCtlr_Update(float* UpdateData)
+void NiTimeController::NiPSysResetOnLoopCtlr_Update(float* UpdateData)
 {
     flags &= 0xfff9;
     if (unk2c != 0)
     {
         if (DontDoUpdate(*UpdateData) == 0)
         {
-            if ((double)unk34 == _DAT_010241b0)
+            if ((double)unk34 == kDouble_m3p40282e38)
                 unk34 = unk28;
             if (unk34 > unk28)
                 unk2c[0xd8] = 1;
@@ -200,7 +200,7 @@ void FUN_00c28490_shell::NiPSysResetOnLoopCtlr_Update(float* UpdateData)
 void __cdecl NiTimeController_RegisterStreamables();
 
 // @fnv 0x00a2f8b0
-// src: XBOX_PDB 0x00a2f8b0
+// src: XBOX_DEBUG_PDB 0x00a2f8b0
 // pdb: NiInterpController::RegisterStreamables | NiInterpController.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl NiInterpController_RegisterStreamables()
@@ -215,34 +215,34 @@ struct C27120Class : BaseHack_nipsysresetonloopctlr
 };
 
 // @fnv 0x00c27120
-// src: XBOX_PDB 0x00c27120
+// src: XBOX_DEBUG_PDB 0x00c27120
 // pdb: NiInterpController::SaveBinary | NiInterpController.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void C27120Class::NiInterpController_SaveBinary(NiStream& kStream)
 {
-    FUN_00a6d730(kStream);
+    NiTimeController_SaveBinary(kStream);
 }
 
 struct NiStream;
 
 struct SubNiPSysResetOnLoopCtlr : NiPSysResetOnLoopCtlr
 {
-    void FUN_00a6d5e0(NiStream& kStream);
+    void NiTimeController_LoadBinary(NiStream& kStream);
     void NiPSysResetOnLoopCtlr_LoadBinary(NiStream& kStream);
 };
 
 // @fnv 0x00c283e0
-// src: XBOX_PDB 0x00c283e0
+// src: XBOX_DEBUG_PDB 0x00c283e0
 // pdb: NiPSysResetOnLoopCtlr::LoadBinary | NiPSysResetOnLoopCtlr.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void SubNiPSysResetOnLoopCtlr::NiPSysResetOnLoopCtlr_LoadBinary(NiStream& kStream)
 {
-    FUN_00a6d5e0(kStream);
+    NiTimeController_LoadBinary(kStream);
 }
 
 void __cdecl NiTimeController_IsEqual();
 // @fnv 0x00c283f0
-// src: XBOX_PDB 0x00c283f0
+// src: XBOX_DEBUG_PDB 0x00c283f0
 // pdb: NiInterpController::IsEqual | NiInterpController.obj | debug, upstream name already matches, high
 // pdb params: pkObject
 void __cdecl NiInterpController_IsEqual()

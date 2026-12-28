@@ -126,13 +126,13 @@ void ImageSpaceManager::SetDepthOfFieldParameters(float strength, unsigned int m
     }
 }
 
-extern ImageSpaceManager* DAT_011f91ac;
+extern ImageSpaceManager* g_pSh651Holder_011f91ac;
 #pragma optimize("", off)
 // @fnv 0x004e3270
 // src: XBOX_PDB 0x004e3270
 ImageSpaceManager* ImageSpaceManager::BSShaderManager_GetImageSpaceManager()
 {
-    return DAT_011f91ac;
+    return g_pSh651Holder_011f91ac;
 }
 #pragma optimize("", on)
 
@@ -146,8 +146,8 @@ void ImageSpaceManager::InitGeometry()
     (*reinterpret_cast<NiPointer<NiScreenElementsData>*>(spScreenTriShapeData)) = new NiScreenElementsData(false, false, 1, 1, 1, 4, 1, 2, 1);
     (*reinterpret_cast<NiPointer<NiScreenElements>*>(spScreenTriShape)) = new NiScreenElements((*reinterpret_cast<NiPointer<NiScreenElementsData>*>(spScreenTriShapeData)));
     (*reinterpret_cast<NiPointer<NiScreenElements>*>(spScreenTriShape))->GetData()->Insert(4, 0, 0);
-    (*reinterpret_cast<NiPointer<NiScreenElements>*>(spScreenTriShape))->GetData()->SetRectangleBounds(0, DAT_01012054, 1.0f, DAT_010162c0, DAT_0104a494);
-    (*reinterpret_cast<NiPointer<NiScreenElements>*>(spScreenTriShape))->GetData()->FUN_00a88130(0, 0, 0.0f, 0.0f, 1.0f, 1.0f);
+    (*reinterpret_cast<NiPointer<NiScreenElements>*>(spScreenTriShape))->GetData()->SetRectangleBounds(0, kFloat_m1_01012054, 1.0f, kFloat_2_010162c0, kFloat_m2_0104a494);
+    (*reinterpret_cast<NiPointer<NiScreenElements>*>(spScreenTriShape))->GetData()->SetTextures(0, 0, 0.0f, 0.0f, 1.0f, 1.0f);
     (*reinterpret_cast<NiPointer<NiScreenElements>*>(spScreenTriShape))->GetData()->NiScreenElementsData_UpdateBound();
     (*reinterpret_cast<NiPointer<NiScreenElements>*>(spScreenTriShape))->NiAVObject::SetName(::NiFixedString("Imagespace Effect Geometry"));
     (*reinterpret_cast<NiPointer<NiScreenElements>*>(spScreenTriShape))->UpdateSceneObject();
@@ -165,7 +165,7 @@ void ImageSpaceManager::InitGeometry()
 // src: COMMUNITY 0x00b8b200
 void __stdcall ImageSpaceManager_SetUseSunbeams(bool value)
 {
-    DAT_012023f0 = value;
+    g_bUseSunbeams = value;
 }
 
 // @fnv 0x00b8b130
@@ -182,6 +182,7 @@ void ImageSpaceManager::ApplyDepthOfFieldParamModifierWeather(float strength, un
 
 // Adds the r, g, b and a components of color to the tint color stored in the manager.
 // @fnv 0x00b8b5c0
+// src: XBOX_DEBUG_PDB 0x00b8b5c0
 // pdb: ImageSpaceManager::ApplyTintColorParamModifierWeather | ImageSpaceManager.obj | debug, upstream name already matches, high
 // pdb params: akColor
 void ImageSpaceManager::ApplyTintColorParamModifierWeather(NiColorA& akColor)
@@ -195,6 +196,7 @@ void ImageSpaceManager::ApplyTintColorParamModifierWeather(NiColorA& akColor)
 
 // Adds the r, g, b and a components of color to the fade color stored in the manager.
 // @fnv 0x00b8b690
+// src: XBOX_DEBUG_PDB 0x00b8b690
 // pdb: ImageSpaceManager::ApplyFadeColorParamModifierWeather | ImageSpaceManager.obj | debug, upstream name already matches, high
 // pdb params: akColor
 void ImageSpaceManager::ApplyFadeColorParamModifierWeather(NiColorA& akColor)
@@ -208,6 +210,7 @@ void ImageSpaceManager::ApplyFadeColorParamModifierWeather(NiColorA& akColor)
 
 // Accumulates the alpha-weighted RGB of color into a running tint sum and tracks the maximum alpha seen.
 // @fnv 0x00b8b540
+// src: XBOX_DEBUG_PDB 0x00b8b540
 // pdb: ImageSpaceManager::ApplyTintColorParamModifier | ImageSpaceManager.obj | debug, upstream name already matches, high
 // pdb params: akColor
 void ImageSpaceManager::ApplyTintColorParamModifier(NiColorA& akColor)
@@ -226,6 +229,7 @@ void ImageSpaceManager::ApplyTintColorParamModifier(NiColorA& akColor)
 
 // Tracks the maximum alpha seen and adds the alpha-premultiplied color into the accumulator, scaling r, g and b by a.
 // @fnv 0x00b8b610
+// src: XBOX_DEBUG_PDB 0x00b8b610
 // pdb: ImageSpaceManager::ApplyFadeColorParamModifier | ImageSpaceManager.obj | debug, call graph, high
 // pdb params: akColor
 void ImageSpaceManager::SetFadeColorParamModifier(NiColorA& akColor)
@@ -244,6 +248,7 @@ void ImageSpaceManager::SetFadeColorParamModifier(NiColorA& akColor)
 
 // Adds the given radial blur parameters and center offset into the manager's accumulated weather values.
 // @fnv 0x00b8b6e0
+// src: XBOX_DEBUG_PDB 0x00b8b6e0
 // pdb: ImageSpaceManager::ApplyRadialBlurParamModifierWeather | ImageSpaceManager.obj | debug, upstream name already matches, high
 // pdb params: afStrength, afRampup, afStart, afRampDown, afDownStart, aCenter
 void ImageSpaceManager::ApplyRadialBlurParamModifierWeather(float afStrength, float afRampup, float afStart, float afRampDown,
@@ -261,6 +266,7 @@ void ImageSpaceManager::ApplyRadialBlurParamModifierWeather(float afStrength, fl
 
 // Iterates the effect list up to EFFECT_TOP_LEVEL_END and calls Setup(this, 0) on each non-null ImageSpaceEffect.
 // @fnv 0x00b8b360
+// src: XBOX_RETAIL_PDB 0x00b8b360
 // pdb: ImageSpaceManager::SetupEffects | ImageSpaceManager.obj | retail, upstream name already matches, high
 // pdb locals: i, peffect
 void ImageSpaceManager::SetupEffects()
@@ -274,6 +280,7 @@ void ImageSpaceManager::SetupEffects()
 }
 
 // @fnv 0x00b8b390
+// src: XBOX_DEBUG_PDB 0x00b8b390
 // pdb: ImageSpaceManager::IsEffectActive | ImageSpaceManager.obj | debug, upstream name already matches, high
 // pdb params: aiEffect
 // pdb locals: peffect
@@ -287,6 +294,7 @@ bool ImageSpaceManager::IsEffectActive(ImageSpaceManager__ImageSpaceEffectEnum a
 
 // Scans the effect list up to EFFECT_ENDOFFRAME_END, counts active effects and records the last active effect's enum index.
 // @fnv 0x00b8b3f0
+// src: XBOX_RETAIL_PDB 0x00b8b3f0
 // pdb: ImageSpaceManager::PrepareEndOfFrameEffects | ImageSpaceManager.obj | retail, upstream name already matches, high
 // pdb locals: i, peffect
 void ImageSpaceManager::PrepareEndOfFrameEffects()
@@ -311,6 +319,7 @@ void ImageSpaceManager::PrepareEndOfFrameEffects()
 #include "imagespacemanager_array.h"
 
 // @fnv 0x00b8b270
+// src: XBOX_DEBUG_PDB 0x00b8b270
 // pdb: NiTArray<bool,NiTMallocInterface<bool> >::SetAt | ImageSpaceManager.obj | debug, call graph, medium
 // pdb params: uiIndex, element
 template <>
@@ -336,6 +345,7 @@ void NiTArray<bool, NiTMallocInterface<bool> >::SetAt(unsigned int index, const 
 }
 
 // @fnv 0x00b8b190
+// src: XBOX_RETAIL_PDB 0x00b8b190
 // pdb: ImageSpaceManager::GetDepthRenderedTexture | ImageSpaceManager.obj | retail, upstream name already matches, high
 BSRenderedTexture* ImageSpaceManager::GetDepthRenderedTexture()
 {
@@ -348,6 +358,7 @@ BSRenderedTexture* ImageSpaceManager::GetDepthRenderedTexture()
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 
 // @fnv 0x00b8b9a0
+// src: XBOX_RETAIL_PDB 0x00b8b9a0
 // pdb: ImageSpaceManager::BeginParamModifiers | ImageSpaceManager.obj | retail, upstream name already matches, high
 void ImageSpaceManager::BeginParamModifiers()
 {
@@ -513,6 +524,7 @@ struct PtrTable
 };
 
 // @fnv 0x00b8b440
+// src: XBOX_RETAIL_PDB 0x00b8b440
 // pdb: ImageSpaceManager::ApplyCurrentParameterData | ImageSpaceManager.obj | retail, upstream name already matches, high
 // pdb params: abSkyTransition
 void ImageSpaceManager::ApplyCurrentParameterData(bool abSkyTransition)
@@ -538,22 +550,22 @@ void ImageSpaceManager::ApplyCurrentParameterData(bool abSkyTransition)
     }
     if (!abSkyTransition)
     {
-        DAT_011ad87c = *(float*)(pThis + 0x34);
-        DAT_011ad880 = 1.0f;
+        fLumRamp_011ad87c = *(float*)(pThis + 0x34);
+        g_fImageSpaceParamAt34 = 1.0f;
     }
     else
     {
-        DAT_011ad880 = *(float*)(pThis + 0x34);
+        g_fImageSpaceParamAt34 = *(float*)(pThis + 0x34);
     }
-    DAT_011f9190 = *(float*)(pThis + 0x40);
-    DAT_011f918c = *(float*)(pThis + 0x48);
-    DAT_011f9188 = *(float*)(pThis + 0x44);
-    DAT_011f9184 = *(float*)(pThis + 0x1c);
+    fSunlightDimmer_011f9190 = *(float*)(pThis + 0x40);
+    g_fTreeDimmer = *(float*)(pThis + 0x48);
+    fGrassDimmer_011f9188 = *(float*)(pThis + 0x44);
+    g_fImageSpaceLightDimmer = *(float*)(pThis + 0x1c);
 }
 
 // Sets the first three entries of the bool array at self+0x58 to true and the fourth to false.
 // @fnv 0x00b8bc20
-// src: COMMUNITY 0x00b8bc20
+// src: XBOX_RETAIL_PDB 0x00b8bc20
 // pdb: ImageSpaceEffectDepthOfField::DoStandard | ImageSpaceManager.obj | retail, upstream name already matches, high
 void __fastcall ImageSpaceEffectDepthOfField_DoStandard(char* self, int)
 {
@@ -603,25 +615,25 @@ void __fastcall ImageSpaceShaderSunbeams_PresetRenderStages(char* pThis, int)
     (*(D3DRenderStateGroup**)(pPass + 0x30))->SetRenderState(0x37, 1, true);
 }
 
-struct ShaderInitBlock_00b8c0e0
+struct ImageSpaceShaderTV_ShaderInitBlock
 {
     const char* name;
     int zero;
     int pad[17];
 };
 
-struct Vtable_00b8c0e0
+struct ImageSpaceShaderTV_Vtable
 {
     char pad0[0x13c];
-    void(__thiscall* fn_13c)(void*, ShaderInitBlock_00b8c0e0*, ShaderInitBlock_00b8c0e0*, const char*, const char*,
+    void(__thiscall* fn_13c)(void*, ImageSpaceShaderTV_ShaderInitBlock*, ImageSpaceShaderTV_ShaderInitBlock*, const char*, const char*,
                              const char*);
     char pad1[0x14c - 0x140];
     void(__thiscall* fn_14c)(void*);
 };
 
-struct Obj_00b8c0e0
+struct ImageSpaceShaderTV
 {
-    Vtable_00b8c0e0* vt;
+    ImageSpaceShaderTV_Vtable* vt;
 };
 
 // Fills vertex and pixel shader init blocks with the TV shader paths, calls the vtable init with "TV", "vs_1_1", "ps_2_0", then the vtable finalize.
@@ -629,10 +641,10 @@ struct Obj_00b8c0e0
 // src: XBOX_RETAIL_PDB 0x00b8c0e0
 // pdb: ImageSpaceShaderTV::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname
-void __fastcall ImageSpaceShaderTV_ReloadShaders(Obj_00b8c0e0* pObj, int)
+void __fastcall ImageSpaceShaderTV_ReloadShaders(ImageSpaceShaderTV* pObj, int)
 {
-    ShaderInitBlock_00b8c0e0 vsBlock;
-    ShaderInitBlock_00b8c0e0 psBlock;
+    ImageSpaceShaderTV_ShaderInitBlock vsBlock;
+    ImageSpaceShaderTV_ShaderInitBlock psBlock;
     vsBlock.name = "imagespace\\1x\\v\\base.v.hlsl";
     vsBlock.zero = 0;
     fnv_zlib_memset(vsBlock.pad, 0, 0x44);
@@ -654,29 +666,30 @@ int __stdcall Object_ImageSpaceEffectRadialBlur_GetBoundParams_Thunk(int a, int 
     return ImageSpaceEffectRadialBlur_GetBoundParams(a, b, &b);
 }
 
-extern float DAT_012023f4;
-extern float DAT_012023f8;
+extern float g_fSunPositionX;
+extern float g_fSunPositionY;
 // @fnv 0x00b8b1e0
 // src: COMMUNITY 0x00b8b1e0
 void __stdcall ImageSpaceManager_SetSunPosition(const int* aiValues)
 {
-    *reinterpret_cast<int*>(&DAT_012023f4) = aiValues[0];
-    *reinterpret_cast<int*>(&DAT_012023f8) = aiValues[1];
+    *reinterpret_cast<int*>(&g_fSunPositionX) = aiValues[0];
+    *reinterpret_cast<int*>(&g_fSunPositionY) = aiValues[1];
 }
 
-extern ImageSpaceManager* DAT_011f91ac;
+extern ImageSpaceManager* g_pSh651Holder_011f91ac;
 
 void __stdcall ImageSpaceManager_SetUseSunbeams(bool value);
 
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 
 extern "C" void* __cdecl _memmove(void*, const void*, unsigned int);
-extern ImageSpaceModifierParameterData DAT_011ff940;
-extern float DAT_012003d0;
-extern float _DAT_01202400;
+extern ImageSpaceModifierParameterData g_kBaseImageSpaceParameterData;
+extern float g_fHighestBlurValue;
+extern float g_fHighestDoubleVisionValue_01202400;
 
-// Copies 0x98 bytes from the object's source pointer at 0xb0 or 0xac into offset 0x14, falling back to DAT_011ff940, then zeroes two floats.
+// Copies 0x98 bytes from the object's source pointer at 0xb0 or 0xac into offset 0x14, falling back to g_kBaseImageSpaceParameterData, then zeroes two floats.
 // @fnv 0x00b8b500
+// src: XBOX_RETAIL_PDB 0x00b8b500
 // pdb: ImageSpaceManager::ResetToBaseParameterData | ImageSpaceManager.obj | retail, upstream name already matches, high
 void ImageSpaceManager::ResetToBaseParameterData()
 {
@@ -685,33 +698,33 @@ void ImageSpaceManager::ResetToBaseParameterData()
     if (pSource)
     {
         _memmove((char*)thisPtr + 0x14, pSource, 0x98);
-        _DAT_01202400 = 0.0f;
-        DAT_012003d0 = 0.0f;
+        g_fHighestDoubleVisionValue_01202400 = 0.0f;
+        g_fHighestBlurValue = 0.0f;
         return;
     }
     pSource = *(char**)((char*)thisPtr + 0xac);
     if (pSource)
     {
         _memmove((char*)thisPtr + 0x14, pSource, 0x98);
-        _DAT_01202400 = 0.0f;
-        DAT_012003d0 = 0.0f;
+        g_fHighestDoubleVisionValue_01202400 = 0.0f;
+        g_fHighestBlurValue = 0.0f;
         return;
     }
-    _memmove((char*)thisPtr + 0x14, &DAT_011ff940, 0x98);
-    _DAT_01202400 = 0.0f;
-    DAT_012003d0 = 0.0f;
+    _memmove((char*)thisPtr + 0x14, &g_kBaseImageSpaceParameterData, 0x98);
+    g_fHighestDoubleVisionValue_01202400 = 0.0f;
+    g_fHighestBlurValue = 0.0f;
 }
 
-struct FUN_00b8bc80_shell
+struct ImageSpaceEffectDepthOfField
 {
     NiTArray<bool, NiTMallocInterface<bool> > m_aiIndexedValues;  // at offset 0x58
     void __thiscall ImageSpaceEffectDepthOfField_DoStandardMask();
 };
 // Sets the bool array at offset 0x58: index 0, 1 and 3 to true and index 2 to false.
 // @fnv 0x00b8bc80
-// src: XBOX_RETAIL_PDB 0x00b8bc80 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00b8bc80
 // pdb: ImageSpaceEffectDepthOfField::DoStandardMask | ImageSpaceManager.obj | retail, call graph, high
-void __thiscall FUN_00b8bc80_shell::ImageSpaceEffectDepthOfField_DoStandardMask()
+void __thiscall ImageSpaceEffectDepthOfField::ImageSpaceEffectDepthOfField_DoStandardMask()
 {
     NiTArray<bool, NiTMallocInterface<bool> >* p = (NiTArray<bool, NiTMallocInterface<bool> >*)((char*)this + 0x58);
     p->SetAt(0, true);
@@ -736,76 +749,78 @@ struct ShaderTextureArrayStorage
     unsigned char bytes[sizeof(NiTPrimitiveArray<ImageSpaceTexture*>)];
 };
 
-extern int DAT_010affa0;
-extern int DAT_010affc0;
+extern int g_kFiveTextureShaderSecondVtable;
+extern int g_kFiveTextureShaderVtable;
 
-struct FUN_00b8bce0 : ImageSpaceEffectShader
+struct ConstructFiveTextureShader_Class : ImageSpaceEffectShader
 {
     void* m_vtbl;
     char pad1[0x68];
     void* m_6c;
     char pad2[0x24];
     ShaderTextureArrayStorage m_ppData;
-    FUN_00b8bce0();
+    ConstructFiveTextureShader_Class();
 };
 
 // @fnv 0x00b8bce0
+// src: GUESS 0x00b8bce0 (confidence: low)
 // pdb: ImageSpaceShaderVATSScanlinesBlend::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPointer<NiD3DTextureStage>::operator=
-FUN_00b8bce0::FUN_00b8bce0()
+ConstructFiveTextureShader_Class::ConstructFiveTextureShader_Class()
 {
-    m_vtbl = &DAT_010affc0;
-    m_6c = &DAT_010affa0;
+    m_vtbl = &g_kFiveTextureShaderVtable;
+    m_6c = &g_kFiveTextureShaderSecondVtable;
     reinterpret_cast<NiTPrimitiveArray<ImageSpaceTexture*>*>(&m_ppData)->SetSize(5);
 }
 
-extern const char g_011fed88_arg1[];
-// Returns the address of the string g_011fed88_arg1.
+extern const char ShadowLightShader_ms_RTTI_base[];
+// Returns the address of the string ShadowLightShader_ms_RTTI_base.
 // @fnv 0x00b8bd90
 const char* __cdecl GetArg1String()
 {
-    return g_011fed88_arg1;
+    return ShadowLightShader_ms_RTTI_base;
 }
 
-namespace fnv_00b8bea0 {
+namespace fnv_ConstructTwoTextureShader {
 
 struct ImageSpaceEffectShader
 {
     ImageSpaceEffectShader();
     ~ImageSpaceEffectShader();
 };
-extern int DAT_010b0174;
-extern int DAT_010b0198;
-struct FUN_00b8bea0 : ImageSpaceEffectShader
+extern int g_kTwoTextureShaderSecondVtable;
+extern int g_kTwoTextureShaderVtable;
+struct ConstructTwoTextureShader_Class : ImageSpaceEffectShader
 {
     int* v0;
     char pad1[0x68];
     int* v6c;
     char pad2[0x24];
     ShaderTextureArrayStorage arr;
-    FUN_00b8bea0();
+    ConstructTwoTextureShader_Class();
 };
-// Initializes the object's two pointers to DAT_010b0198 and DAT_010b0174 and sets the texture array size to 2.
+// Initializes the object's two pointers to g_kTwoTextureShaderVtable and g_kTwoTextureShaderSecondVtable and sets the texture array size to 2.
 // @fnv 0x00b8bea0
-FUN_00b8bea0::FUN_00b8bea0()
+// src: GUESS 0x00b8bea0 (confidence: low)
+ConstructTwoTextureShader_Class::ConstructTwoTextureShader_Class()
 {
-    v0 = &DAT_010b0198;
-    v6c = &DAT_010b0174;
+    v0 = &g_kTwoTextureShaderVtable;
+    v6c = &g_kTwoTextureShaderSecondVtable;
     reinterpret_cast<NiTPrimitiveArray<ImageSpaceTexture*>*>(&arr)->SetSize(2);
 }
-}  // namespace fnv_00b8bea0
+}  // namespace fnv_ConstructTwoTextureShader
 
-struct FUN_00b8bf10_Desc
+struct ImageSpaceShaderSunbeams_Desc
 {
     const char* file;
     int flags;
     int r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
 };
-struct FUN_00b8bf10_Obj;
-typedef void(__thiscall* FUN_00b8bf10_Add)(FUN_00b8bf10_Obj*, FUN_00b8bf10_Desc*, FUN_00b8bf10_Desc*, const char*,
+struct ImageSpaceShaderSunbeams;
+typedef void(__thiscall* ReloadShaders_Add)(ImageSpaceShaderSunbeams*, ImageSpaceShaderSunbeams_Desc*, ImageSpaceShaderSunbeams_Desc*, const char*,
                                            const char*, const char*);
-typedef void(__thiscall* FUN_00b8bf10_Fin)(FUN_00b8bf10_Obj*);
-struct FUN_00b8bf10_Obj
+typedef void(__thiscall* ReloadShaders_Fin)(ImageSpaceShaderSunbeams*);
+struct ImageSpaceShaderSunbeams
 {
     void** vt;
 };
@@ -814,23 +829,23 @@ struct FUN_00b8bf10_Obj
 // src: XBOX_RETAIL_PDB 0x00b8bf10
 // pdb: ImageSpaceShaderSunbeams::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname
-void __fastcall ImageSpaceShaderSunbeams_ReloadShaders(FUN_00b8bf10_Obj* self, int unused)
+void __fastcall ImageSpaceShaderSunbeams_ReloadShaders(ImageSpaceShaderSunbeams* self, int unused)
 {
-    FUN_00b8bf10_Desc a;
-    FUN_00b8bf10_Desc b;
+    ImageSpaceShaderSunbeams_Desc a;
+    ImageSpaceShaderSunbeams_Desc b;
     a.file = "imagespace\\1x\\v\\base.v.hlsl";
     a.flags = 0;
     fnv_zlib_memset(&a.r0, 0, 0x44);
     b.file = "imagespace\\2x\\p\\sunbeams.p.hlsl";
     b.flags = 0;
     fnv_zlib_memset(&b.r0, 0, 0x44);
-    reinterpret_cast<FUN_00b8bf10_Add>(self->vt[0x13c / 4])(self, &a, &b, "Sunbeams", "vs_1_1", "ps_2_a");
-    reinterpret_cast<FUN_00b8bf10_Fin>(self->vt[0x14c / 4])(self);
+    reinterpret_cast<ReloadShaders_Add>(self->vt[0x13c / 4])(self, &a, &b, "Sunbeams", "vs_1_1", "ps_2_a");
+    reinterpret_cast<ReloadShaders_Fin>(self->vt[0x14c / 4])(self);
 }
 
-namespace fnv_00b8c070 {
-extern int DAT_010b0318;
-extern int DAT_010b0338;
+namespace fnv_ConstructFourTextureShader {
+extern int ISEffect_vtable;
+extern int g_kFourTextureShaderVtable;
 
 struct ImageSpaceEffectShader
 {
@@ -840,40 +855,42 @@ struct ImageSpaceEffectShader
 };
 
 
-struct FUN_00b8c070 : ImageSpaceEffectShader
+struct ConstructFourTextureShader_Class : ImageSpaceEffectShader
 {
     ShaderTextureArrayStorage m;
-    FUN_00b8c070();
+    ConstructFourTextureShader_Class();
 };
 
 // @fnv 0x00b8c070
+// src: GUESS 0x00b8c070 (confidence: low)
 // pdb: ImageSpaceShaderTV::ImageSpaceShaderTV | ImageSpaceManager.obj | debug, object-file run extension, low
-FUN_00b8c070::FUN_00b8c070()
+ConstructFourTextureShader_Class::ConstructFourTextureShader_Class()
 {
-    *(int**)this = &DAT_010b0338;
-    *(int**)((char*)this + 0x6c) = &DAT_010b0318;
+    *(int**)this = &g_kFourTextureShaderVtable;
+    *(int**)((char*)this + 0x6c) = &ISEffect_vtable;
     reinterpret_cast<NiTPrimitiveArray<ImageSpaceTexture*>*>(&m)->SetSize(4);
 }
-}  // namespace fnv_00b8c070
+}  // namespace fnv_ConstructFourTextureShader
 
-extern int DAT_010affa0;
-extern int DAT_010affc0;
-struct H_00c03a20
+extern int g_kFiveTextureShaderSecondVtable;
+extern int g_kFiveTextureShaderVtable;
+struct SpawnedSecondary_Class
 {
-    void __thiscall FUN_00c03a20();
+    void __thiscall SpawnedSecondary();
 };
 void __cdecl _delete(void*, unsigned int);
-struct S_00b8bd50
+struct DeleteFiveTextureShader_Class
 {
-    void* __thiscall FUN_00b8bd50(unsigned int);
+    void* __thiscall DeleteFiveTextureShader(unsigned int);
 };
 // @fnv 0x00b8bd50
+// src: GUESS 0x00b8bd50 (confidence: medium)
 // pdb: NiTArray<ImageSpaceEffect *,NiTMallocInterface<ImageSpaceEffect *> >::~NiTArray<ImageSpaceEffect *,NiTMallocInterface<ImageSpaceEffect *> > | ImageSpaceManager.obj | debug, object-file run extension, low
-void* __thiscall S_00b8bd50::FUN_00b8bd50(unsigned int flags)
+void* __thiscall DeleteFiveTextureShader_Class::DeleteFiveTextureShader(unsigned int flags)
 {
-    *(int*)this = (int)&DAT_010affc0;
-    *(int*)((char*)this + 0x6c) = (int)&DAT_010affa0;
-    ((H_00c03a20*)this)->FUN_00c03a20();
+    *(int*)this = (int)&g_kFiveTextureShaderVtable;
+    *(int*)((char*)this + 0x6c) = (int)&g_kFiveTextureShaderSecondVtable;
+    ((SpawnedSecondary_Class*)this)->SpawnedSecondary();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
@@ -956,6 +973,7 @@ struct Obj
     virtual void f72();
 };
 // @fnv 0x00b8b3b0
+// src: XBOX_DEBUG_PDB 0x00b8b3b0
 // pdb: ImageSpaceManager::ReloadShaders | ImageSpaceManager.obj | debug, object-file gap fill, medium
 // pdb locals: i
 void ImageSpaceManager::SetupShader()
@@ -971,21 +989,21 @@ void ImageSpaceManager::SetupShader()
     }
 }
 
-extern int DAT_010b0198;
-extern int DAT_010b0174;
+extern int g_kTwoTextureShaderVtable;
+extern int g_kTwoTextureShaderSecondVtable;
 void __cdecl _delete(void*, unsigned int);
 struct UnkClass
 {
-    void FUN_00c03a20();
+    void SpawnedSecondary();
     void* DestroyIfFlagged(unsigned int);
 };
-// Resets two vtable pointers, calls FUN_00c03a20, and deletes this with size 0xd0 when flag bit 0 is set, returning this.
+// Resets two vtable pointers, calls SpawnedSecondary, and deletes this with size 0xd0 when flag bit 0 is set, returning this.
 // @fnv 0x00b8bfa0
 void* UnkClass::DestroyIfFlagged(unsigned int auiFlags)
 {
-    *(int**)this = &DAT_010b0198;
-    *(int**)((char*)this + 0x6c) = &DAT_010b0174;
-    FUN_00c03a20();
+    *(int**)this = &g_kTwoTextureShaderVtable;
+    *(int**)((char*)this + 0x6c) = &g_kTwoTextureShaderSecondVtable;
+    SpawnedSecondary();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -1025,6 +1043,7 @@ extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long ulValue);
 
 // Swap the header from big-endian.
 // @fnv 0x00b8ad00
+// src: XBOX_DEBUG_PDB 0x00b8ad00
 // pdb: ImageSpaceParameterData::Endian | ImageSpaceManager.obj | debug, call graph (shared callers), medium
 // pdb locals: j
 void ImageSpaceModifierParameterData::Endian()
@@ -1040,51 +1059,51 @@ void ImageSpaceModifierParameterData::Endian()
     ShaderConstantData = _byteswap_ulong(ShaderConstantData);
 }
 
-extern ImageSpaceModifierParameterData DAT_011ff940;
+extern ImageSpaceModifierParameterData g_kBaseImageSpaceParameterData;
 
 // @fnv 0x00b8ad70
-// src: COMMUNITY 0x00b8ad70
+// src: XBOX_DEBUG_PDB 0x00b8ad70
 // pdb: BSTextureManager::BorrowRenderedTexture | BSTextureManager.obj | debug, call graph, high
 // pdb params: apRenderer, aeType, alAdditionalFlags, apAliasTex, uiAliasOffset
 // pdb locals: uflags, uiheight, iEDRAMFormat, iD3DFormat, uiwidth, eMSAAType, pbsrtex
 void __cdecl ImageSpaceManager_InitDefaultImagespaceValues()
 {
-    DAT_011ff940.m_afFirstParameterSet[0] = 0.5f;
-    DAT_011ff940.m_afFirstParameterSet[1] = 7.0f;
-    DAT_011ff940.m_afFirstParameterSet[3] = 1.0f;
-    DAT_011ff940.m_afFirstParameterSet[4] = 1.0f;
-    DAT_011ff940.m_afFirstParameterSet[5] = 1.0f;
-    DAT_011ff940.m_afFirstParameterSet[6] = 2.25f;
-    DAT_011ff940.m_afFirstParameterSet[7] = 0.225f;
-    DAT_011ff940.m_afFirstParameterSet[8] = 1.0f;
-    DAT_011ff940.m_afFirstParameterSet[9] = 0.0f;
-    DAT_011ff940.m_afFirstParameterSet[10] = 0.0f;
-    DAT_011ff940.m_afFirstParameterSet[11] = 1.5f;
-    DAT_011ff940.m_afFirstParameterSet[12] = 1.5f;
-    DAT_011ff940.m_afFirstParameterSet[13] = 1.0f;
-    DAT_011ff940.m_afFirstParameterSet[2] = 1.0f;
-    DAT_011ff940.m_afSecondParameterSet[0] = 0.03f;
-    DAT_011ff940.m_afSecondParameterSet[2] = 0.2f;
-    DAT_011ff940.m_afSecondParameterSet[1] = 0.7f;
-    DAT_011ff940.m_afThirdParameterSet[0] = 0.5f;
-    DAT_011ff940.m_afThirdParameterSet[1] = 0.5f;
-    DAT_011ff940.m_afThirdParameterSet[2] = 0.02f;
-    DAT_011ff940.m_afFourthParameterSet[3] = 2.5f;
-    DAT_011ff940.m_afFourthParameterSet[0] = 0.21f;
-    DAT_011ff940.m_afFourthParameterSet[1] = 0.5f;
-    DAT_011ff940.m_afFourthParameterSet[2] = 0.78f;
-    DAT_011ff940.m_afColorAndAlphaParameters[3] = 1.0f;
-    DAT_011ff940.m_afColorAndAlphaParameters[2] = 1.0f;
-    DAT_011ff940.m_afColorAndAlphaParameters[0] = 1.0f;
-    DAT_011ff940.m_afColorAndAlphaParameters[4] = 1.0f;
-    DAT_011ff940.m_afColorAndAlphaParameters[5] = 1.0f;
-    DAT_011ff940.m_afColorAndAlphaParameters[6] = 1.0f;
-    DAT_011ff940.m_afColorAndAlphaParameters[8] = 1.0f;
-    DAT_011ff940.m_afColorAndAlphaParameters[9] = 1.0f;
-    DAT_011ff940.m_afColorAndAlphaParameters[10] = 1.0f;
-    DAT_011ff940.m_afColorAndAlphaParameters[1] = 0.5f;
-    DAT_011ff940.m_afColorAndAlphaParameters[7] = 0.0f;
-    DAT_011ff940.m_afColorAndAlphaParameters[11] = 0.0f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[0] = 0.5f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[1] = 7.0f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[3] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[4] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[5] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[6] = 2.25f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[7] = 0.225f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[8] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[9] = 0.0f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[10] = 0.0f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[11] = 1.5f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[12] = 1.5f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[13] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afFirstParameterSet[2] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afSecondParameterSet[0] = 0.03f;
+    g_kBaseImageSpaceParameterData.m_afSecondParameterSet[2] = 0.2f;
+    g_kBaseImageSpaceParameterData.m_afSecondParameterSet[1] = 0.7f;
+    g_kBaseImageSpaceParameterData.m_afThirdParameterSet[0] = 0.5f;
+    g_kBaseImageSpaceParameterData.m_afThirdParameterSet[1] = 0.5f;
+    g_kBaseImageSpaceParameterData.m_afThirdParameterSet[2] = 0.02f;
+    g_kBaseImageSpaceParameterData.m_afFourthParameterSet[3] = 2.5f;
+    g_kBaseImageSpaceParameterData.m_afFourthParameterSet[0] = 0.21f;
+    g_kBaseImageSpaceParameterData.m_afFourthParameterSet[1] = 0.5f;
+    g_kBaseImageSpaceParameterData.m_afFourthParameterSet[2] = 0.78f;
+    g_kBaseImageSpaceParameterData.m_afColorAndAlphaParameters[3] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afColorAndAlphaParameters[2] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afColorAndAlphaParameters[0] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afColorAndAlphaParameters[4] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afColorAndAlphaParameters[5] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afColorAndAlphaParameters[6] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afColorAndAlphaParameters[8] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afColorAndAlphaParameters[9] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afColorAndAlphaParameters[10] = 1.0f;
+    g_kBaseImageSpaceParameterData.m_afColorAndAlphaParameters[1] = 0.5f;
+    g_kBaseImageSpaceParameterData.m_afColorAndAlphaParameters[7] = 0.0f;
+    g_kBaseImageSpaceParameterData.m_afColorAndAlphaParameters[11] = 0.0f;
 }
 
 
@@ -1105,13 +1124,14 @@ void ImageSpaceManager::SetIfHigherPriority(float fPriority, unsigned int iType,
     }
 }
 
-extern ::NiCamera* DAT_011f917c;
+extern ::NiCamera* g_pShaderManagerCamera;
 using ::sqrt;
 
 int __cdecl ImageSpaceEffectRadialBlur_GetBoundParams(int, int, int*);
 
 
 // @fnv 0x00b8b7d0
+// src: XBOX_DEBUG_PDB 0x00b8b7d0
 // pdb: ImageSpaceManager::ApplyDepthRadialBlurParamModifier | ImageSpaceManager.obj | debug, object-file gap fill, medium
 // pdb params: afStrength, auiMode, afRampup, afStart, aBound
 // pdb locals: lookat, fstartbias, fdistance, frange, apCamera, eye, center
@@ -1119,7 +1139,7 @@ void ImageSpaceManager::ApplyDepthOfFieldModifier(float afParam0, unsigned int a
                                                  const NiBound& bound)
 {
     const ::NiPoint3* pPosition = reinterpret_cast<const ::NiPoint3*>(&bound);
-    ::NiCamera* g = DAT_011f917c;
+    ::NiCamera* g = g_pShaderManagerCamera;
     ::NiPoint3 gp = *reinterpret_cast<const ::NiPoint3*>(&g->m_kWorld.m_Translate);
     ::NiPoint3 pos = *pPosition;
     ::NiPoint3 d = pos;
@@ -1134,8 +1154,8 @@ void ImageSpaceManager::ApplyDepthOfFieldModifier(float afParam0, unsigned int a
     SetIfHigherPriority(afParam0, aiParam1, dist, dist, afParam2, t, *reinterpret_cast<const NiPoint2*>(&pos));
 }
 
-extern "C" void FUN_00ec61c0(void* a, unsigned int b, unsigned int c);
-extern "C" void* FUN_00e7f5d0();
+extern "C" void _fnv_zlib_memset_00ec61c0(void* a, unsigned int b, unsigned int c);
+extern "C" void* GetFreeRenderStateGroup();
 
 class ISPassCore
 {
@@ -1161,7 +1181,7 @@ class ISPassHolder
     ISPassCore* m_30;
 };
 
-struct FUN_00b8bdb0_cls
+struct ImageSpaceShaderVATSScanlinesBlend
 {
     virtual void v00();
     virtual void v04();
@@ -1278,31 +1298,31 @@ struct FUN_00b8bdb0_cls
 // src: XBOX_RETAIL_PDB 0x00b8bdb0
 // pdb: ImageSpaceShaderVATSScanlinesBlend::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname
-void FUN_00b8bdb0_cls::ImageSpaceShaderVATSScanlinesBlend_ReloadShaders()
+void ImageSpaceShaderVATSScanlinesBlend::ImageSpaceShaderVATSScanlinesBlend_ReloadShaders()
 {
     unsigned int f[0x26];
     f[0x13] = (unsigned int)"imagespace\\1x\\v\\base.v.hlsl";
     f[0x14] = 0;
-    FUN_00ec61c0(&f[0x15], 0, 0x44);
+    _fnv_zlib_memset_00ec61c0(&f[0x15], 0, 0x44);
     f[0] = (unsigned int)"imagespace\\2x\\p\\scanlines_blend.p.hlsl";
     f[1] = (unsigned int)"BLURSRC1";
     f[2] = 0;
     f[3] = (unsigned int)"VATS";
     f[4] = 0;
     f[5] = 0;
-    FUN_00ec61c0(&f[6], 0, 0x34);
+    _fnv_zlib_memset_00ec61c0(&f[6], 0, 0x34);
     this->v13c((void*)&f[0x13], (void*)&f[0], "IFVATSSCANBLEND", "vs_1_1", "ps_2_0");
     this->v14c();
     ISPassHolder* a = (ISPassHolder*)this->m_5c;
     if (a->m_30 == 0)
-        a->m_30 = (ISPassCore*)FUN_00e7f5d0();
+        a->m_30 = (ISPassCore*)GetFreeRenderStateGroup();
     a->m_30->SetNodeValue(0x1b, 1, 1);
     ISPassHolder* b = (ISPassHolder*)this->m_5c;
     if (b->m_30 == 0)
-        b->m_30 = (ISPassCore*)FUN_00e7f5d0();
+        b->m_30 = (ISPassCore*)GetFreeRenderStateGroup();
     b->m_30->SetNodeValue(0x13, 5, 1);
     if (b->m_30 == 0)
-        b->m_30 = (ISPassCore*)FUN_00e7f5d0();
+        b->m_30 = (ISPassCore*)GetFreeRenderStateGroup();
     b->m_30->SetNodeValue(0x14, 6, 1);
 }
 
@@ -1397,6 +1417,7 @@ typedef NiTArray<ImageSpaceEffectParam*, NiTMallocInterface<ImageSpaceEffectPara
 
 // Shuts down and destroys each effect, clears the array entries, and resets its size counters.
 // @fnv 0x00b8b2e0
+// src: XBOX_RETAIL_PDB 0x00b8b2e0
 // pdb: ImageSpaceManager::ShutdownEffects | ImageSpaceManager.obj | retail, upstream name already matches, high
 // pdb locals: i, peffect
 void ImageSpaceManager::ShutdownEffects()
@@ -1423,13 +1444,14 @@ struct ImageSpaceShaderParamGlobal
 {
     void Init(int, int);
 };
-extern ImageSpaceShaderParamGlobal g_01202410;
+extern ImageSpaceShaderParamGlobal g_kImageSpaceShaderParam;
 
-extern ::BSTextureManager* DAT_011f91a8;
-extern int DAT_011f4748;
+extern ::BSTextureManager* g_pkBSTextureManager_011f91a8;
+extern int ms_pRenderer_011f4748;
 
 // Initializes shaders, textures, effects, params and a rendered texture once, guarded by a TLS alloc-state guard and a one-time flag.
 // @fnv 0x00b977d0
+// src: XBOX_RETAIL_PDB 0x00b977d0
 // pdb: ImageSpaceManager::Initialize | ImageSpaceManager.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext
 void ImageSpaceManager::Initialize()
@@ -1441,7 +1463,7 @@ void ImageSpaceManager::Initialize()
         InitGeometry();
         bIsReady = true;
         SetupEffects();
-        g_01202410.Init(0, 0);
+        g_kImageSpaceShaderParam.Init(0, 0);
         InitDefaultParameter();
         NiColorA kTint;
         kTint.b = kTint.g = kTint.r = 0.0f;
@@ -1453,12 +1475,12 @@ void ImageSpaceManager::Initialize()
         (*reinterpret_cast<NiRect<float>*>(CustomViewPort)).m_fMaximumV = 0.0f;
         pEOFDest = 0;
         pSwapTarget = reinterpret_cast<BSRenderedTexture*>(
-            DAT_011f91a8->CreateRenderTargetTexture(reinterpret_cast<::NiRenderer*>(DAT_011f4748), 3, 0, 0, 0));
+            g_pkBSTextureManager_011f91a8->CreateRenderTargetTexture(reinterpret_cast<::NiRenderer*>(ms_pRenderer_011f4748), 3, 0, 0, 0));
     }
 }
 
 // 0x00b8bda0  mov al,[ecx+4]; ret
-struct C00b8bda0
+struct ImageSpaceEffect_IsActive_Class
 {
     char pad00[0x4];
     unsigned char m4;
@@ -1467,18 +1489,18 @@ struct C00b8bda0
 
 // @fnv 0x00b8bda0
 // src: COMMUNITY 0x00b8bda0
-unsigned char C00b8bda0::ImageSpaceEffect_IsActive()
+unsigned char ImageSpaceEffect_IsActive_Class::ImageSpaceEffect_IsActive()
 {
     return m4;
 }
 
 
-__declspec(noinline) void ImageSpaceManager::FUN_00b8b540(NiColorA& akColor)
+__declspec(noinline) void ImageSpaceManager::ImageSpaceManager_ApplyTintColorParamModifier(NiColorA& akColor)
 {
     fHighestTintValue = akColor.a;
 }
 
-__declspec(noinline) void ImageSpaceManager::FUN_00b8b610(NiColorA& akColor)
+__declspec(noinline) void ImageSpaceManager::ApplyFadeColorParamModifier(NiColorA& akColor)
 {
     fHighestFadeValue = akColor.a;
 }
@@ -1486,6 +1508,7 @@ __declspec(noinline) void ImageSpaceManager::FUN_00b8b610(NiColorA& akColor)
 
 // Blends weather values into image-space settings and raises blur, radial blur, depth-of-field and motion-blur strengths to their maxima.
 // @fnv 0x00b8ccb0
+// src: XBOX_RETAIL_PDB 0x00b8ccb0
 // pdb: ImageSpaceManager::EndWeatherModifiers | ImageSpaceManager.obj | retail, upstream name already matches, high
 // pdb locals: i, fval
 void ImageSpaceManager::EndWeatherModifiers()
@@ -1568,8 +1591,8 @@ void ImageSpaceManager::EndWeatherModifiers()
         (*reinterpret_cast<ImageSpaceModifierParameterData*>(CurrentParameterData)).m_afColorAndAlphaParameters[i] -= diff;
     }
 
-    FUN_00b8b540(kWeatherTintColor);
-    FUN_00b8b610(kWeatherFadeColor);
+    ImageSpaceManager_ApplyTintColorParamModifier(kWeatherTintColor);
+    ApplyFadeColorParamModifier(kWeatherFadeColor);
 
     float fBlurStrength = fWeatherBlurValue;
     if (fBlurStrength > fHighestBlurValue)
@@ -1621,8 +1644,8 @@ void ImageSpaceManager::EndWeatherModifiers()
     }
 }
 
-extern float DAT_01202400;
-extern float DAT_012003d0;
+extern float g_fHighestDoubleVisionValue;
+extern float g_fHighestBlurValue;
 
 struct ImageSpaceModifierRampState
 {
@@ -1850,6 +1873,7 @@ struct ImageSpaceModifierStrengthState
 
 
 // @fnv 0x00b8d020
+// src: XBOX_RETAIL_PDB 0x00b8d020
 // pdb: ImageSpaceManager::EndParamModifiers | ImageSpaceManager.obj | retail, upstream name already matches, high
 // pdb locals: pmbeffect, pdofeffect, pdrbeffect, prbeffect
 void ImageSpaceManager::EndParamModifiers()
@@ -1884,8 +1908,8 @@ void ImageSpaceManager::EndParamModifiers()
     (*reinterpret_cast<ImageSpaceModifierParameterData*>(CurrentParameterData)).m_afColorAndAlphaParameters[10] = kFadeColor.b;
     (*reinterpret_cast<ImageSpaceModifierParameterData*>(CurrentParameterData)).m_afColorAndAlphaParameters[11] = fade;
 
-    DAT_01202400 = fHighestDoubleValue;
-    DAT_012003d0 = fHighestBlurValue;
+    g_fHighestDoubleVisionValue = fHighestDoubleValue;
+    g_fHighestBlurValue = fHighestBlurValue;
 
     ImageSpaceModifierRampState* pRadialBlur =
         (ImageSpaceModifierRampState*)(*reinterpret_cast<NiTPrimitiveArray<ImageSpaceEffect*>*>(pEffectList)).m_pBase[ImageSpaceManager__ImageSpaceEffectEnum_EFFECT_RADIAL_BLUR];
@@ -1954,16 +1978,16 @@ struct Matrix
 {
     float m[4][4];
 };
-extern ::NiCamera* DAT_011f9684;
+extern ::NiCamera* g_pkImageSpaceCamera;
 // Transforms a 3D position with the camera matrix, maps it through the viewport, and computes a capped radius from the input r offset.
 // @fnv 0x00b59d30
-// src: COMMUNITY 0x00b59d30
+// src: XBOX_RETAIL_PDB 0x00b59d30
 // pdb: ImageSpaceEffectRadialBlur::GetBoundParams | ImageSpaceEffectRadialBlur.obj | retail, upstream name already matches, high
 // pdb params: aBound, aCenter, afStartBias
 // pdb locals: m_aafWorldToCam, buseedge, fInvW, apCamera, kPt, fBy, fBx, fW, m_kPort, center, between, fW2, fBx2, kcenter, fBy2, kfar
 NiPoint2* ImageSpaceEffectRadialBlur_GetBoundParams(::Vec4* aBound, NiPoint2* aCenter, float* afStartBias)
 {
-    ::NiCamera* camera = DAT_011f9684;
+    ::NiCamera* camera = g_pkImageSpaceCamera;
     ::NiPoint3 position = *(::NiPoint3*)aBound;
     NiRect<float> vViewport = camera->m_kPort;
     bool bBehindCamera = false;
@@ -2032,7 +2056,7 @@ void __cdecl ImageSpaceEffectRadialBlur_GetBoundParams(int aBound, int* aCenter,
 // Projects the bound and applies its projected radius to the radial-blur start and down-start.
 // The original reuses the bound argument slot for the radius output.
 // @fnv 0x00b8b760
-// src: XBOX_PDB 0x00b8b760
+// src: XBOX_RETAIL_PDB 0x00b8b760
 // pdb: ImageSpaceManager::ApplyRadialBlurParamModifier | ImageSpaceManager.obj | retail, upstream name already matches, high
 // pdb params: afStrength, afRampup, afStart, afRampDown, afDownStart, aBound
 // pdb locals: fstartbias, center
@@ -2044,16 +2068,17 @@ void ImageSpaceManager::ApplyRadialBlurParamModifier(float afStrength, float afR
                             *reinterpret_cast<const NiPoint2*>(local));
 }
 
-extern ::NiCamera* DAT_011f917c;
+extern ::NiCamera* g_pShaderManagerCamera;
 // Computes the distance from the camera world position and passes it as both depth-of-field bounds.
 // @fnv 0x00b8b8d0
+// src: XBOX_DEBUG_PDB 0x00b8b8d0
 // pdb: ImageSpaceManager::ApplyDepthOfFieldParamModifier | ImageSpaceManager.obj | debug, object-file gap fill, medium
 // pdb params: afStrength, auiMode, afMaskConst, aBound
 // pdb locals: lookat, fdistance, frange, apCamera, eye
 void ImageSpaceManager::SetDistanceEffect(float strength, unsigned int mode, float duration, const NiBound& bound)
 {
     const ::NiPoint3* position = reinterpret_cast<const ::NiPoint3*>(&bound);
-    const ::NiPoint3 worldPosition = *reinterpret_cast<const ::NiPoint3*>(&DAT_011f917c->m_kWorld.m_Translate);
+    const ::NiPoint3 worldPosition = *reinterpret_cast<const ::NiPoint3*>(&g_pShaderManagerCamera->m_kWorld.m_Translate);
     const volatile ::NiPoint3 sample = *position;
     // Built as plain data (the original constructs no NiPoint3 here).
     const PointStorage delta = {sample.x - worldPosition.x, sample.y - worldPosition.y, sample.z - worldPosition.z};
@@ -2061,9 +2086,9 @@ void ImageSpaceManager::SetDistanceEffect(float strength, unsigned int mode, flo
     SetDepthOfFieldParameters(strength, mode, duration, distance, distance);
 }
 
-namespace fnv_00b8bb70 {
+namespace fnv_ImageSpaceManager_GetDepthOfFieldParamsFromPoint {
 
-extern ::NiCamera* DAT_011f917c;
+extern ::NiCamera* g_pShaderManagerCamera;
 static __forceinline float Dot(::NiPoint3 a, ::NiPoint3 b)
 {
     return a.x * b.x + a.y * b.y + a.z * b.z;
@@ -2075,7 +2100,7 @@ static __forceinline float Dot(::NiPoint3 a, ::NiPoint3 b)
 void __stdcall ImageSpaceManager_GetDepthOfFieldParamsFromPoint(::NiPoint3* apPoint, float* out)
 {
     ::NiPoint3 g;
-    g = DAT_011f917c->m_kWorld.m_Translate;
+    g = g_pShaderManagerCamera->m_kWorld.m_Translate;
     ::NiPoint3 pPoint;
     pPoint = *apPoint;
     ::NiPoint3 d = pPoint - g;
@@ -2083,7 +2108,7 @@ void __stdcall ImageSpaceManager_GetDepthOfFieldParamsFromPoint(::NiPoint3* apPo
     out[0] = l;
     out[1] = l;
 }
-}  // namespace fnv_00b8bb70
+}  // namespace fnv_ImageSpaceManager_GetDepthOfFieldParamsFromPoint
 
 
 // Sets BSAudioThreadContext to 0x27, selects a float by mode, applies two operations from arr and blends toward the result using w, then restores the context.
@@ -2133,7 +2158,7 @@ void ImageSpaceManager::ApplyParamModifier_00b8cb30(int mode, int aiIndex, float
     BSAudioThreadContext = iSavedContext;
 }
 
-// Adjustor thunk for FUN_00b8bd80: "sub ecx, 0x6c; jmp FUN_00b8bd50".
+// Adjustor thunk for DeleteFiveTextureShaderThunk: "sub ecx, 0x6c; jmp DeleteFiveTextureShader".
 //
 // MSVC emits a this-adjusting thunk for a virtual that a class inherits from a
 // secondary base: the thunk receives the secondary base sub-object pointer
@@ -2147,7 +2172,7 @@ void ImageSpaceManager::ApplyParamModifier_00b8cb30(int mode, int aiIndex, float
 // the vtables and the adjusting thunk.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00b8bd80();
+    virtual void DeleteFiveTextureShaderThunk();
     int unk04;
     int unk08;
     int unk0C;
@@ -2178,7 +2203,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00b8bd80();
+    virtual void DeleteFiveTextureShaderThunk();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -2186,18 +2211,18 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00b8bd80
 // src: GUESS 0x00b8bd80 (confidence: low)
-    virtual void AdjustThisAndForward_00b8bd80();
+    virtual void DeleteFiveTextureShaderThunk();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_00b8bfd0 {
+namespace fnv_DeleteTwoTextureShaderThunk {
 // Adjustor thunk: sub ecx,0x6c; jmp <base implementation>
 // PrimaryBase = vptr + 26 int fields = 4 + 104 = 0x6c bytes.
 struct PrimaryBase
 {
-    virtual void FUN_00b8bfd0();
+    virtual void DeleteTwoTextureShaderThunk();
     int unk04;
     int unk08;
     int unk0C;
@@ -2228,19 +2253,20 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00b8bfd0();
+    virtual void DeleteTwoTextureShaderThunk();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00b8bfd0
-    virtual void FUN_00b8bfd0();
+// src: GUESS 0x00b8bfd0 (confidence: low)
+    virtual void DeleteTwoTextureShaderThunk();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00b8bfd0
+}  // namespace fnv_DeleteTwoTextureShaderThunk
 
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
@@ -2454,13 +2480,13 @@ void ImageSpaceManager::CreatePartialScreenGeometry(float afWidthRatio, float af
     NiPointer<NiScreenElements>& apScreenElements = *static_cast<NiPointer<NiScreenElements>*>(aspScreenElement);
     ::AutoMemContext memContext(0x27);
     NiPointer<NiScreenElementsData> spScreenData(new NiScreenElementsData(false, false, 1, 1, 1, 4, 1, 2, 1));
-    (*reinterpret_cast<NiPointer<NiScreenElements>*>(spPartialScreenTriShape)) = ::new NiScreenElements(spScreenData);
+    (*reinterpret_cast<NiPointer<NiScreenElements>*>(spPartialScreenTriShape)) = new NiScreenElements(spScreenData);
     float width = afWidthRatio * 2.0f;
     float height = afHeightRatio * -2.0;
     (*reinterpret_cast<NiPointer<NiScreenElements>*>(spPartialScreenTriShape))->GetData()->Insert(4, 0, 0);
-    (*reinterpret_cast<NiPointer<NiScreenElements>*>(spPartialScreenTriShape))->GetData()->SetRectangleBounds(0, DAT_01012054, 1.0f, width, height);
+    (*reinterpret_cast<NiPointer<NiScreenElements>*>(spPartialScreenTriShape))->GetData()->SetRectangleBounds(0, kFloat_m1_01012054, 1.0f, width, height);
     (*reinterpret_cast<NiPointer<NiScreenElements>*>(spPartialScreenTriShape))->GetData()->NiScreenElementsData_UpdateBound();
-    (*reinterpret_cast<NiPointer<NiScreenElements>*>(spPartialScreenTriShape))->GetData()->FUN_00a88130(0, 0, 0.0f, 0.0f, afWidthRatio, afHeightRatio);
+    (*reinterpret_cast<NiPointer<NiScreenElements>*>(spPartialScreenTriShape))->GetData()->SetTextures(0, 0, 0.0f, 0.0f, afWidthRatio, afHeightRatio);
     (*reinterpret_cast<NiPointer<NiScreenElements>*>(spPartialScreenTriShape))->UpdateSceneObject();
     NiUpdateData updateData(0.0f);
     (*reinterpret_cast<NiPointer<NiScreenElements>*>(spPartialScreenTriShape))->NiAVObject::Update(updateData);

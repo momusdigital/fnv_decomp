@@ -22,6 +22,7 @@ const char kTESLoadScreenWarning[] = "MASTERFILE: File %s contains old data for 
 
 // Reads the load screen record header and chunks (EDID, OBND, ICON, DESC, LNAM, FNAM, WMI1), storing editor ID, text, form list entries and load screen type.
 // @fnv 0x005a68d0
+// src: XBOX_RETAIL_PDB 0x005a68d0
 // pdb: TESLoadScreen::Load | TESLoadScreen.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage, ptemptext, pdata, itempint
@@ -81,6 +82,7 @@ bool TESLoadScreen::Load(TESFile* apFile)
 }
 
 // @fnv 0x005a66e0
+// src: XBOX_RETAIL_PDB 0x005a66e0
 // pdb: TESLoadScreen::TESLoadScreen | TESLoadScreen.obj | retail, upstream name already matches, high
 TESLoadScreen::TESLoadScreen()
 {
@@ -90,6 +92,7 @@ TESLoadScreen::TESLoadScreen()
 }
 
 // @fnv 0x005a6880
+// src: XBOX_RETAIL_PDB 0x005a6880
 // pdb: TESLoadScreen::ClearData | TESLoadScreen.obj | retail, upstream name already matches, high
 void TESLoadScreen::ClearData()
 {
@@ -116,6 +119,7 @@ void TESLoadScreen::ClearLoadFormList()
 }
 
 // @fnv 0x005a6b70
+// src: XBOX_RETAIL_PDB 0x005a6b70
 // pdb: TESLoadScreen::InitItem | TESLoadScreen.obj | retail, upstream name already matches, high
 // pdb locals: plist, plastlist, pdata, itempint
 void TESLoadScreen::InitItem()
@@ -146,6 +150,7 @@ void TESLoadScreen::InitItem()
 
 // Builds a location key from the form's cell, worldspace or reference and checks whether it matches an entry in the load screen location list.
 // @fnv 0x005a6ec0
+// src: XBOX_DEBUG_PDB 0x005a6ec0
 // pdb: TESLoadScreen::CanDisplayForForm | TESLoadScreen.obj | debug, object-file gap fill, medium
 // pdb params: apLoadingForm
 // pdb locals: searchdata, bsearch, bretval, pcell, pworld, pref, plist, pdata
@@ -245,13 +250,14 @@ bool TESLoadScreen::MatchesFormLocation(TESForm* form)
     return validLocation;
 }
 
-bool __fastcall _ref_008256d0(void*);
+bool __fastcall IsEmpty_008256d0(void*);
 
 // @fnv 0x005a7110
+// src: XBOX_DEBUG_PDB 0x005a7110
 // pdb: TESLoadScreen::IsDefaultLoadScreen | TESLoadScreen.obj | debug, upstream name already matches, high
 bool TESLoadScreen::IsDefaultLoadScreen()
 {
-    return _ref_008256d0(&LoadFormList);
+    return IsEmpty_008256d0(&LoadFormList);
 }
 
 // @fnv 0x005a7130
@@ -266,6 +272,7 @@ int TESLoadScreen::GetLoadScreenTypeDataType()
 }
 
 // @fnv 0x005a68b0
+// src: XBOX_RETAIL_PDB 0x005a68b0
 // pdb: TESLoadScreen::Save | TESLoadScreen.obj | retail, vtable slot, high
 void TESLoadScreen::InitializeComponent()
 {
@@ -274,6 +281,7 @@ void TESLoadScreen::InitializeComponent()
 }
 
 // @fnv 0x005a67e0
+// src: XBOX_RETAIL_PDB 0x005a67e0
 // pdb: TESLoadScreen::~TESLoadScreen | TESLoadScreen.obj | retail, upstream name already matches, high
 TESLoadScreen::~TESLoadScreen()
 {
@@ -282,6 +290,7 @@ TESLoadScreen::~TESLoadScreen()
 
 // Copies the load-screen type, form data and list items from another TESLoadScreen into this one.
 // @fnv 0x005a6c70
+// src: XBOX_RETAIL_PDB 0x005a6c70
 // pdb: TESLoadScreen::Copy | TESLoadScreen.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: plist, pcopylist, pcopy
@@ -308,36 +317,37 @@ void TESLoadScreen::CopyLoadScreenData(TESForm* apCopy)
     CopyFormData(pkSource);
 }
 
-extern char DAT_01186260, DAT_01183028;
-void* FUN_00ec43fb(void*, int, void*, void*, int);
+extern char RTTI_TESLoadScreen, FNV_RTTI_TESForm;
+void* FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
 class ListX
 {
   public:
-    int FUN_005ae380();
-    bool FUN_008256d0();
-    void* FUN_006815c0();
-    ListX* FUN_00726070();
+    int srand_005ae380();
+    bool IsEmpty_Class_008256d0();
+    void* GetItem_Class_006815c0();
+    ListX* BSstrcat_00726070();
     bool BSSimpleList_TESLevSpell_IsInList(void*);
     void* head;
     void* next;
 };
 // @fnv 0x005a6d30
+// src: XBOX_RETAIL_PDB 0x005a6d30
 // pdb: TESLoadScreen::Compare | TESLoadScreen.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, pcomplist
 bool TESLoadScreen::CompareLoadScreenData(void* apCompare)
 {
-    TESLoadScreen* pOtherForm = (TESLoadScreen*)FUN_00ec43fb(apCompare, 0, &DAT_01183028, &DAT_01186260, 0);
+    TESLoadScreen* pOtherForm = (TESLoadScreen*)FNV_DynamicCast_00ec43fb(apCompare, 0, &FNV_RTTI_TESForm, &RTTI_TESLoadScreen, 0);
     if (!pOtherForm)
         return true;
     ListX* it = reinterpret_cast<ListX*>(&pOtherForm->LoadFormList);
-    if (reinterpret_cast<ListX*>(&LoadFormList)->FUN_005ae380() != it->FUN_005ae380())
+    if (reinterpret_cast<ListX*>(&LoadFormList)->srand_005ae380() != it->srand_005ae380())
         return true;
-    while (it && !it->FUN_008256d0())
+    while (it && !it->IsEmpty_Class_008256d0())
     {
-        if (!reinterpret_cast<ListX*>(&LoadFormList)->BSSimpleList_TESLevSpell_IsInList(it->FUN_006815c0()))
+        if (!reinterpret_cast<ListX*>(&LoadFormList)->BSSimpleList_TESLevSpell_IsInList(it->GetItem_Class_006815c0()))
             return true;
-        it = it->FUN_00726070();
+        it = it->BSstrcat_00726070();
     }
     if (CompareFormData(pOtherForm))
         return true;

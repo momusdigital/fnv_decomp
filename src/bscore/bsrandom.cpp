@@ -20,6 +20,7 @@ void ReferenceBSRandomHelpers()
 }
 
 // @fnv 0x00aa5140
+// src: GUESS 0x00aa5140 (confidence: high)
 MersenneTwister::MersenneTwister()
 {
     m_uiSeed = 1;
@@ -43,7 +44,8 @@ void MersenneTwister::BSRandom_Seed(unsigned int aiSeed)
 #include "bsrandom_precipitation.h"
 // Constructs the local aggregate, allocating its shader accumulator and camera.
 // @fnv 0x0049fcd0
-FUN_0049fcd0_Object::FUN_0049fcd0_Object() : node(0), accumulator(0), object(0)
+// src: GUESS 0x0049fcd0 (confidence: medium)
+ConstructRenderCameraSetup_Class::ConstructRenderCameraSetup_Class() : node(0), accumulator(0), object(0)
 {
     accumulator = reinterpret_cast<NiAVObject*>(new BSShaderAccumulatorAlloc(BSShaderManager::BRCM_NORMAL, 1, 759));
     object = reinterpret_cast<NiAVObject*>(new NiCamera);
@@ -51,6 +53,7 @@ FUN_0049fcd0_Object::FUN_0049fcd0_Object() : node(0), accumulator(0), object(0)
 
 // Advances the Mersenne Twister state, regenerating the table when mti reaches 0x270, and returns a random value masked or reduced modulo bound.
 // @fnv 0x00aa5230
+// src: XBOX_DEBUG_PDB 0x00aa5230
 // pdb: BSRandom::UnsignedInt | BSRandom.obj | debug, call graph, medium
 // pdb params: aiMax
 // pdb locals: y, kk
@@ -69,15 +72,15 @@ unsigned int MersenneTwister::GetRandomUInt(unsigned int bound)
         for (iIndex = 0; iIndex < 0xe3; ++iIndex)
         {
             y = (mt[iIndex] & 0x80000000) | (mt[iIndex + 1] & 0x7fffffff);
-            mt[iIndex] = (y >> 1) ^ mt[iIndex + 397] ^ DAT_011ac3b0[y & 1];
+            mt[iIndex] = (y >> 1) ^ mt[iIndex + 397] ^ kMersenneMagTable[y & 1];
         }
         for (; iIndex < 0x26f; ++iIndex)
         {
             y = (mt[iIndex] & 0x80000000) | (mt[iIndex + 1] & 0x7fffffff);
-            mt[iIndex] = (y >> 1) ^ mt[iIndex - 227] ^ DAT_011ac3b0[y & 1];
+            mt[iIndex] = (y >> 1) ^ mt[iIndex - 227] ^ kMersenneMagTable[y & 1];
         }
         y = (mt[0x26f] & 0x80000000) | (mt[0] & 0x7fffffff);
-        mt[0x26f] = (y >> 1) ^ mt[0x18c] ^ DAT_011ac3b0[y & 1];
+        mt[0x26f] = (y >> 1) ^ mt[0x18c] ^ kMersenneMagTable[y & 1];
         mti = 0;
     }
 
@@ -93,16 +96,17 @@ unsigned int MersenneTwister::GetRandomUInt(unsigned int bound)
     }
 }
 
-extern ProcessLists g_011c77b4;
+extern ProcessLists Renderer_bFullScreen;
 
 // @fnv 0x00446e10
 // src: COMMUNITY 0x00446e10
 unsigned char TESRenderer_GetFullScreen()
 {
-    return *g_011c77b4.GetLifeStateControlFlag();
+    return *Renderer_bFullScreen.GetLifeStateControlFlag();
 }
 
 // @fnv 0x00aa5220
+// src: XBOX_DEBUG_PDB 0x00aa5220
 // pdb: BSRandom::Kill | BSRandom.obj | debug, object-file gap fill, medium
 void MersenneTwister::Kill()
 {}

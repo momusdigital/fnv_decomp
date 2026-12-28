@@ -15,27 +15,27 @@
 // src/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C" void __cdecl _NiFreeAlias(void*);
-extern int DAT_0109a2a4;
-struct FUN_00a543f0_shell
+extern int _NiTArray_PAV_NiTPrimitiveSet_PAVNiNode_vtable;
+struct DestroyPrimitiveSetArray_Class
 {
     void* m_kPointA;
     void* m_ptr;
-    void ReleaseStorage_00a543f0();
+    void DestroyPrimitiveSetArray();
 };
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
 };
-extern GlobalObjectO2_00a7b610 g_011f405c;
-GlobalObjectO2_00a7b610* __cdecl NiBoneLODController_GetRTTI();
-struct Unknown_00c536a0
+extern ConstructRtti_GlobalObjectO2 g_pcA55320ClassName_011f405c;
+ConstructRtti_GlobalObjectO2* __cdecl NiBoneLODController_GetRTTI();
+struct NiBSBoneLODController_Unknown
 {
     bool NiTimeController_RegisterStreamables(int);
     bool NiBSBoneLODController_RegisterStreamables(int);
 };
-extern GlobalObjectO2_00a7b610 g_012031b8;
-struct FUN_00c53e00_shell
+extern ConstructRtti_GlobalObjectO2 NiBSBoneLODController_ms_RTTI;
+struct NiBSBoneLODController_GetRTTI_Class
 {
-    GlobalObjectO2_00a7b610* __thiscall NiBSBoneLODController_GetRTTI();
+    ConstructRtti_GlobalObjectO2* __thiscall NiBSBoneLODController_GetRTTI();
 };
 class CloningProcess
 {
@@ -46,26 +46,26 @@ class CloneableObj
     char _pad[0x34];
     int m34;
     int m38;
-    void FUN_00a6cfe0(NiBSBoneLODController*, CloningProcess*);
+    void CopyTimeController(NiBSBoneLODController*, CloningProcess*);
     void NiBSBoneLODController_CopyMembers(NiBSBoneLODController*, CloningProcess*);
 };
 void operator delete(void*, unsigned int);
-struct S_00c53e10
+struct NiRefObject_View
 {
-    void FUN_00c53e40();
-    void* FUN_00c53e10(unsigned int);
+    void NiBSBoneLODController_Class();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-struct Inner_00c53ed0
+struct NiBSBoneLODController_Inner
 {
     virtual void F0();
     virtual void F1();
     virtual void F2();
     virtual int F3();
 };
-struct S_00c53ed0
+struct NiBSBoneLODController_View
 {
     char _pad[0x2C];
-    Inner_00c53ed0* m_ptr;
+    NiBSBoneLODController_Inner* m_ptr;
     bool NiBSBoneLODController_TargetIsRequiredType();
 };
 extern "C" void __cdecl CallAnimCallback(void*, const void*);
@@ -111,7 +111,7 @@ struct BoneLODControllerSave : NiBSBoneLODController
     BoneEntryGroup** groupArray;
     unsigned short unk44;
     unsigned short groupCount;
-    void __thiscall FUN_00a6d730(NiStream*);
+    void __thiscall NiTimeController_SaveBinary(NiStream*);
     void __thiscall NiBSBoneLODController_SaveBinary(NiStream*);
 };
 struct RefList
@@ -122,7 +122,7 @@ struct RefList
 };
 struct BinaryStream
 {
-    unsigned int FUN_00a63430();
+    unsigned int GetLoadedObject_00a63430();
 };
 struct ControllerObject
 {
@@ -145,16 +145,16 @@ struct ControllerObject
     RefList** lists;
     unsigned short unk44;
     unsigned short listCount;
-    void FUN_00a6d500(BinaryStream*);
+    void NiTimeController_LinkObject(BinaryStream*);
     void NiBSBoneLODController_LinkObject(BinaryStream*);
 };
-struct S_00c53cf0_Arr
+struct HasAnyBone_Arr
 {
     void** unk00;
     int unk04;
     unsigned int unk08;
 };
-struct S_00c53cf0_Cls
+struct HasAnyBone_Class
 {
     int unk00;
     int unk04;
@@ -172,17 +172,17 @@ struct S_00c53cf0_Cls
     int unk34;
     int unk38;
     int unk3c;
-    S_00c53cf0_Arr** unk40;
+    HasAnyBone_Arr** unk40;
     short unk44;
     unsigned short unk46;
-    bool ProcessEntries_00c53cf0();
+    bool HasAnyBone();
 };
 
-class FUN_00a6d220
+class InitBase_Class
 {
   public:
-    FUN_00a6d220();
-    virtual ~FUN_00a6d220();
+    InitBase_Class();
+    virtual ~InitBase_Class();
     int unk04;
     int unk08;
     int unk0c;
@@ -197,11 +197,11 @@ class FUN_00a6d220
     int unk30;
 };
 
-class FUN_00a54190
+class ConstructPrimitiveSetArray_Class
 {
   public:
-    FUN_00a54190(unsigned int uiMaxSize, unsigned int uiGrowBy);
-    virtual ~FUN_00a54190();
+    ConstructPrimitiveSetArray_Class(unsigned int uiMaxSize, unsigned int uiGrowBy);
+    virtual ~ConstructPrimitiveSetArray_Class();
     void* m_pBase;
     unsigned short m_usMaxSize;
     unsigned short m_usSize;
@@ -209,31 +209,32 @@ class FUN_00a54190
     unsigned short m_usGrowBy;
 };
 
-class PrimitiveArray475 : public FUN_00a54190
+class PrimitiveArray475 : public ConstructPrimitiveSetArray_Class
 {
   public:
-    __forceinline PrimitiveArray475() : FUN_00a54190(0, 1)
+    __forceinline PrimitiveArray475() : ConstructPrimitiveSetArray_Class(0, 1)
     {
         int q;
     }
     virtual ~PrimitiveArray475();
 };
 
-class FUN_00c53d70 : public FUN_00a6d220
+class ConstructBoneLODController_Class : public InitBase_Class
 {
   public:
-    FUN_00c53d70();
-    virtual ~FUN_00c53d70();
+    ConstructBoneLODController_Class();
+    virtual ~ConstructBoneLODController_Class();
     int m_iIndex;
     int m_iArrayLength;
     PrimitiveArray475 m_kArray;
 };
 
 // @fnv 0x00c53d70
+// src: GUESS 0x00c53d70 (confidence: medium)
 // pdb: NiTPrimitiveArray<NiTPrimitiveSet<NiNode *> *>::NiTPrimitiveArray<NiTPrimitiveSet<NiNode *> *> | NiBSBoneLODController.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to NiBSBoneLODController::NiBSBoneLODController
 // pdb params: uiMaxSize, uiGrowBy
-FUN_00c53d70::FUN_00c53d70() : m_iIndex(-1), m_iArrayLength(0)
+ConstructBoneLODController_Class::ConstructBoneLODController_Class() : m_iIndex(-1), m_iArrayLength(0)
 {}
 
 struct ControllerBase
@@ -268,25 +269,26 @@ struct GroupArray
     }
 };
 
-class FUN_00c53e40 : public ControllerBase
+class NiBSBoneLODController_Class : public ControllerBase
 {
   public:
     int unk34;
     int unk38;
     GroupArray m_groups;
     void ClearGroups();
-    ~FUN_00c53e40();
+    ~NiBSBoneLODController_Class();
 };
 
 // @fnv 0x00c53e40
+// src: XBOX_DEBUG_PDB 0x00c53e40
 // pdb: NiBSBoneLODController::~NiBSBoneLODController | NiBSBoneLODController.obj | debug, call graph, medium
-FUN_00c53e40::~FUN_00c53e40()
+NiBSBoneLODController_Class::~NiBSBoneLODController_Class()
 {
     ClearGroups();
 }
 
-extern MemoryManager DAT_011f6238;
-void* _NiMalloc_00aa1070(unsigned int n);
+extern MemoryManager g_memoryManager_011f6238_2;
+void* NiMalloc_00aa1070(unsigned int n);
 struct ArrW
 {
     void** m_pBase;
@@ -295,12 +297,12 @@ struct ArrW
     static void* operator new(unsigned int n)
     {
         int aiD[2];
-        return DAT_011f6238.Game_DoHeapAlloc(n);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(n);
     }
     ArrW(unsigned int uiMax = 0)
     {
         if (uiMax > 0)
-            m_pBase = (void**)_NiMalloc_00aa1070(sizeof(void*) * uiMax);
+            m_pBase = (void**)NiMalloc_00aa1070(sizeof(void*) * uiMax);
         else
             m_pBase = 0;
         m_uiMax = 0;
@@ -322,13 +324,13 @@ struct TArrW
     unsigned short m_usA;
     unsigned short m_usC;
     unsigned short m_usGrow;
-    void FUN_00a90180(unsigned int n);
-    void FUN_00ba3aa0(unsigned int i, ArrW* const& p);
+    void SetSize_00a90180(unsigned int n);
+    void SetAt(unsigned int i, ArrW* const& p);
     void SetAtGrow(unsigned int i, ArrW* const& p)
     {
         if (i >= m_us8)
-            FUN_00a90180(i + m_usGrow);
-        FUN_00ba3aa0(i, p);
+            SetSize_00a90180(i + m_usGrow);
+        SetAt(i, p);
     }
 };
 struct TargetW
@@ -342,7 +344,7 @@ struct TargetW
 struct ObjW;
 struct MapW
 {
-    bool FUN_00a53c30(void* k, void* pv);
+    bool GetAt(void* k, void* pv);
 };
 struct StreamW
 {
@@ -355,11 +357,11 @@ class SelfW
     ArrW** m_ppkArr;
     unsigned short m44;
     unsigned short m_usElementCount;
-    void FUN_00a6d0c0(StreamW* p);
+    void NiTimeController_ProcessClone(StreamW* p);
     void NiBSBoneLODController_ProcessClone(StreamW* arCloneData);
 };
 // @fnv 0x00c53430
-// src: XBOX_PDB 0x00c53430
+// src: XBOX_RETAIL_PDB 0x00c53430
 // pdb: NiBSBoneLODController::ProcessClone | NiBSBoneLODController.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: pkDest, ui, bSuccess, iLOD, pkOldSet, pkNewSet, uj, pkOldBone, bCloned, pkNewBone
@@ -368,10 +370,10 @@ void SelfW::NiBSBoneLODController_ProcessClone(StreamW* arCloneData)
     int iSaved;
     {
         unsigned int i;
-        FUN_00a6d0c0(arCloneData);
+        NiTimeController_ProcessClone(arCloneData);
         {
             TargetW* pkTarget = 0;
-            arCloneData->m_pTaskMap->FUN_00a53c30(this, &pkTarget);
+            arCloneData->m_pTaskMap->GetAt(this, &pkTarget);
             for (i = 0; i < m_usElementCount; i++)
             {
                 ArrW* pkSrc = m_ppkArr[i];
@@ -385,7 +387,7 @@ void SelfW::NiBSBoneLODController_ProcessClone(StreamW* arCloneData)
                         if (pkObj)
                         {
                             void* pkLinked = 0;
-                            bool bFound = arCloneData->m_pTaskMap->FUN_00a53c30(pkObj, &pkLinked);
+                            bool bFound = arCloneData->m_pTaskMap->GetAt(pkObj, &pkLinked);
                             if (bFound)
                                 pkNew->AppendLinkID(pkLinked);
                             else
@@ -430,7 +432,7 @@ struct ListX
         return m_pBase[i];
     }
 };
-struct FUN_00c53af0
+struct NiTimeController_View
 {
     char pad[0x34];
     int m_i34;
@@ -444,19 +446,20 @@ struct FUN_00c53af0
         unsigned int n = m_usElementCount;
         return n;
     }
-    bool NiTimeController_IsEqual(FUN_00c53af0* pkObj);
-    bool IsEqual(FUN_00c53af0* pkObject);
+    bool NiTimeController_IsEqual(NiTimeController_View* pkObj);
+    bool IsEqual(NiTimeController_View* pkObject);
 };
 // @fnv 0x00c53af0
+// src: XBOX_RETAIL_PDB 0x00c53af0
 // pdb: NiBSBoneLODController::IsEqual | NiBSBoneLODController.obj | retail, vtable slot, high
 // pdb params: pkObject
 // pdb locals: pkCtlr, ui, pkSet0, pkSet1, uj
-bool FUN_00c53af0::IsEqual(FUN_00c53af0* pkObject)
+bool NiTimeController_View::IsEqual(NiTimeController_View* pkObject)
 {
     unsigned int i;
     if (!NiTimeController_IsEqual(pkObject))
         return false;
-    FUN_00c53af0* pkOther = pkObject;
+    NiTimeController_View* pkOther = pkObject;
     if (m_i34 != pkOther->m_i34 || m_i38 != pkOther->m_i38 || GetCount() != pkOther->m_usElementCount)
         return false;
     for (i = 0; i < m_usElementCount; i++)
@@ -706,7 +709,7 @@ class BoneLODControllerArray : public NiMemObject
 class BoneSetArray
 {
   public:
-    void FUN_00a90180(unsigned int uiMaxSize)
+    void SetSize_00a90180(unsigned int uiMaxSize)
     {
         if (uiMaxSize == m_usMaxSize)
             return;
@@ -741,7 +744,7 @@ class BoneSetArray
         }
         NiFree(pSaveBase);
     }
-    void FUN_00ba3aa0(unsigned int uiIndex, BoneLODControllerArray* const& pkElement)
+    void SetAt(unsigned int uiIndex, BoneLODControllerArray* const& pkElement)
     {
         if (uiIndex >= m_usMaxSize)
             return;
@@ -770,8 +773,8 @@ class BoneSetArray
     unsigned int SetAtGrow(unsigned int uiIndex, BoneLODControllerArray* const& pkElement)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_00a90180(uiIndex + m_usGrowBy);
-        FUN_00ba3aa0(uiIndex, pkElement);
+            SetSize_00a90180(uiIndex + m_usGrowBy);
+        SetAt(uiIndex, pkElement);
         return uiIndex;
     }
 
@@ -786,7 +789,7 @@ class BoneSetArray
 class TimeController
 {
   public:
-    void FUN_00a6d5e0(NiStreamLoader& kStream);
+    void NiTimeController_LoadBinary(NiStreamLoader& kStream);
     int unk00;
     int unk04;
     int unk08;
@@ -813,13 +816,13 @@ class BoneLODController : public TimeController
 };
 
 // @fnv 0x00c53870
-// src: XBOX_PDB 0x00c53870
+// src: XBOX_RETAIL_PDB 0x00c53870
 // pdb: NiBSBoneLODController::LoadBinary | NiBSBoneLODController.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiBoneArraySize, ui, uiSetSize, pkSet, uj
 void BoneLODController::NiBSBoneLODController_LoadBinary(NiStreamLoader& kStream)
 {
-    TimeController::FUN_00a6d5e0(kStream);
+    TimeController::NiTimeController_LoadBinary(kStream);
 
     NiStreamLoadBinary_float(&kStream, &m_iLOD);
     NiStreamLoadBinary_float(&kStream, &m_uiNumLODs);
@@ -843,19 +846,19 @@ void BoneLODController::NiBSBoneLODController_LoadBinary(NiStreamLoader& kStream
     }
 }
 
-namespace fnv_00c53360 {
-struct Allocator_c53360
+namespace fnv_CreateClone {
+struct NiBSBoneLODController_Allocator
 {
     virtual void slot0();
     virtual void* Allocate(unsigned int& size, unsigned int& alignment, int eventType, bool accurate, const char* file,
                            int line, const char* function);
 };
-struct Manager_c53360
+struct NiBSBoneLODController_Manager
 {
-    Allocator_c53360* allocator;
+    NiBSBoneLODController_Allocator* allocator;
 };
-extern Manager_c53360* DAT_011f6080;
-class FUN_00c53d70 : public NiBSBoneLODController
+extern NiBSBoneLODController_Manager* g_pkAA1110MemManager;
+class ConstructBoneLODController_Class : public NiBSBoneLODController
 {
   public:
     // NiMemObject::operator new (0x00aa13e0) as an inline-declared body: 0x00c53360 calls it out of line but its
@@ -864,32 +867,33 @@ class FUN_00c53d70 : public NiBSBoneLODController
     {
         unsigned int requested = size ? size : 1;
         unsigned int alignment = 4;
-        return DAT_011f6080->allocator->Allocate(requested, alignment, 1, true, 0, -1, 0);
+        return g_pkAA1110MemManager->allocator->Allocate(requested, alignment, 1, true, 0, -1, 0);
     }
-    FUN_00c53d70();
+    ConstructBoneLODController_Class();
 };
-class CloneOwner_c53360 : public CloneableObj
+class NiBSBoneLODController_CloneOwner : public CloneableObj
 {
   public:
     NiBSBoneLODController* NiBSBoneLODController_CreateClone(CloningProcess* arCloneData);
 };
 // @fnv 0x00c53360
-// src: XBOX_PDB 0x00c53360
+// src: XBOX_RETAIL_PDB 0x00c53360
 // pdb: NiBSBoneLODController::CreateClone | NiBSBoneLODController.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: pkCtlr
-NiBSBoneLODController* CloneOwner_c53360::NiBSBoneLODController_CreateClone(CloningProcess* arCloneData)
+NiBSBoneLODController* NiBSBoneLODController_CloneOwner::NiBSBoneLODController_CreateClone(CloningProcess* arCloneData)
 {
-    NiBSBoneLODController* result = new FUN_00c53d70;
+    NiBSBoneLODController* result = new ConstructBoneLODController_Class;
     this->NiBSBoneLODController_CopyMembers(result, arCloneData);
     return result;
 }
-}  // namespace fnv_00c53360
+}  // namespace fnv_CreateClone
 
-namespace fnv_00c537f0 {
+namespace fnv_CreateObject {
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-struct FUN_00c53d70
+struct ConstructBoneLODController_Class
 {
+    static void operator delete(void* memory, unsigned int size);
     int unk00;
     int unk04;
     int unk08;
@@ -915,13 +919,13 @@ struct FUN_00c53d70
         (void)unused;
         return Object_DispatchCommandFour(size);
     }
-    FUN_00c53d70();
+    ConstructBoneLODController_Class();
 };
 // @fnv 0x00c537f0
-// src: EXE 0x00c537f0
+// src: XBOX_RETAIL_PDB 0x00c537f0
 // pdb: NiBSBoneLODController::CreateObject | NiBSBoneLODController.obj | retail, upstream name already matches, high
-FUN_00c53d70* __cdecl NiBSBoneLODController_CreateObject()
+ConstructBoneLODController_Class* __cdecl NiBSBoneLODController_CreateObject()
 {
-    return new FUN_00c53d70;
+    return new ConstructBoneLODController_Class;
 }
-}  // namespace fnv_00c537f0
+}  // namespace fnv_CreateObject

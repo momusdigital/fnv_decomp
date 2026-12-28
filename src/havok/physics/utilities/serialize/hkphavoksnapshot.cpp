@@ -25,12 +25,13 @@ struct Object
     void* unk00;
     unsigned short unk04;
     void hkpHavokSnapshot_ConvertListener_dtor();
-    Object* FUN_00cc0dd0(unsigned int flags);
+    Object* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00cc0ae0, and if flags has bit 0 set, notifies the interface from FUN_00c85750 with this and unk04; returns this.
+// Calls ConvertListener, and if flags has bit 0 set, notifies the interface from hkMemoryRouter_getInstance with this and unk04; returns this.
 // @fnv 0x00cc0dd0
+// src: EXE 0x00cc0dd0
 // pdb: hkpHavokSnapshot::ConvertListener::`scalar deleting destructor' | hkpHavokSnapshot.obj | retail, vtable slot, high
-Object* Object::FUN_00cc0dd0(unsigned int flags)
+Object* Object::ScalarDeletingDestructor(unsigned int flags)
 {
     hkpHavokSnapshot_ConvertListener_dtor();
     if (flags & 1)
@@ -66,18 +67,19 @@ struct D481D0RefVariant
     const D481D0Class* GetVariantValue() const;
 };
 
-struct FUN_00d481d0
+struct ConstructNamedVariant_Class
 {
     D481D0StringPtr m_name;
     D481D0StringPtr m_pClassName;
     D481D0RefVariant m_pReferencedResource;
 
-    FUN_00d481d0(const char* name, D481D0ReferencedObject* object, const D481D0Class* pClassInfo);
+    ConstructNamedVariant_Class(const char* name, D481D0ReferencedObject* object, const D481D0Class* pClassInfo);
 };
 
 // Stores the name, binds the object with its class, and caches the class name (or null) from the reference variant.
 // @fnv 0x00d481d0
-FUN_00d481d0::FUN_00d481d0(const char* name, D481D0ReferencedObject* object, const D481D0Class* apClass)
+// src: GUESS 0x00d481d0 (confidence: high)
+ConstructNamedVariant_Class::ConstructNamedVariant_Class(const char* name, D481D0ReferencedObject* object, const D481D0Class* apClass)
 {
     m_name = name;
     m_pReferencedResource.set(object, apClass);
@@ -103,22 +105,22 @@ CC0D30Result __cdecl hkpHavokSnapshot_saveUnderRootLevel(const void* data, const
                                   int flags);
 
 // @fnv 0x00cc0d30
-// src: HAVOK_LIB 0x00cc0d30
+// src: XBOX_RETAIL_PDB 0x00cc0d30
 // pdb: hkpHavokSnapshot::save | hkpHavokSnapshot.obj | retail, object-file gap fill, high
 // pdb params: data, dataClass, writer, binaryFormat, targetLayout, userListener
 // pdb locals: defaultConvertListener
-CC0D30Result __cdecl hkpHavokSnapshot_save_00cc0d30(const void* data, const void* writer, void* binaryFormat, int targetLayout)
+CC0D30Result __cdecl save_00cc0d30(const void* data, const void* writer, void* binaryFormat, int targetLayout)
 {
     return hkpHavokSnapshot_saveUnderRootLevel(data, g_CC0D30DefaultRegistry, writer, binaryFormat, targetLayout);
 }
 
-struct S_00cc0d60_R
+struct hkpHavokSnapshot_R
 {
     char v;
-    S_00cc0d60_R()
+    hkpHavokSnapshot_R()
     {}
 };
-struct S_00cc0d60_A
+struct hkpPhysicsData_A
 {
     int unk0;
     int unk4;
@@ -126,29 +128,29 @@ struct S_00cc0d60_A
     int unkC;
     int unk10;
     int unk14;
-    void FUN_00d4c220();
+    void ConstructPhysicsData();
     void hkpPhysicsData_populateFromWorld(void* world, int saveContactPoints);
-    void FUN_00d4c250();
+    void hkpPhysicsData_View();
 };
-S_00cc0d60_R* hkpHavokSnapshot_save_00cc0d30(void** pa, S_00cc0d60_A* writer, void* binaryFormat, int targetLayout, int d);
+hkpHavokSnapshot_R* save_00cc0d30(void** pa, hkpPhysicsData_A* writer, void* binaryFormat, int targetLayout, int d);
 // @fnv 0x00cc0d60
-// src: HAVOK_LIB 0x00cc0d60
+// src: XBOX_RETAIL_PDB 0x00cc0d60
 // pdb: hkpHavokSnapshot::save | hkpHavokSnapshot.obj | retail, call graph, medium
 // pdb note: debug build links it to hkArrayBase<hkRootLevelContainer::NamedVariant>::clear
 // pdb params: data, dataClass, writer, binaryFormat, targetLayout, userListener
 // pdb locals: defaultConvertListener
-S_00cc0d60_R hkpHavokSnapshot_save_00cc0d60(void* a2, void* a3, int a4, int a5, int a6)
+hkpHavokSnapshot_R save_00cc0d60(void* a2, void* a3, int a4, int a5, int a6)
 {
-    S_00cc0d60_R res;
+    hkpHavokSnapshot_R res;
     void* c;
     c = a2;
     if (c && a3)
     {
-        S_00cc0d60_A obj;
-        obj.FUN_00d4c220();
+        hkpPhysicsData_A obj;
+        obj.ConstructPhysicsData();
         obj.hkpPhysicsData_populateFromWorld(c, a6);
-        char r = hkpHavokSnapshot_save_00cc0d30(&a2, &obj, a3, a4, a5)->v;
-        obj.FUN_00d4c250();
+        char r = save_00cc0d30(&a2, &obj, a3, a4, a5)->v;
+        obj.hkpPhysicsData_View();
         res.v = r;
     }
     else
@@ -192,21 +194,21 @@ struct Obj70
 {
     unsigned int unk00;
     unsigned short m_04;
-    Obj70* FUN_00d4bab0(void* v);
+    Obj70* ConstructStorageMeshFromMesh_Class(void* v);
 };
 
 struct Obj110
 {
     unsigned int unk00;
     unsigned short m_04;
-    Obj110* FUN_00d4aa70(void* v);
+    Obj110* hkpStorageExtendedMeshShape_View(void* v);
 };
 
 struct Obj80
 {
     unsigned int unk00;
     unsigned short m_04;
-    Obj80* FUN_00d49750(void* v);
+    Obj80* ConstructStorageHeightFieldFromSource_Class(void* v);
 };
 
 struct TypeMatcher
@@ -214,18 +216,18 @@ struct TypeMatcher
     hkBool hkClass_isSuperClass(void* k);
 };
 
-struct GlobalObjectO2_00d472a0 : TypeMatcher
+struct hkClass_GlobalObjectO2 : TypeMatcher
 {
 };
-extern GlobalObjectO2_00d472a0 g_01268f2c;
-extern GlobalObjectO2_00d472a0 g_01268e24;
-extern GlobalObjectO2_00d472a0 g_01268c5c;
-extern GlobalObjectO2_00d472a0 g_01268bcc;
-extern GlobalObjectO2_00d472a0 hkpStorageMeshShapeClass; // src: XBOX_RETAIL_PDB 0x01268eb4 (old: g_01268eb4/g_unk01268eb4)
-extern GlobalObjectO2_00d472a0 hkpStorageExtendedMeshShapeClass; // src: XBOX_RETAIL_PDB 0x01268d4c (old: DAT_01268d4c/g_01268d4c)
-extern GlobalObjectO2_00d472a0 hkpStorageSampledHeightFieldShapeClass; // src: XBOX_RETAIL_PDB 0x01268c14 (old: DAT_01268c14/g_01268c14)
+extern hkClass_GlobalObjectO2 g_kSnapshotSuperClass;
+extern hkClass_GlobalObjectO2 g_kSuperClassCheckClass_1;
+extern hkClass_GlobalObjectO2 hkpSampledHeightFieldShapeClass;
+extern hkClass_GlobalObjectO2 g_kSuperClassCheckClass_0;
+extern hkClass_GlobalObjectO2 hkpStorageMeshShapeClass; // src: XBOX_RETAIL_PDB 0x01268eb4 (old: g_01268eb4/g_unk01268eb4)
+extern hkClass_GlobalObjectO2 hkpStorageExtendedMeshShapeClass; // src: XBOX_RETAIL_PDB 0x01268d4c (old: DAT_01268d4c/g_01268d4c)
+extern hkClass_GlobalObjectO2 hkpStorageSampledHeightFieldShapeClass; // src: XBOX_RETAIL_PDB 0x01268c14 (old: DAT_01268c14/g_01268c14)
 
-struct FUN_00cc08f0_cls
+struct hkpHavokSnapshot_ConvertListener
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -236,14 +238,14 @@ struct FUN_00cc08f0_cls
 
 // Checks type matchers on *a2, allocates and links a new object into m_08, or clears the pointer when the back-reference matches.
 // @fnv 0x00cc08f0
-// src: XBOX_PDB 0x00cc08f0
+// src: XBOX_RETAIL_PDB 0x00cc08f0
 // pdb: hkpHavokSnapshot::ConvertListener::addObjectCallback | hkpHavokSnapshot.obj | retail, upstream name already matches, high
 // pdb params: p, k
-void FUN_00cc08f0_cls::hkpHavokSnapshot_ConvertListener_addObjectCallback(void** p, void** k)
+void hkpHavokSnapshot_ConvertListener::hkpHavokSnapshot_ConvertListener_addObjectCallback(void** p, void** k)
 {
     void** cur = k;
 
-    if (g_01268f2c.hkClass_isSuperClass(*cur))
+    if (g_kSnapshotSuperClass.hkClass_isSuperClass(*cur))
     {
         if (*cur != (void*)&hkpStorageMeshShapeClass)
         {
@@ -251,7 +253,7 @@ void FUN_00cc08f0_cls::hkpHavokSnapshot_ConvertListener_addObjectCallback(void**
             State* h = hkMemoryRouter_getInstance();
             Obj70* o = (Obj70*)((Allocator*)h->interface10)->allocate(0x70);
             o->m_04 = 0x70;
-            o = o->FUN_00d4bab0(v);
+            o = o->ConstructStorageMeshFromMesh_Class(v);
             PtrList* list = &m_08;
             State* h2 = hkMemoryRouter_getInstance();
             if (list->m_04 == (list->m_08 & 0x3fffffff))
@@ -264,7 +266,7 @@ void FUN_00cc08f0_cls::hkpHavokSnapshot_ConvertListener_addObjectCallback(void**
             cur = k;
         }
     }
-    if (g_01268e24.hkClass_isSuperClass(*cur))
+    if (g_kSuperClassCheckClass_1.hkClass_isSuperClass(*cur))
     {
         if (*cur != (void*)&hkpStorageExtendedMeshShapeClass)
         {
@@ -272,7 +274,7 @@ void FUN_00cc08f0_cls::hkpHavokSnapshot_ConvertListener_addObjectCallback(void**
             State* h = hkMemoryRouter_getInstance();
             Obj110* o = (Obj110*)((Allocator*)h->interface10)->allocate(0x110);
             o->m_04 = 0x110;
-            o = o->FUN_00d4aa70(v);
+            o = o->hkpStorageExtendedMeshShape_View(v);
             PtrList* list = &m_08;
             State* h2 = hkMemoryRouter_getInstance();
             if (list->m_04 == (list->m_08 & 0x3fffffff))
@@ -285,7 +287,7 @@ void FUN_00cc08f0_cls::hkpHavokSnapshot_ConvertListener_addObjectCallback(void**
             return;
         }
     }
-    if (g_01268c5c.hkClass_isSuperClass(*cur))
+    if (hkpSampledHeightFieldShapeClass.hkClass_isSuperClass(*cur))
     {
         void* v = *p;
         if (((unsigned char*)v)[0x1d] == 2)
@@ -293,7 +295,7 @@ void FUN_00cc08f0_cls::hkpHavokSnapshot_ConvertListener_addObjectCallback(void**
             State* h = hkMemoryRouter_getInstance();
             Obj80* o = (Obj80*)((Allocator*)h->interface10)->allocate(0x80);
             o->m_04 = 0x80;
-            o = o->FUN_00d49750(v);
+            o = o->ConstructStorageHeightFieldFromSource_Class(v);
             PtrList* list = &m_08;
             State* h2 = hkMemoryRouter_getInstance();
             if (list->m_04 == (list->m_08 & 0x3fffffff))
@@ -306,7 +308,7 @@ void FUN_00cc08f0_cls::hkpHavokSnapshot_ConvertListener_addObjectCallback(void**
         }
         return;
     }
-    if (g_01268bcc.hkClass_isSuperClass(*cur))
+    if (g_kSuperClassCheckClass_0.hkClass_isSuperClass(*cur))
     {
         void* v = *p;
         unsigned int* back = (unsigned int*)((unsigned int*)v)[2];
@@ -318,7 +320,7 @@ void FUN_00cc08f0_cls::hkpHavokSnapshot_ConvertListener_addObjectCallback(void**
     }
 }
 
-namespace fnv_00cc0ae0 {
+namespace fnv_ConvertListener {
 struct PooledItem
 {
     virtual void v00(int aiFlags);
@@ -334,10 +336,10 @@ struct FixedAllocator
 };
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-extern int DAT_010c93e4;
-extern int DAT_0102e388;
+extern int ConvertListener_vtable;
+extern int hkBaseObject_vtable;
 
-struct FUN_00cc0ae0_cls
+struct hkpHavokSnapshot_ConvertListener_View
 {
     int m_vptr00;
     unsigned int unk04;
@@ -348,13 +350,13 @@ struct FUN_00cc0ae0_cls
     void hkpHavokSnapshot_ConvertListener_dtor();
 };
 
-// Sets the vtable pointer, calls v00(1) on each non-null item, frees the item array, empties it, and sets the vtable pointer to DAT_0102e388.
+// Sets the vtable pointer, calls v00(1) on each non-null item, frees the item array, empties it, and sets the vtable pointer to hkBaseObject_vtable.
 // @fnv 0x00cc0ae0
 // src: XBOX_RETAIL_PDB 0x00cc0ae0
 // pdb: hkpHavokSnapshot::ConvertListener::~ConvertListener | hkpHavokSnapshot.obj | retail, object-file gap fill, high
-void FUN_00cc0ae0_cls::hkpHavokSnapshot_ConvertListener_dtor()
+void hkpHavokSnapshot_ConvertListener_View::hkpHavokSnapshot_ConvertListener_dtor()
 {
-    m_vptr00 = (int)&DAT_010c93e4;
+    m_vptr00 = (int)&ConvertListener_vtable;
     for (int i = 0; i < m_iArrayLength; i++)
     {
         PooledItem* item = m_pItems[i];
@@ -373,11 +375,11 @@ void FUN_00cc0ae0_cls::hkpHavokSnapshot_ConvertListener_dtor()
     }
     m_pItems = 0;
     m_uCapBits = 0x80000000u;
-    *(volatile int*)&m_vptr00 = (int)&DAT_0102e388;
+    *(volatile int*)&m_vptr00 = (int)&hkBaseObject_vtable;
 }
-}  // namespace fnv_00cc0ae0
+}  // namespace fnv_ConvertListener
 
-namespace fnv_00cc0b50 {
+namespace fnv_save {
 struct SlotRec
 {
     unsigned short m_u0;
@@ -411,9 +413,9 @@ struct InputBool223
         return value != 0;
     }
 };
-// Calls FUN_00d485a0 with a2, a3, a4, (bool)a5 and ctx (or a local object if null), stores whether it returned 0 into *out, and returns out.
+// Calls saveTagfile with a2, a3, a4, (bool)a5 and ctx (or a local object if null), stores whether it returned 0 into *out, and returns out.
 // @fnv 0x00cc0b50
-// src: HAVOK_LIB 0x00cc0b50
+// src: XBOX_RETAIL_PDB 0x00cc0b50
 // pdb: hkpHavokSnapshot::save | hkpHavokSnapshot.obj | retail, object-file gap fill, medium
 // pdb note: debug build links it to hkSerializeUtil::saveTagfile
 // pdb params: data, dataClass, writer, binaryFormat, targetLayout, userListener
@@ -432,4 +434,4 @@ unsigned char* hkpHavokSnapshot_save(unsigned char* apResult, unsigned int a2, u
     localCtx.hkpHavokSnapshot_ConvertListener_dtor();
     return apResult;
 }
-}  // namespace fnv_00cc0b50
+}  // namespace fnv_save

@@ -20,12 +20,12 @@ struct AllocationManager
 {
     void* Game_DoHeapAlloc(unsigned int size);
 };
-extern AllocationManager DAT_011f6238;
-struct FUN_00c8f510
+extern AllocationManager g_memoryManager_011f6238_2;
+struct bhkRigidBodyCinfo_View
 {
     unsigned int value;
-    FUN_00c8f510();
-    ~FUN_00c8f510();
+    bhkRigidBodyCinfo_View();
+    ~bhkRigidBodyCinfo_View();
 };
 __forceinline void* __cdecl operator new(unsigned int size, AllocationManager& allocator)
 {
@@ -36,27 +36,28 @@ __forceinline void* __cdecl operator new(unsigned int size, AllocationManager& a
     return storage;
 }
 void __cdecl operator delete(void* memory, AllocationManager& allocator);
-struct FUN_00c8f5a0_Class
+struct bhkRigidBody_View
 {
     void* virtualFunctions;
     unsigned int referenceCount;
     void* havokObject;
-    FUN_00c8f510* rigidBodyInfo;
-    void bhkRigidBody_CopyCinfo(FUN_00c8f510* arInfo);
-    FUN_00c8f510* GetOrCreateRigidBodyInfo(unsigned char* arCreated);
+    bhkRigidBodyCinfo_View* rigidBodyInfo;
+    void bhkRigidBody_CopyCinfo(bhkRigidBodyCinfo_View* arInfo);
+    bhkRigidBodyCinfo_View* GetOrCreateRigidBodyInfo(unsigned char* arCreated);
 };
 // @fnv 0x00c8f5a0
+// src: XBOX_RETAIL_PDB 0x00c8f5a0
 // pdb: bhkRigidBody::CreateCinfo | bhkRigidBody.obj | retail, vtable slot, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
-FUN_00c8f510* FUN_00c8f5a0_Class::GetOrCreateRigidBodyInfo(unsigned char* arCreated)
+bhkRigidBodyCinfo_View* bhkRigidBody_View::GetOrCreateRigidBodyInfo(unsigned char* arCreated)
 {
     MemoryContextGuard context;
     const bool needsCreation = rigidBodyInfo == 0;
     *arCreated = needsCreation;
     if (needsCreation)
     {
-        rigidBodyInfo = new (DAT_011f6238) FUN_00c8f510();
+        rigidBodyInfo = new (g_memoryManager_011f6238_2) bhkRigidBodyCinfo_View();
         if (havokObject)
             bhkRigidBody_CopyCinfo(rigidBodyInfo);
     }
@@ -224,7 +225,7 @@ struct C8D9List
     }
 };
 
-class FUN_00c8d960_cls
+class bhkEntity_View
 {
   public:
     virtual void v00();
@@ -286,11 +287,11 @@ class FUN_00c8d960_cls
 
 // Creates Havok data, swaps endianness when not in mode 1, saves list count and item link IDs, then swaps endianness back.
 // @fnv 0x00c8d960
-// src: XBOX_PDB 0x00c8d960
+// src: XBOX_RETAIL_PDB 0x00c8d960
 // pdb: bhkRigidBody::SaveBinary | bhkRigidBody.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: icount, plist, cinfo
-void FUN_00c8d960_cls::bhkRigidBody_SaveBinary(C8D9Stream* arStream)
+void bhkEntity_View::bhkRigidBody_SaveBinary(C8D9Stream* arStream)
 {
     bool bCreated;
     C8D9HavokData* pkData = CreateHavokData(&bCreated);
@@ -337,7 +338,7 @@ struct DebugShape
     NiPoint3 pos;
 };
 
-extern void FUN_00458620(NiPoint3* dst, NiPoint3* src);
+extern void SetNiPoint3FromHkVector4_00458620(NiPoint3* dst, NiPoint3* src);
 extern void* BSTestObjects_CreateCoordinateJack(float afScale);
 
 struct WorldObject
@@ -408,7 +409,7 @@ struct WorldObject
 
 // Gets a node from AddDebugNodeToWorld, creates a shape with 6.0f, sets its position, attaches it, and returns the node.
 // @fnv 0x00c8d2f0
-// src: XBOX_PDB 0x00c8d2f0
+// src: XBOX_RETAIL_PDB 0x00c8d2f0
 // pdb: bhkRigidBody::CreateDisplayGeometry | bhkRigidBody.obj | retail, upstream name already matches, high
 // pdb params: apNode
 // pdb locals: com, pcom, pnt
@@ -420,7 +421,7 @@ void* WorldObject::bhkRigidBody_CreateDisplayGeometry(void* apNode)
         __m128 src;
         v59(&src);
         NiPoint3 p;
-        FUN_00458620(&p, (NiPoint3*)&src);
+        SetNiPoint3FromHkVector4_00458620(&p, (NiPoint3*)&src);
         DebugShape* __restrict pDebugShape = (DebugShape*)BSTestObjects_CreateCoordinateJack(6.0f);
         if (pDebugShape != 0)
         {

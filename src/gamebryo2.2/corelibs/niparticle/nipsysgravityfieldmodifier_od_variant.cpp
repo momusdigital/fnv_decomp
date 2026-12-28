@@ -10,28 +10,28 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C"
 {
-    extern const void* g_01202708;
+    extern const void* g_kNiPSysGravityFieldModifierRTTI;
 }
 
 // @fnv 0x00c2a9b0
 // src: COMMUNITY 0x00c2a9b0
 const void* __cdecl NiPSysGravityFieldModifier_GetRTTI()
 {
-    return &g_01202708;
+    return &g_kNiPSysGravityFieldModifierRTTI;
 }
 
-extern double DAT_01017cf8;
-struct FUN_004a0c10_s
+extern double kDouble_1em06;
+struct Unitize_Class
 {
     float x, y, z;
     void Unitize_004a0c10();
 };
 // @fnv 0x004a0c10
 // src: XBOX_PDB 0x004a0c10
-void FUN_004a0c10_s::Unitize_004a0c10()
+void Unitize_Class::Unitize_004a0c10()
 {
     float len = ((NiPoint3*)this)->Length();
-    if (len > DAT_01017cf8)
+    if (len > kDouble_1em06)
     {
         float inv = 1.0f / len;
         x *= inv;

@@ -1,6 +1,6 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00a3dd00_class
+struct NiPathInterpolator
 {
     void* m_p0;
     void* m_p1;
@@ -13,11 +13,11 @@ struct FUN_00a3dd00_class
 };
 
 // @fnv 0x00a3dd00
-// src: GAMEBRYO_LIB 0x00a3dd00
+// src: XBOX_DEBUG_PDB 0x00a3dd00
 // pdb: NiPathInterpolator::GetPathKeys | NiPathInterpolator.obj | debug, upstream name already matches, high
 // pdb params: uiNumKeys, eType, ucSize
 // pdb locals: pkPathKeys
-int FUN_00a3dd00_class::NiPathInterpolator_GetPathKeys(int& uiNumKeys, int& eType, char& ucSize)
+int NiPathInterpolator::NiPathInterpolator_GetPathKeys(int& uiNumKeys, int& eType, char& ucSize)
 {
     int result = 0;
     void* p = m_p6;

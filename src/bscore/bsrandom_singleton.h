@@ -14,6 +14,6 @@ class MersenneTwister
   private:
     unsigned char state[40];
 };
-extern MersenneTwister* DAT_011c57f8;
+extern MersenneTwister* g_pRandomGenerator;
 }
 #endif

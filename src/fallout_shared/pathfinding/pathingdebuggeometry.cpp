@@ -2,14 +2,14 @@
 // src/fallout_shared/pathfinding/pathingdebuggeometry.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/pathingdebuggeometry.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// FUN_00574400 - TESObjectREFR method, /Od /Oy- frame 0x44
+// Disable - TESObjectREFR method, /Od /Oy- frame 0x44
 struct Ref;
 struct ExtraList;
 struct Proc;
 struct ObjX;
 struct MagicSub
 {
-    void FUN_00824970();
+    void Dispel();
 };
 
 struct Ref
@@ -206,26 +206,26 @@ struct Ref
     virtual void vtbl189();
     virtual void vtbl190();
     virtual void vt2fc();
-    bool FUN_00440da0();
+    bool GetDisabled_00440da0_2();
     ExtraList* BSFile_GetDevice();
     void TESObjectREFR_CleanUpTraps();
     void TESForm_SetDisabled(int abDisabled);
-    Proc* FUN_008d8520();
+    Proc* BSShaderNoLightingProperty_GetBaseTexture();
     void Actor_DispelPermanentMagic();
-    Ref* FUN_008d6f30();
+    Ref* GetParentCell_008d6f30_2();
     bool TESObjectREFR_HasScript();
     bool GetTargeted();
     void PlayerCharacter_RemoveActorFromPlayercombatList(Ref* a);
     void PlayerCharacter_RemovePerceivedActor(Ref* apActor);
     void PlayerCharacter_CheckForQuestTargetUpdate(Ref* a);
-    int FUN_00931850();
+    int GetCurrentProcessLevel_00931850();
     bool MobileObject_IsTalkingActivator();
     void Actor_EndInterruptPackage(int a);
     void Actor_GetOutofFurnitureQuick();
-    void FUN_00407800(Proc* a);
+    void SetLogDate(Proc* a);
     void TESObjectREFR_SetLoadedDataFlag(unsigned int a, bool b);
     void* TESObjectREFR_GetEnableStateChildList();
-    bool FUN_0056aa70();
+    bool GetEnableStateInverse();
     void TESForm_SetDisableFade(int a);
     void TESObjectREFR_Enable();
     void TESObjectREFR_MarkAsDeleted();
@@ -245,10 +245,10 @@ struct ExtraList
 };
 struct Iter
 {
-    bool FUN_008256d0();
-    Ref** FUN_006815c0();
-    Iter* FUN_00726070();
-    void FUN_0063f7b0();
+    bool IsEmpty_Class_008256d0();
+    Ref** GetItem_Class_006815c0();
+    Iter* BSstrcat_00726070();
+    void RemoveHead();
 };
 
 struct Proc
@@ -566,12 +566,12 @@ struct Proc
 struct ObjX
 {
     void TESObjectREFR_SetMarkerUsed(int a);
-    ObjX* FUN_00586170();
+    ObjX* GetWorldTerrainManager();
     void HideTree();
 };
 struct Tes
 {
-    ObjX* FUN_004fd3e0(Ref* a, int b);
+    ObjX* GetHitSound_004fd3e0(Ref* a, int b);
 };
 struct GlobalObj
 {
@@ -579,17 +579,17 @@ struct GlobalObj
     void ProcessLists_RemoveReference(Ref* apActor, int aWhichList);
     void ProcessLists_NullOutTargetRef(Ref* apRef, int abDeleted);
 };
-extern Ref* DAT_011dea3c;
-extern Ref* DAT_011ca27c;
-extern Ref* DAT_011ca280;
-extern Tes* DAT_011dea10;
-extern GlobalObj DAT_011e0e80;
+extern Ref* g_thePlayer_011dea3c_2;
+extern Ref* xpActiA;
+extern Ref* xpActiB;
+extern Tes* g_TES_011dea10;
+extern GlobalObj g_processLists_011e0e80_2;
 void __cdecl ArrowProjectile_DeleteAttachedArrows(Ref* a, int b);
 int __cdecl ArrowProjectile_GetArrowCount();
 void __cdecl FalloutRadio_DisableNPCRadio(Ref* a);
 
 // @fnv 0x00574400
-// src: COMMUNITY 0x00574400
+// src: XBOX_RETAIL_PDB 0x00574400
 // pdb: TESObjectREFR::Disable | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pashpileref, plist, pdroplist, pmob, pact, pactor, pchild, pdropref
 void Ref::TESObjectREFR_Disable()
@@ -607,18 +607,18 @@ void Ref::TESObjectREFR_Disable()
             Ref* i;
             Proc* d1;
             Ref* it2;
-            if (!FUN_00440da0())
+            if (!GetDisabled_00440da0_2())
             {
-                if (this == DAT_011dea3c)
+                if (this == g_thePlayer_011dea3c_2)
                     return;
                 {
                     vt1cc(0, 0);
                     var1 = BSFile_GetDevice()->ExtraDataList_GetAshPileRef();
                     if (var1 != 0)
                     {
-                        if (BGSSaveFormBuffer_GetForm() != DAT_011ca27c)
+                        if (BGSSaveFormBuffer_GetForm() != xpActiA)
                         {
-                            if (BGSSaveFormBuffer_GetForm() != DAT_011ca280)
+                            if (BGSSaveFormBuffer_GetForm() != xpActiB)
                             {
                                 var1->TESObjectREFR_Disable();
                             }
@@ -632,25 +632,25 @@ void Ref::TESObjectREFR_Disable()
                         p = this;
                     if (p != 0)
                     {
-                        if (p->FUN_008d8520() != 0)
+                        if (p->BSShaderNoLightingProperty_GetBaseTexture() != 0)
                         {
                             if (p->vt100())
                             {
                                 q = p;
                                 q->Actor_DispelPermanentMagic();
-                                ((MagicSub*)((char*)q + 0x94))->FUN_00824970();
+                                ((MagicSub*)((char*)q + 0x94))->Dispel();
                                 if (ArrowProjectile_GetArrowCount() > 0)
                                 {
                                     ArrowProjectile_DeleteAttachedArrows(this, 1);
                                 }
-                                DAT_011dea3c->PlayerCharacter_RemoveActorFromPlayercombatList(q);
-                                DAT_011dea3c->PlayerCharacter_RemovePerceivedActor(q);
-                                DAT_011e0e80.RemoveActor(q);
-                                if (FUN_008d6f30() != 0)
+                                g_thePlayer_011dea3c_2->PlayerCharacter_RemoveActorFromPlayercombatList(q);
+                                g_thePlayer_011dea3c_2->PlayerCharacter_RemovePerceivedActor(q);
+                                g_processLists_011e0e80_2.RemoveActor(q);
+                                if (GetParentCell_008d6f30_2() != 0)
                                 {
                                     if (TESObjectREFR_HasScript())
                                     {
-                                        FUN_008d6f30()->TESObjectCELL_AddScriptedRef(this);
+                                        GetParentCell_008d6f30_2()->TESObjectCELL_AddScriptedRef(this);
                                     }
                                 }
                                 if (q->vt2e8())
@@ -659,14 +659,14 @@ void Ref::TESObjectREFR_Disable()
                                 }
                             }
                             p->vt2fc();
-                            DAT_011e0e80.ProcessLists_RemoveReference(p, p->FUN_00931850());
+                            g_processLists_011e0e80_2.ProcessLists_RemoveReference(p, p->GetCurrentProcessLevel_00931850());
                             if (vt100() || GetTargeted())
                             {
-                                DAT_011e0e80.ProcessLists_NullOutTargetRef(this, 0);
+                                g_processLists_011e0e80_2.ProcessLists_NullOutTargetRef(this, 0);
                             }
-                            if (p->FUN_008d8520() != 0)
+                            if (p->BSShaderNoLightingProperty_GetBaseTexture() != 0)
                             {
-                                if (p->FUN_008d8520()->vt22c() != 0)
+                                if (p->BSShaderNoLightingProperty_GetBaseTexture()->vt22c() != 0)
                                 {
                                     r = 0;
                                     if (p != 0)
@@ -693,9 +693,9 @@ void Ref::TESObjectREFR_Disable()
                                 vt4c(0x100000);
                                 vt4c(0x200000);
                             }
-                            if (p->FUN_008d8520() != 0)
+                            if (p->BSShaderNoLightingProperty_GetBaseTexture() != 0)
                             {
-                                if (p->FUN_008d8520()->vt4c8() != 0)
+                                if (p->BSShaderNoLightingProperty_GetBaseTexture()->vt4c8() != 0)
                                 {
                                     if (p->vt100())
                                     {
@@ -704,27 +704,27 @@ void Ref::TESObjectREFR_Disable()
                                     }
                                     else
                                     {
-                                        p->FUN_008d8520()->vt4c8()->TESObjectREFR_SetMarkerUsed(p->FUN_008d8520()->vt4d0(0));
+                                        p->BSShaderNoLightingProperty_GetBaseTexture()->vt4c8()->TESObjectREFR_SetMarkerUsed(p->BSShaderNoLightingProperty_GetBaseTexture()->vt4d0(0));
                                     }
                                 }
-                                d1 = p->FUN_008d8520();
+                                d1 = p->BSShaderNoLightingProperty_GetBaseTexture();
                                 t3 = d1;
                                 (t3 != 0) ? t3->vt000(1) : 0;
-                                p->FUN_00407800((Proc*)0);
+                                p->SetLogDate((Proc*)0);
                             }
                         }
                     }
                     if (BGSSaveFormBuffer_GetForm()->TESForm_GetHasSpokenFlag())
                     {
-                        DAT_011dea10->FUN_004fd3e0(this, 1)->FUN_00586170()->HideTree();
+                        g_TES_011dea10->GetHitSound_004fd3e0(this, 1)->GetWorldTerrainManager()->HideTree();
                     }
                     TESObjectREFR_SetLoadedDataFlag(1, 0);
-                    DAT_011dea3c->PlayerCharacter_CheckForQuestTargetUpdate(this);
+                    g_thePlayer_011dea3c_2->PlayerCharacter_CheckForQuestTargetUpdate(this);
                     it1 = (Iter*)TESObjectREFR_GetEnableStateChildList();
-                    while (it1 != 0 && !it1->FUN_008256d0())
+                    while (it1 != 0 && !it1->IsEmpty_Class_008256d0())
                     {
-                        procCopy = *it1->FUN_006815c0();
-                        if (procCopy->FUN_0056aa70())
+                        procCopy = *it1->GetItem_Class_006815c0();
+                        if (procCopy->GetEnableStateInverse())
                         {
                             if (procCopy->BSFile_GetDevice()->ExtraDataList_ShouldPopInWhenEnabledByParent())
                             {
@@ -736,15 +736,15 @@ void Ref::TESObjectREFR_Disable()
                         {
                             procCopy->TESObjectREFR_Disable();
                         }
-                        it1 = it1->FUN_00726070();
+                        it1 = it1->BSstrcat_00726070();
                     }
                     val = (Iter*)BSFile_GetDevice()->ExtraDataList_GetDroppedItemList();
-                    while (val != 0 && !val->FUN_008256d0())
+                    while (val != 0 && !val->IsEmpty_Class_008256d0())
                     {
-                        it2 = *val->FUN_006815c0();
+                        it2 = *val->GetItem_Class_006815c0();
                         it2->BSFile_GetDevice()->ExtraDataList_SetItemDropper(0);
                         it2->TESObjectREFR_MarkAsDeleted();
-                        val->FUN_0063f7b0();
+                        val->RemoveHead();
                     }
                     TESObjectREFR_AttachSound(0);
                     if (vt100())
@@ -779,39 +779,39 @@ struct EventTarget
     virtual void v0c(int a, int b);
 };
 
-extern PathingdebuggeometryListNodeView DAT_011db150;
-extern int DAT_011f21cc;
-extern int DAT_011db0d4;
+extern PathingdebuggeometryListNodeView mTargets_011db150_2;
+extern int g_pkUAMVATSTarget_011f21cc;
+extern int g_mgrB;
 
-void Callee_007ebd50();
+void Close();
 
 // @fnv 0x007f6a20
-// src: XBOX_PDB 0x007f6a20
+// src: XBOX_RETAIL_PDB 0x007f6a20
 // pdb: VATSMenu::RemoveTarget | VATSMenu.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: plist, pcurrItem
 void __cdecl VATSMenu_RemoveTarget(int apRef)
 {
-    if (DAT_011db150.Probe())
+    if (mTargets_011db150_2.Probe())
     {
         return;
     }
-    PathingdebuggeometryListNodeView* pNode = &DAT_011db150;
+    PathingdebuggeometryListNodeView* pNode = &mTargets_011db150_2;
     while (pNode != 0 && !pNode->Probe())
     {
         if ((*(int**)pNode->GetData())[0] == apRef)
         {
-            if (DAT_011f21cc == apRef && DAT_011db0d4 != 0)
+            if (g_pkUAMVATSTarget_011f21cc == apRef && g_mgrB != 0)
             {
-                ((EventTarget*)DAT_011db0d4)->v0c(2, 0);
+                ((EventTarget*)g_mgrB)->v0c(2, 0);
             }
-            DAT_011db150.Unlink(pNode->GetData());
-            if (DAT_011db150.Probe() && DAT_011db0d4 != 0)
+            mTargets_011db150_2.Unlink(pNode->GetData());
+            if (mTargets_011db150_2.Probe() && g_mgrB != 0)
             {
-                Callee_007ebd50();
+                Close();
             }
         }
         pNode = pNode->Next();
     }
-    int last = *(int*)DAT_011db150.GetData();
+    int last = *(int*)mTargets_011db150_2.GetData();
 }

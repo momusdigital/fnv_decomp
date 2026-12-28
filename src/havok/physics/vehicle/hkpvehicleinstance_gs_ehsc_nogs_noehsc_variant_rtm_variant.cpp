@@ -24,50 +24,50 @@ extern "C" __m128 _mm_sub_ps(__m128 _A, __m128 _B);
 extern "C" __m128 _mm_unpackhi_ps(__m128 _A, __m128 _B);
 extern "C" __m128 _mm_xor_ps(__m128 _A, __m128 _B);
 #include <math.h>
-extern __m128 DAT_010c71e0;
-extern __m128 DAT_010c7170;
-extern __m128 DAT_010c44d0;
-extern __m128 DAT_010c4c00;
-extern __m128 DAT_010c4c10;
+extern __m128 g_rotationOffset_010c71e0;
+extern __m128 g_rowMask_010c7170;
+extern __m128 negateMask_010c44d0;
+extern __m128 negateMask_010c4c00;
+extern __m128 g_absMask_010c4c10;
 
-class S00e384e0_hkQuaternionE38;
+class hkQuaternion_hkQuaternionE38;
 
-class S00e384e0_hkVector4E38
+class hkpVehicleInstance_hkVector4E38
 {
   public:
     __m128 m_vComponents;
 
-    __forceinline S00e384e0_hkVector4E38& operator=(const S00e384e0_hkVector4E38& v)
+    __forceinline hkpVehicleInstance_hkVector4E38& operator=(const hkpVehicleInstance_hkVector4E38& v)
     {
         m_vComponents = v.m_vComponents;
         return *this;
     }
 
-    __forceinline void setAdd4(const S00e384e0_hkVector4E38& a, const S00e384e0_hkVector4E38& b)
+    __forceinline void setAdd4(const hkpVehicleInstance_hkVector4E38& a, const hkpVehicleInstance_hkVector4E38& b)
     {
         m_vComponents = _mm_add_ps(a.m_vComponents, b.m_vComponents);
     }
-    __forceinline void add4(const S00e384e0_hkVector4E38& a)
+    __forceinline void add4(const hkpVehicleInstance_hkVector4E38& a)
     {
         m_vComponents = _mm_add_ps(m_vComponents, a.m_vComponents);
     }
-    __forceinline void setMul4(const S00e384e0_hkVector4E38& a, const S00e384e0_hkVector4E38& b)
+    __forceinline void setMul4(const hkpVehicleInstance_hkVector4E38& a, const hkpVehicleInstance_hkVector4E38& b)
     {
         m_vComponents = _mm_mul_ps(a.m_vComponents, b.m_vComponents);
     }
-    __forceinline void addMul4(const S00e384e0_hkVector4E38& a, const S00e384e0_hkVector4E38& b)
+    __forceinline void addMul4(const hkpVehicleInstance_hkVector4E38& a, const hkpVehicleInstance_hkVector4E38& b)
     {
         m_vComponents = _mm_add_ps(m_vComponents, _mm_mul_ps(a.m_vComponents, b.m_vComponents));
     }
-    __forceinline void addMul4(__m128 s, const S00e384e0_hkVector4E38& b)
+    __forceinline void addMul4(__m128 s, const hkpVehicleInstance_hkVector4E38& b)
     {
         m_vComponents = _mm_add_ps(m_vComponents, _mm_mul_ps(_mm_shuffle_ps(s, s, 0), b.m_vComponents));
     }
-    __forceinline void setNeg4(const S00e384e0_hkVector4E38& a)
+    __forceinline void setNeg4(const hkpVehicleInstance_hkVector4E38& a)
     {
-        m_vComponents = _mm_xor_ps(a.m_vComponents, DAT_010c44d0);
+        m_vComponents = _mm_xor_ps(a.m_vComponents, negateMask_010c44d0);
     }
-    __forceinline void setCross(const S00e384e0_hkVector4E38& v1, const S00e384e0_hkVector4E38& v2)
+    __forceinline void setCross(const hkpVehicleInstance_hkVector4E38& v1, const hkpVehicleInstance_hkVector4E38& v2)
     {
         __m128 cross0 = _mm_mul_ps(_mm_shuffle_ps(v1.m_vComponents, v1.m_vComponents, 0xc9),
                                    _mm_shuffle_ps(v2.m_vComponents, v2.m_vComponents, 0xd2));
@@ -75,28 +75,28 @@ class S00e384e0_hkVector4E38
                                    _mm_shuffle_ps(v2.m_vComponents, v2.m_vComponents, 0xc9));
         m_vComponents = _mm_sub_ps(cross0, cross1);
     }
-    __forceinline __m128 dot3(const S00e384e0_hkVector4E38& v) const
+    __forceinline __m128 dot3(const hkpVehicleInstance_hkVector4E38& v) const
     {
         __m128 x2 = _mm_mul_ps(m_vComponents, v.m_vComponents);
         __m128 sum = _mm_add_ss(_mm_shuffle_ps(x2, x2, 0x55), x2);
         return _mm_add_ss(_mm_shuffle_ps(x2, x2, 0xaa), sum);
     }
-    __forceinline void setReciprocal4(const S00e384e0_hkVector4E38& v)
+    __forceinline void setReciprocal4(const hkpVehicleInstance_hkVector4E38& v)
     {
         __m128 r = _mm_rcp_ps(v.m_vComponents);
         __m128 rr = _mm_mul_ps(_mm_mul_ps(r, v.m_vComponents), r);
         m_vComponents = _mm_sub_ps(_mm_add_ps(r, r), rr);
     }
-    void SetRotatedDirection(const S00e384e0_hkQuaternionE38& q, const S00e384e0_hkVector4E38& dir);
-    void setRotatedInverseDir(const S00e384e0_hkQuaternionE38& q, const S00e384e0_hkVector4E38& dir);
+    void SetRotatedDirection(const hkQuaternion_hkQuaternionE38& q, const hkpVehicleInstance_hkVector4E38& dir);
+    void setRotatedInverseDir(const hkQuaternion_hkQuaternionE38& q, const hkpVehicleInstance_hkVector4E38& dir);
 };
 
-class S00e384e0_hkQuaternionE38
+class hkQuaternion_hkQuaternionE38
 {
   public:
-    S00e384e0_hkVector4E38 m_vec;
+    hkpVehicleInstance_hkVector4E38 m_vec;
 
-    __declspec(noinline) void SetAxisAngle(const S00e384e0_hkVector4E38& axis, float angle)
+    __declspec(noinline) void SetAxisAngle(const hkpVehicleInstance_hkVector4E38& axis, float angle)
     {
         float fHalf = (float)(angle * 0.5);
         float fSin = (float)sin(fHalf);
@@ -104,11 +104,11 @@ class S00e384e0_hkQuaternionE38
         m_vec.m_vComponents.m128_f32[3] = (float)cos(fHalf);
     }
 
-    __forceinline void SetConjugate(const S00e384e0_hkQuaternionE38& q)
+    __forceinline void SetConjugate(const hkQuaternion_hkQuaternionE38& q)
     {
-        m_vec.m_vComponents = _mm_xor_ps(DAT_010c4c00, q.m_vec.m_vComponents);
+        m_vec.m_vComponents = _mm_xor_ps(negateMask_010c4c00, q.m_vec.m_vComponents);
     }
-    __declspec(noinline) void SetProduct(const S00e384e0_hkQuaternionE38& q0, const S00e384e0_hkQuaternionE38& q1)
+    __declspec(noinline) void SetProduct(const hkQuaternion_hkQuaternionE38& q0, const hkQuaternion_hkQuaternionE38& q1)
     {
         __m128 a = q0.m_vec.m_vComponents;
         __m128 b = q1.m_vec.m_vComponents;
@@ -124,54 +124,54 @@ class S00e384e0_hkQuaternionE38
     }
 };
 
-__forceinline void S00e384e0_hkVector4E38::SetRotatedDirection(const S00e384e0_hkQuaternionE38& quat,
-                                                               const S00e384e0_hkVector4E38& direction)
+__forceinline void hkpVehicleInstance_hkVector4E38::SetRotatedDirection(const hkQuaternion_hkQuaternionE38& quat,
+                                                               const hkpVehicleInstance_hkVector4E38& direction)
 {
-    S00e384e0_hkVector4E38 qreal;
+    hkpVehicleInstance_hkVector4E38 qreal;
     qreal.m_vComponents = _mm_shuffle_ps(quat.m_vec.m_vComponents, quat.m_vec.m_vComponents, 0xff);
-    S00e384e0_hkVector4E38 q2minus1;
+    hkpVehicleInstance_hkVector4E38 q2minus1;
     q2minus1.setMul4(qreal, qreal);
-    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, DAT_010c71e0);
-    S00e384e0_hkVector4E38 ret;
+    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, g_rotationOffset_010c71e0);
+    hkpVehicleInstance_hkVector4E38 ret;
     ret.setMul4(direction, q2minus1);
     __m128 imagDotDir = quat.m_vec.dot3(direction);
     ret.addMul4(imagDotDir, quat.m_vec);
-    S00e384e0_hkVector4E38 imagCrossDir;
+    hkpVehicleInstance_hkVector4E38 imagCrossDir;
     imagCrossDir.setCross(quat.m_vec, direction);
     ret.addMul4(imagCrossDir, qreal);
     setAdd4(ret, ret);
 }
 
-__forceinline void S00e384e0_hkVector4E38::setRotatedInverseDir(const S00e384e0_hkQuaternionE38& quat,
-                                                                const S00e384e0_hkVector4E38& direction)
+__forceinline void hkpVehicleInstance_hkVector4E38::setRotatedInverseDir(const hkQuaternion_hkQuaternionE38& quat,
+                                                                const hkpVehicleInstance_hkVector4E38& direction)
 {
-    S00e384e0_hkVector4E38 qreal;
+    hkpVehicleInstance_hkVector4E38 qreal;
     qreal.m_vComponents = _mm_shuffle_ps(quat.m_vec.m_vComponents, quat.m_vec.m_vComponents, 0xff);
-    S00e384e0_hkVector4E38 q2minus1;
+    hkpVehicleInstance_hkVector4E38 q2minus1;
     q2minus1.setMul4(qreal, qreal);
-    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, DAT_010c71e0);
-    S00e384e0_hkVector4E38 ret;
+    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, g_rotationOffset_010c71e0);
+    hkpVehicleInstance_hkVector4E38 ret;
     ret.setMul4(direction, q2minus1);
     __m128 imagDotDir = quat.m_vec.dot3(direction);
     ret.addMul4(imagDotDir, quat.m_vec);
-    S00e384e0_hkVector4E38 imagCrossDir;
+    hkpVehicleInstance_hkVector4E38 imagCrossDir;
     imagCrossDir.setCross(direction, quat.m_vec);
     ret.addMul4(imagCrossDir, qreal);
     setAdd4(ret, ret);
 }
 
-extern const double DAT_01012060;
+extern const double _gModifierZero_01012060;
 
-struct S00e384e0_hkTransformE38
+struct hkpVehicleInstance_hkTransformE38
 {
-    S00e384e0_hkVector4E38 m_kColumn0;
-    S00e384e0_hkVector4E38 m_kColumn1;
-    S00e384e0_hkVector4E38 m_kColumn2;
-    S00e384e0_hkVector4E38 m_vTranslation;
+    hkpVehicleInstance_hkVector4E38 m_kColumn0;
+    hkpVehicleInstance_hkVector4E38 m_kColumn1;
+    hkpVehicleInstance_hkVector4E38 m_kColumn2;
+    hkpVehicleInstance_hkVector4E38 m_vTranslation;
 };
 
-__forceinline void setTransformedPosE38(S00e384e0_hkVector4E38& kOut, const S00e384e0_hkTransformE38& kTransform,
-                                        const S00e384e0_hkVector4E38& kPos)
+__forceinline void setTransformedPosE38(hkpVehicleInstance_hkVector4E38& kOut, const hkpVehicleInstance_hkTransformE38& kTransform,
+                                        const hkpVehicleInstance_hkVector4E38& kPos)
 {
     __m128 x = _mm_shuffle_ps(kPos.m_vComponents, kPos.m_vComponents, 0x00);
     __m128 y = _mm_shuffle_ps(kPos.m_vComponents, kPos.m_vComponents, 0x55);
@@ -182,7 +182,7 @@ __forceinline void setTransformedPosE38(S00e384e0_hkVector4E38& kOut, const S00e
     kOut.m_vComponents = _mm_add_ps(xy, zt);
 }
 
-struct S00e384e0_ChassisE38
+struct hkpVehicleInstance_ChassisE38
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -244,7 +244,7 @@ struct S00e384e0_ChassisE38
     unsigned int unke4;
     unsigned int unke8;
     unsigned int unkec;
-    S00e384e0_hkTransformE38 m_kMotionTransform;
+    hkpVehicleInstance_hkTransformE38 m_kMotionTransform;
     unsigned int unk130;
     unsigned int unk134;
     unsigned int unk138;
@@ -257,24 +257,24 @@ struct S00e384e0_ChassisE38
     unsigned int unk154;
     unsigned int unk158;
     unsigned int unk15c;
-    S00e384e0_hkQuaternionE38 m_rotation;
+    hkQuaternion_hkQuaternionE38 m_rotation;
 };
 
-struct S00e384e0_HardPointE38
+struct hkpVehicleInstance_HardPointE38
 {
-    S00e384e0_hkVector4E38 m_vContactPosition;
-    S00e384e0_hkVector4E38 unk10;
-    S00e384e0_hkVector4E38 unk20;
+    hkpVehicleInstance_hkVector4E38 m_vContactPosition;
+    hkpVehicleInstance_hkVector4E38 unk10;
+    hkpVehicleInstance_hkVector4E38 unk20;
 };
 
-struct S00e384e0_VehicleDataE38
+struct hkpVehicleInstance_VehicleDataE38
 {
     int unk00;
     int unk04;
-    S00e384e0_HardPointE38* m_kWheelParams;
+    hkpVehicleInstance_HardPointE38* m_kWheelParams;
 };
 
-struct S00e384e0_WheelInfoE38
+struct hkpVehicleInstance_WheelInfoE38
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -308,10 +308,10 @@ struct S00e384e0_WheelInfoE38
     unsigned int unk74;
     unsigned int unk78;
     unsigned int unk7c;
-    S00e384e0_hkVector4E38 m_suspensionDirection;
-    S00e384e0_hkVector4E38 m_spinAxis;
-    S00e384e0_hkVector4E38 unka0;
-    S00e384e0_hkQuaternionE38 m_steeringOrientation;
+    hkpVehicleInstance_hkVector4E38 m_suspensionDirection;
+    hkpVehicleInstance_hkVector4E38 m_spinAxis;
+    hkpVehicleInstance_hkVector4E38 unka0;
+    hkQuaternion_hkQuaternionE38 m_steeringOrientation;
     unsigned int unkc0;
     float m_fSpinAngle;
     unsigned int unkc8;
@@ -322,7 +322,7 @@ struct S00e384e0_WheelInfoE38
     unsigned int unkdc;
 };
 
-class S00e384e0_WheelCollectorE38
+class hkpVehicleInstance_WheelCollectorE38
 {
   public:
     unsigned int unk00;
@@ -343,31 +343,31 @@ class S00e384e0_WheelCollectorE38
     unsigned int unk3c;
     unsigned int unk40;
     unsigned int unk44;
-    S00e384e0_WheelInfoE38* m_kWheelInfoArray;
+    hkpVehicleInstance_WheelInfoE38* m_kWheelInfoArray;
 
-    void hkpVehicleInstance_calcCurrentPositionAndRotation(const S00e384e0_ChassisE38* chassis, const S00e384e0_VehicleDataE38* suspension, int wheelNo,
-                      S00e384e0_hkVector4E38& posOut, S00e384e0_hkQuaternionE38& rotOut);
+    void hkpVehicleInstance_calcCurrentPositionAndRotation(const hkpVehicleInstance_ChassisE38* chassis, const hkpVehicleInstance_VehicleDataE38* suspension, int wheelNo,
+                      hkpVehicleInstance_hkVector4E38& posOut, hkQuaternion_hkQuaternionE38& rotOut);
 };
 
 // @fnv 0x00e384e0
-// src: HAVOK_SRC 0x00e384e0
+// src: XBOX_RETAIL_PDB 0x00e384e0
 // pdb: hkpVehicleInstance::calcCurrentPositionAndRotation | hkpVehicleInstance.obj | retail, upstream name already matches, high
 // pdb params: chassis, suspension, wheelNo, posOut, rotOut
 // pdb locals: suspLen, spin_rotation
-void S00e384e0_WheelCollectorE38::hkpVehicleInstance_calcCurrentPositionAndRotation(const S00e384e0_ChassisE38* chassis,
-                                               const S00e384e0_VehicleDataE38* suspension, int wheelNo,
-                                               S00e384e0_hkVector4E38& posOut, S00e384e0_hkQuaternionE38& rotOut)
+void hkpVehicleInstance_WheelCollectorE38::hkpVehicleInstance_calcCurrentPositionAndRotation(const hkpVehicleInstance_ChassisE38* chassis,
+                                               const hkpVehicleInstance_VehicleDataE38* suspension, int wheelNo,
+                                               hkpVehicleInstance_hkVector4E38& posOut, hkQuaternion_hkQuaternionE38& rotOut)
 {
-    const S00e384e0_WheelInfoE38& kWheel = m_kWheelInfoArray[wheelNo];
+    const hkpVehicleInstance_WheelInfoE38& kWheel = m_kWheelInfoArray[wheelNo];
 
-    S00e384e0_hkQuaternionE38 kSpin;
+    hkQuaternion_hkQuaternionE38 kSpin;
     kSpin.SetAxisAngle(kWheel.m_spinAxis, -kWheel.m_fSpinAngle);
-    S00e384e0_hkQuaternionE38 kSteer;
+    hkQuaternion_hkQuaternionE38 kSteer;
     kSteer.SetProduct(chassis->m_rotation, kWheel.m_steeringOrientation);
     rotOut.SetProduct(kSteer, kSpin);
 
     float fLen = kWheel.m_fContactFriction;
-    float fSuspension = (fLen < DAT_01012060) ? 0.0f : fLen;
+    float fSuspension = (fLen < _gModifierZero_01012060) ? 0.0f : fLen;
 
     setTransformedPosE38(posOut, chassis->m_kMotionTransform, suspension->m_kWheelParams[wheelNo].m_vContactPosition);
     __m128 s = _mm_load_ss(&fSuspension);

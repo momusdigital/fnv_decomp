@@ -53,10 +53,10 @@ public:
     bool IsLoading();
     void MagicItemInitItem(TESForm* apForm);
 
-    void FUN_00403600(MagicItem* source);
-    EffectSettingQ* FUN_0040a300(int iUnk);
+    void AlchemyItem_CopyMagicItemData(MagicItem* source);
+    EffectSettingQ* MagicItem_GetAVEffect(int iUnk);
     bool SpellItem_CompareMagicItemData(MagicItem* apCompare);
     const char* TESModel_GetModel();
-    void FUN_0040b800(int);
-    void FUN_0040b800(bool);
+    void Unload_0040b800(int);
+    void Unload_0040b800(bool);
 };

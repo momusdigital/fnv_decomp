@@ -36,5 +36,5 @@ public:
     void TESObjectREFR_SetCurrentWaterObject(int value);
     TESBoundObject* BGSSaveFormBuffer_GetForm();
     TESWorldSpace* TESObjectREFR_GetWorldSpace();
-    bool FUN_00440da0();
+    bool GetDisabled_00440da0_2();
 };

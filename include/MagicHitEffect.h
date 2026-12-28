@@ -27,7 +27,7 @@ class MagicHitEffect : public BSTempEffect
     static BSSimpleList<MagicHitEffect*>* InstantiateHitEffects(ActiveEffect* apEffect);
     char* GetData();
     void SetByteAt24(unsigned int value);
-    void FUN_00984f60(unsigned int);
+    void FORenderedTerminal_Construct_00984f60(unsigned int);
 
     ActiveEffect* pEffect;
     TESObjectREFR* pTarget;

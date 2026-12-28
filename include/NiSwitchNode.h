@@ -34,8 +34,8 @@ class NiSwitchNode : public NiNode
     // stores no NiSwitchNode vftable, only m_kChildRevID's NiTArray one, then calls ~NiNode
 
     bool __thiscall NiNode_IsEqual(NiObject* object);
-    bool __thiscall IsEqual_00a94000(NiObject* object);
-    void __thiscall FUN_00a94360();
+    bool __thiscall NiObject_IsEqual(NiObject* object);
+    void __thiscall NiSwitchNode_Construct();
 
     // flags: bit 0 update only the active child, bit 1 update controllers
     union

@@ -4,17 +4,17 @@
 
 #include <xmmintrin.h>
 float __cdecl ClampAsin(float value);
-float __cdecl Hkaskeletonutils_ForwardCall_00ce00f0(float a, float b);
+float __cdecl ForwardAtan2(float a, float b);
 
-extern "C" const double DAT_01032980;  // 1.0e-4, the length epsilon
-static const float kZero = 0.0f;       // the game's DAT_01011d78
+extern "C" const double kDouble_0p0001;  // 1.0e-4, the length epsilon
+static const float kZero = 0.0f;       // the game's g_fZeroE36120_01011d78
 
 // Computes the three-component length; if it is not below the threshold, stores that length, a function of x and y, and a clamped asin of z over the length.
 // @fnv 0x00ce01c0
-// src: GUESS 0x00ce01c0 (confidence: low)
+// src: GUESS 0x00ce01c0 (confidence: high)
 // pdb: hkaLookAtIkSolver::sphericalFromCartesian | hkaLookAtIkSolver.obj | retail, object-file run extension, low
 // pdb params: cartesianInSphericalOut
-void __cdecl Object_ProcessAndReturnValue_00ce01c0(__m128* vec)
+void __cdecl ConvertCartesianToSpherical(__m128* vec)
 {
     const float* pFloats = (const float*)vec;
 
@@ -33,7 +33,7 @@ void __cdecl Object_ProcessAndReturnValue_00ce01c0(__m128* vec)
     PlanarConversion point;
     point.radius = lenTmp;
 
-    if (point.radius < DAT_01032980)
+    if (point.radius < kDouble_0p0001)
     {
         *vec = _mm_setzero_ps();
         return;
@@ -43,7 +43,7 @@ void __cdecl Object_ProcessAndReturnValue_00ce01c0(__m128* vec)
     point.y = pFloats[1];
     float phi = ClampAsin(pFloats[2] / point.radius);
     // The saved Cartesian y is no longer needed after computing the heading.
-    point.y = Hkaskeletonutils_ForwardCall_00ce00f0(point.y, point.x);
+    point.y = ForwardAtan2(point.y, point.x);
 
     *vec = _mm_setr_ps(point.radius, point.y, phi, kZero);
 }

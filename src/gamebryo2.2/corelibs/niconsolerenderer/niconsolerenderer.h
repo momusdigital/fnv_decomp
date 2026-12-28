@@ -10,6 +10,7 @@ void __cdecl Object_DoNothing(const char*, ...);
 #pragma optimize("", off)
 
 // @fnv 0x004dee10
+// src: XBOX_DEBUG_PDB 0x004dee10
 // pdb: NiXenonRenderer::GetBackbufferWidth | ScreenCustomSplatter.obj | debug, call graph, high
 // pdb locals: pkGroup, pkBuffer
 unsigned int GraphicsRenderer::GetRenderTargetWidth()
@@ -22,13 +23,14 @@ unsigned int GraphicsRenderer::GetRenderTargetWidth()
     local.group = GetDefaultRT();
     if (local.group == 0)
         return 0;
-    local.array = (NiConsoleRendererHeightArray*)local.group->GetBuffer_00ee84f0(0);
+    local.array = (NiConsoleRendererHeightArray*)local.group->GetBufferAt(0);
     if (local.array == 0)
         return 0;
     return local.array->GetSize();
 }
 
 // @fnv 0x004dee70
+// src: XBOX_DEBUG_PDB 0x004dee70
 // pdb: NiXenonRenderer::GetBackbufferHeight | ScreenCustomSplatter.obj | debug, call graph, high
 // pdb locals: pkGroup, pkBuffer
 unsigned int GraphicsRenderer::GetRenderTargetHeight()
@@ -41,7 +43,7 @@ unsigned int GraphicsRenderer::GetRenderTargetHeight()
     local.group = GetDefaultRT();
     if (local.group == 0)
         return 0;
-    local.caster = (MagicCaster*)local.group->GetBuffer_00ee84f0(0);
+    local.caster = (MagicCaster*)local.group->GetBufferAt(0);
     if (local.caster == 0)
         return 0;
     return (unsigned int)local.caster->MagicCaster::GetSelectedMagicItem();
@@ -49,6 +51,7 @@ unsigned int GraphicsRenderer::GetRenderTargetHeight()
 
 #pragma optimize("", on)
 // @fnv 0x00b6b2a0
+// src: XBOX_RETAIL_PDB 0x00b6b2a0
 // pdb: NiXenonRenderer::BeginUsingRenderTargetGroup | BSRenderedTexture.obj | retail, string-set bridge, high
 // pdb params: pkTarget, uiClearMode
 // pdb locals: bSuccess
@@ -58,7 +61,7 @@ bool GraphicsRenderer::BeginUsingRenderTargetGroup(NiRenderTargetGroup* pkTarget
         return false;
     if (!pkTarget)
     {
-        Object_DoNothing(DAT_010ae590);
+        Object_DoNothing(str_NiRenderer);
         return false;
     }
     fnv_EnterCriticalSection(&m_kRendererLock);

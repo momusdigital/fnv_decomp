@@ -18,6 +18,7 @@ void __fastcall AssignReferencedObject(hkOArchive* self, void*, hkReferencedObje
 extern "C" unsigned int __stdcall WriteSwapped(void*, int, int);
 
 // @fnv 0x00d609c0
+// src: XBOX_RETAIL_PDB 0x00d609c0
 // pdb: hkOArchive::writeFloat32 | hkOArchive.obj | retail, call graph, medium
 // pdb params: f
 unsigned int __stdcall HashUInt(unsigned int auiValue)
@@ -54,7 +55,7 @@ void __fastcall hkOArchive_WriteSwapped_Thunk_00d60aa0(hkOArchive* self, void*, 
 
 // @fnv 0x00d60aa0
 // src: GUESS 0x00d60b00 (confidence: medium)
-void __fastcall hkOArchive_WriteSwapped_Thunk_00d60b00(hkOArchive* self, void*, const void* data, int count)
+void __fastcall WriteFloatArray_00d60b00(hkOArchive* self, void*, const void* data, int count)
 {
     self->WriteSwapped(data, 4, count);
 }
@@ -73,6 +74,7 @@ void __fastcall hkOArchive_WriteSwapped_Thunk_00d60ae0(hkOArchive* self, void*, 
 }
 
 // @fnv 0x00d60940
+// src: XBOX_RETAIL_PDB 0x00d60940
 // pdb: hkOArchive::write32 | hkOArchive.obj | retail, call graph, medium
 // pdb params: i
 void hkOArchive::WriteInt(unsigned int aiValue)
@@ -81,7 +83,7 @@ void hkOArchive::WriteInt(unsigned int aiValue)
 }
 
 // @fnv 0x00d60960
-// src: XBOX_PDB 0x00d60960
+// src: XBOX_RETAIL_PDB 0x00d60960
 // pdb: hkOArchive::write32u | hkOArchive.obj | retail, upstream name already matches, high
 // pdb params: u
 void __stdcall hkOArchive_write32u(const float* u)
@@ -90,7 +92,7 @@ void __stdcall hkOArchive_write32u(const float* u)
 }
 
 // @fnv 0x00d60980
-// src: GUESS 0x00d609a0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00d60980
 // pdb: hkOArchive::write64 | hkOArchive.obj | retail, object-file gap fill, high
 // pdb params: i
 void __fastcall hkOArchive_WriteBinaryData_Thunk(hkOArchive* self, void*, int aiValue, int aiUnused)
@@ -99,7 +101,7 @@ void __fastcall hkOArchive_WriteBinaryData_Thunk(hkOArchive* self, void*, int ai
 }
 
 // @fnv 0x00d609a0
-// src: GUESS 0x00d609e0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00d609a0
 // pdb: hkOArchive::write64u | hkOArchive.obj | retail, call graph, medium
 // pdb params: u
 void __fastcall hkOArchive_WriteBinaryData_Thunk_00d609e0(hkOArchive* self, void*, int value, int)
@@ -108,6 +110,7 @@ void __fastcall hkOArchive_WriteBinaryData_Thunk_00d609e0(hkOArchive* self, void
 }
 
 // @fnv 0x00d605b0
+// src: XBOX_RETAIL_PDB 0x00d605b0
 // pdb: hkOArchive::write8 | hkOArchive.obj | retail, call graph, medium
 // pdb params: c
 void hkOArchive::WriteUint8(unsigned char value)
@@ -116,7 +119,7 @@ void hkOArchive::WriteUint8(unsigned char value)
 }
 
 // @fnv 0x00d605d0
-// src: XBOX_PDB 0x00d605d0
+// src: XBOX_RETAIL_PDB 0x00d605d0
 // pdb: hkOArchive::write8u | hkOArchive.obj | retail, upstream name already matches, high
 // pdb params: u
 void __fastcall hkOArchive_write8u(hkOArchive* self, void*, unsigned char value)
@@ -124,23 +127,24 @@ void __fastcall hkOArchive_write8u(hkOArchive* self, void*, unsigned char value)
     self->m_writer->write(&value, 1);
 }
 
-struct FUN_00d607e0_object
+struct hkOArchive_View
 {
-    virtual void FUN_00d607e0_virtual0();
-    virtual void FUN_00d607e0_virtual1();
-    virtual void FUN_00d607e0_virtual2();
-    virtual void FUN_00d607e0_virtual3(int value);
+    virtual void isOk_virtual0();
+    virtual void isOk_virtual1();
+    virtual void isOk_virtual2();
+    virtual void isOk_virtual3(int value);
 };
 
 // @fnv 0x00d607e0
+// src: XBOX_RETAIL_PDB 0x00d607e0
 // pdb: hkOArchive::isOk | hkOArchive.obj | retail, call graph, medium
 int __fastcall ForwardValueToObject(hkOArchive* self, void*, int value)
 {
-    reinterpret_cast<FUN_00d607e0_object*>(self->m_writer)->FUN_00d607e0_virtual3(value);
+    reinterpret_cast<hkOArchive_View*>(self->m_writer)->isOk_virtual3(value);
     return value;
 }
 
-extern int DAT_010d14f8;
+extern int ArrayStreamOwner_vtable;
 
 // @fnv 0x00d60830
 // src: XBOX_RETAIL_PDB 0x00d60830
@@ -149,7 +153,7 @@ extern int DAT_010d14f8;
 hkOArchive* __fastcall hkOArchive_ctor(hkOArchive* self, void*, hkReferencedObject* apObject, char b)
 {
     self->m_referenceCount = 1;
-    *(int*)self = (int)&DAT_010d14f8;
+    *(int*)self = (int)&ArrayStreamOwner_vtable;
     self->m_writer = static_cast<hkStreamWriter*>(apObject);
     self->m_byteSwap.m_cBooleanValue = b;
     apObject->addReference();
@@ -207,8 +211,8 @@ void __fastcall hkOArchive_writeRaw(hkOArchive* self, void*, int a)
 }
 
 // @fnv 0x00d607c0
-// src: GUESS 0x00d607c0 (confidence: low)
-void __fastcall hkOArchive_UpdateFields_00d607c0(hkOArchive* self, void*, char v)
+// src: GUESS 0x00d607c0 (confidence: medium)
+void __fastcall SetByteSwapEnabled(hkOArchive* self, void*, char v)
 {
     self->m_byteSwap.m_cBooleanValue = v;
 }
@@ -223,6 +227,7 @@ inline void swapBytes(unsigned char& a, unsigned char& b)
 }
 
 // @fnv 0x00d60600
+// src: XBOX_RETAIL_PDB 0x00d60600
 // pdb: hkOArchive::writeArrayGeneric | hkOArchive.obj | retail, call graph, medium
 // pdb params: ptr, elemSize, arraySize
 // pdb locals: buf, assertBuf, ostr

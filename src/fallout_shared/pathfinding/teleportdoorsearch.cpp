@@ -2,6 +2,7 @@
 
 #include "teleportdoorsearch_decls.h"
 // @fnv 0x006f3b00
+// src: XBOX_RETAIL_PDB 0x006f3b00
 // pdb: TeleportDoorSearch::IsGoalNode | TeleportDoorSearch.obj | retail, vtable slot, high
 // pdb params: apNode
 // pdb locals: pworlddata, pworld
@@ -25,6 +26,7 @@ bool TeleportDoorSearch::HasReachedGoal(const AStarNode<ParentSpaceNode, Telepor
     }
 }
 // @fnv 0x006f36d0
+// src: XBOX_RETAIL_PDB 0x006f36d0
 // pdb: TeleportDoorSearch::GetNodeConnections | TeleportDoorSearch.obj | retail, vtable slot, high
 // pdb params: apNode, apRetNodes
 // pdb locals: i, ikey, fdistToDoor, doorLock, ptelCell, bcanOpenLock, doorLocInThisSpace, bmustPick, fcost, pnode, pdoor, fdoorAdditionalCost
@@ -54,23 +56,23 @@ bool TeleportDoorSearch::CollectConnections(const AStarNode<ParentSpaceNode, Tel
         unsigned int a03;
         for (a03 = 0; a03 < reinterpret_cast<BSSimpleArray<ParentSpaceNode, 1024>*>(&DoorList)->GetSize(); ++a03)
         {
-            a00 = reinterpret_cast<TESObjectREFR*>(reinterpret_cast<NiFormArray*>(&DoorList)->FUN_00877a30(a03));
+            a00 = reinterpret_cast<TESObjectREFR*>(reinterpret_cast<NiFormArray*>(&DoorList)->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(a03));
             if (a00->GetDisabled())
                 continue;
             void* b01 =
-                reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->FUN_0043a320()
-                    ? reinterpret_cast<void*>(reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->FUN_0043a320())
+                reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->GetTeleportWorldSpace()
+                    ? reinterpret_cast<void*>(reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->GetTeleportWorldSpace())
                     : reinterpret_cast<void*>(a00->GetExtraRadioData()->DoorTeleportData_GetTeleportCell());
             switch (Restrictions)
             {
             case 2:
-                if (reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->FUN_0043a320())
+                if (reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->GetTeleportWorldSpace())
                     continue;
                 break;
             case 1:
-                if (reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->FUN_0043a320() &&
+                if (reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->GetTeleportWorldSpace() &&
                     reinterpret_cast<TESWorldSpace*>(
-                        reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->FUN_0043a320()) != startWorld)
+                        reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->GetTeleportWorldSpace()) != startWorld)
                     continue;
                 break;
             }
@@ -99,7 +101,7 @@ bool TeleportDoorSearch::CollectConnections(const AStarNode<ParentSpaceNode, Tel
                     ->GetCurrentMoveModeType())
                 b00 = static_cast<const NiPoint3&>(apNode->pos - reinterpret_cast<const NiPoint3&>(a04)).Length();
             else
-                b00 = static_cast<const NiPoint3&>(StartLocation.FUN_005c3420() - reinterpret_cast<const NiPoint3&>(a04)).Length();
+                b00 = static_cast<const NiPoint3&>(StartLocation.GetLocation_005c3420() - reinterpret_cast<const NiPoint3&>(a04)).Length();
             if (fMaxDist != 0.0 && apNode->cost + b00 > fMaxDist)
                 continue;
             a01 = apNode->cost + b00 + a06;
@@ -107,12 +109,12 @@ bool TeleportDoorSearch::CollectConnections(const AStarNode<ParentSpaceNode, Tel
             switch (InsertOrUpdateNode(b01, a01, a08))
             {
             case 0:
-                if (reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->FUN_0043a320())
+                if (reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->GetTeleportWorldSpace())
                 {
                     a08->exterior = true;
                     a08->cell = 0;
                     a08->world = reinterpret_cast<TESWorldSpace*>(
-                        reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->FUN_0043a320());
+                        reinterpret_cast<ExtraLock*>(a00->GetExtraRadioData())->GetTeleportWorldSpace());
                 }
                 else
                 {
@@ -133,12 +135,13 @@ bool TeleportDoorSearch::CollectConnections(const AStarNode<ParentSpaceNode, Tel
 }
 
 // @fnv 0x006f3460
+// src: XBOX_RETAIL_PDB 0x006f3460
 // pdb: TeleportDoorSearch::~TeleportDoorSearch | TeleportDoorSearch.obj | retail, upstream name already matches, high
 TeleportDoorSearch::~TeleportDoorSearch()
 {
 }
 
-struct FUN_00996840_shell
+struct AStarNodeMap_GetBucketIndex_Class
 {
     unsigned int AStarNodeMap_GetBucketIndex(unsigned int);
 };
@@ -149,22 +152,23 @@ struct AStarNodeTD
     unsigned int uiKey;
     AStarNodeTD* pNext;
 };
-struct FUN_006f4340_shell
+struct AllocateSearchNode_Class
 {
-    AStarNodeTD* ProcessAndReturnValue_006f4340();
+    AStarNodeTD* AllocateSearchNode();
 };
-struct FUN_006f4430_shell
+struct UnlinkFromList_Class
 {
     void UnlinkFromList(AStarNodeTD*);
 };
 
 // @fnv 0x006f3e30
+// src: XBOX_DEBUG_PDB 0x006f3e30
 // pdb: AStarSearch<ParentSpaceNode,TeleportLink>::GetOrCreateAStarNode | TeleportDoorSearch.obj | debug, call graph, high
 // pdb params: aiKey, afCost, aRetNode
 // pdb locals: pBuckHead, pcurrent, pprev
 int TeleportDoorSearch::InsertOrUpdateNode(void* aiKey, float afCost, AStarNode<ParentSpaceNode, TeleportLink>*& aRetNode)
 {
-    AStarNodeTD** pBucketHead = (AStarNodeTD**)((char*)this + 0x14) + reinterpret_cast<FUN_00996840_shell*>(reinterpret_cast<char*>(this) + 0x14)->AStarNodeMap_GetBucketIndex(reinterpret_cast<unsigned int>(aiKey));
+    AStarNodeTD** pBucketHead = (AStarNodeTD**)((char*)this + 0x14) + reinterpret_cast<AStarNodeMap_GetBucketIndex_Class*>(reinterpret_cast<char*>(this) + 0x14)->AStarNodeMap_GetBucketIndex(reinterpret_cast<unsigned int>(aiKey));
     if (*pBucketHead)
     {
         if ((*pBucketHead)->uiKey == reinterpret_cast<unsigned int>(aiKey))
@@ -172,7 +176,7 @@ int TeleportDoorSearch::InsertOrUpdateNode(void* aiKey, float afCost, AStarNode<
             if ((*pBucketHead)->m_fPathingCostCur > afCost)
             {
                 reinterpret_cast<AStarNodeTD*&>(aRetNode) = *pBucketHead;
-                reinterpret_cast<FUN_006f4430_shell*>(reinterpret_cast<char*>(this) + 0x1ff4)->UnlinkFromList(reinterpret_cast<AStarNodeTD*&>(aRetNode));
+                reinterpret_cast<UnlinkFromList_Class*>(reinterpret_cast<char*>(this) + 0x1ff4)->UnlinkFromList(reinterpret_cast<AStarNodeTD*&>(aRetNode));
                 (reinterpret_cast<AStarNodeTD*&>(aRetNode))->m_fPathingCostCur = afCost;
                 return 1;
             }
@@ -194,7 +198,7 @@ int TeleportDoorSearch::InsertOrUpdateNode(void* aiKey, float afCost, AStarNode<
                     if (pcurrent->m_fPathingCostCur > afCost)
                     {
                         reinterpret_cast<AStarNodeTD*&>(aRetNode) = pcurrent;
-                        reinterpret_cast<FUN_006f4430_shell*>(reinterpret_cast<char*>(this) + 0x1ff4)->UnlinkFromList(reinterpret_cast<AStarNodeTD*&>(aRetNode));
+                        reinterpret_cast<UnlinkFromList_Class*>(reinterpret_cast<char*>(this) + 0x1ff4)->UnlinkFromList(reinterpret_cast<AStarNodeTD*&>(aRetNode));
                         (reinterpret_cast<AStarNodeTD*&>(aRetNode))->m_fPathingCostCur = afCost;
                         return 1;
                     }
@@ -208,7 +212,7 @@ int TeleportDoorSearch::InsertOrUpdateNode(void* aiKey, float afCost, AStarNode<
             }
         }
     }
-    reinterpret_cast<AStarNodeTD*&>(aRetNode) = reinterpret_cast<FUN_006f4340_shell*>(reinterpret_cast<char*>(this) + 4)->ProcessAndReturnValue_006f4340();
+    reinterpret_cast<AStarNodeTD*&>(aRetNode) = reinterpret_cast<AllocateSearchNode_Class*>(reinterpret_cast<char*>(this) + 4)->AllocateSearchNode();
     (reinterpret_cast<AStarNodeTD*&>(aRetNode))->uiKey = reinterpret_cast<unsigned int>(aiKey);
     (reinterpret_cast<AStarNodeTD*&>(aRetNode))->m_fPathingCostCur = afCost;
     (reinterpret_cast<AStarNodeTD*&>(aRetNode))->pNext = *pBucketHead;
@@ -249,16 +253,16 @@ bool DoorSearchInit::TeleportDoorSearch_BuildNodePath(PathingLocation* aStartLoc
 {
     StartLocation = *aStartLocation;
     void* a;
-    if (aStartLocation->FUN_00441110())
+    if (aStartLocation->GetMinLevel_00441110())
     {
-        reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x2058)->world = aStartLocation->FUN_00441110();
+        reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x2058)->world = aStartLocation->GetMinLevel_00441110();
         reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x2058)->exterior = true;
         reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x2058)->cell = 0;
         a = reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x2058)->world;
     }
-    else if (aStartLocation->FUN_006dd4f0())
+    else if (aStartLocation->GetCell())
     {
-        reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x2058)->cell = aStartLocation->FUN_006dd4f0();
+        reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x2058)->cell = aStartLocation->GetCell();
         reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x2058)->exterior = false;
         reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x2058)->world = 0;
         a = reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x2058)->cell;
@@ -272,22 +276,22 @@ bool DoorSearchInit::TeleportDoorSearch_BuildNodePath(PathingLocation* aStartLoc
     DoorLockDisposition = aDisposition;
     if (Restrictions != 3)
     {
-        if (aGoalLocation->FUN_00441110())
+        if (aGoalLocation->GetMinLevel_00441110())
         {
-            world = aGoalLocation->FUN_00441110();
+            world = aGoalLocation->GetMinLevel_00441110();
             GoalNode = true;
             cell = 0;
         }
-        else if (aGoalLocation->FUN_006dd4f0())
+        else if (aGoalLocation->GetCell())
         {
-            cell = aGoalLocation->FUN_006dd4f0();
+            cell = aGoalLocation->GetCell();
             GoalNode = false;
             world = 0;
         }
     }
     pLockData = static_cast<const PathingActorData*>(apLockData);
-    apRetPath->start = aStartLocation->FUN_005c3420();
-    apRetPath->finish = aGoalLocation->FUN_005c3420();
+    apRetPath->start = aStartLocation->GetLocation_005c3420();
+    apRetPath->finish = aGoalLocation->GetLocation_005c3420();
     AStarSearch_ParentSpaceNode_TeleportLink_AddStartNode(a, reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x2058), 1.0f);
     if (!FindPath(apRetPath, &apRetPath->sub, true))
         return false;

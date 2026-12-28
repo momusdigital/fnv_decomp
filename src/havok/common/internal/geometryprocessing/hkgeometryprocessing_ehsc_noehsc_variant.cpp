@@ -6,29 +6,29 @@
 // src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/hkgeometryprocessing.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010d9fc4;
-struct FUN_00dee620
+extern int IFunction_VhkVector4_vtable;
+struct hkGeometryProcessing_IFunction_hkVector4_float
 {
     void* m_pVTable;
-    __thiscall FUN_00dee620(int testFlag);
+    __thiscall hkGeometryProcessing_IFunction_hkVector4_float(int testFlag);
 };
-extern "C" void __cdecl hkVector4_ProcessEntries_00dedf10(void*, void*, void*, void*, int, int);
+extern "C" void __cdecl S_generateRandomDistribution(void*, void*, void*, void*, int, int);
 void __cdecl hkGeometryProcessing_generateRandomDistribution(void* first, void* second, void* third, void* fourth);
-struct FUN_00dee6b0_Class
+struct GetUnk04_Class
 {
     int unk00;
     float unk04;
     float GetUnk04(int testFlag);
 };
-extern int DAT_010cd664;
+extern int Collector_vtable;
 #include "../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../include/hkMemoryRouter.h"
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-struct FUN_00dee6c0_cls
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector
 {
     int m_vptr;
 
-    FUN_00dee6c0_cls* FUN_00dee6c0(unsigned char acFlags);
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector* ScalarDeletingDestructor(unsigned char acFlags);
 };
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
@@ -95,10 +95,10 @@ struct hkVector4
         return dot3(*this);
     }
 };
-extern const hkVector4 DAT_010c7160;
+extern const hkVector4 kFloat_0;
 float __cdecl hkVector4_GetPointSegmentSquaredDistance(const hkVector4& a, const hkVector4& b, const hkVector4& c, float* out);
-extern __m128 DAT_010c71d0;
-struct FUN_00dee640_cls
+extern __m128 kVectorHalf;
+struct UpdateNearestDistance_Class
 {
     int unk00;
     int unk04;
@@ -112,7 +112,7 @@ struct FUN_00dee640_cls
     void* m_pTag30;
     float UpdateNearestDistance(void* pair);
 };
-extern __m128 DAT_01267e30;
+extern __m128 g_vZero_01267e30;
 struct Vertex
 {
     unsigned int unk00;
@@ -201,9 +201,9 @@ struct Sub08_cls
 };
 struct Sub20_cls
 {
-    Triangle* UpdateFields_00e241a0(Triangle* node);
+    Triangle* allocate(Triangle* node);
 };
-struct FUN_00e19200_cls
+struct hkgpMesh
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -216,8 +216,8 @@ extern "C"
     __m128 _mm_and_ps(__m128, __m128);
     __m128 _mm_setr_ps(float, float, float, float);
 }
-extern __m128 DAT_01017d10;
-extern float DAT_01011d78;
+extern __m128 absMask_01017d10;
+extern float g_fZeroE36120_01011d78;
 struct CubeVector
 {
     __m128 lanes;
@@ -236,7 +236,7 @@ struct CubeVector
     __forceinline int longestAxis() const
     {
         CubeVector magnitude;
-        magnitude.lanes = _mm_and_ps(lanes, DAT_01017d10);
+        magnitude.lanes = _mm_and_ps(lanes, absMask_01017d10);
         const float* p = (const float*)&magnitude.lanes;
         if (p[0] < p[1])
             return p[1] < p[2] ? 2 : 1;
@@ -254,18 +254,18 @@ struct CubeBox
     __forceinline void center(CubeVector& dst) const
     {
         dst.sum(lower, upper);
-        dst.scale(DAT_010c71d0);
+        dst.scale(kVectorHalf);
     }
     __forceinline void extent(CubeVector& dst) const
     {
         dst.difference(upper, lower);
-        dst.scale(DAT_010c71d0);
+        dst.scale(kVectorHalf);
     }
 };
 void __cdecl Hkgeometryprocessing_GetCubeBoundsFromLargestExtent(CubeBox* box);
 #include <math.h>
-extern const float DAT_0104da4c = 1.1920928955078125e-7f;
-extern float DAT_0104da48;
+extern const float LC_EPS = 1.1920928955078125e-7f;
+extern float g_D2E9B0MaxDistance_0104da48;
 extern "C" __m128 _mm_sqrt_ss(__m128);
 extern "C" __m128 _mm_set_ps1(float);
 extern "C" __m128 _mm_load_ss(const float*);

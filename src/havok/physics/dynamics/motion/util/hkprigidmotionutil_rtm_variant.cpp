@@ -6,7 +6,7 @@
 // Keep this unit's original SSE intrinsic type: the SDK union's byte arrays
 // trigger VC9 /GS parameter copies and change the generated game code.
 #define _INCLUDED_MM2
-// Exe 0x00d28a30 FUN_00d28a30: retain LocalM128; the CRT extent is 3592 bytes versus 3580 in the exe.
+// Exe 0x00d28a30 hkRigidMotionUtilApplyForcesAndStep: retain LocalM128; the CRT extent is 3592 bytes versus 3580 in the exe.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -68,7 +68,7 @@ static __forceinline LocalM128 broadcast(float f)
     LocalM128 v = _mm_load_ss(&f);
     return _mm_shuffle_ps(v, v, 0);
 }
-extern const LocalM128 DAT_010ec7f0;
+extern const LocalM128 ones_010ec7f0;
 
 struct OutputHeader
 {
@@ -97,7 +97,7 @@ struct TargetItem
 };
 
 // @fnv 0x00d29830
-// src: COMMUNITY 0x00d29830
+// src: XBOX_RETAIL_PDB 0x00d29830
 // pdb: hkRigidMotionUtilApplyForcesAndBuildAccumulators | hkpRigidMotionUtil.obj | retail, upstream name already matches, high
 // pdb params: info, motions, numMotions, motionOffset, accumulatorsOut
 // pdb locals: i, assertBuf, ostr
@@ -136,7 +136,7 @@ TargetItem* __cdecl hkRigidMotionUtilApplyForcesAndBuildAccumulators(hkStepInfo*
 
                 float ldt = (info->m_startTime - sub->m_kSweptTransform.m_centerOfMass0.w) * sub->m_kSweptTransform.m_vCenterOfMass1.w;
                 LocalM128 dtv = broadcast(ldt);
-                LocalM128 inv_dt = _mm_sub_ps(DAT_010ec7f0, dtv);
+                LocalM128 inv_dt = _mm_sub_ps(ones_010ec7f0, dtv);
                 last[-3].vector = _mm_add_ps(_mm_mul_ps(inv_dt, sub->m_kSweptTransform.m_centerOfMass0.m_vComponents), _mm_mul_ps(dtv, sub->m_kSweptTransform.m_vCenterOfMass1.m_vComponents));
 
                 LocalM128 v = item->m_kAngularVelocity.m_vComponents;
@@ -174,7 +174,7 @@ TargetItem* __cdecl hkRigidMotionUtilApplyForcesAndBuildAccumulators(hkStepInfo*
 
                 float ldt = (info->m_startTime - item->m_kMotionState.m_kSweptTransform.m_centerOfMass0.w) * item->m_kMotionState.m_kSweptTransform.m_vCenterOfMass1.w;
                 LocalM128 dtv = broadcast(ldt);
-                LocalM128 inv_dt = _mm_sub_ps(DAT_010ec7f0, dtv);
+                LocalM128 inv_dt = _mm_sub_ps(ones_010ec7f0, dtv);
                 last[-3].vector = _mm_add_ps(_mm_mul_ps(inv_dt, item->m_kMotionState.m_kSweptTransform.m_centerOfMass0.m_vComponents), _mm_mul_ps(dtv, item->m_kMotionState.m_kSweptTransform.m_vCenterOfMass1.m_vComponents));
 
                 last[-5].vector = item->m_kAngularVelocity.m_vComponents;
@@ -248,16 +248,16 @@ typedef unsigned int hkUint32;
 typedef long hkLong;
 
 // zeroElement, the identity transform.
-extern const hkReal DAT_010c7948[];
-extern const double DAT_010ce4b0;
-extern const double DAT_010ce4a8;
-extern const double DAT_010ce4a0;
-extern const double DAT_010ce498;
-extern const double DAT_010ce488;
-extern const hkQuadReal DAT_010cbf80;
-extern const hkUint32 DAT_01017d10[4];
-extern const hkUint32 DAT_010cbf90[4][4];
-extern const hkQuadReal DAT_01268370[4];
+extern const hkReal g_afByteToFloatTable[];
+extern const double kDouble_0p405285;
+extern const double kDouble_0p822948;
+extern const double kDouble_0p130529;
+extern const double kDouble_0p044408;
+extern const double kDouble_0p00859375;
+extern const hkQuadReal kReleaseVelocityLimit;
+extern const hkUint32 absMask_01017d10[4];
+extern const hkUint32 kZeroElementMaskTable[4][4];
+extern const hkQuadReal g_kIdentityTransformC8C[4];
 
 typedef const hkSimdReal& hkSimdRealParameter;
 
@@ -303,7 +303,7 @@ class Vector4Comparison
 // Retain the original inline implementations against the shared class declarations.
 __forceinline QuantizedFloat8::operator float() const
 {
-    return ApplyAccumulatorsPrivate::DAT_010c7948[*reinterpret_cast<const unsigned char*>(this)];
+    return ApplyAccumulatorsPrivate::g_afByteToFloatTable[*reinterpret_cast<const unsigned char*>(this)];
 }
 
 __forceinline hkSimdReal::hkSimdReal(const LocalM128& x) 
@@ -393,7 +393,7 @@ __forceinline const hkVector4& hkTransform::getColumn(int x) const
 
 __forceinline const hkTransform& hkTransform::GetIdentityTransform()
 {
-    return reinterpret_cast<const hkTransform&>(ApplyAccumulatorsPrivate::DAT_01268370);
+    return reinterpret_cast<const hkTransform&>(ApplyAccumulatorsPrivate::g_kIdentityTransformC8C);
 }
 
 __forceinline LocalM128& hkVector4::getQuad()
@@ -404,7 +404,7 @@ __forceinline LocalM128& hkVector4::getQuad()
 
 __forceinline void hkVector4::zeroElement(int i)
 {
-    m_vComponents = _mm_and_ps(m_vComponents, reinterpret_cast<const LocalM128*>(ApplyAccumulatorsPrivate::DAT_010cbf90)[i]);
+    m_vComponents = _mm_and_ps(m_vComponents, reinterpret_cast<const LocalM128*>(ApplyAccumulatorsPrivate::kZeroElementMaskTable)[i]);
 }
 
 __forceinline void hkVector4::setAdd4(const hkVector4& v0, const hkVector4& v1)
@@ -453,7 +453,7 @@ __forceinline Vector4Comparison hkVector4::compareEqual4(const hkVector4& a) con
 
 __forceinline void hkVector4::setAbs4(const hkVector4& v)
 {
-    m_vComponents = _mm_and_ps(v.m_vComponents, *(const LocalM128*)&ApplyAccumulatorsPrivate::DAT_01017d10);
+    m_vComponents = _mm_and_ps(v.m_vComponents, *(const LocalM128*)&ApplyAccumulatorsPrivate::absMask_01017d10);
 }
 
 __forceinline void hkVector4::_setRotatedDir(const hkRotation& r, const hkVector4& v)
@@ -649,10 +649,10 @@ __forceinline void unPackInt32IntoQuaternion(hkUint32 ivalue, hkVector4& qout)
     b -= 0x80;
     c -= 0x80;
     d -= 0x80;
-    qout(0) = DAT_010ce488 * (hkReal)a;
-    qout(1) = DAT_010ce488 * (hkReal)b;
-    qout(2) = DAT_010ce488 * (hkReal)c;
-    qout(3) = DAT_010ce488 * (hkReal)d;
+    qout(0) = kDouble_0p00859375 * (hkReal)a;
+    qout(1) = kDouble_0p00859375 * (hkReal)b;
+    qout(2) = kDouble_0p00859375 * (hkReal)c;
+    qout(3) = kDouble_0p00859375 * (hkReal)d;
 }
 }
 
@@ -704,7 +704,7 @@ __forceinline void _stepMotionState(const hkStepInfo& info, hkVector4& linearVel
         absAng.setAbs4(angularVelocity);
 
         hkVector4 maxVel;
-        maxVel.getQuad() = DAT_010cbf80;
+        maxVel.getQuad() = kReleaseVelocityLimit;
         int mask = absLin.compareLessThan4(maxVel).GetLaneMask() & absAng.compareLessThan4(maxVel).GetLaneMask();
         mask &= linearVelocity.compareEqual4(linearVelocity).GetLaneMask() &
                 angularVelocity.compareEqual4(angularVelocity).GetLaneMask();
@@ -736,14 +736,14 @@ __forceinline void _stepMotionState(const hkStepInfo& info, hkVector4& linearVel
         __declspec(align(16)) hkQuaternion dq;
         (*reinterpret_cast<hkVector4*>(&dq)).setMul4(hkSimdReal(info.m_deltaTime * 0.5f), angularVelocity);
         const hkReal pi = 3.14159265358979f;
-        hkReal dx2 = hkReal((*reinterpret_cast<hkVector4*>(&dq)).lengthSquared3()) * DAT_010ce4b0;
+        hkReal dx2 = hkReal((*reinterpret_cast<hkVector4*>(&dq)).lengthSquared3()) * kDouble_0p405285;
 
         const hkReal maxAnglePerStep = MathUtilities::min2(0.9f, info.m_deltaTime.val() * motionState.m_maxAngularVelocity);
 
         if (dx2 <= maxAnglePerStep * maxAnglePerStep)
         {
             const hkReal dx4 = dx2 * dx2;
-            const hkReal w = 1.0f - DAT_010ce4a8 * dx2 - DAT_010ce4a0 * dx4 - DAT_010ce498 * dx2 * dx4;
+            const hkReal w = 1.0f - kDouble_0p822948 * dx2 - kDouble_0p130529 * dx4 - kDouble_0p044408 * dx2 * dx4;
             (*reinterpret_cast<hkVector4*>(&dq))(3) = w;
         }
         else
@@ -754,7 +754,7 @@ __forceinline void _stepMotionState(const hkStepInfo& info, hkVector4& linearVel
 
             dx2 = maxAnglePerStep * maxAnglePerStep;
             const hkReal dx4 = dx2 * dx2;
-            const hkReal w = 1.0f - DAT_010ce4a8 * dx2 - DAT_010ce4a0 * dx4 - DAT_010ce498 * dx2 * dx4;
+            const hkReal w = 1.0f - kDouble_0p822948 * dx2 - kDouble_0p130529 * dx4 - kDouble_0p044408 * dx2 * dx4;
             (*reinterpret_cast<hkVector4*>(&dq))(3) = w;
         }
 
@@ -866,7 +866,7 @@ static __forceinline void setReciprocal4(hkVector4& result, const hkVector4& vec
 }
 
 // @fnv 0x00d29bf0
-// src: COMMUNITY 0x00d29bf0
+// src: XBOX_RETAIL_PDB 0x00d29bf0
 // pdb: hkRigidMotionUtilApplyAccumulators | hkpRigidMotionUtil.obj | retail, upstream name already matches, high
 // pdb params: solverInfo, info, accumulators, motions, numMotions, motionOffset
 // pdb locals: integrationAngularVelocity, numInactiveFrames, angularMomentum, i, assertBuf, ostr, angVelLocalSpace, h
@@ -963,16 +963,16 @@ struct SolverInfo
     int unk110, unk114, unk118, unk11c, unk120;
     unsigned char unk124, selectFlags[2];
 };
-extern float DAT_010c7948[];
+extern float g_afByteToFloatTable[];
 
-extern const double DAT_010ce4a0 = (double)0.130529f;
-extern const double DAT_010ce498 = (double)0.044408f;
-extern const double DAT_010ce488;
+extern const double kDouble_0p130529 = (double)0.130529f;
+extern const double kDouble_0p044408 = (double)0.044408f;
+extern const double kDouble_0p00859375;
 
-extern hkVector4 DAT_01268370;
-extern hkVector4 DAT_01017d10;
-extern hkVector4 DAT_010cbf80;
-extern hkVector4 DAT_010cbfc0;
+extern hkVector4 g_kIdentityTransformC8C;
+extern hkVector4 absMask_01017d10;
+extern hkVector4 kReleaseVelocityLimit;
+extern hkVector4 g_mask;
 unsigned int __cdecl PackFloatsToUInt(hkQuaternion*);
 
 static __forceinline LocalM128 splat(float b)
@@ -986,11 +986,11 @@ static __forceinline float maxf2(float a, float b)
 }
 static __forceinline float maxVelocity(const unsigned char& index)
 {
-    return DAT_010c7948[index];
+    return g_afByteToFloatTable[index];
 }
 static __forceinline const float& maxVelocityRef(const unsigned char& index)
 {
-    return DAT_010c7948[index];
+    return g_afByteToFloatTable[index];
 }
 static __forceinline float& elem(hkVector4& v, int i)
 {
@@ -1009,9 +1009,9 @@ static __forceinline bool validVelocities(hkpMotion* motion)
 {
     const hkVector4& l = motion->m_kTranslationalVelocity;
     const hkVector4& a = motion->m_kAngularVelocity;
-    LocalM128 fMinimumInputValue = DAT_010cbf80.m_vComponents;
-    int bits = _mm_movemask_ps(_mm_cmplt_ps(_mm_and_ps(l.m_vComponents, DAT_01017d10.m_vComponents), fMinimumInputValue));
-    bits &= _mm_movemask_ps(_mm_cmplt_ps(_mm_and_ps(a.m_vComponents, DAT_01017d10.m_vComponents), fMinimumInputValue));
+    LocalM128 fMinimumInputValue = kReleaseVelocityLimit.m_vComponents;
+    int bits = _mm_movemask_ps(_mm_cmplt_ps(_mm_and_ps(l.m_vComponents, absMask_01017d10.m_vComponents), fMinimumInputValue));
+    bits &= _mm_movemask_ps(_mm_cmplt_ps(_mm_and_ps(a.m_vComponents, absMask_01017d10.m_vComponents), fMinimumInputValue));
     bits &= _mm_movemask_ps(_mm_cmpeq_ps(l.m_vComponents, l.m_vComponents));
     bits &= _mm_movemask_ps(_mm_cmpeq_ps(a.m_vComponents, a.m_vComponents));
     return (bits & 7) == 7;
@@ -1030,7 +1030,7 @@ static __forceinline void clampVelocities(hkpMotion* motion)
         float inverse = 1.0f / (float)sqrt(linearSquare);
         (*reinterpret_cast<LocalM128*>(&motion->m_kTranslationalVelocity)) = _mm_mul_ps(splat(inverse * maxVelocity(*reinterpret_cast<const unsigned char*>(&s->m_maxLinearVelocity))), linear);
         if (linearSquare != linearSquare)
-            (*reinterpret_cast<LocalM128*>(&motion->m_kTranslationalVelocity)) = DAT_01268370.m_vComponents;
+            (*reinterpret_cast<LocalM128*>(&motion->m_kTranslationalVelocity)) = g_kIdentityTransformC8C.m_vComponents;
     }
     if (angularSquare > maxAngularSquare || angularSquare != angularSquare)
     {
@@ -1038,7 +1038,7 @@ static __forceinline void clampVelocities(hkpMotion* motion)
         (*reinterpret_cast<LocalM128*>(&motion->m_kAngularVelocity)) =
             _mm_mul_ps(splat(inverse * maxVelocity(*reinterpret_cast<const unsigned char*>(&s->m_maxAngularVelocity))), (*reinterpret_cast<LocalM128*>(&motion->m_kAngularVelocity)));
         if (angularSquare != angularSquare)
-            (*reinterpret_cast<LocalM128*>(&motion->m_kAngularVelocity)) = DAT_01268370.m_vComponents;
+            (*reinterpret_cast<LocalM128*>(&motion->m_kAngularVelocity)) = g_kIdentityTransformC8C.m_vComponents;
     }
 }
 static __forceinline float minf2(float a, float b)
@@ -1065,8 +1065,8 @@ static __forceinline void integrateMotion(hkpMotion* motion, const hkStepInfo* s
     hkMotionState* s = &motion->m_kMotionState;
     if (!validVelocities(motion))
     {
-        (*reinterpret_cast<LocalM128*>(&motion->m_kTranslationalVelocity)) = DAT_01268370.m_vComponents;
-        (*reinterpret_cast<LocalM128*>(&motion->m_kAngularVelocity)) = DAT_01268370.m_vComponents;
+        (*reinterpret_cast<LocalM128*>(&motion->m_kTranslationalVelocity)) = g_kIdentityTransformC8C.m_vComponents;
+        (*reinterpret_cast<LocalM128*>(&motion->m_kAngularVelocity)) = g_kIdentityTransformC8C.m_vComponents;
     }
     s->m_kSweptTransform.m_centerOfMass0.m_vComponents = s->m_kSweptTransform.m_vCenterOfMass1.m_vComponents;
     elem(s->m_kSweptTransform.m_centerOfMass0, 3) = step->m_startTime;
@@ -1092,8 +1092,8 @@ static __forceinline void integrateMotion(hkpMotion* motion, const hkStepInfo* s
     if (halfSquare <= limitSquare)
     {
         float fourth = halfSquare * halfSquare;
-        angle.w = (float)((1.0 - ((double)0.822948f) * halfSquare - DAT_010ce4a0 * fourth) -
-                          (halfSquare * DAT_010ce498) * fourth);
+        angle.w = (float)((1.0 - ((double)0.822948f) * halfSquare - kDouble_0p130529 * fourth) -
+                          (halfSquare * kDouble_0p044408) * fourth);
     }
     else
     {
@@ -1105,7 +1105,7 @@ static __forceinline void integrateMotion(hkpMotion* motion, const hkStepInfo* s
         halfSquare = limit * limit;
         float h = halfSquare;
         float fourth = h * h;
-        angle.w = (float)((1.0 - ((double)0.822948f) * h - DAT_010ce4a0 * fourth) - (h * DAT_010ce498) * fourth);
+        angle.w = (float)((1.0 - ((double)0.822948f) * h - kDouble_0p130529 * fourth) - (h * kDouble_0p044408) * fourth);
     }
     rotation.setMul(*reinterpret_cast<const hkQuaternion*>(&angle), rotation);
     reinterpret_cast<hkVector4*>(&rotation)->hkQuaternion_normalize();
@@ -1138,10 +1138,10 @@ static __forceinline bool rotationMoved(hkpMotion* motion, const DeactivationCla
 {
     unsigned int packed = motion->m_deactivationRefOrientation[which];
     hkVector4 previous;
-    previous.x = (float)(((int)(packed & 255) - 128) * DAT_010ce488);
-    previous.y = (float)(((int)((packed >> 8) & 255) - 128) * DAT_010ce488);
-    previous.z = (float)(((int)((packed >> 16) & 255) - 128) * DAT_010ce488);
-    previous.w = (float)(DAT_010ce488 * (float)((int)(packed >> 24) - 128));
+    previous.x = (float)(((int)(packed & 255) - 128) * kDouble_0p00859375);
+    previous.y = (float)(((int)((packed >> 8) & 255) - 128) * kDouble_0p00859375);
+    previous.z = (float)(((int)((packed >> 16) & 255) - 128) * kDouble_0p00859375);
+    previous.w = (float)(kDouble_0p00859375 * (float)((int)(packed >> 24) - 128));
     LocalM128 difference = _mm_sub_ps(previous.q(), (*reinterpret_cast<const LocalM128*>(&motion->m_kMotionState.m_kSweptTransform.m_rotation1)));
     difference = _mm_mul_ps(difference, difference);
     LocalM128 pair = _mm_add_ps(_mm_shuffle_ps(difference, difference, 0x4e), difference);
@@ -1178,7 +1178,7 @@ struct MotionList
 };
 
 // @fnv 0x00d28a30
-// src: XBOX_PDB 0x00d28a30
+// src: XBOX_RETAIL_PDB 0x00d28a30
 // pdb: hkRigidMotionUtilApplyForcesAndStep | hkpRigidMotionUtil.obj | retail, upstream name already matches, high
 // pdb params: solverInfo, info, deltaVel, motions, numMotions, motionOffset
 // pdb locals: numInactiveFrames, i, angularMomentum, h
@@ -1259,7 +1259,7 @@ extern "C" int __cdecl hkRigidMotionUtilApplyForcesAndStep(Ref<const SolverInfo>
                                      (unsigned short)(motion->m_deactivationNumInactiveFrames[which] & 127))
                     << 7;
                 hkVector4 center = *(hkVector4*)&motion->m_kMotionState.m_kSweptTransform.m_vCenterOfMass1;
-                reference->quad = _mm_and_ps(center.q(), DAT_010cbfc0.m_vComponents);
+                reference->quad = _mm_and_ps(center.q(), g_mask.m_vComponents);
                 motion->m_deactivationRefOrientation[which] = PackFloatsToUInt(rotation);
             }
             else

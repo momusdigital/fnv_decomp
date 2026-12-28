@@ -37,7 +37,7 @@ struct Entries
 };
 struct Owner
 {
-    void ProcessEntries_00d69c10(void* item);
+    void AddWorld(void* item);
 };
 struct View
 {
@@ -49,53 +49,55 @@ struct View
     int unk14;
     int unk18;
     Entries* entries;
-    void ProcessEntries_00d69f60();
+    void hkpRigidBodyCentreOfMassViewer_init();
 };
-// Iterates entries and calls FUN_00d69c10 on each item via the owner at this-8.
+// Iterates entries and calls AddWorld on each item via the owner at this-8.
 // @fnv 0x00d69f60
-// src: GUESS 0x00d69f60 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d69f60
 // pdb: hkpRigidBodyCentreOfMassViewer::init | hkpRigidBodyCentreOfMassViewer.obj | retail, vtable slot, high
-void View::ProcessEntries_00d69f60()
+void View::hkpRigidBodyCentreOfMassViewer_init()
 {
     if (entries)
     {
         for (int i = 0; i < entries->count; ++i)
-            reinterpret_cast<Owner*>(reinterpret_cast<char*>(this) - 8)->ProcessEntries_00d69c10(entries->items[i]);
+            reinterpret_cast<Owner*>(reinterpret_cast<char*>(this) - 8)->AddWorld(entries->items[i]);
     }
 }
 
 struct Target
 {
-    void ProcessEntries_00d69c10();
+    void AddWorld();
 };
-struct FUN_00d69fb0_cls
+struct hkpPhysicsContextWorldListener_View
 {
     void CallTargetMethod();
 };
-// Calls FUN_00d69c10 on the Target object located 0x20 bytes before this.
+// Calls AddWorld on the Target object located 0x20 bytes before this.
 // @fnv 0x00d69fb0
-void FUN_00d69fb0_cls::CallTargetMethod()
+// src: XBOX_RETAIL_PDB 0x00d69fb0
+void hkpPhysicsContextWorldListener_View::CallTargetMethod()
 {
-    ((Target*)((char*)this - 0x20))->ProcessEntries_00d69c10();
+    ((Target*)((char*)this - 0x20))->AddWorld();
 }
 
 
 
-struct S_00d69fc0_Item;
+struct hkpRigidBodyCentreOfMassViewer_Item;
 
-struct S_00d69fc0
+struct hkpRigidBodyCentreOfMassViewer
 {
     int unk00;
     int unk04;
-    hkArrayBase<S_00d69fc0_Item*> m_items;
-    void RemoveItem(S_00d69fc0_Item* item);
+    hkArrayBase<hkpRigidBodyCentreOfMassViewer_Item*> m_items;
+    void RemoveItem(hkpRigidBodyCentreOfMassViewer_Item* item);
 };
 
 // Finds item in m_items and, if present, removes it by index.
 // @fnv 0x00d69fc0
+// src: XBOX_DEBUG_PDB 0x00d69fc0
 // pdb: hkpRigidBodyCentreOfMassViewer::entityRemovedCallback | hkpRigidBodyCentreOfMassViewer.obj | debug, vtable slot, medium
 // pdb params: entity
-void S_00d69fc0::RemoveItem(S_00d69fc0_Item* item)
+void hkpRigidBodyCentreOfMassViewer::RemoveItem(hkpRigidBodyCentreOfMassViewer_Item* item)
 {
     int index = m_items.indexOf(item);
     if (index >= 0)
@@ -158,7 +160,7 @@ class D6A140Object : public D6A140ReferencedObject, public D6A140Interface
 
 // Allocates a D6A140Object with the given info and returns it as a D6A140Interface pointer.
 // @fnv 0x00d6a140
-// src: XBOX_RETAIL_PDB 0x00d6a140 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00d6a140
 // pdb: hkpRigidBodyCentreOfMassViewer::create | hkpRigidBodyCentreOfMassViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
 D6A140Interface* __cdecl hkpRigidBodyCentreOfMassViewer_create(const void* contexts)
@@ -169,12 +171,12 @@ D6A140Interface* __cdecl hkpRigidBodyCentreOfMassViewer_create(const void* conte
 extern void* hkpRigidBodyCentreOfMassViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01269020 (old: DAT_01269020)
 // @fnv 0x00d6a1a0
 // src: GUESS 0x00d6a1a0 (confidence: low)
-void* __cdecl Object_GetDAT_01269020_00d6a1a0()
+void* __cdecl Object_GethkpRigidBodyCentreOfMassViewer_m_tag_00d6a1a0()
 {
     return hkpRigidBodyCentreOfMassViewer_m_tag;
 }
 
-namespace fnv_00d6a1f0 {
+namespace fnv_DestroyOwner {
 struct Allocator
 {
     virtual void A();
@@ -196,7 +198,7 @@ struct Owner
 };
 Owner::~Owner()
 {}
-// Runs the Owner destructor, and if flags has bit 0 set, frees this object through the allocator obtained from FUN_00c85750 using unk04 as size; returns this.
+// Runs the Owner destructor, and if flags has bit 0 set, frees this object through the allocator obtained from hkMemoryRouter_getInstance using unk04 as size; returns this.
 // @fnv 0x00d6a1f0
 // pdb: hkpRigidBodyCentreOfMassViewer::`scalar deleting destructor' | hkpRigidBodyCentreOfMassViewer.obj | retail, vtable slot, high
 void* Owner::DestroyOwner(unsigned int flags)
@@ -212,7 +214,7 @@ void* Owner::DestroyOwner(unsigned int flags)
     return this;
 }
 Owner force_vtable;
-}  // namespace fnv_00d6a1f0
+}  // namespace fnv_DestroyOwner
 
 // AttachAndDispatch: thiscall, one stack parameter (ArgOwner*).
 
@@ -274,7 +276,7 @@ struct ArgOwner
     void Detach(void* p);
 };
 
-struct FUN_00d69b20_cls
+struct AttachAndDispatch_Class
 {
     int unk00;
     int unk04;
@@ -296,7 +298,7 @@ struct FUN_00d69b20_cls
 // @fnv 0x00d69b20
 // pdb: hkpRigidBodyCentreOfMassViewer::removeWorld | hkpRigidBodyCentreOfMassViewer.obj | retail, object-file run extension, low
 // pdb params: world
-void FUN_00d69b20_cls::AttachAndDispatch(ArgOwner* apOwner)
+void AttachAndDispatch_Class::AttachAndDispatch(ArgOwner* apOwner)
 {
     apOwner->Attach(this != 0 ? (void*)&m_28 : 0);
     apOwner->Detach(this != 0 ? (void*)&m_2c : 0);
@@ -329,42 +331,42 @@ void FUN_00d69b20_cls::AttachAndDispatch(ArgOwner* apOwner)
     }
 }
 
-namespace fnv_00d69fa0 {
+namespace fnv_worldRemovedCallback {
 class SpawnedObject;
 
-class FUN_00d69b20_cls
+class AttachAndDispatch_Class
 {
   public:
-    void FUN_00d69b20_target();
+    void AttachAndDispatch_target();
 };
 
-class FUN_00d69fa0_cls
+class hkpPhysicsContextWorldListener
 {
   public:
-    void ForwardCall_00d69fa0();
+    void worldRemovedCallback();
 };
 
 // @fnv 0x00d69fa0
-// src: GUESS 0x00d69fa0 (confidence: low)
-void FUN_00d69fa0_cls::ForwardCall_00d69fa0()
+// src: XBOX_RETAIL_PDB 0x00d69fa0
+void hkpPhysicsContextWorldListener::worldRemovedCallback()
 {
-    ((FUN_00d69b20_cls*)((char*)this - 0x20))->FUN_00d69b20_target();
+    ((AttachAndDispatch_Class*)((char*)this - 0x20))->AttachAndDispatch_target();
 }
-}  // namespace fnv_00d69fa0
+}  // namespace fnv_worldRemovedCallback
 
-extern const char str_0102f13c[];
-extern const char DAT_010ccf7c[];
-extern const char DAT_010d22a8[];
-extern const char DAT_010d2288[];
-extern const char DAT_010d2278[];
-extern const char DAT_010d225c[];
-extern const char DAT_010d224c[];
-struct FUN_00ddccb0
+extern const char hkpEntityListener_vtable[];
+extern const char hkpWorldPostSimulationListener_vtable[];
+extern const char hkpRigidBodyCentreOfMassViewer_vtable_010d22a8[];
+extern const char hkpRigidBodyCentreOfMassViewer_vtable_010d2288[];
+extern const char hkpRigidBodyCentreOfMassViewer_vtable_010d2278[];
+extern const char hkpRigidBodyCentreOfMassViewer_vtable_010d225c[];
+extern const char hkpRigidBodyCentreOfMassViewer_vtable[];
+struct hkpWorldViewerBase_Class
 {
     void* unk00;
-    FUN_00ddccb0(void* contexts);
+    hkpWorldViewerBase_Class(void* contexts);
 };
-struct FUN_00d6a040 : FUN_00ddccb0
+struct hkpRigidBodyCentreOfMassViewer_View : hkpWorldViewerBase_Class
 {
     void* unk04;
     void* unk08;
@@ -380,20 +382,21 @@ struct FUN_00d6a040 : FUN_00ddccb0
     volatile unsigned int unk30;
     volatile unsigned int unk34;
     volatile unsigned int unk38;
-    FUN_00d6a040(void* contexts);
+    hkpRigidBodyCentreOfMassViewer_View(void* contexts);
 };
 // @fnv 0x00d6a040
+// src: XBOX_RETAIL_PDB 0x00d6a040
 // pdb: hkpRigidBodyCentreOfMassViewer::hkpRigidBodyCentreOfMassViewer | hkpRigidBodyCentreOfMassViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
-FUN_00d6a040::FUN_00d6a040(void* contexts) : FUN_00ddccb0(contexts)
+hkpRigidBodyCentreOfMassViewer_View::hkpRigidBodyCentreOfMassViewer_View(void* contexts) : hkpWorldViewerBase_Class(contexts)
 {
-    unk28 = (void*)str_0102f13c;
-    unk2c = (void*)DAT_010ccf7c;
-    unk00 = (void*)DAT_010d22a8;
-    unk08 = (void*)DAT_010d2288;
-    unk20 = (void*)DAT_010d2278;
-    unk28 = (void*)DAT_010d225c;
-    unk2c = (void*)DAT_010d224c;
+    unk28 = (void*)hkpEntityListener_vtable;
+    unk2c = (void*)hkpWorldPostSimulationListener_vtable;
+    unk00 = (void*)hkpRigidBodyCentreOfMassViewer_vtable_010d22a8;
+    unk08 = (void*)hkpRigidBodyCentreOfMassViewer_vtable_010d2288;
+    unk20 = (void*)hkpRigidBodyCentreOfMassViewer_vtable_010d2278;
+    unk28 = (void*)hkpRigidBodyCentreOfMassViewer_vtable_010d225c;
+    unk2c = (void*)hkpRigidBodyCentreOfMassViewer_vtable;
     unk30 = 0;
     unk34 = 0;
     unk38 = 0x80000000u;
@@ -405,7 +408,7 @@ class RegistryOwner
     void* Register(const char* viewerName, void (*creationFunction)());
 };
 
-extern RegistryOwner* DAT_01269cd0;
+extern RegistryOwner* hkProcessFactory_registerProcess_01269cd0;
 extern void* hkpRigidBodyCentreOfMassViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01269020 (old: DAT_01269020)
 
 extern void hkpRigidBodyCentreOfMassViewer_create();
@@ -415,7 +418,7 @@ extern void hkpRigidBodyCentreOfMassViewer_create();
 // pdb: hkpRigidBodyCentreOfMassViewer::registerViewer | hkpRigidBodyCentreOfMassViewer.obj | retail, string-set bridge, high
 void hkpRigidBodyCentreOfMassViewer_registerViewer()
 {
-    hkpRigidBodyCentreOfMassViewer_m_tag = DAT_01269cd0->Register("Center of Mass", hkpRigidBodyCentreOfMassViewer_create);
+    hkpRigidBodyCentreOfMassViewer_m_tag = hkProcessFactory_registerProcess_01269cd0->Register("Center of Mass", hkpRigidBodyCentreOfMassViewer_create);
 }
 
 struct DwordList
@@ -440,7 +443,7 @@ GlobalHolder* __cdecl hkMemoryRouter_getInstance();
 extern "C" void _ReadWriteBarrier(void);
 void __cdecl ResizeAudioStream(void* mem, void* array, unsigned int sizeElem);
 
-struct FUN_00d6a000_cls
+struct entityAddedCallback_Class
 {
     int unk00;
     int unk04;
@@ -451,10 +454,11 @@ struct FUN_00d6a000_cls
 
 // Appends aValue to the DwordList, growing it via ResizeAudioStream when full, then increments the element count.
 // @fnv 0x00d6a000
+// src: XBOX_RETAIL_PDB 0x00d6a000
 // pdb: hkpRigidBodyCentreOfMassViewer::entityAddedCallback | hkpRigidBodyCentreOfMassViewer.obj | retail, vtable slot, high
 // pdb params: entity
 // pdb locals: rigidBody
-void FUN_00d6a000_cls::AppendDword(unsigned int entity)
+void entityAddedCallback_Class::AppendDword(unsigned int entity)
 {
     DwordList* list = &m_kNode;
     GlobalHolder* pAllocHolder = fnvc_adapt::hkMemoryRouter_getInstance();
@@ -470,7 +474,7 @@ void FUN_00d6a000_cls::AppendDword(unsigned int entity)
     list->m_iArrayLength++;
 }
 
-namespace fnv_00d6a0a0 {
+namespace fnv_hkpRigidBodyCentreOfMassViewer {
 struct Allocator
 {
     virtual void Vfn00();
@@ -577,17 +581,18 @@ struct Base2C
     {}
 };
 
-struct FUN_00d6a0a0 : Base00, Base08, Base20, Base28, Base2C
+struct hkpRigidBodyCentreOfMassViewer_Class : Base00, Base08, Base20, Base28, Base2C
 {
     Array unk30;
-    virtual ~FUN_00d6a0a0();
+    virtual ~hkpRigidBodyCentreOfMassViewer_Class();
     void AttachAndDispatch(void* item) throw();
 };
 
 // Destructor: iterates the Source's unk70 entries and calls AttachAndDispatch on each pointer in unk6C when unk24 is set.
 // @fnv 0x00d6a0a0
+// src: XBOX_RETAIL_PDB 0x00d6a0a0
 // pdb: hkpRigidBodyCentreOfMassViewer::~hkpRigidBodyCentreOfMassViewer | hkpRigidBodyCentreOfMassViewer.obj | retail, object-file gap fill, high
-FUN_00d6a0a0::~FUN_00d6a0a0()
+hkpRigidBodyCentreOfMassViewer_Class::~hkpRigidBodyCentreOfMassViewer_Class()
 {
     if (unk24)
     {
@@ -595,9 +600,9 @@ FUN_00d6a0a0::~FUN_00d6a0a0()
             AttachAndDispatch(unk24->unk6C[i]);
     }
 }
-}  // namespace fnv_00d6a0a0
+}  // namespace fnv_hkpRigidBodyCentreOfMassViewer
 
-// Exe 0x00d69d00 FUN_00d69d00: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d69d00 postSimulationCallback: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct
@@ -613,14 +618,14 @@ extern "C" LocalM128 _mm_load_ss(const float*);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 extern "C" unsigned __int64 __rdtsc(void);
 
-extern "C" void*(__stdcall* DAT_00fdf044)(unsigned long);
+extern "C" void*(__stdcall* g_pfnTlsGetValue)(unsigned long);
 
-extern unsigned int DAT_0126835c;
-extern float DAT_011b6194;
-extern char DAT_010d2224[];
-extern char DAT_010d2210[];
-extern char DAT_010d2200[];
-extern char DAT_010c41f8[];
+extern unsigned int g_pMonitorStream_0126835c;
+extern float g_fCentreOfMassViewerScale;
+extern char str_TthkpRigidBodyCentreOfMassViewer[];
+extern char str_TtgetMassAndLines[];
+extern char str_Ttdisplay3lines[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 
 extern "C" LocalM128 _mm_set_ss(float);
 extern "C" LocalM128 _mm_set_ps1(float);
@@ -647,7 +652,7 @@ struct MonStream
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 static __forceinline void monBegin(const char* tag, volatile unsigned int* stamped)
 {
-    MonStream* s = (MonStream*)TlsGetValue(DAT_0126835c);
+    MonStream* s = (MonStream*)TlsGetValue(g_pMonitorStream_0126835c);
     MonRec* c = s->cur;
     if (c < s->end)
     {
@@ -660,7 +665,7 @@ static __forceinline void monBegin(const char* tag, volatile unsigned int* stamp
 }
 static __forceinline void monEnd(const char* tag, volatile unsigned int* stamped)
 {
-    MonStream* s = (MonStream*)DAT_00fdf044(DAT_0126835c);
+    MonStream* s = (MonStream*)g_pfnTlsGetValue(g_pMonitorStream_0126835c);
     MonRec* c = s->cur;
     if (c < s->end)
     {
@@ -686,7 +691,7 @@ struct Motion
     LocalM128 axisZ;
     int m40, m44, m48, m4c, m50, m54, m58, m5c;
     LocalM128 pos;
-    float FUN_00c86430();
+    float GetMassValue_00c86430();
 };
 
 struct Body
@@ -741,9 +746,9 @@ struct COMViewer : HandlerOwner, COMViewerPart
 {
 };
 
-// For each body whose motion.FUN_00c86430() is nonzero, draws red, green and blue lines from its position along its three axes through the display handler.
+// For each body whose motion.GetMassValue_00c86430() is nonzero, draws red, green and blue lines from its position along its three axes through the display handler.
 // @fnv 0x00d69d00
-// src: XBOX_PDB 0x00d69d00
+// src: XBOX_RETAIL_PDB 0x00d69d00
 // pdb: hkpRigidBodyCentreOfMassViewer::postSimulationCallback | hkpRigidBodyCentreOfMassViewer.obj | retail, string-set bridge, high
 // pdb params: world
 // pdb locals: zAxis, xAxis, yAxis, centreOfMass
@@ -754,17 +759,17 @@ void COMViewerPart::hkpRigidBodyCentreOfMassViewer_postSimulationCallback(void* 
     {
         volatile unsigned int begin, computeEnd, displayBegin, finalEnd;
     } timers;
-    monBegin(DAT_010d2224, &timers.begin);
+    monBegin(str_TthkpRigidBodyCentreOfMassViewer, &timers.begin);
     int i = 0;
     if (count > i)
     {
         do
         {
             Body* body = items[i];
-            if (body->motion.FUN_00c86430() != 0.0f)
+            if (body->motion.GetMassValue_00c86430() != 0.0f)
             {
-                monBegin(DAT_010d2210, &timers.begin);
-                const float& scale = DAT_011b6194;
+                monBegin(str_TtgetMassAndLines, &timers.begin);
+                const float& scale = g_fCentreOfMassViewerScale;
                 struct Lines
                 {
                     LocalM128 pos, endZ, endX, endY;
@@ -774,8 +779,8 @@ void COMViewerPart::hkpRigidBodyCentreOfMassViewer_postSimulationCallback(void* 
                 axisLines.endX = makeLine(axisLines.pos, selected->motion.axisX, scale);
                 axisLines.endY = makeLine(axisLines.pos, selected->motion.axisY, scale);
                 axisLines.endZ = makeLine(axisLines.pos, selected->motion.axisZ, scale);
-                monBegin(DAT_010c41f8, &timers.computeEnd);
-                monEnd(DAT_010d2200, &timers.displayBegin);
+                monBegin(g_CFFCF0TimerEnd_010c41f8, &timers.computeEnd);
+                monEnd(str_Ttdisplay3lines, &timers.displayBegin);
                 void* id = &items[i]->idAt10;
                 static_cast<COMViewer*>(this)->handler->DisplayLine(axisLines.pos, axisLines.endX, 0xFFFF0000u, id,
                                                                     hkpRigidBodyCentreOfMassViewer_m_tag);
@@ -783,38 +788,39 @@ void COMViewerPart::hkpRigidBodyCentreOfMassViewer_postSimulationCallback(void* 
                                                                     hkpRigidBodyCentreOfMassViewer_m_tag);
                 static_cast<COMViewer*>(this)->handler->DisplayLine(axisLines.pos, axisLines.endZ, 0xFF0000FFu, id,
                                                                     hkpRigidBodyCentreOfMassViewer_m_tag);
-                monEnd(DAT_010c41f8, &timers.finalEnd);
+                monEnd(g_CFFCF0TimerEnd_010c41f8, &timers.finalEnd);
             }
             ++i;
         } while (i < count);
     }
-    monEnd(DAT_010c41f8, &timers.finalEnd);
+    monEnd(g_CFFCF0TimerEnd_010c41f8, &timers.finalEnd);
 }
 
 // MSVC adjustor thunk: the primary base occupies 0x8 bytes; both bases declare the virtual,
 // the derived class defines only its constructor, so the compiler emits the this-adjusting thunk.
 struct PrimaryBase
 {
-    virtual void FUN_00d6a1b0();
+    virtual void ScalarDeletingDestructor_00d6a1b0();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00d6a1b0();
+    virtual void ScalarDeletingDestructor_00d6a1b0();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d6a1b0
-    virtual void FUN_00d6a1b0();
+// src: EXE 0x00d6a1b0
+    virtual void ScalarDeletingDestructor_00d6a1b0();
 };
 
 Derived::Derived()
 {}
 
-// FUN_00d6a1c0 : MSVC this-adjusting thunk.
+// ScalarDeletingDestructor : MSVC this-adjusting thunk.
 //
 // The original is 8 bytes:  sub ecx, 0x28 ; jmp 0x00d6a1f0
 // That is the adjustor thunk MSVC emits for a virtual function that a
@@ -827,12 +833,12 @@ Derived::Derived()
 // function for both of them -> one adjustor per secondary base.  The first
 // base is padded to 40 bytes so the second base lands at +0x28.
 // The override is DECLARED ONLY, so the thunk is the single defined
-// function symbol carrying the name FUN_00d6a1c0, and a defined key function in the
+// function symbol carrying the name ScalarDeletingDestructor, and a defined key function in the
 // derived class makes the vftable that references the thunk be emitted here.
 struct AdjBase1
 {
     AdjBase1();
-    virtual void AdjustThisAndForward_00d6a1c0();
+    virtual void hkpEntityListener_ScalarDeletingDestructor();
     char pad[0x24];
 };
 
@@ -840,15 +846,15 @@ struct AdjBase2
 {
     AdjBase2();
 // @fnv 0x00d6a1c0
-// src: GUESS 0x00d6a1c0 (confidence: low)
-    virtual void AdjustThisAndForward_00d6a1c0();
+// src: EXE 0x00d6a1c0
+    virtual void hkpEntityListener_ScalarDeletingDestructor();
 };
 
 struct AdjOwner : AdjBase1, AdjBase2
 {
     AdjOwner();
     virtual void key_fn();  // key function - defined, so the vftable is emitted
-    void AdjustThisAndForward_00d6a1c0();    // the shared override - declared only
+    void hkpEntityListener_ScalarDeletingDestructor();    // the shared override - declared only
 };
 
 AdjOwner::AdjOwner()
@@ -862,12 +868,12 @@ AdjOwner* make_adj_owner()
     return &o;
 }
 
-namespace fnv_00d6a1d0 {
+namespace fnv_ScalarDeletingDestructor {
 // sub ecx,0x2c; jmp DestroyOwner: adjustor thunk from multiple inheritance.
 // PrimaryBase is vptr + 10 dwords = 0x2c bytes.
 struct PrimaryBase
 {
-    virtual void FUN_00d6a1d0();
+    virtual void ScalarDeletingDestructor_00d6a1d0();
     int unk04;
     int unk08;
     int unk0C;
@@ -882,35 +888,37 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00d6a1d0();
+    virtual void ScalarDeletingDestructor_00d6a1d0();
 };
 
 struct AdjDerived : PrimaryBase, SecondaryBase
 {
     AdjDerived();
 // @fnv 0x00d6a1d0
-    virtual void FUN_00d6a1d0();
+// src: EXE 0x00d6a1d0
+    virtual void ScalarDeletingDestructor_00d6a1d0();
 };
 
 AdjDerived::AdjDerived()
 {}
-}  // namespace fnv_00d6a1d0
+}  // namespace fnv_ScalarDeletingDestructor
 
 struct Parent;
 struct FirstBase
 {
-    virtual Parent* FUN_00d6a1e0(unsigned int flags) = 0;
+    virtual Parent* hkpPhysicsContextWorldListener_ScalarDeletingDestructor(unsigned int flags) = 0;
     unsigned int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
 };
 struct Receiver
 {
-    virtual Parent* FUN_00d6a1e0(unsigned int flags) = 0;
+    virtual Parent* hkpPhysicsContextWorldListener_ScalarDeletingDestructor(unsigned int flags) = 0;
 };
 struct Parent : FirstBase, Receiver
 {
     Parent();
 // @fnv 0x00d6a1e0
-    virtual Parent* FUN_00d6a1e0(unsigned int flags);
+// src: EXE 0x00d6a1e0
+    virtual Parent* hkpPhysicsContextWorldListener_ScalarDeletingDestructor(unsigned int flags);
 };
 Parent::Parent()
 {}
@@ -946,7 +954,7 @@ static __declspec(noinline) void __cdecl Hkprigidbodycentreofmassviewer_ClampVec
 
 volatile float g_clampLen;
 Vec4Clamp* volatile g_clampVec;
-void CallClamp_d6b330()
+void Hkprigidbodycentreofmassviewer_ClampVectorLength_00d6b330()
 {
     Hkprigidbodycentreofmassviewer_ClampVectorLength(g_clampVec, g_clampLen);
 }
@@ -1017,14 +1025,14 @@ struct CenterOfMassRemovalDispatcher
     int unk24;
     Callback callback28;
     int data2c;
-    void ProcessEntries_00d69c10(Context* context);
+    void AddWorld(Context* context);
 };
 // Passes callback28 and data2c to context, then calls callback28.deliver for each entry in the data48 lists of list28, list34 and special20.
 // @fnv 0x00d69c10
-// src: GUESS 0x00d69c10 (confidence: low)
+// src: GUESS 0x00d69c10 (confidence: high)
 // pdb: hkpRigidBodyCentreOfMassViewer::addWorld | hkpRigidBodyCentreOfMassViewer.obj | retail, object-file run extension, low
 // pdb params: world
-void CenterOfMassRemovalDispatcher::ProcessEntries_00d69c10(Context* context)
+void CenterOfMassRemovalDispatcher::AddWorld(Context* context)
 {
     context->hkpWorld_addEntityListener(this ? &callback28 : 0);
     context->hkpWorld_addWorldPostSimulationListener(this ? &data2c : 0);

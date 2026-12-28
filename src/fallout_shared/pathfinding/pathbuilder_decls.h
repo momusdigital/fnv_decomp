@@ -5,9 +5,9 @@
 #include "../../../include/SettingT.h"
 
 class INISettingCollection;
-extern SettingT<INISettingCollection> DAT_011d7450;
+extern SettingT<INISettingCollection> bCreateDebugInfo;
 
-class GlobalObject_00869f00
+class ConstructNavMeshArray_GlobalObject
 {
   public:
     unsigned int GetSize();

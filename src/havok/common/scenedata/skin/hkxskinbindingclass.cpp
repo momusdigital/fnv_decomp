@@ -20,15 +20,16 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00e01b30();
-    CpuObject* FUN_00e01be0(unsigned int flags);
+    void S__Array__clearAndDeallocate_Class_00e01b30();
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00e01b30, then if bit 0 of flags is set, invokes the allocator's virtual method on this with size, and returns this.
+// Calls S__Array__clearAndDeallocate_Class_00e01b30, then if bit 0 of flags is set, invokes the allocator's virtual method on this with size, and returns this.
 // @fnv 0x00e01be0
+// src: EXE 0x00e01be0
 // pdb: hkxSkinBinding::`scalar deleting destructor' | hkxSkinBindingClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00e01be0(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e01b30();
+    S__Array__clearAndDeallocate_Class_00e01b30();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

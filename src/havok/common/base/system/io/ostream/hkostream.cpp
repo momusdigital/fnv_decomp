@@ -61,37 +61,38 @@ __forceinline hkArray<T, Allocator>::~hkArray()
 }
 
 
-extern int DAT_01268108;
+extern int g_dwTlsIndex;
 extern "C" __declspec(dllimport) void __stdcall free(void*);
 
 // @fnv 0x00c85750
 // src: XBOX_PDB 0x00c85750
 void __cdecl hkMemoryRouter_getInstance()
 {
-    free((void*)DAT_01268108);
+    free((void*)g_dwTlsIndex);
 }
 
-extern char _DAT_010c9314;
-extern char _DAT_0102e388;
+extern char hkOstream_vtable;
+extern char hkBaseObject_vtable;
 struct Old
 {
     void ReleaseReference();
 };
-struct FUN_00cc00e0
+struct hkOstream_View
 {
     void* vtbl;
     int m_ref;
     Old* m_pStreamWriter;
-    ~FUN_00cc00e0();
+    ~hkOstream_View();
 };
 // @fnv 0x00cc00e0
+// src: XBOX_DEBUG_PDB 0x00cc00e0
 // pdb: hkOstream::~hkOstream | hkOStream.obj | debug, call graph, medium
-FUN_00cc00e0::~FUN_00cc00e0()
+hkOstream_View::~hkOstream_View()
 {
-    vtbl = (void*)&_DAT_010c9314;
+    vtbl = (void*)&hkOstream_vtable;
     if (m_pStreamWriter)
         m_pStreamWriter->ReleaseReference();
-    vtbl = (void*)&_DAT_0102e388;
+    vtbl = (void*)&hkBaseObject_vtable;
 }
 
 
@@ -100,24 +101,24 @@ struct DDCC60WorldStandIn
     int m_uiStandInValue;
     int m_iValueAfterStandIn;
     hkReferencedObject* m_ref;
-    void UpdateFields_00cc0480(hkReferencedObject* pNew);
+    void SetStreamWriter(hkReferencedObject* pNew);
 };
 // @fnv 0x00cc0480
-// src: GUESS 0x00cc0480 (confidence: low)
-void DDCC60WorldStandIn::UpdateFields_00cc0480(hkReferencedObject* pNew)
+// src: GUESS 0x00cc0480 (confidence: medium)
+void DDCC60WorldStandIn::SetStreamWriter(hkReferencedObject* pNew)
 {
     pNew->addReference();
     m_ref->removeReference();
     m_ref = pNew;
 }
 
-struct FUN_00cc0680
+struct tell_Class
 {
     int tell();
 };
 
 // @fnv 0x00cc0680
-int FUN_00cc0680::tell()
+int tell_Class::tell()
 {
     char* p = *(char**)(this + 8);
     int n = *(int*)(p + 0xc) - 1;
@@ -126,22 +127,23 @@ int FUN_00cc0680::tell()
 
 extern hkMemoryRouter* _D1A0E0GetMemoryRouter();
 
-struct FUN_00cc07f0_StandIn
+struct hkBaseObject_View
 {
     // Virtual destructor for the stand-in type; does nothing.
 // @fnv 0x00cc07f0
+// src: EXE 0x00cc07f0
 // pdb: hkArrayStreamWriter::`scalar deleting destructor' | hkOStream.obj | retail, vtable slot, high
-    virtual ~FUN_00cc07f0_StandIn()
+    virtual ~hkBaseObject_View()
     {}
-    void FUN_00cc0780();
+    void hkArrayStreamWriter_View();
     unsigned short m_nSize;
 
-    FUN_00cc07f0_StandIn* FUN_00cc07f0(unsigned int deletingFlag);
+    hkBaseObject_View* ScalarDeletingDestructor(unsigned int deletingFlag);
 };
 
-FUN_00cc07f0_StandIn* FUN_00cc07f0_StandIn::FUN_00cc07f0(unsigned int deletingFlag)
+hkBaseObject_View* hkBaseObject_View::ScalarDeletingDestructor(unsigned int deletingFlag)
 {
-    FUN_00cc0780();
+    hkArrayStreamWriter_View();
 
     if (deletingFlag & 1)
     {
@@ -167,18 +169,18 @@ struct CpuObject
     unsigned int unk00;
     unsigned int unk04;
     CpuInterface* target;
-    void InvokeVirtualMethod_00cc0460();
+    void CallTargetVirtual();
 };
 // @fnv 0x00cc0460
 // src: GUESS 0x00cc0460 (confidence: low)
-void CpuObject::InvokeVirtualMethod_00cc0460()
+void CpuObject::CallTargetVirtual()
 {
     target->Invoke();
 }
 
-// FUN_00cc0470 : the stub family - load a sub-object out of `this` and tail-jump to
+// write : the stub family - load a sub-object out of `this` and tail-jump to
 // one of its virtuals (vtable offset 0x10).
-struct Sub_00cc0470
+struct write_Sub
 {
     virtual void v00();
     virtual void v04();
@@ -187,100 +189,102 @@ struct Sub_00cc0470
     virtual void v10(void* a);
 };
 
-struct Own_00cc0470
+struct write_Own
 {
     int u00;
     int u04;
-    Sub_00cc0470* m_sub;
-    void __thiscall ForwardCall_00cc0470(void* a);
+    write_Sub* m_sub;
+    void __thiscall write_00cc0470(void* a);
 };
 
 // @fnv 0x00cc0470
 // src: GUESS 0x00cc0470 (confidence: low)
-void __thiscall Own_00cc0470::ForwardCall_00cc0470(void* a)
+void __thiscall write_Own::write_00cc0470(void* a)
 {
     m_sub->v10(a);
 }
 
-extern int g_unk01268560;
+extern int g_iReferencedObjectGlobalStorage;
 
 // @fnv 0x00cc04c0
-// src: GUESS 0x00cc04c0 (confidence: low)
-int* __cdecl Object_GetGlobalObjectAddress_00cc04c0()
+// src: GUESS 0x00cc04c0 (confidence: medium)
+int* __cdecl GetOstreamClass()
 {
-    return &g_unk01268560;
+    return &g_iReferencedObjectGlobalStorage;
 }
 
-extern int DAT_01268ad8;
+extern int hkArrayStreamWriterClass;
 
 // @fnv 0x00cc0770
-// src: GUESS 0x00cc0770 (confidence: low)
-int __cdecl hkOstream_EvaluateValue_00cc0770()
+// src: GUESS 0x00cc0770 (confidence: high)
+int __cdecl GetArrayStreamWriterClass()
 {
-    return reinterpret_cast<int>(&DAT_01268ad8);
+    return reinterpret_cast<int>(&hkArrayStreamWriterClass);
 }
 
 // @fnv 0x00e3b490
-// src: HAVOK_SRC 0x00e3b490
+// src: XBOX_DEBUG_PDB 0x00e3b490
 // pdb: hkpBreakableConstraintData::isBuildJacobianCallbackRequired | bhkBreakableConstraint.obj | debug, vtable slot, medium
 void __stdcall hkArrayStreamWriter_isOk(bool* p)
 {
     *p = true;
 }
 
-struct FUN_00cc04a0_Slots
+struct hkpHavokSnapshot_Slots
 {
     virtual void slot00();
     virtual void slot04();
     virtual void slot08();
     virtual void slot0C(const char* name, void* value, int flags);
 };
-struct FUN_00cc04a0_Cls
+struct hkpHavokSnapshot
 {
     int unk00;
     int unk04;
     void* unk08;
-    void RegisterWriter(FUN_00cc04a0_Slots* target, int unused);
+    void RegisterWriter(hkpHavokSnapshot_Slots* target, int unused);
 };
 // @fnv 0x00cc04a0
+// src: XBOX_DEBUG_PDB 0x00cc04a0
 // pdb: hkpHavokSnapshot::save | hkpHavokSnapshot.obj | debug, unique string literal, high
 // pdb params: world, writer, binaryFormat, targetLayout, saveContactPoints
 // pdb locals: assertBuf, ostr, data
-void FUN_00cc04a0_Cls::RegisterWriter(FUN_00cc04a0_Slots* apSlots, int unused)
+void hkpHavokSnapshot::RegisterWriter(hkpHavokSnapshot_Slots* apSlots, int unused)
 {
     apSlots->slot0C("writer", unk08, 0);
 }
 
-class FUN_00cc06f0 : public hkReferencedObject
+class hkArrayStreamWriter : public hkReferencedObject
 {
   public:
     int unk08;
     int unk0C;
     int unk10;
 
-    FUN_00cc06f0(void* owner, int flag) throw();
+    hkArrayStreamWriter(void* owner, int flag) throw();
 };
 
-class FUN_00cc0630 : public hkReferencedObject
+class hkOstream_Class : public hkReferencedObject
 {
   public:
-    FUN_00cc06f0* m_pChildAtom;
+    hkArrayStreamWriter* m_pChildAtom;
 
-    FUN_00cc0630(void* buf);
-    virtual ~FUN_00cc0630();
+    hkOstream_Class(void* buf);
+    virtual ~hkOstream_Class();
 };
 
 // @fnv 0x00cc0630
+// src: XBOX_RETAIL_PDB 0x00cc0630
 // pdb: hkOstream::hkOstream | hkOStream.obj | retail, call graph, high
 // pdb params: sw
-FUN_00cc0630::FUN_00cc0630(void* buf)
+hkOstream_Class::hkOstream_Class(void* buf)
 {
-    m_pChildAtom = new FUN_00cc06f0(buf, 1);
+    m_pChildAtom = new hkArrayStreamWriter(buf, 1);
 }
 
-namespace fnv_00cc0690 {
+namespace fnv_DestroyStream {
 
-class FUN_00d46be0_class
+class ClearAllChunks_Class_00d46be0
 {
   public:
     int m_00;
@@ -289,21 +293,21 @@ class FUN_00d46be0_class
     int m_0c;
     int m_10;
 
-    void UpdateFields_00d46be0() throw();
-    ~FUN_00d46be0_class() throw()
+    void ClearAllChunks() throw();
+    ~ClearAllChunks_Class_00d46be0() throw()
     {
-        UpdateFields_00d46be0();
+        ClearAllChunks();
     }
     static void operator delete(void* p) throw()
     {
-        HavokHeap::hkMemoryRouter_getInstance().heap().blockFree(p, sizeof(FUN_00d46be0_class));
+        HavokHeap::hkMemoryRouter_getInstance().heap().blockFree(p, sizeof(ClearAllChunks_Class_00d46be0));
     }
 };
 
 class hkStreamCC06 : public hkReferencedObject
 {
   public:
-    FUN_00d46be0_class* m_stream;
+    ClearAllChunks_Class_00d46be0* m_stream;
     void* m_external;
 
     virtual ~hkStreamCC06() throw()
@@ -324,47 +328,49 @@ hkStreamCC06* hkStreamCC06::DestroyStream(unsigned int uiFlags) throw()
         hkStreamCC06::operator delete(this);
     return this;
 }
-}  // namespace fnv_00cc0690
+}  // namespace fnv_DestroyStream
 
-namespace fnv_00cc06f0 {
+namespace fnv_nullTerminate {
 
-class FUN_00cc06f0 : public hkReferencedObject
+class hkArrayStreamWriter : public hkReferencedObject
 {
   public:
     hkArray<char>* m_buffer;
     int m_kRayStart;
     int m_flags;
 
-    FUN_00cc06f0(hkArray<char>* buffer, int flags) throw();
-    virtual ~FUN_00cc06f0() throw();
+    hkArrayStreamWriter(hkArray<char>* buffer, int flags) throw();
+    virtual ~hkArrayStreamWriter() throw();
 };
 
 // Stores the buffer and its size, reserves one extra char, and appends a terminating null byte.
 // @fnv 0x00cc06f0
+// src: XBOX_RETAIL_PDB 0x00cc06f0
 // pdb: hkArrayStreamWriter::nullTerminate | hkOStream.obj | retail, call graph, high
-FUN_00cc06f0::FUN_00cc06f0(hkArray<char>* buffer, int flags) throw()
+hkArrayStreamWriter::hkArrayStreamWriter(hkArray<char>* buffer, int flags) throw()
     : m_buffer(buffer), m_kRayStart(buffer->m_iElementCount), m_flags(flags)
 {
     buffer->reserve(buffer->m_iElementCount + 1);
     m_buffer->m_data[m_buffer->m_iElementCount] = 0;
 }
-}  // namespace fnv_00cc06f0
+}  // namespace fnv_nullTerminate
 
-class FUN_00cc0780 : public hkReferencedObject
+class hkArrayStreamWriter_View : public hkReferencedObject
 {
   public:
     hkArray<unsigned char>* m_buffer;
     int unk0C;
     int m_external;
 
-    virtual ~FUN_00cc0780() throw();
+    virtual ~hkArrayStreamWriter_View() throw();
 };
 
 // Destructor that deletes m_buffer unless m_external is set.
 // @fnv 0x00cc0780
+// src: GUESS 0x00cc0780 (confidence: medium)
 // pdb: hkArray<char,hkContainerHeapAllocator>::`scalar deleting destructor' | hkOStream.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkArrayStreamWriter::~hkArrayStreamWriter
-FUN_00cc0780::~FUN_00cc0780() throw()
+hkArrayStreamWriter_View::~hkArrayStreamWriter_View() throw()
 {
     if (!m_external)
     {
@@ -377,46 +383,48 @@ FUN_00cc0780::~FUN_00cc0780() throw()
     }
 }
 
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
-    ~GlobalObject_0045cfe0();
+    ~ConstructIntSetting_GlobalObject();
     int unk00;
 };
 
-class FUN_00cbf430 : public GlobalObject_0045cfe0
+class bhkMultithreadedSystem : public ConstructIntSetting_GlobalObject
 {
   public:
-    ~FUN_00cbf430();
+    ~bhkMultithreadedSystem();
     void bhkMultithreadedSystem_QuitMTSystem();
 };
 
 // @fnv 0x00cbf430
+// src: XBOX_RETAIL_PDB 0x00cbf430
 // pdb: bhkMultithreadedSystem::~bhkMultithreadedSystem | bhkMultithreadedSystem.obj | retail, call graph, high
-FUN_00cbf430::~FUN_00cbf430()
+bhkMultithreadedSystem::~bhkMultithreadedSystem()
 {
     bhkMultithreadedSystem_QuitMTSystem();
 }
 
-class FUN_00d60b40 : public hkReferencedObject
+class ConstructArrayStreamOwner_Class : public hkReferencedObject
 {
   public:
-    FUN_00cc06f0* m_pChildAtom;
+    hkArrayStreamWriter* m_pChildAtom;
     char m_flag;
 
-    FUN_00d60b40(void* owner, char flag) throw();
-    virtual ~FUN_00d60b40();
+    ConstructArrayStreamOwner_Class(void* owner, char flag) throw();
+    virtual ~ConstructArrayStreamOwner_Class();
 };
 
-// Sets m_flag and assigns m_pChildAtom to a new FUN_00cc06f0 constructed with owner and 1.
+// Sets m_flag and assigns m_pChildAtom to a new hkArrayStreamWriter constructed with owner and 1.
 // @fnv 0x00d60b40
-FUN_00d60b40::FUN_00d60b40(void* owner, char flag) throw()
+// src: GUESS 0x00d60b40 (confidence: medium)
+ConstructArrayStreamOwner_Class::ConstructArrayStreamOwner_Class(void* owner, char flag) throw()
 {
     m_flag = flag;
-    m_pChildAtom = new FUN_00cc06f0(owner, 1);
+    m_pChildAtom = new hkArrayStreamWriter(owner, 1);
 }
 
 
-extern HavokError* DAT_01268360;
+extern HavokError* s_instance_01268360;
 
 struct BoolType
 {
@@ -428,16 +436,16 @@ struct BoolType
 };
 
 namespace MoppLoadStream {
-struct FUN_00cc00e0
+struct hkOstream_View
 {
     void* vtbl;
     int m_ref;
     Old* m_pStreamWriter;
-    __declspec(noinline) ~FUN_00cc00e0();
+    __declspec(noinline) ~hkOstream_View();
 };
 }
 
-struct OStream : public MoppLoadStream::FUN_00cc00e0
+struct OStream : public MoppLoadStream::hkOstream_View
 {
     OStream(void* mem, int GetAllocationSize, BoolType isArray);
     OStream& operator<<(const char* s);
@@ -454,9 +462,9 @@ struct MoppCodeHeader
 
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 
-// Gets a size and buffer, reads binary data and warns for versions below 6, otherwise calls FUN_00c87710 and may byte-swap m_data.
+// Gets a size and buffer, reads binary data and warns for versions below 6, otherwise calls LoadCInfo and may byte-swap m_data.
 // @fnv 0x00cc9f60
-// src: XBOX_PDB 0x00cc9f60
+// src: XBOX_RETAIL_PDB 0x00cc9f60
 // pdb: bhkMoppBvTreeShape::LoadCInfo | bhkMoppBvTreeShape.obj | retail, string-set bridge, high
 // pdb params: arStream
 // pdb locals: isize, cinfo, pdude, pname, assertBuf, ostr
@@ -486,7 +494,7 @@ unsigned int bhkMoppBvTreeShape::LoadCInfo(NiStream& arStream)
         char szWarning[512];
         OStream s(szWarning, sizeof(szWarning), true);
         s << "File " << pcFileName << " contains an old bhkMoppBvTreeShape! " << pcAuthor << " re-export\n";
-        DAT_01268360->message(1, 0x234f2250, szWarning,
+        s_instance_01268360->message(1, 0x234f2250, szWarning,
                               "D:\\_Fallout3\\Platforms\\Common\\Code\\BSHavok\\bhkMoppBvTreeShape.cpp", 187);
     }
     else

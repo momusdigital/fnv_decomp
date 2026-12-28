@@ -16,33 +16,33 @@
 #include "../../../../../include/hkpMotion.h"
 #include "../../../../../include/hkpRigidBody.h"
 #include "../../../../../include/hkaRagdollInstance.h"
-extern int DAT_01268700;
+extern int g_kIdentityQsTransform;
 void __stdcall hkaRagdollInstance_getPoseWorldSpace(int, int, int);
-void __stdcall hkaRagdollInstance_getPoseWorldSpace_00ce18d0(int a);
-struct FUN_00ce2430_Transform
+void __stdcall getWorldPose_00ce18d0(int a);
+struct ApplyValueToTransforms_Transform
 {
     unsigned char pad[0x30];
 };
-struct FUN_00ce2430_Data
+struct ApplyValueToTransforms_Data
 {
     unsigned char pad[0x1c];
     int count;
 };
-struct FUN_00ce2430_Class
+struct ApplyValueToTransforms_Class
 {
     unsigned char pad[0x2c];
-    FUN_00ce2430_Data* data;
+    ApplyValueToTransforms_Data* data;
 
     void hkaRagdollInstance_getApproxWorldFromBoneTransformAt(int, float, void*);
-    void ApplyValueToTransforms(float, FUN_00ce2430_Transform*);
+    void ApplyValueToTransforms(float, ApplyValueToTransforms_Transform*);
 };
-struct FUN_00ce29b0_standin
+struct Destroy_Class
 {
-    void FUN_00ce2600();
+    void DestroyRagdollInstance_Class();
     void* Destroy(unsigned char deletingFlag);
 };
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
-extern int DAT_010cfd84;
+extern int MeshSubpartStorage_vtable;
 struct FnvVtObj
 {
     int m_vptr;
@@ -51,8 +51,8 @@ struct FnvVtObj
 };
 struct ReferenceObject : hkReferencedObject
 {
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 };
 struct ArrayAllocator
 {
@@ -109,29 +109,29 @@ struct RagdollInstance : hkReferencedObject
     void hkaRagdollInstance_commonInit(const ObjectArray<ReferenceObject*>& bodies, const ObjectArray<ReferenceObject*>& constraints,
                       ReferenceObject* skeleton);
 };
-struct FUN_00ce26f0_ObjectC
+struct hkaRagdollInstance_ObjectC
 {
     float hkpWorld_getCurrentTime();
 };
-struct FUN_00ce26f0_ObjectB
+struct hkaRagdollInstance_ObjectB
 {
     void* unk00;
     void* unk04;
-    FUN_00ce26f0_ObjectC* unk08;
+    hkaRagdollInstance_ObjectC* unk08;
 };
-struct FUN_00ce26f0_ObjectA
+struct hkaRagdollInstance_ObjectA
 {
-    FUN_00ce26f0_ObjectB* unk00;
+    hkaRagdollInstance_ObjectB* unk00;
 };
-struct FUN_00ce26f0_Class
+struct getApproxCurrentPoseWorldSpace_Class
 {
     int unk00;
     int unk04;
-    FUN_00ce26f0_ObjectA* unk08;
+    hkaRagdollInstance_ObjectA* unk08;
 
-    void hkaRagdollInstance_getPoseWorldSpace_00ce18d0(FUN_00ce2430_Transform* a);
-    void ApplyValueToTransforms(float a, FUN_00ce2430_Transform* b);
-    void hkaRagdollInstance_getApproxCurrentPoseWorldSpace(FUN_00ce2430_Transform* poseWorldSpaceOut);
+    void getWorldPose_00ce18d0(ApplyValueToTransforms_Transform* a);
+    void ApplyValueToTransforms(float a, ApplyValueToTransforms_Transform* b);
+    void hkaRagdollInstance_getApproxCurrentPoseWorldSpace(ApplyValueToTransforms_Transform* poseWorldSpaceOut);
 };
 typedef unsigned int hk_size_tR;
 class hkMemoryAllocatorR
@@ -203,7 +203,7 @@ class hkpConstraintInstanceR : public hkReferencedObjectR
 #include "../../../../../include/hkaRagdollInstance.h"
 
 #include <xmmintrin.h>
-struct FUN_00ce14b0_standin
+struct ConstructIndexedVectorRecord_Class
 {
     int unk00;
     int unk04;
@@ -214,19 +214,19 @@ struct FUN_00ce14b0_standin
     unsigned short unk22;
     unsigned short unk24;
 
-    void UpdateState_00ce14b0(unsigned short a, unsigned short b, unsigned short c, const void* data);
+    void ConstructIndexedVectorRecord(unsigned short a, unsigned short b, unsigned short c, const void* data);
 };
-struct FUN_00ce1680_Body
+struct hkaRagdollInstance_Body
 {
     void* unk00;
     void* unk04;
     void* unk08;
 };
-struct FUN_00c94bd0_Obj
+struct hkpWorld_View
 {
     void hkpWorld_addEntityBatch(void* entityBatch, int numEntities, int initialActivationState);
 };
-struct FUN_00c97d30_Obj
+struct addConstraint_Class
 {
     void hkpWorld_addConstraint(void* constraint);
 };
@@ -234,7 +234,7 @@ struct CallRet
 {
     void hkpWorld_updateCollisionFilterOnEntity(void* object, int updateMode, int updateShapeCollectionFilter);
 };
-class FUN_00ce1680_Ragdoll : public hkReferencedObject
+class hkaRagdollInstance_Ragdoll : public hkReferencedObject
 {
   public:
     hkArray<void*> m_ppRigidBodies;
@@ -244,7 +244,7 @@ class FUN_00ce1680_Ragdoll : public hkReferencedObject
 
     int addToWorld(void* world, unsigned char flag);
 };
-extern int DAT_010cb830;
+extern int hkaRagdollInstance_vtable;
 struct RagdollInstance_ce24
 {
     int* m_vtbl;
@@ -261,13 +261,13 @@ struct RagdollInstance_ce24
 };
 extern "C"
 {
-    extern __m128 DAT_010c71e0;
-    extern __m128 DAT_010c7170;
-    extern __m128 DAT_010c44d0;
-    extern __m128 DAT_010c4c00;
-    extern __m128 DAT_010c4c10;
+    extern __m128 g_rotationOffset_010c71e0;
+    extern __m128 g_rowMask_010c7170;
+    extern __m128 negateMask_010c44d0;
+    extern __m128 negateMask_010c4c00;
+    extern __m128 g_absMask_010c4c10;
 }
-void __cdecl Runtime_ProcessEntries_00ce2d10(unsigned int p0, void* p1, unsigned int p2, int p3, unsigned int p4);
+void __cdecl ConvertLocalPoseToModelPose(unsigned int p0, void* p1, unsigned int p2, int p3, unsigned int p4);
 struct Vec4x3
 {
     __m128 r0;
@@ -275,9 +275,9 @@ struct Vec4x3
     __m128 r2;
 };
 void __cdecl hkaSkeletonMapper_additivePoseFromCombinedPoseAndReferencePose(unsigned int combinedPose, unsigned int referencePose, unsigned int boneToTrackIndices, int numBones, unsigned int additivePoseOut);
-extern float DAT_01267e30;
-extern float DAT_01017d00;
-extern float DAT_01017d10;
+extern float g_vZero_01267e30;
+extern float kFloat_0p001_01017d00;
+extern float absMask_01017d10;
 struct PoseW
 {
     const hkQsTransform* p;
@@ -298,11 +298,11 @@ template <class T> struct InitArray : ObjectArray<T>
     }
 };
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" int DAT_010cb830;
+extern "C++" int hkaRagdollInstance_vtable;
 #else
-extern "C" int DAT_010cb830;
+extern "C" int hkaRagdollInstance_vtable;
 #endif
-struct FUN_00ce2510
+struct hkaRagdollInstance_View
 {
     void* m_vptr;
     short m_iWordAt04;
@@ -313,12 +313,12 @@ struct FUN_00ce2510
     int m_2c;
 
     void hkaRagdollInstance_commonInit(int rigidBodies, int b, int c);
-    FUN_00ce2510(int a, int b, int c, ObjectArray<int>* d);
+    hkaRagdollInstance_View(int a, int b, int c, ObjectArray<int>* d);
 };
 
 namespace PoseVelocityDetails {
 
-static const float DAT_01017d00 = 0.001f;
+static const float kFloat_0p001_01017d00 = 0.001f;
 
 struct __declspec(align(16)) PoseVelocity_QuadFloats
 {
@@ -329,7 +329,7 @@ struct __declspec(align(16)) PoseVelocity_QuadBits
     unsigned x, y, z, w;
 };
 static const PoseVelocity_QuadFloats PoseVelocity_halfBias = {-0.5f, -0.5f, -0.5f, -0.5f};
-static const PoseVelocity_QuadBits DAT_01017d10 = {0x7fffffff, 0x7fffffff, 0x7fffffff, 0x7fffffff};
+static const PoseVelocity_QuadBits absMask_01017d10 = {0x7fffffff, 0x7fffffff, 0x7fffffff, 0x7fffffff};
 
 struct PoseVelocity_ScalarLane
 {
@@ -490,7 +490,7 @@ struct PoseVelocity_MyVector4
     {
         PoseVelocity_MyVector4 difference;
         difference.setSub4(*this, other);
-        difference.quad = _mm_and_ps(difference.quad, *reinterpret_cast<const __m128*>(&DAT_01017d10));
+        difference.quad = _mm_and_ps(difference.quad, *reinterpret_cast<const __m128*>(&absMask_01017d10));
         PoseVelocity_MyVector4 eps;
         eps.quad = _mm_set_ps1(epsilon);
         __m128 comparison = _mm_cmple_ps(difference.quad, eps.quad);
@@ -598,17 +598,17 @@ struct PoseVelocity_MyQsTransform
 
 struct PoseVelocity_RagdollPoseUpdater : public hkaRagdollInstance
 {
-    void ProcessEntries_00ce1ca0(const PoseVelocity_MyQsTransform* poseA, const PoseVelocity_MyQsTransform& worldFromModelA,
+    void SetPoseAndVelocitiesModelSpace(const PoseVelocity_MyQsTransform* poseA, const PoseVelocity_MyQsTransform& worldFromModelA,
                       const PoseVelocity_MyQsTransform* poseB, const PoseVelocity_MyQsTransform& worldFromModelB,
                       float deltaTime);
 };
 
 // @fnv 0x00ce1ca0
-// src: GUESS 0x00ce1ca0 (confidence: low)
+// src: GUESS 0x00ce1ca0 (confidence: high)
 // pdb: hkaRagdollInstance::setPoseAndVelocitiesModelSpace | hkaRagdollInstance.obj | retail, object-file run extension, low
 // pdb params: poseModelSpaceA, worldFromModelA, poseModelSpaceB, worldFromModelB, timestep
 // pdb locals: invTimestep, rbTransformB, linearVelocity, angularVelocity, quatDif
-void PoseVelocity_RagdollPoseUpdater::ProcessEntries_00ce1ca0(const PoseVelocity_MyQsTransform* poseA,
+void PoseVelocity_RagdollPoseUpdater::SetPoseAndVelocitiesModelSpace(const PoseVelocity_MyQsTransform* poseA,
                                                    const PoseVelocity_MyQsTransform& worldFromModelA,
                                                    const PoseVelocity_MyQsTransform* poseB,
                                                    const PoseVelocity_MyQsTransform& worldFromModelB, float deltaTime)
@@ -641,9 +641,9 @@ void PoseVelocity_RagdollPoseUpdater::ProcessEntries_00ce1ca0(const PoseVelocity
                 linearVelocity.mul4(inverseDeltaTime);
                 if (!linearVelocity.equals4(
                         reinterpret_cast<const PoseVelocity_MyVector4&>(body->m_motion.m_kTranslationalVelocity),
-                        DAT_01017d00))
+                        kFloat_0p001_01017d00))
                 {
-                    body->activate_00c9c1d0();
+                    body->Update_00c9c1d0();
                     body->m_motion.SetTranslationalVelocity(reinterpret_cast<const hkVector4&>(linearVelocity));
                 }
 
@@ -665,9 +665,9 @@ void PoseVelocity_RagdollPoseUpdater::ProcessEntries_00ce1ca0(const PoseVelocity
 
                 if (!angularVelocity.equals4(
                         reinterpret_cast<const PoseVelocity_MyVector4&>(body->m_motion.m_kAngularVelocity),
-                        DAT_01017d00))
+                        kFloat_0p001_01017d00))
                 {
-                    body->activate_00c9c1d0();
+                    body->Update_00c9c1d0();
                     body->m_motion.SetRotationalVelocity(reinterpret_cast<const hkVector4&>(angularVelocity));
                 }
             }

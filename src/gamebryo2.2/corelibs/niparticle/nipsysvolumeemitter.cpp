@@ -12,6 +12,7 @@
 #include "../../../../include/NiTStringPointerMap.h"
 
 // @fnv 0x00c31b20
+// src: XBOX_RETAIL_PDB 0x00c31b20
 // pdb: NiPSysVolumeEmitter::LoadBinary | NiPSysVolumeEmitter.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysVolumeEmitter::LoadBinary(NiStream& kStream)
@@ -21,6 +22,7 @@ void NiPSysVolumeEmitter::LoadBinary(NiStream& kStream)
 }
 
 // @fnv 0x00c31b40
+// src: XBOX_RETAIL_PDB 0x00c31b40
 // pdb: NiPSysVolumeEmitter::LinkObject | NiPSysVolumeEmitter.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysVolumeEmitter::LinkObject(NiStream& kStream)
@@ -48,6 +50,7 @@ typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
 class ShaderBufferRecord;
 
 // @fnv 0x00c31c90
+// src: XBOX_RETAIL_PDB 0x00c31c90
 // pdb: NiPSysVolumeEmitter::ProcessClone | NiPSysVolumeEmitter.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: bCloned, pkClone, pkDest
@@ -74,6 +77,7 @@ void NiPSysVolumeEmitter::ProcessClone(CloningProcess& kCloning)
 
 // Builds the emitter-to-PSys transform from the emitter and target transforms (or identity) and calls the volume emitter's virtual compute function with it.
 // @fnv 0x00c31cf0
+// src: XBOX_RETAIL_PDB 0x00c31cf0
 // pdb: NiPSysVolumeEmitter::ComputeInitialPositionAndVelocity | NiPSysVolumeEmitter.obj | retail, vtable slot, high
 // pdb params: kPosition, kVelocity
 // pdb locals: kEmitter, kEmitterToPSys, kInvPSys, kPSys
@@ -103,29 +107,30 @@ void NiPSysVolumeEmitter::GetPositionAndDirection(NiPoint3& kPosition, NiPoint3&
     }
 }
 
-extern char const* const g_01202508_arg1;
+extern char const* const g_kPrecipitationGeometryRTTI_arg1;
 
 // @fnv 0x00c31bc0
 // src: COMMUNITY 0x00c31bc0
 char const* const* __cdecl NiPSysVolumeEmitter_GetRTTI()
 {
-    return &g_01202508_arg1;
+    return &g_kPrecipitationGeometryRTTI_arg1;
 }
 
-void __cdecl FUN_00c31750(void);
+void __cdecl DestroyPSysModifier(void);
 
 extern "C" void __cdecl operator delete(void*, unsigned int);
 
 // @fnv 0x00c31c70
 void* NiPSysVolumeEmitter::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00c31750();
+    DestroyPSysModifier();
     if (flags & 1)
         ::operator delete(this, 0x58);
     return this;
 }
 
 // @fnv 0x00c31b60
+// src: XBOX_RETAIL_PDB 0x00c31b60
 // pdb: NiPSysVolumeEmitter::SaveBinary | NiPSysVolumeEmitter.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysVolumeEmitter::SaveBinary(NiStream& kStream)
@@ -135,6 +140,7 @@ void NiPSysVolumeEmitter::SaveBinary(NiStream& kStream)
 }
 
 // @fnv 0x00c31b80
+// src: XBOX_RETAIL_PDB 0x00c31b80
 // pdb: NiPSysVolumeEmitter::IsEqual | NiPSysVolumeEmitter.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -173,18 +179,19 @@ struct NameHolder_b9457
     void* m_pIntegerData;
 };
 
-extern void* DAT_012027d8;
+extern void* NiPSysVolumeEmitter_ms_RTTI;
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* p);
 void* __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, void* pcValue);
 
 // @fnv 0x00c31db0
+// src: XBOX_RETAIL_PDB 0x00c31db0
 // pdb: NiPSysVolumeEmitter::GetViewerStrings | NiPSysVolumeEmitter.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiPSysVolumeEmitter::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     NameArray_b9457* arr = (NameArray_b9457*)pkStrings;
     NiPSysEmitter::GetViewerStrings(pkStrings);
-    void* name = NiViewerStrings_NiGetViewerString_Title(DAT_012027d8);
+    void* name = NiViewerStrings_NiGetViewerString_Title(NiPSysVolumeEmitter_ms_RTTI);
     unsigned int uiIndex = arr->m_usNum;
     if (uiIndex >= arr->m_usMax)
     {
@@ -210,6 +217,7 @@ NiPSysVolumeEmitter::NiPSysVolumeEmitter(const char* pcName, NiAVObject* pkEmitt
                            float fRadiusVar)
     // Constructs a particle system modifier by delegating to the base class and storing the emitter object pointer.
 // @fnv 0x00c31bd0
+// src: XBOX_DEBUG_PDB 0x00c31bd0
 // pdb: NiPSysVolumeEmitter::NiPSysVolumeEmitter | NiPSysVolumeEmitter.obj | debug, call graph, medium
 // pdb params: pcName, pkEmitterObj, fSpeed, fSpeedVar, fDeclination, fDeclinationVar, fPlanarAngle, fPlanarAngleVar, kInitialColor, fInitialRadius, fLifeSpan, fLifeSpanVar, fRadiusVar
     : NiPSysEmitter(pcName, 1000, fSpeed, fSpeedVar, fDeclination, fDeclinationVar, fPlanarAngle, fPlanarAngleVar,

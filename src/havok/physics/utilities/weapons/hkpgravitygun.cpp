@@ -66,6 +66,7 @@ void hkpGravityGun::DropPickedObjectIfPresent(int, int, int)
 
 
 // @fnv 0x00e45fc0
+// src: XBOX_RETAIL_PDB 0x00e45fc0
 // pdb: hkpGravityGun::reset | hkpGravityGun.obj | retail, vtable slot, high
 // pdb params: world
 void hkpGravityGun::RemoveAllReferences(int)
@@ -83,6 +84,7 @@ void hkpGravityGun::RemoveAllReferences(int)
 }
 
 // @fnv 0x00e46300
+// src: XBOX_RETAIL_PDB 0x00e46300
 // pdb: hkpGravityGun::hkpGravityGun | hkpGravityGun.obj | retail, object-file gap fill, high
 hkpGravityGun::hkpGravityGun(FinishingFlag flag) : hkpFirstPersonGun(flag)
 {
@@ -395,9 +397,9 @@ struct GunListener
     virtual void gunAction(const hkVector4& from, const hkVector4* to = 0);
 };
 
-// Dispatches a gun action to listeners based on b1/b2 and picked-body capacity, then calls FUN_00e45c90 with dt, a4, a3.
+// Dispatches a gun action to listeners based on b1/b2 and picked-body capacity, then calls gravityGunStep with dt, a4, a3.
 // @fnv 0x00e46140
-// src: HAVOK_SRC 0x00e46140
+// src: XBOX_RETAIL_PDB 0x00e46140
 // pdb: hkpGravityGun::stepGun | hkpGravityGun.obj | retail, upstream name already matches, high
 // pdb params: timeStep, world, body, viewTransform, fire, fireRmb
 // pdb locals: from, targetPos
@@ -460,7 +462,7 @@ template <class T> __forceinline void hkArrayBase<T>::_pushBack(hkMemoryAllocato
 
 // Retains the body, appends it to the picked bodies, and scales its inverse mass by 100.
 // @fnv 0x00e46000
-// src: XBOX_PDB 0x00e46000
+// src: XBOX_RETAIL_PDB 0x00e46000
 // pdb: hkpGravityGun::takeObject | hkpGravityGun.obj | retail, upstream name already matches, high
 // pdb params: body
 void hkpGravityGun::takeObject(hkpRigidBody* body)
@@ -476,6 +478,7 @@ extern "C" __m128 _mm_setr_ps(float, float, float, float);
 
 // Constructs a GravityGun object, initializing pick limits, grab and target positions, and setting the type and name fields.
 // @fnv 0x00e46260
+// src: XBOX_RETAIL_PDB 0x00e46260
 // pdb: hkpGravityGun::hkpGravityGun | hkpGravityGun.obj | retail, string-set bridge, high
 hkpGravityGun::hkpGravityGun() throw()
     : m_maxNumObjectsPicked(10), m_maxMassOfObjectPicked(200.0f), m_maxDistOfObjectPicked(50.0f), m_impulseAppliedWhenObjectNotPicked(100.0f),

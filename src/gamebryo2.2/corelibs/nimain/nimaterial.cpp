@@ -20,13 +20,13 @@ inline NiRefObject::~NiRefObject()
     InterlockedDecrement((volatile long*)&ms_lObjectCount);
 }
 
-extern "C" char const* const g_011f6048_arg1;
+extern "C" char const* const NiSingleShaderMaterial_ms_RTTI_base;
 
 // @fnv 0x00a8f860
 // src: COMMUNITY 0x00a8f860
 char const* const* __cdecl NiMaterial_GetRTTI()
 {
-    return &g_011f6048_arg1;
+    return &NiSingleShaderMaterial_ms_RTTI_base;
 }
 
 struct Handler
@@ -58,7 +58,7 @@ struct Registry
     int unk00;
     unsigned count04;
     void** entries08;
-    void FUN_00a8f770(void** current, char** data, Handler** next);
+    void GetNext(void** current, char** data, Handler** next);
 };
 struct CallbackState
 {
@@ -66,14 +66,14 @@ struct CallbackState
     void* current;
     char* data;
 };
-extern Registry* DAT_011f5e34;
-extern char* DAT_0109b220;
-// Finds the first non-null registry entry, then repeatedly calls FUN_00a8f770 and runs each returned handler until current becomes null.
+extern Registry* g_pObjectRegistry_011f5e34;
+extern char* ms_pcEmptyString_0109b220_2;
+// Finds the first non-null registry entry, then repeatedly calls GetNext and runs each returned handler until current becomes null.
 // @fnv 0x00a8f870
 void __cdecl RunRegistryHandlers()
 {
     CallbackState callbackState;
-    Registry* registry = DAT_011f5e34;
+    Registry* registry = g_pObjectRegistry_011f5e34;
     unsigned index = 0;
     if (index < registry->count04)
     {
@@ -92,43 +92,43 @@ void __cdecl RunRegistryHandlers()
     callbackState.current = 0;
 found:
     callbackState.handler = 0;
-    callbackState.data = DAT_0109b220;
+    callbackState.data = ms_pcEmptyString_0109b220_2;
     if (callbackState.current != 0)
     {
         do
         {
-            DAT_011f5e34->FUN_00a8f770(&callbackState.current, &callbackState.data, &callbackState.handler);
+            g_pObjectRegistry_011f5e34->GetNext(&callbackState.current, &callbackState.data, &callbackState.handler);
             if (callbackState.handler)
             {
                 callbackState.handler->run();
             }
         } while (callbackState.current != 0);
-        if (callbackState.data != DAT_0109b220)
+        if (callbackState.data != ms_pcEmptyString_0109b220_2)
         {
             InterlockedDecrement((volatile long*)(callbackState.data - 8));
         }
     }
 }
 
-struct FUN_00a8f950;
+struct NiMaterial;
 
 struct ObjectRegistry
 {
-    void Register(NiFixedString* name, FUN_00a8f950* object) throw();
+    void Register(NiFixedString* name, NiMaterial* object) throw();
 };
 
 extern ObjectRegistry* g_pObjectRegistry;
 
-struct FUN_00a8f950 : NiRefObject
+struct NiMaterial : NiRefObject
 {
     NiFixedString m_name;
-    FUN_00a8f950(const NiFixedString& name);
-    virtual ~FUN_00a8f950();
+    NiMaterial(const NiFixedString& name);
+    virtual ~NiMaterial();
 };
 
 // Constructs a NiRefObject-derived object holding a copy of name and registers it with g_pObjectRegistry.
 // @fnv 0x00a8f950
-FUN_00a8f950::FUN_00a8f950(const NiFixedString& name) : m_name(name)
+NiMaterial::NiMaterial(const NiFixedString& name) : m_name(name)
 {
     g_pObjectRegistry->Register(&m_name, this);
 }
@@ -140,7 +140,7 @@ class RegistryA8F9
 };
 
 namespace a8f9 {
-extern RegistryA8F9* DAT_011f5e34;
+extern RegistryA8F9* g_pObjectRegistry_011f5e34;
 }
 
 class NamedA8F9 : public NiRefObject
@@ -148,17 +148,18 @@ class NamedA8F9 : public NiRefObject
   public:
     virtual ~NamedA8F9()
     {
-        a8f9::DAT_011f5e34->NiTStringPointerMap_NiAVObject_RemoveAt(m_kName);
+        a8f9::g_pObjectRegistry_011f5e34->NiTStringPointerMap_NiAVObject_RemoveAt(m_kName);
     }
 
     NiFixedString m_kName;
 
-    NamedA8F9* FUN_00a8f9b0(unsigned int uiFlags);
+    NamedA8F9* ScalarDeletingDestructor(unsigned int uiFlags);
 };
 
 // Calls the destructor and, when uiFlags has bit 0 set, frees the object via operator delete, then returns this.
 // @fnv 0x00a8f9b0
-NamedA8F9* NamedA8F9::FUN_00a8f9b0(unsigned int uiFlags)
+// src: EXE 0x00a8f9b0
+NamedA8F9* NamedA8F9::ScalarDeletingDestructor(unsigned int uiFlags)
 {
     this->NamedA8F9::~NamedA8F9();
     if (uiFlags & 1)
@@ -174,13 +175,13 @@ extern A8F910MemoryManager g_A8F910MemoryManager;
 
 extern "C" void __cdecl A8F910NiFree(void* pvMem);
 
-struct FUN_00a8f910
+struct NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject_NiAVObject
 {
     unsigned int m_uiHashSize;
     void** m_ppkHashTable;
 
-    FUN_00a8f910();
-    virtual ~FUN_00a8f910();
+    NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject_NiAVObject();
+    virtual ~NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject_NiAVObject();
 
     void RemoveAll();
 
@@ -192,10 +193,11 @@ struct FUN_00a8f910
 
 // Default constructor for a hash table object that holds a hash size and an array of pointers.
 // @fnv 0x00a8f910
-FUN_00a8f910::FUN_00a8f910()
+// src: EXE 0x00a8f910
+NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject_NiAVObject::NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject_NiAVObject()
 {}
 
-FUN_00a8f910::~FUN_00a8f910()
+NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject_NiAVObject::~NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiAVObject_NiAVObject()
 {
     RemoveAll();
     A8F910NiFree(m_ppkHashTable);
@@ -213,31 +215,31 @@ struct ArrayStandIn
     void SetSize(unsigned int size);
 };
 
-extern "C" ArrayStandIn DAT_011ac040;
-extern "C" CRITICAL_SECTION DAT_011f600c;
+extern "C" ArrayStandIn g_kMetricsModuleArray;
+extern "C" CRITICAL_SECTION g_kMetricsCriticalSection;
 
-// Locks DAT_011f600c, nulls every element of DAT_011ac040, resets its size to zero, and unlocks.
+// Locks g_kMetricsCriticalSection, nulls every element of g_kMetricsModuleArray, resets its size to zero, and unlocks.
 // @fnv 0x00a9bb60
-// src: GAMEBRYO_LIB 0x00a9bb60
+// src: XBOX_RETAIL_PDB 0x00a9bb60
 // pdb: NiMetricsLayer::_SDMShutdown | NiMetricsLayer.obj | retail, upstream name already matches, high
 // pdb locals: i
 void __cdecl NiMetricsLayer__SDMShutdown()
 {
-    EnterCriticalSection(&DAT_011f600c);
+    EnterCriticalSection(&g_kMetricsCriticalSection);
     unsigned int uiIndex = 0;
-    if (uiIndex < DAT_011ac040.m_usSize)
+    if (uiIndex < g_kMetricsModuleArray.m_usSize)
     {
         const NiPointer<NiRefObject> value;
         do
         {
-            DAT_011ac040.SetAt(uiIndex, value);
+            g_kMetricsModuleArray.SetAt(uiIndex, value);
             ++uiIndex;
-        } while (uiIndex < DAT_011ac040.m_usSize);
+        } while (uiIndex < g_kMetricsModuleArray.m_usSize);
         // SetAt only reads its const argument, so the local reference stays null.
         __assume(value.m_pObject == 0);
     }
 
-    DAT_011ac040.SetSize(0);
+    g_kMetricsModuleArray.SetSize(0);
 
-    LeaveCriticalSection(&DAT_011f600c);
+    LeaveCriticalSection(&g_kMetricsCriticalSection);
 }

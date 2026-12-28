@@ -9,7 +9,7 @@ struct Inner62
 
 int __cdecl bhkWorld_Getbhk(int apWorld);
 
-struct FUN_00621440_cls
+struct CameraCaster_View
 {
     int unk00;
 
@@ -17,12 +17,12 @@ struct FUN_00621440_cls
     int CameraCaster_GetWorld();
 };
 
-// If FUN_00559450 returns non-null, passes the result of its FUN_00c87a40 call through FUN_00621480; otherwise returns 0.
+// If ImageSpaceManager returns non-null, passes the result of its GethkWorld call through Getbhk; otherwise returns 0.
 // @fnv 0x00621440
-// src: XBOX_PDB 0x00621440
+// src: XBOX_DEBUG_PDB 0x00621440
 // pdb: CameraCaster::GetWorld | CameraCaster.obj | debug, upstream name already matches, high
 // pdb locals: pw
-int FUN_00621440_cls::CameraCaster_GetWorld()
+int CameraCaster_View::CameraCaster_GetWorld()
 {
     int result = 0;
     if (Modelloader_GetReferencedThis())
@@ -85,20 +85,20 @@ class ScopeGuard
 
 unsigned int __cdecl PackBytesBigEndian(unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 
-class FUN_00631ca0_cls
+class ImageSpaceManager
 {
   public:
     SpawnedObject* Modelloader_GetReferencedThis();
     void ViewCaster_Add(SpawnedObject* apWorld);
 };
 
-// Creates a scope guard, and if the stored object is non-null, calls v39 on it and then FUN_00c68e30 with the object and a computed value.
+// Creates a scope guard, and if the stored object is non-null, calls v39 on it and then SetDebugObjectColor with the object and a computed value.
 // @fnv 0x00631ca0
-// src: XBOX_PDB 0x00631ca0
+// src: XBOX_RETAIL_PDB 0x00631ca0
 // pdb: ViewCaster::Add | ViewCaster.obj | retail, upstream name already matches, high
 // pdb params: apWorld
 // pdb locals: tempMemContext
-void FUN_00631ca0_cls::ViewCaster_Add(SpawnedObject* apWorld)
+void ImageSpaceManager::ViewCaster_Add(SpawnedObject* apWorld)
 {
     ScopeGuard guard(0x10, 1, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\Havok\\ViewCaster.cpp", 0x74);
     if (this->Modelloader_GetReferencedThis() != 0)
@@ -137,7 +137,7 @@ struct PathingCopyBlock
     int unk1C;
 };
 
-struct FUN_00632d40_shell : PathingCopyBase
+struct hkpRootCdPoint : PathingCopyBase
 {
     int unk20;
     int unk24;
@@ -146,15 +146,15 @@ struct FUN_00632d40_shell : PathingCopyBase
     int unk4C;
     PathingCopyBlock unk50;
 
-    FUN_00632d40_shell& hkpRootCdPoint_hkpRootCdPoint(const FUN_00632d40_shell& other);
+    hkpRootCdPoint& hkpRootCdPoint_hkpRootCdPoint(const hkpRootCdPoint& other);
 };
 
 // Copy-assigns all members of the source object into this object and returns a reference to this.
 // @fnv 0x00632d40
-// src: XBOX_PDB 0x00632d40
+// src: XBOX_DEBUG_PDB 0x00632d40
 // pdb: hkpRootCdPoint::hkpRootCdPoint | ViewCaster.obj | debug, call graph, medium
 // pdb params: __that
-FUN_00632d40_shell& FUN_00632d40_shell::hkpRootCdPoint_hkpRootCdPoint(const FUN_00632d40_shell& other)
+hkpRootCdPoint& hkpRootCdPoint::hkpRootCdPoint_hkpRootCdPoint(const hkpRootCdPoint& other)
 {
     PathingCopyBase::operator=(other);
     unk20 = other.unk20;

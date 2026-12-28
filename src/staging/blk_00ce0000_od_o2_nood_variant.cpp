@@ -19,7 +19,7 @@
 #include "../../include/hkMemoryAllocator.h"
 // Keep the original intrinsic lane definition: the CRT byte-array lanes make
 // this compiler insert /GS checks into otherwise unchanged vector operations.
-// Exe 0x00ce2d10 FUN_00ce2d10: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00ce2d10 ConvertLocalPoseToModelPose: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -117,8 +117,8 @@ struct PoseQsTransform
     QuaternionVector rotation;
     LocalM128 scale;
 };
-extern const LocalM128 DAT_010c71e0;
-struct Par_00ce2d10
+extern const LocalM128 g_rotationOffset_010c71e0;
+struct ConvertLocalPoseToModelPose_Par
 {
     LocalM128 translation;
     QuaternionVector rotation;
@@ -144,8 +144,8 @@ template <class T> struct PointerParam
     }
 };
 // @fnv 0x00ce2d10
-// src: GUESS 0x00ce2d10 (confidence: low)
-void __cdecl Runtime_ProcessEntries_00ce2d10(const PoseQsTransform* parents, PointerParam<const PoseQsTransform> local, const short* indices,
+// src: GUESS 0x00ce2d10 (confidence: high)
+void __cdecl ConvertLocalPoseToModelPose(const PoseQsTransform* parents, PointerParam<const PoseQsTransform> local, const short* indices,
                           int count, PoseQsTransform* output)
 {
     if (!indices)
@@ -164,7 +164,7 @@ void __cdecl Runtime_ProcessEntries_00ce2d10(const PoseQsTransform* parents, Poi
             LocalM128 s55 = _mm_add_ss(_mm_shuffle_ps(product, product, 0x55), product);
             LocalM128 dot = _mm_add_ss(_mm_shuffle_ps(product, product, 0xaa), s55);
             LocalM128 rotated =
-                _mm_add_ps(_mm_mul_ps(cross, w), _mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), DAT_010c71e0), v),
+                _mm_add_ps(_mm_mul_ps(cross, w), _mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), g_rotationOffset_010c71e0), v),
                                                             _mm_mul_ps(_mm_shuffle_ps(dot, dot, 0), q)));
             output[i].translation = _mm_add_ps(_mm_add_ps(rotated, rotated), p.translation);
             output[i].rotation.setMul(&p.rotation, &l.rotation);
@@ -196,7 +196,7 @@ void __cdecl Runtime_ProcessEntries_00ce2d10(const PoseQsTransform* parents, Poi
                 LocalM128 s55 = _mm_add_ss(_mm_shuffle_ps(product, product, 0x55), product);
                 LocalM128 dot = _mm_add_ss(_mm_shuffle_ps(product, product, 0xaa), s55);
                 LocalM128 rotated = _mm_add_ps(_mm_mul_ps(cross, w),
-                                            _mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), DAT_010c71e0), v),
+                                            _mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), g_rotationOffset_010c71e0), v),
                                                        _mm_mul_ps(_mm_shuffle_ps(dot, dot, 0), q)));
                 output[index].translation = _mm_add_ps(_mm_add_ps(rotated, rotated), parent.translation);
                 output[index].rotation.setMul(&parent.rotation, &source->rotation);
@@ -216,14 +216,14 @@ struct Cls
 {
     unsigned short m0, m2, m4, m6;
     LocalM128 v10, v20, v30, v40, v50, v60;
-    Cls* InitializeFields_00ce4a50(Cls* src);
+    Cls* CopyMapperFields(Cls* src);
 };
 
 // @fnv 0x00ce4a50
 // src: GUESS 0x00ce4a50 (confidence: low)
 // pdb: hkaSkeletonMapper::operator delete | hkaSkeletonMapper.obj | debug, object-file run extension, low
 // pdb params: p
-Cls* Cls::InitializeFields_00ce4a50(Cls* src)
+Cls* Cls::CopyMapperFields(Cls* src)
 {
     m0 = src->m0;
     m2 = src->m2;
@@ -249,7 +249,7 @@ struct SortRec
 
 typedef char*(__cdecl* SortCmp)(void* tag, const SortRec* lhs, const SortRec* rhs);
 
-void __cdecl FUN_00ce245a(SortRec* a, int low, int high, SortCmp cmp);
+void __cdecl QuickSortRecords(SortRec* a, int low, int high, SortCmp cmp);
 
 // @fnv 0x00cf8510
 // src: COMMUNITY 0x00cf8510
@@ -286,7 +286,7 @@ void __cdecl hkAlgorithm_quickSortRecursive(SortRec* a, int low, int high, SortC
             ++i;
         } while (i <= j);
         if (low < j)
-            FUN_00ce245a(a, low, j, cmp);
+            QuickSortRecords(a, low, j, cmp);
         if (i >= high)
             return;
         low = i;
@@ -306,23 +306,23 @@ inline void hkVector4::setMax4(const hkVector4& a, const hkVector4& b)
     m_vComponents = _mm_max_ps(a.m_vComponents, b.m_vComponents);
 }
 
-namespace fnv_00cfac20 {
+namespace fnv_castRayGroup {
 extern "C" LocalM128 _mm_min_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_max_ps(LocalM128 a, LocalM128 b);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern unsigned int DAT_0126835c;
-extern char DAT_010cc678[];
-extern char DAT_010c41f8[];
+extern unsigned int g_pMonitorStream_0126835c;
+extern char str_TtRayCstGrpSim[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 void* __cdecl hkMemoryRouter_getInstance(void);
-struct S00cfac20_Ray
+struct hkpSimpleWorldRayCaster_Ray
 {
     hkVector4 from;
     hkVector4 to;
     hkVector4 extra;
 };
-struct S00cfac20_Aabb
+struct hkpSimpleWorldRayCaster_Aabb
 {
     hkVector4 mn;
     hkVector4 mx;
@@ -332,7 +332,7 @@ struct S00cfac20_Aabb
         mx.setMax4(mx, p);
     }
 };
-struct S00cfac20_Builder
+struct hkpSimpleWorldRayCaster_Builder
 {
     virtual void v00();
     virtual void v04();
@@ -360,33 +360,33 @@ struct S00cfac20_Builder
     virtual void v5c();
     virtual int GetLogicalSize();
     virtual void v64();
-    virtual void init(S00cfac20_Aabb* bounds, void* mem);
+    virtual void init(hkpSimpleWorldRayCaster_Aabb* bounds, void* mem);
 };
-struct S00cfac20_Mon
+struct hkpSimpleWorldRayCaster_Mon
 {
     int unk00;
     char* cur;
     int unk08;
     char* end;
 };
-static inline char* S00cfac20_alloc(hkMemoryRouter* stack, int size)
+static inline char* castRayGroup_alloc(hkMemoryRouter* stack, int size)
 {
     char* r = reinterpret_cast<char*>(stack->m_stack.m_next.m_storage);
     stack->m_stack.m_next.m_storage = (void*)(reinterpret_cast<int>(r + ((size + 0x7f) & ~0x7f)));
     return r;
 }
-static inline void S00cfac20_release(hkMemoryRouter* stack, char* p)
+static inline void castRayGroup_release(hkMemoryRouter* stack, char* p)
 {
     stack->m_stack.m_next.m_storage = (void*)(reinterpret_cast<int>(p));
 }
-struct S00cfac20_Grp
+struct hkpSimpleWorldRayCaster_Grp
 {
-    void hkpSimpleWorldRayCaster_castRay(S00cfac20_Builder* broadphase, S00cfac20_Ray* input, void* filter, void* cache, char* output);
-    void hkpSimpleWorldRayCaster_castRayGroup(S00cfac20_Builder* broadphase, S00cfac20_Ray* inputArray, int numRays, void* filter, char* outputs);
+    void hkpSimpleWorldRayCaster_castRay(hkpSimpleWorldRayCaster_Builder* broadphase, hkpSimpleWorldRayCaster_Ray* input, void* filter, void* cache, char* output);
+    void hkpSimpleWorldRayCaster_castRayGroup(hkpSimpleWorldRayCaster_Builder* broadphase, hkpSimpleWorldRayCaster_Ray* inputArray, int numRays, void* filter, char* outputs);
 };
-static inline void S00cfac20_timer(const char* name)
+static inline void castRayGroup_timer(const char* name)
 {
-    S00cfac20_Mon* mon = (S00cfac20_Mon*)TlsGetValue(DAT_0126835c);
+    hkpSimpleWorldRayCaster_Mon* mon = (hkpSimpleWorldRayCaster_Mon*)TlsGetValue(g_pMonitorStream_0126835c);
     char* p = mon->cur;
     if (p < mon->end)
     {
@@ -398,13 +398,13 @@ static inline void S00cfac20_timer(const char* name)
         mon->cur = p;
     }
 }
-static __forceinline void S00cfac20_calcAabb(const S00cfac20_Ray* rays, int count, S00cfac20_Aabb& aabb)
+static __forceinline void castRayGroup_calcAabb(const hkpSimpleWorldRayCaster_Ray* rays, int count, hkpSimpleWorldRayCaster_Aabb& aabb)
 {
     hkVector4 mn;
     mn.setMin4(rays->from, rays->to);
     aabb.mn.m_vComponents = mn.m_vComponents;
     aabb.mx.setMax4(rays->from, rays->to);
-    const S00cfac20_Ray* p = rays + 1;
+    const hkpSimpleWorldRayCaster_Ray* p = rays + 1;
     int i = count - 2;
     if (i >= 0)
     {
@@ -424,16 +424,16 @@ static __forceinline void S00cfac20_calcAabb(const S00cfac20_Ray* rays, int coun
 // pdb: hkpSimpleWorldRayCaster::castRayGroup | hkpSimpleWorldRayCaster.obj | retail, string-set bridge, high
 // pdb params: broadphase, inputArray, numRays, filter, outputs
 // pdb locals: aabb
-void S00cfac20_Grp::hkpSimpleWorldRayCaster_castRayGroup(S00cfac20_Builder* broadphase, S00cfac20_Ray* inputArray, int numRays, void* filter, char* outputs)
+void hkpSimpleWorldRayCaster_Grp::hkpSimpleWorldRayCaster_castRayGroup(hkpSimpleWorldRayCaster_Builder* broadphase, hkpSimpleWorldRayCaster_Ray* inputArray, int numRays, void* filter, char* outputs)
 {
     char* dst;
     int j;
     {
-        S00cfac20_Mon* mon = (S00cfac20_Mon*)TlsGetValue(DAT_0126835c);
+        hkpSimpleWorldRayCaster_Mon* mon = (hkpSimpleWorldRayCaster_Mon*)TlsGetValue(g_pMonitorStream_0126835c);
         char* p = mon->cur;
         if (p < mon->end)
         {
-            *(const char**)p = DAT_010cc678;
+            *(const char**)p = str_TtRayCstGrpSim;
             _ReadWriteBarrier();
             *(volatile unsigned*)&dst = (unsigned)__rdtsc();
             *(unsigned int*)(p + 4) = *(volatile unsigned*)&dst;
@@ -441,24 +441,24 @@ void S00cfac20_Grp::hkpSimpleWorldRayCaster_castRayGroup(S00cfac20_Builder* broa
             mon->cur = p;
         }
     }
-    S00cfac20_Aabb aabb;
-    S00cfac20_calcAabb(inputArray, numRays, aabb);
-    char* mem = S00cfac20_alloc(static_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance()), broadphase->GetLogicalSize());
+    hkpSimpleWorldRayCaster_Aabb aabb;
+    castRayGroup_calcAabb(inputArray, numRays, aabb);
+    char* mem = castRayGroup_alloc(static_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance()), broadphase->GetLogicalSize());
     broadphase->init(&aabb, mem);
-    S00cfac20_Ray* r = inputArray;
+    hkpSimpleWorldRayCaster_Ray* r = inputArray;
     dst = outputs;
     for (j = numRays - 1; j >= 0; --j)
     {
         hkpSimpleWorldRayCaster_castRay(broadphase, r++, filter, mem, dst);
         dst += 0x60;
     }
-    S00cfac20_release(static_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance()), mem);
+    castRayGroup_release(static_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance()), mem);
     {
-        S00cfac20_Mon* mon = (S00cfac20_Mon*)TlsGetValue(DAT_0126835c);
+        hkpSimpleWorldRayCaster_Mon* mon = (hkpSimpleWorldRayCaster_Mon*)TlsGetValue(g_pMonitorStream_0126835c);
         char* p = mon->cur;
         if (p < mon->end)
         {
-            *(const char**)p = DAT_010c41f8;
+            *(const char**)p = g_CFFCF0TimerEnd_010c41f8;
             _ReadWriteBarrier();
             *(volatile unsigned*)&j = (unsigned)__rdtsc();
             *(unsigned int*)(p + 4) = *(volatile unsigned*)&j;
@@ -467,7 +467,7 @@ void S00cfac20_Grp::hkpSimpleWorldRayCaster_castRayGroup(S00cfac20_Builder* broa
         }
     }
 }
-}  // namespace fnv_00cfac20
+}  // namespace fnv_castRayGroup
 
 typedef unsigned short hkUint16;
 
@@ -639,14 +639,14 @@ struct ShapeData
     bool m_flag;
     int m_uiItemCount;
 
-    ShapeData& AssignFields_00ce4ae0(const ShapeData& other);
+    ShapeData& AssignFields(const ShapeData& other);
 };
 
 // @fnv 0x00ce4ae0
 // src: GUESS 0x00ce4ae0 (confidence: low)
 // pdb: hkaSkeletonMapperData::operator= | hkaSkeletonMapper.obj | retail, object-file run extension, low
 // pdb params: __that
-ShapeData& ShapeData::AssignFields_00ce4ae0(const ShapeData& other)
+ShapeData& ShapeData::AssignFields(const ShapeData& other)
 {
     m_kFirstReferencedObject = other.m_kFirstReferencedObject;
     m_kSecondReferencedObject = other.m_kSecondReferencedObject;

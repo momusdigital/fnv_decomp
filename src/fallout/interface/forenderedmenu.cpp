@@ -44,19 +44,19 @@ public:
     float Length() const;
 
     PodPoint3& ScaleComponents(float scalar);
-    PodPoint3 FUN_00439e90(const PodPoint3& shift) const;
-    PodPoint3* FUN_00439e90(PodPoint3* output, const PodPoint3* other) const;
+    PodPoint3 ProjectileLaunched_00439e90(const PodPoint3& shift) const;
+    PodPoint3* ProjectileLaunched_00439e90(PodPoint3* output, const PodPoint3* other) const;
     PodPoint3 SubtractIntoVector(const PodPoint3& other) const;
     void SubtractIntoVector();
-    PodPoint3 FUN_004b3800(const PodPoint3& pt) const;
+    PodPoint3 NiPoint3_Cross(const PodPoint3& pt) const;
     void Unitize_004a0c10();
-    float FUN_00457910();
-    float FUN_00457990() const;
-    double FUN_004a7290();
-    PodPoint3* FUN_006815c0();
+    float NiPoint3_UnitizeGetLength();
+    float Length_00457990() const;
+    double BSMultiBound_QShape();
+    PodPoint3* GetItem_Class_006815c0();
     PodPoint3* SetComponents(float x, float y, float z);
-    void FUN_0043d410(float x, int y, int z);
-    char* GetViewerString_00a59af0(const char* text);
+    void UpdateObjectLighting_Class(float x, int y, int z);
+    char* NiPoint3_GetViewerString(const char* text);
 
     static void* operator new[](size_t size);
     static void operator delete[](void* memory);
@@ -104,22 +104,23 @@ extern TimeGlobal g_timeGlobal;
 extern bool g_burstSoundEnabled;
 bool __cdecl RandomBoolean(float afPercentTrue);
 
-ShadowSceneNode* FUN_00450b80(unsigned int);
+ShadowSceneNode* GetShadowSceneNodeForIndex_00450b80(unsigned int);
 struct NiRTTI;
-extern NiRTTI DAT_011f4a98;
+extern NiRTTI g_kPointLightRTTI_011f4a98;
 NiAVObject* NiDynamicCast(const NiRTTI*, NiAVObject*);
 int Warning(const char*, ...);
-extern Setting DAT_011db44c;
-extern Setting DAT_011db470;
-extern Setting DAT_011db3d8;
+extern Setting fDefaultBlurRadius;
+extern Setting fDefaultBlurIntensity;
+extern Setting sScanlineTexture;
 
 unsigned int NiShadeProperty_GetType();
 unsigned int NiMaterialProperty_GetType();
-extern NiColor DAT_011f4998;
+extern NiColor g_kColorZero;
 
 const char kRenderedMenuBurstSound[] = "UIPipBoyStatic";
 
 // @fnv 0x0063d040
+// src: XBOX_DEBUG_PDB 0x0063d040
 // pdb: BSAudio::GetSynchTime | MediaLocationController.obj | debug, call graph, medium
 unsigned int FORenderedMenu::GetCurrentTimeMilliseconds()
 {
@@ -149,6 +150,7 @@ void FORenderedMenu::TriggerBurst(float afBurstDuration, float afBurstIntensity,
 }
 
 // @fnv 0x007fc400
+// src: XBOX_RETAIL_PDB 0x007fc400
 // pdb: FORenderedMenu::CreateMenuLight | FORenderedMenu.obj | retail, string-set bridge, high
 // pdb params: apLightNodeName, apShadowSceneNode
 // pdb locals: pSSnode, bsuccess, plightObject, plightNode, lightpos, foo, plight
@@ -156,7 +158,7 @@ bool FORenderedMenu::CreateMenuLight(const char* apLightNodeName, ShadowSceneNod
 {
     ShadowSceneNode* pResolvedShadowNode;
     bool bSuccess = false;
-    pResolvedShadowNode = apShadowSceneNode ? apShadowSceneNode : FUN_00450b80(0);
+    pResolvedShadowNode = apShadowSceneNode ? apShadowSceneNode : GetShadowSceneNodeForIndex_00450b80(0);
     if (GetMenuRoot())
     {
         ClearMenuLight();
@@ -170,7 +172,7 @@ bool FORenderedMenu::CreateMenuLight(const char* apLightNodeName, ShadowSceneNod
             spLight = new NiPointLight;
             // Keep this copy trivial: the shared NiPoint3 copy constructor is out of line.
             struct MenuLightPosition { float x, y, z; };
-            MenuLightPosition kTranslate = *(MenuLightPosition*)&pNode->GetTranslate_0043c490();
+            MenuLightPosition kTranslate = *(MenuLightPosition*)&pNode->NiAVObject_GetTranslate();
             spLight->NiAVObject_SetTranslate(*(const NiPoint3*)&kTranslate);
             pResolvedShadowNode->GetShadowSceneLight((NiLight*)(NiPointLight*)spLight, true);
             pLightShadowSceneNode = pResolvedShadowNode;
@@ -186,7 +188,7 @@ bool FORenderedMenu::CreateMenuLight(const char* apLightNodeName, ShadowSceneNod
             NiAVObject* light = GetMenuRoot()->GetObjectByName(NiFixedString("RenderedMenuLight"));
             if (light)
             {
-                spLight = (NiPointLight*)NiDynamicCast(&DAT_011f4a98, light);
+                spLight = (NiPointLight*)NiDynamicCast(&g_kPointLightRTTI_011f4a98, light);
                 if (spLight)
                     bSuccess = true;
             }
@@ -202,11 +204,12 @@ bool FORenderedMenu::CreateMenuLight(const char* apLightNodeName, ShadowSceneNod
 
 // Creates a BSShaderAccumulator, loads the Pipboy screen texture as default, copies blur settings from globals and marks the menu initialized.
 // @fnv 0x007fc150
+// src: XBOX_RETAIL_PDB 0x007fc150
 // pdb: FORenderedMenu::OnMenuOpen | FORenderedMenu.obj | retail, upstream name already matches, high
 void FORenderedMenu::OnMenuOpen()
 {
     spAccumulator = new BSShaderAccumulator(BSShaderManager::BRCM_NO_GROUPS, 1, 0x2f7);
-    spAccumulator->FUN_004a1040(10);
+    spAccumulator->SetFieldAt19c(10);
     NiTexture* pTexture = 0;
     NiPointer<NiTexture> kTexture(0);
     BSShaderManager::GetTexture("Data\\Textures\\Pipboy3000\\screen.dds", true, kTexture, true, false);
@@ -214,9 +217,9 @@ void FORenderedMenu::OnMenuOpen()
     if (!pTexture)
         Warning("MENUS: Default renderedmenu texture NOT FOUND.  Rendered menu may not work.");
     SetDefaultTexture(pTexture);
-    fBlurRadius = *DAT_011db44c.Float();
-    fBlurIntensity = *DAT_011db470.Float();
-    BSShaderManager::GetTexture(DAT_011db3d8.String(), true, spScanlinesTexture, false, false);
+    fBlurRadius = *fDefaultBlurRadius.Float();
+    fBlurIntensity = *fDefaultBlurIntensity.Float();
+    BSShaderManager::GetTexture(sScanlineTexture.String(), true, spScanlinesTexture, false, false);
     bInitialized = true;
 }
 
@@ -242,13 +245,14 @@ void FOPipboyManager::FORenderedMenu_SetupScreen(NiAVObject* object)
     }
     material = ((NiGeometry*)object)->GetProperty(NiMaterialProperty_GetType());
     if (material)
-        material->NiMaterialProperty_SetEmittance(&DAT_011f4998);
+        material->NiMaterialProperty_SetEmittance(&g_kColorZero);
     object->UpdateSceneObject();
     NiUpdateData data(0.0f, false, false);
     object->Update(data);
 }
 
 // @fnv 0x007fc2b0
+// src: XBOX_DEBUG_PDB 0x007fc2b0
 // pdb: NiFloatInterpolator::SetFloatData | TESImageSpaceModifier.obj | debug, call graph, medium
 // pdb params: pkFloatData
 void FORenderedMenu::SetDefaultTexture(NiTexture* texture)
@@ -257,6 +261,7 @@ void FORenderedMenu::SetDefaultTexture(NiTexture* texture)
 }
 
 // @fnv 0x007fad10
+// src: XBOX_RETAIL_PDB 0x007fad10
 // pdb: FORenderedMenu::~FORenderedMenu | FORenderedMenu.obj | retail, upstream name already matches, high
 FORenderedMenu::~FORenderedMenu()
 {
@@ -330,7 +335,7 @@ struct LightNodeV
     virtual void AttachLight(unsigned int);
 };
 // @fnv 0x007fc6f0
-// src: XBOX_PDB 0x007fc6f0
+// src: XBOX_RETAIL_PDB 0x007fc6f0
 // pdb: FORenderedMenu::ClearMenuLight | FORenderedMenu.obj | retail, upstream name already matches, high
 void FORenderedMenu::ClearMenuLight()
 {
@@ -348,18 +353,18 @@ void FORenderedMenu::ClearMenuLight()
     }
 }
 
-extern char DAT_0118abb1;
+extern char g_bGetHitImageSpaceEnabled;
 
 // @fnv 0x007f8160
 // src: XBOX_PDB 0x007f8160
 void TESImageSpaceModifier_AllowGetHit(char value)
 {
-    DAT_0118abb1 = value;
+    g_bGetHitImageSpaceEnabled = value;
 }
 
 // Calls the base FORenderedMenu function, then zeroes several fields at offsets 4 through 0xd4 and a byte at 0x28.
 // @fnv 0x007fadf0
-// src: COMMUNITY 0x007fadf0
+// src: XBOX_DEBUG_PDB 0x007fadf0
 // pdb: FORenderedMenu::Shutdown | FORenderedMenu.obj | debug, call graph, medium
 void FORenderedMenu::ResetNifs()
 {
@@ -380,14 +385,14 @@ unsigned char __fastcall GetByteAtOffsetB9(void* thisPtr)
     return ((unsigned char*)thisPtr)[0xb9];
 }
 
-extern char* DAT_011f35cc;
+extern char* g_pkC790Manager_011f35cc;
 
 // @fnv 0x007fdf30
-// src: XBOX_PDB 0x007fdf30
+// src: XBOX_DEBUG_PDB 0x007fdf30
 // pdb: Controls::GetInstance | FORenderedMenuRaceSex.obj | debug, upstream name already matches, high
 char* Controls_GetInstance()
 {
-    return DAT_011f35cc;
+    return g_pkC790Manager_011f35cc;
 }
 
 // @fnv 0x0087d6c0
@@ -397,13 +402,13 @@ float __thiscall FORenderedMenu::BaseProcess_GetActorAlpha()
     return 1.0f;
 }
 
-extern Flt g_011db63c;
+extern Flt g_spTerminalStaticGeometry;
 float __fastcall GetFieldB4Float(char*);
-// Returns the float from GetFieldB4Float at g_011db63c if that pointer is non-null, otherwise returns 1.0f.
+// Returns the float from GetFieldB4Float at g_spTerminalStaticGeometry if that pointer is non-null, otherwise returns 1.0f.
 // @fnv 0x00706060
 float __fastcall GetRenderedMenuFieldB4(FORenderedMenu*)
 {
-    return (unsigned int)g_011db63c ? GetFieldB4Float((char*)(unsigned int)g_011db63c) : 1.0f;
+    return (unsigned int)g_spTerminalStaticGeometry ? GetFieldB4Float((char*)(unsigned int)g_spTerminalStaticGeometry) : 1.0f;
 }
 
 void __cdecl _Deallocate(void*);
@@ -420,6 +425,7 @@ void* __fastcall DestroyRenderedMenu(FORenderedMenu* menu, void*, unsigned int f
 
 // Clears menu visibility and transient effects, culls the menu light, and clears the screen texture.
 // @fnv 0x007fb0b0
+// src: XBOX_RETAIL_PDB 0x007fb0b0
 // pdb: FORenderedMenu::OnMenuClose | FORenderedMenu.obj | retail, call graph (shared callers), medium
 void FORenderedMenu::ResetMenuState()
 {
@@ -497,9 +503,9 @@ struct RenderedMenuInterface
     NiNode* FOPipboyManager_Get3rdPersonScreen();
     void FOPipboyManager_SetRefractive(bool abRefractive);
 };
-// Sets the app-culled flag on both the root node and the node returned by FUN_007fa970, if both exist.
+// Sets the app-culled flag on both the root node and the node returned by Get3rdPersonScreen, if both exist.
 // @fnv 0x007fa8d0
-// src: XBOX_PDB 0x007fa8d0
+// src: XBOX_DEBUG_PDB 0x007fa8d0
 // pdb: FOPipboyManager::SetRefractive | FOPipboyManager.obj | debug, upstream name already matches, high
 // pdb params: abRefractive
 void __thiscall RenderedMenuInterface::FOPipboyManager_SetRefractive(bool abRefractive)
@@ -518,7 +524,7 @@ void __thiscall RenderedMenuInterface::FOPipboyManager_SetRefractive(bool abRefr
     }
 }
 
-namespace fnv_007fb040 {
+namespace fnv_OnMenuOpen {
 // Exe 0x007fb040: unit-local ForenderedmenuInterfaceView view used by this matched implementation.
 struct ForenderedmenuInterfaceView
 {
@@ -529,17 +535,17 @@ struct RenderedMenuTile : Tile
 {
     void UpdateTileChildren();
 };
-}  // namespace fnv_007fb040
+}  // namespace fnv_OnMenuOpen
 
 // @fnv 0x007fb040
-// src: COMMUNITY 0x007fb040
-void FORenderedMenu::OnMenuOpen_007fb040()
+// src: XBOX_RETAIL_PDB 0x007fb040
+void FORenderedMenu::FORenderedMenu_OnMenuOpen()
 {
-    using namespace fnv_007fb040;
+    using namespace fnv_OnMenuOpen;
     if (reinterpret_cast<NiAVObject*>(this)->GetParent())
         reinterpret_cast<Menu*>(reinterpret_cast<Tile*>(reinterpret_cast<NiAVObject*>(this)->GetParent())->GetMenu())
             ->Menu_SetRenderedMenu();
-    ((RenderedMenuTile*)fnv_007fb040::ForenderedmenuInterfaceView::GetPrimaryInterfaceTile())->UpdateTileChildren();
+    ((RenderedMenuTile*)fnv_OnMenuOpen::ForenderedmenuInterfaceView::GetPrimaryInterfaceTile())->UpdateTileChildren();
     if (spLight.operator NiPointLight*())
         reinterpret_cast<NiAVObject*>(spLight.operator NiPointLight*())->SetAppCulled(false);
     bMenuRendering = true;
@@ -558,11 +564,11 @@ void __fastcall FORenderedMenu_UnhidePopupMenus(FORenderedMenu* menu)
     Tile* pmessage = (Tile*)FindMenuById(0x3f8);
     Tile* ptutorial = (Tile*)FindMenuById(0x423);
     if (menu->bHidMessage)
-        pquantity2->GetModel_0056c7f0()->SetAppCulled(false);
+        pquantity2->GetNode_0056c7f0()->SetAppCulled(false);
     if (menu->bHidQuantity)
-        pmessage->GetModel_0056c7f0()->SetAppCulled(false);
+        pmessage->GetNode_0056c7f0()->SetAppCulled(false);
     if (menu->bHidTutorial)
-        ptutorial->GetModel_0056c7f0()->SetAppCulled(false);
+        ptutorial->GetNode_0056c7f0()->SetAppCulled(false);
 }
 
 // Starts vertical hold with the supplied parameters and current global timestamp.
@@ -581,7 +587,7 @@ void __fastcall StartRenderedMenuVerticalHold(FORenderedMenu* menu, float x, flo
     menu->fShudderCurrentPosition = 0.0f;
 }
 
-struct FUN_007fbeb0_shell
+struct ImageSpaceManager
 {
     char pad1fc[1];
     char pad1fd[1];
@@ -594,7 +600,7 @@ struct FUN_007fbeb0_shell
 // src: XBOX_DEBUG_PDB 0x007fbeb0
 // pdb: ImageSpaceManager::EnablePartialRender | FORenderedMenu.obj | debug, call graph (shared callers), high
 // pdb params: abEnable, apPartialScreenGeometry
-void __thiscall FUN_007fbeb0_shell::ImageSpaceManager_EnablePartialRender(char abEnable, void* apPartialScreenGeometry)
+void __thiscall ImageSpaceManager::ImageSpaceManager_EnablePartialRender(char abEnable, void* apPartialScreenGeometry)
 {
     ((char*)this + 0x1fc)[0] = abEnable;
     ((GO*)((char*)this + 0x1f8))->operator=(apPartialScreenGeometry);
@@ -607,6 +613,7 @@ struct RenderedMenuAccumulatorAccess : FORenderedMenu
 };
 
 // @fnv 0x007fdf10
+// src: XBOX_DEBUG_PDB 0x007fdf10
 // pdb: RaceSexMenu::SetPlayerNode | FORenderedMenuRaceSex.obj | debug, object-file gap fill, medium
 // pdb params: apNode
 void RenderedMenuAccumulatorAccess::SetGo(void* apValue)
@@ -614,7 +621,7 @@ void RenderedMenuAccumulatorAccess::SetGo(void* apValue)
     *reinterpret_cast<GO*>(&spAccumulator) = apValue;
 }
 
-float __cdecl FUN_004e44d0(float);
+float __cdecl SinFloat(float);
 // @fnv 0x007fb3a0
 // src: COMMUNITY 0x007fb3a0
 void FORenderedMenu::HandleShudderEffect(float afTime)
@@ -628,22 +635,22 @@ void FORenderedMenu::HandleShudderEffect(float afTime)
     {
         float fRemainder = 1.0f - (fdelta / fShudderDuration);
         fShudderCurrentPosition =
-            FUN_004e44d0(fdelta * fShudderFrequency) * fShudderIntensity * fRemainder;
+            SinFloat(fdelta * fShudderFrequency) * fShudderIntensity * fRemainder;
     }
 }
 
 float __cdecl ApplyNoise(float);
-extern Setting g_011db3a4;
-extern Setting g_011db408;
-extern Setting g_011db424;
+extern Setting fPulseBrightenIntensity;
+extern Setting fPulseRate;
+extern Setting fPulseRadiusIntensity;
 
 // @fnv 0x007fb530
 // src: COMMUNITY 0x007fb530
 void FORenderedMenu::HandlePulseEffect(float afDuration)
 {
-    float f04 = ApplyNoise(afDuration * *g_011db408.Float()) * 2.0f;
-    fPulseCurrentBrighten = f04 * *g_011db3a4.Float();
-    fPulseCurrentRadius = f04 * *g_011db424.Float();
+    float f04 = ApplyNoise(afDuration * *fPulseRate.Float()) * 2.0f;
+    fPulseCurrentBrighten = f04 * *fPulseBrightenIntensity.Float();
+    fPulseCurrentRadius = f04 * *fPulseRadiusIntensity.Float();
 }
 
 // These transition entry points are not declared by FOPipboyManager.h yet.
@@ -651,7 +658,7 @@ void FORenderedMenu::HandlePulseEffect(float afDuration)
 struct PipboyMenuTransitions : FOPipboyManager
 {
     void FOPipboyManager_ResetColors();
-    void FUN_007fa010(unsigned int);
+    void FOPipboyManager_ActivateButton(unsigned int);
     void OpenPipboyMenu();
     void ClosePipboyMenu();
 };
@@ -659,11 +666,12 @@ struct PipboyMenuTransitions : FOPipboyManager
 void __cdecl Interface_IsolateMenuElements(bool, bool);
 void __cdecl BSShaderBloodSplatter_SetGlobalAlpha(float);
 
-extern char DAT_011d890a;
-extern Setting g_011db43c;
-extern Setting g_011db480;
+extern char g_bPipboyMenuOpening;
+extern Setting fDefaultBurstIntensity;
+extern Setting fDefaultBurstDuration;
 
 // @fnv 0x007f8010
+// src: XBOX_RETAIL_PDB 0x007f8010
 // pdb: FOPipboyManager::OnMenuOpen | FOPipboyManager.obj | retail, string-set bridge, high
 void PipboyMenuTransitions::OpenPipboyMenu()
 {
@@ -673,7 +681,7 @@ void PipboyMenuTransitions::OpenPipboyMenu()
     reinterpret_cast<RenderedMenuInterface*>(this)->FOPipboyManager_SetRefractive(false);
     FOPipboyManager_ResetColors();
 
-    DAT_011d890a = 1;
+    g_bPipboyMenuOpening = 1;
     g_burstSoundEnabled = 1;
 
     Interface_IsolateMenuElements(true, true);
@@ -685,9 +693,9 @@ void PipboyMenuTransitions::OpenPipboyMenu()
 
     reinterpret_cast<BSSoundHandle&>(pBackgroundHum).Play(false);
 
-    TriggerBurst(*g_011db480.Float(), *g_011db43c.Float(), 0.5f);
+    TriggerBurst(*fDefaultBurstDuration.Float(), *fDefaultBurstIntensity.Float(), 0.5f);
 
-    OnMenuOpen_007fb040();
+    FORenderedMenu_OnMenuOpen();
 
     ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier::GetGetHit());
 
@@ -696,7 +704,7 @@ void PipboyMenuTransitions::OpenPipboyMenu()
 }
 
 // @fnv 0x007fae70
-// src: XBOX_PDB 0x007fae70
+// src: XBOX_RETAIL_PDB 0x007fae70
 // pdb: FORenderedMenu::SetScreenTexture | FORenderedMenu.obj | retail, upstream name already matches, high
 // pdb params: apTexture
 // pdb locals: pnlp
@@ -728,15 +736,16 @@ void FORenderedMenu::SetScreenTexture(int apTexture)
     }
 }
 
-struct FUN_007079f0_shell
+struct IsInRenderedMenu_Class
 {
     bool InterfaceManager_IsInRenderedMenu();
 };
 
-FUN_007079f0_shell* _FUN_004b7210();
+IsInRenderedMenu_Class* GetMaximumDepth();
 
 // Reads the global time stamp, updates the menu-open state, and drives the screen effect's virtual update methods when the menu is or was open.
 // @fnv 0x007faf10
+// src: XBOX_RETAIL_PDB 0x007faf10
 // pdb: FORenderedMenu::OnIdle | FORenderedMenu.obj | retail, call graph, medium
 // pdb locals: bmenuOpenPreviousUpdate, fappTime
 bool FORenderedMenu::UpdateScreenEffect()
@@ -747,7 +756,7 @@ bool FORenderedMenu::UpdateScreenEffect()
     fappTime = g_timeGlobal.GetTimeStamp();
     bmenuOpenPreviousUpdate = bMenuOpen;
 
-    bMenuOpen = _FUN_004b7210()->InterfaceManager_IsInRenderedMenu();
+    bMenuOpen = GetMaximumDepth()->InterfaceManager_IsInRenderedMenu();
 
     if (!bMenuOpen && !bmenuOpenPreviousUpdate)
         return false;
@@ -778,9 +787,9 @@ bool FORenderedMenu::UpdateScreenEffect()
     return true;
 }
 
-struct FUN_00456630_helper : NiAVObject
+struct NiAVObject_helper : NiAVObject
 {
-    bool GetAppCulled_00456610();
+    bool NiAVObject_GetAppCulled();
 };
 
 // @fnv 0x007fc790
@@ -797,29 +806,29 @@ void __fastcall FORenderedMenu_HidePopupMenus(FORenderedMenu* menu)
         pMenu = (Tile*)FindMenuById(0x423);
 
         menu->bHidMessage =
-            pOtherMenu ? !((FUN_00456630_helper*)pOtherMenu->GetModel_0056c7f0())->GetAppCulled_00456610() : 0;
+            pOtherMenu ? !((NiAVObject_helper*)pOtherMenu->GetNode_0056c7f0())->NiAVObject_GetAppCulled() : 0;
 
         menu->bHidQuantity =
-            m_pTerminal ? !((FUN_00456630_helper*)m_pTerminal->GetModel_0056c7f0())->GetAppCulled_00456610() : 0;
+            m_pTerminal ? !((NiAVObject_helper*)m_pTerminal->GetNode_0056c7f0())->NiAVObject_GetAppCulled() : 0;
 
-        menu->bHidTutorial = pMenu ? !((FUN_00456630_helper*)pMenu->GetModel_0056c7f0())->GetAppCulled_00456610() : 0;
+        menu->bHidTutorial = pMenu ? !((NiAVObject_helper*)pMenu->GetNode_0056c7f0())->NiAVObject_GetAppCulled() : 0;
 
         if (menu->bHidMessage)
-            pOtherMenu->GetModel_0056c7f0()->SetAppCulled(true);
+            pOtherMenu->GetNode_0056c7f0()->SetAppCulled(true);
 
         if (menu->bHidQuantity)
-            m_pTerminal->GetModel_0056c7f0()->SetAppCulled(true);
+            m_pTerminal->GetNode_0056c7f0()->SetAppCulled(true);
 
         if (menu->bHidTutorial)
-            pMenu->GetModel_0056c7f0()->SetAppCulled(true);
+            pMenu->GetNode_0056c7f0()->SetAppCulled(true);
     }
 }
 
-extern Setting DAT_011db4f8;
-extern Setting DAT_011db520;
-extern const double DAT_01012070;
+extern Setting iDistortMaxInterval;
+extern Setting fDistortVerticalScale;
+extern const double g_maxLen_01012070;
 
-int FUN_00ecadb8();
+int GetRandomNumber_00ecadb8();
 
 // @fnv 0x007fb310
 // pdb: FORenderedMenu::UpdatePulse | FORenderedMenu.obj | retail, object-file run extension, low
@@ -829,20 +838,20 @@ void FORenderedMenu::UpdateDistortTimer(float dt)
 {
     float t = dt - fDistortStartTime;
     fDistortPosition = t / fDistortDuration;
-    if (*DAT_011db520.Float() + DAT_01012070 < fDistortPosition)
+    if (*fDistortVerticalScale.Float() + g_maxLen_01012070 < fDistortPosition)
     {
         bDistortActive = 0;
-        fNextDistortTime = (float)(FUN_00ecadb8() % *DAT_011db4f8.Int()) + dt;
+        fNextDistortTime = (float)(GetRandomNumber_00ecadb8() % *iDistortMaxInterval.Int()) + dt;
     }
 }
 
-extern float DAT_010181bc;
-extern float DAT_0101b2d0;
+extern float kFloat_0p05_010181bc;
+extern float kFloat_250_0101b2d0;
 float __cdecl FloatFloor(float);
-void __fastcall FUN_007fb2b0(void*, float, float, float);
+void __fastcall StartRenderedMenuVerticalHold_007fb2b0(void*, float, float, float);
 
 // @fnv 0x007fb480
-// src: XBOX_PDB 0x007fb480
+// src: XBOX_DEBUG_PDB 0x007fb480
 // pdb: FORenderedMenu::UpdateVertHold | FORenderedMenu.obj | debug, upstream name already matches, high
 // pdb params: afTime
 // pdb locals: fdelta
@@ -852,7 +861,7 @@ void FORenderedMenu::UpdateVertHold(float afTime)
     if (d > fVertHoldDuration)
     {
         bVertHoldActive = 0;
-        FUN_007fb2b0(this, DAT_0101b2d0, DAT_010181bc, DAT_010181bc);
+        StartRenderedMenuVerticalHold_007fb2b0(this, kFloat_250_0101b2d0, kFloat_0p05_010181bc, kFloat_0p05_010181bc);
     }
     else
     {
@@ -881,26 +890,26 @@ struct Frustum
 };
 struct NodeView : NiNode
 {
-    void SetRotate_0043fa80(const void*);
-    FloatMatrix3& NiAVObject_GetRotate_006a9540();
+    void NiPointer_NiGeometryData_Destruct(const void*);
+    FloatMatrix3& NiAVObject_GetLocalTransform();
     void* NiAVObject_GetParent();
-    bool GetAppCulled_00456610();
-    void FUN_006404b0(float, float, float, float);
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    bool NiAVObject_GetAppCulled();
+    void SetRotate(float, float, float, float);
+    void SetTranslate_004bc1f0(float, float, float);
 };
 struct CameraView : NiAVObject
 {
-    void FUN_00712e60(const Rect4&);
+    void SetPortA(const Rect4&);
     void NiCamera_SetMinNearPlaneDist(float);
     void SetLookAt(const PodPoint3&, const PodPoint3&);
     void NiCamera_SetMaxFarNearRatio(float);
-    void FUN_00a6faf0(const Frustum&);
+    void UpdateViewFrustum_00a6faf0(const Frustum&);
 };
 // Menu.h lacks these two rendered-menu controller entry points.
 struct RenderedMenuController : Menu
 {
     void SetGo(NiNode*);
-    int FUN_007dcc00();
+    int GetCurrentPage();
 };
 struct AnimView
 {
@@ -1384,11 +1393,11 @@ struct PlayerView
     virtual void unkV0BC();
     virtual void unkV0BD();
     virtual void SetAngle(float);
-    ProcessView* FUN_008d8520();
+    ProcessView* BSShaderNoLightingProperty_GetBaseTexture();
     void SetWalkRunFlagDirty();
     void ForwardToVtSlot(int);
-    AnimView* FUN_00950a60(bool);
-    NodeView* PlayerCharacter_Get3D_00950bb0(bool);
+    AnimView* PlayerCharacter_GetAnimation(bool);
+    NodeView* PlayerCharacter_Get3D(bool);
 };
 struct NewScene
 {
@@ -1437,7 +1446,7 @@ struct NewScene
     int unk0A8;
     NewScene(unsigned);
     static void* operator new(unsigned);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
 };
 struct NewCamera
 {
@@ -1512,7 +1521,7 @@ struct NewCamera
     int unk110;
     NewCamera();
     static void* operator new(unsigned);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
 };
 struct EngineView
 {
@@ -1529,7 +1538,7 @@ struct LoaderView
 };
 struct SceneView : NiNode
 {
-    void FUN_00b5ca70(NiNode*, float);
+    void AddAllLightsFromNode_Recurse(NiNode*, float);
 };
 // 0x0045c670 returns the world scene graph; its slot 0x100 returns the far plane (BSSceneGraph::vf64 is untyped).
 struct WorldSceneDistanceSource : NiNode
@@ -1537,14 +1546,14 @@ struct WorldSceneDistanceSource : NiNode
     virtual float GetFarPlane();
 };
 WorldSceneDistanceSource* __cdecl Main_GetWorldSceneGraph();
-extern EngineView* DAT_011dea0c;
-extern PlayerView* DAT_011dea3c;
-extern LoaderView* DAT_011c3b3c;
-extern bool DAT_011ad884;
-extern Setting DAT_01203144, DAT_01203150, DAT_011db5ec;
-extern int DAT_011a9448;
+extern EngineView* g_osGlobals_011dea0c;
+extern PlayerView* g_thePlayer_011dea3c_2;
+extern LoaderView* g_modelLoader_011c3b3c;
+extern bool m_bHasEndOfFrameEffects_011ad884;
+extern Setting fNearDistance, fDefaultFOV, fRenderedTerminalFOV;
+extern int IDENTITY_011a9448_2;
 float __cdecl tan_0057dd70(float);
-struct FUN_007fd6c0_Class
+struct FORenderedMenuRaceSex
 {
     int unk000;
     int unk004;
@@ -1619,61 +1628,62 @@ struct FUN_007fd6c0_Class
     NiPoint3 savedHead;
     bool savedCull;
     bool IsUnk28Set();
-    NiAVObject* FUN_005585e0();
+    NiAVObject* GetMapName();
     void* NiAVObject_GetParent();
     NiAVObject* NiAVObject_GetCollisionObject();
     void FORenderedMenuRaceSex_LightButton(int);
-    void OnMenuOpen_007fb040();
+    void FORenderedMenu_OnMenuOpen();
     void UpdatePlayerFaceScene();
 };
 // @fnv 0x007fd6c0
+// src: XBOX_RETAIL_PDB 0x007fd6c0
 // pdb: FORenderedMenuRaceSex::OnMenuOpen | FORenderedMenuRaceSex.obj | retail, string-set bridge, high
 // pdb locals: prsm, theta, pscreenParent, bar, fr, fradiusPlayer, ptlook, port, foo, UpdateData2
-void FUN_007fd6c0_Class::UpdatePlayerFaceScene()
+void FORenderedMenuRaceSex::UpdatePlayerFaceScene()
 {
-    DAT_011dea0c->Main_RenderMenuBackground();
-    DAT_011ad884 = false;
+    g_osGlobals_011dea0c->Main_RenderMenuBackground();
+    m_bHasEndOfFrameEffects_011ad884 = false;
     if (!IsUnk28Set())
         return;
-    NiAVObject* frustum = FUN_005585e0();
+    NiAVObject* frustum = GetMapName();
     NiUpdateData viewport(0.0f, false, false);
     frustum->Update(viewport);
     RenderedMenuController* radius = (RenderedMenuController*)((Tile*)NiAVObject_GetParent())->Tile_GetMenu();
     if (NiAVObject_GetCollisionObject())
         NiAVObject_GetCollisionObject()->SetAppCulled(false);
-    OnMenuOpen_007fb040();
-    ((NiNode*)FUN_00450b80(1))->AttachChildInAvailableSlot(FUN_005585e0(), true);
+    FORenderedMenu_OnMenuOpen();
+    ((NiNode*)GetShadowSceneNodeForIndex_00450b80(1))->AttachChildInAvailableSlot(GetMapName(), true);
     ((InputControlState*)Controls_GetInstance())->Controls_ClearUserActions();
-    DAT_011dea3c->FUN_008d8520()->SetState(DAT_011dea3c, 0);
-    DAT_011dea3c->SetWalkRunFlagDirty();
-    DAT_011dea3c->ForwardToVtSlot(0x400);
-    DAT_011dea3c->FUN_00950a60(false)->Animation_ClearGroup(20, 0.0f);
-    DAT_011dea3c->FUN_00950a60(false)->Animation_SkipUpdate(23);
-    DAT_011dea3c->FUN_00950a60(false)->Animation_PlayGroup(0, 1, -1, -1);
-    DAT_011dea3c->SetAngle(0.0f);
-    root = DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(false);
-    savedPosition = root->GetTranslate_0043c490();
-    savedRotation = root->NiAVObject_GetRotate_006a9540();
-    savedHead = ((NiAVObject*)(NodeView*)root)->GetObjectByName(NiFixedString("Bip01"))->GetTranslate_0043c490();
+    g_thePlayer_011dea3c_2->BSShaderNoLightingProperty_GetBaseTexture()->SetState(g_thePlayer_011dea3c_2, 0);
+    g_thePlayer_011dea3c_2->SetWalkRunFlagDirty();
+    g_thePlayer_011dea3c_2->ForwardToVtSlot(0x400);
+    g_thePlayer_011dea3c_2->PlayerCharacter_GetAnimation(false)->Animation_ClearGroup(20, 0.0f);
+    g_thePlayer_011dea3c_2->PlayerCharacter_GetAnimation(false)->Animation_SkipUpdate(23);
+    g_thePlayer_011dea3c_2->PlayerCharacter_GetAnimation(false)->Animation_PlayGroup(0, 1, -1, -1);
+    g_thePlayer_011dea3c_2->SetAngle(0.0f);
+    root = g_thePlayer_011dea3c_2->PlayerCharacter_Get3D(false);
+    savedPosition = root->NiAVObject_GetTranslate();
+    savedRotation = root->NiAVObject_GetLocalTransform();
+    savedHead = ((NiAVObject*)(NodeView*)root)->GetObjectByName(NiFixedString("Bip01"))->NiAVObject_GetTranslate();
     savedTile = root->NiAVObject_GetParent();
-    savedCull = root->GetAppCulled_00456610();
+    savedCull = root->NiAVObject_GetAppCulled();
     scene = (NiNode*)new NewScene(0);
-    ((NiNode*)FUN_00450b80(3))->AttachChildInAvailableSlot((NiAVObject*)(NiNode*)scene, true);
-    light = (NodeView*)DAT_011c3b3c->ModelLoader_LoadFile("Meshes\\Terminals\\PlayerFaceLights01.NIF", 0, true, false, false,
+    ((NiNode*)GetShadowSceneNodeForIndex_00450b80(3))->AttachChildInAvailableSlot((NiAVObject*)(NiNode*)scene, true);
+    light = (NodeView*)g_modelLoader_011c3b3c->ModelLoader_LoadFile("Meshes\\Terminals\\PlayerFaceLights01.NIF", 0, true, false, false,
                                                   false);
     scene->AttachChildInAvailableSlot((NiAVObject*)(NodeView*)root, true);
     scene->AttachChildInAvailableSlot((NiAVObject*)(NodeView*)light, true);
-    float menu = root->NiAVObject::NiAVObject_GetWorldBound().FUN_0084d030() * 3.0;
-    ((SceneView*)FUN_00450b80(3))->FUN_00b5ca70(light->IsSceneNode(), menu);
-    ((NodeView*)(NiNode*)scene)->FUN_006404b0(3.1415927410125732f, 0.0f, 0.0f, 1.0f);
-    root->NiAVObject_SetTranslate_004bc1f0(0.0f, -5.0f, 0.0f);
-    root->SetRotate_0043fa80(&DAT_011a9448);
+    float menu = root->NiAVObject::NiAVObject_GetWorldBound().BSPerformanceTimer_Start() * 3.0;
+    ((SceneView*)GetShadowSceneNodeForIndex_00450b80(3))->AddAllLightsFromNode_Recurse(light->IsSceneNode(), menu);
+    ((NodeView*)(NiNode*)scene)->SetRotate(3.1415927410125732f, 0.0f, 0.0f, 1.0f);
+    root->SetTranslate_004bc1f0(0.0f, -5.0f, 0.0f);
+    root->NiPointer_NiGeometryData_Destruct(&IDENTITY_011a9448_2);
     NiUpdateData cameraUpdate(0.0f, false, false);
     scene->Update(cameraUpdate);
     radius->SetGo(scene);
     camera = (CameraView*)new NewCamera;
     Rect4 up(0.0f, 1.0f, 1.0f, 0.0f);
-    camera->FUN_00712e60(up);
+    camera->SetPortA(up);
     camera->NiCamera_SetMinNearPlaneDist(1.0f);
     PodPoint3 rootUpdate;
     rootUpdate.SetComponents(0.0f, 1.0f, 0.0f);
@@ -1681,31 +1691,31 @@ void FUN_007fd6c0_Class::UpdatePlayerFaceScene()
     camera->SetLookAt(rootUpdate, reinterpret_cast<const PodPoint3&>(NiPoint3(0.0f, 0.0f, 1.0f)));
     Frustum RootUpdate(false);
     RootUpdate.farPlane = Main_GetWorldSceneGraph()->GetFarPlane();
-    RootUpdate.nearPlane = *DAT_01203144.Setting_Float_00403e20();
+    RootUpdate.nearPlane = *fNearDistance.Float_00403e20();
     camera->NiCamera_SetMaxFarNearRatio(RootUpdate.farPlane / RootUpdate.nearPlane);
-    float angle = (*DAT_01203150.Setting_Float_00403e20() * 0.01745329238474369) * *DAT_011db5ec.Setting_Float_00403e20();
+    float angle = (*fDefaultFOV.Float_00403e20() * 0.01745329238474369) * *fRenderedTerminalFOV.Float_00403e20();
     RootUpdate.left = -tan_0057dd70(angle);
     RootUpdate.right = tan_0057dd70(angle);
     RootUpdate.bottom = -tan_0057dd70(angle);
     RootUpdate.top = tan_0057dd70(angle);
     RootUpdate.ortho = false;
-    camera->FUN_00a6faf0(RootUpdate);
+    camera->UpdateViewFrustum_00a6faf0(RootUpdate);
     NiUpdateData menuRoot(0.0f, false, false);
     camera->Update(menuRoot);
     root->SetAppCulled(false);
     radius->RaceSexMenu_RotatePlayer(0.5235987901687622f, true);
     radius->RaceSexMenu_ZoomPlayer(0.0f, true);
-    FORenderedMenuRaceSex_LightButton(radius->FUN_007dcc00());
+    FORenderedMenuRaceSex_LightButton(radius->GetCurrentPage());
 }
 
-struct FUN_007fe930_Class : HackLight
+struct ForwardClearMenuLight_Class : HackLight
 {
     void ClearMenuLight_Thunk();
 };
 // @fnv 0x007fe930
-// src: GUESS 0x007fe930 (confidence: medium)
+// src: GUESS 0x007fe930 (confidence: high)
 // pdb: FORenderedMenuRaceSex::GetParentNodeToRender | FORenderedMenuRaceSex.obj | debug, object-file run extension, low
-void FUN_007fe930_Class::ClearMenuLight_Thunk()
+void ForwardClearMenuLight_Class::ClearMenuLight_Thunk()
 {
     NiAVObject* pObject = ClearMenuLight();
 }
@@ -1748,40 +1758,40 @@ void MenuDriver::FORenderedMenuRaceSex_LightButton(int aiButton)
     }
 }
 
-struct FUN_007ff650_h
+struct ShadowSceneNode_h
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    void FUN_0043d410(float, unsigned int, unsigned int);
+    void UpdateObjectLighting_Class(float, unsigned int, unsigned int);
 };
 
-struct FUN_007ff650_p
+struct FORenderedTerminal_p
 {
-    void NiAVObject_Update(FUN_007ff650_h*);
+    void NiAVObject_Update(ShadowSceneNode_h*);
 };
 
-struct FUN_007ff650_q
+struct NiAVObject_q
 {
-    void FUN_00450f90(unsigned int);
+    void NiAVObject_SetAppCulled(unsigned int);
 };
 
-struct FUN_007ff650_r
+struct BSFadeNode_r
 {
-    void FUN_00b4dfd0(float, float);
+    void SetRange(float, float);
     void BSFadeNode_TurnFadeNodeOff();
     void BSFadeNode_SetFadingFlag(unsigned int);
 };
 
-struct FUN_007ff650_g
+struct ImageSpaceManager_g
 {
-    FUN_007ff650_r* Modelloader_GetReferencedThis();
+    BSFadeNode_r* Modelloader_GetReferencedThis();
 };
 
-extern FUN_007ff650_g DAT_011db63c;
-extern float DAT_01017130;
+extern ImageSpaceManager_g g_spTerminalStaticGeometry_011db63c;
+extern float kFloat_100000;
 
-struct FUN_007ff650_cls : public FORenderedMenu
+struct FORenderedMenu_View : public FORenderedMenu
 {
     int unkD8;
     int unkDC;
@@ -1790,43 +1800,43 @@ struct FUN_007ff650_cls : public FORenderedMenu
     float unkE8;
     unsigned char unkEC;
 
-    FUN_007ff650_p* FUN_005585e0();
-    FUN_007ff650_q* NiAVObject_GetCollisionObject();
+    FORenderedTerminal_p* GetMapName();
+    NiAVObject_q* NiAVObject_GetCollisionObject();
     void FORenderedTerminal_OnMenuOpen();
 };
 
-ShadowSceneNode* FUN_00450b80(unsigned int);
+ShadowSceneNode* GetShadowSceneNodeForIndex_00450b80(unsigned int);
 
 // @fnv 0x007ff650
-// src: COMMUNITY 0x007ff650
+// src: XBOX_RETAIL_PDB 0x007ff650
 // pdb: FORenderedTerminal::OnMenuOpen | FORenderedTerminal.obj | retail, upstream name already matches, high
 // pdb locals: pscreenParent, foo
-void FUN_007ff650_cls::FORenderedTerminal_OnMenuOpen()
+void FORenderedMenu_View::FORenderedTerminal_OnMenuOpen()
 {
-    FUN_007ff650_h local2;
-    FUN_007ff650_p* a = this->FUN_005585e0();
-    FUN_00450b80(1)->AttachChildInAvailableSlot((NiAVObject*)this->FUN_005585e0(), true);
-    local2.FUN_0043d410(0.0f, 0, 0);
+    ShadowSceneNode_h local2;
+    FORenderedTerminal_p* a = this->GetMapName();
+    GetShadowSceneNodeForIndex_00450b80(1)->AttachChildInAvailableSlot((NiAVObject*)this->GetMapName(), true);
+    local2.UpdateObjectLighting_Class(0.0f, 0, 0);
     a->NiAVObject_Update(&local2);
     if (this->NiAVObject_GetCollisionObject() != 0)
     {
-        this->NiAVObject_GetCollisionObject()->FUN_00450f90(0);
+        this->NiAVObject_GetCollisionObject()->NiAVObject_SetAppCulled(0);
     }
-    this->OnMenuOpen_007fb040();
+    this->FORenderedMenu_OnMenuOpen();
     this->unkEC = 0;
     this->unkE8 = 0.0f;
-    if (DAT_011db63c.Modelloader_GetReferencedThis() != 0)
+    if (g_spTerminalStaticGeometry_011db63c.Modelloader_GetReferencedThis() != 0)
     {
-        DAT_011db63c.Modelloader_GetReferencedThis()->FUN_00b4dfd0(DAT_01017130, DAT_01017130);
-        DAT_011db63c.Modelloader_GetReferencedThis()->BSFadeNode_TurnFadeNodeOff();
-        DAT_011db63c.Modelloader_GetReferencedThis()->BSFadeNode_SetFadingFlag(0);
+        g_spTerminalStaticGeometry_011db63c.Modelloader_GetReferencedThis()->SetRange(kFloat_100000, kFloat_100000);
+        g_spTerminalStaticGeometry_011db63c.Modelloader_GetReferencedThis()->BSFadeNode_TurnFadeNodeOff();
+        g_spTerminalStaticGeometry_011db63c.Modelloader_GetReferencedThis()->BSFadeNode_SetFadingFlag(0);
     }
 }
 
 struct Obj82
 {
-    bool GetAppCulled_00456610();
-    void FUN_00450f90(bool);
+    bool NiAVObject_GetAppCulled();
+    void NiAVObject_SetAppCulled(bool);
 };
 // Menu.h lacks this tile-link accessor.
 struct MenuTileLink : Menu
@@ -1835,9 +1845,9 @@ struct MenuTileLink : Menu
 };
 struct Manager82
 {
-    MenuTileLink* FUN_00726070();
+    MenuTileLink* BSstrcat_00726070();
 };
-extern Manager82* DAT_011d96c0;
+extern Manager82* g_pHudMainMenuInstance_011d96c0;
 struct Rect82
 {
     float left, right, top, bottom;
@@ -1850,9 +1860,9 @@ struct Frustum82
 };
 struct Camera82
 {
-    Frustum82& FUN_0045bbe0();
-    void FUN_00712e60(const Rect82&);
-    void FUN_00a6faf0(const Frustum82&);
+    Frustum82& GetViewFrustum();
+    void SetPortA(const Rect82&);
+    void UpdateViewFrustum_00a6faf0(const Frustum82&);
 };
 struct Accumulator82
 {
@@ -1862,19 +1872,19 @@ struct Accumulator82
 };
 struct Scene82
 {
-    Accumulator82* FUN_008d80e0();
-    Camera82* FUN_006629f0();
+    Accumulator82* GetProcessInteger();
+    Camera82* GetAnimationData();
 };
 struct Interface82
 {
     bool InterfaceManager_IsDebugTextVisible();
-    Obj82* FUN_005e3fc0();
+    Obj82* GetInterfaceAuxiliaryNode();
     Scene82* SkyObject_GetNiNode();
-    void* FUN_0045cd60();
+    void* GetNext_0045cd60();
 };
 struct Target82
 {
-    void* FUN_00b6b260();
+    void* GetGroup();
 };
 struct TargetManager82
 {
@@ -1886,7 +1896,7 @@ struct Pointer82
     void* value;
     Pointer82(int);
     ~Pointer82();
-    void FUN_0066b0d0(Target82*);
+    void Reset_Class_0066b0d0(Target82*);
     Target82* Modelloader_GetReferencedThis();
 };
 struct ObjectPointer82
@@ -1902,8 +1912,8 @@ void BSRenderedTexture_StartOffscreen(void*, void*);
 Obj82* Interface_GetDebugTextRoot();
 FORenderedMenu* Interface_GetPipboy();
 void BSShaderUtil_AccumulateScene(Camera82*, Obj82*, Accumulator82*);
-void FUN_00b6c0d0(Camera82*, Obj82*, int);
-void FUN_00b6b790();
+void RenderScene(Camera82*, Obj82*, int);
+void StopOffscreen();
 struct Partial82
 {
     void ImageSpaceManager_EnablePartialRender(int, int);
@@ -1911,11 +1921,11 @@ struct Partial82
 Partial82* BSShaderManager_GetImageSpaceManager();
 // Renders the scene through the accumulator with a temporary orthographic frustum, restoring UI visibility, rect and camera state afterwards.
 // @fnv 0x007fba00
-// src: COMMUNITY 0x007fba00
+// src: XBOX_RETAIL_PDB 0x007fba00
 // pdb: FORenderedMenu::Draw | FORenderedMenu.obj | retail, call graph (shared callers), high
 // pdb params: apTarget, aeClearMode, apSwapTarget
 // pdb locals: prevcolor, sptempRenderTarget, oldfrust, bconsoleCulled, bHUDCulled, pHUD, bcullcursor, pconsoleRoot, pr, pim, pscene_graph, pcursor, pcamera, pculler, frust
-void FORenderedMenu::Render_007fba00(void* apTarget, void* aeClearMode, Target82* apSwapTarget)
+void FORenderedMenu::FORenderedMenu_Draw(void* apTarget, void* aeClearMode, Target82* apSwapTarget)
 {
     if (!bInitialized)
         return;
@@ -1924,25 +1934,25 @@ void FORenderedMenu::Render_007fba00(void* apTarget, void* aeClearMode, Target82
     NiRenderer* renderer5 = NiXenonRenderer_GetRenderer();
     Interface82* interface23 = InterfaceManager_GetSingleton();
     if (interface23->InterfaceManager_IsDebugTextVisible())
-        interface23->FUN_005e3fc0()->FUN_00450f90(true);
+        interface23->GetInterfaceAuxiliaryNode()->NiAVObject_SetAppCulled(true);
     Scene82* scene3 = interface23->SkyObject_GetNiNode();
-    Accumulator82* render4 = scene3->FUN_008d80e0();
+    Accumulator82* render4 = scene3->GetProcessInteger();
     render4->BSCullingProcess_SetAccumulator(((ObjectPointer82*)&spAccumulator)->Modelloader_GetReferencedThis());
     Rect82 rect2(0.0f, 0.0f, 0.0f, 0.0f);
     renderer5->GetBackgroundColor(reinterpret_cast<NiVector4*>(&rect2));
     renderer5->SetBackgroundColor(reinterpret_cast<NiVector4*>(&BackgroundColor));
-    Camera82* camera23 = scene3->FUN_006629f0();
+    Camera82* camera23 = scene3->GetAnimationData();
     Pointer82 target31(0);
     if (!apSwapTarget)
-        target31.FUN_0066b0d0(BSShaderManager_GetTextureManager(NiXenonRenderer_GetRenderer())->BSTextureManager_BorrowRenderedTexture(49, 0, 0, 0));
+        target31.Reset_Class_0066b0d0(BSShaderManager_GetTextureManager(NiXenonRenderer_GetRenderer())->BSTextureManager_BorrowRenderedTexture(49, 0, 0, 0));
     else
-        target31.FUN_0066b0d0(apSwapTarget);
+        target31.Reset_Class_0066b0d0(apSwapTarget);
     if (BSRenderedTexture_QOutsideFrame())
     {
-        BSRenderedTexture_StartOffscreen(aeClearMode, target31.Modelloader_GetReferencedThis()->FUN_00b6b260());
-        camera23->FUN_00712e60(Rect82(0.0f, 1.0f, 1.0f, 0.0f));
+        BSRenderedTexture_StartOffscreen(aeClearMode, target31.Modelloader_GetReferencedThis()->GetGroup());
+        camera23->SetPortA(Rect82(0.0f, 1.0f, 1.0f, 0.0f));
     }
-    Frustum82 frustum12 = camera23->FUN_0045bbe0();
+    Frustum82 frustum12 = camera23->GetViewFrustum();
     Frustum82 saved14 = frustum12;
     frustum12.ortho = true;
     frustum12.left = 0.0f;
@@ -1951,49 +1961,49 @@ void FORenderedMenu::Render_007fba00(void* apTarget, void* aeClearMode, Target82
     frustum12.bottom = 0.0f;
     frustum12.nearPlane = 0.0f;
     frustum12.farPlane = 10000.0f;
-    camera23->FUN_00a6faf0(frustum12);
+    camera23->UpdateViewFrustum_00a6faf0(frustum12);
     renderer5->SetCurrentCamera(reinterpret_cast<NiCamera*>(camera23));
-    Tile* tile16 = (Tile*)interface23->FUN_0045cd60();
+    Tile* tile16 = (Tile*)interface23->GetNext_0045cd60();
     bool oldTile23 = false;
     if (tile16)
     {
-        oldTile23 = ((NiAVObject*)tile16->GetModel_0056c7f0())->GetAppCulled_00456610();
-        ((NiAVObject*)tile16->GetModel_0056c7f0())->FUN_00450f90(true);
+        oldTile23 = ((NiAVObject*)tile16->GetNode_0056c7f0())->NiAVObject_GetAppCulled();
+        ((NiAVObject*)tile16->GetNode_0056c7f0())->NiAVObject_SetAppCulled(true);
     }
     Obj82* object4 = Interface_GetDebugTextRoot();
-    bool oldObject25 = object4 ? object4->GetAppCulled_00456610() : false;
+    bool oldObject25 = object4 ? object4->NiAVObject_GetAppCulled() : false;
     if (object4)
-        object4->FUN_00450f90(true);
-    MenuTileLink* menu1 = DAT_011d96c0->FUN_00726070();
-    bool oldMenu21 = ((NiAVObject*)((Tile*)menu1->Tile_GetMenuTile())->GetModel_0056c7f0())->GetAppCulled_00456610();
-    ((NiAVObject*)((Tile*)menu1->Tile_GetMenuTile())->GetModel_0056c7f0())->FUN_00450f90(true);
+        object4->NiAVObject_SetAppCulled(true);
+    MenuTileLink* menu1 = g_pHudMainMenuInstance_011d96c0->BSstrcat_00726070();
+    bool oldMenu21 = ((NiAVObject*)((Tile*)menu1->Tile_GetMenuTile())->GetNode_0056c7f0())->NiAVObject_GetAppCulled();
+    ((NiAVObject*)((Tile*)menu1->Tile_GetMenuTile())->GetNode_0056c7f0())->NiAVObject_SetAppCulled(true);
     if (this != Interface_GetPipboy())
-        ((ObjectPointer82*)&m_pRenderedMenuObject)->Modelloader_GetReferencedThis()->FUN_00450f90(false);
+        ((ObjectPointer82*)&m_pRenderedMenuObject)->Modelloader_GetReferencedThis()->NiAVObject_SetAppCulled(false);
     FORenderedMenu_HidePopupMenus(this);
     render4->BSCullingProcess_PushCullMode(1);
-    BSShaderUtil_AccumulateScene(scene3->FUN_006629f0(), ((ObjectPointer82*)&m_pRenderedMenuObject)->Modelloader_GetReferencedThis(), render4);
-    FUN_00b6c0d0(scene3->FUN_006629f0(), ((ObjectPointer82*)&spAccumulator)->Modelloader_GetReferencedThis(), 0);
+    BSShaderUtil_AccumulateScene(scene3->GetAnimationData(), ((ObjectPointer82*)&m_pRenderedMenuObject)->Modelloader_GetReferencedThis(), render4);
+    RenderScene(scene3->GetAnimationData(), ((ObjectPointer82*)&spAccumulator)->Modelloader_GetReferencedThis(), 0);
     render4->BSCullingProcess_PopCullMode();
     FORenderedMenu_UnhidePopupMenus(this);
     render4->BSCullingProcess_SetAccumulator(0);
     if (this != Interface_GetPipboy())
-        ((ObjectPointer82*)&m_pRenderedMenuObject)->Modelloader_GetReferencedThis()->FUN_00450f90(true);
-    ((NiAVObject*)((Tile*)menu1->Tile_GetMenuTile())->GetModel_0056c7f0())->FUN_00450f90(oldMenu21);
+        ((ObjectPointer82*)&m_pRenderedMenuObject)->Modelloader_GetReferencedThis()->NiAVObject_SetAppCulled(true);
+    ((NiAVObject*)((Tile*)menu1->Tile_GetMenuTile())->GetNode_0056c7f0())->NiAVObject_SetAppCulled(oldMenu21);
     if (tile16)
-        ((NiAVObject*)tile16->GetModel_0056c7f0())->FUN_00450f90(oldTile23);
+        ((NiAVObject*)tile16->GetNode_0056c7f0())->NiAVObject_SetAppCulled(oldTile23);
     if (object4)
-        object4->FUN_00450f90(oldObject25);
-    FUN_00b6b790();
+        object4->NiAVObject_SetAppCulled(oldObject25);
+    StopOffscreen();
     DoEffect((Arg*)target31.Modelloader_GetReferencedThis(), apTarget, (int)aeClearMode);
     if (!apSwapTarget)
         BSShaderManager_GetTextureManager(target31.Modelloader_GetReferencedThis())->BSTextureManager_ReturnRenderedTexture();
     renderer5->SetBackgroundColor(reinterpret_cast<NiVector4*>(&rect2));
-    camera23->FUN_00a6faf0(saved14);
+    camera23->UpdateViewFrustum_00a6faf0(saved14);
     if (bUsePartialScreenGeometry)
         BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_EnablePartialRender(0, 0);
     vf4();
     if (interface23->InterfaceManager_IsDebugTextVisible())
-        interface23->FUN_005e3fc0()->FUN_00450f90(false);
+        interface23->GetInterfaceAuxiliaryNode()->NiAVObject_SetAppCulled(false);
 }
 
 namespace n7f8 {
@@ -2140,30 +2150,31 @@ struct Player
     virtual void v132();
     virtual int v133();
     bool IsRefractive();
-    Anim* FUN_00950a60(bool b);
+    Anim* PlayerCharacter_GetAnimation(bool b);
     unsigned short Actor_GetAnimGroup(int aeGroup, int apWeaponItem, int abCheckHandToHand, int apAnim);
 };
 void __cdecl Interface_RestoreMenuElements();
 void __cdecl TESImageSpaceModifier_AllowGetHit(char c);
-extern bool DAT_011db378;
+extern bool g_burstSoundEnabled_011db378;
 }
 // @fnv 0x007f8170
+// src: XBOX_RETAIL_PDB 0x007f8170
 // pdb: FOPipboyManager::OnMenuClose | FOPipboyManager.obj | retail, string-set bridge, high
 // pdb locals: panim
 void PipboyMenuTransitions::ClosePipboyMenu()
 {
     using namespace n7f8;
-    reinterpret_cast<RenderedMenuInterface*>(this)->FOPipboyManager_SetRefractive(((Player*)DAT_011dea3c)->IsRefractive());
-    Anim* anim = ((Player*)DAT_011dea3c)->FUN_00950a60(true);
+    reinterpret_cast<RenderedMenuInterface*>(this)->FOPipboyManager_SetRefractive(((Player*)g_thePlayer_011dea3c_2)->IsRefractive());
+    Anim* anim = ((Player*)g_thePlayer_011dea3c_2)->PlayerCharacter_GetAnimation(true);
     if (anim)
     {
         if (!anim->Animation_SpecialIdleDonePlaying())
             anim->Animation_ClearGroup(7, 0.0f);
-        anim->Animation_PlayGroup(((Player*)DAT_011dea3c)->Actor_GetAnimGroup(0, 0, 0, 0), 1, -1, -1);
-        ((Player*)DAT_011dea3c)
-            ->FUN_00950a60(false)
-            ->Animation_PlayGroup(((Player*)DAT_011dea3c)->Actor_GetAnimGroup(0, 0, 0, 0), 1, -1, -1);
-        if (((Player*)DAT_011dea3c)->v133())
+        anim->Animation_PlayGroup(((Player*)g_thePlayer_011dea3c_2)->Actor_GetAnimGroup(0, 0, 0, 0), 1, -1, -1);
+        ((Player*)g_thePlayer_011dea3c_2)
+            ->PlayerCharacter_GetAnimation(false)
+            ->Animation_PlayGroup(((Player*)g_thePlayer_011dea3c_2)->Actor_GetAnimGroup(0, 0, 0, 0), 1, -1, -1);
+        if (((Player*)g_thePlayer_011dea3c_2)->v133())
             anim->Animation_PlayGroup(0, 1, -1, 0);
     }
     if (!IsUnk28Set())
@@ -2171,10 +2182,10 @@ void PipboyMenuTransitions::ClosePipboyMenu()
     static_cast<RenderedMenuAudio*>(BSAudio::GetSingleton())->GetSoundHandleByEditorID("UIPipBoyAccessDown", 0x121).Play(false);
     reinterpret_cast<BSSoundHandle&>(pBackgroundHum).Stop();
     reinterpret_cast<BSSoundHandle&>(pBackgroundHum).Release();
-    FUN_007fa010(0);
+    FOPipboyManager_ActivateButton(0);
     Interface_RestoreMenuElements();
     ResetMenuState();
-    DAT_011db378 = false;
+    g_burstSoundEnabled_011db378 = false;
     n7f8::TESImageSpaceModifier_AllowGetHit(1);
 }
 
@@ -2196,13 +2207,13 @@ struct Camera7fb7
 
 struct View7fb7
 {
-    Camera7fb7* FUN_006629f0();
+    Camera7fb7* GetAnimationData();
 };
 
 struct Record7fb7
 {
     NiGeometry* AnimatingText_GetFullText();
-    const Point2_7fb7& FUN_00891170();
+    const Point2_7fb7& GetFilename();
 };
 
 struct Results7fb7
@@ -2210,17 +2221,17 @@ struct Results7fb7
     Record7fb7* ProcessArray_GetItem(unsigned int uiResult);
 };
 
-class GlobalObject_00e98f20
+class NiPick_GlobalObject
 {
   public:
-    GlobalObject_00e98f20(int uiResultsInitialSize, int uiResultsGrowBy);
-    ~GlobalObject_00e98f20();
+    NiPick_GlobalObject(int uiResultsInitialSize, int uiResultsGrowBy);
+    ~NiPick_GlobalObject();
     void SetByteAtOffset17(int iPickType);
-    void SetTarget_00705fc0(NiGeometry* pkTarget);
-    void FUN_006ecd40(int iSortType);
+    void NiPick_SetTarget(NiGeometry* pkTarget);
+    void Initialize_006ecd40(int iSortType);
     void SetByteAtOffset30(int iFrontOnly);
-    bool FUN_00e98e20(const PodPoint3& kSource, const PodPoint3& kWorldPosition, bool bAppend);
-    Results7fb7* FUN_00500940();
+    bool PerformPick_00e98e20(const PodPoint3& kSource, const PodPoint3& kWorldPosition, bool bAppend);
+    Results7fb7* GetHeader_00500940();
     int m_kNextStreamField[13];
 };
 
@@ -2240,7 +2251,7 @@ Camera7fb7* __fastcall GetRenderedMenuCamera(FORenderedMenu* menu);
 // @fnv 0x007fb790
 // src: COMMUNITY 0x007fb790
 // pdb: FORenderedMenu::Shutdown | FORenderedMenu.obj | retail, object-file run extension, low
-bool FORenderedMenu::Pick_007fb790(void* pkUnused, float* pfX, float* pfY)
+bool FORenderedMenu::HandleClickBase_007fb790(void* pkUnused, float* pfX, float* pfY)
 {
     bool bResult = false;
     m_pRenderedMenuObject->SetAppCulled(false);
@@ -2248,27 +2259,27 @@ bool FORenderedMenu::Pick_007fb790(void* pkUnused, float* pfX, float* pfY)
     if (!spScreenTriShape)
         return false;
     PodPoint3 kSource;
-    kSource.FUN_006815c0();
+    kSource.GetItem_Class_006815c0();
     PodPoint3 kWorldPosition;
-    kWorldPosition.FUN_006815c0();
-    GlobalObject_00e98f20 kPickObj(0, 8);
+    kWorldPosition.GetItem_Class_006815c0();
+    NiPick_GlobalObject kPickObj(0, 8);
     Camera7fb7* pkCamera3D;
     if (GetRenderedMenuCamera(this))
         pkCamera3D = GetRenderedMenuCamera(this);
     else
-        pkCamera3D = Calls7fb7::Main_GetWorldSceneGraph()->FUN_006629f0();
+        pkCamera3D = Calls7fb7::Main_GetWorldSceneGraph()->GetAnimationData();
     kPickObj.SetByteAtOffset17(1);
-    kPickObj.SetTarget_00705fc0(spScreenTriShape);
-    kPickObj.FUN_006ecd40(0);
+    kPickObj.NiPick_SetTarget(spScreenTriShape);
+    kPickObj.Initialize_006ecd40(0);
     kPickObj.SetByteAtOffset30(1);
     pkCamera3D->MapScreenToRay((int)pkInput->TESCombatStyle_GetWeaponMinRangeMult(), (int)pkInput->QueuedModel_GetOverriddenVisualDistance(), kSource, kWorldPosition, 0);
-    if (kPickObj.FUN_00e98e20(kSource, kWorldPosition, false))
+    if (kPickObj.PerformPick_00e98e20(kSource, kWorldPosition, false))
     {
         unsigned int uiResult = 0;
-        Record7fb7* pkResult = kPickObj.FUN_00500940()->ProcessArray_GetItem(uiResult);
+        Record7fb7* pkResult = kPickObj.GetHeader_00500940()->ProcessArray_GetItem(uiResult);
         if (pkResult && pkResult->AnimatingText_GetFullText() == spScreenTriShape)
         {
-            Point2_7fb7 kUV = pkResult->FUN_00891170();
+            Point2_7fb7 kUV = pkResult->GetFilename();
             if (Calls7fb7::Interface_IsMenuIDVisible(0x40c, 0))
             {
                 kUV.x *= 0.62999999523162842;
@@ -2292,14 +2303,14 @@ public:
     void* BSRenderedTexture_GetTexture(int);
 };
 
-namespace recon7fbee0 {
-extern "C" char DAT_011ae5e8, DAT_011ae5ec, DAT_011ae5f0, DAT_011ae5f4, DAT_011ae5f8;
-extern "C" char DAT_012007e8, DAT_012007ec, DAT_012007f0, DAT_012007f4, DAT_012007f8;
-extern "C" char DAT_01200800, DAT_01200810, DAT_01200818, DAT_011db520, DAT_011db464;
+namespace Tile_recon {
+extern "C" char g_fScanlineTexelScale, g_fPipboyBlurIntensity, g_fScanlineScale, g_fPipboyMenuHeight, g_fDistortHorizontalScale;
+extern "C" char g_fScanlineShaderParamY, g_iImageSpaceClearMode, g_fDistortVerticalScale, g_fDistortPosition, g_bScanlineDistortEnabled;
+extern "C" char g_afScanlineConstants_0, g_spPipboyScanlinesTexture, g_spBB8590Shared_01200818, fDistortVerticalScale, fDistortHorizontalScale;
 struct Ptr
 {
-    Ptr& FUN_006e5cc0(const Ptr&);
-    void FUN_0066b0d0(void*);
+    Ptr& Assign(const Ptr&);
+    void Reset_Class_0066b0d0(void*);
 };
 struct Node
 {
@@ -2323,59 +2334,59 @@ struct Four
 }
 
 // @fnv 0x007fbee0
-// src: COMMUNITY 0x007fbee0
+// src: XBOX_RETAIL_PDB 0x007fbee0
 // pdb: FORenderedMenu::DoEffect | FORenderedMenu.obj | retail, upstream name already matches, high
 // pdb params: apSource, apDest, aeClearMode
 // pdb locals: pim
 void FORenderedMenu::DoEffect(Arg* apSource, void* apDest, int aeClearMode)
 {
-    using namespace recon7fbee0;
-    void* pUnused = recon7fbee0::InterfaceManager_GetSingleton();
-    *(float*)&DAT_011ae5e8 = fBlurRadius;
-    *(float*)&DAT_011ae5ec = fBlurIntensity;
-    *(float*)&DAT_011ae5f0 = fScanlineScale;
-    *(float*)&DAT_012007e8 = 0.0f;
-    ((Ptr*)&DAT_01200810)->FUN_006e5cc0(*(Ptr*)&spScanlinesTexture);
-    ((Ptr*)&DAT_01200818)->FUN_0066b0d0(apSource->BSRenderedTexture_GetTexture(0));
-    if (this == recon7fbee0::Interface_GetPipboy())
-        *(float*)&DAT_011ae5f4 = recon7fbee0::InterfaceManager_GetMenuHeight();
+    using namespace Tile_recon;
+    void* pUnused = Tile_recon::InterfaceManager_GetSingleton();
+    *(float*)&g_fScanlineTexelScale = fBlurRadius;
+    *(float*)&g_fPipboyBlurIntensity = fBlurIntensity;
+    *(float*)&g_fScanlineScale = fScanlineScale;
+    *(float*)&g_fScanlineShaderParamY = 0.0f;
+    ((Ptr*)&g_spPipboyScanlinesTexture)->Assign(*(Ptr*)&spScanlinesTexture);
+    ((Ptr*)&g_spBB8590Shared_01200818)->Reset_Class_0066b0d0(apSource->BSRenderedTexture_GetTexture(0));
+    if (this == Tile_recon::Interface_GetPipboy())
+        *(float*)&g_fPipboyMenuHeight = Tile_recon::InterfaceManager_GetMenuHeight();
     else
-        *(float*)&DAT_011ae5f4 = pMenuTile->FUN_00a011b0(0xfb0);
+        *(float*)&g_fPipboyMenuHeight = pMenuTile->GetFloat_00a011b0(0xfb0);
     if (m_bBurstActive)
     {
-        *(float*)&DAT_011ae5ec *= 1.0f + fBurstCurrentIntensity;
-        *(float*)&DAT_011ae5e8 *= 1.0f + fBurstCurrentIntensity;
+        *(float*)&g_fPipboyBlurIntensity *= 1.0f + fBurstCurrentIntensity;
+        *(float*)&g_fScanlineTexelScale *= 1.0f + fBurstCurrentIntensity;
     }
     if (bVertHoldActive)
-        *(float*)&DAT_012007e8 = recon7fbee0::InterfaceManager_GetMenuHeight() * fVertHoldCurrentPosition;
+        *(float*)&g_fScanlineShaderParamY = Tile_recon::InterfaceManager_GetMenuHeight() * fVertHoldCurrentPosition;
     if (bShudderActive)
-        *(float*)&DAT_012007e8 += recon7fbee0::InterfaceManager_GetMenuHeight() * fShudderCurrentPosition;
-    *(float*)&DAT_011ae5ec += fPulseCurrentBrighten;
-    *(float*)&DAT_011ae5e8 += fPulseCurrentRadius;
+        *(float*)&g_fScanlineShaderParamY += Tile_recon::InterfaceManager_GetMenuHeight() * fShudderCurrentPosition;
+    *(float*)&g_fPipboyBlurIntensity += fPulseCurrentBrighten;
+    *(float*)&g_fScanlineTexelScale += fPulseCurrentRadius;
     if (bDistortActive)
     {
-        *(float*)&DAT_012007f0 = *((Setting*)&recon7fbee0::DAT_011db520)->Setting_Float_00403e20();
-        *(float*)&DAT_011ae5f8 = *((Setting*)&DAT_011db464)->Setting_Float_00403e20();
-        *(float*)&DAT_012007f4 = fDistortPosition;
-        DAT_012007f8 = 1;
+        *(float*)&g_fDistortVerticalScale = *((Setting*)&Tile_recon::fDistortVerticalScale)->Float_00403e20();
+        *(float*)&g_fDistortHorizontalScale = *((Setting*)&fDistortHorizontalScale)->Float_00403e20();
+        *(float*)&g_fDistortPosition = fDistortPosition;
+        g_bScanlineDistortEnabled = 1;
     }
     else
     {
-        *(float*)&DAT_012007f0 = 0.0f;
-        *(float*)&DAT_011ae5f8 = 0.0f;
-        *(float*)&DAT_012007f4 = -1.0f;
+        *(float*)&g_fDistortVerticalScale = 0.0f;
+        *(float*)&g_fDistortHorizontalScale = 0.0f;
+        *(float*)&g_fDistortPosition = -1.0f;
     }
-    *(Four*)&DAT_01200800 = *(Four*)&TintColor;
+    *(Four*)&g_afScanlineConstants_0 = *(Four*)&TintColor;
     if (bUsePartialScreenGeometry && !((Node*)&spPartialScreenGeometry)->Modelloader_GetReferencedThis())
-        recon7fbee0::BSShaderManager_GetImageSpaceManager()->CreatePartialScreenGeometry(recon7fbee0::InterfaceManager_GetMenuHeight(), recon7fbee0::InterfaceManager_GetMenuHeight(), (Node*)&spPartialScreenGeometry);
+        Tile_recon::BSShaderManager_GetImageSpaceManager()->CreatePartialScreenGeometry(Tile_recon::InterfaceManager_GetMenuHeight(), Tile_recon::InterfaceManager_GetMenuHeight(), (Node*)&spPartialScreenGeometry);
     if (bUsePartialScreenGeometry)
-        recon7fbee0::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_EnablePartialRender(1, ((Node*)&spPartialScreenGeometry)->Modelloader_GetReferencedThis());
-    *(int*)&DAT_012007ec = aeClearMode;
-    recon7fbee0::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_RenderEffect(10, recon7fbee0::NiXenonRenderer_GetRenderer(), apSource, apDest, 0, 1);
-    ((Ptr*)&DAT_01200818)->FUN_0066b0d0(0);
+        Tile_recon::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_EnablePartialRender(1, ((Node*)&spPartialScreenGeometry)->Modelloader_GetReferencedThis());
+    *(int*)&g_iImageSpaceClearMode = aeClearMode;
+    Tile_recon::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_RenderEffect(10, Tile_recon::NiXenonRenderer_GetRenderer(), apSource, apDest, 0, 1);
+    ((Ptr*)&g_spBB8590Shared_01200818)->Reset_Class_0066b0d0(0);
 }
 
-extern "C" char DAT_0101e460;
+extern "C" char str_Bip01;
 struct Node007f
 {
     virtual void v00();
@@ -2437,16 +2448,16 @@ struct Node007f
     virtual void v38();
     virtual void v39();
     virtual void v3a(Node007f*);
-    void FUN_00450f90(bool);
+    void NiAVObject_SetAppCulled(bool);
     void NiAVObject_Update(NiUpdateData&);
     void NiAVObject_SetTranslate(const void*);
-    void SetRotate_0043fa80(const void*);
+    void NiPointer_NiGeometryData_Destruct(const void*);
     void RemoveAllLights();
 };
 struct Ref007f
 {
     Node007f* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(void*);
+    void Reset_Class_0066b0d0(void*);
 };
 struct Owner007f
 {
@@ -2469,62 +2480,63 @@ struct Owner007f
     bool b14C;
     bool IsUnk28Set();
     Node007f* NiAVObject_GetCollisionObject();
-    Node007f* FUN_005585e0();
+    Node007f* GetMapName();
     void ResetMenuState();
     void FORenderedMenuRaceSex_LightButton(int);
     void FORenderedMenuRaceSex_OnMenuClose();
 };
 // @fnv 0x007fdf40
-// src: COMMUNITY 0x007fdf40
+// src: XBOX_RETAIL_PDB 0x007fdf40
 // pdb: FORenderedMenuRaceSex::OnMenuClose | FORenderedMenuRaceSex.obj | retail, upstream name already matches, high
 // pdb locals: foo
 void Owner007f::FORenderedMenuRaceSex_OnMenuClose()
 {
-    DAT_011ad884 = 1;
+    m_bHasEndOfFrameEffects_011ad884 = 1;
     if (!IsUnk28Set())
         return;
     if (NiAVObject_GetCollisionObject())
     {
-        NiAVObject_GetCollisionObject()->FUN_00450f90(true);
+        NiAVObject_GetCollisionObject()->NiAVObject_SetAppCulled(true);
         NiUpdateData ud(0.0f, false, false);
         NiAVObject_GetCollisionObject()->NiAVObject_Update(ud);
     }
     r100.Modelloader_GetReferencedThis()->v3a(r108.Modelloader_GetReferencedThis());
     r100.Modelloader_GetReferencedThis()->v3a(rFC.Modelloader_GetReferencedThis());
-    ((Node007f*)FUN_00450b80(3))->v3a(r100.Modelloader_GetReferencedThis());
-    r100.FUN_0066b0d0(0);
-    ((Node007f*)FUN_00450b80(1))->v3a(FUN_005585e0());
+    ((Node007f*)GetShadowSceneNodeForIndex_00450b80(3))->v3a(r100.Modelloader_GetReferencedThis());
+    r100.Reset_Class_0066b0d0(0);
+    ((Node007f*)GetShadowSceneNodeForIndex_00450b80(1))->v3a(GetMapName());
     r10C.Modelloader_GetReferencedThis()->v37(rFC.Modelloader_GetReferencedThis(), true);
-    rFC.Modelloader_GetReferencedThis()->v27(NiFixedString((const char*)&DAT_0101e460))->NiAVObject_SetTranslate(p140);
-    rFC.Modelloader_GetReferencedThis()->SetRotate_0043fa80(p11C);
+    rFC.Modelloader_GetReferencedThis()->v27(NiFixedString((const char*)&str_Bip01))->NiAVObject_SetTranslate(p140);
+    rFC.Modelloader_GetReferencedThis()->NiPointer_NiGeometryData_Destruct(p11C);
     rFC.Modelloader_GetReferencedThis()->NiAVObject_SetTranslate(p110);
-    rFC.Modelloader_GetReferencedThis()->FUN_00450f90(b14C);
-    rFC.FUN_0066b0d0(0);
-    r104.FUN_0066b0d0(0);
-    rF8.FUN_0066b0d0(0);
-    ((Node007f*)FUN_00450b80(1))->RemoveAllLights();
+    rFC.Modelloader_GetReferencedThis()->NiAVObject_SetAppCulled(b14C);
+    rFC.Reset_Class_0066b0d0(0);
+    r104.Reset_Class_0066b0d0(0);
+    rF8.Reset_Class_0066b0d0(0);
+    ((Node007f*)GetShadowSceneNodeForIndex_00450b80(1))->RemoveAllLights();
     ResetMenuState();
     FORenderedMenuRaceSex_LightButton(-1);
-    r108.FUN_0066b0d0(0);
+    r108.Reset_Class_0066b0d0(0);
 }
 
-struct FUN_007ff740_shell : public FORenderedMenu
+struct FORenderedTerminal : public FORenderedMenu
 {
     NiAVObject* NiAVObject_GetCollisionObject();
     void UpdateBodyPart();
 };
-// If the rendered-menu scene getter returns an object, calls FUN_00450f90(true) and Update on it, then calls v3a with the menu root and resets menu state.
+// If the rendered-menu scene getter returns an object, calls NiAVObject_SetAppCulled(true) and Update on it, then calls v3a with the menu root and resets menu state.
 // @fnv 0x007ff740
+// src: XBOX_RETAIL_PDB 0x007ff740
 // pdb: FORenderedTerminal::OnMenuClose | FORenderedTerminal.obj | retail, object-file gap fill, high
 // pdb locals: foo
-void FUN_007ff740_shell::UpdateBodyPart()
+void FORenderedTerminal::UpdateBodyPart()
 {
     if (NiAVObject_GetCollisionObject())
     {
-        NiAVObject_GetCollisionObject()->FUN_00450f90(true);
+        NiAVObject_GetCollisionObject()->NiAVObject_SetAppCulled(true);
         NiUpdateData upd(0.0f, false, false);
         NiAVObject_GetCollisionObject()->Update(upd);
     }
-    FUN_00450b80(1)->RemoveObject(this->GetMenuRoot());
+    GetShadowSceneNodeForIndex_00450b80(1)->RemoveObject(this->GetMenuRoot());
     ResetMenuState();
 }

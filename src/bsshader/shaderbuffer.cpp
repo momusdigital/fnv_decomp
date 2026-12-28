@@ -55,41 +55,41 @@ ShaderBufferCollection::~ShaderBufferCollection()
 // pdb locals: tempMemContext, dest, peffect
 void InitializeShaderBufferTables()
 {
-    fnv_zlib_memset(DAT_011ffa30, -1, 0x3fc);
-    fnv_zlib_memset(DAT_011ff9d8, 0, 0x54);
+    fnv_zlib_memset(g_aiRenderStateSlotTable, -1, 0x3fc);
+    fnv_zlib_memset(g_aiB7DE0PushCounts_011ff9d8, 0, 0x54);
     g_uiB7DE0Level = 0;
-    DAT_011ffa68 = 1;
-    DAT_011ffa8c = 2;
-    DAT_011ffd3c = 3;
-    DAT_011ffa6c = 4;
-    DAT_011ffa90 = DAT_011ffa94 = 5;
-    DAT_011ffa9c = 6;
-    DAT_011ffa80 = DAT_011ffa7c = 7;
-    DAT_011ffcdc = 8;
-    DAT_011ffb00 = 9;
-    DAT_011ffb0c = DAT_011ffb08 = DAT_011ffb04 = 10;
-    DAT_011ffb18 = DAT_011ffb14 = DAT_011ffb10 = 11;
-    DAT_011ffb1c = 12;
-    DAT_011ffce8 = 13;
-    DAT_011ffc90 = 15;
-    DAT_011ffcd0 = 16;
-    DAT_011ffd30 = DAT_011ffd2c = DAT_011ffd28 = 17;
-    DAT_011ffa50 = 18;
-    DAT_011ffa88 = 19;
+    g_uiZWriteEnableStateSlot = 1;
+    g_uiRenderStateSlotTwo = 2;
+    g_uiFloatAddStateSlot = 3;
+    g_uiAlphaTestEnableStateSlot = 4;
+    g_uiSecondChannelStateSlot = g_uiFirstChannelStateSlot = 5;
+    g_uiDepthBufferStateIndex = 6;
+    g_uiDestBlendStateSlot = g_uiSrcBlendStateSlot = 7;
+    g_uiShaderBufferTableCount_1 = 8;
+    g_B98070Index = 9;
+    g_uiStencilPassStateSlot = g_uiStencilZFailStateSlot = g_uiStencilFailStateSlot = 10;
+    g_uiStencilMaskStateSlot = g_uiStencilRefStateSlot = g_uiStencilFuncStateSlot = 11;
+    g_uiRenderStateSlotTwelve = 12;
+    g_uiShaderBufferTableIndex = 13;
+    g_uiRenderStateSlotFifteen = 15;
+    g_uiColorWriteStateIndex = 16;
+    g_uiColorWriteMrtSlot_3 = g_uiColorWriteMrtSlot_2 = g_uiColorWriteMrtSlot_1 = 17;
+    g_uiWireframeStateSlot = 18;
+    g_uiShaderBufferTableCount_0 = 19;
 }
 
-struct FUN_00aa4060_Manager
+struct MemoryManager_Manager
 {
     void* MemoryManager_Deallocate(void* apMem);
 };
 
-extern FUN_00aa4060_Manager DAT_011f6238;
-extern void* DAT_010ef53c;
+extern MemoryManager_Manager g_memoryManager_011f6238_2;
+extern void* NiTArray_V_NiPointer_VNiShaderConstantMapEntry_vtable;
 
-extern void FUN_0045cec0(void* object);
-extern void __stdcall FUN_00ec5fce(void* base, unsigned int elementSize, unsigned int count, void (*destructor)(void*));
+extern void ImageSpaceManager_View(void* object);
+extern void __stdcall DestroyArrayElements(void* base, unsigned int elementSize, unsigned int count, void (*destructor)(void*));
 
-struct FUN_00b7e2b0_Class
+struct Destroy_Class
 {
     void* unk00;
     void* unk04;
@@ -97,37 +97,37 @@ struct FUN_00b7e2b0_Class
     void* Destroy(unsigned char flags);
 };
 
-// Releases the owned buffer at unk04 via FUN_00ec5fce and the manager, optionally frees this, and returns this.
+// Releases the owned buffer at unk04 via DestroyArrayElements and the manager, optionally frees this, and returns this.
 // @fnv 0x00b7e2b0
-void* FUN_00b7e2b0_Class::Destroy(unsigned char flags)
+void* Destroy_Class::Destroy(unsigned char flags)
 {
     void* base = unk04;
-    *reinterpret_cast<void**>(this) = &DAT_010ef53c;
+    *reinterpret_cast<void**>(this) = &NiTArray_V_NiPointer_VNiShaderConstantMapEntry_vtable;
 
     if (base != 0)
     {
         void* allocation = static_cast<char*>(base) - 4;
         unsigned int count = *reinterpret_cast<unsigned int*>(allocation);
 
-        FUN_00ec5fce(base, 4, count, FUN_0045cec0);
-        DAT_011f6238.MemoryManager_Deallocate(allocation);
+        DestroyArrayElements(base, 4, count, ImageSpaceManager_View);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(allocation);
     }
 
     if ((flags & 1) != 0)
     {
-        DAT_011f6238.MemoryManager_Deallocate(this);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(this);
     }
 
     return this;
 }
 
-namespace fnv_00b7fa40 {
+namespace fnv_ShaderBufferData {
 class ShaderLookupTable
 {
   public:
     void* Find(unsigned int key);
 };
-extern ShaderLookupTable DAT_011f6238;
+extern ShaderLookupTable g_memoryManager_011f6238_2;
 
 void FNVRegisterEntry(void* found, void* name, unsigned int flags);
 void FNVClearRange(void* object, unsigned int value, unsigned int size);
@@ -205,9 +205,9 @@ class SpawnedObject
     SpawnedObject* ShaderBufferData_ShaderBufferData(void* arg1, void* apData, unsigned int aiSize);
 };
 
-// Stores arg3 in m_100, looks up arg3 in DAT_011f6238 and registers arg2 when both are non-zero, clears the first 0x100 bytes, and sets arg1 as owner if non-null.
+// Stores arg3 in m_100, looks up arg3 in g_memoryManager_011f6238_2 and registers arg2 when both are non-zero, clears the first 0x100 bytes, and sets arg1 as owner if non-null.
 // @fnv 0x00b7fa40
-// src: COMMUNITY 0x00b7fa40
+// src: XBOX_RETAIL_PDB 0x00b7fa40
 // pdb: ShaderBufferData::ShaderBufferData | ShaderBuffer.obj | retail, upstream name already matches, high
 // pdb params: apName, apData, aiSize
 SpawnedObject* SpawnedObject::ShaderBufferData_ShaderBufferData(void* apOwner, void* apData, unsigned int aiSize)
@@ -217,7 +217,7 @@ SpawnedObject* SpawnedObject::ShaderBufferData_ShaderBufferData(void* apOwner, v
     {
         if (apData != 0)
         {
-            void* found = DAT_011f6238.Find(aiSize);
+            void* found = g_memoryManager_011f6238_2.Find(aiSize);
             m_104 = found;
             FNVRegisterEntry(found, apData, m_100);
             goto done;
@@ -232,4 +232,4 @@ done:
     }
     return this;
 }
-}  // namespace fnv_00b7fa40
+}  // namespace fnv_ShaderBufferData

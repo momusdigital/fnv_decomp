@@ -22,14 +22,14 @@ inline const float& hkVector4::operator()(int i) const
     return m_f[i];
 }
 
-extern const hkVector4 DAT_010c71e0;
-extern const hkVector4 DAT_010c71b0;
-extern const double DAT_010c8760;
-extern const double DAT_01016978;
-extern const float DAT_0102b3c8;
-extern const float DAT_01011d78;
-extern const float DAT_01017718;
-extern const float DAT_01016248;
+extern const hkVector4 g_rotationOffset_010c71e0;
+extern const hkVector4 g_hkQuadZero_010c71b0;
+extern const double kDouble_m0p001;
+extern const double kDouble_0p001;
+extern const float kFloat_3p14159;
+extern const float g_fZeroE36120_01011d78;
+extern const float kFloat_3_01017718;
+extern const float kFloat_0p5_01016248;
 
 float __cdecl ClampedAcos(float val);
 
@@ -41,7 +41,7 @@ inline float fabs(float f)
 }
 
 // @fnv 0x00cb2a50
-// src: COMMUNITY 0x00cb2a50
+// src: XBOX_RETAIL_PDB 0x00cb2a50
 // pdb: hkQuaternion::removeAxisComponent | hkQuaternion.obj | retail, upstream name already matches, high
 // pdb params: axis
 // pdb locals: perpVector, rotationAxis
@@ -64,7 +64,7 @@ void hkQuaternion::removeAxisComponent(const hkVector4& v)
 
     __m128 term1 = _mm_mul_ps(cross, q_w);
     __m128 w2 = _mm_mul_ps(q_w, q_w);
-    __m128 w2_sub_half = _mm_add_ps(w2, DAT_010c71e0.m_vComponents);
+    __m128 w2_sub_half = _mm_add_ps(w2, g_rotationOffset_010c71e0.m_vComponents);
 
     __m128 dot0_shuf = _mm_shuffle_ps(dot0, dot0, 0);
     __m128 term2 = _mm_mul_ps(dot0_shuf, (*reinterpret_cast<__m128*>(&m_vec)));
@@ -82,15 +82,15 @@ void hkQuaternion::removeAxisComponent(const hkVector4& v)
     float dot;
     _mm_store_ss(&dot, dot1);
 
-    if (dot - 1.0f > DAT_010c8760)
+    if (dot - 1.0f > kDouble_m0p001)
     {
-        (*reinterpret_cast<__m128*>(&m_vec)) = DAT_010c71b0.m_vComponents;
+        (*reinterpret_cast<__m128*>(&m_vec)) = g_hkQuadZero_010c71b0.m_vComponents;
         return;
     }
 
     hkVector4 axis;
 
-    if (dot + 1.0f < DAT_01016978)
+    if (dot + 1.0f < kDouble_0p001)
     {
         int i0 = 0;
         int i1 = 1;
@@ -115,7 +115,7 @@ void hkQuaternion::removeAxisComponent(const hkVector4& v)
         axis(i1) = v(i2);
         axis(i2) = -v(i1);
 
-        hkQuaternion_setAxisAngle(axis, DAT_0102b3c8);
+        hkQuaternion_setAxisAngle(axis, kFloat_3p14159);
         return;
     }
 

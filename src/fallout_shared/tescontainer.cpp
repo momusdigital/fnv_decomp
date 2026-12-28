@@ -86,6 +86,7 @@ void InventoryItemEntry::ContainerObject_Copy(InventoryItemEntry* apCopy)
 
 // Constructs a TESContainer, initializing its objectList and calling Init().
 // @fnv 0x00481610
+// src: XBOX_DEBUG_PDB 0x00481610
 // pdb: TESContainer::TESContainer | TESContainer.obj | debug, upstream name already matches, high
 TESContainer::TESContainer() : objectList()
 {
@@ -93,6 +94,7 @@ TESContainer::TESContainer() : objectList()
 }
 
 // @fnv 0x004816e0
+// src: XBOX_DEBUG_PDB 0x004816e0
 // pdb: TESContainer::ClearDataComponent | TESContainer.obj | debug, vtable slot, medium
 void TESContainer::Free()
 {
@@ -100,6 +102,7 @@ void TESContainer::Free()
 }
 
 // @fnv 0x00481680
+// src: XBOX_RETAIL_PDB 0x00481680
 // pdb: TESContainer::~TESContainer | TESContainer.obj | retail, upstream name already matches, high
 TESContainer::~TESContainer()
 {
@@ -108,6 +111,7 @@ TESContainer::~TESContainer()
 
 // Copies the object list from the source TESContainer component into this container, adding each item.
 // @fnv 0x00481c80
+// src: XBOX_RETAIL_PDB 0x00481c80
 // pdb: TESContainer::CopyComponent | TESContainer.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pList, pCopy, obj
@@ -168,6 +172,7 @@ int TESContainer::GetObjectCount(TESObject* object)
 }
 
 // @fnv 0x00481f30
+// src: XBOX_DEBUG_PDB 0x00481f30
 // pdb: TESContainer::Compare | TESContainer.obj | debug, object-file gap fill, medium
 // pdb params: obj1, obj2
 // pdb locals: type1, returnVal, type2, wtype2, wtype1
@@ -216,6 +221,7 @@ void TESContainer::FreeObjectList()
 }
 // Initializes each entry in the object list with form, removing and deleting entries whose object becomes null.
 // @fnv 0x00481bb0
+// src: XBOX_RETAIL_PDB 0x00481bb0
 // pdb: TESContainer::InitItem | TESContainer.obj | retail, upstream name already matches, high
 // pdb params: apOwner
 // pdb locals: plist, plastlist, pobj
@@ -258,6 +264,7 @@ struct ContainerObjectNew : InventoryItemEntry
 
 // If object is non-null, allocates a ContainerObjectNew, copies object into it, and adds it to the head of the object list.
 // @fnv 0x00481a90
+// src: XBOX_DEBUG_PDB 0x00481a90
 // pdb: TESContainer::AddDuplicateObject | TESContainer.obj | debug, object-file gap fill, medium
 // pdb params: pCObj
 // pdb locals: pnewobj
@@ -270,8 +277,8 @@ void TESContainer::AddObject(InventoryItemEntry* object)
     GetObjectList()->AddHead((InventoryStackRecord*&)newObj);
 }
 
-InventoryItemEntry** __fastcall _ref_006815c0(void*);
-void* __fastcall _ref_00726070(void*);
+InventoryItemEntry** __fastcall GetItem_ref_006815c0(void*);
+void* __fastcall BSstrcat_00726070_2(void*);
 
 // Iterates the object list of apAddCont and adds each entry's object, count and extra to this container.
 // @fnv 0x00481fd0
@@ -286,21 +293,22 @@ void TESContainer::AddContainerContents(TESContainer* apAddCont)
         void* pListEntry = apAddCont->GetObjectList();
         while (pListEntry)
         {
-            InventoryItemEntry* pcont = *_ref_006815c0(pListEntry);
+            InventoryItemEntry* pcont = *GetItem_ref_006815c0(pListEntry);
             if (pcont)
             {
                 AddObject(static_cast<TESForm*>(pcont->object), pcont->count, pcont->extra);
             }
-            pListEntry = _ref_00726070(pListEntry);
+            pListEntry = BSstrcat_00726070_2(pListEntry);
         }
     }
 }
 
-InventoryItemEntry** __fastcall _ref_006815c0(void*);
-void* __fastcall _ref_00726070(void*);
+InventoryItemEntry** __fastcall GetItem_ref_006815c0(void*);
+void* __fastcall BSstrcat_00726070_2(void*);
 
 // Walks the object list and multiplies each contained entry's count by aiMult.
 // @fnv 0x00482040
+// src: XBOX_DEBUG_PDB 0x00482040
 // pdb: TESContainer::MultiplyContainerCounts | TESContainer.obj | debug, call graph, high
 // pdb params: aiMult
 // pdb locals: plist, pcont
@@ -309,48 +317,48 @@ void TESContainer::ScaleEntryCounts(int aiMult)
     void* pCurrentElementNext = (void*)GetObjectList();
     while (pCurrentElementNext)
     {
-        InventoryItemEntry* pcont = *_ref_006815c0(pCurrentElementNext);
+        InventoryItemEntry* pcont = *GetItem_ref_006815c0(pCurrentElementNext);
         if (pcont)
         {
             pcont->count *= aiMult;
         }
-        pCurrentElementNext = _ref_00726070(pCurrentElementNext);
+        pCurrentElementNext = BSstrcat_00726070_2(pCurrentElementNext);
     }
 }
 
-namespace fnv_00482090 {
-bool __fastcall _ref_008256d0(void* pThis);
-InventoryItemEntry** __fastcall _ref_006815c0(void* pThis);
-void* __fastcall _ref_00726070(void* pThis);
+namespace fnv_ApplyHealthPercentToContainer {
+bool __fastcall IsEmpty_008256d0(void* pThis);
+InventoryItemEntry** __fastcall GetItem_ref_006815c0(void* pThis);
+void* __fastcall BSstrcat_00726070_2(void* pThis);
 
 struct ContainerItemExtra_helper
 {
     void ContainerItemExtra_AdjustHealthPercent(float);
 };
 
-}  // namespace fnv_00482090
+}  // namespace fnv_ApplyHealthPercentToContainer
 
 // Walks the container's item list, creating each item's extra data if missing, applies afHealthPerc to it, and deletes extras that become default.
 // @fnv 0x00482090
-// src: COMMUNITY 0x00482090
+// src: XBOX_RETAIL_PDB 0x00482090
 // pdb: TESContainer::ApplyHealthPercentToContainer | TESContainer.obj | retail, upstream name already matches, high
 // pdb params: afHealthPerc
 // pdb locals: plist, pcont
 void TESContainer::ApplyHealthPercentToContainer(float afHealthPerc)
 {
     void* pCurrentElementNext = (void*)GetObjectList();
-    while (pCurrentElementNext && !fnv_00482090::_ref_008256d0(pCurrentElementNext))
+    while (pCurrentElementNext && !fnv_ApplyHealthPercentToContainer::IsEmpty_008256d0(pCurrentElementNext))
     {
-        InventoryItemEntry* pcont = *fnv_00482090::_ref_006815c0(pCurrentElementNext);
+        InventoryItemEntry* pcont = *fnv_ApplyHealthPercentToContainer::GetItem_ref_006815c0(pCurrentElementNext);
         if (!pcont->extra)
             pcont->extra = new ContainerItemExtra;
-        ((fnv_00482090::ContainerItemExtra_helper*)pcont->extra)->ContainerItemExtra_AdjustHealthPercent(afHealthPerc);
+        ((fnv_ApplyHealthPercentToContainer::ContainerItemExtra_helper*)pcont->extra)->ContainerItemExtra_AdjustHealthPercent(afHealthPerc);
         if (pcont->extra->IsDefault())
         {
             delete pcont->extra;
             pcont->extra = 0;
         }
-        pCurrentElementNext = fnv_00482090::_ref_00726070(pCurrentElementNext);
+        pCurrentElementNext = fnv_ApplyHealthPercentToContainer::BSstrcat_00726070_2(pCurrentElementNext);
     }
 }
 
@@ -404,7 +412,7 @@ struct TESLevFormStub : public TESLevPad, public TESLeveledList
 
 // Returns apForm cast to TESLeveledList when its form type is 0x34, 0x2C, 0x2D or 0x4C, otherwise null.
 // @fnv 0x00487be0
-// src: COMMUNITY 0x00487be0
+// src: XBOX_DEBUG_PDB 0x00487be0
 // pdb: TESLeveledList::GetFormAsLeveledList | TESLeveledList.obj | debug, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: pretlist, ptest, plev
@@ -444,7 +452,7 @@ void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
@@ -455,7 +463,7 @@ struct DelStandIn
 // pdb: LEVELED_OBJECT::`scalar deleting destructor' | TESLeveledList.obj | debug, call graph, medium
 void* DelStandIn::Destroy(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -472,7 +480,7 @@ class NiPoint3;
 class TESBoundObject;
 class TESObject;
 struct TESWaterForm;
-namespace fnv_004817f0 {
+namespace fnv_AddObject {
 struct BipedAnim;
 struct CHUNK;
 struct TESFileGroup;
@@ -485,10 +493,11 @@ struct ContainerObjectNew : public InventoryItemEntry
 {
     ContainerObjectNew();
 };
-}  // namespace fnv_004817f0
+}  // namespace fnv_AddObject
 
-// If apObj is non-null, allocates a fnv_004817f0::ContainerObjectNew copying its object and count, adds it to the head of the object list, and returns it.
+// If apObj is non-null, allocates a fnv_AddObject::ContainerObjectNew copying its object and count, adds it to the head of the object list, and returns it.
 // @fnv 0x004817f0
+// src: XBOX_RETAIL_PDB 0x004817f0
 // pdb: TESContainer::AddObject | TESContainer.obj | retail, object-file run extension, high
 // pdb params: apCOFile
 // pdb locals: pCO, pList
@@ -498,7 +507,7 @@ InventoryItemEntry* TESContainer::AddObject(ContainerChanges* apCOFile)
         return 0;
     InventoryItemEntry* pcobj;
     BSSimpleList<InventoryStackRecord*>* pList = GetObjectList();
-    pcobj = new fnv_004817f0::ContainerObjectNew;
+    pcobj = new fnv_AddObject::ContainerObjectNew;
     pcobj->object = *(void**)apCOFile;
     pcobj->count = ((int*)apCOFile)[1];
     GetObjectList()->AddHead(reinterpret_cast<InventoryStackRecord*&>(pcobj));
@@ -510,7 +519,7 @@ struct CompareHelper
     bool Compare(ContainerItemExtra* other);
 };
 
-struct FUN_00481470_shell
+struct ContainerObject
 {
     int count;
     void* object;
@@ -523,7 +532,7 @@ struct FUN_00481470_shell
 // src: XBOX_RETAIL_PDB 0x00481470
 // pdb: ContainerObject::Compare | TESContainer.obj | retail, object-file run extension, high
 // pdb params: apCompare
-bool FUN_00481470_shell::ContainerObject_Compare(InventoryItemEntry* apCompare)
+bool ContainerObject::ContainerObject_Compare(InventoryItemEntry* apCompare)
 {
     if (!apCompare)
         return true;
@@ -541,17 +550,17 @@ bool FUN_00481470_shell::ContainerObject_Compare(InventoryItemEntry* apCompare)
 }
 
 // @fnv 0x00481f10
-// src: XBOX_PDB 0x00481f10
+// src: XBOX_DEBUG_PDB 0x00481f10
 // pdb: TESContainer::IsGold | TESContainer.obj | debug, upstream name already matches, high
 // pdb params: pObj
 bool __cdecl TESContainer_IsGold(TESObject* pObj)
 {
-    if (pObj && ((TESForm*)pObj)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == 0xF)
+    if (pObj && ((TESForm*)pObj)->GetFormID_0084e3a0_2() == 0xF)
         return true;
     return false;
 }
 
-namespace fnv_004818e0 {
+namespace fnv_AddObject_004818e0 {
 void* __cdecl operator new(unsigned int);
 namespace N {
 struct ContainerItemExtra
@@ -568,10 +577,11 @@ struct ContainerObjectNew
     int a, b, c;
     ContainerObjectNew();
 };
-}  // namespace fnv_004818e0
+}  // namespace fnv_AddObject_004818e0
 
 // Finds a container entry matching apObj and apExtra, adds aiCount to its count, or creates a new entry and prepends it to the list.
 // @fnv 0x004818e0
+// src: XBOX_DEBUG_PDB 0x004818e0
 // pdb: TESContainer::AddObject | TESContainer.obj | debug, call graph, high
 // pdb params: apObj, aiCount, apExtra
 // pdb locals: plist, pcobj
@@ -590,7 +600,7 @@ InventoryItemEntry* TESContainer::AddObject(TESObject* apObj, int aiCount, Conta
         {
             if (pcobj->extra)
             {
-                if (apExtra && !((fnv_004818e0::N::ContainerItemExtra*)pcobj->extra)->Compare(apExtra))
+                if (apExtra && !((fnv_AddObject_004818e0::N::ContainerItemExtra*)pcobj->extra)->Compare(apExtra))
                     break;
             }
             else if (!apExtra)
@@ -605,7 +615,7 @@ InventoryItemEntry* TESContainer::AddObject(TESObject* apObj, int aiCount, Conta
     }
     else
     {
-        pcobj = (InventoryItemEntry*)new fnv_004818e0::ContainerObjectNew;
+        pcobj = (InventoryItemEntry*)new fnv_AddObject_004818e0::ContainerObjectNew;
         pcobj->count = aiCount;
         pcobj->object = apObj;
         if (apExtra)
@@ -613,7 +623,7 @@ InventoryItemEntry* TESContainer::AddObject(TESObject* apObj, int aiCount, Conta
             pcobj->extra = new ContainerItemExtra;
             pcobj->extra->Copy(apExtra);
         }
-        ((fnv_004818e0::G2*)GetObjectList())->AddHead((int*)&pcobj);
+        ((fnv_AddObject_004818e0::G2*)GetObjectList())->AddHead((int*)&pcobj);
     }
     return pcobj;
 }
@@ -681,7 +691,7 @@ struct TESWaterForm;
 class TESWorldSpace;
 class TrespassPackage;
 class bhkWorld;
-namespace fnv_00482770 {
+namespace fnv_AddLevItemContainerToChanges {
 struct ActorCause;
 struct Animation;
 struct TwoIntegerValues;
@@ -728,24 +738,24 @@ struct blob12
 typedef char _sizecheck_InventoryChanges[sizeof(InventoryChanges) == 20 ? 1 : -1];
 #endif
 #line 723
-struct Fn40ea20
+struct ContainerItemExtra_Fn
 {
     void ContainerItemExtra_AddToExtraDataList(ExtraDataList*, TESHealthForm*);
 };
-struct FUN_004c29a0_t
+struct InventoryChanges_View
 {
     void InventoryChanges_AddItem(void*, ExtraDataList*, int);
 };
 struct ContList
 {
-    bool _ref_008256d0();
-    InventoryItemEntry** _ref_006815c0();
+    bool IsEmpty_008256d0();
+    InventoryItemEntry** GetItem_ref_006815c0();
     ContList* GetNext();
 };
 extern PatrolActorPackageData* g_osGlobals;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
-}  // namespace fnv_00482770
+}  // namespace fnv_AddLevItemContainerToChanges
 
 // @fnv 0x00482770
 // src: XBOX_RETAIL_PDB 0x00482770
@@ -757,10 +767,10 @@ void TESContainer::AddLevItemContainerToChanges(int aiLevItemIndex, InventoryCha
     bool bhadChanges = false;
     if (apChanges)
     {
-        fnv_00482770::ContList* pCurrentElementNext = (fnv_00482770::ContList*)GetObjectList();
-        while (pCurrentElementNext && !pCurrentElementNext->_ref_008256d0())
+        fnv_AddLevItemContainerToChanges::ContList* pCurrentElementNext = (fnv_AddLevItemContainerToChanges::ContList*)GetObjectList();
+        while (pCurrentElementNext && !pCurrentElementNext->IsEmpty_008256d0())
         {
-            InventoryItemEntry* pcont = *pCurrentElementNext->_ref_006815c0();
+            InventoryItemEntry* pcont = *pCurrentElementNext->GetItem_ref_006815c0();
             if (pcont)
             {
                 bhadChanges = true;
@@ -768,15 +778,15 @@ void TESContainer::AddLevItemContainerToChanges(int aiLevItemIndex, InventoryCha
                 pextra->SetLeveledItemIndex(aiLevItemIndex);
                 pextra->ExtraDataList_SetCount((unsigned short)pcont->count);
                 if (pcont->extra)
-                    ((fnv_00482770::Fn40ea20*)pcont->extra)
+                    ((fnv_AddLevItemContainerToChanges::ContainerItemExtra_Fn*)pcont->extra)
                         ->ContainerItemExtra_AddToExtraDataList(pextra, TESHealthForm::GetFormAsHealthForm((TESForm*)pcont->object));
-                ((fnv_00482770::FUN_004c29a0_t*)apChanges)->InventoryChanges_AddItem(pcont->object, pextra, pcont->count);
+                ((fnv_AddLevItemContainerToChanges::InventoryChanges_View*)apChanges)->InventoryChanges_AddItem(pcont->object, pextra, pcont->count);
             }
             pCurrentElementNext = pCurrentElementNext->GetNext();
         }
-        if (bhadChanges && ((GridArray*)apChanges)->GetCenterX() && fnv_00482770::g_osGlobals->IsPatrolling())
+        if (bhadChanges && ((GridArray*)apChanges)->GetCenterX() && fnv_AddLevItemContainerToChanges::g_osGlobals->IsPatrolling())
         {
-            if (!fnv_00482770::g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading() || fnv_00482770::g_BGSSaveLoadGame->IsFlag20Set())
+            if (!fnv_AddLevItemContainerToChanges::g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading() || fnv_AddLevItemContainerToChanges::g_BGSSaveLoadGame->IsFlag20Set())
                 ((GridArray*)apChanges)->GetCenterX()->SetFormFlags(0x8000000);
         }
     }
@@ -791,12 +801,12 @@ struct ItemNode
     int pad;
     RefH* ref;
 };
-struct FUN_00481310_shell
+struct RunItemMethod_Class
 {
-    void FUN_00481310();
+    void RunItemMethod();
 };
 // The shared header has no declaration for this operation; the free helper keeps the object in ECX.
-// Iterates the object list and calls FUN_00481310 on each item whose ref is not deleted.
+// Iterates the object list and calls RunItemMethod on each item whose ref is not deleted.
 // @fnv 0x00481b40
 // src: XBOX_DEBUG_PDB 0x00481b40
 // pdb: TESContainer::Save | TESContainer.obj | debug, call graph, high
@@ -810,23 +820,24 @@ void __fastcall TESContainer_Save(TESContainer* container)
     {
         ItemNode* item = node->GetItem();
         if (!item->ref->IsDeleted())
-            ((FUN_00481310_shell*)item)->FUN_00481310();
+            ((RunItemMethod_Class*)item)->RunItemMethod();
         node = (BSSimpleList<ItemNode*>*)node->GetNext();
     }
 }
 
 struct ObjectReference
 {
-    bool __thiscall FUN_00440d80();
+    bool __thiscall IsDeleted_00440d80_2();
 };
 struct ContainerNode
 {
-    InventoryItemEntry** __thiscall FUN_006815c0();
-    ContainerNode* __thiscall FUN_00726070();
+    InventoryItemEntry** __thiscall GetItem_Class_006815c0();
+    ContainerNode* __thiscall BSstrcat_00726070();
 };
-int __cdecl FUN_00ec7d40(int);
-double __cdecl FUN_0048ebc0(void*, unsigned char);
+int __cdecl ConvertFloatToInt(int);
+double __cdecl GetFormWeight(void*, unsigned char);
 // @fnv 0x00481e10
+// src: XBOX_RETAIL_PDB 0x00481e10
 // pdb: TESContainer::GetContainerWeight | TESContainer.obj | retail, upstream name already matches, high
 // pdb params: abIsHardcore
 // pdb locals: pkList, weight, obj
@@ -835,15 +846,15 @@ float __thiscall TESContainer::GetContainerWeight(bool abIsHardcore)
     ContainerNode* node;
     float sum = 0.0f;
     node = reinterpret_cast<ContainerNode*>(GetObjectList());
-    if (*node->FUN_006815c0() == 0)
+    if (*node->GetItem_Class_006815c0() == 0)
         node = 0;
     while (node != 0)
     {
-        InventoryItemEntry* entry = *node->FUN_006815c0();
-        node = node->FUN_00726070();
-        if (reinterpret_cast<ObjectReference*>(entry->object)->FUN_00440d80())
+        InventoryItemEntry* entry = *node->GetItem_Class_006815c0();
+        node = node->BSstrcat_00726070();
+        if (reinterpret_cast<ObjectReference*>(entry->object)->IsDeleted_00440d80_2())
             continue;
-        sum = static_cast<float>((double)FUN_00ec7d40(entry->count) * FUN_0048ebc0(entry->object, abIsHardcore) + sum);
+        sum = static_cast<float>((double)ConvertFloatToInt(entry->count) * GetFormWeight(entry->object, abIsHardcore) + sum);
     }
     return sum;
 }
@@ -861,21 +872,21 @@ struct Item
 };
 struct Node
 {
-    Item** FUN_006815c0();
-    Node* FUN_00726070();
+    Item** GetItem_Class_006815c0();
+    Node* BSstrcat_00726070();
 };
 struct SettingString
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
-extern SettingString DAT_011d4e7c, DAT_011d3114;
-extern Actor* DAT_011dea3c;
+extern SettingString sAddItemtoInventory, sPlural;
+extern Actor* g_thePlayer_011dea3c_2;
 Script* TESScriptableForm_GetFormScript(TESForm*);
 void* GetHealthForm(TESForm*);
 const char* TESFullName_GetFullName(TESForm*);
 bool QueueUIMessage(const char*, int, const char*, const char*, float, bool);
 // @fnv 0x004821a0
-// src: COMMUNITY 0x004821a0
+// src: XBOX_RETAIL_PDB 0x004821a0
 // pdb: TESContainer::AddContainerToReference | TESContainer.obj | retail, upstream name already matches, high
 // pdb params: apRef, abSilent
 // pdb locals: plist, plast, pactor, pcont, pscript, inum, i, pextra, pref, pstring
@@ -888,7 +899,7 @@ void TESContainer::AddContainerToReference(TESObjectREFR* apRef, bool abSilent)
         Node* node = reinterpret_cast<Node*>(GetObjectList());
         while (node)
         {
-            Item* item = *node->FUN_006815c0();
+            Item* item = *node->GetItem_Class_006815c0();
             if (item)
             {
                 Script* script = TESScriptableForm_GetFormScript(item->form);
@@ -904,10 +915,10 @@ void TESContainer::AddContainerToReference(TESObjectREFR* apRef, bool abSilent)
                         if (extra && !extra->ExtraDataList_GetScript())
                         {
                             extra->ExtraDataList_SetScript(script);
-                            extra->ExtraDataList_SetScriptLocals(script->FUN_005abf60());
+                            extra->ExtraDataList_SetScriptLocals(script->Script_CloneLocals());
                             TESObjectREFR* ref = new TESObjectREFR;
-                            ref->FUN_00484490();
-                            script->FUN_005ac1e0(ref, extra->ExtraDataList_GetScriptLocals(), 0, false);
+                            ref->TESForm_SetTemporary();
+                            script->Script_Run(ref, extra->ExtraDataList_GetScriptLocals(), 0, false);
                             delete ref;
                             if (item->extra)
                                 item->extra->ContainerItemExtra_AddToExtraDataList(extra, GetHealthForm(item->form));
@@ -933,17 +944,17 @@ void TESContainer::AddContainerToReference(TESObjectREFR* apRef, bool abSilent)
                         apRef->TESObjectREFR_AddBoundObjectItem(item->form, data, item->count);
                 }
             }
-            node = node->FUN_00726070();
+            node = node->BSstrcat_00726070();
         }
-        if (last == DAT_011dea3c && actor && !abSilent)
+        if (last == g_thePlayer_011dea3c_2 && actor && !abSilent)
         {
             BSStringT<char> text;
             if (actor->count > 1)
-                text.PrintfString("%i %s%s %s", actor->count, TESFullName_GetFullName(actor->form), DAT_011d3114.FUN_00403df0(),
-                             DAT_011d4e7c.FUN_00403df0());
+                text.PrintfString("%i %s%s %s", actor->count, TESFullName_GetFullName(actor->form), sPlural.String_00403df0(),
+                             sAddItemtoInventory.String_00403df0());
             else
-                text.PrintfString("%s %s", TESFullName_GetFullName(actor->form), DAT_011d4e7c.FUN_00403df0());
-            switch (actor->form->FUN_00401170())
+                text.PrintfString("%s %s", TESFullName_GetFullName(actor->form), sAddItemtoInventory.String_00403df0());
+            switch (actor->form->GetFormType_00401170())
             {
             case 25:
             case 30:
@@ -958,59 +969,60 @@ void TESContainer::AddContainerToReference(TESObjectREFR* apRef, bool abSilent)
             case 115:
             case 116:
                 QueueUIMessage(text.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_giftbox.dds",
-                               abSilent ? 0 : DAT_011dea3c->Actor_GetPickUpSoundName(actor->form, 1, 0), 2.0f, false);
+                               abSilent ? 0 : g_thePlayer_011dea3c_2->Actor_GetPickUpSoundName(actor->form, 1, 0), 2.0f, false);
                 break;
             case 24:
                 QueueUIMessage(text.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_giftbox.dds",
-                               abSilent ? 0 : DAT_011dea3c->Actor_GetPickUpSoundName(actor->form, 1, 0), 2.0f, false);
+                               abSilent ? 0 : g_thePlayer_011dea3c_2->Actor_GetPickUpSoundName(actor->form, 1, 0), 2.0f, false);
                 break;
             }
         }
     }
 }
 
-extern float DAT_01015f5c;
-extern char DAT_01183108;
-extern char DAT_01183998;
+extern float g_fMaxFallDistance80F_01015f5c;
+extern char RTTI_TESBoundObject;
+extern char RTTI_TESObjectWEAP;
 
-struct FUN_00482910_rec
+struct TESContainer_rec
 {
     int unk00;
     int unk04;
 };
 
-struct FUN_00482910_node
+struct TESContainer_node
 {
-    void* FUN_006815c0();
-    FUN_00482910_node* FUN_00726070();
+    void* GetItem_Class_006815c0();
+    TESContainer_node* BSstrcat_00726070();
 };
 
-struct FUN_00482910_obj
+struct TESActorBase_View
 {
-    float GetDesirability(FUN_00482910_rec* apForm);
+    float GetDesirability(TESContainer_rec* apForm);
 };
 
-int __cdecl FUN_00ec43fb(int a, int b, void* c, void* d, int e);
+int __cdecl FNV_DynamicCast_00ec43fb(int a, int b, void* c, void* d, int e);
 
-// Scores each weapon and returns the one with the highest score above DAT_01015f5c.
+// Scores each weapon and returns the one with the highest score above g_fMaxFallDistance80F_01015f5c.
 // @fnv 0x00482910
+// src: XBOX_RETAIL_PDB 0x00482910
 // pdb: TESContainer::GetBestWeapon | TESContainer.obj | retail, upstream name already matches, high
 // pdb params: apActorBase
 // pdb locals: fHighDesire, pBest, pList, pcont, pObj, fDesire
 TESObjectWEAP* TESContainer::GetBestWeapon(TESActorBase* apActorBase)
 {
-    FUN_00482910_node* p = reinterpret_cast<FUN_00482910_node*>(GetObjectList());
-    float best = DAT_01015f5c;
-    FUN_00482910_rec* result2 = 0;
+    TESContainer_node* p = reinterpret_cast<TESContainer_node*>(GetObjectList());
+    float best = g_fMaxFallDistance80F_01015f5c;
+    TESContainer_rec* result2 = 0;
     while (p != 0)
     {
-        FUN_00482910_rec* t3 = *(FUN_00482910_rec**)p->FUN_006815c0();
+        TESContainer_rec* t3 = *(TESContainer_rec**)p->GetItem_Class_006815c0();
         if (t3 != 0)
         {
-            FUN_00482910_rec* r = (FUN_00482910_rec*)FUN_00ec43fb(t3->unk04, 0, &DAT_01183108, &DAT_01183998, 0);
+            TESContainer_rec* r = (TESContainer_rec*)FNV_DynamicCast_00ec43fb(t3->unk04, 0, &RTTI_TESBoundObject, &RTTI_TESObjectWEAP, 0);
             if (r != 0)
             {
-                float f7 = reinterpret_cast<FUN_00482910_obj*>(apActorBase)->GetDesirability(r);
+                float f7 = reinterpret_cast<TESActorBase_View*>(apActorBase)->GetDesirability(r);
                 if (f7 > best)
                 {
                     best = f7;
@@ -1018,15 +1030,16 @@ TESObjectWEAP* TESContainer::GetBestWeapon(TESActorBase* apActorBase)
                 }
             }
         }
-        p = p->FUN_00726070();
+        p = p->BSstrcat_00726070();
     }
     return reinterpret_cast<TESObjectWEAP*>(result2);
 }
 
-void* __fastcall _ref_00717e50(void*);
-int __fastcall _ref_005ae380(void*);
+void* __fastcall GetPosition_00717e50_2(void*);
+int __fastcall srand_005ae380_2(void*);
 // Compares this container's entries against another TESContainer's entries, returning true when they differ or the counts do not match.
 // @fnv 0x00481d10
+// src: XBOX_RETAIL_PDB 0x00481d10
 // pdb: TESContainer::CompareComponent | TESContainer.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: iCount, pCompare, pCompList, pList, pobj, bFound, pcomp
@@ -1036,36 +1049,36 @@ bool TESContainer::CompareWithBase(BaseFormComponent* apCompareFC)
     if (otherContainer == 0)
         return true;
     int matchCount = 0;
-    void* current = _ref_00717e50(this);
+    void* current = GetPosition_00717e50_2(this);
     void* otherCurrent = 0;
     InventoryItemEntry* itemBeingChecked;
     while (current != 0)
     {
-        itemBeingChecked = *_ref_006815c0(current);
+        itemBeingChecked = *GetItem_ref_006815c0(current);
         if (itemBeingChecked != 0)
         {
-            otherCurrent = _ref_00717e50(otherContainer);
+            otherCurrent = GetPosition_00717e50_2(otherContainer);
             bool differenceFound = false;
             while (otherCurrent != 0)
             {
-                InventoryItemEntry* compareItem = *_ref_006815c0(otherCurrent);
+                InventoryItemEntry* compareItem = *GetItem_ref_006815c0(otherCurrent);
                 if (compareItem != 0)
                 {
-                    if (!reinterpret_cast<FUN_00481470_shell*>(compareItem)->ContainerObject_Compare(itemBeingChecked))
+                    if (!reinterpret_cast<ContainerObject*>(compareItem)->ContainerObject_Compare(itemBeingChecked))
                     {
                         differenceFound = true;
                         break;
                     }
                 }
-                otherCurrent = _ref_00726070(otherCurrent);
+                otherCurrent = BSstrcat_00726070_2(otherCurrent);
             }
             if (!differenceFound)
                 return true;
             ++matchCount;
         }
-        current = _ref_00726070(current);
+        current = BSstrcat_00726070_2(current);
     }
-    if (_ref_005ae380(_ref_00717e50(otherContainer)) != matchCount)
+    if (srand_005ae380_2(GetPosition_00717e50_2(otherContainer)) != matchCount)
         return true;
     return false;
 }
@@ -1112,6 +1125,7 @@ struct VATS_CommandList
     void RemoveMatchingItem(VATSCommand* const& apCommand);
 };
 // @fnv 0x00481790
+// src: XBOX_RETAIL_PDB 0x00481790
 // pdb: TESContainer::RemoveContainerObject | TESContainer.obj | retail, upstream name already matches, high
 // pdb params: apCObj
 void TESContainer::RemoveContainerObject(InventoryItemEntry* apCObj)
@@ -1145,7 +1159,7 @@ TESObjectARMO* TESContainer::FindBestArmor(TESActorBase* rater, int slot)
         if (pkObject)
         {
             TESObjectARMO* armor = dynamic_cast<TESObjectARMO*>((TESBoundObject*)pkObject->object);
-            if (armor && slot != -1 && armor->TESBipedModelForm::FUN_00480af0(slot, 0, 0))
+            if (armor && slot != -1 && armor->TESBipedModelForm::FillsBipedSlot(slot, 0, 0))
             {
                 float fVal = reinterpret_cast<ArmorRater*>(rater)->GetDesirability(armor);
                 if (fVal > best)
@@ -1162,7 +1176,7 @@ TESObjectARMO* TESContainer::FindBestArmor(TESActorBase* rater, int slot)
 
 struct RecipeAmmoData
 {
-    void FUN_006ecd40(unsigned int count);
+    void Initialize_006ecd40(unsigned int count);
 };
 
 struct RecipeProcess
@@ -1364,11 +1378,11 @@ struct RecipeActorForm
     virtual void v5e();
     virtual void RemoveItem(void* item, int extra, int count, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
 
-    int FUN_00401170();
+    int GetFormType_00401170();
     void* Actor_GetCurrentWeapon();
-    int FUN_00575610(void* item);
+    int GetInventoryItemCount_00575610(void* item);
     void Actor_UnEquipObject(void* item, int aiNumber, void* apExtra, bool abForceUnequip, bool abEquipCalling, bool abPlayPickUpSounds);
-    RecipeProcess* FUN_008d8520();
+    RecipeProcess* BSShaderNoLightingProperty_GetBaseTexture();
     bool TESObjectWEAP_IsThrownWeapon();
     void TESObjectREFR_AddBoundObjectItem(void* item, int extra, int count);
 };
@@ -1424,31 +1438,31 @@ struct RecipeMenuState
 
 struct ActiveRecipe
 {
-    void* ComputeValue_005a8080();
+    void* GetRankDataList_005a8080();
     void* BSFile_GetDevice();
 };
 
 struct RecipeComponentItem
 {
-    void* FUN_00726070();
+    void* BSstrcat_00726070();
     int Modelloader_GetReferencedThis();
 };
 
 struct RecipeComponentNode
 {
-    bool FUN_008256d0();
-    RecipeComponentItem** FUN_006815c0();
-    RecipeComponentNode* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    RecipeComponentItem** GetItem_Class_006815c0();
+    RecipeComponentNode* BSstrcat_00726070();
 };
 
-struct FUN_004f2770_Class
+struct PlayerCharacter_GetAllOccupiedRegions_Class
 {
     const char* Actor_GetPickUpSoundName(void* item, int a2, int a3);
 };
 
 struct GameSettingStr
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
 
 struct WeaponFormOps
@@ -1456,17 +1470,17 @@ struct WeaponFormOps
     void* TESObjectWEAP_GetCurrentAmmo(void* apWeaponHolder);
 };
 
-extern RecipeMenuState* DAT_011d8e90;
-extern ActiveRecipe* DAT_011d8e94;
-extern FUN_004f2770_Class* _g_thePlayer;
-extern float DAT_01030ff0;
-extern float DAT_010162c0;
-extern const char str_0101c178[];
-extern const char str_01012058[];
-extern const char str_0101c140[];
+extern RecipeMenuState* g_pCMPlayer_011d8e90;
+extern ActiveRecipe* g_pSelectedRecipe;
+extern PlayerCharacter_GetAllOccupiedRegions_Class* _g_thePlayer;
+extern float kFloat_0p8_01030ff0;
+extern float kFloat_2_010162c0;
+extern const char kCountAndItemNameFormat[];
+extern const char kItemNameFormat[];
+extern const char str_InterfaceIconsMessageIconsGlow[];
 
-int __cdecl FUN_005f5950(int a1, int a2, void* a3, int a4, int a5, int a6, int a7);
-void __cdecl FUN_004d5e10(int statId, int delta);
+int __cdecl UpdateChallenge(int a1, int a2, void* a3, int a4, int a5, int a6, int a7);
+void __cdecl Increment(int statId, int delta);
 const char* __cdecl TESFullName_GetFullName(void* form);
 bool __cdecl QueueUIMessage(const char* msg, int emotion, const char* iconPath, const char* soundName, float duration,
                             bool instant);
@@ -1474,6 +1488,7 @@ void __cdecl RecipeMenu_Close();
 
 // Removes recipe components from the crafter and adds the crafted item, queuing a UI message with the item name and quantity.
 // @fnv 0x007284f0
+// src: XBOX_DEBUG_PDB 0x007284f0
 // pdb: RecipeMenu::ItemSelectCallback | RecipeMenu.obj | debug, object-file gap fill, medium
 // pdb params: aiAmountSelected
 // pdb locals: pcurrTiple, pobject, pCompList, pForm, iQuantity, bAmmo, pactor, pstring
@@ -1490,8 +1505,8 @@ void CraftRecipe(int count)
                 {
                     RecipeActorForm* itemForm;
                     {
-                        void* recipeTile = DAT_011d8e90->recipeList->FindItemData(&DAT_011d8e94);
-                        node = (RecipeComponentNode*)DAT_011d8e94->ComputeValue_005a8080();
+                        void* recipeTile = g_pCMPlayer_011d8e90->recipeList->FindItemData(&g_pSelectedRecipe);
+                        node = (RecipeComponentNode*)g_pSelectedRecipe->GetRankDataList_005a8080();
                         itemForm = 0;
                         compForm = 0;
                         compQty = 0;
@@ -1501,19 +1516,19 @@ void CraftRecipe(int count)
                         }
                         playedSound = 0;
                         isCasinoChip = 0;
-                        for (; node != 0 && !node->FUN_008256d0();)
+                        for (; node != 0 && !node->IsEmpty_Class_008256d0();)
                         {
-                            compForm = (*node->FUN_006815c0())->FUN_00726070();
+                            compForm = (*node->GetItem_Class_006815c0())->BSstrcat_00726070();
                             if (!playedSound)
                             {
-                                FUN_005f5950(12, 1, compForm, 0, 0, 0, 0);
-                                if (((RecipeActorForm*)compForm)->FUN_00401170() == 0x6c)
+                                UpdateChallenge(12, 1, compForm, 0, 0, 0, 0);
+                                if (((RecipeActorForm*)compForm)->GetFormType_00401170() == 0x6c)
                                 {
                                     isCasinoChip = 1;
                                 }
                             }
                             playedSound = 1;
-                            compQty = (*node->FUN_006815c0())->Modelloader_GetReferencedThis();
+                            compQty = (*node->GetItem_Class_006815c0())->Modelloader_GetReferencedThis();
                             if (compForm != 0 && ((RecipeActorForm*)compForm)->IsBoundObject())
                             {
                                 itemForm = (RecipeActorForm*)compForm;
@@ -1523,97 +1538,97 @@ void CraftRecipe(int count)
                                 RecipeActorForm* actor;
                                 {
                                     bool isCurrentAmmo = 0;
-                                    actor = (DAT_011d8e90->crafterRef != 0 && DAT_011d8e90->crafterRef->IsActor())
-                                                ? DAT_011d8e90->crafterRef
+                                    actor = (g_pCMPlayer_011d8e90->crafterRef != 0 && g_pCMPlayer_011d8e90->crafterRef->IsActor())
+                                                ? g_pCMPlayer_011d8e90->crafterRef
                                                 : 0;
                                     if (actor != 0 && actor->Actor_GetCurrentWeapon() != 0)
                                     {
                                         isCurrentAmmo =
                                             (((WeaponFormOps*)actor->Actor_GetCurrentWeapon())->TESObjectWEAP_GetCurrentAmmo(_g_thePlayer) ==
-                                             (*node->FUN_006815c0())->FUN_00726070());
+                                             (*node->GetItem_Class_006815c0())->BSstrcat_00726070());
                                     }
-                                    if (itemForm->FUN_00401170() == 0x28)
+                                    if (itemForm->GetFormType_00401170() == 0x28)
                                     {
-                                        if (actor->FUN_00575610(itemForm) == 1 && itemForm == actor->Actor_GetCurrentWeapon())
+                                        if (actor->GetInventoryItemCount_00575610(itemForm) == 1 && itemForm == actor->Actor_GetCurrentWeapon())
                                         {
                                             actor->Actor_UnEquipObject(itemForm, 1, 0, 0, 0, 1);
                                         }
                                     }
-                                    DAT_011d8e90->crafterRef->RemoveItem(itemForm, 0, compQty * count, 0, 0, 0, 0, 0, 1,
+                                    g_pCMPlayer_011d8e90->crafterRef->RemoveItem(itemForm, 0, compQty * count, 0, 0, 0, 0, 0, 1,
                                                                          0);
                                     if (isCurrentAmmo)
                                     {
-                                        actor->FUN_008d8520()->GetAmmoData()->FUN_006ecd40(0);
+                                        actor->BSShaderNoLightingProperty_GetBaseTexture()->GetAmmoData()->Initialize_006ecd40(0);
                                     }
                                 }
                             }
-                            node = node->FUN_00726070();
+                            node = node->BSstrcat_00726070();
                         }
                         if (!isCasinoChip)
                         {
-                            FUN_004d5e10(0x20, count);
+                            Increment(0x20, count);
                         }
-                        node = (RecipeComponentNode*)DAT_011d8e94->BSFile_GetDevice();
+                        node = (RecipeComponentNode*)g_pSelectedRecipe->BSFile_GetDevice();
                         itemForm = 0;
                         compForm = 0;
                         compQty = 0;
-                        for (; node != 0 && !node->FUN_008256d0();)
+                        for (; node != 0 && !node->IsEmpty_Class_008256d0();)
                         {
-                            compForm = (*node->FUN_006815c0())->FUN_00726070();
-                            compQty = (*node->FUN_006815c0())->Modelloader_GetReferencedThis();
+                            compForm = (*node->GetItem_Class_006815c0())->BSstrcat_00726070();
+                            compQty = (*node->GetItem_Class_006815c0())->Modelloader_GetReferencedThis();
                             if (compForm != 0 && ((RecipeActorForm*)compForm)->IsBoundObject())
                             {
                                 itemForm = (RecipeActorForm*)compForm;
                             }
                             if (itemForm != 0)
                             {
-                                if (itemForm->FUN_00401170() == 0x28)
+                                if (itemForm->GetFormType_00401170() == 0x28)
                                 {
                                     RecipeActorForm* weapForm = itemForm;
                                     if (weapForm->TESObjectWEAP_IsThrownWeapon())
                                     {
-                                        DAT_011d8e90->crafterRef->TESObjectREFR_AddBoundObjectItem(itemForm, 0, compQty * count);
+                                        g_pCMPlayer_011d8e90->crafterRef->TESObjectREFR_AddBoundObjectItem(itemForm, 0, compQty * count);
                                     }
                                     else
                                     {
                                         TESContainer tempCont1;
                                         if (itemForm != 0)
                                         {
-                                            tempCont1.FUN_004818e0((TESForm*)itemForm, compQty * count, 0);
+                                            tempCont1.TESContainer_AddObject((TESForm*)itemForm, compQty * count, 0);
                                         }
-                                        tempCont1.ApplyHealthPercentToContainer(DAT_01030ff0);
-                                        tempCont1.AddContainerToReference(DAT_011d8e90->crafterRef, 0);
+                                        tempCont1.ApplyHealthPercentToContainer(kFloat_0p8_01030ff0);
+                                        tempCont1.AddContainerToReference(g_pCMPlayer_011d8e90->crafterRef, 0);
                                     }
                                 }
-                                else if (itemForm->FUN_00401170() == 0x18 || itemForm->FUN_00401170() == 0x1a)
+                                else if (itemForm->GetFormType_00401170() == 0x18 || itemForm->GetFormType_00401170() == 0x1a)
                                 {
                                     TESContainer tempCont2;
                                     if (itemForm != 0)
                                     {
-                                        tempCont2.FUN_004818e0((TESForm*)itemForm, compQty * count, 0);
+                                        tempCont2.TESContainer_AddObject((TESForm*)itemForm, compQty * count, 0);
                                     }
-                                    tempCont2.ApplyHealthPercentToContainer(DAT_01030ff0);
-                                    tempCont2.AddContainerToReference(DAT_011d8e90->crafterRef, 0);
+                                    tempCont2.ApplyHealthPercentToContainer(kFloat_0p8_01030ff0);
+                                    tempCont2.AddContainerToReference(g_pCMPlayer_011d8e90->crafterRef, 0);
                                 }
                                 else
                                 {
-                                    DAT_011d8e90->crafterRef->TESObjectREFR_AddBoundObjectItem(itemForm, 0, compQty * count);
+                                    g_pCMPlayer_011d8e90->crafterRef->TESObjectREFR_AddBoundObjectItem(itemForm, 0, compQty * count);
                                 }
                                 BSStringT<char> msgStr;
                                 if (compQty * count > 1)
                                 {
-                                    msgStr.PrintfString(str_0101c178, compQty * count, TESFullName_GetFullName(itemForm),
-                                                 DAT_011d3114.FUN_00403df0(), DAT_011d4e7c.FUN_00403df0());
+                                    msgStr.PrintfString(kCountAndItemNameFormat, compQty * count, TESFullName_GetFullName(itemForm),
+                                                 sPlural.String_00403df0(), sAddItemtoInventory.String_00403df0());
                                 }
                                 else
                                 {
-                                    msgStr.PrintfString(str_01012058, TESFullName_GetFullName(itemForm),
-                                                 DAT_011d4e7c.FUN_00403df0());
+                                    msgStr.PrintfString(kItemNameFormat, TESFullName_GetFullName(itemForm),
+                                                 sAddItemtoInventory.String_00403df0());
                                 }
-                                QueueUIMessage(msgStr.String(), 0, str_0101c140,
-                                               _g_thePlayer->Actor_GetPickUpSoundName(itemForm, 1, 0), DAT_010162c0, 0);
+                                QueueUIMessage(msgStr.String(), 0, str_InterfaceIconsMessageIconsGlow,
+                                               _g_thePlayer->Actor_GetPickUpSoundName(itemForm, 1, 0), kFloat_2_010162c0, 0);
                             }
-                            node = node->FUN_00726070();
+                            node = node->BSstrcat_00726070();
                         }
                         RecipeMenu_Close();
                     }
@@ -1630,7 +1645,7 @@ class HWND__;
 class NiColor;
 class NiPoint3;
 class TESBoundObject;
-namespace fnv_004826d0 {
+namespace fnv_GetFormScript {
 struct CHUNK;
 struct TESFileGroup;
 struct blob8
@@ -1643,19 +1658,19 @@ typedef char _sizecheck_TESScriptableForm[sizeof(TESScriptableForm) == 12 ? 1 : 
 #endif
 #line 1633
 
-extern unsigned char DAT_01183028;
-extern unsigned char DAT_01183254;
+extern unsigned char FNV_RTTI_TESForm;
+extern unsigned char RTTI_TESScriptableForm;
 extern "C" void* __cdecl FNV_DynamicCast(void*, long, void*, void*, int);
 // Dynamic-casts apForm to TESScriptableForm and returns its script, or null if the cast fails.
 // @fnv 0x004826d0
-// src: XBOX_PDB 0x004826d0
+// src: XBOX_RETAIL_PDB 0x004826d0
 // pdb: TESScriptableForm::GetFormScript | TESContainer.obj | retail, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: pSF
 Script* TESScriptableForm_GetFormScript(TESForm* apForm)
 {
     TESScriptableForm* pSF =
-        static_cast<TESScriptableForm*>(FNV_DynamicCast(apForm, 0, &DAT_01183028, &DAT_01183254, 0));
+        static_cast<TESScriptableForm*>(FNV_DynamicCast(apForm, 0, &FNV_RTTI_TESForm, &RTTI_TESScriptableForm, 0));
     return pSF ? pSF->GetScriptForForm() : 0;
 }
-}  // namespace fnv_004826d0
+}  // namespace fnv_GetFormScript

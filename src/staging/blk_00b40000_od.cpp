@@ -6,14 +6,14 @@
 #include "../../include/CIdvCamera.h"
 
 // @fnv 0x00b402d0
-// src: GUESS 0x00b402d0 (confidence: low)
+// src: GUESS 0x00b402d0 (confidence: medium)
 // pdb: CBillboardLeaf::operator= | BillboardLeaf.obj | debug, object-file gap fill, medium
 // pdb params: cRight
-CIdvCamera& CIdvCameraClone::UpdateState_00b402d0(CIdvCamera const& src)
+CIdvCamera& CIdvCameraClone::AssignBillboardLeaf(CIdvCamera const& src)
 {
     if (&src != this)
     {
-        CIdvCamera::AssignFields_00b3f0c0(src);
+        CIdvCamera::AssignCameraPosition(src);
         unk10 = static_cast<const CIdvCameraClone&>(src).unk10;
         unk14 = static_cast<const CIdvCameraClone&>(src).unk14;
         unk18 = static_cast<const CIdvCameraClone&>(src).unk18;
@@ -27,28 +27,29 @@ CIdvCamera& CIdvCameraClone::UpdateState_00b402d0(CIdvCamera const& src)
     return *this;
 }
 
-struct FUN_00ec7c56_t
+struct InvalidParameterNoInfoS_Class
 {
-    static void FUN_00ec7c56();
+    static void InvalidParameterNoInfoS_00ec7c56();
 };
 
-struct FUN_00b42980
+struct ConstructCheckedIterator_Class
 {
     int a;
     int b;
-    FUN_00b42980& Set(unsigned int v, FUN_00b42980 const& src);
+    ConstructCheckedIterator_Class& Set(unsigned int v, ConstructCheckedIterator_Class const& src);
 };
 
-// Clears a, validates v against src's bounds (calling FUN_00ec7c56 on failure), then copies src.a into a and stores v into b.
+// Clears a, validates v against src's bounds (calling InvalidParameterNoInfoS_00ec7c56 on failure), then copies src.a into a and stores v into b.
 // @fnv 0x00b42980
+// src: GUESS 0x00b42980 (confidence: medium)
 // pdb: std::_Vector_const_iterator<std::_Vector_val<CLeafLodEngine::SLodEntry,std::allocator<CLeafLodEngine::SLodEntry> > >::operator== | LeafLod.obj | debug, object-file run extension, low
 // pdb params: _Right
-FUN_00b42980& FUN_00b42980::Set(unsigned int v, FUN_00b42980 const& src)
+ConstructCheckedIterator_Class& ConstructCheckedIterator_Class::Set(unsigned int v, ConstructCheckedIterator_Class const& src)
 {
     a = 0;
     if (!(&src && ((unsigned int*)&src)[3] <= v && v <= ((unsigned int*)&src)[4]))
     {
-        FUN_00ec7c56_t::FUN_00ec7c56();
+        InvalidParameterNoInfoS_Class::InvalidParameterNoInfoS_00ec7c56();
     }
     a = src.a;
     b = v;
@@ -57,64 +58,66 @@ FUN_00b42980& FUN_00b42980::Set(unsigned int v, FUN_00b42980 const& src)
 
 void* operator new(unsigned int);
 
-// Allocates a new camera object, copies this camera into it via FUN_00b402d0, and returns the new object by reference.
+// Allocates a new camera object, copies this camera into it via AssignBillboardLeaf, and returns the new object by reference.
 // @fnv 0x00b403a0
+// src: XBOX_DEBUG_PDB 0x00b403a0
 // pdb: CBillboardLeaf::Clone | BillboardLeaf.obj | debug, object-file gap fill, medium
 // pdb locals: pClone
 CIdvCamera& CIdvCameraClone::CloneCamera()
 {
     CIdvCameraClone* p = new CIdvCameraClone;
-    p->UpdateState_00b402d0(*this);
+    p->AssignBillboardLeaf(*this);
     return *p;
 }
 
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 
-struct FUN_00b40800_t
+struct GetNextChar_Class
 {
     int pos;
     int pad;
     char GetNextChar();
 };
 
-// Returns the character at the current position, advances pos, and calls FUN_00ec7c56 if the index is out of range.
+// Returns the character at the current position, advances pos, and calls InvalidParameterNoInfoS_00ec7c56 if the index is out of range.
 // @fnv 0x00b40800
+// src: XBOX_DEBUG_PDB 0x00b40800
 // pdb: GetNextChar | XSettingsFile.obj | debug, upstream name already matches, high
 // pdb params: hFile, pChar
 // pdb locals: BytesRead, bSuccess
-char FUN_00b40800_t::GetNextChar()
+char GetNextChar_Class::GetNextChar()
 {
     int idx = pos;
     pos = pos + 1;
     int* p = (int*)((char*)this + 4);
     if ((unsigned int)idx >= (unsigned int)(p[4] - p[3]))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     return *(char*)(p[3] + idx);
 }
 
-extern int DAT_010a58fc;
+extern int CBillboardLeaf_vtable;
 
 // The shared camera header does not yet declare this parameterized initializer.
 // Keep its declarations here while using the shared camera layout.
 struct CIdvCameraInitializer : CIdvCameraClone
 {
-    void FUN_00b3f030();
-    CIdvCameraInitializer* __thiscall UpdateState_00b40070(NiPoint3* position, unsigned char value18, unsigned char value10,
+    void ConstructCamera_Class();
+    CIdvCameraInitializer* __thiscall ConstructBillboardLeaf(NiPoint3* position, unsigned char value18, unsigned char value10,
                                                 float value, int result);
 };
 
-// Calls FUN_00b3f030, sets unk00 to &DAT_010a58fc, stores value10, value18, value and result, zeroes three points, and copies position into unk04.
+// Calls ConstructCamera_Class, sets unk00 to &CBillboardLeaf_vtable, stores value10, value18, value and result, zeroes three points, and copies position into unk04.
 // @fnv 0x00b40070
-// src: GUESS 0x00b40070 (confidence: low)
-CIdvCameraInitializer* __thiscall CIdvCameraInitializer::UpdateState_00b40070(NiPoint3* position, unsigned char value18,
+// src: GUESS 0x00b40070 (confidence: medium)
+CIdvCameraInitializer* __thiscall CIdvCameraInitializer::ConstructBillboardLeaf(NiPoint3* position, unsigned char value18,
                                                                 unsigned char value10, float value, int result)
 {
     NiPoint3* firstPointA;
     NiPoint3* thirdPointA;
     NiPoint3* secondPointA;
 
-    this->FUN_00b3f030();
-    *(void**)this = &DAT_010a58fc;
+    this->ConstructCamera_Class();
+    *(void**)this = &CBillboardLeaf_vtable;
     this->unk10 = value10;
     this->unk14 = -1;
     this->unk18 = value18;
@@ -142,22 +145,23 @@ CIdvCameraInitializer* __thiscall CIdvCameraInitializer::UpdateState_00b40070(Ni
     return this;
 }
 
-extern float DAT_01016248;
-struct FUN_00b40850
+extern float kFloat_0p5_01016248;
+struct ConstructFloatPairAndVector_Class
 {
     float unk00;
     float unk04;
     float unk08;
     float unk0C[3];
     float unk18;
-    FUN_00b40850();
+    ConstructFloatPairAndVector_Class();
 };
-// Initialises the object's fields: unk00 and unk04 to DAT_01016248, unk08, unk0C's x/y/z and unk18 to 0.0f.
+// Initialises the object's fields: unk00 and unk04 to kFloat_0p5_01016248, unk08, unk0C's x/y/z and unk18 to 0.0f.
 // @fnv 0x00b40850
-FUN_00b40850::FUN_00b40850()
+// src: GUESS 0x00b40850 (confidence: low)
+ConstructFloatPairAndVector_Class::ConstructFloatPairAndVector_Class()
 {
-    unk00 = DAT_01016248;
-    unk04 = DAT_01016248;
+    unk00 = kFloat_0p5_01016248;
+    unk04 = kFloat_0p5_01016248;
     unk08 = 0.0f;
     NiPoint3* p = (NiPoint3*)unk0C;
     p->x = 0.0f;
@@ -166,11 +170,11 @@ FUN_00b40850::FUN_00b40850()
     unk18 = 0.0f;
 }
 
-extern float DAT_0107d9a0;
-extern float DAT_01016410;
-extern float DAT_0101b268;
+extern float kFloat_1100;
+extern float kFloat_100_01016410;
+extern float kFloat_50_0101b268;
 
-class FUN_00b40a60_cls
+class ConstructTreeInfo_Class
 {
   public:
     unsigned int m_00;
@@ -188,10 +192,10 @@ class FUN_00b40a60_cls
     unsigned int m_30;
 
     void InitBase(int a, int b);
-    FUN_00b40a60_cls* InitializeFields_00b40a60();
+    ConstructTreeInfo_Class* ConstructTreeInfo();
 };
 
-struct FUN_00b40a60_loc
+struct ConstructTreeInfo_loc
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -201,28 +205,28 @@ struct FUN_00b40a60_loc
 };
 
 // @fnv 0x00b40a60
-// src: GUESS 0x00b40a60 (confidence: low)
+// src: GUESS 0x00b40a60 (confidence: medium)
 // pdb: SIdvTreeInfo::SIdvTreeInfo | TreeInfo.obj | debug, call graph, low
-FUN_00b40a60_cls* FUN_00b40a60_cls::InitializeFields_00b40a60()
+ConstructTreeInfo_Class* ConstructTreeInfo_Class::ConstructTreeInfo()
 {
     unsigned int pad;
     unsigned char* pFlag;
     unsigned char isSet;
     pFlag = &isSet;
     {
-        FUN_00b40a60_loc loc;
+        ConstructTreeInfo_loc loc;
     }
     InitBase(0, 0);
-    m_1c = DAT_0107d9a0;
-    m_20 = DAT_01016410;
+    m_1c = kFloat_1100;
+    m_20 = kFloat_100_01016410;
     m_24 = 0x4b0;
-    m_28 = DAT_0101b268;
+    m_28 = kFloat_50_0101b268;
     m_2c = 0.0f;
     m_30 = 0x1bc;
     return this;
 }
 
-struct FUN_00b40ad0_Frame
+struct Init_Frame
 {
     int unk00;
     int unk04;
@@ -264,7 +268,7 @@ struct FUN_00b40ad0_Frame
     int unk94;
 };
 
-struct FUN_00b40ad0_cls
+struct Init_Class
 {
     int unk00;
     int unk04;
@@ -276,16 +280,16 @@ struct FUN_00b40ad0_cls
     float m_1c;
     int m_20;
     float m_24;
-    void FUN_00b416d0();
-    FUN_00b40ad0_cls* Init(int a, float b, float c, float d);
+    void ConstructEmptyVector_Class();
+    Init_Class* Init(int a, float b, float c, float d);
 };
 
-// Calls FUN_00b416d0, then stores the three floats and the int into m_18, m_1c, m_24 and m_20, and returns this.
+// Calls ConstructEmptyVector_Class, then stores the three floats and the int into m_18, m_1c, m_24 and m_20, and returns this.
 // @fnv 0x00b40ad0
-FUN_00b40ad0_cls* FUN_00b40ad0_cls::Init(int a, float b, float c, float d)
+Init_Class* Init_Class::Init(int a, float b, float c, float d)
 {
-    FUN_00b40ad0_Frame frame;
-    this->FUN_00b416d0();
+    Init_Frame frame;
+    this->ConstructEmptyVector_Class();
     m_18 = b;
     m_1c = c;
     m_20 = a;
@@ -350,7 +354,7 @@ struct FnvScratch
 };
 
 // The allocator the original calls with (count, 0); it hands out count * 8 bytes.
-void* Runtime_UpdateState_00b42df0(unsigned int count, void* allocator);
+void* AllocateEightByteElements(unsigned int count, void* allocator);
 
 // The out-of-range reporter the original calls when the count is too large.
 void BxLengthError_Thunk();
@@ -377,7 +381,7 @@ bool FnvCamera::ReserveEntries(unsigned int count)
         }
         else
         {
-            unk0c = Runtime_UpdateState_00b42df0(count, 0);
+            unk0c = AllocateEightByteElements(count, 0);
             unk10 = unk0c;
             unk14 = (char*)unk0c + count * 8;
         }
@@ -385,18 +389,18 @@ bool FnvCamera::ReserveEntries(unsigned int count)
     return true;
 }
 
-struct FUN_00b42be0_cls
+struct CopyIteratorAndAdvance_Class
 {
     unsigned int* m_00;
     unsigned int m_04;
     unsigned int m_08;
 
-    FUN_00b42be0_cls* InitializeFields_00b42be0(FUN_00b42be0_cls* src);
+    CopyIteratorAndAdvance_Class* CopyIteratorAndAdvance(CopyIteratorAndAdvance_Class* src);
 };
 
 // @fnv 0x00b42be0
-// src: GUESS 0x00b42be0 (confidence: low)
-FUN_00b42be0_cls* FUN_00b42be0_cls::InitializeFields_00b42be0(FUN_00b42be0_cls* src)
+// src: GUESS 0x00b42be0 (confidence: medium)
+CopyIteratorAndAdvance_Class* CopyIteratorAndAdvance_Class::CopyIteratorAndAdvance(CopyIteratorAndAdvance_Class* src)
 {
     unsigned int* x8;
     unsigned int* y;
@@ -421,32 +425,32 @@ FUN_00b42be0_cls* FUN_00b42be0_cls::InitializeFields_00b42be0(FUN_00b42be0_cls* 
     m_08 = s;
     if (r == 0)
     {
-        FUN_00ec7c56_t::FUN_00ec7c56();
+        InvalidParameterNoInfoS_Class::InvalidParameterNoInfoS_00ec7c56();
     }
     m_00 = (unsigned int*)*r;
     return this;
 }
 
-class FUN_00b420a0_cls
+class CompareAndGetDelta_Class
 {
   public:
-    FUN_00b42980 m_obj;
-    int CompareAndGetDelta(FUN_00b42980 const& arg);
+    ConstructCheckedIterator_Class m_obj;
+    int CompareAndGetDelta(ConstructCheckedIterator_Class const& arg);
 };
 
-// If m_obj.a is nonzero and equals arg.a, returns (m_obj.b - arg.b) >> 2; otherwise calls FUN_00ec7c56 first.
+// If m_obj.a is nonzero and equals arg.a, returns (m_obj.b - arg.b) >> 2; otherwise calls InvalidParameterNoInfoS_00ec7c56 first.
 // @fnv 0x00b420a0
-int FUN_00b420a0_cls::CompareAndGetDelta(FUN_00b42980 const& arg)
+int CompareAndGetDelta_Class::CompareAndGetDelta(ConstructCheckedIterator_Class const& arg)
 {
     if (!((bool)(int)(m_obj.a != 0) && (bool)(int)(m_obj.a == arg.a)))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     return (m_obj.b - arg.b) >> 2;
 }
 
 void* operator new(unsigned int);
 
-extern char DAT_010176f8[];
-extern char DAT_01140ef8[];
+extern char bad_alloc_std_vtable[];
+extern char g_kBadAllocThrowInfo[];
 
 struct FnvThrowObj
 {
@@ -454,12 +458,12 @@ struct FnvThrowObj
     const char* what;
     bool dofree;
 
-    void FUN_00ec78f1(int* value);
+    void Init_00ec78f1(int* value);
 };
 
 // @fnv 0x00b42df0
-// src: GUESS 0x00b42df0 (confidence: low)
-void* __cdecl Runtime_UpdateState_00b42df0(unsigned int count, void* allocator)
+// src: GUESS 0x00b42df0 (confidence: high)
+void* __cdecl AllocateEightByteElements(unsigned int count, void* allocator)
 {
     if (count <= 0)
     {
@@ -469,46 +473,46 @@ void* __cdecl Runtime_UpdateState_00b42df0(unsigned int count, void* allocator)
     {
         int value = 0;
         FnvThrowObj kObj;
-        kObj.FUN_00ec78f1(&value);
-        kObj.vptr = DAT_010176f8;
-        _CxxThrowException(&kObj, (_ThrowInfo*)DAT_01140ef8);
+        kObj.Init_00ec78f1(&value);
+        kObj.vptr = bad_alloc_std_vtable;
+        _CxxThrowException(&kObj, (_ThrowInfo*)g_kBadAllocThrowInfo);
     }
     return operator new(count << 3);
 }
 
-struct S_00b41ae0_Pad
+struct SetBit_Pad
 {
     unsigned int a[18];
 };
-struct S_00b41ae0_Bits
+struct SetBit_Bits
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
 
-    unsigned int* EvaluateValue_00b420f0();
-    S_00b41ae0_Bits* SetBit(bool bSet);
+    unsigned int* _Getptr();
+    SetBit_Bits* SetBit(bool bSet);
 };
 
-// Sets or clears the bit at index unk08 in the word returned by FUN_00b420f0, then returns this.
+// Sets or clears the bit at index unk08 in the word returned by _Getptr, then returns this.
 // @fnv 0x00b41ae0
-S_00b41ae0_Bits* S_00b41ae0_Bits::SetBit(bool bSet)
+SetBit_Bits* SetBit_Bits::SetBit(bool bSet)
 {
-    S_00b41ae0_Pad pad;
+    SetBit_Pad pad;
     if (bSet)
     {
-        *EvaluateValue_00b420f0() |= (1u << unk08);
+        *_Getptr() |= (1u << unk08);
     }
     else
     {
-        *EvaluateValue_00b420f0() &= ~(1u << unk08);
+        *_Getptr() &= ~(1u << unk08);
     }
     return this;
 }
 
 // Divides the three low bytes of unk14 by 255.0, low byte first, writes them to pOut[0], pOut[1] and pOut[2], and returns pOut.
 // @fnv 0x00b40430
-// src: COMMUNITY 0x00b40430
+// src: XBOX_DEBUG_PDB 0x00b40430
 // pdb: CBillboardLeaf::GetColor | BillboardLeaf.obj | debug, upstream name already matches, high
 float* CIdvCamera::CBillboardLeaf_GetColor(float* pOut)
 {
@@ -544,21 +548,21 @@ const char* Gen::GetConstantString()
     return "Uniform";
 }
 
-namespace fnv_00b43d80 {
+namespace fnv_GetNormalGeneratorName {
 struct Gen
 {
-    const char* ComputeValue_00b43d80();
+    const char* GetNormalGeneratorName();
 };
 
 // @fnv 0x00b43d80
-// src: GUESS 0x00b43d80 (confidence: low)
-const char* Gen::ComputeValue_00b43d80()
+// src: GUESS 0x00b43d80 (confidence: high)
+const char* Gen::GetNormalGeneratorName()
 {
     return "Normal";
 }
-}  // namespace fnv_00b43d80
+}  // namespace fnv_GetNormalGeneratorName
 
-namespace fnv_00b43d90 {
+namespace fnv_GetConstantString {
 struct Gen
 {
     const char* GetConstantString();
@@ -570,18 +574,18 @@ const char* Gen::GetConstantString()
 {
     return "PosGen";
 }
-}  // namespace fnv_00b43d90
+}  // namespace fnv_GetConstantString
 
-namespace fnv_00b43da0 {
+namespace fnv_GetSymGenName {
 struct Gen
 {
-    const char* ComputeValue_00b43da0();
+    const char* GetSymGenName();
 };
 
 // @fnv 0x00b43da0
-// src: GUESS 0x00b43da0 (confidence: low)
-const char* Gen::ComputeValue_00b43da0()
+// src: GUESS 0x00b43da0 (confidence: high)
+const char* Gen::GetSymGenName()
 {
     return "SymGen";
 }
-}  // namespace fnv_00b43da0
+}  // namespace fnv_GetSymGenName

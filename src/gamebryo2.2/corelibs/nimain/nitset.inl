@@ -40,6 +40,7 @@ typedef NiTSet<NiPointer<NiMaterialResource>,
 
 template <>
 // @fnv 0x00e8ea60
+// src: XBOX_RETAIL_PDB 0x00e8ea60
 // pdb: NiTSet<NiPointer<NiMaterialResource>,NiTNewInterface<NiPointer<NiMaterialResource> > >::Realloc | NiD3DGPUProgramCache.obj | retail, call graph, medium
 // pdb params: uiNewSize
 // pdb locals: pNewBase, i
@@ -83,7 +84,7 @@ void NiMaterialResourceSet::Realloc(unsigned int uiAlloced)
     }
 }
 
-extern unsigned char DAT_01096968;
+extern unsigned char g_ucDefaultInterpPriority;
 
 void* __cdecl _NiMalloc(unsigned int size);
 void __cdecl NiFree(void* memory);

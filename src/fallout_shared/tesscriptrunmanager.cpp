@@ -417,6 +417,7 @@ bool ScriptRunner::EvaluateLine(Script* apScript, const SCRIPT_OUTPUT aeExp, TES
 
 // Returns a pointer to the function-local static instance of the class.
 // @fnv 0x005e24d0
+// src: XBOX_RETAIL_PDB 0x005e24d0
 // pdb: ScriptRunManager::Instance | TESScriptRunManager.obj | retail, call graph, high
 ScriptRunManager* ScriptRunManager::Instance()
 {
@@ -426,6 +427,7 @@ ScriptRunManager* ScriptRunManager::Instance()
 
 // Acquires the script run lock, runs the script through a shared or temporary ScriptRunner, then releases the lock and returns the result.
 // @fnv 0x005e2590
+// src: XBOX_RETAIL_PDB 0x005e2590
 // pdb: ScriptRunManager::Run | TESScriptRunManager.obj | retail, call graph, high
 // pdb params: apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript, abScriptEffectStart, abScriptEffectFinish, afSecondsElapsed
 // pdb locals: bStopObjectScriptExecution, poldcurrent, pTempScriptRunner
@@ -458,6 +460,7 @@ void* __cdecl memset(void*, int, unsigned int);
 
 // Initializes the runner's script state and execution stacks.
 // @fnv 0x005e0c60
+// src: XBOX_RETAIL_PDB 0x005e0c60
 // pdb: ScriptRunner::ScriptRunner | TESScriptRunManager.obj | retail, upstream name already matches, high
 ScriptRunner::ScriptRunner()
 {
@@ -478,18 +481,18 @@ ScriptRunner::ScriptRunner()
     m_bStopObjectScriptExecution = false;
 }
 
-struct TLSData_005e23f0
+struct GetThreadLocalValue_TLSData
 {
     char pad[0x268];
     bool bVal;
 };
 
-static __declspec(thread) TLSData_005e23f0 s_tlsData_005e23f0;
+static __declspec(thread) GetThreadLocalValue_TLSData GetThreadLocalValue_005e23f0;
 
 // @fnv 0x005e23f0
 bool __cdecl GetThreadLocalValue()
 {
-    return s_tlsData_005e23f0.bVal;
+    return GetThreadLocalValue_005e23f0.bVal;
 }
 
 int __cdecl BSvsprintf(char* buffer, char const* format, char* varArgs);
@@ -528,6 +531,7 @@ extern void __cdecl _Deallocate(void*);
 
 // Releases the reusable runner and clears the active runner.
 // @fnv 0x005e2550
+// src: XBOX_DEBUG_PDB 0x005e2550
 // pdb: ScriptRunManager::~ScriptRunManager | TESScriptRunManager.obj | debug, object-file gap fill, medium
 ScriptRunManager::~ScriptRunManager()
 {
@@ -546,7 +550,7 @@ extern bool __fastcall IsScriptRunnerActive(ScriptRunner* runner);
 
 // Creates a ScriptRunner if needed, then calls RunScript on either it or a temporary runner.
 // @fnv 0x005e2730
-// src: XBOX_PDB 0x005e2730
+// src: XBOX_RETAIL_PDB 0x005e2730
 // pdb: ScriptRunManager::InitActionList | TESScriptRunManager.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: apScript, apOwnerObject, apOwnerVars
 // pdb locals: pTempScriptRunner
@@ -569,6 +573,7 @@ bool ScriptRunManager::ScriptRunManager_InitActionList(Script* apScript, TESObje
 
 // Parses script output blocks, updates m_pScriptObject and m_pScriptLocals, and returns true after the loop.
 // @fnv 0x005e1160
+// src: XBOX_RETAIL_PDB 0x005e1160
 // pdb: ScriptRunner::InitActionList | TESScriptRunManager.obj | retail, call graph, high
 // pdb params: apScript, apOwnerObject, apOwnerVars
 // pdb locals: ce, iCurrentLine, uiDataOffset, bbadscript, eNextExp, pRefObject, iLineSize, iSkipLines

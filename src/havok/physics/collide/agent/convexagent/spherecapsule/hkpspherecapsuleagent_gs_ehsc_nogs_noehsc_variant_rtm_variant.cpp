@@ -37,9 +37,9 @@
 #include <string.h>
 #include <xmmintrin.h>
 extern "C" void _ReadWriteBarrier();
-extern float DAT_01011d78;
-extern float DAT_01017718;
-extern float DAT_01016248;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
 struct Arg2S { float unk00, unk04, f8; };
 static __forceinline bool compareValue(float a,float b) { return b>=a; }
 static __forceinline void perpendicular(hkVector4& dst, hkVector4& d) {
@@ -54,7 +54,7 @@ static __forceinline void perpendicular(hkVector4& dst, hkVector4& d) {
 static __forceinline float rootVal(float x){return sqrtf(x);}
 static __forceinline void difference(hkVector4& dst, const hkVector4& a, const hkVector4& b){ dst.m_vComponents=_mm_sub_ps(*(__m128*)&a,*(__m128*)&b); }
 // @fnv 0x00d3e530
-// src: XBOX_PDB 0x00d3e530
+// src: XBOX_RETAIL_PDB 0x00d3e530
 // pdb: hkpSphereCapsuleAgent::getClosestPoint | hkpSphereCapsuleAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, cpoint
 int __cdecl hkpSphereCapsuleAgent_getClosestPoint(hkpCdBody* bodyA, hkpCdBody* bodyB, Arg2S* input, hkContactPoint* cpoint) {
@@ -105,9 +105,9 @@ if (compareValue(S*S,lenSq)) return 0;
     __m128 nsq = _mm_mul_ps(n, n);
     __m128 nsum = _mm_add_ss(_mm_shuffle_ps(nsq, nsq, 0xaa), _mm_add_ss(_mm_shuffle_ps(nsq, nsq, 0x55), nsq));
     __m128 r = _mm_rsqrt_ss(nsum);
-    __m128 factor = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248), r),
-                               _mm_sub_ss(_mm_set_ss(DAT_01017718), _mm_mul_ss(_mm_mul_ss(nsum, r), r)));
-    factor = _mm_andnot_ps(_mm_cmpeq_ss(nsum, _mm_set_ss(DAT_01011d78)), factor);
+    __m128 factor = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248), r),
+                               _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), _mm_mul_ss(_mm_mul_ss(nsum, r), r)));
+    factor = _mm_andnot_ps(_mm_cmpeq_ss(nsum, _mm_set_ss(g_fZeroE36120_01011d78)), factor);
     __m128 fn = _mm_mul_ps(_mm_shuffle_ps(factor, factor, 0), n);
     cpoint->m_separatingNormal.m_vComponents = fn;
     _ReadWriteBarrier();
@@ -385,6 +385,7 @@ cpoint.getPosition().setAddMul4(posA,cpoint.getNormal(),radiusOffset);
 cpoint.setDistance(dist-radiusSum);
 return ST_CP_HIT;}
 // @fnv 0x00d3f080
+// src: XBOX_RETAIL_PDB 0x00d3f080
 // pdb: hkpSphereCapsuleAgent::processCollision | hkpSphereCapsuleAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: assertBuf, ostr

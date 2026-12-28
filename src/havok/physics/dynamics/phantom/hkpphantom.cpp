@@ -2,7 +2,7 @@
 // src/havok/physics/dynamics/phantom/hkpphantom.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpphantom.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00d07950 FUN_00d07950: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d07950 setBoundingVolumeData: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef struct __declspec(intrin_type) __declspec(align(16)) {
     float x, y, z, w;
@@ -62,6 +62,7 @@ typedef unsigned int hkUint32;
 
 // Notifies phantom shape-set listeners in reverse, then compacts null entries.
 // @fnv 0x00d07bd0
+// src: XBOX_RETAIL_PDB 0x00d07bd0
 // pdb: hkpPhantom::firePhantomShapeSet | hkpPhantom.obj | retail, call graph, medium
 void PhantomOperations::NotifyListeners()
 {
@@ -73,6 +74,7 @@ void PhantomOperations::NotifyListeners()
 }
 
 // @fnv 0x00d07c10
+// src: XBOX_DEBUG_PDB 0x00d07c10
 // pdb: hkpPhantom::removePhantomListener | hkpPhantom.obj | debug, call graph, medium
 // pdb params: el
 // pdb locals: assertBuf, ostr
@@ -109,16 +111,17 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void Write(int type, const char* name, void* ptr, int size, int extra);
 };
-extern PhTag DAT_01268808;
+extern PhTag hkpWorldObjectClass;
 int hkStatisticsCollector_getAllocatedSize(void* p, int size);
 
-// Writes the overlap and phantom lists to the archive via Write, after calling WriteToStream with DAT_01268808.
+// Writes the overlap and phantom lists to the archive via Write, after calling WriteToStream with hkpWorldObjectClass.
 // @fnv 0x00d07cf0
+// src: XBOX_RETAIL_PDB 0x00d07cf0
 // pdb: hkpPhantom::calcContentStatistics | hkpPhantom.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void PhantomOperations::WritePhantomLists(PhArchive* collector, int cls)
 {
-    WriteToStream(collector, &DAT_01268808);
+    WriteToStream(collector, &hkpWorldObjectClass);
     int overlapCapacity = m_overlapListeners.m_iCapacityState;
     if (!(overlapCapacity & 0x80000000) || collector->m_flag) {
         void* base = m_overlapListeners.m_data;
@@ -185,6 +188,7 @@ __forceinline void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& 
 
 // Frees the overlap-listener and phantom-listener arrays when they are empty, releasing their buffers through the memory router's heap.
 // @fnv 0x00d07e20
+// src: XBOX_RETAIL_PDB 0x00d07e20
 // pdb: hkpPhantom::deallocateInternalArrays | hkpPhantom.obj | retail, vtable slot, high
 // pdb locals: assertBuf, ostr
 void hkpPhantom::FreeListenerArrays() throw()
@@ -202,8 +206,8 @@ extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_min_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_max_ps(LocalM128, LocalM128);
 
-extern float DAT_011b6d70;
-extern float DAT_01267e30;
+extern float g_aabbQuantMax;
+extern float g_vZero_01267e30;
 
 // World +0x78 is m_pCollisionInput; its quantization vectors are at +0x20, +0x30 and +0x40.
 struct CollisionInputQuantizationData {
@@ -236,19 +240,19 @@ __forceinline void zeroExpD07950(hkpCollidableBoundingVolumeData& b)
 }
 
 // @fnv 0x00d07950
-// src: XBOX_PDB 0x00d07950
+// src: XBOX_RETAIL_PDB 0x00d07950
 // pdb: hkpPhantom::setBoundingVolumeData | hkpPhantom.obj | retail, upstream name already matches, high
 // pdb params: aabb
 // pdb locals: assertBuf, ostr
 void PhantomOperations::hkpPhantom_setBoundingVolumeData(const hkAabb& aabb)
 {
     CollisionInputQuantizationData* collisionInput = static_cast<CollisionInputQuantizationData*>(static_cast<hkpWorld*>(m_world)->m_collisionInput);
-    const LocalM128 vClampMax = *(const LocalM128*)&DAT_011b6d70;
+    const LocalM128 vClampMax = *(const LocalM128*)&g_aabbQuantMax;
 
     LocalM128 vMin = _mm_add_ps(*(const LocalM128*)&collisionInput->m_vOffsetLow, *(const LocalM128*)&aabb.m_kMinimumCorner);
     vMin = _mm_mul_ps(vMin, *(const LocalM128*)&collisionInput->m_vScale);
     vMin = _mm_min_ps(vMin, vClampMax);
-    vMin = _mm_max_ps(vMin, *(const LocalM128*)&DAT_01267e30);
+    vMin = _mm_max_ps(vMin, *(const LocalM128*)&g_vZero_01267e30);
     hkVector4 kMinBoundsCur;
     *(LocalM128*)&kMinBoundsCur = vMin;
     hkUint32* outMin = m_kCollidable.m_boundingVolumeData.m_kMinimumCorner;
@@ -260,7 +264,7 @@ void PhantomOperations::hkpPhantom_setBoundingVolumeData(const hkAabb& aabb)
     LocalM128 vMax = _mm_add_ps(*(const LocalM128*)&collisionInput->m_vOffsetHigh, *(const LocalM128*)&aabb.m_kMaximumCorner);
     vMax = _mm_mul_ps(vMax, *(const LocalM128*)&collisionInput->m_vScale);
     vMax = _mm_min_ps(vMax, vClampMax);
-    vMax = _mm_max_ps(vMax, *(const LocalM128*)&DAT_01267e30);
+    vMax = _mm_max_ps(vMax, *(const LocalM128*)&g_vZero_01267e30);
     hkVector4 kMaxPoint;
     *(LocalM128*)&kMaxPoint = vMax;
     hkUint32* outMax = m_kCollidable.m_boundingVolumeData.m_kMaximumCorner;
@@ -274,7 +278,7 @@ void PhantomOperations::hkpPhantom_setBoundingVolumeData(const hkAabb& aabb)
 
 // Iterates m_kPhantomOverlapListeners in reverse and removes any null entries via removeAtAndCopy.
 // @fnv 0x00d07a90
-// src: HAVOK_LIB 0x00d07a90
+// src: XBOX_DEBUG_PDB 0x00d07a90
 // pdb: hkpPhantom::removeNullOverlapListeners | hkpPhantom.obj | debug, upstream name already matches, high
 void PhantomOperations::hkpPhantom_removeNullOverlapListeners()
 {
@@ -287,7 +291,7 @@ void PhantomOperations::hkpPhantom_removeNullOverlapListeners()
 
 // Iterates m_kPhantomListeners in reverse and removes any null entries via removeAtAndCopy.
 // @fnv 0x00d07af0
-// src: HAVOK_LIB 0x00d07af0
+// src: XBOX_DEBUG_PDB 0x00d07af0
 // pdb: hkpPhantom::removeNullPhantomListeners | hkpPhantom.obj | debug, upstream name already matches, high
 void PhantomOperations::hkpPhantom_removeNullPhantomListeners()
 {
@@ -301,9 +305,9 @@ void PhantomOperations::hkpPhantom_removeNullPhantomListeners()
 // The notification loop reads each listener through a pointer to its array slot.
 static __forceinline void** listenerSlot(hkArray<void*>& a, int i) { return a.m_data + i; }
 
-// Iterates the m_kPhantomListeners array in reverse, calling phantomRemoved on each non-null entry, then calls FUN_00d07af0.
+// Iterates the m_kPhantomListeners array in reverse, calling phantomRemoved on each non-null entry, then calls removeNullPhantomListeners.
 // @fnv 0x00d07b50
-// src: HAVOK_LIB 0x00d07b50
+// src: XBOX_RETAIL_PDB 0x00d07b50
 // pdb: hkpPhantom::firePhantomRemoved | hkpPhantom.obj | retail, upstream name already matches, high
 void PhantomOperations::hkpPhantom_firePhantomRemoved()
 {
@@ -316,7 +320,7 @@ void PhantomOperations::hkpPhantom_firePhantomRemoved()
 
 // Notifies phantom-added listeners in reverse, then compacts null entries.
 // @fnv 0x00d07b90
-// src: HAVOK_LIB 0x00d07b90
+// src: XBOX_RETAIL_PDB 0x00d07b90
 // pdb: hkpPhantom::firePhantomAdded | hkpPhantom.obj | retail, upstream name already matches, high
 void hkpPhantom::firePhantomAdded()
 {
@@ -346,11 +350,11 @@ inline void CopyPointerRange(void** destination, void** source, int byteCount)
 
 // Removes the given listener from m_kPhantomOverlapListeners by shifting subsequent entries down and decrementing the count.
 // @fnv 0x00d07c80
-// src: HAVOK_LIB 0x00d07c80
+// src: XBOX_DEBUG_PDB 0x00d07c80
 // pdb: hkpPhantom::removePhantomOverlapListener | hkpPhantom.obj | debug, call graph, medium
 // pdb params: el
 // pdb locals: assertBuf, ostr
-void hkpPhantom::removePhantomOverlapListener_00d07c80(hkpPhantomOverlapListener* listener) throw()
+void hkpPhantom::hkpPhantom_removePhantomOverlapListener(hkpPhantomOverlapListener* listener) throw()
 {
     int index = FindListener(m_overlapListeners, listener);
     --m_overlapListeners.m_iElementCount;
@@ -371,11 +375,11 @@ void PhantomOperations::hkpPhantom_addPhantomListener(void* el)
 
 // Adds the given item to the owner's internal array of pointers.
 // @fnv 0x00d07de0
-// src: HAVOK_LIB 0x00d07de0
+// src: XBOX_RETAIL_PDB 0x00d07de0
 // pdb: hkpPhantom::addPhantomOverlapListener | hkpPhantom.obj | retail, object-file gap fill, high
 // pdb params: el
 // pdb locals: assertBuf, ostr
-void hkpPhantom::addPhantomOverlapListener_00d07de0(hkpPhantomOverlapListener* el)
+void hkpPhantom::hkpPhantom_addPhantomOverlapListener(hkpPhantomOverlapListener* el)
 {
     void* pointer = el;
     m_overlapListeners.pushBack(pointer);
@@ -467,7 +471,7 @@ struct hkWorldOperation {
 
 // Updates the phantom's AABB in the broad phase, dispatches collision pair changes, and marks the KD-tree dirty if the world owns one.
 // @fnv 0x00d07ec0
-// src: HAVOK_LIB 0x00d07ec0
+// src: XBOX_RETAIL_PDB 0x00d07ec0
 // pdb: hkpPhantom::updateBroadPhase | hkpPhantom.obj | retail, upstream name already matches, high
 // pdb params: aabb
 // pdb locals: thisObj, delPairs, newPairs, op
@@ -508,8 +512,9 @@ void PhantomOperations::hkpPhantom_updateBroadPhase(const hkAabb& aabb) throw()
     }
 }
 
-// Destructor: calls NotifyElements, releases m_kPhantomListeners and m_kPhantomOverlapListeners, then calls FUN_00c9d3b0.
+// Destructor: calls NotifyElements, releases m_kPhantomListeners and m_kPhantomOverlapListeners, then calls hkpWorldObject_Destruct.
 // @fnv 0x00d08130
+// src: XBOX_RETAIL_PDB 0x00d08130
 // pdb: hkpPhantom::~hkpPhantom | hkpPhantom.obj | retail, upstream name already matches, high
 hkpPhantom::~hkpPhantom() throw()
 {

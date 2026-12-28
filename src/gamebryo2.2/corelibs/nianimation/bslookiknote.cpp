@@ -5,27 +5,27 @@
 // src/gamebryo2.2/corelibs/nianimation/bslookiknote.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bslookiknote.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern char const* const g_011f3ee8_arg1;
+extern char const* const g_kBSAnimNoteRTTI_arg1;
 
 // @fnv 0x00a43f70
 // src: COMMUNITY 0x00a43f70
 char const* const* __cdecl BSAnimNote_GetRTTI()
 {
-    return &g_011f3ee8_arg1;
+    return &g_kBSAnimNoteRTTI_arg1;
 }
 
-extern int g_011f3ee8;
+extern int g_kBSAnimNoteRTTI;
 
 // @fnv 0x00a43f80
 // src: COMMUNITY 0x00a43f80
 int* __cdecl BSLookIKNote_GetRTTI()
 {
-    return &g_011f3ee8;
+    return &g_kBSAnimNoteRTTI;
 }
 
 extern "C" void __cdecl _delete(void* p, unsigned int size);
 
-// Calls FUN_00a44830, then if flags has bit 0 set frees this with _delete, and returns this.
+// Calls DestroyEmptyBase, then if flags has bit 0 set frees this with _delete, and returns this.
 // @fnv 0x00a43f90
 void* __thiscall BSLookIKNote::Destroy(unsigned int flags)
 {
@@ -35,7 +35,7 @@ void* __thiscall BSLookIKNote::Destroy(unsigned int flags)
     return this;
 }
 
-extern int DAT_01097c8c;
+extern int BSLookIKNote_vtable;
 inline void* operator new(unsigned int, void* storage) { return storage; }
 
 // @fnv 0x00a43fb0
@@ -50,7 +50,7 @@ BSLookIKNote* __cdecl CreateLookIKNote()
         pNote->fTime = 0.0f;
         *reinterpret_cast<int*>(pNote->eType) = 2;
         pNote->fGain = 0.0f;
-        *reinterpret_cast<void**>(pNote) = &DAT_01097c8c;
+        *reinterpret_cast<void**>(pNote) = &BSLookIKNote_vtable;
         pNote->eState = 0;
         return pNote;
     }
@@ -62,6 +62,7 @@ BSLookIKNote* __cdecl CreateLookIKNote()
 bool __stdcall AnimNoteIsEqual(NiObject* apObject);
 
 // @fnv 0x00a43f30
+// src: XBOX_RETAIL_PDB 0x00a43f30
 // pdb: BSLookIKNote::IsEqual | BSLookIKNote.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bres, pkDest
@@ -76,11 +77,11 @@ bool BSLookIKNote::IsEqual(NiObject* apObject) const
     return false;
 }
 
-struct S_00a44130_BinStream
+struct BSLookIKNote_BinStream
 {
     int unk0;
     unsigned int m_uiStreamFlags;
-    unsigned int (*m_pfnWrite)(S_00a44130_BinStream* pThis, const void* pvBuffer, unsigned int uiBytes,
+    unsigned int (*m_pfnWrite)(BSLookIKNote_BinStream* pThis, const void* pvBuffer, unsigned int uiBytes,
                                unsigned int* puiComponentSizes, unsigned int uiNumComponents);
 
     unsigned int BinaryWrite(const void* pvBuffer, unsigned int uiTotalBytes, unsigned int* puiComponentSizes,
@@ -93,18 +94,18 @@ struct S_00a44130_BinStream
 };
 
 template <class T>
-inline unsigned int S_00a44130_BinaryStreamSave(S_00a44130_BinStream& binstream, const T* pValue, unsigned int uiNumEls)
+inline unsigned int LoadBinary_BinaryStreamSave(BSLookIKNote_BinStream& binstream, const T* pValue, unsigned int uiNumEls)
 {
     unsigned int uiComponentSize = sizeof(T);
     return binstream.BinaryWrite(pValue, uiNumEls * sizeof(T), &uiComponentSize, 1);
 }
 
-template <class T> inline unsigned int S_00a44130_StreamSaveBinary(S_00a44130_BinStream& binstream, const T& value)
+template <class T> inline unsigned int LoadBinary_StreamSaveBinary(BSLookIKNote_BinStream& binstream, const T& value)
 {
-    return S_00a44130_BinaryStreamSave(binstream, &value, 1);
+    return LoadBinary_BinaryStreamSave(binstream, &value, 1);
 }
 
-struct S_00a44130_Stream
+struct BSLookIKNote_Stream
 {
     int unk0;
     int unk4;
@@ -253,34 +254,35 @@ struct S_00a44130_Stream
     int unk240;
     int unk244;
     int unk248;
-    S_00a44130_BinStream* m_pBackingStream;
+    BSLookIKNote_BinStream* m_pBackingStream;
 };
 
 void __stdcall LoadAnimNoteFields(NiStream& kStream);
 
 // @fnv 0x00a44130
+// src: XBOX_RETAIL_PDB 0x00a44130
 // pdb: BSLookIKNote::LoadBinary | BSLookIKNote.obj | retail, upstream name already matches, high
 // pdb params: arStream
 void BSLookIKNote::LoadBinary(NiStream& arStream)
 {
     LoadAnimNoteFields(arStream);
-    S_00a44130_Stream& stream = reinterpret_cast<S_00a44130_Stream&>(arStream);
-    S_00a44130_StreamSaveBinary(*stream.m_pBackingStream, fGain);
-    S_00a44130_StreamSaveBinary(*stream.m_pBackingStream, eState);
+    BSLookIKNote_Stream& stream = reinterpret_cast<BSLookIKNote_Stream&>(arStream);
+    LoadBinary_StreamSaveBinary(*stream.m_pBackingStream, fGain);
+    LoadBinary_StreamSaveBinary(*stream.m_pBackingStream, eState);
 }
 
-struct S_00a44190_BinStream
+struct SaveBinary_BinStream
 {
     int unk00;
     unsigned int m_uiStreamFlags;
-    unsigned int(__cdecl* m_pfnRead)(S_00a44190_BinStream*, void*, unsigned int, unsigned int*, unsigned int);
-    unsigned int(__cdecl* m_pfnWrite)(S_00a44190_BinStream*, const void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnRead)(SaveBinary_BinStream*, void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnWrite)(SaveBinary_BinStream*, const void*, unsigned int, unsigned int*, unsigned int);
     void Write(const void* pvBuffer, unsigned int uiBytes, unsigned int* puiComponentSize, unsigned int uiNumComponents)
     {
         m_uiStreamFlags += m_pfnWrite(this, pvBuffer, uiBytes, puiComponentSize, uiNumComponents);
     }
 };
-struct S_00a44190_Stream
+struct SaveBinary_Stream
 {
     int unk00;
     int unk04;
@@ -430,29 +432,30 @@ struct S_00a44190_Stream
     int unk244;
     int unk248;
     int unk24C;
-    S_00a44190_BinStream* m_pBackingStream;
+    SaveBinary_BinStream* m_pBackingStream;
 };
 template <class T>
-inline void S_00a44190_BinSave(S_00a44190_BinStream& kStream, const T* pkValue, unsigned int uiNumEls)
+inline void SaveBinary_BinSave(SaveBinary_BinStream& kStream, const T* pkValue, unsigned int uiNumEls)
 {
     unsigned int uiSize = sizeof(T);
     kStream.Write(pkValue, uiNumEls * sizeof(T), &uiSize, 1);
 }
-template <class T> inline void S_00a44190_SaveBinary(S_00a44190_Stream& kStream, const T& kValue)
+template <class T> inline void SaveBinary_SaveBinary(SaveBinary_Stream& kStream, const T& kValue)
 {
-    S_00a44190_BinSave(*kStream.m_pBackingStream, &kValue, 1);
+    SaveBinary_BinSave(*kStream.m_pBackingStream, &kValue, 1);
 }
 void __stdcall SaveAnimNoteFields(NiStream& kStream);
 
 // @fnv 0x00a44190
+// src: XBOX_RETAIL_PDB 0x00a44190
 // pdb: BSLookIKNote::SaveBinary | BSLookIKNote.obj | retail, upstream name already matches, high
 // pdb params: arStream
 void BSLookIKNote::SaveBinary(NiStream& arStream)
 {
     SaveAnimNoteFields(arStream);
-    S_00a44190_Stream& stream = reinterpret_cast<S_00a44190_Stream&>(arStream);
-    S_00a44190_SaveBinary(stream, fGain);
-    S_00a44190_SaveBinary(stream, eState);
+    SaveBinary_Stream& stream = reinterpret_cast<SaveBinary_Stream&>(arStream);
+    SaveBinary_SaveBinary(stream, fGain);
+    SaveBinary_SaveBinary(stream, eState);
 }
 
 // Call adapter for the base copy helper, absent from BSAnimNote's header.
@@ -475,7 +478,7 @@ NiObject* BSLookIKNote::MakeClone(CloningProcess& cloning)
         pkClone->fTime = 0.0f;
         *reinterpret_cast<int*>(pkClone->eType) = 2;
         pkClone->fGain = 0.0f;
-        *reinterpret_cast<void**>(pkClone) = &DAT_01097c8c;
+        *reinterpret_cast<void**>(pkClone) = &BSLookIKNote_vtable;
         pkClone->eState = 0;
     }
     else
@@ -513,6 +516,7 @@ class TextKeyString
 
 // Parses a "LookIK" text key: reads a 4-char float value into m_fDistanceScale and sets eState to 1 for Start or 2 for Stop.
 // @fnv 0x00a44050
+// src: XBOX_RETAIL_PDB 0x00a44050
 // pdb: BSLookIKNote::ParseTextKey | BSLookIKNote.obj | retail, string-set bridge, high
 // pdb params: apTextKey
 // pdb locals: bret, ptext, gainStr, gain
@@ -551,7 +555,7 @@ bool BSLookIKNote::vf35(const TimedTextEntry* apTextKey)
     return bResult;
 }
 
-struct S_00a441f0_arg
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arg
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -559,43 +563,44 @@ struct S_00a441f0_arg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int n);
-    void FUN_0096ae90(unsigned int idx, char* const& v);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int n);
+    void SetAt_0096ae90(unsigned int idx, char* const& v);
 };
 
-extern const char str_01097d24[];
-extern const char str_01044a7c[];
-extern const char str_010477f4[];
-extern const char str_010639ec[];
-extern const char str_0102909c[];
+extern const char str_Gain[];
+extern const char str_State[];
+extern const char str_Start[];
+extern const char str_Stop[];
+extern const char str_None[];
 char* __cdecl NiGetViewerString_00a7d550(const char* fmt, float v);
 char* __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, const char* pcValue);
 
-inline void S_Push(S_00a441f0_arg* p, char* s)
+inline void S_Push(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arg* p, char* s)
 {
     unsigned int n = p->m_0a;
     if (n >= p->m_08)
     {
-        p->FUN_0096ad30(n + p->m_0e);
+        p->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(n + p->m_0e);
     }
-    p->FUN_0096ae90(n, s);
+    p->SetAt_0096ae90(n, s);
 }
 
 // @fnv 0x00a441f0
+// src: XBOX_RETAIL_PDB 0x00a441f0
 // pdb: BSLookIKNote::GetViewerStrings | BSLookIKNote.obj | retail, string-set bridge, high
 // pdb params: apStrings
 void BSLookIKNote::GetViewerStrings(NiViewerStringsArray* apStrings)
 {
     BSAnimNote::GetViewerStrings(apStrings);
-    S_00a441f0_arg* p = reinterpret_cast<S_00a441f0_arg*>(apStrings);
-    S_Push(p, NiGetViewerString_00a7d550(str_01097d24, fGain));
+    NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arg* p = reinterpret_cast<NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arg*>(apStrings);
+    S_Push(p, NiGetViewerString_00a7d550(str_Gain, fGain));
     switch (eState)
     {
     case 1:
-        S_Push(p, NiGetViewerString_00a7d5e0(str_01044a7c, str_010477f4));
+        S_Push(p, NiGetViewerString_00a7d5e0(str_State, str_Start));
     case 2:
-        S_Push(p, NiGetViewerString_00a7d5e0(str_01044a7c, str_010639ec));
+        S_Push(p, NiGetViewerString_00a7d5e0(str_State, str_Stop));
     default:
-        S_Push(p, NiGetViewerString_00a7d5e0(str_01044a7c, str_0102909c));
+        S_Push(p, NiGetViewerString_00a7d5e0(str_State, str_None));
     }
 }

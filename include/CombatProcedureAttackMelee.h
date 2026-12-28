@@ -36,7 +36,7 @@ public:
                           bool abTargetAttacking, bool abTargetPostAttack,
                           bool abTargetRecoiling, bool* abDoPowerAttack,
                           bool* abSwitchAttack);
-    int FUN_009ccb20(bool abMidAttack, float afDistance, float afReach,
+    int SelectAttack(bool abMidAttack, float afDistance, float afReach,
                      bool abTargetAttacking, bool abTargetPostAttack,
                      bool abTargetRecoiling, bool* abDoPowerAttack,
                      bool* abSwitchAttack);
@@ -51,7 +51,7 @@ public:
     void CombatProcedureAttackMelee_HandleHold();
     void CombatProcedureAttackMelee_StartEngage();
     void CombatProcedureAttackMelee_HandleEngage();
-    void FUN_009cd5e0();
+    void CombatProcedureAttackMelee_ManeuverDecision();
     void UpdateDodge();
     void EvaluateReaction();
     void UpdateState();
@@ -83,12 +83,12 @@ public:
     void StopIfSpeakerOutOfRange();
 
     Actor* CombatProcedure_GetAttacker();
-    Actor* GetTarget_00996e00();
-    void SetMoveMode_00996e20(int);
-    void ClearLookAtTarget_00996ea0();
+    Actor* CombatProcedure_GetTarget();
+    void SetMoveMode(int);
+    void ClearLookAtTarget();
     void SetLookAtPoint(NiPoint3*, int);
     void CombatProcedure_SetFailed(const char*);
-    int FUN_00825c00();
+    int GetSection_00825c00();
     int TESMain_GetThread();
     int GetSection();
     int GetAudioBackendData();

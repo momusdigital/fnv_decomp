@@ -21,24 +21,24 @@ inline hkLargeBlockAllocator::Chunk* hkLargeBlockAllocator::Page::getFooter() { 
 // src/havok/common/base/memory/allocator/freelist/hklargeblockallocator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/freelist/hklargeblockallocator.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00dd74b0_cls
+struct hkFreeList
 {
     void _init(int elementSize, int align, int blockSize, int memoryServer);
     void* hkFreeList_hkFreeList(int elementSize, int align, int blockSize, int memoryServer);
 };
-// Calls FUN_00dd74b0 with the four arguments and returns this.
+// Calls init with the four arguments and returns this.
 // @fnv 0x00dd7650
-// src: HAVOK_LIB 0x00dd7650
+// src: XBOX_DEBUG_PDB 0x00dd7650
 // pdb: hkFreeList::hkFreeList | hkFreeList.obj | debug, upstream name already matches, high
 // pdb params: elementSize, align, blockSize, memoryServer
-void* __thiscall FUN_00dd74b0_cls::hkFreeList_hkFreeList(int elementSize, int align, int blockSize, int memoryServer)
+void* __thiscall hkFreeList::hkFreeList_hkFreeList(int elementSize, int align, int blockSize, int memoryServer)
 {
     _init(elementSize, align, blockSize, memoryServer);
     return this;
 }
 
 // @fnv 0x00dd8a80
-// src: HAVOK_LIB 0x00dd8a80
+// src: XBOX_DEBUG_PDB 0x00dd8a80
 // pdb: hkLargeBlockAllocator::getAllocatedSize | hkLargeBlockAllocator.obj | debug, upstream name already matches, high
 // pdb params: mem, size
 // pdb locals: assertBuf, ostr
@@ -47,8 +47,8 @@ void* __stdcall hkLargeBlockAllocator_getAllocatedSize(void* mem, void* size)
     return reinterpret_cast<char*>(reinterpret_cast<size_t*>(mem)[-3] & 0xfffffffc) - 0x10;
 }
 
-extern int DAT_0102e388;
-extern int DAT_010d7c80;
+extern int hkBaseObject_vtable;
+extern int hkIArchive_vtable;
 
 // Not an hkLargeBlockAllocator member: 0x00dd91f0 stores hkIArchive's vftable
 // (RTTI 0x010d7c80, base hkReferencedObject), releases m_streamReader at +8 and
@@ -57,15 +57,15 @@ extern int DAT_010d7c80;
 // src: GUESS 0x00dd91f0 (confidence: medium)
 void hkIArchive::ReleaseArchiveReader()
 {
-    *(int**)this = (int*)&DAT_010d7c80;
+    *(int**)this = (int*)&hkIArchive_vtable;
     if (m_streamReader)
         m_streamReader->removeReference();
-    *(int**)this = (int*)&DAT_0102e388;
+    *(int**)this = (int*)&hkBaseObject_vtable;
 }
 
 // Returns the value at a[-3] with the low two bits cleared.
 // @fnv 0x00dd8a90
-// src: HAVOK_LIB 0x00dd8a90
+// src: XBOX_DEBUG_PDB 0x00dd8a90
 // pdb: hkLargeBlockAllocator::getAllocatedSizeWithOverhead | hkLargeBlockAllocator.obj | debug, upstream name already matches, high
 // pdb params: mem, size
 // pdb locals: assertBuf, ostr
@@ -76,9 +76,9 @@ int __stdcall hkLargeBlockAllocator_getAllocatedSizeWithOverhead(int* mem, int s
 
 // Clears the pool's counters, buckets, free list and sentinel node, then sets the block shift to 3.
 // @fnv 0x00dd7f10
-// src: HAVOK_LIB 0x00dd7f10
+// src: GUESS 0x00dd7f10 (confidence: medium)
 // pdb: hkLargeBlockAllocator::freeAll | hkLargeBlockAllocator.obj | debug, object-file run extension, low
-void hkLargeBlockAllocator::_init_00dd7f10()
+void hkLargeBlockAllocator::InitializeFreeLists()
 {
     m_peakBytes = 0;
     m_totalBytes = 0;
@@ -111,7 +111,7 @@ struct WorkProcessor
     virtual void process(WorkItem*, int);
 };
 
-// Iterates the sentinel-linked list from sentinel.next, calling processor->process on each item with its value, then calls FUN_00dd7f10.
+// Iterates the sentinel-linked list from sentinel.next, calling processor->process on each item with its value, then calls InitializeFreeLists.
 // @fnv 0x00dd7fc0
 // pdb: hkLargeBlockAllocator::forAllAllocs | hkLargeBlockAllocator.obj | debug, object-file run extension, low
 // pdb params: callback, param
@@ -129,7 +129,7 @@ void hkLargeBlockAllocator::ProcessAllItems()
             current = next;
         } while (current != (WorkItem*)&m_kPage);
     }
-    _init_00dd7f10();
+    InitializeFreeLists();
 }
 
 struct TreeChunk
@@ -156,7 +156,7 @@ unsigned int __stdcall GetMaxChunkSize(TreeChunk* apTreeChunk, unsigned int maxS
 int __cdecl hkLargeBlockAllocator__computeTreeIndex(unsigned int size);
 
 // @fnv 0x00dd8350
-// src: HAVOK_LIB 0x00dd8350
+// src: XBOX_RETAIL_PDB 0x00dd8350
 // pdb: hkLargeBlockAllocator::findLargestBlockSize | hkLargeBlockAllocator.obj | retail, upstream name already matches, high
 unsigned int hkLargeBlockAllocator::findLargestBlockSize()
 {
@@ -173,6 +173,7 @@ unsigned int hkLargeBlockAllocator::findLargestBlockSize()
 
 // Frees a block: merges it with adjacent free chunks, updates the top chunk or inserts the merged chunk into the free list.
 // @fnv 0x00dd89b0
+// src: XBOX_RETAIL_PDB 0x00dd89b0
 // pdb: hkLargeBlockAllocator::free | hkLargeBlockAllocator.obj | retail, vtable slot, high
 // pdb params: mem
 // pdb locals: assertBuf, ostr
@@ -213,10 +214,10 @@ void hkLargeBlockAllocator::Free(void* mem)
     _insertChunk(p, uiChunkSize);
 }
 
-typedef void(__cdecl* S_00dd8aa0_Callback)(void* start, unsigned int size, void* param);
+typedef void(__cdecl* ForEachAllocatedBlock_Callback)(void* start, unsigned int size, void* param);
 
 // @fnv 0x00dd8aa0
-void hkLargeBlockAllocator::ForEachAllocatedBlock(S_00dd8aa0_Callback callback, void* param)
+void hkLargeBlockAllocator::ForEachAllocatedBlock(ForEachAllocatedBlock_Callback callback, void* param)
 {
     m_fMinimumV->head = m_uiChunkSize | 1;
     for (hkLargeBlockAllocator::Page* page = m_kPage.m_next; page != &m_kPage; page = page->m_next)
@@ -265,8 +266,8 @@ struct HklargeblockallocatorListNodeView
     int value;
 };
 
-extern int DAT_010d7c34;
-extern int DAT_010d7c10;
+extern int hkLargeBlockAllocator_vtable;
+extern int hkFreeListAllocatorServer_v0_vtable;
 
 struct ListTarget
 {
@@ -283,7 +284,7 @@ struct ListTarget
 // pdb: hkLargeBlockAllocator::~hkLargeBlockAllocator | hkLargeBlockAllocator.obj | retail, call graph (shared callers), high
 void hkLargeBlockAllocator::hkLargeBlockAllocator_dtor()
 {
-    *(int**)this = &DAT_010d7c34;
+    *(int**)this = &hkLargeBlockAllocator_vtable;
     ::HklargeblockallocatorListNodeView* sentinel = (::HklargeblockallocatorListNodeView*)&m_a4;
     ::HklargeblockallocatorListNodeView* node = ((::HklargeblockallocatorListNodeView*)&m_a4)->next;
     if (node != sentinel)
@@ -296,7 +297,7 @@ void hkLargeBlockAllocator::hkLargeBlockAllocator_dtor()
             node = next;
         } while (node != sentinel);
     }
-    *(int**)this = &DAT_010d7c10;
+    *(int**)this = &hkFreeListAllocatorServer_v0_vtable;
 }
 
 struct tchunk
@@ -314,6 +315,7 @@ int __cdecl hkLargeBlockAllocator__computeTreeIndex(int size);
 
 // Computes a bin index from size, then inserts chunk x into that bin's list or tree, splitting by size bits until a matching chunk or empty slot is found.
 // @fnv 0x00dd8010
+// src: XBOX_DEBUG_PDB 0x00dd8010
 // pdb: hkLargeBlockAllocator::_insertLargeChunk | hkLargeBlockAllocator.obj | debug, call graph (shared callers), high
 // pdb params: x, s
 void hkLargeBlockAllocator::InsertChunk(tchunk* x, int s)
@@ -524,7 +526,7 @@ struct hkMemoryManager
 
 // Rounds size up to a 16-byte multiple, allocates it via this allocator or unk98, writes a tag at the start and returns the block offset by 0x10.
 // @fnv 0x00dd8700
-// src: HAVOK_LIB 0x00dd8700
+// src: XBOX_RETAIL_PDB 0x00dd8700
 // pdb: hkLargeBlockAllocator::criticalAlloc | hkLargeBlockAllocator.obj | retail, upstream name already matches, high
 // pdb params: size
 void* hkLargeBlockAllocator::criticalAlloc(unsigned int size)
@@ -580,7 +582,7 @@ void hkLargeBlockAllocator::criticalFree(void* apBlock, unsigned int auiSize)
     }
 }
 
-struct FUN_00dd8790_owner
+struct hkLargeBlockAllocator_owner
 {
     virtual void v00();
     virtual unsigned char* v04(unsigned char* out);
@@ -590,6 +592,7 @@ struct FUN_00dd8790_owner
 };
 
 // @fnv 0x00dd8790
+// src: XBOX_RETAIL_PDB 0x00dd8790
 // pdb: hkLargeBlockAllocator::garbageCollect | hkLargeBlockAllocator.obj | retail, call graph, medium
 void hkLargeBlockAllocator::PurgeAndSelectBlock()
 {
@@ -616,7 +619,7 @@ void hkLargeBlockAllocator::PurgeAndSelectBlock()
                 {
                     RemoveNode(h);
                 }
-                ((FUN_00dd8790_owner*)m_provider)->v10(n, n->m_0c);
+                ((hkLargeBlockAllocator_owner*)m_provider)->v10(n, n->m_0c);
                 n = nx;
             }
             else
@@ -632,7 +635,7 @@ void hkLargeBlockAllocator::PurgeAndSelectBlock()
         return;
     }
     unsigned char b;
-    unsigned char* flag = ((FUN_00dd8790_owner*)m_provider)->v04(&b);
+    unsigned char* flag = ((hkLargeBlockAllocator_owner*)m_provider)->v04(&b);
     if (*flag != 0)
     {
         if (m_14 < 0x8000)
@@ -760,9 +763,9 @@ hkLargeBlockAllocator::PageRange hkLargeBlockAllocator::getIterator()
 }
 
 // @fnv 0x00dd8df0
-// src: GUESS 0x00dd8df0 (confidence: low)
+// src: GUESS 0x00dd8df0 (confidence: high)
 // pdb: hkLargeBlockAllocator::`scalar deleting destructor' | hkLargeBlockAllocator.obj | retail, vtable slot, high
-hkLargeBlockAllocator* hkLargeBlockAllocator::EvaluateValue_00dd8df0(int arg)
+hkLargeBlockAllocator* hkLargeBlockAllocator::DeleteLargeBlockAllocator(int arg)
 {
     hkLargeBlockAllocator_dtor();
     return this;
@@ -841,11 +844,11 @@ inline void alignEnd(char*& p)
 
 // Rounds the requested size, tries allocation, then may extend the segment or request a page before allocating.
 // @fnv 0x00dd84c0
-// src: HAVOK_LIB 0x00dd84c0
+// src: XBOX_RETAIL_PDB 0x00dd84c0
 // pdb: hkLargeBlockAllocator::alloc | hkLargeBlockAllocator.obj | retail, vtable slot, high
 // pdb params: bytes
 // pdb locals: reqSize
-void* hkLargeBlockAllocator::alloc_00dd84c0(unsigned int bytes)
+void* hkLargeBlockAllocator::hkLargeBlockAllocator_alloc(unsigned int bytes)
 {
     unsigned int uiAlignedSize;
     uiAlignedSize = (bytes + 31) & ~15;
@@ -978,7 +981,7 @@ int __cdecl hkLargeBlockAllocator__bitToIndex(unsigned int bit);
 
 // Finds the best-fit free chunk for nb bytes, splits it if the remainder is large enough, and returns a pointer to the allocated block.
 // @fnv 0x00dd8180
-// src: HAVOK_LIB 0x00dd8180
+// src: XBOX_RETAIL_PDB 0x00dd8180
 // pdb: hkLargeBlockAllocator::_allocLarge | hkLargeBlockAllocator.obj | retail, upstream name already matches, high
 // pdb params: nb
 void* hkLargeBlockAllocator::_allocLarge(unsigned int nb)
@@ -1062,11 +1065,12 @@ void* hkLargeBlockAllocator::_allocLarge(unsigned int nb)
 
 inline hkLargeBlockAllocator::~hkLargeBlockAllocator()
 {
-    *(int**)this = &DAT_010d7c10;
+    *(int**)this = &hkFreeListAllocatorServer_v0_vtable;
 }
 
 // Scalar deleting destructor entry: the shared destructor is nonvirtual.
 // @fnv 0x00dd7de0
+// src: EXE 0x00dd7de0
 // pdb: hkFreeListAllocatorServer::`scalar deleting destructor' | hkLargeBlockAllocator.obj | retail, vtable slot, high
 void* __fastcall deleteLargeBlockAllocator(hkLargeBlockAllocator* allocator, void*, unsigned int flags)
 {
@@ -1076,8 +1080,8 @@ void* __fastcall deleteLargeBlockAllocator(hkLargeBlockAllocator* allocator, voi
     return allocator;
 }
 
-namespace fnv_00dd7e00 {
-// FUN_00dd7e00: fast 2*log2-style bit scan of (x >> 8).
+namespace fnv_hkLargeBlockAllocator__computeTreeIndex {
+// hkLargeBlockAllocator__computeTreeIndex: fast 2*log2-style bit scan of (x >> 8).
 
 // Shifts and tests bits of x, returning 0, 0x1f, or a value computed from the shifted bits.
 // @fnv 0x00dd7e00
@@ -1102,4 +1106,4 @@ unsigned int __cdecl hkLargeBlockAllocator__computeTreeIndex(unsigned int x)
     int r = (int)(e >> 15) - (int)c - (int)a + 0xe;
     return (unsigned int)(2 * r) + ((x >> (r + 7)) & 1);
 }
-}  // namespace fnv_00dd7e00
+}  // namespace fnv_hkLargeBlockAllocator__computeTreeIndex

@@ -28,8 +28,8 @@ class ExtraShell_inventorychanges_ctxr_variant : public ExtraDataList
 public:
     ExtraShell_inventorychanges_ctxr_variant();
 
-    int FUN_00418520();
-    bool FUN_00418750();
+    int ExtraDataList_GetContainerChanges();
+    bool HasLeveledItem();
     short ExtraDataList_GetCount();
     bool ExtraDataList_CompareList(ExtraShell_inventorychanges_ctxr_variant*);
     void ExtraDataList_SetCount(int);
@@ -37,7 +37,7 @@ public:
     signed char GetExtraByteValue();
     void ExtraDataList_RemoveHotkey();
     OpacityFadeState* GetOffsetC();
-    void FUN_0041aeb0();
+    void RemoveContainerChanges();
     void ExtraDataList_RemoveScript();
     void* ExtraDataList_GetModelSwap();
     RefNode* ExtraDataList_GetDroppedItemList();
@@ -57,9 +57,9 @@ public:
     VATSCommand* pItem;
     VATS_CommandList_inventorychanges_ctxr_variant* pNext;
 
-    VATSCommand** FUN_006815c0();
-    VATS_CommandList_inventorychanges_ctxr_variant* FUN_00726070();
-    bool FUN_008256d0();
+    VATSCommand** GetItem_Class_006815c0();
+    VATS_CommandList_inventorychanges_ctxr_variant* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
     void RemoveMatchingItem(VATSCommand* const&);
 };
 #include "../../include/TESObjectREFR.h"
@@ -116,9 +116,9 @@ struct _DummyExtraDataList
 };
 struct _DummySimpleList
 {
-    ExtraDataList** _ref_006815c0();
-    _DummySimpleList* _ref_00726070();
-    void _ref_00905330(ExtraDataList**);
+    ExtraDataList** GetItem_ref_006815c0();
+    _DummySimpleList* BSstrcat_00726070_2();
+    void BSSimpleList_VATS_COMMAND_ref(ExtraDataList**);
 };
 struct XExtra
 {
@@ -128,18 +128,18 @@ struct XExtra
 };
 struct XNode
 {
-    XExtra** _ref_006815c0();
-    XNode* _ref_00726070();
+    XExtra** GetItem_ref_006815c0();
+    XNode* BSstrcat_00726070_2();
 };
 struct ExtraNode;
-ExtraNode* __fastcall _ref_00726070(ExtraNode*);
-ExtraDataList** __fastcall _ref_006815c0(ExtraNode*);
+ExtraNode* __fastcall BSstrcat_00726070_2(ExtraNode*);
+ExtraDataList** __fastcall GetItem_ref_006815c0(ExtraNode*);
 struct ListRemover
 {
-    void _ref_00905330(ExtraDataList**);
+    void BSSimpleList_VATS_COMMAND_ref(ExtraDataList**);
 };
 short __fastcall ExtraDataList_GetCount(const ExtraDataList*);
-struct FUN_0041d120_shell
+struct IsExtraDefaultforContainer_Class
 {
     bool ExtraDataList_IsExtraDefaultforContainer(int);
 };
@@ -151,36 +151,36 @@ struct ExtraEmptyShell
 {
     bool IsEmpty();
 };
-struct ExtraHelper_004bca80
+struct BaseExtraList_ExtraHelper
 {
-    virtual ~ExtraHelper_004bca80();
+    virtual ~BaseExtraList_ExtraHelper();
     short ExtraDataList_GetCount();
     bool HasOnlyAllowedExtraData(int);
     int BaseExtraList_ItemsInList();
     void RemoveExtra24();
 };
-struct ListHelper_004bca80
+struct BSSimpleList_VATS_COMMAND_ListHelper
 {
-    ExtraHelper_004bca80** _ref_006815c0();
-    ListHelper_004bca80* _ref_00726070();
-    void _ref_00905330(ExtraHelper_004bca80**);
+    BaseExtraList_ExtraHelper** GetItem_ref_006815c0();
+    BSSimpleList_VATS_COMMAND_ListHelper* BSstrcat_00726070_2();
+    void BSSimpleList_VATS_COMMAND_ref(BaseExtraList_ExtraHelper**);
 };
 struct ExtraDataList_shell
 {
     bool ExtraDataList_GetWorn(bool);
 };
 Script* __fastcall ExtraDataList_GetScript(ExtraDataList*);
-ExtraDataList** __fastcall _ref_006815c0(void*);
-void* __fastcall _ref_00726070(void*);
+ExtraDataList** __fastcall GetItem_ref_006815c0(void*);
+void* __fastcall BSstrcat_00726070_2(void*);
 int __fastcall TESObjectARMO_GetCalculatedArmorRating(void* pThis);
 int __fastcall TESObjectARMO_GetArmorRating(void* pThis);
 float __fastcall TESObjectARMO_GetDamageThreshold(char* pThis);
 struct ItemNode;
 struct ExtraNode;
-InventoryStackRecord** __fastcall _ref_006815c0(ItemNode*);
-ItemNode* __fastcall _ref_00726070(ItemNode*);
-ExtraDataList** __fastcall _ref_006815c0(ExtraNode*);
-ExtraNode* __fastcall _ref_00726070(ExtraNode*);
+InventoryStackRecord** __fastcall GetItem_ref_006815c0(ItemNode*);
+ItemNode* __fastcall BSstrcat_00726070_2(ItemNode*);
+ExtraDataList** __fastcall GetItem_ref_006815c0(ExtraNode*);
+ExtraNode* __fastcall BSstrcat_00726070_2(ExtraNode*);
 int __fastcall _FNV_GetFormType(unsigned int);
 bool __fastcall TESObjectARMO_GetModulatesVoice(unsigned int);
 // Exe 0x004cd9c0: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
@@ -188,7 +188,7 @@ struct InventorychangesOffset08View
 {
     unsigned int GetFlags();
 };
-struct FUN_00418ab0_shell
+struct GetWorn_Class
 {
     bool ExtraDataList_GetWorn(bool);
 };
@@ -377,16 +377,16 @@ struct Animation
 typedef char _sizecheck_Animation[sizeof(Animation) == 316 ? 1 : -1];
 #endif
 #line 376
-struct FUN_004c0c90_shell : public Animation
+struct Animation_SetAttackSpeed_Class : public Animation
 {
     void Animation_SetAttackSpeed(float);
 };
-struct FUN_004c94d0_shell
+struct GetFlag_Class
 {
     unsigned char GetFlag() const;
 };
 bool __fastcall PlayerCharacter_IsHardcore(char* pThis);
-extern Setting originalRuntimeFloatSetting543;
+extern Setting fVATSPlaybackDelay;
 extern GameTimerRecord g_timeGlobal;
 extern float xfCloseTimer;
 // pdb: class VATS, size 0x48 (here 0xc), 17 members
@@ -399,28 +399,28 @@ struct VATS
     void QuitVATSPlayback(bool abForceQuit, bool abFinishCommandPlayback);
 };
 extern unsigned int __cdecl BSStringCapacityMaximum(unsigned int, unsigned int);
-struct FUN_00766a10_shell
+struct AnimatingText
 {
     void AnimatingText_SetDisplayInterval(unsigned int aiInterval);
 };
-struct FUN_0042dec0_shell : public BaseExtraList
+struct RemoveHotKey_Class : public BaseExtraList
 {
     void ExtraDataList_RemoveHotkey();
     void RemoveExtra(unsigned char);
 };
-struct GetModHelper_4bcf00
+struct GetModdedValue_GetModHelper
 {
     float GetModdedWeaponValue(int, int);
 };
-struct FUN_00418660_shell
+struct GetOwner_Class
 {
     TESForm* ExtraDataList_GetOwner();
 };
-struct FUN_00418ba0_shell
+struct HasWeaponMods_Class
 {
     bool ExtraDataList_HasWeaponMods();
 };
-struct FUN_0042e560_shell
+struct GetWeaponModFlags_Class
 {
     unsigned char ExtraDataList_GetWeaponModFlags();
 };
@@ -433,7 +433,7 @@ struct Holder_70
     _DummySimpleList* first;
     void ItemChange_RemoveIsModding();
 };
-struct FUN_004187d0_Class
+struct GetPoison_Class
 {
     BSExtraData* ExtraDataList_GetPoison();
 };
@@ -442,10 +442,10 @@ struct ExtraDataList_shell2 : public ExtraDataList
 {
     ScriptLocals* GetScriptLocalData();
 };
-extern StartMenu g_011d35b8;
+extern StartMenu sMissingName;
 struct IsEmptyNode
 {
-    bool _ref_008256d0();
+    bool IsEmpty_008256d0();
 };
 struct CallerNode
 {
@@ -454,52 +454,52 @@ struct CallerNode
 struct IndexedPointerCollection
 {
     void DestroyList();
-    void* FUN_004bf630(unsigned int);
+    void* DeleteIndexedPointerCollection_Class(unsigned int);
 };
 void _Deallocate(void*);
-struct DAT_011c6444_type
+struct g_pSecuritronPersonality_Class
 {
     virtual void F0();
     virtual void F1();
     virtual void F2();
     virtual void F3();
-    virtual ~DAT_011c6444_type();
+    virtual ~g_pSecuritronPersonality_Class();
 };
-extern DAT_011c6444_type* DAT_011c6444;
+extern g_pSecuritronPersonality_Class* g_pSecuritronPersonality;
 void InventoryChanges_FreeTempRef();
-struct FUN_00474a40
+struct GetAmmoFormList_Class
 {
     Script* GetScript();
 };
-struct FUN_00474a00
+struct BGSAmmoForm_View
 {
     TESForm* GetForm();
 };
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
-    ~List_009e03e0();
+    ~DetailedActorPathHandler_List();
     void RemoveAll();
 };
-struct Unk_004ca1a0
+struct DestroyList_Unk
 {
-    List_009e03e0* pList;
+    DetailedActorPathHandler_List* pList;
     void DestroyList();
 };
 void TESScriptableForm_SetFormScript(TESForm* a, unsigned int apScript);
-struct FUN_004ce340_stand
+struct InventoryChanges_stand
 {
     void InventoryChanges_RemoveAllTypedItems(int apRef, int apStolenContainer, bool abStealing, bool abowner, bool abRemoveOwnership, bool abSilent, int aiFormType, int apDoNotRemoveList);
     void InventoryChanges_RemoveAllItems(int apRef, int apStolenContainer, bool abStealing, bool abowner, bool abRemoveOwnership, bool abSilent, int aiFormType, int apDoNotRemoveList);
 };
-struct C008256d0
+struct IsEmpty_Class
 {
-    bool _ref_008256d0();
+    bool IsEmpty_008256d0();
 };
-struct C004bed00
+struct FinishStackRecordLoad_Class
 {
-    void FUN_004bed00();
+    void FinishStackRecordLoad();
 };
-struct S_004d4030
+struct InventoryChanges_InitLoadGame_Class
 {
     ItemNode* head;
     void InventoryChanges_InitLoadGame();
@@ -709,7 +709,7 @@ struct XArr
 {
     void SetAt(unsigned int i, XIdle*& v);
 };
-struct FUN_004c0c60_Helper
+struct TESObjectWEAP_IsGunWeapon_Helper
 {
     char pad[0xf4];
     signed char type;
@@ -730,17 +730,17 @@ struct FUN_004c0c60_Helper
         }
     }
 };
-bool __fastcall TESObjectWEAP_IsGunWeapon(FUN_004c0c60_Helper* pThis);
-struct FUN_004c0cd0_This
+bool __fastcall TESObjectWEAP_IsGunWeapon(TESObjectWEAP_IsGunWeapon_Helper* pThis);
+struct SetField1F0_Class
 {
     char pad[0x1f0];
     int field_1f0;
 };
-struct FUN_004c0cd0_Arg
+struct SetField1F0_Arg
 {
     int val;
 };
-void __fastcall SetField1F0(FUN_004c0cd0_This* pThis, FUN_004c0cd0_Arg arg);
+void __fastcall SetField1F0(SetField1F0_Class* pThis, SetField1F0_Arg arg);
 void* __cdecl operator new(unsigned int);
 void __fastcall InventoryChanges_ResetCachedWeights(InventoryChanges*);
 struct QEntry1
@@ -756,19 +756,19 @@ struct QEntry2
 };
 struct QNode1
 {
-    QEntry1** _ref_006815c0();
-    QNode1* _ref_00726070();
+    QEntry1** GetItem_ref_006815c0();
+    QNode1* BSstrcat_00726070_2();
 };
 struct QNode2
 {
-    QEntry2** _ref_006815c0();
-    QNode2* _ref_00726070();
-    bool _ref_008256d0();
+    QEntry2** GetItem_ref_006815c0();
+    QNode2* BSstrcat_00726070_2();
+    bool IsEmpty_008256d0();
 };
-struct FUN_004d0360_shell
+struct InventoryChanges_View
 {
     QNode2* list;
-    bool FUN_004d0360();
+    bool HasQuestObject();
 };
 struct ContainerItemExtra;
 struct TESForm;
@@ -789,33 +789,33 @@ typedef char _sizecheck_ContainerObject[sizeof(InventoryItemEntry) == 12 ? 1 : -
 #endif
 #line 783
 struct ContNode;
-ContNode* __fastcall FUN_00717e50(void*);
-bool __fastcall FUN_008256d0(ContNode*);
-InventoryItemEntry** __fastcall FUN_006815c0(ContNode*);
-ContNode* __fastcall FUN_00726070(ContNode*);
-struct FUN_00410360
+ContNode* __fastcall GetPosition_00717e50(void*);
+bool __fastcall IsEmpty_Class_008256d0(ContNode*);
+InventoryItemEntry** __fastcall GetItem_Class_006815c0(ContNode*);
+ContNode* __fastcall BSstrcat_00726070(ContNode*);
+struct ExtraDataList_Class
 {
-    FUN_00410360();
+    ExtraDataList_Class();
     char pad[0x20];
 };
-struct FUN_00419ad0_S
+struct ExtraDataList_SetCount_Class
 {
     void ExtraDataList_SetCount(unsigned short);
 };
 void* __cdecl GetHealthForm(TESBoundObject*);
-struct FUN_0040ea20_S
+struct ContainerItemExtra_View
 {
     void ContainerItemExtra_AddToExtraDataList(ExtraDataList*, void*);
 };
-struct FUN_005ae3d0_S
+struct AddHead_Class
 {
-    void FUN_005ae3d0(ExtraDataList**);
+    void AddHead_005ae3d0(ExtraDataList**);
 };
-struct FUN_004c3380_S
+struct AddChangeItem_Class
 {
-    void FUN_004c3380(InventoryStackRecord*, bool);
+    void AddChangeItem(InventoryStackRecord*, bool);
 };
-struct RefV_004d17a0
+struct InventoryChanges_RefV
 {
     virtual void v00();
     virtual void v01();
@@ -837,45 +837,45 @@ struct RefV_004d17a0
     virtual void v11();
     virtual void MarkAsModified(unsigned int);
 };
-struct Extra_004d17a0
+struct ExtraDataList_Extra
 {
-    virtual ~Extra_004d17a0();
+    virtual ~ExtraDataList_Extra();
     void* ExtraDataList_GetLeveledItem();
     void ExtraDataList_RemoveLevelItemExtra();
     short ExtraDataList_GetCount();
 };
-struct ExtraNode_004d17a0
+struct BSSimpleList_VATS_COMMAND_ExtraNode
 {
-    Extra_004d17a0** _ref_006815c0();
-    ExtraNode_004d17a0* _ref_00726070();
-    bool _ref_008256d0();
-    void _ref_00905330(Extra_004d17a0**);
+    ExtraDataList_Extra** GetItem_ref_006815c0();
+    BSSimpleList_VATS_COMMAND_ExtraNode* BSstrcat_00726070_2();
+    bool IsEmpty_008256d0();
+    void BSSimpleList_VATS_COMMAND_ref(ExtraDataList_Extra**);
 };
-struct ItemNode_004d17a0
+struct BSSimpleList_VATS_COMMAND_ItemNode
 {
-    InventoryStackRecord** _ref_006815c0();
-    ItemNode_004d17a0* _ref_00726070();
-    bool _ref_008256d0();
-    void _ref_00905330(InventoryStackRecord**);
+    InventoryStackRecord** GetItem_ref_006815c0();
+    BSSimpleList_VATS_COMMAND_ItemNode* BSstrcat_00726070_2();
+    bool IsEmpty_008256d0();
+    void BSSimpleList_VATS_COMMAND_ref(InventoryStackRecord**);
 };
-struct ItemCount_004d17a0
+struct InventoryChanges_ItemCount
 {
-    int _ref_00726070();
-    void FUN_006ecd40(int);
+    int BSstrcat_00726070_2();
+    void Initialize_006ecd40(int);
 };
-struct FUN_00418c00_shell
+struct GetWeaponModSlotActive_Class
 {
     bool CheckExtraByType(int);
 };
-struct FUN_00481230_stand
+struct GetIconPathForSex_stand
 {
-    const char* FUN_00481230(int);
+    const char* GetIconPathForSex(int);
 };
 struct TESTextureLoader
 {
     static const char* __cdecl GetTextureResourceName(TESForm*, TESObjectREFR*);
 };
-extern StartMenu g_011d33f0;
+extern StartMenu sMissingImage;
 struct MagicTargetDispel : MagicTarget
 {
     void Dispel(TESBoundObject*, bool);
@@ -883,48 +883,48 @@ struct MagicTargetDispel : MagicTarget
 struct ActorDispelView : MobileObject, MagicCaster, MagicTargetDispel
 {
 };
-struct FUN_004c0cf0_t
+struct RemoveWorn_Class_004c0cf0
 {
     void InventoryChanges_RemoveWorn(bool*, unsigned int, int, Actor*, ExtraDataList*, int, bool, InventoryStackRecord*, int);
 };
 int __fastcall FNV_GetFormType(TESForm*);
-bool __fastcall FUN_004c94d0(TESForm*);
+bool __fastcall GetFlag_004c94d0(TESForm*);
 bool __fastcall IsFlag80Clear(TESForm*);
 struct Flt
 {
     operator unsigned int() const;
 };
-struct ContEntry4cfe20
+struct HasObjectId_ContEntry
 {
     int count;
     ::TESBoundObject* pObj;
 };
-struct ContNode4cfe20
+struct HasObjectId_ContNode
 {
-    bool _ref_008256d0();
-    ContEntry4cfe20** _ref_006815c0();
-    ContNode4cfe20* _ref_00726070();
+    bool IsEmpty_008256d0();
+    HasObjectId_ContEntry** GetItem_ref_006815c0();
+    HasObjectId_ContNode* BSstrcat_00726070_2();
 };
-struct ChangeCount4cfe20
+struct InventoryChanges_ChangeCount
 {
-    int _ref_00726070();
+    int BSstrcat_00726070_2();
 };
-struct ExtraNode4cfe20
+struct InventoryChanges_ExtraNode
 {
-    ::ExtraDataList** _ref_006815c0();
-    ExtraNode4cfe20* _ref_00726070();
+    ::ExtraDataList** GetItem_ref_006815c0();
+    InventoryChanges_ExtraNode* BSstrcat_00726070_2();
 };
-struct ChangeNode4cfe20
+struct HasObjectId_ChangeNode
 {
-    bool _ref_008256d0();
-    ::InventoryStackRecord** _ref_006815c0();
-    ChangeNode4cfe20* _ref_00726070();
+    bool IsEmpty_008256d0();
+    ::InventoryStackRecord** GetItem_ref_006815c0();
+    HasObjectId_ChangeNode* BSstrcat_00726070_2();
 };
-struct ExtraRef4cfe20
+struct InventoryChanges_ExtraRef
 {
     ::TESObjectREFR* ExtraDataList_GetReferencePointer();
 };
-struct FUN_00419d10
+struct SetPoison_Class
 {
     void SetExtra(void*);
 };
@@ -932,7 +932,7 @@ struct SaveFormIDHelper
 {
     void SerializeFormData(void*, int);
 };
-struct FUN_00426a30_shell
+struct SaveGame_Class
 {
     void ExtraDataList_SaveGame(BGSSaveFormBuffer*);
 };
@@ -942,7 +942,7 @@ struct SpawnedEntry
     unsigned int unk04;
     SpawnedEntry();
 };
-struct FUN_0042de90_obj
+struct ExtraDataList_View
 {
     signed char GetExtraByteValue();
 };
@@ -951,7 +951,7 @@ class B4BDF00Form
   public:
     int GetFormType();
 };
-unsigned int __cdecl FUN_004873d0(B4BDF00Form* pkWeapon);
+unsigned int __cdecl GetFormHealth(B4BDF00Form* pkWeapon);
 class B4BDF00Data;
 float __cdecl CombatFormulas_CalcWeaponDamage(void* apActor, B4BDF00Form* pkWeapon, float fScale, float afDamageMultiplier, int abIgnoreFatigue, int abIgnoreExplosion,
                            B4BDF00Data* pkData, int abUseCurrentAmmo);
@@ -965,16 +965,16 @@ class B4BDF00Data
     int unk04;
     B4BDF00Form* m_pkForm;
 };
-extern float DAT_01012054;
-extern double DAT_01012060;
+extern float kFloat_m1_01012054;
+extern double _gModifierZero_01012060;
 struct BookForm
 {
-    unsigned int FUN_00401170();
+    unsigned int GetFormType_00401170();
     float TESObjectARMO_GetArmorRating();
 };
-unsigned int __cdecl FUN_004873d0(BookForm*);
-float __cdecl FUN_00646360(unsigned short, float);
-void __cdecl FUN_00476b20(float);
+unsigned int __cdecl GetFormHealth(BookForm*);
+float __cdecl CalcArmorRating(unsigned short, float);
+void __cdecl GetConditionPercent_00476b20(float);
 struct ItemChangeCalc
 {
     int unknown00;
@@ -1003,27 +1003,27 @@ struct ExtraListDeleter
 {
     virtual ~ExtraListDeleter();
 };
-struct RefBase_4bf330
+struct InventoryChanges_RefBase
 {
-    TESBoundObject* GetBaseObj_44ddc0();
+    TESBoundObject* GetFlags();
 };
-struct Extra_4bf330
+struct RemoveHotKeyItem_Extra
 {
-    char GetSlot_42de90();
-    void Clear_42dec0();
+    char GetHotKey();
+    void RemoveHotKey();
     bool IsEmpty();
-    short GetCount_418770();
-    int GetVal_40fe20();
+    short GetCount();
+    int ItemsInList();
 };
-struct ExtraList_4bf330
+struct BSSimpleList_VATS_COMMAND_ExtraList
 {
-    Extra_4bf330* item;
-    ExtraList_4bf330* next;
-    ~ExtraList_4bf330();
-    Extra_4bf330*& GetItem();
-    ExtraList_4bf330* GetNext();
+    RemoveHotKeyItem_Extra* item;
+    BSSimpleList_VATS_COMMAND_ExtraList* next;
+    ~BSSimpleList_VATS_COMMAND_ExtraList();
+    RemoveHotKeyItem_Extra*& GetItem();
+    BSSimpleList_VATS_COMMAND_ExtraList* GetNext();
     bool IsEmpty();
-    void Remove(Extra_4bf330* const& item);
+    void Remove(RemoveHotKeyItem_Extra* const& item);
 };
 extern const char g_inventoryChangesSourceFilename[];
 // pdb: class InventoryIterator, size 0x18 (here 0x1), 4 members
@@ -1042,15 +1042,15 @@ struct ExtraListNode
 };
 struct TESForm;
 int __fastcall FNV_GetFormType(TESForm*);
-struct ContEntry4c6ba0
+struct InventoryChanges_ContEntry
 {
     int count;
     TESBoundObject* pObj;
 };
-struct ContNode4c6ba0
+struct InventoryChanges_ContNode
 {
-    ContEntry4c6ba0** FUN_006815c0();
-    ContNode4c6ba0* FUN_00726070();
+    InventoryChanges_ContEntry** GetItem_Class_006815c0();
+    InventoryChanges_ContNode* BSstrcat_00726070();
 };
 extern float g_fResetValue;
 struct NiPoint3b : NiPoint3
@@ -1060,22 +1060,22 @@ struct NiPoint3b : NiPoint3
 struct NiMatrix3Helper
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
-    void _ref_006815c0();
-    void FUN_00a59540(float, float, float);
-    NiPoint3 _ref_004b4500(const NiPoint3&);
+    void GetItem_ref_006815c0();
+    void FromEulerAnglesXYZ(float, float, float);
+    NiPoint3 Transform_004b4500_2(const NiPoint3&);
 };
 struct PlacedRef : TESObjectREFR
 {
-    void* _ref_00575d70(int, bool, bool);
-    ExtraDataList* _ref_005d43c0();
+    void* GetWorldSpace(int, bool, bool);
+    ExtraDataList* GetDevice();
 };
 struct PlacedExtra
 {
-    void _ref_00419ad0(unsigned short);
+    void ExtraDataList_SetCount(unsigned short);
 };
 struct DataHandler
 {
-    PlacedRef* _ref_004698a0(void*, const NiPoint3&, const NiPoint3&, TESObjectCELL*, void*);
+    PlacedRef* CreateReferenceAtLocation(void*, const NiPoint3&, const NiPoint3&, TESObjectCELL*, void*);
 };
 extern DataHandler* g_dataHandler;
 struct Placement
@@ -1095,8 +1095,8 @@ struct Stats
     virtual void v4();
     virtual void v8();
     virtual float vc(int);
-    float FUN_0066ef50(int);
-    int FUN_0066ef20(int);
+    float GetClampedActorFloatValue(int);
+    int ActorValueOwner_GetClampedActorValue(int);
 };
 struct ProcessStand
 {
@@ -1459,13 +1459,13 @@ struct ActorStand
     int unkf8;
     int unkfc;
     Stats stats;
-    ProcessStand* FUN_008d8520();
+    ProcessStand* BSShaderNoLightingProperty_GetBaseTexture();
     float GetFatigueRatio();
     bool Actor_CanUseWeapon(Weapon*, bool);
 };
 struct Form
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct ValueComp
 {
@@ -1489,7 +1489,7 @@ struct Ammo
 struct AmmoLink
 {
     int unk00, unk04;
-    Ammo* FUN_00726070();
+    Ammo* BSstrcat_00726070();
 };
 struct Weapon : Form
 {
@@ -1534,7 +1534,7 @@ struct Weapon : Form
     ValueComp value;
     int TESObjectWEAP_GetCombatWeaponType();
     int GetUnk15C();
-    int FUN_00446390();
+    int GetWeaponType_00446390();
 };
 struct Extra
 {
@@ -1542,22 +1542,22 @@ struct Extra
     float ExtraDataList_GetHealth();
     bool ExtraDataList_GetCanNotWear();
 };
-struct FUN_0096a2d0
+struct BSSimpleList_VATS_COMMAND_View
 {
     Extra* item;
-    FUN_0096a2d0* next;
-    FUN_0096a2d0();
-    Extra*& FUN_006815c0();
-    FUN_0096a2d0* FUN_00726070();
-    void FUN_005ae3d0(Extra**);
+    BSSimpleList_VATS_COMMAND_View* next;
+    BSSimpleList_VATS_COMMAND_View();
+    Extra*& GetItem_Class_006815c0();
+    BSSimpleList_VATS_COMMAND_View* BSstrcat_00726070();
+    void AddHead_005ae3d0(Extra**);
 };
 struct ItemList
 {
     InventoryStackRecord* item;
     ItemList* next;
-    InventoryStackRecord*& FUN_006815c0();
-    ItemList* FUN_00726070();
-    bool FUN_008256d0();
+    InventoryStackRecord*& GetItem_Class_006815c0();
+    ItemList* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 struct BaseItem
 {
@@ -1568,26 +1568,26 @@ struct BaseNode
 {
     BaseItem* item;
     BaseNode* next;
-    BaseItem*& FUN_006815c0();
-    BaseNode* FUN_00726070();
+    BaseItem*& GetItem_Class_006815c0();
+    BaseNode* BSstrcat_00726070();
 };
 struct Container
 {
-    BaseNode* FUN_00717e50();
-    bool FUN_00481eb0(Weapon*);
+    BaseNode* GetPosition_00717e50();
+    bool HasObjectOfType(Weapon*);
 };
 struct Target
 {
     ItemList* changes;
     ActorStand* owner;
-    Container* FUN_004bffb0();
+    Container* InventoryChanges_GetOriginalContainer();
     InventoryStackRecord* InventoryChanges_GetWornItem(int, int);
-    InventoryStackRecord* FUN_004bfba0(Weapon*, bool, int);
+    InventoryStackRecord* GetObjectInList(Weapon*, bool, int);
     InventoryStackRecord* FindInventoryItem(Weapon*, bool*);
-    int FUN_004c8f30(Weapon*);
+    int GetObjectCount(Weapon*);
     InventoryStackRecord* SelectBestWeapon(ActorStand*, float*, int, bool);
 };
-unsigned int __cdecl FUN_004873d0(Weapon*);
+unsigned int __cdecl GetFormHealth(Weapon*);
 float __cdecl ComputeWeaponDamage(ActorStand*, Weapon*, float, int, InventoryStackRecord*, InventoryStackRecord*);
 float __cdecl ScaleByGameSetting(float, int, int);
 void* __cdecl operator new(unsigned int);
@@ -1602,24 +1602,24 @@ struct Product
     unsigned int unk14, unk18, unk1c, unk20, unk24;
     Product();
 };
-extern const char DAT_01020778[];
+extern const char g_inventoryChangesSourceFilename_01020778[];
 struct OwnerProduct
 {
-    ContainerView* FUN_004bffb0();
+    ContainerView* InventoryChanges_GetOriginalContainer();
     Product* InventoryChanges_StartOEIFastInventoryIteration();
 };
-extern const double DAT_01020758;
-extern char* DAT_011dea3c;
-extern char DAT_01183128[];
-extern char DAT_01183a34[];
+extern const double kDouble_10;
+extern char* g_thePlayer_011dea3c_2;
+extern char RTTI_TESObject[];
+extern char RTTI_TESObjectARMO[];
 bool __fastcall PlayerCharacter_IsHardcore(char*);
-float __cdecl FUN_0048ebc0(void*, bool);
-void __cdecl FUN_005e58f0(int, char*, float*);
-int __cdecl FUN_00ec43fb(void*, int, const char*, const char*, int);
+float __cdecl GetFormWeight(void*, bool);
+void __cdecl HandleEntryPoint(int, char*, float*);
+int __cdecl FNV_DynamicCast_00ec43fb(void*, int, const char*, const char*, int);
 struct ObjectForm
 {
-    int FUN_00401170();
-    float FUN_004be380(unsigned char);
+    int GetFormType_00401170();
+    float GetWeightForForm(unsigned char);
 };
 struct InventoryEntry
 {
@@ -1628,58 +1628,58 @@ struct InventoryEntry
     ObjectForm* m_pItemObject;
     bool ItemChange_GetWorn(bool);
     unsigned char HasEffect(int);
-    int FUN_0044ddc0();
+    int GetFlags_0044ddc0_2();
 };
 struct InventoryNode
 {
-    InventoryEntry** FUN_006815c0();
-    InventoryNode* FUN_00726070();
-    bool FUN_008256d0();
+    InventoryEntry** GetItem_Class_006815c0();
+    InventoryNode* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 struct ActorProcessView
 {
-    BaseProcess* FUN_008d8520();
+    BaseProcess* BSShaderNoLightingProperty_GetBaseTexture();
 };
-struct FUN_004d43c0_cls
+struct GetExtraDataListIndexForItem_Class
 {
     ContNode* m_pFirstNode;
     int InventoryChanges_GetExtraDataListIndexForItem(int apObject, InventoryItemEntry* apExtra);
 };
-int __fastcall FUN_0044ddc0(InventoryItemEntry* item);
+int __fastcall GetFlags_0044ddc0_2(InventoryItemEntry* item);
 ContNode* __fastcall Modelloader_GetReferencedThis(InventoryItemEntry* item);
 struct ItemExtraNode;
 struct ChangeEntry
 {
-    int FUN_0044ddc0();
+    int GetFlags_0044ddc0_2();
     ItemExtraNode* Modelloader_GetReferencedThis();
 };
 struct ItemChangeNode
 {
-    ChangeEntry** _ref_006815c0();
-    ItemChangeNode* _ref_00726070();
+    ChangeEntry** GetItem_ref_006815c0();
+    ItemChangeNode* BSstrcat_00726070_2();
 };
 struct ItemExtraNode
 {
-    int* _ref_006815c0();
-    ItemExtraNode* _ref_00726070();
+    int* GetItem_ref_006815c0();
+    ItemExtraNode* BSstrcat_00726070_2();
 };
 struct ItemChangeList
 {
     ItemChangeNode* first;
     int GetExtraValueAtPosition(int form, int position);
 };
-struct Entry_004d4b00
+struct GetItemGroup_Entry
 {
-    ~Entry_004d4b00();
-    int FUN_0044ddc0();
+    ~GetItemGroup_Entry();
+    int GetFlags_0044ddc0_2();
 };
-struct Iterator_004d4b00
+struct InventoryChanges_Iterator
 {
-    ~Iterator_004d4b00();
+    ~InventoryChanges_Iterator();
 };
-struct Output_004d4b00
+struct InventoryChanges_Output
 {
-    void FUN_005ae3d0(Entry_004d4b00**);
+    void AddHead_005ae3d0(GetItemGroup_Entry**);
 };
 struct Record90
 {
@@ -1693,9 +1693,9 @@ struct Load90
     bool TESSaveLoadGame_UseSaveGameBlocks();
     void TESSaveLoadGame_LoadGameDataOLD(void*, unsigned int);
     Record90* BGSProjectile_GetExplosion();
-    unsigned int FUN_00825c00();
-    unsigned char FUN_008df040();
-    void FUN_00857bd0(unsigned int);
+    unsigned int GetSection_00825c00();
+    unsigned char Version();
+    void Init_Class_00857bd0(unsigned int);
 };
 extern Load90* g_TESSaveLoadGame;
 TESForm* TESForm_GetFormByNumericID(unsigned int);
@@ -1703,17 +1703,17 @@ void FNV_Warning(const char*, ...);
 unsigned short BSAnimGroupSequence_GetSequenceSaveSize();
 struct Seq90
 {
-    void LoadGame_004efbc0(float);
-    float GetEndKeyTime_00508100();
+    void LoadGame(float);
+    float GetEndTime();
 };
 struct Idle90
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
 };
 struct Ptr90
 {
     Idle90* p;
-    void FUN_0066b0d0(Idle90*);
+    void Reset_Class_0066b0d0(Idle90*);
     operator Idle90*() const;
 };
 struct Found90
@@ -1737,7 +1737,7 @@ struct Caster90
     virtual void v11();
     virtual void v12();
     virtual int v13();
-    Found90* FUN_00726070();
+    Found90* BSstrcat_00726070();
 };
 struct Actor90 : MobileObject
 {
@@ -1799,13 +1799,13 @@ struct Manager90
     virtual Named90* v35(void*);
     Manager90* GetStringAtOffset();
     Seq90* NiControllerManager_GetSequenceByName(void*);
-    void FUN_0048fef0(float);
-    void FUN_0047aab0(Seq90*, int, int, float, float, int);
-    void FUN_0047aa40(bool);
+    void DeactivateAll(float);
+    void ActivateSequence(Seq90*, int, int, float, float, int);
+    void SetActive(bool);
 };
 void* FixedStrings_QMagicNode();
 void* get_g_SpecialIdle_Cast();
-extern int DAT_011f36ac;
+extern int controllerType_011f36ac;
 Manager90* NiObject_DynamicCast(const int*, void*);
 struct Animation90 : Animation
 {
@@ -1814,13 +1814,13 @@ struct Animation90 : Animation
     void Animation_ForceSection(int, unsigned short, int, float, char);
     void Animation_ClearGroup(int, float);
     void Animation_UpdateBipOnly(float, void*, bool);
-    Manager90* GetControllerManager_00496940();
+    Manager90* GetControllerManager();
 };
 Idle90* AnimIdle_LoadAnimIdle(Actor90*, Animation90*, float);
-struct ExtraList_4bd5c0
+struct ExtraDataList_ExtraList
 {
-    ExtraList_4bd5c0();
-    virtual ~ExtraList_4bd5c0();
+    ExtraDataList_ExtraList();
+    virtual ~ExtraDataList_ExtraList();
     void CopyFrom(void* apOwner);
     void* pHead;
     int unk08;
@@ -1830,19 +1830,19 @@ struct ExtraList_4bd5c0
     int unk18;
     int unk1C;
 };
-struct ExtraListList_4bd5c0
+struct BSSimpleList_VATS_COMMAND_ExtraListList
 {
-    ExtraList_4bd5c0* m_item;
-    ExtraListList_4bd5c0* m_pkNext;
-    ExtraListList_4bd5c0();
-    ExtraList_4bd5c0** GetItem();
-    void AddHead(ExtraList_4bd5c0*& item);
-    void Remove(ExtraList_4bd5c0* const& item);
+    ExtraDataList_ExtraList* m_item;
+    BSSimpleList_VATS_COMMAND_ExtraListList* m_pkNext;
+    BSSimpleList_VATS_COMMAND_ExtraListList();
+    ExtraDataList_ExtraList** GetItem();
+    void AddHead(ExtraDataList_ExtraList*& item);
+    void Remove(ExtraDataList_ExtraList* const& item);
 };
 struct RefSlot
 {
-    TESBoundObject* FUN_0044ddc0();
-    int FUN_00726070();
+    TESBoundObject* GetFlags_0044ddc0_2();
+    int BSstrcat_00726070();
 };
 struct PlayerSlot
 {
@@ -1865,11 +1865,11 @@ struct EquipList
     EquipExtra* item;
     EquipList* next;
     EquipList();
-    EquipExtra** FUN_006815c0();
-    EquipList* FUN_00726070();
+    EquipExtra** GetItem_Class_006815c0();
+    EquipList* BSstrcat_00726070();
     bool BSSimpleList_TESLevSpell_IsInList(EquipExtra*&);
-    void FUN_005ae3d0(EquipExtra*&);
-    void FUN_00470470();
+    void AddHead_005ae3d0(EquipExtra*&);
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 struct EquipExtra
 {
@@ -1882,7 +1882,7 @@ struct EquipExtra
     int unk18;
     int unk1c;
     EquipExtra();
-    bool FUN_00418750();
+    bool HasLeveledItem();
     bool ExtraDataList_CompareList(EquipExtra*);
     short ExtraDataList_GetCount();
     void ExtraDataList_CopyList(EquipExtra*);
@@ -1903,13 +1903,13 @@ struct EquipEntry
     int ItemChange_GetExtraTotalCount(bool);
     int ItemChange_GetExtraTotalDefaultCount();
     bool ItemChange_GetWorn(bool);
-    int FUN_00726070();
-    EquipForm* FUN_0044ddc0();
+    int BSstrcat_00726070();
+    EquipForm* GetFlags_0044ddc0_2();
 };
 struct EquipBiped
 {
-    bool FUN_00480d10();
-    bool FUN_004c0bd0();
+    bool IsPowerArmor();
+    bool GetIsHeavyArmor();
     bool TESBipedModelForm_HasBackpack();
 };
 struct EquipForm
@@ -1943,18 +1943,18 @@ struct EquipForm
     int unk68;
     int unk6c;
     EquipBiped biped;
-    int FUN_00401170();
+    int GetFormType_00401170();
     bool TESObjectWEAP_IsThrownWeapon();
     float TESObjectWEAP_GetSpeed();
 };
 EquipBiped* __cdecl GetFormAsBipedModel(EquipForm*);
 struct EquipContainer
 {
-    int FUN_00482a90(EquipForm*);
+    int GetObjectCount(EquipForm*);
 };
 struct EquipChangeList
 {
-    void FUN_00905820(EquipEntry*&);
+    void AddTail_00905820(EquipEntry*&);
 };
 struct EquipProcess
 {
@@ -2550,12 +2550,12 @@ struct EquipActor
     int unk60;
     int unk64;
     EquipProcess* process;
-    EquipProcess* FUN_008d8520();
+    EquipProcess* BSShaderNoLightingProperty_GetBaseTexture();
     void Actor_ReloadTargets(int);
     EquipAnim* Actor_GetAnimation();
     void SetField1F0(EquipForm*);
     void TESObjectREFR_AttachWeapon(EquipForm*);
-    void FUN_004534f0(EquipForm*);
+    void Revert_004534f0(EquipForm*);
     void* TESObjectREFR_Get3D();
     void Actor_InitLightingPropertyPtr(void*);
 };
@@ -2565,39 +2565,39 @@ struct EquipQueue
 {
     void TaskQueueInterface_QueueAttachWeapon(EquipActor*, EquipForm*);
 };
-EquipQueue* __cdecl FUN_004537b0();
+EquipQueue* __cdecl GetInstance_004537b0();
 void __cdecl ApplyPerkModifiers(int, EquipActor*, ...);
 struct EquipInv
 {
     EquipChangeList* changes;
     EquipActor* owner;
     void InventoryChanges_ResetCachedWeights();
-    EquipEntry* FUN_004bfba0(EquipForm*, int, int);
-    EquipContainer* FUN_004bffb0();
+    EquipEntry* GetObjectInList(EquipForm*, int, int);
+    EquipContainer* InventoryChanges_GetOriginalContainer();
     void AddItemToInventory(EquipForm*, int, EquipActor*, EquipExtra*, bool, bool);
 };
 extern const char g_inventoryChangesSourceFilename[];
 struct BoundShell : TESBoundObject
 {
 
-    int FUN_00401170();
+    int GetFormType_00401170();
 
     bool TESObjectWEAP_IsThrownWeapon();
 
-    int FUN_00482a90();
+    int GetObjectCount();
 };
 struct ExtraNodeShell : BSSimpleList<ExtraDataList*>
 {
 
     ExtraNodeShell();
 
-    ExtraShell_inventorychanges_ctxr_variant** _ref_006815c0();
+    ExtraShell_inventorychanges_ctxr_variant** GetItem_ref_006815c0();
 
-    ExtraNodeShell* _ref_00726070();
+    ExtraNodeShell* BSstrcat_00726070_2();
 
     bool BSSimpleList_TESLevSpell_IsInList(ExtraShell_inventorychanges_ctxr_variant**);
 
-    void FUN_005ae3d0(ExtraShell_inventorychanges_ctxr_variant**);
+    void AddHead_005ae3d0(ExtraShell_inventorychanges_ctxr_variant**);
 };
 struct RefShell : TESObjectREFR
 {
@@ -2644,8 +2644,8 @@ struct W20ExtraList
     W20ExtraList* next;
     W20ExtraList();
     ~W20ExtraList();
-    W20Extra** _ref_006815c0();
-    W20ExtraList* _ref_00726070();
+    W20Extra** GetItem_ref_006815c0();
+    W20ExtraList* BSstrcat_00726070_2();
     void Remove(W20Extra**);
     void AddHead(W20Extra**);
     bool IsEmpty();
@@ -2659,7 +2659,7 @@ struct W20Entry
     ~W20Entry();
     static void* operator new(unsigned int);
     static void operator delete(void*);
-    W20Entry* _ref_00726070();
+    W20Entry* BSstrcat_00726070_2();
 };
 struct W20EntryList
 {
@@ -2758,7 +2758,7 @@ struct W20Ref
     unsigned int GetFormID();
     void TESObjectREFR_SetHealth(float);
     float GetScale();
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool GetRefPersists_005653d0();
 };
 extern W20Ref* g_thePlayer;
 struct W20Inventory
@@ -2768,15 +2768,15 @@ struct W20Inventory
     float weight;
     float previous;
     bool dirty;
-    W20Entry* FUN_004bfba0(W20Form*, bool, int);
+    W20Entry* GetObjectInList(W20Form*, bool, int);
     void InventoryChanges_AddItem(W20Form*, int, int);
     void InventoryChanges_AddItem_0(W20Ref*, int, int, bool);
 };
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 void FNV_Warning(const char*, ...);
-int FUN_004873d0(W20Form*);
-unsigned int FUN_0042f5a0(unsigned int, unsigned int);
+int GetFormHealth(W20Form*);
+unsigned int SpanIndex_0042f5a0(unsigned int, unsigned int);
 struct AddForm;
 struct AddRef;
 struct AddProcess;
@@ -2800,7 +2800,7 @@ struct AddExtra
     void ExtraDataList_SetReferencePointer(AddRef*);
     bool IsEmpty();
     void* ExtraDataList_GetScript();
-    bool FUN_00418750();
+    bool HasLeveledItem();
     short ExtraDataList_GetCount();
     void ExtraDataList_SetCount(short);
     bool ExtraDataList_CompareListForContainer(AddExtra*, bool, bool);
@@ -2810,12 +2810,12 @@ struct AddNode
     AddExtra* data;
     AddNode* next;
     AddNode();
-    AddExtra*& FUN_006815c0();
-    AddNode* FUN_00726070();
-    void _ref_005ae3d0(AddExtra*&);
-    void _ref_00905330(AddExtra* const&);
-    int _ref_005ae380();
-    bool _ref_008256d0();
+    AddExtra*& GetItem_Class_006815c0();
+    AddNode* BSstrcat_00726070();
+    void AddHead(AddExtra*&);
+    void BSSimpleList_VATS_COMMAND_ref(AddExtra* const&);
+    int srand_005ae380_2();
+    bool IsEmpty_008256d0();
 };
 struct AddEntry
 {
@@ -2824,10 +2824,10 @@ struct AddEntry
     AddForm* form;
     AddEntry(AddForm*, int);
     ~AddEntry();
-    int FUN_00726070();
-    void FUN_006ecd40(int);
+    int BSstrcat_00726070();
+    void Initialize_006ecd40(int);
     bool ItemChange_GetWorn(bool);
-    AddForm* FUN_0044ddc0();
+    AddForm* GetFlags_0044ddc0_2();
 };
 struct AddProcess
 {
@@ -2983,22 +2983,22 @@ struct AddRef
     virtual void vf8();
     virtual void vfc();
     virtual bool isActor();
-    AddProcess* FUN_008d8520();
+    AddProcess* BSShaderNoLightingProperty_GetBaseTexture();
     AddExtra* BSFile_GetDevice();
 };
 struct AddForm
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
     bool TESObjectWEAP_IsThrownWeapon();
-    AddForm* _ref_00525980(AddRef*);
+    AddForm* GetCurrentAmmo(AddRef*);
 };
 struct AddContainer
 {
-    int _ref_00482a90(AddForm*);
+    int GetObjectCount(AddForm*);
 };
 struct AddChanges
 {
-    void _ref_00905330(AddEntry* const&);
+    void BSSimpleList_VATS_COMMAND_ref(AddEntry* const&);
 };
 struct AddInventory
 {
@@ -3006,17 +3006,17 @@ struct AddInventory
     AddRef* owner;
     float weight, previousWeight;
     bool dirty;
-    AddEntry* FUN_004bfba0(AddForm*, int, int);
-    void FUN_004c3380(AddEntry*, bool);
-    AddContainer* FUN_004bffb0();
+    AddEntry* GetObjectInList(AddForm*, int, int);
+    void AddChangeItem(AddEntry*, bool);
+    AddContainer* InventoryChanges_GetOriginalContainer();
     void InventoryChanges_AddItem(AddForm*, AddExtra*, int);
 };
 extern AddRef* addPlayer;
-extern float DAT_01012054;
+extern float kFloat_m1_01012054;
 bool __cdecl Interface_ContainerIsBarter();
 bool __cdecl Interface_ContainerIsRecipe();
 int __cdecl TESPackage_GetObjectTypeFromForm(void*);
-extern float DAT_01015f5c;
+extern float g_fMaxFallDistance80F_01015f5c;
 struct AmmoScorer
 {
     float GetDesirability(TESAmmo*);
@@ -3028,20 +3028,20 @@ struct AmmoContainerEntry
 };
 struct AmmoContainerNode
 {
-    AmmoContainerEntry** FUN_006815c0();
-    AmmoContainerNode* FUN_00726070();
+    AmmoContainerEntry** GetItem_Class_006815c0();
+    AmmoContainerNode* BSstrcat_00726070();
 };
 struct AmmoContainer
 {
-    AmmoContainerNode* FUN_00717e50();
-    bool FUN_00481eb0(TESAmmo*);
-    int FUN_00482a90(TESAmmo*);
+    AmmoContainerNode* GetPosition_00717e50();
+    bool HasObjectOfType(TESAmmo*);
+    int GetObjectCount(TESAmmo*);
 };
 struct AmmoInventory
 {
     ItemList* changes;
-    AmmoContainer* FUN_004bffb0();
-    InventoryStackRecord* FUN_004bfba0(TESAmmo*, int, int);
+    AmmoContainer* InventoryChanges_GetOriginalContainer();
+    InventoryStackRecord* GetObjectInList(TESAmmo*, int, int);
     InventoryStackRecord* FindBestAmmoChange(AmmoScorer*, int);
 };
 struct Scope64
@@ -3052,12 +3052,12 @@ struct Scope64
 };
 struct Form64
 {
-    int FUN_00401170();
-    int FUN_00446390();
+    int GetFormType_00401170();
+    int GetWeaponType_00446390();
 };
 struct Extra64
 {
-    bool FUN_00418750();
+    bool HasLeveledItem();
     bool ExtraDataList_IsExtraDefaultforContainer(int);
     short ExtraDataList_GetCount();
     void ExtraDataList_SetCount(int);
@@ -3068,11 +3068,11 @@ struct ExtraNode64
     Extra64* data;
     ExtraNode64* next;
     ExtraNode64();
-    Extra64** FUN_006815c0();
-    ExtraNode64* FUN_00726070();
-    unsigned int FUN_005ae380();
-    void FUN_005ae3d0(Extra64* const&);
-    void FUN_00905820(Extra64* const&);
+    Extra64** GetItem_Class_006815c0();
+    ExtraNode64* BSstrcat_00726070();
+    unsigned int srand_005ae380();
+    void AddHead_005ae3d0(Extra64* const&);
+    void AddTail_00905820(Extra64* const&);
 };
 struct Change64
 {
@@ -3081,17 +3081,17 @@ struct Change64
     Form64* form;
     Change64();
     Change64(Form64*, int);
-    int FUN_00726070();
+    int BSstrcat_00726070();
     ExtraNode64* Modelloader_GetReferencedThis();
     int CountAndPruneEntries();
     int ItemChange_GetExtraTotalCount(int);
-    void FUN_00403550(Form64*);
-    void* FUN_004bde40();
+    void SetFlags(Form64*);
+    void* GetScript();
     int FindFirstNonNegativeValue();
     void* GetExtraForm();
-    Form64* FUN_0044ddc0();
+    Form64* GetFlags_0044ddc0_2();
     bool ItemChange_GetWorn(int);
-    bool FUN_004bcb70();
+    bool HasLeveledExtra();
 };
 struct BaseItem64
 {
@@ -3101,132 +3101,132 @@ struct BaseItem64
 struct BaseNode64
 {
     ~BaseNode64();
-    BaseItem64** FUN_006815c0();
-    BaseNode64* FUN_00726070();
-    void FUN_00470470();
+    BaseItem64** GetItem_Class_006815c0();
+    BaseNode64* BSstrcat_00726070();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 struct BaseContainer64
 {
     BaseNode64* TESContainer_GetFilteredList();
-    int FUN_00482a90(Form64*);
-    bool FUN_00481eb0(Form64*);
+    int GetObjectCount(Form64*);
+    bool HasObjectOfType(Form64*);
 };
 struct ChangeNode64
 {
-    Change64** FUN_006815c0();
-    ChangeNode64* FUN_00726070();
+    Change64** GetItem_Class_006815c0();
+    ChangeNode64* BSstrcat_00726070();
 };
 struct Inventory64
 {
     ChangeNode64* changes;
-    BaseContainer64* FUN_004bffb0();
-    Change64* FUN_004bfba0(Form64*, int, int);
-    void* FUN_00726070();
+    BaseContainer64* InventoryChanges_GetOriginalContainer();
+    Change64* GetObjectInList(Form64*, int, int);
+    void* BSstrcat_00726070();
     Change64* InventoryChanges_GetItembyIndex(int);
 };
-extern const char DAT_01020778[];
-struct InventoryForm4ca330
+extern const char g_inventoryChangesSourceFilename_01020778[];
+struct GetNextInventoryEntry_InventoryForm
 {
-    int FUN_00401170();
-    int FUN_00446390();
+    int GetFormType_00401170();
+    int GetWeaponType_00446390();
 };
-struct InventoryExtra4ca330
+struct ExtraDataList_InventoryExtra
 {
     bool ExtraDataList_IsExtraDefaultforContainer(int flag);
     bool ExtraDataList_GetWorn(int flag);
     short ExtraDataList_GetCount();
-    unsigned char FUN_00418750();
+    unsigned char HasLeveledItem();
     void ExtraDataList_SetCount(int count);
 };
-struct InventoryNode4ca330
+struct GetNextInventoryEntry_InventoryNode
 {
-    InventoryExtra4ca330** FUN_006815c0();
-    InventoryNode4ca330* FUN_00726070();
-    int FUN_005ae380();
+    ExtraDataList_InventoryExtra** GetItem_Class_006815c0();
+    GetNextInventoryEntry_InventoryNode* BSstrcat_00726070();
+    int srand_005ae380();
 };
-struct InventoryRecord4ca330
+struct GetNextInventoryEntry_InventoryRecord
 {
-    InventoryNode4ca330* m_extraList;
-    InventoryForm4ca330* m_form;
+    GetNextInventoryEntry_InventoryNode* m_extraList;
+    GetNextInventoryEntry_InventoryForm* m_form;
     unsigned int m_flags;
 };
-struct InventoryChangeNode4ca330
+struct GetNextInventoryEntry_InventoryChangeNode
 {
-    InventoryStackRecord** FUN_006815c0();
-    InventoryChangeNode4ca330* FUN_00726070();
+    InventoryStackRecord** GetItem_Class_006815c0();
+    GetNextInventoryEntry_InventoryChangeNode* BSstrcat_00726070();
 };
-struct InventoryBaseHost4ca330
+struct InventoryChanges_InventoryBaseHost
 {
-    InventoryChangeNode4ca330* first;
-    InventoryStackRecord* FUN_004bfba0(InventoryForm4ca330* form, int create, int unused);
-    TESContainer* FUN_004bffb0();
-    BSSimpleList<InventoryRecord4ca330*>* FUN_00726070();
+    GetNextInventoryEntry_InventoryChangeNode* first;
+    InventoryStackRecord* GetObjectInList(GetNextInventoryEntry_InventoryForm* form, int create, int unused);
+    TESContainer* InventoryChanges_GetOriginalContainer();
+    BSSimpleList<GetNextInventoryEntry_InventoryRecord*>* BSstrcat_00726070();
 };
-struct InventoryOutputExtras4ca330
+struct GetNextInventoryEntry_InventoryOutputExtras
 {
     void* m_pFirstNode;
     void* m_pTail;
-    InventoryOutputExtras4ca330();
-    void FUN_005ae3d0(InventoryExtra4ca330** extra);
-    void FUN_00905820(InventoryExtra4ca330** extra);
+    GetNextInventoryEntry_InventoryOutputExtras();
+    void AddHead_005ae3d0(ExtraDataList_InventoryExtra** extra);
+    void AddTail_00905820(ExtraDataList_InventoryExtra** extra);
 };
-struct InventoryOutput4ca330
+struct GetNextInventoryEntry_InventoryOutput
 {
-    InventoryOutputExtras4ca330* m_extraList;
+    GetNextInventoryEntry_InventoryOutputExtras* m_extraList;
     int m_uiItemCount;
-    InventoryForm4ca330* m_form;
-    InventoryOutput4ca330();
-    void FUN_00403550(InventoryForm4ca330* form);
+    GetNextInventoryEntry_InventoryForm* m_form;
+    GetNextInventoryEntry_InventoryOutput();
+    void SetFlags(GetNextInventoryEntry_InventoryForm* form);
 };
-struct InventoryOutputFromForm4ca330
+struct GetNextInventoryEntry_InventoryOutputFromForm
 {
-    InventoryOutputExtras4ca330* m_extraList;
+    GetNextInventoryEntry_InventoryOutputExtras* m_extraList;
     int m_uiItemCount;
-    InventoryForm4ca330* m_form;
-    InventoryOutputFromForm4ca330(InventoryForm4ca330* apObject, int aiNumber);
+    GetNextInventoryEntry_InventoryForm* m_form;
+    GetNextInventoryEntry_InventoryOutputFromForm(GetNextInventoryEntry_InventoryForm* apObject, int aiNumber);
 };
-struct InventoryCursor4ca330
+struct GetNextInventoryEntry_InventoryCursor
 {
     unsigned int m_uiContentCount;
-    BSSimpleList<InventoryRecord4ca330*>* m_firstNode;
+    BSSimpleList<GetNextInventoryEntry_InventoryRecord*>* m_firstNode;
     unsigned int m_unknown08;
-    InventoryOutput4ca330* m_pTileTemplate;
+    GetNextInventoryEntry_InventoryOutput* m_pTileTemplate;
     TESContainer* m_sourceContainer;
-    InventoryChangeNode4ca330* m_secondPhase;
+    GetNextInventoryEntry_InventoryChangeNode* m_secondPhase;
     int m_phase;
-    InventoryNode4ca330* m_activeExtras;
-    InventoryNode4ca330* m_extrasToCount;
-    InventoryNode4ca330* m_extrasToCopy;
+    GetNextInventoryEntry_InventoryNode* m_activeExtras;
+    GetNextInventoryEntry_InventoryNode* m_extrasToCount;
+    GetNextInventoryEntry_InventoryNode* m_extrasToCopy;
 };
-struct Obj4cb320;
-bool __cdecl IsCountable4cb320(Obj4cb320* apObj);
-struct ContEntry4cb320
+struct GetGoldAmount_Class;
+bool __cdecl GetGoldAmount(GetGoldAmount_Class* apObj);
+struct GetGoldAmount_ContEntry
 {
     int count;
-    Obj4cb320* pObj;
+    GetGoldAmount_Class* pObj;
 };
-struct ContNode4cb320
+struct GetGoldAmount_ContNode
 {
     bool IsEmpty();
-    ContEntry4cb320** GetItem();
-    ContNode4cb320* GetNext();
+    GetGoldAmount_ContEntry** GetItem();
+    GetGoldAmount_ContNode* GetNext();
 };
-struct CO4cb4b0
+struct InventoryChanges_CO
 {
     int count;
     TESObject* pObj;
 };
-struct CN4cb4b0
+struct InventoryChanges_CN
 {
-    bool _ref_008256d0();
-    CO4cb4b0** _ref_006815c0();
-    CN4cb4b0* _ref_00726070();
+    bool IsEmpty_008256d0();
+    InventoryChanges_CO** GetItem_ref_006815c0();
+    InventoryChanges_CN* BSstrcat_00726070_2();
 };
 bool __cdecl TESContainer_IsGold(TESObject*);
 namespace InventoryCopy {
 typedef InventoryStackRecord Item;
-struct FUN_00410360;
-typedef FUN_00410360 Extra;
+struct ExtraDataList_Class;
+typedef ExtraDataList_Class Extra;
 struct ExtraNode;
 struct BaseNode;
 struct ItemNode;
@@ -3234,7 +3234,7 @@ struct Container;
 struct Inventory;
 struct FormView
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct CopiedForm
 {
@@ -3306,24 +3306,24 @@ struct CopiedForm
     virtual void v104();
     virtual void v108(TESBoundObject*);
 };
-struct FUN_00410360
+struct ExtraDataList_Class
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
-    FUN_00410360();
+    ExtraDataList_Class();
     static void* operator new(unsigned int);
     static void operator delete(void*);
     void* BaseExtraList_GetExtraData(int);
     void BaseExtraList_RemoveExtra(void*, int);
-    void ExtraDataList_CopyListForContainer(FUN_00410360*, int);
+    void ExtraDataList_CopyListForContainer(ExtraDataList_Class*, int);
     void BaseExtraList_AddExtra(void*);
 };
-typedef FUN_00410360 Extra;
+typedef ExtraDataList_Class Extra;
 struct ExtraNode
 {
-    Extra** FUN_006815c0();
-    ExtraNode* FUN_00726070();
-    int FUN_005ae380();
-    void FUN_00905820(Extra**);
+    Extra** GetItem_Class_006815c0();
+    ExtraNode* BSstrcat_00726070();
+    int srand_005ae380();
+    void AddTail_00905820(Extra**);
 };
 void __fastcall PruneItemExtraData(InventoryStackRecord*);
 void* __fastcall GetItemScript(InventoryStackRecord*);
@@ -3334,42 +3334,42 @@ struct BaseEntry
 };
 struct BaseNode
 {
-    BaseEntry** FUN_006815c0();
-    bool FUN_008256d0();
-    BaseNode* FUN_00726070();
+    BaseEntry** GetItem_Class_006815c0();
+    bool IsEmpty_Class_008256d0();
+    BaseNode* BSstrcat_00726070();
 };
 struct ItemNode
 {
-    Item** FUN_006815c0();
-    bool FUN_008256d0();
-    ItemNode* FUN_00726070();
+    Item** GetItem_Class_006815c0();
+    bool IsEmpty_Class_008256d0();
+    ItemNode* BSstrcat_00726070();
 };
 struct Container
 {
-    BaseNode* FUN_00717e50();
-    int FUN_00482a90(TESBoundObject*);
+    BaseNode* GetPosition_00717e50();
+    int GetObjectCount(TESBoundObject*);
 };
 struct Registry
 {
-    void FUN_004603b0(CopiedForm*);
+    void AddFormToDataHandler(CopiedForm*);
     void TESSaveLoadGame_AddCreatedBaseObject(CopiedForm*);
 };
-extern Registry* DAT_011c3f2c;
-extern Registry* DAT_011de45c;
-Inventory* __cdecl FUN_004bf220(void*);
+extern Registry* g_dataHandler_011c3f2c_2;
+extern Registry* g_TESSaveLoadGame_011de45c_2;
+Inventory* __cdecl GetInventoryChanges(void*);
 void* __cdecl TESScriptableForm_GetFormScript(TESBoundObject*);
 CopiedForm* __cdecl CreateFormOfType(int);
 void __cdecl TESScriptableForm_SetFormScript(CopiedForm*, int);
 struct Inventory
 {
     ItemNode* head;
-    Container* FUN_004bffb0();
-    Item* FUN_004bfba0(TESBoundObject*, int, int);
-    void FUN_004c3380(Item*, int);
+    Container* InventoryChanges_GetOriginalContainer();
+    Item* GetObjectInList(TESBoundObject*, int, int);
+    void AddChangeItem(Item*, int);
     void InventoryChanges_DuplicateAllItems(void*, void*);
 };
 // @fnv 0x004cd9c0
-// src: XBOX_RETAIL_PDB 0x004cd9c0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x004cd9c0
 // pdb: InventoryChanges::DuplicateAllItems | InventoryChanges.obj | retail, call graph, high
 // pdb params: apRef, apDupContainer
 // pdb locals: pInventoryItem, pleveled, pObj, pNewItem, pdupchange, pListInv, pList, pitem, ioriginalcount, iorigcount, iamount, pNewForm, icount, plistextra, pscriptExtra, pextra
@@ -3380,25 +3380,25 @@ void Inventory::InventoryChanges_DuplicateAllItems(void* apRef, void* apDupConta
     TESBoundObject* formSlot11 = 0;
     Item* copySlot14 = 0;
     Inventory* targetSlot4 = 0;
-    targetSlot4 = FUN_004bf220(apDupContainer);
+    targetSlot4 = GetInventoryChanges(apDupContainer);
     if (!targetSlot4)
         return;
-    BaseNode* baseSlot45 = FUN_004bffb0()->FUN_00717e50();
+    BaseNode* baseSlot45 = InventoryChanges_GetOriginalContainer()->GetPosition_00717e50();
     TESLevItem* leveledSlot24 = 0;
-    while (baseSlot45 && !baseSlot45->FUN_008256d0())
+    while (baseSlot45 && !baseSlot45->IsEmpty_Class_008256d0())
     {
-        formSlot11 = (*baseSlot45->FUN_006815c0())->form;
-        leveledSlot24 = dynamic_cast<TESLevItem*>((*baseSlot45->FUN_006815c0())->form);
+        formSlot11 = (*baseSlot45->GetItem_Class_006815c0())->form;
+        leveledSlot24 = dynamic_cast<TESLevItem*>((*baseSlot45->GetItem_Class_006815c0())->form);
         if (formSlot11)
         {
-            int baseCountSlot31 = FUN_004bffb0()->FUN_00482a90(formSlot11);
-            Item* itemSlot25 = FUN_004bfba0(formSlot11, 1, 0);
+            int baseCountSlot31 = InventoryChanges_GetOriginalContainer()->GetObjectCount(formSlot11);
+            Item* itemSlot25 = GetObjectInList(formSlot11, 1, 0);
             int totalSlot2 = 0;
             int magnitudeSlot60 = baseCountSlot31;
             if (magnitudeSlot60 < 0)
                 magnitudeSlot60 *= -1;
             if (itemSlot25)
-                totalSlot2 += magnitudeSlot60 + itemSlot25->FUN_00726070();
+                totalSlot2 += magnitudeSlot60 + itemSlot25->BSstrcat_00726070();
             else
                 totalSlot2 += magnitudeSlot60;
             if (totalSlot2 > 0)
@@ -3406,32 +3406,32 @@ void Inventory::InventoryChanges_DuplicateAllItems(void* apRef, void* apDupConta
                 CopiedForm* clone = 0;
                 if (TESScriptableForm_GetFormScript(formSlot11))
                 {
-                    clone = CreateFormOfType(((FormView*)formSlot11)->FUN_00401170());
+                    clone = CreateFormOfType(((FormView*)formSlot11)->GetFormType_00401170());
                     clone->v108(formSlot11);
                     TESScriptableForm_SetFormScript(clone, 0);
-                    DAT_011c3f2c->FUN_004603b0(clone);
-                    DAT_011de45c->TESSaveLoadGame_AddCreatedBaseObject(clone);
+                    g_dataHandler_011c3f2c_2->AddFormToDataHandler(clone);
+                    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_AddCreatedBaseObject(clone);
                     int quantity = baseCountSlot31;
                     if (itemSlot25)
-                        quantity += itemSlot25->FUN_00726070();
+                        quantity += itemSlot25->BSstrcat_00726070();
                     copySlot14 = new Item((TESBoundObject*)clone, quantity);
 
-                    if (itemSlot25 && ((ExtraNode*)itemSlot25->Modelloader_GetReferencedThis()) && ((ExtraNode*)itemSlot25->Modelloader_GetReferencedThis())->FUN_005ae380())
+                    if (itemSlot25 && ((ExtraNode*)itemSlot25->Modelloader_GetReferencedThis()) && ((ExtraNode*)itemSlot25->Modelloader_GetReferencedThis())->srand_005ae380())
                     {
                         ExtraNode* nodeA = ((ExtraNode*)itemSlot25->Modelloader_GetReferencedThis());
-                        if (nodeA && *nodeA->FUN_006815c0())
+                        if (nodeA && *nodeA->GetItem_Class_006815c0())
                         {
-                            while (nodeA && *nodeA->FUN_006815c0())
+                            while (nodeA && *nodeA->GetItem_Class_006815c0())
                             {
                                 Extra* extraASlot11 = new Extra;
-                                void* removedASlot21 = (*nodeA->FUN_006815c0())->BaseExtraList_GetExtraData(0xd);
+                                void* removedASlot21 = (*nodeA->GetItem_Class_006815c0())->BaseExtraList_GetExtraData(0xd);
                                 if (removedASlot21)
-                                    (*nodeA->FUN_006815c0())->BaseExtraList_RemoveExtra(removedASlot21, 0);
-                                extraASlot11->ExtraDataList_CopyListForContainer(*nodeA->FUN_006815c0(), 1);
-                                ((ExtraNode*)copySlot14->Modelloader_GetReferencedThis())->FUN_00905820(&extraASlot11);
+                                    (*nodeA->GetItem_Class_006815c0())->BaseExtraList_RemoveExtra(removedASlot21, 0);
+                                extraASlot11->ExtraDataList_CopyListForContainer(*nodeA->GetItem_Class_006815c0(), 1);
+                                ((ExtraNode*)copySlot14->Modelloader_GetReferencedThis())->AddTail_00905820(&extraASlot11);
                                 if (removedASlot21)
-                                    (*nodeA->FUN_006815c0())->BaseExtraList_AddExtra(removedASlot21);
-                                nodeA = nodeA->FUN_00726070();
+                                    (*nodeA->GetItem_Class_006815c0())->BaseExtraList_AddExtra(removedASlot21);
+                                nodeA = nodeA->BSstrcat_00726070();
                             }
                         }
                     }
@@ -3439,90 +3439,90 @@ void Inventory::InventoryChanges_DuplicateAllItems(void* apRef, void* apDupConta
                 else
                 {
                     copySlot14 = new Item(formSlot11, totalSlot2);
-                    if (itemSlot25 && ((ExtraNode*)itemSlot25->Modelloader_GetReferencedThis()) && ((ExtraNode*)itemSlot25->Modelloader_GetReferencedThis())->FUN_005ae380())
+                    if (itemSlot25 && ((ExtraNode*)itemSlot25->Modelloader_GetReferencedThis()) && ((ExtraNode*)itemSlot25->Modelloader_GetReferencedThis())->srand_005ae380())
                     {
                         ExtraNode* nodeB = ((ExtraNode*)itemSlot25->Modelloader_GetReferencedThis());
-                        if (nodeB && *nodeB->FUN_006815c0())
+                        if (nodeB && *nodeB->GetItem_Class_006815c0())
                         {
-                            while (nodeB && *nodeB->FUN_006815c0())
+                            while (nodeB && *nodeB->GetItem_Class_006815c0())
                             {
                                 Extra* extraB = new Extra;
-                                extraB->ExtraDataList_CopyListForContainer(*nodeB->FUN_006815c0(), 1);
-                                ((ExtraNode*)copySlot14->Modelloader_GetReferencedThis())->FUN_00905820(&extraB);
-                                nodeB = nodeB->FUN_00726070();
+                                extraB->ExtraDataList_CopyListForContainer(*nodeB->GetItem_Class_006815c0(), 1);
+                                ((ExtraNode*)copySlot14->Modelloader_GetReferencedThis())->AddTail_00905820(&extraB);
+                                nodeB = nodeB->BSstrcat_00726070();
                             }
                         }
                     }
                 }
-                targetSlot4->FUN_004c3380(copySlot14, 1);
+                targetSlot4->AddChangeItem(copySlot14, 1);
             }
         }
-        baseSlot45 = baseSlot45->FUN_00726070();
+        baseSlot45 = baseSlot45->BSstrcat_00726070();
     }
     Item* changedSlot20 = 0;
     ItemNode* nodeSlot26 = head;
-    while (nodeSlot26 && !nodeSlot26->FUN_008256d0())
+    while (nodeSlot26 && !nodeSlot26->IsEmpty_Class_008256d0())
     {
-        changedSlot20 = *nodeSlot26->FUN_006815c0();
-        if (changedSlot20 && changedSlot20->FUN_00726070() > 0)
+        changedSlot20 = *nodeSlot26->GetItem_Class_006815c0();
+        if (changedSlot20 && changedSlot20->BSstrcat_00726070() > 0)
         {
-            formSlot11 = changedSlot20->FUN_0044ddc0();
+            formSlot11 = changedSlot20->GetFlags_0044ddc0_2();
             PruneItemExtraData(changedSlot20);
             CopiedForm* clone2 = 0;
             if (GetItemScript(changedSlot20))
             {
-                clone2 = CreateFormOfType(((FormView*)changedSlot20->FUN_0044ddc0())->FUN_00401170());
-                clone2->v108(changedSlot20->FUN_0044ddc0());
+                clone2 = CreateFormOfType(((FormView*)changedSlot20->GetFlags_0044ddc0_2())->GetFormType_00401170());
+                clone2->v108(changedSlot20->GetFlags_0044ddc0_2());
                 TESScriptableForm_SetFormScript(clone2, 0);
-                DAT_011c3f2c->FUN_004603b0(clone2);
-                DAT_011de45c->TESSaveLoadGame_AddCreatedBaseObject(clone2);
-                copySlot14 = new Item((TESBoundObject*)clone2, changedSlot20->FUN_00726070());
-                if (changedSlot20 && ((ExtraNode*)changedSlot20->Modelloader_GetReferencedThis()) && ((ExtraNode*)changedSlot20->Modelloader_GetReferencedThis())->FUN_005ae380())
+                g_dataHandler_011c3f2c_2->AddFormToDataHandler(clone2);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_AddCreatedBaseObject(clone2);
+                copySlot14 = new Item((TESBoundObject*)clone2, changedSlot20->BSstrcat_00726070());
+                if (changedSlot20 && ((ExtraNode*)changedSlot20->Modelloader_GetReferencedThis()) && ((ExtraNode*)changedSlot20->Modelloader_GetReferencedThis())->srand_005ae380())
                 {
                     ExtraNode* nodeC = ((ExtraNode*)changedSlot20->Modelloader_GetReferencedThis());
-                    if (nodeC && *nodeC->FUN_006815c0())
+                    if (nodeC && *nodeC->GetItem_Class_006815c0())
                     {
-                        while (nodeC && *nodeC->FUN_006815c0())
+                        while (nodeC && *nodeC->GetItem_Class_006815c0())
                         {
                             Extra* extraCSlot22 = new Extra;
-                            void* removedCSlot8 = (*nodeC->FUN_006815c0())->BaseExtraList_GetExtraData(0xd);
+                            void* removedCSlot8 = (*nodeC->GetItem_Class_006815c0())->BaseExtraList_GetExtraData(0xd);
                             if (removedCSlot8)
-                                (*nodeC->FUN_006815c0())->BaseExtraList_RemoveExtra(removedCSlot8, 0);
-                            extraCSlot22->ExtraDataList_CopyListForContainer(*nodeC->FUN_006815c0(), 1);
-                            ((ExtraNode*)copySlot14->Modelloader_GetReferencedThis())->FUN_00905820(&extraCSlot22);
+                                (*nodeC->GetItem_Class_006815c0())->BaseExtraList_RemoveExtra(removedCSlot8, 0);
+                            extraCSlot22->ExtraDataList_CopyListForContainer(*nodeC->GetItem_Class_006815c0(), 1);
+                            ((ExtraNode*)copySlot14->Modelloader_GetReferencedThis())->AddTail_00905820(&extraCSlot22);
                             if (removedCSlot8)
-                                (*nodeC->FUN_006815c0())->BaseExtraList_AddExtra(removedCSlot8);
-                            nodeC = nodeC->FUN_00726070();
+                                (*nodeC->GetItem_Class_006815c0())->BaseExtraList_AddExtra(removedCSlot8);
+                            nodeC = nodeC->BSstrcat_00726070();
                         }
                     }
                 }
             }
             else
             {
-                copySlot14 = new Item(changedSlot20->FUN_0044ddc0(), changedSlot20->FUN_00726070());
-                if (changedSlot20 && ((ExtraNode*)changedSlot20->Modelloader_GetReferencedThis()) && ((ExtraNode*)changedSlot20->Modelloader_GetReferencedThis())->FUN_005ae380())
+                copySlot14 = new Item(changedSlot20->GetFlags_0044ddc0_2(), changedSlot20->BSstrcat_00726070());
+                if (changedSlot20 && ((ExtraNode*)changedSlot20->Modelloader_GetReferencedThis()) && ((ExtraNode*)changedSlot20->Modelloader_GetReferencedThis())->srand_005ae380())
                 {
                     ExtraNode* nodeD = ((ExtraNode*)changedSlot20->Modelloader_GetReferencedThis());
-                    if (nodeD && *nodeD->FUN_006815c0())
+                    if (nodeD && *nodeD->GetItem_Class_006815c0())
                     {
-                        while (nodeD && *nodeD->FUN_006815c0())
+                        while (nodeD && *nodeD->GetItem_Class_006815c0())
                         {
                             Extra* extraD = new Extra;
-                            extraD->ExtraDataList_CopyListForContainer(*nodeD->FUN_006815c0(), 1);
-                            ((ExtraNode*)copySlot14->Modelloader_GetReferencedThis())->FUN_00905820(&extraD);
-                            nodeD = nodeD->FUN_00726070();
+                            extraD->ExtraDataList_CopyListForContainer(*nodeD->GetItem_Class_006815c0(), 1);
+                            ((ExtraNode*)copySlot14->Modelloader_GetReferencedThis())->AddTail_00905820(&extraD);
+                            nodeD = nodeD->BSstrcat_00726070();
                         }
                     }
                 }
             }
-            targetSlot4->FUN_004c3380(copySlot14, 1);
+            targetSlot4->AddChangeItem(copySlot14, 1);
             copySlot14 = 0;
         }
-        nodeSlot26 = nodeSlot26->FUN_00726070();
+        nodeSlot26 = nodeSlot26->BSstrcat_00726070();
     }
 }
 }
-extern float DAT_010162c0;
+extern float kFloat_2_010162c0;
 struct MoveForm
 {
     virtual void slot00();
@@ -3563,7 +3563,7 @@ struct MoveForm
     virtual void slot8c();
     virtual void slot90();
     virtual bool IsQuestItem();
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 struct MoveOwner;
 struct MoveOwnershipProxy
@@ -3585,20 +3585,20 @@ struct MoveExtra
 };
 struct MoveExtraNode
 {
-    MoveExtra** FUN_006815c0();
-    MoveExtraNode* FUN_00726070();
-    bool FUN_008256d0();
-    void FUN_0063f7b0();
-    void FUN_00470470();
-    unsigned int FUN_005ae380();
+    MoveExtra** GetItem_Class_006815c0();
+    MoveExtraNode* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
+    void RemoveHead();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
+    unsigned int srand_005ae380();
     ~MoveExtraNode();
     static void operator delete(void*);
 };
 struct MoveItemNode
 {
-    bool FUN_008256d0();
-    InventoryStackRecord** FUN_006815c0();
-    MoveItemNode* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    InventoryStackRecord** GetItem_Class_006815c0();
+    MoveItemNode* BSstrcat_00726070();
 };
 struct MoveBaseEntry
 {
@@ -3607,15 +3607,15 @@ struct MoveBaseEntry
 };
 struct MoveBaseNode
 {
-    bool FUN_008256d0();
-    MoveBaseEntry** FUN_006815c0();
-    MoveBaseNode* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    MoveBaseEntry** GetItem_Class_006815c0();
+    MoveBaseNode* BSstrcat_00726070();
 };
 struct MoveContainer
 {
-    MoveBaseNode* FUN_00717e50();
-    int FUN_00482a90(TESBoundObject*);
-    bool FUN_00481eb0(TESBoundObject*);
+    MoveBaseNode* GetPosition_00717e50();
+    int GetObjectCount(TESBoundObject*);
+    bool HasObjectOfType(TESBoundObject*);
 };
 struct MoveOwner
 {
@@ -3696,23 +3696,23 @@ struct MoveFilterResult
 };
 struct MoveFilter
 {
-    MoveFilterResult* FUN_00500940(TESForm* const&);
+    MoveFilterResult* GetHeader_00500940(TESForm* const&);
 };
 struct MoveFormInfo
 {
     bool TESBipedModelForm_GetPlayable();
 };
-MoveFormInfo* FUN_00480db0(TESBoundObject*);
+MoveFormInfo* TESBipedModelForm_GetFormAsBipedModel(TESBoundObject*);
 bool TESContainer_IsGold(TESBoundObject*);
 int TESValueForm_GetFormValue(TESBoundObject*);
 
-extern Setting movePlural_r004cb5f0, moveVerb_r004cb5f0;
+extern Setting RemoveStolenItems_004cb5f0, InventoryChanges_RemoveStolenItems;
 const char* TESFullName_GetFullName(TESBoundObject*);
 void BSStringT_char_SPrintF(BSStringT<char>*, const char*, ...);
 void DispatchMessageToSink(const char*, int, const char*, unsigned int, float, int);
 void Interface_UpdateInventory();
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting31;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting32;
+extern SettingT<GameSettingCollection> fPackRatThreshold;
+extern SettingT<GameSettingCollection> fPackRatModifier;
 void __cdecl Actor_InventoryWeightModifiedCallback(ActorValueOwner*, int, float, float, int);
 struct WeightExtra
 {
@@ -3722,8 +3722,8 @@ struct WeightExtra
 };
 struct WeightExtraNode
 {
-    WeightExtra** FUN_006815c0();
-    WeightExtraNode* FUN_00726070();
+    WeightExtra** GetItem_Class_006815c0();
+    WeightExtraNode* BSstrcat_00726070();
 };
 struct WeightWeapon
 {
@@ -3732,17 +3732,17 @@ struct WeightWeapon
 struct WeightEntry : InventoryStackRecord
 {
     unsigned char HasEffect(int);
-    int FUN_00726070();
+    int BSstrcat_00726070();
     WeightExtraNode* Modelloader_GetReferencedThis();
-    WeightWeapon* FUN_0044ddc0();
+    WeightWeapon* GetFlags_0044ddc0_2();
     int ItemChange_GetExtraTotalCount(bool);
     bool ItemChange_GetWorn(bool);
 };
 struct WeightChangeNode
 {
-    bool FUN_008256d0();
-    WeightEntry** FUN_006815c0();
-    WeightChangeNode* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    WeightEntry** GetItem_Class_006815c0();
+    WeightChangeNode* BSstrcat_00726070();
 };
 struct WeightBaseEntry
 {
@@ -3751,18 +3751,18 @@ struct WeightBaseEntry
 };
 struct WeightBaseNode
 {
-    bool FUN_008256d0();
-    WeightBaseEntry** FUN_006815c0();
-    WeightBaseNode* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    WeightBaseEntry** GetItem_Class_006815c0();
+    WeightBaseNode* BSstrcat_00726070();
 };
 struct WeightContainer
 {
-    WeightBaseNode* FUN_00717e50();
-    bool FUN_00481eb0(TESBoundObject*);
+    WeightBaseNode* GetPosition_00717e50();
+    bool HasObjectOfType(TESBoundObject*);
 };
 struct ValueForm : TESForm
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
 };
 struct ValueBaseEntry
 {
@@ -3771,43 +3771,43 @@ struct ValueBaseEntry
 };
 struct ValueBaseNode
 {
-    ValueBaseEntry** FUN_006815c0();
-    ValueBaseNode* FUN_00726070();
-    bool FUN_008256d0();
+    ValueBaseEntry** GetItem_Class_006815c0();
+    ValueBaseNode* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 struct ValueChange : InventoryStackRecord
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
 };
 struct ValueChangeNode
 {
-    ValueChange** FUN_006815c0();
-    ValueChangeNode* FUN_00726070();
-    bool FUN_008256d0();
+    ValueChange** GetItem_Class_006815c0();
+    ValueChangeNode* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 struct ValueContainer
 {
-    ValueBaseNode* FUN_00717e50();
-    bool FUN_00481eb0(ValueForm*);
+    ValueBaseNode* GetPosition_00717e50();
+    bool HasObjectOfType(ValueForm*);
 };
 int __cdecl TESValueForm_GetFormValue(ValueForm*);
-struct Extra4d1440
+struct InventoryChanges_Extra
 {
-    float FUN_00488d50();
+    float GetTime();
 };
-struct Entry4d1440
+struct InventoryChanges_Entry
 {
     int count;
     TESForm* pObj;
-    Extra4d1440* m_pExtraData;
+    InventoryChanges_Extra* m_pExtraData;
 };
-struct Node4d1440
+struct InventoryChanges_Node
 {
-    bool _ref_008256d0();
-    Entry4d1440** _ref_006815c0();
-    Node4d1440* _ref_00726070();
+    bool IsEmpty_008256d0();
+    InventoryChanges_Entry** GetItem_ref_006815c0();
+    InventoryChanges_Node* BSstrcat_00726070_2();
 };
-struct Ref4d1440
+struct TESObjectREFR_Ref
 {
     virtual void v00();
     virtual void v01();
@@ -3874,16 +3874,16 @@ struct Ref4d1440
     virtual void v3e();
     virtual void v3f();
     virtual bool IsActor();
-    unsigned short GetLevel_0087f9f0();
+    unsigned short Actor_GetLevel();
     int TESObjectREFR_GetCalcLevel(bool);
 };
-int __cdecl FUN_00ec7d40(int);
+int __cdecl ConvertFloatToInt(int);
 namespace InventoryTransfer {
 struct Extra;
 struct ExtraNode;
 struct Item;
 struct Inventory;
-extern const char DAT_01020778[];
+extern const char g_inventoryChangesSourceFilename_01020778[];
 struct Form
 {
 
@@ -3947,10 +3947,10 @@ struct ExtraNode
     ExtraNode();
     static void* operator new(unsigned int);
     static void operator delete(void*);
-    Extra** FUN_006815c0();
-    ExtraNode* FUN_00726070();
-    void FUN_00905820(Extra**);
-    void FUN_005ae3d0(Extra**);
+    Extra** GetItem_Class_006815c0();
+    ExtraNode* BSstrcat_00726070();
+    void AddTail_00905820(Extra**);
+    void AddHead_005ae3d0(Extra**);
 };
 struct Item
 {
@@ -3961,15 +3961,15 @@ struct Item
     ~Item();
     static void* operator new(unsigned int);
     static void operator delete(void*);
-    int FUN_00726070();
+    int BSstrcat_00726070();
     ExtraNode* Modelloader_GetReferencedThis();
-    Form* FUN_0044ddc0();
-    void* FUN_004bde40();
-    void FUN_00403550(TESBoundObject*);
-    void FUN_00403550(Form*);
-    void FUN_006ecd40(int);
+    Form* GetFlags_0044ddc0_2();
+    void* GetScript();
+    void SetFlags(TESBoundObject*);
+    void SetFlags(Form*);
+    void Initialize_006ecd40(int);
     void ItemChange_RemoveOriginalChanges();
-    bool FUN_004bcb70();
+    bool HasLeveledExtra();
     int ItemChange_NumberLeveledExtra();
     bool ItemChange_GetWorn(int);
     int ItemChange_GetExtraTotalCount(int);
@@ -3982,54 +3982,54 @@ struct BaseEntry
 };
 struct BaseNode
 {
-    BaseEntry** FUN_006815c0();
-    BaseNode* FUN_00726070();
+    BaseEntry** GetItem_Class_006815c0();
+    BaseNode* BSstrcat_00726070();
 };
 struct ItemNode
 {
-    Item** FUN_006815c0();
-    ItemNode* FUN_00726070();
+    Item** GetItem_Class_006815c0();
+    ItemNode* BSstrcat_00726070();
 };
 struct Container
 {
-    BaseNode* FUN_00717e50();
-    int FUN_00482a90(TESBoundObject*);
-    bool FUN_00481eb0(TESBoundObject*);
+    BaseNode* GetPosition_00717e50();
+    int GetObjectCount(TESBoundObject*);
+    bool HasObjectOfType(TESBoundObject*);
 };
 struct Inventory
 {
     ItemNode* head;
-    Container* FUN_004bffb0();
-    Item* FUN_004bfba0(TESBoundObject*, int, int);
-    void FUN_004c3380(Item*, int);
+    Container* InventoryChanges_GetOriginalContainer();
+    Item* GetObjectInList(TESBoundObject*, int, int);
+    void AddChangeItem(Item*, int);
     void InventoryChanges_CreateCopyofList(Inventory*, void*, bool);
 };
 // @fnv 0x004d26d0
-// src: XBOX_PDB 0x004d26d0
+// src: XBOX_RETAIL_PDB 0x004d26d0
 // pdb: InventoryChanges::CreateCopyofList | InventoryChanges.obj | retail, upstream name already matches, high
 // pdb params: apCopy, apRef, bdontcopyquestitems
 // pdb locals: plist, preturnitem, tempMemContext, pkFirst, pobject, pObj, iOriginalcount, pitem, icount, pextlist, pcurextra, pextralist, inumb, leveledlist
 void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef, bool bdontcopyquestitems)
 {
-    AutoMemContext contextSlot2(0x36, true, DAT_01020778, 0x26b7);
-    BaseNode* baseSlot2 = FUN_004bffb0()->FUN_00717e50();
+    AutoMemContext contextSlot2(0x36, true, g_inventoryChangesSourceFilename_01020778, 0x26b7);
+    BaseNode* baseSlot2 = InventoryChanges_GetOriginalContainer()->GetPosition_00717e50();
     Item* transferSlot3 = 0;
-    while (baseSlot2 && *baseSlot2->FUN_006815c0())
+    while (baseSlot2 && *baseSlot2->GetItem_Class_006815c0())
     {
-        BaseEntry* entrySlot7 = *baseSlot2->FUN_006815c0();
+        BaseEntry* entrySlot7 = *baseSlot2->GetItem_Class_006815c0();
         TESLevItem* leveledSlot21 = dynamic_cast<TESLevItem*>(entrySlot7->form);
         transferSlot3 = new Item;
-        int baseCountSlot38 = FUN_004bffb0()->FUN_00482a90(entrySlot7->form);
+        int baseCountSlot38 = InventoryChanges_GetOriginalContainer()->GetObjectCount(entrySlot7->form);
         if (!transferSlot3->list)
             transferSlot3->list = new ExtraNode;
         if (entrySlot7 && !leveledSlot21)
         {
-            Item* current = FUN_004bfba0(entrySlot7->form, 1, 0);
+            Item* current = GetObjectInList(entrySlot7->form, 1, 0);
             if (current)
                 current->ItemChange_RemoveOriginalChanges();
             if (entrySlot7 && current &&
-                (((!current->FUN_004bcb70() || current->ItemChange_NumberLeveledExtra() < 1) && current->count + baseCountSlot38 == 0) ||
-                 (current->FUN_0044ddc0()->v094() && bdontcopyquestitems) || current->ItemChange_GetWorn(0)))
+                (((!current->HasLeveledExtra() || current->ItemChange_NumberLeveledExtra() < 1) && current->count + baseCountSlot38 == 0) ||
+                 (current->GetFlags_0044ddc0_2()->v094() && bdontcopyquestitems) || current->ItemChange_GetWorn(0)))
             {
                 delete transferSlot3;
                 transferSlot3 = 0;
@@ -4043,17 +4043,17 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
                     transferSlot3->count = magnitude + current->count - current->ItemChange_GetExtraTotalCount(0);
                 else
                     transferSlot3->count = magnitude;
-                transferSlot3->FUN_00403550(entrySlot7->form);
-                if (current && current->FUN_004bde40())
+                transferSlot3->SetFlags(entrySlot7->form);
+                if (current && current->GetScript())
                 {
                     ExtraNode* scripted = current->Modelloader_GetReferencedThis();
-                    while (scripted && *scripted->FUN_006815c0())
+                    while (scripted && *scripted->GetItem_Class_006815c0())
                     {
-                        (*scripted->FUN_006815c0())->ExtraDataList_SetOriginalReferenceExtra(apRef);
-                        transferSlot3->list->FUN_00905820(scripted->FUN_006815c0());
-                        scripted = scripted->FUN_00726070();
+                        (*scripted->GetItem_Class_006815c0())->ExtraDataList_SetOriginalReferenceExtra(apRef);
+                        transferSlot3->list->AddTail_00905820(scripted->GetItem_Class_006815c0());
+                        scripted = scripted->BSstrcat_00726070();
                     }
-                    apCopy->FUN_004c3380(transferSlot3, 1);
+                    apCopy->AddChangeItem(transferSlot3, 1);
                 }
                 else
                 {
@@ -4061,9 +4061,9 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
                     {
                         Extra* extraA = new Extra;
                         extraA->ExtraDataList_SetOriginalReferenceExtra(apRef);
-                        extraA->ExtraDataList_SetCount(transferSlot3->FUN_00726070());
-                        transferSlot3->list->FUN_005ae3d0(&extraA);
-                        apCopy->FUN_004c3380(transferSlot3, 1);
+                        extraA->ExtraDataList_SetCount(transferSlot3->BSstrcat_00726070());
+                        transferSlot3->list->AddHead_005ae3d0(&extraA);
+                        apCopy->AddChangeItem(transferSlot3, 1);
                     }
                     else
                     {
@@ -4078,18 +4078,18 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
                 if (current->list)
                     extraCountSlot33 = current->ItemChange_GetExtraTotalCount(0);
                 ExtraNode* extrasSlot23 = current->list;
-                while (extrasSlot23 && *extrasSlot23->FUN_006815c0() && !transferSlot3)
+                while (extrasSlot23 && *extrasSlot23->GetItem_Class_006815c0() && !transferSlot3)
                 {
-                    Extra* extraB = *extrasSlot23->FUN_006815c0();
-                    transferSlot3->FUN_00403550(current->form);
-                    transferSlot3->FUN_006ecd40(extraB->ExtraDataList_GetCount());
+                    Extra* extraB = *extrasSlot23->GetItem_Class_006815c0();
+                    transferSlot3->SetFlags(current->form);
+                    transferSlot3->Initialize_006ecd40(extraB->ExtraDataList_GetCount());
                     if (!transferSlot3->list)
                         transferSlot3->list = new ExtraNode;
                     extraB->ExtraDataList_SetOriginalReferenceExtra(apRef);
-                    transferSlot3->list->FUN_005ae3d0(&extraB);
+                    transferSlot3->list->AddHead_005ae3d0(&extraB);
                     if (!transferSlot3->ItemChange_GetWorn(0))
-                        apCopy->FUN_004c3380(transferSlot3, 1);
-                    extrasSlot23 = extrasSlot23->FUN_00726070();
+                        apCopy->AddChangeItem(transferSlot3, 1);
+                    extrasSlot23 = extrasSlot23->BSstrcat_00726070();
                 }
                 if (current->ItemChange_GetExtraTotalCount(0) < baseCountSlot38 + current->count)
                 {
@@ -4099,14 +4099,14 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
                         transferSlot3->count = baseCountSlot38 + current->count - current->ItemChange_GetExtraTotalCount(0);
                     else
                         transferSlot3->count = baseCountSlot38;
-                    transferSlot3->FUN_00403550(entrySlot7->form);
+                    transferSlot3->SetFlags(entrySlot7->form);
                     if (!transferSlot3->ItemChange_GetWorn(0))
                     {
                         Extra* extraC = new Extra;
                         extraC->ExtraDataList_SetOriginalReferenceExtra(apRef);
-                        extraC->ExtraDataList_SetCount(transferSlot3->FUN_00726070());
-                        transferSlot3->list->FUN_005ae3d0(&extraC);
-                        apCopy->FUN_004c3380(transferSlot3, 1);
+                        extraC->ExtraDataList_SetCount(transferSlot3->BSstrcat_00726070());
+                        transferSlot3->list->AddHead_005ae3d0(&extraC);
+                        apCopy->AddChangeItem(transferSlot3, 1);
                     }
                     else
                     {
@@ -4126,69 +4126,69 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
             delete transferSlot3;
             transferSlot3 = 0;
         }
-        baseSlot2 = baseSlot2->FUN_00726070();
+        baseSlot2 = baseSlot2->BSstrcat_00726070();
     }
     ItemNode* nodeSlot1 = head;
-    while (nodeSlot1 && *nodeSlot1->FUN_006815c0())
+    while (nodeSlot1 && *nodeSlot1->GetItem_Class_006815c0())
     {
         transferSlot3 = new Item;
         if (!transferSlot3->list)
             transferSlot3->list = new ExtraNode;
-        Item* changed = *nodeSlot1->FUN_006815c0();
-        if (changed && changed->FUN_00726070() > 0 && (!FUN_004bffb0() || !FUN_004bffb0()->FUN_00481eb0(changed->form)))
+        Item* changed = *nodeSlot1->GetItem_Class_006815c0();
+        if (changed && changed->BSstrcat_00726070() > 0 && (!InventoryChanges_GetOriginalContainer() || !InventoryChanges_GetOriginalContainer()->HasObjectOfType(changed->form)))
         {
-            if (changed->ItemChange_GetExtraTotalCount(0) || changed->FUN_004bde40())
+            if (changed->ItemChange_GetExtraTotalCount(0) || changed->GetScript())
             {
                 ExtraNode* walkSlot1 = changed->list;
                 int countSlot56 = 0;
                 bool hasSpecialSlot4 = false;
-                while (walkSlot1 && *walkSlot1->FUN_006815c0())
+                while (walkSlot1 && *walkSlot1->GetItem_Class_006815c0())
                 {
-                    if ((*walkSlot1->FUN_006815c0())->BaseExtraList_GetExtraData(0x2f))
+                    if ((*walkSlot1->GetItem_Class_006815c0())->BaseExtraList_GetExtraData(0x2f))
                         hasSpecialSlot4 = true;
-                    walkSlot1 = walkSlot1->FUN_00726070();
+                    walkSlot1 = walkSlot1->BSstrcat_00726070();
                 }
                 walkSlot1 = changed->list;
                 if (!hasSpecialSlot4 || changed->ItemChange_GetTypeforMenu() != 4)
                 {
-                    while (walkSlot1 && *walkSlot1->FUN_006815c0())
+                    while (walkSlot1 && *walkSlot1->GetItem_Class_006815c0())
                     {
-                        Extra* extraD = *walkSlot1->FUN_006815c0();
+                        Extra* extraD = *walkSlot1->GetItem_Class_006815c0();
                         extraD->ExtraDataList_SetOriginalReferenceExtra(apRef);
-                        transferSlot3->list->FUN_005ae3d0(&extraD);
-                        walkSlot1 = walkSlot1->FUN_00726070();
+                        transferSlot3->list->AddHead_005ae3d0(&extraD);
+                        walkSlot1 = walkSlot1->BSstrcat_00726070();
                         countSlot56 += extraD->ExtraDataList_GetCount();
                     }
                 }
                 else
                 {
-                    if (changed->ItemChange_GetTypeforMenu() == 4 && changed->FUN_004bde40())
-                        changed->FUN_006ecd40(1);
-                    while (walkSlot1 && *walkSlot1->FUN_006815c0())
+                    if (changed->ItemChange_GetTypeforMenu() == 4 && changed->GetScript())
+                        changed->Initialize_006ecd40(1);
+                    while (walkSlot1 && *walkSlot1->GetItem_Class_006815c0())
                     {
-                        Extra* extraE = *walkSlot1->FUN_006815c0();
+                        Extra* extraE = *walkSlot1->GetItem_Class_006815c0();
                         extraE->RemoveExtra24();
                         extraE->ExtraDataList_SetOriginalReferenceExtra(apRef);
-                        transferSlot3->list->FUN_005ae3d0(&extraE);
-                        walkSlot1 = walkSlot1->FUN_00726070();
+                        transferSlot3->list->AddHead_005ae3d0(&extraE);
+                        walkSlot1 = walkSlot1->BSstrcat_00726070();
                         countSlot56 = 1;
                     }
                 }
-                transferSlot3->FUN_00403550(changed->form);
-                transferSlot3->FUN_006ecd40(changed->FUN_00726070());
-                if (!transferSlot3->ItemChange_GetWorn(0) && countSlot56 < changed->FUN_00726070())
+                transferSlot3->SetFlags(changed->form);
+                transferSlot3->Initialize_006ecd40(changed->BSstrcat_00726070());
+                if (!transferSlot3->ItemChange_GetWorn(0) && countSlot56 < changed->BSstrcat_00726070())
                 {
                     Extra* extraF = new Extra;
                     extraF->ExtraDataList_SetOriginalReferenceExtra(apRef);
-                    extraF->ExtraDataList_SetCount(changed->FUN_00726070() - countSlot56);
-                    transferSlot3->list->FUN_005ae3d0(&extraF);
+                    extraF->ExtraDataList_SetCount(changed->BSstrcat_00726070() - countSlot56);
+                    transferSlot3->list->AddHead_005ae3d0(&extraF);
                 }
                 if (!transferSlot3->ItemChange_GetWorn(0))
-                    apCopy->FUN_004c3380(transferSlot3, 1);
+                    apCopy->AddChangeItem(transferSlot3, 1);
                 else
                 {
-                    if (*transferSlot3->list->FUN_006815c0())
-                        (*transferSlot3->list->FUN_006815c0())->ExtraDataList_RemoveOriginalReferenceExtra();
+                    if (*transferSlot3->list->GetItem_Class_006815c0())
+                        (*transferSlot3->list->GetItem_Class_006815c0())->ExtraDataList_RemoveOriginalReferenceExtra();
                     delete transferSlot3;
                     transferSlot3 = 0;
                 }
@@ -4200,59 +4200,59 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
                 {
                     ExtraNode* walk2Slot3 = changed->list;
                     int count2Slot41 = 0;
-                    while (walk2Slot3 && *walk2Slot3->FUN_006815c0() && !chosen)
+                    while (walk2Slot3 && *walk2Slot3->GetItem_Class_006815c0() && !chosen)
                     {
-                        chosen = *walk2Slot3->FUN_006815c0();
+                        chosen = *walk2Slot3->GetItem_Class_006815c0();
                         count2Slot41 += chosen->ExtraDataList_GetCount();
                         if (chosen->ExtraDataList_IsExtraDefaultforContainer(0))
                             chosen = 0;
-                        walk2Slot3 = walk2Slot3->FUN_00726070();
+                        walk2Slot3 = walk2Slot3->BSstrcat_00726070();
                     }
                     if (chosen)
                     {
                         if (!transferSlot3->list)
                             transferSlot3->list = new ExtraNode;
                         chosen->ExtraDataList_SetOriginalReferenceExtra(apRef);
-                        transferSlot3->list->FUN_005ae3d0(&chosen);
-                        if (!transferSlot3->ItemChange_GetWorn(0) && count2Slot41 < changed->FUN_00726070())
+                        transferSlot3->list->AddHead_005ae3d0(&chosen);
+                        if (!transferSlot3->ItemChange_GetWorn(0) && count2Slot41 < changed->BSstrcat_00726070())
                         {
                             Extra* extraG = new Extra;
                             extraG->ExtraDataList_SetOriginalReferenceExtra(apRef);
-                            extraG->ExtraDataList_SetCount(changed->FUN_00726070() - count2Slot41);
-                            transferSlot3->list->FUN_005ae3d0(&extraG);
+                            extraG->ExtraDataList_SetCount(changed->BSstrcat_00726070() - count2Slot41);
+                            transferSlot3->list->AddHead_005ae3d0(&extraG);
                         }
                     }
                     else
                     {
                         Extra* extraH = new Extra;
                         extraH->ExtraDataList_SetOriginalReferenceExtra(apRef);
-                        extraH->ExtraDataList_SetCount(changed->FUN_00726070());
-                        transferSlot3->list->FUN_005ae3d0(&extraH);
+                        extraH->ExtraDataList_SetCount(changed->BSstrcat_00726070());
+                        transferSlot3->list->AddHead_005ae3d0(&extraH);
                     }
-                    transferSlot3->FUN_00403550(changed->form);
-                    transferSlot3->FUN_006ecd40(changed->FUN_00726070());
+                    transferSlot3->SetFlags(changed->form);
+                    transferSlot3->Initialize_006ecd40(changed->BSstrcat_00726070());
                     if (!transferSlot3->ItemChange_GetWorn(0))
                     {
-                        transferSlot3->FUN_006ecd40(changed->FUN_00726070());
-                        apCopy->FUN_004c3380(transferSlot3, 1);
+                        transferSlot3->Initialize_006ecd40(changed->BSstrcat_00726070());
+                        apCopy->AddChangeItem(transferSlot3, 1);
                     }
                     else
                     {
-                        if (*transferSlot3->list->FUN_006815c0())
-                            (*transferSlot3->list->FUN_006815c0())->ExtraDataList_RemoveOriginalReferenceExtra();
+                        if (*transferSlot3->list->GetItem_Class_006815c0())
+                            (*transferSlot3->list->GetItem_Class_006815c0())->ExtraDataList_RemoveOriginalReferenceExtra();
                         delete transferSlot3;
                         transferSlot3 = 0;
                     }
                 }
                 else
                 {
-                    transferSlot3->FUN_00403550(changed->FUN_0044ddc0());
-                    transferSlot3->FUN_006ecd40(changed->FUN_00726070());
+                    transferSlot3->SetFlags(changed->GetFlags_0044ddc0_2());
+                    transferSlot3->Initialize_006ecd40(changed->BSstrcat_00726070());
                     chosen = new Extra;
                     chosen->ExtraDataList_SetOriginalReferenceExtra(apRef);
-                    chosen->ExtraDataList_SetCount(transferSlot3->FUN_00726070());
-                    transferSlot3->list->FUN_005ae3d0(&chosen);
-                    apCopy->FUN_004c3380(transferSlot3, 1);
+                    chosen->ExtraDataList_SetCount(transferSlot3->BSstrcat_00726070());
+                    transferSlot3->list->AddHead_005ae3d0(&chosen);
+                    apCopy->AddChangeItem(transferSlot3, 1);
                 }
             }
         }
@@ -4261,7 +4261,7 @@ void Inventory::InventoryChanges_CreateCopyofList(Inventory* apCopy, void* apRef
             delete transferSlot3;
             transferSlot3 = 0;
         }
-        nodeSlot1 = nodeSlot1->FUN_00726070();
+        nodeSlot1 = nodeSlot1->BSstrcat_00726070();
     }
 }
 }
@@ -4278,25 +4278,25 @@ struct CleanupExtra
 };
 struct CleanupExtraNode
 {
-    CleanupExtra** FUN_006815c0();
-    CleanupExtraNode* FUN_00726070();
-    void FUN_0063f7b0();
+    CleanupExtra** GetItem_Class_006815c0();
+    CleanupExtraNode* BSstrcat_00726070();
+    void RemoveHead();
     void RemoveMatchingItem(CleanupExtra* const&);
 };
 struct CleanupItem : InventoryStackRecord
 {
     CleanupExtraNode* Modelloader_GetReferencedThis();
-    TESBoundObject* FUN_0044ddc0();
+    TESBoundObject* GetFlags_0044ddc0_2();
 };
 struct CleanupItemNode
 {
-    CleanupItem** FUN_006815c0();
+    CleanupItem** GetItem_Class_006815c0();
     void RemoveMatchingItem(CleanupItem* const&);
 };
 struct CleanupInventory;
 struct CleanupReferenceExtra
 {
-    CleanupInventory* FUN_00418520();
+    CleanupInventory* ExtraDataList_GetContainerChanges();
 };
 struct CleanupReference
 {
@@ -4306,10 +4306,10 @@ struct CleanupReference
 struct CleanupInventory
 {
     CleanupItemNode* first;
-    CleanupItem* FUN_004bfba0(TESBoundObject*, int, int);
+    CleanupItem* GetObjectInList(TESBoundObject*, int, int);
     void InventoryChanges_ClearAllChangeItems();
 };
-// Save-game block loader (FUN_004d3cc0): block header checks, item list rebuild, size validation logs.
+// Save-game block loader (InventoryChanges_LoadGame): block header checks, item list rebuild, size validation logs.
 class TESForm;
 struct LoadingFormInfo
 {
@@ -4330,7 +4330,7 @@ class SaveLoadGame
     unsigned char GetVersion();                   // 0x8df040
     unsigned int GetOffset();                     // 0x825c00
 };
-extern SaveLoadGame* DAT_011de45c;
+extern SaveLoadGame* g_TESSaveLoadGame_011de45c_2;
 TESForm* LookupFormByID(unsigned int formID);
 // 0x4839c0
 void LogSaveError(const char* fmt, ...);
@@ -4352,30 +4352,30 @@ class LoadItemList
   public:
     void AddHead(LoadItem** item);  // 0x5ae3d0
 };
-class FUN_004d3cc0_cls
+class InventoryChanges_LoadGame_Class
 {
   public:
     LoadItemList* pItems;
     void FinishLoad();  // 0x4cbbc0
     void InventoryChanges_LoadGame();
 };
-struct Blob4_4d4090
+struct InventoryChanges_SaveGameBGS_Blob4
 {
     int m_data;
-    Blob4_4d4090(int v);
+    InventoryChanges_SaveGameBGS_Blob4(int v);
 };
-struct SaveBuffer_4d4090
+struct BGSSaveGameBuffer_SaveBuffer
 {
     virtual TESIdleForm* GetSpeakerIdle();
-    Blob4_4d4090 GetChangeFlags();
-    void SetChangeFlags(Blob4_4d4090 flags);
+    InventoryChanges_SaveGameBGS_Blob4 GetChangeFlags();
+    void SetChangeFlags(InventoryChanges_SaveGameBGS_Blob4 flags);
     void SetSpeakerIdle(TESIdleForm* idle);
     unsigned int StartVariableSizedValue();
-    void SaveVariableSizedValue_00865ff0(int, unsigned int);
+    void BGSSaveGameBuffer_SaveVariableSizedValue(int, unsigned int);
 };
-struct ItemSave_4d4090
+struct InventoryChanges_SaveGameBGS_ItemSave
 {
-    void SavePerkList(SaveBuffer_4d4090* buffer);
+    void SavePerkList(BGSSaveGameBuffer_SaveBuffer* buffer);
 };
 struct WalkForm
 {
@@ -4417,7 +4417,7 @@ struct WalkForm
     virtual void slot35();
     virtual void slot36();
     virtual bool excluded();
-    int FUN_00401170();
+    int GetFormType_00401170();
     bool TESObjectWEAP_IsEmbeddedWeapon();
 };
 struct WalkBiped
@@ -4432,24 +4432,24 @@ struct WalkBaseEntry
 };
 struct WalkBaseNode
 {
-    WalkBaseEntry** FUN_006815c0();
-    WalkBaseNode* FUN_00726070();
+    WalkBaseEntry** GetItem_Class_006815c0();
+    WalkBaseNode* BSstrcat_00726070();
 };
 struct WalkContainer
 {
-    WalkBaseNode* FUN_00717e50();
+    WalkBaseNode* GetPosition_00717e50();
     int GetObjectCount(WalkForm*);
 };
 struct WalkChange
 {
-    WalkForm* FUN_0044ddc0();
-    int FUN_00726070();
+    WalkForm* GetFlags_0044ddc0_2();
+    int BSstrcat_00726070();
     void* Modelloader_GetReferencedThis();
 };
 struct WalkNode
 {
-    WalkChange** FUN_006815c0();
-    WalkNode* FUN_00726070();
+    WalkChange** GetItem_Class_006815c0();
+    WalkNode* BSstrcat_00726070();
 };
 struct WalkTemp
 {
@@ -4458,14 +4458,14 @@ struct WalkTemp
     WalkForm* form;
     WalkTemp();
     ~WalkTemp();
-    void FUN_006ecd40(int);
-    void FUN_00403550(WalkForm*);
+    void Initialize_006ecd40(int);
+    void SetFlags(WalkForm*);
 };
 struct WalkInventory
 {
     WalkNode* first;
-    WalkContainer* FUN_004bffb0();
-    void* FUN_004bfba0(WalkForm*, int, int);
+    WalkContainer* InventoryChanges_GetOriginalContainer();
+    void* GetObjectInList(WalkForm*, int, int);
     int IterateInventory(bool(__cdecl* apCallback)(WalkTemp*, void*), void* apData, int aiIterateFlags);
 };
 struct IterForm
@@ -4508,7 +4508,7 @@ struct IterForm
     virtual void slot35();
     virtual void slot36();
     virtual bool IsFiltered();
-    int FUN_00401170();
+    int GetFormType_00401170();
     bool TESObjectWEAP_IsEmbeddedWeapon();
 };
 struct BipedIter
@@ -4523,23 +4523,23 @@ struct BaseEntryIter
 };
 struct BaseNodeIter
 {
-    BaseEntryIter** FUN_006815c0();
-    BaseNodeIter* FUN_00726070();
+    BaseEntryIter** GetItem_Class_006815c0();
+    BaseNodeIter* BSstrcat_00726070();
 };
 struct ChangeIter
 {
-    IterForm* FUN_0044ddc0();
-    int FUN_00726070();
+    IterForm* GetFlags_0044ddc0_2();
+    int BSstrcat_00726070();
     void* Modelloader_GetReferencedThis();
 };
 struct ChangeNodeIter
 {
-    ChangeIter** FUN_006815c0();
-    ChangeNodeIter* FUN_00726070();
+    ChangeIter** GetItem_Class_006815c0();
+    ChangeNodeIter* BSstrcat_00726070();
 };
 struct IterContainer
 {
-    BaseNodeIter* FUN_00717e50();
+    BaseNodeIter* GetPosition_00717e50();
     int GetObjectCount(IterForm*);
 };
 struct IterState
@@ -4550,28 +4550,28 @@ struct IterState
     BaseNodeIter* base;
     ChangeNodeIter* change;
     bool done;
-    void FUN_006ecd40(int);
-    void FUN_00403550(IterForm*);
+    void Initialize_006ecd40(int);
+    void SetFlags(IterForm*);
 };
 struct InventoryIterOwner
 {
     ChangeNodeIter* changes;
-    IterContainer* FUN_004bffb0();
-    int FUN_004bfba0(IterForm*, int, int);
+    IterContainer* InventoryChanges_GetOriginalContainer();
+    int GetObjectInList(IterForm*, int, int);
     bool AdvanceInventoryIterator(IterState*, void**, int);
 };
 int __fastcall FNV_GetFormType(TESForm* pForm);
-struct FUN_004bf630
+struct DeleteIndexedPointerCollection_Class
 {
-    ~FUN_004bf630();
+    ~DeleteIndexedPointerCollection_Class();
 };
 struct TopicForm4d4
 {
-    int FUN_004bd570(unsigned int uiIndex);
+    int GetModObjectForSlot(unsigned int uiIndex);
 };
 struct TopicList4d4
 {
-    void FUN_005ae3d0(InventoryStackRecord*& pkItem);
+    void AddHead_005ae3d0(InventoryStackRecord*& pkItem);
 };
 struct InvExtra
 {
@@ -4595,9 +4595,9 @@ struct InvNode
     InvExtra* data;
     InvNode* next;
     InvNode();
-    InvExtra** FUN_006815c0();
-    InvNode* FUN_00726070();
-    void FUN_005ae3d0(InvExtra*&);
+    InvExtra** GetItem_Class_006815c0();
+    InvNode* BSstrcat_00726070();
+    void AddHead_005ae3d0(InvExtra*&);
 };
 struct InvEntry
 {
@@ -4606,9 +4606,9 @@ struct InvEntry
     void* object;
     InvEntry(void*, int);
     InvNode* Modelloader_GetReferencedThis();
-    void* FUN_0044ddc0();
-    int FUN_00726070();
-    void FUN_006ecd40(int);
+    void* GetFlags_0044ddc0_2();
+    int BSstrcat_00726070();
+    void Initialize_006ecd40(int);
 };
 struct InvArray
 {
@@ -4616,11 +4616,11 @@ struct InvArray
     int unk04;
     int unk08;
     int unk0c;
-    unsigned FUN_0044ddc0();
-    InvEntry*& FUN_00877a30(unsigned);
-    unsigned FUN_007cb2e0(InvEntry*&);
+    unsigned GetFlags_0044ddc0_2();
+    InvEntry*& NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned);
+    unsigned AddUninitialized(InvEntry*&);
 };
-float __cdecl FUN_0048ebc0(void*, bool);
+float __cdecl GetFormWeight(void*, bool);
 struct InvHost
 {
     int unk0000;
@@ -5969,10 +5969,10 @@ struct Transfer4c37C37Obj
     virtual void Pad3ec_249();
     virtual void Pad3ec_250();
     virtual void Vcall3ec(int a, int b, int c, int d);
-    Transfer4c37Cont14c* FUN_008d8520();
-    int FUN_008d6f30();
+    Transfer4c37Cont14c* BSShaderNoLightingProperty_GetBaseTexture();
+    int GetParentCell_008d6f30_2();
     void* BGSSaveFormBuffer_GetForm();
-    bool FUN_00440da0();
+    bool GetDisabled_00440da0_2();
     bool Actor_UnEquipObject(int a, int aiNumber, void* apExtra, int abForceUnequip, int abEquipCalling, int abPlayPickUpSounds);
     Transfer4c37MidObj* BSFile_GetDevice();
     int TESObjectREFR_GetOwner();
@@ -5990,7 +5990,7 @@ struct Transfer4c37Form4
 };
 struct Transfer4c37FirstObj
 {
-    void _ref_00905330(Transfer4c37Form4** pp);
+    void BSSimpleList_VATS_COMMAND_ref(Transfer4c37Form4** pp);
 };
 struct Transfer4c37Ret720
 {
@@ -6013,22 +6013,22 @@ struct Transfer4c37Obj20
     short ExtraDataList_GetCount();
     void ExtraDataList_RemoveOwnership();
     void* ExtraDataList_GetOwner();
-    bool FUN_004bca60();
+    bool IsEmpty();
 };
 struct Transfer4c37ItemObj;
 struct Transfer4c37EntryHeadS
 {
-    void _ref_00905330(Transfer4c37ItemObj** pp);
-    void FUN_005ae3d0(Transfer4c37Obj20** pp);
+    void BSSimpleList_VATS_COMMAND_ref(Transfer4c37ItemObj** pp);
+    void AddHead_005ae3d0(Transfer4c37Obj20** pp);
 };
 struct Transfer4c37Node84
 {
-    Transfer4c37ItemObj** FUN_006815c0();
-    Transfer4c37Node84* FUN_00726070();
+    Transfer4c37ItemObj** GetItem_Class_006815c0();
+    Transfer4c37Node84* BSstrcat_00726070();
 };
 unsigned char __cdecl TESContainer_IsGold(int a);
 unsigned char __cdecl Interface_IsMenuIDVisible(int a, int b);
-int __fastcall FUN_00401170(int a);
+int __fastcall GetFormType_00401170(int a);
 void* __cdecl FormHeap_Allocate(int a);
 struct Transfer4c37Obj96
 {
@@ -6038,7 +6038,7 @@ struct Transfer4c37Obj96
 };
 struct Transfer4c37CurHead
 {
-    void FUN_005ae3d0(void* pp);
+    void AddHead_005ae3d0(void* pp);
 };
 struct Transfer4c37MidObj
 {
@@ -6051,7 +6051,7 @@ struct Transfer4c37MidObj
 };
 struct Transfer4c37AuxObj
 {
-    int FUN_005f0cc0();
+    int TESActorBase_GetSex();
 };
 struct Transfer4c37ResObj
 {
@@ -6108,23 +6108,23 @@ struct Transfer4c37ResObj
     void TESObjectREFR_SetScale(float newscale);
     Transfer4c37MidObj* BSFile_GetDevice();
     int TESObjectREFR_GetMyOwner();
-    void FUN_00567ad0(void* a);
+    void SetOwner_Class(void* a);
     void* BGSSaveFormBuffer_GetForm();
 };
 struct Transfer4c37M68Obj
 {
-    int FUN_00546a40();
+    int GetOwner();
     unsigned char IsActorCellOwner(void* a);
 };
 struct Transfer4c37M00Obj
 {
-    bool FUN_008256d0();
+    bool IsEmpty_Class_008256d0();
 };
 struct Transfer4c37LogObj
 {
-    const char* FUN_004c69f0();
+    const char* GetString_004c69f0();
 };
-extern Transfer4c37LogObj DAT_011d31f8;
+extern Transfer4c37LogObj sCantRemoveWornItem;
 int __cdecl DispatchMessageToSink(const char*, int, const char*, int, float, int);
 void __cdecl Script_SetActionFlag(void* a, void* b, int c);
 struct Transfer4c37ItemObj
@@ -6135,31 +6135,31 @@ struct Transfer4c37ItemObj
     void* ExtraDataList_GetOwner();
     int ExtraDataList_GetReferencePointer();
     float ExtraDataList_GetScale();
-    bool FUN_00418750();
+    bool HasLeveledItem();
     Transfer4c37Ret720* ExtraDataList_GetLeveledItem();
     void* ExtraDataList_GetScript();
     void ExtraDataList_SetCount(int a);
     int ExtraDataList_RemoveLevelItemExtra();
     signed char GetExtraByteValue();
     virtual ~Transfer4c37ItemObj();
-    bool FUN_004bca60();
-    int FUN_0041b010(int a);
+    bool IsEmpty();
+    int RemoveWorn_Class(int a);
     void ExtraDataList_RemoveReferencePointer();
     void ExtraDataList_SetOwnership(void* a);
 };
 struct Transfer4c37EntryFirst
 {
-    Transfer4c37ItemObj** _ref_006815c0();
-    Transfer4c37EntryFirst* FUN_00726070();
+    Transfer4c37ItemObj** GetItem_ref_006815c0();
+    Transfer4c37EntryFirst* BSstrcat_00726070();
 };
 struct Transfer4c37Tail470
 {
-    void FUN_00470470();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 struct Transfer4c37ThisHead
 {
-    void FUN_00905820(InventoryStackRecord** pp);
-    void _ref_00905330(InventoryStackRecord** pp);
+    void AddTail_00905820(InventoryStackRecord** pp);
+    void BSSimpleList_VATS_COMMAND_ref(InventoryStackRecord** pp);
 };
 struct Transfer4c37D7Obj
 {
@@ -6242,11 +6242,11 @@ struct Transfer4c37ActorValueView
 };
 struct Transfer4c37Glob20
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern Transfer4c37Glob20 DAT_011cde20;
+extern Transfer4c37Glob20 fKarmaModStealing;
 int __cdecl TESActorBaseData_GetAlignmentForKarma(float a);
-int __cdecl FUN_00ec62c0(float a);
+int __cdecl Stamp_00ec62c0(float a);
 struct Transfer4c37FormFull
 {
     virtual void PadF_0();
@@ -6323,36 +6323,36 @@ struct Transfer4c37C37This
     float m08;
     float m0c;
     unsigned char m10;
-    TESContainer* FUN_004bffb0();
-    InventoryStackRecord* FUN_004bfba0(int a, int b, int c);
+    TESContainer* InventoryChanges_GetOriginalContainer();
+    InventoryStackRecord* GetObjectInList(int a, int b, int c);
     void SetInventorySlotExtraData(InventoryStackRecord* e, void* f, int v);
     Transfer4c37ResObj* InventoryChanges_DropItemIntoWorld(void* apRef, int apObject, int ainumber, int apCreatedRef, int apPoint, int apRotate);
     int kCreateReferenceCallAddr(Transfer4c37C37Obj* p0, int p1, unsigned char p2, int p3, Transfer4c37Form4* p4, unsigned char p5,
                      Transfer4c37C37Form* p6, int p7, int p8, unsigned char p9, unsigned char p10,
                      InventoryStackRecord* p11);
 };
-struct FUN_008c71b0
+struct ConstructChangeFlags_Class
 {
     unsigned int value;
-    FUN_008c71b0(unsigned int v);
-    FUN_008c71b0(const FUN_008c71b0& other);
+    ConstructChangeFlags_Class(unsigned int v);
+    ConstructChangeFlags_Class(const ConstructChangeFlags_Class& other);
 };
 struct LoadBuffer4160
 {
     virtual void Slot0();
     virtual int GetVersion();
-    void FUN_00428110(unsigned int* out);
+    void GetChangeFlags_00428110(unsigned int* out);
     void BGSLoadFormBuffer_GetOldChangeFlags(unsigned int* out);
-    void FUN_007037c0(int version);
-    void SetValue(FUN_008c71b0 flags);
+    void BGSMenuPacker_RecomputePacking(int version);
+    void SetValue(ConstructChangeFlags_Class flags);
     void SetValue(unsigned int flags);
-    void FUN_0086cf00(FUN_008c71b0 flags);
-    void FUN_0086cf00(unsigned int flags);
-    unsigned int FUN_00864a60();
+    void SetIcon(ConstructChangeFlags_Class flags);
+    void SetIcon(unsigned int flags);
+    unsigned int LoadVariableSizedValue();
 };
 struct ChangeList4160
 {
-    void FUN_005ae3d0(InventoryStackRecord** item);
+    void AddHead_005ae3d0(InventoryStackRecord** item);
 };
 struct Inventory4160
 {
@@ -6362,22 +6362,22 @@ struct Inventory4160
 extern const char g_inventoryChangesSourceFilename[];
 struct MoveFormInfo_ex : public MoveFormInfo
 {
-    bool FUN_00480af0(int, int, void*);
+    bool FillsBipedSlot(int, int, void*);
 };
 void* __cdecl GetFormAsBipedModelList(Weapon*);
-extern const char DAT_01020778[];
+extern const char g_inventoryChangesSourceFilename_01020778[];
 struct E4C5
 {
     int count;
     TESBoundObject* p4;
     TESBoundObject* p8;
-    int FUN_00726070();
+    int BSstrcat_00726070();
 };
 struct ENodeC5
 {
-    E4C5** FUN_006815c0();
-    bool FUN_008256d0();
-    ENodeC5* FUN_00726070();
+    E4C5** GetItem_Class_006815c0();
+    bool IsEmpty_Class_008256d0();
+    ENodeC5* BSstrcat_00726070();
 };
 struct MemHelperC5
 {
@@ -6391,13 +6391,13 @@ struct CItemC5
     int i4;
     int i8;
     CItemC5(TESBoundObject*, int);
-    int FUN_00726070();
+    int BSstrcat_00726070();
 };
 struct CTargetC5
 {
     ENodeC5* m_pFirstNode;
-    TESContainer* FUN_004bffb0();
-    CItemC5* FUN_004bfba0(TESBoundObject*, int, int);
+    TESContainer* InventoryChanges_GetOriginalContainer();
+    CItemC5* GetObjectInList(TESBoundObject*, int, int);
     void* InventoryChanges_GetBestFood();
 };
 struct ProcV6;
@@ -6468,7 +6468,7 @@ struct Actor6
     virtual void v062();
     virtual void v063();
     virtual bool v100();
-    ProcV6* FUN_008d8520();
+    ProcV6* BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct ProcV6
 {
@@ -6599,36 +6599,36 @@ struct ContObj6
 struct Node1_6;
 struct Cont6
 {
-    Node1_6* FUN_00717e50();
+    Node1_6* GetPosition_00717e50();
 };
 struct Node1_6
 {
-    ContObj6** FUN_006815c0();
-    Node1_6* FUN_00726070();
-    bool FUN_008256d0();
+    ContObj6** GetItem_Class_006815c0();
+    Node1_6* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 struct ItemCh6
 {
     void* pExtraList;
     int m_iCountChange;
     void* m_pItemObject;
-    int FUN_00726070();
+    int BSstrcat_00726070();
 };
 struct Node2_6
 {
-    ItemCh6** FUN_006815c0();
-    Node2_6* FUN_00726070();
-    bool FUN_008256d0();
+    ItemCh6** GetItem_Class_006815c0();
+    Node2_6* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 struct Item2_6
 {
-    int FUN_00726070();
-    int FUN_0044ddc0();
+    int BSstrcat_00726070();
+    int GetFlags_0044ddc0_2();
 };
 bool __cdecl MatchesObjectType(void* apForm, void* aeType);
 int __cdecl TESPackage_GetObjectTypeFromForm(void* apForm);
-int __fastcall FUN_0044ddc0(ItemCh6* p);
-namespace Rebuild004d0650 {
+int __fastcall GetFlags_0044ddc0_2(ItemCh6* p);
+namespace ItemChange_Rebuild {
 struct Object
 {
 };
@@ -6636,19 +6636,19 @@ struct Extra
 {
     bool ExtraDataList_IsExtraDefaultforContainer(int);
 };
-struct FUN_0096a2d0
+struct BSSimpleList_VATS_COMMAND_View
 {
     char data[8];
-    FUN_0096a2d0();
-    ~FUN_0096a2d0();
+    BSSimpleList_VATS_COMMAND_View();
+    ~BSSimpleList_VATS_COMMAND_View();
     static void* operator new(unsigned int);
     static void operator delete(void*);
-    unsigned FUN_005ae380();
-    Extra** FUN_006815c0();
-    FUN_0096a2d0* FUN_00726070();
-    void FUN_00905820(Extra* const&);
-    void FUN_005ae3d0(Extra**);
-    void* FUN_004702f0(unsigned);
+    unsigned srand_005ae380();
+    Extra** GetItem_Class_006815c0();
+    BSSimpleList_VATS_COMMAND_View* BSstrcat_00726070();
+    void AddTail_00905820(Extra* const&);
+    void AddHead_005ae3d0(Extra**);
+    void* scalar_deleting_dtor_Class(unsigned);
 };
 struct Entry
 {
@@ -6657,76 +6657,76 @@ struct Entry
 };
 struct Node
 {
-    Entry** FUN_006815c0();
-    Node* FUN_00726070();
-    bool FUN_008256d0();
+    Entry** GetItem_Class_006815c0();
+    Node* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 struct Container
 {
-    int FUN_00482a90(Object*);
-    Node* FUN_00717e50();
+    int GetObjectCount(Object*);
+    Node* GetPosition_00717e50();
 };
 struct Inventory
 {
-    InventoryStackRecord* FUN_004bfba0(Object*, int, int);
-    Container* FUN_004bffb0();
+    InventoryStackRecord* GetObjectInList(Object*, int, int);
+    Container* InventoryChanges_GetOriginalContainer();
     InventoryStackRecord* InventoryChanges_GetInventoryItem(Object*, int);
 };
 // @fnv 0x004d0650
-// src: XBOX_PDB 0x004d0650
+// src: XBOX_RETAIL_PDB 0x004d0650
 // pdb: InventoryChanges::GetInventoryItem | InventoryChanges.obj | retail, upstream name already matches, high
 // pdb params: apObject, aId
 // pdb locals: pitem, temp, iOriginalcount, pextra, plist, pObj, pList
 InventoryStackRecord* Inventory::InventoryChanges_GetInventoryItem(Object* object, int arg)
 {
-    InventoryStackRecord* source3 = FUN_004bfba0(object, 1, arg);
+    InventoryStackRecord* source3 = GetObjectInList(object, 1, arg);
     InventoryStackRecord* result2 = 0;
     if (source3)
     {
-        int count2 = FUN_004bffb0()->FUN_00482a90(object);
-        result2 = new InventoryStackRecord((TESBoundObject*)object, count2 + source3->FUN_00726070());
-        if (((FUN_0096a2d0*)source3->Modelloader_GetReferencedThis()) && ((FUN_0096a2d0*)source3->Modelloader_GetReferencedThis())->FUN_005ae380())
+        int count2 = InventoryChanges_GetOriginalContainer()->GetObjectCount(object);
+        result2 = new InventoryStackRecord((TESBoundObject*)object, count2 + source3->BSstrcat_00726070());
+        if (((BSSimpleList_VATS_COMMAND_View*)source3->Modelloader_GetReferencedThis()) && ((BSSimpleList_VATS_COMMAND_View*)source3->Modelloader_GetReferencedThis())->srand_005ae380())
         {
-            if (!((FUN_0096a2d0*)result2->Modelloader_GetReferencedThis()))
-                ((FUN_0096a2d0*&)result2->pExtraObjectList) = new FUN_0096a2d0;
-            Extra* extra7 = *((FUN_0096a2d0*)source3->Modelloader_GetReferencedThis())->FUN_006815c0();
+            if (!((BSSimpleList_VATS_COMMAND_View*)result2->Modelloader_GetReferencedThis()))
+                ((BSSimpleList_VATS_COMMAND_View*&)result2->pExtraObjectList) = new BSSimpleList_VATS_COMMAND_View;
+            Extra* extra7 = *((BSSimpleList_VATS_COMMAND_View*)source3->Modelloader_GetReferencedThis())->GetItem_Class_006815c0();
             if (extra7->ExtraDataList_IsExtraDefaultforContainer(0))
             {
-                FUN_0096a2d0* node5 = ((FUN_0096a2d0*)source3->Modelloader_GetReferencedThis());
-                while (node5 && *node5->FUN_006815c0())
+                BSSimpleList_VATS_COMMAND_View* node5 = ((BSSimpleList_VATS_COMMAND_View*)source3->Modelloader_GetReferencedThis());
+                while (node5 && *node5->GetItem_Class_006815c0())
                 {
-                    extra7 = *node5->FUN_006815c0();
-                    ((FUN_0096a2d0*&)result2->pExtraObjectList)->FUN_00905820(extra7);
-                    node5 = node5->FUN_00726070();
+                    extra7 = *node5->GetItem_Class_006815c0();
+                    ((BSSimpleList_VATS_COMMAND_View*&)result2->pExtraObjectList)->AddTail_00905820(extra7);
+                    node5 = node5->BSstrcat_00726070();
                 }
             }
             else
             {
-                ((FUN_0096a2d0*&)result2->pExtraObjectList)->FUN_005ae3d0(&extra7);
+                ((BSSimpleList_VATS_COMMAND_View*&)result2->pExtraObjectList)->AddHead_005ae3d0(&extra7);
             }
         }
         else
         {
-            if (((FUN_0096a2d0*)result2->Modelloader_GetReferencedThis()))
+            if (((BSSimpleList_VATS_COMMAND_View*)result2->Modelloader_GetReferencedThis()))
             {
-                delete ((FUN_0096a2d0*&)result2->pExtraObjectList);
-                ((FUN_0096a2d0*&)result2->pExtraObjectList) = 0;
+                delete ((BSSimpleList_VATS_COMMAND_View*&)result2->pExtraObjectList);
+                ((BSSimpleList_VATS_COMMAND_View*&)result2->pExtraObjectList) = 0;
             }
         }
     }
     else
     {
-        Node* base6 = FUN_004bffb0()->FUN_00717e50();
+        Node* base6 = InventoryChanges_GetOriginalContainer()->GetPosition_00717e50();
         Object* form2 = 0;
-        while (base6 && !base6->FUN_008256d0())
+        while (base6 && !base6->IsEmpty_Class_008256d0())
         {
-            form2 = (*base6->FUN_006815c0())->form;
+            form2 = (*base6->GetItem_Class_006815c0())->form;
             if (form2 == object)
             {
-                result2 = new InventoryStackRecord((TESBoundObject*)object, (*base6->FUN_006815c0())->count);
+                result2 = new InventoryStackRecord((TESBoundObject*)object, (*base6->GetItem_Class_006815c0())->count);
                 break;
             }
-            base6 = base6->FUN_00726070();
+            base6 = base6->BSstrcat_00726070();
         }
     }
     return result2;
@@ -6734,9 +6734,9 @@ InventoryStackRecord* Inventory::InventoryChanges_GetInventoryItem(Object* objec
 }
 struct InventoryScanNode
 {
-    InventoryStackRecord** FUN_006815c0();
-    InventoryScanNode* FUN_00726070();
-    bool FUN_008256d0();
+    InventoryStackRecord** GetItem_Class_006815c0();
+    InventoryScanNode* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 struct InventoryScanExtra : ExtraDataList
 {
@@ -6744,74 +6744,74 @@ struct InventoryScanExtra : ExtraDataList
 };
 // 0x004d2480  /MT /Od /Oy- /GS /EHsc /Gy
 // thiscall, 1 stack arg (ret 4) -> bool.  SEH from AutoMemHelper local.
-extern BSSpinLockUnlock_inventorychanges_ctxr_variant g_011c64e0;
+extern BSSpinLockUnlock_inventorychanges_ctxr_variant g_kInventoryRunScriptsLock;
 extern const char g_inventoryChangesSourceFilename[];
-struct Sh00568bb0
+struct TESObjectREFR_SetExtra_Sh
 {
     void TESObjectREFR_SetExtra(void* p);
 };
-struct Sh00575690
+struct TESObjectREFR_Sh
 {
     void TESObjectREFR_SetObjectReference(void* p);
 };
-struct Sh005d43c0
+struct BSFile_Sh
 {
     void* BSFile_GetDevice();
 };
-struct Sh00419f80
+struct SetScriptLocals_Sh
 {
     void ExtraDataList_SetScriptLocals(void* p);
 };
-struct Sh00411fd0
+struct ExtraDataList_Sh
 {
     void ExtraDataList_RemoveAllCopyableExtra(void* p);
 };
-struct Sh00418830
+struct GetScriptLocals_Sh
 {
     void* ExtraDataList_GetScriptLocals();
 };
-struct Sh00418800
+struct GetScript_Sh
 {
     void* ExtraDataList_GetScript();
 };
-struct Sh005ac1e0
+struct Script_Sh
 {
-    bool FUN_005ac1e0(void* a, void* b, void* c, bool d);
+    bool Script_Run(void* a, void* b, void* c, bool d);
 };
-struct Sh0087ce80
+struct TESWorldSpace_SetClimate_Sh
 {
     void TESWorldSpace_SetClimate(void* p);
 };
-struct Sh00436aa0
+struct GetAddTopicList_Sh
 {
-    void* FUN_00436aa0();
+    void* GetAddTopicList_00436aa0();
 };
-struct Sh0049eea0
+struct TESObjectREFR_SetLocationOnReferenceSimple_Sh
 {
     void TESObjectREFR_SetLocationOnReferenceSimple(const void* p);
 };
-struct Sh004013e0
+struct IsFormInitialized_Sh
 {
     bool GetInitialized() const;
 };
-class FUN_008515f0
+class DeleteSaveLoadFileEntry_Class
 {
   public:
     int a;
-    ~FUN_008515f0();
+    ~DeleteSaveLoadFileEntry_Class();
 };
 class ListZ
 {
   public:
-    void RemoveMatchingItem(FUN_008515f0**);
-    int FUN_005ae380();
+    void RemoveMatchingItem(DeleteSaveLoadFileEntry_Class**);
+    int srand_005ae380();
 };
 class Holder
 {
   public:
     ListZ* m0;
     int m4;
-    void RemoveAndDelete(FUN_008515f0* p);
+    void RemoveAndDelete(DeleteSaveLoadFileEntry_Class* p);
 };
 namespace charge4bd {
 struct C4Enchant
@@ -6822,7 +6822,7 @@ struct C4Node
 {
     C4Enchant* pItem;
     C4Node* pNext;
-    C4Enchant** FUN_006815c0();
+    C4Enchant** GetItem_Class_006815c0();
 };
 struct C4Entry
 {
@@ -6839,14 +6839,14 @@ struct XExtra17;
 struct XExtra17;
 struct XNodeE17
 {
-    XExtra17** _ref_006815c0();
-    XNodeE17* _ref_00726070();
-    bool _ref_008256d0();
-    void _ref_00905330(XExtra17**);
+    XExtra17** GetItem_ref_006815c0();
+    XNodeE17* BSstrcat_00726070_2();
+    bool IsEmpty_008256d0();
+    void BSSimpleList_VATS_COMMAND_ref(XExtra17**);
 };
 struct XNodeC17
 {
-    void _ref_00905330(InventoryStackRecord**);
+    void BSSimpleList_VATS_COMMAND_ref(InventoryStackRecord**);
 };
 struct XDism17Part17
 {
@@ -6857,7 +6857,7 @@ struct XDism17Arr17
 {
     void* a;
     void* b;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
 };
 struct XDism17
 {
@@ -6881,15 +6881,15 @@ struct XExtra17
     int BaseExtraList_ItemsInList();
     char GetExtraByteValue();
     void ExtraDataList_SetCount(short);
-    bool FUN_004bca60();
+    bool IsEmpty();
     bool ExtraDataList_CompareListForContainer(XExtra17*, int, bool);
     short ExtraDataList_GetCount();
     void SetHotKey(unsigned char);
-    XDism17* FUN_0042e8c0();
+    XDism17* GetDismemberedLimbs_0042e8c0();
 };
 struct XChange17
 {
-    int _ref_00726070();
+    int BSstrcat_00726070_2();
     int ItemChange_GetExtraTotalCount(bool);
     void* Modelloader_GetReferencedThis();
     ~XChange17();
@@ -6900,8 +6900,8 @@ struct XBiped17
 };
 struct XBiped17Sub17
 {
-    bool FUN_00480d10();
-    bool FUN_004c0bd0();
+    bool IsPowerArmor();
+    bool GetIsHeavyArmor();
 };
 struct XArmor17
 {
@@ -6911,7 +6911,7 @@ struct XArmor17
 };
 struct XFound17
 {
-    int FUN_0044ddc0();
+    int GetFlags_0044ddc0_2();
 };
 struct XTQ17
 {
@@ -6919,13 +6919,13 @@ struct XTQ17
 };
 struct XRefr17
 {
-    void FUN_00571b50();
+    void TESObjectREFR_RemoveWeapon();
     void* TESObjectREFR_Get3D();
     void Actor_InitLightingPropertyPtr(void*);
 };
 struct XForm17
 {
-    bool FUN_00483710();
+    bool DoIdle_Class();
 };
 struct XNPC17
 {
@@ -6933,21 +6933,21 @@ struct XNPC17
 };
 struct XListObj17
 {
-    void FUN_00470470();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 struct XInv17
 {
     XNodeC17* pList;
     XActor17* pRef;
-    InventoryStackRecord* FUN_004bfba0(unsigned int, int, int);
-    TESContainer* FUN_004bffb0();
+    InventoryStackRecord* GetObjectInList(unsigned int, int, int);
+    TESContainer* InventoryChanges_GetOriginalContainer();
 };
 void __fastcall InventoryChanges_ResetCachedWeights(InventoryChanges*);
-int __fastcall FUN_00401170(unsigned int);
-XBiped17* __cdecl FUN_00480db0(unsigned int);
+int __fastcall GetFormType_00401170(unsigned int);
+XBiped17* __cdecl TESBipedModelForm_GetFormAsBipedModel(unsigned int);
 bool __fastcall TESObjectWEAP_IsThrownWeapon(TESObjectWEAP*);
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
-extern XExtra17* DAT_011c6448;
+extern XExtra17* g_pInventoryExtraData;
 struct XProcess17
 {
     virtual void v0();
@@ -7538,10 +7538,10 @@ struct XActor17
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40,
         unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64;
     XProcess17* process;
-    XProcess17* FUN_008d8520();
+    XProcess17* BSShaderNoLightingProperty_GetBaseTexture();
     XExtra17* BSFile_GetDevice();
-    void FUN_00571b50();
-    void FUN_00483710();
+    void TESObjectREFR_RemoveWeapon();
+    void DoIdle_Class();
     void* TESObjectREFR_Get3D();
     void Actor_InitLightingPropertyPtr(void*);
     void SetField1F0(void*);
@@ -7551,12 +7551,12 @@ struct XHost17
     bool InventoryChanges_RemoveWorn(bool*, unsigned int, int, XActor17*, ExtraDataList*, bool, bool, InventoryStackRecord*, bool*);
 };
 
-extern float DAT_010162c0;
-extern const char DAT_0101c178[];
-extern const char DAT_01012058[];
-extern const char DAT_0101dcc4[];
-extern const char DAT_010207c0[];
-extern const char DAT_010208e0[];
+extern float kFloat_2_010162c0;
+extern const char kCountAndItemNameFormat[];
+extern const char kItemNameFormat[];
+extern const char kModelPathFormat[];
+extern const char str_InterfaceIcons[];
+extern const char str_InterfaceIconsMessageIconsGlow[];
 
 struct MoveActorExt : MoveOwner
 {
@@ -7574,33 +7574,33 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* apRef, TESObjectREFR* ap
     InventoryStackRecord* item = 0;
     TESBoundObject* form = 0;
     MoveItemNode* itemNode = (MoveItemNode*)pListofChanges;
-    while (itemNode && !itemNode->FUN_008256d0())
+    while (itemNode && !itemNode->IsEmpty_Class_008256d0())
     {
 
-        MoveItemNode* savedItemNext = itemNode->FUN_00726070();
-        item = *itemNode->FUN_006815c0();
+        MoveItemNode* savedItemNext = itemNode->BSstrcat_00726070();
+        item = *itemNode->GetItem_Class_006815c0();
         bool restartItems = false;
 
-        if (item && item->FUN_00726070() > 0 && !((MoveForm*)item->FUN_0044ddc0())->IsQuestItem())
+        if (item && item->BSstrcat_00726070() > 0 && !((MoveForm*)item->GetFlags_0044ddc0_2())->IsQuestItem())
         {
             MoveExtraNode* pExtra = ((MoveExtraNode*)item->Modelloader_GetReferencedThis());
-            form = item->FUN_0044ddc0();
+            form = item->GetFlags_0044ddc0_2();
             MoveOwner* actor = 0;
             if (((MoveOwner*)apStolenContainer)->IsActor())
                 actor = (MoveOwner*)apStolenContainer;
-            if (pExtra && *pExtra->FUN_006815c0())
+            if (pExtra && *pExtra->GetItem_Class_006815c0())
             {
-                while (pExtra && *pExtra->FUN_006815c0() && !restartItems)
+                while (pExtra && *pExtra->GetItem_Class_006815c0() && !restartItems)
                 {
-                    MoveExtraNode* savedExtraNext2 = pExtra->FUN_00726070();
-                    MoveExtra* extra = *pExtra->FUN_006815c0();
+                    MoveExtraNode* savedExtraNext2 = pExtra->BSstrcat_00726070();
+                    MoveExtra* extra = *pExtra->GetItem_Class_006815c0();
                     bool restartExtras = false;
                     MoveForm* original4 = (MoveForm*)extra->ExtraDataList_GetOwner();
                     MoveForm* baseExtraA = 0;
                     MoveForm* modExtra_2 = 0;
                     if (original4)
                     {
-                        if (original4->FUN_00401170() == 8)
+                        if (original4->GetFormType_00401170() == 8)
                             modExtra_2 = original4;
                         else
                             baseExtraA = original4;
@@ -7615,7 +7615,7 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* apRef, TESObjectREFR* ap
                              ((MoveActorExt*)actor)->Actor_IsInFaction(modExtra_2)))
                         {
 
-                            if (((MoveExtraNode*)item->Modelloader_GetReferencedThis())->FUN_005ae380() <= 1)
+                            if (((MoveExtraNode*)item->Modelloader_GetReferencedThis())->srand_005ae380() <= 1)
                                 restartItems = true;
                             else
                                 restartExtras = true;
@@ -7626,20 +7626,20 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* apRef, TESObjectREFR* ap
                                 int copies = extra->ExtraDataList_GetCount();
                                 if (copies > 1)
                                 {
-                                    BSStringT_char_SPrintF(&formattedItem, DAT_0101c178, copies, TESFullName_GetFullName(form),
-                                                 moveVerb_r004cb5f0.FUN_00403df0(),
-                                                 movePlural_r004cb5f0.FUN_00403df0());
+                                    BSStringT_char_SPrintF(&formattedItem, kCountAndItemNameFormat, copies, TESFullName_GetFullName(form),
+                                                 InventoryChanges_RemoveStolenItems.String_00403df0(),
+                                                 RemoveStolenItems_004cb5f0.String_00403df0());
                                 }
                                 else
                                 {
-                                    BSStringT_char_SPrintF(&formattedItem, DAT_01012058, TESFullName_GetFullName(form),
-                                                 movePlural_r004cb5f0.FUN_00403df0());
+                                    BSStringT_char_SPrintF(&formattedItem, kItemNameFormat, TESFullName_GetFullName(form),
+                                                 RemoveStolenItems_004cb5f0.String_00403df0());
                                 }
                                 char message4[260];
-                                BSsprintf(message4, 260, DAT_0101dcc4, DAT_010207c0,
+                                BSsprintf(message4, 260, kModelPathFormat, str_InterfaceIcons,
                                              TESTexture_GetTextureName(form, inventoryPlayer));
-                                DispatchMessageToSink(formattedItem.String(), 0, DAT_010208e0,
-                                                      inventoryPlayer->Actor_GetPickUpSoundName(form, false, false), DAT_010162c0,
+                                DispatchMessageToSink(formattedItem.String(), 0, str_InterfaceIconsMessageIconsGlow,
+                                                      inventoryPlayer->Actor_GetPickUpSoundName(form, false, false), kFloat_2_010162c0,
                                                       0);
                             }
                             RemoveItem(apRef, form, false, extra->ExtraDataList_GetCount(), (ExtraDataList*)extra, 0, apStolenContainer, 0, 0, true,
@@ -7659,13 +7659,13 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* apRef, TESObjectREFR* ap
                     }
                     else
                     {
-                        if (savedExtraNext2 != pExtra->FUN_00726070())
+                        if (savedExtraNext2 != pExtra->BSstrcat_00726070())
                             pExtra = ((MoveExtraNode*)item->Modelloader_GetReferencedThis());
                         else
                             pExtra = savedExtraNext2;
                         if (!pExtra)
                         {
-                            if (savedItemNext != itemNode->FUN_00726070())
+                            if (savedItemNext != itemNode->BSstrcat_00726070())
                                 itemNode = (MoveItemNode*)pListofChanges;
                             else
                                 itemNode = savedItemNext;
@@ -7675,7 +7675,7 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* apRef, TESObjectREFR* ap
             }
             else
             {
-                if (savedItemNext != itemNode->FUN_00726070())
+                if (savedItemNext != itemNode->BSstrcat_00726070())
                     itemNode = (MoveItemNode*)pListofChanges;
                 else
                     itemNode = savedItemNext;
@@ -7683,7 +7683,7 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* apRef, TESObjectREFR* ap
         }
         else
         {
-            if (savedItemNext != itemNode->FUN_00726070())
+            if (savedItemNext != itemNode->BSstrcat_00726070())
                 itemNode = (MoveItemNode*)pListofChanges;
             else
                 itemNode = savedItemNext;

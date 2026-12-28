@@ -6,12 +6,12 @@
 #include "../../include/NiPoint3.h"
 #include "../../include/Setting.h"
 
-struct FUN_00c5b5a0_cls
+struct BSPortalGraph_View
 {
     int __thiscall BSPortalGraph_GetAlwaysRenderAt(int i);
 };
-extern "C" char DAT_01203144, DAT_01203150, DAT_011f9426, DAT_011f9434, DAT_01016264, DAT_01023128, DAT_01070c80,
-    DAT_01070c70;
+extern "C" char fNearDistance, fDefaultFOV, xg_b_11f9426, xg_i_11f9434, kFloat_0p75_01016264, kDouble_0p0174533, kDouble_0p15,
+    str_Surgery3DCamera;
 struct Rect2180
 {
     float x[4];
@@ -26,7 +26,7 @@ struct Frustum2180
 struct Update2180
 {
     int data[3];
-    void FUN_0043d410(float, bool, bool);
+    void UpdateObjectLighting_Class(float, bool, bool);
 };
 struct String2180
 {
@@ -106,15 +106,15 @@ Provider2180* Main_GetWorldSceneGraph();
 int Renderer_GetScreenHeight();
 int Renderer_GetScreenWidth();
 float tan_0057dd70(float);
-struct FUN_00a712f0
+struct NiCamera_View
 {
     int bytes[0x114 / 4];
     static void* operator new(unsigned int);
     static void operator delete(void*, unsigned int);
-    FUN_00a712f0();
-    void FUN_00712e60(const Rect2180&);
+    NiCamera_View();
+    void SetPortA(const Rect2180&);
     void NiCamera_SetMaxFarNearRatio(float);
-    void FUN_00a6faf0(const Frustum2180&);
+    void UpdateViewFrustum_00a6faf0(const Frustum2180&);
     void SetLookAt(const NiPoint3&, const NiPoint3&);
     void NiCamera_SetMinNearPlaneDist(float);
     void NiAVObject_Update(const Update2180&);
@@ -122,9 +122,9 @@ struct FUN_00a712f0
 };
 struct Target2180
 {
-    FUN_00a712f0* BlackJackMenu_SetupCamera();
+    NiCamera_View* BlackJackMenu_SetupCamera();
 };
-extern "C" int __cdecl strncmp_r006056f0(const char*, const char*, unsigned int);
+extern "C" int __cdecl FixNPCNormals(const char*, const char*, unsigned int);
 
 struct UpdateObject;
 struct UpdateList
@@ -133,7 +133,7 @@ struct UpdateList
     unsigned buffer;
     unsigned size;
     unsigned capacity;
-    void FUN_0096a610(const unsigned&);
+    void AddFirstEmpty(const unsigned&);
     void NiTObjectArray_NiPointer_NiTexture_Add(const struct LocalNodePtr&);
 };
 struct LocalNodePtr
@@ -297,27 +297,27 @@ struct UpdateObject
     virtual UpdateObject* GetRoot();
     UpdateObject* NiNode_GetAtChecked(unsigned);
     unsigned NiNode_GetChildCount();
-    UpdateObject* FUN_0043b4a0(unsigned);
-    unsigned FUN_00a59d30(unsigned);
-    UpdateObject* FUN_00413f40();
-    const char* FUN_0043b1b0();
+    UpdateObject* NiNode_GetAt(unsigned);
+    unsigned NiAVObject_GetProperty(unsigned);
+    UpdateObject* GetName_Class();
+    const char* BSstrnicmp();
     UpdateObject* GetBackTexture();
-    bool FUN_008256d0();
-    unsigned* FUN_006815c0();
-    unsigned GetHeadPartModel_00613970(unsigned, unsigned);
+    bool IsEmpty_Class_008256d0();
+    unsigned* GetItem_Class_006815c0();
+    unsigned GetHeadModel_00613970(unsigned, unsigned);
     unsigned GetBodyPartTexture(unsigned, unsigned);
 };
 struct NodePointer
 {
     UpdateObject* root;
-    NodePointer& FUN_0066b0d0(UpdateObject*);
+    NodePointer& Reset_Class_0066b0d0(UpdateObject*);
     UpdateObject* Modelloader_GetReferencedThis();
 };
 struct RefList
 {
     UpdateObject* item;
     RefList* next;
-    UpdateObject* FUN_00726070();
+    UpdateObject* BSstrcat_00726070();
 };
 struct UpdateOwner
 {
@@ -435,39 +435,39 @@ struct UpdateOwner
     unsigned unknown1C0;
     NodePointer previous;
     NodePointer current;
-    unsigned FUN_00603b50();
+    unsigned TESNPC_GetHair();
     float GetHairLength();
-    unsigned FUN_00602150();
-    unsigned FUN_005f0cc0();
+    unsigned GetAnimation();
+    unsigned TESActorBase_GetSex();
     unsigned TESDataHandler_GetRegionList();
-    void FUN_00603ad0(UpdatePacket&);
+    void GetFaceCoord(UpdatePacket&);
     void CreatePartTexture(unsigned, LocalNodePtr&);
     void TESNPC_FixNPCNormals(UpdateObject* apRef);
 };
-bool FUN_00605d20();
+bool GetFixNormals();
 const void* TESRace_GetHeadPartNodeName(unsigned);
 bool General_bFaceGenTexturing_Get();
 UpdateObject* BSUtilities_GetObjectByName(UpdateObject*, const void*);
 UpdateObject* NiObject_DynamicCast(void*, unsigned);
 bool FixNormals(UpdateObject*, UpdateObject*, float, bool, unsigned);
 void BSFaceGenManager_PrepareHeadForShaders(UpdateObject*, UpdatePacket&);
-extern unsigned DAT_0101f5f8;
+extern unsigned str_UpperBody;
 extern unsigned NiMaterialProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a5c (old: DAT_011f4a5c/g_011f4a5c)
-extern char DAT_0104a7bc;
-extern float DAT_01016248;
-extern "C" int __cdecl strncmp_r006056f0(const char*, const char*, unsigned);
+extern char str_Skin;
+extern float kFloat_0p5_01016248;
+extern "C" int __cdecl FixNPCNormals(const char*, const char*, unsigned);
 // @fnv 0x006056f0
-// src: COMMUNITY 0x006056f0
+// src: XBOX_RETAIL_PDB 0x006056f0
 // pdb: TESNPC::FixNPCNormals | TESNPC.obj | retail, string-set bridge, high
 // pdb params: apRef
 // pdb locals: pface, ichildren, phead, pnode, pshape, pobj, pmat, pupperbody, pprop, ptemp, i, npcdata, ipart, spTempTexture
 void UpdateOwner::TESNPC_FixNPCNormals(UpdateObject* apRef)
 {
-    if (!apRef || !FUN_00605d20())
+    if (!apRef || !GetFixNormals())
         return;
     UpdateObject* rootNode = apRef->GetRoot();
     unsigned entry = 0;
-    UpdateObject* currentNode = current.FUN_0066b0d0(apRef->GetRenderNode(0)).Modelloader_GetReferencedThis();
+    UpdateObject* currentNode = current.Reset_Class_0066b0d0(apRef->GetRenderNode(0)).Modelloader_GetReferencedThis();
     UpdateObject* found = BSUtilities_GetObjectByName(rootNode, TESRace_GetHeadPartNodeName(0));
     UpdateObject* node = found ? found->GetNode() : 0;
     if (!node || !currentNode)
@@ -479,7 +479,7 @@ void UpdateOwner::TESNPC_FixNPCNormals(UpdateObject* apRef)
     UpdateObject* key;
     if (!currentNode->IsReady())
     {
-        found = BSUtilities_GetObjectByName(rootNode, &DAT_0101f5f8);
+        found = BSUtilities_GetObjectByName(rootNode, &str_UpperBody);
         if (found)
         {
             nested = found->GetList();
@@ -494,15 +494,15 @@ void UpdateOwner::TESNPC_FixNPCNormals(UpdateObject* apRef)
                         entry = list->NiNode_GetChildCount();
                         for (unsigned i = 0; i < entry; i++)
                         {
-                            found = list->FUN_0043b4a0(i);
+                            found = list->NiNode_GetAt(i);
                             root = found ? found->GetNode() : 0;
                             if (root)
                             {
-                                count = root->FUN_00a59d30(2);
+                                count = root->NiAVObject_GetProperty(2);
                                 key = NiObject_DynamicCast(&NiMaterialProperty_ms_RTTI, count);
-                                if (key && !strncmp_r006056f0(key->FUN_00413f40()->FUN_0043b1b0(), &DAT_0104a7bc, 4))
+                                if (key && !FixNPCNormals(key->GetName_Class()->BSstrnicmp(), &str_Skin, 4))
                                 {
-                                    if (FixNormals(root, node, DAT_01016248, true, 0))
+                                    if (FixNormals(root, node, kFloat_0p5_01016248, true, 0))
                                     {
                                         currentNode->SetReady(true);
                                         break;
@@ -517,15 +517,15 @@ void UpdateOwner::TESNPC_FixNPCNormals(UpdateObject* apRef)
                     entry = nested->NiNode_GetChildCount();
                     for (unsigned j = 0; j < entry; j++)
                     {
-                        found = nested->FUN_0043b4a0(j);
+                        found = nested->NiNode_GetAt(j);
                         root = found ? found->GetNode() : 0;
                         if (root)
                         {
-                            count = root->FUN_00a59d30(2);
+                            count = root->NiAVObject_GetProperty(2);
                             key = NiObject_DynamicCast(&NiMaterialProperty_ms_RTTI, count);
-                            if (key && !strncmp_r006056f0(key->FUN_00413f40()->FUN_0043b1b0(), &DAT_0104a7bc, 4))
+                            if (key && !FixNPCNormals(key->GetName_Class()->BSstrnicmp(), &str_Skin, 4))
                             {
-                                if (FixNormals(root, node, DAT_01016248, true, 0))
+                                if (FixNormals(root, node, kFloat_0p5_01016248, true, 0))
                                 {
                                     currentNode->SetReady(true);
                                     break;
@@ -537,25 +537,25 @@ void UpdateOwner::TESNPC_FixNPCNormals(UpdateObject* apRef)
             }
         }
     }
-    if (references.FUN_00726070())
+    if (references.BSstrcat_00726070())
     {
         UpdatePacket packet;
-        packet.identity = FUN_00603b50();
+        packet.identity = TESNPC_GetHair();
         packet.weight = GetHairLength();
-        packet.flags = FUN_00602150();
-        packet.sex = FUN_005f0cc0();
+        packet.flags = GetAnimation();
+        packet.sex = TESActorBase_GetSex();
         packet.region = TESDataHandler_GetRegionList();
-        FUN_00603ad0(packet);
-        if (!packet.flags && references.FUN_00726070()->GetBackTexture() &&
-            !references.FUN_00726070()->GetBackTexture()->FUN_008256d0())
-            packet.flags = *references.FUN_00726070()->GetBackTexture()->FUN_006815c0();
+        GetFaceCoord(packet);
+        if (!packet.flags && references.BSstrcat_00726070()->GetBackTexture() &&
+            !references.BSstrcat_00726070()->GetBackTexture()->IsEmpty_Class_008256d0())
+            packet.flags = *references.BSstrcat_00726070()->GetBackTexture()->GetItem_Class_006815c0();
         for (unsigned k = 0; k < 8; k++)
         {
-            packet.primary.FUN_0096a610(references.FUN_00726070()->GetHeadPartModel_00613970(FUN_005f0cc0(), k));
-            packet.secondary.FUN_0096a610(references.FUN_00726070()->GetBodyPartTexture(FUN_005f0cc0(), k));
-            references.FUN_00726070();
-            packet.names.FUN_0096a610((unsigned)TESRace_GetHeadPartNodeName(k));
-            references.FUN_00726070();
+            packet.primary.AddFirstEmpty(references.BSstrcat_00726070()->GetHeadModel_00613970(TESActorBase_GetSex(), k));
+            packet.secondary.AddFirstEmpty(references.BSstrcat_00726070()->GetBodyPartTexture(TESActorBase_GetSex(), k));
+            references.BSstrcat_00726070();
+            packet.names.AddFirstEmpty((unsigned)TESRace_GetHeadPartNodeName(k));
+            references.BSstrcat_00726070();
             if (General_bFaceGenTexturing_Get())
             {
                 LocalNodePtr ptr(0);
@@ -563,7 +563,7 @@ void UpdateOwner::TESNPC_FixNPCNormals(UpdateObject* apRef)
                 packet.nodes.NiTObjectArray_NiPointer_NiTexture_Add(ptr);
             }
         }
-        references.FUN_00726070();
+        references.BSstrcat_00726070();
         packet.enabled = General_bFaceGenTexturing_Get();
         BSFaceGenManager_PrepareHeadForShaders(previous.Modelloader_GetReferencedThis(), packet);
         BSFaceGenManager_PrepareHeadForShaders(current.Modelloader_GetReferencedThis(), packet);

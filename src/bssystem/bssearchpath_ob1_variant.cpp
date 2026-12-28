@@ -9,60 +9,60 @@
 #include "../../include/BSSearchPath.h"
 #include "../../include/NiSearchPath.h"
 
-struct FUN_00b01c40_shell
+struct SetByteAt45_Class
 {
     void SetByteAt45(unsigned char u8);
 };
-struct FUN_00b01c70_shell
+struct BSWin32FileCache_ParseCachedFileList_Class
 {
     int __thiscall BSWin32FileCache_ParseCachedFileList(int a, int b);
 };
-struct FUN_00b01c80_shell
+struct BSWin32FileCache_BeginFileCaching_Class
 {
     void BSWin32FileCache_BeginFileCaching(int a1);
 };
-struct FUN_00b01ca0_shell
+struct BSWin32FileCache_GetCachedFileName_Class
 {
     void BSWin32FileCache_GetCachedFileName(int a, int b);
 };
-struct FUN_00b01cb0_shell
+struct BSWin32FileCache_CacheFile_Class
 {
     bool BSWin32FileCache_CacheFile(int arg1);
 };
-struct FUN_00b01cc0_shell
+struct BSWin32FileCache_SetPriority_Class
 {
     void __thiscall BSWin32FileCache_SetPriority(int);
 };
-struct FUN_00b01cd0_shell
+struct BSWin32FileCache_CalculatePriority_Class
 {
     void BSWin32FileCache_CalculatePriority();
 };
-struct FUN_00b01ce0_shell
+struct BSWin32FileCache_OutputCacheDriveListing_Class
 {
     void __thiscall BSWin32FileCache_OutputCacheDriveListing(int);
 };
-struct FUN_00b01cf0_shell
+struct BSWin32FileCache_WaitForFileCachingToFinish_Class
 {
     void BSWin32FileCache_WaitForFileCachingToFinish(float a, float b, float c, float d);
 };
-struct FUN_00b01d10_shell
+struct BSWin32FileCache_RunConsistencyCheck_Class
 {
     bool __thiscall BSWin32FileCache_RunConsistencyCheck(int a);
 };
-struct FUN_00b01c60_shell
+struct BSWin32FileCache_Shutdown_Class
 {
     void BSWin32FileCache_Shutdown();
 };
-struct FUN_00b01d00_shell
+struct BSWin32FileCache_WaitDuringLoadingScreen_Class
 {
     void __thiscall BSWin32FileCache_WaitDuringLoadingScreen();
 };
-struct S_00b01d20_MemoryManager
+struct DestroyFileCache_MemoryManager
 {
     void Deallocate(void* p);
 };
-extern S_00b01d20_MemoryManager g_00b01d20_MemoryManager;
-int __cdecl FUN_00ec65a6(char* dst, unsigned int size, const char* src);
+extern DestroyFileCache_MemoryManager DestroyFileCache_MemoryManager_00b01d20;
+int __cdecl _strcpy_s_00ec65a6(char* dst, unsigned int size, const char* src);
 
 struct MemMgrSP
 {
@@ -76,7 +76,7 @@ inline void* BSSearchPath::operator new(unsigned int uiSize)
 }
 
 // @fnv 0x00b013f0
-// src: COMMUNITY 0x00b013f0
+// src: XBOX_RETAIL_PDB 0x00b013f0
 // pdb: BSSearchPath::GetBSSearchPath | BSSearchPath.obj | retail, upstream name already matches, high
 void* BSSearchPath_GetBSSearchPath()
 {

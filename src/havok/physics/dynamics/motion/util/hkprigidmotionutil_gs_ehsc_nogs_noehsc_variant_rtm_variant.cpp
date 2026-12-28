@@ -39,15 +39,15 @@ static __forceinline float StepReleaseFitscalarCopy(float f)
     return f;
 }
 
-extern const LocalM128 DAT_01017d10;
-extern const LocalM128 DAT_010cbf80;
-extern const LocalM128 DAT_01268370;
-extern const float DAT_010c7948[256];
-extern const double DAT_01011588;
-extern const double DAT_010ce4b0;
-extern const double DAT_0106b9e8;
-extern const double DAT_0101ff40;
-extern const float DAT_010177e8;
+extern const LocalM128 absMask_01017d10;
+extern const LocalM128 kReleaseVelocityLimit;
+extern const LocalM128 g_kIdentityTransformC8C;
+extern const float g_afByteToFloatTable[256];
+extern const double kDouble_0p5_01011588;
+extern const double kDouble_0p405285;
+extern const double kDouble_0p9;
+extern const double kDouble_3p14159;
+extern const float kFloat_0p9_010177e8;
 
 struct __declspec(align(16)) StepReleaseFitQuaternion
 {
@@ -130,8 +130,8 @@ struct StepReleaseFitStepArgs
 };
 static __forceinline bool StepReleaseFitcheckVelocities(StepReleaseFitMotion* motion)
 {
-    LocalM128 limit = DAT_010cbf80;
-    LocalM128 mask = DAT_01017d10;
+    LocalM128 limit = kReleaseVelocityLimit;
+    LocalM128 mask = absMask_01017d10;
     LocalM128 linear = motion->linearVelocity;
     LocalM128 angular = motion->angularVelocity;
     LocalM128 absLinear = _mm_and_ps(linear, mask);
@@ -160,12 +160,12 @@ static __forceinline void StepReleaseFitadvanceMotion(StepReleaseFitStateArgumen
     previous.iw = state.rotation1.iw;
     *(LocalM128*)&state.rotation0 = *(LocalM128*)&previous;
     LocalM128 oldAngular = angularVelocity;
-    float halfStep = (float)(info.deltaTime * DAT_01011588);
+    float halfStep = (float)(info.deltaTime * kDouble_0p5_01011588);
     StepReleaseFitQuaternion increment;
     *(LocalM128*)&increment = _mm_mul_ps(StepReleaseFitbroadcast(halfStep), oldAngular);
-    float angleSquared = (float)(StepReleaseFitlengthSquared3(*(LocalM128*)&increment) * DAT_010ce4b0);
-    float maxAngleProduct = DAT_010c7948[state.maxAngular] * info.deltaTime;
-    float maxAngle = maxAngleProduct > DAT_0106b9e8 ? DAT_010177e8 : maxAngleProduct;
+    float angleSquared = (float)(StepReleaseFitlengthSquared3(*(LocalM128*)&increment) * kDouble_0p405285);
+    float maxAngleProduct = g_afByteToFloatTable[state.maxAngular] * info.deltaTime;
+    float maxAngle = maxAngleProduct > kDouble_0p9 ? kFloat_0p9_010177e8 : maxAngleProduct;
     float maxAngleSquared = maxAngle * maxAngle;
     if (angleSquared <= maxAngleSquared)
     {
@@ -185,12 +185,12 @@ static __forceinline void StepReleaseFitadvanceMotion(StepReleaseFitStateArgumen
     previous.hkQuaternion_normalize();
     state.deltaAngle = _mm_add_ps(*(LocalM128*)&increment, *(LocalM128*)&increment);
     float angle = (float)sqrt(angleSquared);
-    state.deltaAngle.m128_f32[3] = (float)(angle * DAT_0101ff40);
+    state.deltaAngle.m128_f32[3] = (float)(angle * kDouble_3p14159);
     _mm_store_ps((float*)&state.rotation1, *(LocalM128*)&previous);
     state.hkRotation_set(&late.p->rotation1);
 }
 // @fnv 0x00d28680
-// src: XBOX_PDB 0x00d28680
+// src: XBOX_RETAIL_PDB 0x00d28680
 // pdb: hkRigidMotionUtilStep | hkpRigidMotionUtil.obj | retail, upstream name already matches, high
 // pdb params: info, motions, numMotions, motionOffset
 // pdb locals: i
@@ -204,8 +204,8 @@ extern "C" void __cdecl hkRigidMotionUtilStep(StepReleaseFitStepArgs args)
         StepReleaseFitMotionState& state = motion->state;
         if (!StepReleaseFitcheckVelocities(motion))
         {
-            motion->linearVelocity = DAT_01268370;
-            motion->angularVelocity = DAT_01268370;
+            motion->linearVelocity = g_kIdentityTransformC8C;
+            motion->angularVelocity = g_kIdentityTransformC8C;
         }
         LocalM128 center = state.center1;
         const StepReleaseFitStepInfo* info = args.info;
@@ -215,7 +215,7 @@ extern "C" void __cdecl hkRigidMotionUtilStep(StepReleaseFitStepArgs args)
         _ReadWriteBarrier();
         LocalM128 oldLinear = motion->linearVelocity;
         unsigned int maxLinearIndex = state.maxLinear;
-        double maxLinear = DAT_010c7948[maxLinearIndex];
+        double maxLinear = g_afByteToFloatTable[maxLinearIndex];
         float speedSquared;
         {
             LocalM128 squares = _mm_mul_ps(oldLinear, oldLinear);
@@ -227,7 +227,7 @@ extern "C" void __cdecl hkRigidMotionUtilStep(StepReleaseFitStepArgs args)
         {
             float speed = (float)sqrt(speedSquared);
             float inverse = 1.0f / speed;
-            float factor = inverse * DAT_010c7948[maxLinearIndex];
+            float factor = inverse * g_afByteToFloatTable[maxLinearIndex];
             info = args.info;
             motion->linearVelocity = _mm_mul_ps(StepReleaseFitbroadcast(factor), oldLinear);
         }

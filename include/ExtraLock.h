@@ -17,10 +17,10 @@ public:
     void Unlock();
     void Lock();
     void* __thiscall ReleaseIfFlagged(unsigned int flags);
-    void FUN_00517360();
-    int FUN_0043a320();
+    void UnLockDoor();
+    int GetTeleportWorldSpace();
     void SetConnectedCellsPublic(TESObjectREFR* apDoorRef, bool abIsPublic);
-    void FUN_00430ca0();
+    void ExtraLock_Destruct();
     bool MenuTopic_GetResponseListEmpty();
     void MenuTopic_FillResponseList(int);
 

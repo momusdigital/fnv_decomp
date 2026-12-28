@@ -29,36 +29,37 @@ struct TargetClass
     char pad00[8];
     int m_val;
 
-    int ComputeValue_00db7860();
+    int GetCrc32();
 };
 
 // @fnv 0x00db7860
-// src: GUESS 0x00db7860 (confidence: low)
-int TargetClass::ComputeValue_00db7860()
+// src: GUESS 0x00db7860 (confidence: high)
+int TargetClass::GetCrc32()
 {
     return ~m_val;
 }
 
-// FUN_00db7870 : constructor taking one argument. Installs the class vtable,
+// ConstructCrc32StreamWriter_Class : constructor taking one argument. Installs the class vtable,
 // sets a 16-bit flag to 1 and stores the bitwise complement of the argument.
 
-extern int DAT_010d538c;
+extern int hkCrc32StreamWriter_vtable;
 
-struct FUN_00db7870_cls
+struct ConstructCrc32StreamWriter_Class
 {
     void* m_pVTable;
     unsigned short m_w04;
     unsigned short m_w06;
     unsigned int m_dw08;
 
-    FUN_00db7870_cls(unsigned int value);
+    ConstructCrc32StreamWriter_Class(unsigned int value);
 };
 
 // @fnv 0x00db7870
-FUN_00db7870_cls::FUN_00db7870_cls(unsigned int value)
+// src: GUESS 0x00db7870 (confidence: high)
+ConstructCrc32StreamWriter_Class::ConstructCrc32StreamWriter_Class(unsigned int value)
 {
     m_w06 = 1;
-    m_pVTable = (void*)&DAT_010d538c;
+    m_pVTable = (void*)&hkCrc32StreamWriter_vtable;
     m_dw08 = ~value;
 }
 

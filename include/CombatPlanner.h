@@ -56,28 +56,28 @@ public:
 
         ~PlanStorage()
         {
-            ReleaseStorage_00995910();
+            CombatPlannerData_Destruct();
         }
         PlanStorage* CombatPlannerData_CombatPlannerData();
-        void ReleaseStorage_00995910();
+        void CombatPlannerData_Destruct();
         void SetQuantity(unsigned int quantity);
     };
 
     CombatPlanner();
     virtual ~CombatPlanner();
     virtual bool ExpandNode(CPNode* apNode, CPOutArray* apRetNodes);
-    virtual bool IsGoalNode_00995800(const AStarNode<CombatPlanNode *, CombatPlanLink *>* p);
+    virtual bool IsGoalNode(const AStarNode<CombatPlanNode *, CombatPlanLink *>* p);
 
     Owner* BuildPlan(void*, int);
     Owner* CreatePlan_0(void*, int);
     Owner* CreatePlan_0(void*, bool);
-    void* FUN_0097e460(unsigned int flags);
-    void FUN_0097e3e0();
-    void CleanUp_00995830();
+    void* AStarSearch_CombatPlanNode_CombatPlanLink_ScalarDeletingDestructor(unsigned int flags);
+    void CombatPlanner_Destruct();
+    void CleanUp();
     int CombatPlanner_GetNodeKey(CombatPlanNode** ppkState);
     template <class State>
     int CombatPlanner_GetNodeKey(State** ppkState);
-    int FUN_006b8fe0(int iState, float m_fPathingCostCur, CPOutItem** ppkItem);
+    int CreateOrUpdateNode_006b8fe0(int iState, float m_fPathingCostCur, CPOutItem** ppkItem);
     bool vf02(const AStarNode<CombatPlanNode *, CombatPlanLink *>* p);
 
     int pad[0x815];

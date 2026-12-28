@@ -15,7 +15,7 @@
 #include "../../include/bhkRigidBody.h"
 
 hkVector4* __cdecl NI2HK(hkVector4* arhkTran, const NiPoint3* arNiTran);
-class FUN_008c5d90_Class
+class SetDest_Class
 {
   public:
     void bhkMouseSpringAction_SetMousePosition_hk(hkVector4* converted);
@@ -25,7 +25,7 @@ class FUN_008c5d90_Class
 #pragma strict_gs_check(push, on)
 // @fnv 0x008c5d90
 // src: XBOX_PDB 0x008c5d90
-void FUN_008c5d90_Class::bhkMouseSpringAction_SetMousePosition(const NiPoint3* source)
+void SetDest_Class::bhkMouseSpringAction_SetMousePosition(const NiPoint3* source)
 {
     __declspec(align(16)) hkVector4 vector;
     bhkMouseSpringAction_SetMousePosition_hk(NI2HK(&vector, source));
@@ -33,15 +33,15 @@ void FUN_008c5d90_Class::bhkMouseSpringAction_SetMousePosition(const NiPoint3* s
 #pragma strict_gs_check(pop)
 
 
-struct __declspec(align(16)) Rotation_8cc740
+struct __declspec(align(16)) hkVector4_Rotation
 {
     char m_acRotationData[16];
-    Rotation_8cc740(const char* pcName);
-    Rotation_8cc740 hkVector4_getSimdAt(int iFlags) const;
-    float EvaluateValue_004586d0() const;
+    hkVector4_Rotation(const char* pcName);
+    hkVector4_Rotation hkVector4_getSimdAt(int iFlags) const;
+    float getReal_004586d0() const;
 };
 
-struct ProjectionData_8cc740
+struct ArrowProjectile_ProjectionData
 {
     int m_iFadeIndex;
     NiPoint3 m_kStartPoint;
@@ -50,42 +50,42 @@ struct ProjectionData_8cc740
     int m_iArrayLength;
     int m_iFlags;
     NiMatrix3 m_kRotationMatrix;
-    ProjectionData_8cc740();
+    ArrowProjectile_ProjectionData();
 };
 
-struct Source_8cc740
+struct bhkCharacterProxy_Source
 {
     const char* bhkCharacterProxy_GethkLinearVelocity();
 };
 
-struct Node_8cc740
+struct ArrowProjectile_Node
 {
     NiMatrix3* NiAVObject_GetWorldRotate();
 };
 
-struct Listener_8cc740;
+struct ArrowProjectile_Listener;
 
-struct ListenerHost_8cc740
+struct ArrowProjectile_ListenerHost
 {
     int unk000, unk004, unk008, unk00c, unk010, unk014;
 };
-struct ListenerHost30_8cc740
+struct ArrowProjectile_ListenerHost30
 {
     int unk000, unk004, unk008, unk00c, unk010, unk014, unk018, unk01c;
     int unk020, unk024, unk028, unk02c;
 };
-struct Listener_8cc740
+struct ArrowProjectile_Listener
 {
     int unk00;
 };
-struct Emitter18_8cc740 : ListenerHost_8cc740, Listener_8cc740
+struct ArrowProjectile_Emitter18 : ArrowProjectile_ListenerHost, ArrowProjectile_Listener
 {
 };
-struct Emitter30_8cc740 : ListenerHost30_8cc740, Listener_8cc740
+struct ArrowProjectile_Emitter30 : ArrowProjectile_ListenerHost30, ArrowProjectile_Listener
 {
 };
 
-class Sink_8cc740
+class MagicCaster_Sink
 {
   public:
     virtual void s000();
@@ -104,19 +104,19 @@ class Sink_8cc740
     virtual void s034();
     virtual void s038();
     virtual void s03c();
-    virtual void Attach(Listener_8cc740* pkListener);
+    virtual void Attach(ArrowProjectile_Listener* pkListener);
     virtual void s044();
     virtual void SetActive(int iActive);
     void TryCast(void* apSource);
 };
 
-class Effect_8cc740
+class TESForm_Effect
 {
   public:
-    void FUN_008d0600(const NiPoint3& kPos, int iUnused);
+    void TESForm_ScalarDeletingDestructor(const NiPoint3& kPos, int iUnused);
 };
 
-class Controller_8cc740
+class ArrowProjectile_Controller
 {
   public:
     virtual void c000();
@@ -385,29 +385,29 @@ class Controller_8cc740
     virtual void c41c();
     virtual void c420();
     virtual void c424();
-    virtual Effect_8cc740* GetEffect();
+    virtual TESForm_Effect* GetEffect();
     int unk004, unk008, unk00c, unk010, unk014, unk018, unk01c, unk020;
     int unk024, unk028, unk02c, unk030, unk034, unk038, unk03c, unk040;
     int unk044, unk048, unk04c, unk050, unk054, unk058, unk05c, unk060;
     int unk064, unk068, unk06c, unk070, unk074, unk078, unk07c, unk080;
     int unk084;
-    Sink_8cc740 m_kSink;
+    MagicCaster_Sink m_kSink;
 };
 
-struct Grid_8cc740
+struct TES_Grid
 {
     unsigned int TES_GetLandMaterialType(const NiPoint3& aCoord);
 };
 
-void __cdecl FUN_00458620(NiPoint3* pkOut, const Rotation_8cc740* pkRot);
+void __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3* pkOut, const hkVector4_Rotation* pkRot);
 
-extern NiMatrix3 DAT_011a9448;
-extern NiPoint3 DAT_011a9478;
-extern NiPoint3 DAT_011f426c;
-extern Grid_8cc740* DAT_011dea10;
-extern float DAT_01085910;
+extern NiMatrix3 IDENTITY_011a9448_2;
+extern NiPoint3 xg_11a9478_011a9478;
+extern NiPoint3 ZERO_011f426c;
+extern TES_Grid* g_TES_011dea10;
+extern float xg_1085910_01085910;
 
-class Owner_8cc740
+class ArrowProjectile_Owner
 {
   public:
     virtual void o000();
@@ -526,26 +526,26 @@ class Owner_8cc740
     virtual void o1c4();
     virtual void o1c8();
     virtual void o1cc();
-    virtual Node_8cc740* GetNode();
+    virtual ArrowProjectile_Node* GetNode();
     int unk004, unk008, unk00c, unk010, unk014, unk018, unk01c, unk020;
     int unk024, unk028, unk02c, unk030, unk034, unk038, unk03c, unk040;
     int unk044, unk048, unk04c, unk050, unk054, unk058, unk05c, unk060;
     int unk064, unk068, unk06c, unk070, unk074, unk078, unk07c, unk080;
     int unk084;
-    ProjectionData_8cc740* m_pUserData;
+    ArrowProjectile_ProjectionData* m_pUserData;
     int m_iActive;
     int unk90, unk94;
     float m_fScale;
     int unk9c, unka0;
-    Controller_8cc740* m_pkController;
+    ArrowProjectile_Controller* m_pkController;
     int unka8, unkac, unkb0;
     NiPoint3 m_kOffset;
 
-    Source_8cc740* FUN_009306d0();
+    bhkCharacterProxy_Source* GetCharController_009306d0();
     void ArrowProjectile_PlayArrowCollisionSound(float fScaleMultiplier, NiPoint3 kPos, int iZero, unsigned int uiType);
-    Emitter18_8cc740* DialoguePackage_GetCurrentDialogItem();
-    Emitter30_8cc740* DialoguePackage_GetActorStartedConversation();
-    Emitter18_8cc740* FUN_004f9bf0();
+    ArrowProjectile_Emitter18* DialoguePackage_GetCurrentDialogItem();
+    ArrowProjectile_Emitter30* DialoguePackage_GetActorStartedConversation();
+    ArrowProjectile_Emitter18* GetItemList();
     void* BGSSaveFormBuffer_GetForm();
     void ArrowProjectile_Bounce(const NiPoint3& aContactPoint, const NiPoint3& aContactNormal);
     void EffectSetting_SetAreaSound(int iState);
@@ -553,13 +553,13 @@ class Owner_8cc740
 };
 
 // @fnv 0x008cc740
-// src: XBOX_PDB 0x008cc740
+// src: XBOX_DEBUG_PDB 0x008cc740
 // pdb: ArrowProjectile::CollideTerrain | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: aContactPoint, aContactNormal
 // pdb locals: move, emat, velocity
-void Owner_8cc740::ArrowProjectile_CollideTerrain(const NiPoint3& aContactPoint, const NiPoint3& aContactNormal)
+void ArrowProjectile_Owner::ArrowProjectile_CollideTerrain(const NiPoint3& aContactPoint, const NiPoint3& aContactNormal)
 {
-    m_pUserData = new ProjectionData_8cc740;
+    m_pUserData = new ArrowProjectile_ProjectionData;
     NiPoint3 kIntersectionOffset = m_kOffset;
     NiPoint3::NiPoint3_UnitizeVector(kIntersectionOffset);
     kIntersectionOffset *= 24.0f;
@@ -568,20 +568,20 @@ void Owner_8cc740::ArrowProjectile_CollideTerrain(const NiPoint3& aContactPoint,
     m_pUserData->m_iArrayLength = 0;
     m_pUserData->m_kLightVector = aContactNormal;
     m_pUserData->m_kStartPoint = aContactPoint + kIntersectionOffset;
-    m_pUserData->m_kRotationMatrix = DAT_011a9448;
-    m_pUserData->m_kValue = DAT_011f426c;
-    if (FUN_009306d0())
+    m_pUserData->m_kRotationMatrix = IDENTITY_011a9448_2;
+    m_pUserData->m_kValue = ZERO_011f426c;
+    if (GetCharController_009306d0())
     {
-        Rotation_8cc740 kRot(FUN_009306d0()->bhkCharacterProxy_GethkLinearVelocity());
-        if (kRot.hkVector4_getSimdAt(0).EvaluateValue_004586d0() == -DAT_01085910)
+        hkVector4_Rotation kRot(GetCharController_009306d0()->bhkCharacterProxy_GethkLinearVelocity());
+        if (kRot.hkVector4_getSimdAt(0).getReal_004586d0() == -xg_1085910_01085910)
         {
             if (GetNode())
-                m_pUserData->m_kValue = GetNode()->NiAVObject_GetWorldRotate()->operator*(DAT_011a9478 * m_fScale);
+                m_pUserData->m_kValue = GetNode()->NiAVObject_GetWorldRotate()->operator*(xg_11a9478_011a9478 * m_fScale);
         }
         else
-            FUN_00458620(&m_pUserData->m_kValue, &kRot);
+            SetNiPoint3FromHkVector4_00458620(&m_pUserData->m_kValue, &kRot);
     }
-    unsigned int uiType = DAT_011dea10->TES_GetLandMaterialType(aContactPoint);
+    unsigned int uiType = g_TES_011dea10->TES_GetLandMaterialType(aContactPoint);
     switch (uiType)
     {
     case 0:
@@ -597,7 +597,7 @@ void Owner_8cc740::ArrowProjectile_CollideTerrain(const NiPoint3& aContactPoint,
     m_iActive = 1;
     ArrowProjectile_PlayArrowCollisionSound(m_pUserData->m_kValue.Length(), aContactPoint, 0, uiType);
     if (m_pkController && m_pkController->GetEffect())
-        m_pkController->GetEffect()->FUN_008d0600(aContactPoint, 0);
+        m_pkController->GetEffect()->TESForm_ScalarDeletingDestructor(aContactPoint, 0);
     if (m_pkController)
     {
         if (DialoguePackage_GetCurrentDialogItem())
@@ -612,9 +612,9 @@ void Owner_8cc740::ArrowProjectile_CollideTerrain(const NiPoint3& aContactPoint,
             m_pkController->m_kSink.SetActive(0);
             m_pkController->m_kSink.TryCast(BGSSaveFormBuffer_GetForm());
         }
-        if (FUN_004f9bf0())
+        if (GetItemList())
         {
-            m_pkController->m_kSink.Attach(FUN_004f9bf0());
+            m_pkController->m_kSink.Attach(GetItemList());
             m_pkController->m_kSink.SetActive(0);
             m_pkController->m_kSink.TryCast(BGSSaveFormBuffer_GetForm());
         }
@@ -636,7 +636,7 @@ struct __declspec(align(16)) xVec4
     xM128 m_vComponents;
     xVec4(const NiPoint3&);
     xVec4 hkVector4_getSimdAt(int) const;
-    float EvaluateValue_004586d0() const;
+    float getReal_004586d0() const;
 };
 struct xData
 {
@@ -657,7 +657,7 @@ struct xDHOwner
 {
     NiMatrix3* NiAVObject_GetWorldRotate();
 };
-void xFUN_00458620(NiPoint3*, xVec4*);
+void SetNiPoint3FromHkVector4(NiPoint3*, xVec4*);
 struct xActor
 {
     virtual void v0();
@@ -782,12 +782,12 @@ struct xActor
     int m_8c;
     int m_90, m_94;
     float m_98;
-    xHolder* FUN_009306d0();
+    xHolder* GetCharController_009306d0();
     void ArrowProjectile_Bounce(const NiPoint3& aContactPoint, const NiPoint3& aContactNormal);
 };
 
 // @fnv 0x008ccce0
-// src: XBOX_PDB 0x008ccce0
+// src: XBOX_DEBUG_PDB 0x008ccce0
 // pdb: ArrowProjectile::Bounce | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: aContactPoint, aContactNormal
 // pdb locals: velocity
@@ -811,21 +811,21 @@ void xActor::ArrowProjectile_Bounce(const NiPoint3& aContactPoint, const NiPoint
     m_88->m_iWordAt04 = aContactPoint;
     m_88->m_30 = xg_11a9448;
     m_88->m_1c = NiPoint3::ZERO;
-    if (FUN_009306d0())
+    if (GetCharController_009306d0())
     {
-        xVec4 V(*FUN_009306d0()->bhkCharacterProxy_GethkLinearVelocity());
-        if (V.hkVector4_getSimdAt(0).EvaluateValue_004586d0() == -xg_1085910)
+        xVec4 V(*GetCharController_009306d0()->bhkCharacterProxy_GethkLinearVelocity());
+        if (V.hkVector4_getSimdAt(0).getReal_004586d0() == -xg_1085910)
         {
             if (FUN_1d0())
                 m_88->m_1c = FUN_1d0()->NiAVObject_GetWorldRotate()->operator*(xg_11a9478 * m_98);
         }
         else
-            xFUN_00458620(&m_88->m_1c, &V);
+            SetNiPoint3FromHkVector4(&m_88->m_1c, &V);
     }
     m_8c = 1;
 }
 
-namespace fnv_008ccfb0 {
+namespace fnv_Simulate {
 extern NiPoint3 xg_11a9478;
 extern NiMatrix3 xg_11a9448;
 extern const float xg_1085910;
@@ -839,7 +839,7 @@ struct __declspec(align(16)) xVec4
     xM128 m_vComponents;
     xVec4(const NiPoint3&);
     xVec4 hkVector4_getSimdAt(int) const;
-    float EvaluateValue_004586d0() const;
+    float getReal_004586d0() const;
 };
 struct xData
 {
@@ -860,7 +860,7 @@ struct xDHOwner
 {
     NiMatrix3* NiAVObject_GetWorldRotate();
 };
-void xFUN_00458620(NiPoint3*, xVec4*);
+void SetNiPoint3FromHkVector4(NiPoint3*, xVec4*);
 struct xActor
 {
     virtual void v0();
@@ -985,12 +985,12 @@ struct xActor
     int m_8c;
     int m_90, m_94;
     float m_98;
-    xHolder* FUN_009306d0();
+    xHolder* GetCharController_009306d0();
     void ArrowProjectile_Simulate(int apCollidee);
 };
 
 // @fnv 0x008ccfb0
-// src: XBOX_PDB 0x008ccfb0
+// src: XBOX_DEBUG_PDB 0x008ccfb0
 // pdb: ArrowProjectile::Simulate | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: apCollidee
 // pdb locals: velocity
@@ -1008,21 +1008,21 @@ void xActor::ArrowProjectile_Simulate(int apCollidee)
         m_88->m_iWordAt04 = NiPoint3::ZERO;
         m_88->m_30 = xg_11a9448;
         m_88->m_1c = NiPoint3::ZERO;
-        if (FUN_009306d0())
+        if (GetCharController_009306d0())
         {
-            xVec4 V(*FUN_009306d0()->bhkCharacterProxy_GethkLinearVelocity());
-            if (V.hkVector4_getSimdAt(0).EvaluateValue_004586d0() == -xg_1085910)
+            xVec4 V(*GetCharController_009306d0()->bhkCharacterProxy_GethkLinearVelocity());
+            if (V.hkVector4_getSimdAt(0).getReal_004586d0() == -xg_1085910)
             {
                 if (FUN_1d0())
                     m_88->m_1c = FUN_1d0()->NiAVObject_GetWorldRotate()->operator*(xg_11a9478 * m_98);
             }
             else
-                xFUN_00458620(&m_88->m_1c, &V);
+                SetNiPoint3FromHkVector4(&m_88->m_1c, &V);
         }
     }
     m_8c = 1;
 }
-}  // namespace fnv_008ccfb0
+}  // namespace fnv_Simulate
 
 #include <xmmintrin.h>
 
@@ -1351,7 +1351,7 @@ class ArrowImpactHandler
 // Preserve the original stack-cookie coverage after replacing the local vector representation.
 #pragma strict_gs_check(push, on)
 // @fnv 0x008cd520
-// src: XBOX_PDB 0x008cd520
+// src: XBOX_DEBUG_PDB 0x008cd520
 // pdb: ArrowProjectile::ProcessCollisionReference | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: apArrowRB
 // pdb locals: plist, pcol, filter, ptargetRB, centerOfMass
@@ -1392,15 +1392,15 @@ bool ArrowImpactHandler::ArrowProjectile_ProcessCollisionReference(Caster8CD* ap
 }
 #pragma strict_gs_check(pop)
 
-extern Setting DAT_011ce3e4;
-extern Setting DAT_011cecac;
-extern Setting DAT_011cf9d4;
-extern Setting DAT_011ce798;
-extern Setting DAT_011cf114;
-extern Setting DAT_011ce224;
+extern Setting fProjectileKnockMultTrap;
+extern Setting fProjectileKnockMultBiped;
+extern Setting fProjectileKnockMultProp;
+extern Setting fProjectileKnockMultClutter;
+extern Setting fProjectileKnockMinMass;
+extern Setting fProjectileCollisionImpulseScale;
 struct BodyD0020
 {
-    void FUN_00483710();
+    void DoIdle_Class();
 };
 struct ResultD0020
 {
@@ -1461,7 +1461,7 @@ struct TargetD0020
 // Preserve the original stack-cookie coverage after replacing the local vector representation.
 #pragma strict_gs_check(push, on)
 // @fnv 0x008d0020
-// src: XBOX_PDB 0x008d0020
+// src: XBOX_DEBUG_PDB 0x008d0020
 // pdb: ArrowProjectile::ApplyCollisionForce | ArrowProjectile.obj | debug, upstream name already matches, high
 // pdb params: aContactPoint, aDirection, apTargetBody
 // pdb locals: pw, colfilter, impulse, fmass, location, fforce
@@ -1477,32 +1477,32 @@ void TargetD0020::ArrowProjectile_ApplyCollisionForce(NiPoint3 aContactPoint, Ni
         switch (type.CFilter_GetLayer())
         {
         case 14:
-            strength *= *DAT_011ce3e4.Setting_Float_00403e20();
+            strength *= *fProjectileKnockMultTrap.Float_00403e20();
             break;
         case 8:
-            strength *= *DAT_011cecac.Setting_Float_00403e20();
+            strength *= *fProjectileKnockMultBiped.Float_00403e20();
             break;
         case 10:
-            strength *= *DAT_011cf9d4.Setting_Float_00403e20();
+            strength *= *fProjectileKnockMultProp.Float_00403e20();
             break;
         default:
-            strength *= *DAT_011ce798.Setting_Float_00403e20();
+            strength *= *fProjectileKnockMultClutter.Float_00403e20();
             break;
         }
         float weight = apTargetBody->bhkRigidBody_GetMass();
-        if (weight < *DAT_011cf114.Setting_Float_00403e20())
-            strength *= weight / *DAT_011cf114.Setting_Float_00403e20();
-        strength *= *DAT_011ce224.Setting_Float_00403e20();
+        if (weight < *fProjectileKnockMinMass.Float_00403e20())
+            strength *= weight / *fProjectileKnockMinMass.Float_00403e20();
+        strength *= *fProjectileCollisionImpulseScale.Float_00403e20();
         hkVector4 dir;
         NI2HK(&dir, &aDirection);
         hkVector4 pos;
         NI2HK(&pos, &aContactPoint);
-        dir.normalize3_0062aea0();
+        dir.hkVector4_normalize3();
         hkSimdReal scale(strength);
         dir.hkVector4_mul4(scale);
-        body->FUN_00483710();
+        body->DoIdle_Class();
         apTargetBody->Bipedanim_GetReferenceFlagsOrZero(dir, pos)->ApplyVirtualCall();
-        body->FUN_00483710();
+        body->DoIdle_Class();
     }
     SetByteAtOffsetC3(true);
 }
@@ -1545,7 +1545,7 @@ struct Data08
     Rec08* records;
     int count;
 };
-struct Col_0043b4f0
+struct hkpCollidable_Col
 {
     int hkpCollidable_getCollisionFilterInfo();
 };
@@ -1569,36 +1569,36 @@ struct Node08
     int unk3c;
     int unk40;
     int unk44;
-    Col_0043b4f0* collision;
+    hkpCollidable_Col* collision;
 };
-struct FUN_00807770_Class
+struct GetEntryAt_Class
 {
-    int EvaluateValue_00807770(int);
+    int GetEntryAt(int);
 };
 void* __cdecl hkpGetRigidBody(const void*);
-void* __cdecl GetReferenceFromObject(Col_0043b4f0*);
-struct FUN_0089f4e0_shell
+void* __cdecl GetReferenceFromObject(hkpCollidable_Col*);
+struct PlayerCharacter_GetGrabObject_Class
 {
     void* PlayerCharacter_GetGrabObject();
 };
-extern FUN_0089f4e0_shell* DAT_011dea3c;
-struct Holder00807080
+extern PlayerCharacter_GetGrabObject_Class* g_thePlayer_011dea3c_2;
+struct bhkCharacterProxy_Holder
 {
     const char* bhkCharacterProxy_GethkLinearVelocity();
-    void ProcessEntries_008d1180(FUN_00807770_Class*, Data08*);
+    void processConstraintsCallback(GetEntryAt_Class*, Data08*);
 };
 // @fnv 0x008d1180
-// src: GUESS 0x008d1180 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x008d1180
 // pdb: bhkCharacterListenerArrow::processConstraintsCallback | bhkCharacterListenerArrow.obj | debug, vtable slot, medium
 // pdb params: arManifold, arInput
 // pdb locals: iorigConstraints, i, elayer, pbody, ifilter, rsurface, rpnt, ptarget
-void Holder00807080::ProcessEntries_008d1180(FUN_00807770_Class* nodes, Data08* data)
+void bhkCharacterProxy_Holder::processConstraintsCallback(GetEntryAt_Class* nodes, Data08* data)
 {
     int count = data->count;
     for (int i = 0; i < count; i++)
     {
         Rec08* record = &data->records[i];
-        Node08* node = (Node08*)nodes->EvaluateValue_00807770(i);
+        Node08* node = (Node08*)nodes->GetEntryAt(i);
         void* collision = hkpGetRigidBody(node->collision);
         bhkFilter filter(node->collision->hkpCollidable_getCollisionFilterInfo());
         int layer = filter.CFilter_GetLayer();
@@ -1614,7 +1614,7 @@ void Holder00807080::ProcessEntries_008d1180(FUN_00807770_Class* nodes, Data08* 
         else
         {
             void* ref = GetReferenceFromObject(node->collision);
-            if (ref && ref == DAT_011dea3c->PlayerCharacter_GetGrabObject())
+            if (ref && ref == g_thePlayer_011dea3c_2->PlayerCharacter_GetGrabObject())
             {
                 record->b.SetValue(bhkCharacterProxy_GethkLinearVelocity());
                 Quat08 q;

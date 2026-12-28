@@ -27,7 +27,7 @@ struct ContactBody
     char unk100[0x10c - 0x100];
     float m_limitC;
 };
-bool Object_ProcessEntries_00d28560(void* unused, char** items, int count, int offset);
+bool CanDeactivateRigidMotions_00d28560(void* unused, char** items, int count, int offset);
 inline void* operator new(unsigned int, void* p) throw()
 {
     return p;
@@ -40,10 +40,10 @@ static inline FinishingFlag NotFinishing()
     flag.m_bFinishing = 0;
     return flag;
 }
-class S00d2c8a0_Base
+class getVtablehkLiquidAction_Base
 {
   public:
-    S00d2c8a0_Base(FinishingFlag flag);  // FUN_00d2c7e0
+    getVtablehkLiquidAction_Base(FinishingFlag flag);  // ConstructActionWithSubObject_Class
     virtual void vf00();
     int unk04;
     int unk08;
@@ -53,10 +53,10 @@ class S00d2c8a0_Base
     int unk18;
     int unk1C;
 };
-class S00d2c8a0_Derived : public S00d2c8a0_Base
+class hkLiquidAction_Derived : public getVtablehkLiquidAction_Base
 {
   public:
-    S00d2c8a0_Derived(FinishingFlag flag) : S00d2c8a0_Base(flag)
+    hkLiquidAction_Derived(FinishingFlag flag) : getVtablehkLiquidAction_Base(flag)
     {}
     virtual void vf04();
     __m128 m_kScaleFactors;
@@ -68,11 +68,11 @@ struct SortPair
     unsigned int val;
 };
 // @fnv 0x00d36520
-// src: GUESS 0x00d36520 (confidence: low)
+// src: GUESS 0x00d36520 (confidence: high)
 // pdb: hkAlgorithm::quickSortRecursive<hkShapeKeyPair,hkAlgorithm::less<hkShapeKeyPair> > | hkpCollectionCollectionAgent3.obj | retail, object-file run extension, low
 // pdb params: pArr, d, h, cmpLess
 // pdb locals: str
-extern "C" void Object_ProcessEntries_00d36520(SortPair* arr, int lo, int hi, unsigned int extra)
+extern "C" void QuickSortShapeKeyPairs(SortPair* arr, int lo, int hi, unsigned int extra)
 {
     int i;
     int j;
@@ -109,7 +109,7 @@ extern "C" void Object_ProcessEntries_00d36520(SortPair* arr, int lo, int hi, un
         } while (i <= j);
         if (lo < j)
         {
-            Object_ProcessEntries_00d36520(arr, lo, j, extra);
+            QuickSortShapeKeyPairs(arr, lo, j, extra);
         }
         if (i >= hi)
         {
@@ -126,7 +126,7 @@ void ReleaseHandles();
 void RemoveKeyFromTable();
 void InsertIntoSlotArray();
 void nullsub_15();
-void hkCollideCapsuleUtilCapsVsTri_ProcessEntries_00d39150();
+void GetCapsuleTriangleSeparatingNormal();
 void hkCapsuleTriangleAgent3_process();
 void __cdecl hkCapsuleTriangleAgent3_registerAgent3(hkpCollisionDispatcher* dispatcher);
 extern "C"
@@ -156,7 +156,7 @@ static __forceinline void Dot3(float& result, __m128 u, __m128 v)
 int hkLineSegmentUtil_closestPointInfLineInfLine(const __m128* pa, const __m128* pb, const __m128* pc, const __m128* pd, ClosestPointResult* out);
 
 namespace MoppSimd {
-// Exe 0x00d2f0d0 FUN_00d2f0d0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d2f0d0 staticLinearCast: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct
@@ -196,11 +196,11 @@ extern "C"
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
-extern unsigned long DAT_0126835c;
-extern float DAT_01016248;
-extern MoppSimd::LocalM128 DAT_010ec7f0;
-extern char DAT_010ce8e8[];
-extern char DAT_010c41f8[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern float kFloat_0p5_01016248;
+extern MoppSimd::LocalM128 ones_010ec7f0;
+extern char str_TtMopp[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 
 struct MoppCastProfRec
 {
@@ -272,11 +272,11 @@ struct MoppCastCollector
     int d, e;
     MoppCastQuery* query;
     int unk30;
-    void ProcessAndReturnValue_00da8180(MoppCastQuery*, int, int);
+    void S_AabbCastMachine(MoppCastQuery*, int, int);
 };
 static void ProfMark(const char* name)
 {
-    MoppCastProfBuf* buf = (MoppCastProfBuf*)TlsGetValue(DAT_0126835c);
+    MoppCastProfBuf* buf = (MoppCastProfBuf*)TlsGetValue(g_pMonitorStream_0126835c);
     if (buf->cur < buf->end)
     {
         MoppCastProfRec* rec = buf->cur;
@@ -305,7 +305,7 @@ struct MoppCastCastGeometry
 // pdb locals: ai, machine, aabb, tol4, bTa
 void __cdecl hkpMoppAgent_staticLinearCast(MoppCastBody* bodyA, MoppCastBody* bodyB, MoppCastInput* c, int d, int startCollector)
 {
-    ProfMark(DAT_010ce8e8);
+    ProfMark(str_TtMopp);
     // Preserve uninitialized scratch storage without vector constructors or a GS buffer.
     __declspec(align(16)) void* geometryStorage[sizeof(MoppCastCastGeometry) / sizeof(void*)];
     MoppCastCastGeometry& ls = *(MoppCastCastGeometry*)geometryStorage;
@@ -316,10 +316,10 @@ void __cdecl hkpMoppAgent_staticLinearCast(MoppCastBody* bodyA, MoppCastBody* bo
     ls.direction.hkVector4_setRotatedInverseDir(*(const hkRotation*)bodyB->transform, c->direction);
 
     float tolerance = c->tolerance;
-    MoppSimd::LocalM128 scalarHalf = MoppSimd::_mm_load_ss(&DAT_01016248);
-    MoppSimd::LocalM128 half = MoppSimd::_mm_shuffle_ps(MoppSimd::_mm_load_ss(&DAT_01016248), scalarHalf, 0);
+    MoppSimd::LocalM128 scalarHalf = MoppSimd::_mm_load_ss(&kFloat_0p5_01016248);
+    MoppSimd::LocalM128 half = MoppSimd::_mm_shuffle_ps(MoppSimd::_mm_load_ss(&kFloat_0p5_01016248), scalarHalf, 0);
     (MoppSimd::LocalM128&)ls.query.start = MoppSimd::_mm_add_ps(
-        MoppSimd::_mm_mul_ps(MoppSimd::_mm_sub_ps(DAT_010ec7f0, half), (MoppSimd::LocalM128&)ls.bounds.min),
+        MoppSimd::_mm_mul_ps(MoppSimd::_mm_sub_ps(ones_010ec7f0, half), (MoppSimd::LocalM128&)ls.bounds.min),
         MoppSimd::_mm_mul_ps(half, (MoppSimd::LocalM128&)ls.bounds.max));
     (MoppSimd::LocalM128&)ls.query.end =
         MoppSimd::_mm_add_ps((MoppSimd::LocalM128&)ls.direction.m_vComponents, (MoppSimd::LocalM128&)ls.query.start);
@@ -331,6 +331,6 @@ void __cdecl hkpMoppAgent_staticLinearCast(MoppCastBody* bodyA, MoppCastBody* bo
     ls.query.b = bodyB;
     (MoppSimd::LocalM128&)ls.query.radius = radius;
     ls.query.input = c;
-    ls.collector.ProcessAndReturnValue_00da8180(&ls.query, d, startCollector);
-    ProfMark(DAT_010c41f8);
+    ls.collector.S_AabbCastMachine(&ls.query, d, startCollector);
+    ProfMark(g_CFFCF0TimerEnd_010c41f8);
 }

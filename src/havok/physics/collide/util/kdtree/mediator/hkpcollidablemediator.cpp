@@ -10,7 +10,7 @@ unsigned int Owner::hkpCollidableMediator_getNumPrimitives() { return child->unk
 
 // InitWalker: thiscall (2 stack args). Stores vptr, flag word and list, walks the item list when ctx != 0, returns this.
 
-extern int DAT_010d40b4;
+extern int hkpCollidableMediator_vtable;
 
 struct __declspec(align(16)) OutSlot {
     void* m_ptr;
@@ -103,13 +103,14 @@ public:
 };
 
 // @fnv 0x00d9df50
+// src: XBOX_RETAIL_PDB 0x00d9df50
 // pdb: hkpCollidableMediator::hkpCollidableMediator | hkpCollidableMediator.obj | retail, call graph, medium
 // pdb params: collidables, world
 // pdb locals: entity, aabb, assertBuf, ostr
 ListWalker* ListWalker::InitWalker(ItemListRec* list, CtxRec* ctx)
 {
     m_06 = 1;
-    m_vptr = (int)&DAT_010d40b4;
+    m_vptr = (int)&hkpCollidableMediator_vtable;
     m_08 = list;
     if (ctx != 0) {
         int iIndex = 0;
@@ -136,7 +137,7 @@ ListWalker* ListWalker::InitWalker(ItemListRec* list, CtxRec* ctx)
     return this;
 }
 
-struct FUN_00d9e010_cls {
+struct hkpCollidableMediator {
     unsigned int unk00;
     unsigned int unk04;
     Child* child;
@@ -144,10 +145,10 @@ struct FUN_00d9e010_cls {
 };
 
 // @fnv 0x00d9e010
-// src: HAVOK_LIB 0x00d9e010
+// src: XBOX_DEBUG_PDB 0x00d9e010
 // pdb: hkpCollidableMediator::getPrimitiveId | hkpCollidableMediator.obj | debug, upstream name already matches, high
 // pdb params: primitiveIdx
-unsigned int FUN_00d9e010_cls::hkpCollidableMediator_getPrimitiveId(unsigned int primitiveIdx)
+unsigned int hkpCollidableMediator::hkpCollidableMediator_getPrimitiveId(unsigned int primitiveIdx)
 {
     unsigned int* table = (unsigned int*)child->unk00;
     return table[primitiveIdx];

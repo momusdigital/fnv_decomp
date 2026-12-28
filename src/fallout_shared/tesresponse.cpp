@@ -23,6 +23,7 @@
 
 // Resolves the response's topic, sound and idle form IDs against the owner's file, clearing invalid ones and warning on failure, then applies the emotion value.
 // @fnv 0x00617580
+// src: XBOX_RETAIL_PDB 0x00617580
 // pdb: TESResponse::InitItem | TESResponse.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: formID, pfileform, formstring, infotext, pinfo, ptopic, pquest, itempint
@@ -185,6 +186,7 @@ void TESResponse::GetAudioFilename(TESQuest* apOwnerQuest, TESTopic* apOwnerTopi
 }
 
 // @fnv 0x00616ce0
+// src: XBOX_RETAIL_PDB 0x00616ce0
 // pdb: TESResponse::TESResponse | TESResponse.obj | retail, upstream name already matches, high
 TESResponse::TESResponse()
 {
@@ -257,6 +259,7 @@ void TESResponseList::ResponseListWrapper_ClearResponseList()
 
 // Reads the response data chunk from the TESFile if the chunk ID matches, converting endianness when required.
 // @fnv 0x00617530
+// src: XBOX_RETAIL_PDB 0x00617530
 // pdb: TESResponse::Load | TESResponse.obj | retail, upstream name already matches, high
 // pdb params: apFile
 void TESResponse::Load(TESFile* apFile)
@@ -270,6 +273,7 @@ void TESResponse::Load(TESFile* apFile)
 }
 
 // @fnv 0x00616de0
+// src: XBOX_DEBUG_PDB 0x00616de0
 // pdb: TESResponse::GetResponseText | TESResponse.obj | debug, call graph, high
 const char* TESResponse::GetDialogueText()
 {
@@ -288,6 +292,7 @@ DialogueResponseData::DialogueResponseData()
 }
 
 // @fnv 0x00616dc0
+// src: XBOX_DEBUG_PDB 0x00616dc0
 // pdb: TESResponse::~TESResponse | TESResponse.obj | debug, upstream name already matches, high
 TESResponse::~TESResponse()
 {}

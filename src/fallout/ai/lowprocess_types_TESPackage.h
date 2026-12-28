@@ -59,7 +59,7 @@ FNV_STATIC_ASSERT(offsetof(PackedByteIntRecord, m_iPayloadInteger) == 4);
 class DurationData
 {
   public:
-    char FUN_0086a460();
+    char GetGameHour_0086a460();
     int GetDuration();
 
     PackedByteIntRecord m_kScheduleData;  // +0x0, 8 bytes

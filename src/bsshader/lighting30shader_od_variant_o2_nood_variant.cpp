@@ -8,7 +8,7 @@
 #include "lighting30shader_lighting30_factory_types.h"
 #include "lighting30shader_packet.h"
 
-struct S00bbe6b0_Mat
+struct Lighting30Shader_Mat
 {
     float _11, _12, _13, _14;
     float _21, _22, _23, _24;
@@ -16,45 +16,45 @@ struct S00bbe6b0_Mat
     float _41, _42, _43, _44;
 };
 
-struct __declspec(align(16)) S00bbe6b0_MatA16 : S00bbe6b0_Mat
+struct __declspec(align(16)) Lighting30Shader_MatA16 : Lighting30Shader_Mat
 {
 };
 
-__forceinline S00bbe6b0_Mat* S00bbe6b0_Identity(S00bbe6b0_Mat* m)
+__forceinline Lighting30Shader_Mat* SetupGeometryConstants_ObjToCubemap_Identity(Lighting30Shader_Mat* m)
 {
     m->_12 = m->_13 = m->_14 = m->_21 = m->_23 = m->_24 = m->_31 = m->_32 = m->_34 = m->_41 = m->_42 = m->_43 = 0.0f;
     m->_11 = m->_22 = m->_33 = m->_44 = 1.0f;
     return m;
 }
 
-struct S00bbe6b0_Setting
+struct Lighting30Shader_Setting
 {
     int unk00;
     int unk04;
     bool bEnabled;
 };
 
-struct S00bbe6b0_Node
+struct Lighting30Shader_Node
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S00bbe6b0_Mat world;
+    Lighting30Shader_Mat world;
 };
 
-struct S00bbe6b0_NodeRef
+struct Lighting30Shader_NodeRef
 {
     char* base;
 };
 
-struct S00bbe6b0_Pair
+struct Lighting30Shader_Pair
 {
-    S00bbe6b0_Node* first;
-    S00bbe6b0_Node* second;
+    Lighting30Shader_Node* first;
+    Lighting30Shader_Node* second;
 };
 
-struct S00bbe6b0_Src
+struct Lighting30Shader_Src
 {
     int unk00;
     int unk04;
@@ -62,28 +62,28 @@ struct S00bbe6b0_Src
     unsigned char count;
     unsigned char unk0a;
     unsigned char unk0b;
-    S00bbe6b0_Pair* pair;
+    Lighting30Shader_Pair* pair;
 };
 
-struct S00bbe6b0_Cam
+struct Lighting30Shader_Cam
 {
     int unk00;
 };
 
-extern S00bbe6b0_Setting* DAT_01201098;
-extern S00bbe6b0_Setting* DAT_012010b8;
-extern S00bbe6b0_Mat DAT_01201170;
-extern float DAT_011f474c;
-extern float DAT_011f4750;
-extern float DAT_011f4754;
-extern S00bbe6b0_Mat DAT_012012b0;
+extern Lighting30Shader_Setting* g_spObjToCubeMapConstant;
+extern Lighting30Shader_Setting* g_spSkinToCubeMapConstant;
+extern Lighting30Shader_Mat g_kObjToCubeMapConstant;
+extern float g_kWorldPositionOffset;
+extern float g_fPosAdjustY;
+extern float g_fPosAdjustZ;
+extern Lighting30Shader_Mat g_kSkinToCubeMapMatrix;
 
-void NiD3DUtility_GetD3DFromNi_(S00bbe6b0_Mat* m, void* out);
-S00bbe6b0_Mat* __stdcall D3DXMatrixMultiply_00ee6de0(S00bbe6b0_Mat* out, const S00bbe6b0_Mat* a, const S00bbe6b0_Mat* b);
-S00bbe6b0_Mat* __stdcall D3DXMatrixTranspose_00ee6dd4(S00bbe6b0_Mat* out, const S00bbe6b0_Mat* in);
-void* FUN_00ec44d0(void* dst, const void* src, unsigned int n);
+void NiD3DUtility_GetD3DFromNi_(Lighting30Shader_Mat* m, void* out);
+Lighting30Shader_Mat* __stdcall Multiply_00ee6de0(Lighting30Shader_Mat* out, const Lighting30Shader_Mat* a, const Lighting30Shader_Mat* b);
+Lighting30Shader_Mat* __stdcall Transpose_00ee6dd4(Lighting30Shader_Mat* out, const Lighting30Shader_Mat* in);
+void* _memmove_00ec44d0(void* dst, const void* src, unsigned int n);
 
-struct S00bbe6b0_Renderer
+struct Lighting30Shader_Renderer
 {
     int unk00;
     int unk04;
@@ -92,66 +92,66 @@ struct S00bbe6b0_Renderer
     int unk10;
     int unk14;
     char* m_18;
-    void Lighting30Shader_SetupGeometryConstants_ObjToCubemap(S00bbe6b0_Src* apRenderPass, unsigned int auiCurrentPass, int apSkin, void* aWorldTransform);
+    void Lighting30Shader_SetupGeometryConstants_ObjToCubemap(Lighting30Shader_Src* apRenderPass, unsigned int auiCurrentPass, int apSkin, void* aWorldTransform);
 };
 
 // @fnv 0x00bbe6b0
-// src: COMMUNITY 0x00bbe6b0
+// src: XBOX_RETAIL_PDB 0x00bbe6b0
 // pdb: Lighting30Shader::SetupGeometryConstants_ObjToCubemap | Lighting30Shader.obj | retail, upstream name already matches, high
 // pdb params: apRenderPass, auiCurrentPass, apSkin, aWorldTransform
 // pdb locals: kD3DMat, kobjtoworld, rposAdj, psslight, kobjtoshadow
-void S00bbe6b0_Renderer::Lighting30Shader_SetupGeometryConstants_ObjToCubemap(S00bbe6b0_Src* apRenderPass, unsigned int auiCurrentPass, int apSkin, void* aWorldTransform)
+void Lighting30Shader_Renderer::Lighting30Shader_SetupGeometryConstants_ObjToCubemap(Lighting30Shader_Src* apRenderPass, unsigned int auiCurrentPass, int apSkin, void* aWorldTransform)
 {
-    __declspec(align(16)) S00bbe6b0_Mat mat;
-    __declspec(align(16)) S00bbe6b0_Mat world;
-    __declspec(align(16)) S00bbe6b0_Mat res;
+    __declspec(align(16)) Lighting30Shader_Mat mat;
+    __declspec(align(16)) Lighting30Shader_Mat world;
+    __declspec(align(16)) Lighting30Shader_Mat res;
 
-    if (DAT_01201098->bEnabled)
+    if (g_spObjToCubeMapConstant->bEnabled)
     {
-        S00bbe6b0_Pair* pair = apRenderPass->pair;
+        Lighting30Shader_Pair* pair = apRenderPass->pair;
         if (!pair || (apRenderPass->count > 0 && *((unsigned char*)pair->first + 0xed)) || (auiCurrentPass >= 0x1bd && auiCurrentPass <= 0x1c3) ||
             (auiCurrentPass >= 0x2d8 && auiCurrentPass <= 0x2ef))
         {
-            mat = *(S00bbe6b0_Mat*)(m_18 + 0x940);
-            D3DXMatrixTranspose_00ee6dd4(&mat, &mat);
-            DAT_01201170._11 = mat._11;
-            DAT_01201170._12 = mat._12;
-            DAT_01201170._13 = mat._13;
-            DAT_01201170._14 = mat._14;
-            DAT_01201170._21 = mat._21;
-            DAT_01201170._22 = mat._22;
-            DAT_01201170._23 = mat._23;
-            DAT_01201170._24 = mat._24;
-            DAT_01201170._31 = mat._31;
-            DAT_01201170._32 = mat._32;
-            DAT_01201170._33 = mat._33;
-            DAT_01201170._34 = mat._34;
-            DAT_01201170._41 = mat._41;
-            DAT_01201170._42 = mat._42;
-            DAT_01201170._43 = mat._43;
-            DAT_01201170._44 = mat._44;
+            mat = *(Lighting30Shader_Mat*)(m_18 + 0x940);
+            Transpose_00ee6dd4(&mat, &mat);
+            g_kObjToCubeMapConstant._11 = mat._11;
+            g_kObjToCubeMapConstant._12 = mat._12;
+            g_kObjToCubeMapConstant._13 = mat._13;
+            g_kObjToCubeMapConstant._14 = mat._14;
+            g_kObjToCubeMapConstant._21 = mat._21;
+            g_kObjToCubeMapConstant._22 = mat._22;
+            g_kObjToCubeMapConstant._23 = mat._23;
+            g_kObjToCubeMapConstant._24 = mat._24;
+            g_kObjToCubeMapConstant._31 = mat._31;
+            g_kObjToCubeMapConstant._32 = mat._32;
+            g_kObjToCubeMapConstant._33 = mat._33;
+            g_kObjToCubeMapConstant._34 = mat._34;
+            g_kObjToCubeMapConstant._41 = mat._41;
+            g_kObjToCubeMapConstant._42 = mat._42;
+            g_kObjToCubeMapConstant._43 = mat._43;
+            g_kObjToCubeMapConstant._44 = mat._44;
         }
         else
         {
             if (apRenderPass->count > 0)
             {
-                S00bbe6b0_Identity(&world);
-                S00bbe6b0_Identity(&mat);
+                SetupGeometryConstants_ObjToCubemap_Identity(&world);
+                SetupGeometryConstants_ObjToCubemap_Identity(&mat);
                 if (!apSkin)
                     NiD3DUtility_GetD3DFromNi_(&world, aWorldTransform);
-                world._41 += DAT_011f474c;
-                world._42 += DAT_011f4750;
-                world._43 += DAT_011f4754;
-                D3DXMatrixMultiply_00ee6de0(&res, &world, &(auiCurrentPass - 0x1c4 <= 3 ? pair->first : pair->second)->world);
+                world._41 += g_kWorldPositionOffset;
+                world._42 += g_fPosAdjustY;
+                world._43 += g_fPosAdjustZ;
+                Multiply_00ee6de0(&res, &world, &(auiCurrentPass - 0x1c4 <= 3 ? pair->first : pair->second)->world);
                 mat = res;
-                D3DXMatrixTranspose_00ee6dd4(&mat, &mat);
-                FUN_00ec44d0(&DAT_01201170, &mat, 0x40);
+                Transpose_00ee6dd4(&mat, &mat);
+                _memmove_00ec44d0(&g_kObjToCubeMapConstant, &mat, 0x40);
             }
         }
     }
-    if (DAT_012010b8->bEnabled && apSkin)
+    if (g_spSkinToCubeMapConstant->bEnabled && apSkin)
     {
-        S00bbe6b0_Identity(&mat);
-        FUN_00ec44d0(&DAT_012012b0, &mat, 0x40);
+        SetupGeometryConstants_ObjToCubemap_Identity(&mat);
+        _memmove_00ec44d0(&g_kSkinToCubeMapMatrix, &mat, 0x40);
     }
 }

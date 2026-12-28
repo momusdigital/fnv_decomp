@@ -56,7 +56,7 @@ class TopicMenuController
     void ProcessCurrentTopic();
 };
 #pragma pack(pop)
-extern TopicMenuController* g_011ddde4;
+extern TopicMenuController* g_pTopicMenuController;
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 60
 FNV_STATIC_ASSERT(sizeof(TopicMenuController) == 24);

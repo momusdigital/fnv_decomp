@@ -11,6 +11,7 @@ inline NiQuaternion::NiQuaternion() {}
     reinterpret_cast<const TimedRotationKey*>(reinterpret_cast<const char*>(keys) + (index) * (size))
 
 // @fnv 0x00a28740
+// src: XBOX_RETAIL_PDB 0x00a28740
 // pdb: NiRotKey::GenInterp | NiRotKey.obj | retail, call graph (shared callers), medium
 // pdb params: fTime, pkKeys, eType, uiNumKeys, uiLastIdx, ucSize
 // pdb locals: fLastTime, uiNextIdx, fNormTime, uiNumKeysM1, interp, kQuat, fNextTime, uiLastIdxCopy
@@ -20,14 +21,14 @@ NiQuaternion __cdecl TimedRotationKey::InterpolatePosition(float fTime, TimedRot
 {
     NiQuaternion kEulerResult;
     NiQuaternion kResult;
-    if (uiNumKeys == 1 || fTime == DAT_010241b0)
+    if (uiNumKeys == 1 || fTime == kDouble_m3p40282e38_010241b0)
     {
         if (eType != NiAnimationKey::EULERKEY)
             return pkKeys[0].m_kRotationValue;
     }
     if (eType == NiAnimationKey::EULERKEY)
     {
-        DAT_011f3cc0[eType](fTime, pkKeys, 0, &kEulerResult);
+        g_apfnRotKeyInterpolate[eType](fTime, pkKeys, 0, &kEulerResult);
         return kEulerResult;
     }
     {
@@ -57,14 +58,14 @@ NiQuaternion __cdecl TimedRotationKey::InterpolatePosition(float fTime, TimedRot
         const TimedRotationKey* pkLower = KEY_AT(pkKeys, uiLowerIndex, ucKeySize);
         const TimedRotationKey* pkUpper = KEY_AT(pkKeys, uiUpperIndex, ucKeySize);
         float fInterpFactor = (fTime - fLowerTime) / (fNextTime - fLowerTime);
-        DAT_011f3cc0[eType](fInterpFactor, pkLower, pkUpper, &kResult);
+        g_apfnRotKeyInterpolate[eType](fInterpFactor, pkLower, pkUpper, &kResult);
         ruiLastIndex = uiLowerIndex;
         return kResult;
     }
 }
 
 // 22-byte covered span: ctor thunk (11 B) + 5 B int3 padding + 6 B static-address accessor.
-void UpdateState_00a3ca30();
+void BaseCleanup_00a3ca30();
 
 // Compares the four floats of pThis with those of q and returns 1 only if all four are exactly equal.
 // @fnv 0x00a92660
@@ -76,40 +77,40 @@ int __fastcall Object_HasEqualFloatComponents(const float* pThis, int, const flo
     return pThis[0] == q[0] && pThis[1] == q[1] && pThis[2] == q[2] && pThis[3] == q[3];
 }
 
-void __cdecl FUN_00a57010();
-extern void* _DAT_01097054;
+void __cdecl DestroyInterpolator();
+extern void* NiKeyBasedInterpolator_vtable_01097054;
 
-struct FUN_00a3ca30_shell
+struct BaseCleanup_Class
 {
     void* m;
-    void UpdateState_00a3ca30();
+    void BaseCleanup_00a3ca30();
 };
 
 // @fnv 0x00a3ca30
 // src: GUESS 0x00a3ca30 (confidence: low)
-void FUN_00a3ca30_shell::UpdateState_00a3ca30()
+void BaseCleanup_Class::BaseCleanup_00a3ca30()
 {
-    m = &_DAT_01097054;
-    FUN_00a57010();
+    m = &NiKeyBasedInterpolator_vtable_01097054;
+    DestroyInterpolator();
 }
 
-extern void* _DAT_011f3740;
+extern void* NiKeyBasedInterpolator_ms_RTTI_011f3740;
 
 // @fnv 0x00a3ca40
 // src: COMMUNITY 0x00a3ca40
 void* __cdecl NiKeyBasedInterpolator_GetRTTI()
 {
-    return &_DAT_011f3740;
+    return &NiKeyBasedInterpolator_ms_RTTI_011f3740;
 }
 
-struct FUN_00a3e9a0_src
+struct NiPathInterpolator_src
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int m_08;
 };
 
-class FUN_00a3e9a0_cls
+class NiPathInterpolator
 {
   public:
     unsigned int unk00;
@@ -118,7 +119,7 @@ class FUN_00a3e9a0_cls
     unsigned int unk0C;
     unsigned int unk10;
     unsigned int unk14;
-    FUN_00a3e9a0_src* m_18;
+    NiPathInterpolator_src* m_18;
     unsigned int unk1C;
     float* m_20;
     float m_24;
@@ -127,21 +128,22 @@ class FUN_00a3e9a0_cls
     float GetAccumulatedValue();
 };
 
-void __cdecl _NiFree_00aa10f0(float* p);
-void* __cdecl _NiMalloc_00aa1070(unsigned int n);
+void __cdecl NiFree_00aa10f0(float* p);
+void* __cdecl NiMalloc_00aa1070(unsigned int n);
 
-// If m_24 is negative, allocates a float array sized from m_18->m_08, fills running sums via FUN_00a3e680, stores the last value in m_24, and returns m_24.
+// If m_24 is negative, allocates a float array sized from m_18->m_08, fills running sums via PathLength, stores the last value in m_24, and returns m_24.
 // @fnv 0x00a3e9a0
+// src: XBOX_RETAIL_PDB 0x00a3e9a0
 // pdb: NiPathInterpolator::GetTotalPathLength | NiPathInterpolator.obj | retail, object-file gap fill, high
 // pdb locals: uiNumPathKeys, ePathType, ucSize, ui0, ui1, fLength
-float FUN_00a3e9a0_cls::GetAccumulatedValue()
+float NiPathInterpolator::GetAccumulatedValue()
 {
     if (m_24 < 0.0f)
     {
         unsigned int count = m_18 ? m_18->m_08 : 0;
         unsigned int bytes = count * 4;
-        _NiFree_00aa10f0(m_20);
-        m_20 = (float*)_NiMalloc_00aa1070(bytes);
+        NiFree_00aa10f0(m_20);
+        m_20 = (float*)NiMalloc_00aa1070(bytes);
         m_20[0] = 0.0f;
         unsigned int uiIndex = 0;
         unsigned int last = count - 1;

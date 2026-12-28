@@ -2,18 +2,18 @@
 
 #include "nismartpointer.h"
 
-struct Struct6c89e0
+struct AssignFrom_Struct
 {
     NiPointer<WaitableObject> f0;
     int f4;
     int f8;
     NavMeshPtr fC;
-    Struct6c89e0& AssignFrom(Struct6c89e0 const*);
+    AssignFrom_Struct& AssignFrom(AssignFrom_Struct const*);
 };
 // @fnv 0x006c89e0
 // pdb: ObstacleTaskNavMeshOperation::operator= | NavMeshObstacleTask.obj | debug, call graph, medium
 // pdb params: __that
-Struct6c89e0& Struct6c89e0::AssignFrom(Struct6c89e0 const* apSource)
+AssignFrom_Struct& AssignFrom_Struct::AssignFrom(AssignFrom_Struct const* apSource)
 {
     f0 = apSource->f0;
     f4 = apSource->f4;

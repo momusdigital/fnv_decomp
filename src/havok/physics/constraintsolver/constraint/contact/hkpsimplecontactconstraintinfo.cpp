@@ -77,10 +77,10 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(Node*, Buffer
 extern "C" void __cdecl hkSolverBuildJacobianFromAtomsNotContact(Node*, unsigned short, Buffer*, int*);
 extern "C" Buffer* __cdecl GetSharedBuffer();
 
-// Copies source to a local buffer, follows unk14 links while unk00 >= 0x17, then calls FUN_00d72190 if that node's unk00 is 0x16, else FUN_00d6f460.
+// Copies source to a local buffer, follows unk14 links while unk00 >= 0x17, then calls hkSimpleContactConstraintDataBuildJacobian if that node's unk00 is 0x16, else hkSolverBuildJacobianFromAtomsNotContact.
 // @fnv 0x00d6c5a0
-// src: GUESS 0x00d6c5a0 (confidence: low)
-static void __cdecl Object_CopyData_00d6c5a0(Node* self, int* counter, Buffer* source)
+// src: GUESS 0x00d6c5a0 (confidence: high)
+static void __cdecl AddViscosityAndBuildJacobian(Node* self, int* counter, Buffer* source)
 {
     Buffer buffer;
     union Flag
@@ -116,5 +116,5 @@ static void __cdecl Object_CopyData_00d6c5a0(Node* self, int* counter, Buffer* s
 
 void __cdecl Caller(Node* self, int* counter)
 {
-    Object_CopyData_00d6c5a0(self, counter, GetSharedBuffer());
+    AddViscosityAndBuildJacobian(self, counter, GetSharedBuffer());
 }

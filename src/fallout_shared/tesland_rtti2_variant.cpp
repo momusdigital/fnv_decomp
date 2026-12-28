@@ -19,7 +19,7 @@ struct LandDuplicateEntry : LandDuplicateCalls
     ::TESForm* TESObjectLAND_CreateDuplicateForm(bool abCreateEditorID, void* apCopyMap);
 };
 // @fnv 0x00534880
-// src: XBOX_PDB 0x00534880
+// src: XBOX_RETAIL_PDB 0x00534880
 // pdb: TESObjectLAND::CreateDuplicateForm | TESLand.obj | retail, upstream name already matches, high
 // pdb params: abCreateEditorID, apCopyMap
 // pdb locals: pdupland
@@ -30,7 +30,7 @@ struct LandDuplicateEntry : LandDuplicateCalls
     return duplicate;
 }
 
-extern void* DAT_01187020;
+extern void* kGroupFormType_01187020;
 
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormId);
 
@@ -42,21 +42,21 @@ struct LandSaveGroup5391
     unsigned int groupType;
 };
 
-struct FUN_005391d0_class
+struct TESObjectLAND_View
 {
     TESObjectCELL* __thiscall BGSSaveFormBuffer_GetForm();
-    bool __thiscall TESObjectLAND_SavesBefore_005391d0(LandSaveGroup5391* apGroupFORM);
+    bool __thiscall SavesBefore(LandSaveGroup5391* apGroupFORM);
 };
 
 // @fnv 0x005391d0
-// src: XBOX_PDB 0x005391d0
+// src: XBOX_RETAIL_PDB 0x005391d0
 // pdb: TESObjectLAND::SavesBefore | TESLand.obj | retail, vtable slot, high
 // pdb params: apForm
 // pdb locals: bretval, pformcell, pcellchild, pref
-bool FUN_005391d0_class::TESObjectLAND_SavesBefore_005391d0(LandSaveGroup5391* apGroupFORM)
+bool TESObjectLAND_View::SavesBefore(LandSaveGroup5391* apGroupFORM)
 {
     bool bretval = false;
-    if (apGroupFORM && apGroupFORM->typeTag == DAT_01187020)
+    if (apGroupFORM && apGroupFORM->typeTag == kGroupFormType_01187020)
     {
         switch (apGroupFORM->groupType)
         {

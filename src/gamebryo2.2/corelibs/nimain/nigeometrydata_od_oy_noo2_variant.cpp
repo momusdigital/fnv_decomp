@@ -7,7 +7,7 @@
 #pragma optimize("", off)
 #pragma optimize("", on)
 
-namespace s4a5200 {
+namespace NiGeometry_View {
 
 
 struct Target
@@ -69,7 +69,7 @@ struct Owner
 };
 
 // @fnv 0x004a5200
-// src: COMMUNITY 0x004a5200
+// src: XBOX_DEBUG_PDB 0x004a5200
 // pdb: NiGeometry::SetModelBound | BGSPrimitive.obj | debug, upstream name already matches, high
 // pdb params: kBound
 int Owner::NiGeometry_SetModelBound(int kBound)

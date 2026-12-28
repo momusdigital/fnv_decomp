@@ -32,15 +32,15 @@ public:
     virtual void ClearFlags(unsigned int mask);
     virtual void SetAnimationFlags(unsigned short flags);
     virtual void ResetMovementData();
-    virtual void Update_009dc120(float);
+    virtual void ActorMover_Update(float);
     virtual void vf06();
     virtual void vf07();
     virtual unsigned int vf08();
     virtual bool GetPathingDelta(NiPoint3&);
-    virtual void SaveGame_009df100(BGSSaveFormBuffer* apSaveGameBuffer);
-    virtual void LoadGame_009df3d0(BGSLoadFormBuffer* apLoadGameBuffer);
-    virtual void InitLoadGame_009df8c0(BGSLoadFormBuffer* buffer);
-    virtual void FinishLoadGame_009dfa00(BGSLoadFormBuffer* buffer);
+    virtual void ActorMover_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+    virtual void ActorMover_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    virtual void ActorMover_InitLoadGame(BGSLoadFormBuffer* buffer);
+    virtual void FinishLoadGame(BGSLoadFormBuffer* buffer);
     virtual void ResetPathingState(BGSLoadFormBuffer* apBuffer);
 
     NiPoint3 LookAtPoint;                 // 0x04 // src: XBOX_RETAIL_PDB +0x4 (old: m_kLookAtTargetPosition)
@@ -99,12 +99,12 @@ public:
     void UpdateTeleportPathState();
     void UpdateFlagFromTarget();
     DcVec* GetVec(DcVec* out, float f);
-    PkgTriple* FUN_009de0a0(PkgTriple* out);
+    PkgTriple* GetNextNodeLocation(PkgTriple* out);
     bool ApplyNodeLookup(Fx_Arg* arg);
     bool SetGoal_009dba50(int, int, int, float, int);
     bool SetGoalAndAngle(int, int, int, float, float, int);
     void SetGoalAndAngle(NiPoint3*, TESObjectREFR*, TESWorldSpace*, float, float, int);
-    bool SetGoal_009dbb10(TESObjectREFR*, float, int);
+    bool Dispatch_009dbb10(TESObjectREFR*, float, int);
     void SetGoalAndAngle_(TESObjectREFR*, float, int);
     int GetCurrentNodeIndex();
     bool IsWaitingForAvoidance();
@@ -114,8 +114,8 @@ public:
     float GetDistanceRemaining();
     bool ComputePathPassesThroughPlayersArea();
     void PathingSolution_GetLastVirtualNode();
-    void FUN_009dd0a0();
-    void FUN_009dd150();
+    void ActorMover_StopMoving();
+    void DoStopMoving();
 
     void ClearDataForNewPathingRequest(bool abClearWaitingFlag);
     void ClearDataForNewPathingRequest(int);
@@ -138,11 +138,11 @@ public:
     bool SetGoal(const PathingRequest* request);
     void ActorMover_ClearCurrentData();
     bool PathingSolution_IsValid();
-    void FUN_009dc590(float);
+    void ActorMover_UpdateMovement(float);
     int EndOfCurrentPathCheck();
     bool IsPathingComplete();
     void* RequestRotateActor(NiPoint3 aTargetPoint, bool abForceTurn);
-    bool RequestRotateActor_009dce80(float afTargetAngle, bool abForceTurn);
+    bool ActorMover_RequestRotateActor(float afTargetAngle, bool abForceTurn);
     unsigned int GetPreferredMoveModeType_009dd130();
     void FinishMoving(bool clearHandler);
     void FinishMoving(int);
@@ -150,7 +150,7 @@ public:
     bool GetNodeLocation(int, int);
     bool IsPathValid();
     bool MoveActorToLocation(const NiPoint3& location);
-    void FUN_00483710();
+    void DoIdle_Class();
 
 protected:
     void SetMovementMode(bool);

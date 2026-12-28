@@ -21,7 +21,7 @@
 #include "../../include/NiTObjectArray.h"
 
 extern MemoryManager g_memoryManager;
-extern bool DAT_011f941e;
+extern bool g_bNoSky_011f941e_2;
 template <class T> inline NiPointer<T>::NiPointer() : m_pObject(0)
 {}
 

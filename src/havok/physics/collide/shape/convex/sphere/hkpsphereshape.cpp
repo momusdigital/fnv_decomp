@@ -11,33 +11,33 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 #include "../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../include/hkMonitorStream.h"
 
-extern char const* const g_01268970_arg1;
+extern char const* const hkpConvexTransformShapeBaseClass_arg1;
 void __cdecl hkReferencedObject_calcContentStatistics(char const* const*, char const* const*);
 
 // @fnv 0x00cd8040
 // src: HAVOK_SRC 0x00cd8040
 void __cdecl hkpSphereShape_calcContentStatistics(char const* const* a1, char const* const* a2)
 {
-    hkReferencedObject_calcContentStatistics(a1, &g_01268970_arg1);
+    hkReferencedObject_calcContentStatistics(a1, &hkpConvexTransformShapeBaseClass_arg1);
 }
 
-extern int DAT_010cb5ac;
+extern int hkpSphereShape_vtable;
 
-struct FUN_00cd8160
+struct ConstructSphereShape_Class
 {
-    FUN_00cd8160(float radius);
+    ConstructSphereShape_Class(float radius);
 };
 
 // @fnv 0x00cd8160
 // pdb: hkpSphereShape::hkpSphereShape | hkpSphereShape.obj | debug, object-file run extension, low
 // pdb params: radius
-FUN_00cd8160::FUN_00cd8160(float radius)
+ConstructSphereShape_Class::ConstructSphereShape_Class(float radius)
 {
     *(float*)((char*)this + 0x10) = radius;
     *(unsigned short*)((char*)this + 6) = 1;
     *(int*)((char*)this + 8) = 0;
     *(int*)((char*)this + 0xc) = 1;
-    *(int*)this = (int)&DAT_010cb5ac;
+    *(int*)this = (int)&hkpSphereShape_vtable;
 }
 
 // @fnv 0x00cd8050
@@ -61,7 +61,7 @@ extern "C" LocalM128 _mm_load_ps1(const float*);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 
-struct Shape_00cd8100
+struct GetAabb_Shape
 {
     int unk00;
     int unk04;
@@ -70,7 +70,7 @@ struct Shape_00cd8100
     float m_fSphereRadius;
 };
 
-struct Vec_00cd8100
+struct GetAabb_Vec
 {
     int unk00;
     int unk04;
@@ -87,21 +87,21 @@ struct Vec_00cd8100
     LocalM128 m_pos;
 };
 
-struct Aabb_00cd8100
+struct GetAabb_Aabb
 {
     LocalM128 m_kMinimumCorner;
     LocalM128 m_kMaximumCorner;
 };
 
-struct Shape_00cd8100_cls
+struct GetAabb_Shape_cls
 {
-    void GetAabb(const Vec_00cd8100* t, float tol, Aabb_00cd8100* out);
-    Shape_00cd8100 self;
+    void GetAabb(const GetAabb_Vec* t, float tol, GetAabb_Aabb* out);
+    GetAabb_Shape self;
 };
 
 // Computes the axis-aligned bounding box of a sphere by expanding its position by the radius plus a tolerance.
 // @fnv 0x00cd8100
-void Shape_00cd8100_cls::GetAabb(const Vec_00cd8100* t, float afTolerance, Aabb_00cd8100* apAabb)
+void GetAabb_Shape_cls::GetAabb(const GetAabb_Vec* t, float afTolerance, GetAabb_Aabb* apAabb)
 {
     float r = self.m_fSphereRadius + afTolerance;
     LocalM128 s = _mm_load_ps1(&r);
@@ -112,12 +112,12 @@ void Shape_00cd8100_cls::GetAabb(const Vec_00cd8100* t, float afTolerance, Aabb_
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 
-extern const char DAT_010cb5f4[];
-extern const char DAT_010c41f8[];
+extern const char str_TtrcSphere[];
+extern const char g_CFFCF0TimerEnd_010c41f8[];
 
-void* __cdecl Object_ProcessAndReturnValue_00cd85c0(void* pvResult, float fValue, int a, int b);
+void* __cdecl CastRayAgainstSphere(void* pvResult, float fValue, int a, int b);
 
 class HostCD81
 {
@@ -127,31 +127,32 @@ class HostCD81
     void* RecordTimerCommands(void* pvResult, int a, int b);
 };
 
-// Writes start and end timer commands to the TLS monitor stream around a call to FUN_00cd85c0, then returns pvResult.
+// Writes start and end timer commands to the TLS monitor stream around a call to CastRayAgainstSphere, then returns pvResult.
 // @fnv 0x00cd8190
+// src: XBOX_RETAIL_PDB 0x00cd8190
 // pdb: hkpSphereShape::castRayImpl | hkpSphereShape.obj | retail, string-set bridge, high
 // pdb params: input, results
 void* HostCD81::RecordTimerCommands(void* pvResult, int a, int b)
 {
-    hkMonitorStream* pkStream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pkStream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* end = pkStream->m_end.m_storage;
     if (end < pkStream->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pkCmd = (hkMonitorStream::TimerCommand*)end;
-        pkCmd->m_commandAndMonitor = DAT_010cb5f4;
+        pkCmd->m_commandAndMonitor = str_TtrcSphere;
         _ReadWriteBarrier();
         volatile unsigned int t0 = (unsigned int)__rdtsc();
         pkCmd->m_time0 = t0;
         end += sizeof(hkMonitorStream::TimerCommand);
         pkStream->m_end.m_storage = end;
     }
-    Object_ProcessAndReturnValue_00cd85c0(pvResult, m_fValue, a, b);
-    pkStream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    CastRayAgainstSphere(pvResult, m_fValue, a, b);
+    pkStream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* end2 = pkStream->m_end.m_storage;
     if (end2 < pkStream->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pkCmd = (hkMonitorStream::TimerCommand*)end2;
-        pkCmd->m_commandAndMonitor = DAT_010c41f8;
+        pkCmd->m_commandAndMonitor = g_CFFCF0TimerEnd_010c41f8;
         _ReadWriteBarrier();
         volatile unsigned int t1 = (unsigned int)__rdtsc();
         pkCmd->m_time0 = t1;
@@ -181,7 +182,7 @@ extern "C" LocalM128 _mm_unpacklo_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, int);
 extern "C" int _mm_movemask_ps(LocalM128);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
 class RayMask
@@ -361,7 +362,7 @@ static __forceinline void transposeVectors(LocalM128& r0, LocalM128& r1, LocalM1
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
 struct ProbeSphere : hkpSphereShape
@@ -370,13 +371,13 @@ struct ProbeSphere : hkpSphereShape
 };
 // Performs a vectorized ray-sphere intersection test, writing hit fractions and normals into hits and returning the active RayMask.
 // @fnv 0x00cd8220
-// src: HAVOK_SRC 0x00cd8220
+// src: XBOX_RETAIL_PDB 0x00cd8220
 // pdb: hkpSphereShape::castRayBundleImpl | hkpSphereShape.obj | retail, string-set bridge, high
 // pdb params: input, results, mask
 // pdb locals: assertBuf, ostr, normals, t, radius
 RayMask ProbeSphere::hkpSphereShape_castRayBundleImpl(const RayQuerySet& input, RayHits& results, const RayMask& mask) const
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* pCurrent = s->m_end.m_storage;
     if (pCurrent < s->m_capacityMinus16.m_storage)
     {
@@ -482,7 +483,7 @@ RayMask ProbeSphere::hkpSphereShape_castRayBundleImpl(const RayQuerySet& input, 
             results.m_akRayOutputs[lane].setKey(~0u);
         }
     }
-    s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     pCurrent = s->m_end.m_storage;
     if (pCurrent < s->m_capacityMinus16.m_storage)
     {
@@ -558,7 +559,7 @@ CentreVectorCD80 __stdcall hkpSphereShape_getCentreImpl()
     return result;
 }
 
-struct FUN_00cd8140_Result
+struct hkpSphereShape_getCollisionSpheresImpl_Result
 {
     int unk00;
     int unk04;
@@ -566,7 +567,7 @@ struct FUN_00cd8140_Result
     float unk0C;
 };
 
-struct FUN_00cd8140_Obj
+struct hkpSphereShape_getCollisionSpheresImpl_Class
 {
     int unk00;
     int unk04;
@@ -574,12 +575,12 @@ struct FUN_00cd8140_Obj
     int unk0C;
     float unk10;
 
-    void hkpSphereShape_getCollisionSpheresImpl(FUN_00cd8140_Result* result);
+    void hkpSphereShape_getCollisionSpheresImpl(hkpSphereShape_getCollisionSpheresImpl_Result* result);
 };
 
 // @fnv 0x00cd8140
 // src: HAVOK_SRC 0x00cd8140
-void FUN_00cd8140_Obj::hkpSphereShape_getCollisionSpheresImpl(FUN_00cd8140_Result* result)
+void hkpSphereShape_getCollisionSpheresImpl_Class::hkpSphereShape_getCollisionSpheresImpl(hkpSphereShape_getCollisionSpheresImpl_Result* result)
 {
     _mm_store_ps(reinterpret_cast<float*>(result), _mm_setzero_ps());
     result->unk0C = unk10;

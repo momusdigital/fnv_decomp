@@ -14,7 +14,7 @@
 // src/havok/physics/dynamics/constraint/util/hkpconstraintpivotsutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/util/hkpconstraintpivotsutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00d85160 FUN_00d85160: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d85160 FindClosestShapeKey: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -46,7 +46,7 @@ struct hkTransformq
 };
 
 extern hkTransformq g_identityTransform;
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 
 struct hkpShapeq
 {
@@ -134,8 +134,8 @@ struct hkpClosestCdPointCollectorq : public hkpCdPointCollectorq
     }
     void reset()
     {
-        m_kPoint.setDistance(DAT_0104da48);
-        m_fEarlyOutDistance = DAT_0104da48;
+        m_kPoint.setDistance(g_D2E9B0MaxDistance_0104da48);
+        m_fEarlyOutDistance = g_D2E9B0MaxDistance_0104da48;
         m_pRootCollidableA = 0;
     }
     virtual void AddCdPoint(const void* point);
@@ -397,11 +397,11 @@ struct hkpWorldq
 };
 
 // @fnv 0x00d85160
-// src: GUESS 0x00d85160 (confidence: low)
+// src: GUESS 0x00d85160 (confidence: high)
 // pdb: hkpConstraintPivotsUtil::findClosestShapeKey | hkpConstraintPivotsUtil.obj | retail, object-file run extension, low
 // pdb params: world, shape, pivotInBodySpace
 // pdb locals: sphere, collector, transform, cdBodyB, cdBodyA, input, filter
-unsigned int hkpWorldq_ProcessAndReturnValue_00d85160(hkpWorldq* world, const hkpShapeq* shape, const hkVector4q& position)
+unsigned int FindClosestShapeKey(hkpWorldq* world, const hkpShapeq* shape, const hkVector4q& position)
 {
     hkpSphereShapeq sphere(0.01f);
 

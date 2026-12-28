@@ -11,11 +11,11 @@
 
 // src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00d65970_stub
+struct addWorld_Class
 {
     void hkpShapeDisplayViewer_addWorld(int);
 };
-struct FUN_00d65f70_class
+struct init_Class
 {
     int m_00;
     int m_04;
@@ -25,22 +25,22 @@ struct FUN_00d65f70_class
     int m_14;
     int m_18;
     int m_1c;
-    void ProcessEntries_00d65f70();
+    void hkpShapeDisplayViewer_init();
 };
-struct S_00c6d840_Pair
+struct FindEntry_Pair
 {
     int m_kPointA;
     int m_kPointB;
-    S_00c6d840_Pair(int a, int b) : m_kPointA(a), m_kPointB(b)
+    FindEntry_Pair(int a, int b) : m_kPointA(a), m_kPointB(b)
     {}
 };
-struct S_00c6d840_Entry
+struct FindEntry_Entry
 {
     int m_key;
     int unk04;
-    S_00c6d840_Pair m_uiFilterValue;
+    FindEntry_Pair m_uiFilterValue;
 };
-struct S_00c6d840
+struct FindEntry_Class
 {
     int unk00;
     int unk04;
@@ -72,15 +72,15 @@ struct S_00c6d840
     int unk6C;
     int unk70;
     int unk74;
-    S_00c6d840_Entry* m_entries;
+    FindEntry_Entry* m_entries;
     int m_uiItemCount;
-    S_00c6d840_Pair FindEntry(int key, int unused);
+    FindEntry_Pair FindEntry(int key, int unused);
 };
-struct FUN_00cb1a60_t
+struct clear_Class
 {
     void ResetEntries();
 };
-struct FUN_00d653e0_cls
+struct ResetViewerSubobjectAt54_Class
 {
     int unk00;
     int unk04;
@@ -103,14 +103,14 @@ struct FUN_00d653e0_cls
     int unk48;
     int unk4c;
     int unk50;
-    FUN_00cb1a60_t sub54;
+    clear_Class sub54;
     void ResetEntries_Thunk();
 };
-struct FUN_00d655e0_Item
+struct FindItemIndex_Item
 {
     int key;
 };
-struct FUN_00d655e0_class
+struct FindItemIndex_Class
 {
     int unk00;
     int unk04;
@@ -124,21 +124,21 @@ struct FUN_00d655e0_class
     int unk24;
     int unk28;
     int unk2c;
-    FUN_00d655e0_Item** items30;
+    FindItemIndex_Item** items30;
     int count34;
     int FindItemIndex(int key);
 };
 void* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00d657d0_class
+struct hkpShapeDisplayViewer_Class_00d657d0
 {
-    FUN_00d657d0_class* hkpShapeDisplayViewer_hkpShapeDisplayViewer(int);
+    hkpShapeDisplayViewer_Class_00d657d0* hkpShapeDisplayViewer_hkpShapeDisplayViewer(int);
 };
 void* __cdecl hkpShapeDisplayViewer_create(void* contexts);
-struct GlobalObjectO2_00d472a0
+struct hkClass_GlobalObjectO2
 {
 };
 extern hkProcessFactory* hkProcessFactory_registerProcess;
-extern GlobalObjectO2_00d472a0 g_01268f2c;
+extern hkClass_GlobalObjectO2 g_kSnapshotSuperClass;
 extern void* __cdecl hkpShapeDisplayViewer_create(void*);
 void hkpShapeDisplayViewer_registerViewer();
 struct Target
@@ -147,11 +147,11 @@ struct Target
 };
 struct Adjustor
 {
-    void ForwardCall_00d65fb0();
+    void worldAddedCallback();
 };
 extern int g_D661D0Value;
 int __cdecl Hkpshapedisplayviewer_GetD661D0Value();
-struct FUN_00d652a0_cls
+struct hkpShapeDisplayViewer_View
 {
     virtual void v00() = 0;
     virtual void v04() = 0;
@@ -166,13 +166,13 @@ struct FUN_00d652a0_cls
     int m_18;
     void hkpShapeDisplayViewer_synchronizeTransforms(int arg);
 };
-extern int vftbl_010d1b04;
-extern int vftbl_010d1ae4;
-extern int vftbl_010d1ad4;
-extern int vftbl_010d1ab8;
-extern int vftbl_010d1aa8;
-extern int vftbl_010ccf7c;
-extern int vftbl_0102f13c;
+extern int vftbl_hkpShapeDisplayViewer_vtable_010d1b04;
+extern int vftbl_hkpShapeDisplayViewer_vtable_010d1ae4;
+extern int vftbl_hkpShapeDisplayViewer_vtable_010d1ad4;
+extern int vftbl_hkpShapeDisplayViewer_vtable_010d1ab8;
+extern int vftbl_hkpShapeDisplayViewer_vtable;
+extern int vftbl_hkpWorldPostSimulationListener_vtable;
+extern int vftbl_hkpEntityListener_vtable;
 struct BSAudio;
 struct SpawnedBuf
 {
@@ -183,7 +183,7 @@ struct SpawnedBuf
     void ProcessArgument(hkMemoryAllocator* apAlloc);
     void Object_DoNothing();
 };
-struct FUN_00d66080_cls
+struct hkpShapeDisplayViewer_Class
 {
     int m_vptr00;
     int unk04;
@@ -205,7 +205,7 @@ struct FUN_00d66080_cls
     SpawnedBuf m_buf54;
 
     void hkpShapeDisplayViewer_removeWorld(int i);
-    void FUN_00ddcc60();
+    void hkpWorldViewerBase_View();
     void hkpShapeDisplayViewer_dtor();
 };
 struct OwnerObject
@@ -213,7 +213,7 @@ struct OwnerObject
     int FindItemIndex(int);
     void hkpShapeDisplayViewer_removeWorld(int);
 };
-struct FUN_00d66160_cls
+struct worldRemovedCallback_Class
 {
     int m_00;
     int m_04;
@@ -223,7 +223,7 @@ struct FUN_00d66160_cls
     int m_14;
     int m_18;
     int m_1c;
-    void UpdateFields_00d66160(int arg);
+    void worldRemovedCallback(int arg);
 };
 struct D66180PropertyValue
 {
@@ -341,7 +341,7 @@ template <class T> inline void hkArrayConstruct(T* p, int n, const T& t)
     for (int i = 0; i < n; ++i)
         p[i] = t;
 }
-struct FUN_00d64650_cls
+struct hkpSweptTransformDisplayViewer
 {
     int unk00;
     int unk04;
@@ -359,7 +359,7 @@ struct FUN_00d64650_cls
 
     void hkpSweptTransformDisplayViewer_addWorld(SpawnOwner* world);
 };
-extern int DAT_01268fe0;
+extern int g_D661D0Value_01268fe0_2;
 struct D65610Obj
 {
     virtual void v00();
@@ -382,7 +382,7 @@ struct D65610Self : D65610Prim, D65610Sec
 {
     void hkpShapeDisplayViewer_inactiveEntityMovedCallback(D66180Entity* entity);
 };
-static inline bool HasProperty(const S_00c6d840* props, int key)
+static inline bool HasProperty(const FindEntry_Class* props, int key)
 {
     for (int i = 0; i < props->m_uiItemCount; i++)
     {
@@ -391,8 +391,8 @@ static inline bool HasProperty(const S_00c6d840* props, int key)
     }
     return false;
 }
-static int _getProxyShape(S_00c6d840* entity, bool forLocal, bool* ignoreWholeObject);
-int PropertyQueryCaller(S_00c6d840* props, bool checkOverride, bool* usedDefault);
+static int _getProxyShape(FindEntry_Class* entity, bool forLocal, bool* ignoreWholeObject);
+int PropertyQueryCaller(FindEntry_Class* props, bool checkOverride, bool* usedDefault);
 struct ShapeList
 {
     struct ShapeItem** data;
@@ -414,19 +414,19 @@ struct ShapeSub
     int m_08;
     void EnsureCapacity(int value, int zero);
 };
-extern char DAT_0102f13c[];
-extern char DAT_010ccf7c[];
-extern char DAT_010d1b04[];
-extern char DAT_010d1ae4[];
-extern char DAT_010d1ad4[];
-extern char DAT_010d1ab8[];
-extern char DAT_010d1aa8[];
-extern float DAT_01012054;
-extern int DAT_01268fe8;
-extern int DAT_01268fe4;
+extern char hkpEntityListener_vtable[];
+extern char hkpWorldPostSimulationListener_vtable[];
+extern char hkpShapeDisplayViewer_vtable_010d1b04[];
+extern char hkpShapeDisplayViewer_vtable_010d1ae4[];
+extern char hkpShapeDisplayViewer_vtable_010d1ad4[];
+extern char hkpShapeDisplayViewer_vtable_010d1ab8[];
+extern char hkpShapeDisplayViewer_vtable[];
+extern float kFloat_m1_01012054;
+extern int g_iShapeDisplayViewerSecondSetting;
+extern int g_iShapeDisplayViewerFirstSetting;
 void* __cdecl hkMemoryRouter_getInstance();
 int __cdecl hkString_strCmp(const char* name, void* obj);
-struct FUN_00d657d0_cls
+struct hkpWorldViewerBase
 {
     void* m_vptr00;
     int unk04;
@@ -457,8 +457,8 @@ struct FUN_00d657d0_cls
     int m_6c;
     int m_70;
 
-    void FUN_00ddccb0(ShapeList* contexts);
-    FUN_00d657d0_cls* hkpShapeDisplayViewer_hkpShapeDisplayViewer(ShapeList* contexts);
+    void hkpWorldViewerBase_Class(ShapeList* contexts);
+    hkpWorldViewerBase* hkpShapeDisplayViewer_hkpShapeDisplayViewer(ShapeList* contexts);
 };
 inline hkMemoryAllocator& getMemory_d65f()
 {
@@ -504,7 +504,7 @@ struct Phantom_d65f : Base_d65f, Listener_d65f, Watch2_d65f
 };
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
-struct TtShapeDisplayBase : FUN_00d652a0_cls
+struct TtShapeDisplayBase : hkpShapeDisplayViewer_View
 {
     int m_1c;
     int m_20;
@@ -525,7 +525,7 @@ struct TtTlsData
     int unk08;
     TtTlsRecord* m_kRayEnd;
 };
-extern unsigned int g_0126835c;
+extern unsigned int g_pMonitorStream;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 struct TtShapeDisplayInner
 {
@@ -556,7 +556,7 @@ __forceinline TtShapeDisplayOuter* TtShapeDisplayInner::GetOuter()
 }
 static void __forceinline TtPushEvent(const char* name)
 {
-    TtTlsData* data = (TtTlsData*)TlsGetValue(g_0126835c);
+    TtTlsData* data = (TtTlsData*)TlsGetValue(g_pMonitorStream);
     TtTlsRecord* rec = data->m_cur;
     if (rec < data->m_kRayEnd)
     {
@@ -570,7 +570,7 @@ static void __forceinline TtPushEvent(const char* name)
 struct D661E0Primary
 {
     virtual void vfunc00();
-    virtual void AdjustThisAndForward_00d661e0();
+    virtual void hkpPhysicsContextWorldListener_ScalarDeletingDestructor();
 
     int unk04;
     int unk08;
@@ -582,70 +582,71 @@ struct D661E0Primary
 };
 struct D661E0Secondary
 {
-    virtual void AdjustThisAndForward_00d661e0();
+    virtual void hkpPhysicsContextWorldListener_ScalarDeletingDestructor();
 };
 struct D661E0Object : D661E0Primary, D661E0Secondary
 {
     D661E0Object();
 
 // @fnv 0x00d661e0
-// src: GUESS 0x00d661e0 (confidence: low)
-    virtual void AdjustThisAndForward_00d661e0();
+// src: EXE 0x00d661e0
+    virtual void hkpPhysicsContextWorldListener_ScalarDeletingDestructor();
 };
 D661E0Object::D661E0Object()
 {}
-// sub ecx,8; jmp FUN_00d661f0: adjustor thunk from multiple inheritance.
+// sub ecx,8; jmp ScalarDeletingDestructor_00d661f0: adjustor thunk from multiple inheritance.
 struct PrimaryBase
 {
-    virtual void FUN_00d661f0();
+    virtual void ScalarDeletingDestructor_00d661f0();
     int unk04;
 };
 struct SecondaryBase
 {
-    virtual void FUN_00d661f0();
+    virtual void ScalarDeletingDestructor_00d661f0();
 };
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d661f0
-    virtual void FUN_00d661f0();
+// src: EXE 0x00d661f0
+    virtual void ScalarDeletingDestructor_00d661f0();
 };
 Derived::Derived()
 {}
-// FUN_00d66200 : MSVC this-adjusting thunk  (sub ecx, 0x28 ; jmp <impl>)
+// ScalarDeletingDestructor : MSVC this-adjusting thunk  (sub ecx, 0x28 ; jmp <impl>)
 //
 // Two bases declare the same virtual, so the derived class overrides one
 // function for both of them and the compiler emits one adjustor thunk per
 // secondary base.  The first base is padded to 40 bytes so the second
 // base lands at +0x28.  The override is DECLARED ONLY, so this thunk
-// is the single defined function symbol carrying the name FUN_00d66200; a defined
+// is the single defined function symbol carrying the name ScalarDeletingDestructor; a defined
 // key function makes the vftable that references the thunk be emitted here.
-struct A1_00d66200
+struct hkpEntityListener_A1
 {
-    A1_00d66200();
-    virtual void AdjustThisAndForward_00d66200();
+    hkpEntityListener_A1();
+    virtual void hkpEntityListener_ScalarDeletingDestructor();
     char pad[0x24];
 };
-struct A2_00d66200
+struct hkpEntityListener_A2
 {
-    A2_00d66200();
+    hkpEntityListener_A2();
 // @fnv 0x00d66200
-// src: GUESS 0x00d66200 (confidence: low)
-    virtual void AdjustThisAndForward_00d66200();
+// src: EXE 0x00d66200
+    virtual void hkpEntityListener_ScalarDeletingDestructor();
 };
-struct Own_00d66200 : A1_00d66200, A2_00d66200
+struct hkBaseObject_Own : hkpEntityListener_A1, hkpEntityListener_A2
 {
-    Own_00d66200();
+    hkBaseObject_Own();
     virtual void key_fn();  // key function - defined, so the vftable is emitted
-    void AdjustThisAndForward_00d66200();    // the shared override - declared only
+    void hkpEntityListener_ScalarDeletingDestructor();    // the shared override - declared only
 };
-Own_00d66200::Own_00d66200()
+hkBaseObject_Own::hkBaseObject_Own()
 {}
-void Own_00d66200::key_fn()
+void hkBaseObject_Own::key_fn()
 {}
-Own_00d66200* make_00d66200()
+hkBaseObject_Own* ScalarDeletingDestructor()
 {
-    static Own_00d66200 o;
+    static hkBaseObject_Own o;
     return &o;
 }
 struct OutVec
@@ -834,7 +835,7 @@ struct Node
     int m_2c;
     float hkpWorld_getCurrentTime();
 };
-class S00d653f0_Obj
+class SynchronizeShapeTransforms_Class
 {
   public:
     int unk00;
@@ -864,7 +865,7 @@ class S00d653f0_Obj
     int unk60;
     int unk64;
     float m_68;
-    void hkpShapeDisplayViewer_synchronizeTransforms_00d653f0(Visitor* a1, Node* a2);
+    void SynchronizeShapeTransforms(Visitor* a1, Node* a2);
 };
 
 #include <xmmintrin.h>
@@ -895,7 +896,7 @@ struct S65_Pair
         return (void*)(unsigned long)bits;
     }
 };
-struct S65_Param : S_00c6d840
+struct S65_Param : FindEntry_Class
 {
     int p80;
     int p84;
@@ -962,7 +963,7 @@ struct S65_Map
 };
 struct S65_Ref
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct S65_Val
 {
@@ -975,9 +976,9 @@ struct S65_Str
     int s00;
     int s04;
     int s08;
-    void FUN_00cb1600(char* buf, int bufSize);
-    void ProcessAndReturnValue_00cc01c0(const char* s);
-    void FUN_00cc00e0();
+    void hkErrStream_View(char* buf, int bufSize);
+    void Append(const char* s);
+    void hkOstream_View();
 };
 struct S65_Elem
 {
@@ -1036,7 +1037,7 @@ struct S65_NewObj
     S65_V4 c1;
     S65_V4 c2;
     S65_V4 t;
-    S65_NewObj* FUN_00de1d20(void* v);
+    S65_NewObj* hkDisplayConvex(void* v);
     float& cell(int row, int col)
     {
         return ((float*)&c0)[col * 4 + row];
@@ -1068,9 +1069,9 @@ struct S65_Item
     S65_IntArr arr;
 };
 
-extern S65_Err* DAT_01268360;
-extern const char str_010d196c[];
-extern const char str_010d1b18[];
+extern S65_Err* s_instance_01268360;
+extern const char str_UnableToBuildDisplayGeometryFrom[];
+extern const char str_VisualDebuggerViewerCollide[];
 
 // src: HAVOK_LIB 0x00d652c0
 static __declspec(noinline) void* _getProxyShape(S65_Param* entity, bool forLocal, unsigned char* ignoreWholeObject)
@@ -1147,7 +1148,7 @@ inline void* operator new(unsigned int, void* p)
 }
 
 // @fnv 0x00d65ad0
-// src: XBOX_PDB 0x00d65ad0
+// src: XBOX_RETAIL_PDB 0x00d65ad0
 // pdb: hkpShapeDisplayViewer::entityAddedCallback | hkpShapeDisplayViewer.obj | retail, upstream name already matches, high
 // pdb params: entity
 // pdb locals: ignoreObject, displayGeometries, id, shapeBuilder, env, reportBuf, ostr
@@ -1201,10 +1202,10 @@ void S65_Self::hkpShapeDisplayViewer_entityAddedCallback(S65_Param* entity)
                 {
                     __declspec(align(16)) char buf[0x200];
                     S65_Str str;
-                    str.FUN_00cb1600(buf, 0x200);
-                    str.ProcessAndReturnValue_00cc01c0(str_010d196c);
-                    DAT_01268360->d0c(0, -1, buf, str_010d1b18, 0x13c);
-                    str.FUN_00cc00e0();
+                    str.hkErrStream_View(buf, 0x200);
+                    str.Append(str_UnableToBuildDisplayGeometryFrom);
+                    s_instance_01268360->d0c(0, -1, buf, str_VisualDebuggerViewerCollide, 0x13c);
+                    str.hkOstream_View();
                     vec.count--;
                     if (vec.count != i)
                         vec.data[i] = vec.data[vec.count];
@@ -1213,7 +1214,7 @@ void S65_Self::hkpShapeDisplayViewer_entityAddedCallback(S65_Param* entity)
             void* v = entity->pointerProperty(0x1135);
             if (v && (void*)v == ret)
             {
-                ((S65_Ref*)v)->FUN_00c905b0();
+                ((S65_Ref*)v)->hkReferencedObject_removeReference();
                 entity->hkpWorldObject_removeProperty(0x1135);
             }
         }
@@ -1224,7 +1225,7 @@ void S65_Self::hkpShapeDisplayViewer_entityAddedCallback(S65_Param* entity)
                 entity->hkpWorldObject_removeProperty(0x1131);
             S65_NewObj* mem = (S65_NewObj*)s65Heap().blockAlloc(0x60);
             mem->s04 = (short)0x60;
-            S65_NewObj* obj = mem->FUN_00de1d20(a ? a : alt);
+            S65_NewObj* obj = mem->hkDisplayConvex(a ? a : alt);
             obj->c0.q = _mm_setzero_ps();
             obj->c1.q = _mm_setzero_ps();
             obj->c2.q = _mm_setzero_ps();
@@ -1249,7 +1250,7 @@ void S65_Self::hkpShapeDisplayViewer_entityAddedCallback(S65_Param* entity)
     {
         if (vec.count > 0 || isNew || !b3c)
         {
-            host->v04(&vec, &entity->transform, nv, DAT_01268fe0, key);
+            host->v04(&vec, &entity->transform, nv, g_D661D0Value_01268fe0_2, key);
             if (b39)
             {
                 sub14.insert(key, (int)nv);
@@ -1262,14 +1263,14 @@ void S65_Self::hkpShapeDisplayViewer_entityAddedCallback(S65_Param* entity)
                     val = (entity->motionType == 5) ? f44 : f48;
             }
             if (val)
-                host->v0c(val, nv, DAT_01268fe0);
+                host->v0c(val, nv, g_D661D0Value_01268fe0_2);
         }
     }
     else
     {
         int n = sub20.LookupHashEntry(key, 1) + 1;
         sub20.insert(key, n);
-        host->v08(existing, &entity->transform, nv, DAT_01268fe0, key);
+        host->v08(existing, &entity->transform, nv, g_D661D0Value_01268fe0_2, key);
     }
     for (int i = 0; i < vec.count; i++)
     {

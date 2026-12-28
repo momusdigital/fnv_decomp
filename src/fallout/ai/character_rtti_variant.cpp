@@ -16,22 +16,22 @@ namespace CharacterRTTIVariant
 {
 extern double _gModifierZero;
 
-struct FUN_004bc5f0
+struct ItemChange
 {
     void* extraData;
     int count;
     TESBoundObject* object;
-    ~FUN_004bc5f0();
-    TESBoundObject* FUN_0044ddc0();
-    float FUN_004be0b0(ActorValueOwner*);
+    ~ItemChange();
+    TESBoundObject* GetFlags_0044ddc0_2();
+    float GetModifiedDamageThreshold(ActorValueOwner*);
 };
 struct EquipmentList536
 {
-    FUN_004bc5f0* InventoryChanges_GetWornItem(int, bool);
+    ItemChange* InventoryChanges_GetWornItem(int, bool);
 };
 struct ExtraList536
 {
-    EquipmentList536* FUN_00418520();
+    EquipmentList536* ExtraDataList_GetContainerChanges();
 };
 // These adapters declare unit-local entry points missing from the shared class;
 // all object layout and base-class conversions come from Character.
@@ -40,7 +40,7 @@ struct CharacterEquipmentWeight : Character
     float Character_GetArmorDamageThreshold();
 };
 // @fnv 0x008d2110
-// src: COMMUNITY 0x008d2110
+// src: XBOX_RETAIL_PDB 0x008d2110
 // pdb: Character::GetArmorThreshold | Character.obj | retail, object-file gap fill, high
 // pdb locals: iarmorFoundCount, parmorFound, pinventory, pchange, i, parmo, balreadyCounted, j
 float CharacterEquipmentWeight::Character_GetArmorDamageThreshold()
@@ -51,8 +51,8 @@ float CharacterEquipmentWeight::Character_GetArmorDamageThreshold()
     if (fArmorThreshold < _gModifierZero)
     {
         fArmorThreshold = 0.0f;
-        EquipmentList536* list6 = static_cast<ExtraList536*>(Actor::BSFile_GetDevice())->FUN_00418520();
-        FUN_004bc5f0* item7 = 0;
+        EquipmentList536* list6 = static_cast<ExtraList536*>(Actor::BSFile_GetDevice())->ExtraDataList_GetContainerChanges();
+        ItemChange* item7 = 0;
         if (list6)
         {
             for (int index = 0; index < 20; ++index)
@@ -60,7 +60,7 @@ float CharacterEquipmentWeight::Character_GetArmorDamageThreshold()
                 item7 = list6->InventoryChanges_GetWornItem(index, false);
                 if (item7)
                 {
-                    ::TESObjectARMO* armor = dynamic_cast<::TESObjectARMO*>(item7->FUN_0044ddc0());
+                    ::TESObjectARMO* armor = dynamic_cast<::TESObjectARMO*>(item7->GetFlags_0044ddc0_2());
                     if (armor)
                     {
                         bool found4 = false;
@@ -71,7 +71,7 @@ float CharacterEquipmentWeight::Character_GetArmorDamageThreshold()
                         }
                         if (!found4)
                         {
-                            fArmorThreshold += item7->FUN_004be0b0(static_cast<ActorValueOwner*>(this));
+                            fArmorThreshold += item7->GetModifiedDamageThreshold(static_cast<ActorValueOwner*>(this));
                             forms3[count] = armor;
                             ++count;
                         }
@@ -89,22 +89,22 @@ float __cdecl BSMIN(float a, float b);
 
 // Adapted from an unverified 2026-10-23 contribution by another contributor.
 
-struct InventoryEntry_8d22b0
+struct ItemChange_InventoryEntry
 {
-    ~InventoryEntry_8d22b0();
+    ~ItemChange_InventoryEntry();
     TESBoundObject* GetBaseObject();
     float ItemChange_GetModifiedArmorRating(ActorValueOwner* apActor);
 };
-struct InventoryData_8d22b0
+struct InventoryChanges_InventoryData
 {
-    InventoryEntry_8d22b0* GetEquippedEntry(int aeBodyPart, int flags);
+    ItemChange_InventoryEntry* GetEquippedEntry(int aeBodyPart, int flags);
 };
-struct ContainerChanges_8d22b0
+struct ExtraDataList_ContainerChanges
 {
-    InventoryData_8d22b0* GetData();
+    InventoryChanges_InventoryData* GetData();
 };
 
-extern ::Setting originalRuntimeFloatSetting1016;
+extern ::Setting fMaxArmorRating;
 
 struct CharacterArmorWeight : public Character
 {
@@ -112,7 +112,7 @@ struct CharacterArmorWeight : public Character
 };
 
 // @fnv 0x008d22b0
-// src: COMMUNITY 0x008d22b0
+// src: XBOX_RETAIL_PDB 0x008d22b0
 // pdb: Character::GetArmorRating | Character.obj | retail, object-file gap fill, high
 // pdb locals: iarmorFoundCount, parmorFound, pinventory, pchange, i, parmo, balreadyCounted, j
 float CharacterArmorWeight::Character_GetArmorDamageResistance()
@@ -123,8 +123,8 @@ float CharacterArmorWeight::Character_GetArmorDamageResistance()
     if (fArmorRating < 0.0)
     {
         fArmorRating = 0.0f;
-        InventoryData_8d22b0* items = static_cast<ContainerChanges_8d22b0*>(Actor::BSFile_GetDevice())->GetData();
-        InventoryEntry_8d22b0* entry = 0;
+        InventoryChanges_InventoryData* items = static_cast<ExtraDataList_ContainerChanges*>(Actor::BSFile_GetDevice())->GetData();
+        ItemChange_InventoryEntry* entry = 0;
         if (items)
         {
             for (int i = 0; i < 20; i++)
@@ -155,37 +155,37 @@ float CharacterArmorWeight::Character_GetArmorDamageResistance()
             }
         }
     }
-    return *originalRuntimeFloatSetting1016.GetFloat() > 0.0
-               ? BSMIN(fArmorRating, *originalRuntimeFloatSetting1016.GetFloat())
+    return *fMaxArmorRating.GetFloat() > 0.0
+               ? BSMIN(fArmorRating, *fMaxArmorRating.GetFloat())
                : fArmorRating;
 }
 
 struct InventoryEntryWeight534
 {
-    double FUN_004bd400();
+    double GetValue();
 };
 struct EquipmentList534
 {
-    FUN_004bc5f0* InventoryChanges_GetWornItem(int, bool);
+    ItemChange* InventoryChanges_GetWornItem(int, bool);
 };
 struct ExtraList534
 {
-    EquipmentList534* FUN_00418520();
+    EquipmentList534* ExtraDataList_GetContainerChanges();
 };
-extern ::Setting DAT_011d0ca8, DAT_011d1104, DAT_011d0d14, DAT_011d043c;
+extern ::Setting fClothingArmorScale, fClothingArmorBase, fClothingClassScale, fClothingBase;
 struct CharacterClothingWeight : Character
 {
     float Character_GetClothingValue();
 };
 // @fnv 0x008d3110
-// src: XBOX_PDB 0x008d3110
+// src: XBOX_RETAIL_PDB 0x008d3110
 // pdb: Character::GetClothingValue | Character.obj | retail, upstream name already matches, high
 // pdb locals: pinventory, afReturnValue, pchange, i, pcloth, parmo
 float CharacterClothingWeight::Character_GetClothingValue()
 {
     float weight = 0.0f;
-    EquipmentList534* list = static_cast<ExtraList534*>(Actor::BSFile_GetDevice())->FUN_00418520();
-    FUN_004bc5f0* item9 = 0;
+    EquipmentList534* list = static_cast<ExtraList534*>(Actor::BSFile_GetDevice())->ExtraDataList_GetContainerChanges();
+    ItemChange* item9 = 0;
     int index2;
     ::TESObjectARMO* armor7;
     ::TESObjectCLOT* clothing;
@@ -196,14 +196,14 @@ float CharacterClothingWeight::Character_GetClothingValue()
             item9 = list->InventoryChanges_GetWornItem(index2, false);
             if (item9)
             {
-                armor7 = dynamic_cast<::TESObjectARMO*>(item9->FUN_0044ddc0());
-                clothing = dynamic_cast<::TESObjectCLOT*>(item9->FUN_0044ddc0());
+                armor7 = dynamic_cast<::TESObjectARMO*>(item9->GetFlags_0044ddc0_2());
+                clothing = dynamic_cast<::TESObjectCLOT*>(item9->GetFlags_0044ddc0_2());
                 if (armor7)
                     weight +=
-                        ((InventoryEntryWeight534*)item9)->FUN_004bd400() * *DAT_011d0ca8.GetFloat() + *DAT_011d1104.GetFloat();
+                        ((InventoryEntryWeight534*)item9)->GetValue() * *fClothingArmorScale.GetFloat() + *fClothingArmorBase.GetFloat();
                 else if (clothing)
                     weight +=
-                        ((InventoryEntryWeight534*)item9)->FUN_004bd400() * *DAT_011d0d14.GetFloat() + *DAT_011d043c.GetFloat();
+                        ((InventoryEntryWeight534*)item9)->GetValue() * *fClothingClassScale.GetFloat() + *fClothingBase.GetFloat();
                 // GetEquippedItem returns an owned temporary inventory entry.
                 delete item9;
                 item9 = 0;

@@ -31,16 +31,16 @@
 #include "../include/BGSTerrainManager.h"
 #include "../include/BGSTerrainNode.h"
 
-// Shared DistantTreeBlockLocal_006fe330 is 0x35 bytes; the game allocates 0x4C at 0x006FE3D1.
+// Shared BGSTerrainNode_DistantTreeBlockLocal is 0x35 bytes; the game allocates 0x4C at 0x006FE3D1.
 // Keep this local definition until the approved shared layout supports that size.
 // local form of BGSDistantTreeBlock: 0x006fe330 needs the 0x4c-byte allocation; the shared layout changes its allocation immediate (one byte differs).
-class DistantTreeBlockLocal_006fe330
+class BGSTerrainNode_DistantTreeBlockLocal
 {
   public:
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C,
         unk40, unk44, unk48;
-    DistantTreeBlockLocal_006fe330(BGSTerrainNode* pNode, unsigned int uiTreeBlockIndex, unsigned short sX, unsigned short sY);
-    ~DistantTreeBlockLocal_006fe330();
+    BGSTerrainNode_DistantTreeBlockLocal(BGSTerrainNode* pNode, unsigned int uiTreeBlockIndex, unsigned short sX, unsigned short sY);
+    ~BGSTerrainNode_DistantTreeBlockLocal();
     bool IsLoaded();
     void Prepare();
     void Attach();
@@ -95,6 +95,7 @@ const char kInvalidMorphDistances[] =
 
 // Initializes a terrain node: stores manager/parent/level/coords, computes center and distances, and recursively creates four child nodes unless at min level.
 // @fnv 0x006fd210
+// src: XBOX_RETAIL_PDB 0x006fd210
 // pdb: BGSTerrainNode::BGSTerrainNode | BGSTerrainNode.obj | retail, upstream name already matches, high
 // pdb params: apManager, apParent, asBaseCellX, asBaseCellY, aiLevel, abPersistentNode
 // pdb locals: fchunkCornerX, fchunkCenterY, tempMemContext, fchunkCornerY, fchunkCenterX, fchunkWidth, corner, i, bpersistent, inewLevel, shalfCellX, shalfCellY
@@ -133,7 +134,7 @@ BGSTerrainNode::BGSTerrainNode(BGSTerrainManager* apManager, BGSTerrainNode* apP
         short sMX = m_sX + (iLevel >> 1);
         short sMid = m_sY + (iLevel >> 1);
         bool bChildPersistent = false;
-        if (*bKeepLowDetailTerrain.FUN_00408d60() && uH == pManager->GetMaxLevel())
+        if (*bKeepLowDetailTerrain.Bool_00408d60() && uH == pManager->GetMaxLevel())
             bChildPersistent = true;
         pChildren[0] = new BGSTerrainNode(pManager, this, m_sX, m_sY, uH, bChildPersistent);
         pChildren[1] = new BGSTerrainNode(pManager, this, m_sX, sMid, uH, bChildPersistent);
@@ -166,17 +167,18 @@ BGSTerrainNode::BGSTerrainNode(BGSTerrainManager* apManager, BGSTerrainNode* apP
     m_bNodeStateFlag = false;
 }
 
-struct FUN_00485b60
+struct GetFormIDAsSaved_Class
 {
     unsigned int TESForm_GetFormIDWithoutIndex();
     TESFile* GetFile(int);
     unsigned int Go();
 };
-// Calls FUN_00485bc0, checks whether the first file's list is non-empty, and ORs that flag into bit 24 of the result.
+// Calls TESForm_GetFormIDWithoutIndex, checks whether the first file's list is non-empty, and ORs that flag into bit 24 of the result.
 // @fnv 0x00485b60
+// src: XBOX_DEBUG_PDB 0x00485b60
 // pdb: TESForm::GetFormIDAsSaved | TESForm.obj | debug, call graph, medium
 // pdb locals: ifileindex, iid, pfile
-unsigned int FUN_00485b60::Go()
+unsigned int GetFormIDAsSaved_Class::Go()
 {
     char flag;
     unsigned int result;
@@ -190,69 +192,71 @@ unsigned int FUN_00485b60::Go()
     return result;
 }
 
-struct FUN_006fca40
+struct DeleteTerrainNode_Class
 {
     void* Del(unsigned int);
 };
-struct FUN_006fd7b0
+struct BGSTerrainNode_View
 {
     void Go(int);
 };
-struct FUN_006fd750
+struct MagicItem_View
 {
     void Unload();
 };
 // Calls Go(7), then for each of the four pointers at offset 0x20 calls Del(1) on the non-null ones.
 // @fnv 0x006fd750
+// src: XBOX_RETAIL_PDB 0x006fd750
 // pdb: MagicItem::Unload | MagicItem.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: abRelease
 // pdb locals: plist, binProgess, pavEffectSetting, pitem, pes, pform, pweapon, parmor, pcreature, pnpc, modelList, pfilename, path, pfilelist, plastBackSlash, pcreatureFileList, plastSlash, pkfList, pFilenameList, pspecialList
-void FUN_006fd750::Unload()
+void MagicItem_View::Unload()
 {
-    ((FUN_006fd7b0*)this)->Go(7);
+    ((BGSTerrainNode_View*)this)->Go(7);
     for (int i = 0; i < 4; i++)
     {
-        FUN_006fca40* c = ((FUN_006fca40**)((char*)this + 0x20))[i];
-        FUN_006fca40* p = c;
+        DeleteTerrainNode_Class* c = ((DeleteTerrainNode_Class**)((char*)this + 0x20))[i];
+        DeleteTerrainNode_Class* p = c;
         p ? p->Del(1) : 0;
     }
 }
 
-extern int DAT_011d8670;
+extern int g_pActiveTerrainManager;
 
 // @fnv 0x006fd8e0
 // src: COMMUNITY 0x006fd8e0
 int __cdecl BGSTerrainManager_GetActive()
 {
-    return DAT_011d8670;
+    return g_pActiveTerrainManager;
 }
 
 void __cdecl operator delete(void*);
-struct FUN_006fa420
+struct BGSTerrainChunk_View
 {
     void Dtor();
 };
-struct FUN_006fd8f0
+struct DeleteTerrainChunk_Class
 {
     void* Del(unsigned int flags);
 };
 // Calls Dtor on this object, frees it with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x006fd8f0
+// src: GUESS 0x006fd8f0 (confidence: medium)
 // pdb: BGSTerrainChunk::`scalar deleting destructor' | BGSTerrainNode.obj | debug, object-file run extension, low
-void* FUN_006fd8f0::Del(unsigned int flags)
+void* DeleteTerrainChunk_Class::Del(unsigned int flags)
 {
-    ((FUN_006fa420*)this)->Dtor();
+    ((BGSTerrainChunk_View*)this)->Dtor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
 void __cdecl operator delete(void*);
-struct FUN_006f5370
+struct Dtor_Class
 {
     void Dtor();
 };
-struct FUN_006fd920
+struct BGSDistantObjectBlock_ScalarDtor_Class
 {
     void* BGSDistantObjectBlock_ScalarDtor(unsigned int flags);
 };
@@ -260,21 +264,21 @@ struct FUN_006fd920
 // @fnv 0x006fd920
 // src: XBOX_DEBUG_PDB 0x006fd920
 // pdb: BGSDistantObjectBlock::`scalar deleting destructor' | BGSTerrainNode.obj | debug, call graph, high
-void* FUN_006fd920::BGSDistantObjectBlock_ScalarDtor(unsigned int flags)
+void* BGSDistantObjectBlock_ScalarDtor_Class::BGSDistantObjectBlock_ScalarDtor(unsigned int flags)
 {
-    ((FUN_006f5370*)this)->Dtor();
+    ((Dtor_Class*)this)->Dtor();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_006fd980_shell;
+struct UnloadDataRecurse_Class;
 struct Mgr
 {
-    FUN_006fd980_shell* _ref_00726070();
+    UnloadDataRecurse_Class* BSstrcat_00726070_2();
 };
 void BGSDistantTreeBlock_DeallocateStaticData();
-struct FUN_006fd980_shell
+struct UnloadDataRecurse_Class
 {
     Mgr* pManager;
     int f4, f8;
@@ -284,16 +288,16 @@ struct FUN_006fd980_shell
     void* pChunk;
     void* pBlock;
     int f18, f1c;
-    FUN_006fd980_shell* pChildren[4];
+    UnloadDataRecurse_Class* pChildren[4];
     void ClearSelectedParts(int a);
     void BGSTerrainNode_UnloadDataRecurse(int aeDataToUnload);
 };
 // @fnv 0x006fd980
-// src: COMMUNITY 0x006fd980
+// src: XBOX_RETAIL_PDB 0x006fd980
 // pdb: BGSTerrainNode::UnloadDataRecurse | BGSTerrainNode.obj | retail, upstream name already matches, high
 // pdb params: aeDataToUnload
 // pdb locals: i
-void FUN_006fd980_shell::BGSTerrainNode_UnloadDataRecurse(int aeDataToUnload)
+void UnloadDataRecurse_Class::BGSTerrainNode_UnloadDataRecurse(int aeDataToUnload)
 {
     if (pChunk || pBlock)
         ClearSelectedParts(aeDataToUnload);
@@ -305,12 +309,12 @@ void FUN_006fd980_shell::BGSTerrainNode_UnloadDataRecurse(int aeDataToUnload)
     m_bNodeStateFlag = 0;
     if (aeDataToUnload & 4)
     {
-        if (this == pManager->_ref_00726070())
+        if (this == pManager->BSstrcat_00726070_2())
             BGSDistantTreeBlock_DeallocateStaticData();
     }
 }
 
-struct FUN_006fe280_shell
+struct GetNiObj_Class
 {
     int f0;
     GO m;
@@ -318,12 +322,12 @@ struct FUN_006fe280_shell
 };
 // Returns a NiObj pointer: a null-initialized GO when b is true, otherwise the stored m member.
 // @fnv 0x006fe280
-NiObj* FUN_006fe280_shell::GetNiObj(bool abNull)
+NiObj* GetNiObj_Class::GetNiObj(bool abNull)
 {
     return (abNull ? GO(0) : m);
 }
 
-struct FUN_006ff0a0
+struct IsEntryFieldZero_Class
 {
     bool Chk(int idx);
 };
@@ -337,12 +341,13 @@ struct Ent
 };
 // Returns true when the Ent at index idx in the array at this+0xc4 has a null b pointer.
 // @fnv 0x006ff0a0
-bool FUN_006ff0a0::Chk(int aiIndex)
+// src: GUESS 0x006ff0a0 (confidence: medium)
+bool IsEntryFieldZero_Class::Chk(int aiIndex)
 {
     return (*(Ent**)((char*)this + 0xc4))[aiIndex].b == 0;
 }
 
-struct FUN_006ff210_shell
+struct BGSTerrainNode_SetFloatPairForLinkID_Class
 {
     char pad[0x58];
     int mode;
@@ -353,7 +358,7 @@ struct FUN_006ff210_shell
 // src: COMMUNITY 0x006ff210
 // pdb: BGSTerrainNode::GetOffsetFromParent | BGSTerrainNode.obj | debug, object-file gap fill, low
 // pdb locals: foffx, foffy
-NiPoint2 FUN_006ff210_shell::BGSTerrainNode_SetFloatPairForLinkID()
+NiPoint2 BGSTerrainNode_SetFloatPairForLinkID_Class::BGSTerrainNode_SetFloatPairForLinkID()
 {
     float x, y;
     switch (mode)
@@ -386,7 +391,7 @@ typedef void (__thiscall* TerrainSetBoolFunction)(NiNode*, int, int, int);
 #define SetTerrainNodeBool(node, index, enabled, value) \
     ((*reinterpret_cast<TerrainSetBoolFunction**>(node))[60](node, index, enabled, value))
 
-namespace fnv_006ff2c0 {
+namespace fnv_UpdateTileFromChunk {
 struct Chunk
 {
     int BGSTerrainChunk_GetTexture(int aTexType);
@@ -397,7 +402,7 @@ struct Holder
     Chunk* chunk;
 };
 extern AnimIdle g_timeGlobal;
-struct FUN_006ff2c0_shell
+struct UpdateTileFromChunk_Class
 {
     char pad[0x10];
     Tile* tile;
@@ -412,14 +417,14 @@ struct FUN_006ff2c0_shell
 // @fnv 0x006ff2c0
 // pdb: BGSTerrainNode::StartTextureMorph | BGSTerrainNode.obj | retail, object-file run extension, low
 // pdb locals: pdiffuse, plp, pnormal, off
-void FUN_006ff2c0_shell::UpdateTileFromChunk()
+void UpdateTileFromChunk_Class::UpdateTileFromChunk()
 {
     int c;
     NiNode* b;
     int a;
     c = holder->chunk->BGSTerrainChunk_GetTexture(0);
     a = holder->chunk->BGSTerrainChunk_GetTexture(1);
-    b = reinterpret_cast<NiNode*>(tile->GetModel_0056c7f0());
+    b = reinterpret_cast<NiNode*>(tile->GetNode_0056c7f0());
     if (b)
     {
         SetTerrainNodeBool(b, 0, 1, c);
@@ -430,9 +435,9 @@ void FUN_006ff2c0_shell::UpdateTileFromChunk()
         flag = true;
     }
 }
-}  // namespace fnv_006ff2c0
+}  // namespace fnv_UpdateTileFromChunk
 
-struct FUN_006ff380_shell
+struct BGSTerrainNode_EndFade_Class
 {
     int f0, f4, f8, fc;
     Tile* tile;
@@ -444,11 +449,11 @@ struct FUN_006ff380_shell
 // src: COMMUNITY 0x006ff380
 // pdb: BGSTerrainNode::EndTextureMorph | BGSTerrainNode.obj | retail, object-file run extension, low
 // pdb locals: plp
-void FUN_006ff380_shell::BGSTerrainNode_EndFade()
+void BGSTerrainNode_EndFade_Class::BGSTerrainNode_EndFade()
 {
     NiNode* node;
     flag = 0;
-    node = tile->GetModel_0056c7f0();
+    node = tile->GetNode_0056c7f0();
     if (node)
     {
         node->BSShaderPPLightingProperty_SetLODTexParams(0.0f, 0.0f, 1.0f);
@@ -457,7 +462,7 @@ void FUN_006ff380_shell::BGSTerrainNode_EndFade()
     }
 }
 
-namespace fnv_006ff4c0 {
+namespace fnv_ProcessBlock {
 struct Inner
 {
     unsigned int Conv() const;
@@ -470,7 +475,7 @@ struct Block
 {
     void BGSDistantObjectBlock_CreateApocalypseTask(unsigned int a, unsigned int b, unsigned short c, unsigned short d);
 };
-struct FUN_006ff4c0_shell
+struct ImageSpaceManager
 {
     Mgr* pManager;
     unsigned int iLevel;
@@ -479,8 +484,8 @@ struct FUN_006ff4c0_shell
     int fc, f10;
     Block* pBlock;
     int f18, f1c;
-    FUN_006ff4c0_shell* pChildren[4];
-    unsigned int _ref_00726070();
+    ImageSpaceManager* pChildren[4];
+    unsigned int BSstrcat_00726070_2();
     Inner* Conv() const;
     void ProcessBlock();
 };
@@ -488,13 +493,13 @@ struct FUN_006ff4c0_shell
 // pdb: BGSTerrainNode::~BGSTerrainNode | BGSTerrainNode.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BGSTerrainNode::TriggerApocalypseRecurse
 // pdb locals: i
-void FUN_006ff4c0_shell::ProcessBlock()
+void ImageSpaceManager::ProcessBlock()
 {
-    if (_ref_00726070() == pManager->GetThreadID() && pBlock)
+    if (BSstrcat_00726070_2() == pManager->GetThreadID() && pBlock)
     {
         pBlock->BGSDistantObjectBlock_CreateApocalypseTask(Conv()->Conv(), iLevel, m_sX, m_sY);
     }
-    else if (_ref_00726070() > pManager->GetThreadID())
+    else if (BSstrcat_00726070_2() > pManager->GetThreadID())
     {
         for (int i = 0; i < 4; i++)
         {
@@ -503,14 +508,14 @@ void FUN_006ff4c0_shell::ProcessBlock()
         }
     }
 }
-}  // namespace fnv_006ff4c0
+}  // namespace fnv_ProcessBlock
 
-struct FUN_006fda10_shell
+struct BGSTerrainNode_DestroyRecurse_Class
 {
     void* pad0[4];
-    FUN_006fd8f0* pChunk;  // +0x10
+    DeleteTerrainChunk_Class* pChunk;  // +0x10
     void* pad14[3];
-    FUN_006fda10_shell* pChildren[4];  // +0x20
+    BGSTerrainNode_DestroyRecurse_Class* pChildren[4];  // +0x20
     char pad30[0x2c];
     bool m_bPersistent;  // +0x5c
 
@@ -521,14 +526,14 @@ struct FUN_006fda10_shell
 // src: COMMUNITY 0x006fda10
 // pdb: BGSTerrainNode::UnloadPersistentDataRecurse | BGSTerrainNode.obj | debug, object-file run extension, low
 // pdb locals: i
-void FUN_006fda10_shell::BGSTerrainNode_DestroyRecurse()
+void BGSTerrainNode_DestroyRecurse_Class::BGSTerrainNode_DestroyRecurse()
 {
     int i;
 
     if (pChunk && m_bPersistent)
     {
-        FUN_006fd8f0* b = pChunk;
-        FUN_006fd8f0* a = b;
+        DeleteTerrainChunk_Class* b = pChunk;
+        DeleteTerrainChunk_Class* a = b;
         a ? a->Del(1) : 0;
         pChunk = 0;
     }
@@ -543,35 +548,35 @@ void FUN_006fda10_shell::BGSTerrainNode_DestroyRecurse()
 
 extern GameTimerRecord g_timeGlobal;
 
-extern SettingT_GameSettingCollection_ g_011d8740;
+extern SettingT_GameSettingCollection_ uTerrainTextureFadeTime;
 
-struct FUN_006ff3f0_shell : FUN_006ff380_shell
+struct UpdateFadeParameters_Class : BGSTerrainNode_EndFade_Class
 {
     void BGSTerrainNode_UpdateFadeParameters();
 };
 
 // @fnv 0x006ff3f0
-// src: COMMUNITY 0x006ff3f0
+// src: XBOX_RETAIL_PDB 0x006ff3f0
 // pdb: BGSTerrainNode::UpdateFadeParameters | BGSTerrainNode.obj | retail, upstream name already matches, high
 // pdb locals: uitime, uielapsed, ffrac, off
-void FUN_006ff3f0_shell::BGSTerrainNode_UpdateFadeParameters()
+void UpdateFadeParameters_Class::BGSTerrainNode_UpdateFadeParameters()
 {
     unsigned int delta;
     unsigned int section = g_timeGlobal.GetSection();
     delta = section - f50;
 
-    if (!tile || !tile->GetModel_0056c7f0())
+    if (!tile || !tile->GetNode_0056c7f0())
         return;
 
-    if (delta > (unsigned int)*g_011d8740.Setting_Int())
+    if (delta > (unsigned int)*uTerrainTextureFadeTime.Setting_Int())
     {
         BGSTerrainNode_EndFade();
     }
     else
     {
-        float f = (double)delta / (unsigned int)*g_011d8740.Setting_Int();
-        NiPoint2 pt = ((FUN_006ff210_shell*)this)->BGSTerrainNode_SetFloatPairForLinkID();
-        tile->GetModel_0056c7f0()->BSShaderPPLightingProperty_SetLODTexParams(pt.x, pt.y, f);
+        float f = (double)delta / (unsigned int)*uTerrainTextureFadeTime.Setting_Int();
+        NiPoint2 pt = ((BGSTerrainNode_SetFloatPairForLinkID_Class*)this)->BGSTerrainNode_SetFloatPairForLinkID();
+        tile->GetNode_0056c7f0()->BSShaderPPLightingProperty_SetLODTexParams(pt.x, pt.y, f);
     }
 }
 
@@ -596,7 +601,7 @@ struct ClearFlagHolder
 };
 int __cdecl BGSTerrainManager_GetActive();
 
-struct FUN_006fd7b0_Owner
+struct BGSTerrainNode_Owner
 {
     int m_uiClearFlags;
     int unk04;
@@ -604,7 +609,7 @@ struct FUN_006fd7b0_Owner
     bool bInitialized;
     ClearPartA* pPartA;
     ClearPartB* pPartB;
-    DistantTreeBlockLocal_006fe330* pPartC;
+    BGSTerrainNode_DistantTreeBlockLocal* pPartC;
     int unk1C;
     int unk20;
     int unk24;
@@ -628,10 +633,10 @@ struct FUN_006fd7b0_Owner
 
 // Deletes pPartA/pPartB/pPartC according to auiFlags bits, conditionally keeping pPartA, and clears pFlagHolder->bActive.
 // @fnv 0x006fd7b0
-// src: GUESS 0x006fd7b0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x006fd7b0
 // pdb: BGSTerrainNode::UnloadData | BGSTerrainNode.obj | retail, call graph, medium
 // pdb params: aeDataToUnload
-void FUN_006fd7b0_Owner::ClearSelectedParts(unsigned int auiFlags)
+void BGSTerrainNode_Owner::ClearSelectedParts(unsigned int auiFlags)
 {
     if (bInitialized && pPartA && (auiFlags & 1))
     {
@@ -710,7 +715,7 @@ struct SceneUpdate
     virtual void Refresh() = 0;
     void NiAVObject_SetFixedBound(bool);
     void NiCamera_SetMaxFarNearRatio(float);
-    void FUN_00450f90(bool);
+    void NiAVObject_SetAppCulled(bool);
 };
 struct TerrainMgrUpdate
 {
@@ -725,7 +730,7 @@ struct ChunkUpdate
     void BGSTerrainChunk_Attach();
     void BGSTerrainChunk_Show();
     SceneUpdate* GetRoot();
-    SceneUpdate* GetModel_0056c7f0();
+    SceneUpdate* GetNode_0056c7f0();
     SceneUpdate* GetMenuRoot();
     SceneUpdate* GetObject3D();
 };
@@ -735,7 +740,7 @@ struct WorldRefUpdate
     SceneUpdate* GetMenuRoot();
 };
 extern TES* g_TES;
-extern SettingT_GameSettingCollection_ g_011d86f8;
+extern SettingT_GameSettingCollection_ fDetailTextureScale;
 struct TerrainUpdate
 {
     TerrainMgrUpdate* manager;
@@ -815,7 +820,7 @@ void TerrainUpdate::UpdateTerrainNode(void* arg, bool update)
             if (chunk->GetInitialized() && !chunk->AnimatingText_IsDisplayFinished() && (!parent || parent->BGSTerrainNode_CheckMeshSolidUnderMe(true)))
             {
                 chunk->BGSTerrainChunk_Attach();
-                chunk->GetModel_0056c7f0()->NiCamera_SetMaxFarNearRatio((float)((level / 4.0) * g_011d86f8.Float()->f));
+                chunk->GetNode_0056c7f0()->NiCamera_SetMaxFarNearRatio((float)((level / 4.0) * fDetailTextureScale.Float()->f));
                 SceneUpdate* root7 = Get()->GetMenuRoot();
                 root7->NiAVObject_SetFixedBound(false);
                 root7->Refresh();
@@ -833,7 +838,7 @@ void TerrainUpdate::UpdateTerrainNode(void* arg, bool update)
         {
             TESWorldSpace* worldVal = g_TES->GetHitSound();
             if (worldVal->GetParentUseFlag(TESWorldSpace::PU_LOD) && !worldVal->GetParentUseFlag(TESWorldSpace::PU_LAND) && BGSTerrainNode_CheckIntersectsLoadedRange())
-                oldRoot->FUN_00450f90(true);
+                oldRoot->NiAVObject_SetAppCulled(true);
         }
         if (update && chunk)
         {
@@ -867,7 +872,7 @@ struct TerrainNodeX : BGSTerrainNode
 };
 
 // @fnv 0x006fe330
-// src: COMMUNITY 0x006fe330
+// src: XBOX_RETAIL_PDB 0x006fe330
 // pdb: BGSTerrainNode::UpdateTrees | BGSTerrainNode.obj | retail, upstream name already matches, high
 // pdb params: aViewPosition
 // pdb locals: tempMemContext, i
@@ -884,7 +889,7 @@ void TerrainNodeX::BGSTerrainNode_UpdateTrees(int aViewPosition)
         {
             if (pTrees == 0)
             {
-                pTrees = reinterpret_cast<BGSDistantTreeBlock*>(new DistantTreeBlockLocal_006fe330(this, iLevel, m_sX, m_sY));
+                pTrees = reinterpret_cast<BGSDistantTreeBlock*>(new BGSTerrainNode_DistantTreeBlockLocal(this, iLevel, m_sX, m_sY));
             }
             else if (pTrees != 0)
             {
@@ -913,7 +918,7 @@ void TerrainNodeX::BGSTerrainNode_UpdateTrees(int aViewPosition)
     }
 }
 
-namespace fnv_006ff0d0 {
+namespace fnv_UpdateVisibility {
 extern TES* g_TES;
 
 class TerrainVisibility
@@ -975,32 +980,32 @@ void TerrainNodeX::UpdateVisibility(TerrainVisibility* pVisibility, int unused)
         }
     }
 }
-}  // namespace fnv_006ff0d0
+}  // namespace fnv_UpdateVisibility
 
-extern "C" char DAT_0106e4e0;
+extern "C" char str_DFallout3PlatformsCommonCodeFallout;
 struct Thread006f
 {
-    unsigned FUN_0059bb30();
+    unsigned GetThreadID_0059bb30();
 };
 struct Ret006f
 {
     Ret006f* Modelloader_GetReferencedThis();
 };
 struct Node006f;
-struct FUN_006f5160
+struct BGSDistantObjectBlock_View
 {
     char data[0x2c];
-    FUN_006f5160(Node006f*, int, unsigned short, unsigned short, bool);
-    ~FUN_006f5160();
+    BGSDistantObjectBlock_View(Node006f*, int, unsigned short, unsigned short, bool);
+    ~BGSDistantObjectBlock_View();
     void* GetNiObj(bool);
-    unsigned char FUN_00529ea0();
+    unsigned char HasModels();
     void BGSDistantObjectBlock_Attach();
     unsigned char GetByteAtOffset35();
     void ResetAndCreateTask(Ret006f*, int, unsigned short, unsigned short);
     void BGSDistantObjectBlock_SwitchToHigh(Ret006f*, int, unsigned short, unsigned short);
     unsigned char GetField24();
     void BGSDistantObjectBlock_Detach();
-    void* FUN_006fd920(unsigned);
+    void* BGSDistantObjectBlock_ScalarDtor_Class(unsigned);
 };
 struct Node006f
 {
@@ -1008,10 +1013,10 @@ struct Node006f
     int f4;
     unsigned short f8, fa;
     int fc, f10;
-    FUN_006f5160* block;
+    BGSDistantObjectBlock_View* block;
     int f18, f1c;
     Node006f* children[4];
-    unsigned FUN_00726070();
+    unsigned BSstrcat_00726070();
     bool BGSTerrainNode_ShouldLoadBlock(int);
     bool BGSTerrainNode_ShouldLoadBlockLowPriority(int);
     void BGSTerrainNode_UpdateBlockVisibility(bool);
@@ -1021,19 +1026,19 @@ struct Node006f
 // @fnv 0x006fdfc0
 void Node006f::UpdateBlock(int a, bool abFlag)
 {
-    AutoMemContext guard((MEM_CONTEXT)0x24, true, &DAT_0106e4e0, 0x1ae);
-    if (FUN_00726070() == thread->FUN_0059bb30())
+    AutoMemContext guard((MEM_CONTEXT)0x24, true, &str_DFallout3PlatformsCommonCodeFallout, 0x1ae);
+    if (BSstrcat_00726070() == thread->GetThreadID_0059bb30())
     {
         if (BGSTerrainNode_ShouldLoadBlock(a))
         {
             bool flag = BGSTerrainNode_ShouldLoadBlockLowPriority(a);
             if (!block)
             {
-                block = new FUN_006f5160(this, f4, f8, fa, flag);
+                block = new BGSDistantObjectBlock_View(this, f4, f8, fa, flag);
             }
             else if (block && block->GetNiObj(false))
             {
-                if (block->FUN_00529ea0())
+                if (block->HasModels())
                     block->BGSDistantObjectBlock_Attach();
                 if (abFlag)
                     BGSTerrainNode_UpdateBlockVisibility(false);
@@ -1054,7 +1059,7 @@ void Node006f::UpdateBlock(int a, bool abFlag)
             block = 0;
         }
     }
-    else if (FUN_00726070() > thread->FUN_0059bb30())
+    else if (BSstrcat_00726070() > thread->GetThreadID_0059bb30())
     {
         for (int i = 0; i < 4; ++i)
         {
@@ -1071,7 +1076,7 @@ struct NodeObj
 struct GridObj
 {
     unsigned int GetFlagOrValue();
-    bool FUN_006ff0a0(int idx);
+    bool IsEntryFieldZero_Class(int idx);
     void DisableEntry(int idx);
     void SetEntryActive(int idx);
     void FinalizeEntries();
@@ -1099,7 +1104,7 @@ struct BlockObj
     void UpdateLodVisibility(void* p);
     void VisitNodeTree(void* p);
 };
-extern TES* DAT_011dea10;
+extern TES* g_TES_011dea10;
 struct FeeNode
 {
     int f00;
@@ -1115,13 +1120,13 @@ struct FeeNode
     void BGSTerrainNode_UpdateBlockVisibility(int abDebugOutput);
 };
 // @fnv 0x006fee90
-// src: COMMUNITY 0x006fee90
+// src: XBOX_RETAIL_PDB 0x006fee90
 // pdb: BGSTerrainNode::UpdateBlockVisibility | BGSTerrainNode.obj | retail, upstream name already matches, high
 // pdb params: abDebugOutput
 // pdb locals: pactualWorld, psegments, x, y, pcell, isegment, icellx, icelly
 void FeeNode::BGSTerrainNode_UpdateBlockVisibility(int abDebugOutput)
 {
-    TESWorldSpace* getter5 = DAT_011dea10->GetParentWorldSpace();
+    TESWorldSpace* getter5 = g_TES_011dea10->GetParentWorldSpace();
     GridObj* grid;
     if (pBlock)
     {
@@ -1144,7 +1149,7 @@ void FeeNode::BGSTerrainNode_UpdateBlockVisibility(int abDebugOutput)
                                 int y3 = baseY + j_;
                                 int idx4 = count * i + j_;
                                 NodeObj* node = reinterpret_cast<NodeObj*>(getter5->GetCellAtGridPosition(x4, y3));
-                                if (!grid->FUN_006ff0a0(idx4) && DAT_011dea10->FUN_004511e0(reinterpret_cast<TESObjectCELL*>(node), 1) &&
+                                if (!grid->IsEntryFieldZero_Class(idx4) && g_TES_011dea10->IsCellLoaded(reinterpret_cast<TESObjectCELL*>(node), 1) &&
                                     node->PathingRequestCover_GetSortDistanceFromTarget())
                                 {
                                     grid->DisableEntry(idx4);

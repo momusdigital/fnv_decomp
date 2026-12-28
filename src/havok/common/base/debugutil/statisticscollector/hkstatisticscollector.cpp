@@ -4,27 +4,27 @@
 
 #include "../../../../../../include/hkMemoryRouter.h"
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vtable;
 
-struct FUN_00d06f70_s
+struct InitializeReferencedObjectBase_Class
 {
     int* p;
     int x;
     int y;
-    void InitializeFields_00d06f70();
+    void InitializeReferencedObjectBase();
 };
 
 // @fnv 0x00d06f70
-// src: GUESS 0x00d06f70 (confidence: low)
-void FUN_00d06f70_s::InitializeFields_00d06f70()
+// src: GUESS 0x00d06f70 (confidence: medium)
+void InitializeReferencedObjectBase_Class::InitializeReferencedObjectBase()
 {
     y = 0;
-    p = &DAT_0102e388;
+    p = &hkBaseObject_vtable;
 }
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(void* p, int size);
 
-struct FUN_00d06fb0_cls
+struct addNormalChunk_Class
 {
     virtual void v00();
     virtual void v04();
@@ -41,7 +41,7 @@ struct FUN_00d06fb0_cls
 // src: XBOX_RETAIL_PDB 0x00d06fb0
 // pdb: hkStatisticsCollector::addNormalChunk | hkStatisticsCollector.obj | retail, call graph, high
 // pdb params: name, p, size, allocated
-void FUN_00d06fb0_cls::hkStatisticsCollector_addNormalChunk(void* name, void* p, int size, int allocated)
+void addNormalChunk_Class::hkStatisticsCollector_addNormalChunk(void* name, void* p, int size, int allocated)
 {
     int iMode = allocated;
     if (size > 0 && iMode == 0)
@@ -98,7 +98,7 @@ class Allocator
 };
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-void* __cdecl FUN_00ec44d0(void* dst, const void* src, unsigned int count);
+void* __cdecl _memmove_00ec44d0(void* dst, const void* src, unsigned int count);
 
 struct GrowBuf
 {
@@ -108,7 +108,7 @@ struct GrowBuf
 };
 
 // @fnv 0x00d06cb0
-// src: HAVOK_LIB 0x00d06cb0
+// src: XBOX_RETAIL_PDB 0x00d06cb0
 // pdb: hkSmallArrayUtil::_reserveMore | hkSmallArray.obj | retail, upstream name already matches, high
 // pdb params: array, sizeElem
 // pdb locals: assertBuf, ostr
@@ -126,7 +126,7 @@ void __cdecl hkSmallArrayUtil__reserveMore(GrowBuf* array, unsigned int sizeElem
 
     hkMemoryRouter* holder = hkMemoryRouter_getInstance();
     void* newData = holder->m_heap->blockAlloc(newCount * sizeElem);
-    FUN_00ec44d0(newData, array->m_pData, (unsigned int)array->m_uCap * sizeElem);
+    _memmove_00ec44d0(newData, array->m_pData, (unsigned int)array->m_uCap * sizeElem);
 
     if ((array->m_uiObjectFlags & 0x8000u) == 0)
     {
@@ -185,7 +185,7 @@ const D06D50Class* D06D50Finder::FindClass(const D06D50Object* object) const
     return 0;
 }
 
-struct FUN_00d06d90_cls;
+struct GetFlagsOrProcess_Class;
 
 struct Rec
 {
@@ -207,7 +207,7 @@ struct Tail
     int Process();
 };
 
-struct FUN_00d06d90_cls
+struct GetFlagsOrProcess_Class
 {
     int unk00;
     int unk04;
@@ -220,7 +220,7 @@ struct FUN_00d06d90_cls
 
 // Reads the low 15 bits of a->m_04; if zero and m_10 is set, queries m_0c and returns Process() on the result, otherwise returns the flags.
 // @fnv 0x00d06d90
-int FUN_00d06d90_cls::GetFlagsOrProcess(Rec* pRec)
+int GetFlagsOrProcess_Class::GetFlagsOrProcess(Rec* pRec)
 {
     unsigned int flags = pRec->m_04 & 0x7fff;
     if (flags == 0 && m_10 != 0)
@@ -235,8 +235,8 @@ int FUN_00d06d90_cls::GetFlagsOrProcess(Rec* pRec)
     return flags;
 }
 
-namespace fnv_00d06dd0 {
-struct S_00d06dd0_Obj
+namespace fnv_DispatchIfNotFlagged {
+struct DispatchIfNotFlagged_Class
 {
     virtual void v0();
     virtual void v1();
@@ -252,7 +252,7 @@ struct S_00d06dd0_Obj
 // @fnv 0x00d06dd0
 // pdb: hkStatisticsCollector::addReferencedObjectMemory | hkStatisticsCollector.obj | retail, object-file run extension, low
 // pdb params: obj, flags
-void S_00d06dd0_Obj::DispatchIfNotFlagged(int a, unsigned int flags)
+void DispatchIfNotFlagged_Class::DispatchIfNotFlagged(int a, unsigned int flags)
 {
     if ((flags & 1) == 0)
     {
@@ -261,15 +261,15 @@ void S_00d06dd0_Obj::DispatchIfNotFlagged(int a, unsigned int flags)
         slot14(0, 0, a, b, r);
     }
 }
-}  // namespace fnv_00d06dd0
+}  // namespace fnv_DispatchIfNotFlagged
 
-namespace fnv_00d06e10 {
-struct FUN_00d06e10_src
+namespace fnv_addObjectMemory {
+struct hkStatisticsCollector_src
 {
     int Read();
 };
 
-class FUN_00d06e10_cls
+class hkStatisticsCollector
 {
   public:
     virtual void v00();
@@ -284,20 +284,20 @@ class FUN_00d06e10_cls
 
 // When flag bit 0 is clear, reads a length from a1, computes a hash through the allocator, and calls Emit with that length and hash.
 // @fnv 0x00d06e10
-// src: HAVOK_LIB 0x00d06e10
+// src: XBOX_RETAIL_PDB 0x00d06e10
 // pdb: hkStatisticsCollector::addObjectMemory | hkStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: cls, obj, flags
-void FUN_00d06e10_cls::hkStatisticsCollector_addObjectMemory(int cls, int obj, unsigned char flags)
+void hkStatisticsCollector::hkStatisticsCollector_addObjectMemory(int cls, int obj, unsigned char flags)
 {
     if ((flags & 1) == 0)
     {
-        int len = ((FUN_00d06e10_src*)cls)->Read();
+        int len = ((hkStatisticsCollector_src*)cls)->Read();
         hkMemoryRouter* holder = hkMemoryRouter_getInstance();
         int hash = holder->m_heap->getAllocatedSize((const void*)obj, len);
         Emit(0, 0, (const char*)obj, len, hash);
     }
 }
-}  // namespace fnv_00d06e10
+}  // namespace fnv_addObjectMemory
 
 class D06F50ReferencedObject
 {
@@ -310,10 +310,10 @@ class D06F50ReferencedObject
     short m_sReferenceCount;
 };
 
-class FUN_00d06f50 : public D06F50ReferencedObject
+class hkStatisticsCollector_View : public D06F50ReferencedObject
 {
   public:
-    FUN_00d06f50(void* owner);
+    hkStatisticsCollector_View(void* owner);
     virtual void unk00();
 
     int unk08;
@@ -322,13 +322,14 @@ class FUN_00d06f50 : public D06F50ReferencedObject
 };
 
 // @fnv 0x00d06f50
-FUN_00d06f50::FUN_00d06f50(void* owner) : m_pOwnerObject(owner), m_flag(false)
+// src: GUESS 0x00d06f50 (confidence: medium)
+hkStatisticsCollector_View::hkStatisticsCollector_View(void* owner) : m_pOwnerObject(owner), m_flag(false)
 {}
 
-namespace fnv_00d06f80 {
+namespace fnv_getAllocatedSize {
 // If s is non-null, hashes it through the allocator; otherwise returns len.
 // @fnv 0x00d06f80
-// src: HAVOK_LIB 0x00d06f80
+// src: XBOX_RETAIL_PDB 0x00d06f80
 // pdb: hkStatisticsCollector::getAllocatedSize | hkStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: p, size
 extern "C" int __cdecl hkStatisticsCollector_getAllocatedSize(const char* p, int size)
@@ -341,11 +342,11 @@ extern "C" int __cdecl hkStatisticsCollector_getAllocatedSize(const char* p, int
 
     return size;
 }
-}  // namespace fnv_00d06f80
+}  // namespace fnv_getAllocatedSize
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(int p, int size);
 
-struct FUN_00d06ff0_cls
+struct addObjectChunk_Class
 {
     virtual void v00();
     virtual void v04();
@@ -357,12 +358,12 @@ struct FUN_00d06ff0_cls
     void hkStatisticsCollector_addObjectChunk(int name, int p, int size, int allocated);
 };
 
-// If aiC is positive and aiD is zero, computes a result via FUN_00d06f80(aiB, aiC), then calls V14 with zero, aiA, aiB, aiC and the result.
+// If aiC is positive and aiD is zero, computes a result via getAllocatedSize(aiB, aiC), then calls V14 with zero, aiA, aiB, aiC and the result.
 // @fnv 0x00d06ff0
-// src: HAVOK_LIB 0x00d06ff0
+// src: XBOX_RETAIL_PDB 0x00d06ff0
 // pdb: hkStatisticsCollector::addObjectChunk | hkStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: name, p, size, allocated
-void FUN_00d06ff0_cls::hkStatisticsCollector_addObjectChunk(int name, int p, int size, int allocated)
+void addObjectChunk_Class::hkStatisticsCollector_addObjectChunk(int name, int p, int size, int allocated)
 {
     int iResult = allocated;
     if (size > 0 && allocated == 0)
@@ -370,12 +371,12 @@ void FUN_00d06ff0_cls::hkStatisticsCollector_addObjectChunk(int name, int p, int
     V14(0, name, p, size, iResult);
 }
 
-extern const char str_010cce5c[];
-extern const char str_010cce54[];
-extern const char str_010cce4c[];
-extern const char str_010cce44[];
-extern const char str_010cce3c[];
-extern const char str_0106f148[];
+extern const char str_Object[];
+extern const char str_Normal[];
+extern const char str_AllocD[];
+extern const char str_Array[];
+extern const char str_Other[];
+extern const char kStr18[];
 
 // Returns one of five fixed string pointers for values 0 through 4, or a fallback pointer otherwise.
 // @fnv 0x00d06e60
@@ -387,16 +388,16 @@ const char* __cdecl hkStatisticsCollector_memoryTypeToCstring(int value)
     switch (value)
     {
     case 0:
-        return str_010cce5c;
+        return str_Object;
     case 1:
-        return str_010cce54;
+        return str_Normal;
     case 2:
-        return str_010cce4c;
+        return str_AllocD;
     case 3:
-        return str_010cce44;
+        return str_Array;
     case 4:
-        return str_010cce3c;
+        return str_Other;
     default:
-        return str_0106f148;
+        return kStr18;
     }
 }

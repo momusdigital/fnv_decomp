@@ -7,9 +7,9 @@
 // UpdateSlotStates - recursive tree walk over 3-child state nodes with a float test
 // and a dispatch-table callback.
 
-extern unsigned char DAT_011f3758[];
+extern unsigned char g_aucAnimationKeySizeTable[];
 typedef void(__cdecl* SlotCallback)(float, void**, int*);
-extern SlotCallback DAT_011f3810[];
+extern SlotCallback g_apfnA26E20Cubic[];
 
 struct SlotState
 {
@@ -52,14 +52,14 @@ void __cdecl NiAnimationKey_GuaranteeKeyAtStartAndEnd(int eContent, int eType, v
             pSlot->m14[idx] = pResult;
             pSlot->m20[idx] = iSlotIndex;
             pSlot->m3c[idx] = 0;
-            pSlot->m2c[idx] = DAT_011f3758[iSlotIndex];
+            pSlot->m2c[idx] = g_aucAnimationKeySizeTable[iSlotIndex];
             i++;
         } while (i < 3);
         return;
     }
 
     eContent = eContent * 3;
-    SlotCallback pCallback = DAT_011f3810[eType + eContent * 2];
+    SlotCallback pCallback = g_apfnA26E20Cubic[eType + eContent * 2];
     if (*uiNumKeys == 1)
     {
         float* pfValue = (float*)*pkKeys;
@@ -74,7 +74,7 @@ void __cdecl NiAnimationKey_GuaranteeKeyAtStartAndEnd(int eContent, int eType, v
 
 extern MemoryManager _g_memoryManager;
 
-struct Inner_00a6db50
+struct D3DXShader_Compiler_Inner
 {
     void Set(float, float, float, float);
 };
@@ -93,11 +93,11 @@ struct RefSlotState
 typedef void* (*AllocCallback)(int count);
 typedef void (*CopyCallback)(void* dst, void* src);
 
-extern AllocCallback DAT_011f3930[];
-extern CopyCallback DAT_011f39c0[];
+extern AllocCallback g_apfnA26E20Save[];
+extern CopyCallback g_apfnA26E20Equal[];
 
 // @fnv 0x00a3d630
-// src: XBOX_PDB 0x00a3d630
+// src: XBOX_RETAIL_PDB 0x00a3d630
 // pdb: NiAnimationKey::CopySequence | NiAnimationKey.obj | retail, upstream name already matches, high
 // pdb params: eContent, eType, pkOrigKeys, uiOrigNumKeys, fStartTime, fEndTime, pkNewKeys, uiNewNumKeys
 // pdb locals: aeFloatTypes, pkNewEulerKey, pkEulerKey, auiNewNumFloatKeys, apkNewFloatKeys, i, uiNumFloatKeys, pkFloatKeys, uiKey, ucSize, pkKey, pfnCopy, pfnArrayFunc, pkDest
@@ -125,7 +125,7 @@ void NiAnimationKey_CopySequence(int eContent, int eType, void* pkOrigKeys, int 
         {
             ref->refCount = 1;
             pNewState = &ref->state;
-            ((Inner_00a6db50*)&pNewState->unk04)->Set(0.0f, 0.0f, 0.0f, 0.0f);
+            ((D3DXShader_Compiler_Inner*)&pNewState->unk04)->Set(0.0f, 0.0f, 0.0f, 0.0f);
             pNewState->m14[0] = 0;
             pNewState->m14[1] = 0;
             pNewState->m14[2] = 0;
@@ -157,7 +157,7 @@ void NiAnimationKey_CopySequence(int eContent, int eType, void* pkOrigKeys, int 
 
     unsigned int idx = eContent * 6 + eType;
     *uiNewNumKeys = 0;
-    unsigned char stride = DAT_011f3758[idx];
+    unsigned char stride = g_aucAnimationKeySizeTable[idx];
     unsigned int i;
     for (i = 0; i < (unsigned int)uiOrigNumKeys; ++i)
     {
@@ -172,9 +172,9 @@ void NiAnimationKey_CopySequence(int eContent, int eType, void* pkOrigKeys, int 
 
     if (*uiNewNumKeys != 0)
     {
-        AllocCallback alloc_func = DAT_011f3930[idx];
+        AllocCallback alloc_func = g_apfnA26E20Save[idx];
         *pkNewKeys = alloc_func(*uiNewNumKeys);
-        CopyCallback copy_func = DAT_011f39c0[idx];
+        CopyCallback copy_func = g_apfnA26E20Equal[idx];
         for (i = 0, *uiNewNumKeys = 0; i < (unsigned int)uiOrigNumKeys; ++i)
         {
             char* src = (char*)pkOrigKeys + i * stride;

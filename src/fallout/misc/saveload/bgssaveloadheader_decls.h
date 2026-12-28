@@ -21,19 +21,19 @@ class SaveLoadFile
     void BGSSaveLoadFile_SeekCurrent(unsigned int aiPosition);
 };
 
-class FUN_004f31d0_holder
+class InitIntArray_holder
 {
   public:
     void InitIntArray();
 };
 
-int __cdecl FUN_00ecbf05(const char* path, int mode);
+int __cdecl CheckFileAccess(const char* path, int mode);
 void* __cdecl BGSSaveLoadFile_Create(char* path, bool temporary, unsigned int size);
 int __cdecl BSstrcmp(const char* path, const char* prefix);
 NiTexture* __cdecl NiSourceTexture_Create(void* pixelData, void* renderedTexture);
-extern int(__cdecl* DAT_00fdf0d4)(char* path);
-extern unsigned int DAT_011aa2e8;
-extern char* DAT_011a2224;
+extern int(__cdecl* g_pfnDeleteFileA)(char* path);
+extern unsigned int kScreenshotPixelFormat_011aa2e8;
+extern char* g_pSaveHeaderSignature;
 
 extern "C" unsigned int __cdecl strlen(const char* string);
 extern "C" void* __cdecl fnv_zlib_memset(void* destination, int value, unsigned int size);

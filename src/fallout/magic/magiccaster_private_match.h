@@ -152,7 +152,7 @@ class NiNode
 class MagicEffectCollection
 {
   public:
-    void* FUN_0080fcc0(unsigned int flags);
+    void* MagicLight_ScalarDtor(unsigned int flags);
 };
 class TESModel
 {

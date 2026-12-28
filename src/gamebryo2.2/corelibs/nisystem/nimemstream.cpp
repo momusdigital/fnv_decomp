@@ -5,8 +5,8 @@
 #include "../../../../include/NiMemStream.h"
 
 // @fnv 0x00aa2d70
-// src: GAMEBRYO_LIB 0x00aa2d70
-void __thiscall NiMemStream::Seek_00aa2d70(int iNumBytes)
+// src: EXE 0x00aa2d70
+void __thiscall NiMemStream::ScalarDeletingDestructor(int iNumBytes)
 {
     int iValue = m_uiPos + iNumBytes;
     if (iValue >= 0 && iValue < m_uiSize)
@@ -21,7 +21,7 @@ void __cdecl _NiFreeAlias(void* p);
 void* __cdecl _memmove(void* dst, const void* src, unsigned int count);
 
 // @fnv 0x00aa2dd0
-// src: COMMUNITY 0x00aa2dd0
+// src: XBOX_RETAIL_PDB 0x00aa2dd0
 // pdb: NiMemStream::MemWrite | NiMemStream.obj | retail, upstream name already matches, high
 // pdb params: pBuffer, uiBytes
 // pdb locals: uiUnwrittenBytes, pNewBuffer, uiNewSize
@@ -55,12 +55,12 @@ unsigned int __thiscall NiMemStream::MemWrite(const void* pBuffer, unsigned int 
     return uiBytes;
 }
 
-namespace fnv_00aa2e60 {
+namespace fnv_ReadNoSwap {
 extern "C" void* __cdecl _memmove(void* dest, const void* src, unsigned int size);
 
 // Copies up to count bytes from the stream's buffer at m_pos into dest, advances m_pos, and returns the number of bytes copied.
 // @fnv 0x00aa2e60
-// src: COMMUNITY 0x00aa2e60
+// src: XBOX_DEBUG_PDB 0x00aa2e60
 // pdb: NiMemStream::ReadNoSwap | NiMemStream.obj | debug, upstream name already matches, high
 // pdb params: pkThis, pvBuffer, uiBytes, __formal, __formal
 unsigned int NiMemStream_ReadNoSwap(NiMemStream* stream, void* dest, unsigned int count)
@@ -72,12 +72,12 @@ unsigned int NiMemStream_ReadNoSwap(NiMemStream* stream, void* dest, unsigned in
     stream->m_uiPos += count;
     return count;
 }
-}  // namespace fnv_00aa2e60
+}  // namespace fnv_ReadNoSwap
 
 int __cdecl NiBinaryStream_DoByteSwap(void*, unsigned int, void*, void*);
 // Copies up to uLen bytes from the stream's buffer at its current position into pData, advances the position, and calls SwapBufferBySizes on the data.
 // @fnv 0x00aa2ec0
-// src: COMMUNITY 0x00aa2ec0
+// src: XBOX_RETAIL_PDB 0x00aa2ec0
 // pdb: NiMemStream::ReadAndSwap | NiMemStream.obj | retail, upstream name already matches, high
 // pdb params: pkThis, pvBuffer, uiBytes, puiComponentSizes, uiNumComponents
 // pdb locals: uiBytesRead
@@ -100,7 +100,7 @@ unsigned int __cdecl NiMemStream_ReadAndSwap(NiMemStream* pkThis, void* pvBuffer
 
 // Copies uSize bytes from pSrc into a temporary buffer, passes it to SwapBufferBySizes, writes it to pStream, frees the buffer and returns the write result.
 // @fnv 0x00aa2f20
-// src: COMMUNITY 0x00aa2f20
+// src: XBOX_RETAIL_PDB 0x00aa2f20
 // pdb: NiMemStream::WriteAndSwap | NiMemStream.obj | retail, upstream name already matches, high
 // pdb params: pkThis, pvBuffer, uiBytes, puiComponentSizes, uiNumComponents
 // pdb locals: uiBytesWritten, pucTmpArray
@@ -116,19 +116,19 @@ unsigned int __cdecl NiMemStream_WriteAndSwap(NiMemStream* pkThis, const void* p
     return uRet;
 }
 
-namespace fnv_00aa2f80 {
+namespace fnv_SetSwapMode {
 extern "C" void __cdecl NiMemStream_ReadNoSwap(void*);
 extern "C" void __cdecl NiMemStream_WriteNoSwap(void*);
 extern "C" void __cdecl NiMemStream_ReadAndSwap(void*);
 extern "C" void __cdecl NiMemStream_WriteAndSwap(void*);
 
-}  // namespace fnv_00aa2f80
+}  // namespace fnv_SetSwapMode
 
 // Assigns the read and write function pointers based on bDoSwap, choosing one pair of handlers or the other.
 // @fnv 0x00aa2f80
 void NiMemStream::SetSwapMode(bool bDoSwap)
 {
-    using namespace fnv_00aa2f80;
+    using namespace fnv_SetSwapMode;
     if (bDoSwap)
     {
         m_pfnRead = (NIBINARYSTREAM_READFN)(void(__cdecl*)(void*))NiMemStream_ReadAndSwap;
@@ -142,7 +142,7 @@ void NiMemStream::SetSwapMode(bool bDoSwap)
 }
 
 // @fnv 0x00aa2ea0
-// src: COMMUNITY 0x00aa2ea0
+// src: XBOX_DEBUG_PDB 0x00aa2ea0
 // pdb: NiMemStream::WriteNoSwap | NiMemStream.obj | debug, upstream name already matches, high
 // pdb params: pkThis, pvBuffer, uiBytes, __formal, __formal
 void __cdecl NiMemStream_WriteNoSwap(NiMemStream* pThis, const void* pData, unsigned int uLen)
@@ -154,8 +154,8 @@ struct NiAlloc
 {
     void __thiscall MemoryManager_Deallocate(void* apMem);
 };
-extern NiAlloc DAT_011f6238;
-void __cdecl _NiFree_00aa10f0(void* ptr);
+extern NiAlloc g_memoryManager_011f6238_2;
+void __cdecl NiFree_00aa10f0(void* ptr);
 
 extern void* NiMemStream_vftable[];
 
@@ -169,10 +169,10 @@ void* __fastcall DestroyNiMemStream(NiMemStream* stream, void*, unsigned int fla
     *(void***)stream = NiMemStream_vftable;
     if (!stream->m_bFlag20 && !stream->m_bFlag21)
     {
-        _NiFree_00aa10f0(stream->m_pBuffer);
+        NiFree_00aa10f0(stream->m_pBuffer);
     }
     stream->NiBinaryStream::~NiBinaryStream();
     if (flags & 1)
-        DAT_011f6238.MemoryManager_Deallocate(stream);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(stream);
     return stream;
 }

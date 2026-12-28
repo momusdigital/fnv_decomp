@@ -9,17 +9,17 @@
 // src/havok/common/serialize/util/hkbuiltintyperegistry.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkbuiltintyperegistry.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern int DAT_010cf78c;
+extern int hkDefaultBuiltinTypeRegistry_vtable;
 // @fnv 0x00d478c0
 hkDefaultBuiltinTypeRegistry* hkDefaultBuiltinTypeRegistry::Initialize()
 {
     *(unsigned short*)((char*)this + 6) = 1;
-    *(void**)this = &DAT_010cf78c;
+    *(void**)this = &hkDefaultBuiltinTypeRegistry_vtable;
     RegisterBuiltinTypes();
     return this;
 }
 
-struct FUN_00d479e0_class
+struct hkTypeInfoRegistry_getTypeInfo_Class
 {
     void* __thiscall GetValue(const void* key, const void* def);
     void* __thiscall hkTypeInfoRegistry_getTypeInfo(const void* key);
@@ -27,23 +27,24 @@ struct FUN_00d479e0_class
 
 // @fnv 0x00d479e0
 // src: HAVOK_SRC 0x00d479e0
-void* __thiscall FUN_00d479e0_class::hkTypeInfoRegistry_getTypeInfo(const void* key)
+void* __thiscall hkTypeInfoRegistry_getTypeInfo_Class::hkTypeInfoRegistry_getTypeInfo(const void* key)
 {
-    return ((FUN_00d479e0_class*)((char*)this + 8))->GetValue(key, 0);
+    return ((hkTypeInfoRegistry_getTypeInfo_Class*)((char*)this + 8))->GetValue(key, 0);
 }
 
-struct FUN_00d47a80_class
+struct isValid_Class
 {
     void* GetValue(void* a, int b);
     void* ForwardToOffsetMember(void* a);
 };
 
 // @fnv 0x00d47a80
+// src: XBOX_DEBUG_PDB 0x00d47a80
 // pdb: hkStringMap<hkClass const *,hkContainerHeapAllocator>::isValid | hkBuiltinTypeRegistry.obj | debug, object-file gap fill, medium
 // pdb params: i
-void* FUN_00d47a80_class::ForwardToOffsetMember(void* apArg)
+void* isValid_Class::ForwardToOffsetMember(void* apArg)
 {
-    return ((FUN_00d47a80_class*)((char*)this + 0xc))->GetValue(apArg, 0);
+    return ((isValid_Class*)((char*)this + 0xc))->GetValue(apArg, 0);
 }
 
 struct HashEntryTable
@@ -61,28 +62,28 @@ struct D481D0Class
 {
     const char* getName() const;
 };
-struct FUN_00d874d0_s
+struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_View
 {
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char*, int);
 };
-struct FUN_00d47aa0_s
+struct hkDynamicClassNameRegistry
 {
     int a;
     int b;
     int c;
     void hkDynamicClassNameRegistry_registerClass(int klass, const char* name);
 };
-// Calls FUN_00d874d0 on the object at this+0xc with the given name (or the name from a) and a.
+// Calls insert on the object at this+0xc with the given name (or the name from a) and a.
 // @fnv 0x00d47aa0
-// src: HAVOK_LIB 0x00d47aa0
+// src: XBOX_RETAIL_PDB 0x00d47aa0
 // pdb: hkDynamicClassNameRegistry::registerClass | hkBuiltinTypeRegistry.obj | retail, upstream name already matches, high
 // pdb params: klass, name
-void FUN_00d47aa0_s::hkDynamicClassNameRegistry_registerClass(int klass, const char* name)
+void hkDynamicClassNameRegistry::hkDynamicClassNameRegistry_registerClass(int klass, const char* name)
 {
-    ((FUN_00d874d0_s*)((char*)this + 0xc))->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(name ? name : ((D481D0Class*)klass)->getName(), klass);
+    ((hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_View*)((char*)this + 0xc))->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(name ? name : ((D481D0Class*)klass)->getName(), klass);
 }
 
-struct FUN_00d87440_Class
+struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue_Class
 {
     int __thiscall hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(int);
 };
@@ -90,31 +91,32 @@ struct SlotBitmap
 {
     int __thiscall FindNextUsedSlot(int);
 };
-struct FUN_00d874b0_class
+struct SetBoolFromThreshold_Class
 {
     char* __thiscall SetBoolFromThreshold(char*, int);
 };
-struct FUN_00d87410_Class
+struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator_Class
 {
     int __thiscall hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator();
 };
 
-struct FUN_00d47ad0_class
+struct hkDynamicClassNameRegistry_View
 {
-    void ProcessRegistryEntries(FUN_00d874b0_class* mergeFromMap);
+    void ProcessRegistryEntries(SetBoolFromThreshold_Class* mergeFromMap);
 };
 
 // @fnv 0x00d47ad0
+// src: XBOX_RETAIL_PDB 0x00d47ad0
 // pdb: hkDynamicClassNameRegistry::merge | hkBuiltinTypeRegistry.obj | retail, vtable slot, high
 // pdb params: mergeFromMap
-void FUN_00d47ad0_class::ProcessRegistryEntries(FUN_00d874b0_class* mergeFromMap)
+void hkDynamicClassNameRegistry_View::ProcessRegistryEntries(SetBoolFromThreshold_Class* mergeFromMap)
 {
-    int key = ((FUN_00d87410_Class*)mergeFromMap)->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator();
+    int key = ((hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator_Class*)mergeFromMap)->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator();
     char flag;
     mergeFromMap->SetBoolFromThreshold(&flag, key);
     while (flag)
     {
-        int val = ((FUN_00d87440_Class*)mergeFromMap)->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(key);
+        int val = ((hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue_Class*)mergeFromMap)->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(key);
         (*(void(__thiscall**)(void*, int, int))(*(int*)this + 0x1c))(this, val, 0);
         key = ((SlotBitmap*)mergeFromMap)->FindNextUsedSlot(key);
         mergeFromMap->SetBoolFromThreshold(&flag, key);
@@ -126,50 +128,50 @@ struct DepthLimit
 {
     void hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(void*, void*, int);
 };
-struct FUN_00d47c60_class
+struct hkVtableClassRegistry_View
 {
     int x, y;
     DepthLimit z;
     void hkVtableClassRegistry_registerVtable(void* vtable, int klass);
 };
-// Gets the memory router, takes its manager's first field as a pointer, and passes it with key and def to FUN_00cb1870.
+// Gets the memory router, takes its manager's first field as a pointer, and passes it with key and def to hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert.
 // @fnv 0x00d47c60
-// src: HAVOK_LIB 0x00d47c60
+// src: XBOX_RETAIL_PDB 0x00d47c60
 // pdb: hkVtableClassRegistry::registerVtable | hkBuiltinTypeRegistry.obj | retail, upstream name already matches, high
 // pdb params: vtable, klass
 // pdb locals: assertBuf, ostr
-void FUN_00d47c60_class::hkVtableClassRegistry_registerVtable(void* vtable, int klass)
+void hkVtableClassRegistry_View::hkVtableClassRegistry_registerVtable(void* vtable, int klass)
 {
     hkMemoryRouter* r = D1A0E0GetMemoryRouter();
     void* p = r->m_heap;
     z.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(p, vtable, klass);
 }
 
-extern int DAT_01269b18;
+extern int g_pTypeInfoRegistry;
 
 // @fnv 0x00d47a00
 // src: GUESS 0x00d47a00 (confidence: low)
-int __cdecl Object_GetDAT_01269b18_00d47a00()
+int __cdecl Object_Getg_pTypeInfoRegistry_00d47a00()
 {
-    return DAT_01269b18;
+    return g_pTypeInfoRegistry;
 }
 
-extern int DAT_01269b14;
+extern int g_pClassNameRegistry;
 
 // @fnv 0x00d47a10
 // src: GUESS 0x00d47a10 (confidence: low)
-int __cdecl hkBuiltinTypeRegistry_GetDAT01269b14()
+int __cdecl g_pClassNameRegistry_01269b14()
 {
-    return DAT_01269b14;
+    return g_pClassNameRegistry;
 }
 
-extern int DAT_01269b10;
+extern int g_pVtableClassRegistry;
 
 // @fnv 0x00d47a20
 // src: GUESS 0x00d47a20 (confidence: low)
-int Object_GetDAT_01269b10_00d47a20()
+int Object_Getg_pVtableClassRegistry_00d47a20()
 {
-    return DAT_01269b10;
+    return g_pVtableClassRegistry;
 }
 
 struct D477C0Input
@@ -179,7 +181,7 @@ struct D477C0Input
 };
 struct D477C0Source
 {
-    int FUN_00d46d40();
+    int getName_00d46d40();
     int SumLinkedValues();
 };
 struct D477C0RegistryA
@@ -208,17 +210,18 @@ struct D477C0RegistryC
     virtual void registerLink(void*, D477C0Source*);
 };
 // @fnv 0x00d477c0
+// src: XBOX_RETAIL_PDB 0x00d477c0
 // pdb: hkBuiltinTypeRegistry::addType | hkBuiltinTypeRegistry.obj | retail, vtable slot, high
 // pdb params: info, klass
 void __stdcall RegisterInputSource(D477C0Input* info, D477C0Source* klass)
 {
-    D477C0RegistryA* registryA = *(D477C0RegistryA**)&DAT_01269b14;
-    registryA->registerObject(klass, klass->FUN_00d46d40());
-    D477C0RegistryB* registryB = *(D477C0RegistryB**)&DAT_01269b18;
+    D477C0RegistryA* registryA = *(D477C0RegistryA**)&g_pClassNameRegistry;
+    registryA->registerObject(klass, klass->getName_00d46d40());
+    D477C0RegistryB* registryB = *(D477C0RegistryB**)&g_pTypeInfoRegistry;
     registryB->registerInput(info);
     if (klass->SumLinkedValues() > 0)
     {
-        D477C0RegistryC* registryC = *(D477C0RegistryC**)&DAT_01269b10;
+        D477C0RegistryC* registryC = *(D477C0RegistryC**)&g_pVtableClassRegistry;
         registryC->registerLink(info->value0c, klass);
     }
 }
@@ -240,7 +243,7 @@ class BuiltinTypeRegistrationView
   public:
     int m_00;
     int m_04;
-    FUN_00d874d0_s m_map;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_View m_map;
 
     void RegisterClass(const TypeInfoNameView* pkClass);
 };
@@ -262,7 +265,7 @@ struct hkObjD479
 {
     int m_00;
     int m_04;
-    FUN_00d47a80_class m_map;
+    isValid_Class m_map;
     int m_0c;
     int m_10;
     int m_14;
@@ -272,6 +275,7 @@ struct hkObjD479
 
 // Looks up key in m_map; if found, calls the entry's m_func with a and m_18, then returns the entry, else returns 0.
 // @fnv 0x00d47900
+// src: XBOX_RETAIL_PDB 0x00d47900
 // pdb: hkTypeInfoRegistry::finishLoadedObject | hkBuiltinTypeRegistry.obj | retail, vtable slot, high
 // pdb params: obj, className
 FinishLoadedTypeInfoView* hkObjD479::FindEntryAndCall(void* obj, void* className)
@@ -286,35 +290,35 @@ FinishLoadedTypeInfoView* hkObjD479::FindEntryAndCall(void* obj, void* className
     return 0;
 }
 
-struct FUN_00d47940_Result
+struct hkTypeInfoRegistry_Result
 {
     int unk00;
     int unk04;
     void(__cdecl* unk08)(int);
 };
 
-struct FUN_00d47940_Registry
+struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_Registry
 {
     void* __thiscall GetValue(const void* key, const void* def);
 };
 
-struct FUN_00d47940_Obj
+struct hkTypeInfoRegistry
 {
     int unk00;
     int unk04;
-    FUN_00d47940_Registry unk08;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_Registry unk08;
     void* __thiscall hkTypeInfoRegistry_cleanupLoadedObject(int obj, int className);
 };
 
 // Looks up a result by key in the registry, and if found and it has a callback, invokes that callback with param1; returns the result.
 // @fnv 0x00d47940
-// src: HAVOK_LIB 0x00d47940
+// src: XBOX_RETAIL_PDB 0x00d47940
 // pdb: hkTypeInfoRegistry::cleanupLoadedObject | hkBuiltinTypeRegistry.obj | retail, upstream name already matches, high
 // pdb params: obj, className
 // pdb locals: assertBuf, ostr
-void* __thiscall FUN_00d47940_Obj::hkTypeInfoRegistry_cleanupLoadedObject(int obj, int className)
+void* __thiscall hkTypeInfoRegistry::hkTypeInfoRegistry_cleanupLoadedObject(int obj, int className)
 {
-    FUN_00d47940_Result* result = (FUN_00d47940_Result*)this->unk08.GetValue((const void*)className, 0);
+    hkTypeInfoRegistry_Result* result = (hkTypeInfoRegistry_Result*)this->unk08.GetValue((const void*)className, 0);
 
     if (result != 0 && result->unk08 != 0)
     {
@@ -324,38 +328,38 @@ void* __thiscall FUN_00d47940_Obj::hkTypeInfoRegistry_cleanupLoadedObject(int ob
     return result;
 }
 
-struct FUN_00d87430_Class
+struct GetEntry_Class
 {
     int __thiscall GetEntry(int index);
 };
-struct FUN_00d47970_Class
+struct hkTypeInfoRegistry_View
 {
     int unk00;
     int unk04;
-    FUN_00d874d0_s m_map08;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_View m_map08;
 
     void hkTypeInfoRegistry_merge(void* mergeFrom);
 };
 
 // @fnv 0x00d47970
-// src: HAVOK_LIB 0x00d47970
+// src: XBOX_RETAIL_PDB 0x00d47970
 // pdb: hkTypeInfoRegistry::merge | hkBuiltinTypeRegistry.obj | retail, upstream name already matches, high
 // pdb params: mergeFrom
-void FUN_00d47970_Class::hkTypeInfoRegistry_merge(void* mergeFrom)
+void hkTypeInfoRegistry_View::hkTypeInfoRegistry_merge(void* mergeFrom)
 {
-    FUN_00d87410_Class* registry = (FUN_00d87410_Class*)((char*)mergeFrom + 8);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator_Class* registry = (hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator_Class*)((char*)mergeFrom + 8);
     int index = registry->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getIterator();
-    ((FUN_00d874b0_class*)registry)->SetBoolFromThreshold((char*)&mergeFrom, index);
+    ((SetBoolFromThreshold_Class*)registry)->SetBoolFromThreshold((char*)&mergeFrom, index);
     if (*(char*)&mergeFrom != 0)
     {
-        FUN_00d874d0_s* destination = &m_map08;
+        hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_View* destination = &m_map08;
         do
         {
-            int key = ((FUN_00d87440_Class*)registry)->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(index);
-            int value = ((FUN_00d87430_Class*)registry)->GetEntry(index);
+            int key = ((hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue_Class*)registry)->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(index);
+            int value = ((GetEntry_Class*)registry)->GetEntry(index);
             destination->hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((const char*)value, key);
             index = ((SlotBitmap*)registry)->FindNextUsedSlot(index);
-            ((FUN_00d874b0_class*)registry)->SetBoolFromThreshold((char*)&mergeFrom, index);
+            ((SetBoolFromThreshold_Class*)registry)->SetBoolFromThreshold((char*)&mergeFrom, index);
         } while (*(char*)&mergeFrom != 0);
     }
 }
@@ -377,6 +381,7 @@ class hkObjD47A
 
 // Calls add on each name in the null-terminated array ppcNames with flags 0.
 // @fnv 0x00d47a50
+// src: XBOX_RETAIL_PDB 0x00d47a50
 // pdb: hkDynamicClassNameRegistry::registerList | hkBuiltinTypeRegistry.obj | retail, vtable slot, high
 // pdb params: classes
 void hkObjD47A::AddNames(const char* const* classes)
@@ -430,7 +435,7 @@ RegistryImpl* RegistryImpl::DestroyRegistry(unsigned int flags)
     return this;
 }
 
-namespace fnv_00d47bb0 {
+namespace fnv_getClasses {
 void __cdecl ResizeAudioStream(void* mem, hkArray<int>* array, int sizeElem);
 
 struct D47Map
@@ -450,6 +455,7 @@ struct D47Owner
 };
 // Iterates the entries map and appends each entry's value to the values array, growing it via the router's heap when full.
 // @fnv 0x00d47bb0
+// src: XBOX_RETAIL_PDB 0x00d47bb0
 // pdb: hkDynamicClassNameRegistry::getClasses | hkBuiltinTypeRegistry.obj | retail, vtable slot, high
 // pdb params: classes
 void D47Owner::AppendEntryValues(hkArray<int>* classes)
@@ -472,32 +478,32 @@ void D47Owner::AppendEntryValues(hkArray<int>* classes)
         entries.SetBoolFromThreshold(&hasItem, iterator);
     }
 }
-}  // namespace fnv_00d47bb0
+}  // namespace fnv_getClasses
 
-namespace fnv_00d47c90 {
-extern int DAT_0102e388;
+namespace fnv_Destroy {
+extern int hkBaseObject_vtable;
 struct Sub
 {
     int q;
     void ProcessArgument(hkMemoryAllocator* a);
     void Object_DoNothing();
 };
-struct FUN_00d47c90_cls
+struct Destroy_Class
 {
     void* vptr;
     unsigned short size;
     unsigned short pad;
     Sub sub;
-    FUN_00d47c90_cls* Destroy(unsigned char flags);
+    Destroy_Class* Destroy(unsigned char flags);
 };
 // @fnv 0x00d47c90
 // pdb: hkCommandRouter::`scalar deleting destructor' | hkServerProcessHandler.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00d47c90_cls* FUN_00d47c90_cls::Destroy(unsigned char flags)
+Destroy_Class* Destroy_Class::Destroy(unsigned char flags)
 {
     sub.ProcessArgument((hkMemoryAllocator*)hkMemoryRouter_getInstance()->m_heap);
     sub.Object_DoNothing();
-    vptr = &DAT_0102e388;
+    vptr = &hkBaseObject_vtable;
     hkMemoryRouter* h;
     if (flags & 1)
     {
@@ -507,7 +513,7 @@ FUN_00d47c90_cls* FUN_00d47c90_cls::Destroy(unsigned char flags)
     }
     return this;
 }
-}  // namespace fnv_00d47c90
+}  // namespace fnv_Destroy
 
 // Unit-local bodies for operations declared by the shared Havok headers.
 __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
@@ -555,7 +561,7 @@ template <class T, class Allocator> __forceinline hkArray<T, Allocator>::~hkArra
     this->_clearAndDeallocate(Allocator().get(this));
 }
 
-namespace fnv_00d47ce0 {
+namespace fnv_getClasses_00d47ce0 {
 struct hkMapPairD47C
 {
     int key;
@@ -602,7 +608,7 @@ class hkPointerMapD47C
     }
 };
 
-class FUN_00d47ce0_class
+class getClasses_Class
 {
   public:
     int unk00;
@@ -614,21 +620,22 @@ class FUN_00d47ce0_class
 
 // Iterates the pointer map and appends each valid entry's value to kValuesOut.
 // @fnv 0x00d47ce0
+// src: XBOX_RETAIL_PDB 0x00d47ce0
 // pdb: hkVtableClassRegistry::getClasses | hkBuiltinTypeRegistry.obj | retail, vtable slot, high
 // pdb params: classes
-void FUN_00d47ce0_class::CollectMapValues(hkArray<int>& classes) const
+void getClasses_Class::CollectMapValues(hkArray<int>& classes) const
 {
     for (hkMapIteratorD47C it = m_map.GetFirstIterator(); m_map.isValid(it); it = m_map.getNext(it))
         classes.pushBack(m_map.getValue(it));
 }
-}  // namespace fnv_00d47ce0
+}  // namespace fnv_getClasses_00d47ce0
 
-namespace fnv_00d47d70 {
-extern int DAT_010cf7d4;
-extern int DAT_010cf804;
-extern int DAT_010cf7b0;
-extern int DAT_010cf844;
-extern const char str_010cf830[];
+namespace fnv_reinitialize {
+extern int hkDynamicClassNameRegistry_vtable;
+extern int hkDefaultClassNameRegistry_vtable;
+extern int hkTypeInfoRegistry_vtable;
+extern int hkVtableClassRegistry_vtable;
+extern const char str_Havok710R1[];
 
 __forceinline void* AllocateRegistryMemory(hkMemoryRouter* router, int size)
 {
@@ -640,7 +647,7 @@ extern "C" void __fastcall ReleaseReference(void* ecx);
 struct MapHelper
 {
     int m00, m04, m08, m0c;
-    void FUN_00d87790(int ops);
+    void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(int ops);
 };
 
 struct DepthHelper
@@ -676,13 +683,14 @@ struct Obj3
     DepthHelper depth;
 };
 
-}  // namespace fnv_00d47d70
+}  // namespace fnv_reinitialize
 
 // @fnv 0x00d47d70
+// src: XBOX_RETAIL_PDB 0x00d47d70
 // pdb: hkDefaultBuiltinTypeRegistry::reinitialize | hkBuiltinTypeRegistry.obj | retail, vtable slot, high
 void hkDefaultBuiltinTypeRegistry::InitGlobalObjects()
 {
-    using namespace fnv_00d47d70;
+    using namespace fnv_reinitialize;
     union
     {
         unsigned int i;
@@ -693,38 +701,38 @@ void hkDefaultBuiltinTypeRegistry::InitGlobalObjects()
     p = (Obj1*)AllocateRegistryMemory(hkMemoryRouter_getInstance(), 0x20);
     p->GetAllocationSize = 0x20;
     p->refCount = 1;
-    p->vtable = &DAT_010cf7d4;
-    p->name = str_010cf830;
+    p->vtable = &hkDynamicClassNameRegistry_vtable;
+    p->name = str_Havok710R1;
     u.c = 0;
-    p->map.FUN_00d87790(u.i);
-    p->vtable = &DAT_010cf804;
+    p->map.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(u.i);
+    p->vtable = &hkDefaultClassNameRegistry_vtable;
 
-    if (DAT_01269b14)
+    if (g_pClassNameRegistry)
     {
-        ReleaseReference((void*)DAT_01269b14);
+        ReleaseReference((void*)g_pClassNameRegistry);
     }
-    DAT_01269b14 = (int)p;
+    g_pClassNameRegistry = (int)p;
 
     Obj2* n;
     n = (Obj2*)AllocateRegistryMemory(hkMemoryRouter_getInstance(), 0x1c);
     n->GetAllocationSize = 0x1c;
     n->refCount = 1;
     u.c = 0;
-    n->vtable = &DAT_010cf7b0;
-    n->map.FUN_00d87790(u.i);
+    n->vtable = &hkTypeInfoRegistry_vtable;
+    n->map.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(u.i);
     n->flag = 1;
 
-    if (DAT_01269b18)
+    if (g_pTypeInfoRegistry)
     {
-        ReleaseReference((void*)DAT_01269b18);
+        ReleaseReference((void*)g_pTypeInfoRegistry);
     }
-    DAT_01269b18 = (int)n;
+    g_pTypeInfoRegistry = (int)n;
 
     Obj3* kIter;
     kIter = (Obj3*)AllocateRegistryMemory(hkMemoryRouter_getInstance(), 0x14);
     kIter->GetAllocationSize = 0x14;
     kIter->refCount = 1;
-    kIter->vtable = &DAT_010cf844;
+    kIter->vtable = &hkVtableClassRegistry_vtable;
     DepthHelper* pDepth;
     pDepth = &kIter->depth;
     pDepth->d0 = 0;
@@ -733,16 +741,16 @@ void hkDefaultBuiltinTypeRegistry::InitGlobalObjects()
     hkMemoryRouter* r = hkMemoryRouter_getInstance();
     pDepth->EnsureCapacity((hkMemoryAllocator*)r->m_heap, 0);
 
-    if (DAT_01269b10)
+    if (g_pVtableClassRegistry)
     {
-        ReleaseReference((void*)DAT_01269b10);
+        ReleaseReference((void*)g_pVtableClassRegistry);
     }
-    DAT_01269b10 = (int)kIter;
+    g_pVtableClassRegistry = (int)kIter;
 
     RegisterBuiltinTypes();
 }
 
-namespace fnv_00d47eb0 {
+namespace fnv_merge {
 class hkpEntityD47E;
 
 class hkpEntitySourceD47E
@@ -773,6 +781,7 @@ class hkpEntityContainerD47E
 
 // Collects entities from pkSource into a local array and adds each one to this container with flags 0.
 // @fnv 0x00d47eb0
+// src: XBOX_RETAIL_PDB 0x00d47eb0
 // pdb: hkDynamicClassNameRegistry::merge | hkBuiltinTypeRegistry.obj | retail, vtable slot, high
 // pdb params: mergeFromMap
 void hkpEntityContainerD47E::AddEntitiesFromSource(hkpEntitySourceD47E* mergeFrom) throw()
@@ -782,7 +791,7 @@ void hkpEntityContainerD47E::AddEntitiesFromSource(hkpEntitySourceD47E* mergeFro
     for (int i = 0; i < kEntities.m_iElementCount; i++)
         RegisterEntity(kEntities.m_data[i], 0);
 }
-}  // namespace fnv_00d47eb0
+}  // namespace fnv_merge
 
 class hkMemberD47B
 {
@@ -796,13 +805,14 @@ class hkObjectD47B : public hkReferencedObject
   public:
     hkMemberD47B m_kMemberDescriptor;
 
-    hkObjectD47B* FUN_00d47b70(unsigned int uiFlags) throw();
+    hkObjectD47B* ScalarDeletingDestructor(unsigned int uiFlags) throw();
 };
 
 // Frees the member buffer, runs the base destructor, and optionally deallocates the object when uiFlags has bit 0 set.
 // @fnv 0x00d47b70
+// src: EXE 0x00d47b70
 // pdb: hkTypeInfoRegistry::`scalar deleting destructor' | hkBuiltinTypeRegistry.obj | retail, vtable slot, high
-hkObjectD47B* hkObjectD47B::FUN_00d47b70(unsigned int uiFlags) throw()
+hkObjectD47B* hkObjectD47B::ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
     m_kMemberDescriptor.FreeBuffer();
     this->hkReferencedObject::~hkReferencedObject();
@@ -836,19 +846,19 @@ struct NameRegistryTable
 {
     void hkVtableClassRegistry_registerList(void** infos, void* classes);
 };
-extern int DAT_01268b0c;
-extern void* DAT_010d5430[];
-extern int DAT_010d59b8;
+extern int g_kRegisteredBuiltinName;
+extern void* g_akBuiltinClassTable[];
+extern int kBuiltinClassTableEnd;
 void hkDefaultBuiltinTypeRegistry::RegisterBuiltinTypes()
 {
-    DefaultNameRegistry* reg = (DefaultNameRegistry*)DAT_01269b14;
-    reg->registerName(&DAT_01268b0c);
-    RuntimeTypeInfoRegistry* types = (RuntimeTypeInfoRegistry*)DAT_01269b18;
-    void** curr = DAT_010d5430;
+    DefaultNameRegistry* reg = (DefaultNameRegistry*)g_pClassNameRegistry;
+    reg->registerName(&g_kRegisteredBuiltinName);
+    RuntimeTypeInfoRegistry* types = (RuntimeTypeInfoRegistry*)g_pTypeInfoRegistry;
+    void** curr = g_akBuiltinClassTable;
     while (*curr)
     {
         types->registerType(*curr);
         ++curr;
     }
-    ((NameRegistryTable*)DAT_01269b10)->hkVtableClassRegistry_registerList(DAT_010d5430, &DAT_010d59b8);
+    ((NameRegistryTable*)g_pVtableClassRegistry)->hkVtableClassRegistry_registerList(g_akBuiltinClassTable, &kBuiltinClassTableEnd);
 }

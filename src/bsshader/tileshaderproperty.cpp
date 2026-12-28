@@ -55,7 +55,7 @@ inline void NiTexture::DecRefCount()
 }
 // Replaces m_spTexture.m_pObject with apTexture, releasing the old texture and incrementing the new one's reference count when they differ.
 // @fnv 0x00bb7a10
-// src: XBOX_PDB 0x00bb7a10
+// src: XBOX_DEBUG_PDB 0x00bb7a10
 // pdb: TileShaderProperty::SetTileTexture | TileShaderProperty.obj | debug, upstream name already matches, high
 // pdb params: apTexture
 void TileShaderProperty::SetTileTexture(NiTexture* apTexture)
@@ -119,6 +119,7 @@ template <> inline BSStringT<char>::BSStringT() : pString(0), sLen(0), sMaxLen(0
 
 // Initializes the object's texture pointers, color, float fields, flags and integer fields to their default values.
 // @fnv 0x00bb7c30
+// src: XBOX_RETAIL_PDB 0x00bb7c30
 // pdb: TileShaderProperty::TileShaderProperty | TileShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: abUseTexturingProperty
 TileShaderProperty::TileShaderProperty(bool abUseTexturingProperty)
@@ -170,7 +171,7 @@ struct BSShaderPropertyStreamIO
     void BSShaderProperty_LoadBinary(NiStream* stream);
     void BSShaderProperty_SaveBinary(NiStream* kStream);
 };
-void __cdecl _NiFree_00aa10f0(unsigned int v);
+void __cdecl NiFree_00aa10f0(unsigned int v);
 template <class T> inline void LoadBin(NiBinaryStream& kStream, T& val)
 {
     unsigned int uiSize = sizeof(T);
@@ -179,18 +180,18 @@ template <class T> inline void LoadBin(NiBinaryStream& kStream, T& val)
 
 // Loads the base property and tile mode, then reads and assigns the tile name.
 // @fnv 0x00bb7b60
-// src: XBOX_PDB 0x00bb7b60
+// src: XBOX_RETAIL_PDB 0x00bb7b60
 // pdb: TileShaderProperty::LoadBinary | TileShaderProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: pcstring
-void TileShaderProperty::LoadBinary_00bb7b60(NiStream* kStream)
+void TileShaderProperty::TileShaderProperty_LoadBinary(NiStream* kStream)
 {
     reinterpret_cast<BSShaderPropertyStreamIO*>(this)->BSShaderProperty_LoadBinary(kStream);
     LoadBin(*kStream->m_pkIstr, TexClampMode);
     char* v = 0;
     kStream->ReadStreamString(v);
     TextureFilename.Set(v, 0);
-    _NiFree_00aa10f0(reinterpret_cast<unsigned int>(v));
+    NiFree_00aa10f0(reinterpret_cast<unsigned int>(v));
 }
 
 template <class T> inline void SaveBin(NiBinaryStream& kStream, const T& val)
@@ -200,10 +201,10 @@ template <class T> inline void SaveBin(NiBinaryStream& kStream, const T& val)
 }
 // Saves the base property, tile mode and tile name.
 // @fnv 0x00bb7be0
-// src: XBOX_PDB 0x00bb7be0
+// src: XBOX_RETAIL_PDB 0x00bb7be0
 // pdb: TileShaderProperty::SaveBinary | TileShaderProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void TileShaderProperty::SaveBinary_00bb7be0(NiStream* kStream)
+void TileShaderProperty::TileShaderProperty_SaveBinary(NiStream* kStream)
 {
     reinterpret_cast<BSShaderPropertyStreamIO*>(this)->BSShaderProperty_SaveBinary(kStream);
     SaveBin(*kStream->m_pkOstr, TexClampMode);
@@ -214,12 +215,12 @@ class TexturePool_bb7d
   public:
     void MemoryManager_Deallocate(void* apMem);
 };
-extern TexturePool_bb7d DAT_011f6238;
+extern TexturePool_bb7d g_memoryManager_011f6238_2;
 
 template <> inline BSStringT<char>::~BSStringT()
 {
     if (pString)
-        DAT_011f6238.MemoryManager_Deallocate(pString);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(pString);
     pString = 0;
     sMaxLen = 0;
     sLen = 0;
@@ -227,6 +228,7 @@ template <> inline BSStringT<char>::~BSStringT()
 
 // Releases the tile texture before the member and base destructors run.
 // @fnv 0x00bb7d70
+// src: XBOX_RETAIL_PDB 0x00bb7d70
 // pdb: TileShaderProperty::~TileShaderProperty | TileShaderProperty.obj | retail, upstream name already matches, high
 TileShaderProperty::~TileShaderProperty()
 {

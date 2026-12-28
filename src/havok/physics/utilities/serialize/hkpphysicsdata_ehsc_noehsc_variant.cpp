@@ -11,7 +11,7 @@
 #include "../../../../../include/hkThreadMemory.h"
 #include "../../../../../include/hkpWorld.h"
 int __cdecl CompareStringsCaseInsensitive(int, int);
-struct FUN_00d4c000
+struct FindPhysicsSystemByName_Class
 {
     int m_00;
     int m_04;
@@ -20,8 +20,8 @@ struct FUN_00d4c000
     int m_10;
     int Method(int a);
 };
-extern int DAT_010cf9a4;
-struct FUN_00d4c220_s
+extern int hkpPhysicsData_vtable;
+struct ConstructPhysicsData_Class
 {
     int* m_00;
     unsigned short m_04;
@@ -30,10 +30,10 @@ struct FUN_00d4c220_s
     int m_0c;
     int m_10;
     int m_14;
-    FUN_00d4c220_s();
+    ConstructPhysicsData_Class();
 };
 int __cdecl CompareStringsCaseInsensitive(int, int);
-struct FUN_00d4c050_obj
+struct FindMatchingEntry_Class
 {
     int m_00;
     int m_04;
@@ -42,11 +42,11 @@ struct FUN_00d4c050_obj
     int m_10;
     int FindMatchingEntry(int a);
 };
-extern int DAT_0102f0ec;
+extern int hkpWorldCinfo_vtable;
 void* hkMemoryRouter_getInstance() throw();
 void __cdecl InitializeWorld(void*) throw();
 void __cdecl RunWithLocalContext(void*, void*, void*) throw();
-struct FUN_00d1df70
+struct hkReferencedObject_View
 {
     void removeReference() throw();
 };
@@ -59,7 +59,7 @@ template <typename T> struct ReferenceCountedPointer
     {
         if (m_pRetainedObject)
         {
-            ((FUN_00d1df70*)m_pRetainedObject)->removeReference();
+            ((hkReferencedObject_View*)m_pRetainedObject)->removeReference();
         }
         m_pRetainedObject = 0;
     }
@@ -70,7 +70,7 @@ struct BoolResult
     __forceinline BoolResult() throw()
     {}
 };
-class __declspec(align(16)) FUN_00553540
+class __declspec(align(16)) hkpWorldCinfo_View
 {
   public:
     void* vtable;
@@ -134,14 +134,14 @@ class __declspec(align(16)) FUN_00553540
     int unke8;
     int unkec;
 
-    void FUN_00c90b80() throw();
-    __forceinline FUN_00553540() throw()
+    void hkpWorldCinfo_Class() throw();
+    __forceinline hkpWorldCinfo_View() throw()
     {
-        FUN_00c90b80();
+        hkpWorldCinfo_Class();
     }
-    __forceinline ~FUN_00553540() throw()
+    __forceinline ~hkpWorldCinfo_View() throw()
     {
-        vtable = &DAT_0102f0ec;
+        vtable = &hkpWorldCinfo_vtable;
     }
 };
 struct ContactOptions
@@ -161,7 +161,7 @@ struct PhysicsDataExt : public hkpPhysicsData
     hkpWorld* CreateWorld(char bRegisterWithMemoryManager) throw();
 };
 extern void* __cdecl hkMemoryRouter_getInstance(void);
-extern int DAT_010d07f4;
+extern int hkpPhysicsSystemWithContacts_vtable;
 extern void __cdecl ProcessCollisionRecords(void*, void*, void*);
 extern void __cdecl ResizeAudioStream(void*, void*, int);
 struct D4C2Place
@@ -179,7 +179,7 @@ struct BigType
     int m_00;
     unsigned short m_04;
     unsigned short m_06;
-    void* FUN_00c90b80(void);
+    void* hkpWorldCinfo_Class(void);
 };
 struct ArrayField
 {
@@ -213,7 +213,7 @@ struct SmallType
     unsigned char m_42;
     unsigned char m_43;
     ArrayField m_ppData;
-    void FUN_00d065e0(void);
+    void hkpPhysicsSystem_View(void);
 };
 struct AllocType
 {
@@ -250,7 +250,7 @@ struct HostType
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 struct Value
 {
-    BoolResult isActive_00c9bff0();
+    BoolResult bhkRigidBody_IsActive();
 };
 struct Owner
 {
@@ -448,10 +448,10 @@ template <class T> struct SplitArray : SplitArrayBase<T>
 struct SplitName
 {
     char* text;
-    SplitName& UpdateState_00cb0c10(const char*);
+    SplitName& Assign(const char*);
     __forceinline SplitName& operator=(const char* str)
     {
-        return UpdateState_00cb0c10(str);
+        return Assign(str);
     }
 };
 struct SplitBody;
@@ -552,9 +552,9 @@ struct SplitOutput
     SplitArray<SplitSystem*> m_kSplitSystemArray;
 };
 
-struct FUN_00d065e0 : SplitSystem
+struct hkpPhysicsSystem_View : SplitSystem
 {
-    FUN_00d065e0();
+    hkpPhysicsSystem_View();
 };
 
 enum SplitMotionKind
@@ -662,7 +662,7 @@ struct SplitEntity
     int unkd8;
     int unkdc;
     SplitMotion motion;
-    SplitBool isActive_00c9bff0() const;
+    SplitBool bhkRigidBody_IsActive() const;
     inline SplitBool isFixed() const
     {
         return motion.type == SplitMotionFixed;
@@ -686,7 +686,7 @@ struct SplitBody : SplitEntity
 
 static __forceinline SplitSystem* makeSystem()
 {
-    return new FUN_00d065e0;
+    return new hkpPhysicsSystem_View;
 }
 typedef int SplitSystem::*MoveMember;
 // src: HAVOK_LIB 0x00d4bf70
@@ -699,7 +699,7 @@ static __declspec(noinline) void tryMoveEntity(SplitSystem* fromSystem, SplitSys
     int toIndex = to->getRigidBodies().indexOf(body);
     if (toIndex == -1 && fromIndex != -1)
     {
-        to->setActive(to->isActive() || body->isActive_00c9bff0());
+        to->setActive(to->isActive() || body->bhkRigidBody_IsActive());
         to->AddShape(body);
         fromSystem->hkpPhysicsSystem_removeRigidBody(fromIndex);
     }
@@ -712,7 +712,7 @@ static __forceinline void moveConnected(SplitSystem* from, SplitSystem* to, Spli
 }
 
 // @fnv 0x00d4c3b0
-// src: HAVOK_LIB 0x00d4c3b0
+// src: XBOX_RETAIL_PDB 0x00d4c3b0
 // pdb: hkpPhysicsData::splitPhysicsSystems | hkpPhysicsData.obj | retail, string-set bridge, high
 // pdb params: inputSystemConst, output
 // pdb locals: fixedSystem, keyframedSystem, ballisticSystem, currentSystem, newBodyAdded, j, entities
@@ -749,7 +749,7 @@ void hkpPhysicsData_splitPhysicsSystems(const SplitSystem* inputSystemConst, Spl
         SplitSystem* component = makeSystem();
         component->SetParentObject("Constrained System");
         component->setUserData(remaining->getUserData());
-        component->setActive(bodies[0]->isActive_00c9bff0());
+        component->setActive(bodies[0]->bhkRigidBody_IsActive());
         component->AddShape(bodies[0]);
         remaining->hkpPhysicsSystem_removeRigidBody(0);
         bool changed = true;
@@ -804,7 +804,7 @@ void hkpPhysicsData_splitPhysicsSystems(const SplitSystem* inputSystemConst, Spl
         if (component->getConstraints().GetLogicalSize() == 0 && component->getActions().GetLogicalSize() == 0)
         {
             SplitBody* body = component->getRigidBodies()[0];
-            bool active = !body->GetSimulationIsland() || body->isActive_00c9bff0();
+            bool active = !body->GetSimulationIsland() || body->bhkRigidBody_IsActive();
             if (body->getMotionType() == 4)
             {
                 keyframed->setActive(keyframed->isActive() || active);

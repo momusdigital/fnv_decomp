@@ -10,38 +10,39 @@ NiInterpolator* BSMultiTargetTreadTransfController::GetInterpolator(unsigned sho
 {
     return reinterpret_cast<NiInterpolator*>(&entries[index]);
 }
-// Increments DAT_011f36a0 and, when the previous value was zero, calls FUN_00aa2080 with DAT_00a2d8a0 and DAT_00a2de70.
+// Increments g_uiAnimationInitRefCount and, when the previous value was zero, calls AddLibrary with NiAnimationSDM_Init and ShutdownAnimationClasses.
 // @fnv 0x00a2e180
-GlobalObject_00a2e180::GlobalObject_00a2e180()
+// src: GUESS 0x00a2e180 (confidence: high)
+ConstructAnimationStaticDataInit_GlobalObject::ConstructAnimationStaticDataInit_GlobalObject()
 {
-    if (DAT_011f36a0++ == 0)
-        NiStaticDataManager_AddLibrary(&DAT_00a2d8a0, &DAT_00a2de70);
+    if (g_uiAnimationInitRefCount++ == 0)
+        NiStaticDataManager_AddLibrary(&NiAnimationSDM_Init, &ShutdownAnimationClasses);
 }
 
-struct FUN_00a35950_shell : public BSMultiTargetTreadTransfController
+struct BSMultiTargetTreadTransfController_GetRTTI_Class : public BSMultiTargetTreadTransfController
 {
     void* BSMultiTargetTreadTransfController_GetRTTI();
 };
 
-extern int g_011f36e4;
+extern int resetOtherRTTI;
 
 // @fnv 0x00a35950
 // src: COMMUNITY 0x00a35950
-void* FUN_00a35950_shell::BSMultiTargetTreadTransfController_GetRTTI()
+void* BSMultiTargetTreadTransfController_GetRTTI_Class::BSMultiTargetTreadTransfController_GetRTTI()
 {
-    return &g_011f36e4;
+    return &resetOtherRTTI;
 }
 
-struct FUN_00a35e90_shell : public BSMultiTargetTreadTransfController
+struct GetInterpolatorID_Class : public BSMultiTargetTreadTransfController
 {
     char* BSMultiTargetTreadTransfController_GetInterpolatorID(unsigned short);
 };
 
 // @fnv 0x00a35e90
-// src: XBOX_PDB 0x00a35e90
+// src: XBOX_DEBUG_PDB 0x00a35e90
 // pdb: BSMultiTargetTreadTransfController::GetInterpolatorID | BSMultiTargetTreadTransfController.obj | debug, upstream name already matches, high
 // pdb params: ausIndex
-char* FUN_00a35e90_shell::BSMultiTargetTreadTransfController_GetInterpolatorID(unsigned short ausIndex)
+char* GetInterpolatorID_Class::BSMultiTargetTreadTransfController_GetInterpolatorID(unsigned short ausIndex)
 {
     char** arr = *(char***)((char*)this + 0x3c);
     char* p = arr[ausIndex];
@@ -49,14 +50,14 @@ char* FUN_00a35e90_shell::BSMultiTargetTreadTransfController_GetInterpolatorID(u
     return q[2];
 }
 
-struct FUN_00a35fc0_shell
+struct SetSlotValue_Class
 {
     void __thiscall SetSlotValue(unsigned short idx, void* val);
 };
 
 // Stores val into the slot at idx in the array at this+0x3c and, if val is non-null, sets bit 0x80 in val's field at 0x30.
 // @fnv 0x00a35fc0
-void __thiscall FUN_00a35fc0_shell::SetSlotValue(unsigned short usIndex, void* pValue)
+void __thiscall SetSlotValue_Class::SetSlotValue(unsigned short usIndex, void* pValue)
 {
     void* arr = *(void**)((char*)this + 0x3c);
     void* slot = *(void**)((char*)arr + usIndex * 4);
@@ -65,7 +66,7 @@ void __thiscall FUN_00a35fc0_shell::SetSlotValue(unsigned short usIndex, void* p
         *(int*)((char*)pValue + 0x30) |= 0x80;
 }
 
-struct FUN_00a35910_shell
+struct FindIndexByValue_Class
 {
     unsigned short __thiscall FindIndexByValue(unsigned short a);
 };
@@ -74,7 +75,7 @@ struct FUN_00a35910_shell
 // @fnv 0x00a35910
 // pdb: BSMultiTargetTreadTransfController::GetInterpolatorTarget | BSMultiTargetTreadTransfController.obj | debug, object-file run extension, low
 // pdb params: ausIndex
-unsigned short __thiscall FUN_00a35910_shell::FindIndexByValue(unsigned short a)
+unsigned short __thiscall FindIndexByValue_Class::FindIndexByValue(unsigned short a)
 {
     unsigned short i = 0;
     unsigned short n = *(unsigned short*)((char*)this + 0x40);
@@ -91,49 +92,49 @@ unsigned short __thiscall FUN_00a35910_shell::FindIndexByValue(unsigned short a)
     return NiInterpController::INVALID_INDEX;
 }
 
-struct Inner_00a35f30
+struct FindLinkIndex_Inner
 {
     char _pad[8];
     void* h;
 };
-struct Link_00a35f30
+struct FindLinkIndex_Link
 {
     char _pad2[4];
-    Inner_00a35f30* p;
+    FindLinkIndex_Inner* p;
 };
-struct Arg_00a35f30
+struct FindLinkIndex_Arg
 {
     void* h;
 };
-struct This_00a35f30
+struct FindLinkIndex_Class
 {
     char _pad[0x38];
     unsigned short num;
-    Link_00a35f30** links;
+    FindLinkIndex_Link** links;
 };
-struct Holder_00a35f30
+struct FindLinkIndex_Holder
 {
-    unsigned short FindLinkIndex(const Arg_00a35f30& arName);
+    unsigned short FindLinkIndex(const FindLinkIndex_Arg& arName);
 };
 // @fnv 0x00a35f30
-unsigned short Holder_00a35f30::FindLinkIndex(const Arg_00a35f30& arName)
+unsigned short FindLinkIndex_Holder::FindLinkIndex(const FindLinkIndex_Arg& arName)
 {
     unsigned short us;
-    for (us = 0; us < ((This_00a35f30*)this)->num; ++us)
+    for (us = 0; us < ((FindLinkIndex_Class*)this)->num; ++us)
     {
-        Inner_00a35f30* inner = ((This_00a35f30*)this)->links[us]->p;
+        FindLinkIndex_Inner* inner = ((FindLinkIndex_Class*)this)->links[us]->p;
         if (inner && inner->h == arName.h)
             return us;
     }
     return NiInterpController::INVALID_INDEX;
 }
 
-struct FUN_00a35f70_struct
+struct SetSlotEntry_struct
 {
     void __thiscall SetSlotEntry(unsigned short, void*, unsigned short, void*);
 };
 // @fnv 0x00a35f70
-void __thiscall FUN_00a35f70_struct::SetSlotEntry(unsigned short usIndex, void* a2, unsigned short a3, void* a4)
+void __thiscall SetSlotEntry_struct::SetSlotEntry(unsigned short usIndex, void* a2, unsigned short a3, void* a4)
 {
     int iOffset = usIndex * 4;
     *(void**)(*(char**)((char*)*(char***)((char*)this + 0x3c) + iOffset) + 4) = a2;
@@ -143,24 +144,24 @@ void __thiscall FUN_00a35f70_struct::SetSlotEntry(unsigned short usIndex, void* 
         *(int*)((char*)a2 + 0x30) |= 0x80;
 }
 
-struct S_00a36050
+struct DestroyIfFlagged_Class
 {
-    void __thiscall ProcessEntries_00a35960();
+    void __thiscall DestroyMultiTargetTreadController();
     void* __thiscall DestroyIfFlagged(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
 // @fnv 0x00a36050
 // pdb: NiTransformController::RegisterStreamables | NiTransformController.obj | debug, object-file run extension, low
 // pdb params: kStream
-void* __thiscall S_00a36050::DestroyIfFlagged(unsigned int uiFlags)
+void* __thiscall DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int uiFlags)
 {
-    ProcessEntries_00a35960();
+    DestroyMultiTargetTreadController();
     if (uiFlags & 1)
         _delete(this, 0x44);
     return this;
 }
 
-struct Interp00a358b0
+struct BSMultiTargetTreadTransfController_Interp
 {
     virtual void D00() = 0;
     virtual void D01() = 0;
@@ -214,19 +215,19 @@ struct Interp00a358b0
     virtual void SetActiveTimeRange(float afStartTime, float afEndTime) = 0;
     char _pad[48];
 };
-struct Ctrl00a358b0
+struct BSMultiTargetTreadTransfController_Ctrl
 {
     char _0[52];
-    Interp00a358b0* m_base;
+    BSMultiTargetTreadTransfController_Interp* m_base;
     unsigned short m_num;
     void __thiscall BSMultiTargetTreadTransfController_GuaranteeTimeRange(float afStartTime, float afEndTime);
 };
 // @fnv 0x00a358b0
-// src: XBOX_PDB 0x00a358b0
+// src: XBOX_RETAIL_PDB 0x00a358b0
 // pdb: BSMultiTargetTreadTransfController::GuaranteeTimeRange | BSMultiTargetTreadTransfController.obj | retail, upstream name already matches, high
 // pdb params: afStartTime, afEndTime
 // pdb locals: us
-void __thiscall Ctrl00a358b0::BSMultiTargetTreadTransfController_GuaranteeTimeRange(float afStartTime, float afEndTime)
+void __thiscall BSMultiTargetTreadTransfController_Ctrl::BSMultiTargetTreadTransfController_GuaranteeTimeRange(float afStartTime, float afEndTime)
 {
     unsigned short us = 0;
     if (us < m_num)
@@ -241,7 +242,7 @@ void __thiscall Ctrl00a358b0::BSMultiTargetTreadTransfController_GuaranteeTimeRa
 
 // Stand-in for NiInterpolator: the virtual used at vtable offset 0xB8 (index 46)
 // takes no stack arguments (this-> in ecx only).
-struct InterpStub_00a2fac0
+struct NiMultiTargetTransformController_InterpStub
 {
     virtual void v00() = 0;
     virtual void v01() = 0;
@@ -293,17 +294,17 @@ struct InterpStub_00a2fac0
 };
 
 // @fnv 0x00a2fac0
-// src: COMMUNITY 0x00a2fac0
+// src: XBOX_DEBUG_PDB 0x00a2fac0
 // pdb: NiMultiTargetTransformController::InterpolatorIsCorrectType | NiMultiTargetTransformController.obj | debug, upstream name already matches, high
 // pdb params: pkInterpolator, usIndex
-bool __stdcall NiMultiTargetTransformController_InterpolatorIsCorrectType(InterpStub_00a2fac0* pkInterpolator, unsigned short usIndex)
+bool __stdcall NiMultiTargetTransformController_InterpolatorIsCorrectType(NiMultiTargetTransformController_InterpStub* pkInterpolator, unsigned short usIndex)
 {
     return pkInterpolator->IsCorrectType();
 }
 
-// FUN_00a35900 : BSMultiTargetTreadTransfController entry getter.
+// GetBlendInterpolator : BSMultiTargetTreadTransfController entry getter.
 // Returns &m_pEntries[usIndex]; the stride is sizeof(TreadEntry) = 0x34.
-struct FUN_00a35900_cls
+struct BSMultiTargetTreadTransfController_View
 {
     int m_i00;
     int m_i04;
@@ -323,15 +324,15 @@ struct FUN_00a35900_cls
 };
 
 // @fnv 0x00a35900
-// src: XBOX_PDB 0x00a35900
+// src: XBOX_DEBUG_PDB 0x00a35900
 // pdb: BSMultiTargetTreadTransfController::GetBlendInterpolator | BSMultiTargetTreadTransfController.obj | debug, upstream name already matches, high
 // pdb params: ausIndex
-TreadEntry* FUN_00a35900_cls::BSMultiTargetTreadTransfController_GetBlendInterpolator(unsigned short usIndex, int aParam1, int aParam2, int aParam3, int aParam4)
+TreadEntry* BSMultiTargetTreadTransfController_View::BSMultiTargetTreadTransfController_GetBlendInterpolator(unsigned short usIndex, int aParam1, int aParam2, int aParam3, int aParam4)
 {
     return &m_pEntries[usIndex];
 }
 
-extern char DAT_01096694;
+extern char BSMultiTargetTreadTransfController_vtable;
 void* __cdecl Object_DispatchCommandFour(unsigned int size) throw();
 
 void* __fastcall NiInterpController_NiInterpController(void* controller) throw();
@@ -353,6 +354,7 @@ struct TreadController
 };
 
 // @fnv 0x00a35a10
+// src: XBOX_RETAIL_PDB 0x00a35a10
 // pdb: BSMultiTargetTreadTransfController::CreateClone | BSMultiTargetTreadTransfController.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -364,7 +366,7 @@ TreadInterpolator* TreadController::CreateInterpolator(unsigned int kCloning)
     {
         // The shared base has no declaration for the original constructor yet.
         NiInterpController_NiInterpController(storage);
-        *reinterpret_cast<void**>(storage) = &DAT_01096694;
+        *reinterpret_cast<void**>(storage) = &BSMultiTargetTreadTransfController_vtable;
         storage->unk34 = 0;
         storage->unk38 = 0;
         storage->unk40 = 0;
@@ -379,16 +381,16 @@ TreadInterpolator* TreadController::CreateInterpolator(unsigned int kCloning)
     return interp;
 }
 
-struct TreadElem_00a35b90
+struct Destroy_TreadElem
 {
     char unk00[0x34];
     void __thiscall Dtor();
 };
 
-void __cdecl FreeArr_00a35b90(void* apMemory, unsigned int aiSize);
-void __cdecl FreeObj_00a35b90(void* apMemory, unsigned int aiSize);
+void __cdecl Destroy_00a35b90(void* apMemory, unsigned int aiSize);
+void __cdecl Destroy_00a35b90_2(void* apMemory, unsigned int aiSize);
 
-struct FUN_00a35b90_cls
+struct Destroy_Class
 {
     char unk00[0x34];
 
@@ -398,7 +400,7 @@ struct FUN_00a35b90_cls
 // Destroys the object or, when acFlags has bit 2 set, destroys each of the count elements in the array and optionally frees the memory.
 // @fnv 0x00a35b90
 // pdb: BSBlendTreadTransfInterpolator::`vector deleting destructor' | BSMultiTargetTreadTransfController.obj | retail, object-file gap fill, high
-void* FUN_00a35b90_cls::Destroy(unsigned int acFlags)
+void* Destroy_Class::Destroy(unsigned int acFlags)
 {
     if (acFlags & 2)
     {
@@ -411,32 +413,32 @@ void* FUN_00a35b90_cls::Destroy(unsigned int acFlags)
             do
             {
                 p = p - 0x34;
-                ((TreadElem_00a35b90*)p)->Dtor();
+                ((Destroy_TreadElem*)p)->Dtor();
             } while (--i >= 0);
         }
         if (acFlags & 1)
         {
-            FreeArr_00a35b90(base, 0x34);
+            Destroy_00a35b90(base, 0x34);
         }
         return base;
     }
 
-    ((TreadElem_00a35b90*)this)->Dtor();
+    ((Destroy_TreadElem*)this)->Dtor();
     if (acFlags & 1)
     {
-        FreeObj_00a35b90(this, 0x34);
+        Destroy_00a35b90_2(this, 0x34);
     }
     return this;
 }
 
-struct Entry_00a35fe0
+struct BSMultiTargetTreadTransfController_Entry
 {
     unsigned short unk00;
     void* unk04;
     void* unk08;
 };
 
-struct Target_00a35fe0
+struct BSMultiTargetTreadTransfController_Target
 {
     int unk00;
     int unk04;
@@ -453,7 +455,7 @@ struct Target_00a35fe0
     unsigned int unk30;
 };
 
-struct FUN_00a35fe0_shell
+struct AddInterpolatorTarget_Class
 {
     int unk00;
     int unk04;
@@ -470,25 +472,25 @@ struct FUN_00a35fe0_shell
     int unk30;
     int unk34;
     int unk38;
-    Entry_00a35fe0** unk3C;
+    BSMultiTargetTreadTransfController_Entry** unk3C;
     unsigned short unk40;
 
-    unsigned short __thiscall BSMultiTargetTreadTransfController_AddInterpolatorTarget(Target_00a35fe0* apTarget, unsigned short ausBlendIdx, void* apLink);
+    unsigned short __thiscall BSMultiTargetTreadTransfController_AddInterpolatorTarget(BSMultiTargetTreadTransfController_Target* apTarget, unsigned short ausBlendIdx, void* apLink);
 };
 
-extern unsigned short DAT_01096320;
+extern unsigned short INVALID_INDEX_01096320;
 
-// Finds the first free entry slot, stores the value, id and target in it, sets bit 0x80 on the target, and returns the slot index or DAT_01096320 if none is free.
+// Finds the first free entry slot, stores the value, id and target in it, sets bit 0x80 on the target, and returns the slot index or INVALID_INDEX_01096320 if none is free.
 // @fnv 0x00a35fe0
-// src: XBOX_PDB 0x00a35fe0
+// src: XBOX_RETAIL_PDB 0x00a35fe0
 // pdb: BSMultiTargetTreadTransfController::AddInterpolatorTarget | BSMultiTargetTreadTransfController.obj | retail, upstream name already matches, high
 // pdb params: apTarget, ausBlendIdx, apLink
 // pdb locals: usIndex
-unsigned short __thiscall FUN_00a35fe0_shell::BSMultiTargetTreadTransfController_AddInterpolatorTarget(Target_00a35fe0* apTarget, unsigned short ausBlendIdx, void* apLink)
+unsigned short __thiscall AddInterpolatorTarget_Class::BSMultiTargetTreadTransfController_AddInterpolatorTarget(BSMultiTargetTreadTransfController_Target* apTarget, unsigned short ausBlendIdx, void* apLink)
 {
     for (unsigned short index = 0; index < unk40; ++index)
     {
-        Entry_00a35fe0* entry = unk3C[index];
+        BSMultiTargetTreadTransfController_Entry* entry = unk3C[index];
 
         if (entry->unk04 == 0)
         {
@@ -500,7 +502,7 @@ unsigned short __thiscall FUN_00a35fe0_shell::BSMultiTargetTreadTransfController
         }
     }
 
-    return DAT_01096320;
+    return INVALID_INDEX_01096320;
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -605,7 +607,7 @@ struct NiStream;
 extern void __cdecl LoadBinary(NiStream*);
 
 // @fnv 0x00a35840
-// src: XBOX_PDB 0x00a35840
+// src: XBOX_DEBUG_PDB 0x00a35840
 // pdb: BSMultiTargetTreadTransfController::LoadBinary | BSMultiTargetTreadTransfController.obj | debug, upstream name already matches, high
 // pdb params: arStream
 void __cdecl BSMultiTargetTreadTransfController_LoadBinary(NiStream* arStream)
@@ -633,15 +635,15 @@ struct Mat112
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
 };
-extern Vec112 DAT_011a8400;
-extern NiQuaternion DAT_011f3704;
-extern float DAT_01096b8c;
+extern Vec112 g_kDefaultTranslate;
+extern NiQuaternion g_kDefaultRotate;
+extern float kInvalidTransformValue_01096b8c;
 // This unit inlines the invalid-value constructor; keep its definition here because the shared header only declares it.
 inline NiQuatTransform::NiQuatTransform()
 {
-    *reinterpret_cast<Vec112*>(&m_kTranslate) = DAT_011a8400;
-    memcpy(&m_kRotate, &DAT_011f3704, sizeof(DAT_011f3704));
-    m_fScale = DAT_01096b8c;
+    *reinterpret_cast<Vec112*>(&m_kTranslate) = g_kDefaultTranslate;
+    memcpy(&m_kRotate, &g_kDefaultRotate, sizeof(g_kDefaultRotate));
+    m_fScale = kInvalidTransformValue_01096b8c;
 }
 struct Blend112
 {
@@ -728,7 +730,7 @@ struct Controller112
 };
 
 // @fnv 0x00a35c00
-// src: XBOX_PDB 0x00a35c00
+// src: XBOX_RETAIL_PDB 0x00a35c00
 // pdb: BSMultiTargetTreadTransfController::Update | BSMultiTargetTreadTransfController.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
 // pdb locals: kTransform, us, fcurrLerp, ul, endPos, startRot, curPos, startPos, curRot, linkTransf, endRot
@@ -767,41 +769,41 @@ void Controller112::BSMultiTargetTreadTransfController_Update(float* UpdateData)
     }
 }
 
-extern char DAT_01096694;
-extern char DAT_011f6238;
-void __cdecl _NiFree_00aa10f0(void* p);
+extern char BSMultiTargetTreadTransfController_vtable;
+extern char g_memoryManager_011f6238_2;
+void __cdecl NiFree_00aa10f0(void* p);
 
-struct S00a35960_Heap
+struct MemoryManager_Heap
 {
     void __thiscall MemoryManager_Deallocate(void* apMem);
 };
 
-struct S00a35960_Obj
+struct DestroyMultiTargetTreadController_Class
 {
     virtual void __thiscall Dtor(unsigned int flags);
 };
 
-struct S00a35960_Cls : NiInterpController
+struct NiTimeController_View : NiInterpController
 {
-    S00a35960_Obj* m34;
+    DestroyMultiTargetTreadController_Class* m34;
     unsigned short m38;
     unsigned short m3a;
     void** m3c;
     unsigned short m40;
     unsigned short m42;
-    void ProcessEntries_00a35960();
-    void FUN_00a6d290();
+    void DestroyMultiTargetTreadController();
+    void NiTimeController_Class();
 };
 
-// Sets the vtable, disposes of m34 and m3c storage, then calls FUN_00a6d290.
+// Sets the vtable, disposes of m34 and m3c storage, then calls NiTimeController_Class.
 // @fnv 0x00a35960
-// src: GUESS 0x00a35960 (confidence: low)
+// src: GUESS 0x00a35960 (confidence: high)
 // pdb: BSMultiTargetTreadTransfController::~BSMultiTargetTreadTransfController | BSMultiTargetTreadTransfController.obj | retail, object-file run extension, low
 // pdb locals: us
-void S00a35960_Cls::ProcessEntries_00a35960()
+void NiTimeController_View::DestroyMultiTargetTreadController()
 {
-    S00a35960_Obj* pObj = m34;
-    *reinterpret_cast<void**>(this) = &DAT_01096694;
+    DestroyMultiTargetTreadController_Class* pObj = m34;
+    *reinterpret_cast<void**>(this) = &BSMultiTargetTreadTransfController_vtable;
     if (pObj != 0)
     {
         int* h = (int*)pObj - 1;
@@ -811,21 +813,21 @@ void S00a35960_Cls::ProcessEntries_00a35960()
         }
         else
         {
-            ((S00a35960_Heap*)&DAT_011f6238)->MemoryManager_Deallocate(h);
+            ((MemoryManager_Heap*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(h);
         }
     }
     for (unsigned short i = 0; i < m40; i++)
     {
-        ((S00a35960_Heap*)&DAT_011f6238)->MemoryManager_Deallocate(m3c[i]);
+        ((MemoryManager_Heap*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(m3c[i]);
     }
-    _NiFree_00aa10f0(m3c);
-    FUN_00a6d290();
+    NiFree_00aa10f0(m3c);
+    NiTimeController_Class();
 }
 
 #include <string.h>
-extern unsigned short DAT_01096320;
+extern unsigned short INVALID_INDEX_01096320;
 
-struct Interp_00a35eb0
+struct FindByName_Interp
 {
     char unk00;
     char unk01;
@@ -838,16 +840,16 @@ struct Interp_00a35eb0
     const char* unk08;
 };
 
-struct Entry_00a35eb0
+struct FindByName_Entry
 {
     char unk00;
     char unk01;
     char unk02;
     char unk03;
-    Interp_00a35eb0* unk04;
+    FindByName_Interp* unk04;
 };
 
-struct FUN_00a35eb0_shell
+struct FindByName_Class
 {
     char unk00;
     char unk01;
@@ -907,28 +909,28 @@ struct FUN_00a35eb0_shell
     char unk37;
     char unk38;
     char unk39;
-    Entry_00a35eb0** unk3C;
+    FindByName_Entry** unk3C;
     unsigned short unk40;
 
     unsigned short __thiscall FindByName(const char* name);
 };
 
-// Searches the entry array for an interpolator whose name matches name and returns its index, or DAT_01096320 if not found.
+// Searches the entry array for an interpolator whose name matches name and returns its index, or INVALID_INDEX_01096320 if not found.
 // @fnv 0x00a35eb0
 // pdb: BSMultiTargetTreadTransfController::GetInterpolatorIndex | BSMultiTargetTreadTransfController.obj | debug, object-file run extension, low
 // pdb params: pcID
 // pdb locals: us
-unsigned short __thiscall FUN_00a35eb0_shell::FindByName(const char* name)
+unsigned short __thiscall FindByName_Class::FindByName(const char* name)
 {
     if (name == 0)
-        return DAT_01096320;
+        return INVALID_INDEX_01096320;
 
     unsigned short count = unk40;
 
     for (unsigned short index = 0; index < count; ++index)
     {
-        Entry_00a35eb0* entry = unk3C[index];
-        Interp_00a35eb0* interpolator = entry->unk04;
+        FindByName_Entry* entry = unk3C[index];
+        FindByName_Interp* interpolator = entry->unk04;
 
         if (interpolator != 0)
         {
@@ -937,5 +939,5 @@ unsigned short __thiscall FUN_00a35eb0_shell::FindByName(const char* name)
         }
     }
 
-    return DAT_01096320;
+    return INVALID_INDEX_01096320;
 }

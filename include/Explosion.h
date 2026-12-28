@@ -63,9 +63,9 @@ public:
 
     bool IsDistant();
     float Explosion_GetRadius();
-    Proj* FUN_004181e0();
-    NiPoint3* FUN_00430830();
-    Cell* FUN_008d6f30();
+    Proj* Actor_GetActorBase();
+    NiPoint3* GetAngleOnReference_00430830();
+    Cell* GetParentCell_008d6f30_2();
     float BGSProjectile_GetMuzzleFlashDuration();
     void bhkCharacterControllerCinfo_SetAcrobatics(float a);
 
@@ -73,10 +73,10 @@ public:
     void* Destroy(unsigned int flags);
 
     void WriteToSaveBuffer(BGSSaveFormBuffer* apSaveGameBuffer);
-    void LoadGame_009b22c0(BGSLoadFormBuffer* apLoadGameBuffer);
-    void InitLoadGame_009b25b0(void* apLoadGameBuffer);
-    void FinishLoadGame_009b2770(BGSLoadFormBuffer* apLoadGameBuffer);
-    void RevertBGS_009b2790(BGSLoadFormBuffer* apLoadGameBuffer);
+    void Explosion_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void InitLoadGame(void* apLoadGameBuffer);
+    void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void Explosion_Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 
     void ProcessMovement(float afDelta);
     void Update3D(int iUnused);
@@ -89,5 +89,5 @@ public:
     unsigned int QUserData();
     void StartSounds();
     unsigned char GetByteAtOffsetD9();
-    void SetActorCause_009ac170(ActorCause* apActorCause);
+    void SetExplosionActorCause(ActorCause* apActorCause);
 };

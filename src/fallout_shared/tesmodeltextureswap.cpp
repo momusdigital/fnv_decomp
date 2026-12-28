@@ -32,6 +32,7 @@ void TESModelTextureSwap::ClearTexSwapList()
 
 // Resolves each texture-swap entry's formID to a BGSTextureSet, warns and removes entries that fail to resolve.
 // @fnv 0x0048aa80
+// src: XBOX_RETAIL_PDB 0x0048aa80
 // pdb: TESModelTextureSwap::InitItem | TESModelTextureSwap.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: plist, plastlist, iid, pswap
@@ -82,6 +83,7 @@ void TESModelTextureSwap::InitItem(TESForm* apOwner)
 }
 
 // @fnv 0x0048b130
+// src: XBOX_DEBUG_PDB 0x0048b130
 // pdb: TESModelTextureSwap::SwapTexturesRecurse | TESModelTextureSwap.obj | debug, object-file gap fill, medium
 // pdb params: ap3D, apSwapMap, aiGeomIndex
 // pdb locals: pnode, icount, i, pchild, pswap, pswapname, pparent, plastParent, parentName, pbssprop, pprop, pnewset
@@ -93,7 +95,7 @@ bool TESModelTextureSwap::ApplyTextureSwapToNode(NiAVObject* object, BSMap<int, 
         NiNode* node = object->IsSceneNode();
         if (node)
         {
-            unsigned int count = node->FUN_0043b480();
+            unsigned int count = node->GetArrayCount();
             for (unsigned int i = 0; i < count; i++)
             {
                 NiAVObject* child = node->GetAt(i);
@@ -119,9 +121,9 @@ bool TESModelTextureSwap::ApplyTextureSwapToNode(NiAVObject* object, BSMap<int, 
                     if (BSShaderPPLightingProperty* shader = static_cast<BSShaderPPLightingProperty*>(
                             (!property ? false
                                        : (static_cast<int>(
-                                              reinterpret_cast<BGSDehydrationStage*>(property)->FUN_00441110()) >= 8 &&
+                                              reinterpret_cast<BGSDehydrationStage*>(property)->GetMinLevel_00441110()) >= 8 &&
                                           static_cast<int>(
-                                              reinterpret_cast<BGSDehydrationStage*>(property)->FUN_00441110()) <= 12))
+                                              reinterpret_cast<BGSDehydrationStage*>(property)->GetMinLevel_00441110()) <= 12))
                                 ? property
                                 : 0))
                     {
@@ -146,6 +148,7 @@ bool TESModelTextureSwap::ApplyTextureSwapToNode(NiAVObject* object, BSMap<int, 
 }
 
 // @fnv 0x0048afe0
+// src: XBOX_RETAIL_PDB 0x0048afe0
 // pdb: TESModelTextureSwap::SwapTextures | TESModelTextureSwap.obj | retail, string-set bridge, high
 // pdb params: ap3D
 // pdb locals: plist, swapmap, iwarncount, pswap, iindex
@@ -252,6 +255,7 @@ void TESModel::LoadModelData(TESModel* model, TESFile* file)
 }
 
 // @fnv 0x0048ae30
+// src: XBOX_RETAIL_PDB 0x0048ae30
 // pdb: TESModelTextureSwap::AddTexSwap | TESModelTextureSwap.obj | retail, upstream name already matches, high
 // pdb params: apObjName, aiIndex, apTexSet
 // pdb locals: pswap
@@ -274,6 +278,7 @@ void TESModelTextureSwap::AddTexSwap(const char* apObjName, int aiIndex, BGSText
 
 // Walks the package list and returns the entry whose index matches the given index, or null if index is -1 or no match is found.
 // @fnv 0x0048ad70
+// src: XBOX_DEBUG_PDB 0x0048ad70
 // pdb: TESModelTextureSwap::GetTexSwap | TESModelTextureSwap.obj | debug, upstream name already matches, high
 // pdb params: aiIndex
 // pdb locals: pretswap, plist
@@ -312,6 +317,7 @@ DistantTreeTextureInfo::DistantTreeTextureInfo()
 
 // Copy constructor: retains the other string handle, then copies it.
 // @fnv 0x0048af40
+// src: XBOX_DEBUG_PDB 0x0048af40
 // pdb: NiFixedString::NiFixedString | TESModelTextureSwap.obj | debug, call graph, medium
 // pdb params: kString
 NiFixedString::NiFixedString(const NiFixedString& other)
@@ -327,6 +333,7 @@ int NiFixedString::IsNotEmpty() const
 }
 
 // @fnv 0x0048b2f0
+// src: XBOX_DEBUG_PDB 0x0048b2f0
 // pdb: BSShaderPPLightingProperty::SetTextureSet | TESModelTextureSwap.obj | debug, upstream name already matches, high
 // pdb params: apTextureSet
 void BSShaderPPLightingProperty::SetTextureSet(BSTextureSet* apTextureSet)
@@ -336,7 +343,7 @@ void BSShaderPPLightingProperty::SetTextureSet(BSTextureSet* apTextureSet)
 
 extern "C" int __cdecl _NiStricmp(const char*, const char*);
 
-struct FUN_0048af90_shell
+struct NiFixedString_View
 {
     const char* m_str;
     bool Equals(const char* a1);
@@ -344,9 +351,10 @@ struct FUN_0048af90_shell
 
 // Returns true if m_str and a1 are the same pointer, false if either is null, otherwise compares them case-insensitively with _NiStricmp.
 // @fnv 0x0048af90
+// src: XBOX_RETAIL_PDB 0x0048af90
 // pdb: NiFixedString::EqualsNoCase | TESModelTextureSwap.obj | retail, call graph, medium
 // pdb params: pcStr
-bool FUN_0048af90_shell::Equals(const char* apOther)
+bool NiFixedString_View::Equals(const char* apOther)
 {
     if (m_str == apOther)
         return true;
@@ -355,7 +363,7 @@ bool FUN_0048af90_shell::Equals(const char* apOther)
     return _NiStricmp(m_str, apOther) == 0;
 }
 
-struct FUN_00409aa0_shell
+struct IngredientItem_SetFlag_Class
 {
     void IngredientItem_SetFlag(unsigned int flags, bool set);
 };
@@ -363,7 +371,7 @@ struct FUN_00409aa0_shell
 // Sets or clears the given flag bits in the byte at offset 0xa0 of this object.
 // @fnv 0x00409aa0
 // src: COMMUNITY 0x00409aa0
-void FUN_00409aa0_shell::IngredientItem_SetFlag(unsigned int flags, bool set)
+void IngredientItem_SetFlag_Class::IngredientItem_SetFlag(unsigned int flags, bool set)
 {
     set ? ((unsigned char*)this)[0xa0] |= flags : ((unsigned char*)this)[0xa0] &= ~flags;
 }
@@ -394,6 +402,7 @@ typedef char _sizecheck_BGSEquipType[sizeof(BGSEquipType) == 8 ? 1 : -1];
 #line 391
 
 // @fnv 0x0048a470
+// src: XBOX_DEBUG_PDB 0x0048a470
 // pdb: TESModelTextureSwap::InitializeDataComponent | TESModelTextureSwap.obj | debug, vtable slot, medium
 void TESModelTextureSwap::InitializeComponent()
 {
@@ -401,6 +410,7 @@ void TESModelTextureSwap::InitializeComponent()
 }
 
 // @fnv 0x0048a500
+// src: XBOX_RETAIL_PDB 0x0048a500
 // pdb: TESModelTextureSwap::ClearDataComponent | TESModelTextureSwap.obj | retail, vtable slot, high
 void TESModelTextureSwap::Free()
 {
@@ -496,6 +506,7 @@ void __cdecl Deallocate(void*);
 
 // Calls WriteToBuffer with a and b, then if SerializeList yields a data pointer and size, passes them with c to AppendChunk and deallocates the pointer.
 // @fnv 0x0048a520
+// src: XBOX_RETAIL_PDB 0x0048a520
 // pdb: TESModelTextureSwap::Save | TESModelTextureSwap.obj | retail, call graph (shared callers), high
 // pdb params: aeModelID, aeTextureID, aeSwapID
 // pdb locals: pdata, idatasize
@@ -512,15 +523,16 @@ void TESModelTextureSwap::ProcessAndFreeData(unsigned int aeModelID, unsigned in
 }
 
 // @fnv 0x0048a490
+// src: XBOX_RETAIL_PDB 0x0048a490
 // pdb: TESModelTextureSwap::~TESModelTextureSwap | TESModelTextureSwap.obj | retail, upstream name already matches, high
 TESModelTextureSwap::~TESModelTextureSwap()
 {
     Free();
 }
 
-extern "C" char DAT_01183040;
-extern "C" char DAT_011831c4;
-void* __cdecl FUN_00ec43fb(unsigned int, int, const void*, const void*, int);
+extern "C" char RTTI_BaseFormComponent;
+extern "C" char RTTI_TESModelTextureSwap;
+void* __cdecl FNV_DynamicCast_00ec43fb(unsigned int, int, const void*, const void*, int);
 struct TextureSwapRecord
 {
     unsigned int formID;
@@ -529,17 +541,18 @@ struct TextureSwapRecord
 };
 struct TextureSwapNode
 {
-    unsigned char FUN_008256d0();
-    TextureSwapRecord** FUN_006815c0();
-    TextureSwapNode* FUN_00726070();
+    unsigned char IsEmpty_Class_008256d0();
+    TextureSwapRecord** GetItem_Class_006815c0();
+    TextureSwapNode* BSstrcat_00726070();
 };
 struct TextureSwapNodeAccessor
 {
-    TextureSwapNode* FUN_00500940();
+    TextureSwapNode* GetHeader_00500940();
 };
 
-// Looks up a texture swap list for formID, then for each node applies its record's objectName, index and formID via FUN_0048ae30.
+// Looks up a texture swap list for formID, then for each node applies its record's objectName, index and formID via AddTexSwap.
 // @fnv 0x0048aba0
+// src: XBOX_RETAIL_PDB 0x0048aba0
 // pdb: TESModelTextureSwap::CopyComponent | TESModelTextureSwap.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: plist, pcopy, pswap
@@ -547,22 +560,22 @@ void TESModelTextureSwap::ApplyTextureSwapOverrides(unsigned int apCopyFC)
 {
     TESModel::BaseFormRecord(reinterpret_cast<BaseFormComponent*>(apCopyFC));
     struct TextureSwapNodeAccessor* list =
-        static_cast<struct TextureSwapNodeAccessor*>(FUN_00ec43fb(apCopyFC, 0, &DAT_01183040, &DAT_011831c4, 0));
+        static_cast<struct TextureSwapNodeAccessor*>(FNV_DynamicCast_00ec43fb(apCopyFC, 0, &RTTI_BaseFormComponent, &RTTI_TESModelTextureSwap, 0));
     if (!list)
         return;
     ClearTexSwapList();
-    TextureSwapNode* node = list->FUN_00500940();
-    while (node && !node->FUN_008256d0())
+    TextureSwapNode* node = list->GetHeader_00500940();
+    while (node && !node->IsEmpty_Class_008256d0())
     {
-        TextureSwapRecord* record = *node->FUN_006815c0();
+        TextureSwapRecord* record = *node->GetItem_Class_006815c0();
         AddTexSwap(record->objectName, record->index, reinterpret_cast<BGSTextureSet*>(record->formID));
-        node = node->FUN_00726070();
+        node = node->BSstrcat_00726070();
     }
 }
 
 struct TextureSwapListHead
 {
-    TextureSwapNode* FUN_00500940();
+    TextureSwapNode* GetHeader_00500940();
 };
 struct TextureSwapCount
 {
@@ -571,6 +584,7 @@ struct TextureSwapCount
 int BSstricmp(const char*, const char*);
 
 // @fnv 0x0048ac40
+// src: XBOX_RETAIL_PDB 0x0048ac40
 // pdb: TESModelTextureSwap::CompareComponent | TESModelTextureSwap.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pcomp, plist, pswap, pcompswap
@@ -581,13 +595,13 @@ bool TESModelTextureSwap::CompareTextureSwaps(BaseFormComponent* apCompareFC)
     TESModelTextureSwap* pOther = dynamic_cast<TESModelTextureSwap*>(apCompareFC);
     if (!pOther)
         return true;
-    if (((TextureSwapCount*)((TextureSwapListHead*)pOther)->FUN_00500940())->GetSize() !=
-        ((TextureSwapCount*)((TextureSwapListHead*)this)->FUN_00500940())->GetSize())
+    if (((TextureSwapCount*)((TextureSwapListHead*)pOther)->GetHeader_00500940())->GetSize() !=
+        ((TextureSwapCount*)((TextureSwapListHead*)this)->GetHeader_00500940())->GetSize())
         return true;
-    TextureSwapNode* pNode = ((TextureSwapListHead*)pOther)->FUN_00500940();
-    while (pNode && !pNode->FUN_008256d0())
+    TextureSwapNode* pNode = ((TextureSwapListHead*)pOther)->GetHeader_00500940();
+    while (pNode && !pNode->IsEmpty_Class_008256d0())
     {
-        TextureSwapRecord* pSwap = *pNode->FUN_006815c0();
+        TextureSwapRecord* pSwap = *pNode->GetItem_Class_006815c0();
         TextureSwapRecord* pMine = reinterpret_cast<TextureSwapRecord*>(GetTexSwap(pSwap->index));
         if (!pMine)
             return true;
@@ -595,7 +609,7 @@ bool TESModelTextureSwap::CompareTextureSwaps(BaseFormComponent* apCompareFC)
             return true;
         if (pMine->objectName[0] && pSwap->objectName[0] && BSstricmp(pMine->objectName, pSwap->objectName))
             return true;
-        pNode = pNode->FUN_00726070();
+        pNode = pNode->BSstrcat_00726070();
     }
     return false;
 }
@@ -603,27 +617,28 @@ bool TESModelTextureSwap::CompareTextureSwaps(BaseFormComponent* apCompareFC)
 class TextureSwapSerializationNode
 {
   public:
-    bool FUN_008256d0();
-    unsigned int* FUN_006815c0();
-    TextureSwapSerializationNode* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    unsigned int* GetItem_Class_006815c0();
+    TextureSwapSerializationNode* BSstrcat_00726070();
 };
 
 class ObjectRef
 {
   public:
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
 };
 
 char* __cdecl FormHeap_Allocate(unsigned int);
 unsigned int __cdecl BSstrlen(unsigned int);
 bool __cdecl TESForm_QEndianSwapOnSave();
-struct FUN_00401080_tag
+struct BSEndian_tag
 {
 };
-void __cdecl BSEndian_00401080(int*, FUN_00401080_tag);
-void __cdecl FUN_00401460(char*, unsigned int, unsigned int);
+void __cdecl BSEndian_00401080(int*, BSEndian_tag);
+void __cdecl __memcpy_00401460(char*, unsigned int, unsigned int);
 
 // @fnv 0x0048a590
+// src: XBOX_DEBUG_PDB 0x0048a590
 // pdb: TESModelTextureSwap::BuildTextureSwapChunkData | TESModelTextureSwap.obj | debug, object-file gap fill, medium
 // pdb params: apOutData, aiOutDataSize
 // pdb locals: plist, icount, itempint, pdata, pswap, iid, isize
@@ -639,50 +654,50 @@ bool TESModelTextureSwap::SerializeList(char** apBuffer, unsigned int* auiSize)
     int count;
     int loA2;
     char* _w;
-    if (!iT->FUN_008256d0())
+    if (!iT->IsEmpty_Class_008256d0())
     {
         count = 0;
         *auiSize = 4;
-        while (iT != 0 && !iT->FUN_008256d0())
+        while (iT != 0 && !iT->IsEmpty_Class_008256d0())
         {
-            v = *iT->FUN_006815c0();
+            v = *iT->GetItem_Class_006815c0();
             *auiSize += 4;
             *auiSize += BSstrlen(v + 8);
             *auiSize += 4;
             *auiSize += 4;
             count++;
-            iT = iT->FUN_00726070();
+            iT = iT->BSstrcat_00726070();
         }
         *apBuffer = FormHeap_Allocate(*auiSize);
         _w = *apBuffer;
         loA2 = count;
         if (TESForm_QEndianSwapOnSave())
         {
-            BSEndian_00401080(&loA2, FUN_00401080_tag());
+            BSEndian_00401080(&loA2, BSEndian_tag());
         }
         *(int*)_w = loA2;
         _w += 4;
         iT = reinterpret_cast<TextureSwapSerializationNode*>(reinterpret_cast<TESAIForm*>(this)->GetPackageList());
-        while (iT != 0 && !iT->FUN_008256d0())
+        while (iT != 0 && !iT->IsEmpty_Class_008256d0())
         {
-            P = *iT->FUN_006815c0();
+            P = *iT->GetItem_Class_006815c0();
             r = BSstrlen(P + 8);
             if (TESForm_QEndianSwapOnSave())
             {
-                BSEndian_00401080(&loA2, FUN_00401080_tag());
+                BSEndian_00401080(&loA2, BSEndian_tag());
             }
             *(unsigned int*)_w = r;
             _w += 4;
-            FUN_00401460(_w, P + 8, r);
+            __memcpy_00401460(_w, P + 8, r);
             _w += r;
             t = 0;
             if (*(unsigned int*)P != 0)
-                t = ((ObjectRef*)*(unsigned int*)P)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                t = ((ObjectRef*)*(unsigned int*)P)->GetFormID_0084e3a0_2();
             *(unsigned int*)_w = t;
             _w += 4;
             *(unsigned int*)_w = *((unsigned int*)P + 1);
             _w += 4;
-            iT = iT->FUN_00726070();
+            iT = iT->BSstrcat_00726070();
         }
     }
     return *apBuffer != 0;

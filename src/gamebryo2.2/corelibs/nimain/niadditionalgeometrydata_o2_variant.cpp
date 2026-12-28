@@ -16,7 +16,7 @@ struct P03MM
 extern P03MM g_memoryManager;
 
 // @fnv 0x00a72510
-// src: COMMUNITY 0x00a72510
+// src: XBOX_DEBUG_PDB 0x00a72510
 // pdb: NiAdditionalGeometryData::NiAGDDataBlock::AllocateBuffer | NiAdditionalGeometryData.obj | debug, upstream name already matches, high
 // pdb params: uiBufferSize
 void* __stdcall NiAdditionalGeometryData_NiAGDDataBlock_AllocateBuffer(unsigned int uiBufferSize)
@@ -26,13 +26,13 @@ void* __stdcall NiAdditionalGeometryData_NiAGDDataBlock_AllocateBuffer(unsigned 
     return 0;
 }
 
-namespace fnv_00a727c0 {
+namespace fnv_CreateAGDDataBlock {
 struct P03MM
 {
     void* __thiscall Allocate(unsigned int size);
 };
 extern P03MM g_memoryManager;
-extern int DAT_0109cf58;
+extern int NiAGDDataBlock_vtable;
 struct NiAGDDataBlock
 {
     void* m_pData;
@@ -41,14 +41,14 @@ struct NiAGDDataBlock
     unsigned char m_bFlag;
 };
 // @fnv 0x00a727c0
-// src: XBOX_PDB 0x00a727c0
+// src: XBOX_RETAIL_PDB 0x00a727c0
 // pdb: NiAdditionalGeometryData::CreateAGDDataBlock | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 NiAGDDataBlock* __cdecl NiAdditionalGeometryData_CreateAGDDataBlock()
 {
     NiAGDDataBlock* block = static_cast<NiAGDDataBlock*>(g_memoryManager.Allocate(16));
     if (block)
     {
-        block->m_pData = &DAT_0109cf58;
+        block->m_pData = &NiAGDDataBlock_vtable;
         block->m_uiLogicalSize = 0;
         block->m_iArrayLength = 0;
         block->m_bFlag = 0;
@@ -56,10 +56,10 @@ NiAGDDataBlock* __cdecl NiAdditionalGeometryData_CreateAGDDataBlock()
     }
     return 0;
 }
-}  // namespace fnv_00a727c0
+}  // namespace fnv_CreateAGDDataBlock
 
-namespace fnv_00a73080 {
-extern int DAT_0102e274;
+namespace fnv_NiAdditionalGeometryData {
+extern int NiAdditionalGeometryData_vtable;
 extern MemoryManager g_memoryManager;
 void _NiFreeAlias(void*);
 struct S
@@ -74,7 +74,7 @@ struct S
 // pdb locals: i
 void S::NiAdditionalGeometryData_dtor()
 {
-    *(void**)this = (void*)&DAT_0102e274;
+    *(void**)this = (void*)&NiAdditionalGeometryData_vtable;
     for (unsigned int i = 0; i < *(unsigned short*)((char*)this + 0x26); ++i)
         RemoveObject(i, 1);
     void* p = *(void**)((char*)this + 0x14);
@@ -85,20 +85,20 @@ void S::NiAdditionalGeometryData_dtor()
     _NiFreeAlias(q);
     ((NiRefObject*)this)->NiRefObject::~NiRefObject();
 }
-}  // namespace fnv_00a73080
+}  // namespace fnv_NiAdditionalGeometryData
 
-struct S00a72330
+struct NiAdditionalGeometryData_NiAGDDataStream
 {
     int pad;
     unsigned int type;
     void NiAdditionalGeometryData_NiAGDDataStream_FillInByteSizeArray(unsigned int* pauiDataArray, unsigned int* uiIndex, unsigned int uiArraySize);
 };
 // @fnv 0x00a72330
-// src: GAMEBRYO_LIB 0x00a72330
+// src: XBOX_DEBUG_PDB 0x00a72330
 // pdb: NiAdditionalGeometryData::NiAGDDataStream::FillInByteSizeArray | NiAdditionalGeometryData.obj | debug, upstream name already matches, high
 // pdb params: pauiDataArray, uiIndex, uiArraySize
 // pdb locals: uiStartIdx, uiSize, ui
-void S00a72330::NiAdditionalGeometryData_NiAGDDataStream_FillInByteSizeArray(unsigned int* pauiDataArray, unsigned int* uiIndex, unsigned int)
+void NiAdditionalGeometryData_NiAGDDataStream::NiAdditionalGeometryData_NiAGDDataStream_FillInByteSizeArray(unsigned int* pauiDataArray, unsigned int* uiIndex, unsigned int)
 {
     switch (type)
     {
@@ -151,14 +151,14 @@ void S00a72330::NiAdditionalGeometryData_NiAGDDataStream_FillInByteSizeArray(uns
     }
 }
 
-struct FUN_00aa4060_owner
+struct MemoryManager_owner
 {
     void __thiscall MemoryManager_Deallocate(unsigned int apMem);
 };
 
-extern FUN_00aa4060_owner DAT_011f6238;
+extern MemoryManager_owner g_memoryManager_011f6238_2;
 
-class FUN_00a72530_owner
+class NiAdditionalGeometryData_NiAGDDataBlock_owner
 {
   public:
     unsigned int unk00;
@@ -170,15 +170,15 @@ class FUN_00a72530_owner
 };
 
 // @fnv 0x00a72530
-// src: XBOX_PDB 0x00a72530
+// src: XBOX_DEBUG_PDB 0x00a72530
 // pdb: NiAdditionalGeometryData::NiAGDDataBlock::FreeBuffer | NiAdditionalGeometryData.obj | debug, upstream name already matches, high
 // pdb params: pvBuffer
-void __thiscall FUN_00a72530_owner::NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer(unsigned int pvBuffer)
+void __thiscall NiAdditionalGeometryData_NiAGDDataBlock_owner::NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer(unsigned int pvBuffer)
 {
     if (pvBuffer == 0 && unk0c != 0)
         pvBuffer = unk08;
 
-    DAT_011f6238.MemoryManager_Deallocate(pvBuffer);
+    g_memoryManager_011f6238_2.MemoryManager_Deallocate(pvBuffer);
 }
 
 // The shared stream is opaque; retain this unit's inlined transfer operations.
@@ -238,7 +238,7 @@ class DataBlockStub
 };
 
 // @fnv 0x00a72eb0
-// src: COMMUNITY 0x00a72eb0
+// src: XBOX_RETAIL_PDB 0x00a72eb0
 // pdb: NiAdditionalGeometryData::NiAGDDataBlock::LoadBinary | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 // pdb params: kStream, uiBlockIdx, pkDataStreams, uiNumStreams, usVertexCount
 // pdb locals: auiBlockOffsets, uiNumBlocks, auiCompArray, um, uiBlockStart, pvBlockStart, uiNumComps
@@ -269,13 +269,13 @@ void DataBlockStub::NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary(NiStream&
     Finish(0, 0);
 }
 
-namespace fnv_00a730e0 {
+namespace fnv_SetDataStreamCount {
 struct FixedAllocator
 {
     void* Alloc(unsigned int size);
     void Free(void* apMem);
 };
-extern FixedAllocator DAT_011f6238;
+extern FixedAllocator g_memoryManager_011f6238_2;
 
 struct SceneElem
 {
@@ -290,15 +290,15 @@ struct SceneElem
     SceneElem() throw();
     static void* operator new[](unsigned int size) throw()
     {
-        return DAT_011f6238.Alloc(size);
+        return g_memoryManager_011f6238_2.Alloc(size);
     }
     static void operator delete[](void* p) throw()
     {
-        DAT_011f6238.Free(p);
+        g_memoryManager_011f6238_2.Free(p);
     }
 };
 
-struct FUN_00a730e0_cls
+struct SetDataStreamCount_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -313,11 +313,11 @@ struct FUN_00a730e0_cls
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 
 // @fnv 0x00a730e0
-// src: COMMUNITY 0x00a730e0
+// src: XBOX_RETAIL_PDB 0x00a730e0
 // pdb: NiAdditionalGeometryData::SetDataStreamCount | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 // pdb params: uiCount
 // pdb locals: pkOldEntries
-void FUN_00a730e0_cls::NiAdditionalGeometryData_SetDataStreamCount(unsigned int uiCount)
+void SetDataStreamCount_Class::NiAdditionalGeometryData_SetDataStreamCount(unsigned int uiCount)
 {
     SceneElem* oldData = m_data;
     SceneElem* newData = new SceneElem[uiCount];
@@ -329,7 +329,7 @@ void FUN_00a730e0_cls::NiAdditionalGeometryData_SetDataStreamCount(unsigned int 
     }
     m_pRayCursor = uiCount;
 }
-}  // namespace fnv_00a730e0
+}  // namespace fnv_SetDataStreamCount
 
 typedef NiTArray<int, NiTMallocInterface<int> > ArrayBase;
 template <> inline NiTArray<int, NiTMallocInterface<int> >::NiTArray(unsigned int uiMaxSize, unsigned int uiGrowBy)
@@ -358,10 +358,10 @@ class PrimArray : public ArrayBase
     virtual void v0();
 };
 
-class FUN_00a734c0 : public NiObject
+class NiAdditionalGeometryData : public NiObject
 {
   public:
-    FUN_00a734c0();
+    NiAdditionalGeometryData();
     virtual void v0();
 
     int m_08;
@@ -373,9 +373,10 @@ class FUN_00a734c0 : public NiObject
 };
 
 // @fnv 0x00a734c0
+// src: XBOX_RETAIL_PDB 0x00a734c0
 // pdb: NiAdditionalGeometryData::NiAdditionalGeometryData | NiAdditionalGeometryData.obj | retail, call graph, high
 // pdb params: usVertexCount, uiDataStreamCount, uiD3DStream
-FUN_00a734c0::FUN_00a734c0()
+NiAdditionalGeometryData::NiAdditionalGeometryData()
 {
     m_08 = 0;
     m_10 = 0;
@@ -387,26 +388,26 @@ FUN_00a734c0::FUN_00a734c0()
 
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 
-struct Obj_a73e20
+struct NiAdditionalGeometryData_View
 {
-    Obj_a73e20* FUN_00a734c0();
+    NiAdditionalGeometryData_View* NiAdditionalGeometryData();
 };
 
 // @fnv 0x00a73e20
-// src: EXE 0x00a73e20
+// src: XBOX_RETAIL_PDB 0x00a73e20
 // pdb: NiAdditionalGeometryData::CreateObject | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
-Obj_a73e20* __cdecl NiAdditionalGeometryData_CreateObject()
+NiAdditionalGeometryData_View* __cdecl NiAdditionalGeometryData_CreateObject()
 {
-    Obj_a73e20* p = (Obj_a73e20*)Object_DispatchCommandFour(0x2c);
+    NiAdditionalGeometryData_View* p = (NiAdditionalGeometryData_View*)Object_DispatchCommandFour(0x2c);
     if (p)
-        return p->FUN_00a734c0();
+        return p->NiAdditionalGeometryData();
     return 0;
 }
 
-struct Impl00a8a680
+struct NiLinesData_Impl
 {
-    Impl00a8a680(int usVertices, int pkVertex, int pkColor, int pkTexture, int usNumTextureSets, int eNBTMethod, int pkFlags) throw();
+    NiLinesData_Impl(int usVertices, int pkVertex, int pkColor, int pkTexture, int usNumTextureSets, int eNBTMethod, int pkFlags) throw();
     static void* operator new(unsigned int size);
     int unk00;
     int unk04;
@@ -427,24 +428,25 @@ struct Impl00a8a680
     int unk40;
 };
 
-struct Base00a804e0
+struct NiGeometry_Base
 {
-    Base00a804e0(void* pkModelData);
-    virtual ~Base00a804e0();
+    NiGeometry_Base(void* pkModelData);
+    virtual ~NiGeometry_Base();
     void* m_pClassImpl;
 };
 
-struct FUN_00a746e0 : Base00a804e0
+struct NiLines_View : NiGeometry_Base
 {
-    FUN_00a746e0(int usVertices, int a2, int a3, int a4, int a5, int a6, int pkFlags);
-    virtual ~FUN_00a746e0();
+    NiLines_View(int usVertices, int a2, int a3, int a4, int a5, int a6, int pkFlags);
+    virtual ~NiLines_View();
 };
 
 // @fnv 0x00a746e0
+// src: XBOX_RETAIL_PDB 0x00a746e0
 // pdb: NiLines::NiLines | NiLines.obj | retail, call graph, high
 // pdb params: usVertices, pkVertex, pkColor, pkTexture, usNumTextureSets, eNBTMethod, pkFlags
-FUN_00a746e0::FUN_00a746e0(int usVertices, int a2, int a3, int a4, int a5, int a6, int pkFlags)
-    : Base00a804e0(new Impl00a8a680(usVertices, a2, a3, a4, a5, a6, pkFlags))
+NiLines_View::NiLines_View(int usVertices, int a2, int a3, int a4, int a5, int a6, int pkFlags)
+    : NiGeometry_Base(new NiLinesData_Impl(usVertices, a2, a3, a4, a5, a6, pkFlags))
 {}
 
 // Equality of two byte buffers: same size and identical contents.
@@ -570,7 +572,7 @@ struct LBObject : NiObject
 };
 
 // @fnv 0x00a73160
-// src: XBOX_PDB 0x00a73160
+// src: XBOX_RETAIL_PDB 0x00a73160
 // pdb: NiAdditionalGeometryData::LoadBinary | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiBlockCount, ui, uj, bValid, pkBlock
@@ -645,7 +647,7 @@ struct ChildObj
     void NiAdditionalGeometryData_NiAGDDataBlock_SaveBinary(NiStream* kStream, unsigned int uiBlockIdx, ChildElem* pkDataStreams, unsigned int uiNumStreams, unsigned int usVertexCount);
 };
 
-struct FUN_00a73370Node
+struct NiAdditionalGeometryData_Node
 {
     int unk00;
     int unk04;
@@ -664,11 +666,11 @@ struct FUN_00a73370Node
 };
 
 // @fnv 0x00a73370
-// src: XBOX_PDB 0x00a73370
+// src: XBOX_RETAIL_PDB 0x00a73370
 // pdb: NiAdditionalGeometryData::SaveBinary | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: ui, uj, pkBlock, bValid
-void FUN_00a73370Node::NiAdditionalGeometryData_SaveBinary(NiStream* kStream)
+void NiAdditionalGeometryData_Node::NiAdditionalGeometryData_SaveBinary(NiStream* kStream)
 {
     LinkObject(kStream);
     SerializeValue(kStream, flags);
@@ -696,16 +698,16 @@ struct ArrayArg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int n);
-    void FUN_0096ae90(unsigned int idx, void* out);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int n);
+    void SetAt_0096ae90(unsigned int idx, void* out);
 };
 
-extern const char str_0109d2f4[];
-extern const char str_0109d2dc[];
+extern const char str_MUiDataBlockSize[];
+extern const char str_MPucDataBlock[];
 unsigned int __cdecl NiGetViewerString_00a7d510(const char* s, unsigned int v);
 unsigned int __cdecl NiGetViewerString_00a7d5a0(const char* pcPrefix, unsigned int pvValue);
 
-struct FUN_00a73d90_cls
+struct NiAdditionalGeometryData_NiAGDDataBlock_View
 {
     unsigned int unk00;
     unsigned int m_04;
@@ -718,19 +720,19 @@ static inline void AddVal(ArrayArg* p, unsigned int v)
     unsigned int idx = p->m_0a;
     if (idx >= p->m_08)
     {
-        p->FUN_0096ad30(idx + p->m_0e);
+        p->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(idx + p->m_0e);
     }
-    p->FUN_0096ae90(idx, &v);
+    p->SetAt_0096ae90(idx, &v);
 }
 
 // @fnv 0x00a73d90
-// src: XBOX_PDB 0x00a73d90
+// src: XBOX_RETAIL_PDB 0x00a73d90
 // pdb: NiAdditionalGeometryData::NiAGDDataBlock::GetViewerStrings | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
-void FUN_00a73d90_cls::NiAdditionalGeometryData_NiAGDDataBlock_GetViewerStrings(ArrayArg* pkStrings)
+void NiAdditionalGeometryData_NiAGDDataBlock_View::NiAdditionalGeometryData_NiAGDDataBlock_GetViewerStrings(ArrayArg* pkStrings)
 {
-    AddVal(pkStrings, NiGetViewerString_00a7d510(str_0109d2f4, m_04));
-    AddVal(pkStrings, NiGetViewerString_00a7d5a0(str_0109d2dc, m_08));
+    AddVal(pkStrings, NiGetViewerString_00a7d510(str_MUiDataBlockSize, m_04));
+    AddVal(pkStrings, NiGetViewerString_00a7d5a0(str_MPucDataBlock, m_08));
 }
 
 #include "../../../../include/NiTMallocInterface.h"
@@ -827,7 +829,7 @@ class NiAGDViewer : public NiObject
 };
 
 // @fnv 0x00a73e40
-// src: XBOX_PDB 0x00a73e40
+// src: XBOX_RETAIL_PDB 0x00a73e40
 // pdb: NiAdditionalGeometryData::GetViewerStrings | NiAdditionalGeometryData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: ui, uj, pkBlock
@@ -905,7 +907,7 @@ inline void ReadComponents517(NiBinaryStream* input, void* destination, unsigned
     ReadBinary517(input, destination, sum * vertices, components, count);
 }
 // @fnv 0x00a728d0
-// src: XBOX_PDB 0x00a728d0
+// src: XBOX_RETAIL_PDB 0x00a728d0
 // pdb: NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 // pdb params: kStream, uiBlockIdx, pkDataStreams, uiNumStreams, usVertexCount
 // pdb locals: auiBlockOffsets, auiBlockOffsetIndices, pkLastStreamStart, uiNumBlocks, uiCompSize, apkStreamArray, auiCompArray, uiEndIdx, ui, uj, pkCurStream, pkNextStream, uk, ul, um, uiBlockStart, uiTotalBytes, pvBlockStart, uiNumComps, uiCompIndex, uiBlockEnd, un
@@ -976,26 +978,27 @@ void Owner517::NiAdditionalGeometryData_NiAGDDataBlock_SaveBinary(NiStream& kStr
     }
 }
 
-namespace fnv_00a724e0 {
+namespace fnv_ScalarDeletingDestructor {
 struct DummyMM
 {
     void _DeallocateAlias(void*);
 };
 extern DummyMM g_memoryManager;
-struct FUN_00a724e0
+struct NiAdditionalGeometryData_NiAGDDataBlock
 {
-    virtual ~FUN_00a724e0();
+    virtual ~NiAdditionalGeometryData_NiAGDDataBlock();
     void operator delete(void* p)
     {
         g_memoryManager._DeallocateAlias(p);
     }
 };
 // @fnv 0x00a724e0
+// src: EXE 0x00a724e0
 // pdb: NiInterpolator::RegisterStreamables | NiInterpolator.obj | debug, object-file run extension, low
 // pdb params: kStream
-FUN_00a724e0::~FUN_00a724e0()
+NiAdditionalGeometryData_NiAGDDataBlock::~NiAdditionalGeometryData_NiAGDDataBlock()
 {}
-}  // namespace fnv_00a724e0
+}  // namespace fnv_ScalarDeletingDestructor
 
 struct StringArray73530
 {
@@ -1005,15 +1008,15 @@ struct StringArray73530
     unsigned short size;
     unsigned short effectiveSize;
     unsigned short growBy;
-    void FUN_0096a610(const char* const* value);
-    void FUN_0096ad30(unsigned int capacity);
-    void FUN_0096ae90(unsigned int index, const char* const* value);
+    void AddFirstEmpty(const char* const* value);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int capacity);
+    void SetAt_0096ae90(unsigned int index, const char* const* value);
     void Append(const char* const& value)
     {
         unsigned int index = size;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
-        FUN_0096ae90(index, &value);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(index + growBy);
+        SetAt_0096ae90(index, &value);
     }
 };
 const char* __cdecl NiGetViewerString_00a7d5e0(const char*, const char*);
@@ -1056,7 +1059,7 @@ struct Descriptor73530
     void NiAdditionalGeometryData_NiAGDDataStream_GetViewerStrings(StringArray73530* pkStrings);
 };
 // @fnv 0x00a73530
-// src: XBOX_PDB 0x00a73530
+// src: XBOX_RETAIL_PDB 0x00a73530
 // pdb: NiAdditionalGeometryData::NiAGDDataStream::GetViewerStrings | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void Descriptor73530::NiAdditionalGeometryData_NiAGDDataStream_GetViewerStrings(StringArray73530* pkStrings)
@@ -1066,139 +1069,139 @@ void Descriptor73530::NiAdditionalGeometryData_NiAGDDataStream_GetViewerStrings(
     {
     case 0:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_INVALID");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 1:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_FLOAT1");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 2:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_FLOAT2");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 3:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_FLOAT3");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 4:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_FLOAT4");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 5:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_LONG1");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 6:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_LONG2");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 7:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_LONG3");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 8:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_LONG4");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 9:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_ULONG1");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 10:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_ULONG2");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 11:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_ULONG3");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 12:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_ULONG4");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 13:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_SHORT1");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 14:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_SHORT2");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 15:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_SHORT3");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 16:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_SHORT4");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 17:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_USHORT1");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 18:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_USHORT2");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 19:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_USHORT3");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 20:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_USHORT4");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 21:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_BYTE1");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 22:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_BYTE2");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 23:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_BYTE3");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 24:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_BYTE4");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 25:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_UBYTE1");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 26:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_UBYTE2");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 27:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_UBYTE3");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 28:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_UBYTE4");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 29:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_BLEND1");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 30:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_BLEND2");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 31:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_BLEND3");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 32:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_BLEND4");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     case 33:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "AGD_NITYPE_COUNT");
-        pkStrings->FUN_0096a610(&value);
+        pkStrings->AddFirstEmpty(&value);
         break;
     default:
         value = NiGetViewerString_00a7d5e0("        m_uiType", "UNKNOWN!!!");
@@ -1251,7 +1254,7 @@ class NiAGDObject : public NiObject
     bool NiAdditionalGeometryData_IsEqual(NiObject* pkObject);
 };
 // @fnv 0x00a727f0
-// src: XBOX_PDB 0x00a727f0
+// src: XBOX_RETAIL_PDB 0x00a727f0
 // pdb: NiAdditionalGeometryData::IsEqual | NiAdditionalGeometryData.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkData, ui, uj, pkBlock, pkOtherBlock

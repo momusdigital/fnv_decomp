@@ -12,8 +12,8 @@ public:
     virtual bool Compare(BSExtraData*);
 
     void __local_vftable_ctor_closure();
-    void FUN_00431520();
-    void* FUN_004314f0(unsigned int flags);
+    void ExtraAudioMarker_Destruct();
+    void* ScalarDeletingDestructor_004314f0(unsigned int flags);
 
     union
     {

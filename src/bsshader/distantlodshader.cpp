@@ -44,9 +44,9 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(T* pkNew)
 template <class T> inline NiPointer<T>::operator T*() const { return m_pObject; }
 template <class T> inline T* NiPointer<T>::operator->() const { return m_pObject; }
 
-extern const float DAT_011ad860;
-extern const float DAT_011fa280[];
-extern const float DAT_011fa290[];
+extern const float g_afAlphaParam;
+extern const float g_kFogParamConstant[];
+extern const float g_kFogColorConstant[];
 
 
 class DistantLODShader : public BSShader
@@ -69,11 +69,11 @@ class DistantLODShader : public BSShader
 };
 
 // 0x00bd5670 stores four scalar shader constants at each 0x10 stride; these are color/direction registers.
-struct LodShaderConstantRow_00bd5670 { float x, y, z, w; LodShaderConstantRow_00bd5670(); void operator=(const LodShaderConstantRow_00bd5670&); };
+struct DistantLODShader_LodShaderConstantRow { float x, y, z, w; DistantLODShader_LodShaderConstantRow(); void operator=(const DistantLODShader_LodShaderConstantRow&); };
 
-inline LodShaderConstantRow_00bd5670::LodShaderConstantRow_00bd5670() : x(0.0f), y(0.0f), z(0.0f), w(0.0f)
+inline DistantLODShader_LodShaderConstantRow::DistantLODShader_LodShaderConstantRow() : x(0.0f), y(0.0f), z(0.0f), w(0.0f)
 {}
-inline void LodShaderConstantRow_00bd5670::operator=(const LodShaderConstantRow_00bd5670& vector)
+inline void DistantLODShader_LodShaderConstantRow::operator=(const DistantLODShader_LodShaderConstantRow& vector)
 {
     unsigned int* destination = reinterpret_cast<unsigned int*>(this);
     const unsigned int* source = reinterpret_cast<const unsigned int*>(&vector);
@@ -85,6 +85,7 @@ inline void LodShaderConstantRow_00bd5670::operator=(const LodShaderConstantRow_
 
 // Initializes the base shader, then configures shader constants and the D3D pass.
 // @fnv 0x00be0870
+// src: XBOX_RETAIL_PDB 0x00be0870
 // pdb: BSShader::Initialize | BSShader.obj | retail, upstream name already matches, high
 bool BSShader::Initialize()
 {
@@ -116,10 +117,10 @@ void DistantLODShader::CreateConstantMaps()
         m_spVertexConstantMap->SetConstant("eye vector", 0x10000007, 0, 14, 1, "", 16, 4, m_eyeVector, false);
         m_spVertexConstantMap->SetConstant("eye right vector", 0x10000007, 0, 9, 1, "", 16, 4, m_eyeRightVector,
                                               false);
-        m_spVertexConstantMap->SetConstant("alpha param param", 0x10000007, 0, 12, 1, "", 16, 4, &DAT_011ad860,
+        m_spVertexConstantMap->SetConstant("alpha param param", 0x10000007, 0, 12, 1, "", 16, 4, &g_afAlphaParam,
                                               false);
-        m_spVertexConstantMap->SetConstant("fogparam", 0x10000007, 0, 11, 1, "", 16, 4, DAT_011fa280, false);
-        m_spVertexConstantMap->SetConstant("fogcolor", 0x10000007, 0, 10, 1, "", 16, 4, DAT_011fa290, false);
+        m_spVertexConstantMap->SetConstant("fogparam", 0x10000007, 0, 11, 1, "", 16, 4, g_kFogParamConstant, false);
+        m_spVertexConstantMap->SetConstant("fogcolor", 0x10000007, 0, 10, 1, "", 16, 4, g_kFogColorConstant, false);
         m_spVertexConstantMap->SetConstant("instance data", 0x10000009, 0, 0x14, m_usInstanceDataCount, "",
                                               m_usInstanceDataCount << 4, 4, m_pDiffuseDirection, false);
         m_uiInstanceData = reinterpret_cast<unsigned int>(m_spVertexConstantMap->GetEntry(reinterpret_cast<unsigned int>("instance data")));
@@ -183,9 +184,9 @@ struct LodShaderBase
     char pad1[0x7c - 0x2c];
     LodObj* setA[4];
     LodObj* setB[2];
-    void FUN_00e814b0();
+    void RecreateRendererData();
 };
-// Releases the objects in setA when field28 is set, releases the objects in setB, then calls FUN_00e814b0 on the shader.
+// Releases the objects in setA when field28 is set, releases the objects in setB, then calls RecreateRendererData on the shader.
 // @fnv 0x00bd4ed0
 // pdb: DistantLODShader::RecreateRendererData | DistantLODShader.obj | retail, object-file run extension, low
 // pdb locals: i
@@ -207,7 +208,7 @@ void __fastcall ReleaseLodObjects(LodShaderBase* shader, int)
         if (pObj)
             pObj->Release34();
     }
-    shader->FUN_00e814b0();
+    shader->RecreateRendererData();
 }
 
 extern "C" void* DistantLODShader_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012023c8 (old: g_012023c8)
@@ -219,32 +220,32 @@ void* __cdecl DistantLODShader_GetRTTI()
     return &DistantLODShader_ms_RTTI;
 }
 
-struct FUN_00bd5470_shell
+struct DistantLODShader_SetCurrentPass_Class
 {
     void __thiscall DistantLODShader_SetCurrentPass(int a, char b);
 };
 
 // @fnv 0x00bd5470
 // src: XBOX_PDB 0x00bd5470
-void __thiscall FUN_00bd5470_shell::DistantLODShader_SetCurrentPass(int a, char b)
+void __thiscall DistantLODShader_SetCurrentPass_Class::DistantLODShader_SetCurrentPass(int a, char b)
 {
     *reinterpret_cast<int*>(this + 0x74) = a;
     *reinterpret_cast<char*>(this + 0x78) = b;
 }
 
 void __cdecl _delete(void*, unsigned int);
-struct S_00bd58f0
+struct DistantLODShader_View
 {
-    void __thiscall FUN_00bd5330();
+    void __thiscall DistantLODShader_Class();
     void* __thiscall DistantLODShader_ScalarDtor(unsigned int);
 };
-// Calls FUN_00bd5330, then if bit 0 of flags is set deletes this with size 0x100, and returns this.
+// Calls DistantLODShader_Class, then if bit 0 of flags is set deletes this with size 0x100, and returns this.
 // @fnv 0x00bd58f0
 // src: XBOX_RETAIL_PDB 0x00bd58f0
 // pdb: DistantLODShader::`scalar deleting destructor' | DistantLODShader.obj | retail, object-file gap fill, high
-void* __thiscall S_00bd58f0::DistantLODShader_ScalarDtor(unsigned int flags)
+void* __thiscall DistantLODShader_View::DistantLODShader_ScalarDtor(unsigned int flags)
 {
-    FUN_00bd5330();
+    DistantLODShader_Class();
     if (flags & 1)
         _delete(this, 0x100);
     return this;
@@ -428,23 +429,25 @@ struct A51BF0Base : ShaderVTable
     static void* __cdecl operator new(unsigned int);
 };
 
-struct FUN_00bd5670 : A51BF0Base
+struct DistantLODShader_Class_00bd5670 : A51BF0Base
 {
-    FUN_00bd5670(NiD3DVertexDeclaration*);
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
+    DistantLODShader_Class_00bd5670(NiD3DVertexDeclaration*);
 };
 
-extern void* DAT_011f9508;
-extern unsigned int _data_011c16bc;
+extern void* g_pkRenderer_011f9508;
+extern unsigned int g_uiSharedDword;
 
 // @fnv 0x00bd5920
-// src: COMMUNITY 0x00bd5920
+// src: XBOX_RETAIL_PDB 0x00bd5920
 // pdb: DistantLODShader::CreateShader | DistantLODShader.obj | retail, upstream name already matches, high
 // pdb locals: spShaderDecl, pshader
-FUN_00bd5670* DistantLODShader_CreateShader()
+DistantLODShader_Class_00bd5670* DistantLODShader_CreateShader()
 {
-    NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create((NiRenderer*)DAT_011f9508, 4, 1);
+    NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create((NiRenderer*)g_pkRenderer_011f9508, 4, 1);
 
-    FUN_00bd5670* result = 0;
+    DistantLODShader_Class_00bd5670* result = 0;
 
     declaration->f35((unsigned int)result, (unsigned int)result, (unsigned int)result, 2, (unsigned int)result);
     declaration->f35(1, 5, 4, 3, (unsigned int)result);
@@ -452,7 +455,7 @@ FUN_00bd5670* DistantLODShader_CreateShader()
     declaration->f37((unsigned int)result, 3, 6, 0x80000000, (unsigned int)result, 5, 1, (unsigned int)result);
     declaration->f45();
 
-    result = new FUN_00bd5670(declaration);
+    result = new DistantLODShader_Class_00bd5670(declaration);
 
     result->f19();
     result->f79();
@@ -463,7 +466,7 @@ FUN_00bd5670* DistantLODShader_CreateShader()
     return result;
 }
 
-struct FUN_00bd5a40_shell
+struct DistantLODShader_Func_80_Class
 {
     void __thiscall SetupRenderPass();
     bool __thiscall DistantLODShader_Func_80();
@@ -471,7 +474,7 @@ struct FUN_00bd5a40_shell
 
 // @fnv 0x00bd5a40
 // src: COMMUNITY 0x00bd5a40
-bool FUN_00bd5a40_shell::DistantLODShader_Func_80()
+bool DistantLODShader_Func_80_Class::DistantLODShader_Func_80()
 {
     NiD3DPass::CreateD3DPass(*(NiD3DPass**)((char*)this + 0x6c));
     SetupRenderPass();
@@ -484,37 +487,38 @@ void DistantLODShader::ClearAllTextureStages()
     ClearTextureStages(m_pRenderPass);
 }
 
-struct FUN_00b79930
+struct NiD3DPass_ReleasePassReference_Class
 {
     unsigned int member;
-    ~FUN_00b79930();
+    ~NiD3DPass_ReleasePassReference_Class();
 };
-struct FUN_00b66f20
+struct Release_Class
 {
     NiRefObject* m_pObject;
-    ~FUN_00b66f20();
+    ~Release_Class();
 };
-struct MM_011f6238
+struct MemoryManager_MM
 {
     void MemoryManager_Deallocate(void* apMem);
 };
-extern MM_011f6238 DAT_011f6238;
-struct FUN_00bd5330 : BSShader
+extern MemoryManager_MM g_memoryManager_011f6238_2;
+struct DistantLODShader_Class : BSShader
 {
-    FUN_00b79930 table6c[1];
+    NiD3DPass_ReleasePassReference_Class table6c[1];
     unsigned int unknown70;
     unsigned int unknown74;
     unsigned int unknown78;
-    FUN_00b66f20 maps7c[4];
-    FUN_00b66f20 maps8c[2];
+    Release_Class maps7c[4];
+    Release_Class maps8c[2];
     void* instance94;
     unsigned int count98;
-    virtual ~FUN_00bd5330();
+    virtual ~DistantLODShader_Class();
 };
 // @fnv 0x00bd5330
+// src: XBOX_DEBUG_PDB 0x00bd5330
 // pdb: DistantLODShader::~DistantLODShader | DistantLODShader.obj | debug, call graph, medium
 // pdb locals: i
-FUN_00bd5330::~FUN_00bd5330()
+DistantLODShader_Class::~DistantLODShader_Class()
 {
     for (unsigned int i = 0; i < 4; ++i)
     {
@@ -536,7 +540,7 @@ FUN_00bd5330::~FUN_00bd5330()
     }
     void* allocated = instance94;
     count98 = 0;
-    DAT_011f6238.MemoryManager_Deallocate(allocated);
+    g_memoryManager_011f6238_2.MemoryManager_Deallocate(allocated);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* apValue);
@@ -737,14 +741,14 @@ struct LodCompiler
     NiPointer<NiRefObject> vertex[4];
     NiPointer<NiRefObject> pixel[2];
     void DistantLODShader_LoadShaders();
-    NiRefObject* FUN_00be0fe0(void*, void*, const char*, const char*);
-    NiRefObject* FUN_00be1750(void*, void*, unsigned int, const char*);
+    NiRefObject* CompileVertexShaderHLSL(void*, void*, const char*, const char*);
+    NiRefObject* CompilePixelShaderHLSL(void*, void*, unsigned int, const char*);
 };
-extern unsigned int DAT_011f91c0;
+extern unsigned int _fnv_particle_shader_renderer_level_011f91c0;
 extern "C" unsigned int __cdecl DistantLODShader_GetRTTI(unsigned int);
-extern "C" int __cdecl FUN_00be0c00(const char*, void*);
+extern "C" int __cdecl MakePath(const char*, void*);
 extern "C" int __cdecl BSsprintf(char*, unsigned int, const char*, ...);
-extern const char str_010bc23c[], str_010b8ba0[], str_010b8bc4[], str_010b8b7c[], str_010b8b74[];
+extern const char str_Tallgrass1xVDistantLODVHlsl[], str_BILLBOARD[], str_VS20[], str_Tallgrass1xPHighDetailPHlsl[], str_PS20[];
 // Builds shader records and calls shader routines for the selected branch, using vs_1_1 or vs_2_0.
 // @fnv 0x00bd4f30
 // src: XBOX_RETAIL_PDB 0x00bd4f30
@@ -753,65 +757,65 @@ extern const char str_010bc23c[], str_010b8ba0[], str_010b8bc4[], str_010b8b7c[]
 void LodCompiler::DistantLODShader_LoadShaders()
 {
     ShaderRecord pix[2], vert[4];
-    vert[0].name = str_010bc23c;
+    vert[0].name = str_Tallgrass1xVDistantLODVHlsl;
     vert[0].shader = 0;
     memset(&vert[0].field08, 0, 0x44);
-    vert[1].name = str_010bc23c;
-    vert[1].shader = str_010b8ba0;
+    vert[1].name = str_Tallgrass1xVDistantLODVHlsl;
+    vert[1].shader = str_BILLBOARD;
     vert[1].field08 = 0;
     vert[1].field0c = 0;
     memset(&vert[1].field10, 0, 0x3c);
-    vert[2].name = str_010bc23c;
-    vert[2].shader = str_010b8bc4;
+    vert[2].name = str_Tallgrass1xVDistantLODVHlsl;
+    vert[2].shader = str_VS20;
     vert[2].field08 = 0;
     vert[2].field0c = 0;
     memset(&vert[2].field10, 0, 0x3c);
-    vert[3].name = str_010bc23c;
-    vert[3].shader = str_010b8bc4;
+    vert[3].name = str_Tallgrass1xVDistantLODVHlsl;
+    vert[3].shader = str_VS20;
     vert[3].field08 = 0;
-    vert[3].field0c = (unsigned int)str_010b8ba0;
+    vert[3].field0c = (unsigned int)str_BILLBOARD;
     vert[3].field10 = 0;
     vert[3].field14 = 0;
     memset(&vert[3].body[0], 0, 0x34);
-    pix[0].name = str_010b8b7c;
+    pix[0].name = str_Tallgrass1xPHighDetailPHlsl;
     pix[0].shader = 0;
     pix[0].field08 = 0;
     memset(&pix[0].field0c, 0, 0x40);
-    pix[1].name = str_010b8b7c;
-    pix[1].shader = str_010b8b74;
+    pix[1].name = str_Tallgrass1xPHighDetailPHlsl;
+    pix[1].shader = str_PS20;
     pix[1].field08 = 0;
     pix[1].field0c = 0;
     pix[1].field10 = 0;
     memset(&pix[1].field14, 0, 0x38);
     unsigned int uiShaderProfile = DistantLODShader_GetRTTI(1);
     char scratch[260], name[260];
-    if (DAT_011f91c0 == 1)
+    if (_fnv_particle_shader_renderer_level_011f91c0 == 1)
     {
         for (int i = 0; i < 2; ++i)
         {
-            FUN_00be0c00(vert[i].name, scratch);
+            MakePath(vert[i].name, scratch);
             BSsprintf(name, 260, "DISTLOD1%03i.vso", i);
-            vertex[i] = FUN_00be0fe0(scratch, &vert[i].shader, "vs_1_1", name);
+            vertex[i] = CompileVertexShaderHLSL(scratch, &vert[i].shader, "vs_1_1", name);
         }
-        FUN_00be0c00(pix[0].name, scratch);
+        MakePath(pix[0].name, scratch);
         BSsprintf(name, 260, "DISTLOD1%03i.pso", 0);
-        pixel[0] = FUN_00be1750(scratch, &pix[0].shader, uiShaderProfile, name);
+        pixel[0] = CompilePixelShaderHLSL(scratch, &pix[0].shader, uiShaderProfile, name);
     }
     else
     {
         for (int i = 2; i < 4; ++i)
         {
-            FUN_00be0c00(vert[i].name, scratch);
+            MakePath(vert[i].name, scratch);
             BSsprintf(name, 260, "DISTLOD2%03i.vso", i);
-            vertex[i] = FUN_00be0fe0(scratch, &vert[i].shader, "vs_2_0", name);
+            vertex[i] = CompileVertexShaderHLSL(scratch, &vert[i].shader, "vs_2_0", name);
         }
-        FUN_00be0c00(pix[1].name, scratch);
+        MakePath(pix[1].name, scratch);
         BSsprintf(name, 260, "DISTLOD2%03i.pso", 1);
-        pixel[1] = FUN_00be1750(scratch, &pix[1].shader, uiShaderProfile, name);
+        pixel[1] = CompilePixelShaderHLSL(scratch, &pix[1].shader, uiShaderProfile, name);
     }
 }
 
-namespace fnv_00bd5670 {
+namespace fnv_DistantLODShader {
 struct PassPointer
 {
     NiD3DPass* m_pObject;
@@ -826,15 +830,15 @@ struct ShaderPointer
     ~ShaderPointer();
 };
 
-extern LodShaderConstantRow_00bd5670 DAT_011a9bd0;
-extern int DAT_011f91c0;
+extern DistantLODShader_LodShaderConstantRow g_kDefaultColor_011a9bd0;
+extern int _fnv_particle_shader_renderer_level_011f91c0;
 
 struct MemoryManager_Helper
 {
     void* Allocate(unsigned int size);
 };
 
-struct InstanceData_00bd5670
+struct DistantLODShader_InstanceData
 {
     int unk00;
     int unk04;
@@ -842,11 +846,11 @@ struct InstanceData_00bd5670
     int unk0c;
     static void* operator new[](unsigned int size)
     {
-        return ((MemoryManager_Helper*)&DAT_011f6238)->Allocate(size);
+        return ((MemoryManager_Helper*)&g_memoryManager_011f6238_2)->Allocate(size);
     }
 };
 
-struct FUN_00bd5670_c : BSShader
+struct DistantLODShader_Class_00bd5670_2 : BSShader
 {
     PassPointer table6c[1];
     float m_field70;
@@ -862,23 +866,24 @@ struct FUN_00bd5670_c : BSShader
     unsigned short m_usInstanceDataCount;
     char unk9e;
     char unk9f;
-    LodShaderConstantRow_00bd5670 m_afAmbientColor;
-    LodShaderConstantRow_00bd5670 m_diffuseDirection;
-    LodShaderConstantRow_00bd5670 m_afDiffuseColor;
-    LodShaderConstantRow_00bd5670 m_alphaTestRef;
-    LodShaderConstantRow_00bd5670 m_eyeVector;
-    LodShaderConstantRow_00bd5670 m_eyeRightVector;
+    DistantLODShader_LodShaderConstantRow m_afAmbientColor;
+    DistantLODShader_LodShaderConstantRow m_diffuseDirection;
+    DistantLODShader_LodShaderConstantRow m_afDiffuseColor;
+    DistantLODShader_LodShaderConstantRow m_alphaTestRef;
+    DistantLODShader_LodShaderConstantRow m_eyeVector;
+    DistantLODShader_LodShaderConstantRow m_eyeRightVector;
 
-    FUN_00bd5670_c(NiRefObject* apShaderDecl);
-    virtual ~FUN_00bd5670_c();
+    DistantLODShader_Class_00bd5670_2(NiRefObject* apShaderDecl);
+    virtual ~DistantLODShader_Class_00bd5670_2();
 };
 
-// Initializes the shader by releasing map references, setting the declaration, and allocating instance data based on DAT_011f91c0.
+// Initializes the shader by releasing map references, setting the declaration, and allocating instance data based on _fnv_particle_shader_renderer_level_011f91c0.
 // @fnv 0x00bd5670
+// src: XBOX_RETAIL_PDB 0x00bd5670
 // pdb: DistantLODShader::DistantLODShader | DistantLODShader.obj | retail, call graph, high
 // pdb params: apShaderDecl
 // pdb locals: i
-FUN_00bd5670_c::FUN_00bd5670_c(NiRefObject* apShaderDecl)
+DistantLODShader_Class_00bd5670_2::DistantLODShader_Class_00bd5670_2(NiRefObject* apShaderDecl)
 {
     iShaderType = 7;
     for (int i = 0; i < 4; ++i)
@@ -899,12 +904,12 @@ FUN_00bd5670_c::FUN_00bd5670_c(NiRefObject* apShaderDecl)
     }
     m_spShaderDecl = reinterpret_cast<NiD3DShaderDeclaration*>(apShaderDecl);
     m_field70 = 0.0f;
-    m_afAmbientColor = DAT_011a9bd0;
-    if (DAT_011f91c0 >= 2)
+    m_afAmbientColor = g_kDefaultColor_011a9bd0;
+    if (_fnv_particle_shader_renderer_level_011f91c0 >= 2)
         m_usInstanceDataCount = 0xe4;
     else
         m_usInstanceDataCount = 0x50;
-    m_uiInstanceData = new InstanceData_00bd5670[m_usInstanceDataCount];
+    m_uiInstanceData = new DistantLODShader_InstanceData[m_usInstanceDataCount];
     m_count98 = 0;
 }
-}  // namespace fnv_00bd5670
+}  // namespace fnv_DistantLODShader

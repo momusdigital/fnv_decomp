@@ -26,15 +26,15 @@ __declspec(noinline) NiBackToFrontAccumulator* __fastcall InitializeBackToFrontA
     return self;
 }
 
-extern float DAT_01096b8c;
+extern float kInvalidTransformValue_01096b8c;
 extern int EmptyFS;
-extern int DAT_011a8400;
-extern int DAT_011a8404;
-extern int DAT_011a8408;
-extern int DAT_011f3704;
-extern int DAT_011f3708;
-extern int DAT_011f370c;
-extern int DAT_011f3710;
+extern int g_kDefaultTranslate;
+extern int g_fInvalidTranslateY;
+extern int g_fInvalidTranslateZ;
+extern int g_kDefaultRotate;
+extern int g_fInvalidRotateX;
+extern int g_fInvalidRotateY;
+extern int g_fInvalidRotateZ;
 
 struct DummyObj
 {
@@ -50,57 +50,57 @@ struct DummyObj
 // @fnv 0x00a433b0
 DummyObj* __fastcall InitFromGlobals(DummyObj* pThis)
 {
-    pThis->f00 = DAT_011a8400;
-    pThis->f04 = DAT_011a8404;
-    pThis->f08 = DAT_011a8408;
-    pThis->f0c = DAT_011f3704;
-    pThis->f10 = DAT_011f3708;
-    pThis->f14 = DAT_011f370c;
-    pThis->f18 = DAT_011f3710;
-    pThis->f1c = DAT_01096b8c;
-    pThis->f20 = DAT_011a8400;
-    pThis->f24 = DAT_011a8404;
-    pThis->f28 = DAT_011a8408;
-    pThis->f2c = DAT_011f3704;
-    pThis->f30 = DAT_011f3708;
-    pThis->f34 = DAT_011f370c;
-    pThis->f38 = DAT_011f3710;
-    pThis->f3c = DAT_01096b8c;
+    pThis->f00 = g_kDefaultTranslate;
+    pThis->f04 = g_fInvalidTranslateY;
+    pThis->f08 = g_fInvalidTranslateZ;
+    pThis->f0c = g_kDefaultRotate;
+    pThis->f10 = g_fInvalidRotateX;
+    pThis->f14 = g_fInvalidRotateY;
+    pThis->f18 = g_fInvalidRotateZ;
+    pThis->f1c = kInvalidTransformValue_01096b8c;
+    pThis->f20 = g_kDefaultTranslate;
+    pThis->f24 = g_fInvalidTranslateY;
+    pThis->f28 = g_fInvalidTranslateZ;
+    pThis->f2c = g_kDefaultRotate;
+    pThis->f30 = g_fInvalidRotateX;
+    pThis->f34 = g_fInvalidRotateY;
+    pThis->f38 = g_fInvalidRotateZ;
+    pThis->f3c = kInvalidTransformValue_01096b8c;
     pThis->f40 = EmptyFS;
     return pThis;
 }
 
-struct FUN_00a43350_shell
+struct BSTreadTransfInterpolator
 {
     unsigned int BSTreadTransfInterpolator_GetKeyContent(unsigned short usChannel);
 };
 // @fnv 0x00a43350
-// src: XBOX_PDB 0x00a43350
+// src: XBOX_DEBUG_PDB 0x00a43350
 // pdb: BSTreadTransfInterpolator::GetKeyContent | BSTreadTransfInterpolator.obj | debug, upstream name already matches, high
 // pdb params: usChannel
-unsigned int FUN_00a43350_shell::BSTreadTransfInterpolator_GetKeyContent(unsigned short usChannel)
+unsigned int BSTreadTransfInterpolator::BSTreadTransfInterpolator_GetKeyContent(unsigned short usChannel)
 {
     return usChannel ? 6 : 0;
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     char c;
 };
-extern GlobalObjectO2_00a7b610 BSTreadTransfInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3ed8 (old: g_011f3ed8)
+extern ConstructRtti_GlobalObjectO2 BSTreadTransfInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3ed8 (old: g_011f3ed8)
 // Returns the address of the global object g_011f3ed8.
 // @fnv 0x00a43360
 // src: COMMUNITY 0x00a43360
-GlobalObjectO2_00a7b610* __cdecl BSTreadTransfInterpolator_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl BSTreadTransfInterpolator_GetRTTI()
 {
     return &BSTreadTransfInterpolator_ms_RTTI;
 }
 
-struct FUN_00a43450_fs
+struct BSTreadTransfInterpolator_fs
 {
     char* pszString;
 };
-struct FUN_00a43450_stream
+struct BSTreadTransfInterpolator_stream
 {
     virtual void s0();
     virtual void s1();
@@ -110,9 +110,9 @@ struct FUN_00a43450_stream
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual void RegisterFixedString(FUN_00a43450_fs* kString);
+    virtual void RegisterFixedString(BSTreadTransfInterpolator_fs* kString);
 };
-struct FUN_00a43450_data
+struct BSTreadTransfInterpolator_data
 {
     virtual void d0();
     virtual void d1();
@@ -135,40 +135,40 @@ struct FUN_00a43450_data
     virtual void d18();
     virtual void d19();
     virtual void d20();
-    virtual bool RegisterStreamables(FUN_00a43450_stream& kStream);
+    virtual bool RegisterStreamables(BSTreadTransfInterpolator_stream& kStream);
 };
-struct FUN_00a43450_link
+struct BSTreadTransfInterpolator_link
 {
     char pad[0x40];
-    FUN_00a43450_fs kName;
+    BSTreadTransfInterpolator_fs kName;
 };
-struct FUN_00aa0ad0_base
+struct BSPackedAdditionalGeometryData_base
 {
-    bool BSPackedAdditionalGeometryData_RegisterStreamables(FUN_00a43450_stream* arStream);
+    bool BSPackedAdditionalGeometryData_RegisterStreamables(BSTreadTransfInterpolator_stream* arStream);
 };
-struct FUN_00a43450_shell : FUN_00aa0ad0_base
+struct BSTreadTransfInterpolator_View : BSPackedAdditionalGeometryData_base
 {
     char pad[0xc - 1];
-    FUN_00a43450_link* Links;
+    BSTreadTransfInterpolator_link* Links;
     unsigned int m_uiLinkCount;
     char pad2[0x20 - 0x14];
-    FUN_00a43450_data* m_pData;
-    bool BSTreadTransfInterpolator_RegisterStreamables(FUN_00a43450_stream* arStream);
+    BSTreadTransfInterpolator_data* m_pData;
+    bool BSTreadTransfInterpolator_RegisterStreamables(BSTreadTransfInterpolator_stream* arStream);
 };
 // Calls the base register, then registers each link's name string and the data object's streamables with the stream; returns the base result.
 // @fnv 0x00a43450
-// src: XBOX_PDB 0x00a43450
+// src: XBOX_RETAIL_PDB 0x00a43450
 // pdb: BSTreadTransfInterpolator::RegisterStreamables | BSTreadTransfInterpolator.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: bret, ui
-bool FUN_00a43450_shell::BSTreadTransfInterpolator_RegisterStreamables(FUN_00a43450_stream* arStream)
+bool BSTreadTransfInterpolator_View::BSTreadTransfInterpolator_RegisterStreamables(BSTreadTransfInterpolator_stream* arStream)
 {
     bool bret = BSPackedAdditionalGeometryData_RegisterStreamables(arStream);
     if (bret)
     {
         for (unsigned int ui = 0; ui < m_uiLinkCount; ui++)
             arStream->RegisterFixedString(&Links[ui].kName);
-        FUN_00a43450_data* pkLerp = m_pData;
+        BSTreadTransfInterpolator_data* pkLerp = m_pData;
         if (pkLerp)
             pkLerp->RegisterStreamables(*arStream);
     }
@@ -178,6 +178,7 @@ bool FUN_00a43450_shell::BSTreadTransfInterpolator_RegisterStreamables(FUN_00a43
 // The base equality thunk returns a byte, which the alpha override normalizes.
 char __stdcall NiBackToFrontAccumulator_IsEqual(NiObject*);
 // @fnv 0x00a9b510
+// src: XBOX_RETAIL_PDB 0x00a9b510
 // pdb: NiAlphaAccumulator::IsEqual | NiAlphaAccumulator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 bool NiAlphaAccumulator::IsEqual(NiObject* pkObject) const
@@ -186,45 +187,45 @@ bool NiAlphaAccumulator::IsEqual(NiObject* pkObject) const
     return b;
 }
 
-extern const char* const g_011fa000_arg1;
+extern const char* const BSShaderAccumulator_ms_RTTI_base;
 // @fnv 0x00a9b530
 const NiRTTI* NiAlphaAccumulator::GetRTTI() const
 {
-    return (const NiRTTI*)&g_011fa000_arg1;
+    return (const NiRTTI*)&BSShaderAccumulator_ms_RTTI_base;
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 
-struct Base0_a43370
+struct CreateDerivedA43370_Base0
 {
     virtual void v0();
     int unk04;
     int unk08;
-    Base0_a43370() throw();
+    CreateDerivedA43370_Base0() throw();
 };
 
-struct Base1_a43370 : Base0_a43370
+struct CreateDerivedA43370_Base1 : CreateDerivedA43370_Base0
 {
     int unk0c;
     int unk10;
     float unk14;
     float unk18;
     int unk1c;
-    Base1_a43370() throw() : unk0c(0), unk10(0), unk14(0.0f), unk18(0.0f), unk1c(0)
+    CreateDerivedA43370_Base1() throw() : unk0c(0), unk10(0), unk14(0.0f), unk18(0.0f), unk1c(0)
     {}
 };
 
-struct Ptr_a43370
+struct CreateDerivedA43370_Ptr
 {
     void* p;
-    Ptr_a43370() throw() : p(0)
+    CreateDerivedA43370_Ptr() throw() : p(0)
     {}
 };
 
-struct Derived_a43370 : Base1_a43370
+struct BSTreadTransfInterpolator_Derived : CreateDerivedA43370_Base1
 {
-    Ptr_a43370 unk20;
-    Derived_a43370() throw()
+    CreateDerivedA43370_Ptr unk20;
+    BSTreadTransfInterpolator_Derived() throw()
     {}
     static void* __cdecl operator new(unsigned int s) throw()
     {
@@ -232,21 +233,21 @@ struct Derived_a43370 : Base1_a43370
     }
 };
 
-// Allocates and default-constructs a Derived_a43370 object via its operator new and returns the pointer.
+// Allocates and default-constructs a BSTreadTransfInterpolator_Derived object via its operator new and returns the pointer.
 // @fnv 0x00a43370
-Derived_a43370* __cdecl CreateDerivedA43370()
+BSTreadTransfInterpolator_Derived* __cdecl CreateDerivedA43370()
 {
-    return new Derived_a43370();
+    return new BSTreadTransfInterpolator_Derived();
 }
 
-extern int DAT_011f4748;
+extern int ms_pRenderer_011f4748;
 
-struct FUN_00b58570_Class
+struct NiTPointerListBase_AddTail_Class
 {
     void* __thiscall NiTPointerListBase_AddTail(void* arg);
 };
 
-struct FUN_00a9b850_Prop
+struct NiAlphaAccumulator_Prop
 {
     int unk00;
     int unk04;
@@ -261,7 +262,7 @@ struct FUN_00a9b850_Prop
     };
 };
 
-struct FUN_00a9b850_Obj
+struct NiAlphaAccumulator_View
 {
     virtual void vfn_000();
     virtual void vfn_004();
@@ -357,22 +358,23 @@ struct FUN_00a9b850_Obj
     int unk90;
     int unk94;
     int unk98;
-    FUN_00a9b850_Prop* m9c;
+    NiAlphaAccumulator_Prop* m9c;
 };
 
 // @fnv 0x00a9b850
+// src: XBOX_RETAIL_PDB 0x00a9b850
 // pdb: NiAlphaAccumulator::RegisterObject | NiAlphaAccumulator.obj | retail, upstream name already matches, high
 // pdb params: apGeometry
 // pdb locals: pkState, pkRenderer, pkAlpha
 bool NiAlphaAccumulator::RegisterObject(NiGeometry* apGeometry)
 {
-    FUN_00a9b850_Obj*& pObject = reinterpret_cast<FUN_00a9b850_Obj*&>(apGeometry);
-    FUN_00a9b850_Prop* p = pObject->m9c;
-    int g = DAT_011f4748;
+    NiAlphaAccumulator_View*& pObject = reinterpret_cast<NiAlphaAccumulator_View*&>(apGeometry);
+    NiAlphaAccumulator_Prop* p = pObject->m9c;
+    int g = ms_pRenderer_011f4748;
     if ((p->unk18 & 1) && (!m_bObserveNoSortHint || !((unsigned char)(p->unk18w >> 13) & 1)) &&
         ((unsigned char)~(pObject->unk30 >> 6) & 1))
     {
-        reinterpret_cast<FUN_00b58570_Class*>(&m_kItems)->NiTPointerListBase_AddTail(&pObject);
+        reinterpret_cast<NiTPointerListBase_AddTail_Class*>(&m_kItems)->NiTPointerListBase_AddTail(&pObject);
         return true;
     }
     pObject->vfn_0DC(g);
@@ -381,7 +383,7 @@ bool NiAlphaAccumulator::RegisterObject(NiGeometry* apGeometry)
 
 void NiKeyBasedInterpolator_LinkObject();
 // @fnv 0x00a43330
-// src: COMMUNITY 0x00a43330
+// src: XBOX_RETAIL_PDB 0x00a43330
 void j_j_j_nullsub_3()
 {
     NiKeyBasedInterpolator_LinkObject();
@@ -391,19 +393,19 @@ struct C8CCC0Base
 {
     bool IsEqual(const C8CCC0Base&) const;
 };
-struct FUN_00a43340 : C8CCC0Base
+struct IsEqual_Class : C8CCC0Base
 {
-    bool IsEqual(const FUN_00a43340&);
+    bool IsEqual(const IsEqual_Class&);
 };
 // @fnv 0x00a43340
-bool FUN_00a43340::IsEqual(const FUN_00a43340& apObject)
+bool IsEqual_Class::IsEqual(const IsEqual_Class& apObject)
 {
     return C8CCC0Base::IsEqual(apObject);
 }
 
 void __cdecl NiKeyBasedInterpolator_LoadBinary();
 // @fnv 0x00a9b4f0
-// src: XBOX_PDB 0x00a9b4f0
+// src: XBOX_DEBUG_PDB 0x00a9b4f0
 // pdb: NiAlphaAccumulator::LoadBinary | NiAlphaAccumulator.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl NiAlphaAccumulator_LoadBinary()
@@ -413,7 +415,7 @@ void __cdecl NiAlphaAccumulator_LoadBinary()
 
 void __cdecl BSPackedAdditionalGeometryData_RegisterStreamables();
 // @fnv 0x00a9b500
-// src: XBOX_PDB 0x00a9b500
+// src: XBOX_DEBUG_PDB 0x00a9b500
 // pdb: NiAlphaAccumulator::RegisterStreamables | NiAlphaAccumulator.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl NiAlphaAccumulator_RegisterStreamables()
@@ -421,33 +423,33 @@ void __cdecl NiAlphaAccumulator_RegisterStreamables()
     BSPackedAdditionalGeometryData_RegisterStreamables();
 }
 
-struct S00a9b570_Pt
+struct NiAlphaAccumulator_Pt
 {
     float x, y, z;
 };
-struct S00a9b570_Bound
+struct NiAlphaAccumulator_Bound
 {
-    S00a9b570_Pt m_kCenter;
+    NiAlphaAccumulator_Pt m_kCenter;
     float m_fBoundRadius;
 };
-extern S00a9b570_Bound DAT_011f4288;
-void __cdecl _NiFree_00aa10f0(void* p);
-void* __cdecl _NiMalloc_00aa1070(unsigned int n);
+extern NiAlphaAccumulator_Bound g_defaultBound;
+void __cdecl NiFree_00aa10f0(void* p);
+void* __cdecl NiMalloc_00aa1070(unsigned int n);
 
-inline float S00a9b570_Dot(const S00a9b570_Pt& a, const S00a9b570_Pt& b)
+inline float Sort_Dot(const NiAlphaAccumulator_Pt& a, const NiAlphaAccumulator_Pt& b)
 {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-inline float S00a9b570_Closest(const float& r, const S00a9b570_Pt& c, const S00a9b570_Pt& d)
+inline float Sort_Closest(const float& r, const NiAlphaAccumulator_Pt& c, const NiAlphaAccumulator_Pt& d)
 {
-    return S00a9b570_Dot(c, d) - r;
+    return Sort_Dot(c, d) - r;
 }
 
-struct S00a9b570_Mat
+struct NiAlphaAccumulator_Mat
 {
     float m_afEntries[3][3];
-    void GetCol(unsigned int c, S00a9b570_Pt& p) const
+    void GetCol(unsigned int c, NiAlphaAccumulator_Pt& p) const
     {
         p.x = m_afEntries[0][c];
         p.y = m_afEntries[1][c];
@@ -455,7 +457,7 @@ struct S00a9b570_Mat
     }
 };
 
-struct S00a9b570_Cam
+struct NiAlphaAccumulator_Cam
 {
     int unk00;
     int unk04;
@@ -483,28 +485,28 @@ struct S00a9b570_Cam
     int unk5c;
     int unk60;
     int unk64;
-    S00a9b570_Mat m_kRotate;
-    S00a9b570_Pt GetWorldTranslation() const
+    NiAlphaAccumulator_Mat m_kRotate;
+    NiAlphaAccumulator_Pt GetWorldTranslation() const
     {
-        S00a9b570_Pt d;
+        NiAlphaAccumulator_Pt d;
         m_kRotate.GetCol(0, d);
         return d;
     }
 };
 
-struct S00a9b570_Geom
+struct NiAlphaAccumulator_Geom
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
-    S00a9b570_Bound* volatile m_pkBound;
+    NiAlphaAccumulator_Bound* volatile m_pkBound;
     int unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40;
     int unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60;
     int unk64, unk68, unk6c, unk70, unk74, unk78, unk7c, unk80;
     int unk84, unk88, unk8c;
     float m_fFogDepth;
-    const S00a9b570_Bound& GetBoundingVolume() const
+    const NiAlphaAccumulator_Bound& GetBoundingVolume() const
     {
-        const S00a9b570_Bound* p = m_pkBound;
-        return p ? *p : DAT_011f4288;
+        const NiAlphaAccumulator_Bound* p = m_pkBound;
+        return p ? *p : g_defaultBound;
     }
 };
 
@@ -524,6 +526,7 @@ static inline NiGeometry* const& GetNext(ItemListNode*& pos)
 }
 
 // @fnv 0x00a9b570
+// src: XBOX_RETAIL_PDB 0x00a9b570
 // pdb: NiAlphaAccumulator::Sort | NiAlphaAccumulator.obj | retail, upstream name already matches, high
 // pdb locals: pkPos, kViewDir, i
 void NiAlphaAccumulator::Sort()
@@ -535,21 +538,21 @@ void NiAlphaAccumulator::Sort()
         return;
     if (m_iNumItems > m_iMaxItems)
     {
-        _NiFree_00aa10f0(m_ppkItems);
+        NiFree_00aa10f0(m_ppkItems);
         m_iMaxItems = m_iNumItems;
-        m_ppkItems = (NiGeometry**)_NiMalloc_00aa1070(m_iMaxItems * sizeof(NiGeometry*));
-        _NiFree_00aa10f0(m_pfDepths);
-        m_pfDepths = (float*)_NiMalloc_00aa1070(m_iMaxItems * sizeof(float));
+        m_ppkItems = (NiGeometry**)NiMalloc_00aa1070(m_iMaxItems * sizeof(NiGeometry*));
+        NiFree_00aa10f0(m_pfDepths);
+        m_pfDepths = (float*)NiMalloc_00aa1070(m_iMaxItems * sizeof(float));
     }
     ItemListNode* kPos = m_kItemsToSortAndRender->m_pkHead;
-    S00a9b570_Pt kViewDir = reinterpret_cast<const S00a9b570_Cam*>(m_pkCamera)->GetWorldTranslation();
+    NiAlphaAccumulator_Pt kViewDir = reinterpret_cast<const NiAlphaAccumulator_Cam*>(m_pkCamera)->GetWorldTranslation();
     int i;
     if (m_bInterfaceSort)
     {
         for (i = 0; i < m_iNumItems; i++)
         {
             m_ppkItems[i] = GetNext(kPos);
-            m_pfDepths[i] = reinterpret_cast<S00a9b570_Geom*>(m_ppkItems[i])->m_fFogDepth;
+            m_pfDepths[i] = reinterpret_cast<NiAlphaAccumulator_Geom*>(m_ppkItems[i])->m_fFogDepth;
         }
     }
     else if (m_bSortByClosestPoint)
@@ -557,9 +560,9 @@ void NiAlphaAccumulator::Sort()
         for (i = 0; i < m_iNumItems; i++)
         {
             m_ppkItems[i] = GetNext(kPos);
-            S00a9b570_Geom* g = reinterpret_cast<S00a9b570_Geom*>(m_ppkItems[i]);
+            NiAlphaAccumulator_Geom* g = reinterpret_cast<NiAlphaAccumulator_Geom*>(m_ppkItems[i]);
             m_pfDepths[i] =
-                S00a9b570_Closest(g->GetBoundingVolume().m_fBoundRadius, g->GetBoundingVolume().m_kCenter, kViewDir);
+                Sort_Closest(g->GetBoundingVolume().m_fBoundRadius, g->GetBoundingVolume().m_kCenter, kViewDir);
         }
     }
     else
@@ -567,26 +570,27 @@ void NiAlphaAccumulator::Sort()
         for (i = 0; i < m_iNumItems; i++)
         {
             m_ppkItems[i] = GetNext(kPos);
-            m_pfDepths[i] = S00a9b570_Dot(reinterpret_cast<S00a9b570_Geom*>(m_ppkItems[i])->GetBoundingVolume().m_kCenter, kViewDir);
+            m_pfDepths[i] = Sort_Dot(reinterpret_cast<NiAlphaAccumulator_Geom*>(m_ppkItems[i])->GetBoundingVolume().m_kCenter, kViewDir);
         }
     }
     QuickSort(0, m_iNumItems - 1);
 }
 
 // @fnv 0x00a9b540
+// src: EXE 0x00a9b540
 NiAlphaAccumulator::~NiAlphaAccumulator()
 {}
 
 class NiRenderer;
-namespace fnv_00a9b790 {
-extern NiRenderer* DAT_011f4748;
+namespace fnv_RegisterObjectArray {
+extern NiRenderer* ms_pRenderer_011f4748;
 
-struct S00a9b790_NodeAllocator
+struct NiAlphaAccumulator_NodeAllocator
 {
     ItemListNode* NiGeometry_AddProperty();
 };
 
-class S00a9b790_NiAlphaProperty
+class NiAlphaAccumulator_NiAlphaProperty
 {
   public:
     int unk00;
@@ -606,7 +610,7 @@ class S00a9b790_NiAlphaProperty
     }
 };
 
-class S00a9b790_NiGeometry
+class NiAlphaAccumulator_NiGeometry
 {
   public:
     virtual void vf00();
@@ -704,36 +708,36 @@ class S00a9b790_NiGeometry
     int unk90;
     int unk94;
     int unk98;
-    S00a9b790_NiAlphaProperty* m_pkAlpha;
+    NiAlphaAccumulator_NiAlphaProperty* m_pkAlpha;
 
     bool GetSortObject() const
     {
         return !((m_uiObjectFlags >> 6) & 1);
     }
-    const S00a9b790_NiAlphaProperty* GetAlpha() const
+    const NiAlphaAccumulator_NiAlphaProperty* GetAlpha() const
     {
         return m_pkAlpha;
     }
 };
 
-class S00a9b790_NiVisibleArray
+class NiAlphaAccumulator_NiVisibleArray
 {
   public:
-    S00a9b790_NiGeometry** m_ppSavableObjects;
+    NiAlphaAccumulator_NiGeometry** m_ppSavableObjects;
     unsigned int m_uiNextBlockSize;
     unsigned int GetCount() const
     {
         return m_uiNextBlockSize;
     }
-    S00a9b790_NiGeometry& GetAt(unsigned int i) const
+    NiAlphaAccumulator_NiGeometry& GetAt(unsigned int i) const
     {
         return *m_ppSavableObjects[i];
     }
 };
 
-static inline void AddTail(NiAlphaAccumulator* self, S00a9b790_NiGeometry* pkObject)
+static inline void AddTail(NiAlphaAccumulator* self, NiAlphaAccumulator_NiGeometry* pkObject)
 {
-    ItemListNode* pkNode = ((S00a9b790_NodeAllocator*)&self->m_kItems.m_kItemCount)->NiGeometry_AddProperty();
+    ItemListNode* pkNode = ((NiAlphaAccumulator_NodeAllocator*)&self->m_kItems.m_kItemCount)->NiGeometry_AddProperty();
     pkNode->m_element = reinterpret_cast<NiGeometry*>(pkObject);
     pkNode->m_pkNext = 0;
     pkNode->m_pkPrev = self->m_kItems.m_pkTail;
@@ -746,22 +750,23 @@ static inline void AddTail(NiAlphaAccumulator* self, S00a9b790_NiGeometry* pkObj
     self->m_kItems.m_pkTail = pkNode;
 }
 
-}  // namespace fnv_00a9b790
+}  // namespace fnv_RegisterObjectArray
 
 // @fnv 0x00a9b790
+// src: XBOX_RETAIL_PDB 0x00a9b790
 // pdb: NiAlphaAccumulator::RegisterObjectArray | NiAlphaAccumulator.obj | retail, upstream name already matches, high
 // pdb params: kArray
 // pdb locals: pkRenderer, uiQuantity, i, pkState, kObject, pkAlpha
 void NiAlphaAccumulator::RegisterObjectArray(NiVisibleArray* array)
 {
-    using namespace fnv_00a9b790;
-    S00a9b790_NiVisibleArray& kArray = reinterpret_cast<S00a9b790_NiVisibleArray&>(*array);
-    ::NiRenderer* pkRenderer = fnv_00a9b790::DAT_011f4748;
+    using namespace fnv_RegisterObjectArray;
+    NiAlphaAccumulator_NiVisibleArray& kArray = reinterpret_cast<NiAlphaAccumulator_NiVisibleArray&>(*array);
+    ::NiRenderer* pkRenderer = fnv_RegisterObjectArray::ms_pRenderer_011f4748;
     const unsigned int uiQuantity = kArray.GetCount();
     for (unsigned int i = 0; i < uiQuantity; i++)
     {
-        S00a9b790_NiGeometry& kObject = kArray.GetAt(i);
-        const S00a9b790_NiAlphaProperty* pkAlpha = kObject.GetAlpha();
+        NiAlphaAccumulator_NiGeometry& kObject = kArray.GetAt(i);
+        const NiAlphaAccumulator_NiAlphaProperty* pkAlpha = kObject.GetAlpha();
         if (pkAlpha->GetAlphaBlending() && !(m_bObserveNoSortHint && pkAlpha->GetNoSorter()) &&
             kObject.GetSortObject())
         {

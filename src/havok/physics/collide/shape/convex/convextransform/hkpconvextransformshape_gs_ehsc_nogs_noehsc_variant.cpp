@@ -11,8 +11,8 @@
 #include "../../../../../../../include/hkVector4.h"
 #include "../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../include/hkVector4q.h"
-extern const char* const g_01268970_arg1;
-struct FUN_00d5d730_class
+extern const char* const hkpConvexTransformShapeBaseClass_arg1;
+struct calcContentStatistics_Class
 {
     virtual void v0();
     virtual void v1();
@@ -24,13 +24,13 @@ struct FUN_00d5d730_class
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    void hkpConvexTransformShape_calcContentStatistics(FUN_00d5d730_class* collector, const char* cls);
+    void hkpConvexTransformShape_calcContentStatistics(calcContentStatistics_Class* collector, const char* cls);
 };
-struct FUN_00c90360_helper
+struct hkReferencedObject_helper
 {
-    void hkReferencedObject_calcContentStatistics(FUN_00d5d730_class* collector, const char* const* cls);
+    void hkReferencedObject_calcContentStatistics(calcContentStatistics_Class* collector, const char* const* cls);
 };
-struct FUN_00d5e020_standin
+struct calcSizeForSpu_Class
 {
     int hkpConvexTransformShape_calcSizeForSpu(int input, int spuBufferSizeLeft);
 };
@@ -49,7 +49,7 @@ struct Inner
     virtual void v0a();
     virtual void Tail();
 };
-struct FUN_00d5d720_cls
+struct hkpConvexTransformShape_getNumCollisionSpheresImpl_Class
 {
     int unk00;
     int unk04;
@@ -64,8 +64,8 @@ struct GetChildShapeHost : hkpConvexTransformShapeBase
 {
     hkpSingleShapeContainer* hkpConvexTransformShape_getContainer();
 };
-struct Aabb_00d5d800;
-struct Shape_00d5d800
+struct hkpConvexTransformShape_Aabb;
+struct hkpConvexTransformShape_Shape
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -74,13 +74,13 @@ struct Shape_00d5d800
     virtual void v4() = 0;
     virtual void v5() = 0;
     virtual void v6() = 0;
-    virtual void getAabb(const hkTransform& t, float tol, Aabb_00d5d800& out) = 0;
+    virtual void getAabb(const hkTransform& t, float tol, hkpConvexTransformShape_Aabb& out) = 0;
 };
-struct Xf_00d5d800 : hkTransform
+struct hkTransform_Xf : hkTransform
 {
     void hkTransform_setMul(const hkTransform& aTb, const hkTransform& bTc);
 };
-struct Cls_00d5d800
+struct hkpConvexTransformShape_View
 {
     int unk00;
     int unk04;
@@ -91,14 +91,14 @@ struct Cls_00d5d800
     hkpShape* m_pContainedShape;
     int unk1c;
     hkTransform m_kMotionTransform;
-    void GetAabb(const hkTransform& localToWorld, float tolerance, Aabb_00d5d800& out);
+    void GetAabb(const hkTransform& localToWorld, float tolerance, hkpConvexTransformShape_Aabb& out);
 };
-extern "C" unsigned long DAT_0126835c;
+extern "C" unsigned long g_pMonitorStream_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern const char str_010d1074[];
-extern const char str_010c41f8[];
+extern const char str_TtrcConvTransl[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 struct hkVector4Rot : public hkVector4
 {
     void SetRotatedDirection(const hkRotation& r, const hkVector4& v);
@@ -166,7 +166,7 @@ struct RtStandin : public hkpConvexTransformShape
 };
 static __forceinline void timer_begin(const char* name)
 {
-    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* ptr = stream->m_end.m_storage;
     if (ptr < stream->m_capacityMinus16.m_storage)
     {
@@ -178,7 +178,7 @@ static __forceinline void timer_begin(const char* name)
         stream->m_end.m_storage = ptr;
     }
 }
-struct FUN_00d5de40_Child
+struct hkpConvexTransformShape_Child
 {
     virtual void vf00();
     virtual void vf04();
@@ -200,7 +200,7 @@ struct FUN_00d5de40_Child
     virtual void vf44(hkVector4* value)
     {}
 };
-struct FUN_00d5de40_Obj
+struct getCentreImpl_Class
 {
     virtual void vf00();
     virtual void vf04();
@@ -227,7 +227,7 @@ struct FUN_00d5de40_Obj
     int unk0c;
     int unk10;
     int unk14;
-    FUN_00d5de40_Child* unk18;
+    hkpConvexTransformShape_Child* unk18;
     int unk1c;
     hkVector4 unk20;
     hkVector4 unk30;
@@ -266,7 +266,7 @@ struct XformShape
 };
 
 // @fnv 0x00d5dc70
-// src: HAVOK_SRC 0x00d5dc70
+// src: XBOX_RETAIL_PDB 0x00d5dc70
 // pdb: hkpConvexTransformShape::getSupportingVertexImpl | hkpConvexTransformShape.obj | retail, upstream name already matches, high
 // pdb params: direction, supportingVertexOut
 // pdb locals: localVertex, localDir

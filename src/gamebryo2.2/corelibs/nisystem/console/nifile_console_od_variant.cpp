@@ -13,7 +13,7 @@ struct MersenneTwister
     void BSRandom_Seed(unsigned int);
 };
 // @fnv 0x00aa5170
-// src: COMMUNITY 0x00aa5170
+// src: XBOX_DEBUG_PDB 0x00aa5170
 // pdb: BSRandom::Init | BSRandom.obj | debug, upstream name already matches, high
 // pdb params: aiSeed
 void MersenneTwister::BSRandom_Init(unsigned int aiSeed)

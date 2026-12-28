@@ -7,11 +7,11 @@
 #include "../../../../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../../../../include/hkMemoryRouter.h"
 
-struct FUN_00e4dd90_shell
+struct hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions_Class
 {
     void __thiscall hkKdTreeCpuBroadphaseBundleCastCollector_getHitFractions(float* output);
 };
-struct FUN_00e4dde0
+struct hkKdTreeCpuBroadphaseBundleCastCollector
 {
     virtual void Vfn0();
     int unk04;
@@ -49,10 +49,10 @@ struct FUN_00e4dde0
     int unk84;
     int unk88;
     int unk8C;
-    FUN_00e4dde0();
+    hkKdTreeCpuBroadphaseBundleCastCollector();
 };
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00e4e3c0
+struct hkKdTreeBundleCastCollector
 {
     int m_i04;
     int m_i08;
@@ -90,11 +90,12 @@ struct FUN_00e4e3c0
     int m_i88;
     int m_i8c;
 
-    FUN_00e4e3c0();
+    hkKdTreeBundleCastCollector();
 
 // @fnv 0x00e4e3c0
+// src: EXE 0x00e4e3c0
 // pdb: hkKdTreeCpuBroadphaseBundleCastCollector::`scalar deleting destructor' | hkpCpuKdTreeRayCastJob.obj | retail, vtable slot, high
-    virtual ~FUN_00e4e3c0()
+    virtual ~hkKdTreeBundleCastCollector()
     {}
 
     static void operator delete(void* apMemory)
@@ -103,10 +104,10 @@ struct FUN_00e4e3c0
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
         // The game dispatches Free through vtable slot 2.
         typedef void (__thiscall* FreeFunction)(hkMemoryAllocator*, void*, unsigned int);
-        ((FreeFunction)(*(void***)pAllocator)[2])(pAllocator, apMemory, sizeof(FUN_00e4e3c0));
+        ((FreeFunction)(*(void***)pAllocator)[2])(pAllocator, apMemory, sizeof(hkKdTreeBundleCastCollector));
     }
 };
-FUN_00e4e3c0::FUN_00e4e3c0()
+hkKdTreeBundleCastCollector::hkKdTreeBundleCastCollector()
 {
     m_i04 = 0;
 }
@@ -239,7 +240,7 @@ struct F04Obj
     GuardInner inner;
 };
 
-__declspec(align(16)) struct FUN_009c1aa0_Class
+__declspec(align(16)) struct CopyRayCastOutput_Class
 {
 
   public:
@@ -261,7 +262,7 @@ __declspec(align(16)) struct FUN_009c1aa0_Class
     float f44;
     float f48;
 
-    FUN_009c1aa0_Class& __thiscall ProcessEntries_009c1aa0(const FUN_009c1aa0_Class& src);
+    CopyRayCastOutput_Class& __thiscall CopyRayCastOutput(const CopyRayCastOutput_Class& src);
     bool DidHit() const
     {
         return gate < 1.0f;
@@ -444,11 +445,11 @@ class LocalArr
 {
 
   public:
-    FUN_009c1aa0_Class entries[4];
+    CopyRayCastOutput_Class entries[4];
 
-    void __thiscall FUN_00d98390();
+    void __thiscall ConstructEmptyBundleOutput_Class();
 
-    void __thiscall FUN_00d98300();
+    void __thiscall ResetEntries();
 };
 
 struct LocalGroup
@@ -484,7 +485,7 @@ struct Cls
 };
 
 // @fnv 0x00e4de10
-// src: HAVOK_SRC 0x00e4de10
+// src: XBOX_RETAIL_PDB 0x00e4de10
 // pdb: hkKdTreeCpuBroadphaseBundleCastCollector::addMidPhaseHit | hkpCpuKdTreeRayCastJob.obj | retail, upstream name already matches, high
 // pdb params: primId, mask
 // pdb locals: bundleOutput
@@ -530,8 +531,8 @@ void __thiscall Cls::hkKdTreeCpuBroadphaseBundleCastCollector_addMidPhaseHit(Par
             }
 
             LocalArr bundleOutput;
-            bundleOutput.FUN_00d98390();
-            bundleOutput.FUN_00d98300();
+            bundleOutput.ConstructEmptyBundleOutput_Class();
+            bundleOutput.ResetEntries();
             head->V28(&work, &bundleOutput, mask);
             for (int i = 0; i < 4; i++)
             {
@@ -539,7 +540,7 @@ void __thiscall Cls::hkKdTreeCpuBroadphaseBundleCastCollector_addMidPhaseHit(Par
                     (flags80[i] == 0 || bundleOutput.entries[i].gate < f0c->entries[i].gate))
                 {
                     DestEntry* dst = &f0c->entries[i];
-                    ((FUN_009c1aa0_Class*)dst)->ProcessEntries_009c1aa0(bundleOutput.entries[i]);
+                    ((CopyRayCastOutput_Class*)dst)->CopyRayCastOutput(bundleOutput.entries[i]);
                     dst->info50 = *(int*)&(&bundleOutput.entries[i])[1].x;
                     f0c->entries[i].field50 = primId;
                     const KdRayRotation& rot = transform.getRotation();

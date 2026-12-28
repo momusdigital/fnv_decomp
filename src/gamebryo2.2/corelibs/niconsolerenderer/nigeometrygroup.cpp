@@ -7,11 +7,12 @@
 // @fnv 0x00e986f0
 NiGeometryGroup::NiGeometryGroup()
 {
-    DAT_00fdf0e4((volatile long*)&m_uiRefCount, 0);
+    g_pfnInterlockedExchange((volatile long*)&m_uiRefCount, 0);
     m_pkD3DDevice = 0;
 }
 
 // @fnv 0x00e98750
+// src: XBOX_RETAIL_PDB 0x00e98750
 // pdb: NiGeometryGroup::RemoveObject | NiGeometryGroup.obj | retail, upstream name already matches, high
 // pdb params: pkBuffData
 // pdb locals: uiStreamCount, i
@@ -27,6 +28,7 @@ void NiGeometryGroup::RemoveObject(NiGeometryBufferData* pkBuffData)
 
 // Initializes the NiGeometryBufferData object: sets the vtable pointer, zeroes all fields, sets one field to 4, and clears m_pusIndexArray.
 // @fnv 0x00e947c0
+// src: XBOX_DEBUG_PDB 0x00e947c0
 // pdb: NiGeometryBufferData::NiGeometryBufferData | NiDynamicGeometryGroup.obj | debug, upstream name already matches, high
 NiGeometryBufferData::NiGeometryBufferData()
 {
@@ -55,7 +57,7 @@ NiGeometryBufferData::NiGeometryBufferData()
 __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 
 // @fnv 0x00e98730
-// src: COMMUNITY 0x00e98730
+// src: XBOX_DEBUG_PDB 0x00e98730
 // pdb: NiGeometryGroup::AddObject | NiGeometryGroup.obj | debug, upstream name already matches, high
 // pdb params: pkBuffData
 void __fastcall NiGeometryGroup_AddObject(int pObject, int, int pArg)
@@ -73,6 +75,7 @@ struct FakeDevice
 
 // Releases the attached D3D device, if present.
 // @fnv 0x00e98710
+// src: XBOX_DEBUG_PDB 0x00e98710
 // pdb: NiGeometryGroup::~NiGeometryGroup | NiGeometryGroup.obj | debug, upstream name already matches, high
 NiGeometryGroup::~NiGeometryGroup()
 {

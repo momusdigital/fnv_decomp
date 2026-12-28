@@ -15,7 +15,7 @@ struct EscortComparison : TESEscortPackageData
 };
 
 // @fnv 0x0067be40
-// src: XBOX_PDB 0x0067be40
+// src: XBOX_RETAIL_PDB 0x0067be40
 // pdb: TESEscortPackageData::Compare | PackageDataEscort.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp

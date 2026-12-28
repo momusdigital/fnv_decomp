@@ -78,14 +78,14 @@ void NiTransformData::ReplaceRotAnim(TimedRotationKey* pkKeys, unsigned int uiNu
     {
         if (m_eRotationKeyType == NiAnimationKey::EULERKEY)
             oldKeys->ClearFloatKeys();
-        DAT_011f38d0[m_eRotationKeyType](oldKeys);
+        g_apfnDeleteRotKeys[m_eRotationKeyType](oldKeys);
     }
     if (pkKeys && uiNumKeys)
     {
         m_usNumRotKeys = (unsigned short)uiNumKeys;
         m_pkRotationKeys = pkKeys;
         m_eRotationKeyType = eType;
-        m_ucRotSize = DAT_011f3764[eType];
+        m_ucRotSize = g_aucRotKeySizes[eType];
     }
     else
     {
@@ -104,13 +104,13 @@ void NiTransformData::ReplaceRotAnim(TimedRotationKey* pkKeys, unsigned int uiNu
 void NiTransformData::ReplacePosAnim(PositionKeyInterpolator* pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType)
 {
     if (m_pkPositionKeys)
-        DAT_011f38b8[m_ePosType](m_pkPositionKeys);
+        g_apfnDeletePosKeys[m_ePosType](m_pkPositionKeys);
     if (pkKeys && uiNumKeys)
     {
         m_usNumPosKeys = (unsigned short)uiNumKeys;
         m_pkPositionKeys = pkKeys;
         m_ePosType = eType;
-        m_ucPosSize = DAT_011f375e[eType];
+        m_ucPosSize = g_aucPosKeySizeTable[eType];
     }
     else
     {
@@ -130,13 +130,13 @@ void NiTransformData::ReplacePosAnim(PositionKeyInterpolator* pkKeys, unsigned i
 void NiTransformData::ReplaceScaleAnim(TimedAnimationKey* pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType)
 {
     if (m_pkScaleKeyArray)
-        DAT_011f38a0[m_eScaleType](m_pkScaleKeyArray);
+        g_apfnA26E20Copy[m_eScaleType](m_pkScaleKeyArray);
     if (pkKeys && uiNumKeys)
     {
         m_usNumScaleKeys = (unsigned short)uiNumKeys;
         m_pkScaleKeyArray = pkKeys;
         m_eScaleType = eType;
-        m_ucScaleSize = DAT_011f3758[eType];
+        m_ucScaleSize = g_aucAnimationKeySizeTable[eType];
     }
     else
     {
@@ -148,6 +148,7 @@ void NiTransformData::ReplaceScaleAnim(TimedAnimationKey* pkKeys, unsigned int u
 }
 
 // @fnv 0x00a4ead0
+// src: XBOX_RETAIL_PDB 0x00a4ead0
 bool NiFloatsExtraDataPoint3Controller::ControlsTransform(NiInterpolator* interpolator, unsigned short index) const
 {
     return interpolator->IsPoint3ValueSupported();
@@ -155,6 +156,7 @@ bool NiFloatsExtraDataPoint3Controller::ControlsTransform(NiInterpolator* interp
 
 // Returns true if the base controller and the floats extra data index both match the given object's.
 // @fnv 0x00a4eb10
+// src: XBOX_RETAIL_PDB 0x00a4eb10
 // pdb: NiFloatsExtraDataController::IsEqual | NiFloatsExtraDataController.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -173,45 +175,46 @@ const NiRTTI* NiFloatsExtraDataPoint3Controller::GetRTTI() const
     return &ms_kRTTI;
 }
 
-extern int DAT_01099004;
+extern int NiTransformData_vtable;
 
 // @fnv 0x00a4e270
 void TransformDataOperations::DestroyTransformData()
 {
-    *reinterpret_cast<int**>(this) = &DAT_01099004;
+    *reinterpret_cast<int**>(this) = &NiTransformData_vtable;
     TimedRotationKey* pkRotKeys = m_pkRotationKeys;
     if (pkRotKeys)
     {
         if (m_eRotationKeyType == NiAnimationKey::EULERKEY)
             pkRotKeys->ClearFloatKeys();
-        DAT_011f38d0[m_eRotationKeyType](pkRotKeys);
+        g_apfnDeleteRotKeys[m_eRotationKeyType](pkRotKeys);
     }
     PositionKeyInterpolator* pkPosKeys = m_pkPositionKeys;
     if (pkPosKeys)
     {
-        NiPosKeyDeleteFunction pfnPosDeleteFunc = DAT_011f38b8[m_ePosType];
+        NiPosKeyDeleteFunction pfnPosDeleteFunc = g_apfnDeletePosKeys[m_ePosType];
         pfnPosDeleteFunc(pkPosKeys);
     }
     TimedAnimationKey* pkScaleKeys = m_pkScaleKeyArray;
     if (pkScaleKeys)
     {
-        NiFloatKeyDeleteFunction pfnScaleDeleteFunc = DAT_011f38a0[m_eScaleType];
+        NiFloatKeyDeleteFunction pfnScaleDeleteFunc = g_apfnA26E20Copy[m_eScaleType];
         pfnScaleDeleteFunc(pkScaleKeys);
     }
-    NiObject::FUN_00a5d3d0();
+    NiObject::NiRefObject_Class_00a5d3d0();
 }
 
 void __fastcall DestroyTransformData(void*);
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __cdecl _delete_00aa1460(void*, unsigned int);
 
-// Calls DestroyTransformData on pThis, then if flags has bit 1 set calls FUN_00aa1460 with 0x2c, and returns pThis.
+// Calls DestroyTransformData on pThis, then if flags has bit 1 set calls _delete_00aa1460 with 0x2c, and returns pThis.
 // @fnv 0x00a4e5b0
+// src: EXE 0x00a4e5b0
 // pdb: NiTransformData::`scalar deleting destructor' | NiTransformData.obj | retail, object-file gap fill, high
-void* __fastcall FUN_00a4e5b0(void* pThis, int, unsigned int flags)
+void* __fastcall ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
     DestroyTransformData(pThis);
     if (flags & 1)
-        FUN_00aa1460(pThis, 0x2c);
+        _delete_00aa1460(pThis, 0x2c);
     return pThis;
 }
 
@@ -226,16 +229,17 @@ const NiRTTI* __cdecl NiTransformData_GetRTTI()
 
 struct BlendPoint3Stub
 {
-    BlendPoint3Stub* FUN_00a55a10(bool, float, unsigned char);
+    BlendPoint3Stub* ConstructBlendPoint3Interpolator_Class(bool, float, unsigned char);
 };
 // @fnv 0x00a4eaa0
+// src: XBOX_RETAIL_PDB 0x00a4eaa0
 NiBlendInterpolator* NiFloatsExtraDataPoint3Controller::GetBlendInterpolator(unsigned short usIndex, bool bManagerControlled,
                                                       bool bAccumulateAnimations, float fWeightThreshold,
                                                       unsigned char ucArraySize)
 {
     BlendPoint3Stub* p = (BlendPoint3Stub*)BSFadeNode::operator new(0x40);
     if (p)
-        return (NiBlendInterpolator*)p->FUN_00a55a10(bManagerControlled, fWeightThreshold, ucArraySize);
+        return (NiBlendInterpolator*)p->ConstructBlendPoint3Interpolator_Class(bManagerControlled, fWeightThreshold, ucArraySize);
     return 0;
 }
 
@@ -251,7 +255,7 @@ inline TransformDataOperations::TransformDataOperations() throw()
     m_pkScaleKeyArray = 0;
     m_eScaleType = NiAnimationKey::NOINTERP;
     m_ucScaleSize = 0;
-    *reinterpret_cast<int**>(this) = &DAT_01099004;
+    *reinterpret_cast<int**>(this) = &NiTransformData_vtable;
     m_usNumPosKeys = 0;
     m_usNumScaleKeys = 0;
 }
@@ -262,7 +266,7 @@ NiTransformData* CreateTransformData()
     return new TransformDataOperations;
 }
 
-// Iterates three slots, deletes each non-null key via the function at DAT_011f38a0 indexed by the slot's index, then zeroes the key, index and count fields.
+// Iterates three slots, deletes each non-null key via the function at g_apfnA26E20Copy indexed by the slot's index, then zeroes the key, index and count fields.
 // @fnv 0x00a29ad0
 // pdb: NiEulerRotKey::CleanUp | NiEulerRotKey.obj | retail, object-file run extension, low
 // pdb locals: i, pfnDeleteFunc
@@ -275,7 +279,7 @@ void TimedRotationKey::ClearFloatKeys()
         if (key != 0)
         {
             int iDeleteFuncIndex = *(p - 4);
-            NiFloatKeyDeleteFunction pDeleteFunc = DAT_011f38a0[iDeleteFuncIndex];
+            NiFloatKeyDeleteFunction pDeleteFunc = g_apfnA26E20Copy[iDeleteFuncIndex];
             pDeleteFunc((TimedAnimationKey*)key);
         }
         *p = 0;
@@ -295,7 +299,7 @@ void TransformDataOperations::SetPositionKeyStorage(PositionKeyInterpolator* key
         m_usNumPosKeys = static_cast<unsigned short>(count);
         m_pkPositionKeys = keys;
         m_ePosType = type;
-        m_ucPosSize = DAT_011f375e[type];
+        m_ucPosSize = g_aucPosKeySizeTable[type];
     }
     else
     {
@@ -315,7 +319,7 @@ void TransformDataOperations::SetScaleKeyStorage(TimedAnimationKey* keys, unsign
         m_usNumScaleKeys = static_cast<unsigned short>(count);
         m_pkScaleKeyArray = keys;
         m_eScaleType = type;
-        m_ucScaleSize = DAT_011f3758[type];
+        m_ucScaleSize = g_aucAnimationKeySizeTable[type];
     }
     else
     {
@@ -343,6 +347,7 @@ char* NiViewerStrings_NiGetViewerString_Title(const char*);
 char* __cdecl NiGetViewerString_00a7d490(const char*, unsigned short);
 
 // @fnv 0x00a4e990
+// src: XBOX_RETAIL_PDB 0x00a4e990
 // pdb: NiTransformData::GetViewerStrings | NiTransformData.obj | retail, string-set bridge, high
 // pdb params: pStrings
 void TransformDataOperations::AppendTransformKeyCounts(void* pStrings)
@@ -390,9 +395,9 @@ void TransformDataOperations::RestrictKeyRange(float start, float end)
 }
 
 typedef bool(__cdecl* NiAnimKeyEqualFunction)(void*, void*);
-extern NiAnimKeyEqualFunction DAT_011f3b10[NiAnimationKey::NUMKEYTYPES];
-extern NiAnimKeyEqualFunction DAT_011f3af8[NiAnimationKey::NUMKEYTYPES];
-extern NiAnimKeyEqualFunction DAT_011f3ae0[NiAnimationKey::NUMKEYTYPES];
+extern NiAnimKeyEqualFunction g_apfnRotKeyEqual[NiAnimationKey::NUMKEYTYPES];
+extern NiAnimKeyEqualFunction g_apfnPosKeyEqual[NiAnimationKey::NUMKEYTYPES];
+extern NiAnimKeyEqualFunction g_apfnA26E20Interp[NiAnimationKey::NUMKEYTYPES];
 
 // @fnv 0x00a4e130
 bool TransformDataOperations::CompareTransformData(NiObject* pkObject)
@@ -408,7 +413,7 @@ bool TransformDataOperations::CompareTransformData(NiObject* pkObject)
         m_ucScaleSize != pkData->m_ucScaleSize)
         return false;
 
-    NiAnimKeyEqualFunction pfnKeyEqual = DAT_011f3b10[m_eRotationKeyType];
+    NiAnimKeyEqualFunction pfnKeyEqual = g_apfnRotKeyEqual[m_eRotationKeyType];
     unsigned int i;
     for (i = 0; i < m_usNumRotKeys; i++)
     {
@@ -418,7 +423,7 @@ bool TransformDataOperations::CompareTransformData(NiObject* pkObject)
             return false;
     }
 
-    pfnKeyEqual = DAT_011f3af8[m_ePosType];
+    pfnKeyEqual = g_apfnPosKeyEqual[m_ePosType];
     for (i = 0; i < m_usNumPosKeys; i++)
     {
         char* pKeyB = (char*)pkData->m_pkPositionKeys + i * m_ucPosSize;
@@ -427,7 +432,7 @@ bool TransformDataOperations::CompareTransformData(NiObject* pkObject)
             return false;
     }
 
-    pfnKeyEqual = DAT_011f3ae0[m_eScaleType];
+    pfnKeyEqual = g_apfnA26E20Interp[m_eScaleType];
     for (i = 0; i < m_usNumScaleKeys; i++)
     {
         char* pKeyB = (char*)pkData->m_pkScaleKeyArray + i * m_ucScaleSize;
@@ -515,12 +520,13 @@ template <class T> inline void SaveAnimationValue(NiStream& stream, const T& val
 typedef void(__cdecl* RotationSave)(NiStream&, TimedRotationKey*, unsigned int);
 typedef void(__cdecl* PositionSave)(NiStream&, PositionKeyInterpolator*, unsigned int);
 typedef void(__cdecl* ScaleSave)(NiStream&, TimedAnimationKey*, unsigned int);
-extern RotationSave g_011f3a80[];
-extern PositionSave g_011f3a68[];
-extern ScaleSave g_011f3a50[];
+extern RotationSave g_apfnRotKeyStreamLink[];
+extern PositionSave g_apfnSavePosKeys[];
+extern ScaleSave g_apfnA26E20Delete[];
 
 // Saves the transform data's rotation, position and scale key counts and key arrays to the stream via the per-type save function tables.
 // @fnv 0x00a4e810
+// src: XBOX_RETAIL_PDB 0x00a4e810
 // pdb: NiTransformData::SaveBinary | NiTransformData.obj | retail, object-file gap fill, high
 // pdb params: stream
 // pdb locals: uiNumKeys, sf
@@ -533,7 +539,7 @@ void TransformDataOperations::SaveTransformData(NiStream& stream)
     {
         SaveAnimationValue(stream, m_eRotationKeyType);
         count = m_usNumRotKeys;
-        g_011f3a80[m_eRotationKeyType](stream, m_pkRotationKeys, count);
+        g_apfnRotKeyStreamLink[m_eRotationKeyType](stream, m_pkRotationKeys, count);
     }
     count = m_usNumPosKeys;
     SaveAnimationValue(stream, count);
@@ -541,7 +547,7 @@ void TransformDataOperations::SaveTransformData(NiStream& stream)
     {
         SaveAnimationValue(stream, m_ePosType);
         count = m_usNumPosKeys;
-        g_011f3a68[m_ePosType](stream, m_pkPositionKeys, count);
+        g_apfnSavePosKeys[m_ePosType](stream, m_pkPositionKeys, count);
     }
     count = m_usNumScaleKeys;
     SaveAnimationValue(stream, count);
@@ -549,22 +555,23 @@ void TransformDataOperations::SaveTransformData(NiStream& stream)
     {
         SaveAnimationValue(stream, m_eScaleType);
         count = m_usNumScaleKeys;
-        g_011f3a50[m_eScaleType](stream, m_pkScaleKeyArray, count);
+        g_apfnA26E20Delete[m_eScaleType](stream, m_pkScaleKeyArray, count);
     }
 }
 
-extern void FUN_00a57630();
+extern void NiFloatInterpController_LinkObject();
 
 // @fnv 0x00a4eaf0
-// src: XBOX_PDB 0x00a4eaf0
+// src: XBOX_DEBUG_PDB 0x00a4eaf0
 // pdb: NiFloatsExtraDataPoint3Controller::LinkObject | NiFloatsExtraDataPoint3Controller.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiFloatsExtraDataPoint3Controller_LinkObject()
 {
-    FUN_00a57630();
+    NiFloatInterpController_LinkObject();
 }
 
 // @fnv 0x00a4eb00
+// src: XBOX_RETAIL_PDB 0x00a4eb00
 // pdb: NiTransformData::~NiTransformData | NiTransformData.obj | retail, upstream name already matches, high
 // pdb locals: pfnPosDeleteFunc, pfnScaleDeleteFunc
 bool __fastcall RegisterPoint3Controller(NiFloatsExtraDataPoint3Controller* controller, int, NiStream& stream)
@@ -579,16 +586,16 @@ template <class T> inline void TransformDataReadEnum(NiStream& stream, T& value)
     value = static_cast<T>(serialized);
 }
 extern TimedRotationKey*(__cdecl* g_apfnCreateKey[])(NiStream&, unsigned int);
-extern PositionKeyInterpolator*(__cdecl* DAT_011f3dc8[])(NiStream&, unsigned int);
-extern TimedAnimationKey*(__cdecl* DAT_011f3db0[])(NiStream&, unsigned int);
+extern PositionKeyInterpolator*(__cdecl* g_apfnCreatePosKeys[])(NiStream&, unsigned int);
+extern TimedAnimationKey*(__cdecl* g_apfnA26E20Create[])(NiStream&, unsigned int);
 extern void(__cdecl* g_apfnFillDerived[])(TimedRotationKey*, unsigned int, unsigned char);
-extern void(__cdecl* DAT_011f3798[])(PositionKeyInterpolator*, unsigned int, unsigned char);
-extern void(__cdecl* DAT_011f3780[])(TimedAnimationKey*, unsigned int, unsigned char);
+extern void(__cdecl* g_apfnFillPosKeyDerivedValues[])(PositionKeyInterpolator*, unsigned int, unsigned char);
+extern void(__cdecl* g_apfnA26E20IsPosed[])(TimedAnimationKey*, unsigned int, unsigned char);
 typedef TimedRotationKey*(__cdecl* RotCreateFunction)(NiStream&, unsigned int);
 typedef void(__cdecl* RotLoadFunction)(TimedRotationKey*, unsigned int, unsigned char);
 inline unsigned char GetRotKeySize(NiAnimationKey::KeyType type)
 {
-    return DAT_011f3764[type];
+    return g_aucRotKeySizes[type];
 }
 inline RotCreateFunction GetRotCreateFunction(NiAnimationKey::KeyType type)
 {
@@ -602,34 +609,35 @@ typedef PositionKeyInterpolator*(__cdecl* PosCreateFunction)(NiStream&, unsigned
 typedef void(__cdecl* PosLoadFunction)(PositionKeyInterpolator*, unsigned int, unsigned char);
 inline unsigned char GetPosKeySize(NiAnimationKey::KeyType type)
 {
-    return DAT_011f375e[type];
+    return g_aucPosKeySizeTable[type];
 }
 inline PosCreateFunction GetPosCreateFunction(NiAnimationKey::KeyType type)
 {
-    return DAT_011f3dc8[type];
+    return g_apfnCreatePosKeys[type];
 }
 inline PosLoadFunction GetPosLoadFunction(NiAnimationKey::KeyType type)
 {
-    return DAT_011f3798[type];
+    return g_apfnFillPosKeyDerivedValues[type];
 }
 typedef TimedAnimationKey*(__cdecl* ScaleCreateFunction)(NiStream&, unsigned int);
 typedef void(__cdecl* ScaleLoadFunction)(TimedAnimationKey*, unsigned int, unsigned char);
 inline unsigned char GetScaleKeySize(NiAnimationKey::KeyType type)
 {
-    return DAT_011f3758[type];
+    return g_aucAnimationKeySizeTable[type];
 }
 inline ScaleCreateFunction GetScaleCreateFunction(NiAnimationKey::KeyType type)
 {
-    return DAT_011f3db0[type];
+    return g_apfnA26E20Create[type];
 }
 inline ScaleLoadFunction GetScaleLoadFunction(NiAnimationKey::KeyType type)
 {
-    return DAT_011f3780[type];
+    return g_apfnA26E20IsPosed[type];
 }
 void __cdecl Object_DoNothing(const char* message);
 
 // Reads rotation, position, and scale key data from a NiStream, creating and loading each key set via type-specific factory and load functions.
 // @fnv 0x00a4e5d0
+// src: XBOX_RETAIL_PDB 0x00a4e5d0
 // pdb: NiTransformData::LoadBinary | NiTransformData.obj | retail, string-set bridge, high
 // pdb params: stream
 // pdb locals: uiNumKeys, cf, eRotType, ucSize, pkRotKeys, derived, pkPosKeys, ePosType, eScaleType, pkScaleKeys

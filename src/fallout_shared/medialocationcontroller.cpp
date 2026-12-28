@@ -15,6 +15,7 @@ int __cdecl Warning(const char* apFormat, ...);
 extern TESDataHandler* g_dataHandler;
 
 // @fnv 0x005974f0
+// src: XBOX_RETAIL_PDB 0x005974f0
 // pdb: MediaLocationController::InitializeData | MediaLocationController.obj | retail, vtable slot, high
 void MediaLocationController::ResetFormData()
 {
@@ -36,6 +37,7 @@ void MediaLocationController::ResetFormData()
 
 // Removes all entries from the six member containers of MediaLocationController.
 // @fnv 0x005975b0
+// src: XBOX_RETAIL_PDB 0x005975b0
 // pdb: MediaLocationController::ClearData | MediaLocationController.obj | retail, upstream name already matches, high
 void MediaLocationController::ClearData()
 {
@@ -48,6 +50,7 @@ void MediaLocationController::ClearData()
 }
 
 // @fnv 0x005977d0
+// src: XBOX_DEBUG_PDB 0x005977d0
 // pdb: MediaSet::MediaLayer::MediaLayer | MediaSet.obj | debug, object-file gap fill, medium; the default constructor; 0x00599780 is the copy constructor
 MediaSetEntry::MediaSetEntry()
 {
@@ -57,6 +60,7 @@ MediaSetEntry::MediaSetEntry()
 }
 
 // @fnv 0x005962e0
+// src: XBOX_RETAIL_PDB 0x005962e0
 // pdb: MediaLocationController::InitItem | MediaLocationController.obj | retail, string-set bridge, high
 // pdb locals: temp
 void MediaLocationController::InitItem()
@@ -117,6 +121,7 @@ void MediaLocationController::InitItemList(BSSimpleList<MediaSet*>* plist)
 }
 
 // @fnv 0x005963d0
+// src: XBOX_RETAIL_PDB 0x005963d0
 // pdb: MediaLocationController::Load | MediaLocationController.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: itempint, chunkid, pMessage
@@ -244,6 +249,7 @@ MediaSet* MediaLocationController::GetRandomListItem(BSSimpleList<MediaSet*>* li
     return pResult;
 }
 // @fnv 0x00595600
+// src: XBOX_RETAIL_PDB 0x00595600
 // pdb: MediaLocationController::Update | MediaLocationController.obj | retail, upstream name already matches, high
 // pdb params: abInCombat
 // pdb locals: pNearList, bFoundHostile, bFoundFaction, cLayer, XYDist, fPlayerRadius, bChangeTension, pnAudioMarker, radius, bChangeCombat, eReaction, Loc, bChangeDead, bChangeDay, bChangeReaction, ticks, bLastFoundFactionActors, Dist, pact
@@ -270,13 +276,13 @@ bool MediaLocationController::Update(bool abInCombat)
     if (!g_thePlayer && g_thePlayer->GetMusicMarkerReference() &&
         g_thePlayer->GetMusicMarkerReference()->m_pMarkerReference)
         return false;
-    if (DAT_011dd374 != this)
+    if (g_pActiveMediaLocationController != this)
     {
         if (pCurrentMediaSet)
             pCurrentMediaSet->Reset();
         pCurrentMediaSet = 0;
     }
-    DAT_011dd374 = this;
+    g_pActiveMediaLocationController = this;
     a = BSAudio::GetSingleton()->GetSynchTime();
     if (!bIsActive)
     {
@@ -406,7 +412,7 @@ bool MediaLocationController::Update(bool abInCombat)
             pCurrentMediaSet->Reset();
             pCurrentMediaSet = 0;
         }
-        if (!DAT_011dd378)
+        if (!g_pActiveMediaSet)
             pCurrentMediaSet = GetRandomListItem(&lBattleList);
     }
     if (!bIsActive && pCurrentMediaSet)
@@ -414,73 +420,73 @@ bool MediaLocationController::Update(bool abInCombat)
     if (bIsActive)
         uiLocationDelay = static_cast<unsigned int>(a + fLocationDelay * 1000.0);
     if (!bIsActive && fCurrentPlayerRadius > 1.0)
-        DAT_011dd374 = 0;
+        g_pActiveMediaLocationController = 0;
     return bIsActive;
 }
 
-struct FUN_00595c80_shell : public NiPoint3
+struct GetSquaredXYLength_Class : public NiPoint3
 {
     float GetSquaredXYLength();
 };
 
 // Returns the sum of the squared x and y components of this NiPoint3.
 // @fnv 0x00595c80
-float FUN_00595c80_shell::GetSquaredXYLength()
+float GetSquaredXYLength_Class::GetSquaredXYLength()
 {
     return x * x + y * y;
 }
 
-struct FUN_00595cf0_shell : public MediaLocationController
+struct GetDeadRep_Class : public MediaLocationController
 {
     int MediaLocationController_GetDeadRep();
 };
 
 // @fnv 0x00595cf0
 // src: COMMUNITY 0x00595cf0
-int FUN_00595cf0_shell::MediaLocationController_GetDeadRep()
+int GetDeadRep_Class::MediaLocationController_GetDeadRep()
 {
     return *(unsigned int*)((char*)this + 0x6c) & 0xf;
 }
 
-struct FUN_00595d10_shell : public PlayerCharacter
+struct PlayerCharacter_GetCompassTargets_Class : public PlayerCharacter
 {
     void* PlayerCharacter_GetCompassTargets();
 };
 
 // @fnv 0x00595d10
 // src: COMMUNITY 0x00595d10
-void* FUN_00595d10_shell::PlayerCharacter_GetCompassTargets()
+void* PlayerCharacter_GetCompassTargets_Class::PlayerCharacter_GetCompassTargets()
 {
     return *(void**)((char*)this + 0xd48);
 }
 
-struct FUN_00595e80_shell : public MediaLocationController
+struct MediaLocationController_GetDefaultTime_Class : public MediaLocationController
 {
     bool MediaLocationController_GetDefaultTime();
 };
 
 // @fnv 0x00595e80
 // src: COMMUNITY 0x00595e80
-bool FUN_00595e80_shell::MediaLocationController_GetDefaultTime()
+bool MediaLocationController_GetDefaultTime_Class::MediaLocationController_GetDefaultTime()
 {
     if ((*(int*)((char*)this + 0x6c) >> 6) & 1)
         return true;
     return false;
 }
 
-extern float DAT_011ca9e8;
+extern float g_fSunriseBegin;
 
 // @fnv 0x00595ea0
-// src: COMMUNITY 0x00595ea0
+// src: XBOX_DEBUG_PDB 0x00595ea0
 // pdb: Sky::GetSunriseBegin | MediaLocationController.obj | debug, upstream name already matches, high
 float __fastcall Sky_GetSunriseBegin(char* apThis)
 {
     if ((*(unsigned int*)(apThis + 0x118) & 0x100) && *(TESClimate**)(apThis + 0xc))
     {
-        DAT_011ca9e8 = (double)(*(TESClimate**)(apThis + 0xc))->GetTransTime(0) / 6.0;
+        g_fSunriseBegin = (double)(*(TESClimate**)(apThis + 0xc))->GetTransTime(0) / 6.0;
         *(unsigned int*)(apThis + 0x118) &= ~0x100u;
     }
-    return DAT_011ca9e8;
+    return g_fSunriseBegin;
 }
 
 // Returns the indexed time setting when the index is in [0,4), otherwise returns 0.
@@ -508,7 +514,7 @@ class SkyTextureManager;
 class Stars;
 class Sun;
 struct TESWeather;
-namespace fnv_00595f50 {
+namespace fnv_GetSunriseEnd {
 struct BSFogProperty;
 struct blob12
 {
@@ -519,43 +525,43 @@ struct blob16
     char b[16];
 };
 
-extern float DAT_011ca9ec;
+extern float g_fSunriseEnd;
 
 // @fnv 0x00595f50
-// src: COMMUNITY 0x00595f50
+// src: XBOX_DEBUG_PDB 0x00595f50
 // pdb: Sky::GetSunriseEnd | MediaLocationController.obj | debug, upstream name already matches, high
 float __fastcall Sky_GetSunriseEnd(Sky* pThis)
 {
     if ((*(unsigned int*)((char*)pThis + 0x118) & 0x200) && *(TESClimate**)((char*)pThis + 0xc))
     {
-        DAT_011ca9ec = (*(TESClimate**)((char*)pThis + 0xc))->GetTransTime(1) / 6.0;
+        g_fSunriseEnd = (*(TESClimate**)((char*)pThis + 0xc))->GetTransTime(1) / 6.0;
         *(unsigned int*)((char*)pThis + 0x118) &= ~0x200;
     }
-    return DAT_011ca9ec;
+    return g_fSunriseEnd;
 }
-}  // namespace fnv_00595f50
+}  // namespace fnv_GetSunriseEnd
 
-namespace fnv_00595fc0 {
-extern float DAT_011ca9f0;
+namespace fnv_GetSunsetBegin {
+extern float g_fSunsetBegin;
 
-// If the 0x400 flag is set and a TESClimate is present, stores its value for index 2 divided by 6.0 in DAT_011ca9f0 and clears the flag; returns DAT_011ca9f0.
+// If the 0x400 flag is set and a TESClimate is present, stores its value for index 2 divided by 6.0 in g_fSunsetBegin and clears the flag; returns g_fSunsetBegin.
 // @fnv 0x00595fc0
-// src: COMMUNITY 0x00595fc0
+// src: XBOX_DEBUG_PDB 0x00595fc0
 // pdb: Sky::GetSunsetBegin | MediaLocationController.obj | debug, upstream name already matches, high
 float __fastcall Sky_GetSunsetBegin(char* pThis)
 {
     if ((*(unsigned int*)(pThis + 0x118) & 0x400) && *(TESClimate**)(pThis + 0xc))
     {
-        DAT_011ca9f0 = (float)((*(TESClimate**)(pThis + 0xc))->GetTransTime(2) / 6.0);
+        g_fSunsetBegin = (float)((*(TESClimate**)(pThis + 0xc))->GetTransTime(2) / 6.0);
         *(unsigned int*)(pThis + 0x118) &= ~0x400;
     }
-    return DAT_011ca9f0;
+    return g_fSunsetBegin;
 }
-}  // namespace fnv_00595fc0
+}  // namespace fnv_GetSunsetBegin
 
-extern double DAT_01034208;
-extern float DAT_011ca9f4;
-struct FUN_00596030_cls
+extern double kDouble_6;
+extern float g_fSunsetEnd;
+struct Sky_View
 {
     int pad0[3];
     TESClimate* inner;
@@ -564,16 +570,16 @@ struct FUN_00596030_cls
     float Sky_GetSunsetEnd();
 };
 // @fnv 0x00596030
-// src: COMMUNITY 0x00596030
+// src: XBOX_DEBUG_PDB 0x00596030
 // pdb: Sky::GetSunsetEnd | MediaLocationController.obj | debug, upstream name already matches, high
-float FUN_00596030_cls::Sky_GetSunsetEnd()
+float Sky_View::Sky_GetSunsetEnd()
 {
     if ((flags & 0x800) && inner)
     {
-        DAT_011ca9f4 = (float)(inner->GetTransTime(3) / DAT_01034208);
+        g_fSunsetEnd = (float)(inner->GetTransTime(3) / kDouble_6);
         flags &= ~0x800u;
     }
-    return DAT_011ca9f4;
+    return g_fSunsetEnd;
 }
 
 // @fnv 0x00966a20
@@ -582,7 +588,7 @@ float __fastcall GetFieldEC(const char* pThis)
     return *(const float*)(pThis + 0xec);
 }
 
-struct FUN_00595cb0_shell
+struct Reset_Class
 {
     unsigned char m_0x00;
     unsigned char m_0x01;
@@ -639,7 +645,7 @@ struct FUN_00595cb0_shell
 
 // Clears the fields at offsets 0x28 and 0x30 through 0x34, setting them all to zero.
 // @fnv 0x00595cb0
-void FUN_00595cb0_shell::ResetState()
+void Reset_Class::ResetState()
 {
     m_0x30 = 0;
     m_0x28 = 0;
@@ -650,17 +656,17 @@ void FUN_00595cb0_shell::ResetState()
 }
 
 void _Deallocate(void*);
-struct Stub00595530
+struct DestroyIfFlagged_Class
 {
-    void FUN_005960a0();
+    void MediaLocationController_View();
     void* DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_005960a0, deallocates this when flags has bit 0 set, and returns this.
+// Calls MediaLocationController_View, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00595530
 // pdb: MediaLocationController::`scalar deleting destructor' | MediaLocationController.obj | retail, vtable slot, high
-void* Stub00595530::DestroyIfFlagged(unsigned int flags)
+void* DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    this->FUN_005960a0();
+    this->MediaLocationController_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -683,7 +689,7 @@ class MLCFullName_cls : public TESFullName
     virtual ~MLCFullName_cls();
 };
 
-class FUN_005960a0 : public FormStub_cls, public MLCFullName_cls
+class MediaLocationController_View : public FormStub_cls, public MLCFullName_cls
 {
   public:
     unsigned int unk24;
@@ -715,7 +721,7 @@ class FUN_005960a0 : public FormStub_cls, public MLCFullName_cls
     BSSimpleList<MediaSet*> m_kMediaSetList4;
     BSSimpleList<MediaSet*> m_kMediaSetList5;
     BSSimpleList<MediaSet*> m_kMediaSetList6;
-    virtual ~FUN_005960a0();
+    virtual ~MediaLocationController_View();
 };
 
 FormStub_cls::~FormStub_cls()
@@ -725,8 +731,9 @@ MLCFullName_cls::~MLCFullName_cls()
 {}
 
 // @fnv 0x005960a0
+// src: XBOX_RETAIL_PDB 0x005960a0
 // pdb: MediaLocationController::~MediaLocationController | MediaLocationController.obj | retail, object-file run extension, high
-FUN_005960a0::~FUN_005960a0()
+MediaLocationController_View::~MediaLocationController_View()
 {}
 
 struct MLCFormSaver
@@ -737,15 +744,15 @@ struct MLCFormSaver
 
 struct MLCFullNameSaver : public TESFullName
 {
-    void Save_00487010();
+    void SaveName_00487010();
 };
 
 struct MLCFormID
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 
-void __cdecl TESForm_AddChunk_00485910(unsigned int auiChunkID, unsigned int auiValue);
+void __cdecl AddChunk_00485910(unsigned int auiChunkID, unsigned int auiValue);
 void __cdecl SaveChunkFloat(unsigned int auiChunkID, float afValue);
 
 struct MLCSaver : public TESForm, public MLCFullNameSaver
@@ -787,18 +794,19 @@ struct MLCSaver : public TESForm, public MLCFullNameSaver
 
 // Writes the form's flags, float fields, media-set form IDs and faction form ID as chunks, then finishes the form save.
 // @fnv 0x00596790
+// src: XBOX_RETAIL_PDB 0x00596790
 // pdb: MediaLocationController::Save | MediaLocationController.obj | retail, vtable slot, high
 // pdb locals: pList, pSet, tempint
 void MLCSaver::SaveToStream()
 {
     ((MLCFormSaver*)this)->BeginFormRecord();
-    MLCFullNameSaver::Save_00487010();
-    TESForm_AddChunk_00485910(CHUNK_ID_NAM1_ID, (unsigned int)iFlags);
+    MLCFullNameSaver::SaveName_00487010();
+    AddChunk_00485910(CHUNK_ID_NAM1_ID, (unsigned int)iFlags);
     SaveChunkFloat(CHUNK_ID_NAM2_ID, m_fLowerWeightThreshold);
     SaveChunkFloat(CHUNK_ID_NAM3_ID, m_fUpperWeightThreshold);
     SaveChunkFloat(CHUNK_ID_NAM4_ID, m_fUpdateInterval);
-    TESForm_AddChunk_00485910(CHUNK_ID_NAM5_ID, m_uiShortDelay);
-    TESForm_AddChunk_00485910(CHUNK_ID_NAM6_ID, m_uiLongDelay);
+    AddChunk_00485910(CHUNK_ID_NAM5_ID, m_uiShortDelay);
+    AddChunk_00485910(CHUNK_ID_NAM6_ID, m_uiLongDelay);
     SaveChunkFloat(CHUNK_ID_NAM7_ID, m_fMediaSelectionValue);
 
     BSSimpleList<MediaSet*>* pIter = &m_kMediaSetList1;
@@ -807,8 +815,8 @@ void MLCSaver::SaveToStream()
         MediaSet* pMediaSet;
         while (pIter && (pMediaSet = pIter->GetItem()) != 0)
         {
-            unsigned int auiFormId = ((MLCFormID*)pMediaSet)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910(CHUNK_ID_HNAM_ID, auiFormId);
+            unsigned int auiFormId = ((MLCFormID*)pMediaSet)->GetFormID_0084e3a0_2();
+            AddChunk_00485910(CHUNK_ID_HNAM_ID, auiFormId);
             pIter = pIter->GetNext();
         }
     }
@@ -818,8 +826,8 @@ void MLCSaver::SaveToStream()
         MediaSet* pMediaSet;
         while (pIter && (pMediaSet = pIter->GetItem()) != 0)
         {
-            unsigned int auiFormId = ((MLCFormID*)pMediaSet)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910(CHUNK_ID_ZNAM_ID, auiFormId);
+            unsigned int auiFormId = ((MLCFormID*)pMediaSet)->GetFormID_0084e3a0_2();
+            AddChunk_00485910(CHUNK_ID_ZNAM_ID, auiFormId);
             pIter = pIter->GetNext();
         }
     }
@@ -829,8 +837,8 @@ void MLCSaver::SaveToStream()
         MediaSet* pMediaSet;
         while (pIter && (pMediaSet = pIter->GetItem()) != 0)
         {
-            unsigned int auiFormId = ((MLCFormID*)pMediaSet)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910(CHUNK_ID_XNAM_ID, auiFormId);
+            unsigned int auiFormId = ((MLCFormID*)pMediaSet)->GetFormID_0084e3a0_2();
+            AddChunk_00485910(CHUNK_ID_XNAM_ID, auiFormId);
             pIter = pIter->GetNext();
         }
     }
@@ -840,8 +848,8 @@ void MLCSaver::SaveToStream()
         MediaSet* pMediaSet;
         while (pIter && (pMediaSet = pIter->GetItem()) != 0)
         {
-            unsigned int auiFormId = ((MLCFormID*)pMediaSet)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910(CHUNK_ID_YNAM_ID, auiFormId);
+            unsigned int auiFormId = ((MLCFormID*)pMediaSet)->GetFormID_0084e3a0_2();
+            AddChunk_00485910(CHUNK_ID_YNAM_ID, auiFormId);
             pIter = pIter->GetNext();
         }
     }
@@ -851,8 +859,8 @@ void MLCSaver::SaveToStream()
         MediaSet* pMediaSet;
         while (pIter && (pMediaSet = pIter->GetItem()) != 0)
         {
-            unsigned int auiFormId = ((MLCFormID*)pMediaSet)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910(CHUNK_ID_LNAM_ID, auiFormId);
+            unsigned int auiFormId = ((MLCFormID*)pMediaSet)->GetFormID_0084e3a0_2();
+            AddChunk_00485910(CHUNK_ID_LNAM_ID, auiFormId);
             pIter = pIter->GetNext();
         }
     }
@@ -862,39 +870,39 @@ void MLCSaver::SaveToStream()
         MediaSet* pMediaSet;
         while (pIter && (pMediaSet = pIter->GetItem()) != 0)
         {
-            unsigned int auiFormId = ((MLCFormID*)pMediaSet)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-            TESForm_AddChunk_00485910(CHUNK_ID_GNAM_ID, auiFormId);
+            unsigned int auiFormId = ((MLCFormID*)pMediaSet)->GetFormID_0084e3a0_2();
+            AddChunk_00485910(CHUNK_ID_GNAM_ID, auiFormId);
             pIter = pIter->GetNext();
         }
     }
     if (pFaction)
     {
-        unsigned int auiFormId = ((MLCFormID*)pFaction)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e52, auiFormId);
+        unsigned int auiFormId = ((MLCFormID*)pFaction)->GetFormID_0084e3a0_2();
+        AddChunk_00485910(0x4d414e52, auiFormId);
     }
-    TESForm_AddChunk_00485910(CHUNK_ID_FNAM_ID, (unsigned int)m_eRequiredFightReaction);
+    AddChunk_00485910(CHUNK_ID_FNAM_ID, (unsigned int)m_eRequiredFightReaction);
     ((MLCFormSaver*)this)->FinishFormRecord();
 }
 
 struct ListOps
 {
-    int FUN_005ae380();
+    int srand_005ae380();
 };
 struct FormOps
 {
     bool TESForm_CompareAllComponents(TESForm* apCompare);
 };
-struct FUN_00596d70_shell : public MediaLocationController
+struct Compare_Class : public MediaLocationController
 {
     bool MediaLocationController_Compare(TESForm* apCompare);
 };
 // Compares this MediaLocationController with apForm: returns true if apForm is not one, or if any flag, faction, field or media list differs; false if all match.
 // @fnv 0x00596d70
-// src: XBOX_PDB 0x00596d70
+// src: XBOX_RETAIL_PDB 0x00596d70
 // pdb: MediaLocationController::Compare | MediaLocationController.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp, tList, bFound, tListc
-bool FUN_00596d70_shell::MediaLocationController_Compare(TESForm* apCompare)
+bool Compare_Class::MediaLocationController_Compare(TESForm* apCompare)
 {
     MediaLocationController* pOther = dynamic_cast<MediaLocationController*>(apCompare);
     if (!pOther)
@@ -922,8 +930,8 @@ bool FUN_00596d70_shell::MediaLocationController_Compare(TESForm* apCompare)
     if (reinterpret_cast<FormOps*>(this)->TESForm_CompareAllComponents(pOther))
         return true;
     if (pOther->lConditionalNeutralList.GetItem() && lConditionalNeutralList.GetItem() &&
-        reinterpret_cast<ListOps*>(&pOther->lConditionalNeutralList)->FUN_005ae380() ==
-            reinterpret_cast<ListOps*>(&lConditionalNeutralList)->FUN_005ae380())
+        reinterpret_cast<ListOps*>(&pOther->lConditionalNeutralList)->srand_005ae380() ==
+            reinterpret_cast<ListOps*>(&lConditionalNeutralList)->srand_005ae380())
     {
         BSSimpleList<MediaSet*>* pIter = &lConditionalNeutralList;
         while (pIter && pIter->GetItem())
@@ -950,8 +958,8 @@ bool FUN_00596d70_shell::MediaLocationController_Compare(TESForm* apCompare)
         return true;
     }
     if (pOther->lConditionalAllyList.GetItem() && lConditionalAllyList.GetItem() &&
-        reinterpret_cast<ListOps*>(&pOther->lConditionalAllyList)->FUN_005ae380() ==
-            reinterpret_cast<ListOps*>(&lConditionalAllyList)->FUN_005ae380())
+        reinterpret_cast<ListOps*>(&pOther->lConditionalAllyList)->srand_005ae380() ==
+            reinterpret_cast<ListOps*>(&lConditionalAllyList)->srand_005ae380())
     {
         BSSimpleList<MediaSet*>* pIter = &lConditionalAllyList;
         while (pIter && pIter->GetItem())
@@ -978,8 +986,8 @@ bool FUN_00596d70_shell::MediaLocationController_Compare(TESForm* apCompare)
         return true;
     }
     if (pOther->lConditionalFriendList.GetItem() && lConditionalFriendList.GetItem() &&
-        reinterpret_cast<ListOps*>(&pOther->lConditionalFriendList)->FUN_005ae380() ==
-            reinterpret_cast<ListOps*>(&lConditionalFriendList)->FUN_005ae380())
+        reinterpret_cast<ListOps*>(&pOther->lConditionalFriendList)->srand_005ae380() ==
+            reinterpret_cast<ListOps*>(&lConditionalFriendList)->srand_005ae380())
     {
         BSSimpleList<MediaSet*>* pIter = &lConditionalFriendList;
         while (pIter && pIter->GetItem())
@@ -1006,8 +1014,8 @@ bool FUN_00596d70_shell::MediaLocationController_Compare(TESForm* apCompare)
         return true;
     }
     if (pOther->lConditionalEnemyList.GetItem() && lConditionalEnemyList.GetItem() &&
-        reinterpret_cast<ListOps*>(&pOther->lConditionalEnemyList)->FUN_005ae380() ==
-            reinterpret_cast<ListOps*>(&lConditionalEnemyList)->FUN_005ae380())
+        reinterpret_cast<ListOps*>(&pOther->lConditionalEnemyList)->srand_005ae380() ==
+            reinterpret_cast<ListOps*>(&lConditionalEnemyList)->srand_005ae380())
     {
         BSSimpleList<MediaSet*>* pIter = &lConditionalEnemyList;
         while (pIter && pIter->GetItem())
@@ -1034,8 +1042,8 @@ bool FUN_00596d70_shell::MediaLocationController_Compare(TESForm* apCompare)
         return true;
     }
     if (pOther->lLocationList.GetItem() && lLocationList.GetItem() &&
-        reinterpret_cast<ListOps*>(&pOther->lLocationList)->FUN_005ae380() ==
-            reinterpret_cast<ListOps*>(&lLocationList)->FUN_005ae380())
+        reinterpret_cast<ListOps*>(&pOther->lLocationList)->srand_005ae380() ==
+            reinterpret_cast<ListOps*>(&lLocationList)->srand_005ae380())
     {
         BSSimpleList<MediaSet*>* pIter = &lLocationList;
         while (pIter && pIter->GetItem())
@@ -1062,8 +1070,8 @@ bool FUN_00596d70_shell::MediaLocationController_Compare(TESForm* apCompare)
         return true;
     }
     if (pOther->lBattleList.GetItem() && lBattleList.GetItem() &&
-        reinterpret_cast<ListOps*>(&pOther->lBattleList)->FUN_005ae380() ==
-            reinterpret_cast<ListOps*>(&lBattleList)->FUN_005ae380())
+        reinterpret_cast<ListOps*>(&pOther->lBattleList)->srand_005ae380() ==
+            reinterpret_cast<ListOps*>(&lBattleList)->srand_005ae380())
     {
         BSSimpleList<MediaSet*>* pIter = &lBattleList;
         while (pIter && pIter->GetItem())
@@ -1100,10 +1108,10 @@ struct ObjT
 };
 struct GlobT
 {
-    ObjT* FUN_008d8520();
+    ObjT* BSShaderNoLightingProperty_GetBaseTexture();
 };
-extern GlobT* DAT_011dea10;
-extern double DAT_01034200;
+extern GlobT* g_TES_011dea10;
+extern double kDouble_0p09375;
 float __fastcall Sky_GetSunriseBegin(char* apThis);
 float __fastcall GetFieldEC(const char* pThis);
 
@@ -1151,7 +1159,7 @@ struct ThisT
 bool ThisT::IsWithinRange()
 {
     ObjT* p;
-    p = DAT_011dea10->FUN_008d8520();
+    p = g_TES_011dea10->BSShaderNoLightingProperty_GetBaseTexture();
     if (MediaLocationController_GetDefaultTime())
     {
         return (p != 0) ? (((Sky_GetSunriseBegin((char*)p) + p->Sky_GetSunriseEnd()) / 2.0 <= GetFieldEC((const char*)p)) &&
@@ -1160,8 +1168,8 @@ bool ThisT::IsWithinRange()
     }
     else
     {
-        return (p != 0) ? (((double)m_uiShortDelay * DAT_01034200 <= GetFieldEC((const char*)p)) &&
-                           (GetFieldEC((const char*)p) <= (double)m_uiLongDelay * DAT_01034200))
+        return (p != 0) ? (((double)m_uiShortDelay * kDouble_0p09375 <= GetFieldEC((const char*)p)) &&
+                           (GetFieldEC((const char*)p) <= (double)m_uiLongDelay * kDouble_0p09375))
                         : true;
     }
 }
@@ -1214,6 +1222,7 @@ struct ThisCls
 
 // Casts apForm to MediaLocationController, copies its scalar fields and faction/ref, and copies each of six MediaSet lists in reverse order.
 // @fnv 0x00596ac0
+// src: XBOX_RETAIL_PDB 0x00596ac0
 // pdb: MediaLocationController::Copy | MediaLocationController.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy, tList

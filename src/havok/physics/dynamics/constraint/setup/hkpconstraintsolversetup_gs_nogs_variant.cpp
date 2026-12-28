@@ -16,7 +16,7 @@ void __cdecl hkRigidMotionUtilApplyAccumulators(void* a0, void* a1, hkpVelocityA
 void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(void* collisionInput, hkpEntity** entityBatch, int numEntities);
 
 // @fnv 0x00d88580
-// src: COMMUNITY 0x00d88580
+// src: XBOX_RETAIL_PDB 0x00d88580
 // pdb: hkpConstraintSolverSetup::oneStepIntegrate | hkpConstraintSolverSetup.obj | retail, upstream name already matches, high
 // pdb params: si, info, accumulatorsBase, entities, numEntities
 // pdb locals: motion, accu, entity

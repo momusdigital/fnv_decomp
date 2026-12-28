@@ -10,16 +10,17 @@
 #include "../../../../../../../include/hkDisplayGeometry.h"
 #include "../../../../../../../include/hkProcessFactory.h"
 
-struct FUN_00d69a80
+struct DestroyRagdollDrawer_Class
 {
-    ~FUN_00d69a80();
+    ~DestroyRagdollDrawer_Class();
 };
 
 // Destructs the four hkDisplayGeometry members embedded at offsets 0x280, 0x1f0, 0x160 and 0xd0 of this object.
 // @fnv 0x00d69a80
+// src: GUESS 0x00d69a80 (confidence: medium)
 // pdb: hkpConstraintDrawer::hkpConstraintDrawer | hkpConstraintDrawer.obj | retail, call graph, low
 // pdb note: debug build links it to hkpPrismaticDrawer::hkpPrismaticDrawer
-FUN_00d69a80::~FUN_00d69a80()
+DestroyRagdollDrawer_Class::~DestroyRagdollDrawer_Class()
 {
     ((hkDisplayGeometry*)((char*)this + 0x280))->hkDisplayGeometry::~hkDisplayGeometry();
     ((hkDisplayGeometry*)((char*)this + 0x1f0))->hkDisplayGeometry::~hkDisplayGeometry();
@@ -91,7 +92,7 @@ class D698B0Base : public D698B0BaseA, public D698B0BaseB, public D698B0BaseC
 };
 
 // pdb: class hkpConstraintViewer, size 0x38, bases: hkpWorldViewerBase, hkpWorldPostSimulationListener, 1 members
-class hkpConstraintViewer : public D698B0Base, public D698B0Listener // src: EXE 0x010d2184 (vtable; old: FUN_00d698b0)
+class hkpConstraintViewer : public D698B0Base, public D698B0Listener // src: EXE 0x010d2184 (vtable; old: hkpConstraintViewer::hkpConstraintViewer)
 {
   public:
     hkpConstraintViewer(void* contexts);
@@ -101,6 +102,7 @@ class hkpConstraintViewer : public D698B0Base, public D698B0Listener // src: EXE
 
 // Base constructor then, if a world is set, registers this listener with every island in that world.
 // @fnv 0x00d698b0
+// src: XBOX_RETAIL_PDB 0x00d698b0
 // pdb: hkpConstraintViewer::hkpConstraintViewer | hkpConstraintViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
 hkpConstraintViewer::hkpConstraintViewer(void* contexts) : D698B0Base(contexts)
@@ -114,17 +116,17 @@ hkpConstraintViewer::hkpConstraintViewer(void* contexts) : D698B0Base(contexts)
 
 
 extern hkProcessFactory* hkProcessFactory_registerProcess;
-extern void* DAT_0126901c;
+extern void* g_iConstraintViewerTag_0126901c;
 void hkpConstraintViewer_create();
 // @fnv 0x00d69a00
 // src: XBOX_RETAIL_PDB 0x00d69a00
 // pdb: hkpConstraintViewer::registerViewer | hkpConstraintViewer.obj | retail, call graph, high
 void hkpConstraintViewer_registerViewer()
 {
-    DAT_0126901c = hkProcessFactory_registerProcess->RegisterProcess("Constraints", (void*)&hkpConstraintViewer_create);
+    g_iConstraintViewerTag_0126901c = hkProcessFactory_registerProcess->RegisterProcess("Constraints", (void*)&hkpConstraintViewer_create);
 }
 
-struct S_00d69a20_Base
+struct ConstructBallSocketDrawer_Base
 {
     int unk0;
     int unk4;
@@ -178,21 +180,22 @@ struct S_00d69a20_Base
     int unkC4;
     int unkC8;
     int unkCC;
-    S_00d69a20_Base();
+    ConstructBallSocketDrawer_Base();
 };
-struct S_00d69a20_Mem
+struct ConstructBallSocketDrawer_Mem
 {
     int unk0;
-    S_00d69a20_Mem();
+    ConstructBallSocketDrawer_Mem();
 };
-struct FUN_00d69a20 : S_00d69a20_Base
+struct ConstructBallSocketDrawer_Class : ConstructBallSocketDrawer_Base
 {
-    S_00d69a20_Mem unkD0;
-    FUN_00d69a20();
+    ConstructBallSocketDrawer_Mem unkD0;
+    ConstructBallSocketDrawer_Class();
 };
 // @fnv 0x00d69a20
+// src: GUESS 0x00d69a20 (confidence: low)
 // pdb: hkpBallSocketDrawer::hkpBallSocketDrawer | hkpConstraintViewer.obj | debug, object-file run extension, low
-FUN_00d69a20::FUN_00d69a20()
+ConstructBallSocketDrawer_Class::ConstructBallSocketDrawer_Class()
 {}
 
 struct SpawnedTarget
@@ -200,7 +203,7 @@ struct SpawnedTarget
     void hkpWorld_addWorldPostSimulationListener(void* worldListener);
 };
 
-struct FUN_00d69200_cls
+struct hkpPhysicsContextWorldListener
 {
     int unk00;
     int unk04;
@@ -211,13 +214,13 @@ struct FUN_00d69200_cls
     int unk18;
     int unk1C;
 
-    void ProcessAndTransformResult_00d69200(SpawnedTarget* target);
+    void worldAddedCallback(SpawnedTarget* target);
 };
 
-// Passes a pointer derived from this (this+8, or null when this-0x20 is null) to target->FUN_00c93920.
+// Passes a pointer derived from this (this+8, or null when this-0x20 is null) to target->addWorldPostSimulationListener.
 // @fnv 0x00d69200
-// src: GUESS 0x00d69200 (confidence: low)
-void FUN_00d69200_cls::ProcessAndTransformResult_00d69200(SpawnedTarget* target)
+// src: XBOX_RETAIL_PDB 0x00d69200
+void hkpPhysicsContextWorldListener::worldAddedCallback(SpawnedTarget* target)
 {
     target->hkpWorld_addWorldPostSimulationListener(((char*)this - 0x20) != 0 ? (char*)this + 8 : 0);
 }
@@ -227,7 +230,7 @@ struct Target
     void ClearValue(void* apArg);
 };
 
-struct FUN_00d69230_cls
+struct InvokeTargetWithSelfOffset_Class
 {
     int unk00;
     int unk04;
@@ -245,12 +248,12 @@ struct FUN_00d69230_cls
 // @fnv 0x00d69230
 // pdb: hkpConstraintViewer::operator new | hkpConstraintViewer.obj | debug, object-file run extension, low
 // pdb params: nbytes
-void FUN_00d69230_cls::InvokeTargetWithSelfOffset(Target* apTarget)
+void InvokeTargetWithSelfOffset_Class::InvokeTargetWithSelfOffset(Target* apTarget)
 {
     apTarget->ClearValue(((char*)this - 0x20) != 0 ? (char*)this + 8 : 0);
 }
 
-namespace fnv_00d69920 {
+namespace fnv_hkpConstraintViewer {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
 struct Target
@@ -320,18 +323,19 @@ struct SubObject
     {}
 };
 
-struct FUN_00d69920_cls : PrimaryBase, MidBase, TailBase, SubObject
+struct hkpConstraintViewer_View : PrimaryBase, MidBase, TailBase, SubObject
 {
     void* m_pData;
     int m_iField30;
     unsigned int m_uiObjectFlags;
 
-    ~FUN_00d69920_cls() throw();
+    ~hkpConstraintViewer_View() throw();
 };
 
 // @fnv 0x00d69920
+// src: XBOX_RETAIL_PDB 0x00d69920
 // pdb: hkpConstraintViewer::~hkpConstraintViewer | hkpConstraintViewer.obj | retail, object-file gap fill, high
-FUN_00d69920_cls::~FUN_00d69920_cls() throw()
+hkpConstraintViewer_View::~hkpConstraintViewer_View() throw()
 {
     if (m_pSharedOwner != 0)
     {
@@ -353,7 +357,7 @@ FUN_00d69920_cls::~FUN_00d69920_cls() throw()
     m_pData = 0;
     m_uiObjectFlags = 0x80000000u;
 }
-}  // namespace fnv_00d69920
+}  // namespace fnv_hkpConstraintViewer
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
@@ -368,7 +372,7 @@ struct SpawnedObject
 
 // Allocates a 0x38-byte object from the audio allocator, sets its size, initializes it from apSource, and returns a pointer offset by 8 on success.
 // @fnv 0x00d699c0
-// src: XBOX_RETAIL_PDB 0x00d699c0 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00d699c0
 // pdb: hkpConstraintViewer::create | hkpConstraintViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
 void* __cdecl hkpConstraintViewer_create(void* contexts)
@@ -387,7 +391,7 @@ void* __cdecl hkpConstraintViewer_create(void* contexts)
     return 0;
 }
 
-// FUN_00d69a40 (0x00d69a40, 56 bytes): the constructor of the display-geometry
+// ConstructRagdollDrawer_Class (0x00d69a40, 56 bytes): the constructor of the display-geometry
 // object.  It builds the base transform at +0x00, three hkDisplayCone members
 // at +0xd0 / +0x160 / +0x1f0 and one hkDisplayPlane member at +0x280, then
 // hands `this` back in EAX (the MSVC constructor convention).
@@ -396,58 +400,59 @@ void* __cdecl hkpConstraintViewer_create(void* contexts)
 // compiler neither zero-fills the members nor adds any code of its own: the
 // checker resolves the four call relocations against the original image.
 
-struct FUN_00d69a40_base
+struct ConstructRagdollDrawer_base
 {
     char _pad[0xd0];
-    FUN_00d69a40_base();
+    ConstructRagdollDrawer_base();
 };
 
-struct FUN_00d69a40_cone
+struct ConstructRagdollDrawer_cone
 {
     char _pad[0x90];
-    FUN_00d69a40_cone();
+    ConstructRagdollDrawer_cone();
 };
 
-struct FUN_00d69a40_plane
+struct ConstructRagdollDrawer_plane
 {
     char _pad[0xa0];
-    FUN_00d69a40_plane();
+    ConstructRagdollDrawer_plane();
 };
 
-struct FUN_00d69a40
+struct ConstructRagdollDrawer_Class
 {
-    FUN_00d69a40_base m00;
-    FUN_00d69a40_cone m0d0;
-    FUN_00d69a40_cone m160;
-    FUN_00d69a40_cone m1f0;
-    FUN_00d69a40_plane m280;
+    ConstructRagdollDrawer_base m00;
+    ConstructRagdollDrawer_cone m0d0;
+    ConstructRagdollDrawer_cone m160;
+    ConstructRagdollDrawer_cone m1f0;
+    ConstructRagdollDrawer_plane m280;
 
-    FUN_00d69a40();
+    ConstructRagdollDrawer_Class();
 };
 
 // Constructs the bundle by default-constructing its base, three cone members and one plane member.
 // @fnv 0x00d69a40
+// src: GUESS 0x00d69a40 (confidence: medium)
 // pdb: hkpRagdollDrawer::hkpRagdollDrawer | hkpConstraintViewer.obj | retail, call graph, low
 // pdb note: debug build links it to hkpHingeDrawer::hkpHingeDrawer
-FUN_00d69a40::FUN_00d69a40() : m00(), m0d0(), m160(), m1f0(), m280()
+ConstructRagdollDrawer_Class::ConstructRagdollDrawer_Class() : m00(), m0d0(), m160(), m1f0(), m280()
 {}
 
 typedef unsigned long unsigned32;
 extern "C"
 {
-    extern unsigned32 g_0126901c;
+    extern unsigned32 g_iConstraintViewerTag;
 // @fnv 0x00d69ab0
-// src: GUESS 0x00d69ab0 (confidence: low)
+// src: EXE 0x00d69ab0
     unsigned32 hkpConstraintViewer_GetGlobalValue(void)
     {
-        return g_0126901c;
+        return g_iConstraintViewerTag;
     }
 }
 
 struct D69AC0Primary
 {
     virtual void vfunc00();
-    virtual void AdjustThisAndForward_00d69ac0();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
     int unk08;
@@ -460,7 +465,7 @@ struct D69AC0Primary
 
 struct D69AC0Secondary
 {
-    virtual void AdjustThisAndForward_00d69ac0();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct D69AC0Object : D69AC0Primary, D69AC0Secondary
@@ -468,8 +473,8 @@ struct D69AC0Object : D69AC0Primary, D69AC0Secondary
     D69AC0Object();
 
 // @fnv 0x00d69ac0
-// src: GUESS 0x00d69ac0 (confidence: low)
-    virtual void AdjustThisAndForward_00d69ac0();
+// src: EXE 0x00d69ac0
+    virtual void ScalarDeletingDestructor();
 };
 
 D69AC0Object::D69AC0Object()
@@ -479,29 +484,30 @@ D69AC0Object::D69AC0Object()
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (8).
 struct PrimaryBase
 {
-    virtual void FUN_00d69ad0();
+    virtual void ScalarDeletingDestructor_00d69ad0();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00d69ad0();
+    virtual void ScalarDeletingDestructor_00d69ad0();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d69ad0
-    virtual void FUN_00d69ad0();
+// src: EXE 0x00d69ad0
+    virtual void ScalarDeletingDestructor_00d69ad0();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_00d69ae0 {
+namespace fnv_ScalarDeletingDestructor {
 struct Base1
 {
-    virtual void AdjustThisAndForward_00d69ae0();
+    virtual void hkpWorldPostSimulationListener_ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0C;
@@ -514,20 +520,20 @@ struct Base1
 };
 struct Base2
 {
-    virtual void AdjustThisAndForward_00d69ae0();
+    virtual void hkpWorldPostSimulationListener_ScalarDeletingDestructor();
 };
 struct Derived : Base1, Base2
 {
     Derived();
 // @fnv 0x00d69ae0
-// src: GUESS 0x00d69ae0 (confidence: low)
-    virtual void AdjustThisAndForward_00d69ae0();
+// src: EXE 0x00d69ae0
+    virtual void hkpWorldPostSimulationListener_ScalarDeletingDestructor();
 };
 Derived::Derived()
 {}
-}  // namespace fnv_00d69ae0
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00d69af0 {
+namespace fnv_ScalarDeletingDestructor_00d69af0 {
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
 inline hkMemoryAllocator& heap(hkMemoryRouter& holder)
@@ -535,17 +541,17 @@ inline hkMemoryAllocator& heap(hkMemoryRouter& holder)
     return *reinterpret_cast<hkMemoryAllocator*>(holder.m_heap);
 }
 
-struct FUN_00d69af0
+struct hkBaseObject_View
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00d69af0();
-    virtual ~FUN_00d69af0();
+    hkBaseObject_View();
+    virtual ~hkBaseObject_View();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00d69af0* b = static_cast<FUN_00d69af0*>(p);
+        hkBaseObject_View* b = static_cast<hkBaseObject_View*>(p);
         hkMemoryAllocator& allocator = heap(hkMemoryRouter_getInstance());
         typedef void (__thiscall* FreeFunction)(hkMemoryAllocator*, void*, int);
         reinterpret_cast<FreeFunction>((*reinterpret_cast<void***>(&allocator))[2])(
@@ -555,15 +561,16 @@ struct FUN_00d69af0
 
 // Constructor with an empty body; the class has a vtable, m_usMemSizeAndFlags and m_sReferenceCount.
 // @fnv 0x00d69af0
+// src: EXE 0x00d69af0
 // pdb: hkpConstraintViewer::`scalar deleting destructor' | hkpConstraintViewer.obj | retail, vtable slot, high
-FUN_00d69af0::FUN_00d69af0()
+hkBaseObject_View::hkBaseObject_View()
 {}
-}  // namespace fnv_00d69af0
+}  // namespace fnv_ScalarDeletingDestructor_00d69af0
 
 #include <windows.h>
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 
 __forceinline void hkMonitorStream::TimerCommand::setTime()
 {
@@ -574,7 +581,7 @@ __forceinline void hkMonitorStream::TimerCommand::setTime()
 
 __forceinline hkMonitorStream& hkMonitorStream::getInstance()
 {
-    return *(hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    return *(hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
 }
 
 // A unit-local view: the original inlines a differently shaped variant of this Havok accessor.
@@ -782,9 +789,9 @@ struct ConstraintViewer : public ViewerBase, public ConstraintListener
     virtual void hkpConstraintViewer_postSimulationCallback(World* world);
 };
 
-// Iterates active and inactive simulation islands, calling FUN_00d69260 for each entity's constraint masters, with timing entries.
+// Iterates active and inactive simulation islands, calling draw for each entity's constraint masters, with timing entries.
 // @fnv 0x00d69730
-// src: HAVOK_LIB 0x00d69730
+// src: XBOX_RETAIL_PDB 0x00d69730
 // pdb: hkpConstraintViewer::postSimulationCallback | hkpConstraintViewer.obj | retail, string-set bridge, high
 // pdb params: world
 void ConstraintViewer::hkpConstraintViewer_postSimulationCallback(World* world)
@@ -846,7 +853,7 @@ void ConstraintViewer::hkpConstraintViewer_postSimulationCallback(World* world)
     }
 }
 
-extern float DAT_011b6168;
+extern float g_fConstraintDrawerScale;
 void hkReferencedObject_lockAll();
 void hkReferencedObject_unlockAll();
 namespace ConstraintDrawDetail {
@@ -890,7 +897,7 @@ struct LocalCollidable : Collidable
     int unk2c;
     int unk30;
     int unk34;
-    void FUN_00cf3ea0(void*, void*, Shape*, bool);
+    void hkpConstraintInstance_View(void*, void*, Shape*, bool);
     void hkpConstraintInstance_dtor();
 };
 
@@ -951,13 +958,13 @@ struct __declspec(align(16)) Renderer
     void InitializeDefaults();
     void hkpConstraintDrawer_setScale(float);
     void FireMotionEvent(Collidable*, void*, void*, void*);
-    void UpdateFields_00de7f20(Collidable*, void*, void*, void*);
-    void ComputeValues_00de7730(Collidable*, void*, void*, void*);
-    void UpdateFields_00de7580(Collidable*, void*, void*, void*);
-    void ComputeValues_00de71d0(Collidable*, void*, void*, void*);
+    void DrawHingeConstraint(Collidable*, void*, void*, void*);
+    void DrawPrismaticConstraint(Collidable*, void*, void*, void*);
+    void DrawPointToPlaneConstraint_00de7580(Collidable*, void*, void*, void*);
+    void DrawWheelConstraint(Collidable*, void*, void*, void*);
     void UpdateViewerAndDrawPointLines(Collidable*, void*, void*, void*);
-    void ProcessEntries_00de6d80(Collidable*, void*, void*, void*);
-    void ProcessEntries_00de6550(Collidable*, void*, void*, void*);
+    void DrawHingeLimits(Collidable*, void*, void*, void*);
+    void DrawPulleyConstraint(Collidable*, void*, void*, void*);
     void FireChainConstraints(Collidable*, void*, void*, void*);
 };
 struct __declspec(align(16)) Extended : Renderer
@@ -1002,17 +1009,17 @@ struct __declspec(align(16)) Extended : Renderer
     int unk164;
     int unk168;
     int unk16c;
-    void FUN_00d69a20();
+    void ConstructBallSocketDrawer_Class();
     void DrawHingeConstraintGeometry(Collidable*, void*, void*, void*);
     void hkpConstraintInstance_DrawHinge_Thunk(Collidable*, void*, void*, void*);
 };
 struct Tail
 {
-    void FUN_00da2560();
+    void hkDisplayGeometry_View();
 };
 struct ComplexCleanup
 {
-    void FUN_00d69a80();
+    void DestroyRagdollDrawer_Class();
 };
 struct __declspec(align(16)) Complex : Renderer
 {
@@ -1164,10 +1171,10 @@ struct __declspec(align(16)) Complex : Renderer
     int unk314;
     int unk318;
     int unk31c;
-    void FUN_00d69a40();
-    void UpdateState_00de6730(Collidable*, void*, void*, void*);
-    void ComputeValues_00de59f0(Collidable*, void*, void*, void*);
-    void FUN_00d69a80();
+    void ConstructRagdollDrawer_Class();
+    void DrawRagdollLimits(Collidable*, void*, void*, void*);
+    void DrawRagdollConstraint(Collidable*, void*, void*, void*);
+    void DestroyRagdollDrawer_Class();
 };
 struct Viewer : ConstraintViewer
 {
@@ -1176,7 +1183,7 @@ struct Viewer : ConstraintViewer
 }
 // Records a Ttdraw trace, dispatches on the Collidable shape type to render via renderer or Complex, recurses for compound shapes, then records an Et trace.
 // @fnv 0x00d69260
-// src: HAVOK_LIB 0x00d69260
+// src: XBOX_RETAIL_PDB 0x00d69260
 // pdb: hkpConstraintViewer::draw | hkpConstraintViewer.obj | retail, string-set bridge, high
 // pdb params: constraint, masterEntity, displayHandler
 // pdb locals: assertBuf, ostr, drawer, fakeConstraint
@@ -1191,7 +1198,7 @@ void ConstraintDrawDetail::Viewer::hkpConstraintViewer_draw(int constraint, Enti
     Extended renderer;
     Complex complexRenderer;
     LocalCollidable child;
-    hkMonitorStream* trace = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* trace = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (trace->m_end.m_storage < trace->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* entry = (hkMonitorStream::TimerCommand*)trace->m_end.m_storage;
@@ -1208,62 +1215,62 @@ void ConstraintDrawDetail::Viewer::hkpConstraintViewer_draw(int constraint, Enti
     {
     case 0: {
         renderer.InitializeDefaults();
-        renderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        renderer.FireMotionEvent(object, context, position, DAT_0126901c);
+        renderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        renderer.FireMotionEvent(object, context, position, g_iConstraintViewerTag_0126901c);
         break;
     }
     case 1: {
         renderer.InitializeDefaults();
-        renderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        renderer.UpdateFields_00de7f20(object, context, position, DAT_0126901c);
+        renderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        renderer.DrawHingeConstraint(object, context, position, g_iConstraintViewerTag_0126901c);
         break;
     }
     case 2: {
-        renderer.FUN_00d69a20();
-        renderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        renderer.DrawHingeConstraintGeometry(object, context, position, DAT_0126901c);
-        ((Tail*)&renderer.unk0d0)->FUN_00da2560();
+        renderer.ConstructBallSocketDrawer_Class();
+        renderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        renderer.DrawHingeConstraintGeometry(object, context, position, g_iConstraintViewerTag_0126901c);
+        ((Tail*)&renderer.unk0d0)->hkDisplayGeometry_View();
         break;
     }
     case 6: {
         renderer.InitializeDefaults();
-        renderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        renderer.ComputeValues_00de7730(object, context, position, DAT_0126901c);
+        renderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        renderer.DrawPrismaticConstraint(object, context, position, g_iConstraintViewerTag_0126901c);
         break;
     }
     case 8: {
         renderer.InitializeDefaults();
-        renderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        renderer.UpdateFields_00de7580(object, context, position, DAT_0126901c);
+        renderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        renderer.DrawPointToPlaneConstraint_00de7580(object, context, position, g_iConstraintViewerTag_0126901c);
         break;
     }
     case 9: {
         renderer.InitializeDefaults();
-        renderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        renderer.ComputeValues_00de71d0(object, context, position, DAT_0126901c);
+        renderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        renderer.DrawWheelConstraint(object, context, position, g_iConstraintViewerTag_0126901c);
         break;
     }
     case 3: {
         renderer.InitializeDefaults();
-        renderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        renderer.UpdateViewerAndDrawPointLines(object, context, position, DAT_0126901c);
+        renderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        renderer.UpdateViewerAndDrawPointLines(object, context, position, g_iConstraintViewerTag_0126901c);
         break;
     }
     case 14: {
         renderer.InitializeDefaults();
-        renderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        renderer.ProcessEntries_00de6d80(object, context, position, DAT_0126901c);
+        renderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        renderer.DrawHingeLimits(object, context, position, g_iConstraintViewerTag_0126901c);
         break;
     }
     case 7: {
-        complexRenderer.FUN_00d69a40();
-        complexRenderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        complexRenderer.UpdateState_00de6730(object, context, position, DAT_0126901c);
-        complexRenderer.FUN_00d69a80();
+        complexRenderer.ConstructRagdollDrawer_Class();
+        complexRenderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        complexRenderer.DrawRagdollLimits(object, context, position, g_iConstraintViewerTag_0126901c);
+        complexRenderer.DestroyRagdollDrawer_Class();
         break;
     }
     case 12: {
-        child.FUN_00cf3ea0(object->first, object->second, object->shape->child, true);
+        child.hkpConstraintInstance_View(object->first, object->second, object->shape->child, true);
         owner->hkpConstraintViewer_draw(reinterpret_cast<int>(&child), masterEntity, displayHandler);
         child.hkpConstraintInstance_dtor();
         break;
@@ -1272,42 +1279,42 @@ void ConstraintDrawDetail::Viewer::hkpConstraintViewer_draw(int constraint, Enti
         Shape* pParentShape = object->shape;
         void* second = object->second;
         void* first = object->first;
-        child.FUN_00cf3ea0(first, second, pParentShape->hkpMalleableConstraintData_getWrappedConstraintData(), true);
+        child.hkpConstraintInstance_View(first, second, pParentShape->hkpMalleableConstraintData_getWrappedConstraintData(), true);
         owner->hkpConstraintViewer_draw(reinterpret_cast<int>(&child), masterEntity, displayHandler);
         child.hkpConstraintInstance_dtor();
         break;
     }
     case 15: {
         renderer.InitializeDefaults();
-        renderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        renderer.ProcessEntries_00de6550(object, context, position, DAT_0126901c);
+        renderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        renderer.DrawPulleyConstraint(object, context, position, g_iConstraintViewerTag_0126901c);
         break;
     }
     case 100:
     case 101:
     case 102: {
         renderer.InitializeDefaults();
-        renderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        renderer.FireChainConstraints(object, context, position, DAT_0126901c);
+        renderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        renderer.FireChainConstraints(object, context, position, g_iConstraintViewerTag_0126901c);
         break;
     }
     case 18: {
-        renderer.FUN_00d69a20();
-        renderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        renderer.hkpConstraintInstance_DrawHinge_Thunk(object, context, position, DAT_0126901c);
-        ((Tail*)&renderer.unk0d0)->FUN_00da2560();
+        renderer.ConstructBallSocketDrawer_Class();
+        renderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        renderer.hkpConstraintInstance_DrawHinge_Thunk(object, context, position, g_iConstraintViewerTag_0126901c);
+        ((Tail*)&renderer.unk0d0)->hkDisplayGeometry_View();
         break;
     }
     case 19: {
-        complexRenderer.FUN_00d69a40();
-        complexRenderer.hkpConstraintDrawer_setScale(DAT_011b6168);
-        complexRenderer.ComputeValues_00de59f0(object, context, position, DAT_0126901c);
-        ((ComplexCleanup*)&complexRenderer)->FUN_00d69a80();
+        complexRenderer.ConstructRagdollDrawer_Class();
+        complexRenderer.hkpConstraintDrawer_setScale(g_fConstraintDrawerScale);
+        complexRenderer.DrawRagdollConstraint(object, context, position, g_iConstraintViewerTag_0126901c);
+        ((ComplexCleanup*)&complexRenderer)->DestroyRagdollDrawer_Class();
         break;
     }
     }
     hkReferencedObject_unlockAll();
-    trace = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    trace = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (trace->m_end.m_storage < trace->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* entry = (hkMonitorStream::TimerCommand*)trace->m_end.m_storage;

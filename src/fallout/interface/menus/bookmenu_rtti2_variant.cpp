@@ -14,14 +14,14 @@
 
 // src/fallout/interface/menus/bookmenu.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/bookmenu.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern unsigned int DAT_01070ecc;
-struct FUN_0073acb0 : Menu
+extern unsigned int BookMenu_vtable;
+struct BookMenu_View : Menu
 {
     void* m_pHighlightedTile;
     void* m_pObject;
-    FUN_0073acb0();
+    BookMenu_View();
 };
-struct FUN_0073af60_shell
+struct IsWellFormedMenu_Class
 {
     int m_0x00;
     int m_0x04;
@@ -38,10 +38,10 @@ struct FUN_0073af60_shell
     bool __thiscall IsWellFormedMenu();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_0073ad00_shell
+struct Menu_View
 {
-    void __thiscall SetVtableAndProcessState_0073ad30();
-    void* __thiscall FUN_0073ad00(unsigned int);
+    void __thiscall BookMenu_Destruct();
+    void* __thiscall ScalarDeletingDestructor_0073ad00(unsigned int);
 };
 struct BSCullingProcess;
 struct BSRenderedTexture;
@@ -70,16 +70,16 @@ struct blob12
 };
 
 // Exe 0x00709fd0 allocates the full 0x580-byte shared InterfaceManager.
-struct FUN_0073b020_shell : public InterfaceManager
+struct InterfaceManager_View : public InterfaceManager
 {
     int InterfaceManager_GetCursorY();
 };
 float __cdecl InterfaceManager_GetScreenHeight();
-struct FUN_0073b460_shell
+struct TESObjectBOOK_GetCantTake_Class
 {
     bool __thiscall TESObjectBOOK_GetCantTake();
 };
-struct Inner73b430
+struct GetText_Inner
 {
     virtual void f0()
     {}
@@ -92,23 +92,23 @@ struct Inner73b430
     virtual void foo(int, int)
     {}
 };
-struct Holder73b430
+struct GetText_Holder
 {
     char _pad[0x94];
-    Inner73b430 inner;
+    GetText_Inner inner;
     void __thiscall CallInnerFoo();
 };
-extern unsigned int DAT_01077abc;
-struct FUN_007e7a80 : Menu
+extern unsigned int TraitSelectMenu_vtable;
+struct TraitSelectMenu : Menu
 {
     char _pad[0x50];
     int m_78;
     int m_7c;
-    FUN_007e7a80();
+    TraitSelectMenu();
 };
-FUN_0073b020_shell* __cdecl _FUN_004b7210();
+InterfaceManager_View* __cdecl GetMaximumDepth();
 int __cdecl __ftol2_sse(double);
-struct FUN_0073b050_shell : Menu
+struct DoStillDown_Class : Menu
 {
     Tile* m_pHighlightedTile;
     Tile* m_pObject;
@@ -118,19 +118,19 @@ struct FUN_0073b050_shell : Menu
 
     void __thiscall DoStillDown(int, Tile*);
 };
-struct FUN_00a1c520_shell
+struct Menu_Class
 {
-    void __thiscall FUN_00a1c520();
+    void __thiscall Menu_Destruct();
 };
-struct Res_0073b0f0
+struct ExtraDataList_Res
 {
     short ExtraDataList_GetCount();
 };
-struct Obj30_0073b0f0
+struct BSFile_View
 {
-    Res_0073b0f0* BSFile_GetDevice(int);
+    ExtraDataList_Res* BSFile_GetDevice(int);
 };
-struct VT_0073b0f0
+struct BookMenu_VT
 {
     virtual void v000();
     virtual void v001();
@@ -376,13 +376,13 @@ struct VT_0073b0f0
     virtual void v241();
     virtual void v242();
     virtual void v243();
-    virtual void vSlot(Obj30_0073b0f0*, int);
+    virtual void vSlot(BSFile_View*, int);
 };
-extern VT_0073b0f0* DAT_011dea3c;
-struct FUN_0073b0f0_cls
+extern BookMenu_VT* g_thePlayer_011dea3c_2;
+struct DoClick_Class
 {
     char _pad[0x30];
-    Obj30_0073b0f0* m_0x30;
+    BSFile_View* m_0x30;
     void __thiscall Close();
     void __thiscall HandleMessage(int, int);
 };
@@ -398,7 +398,7 @@ struct BookTarget : Menu
     void* unk28;
     void* unk2c;
     int unk30;
-    Tile* FUN_00726070();
+    Tile* BSstrcat_00726070();
     void UpdateBookMenu(BookInput*, int);
 };
 void __cdecl InterfaceManager_PlayMenuSound(int);
@@ -423,15 +423,15 @@ struct BookMenu_Shell
     Tile* m_pHighlightedTile;
     Tile* m_pObject;
 
-    Tile* FUN_00726070();
+    Tile* BSstrcat_00726070();
     void HandleScrollInput(int aiID, int apTarget);
 };
-extern const char DAT_01070fa8[];
-extern const char DAT_01070f84[];
+extern const char str_DataMenusWorkbookHtml[];
+extern const char str_ERROROpeningWorkbookFile[];
 extern void __cdecl Interface_PrintLine(const char*, ...);
 struct LoadBook
 {
-    Tile* FUN_00726070();
+    Tile* BSstrcat_00726070();
     void LoadBookFile();
 };
 
@@ -470,10 +470,10 @@ Menu* __cdecl FindMenuById(int);
 InterfaceManager* __cdecl InterfaceManager_GetSingleton();
 void __cdecl FNV_Warning(const char*, ...);
 void __cdecl InterfaceManager_PlayMenuSound(int);
-void* __fastcall FUN_00726070(Menu*);
+void* __fastcall BSstrcat_00726070(Menu*);
 
 // @fnv 0x0073ad50
-// src: XBOX_PDB 0x0073ad50
+// src: XBOX_RETAIL_PDB 0x0073ad50
 // pdb: BookMenu::Create | BookMenu.obj | retail, upstream name already matches, high
 // pdb params: apBook, apRef
 // pdb locals: pme, pin, pmenu, pbook, ftop_depth, ptile, pold_menu_tile
@@ -503,7 +503,7 @@ Tile* __cdecl BookMenu_Create(TESObjectBOOK* apBook, TESObjectREFR* apRef)
     {
         ((MenuH*)pmenu)->SetTileMenu(dynamic_cast<TileMenu*>((Tile*)ptile), false);
         BookMenu* g_pHudMainMenuInstance = dynamic_cast<BookMenu*>(pmenu);
-        if (!((FUN_0073af60_shell*)g_pHudMainMenuInstance)->IsWellFormedMenu())
+        if (!((IsWellFormedMenu_Class*)g_pHudMainMenuInstance)->IsWellFormedMenu())
         {
             FNV_Warning("MENUS: Book Menu Creation Failed... Are your menu and art resources up to date?");
             return 0;
@@ -518,7 +518,7 @@ Tile* __cdecl BookMenu_Create(TESObjectBOOK* apBook, TESObjectREFR* apRef)
         ((MenuH*)pmenu)->SetMenuVisibility(false);
         return ptile;
     }
-    else if (pmenu && FUN_00726070(pmenu))
+    else if (pmenu && BSstrcat_00726070(pmenu))
     {
         delete (MenuH*)pmenu;
     }

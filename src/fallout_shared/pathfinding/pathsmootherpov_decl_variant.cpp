@@ -75,7 +75,7 @@
 #undef perpendicular
 
 // @fnv 0x006b23d0
-// src: COMMUNITY 0x006b23d0
+// src: XBOX_RETAIL_PDB 0x006b23d0
 // pdb: PathSmootherPOVSearch::DoubleCheckArcAgainstNavMesh | PathSmootherPOV.obj | retail, upstream name already matches, high
 // pdb params: aEntryLocation, aSphere, aArc
 // pdb locals: leftLoc, dummyLeftEnd, fLeftRadius, leftSphere, rightLoc, rightVec, fRightRadius, leftVec, fdummy, rightSphere, dummyRightEnd

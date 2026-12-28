@@ -8,7 +8,7 @@
 #include "../../../../../../include/Transform.h"
 
 // @fnv 0x00cb2240
-// src: XBOX_PDB 0x00cb2240
+// src: XBOX_RETAIL_PDB 0x00cb2240
 // pdb: hkTransform::setMul | hkTransform.obj | retail, upstream name already matches, high
 // pdb params: aTb, bTc
 void Transform::hkTransform_setMul(const Transform* __restrict aTb, const Transform* __restrict bTc)

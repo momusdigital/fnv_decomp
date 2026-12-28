@@ -15,7 +15,7 @@ class TileListBoxCalls_tilemenu : public Tile
 #include "../../include/TileMenu.h"
 #include "../../include/TileRect.h"
 
-extern bool DAT_011f308f[];
+extern bool g_abMenuVisible[];
 Menu* GetMenuById(int);
 void DebugLog(const char*, ...);
 void __fastcall Tile_ForceTextureRelease(TileMenu* tile);
@@ -23,7 +23,7 @@ void __fastcall Tile_ForceTextureRelease(TileMenu* tile);
 __forceinline void Menu::SetVisible(int id, bool visible)
 {
     if (id >= 1001 && id <= 1084)
-        DAT_011f308f[id] = visible;
+        g_abMenuVisible[id] = visible;
 }
 
 __forceinline bool Tile::IsSpecial()
@@ -43,6 +43,7 @@ int TileMenu::GetType()
 }
 
 // @fnv 0x00a1ef30
+// src: XBOX_RETAIL_PDB 0x00a1ef30
 // pdb: TileMenu::Init | TileMenu.obj | retail, upstream name already matches, high
 // pdb params: apParent, apName, apReplacedTile
 void TileMenu::Init(Tile* apParent, const char* apName, Tile* apReplacedTile)
@@ -59,6 +60,7 @@ void TileMenu::Init(Tile* apParent, const char* apName, Tile* apReplacedTile)
 }
 
 // @fnv 0x00a1f140
+// src: XBOX_DEBUG_PDB 0x00a1f140
 // pdb: TileMenu::MakeNode | TileMenu.obj | debug, vtable slot, medium
 // pdb locals: pnode
 NiNode* TileMenu::CalculateNode()
@@ -73,6 +75,7 @@ __forceinline TileRect::~TileRect()
         Release();
 }
 // @fnv 0x00a1eff0
+// src: XBOX_RETAIL_PDB 0x00a1eff0
 // pdb: TileMenu::~TileMenu | TileMenu.obj | retail, upstream name already matches, high
 TileMenu::~TileMenu()
 {
@@ -88,6 +91,7 @@ TileMenu::~TileMenu()
 }
 
 // @fnv 0x00a1f160
+// src: XBOX_RETAIL_PDB 0x00a1f160
 // pdb: TileMenu::PostParse | TileMenu.obj | retail, string-set bridge, high
 // pdb params: aiTrait, afValue, axString
 Tile* TileMenu::SetTraitValue(int aiTrait, float afValue, const char* axString)
@@ -127,9 +131,9 @@ Tile* TileMenu::SetTraitValue(int aiTrait, float afValue, const char* axString)
     return 0;
 }
 
-// Returns early if the menu's ID is 0x3ec or 0x3ef, otherwise calls FUN_00a0b020.
+// Returns early if the menu's ID is 0x3ec or 0x3ef, otherwise calls ForceTextureRelease.
 // @fnv 0x00a1f310
-// src: XBOX_PDB 0x00a1f310
+// src: XBOX_RETAIL_PDB 0x00a1f310
 // pdb: TileMenu::ForceTextureRelease | TileMenu.obj | retail, upstream name already matches, high
 void __fastcall TileMenu_ForceTextureRelease(TileMenu* tile)
 {

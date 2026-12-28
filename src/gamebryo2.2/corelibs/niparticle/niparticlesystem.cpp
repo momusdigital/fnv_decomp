@@ -43,6 +43,7 @@ inline void NiRefObject::DecRef()
 }
 
 // @fnv 0x00c1b020
+// src: XBOX_DEBUG_PDB 0x00c1b020
 // pdb: NiParticleSystem::SetSelectiveUpdateFlags | NiParticleSystem.obj | debug, upstream name already matches, high
 // pdb params: bSelectiveUpdate, bSelectiveUpdateTransforms, bRigid
 void __thiscall NiParticleSystem::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpdateTransforms,
@@ -62,7 +63,7 @@ void __thiscall NiParticleSystem::SetSelectiveUpdateFlags(bool& bSelectiveUpdate
         flags &= ~0x10;
 }
 
-// Calls FUN_00a74780, reads a modifier count from the stream, then loads that many modifiers via InsertSorted.
+// Calls LinkObject, reads a modifier count from the stream, then loads that many modifiers via InsertSorted.
 // @fnv 0x00c1b810
 void __thiscall NiParticleSystem::LoadModifiers(NiStream* kStream)
 {
@@ -75,26 +76,26 @@ void __thiscall NiParticleSystem::LoadModifiers(NiStream* kStream)
     }
 }
 
-extern char const* const g_01202538_arg1;
+extern char const* const NiMeshParticleSystem_ms_RTTI_arg1;
 
 // @fnv 0x00c1b5b0
 // src: COMMUNITY 0x00c1b5b0
 char const* const* __cdecl NiParticleSystem_GetRTTI()
 {
-    return &g_01202538_arg1;
+    return &NiMeshParticleSystem_ms_RTTI_arg1;
 }
 
 struct ParticleListCleanup
 {
     void __thiscall RemoveAll();
 };
-struct S_00a80580
+struct DestroyGeometry_Class
 {
-    void __thiscall UpdateFields_00a80580();
+    void __thiscall DestroyGeometry();
 };
 void __cdecl _delete(void*, unsigned int);
 
-// Clears the list at offset 0xC8, calls FUN_00a80580, and if f has bit 0 set, deletes this with size 0x110; returns this.
+// Clears the list at offset 0xC8, calls DestroyGeometry, and if f has bit 0 set, deletes this with size 0x110; returns this.
 // @fnv 0x00c1b9b0
 // pdb: NiParticleSystem::CreateClone | NiParticleSystem.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiParticleSystem::`scalar deleting destructor'
@@ -103,37 +104,37 @@ void __cdecl _delete(void*, unsigned int);
 void* __fastcall DestroyParticleSystem(NiParticleSystem* system, void*, unsigned int auiFlags)
 {
     ((ParticleListCleanup*)((char*)system + 0xC8))->RemoveAll();
-    ((S_00a80580*)system)->UpdateFields_00a80580();
+    ((DestroyGeometry_Class*)system)->DestroyGeometry();
     if (auiFlags & 1)
         _delete(system, 0x110);
     return system;
 }
 
-struct S_00c1b060_Cloning;
-struct S_00c1b060_Map
+struct NiObject_Cloning;
+struct NiObject_Map
 {
     bool GetAt(NiObject* key, NiObject*& val);
 };
-struct S_00c1b060_Cloning
+struct NiObject_Cloning
 {
-    S_00c1b060_Map* m_pCloneMap;
+    NiObject_Map* m_pCloneMap;
 };
 
-struct S_00c1b060_Base
+struct NiGeometry_Base
 {
-    void FUN_00a80a10(S_00c1b060_Cloning* kCloning);
+    void NiGeometry_ProcessClone(NiObject_Cloning* kCloning);
 };
 
 // Calls the base clone handler, looks up this object in the cloning map, then calls ProcessClone on each item in the unkC8 list and on unkB8.
 // @fnv 0x00c1b060
-// src: XBOX_PDB 0x00c1b060
+// src: XBOX_RETAIL_PDB 0x00c1b060
 // pdb: NiParticleSystem::LinkObject | NiParticleSystem.obj | debug, object-file run extension, low
 // pdb params: kStream
 // pdb locals: uiNumModifiers, ui, pkModifier
 void NiParticleSystem::ProcessClone_00c1b060(CloningProcess& cloning)
 {
-    S_00c1b060_Cloning* pkCloning = (S_00c1b060_Cloning*)&cloning;
-    ((S_00c1b060_Base*)this)->FUN_00a80a10(pkCloning);
+    NiObject_Cloning* pkCloning = (NiObject_Cloning*)&cloning;
+    ((NiGeometry_Base*)this)->NiGeometry_ProcessClone(pkCloning);
     NiObject* pkClone;
     pkCloning->m_pCloneMap->GetAt((NiObject*)this, pkClone);
     NiTListItem<NiObject*>* pos = (NiTListItem<NiObject*>*)m_kModifiers.m_pkHead;
@@ -146,10 +147,10 @@ void NiParticleSystem::ProcessClone_00c1b060(CloningProcess& cloning)
     ((NiObject*)m_spModelData.m_pObject)->ProcessClone(*(CloningProcess*)pkCloning);
 }
 
-extern const NiRTTI DAT_012027c8;
-static const float DAT_01015f5c = -3.402823466e+38F;
+extern const NiRTTI NiPSysModifierCtlr_ms_RTTI;
+static const float g_fMaxFallDistance80F_01015f5c = -3.402823466e+38F;
 
-inline bool S_00c1b120_IsKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
+inline bool PerformSystemReset_IsKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
 {
     if (!pkObject)
         return false;
@@ -162,12 +163,12 @@ inline bool S_00c1b120_IsKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
     }
     return false;
 }
-inline NiObject* S_00c1b120_DynamicCast(const NiRTTI* pkRTTI, const NiObject* pkObject)
+inline NiObject* PerformSystemReset_DynamicCast(const NiRTTI* pkRTTI, const NiObject* pkObject)
 {
-    return S_00c1b120_IsKindOf(pkRTTI, pkObject) ? (NiObject*)pkObject : 0;
+    return PerformSystemReset_IsKindOf(pkRTTI, pkObject) ? (NiObject*)pkObject : 0;
 }
 
-struct S_00c1b120_Data : NiObject
+struct NiParticleSystem_Data : NiObject
 {
     virtual void vfn_8c(bool value);
     int unk8;
@@ -203,16 +204,16 @@ struct S_00c1b120_Data : NiObject
 };
 
 // @fnv 0x00c1b120
-// src: XBOX_PDB 0x00c1b120
+// src: XBOX_RETAIL_PDB 0x00c1b120
 // pdb: NiParticleSystem::PerformSystemReset | NiParticleSystem.obj | retail, upstream name already matches, high
 // pdb locals: pkCtlr, pkData, kIter, pkModifier, pkModifierCtlr
 void NiParticleSystem::PerformSystemReset()
 {
-    S_00c1b120_Data* pkData = (S_00c1b120_Data*)m_spModelData.m_pObject;
+    NiParticleSystem_Data* pkData = (NiParticleSystem_Data*)m_spModelData.m_pObject;
     pkData->vfn_8c(false);
     pkData->unk78 = 0;
     pkData->unk7A = 0;
-    m_fLastTime = DAT_01015f5c;
+    m_fLastTime = g_fMaxFallDistance80F_01015f5c;
 
     void* kPos = m_kModifiers.m_pkHead;
     while (kPos)
@@ -223,7 +224,7 @@ void NiParticleSystem::PerformSystemReset()
 
     for (NiTimeController* pkCtlr = m_spControllers; pkCtlr; pkCtlr = pkCtlr->m_spNext.m_pObject)
     {
-        NiObject* pkCast = S_00c1b120_DynamicCast(&DAT_012027c8, pkCtlr);
+        NiObject* pkCast = PerformSystemReset_DynamicCast(&NiPSysModifierCtlr_ms_RTTI, pkCtlr);
         if (pkCast)
             ((NiPSysModifierCtlr*)pkCast)->vf59();
     }
@@ -231,14 +232,14 @@ void NiParticleSystem::PerformSystemReset()
 
 void* __cdecl Object_DispatchCommandFour(unsigned int);
 // @fnv 0x00c1b7f0
-// src: EXE 0x00c1b7f0
+// src: XBOX_RETAIL_PDB 0x00c1b7f0
 // pdb: NiParticleSystem::CreateObject | NiParticleSystem.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiParticleSystem* __cdecl NiParticleSystem_CreateObject()
 {
     NiParticleSystem* p = (NiParticleSystem*)Object_DispatchCommandFour(0x110);
     if (p)
-        return p->NiParticleSystem_00c1b5c0();
+        return p->NiParticleSystem_Construct();
     return 0;
 }
 
@@ -249,16 +250,16 @@ NiObject* NiParticleSystem::MakeClone(CloningProcess& cloning)
     void* memory = NiParticleSystem::operator new(0x110);
     NiParticleSystem* node;
     if (memory)
-        node = ((NiParticleSystem*)memory)->NiParticleSystem_00c1b5c0();
+        node = ((NiParticleSystem*)memory)->NiParticleSystem_Construct();
     else
         node = 0;
-    CopyMembers_00c1b6f0(node, cloning);
+    CopyMembers(node, cloning);
     return node;
 }
 
-extern "C" int DAT_011f426c;
-extern "C" int DAT_011f4270;
-extern "C" int DAT_011f4274;
+extern "C" int ZERO_011f426c;
+extern "C" int g_fZeroVectorY;
+extern "C" int g_fZeroVectorZ;
 
 struct Block9
 {
@@ -273,27 +274,28 @@ struct Block9
     int unk20;
 };
 
-extern "C" const Block9 DAT_011a9448;
+extern "C" const Block9 IDENTITY_011a9448_2;
 
 struct ParticleWorldDataBase
 {
-    void FUN_00a68c60(NiUpdateData& UpdateData);
+    void UpdateWorldData(NiUpdateData& UpdateData);
 };
 
 // Preserve the world transform before applying the world-space particle transform.
 // @fnv 0x00c1add0
+// src: XBOX_RETAIL_PDB 0x00c1add0
 // pdb: NiParticleSystem::UpdateWorldData | NiParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
 void NiParticleSystem::UpdateWorldData(NiUpdateData& UpdateData)
 {
-    ((ParticleWorldDataBase*)this)->FUN_00a68c60(UpdateData);
+    ((ParticleWorldDataBase*)this)->UpdateWorldData(UpdateData);
     m_kUnmodifiedWorld = m_kWorld;
     if (m_bFlag != 0)
     {
-        *(int*)&m_kWorld.m_Translate.x = DAT_011f426c;
-        *(int*)&m_kWorld.m_Translate.y = DAT_011f4270;
-        *(int*)&m_kWorld.m_Translate.z = DAT_011f4274;
-        m_kWorld.m_Rotate = *(const NiMatrix3*)&DAT_011a9448;
+        *(int*)&m_kWorld.m_Translate.x = ZERO_011f426c;
+        *(int*)&m_kWorld.m_Translate.y = g_fZeroVectorY;
+        *(int*)&m_kWorld.m_Translate.z = g_fZeroVectorZ;
+        m_kWorld.m_Rotate = *(const NiMatrix3*)&IDENTITY_011a9448_2;
     }
 }
 
@@ -385,7 +387,7 @@ struct NiparticlesystemListNodeView
 
 // Walks the linked list at m_c8 and calls v36 on each node's m_08 item, passing m_b8 and arg.
 // @fnv 0x00c1aee0
-// src: XBOX_PDB 0x00c1aee0
+// src: XBOX_RETAIL_PDB 0x00c1aee0
 // pdb: NiParticleSystem::InitializeNewParticle | NiParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: usNewParticle
 // pdb locals: pkData, kIter, pkModifier
@@ -410,12 +412,12 @@ struct Vec4Obj
     float y;
     float z;
     float w;
-    void __thiscall FUN_00a7fdd0(Vec4Obj const* src, void* p);
+    void __thiscall NiBound_Update(Vec4Obj const* src, void* p);
 };
 
-struct S_00a80710
+struct NiGeometry_View
 {
-    void __thiscall FUN_00a80710();
+    void __thiscall UpdateWorldBound();
 };
 
 struct Vec3Tmp
@@ -435,10 +437,11 @@ struct Holder
 };
 
 // @fnv 0x00c1af60
+// src: XBOX_RETAIL_PDB 0x00c1af60
 // pdb: NiParticleSystem::UpdateWorldBound | NiParticleSystem.obj | retail, upstream name already matches, high
 void NiParticleSystem::UpdateWorldBound()
 {
-    ((S_00a80710*)this)->FUN_00a80710();
+    ((NiGeometry_View*)this)->UpdateWorldBound();
     if (m_bC4 == 0)
     {
         return;
@@ -509,7 +512,7 @@ NiPSysModifier* NiParticleSystem::GetModifier(const NiFixedString& name)
     return 0;
 }
 
-struct S_00c1b260_Data
+struct NiGeometryData_Data
 {
     virtual void v00();
     virtual void v04();
@@ -562,10 +565,10 @@ struct S_00c1b260_Data
     int unk14;
     int unk18;
     int m_uiItemCount;
-    void FUN_00a67090(int flags);
+    void MarkAsChanged(int flags);
 };
 
-struct S_00c1b260_Mod
+struct NiParticleSystem_Mod
 {
     virtual void v00();
     virtual void v04();
@@ -602,7 +605,7 @@ struct S_00c1b260_Mod
     virtual void v80();
     virtual void v84();
     virtual void v88();
-    virtual void update(float fTime, S_00c1b260_Data* pkData);
+    virtual void update(float fTime, NiGeometryData_Data* pkData);
     virtual void v90();
     virtual void v94();
     virtual void v98();
@@ -615,7 +618,7 @@ struct S_00c1b260_Mod
     bool m_bModifierActive;
 };
 
-struct S_00c1b260_Parent
+struct NiParticleSystem_Parent
 {
     virtual void v00();
     virtual void v04();
@@ -627,7 +630,7 @@ struct S_00c1b260_Parent
     int unk0C;
     int unk10;
     int unk14;
-    S_00c1b260_Parent* m_pParentNode;
+    NiParticleSystem_Parent* m_pParentNode;
     int unk1C;
     int unk20;
     int unk24;
@@ -636,16 +639,16 @@ struct S_00c1b260_Parent
     unsigned int m_uiObjectFlags;
 };
 
-extern double DAT_010241b0;
+extern double kDouble_m3p40282e38_010241b0;
 
 // @fnv 0x00c1b260
-// src: XBOX_PDB 0x00c1b260
+// src: XBOX_RETAIL_PDB 0x00c1b260
 // pdb: NiParticleSystem::Do_UpdateSystem | NiParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: fTime
 // pdb locals: bnobound, pkPSysUpdateModifier, pkData, kIter, pkModifier, pparent
 void NiParticleSystem::Do_UpdateSystem(float fTime)
 {
-    S_00c1b260_Data* pkData = (S_00c1b260_Data*)m_spModelData.m_pObject;
+    NiGeometryData_Data* pkData = (NiGeometryData_Data*)m_spModelData.m_pObject;
     bool bWasEmpty = false;
     if (pkData->m_uiItemCount == 0)
         bWasEmpty = true;
@@ -655,16 +658,16 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
         PerformSystemReset();
         m_bHasAccumulation = false;
     }
-    if (m_fLastTime == DAT_010241b0)
+    if (m_fLastTime == kDouble_m3p40282e38_010241b0)
         m_fLastTime = fTime;
 
-    S_00c1b260_Mod* pkLast = 0;
-    NiTListItem<S_00c1b260_Mod*>* pkNode = (NiTListItem<S_00c1b260_Mod*>*)m_kModifiers.m_pkHead;
+    NiParticleSystem_Mod* pkLast = 0;
+    NiTListItem<NiParticleSystem_Mod*>* pkNode = (NiTListItem<NiParticleSystem_Mod*>*)m_kModifiers.m_pkHead;
     while (pkNode)
     {
-        S_00c1b260_Mod*& pkE = pkNode->m_element;
+        NiParticleSystem_Mod*& pkE = pkNode->m_element;
         pkNode = pkNode->m_pkNext;
-        S_00c1b260_Mod* pkMod = pkE;
+        NiParticleSystem_Mod* pkMod = pkE;
         if (pkMod->vA0())
             pkLast = pkMod;
         else if (pkMod->m_bModifierActive)
@@ -673,11 +676,11 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
     if (pkLast && pkLast->m_bModifierActive)
         pkLast->update(fTime, pkData);
 
-    pkData->FUN_00a67090(7);
+    pkData->MarkAsChanged(7);
     m_fLastTime = fTime;
     if (bWasEmpty && pkData->m_uiItemCount != 0)
     {
-        S_00c1b260_Parent* p = (S_00c1b260_Parent*)m_pkParent;
+        NiParticleSystem_Parent* p = (NiParticleSystem_Parent*)m_pkParent;
         while (p)
         {
             if (p->v10())
@@ -690,7 +693,7 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
     }
 }
 
-// Stand-in model for the objects touched by FUN_00c1b3a0.
+// Stand-in model for the objects touched by NiParticleSystem_LoadBinary.
 // The "sub" object is the per-object callback holder; the callback at +8 is
 // invoked with (self, &outFlag, 1, &outCount, 1) and returns a byte count.
 
@@ -699,14 +702,14 @@ struct ParticleLoadBase
     void NiLines_LoadBinary(NiStream* kStream);
 };
 
-struct Sub_c1b3a0
+struct NiParticleSystem_Sub
 {
     int unk00;
     int m_04;
-    int(__cdecl* m_08)(Sub_c1b3a0* self, void* pFlag, int nOne, void* pCount, int nTwo);
+    int(__cdecl* m_08)(NiParticleSystem_Sub* self, void* pFlag, int nOne, void* pCount, int nTwo);
 };
 
-struct Obj_c1b3a0
+struct NiStream_View
 {
     int unk00;
     int unk04;
@@ -855,19 +858,20 @@ struct Obj_c1b3a0
     int unk240;
     int unk244;
     int unk248;
-    Sub_c1b3a0* m_24c;
+    NiParticleSystem_Sub* m_24c;
     void __thiscall NiStream_ReadMultipleLinkIDs();
 };
 
 // @fnv 0x00c1b3a0
+// src: XBOX_RETAIL_PDB 0x00c1b3a0
 // pdb: NiParticleSystem::LoadBinary | NiParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bWorldSpace
 void NiParticleSystem::LoadBinary(NiStream& kStream)
 {
-    Obj_c1b3a0* pObj = (Obj_c1b3a0*)&kStream;
+    NiStream_View* pObj = (NiStream_View*)&kStream;
     ((ParticleLoadBase*)this)->NiLines_LoadBinary(&kStream);
-    Sub_c1b3a0* pSub = pObj->m_24c;
+    NiParticleSystem_Sub* pSub = pObj->m_24c;
     bool bFlag;
     int nResult;
     {
@@ -879,11 +883,11 @@ void NiParticleSystem::LoadBinary(NiStream& kStream)
     pObj->NiStream_ReadMultipleLinkIDs();
 }
 
-struct FUN_00a59fd0_shell
+struct NiAVObject_View
 {
     void __thiscall UpdateDownwardPassIfSelective(void*, unsigned int);
 };
-struct FUN_00c1af20_upd
+struct NiParticleSystem_upd
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -896,11 +900,12 @@ struct FUN_00c1af20_upd
 
 // If a.flag05 is set, marks a.flag06 and returns; otherwise, when bit 2 of flags30 is set, calls the virtual at offset 0xb8, then calls UpdateDownwardPassIfSelective with a and b.
 // @fnv 0x00c1af20
+// src: XBOX_RETAIL_PDB 0x00c1af20
 // pdb: NiParticleSystem::UpdateSelectedDownwardPass | NiParticleSystem.obj | retail, object-file gap fill, high
 // pdb params: UpdateData, uFlags
 void NiParticleSystem::UpdateParticleSystem(NiUpdateData& UpdateData, unsigned int uFlags)
 {
-    FUN_00c1af20_upd& aUpd = *(FUN_00c1af20_upd*)&UpdateData;
+    NiParticleSystem_upd& aUpd = *(NiParticleSystem_upd*)&UpdateData;
     if (aUpd.flag05)
     {
         aUpd.flag06 = true;
@@ -912,7 +917,7 @@ void NiParticleSystem::UpdateParticleSystem(NiUpdateData& UpdateData, unsigned i
     {
         UpdateWorldData(UpdateData);
     }
-    FUN_00a59fd0_shell* s = reinterpret_cast<FUN_00a59fd0_shell*>(this);
+    NiAVObject_View* s = reinterpret_cast<NiAVObject_View*>(this);
     s->UpdateDownwardPassIfSelective(&aUpd, uFlags);
 }
 
@@ -944,6 +949,7 @@ class B1D0Base
 
 // Compares base data, m_ucType and m_ucMode with pkOther, then checks each bound in m_pkBounds has an equal match in pkOther's bounds.
 // @fnv 0x00c1b1d0
+// src: XBOX_RETAIL_PDB 0x00c1b1d0
 // pdb: NiParticleSystem::IsEqual | NiParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: kListIter, pkDest, pkDestModifier, pkModifier
@@ -1011,6 +1017,7 @@ class BaseC1B400
 
 // Saves the base data, the m_bFlag byte, the m_eValue enum, and the link IDs of each node in the m_pkHead list to kStream.
 // @fnv 0x00c1b400
+// src: XBOX_RETAIL_PDB 0x00c1b400
 // pdb: NiParticleSystem::SaveBinary | NiParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bWorldSpace, kIter, pkModifier
@@ -1028,7 +1035,7 @@ void NiParticleSystem::SaveBinary(NiStream& kStream)
     }
 }
 
-struct FUN_00c1b850_info
+struct NiParticleSystem_info
 {
     unsigned int unk00;
     unsigned short m_04;
@@ -1056,7 +1063,7 @@ struct FUN_00c1b850_info
     unsigned short m_50;
     unsigned short unk52;
 };
-struct FUN_00c1b850_list
+struct NiParticleSystem_list
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1067,74 +1074,75 @@ struct FUN_00c1b850_list
 };
 struct ParticleViewerBase
 {
-    void NiParticles_GetViewerStrings(FUN_00c1b850_list* pStrings);
+    void NiParticles_GetViewerStrings(NiParticleSystem_list* pStrings);
 };
 
-struct C_0096ad30
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR
 {
-    void __thiscall FUN_0096ad30(unsigned int n);
+    void __thiscall NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int n);
 };
-struct C_0096ae90
+struct SetAt_Class
 {
-    void __thiscall FUN_0096ae90(unsigned int idx, unsigned int* p);
+    void __thiscall SetAt_0096ae90(unsigned int idx, unsigned int* p);
 };
 
-extern unsigned int g_012024e0;
+extern unsigned int g_SceneNodeTypeRTTI;
 unsigned int __cdecl NiViewerStrings_NiGetViewerString_Title(unsigned int v);
 unsigned int __cdecl NiGetViewerString(const char* pcPrefix, unsigned int bValue);
 unsigned int __cdecl NiGetViewerString_00a7d510(const char* s, unsigned int v);
 unsigned int __cdecl NiGetViewerString_00a7d490(const char* pcPrefix, unsigned int usValue);
 
-// Appends World Space, NumMods, NumParticles and MaxParticles entries to the list via FUN_00a9b2e0 and FUN_0096ae90, growing it when full.
+// Appends World Space, NumMods, NumParticles and MaxParticles entries to the list via GetViewerStrings and SetAt_0096ae90, growing it when full.
 // @fnv 0x00c1b850
+// src: XBOX_RETAIL_PDB 0x00c1b850
 // pdb: NiParticleSystem::GetViewerStrings | NiParticleSystem.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiParticleSystem::WriteParticleSystemInfo(StrArr* pkStrings)
 {
-    FUN_00c1b850_list* pList = (FUN_00c1b850_list*)pkStrings;
+    NiParticleSystem_list* pList = (NiParticleSystem_list*)pkStrings;
     ((ParticleViewerBase*)this)->NiParticles_GetViewerStrings(pList);
-    unsigned int v = NiViewerStrings_NiGetViewerString_Title(g_012024e0);
+    unsigned int v = NiViewerStrings_NiGetViewerString_Title(g_SceneNodeTypeRTTI);
     unsigned int uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR*)pList)->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
+    ((SetAt_Class*)pList)->SetAt_0096ae90(uiIndex, &v);
 
     v = NiGetViewerString("World Space", m_c4);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR*)pList)->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
+    ((SetAt_Class*)pList)->SetAt_0096ae90(uiIndex, &v);
 
     unsigned int uiNumMods = m_kModifiers.m_kItemCount.m_uiCount;
     v = NiGetViewerString_00a7d510("NumMods", uiNumMods);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR*)pList)->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
+    ((SetAt_Class*)pList)->SetAt_0096ae90(uiIndex, &v);
 
-    unsigned int uiNumParticles = ((FUN_00c1b850_info*)m_spModelData.m_pObject)->m_50;
+    unsigned int uiNumParticles = ((NiParticleSystem_info*)m_spModelData.m_pObject)->m_50;
     v = NiGetViewerString_00a7d490("NumParticles", uiNumParticles);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR*)pList)->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
+    ((SetAt_Class*)pList)->SetAt_0096ae90(uiIndex, &v);
 
-    unsigned int uiMaxParticles = ((FUN_00c1b850_info*)m_spModelData.m_pObject)->m_08;
+    unsigned int uiMaxParticles = ((NiParticleSystem_info*)m_spModelData.m_pObject)->m_08;
     v = NiGetViewerString_00a7d490("MaxParticles", uiMaxParticles);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR*)pList)->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
+    ((SetAt_Class*)pList)->SetAt_0096ae90(uiIndex, &v);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -1159,7 +1167,7 @@ struct PointerList
     unsigned int m_uiCount;
     void __thiscall AddHead(ModifierPointer const* ptr);
     void __thiscall NiTPointerList_NiPSysModifierPtr_InsertBefore(Node* node, ModifierPointer const* ptr);
-    void __thiscall FUN_00a5a310(ModifierPointer const* ptr);
+    void __thiscall AddTail(ModifierPointer const* ptr);
 };
 
 // Inserts pkBound into m_kList ordered by m_uiUpdateOrder, ref-counting it around the list insert, then calls v9c(this) on it.
@@ -1204,7 +1212,7 @@ void NiParticleSystem::InsertSorted(NiPSysModifier* pkBound)
         {
             temp.m_object = pBound;
             InterlockedIncrement((long volatile*)&pBound->m_uiRefCount);
-            list->FUN_00a5a310(&temp);
+            list->AddTail(&temp);
             if (InterlockedDecrement((long volatile*)&pBound->m_uiRefCount) == 0)
                 pBound->DeleteThis();
         }
@@ -1212,7 +1220,7 @@ void NiParticleSystem::InsertSorted(NiPSysModifier* pkBound)
     pBound->SetTargetSystem((::NiParticleSystem*)this);
 }
 
-namespace fnv_00c1b520 {
+namespace fnv_NiTPointerList_NiPSysModifierPtr_InsertBefore {
 
 struct Ptr
 {
@@ -1274,16 +1282,16 @@ Node* __thiscall Self::NiTPointerList_NiPSysModifierPtr_InsertBefore(Anchor* anc
     ++unk08.unk00;
     return node;
 }
-}  // namespace fnv_00c1b520
+}  // namespace fnv_NiTPointerList_NiPSysModifierPtr_InsertBefore
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern bool DAT_012024d8;
-extern unsigned long DAT_012024dc;
-extern unsigned char* DAT_011f5b04;
-extern unsigned int DAT_011ae6e0;
+extern bool g_bThreadedParticleUpdate;
+extern unsigned long g_uiParticleMainThreadID;
+extern unsigned char* g_pParallelUpdateTaskManager;
+extern unsigned int g_uiParticleUpdateTaskPriority;
 
 NiPSysUpdateTask* __cdecl PopNiPSysUpdateTask();
-struct Host_00c258e0
+struct AssignRefAndValue_Class
 {
     void AssignRefAndValue(NiParticleSystem*, float);
 };
@@ -1448,20 +1456,20 @@ struct BoundDataBlock
 
 // When the task manager is enabled, data time is positive, and the current thread matches the stored ID, it tries to queue a task; otherwise it calls Update.
 // @fnv 0x00c1ae40
-// src: XBOX_PDB 0x00c1ae40
+// src: XBOX_RETAIL_PDB 0x00c1ae40
 // pdb: NiParticleSystem::UpdateSystem | NiParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: fTime
 // pdb locals: pkTask
 void NiParticleSystem::UpdateSystem(float fTime)
 {
-    if (DAT_012024d8 && DAT_011f5b04 && ((TaskManager*)DAT_011f5b04)->enabled && ((BoundDataBlock*)m_spModelData.m_pObject)->time > 0.0f &&
-        GetCurrentThreadId() == DAT_012024dc)
+    if (g_bThreadedParticleUpdate && g_pParallelUpdateTaskManager && ((TaskManager*)g_pParallelUpdateTaskManager)->enabled && ((BoundDataBlock*)m_spModelData.m_pObject)->time > 0.0f &&
+        GetCurrentThreadId() == g_uiParticleMainThreadID)
     {
         NiPSysUpdateTask* task = PopNiPSysUpdateTask();
         if (task)
         {
-            ((Host_00c258e0*)task)->AssignRefAndValue(this, fTime);
-            if (((TaskManager*)DAT_011f5b04)->Queue(task, DAT_011ae6e0))
+            ((AssignRefAndValue_Class*)task)->AssignRefAndValue(this, fTime);
+            if (((TaskManager*)g_pParallelUpdateTaskManager)->Queue(task, g_uiParticleUpdateTaskPriority))
                 return;
             // NiTask exposes the original virtual release slot as vf37.
             task->vf37();
@@ -1470,20 +1478,21 @@ void NiParticleSystem::UpdateSystem(float fTime)
     Update(fTime);
 }
 
-struct S_00c1b0b0_Base
+struct NiObject_Base
 {
     bool NiLines_RegisterStreamables(NiStream* kStream);
 };
 
 // Calls the base routine, then invokes v21 on each linked element with kStream, and returns true if the base routine succeeds.
 // @fnv 0x00c1b0b0
+// src: XBOX_RETAIL_PDB 0x00c1b0b0
 // pdb: NiParticleSystem::RegisterStreamables | NiParticleSystem.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: kIter, pkModifier
 bool NiParticleSystem::RegisterStreamables(NiStream& stream)
 {
     NiStream* kStream = &stream;
-    if (!((S_00c1b0b0_Base*)this)->NiLines_RegisterStreamables(kStream))
+    if (!((NiObject_Base*)this)->NiLines_RegisterStreamables(kStream))
         return false;
 
     for (NiTListItem<NiObject*>* pkPos = (NiTListItem<NiObject*>*)m_kModifiers.m_pkHead; pkPos;)
@@ -1588,11 +1597,11 @@ struct ParticleCloneBase
 
 // Clone particle-system state, modifiers, and model data after the base clone routine.
 // @fnv 0x00c1b6f0
-// src: XBOX_PDB 0x00c1b6f0
+// src: XBOX_RETAIL_PDB 0x00c1b6f0
 // pdb: NiParticleSystem::CopyMembers | NiParticleSystem.obj | retail, call graph, high
 // pdb params: pkDest, kCloning
 // pdb locals: kIter, pkModifier
-void NiParticleSystem::CopyMembers_00c1b6f0(NiParticleSystem* pkDest, CloningProcess& kCloning)
+void NiParticleSystem::CopyMembers(NiParticleSystem* pkDest, CloningProcess& kCloning)
 {
     ((ParticleCloneBase*)this)->NiParticleMeshes_CopyMembers(pkDest, kCloning);
 
@@ -1613,7 +1622,7 @@ void NiParticleSystem::CopyMembers_00c1b6f0(NiParticleSystem* pkDest, CloningPro
 }
 
 #include <windows.h>
-namespace fnv_00c1b4a0 {
+namespace fnv_AddHead {
 
 struct NiRefObjectPtr
 {
@@ -1641,15 +1650,15 @@ struct NodePoolView
     void* AddHead();
 };
 
-typedef NiTPointerListBase<fnv_00c1b4a0::NodePoolView, fnv_00c1b4a0::NiRefObjectPtr > RefObjectList;
+typedef NiTPointerListBase<fnv_AddHead::NodePoolView, fnv_AddHead::NiRefObjectPtr > RefObjectList;
 
 
 // @fnv 0x00c1b4a0
 }
-template <> void NiTPointerListBase<fnv_00c1b4a0::NodePoolView, fnv_00c1b4a0::NiRefObjectPtr >::AddHead(const fnv_00c1b4a0::NiRefObjectPtr& element)
+template <> void NiTPointerListBase<fnv_AddHead::NodePoolView, fnv_AddHead::NiRefObjectPtr >::AddHead(const fnv_AddHead::NiRefObjectPtr& element)
 {
-    using namespace fnv_00c1b4a0;
-    fnv_00c1b4a0::NiparticlesystemListNodeView* pkNode = (fnv_00c1b4a0::NiparticlesystemListNodeView*)m_kItemCount.AddHead();
+    using namespace fnv_AddHead;
+    fnv_AddHead::NiparticlesystemListNodeView* pkNode = (fnv_AddHead::NiparticlesystemListNodeView*)m_kItemCount.AddHead();
     pkNode->m_element = element;
     pkNode->m_pkPrev = 0;
     pkNode->m_pkNext = m_pkHead;
@@ -1660,5 +1669,5 @@ template <> void NiTPointerListBase<fnv_00c1b4a0::NodePoolView, fnv_00c1b4a0::Ni
     m_kItemCount.m_uiCount++;
     m_pkHead = pkNode;
 }
-namespace fnv_00c1b4a0 {
-}  // namespace fnv_00c1b4a0
+namespace fnv_AddHead {
+}  // namespace fnv_AddHead

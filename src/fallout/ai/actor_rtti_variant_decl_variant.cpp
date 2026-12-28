@@ -19,14 +19,14 @@ class DetectionViewData
 };
 
 
-struct FUN_009eb500
+struct ProcessArray
 {
     int type, unknown04, unknown08, unknown0C, unknown10;
     int unknown14, unknown18, unknown1C, unknown20, unknown24;
     int unknown28, unknown2C, unknown30, unknown34, unknown38;
-    FUN_009eb500(int, TESObjectREFR*, Actor*, int, int, int);
-    Actor* FUN_0044ddc0();
-    Actor* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    ProcessArray(int, TESObjectREFR*, Actor*, int, int, int);
+    Actor* GetFlags_0044ddc0_2();
+    Actor* GetFormID_0084e3a0_2();
     void AddActor(Actor*);
 };
 
@@ -34,33 +34,33 @@ struct CrimeLimit
 {
     int* Setting_Int();
 };
-extern CrimeLimit g_011cd9f4;
+extern CrimeLimit iPickPocketWarnings;
 struct CrimeCalendar
 {
-    float FUN_00867da0();
-    char FUN_00867d60();
-    int FUN_00867d20();
+    float GetHour();
+    char GetDay();
+    int GetMonth();
     int Calendar_GetYear();
 };
-extern CrimeCalendar g_011de7b8;
+extern CrimeCalendar g_calendar_011de7b8;
 struct CrimeQueue
 {
-    void AddObjectToList(FUN_009eb500*);
+    void AddObjectToList(ProcessArray*);
 };
-extern CrimeQueue g_011e0e80;
+extern CrimeQueue g_processLists_011e0e80;
 
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* g_thePlayer_011dea3c_2;
 // @fnv 0x008c00e0
-// src: XBOX_PDB 0x008c00e0
+// src: XBOX_RETAIL_PDB 0x008c00e0
 // pdb: Actor::PickpocketAlarm | Actor.obj | retail, upstream name already matches, high
 // pdb params: apRef, apObj, ainumb
 // pdb locals: bpers, pnpc, ptargactor, elevel, bsendwarning, pactor, pcrime, pdetect, battack, iday
 void Actor::PickpocketAlarm(TESObjectREFR* apRef, int apObj, int ainumb)
 {
     bool status = false;
-    if ((Actor*)this != DAT_011dea3c)
+    if ((Actor*)this != g_thePlayer_011dea3c_2)
         return;
-    if (DAT_011dea3c->GetField230() < *g_011cd9f4.Setting_Int() && (Actor*)this == DAT_011dea3c)
+    if (g_thePlayer_011dea3c_2->GetField230() < *iPickPocketWarnings.Setting_Int() && (Actor*)this == g_thePlayer_011dea3c_2)
         status = true;
     Actor* entry = dynamic_cast<Actor*>(apRef);
     if (entry->IsDead() || entry->IsDisabled())
@@ -68,15 +68,15 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, int apObj, int ainumb)
         entry->GetProcess()->SetIsWeaponReady(true);
         return;
     }
-    if ((Actor*)this != DAT_011dea3c && ActorValueOwner::GetActorValueAsInteger(static_cast<ActorValue::Index>(42)) == 100 && IsSneaking())
+    if ((Actor*)this != g_thePlayer_011dea3c_2 && ActorValueOwner::GetActorValueAsInteger(static_cast<ActorValue::Index>(42)) == 100 && IsSneaking())
         return;
-    FUN_009eb500* isLowLevel = 0;
-    isLowLevel = new FUN_009eb500(1, apRef, (Actor*)this, apObj, ainumb, 0);
+    ProcessArray* isLowLevel = 0;
+    isLowLevel = new ProcessArray(1, apRef, (Actor*)this, apObj, ainumb, 0);
     Actor* target = (Actor*)apRef;
     bool crime = false;
-    if ((isLowLevel && target == isLowLevel->FUN_0044ddc0()) || isLowLevel->FUN_0044ddc0()->TESObjectREFR_IsAnOwner(target, true))
+    if ((isLowLevel && target == isLowLevel->GetFlags_0044ddc0_2()) || isLowLevel->GetFlags_0044ddc0_2()->TESObjectREFR_IsAnOwner(target, true))
         crime = true;
-    DetectionViewData* base = target->GetProcess()->GetDetectionState(isLowLevel->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), BaseProcess::_DetectionListType::BY_ME);
+    DetectionViewData* base = target->GetProcess()->GetDetectionState(isLowLevel->GetFormID_0084e3a0_2(), BaseProcess::_DetectionListType::BY_ME);
     DETECTION_LEVEL victim = static_cast<DETECTION_LEVEL>(3);
     if (!base)
         target->GetProcess()->InsertIntoDetectionArray(target, victim);
@@ -84,9 +84,9 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, int apObj, int ainumb)
         base->level = victim;
     TESNPC* form = dynamic_cast<TESNPC*>(target->GetObjectReference());
     entry->GetProcess()->SetIsWeaponReady(true);
-    target->GetExtraData()->AddOrCreateExtraItem(isLowLevel, g_011de7b8.FUN_00867da0());
+    target->GetExtraData()->AddOrCreateExtraItem(isLowLevel, g_calendar_011de7b8.GetHour());
     isLowLevel->AddActor((Actor*)this);
-    g_011e0e80.AddObjectToList(isLowLevel);
+    g_processLists_011e0e80.AddObjectToList(isLowLevel);
     target->Actor_IncrementMinorCrimes();
     target->Actor_AddFactionMinorCrime(true, true);
     if (bAttackOnNextTheft)
@@ -95,7 +95,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, int apObj, int ainumb)
         if (iThiefCrimeStamp > 0)
         {
             int day = iThiefCrimeStamp & 0x1ff;
-            if (day != g_011de7b8.FUN_00867d60())
+            if (day != g_calendar_011de7b8.GetDay())
             {
                 alert = false;
                 bAttackOnNextTheft = false;
@@ -103,7 +103,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, int apObj, int ainumb)
         }
         if (alert)
         {
-            this->Alert(DAT_011dea3c, 0, 1, 0, 0, 0, 1, 0);
+            this->Alert(g_thePlayer_011dea3c_2, 0, 1, 0, 0, 0, 1, 0);
             return;
         }
     }
@@ -111,7 +111,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, int apObj, int ainumb)
     {
         bAttackOnNextTheft = true;
         iThiefCrimeStamp =
-            (g_011de7b8.FUN_00867d20() << 9) | g_011de7b8.FUN_00867d60() | (g_011de7b8.Calendar_GetYear() << 13);
+            (g_calendar_011de7b8.GetMonth() << 9) | g_calendar_011de7b8.GetDay() | (g_calendar_011de7b8.Calendar_GetYear() << 13);
     }
     target->Actor_InitiatePickPocketWarning((Actor*)this);
 }

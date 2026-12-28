@@ -15,7 +15,7 @@ class FormChangeRecord
 {
   public:
     unsigned int flags;
-    bool FUN_00562210(unsigned int mask);
+    bool Clear_00562210(unsigned int mask);
 };
 class BGSChangeFlagsState
 {

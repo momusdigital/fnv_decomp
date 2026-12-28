@@ -213,7 +213,7 @@ struct Reference
 {
     int unk00, unk04, unk08;
     Metadata* metadata;
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 extern void hkpWorld_removePhantomBatch();
 
@@ -227,7 +227,7 @@ __forceinline void RemoveWorldReferences(hkpWorld* world, Reference** references
     operation.address = hkpWorld_removePhantomBatch;
     (world->*operation.method)(references, count);
 }
-void* FUN_00ec61c0(void*, int, unsigned);
+void* _fnv_zlib_memset_00ec61c0(void*, int, unsigned);
 struct Owner
 {
     virtual void method0();
@@ -285,6 +285,7 @@ struct Owner
     void ClearReferences();
 };
 // @fnv 0x00c67bc0
+// src: XBOX_RETAIL_PDB 0x00c67bc0
 // pdb: bhkWorld::RemoveBatchedPhantoms | bhkWorld.obj | retail, call graph, high
 // pdb locals: tempMemContext, pw, i, pphantom
 void Owner::ClearReferences()
@@ -307,9 +308,9 @@ void Owner::ClearReferences()
                     if (metadata)
                         metadata->flags &= ~32;
                 }
-                references[i]->FUN_00c905b0();
+                references[i]->hkReferencedObject_removeReference();
             }
-            FUN_00ec61c0(references, 0, count * 4);
+            _fnv_zlib_memset_00ec61c0(references, 0, count * 4);
             count = 0;
         }
     }
@@ -348,7 +349,7 @@ void D00370CleanupBoth(hkArrayBase<void*>* a, hkArrayBase<void*>* b)
 
 // RemoveZeroEntries - removes the NULL entries of a small array.
 
-struct FNV_SmallArray_00d00320
+struct RemoveZeroEntries_FNV_SmallArray
 {
     int* m_pItems;
     unsigned short m_uiItemCount;
@@ -356,7 +357,7 @@ struct FNV_SmallArray_00d00320
 
 // Removes every zero element from the array by shifting later items down and decrementing the count.
 // @fnv 0x00d00320
-static __declspec(noinline) void RemoveZeroEntries(FNV_SmallArray_00d00320* pArray)
+static __declspec(noinline) void RemoveZeroEntries(RemoveZeroEntries_FNV_SmallArray* pArray)
 {
     unsigned short nCount = pArray->m_uiItemCount;
     for (int i = (int)nCount - 1; i >= 0; i--)
@@ -372,7 +373,7 @@ static __declspec(noinline) void RemoveZeroEntries(FNV_SmallArray_00d00320* pArr
     }
 }
 
-void KeepAlive_00d00320(FNV_SmallArray_00d00320* pArray)
+void RemoveZeroEntries_00d00320(RemoveZeroEntries_FNV_SmallArray* pArray)
 {
     RemoveZeroEntries(pArray);
 }
@@ -380,7 +381,7 @@ void KeepAlive_00d00320(FNV_SmallArray_00d00320* pArray)
 extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 class hkpAction;
 struct Array833
 {
@@ -411,7 +412,7 @@ __forceinline void CaptureTicks833(volatile unsigned int& ticks)
 }
 __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 {
-    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end.m_storage);
     if (reinterpret_cast<char*>(command) < stream->m_capacityMinus16.m_storage)
     {
@@ -445,11 +446,11 @@ void __cdecl hkpWorldCallbackUtil_fireActionAdded(hkpWorld* world, hkpAction* ac
     worldCallbackUtil_cleanupNullPointers(listeners);
 }
 
-namespace fnv_00d00500 {
+namespace fnv_fireEntityAdded {
 extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 struct Array833
 {
     hkpEntityListener** data;
@@ -479,7 +480,7 @@ __forceinline void CaptureTicks833(volatile unsigned int& ticks)
 }
 __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 {
-    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end.m_storage);
     if (reinterpret_cast<char*>(command) < stream->m_capacityMinus16.m_storage)
     {
@@ -512,13 +513,13 @@ void __cdecl hkpWorldCallbackUtil_fireEntityAdded(hkpWorld* world, hkpEntity* en
     }
     worldCallbackUtil_cleanupNullPointers(listeners);
 }
-}  // namespace fnv_00d00500
+}  // namespace fnv_fireEntityAdded
 
-namespace fnv_00d006e0 {
+namespace fnv_fireEntitySetMotionType {
 extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 struct Array833
 {
     hkpEntityListener** data;
@@ -548,7 +549,7 @@ __forceinline void CaptureTicks833(volatile unsigned int& ticks)
 }
 __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 {
-    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end.m_storage);
     if (reinterpret_cast<char*>(command) < stream->m_capacityMinus16.m_storage)
     {
@@ -559,7 +560,7 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
         stream->m_end.m_storage = reinterpret_cast<char*>(command + 1);
     }
 }
-// Invokes entitySetMotionTypeCallback on each non-null listener in world->m_kEntityListenerArray, then compacts the listener array via FUN_00d00370.
+// Invokes entitySetMotionTypeCallback on each non-null listener in world->m_kEntityListenerArray, then compacts the listener array via worldCallbackUtil_cleanupNullPointers.
 // @fnv 0x00d006e0
 // src: XBOX_RETAIL_PDB 0x00d006e0
 // pdb: hkpWorldCallbackUtil::fireEntitySetMotionType | hkpWorldCallbackUtil.obj | retail, call graph, high
@@ -581,13 +582,13 @@ void __cdecl hkpWorldCallbackUtil_fireEntitySetMotionType(hkpWorld* world, hkpEn
     }
     worldCallbackUtil_cleanupNullPointers(listeners);
 }
-}  // namespace fnv_00d006e0
+}  // namespace fnv_fireEntitySetMotionType
 
-namespace fnv_00d00780 {
+namespace fnv_firePhantomAdded {
 extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 struct Array833
 {
     hkpPhantomListener** data;
@@ -617,7 +618,7 @@ __forceinline void CaptureTicks833(volatile unsigned int& ticks)
 }
 __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 {
-    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end.m_storage);
     if (reinterpret_cast<char*>(command) < stream->m_capacityMinus16.m_storage)
     {
@@ -628,7 +629,7 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
         stream->m_end.m_storage = reinterpret_cast<char*>(command + 1);
     }
 }
-// Invokes PhantomAddedCallback on each non-null hkpPhantomListener in world->m_kPhantomListeners, then removes null entries via FUN_00d00370.
+// Invokes PhantomAddedCallback on each non-null hkpPhantomListener in world->m_kPhantomListeners, then removes null entries via worldCallbackUtil_cleanupNullPointers.
 // @fnv 0x00d00780
 // src: XBOX_RETAIL_PDB 0x00d00780
 // pdb: hkpWorldCallbackUtil::firePhantomAdded | hkpWorldCallbackUtil.obj | retail, string-set bridge, high
@@ -650,11 +651,11 @@ void __cdecl hkpWorldCallbackUtil_firePhantomAdded(hkpWorld* world, hkpPhantom* 
     }
     worldCallbackUtil_cleanupNullPointers(listeners);
 }
-}  // namespace fnv_00d00780
+}  // namespace fnv_firePhantomAdded
 
 #include <windows.h>
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
 
@@ -676,9 +677,9 @@ struct ListenerList
 };
 
 
-// Iterates the listener list in apOwner in reverse, calling OnEvent on each non-null item with tracing, then calls FUN_00d00370 on the list.
+// Iterates the listener list in apOwner in reverse, calling OnEvent on each non-null item with tracing, then calls worldCallbackUtil_cleanupNullPointers on the list.
 // @fnv 0x00d00bf0
-// src: HAVOK_LIB 0x00d00bf0
+// src: XBOX_RETAIL_PDB 0x00d00bf0
 // pdb: hkpWorldCallbackUtil::fireConstraintRepaired | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, event
 void __cdecl hkpWorldCallbackUtil_fireConstraintRepaired(hkpWorld* world, void* event)
@@ -699,7 +700,7 @@ void __cdecl hkpWorldCallbackUtil_fireConstraintRepaired(hkpWorld* world, void* 
             ListenerBase* pItem = (ListenerBase*)state.list->m_data[i];
             if (pItem != 0)
             {
-                hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(DAT_0126835c);
+                hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(g_pMonitorStream_0126835c);
                 hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
                 if (reinterpret_cast<char*>(pRec) < pBuf->m_capacityMinus16.m_storage)
                 {
@@ -710,7 +711,7 @@ void __cdecl hkpWorldCallbackUtil_fireConstraintRepaired(hkpWorld* world, void* 
                     pBuf->m_end.m_storage = reinterpret_cast<char*>(pRec + 1);
                 }
                 pItem->OnEvent(event);
-                hkMonitorStream* pBuf2 = (hkMonitorStream*)pfnTls(DAT_0126835c);
+                hkMonitorStream* pBuf2 = (hkMonitorStream*)pfnTls(g_pMonitorStream_0126835c);
                 hkMonitorStream::TimerCommand* pRec2 = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf2->m_end.m_storage);
                 if (reinterpret_cast<char*>(pRec2) < pBuf2->m_capacityMinus16.m_storage)
                 {
@@ -776,7 +777,7 @@ extern const char g_D00CA0TimerEnd[];
 
 // Invokes entityCallback on each non-null listener in the world's entity listener array, then removes null entries.
 // @fnv 0x00d00ca0
-// src: HAVOK_LIB 0x00d00ca0
+// src: XBOX_RETAIL_PDB 0x00d00ca0
 // pdb: hkpWorldCallbackUtil::fireContactPointCallback | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, event
 void __cdecl hkpWorldCallbackUtil_fireContactPointCallback(hkpWorld* world, void* event)
@@ -796,11 +797,11 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointCallback(hkpWorld* world, void
     D00CA0CleanupNullPointers(listeners);
 }
 
-namespace fnv_00d00d40 {
+namespace fnv_fireContactConstraintAddedCallback {
 extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 class CollisionEvent;
 class NewCollisionListener
 {
@@ -837,7 +838,7 @@ __forceinline void CaptureTicks833(volatile unsigned int& ticks)
 }
 __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 {
-    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end.m_storage);
     if (reinterpret_cast<char*>(command) < stream->m_capacityMinus16.m_storage)
     {
@@ -870,7 +871,7 @@ void __cdecl hkpWorldCallbackUtil_fireContactConstraintAddedCallback(hkpWorld* w
     }
     worldCallbackUtil_cleanupNullPointers(listeners);
 }
-}  // namespace fnv_00d00d40
+}  // namespace fnv_fireContactConstraintAddedCallback
 
 extern DWORD g_D00DE0TlsIndex;
 
@@ -924,7 +925,7 @@ extern const char g_D00DE0TimerEnd[];
 
 // Invokes entityCallback on each non-null listener in the world's entity listener array, then removes null entries.
 // @fnv 0x00d00de0
-// src: HAVOK_LIB 0x00d00de0
+// src: XBOX_RETAIL_PDB 0x00d00de0
 // pdb: hkpWorldCallbackUtil::fireContactConstraintRemovedCallback | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, event
 void __cdecl hkpWorldCallbackUtil_fireContactConstraintRemovedCallback(hkpWorld* world, void* event)
@@ -1002,7 +1003,7 @@ extern const char g_D00E80TimerEnd[];
 
 // Iterates the world's entity listener array in reverse, calling each non-null listener's actionCallback with the world, then compacts out null entries.
 // @fnv 0x00d00e80
-// src: HAVOK_LIB 0x00d00e80
+// src: XBOX_RETAIL_PDB 0x00d00e80
 // pdb: hkpWorldCallbackUtil::fireWorldDeleted | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world
 void __cdecl hkpWorldCallbackUtil_fireWorldDeleted(hkpWorld* world)
@@ -1022,11 +1023,11 @@ void __cdecl hkpWorldCallbackUtil_fireWorldDeleted(hkpWorld* world)
 }
 
 class hkpPhantom;
-namespace fnv_00d00f30 {
+namespace fnv_fireWorldRemoveAll {
 extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 class WorldDeletionListener
 {
   public:
@@ -1063,7 +1064,7 @@ __forceinline void CaptureTicks833(volatile unsigned int& ticks)
 }
 __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 {
-    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end.m_storage);
     if (reinterpret_cast<char*>(command) < stream->m_capacityMinus16.m_storage)
     {
@@ -1074,7 +1075,7 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
         stream->m_end.m_storage = reinterpret_cast<char*>(command + 1);
     }
 }
-// Invokes WorldDeletedCallback on each non-null entry in world->m_kWorldDeletionListeners, then compacts the array via FUN_00d00370.
+// Invokes WorldDeletedCallback on each non-null entry in world->m_kWorldDeletionListeners, then compacts the array via worldCallbackUtil_cleanupNullPointers.
 // @fnv 0x00d00f30
 // src: XBOX_RETAIL_PDB 0x00d00f30
 // pdb: hkpWorldCallbackUtil::fireWorldRemoveAll | hkpWorldCallbackUtil.obj | retail, object-file gap fill, high
@@ -1096,14 +1097,14 @@ void __cdecl hkpWorldCallbackUtil_fireWorldRemoveAll(hkpWorld* world)
     }
     worldCallbackUtil_cleanupNullPointers(listeners);
 }
-}  // namespace fnv_00d00f30
+}  // namespace fnv_fireWorldRemoveAll
 
 class hkpPhantom;
-namespace fnv_00d01380 {
+namespace fnv_firePostSimulationCallback {
 extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 class PostSimulationListener
 {
   public:
@@ -1139,7 +1140,7 @@ __forceinline void CaptureTicks833(volatile unsigned int& ticks)
 }
 __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 {
-    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end.m_storage);
     if (reinterpret_cast<char*>(command) < stream->m_capacityMinus16.m_storage)
     {
@@ -1150,9 +1151,9 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
         stream->m_end.m_storage = reinterpret_cast<char*>(command + 1);
     }
 }
-// Iterates postSimulationListeners, calling postSimulationCallback on each non-null entry, then compacts the array via FUN_00d00370.
+// Iterates postSimulationListeners, calling postSimulationCallback on each non-null entry, then compacts the array via worldCallbackUtil_cleanupNullPointers.
 // @fnv 0x00d01380
-// src: HAVOK_LIB 0x00d01380
+// src: XBOX_RETAIL_PDB 0x00d01380
 // pdb: hkpWorldCallbackUtil::firePostSimulationCallback | hkpWorldCallbackUtil.obj | retail, string-set bridge, high
 // pdb params: world
 void __cdecl hkpWorldCallbackUtil_firePostSimulationCallback(hkpWorld* world)
@@ -1179,14 +1180,14 @@ void __cdecl hkpWorldCallbackUtil_firePostSimulationCallback(hkpWorld* world)
     }
     worldCallbackUtil_cleanupNullPointers(listeners);
 }
-}  // namespace fnv_00d01380
+}  // namespace fnv_firePostSimulationCallback
 
 class hkpPhantom;
-namespace fnv_00d01440 {
+namespace fnv_firePostIntegrateCallback {
 extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 class PostIntegrationListener
 {
   public:
@@ -1223,7 +1224,7 @@ __forceinline void CaptureTicks833(volatile unsigned int& ticks)
 }
 __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 {
-    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
+    hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(g_pMonitorStream_0126835c));
     hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end.m_storage);
     if (reinterpret_cast<char*>(command) < stream->m_capacityMinus16.m_storage)
     {
@@ -1236,7 +1237,7 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 }
 // Iterates the world's postIntegrationListeners, calling each non-null listener's postIntegrationCallback with world and stepInfo, then compacts the array.
 // @fnv 0x00d01440
-// src: HAVOK_LIB 0x00d01440
+// src: XBOX_RETAIL_PDB 0x00d01440
 // pdb: hkpWorldCallbackUtil::firePostIntegrateCallback | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, info
 void __cdecl hkpWorldCallbackUtil_firePostIntegrateCallback(hkpWorld* world, void* info)
@@ -1256,7 +1257,7 @@ void __cdecl hkpWorldCallbackUtil_firePostIntegrateCallback(hkpWorld* world, voi
     }
     worldCallbackUtil_cleanupNullPointers(listeners);
 }
-}  // namespace fnv_00d01440
+}  // namespace fnv_firePostIntegrateCallback
 
 extern DWORD g_D014F0TlsIndex;
 
@@ -1316,7 +1317,7 @@ extern const char g_D014F0TimerEnd[];
 
 // Iterates the world's entity listener array, invoking collisionAddedCallback on each non-null listener with timing markers, then removes null entries.
 // @fnv 0x00d014f0
-// src: HAVOK_LIB 0x00d014f0
+// src: XBOX_RETAIL_PDB 0x00d014f0
 // pdb: hkpWorldCallbackUtil::firePostCollideCallback | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, info
 void __cdecl hkpWorldCallbackUtil_firePostCollideCallback(hkpWorld* world, void* info)
@@ -1386,7 +1387,7 @@ extern const char g_D015A0TimerEnd[];
 
 // Invokes contactCallback on each non-null listener in world->m_kIslandPostIntegrateListeners, then removes null entries from the array.
 // @fnv 0x00d015a0
-// src: HAVOK_LIB 0x00d015a0
+// src: XBOX_RETAIL_PDB 0x00d015a0
 // pdb: hkpWorldCallbackUtil::fireIslandPostIntegrateCallback | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, island, info
 void __cdecl hkpWorldCallbackUtil_fireIslandPostIntegrateCallback(hkpWorld* world, void* island, void* info)
@@ -1457,7 +1458,7 @@ extern const char g_D01650TimerEnd[];
 
 // Invokes collisionAddedCallback on each non-null listener in the array, then removes null entries.
 // @fnv 0x00d01650
-// src: HAVOK_LIB 0x00d01650
+// src: XBOX_RETAIL_PDB 0x00d01650
 // pdb: hkpWorldCallbackUtil::fireIslandPostCollideCallback | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, island, info
 void __cdecl hkpWorldCallbackUtil_fireIslandPostCollideCallback(hkpWorld* world, void* island, void* info)
@@ -1479,9 +1480,9 @@ void __cdecl hkpWorldCallbackUtil_fireIslandPostCollideCallback(hkpWorld* world,
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" unsigned long DAT_0126835c;
+extern "C++" unsigned long g_pMonitorStream_0126835c;
 #else
-extern "C" unsigned long DAT_0126835c;
+extern "C" unsigned long g_pMonitorStream_0126835c;
 #endif
 
 struct Listener
@@ -1525,7 +1526,7 @@ static __forceinline void writeTimestamp(char* cur, const char* tag, volatile un
 
 // Iterates hkpWorld listener array, writes start/end timestamps to TLS buffer, invokes each listener, then compacts the array.
 // @fnv 0x00d01700
-// src: HAVOK_LIB 0x00d01700
+// src: XBOX_RETAIL_PDB 0x00d01700
 // pdb: hkpWorldCallbackUtil::fireContactImpulseLimitBreached | hkpWorldCallbackUtil.obj | retail, string-set bridge, high
 // pdb params: world, breachedContacts, numBreachedContacts
 void __cdecl hkpWorldCallbackUtil_fireContactImpulseLimitBreached(hkpWorld* world, void* breachedContacts, void* numBreachedContacts)
@@ -1537,7 +1538,7 @@ void __cdecl hkpWorldCallbackUtil_fireContactImpulseLimitBreached(hkpWorld* worl
     {
         if (arr->m_data[i])
         {
-            hkMonitorStream* ms = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+            hkMonitorStream* ms = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
             char* cur = ms->m_end.m_storage;
             if (cur < ms->m_capacityMinus16.m_storage)
             {
@@ -1545,7 +1546,7 @@ void __cdecl hkpWorldCallbackUtil_fireContactImpulseLimitBreached(hkpWorld* worl
                 ms->m_end.m_storage = cur + 12;
             }
             arr->m_data[i]->vfunc1(breachedContacts, numBreachedContacts);
-            ms = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+            ms = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
             cur = ms->m_end.m_storage;
             if (cur < ms->m_capacityMinus16.m_storage)
             {
@@ -1716,12 +1717,12 @@ void __cdecl hkpWorldCallbackUtil_fireContactProcess(hkpWorld* world, D019B0Even
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern unsigned long DAT_0126835c;
-extern char DAT_010cca74[];
-extern char DAT_010c41f8[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern char str_TtactRemCb[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 static inline void TimerWriteV(const char* name, volatile unsigned int& t)
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (s->m_end.m_storage < s->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)s->m_end.m_storage;
@@ -1738,7 +1739,7 @@ struct ActionListener
     virtual void v04();
     virtual void ActionRemovedCallback(void* action);
 };
-// Iterates world->m_kActionListeners in reverse, calling ActionRemovedCallback on each non-null listener, then calls FUN_00d00370 on the array.
+// Iterates world->m_kActionListeners in reverse, calling ActionRemovedCallback on each non-null listener, then calls worldCallbackUtil_cleanupNullPointers on the array.
 // @fnv 0x00d00460
 // src: XBOX_RETAIL_PDB 0x00d00460
 // pdb: hkpWorldCallbackUtil::fireActionRemoved | hkpWorldCallbackUtil.obj | retail, string-set bridge, high
@@ -1752,9 +1753,9 @@ void __cdecl hkpWorldCallbackUtil_fireActionRemoved(hkpWorld* world, void* actio
         {
             volatile unsigned int t1;
             volatile unsigned int t2;
-            TimerWriteV(DAT_010cca74, t1);
+            TimerWriteV(str_TtactRemCb, t1);
             ((ActionListener*)listen.m_data[i])->ActionRemovedCallback(action);
-            TimerWriteV(DAT_010c41f8, t2);
+            TimerWriteV(g_CFFCF0TimerEnd_010c41f8, t2);
         }
     }
     worldCallbackUtil_cleanupNullPointers(listen);
@@ -1805,7 +1806,7 @@ extern const char g_D005A0TimerEnd[];
 
 // Iterates the world's entity listener array, calling EntityRemovedCallback on each non-null listener, then removes null entries.
 // @fnv 0x00d005a0
-// src: HAVOK_LIB 0x00d005a0
+// src: XBOX_RETAIL_PDB 0x00d005a0
 // pdb: hkpWorldCallbackUtil::fireEntityRemoved | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, entity
 void __cdecl hkpWorldCallbackUtil_fireEntityRemoved(hkpWorld* world, void* entity)
@@ -1935,7 +1936,7 @@ extern const char g_D00820TimerEnd[];
 
 // Iterates the world's entity listener array, calls entityCallback on each non-null listener with the entity, then removes null entries.
 // @fnv 0x00d00820
-// src: HAVOK_LIB 0x00d00820
+// src: XBOX_RETAIL_PDB 0x00d00820
 // pdb: hkpWorldCallbackUtil::firePhantomRemoved | hkpWorldCallbackUtil.obj | retail, string-set bridge, high
 // pdb params: world, Phantom
 void __cdecl hkpWorldCallbackUtil_firePhantomRemoved(hkpWorld* world, void* Phantom)
@@ -2000,7 +2001,7 @@ extern const char g_D008C0TimerEnd[];
 
 // Iterates the world's entity listener array in reverse, invoking shapeSetCallback on each non-null listener, then compacts the array to remove null entries.
 // @fnv 0x00d008c0
-// src: HAVOK_LIB 0x00d008c0
+// src: XBOX_RETAIL_PDB 0x00d008c0
 // pdb: hkpWorldCallbackUtil::firePhantomShapeSet | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, Phantom
 void __cdecl hkpWorldCallbackUtil_firePhantomShapeSet(hkpWorld* world, void* Phantom)
@@ -2021,7 +2022,7 @@ void __cdecl hkpWorldCallbackUtil_firePhantomShapeSet(hkpWorld* world, void* Pha
 }
 
 extern "C" void _ReadWriteBarrier(void);
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 unsigned __int64 __cdecl __rdtsc(void);
 class ProfTarget
 {
@@ -2034,7 +2035,7 @@ class ProfTarget
 };
 __forceinline void ProfMark(const char* name, volatile DWORD& outTick)
 {
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -2045,7 +2046,7 @@ __forceinline void ProfMark(const char* name, volatile DWORD& outTick)
         pBuf->m_end.m_storage = reinterpret_cast<char*>(pRec + 1);
     }
 }
-// Iterates m_kTargets in reverse, calling v2 on each non-null ProfTarget with a2, then calls FUN_00d00370 on the array.
+// Iterates m_kTargets in reverse, calling v2 on each non-null ProfTarget with a2, then calls worldCallbackUtil_cleanupNullPointers on the array.
 // @fnv 0x00d00a00
 // src: XBOX_RETAIL_PDB 0x00d00a00
 // pdb: hkpWorldCallbackUtil::fireConstraintRemoved | hkpWorldCallbackUtil.obj | retail, object-file gap fill, high
@@ -2073,9 +2074,9 @@ void __cdecl hkpWorldCallbackUtil_fireConstraintRemoved(hkpWorld* pOwner, DWORD 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern unsigned long DAT_0126835c;
-extern char DAT_010ccab0[];
-extern char DAT_010c41f8[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern char str_TtconVioCb[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 struct Phantom
 {
     virtual void v00();
@@ -2084,9 +2085,9 @@ struct Phantom
     virtual void v0c();
     virtual void v10(int a);
 };
-// Iterates owner's m_kListeners in reverse, calling v10 with a2 on each non-null listener between timer samples, then calls FUN_00d00370 on the array.
+// Iterates owner's m_kListeners in reverse, calling v10 with a2 on each non-null listener between timer samples, then calls worldCallbackUtil_cleanupNullPointers on the array.
 // @fnv 0x00d00aa0
-// src: HAVOK_LIB 0x00d00aa0
+// src: XBOX_RETAIL_PDB 0x00d00aa0
 // pdb: hkpWorldCallbackUtil::fireConstraintViolated | hkpWorldCallbackUtil.obj | retail, string-set bridge, high
 // pdb params: world, constraint
 void __cdecl hkpWorldCallbackUtil_fireConstraintViolated(hkpWorld* world, int constraint)
@@ -2098,9 +2099,9 @@ void __cdecl hkpWorldCallbackUtil_fireConstraintViolated(hkpWorld* world, int co
         {
             volatile unsigned int t1;
             volatile unsigned int t2;
-            TimerWriteV(DAT_010ccab0, t1);
+            TimerWriteV(str_TtconVioCb, t1);
             ((Phantom*)listen.m_data[i])->v10(constraint);
-            TimerWriteV(DAT_010c41f8, t2);
+            TimerWriteV(g_CFFCF0TimerEnd_010c41f8, t2);
         }
     }
     worldCallbackUtil_cleanupNullPointers(listen);
@@ -2109,13 +2110,13 @@ void __cdecl hkpWorldCallbackUtil_fireConstraintViolated(hkpWorld* world, int co
 extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" unsigned long DAT_0126835c;
+extern "C++" unsigned long g_pMonitorStream_0126835c;
 #else
-extern "C" unsigned long DAT_0126835c;
+extern "C" unsigned long g_pMonitorStream_0126835c;
 #endif
-extern "C" char str_010ccaf8;
-extern "C" char str_010ccaec;
-extern "C" char str_010c41f8;
+extern "C" char str_TtislActCb;
+extern "C" char str_TtentActCb;
+extern "C" char g_CFFCF0TimerEnd_010c41f8_2;
 struct Scene;
 struct Entity;
 struct Callback
@@ -2303,7 +2304,7 @@ static __declspec(noinline) void RemoveZeroEntries(CallbackList* list)
         }
     }
 }
-// Calls game->m_kIslandActivationListeners callbacks with scene, then each scene entity's callbacks, bracketed by a field94 inc/dec; at zero may call FUN_00c91120 or FUN_00c91140.
+// Calls game->m_kIslandActivationListeners callbacks with scene, then each scene entity's callbacks, bracketed by a field94 inc/dec; at zero may call ExecutePendingOperations_Class or ExecutePendingOperationQueues_Class.
 // @fnv 0x00d00fe0
 // src: XBOX_RETAIL_PDB 0x00d00fe0
 // pdb: hkpWorldCallbackUtil::fireIslandActivated | hkpWorldCallbackUtil.obj | retail, string-set bridge, high
@@ -2324,11 +2325,11 @@ void __cdecl hkpWorldCallbackUtil_fireIslandActivated(hkpWorld* game, Scene* isl
         if (pSlots->m_data[i])
         {
             {
-                hkMonitorStream* log = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+                hkMonitorStream* log = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
                 unsigned int* current = (unsigned int*)log->m_end.m_storage;
                 if (current < (unsigned int*)log->m_capacityMinus16.m_storage)
                 {
-                    current[0] = (unsigned int)&str_010ccaf8;
+                    current[0] = (unsigned int)&str_TtislActCb;
                     _ReadWriteBarrier();
                     timer.tick1 = (unsigned int)__rdtsc();
                     current[1] = timer.tick1;
@@ -2337,11 +2338,11 @@ void __cdecl hkpWorldCallbackUtil_fireIslandActivated(hkpWorld* game, Scene* isl
             }
             ((Callback*)pSlots->m_data[i])->invoke(island);
             {
-                hkMonitorStream* log = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+                hkMonitorStream* log = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
                 unsigned int* current = (unsigned int*)log->m_end.m_storage;
                 if (current < (unsigned int*)log->m_capacityMinus16.m_storage)
                 {
-                    current[0] = (unsigned int)&str_010c41f8;
+                    current[0] = (unsigned int)&g_CFFCF0TimerEnd_010c41f8_2;
                     _ReadWriteBarrier();
                     timer.tick2 = (unsigned int)__rdtsc();
                     current[1] = timer.tick2;
@@ -2362,11 +2363,11 @@ void __cdecl hkpWorldCallbackUtil_fireIslandActivated(hkpWorld* game, Scene* isl
                 if (callbacks->slots[j])
                 {
                     {
-                        hkMonitorStream* log = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+                        hkMonitorStream* log = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
                         unsigned int* current = (unsigned int*)log->m_end.m_storage;
                         if (current < (unsigned int*)log->m_capacityMinus16.m_storage)
                         {
-                            current[0] = (unsigned int)&str_010ccaec;
+                            current[0] = (unsigned int)&str_TtentActCb;
                             _ReadWriteBarrier();
                             timer.tick2 = (unsigned int)__rdtsc();
                             current[1] = timer.tick2;
@@ -2375,11 +2376,11 @@ void __cdecl hkpWorldCallbackUtil_fireIslandActivated(hkpWorld* game, Scene* isl
                     }
                     callbacks->slots[j]->execute(island->field48[i]);
                     {
-                        hkMonitorStream* log = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+                        hkMonitorStream* log = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
                         unsigned int* current = (unsigned int*)log->m_end.m_storage;
                         if (current < (unsigned int*)log->m_capacityMinus16.m_storage)
                         {
-                            current[0] = (unsigned int)&str_010c41f8;
+                            current[0] = (unsigned int)&g_CFFCF0TimerEnd_010c41f8_2;
                             _ReadWriteBarrier();
                             timer.tick1 = (unsigned int)__rdtsc();
                             current[1] = timer.tick1;
@@ -2394,18 +2395,18 @@ void __cdecl hkpWorldCallbackUtil_fireIslandActivated(hkpWorld* game, Scene* isl
     if (--game->m_criticalOperationsLockCount == 0 && !game->m_blockExecutingPendingOperations)
     {
         if (game->m_pendingOperationsCount)
-            game->FUN_00c91120();
+            game->ExecutePendingOperations_Class();
         if (game->m_pendingOperationQueueCount == 1 && game->m_pendingBodyOperationsCount)
-            game->UpdateFields_00c91140();
+            game->ExecutePendingOperationQueues_00c91140();
     }
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern unsigned long DAT_0126835c;
-extern char DAT_010cca50[];
-extern char DAT_010c41f8[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern char str_TtcpRemCb[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 struct ContactListener
 {
     virtual void v00();
@@ -2420,9 +2421,9 @@ struct RemovedEvent
     int m_00, m_04, m_08, m_0c;
     void* m_iUnknownValue;
 };
-// Iterates world->m_kContactListeners in reverse, calling HandleContactEvent(&event) on each non-null listener between timer samples, then calls FUN_00d00370.
+// Iterates world->m_kContactListeners in reverse, calling HandleContactEvent(&event) on each non-null listener between timer samples, then calls worldCallbackUtil_cleanupNullPointers.
 // @fnv 0x00d01900
-// src: HAVOK_LIB 0x00d01900
+// src: XBOX_RETAIL_PDB 0x00d01900
 // pdb: hkpWorldCallbackUtil::fireContactPointRemoved | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, event
 void __cdecl hkpWorldCallbackUtil_fireContactPointRemoved(hkpWorld* world, RemovedEvent& event)
@@ -2435,15 +2436,15 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointRemoved(hkpWorld* world, Remov
         {
             volatile unsigned int t1;
             volatile unsigned int t2;
-            TimerWriteV(DAT_010cca50, t1);
+            TimerWriteV(str_TtcpRemCb, t1);
             ((ContactListener*)listen.m_data[i])->HandleContactEvent(&event);
-            TimerWriteV(DAT_010c41f8, t2);
+            TimerWriteV(g_CFFCF0TimerEnd_010c41f8, t2);
         }
     }
     worldCallbackUtil_cleanupNullPointers(listen);
 }
 
-extern void*(__stdcall* DAT_00fdf044)(unsigned long);
+extern void*(__stdcall* g_pfnTlsGetValue)(unsigned long);
 class ListenerObjQ
 {
   public:
@@ -2459,9 +2460,9 @@ struct ListenerArrayQ
     ListenerObjQ** m_ppItems;
     unsigned long m_uiItemCount;
 };
-// Iterates pOwner's listener array, profiling each call to v05(a2), then calls FUN_00d00370 on the array.
+// Iterates pOwner's listener array, profiling each call to v05(a2), then calls worldCallbackUtil_cleanupNullPointers on the array.
 // @fnv 0x00d00b40
-// src: HAVOK_LIB 0x00d00b40
+// src: XBOX_RETAIL_PDB 0x00d00b40
 // pdb: hkpWorldCallbackUtil::fireConstraintBroken | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, event
 void __cdecl hkpWorldCallbackUtil_fireConstraintBroken(hkpWorld* world, unsigned long event)
@@ -2477,13 +2478,13 @@ void __cdecl hkpWorldCallbackUtil_fireConstraintBroken(hkpWorld* world, unsigned
     int i = (int)state.arr->m_uiItemCount - 1;
     if (i >= 0)
     {
-        void*(__stdcall * getBuf)(unsigned long) = DAT_00fdf044;
+        void*(__stdcall * getBuf)(unsigned long) = g_pfnTlsGetValue;
         do
         {
             ListenerObjQ* pItem = state.arr->m_ppItems[i];
             if (pItem != 0)
             {
-                hkMonitorStream* pBuf = (hkMonitorStream*)getBuf(DAT_0126835c);
+                hkMonitorStream* pBuf = (hkMonitorStream*)getBuf(g_pMonitorStream_0126835c);
                 if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
                 {
                     hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -2496,7 +2497,7 @@ void __cdecl hkpWorldCallbackUtil_fireConstraintBroken(hkpWorld* world, unsigned
 
                 pItem->v05(event);
 
-                pBuf = (hkMonitorStream*)getBuf(DAT_0126835c);
+                pBuf = (hkMonitorStream*)getBuf(g_pMonitorStream_0126835c);
                 if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
                 {
                     hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -2515,36 +2516,36 @@ void __cdecl hkpWorldCallbackUtil_fireConstraintBroken(hkpWorld* world, unsigned
 
 // Based on an unverified 2026-10-22 contribution.
 extern "C" void _ReadWriteBarrier(void);
-extern DWORD DAT_0126835c;
-extern LPVOID(WINAPI* DAT_00fdf044)(DWORD);
+extern DWORD g_pMonitorStream_0126835c;
+extern LPVOID(WINAPI* g_pfnTlsGetValue)(DWORD);
 unsigned __int64 __cdecl __rdtsc(void);
-struct S00d01850_Out
+struct hkpWorldCallbackUtil_Out
 {
     int unk00, unk04, unk08;
     DWORD unk0C;
     DWORD m_i10;
 };
-class S00d01850_Item
+class hkpWorldCallbackUtil_Item
 {
   public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void vtbl10(S00d01850_Out*);
+    virtual void vtbl10(hkpWorldCallbackUtil_Out*);
     virtual void v5();
 };
-struct S00d01850_ItemList
+struct hkpWorldCallbackUtil_ItemList
 {
-    S00d01850_Item** m_ppItems;
+    hkpWorldCallbackUtil_Item** m_ppItems;
     int m_iArrayLength;
 };
-// Zeroes pOut->unk0C, calls vtbl10(pOut) on each non-null list item from the end with profiler records, then calls FUN_00d00370 on the list.
+// Zeroes pOut->unk0C, calls vtbl10(pOut) on each non-null list item from the end with profiler records, then calls worldCallbackUtil_cleanupNullPointers on the list.
 // @fnv 0x00d01850
-// src: HAVOK_LIB 0x00d01850
+// src: XBOX_RETAIL_PDB 0x00d01850
 // pdb: hkpWorldCallbackUtil::fireContactPointAdded | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, event
-void __cdecl hkpWorldCallbackUtil_fireContactPointAdded(hkpWorld* world, S00d01850_Out* event)
+void __cdecl hkpWorldCallbackUtil_fireContactPointAdded(hkpWorld* world, hkpWorldCallbackUtil_Out* event)
 {
     volatile DWORD t1;
     volatile DWORD t2;
@@ -2554,12 +2555,12 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointAdded(hkpWorld* world, S00d018
     int i = pCallbacks->m_iElementCount - 1;
     if (i >= 0)
     {
-        LPVOID(WINAPI * pfnTls)(DWORD) = DAT_00fdf044;
+        LPVOID(WINAPI * pfnTls)(DWORD) = g_pfnTlsGetValue;
         for (; i >= 0; --i)
         {
             if (pCallbacks->m_data[i] != 0)
             {
-                hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(DAT_0126835c);
+                hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(g_pMonitorStream_0126835c);
                 if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
                 {
                     hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -2569,8 +2570,8 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointAdded(hkpWorld* world, S00d018
                     pRec->m_time0 = t1;
                     pBuf->m_end.m_storage = reinterpret_cast<char*>(pRec + 1);
                 }
-                ((S00d01850_Item*)pCallbacks->m_data[i])->vtbl10(event);
-                hkMonitorStream* pBuf2 = (hkMonitorStream*)pfnTls(DAT_0126835c);
+                ((hkpWorldCallbackUtil_Item*)pCallbacks->m_data[i])->vtbl10(event);
+                hkMonitorStream* pBuf2 = (hkMonitorStream*)pfnTls(g_pMonitorStream_0126835c);
                 if (pBuf2->m_end.m_storage < pBuf2->m_capacityMinus16.m_storage)
                 {
                     hkMonitorStream::TimerCommand* pRec2 = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf2->m_end.m_storage);
@@ -2588,11 +2589,11 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointAdded(hkpWorld* world, S00d018
 
 #include <windows.h>
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
-extern const char str_010ccb10[];
-extern const char str_010ccb04[];
+extern const char str_TtislDeacCb[];
+extern const char str_TtentDeacCb[];
 
 struct S011b0_Listener
 {
@@ -2603,7 +2604,7 @@ struct S011b0_Listener
 
 struct S011b0_Ext
 {
-    FNV_SmallArray_00d00320 m_kContactListenerArray;
+    RemoveZeroEntries_FNV_SmallArray m_kContactListenerArray;
 };
 
 struct S011b0_Entity
@@ -2769,9 +2770,9 @@ struct S011b0_Island
 };
 
 
-// Calls the world's and each entity's listeners for isl with profiler records, then may run FUN_00c91120/FUN_00c91140 when w->m_iCriticalOperationsLockCount returns to 0 and m_9c is clear.
+// Calls the world's and each entity's listeners for isl with profiler records, then may run ExecutePendingOperations_Class/ExecutePendingOperationQueues_Class when w->m_iCriticalOperationsLockCount returns to 0 and m_9c is clear.
 // @fnv 0x00d011b0
-// src: HAVOK_LIB 0x00d011b0
+// src: XBOX_RETAIL_PDB 0x00d011b0
 // pdb: hkpWorldCallbackUtil::fireIslandDeactivated | hkpWorldCallbackUtil.obj | retail, string-set bridge, high
 // pdb params: world, island
 void __cdecl hkpWorldCallbackUtil_fireIslandDeactivated(hkpWorld* apWorld, S011b0_Island* island)
@@ -2788,22 +2789,22 @@ void __cdecl hkpWorldCallbackUtil_fireIslandDeactivated(hkpWorld* apWorld, S011b
         {
             if (list.m_data[i] != 0)
             {
-                hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+                hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
                 if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
                 {
                     hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
-                    pRec->m_commandAndMonitor = str_010ccb10;
+                    pRec->m_commandAndMonitor = str_TtislDeacCb;
                     _ReadWriteBarrier();
                     timing.first = (DWORD)__rdtsc();
                     pRec->m_time0 = timing.first;
                     pBuf->m_end.m_storage = reinterpret_cast<char*>(pRec + 1);
                 }
                 ((S011b0_Listener*)list.m_data[i])->v08(island);
-                pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+                pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
                 if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
                 {
                     hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
-                    pRec->m_commandAndMonitor = &str_010c41f8;
+                    pRec->m_commandAndMonitor = &g_CFFCF0TimerEnd_010c41f8_2;
                     _ReadWriteBarrier();
                     timing.second = (DWORD)__rdtsc();
                     pRec->m_time0 = timing.second;
@@ -2818,27 +2819,27 @@ void __cdecl hkpWorldCallbackUtil_fireIslandDeactivated(hkpWorld* apWorld, S011b
         S011b0_Entity* ent = island->m_ppEnts[iEntity];
         if (ent->m_pSub)
         {
-            FNV_SmallArray_00d00320& l = ent->m_pSub->m_kContactListenerArray;
+            RemoveZeroEntries_FNV_SmallArray& l = ent->m_pSub->m_kContactListenerArray;
             for (int j = l.m_uiItemCount - 1; j >= 0; j--)
             {
                 if (l.m_pItems[j] != 0)
                 {
-                    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+                    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
                     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
                     {
                         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
-                        pRec->m_commandAndMonitor = str_010ccb04;
+                        pRec->m_commandAndMonitor = str_TtentDeacCb;
                         _ReadWriteBarrier();
                         timing.second = (DWORD)__rdtsc();
                         pRec->m_time0 = timing.second;
                         pBuf->m_end.m_storage = reinterpret_cast<char*>(pRec + 1);
                     }
                     ((S011b0_Listener*)l.m_pItems[j])->v04(island->m_ppEnts[iEntity]);
-                    pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+                    pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
                     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
                     {
                         hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
-                        pRec->m_commandAndMonitor = &str_010c41f8;
+                        pRec->m_commandAndMonitor = &g_CFFCF0TimerEnd_010c41f8_2;
                         _ReadWriteBarrier();
                         timing.first = (DWORD)__rdtsc();
                         pRec->m_time0 = timing.first;
@@ -2852,9 +2853,9 @@ void __cdecl hkpWorldCallbackUtil_fireIslandDeactivated(hkpWorld* apWorld, S011b
     if (--apWorld->m_criticalOperationsLockCount == 0 && !apWorld->m_blockExecutingPendingOperations)
     {
         if (apWorld->m_pendingOperationsCount)
-            apWorld->FUN_00c91120();
+            apWorld->ExecutePendingOperations_Class();
         if (apWorld->m_pendingOperationQueueCount == 1 && apWorld->m_pendingBodyOperationsCount)
-            apWorld->UpdateFields_00c91140();
+            apWorld->ExecutePendingOperationQueues_00c91140();
     }
 }
 
@@ -2864,9 +2865,9 @@ struct D00960Listener
     virtual void method1(void* arg);
 };
 
-// Iterates owner->m_kTargets, records TtconAddCb/Et profiler ticks around each D00960Listener::method1 call, then calls FUN_00d00370 on the list.
+// Iterates owner->m_kTargets, records TtconAddCb/Et profiler ticks around each D00960Listener::method1 call, then calls worldCallbackUtil_cleanupNullPointers on the list.
 // @fnv 0x00d00960
-// src: HAVOK_LIB 0x00d00960
+// src: XBOX_RETAIL_PDB 0x00d00960
 // pdb: hkpWorldCallbackUtil::fireConstraintAdded | hkpWorldCallbackUtil.obj | retail, upstream name already matches, high
 // pdb params: world, constraint
 void __cdecl hkpWorldCallbackUtil_fireConstraintAdded(::hkpWorld* owner, void* constraint)
@@ -2879,7 +2880,7 @@ void __cdecl hkpWorldCallbackUtil_fireConstraintAdded(::hkpWorld* owner, void* c
     {
         if (list->m_data[i])
         {
-            ::hkMonitorStream* buf = (::hkMonitorStream*)::TlsGetValue(::DAT_0126835c);
+            ::hkMonitorStream* buf = (::hkMonitorStream*)::TlsGetValue(::g_pMonitorStream_0126835c);
             ::hkMonitorStream::TimerCommand* rec = reinterpret_cast<hkMonitorStream::TimerCommand*>(buf->m_end.m_storage);
             if (reinterpret_cast<char*>(rec) < buf->m_capacityMinus16.m_storage)
             {
@@ -2892,7 +2893,7 @@ void __cdecl hkpWorldCallbackUtil_fireConstraintAdded(::hkpWorld* owner, void* c
                 buf->m_end.m_storage = reinterpret_cast<char*>(rec + 1);
             }
             ((D00960Listener*)list->m_data[i])->method1(constraint);
-            buf = (::hkMonitorStream*)::TlsGetValue(::DAT_0126835c);
+            buf = (::hkMonitorStream*)::TlsGetValue(::g_pMonitorStream_0126835c);
             rec = reinterpret_cast<hkMonitorStream::TimerCommand*>(buf->m_end.m_storage);
             if (reinterpret_cast<char*>(rec) < buf->m_capacityMinus16.m_storage)
             {

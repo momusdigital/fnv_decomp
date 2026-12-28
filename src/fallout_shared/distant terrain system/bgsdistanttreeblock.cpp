@@ -24,36 +24,36 @@
 // src/fallout_shared/distant terrain system/bgsdistanttreeblock.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/distant terrain system/bgsdistanttreeblock.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern NP DAT_012007c4;
+extern NP g_spDistantTreeTextureAtlas_012007c4;
 
 // @fnv 0x006f7a60
-// src: COMMUNITY 0x006f7a60
+// src: XBOX_DEBUG_PDB 0x006f7a60
 // pdb: BSDistantTreeShader::SetTextureAtlas | BGSDistantTreeBlock.obj | debug, upstream name already matches, high
 // pdb params: apTextureAtlas
 void BSDistantTreeShader_SetTextureAtlas(void* apTextureAtlas)
 {
-    DAT_012007c4.operator=(apTextureAtlas);
+    g_spDistantTreeTextureAtlas_012007c4.operator=(apTextureAtlas);
 }
 
 void* __cdecl _Deallocate(void*);
 
-// Calls FUN_006f94a0, then deallocates this if flags has bit 1 set, and returns this.
+// Calls BGSDistantTreeBlockLoadTask_Destruct, then deallocates this if flags has bit 1 set, and returns this.
 // @fnv 0x006f9470
 // pdb: BGSDistantTreeBlockLoadTask::`scalar deleting destructor' | BGSDistantTreeBlock.obj | retail, vtable slot, high
 void* BGSDistantTreeBlockLoadTask::Destroy(unsigned int flags)
 {
-    FUN_006f94a0();
+    BGSDistantTreeBlockLoadTask_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-// Sets the byte at this+0x44 to 1, then calls FUN_00c3cb70 with the given arguments.
+// Sets the byte at this+0x44 to 1, then calls Cancel with the given arguments.
 // @fnv 0x006f9540
-// src: XBOX_PDB 0x006f9540
+// src: XBOX_DEBUG_PDB 0x006f9540
 // pdb: BGSDistantTreeBlockLoadTask::Cancel | BGSDistantTreeBlock.obj | debug, vtable slot, medium
 // pdb params: aePreviousState, apTaskOwner
-void BGSDistantTreeBlockLoadTask::Cancel_006f9540(int aiArg, void* apArg)
+void BGSDistantTreeBlockLoadTask::BGSDistantTreeBlockLoadTask_Cancel(int aiArg, void* apArg)
 {
     bCanceled = true;
     QueuedFile_Cancel(aiArg, apArg);
@@ -63,6 +63,7 @@ extern int _sprintf_s(char*, unsigned int, const char*, ...);
 
 // Writes the block coordinates and level into apDescription with _sprintf_s and returns true.
 // @fnv 0x006f9640
+// src: XBOX_RETAIL_PDB 0x006f9640
 // pdb: BGSDistantTreeBlockLoadTask::GetDescription | BGSDistantTreeBlock.obj | retail, string-set bridge, high
 // pdb params: apDescription, aiBufferSize
 bool BGSDistantTreeBlockLoadTask::FormatDescription(char* apDescription, unsigned int aiBufferSize)
@@ -75,76 +76,78 @@ struct Helper8
 {
     void BSSimpleArray_BGSDistantTreeBlock_InstanceData_1024_BSSimpleArray_BGSDistantTreeBlock_InstanceData_1024();
 };
-struct FUN_006f8650
+struct BGSDistantTreeBlock_TreeGroup
 {
     int unk0;
     GO unk4;
     Helper8 unk8;
-    FUN_006f8650();
+    BGSDistantTreeBlock_TreeGroup();
 };
-// Constructor: initializes unk4 with 0 and calls FUN_006f9740 on unk8.
+// Constructor: initializes unk4 with 0 and calls ConstructTreeInstanceArray on unk8.
 // @fnv 0x006f8650
+// src: XBOX_DEBUG_PDB 0x006f8650
 // pdb: BGSDistantTreeBlock::TreeGroup::TreeGroup | BGSDistantTreeBlock.obj | debug, call graph, high
-FUN_006f8650::FUN_006f8650() : unk4(0)
+BGSDistantTreeBlock_TreeGroup::BGSDistantTreeBlock_TreeGroup() : unk4(0)
 {
     unk8.BSSimpleArray_BGSDistantTreeBlock_InstanceData_1024_BSSimpleArray_BGSDistantTreeBlock_InstanceData_1024();
 }
 
-struct FUN_006b3140_shell
+struct D3DXShader_CFragmentRegisterAllocator
 {
     void AddElement(void*);
-    void* FUN_006b3140();
+    void* Last();
 };
-extern FUN_006b3140_shell g_011d85d0;
+extern D3DXShader_CFragmentRegisterAllocator g_TreeTypes_011d85d0;
 void BuildNavMeshGeometry(void*);
 // @fnv 0x006f86b0
-// src: COMMUNITY 0x006f86b0
+// src: XBOX_DEBUG_PDB 0x006f86b0
 // pdb: BGSDistantTreeBlock::AddType | BGSDistantTreeBlock.obj | debug, call graph, medium
 // pdb params: aType
 void BGSDistantTreeBlock_TreeTypes_Append(void* a1)
 {
-    g_011d85d0.AddElement(a1);
-    BuildNavMeshGeometry(g_011d85d0.FUN_006b3140());
+    g_TreeTypes_011d85d0.AddElement(a1);
+    BuildNavMeshGeometry(g_TreeTypes_011d85d0.Last());
 }
 
-struct FUN_006f8800_shell
+struct BGSDistantTreeBlock_TreeGroup_Destroy_Class
 {
-    void FUN_006f8830();
+    void DestroyTreeGroup_Class();
     void* BGSDistantTreeBlock_TreeGroup_Destroy(unsigned int flags);
 };
 
-// Calls FUN_006f8830, then deallocates this when flags has bit 0 set, and returns this.
+// Calls DestroyTreeGroup_Class, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x006f8800
 // src: COMMUNITY 0x006f8800
 // pdb: BGSDistantTreeBlock::TreeGroup::`scalar deleting destructor' | BGSDistantTreeBlock.obj | debug, object-file run extension, low
-void* FUN_006f8800_shell::BGSDistantTreeBlock_TreeGroup_Destroy(unsigned int flags)
+void* BGSDistantTreeBlock_TreeGroup_Destroy_Class::BGSDistantTreeBlock_TreeGroup_Destroy(unsigned int flags)
 {
-    FUN_006f8830();
+    DestroyTreeGroup_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-namespace fnv_006f8830 {
+namespace fnv_DestroyTreeGroup {
 struct H9770
 {
-    void SetVtableAndProcessState_006f9770();
+    void DestroyInstanceDataArray();
 };
-struct FUN_006f8830
+struct DestroyTreeGroup_Class
 {
     int _00;
     GO _04;
     H9770 _08;
-    ~FUN_006f8830();
+    ~DestroyTreeGroup_Class();
 };
-// Destructor that calls FUN_006f9770 on the member at offset 0x08.
+// Destructor that calls DestroyInstanceDataArray on the member at offset 0x08.
 // @fnv 0x006f8830
+// src: GUESS 0x006f8830 (confidence: medium)
 // pdb: BGSDistantTreeBlock::TreeGroup::~TreeGroup | BGSDistantTreeBlock.obj | debug, object-file run extension, low
-FUN_006f8830::~FUN_006f8830()
+DestroyTreeGroup_Class::~DestroyTreeGroup_Class()
 {
-    _08.SetVtableAndProcessState_006f9770();
+    _08.DestroyInstanceDataArray();
 }
-}  // namespace fnv_006f8830
+}  // namespace fnv_DestroyTreeGroup
 
 struct Flt
 {
@@ -155,15 +158,15 @@ struct QIdlePtr
 {
     QIdlePtr& operator=(void*);
 };
-struct FUN_006f88e0_shell
+struct BGSDistantTreeBlock_FinishLoad_Class
 {
     void BGSDistantTreeBlock_FinishLoad();
 };
-// Sets the byte at offset 0x48 to 1, calls FUN_00929260(1) on the process at offset 0x44, then clears the pointer at offset 0.
+// Sets the byte at offset 0x48 to 1, calls BGSTerrainManager_SetNeedsImmediateUpdate(1) on the process at offset 0x44, then clears the pointer at offset 0.
 // @fnv 0x006f88e0
 // src: COMMUNITY 0x006f88e0
 // pdb: BGSDistantTreeBlock::OnLoadFinished | BGSDistantTreeBlock.obj | debug, object-file run extension, low
-void FUN_006f88e0_shell::BGSDistantTreeBlock_FinishLoad()
+void BGSDistantTreeBlock_FinishLoad_Class::BGSDistantTreeBlock_FinishLoad()
 {
     *(char*)(this + 0x48) = 1;
     reinterpret_cast<void (__thiscall*)(MiddleHighProcess*, unsigned char)>(&BGSTerrainManager_SetNeedsImmediateUpdate)(
@@ -171,7 +174,7 @@ void FUN_006f88e0_shell::BGSDistantTreeBlock_FinishLoad()
     ((QIdlePtr*)this)->operator=(0);
 }
 
-namespace fnv_006f91a0 {
+namespace fnv_UpdateShaderProperties {
 // Exe 0x006f91a0: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct BgsdistanttreeblockOffset08View
 {
@@ -187,20 +190,20 @@ struct PropHelper
     void* GetProperty(unsigned int);
 };
 unsigned int __cdecl NiShadeProperty_GetType();
-struct FUN_006f90a0_shell
+struct SetupShaderProperty_Class
 {
     void UpdateInstances(void* a, void* b);
 };
-struct FUN_006f91a0_shell : BgsdistanttreeblockOffset08View
+struct UpdateShaderProperties_Class : BgsdistanttreeblockOffset08View
 {
     void BGSDistantTreeBlock_UpdateShaderProperties();
 };
 // Iterates the array at this+4, and for each unflagged entry with a nonzero value, looks up a property and passes it with the entry to UpdateInstances.
 // @fnv 0x006f91a0
-// src: XBOX_DEBUG_PDB 0x006f91a0 (was COMMUNITY)
+// src: XBOX_DEBUG_PDB 0x006f91a0
 // pdb: BGSDistantTreeBlock::UpdateShaderProperties | BGSDistantTreeBlock.obj | debug, call graph, high
 // pdb locals: i, pgroup, pprop
-void FUN_006f91a0_shell::BGSDistantTreeBlock_UpdateShaderProperties()
+void UpdateShaderProperties_Class::BGSDistantTreeBlock_UpdateShaderProperties()
 {
     for (unsigned int i = 0; i < ((BgsdistanttreeblockOffset08View*)((char*)this + 4))->GetFlags(); ++i)
     {
@@ -210,14 +213,14 @@ void FUN_006f91a0_shell::BGSDistantTreeBlock_UpdateShaderProperties()
             void* property =
                 ((PropHelper*)((Flt*)((char*)p + 4))->operator unsigned int())->GetProperty(NiShadeProperty_GetType());
             if (property)
-                ((FUN_006f90a0_shell*)this)->UpdateInstances(property, p);
+                ((SetupShaderProperty_Class*)this)->UpdateInstances(property, p);
         }
     }
 }
-}  // namespace fnv_006f91a0
+}  // namespace fnv_UpdateShaderProperties
 
 // @fnv 0x006f94c0
-// src: XBOX_PDB 0x006f94c0
+// src: XBOX_DEBUG_PDB 0x006f94c0
 // pdb: BGSDistantTreeBlockLoadTask::QueueMe | BGSDistantTreeBlock.obj | debug, upstream name already matches, high
 void BGSDistantTreeBlockLoadTask::QueueMe()
 {
@@ -231,6 +234,7 @@ struct Block88
 };
 // If loading completed without cancellation, notify the tree block.
 // @fnv 0x006f9610
+// src: XBOX_DEBUG_PDB 0x006f9610
 // pdb: BGSDistantTreeBlockLoadTask::Finish | BGSDistantTreeBlock.obj | debug, upstream name already matches, high
 void BGSDistantTreeBlockLoadTask::Finish()
 {
@@ -262,29 +266,29 @@ unsigned int __thiscall FakeArray::AppendInstance(InstanceData* apInstance)
 
 struct NavMeshSearchLOSArray
 {
-    void FUN_006a8500();
+    void DeallocateBuffer();
     void BSSimpleArray_PathingLocation_1024_DestructItems(void*, unsigned int);
 };
 struct ShaderProp
 {
-    void __thiscall ProcessEntries_006fa090(void* a, void* b);
+    void __thiscall ResetElementArray(void* a, void* b);
 };
-struct FUN_006f9c70_shell
+struct BSSimpleArray_BGSDistantTreeBlock_TreeType_1024
 {
     void BGSDistantTreeBlock_TreeTypes_FreeAll(bool freeStorage);
 };
 // @fnv 0x006f9c70
-// src: COMMUNITY 0x006f9c70
+// src: XBOX_DEBUG_PDB 0x006f9c70
 // pdb: BSSimpleArray<BGSDistantTreeBlock::TreeType,1024>::Clear | BGSDistantTreeBlock.obj | debug, call graph, medium
 // pdb params: abFreeMemory
-void FUN_006f9c70_shell::BGSDistantTreeBlock_TreeTypes_FreeAll(bool freeStorage)
+void BSSimpleArray_BGSDistantTreeBlock_TreeType_1024::BGSDistantTreeBlock_TreeTypes_FreeAll(bool freeStorage)
 {
     if (*(void**)((char*)this + 4))
     {
-        ((ShaderProp*)this)->ProcessEntries_006fa090(*(void**)((char*)this + 4), *(void**)((char*)this + 8));
+        ((ShaderProp*)this)->ResetElementArray(*(void**)((char*)this + 4), *(void**)((char*)this + 8));
         if (freeStorage)
         {
-            ((NavMeshSearchLOSArray*)this)->FUN_006a8500();
+            ((NavMeshSearchLOSArray*)this)->DeallocateBuffer();
             *(void**)((char*)this + 4) = 0;
             *(unsigned int*)((char*)this + 0xc) = 0;
         }
@@ -410,8 +414,9 @@ void BGSDistantTreeBlock::ClearInstanceFlag(unsigned int aID)
     }
 }
 
-// Iterates over every entry in mArray, passes each element to MarkTreeInstance, then calls FUN_006f7780.
+// Iterates over every entry in mArray, passes each element to MarkTreeInstance, then calls ClearQueuedTrees.
 // @fnv 0x006f9300
+// src: XBOX_RETAIL_PDB 0x006f9300
 // pdb: BGSDistantTreeBlock::HideQueuedTrees | BGSDistantTreeBlock.obj | retail, call graph, high
 // pdb locals: i
 void BGSDistantTreeBlock::ProcessAllTrees()
@@ -425,15 +430,16 @@ void BGSDistantTreeBlock::ProcessAllTrees()
 }
 
 class BSSoundHandle;
-extern IOManager* DAT_01202d98;
+extern IOManager* reloadAudio_01202d98;
 // @fnv 0x006f94e0
+// src: XBOX_DEBUG_PDB 0x006f94e0
 // pdb: BGSDistantTreeBlockLoadTask::CheckFinished | BGSDistantTreeBlock.obj | debug, vtable slot, medium
 void BGSDistantTreeBlockLoadTask::DispatchToManager()
 {
     if (((IOTask*)this)->QueuedFile_GetAllChildrenFinished() && pBlock[4])
     {
         if (((NiTPointerMap<unsigned int, BSSoundHandle*>*)this)->IsEmpty())
-            DAT_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
+            reloadAudio_01202d98->AddTask(reinterpret_cast<QIOTask*>(this));
         else
             ((IOTask*)this)->NotifyParents();
     }
@@ -445,6 +451,7 @@ struct InstanceDataB
     unsigned char b1c;
 };
 // @fnv 0x006f9230
+// src: XBOX_DEBUG_PDB 0x006f9230
 // pdb: BGSDistantTreeBlock::HideTree | BGSDistantTreeBlock.obj | debug, call graph, medium
 // pdb params: aID, abQueue
 // pdb locals: bfound, pinst
@@ -462,35 +469,35 @@ void BGSDistantTreeBlock::MarkTreeInstance(unsigned int aID, bool abQueue)
         ((BSSimpleArray<unsigned int>*)&mArray)->Add(aID);
 }
 
-struct FUN_006b3120_helper
+struct GetElementAt_helper
 {
     unsigned char* __thiscall GetElementAt(int);
 };
 
-extern NP g_011d85bc;
-extern NP g_011d85c4;
-extern NP g_011d85e0;
-extern unsigned char DAT_011d85a0;
+extern NP g_DistantTreeBlockProperties_0;
+extern NP g_DistantTreeBlockProperties_1;
+extern NP g_spDistantTreeTextureAtlas;
+extern unsigned char g_bDistantTreeDataAllocated;
 
-// Clears each element's field at offset 0x1c, resets g_011d85bc, g_011d85c4, g_011d85e0, calls FUN_006f7a60(0) and clears DAT_011d85a0.
+// Clears each element's field at offset 0x1c, resets g_DistantTreeBlockProperties_0, g_DistantTreeBlockProperties_1, g_spDistantTreeTextureAtlas, calls SetTextureAtlas(0) and clears g_bDistantTreeDataAllocated.
 // @fnv 0x006f83f0
-// src: COMMUNITY 0x006f83f0
+// src: XBOX_RETAIL_PDB 0x006f83f0
 // pdb: BGSDistantTreeBlock::DeallocateStaticData | BGSDistantTreeBlock.obj | retail, upstream name already matches, high
 // pdb locals: i
 void BGSDistantTreeBlock_DeallocateStaticData()
 {
     int i;
 
-    for (i = 0; i < ((BGSDistantTreeBlock::TreeIndexArray*)&g_011d85d0)->GetSize(); ++i)
+    for (i = 0; i < ((BGSDistantTreeBlock::TreeIndexArray*)&g_TreeTypes_011d85d0)->GetSize(); ++i)
     {
-        ((NP*)(((FUN_006b3120_helper*)&g_011d85d0)->GetElementAt(i) + 0x1c))->operator=((void*)0);
+        ((NP*)(((GetElementAt_helper*)&g_TreeTypes_011d85d0)->GetElementAt(i) + 0x1c))->operator=((void*)0);
     }
 
-    g_011d85bc = (void*)0;
-    g_011d85c4 = (void*)0;
-    g_011d85e0 = (void*)0;
+    g_DistantTreeBlockProperties_0 = (void*)0;
+    g_DistantTreeBlockProperties_1 = (void*)0;
+    g_spDistantTreeTextureAtlas = (void*)0;
     BSDistantTreeShader_SetTextureAtlas(0);
-    DAT_011d85a0 = 0;
+    g_bDistantTreeDataAllocated = 0;
 }
 
 
@@ -506,9 +513,9 @@ struct TreeInstanceRecord
 };
 
 
-extern const char str_0106dd30[];
+extern const char str_DFallout3PlatformsCommonCodeFallout[];
 
-struct FUN_006f8b40_shell
+struct BGSDistantTreeBlock_View
 {
     void ClearEntries();
     void AddTreeInstance(unsigned int type, void* instance);
@@ -521,9 +528,9 @@ struct FUN_006f8b40_shell
 // pdb: BGSDistantTreeBlock::Read | BGSDistantTreeBlock.obj | retail, call graph, high
 // pdb params: apInputFile
 // pdb locals: tempMemContext, uinumGroups, i, uitype, uisize, j, instance
-void FUN_006f8b40_shell::BGSDistantTreeBlock_Read(NiFile* apInputFile)
+void BGSDistantTreeBlock_View::BGSDistantTreeBlock_Read(NiFile* apInputFile)
 {
-    AutoMemHelper tempMemContext(0x25, true, str_0106dd30, 0x204);
+    AutoMemHelper tempMemContext(0x25, true, str_DFallout3PlatformsCommonCodeFallout, 0x204);
 
     this->ClearEntries();
 
@@ -546,17 +553,17 @@ void FUN_006f8b40_shell::BGSDistantTreeBlock_Read(NiFile* apInputFile)
     }
 }
 
-struct FUN_00bb7290_shell
+struct BSDistantTreeShaderProperty
 {
     void BSDistantTreeShaderProperty_SetInstance(unsigned int, float, float, float, float, float);
 };
 
-struct FUN_006b3120_shell
+struct GetElementAt_Class
 {
     void* GetElementAt(int);
 };
 
-struct FUN_006f90a0_instance
+struct BGSDistantTreeBlock_instance
 {
     float f0;
     float f1;
@@ -567,39 +574,40 @@ struct FUN_006f90a0_instance
     unsigned char flag;
 };
 
-struct FUN_006f90a0_owner
+struct BGSDistantTreeBlock_owner
 {
     char _pad[0x1c];
     unsigned char flag;
 };
 
-struct FUN_006f90a0_params
+struct BGSDistantTreeBlock_params
 {
-    FUN_00bb7290_shell* renderer;
-    FUN_006f90a0_owner* owner;
+    BSDistantTreeShaderProperty* renderer;
+    BGSDistantTreeBlock_owner* owner;
 };
 
-struct FUN_006f90a0_shell
+struct SetupShaderProperty_Class
 {
-    void UpdateInstances(FUN_006f90a0_params params);
+    void UpdateInstances(BGSDistantTreeBlock_params params);
 };
 
-unsigned int __cdecl FUN_0042f5a0(unsigned int, unsigned int);
+unsigned int __cdecl SpanIndex_0042f5a0(unsigned int, unsigned int);
 unsigned int __cdecl BSDistantTreeShader_GetMaxInstances(void);
 
 // @fnv 0x006f90a0
+// src: XBOX_DEBUG_PDB 0x006f90a0
 // pdb: BGSDistantTreeBlock::SetupShaderProperty | BGSDistantTreeBlock.obj | debug, call graph, high
 // pdb params: apProp, aGroup
 // pdb locals: inum, i, inst
-void FUN_006f90a0_shell::UpdateInstances(FUN_006f90a0_params params)
+void SetupShaderProperty_Class::UpdateInstances(BGSDistantTreeBlock_params params)
 {
-    unsigned int count = FUN_0042f5a0(
+    unsigned int count = SpanIndex_0042f5a0(
         reinterpret_cast<BGSDistantTreeBlock::TreeIndexArray*>(reinterpret_cast<unsigned char*>(params.owner) + 8)->GetSize(), BSDistantTreeShader_GetMaxInstances());
 
     for (unsigned int i = 0; i < count; ++i)
     {
-        FUN_006f90a0_instance* instance = reinterpret_cast<FUN_006f90a0_instance*>(
-            reinterpret_cast<FUN_006b3120_shell*>(reinterpret_cast<unsigned char*>(params.owner) + 8)->GetElementAt(i));
+        BGSDistantTreeBlock_instance* instance = reinterpret_cast<BGSDistantTreeBlock_instance*>(
+            reinterpret_cast<GetElementAt_Class*>(reinterpret_cast<unsigned char*>(params.owner) + 8)->GetElementAt(i));
 
         params.renderer->BSDistantTreeShaderProperty_SetInstance(i, instance->f0, instance->f1, instance->f2, instance->f3,
                                   instance->flag ? 0.0f : instance->f4);
@@ -652,15 +660,16 @@ struct InParam
     float f18;
     NavMeshPtr m1c;
 };
-extern const float DAT_01012054;
-float __cdecl NiSqrt_004579e0(float);
+extern const float kFloat_m1_01012054;
+float __cdecl ComputeSquareRoot(float);
 // @fnv 0x006f7a80
+// src: XBOX_DEBUG_PDB 0x006f7a80
 // pdb: BGSDistantTreeBlock::AllocateStaticDataForTreeType | BGSDistantTreeBlock.obj | debug, object-file gap fill, medium
 // pdb params: aType
 // pdb locals: fbaseWidth, u1, v0, fsqrt2, uitriangles, uiverts, pinstanceNumber, uscurIndex, spdata, tempMemContext, fhalfBaseHeight, pdata, pvertices, pindices, fbaseHeight, u0, v1, ptexcoords, fhalfBaseWidth, pnormals, i, j
 void BuildNavMeshGeometry(void* pInParam)
 {
-    AutoMemHelper helper0(0x25, true, str_0106dd30, 0x95);
+    AutoMemHelper helper0(0x25, true, str_DFallout3PlatformsCommonCodeFallout, 0x95);
     float sB3;
     Obj44* obj304;
     NiPoint3* arrA3;
@@ -696,7 +705,7 @@ void BuildNavMeshGeometry(void* pInParam)
     raw103 = ((InParam*)pInParam)->f10;
     raw145 = ((InParam*)pInParam)->f14;
     raw182 = ((InParam*)pInParam)->f18;
-    tmpF1 = NiSqrt_004579e0(2.0f);
+    tmpF1 = ComputeSquareRoot(2.0f);
     for (iy = 0; iy < cntB; iy += 8)
     {
         arrA3[iy].x = -sAh;
@@ -704,7 +713,7 @@ void BuildNavMeshGeometry(void* pInParam)
         arrA3[iy].z = raw8h;
         arrB5[iy].x = rawCa;
         arrB5[iy].y = raw103;
-        arrCy[iy].x = DAT_01012054;
+        arrCy[iy].x = kFloat_m1_01012054;
         arrCy[iy].y = 1.0f;
         arrCy[iy].z = 1.0f;
         arrCy[iy].Unitize_004a0c10();
@@ -713,7 +722,7 @@ void BuildNavMeshGeometry(void* pInParam)
         arrA3[iy + 1].z = raw8h;
         arrB5[iy + 1].x = raw145;
         arrB5[iy + 1].y = raw103;
-        arrCy[iy].x = DAT_01012054;
+        arrCy[iy].x = kFloat_m1_01012054;
         arrCy[iy].y = 1.0f;
         arrCy[iy].z = 1.0f;
         arrCy[iy].Unitize_004a0c10();
@@ -722,7 +731,7 @@ void BuildNavMeshGeometry(void* pInParam)
         arrA3[iy + 2].z = 0.0f;
         arrB5[iy + 2].x = rawCa;
         arrB5[iy + 2].y = raw182;
-        arrCy[iy].x = DAT_01012054;
+        arrCy[iy].x = kFloat_m1_01012054;
         arrCy[iy].y = 1.0f;
         arrCy[iy].z = 1.0f;
         arrCy[iy].Unitize_004a0c10();
@@ -731,7 +740,7 @@ void BuildNavMeshGeometry(void* pInParam)
         arrA3[iy + 3].z = 0.0f;
         arrB5[iy + 3].x = raw145;
         arrB5[iy + 3].y = raw182;
-        arrCy[iy].x = DAT_01012054;
+        arrCy[iy].x = kFloat_m1_01012054;
         arrCy[iy].y = 1.0f;
         arrCy[iy].z = 1.0f;
         arrCy[iy].Unitize_004a0c10();
@@ -740,7 +749,7 @@ void BuildNavMeshGeometry(void* pInParam)
         arrA3[iy + 4].z = raw8h;
         arrB5[iy + 4].x = rawCa;
         arrB5[iy + 4].y = raw103;
-        arrCy[iy].x = DAT_01012054;
+        arrCy[iy].x = kFloat_m1_01012054;
         arrCy[iy].y = 1.0f;
         arrCy[iy].z = 1.0f;
         arrCy[iy].Unitize_004a0c10();
@@ -749,7 +758,7 @@ void BuildNavMeshGeometry(void* pInParam)
         arrA3[iy + 5].z = raw8h;
         arrB5[iy + 5].x = raw145;
         arrB5[iy + 5].y = raw103;
-        arrCy[iy].x = DAT_01012054;
+        arrCy[iy].x = kFloat_m1_01012054;
         arrCy[iy].y = 1.0f;
         arrCy[iy].z = 1.0f;
         arrCy[iy].Unitize_004a0c10();
@@ -758,7 +767,7 @@ void BuildNavMeshGeometry(void* pInParam)
         arrA3[iy + 6].z = 0.0f;
         arrB5[iy + 6].x = rawCa;
         arrB5[iy + 6].y = raw182;
-        arrCy[iy].x = DAT_01012054;
+        arrCy[iy].x = kFloat_m1_01012054;
         arrCy[iy].y = 1.0f;
         arrCy[iy].z = 1.0f;
         arrCy[iy].Unitize_004a0c10();
@@ -767,7 +776,7 @@ void BuildNavMeshGeometry(void* pInParam)
         arrA3[iy + 7].z = 0.0f;
         arrB5[iy + 7].x = raw145;
         arrB5[iy + 7].y = raw182;
-        arrCy[iy].x = DAT_01012054;
+        arrCy[iy].x = kFloat_m1_01012054;
         arrCy[iy].y = 1.0f;
         arrCy[iy].z = 1.0f;
         arrCy[iy].Unitize_004a0c10();
@@ -881,7 +890,7 @@ struct TreeLODManager
 // pdb locals: max, uinumInstances, fbig, radius, bound, min, center, j
 void TreeLODManager::AddTreeInstance(unsigned int auiType, TreeInstance* apInstance)
 {
-    AutoMemHelper kMem(0x25, true, str_0106dd30, 0x14b);
+    AutoMemHelper kMem(0x25, true, str_DFallout3PlatformsCommonCodeFallout, 0x14b);
     TreeBlock* pBlock = 0;
     bool bFound8 = kBlockMap.GetAt(auiType, pBlock);
     if (!bFound8 || !pBlock || pBlock->kInstances.GetSize() == BSDistantTreeShader_GetMaxInstances())
@@ -954,6 +963,7 @@ struct TreeOwnerS
 };
 
 // @fnv 0x006f86e0
+// src: XBOX_DEBUG_PDB 0x006f86e0
 // pdb: BGSDistantTreeBlock::ClearTrees | BGSDistantTreeBlock.obj | debug, call graph, medium
 // pdb locals: i
 void TreeOwnerS::ClearEntries()
@@ -1014,7 +1024,7 @@ void BGSDistantTreeBlock_ReadTypes(TreeHost* apInputFile)
         0x25, 1,
         "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\Distant Terrain System\\BGSDistantTreeBlock.cpp",
         0x27e);
-    ((FUN_006f9c70_shell*)&g_011d85d0)->BGSDistantTreeBlock_TreeTypes_FreeAll(true);
+    ((BSSimpleArray_BGSDistantTreeBlock_TreeType_1024*)&g_TreeTypes_011d85d0)->BGSDistantTreeBlock_TreeTypes_FreeAll(true);
     unsigned int count = 0;
     apInputFile->ReadBytes(&count, 4);
     for (unsigned int i = 0; i < count; i++)
@@ -1033,7 +1043,7 @@ struct C6F9060Member
     C6F9060Member(int value);
 };
 
-struct FUN_006f9060
+struct BGSDistantTreeBlock_TreeType
 {
     int unk00;
     int unk04;
@@ -1044,36 +1054,37 @@ struct FUN_006f9060
     int unk18;
     C6F9060Member m_kMember;
 
-    FUN_006f9060();
+    BGSDistantTreeBlock_TreeType();
 };
 
 // @fnv 0x006f9060
+// src: XBOX_DEBUG_PDB 0x006f9060
 // pdb: BGSDistantTreeBlock::TreeType::TreeType | BGSDistantTreeBlock.obj | debug, call graph, medium
-FUN_006f9060::FUN_006f9060() : m_kMember(0)
+BGSDistantTreeBlock_TreeType::BGSDistantTreeBlock_TreeType() : m_kMember(0)
 {}
 
 struct Callee
 {
-    void FUN_0045cec0();
+    void ImageSpaceManager_View();
 };
 
-struct FUN_006f9080_owner
+struct BGSDistantTreeBlock_TreeType_owner
 {
     char unk1b[0x1c];
     Callee callee;
 
-    void ForwardCall_006f9080();
+    void BGSDistantTreeBlock_TreeType_TreeType();
 };
 
-void Callee::FUN_0045cec0()
+void Callee::ImageSpaceManager_View()
 {}
 
 // @fnv 0x006f9080
-// src: GUESS 0x006f9080 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x006f9080
 // pdb: BGSDistantTreeBlock::TreeType::~TreeType | BGSDistantTreeBlock.obj | debug, call graph, medium
-void FUN_006f9080_owner::ForwardCall_006f9080()
+void BGSDistantTreeBlock_TreeType_owner::BGSDistantTreeBlock_TreeType_TreeType()
 {
-    callee.FUN_0045cec0();
+    callee.ImageSpaceManager_View();
 }
 
 struct Fake076;
@@ -1093,12 +1104,13 @@ BGSDistantTreeBlockLoadTask::BGSDistantTreeBlockLoadTask(
     bCanceled = false;
     char acPath[260];
     BGSDistantTreeBlockLoadTask_ctor(acPath, apWorld, aiLODLevel, (short)aiCellX, (short)aiCellY);
-    SetFileName_00c3cee0(acPath + 5);
+    QueuedFileEntry_SetFileName(acPath + 5);
     LookupFileEntry(0);
     bFileExists = false;
 }
 
 // @fnv 0x006f94a0
+// src: XBOX_DEBUG_PDB 0x006f94a0
 // pdb: BGSDistantTreeBlockLoadTask::~BGSDistantTreeBlockLoadTask | BGSDistantTreeBlock.obj | debug, upstream name already matches, high
 BGSDistantTreeBlockLoadTask::~BGSDistantTreeBlockLoadTask()
 {}
@@ -1124,6 +1136,7 @@ class B6F9570TreeBlock
 
 // Opens the loader's filename as a file, loads it into the tree block if not cancelled, and sets the success flag.
 // @fnv 0x006f9570
+// src: XBOX_RETAIL_PDB 0x006f9570
 // pdb: BGSDistantTreeBlockLoadTask::Run | BGSDistantTreeBlock.obj | retail, upstream name already matches, high
 // pdb locals: pfile
 void BGSDistantTreeBlockLoadTask::Run()
@@ -1198,12 +1211,12 @@ struct Lod77Mgr
     void Load(char* apfilename, Lod77Container* aspSourceTexture, int abNoFileOK, int b);
 };
 
-extern Lod77Container DAT_011d85bc;
-extern Lod77Container DAT_011d85c4;
-extern Lod77Container DAT_011d85e0;
-extern Lod77Mgr* DAT_011dea10;
+extern Lod77Container g_DistantTreeBlockProperties_0_011d85bc;
+extern Lod77Container g_DistantTreeBlockProperties_1_011d85c4;
+extern Lod77Container g_spDistantTreeTextureAtlas_011d85e0;
+extern Lod77Mgr* g_TES_011dea10;
 
-int __cdecl FUN_00ec8a19(const char* a, const char* b, int c);
+int __cdecl CompareStringPrefix(const char* a, const char* b, int c);
 void* __cdecl FileFinder_GetFile_(char* path, int mode, unsigned int size);
 void __cdecl Warning_005b5e40(const char* msg);
 
@@ -1229,27 +1242,27 @@ void __cdecl BGSDistantTreeBlock_AllocateStaticData(Fake076* apWorld)
     }
 
     texName = "TreeDeadLOD.dds";
-    if (!FUN_00ec8a19(apWorld->GetStr(), "DLC4", 4))
+    if (!CompareStringPrefix(apWorld->GetStr(), "DLC4", 4))
     {
         texName = "TreeSwampLOD.dds";
     }
     _sprintf_s(texPath, 0x104, "\\Data\\Textures\\Landscape\\Trees\\%s", texName);
-    DAT_011dea10->Load(texPath, &DAT_011d85e0, 1, 1);
-    if (!DAT_011d85e0.Get0())
+    g_TES_011dea10->Load(texPath, &g_spDistantTreeTextureAtlas_011d85e0, 1, 1);
+    if (!g_spDistantTreeTextureAtlas_011d85e0.Get0())
     {
         Warning_005b5e40("LOD tree texture atlas not found!");
     }
-    BSDistantTreeShader_SetTextureAtlas(DAT_011d85e0.Get0());
-    DAT_011d85a0 = 1;
+    BSDistantTreeShader_SetTextureAtlas(g_spDistantTreeTextureAtlas_011d85e0.Get0());
+    g_bDistantTreeDataAllocated = 1;
 
-    DAT_011d85bc.Add(new Lod77Foo1());
-    DAT_011d85bc.Get(3)->Step0();
+    g_DistantTreeBlockProperties_0_011d85bc.Add(new Lod77Foo1());
+    g_DistantTreeBlockProperties_0_011d85bc.Get(3)->Step0();
 
-    DAT_011d85c4.Add(new Lod77Foo2());
-    DAT_011d85c4.Get(1)->Step1();
-    DAT_011d85c4.Get(0)->Step2();
-    DAT_011d85c4.Get(0x80)->Step3();
-    DAT_011d85c4.Get(4)->NiAlphaProperty_SetTestMode();
+    g_DistantTreeBlockProperties_1_011d85c4.Add(new Lod77Foo2());
+    g_DistantTreeBlockProperties_1_011d85c4.Get(1)->Step1();
+    g_DistantTreeBlockProperties_1_011d85c4.Get(0)->Step2();
+    g_DistantTreeBlockProperties_1_011d85c4.Get(0x80)->Step3();
+    g_DistantTreeBlockProperties_1_011d85c4.Get(4)->NiAlphaProperty_SetTestMode();
 }
 
 
@@ -1327,7 +1340,7 @@ struct TreeGeometryPtr
 };
 struct TreePositions
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     NiPoint3* GetElementAt(unsigned int);
 };
 struct BoundTreeBlock
@@ -1337,7 +1350,7 @@ struct BoundTreeBlock
     TreePositions instances;
 };
 float __cdecl BSMIN(float, float);
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl PrjMax_00404010(float, float);
 struct TreeBoundsOwner
 {
     NiBound* ComputeTreeBounds(NiBound* result, BoundTreeBlock* block);
@@ -1358,18 +1371,18 @@ NiBound* TreeBoundsOwner::ComputeTreeBounds(NiBound* result, BoundTreeBlock* blo
     NiPoint3 count(minimum, minimum, minimum);
     NiPoint3 limit(-minimum, -minimum, -minimum);
     // maximum is the number of instance positions.
-    maximum = block->instances.FUN_0044ddc0();
+    maximum = block->instances.GetFlags_0044ddc0_2();
     for (unsigned int i = 0; i < maximum; ++i)
     {
         count.x = BSMIN(count.x, block->instances.GetElementAt(i)->x);
-        limit.x = BSMAX_00404010(limit.x, block->instances.GetElementAt(i)->x);
+        limit.x = PrjMax_00404010(limit.x, block->instances.GetElementAt(i)->x);
         count.y = BSMIN(count.y, block->instances.GetElementAt(i)->y);
-        limit.y = BSMAX_00404010(limit.y, block->instances.GetElementAt(i)->y);
+        limit.y = PrjMax_00404010(limit.y, block->instances.GetElementAt(i)->y);
         count.z = BSMIN(count.z, block->instances.GetElementAt(i)->z);
-        limit.z = BSMAX_00404010(limit.z, block->instances.GetElementAt(i)->z);
+        limit.z = PrjMax_00404010(limit.z, block->instances.GetElementAt(i)->z);
     }
-    NiPoint3 center = count + (limit - count).ProcessAndReturnValue_0053d280(2.0f);
-    float radius = (limit - center).Length() + block->geometry.Modelloader_GetReferencedThis()->GetBound()->FUN_0084d030();
+    NiPoint3 center = count + (limit - count).Divide_0053d280_2(2.0f);
+    float radius = (limit - center).Length() + block->geometry.Modelloader_GetReferencedThis()->GetBound()->BSPerformanceTimer_Start();
     bound.SetCenterAndRadius(reinterpret_cast<const NiPoint3&>(center), radius);
     memcpy(result, &bound, sizeof(bound));
     return result;
@@ -1581,12 +1594,12 @@ struct OwnerX
 };
 void __cdecl SetupNode(NodeX*, int, int);
 // @fnv 0x006f8c40
-// src: COMMUNITY 0x006f8c40
+// src: XBOX_RETAIL_PDB 0x006f8c40
 // pdb: BGSDistantTreeBlock::Attach | BGSDistantTreeBlock.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext, i, foobar, bar, psp, group, pname, sx, sy, foo
 void OwnerX::BGSDistantTreeBlock_Attach()
 {
-    AutoMemHelper guard(0x25, true, str_0106dd30, 0x240);
+    AutoMemHelper guard(0x25, true, str_DFallout3PlatformsCommonCodeFallout, 0x240);
     if (loaded && !built)
     {
         for (unsigned int index4 = 0; index4 < entries.GetSize(); ++index4)
@@ -1598,8 +1611,8 @@ void OwnerX::BGSDistantTreeBlock_Attach()
             Configure(propertyA, aA);
             ((NodeX*)aA->node)->AttachProperty(propertyA);
             SetupNode(aA->node, 0, 0);
-            ((NodeX*)aA->node)->AttachProperty(((NiPtrS<void>*)&g_011d85bc)->operator void*());
-            ((NodeX*)aA->node)->AttachProperty(((NiPtrS<void>*)&g_011d85c4)->operator void*());
+            ((NodeX*)aA->node)->AttachProperty(((NiPtrS<void>*)&g_DistantTreeBlockProperties_0)->operator void*());
+            ((NodeX*)aA->node)->AttachProperty(((NiPtrS<void>*)&g_DistantTreeBlockProperties_1)->operator void*());
             ((HolderX*)GetHolder())->GetRootNode()->Attach(aA->node, true);
             ((NodeX*)aA->node)->Finish();
             UpdateDataX firstUpdate(0.0f, false, false);

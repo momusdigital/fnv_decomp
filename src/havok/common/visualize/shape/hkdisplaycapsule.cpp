@@ -26,7 +26,7 @@ struct StaticHelper
 };
 
 // @fnv 0x00d22d70
-// src: HAVOK_LIB 0x00d22d70
+// src: XBOX_RETAIL_PDB 0x00d22d70
 // pdb: hkDisplayCapsule::buildGeometry | hkDisplayCapsule.obj | retail, upstream name already matches, high
 void hkDisplayCapsule::buildGeometry()
 {
@@ -53,8 +53,8 @@ extern "C"
     double sqrt(double);
     void _ReadWriteBarrier();
 }
-extern float DAT_0104da4c;
-extern double DAT_01016978;
+extern float LC_EPS;
+extern double kDouble_0p001;
 struct Matrix
 {
     hkVector4 c0, c1, c2, c3;
@@ -123,7 +123,7 @@ static __declspec(noinline) void hkVector4_ProjectPointToLimitCone(Limit* apLimi
         crossProduct(cross, transform->c3, axis);
         float cross2;
         _mm_store_ss(&cross2, dot3ScalarCall(cross, cross));
-        if (DAT_0104da4c < cross2)
+        if (LC_EPS < cross2)
         {
             float len = (float)sqrt(cross2);
             float inv = 1.0f / len;
@@ -162,7 +162,7 @@ static __declspec(noinline) void hkVector4_ProjectPointToLimitCone(Limit* apLimi
     {
         float projected2;
         _mm_store_ss(&projected2, dot3ScalarCall(offset, offset));
-        if (DAT_0104da4c <= projected2 && distance2 * DAT_01016978 < projected2)
+        if (LC_EPS <= projected2 && distance2 * kDouble_0p001 < projected2)
         {
             float ratio = distance2 / projected2;
             float root = (float)sqrt(ratio);
@@ -200,9 +200,9 @@ static __forceinline float absoluteValue(float f)
 {
     return (float)fabs(f);
 }
-extern float DAT_0104da4c;
-extern const LocalM128 DAT_01017d10;
-extern const float DAT_01011d78;
+extern float LC_EPS;
+extern const LocalM128 absMask_01017d10;
+extern const float g_fZeroE36120_01011d78;
 
 static __forceinline LocalM128 scalarParam(float f)
 {
@@ -262,21 +262,21 @@ static __forceinline LocalM128 prefixColumns(Context* context, Record* a, Record
     hkVector4 centerSum;
     centerSum.m_vComponents = _mm_add_ps(a->origin.m_vComponents, b->origin.m_vComponents);
     float midpointDot = scalar(dot3ScalarCall(centerSum, unit)) * 0.5;
-    LocalM128 weights = _mm_setr_ps(midpointDot, aDot, bDot, DAT_01011d78);
+    LocalM128 weights = _mm_setr_ps(midpointDot, aDot, bDot, g_fZeroE36120_01011d78);
     first = _mm_mul_ps(_mm_shuffle_ps(weights, weights, 0), basis.first.m_vComponents);
     second = _mm_mul_ps(_mm_shuffle_ps(weights, weights, 0x55), basis.second.m_vComponents);
     LocalM128 third = _mm_mul_ps(_mm_shuffle_ps(weights, weights, 0xaa), basis.third.m_vComponents);
     return third;
 }
-// Uses the cross product of a and b's axes to compute a point written to out; if that is degenerate or out of bounds, calls FUN_00d234e0 on both records.
+// Uses the cross product of a and b's axes to compute a point written to out; if that is degenerate or out of bounds, calls hkVector4_ProjectPointToLimitCone on both records.
 // @fnv 0x00d23850
-// src: GUESS 0x00d23850 (confidence: low)
+// src: GUESS 0x00d23850 (confidence: high)
 // pdb: hkSimplexSolverSolve2d | hkpSimplexSolver.obj | retail, object-file run extension, low
 // pdb params: info, sci0, sci1, velocityIn, velocityOut
 // pdb locals: invAxisLen, axisProjVelocity
-static __declspec(noinline) void hkVector4_ComputeValues_00d23850(Context* context, Record* a, Record* b, VecArg point, hkVector4* out)
+static __declspec(noinline) void SolveTwoPlaneConstraints(Context* context, Record* a, Record* b, VecArg point, hkVector4* out)
 {
-    float threshold = DAT_0104da4c;
+    float threshold = LC_EPS;
     hkVector4 raw;
     crossProduct(raw, a->axis, b->axis);
     float fLengthSq = scalar(dot3ScalarCall(raw, raw));
@@ -297,7 +297,7 @@ static __declspec(noinline) void hkVector4_ComputeValues_00d23850(Context* conte
         LocalM128 third = prefixColumns(context, a, b, raw, unit, basis, inv, base, first, second);
         base.m_vComponents = _mm_mul_ps(_mm_add_ps(_mm_add_ps(first, second), third),
                                _mm_shuffle_ps(scalarParam(inv), scalarParam(inv), 0));
-        LocalM128 absolute = _mm_and_ps(base.m_vComponents, DAT_01017d10);
+        LocalM128 absolute = _mm_and_ps(base.m_vComponents, absMask_01017d10);
         if (_mm_movemask_ps(_mm_cmplt_ps(context->base.transform->c2.m_vComponents, absolute)) & 7)
             goto fallback;
 
@@ -320,7 +320,7 @@ static __declspec(noinline) void hkVector4_ComputeValues_00d23850(Context* conte
             out->m_vComponents = base.m_vComponents;
             return;
         }
-        if (blend < 1.0f && distance2 * DAT_01016978 < axial * axial)
+        if (blend < 1.0f && distance2 * kDouble_0p001 < axial * axial)
         {
             float invAxial = 1.0f / axial;
             invAxial = absoluteValue(invAxial);
@@ -360,7 +360,7 @@ extern hkVector4* volatile testOut;
 void invokeGeometry()
 {
     VecArg p(testPoint);
-    hkVector4_ComputeValues_00d23850(testContext, testLeft, testRight, p, testOut);
+    SolveTwoPlaneConstraints(testContext, testLeft, testRight, p, testOut);
 }
 
 struct V
@@ -488,7 +488,7 @@ struct IntersectionContext
     PlaneStatusStore* status;
 };
 
-extern void __cdecl Object_ProcessEntries_00d23380(IntersectionContext* context);
+extern void __cdecl SortContactsByPriority(IntersectionContext* context);
 
 inline void V::cross(const V& a, const V& b)
 {
@@ -516,12 +516,12 @@ inline float dot(const LocalM128& a, const LocalM128& b)
 
 inline LocalM128 distances3(float a, float b, float c)
 {
-    return _mm_setr_ps(a, b, c, DAT_01011d78);
+    return _mm_setr_ps(a, b, c, g_fZeroE36120_01011d78);
 }
 
 extern void __cdecl hkVector4_ProjectPointToLimitCone(IntersectionContext*, PlaneRecord*, const LocalM128*);
 
-extern const double DAT_01011588 = 0.5;
+extern const double kDouble_0p5_01011588 = 0.5;
 
 struct PairPlane
 {
@@ -539,7 +539,7 @@ struct PairWrite
 };
 
 // src: GUESS 0x00d23850 (confidence: low)
-static __declspec(noinline) void hkVector4_ComputeValues_00d23850(IntersectionContext* ctx, PairPlane aw, PairPlane bw, PairRead fw,
+static __declspec(noinline) void SolveTwoPlaneConstraints(IntersectionContext* ctx, PairPlane aw, PairPlane bw, PairRead fw,
                                               PairWrite rw)
 
 {
@@ -555,7 +555,7 @@ static __declspec(noinline) void hkVector4_ComputeValues_00d23850(IntersectionCo
 
     float squaredLength = dot(direction.v, direction.v);
 
-    if (!(squaredLength < DAT_0104da4c))
+    if (!(squaredLength < LC_EPS))
     {
 
         float inverse = 1.0f / root(squaredLength);
@@ -570,7 +570,7 @@ static __declspec(noinline) void hkVector4_ComputeValues_00d23850(IntersectionCo
 
         float da = dot(a->point.v, na.v);
 
-        float average = (float)(dot(_mm_add_ps(a->point.v, b->point.v), direction.v) * DAT_01011588);
+        float average = (float)(dot(_mm_add_ps(a->point.v, b->point.v), direction.v) * kDouble_0p5_01011588);
 
         LocalM128 distances = distances3(average, db, da);
 
@@ -584,7 +584,7 @@ static __declspec(noinline) void hkVector4_ComputeValues_00d23850(IntersectionCo
 
         LocalM128 position = _mm_mul_ps(sum, scalar(inverse));
 
-        if (!(_mm_movemask_ps(_mm_cmplt_ps(ctx->geometry->bounds, _mm_and_ps(position, DAT_01017d10))) & 7))
+        if (!(_mm_movemask_ps(_mm_cmplt_ps(ctx->geometry->bounds, _mm_and_ps(position, absMask_01017d10))) & 7))
         {
 
             LocalM128 difference = _mm_sub_ps(*fw.p, position);
@@ -599,9 +599,9 @@ static __declspec(noinline) void hkVector4_ComputeValues_00d23850(IntersectionCo
                                        radius * ((projection * radius > 0.0f)
                                                      ? a->auxiliary.m128_f32[1] + b->auxiliary.m128_f32[1]
                                                      : a->auxiliary.m128_f32[2] + b->auxiliary.m128_f32[2])) *
-                                      DAT_01011588);
+                                      kDouble_0p5_01011588);
 
-            float blend = (float)((a->auxiliary.m128_f32[3] + b->auxiliary.m128_f32[3]) * DAT_01011588);
+            float blend = (float)((a->auxiliary.m128_f32[3] + b->auxiliary.m128_f32[3]) * kDouble_0p5_01011588);
 
             if ((squared - projection * projection) * threshold * threshold >= projection * projection)
             {
@@ -665,10 +665,10 @@ struct Wrap_result
 
 // Computes the intersection point of three planes using a cross-product basis, falling back to sequential pairwise intersection if the determinant is near zero.
 // @fnv 0x00d23ca0
-// src: GUESS 0x00d23ca0 (confidence: low)
+// src: GUESS 0x00d23ca0 (confidence: medium)
 // pdb: hkSimplexSolverSolve3d | hkpSimplexSolver.obj | retail, object-file run extension, low
 // pdb params: info, sci0, sci1, sci2, allowResort, velocityIn, velocityOut
-static __declspec(noinline) void Object_ProcessAndReturnValue_00d23ca0(IntersectionContext* ctx, PlaneRecord* apPlaneA, PlaneRecord* apPlaneB,
+static __declspec(noinline) void SolveThreePlanes(IntersectionContext* ctx, PlaneRecord* apPlaneA, PlaneRecord* apPlaneB,
                                               PlaneRecord* apPlaneC, Wrap_reorder reorder, Wrap_fallback fallback,
                                               Wrap_result result)
 {
@@ -698,7 +698,7 @@ static __declspec(noinline) void Object_ProcessAndReturnValue_00d23ca0(Intersect
         float inverse = 1.0f / determinant;
         point.v = _mm_mul_ps(point.v, _mm_shuffle_ps(_mm_load_ss(&inverse), _mm_load_ss(&inverse), 0));
         V absolute;
-        absolute.v = _mm_and_ps(point.v, DAT_01017d10);
+        absolute.v = _mm_and_ps(point.v, absMask_01017d10);
         if (_mm_movemask_ps(_mm_cmplt_ps(ctx->geometry->bounds, absolute.v)) & 7)
             goto sequential;
         *result.p = point.v;
@@ -707,7 +707,7 @@ static __declspec(noinline) void Object_ProcessAndReturnValue_00d23ca0(Intersect
 sequential:
     if (reorder.p)
     {
-        Object_ProcessEntries_00d23380(ctx);
+        SortContactsByPriority(ctx);
         apPlaneA = ctx->first;
         apPlaneB = ctx->second;
         apPlaneC = ctx->third;
@@ -720,21 +720,21 @@ sequential:
         PairPlane pa = {apPlaneA}, pb = {apPlaneB};
         PairRead pf = {fallback.p};
         PairWrite pr = {result.p};
-        hkVector4_ComputeValues_00d23850(ctx, pa, pb, pf, pr);
+        SolveTwoPlaneConstraints(ctx, pa, pb, pf, pr);
     }
     if (oldCount == ctx->count)
     {
         PairPlane pa = {apPlaneA}, pc = {apPlaneC};
         PairRead pf = {result.p};
         PairWrite pr = {result.p};
-        hkVector4_ComputeValues_00d23850(ctx, pa, pc, pf, pr);
+        SolveTwoPlaneConstraints(ctx, pa, pc, pf, pr);
     }
     if (oldCount == ctx->count)
     {
         PairPlane pb = {apPlaneB}, pc = {apPlaneC};
         PairRead pf = {result.p};
         PairWrite pr = {result.p};
-        hkVector4_ComputeValues_00d23850(ctx, pb, pc, pf, pr);
+        SolveTwoPlaneConstraints(ctx, pb, pc, pf, pr);
     }
 }
 
@@ -764,10 +764,10 @@ void emit_intersection()
 
     Wrap_result w_result = {feed_result};
 
-    Object_ProcessAndReturnValue_00d23ca0(feed_ctx, feed_a, w_b.p, w_c.p, w_reorder, w_fallback, w_result);
+    SolveThreePlanes(feed_ctx, feed_a, w_b.p, w_c.p, w_reorder, w_fallback, w_result);
 }
 
-extern float runtimeFloatSettingDefault166;
+extern float kFloat_m0p001_0104ffb8;
 
 inline LocalM128& Vec4::getQuad()
 {
@@ -846,7 +846,7 @@ static __declspec(noinline) void hkVector4_ProjectPointToLimitCone(const Simplex
         crossProduct(cross, transform->c3, axis);
         float cross2;
         _mm_store_ss(&cross2, dot3ScalarCall(cross, cross));
-        if (DAT_0104da4c < cross2)
+        if (LC_EPS < cross2)
         {
             float len = (float)sqrt(cross2);
             float inv = 1.0f / len;
@@ -885,7 +885,7 @@ static __declspec(noinline) void hkVector4_ProjectPointToLimitCone(const Simplex
     {
         float projected2;
         _mm_store_ss(&projected2, dot3ScalarCall(offset, offset));
-        if (DAT_0104da4c <= projected2 && distance2 * DAT_01016978 < projected2)
+        if (LC_EPS <= projected2 && distance2 * kDouble_0p001 < projected2)
         {
             float ratio = distance2 / projected2;
             float root = (float)sqrt(ratio);
@@ -900,12 +900,12 @@ static __declspec(noinline) void hkVector4_ProjectPointToLimitCone(const Simplex
 }
 
 // src: GUESS 0x00d23480 (confidence: low)
-static __declspec(noinline) hkBool hkBool_ProcessAndReturnValue_00d23480(const PlaneRecord& sci, const Vec4& velocityIn)
+static __declspec(noinline) hkBool IsPlaneViolatedByVelocity_00d23480(const PlaneRecord& sci, const Vec4& velocityIn)
 {
     V relativeVelocity;
     relativeVelocity.v = _mm_sub_ps(velocityIn.getQuad(), sci.point.v);
     float planeVel = dot(relativeVelocity.v, sci.normal.v);
-    if (planeVel < runtimeFloatSettingDefault166)
+    if (planeVel < kFloat_m0p001_0104ffb8)
     {
         return false;
     }
@@ -913,7 +913,7 @@ static __declspec(noinline) hkBool hkBool_ProcessAndReturnValue_00d23480(const P
 }
 
 // src: GUESS 0x00d23850 (confidence: low)
-static __declspec(noinline) void hkVector4_ComputeValues_00d23850(SimplexInfo& ctx_, const PlaneRecord* a_, const PlaneRecord* b_,
+static __declspec(noinline) void SolveTwoPlaneConstraints(SimplexInfo& ctx_, const PlaneRecord* a_, const PlaneRecord* b_,
                                               const Vec4* fw_, Vec4* rw_)
 {
     IntersectionContext* ctx = (IntersectionContext*)&ctx_;
@@ -926,7 +926,7 @@ static __declspec(noinline) void hkVector4_ComputeValues_00d23850(SimplexInfo& c
     V direction;
     direction.cross(na, nb);
     float squaredLength = dot(direction.v, direction.v);
-    if (!(squaredLength < DAT_0104da4c))
+    if (!(squaredLength < LC_EPS))
     {
         float inverse = 1.0f / root(squaredLength);
         direction.v = _mm_mul_ps(direction.v, scalar(inverse));
@@ -935,7 +935,7 @@ static __declspec(noinline) void hkVector4_ComputeValues_00d23850(SimplexInfo& c
         left.cross(direction, na);
         float db = dot(b->point.v, nb.v);
         float da = dot(a->point.v, na.v);
-        float average = (float)(dot(_mm_add_ps(a->point.v, b->point.v), direction.v) * DAT_01011588);
+        float average = (float)(dot(_mm_add_ps(a->point.v, b->point.v), direction.v) * kDouble_0p5_01011588);
         LocalM128 distances = distances3(average, db, da);
         LocalM128 sum = _mm_add_ps(
             _mm_mul_ps(_mm_shuffle_ps(distances, distances, 0),
@@ -944,7 +944,7 @@ static __declspec(noinline) void hkVector4_ComputeValues_00d23850(SimplexInfo& c
             _mm_mul_ps(_mm_shuffle_ps(distances, distances, 0x55), left.v));
         sum = _mm_add_ps(sum, _mm_mul_ps(_mm_shuffle_ps(distances, distances, 0xaa), right.v));
         LocalM128 position = _mm_mul_ps(sum, scalar(inverse));
-        if (!(_mm_movemask_ps(_mm_cmplt_ps(ctx->geometry->bounds, _mm_and_ps(position, DAT_01017d10))) & 7))
+        if (!(_mm_movemask_ps(_mm_cmplt_ps(ctx->geometry->bounds, _mm_and_ps(position, absMask_01017d10))) & 7))
         {
             LocalM128 difference = _mm_sub_ps(fw.getQuad(), position);
             float squared = dot(difference, difference);
@@ -954,8 +954,8 @@ static __declspec(noinline) void hkVector4_ComputeValues_00d23850(SimplexInfo& c
                                        radius * ((projection * radius > 0.0f)
                                                      ? a->auxiliary.m128_f32[1] + b->auxiliary.m128_f32[1]
                                                      : a->auxiliary.m128_f32[2] + b->auxiliary.m128_f32[2])) *
-                                      DAT_01011588);
-            float blend = (float)((a->auxiliary.m128_f32[3] + b->auxiliary.m128_f32[3]) * DAT_01011588);
+                                      kDouble_0p5_01011588);
+            float blend = (float)((a->auxiliary.m128_f32[3] + b->auxiliary.m128_f32[3]) * kDouble_0p5_01011588);
             if ((squared - projection * projection) * threshold * threshold >= projection * projection)
             {
                 rw.getQuad() = position;
@@ -986,7 +986,7 @@ static __declspec(noinline) void hkVector4_ComputeValues_00d23850(SimplexInfo& c
 }
 
 // src: GUESS 0x00d23ca0 (confidence: low)
-static __declspec(noinline) void Object_ProcessAndReturnValue_00d23ca0(SimplexInfo& ctx_, const PlaneRecord* a, const PlaneRecord* b,
+static __declspec(noinline) void SolveThreePlanes(SimplexInfo& ctx_, const PlaneRecord* a, const PlaneRecord* b,
                                               const PlaneRecord* c, int allowResort, const Vec4& fallback, Vec4& result)
 {
     IntersectionContext* ctx = (IntersectionContext*)&ctx_;
@@ -998,7 +998,7 @@ static __declspec(noinline) void Object_ProcessAndReturnValue_00d23ca0(SimplexIn
     r1.cross(c->normal, a->normal);
     r2.cross(a->normal, b->normal);
     float det = dot(r0.v, a->normal.v);
-    if (!(absoluteValue(det) < DAT_0104da4c))
+    if (!(absoluteValue(det) < LC_EPS))
     {
         float dc = dot(c->point.v, c->normal.v);
         float db = dot(b->point.v, b->normal.v);
@@ -1009,7 +1009,7 @@ static __declspec(noinline) void Object_ProcessAndReturnValue_00d23ca0(SimplexIn
             _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(t, t, 0), r0.v), _mm_mul_ps(_mm_shuffle_ps(t, t, 0x55), r1.v)),
             _mm_mul_ps(_mm_shuffle_ps(t, t, 0xaa), r2.v));
         sVel = _mm_mul_ps(sVel, scalar(invDet));
-        if (!(_mm_movemask_ps(_mm_cmplt_ps(ctx->geometry->bounds, _mm_and_ps(sVel, DAT_01017d10))) & 7))
+        if (!(_mm_movemask_ps(_mm_cmplt_ps(ctx->geometry->bounds, _mm_and_ps(sVel, absMask_01017d10))) & 7))
         {
             result.getQuad() = sVel;
             return;
@@ -1017,7 +1017,7 @@ static __declspec(noinline) void Object_ProcessAndReturnValue_00d23ca0(SimplexIn
     }
     if (allowResort)
     {
-        Object_ProcessEntries_00d23380(ctx);
+        SortContactsByPriority(ctx);
         a = ctx->first;
         b = ctx->second;
         c = ctx->third;
@@ -1026,14 +1026,14 @@ static __declspec(noinline) void Object_ProcessAndReturnValue_00d23ca0(SimplexIn
     ctx->status->entries[b - ctx->geometry->planes].marked = 1;
     ctx->status->entries[c - ctx->geometry->planes].marked = 1;
     int oldNum = ctx->count;
-    hkVector4_ComputeValues_00d23850(ctx_, a, b, &fallback, &result);
+    SolveTwoPlaneConstraints(ctx_, a, b, &fallback, &result);
     if (ctx->count == oldNum)
     {
-        hkVector4_ComputeValues_00d23850(ctx_, a, c, &result, &result);
+        SolveTwoPlaneConstraints(ctx_, a, c, &result, &result);
     }
     if (ctx->count == oldNum)
     {
-        hkVector4_ComputeValues_00d23850(ctx_, b, c, &result, &result);
+        SolveTwoPlaneConstraints(ctx_, b, c, &result, &result);
     }
 }
 
@@ -1045,11 +1045,11 @@ template <typename T> static __forceinline T hkMax2(T a, T b)
 // Scratch velocities use the existing aligned, uninitialized hkVector4 storage; callees write all four lanes.
 // Iteratively reduces the active plane set by testing velocity against planes and resolving intersections until a stable result is written to the ray-cast output.
 // @fnv 0x00d23f50
-// src: GUESS 0x00d23f50 (confidence: low)
+// src: GUESS 0x00d23f50 (confidence: high)
 // pdb: hkSimplexSolverExamineActivePlanes | hkpSimplexSolver.obj | retail, object-file run extension, low
 // pdb params: info
 // pdb locals: velocity, assertBuf, ostr
-static __declspec(noinline) void hkVector4_ProcessEntries_00d23f50(SimplexInfo& info)
+static __declspec(noinline) void ExamineActivePlanes(SimplexInfo& info)
 {
     while (true)
     {
@@ -1065,7 +1065,7 @@ static __declspec(noinline) void hkVector4_ProcessEntries_00d23f50(SimplexInfo& 
             Vec4& velocity = reinterpret_cast<Vec4&>(velocityStorage);
             hkVector4_ProjectPointToLimitCone(info, *info.m_kActivePlanes[1].m_pHavokConstraint, info.m_pRayCastInput->m_fVelocity,
                          velocity);
-            hkBool plane0Used = hkBool_ProcessAndReturnValue_00d23480(*info.m_kActivePlanes[0].m_pHavokConstraint, velocity);
+            hkBool plane0Used = IsPlaneViolatedByVelocity_00d23480(*info.m_kActivePlanes[0].m_pHavokConstraint, velocity);
             if (!plane0Used)
             {
                 info.m_pRayCastOutput->m_fVelocity.getQuad() = velocity.getQuad();
@@ -1073,7 +1073,7 @@ static __declspec(noinline) void hkVector4_ProcessEntries_00d23f50(SimplexInfo& 
                 info.m_iActivePlaneCount = 1;
                 return;
             }
-            hkVector4_ComputeValues_00d23850(info, info.m_kActivePlanes[0].m_pHavokConstraint, info.m_kActivePlanes[1].m_pHavokConstraint,
+            SolveTwoPlaneConstraints(info, info.m_kActivePlanes[0].m_pHavokConstraint, info.m_kActivePlanes[1].m_pHavokConstraint,
                          &info.m_pRayCastInput->m_fVelocity, &info.m_pRayCastOutput->m_fVelocity);
             return;
         }
@@ -1083,10 +1083,10 @@ static __declspec(noinline) void hkVector4_ProcessEntries_00d23f50(SimplexInfo& 
                 Vec4& velocity = reinterpret_cast<Vec4&>(velocityStorage);
                 hkVector4_ProjectPointToLimitCone(info, *info.m_kActivePlanes[2].m_pHavokConstraint, info.m_pRayCastInput->m_fVelocity,
                              velocity);
-                hkBool plane0Used = hkBool_ProcessAndReturnValue_00d23480(*info.m_kActivePlanes[0].m_pHavokConstraint, velocity);
+                hkBool plane0Used = IsPlaneViolatedByVelocity_00d23480(*info.m_kActivePlanes[0].m_pHavokConstraint, velocity);
                 if (!plane0Used)
                 {
-                    hkBool plane1Used = hkBool_ProcessAndReturnValue_00d23480(*info.m_kActivePlanes[1].m_pHavokConstraint, velocity);
+                    hkBool plane1Used = IsPlaneViolatedByVelocity_00d23480(*info.m_kActivePlanes[1].m_pHavokConstraint, velocity);
                     if (!plane1Used)
                     {
                         info.m_pRayCastOutput->m_fVelocity.getQuad() = velocity.getQuad();
@@ -1102,10 +1102,10 @@ static __declspec(noinline) void hkVector4_ProcessEntries_00d23f50(SimplexInfo& 
                 {
                     hkVector4 velocityStorage;
                     Vec4& velocity = reinterpret_cast<Vec4&>(velocityStorage);
-                    hkVector4_ComputeValues_00d23850(info, info.m_kActivePlanes[testPlane].m_pHavokConstraint,
+                    SolveTwoPlaneConstraints(info, info.m_kActivePlanes[testPlane].m_pHavokConstraint,
                                  info.m_kActivePlanes[2].m_pHavokConstraint, &info.m_pRayCastInput->m_fVelocity,
                                  &velocity);
-                    bool planeUsed = hkBool_ProcessAndReturnValue_00d23480(*info.m_kActivePlanes[1 - testPlane].m_pHavokConstraint, velocity);
+                    bool planeUsed = IsPlaneViolatedByVelocity_00d23480(*info.m_kActivePlanes[1 - testPlane].m_pHavokConstraint, velocity);
                     if (!planeUsed)
                     {
                         info.m_kActivePlanes[0] = info.m_kActivePlanes[testPlane];
@@ -1120,23 +1120,23 @@ static __declspec(noinline) void hkVector4_ProcessEntries_00d23f50(SimplexInfo& 
                     break;
                 }
             }
-            Object_ProcessAndReturnValue_00d23ca0(info, info.m_kActivePlanes[0].m_pHavokConstraint, info.m_kActivePlanes[1].m_pHavokConstraint,
+            SolveThreePlanes(info, info.m_kActivePlanes[0].m_pHavokConstraint, info.m_kActivePlanes[1].m_pHavokConstraint,
                          info.m_kActivePlanes[2].m_pHavokConstraint, true, info.m_pRayCastInput->m_fVelocity,
                          info.m_pRayCastOutput->m_fVelocity);
             return;
         }
         case 4: {
-            Object_ProcessEntries_00d23380((IntersectionContext*)&info);
+            SortContactsByPriority((IntersectionContext*)&info);
             bool dropped_a_plane = false;
             for (int i = 0; i < 3; i++)
             {
                 hkVector4 velocityStorage;
                 Vec4& velocity = reinterpret_cast<Vec4&>(velocityStorage);
-                Object_ProcessAndReturnValue_00d23ca0(info, info.m_kActivePlanes[(i + 1) % 3].m_pHavokConstraint,
+                SolveThreePlanes(info, info.m_kActivePlanes[(i + 1) % 3].m_pHavokConstraint,
                              info.m_kActivePlanes[(i + 2) % 3].m_pHavokConstraint,
                              info.m_kActivePlanes[3].m_pHavokConstraint, false, info.m_pRayCastInput->m_fVelocity,
                              velocity);
-                hkBool planeUsed = hkBool_ProcessAndReturnValue_00d23480(*info.m_kActivePlanes[i].m_pHavokConstraint, velocity);
+                hkBool planeUsed = IsPlaneViolatedByVelocity_00d23480(*info.m_kActivePlanes[i].m_pHavokConstraint, velocity);
                 if (!planeUsed)
                 {
                     info.m_kActivePlanes[i] = info.m_kActivePlanes[2];
@@ -1164,10 +1164,10 @@ static __declspec(noinline) void hkVector4_ProcessEntries_00d23f50(SimplexInfo& 
                 PlaneRecord* sci2 = info.m_kActivePlanes[2].m_pHavokConstraint;
                 PlaneRecord* sci3 = info.m_kActivePlanes[3].m_pHavokConstraint;
                 int oldNum = info.m_iActivePlaneCount;
-                Object_ProcessAndReturnValue_00d23ca0(info, sci0, sci1, sci2, false, velocity, velocity);
+                SolveThreePlanes(info, sci0, sci1, sci2, false, velocity, velocity);
                 if (oldNum == info.m_iActivePlaneCount)
                 {
-                    Object_ProcessAndReturnValue_00d23ca0(info, sci0, sci1, sci3, false, velocity, velocity);
+                    SolveThreePlanes(info, sci0, sci1, sci3, false, velocity, velocity);
                 }
                 try
                 {
@@ -1178,7 +1178,7 @@ static __declspec(noinline) void hkVector4_ProcessEntries_00d23f50(SimplexInfo& 
                 {
                     throw;
                 }
-                Object_ProcessAndReturnValue_00d23ca0(info, sci0, sci2, sci3, false, velocity, velocity);
+                SolveThreePlanes(info, sci0, sci2, sci3, false, velocity, velocity);
             skip2:
                 try
                 {
@@ -1189,7 +1189,7 @@ static __declspec(noinline) void hkVector4_ProcessEntries_00d23f50(SimplexInfo& 
                 {
                     throw;
                 }
-                Object_ProcessAndReturnValue_00d23ca0(info, sci1, sci2, sci3, false, velocity, velocity);
+                SolveThreePlanes(info, sci1, sci2, sci3, false, velocity, velocity);
             skip3:
                 info.m_pRayCastOutput->m_fVelocity.getQuad() = velocity.getQuad();
             }
@@ -1224,5 +1224,5 @@ static __declspec(noinline) void hkVector4_ProcessEntries_00d23f50(SimplexInfo& 
 SimplexInfo* volatile g_simplexInfo;
 void invokeExamineActivePlanes()
 {
-    hkVector4_ProcessEntries_00d23f50(*g_simplexInfo);
+    ExamineActivePlanes(*g_simplexInfo);
 }

@@ -12,7 +12,7 @@
 
 int __cdecl CompareStringsCaseInsensitive(int, int);
 
-struct FUN_00d4c000
+struct FindPhysicsSystemByName_Class
 {
     int m_00;
     int m_04;
@@ -23,9 +23,10 @@ struct FUN_00d4c000
 };
 
 // @fnv 0x00d4c000
+// src: GUESS 0x00d4c000 (confidence: high)
 // pdb: hkpPhysicsData::findPhysicsSystemByName | hkpPhysicsData.obj | retail, object-file run extension, low
 // pdb params: name
-int FUN_00d4c000::Method(int a)
+int FindPhysicsSystemByName_Class::Method(int a)
 {
     for (int i = 0; i < m_10; i++)
     {
@@ -36,9 +37,9 @@ int FUN_00d4c000::Method(int a)
     return 0;
 }
 
-extern int DAT_010cf9a4;
+extern int hkpPhysicsData_vtable;
 
-struct FUN_00d4c220_s
+struct ConstructPhysicsData_Class
 {
     int* m_00;
     unsigned short m_04;
@@ -47,14 +48,15 @@ struct FUN_00d4c220_s
     int m_0c;
     int m_10;
     int m_14;
-    FUN_00d4c220_s();
+    ConstructPhysicsData_Class();
 };
 
 // @fnv 0x00d4c220
-FUN_00d4c220_s::FUN_00d4c220_s()
+// src: GUESS 0x00d4c220 (confidence: high)
+ConstructPhysicsData_Class::ConstructPhysicsData_Class()
 {
     m_06 = 1;
-    m_00 = &DAT_010cf9a4;
+    m_00 = &hkpPhysicsData_vtable;
     m_0c = 0;
     m_10 = 0;
     m_14 = 0x80000000;
@@ -63,7 +65,7 @@ FUN_00d4c220_s::FUN_00d4c220_s()
 
 int __cdecl CompareStringsCaseInsensitive(int, int);
 
-struct FUN_00d4c050_obj
+struct FindMatchingEntry_Class
 {
     int m_00;
     int m_04;
@@ -77,7 +79,7 @@ struct FUN_00d4c050_obj
 // @fnv 0x00d4c050
 // pdb: hkpPhysicsData::findRigidBodyByName | hkpPhysicsData.obj | retail, object-file run extension, low
 // pdb params: name
-int FUN_00d4c050_obj::FindMatchingEntry(int a)
+int FindMatchingEntry_Class::FindMatchingEntry(int a)
 {
     for (int i = 0; i < m_10; ++i)
     {
@@ -93,7 +95,7 @@ int FUN_00d4c050_obj::FindMatchingEntry(int a)
     return 0;
 }
 
-extern int DAT_0102f0ec;
+extern int hkpWorldCinfo_vtable;
 
 
 void* hkMemoryRouter_getInstance() throw();
@@ -122,7 +124,7 @@ struct BoolResult
     {}
 };
 
-class __declspec(align(16)) FUN_00553540
+class __declspec(align(16)) hkpWorldCinfo_View
 {
   public:
     void* vtable;
@@ -186,14 +188,14 @@ class __declspec(align(16)) FUN_00553540
     int unke8;
     int unkec;
 
-    void FUN_00c90b80() throw();
-    __forceinline FUN_00553540() throw()
+    void hkpWorldCinfo_Class() throw();
+    __forceinline hkpWorldCinfo_View() throw()
     {
-        FUN_00c90b80();
+        hkpWorldCinfo_Class();
     }
-    __forceinline ~FUN_00553540() throw()
+    __forceinline ~hkpWorldCinfo_View() throw()
     {
-        vtable = &DAT_0102f0ec;
+        vtable = &hkpWorldCinfo_vtable;
     }
 };
 
@@ -238,7 +240,7 @@ struct PhysicsDataExt : public hkpPhysicsData
 // pdb locals: defaultCinfo, input
 hkpWorld* PhysicsDataExt::CreateWorld(char bRegisterWithMemoryManager) throw()
 {
-    FUN_00553540 defaultCinfo;
+    hkpWorldCinfo_View defaultCinfo;
     hkpWorld* world;
     if (this->m_worldCinfo == 0)
     {
@@ -270,7 +272,7 @@ hkpWorld* PhysicsDataExt::CreateWorld(char bRegisterWithMemoryManager) throw()
         }
     }
 
-    if (this->m_worldCinfo && ((FUN_00553540*)this->m_worldCinfo)->m_pCollisionFilter.m_pRetainedObject)
+    if (this->m_worldCinfo && ((hkpWorldCinfo_View*)this->m_worldCinfo)->m_pCollisionFilter.m_pRetainedObject)
     {
         world->hkpWorld_updateCollisionFilterOnWorld(0, 1);
     }
@@ -278,36 +280,36 @@ hkpWorld* PhysicsDataExt::CreateWorld(char bRegisterWithMemoryManager) throw()
     return world;
 }
 
-namespace fnv_00d4c8e0 {
-class FUN_00dcecc0
+namespace fnv_Destroy {
+class hkpPhysicsSystemWithContacts
 {
   public:
-    virtual ~FUN_00dcecc0() throw();
+    virtual ~hkpPhysicsSystemWithContacts() throw();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
     static void operator delete(void* p) throw()
     {
-        ((hkThreadMemory*)hkMemoryRouter_getInstance())->heap().blockFree(p, static_cast<FUN_00dcecc0*>(p)->m_usMemSizeAndFlags);
+        ((hkThreadMemory*)hkMemoryRouter_getInstance())->heap().blockFree(p, static_cast<hkpPhysicsSystemWithContacts*>(p)->m_usMemSizeAndFlags);
     }
 
-    FUN_00dcecc0* Destroy(unsigned int uiFlags) throw();
+    hkpPhysicsSystemWithContacts* Destroy(unsigned int uiFlags) throw();
 };
 
 // Runs the destructor and, when bit 0 of uiFlags is set, frees the object through the heap allocator, then returns this.
 // @fnv 0x00d4c8e0
 // pdb: hkpPhysicsSystemWithContacts::`scalar deleting destructor' | hkpPhysicsData.obj | retail, vtable slot, high
-FUN_00dcecc0* FUN_00dcecc0::Destroy(unsigned int uiFlags) throw()
+hkpPhysicsSystemWithContacts* hkpPhysicsSystemWithContacts::Destroy(unsigned int uiFlags) throw()
 {
-    this->FUN_00dcecc0::~FUN_00dcecc0();
+    this->hkpPhysicsSystemWithContacts::~hkpPhysicsSystemWithContacts();
     if (uiFlags & 1)
-        FUN_00dcecc0::operator delete(this);
+        hkpPhysicsSystemWithContacts::operator delete(this);
     return this;
 }
-}  // namespace fnv_00d4c8e0
+}  // namespace fnv_Destroy
 
 extern void* __cdecl hkMemoryRouter_getInstance(void);
-extern int DAT_010d07f4;
+extern int hkpPhysicsSystemWithContacts_vtable;
 extern void __cdecl ProcessCollisionRecords(void*, void*, void*);
 extern void __cdecl ResizeAudioStream(void*, void*, int);
 
@@ -327,7 +329,7 @@ struct BigType
     int m_00;
     unsigned short m_04;
     unsigned short m_06;
-    void* FUN_00c90b80(void);
+    void* hkpWorldCinfo_Class(void);
 };
 
 struct SmallType
@@ -354,7 +356,7 @@ struct SmallType
     unsigned char m_42;
     unsigned char m_43;
     hkArray<void*> m_ppData;
-    void FUN_00d065e0(void);
+    void hkpPhysicsSystem_View(void);
 };
 
 struct ClientType
@@ -373,7 +375,7 @@ struct HostType
 
 // Ensures m_08 is allocated, registers client and m_0c, and when value is set allocates a SmallType, calls ProcessCollisionRecords, and appends it to m_0c.
 // @fnv 0x00d4c2d0
-// src: HAVOK_LIB 0x00d4c2d0
+// src: XBOX_RETAIL_PDB 0x00d4c2d0
 // pdb: hkpPhysicsData::populateFromWorld | hkpPhysicsData.obj | retail, upstream name already matches, high
 // pdb params: world, saveContactPoints
 // pdb locals: assertBuf, ostr, input
@@ -384,7 +386,7 @@ void HostType::hkpPhysicsData_populateFromWorld(ClientType* world, unsigned char
         hkThreadMemory* holder = (hkThreadMemory*)hkMemoryRouter_getInstance();
         BigType* big = (BigType*)holder->allocateChunk(0xF0);
         big->m_04 = 0xF0;
-        m_08 = big->FUN_00c90b80();
+        m_08 = big->hkpWorldCinfo_Class();
     }
 
     world->hkpWorld_getCinfo(m_08);
@@ -405,9 +407,9 @@ void HostType::hkpPhysicsData_populateFromWorld(ClientType* world, unsigned char
         hkThreadMemory* holder = (hkThreadMemory*)hkMemoryRouter_getInstance();
         SmallType* small = (SmallType*)holder->allocateChunk(0x50);
         small->m_04 = 0x50;
-        small->FUN_00d065e0();
+        small->hkpPhysicsSystem_View();
 
-        small->m_00 = (int)&DAT_010d07f4;
+        small->m_00 = (int)&hkpPhysicsSystemWithContacts_vtable;
         new (&small->m_ppData, D4C2Place()) hkArray<void*>();
 
         ProcessCollisionRecords(&local, world, small);
@@ -429,7 +431,7 @@ extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 
 struct Value
 {
-    BoolResult isActive_00c9bff0();
+    BoolResult bhkRigidBody_IsActive();
 };
 struct Owner
 {
@@ -479,9 +481,9 @@ template <class T> __forceinline int findValue(T* self, Value* value)
     return -1;
 }
 typedef int Owner::*MemberPtr;
-// If value is in owner's list but not entity's, sets entity->m_40, calls entity->AddShape(value) and owner->FUN_00d06130 with the owner index.
+// If value is in owner's list but not entity's, sets entity->m_40, calls entity->AddShape(value) and owner->removeRigidBody with the owner index.
 // @fnv 0x00d4bf70
-// src: HAVOK_LIB 0x00d4bf70
+// src: XBOX_RETAIL_PDB 0x00d4bf70
 // pdb: tryMoveEntity | hkpPhysicsData.obj | retail, upstream name already matches, high
 // pdb params: fromSystem, toSystem, entity
 static __declspec(noinline) void tryMoveEntity(Owner* fromSystem, Entity* volatile toSystem, MemberPtr valueArg)
@@ -494,7 +496,7 @@ static __declspec(noinline) void tryMoveEntity(Owner* fromSystem, Entity* volati
     int entityIndex = findValue(entity, value);
     if (entityIndex == -1 && ownerIndex != -1)
     {
-        entity->m_40 = entity->m_40 || value->isActive_00c9bff0().val;
+        entity->m_40 = entity->m_40 || value->bhkRigidBody_IsActive().val;
         entity->AddShape((int)value);
         fromSystem->hkpPhysicsSystem_removeRigidBody(ownerIndex);
     }
@@ -522,24 +524,25 @@ __forceinline hkArray<T, Allocator>::~hkArray() throw()
     m_iCapacityState = 0x80000000;
 }
 
-namespace fnv_00d4c250 {
-class FUN_00d4c250 : public hkReferencedObject
+namespace fnv_hkpPhysicsData {
+class hkpPhysicsData_View : public hkReferencedObject
 {
   public:
     hkReferencedObject* m_pCollisionShape;
     hkArray<hkReferencedObject*> m_children;
 
-    virtual ~FUN_00d4c250();
+    virtual ~hkpPhysicsData_View();
 };
 
-// Destructor: calls FUN_00c905b0 on m_pCollisionShape if set and on each element of m_children.
+// Destructor: calls hkReferencedObject_removeReference on m_pCollisionShape if set and on each element of m_children.
 // @fnv 0x00d4c250
+// src: XBOX_RETAIL_PDB 0x00d4c250
 // pdb: hkpPhysicsData::~hkpPhysicsData | hkpPhysicsData.obj | retail, call graph, high
-FUN_00d4c250::~FUN_00d4c250()
+hkpPhysicsData_View::~hkpPhysicsData_View()
 {
     if (m_pCollisionShape)
         m_pCollisionShape->removeReference();
     for (int i = 0; i < m_children.m_iElementCount; i++)
         m_children.m_data[i]->removeReference();
 }
-}  // namespace fnv_00d4c250
+}  // namespace fnv_hkpPhysicsData

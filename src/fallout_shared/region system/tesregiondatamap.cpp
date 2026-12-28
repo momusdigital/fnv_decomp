@@ -17,9 +17,9 @@
 struct RegionMapMerge : TESRegionDataMap
 {
     bool TESRegionData_GetOverride();
-    void FUN_004f15a0(bool value);
+    void SetFormType_004f15a0(bool value);
     unsigned char TESRegionData_GetPriority();
-    bool FUN_004f15c0(unsigned char value);
+    bool SetPriority_004f15c0(unsigned char value);
     void SaveMapData();
     TESRegionData* CreateRegionData() const;
     void MergeMapData(RegionMapMerge* apRegionData, void* aiTotalBlending);
@@ -27,6 +27,7 @@ struct RegionMapMerge : TESRegionDataMap
 
 // Reads the RDMP chunk from apFile into a buffer and stores it in the map string, returning true on success.
 // @fnv 0x004f3e90
+// src: XBOX_RETAIL_PDB 0x004f3e90
 // pdb: TESRegionDataMap::LoadRegionDataMap | TESRegionDataMap.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: pMessage
@@ -42,6 +43,7 @@ bool TESRegionDataMap::LoadRegionMapData(TESFile* apFile)
 }
 
 // @fnv 0x005585e0
+// src: XBOX_DEBUG_PDB 0x005585e0
 // pdb: TESRegionDataMap::GetMapName | TESRegionDataMap.obj | debug, vtable slot, medium
 const char* TESRegionDataMap::GetRegionMapName()
 {
@@ -50,6 +52,7 @@ const char* TESRegionDataMap::GetRegionMapName()
 
 // Constructs the object and sets its string member to "Default Region Name".
 // @fnv 0x004f3ca0
+// src: XBOX_RETAIL_PDB 0x004f3ca0
 // pdb: TESRegionDataMap::TESRegionDataMap | TESRegionDataMap.obj | retail, unique string literal, high
 TESRegionDataMap::TESRegionDataMap()
 {
@@ -70,6 +73,7 @@ struct H4280
 };
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 // @fnv 0x004f3e40
+// src: XBOX_RETAIL_PDB 0x004f3e40
 // pdb: TESRegionDataMap::Save | TESRegionDataMap.obj | retail, vtable slot, high
 void RegionMapMerge::SaveMapData()
 {
@@ -80,6 +84,7 @@ void RegionMapMerge::SaveMapData()
 }
 
 // @fnv 0x004f3f10
+// src: XBOX_DEBUG_PDB 0x004f3f10
 // pdb: TESRegionDataMap::GetMapName | TESRegionDataMap.obj | debug, vtable slot, medium
 // pdb params: aMapName
 void TESRegionDataMap::vf10(BSStringT<char>& apMapName)
@@ -89,6 +94,7 @@ void TESRegionDataMap::vf10(BSStringT<char>& apMapName)
 
 
 // @fnv 0x004f3f40
+// src: XBOX_RETAIL_PDB 0x004f3f40
 // pdb: TESRegionDataMap::SetMapName | TESRegionDataMap.obj | retail, vtable slot, high
 // pdb params: apMapName
 bool TESRegionDataMap::vf12(char const* apMapName)
@@ -102,6 +108,7 @@ bool TESRegionDataMap::vf12(char const* apMapName)
 }
 
 // @fnv 0x004f3de0
+// src: XBOX_DEBUG_PDB 0x004f3de0
 // pdb: TESRegionDataMap::~TESRegionDataMap | TESRegionDataMap.obj | debug, upstream name already matches, high
 TESRegionDataMap::~TESRegionDataMap()
 {
@@ -110,6 +117,7 @@ TESRegionDataMap::~TESRegionDataMap()
 void* __cdecl operator new(unsigned int);
 
 // @fnv 0x004f3f80
+// src: XBOX_RETAIL_PDB 0x004f3f80
 // pdb: TESRegionDataMap::Copy | TESRegionDataMap.obj | retail, vtable slot, high
 // pdb locals: pdata
 TESRegionData* RegionMapMerge::CreateRegionData() const
@@ -128,6 +136,7 @@ TESRegionDataMap::TESRegionDataMap(const TESRegionDataMap* apSource) : TESRegion
 float __cdecl floor(float value);
 
 // @fnv 0x004f4000
+// src: XBOX_RETAIL_PDB 0x004f4000
 // pdb: TESRegionDataMap::BlendInto | TESRegionDataMap.obj | retail, vtable slot, high
 // pdb params: apRegionData, aiTotalBlending
 // pdb locals: pdataIn, fnewPriority
@@ -138,8 +147,8 @@ void RegionMapMerge::MergeMapData(RegionMapMerge* apRegionData, void* aiTotalBle
         return;
     if (m_bHasRegionData)
     {
-        FUN_004f15a0(other->TESRegionData_GetOverride());
-        FUN_004f15c0(other->TESRegionData_GetPriority());
+        SetFormType_004f15a0(other->TESRegionData_GetOverride());
+        SetPriority_004f15c0(other->TESRegionData_GetPriority());
         vf12(other->GetRegionMapName());
     }
     else if (other->m_bHasRegionData)
@@ -150,16 +159,16 @@ void RegionMapMerge::MergeMapData(RegionMapMerge* apRegionData, void* aiTotalBle
     {
         if (other->TESRegionData_GetOverride() && other->TESRegionData_GetPriority() > TESRegionData_GetPriority())
         {
-            FUN_004f15a0(other->TESRegionData_GetOverride());
-            FUN_004f15c0(other->TESRegionData_GetPriority());
+            SetFormType_004f15a0(other->TESRegionData_GetOverride());
+            SetPriority_004f15c0(other->TESRegionData_GetPriority());
             vf12(other->GetRegionMapName());
         }
         return;
     }
     else if (other->TESRegionData_GetOverride())
     {
-        FUN_004f15a0(other->TESRegionData_GetOverride());
-        FUN_004f15c0(other->TESRegionData_GetPriority());
+        SetFormType_004f15a0(other->TESRegionData_GetOverride());
+        SetPriority_004f15c0(other->TESRegionData_GetPriority());
         vf12(other->GetRegionMapName());
     }
     else
@@ -169,6 +178,6 @@ void RegionMapMerge::MergeMapData(RegionMapMerge* apRegionData, void* aiTotalBle
         float priority = TESRegionData_GetPriority() * TESRegionData_GetPriority() + (100 - TESRegionData_GetPriority()) * other->TESRegionData_GetPriority();
         priority += (100 - other->TESRegionData_GetPriority()) * TESRegionData_GetPriority() + other->TESRegionData_GetPriority() * other->TESRegionData_GetPriority();
         priority *= 0.005f;
-        FUN_004f15c0((unsigned char)floor(priority));
+        SetPriority_004f15c0((unsigned char)floor(priority));
     }
 }

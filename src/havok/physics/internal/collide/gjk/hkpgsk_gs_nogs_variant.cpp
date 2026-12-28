@@ -30,14 +30,14 @@ struct ThisClass
 
 #include <xmmintrin.h>
 // local form of hkVector4: 0x00da98f0 needs its original assignment/copy type for store/shift scheduling (10 differing bytes with shared form).
-struct __declspec(align(16)) GskVectorPacketLocal_00da98f0
+struct __declspec(align(16)) hkpGsk_GskVectorPacketLocal
 {
     __m128 quad;
-    GskVectorPacketLocal_00da98f0()
+    hkpGsk_GskVectorPacketLocal()
     {}
-    GskVectorPacketLocal_00da98f0(__m128 q) : quad(q)
+    hkpGsk_GskVectorPacketLocal(__m128 q) : quad(q)
     {}
-    GskVectorPacketLocal_00da98f0& operator=(const GskVectorPacketLocal_00da98f0& rhs)
+    hkpGsk_GskVectorPacketLocal& operator=(const hkpGsk_GskVectorPacketLocal& rhs)
     {
         quad = rhs.quad;
         return *this;
@@ -45,25 +45,25 @@ struct __declspec(align(16)) GskVectorPacketLocal_00da98f0
 };
 struct __declspec(align(16)) SegmentClosestResult
 {
-    GskVectorPacketLocal_00da98f0 pointA, pointB;
+    hkpGsk_GskVectorPacketLocal pointA, pointB;
     float distanceSquared;
 };
-extern void __cdecl hkLineSegmentUtil_closestLineSegLineSeg(const GskVectorPacketLocal_00da98f0*, const GskVectorPacketLocal_00da98f0*, const GskVectorPacketLocal_00da98f0*, const GskVectorPacketLocal_00da98f0*, SegmentClosestResult*);
-extern const signed char DAT_010cb440[];
-extern const float DAT_0104da48;
+extern void __cdecl hkLineSegmentUtil_closestLineSegLineSeg(const hkpGsk_GskVectorPacketLocal*, const hkpGsk_GskVectorPacketLocal*, const hkpGsk_GskVectorPacketLocal*, const hkpGsk_GskVectorPacketLocal*, SegmentClosestResult*);
+extern const signed char g_aiCyclicVertexIndexTable[];
+extern const float g_D2E9B0MaxDistance_0104da48;
 struct Simplex
 {
     int countA, countB, unk08, unk0c;
-    GskVectorPacketLocal_00da98f0 unk10;
-    GskVectorPacketLocal_00da98f0 verticesA[4];
-    GskVectorPacketLocal_00da98f0 unk60, unk70, unk80, unk90;
-    GskVectorPacketLocal_00da98f0 verticesB[4];
-    GskVectorPacketLocal_00da98f0 supportB[4];
-    int TestTriangleOrientationAndSwapVertices(const GskVectorPacketLocal_00da98f0*, const GskVectorPacketLocal_00da98f0*, int);
+    hkpGsk_GskVectorPacketLocal unk10;
+    hkpGsk_GskVectorPacketLocal verticesA[4];
+    hkpGsk_GskVectorPacketLocal unk60, unk70, unk80, unk90;
+    hkpGsk_GskVectorPacketLocal verticesB[4];
+    hkpGsk_GskVectorPacketLocal supportB[4];
+    int TestTriangleOrientationAndSwapVertices(const hkpGsk_GskVectorPacketLocal*, const hkpGsk_GskVectorPacketLocal*, int);
     void hkpGsk_reduceDimensionExtended();
 };
 // @fnv 0x00da98f0
-// src: XBOX_PDB 0x00da98f0
+// src: XBOX_RETAIL_PDB 0x00da98f0
 // pdb: hkpGsk::reduceDimensionExtended | hkpGsk.obj | retail, upstream name already matches, high
 // pdb locals: result, edgeB, edgeA
 void Simplex::hkpGsk_reduceDimensionExtended()
@@ -93,15 +93,15 @@ void Simplex::hkpGsk_reduceDimensionExtended()
             }
         }
     }
-    float bestDistance = DAT_0104da48;
+    float bestDistance = g_D2E9B0MaxDistance_0104da48;
     int edgesA = 1 + 2 * (countA == 3), edgesB = 1 + 2 * (countB == 3);
     int bestA = 0, bestB = 0;
     for (int i = 0; i < edgesA; ++i)
     {
         for (int j = 0; j < edgesB; ++j)
         {
-            GskVectorPacketLocal_00da98f0 directionA = _mm_sub_ps(verticesA[DAT_010cb440[i + 2]].quad, verticesA[i].quad);
-            GskVectorPacketLocal_00da98f0 directionB = _mm_sub_ps(verticesB[DAT_010cb440[j + 2]].quad, verticesB[j].quad);
+            hkpGsk_GskVectorPacketLocal directionA = _mm_sub_ps(verticesA[g_aiCyclicVertexIndexTable[i + 2]].quad, verticesA[i].quad);
+            hkpGsk_GskVectorPacketLocal directionB = _mm_sub_ps(verticesB[g_aiCyclicVertexIndexTable[j + 2]].quad, verticesB[j].quad);
             SegmentClosestResult result;
             hkLineSegmentUtil_closestLineSegLineSeg(&verticesA[i], &directionA, &verticesB[j], &directionB, &result);
             if (result.distanceSquared < bestDistance)
@@ -115,12 +115,12 @@ void Simplex::hkpGsk_reduceDimensionExtended()
     if (edgesA == 3)
     {
         --countA;
-        verticesA[DAT_010cb440[bestA]] = verticesA[countA];
+        verticesA[g_aiCyclicVertexIndexTable[bestA]] = verticesA[countA];
     }
     if (edgesB == 3)
     {
         --countB;
-        int destination = DAT_010cb440[bestB];
+        int destination = g_aiCyclicVertexIndexTable[bestB];
         supportB[destination] = supportB[countB];
         verticesB[destination] = verticesB[countB];
     }
@@ -221,7 +221,7 @@ struct Collision_workspace
 };
 
 // @fnv 0x00dabca0
-// src: XBOX_PDB 0x00dabca0
+// src: XBOX_RETAIL_PDB 0x00dabca0
 // pdb: hkpGsk::getClosestPoint | hkpGsk.obj | retail, upstream name already matches, high
 // pdb params: input, gskCache, separatingNormalOut, pointOnBOut
 // pdb locals: gsk, separatingNormalInA, dist
@@ -300,9 +300,9 @@ struct Result
     __m128 v;
 };
 // @fnv 0x00da8350
-// src: GUESS 0x00da8350 (confidence: low)
+// src: GUESS 0x00da8350 (confidence: high)
 static __declspec(noinline) Result
-    HkpgskGsNogs_ComputeValues_00da8350(const __m128* pkPoint, const __m128* pkOrigin, const __m128* pkNormal, __m128* pkNormalOut)
+    GetSignedPlaneDistance(const __m128* pkPoint, const __m128* pkOrigin, const __m128* pkNormal, __m128* pkNormalOut)
 {
 
     __m128 kDelta = _mm_sub_ps(*pkPoint, *pkOrigin);
@@ -324,5 +324,5 @@ __m128* volatile gOut;
 __m128* volatile gD;
 void Caller()
 {
-    *gD = HkpgskGsNogs_ComputeValues_00da8350(gP, gO, gN, gOut).v;
+    *gD = GetSignedPlaneDistance(gP, gO, gN, gOut).v;
 }

@@ -36,6 +36,7 @@ BGSBipedModelList* BGSBipedModelList::GetFormAsBipedModelList(TESForm* apForm)
 
 // Resolves the list form by ID, warns if it is missing or not a BGSListForm, and validates each entry as a biped model.
 // @fnv 0x00474da0
+// src: XBOX_RETAIL_PDB 0x00474da0
 // pdb: BGSBipedModelList::InitItem | BGSBipedModelList.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: itempint, pownerFile, plist, bbadlist, pbip, pform
@@ -53,12 +54,12 @@ void BGSBipedModelList::InitItem(TESForm* apOwner)
             if (apOwner)
             {
                 if (((BGSCameraPath*)apOwner)->HasNameForWarning())
-                    Warning(DAT_0101a5f0, formID, apOwner->GetName());
+                    Warning(str_MASTERFILEUnableToFindBipedModelList_0101a5f0, formID, apOwner->GetName());
                 else
-                    Warning(DAT_0101a5a0, formID, apOwner->GetFormID());
+                    Warning(str_MASTERFILEUnableToFindBipedModelList_0101a5a0, formID, apOwner->GetFormID());
             }
             else
-                Warning(DAT_0101a558, formID);
+                Warning(str_MASTERFILEUnableToFindBipedModelList, formID);
         }
         else
         {
@@ -72,7 +73,7 @@ void BGSBipedModelList::InitItem(TESForm* apOwner)
                 model = TESBipedModelForm::GetFormAsBipedModel(entry);
                 if (!model)
                 {
-                    Warning(DAT_0101a4d8, entry->GetName(), entry->GetFormID(), pListForm->GetName(), pListForm->GetFormID(),
+                    Warning(str_MASTERFILEFormInFormListIsNotABiped, entry->GetName(), entry->GetFormID(), pListForm->GetName(), pListForm->GetFormID(),
                             apOwner->GetName(), apOwner->GetFormID());
                     pListForm = 0;
                     break;
@@ -86,17 +87,18 @@ void BGSBipedModelList::InitItem(TESForm* apOwner)
 }
 
 // @fnv 0x00474d10
+// src: XBOX_DEBUG_PDB 0x00474d10
 // pdb: BGSBipedModelList::BGSBipedModelList | BGSBipedModelList.obj | debug, upstream name already matches, high
 BGSBipedModelList::BGSBipedModelList()
 {
     BGSBipedModelList::Init();
 }
 
-extern "C" void __cdecl _FUN_00485910(unsigned int, unsigned int);
+extern "C" void __cdecl AddChunk(unsigned int, unsigned int);
 
 // Save is not declared by the shared component; retain it as a typed helper.
 // @fnv 0x00474d60
-// src: COMMUNITY 0x00474d60
+// src: XBOX_DEBUG_PDB 0x00474d60
 // pdb: BGSBipedModelList::Save | BGSBipedModelList.obj | debug, upstream name already matches, high
 // pdb locals: tempint
 void __fastcall BGSBipedModelList_Save(BGSBipedModelList* component)
@@ -104,38 +106,40 @@ void __fastcall BGSBipedModelList_Save(BGSBipedModelList* component)
     if (component->pListForm)
     {
         unsigned int id = component->pListForm->GetFormID();
-        _FUN_00485910(0x4c504942, id);
+        AddChunk(0x4c504942, id);
     }
 }
 
-void __cdecl _FUN_00485910(unsigned int, unsigned int);
-struct FUN_00479350_shell
+void __cdecl AddChunk(unsigned int, unsigned int);
+struct Save_Class_00479350
 {
     void BGSEquipType_Save();
 };
 // @fnv 0x00479350
-// src: COMMUNITY 0x00479350
+// src: XBOX_DEBUG_PDB 0x00479350
 // pdb: BGSEquipType::Save | BGSEquipType.obj | debug, upstream name already matches, high
 // pdb locals: itempint
-void FUN_00479350_shell::BGSEquipType_Save()
+void Save_Class_00479350::BGSEquipType_Save()
 {
     unsigned int tempint;
     tempint = *(unsigned int*)((char*)this + 4);
-    _FUN_00485910(0x50595445, tempint);
+    AddChunk(0x50595445, tempint);
 }
 
 // BaseFormComponent's original out-of-line teardown is not declared in its header.
-void __fastcall FUN_00483710(BaseFormComponent* component);
+void __fastcall DoIdle_Class(BaseFormComponent* component);
 
 // @fnv 0x00474d40
+// src: XBOX_DEBUG_PDB 0x00474d40
 // pdb: BGSBipedModelList::~BGSBipedModelList | BGSBipedModelList.obj | debug, upstream name already matches, high
 BGSBipedModelList::~BGSBipedModelList()
 {
-    FUN_00483710(this);
+    DoIdle_Class(this);
 }
 
 // Returns true if the other component is not a biped model list or references a different list.
 // @fnv 0x00474fc0
+// src: XBOX_RETAIL_PDB 0x00474fc0
 // pdb: BGSBipedModelList::CompareComponent | BGSBipedModelList.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pcomp
@@ -151,6 +155,7 @@ bool BGSBipedModelList::CompareWithBase(BaseFormComponent* apCompareFC)
 
 // Copies the list reference from another biped model list component.
 // @fnv 0x00474f70
+// src: XBOX_RETAIL_PDB 0x00474f70
 // pdb: BGSBipedModelList::CopyComponent | BGSBipedModelList.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pcopy

@@ -4,7 +4,7 @@
 
 // Keep the non-byte intrinsic lanes used by this unit's original /GS code.
 #define _INCLUDED_MM2
-// Exe 0x00d552f0 FUN_00d552f0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d552f0 castRayImpl: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -38,22 +38,22 @@ __forceinline void Vec4::operator=(const Vec4& v)
     m_vComponents = v.m_vComponents;
 }
 
-void __cdecl hkAabbUtil_calcAabb_00d26230(void*, void*, void*, float, int);
+void __cdecl hkAabbUtil_calcAabb(void*, void*, void*, float, int);
 
-struct FUN_00d552c0_StandIn
+struct hkpPlaneShape_getAabbImpl_Class
 {
     void hkpPlaneShape_getAabbImpl(void*, float, int);
 };
 
-// Forwards param1, the objects at offsets 0x30 and 0x20 of this, param2 and param3 to FUN_00d26230.
+// Forwards param1, the objects at offsets 0x30 and 0x20 of this, param2 and param3 to hkAabbUtil_calcAabb.
 // @fnv 0x00d552c0
 // src: HAVOK_LIB 0x00d552c0
-void FUN_00d552c0_StandIn::hkpPlaneShape_getAabbImpl(void* param1, float param2, int param3)
+void hkpPlaneShape_getAabbImpl_Class::hkpPlaneShape_getAabbImpl(void* param1, float param2, int param3)
 {
-    hkAabbUtil_calcAabb_00d26230(param1, (void*)((char*)this + 0x30), (void*)((char*)this + 0x20), param2, param3);
+    hkAabbUtil_calcAabb(param1, (void*)((char*)this + 0x30), (void*)((char*)this + 0x20), param2, param3);
 }
 
-extern const hkClass g_01269b84;
+extern const hkClass hkpHeightFieldShapeClass;
 
 class hkObjectD54F : public hkReferencedObject
 {
@@ -65,7 +65,7 @@ class hkObjectD54F : public hkReferencedObject
 // src: XBOX_PDB 0x00d54f80
 void hkObjectD54F::hkpPlaneShape_calcContentStatistics(hkStatisticsCollector* pkCollector, const hkClass* pkClass) const
 {
-    hkReferencedObject::calcContentStatistics(pkCollector, &g_01269b84);
+    hkReferencedObject::calcContentStatistics(pkCollector, &hkpHeightFieldShapeClass);
 }
 
 struct __declspec(align(16)) Vector4D54F90
@@ -122,7 +122,7 @@ struct ShapeD54F90
 
 // Performs a ray cast against the shape, and if a hit is found, transforms the hit normal and forwards the result to the collector.
 // @fnv 0x00d54f90
-// src: HAVOK_LIB 0x00d54f90
+// src: XBOX_RETAIL_PDB 0x00d54f90
 // pdb: hkpPlaneShape::castRayWithCollectorImpl | hkpPlaneShape.obj | retail, upstream name already matches, high
 // pdb params: inputLocal, cdBody, collector
 // pdb locals: results, assertBuf, ostr
@@ -139,27 +139,27 @@ void ShapeD54F90::hkpPlaneShape_castRayWithCollectorImpl(const RayCastInputD54F9
     }
 }
 
-extern char DAT_010d0e18;
-extern LocalM128 DAT_010c71d0;
+extern char getVtablehkpPlaneShape;
+extern LocalM128 kVectorHalf;
 
-struct PlaneShape_00d551d0 : hkpPlaneShape
+struct hkpPlaneShape_hkpPlaneShape_PlaneShape : hkpPlaneShape
 {
-    PlaneShape_00d551d0* hkpPlaneShape_hkpPlaneShape(const hkVector4& p, const hkVector4* box);
+    hkpPlaneShape_hkpPlaneShape_PlaneShape* hkpPlaneShape_hkpPlaneShape(const hkVector4& p, const hkVector4* box);
 };
 
 // Sets type 0x1c, stores p in m_kTriangleNormal, and sets the AABB center and half-extents from the two corner vectors in box.
 // @fnv 0x00d551d0
 // src: XBOX_PDB 0x00d551d0
-PlaneShape_00d551d0* PlaneShape_00d551d0::hkpPlaneShape_hkpPlaneShape(const hkVector4& p, const hkVector4* box)
+hkpPlaneShape_hkpPlaneShape_PlaneShape* hkpPlaneShape_hkpPlaneShape_PlaneShape::hkpPlaneShape_hkpPlaneShape(const hkVector4& p, const hkVector4* box)
 {
     m_userData = 0;
     *(unsigned int*)&m_type = 0x1c;
-    *(void**)this = &DAT_010d0e18;
+    *(void**)this = &getVtablehkpPlaneShape;
     m_referenceCount = 1;
     *(LocalM128*)&m_plane = *(const LocalM128*)&p;
-    *(LocalM128*)&m_aabbCenter = _mm_mul_ps(_mm_add_ps(*(const LocalM128*)&box[1], *(const LocalM128*)&box[0]), DAT_010c71d0);
+    *(LocalM128*)&m_aabbCenter = _mm_mul_ps(_mm_add_ps(*(const LocalM128*)&box[1], *(const LocalM128*)&box[0]), kVectorHalf);
     *(LocalM128*)&m_aabbHalfExtents =
-        _mm_mul_ps(_mm_sub_ps(*(const LocalM128*)&box[1], *(const LocalM128*)&box[0]), DAT_010c71d0);
+        _mm_mul_ps(_mm_sub_ps(*(const LocalM128*)&box[1], *(const LocalM128*)&box[0]), kVectorHalf);
     return this;
 }
 
@@ -191,15 +191,16 @@ struct PlaneShapeBase : PlaneReference
     PlaneShapeBase(unsigned int shapeType) : userData(0), type(shapeType)
     {}
 };
-struct FUN_00d55240 : PlaneShapeBase
+struct hkpPlaneShape_View : PlaneShapeBase
 {
     PlaneVector plane, centerVector, extentVector;
-    FUN_00d55240(const PlaneVector& normal, const PlaneVector& center, const PlaneVector& extents);
-    virtual ~FUN_00d55240();
+    hkpPlaneShape_View(const PlaneVector& normal, const PlaneVector& center, const PlaneVector& extents);
+    virtual ~hkpPlaneShape_View();
 };
 // Initialises a plane shape with the given normal, center and extents, computing the plane offset as the negative dot of normal and center.
 // @fnv 0x00d55240
-FUN_00d55240::FUN_00d55240(const PlaneVector& normal, const PlaneVector& center, const PlaneVector& extents)
+// src: GUESS 0x00d55240 (confidence: high)
+hkpPlaneShape_View::hkpPlaneShape_View(const PlaneVector& normal, const PlaneVector& center, const PlaneVector& extents)
     : PlaneShapeBase(28)
 {
     plane.value = normal.value;
@@ -208,21 +209,21 @@ FUN_00d55240::FUN_00d55240(const PlaneVector& normal, const PlaneVector& center,
     extentVector.value = extents.value;
 }
 
-namespace fnv_00d552f0 {
-extern "C" const LocalM128 DAT_010ec7f0;
-extern "C" const LocalM128 DAT_01017d10;
+namespace fnv_castRayImpl {
+extern "C" const LocalM128 ones_010ec7f0;
+extern "C" const LocalM128 absMask_01017d10;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" unsigned long DAT_0126835c;
-extern "C" const char DAT_010d1074[];
-extern "C" const char DAT_010c41f8[];
+extern "C" unsigned long g_pMonitorStream_0126835c;
+extern "C" const char str_TtrcConvTransl[];
+extern "C" const char g_CFFCF0TimerEnd_010c41f8[];
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
 
 static const char s_kEndTimer[] = "Et";
 static __forceinline void TimerMark(const char* name, volatile unsigned int& t)
 {
-    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (s->m_end.m_storage < s->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)s->m_end.m_storage;
@@ -298,7 +299,7 @@ class PlaneShapeD55
 };
 
 // @fnv 0x00d552f0
-// src: XBOX_PDB 0x00d552f0
+// src: XBOX_RETAIL_PDB 0x00d552f0
 // pdb: hkpPlaneShape::castRayImpl | hkpPlaneShape.obj | retail, string-set bridge, high
 // pdb params: input, results
 // pdb locals: hitFraction
@@ -318,9 +319,9 @@ HkBoolD55 PlaneShapeD55::hkpPlaneShape_castRayImpl(const RayInputD55& input, Ray
     {
         fromDist = fromDist / (fromDist - toDist);
         LocalM128 t = _mm_set_ps1(fromDist);
-        LocalM128 s = _mm_sub_ps(DAT_010ec7f0, t);
+        LocalM128 s = _mm_sub_ps(ones_010ec7f0, t);
         LocalM128 hit = _mm_add_ps(_mm_mul_ps(s, input.m_vFrom.m_vComponents), _mm_mul_ps(input.m_vTo.m_vComponents, t));
-        LocalM128 diff = _mm_and_ps(_mm_sub_ps(hit, m_kAabbCenter.m_vComponents), DAT_01017d10);
+        LocalM128 diff = _mm_and_ps(_mm_sub_ps(hit, m_kAabbCenter.m_vComponents), absMask_01017d10);
         if ((_mm_movemask_ps(_mm_cmple_ps(diff, m_kAabbHalfExtents.m_vComponents)) & 7) == 7)
         {
             results.m_fromDist = fromDist;
@@ -331,4 +332,4 @@ HkBoolD55 PlaneShapeD55::hkpPlaneShape_castRayImpl(const RayInputD55& input, Ray
     }
     return false;
 }
-}  // namespace fnv_00d552f0
+}  // namespace fnv_castRayImpl

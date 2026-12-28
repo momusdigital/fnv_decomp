@@ -2,28 +2,28 @@
 // src/havok/physics/collide/query/multithreaded/collisionquery/cpu/hkpcpuworldlinearcastjob.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/multithreaded/collisionquery/cpu/hkpcpuworldlinearcastjob.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00df71c0_Value
+struct hkKdTreeCastCollector_Value
 {
     int unk00;
     float value;
 };
-struct FUN_00df71c0_Class
+struct hkKdTreeCastCollector_View
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    FUN_00df71c0_Value* unk10;
-    float GetValue_00df71c0();
+    hkKdTreeCastCollector_Value* unk10;
+    float ScalarDeletingDestructor();
 };
 // @fnv 0x00df71c0
-// src: GUESS 0x00df71c0 (confidence: medium)
-float FUN_00df71c0_Class::GetValue_00df71c0()
+// src: EXE 0x00df71c0
+float hkKdTreeCastCollector_View::ScalarDeletingDestructor()
 {
     return unk10->value;
 }
 
-// record whose +0x20 pointer FUN_00df72c0 loads and forwards to CastAgainstCollidable on this-8; identity unknown
+// record whose +0x20 pointer addLeaf loads and forwards to CastAgainstCollidable on this-8; identity unknown
 struct CastRecord20
 {
     int unk00;
@@ -40,16 +40,17 @@ struct TargetBase
 {
     void CastAgainstCollidable(volatile CastRecord20* value);
 };
-struct FUN_00df72c0_class
+struct hkCpuWorldLinearCastCollector_View
 {
     int unk00;
     int unk04;
     void ForwardToBase(volatile CastRecord20* value);
 };
 // @fnv 0x00df72c0
+// src: XBOX_DEBUG_PDB 0x00df72c0
 // pdb: hkCpuWorldLinearCastCollector::addLeaf | hkpCpuWorldLinearCastJob.obj | debug, vtable slot, medium
 // pdb params: leaf
-void FUN_00df72c0_class::ForwardToBase(volatile CastRecord20* value)
+void hkCpuWorldLinearCastCollector_View::ForwardToBase(volatile CastRecord20* value)
 {
     value = value->value;
     char* p = (char*)this;
@@ -70,7 +71,7 @@ struct This
     int hkCpuWorldLinearCastCollector_addLeaf(Param*);
 };
 // @fnv 0x00df72e0
-// src: HAVOK_LIB 0x00df72e0
+// src: XBOX_DEBUG_PDB 0x00df72e0
 // pdb: hkCpuWorldLinearCastCollector::addLeaf | hkpCpuWorldLinearCastJob.obj | debug, vtable slot, medium
 // pdb params: leaf
 int This::hkCpuWorldLinearCastCollector_addLeaf(Param* pParam)
@@ -80,7 +81,7 @@ int This::hkCpuWorldLinearCastCollector_addLeaf(Param* pParam)
     return ((This*)((char*)this - 0xc))->CastAgainstCollidable(pNext);
 }
 
-namespace fnv_00df7300 {
+namespace fnv_addMidPhaseHit {
 struct Param;
 struct This
 {
@@ -88,6 +89,7 @@ struct This
     bool* SetResultTrue(bool*, Param*);
 };
 // @fnv 0x00df7300
+// src: XBOX_RETAIL_PDB 0x00df7300
 // pdb: hkCpuWorldLinearCastCollector::addMidPhaseHit | hkpCpuWorldLinearCastJob.obj | retail, vtable slot, high
 // pdb params: primId
 bool* This::SetResultTrue(bool* pbResult, Param* pParam)
@@ -96,7 +98,7 @@ bool* This::SetResultTrue(bool* pbResult, Param* pParam)
     *pbResult = true;
     return pbResult;
 }
-}  // namespace fnv_00df7300
+}  // namespace fnv_addMidPhaseHit
 
 struct DF7230Bool
 {
@@ -297,6 +299,7 @@ struct DF7230CastCollector
 };
 
 // @fnv 0x00df7230
+// src: XBOX_DEBUG_PDB 0x00df7230
 // pdb: hkCpuWorldLinearCastCollector::testCollidable | hkpCpuWorldLinearCastJob.obj | debug, call graph (shared callers), medium
 // pdb params: collidable
 float DF7230CastCollector::CastAgainstCollidable(const DF7230Collidable* collidableB)
@@ -315,7 +318,7 @@ float DF7230CastCollector::CastAgainstCollidable(const DF7230Collidable* collida
     return m_pPointCollector->m_fEarlyOutDistance;
 }
 
-// FUN_00df7320 - 0x00df7320, 19 bytes
+// addBroadPhaseHandle - 0x00df7320, 19 bytes
 //
 //   mov edx, dword ptr [esp + 4]      ; the first stack argument
 //   movsx eax, byte ptr [edx + 5]     ; signed byte at +5 of that object
@@ -334,58 +337,59 @@ float DF7230CastCollector::CastAgainstCollidable(const DF7230Collidable* collida
 
 // The object the collector is asked about.  The signed byte at +0x05 is the
 // offset of the sub-object that has to be evaluated.
-struct FUN_00df7320_Shape
+struct hkCpuWorldLinearCastCollector_Shape
 {
     int unk00;          // +0x00
     signed char unk04;  // +0x04
     signed char unk05;  // +0x05
 };
 
-struct FUN_00df7320_Collector
+struct hkCpuWorldLinearCastCollector_Collector
 {
-    float CastAgainstCollidable(FUN_00df7320_Shape* value);
-    float ProcessAndReturnValue_00df7320(FUN_00df7320_Shape* shape, FUN_00df7320_Shape* other);
+    float CastAgainstCollidable(hkCpuWorldLinearCastCollector_Shape* value);
+    float addBroadPhaseHandle(hkCpuWorldLinearCastCollector_Shape* shape, hkCpuWorldLinearCastCollector_Shape* other);
 };
 
 // @fnv 0x00df7320
-// src: GUESS 0x00df7320 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00df7320
 // pdb: hkCpuWorldLinearCastCollector::addBroadPhaseHandle | hkpCpuWorldLinearCastJob.obj | debug, vtable slot, medium
 // pdb params: broadPhaseHandle, castIndex
-float FUN_00df7320_Collector::ProcessAndReturnValue_00df7320(FUN_00df7320_Shape* shape, FUN_00df7320_Shape* other)
+float hkCpuWorldLinearCastCollector_Collector::addBroadPhaseHandle(hkCpuWorldLinearCastCollector_Shape* shape, hkCpuWorldLinearCastCollector_Shape* other)
 {
-    FUN_00df7320_Shape* target = (FUN_00df7320_Shape*)((char*)shape + shape->unk05);
+    hkCpuWorldLinearCastCollector_Shape* target = (hkCpuWorldLinearCastCollector_Shape*)((char*)shape + shape->unk05);
     return CastAgainstCollidable(target);
 }
 
 struct Base1
 {
-    virtual void FUN_00df7190();
+    virtual void ForwardLinearCastCollectorHit();
 };
 struct Base2
 {
-    virtual void FUN_00df7190();
+    virtual void ForwardLinearCastCollectorHit();
 };
 struct Derived : Base1, Base2
 {
     Derived();
-    virtual void FUN_00df7190();
+    virtual void ForwardLinearCastCollectorHit();
 };
 // @fnv 0x00df7190
+// src: GUESS 0x00df7190 (confidence: low)
 Derived::Derived()
 {}
 
-namespace fnv_00df71a0 {
+namespace fnv_ForwardLinearCastAabbHit {
 // sub ecx,8; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (8).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00df71a0();
+    virtual void ForwardLinearCastAabbHit();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00df71a0();
+    virtual void ForwardLinearCastAabbHit();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -393,17 +397,17 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00df71a0
 // src: GUESS 0x00df71a0 (confidence: low)
-    virtual void AdjustThisAndForward_00df71a0();
+    virtual void ForwardLinearCastAabbHit();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00df71a0
+}  // namespace fnv_ForwardLinearCastAabbHit
 
 struct DF71B0Primary
 {
     virtual void vfunc00();
-    virtual void FUN_00df71b0();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
     int unk08;
@@ -411,7 +415,7 @@ struct DF71B0Primary
 
 struct DF71B0Secondary
 {
-    virtual void FUN_00df71b0();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct DF71B0Object : DF71B0Primary, DF71B0Secondary
@@ -419,62 +423,63 @@ struct DF71B0Object : DF71B0Primary, DF71B0Secondary
     DF71B0Object();
 
 // @fnv 0x00df71b0
-    virtual void FUN_00df71b0();
+// src: EXE 0x00df71b0
+    virtual void ScalarDeletingDestructor();
 };
 
 DF71B0Object::DF71B0Object()
 {}
 
-struct S_00df71d0_Heap
+struct hkpBroadPhaseCastCollector_Heap
 {
     virtual void v0();
     virtual void v1();
     virtual void ReleaseBlock(void* p, unsigned int n);
 };
 
-struct S_00df71d0_Router
+struct hkpBroadPhaseCastCollector_Router
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S_00df71d0_Heap* unk10;
-    S_00df71d0_Heap& heap()
+    hkpBroadPhaseCastCollector_Heap* unk10;
+    hkpBroadPhaseCastCollector_Heap& heap()
     {
         return *unk10;
     }
 };
 
-S_00df71d0_Router* hkMemoryRouter_getInstance();
+hkpBroadPhaseCastCollector_Router* hkMemoryRouter_getInstance();
 
-struct S_00df71d0_B0
+struct hkpBroadPhaseCastCollector_B0
 {
-    virtual ~S_00df71d0_B0()
+    virtual ~hkpBroadPhaseCastCollector_B0()
     {}
 };
-struct S_00df71d0_B1
+struct hkKdTreeCastCollector_B1
 {
     virtual void f1()
     {}
-    ~S_00df71d0_B1()
+    ~hkKdTreeCastCollector_B1()
     {}
 };
-struct S_00df71d0_B2
+struct hkpBroadPhaseCastCollector_B2
 {
     virtual void f2()
     {}
-    ~S_00df71d0_B2()
+    ~hkpBroadPhaseCastCollector_B2()
     {}
 };
-struct S_00df71d0_B3
+struct hkpBroadPhaseCastCollector_B3
 {
     virtual void f3()
     {}
-    ~S_00df71d0_B3()
+    ~hkpBroadPhaseCastCollector_B3()
     {}
 };
 
-struct FUN_00df71d0 : S_00df71d0_B0, S_00df71d0_B1, S_00df71d0_B2, S_00df71d0_B3
+struct hkpBroadPhaseCastCollector_View : hkpBroadPhaseCastCollector_B0, hkKdTreeCastCollector_B1, hkpBroadPhaseCastCollector_B2, hkpBroadPhaseCastCollector_B3
 {
     int unk10;
     int unk14;
@@ -508,10 +513,11 @@ struct FUN_00df71d0 : S_00df71d0_B0, S_00df71d0_B1, S_00df71d0_B2, S_00df71d0_B3
     int unk84;
     int unk88;
     int unk8c;
-    FUN_00df71d0();
+    hkpBroadPhaseCastCollector_View();
 // @fnv 0x00df71d0
+// src: EXE 0x00df71d0
 // pdb: hkCpuWorldLinearCastCollector::`scalar deleting destructor' | hkpCpuWorldLinearCastJob.obj | retail, vtable slot, high
-    virtual ~FUN_00df71d0()
+    virtual ~hkpBroadPhaseCastCollector_View()
     {}
     static void operator delete(void* p, unsigned int n)
     {
@@ -519,5 +525,5 @@ struct FUN_00df71d0 : S_00df71d0_B0, S_00df71d0_B1, S_00df71d0_B2, S_00df71d0_B3
     }
 };
 
-FUN_00df71d0::FUN_00df71d0()
+hkpBroadPhaseCastCollector_View::hkpBroadPhaseCastCollector_View()
 {}

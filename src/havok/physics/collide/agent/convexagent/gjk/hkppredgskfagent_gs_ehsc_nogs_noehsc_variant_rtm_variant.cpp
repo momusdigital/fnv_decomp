@@ -498,6 +498,7 @@ hkVector4Util_S::TransformPointArray(m_ucPackageByte.getTransform(),verts,manifo
 }
 }
 // @fnv 0x00d42020
+// src: XBOX_RETAIL_PDB 0x00d42020
 // pdb: hkpPredGskfAgent::processCollision | hkpPredGskfAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, output
 // pdb locals: timInfo, gsk, bB, tA, tB, bA, in3, work

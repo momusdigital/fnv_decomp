@@ -2,21 +2,22 @@
 // src/havok/common/serialize/util/hkstructurelayout.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkstructurelayout.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00dc1680
+struct ConstructStructureLayout_Class
 {
     int m_uiFilterValue;
 
-    FUN_00dc1680(const FUN_00dc1680& other);
+    ConstructStructureLayout_Class(const ConstructStructureLayout_Class& other);
 };
 
 // @fnv 0x00dc1680
-FUN_00dc1680::FUN_00dc1680(const FUN_00dc1680& other) : m_uiFilterValue(other.m_uiFilterValue)
+// src: GUESS 0x00dc1680 (confidence: medium)
+ConstructStructureLayout_Class::ConstructStructureLayout_Class(const ConstructStructureLayout_Class& other) : m_uiFilterValue(other.m_uiFilterValue)
 {}
 
 struct Provider
 {
     int unk00, unk04, value8;
-    __declspec(noinline) int FUN_00d470d0();
+    __declspec(noinline) int GetObjectSize();
 };
 struct Owner
 {
@@ -25,8 +26,8 @@ struct Owner
     unsigned int unk08;
     unsigned char unk0c, tag0d;
     unsigned short unk0e;
-    __declspec(noinline) int FUN_00d86b30();
-    __declspec(noinline) Provider* FUN_00d86910();
+    __declspec(noinline) int GetMemberSubtype();
+    __declspec(noinline) Provider* GetClass();
     int GetTagValue();
 };
 struct DataBufferInfo
@@ -35,36 +36,36 @@ struct DataBufferInfo
     unsigned short unk02;
     unsigned int unk04, unk08;
 };
-extern "C" DataBufferInfo g_011b6ab8[];
-__declspec(noinline) int Owner::FUN_00d86b30()
+extern "C" DataBufferInfo g_akMemberSubtypeInfoTable[];
+__declspec(noinline) int Owner::GetMemberSubtype()
 {
     return tag0d;
 }
-__declspec(noinline) Provider* Owner::FUN_00d86910()
+__declspec(noinline) Provider* Owner::GetClass()
 {
     return provider4;
 }
-__declspec(noinline) int Provider::FUN_00d470d0()
+__declspec(noinline) int Provider::GetObjectSize()
 {
     return value8;
 }
-// Returns -1 for tags 0x18/0x1f, the provider's value8 for tag 0x19, otherwise g_011b6ab8[tag].value.
+// Returns -1 for tags 0x18/0x1f, the provider's value8 for tag 0x19, otherwise g_akMemberSubtypeInfoTable[tag].value.
 // @fnv 0x00d86b40
 // pdb: hkClassMember::getEnumType | hkClassMember.obj | debug, object-file run extension, low
 int Owner::GetTagValue()
 {
-    if (FUN_00d86b30() == 0x18 || FUN_00d86b30() == 0x1f)
+    if (GetMemberSubtype() == 0x18 || GetMemberSubtype() == 0x1f)
         return -1;
-    if (FUN_00d86b30() != 0x19)
-        return g_011b6ab8[FUN_00d86b30()].value;
-    return FUN_00d86910()->FUN_00d470d0();
+    if (GetMemberSubtype() != 0x19)
+        return g_akMemberSubtypeInfoTable[GetMemberSubtype()].value;
+    return GetClass()->GetObjectSize();
 }
 
 struct SizeNode;
 
 struct SizeNodeList
 {
-    int FUN_00d46f00();
+    int GetNumMembers();
     SizeNode* getMember(int memberIndex);
 };
 
@@ -79,7 +80,7 @@ struct SizeNode
     unsigned short unk10;
 
     int GetAlignment();
-    SizeNodeList* FUN_00d86910();
+    SizeNodeList* GetClass();
 };
 
 // Returns a value for the node based on its type, recursing for types 19 and 25, then clamps it to a minimum derived from node->unk10 flags.
@@ -134,8 +135,8 @@ extern "C" int __cdecl getLayoutAlignment(SizeNode* member, int memType, int byt
     break;
     case 25: {
         int best = 1;
-        SizeNodeList* list = member->FUN_00d86910();
-        for (int iIndex = 0; iIndex < list->FUN_00d46f00(); iIndex++)
+        SizeNodeList* list = member->GetClass();
+        for (int iIndex = 0; iIndex < list->GetNumMembers(); iIndex++)
         {
             SizeNode* child = list->getMember(iIndex);
             int t = child->unk0C;
@@ -191,7 +192,7 @@ struct Mem_cls
     int F470d0();
 };
 
-extern Log_cls* DAT_01268360;
+extern Log_cls* s_instance_01268360;
 int computeMemberSize(Lay_cls* member, unsigned char* rules, int type);
 
 // Returns the byte size of a structure member based on its type code, recursing for type 18 and logging an error for unknown types.
@@ -265,7 +266,7 @@ int computeMemberSize(Lay_cls* member, unsigned char* rules, int type)
         StrBuf_cls s;
         s.Init(buf, 0x200);
         s.Assign("Unknown class member type in structureLayout::getMemberSize().");
-        if (DAT_01268360->v3(3, 0x50a18b58, (char*)buf, ".\\Util\\hkStructureLayout.cpp", 0xc3))
+        if (s_instance_01268360->v3(3, 0x50a18b58, (char*)buf, ".\\Util\\hkStructureLayout.cpp", 0xc3))
             __debugbreak();
         s.Free();
         break;
@@ -274,7 +275,7 @@ int computeMemberSize(Lay_cls* member, unsigned char* rules, int type)
     return r;
 }
 
-struct FUN_00cb18f0_Obj
+struct hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long
 {
     int unk00;
     int unk04;
@@ -285,20 +286,20 @@ struct FUN_00cb18f0_Obj
 
 extern "C" void __cdecl retargetClassInplace(unsigned int topLevelClass, void* rules, void* classesDone, int recurse);
 
-class FUN_00dc1bb0_Class
+class hkStructureLayout
 {
   public:
     void hkStructureLayout_computeMemberOffsetsInplace(unsigned int klass, unsigned int classesDone, int recurse);
 };
 
-// Calls FindSlot on the object with param1 and, if the result exceeds object->unk08, calls FUN_00dc1960 with this, object and param3.
+// Calls FindSlot on the object with param1 and, if the result exceeds object->unk08, calls retargetClassInplace with this, object and param3.
 // @fnv 0x00dc1bb0
 // src: XBOX_RETAIL_PDB 0x00dc1bb0
 // pdb: hkStructureLayout::computeMemberOffsetsInplace | hkStructureLayout.obj | retail, call graph, high
 // pdb params: klass, classesDone, recurse
-void FUN_00dc1bb0_Class::hkStructureLayout_computeMemberOffsetsInplace(unsigned int klass, unsigned int classesDone, int recurse)
+void hkStructureLayout::hkStructureLayout_computeMemberOffsetsInplace(unsigned int klass, unsigned int classesDone, int recurse)
 {
-    FUN_00cb18f0_Obj* object = reinterpret_cast<FUN_00cb18f0_Obj*>(classesDone);
+    hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long* object = reinterpret_cast<hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long*>(classesDone);
     int result = object->FindSlot(klass);
 
     if (result > object->unk08)
@@ -379,7 +380,7 @@ struct NodeEx
         return (MemberKind)unk0C;
     }
     int GetAlignment();
-    NodeListEx* FUN_00d86910();
+    NodeListEx* GetClass();
 };
 struct NodeListEx
 {
@@ -395,14 +396,14 @@ struct NodeListEx
     const void* attributes;
     unsigned int flags;
     int version;
-    int FUN_00d46f00() const;
-    const NodeEx& FUN_00d46f60(int index) const;
-    const NodeListEx* FUN_00d46d50() const;
-    int GetUnk0C_00d46e20() const;
-    int FUN_00d46f70() const;
-    const NodeEx& FUN_00d46f80(int index) const;
-    int FUN_00d470d0() const;
-    void FUN_00d470e0(int val);
+    int GetNumMembers() const;
+    const NodeEx& GetInheritedMember(int index) const;
+    const NodeListEx* CellMopp_GetParent() const;
+    int GetUnk0C() const;
+    int GetNumDeclaredMembers_00d46f70() const;
+    const NodeEx& GetDeclaredMember_00d46f80(int index) const;
+    int GetObjectSize() const;
+    void SetObjectSize(int val);
 };
 struct Arg2
 {
@@ -450,7 +451,7 @@ void __cdecl retargetClassInplace(NodeListEx& topLevelClass, const LayoutOptions
     classesDone.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(i->unk10, (&topLevelClass), 0);
     if (0 != recurse)
     {
-        int fallback = topLevelClass.FUN_00d46f00();
+        int fallback = topLevelClass.GetNumMembers();
         long r;
         r = 0;
         if (0 < fallback)
@@ -458,12 +459,12 @@ void __cdecl retargetClassInplace(NodeListEx& topLevelClass, const LayoutOptions
             do
             {
                 NodeEx* tmp;
-                tmp = const_cast<NodeEx*>(&topLevelClass.FUN_00d46f60(r));
+                tmp = const_cast<NodeEx*>(&topLevelClass.GetInheritedMember(r));
                 if (tmp->child)
                 {
-                    if (classesDone.IsMissing(tmp->FUN_00d86910()))
+                    if (classesDone.IsMissing(tmp->GetClass()))
                     {
-                        retargetClassInplace(*tmp->FUN_00d86910(), rules, classesDone, recurse);
+                        retargetClassInplace(*tmp->GetClass(), rules, classesDone, recurse);
                     }
                 }
                 r++;
@@ -480,7 +481,7 @@ void __cdecl retargetClassInplace(NodeListEx& topLevelClass, const LayoutOptions
         NodeListEx* pCurrent = pNodeList;
         Manager* m = hkMemoryRouter_getInstance();
         nodeArray.CallWithFlag(m->allocator, 0, pCurrent);
-        pNodeList = const_cast<NodeListEx*>(pNodeList->FUN_00d46d50());
+        pNodeList = const_cast<NodeListEx*>(pNodeList->CellMopp_GetParent());
     }
     int iPointerSize;
     recurse = 1;
@@ -489,7 +490,7 @@ void __cdecl retargetClassInplace(NodeListEx& topLevelClass, const LayoutOptions
     for (int tmp = 0; tmp < nodeArray.m_iElementCount; ++tmp)
     {
         NodeListEx* idx = nodeArray.m_data[tmp];
-        for (int r = 0; r < idx->GetUnk0C_00d46e20(); ++r)
+        for (int r = 0; r < idx->GetUnk0C(); ++r)
         {
             int iRemainder = n % iPointerSize;
             if (iRemainder != 0)
@@ -502,9 +503,9 @@ void __cdecl retargetClassInplace(NodeListEx& topLevelClass, const LayoutOptions
                 recurse = iPointerSize;
             }
         }
-        for (int k = 0; k < idx->FUN_00d46f70(); ++k)
+        for (int k = 0; k < idx->GetNumDeclaredMembers_00d46f70(); ++k)
         {
-            NodeEx* kIter = const_cast<NodeEx*>(&idx->FUN_00d46f80(k));
+            NodeEx* kIter = const_cast<NodeEx*>(&idx->GetDeclaredMember_00d46f80(k));
             if (0 == n && tmp != 0 && rules.emptyBase == 0)
             {
                 n = 1;
@@ -537,9 +538,9 @@ void __cdecl retargetClassInplace(NodeListEx& topLevelClass, const LayoutOptions
             kIter += n;
         }
         long c = kIter ? kIter : 1;
-        if (idx->FUN_00d470d0() != c)
+        if (idx->GetObjectSize() != c)
         {
-            idx->FUN_00d470e0(c);
+            idx->SetObjectSize(c);
         }
         if (rules.reusePadding == 0)
         {

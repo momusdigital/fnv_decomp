@@ -199,6 +199,7 @@ __forceinline void RotateContactArmInverse(hkVector4& out, const hkRotation& rot
 }
 
 // @fnv 0x00d1e670
+// src: XBOX_DEBUG_PDB 0x00d1e670
 // pdb: hkpBoxMotion::setMass | hkpBoxMotion.obj | debug, vtable slot, medium
 // pdb params: mass
 // pdb locals: assertBuf, ostr
@@ -232,6 +233,7 @@ void hkpBoxMotion::SetInertiaInvLocal(const hkMatrix3& kInertiaInv)
 }
 
 // @fnv 0x00d1eba0
+// src: XBOX_RETAIL_PDB 0x00d1eba0
 // pdb: hkpBoxMotion::getProjectedPointVelocity | hkpBoxMotion.obj | retail, vtable slot, high
 // pdb params: pos, normal, velOut, invVirtMassOut
 void hkpBoxMotion::GetProjectedPointVelocity(const hkVector4& pos, const hkVector4& normal, float& velOut,
@@ -252,20 +254,22 @@ void hkpBoxMotion::GetProjectedPointVelocity(const hkVector4& pos, const hkVecto
     invVirtMassOut = m_inertiaAndMassInv.w + r.dot3(armLocal);
 }
 
-extern LocalM128 DAT_010c7200;
+extern LocalM128 g_vInvMassMinimum;
 // @fnv 0x00d1e8c0
+// src: XBOX_RETAIL_PDB 0x00d1e8c0
 // pdb: hkpBoxMotion::getInertiaWorld | hkpBoxMotion.obj | retail, vtable slot, high
 // pdb params: inertia
 // pdb locals: invI
 void hkpBoxMotion::GetInertiaWorld(hkMatrix3& inertia)
 {
     hkVector4 inv;
-    inv.m_vComponents = _mm_max_ps(m_inertiaAndMassInv.m_vComponents, DAT_010c7200);
+    inv.m_vComponents = _mm_max_ps(m_inertiaAndMassInv.m_vComponents, g_vInvMassMinimum);
     SetBoxInertiaDiagonal(inertia, 1.0f / inv(0), 1.0f / inv(1), 1.0f / inv(2));
     inertia.SetFromRotation(m_kMotionState.m_transform.m_rotation);
 }
 
 // @fnv 0x00d1e9f0
+// src: XBOX_RETAIL_PDB 0x00d1e9f0
 // pdb: hkpBoxMotion::applyPointImpulse | hkpBoxMotion.obj | retail, vtable slot, high
 // pdb params: imp, p
 void hkpBoxMotion::ApplyImpulseAtPoint(const hkVector4& imp, const hkVector4& p)
@@ -315,20 +319,21 @@ inline void* operator new(unsigned int, void* p)
 {
     return p;
 }
-extern const char DAT_010c6dc4[];
-extern const float DAT_01012068;
+extern const char hkpBoxMotion_vtable[];
+extern const float kFloat_1;
 // @fnv 0x00d1e690
 hkpBoxMotion* hkpBoxMotion::InitializeBoxMotion(int a1, int a2)
 {
     __assume(this != 0);
     ::new (this) hkpMotion(*reinterpret_cast<const hkVector4*>(a1), *reinterpret_cast<const hkQuaternion*>(a2), false);
-    *(LocalM128*)&m_inertiaAndMassInv = _mm_setr_ps(DAT_01012068, DAT_01012068, DAT_01012068, DAT_01012068);
-    *(const char**)this = DAT_010c6dc4;
+    *(LocalM128*)&m_inertiaAndMassInv = _mm_setr_ps(kFloat_1, kFloat_1, kFloat_1, kFloat_1);
+    *(const char**)this = hkpBoxMotion_vtable;
     m_type = MOTION_BOX_INERTIA;
     return this;
 }
 
 // @fnv 0x00d1e750
+// src: XBOX_DEBUG_PDB 0x00d1e750
 // pdb: hkpBoxMotion::setInertiaLocal | hkpBoxMotion.obj | debug, vtable slot, medium
 // pdb params: inertia
 const hkMatrix3& hkpBoxMotion::StoreInertiaLocal(const hkMatrix3& inertia)
@@ -343,13 +348,13 @@ const hkMatrix3& hkpBoxMotion::StoreInertiaLocal(const hkMatrix3& inertia)
 
 
 extern "C" void _ReadWriteBarrier(void);
-extern const float DAT_0104da4c;
+extern const float LC_EPS;
 // @fnv 0x00d1e6f0
 void hkpBoxMotion::GetInertiaLocal(hkMatrix3& kInertiaInv) const
 {
     __declspec(align(16)) float afInertia[4];
     LocalM128 m = m_inertiaAndMassInv.m_vComponents;
     _ReadWriteBarrier();
-    _mm_store_ps(afInertia, _mm_max_ps(_mm_load_ps1(&DAT_0104da4c), m));
+    _mm_store_ps(afInertia, _mm_max_ps(_mm_load_ps1(&LC_EPS), m));
     SetBoxInertiaDiagonal(kInertiaInv, 1.0f / afInertia[0], 1.0f / afInertia[1], 1.0f / afInertia[2]);
 }

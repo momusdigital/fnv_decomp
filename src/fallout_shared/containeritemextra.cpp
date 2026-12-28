@@ -56,6 +56,7 @@ FNV_STATIC_ASSERT(offsetof(ContainerItemExtra, m_fHealth) == 8);
 
 // Initializes the form pointer and union member to null and sets the float value to 1.0.
 // @fnv 0x0040e690
+// src: GUESS 0x0040e690 (confidence: high)
 ContainerItemExtra::ContainerItemExtra()
 {
     m_pForm = 0;
@@ -64,6 +65,7 @@ ContainerItemExtra::ContainerItemExtra()
 }
 
 // @fnv 0x0040e780
+// src: XBOX_RETAIL_PDB 0x0040e780
 // pdb: ContainerItemExtra::Load | ContainerItemExtra.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: bsuccess, loaddata
@@ -146,24 +148,24 @@ bool __cdecl FloatEQ(float aX, float aY, float afPrecision)
         return aY - aX < afPrecision;
 }
 
-struct FUN_0040eb90_shell : public ContainerItemExtra
+struct ContainerItemExtra_View : public ContainerItemExtra
 {
     void ContainerItemExtra_AdjustHealthPercent(float);
 };
 
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl PrjMax_00404010(float, float);
 float __cdecl BSMIN(float, float);
 
 // @fnv 0x0040eb90
-// src: COMMUNITY 0x0040eb90
+// src: XBOX_DEBUG_PDB 0x0040eb90
 // pdb: ContainerItemExtra::AdjustHealthPercent | ContainerItemExtra.obj | debug, upstream name already matches, high
 // pdb params: afHealthPerc
-void FUN_0040eb90_shell::ContainerItemExtra_AdjustHealthPercent(float afHealthPerc)
+void ContainerItemExtra_View::ContainerItemExtra_AdjustHealthPercent(float afHealthPerc)
 {
-    m_fHealth = BSMAX_00404010(0.0f, BSMIN(1.0f, afHealthPerc));
+    m_fHealth = PrjMax_00404010(0.0f, BSMIN(1.0f, afHealthPerc));
 }
 
-struct Holder0040e9f0
+struct GetValueIfFormType42_Holder
 {
     TESForm* m_pForm;
     int m_cRank;
@@ -178,7 +180,7 @@ void AppendChunk(int, void*, int);
 
 // @fnv 0x0040e6c0
 // pdb: CONTAINER_ITEM_EXTRA::Endian | ContainerItemExtra.obj | debug, object-file run extension, low
-void Holder0040e9f0::WriteToChunk()
+void GetValueIfFormType42_Holder::WriteToChunk()
 {
     if (reinterpret_cast<ContainerItemExtra*>(this)->IsDefault())
         return;

@@ -2,33 +2,33 @@
 // src/havok/physics/dynamics/world/simulation/multithreaded/hkpdynamicsjobqueueutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/hkpdynamicsjobqueueutils.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_00d96530_Allocator
+struct hkpAgentSectorHeader_Allocator
 {
     virtual void v0();
     virtual void* AllocateMemoryBlock(int numBytes);
 };
 
-struct S_00d96530_Router
+struct hkpAgentSectorHeader_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d96530_Allocator* m_pStreamAllocator;
-    S_00d96530_Allocator* heap()
+    hkpAgentSectorHeader_Allocator* m_pStreamAllocator;
+    hkpAgentSectorHeader_Allocator* heap()
     {
         return m_pStreamAllocator;
     }
 };
 
-S_00d96530_Router* hkMemoryRouter_getInstance();
+hkpAgentSectorHeader_Router* hkMemoryRouter_getInstance();
 
-struct S_00d96530_RelArray
+struct hkpAgentSectorHeader_RelArray
 {
     int m_offset;
     int m_iElementCount;
     int m_pRayCursor;
-    S_00d96530_RelArray(void* data, int capacity)
+    hkpAgentSectorHeader_RelArray(void* data, int capacity)
     {
         m_offset = (char*)data - (char*)this;
         m_iElementCount = 0;
@@ -36,49 +36,49 @@ struct S_00d96530_RelArray
     }
 };
 
-struct S_00d96530_Block
+struct hkpAgentSectorHeader_Block
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d96530_RelArray m_ppData;
+    hkpAgentSectorHeader_RelArray m_ppData;
     void* operator new(size_t, void* p)
     {
         return p;
     }
     void operator delete(void*, void*)
     {}
-    S_00d96530_Block(int capacity) : m_ppData((char*)this + 0x20, capacity)
+    hkpAgentSectorHeader_Block(int capacity) : m_ppData((char*)this + 0x20, capacity)
     {}
 };
 
-struct S_00d96530_Header
+struct hkpAgentSectorHeader_Header
 {
     int m_iBlockCount;
     int m_maxBlocks;
     int m_iDofCount;
-    S_00d96530_Block* m_kBlocks[1];
+    hkpAgentSectorHeader_Block* m_kBlocks[1];
 };
 
 // @fnv 0x00d96530
 // src: XBOX_RETAIL_PDB 0x00d96530
 // pdb: hkpAgentSectorHeader::allocate | hkpDynamicsJobQueueUtils.obj | retail, call graph, high
 // pdb params: numTasks, numAgentNnEntriesPerTask
-S_00d96530_Header* hkpAgentSectorHeader_allocate(int numTasks, int numAgentNnEntriesPerTask)
+hkpAgentSectorHeader_Header* hkpAgentSectorHeader_allocate(int numTasks, int numAgentNnEntriesPerTask)
 {
-    S_00d96530_Header* pHeader =
-        (S_00d96530_Header*)hkMemoryRouter_getInstance()->heap()->AllocateMemoryBlock((short)numTasks * 4 + 0xc);
+    hkpAgentSectorHeader_Header* pHeader =
+        (hkpAgentSectorHeader_Header*)hkMemoryRouter_getInstance()->heap()->AllocateMemoryBlock((short)numTasks * 4 + 0xc);
     int iBlockBytes = numAgentNnEntriesPerTask << 4;
     pHeader->m_maxBlocks = numTasks;
     pHeader->m_iBlockCount = numTasks;
     pHeader->m_iDofCount = iBlockBytes + 0x20;
-    S_00d96530_Block** blocks = pHeader->m_kBlocks;
+    hkpAgentSectorHeader_Block** blocks = pHeader->m_kBlocks;
     for (int i = 0; i < numTasks; i++)
     {
         void* p = hkMemoryRouter_getInstance()->heap()->AllocateMemoryBlock(iBlockBytes + 0x20);
-        blocks[i] = (S_00d96530_Block*)p;
-        new (p) S_00d96530_Block(iBlockBytes);
+        blocks[i] = (hkpAgentSectorHeader_Block*)p;
+        new (p) hkpAgentSectorHeader_Block(iBlockBytes);
     }
     return pHeader;
 }
@@ -116,7 +116,7 @@ struct S_C
 };
 // Calls S_Call on each of the count items in arr with unk08, then calls S_Call on this with count*4+0xc.
 // @fnv 0x00d965b0
-// src: HAVOK_LIB 0x00d965b0
+// src: XBOX_RETAIL_PDB 0x00d965b0
 // pdb: hkpAgentSectorHeader::deallocate | hkpDynamicsJobQueueUtils.obj | retail, upstream name already matches, high
 void S_C::hkpAgentSectorHeader_deallocate()
 {

@@ -9,16 +9,16 @@
 // src/havok/physics/dynamics/world/util/hkpworldconstraintutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldconstraintutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_00d27820_Node;
-struct S_00d27820_Buf
+struct hkpWorldConstraintUtil_Node;
+struct hkpWorldConstraintUtil_Buf
 {
     char* data;
     int size;
 };
-struct S_00d27820_Rec
+struct hkpWorldConstraintUtil_Rec
 {
     hkpConstraintInstance* constraint;
-    S_00d27820_Node* bodies[2];
+    hkpWorldConstraintUtil_Node* bodies[2];
     int unk0c, unk10;
     unsigned short px, py, pz;
     unsigned char idx;
@@ -27,31 +27,31 @@ struct S_00d27820_Rec
     unsigned short slot;
     int unk24, unk28, unk2c;
 };
-struct S_00d27820_Arr
+struct hkpWorldConstraintUtil_Arr
 {
-    struct S_00d27820_Node** data;
+    struct hkpWorldConstraintUtil_Node** data;
     int count;
 };
-struct S_00d27820_Node
+struct hkpWorldConstraintUtil_Node
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c;
-    S_00d27820_Rec* unk30;
+    hkpWorldConstraintUtil_Rec* unk30;
     int unk34, unk38, unk3c, unk40, unk44, unk48, unk4c;
     int unk50, unk54, unk58, unk5c, unk60, unk64, unk68, unk6c;
     int unk70, unk74, unk78, unk7c, unk80, unk84, unk88, unk8c;
     int unk90, unk94, unk98, unk9c, unka0, unka4, unka8;
-    S_00d27820_Rec* unkac;
+    hkpWorldConstraintUtil_Rec* unkac;
     unsigned short unkb0;
     unsigned short unkb2;
-    S_00d27820_Arr arr;
+    hkpWorldConstraintUtil_Arr arr;
     int unkbc;
-    S_00d27820_Buf buf;
+    hkpWorldConstraintUtil_Buf buf;
 };
-struct S_00d27820_Vec
+struct hkpWorldConstraintUtil_Vec
 {
     int unk00, x, y, z;
-    S_00d27820_Vec& Sub(unsigned a, unsigned b, unsigned c)
+    hkpWorldConstraintUtil_Vec& Sub(unsigned a, unsigned b, unsigned c)
     {
         x -= a;
         y -= b;
@@ -59,10 +59,10 @@ struct S_00d27820_Vec
         return *this;
     }
 };
-struct S_00d27820_A
+struct hkpWorldConstraintUtil_A
 {
     int unk00, unk04;
-    S_00d27820_Vec vec;
+    hkpWorldConstraintUtil_Vec vec;
     int unk18;
     int cnt;
     int unk20;
@@ -71,7 +71,7 @@ struct S_00d27820_A
 };
 void __cdecl hkString_memMove(int a, int b, char* c);
 
-// Removes the record p->m_pConstraintInternal from its node lists, shifts the following records down, adjusts buffer sizes and counts, and calls FUN_00c905b0.
+// Removes the record p->m_pConstraintInternal from its node lists, shifts the following records down, adjusts buffer sizes and counts, and calls hkReferencedObject_removeReference.
 // @fnv 0x00d27820
 // src: XBOX_RETAIL_PDB 0x00d27820
 // pdb: hkpWorldConstraintUtil::removeConstraint | hkpWorldConstraintUtil.obj | retail, call graph, high
@@ -79,45 +79,45 @@ void __cdecl hkString_memMove(int a, int b, char* c);
 // pdb locals: assertBuf, ostr, info
 void hkpWorldConstraintUtil_removeConstraint(hkpConstraintInstance* p)
 {
-    S_00d27820_Rec* pRec = reinterpret_cast<S_00d27820_Rec*>(p->m_internal);
-    S_00d27820_A* a = reinterpret_cast<S_00d27820_A*>(p->m_owner);
+    hkpWorldConstraintUtil_Rec* pRec = reinterpret_cast<hkpWorldConstraintUtil_Rec*>(p->m_internal);
+    hkpWorldConstraintUtil_A* a = reinterpret_cast<hkpWorldConstraintUtil_A*>(p->m_owner);
     a->flags = (a->flags & ~2) | 1;
     unsigned x = pRec->px;
     unsigned y = pRec->py;
     unsigned z = pRec->pz;
     if (p->m_internal)
     {
-        S_00d27820_A* a2 = reinterpret_cast<S_00d27820_A*>(p->m_owner);
+        hkpWorldConstraintUtil_A* a2 = reinterpret_cast<hkpWorldConstraintUtil_A*>(p->m_owner);
         a2->vec.Sub(x, y, z);
-        S_00d27820_Rec* pRec2 = reinterpret_cast<S_00d27820_Rec*>(p->m_internal);
+        hkpWorldConstraintUtil_Rec* pRec2 = reinterpret_cast<hkpWorldConstraintUtil_Rec*>(p->m_internal);
         pRec2->py -= y;
         pRec2->pz -= z;
         pRec2->px -= x;
     }
     a->cnt--;
     p->m_owner = 0;
-    S_00d27820_Node* c = pRec->bodies[1 - pRec->idx];
+    hkpWorldConstraintUtil_Node* c = pRec->bodies[1 - pRec->idx];
     unsigned short slot = pRec->slot;
-    S_00d27820_Arr* arr = &c->arr;
-    S_00d27820_Node** data = arr->data;
-    S_00d27820_Node* pLastNode = data[arr->count - 1];
+    hkpWorldConstraintUtil_Arr* arr = &c->arr;
+    hkpWorldConstraintUtil_Node** data = arr->data;
+    hkpWorldConstraintUtil_Node* pLastNode = data[arr->count - 1];
     data[slot] = pLastNode;
     arr->count--;
     pLastNode->unk30->slot = slot;
-    S_00d27820_Node* d = pRec->bodies[pRec->idx];
+    hkpWorldConstraintUtil_Node* d = pRec->bodies[pRec->idx];
     int delta = 0;
     if (pRec->cnt)
     {
         delta = -(int)pRec->sz;
         int iTotal = pRec->sz + pRec->cnt;
-        S_00d27820_Buf* pBuf = &d->buf;
+        hkpWorldConstraintUtil_Buf* pBuf = &d->buf;
         hkString_memMove(pRec->cnt, iTotal, pBuf->data + (pBuf->size - iTotal));
         pBuf->size -= pRec->sz;
         pRec->cnt = 0;
     }
     p->m_internal = 0;
-    S_00d27820_Rec* pIter = pRec;
-    S_00d27820_Rec* end = d->unkac + d->unkb0 - 1;
+    hkpWorldConstraintUtil_Rec* pIter = pRec;
+    hkpWorldConstraintUtil_Rec* end = d->unkac + d->unkb0 - 1;
     while (pIter < end)
     {
         *pIter = pIter[1];
@@ -173,13 +173,13 @@ struct ConstraintRuntimeInfo
 
 
 
-extern const hkUint16 DAT_010cb7a8[];
+extern const hkUint16 g_ausModifierRuntimeSizeTable[];
 
 hkpModifierConstraintAtom* __cdecl hkpWorldConstraintUtil_findLastModifier(hkpConstraintInstance* instance);
 
 // Splices newModifier into the modifier atom chain of instance, updating child pointers and accumulating solver stats on the owner.
 // @fnv 0x00d27960
-// src: HAVOK_LIB 0x00d27960
+// src: XBOX_RETAIL_PDB 0x00d27960
 // pdb: hkpWorldConstraintUtil::addModifier | hkpWorldConstraintUtil.obj | retail, upstream name already matches, high
 // pdb params: instance, constraintOwner, newModifier
 // pdb locals: assertBuf, ostr, cinfo, flag
@@ -234,7 +234,7 @@ void __cdecl hkpWorldConstraintUtil_addModifier(hkpConstraintInstance* instance,
 
         usedFlags &=
             (instance->m_entities[0]->m_responseModifierFlags | instance->m_entities[1]->m_responseModifierFlags);
-        hkUint16 extra = DAT_010cb7a8[usedFlags & 7];
+        hkUint16 extra = g_ausModifierRuntimeSizeTable[usedFlags & 7];
         reinterpret_cast<GenericConstraintAtomScheme*>(&constraintOwner.m_iMaxSchemaSize)->m_iSchemaByteSize -= extra;
         instance->m_internal->m_iSchemaByteSize = instance->m_internal->m_iSchemaByteSize - extra;
         if (instance->m_internal)
@@ -244,7 +244,7 @@ void __cdecl hkpWorldConstraintUtil_addModifier(hkpConstraintInstance* instance,
     }
 }
 
-namespace fnv_00d27ac0 {
+namespace fnv_addConstraint {
 struct Entity;
 struct ConstraintInfo
 {
@@ -365,13 +365,13 @@ struct Entity
 };
 void hkpWorldOperationUtil_mergeIslands(void*, Entity*, Entity*);
 unsigned char hkpModifierConstraintAtom_addAllModifierDataToConstraintInfo(hkpConstraintAtom*, ConstraintInfo*, unsigned char*);
-extern unsigned short DAT_010cb7a8[];
+extern unsigned short g_ausModifierRuntimeSizeTable[];
 void hkArrayUtil__reserve(void*, ByteArray*, int, int);
 void ResizeAudioStream(void*, ConstraintArray*, int);
 void hkString_memMove(void*, const void*, int);
 // Initializes a ConstraintInternal entry, inserts it into the master entity's constraint array, allocates runtime memory, and registers the constraint as a slave.
 // @fnv 0x00d27ac0
-// src: HAVOK_LIB 0x00d27ac0
+// src: XBOX_RETAIL_PDB 0x00d27ac0
 // pdb: hkpWorldConstraintUtil::addConstraint | hkpWorldConstraintUtil.obj | retail, upstream name already matches, high
 // pdb params: world, constraint
 // pdb locals: info, internalBuffer, assertBuf, ostr, usedModifierFlags, rInfo
@@ -422,7 +422,7 @@ ConstraintPointer* hkpWorldConstraintUtil_addConstraint(void* unused, hkpConstra
     {
         unsigned char combined = constraint->m_entities[1]->m_responseModifierFlags | constraint->m_entities[0]->m_responseModifierFlags;
         combined -= combined & flags;
-        info.runtimeBytes += DAT_010cb7a8[combined & 7];
+        info.runtimeBytes += g_ausModifierRuntimeSizeTable[combined & 7];
     }
     entry.unk16 = 0;
     entry.unk18 = 0;
@@ -514,4 +514,4 @@ ConstraintPointer* hkpWorldConstraintUtil_addConstraint(void* unused, hkpConstra
     ++slaves.size;
     return insertion;
 }
-}  // namespace fnv_00d27ac0
+}  // namespace fnv_addConstraint

@@ -37,6 +37,7 @@ inline void NiBinaryStream::ReadComp(void* value, unsigned int bytes, unsigned i
 }
 // Checks whether the root bone or any bone name is present in context.map, returning true on the first hit.
 // @fnv 0x00a862d0
+// src: XBOX_RETAIL_PDB 0x00a862d0
 // pdb: NiSkinInstance::NeedClone | NiSkinInstance.obj | retail, call graph, medium
 // pdb params: kCloning
 // pdb locals: uiBoneCount, bCloned, pkClone, i
@@ -64,13 +65,13 @@ void SkinLoadError::SetError(int value)
     *(int*)((char*)this + 0x3b8) = value;
 }
 
-extern int g_011f5b24;
+extern int g_pcStreamClassName_1;
 
-// Returns the address of the global variable g_011f5b24.
+// Returns the address of the global variable g_pcStreamClassName_1.
 // @fnv 0x00a84d20
 int __cdecl GetGlobalAddress()
 {
-    return (int)&g_011f5b24;
+    return (int)&g_pcStreamClassName_1;
 }
 
 struct FakeSkin : NiObject
@@ -79,7 +80,7 @@ struct FakeSkin : NiObject
     void NiSkinData_LinkObject(void* streamObject);
 };
 // @fnv 0x00a84ce0
-// src: XBOX_PDB 0x00a84ce0
+// src: XBOX_RETAIL_PDB 0x00a84ce0
 // pdb: NiSkinData::LinkObject | NiSkinData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void FakeSkin::NiSkinData_LinkObject(void* streamObject)
@@ -90,9 +91,9 @@ void FakeSkin::NiSkinData_LinkObject(void* streamObject)
         m_sp = kStream.GetLoadedObject();
 }
 
-extern int DAT_0109e574;
+extern int NiSkinData_vtable;
 // @fnv 0x00a84d30
-// src: EXE 0x00a84d30
+// src: XBOX_RETAIL_PDB 0x00a84d30
 // pdb: NiSkinData::CreateObject | NiSkinData.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiSkinData_CreateObject()
@@ -101,7 +102,7 @@ void* __cdecl NiSkinData_CreateObject()
     if (p)
     {
         ((BSFadeNode*)p)->NiObject::NiObject();
-        *(int*)p = (int)&DAT_0109e574;
+        *(int*)p = (int)&NiSkinData_vtable;
         *(int*)((char*)p + 8) = 0;
         *(int*)((char*)p + 0x40) = 0;
         return p;
@@ -133,22 +134,23 @@ struct SkinShape
     unsigned short unk4a;
 };
 
-struct FUN_00a84d70_cls
+struct NiSkinData_View
 {
     char unk00[0x0c];
     char unk0c[0x28];
     char unk34[0x0c];
     SkinShape* m_40;
     unsigned int m_44;
-    bool Equals(FUN_00a84d70_cls* pkObject);
+    bool Equals(NiSkinData_View* pkObject);
 };
 
 // Compares this object with another: root, sub-block, count, then each shape's ops, tail, count and entry keys/values; returns true if all match.
 // @fnv 0x00a84d70
+// src: XBOX_RETAIL_PDB 0x00a84d70
 // pdb: NiSkinData::IsEqual | NiSkinData.obj | retail, object-file gap fill, high
 // pdb params: pkObject
 // pdb locals: pkSkinData, i, pkBoneData, v, pkBoneVertData
-bool FUN_00a84d70_cls::Equals(FUN_00a84d70_cls* pkObject)
+bool NiSkinData_View::Equals(NiSkinData_View* pkObject)
 {
     if (!reinterpret_cast<SkinCompareOps*>(this)->CompareRoot(pkObject))
     {
@@ -193,27 +195,27 @@ bool FUN_00a84d70_cls::Equals(FUN_00a84d70_cls* pkObject)
     return true;
 }
 
-struct S_00a84e70_Pool
+struct MemoryManager_Pool
 {
     void* Game_DoHeapAlloc(unsigned int size);
     void MemoryManager_Deallocate(void* apMem);
 };
-extern S_00a84e70_Pool DAT_011f6238;
+extern MemoryManager_Pool g_memoryManager_011f6238_2;
 
-struct S_00a84e70_Elem
+struct NiTSet_NiPoint3_NiTNewInterface_NiPoint3_Elem
 {
     int unk00;
     int unk04;
     int unk08;
     static void* operator new[](unsigned int size)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(size);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
     }
 };
 
-struct S_00a84e70_Array
+struct NiTSet_NiPoint3_NiTNewInterface_NiPoint3_Array
 {
-    S_00a84e70_Elem* m_data;
+    NiTSet_NiPoint3_NiTNewInterface_NiPoint3_Elem* m_data;
     unsigned int m_pRayCursor;
     unsigned int m_uiItemCount;
     void NiTSet_NiPoint3_NiTNewInterface_NiPoint3_Realloc(unsigned int uiNewSize);
@@ -224,16 +226,16 @@ struct S_00a84e70_Array
 // pdb: NiTSet<NiPoint3,NiTNewInterface<NiPoint3> >::Realloc | NiSkinData.obj | retail, call graph, high
 // pdb params: uiNewSize
 // pdb locals: pNewBase, i
-void S_00a84e70_Array::NiTSet_NiPoint3_NiTNewInterface_NiPoint3_Realloc(unsigned int uiNewSize)
+void NiTSet_NiPoint3_NiTNewInterface_NiPoint3_Array::NiTSet_NiPoint3_NiTNewInterface_NiPoint3_Realloc(unsigned int uiNewSize)
 {
     if (uiNewSize == m_pRayCursor)
     {
         return;
     }
-    S_00a84e70_Elem* newData;
+    NiTSet_NiPoint3_NiTNewInterface_NiPoint3_Elem* newData;
     if (uiNewSize > 0)
     {
-        newData = new S_00a84e70_Elem[uiNewSize];
+        newData = new NiTSet_NiPoint3_NiTNewInterface_NiPoint3_Elem[uiNewSize];
         for (unsigned int i = 0; i < m_uiItemCount; i++)
         {
             newData[i] = m_data[i];
@@ -243,7 +245,7 @@ void S_00a84e70_Array::NiTSet_NiPoint3_NiTNewInterface_NiPoint3_Realloc(unsigned
     {
         newData = 0;
     }
-    DAT_011f6238.MemoryManager_Deallocate(m_data);
+    g_memoryManager_011f6238_2.MemoryManager_Deallocate(m_data);
     m_data = newData;
     m_pRayCursor = uiNewSize;
 }
@@ -292,7 +294,7 @@ struct SkinDataLike : SkinObjectBase
 
 // Saves the skin object base, transform, bone count, vertex-weight flag and each bone's transform, bound, vertex count and optional vertex weights to the stream.
 // @fnv 0x00a85250
-// src: XBOX_PDB 0x00a85250
+// src: XBOX_RETAIL_PDB 0x00a85250
 // pdb: NiSkinData::SaveBinary | NiSkinData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bBoneVertData, i, pkBoneData, v, pkBoneVertData
@@ -336,7 +338,7 @@ struct PointList
     {}
     ~PointList() throw()
     {
-        reinterpret_cast<PoolBounds*>(&DAT_011f6238)->MemoryManager_Deallocate(m_data);
+        reinterpret_cast<PoolBounds*>(&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(m_data);
     }
     __declspec(noalias) void NiTSet_NiPoint3_NiTNewInterface_NiPoint3_Realloc(unsigned int uiNewSize) throw();
     void Append(const NiPoint3& p) throw()
@@ -351,7 +353,7 @@ struct PointList
 struct BoundBuilder
 {
     void ComputeBoundingSphere(unsigned int count, NiPoint3* points) throw();
-    void FUN_00a7fdd0(const NiSphere& bound, const SkinTransform& transform) throw();
+    void NiBound_Update(const NiSphere& bound, const SkinTransform& transform) throw();
 };
 
 struct SkinDataBounds : SkinObjectBase
@@ -364,7 +366,7 @@ struct SkinDataBounds : SkinObjectBase
 
 // For each bone, collects vertex positions from its weighted vertices, computes their bounding sphere, and transforms it into bone space.
 // @fnv 0x00a853c0
-// src: XBOX_PDB 0x00a853c0
+// src: XBOX_RETAIL_PDB 0x00a853c0
 // pdb: NiSkinData::ComputeBoneBounds | NiSkinData.obj | retail, upstream name already matches, high
 // pdb params: pkVerts
 // pdb locals: verts, i, j
@@ -381,13 +383,13 @@ void SkinDataBounds::NiSkinData_ComputeBoneBounds(NiPoint3* pkVerts)
         reinterpret_cast<BoundBuilder*>(&m_pBoneData[i].m_kBound)
             ->ComputeBoundingSphere(points.m_uiItemCount, points.m_data);
         reinterpret_cast<BoundBuilder*>(&m_pBoneData[i].m_kBound)
-            ->FUN_00a7fdd0(m_pBoneData[i].m_kBound, m_pBoneData[i].m_kSkinToBoneTransform);
+            ->NiBound_Update(m_pBoneData[i].m_kBound, m_pBoneData[i].m_kSkinToBoneTransform);
         points.m_uiItemCount = 0;
     }
 }
 
 #include <windows.h>
-extern int DAT_0109e574;
+extern int NiSkinData_vtable;
 
 struct a84ef0_Counted
 {
@@ -401,9 +403,9 @@ struct a84ef0_Mgr
     void MemoryManager_Deallocate(unsigned int apMem);
 };
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl _delete_00aa1460(void* apMemory, unsigned int auiSize);
 
-struct FUN_00a84ef0_cls
+struct NiRefObject_View
 {
     int m_vptr;
     int unk04;
@@ -425,16 +427,17 @@ struct FUN_00a84ef0_cls
 
     void BaseCleanupA();
     void BaseCleanupB();
-    FUN_00a84ef0_cls* FUN_00a84ef0(unsigned char acFlags);
+    NiRefObject_View* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // @fnv 0x00a84ef0
+// src: EXE 0x00a84ef0
 // pdb: NiSkinData::`scalar deleting destructor' | NiSkinData.obj | retail, object-file gap fill, high
-FUN_00a84ef0_cls* FUN_00a84ef0_cls::FUN_00a84ef0(unsigned char acFlags)
+NiRefObject_View* NiRefObject_View::ScalarDeletingDestructor(unsigned char acFlags)
 {
-    m_vptr = (int)&DAT_0109e574;
+    m_vptr = (int)&NiSkinData_vtable;
     BaseCleanupA();
-    ((a84ef0_Mgr*)&DAT_011f6238)->MemoryManager_Deallocate(m_uValue);
+    ((a84ef0_Mgr*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(m_uValue);
     a84ef0_Counted* pCounted = m_pCounted;
     if (pCounted != 0)
     {
@@ -446,22 +449,22 @@ FUN_00a84ef0_cls* FUN_00a84ef0_cls::FUN_00a84ef0(unsigned char acFlags)
     BaseCleanupB();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x48);
+        _delete_00aa1460(this, 0x48);
     }
     return this;
 }
 
 namespace SkinDataText {
-extern "C" const char DAT_0109e644[];
-extern "C" const char DAT_0109e60c[];
-extern "C" const char DAT_0109e600[];
+extern "C" const char str_ContainsOldSkinInfoAndNeedsToBeRe_0109e644[];
+extern "C" const char str_ContainsOldSkinInfoAndNeedsToBeRe[];
+extern "C" const char str_OldVersion[];
 }
 extern "C" int __cdecl sprintf(char*, const char*, ...);
-extern int __cdecl FUN_00aa1360(const char*, const char*);
-extern void(__cdecl* DAT_011ac2ac)(const char*, const char*, int);
+extern int __cdecl NiStricmp_00aa1360(const char*, const char*);
+extern void(__cdecl* g_pfnLogStreamMessage)(const char*, const char*, int);
 struct SkinLoadTransform
 {
-    void FUN_00a86c80(NiStream&);
+    void LoadBinary(NiStream&);
 };
 template <class T> inline void SkinLoadBinary(NiStream& stream, T& value)
 {
@@ -476,7 +479,7 @@ struct SkinLoadWeight
     {}
     static void* operator new[](unsigned int size)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(size);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
     }
 };
 struct ResetFields
@@ -488,7 +491,7 @@ struct ResetFields
     ResetFields() throw();
     static void* operator new[](unsigned int size)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(size);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
     }
 };
 struct SkinLoadData : SkinObjectBase
@@ -500,7 +503,7 @@ struct SkinLoadData : SkinObjectBase
 };
 // Reads skin data from a stream: base, transform, bone count, per-bone transforms/bounds/weights, and an optional trailing flag.
 // @fnv 0x00a84f50
-// src: XBOX_PDB 0x00a84f50
+// src: XBOX_RETAIL_PDB 0x00a84f50
 // pdb: NiSkinData::LoadBinary | NiSkinData.obj | retail, string-set bridge, high
 // pdb params: kStream
 // pdb locals: bBoneVertData, bshowWarning, error, i, pkBoneData, v, pkBoneVertData, bUpdateModelBound
@@ -508,7 +511,7 @@ void SkinLoadData::NiSkinData_LoadBinary(void* kStream)
 {
     NiStream& stream = *static_cast<NiStream*>(kStream);
     NiObject::LoadBinary(stream);
-    ((SkinLoadTransform*)&rootParentToSkin)->FUN_00a86c80(stream);
+    ((SkinLoadTransform*)&rootParentToSkin)->LoadBinary(stream);
     SkinLoadBinary(stream, boneCount);
     bones = new ResetFields[boneCount];
     if (SkinFileVersion(stream) >= 0x04000001 && SkinFileVersion(stream) < 0x0a010065)
@@ -521,20 +524,20 @@ void SkinLoadData::NiSkinData_LoadBinary(void* kStream)
     char message[0x200];
     if (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&stream) + 0xdc) < 11 &&
         *reinterpret_cast<int*>(reinterpret_cast<char*>(&stream) + 0x3b8) == 0 && boneCount != 0 &&
-        FUN_00aa1360((const char*)&stream + 0xe0, "Meshes\\Creatures\\Rat\\mange.NIF"))
+        NiStricmp_00aa1360((const char*)&stream + 0xe0, "Meshes\\Creatures\\Rat\\mange.NIF"))
     {
         ((SkinLoadError*)&stream)->SetError(3);
         if (*((const char*)&stream + 8))
-            sprintf(message, SkinDataText::DAT_0109e644, ((const char*)&stream + 8), (const char*)&stream + 0xe0);
+            sprintf(message, SkinDataText::str_ContainsOldSkinInfoAndNeedsToBeRe_0109e644, ((const char*)&stream + 8), (const char*)&stream + 0xe0);
         else
-            sprintf(message, SkinDataText::DAT_0109e60c, (const char*)&stream + 0xe0);
-        if (DAT_011ac2ac)
-            DAT_011ac2ac(message, SkinDataText::DAT_0109e600, 0);
+            sprintf(message, SkinDataText::str_ContainsOldSkinInfoAndNeedsToBeRe, (const char*)&stream + 0xe0);
+        if (g_pfnLogStreamMessage)
+            g_pfnLogStreamMessage(message, SkinDataText::str_OldVersion, 0);
     }
     for (unsigned int i = 0; i < boneCount; ++i)
     {
         ResetFields& bone = bones[i];
-        ((SkinLoadTransform*)&bone.transform)->FUN_00a86c80(stream);
+        ((SkinLoadTransform*)&bone.transform)->LoadBinary(stream);
         bone.bound.LoadBinary(stream);
         SkinLoadBinary(stream, bone.vertices);
         if (hasWeights)

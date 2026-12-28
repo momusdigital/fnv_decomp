@@ -108,8 +108,8 @@ typedef std::size_t hk_size_t;
 void __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, void* array, int numElem, int sizeElem);
 void __cdecl D625A0MemMove(void* dst, const void* src, unsigned int nbytes);
 
-extern char d_010d17d0;
-char *Hkpvehicleviewer_GetD010d17d0Address();
+extern char str_hkpVehicleInstance;
+char *Hkpvehicleviewer_GetDstr_hkpVehicleInstanceAddress();
 struct ItemSink;
 typedef void (__thiscall* ProcessFn)(ItemSink* apThis, void* apItem);
 struct ItemSinkVtbl {
@@ -150,7 +150,7 @@ struct ItemHolder {
     void** m_ppItems;
     int m_iArrayLength;
 };
-struct FUN_00d634e0_cls {
+struct init_Class {
     int unk00;
     int unk04;
     int unk08;
@@ -200,7 +200,7 @@ struct ItemList {
     void** m_ppItems;
     int m_iArrayLength;
 
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct Registry {
     void hkpWorld_addActionListener(NotifyTarget* apTarget);
@@ -210,13 +210,13 @@ struct Registry {
 struct Factory {
     void* hkProcessFactory_registerProcess(const char*, void*);
 };
-extern void* DAT_01268fcc;
-extern Factory* DAT_01269cd0;
-extern const char DAT_010d17c4;
+extern void* g_D63DC0Value_01268fcc;
+extern Factory* hkProcessFactory_registerProcess_01269cd0;
+extern const char str_Vehicles;
 extern void hkpVehicleViewer_create();
 void __cdecl hkpVehicleViewer_registerViewer();
 extern int g_D63DC0Value;
-int __cdecl Object_GetG_D63DC0Value_00d63dc0();
+int __cdecl GetVehicleViewerTag();
 // PassMembersToTarget - forwarding stub for a "container of" style object.
 //
 // `this` points at a sub-object that lives 0x20 bytes into a bigger object;
@@ -226,7 +226,7 @@ struct Target {
     void hkpWorld_removeActionListener(void* apArg);
     void ClearValue(void* apArg);
 };
-struct FUN_00d63480_cls {
+struct worldRemovedCallback_Class {
     int unk00;
     int unk04;
     int unk08;
@@ -238,15 +238,15 @@ struct FUN_00d63480_cls {
 
     void PassMembersToTarget(Target* w);
 };
-// FUN_00d63c50 - the constructor of the Havok vehicle viewer
+// hkpVehicleViewer_View - the constructor of the Havok vehicle viewer
 // (hkpVehicleViewer).
 //
 // The base class constructor (hkpWorldViewerBase) is called first with the
 // argument that was passed in; afterwards the vtable pointer of the two
 // listener bases and the vtable pointers of the viewer's own five base
 // sub-objects are stored, and the last three members are initialised.
-struct FUN_00d63c50 : public hkpWorldViewerBase {
-    FUN_00d63c50(const hkArray<hkProcessContext*>& contexts);
+struct hkpVehicleViewer_View : public hkpWorldViewerBase {
+    hkpVehicleViewer_View(const hkArray<hkProcessContext*>& contexts);
     int* volatile m_vtbl28;   // +0x28
     int* volatile m_vtbl2c;   // +0x2c
     volatile int m_30;        // +0x30
@@ -254,13 +254,13 @@ struct FUN_00d63c50 : public hkpWorldViewerBase {
     volatile int m_38;        // +0x38
 };
 // the vftables of the class and of its bases
-extern int DAT_010cb1d4;
-extern int DAT_010ccf7c;
-extern int DAT_010d1854;
-extern int DAT_010d1834;
-extern int DAT_010d1824;
-extern int DAT_010d1814;
-extern int DAT_010d1804;
+extern int hkpActionListener_vtable;
+extern int hkpWorldPostSimulationListener_vtable;
+extern int hkpVehicleViewer_vtable_010d1854;
+extern int hkpVehicleViewer_vtable_010d1834;
+extern int hkpVehicleViewer_vtable_010d1824;
+extern int hkpVehicleViewer_vtable_010d1814;
+extern int hkpVehicleViewer_vtable;
 void* __cdecl hkMemoryRouter_getInstance() throw();
 struct S_D { virtual ~S_D() throw() {} };
 struct S_E { virtual ~S_E() throw() {} };
@@ -278,10 +278,10 @@ struct S_Arr
         m_cap = 0x80000000;
     }
 };
-struct FUN_00d63cb0 : hkpWorldViewerBase, S_D, S_E
+struct hkpVehicleViewer_Class : hkpWorldViewerBase, S_D, S_E
 {
     S_Arr m30;
-    virtual ~FUN_00d63cb0() throw();
+    virtual ~hkpVehicleViewer_Class() throw();
 };
 
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem) throw();
@@ -294,9 +294,9 @@ public:
     hkArray<hkReferencedObject*> m_ppVehicles;
 };
 // VC9 adjustor thunk: dual-slot override + static global forces
-// [thunk]: TO::FUN_00d63dd0`adjustor{32}' = sub ecx,0x20; jmp TO::FUN_00d63dd0
+// [thunk]: TO::ScalarDeletingDestructor`adjustor{32}' = sub ecx,0x20; jmp TO::ScalarDeletingDestructor
 struct Prim {
-    virtual void FUN_00d63dd0();
+    virtual void ScalarDeletingDestructor();
     int p04;
     int p08;
     int p0c;
@@ -306,11 +306,12 @@ struct Prim {
     int p1c;
 };
 struct B1 {
-    virtual void FUN_00d63dd0();
+    virtual void ScalarDeletingDestructor();
 };
 struct TO : Prim, B1 {
 // @fnv 0x00d63dd0
-    virtual void FUN_00d63dd0();
+// src: EXE 0x00d63dd0
+    virtual void ScalarDeletingDestructor();
 };
 static TO g_thunk;
 // sub ecx,8; jmp Destroy
@@ -319,57 +320,58 @@ static TO g_thunk;
 // `this` back by the size of the primary base (8 = vptr + one int field).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00d63de0();
+    virtual void ScalarDeletingDestructor_00d63de0();
     int unk04;
 };
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00d63de0();
+    virtual void ScalarDeletingDestructor_00d63de0();
 };
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d63de0
-// src: GUESS 0x00d63de0 (confidence: low)
-    virtual void AdjustThisAndForward_00d63de0();
+// src: EXE 0x00d63de0
+    virtual void ScalarDeletingDestructor_00d63de0();
 };
 Derived::Derived()
 {
 }
 struct Parent;
 struct FirstBase {
-    virtual Parent* FUN_00d63df0(unsigned int flags)=0;
+    virtual Parent* ScalarDeletingDestructor(unsigned int flags)=0;
     unsigned int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;
 };
 struct Receiver {
-    virtual Parent* FUN_00d63df0(unsigned int flags)=0;
+    virtual Parent* ScalarDeletingDestructor(unsigned int flags)=0;
 };
 struct Parent : FirstBase,Receiver {
     Parent();
 // @fnv 0x00d63df0
-    virtual Parent* FUN_00d63df0(unsigned int flags);
+// src: EXE 0x00d63df0
+    virtual Parent* ScalarDeletingDestructor(unsigned int flags);
 };
 Parent::Parent() {}
-// FUN_00d63e00 : MSVC this-adjusting thunk  (sub ecx, 0x2c ; jmp <impl>)
-struct A1_00d63e00 {
-    A1_00d63e00();
-    virtual void AdjustThisAndForward_00d63e00();
+// ScalarDeletingDestructor : MSVC this-adjusting thunk  (sub ecx, 0x2c ; jmp <impl>)
+struct hkpWorldPostSimulationListener_A1 {
+    hkpWorldPostSimulationListener_A1();
+    virtual void ScalarDeletingDestructor();
     char pad[0x28];
 };
-struct A2_00d63e00 {
-    A2_00d63e00();
-    virtual void AdjustThisAndForward_00d63e00();
+struct hkpWorldPostSimulationListener_A2 {
+    hkpWorldPostSimulationListener_A2();
+    virtual void ScalarDeletingDestructor();
 };
-struct Own_00d63e00 : A1_00d63e00, A2_00d63e00 {
-    Own_00d63e00();
+struct hkpWorldPostSimulationListener_Own : hkpWorldPostSimulationListener_A1, hkpWorldPostSimulationListener_A2 {
+    hkpWorldPostSimulationListener_Own();
     virtual void key_fn();
 // @fnv 0x00d63e00
-// src: GUESS 0x00d63e00 (confidence: low)
-    void AdjustThisAndForward_00d63e00();
+// src: EXE 0x00d63e00
+    void ScalarDeletingDestructor();
 };
-Own_00d63e00::Own_00d63e00() { }
-void Own_00d63e00::key_fn() { }
-Own_00d63e00* make_00d63e00() { static Own_00d63e00 o; return &o; }
+hkpWorldPostSimulationListener_Own::hkpWorldPostSimulationListener_Own() { }
+void hkpWorldPostSimulationListener_Own::key_fn() { }
+hkpWorldPostSimulationListener_Own* hkpWorldPostSimulationListener_ScalarDeletingDestructor() { static hkpWorldPostSimulationListener_Own o; return &o; }
 
 
 
@@ -414,8 +416,8 @@ class hkClass;
 
 __forceinline hkMonitorStream& hkMonitorStream::getInstance()
 {
-extern hkThreadLocalData<hkMonitorStream*> DAT_0126835c;
-return *DAT_0126835c.getData();
+extern hkThreadLocalData<hkMonitorStream*> g_pMonitorStream_0126835c;
+return *g_pMonitorStream_0126835c.getData();
 }
 template<typename T>struct TypeSizeConstant{enum{val=sizeof(T)};};
 __forceinline void*hkStackMemory::allocateStack(int numBytes,const char*what)
@@ -477,7 +479,7 @@ typedef LocalM128 hkQuadReal;
 typedef const hkVector4&hkVector4Parameter;
 
 typedef const hkSimdReal&hkSimdRealParameter;
-extern const LocalM128 DAT_010c71e0;
+extern const LocalM128 g_rotationOffset_010c71e0;
 
 inline hkQuadReal&hkVector4::getQuad()
 {
@@ -582,7 +584,7 @@ m_vComponents=_mm_shuffle_ps(v.m_vComponents,v.m_vComponents,(((3)<<6)|((3)<<4)|
 }
 __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion&quat,const hkVector4&direction)
 {
-hkVector4 minusHalf;minusHalf.getQuad()=reinterpret_cast<const LocalM128&>(DAT_010c71e0);
+hkVector4 minusHalf;minusHalf.getQuad()=reinterpret_cast<const LocalM128&>(g_rotationOffset_010c71e0);
 hkVector4 qreal;
 qreal.setBroadcast(quat.getImag(),3);
 hkVector4 q2minus1;
@@ -630,8 +632,8 @@ class hkDisplayGeometry;
 class VehicleViewerPostSimulationListener : public hkpWorldPostSimulationListener
 {
 public:
-virtual void step_00d63680(hkpWorld* world)=0;
-virtual void postSimulationCallback(hkpWorld* world) { step_00d63680(world); }
+virtual void hkpVehicleViewer_postSimulationCallback(hkpWorld* world)=0;
+virtual void postSimulationCallback(hkpWorld* world) { hkpVehicleViewer_postSimulationCallback(world); }
 };
 class hkpVehicleViewer:
 public hkpWorldViewerBase,
@@ -642,7 +644,7 @@ public:
 __forceinline void*__cdecl operator new(hk_size_t nbytes){;hkReferencedObject*b=static_cast<hkReferencedObject*>(hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes)));b->m_memSizeAndFlags=static_cast<hkUint16>(nbytes);;return b;}__forceinline void __cdecl operator delete(void*p){hkReferencedObject*b=static_cast<hkReferencedObject*>(p);;hkMemoryRouter::getInstance().heap().blockFree(p,b->m_memSizeAndFlags);}__forceinline void*__cdecl operator new(hk_size_t,void*p){return p;}__forceinline void*__cdecl operator new[](hk_size_t,void*p){__debugbreak();return p;}__forceinline void __cdecl operator delete(void*,void*){}__forceinline void __cdecl operator delete[](void*,void*){__debugbreak();}class CommandArgument;
 static hkProcess*__cdecl create(const hkArray<hkProcessContext*>&contexts);
 static void __cdecl RegisterViewer();
-virtual int GetOperationType(){return (int)::DAT_01268fcc;}
+virtual int GetOperationType(){return (int)::g_D63DC0Value_01268fcc;}
 virtual void init();
 static inline const char*__cdecl getName(){return "Vehicles";}
 protected:
@@ -650,7 +652,7 @@ hkpVehicleViewer(const hkArray<hkProcessContext*>&contexts);
 virtual ~hkpVehicleViewer() throw();
 virtual void WorldAddedCallback(hkpWorld*world);
 virtual void WorldRemovedCallback(hkpWorld*world);
-virtual void step_00d63680(hkpWorld*world);
+virtual void hkpVehicleViewer_postSimulationCallback(hkpWorld*world);
 virtual void ActionAddedCallback(hkpAction*action);
 virtual void ActionRemovedCallback(hkpAction*action);
 protected:
@@ -692,11 +694,11 @@ __forceinline T&PointerArrayView<T>::operator[](int i)
 return m_data[i];
 }
 // @fnv 0x00d63680
-// src: EXE 0x00d63680
+// src: XBOX_RETAIL_PDB 0x00d63680
 // pdb: hkpVehicleViewer::postSimulationCallback | hkpVehicleViewer.obj | retail, vtable slot, high
 // pdb params: world
 // pdb locals: numVehicles, i, vehicle, spokeRotation, spokes, start, end, b, a
-void hkpVehicleViewer::step_00d63680(hkpWorld*world)
+void hkpVehicleViewer::hkpVehicleViewer_postSimulationCallback(hkpWorld*world)
 {
 {hkMonitorStream&mStream=hkMonitorStream::getInstance();if(mStream.memoryAvailable()){hkMonitorStream::TimerCommand*h=reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());h->m_commandAndMonitor="T" "t" "hkpVehicleViewer::step";h->setTime();mStream.setEnd((char*)(h+1));}};ScopedTimer timeblock14;
 const int numVehicles=m_vehicles.m_iElementCount;
@@ -713,7 +715,7 @@ const hkpVehicleInstance::WheelInfo&wheel=reinterpret_cast<const hkpVehicleInsta
 const hkVector4&contactPoint=wheel.m_contactPoint.getPosition();
 const hkVector4&hardPoint=wheel.m_hardPointWs;
 const int collidableId=(wheel.m_contactBody)?(int)(hkUlong)(static_cast<const hkpCollidable*>(&wheel.m_contactBody->m_kCollidable)):0;
-reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(contactPoint,hardPoint,(wheel.m_contactBody)? hkColor::RED:hkColor::ROSYBROWN,collidableId,(int)::DAT_01268fcc);
+reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(contactPoint,hardPoint,(wheel.m_contactBody)? hkColor::RED:hkColor::ROSYBROWN,collidableId,(int)::g_D63DC0Value_01268fcc);
 centerPoint[w].setAddMul4(contactPoint,wheel.m_suspensionDirectionWs,scalarComponent(-wheelParam.m_radius));
 {
 hkVector4 spoke;spoke=wheel.m_suspensionDirectionWs;
@@ -723,7 +725,7 @@ spoke.normalize3();
 spoke.mul4(scalarComponent(wheelParam.m_radius));
 hkVector4 start;start.setAdd4(centerPoint[w],spoke);
 hkVector4 end;end.setSub4(centerPoint[w],spoke);
-reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(start,end,(wheel.m_contactBody)? hkColor::WHITESMOKE:hkColor::ROSYBROWN,collidableId,(int)::DAT_01268fcc);
+reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(start,end,(wheel.m_contactBody)? hkColor::WHITESMOKE:hkColor::ROSYBROWN,collidableId,(int)::g_D63DC0Value_01268fcc);
 }
 hkVector4 spokes[numWheelSegments];
 // Select the reference overload to retain the original inlining.
@@ -741,7 +743,7 @@ spokes[s-1].add4(centerPoint[w]);
 }
 if(s>=2)
 {
-reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(spokes[(s-2)% numWheelSegments],spokes[(s-1)% numWheelSegments],(wheel.m_contactBody)? hkColor::WHITESMOKE:hkColor::ROSYBROWN,collidableId,(int)::DAT_01268fcc);
+reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(spokes[(s-2)% numWheelSegments],spokes[(s-1)% numWheelSegments],(wheel.m_contactBody)? hkColor::WHITESMOKE:hkColor::ROSYBROWN,collidableId,(int)::g_D63DC0Value_01268fcc);
 }
 }
 }
@@ -768,7 +770,7 @@ firstTimeThrough=false;
 }
 else
 {
-reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(a,b,hkColor::YELLOWGREEN,collidableId,(int)::DAT_01268fcc);
+reinterpret_cast<hkDebugDisplayHandler*>(m_displayHandler)->DisplayLine(a,b,hkColor::YELLOWGREEN,collidableId,(int)::g_D63DC0Value_01268fcc);
 }
 if(wheelsFoundOnThisAxle==totalWheelsOnThisAxle)break;
 }

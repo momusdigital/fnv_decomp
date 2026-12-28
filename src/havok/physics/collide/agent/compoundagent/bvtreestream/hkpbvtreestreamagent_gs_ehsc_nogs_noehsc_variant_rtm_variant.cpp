@@ -45,7 +45,7 @@ typedef unsigned short hkContactPointId;
 
 extern "C" void __cdecl hkpBvTreeAgent_staticGetClosestPoints(void*,void*,void*,void*);
 // @fnv 0x00d2dd50
-extern "C" void __stdcall FUN_00d2dd50(void* a, void* b, void* c, void* d)
+extern "C" void __stdcall getClosestPoints(void* a, void* b, void* c, void* d)
 {
     hkpBvTreeAgent_staticGetClosestPoints(a, b, c, d);
 }
@@ -134,8 +134,8 @@ _mm_shuffle_ps(v0.m_vComponents,v0.m_vComponents,(((3)<<6)|((1)<<4)|((0)<<2)|((2
 _mm_shuffle_ps(v1.m_vComponents,v1.m_vComponents,(((3)<<6)|((0)<<4)|((2)<<2)|((1)))));
 m_vComponents=_mm_sub_ps(cross0,cross1);}
 
-extern "C" const hkQuadReal DAT_010c44d0;
-extern "C" const char str_010ce7d4[];
+extern "C" const hkQuadReal negateMask_010c44d0;
+extern "C" const char str_StNarrow[];
 // Preserve the RTM scalar broadcast and original shared sign-mask load.
 static __forceinline void setAllComponents(hkVector4& out, hkReal value)
 {
@@ -143,7 +143,7 @@ static __forceinline void setAllComponents(hkVector4& out, hkReal value)
 }
 static __forceinline void setNeg4(hkVector4& out, const hkVector4& value)
 {
-    out.m_vComponents=_mm_xor_ps(value.m_vComponents,DAT_010c44d0);
+    out.m_vComponents=_mm_xor_ps(value.m_vComponents,negateMask_010c44d0);
 }
 static __forceinline void setRotatedInverseDir(hkVector4& out,const hkRotation&r,const hkVector4&b)
 {
@@ -263,7 +263,7 @@ virtual void getClosestPoints(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const 
 static void __cdecl m_pVirtualFunction2(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const CollisionAgentContext&input,hkpCdPointCollector&collector);
 virtual void linearCast(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const ShapeSweepParameters&input,hkpCdPointCollector&collector,hkpCdPointCollector*startCollector);
 static void __cdecl m_pVirtualFunction3(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const ShapeSweepParameters&input,hkpCdPointCollector&collector,hkpCdPointCollector*startCollector);
-virtual void FUN_00d2df90(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const GskAgentInput&input,WorldOperationEntry&result);
+virtual void processCollision(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const GskAgentInput&input,WorldOperationEntry&result);
 virtual void cleanup(hkpConstraintOwner&info);
 static void __cdecl setUseAabbCaching(hkBool useIt);
 static hkBool __cdecl getUseAabbCaching();
@@ -435,6 +435,7 @@ const hkpBvTreeShape*bvB=static_cast<const hkpBvTreeShape*>(bodyB.getShape());
 bvB->GetAabbHits(aabb,hitListOut);
 return HK_SUCCESS;}
 // @fnv 0x00d2df90
+// src: XBOX_RETAIL_PDB 0x00d2df90
 // pdb: hkpBvTreeStreamAgent::processCollision | hkpBvTreeStreamAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, output
 // pdb locals: in3, hitList, bTa, assertBuf, ostr
@@ -459,7 +460,7 @@ hkResult prepareSuccessful;
 hkTransform bTa;bTa.SetConjugate(in3.m_aTb);
 prepareSuccessful=hkpBvTreeAgent::BuildCollisionHitList(bodyA,bodyB,bTa,in3.m_vSubtypePosition,input,&m_cachedAabb,hitList);
 }
-{hkMonitorStream&mStream=hkMonitorStream::getInstance();if(mStream.memoryAvailable()){hkMonitorStream::TimerCommand*h=reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());h->m_commandAndMonitor=str_010ce7d4;h->setTime();mStream.setEnd((char*)(h+1));}};
+{hkMonitorStream&mStream=hkMonitorStream::getInstance();if(mStream.memoryAvailable()){hkMonitorStream::TimerCommand*h=reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());h->m_commandAndMonitor=str_StNarrow;h->setTime();mStream.setEnd((char*)(h+1));}};
 if(prepareSuccessful==HK_SUCCESS)
 {
 int newMemNeeded=(hitList.GetLogicalSize()/ 4+1-getLogicalSize(m_agentTrack.m_kSectors))*hkpAgent1nSector::SECTOR_SIZE;

@@ -14,6 +14,7 @@ template <class T> inline void NiBinaryStream::ReadScalar(T& value)
 
 // Calls the base NiObject::LoadBinary, then reads a scalar from the stream into the basis data's field.
 // @fnv 0x00a52c10
+// src: XBOX_RETAIL_PDB 0x00a52c10
 // pdb: NiBSplineBasisData::LoadBinary | NiBSplineBasisData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiBSplineBasisData::LoadBinary(NiStream& kStream)
@@ -32,37 +33,38 @@ bool __fastcall IsBSplineBasisDataEqual(NiBSplineBasisData* pkThis, void*, NiObj
            pkThis->m_kBasisDegree3.m_iNumControlPoints;
 }
 
-extern int DAT_01099f24;
-void __fastcall FUN_00a5d3d0(void* pThis);
-void __cdecl FUN_00aa1460(void* pMem, unsigned int uiSize);
+extern int NiBSplineBasisData_vtable;
+void __fastcall NiRefObject_Class_00a5d3d0(void* pThis);
+void __cdecl _delete_00aa1460(void* pMem, unsigned int uiSize);
 
 // @fnv 0x00a52be0
-void* __fastcall FUN_00a52be0(void* pThis, int, unsigned char flags)
+// src: EXE 0x00a52be0
+void* __fastcall ScalarDeletingDestructor(void* pThis, int, unsigned char flags)
 {
-    *reinterpret_cast<int**>(pThis) = &DAT_01099f24;
-    FUN_00a5d3d0(pThis);
+    *reinterpret_cast<int**>(pThis) = &NiBSplineBasisData_vtable;
+    NiRefObject_Class_00a5d3d0(pThis);
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x28);
+        _delete_00aa1460(pThis, 0x28);
     }
     return pThis;
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     int x;
 };
-extern GlobalObjectO2_00a7b610 g_011f403c;
+extern ConstructRtti_GlobalObjectO2 g_kBSplineBasisDataRTTI;
 // @fnv 0x00a52af0
 // src: COMMUNITY 0x00a52af0
-GlobalObjectO2_00a7b610* NiBSplineBasisData_GetRTTI()
+ConstructRtti_GlobalObjectO2* NiBSplineBasisData_GetRTTI()
 {
-    return &g_011f403c;
+    return &g_kBSplineBasisDataRTTI;
 }
 
 class ActorCombatGroup;
-namespace fnv_00a52c90 {
-extern int g_011f403c;
+namespace fnv_GetViewerStrings {
+extern int g_kBSplineBasisDataRTTI;
 void __stdcall AppendCameraPathEntries(void*);
 ActorCombatGroup* __cdecl NiViewerStrings_NiGetViewerString_Title(int);
 struct ArrX
@@ -76,28 +78,28 @@ struct ArrX
     unsigned short m_usGrowBy;
 };
 // @fnv 0x00a52c90
-// src: XBOX_PDB 0x00a52c90
+// src: XBOX_RETAIL_PDB 0x00a52c90
 // pdb: NiBSplineBasisData::GetViewerStrings | NiBSplineBasisData.obj | retail, upstream name already matches, high
 // pdb params: pStrings
 void __stdcall NiBSplineBasisData_GetViewerStrings(ArrX* pStrings)
 {
     AppendCameraPathEntries(pStrings);
-    ActorCombatGroup* pObject = NiViewerStrings_NiGetViewerString_Title(g_011f403c);
+    ActorCombatGroup* pObject = NiViewerStrings_NiGetViewerString_Title(g_kBSplineBasisDataRTTI);
     unsigned n = pStrings->m_usSize;
     if (n >= pStrings->m_usMaxSize)
         pStrings->SetSize(n + pStrings->m_usGrowBy);
     pStrings->SetAt(n, pObject);
 }
-}  // namespace fnv_00a52c90
+}  // namespace fnv_GetViewerStrings
 
-extern int DAT_01099d3c;
+extern int A51BF0Property_vtable;
 
-struct FUN_00a51ab0_base
+struct NiBSplineInterpolator_base
 {
     void NiBSplineInterpolator_ctor(int a1, int a3);
 };
 
-struct FUN_00a51ab0_cls : FUN_00a51ab0_base
+struct NiBSplineColorInterpolator : NiBSplineInterpolator_base
 {
     int m_vptr00;
     int unk04;
@@ -112,18 +114,18 @@ struct FUN_00a51ab0_cls : FUN_00a51ab0_base
     float m_28;
     int m_2c;
 
-    FUN_00a51ab0_cls* NiBSplineColorInterpolator_NiBSplineColorInterpolator(int pkData, int kColorACPHandle, int pkBasisData);
+    NiBSplineColorInterpolator* NiBSplineColorInterpolator_NiBSplineColorInterpolator(int pkData, int kColorACPHandle, int pkBasisData);
 };
 
 // Calls InitBase, sets the vtable pointer, zeroes four floats and stores a2 into m_2c, then returns this.
 // @fnv 0x00a51ab0
-// src: GAMEBRYO_LIB 0x00a51ab0
+// src: XBOX_RETAIL_PDB 0x00a51ab0
 // pdb: NiBSplineColorInterpolator::NiBSplineColorInterpolator | NiBSplineColorInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkData, kColorACPHandle, pkBasisData
-FUN_00a51ab0_cls* FUN_00a51ab0_cls::NiBSplineColorInterpolator_NiBSplineColorInterpolator(int pkData, int kColorACPHandle, int pkBasisData)
+NiBSplineColorInterpolator* NiBSplineColorInterpolator::NiBSplineColorInterpolator_NiBSplineColorInterpolator(int pkData, int kColorACPHandle, int pkBasisData)
 {
     NiBSplineInterpolator_ctor(pkData, pkBasisData);
-    m_vptr00 = (int)&DAT_01099d3c;
+    m_vptr00 = (int)&A51BF0Property_vtable;
     *(volatile float*)&m_1c = 0.0f;
     m_20 = 0.0f;
     m_24 = 0.0f;
@@ -178,6 +180,7 @@ template <class T> inline void WriteScalar(NiBinaryStream* pkOstr, const T& valu
 }
 // Saves the base NiObject data and the BSplineBasis control point count to the given NiStream.
 // @fnv 0x00a52c50
+// src: XBOX_RETAIL_PDB 0x00a52c50
 // pdb: NiBSplineBasisData::SaveBinary | NiBSplineBasisData.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void __fastcall SaveBSplineBasisData(NiBSplineBasisData* pkThis, void*, NiStream& stream)
@@ -186,10 +189,10 @@ void __fastcall SaveBSplineBasisData(NiBSplineBasisData* pkThis, void*, NiStream
     WriteScalar(stream.m_pkOstr, pkThis->m_kBasisDegree3.m_iNumControlPoints);
 }
 
-extern int DAT_0109a2a4;
+extern int _NiTArray_PAV_NiTPrimitiveSet_PAVNiNode_vtable;
 void* NiMalloc(unsigned int size);
 
-struct FUN_00a54190_cls
+struct ConstructPrimitiveSetArray_Class
 {
     int m_vt;
     void* m_04;
@@ -197,16 +200,16 @@ struct FUN_00a54190_cls
     unsigned short m_0a;
     unsigned short m_0c;
     unsigned short m_0e;
-    FUN_00a54190_cls* UpdateState_00a54190(int n, short a2);
+    ConstructPrimitiveSetArray_Class* ConstructPrimitiveSetArray(int n, short a2);
 };
 
 // Sets object fields and allocates 4 times m_08 bytes when m_08 is positive.
 // @fnv 0x00a54190
-// src: GUESS 0x00a54190 (confidence: low)
+// src: GUESS 0x00a54190 (confidence: high)
 // pdb: NiTPrimitiveArray<NiTPrimitiveSet<NiNode *> *>::`scalar deleting destructor' | NiBSBoneLODController.obj | debug, object-file run extension, low
-FUN_00a54190_cls* FUN_00a54190_cls::UpdateState_00a54190(int n, short a2)
+ConstructPrimitiveSetArray_Class* ConstructPrimitiveSetArray_Class::ConstructPrimitiveSetArray(int n, short a2)
 {
-    m_vt = (int)&DAT_0109a2a4;
+    m_vt = (int)&_NiTArray_PAV_NiTPrimitiveSet_PAVNiNode_vtable;
     m_08 = n;
     m_0e = a2;
     m_0a = 0;

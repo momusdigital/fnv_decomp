@@ -35,6 +35,7 @@ __forceinline void AddHeapFreeBlock(HeapFreeList* list, HeapFreeBlock* block)
 }
 
 // @fnv 0x00aa9bd0
+// src: XBOX_DEBUG_PDB 0x00aa9bd0
 // pdb: AbstractHeap::TryAndDefragment | AbstractHeap.obj | debug, object-file gap fill, medium
 // pdb params: apNewFree
 // pdb locals: pcur, pprev
@@ -68,6 +69,7 @@ void AbstractHeap::InsertFreeBlock(HeapFreeBlock* freeBlock)
 }
 
 // @fnv 0x00aa8f50
+// src: XBOX_RETAIL_PDB 0x00aa8f50
 // pdb: AbstractHeap::BaseAllocate | AbstractHeap.obj | retail, upstream name already matches, high
 // pdb params: aSize
 // pdb locals: plist, curaSize, pmem, isub, isubID, pfreeCur, isizeDiff, pnewFree, bdecommitted, newSize, bres, msg, totalSize, pnext, itotalMem, itotalSize, pblock
@@ -117,7 +119,7 @@ void* AbstractHeap::BaseAllocate(unsigned int aSize)
             {
                 HeapFreeBlock* pNewBlock = 0;
                 bool bDecommitted = pBlock->IsDecommitted();
-                RemoveBlockFromFreeList_00aa9e50(pSizeClassFreeList, pBlock);
+                AbstractHeap_RemoveBlockFromFreeList(pSizeClassFreeList, pBlock);
                 if (iExtra)
                 {
                     if (bDecommitted)
@@ -223,6 +225,7 @@ void* AbstractHeap::BaseAllocate(unsigned int aSize)
 }
 
 // @fnv 0x00aa9a70
+// src: XBOX_DEBUG_PDB 0x00aa9a70
 // pdb: AbstractHeap::CleanEnd | AbstractHeap.obj | debug, object-file gap fill, medium
 // pdb locals: pcur, ifreeSize
 void AbstractHeap::RebuildFreeLists()
@@ -256,6 +259,7 @@ void AbstractHeap::RebuildFreeLists()
 }
 
 // @fnv 0x00aa9970
+// src: XBOX_DEBUG_PDB 0x00aa9970
 // pdb: AbstractHeap::MergeFreeBlocks | AbstractHeap.obj | debug, object-file gap fill, medium
 // pdb params: apFree1, apFree2
 void AbstractHeap::CoalesceFreeBlocks(HeapFreeBlock* pFirstBlock, HeapFreeBlock* pSecondBlock)
@@ -274,6 +278,7 @@ void AbstractHeap::CoalesceFreeBlocks(HeapFreeBlock* pFirstBlock, HeapFreeBlock*
 }
 
 // @fnv 0x00aa98f0
+// src: XBOX_RETAIL_PDB 0x00aa98f0
 // pdb: AbstractHeap::BaseFree | AbstractHeap.obj | retail, upstream name already matches, high
 // pdb params: apPointer
 // pdb locals: pcur
@@ -289,16 +294,16 @@ void AbstractHeap::BaseFree(void* apPointer)
     fnv_LeaveCriticalSection(&CriticalSectionO);
 }
 
-// Removes the given block from the free list corresponding to its size by calling RemoveBlockFromFreeList_00aa9e50.
+// Removes the given block from the free list corresponding to its size by calling RemoveBlockFromFreeList.
 // @fnv 0x00aaa660
 inline void AbstractHeap::RemoveBlockFromFreeList(HeapFreeBlock* block)
 {
-    RemoveBlockFromFreeList_00aa9e50(GetFreeList(block->GetSize()), block);
+    AbstractHeap_RemoveBlockFromFreeList(GetFreeList(block->GetSize()), block);
 }
 
 // Clears the block's fields, marks it free, adds it to the free list for its size, and updates the free-block and sub-bucket counters.
 // @fnv 0x00aa9d30
-// src: COMMUNITY 0x00aa9d30
+// src: XBOX_DEBUG_PDB 0x00aa9d30
 // pdb: AbstractHeap::AddBlockToFreeList | AbstractHeap.obj | debug, upstream name already matches, high
 // pdb params: apBlock
 // pdb locals: plist
@@ -313,11 +318,11 @@ void AbstractHeap::AddBlockToFreeList(HeapFreeBlock* apBlock)
     IncrementSubBucket(apBlock->GetSize());
 }
 // @fnv 0x00aa9e50
-// src: XBOX_PDB 0x00aa9e50
+// src: XBOX_DEBUG_PDB 0x00aa9e50
 // pdb: AbstractHeap::RemoveBlockFromFreeList | AbstractHeap.obj | debug, object-file gap fill, medium
 // pdb params: apList, apBlock
 // pdb locals: pnext, pprev
-void AbstractHeap::RemoveBlockFromFreeList_00aa9e50(HeapFreeList* apFreeList, HeapFreeBlock* block)
+void AbstractHeap::AbstractHeap_RemoveBlockFromFreeList(HeapFreeList* apFreeList, HeapFreeBlock* block)
 {
     HeapFreeBlock* pPrev = block->m_pPrevFree;
     HeapFreeBlock* pNext = block->m_pNextFree;
@@ -345,6 +350,7 @@ inline void HeapFreeBlock::RemoveFromFreeList()
 }
 // Computes the sub-bucket index for size and, if valid, increments that bucket's iCount.
 // @fnv 0x00aa9ef0
+// src: XBOX_DEBUG_PDB 0x00aa9ef0
 // pdb: AbstractHeap::IncrementSubBucket | AbstractHeap.obj | debug, upstream name already matches, high
 // pdb params: aiBucketSize
 // pdb locals: id
@@ -356,6 +362,7 @@ void AbstractHeap::IncrementSubBucket(int aiBucketSize)
 }
 // Looks up the sub-bucket for size and decrements its iCount if a bucket was found.
 // @fnv 0x00aa9f50
+// src: XBOX_DEBUG_PDB 0x00aa9f50
 // pdb: AbstractHeap::DecrementSubBucket | AbstractHeap.obj | debug, upstream name already matches, high
 // pdb params: aiBucketSize
 // pdb locals: id
@@ -367,6 +374,7 @@ void AbstractHeap::DecrementSubBucket(int aiBucketSize)
 }
 // Links block into the heap's block list, setting its previous pointer and updating the head/tail and count.
 // @fnv 0x00aa9ca0
+// src: XBOX_DEBUG_PDB 0x00aa9ca0
 // pdb: AbstractHeap::AddBlockToList | AbstractHeap.obj | debug, object-file gap fill, medium
 // pdb params: apNewBlock
 void AbstractHeap::PushBlock(MemoryBlockHeader* block)
@@ -420,6 +428,7 @@ struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);
 // @fnv 0x00aa9fb0
+// src: XBOX_RETAIL_PDB 0x00aa9fb0
 // pdb: AbstractHeap::CheckHeapIntegrity | AbstractHeap.obj | retail, upstream name already matches, high
 // pdb locals: pcur, pfreeCur, isub, i
 void AbstractHeap::CheckHeapIntegrity()
@@ -526,6 +535,7 @@ struct BucketInfo
 
 // Writes the bucket count and, for each bucket size, the number of free blocks to the given file, returning the total bytes written.
 // @fnv 0x00aaa310
+// src: XBOX_RETAIL_PDB 0x00aaa310
 // pdb: AbstractHeap::OutputBucketInfo | AbstractHeap.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: iwritten, inumBuckets, bucket, icnt, plist, pcur
@@ -574,6 +584,7 @@ struct HeapBlockInfo
 
 // Writes the heap block count and, when full is set, each block's size, free flag and owner to the file, returning bytes written.
 // @fnv 0x00aaa430
+// src: XBOX_RETAIL_PDB 0x00aaa430
 // pdb: AbstractHeap::OutputBlockInfo | AbstractHeap.obj | retail, upstream name already matches, high
 // pdb params: apFile, abOutputWalk
 // pdb locals: iwritten, stats, i, pblock, zero
@@ -628,6 +639,7 @@ class MemoryHeapStats
 };
 
 // @fnv 0x00aaa0e0
+// src: XBOX_RETAIL_PDB 0x00aaa0e0
 // pdb: AbstractHeap::GetHeapStats | AbstractHeap.obj | retail, upstream name already matches, high
 // pdb params: apStats, abFullBlockInfo
 // pdb locals: iblockDebugOverhead, pcur, iheapBlockSize, itotalBlockDebugOverhead, isize

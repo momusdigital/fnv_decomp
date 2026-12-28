@@ -46,6 +46,7 @@ bool MiddleHighProcess::ResetAlertState() const
 }
 
 // @fnv 0x008d8270
+// src: GUESS 0x008d8270 (confidence: medium)
 bool MiddleHighProcess::GetProcessState()
 {
     return bHeavyArmorWorn;
@@ -322,6 +323,7 @@ bool MiddleHighProcess::ClearProcessStateFlags() const
 }
 
 // @fnv 0x008d8b20
+// src: XBOX_RETAIL_PDB 0x008d8b20
 // pdb: MiddleHighProcess::GetSitSleepState | HighProcess.obj | retail, upstream name already matches, high
 SIT_SLEEP_STATE MiddleHighProcess::GetSitSleepState() const
 {

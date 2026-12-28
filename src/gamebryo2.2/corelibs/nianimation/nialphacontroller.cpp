@@ -29,12 +29,12 @@ int* __cdecl NiAlphaController_GetRTTI()
     return &NiAlphaController_ms_RTTI;
 }
 
-extern int DAT_0109a76c;
+extern int NiAlphaController_vtable;
 inline void* __cdecl operator new(unsigned int, void* p)
 {
     return p;
 }
-// Allocates a 0x38-byte NiFloatInterpController, constructs it in place, sets its vtable to DAT_0109a76c, and returns it (or null on allocation failure).
+// Allocates a 0x38-byte NiFloatInterpController, constructs it in place, sets its vtable to NiAlphaController_vtable, and returns it (or null on allocation failure).
 // @fnv 0x00a56b30
 // pdb: NiAlphaController::IsEqual | NiAlphaController.obj | debug, object-file run extension, low
 // pdb params: pkObject
@@ -44,34 +44,34 @@ NiFloatInterpController* __cdecl CreateFloatInterpController()
     if (p)
     {
         ::new (p) NiFloatInterpController;
-        *(int**)p = &DAT_0109a76c;
+        *(int**)p = &NiAlphaController_vtable;
         return p;
     }
     return 0;
 }
 
-struct FUN_00bc3050_RTTI
+struct NiMaterialColorController_RTTI
 {
     const char* m_pcName;
-    FUN_00bc3050_RTTI* m_pParentNode;
+    NiMaterialColorController_RTTI* m_pParentNode;
 };
-extern FUN_00bc3050_RTTI NiMaterialProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a5c (old: DAT_011f4a5c/g_011f4a5c)
-struct FUN_00bc3050_Obj
+extern NiMaterialColorController_RTTI NiMaterialProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a5c (old: DAT_011f4a5c/g_011f4a5c)
+struct NiMaterialColorController
 {
     virtual void f0();
     virtual void f1();
-    virtual FUN_00bc3050_RTTI* GetRTTI();
+    virtual NiMaterialColorController_RTTI* GetRTTI();
 };
 // Checks whether pkTarget's RTTI chain contains g_011f4a5c, returning false for a null target or null RTTI.
 // @fnv 0x00bc3050
-// src: COMMUNITY 0x00bc3050
+// src: XBOX_DEBUG_PDB 0x00bc3050
 // pdb: NiMaterialColorController::InterpTargetIsCorrectType | NiMaterialColorController.obj | debug, upstream name already matches, high
 // pdb params: pkTarget
-bool __stdcall NiMaterialColorController_InterpTargetIsCorrectType(FUN_00bc3050_Obj* pkTarget)
+bool __stdcall NiMaterialColorController_InterpTargetIsCorrectType(NiMaterialColorController* pkTarget)
 {
     if (!pkTarget)
         return false;
-    FUN_00bc3050_RTTI* pkRTTI = pkTarget->GetRTTI();
+    NiMaterialColorController_RTTI* pkRTTI = pkTarget->GetRTTI();
     if (!pkRTTI)
         return false;
     do
@@ -95,23 +95,23 @@ template <class T> struct AlphaPrimitiveArray
     void __thiscall SetAt(unsigned int, T&);
 };
 void __stdcall NiFloatInterpController_GetViewerStrings(AlphaPrimitiveArray<char*>*);
-char* __cdecl _FUN_00a7d330(const char*);
-// Grows pkStrings if full, then appends the string returned by _FUN_00a7d330(g_011f4084) at the current size index.
+char* __cdecl NiGetViewerString_00a7d330(const char*);
+// Grows pkStrings if full, then appends the string returned by NiGetViewerString_00a7d330(g_011f4084) at the current size index.
 // @fnv 0x00a56b60
-// src: XBOX_PDB 0x00a56b60
+// src: XBOX_RETAIL_PDB 0x00a56b60
 // pdb: NiAlphaController::GetViewerStrings | NiAlphaController.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiAlphaController_GetViewerStrings(AlphaPrimitiveArray<char*>* pkStrings)
 {
     NiFloatInterpController_GetViewerStrings(pkStrings);
-    char* pszStr = _FUN_00a7d330((const char*)NiAlphaController_ms_RTTI);
+    char* pszStr = NiGetViewerString_00a7d330((const char*)NiAlphaController_ms_RTTI);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
     pkStrings->SetAt(uiSize, pszStr);
 }
 
-extern int DAT_0109a76c;
+extern int NiAlphaController_vtable;
 // Allocates and initialises a NiFloatInterpController, then copies p into it via Copy and returns the new object, or null if allocation fails.
 // @fnv 0x00a56ae0
 // pdb: NiAlphaController::SaveBinary | NiAlphaController.obj | debug, object-file run extension, low
@@ -123,7 +123,7 @@ NiFloatInterpController* __fastcall CreateAndCopy(NiAlphaController* self, void*
     if (n)
     {
         ::new (n) NiFloatInterpController;
-        *(int**)n = &DAT_0109a76c;
+        *(int**)n = &NiAlphaController_vtable;
         r = n;
     }
     else
@@ -169,6 +169,7 @@ inline bool NiTimeController::GetManagerControlled() const
     return ((m_uiObjectFlags >> 5) & 1) ? true : false;
 }
 // @fnv 0x00a56a00
+// src: XBOX_RETAIL_PDB 0x00a56a00
 // pdb: Actor::UpdateAlpha | Actor_Magic.obj | retail, upstream name already matches, high
 // pdb locals: ffade, finvisibility, ffinalAlpha, fchameleon, binvisible, fextra
 void __fastcall UpdateAlpha(NiAlphaController* self, void*, UpdateData& kData)
@@ -195,10 +196,11 @@ void __fastcall UpdateAlpha(NiAlphaController* self, void*, UpdateData& kData)
 }
 
 #include <windows.h>
-void __cdecl FUN_00a6d290();
+void __cdecl NiTimeController_Class();
 void __cdecl _delete(void*, unsigned int);
 // Releases the interpolator, destroys the base, and optionally deletes the controller.
 // @fnv 0x00a56a90
+// src: EXE 0x00a56a90
 // pdb: NiAlphaController::RegisterStreamables | NiAlphaController.obj | debug, object-file run extension, low
 // pdb params: kStream
 void* __fastcall DeleteAlphaController(NiAlphaController* self, void*, unsigned int uiFlags)
@@ -209,7 +211,7 @@ void* __fastcall DeleteAlphaController(NiAlphaController* self, void*, unsigned 
         if (InterlockedDecrement(reinterpret_cast<LONG*>(&p->m_uiRefCount)) == 0)
             p->DeleteThis();
     }
-    reinterpret_cast<void (__thiscall*)(NiAlphaController*)>(FUN_00a6d290)(self);
+    reinterpret_cast<void (__thiscall*)(NiAlphaController*)>(NiTimeController_Class)(self);
     if (uiFlags & 1)
         _delete(self, 0x38);
     return self;

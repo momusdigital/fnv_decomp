@@ -266,13 +266,13 @@ class ExtraWorn : public BSExtraData
 // this: 19 bytes, no derived vtable store (checked: a declared derived dtor
 // emits one, so this is not a class destructor). Its real identity is
 // address.
-class FUN_00432f30_D : public BSExtraData
+class ExtraStartingPosition_D : public BSExtraData
 {
   public:
-    void FUN_00432f30();
+    void ExtraStartingPosition_Destruct();
 };
 
-extern char* DAT_011c6444;
+extern char* g_pSecuritronPersonality;
 class ExtraSecuritronFace
 {
   public:
@@ -330,8 +330,8 @@ class ExtraGuardedRefData
     void AddGuardingActor(Actor*);
 };
 
-extern char DAT_01183b2c;
-extern char DAT_01184680;
+extern char RTTI_BSExtraData;
+extern char RTTI_ExtraLeveledItem;
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 class TESFaction;
 class BGSPerkEntry

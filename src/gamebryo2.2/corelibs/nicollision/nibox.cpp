@@ -30,7 +30,7 @@ struct ColorContainer
 };
 // Saves the four colors and the extra vector to the stream, writing the vector as 12 bytes through the buffer's write function.
 // @fnv 0x00eae630
-// src: XBOX_PDB 0x00eae630
+// src: XBOX_RETAIL_PDB 0x00eae630
 // pdb: NiBox::SaveBinary | NiBox.obj | retail, upstream name already matches, high
 // pdb params: stream
 // pdb locals: i
@@ -59,7 +59,7 @@ struct Buf
     StreamWrite write;
 };
 
-struct FUN_00eae5d0_cls : ColorContainer
+struct WriteToStream_Class : ColorContainer
 {
     void WriteToStream(NiStream* stream);
 };
@@ -68,7 +68,7 @@ struct FUN_00eae5d0_cls : ColorContainer
 // pdb: NiBox::LoadBinary | NiBox.obj | retail, object-file run extension, low
 // pdb params: stream
 // pdb locals: i
-void FUN_00eae5d0_cls::WriteToStream(NiStream* stream)
+void WriteToStream_Class::WriteToStream(NiStream* stream)
 {
     firstColor.LoadBinary(*stream);
     NiColor* p = &secondColor;

@@ -3,9 +3,9 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
-void __cdecl FUN_00ec61c0(void* p, int fill, unsigned int size);
-int __cdecl FUN_00ec658f(void(__cdecl* fn)());
+void* __cdecl NiMalloc_00aa1070(unsigned int size);
+void __cdecl _fnv_zlib_memset_00ec61c0(void* p, int fill, unsigned int size);
+int __cdecl _atexit(void(__cdecl* fn)());
 
 struct ArrayHolderBase
 {
@@ -18,8 +18,8 @@ struct ArrayHolderBase
     {
         m_04 = 0x25;
         m_0C = 0;
-        m_08 = _NiMalloc_00aa1070(m_04 * 4);
-        FUN_00ec61c0(m_08, 0, m_04 * 4);
+        m_08 = NiMalloc_00aa1070(m_04 * 4);
+        _fnv_zlib_memset_00ec61c0(m_08, 0, m_04 * 4);
         m_10 = true;
     }
 };
@@ -33,7 +33,7 @@ struct ArrayHolder : ArrayHolderBase
 };
 
 // @fnv 0x00b61890
-// src: COMMUNITY 0x00b61890
+// src: XBOX_RETAIL_PDB 0x00b61890
 // pdb: TallGrassShaderProperty::GetCachedGeometryMap | TallGrassShaderProperty.obj | retail, upstream name already matches, high
 ArrayHolder* __cdecl TallGrassShaderProperty_GetCachedGeometryMap()
 {

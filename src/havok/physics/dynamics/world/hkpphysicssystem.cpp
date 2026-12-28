@@ -114,7 +114,7 @@ struct DDCC60World
     void removeReference();
 };
 
-struct FUN_00d06090_Class
+struct removeAll_Class
 {
     void* vftable;
     int padding0;
@@ -137,7 +137,7 @@ struct FUN_00d06090_Class
 // @fnv 0x00d06090
 // src: XBOX_RETAIL_PDB 0x00d06090
 // pdb: hkpPhysicsSystem::removeAll | hkpPhysicsSystem.obj | retail, object-file gap fill, high
-void FUN_00d06090_Class::hkpPhysicsSystem_removeAll()
+void removeAll_Class::hkpPhysicsSystem_removeAll()
 {
     int count = count0;
     for (int i = 0; i < count; ++i)
@@ -180,8 +180,8 @@ void FUN_00d06090_Class::hkpPhysicsSystem_removeAll()
     count2 = 0;
 }
 
-extern int DAT_010cce28;
-extern int _DAT_0102e388;
+extern int hkpPhysicsSystem_vtable;
+extern int hkBaseObject_vtable;
 
 struct MemoryAllocator
 {
@@ -192,12 +192,12 @@ struct MemoryAllocator
     virtual void Free(void* data, unsigned int size) = 0;
 };
 
-struct S_00d49310_Lock
+struct detectFormat_Lock
 {
-    ~S_00d49310_Lock();
+    ~detectFormat_Lock();
 };
 
-struct FUN_00d06640_class
+struct hkpPhysicsSystem_Class
 {
     // Destroy writes the buffer pointer through a volatile lvalue, unlike hkArray's data member.
     struct Buffer
@@ -210,7 +210,7 @@ struct FUN_00d06640_class
     void* volatile m_pVtable;
     void* m_pPadding;
     Buffer m_pWorkingSet[4];
-    S_00d49310_Lock m_lock;
+    detectFormat_Lock m_lock;
 
     void hkpPhysicsSystem_removeAll();
     void hkpPhysicsSystem_dtor();
@@ -219,13 +219,13 @@ struct FUN_00d06640_class
 // @fnv 0x00d06640
 // src: XBOX_RETAIL_PDB 0x00d06640
 // pdb: hkpPhysicsSystem::~hkpPhysicsSystem | hkpPhysicsSystem.obj | retail, call graph (shared callers), high
-void FUN_00d06640_class::hkpPhysicsSystem_dtor()
+void hkpPhysicsSystem_Class::hkpPhysicsSystem_dtor()
 {
     unsigned int highBit = 0x80000000u;
 
-    m_pVtable = &DAT_010cce28;
+    m_pVtable = &hkpPhysicsSystem_vtable;
     hkpPhysicsSystem_removeAll();
-    m_lock.~S_00d49310_Lock();
+    m_lock.~detectFormat_Lock();
 
     hkMemoryRouter* router = (&hkMemoryRouter::getInstance());
     MemoryAllocator* allocator = reinterpret_cast<MemoryAllocator*>(router->m_heap);
@@ -263,11 +263,11 @@ void FUN_00d06640_class::hkpPhysicsSystem_dtor()
     m_pWorkingSet[0].m_pData = 0;
     m_pWorkingSet[0].m_uCapacity = highBit;
 
-    m_pVtable = &_DAT_0102e388;
+    m_pVtable = &hkBaseObject_vtable;
 }
 
 // @fnv 0x00cb0020
-// src: XBOX_PDB 0x00cb0020
+// src: XBOX_DEBUG_PDB 0x00cb0020
 // pdb: hkpConstraintData::isBuildJacobianCallbackRequired | bhkMalleableConstraint.obj | debug, vtable slot, medium
 void __stdcall hkMemoryTrackStreamWriter_seekTellSupported(unsigned char* output)
 {
@@ -291,6 +291,7 @@ class hkObjD062
 
 // Iterates m_entries backwards and removes every entry that is null via removeAtAndCopy.
 // @fnv 0x00d06230
+// src: XBOX_DEBUG_PDB 0x00d06230
 // pdb: hkpPhysicsSystem::removeNullPhantoms | hkpPhysicsSystem.obj | debug, object-file gap fill, medium
 void hkObjD062::RemoveNullEntries()
 {
@@ -308,7 +309,7 @@ inline void* __cdecl operator new(Size64, void* p)
 }
 struct Shape64
 {
-    void __thiscall FUN_00c90510();
+    void __thiscall hkReferencedObject_addReference();
 };
 typedef Shape64* ShapePtr64;
 void __cdecl ResizeAudioStream(void* mem, hkArray<ShapePtr64>* array, int sizeElem);
@@ -319,15 +320,16 @@ struct Container64
     hkArray<ShapePtr64> array;
     void __thiscall AddShape(Shape64* rb);
 };
-// Calls FUN_00c90510 on object, then appends object to array, growing it via ResizeAudioStream when full.
+// Calls hkReferencedObject_addReference on object, then appends object to array, growing it via ResizeAudioStream when full.
 // @fnv 0x00d064a0
+// src: XBOX_RETAIL_PDB 0x00d064a0
 // pdb: hkpPhysicsSystem::addRigidBody | hkpPhysicsSystem.obj | retail, call graph, high
 // pdb params: rb
 void Container64::AddShape(Shape64* rb)
 {
     if (rb)
     {
-        rb->FUN_00c90510();
+        rb->hkReferencedObject_addReference();
         hkArray<ShapePtr64>* pArray = &array;
         hkMemoryRouter* router = (&hkMemoryRouter::getInstance());
         if (pArray->m_iElementCount == (pArray->m_iCapacityState & 0x3fffffff))
@@ -341,10 +343,10 @@ void Container64::AddShape(Shape64* rb)
     }
 }
 
-struct FUN_00cb0b80
+struct hkStringPtr_View
 {
     char* m_kStringBuffer;
-    FUN_00cb0b80(const char* string) throw();
+    hkStringPtr_View(const char* string) throw();
 };
 
 class hkRefObjD065
@@ -359,55 +361,57 @@ class hkRefObjD065
     }
 };
 
-class FUN_00d065e0 : public hkRefObjD065
+class hkpPhysicsSystem_View : public hkRefObjD065
 {
   public:
     hkArray<void*> m_kPointA;
     hkArray<void*> m_kPointB;
     hkArray<void*> m_iThirdValue;
     hkArray<void*> m_iFourthElementInteger;
-    FUN_00cb0b80 m_name;
+    hkStringPtr_View m_name;
     int m_3c;
     bool m_40;
 
-    FUN_00d065e0() throw();
-    virtual ~FUN_00d065e0() throw();
+    hkpPhysicsSystem_View() throw();
+    virtual ~hkpPhysicsSystem_View() throw();
 };
 
 // Initializes the object's name, m_3c to 0 and m_40 to true, leaving the four arrays default-constructed.
 // @fnv 0x00d065e0
+// src: XBOX_RETAIL_PDB 0x00d065e0
 // pdb: hkpPhysicsSystem::hkpPhysicsSystem | hkpPhysicsSystem.obj | retail, call graph, high
 // pdb params: f
-FUN_00d065e0::FUN_00d065e0() throw() : m_name(0), m_3c(0), m_40(true)
+hkpPhysicsSystem_View::hkpPhysicsSystem_View() throw() : m_name(0), m_3c(0), m_40(true)
 {}
 
-namespace fnv_00d06c00 {
-struct FnvCpu_FUN_00d06c00_CpuAllocator
+namespace fnv_ScalarDeletingDestructor {
+struct hkBaseObject_FnvCpu_FUN_CpuAllocator
 {
     virtual void slot00();
     virtual void slot04();
     virtual void Invoke(void* block, unsigned int size);
 };
-struct FnvCpu_FUN_00d06c00_CpuObject
+struct hkpPhysicsSystem_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned short size;
     void hkpPhysicsSystem_dtor();
-    FnvCpu_FUN_00d06c00_CpuObject* FUN_00d06c00(unsigned int flags);
+    hkpPhysicsSystem_FnvCpu_FUN_CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00d06c00
+// src: EXE 0x00d06c00
 // pdb: hkpPhysicsSystem::`scalar deleting destructor' | hkpPhysicsSystem.obj | retail, vtable slot, high
-FnvCpu_FUN_00d06c00_CpuObject* FnvCpu_FUN_00d06c00_CpuObject::FUN_00d06c00(unsigned int flags)
+hkpPhysicsSystem_FnvCpu_FUN_CpuObject* hkpPhysicsSystem_FnvCpu_FUN_CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
     hkpPhysicsSystem_dtor();
     if (flags & 1)
     {
         hkMemoryRouter* holder = (&hkMemoryRouter::getInstance());
-        reinterpret_cast<FnvCpu_FUN_00d06c00_CpuAllocator*>(holder->m_heap)->Invoke(this, size);
+        reinterpret_cast<hkBaseObject_FnvCpu_FUN_CpuAllocator*>(holder->m_heap)->Invoke(this, size);
     }
     return this;
 }
-}  // namespace fnv_00d06c00
+}  // namespace fnv_ScalarDeletingDestructor
 
 // The shared class has no copy-method declaration; this helper keeps the original ECX instance and stack argument.
 // Copies the rigid body, constraint, action, phantom, name, user data, and slot enabled state arrays and fields from kOther into this physics system.
@@ -420,7 +424,7 @@ void __fastcall CopyPhysicsSystem(hkpPhysicsSystem* system, void*, const hkpPhys
     system->m_phantoms = kOther.m_phantoms;
     system->m_constraints = kOther.m_constraints;
     system->m_actions = kOther.m_actions;
-    system->m_name.UpdateState_00cb0c30(&kOther.m_name);
+    system->m_name.CopyFrom_00cb0c30(&kOther.m_name);
     system->m_userData = kOther.m_userData;
     system->m_active = kOther.m_active;
 }
@@ -430,7 +434,7 @@ void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 class hkShapeD064
 {
   public:
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 
 class hkOwnerD064
@@ -442,78 +446,78 @@ class hkOwnerD064
     void hkpPhysicsSystem_addPhantom(hkShapeD064* p);
 };
 
-// If shape is non-null, calls shape->FUN_00c90510() and appends it to m_shapes via AddBack.
+// If shape is non-null, calls shape->hkReferencedObject_addReference() and appends it to m_shapes via AddBack.
 // @fnv 0x00d064f0
-// src: HAVOK_LIB 0x00d064f0
+// src: XBOX_RETAIL_PDB 0x00d064f0
 // pdb: hkpPhysicsSystem::addPhantom | hkpPhysicsSystem.obj | retail, upstream name already matches, high
 // pdb params: p
 void hkOwnerD064::hkpPhysicsSystem_addPhantom(hkShapeD064* p)
 {
     if (p)
     {
-        p->FUN_00c90510();
+        p->hkReferencedObject_addReference();
         appendPhysicsArray(m_shapes, p);
     }
 }
 
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
-class hkShapeXd06540
+class hkReferencedObject_hkShapeX
 {
   public:
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 
-class hkOwnerXd06540
+class hkpPhysicsSystem_hkOwnerX
 {
   public:
     int unk00[5];
-    hkArray<hkShapeXd06540*> m_shapes;
+    hkArray<hkReferencedObject_hkShapeX*> m_shapes;
 
-    void hkpPhysicsSystem_addConstraint(hkShapeXd06540* shape);
+    void hkpPhysicsSystem_addConstraint(hkReferencedObject_hkShapeX* shape);
 };
 
-// If shape is non-null, calls shape->FUN_00c90510() and appends shape to m_shapes via AddBack.
+// If shape is non-null, calls shape->hkReferencedObject_addReference() and appends shape to m_shapes via AddBack.
 // @fnv 0x00d06540
-// src: HAVOK_LIB 0x00d06540
+// src: XBOX_RETAIL_PDB 0x00d06540
 // pdb: hkpPhysicsSystem::addConstraint | hkpPhysicsSystem.obj | retail, upstream name already matches, high
 // pdb params: c
-void hkOwnerXd06540::hkpPhysicsSystem_addConstraint(hkShapeXd06540* shape)
+void hkpPhysicsSystem_hkOwnerX::hkpPhysicsSystem_addConstraint(hkReferencedObject_hkShapeX* shape)
 {
     if (shape)
     {
-        shape->FUN_00c90510();
+        shape->hkReferencedObject_addReference();
         appendPhysicsArray(m_shapes, shape);
     }
 }
 
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
-class hkShapeXd06590
+class addAction_hkShapeX
 {
   public:
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 
-class hkOwnerXd06590
+class addAction_hkOwnerX
 {
   public:
     int unk00[8];
-    hkArray<hkShapeXd06590*> m_shapes;
+    hkArray<addAction_hkShapeX*> m_shapes;
 
-    void hkpPhysicsSystem_addAction(hkShapeXd06590* a);
+    void hkpPhysicsSystem_addAction(addAction_hkShapeX* a);
 };
 
-// If shape is non-null, calls shape->FUN_00c90510() and appends it to m_shapes via AddBack.
+// If shape is non-null, calls shape->hkReferencedObject_addReference() and appends it to m_shapes via AddBack.
 // @fnv 0x00d06590
-// src: HAVOK_LIB 0x00d06590
+// src: XBOX_RETAIL_PDB 0x00d06590
 // pdb: hkpPhysicsSystem::addAction | hkpPhysicsSystem.obj | retail, upstream name already matches, high
 // pdb params: a
-void hkOwnerXd06590::hkpPhysicsSystem_addAction(hkShapeXd06590* a)
+void addAction_hkOwnerX::hkpPhysicsSystem_addAction(addAction_hkShapeX* a)
 {
     if (a)
     {
-        a->FUN_00c90510();
+        a->hkReferencedObject_addReference();
         appendPhysicsArray(m_shapes, a);
     }
 }
@@ -546,10 +550,10 @@ __declspec(align(16)) struct AlignedTransform
         m_vTranslation = o.m_vTranslation;
     }
 
-    void ProcessTransformedMatrixCopy_00cb23e0(const hkTransform* other);
+    void hkTransform_setMulEq(const hkTransform* other);
 };
 
-struct FUN_00ca8890_Class
+struct hkpRigidBody_View
 {
     int unk00, unk04, unk08, unk0C;
     int unk10, unk14, unk18, unk1C;
@@ -571,7 +575,7 @@ struct FUN_00ca8890_Class
     void hkpRigidBody_setTransform(const AlignedTransform* transform);
 };
 
-struct FUN_00cf30f0_Class
+struct ApplyTransformToWorldConstraint_Class
 {
     void ApplyTransformToWorldConstraint(const hkTransform* t);
 };
@@ -607,12 +611,12 @@ void PhysicsSystemWrapper::hkpPhysicsSystem_transform(const hkTransform* transfo
 
         AlignedTransform t2 = t1;
 
-        t2.ProcessTransformedMatrixCopy_00cb23e0(&((FUN_00ca8890_Class*)m_rigidBodies.m_data[i])->m_kMotionTransform);
-        ((FUN_00ca8890_Class*)m_rigidBodies.m_data[i])->hkpRigidBody_setTransform(&t2);
+        t2.hkTransform_setMulEq(&((hkpRigidBody_View*)m_rigidBodies.m_data[i])->m_kMotionTransform);
+        ((hkpRigidBody_View*)m_rigidBodies.m_data[i])->hkpRigidBody_setTransform(&t2);
     }
     for (int i = 0; i < m_constraints.m_iElementCount; ++i)
     {
-        ((FUN_00cf30f0_Class*)m_constraints.m_data[i])->ApplyTransformToWorldConstraint(transformation);
+        ((ApplyTransformToWorldConstraint_Class*)m_constraints.m_data[i])->ApplyTransformToWorldConstraint(transformation);
     }
     for (int i = 0; i < m_phantoms.m_iElementCount; ++i)
     {
@@ -622,7 +626,7 @@ void PhysicsSystemWrapper::hkpPhysicsSystem_transform(const hkTransform* transfo
 
 struct ReferenceBody
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct BodyCollection
 {
@@ -632,14 +636,14 @@ struct BodyCollection
     unsigned int capacityFlags;
     void hkpPhysicsSystem_removeRigidBody(unsigned int i);
 };
-// Calls FUN_00c905b0 on the element at index, decrements count, and shifts the last element into the slot if index is not the last.
+// Calls hkReferencedObject_removeReference on the element at index, decrements count, and shifts the last element into the slot if index is not the last.
 // @fnv 0x00d06130
-// src: HAVOK_LIB 0x00d06130
+// src: XBOX_RETAIL_PDB 0x00d06130
 // pdb: hkpPhysicsSystem::removeRigidBody | hkpPhysicsSystem.obj | retail, upstream name already matches, high
 // pdb params: i
 void BodyCollection::hkpPhysicsSystem_removeRigidBody(unsigned int i)
 {
-    data[i]->FUN_00c905b0();
+    data[i]->hkReferencedObject_removeReference();
     --count;
     if (count != i)
     {
@@ -652,7 +656,7 @@ void BodyCollection::hkpPhysicsSystem_removeRigidBody(unsigned int i)
 
 struct hkRefD061
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct OwnerD061
 {
@@ -662,14 +666,14 @@ struct OwnerD061
     unsigned int capacityFlags3;
     void hkpPhysicsSystem_removePhantom(int i);
 };
-// Calls FUN_00c905b0 on refs3[index], decrements count3, and moves the last element into the slot if index is not the last.
+// Calls hkReferencedObject_removeReference on refs3[index], decrements count3, and moves the last element into the slot if index is not the last.
 // @fnv 0x00d06170
-// src: HAVOK_LIB 0x00d06170
+// src: XBOX_RETAIL_PDB 0x00d06170
 // pdb: hkpPhysicsSystem::removePhantom | hkpPhysicsSystem.obj | retail, upstream name already matches, high
 // pdb params: i
 void OwnerD061::hkpPhysicsSystem_removePhantom(int i)
 {
-    refs3[i]->FUN_00c905b0();
+    refs3[i]->hkReferencedObject_removeReference();
     --count3;
     if (count3 != i)
     {
@@ -682,7 +686,7 @@ void OwnerD061::hkpPhysicsSystem_removePhantom(int i)
 
 struct RefObj
 {
-    void __thiscall FUN_00c905b0();
+    void __thiscall hkReferencedObject_removeReference();
 };
 
 inline void memCpy4_d061(void* dst, const void* src, int nbytes)
@@ -691,7 +695,7 @@ inline void memCpy4_d061(void* dst, const void* src, int nbytes)
         *(unsigned int*)((char*)dst + i) = *(const unsigned int*)((const char*)src + i);
 }
 
-struct FUN_00d061b0_Class
+struct removeConstraint_Class
 {
     void* vftable;
     int unk04, unk08, unk0C, unk10;
@@ -699,24 +703,24 @@ struct FUN_00d061b0_Class
     void hkpPhysicsSystem_removeConstraint(int i);
 };
 
-// Calls FUN_00c905b0 on m_refs[index], then removes that entry from m_refs.
+// Calls hkReferencedObject_removeReference on m_refs[index], then removes that entry from m_refs.
 // @fnv 0x00d061b0
-// src: HAVOK_LIB 0x00d061b0
+// src: XBOX_RETAIL_PDB 0x00d061b0
 // pdb: hkpPhysicsSystem::removeConstraint | hkpPhysicsSystem.obj | retail, upstream name already matches, high
 // pdb params: i
-void FUN_00d061b0_Class::hkpPhysicsSystem_removeConstraint(int i)
+void removeConstraint_Class::hkpPhysicsSystem_removeConstraint(int i)
 {
-    m_refs[i]->FUN_00c905b0();
+    m_refs[i]->hkReferencedObject_removeReference();
     m_refs.removeAt(i);
 }
 
-namespace fnv_00d061f0 {
+namespace fnv_removeAction {
 struct RefObj
 {
-    void __thiscall FUN_00c905b0();
+    void __thiscall hkReferencedObject_removeReference();
 };
 
-struct FUN_00d061f0_Class
+struct removeAction_Class
 {
     void* vftable;
     int unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
@@ -724,20 +728,20 @@ struct FUN_00d061f0_Class
     void hkpPhysicsSystem_removeAction(int i);
 };
 
-// Calls FUN_00c905b0 on the RefObj at index, then removes that entry from m_refs.
+// Calls hkReferencedObject_removeReference on the RefObj at index, then removes that entry from m_refs.
 // @fnv 0x00d061f0
-// src: HAVOK_LIB 0x00d061f0
+// src: XBOX_RETAIL_PDB 0x00d061f0
 // pdb: hkpPhysicsSystem::removeAction | hkpPhysicsSystem.obj | retail, upstream name already matches, high
 // pdb params: i
-void FUN_00d061f0_Class::hkpPhysicsSystem_removeAction(int i)
+void removeAction_Class::hkpPhysicsSystem_removeAction(int i)
 {
-    m_refs[i]->FUN_00c905b0();
+    m_refs[i]->hkReferencedObject_removeReference();
     m_refs.removeAt(i);
 }
-}  // namespace fnv_00d061f0
+}  // namespace fnv_removeAction
 
-extern float DAT_0104da48;
-extern __m128 DAT_011b1bd0;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern __m128 magicQuad;
 
 struct __declspec(align(16)) TerrainVec
 {
@@ -808,7 +812,7 @@ __forceinline void encodePoint(const TerrainVec& point, const TerrainVec& offset
     value.add(point, offset);
     value.q = _mm_mul_ps(value.q, _mm_load_ps((const float*)&scale));
     TerrainVec bias;
-    bias.q = DAT_011b1bd0;
+    bias.q = magicQuad;
     value.add(bias);
     union Packed
     {
@@ -868,13 +872,14 @@ struct TerrainShape : TerrainBase
 };
 // For each input sphere, computes terrain height and normal at its grid position, then stores the signed distance to the sphere in the output vector.
 // @fnv 0x00cb01f0
+// src: XBOX_RETAIL_PDB 0x00cb01f0
 // pdb: hkBSHeightFieldShape::collideSpheres | bhkTriSampledHeightFieldBvTreeShape.obj | retail, object-file gap fill, high
 // pdb params: arInput, apOutputArray
 void TerrainShape::EvaluateSpheres(const TerrainInput& arInput, TerrainVec* apOutputArray) const
 {
     const TerrainVec* sphere = arInput.spheres;
     TerrainVec fallback;
-    fallback.set(0.0f, 1.0f, 0.0f, DAT_0104da48);
+    fallback.set(0.0f, 1.0f, 0.0f, g_D2E9B0MaxDistance_0104da48);
     for (int remaining = arInput.count - 1; remaining >= 0; ++apOutputArray, ++sphere, --remaining)
     {
         *apOutputArray = fallback;
@@ -966,7 +971,7 @@ void TerrainShape::EvaluateSpheres(const TerrainInput& arInput, TerrainVec* apOu
     }
 }
 
-namespace fnv_00d06720 {
+namespace fnv_clone {
 #include <intrin.h>
 
 class hkMemoryAllocatorD
@@ -1057,7 +1062,7 @@ class hkpConstraintInstanceD : public hkReferencedObjectD
         return m_pEntityB;
     }
     hkBoolD isConstrainedToWorld() const throw();
-    hkpConstraintInstanceD* clone_00cf3fa0(hkpRigidBodyD* newEntityA, hkpRigidBodyD* newEntityB, int mode) const throw();
+    hkpConstraintInstanceD* hkpConstraintInstance_clone(hkpRigidBodyD* newEntityA, hkpRigidBodyD* newEntityB, int mode) const throw();
 
     void* m_pOwnerObject;
     void* m_data;
@@ -1079,11 +1084,11 @@ class hkpActionD : public hkReferencedObjectD
                               const hkArray<hkpPhantomD*>& kNewPhantoms) const throw();
 };
 
-class FUN_00d065e0 : public hkReferencedObjectD
+class hkpPhysicsSystem_View : public hkReferencedObjectD
 {
   public:
-    FUN_00d065e0() throw();
-    FUN_00d065e0* hkpPhysicsSystem_clone() const throw();
+    hkpPhysicsSystem_View() throw();
+    hkpPhysicsSystem_View* hkpPhysicsSystem_clone() const throw();
 
     hkArray<hkpRigidBodyD*> m_ppRigidBodies;
     hkArray<hkpConstraintInstanceD*> m_ppConstraints;
@@ -1095,14 +1100,14 @@ class FUN_00d065e0 : public hkReferencedObjectD
 };
 
 // @fnv 0x00d06720
-// src: HAVOK_LIB 0x00d06720
+// src: XBOX_RETAIL_PDB 0x00d06720
 // pdb: hkpPhysicsSystem::clone | hkpPhysicsSystem.obj | retail, upstream name already matches, high
 // pdb locals: newSystem, assertBuf, ostr, i, newRBs, actionPhantoms, actionEntities, newPhantoms
-FUN_00d065e0* FUN_00d065e0::hkpPhysicsSystem_clone() const throw()
+hkpPhysicsSystem_View* hkpPhysicsSystem_View::hkpPhysicsSystem_clone() const throw()
 {
-    FUN_00d065e0* newSystem = new FUN_00d065e0();
+    hkpPhysicsSystem_View* newSystem = new hkpPhysicsSystem_View();
 
-    newSystem->m_name.UpdateState_00cb0c30(&m_name);
+    newSystem->m_name.CopyFrom_00cb0c30(&m_name);
     newSystem->m_ulUserData = m_ulUserData;
     newSystem->m_bSlotEnabled = m_bSlotEnabled;
 
@@ -1130,7 +1135,7 @@ FUN_00d065e0* FUN_00d065e0::hkpPhysicsSystem_clone() const throw()
             constraint->isConstrainedToWorld()
                 ? 0
                 : newSystem->m_ppRigidBodies[m_ppRigidBodies.indexOf(constraint->getRigidBodyB())];
-        newSystem->m_ppConstraints[i] = constraint->clone_00cf3fa0(pNewRigidBodyA, pNewRigidBodyB, 0);
+        newSystem->m_ppConstraints[i] = constraint->hkpConstraintInstance_clone(pNewRigidBodyA, pNewRigidBodyB, 0);
     }
 
     for (i = 0; i < m_ppActions.GetLogicalSize(); i++)
@@ -1175,4 +1180,4 @@ FUN_00d065e0* FUN_00d065e0::hkpPhysicsSystem_clone() const throw()
 
     return newSystem;
 }
-}  // namespace fnv_00d06720
+}  // namespace fnv_clone

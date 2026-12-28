@@ -19,9 +19,9 @@ class CameraPathManager
     NiFormArray* GetPathArray();
     void AddCameraPath(BGSCameraPath*);
 };
-extern CameraPathManager* DAT_011ca700;
+extern CameraPathManager* xpCamMgr;
 BGSCameraPath* __cdecl GetTextureResourcePath();
-class FUN_005a71d0
+class TwoValues
 {
   public:
     unsigned int parent, previous;

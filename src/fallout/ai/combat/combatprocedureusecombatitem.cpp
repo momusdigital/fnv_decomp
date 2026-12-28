@@ -14,13 +14,14 @@ CombatProcedure::COMBAT_PROCEDURES CombatProcedureUseCombatItem::GetProcedureTyp
     return USE_COMBAT_ITEM;
 }
 
-extern void* DAT_0109214c;
+extern void* CombatProcedureUseCombatItem_vtable;
 
 // @fnv 0x009daa90
+// src: XBOX_DEBUG_PDB 0x009daa90
 // pdb: CombatProcedureUseCombatItem::~CombatProcedureUseCombatItem | CombatProcedureUseCombatItem.obj | debug, object-file gap fill, medium
 void CombatProcedureUseCombatItem::SetVtableAndInit()
 {
-    *reinterpret_cast<void**>(this) = &DAT_0109214c;
+    *reinterpret_cast<void**>(this) = &CombatProcedureUseCombatItem_vtable;
     CombatProcedure::~CombatProcedure();
 }
 
@@ -37,6 +38,7 @@ void* CombatProcedureUseCombatItem::DestroyIfFlagged(unsigned int flags)
 
 // Calls the base constructor, installs the vtable, stores apItem in pItem and clears the flag.
 // @fnv 0x009daa10
+// src: XBOX_DEBUG_PDB 0x009daa10
 // pdb: CombatProcedureUseCombatItem::CombatProcedureUseCombatItem | CombatProcedureUseCombatItem.obj | debug, upstream name already matches, high
 // pdb params: apItem
 CombatProcedureUseCombatItem::CombatProcedureUseCombatItem(TESBoundObject* apItem)
@@ -45,15 +47,15 @@ CombatProcedureUseCombatItem::CombatProcedureUseCombatItem(TESBoundObject* apIte
     bAnimating = 0;
 }
 
-TESForm* __cdecl _ref_004839c0(unsigned int aiID);
+TESForm* __cdecl GetFormByNumericID_004839c0(unsigned int aiID);
 // @fnv 0x009dac80
-// src: XBOX_PDB 0x009dac80
+// src: XBOX_RETAIL_PDB 0x009dac80
 // pdb: CombatProcedureUseCombatItem::LoadGame | CombatProcedureUseCombatItem.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void CombatProcedureUseCombatItem::LoadGame_009dac80(BGSLoadFormBuffer* apLoadGameBuffer)
+void CombatProcedureUseCombatItem::CombatProcedureUseCombatItem_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatProcedure::LoadGame(apLoadGameBuffer);
-    pItem = dynamic_cast<TESBoundObject*>(_ref_004839c0(apLoadGameBuffer->ReadFormIdentifier()));
+    pItem = dynamic_cast<TESBoundObject*>(GetFormByNumericID_004839c0(apLoadGameBuffer->ReadFormIdentifier()));
     apLoadGameBuffer->ReadTypedData(static_cast<void*>(&bAnimating), 1u);
 }
 
@@ -74,6 +76,7 @@ struct CombatItemDebugOutput
 
 // If the flag is set, prints "ANIMATING"; if pItem is set, prints the item's name (or a fallback) and its id via the object's print method.
 // @fnv 0x009dabd0
+// src: XBOX_RETAIL_PDB 0x009dabd0
 // pdb: CombatProcedureUseCombatItem::DisplayDebugText | CombatProcedureUseCombatItem.obj | retail, string-set bridge, high
 // pdb params: apDebugText, aeLocation, aeJustify
 void CombatProcedureUseCombatItem::PrintDebugInfo(CombatItemDebugOutput* apDebugText, unsigned int aeLocation, unsigned int aeJustify)
@@ -86,7 +89,7 @@ void CombatProcedureUseCombatItem::PrintDebugInfo(CombatItemDebugOutput* apDebug
     {
         apDebugText->v05(aeLocation, aeJustify, "Item: '%s' (%08X)",
                       (this->pItem->GetFormEditorIDLength() != 0) ? this->pItem->GetName() : TESFullName_GetFullName(this->pItem),
-                      this->pItem->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                      this->pItem->GetFormID_0084e3a0_2());
     }
 }
 
@@ -95,7 +98,7 @@ struct UCIWeapon : TESBoundObject
 };
 struct UCICombatProcess
 {
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
     void FindSpecialIdletoPlay(struct UCIActor* apActor, TESBoundObject* apObject, int apRef);
 };
 struct UCIAmmo
@@ -227,7 +230,7 @@ struct UCIActor
     virtual void v1DC();
     virtual void v1E0();
     virtual UCIAmmo* GetAmmo();
-    UCICombatProcess* FUN_008d8520();
+    UCICombatProcess* BSShaderNoLightingProperty_GetBaseTexture();
     void EquipItemWithCaster(UCIWeapon* apPotion, int pextra, int abNow);
 };
 struct UCICombatState
@@ -243,6 +246,7 @@ void __cdecl FNV_Warning(const char* apFormat, ...);
 
 // Checks the actor's combat process and ammo, then applies the combat item to the actor and combat state based on its form type.
 // @fnv 0x009daab0
+// src: XBOX_RETAIL_PDB 0x009daab0
 // pdb: CombatProcedureUseCombatItem::Update | CombatProcedureUseCombatItem.obj | retail, string-set bridge, high
 // pdb locals: pcombatState, pattacker, panim, phighProcess, ppotion
 void CombatProcedureUseCombatItem::UpdateCombatItemUse()
@@ -253,14 +257,14 @@ void CombatProcedureUseCombatItem::UpdateCombatItemUse()
 
     pActor2 = CombatProcedure_GetAttacker();
     pState2 = reinterpret_cast<UCIController*>(pCombatController)->CombatController_GetCombatState();
-    if (!pActor2->FUN_008d8520()->FUN_0045cd60())
+    if (!pActor2->BSShaderNoLightingProperty_GetBaseTexture()->GetNext_0045cd60())
     {
         pAmmo = pActor2->GetAmmo();
         if (pAmmo && (!pAmmo->Animation_SpecialIdleDonePlaying() || pAmmo->HasIdleForm(0)))
             return;
         if (!bAnimating)
         {
-            UCICombatProcess* pProcess = pActor2->FUN_008d8520();
+            UCICombatProcess* pProcess = pActor2->BSShaderNoLightingProperty_GetBaseTexture();
             pProcess->FindSpecialIdletoPlay(pActor2, pItem, 0);
             bAnimating = true;
             return;
@@ -268,7 +272,7 @@ void CombatProcedureUseCombatItem::UpdateCombatItemUse()
     }
 
     pState2->CombatState_UsedCombatItem(pItem);
-    switch (pItem->TESForm::FUN_00401170())
+    switch (pItem->TESForm::GetFormType_00401170())
     {
     case 0x2f: {
         UCIWeapon* pWeapon = static_cast<UCIWeapon*>(pItem);

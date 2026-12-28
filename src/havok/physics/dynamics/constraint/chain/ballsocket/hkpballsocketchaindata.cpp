@@ -12,7 +12,7 @@
 #include "../../../../../../../include/hkMemoryRouter.h"
 // The original SIMD union has no byte-array member; the CRT union adds /GS code at 0x00d53e80.
 #define _INCLUDED_MM2
-// Exe 0x00d53e80 FUN_00d53e80: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d53e80 buildJacobian: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -107,7 +107,7 @@ public:
     void GetConstraintSizeInfo(bool enabled, ChainRuntimeInfo* info);
     void addConstraintInfoInBodySpace(const LocalM128& pivotInA, const LocalM128& pivotInB);
     hkpBallSocketChainData* DestroyAndFree(unsigned int flags) throw();
-    void buildJacobian_00d53e80(const PortQuery& inChain, QueryResultSchema& out);
+    void buildJacobian(const PortQuery& inChain, QueryResultSchema& out);
 };
 
 // @fnv 0x00d53cf0
@@ -142,15 +142,16 @@ void hkpBallSocketChainData::InitChainData(char* out)
     *(int*)(out + 0xc) = iTripleCount;
 }
 
-extern int g_target_00d53c90;
+extern int GetBallSocketChainClassTypeAddress;
 // @fnv 0x00d53c90
 // src: GUESS 0x00d53c90 (confidence: low)
-void* hkpBallSocketChainData_GetTarget00d53c90Address()
+void* hkpBallSocketChainData_GetTargetGetBallSocketChainClassTypeAddressAddress()
 {
-    return &g_target_00d53c90;
+    return &GetBallSocketChainClassTypeAddress;
 }
 
 // @fnv 0x00d53d90
+// src: XBOX_RETAIL_PDB 0x00d53d90
 // pdb: hkpBallSocketChainData::hkpBallSocketChainData | hkpBallSocketChainData.obj | retail, object-file gap fill, high
 hkpBallSocketChainData::hkpBallSocketChainData()
 {
@@ -162,6 +163,7 @@ hkpBallSocketChainData::hkpBallSocketChainData()
 }
 
 // @fnv 0x00d53df0
+// src: XBOX_RETAIL_PDB 0x00d53df0
 // pdb: hkpBallSocketChainData::hkpBallSocketChainData | hkpBallSocketChainData.obj | retail, object-file gap fill, high
 hkpBallSocketChainData::hkpBallSocketChainData(FinishingFlag f)
     : hkpConstraintChainData(f), m_atoms(f), m_infos(f)
@@ -171,6 +173,7 @@ hkpBallSocketChainData::hkpBallSocketChainData(FinishingFlag f)
 }
 
 // @fnv 0x00d53e30
+// src: XBOX_RETAIL_PDB 0x00d53e30
 // pdb: hkpBallSocketChainData::~hkpBallSocketChainData | hkpBallSocketChainData.obj | retail, upstream name already matches, high
 __declspec(noinline) hkpBallSocketChainData::~hkpBallSocketChainData() throw()
 {
@@ -186,7 +189,7 @@ hkpBallSocketChainData* hkpBallSocketChainData::DestroyAndFree(unsigned int flag
     return this;
 }
 
-namespace fnv_00d549d0 {
+namespace fnv_ClearArrays {
 struct Elem
 {
     int a, b;
@@ -231,7 +234,7 @@ void DummyClass::ClearArrays()
     data1 = 0;
     cap1 = 0x80000000;
 }
-}  // namespace fnv_00d549d0
+}  // namespace fnv_ClearArrays
 
 void ResizeAudioStream(void* mem, void* array, int sizeElem);
 
@@ -408,11 +411,11 @@ extern "C"
 }
 // Iterates a rigid-body constraint chain, computing transformed pivot positions and accumulating query results into the output schema.
 // @fnv 0x00d53e80
-// src: XBOX_PDB 0x00d53e80
+// src: XBOX_RETAIL_PDB 0x00d53e80
 // pdb: hkpBallSocketChainData::buildJacobian | hkpBallSocketChainData.obj | retail, vtable slot, high
 // pdb params: inChain, out
 // pdb locals: newIn, accumulators, numConstraints, entities, baseAccum, assertBuf, ostr, posA, posB
-void hkpBallSocketChainData::buildJacobian_00d53e80(const PortQuery& inChain, QueryResultSchema& out)
+void hkpBallSocketChainData::buildJacobian(const PortQuery& inChain, QueryResultSchema& out)
 {
     void* solver = inChain.m_pByteBuffer.val();
     AppendEventRecord(&inChain, &out, solver, 8);

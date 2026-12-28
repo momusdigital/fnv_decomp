@@ -8,30 +8,30 @@
 
 int __stdcall InitIntToZero(int, int* piValue);
 void __stdcall CopyFivePointers(const void* apSource, void* apUnused1, void* apUnused2, void* apUnused3, void* apDest);
-struct S_00d54cd0_Base
+struct hkpMoppUtility_Base
 {
     void* vtbl;
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 };
-struct S_00d54cd0_All : S_00d54cd0_Base
+struct hkpMoppUtility_All : hkpMoppUtility_Base
 {
     void* m_data;
     int m_iElementCount;
     int m_cap;
     void* unk14;
     int unk18;
-    S_00d54cd0_All(void* shapeArray) throw();
-    ~S_00d54cd0_All() throw();
+    hkpMoppUtility_All(void* shapeArray) throw();
+    ~hkpMoppUtility_All() throw();
 };
-struct S_00d54cd0_Closest : S_00d54cd0_Base
+struct hkpMoppUtility_Closest : hkpMoppUtility_Base
 {
     void* unk8;
     int unkC;
-    S_00d54cd0_Closest(void* shapeArray) throw();
-    ~S_00d54cd0_Closest() throw();
+    hkpMoppUtility_Closest(void* shapeArray) throw();
+    ~hkpMoppUtility_Closest() throw();
 };
-struct S_00d54cd0_Input
+struct hkpMoppUtility_Input
 {
     int unk0;
     int unk4;
@@ -46,7 +46,7 @@ struct S_00d54cd0_Input
     char unk1F;
     char unk20;
 };
-struct S_00d54cd0_Result
+struct hkpMoppUtility_Result
 {
     int unk0;
     int unk4;
@@ -61,8 +61,8 @@ struct S_00d54cd0_Result
     int unk28;
     bool unk2C;
 };
-S_00d54cd0_Result* hkpMoppUtility_buildCodeInternal(S_00d54cd0_Base* mediator, void* shapeContainer, S_00d54cd0_Input* moppInput, void* reindexInfo) throw();
-S_00d54cd0_Result* hkpMoppUtility_buildCode(void* shapeContainer, S_00d54cd0_Input* moppInput, void* reindexInfo);
+hkpMoppUtility_Result* hkpMoppUtility_buildCodeInternal(hkpMoppUtility_Base* mediator, void* shapeContainer, hkpMoppUtility_Input* moppInput, void* reindexInfo) throw();
+hkpMoppUtility_Result* hkpMoppUtility_buildCode(void* shapeContainer, hkpMoppUtility_Input* moppInput, void* reindexInfo);
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 struct Record
 {
@@ -120,12 +120,12 @@ struct RecordBase
     virtual ~RecordBase() throw()
     {}
 };
-struct FUN_00dd5d90 : RecordBase
+struct hkpMoppCachedShapeMediator_View : RecordBase
 {
     RecordArray m_kArray;
     int m_iExtra;
 
-    virtual ~FUN_00dd5d90() throw();
+    virtual ~hkpMoppCachedShapeMediator_View() throw();
 };
 struct Item
 {
@@ -145,7 +145,7 @@ struct Mgr
     virtual void v10();
     virtual Item* v14(int, int*);
 };
-class FUN_00dd5cd0_cls
+class setSplittingPlaneDirections_Class
 {
   public:
     int unk00;
@@ -182,17 +182,17 @@ struct DD5D50Source
     virtual void unk00();
     virtual int getCount();
 };
-class FUN_00dd5d50 : public DD5D50ReferencedObject
+class hkpMoppCachedShapeMediator : public DD5D50ReferencedObject
 {
   public:
-    FUN_00dd5d50(DD5D50Source* shapeArray);
+    hkpMoppCachedShapeMediator(DD5D50Source* shapeArray);
     virtual void unk00();
 
     DD5D50Array m_items;
     DD5D50Source* m_pObservedSource;
     int m_uiItemCount;
 };
-struct FUN_00dd5660_cls
+struct GetFieldAt18_Class
 {
     int unk00;
     int unk04;
@@ -201,10 +201,10 @@ struct FUN_00dd5660_cls
     int unk10;
     int unk14;
     int unk18;
-    int GetUnk18_00dd5660();
+    int GetFieldAt18();
 };
 void __cdecl ResizeAudioStream(hkMemoryAllocator* mem, void* array, int sizeElem);
-struct Src_00dd5b00
+struct hkpMoppCachedShapeMediator_Src
 {
     virtual void v00();
     virtual void v04();
@@ -220,36 +220,36 @@ struct Src_00dd5b00
     virtual int v2c();
     virtual void v30(void* apDst);
 };
-struct Range_00dd5b00
+struct hkpMoppCachedShapeMediator_Range
 {
     float m_fLo;
     float m_fHi;
 };
-struct Entry_00dd5b00
+struct hkpMoppCachedShapeMediator_Entry
 {
     int m_iOwnerObjectOffset;
-    Range_00dd5b00 m_ranges[13];
+    hkpMoppCachedShapeMediator_Range m_ranges[13];
 };
-struct Item_00dd5b00
+struct hkpMoppCachedShapeMediator_Item
 {
     Vec4 m_kAxisEndPoints;
     Vec4 m_extra;
 };
-struct Vec_00dd5b00
+struct hkpMoppCachedShapeMediator_Vec
 {
-    Entry_00dd5b00* m_pData;
+    hkpMoppCachedShapeMediator_Entry* m_pData;
     int m_iArrayLength;
     unsigned int m_uCapFlags;
 };
-struct Obj_00dd5b00
+struct addConvexShape_Class
 {
     int unk00;
     int unk04;
-    Vec_00dd5b00 m_kNode;
+    hkpMoppCachedShapeMediator_Vec m_kNode;
 
-    void hkpMoppCachedShapeMediator_addConvexShape(Src_00dd5b00* convexShape, int key, Item_00dd5b00* directions, int numDirections);
+    void hkpMoppCachedShapeMediator_addConvexShape(hkpMoppCachedShapeMediator_Src* convexShape, int key, hkpMoppCachedShapeMediator_Item* directions, int numDirections);
 };
-inline float Dot3_00dd5b00(const __m128& a, const __m128& b)
+inline float addConvexShape(const __m128& a, const __m128& b)
 {
     __m128 m = _mm_mul_ps(a, b);
     __m128 y = _mm_shuffle_ps(m, m, 0x55);
@@ -260,17 +260,17 @@ inline float Dot3_00dd5b00(const __m128& a, const __m128& b)
     _mm_store_ss(&f, s);
     return f;
 }
-struct FUN_00dd5de0
+struct hkBaseObject
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00dd5de0();
-    virtual ~FUN_00dd5de0();
+    hkBaseObject();
+    virtual ~hkBaseObject();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00dd5de0* b = static_cast<FUN_00dd5de0*>(p);
+        hkBaseObject* b = static_cast<hkBaseObject*>(p);
         reinterpret_cast<hkMemoryAllocator*>(hkMemoryRouter_getInstance()->m_heap)->bufFree(p, static_cast<int>(b->m_usMemSizeAndFlags));
     }
 };
@@ -299,11 +299,11 @@ struct Entry
 {
     int unk00;
     int index;
-    Range_00dd5b00 iv;
+    hkpMoppCachedShapeMediator_Range iv;
     int unk10;
 };
 
-struct IntervalSet : Obj_00dd5b00
+struct IntervalSet : addConvexShape_Class
 {
 
     void GetRange(const Entry& e, int axis, float& lo, float& hi) const
@@ -316,7 +316,7 @@ struct IntervalSet : Obj_00dd5b00
 };
 
 // @fnv 0x00dd5670
-// src: HAVOK_LIB 0x00dd5670
+// src: XBOX_RETAIL_PDB 0x00dd5670
 // pdb: hkpMoppCachedShapeMediator::projectPrimitives | hkpMoppCachedShapeMediator.obj | retail, upstream name already matches, high
 // pdb params: direction, directionIndex, primitives, numPrimitives, absMinOut, absMaxOut
 void IntervalSet::hkpMoppCachedShapeMediator_projectPrimitives(int direction, int directionIndex, Entry* primitives, int numPrimitives, float* absMinOut, float* absMaxOut)
@@ -349,12 +349,12 @@ struct Lst
     int a;
     Ent e[1];
 };
-struct CachedRangeMediator : Obj_00dd5b00
+struct CachedRangeMediator : addConvexShape_Class
 {
     void __thiscall hkpMoppCachedShapeMediator_findExtents(int direction, int directionIndex, Lst* primitives, int numPrimitives, float* absMinOut, float* absMaxOut);
 };
 // @fnv 0x00dd58d0
-// src: HAVOK_LIB 0x00dd58d0
+// src: XBOX_RETAIL_PDB 0x00dd58d0
 // pdb: hkpMoppCachedShapeMediator::findExtents | hkpMoppCachedShapeMediator.obj | retail, upstream name already matches, high
 // pdb params: direction, directionIndex, primitives, numPrimitives, absMinOut, absMaxOut
 void CachedRangeMediator::hkpMoppCachedShapeMediator_findExtents(int direction, int directionIndex, Lst* primitives, int numPrimitives, float* absMinOut, float* absMaxOut)

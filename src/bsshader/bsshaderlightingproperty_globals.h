@@ -2,7 +2,7 @@
 #define BSSHADERLIGHTINGPROPERTY_GLOBALS_H
 
 #include "../../include/RecursiveSpinLock.h"
-extern unsigned int DAT_011c5f84;
+extern unsigned int g_uiAlphaNodePoolUseCount;
 inline bool bsshaderlightingproperty_IsActive(ShadowSceneLight* light)
 {
     return light && *(unsigned short*)((char*)light + 0x110) != 0xff &&

@@ -29,7 +29,7 @@ inline const __m128& hkSimdReal::getQuad() const
 // to their real unit once identified.
 // src/havok/animation/animation/motion/default/hkadefaultanimatedreferenceframe.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/motion/default/hkadefaultanimatedreferenceframe.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00e41080_Obj
+struct GetUnk30_Class
 {
     int unk00;
     int unk04;
@@ -191,8 +191,8 @@ inline void hkVector4::setXYZW(const hkVector4& a, const hkVector4& b)
     m_vComponents = _mm_shuffle_ps(a.m_vComponents, high, 0xc4);
 }
 
-extern const hkVector4 DAT_010c71e0, DAT_010c7170;
-extern const hkVector4 DAT_010c4c10, DAT_010c4c00, DAT_010c44d0;
+extern const hkVector4 g_rotationOffset_010c71e0, g_rowMask_010c7170;
+extern const hkVector4 g_absMask_010c4c10, negateMask_010c4c00, negateMask_010c44d0;
 inline __m128 reciprocal(__m128 x)
 {
     __m128 r = _mm_rcp_ps(x);
@@ -201,22 +201,22 @@ inline __m128 reciprocal(__m128 x)
 inline void hkVector4::setReciprocal3(const hkVector4& a)
 {
     hkVector4 one;
-    one.getQuad() = DAT_010c7170.getQuad();
+    one.getQuad() = g_rowMask_010c7170.getQuad();
     hkVector4 joined;
     joined.setXYZW(a, one);
     m_vComponents = reciprocal(joined.m_vComponents);
 }
 inline void hkVector4::setXYZ0(const hkVector4& a)
 {
-    m_vComponents = _mm_and_ps(a, DAT_010c4c10.m_vComponents);
+    m_vComponents = _mm_and_ps(a, g_absMask_010c4c10.m_vComponents);
 }
 inline void hkVector4::setNeg4(const hkVector4& a)
 {
-    m_vComponents = _mm_xor_ps(a.m_vComponents, DAT_010c44d0.m_vComponents);
+    m_vComponents = _mm_xor_ps(a.m_vComponents, negateMask_010c44d0.m_vComponents);
 }
 inline void hkVector4::setNeg3(const hkVector4& a)
 {
-    m_vComponents = _mm_xor_ps(a.m_vComponents, DAT_010c4c00.m_vComponents);
+    m_vComponents = _mm_xor_ps(a.m_vComponents, negateMask_010c4c00.m_vComponents);
 }
 inline const hkVector4& hkQuaternion::getImag() const
 {
@@ -247,7 +247,7 @@ inline void hkQuaternion::setMul(const hkQuaternion& a, const hkQuaternion& b)
 __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& q, const hkVector4& direction)
 {
     hkVector4 half;
-    half.getQuad() = DAT_010c71e0.getQuad();
+    half.getQuad() = g_rotationOffset_010c71e0.getQuad();
     hkVector4 real;
     real.setBroadcast(q.getImag(), 3);
     hkVector4 factor;
@@ -266,7 +266,7 @@ __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& q, const h
 __forceinline void hkVector4::setRotatedInverseDir(const hkQuaternion& q, const hkVector4& direction)
 {
     hkVector4 half;
-    half.getQuad() = DAT_010c71e0.getQuad();
+    half.getQuad() = g_rotationOffset_010c71e0.getQuad();
     hkVector4 real;
     real.setBroadcast(q.getImag(), 3);
     hkVector4 factor;
@@ -294,15 +294,15 @@ struct AnimatedFrame
     void hkaDefaultAnimatedReferenceFrame_getDeltaReferenceFrame(float time, float nextTime, int loops, hkTransform& output) const;
 };
 
-extern __m128 DAT_010ec7f0;
+extern __m128 ones_010ec7f0;
 
 
 #include "../../../../../../include/hkQsTransform.h"
 
 
-struct S00e41100_LinearKeyTrack
+struct hkaDefaultAnimatedReferenceFrame_LinearKeyTrack
 {
-    virtual ~S00e41100_LinearKeyTrack();
+    virtual ~hkaDefaultAnimatedReferenceFrame_LinearKeyTrack();
     hkVector4 m_kAxisEndPoints;
     hkVector4 m_unk20;
     float m_fAnimationDuration;
@@ -314,11 +314,11 @@ struct S00e41100_LinearKeyTrack
 };
 
 // @fnv 0x00e41100
-// src: HAVOK_SRC 0x00e41100
+// src: XBOX_RETAIL_PDB 0x00e41100
 // pdb: hkaDefaultAnimatedReferenceFrame::getReferenceFrame | hkaDefaultAnimatedReferenceFrame.obj | retail, upstream name already matches, high
 // pdb params: time, motionOut
 // pdb locals: motionOut_v, delta
-void S00e41100_LinearKeyTrack::hkaDefaultAnimatedReferenceFrame_getReferenceFrame(float time, hkQsTransform& motionOut)
+void hkaDefaultAnimatedReferenceFrame_LinearKeyTrack::hkaDefaultAnimatedReferenceFrame_getReferenceFrame(float time, hkQsTransform& motionOut)
 {
     int last = m_numKeys - 1;
     float dt = m_fAnimationDuration / last;
@@ -343,7 +343,7 @@ void S00e41100_LinearKeyTrack::hkaDefaultAnimatedReferenceFrame_getReferenceFram
         hkVector4 b = m_keys[i + 1];
         __m128 t = _mm_load_ss(&f);
         t = _mm_shuffle_ps(t, t, 0);
-        v = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, t), a.getQuad()), _mm_mul_ps(b.getQuad(), t));
+        v = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, t), a.getQuad()), _mm_mul_ps(b.getQuad(), t));
     }
     motionOut.m_vTranslation.getQuad() = v;
     motionOut.m_rotation.hkQuaternion_setAxisAngle(m_kAxisEndPoints, v.m128_f32[3]);

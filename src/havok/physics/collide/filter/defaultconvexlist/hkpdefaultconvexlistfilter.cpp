@@ -4,7 +4,7 @@
 #include "havok/hkpDefaultConvexListFilter.h"
 
 // @fnv 0x00cf6dc0
-// src: HAVOK_LIB 0x00cf6dc0
+// src: XBOX_DEBUG_PDB 0x00cf6dc0
 // pdb: hkpDefaultConvexListFilter::getConvexListCollisionType | hkpDefaultConvexListFilter.obj | debug, upstream name already matches, high
 // pdb params: convexListBody, otherBody, input
 int __stdcall hkpDefaultConvexListFilter_getConvexListCollisionType(void* convexListBody, void* otherBody, void* input)

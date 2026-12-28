@@ -3,7 +3,7 @@
 // src/speedtree/treeengine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/speedtree/treeengine.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00b2bcf0_shell
+struct CTreeEngine_GetSize_Class
 {
     void CTreeEngine_GetSize(float* a, float* b);
 };
@@ -11,7 +11,7 @@ struct FUN_00b2bcf0_shell
 // Reads two floats at offsets 0x4c and 0x50 from this and writes them to the two output pointers.
 // @fnv 0x00b2bcf0
 // src: COMMUNITY 0x00b2bcf0
-void FUN_00b2bcf0_shell::CTreeEngine_GetSize(float* a, float* b)
+void CTreeEngine_GetSize_Class::CTreeEngine_GetSize(float* a, float* b)
 {
     *a = *(float*)((char*)this + 0x4c);
     *b = *(float*)((char*)this + 0x50);
@@ -20,38 +20,38 @@ void FUN_00b2bcf0_shell::CTreeEngine_GetSize(float* a, float* b)
 
 // @fnv 0x00b2bd20
 // src: COMMUNITY 0x00b2bd20
-void CTreeEngine::SetSize_00b2bd20(float afValue, float fVariance)
+void CTreeEngine::SetSize(float afValue, float fVariance)
 {
     *(float*)((char*)this + 0x4c) = afValue;
     *(float*)((char*)this + 0x50) = fVariance;
 }
 
-struct FUN_00b2bdc0_shell
+struct SetNearAndFarRange_Class
 {
-    void UpdateFields_00b2bdc0(float a, float b);
+    void SetNearAndFarRange(float a, float b);
 };
 
 // @fnv 0x00b2bdc0
-// src: GUESS 0x00b2bdc0 (confidence: low)
-void FUN_00b2bdc0_shell::UpdateFields_00b2bdc0(float afValue44, float afValue40)
+// src: GUESS 0x00b2bdc0 (confidence: medium)
+void SetNearAndFarRange_Class::SetNearAndFarRange(float afValue44, float afValue40)
 {
     *(float*)(this + 0x44) = afValue44;
     *(float*)(this + 0x40) = afValue40;
 }
 
 void __cdecl operator delete(void*);
-struct FUN_00b2ae60_shell
+struct DestroyIfFlagged_Class
 {
-    void __thiscall FUN_00b2ae90();
+    void __thiscall DestroyEmptyObject();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
 };
-// Calls FUN_00b2ae90, then deletes this when flags has bit 0 set, and returns this.
+// Calls DestroyEmptyObject, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x00b2ae60
 // pdb: CTreeEngine::`scalar deleting destructor' | TreeEngine.obj | retail, vtable slot, high
-void* __thiscall FUN_00b2ae60_shell::DestroyIfFlagged(unsigned int flags)
+void* __thiscall DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
     char stack[0x58];
-    FUN_00b2ae90();
+    DestroyEmptyObject();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -62,9 +62,9 @@ struct RandomNumberGenerator
     void Reseed(long);
     float GenerateRandomFloat(float, float);
 };
-extern float DAT_0108cb00;
-extern float _DAT_010162c0;
-struct FUN_00b2c0c0_shell
+extern float kFloat_1e06;
+extern float kFloat_2_010162c0_2;
+struct SetSeed_Class
 {
     void CTreeEngine_SetSeed(unsigned int nSeed);
 };
@@ -73,14 +73,14 @@ struct FUN_00b2c0c0_shell
 // pdb: CTreeEngine::SetSeed | TreeEngine.obj | retail, call graph (shared callers), high
 // pdb params: nSeed
 // pdb locals: c_nMaxSeed
-void FUN_00b2c0c0_shell::CTreeEngine_SetSeed(unsigned int nSeed)
+void SetSeed_Class::CTreeEngine_SetSeed(unsigned int nSeed)
 {
     if (nSeed == 0)
     {
         const int c_nMaxSeed = 1000000;
         ((RandomNumberGenerator*)((char*)this + 0x20))->Reseed(-1);
         *(unsigned int*)((char*)this + 0x48) = (unsigned int)(long)(((RandomNumberGenerator*)((char*)this + 0x20))
-                                                                        ->GenerateRandomFloat(2.0f, DAT_0108cb00));
+                                                                        ->GenerateRandomFloat(2.0f, kFloat_1e06));
     }
     else if (nSeed == 1)
     {
@@ -93,15 +93,15 @@ struct ElementIterator
 {
     int __thiscall GetNextElement();
 };
-struct FUN_00b2daf0_shell : CTreeEngine
+struct ParseFlareSeed_Class : CTreeEngine
 {
     void __thiscall CTreeEngine_ParseFlareSeed(ElementIterator* cFile);
 };
 // @fnv 0x00b2daf0
-// src: COMMUNITY 0x00b2daf0
+// src: XBOX_RETAIL_PDB 0x00b2daf0
 // pdb: CTreeEngine::ParseFlareSeed | TreeEngine.obj | retail, upstream name already matches, high
 // pdb params: cFile
-void __thiscall FUN_00b2daf0_shell::CTreeEngine_ParseFlareSeed(ElementIterator* cFile)
+void __thiscall ParseFlareSeed_Class::CTreeEngine_ParseFlareSeed(ElementIterator* cFile)
 {
     *(int*)((char*)this + 0x54) = cFile->GetNextElement();
 }
@@ -123,7 +123,7 @@ template <class C, class T, class A> class basic_string
 };
 }
 
-extern unsigned int DAT_010173f0;
+extern unsigned int npos_010173f0_2;
 
 struct NarrowString : std::basic_string<char, std::char_traits<char>, std::allocator<char> >
 {
@@ -131,6 +131,7 @@ struct NarrowString : std::basic_string<char, std::char_traits<char>, std::alloc
 };
 
 // @fnv 0x00b2b8d0
+// src: XBOX_RETAIL_PDB 0x00b2b8d0
 // pdb: CTreeEngine::SetBranchTexture | TreeEngine.obj | retail, call graph, medium
 // pdb params: strFilename
 NarrowString& NarrowString::AssignFromString(const NarrowString& aString)
@@ -138,20 +139,20 @@ NarrowString& NarrowString::AssignFromString(const NarrowString& aString)
     unsigned char unused[92];
 
     _Tidy(false, 0);
-    assign(aString, 0, DAT_010173f0);
+    assign(aString, 0, npos_010173f0_2);
     return *this;
 }
 
-struct FUN_00b04d40_Obj
+struct CVec3_View
 {
     float CVec3_Distance(int cVec);
 };
 
-extern FUN_00b04d40_Obj DAT_011f8e9c;
-extern double DAT_01012060;
-extern double DAT_01012070;
+extern CVec3_View g_fCameraPositionX;
+extern double _gModifierZero_01012060;
+extern double g_maxLen_01012070;
 
-struct FUN_00b2bd40_Obj
+struct GetNormalizedValue_Class
 {
     int unk00;
     int unk04;
@@ -175,21 +176,21 @@ struct FUN_00b2bd40_Obj
     float __thiscall GetNormalizedValue();
 };
 
-// Computes 1 - (v - unk44)/(unk40 - unk44) from DAT_011f8e9c.FUN_00b04d40, sets 1 or 0 past the two thresholds, stores it in unk14 and returns it.
+// Computes 1 - (v - unk44)/(unk40 - unk44) from g_fCameraPositionX.Distance, sets 1 or 0 past the two thresholds, stores it in unk14 and returns it.
 // @fnv 0x00b2bd40
-float __thiscall FUN_00b2bd40_Obj::GetNormalizedValue()
+float __thiscall GetNormalizedValue_Class::GetNormalizedValue()
 {
     float local;
     float fUnused;
-    float value = DAT_011f8e9c.CVec3_Distance((int)((char*)this + 4));
+    float value = g_fCameraPositionX.CVec3_Distance((int)((char*)this + 4));
 
     unk14 = 1.0f - (value - unk44) / (unk40 - unk44);
 
-    if (unk14 > DAT_01012070)
+    if (unk14 > g_maxLen_01012070)
     {
         unk14 = 1.0f;
     }
-    else if (unk14 < DAT_01012060)
+    else if (unk14 < _gModifierZero_01012060)
     {
         unk14 = 0.0f;
     }
@@ -197,9 +198,9 @@ float __thiscall FUN_00b2bd40_Obj::GetNormalizedValue()
     return unk14;
 }
 
-struct FUN_00b3d720_String
+struct SIdvLeafTexture_String
 {
-    void __thiscall fopen_0044a730(bool a, unsigned int b);
+    void __thiscall _Tidy_0044a730(bool a, unsigned int b);
     int unk00;
     int unk04;
     int unk08;
@@ -209,14 +210,14 @@ struct FUN_00b3d720_String
     int unk18;
 };
 
-struct FUN_00b3d720_Class
+struct SIdvLeafTexture
 {
     bool unk00;
     float unk04;
     float unk08;
     float unk0C;
     float unk10;
-    FUN_00b3d720_String unk14;
+    SIdvLeafTexture_String unk14;
     float unk30;
     float unk34;
     float unk38;
@@ -227,20 +228,20 @@ struct FUN_00b3d720_Class
     float unk4C;
     float unk50;
 
-    FUN_00b3d720_Class* __thiscall SIdvLeafTexture_SIdvLeafTexture();
+    SIdvLeafTexture* __thiscall SIdvLeafTexture_SIdvLeafTexture();
 };
 
-extern float DAT_01030ff0;
-extern float DAT_0101df44;
-extern float DAT_01016248;
-extern float DAT_010a587c;
-extern float DAT_01017b78;
+extern float kFloat_0p8_01030ff0;
+extern float kFloat_0p2_0101df44;
+extern float kFloat_0p5_01016248;
+extern float kFloat_0p12;
+extern float kFloat_10_01017b78;
 
-// Sets unk00 false, fills float triples at unk04, unk30, unk3C, unk48 from globals/constants, sets unk10, and calls FUN_0044a730(false, 0) on unk14.
+// Sets unk00 false, fills float triples at unk04, unk30, unk3C, unk48 from globals/constants, sets unk10, and calls _Tidy(false, 0) on unk14.
 // @fnv 0x00b3d720
-// src: XBOX_PDB 0x00b3d720
+// src: XBOX_RETAIL_PDB 0x00b3d720
 // pdb: SIdvLeafTexture::SIdvLeafTexture | TreeEngine.obj | retail, upstream name already matches, high
-FUN_00b3d720_Class* __thiscall FUN_00b3d720_Class::SIdvLeafTexture_SIdvLeafTexture()
+SIdvLeafTexture* __thiscall SIdvLeafTexture::SIdvLeafTexture_SIdvLeafTexture()
 {
     int unused01;
     int unused02;
@@ -255,106 +256,106 @@ FUN_00b3d720_Class* __thiscall FUN_00b3d720_Class::SIdvLeafTexture_SIdvLeafTextu
         float* color42Pointer;
         float* color33Pointer5;
         float* color24Pointer9;
-        FUN_00b3d720_String* stringlPointer;
+        SIdvLeafTexture_String* stringlPointer;
 
         this->unk00 = false;
 
         colorPtr2 = &this->unk04;
-        colorPtr2[0] = DAT_01030ff0;
-        colorPtr2[1] = DAT_01030ff0;
-        colorPtr2[2] = DAT_01030ff0;
+        colorPtr2[0] = kFloat_0p8_01030ff0;
+        colorPtr2[1] = kFloat_0p8_01030ff0;
+        colorPtr2[2] = kFloat_0p8_01030ff0;
 
-        this->unk10 = DAT_0101df44;
+        this->unk10 = kFloat_0p2_0101df44;
 
         stringlPointer = &this->unk14;
         bufferPointer = &buffer_;
-        stringlPointer->fopen_0044a730(false, 0);
+        stringlPointer->_Tidy_0044a730(false, 0);
 
         color24Pointer9 = &this->unk30;
-        color24Pointer9[0] = DAT_01016248;
+        color24Pointer9[0] = kFloat_0p5_01016248;
         color24Pointer9[1] = 1.0f;
         color24Pointer9[2] = 0.0f;
 
         color33Pointer5 = &this->unk3C;
-        color33Pointer5[0] = DAT_010a587c;
-        color33Pointer5[1] = DAT_010a587c;
+        color33Pointer5[0] = kFloat_0p12;
+        color33Pointer5[1] = kFloat_0p12;
         color33Pointer5[2] = 0.0f;
 
         color42Pointer = &this->unk48;
-        color42Pointer[0] = DAT_01017b78;
-        color42Pointer[1] = DAT_01017b78;
+        color42Pointer[0] = kFloat_10_01017b78;
+        color42Pointer[1] = kFloat_10_01017b78;
         color42Pointer[2] = 0.0f;
     }
 
     return this;
 }
 
-extern int DAT_010a5670;
-extern const float DAT_01012054;
-extern float DAT_01016248;
-extern const float DAT_01017870;
-extern float DAT_010181bc;
-extern const float runtimeFloatSettingDefault1000;
+extern int CTreeEngine_vtable;
+extern const float kFloat_m1_01012054;
+extern float kFloat_0p5_01016248;
+extern const float kFloat_0p3_01017870;
+extern float kFloat_0p05_010181bc;
+extern const float kFloat_0p25_0101622c_2_36;
 
-struct FUN_00b3f030
+struct ConstructCamera_Class
 {
-    FUN_00b3f030();
-    ~FUN_00b3f030();
+    ConstructCamera_Class();
+    ~ConstructCamera_Class();
     void* vfptr;
     int unk04;
     int unk08;
     int unk0c;
 };
 
-struct GlobalObject_00b3f100
+struct CIdvRandom_GlobalObject
 {
-    GlobalObject_00b3f100();
-    ~GlobalObject_00b3f100();
+    CIdvRandom_GlobalObject();
+    ~CIdvRandom_GlobalObject();
 };
-struct FUN_00b40a60
+struct ConstructTreeInfo_Class
 {
-    FUN_00b40a60();
-    ~FUN_00b40a60();
+    ConstructTreeInfo_Class();
+    ~ConstructTreeInfo_Class();
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30;
 };
 
-struct FUN_00b17db0
+struct ConstructEmptyBuffer_Class
 {
-    FUN_00b17db0();
-    ~FUN_00b17db0();
+    ConstructEmptyBuffer_Class();
+    ~ConstructEmptyBuffer_Class();
     int unk00, unk04, unk08, unk0c, unk10, unk14;
 };
 
-struct FUN_00b3cd60
+struct ConstructLeafInfo_Class
 {
-    FUN_00b3cd60();
-    ~FUN_00b3cd60();
+    ConstructLeafInfo_Class();
+    ~ConstructLeafInfo_Class();
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
     int unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54;
 };
 
-struct FUN_00b40850
+struct ConstructFloatPairAndVector_Class
 {
-    FUN_00b40850();
+    ConstructFloatPairAndVector_Class();
     int unk00;
 };
 
-struct FUN_00b2ac80
+struct CTreeEngine_View
 {
-    FUN_00b3f030 base00;
+    ConstructCamera_Class base00;
     float f10;
     float f14;
     float f18;
     float f1c;
-    GlobalObject_00b3f100 go20;
+    CIdvRandom_GlobalObject go20;
     char b21;
-    FUN_00b40a60 s24;
+    ConstructTreeInfo_Class s24;
     int i58;
     int i5c;
-    FUN_00b17db0 s60;
+    ConstructEmptyBuffer_Class s60;
     int i78;
-    FUN_00b17db0 s7c;
-    FUN_00b3cd60 s94;
+    ConstructEmptyBuffer_Class s7c;
+    ConstructLeafInfo_Class s94;
     int iec;
     char bf0;
     float ff4;
@@ -363,18 +364,19 @@ struct FUN_00b2ac80
     float f100;
     float f104;
     int i108;
-    FUN_00b40850 s10c;
+    ConstructFloatPairAndVector_Class s10c;
     void SetWind(float fStrength);
-    FUN_00b2ac80(int param);
+    CTreeEngine_View(int param);
 };
 
 // @fnv 0x00b2ac80
+// src: GUESS 0x00b2ac80 (confidence: medium)
 // pdb: CTreeEngine::CTreeEngine | TreeEngine.obj | debug, object-file run extension, low
 // pdb params: pBranchGeometry
-FUN_00b2ac80::FUN_00b2ac80(int param)
-    : base00(), f10((base00.vfptr = &DAT_010a5670, 1.0f)), f14(1.0f), f18(DAT_01012054), f1c(0.0f), go20(), b21(1),
-      s24(), i58(0), i5c(0), s60(), i78(6), s7c(), s94(), iec(0), bf0(0), ff4(DAT_01016248), ff8(1.0f),
-      ffc(DAT_01017870), f100(0.0f), f104(DAT_010181bc), i108(1), s10c()
+CTreeEngine_View::CTreeEngine_View(int param)
+    : base00(), f10((base00.vfptr = &CTreeEngine_vtable, 1.0f)), f14(1.0f), f18(kFloat_m1_01012054), f1c(0.0f), go20(), b21(1),
+      s24(), i58(0), i5c(0), s60(), i78(6), s7c(), s94(), iec(0), bf0(0), ff4(kFloat_0p5_01016248), ff8(1.0f),
+      ffc(kFloat_0p3_01017870), f100(0.0f), f104(kFloat_0p05_010181bc), i108(1), s10c()
 {
     int d01;
     int d02;
@@ -437,5 +439,5 @@ FUN_00b2ac80::FUN_00b2ac80(int param)
     int d59;
     int d60;
     i5c = param;
-    SetWind(runtimeFloatSettingDefault1000);
+    SetWind(kFloat_0p25_0101622c_2_36);
 }

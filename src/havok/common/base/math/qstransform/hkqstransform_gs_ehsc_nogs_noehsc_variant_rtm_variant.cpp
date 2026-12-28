@@ -12,17 +12,17 @@
 #include "../../../../../../include/hkQuaternion.h"
 
 extern "C" void _ReadWriteBarrier();
-extern const float DAT_01012054;
-extern "C" const __declspec(align(16)) unsigned int DAT_01017d10[4];
+extern const float kFloat_m1_01012054;
+extern "C" const __declspec(align(16)) unsigned int absMask_01017d10[4];
 
 #include "../../../../../../include/hkQsTransform.h"
 
 // @fnv 0x00ce5120
-// src: GUESS 0x00ce5120 (confidence: low)
-hkBool hkQsTransform::ProcessAndReturnValue_00ce5120(const hkQsTransform& other, float epsilon) const
+// src: GUESS 0x00ce5120 (confidence: high)
+hkBool hkQsTransform::IsApproximatelyEqual(const hkQsTransform& other, float epsilon) const
 {
     __m128 eps = _mm_set1_ps(epsilon);
-    __m128 absMask = *(const __m128*)DAT_01017d10;
+    __m128 absMask = *(const __m128*)absMask_01017d10;
     __m128 t = _mm_and_ps(_mm_sub_ps(m_vTranslation.m_vComponents, other.m_vTranslation.m_vComponents), absMask);
     if ((_mm_movemask_ps(_mm_cmple_ps(t, eps)) & 7) != 7)
         return false;
@@ -39,7 +39,7 @@ hkBool hkQsTransform::ProcessAndReturnValue_00ce5120(const hkQsTransform& other,
     _mm_store_ss(&dot, s);
     if (dot < 0.0f)
     {
-        __m128 m1 = _mm_load_ss(&DAT_01012054);
+        __m128 m1 = _mm_load_ss(&kFloat_m1_01012054);
         rot = _mm_mul_ps(_mm_shuffle_ps(m1, m1, 0), rot);
     }
     t = _mm_and_ps(_mm_sub_ps(rot, t), absMask);

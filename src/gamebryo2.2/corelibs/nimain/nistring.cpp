@@ -7,19 +7,19 @@ struct StringPointerRecord
     char* m_kHandle;
 };
 extern "C" float __cdecl _atof(const char*);
-extern int __cdecl _FUN_00ecbf20(const char*, const char*);
+extern int __cdecl FindSubstring(const char*, const char*);
 
-struct FUN_00a88c00_shell : StringPointerRecord
+struct NiString : StringPointerRecord
 {
     bool NiString_ToFloat(float* f);
 };
 
 // @fnv 0x00a88c00
-// src: COMMUNITY 0x00a88c00
+// src: XBOX_RETAIL_PDB 0x00a88c00
 // pdb: NiString::ToFloat | NiString.obj | retail, upstream name already matches, high
 // pdb params: f
 // pdb locals: pcString
-bool FUN_00a88c00_shell::NiString_ToFloat(float* f)
+bool NiString::NiString_ToFloat(float* f)
 {
     if (!m_kHandle)
         return false;
@@ -30,7 +30,7 @@ bool FUN_00a88c00_shell::NiString_ToFloat(float* f)
     {
         if (m_kHandle)
         {
-            int pos = _FUN_00ecbf20(m_kHandle, "-0");
+            int pos = FindSubstring(m_kHandle, "-0");
             if (pos != 0 && pos - (int)m_kHandle >= 0 && pos - (int)m_kHandle != -1)
                 return true;
         }
@@ -62,7 +62,7 @@ MyStr& MyStr::AssignString(const char* acString)
 
 void __cdecl _NiFreeAlias(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-struct S00a88bc0
+struct ReleaseHandle_Class
 {
     char* m_kHandle;
     void ReleaseHandle();
@@ -73,7 +73,7 @@ struct S00a88bc0
 // pdb note: debug build links it to NiString::~NiString
 // pdb params: pcStr, uiIndex
 // pdb locals: iReturn, pcSubStr
-void S00a88bc0::ReleaseHandle()
+void ReleaseHandle_Class::ReleaseHandle()
 {
     if (m_kHandle)
     {

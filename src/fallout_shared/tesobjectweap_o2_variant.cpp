@@ -9,7 +9,7 @@
 // pointer to the complete object before jumping to the implementation.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00525c00();
+    virtual void ForwardWeaponModelVirtual4();
     int unk04;
     int unk08;
     int unk0C;
@@ -28,7 +28,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00525c00();
+    virtual void ForwardWeaponModelVirtual4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -36,7 +36,7 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00525c00
 // src: GUESS 0x00525c00 (confidence: low)
-    virtual void AdjustThisAndForward_00525c00();
+    virtual void ForwardWeaponModelVirtual4();
 };
 
 Derived::Derived()
@@ -70,7 +70,7 @@ struct RotationMatrix
 };
 
 // @fnv 0x00a59400
-// src: GAMEBRYO_LIB 0x00a59400
+// src: XBOX_RETAIL_PDB 0x00a59400
 // pdb: NiMatrix3::ToEulerAnglesZXY | NiMatrix3.obj | retail, upstream name already matches, high
 // pdb params: rfZAngle, rfXAngle, rfYAngle
 // pdb locals: fRmY, fRpY

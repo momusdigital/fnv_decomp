@@ -95,6 +95,7 @@ template <typename T> inline void CollectArray(hkStatisticsCollector* pkCollecto
 
 // Reports the indices16, indices32 and sections arrays plus each section's vertexBuffer and material to the statistics collector.
 // @fnv 0x00e4a0c0
+// src: XBOX_RETAIL_PDB 0x00e4a0c0
 // pdb: hkMemoryMeshShape::calcContentStatistics | hkMemoryMeshShape.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void hkMemoryMeshShape::calcContentStatistics(hkStatisticsCollector* collector, const hkClass* cls) const throw()
@@ -115,6 +116,7 @@ int __cdecl hkMeshPrimitiveUtil_calculateNumIndices(PrimitiveType type, int numP
 
 // Copies the cinfo fields of the mesh section at sectionIndex into sectionOut, computing the index count and gating vertex/indices pointers by accessFlags.
 // @fnv 0x00e4a040
+// src: XBOX_RETAIL_PDB 0x00e4a040
 // pdb: hkMemoryMeshShape::lockSection | hkMemoryMeshShape.obj | retail, vtable slot, high
 // pdb params: sectionIndex, accessFlags, sectionOut
 void hkMemoryMeshShape::GetSection(int sectionIndex, unsigned char accessFlags, hkMeshSection& sectionOut)
@@ -187,7 +189,7 @@ class RefObject : public BaseObj
         m_sReferenceCount = 1;
     }
     ~RefObject() throw();
-    void FUN_00c90510() throw();
+    void hkReferencedObject_addReference() throw();
 
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
@@ -220,12 +222,12 @@ struct ConstraintName
     const char* m_pcText;
 };
 
-class FUN_00cf3ea0 : public RefObject
+class hkpConstraintInstance_View : public RefObject
 {
   public:
-    FUN_00cf3ea0(ConstraintEntity* entityA, ConstraintEntity* entityB, ConstraintData* data,
+    hkpConstraintInstance_View(ConstraintEntity* entityA, ConstraintEntity* entityB, ConstraintData* data,
                  ConstraintPriority priority) throw();
-    virtual ~FUN_00cf3ea0() throw();
+    virtual ~hkpConstraintInstance_View() throw();
 
     ConstraintOwner* m_pOwnerObject;
     ConstraintData* m_data;
@@ -243,9 +245,10 @@ class FUN_00cf3ea0 : public RefObject
 
 // Stores the entities, data, and priority, then increments references for entityA, nonnull entityB, and data.
 // @fnv 0x00cf3ea0
+// src: XBOX_RETAIL_PDB 0x00cf3ea0
 // pdb: hkpConstraintInstance::hkpConstraintInstance | hkpConstraintInstance.obj | retail, call graph (shared callers), high
 // pdb params: f
-FUN_00cf3ea0::FUN_00cf3ea0(ConstraintEntity* entityA, ConstraintEntity* entityB, ConstraintData* data,
+hkpConstraintInstance_View::hkpConstraintInstance_View(ConstraintEntity* entityA, ConstraintEntity* entityB, ConstraintData* data,
                            ConstraintPriority priority) throw()
     : m_pOwnerObject(0), m_data(data), m_priority(priority), m_bWantRuntime(true),
       m_eDestructionRemapInfo(ON_DESTRUCTION_REMAP), m_ulUserData(0), m_pConstraintInternal(0), m_uiUniqueId(0xfffffff0)
@@ -255,11 +258,11 @@ FUN_00cf3ea0::FUN_00cf3ea0(ConstraintEntity* entityA, ConstraintEntity* entityB,
     m_pConstraintModifier = 0;
 
     hkReferencedObject_lockAll();
-    m_kActorEntries[0]->FUN_00c90510();
+    m_kActorEntries[0]->hkReferencedObject_addReference();
     if (m_kActorEntries[1])
     {
-        m_kActorEntries[1]->FUN_00c90510();
+        m_kActorEntries[1]->hkReferencedObject_addReference();
     }
-    m_data->FUN_00c90510();
+    m_data->hkReferencedObject_addReference();
     hkReferencedObject_unlockAll();
 }

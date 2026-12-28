@@ -16,6 +16,7 @@ __forceinline void* BSFile::operator new(size_t size)
 
 // Returns the file location from g_fileFinder's lookup for fileName, or NOTFOUND when g_fileFinder is null.
 // @fnv 0x00456a20
+// src: XBOX_RETAIL_PDB 0x00456a20
 // pdb: FileFinder::Exist | FileFinder.obj | retail, upstream name already matches, high
 // pdb params: apName, apFilePath, aiFlags, aiArchiveType
 // pdb locals: pexistFileName, eres, pext, cpext, ilen
@@ -31,6 +32,7 @@ FileFinder::FILE_LOCATION __cdecl FileFinder::Exist(const char* apName, char* ap
 }
 
 // @fnv 0x00afe0d0
+// src: XBOX_DEBUG_PDB 0x00afe0d0
 // pdb: FileFinder::Locate | TES.obj | debug, call graph, medium
 // pdb params: apName, apFilePath, aiFlags, aiArchiveType
 FileFinder::FILE_LOCATION FileFinder::GetFileLocation(char* fileName, char* filePath, unsigned int flags,
@@ -75,6 +77,7 @@ FileFinder::FILE_LOCATION FileFinder::GetFileLocation(char* fileName, char* file
 
 // Resolves name through g_fileFinder and returns a BSFile or archive file for the given mode, buffer size and archive type, or null.
 // @fnv 0x00afdf20
+// src: XBOX_RETAIL_PDB 0x00afdf20
 // pdb: FileFinder::GetFile | FileFinder.obj | retail, upstream name already matches, high
 // pdb params: apName, aeMode, aiSize
 NiFile* FileFinder::GetFile(const char* apName, NiFile::OpenMode aeMode, unsigned int aiSize, unsigned int aiArchiveType)
@@ -114,19 +117,19 @@ NiFile* FileFinder::GetFile(const char* apName, NiFile::OpenMode aeMode, unsigne
     return pInputFile;
 }
 
-struct FUN_00afe220_shell : public FileFinder
+struct FileFinder_View : public FileFinder
 {
     int FileFinder_LookForFile(char*, unsigned int, unsigned int);
 };
 
 bool __cdecl ArchiveManager_FindFile(int, int);
-int __cdecl FUN_00ecbf05(const char*, int);
+int __cdecl CheckFileAccess(const char*, int);
 unsigned int __cdecl _strlen(const char*);
 int __cdecl __strnicmp(const char*, const char*, unsigned int);
 int __cdecl _strcpy_s(char*, unsigned int, const char*);
 int __cdecl _strcat_s(char*, unsigned int, const char*);
-extern bool DAT_011acdf8;
-extern bool DAT_011acdf9;
+extern bool g_bUseArchives;
+extern bool g_bArchiveInvalidation;
 struct PathArr_S
 {
     void* pVtbl;
@@ -150,18 +153,18 @@ struct FinderCalls_S
 };
 
 // @fnv 0x00afe220
-// src: COMMUNITY 0x00afe220
+// src: XBOX_RETAIL_PDB 0x00afe220
 // pdb: FileFinder::LookForFile | FileFinder.obj | retail, upstream name already matches, high
 // pdb params: apFilePath, aiFlags
-int FUN_00afe220_shell::FileFinder_LookForFile(char* apFilePath, unsigned int aiFlags, unsigned int aiArchiveType)
+int FileFinder_View::FileFinder_LookForFile(char* apFilePath, unsigned int aiFlags, unsigned int aiArchiveType)
 {
     char acFullPath[260];
     if (!(aiFlags & 1) && ArchiveManager_FindFile((int)apFilePath, aiArchiveType))
         return 2;
-    if (!DAT_011acdf8 || DAT_011acdf9)
+    if (!g_bUseArchives || g_bArchiveInvalidation)
         aiFlags = 0;
     if (reinterpret_cast<FinderCalls_S*>(this)->IsFlag2Clear(aiFlags, aiArchiveType) &&
-        FUN_00ecbf05(apFilePath, 0) != -1)
+        CheckFileAccess(apFilePath, 0) != -1)
         return 1;
     if (reinterpret_cast<FinderCalls_S*>(this)->IsFlag4Clear(aiFlags, aiArchiveType))
     {
@@ -173,7 +176,7 @@ int FUN_00afe220_shell::FileFinder_LookForFile(char* apFilePath, unsigned int ai
             {
                 _strcpy_s(acFullPath, 0x104, pcPrefix);
                 _strcat_s(acFullPath, 0x104, apFilePath);
-                if (FUN_00ecbf05(acFullPath, 0) != -1)
+                if (CheckFileAccess(acFullPath, 0) != -1)
                 {
                     _strcpy_s(apFilePath, 0x104, acFullPath);
                     return 1;
@@ -192,10 +195,10 @@ bool __cdecl TESRenderer_GetFullScreen();
 int __fastcall GetBackgroundLoadingCount(IOManager* manager);
 int __fastcall GetPendingLoadingTaskCount(IOManager* manager);
 void* __fastcall GetLoadingStatusWindow(OSGlobals* globals);
-extern IOManager* DAT_01202d98;
+extern IOManager* reloadAudio_01202d98;
 extern OSGlobals* g_osGlobals;
-extern const char* DAT_011a2fe8;
-extern bool DAT_011c3bfc;
+extern const char* g_pcGameWindowName;
+extern bool g_bLoadingStatusPending;
 struct Loader_S
 {
     int CallVirtual17();
@@ -210,31 +213,31 @@ void Loader_S::UpdateLoadingStatus()
     {
         int iPost = CallVirtual17();
         int iRefs = ModelLoader_GetBackgroundCloningCount();
-        int iBackground = GetBackgroundLoadingCount(DAT_01202d98);
-        int iTasks = GetPendingLoadingTaskCount(DAT_01202d98);
+        int iBackground = GetBackgroundLoadingCount(reloadAudio_01202d98);
+        int iTasks = GetPendingLoadingTaskCount(reloadAudio_01202d98);
         if (iBackground || iRefs || iPost || iTasks)
         {
             char buffer[260];
             _sprintf_s(buffer, 0x104,
                        "Loading %d references( %d background cloning ) and %d tasks( %d post processing )", iPost,
                        iRefs, iBackground, iTasks);
-            DAT_011c3bfc = true;
+            g_bLoadingStatusPending = true;
         }
-        else if (DAT_011c3bfc)
+        else if (g_bLoadingStatusPending)
         {
-            DAT_011c3bfc = false;
-            SetWindowTextA(GetLoadingStatusWindow(g_osGlobals), DAT_011a2fe8);
+            g_bLoadingStatusPending = false;
+            SetWindowTextA(GetLoadingStatusWindow(g_osGlobals), g_pcGameWindowName);
         }
     }
 }
 
-struct FUN_00afe1f0_shell : public FileFinder
+struct FindFile_Class : public FileFinder
 {
     unsigned int FindFile(char*, unsigned int);
 };
 
 // @fnv 0x00afe1f0
-unsigned int FUN_00afe1f0_shell::FindFile(char* pcPath, unsigned int uiFlags)
+unsigned int FindFile_Class::FindFile(char* pcPath, unsigned int uiFlags)
 {
     return this->FileFinder_LookForFile(pcPath, uiFlags, 0xffff);
 }
@@ -274,7 +277,7 @@ bool __cdecl FileFinder_GetFileTime_Thunk(char const* a, _FILETIME& b)
     return FileFinderHack::GetFileTime(a, b, 0xffff);
 }
 
-namespace fnv_00afe7d0 {
+namespace fnv_GetFileTime {
 struct _FILETIME
 {
     unsigned int dwLowDateTime;
@@ -294,7 +297,7 @@ struct FileEntryTmp
 FileEntryTmp* __cdecl ArchiveManager_GetArchiveForFile(const char*, unsigned int);
 bool __cdecl FileFinder_PlatformGetFileTime(const char*, _FILETIME*);
 // @fnv 0x00afe7d0
-// src: COMMUNITY 0x00afe7d0
+// src: XBOX_RETAIL_PDB 0x00afe7d0
 // pdb: FileFinder::GetFileTime | FileFinder.obj | retail, call graph, high
 // pdb params: apFileName, arFileTime
 bool __cdecl ArchiveManager_GetLastWriteTimeForFile(const char* apFileName, _FILETIME& arFileTime, unsigned int aiArchiveType)
@@ -305,7 +308,7 @@ bool __cdecl ArchiveManager_GetLastWriteTimeForFile(const char* apFileName, _FIL
         apFileName = pkEntry->f6();
     return FileFinder_PlatformGetFileTime(apFileName, &arFileTime);
 }
-}  // namespace fnv_00afe7d0
+}  // namespace fnv_GetFileTime
 
 inline void DeadQ6()
 {
@@ -337,7 +340,7 @@ inline void CatQ(char* d, unsigned int n, const char* s)
 }
 // Validates a path and name, builds a combined string, adds it to a BSSimpleList, and returns the list or null if empty.
 // @fnv 0x00afe5b0
-// src: COMMUNITY 0x00afe5b0
+// src: XBOX_RETAIL_PDB 0x00afe5b0
 // pdb: FileFinder::BuildSingleFileList | FileFinder.obj | retail, upstream name already matches, high
 // pdb params: apSearchName, apBaseFilename, apFileList
 BSSimpleList<Actor*>* __cdecl FileFinder_BuildSingleFileList(const char* apSearchName, const char* apBaseFilename, int aiArchiveType, BSSimpleList<Actor*>* apFileList)
@@ -346,7 +349,7 @@ BSSimpleList<Actor*>* __cdecl FileFinder_BuildSingleFileList(const char* apSearc
     if (!list7)
         list7 = new BSSimpleList<Actor*>;
     bool ok = false;
-    if (!DAT_011acdf8 || DAT_011acdf9)
+    if (!g_bUseArchives || g_bArchiveInvalidation)
         ok = FileFinder_PlatformFindSingleFile(apSearchName);
     if (!ok)
         ok = ArchiveManager_FindFile((int)apSearchName, aiArchiveType);
@@ -418,7 +421,7 @@ void CollectDirectoryEntries(const char*, const char*, FileMatchList*);
 void ArchiveManager_AddToFileList(FileMatchList*, const char*, const char*, unsigned int);
 // Finds files matching a pattern in a directory, using wildcards or exact match, and returns a list of matches.
 // @fnv 0x00afe420
-// src: COMMUNITY 0x00afe420
+// src: XBOX_RETAIL_PDB 0x00afe420
 // pdb: FileFinder::BuildFileList | FileFinder.obj | retail, upstream name already matches, high
 // pdb params: apSearchName, apBaseFilename
 FileMatchList* FileFinder_BuildFileList(const char* apSearchName, const char* apBaseFilename, unsigned int aiArchiveType, FileMatchList* apFileList)
@@ -430,7 +433,7 @@ FileMatchList* FileFinder_BuildFileList(const char* apSearchName, const char* ap
     FileMatchList* matches = apFileList;
     if (!matches)
         matches = new FileMatchList;
-    if (!DAT_011acdf8 || DAT_011acdf9)
+    if (!g_bUseArchives || g_bArchiveInvalidation)
         CollectDirectoryEntries(apSearchName, apBaseFilename, matches);
     ArchiveManager_AddToFileList(matches, apSearchName, apBaseFilename, aiArchiveType);
     if (matches->IsEmpty())

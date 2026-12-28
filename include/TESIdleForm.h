@@ -59,8 +59,8 @@ public:
     bool IsValidForReferences(
         TESObjectREFR* actionRef, TESObjectREFR* targetRef, bool recurseUp);
     int GetFlagsMasked();
-    void* FUN_0067f390();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* GetLocationReference();
+    unsigned int GetFormID_0084e3a0_2();
     unsigned char GetRandomValue();
     unsigned short GetField3C();
 };

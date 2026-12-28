@@ -49,7 +49,7 @@ template <class T> class PoolAllocatorBase
     static LinkedListEntry* ms_pFreeList;
     static RecursiveSpinLock ms_kPoolState;
 };
-extern unsigned int DAT_011c5f84;
+extern unsigned int g_uiAlphaNodePoolUseCount;
 template <class T> class NiTPointerAllocator
 {
 };
@@ -75,99 +75,99 @@ class NiStream
     static int RegisterObjectLoader(const char*, NiObject* (*)());
 };
 extern "C" int fnv_CopyFilePath(char*, unsigned int, const char*, unsigned int);
-extern char DAT_011f4648[256];
+extern char g_acRendererLastError[256];
 NiObject* NiPersistentSrcTextureRendererDataLoader();
-extern const char DAT_010ee6c8[];
-extern const char DAT_010ee688[];
-extern const char DAT_0109f0a0[];
-extern const char DAT_01015890[];
-extern const char DAT_010ee8a4[];
-extern const char DAT_010ee8b0[];
-extern const char DAT_010ee8c4[];
-extern const char DAT_010ee8d0[];
-extern const char DAT_010ee8e4[];
-extern const char DAT_010ee8f0[];
-extern const char DAT_010ee8fc[];
-extern const char DAT_010ee908[];
-extern const char DAT_010ee914[];
-extern const char DAT_010ee920[];
-extern const char DAT_010ee934[];
-extern const char DAT_010ee944[];
-extern const char DAT_010ee95c[];
-extern const char DAT_010ee96c[];
-extern const char DAT_010ee978[];
-extern const char DAT_010ee990[];
-extern const char DAT_010ee9a0[];
-extern const char DAT_010ee9ac[];
-extern const char DAT_010ee9c0[];
-extern const char DAT_010ee9d0[];
-extern const char DAT_010ee9e0[];
-extern const char DAT_010ee9f4[];
-extern const char DAT_010eea00[];
-extern const char DAT_010eea10[];
-extern const char DAT_010eea28[];
-extern const char DAT_010eea34[];
-extern const char DAT_010eea44[];
-extern const char DAT_010eea54[];
-extern const char DAT_010eea64[];
-extern const char DAT_010eea74[];
-extern const char DAT_010eea80[];
-extern const char DAT_010eea94[];
-extern const char DAT_010eeaa8[];
-extern const char DAT_010eeab8[];
-extern const char DAT_010eeac8[];
-extern const char DAT_010eead8[];
-extern const char DAT_010eeae8[];
-extern const char DAT_010eeaf4[];
-extern const char DAT_010eeb00[];
-extern const char DAT_010eeb0c[];
-extern const char DAT_010eeb18[];
-extern const char DAT_010eeb24[];
-extern const char DAT_010eeb30[];
-extern const char DAT_010eeb44[];
-extern const char DAT_010eeb58[];
-extern const char DAT_010eeb68[];
-extern const char DAT_010eeb78[];
-extern const char DAT_010eeb88[];
-extern const char DAT_010eeb9c[];
-extern const char DAT_010eebac[];
-extern const char DAT_010eebbc[];
-extern const char DAT_010eebc8[];
-extern const char DAT_010eebd8[];
-extern const char DAT_010eebe8[];
-extern const char DAT_010eebf8[];
-extern const char DAT_010eec08[];
-extern const char DAT_010eec18[];
-extern const char DAT_010eec28[];
-extern const char DAT_010eec38[];
-extern "C" void* g_011f4430;
+extern const char str_CreationFailedCouldNotInitialize[];
+extern const char str_NiDX9RendererCreateInvalidDeviceID[];
+extern const char str_NiPersistentSrcTextureRendererData[];
+extern const char str_UNKNOWN[];
+extern const char str_D3DFMTUYVY[];
+extern const char str_D3DFMTR8G8B8G8[];
+extern const char str_D3DFMTDXT5[];
+extern const char str_D3DFMTG8R8G8B8[];
+extern const char str_D3DFMTDXT4[];
+extern const char str_D3DFMTDXT3[];
+extern const char str_D3DFMTYUY2[];
+extern const char str_D3DFMTDXT1[];
+extern const char str_D3DFMTDXT2[];
+extern const char str_D3DFMTMULTI2ARGB8[];
+extern const char str_D3DFMTCxV8U8[];
+extern const char str_D3DFMTA32B32G32R32F[];
+extern const char str_D3DFMTG32R32F[];
+extern const char str_D3DFMTR32F[];
+extern const char str_D3DFMTA16B16G16R16F[];
+extern const char str_D3DFMTG16R16F[];
+extern const char str_D3DFMTR16F[];
+extern const char str_D3DFMTQ16W16V16U16[];
+extern const char str_D3DFMTINDEX32[];
+extern const char str_D3DFMTINDEX16[];
+extern const char str_D3DFMTVERTEXDATA[];
+extern const char str_D3DFMTL16[];
+extern const char str_D3DFMTD24FS8[];
+extern const char str_D3DFMTD32FLOCKABLE[];
+extern const char str_D3DFMTD16[];
+extern const char str_D3DFMTD24X4S4[];
+extern const char str_D3DFMTD24X8[];
+extern const char str_D3DFMTD24S8[];
+extern const char str_D3DFMTD15S1[];
+extern const char str_D3DFMTD32[];
+extern const char str_D3DFMTD16LOCKABLE[];
+extern const char str_D3DFMTA2W10V10U10[];
+extern const char str_D3DFMTV16U16[];
+extern const char str_D3DFMTQ8W8V8U8[];
+extern const char str_D3DFMTX8L8V8U8[];
+extern const char str_D3DFMTL6V5U5[];
+extern const char str_D3DFMTV8U8[];
+extern const char str_D3DFMTA4L4[];
+extern const char str_D3DFMTA8L8[];
+extern const char str_D3DFMTL8[];
+extern const char str_D3DFMTP8[];
+extern const char str_D3DFMTA8P8[];
+extern const char str_D3DFMTA16B16G16R16[];
+extern const char str_D3DFMTA2R10G10B10[];
+extern const char str_D3DFMTG16R16[];
+extern const char str_D3DFMTX8B8G8R8[];
+extern const char str_D3DFMTA8B8G8R8[];
+extern const char str_D3DFMTA2B10G10R10[];
+extern const char str_D3DFMTX4R4G4B4[];
+extern const char str_D3DFMTA8R3G3B2[];
+extern const char str_D3DFMTA8[];
+extern const char str_D3DFMTR3G3B2[];
+extern const char str_D3DFMTA4R4G4B4[];
+extern const char str_D3DFMTA1R5G5B5[];
+extern const char str_D3DFMTX1R5G5B5[];
+extern const char str_D3DFMTR5G6B5[];
+extern const char str_D3DFMTX8R8G8B8[];
+extern const char str_D3DFMTA8R8G8B8[];
+extern const char str_D3DFMTR8G8B8[];
+extern "C" void* g_kNiVertexColorPropertyRTTI;
 void* __cdecl NiVertexColorProperty_GetRTTI();
-extern "C" int g_011f443c;
+extern "C" int NiZBufferProperty_ms_RTTI;
 int __cdecl NiZBufferProperty_GetRTTI();
 int __cdecl NiZBufferProperty_GetType_0();
-int __cdecl Object_ComputeValue_00dc9e60();
+int __cdecl ReturnTen();
 struct NiDX9Renderer
 {
     unsigned int pad[0x228];
     unsigned int m_8a0;
     unsigned int __thiscall NiDX9Renderer_GetMaxBuffersPerRenderTargetGroup();
 };
-struct FUN_00e695f0_shell
+struct NiDX9Renderer_GetIndependentBufferBitDepths_Class
 {
     char pad[0x8a4];
     unsigned char flag;
     unsigned char NiDX9Renderer_GetIndependentBufferBitDepths();
 };
-struct FUN_00e69600_shell
+struct NiDX9Renderer_GetDefaultRenderTargetGroup_Class
 {
     unsigned int __thiscall NiDX9Renderer_GetDefaultRenderTargetGroup();
 };
-struct FUN_00e69900_shell
+struct SetTwoValues_Class
 {
     void SetTwoValues(unsigned int a, unsigned int b);
 };
 void NiDX9Renderer_SetLastErrorString(const char* path);
-struct FUN_00e69b40_shell
+struct NiD3DShaderConstantMap_View
 {
     unsigned int pad[8];
     unsigned int count;
@@ -177,9 +177,9 @@ struct FUN_00e69b40_shell
 };
 unsigned int GetValueForIndex(unsigned int param);
 #include "../../../../include/NiTransform.h"
-extern NiPoint3 DAT_011f474c;
-extern float DAT_011f4750;
-extern float DAT_011f4754;
+extern NiPoint3 g_kWorldPositionOffset;
+extern float g_fPosAdjustY;
+extern float g_fPosAdjustZ;
 struct NiWorldToSkin
 {
     float r00, r10, r20;
@@ -193,12 +193,12 @@ struct NiWorldToSkin
 };
 void __cdecl BuildWorldToSkinTransform(NiWorldToSkin* out, const NiTransform* kWorldToRootParent,
                                        const NiPoint3* kIntersectionOffset, float fScale);
-extern int DAT_0126efc0;
+extern int g_uiSkippedMipLevels;
 bool __stdcall NiDX9Renderer_SetMipmapSkipLevel(int value);
 void __cdecl _NiAlignedFree(void*);
 void __stdcall NiDX9Renderer_PurgeSkinInstance(void* a1);
-extern RecursiveSpinLock g_011c5f80;
-extern unsigned int DAT_011c5f84;
+extern RecursiveSpinLock ms_kPoolState_011c5f80;
+extern unsigned int g_uiAlphaNodePoolUseCount;
 struct LinkedListEntry
 {
     LinkedListEntry* next;
@@ -212,13 +212,13 @@ struct NiTMapBase_StandIn
 };
 extern "C" void __cdecl _NiFreeAlias(void*);
 extern "C" void* __cdecl _DeallocateAlias(void*);
-extern int DAT_010eda84;
-extern int DAT_010edb5c;
+extern int NiTMapBase_V_NiTPointerAllocator_I_vtable_010eda84;
+extern int NiTPointerMap_PAVNiRenderedCubeMap_vtable;
 extern struct MemoryManager
 {
     void* Deallocate(void*);
 } g_memoryManager;
-struct FUN_00e6eab0_shell : NiTMapBase_StandIn
+struct DestroyMap_Class : NiTMapBase_StandIn
 {
     char pad[8];
     void* data;
@@ -228,32 +228,32 @@ struct NodePoolView
 {
     void* AddHead();
 };
-struct FUN_00e72e50_shell
+struct NiTPointerMap_NiNode_unsigned_int
 {
-    void* __thiscall FUN_00e72e50();
+    void* __thiscall NiTPointerMap_NiNode_unsigned_int_NewItem();
 };
-extern "C" void* g_0126f0f0;
+extern "C" void* NiDX9Renderer_ms_RTTI;
 void* __cdecl NiDX9Renderer_GetRTTI();
-struct FUN_00e757c0_shell
+struct NiDX9Renderer_IsVerticalDisplay_Class
 {
     unsigned char* data;
     unsigned char NiDX9Renderer_IsVerticalDisplay();
 };
-struct FUN_00e75830_shell : GraphicsRenderer
+struct GetSomeFloat_Class : GraphicsRenderer
 {
     float GetSomeFloat();
 };
-struct FUN_00e75840_shell
+struct NiDX9Renderer_SetBackgroundColor_Class
 {
     unsigned int pad[0x5e0 / 4];
     unsigned int color;
     void NiDX9Renderer_SetBackgroundColor(float* param);
 };
-extern "C" void* g_01270900;
+extern "C" void* NiShaderDeclaration_ms_RTTI;
 void* __cdecl NiShaderDeclaration_GetRTTI();
-struct FUN_00e758f0_shell
+struct PackColorToUInt_Class
 {
     void PackColorToUInt(float* floats);
 };
-extern int DAT_0126f580[];
+extern int g_apCurrentRenderTargets[];
 void __cdecl NiDX92DBufferData_ClearRenderTarget(int* param1, int param2);

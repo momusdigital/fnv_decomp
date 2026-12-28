@@ -4,7 +4,7 @@
 
 #include "havok/hkMultiThreadCheck.h"
 
-class FUN_00cf6d20_Class
+class hkMultiThreadCheck_disableChecks_Class
 {
   public:
     void hkMultiThreadCheck_disableChecks();
@@ -12,7 +12,7 @@ class FUN_00cf6d20_Class
 
 // @fnv 0x00cf6d20
 // src: XBOX_PDB 0x00cf6d20
-void FUN_00cf6d20_Class::hkMultiThreadCheck_disableChecks()
+void hkMultiThreadCheck_disableChecks_Class::hkMultiThreadCheck_disableChecks()
 {
     *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 4) |= 0x8000;
 }

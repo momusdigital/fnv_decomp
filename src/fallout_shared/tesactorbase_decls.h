@@ -6,7 +6,7 @@
 #include "../../include/SEX.h"
 #include "../../include/ENUM_FORM_ID.h"
 
-class GlobalObject_008c71b0;
+class ConstructChangeFlags_GlobalObject;
 
 // pdb: class Crime, size 0x3c (here 0x1), 14 members
 class Crime
@@ -22,12 +22,12 @@ extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 extern ProcessLists g_kProcessLists;
 extern PlayerCharacter* g_thePlayer;
-extern "C" void* DAT_01047670;
-class GlobalObject_008c71b0
+extern "C" void* Reset3DMobIterator_vtable;
+class ConstructChangeFlags_GlobalObject
 {
   public:
     int flags;
-    GlobalObject_008c71b0(int);
-    GlobalObject_008c71b0(const GlobalObject_008c71b0&);
+    ConstructChangeFlags_GlobalObject(int);
+    ConstructChangeFlags_GlobalObject(const ConstructChangeFlags_GlobalObject&);
 };
 #endif

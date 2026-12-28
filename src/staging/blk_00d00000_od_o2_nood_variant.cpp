@@ -52,7 +52,7 @@ struct BigState
     char unk127;
     float unk128;
 
-    BigState& UpdateState_00d105b0(const BigState& o);
+    BigState& AssignSimulationState(const BigState& o);
 };
 
 // @fnv 0x00d105b0
@@ -60,7 +60,7 @@ struct BigState
 // pdb: hkLs_isAgentInteresting | hkpContinuousSimulation.obj | debug, object-file run extension, low
 // pdb params: entry, minPriorityToProcess
 // pdb locals: assertBuf, ostr
-BigState& BigState::UpdateState_00d105b0(const BigState& o)
+BigState& BigState::AssignSimulationState(const BigState& o)
 {
     unk00 = o.unk00;
     unk04 = o.unk04;
@@ -99,7 +99,7 @@ struct W
 {
     int x;
 };
-struct __declspec(align(16)) FUN_00c9ce00_cls
+struct __declspec(align(16)) hkpEntity_View
 {
     int unk000;
     int unk004;
@@ -240,12 +240,12 @@ struct __declspec(align(16)) FUN_00c9ce00_cls
     void hkpEntity_ctor(int);
 };
 // @fnv 0x00d1f1a0
-// src: HAVOK_LIB 0x00d1f1a0
+// src: HAVOK_SRC 0x00d1f1a0
 // pdb: getVtablehkpEntity | hkpEntityClass.obj | retail, upstream name already matches, high
 // pdb locals: u
 int getVtablehkpEntity()
 {
-    FUN_00c9ce00_cls holder;
+    hkpEntity_View holder;
     holder.hkpEntity_ctor(W().x);
     return *(int*)&holder;
 }

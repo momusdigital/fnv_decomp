@@ -85,13 +85,13 @@ public:
     };
 
     void SetTile(int id, Tile* tile);
-    int GetMenuID_007c0800();
+    int ScalarDeletingDestructor();
     char HasAllTenTiles();
     bool SetupActiveReels();
     bool InitializeCasinoData();
     void Prepare3DElements();
     void* BlackJackMenu_SetupCamera();
-    void DoClick_007c2460(int, void*);
+    void DoClick(int, void*);
     void Update();
     void SwapBackfacingTextures();
     void SwapFrontfacingTextures();

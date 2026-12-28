@@ -23,18 +23,19 @@ void __thiscall DebugText::SetLine(DEBUGTEXT_LOCATION aeLoc, int aiLine)
     *(int*)((char*)this + 0x2284 + (int)aeLoc * 4) = aiLine;
 }
 
-struct GlobalObject_00a7b610;
+struct NiObject_GlobalObject;
 
-extern GlobalObject_00a7b610 g_011f33d4;
+extern NiObject_GlobalObject DebugTextExtraData_ms_RTTI;
 
-struct FUN_00a11b70_shell {
-    GlobalObject_00a7b610* __thiscall GetGlobalObject();
+struct GetDebugTextRTTI_Class {
+    NiObject_GlobalObject* __thiscall GetGlobalObject();
 };
 
 // @fnv 0x00a11b70
-GlobalObject_00a7b610* __thiscall FUN_00a11b70_shell::GetGlobalObject()
+// src: GUESS 0x00a11b70 (confidence: high)
+NiObject_GlobalObject* __thiscall GetDebugTextRTTI_Class::GetGlobalObject()
 {
-    return &g_011f33d4;
+    return &DebugTextExtraData_ms_RTTI;
 }
 
 // Adds the value at this+0x2280 multiplied by b to the int at this+0x2284 indexed by a.
@@ -45,7 +46,7 @@ void __thiscall DebugText::AddScaledValue(int aiIndex, int aiMultiplier)
 }
 
 // @fnv 0x00a0e470
-// src: XBOX_PDB 0x00a0e470
+// src: XBOX_DEBUG_PDB 0x00a0e470
 // pdb: DebugText::PrintX | DebugText.obj | debug, vtable slot, medium
 // pdb params: aiX, apFormatString, args
 // pdb locals: iret
@@ -62,6 +63,7 @@ int __cdecl DebugText_PrintX(DebugText* apDebugText, int aiX, const char* apForm
 
 // Calls the virtual method f4 on p with a, b, c, d, a pointer to e, and 0, returning its result.
 // @fnv 0x00a0e4b0
+// src: XBOX_DEBUG_PDB 0x00a0e4b0
 // pdb: DebugText::PrintX | DebugText.obj | debug, vtable slot, medium
 // pdb params: aiX, aeLocation, aeJustify, apFormatString, args
 // pdb locals: iret
@@ -75,7 +77,7 @@ int __cdecl InvokeVirtualWithArgs(DebugText* apObject, int aiArg1, int aiArg2, i
 }
 
 // @fnv 0x00a0e580
-// src: XBOX_PDB 0x00a0e580
+// src: XBOX_DEBUG_PDB 0x00a0e580
 // pdb: DebugText::PrintLine | DebugText.obj | debug, upstream name already matches, high
 // pdb params: aeLocation, aeJustify, apFormatString, args
 // pdb locals: iret
@@ -90,7 +92,7 @@ int __cdecl DebugText_PrintLine(DebugText* pThis, int aeLocation, int aeJustify,
 
 // Forwards a format string and its varargs to the object's virtual f4 with x, 0, 1 and a color, returning its result.
 // @fnv 0x00a0e690
-// src: XBOX_PDB 0x00a0e690
+// src: XBOX_DEBUG_PDB 0x00a0e690
 // pdb: DebugText::PrintXC | DebugText.obj | debug, vtable slot, medium
 // pdb params: aiX, aColor, apFormatString, args
 // pdb locals: iret
@@ -105,6 +107,7 @@ int DebugText_PrintXC(DebugText* aObj, int aiX, const NiColorA& arColor, const c
 
 // Forwards p1, p3, p4, p5, the varargs pointer and p2 to the virtual VFunc and returns its result.
 // @fnv 0x00a0e6d0
+// src: XBOX_DEBUG_PDB 0x00a0e6d0
 // pdb: DebugText::PrintXC | DebugText.obj | debug, vtable slot, medium
 // pdb params: aiX, aColor, aeLocation, aeJustify, apFormatString, args
 // pdb locals: iret
@@ -119,11 +122,11 @@ int __cdecl InvokeVFuncWithVarArgs(DebugText* pObject, int aiArg1, void* apArg2,
     return iret;
 }
 
-namespace fnv_00a0e710 {
+namespace fnv_PrintLineC {
 typedef char* va_list;
 // Forwards a format string and its va_list to the virtual vf18 debug-text method and returns its result.
 // @fnv 0x00a0e710
-// src: XBOX_PDB 0x00a0e710
+// src: XBOX_DEBUG_PDB 0x00a0e710
 // pdb: DebugText::PrintLineC | DebugText.obj | debug, upstream name already matches, high
 // pdb params: aColor, aeLocation, aeJustify, apFormatString, args
 // pdb locals: iret
@@ -135,24 +138,24 @@ int DebugText_PrintLineC(DebugText* pThis, const NiColorA* apTextColor, DEBUGTEX
     iret = ((int (__thiscall*)(DebugText*, DEBUGTEXT_LOCATION, DEBUGTEXT_JUSTIFY, const char*, va_list, const NiColorA*))(*(void***)pThis)[6])(pThis, aeLocation, aeJustify, apFormatString, args, apTextColor);
     return iret;
 }
-}  // namespace fnv_00a0e710
+}  // namespace fnv_PrintLineC
 
 extern "C" unsigned char __cdecl Interface_IsDebugTextVisible();
-extern int DAT_011f33dc;
-extern void (__stdcall *DAT_00fdf05c)(int*);
+extern int g_kDebugTextLock;
+extern void (__stdcall *g_pEnterCriticalSection)(int*);
 
 // @fnv 0x00a11820
-// src: COMMUNITY 0x00a11820
+// src: XBOX_DEBUG_PDB 0x00a11820
 // pdb: DebugText::Lock | DebugText.obj | debug, upstream name already matches, high
 void __cdecl DebugText_Lock()
 {
     if (Interface_IsDebugTextVisible())
-        DAT_00fdf05c(&DAT_011f33dc);
+        g_pEnterCriticalSection(&g_kDebugTextLock);
 }
 
-// 12-byte record of FUN_00a11c00 (first dword copied to +8 of the new one); not a map item: the callee 0x00a11db0
+// 12-byte record of AddTail (first dword copied to +8 of the new one); not a map item: the callee 0x00a11db0
 // takes the new record.
-struct FUN_00a11c00_Record {
+struct NiTPointerListBase_DFALL_NiTListItem_DebugText_DebugTextData_DebugText_DebugTextData_Record {
     unsigned int key;
     void* data;
     void* extra;
@@ -161,20 +164,20 @@ struct P03MM {
     void* __thiscall Allocate(unsigned int size);
 };
 extern P03MM g_memoryManager;
-struct FUN_00a11c00_Owner {
-    void NiTList_AddTail(FUN_00a11c00_Record* element);
-    void NewItem(FUN_00a11c00_Record* item);
+struct NiTPointerListBase_DFALL_NiTListItem_DebugText_DebugTextData_DebugText_DebugTextData_Owner {
+    void NiTList_AddTail(NiTPointerListBase_DFALL_NiTListItem_DebugText_DebugTextData_DebugText_DebugTextData_Record* element);
+    void NewItem(NiTPointerListBase_DFALL_NiTListItem_DebugText_DebugTextData_DebugText_DebugTextData_Record* item);
 };
 // Allocates a 12-byte record, stores item->key in its extra field, and passes it to 0x00a11db0.
 // @fnv 0x00a11c00
-// src: COMMUNITY 0x00a11c00
+// src: XBOX_DEBUG_PDB 0x00a11c00
 // pdb: NiTPointerListBase<DFALL<NiTListItem<DebugText::DebugTextData *> >,DebugText::DebugTextData *>::AddTail | DebugText.obj | debug, call graph, high
 // pdb params: element
 // pdb locals: pkNode
-void FUN_00a11c00_Owner::NiTList_AddTail(FUN_00a11c00_Record* element)
+void NiTPointerListBase_DFALL_NiTListItem_DebugText_DebugTextData_DebugText_DebugTextData_Owner::NiTList_AddTail(NiTPointerListBase_DFALL_NiTListItem_DebugText_DebugTextData_DebugText_DebugTextData_Record* element)
 {
-    FUN_00a11c00_Record* created = (FUN_00a11c00_Record*)g_memoryManager.Allocate(0xc);
-    FUN_00a11c00_Record* temp = created;
+    NiTPointerListBase_DFALL_NiTListItem_DebugText_DebugTextData_DebugText_DebugTextData_Record* created = (NiTPointerListBase_DFALL_NiTListItem_DebugText_DebugTextData_DebugText_DebugTextData_Record*)g_memoryManager.Allocate(0xc);
+    NiTPointerListBase_DFALL_NiTListItem_DebugText_DebugTextData_DebugText_DebugTextData_Record* temp = created;
     temp->extra = (void*)element->key;
     NewItem(temp);
 }
@@ -203,91 +206,95 @@ unsigned int __thiscall BSSimpleArray<void*>::BSSimpleArray_Add(void* &aValue)
 }
 
 struct PendingObj {
-    void FUN_00a0dcc0();
+    void DebugText_Class();
 };
 
 struct PendingOwner {
     void MemoryManager_Deallocate(PendingObj* apMem);
 };
 
-extern PendingOwner g_011f6238;
-extern PendingObj* g_011f33a8;
+extern PendingOwner g_memoryManager_011f6238;
+extern PendingObj* g_pPendingDebugText;
 
-// If g_011f33a8 is set, calls FUN_00a0dcc0 on it, passes it to g_011f6238.FUN_00aa4060, then clears g_011f33a8.
+// If g_pPendingDebugText is set, calls DebugText_Class on it, passes it to g_memoryManager_011f6238.Deallocate, then clears g_pPendingDebugText.
 // @fnv 0x00a0dae0
+// src: XBOX_DEBUG_PDB 0x00a0dae0
 // pdb: DebugText::Free | DebugText.obj | debug, object-file gap fill, medium
 void __cdecl ClearPendingObject() {
-    if (g_011f33a8 != 0) {
-        PendingObj* b = g_011f33a8;
+    if (g_pPendingDebugText != 0) {
+        PendingObj* b = g_pPendingDebugText;
         PendingObj* a = b;
         void* r;
         if (a != 0) {
-            if ((a->FUN_00a0dcc0(), 1) & 1) {
-                g_011f6238.MemoryManager_Deallocate(a);
+            if ((a->DebugText_Class(), 1) & 1) {
+                g_memoryManager_011f6238.MemoryManager_Deallocate(a);
             }
             r = a;
         } else {
             r = 0;
         }
-        g_011f33a8 = 0;
+        g_pPendingDebugText = 0;
     }
 }
 
-extern Setting DAT_011f33c8,DAT_011debac,DAT_011deec0;
-extern int DAT_01202800;
+extern Setting iDebugTextFont,iDebugTextTopBottomOffset,iDebugTextLeftRightOffset;
+extern int g_bAD6F40DefaultEnabled;
 struct Record { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34; float* unk38; };
-extern Record** DAT_011f33f8;
+extern Record** pInstance_011f33f8;
 bool Interface_GetFullHelp();
 // Computes height from a record's unk38, fills positions[3] from a margin setting, and sets left/right/center from the right margin setting.
 // @fnv 0x00a0e2a0
+// src: XBOX_DEBUG_PDB 0x00a0e2a0
 // pdb: DebugText::Reset | DebugText.obj | debug, vtable slot, medium
 // pdb locals: i
 void DebugText::UpdateLayoutPositions() {
- int* c = &DAT_011f33c8 ? reinterpret_cast<int*>(&DAT_011f33c8.uValue) : (DAT_01202800=0,&DAT_01202800);
- Record** e = DAT_011f33f8;
+ int* c = &iDebugTextFont ? reinterpret_cast<int*>(&iDebugTextFont.uValue) : (g_bAD6F40DefaultEnabled=0,&g_bAD6F40DefaultEnabled);
+ Record** e = pInstance_011f33f8;
  Record* j = e[*c-1];
  (*(int*)((char*)this + 0x2280)) = (int)((j->unk38 ? *j->unk38 : 0.0f)+3.0);
  int l;
  for (l=0;l<3;l++) {
-  int* margin = &DAT_011debac ? reinterpret_cast<int*>(&DAT_011debac.uValue) : (DAT_01202800=0,&DAT_01202800);
+  int* margin = &iDebugTextTopBottomOffset ? reinterpret_cast<int*>(&iDebugTextTopBottomOffset.uValue) : (g_bAD6F40DefaultEnabled=0,&g_bAD6F40DefaultEnabled);
   ((int*)((char*)this + 0x2284))[l] = *margin + (Interface_GetFullHelp() ? 4 : 1)*(*(int*)((char*)this + 0x2280));
  }
     {
- int* rightMargin = &DAT_011deec0 ? reinterpret_cast<int*>(&DAT_011deec0.uValue) : (DAT_01202800=0,&DAT_01202800);
+ int* rightMargin = &iDebugTextLeftRightOffset ? reinterpret_cast<int*>(&iDebugTextLeftRightOffset.uValue) : (g_bAD6F40DefaultEnabled=0,&g_bAD6F40DefaultEnabled);
  (*(int*)((char*)this + 0x2294)) = 0x500 - *rightMargin;
     }
     {
- int* fonts = &DAT_011deec0 ? reinterpret_cast<int*>(&DAT_011deec0.uValue) : (DAT_01202800=0,&DAT_01202800);
+ int* fonts = &iDebugTextLeftRightOffset ? reinterpret_cast<int*>(&iDebugTextLeftRightOffset.uValue) : (g_bAD6F40DefaultEnabled=0,&g_bAD6F40DefaultEnabled);
  (*(int*)((char*)this + 0x2290)) = *fonts;
     }
  (*(int*)((char*)this + 0x2298)) = (((*(int*)((char*)this + 0x2294))-(*(int*)((char*)this + 0x2290)))>>1)+(*(int*)((char*)this + 0x2290));}
 
-extern "C" int __cdecl FUN_00ecddf1(char* buf, unsigned int n, const char* fmt, char* args);
+extern "C" int __cdecl FormatStringVArgs(char* buf, unsigned int n, const char* fmt, char* args);
 
 // Formats pcFormat with pArgs into a 200-byte buffer, then prints it at iX and the selected line's Y.
 // @fnv 0x00a0e4f0
+// src: XBOX_DEBUG_PDB 0x00a0e4f0
 // pdb: DebugText::VAPrintX | DebugText.obj | debug, vtable slot, medium
 // pdb params: aiX, aeLocation, aeJustify, apFormatString, aArgs, apColor
 // pdb locals: string, iret
 int DebugText::PrintFormattedLine(int iX, int iLine, int iFlags, const char* pcFormat, char* pArgs, const NiColorA* pkColor)
 {
     char acBuffer2[200];
-    FUN_00ecddf1(acBuffer2, 200, pcFormat, pArgs);
+    FormatStringVArgs(acBuffer2, 200, pcFormat, pArgs);
     int iResult = Print(acBuffer2, (float)iX, (float)((int*)((char*)this + 0x2284))[iLine], iFlags, -1, -1.0f, 0, pkColor);
     return iResult;
 }
 
-int FUN_00ecddf1(char* pcBuffer, unsigned int uiSize, const char* pcFormat, char* pArgs);
+int FormatStringVArgs(char* pcBuffer, unsigned int uiSize, const char* pcFormat, char* pArgs);
 
 // Formats pcFormat with pArgs into a 200-byte buffer, prints it at slot iSlot's X/Y, advances that slot's Y by the line height, and returns the print result.
 // @fnv 0x00a0e5c0
+// src: XBOX_DEBUG_PDB 0x00a0e5c0
 // pdb: DebugText::VAPrintLine | DebugText.obj | debug, vtable slot, medium
 // pdb params: aeLocation, aeJustify, apFormatString, aArgs, apColor
 // pdb locals: string, iret
 int DebugText::PrintFormattedAtSlot(int iSlot, int m_iPayloadInteger, const char* pcFormat, char* pArgs, const NiColorA* pkColor) {
     int iResult;
     char acText[200];
-    FUN_00ecddf1(acText, sizeof(acText), pcFormat, pArgs);
+    FormatStringVArgs(acText, sizeof(acText), pcFormat, pArgs);
     iResult = Print(acText, (float)((int*)((char*)this + 0x2290))[iSlot], (float)((int*)((char*)this + 0x2284))[iSlot], m_iPayloadInteger, -1, -1.0f, 0, pkColor);
     ((int*)((char*)this + 0x2284))[iSlot] += (*(int*)((char*)this + 0x2280));
     return iResult;
@@ -299,19 +306,19 @@ struct ListNode_b5742 {
     unsigned int m_08;
 };
 
-struct FUN_00aa4060_shell {
+struct MemoryManager_View {
     void __thiscall MemoryManager_Deallocate(void* apMem);
 };
-extern FUN_00aa4060_shell DAT_011f6238;
+extern MemoryManager_View g_memoryManager_011f6238_2;
 
-struct FUN_00a1c080_shell {
+struct PopFront_Class {
     unsigned int __thiscall PopFront();
 };
-struct FUN_00a11fa0_shell {
+struct RemoveNextNode_Class {
     unsigned int __thiscall RemoveNextNode();
 };
 
-struct FUN_00a11e10_cls {
+struct LEAPCORE_CGraphManager {
     ListNode_b5742* m_00;
     ListNode_b5742* m_04;
     unsigned int m_08;
@@ -320,19 +327,20 @@ struct FUN_00a11e10_cls {
 };
 
 // @fnv 0x00a11e10
+// src: XBOX_RETAIL_PDB 0x00a11e10
 // pdb: LEAPCORE::CGraphManager::RemoveNode | graphmgr.obj | retail, upstream name already matches, high
 // pdb params: pNode
 // pdb locals: _ScopeTrace
-unsigned int FUN_00a11e10_cls::RemoveNode(ListNode_b5742** pNode) {
+unsigned int LEAPCORE_CGraphManager::RemoveNode(ListNode_b5742** pNode) {
     unsigned int unk00[6];
     ListNode_b5742* node3 = *pNode;
     if (node3 == m_00) {
         *pNode = node3->m_00;
-        return reinterpret_cast<FUN_00a1c080_shell*>(this)->PopFront();
+        return reinterpret_cast<PopFront_Class*>(this)->PopFront();
     }
     if (node3 == m_04) {
         *pNode = 0;
-        return reinterpret_cast<FUN_00a11fa0_shell*>(this)->RemoveNextNode();
+        return reinterpret_cast<RemoveNextNode_Class*>(this)->RemoveNextNode();
     }
     ListNode_b5742* prev = node3->m_04;
     ListNode_b5742* pNext = node3->m_00;
@@ -347,7 +355,7 @@ unsigned int FUN_00a11e10_cls::RemoveNode(ListNode_b5742** pNode) {
     node3->m_08 = 0;
     {
     ListNode_b5742* pDead = node3;
-    DAT_011f6238.MemoryManager_Deallocate(pDead);
+    g_memoryManager_011f6238_2.MemoryManager_Deallocate(pDead);
     }
     m_08 = m_08 - 1;
     return uiData;}
@@ -403,6 +411,7 @@ struct DebugTextEntry {
 
 // Searches the item list, then the 200-entry table, for a matching fX/fY/iFlags and returns its iResult, or 0 if none match.
 // @fnv 0x00a10630
+// src: XBOX_DEBUG_PDB 0x00a10630
 // pdb: DebugText::GetDebugText | DebugText.obj | debug, object-file gap fill, medium
 // pdb params: afX, afY, aiJustify
 // pdb locals: iprintItemCt, a
@@ -429,7 +438,7 @@ int DebugText::FindDebugTextResult(float fX, float fY, int iFlags) {
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
 #include <string.h>
-extern "C" void __cdecl FUN_00ecc7b0(char* destination, const char* source, unsigned int limit);
+extern "C" void __cdecl CopyStringBounded(char* destination, const char* source, unsigned int limit);
 struct SearchString {
     const char* data;
     unsigned short length;
@@ -445,7 +454,7 @@ struct SearchEntry {
 };
 struct SearchPointer { SearchEntry* value; };
 // @fnv 0x00a103e0
-// src: COMMUNITY 0x00a103e0
+// src: XBOX_DEBUG_PDB 0x00a103e0
 // pdb: DebugText::GetDebugText | DebugText.obj | debug, object-file gap fill, medium
 // pdb params: apBuf, afX, afY, aiJustify
 // pdb locals: bfoundText, iprintItemCt, a
@@ -472,7 +481,7 @@ bool DebugText::GetDebugText_0(char* destination, float x, float y, int flags)
                     SearchPointer** copyEntry = &(*(SearchPointer***)((char*)this + 0x2274))[i];
                     {
                     const char* source = (*copyEntry)->value->text.data;
-                    FUN_00ecc7b0(destination, source, 2046);
+                    CopyStringBounded(destination, source, 2046);
                     }
                 }
                 }
@@ -492,7 +501,7 @@ bool DebugText::GetDebugText_0(char* destination, float x, float y, int flags)
                 SearchString* text = &((SearchEntry*)((char*)this + 4))[j].text;
                 if ((text->length == 65535 ? (lengthData = text->data, strlen(lengthData)) : text->length) != 0) {
                     const char* source = ((SearchEntry*)((char*)this + 4))[j].text.data;
-                    FUN_00ecc7b0(destination, source, 2046);
+                    CopyStringBounded(destination, source, 2046);
                 }
                 }
                 }
@@ -507,10 +516,11 @@ bool DebugText::GetDebugText_0(char* destination, float x, float y, int flags)
 // Releases the global critical section when the game is running in a mode that
 // still owns it.
 // @fnv 0x00a11840
+// src: XBOX_DEBUG_PDB 0x00a11840
 // pdb: DebugText::Unlock | DebugText.obj | debug, call graph, medium
 void __cdecl ReleaseLock()
 {
     if (Interface_IsDebugTextVisible() != 0) {
-        LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_011f33dc);
+        LeaveCriticalSection((LPCRITICAL_SECTION)&g_kDebugTextLock);
     }
 }

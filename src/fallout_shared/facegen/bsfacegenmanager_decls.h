@@ -1,6 +1,6 @@
 // fallout_shared/facegen/bsfacegenmanager_decls.h: supporting declarations for bsfacegenmanager_ob1_variant.cpp
 
-extern BSFaceGenManager* DAT_011d59e8;
+extern BSFaceGenManager* g_pFaceGenManager;
 void BSFaceGenManager_InitializeSystem();
 extern "C" void* memset(void*, int, unsigned int);
 #include "../../../include/TESRace.h"
@@ -14,9 +14,9 @@ class FaceGenCoordArray
     void resize(unsigned int, bool);
 };
 extern "C" char* __insecure_strcpy(char*, const char*);
-char* FUN_00ec6380(char*, const char*);
-extern const char* DAT_0119b734[2];
-extern float DAT_01016970;
+char* BNStrcat(char*, const char*);
+extern const char* g_apHairPartSuffixes[2];
+extern float g_fPrjMaxDistance_01016970;
 #include "../../../include/NiPointer.h"
 class NiTexture;
 class FaceGenPaletteBase
@@ -32,4 +32,4 @@ class FaceGenPaletteEntry : public FaceGenPaletteBase
     ~FaceGenPaletteEntry();
 };
 
-extern const char DAT_0104aad0[];
+extern const char str_FaceGenHair[];

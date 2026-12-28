@@ -1,4 +1,4 @@
-extern NiFixedString* DAT_011c61e0;
+extern NiFixedString* g_pkNodeNameClose;
 
 // The shared playing-sequence set exposes its layout but not these out-of-line accessors.
 class NiControllerManagerPlayingSequences

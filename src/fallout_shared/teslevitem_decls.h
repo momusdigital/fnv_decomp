@@ -4,10 +4,10 @@
 
 #include "../../include/SETTING_VALUE.h"
 #include "../../include/SettingT_GameSettingCollection_.h"
-class GlobalObject2_0040c150 : public SettingT_GameSettingCollection_
+class SettingT_GameSettingCollection_GlobalObject2 : public SettingT_GameSettingCollection_
 {
 };
-extern GlobalObject2_0040c150 g_011c8f00;
+extern SettingT_GameSettingCollection_GlobalObject2 iLevItemLevelDifferenceMax;
 #include "layout_support.h"
 #include "../../include/TESBoundObject.h"
 #include "../../include/TESLeveledList.h"
@@ -31,7 +31,7 @@ class LeveledObject
     unsigned short pad2;
     void LEVELED_OBJECT_FILE_Endian();
 };
-extern LeveledObject* DAT_011c8f1c;
+extern LeveledObject* g_pLoadingLevItemEntry;
 extern "C" void* __cdecl memset(void*, int, size_t);
 extern "C" void* __cdecl _alloca(size_t);
 #endif

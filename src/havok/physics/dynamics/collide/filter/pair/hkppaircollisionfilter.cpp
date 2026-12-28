@@ -2,7 +2,7 @@
 // Keep this unit's original intrinsic lane representation for matching code generation.
 #ifndef _INCLUDED_MM2
 #define _INCLUDED_MM2
-// Exe 0x00def570 FUN_00def570: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00def570 hkReal_IntegrateConstraintSchemas: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     unsigned __int32 m128_u32[4];
@@ -69,7 +69,7 @@ int HashCls::hkpPairCollisionFilter_disableCollisionsBetween(int entityA, int en
     return (int)n;
 }
 
-namespace fnv_00def350 {
+namespace fnv_hkpPairCollisionFilter_00def350 {
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
 struct DEF350PointerMap
@@ -122,7 +122,7 @@ struct __declspec(novtable) DEF350ListenerD
     virtual void vfunc04();
 };
 
-struct FUN_00def350 : DEF350Base, DEF350ListenerA, DEF350ListenerB, DEF350ListenerC, DEF350ListenerD
+struct hkpPairCollisionFilter : DEF350Base, DEF350ListenerA, DEF350ListenerB, DEF350ListenerC, DEF350ListenerD
 {
     int unk18;
     int unk1C;
@@ -133,19 +133,20 @@ struct FUN_00def350 : DEF350Base, DEF350ListenerA, DEF350ListenerB, DEF350Listen
     DEF350PointerMap m_map;
     hkReferencedObject* m_object;
 
-    FUN_00def350(hkReferencedObject* childFilter);
+    hkpPairCollisionFilter(hkReferencedObject* childFilter);
 };
 
 // @fnv 0x00def350
+// src: XBOX_RETAIL_PDB 0x00def350
 // pdb: hkpPairCollisionFilter::hkpPairCollisionFilter | hkpPairCollisionFilter.obj | retail, object-file gap fill, high
 // pdb params: childFilter
-FUN_00def350::FUN_00def350(hkReferencedObject* childFilter) : m_object(childFilter)
+hkpPairCollisionFilter::hkpPairCollisionFilter(hkReferencedObject* childFilter) : m_object(childFilter)
 {
     unk20 = 5;
     if (childFilter)
         childFilter->addReference();
 }
-}  // namespace fnv_00def350
+}  // namespace fnv_hkpPairCollisionFilter_00def350
 
 struct Owner;
 
@@ -237,7 +238,7 @@ struct ResultWriter
     void hkpPairCollisionFilter_isCollisionEnabled(char* apResult, Converted* apFirst, Converted* apSecond);
 };
 
-struct FUN_00def450_cls
+struct isCollisionEnabled_Class
 {
     int unk00;
     int unk04;
@@ -258,9 +259,10 @@ struct FUN_00def450_cls
 };
 
 // @fnv 0x00def450
+// src: XBOX_RETAIL_PDB 0x00def450
 // pdb: hkpPairCollisionFilter::isCollisionEnabled | hkpPairCollisionFilter.obj | retail, vtable slot, high
 // pdb params: input, a, b, bContainer, bKey
-char* FUN_00def450_cls::CheckAndWriteResult(char* apResult, Operand* apFirst, Operand* apSecond)
+char* isCollisionEnabled_Class::CheckAndWriteResult(char* apResult, Operand* apFirst, Operand* apSecond)
 {
     if (m_pHolder != 0)
     {
@@ -298,7 +300,7 @@ struct CheckHolder070
     int unk08;
     HolderCheckSub m_kSub;
 };
-struct FUN_00def070_cls
+struct hkpPairCollisionFilter_View
 {
     int unk00;
     int unk04;
@@ -314,15 +316,15 @@ struct FUN_00def070_cls
     int unk2c;
     CheckHolder070* m_pHolder;
 
-    HolderCheckResult hkpPairCollisionFilter_isCollisionEnabled_00def070(int input, int a3, int b, int containerShapeA, int containerShapeB, int keyA, int keyB);
+    HolderCheckResult isCollisionEnabled(int input, int a3, int b, int containerShapeA, int containerShapeB, int keyA, int keyB);
 };
 
 // Returns true if m_pHolder is null or its sub-object's Check returns a nonzero value.
 // @fnv 0x00def070
-// src: HAVOK_LIB 0x00def070
+// src: XBOX_RETAIL_PDB 0x00def070
 // pdb: hkpPairCollisionFilter::isCollisionEnabled | hkpPairCollisionFilter.obj | retail, vtable slot, high
 // pdb params: input, a, b, bContainer, bKey
-HolderCheckResult FUN_00def070_cls::hkpPairCollisionFilter_isCollisionEnabled_00def070(int input, int aiArg3, int b, int containerShapeA, int containerShapeB, int keyA,
+HolderCheckResult hkpPairCollisionFilter_View::isCollisionEnabled(int input, int aiArg3, int b, int containerShapeA, int containerShapeB, int keyA,
                                                  int keyB)
 {
     return HolderCheckResult(!m_pHolder ||
@@ -369,6 +371,7 @@ class DfCls
 
 // Writes to apOut whether m_2c is null or its sub-object's Check returns a non-zero status.
 // @fnv 0x00def0d0
+// src: XBOX_RETAIL_PDB 0x00def0d0
 // pdb: hkpPairCollisionFilter::isCollisionEnabled | hkpPairCollisionFilter.obj | retail, vtable slot, high
 // pdb params: input, a, b, bContainer, bKey
 unsigned char* DfCls::CheckSubStatus(unsigned char* input, int a2, int b, int bContainer, int bKey)
@@ -425,14 +428,14 @@ class DEF120Wrapper
     int unk24;
     DEF120Owner* m_pkOwnerManager;
 
-    DEF120Bool hkpPairCollisionFilter_isCollisionEnabled_00def120(const void* pvA, const void* collidableB) const;
+    DEF120Bool isCollisionEnabled(const void* pvA, const void* collidableB) const;
 };
 
 // @fnv 0x00def120
-// src: HAVOK_LIB 0x00def120
+// src: XBOX_RETAIL_PDB 0x00def120
 // pdb: hkpPairCollisionFilter::isCollisionEnabled | hkpPairCollisionFilter.obj | retail, vtable slot, high
 // pdb params: input, a, b, bContainer, bKey
-DEF120Bool DEF120Wrapper::hkpPairCollisionFilter_isCollisionEnabled_00def120(const void* pvA, const void* collidableB) const
+DEF120Bool DEF120Wrapper::isCollisionEnabled(const void* pvA, const void* collidableB) const
 {
     return !m_pkOwnerManager || m_pkOwnerManager->m_kFilter.IsCollisionEnabled(pvA, collidableB);
 }
@@ -527,7 +530,7 @@ class hkListDEF0
 
 // Returns true if m_iFilter is null or if m_iFilter->IsCollisionEnabled returns true for the given arguments.
 // @fnv 0x00def020
-// src: HAVOK_LIB 0x00def020
+// src: XBOX_RETAIL_PDB 0x00def020
 // pdb: hkpPairCollisionFilter::isCollisionEnabled | hkpPairCollisionFilter.obj | retail, vtable slot, high
 // pdb params: input, a, b, bContainer, bKey
 hkBool hkListDEF0::hkpPairCollisionFilter_isCollisionEnabled(const void* input, const void* b, const void* c, const void* bContainer, const void* bKey) const
@@ -539,21 +542,21 @@ hkBool hkListDEF0::hkpPairCollisionFilter_isCollisionEnabled(const void* input, 
 // through its second base. PrimaryBase is vptr + one int (8 bytes).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00def4c0();
+    virtual void hkpCollidableCollidableFilter_ScalarDeletingDestructor();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00def4c0();
+    virtual void hkpCollidableCollidableFilter_ScalarDeletingDestructor();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00def4c0
-// src: GUESS 0x00def4c0 (confidence: low)
-    virtual void AdjustThisAndForward_00def4c0();
+// src: EXE 0x00def4c0
+    virtual void hkpCollidableCollidableFilter_ScalarDeletingDestructor();
 };
 
 Derived::Derived()
@@ -562,7 +565,7 @@ Derived::Derived()
 struct DEF4D0Primary
 {
     virtual void vfunc00();
-    virtual void FUN_00def4d0();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
     int unk08;
@@ -570,7 +573,7 @@ struct DEF4D0Primary
 
 struct DEF4D0Secondary
 {
-    virtual void FUN_00def4d0();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct DEF4D0Object : DEF4D0Primary, DEF4D0Secondary
@@ -578,7 +581,8 @@ struct DEF4D0Object : DEF4D0Primary, DEF4D0Secondary
     DEF4D0Object();
 
 // @fnv 0x00def4d0
-    virtual void FUN_00def4d0();
+// src: EXE 0x00def4d0
+    virtual void ScalarDeletingDestructor();
 };
 
 DEF4D0Object::DEF4D0Object()
@@ -587,7 +591,7 @@ DEF4D0Object::DEF4D0Object()
 struct DEF4E0Primary
 {
     virtual void vfunc00();
-    virtual void AdjustThisAndForward_00def4e0();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
     int unk08;
@@ -596,7 +600,7 @@ struct DEF4E0Primary
 
 struct DEF4E0Secondary
 {
-    virtual void AdjustThisAndForward_00def4e0();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct DEF4E0Object : DEF4E0Primary, DEF4E0Secondary
@@ -604,8 +608,8 @@ struct DEF4E0Object : DEF4E0Primary, DEF4E0Secondary
     DEF4E0Object();
 
 // @fnv 0x00def4e0
-// src: GUESS 0x00def4e0 (confidence: low)
-    virtual void AdjustThisAndForward_00def4e0();
+// src: EXE 0x00def4e0
+    virtual void ScalarDeletingDestructor();
 };
 
 DEF4E0Object::DEF4E0Object()
@@ -614,7 +618,7 @@ DEF4E0Object::DEF4E0Object()
 struct DEF4F0Primary
 {
     virtual void unk00();
-    virtual void FUN_00def4f0();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
     int unk08;
@@ -624,7 +628,7 @@ struct DEF4F0Primary
 
 struct DEF4F0Secondary
 {
-    virtual void FUN_00def4f0();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct DEF4F0Object : DEF4F0Primary, DEF4F0Secondary
@@ -633,28 +637,29 @@ struct DEF4F0Object : DEF4F0Primary, DEF4F0Secondary
 
     virtual void unk00();
 // @fnv 0x00def4f0
-    virtual void FUN_00def4f0();
+// src: EXE 0x00def4f0
+    virtual void ScalarDeletingDestructor();
 };
 
 DEF4F0Object::DEF4F0Object()
 {}
 
-namespace fnv_00def160 {
-extern int DAT_010da0c8;
-extern int DAT_010da0bc;
-extern int DAT_010da0a8;
-extern int DAT_010da09c;
-extern int DAT_010da090;
-extern int DAT_010c3b8c;
-extern int DAT_010c3bac;
-extern int DAT_010c3b98;
-extern int DAT_010c3b80;
-extern int DAT_0102e388;
+namespace fnv_hkpPairCollisionFilter {
+extern int hkpPairCollisionFilter_vtable_010da0c8;
+extern int hkpPairCollisionFilter_vtable_010da0bc;
+extern int hkpPairCollisionFilter_vtable_010da0a8;
+extern int hkpPairCollisionFilter_vtable_010da09c;
+extern int hkpPairCollisionFilter_vtable;
+extern int hkpRayCollidableFilter_vtable;
+extern int hkpRayShapeCollectionFilter_vtable;
+extern int hkpShapeCollectionFilter_vtable;
+extern int hkListenerACBFB_vtable;
+extern int hkBaseObject_vtable;
 
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00def160_Sub
+struct hkDataArrayNative_Sub
 {
     int unk00;
     int unk04;
@@ -664,7 +669,7 @@ struct FUN_00def160_Sub
     void Object_DoNothing();
 };
 
-class FUN_00def160_cls
+class hkpPairCollisionFilter_Class
 {
   public:
     void* m_vp00;
@@ -679,7 +684,7 @@ class FUN_00def160_cls
     int unk24;
     int unk28;
     int unk2C;
-    FUN_00def160_Sub m_sub;
+    hkDataArrayNative_Sub m_sub;
     hkReferencedObject* m_pReference;
 
     void hkpPairCollisionFilter_dtor();
@@ -688,16 +693,16 @@ class FUN_00def160_cls
 // @fnv 0x00def160
 // src: XBOX_RETAIL_PDB 0x00def160
 // pdb: hkpPairCollisionFilter::~hkpPairCollisionFilter | hkpPairCollisionFilter.obj | retail, object-file gap fill, high
-void FUN_00def160_cls::hkpPairCollisionFilter_dtor()
+void hkpPairCollisionFilter_Class::hkpPairCollisionFilter_dtor()
 {
     hkMemoryRouter* pHolder;
-    FUN_00def160_Sub* pSub;
+    hkDataArrayNative_Sub* pSub;
 
-    m_vp00 = (void*)&DAT_010da0c8;
-    m_vp08 = (void*)&DAT_010da0bc;
-    m_vp0C = (void*)&DAT_010da0a8;
-    m_vp10 = (void*)&DAT_010da09c;
-    m_vp14 = (void*)&DAT_010da090;
+    m_vp00 = (void*)&hkpPairCollisionFilter_vtable_010da0c8;
+    m_vp08 = (void*)&hkpPairCollisionFilter_vtable_010da0bc;
+    m_vp0C = (void*)&hkpPairCollisionFilter_vtable_010da0a8;
+    m_vp10 = (void*)&hkpPairCollisionFilter_vtable_010da09c;
+    m_vp14 = (void*)&hkpPairCollisionFilter_vtable;
 
     if (m_pReference != 0)
     {
@@ -709,15 +714,15 @@ void FUN_00def160_cls::hkpPairCollisionFilter_dtor()
     pSub->hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate(pHolder->m_heap);
     pSub->Object_DoNothing();
 
-    m_vp14 = (void*)&DAT_010c3b8c;
-    m_vp10 = (void*)&DAT_010c3bac;
-    m_vp0C = (void*)&DAT_010c3b98;
-    m_vp08 = (void*)&DAT_010c3b80;
-    m_vp00 = (void*)&DAT_0102e388;
+    m_vp14 = (void*)&hkpRayCollidableFilter_vtable;
+    m_vp10 = (void*)&hkpRayShapeCollectionFilter_vtable;
+    m_vp0C = (void*)&hkpShapeCollectionFilter_vtable;
+    m_vp08 = (void*)&hkListenerACBFB_vtable;
+    m_vp00 = (void*)&hkBaseObject_vtable;
 }
-}  // namespace fnv_00def160
+}  // namespace fnv_hkpPairCollisionFilter
 
-namespace fnv_00def500 {
+namespace fnv_hkpPairCollisionFilter_Destroy {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 struct CpuObject
 {
@@ -726,7 +731,7 @@ struct CpuObject
     void hkpPairCollisionFilter_dtor();
     CpuObject* hkpPairCollisionFilter_Destroy(unsigned int flags);
 };
-// Calls FUN_00def160, and if the low bit of flags is set, releases this through the memory router allocator, then returns this.
+// Calls hkpPairCollisionFilter, and if the low bit of flags is set, releases this through the memory router allocator, then returns this.
 // @fnv 0x00def500
 // src: COMMUNITY 0x00def500
 // pdb: hkpPairCollisionFilter::`scalar deleting destructor' | hkpPairCollisionFilter.obj | retail, vtable slot, high
@@ -740,7 +745,7 @@ CpuObject* CpuObject::hkpPairCollisionFilter_Destroy(unsigned int flags)
     }
     return this;
 }
-}  // namespace fnv_00def500
+}  // namespace fnv_hkpPairCollisionFilter_Destroy
 
 typedef float hkReal;
 typedef signed char hkInt8;

@@ -6,43 +6,43 @@
 #include "../../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../../include/hkMemoryRouter.h"
 
-struct CallTarget_00e5c370
+struct InsertAndDelete_CallTarget
 {
     int InsertAndDelete(int, int, int, int, int);
 };
 struct SearchObject
 {
-    int ProcessAndReturnValue_00e5c420(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+    int InsertRangeAt(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 // @fnv 0x00e5c420
-// src: GUESS 0x00e5c420 (confidence: low)
-int SearchObject::ProcessAndReturnValue_00e5c420(unsigned int auiParam0, unsigned int auiParam1, unsigned int auiParam2,
+// src: GUESS 0x00e5c420 (confidence: medium)
+int SearchObject::InsertRangeAt(unsigned int auiParam0, unsigned int auiParam1, unsigned int auiParam2,
                                unsigned int auiParam3)
 {
     unsigned int callResult0 =
-        (unsigned int)((CallTarget_00e5c370*)this)
+        (unsigned int)((InsertAndDelete_CallTarget*)this)
             ->InsertAndDelete((int)auiParam0, (int)auiParam1, (int)0u, (int)auiParam2, (int)auiParam3);
     return (int)callResult0;
 }
 
-namespace fnv_00e5c440 {
-struct CallTarget_00e5c420
+namespace fnv_InsertOneAt {
+struct InsertRangeAt_CallTarget
 {
-    int ProcessAndReturnValue_00e5c420(int, int, int, int);
+    int InsertRangeAt(int, int, int, int);
 };
 struct SearchObject
 {
-    int ProcessAndReturnValue_00e5c440(unsigned int arg0, unsigned int arg1, unsigned int arg2);
+    int InsertOneAt(unsigned int arg0, unsigned int arg1, unsigned int arg2);
 };
 // @fnv 0x00e5c440
-// src: GUESS 0x00e5c440 (confidence: low)
-int SearchObject::ProcessAndReturnValue_00e5c440(unsigned int arg0, unsigned int arg1, unsigned int arg2)
+// src: GUESS 0x00e5c440 (confidence: medium)
+int SearchObject::InsertOneAt(unsigned int arg0, unsigned int arg1, unsigned int arg2)
 {
     unsigned int callResult0 =
-        (unsigned int)((CallTarget_00e5c420*)this)->ProcessAndReturnValue_00e5c420((int)arg0, (int)arg1, (int)arg2, (int)1u);
+        (unsigned int)((InsertRangeAt_CallTarget*)this)->InsertRangeAt((int)arg0, (int)arg1, (int)arg2, (int)1u);
     return (int)callResult0;
 }
-}  // namespace fnv_00e5c440
+}  // namespace fnv_InsertOneAt
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
@@ -53,10 +53,10 @@ struct DispatchTarget
 
 struct OutObject
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 
-struct FUN_00e5c460_cls
+struct hkpConstraintChainInstance_View
 {
     int unk00;
     int unk04;
@@ -77,18 +77,18 @@ struct FUN_00e5c460_cls
     void hkpConstraintChainInstance_insertEntityAtFront(OutObject* entity);
 };
 
-// Gets an hkMemoryRouter, passes its allocator to m_38.CallWithFlag, then calls FUN_00c90510 on a1.
+// Gets an hkMemoryRouter, passes its allocator to m_38.CallWithFlag, then calls hkReferencedObject_addReference on a1.
 // @fnv 0x00e5c460
-// src: HAVOK_LIB 0x00e5c460
+// src: XBOX_RETAIL_PDB 0x00e5c460
 // pdb: hkpConstraintChainInstance::insertEntityAtFront | hkpConstraintChainUtil.obj | retail, upstream name already matches, high
 // pdb params: entity
 // pdb locals: assertBuf, ostr
-void FUN_00e5c460_cls::hkpConstraintChainInstance_insertEntityAtFront(OutObject* entity)
+void hkpConstraintChainInstance_View::hkpConstraintChainInstance_insertEntityAtFront(OutObject* entity)
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     void* pValue = pHolder->m_heap;
     m_38.CallWithFlag(pValue, 0, &entity);
-    entity->FUN_00c90510();
+    entity->hkReferencedObject_addReference();
 }
 
 #include <xmmintrin.h>
@@ -100,7 +100,7 @@ __declspec(align(16)) struct XfOut_cls
     unsigned int m_0c;
 };
 
-struct FUN_00c7f690_cls
+struct hkVector4_setTransformedInversePos_Class
 {
     void hkVector4_setTransformedInversePos(const __m128* m, const __m128* v);
 };
@@ -141,7 +141,7 @@ static char* XfSelectRec(char* rec)
 }
 
 // @fnv 0x00e5b3a0
-// src: HAVOK_LIB 0x00e5b3a0
+// src: XBOX_RETAIL_PDB 0x00e5b3a0
 // pdb: hkpConstraintChainUtil::addConstraintToBallSocketChain | hkpConstraintChainUtil.obj | retail, upstream name already matches, high
 // pdb params: instance, entityToAppend, pivotWs
 // pdb locals: info, assertBuf, ostr
@@ -151,14 +151,14 @@ void hkpConstraintChainUtil_addConstraintToBallSocketChain(XfScene_cls* instance
     char* p1 = XfSelectRec(instance->m_38[instance->m_3c - 1] + 0x10);
     char* p2 = XfSelectRec((char*)entityToAppend + 0x10);
     XfOut_cls outs[2];
-    ((FUN_00c7f690_cls*)&outs[0])->hkVector4_setTransformedInversePos((const __m128*)(p1 + 0xf0), pivotWs);
-    ((FUN_00c7f690_cls*)&outs[1])->hkVector4_setTransformedInversePos((const __m128*)(p2 + 0xf0), pivotWs);
+    ((hkVector4_setTransformedInversePos_Class*)&outs[0])->hkVector4_setTransformedInversePos((const __m128*)(p1 + 0xf0), pivotWs);
+    ((hkVector4_setTransformedInversePos_Class*)&outs[1])->hkVector4_setTransformedInversePos((const __m128*)(p2 + 0xf0), pivotWs);
     sub->addConstraintInfoInBodySpace(&outs[0], &outs[1]);
     instance->addEntity(entityToAppend);
 }
 
-namespace fnv_00e5b440 {
-struct __declspec(align(16)) FUN_00c7f690_cls
+namespace fnv_addConstraintToPoweredChain {
+struct __declspec(align(16)) hkVector4_setTransformedInversePos_Class
 {
     int unk00;
     int unk04;
@@ -232,8 +232,8 @@ void hkpConstraintChainUtil_addConstraintToPoweredChain(Owner* instance, char* e
     // The two transformed points form one adjacent pair consumed by the callback.
     struct LocalPoints
     {
-        FUN_00c7f690_cls first;
-        FUN_00c7f690_cls second;
+        hkVector4_setTransformedInversePos_Class first;
+        hkVector4_setTransformedInversePos_Class second;
     } points;
     points.first.hkVector4_setTransformedInversePos((const __m128*)(e1 + 0xf0), pivotWs);
     points.second.hkVector4_setTransformedInversePos((const __m128*)(e2 + 0xf0), pivotWs);
@@ -246,10 +246,10 @@ void hkpConstraintChainUtil_addConstraintToPoweredChain(Owner* instance, char* e
     pCallee->addConstraintInfoInBodySpace(&points.first, &points.second, (void*)&relativeOrientation, motor0, motor1, motor2);
     instance->addEntity(entityToAppend);
 }
-}  // namespace fnv_00e5b440
+}  // namespace fnv_addConstraintToPoweredChain
 
-// FUN_00e5b8f0: __cdecl, 317 bytes
-// Two 16-byte keys are filled by FUN_00e5ad40; the sorted-list tail is compared against
+// addConstraintToChain: __cdecl, 317 bytes
+// Two 16-byte keys are filled by getConstraintPivots; the sorted-list tail is compared against
 // the owner's keys; the matching branch hands a 32-byte pair to a sub-object or holder.
 
 struct __declspec(align(16)) Tmp16
@@ -284,7 +284,7 @@ struct KeyOwnerA
 
 struct Sub18
 {
-    void ProcessAndReturnValue_00e5c440(hkMemoryAllocator* a, int b, Pair32* c);
+    void InsertOneAt(hkMemoryAllocator* a, int b, Pair32* c);
 };
 
 struct OwnerC
@@ -323,9 +323,9 @@ struct ListB
 
 int hkpConstraintUtils_getConstraintPivots(KeyOwnerA* a, Tmp16* pivotInAOut, Tmp16* pivotInBOut);
 
-// Returns 1 if FUN_00e5ad40 is nonzero or no key matches; else matches a1's m_14/m_18 to a2's list ends, calls a3 helpers, updates a2 and returns 0.
+// Returns 1 if getConstraintPivots is nonzero or no key matches; else matches a1's m_14/m_18 to a2's list ends, calls a3 helpers, updates a2 and returns 0.
 // @fnv 0x00e5b8f0
-// src: XBOX_PDB 0x00e5b8f0
+// src: XBOX_RETAIL_PDB 0x00e5b8f0
 // pdb: hkpConstraintChainUtil::addConstraintToChain | hkpConstraintChainUtil.obj | retail, upstream name already matches, high
 // pdb params: newChildInstance, chainInstance, chainData
 // pdb locals: pivotB, pivotA, assertBuf, ostr, info
@@ -360,7 +360,7 @@ int hkpConstraintChainUtil_addConstraintToChain(KeyOwnerA* newChildInstance, Lis
         CopyTmp16(&p.lo, &keyPair.hi);
         CopyTmp16(&p.hi, &keyPair.lo);
         hkMemoryRouter* h = hkMemoryRouter_getInstance();
-        chainData->m_18.ProcessAndReturnValue_00e5c440(reinterpret_cast<hkMemoryAllocator*>(h->m_heap), 0, &p);
+        chainData->m_18.InsertOneAt(reinterpret_cast<hkMemoryAllocator*>(h->m_heap), 0, &p);
         chainInstance->hkpConstraintChainInstance_insertEntityAtFront(newChildInstance->m_18);
         return 0;
     }
@@ -370,7 +370,7 @@ int hkpConstraintChainUtil_addConstraintToChain(KeyOwnerA* newChildInstance, Lis
         CopyTmp16(&p.lo, &keyPair.lo);
         CopyTmp16(&p.hi, &keyPair.hi);
         hkMemoryRouter* h = hkMemoryRouter_getInstance();
-        chainData->m_18.ProcessAndReturnValue_00e5c440(reinterpret_cast<hkMemoryAllocator*>(h->m_heap), 0, &p);
+        chainData->m_18.InsertOneAt(reinterpret_cast<hkMemoryAllocator*>(h->m_heap), 0, &p);
         chainInstance->hkpConstraintChainInstance_insertEntityAtFront(newChildInstance->m_14);
         return 0;
     }
@@ -384,29 +384,29 @@ inline void* operator new(unsigned int, void* p)
 inline void operator delete(void*, void*)
 {}
 
-struct S_00e5c370_Alloc;
-struct __declspec(align(16)) S_00e5c370_Vec
+struct InsertAndDelete_Alloc;
+struct __declspec(align(16)) InsertAndDelete_Vec
 {
     float x, y, z, w;
 };
-struct S_00e5c370_Elem
+struct InsertAndDelete_Elem
 {
-    S_00e5c370_Vec a;
-    S_00e5c370_Vec b;
-    S_00e5c370_Elem(const S_00e5c370_Elem& o)
+    InsertAndDelete_Vec a;
+    InsertAndDelete_Vec b;
+    InsertAndDelete_Elem(const InsertAndDelete_Elem& o)
     {
         reinterpret_cast<__m128&>(a) = reinterpret_cast<const __m128&>(o.a);
         reinterpret_cast<__m128&>(b) = reinterpret_cast<const __m128&>(o.b);
     }
 };
-void __cdecl hkArrayUtil__reserve(S_00e5c370_Alloc& mem, void* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil__reserve(InsertAndDelete_Alloc& mem, void* array, int numElem, int sizeElem);
 void __cdecl hkMemUtil_memMove(void* dst, const void* src, int nbytes);
 
 template <class T>
-static __forceinline void S_00e5c370_ArrayBase_GrowArrayCapacity(hkArrayBase<T>& self, S_00e5c370_Alloc& a, int n);
+static __forceinline void InsertAndDelete_ArrayBase_GrowArrayCapacity(hkArrayBase<T>& self, InsertAndDelete_Alloc& a, int n);
 
 template <class T>
-static __forceinline void S_00e5c370_ArrayBase_GrowArrayCapacity(hkArrayBase<T>& self, S_00e5c370_Alloc& a, int n)
+static __forceinline void InsertAndDelete_ArrayBase_GrowArrayCapacity(hkArrayBase<T>& self, InsertAndDelete_Alloc& a, int n)
 {
         const int cap = self.getCapacity();
         if (cap < n)
@@ -420,15 +420,15 @@ static __forceinline void S_00e5c370_ArrayBase_GrowArrayCapacity(hkArrayBase<T>&
 
 
 template <>
-void hkArrayBase<S_00e5c370_Elem>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, const S_00e5c370_Elem* apElements, int numtoinsert)
+void hkArrayBase<InsertAndDelete_Elem>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, const InsertAndDelete_Elem* apElements, int numtoinsert)
 {
         int newsize = m_iElementCount + numtoinsert - numdel;
         int numtomove = m_iElementCount - index - numdel;
         if (newsize > getCapacity())
-            S_00e5c370_ArrayBase_GrowArrayCapacity(*this, reinterpret_cast<S_00e5c370_Alloc&>(alloc), newsize);
-        hkMemUtil_memMove(m_data + index + numtoinsert, m_data + index + numdel, numtomove * sizeof(S_00e5c370_Elem));
-        S_00e5c370_Elem* dst = m_data + index;
+            InsertAndDelete_ArrayBase_GrowArrayCapacity(*this, reinterpret_cast<InsertAndDelete_Alloc&>(alloc), newsize);
+        hkMemUtil_memMove(m_data + index + numtoinsert, m_data + index + numdel, numtomove * sizeof(InsertAndDelete_Elem));
+        InsertAndDelete_Elem* dst = m_data + index;
         for (int i = 0; i < numtoinsert; i++)
-            new (dst + i) S_00e5c370_Elem(apElements[i]);
+            new (dst + i) InsertAndDelete_Elem(apElements[i]);
         m_iElementCount = newsize;
     }

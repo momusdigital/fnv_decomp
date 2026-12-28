@@ -14,8 +14,8 @@ struct __declspec(align(16)) hkVec4f
 {
     float x, y, z, w;
 };
-extern float DAT_012683b0;
-struct FUN_008cd6a0_Class
+extern float g_kIdentityQuaternion;
+struct set_Class
 {
     hkVector4 m_kColumn0;
     hkVector4 m_kColumn1;
@@ -38,7 +38,7 @@ struct FUN_008cd6a0_Class
 struct __declspec(align(16)) ShapeBase : hkReferencedObject
 {
     int m_ulUserData;
-    FUN_008cd6a0_Class m_kMotionTransform;
+    set_Class m_kMotionTransform;
     int m_type;
 
     ShapeBase()
@@ -48,13 +48,13 @@ struct __declspec(align(16)) ShapeBase : hkReferencedObject
         m_kMotionTransform.setIdentity();
     }
 };
-struct __declspec(align(16)) FUN_00e0af50 : ShapeBase
+struct __declspec(align(16)) hkDisplaySphere : ShapeBase
 {
     hkVec4f m_vec;
     int m_kPointA;
     int m_kPointB;
 
-    FUN_00e0af50(const hkVec4f& v, int a, int b);
+    hkDisplaySphere(const hkVec4f& v, int a, int b);
 };
 void __stdcall nullsub_91(int a, int b);
 
@@ -156,7 +156,7 @@ template <class Array> static __forceinline void SubdivExpand(Array* array, int 
 }
 
 // @fnv 0x00e0afe0
-// src: XBOX_PDB 0x00e0afe0
+// src: XBOX_RETAIL_PDB 0x00e0afe0
 // pdb: _subdivideRecursive | hkDisplaySphere.obj | retail, upstream name already matches, high
 // pdb params: geometry, triIndex, radius, recursionsLeft
 void __cdecl _subdivideRecursive(SubdivMesh* geometry, int triIndex, float radius, float recursionsLeft)

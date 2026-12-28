@@ -9,37 +9,37 @@
 #include "../../include/NiFrustumPlanes.h"
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 extern "C" const NiPoint3 NiPoint3_ZERO;
-extern const float runtimeFloatSettingDefault100;
+extern const float kFloat_90_010249d8;
 
-class FUN_00c49fe0
+class BSSimpleArray_NiFrustumPlanes_1024
 {
   public:
-    FUN_00c49fe0();
-    ~FUN_00c49fe0();
-    void FUN_00c4a070(int aiNewSize, int abFreeMemory);
+    BSSimpleArray_NiFrustumPlanes_1024();
+    ~BSSimpleArray_NiFrustumPlanes_1024();
+    void BSSimpleArray_NiFrustumPlanes_1024_View(int aiNewSize, int abFreeMemory);
     void* m_p0;
     int m_iWordAt04;
     int m_8;
     int m_iThirdValue;
 };
-class FUN_00c4a1b0
+class BSSimpleArray_BSCompoundFrustum_FunctionOp_1024
 {
   public:
-    FUN_00c4a1b0();
-    ~FUN_00c4a1b0();
-    void FUN_00c4a1e0(int aiNewSize, int abFreeMemory);
+    BSSimpleArray_BSCompoundFrustum_FunctionOp_1024();
+    ~BSSimpleArray_BSCompoundFrustum_FunctionOp_1024();
+    void BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_View(int aiNewSize, int abFreeMemory);
     void* m_p0;
     int m_iWordAt04;
     int m_8;
     int m_iThirdValue;
 };
-class FUN_00c47660
+class BSCompoundFrustum_View
 {
   public:
-    FUN_00c47660();
+    BSCompoundFrustum_View();
     bool m_b0;
-    FUN_00c49fe0 m_kList4;
-    FUN_00c4a1b0 m_kList14;
+    BSSimpleArray_NiFrustumPlanes_1024 m_kList4;
+    BSSimpleArray_BSCompoundFrustum_FunctionOp_1024 m_kList14;
     int m_24;
     int m_28;
     int m_2c;
@@ -48,8 +48,9 @@ class FUN_00c47660
     bool m_bA0;
 };
 // @fnv 0x00c47660
+// src: XBOX_RETAIL_PDB 0x00c47660
 // pdb: BSCompoundFrustum::BSCompoundFrustum | BSCompoundFrustum.obj | retail, call graph, high
-FUN_00c47660::FUN_00c47660()
+BSCompoundFrustum_View::BSCompoundFrustum_View()
 {
     NiPoint3 kA;
     NiPoint3 kB;
@@ -57,8 +58,8 @@ FUN_00c47660::FUN_00c47660()
     m_24 = 0;
     m_28 = 0;
     m_kPoint = NiPoint3::ZERO;
-    m_kList4.FUN_00c4a070(4, 1);
-    m_kList14.FUN_00c4a1e0(10, 1);
+    m_kList4.BSSimpleArray_NiFrustumPlanes_1024_View(4, 1);
+    m_kList14.BSSimpleArray_BSCompoundFrustum_FunctionOp_1024_View(10, 1);
     m_b0 = false;
     m_2c = 0;
     m_bA0 = false;

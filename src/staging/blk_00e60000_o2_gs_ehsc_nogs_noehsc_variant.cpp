@@ -27,11 +27,11 @@ typedef ::__m128 LocalM128;
 // Standalone declarations formerly supplied by layout_support.h.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
-struct FUN_00a77980_shell
+struct GetPixelBitData_Class
 {
-    unsigned char FUN_00a77980(int);
+    unsigned char GetPixelBitData(int);
 };
-struct FUN_00e7cdf0_shell
+struct NiDX9DepthStencilBufferData_HasValidDepthBuffer_Class
 {
     unsigned char NiDX9DepthStencilBufferData_HasValidDepthBuffer();
     int _p1;
@@ -41,11 +41,11 @@ struct FUN_00e7cdf0_shell
     int _p5;
     int _p6;
 };
-void __cdecl ReleaseStorage_00e7d1b0();
+void __cdecl DestroyTextureBufferData();
 void __cdecl operator delete(void* p, unsigned int size);
-struct FUN_00e7d230_cls
+struct DestroyIfFlagged_Class
 {
-    FUN_00e7d230_cls* __thiscall DestroyIfFlagged(int);
+    DestroyIfFlagged_Class* __thiscall DestroyIfFlagged(int);
 };
 struct MM
 {
@@ -53,32 +53,32 @@ struct MM
 };
 extern MM g_memoryManager;
 void __cdecl NiTNewInterface_NiD3DRenderStateGroup_Deallocate(void*);
-struct FUN_00e7f790_Class
+struct NiTPoolContainer_NiD3DRenderStateGroup_NiTNewInterface_NiD3DRenderStateGroup
 {
     void __thiscall NiTPoolContainer_NiD3DRenderStateGroup_NiTNewInterface_NiD3DRenderStateGroup_dtor();
 };
-int __cdecl Runtime_EvaluateValue_00e60c70(int a);
-struct FUN_00e67fd0_cls
+int __cdecl MapValueToCategory(int a);
+struct ClearEntries_Class
 {
     void __thiscall ClearEntries();
 };
 typedef void*(__stdcall* DepthDevice)(unsigned int);
 typedef int(__stdcall* CreateExFn)(unsigned int, DepthDevice**);
-extern void* DAT_0126f0d4;
-extern DepthDevice DAT_0126f0dc;
-extern CreateExFn DAT_0126f0e0;
-extern void*(__stdcall* DAT_00fdf0ac)(void*, const char*);
-extern void*(__stdcall* DAT_00fdf0b0)(const char*);
+extern void* g_hE6EC20Module;
+extern DepthDevice g_pfnE6EC20Create;
+extern CreateExFn g_pfnDirect3DCreate9Ex;
+extern void*(__stdcall* g_pfnGetProcAddress)(void*, const char*);
+extern void*(__stdcall* g_pfnLoadLibrary)(const char*);
 unsigned char __cdecl InitD3D9CreateFunctions();
 extern void __cdecl NiFree(void*);
-extern int DAT_010eec74;
-struct FUN_00e7b200_Class
+extern int NiTArray_PAVModeDesc_NiDX9AdapterDesc_vtable;
+struct NiTArray_NiDX9AdapterDesc_ModeDesc_NiTMallocInterface_NiDX9AdapterDesc_ModeDesc
 {
     int vtbl;
     int m_p;
-    FUN_00e7b200_Class* __thiscall FUN_00e7b200(int);
+    NiTArray_NiDX9AdapterDesc_ModeDesc_NiTMallocInterface_NiDX9AdapterDesc_ModeDesc* __thiscall ScalarDeletingDestructor(int);
 };
-struct FUN_00e7d490_Class
+struct NiDX9TextureBufferData_ReleaseReferences_Class
 {
     void* _00;
     void* _04;
@@ -104,25 +104,25 @@ struct StagePool
     int v5;
     int v6;
 };
-extern StagePool* DAT_0126f6cc;
+extern StagePool* g_pStagePool;
 void __cdecl CreateStagePool();
-struct FUN_00e7efc0_Node
+struct RemoveRSEntryFromSavedList_Node
 {
     int _a;
     int _b;
-    FUN_00e7efc0_Node* next;
-    FUN_00e7efc0_Node* prev;
+    RemoveRSEntryFromSavedList_Node* next;
+    RemoveRSEntryFromSavedList_Node* prev;
 };
-struct FUN_00e7efc0_List
+struct RemoveRSEntryFromSavedList_List
 {
     int _x;
     int _y;
     int _z;
     int count;
-    FUN_00e7efc0_Node* head;
-    FUN_00e7efc0_Node* __thiscall NiD3DRenderStateGroup_RemoveRSEntryFromSavedList(FUN_00e7efc0_Node* pkEntry);
+    RemoveRSEntryFromSavedList_Node* head;
+    RemoveRSEntryFromSavedList_Node* __thiscall NiD3DRenderStateGroup_RemoveRSEntryFromSavedList(RemoveRSEntryFromSavedList_Node* pkEntry);
 };
-struct DX9SurfaceDesc_00e68530
+struct NiDX9SourceTextureData_InitializeFromD3DTexture_DX9SurfaceDesc
 {
     _D3DFORMAT Format;
     _D3DRESOURCETYPE Type;
@@ -133,7 +133,7 @@ struct DX9SurfaceDesc_00e68530
     unsigned int Width;
     unsigned int Height;
 };
-struct DX9VolumeDesc_00e68530
+struct NiDX9SourceTextureData_InitializeFromD3DTexture_DX9VolumeDesc
 {
     _D3DFORMAT Format;
     _D3DRESOURCETYPE Type;
@@ -143,7 +143,7 @@ struct DX9VolumeDesc_00e68530
     unsigned int Height;
     unsigned int Depth;
 };
-struct DX9BaseTexture_00e68530
+struct NiDX9SourceTextureData_InitializeFromD3DTexture_DX9BaseTexture
 {
     virtual long __stdcall QueryInterface(const void* riid, void** ppvObj) = 0;
     virtual unsigned long __stdcall AddRef() = 0;
@@ -164,17 +164,17 @@ struct DX9BaseTexture_00e68530
     virtual int __stdcall GetAutoGenFilterType() = 0;
     virtual void __stdcall GenerateMipSubLevels() = 0;
 };
-struct DX9Texture_00e68530 : DX9BaseTexture_00e68530
+struct NiDX9SourceTextureData_InitializeFromD3DTexture_DX9Texture : NiDX9SourceTextureData_InitializeFromD3DTexture_DX9BaseTexture
 {
-    virtual long __stdcall GetLevelDesc(unsigned int Level, DX9SurfaceDesc_00e68530* pDesc) = 0;
+    virtual long __stdcall GetLevelDesc(unsigned int Level, NiDX9SourceTextureData_InitializeFromD3DTexture_DX9SurfaceDesc* pDesc) = 0;
 };
-struct DX9CubeTexture_00e68530 : DX9BaseTexture_00e68530
+struct NiDX9SourceTextureData_InitializeFromD3DTexture_DX9CubeTexture : NiDX9SourceTextureData_InitializeFromD3DTexture_DX9BaseTexture
 {
-    virtual long __stdcall GetLevelDesc(unsigned int Level, DX9SurfaceDesc_00e68530* pDesc) = 0;
+    virtual long __stdcall GetLevelDesc(unsigned int Level, NiDX9SourceTextureData_InitializeFromD3DTexture_DX9SurfaceDesc* pDesc) = 0;
 };
-struct DX9VolumeTexture_00e68530 : DX9BaseTexture_00e68530
+struct NiDX9SourceTextureData_InitializeFromD3DTexture_DX9VolumeTexture : NiDX9SourceTextureData_InitializeFromD3DTexture_DX9BaseTexture
 {
-    virtual long __stdcall GetLevelDesc(unsigned int Level, DX9VolumeDesc_00e68530* pDesc) = 0;
+    virtual long __stdcall GetLevelDesc(unsigned int Level, NiDX9SourceTextureData_InitializeFromD3DTexture_DX9VolumeDesc* pDesc) = 0;
 };
 bool __cdecl GetPixelTemplateForFormat(_D3DFORMAT eFormat, NiPixelFormat& kFormat);
 struct NiDX9SourceCubeMapData_S
@@ -188,14 +188,14 @@ struct NiDX9SourceCubeMapData_S
     unsigned int unk58;
     unsigned int unk5C;
     unsigned int unk60;
-    DX9BaseTexture_00e68530* m_pkCubeMapTexture;
+    NiDX9SourceTextureData_InitializeFromD3DTexture_DX9BaseTexture* m_pkCubeMapTexture;
     unsigned int m_uiTextureFormat;
     bool m_b6c;
     bool m_bHasTexture;
     unsigned int m_uiSize;
-    bool NiDX9SourceTextureData_InitializeFromD3DTexture(DX9BaseTexture_00e68530* pkD3DTexture);
+    bool NiDX9SourceTextureData_InitializeFromD3DTexture(NiDX9SourceTextureData_InitializeFromD3DTexture_DX9BaseTexture* pkD3DTexture);
 };
-struct FUN_00e7d560_Class
+struct NiDX9ImplicitBufferData_ReleaseReferences_Class
 {
     void* _00;
     void* _04;
@@ -222,49 +222,49 @@ struct FUN_00e7d560_Class
     void* _58;
     void __thiscall NiDX9ImplicitBufferData_ReleaseReferences();
 };
-struct FUN_00e673f0_shell
+struct GetPrimitiveCount_Class
 {
     int __thiscall GetPrimitiveCount();
 };
-struct FUN_00e613f0
+struct GetTotalPrimitiveCount_Class
 {
     int _00;
     int _04;
     int _08;
-    FUN_00e673f0_shell** _0c;
+    GetPrimitiveCount_Class** _0c;
     int _10;
     int __thiscall Sum();
 };
 int __cdecl CompareStringsCaseInsensitive(int, int);
-struct FUN_00e63ec0_Class
+struct FindValueByNameNoCase_Class
 {
     int _00;
     int _04;
     int* _08;
     int _0c;
-    int __thiscall ProcessEntries_00e63ec0(int a, int* out);
+    int __thiscall FindValueByNameNoCase(int a, int* out);
 };
 extern MM g_memoryManager;
 void* __cdecl _NiFree(void*);
-extern int DAT_010eec4c;
+extern int NiTArray_PAVNiDX9AdapterDesc_vtable;
 extern MemoryManager _g_memoryManager;
-struct FUN_00e7b230_Class
+struct NiTArray_NiDX9AdapterDesc_NiTMallocInterface_NiDX9AdapterDesc
 {
     void* vtbl;
     void* m_p;
-    void* __thiscall FUN_00e7b230(unsigned char flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned char flags);
 };
-extern void* const DAT_010eecac[];
+extern void* const NiD3DDefaultShader_vtable[];
 void NiFree(void*);
 extern int g_nLastId;
 unsigned char __cdecl NiDX9DepthStencilBufferData_SetNULLDepthStencilTarget(int* p);
 extern NiRefObject vftable_NiRefObject;
-extern int DAT_010eeed4;
-extern int DAT_010eefbc;
-extern long volatile DAT_011f4400;
+extern int NiDX92DBufferData_vtable;
+extern int NiDX9TextureBufferData_vtable;
+extern long volatile ms_lObjectCount_011f4400;
 extern MemoryManager _g_memoryManager;
-extern void*(__stdcall* DAT_00fdf1c4)(void*);
-struct FUN_00e7d1b0_Class
+extern void*(__stdcall* LocalDecrement_00fdf1c4)(void*);
+struct DestroyTextureBufferData_Class
 {
     void* _00;
     void* _04;
@@ -275,35 +275,35 @@ struct FUN_00e7d1b0_Class
     void* _18;
     void* _1c;
     void* _20;
-    void __thiscall ReleaseStorage_00e7d1b0();
+    void __thiscall DestroyTextureBufferData();
 };
-struct FUN_00e7d690_Class
+struct ScalarDeletingDestructor_Class_00e7d690
 {
-    void __thiscall UpdateFields_00e7d4e0();
-    FUN_00e7d690_Class* __thiscall FUN_00e7d690(int flags);
+    void __thiscall DestroyImplicitBufferData();
+    ScalarDeletingDestructor_Class_00e7d690* __thiscall ScalarDeletingDestructor(int flags);
 };
-struct FUN_00e7ef80_Node
+struct NiD3DRenderStateGroup_Node
 {
     int _a;
     int _b;
-    FUN_00e7ef80_Node* next;
-    FUN_00e7ef80_Node* prev;
+    NiD3DRenderStateGroup_Node* next;
+    NiD3DRenderStateGroup_Node* prev;
 };
-struct FUN_00e7ef80_List
+struct NiD3DRenderStateGroup_List
 {
     int _x;
     int count;
-    FUN_00e7ef80_Node* head;
-    FUN_00e7ef80_Node* __thiscall NiD3DRenderStateGroup_RemoveRSEntryFromNoSaveList(FUN_00e7ef80_Node* pkEntry);
+    NiD3DRenderStateGroup_Node* head;
+    NiD3DRenderStateGroup_Node* __thiscall NiD3DRenderStateGroup_RemoveRSEntryFromNoSaveList(NiD3DRenderStateGroup_Node* pkEntry);
 };
 class D3DRenderStateGroup
 {
   public:
     ~D3DRenderStateGroup();
 };
-void __cdecl _FUN_00aa1490(void* p, int size);
+void __cdecl FreeNiAlignedBlock(void* p, int size);
 void __cdecl NiTNewInterface_NiD3DRenderStateGroup_Deallocate(void* pArray);
-struct FUN_00e611d0_Object
+struct hkMemoryRouter_AppendObjectIndicesByType_Class
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -327,8 +327,8 @@ struct FUN_00e611d0_Object
 };
 void __cdecl AppendIndexSequence(int, int, int, int, int);
 void __cdecl AppendIndices(int, int, int, int, int);
-void __cdecl hkMemoryRouter_AppendObjectIndicesByType(FUN_00e611d0_Object* object, int value);
-struct FUN_00e61230_Buffer
+void __cdecl hkMemoryRouter_AppendObjectIndicesByType(hkMemoryRouter_AppendObjectIndicesByType_Class* object, int value);
+struct RunReceiverStage_Buffer
 {
     unsigned int field00;
     unsigned int field04;
@@ -341,17 +341,17 @@ struct FUN_00e61230_Buffer
     unsigned int field20;
     unsigned int field24;
 };
-struct FUN_00e61230_Receiver
+struct RunReceiverStage_Receiver
 {
     virtual void unknown0() = 0;
     virtual void unknown1() = 0;
     virtual void unknown2() = 0;
     virtual void unknown3() = 0;
-    virtual void begin(void* value, unsigned int mode, FUN_00e61230_Buffer* buffer) = 0;
-    virtual void end(FUN_00e61230_Buffer* buffer) = 0;
+    virtual void begin(void* value, unsigned int mode, RunReceiverStage_Buffer* buffer) = 0;
+    virtual void end(RunReceiverStage_Buffer* buffer) = 0;
 };
-extern "C" void __cdecl hkMemoryRouter_AppendObjectIndicesByType(FUN_00e61230_Buffer* buffer, unsigned int stage);
-void __cdecl RunReceiverStage(FUN_00e61230_Receiver* receiver, void* value, unsigned int stage);
+extern "C" void __cdecl hkMemoryRouter_AppendObjectIndicesByType(RunReceiverStage_Buffer* buffer, unsigned int stage);
+void __cdecl RunReceiverStage(RunReceiverStage_Receiver* receiver, void* value, unsigned int stage);
 struct E65000Entry
 {
     float m_fValue;
@@ -376,7 +376,7 @@ class E673F0Geometry
 
     int GetPrimitiveCount();
 };
-struct IndexSource_e67420
+struct GetTriangleIndices_IndexSource
 {
     int unk00;
     int unk04;
@@ -390,9 +390,9 @@ struct IndexSource_e67420
     unsigned int* m_puiIndices;
     int m_iIntCount;
 
-    bool ComputeValue_00e67420(unsigned int iIndex, unsigned int* p0, unsigned int* p1, unsigned int* p2);
+    bool GetTriangleIndices(unsigned int iIndex, unsigned int* p0, unsigned int* p1, unsigned int* p2);
 };
-class FUN_00e67660_cls;
+class hkWingedEdge;
 class FnvEnt67;
 class FnvNode67;
 class FnvOwner67;
@@ -442,9 +442,9 @@ class FnvNode67
     int unk3c;
     float m_40;
     int m_44;
-    int Callee00e63af0(int a2, FUN_00e67660_cls* t, int* out);
+    int ClipRangeByPlane(int a2, hkWingedEdge* t, int* out);
 };
-class FUN_00e67660_cls
+class hkWingedEdge
 {
   public:
     int unk00;
@@ -1338,7 +1338,7 @@ class FUN_00e67660_cls
     FnvNode67* m_de0[100];
     int hkWingedEdge_findVisibleTriangles(FnvNode67* initialTriangle, int pointOfView, int* chainLength, FnvEnt67** edgeChain);
 };
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 void* __cdecl _memmove(void*, const void*, unsigned);
 struct CopyDesc
 {
@@ -1700,8 +1700,8 @@ struct TextureOwner
     unsigned unk70, unk74, skip;
     bool CreateTextureFromInput(TextureInput*, int);
 };
-extern int DAT_0126efc0;
-extern bool DAT_0126f0d0;
+extern int g_uiSkippedMipLevels;
+extern bool g_bUseDynamicTextures;
 const char* __cdecl GetHResultName(long);
 void __cdecl Object_DoNothing(const char*, ...);
 inline bool IsPowerOfTwo(unsigned n)
@@ -1769,7 +1769,7 @@ class E68760Pass
     bool SetProgram(E68760Program* pkProgram);
 };
 // SetValue: thiscall setter, one stack dword stored to this+0x64.
-struct FUN_00e687e0_cls
+struct SetValue_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1850,12 +1850,12 @@ class E68830Base
     int unk6C;
     int unk70;
 };
-class FUN_00e68830 : public E68830Base
+class DestroyDerivedObject_Class : public E68830Base
 {
   public:
     NiPointer<E68830RefObject> m_spTransformData;
 
-    virtual ~FUN_00e68830() throw();
+    virtual ~DestroyDerivedObject_Class() throw();
 };
 struct CubeMapSource
 {
@@ -1888,7 +1888,7 @@ struct CubeMapSurface
 extern "C" void __cdecl NiDX9SourceTextureData_CopyDataToSurfaceLevel(int a, unsigned int b, int c, int d);
 extern "C" void* __cdecl GetHResultName(int r);
 extern "C" void __cdecl Object_DoNothing(const char* fmt, unsigned int i, void* s);
-struct FUN_00e68870_arg
+struct NiDX9SourceTextureData_CopyDataToSurface_arg
 {
     int unk00;
     int unk04;
@@ -1916,7 +1916,7 @@ struct FUN_00e68870_arg
     int unk5C;
     unsigned int m_60;
 };
-struct FUN_00e68870_cls
+struct NiDX9SourceTextureData_CopyDataToSurface_Class
 {
     int unk00;
     int unk04;
@@ -1949,17 +1949,17 @@ struct FUN_00e68870_cls
     int unk70;
     int unk74;
     unsigned int m_78;
-    void __thiscall NiDX9SourceTextureData_CopyDataToSurface(FUN_00e68870_arg* a1);
+    void __thiscall NiDX9SourceTextureData_CopyDataToSurface(NiDX9SourceTextureData_CopyDataToSurface_arg* a1);
 };
-extern "C" char DAT_010ed37c[];
-void __cdecl FUN_00aa1460(void* pObject, unsigned int value);
-struct FUN_00e68ea0_held
+extern "C" char NiDX9SourceTextureData_vtable[];
+void __cdecl _delete_00aa1460(void* pObject, unsigned int value);
+struct NiRefObject_held
 {
     virtual void v00();
     virtual void v04();
     long m_iRefCount;
 };
-struct FUN_00e68ea0_cls
+struct NiRefObject_View
 {
     void* m_vptr;
     int unk04;
@@ -1990,14 +1990,14 @@ struct FUN_00e68ea0_cls
     int unk68;
     int unk6c;
     int unk70;
-    FUN_00e68ea0_held* m_74;
+    NiRefObject_held* m_74;
     int unk78;
     int unk7c;
     int unk80;
 
     void BaseCleanup();
 
-    FUN_00e68ea0_cls* FUN_00e68ea0(unsigned char acFlags);
+    NiRefObject_View* ScalarDeletingDestructor(unsigned char acFlags);
 };
 void __cdecl NiFree(void* pvMem);
 enum _D3DFORMAT;
@@ -2013,10 +2013,10 @@ class NiDX9DeviceDesc
     };
 };
 
-class FUN_00e7b040_cls
+class DestroyRenderTargetInfoMap_Class
 {
   public:
-    ~FUN_00e7b040_cls() throw();
+    ~DestroyRenderTargetInfoMap_Class() throw();
 
     int unk00;
     int unk04;
@@ -2048,7 +2048,7 @@ struct Owner
     Entry* NiDX9AdapterDesc_ValidateFullscreenMode(unsigned int group, unsigned int identifier, unsigned int subIdentifier,
                         unsigned int* accumulated);
 };
-struct FUN_00e7b550_cls
+struct DeleteAllItems_Class
 {
     int unk00;
     int unk04;
@@ -2127,15 +2127,15 @@ struct FUN_00e7b550_cls
     int unk128;
     int unk12C;
     int unk130;
-    void FUN_00e7b040();
-    void FUN_00b71300();
+    void DestroyRenderTargetInfoMap();
+    void ClearLights_00b71300();
     void DeleteAllItems();
 };
 struct ListNode_b9541
 {
     ListNode_b9541* next;
     int unk04;
-    FUN_00e7b550_cls* item;
+    DeleteAllItems_Class* item;
 };
 class BE7BBF0Source
 {
@@ -2472,7 +2472,7 @@ template <class T> class BE7BBF0Array
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 };
-class FUN_00e7bbf0_cls
+class BuildItemsFromSource_Class
 {
   public:
     void BuildItemsFromSource(BE7BBF0Source* pkSource, void* pvContext);
@@ -2480,8 +2480,8 @@ class FUN_00e7bbf0_cls
     unsigned int m_uiCount;
     BE7BBF0Array<BE7BBF0Item*> m_kUnsortedGeometryList;
 };
-extern int DAT_010eeca4;
-struct NiArr_e7bc90
+extern int NiTPrimitiveArray_PAVNiDX9AdapterDesc_vtable;
+struct ConstructItemsFromSource_NiArr
 {
     void* m_ppVirtualMethodTable;
     void* m_pBase;
@@ -2489,52 +2489,52 @@ struct NiArr_e7bc90
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    NiArr_e7bc90(unsigned int uiMaxSize, unsigned int uiGrowBy) throw()
+    ConstructItemsFromSource_NiArr(unsigned int uiMaxSize, unsigned int uiGrowBy) throw()
     {
         m_usMaxSize = (unsigned short)uiMaxSize;
         m_usGrowBy = (unsigned short)uiGrowBy;
         m_usSize = 0;
         m_usESize = 0;
         m_pBase = 0;
-        m_ppVirtualMethodTable = (void*)&DAT_010eeca4;
+        m_ppVirtualMethodTable = (void*)&NiTPrimitiveArray_PAVNiDX9AdapterDesc_vtable;
     }
 };
-struct Base_e7bc90
+struct ConstructItemsFromSource_Base
 {
     unsigned int m_uiCount;
     void BuildItemsFromSource(int a, int b) throw();
 };
-struct FUN_00e7bc90 : Base_e7bc90
+struct ConstructItemsFromSource_Class : ConstructItemsFromSource_Base
 {
-    NiArr_e7bc90 m_aiIndexedValues;
-    FUN_00e7bc90(int a, int b) throw();
+    ConstructItemsFromSource_NiArr m_aiIndexedValues;
+    ConstructItemsFromSource_Class(int a, int b) throw();
 };
-struct FUN_00e7bcd0_Item
+struct DestroyItems_Item
 {
-    void ReleaseStorage_00e7bb50();
+    void DestroyAdapterDesc();
 };
-void __cdecl FUN_00aa1460(void* p, int size);
-void __cdecl _NiFree_00aa10f0(void* p);
-struct FUN_00e7bcd0_cls
+void __cdecl _delete_00aa1460(void* p, int size);
+void __cdecl NiFree_00aa10f0(void* p);
+struct DestroyItems_Class
 {
     int unk00;
     int unk04;
-    FUN_00e7bcd0_Item** m_items;
+    DestroyItems_Item** m_items;
     unsigned short unk0C;
     unsigned short m_uiItemCount;
     void DestroyItems();
 };
-struct S_00e88fc0_Callee
+struct SetStageValue_Callee
 {
     void __thiscall SetStageValue(int, int, int);
 };
-struct S_00e7c610_Object
+struct NiD3DDefaultShader
 {
     void* unk00;
     void* unk04;
     void* unk08;
     void* unk0c;
-    S_00e88fc0_Callee* unk10;
+    SetStageValue_Callee* unk10;
     void* unk14;
     void* unk18;
     float unk1c;
@@ -2558,8 +2558,8 @@ struct S_00e7c610_Object
     unsigned char unk5e;
     unsigned char unk5f;
 };
-void __stdcall NiD3DDefaultShader_PackTextureTransform(float* kTexMatrix, S_00e7c610_Object* pkStage);
-class FUN_00e7cc90_cls
+void __stdcall NiD3DDefaultShader_PackTextureTransform(float* kTexMatrix, NiD3DDefaultShader* pkStage);
+class NiDX92DBufferData_Shutdown_Class
 {
   public:
     virtual void v00();
@@ -2642,7 +2642,7 @@ class E7CCD0Renderer
 
     bool PresentFrame();
 };
-// Candidate reconstruction of FUN_00e7cdb0 (0x00e7cdb0, 59 bytes).
+// Candidate reconstruction of Ni2DBuffer_RendererData_v24 (0x00e7cdb0, 59 bytes).
 //
 // The original is a __thiscall member of a NiDX9*BufferData-like object:
 //   * a 32-bit id member lives at offset +0x14 of the object,
@@ -2710,11 +2710,11 @@ extern int g_nLastId;
 typedef int(__stdcall* FNV_PFN_2)(void* obj, void* arg);
 typedef void(__stdcall* FNV_PFN_1)(void* obj);
 int __cdecl CreatePixelFormat(void* p);
-struct FUN_00a8f080_shell
+struct SetValues_Class
 {
     void __thiscall SetValues(int a, int b);
 };
-class FUN_00e7ce30_cls
+class NiDX9ImplicitDepthStencilBufferData_Recreate_Class
 {
   public:
     virtual void v00();
@@ -2757,7 +2757,7 @@ struct FNV_Frame
     int unk18;
     int unk1c;
 };
-// FUN_00e7d180 : releases the callback object held at +0x14 and the
+// NiDX92DBufferData_ReleaseReferences : releases the callback object held at +0x14 and the
 // memory block held at +0x0c.
 class Handler
 {
@@ -2766,8 +2766,8 @@ class Handler
     virtual void __stdcall v01();
     virtual void __stdcall v02();
 };
-extern MemoryManager DAT_011f6238;
-class FUN_00e7d180_cls
+extern MemoryManager g_memoryManager_011f6238_2;
+class NiDX92DBufferData_ReleaseReferences_Class
 {
   public:
     void* unk00;
@@ -2780,15 +2780,15 @@ class FUN_00e7d180_cls
     void NiDX92DBufferData_ReleaseReferences();
 };
 struct CpuOpaque;
-extern CpuOpaque DAT_0126f5a4;
+extern CpuOpaque NiDX9TextureBufferData_ms_RTTI;
 CpuOpaque* __cdecl NiDX9TextureBufferData_GetRTTI();
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
 NiPixelFormat* __cdecl CreatePixelFormat(unsigned int eD3DFormat);
 const char* __cdecl NiDX9ErrorString(long hr);
 void __cdecl NiDX9Warning(const char* pcFormat, ...);
-extern int DAT_0126f5e0;
+extern int NiDX9ImplicitBufferData_ms_RTTI;
 int* __cdecl NiDX9ImplicitBufferData_GetRTTI();
-extern int DAT_0126f5b4;
+extern int NiDX9ImplicitDepthStencilBufferData_ms_RTTI;
 void* __cdecl NiDX9ImplicitDepthStencilBufferData_GetRTTI(void);
 class BE7F610Heap
 {
@@ -2796,8 +2796,8 @@ class BE7F610Heap
     void Deallocate(void* apMem);
 };
 extern BE7F610Heap g_kE7F610Heap;
-void __cdecl _NiFree_00aa10f0(void* pvMem);
-void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* pvMem, unsigned int uiAlignment);
+void __cdecl NiFree_00aa10f0(void* pvMem);
+void __cdecl FreeNiAlignedBlock_00aa1490(void* pvMem, unsigned int uiAlignment);
 class BE7F610Object
 {
   public:
@@ -2814,16 +2814,16 @@ class BE7F610Worker : public BE7F610Object
 class BE7F610Leaf : public BE7F610Object
 {
   public:
-    void* FUN_00e7f050(unsigned int uiFlags);
+    void* DeleteD3DPass(unsigned int uiFlags);
 };
 class BE7F610Buffer : public BE7F610Object
 {
   public:
     __forceinline ~BE7F610Buffer()
     {
-        NiMemObject_ReleaseStorage_00aa1490(m_pResource, 0x10);
+        FreeNiAlignedBlock_00aa1490(m_pResource, 0x10);
         if (m_pkLeaf)
-            m_pkLeaf->FUN_00e7f050(1);
+            m_pkLeaf->DeleteD3DPass(1);
     }
 
     void* m_pResource;
@@ -2837,7 +2837,7 @@ template <class T> class BE7F610Queue : public BE7F610Object
     {
         m_iArrayLength = 0;
         delete m_pkOwned;
-        _NiFree_00aa10f0(m_pvItems);
+        NiFree_00aa10f0(m_pvItems);
     }
 
     void* m_pvItems;
@@ -2848,7 +2848,7 @@ template <class T> class BE7F610Queue : public BE7F610Object
 extern BE7F610Queue<BE7F610Worker>* g_pkE7F610WorkerQueue;
 extern BE7F610Queue<BE7F610Buffer>* g_pkE7F610BufferQueue;
 void __cdecl NiD3DRenderStateGroup_ShutdownPools();
-extern int DAT_0126f728;
+extern int g_pkF860RenderState_0126f728;
 int __cdecl NiD3DPass_GetD3DRenderState();
 struct Q74
 {
@@ -2856,31 +2856,31 @@ struct Q74
     Q74() : a(0), b(0), c(0), d(0)
     {}
 };
-struct FUN_00e8a260
+struct ConstructDX9TextureData_Class
 {
     virtual void V0();
     void* unk04[0x1a];
-    FUN_00e8a260(int, int);
+    ConstructDX9TextureData_Class(int, int);
 };
-struct Mid_00e687a0 : FUN_00e8a260
+struct ConstructFromTwoInts_Mid : ConstructDX9TextureData_Class
 {
     unsigned char unk6c;
     unsigned char unk6d;
     unsigned int unk70;
-    Mid_00e687a0(int p1, int p2) : FUN_00e8a260(p1, p2)
+    ConstructFromTwoInts_Mid(int p1, int p2) : ConstructDX9TextureData_Class(p1, p2)
     {
         unk6c = 0;
         unk6d = 0;
         unk70 = 0;
     }
 };
-struct FUN_00e687a0 : Mid_00e687a0
+struct NiDX9SourceTextureData_View : ConstructFromTwoInts_Mid
 {
     Q74 q74;
     virtual void V1();
-    FUN_00e687a0(int p1, int p2);
+    NiDX9SourceTextureData_View(int p1, int p2);
 };
-extern long(__stdcall* DAT_00fdf1c0)(void*);
+extern long(__stdcall* g_pfnInterlockedIncrement)(void*);
 struct E74RefShader
 {
     virtual void v00();
@@ -2888,11 +2888,11 @@ struct E74RefShader
     long m_lRefCount;
     void IncRefCount()
     {
-        DAT_00fdf1c0(&m_lRefCount);
+        g_pfnInterlockedIncrement(&m_lRefCount);
     }
     void DecRefCount()
     {
-        if (!DAT_00fdf1c4(&m_lRefCount))
+        if (!LocalDecrement_00fdf1c4(&m_lRefCount))
             DeleteThis();
     }
 };
@@ -3000,13 +3000,13 @@ struct E74GroupMgr
     bool ProcessCollector(void* pkGroup, E74GeomData* pkData, E74SkinInstance* pkSkin, bool bHasAnimation,
                           unsigned int a, unsigned int b);
 };
-extern int DAT_0126f0ec;
+extern int g_pkTextureNodeFreeList;
 inline E74Node* E74NewNode()
 {
-    E74Node* pkNode = (E74Node*)DAT_0126f0ec;
+    E74Node* pkNode = (E74Node*)g_pkTextureNodeFreeList;
     if (!pkNode)
         return (E74Node*)BSFaceGenMorphData::operator new(sizeof(E74Node));
-    DAT_0126f0ec = (int)pkNode->m_pkNext;
+    g_pkTextureNodeFreeList = (int)pkNode->m_pkNext;
     pkNode->m_pkNext = 0;
     return pkNode;
 }
@@ -3030,11 +3030,11 @@ struct E74Accumulator
         m_pkTail = pkNode;
     }
 };
-struct FUN_00e74a40_shell : E74Accumulator
+struct NiXenonRenderer : E74Accumulator
 {
     void NiXenonRenderer_AddToBatch(E74Geometry* pkGeometry);
 };
-struct FUN_00e74c00_cls
+struct HandleDeviceLost_Class
 {
     int unk000;
     int unk004;
@@ -3906,53 +3906,53 @@ struct PixelTemplate
     unsigned int field3c;
     unsigned int field40;
 };
-extern const PixelTemplate DAT_011aa210;
-extern const PixelTemplate DAT_011aa2a0;
-extern const PixelTemplate DAT_011aa408;
-extern const PixelTemplate DAT_011aa498;
-extern const PixelTemplate DAT_011aa4e0;
-extern const PixelTemplate DAT_011aa528;
-extern const PixelTemplate DAT_011aa570;
-extern const PixelTemplate DAT_011aa5b8;
-extern const PixelTemplate DAT_011aa600;
-extern const PixelTemplate DAT_011aa648;
-extern const PixelTemplate DAT_011aa690;
-extern const PixelTemplate DAT_011aa6d8;
-extern const PixelTemplate DAT_011aa768;
-extern const PixelTemplate DAT_011aa7b0;
-extern const PixelTemplate DAT_011aa7f8;
-extern const PixelTemplate DAT_011aa8d0;
-extern const PixelTemplate DAT_011aa960;
-extern const PixelTemplate DAT_011aa9a8;
-extern const PixelTemplate DAT_011aa9f0;
-extern const PixelTemplate DAT_011aaa38;
-extern const PixelTemplate DAT_011aaa80;
-extern const PixelTemplate DAT_011aaac8;
-extern const PixelTemplate DAT_011aab58;
-extern const PixelTemplate DAT_011aaba0;
-extern const PixelTemplate DAT_011aabe8;
-extern const PixelTemplate DAT_011aac30;
-extern const PixelTemplate DAT_011aacc0;
-extern const PixelTemplate DAT_011aad08;
-extern const PixelTemplate DAT_011aad50;
-extern const PixelTemplate DAT_011aad98;
-extern const PixelTemplate DAT_011aade0;
-extern const PixelTemplate DAT_011aae28;
-extern const PixelTemplate DAT_011aae70;
-extern const PixelTemplate DAT_011aaeb8;
-extern const PixelTemplate DAT_011aaf00;
-extern const PixelTemplate DAT_011aaf48;
-extern const PixelTemplate DAT_011aaf90;
-extern const PixelTemplate DAT_011ab020;
-extern const PixelTemplate DAT_011ab068;
-extern const PixelTemplate DAT_011ab0b0;
-extern const PixelTemplate DAT_011ab0f8;
-extern const PixelTemplate DAT_011ab140;
-extern const PixelTemplate DAT_011ab188;
-extern const PixelTemplate DAT_011ab1d0;
-extern const PixelTemplate DAT_011ab218;
-extern const PixelTemplate DAT_011ab2a8;
-extern const PixelTemplate DAT_011ab2f0;
+extern const PixelTemplate kPAL8;
+extern const PixelTemplate gNiPoint3StartupSrc_011aa2a0;
+extern const PixelTemplate kBUMP16;
+extern const PixelTemplate kDXT1;
+extern const PixelTemplate kDXT3;
+extern const PixelTemplate kDXT5;
+extern const PixelTemplate g_kPixelFormatTemplate_0;
+extern const PixelTemplate g_kPixelFormatTemplate_1;
+extern const PixelTemplate g_kPixelTemplate_0;
+extern const PixelTemplate g_kPixelTemplate_1;
+extern const PixelTemplate g_kPixelTemplate_2;
+extern const PixelTemplate g_kPixelTemplate_3;
+extern const PixelTemplate g_kPixelTemplate_4;
+extern const PixelTemplate g_kPixelTemplate_5;
+extern const PixelTemplate g_kPixelTemplate_6;
+extern const PixelTemplate kRGB565;
+extern const PixelTemplate g_kPixelFormatTemplate_2;
+extern const PixelTemplate g_kPixelTemplate_7;
+extern const PixelTemplate kRGBA4444;
+extern const PixelTemplate g_kPixelTemplate_8;
+extern const PixelTemplate kRGB888;
+extern const PixelTemplate kRGBA32;
+extern const PixelTemplate g_kPixelFormatTemplate_3;
+extern const PixelTemplate g_kPixelTemplate_9;
+extern const PixelTemplate g_kPixelTemplate_10;
+extern const PixelTemplate g_kPixelTemplate_11;
+extern const PixelTemplate g_kPixelTemplate_12;
+extern const PixelTemplate g_kPixelTemplate_13;
+extern const PixelTemplate g_kPixelTemplate_14;
+extern const PixelTemplate g_kPixelTemplate_15;
+extern const PixelTemplate g_kPixelTemplate_16;
+extern const PixelTemplate g_kPixelTemplate_17;
+extern const PixelTemplate g_kPixelTemplate_18;
+extern const PixelTemplate g_kPixelTemplate_19;
+extern const PixelTemplate g_kPixelTemplate_20;
+extern const PixelTemplate g_kPixelTemplate_21;
+extern const PixelTemplate g_kPixelTemplate_22;
+extern const PixelTemplate g_kPixelTemplate_23;
+extern const PixelTemplate g_kPixelTemplate_24;
+extern const PixelTemplate g_kPixelTemplate_25;
+extern const PixelTemplate g_kPixelTemplate_26;
+extern const PixelTemplate g_kPixelTemplate_27;
+extern const PixelTemplate g_kPixelTemplate_28;
+extern const PixelTemplate g_kPixelTemplate_29;
+extern const PixelTemplate g_kPixelTemplate_30;
+extern const PixelTemplate g_kPixelTemplate_31;
+extern const PixelTemplate g_kPixelTemplate_32;
 PixelTemplate& __cdecl GetPixelTemplateForFormat(int format, PixelTemplate& output);
 class CE7C500Heap
 {
@@ -4008,7 +4008,7 @@ struct AdditionalDepthDevice
 };
 typedef unsigned long(__stdcall* DepthAddRef)(void*);
 typedef long(__stdcall* DepthGetDescription)(void*, DepthSurfaceDescription*);
-extern char DAT_010ef028;
+extern char str_NiDX9TextureBufferDataCreateFAILED;
 struct IndexAllocator
 {
     int unk00;
@@ -4118,7 +4118,7 @@ class hkMapE63E
 
     hkResult FindValue(void* key, unsigned int* out) const;
 };
-struct FnvCpu_FUN_00e687f0_CpuObject
+struct NiDX9TextureData_GetLevels_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -4149,7 +4149,7 @@ struct FnvCpu_FUN_00e687f0_CpuObject
     int value;
     int NiDX9TextureData_GetLevels();
 };
-struct FnvCpu_FUN_00e68800_CpuObject
+struct NiDX9TextureData_GetD3DTexture_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -4179,7 +4179,7 @@ struct FnvCpu_FUN_00e68800_CpuObject
     int value;
     int NiDX9TextureData_GetD3DTexture();
 };
-struct FUN_00e76620_cls
+struct NiDX9ShaderDeclaration_GetSoftwareVertexProcessing_Class
 {
     int unk00;
     int unk04;
@@ -4201,10 +4201,10 @@ void __cdecl hkArrayUtil__reserve(void*, IndexArray*, int, int);
 void __cdecl AppendIndexSequence(int type, int count, int start, IndexArray* output, void* allocator);
 void* __cdecl hkString_memCpy(void* pDst, const void* pSrc, int iNumBytes);
 void __cdecl hkArray_AppendTriangleIndicesWithOffset(int iType, const int* piIndices, int iNumIndices, int iOffset, hkArray<int>& kOut);
-extern "C" double DAT_010229b8;
-static float rand01_00e62ac0(unsigned seed);
-extern volatile unsigned g_e62ac0_seed;
-extern volatile float g_e62ac0_sink;
+extern "C" double kDouble_4p65661em10;
+static float g__seed(unsigned seed);
+extern volatile unsigned g__seed_seed;
+extern volatile float g__seed_sink;
 void e62ac0_probe_caller(void);
 // SetVec3FromHelper - 36 bytes at 0x00e62af0 (/MT /O2 /GS /EHsc /Gy)
 // void body: out receives the same float three times, and out arrives in
@@ -4235,7 +4235,7 @@ extern float* volatile g_e64_outB;
 extern float volatile g_e64_a;
 extern float volatile g_e64_b;
 extern float* volatile g_e64_outA;
-void dummy_call_e64fe0(void);
+void SwapFloatPair_00e64fe0(void);
 struct E65020Entry
 {
     int unk00;
@@ -4244,7 +4244,7 @@ struct E65020Entry
 static float shiftDopHigh(E65020Entry* pkEntries, int iIndex, float fValue);
 float E65020Swap(E65020Entry* pkEntries, int iIndex, float fValue);
 void __cdecl nullsub_338();
-struct FUN_00e68820_cls
+struct NiDX9SourceTextureData_GetPalette_Class
 {
     int unk00;
     int unk04;
@@ -4278,7 +4278,7 @@ struct FUN_00e68820_cls
     int unk74;
     int NiDX9SourceTextureData_GetPalette();
 };
-struct FUN_00e69620_Target
+struct NiDX9Renderer_GetDefaultBackBuffer_Target
 {
     virtual void vf00();
     virtual void vf04();
@@ -4326,7 +4326,7 @@ struct FUN_00e69620_Target
     virtual void vfAC();
     virtual void vfB0(int a);
 };
-struct FUN_00e69620_cls
+struct NiDX9Renderer_GetDefaultBackBuffer_Class
 {
     int unk000;
     int unk004;
@@ -4873,19 +4873,19 @@ struct FUN_00e69620_cls
     int unk878;
     int unk87C;
     int unk880;
-    FUN_00e69620_Target* unk884;
+    NiDX9Renderer_GetDefaultBackBuffer_Target* unk884;
     void NiDX9Renderer_GetDefaultBackBuffer();
 };
 typedef _D3DFORMAT D3DFORMAT;
 typedef int D3DDEVTYPE;
-struct S00e7b590_Mode
+struct ConstructDeviceDesc_Mode
 {
     unsigned int Width;
     unsigned int Height;
     unsigned int RefreshRate;
     D3DFORMAT Format;
 };
-struct S00e7b590_Caps
+struct ConstructDeviceDesc_Caps
 {
     D3DDEVTYPE DeviceType;
     int c04;
@@ -4964,7 +4964,7 @@ struct S00e7b590_Caps
     int c128;
     int c12c;
 };
-struct S00e7b590_D3D
+struct ConstructDeviceDesc_D3D
 {
     virtual int v_a();
     virtual int v_b();
@@ -4973,14 +4973,14 @@ struct S00e7b590_D3D
     virtual int v_e();
     virtual int v_f();
     virtual unsigned int __stdcall GetAdapterModeCount(unsigned int a, D3DFORMAT f);
-    virtual int __stdcall EnumAdapterModes(unsigned int a, D3DFORMAT f, unsigned int i, S00e7b590_Mode* m);
+    virtual int __stdcall EnumAdapterModes(unsigned int a, D3DFORMAT f, unsigned int i, ConstructDeviceDesc_Mode* m);
     virtual int v_g();
     virtual int __stdcall CheckDeviceType(unsigned int a, D3DDEVTYPE t, D3DFORMAT d, D3DFORMAT b, int w);
     virtual int v_h();
     virtual int v_i();
     virtual int v_j();
     virtual int v_k();
-    virtual int __stdcall GetDeviceCaps(unsigned int a, D3DDEVTYPE t, S00e7b590_Caps* c);
+    virtual int __stdcall GetDeviceCaps(unsigned int a, D3DDEVTYPE t, ConstructDeviceDesc_Caps* c);
 };
 struct OuterNode
 {
@@ -5000,7 +5000,7 @@ __forceinline D3DFORMAT const& GetOuterNext168(OuterNode*& position)
 
     return *value;
 }
-typedef S00e7b590_Mode Desc;
+typedef ConstructDeviceDesc_Mode Desc;
 struct ModeItem404
 {
     D3DFORMAT key;
@@ -5027,15 +5027,15 @@ __forceinline ModeItem404* const& GetNext(BlkListNodeView*& pos)
 
     return *p;
 }
-struct FUN_00e7b260 : ModeItem404
+struct ConstructRenderFormatSupport_Class : ModeItem404
 {
 
     static void* operator new(unsigned int size) throw();
 
-    FUN_00e7b260(S00e7b590_D3D* dev, int ctx, D3DDEVTYPE id, D3DFORMAT key, bool fullscreen, bool windowed) throw();
+    ConstructRenderFormatSupport_Class(ConstructDeviceDesc_D3D* dev, int ctx, D3DDEVTYPE id, D3DFORMAT key, bool fullscreen, bool windowed) throw();
 };
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-class GlobalObject_0096a2d0
+class BSSpinLock_GlobalObject
 {
 
   public:
@@ -5043,9 +5043,9 @@ class GlobalObject_0096a2d0
 
     void Lock(const char*);
 };
-extern BlkListNodeView* DAT_011c5f58;
-extern GlobalObject_0096a2d0 g_011c5f80;
-extern unsigned int DAT_011c5f84;
+extern BlkListNodeView* ms_pFreeList_011c5f58;
+extern BSSpinLock_GlobalObject ms_kPoolState_011c5f80;
+extern unsigned int g_uiAlphaNodePoolUseCount;
 void __cdecl NiTAbstractPoolAllocator_unsigned_int_CreateFreeMem();
 struct ItemList168
 {
@@ -5061,25 +5061,25 @@ struct ItemList168
         tail = 0;
     }
 };
-struct FUN_00e7b590
+struct ConstructDeviceDesc_Class
 {
 
     D3DDEVTYPE m_iOwnerObjectOffset;
 
-    S00e7b590_Caps caps;
+    ConstructDeviceDesc_Caps caps;
 
     ItemList168 items;
 
     unsigned char m_flag140;
 
-    FUN_00e7b590(S00e7b590_D3D* dev, int ctx, D3DDEVTYPE id, D3DFORMAT a4, OuterNode** ppList);
+    ConstructDeviceDesc_Class(ConstructDeviceDesc_D3D* dev, int ctx, D3DDEVTYPE id, D3DFORMAT a4, OuterNode** ppList);
 };
-struct FUN_00e7ce10_cls
+struct NiDX9DepthStencilBufferData_HasValidStencilBuffer_Class
 {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00a77980_shell* m_0c;
+    GetPixelBitData_Class* m_0c;
     int unk10;
     int m_14;
 
@@ -5137,8 +5137,8 @@ struct CriticalSectionE7CF
 {
     int unk00[6];
 };
-extern CriticalSectionE7CF DAT_0126f600;
-extern NiTListE7CF<ItemE7CF*> DAT_0126f5c8;
+extern CriticalSectionE7CF g_kDepthStencilBufferListLock;
+extern NiTListE7CF<ItemE7CF*> g_kAdditionalDepthStencilBufferList;
 void __cdecl NiDX9AdditionalDepthStencilBufferData_RecreateAll(void* pArg);
 struct SurfDesc
 {
@@ -5215,7 +5215,7 @@ struct Tex
 };
 const char* NiXenonRenderer_GetD3DFormatString(int);
 void Object_DoNothing(const char*, ...);
-extern int DAT_0126f580;
+extern int g_apCurrentRenderTargets;
 extern int g_nLastId;
 class RT
 {
@@ -5283,7 +5283,7 @@ void __cdecl Runtime_ComputeTriangleBarycentricWeights(const LocalM128* point, c
                           BarycentricResult* result);
 void __cdecl nullsub_337();
 bool __cdecl SetModeFlags(int mode, int* outValue, unsigned int* flags);
-namespace se695c0 {
+namespace SelectFormatTileValueForBlock_Class {
 
 struct Block;
 int SelectFormatTileValue(int iArg, Block* pkBlock);
@@ -5762,7 +5762,7 @@ struct SearchIndex
     __declspec(noalias) bool Lookup(unsigned int key, NiDX9RenderTargetInfo** out);
 };
 extern "C" int __cdecl abs(int v);
-extern unsigned int DAT_011bf140[];
+extern unsigned int g_auiDepthStencilFormats[];
 int __cdecl NiDX9DeviceDesc_DisplayFormatInfo_GetDepthStencilBPPFromFormat(unsigned int tbl, int* a, unsigned int* b);
 class DepthStencilSearch
 {
@@ -5788,13 +5788,13 @@ struct ClosestList
     int NiDX9AdapterDesc_ModeDesc_GetClosestRefreshRate(int target);
 };
 int Runtime_GetIndexMask(unsigned int index);
-class GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_0126f59c;
-GlobalObjectO2_00a7b610* Runtime_GetField0126f59cAddress();
-class FUN_00e7a5e0_Object
+class ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiDX92DBufferData_ms_RTTI_0126f59c;
+ConstructRtti_GlobalObjectO2* Runtime_GetFieldNiDX92DBufferData_ms_RTTIAddress();
+class NiTArray_NiD3DShaderDeclaration_NiPackerEntry_NiTMallocInterface_NiD3DShaderDeclaration_NiPackerEntry
 {
   public:
-    virtual ~FUN_00e7a5e0_Object()
+    virtual ~NiTArray_NiD3DShaderDeclaration_NiPackerEntry_NiTMallocInterface_NiD3DShaderDeclaration_NiPackerEntry()
     {
         NiFree(m_pResource);
     }
@@ -5806,7 +5806,7 @@ class FUN_00e7a5e0_Object
         g_memoryManager.Deallocate(p);
     }
 
-    FUN_00e7a5e0_Object* FUN_00e7a5e0(unsigned int uiFlags);
+    NiTArray_NiD3DShaderDeclaration_NiPackerEntry_NiTMallocInterface_NiD3DShaderDeclaration_NiPackerEntry* NiTArray_NiD3DShaderDeclaration_NiPackerEntry_NiTMallocInterface_NiD3DShaderDeclaration_NiPackerEntry_ScalarDeletingDestructor(unsigned int uiFlags);
 };
 
 extern "C" void _ReadWriteBarrier();
@@ -5834,11 +5834,11 @@ struct MoppErrorStream
 
     void* writer;
 
-    void FUN_00cb1600(char*, int);
+    void hkErrStream_View(char*, int);
 
-    void ProcessAndReturnValue_00cc01c0(const char*);
+    void Append(const char*);
 
-    void FUN_00cc00e0();
+    void hkOstream_View();
 };
 
 struct MoppError
@@ -5853,7 +5853,7 @@ struct MoppError
     virtual int message(int, int, const char*, const char*, int);
 };
 
-extern int DAT_01268360;
+extern int s_instance_01268360;
 
 struct MoppFindAllVirtualMachine
 {
@@ -5864,7 +5864,7 @@ struct MoppFindAllVirtualMachine
 };
 
 // @fnv 0x00e66600
-// src: HAVOK_LIB 0x00e66600
+// src: XBOX_RETAIL_PDB 0x00e66600
 // pdb: hkpMoppFindAllVirtualMachine::queryOnTreeLeft | hkpMoppFindAllVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: query, PC
 // pdb locals: scaledQuery, assertBuf, ostr
@@ -6064,18 +6064,18 @@ void MoppFindAllVirtualMachine::hkpMoppFindAllVirtualMachine_queryOnTreeLeft(con
 
             MoppErrorStream stream;
 
-            stream.FUN_00cb1600(buffer, sizeof(buffer));
+            stream.hkErrStream_View(buffer, sizeof(buffer));
 
-            stream.ProcessAndReturnValue_00cc01c0(
+            stream.Append(
                 "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
 
-            if (reinterpret_cast<MoppError*>(DAT_01268360)
+            if (reinterpret_cast<MoppError*>(s_instance_01268360)
                     ->message(3, 0x1298fedd, buffer, ".\\Collide\\Mopp\\Machine\\hkpMoppFindAllVirtualMachine.cpp",
                               305))
 
                 __debugbreak();
 
-            stream.FUN_00cc00e0();
+            stream.hkOstream_View();
 
             continue;
         }

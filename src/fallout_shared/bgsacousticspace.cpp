@@ -41,6 +41,7 @@ void BGSAcousticSpace::ResetFormData()
 }
 
 // @fnv 0x005899f0
+// src: XBOX_RETAIL_PDB 0x005899f0
 // pdb: BGSAcousticSpace::InitItem | BGSAcousticSpace.obj | retail, string-set bridge, high
 // pdb locals: itempint
 void BGSAcousticSpace::InitItem()
@@ -101,6 +102,7 @@ void BGSAcousticSpace::InitItem()
 
 // Loads an acoustic space record from a TESFile, reading the editor ID, OBND, SNAM sound slots, WNAM, RDAT region, ANAM type and INAM interior flag chunks.
 // @fnv 0x00589d30
+// src: XBOX_RETAIL_PDB 0x00589d30
 // pdb: BGSAcousticSpace::Load | BGSAcousticSpace.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: itempint, chunkid, soundcount, pMessage, iValue
@@ -175,32 +177,34 @@ char __fastcall GetByteAtOffset48(void* this_ptr)
     return static_cast<char*>(this_ptr)[0x30];
 }
 
-struct FUN_00589f50_shell
+struct ExtraDataList_View
 {
     void SetSound(void* apSound);
 };
 
 // @fnv 0x00589f50
+// src: XBOX_RETAIL_PDB 0x00589f50
 // pdb: ExtraDataList::SetSound | ExtraDataList.obj | retail, upstream name already matches, high; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): afSound
 // pdb locals (unverified): pSound
-void __thiscall FUN_00589f50_shell::SetSound(void* apSound)
+void __thiscall ExtraDataList_View::SetSound(void* apSound)
 {
     *(int*)((char*)this + 0x4c) = (int)apSound;
 }
 
-struct Standin00589930
+struct TESForm_View
 {
-    void UpdateFields_00589960();
-    void* FUN_00589930(unsigned int);
+    void DestroyAcousticSpace();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_00589960, then deallocates this if flags has bit 0 set, and returns this.
+// Calls DestroyAcousticSpace, then deallocates this if flags has bit 0 set, and returns this.
 // @fnv 0x00589930
+// src: EXE 0x00589930
 // pdb: BGSAcousticSpace::`scalar deleting destructor' | BGSAcousticSpace.obj | retail, vtable slot, high
-void* Standin00589930::FUN_00589930(unsigned int flags)
+void* TESForm_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateFields_00589960();
+    DestroyAcousticSpace();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -208,6 +212,7 @@ void* Standin00589930::FUN_00589930(unsigned int flags)
 
 // Returns the BGSCameraPath at index idx from the form array, or null if the array is absent or the form is not a camera path.
 // @fnv 0x0058b630
+// src: XBOX_DEBUG_PDB 0x0058b630
 // pdb: BGSCameraPath::GetChildByIndex | BGSCameraPath.obj | debug, call graph, high
 // pdb params: aiIndex
 // pdb locals: pretpath
@@ -219,76 +224,77 @@ BGSCameraPath* BGSCameraPath::GetCameraPathAt(unsigned int aiIndex)
     return result;
 }
 
-extern int DAT_010320fc;
+extern int BGSAcousticSpace_vtable;
 
 void __fastcall TESBoundObject_dtor(void*);
 
-struct FUN_00589960_shell
+struct DestroyAcousticSpace_Class
 {
-    void __thiscall UpdateFields_00589960();
+    void __thiscall DestroyAcousticSpace();
 };
 
 // @fnv 0x00589960
-// src: GUESS 0x00589960 (confidence: low)
+// src: GUESS 0x00589960 (confidence: medium)
 // pdb: BGSAcousticSpace::~BGSAcousticSpace | BGSAcousticSpace.obj | debug, object-file run extension, low
-void __thiscall FUN_00589960_shell::UpdateFields_00589960()
+void __thiscall DestroyAcousticSpace_Class::DestroyAcousticSpace()
 {
-    *reinterpret_cast<int**>(this) = &DAT_010320fc;
+    *reinterpret_cast<int**>(this) = &BGSAcousticSpace_vtable;
     TESBoundObject_dtor(this);
 }
 
-struct FUN_0058a120_shell : BGSAcousticSpace
+struct Copy_Class : BGSAcousticSpace
 {
     void CopyFromAcousticSpace(TESForm* apCopy);
 };
-struct FUN_00792780_Class
+struct SetByteAtOffset30_Class
 {
     void SetByteAtOffset30(unsigned char);
 };
-struct EP_008c48d0
+struct Actor_EP
 {
     TESSound* GetEntryPoint();
 };
-struct Idle_008b2010
+struct Actor_Idle
 {
     TESSound* GetState();
 };
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
-struct FUN_0068a810_shell
+struct GetField4C_Class
 {
     int GetField4C();
 };
-// Casts apCopy to BGSAcousticSpace, copies its sound, index, region and environment fields into this, then calls FUN_004851b0.
+// Casts apCopy to BGSAcousticSpace, copies its sound, index, region and environment fields into this, then calls CopyAllComponents.
 // @fnv 0x0058a120
+// src: XBOX_RETAIL_PDB 0x0058a120
 // pdb: BGSAcousticSpace::Copy | BGSAcousticSpace.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void FUN_0058a120_shell::CopyFromAcousticSpace(TESForm* apCopy)
+void Copy_Class::CopyFromAcousticSpace(TESForm* apCopy)
 {
     BGSAcousticSpace* pcopy = dynamic_cast<BGSAcousticSpace*>(apCopy);
     if (!pcopy)
         return;
-    ((FUN_00792780_Class*)this)->SetByteAtOffset30(::GetByteAtOffset48(pcopy));
+    ((SetByteAtOffset30_Class*)this)->SetByteAtOffset30(::GetByteAtOffset48(pcopy));
     SetDawnSound(reinterpret_cast<TESSound*>(((BGSCameraPath*)pcopy)->GetPrevPath()));
     SetNoonSound(reinterpret_cast<TESSound*>(((TESTopicInfo*)pcopy)->GetConversationData()));
-    SetDuskSound(((EP_008c48d0*)pcopy)->GetEntryPoint());
+    SetDuskSound(((Actor_EP*)pcopy)->GetEntryPoint());
     SetNightSound(reinterpret_cast<TESSound*>(((BSOcclusionPlane*)pcopy)->GetCullResult()));
-    SetWallaSound(((Idle_008b2010*)pcopy)->GetState());
+    SetWallaSound(((Actor_Idle*)pcopy)->GetState());
     ((BGSAddonNode*)this)->SetIndex(((BGSAddonNode*)pcopy)->GetIndex());
     SetRegion(reinterpret_cast<TESRegion*>(((TESTopicInfo*)pcopy)->GetParentQuest()));
-    SetListenerID((CELL_ENVIRO_TYPE)((FUN_0068a810_shell*)pcopy)->GetField4C());
-    ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents(pcopy);
+    SetListenerID((CELL_ENVIRO_TYPE)((GetField4C_Class*)pcopy)->GetField4C());
+    ((Copy_Class_005e78f0*)this)->TESForm_CopyAllComponents(pcopy);
 }
 
-struct FUN_004855a0
+struct StartForm_Class
 {
     void M();
 };
 
-struct FUN_00485680
+struct CloseForm_Class
 {
     void M();
 };
@@ -298,30 +304,30 @@ struct P09AS
     int GetField4C();
 };
 
-void _FUN_00485910(int, int);
+void AddChunk(int, int);
 
-struct FUN_00589f70_shell
+struct Save_Class
 {
     void BGSAcousticSpace_Save();
 };
 
 // @fnv 0x00589f70
-// src: XBOX_PDB 0x00589f70
+// src: XBOX_RETAIL_PDB 0x00589f70
 // pdb: BGSAcousticSpace::Save | BGSAcousticSpace.obj | retail, upstream name already matches, high
 // pdb locals: soundid, itempint
-void FUN_00589f70_shell::BGSAcousticSpace_Save()
+void Save_Class::BGSAcousticSpace_Save()
 {
     unsigned int questFormID;
     unsigned int formID;
 
-    reinterpret_cast<FUN_004855a0*>(this)->M();
+    reinterpret_cast<StartForm_Class*>(this)->M();
 
     questFormID = 0;
     if (reinterpret_cast<BGSCameraPath*>(this)->GetPrevPath() != 0)
     {
         questFormID = reinterpret_cast<TESForm*>(reinterpret_cast<BGSCameraPath*>(this)->GetPrevPath())->GetFormID();
     }
-    _FUN_00485910(0x4d414e53, questFormID);
+    AddChunk(0x4d414e53, questFormID);
 
     questFormID = 0;
     if (reinterpret_cast<TESTopicInfo*>(this)->GetConversationData() != 0)
@@ -329,14 +335,14 @@ void FUN_00589f70_shell::BGSAcousticSpace_Save()
         questFormID =
             reinterpret_cast<TESForm*>(reinterpret_cast<TESTopicInfo*>(this)->GetConversationData())->GetFormID();
     }
-    _FUN_00485910(0x4d414e53, questFormID);
+    AddChunk(0x4d414e53, questFormID);
 
     questFormID = 0;
-    if (reinterpret_cast<EP_008c48d0*>(this)->GetEntryPoint() != 0)
+    if (reinterpret_cast<Actor_EP*>(this)->GetEntryPoint() != 0)
     {
-        questFormID = reinterpret_cast<TESForm*>(reinterpret_cast<EP_008c48d0*>(this)->GetEntryPoint())->GetFormID();
+        questFormID = reinterpret_cast<TESForm*>(reinterpret_cast<Actor_EP*>(this)->GetEntryPoint())->GetFormID();
     }
-    _FUN_00485910(0x4d414e53, questFormID);
+    AddChunk(0x4d414e53, questFormID);
 
     questFormID = 0;
     if (reinterpret_cast<BSOcclusionPlane*>(this)->GetCullResult() != 0)
@@ -344,39 +350,39 @@ void FUN_00589f70_shell::BGSAcousticSpace_Save()
         questFormID =
             reinterpret_cast<TESForm*>(reinterpret_cast<BSOcclusionPlane*>(this)->GetCullResult())->GetFormID();
     }
-    _FUN_00485910(0x4d414e53, questFormID);
+    AddChunk(0x4d414e53, questFormID);
 
     questFormID = 0;
-    if (reinterpret_cast<Idle_008b2010*>(this)->GetState() != 0)
+    if (reinterpret_cast<Actor_Idle*>(this)->GetState() != 0)
     {
-        questFormID = reinterpret_cast<TESForm*>(reinterpret_cast<Idle_008b2010*>(this)->GetState())->GetFormID();
+        questFormID = reinterpret_cast<TESForm*>(reinterpret_cast<Actor_Idle*>(this)->GetState())->GetFormID();
     }
-    _FUN_00485910(0x4d414e53, questFormID);
+    AddChunk(0x4d414e53, questFormID);
 
-    _FUN_00485910(0x4d414e57, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x50));
+    AddChunk(0x4d414e57, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x50));
 
     if (reinterpret_cast<TESTopicInfo*>(this)->GetParentQuest() != 0)
     {
         formID = reinterpret_cast<TESForm*>(reinterpret_cast<TESTopicInfo*>(this)->GetParentQuest())->GetFormID();
-        _FUN_00485910(0x54414452, formID);
+        AddChunk(0x54414452, formID);
     }
 
-    _FUN_00485910(0x4d414e41, reinterpret_cast<P09AS*>(this)->GetField4C());
+    AddChunk(0x4d414e41, reinterpret_cast<P09AS*>(this)->GetField4C());
 
     if (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x30) != 0)
     {
-        _FUN_00485910(0x4d414e49, 1);
+        AddChunk(0x4d414e49, 1);
     }
     else
     {
-        _FUN_00485910(0x4d414e49, 0);
+        AddChunk(0x4d414e49, 0);
     }
 
-    reinterpret_cast<FUN_00485680*>(this)->M();
+    reinterpret_cast<CloseForm_Class*>(this)->M();
 }
 
-namespace fnv_0058a220 {
-struct FUN_005e79a0_t
+namespace fnv_Compare {
+struct Compare_Class
 {
     bool TESForm_CompareAllComponents(TESForm*);
 };
@@ -386,16 +392,17 @@ struct P09AS
     int GetField4C();
 };
 
-struct FUN_0058a220_shell
+struct Compare_Class_0058a220
 {
     bool IsNotEqual(TESForm*);
 };
 
 // @fnv 0x0058a220
+// src: XBOX_RETAIL_PDB 0x0058a220
 // pdb: BGSAcousticSpace::Compare | BGSAcousticSpace.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool FUN_0058a220_shell::IsNotEqual(TESForm* apCompare)
+bool Compare_Class_0058a220::IsNotEqual(TESForm* apCompare)
 {
     BGSAcousticSpace* pcomp = dynamic_cast<BGSAcousticSpace*>(apCompare);
     if (!pcomp)
@@ -404,7 +411,7 @@ bool FUN_0058a220_shell::IsNotEqual(TESForm* apCompare)
     if (static_cast<unsigned char>(GetByteAtOffset48(this)) != static_cast<unsigned char>(GetByteAtOffset48(pcomp)))
         return true;
 
-    if (reinterpret_cast<FUN_005e79a0_t*>(this)->TESForm_CompareAllComponents(pcomp))
+    if (reinterpret_cast<Compare_Class*>(this)->TESForm_CompareAllComponents(pcomp))
         return true;
 
     if (reinterpret_cast<BGSCameraPath*>(this)->GetPrevPath() != reinterpret_cast<BGSCameraPath*>(pcomp)->GetPrevPath())
@@ -414,14 +421,14 @@ bool FUN_0058a220_shell::IsNotEqual(TESForm* apCompare)
         reinterpret_cast<TESTopicInfo*>(pcomp)->GetConversationData())
         return true;
 
-    if (reinterpret_cast<EP_008c48d0*>(this)->GetEntryPoint() != reinterpret_cast<EP_008c48d0*>(pcomp)->GetEntryPoint())
+    if (reinterpret_cast<Actor_EP*>(this)->GetEntryPoint() != reinterpret_cast<Actor_EP*>(pcomp)->GetEntryPoint())
         return true;
 
     if (reinterpret_cast<BSOcclusionPlane*>(this)->GetCullResult() !=
         reinterpret_cast<BSOcclusionPlane*>(pcomp)->GetCullResult())
         return true;
 
-    if (reinterpret_cast<Idle_008b2010*>(this)->GetState() != reinterpret_cast<Idle_008b2010*>(pcomp)->GetState())
+    if (reinterpret_cast<Actor_Idle*>(this)->GetState() != reinterpret_cast<Actor_Idle*>(pcomp)->GetState())
         return true;
 
     if (reinterpret_cast<BGSAddonNode*>(this)->GetIndex() != reinterpret_cast<BGSAddonNode*>(pcomp)->GetIndex())
@@ -436,28 +443,29 @@ bool FUN_0058a220_shell::IsNotEqual(TESForm* apCompare)
 
     return false;
 }
-}  // namespace fnv_0058a220
+}  // namespace fnv_Compare
 
-class FUN_0050e820 : public TESForm
+class TESBoundObject_View : public TESForm
 {
   public:
-    FUN_0050e820();
-    virtual ~FUN_0050e820();
+    TESBoundObject_View();
+    virtual ~TESBoundObject_View();
 };
 
-class FUN_005898c0 : public FUN_0050e820
+class BGSAcousticSpace_View : public TESBoundObject_View
 {
   public:
-    FUN_005898c0();
-    virtual ~FUN_005898c0();
-    void FUN_00589980();
+    BGSAcousticSpace_View();
+    virtual ~BGSAcousticSpace_View();
+    void ResetFormData();
 };
 
-// Sets the form type to ASPC and calls FUN_00589980.
+// Sets the form type to ASPC and calls ResetFormData.
 // @fnv 0x005898c0
+// src: XBOX_RETAIL_PDB 0x005898c0
 // pdb: BGSAcousticSpace::BGSAcousticSpace | BGSAcousticSpace.obj | retail, call graph, high
-FUN_005898c0::FUN_005898c0()
+BGSAcousticSpace_View::BGSAcousticSpace_View()
 {
     SetFormType(static_cast<ENUM_FORM_ID>(14));  // ASPC
-    FUN_00589980();
+    ResetFormData();
 }

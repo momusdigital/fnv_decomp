@@ -1364,8 +1364,8 @@ struct IDirect3DDevice9
     IDirect3DDevice9Vtbl* lpVtbl;
 };
 
-extern int DAT_011f5fc4[];
-void* __cdecl FUN_00ec44d0(void* dst, const void* src, unsigned int count);
+extern int g_auiSCAttributeTypes_011f5fc4[];
+void* __cdecl _memmove_00ec44d0(void* dst, const void* src, unsigned int count);
 
 // This is the constant-upload state at shader offset 0x28: its device is at 0x10f8, not NiDX9Renderer offset 0x288.
 struct VertexConstantUploader : VertexConstantDeviceStorage
@@ -1391,6 +1391,7 @@ struct VertexConstantUploader : VertexConstantDeviceStorage
 
 // Uses the entry flags to copy data into m_pConstantData or upload it through the shader render state.
 // @fnv 0x00e89ba0
+// src: XBOX_DEBUG_PDB 0x00e89ba0
 // pdb: NiD3DShaderProgram::SetVertexShaderConstant | ShadowLightShader.obj | debug, upstream name already matches, high
 // pdb params: aiIndex, aiCount, apfData
 bool __fastcall SetVertexShaderConstant(NiD3DVertexShader* pkShader, void*,
@@ -1406,10 +1407,10 @@ bool __fastcall SetVertexShaderConstant(NiD3DVertexShader* pkShader, void*,
             uiRegisterCount = 1;
     }
     unsigned int uiFlags = pkEntry->m_uiFlags;
-    int eType = DAT_011f5fc4[uiFlags & 0xff];
+    int eType = g_auiSCAttributeTypes_011f5fc4[uiFlags & 0xff];
     if ((uiFlags & 0xf0000000) == 0x20000000 && pkEntry->m_pvDataSource)
     {
-        FUN_00ec44d0(pkEntry->m_pvDataSource, pvDataSource, pkEntry->m_uiDataSize);
+        _memmove_00ec44d0(pkEntry->m_pvDataSource, pvDataSource, pkEntry->m_uiDataSize);
         return true;
     }
     if (eType == 1)

@@ -5,113 +5,118 @@
 #include "../../../include/GO.h"
 #include "../../../include/Actor.h"
 
-extern int DAT_0104dd5c;
-struct FUN_006234d0
+extern int bhkContactListener_vtable;
+struct bhkContactListener
 {
-    void __thiscall SetVtableAndProcessState_006234f0();
-    ~FUN_006234d0();
+    void __thiscall DestroyContactListener();
+    ~bhkContactListener();
 };
 // @fnv 0x006234d0
+// src: XBOX_DEBUG_PDB 0x006234d0
 // pdb: bhkContactListener::~bhkContactListener | FOCollisionListener.obj | debug, call graph (shared callers), medium
-FUN_006234d0::~FUN_006234d0()
+bhkContactListener::~bhkContactListener()
 {
-    *(int*)this = (int)&DAT_0104dd5c;
-    SetVtableAndProcessState_006234f0();
+    *(int*)this = (int)&bhkContactListener_vtable;
+    DestroyContactListener();
 }
 
-extern int DAT_0104dd7c;
+extern int hkpContactListener_vtable;
 
-struct FUN_006234f0_class
+struct DestroyContactListener_Class
 {
-    void SetVtableAndProcessState_006234f0();
+    void DestroyContactListener();
 };
 
 // @fnv 0x006234f0
-// src: GUESS 0x006234f0 (confidence: low)
-void FUN_006234f0_class::SetVtableAndProcessState_006234f0()
+// src: GUESS 0x006234f0 (confidence: medium)
+void DestroyContactListener_Class::DestroyContactListener()
 {
-    *reinterpret_cast<int**>(this) = &DAT_0104dd7c;
+    *reinterpret_cast<int**>(this) = &hkpContactListener_vtable;
 }
 
-extern int DAT_0104dd7c;
+extern int hkpContactListener_vtable;
 
-struct FUN_00623570_class
+struct hkpContactListener_hkpContactListener_Class
 {
     int __fastcall hkpContactListener_hkpContactListener();
 };
 
 // @fnv 0x00623570
 // src: EXE 0x00623570
-int __fastcall FUN_00623570_class::hkpContactListener_hkpContactListener()
+int __fastcall hkpContactListener_hkpContactListener_Class::hkpContactListener_hkpContactListener()
 {
-    *reinterpret_cast<int**>(this) = &DAT_0104dd7c;
+    *reinterpret_cast<int**>(this) = &hkpContactListener_vtable;
     return reinterpret_cast<int>(this);
 }
 
-struct FUN_00623590_class
+struct ScalarDeletingDestructor_Class
 {
-    void __thiscall FUN_006235c0();
-    void* __thiscall FUN_00623590(unsigned int flags);
+    void __thiscall FOCollisionListener_View();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_006235c0, then deletes this if flags has bit 0 set, and returns this.
+// Calls FOCollisionListener_View, then deletes this if flags has bit 0 set, and returns this.
 // @fnv 0x00623590
+// src: EXE 0x00623590
 // pdb: FOCollisionListener::`scalar deleting destructor' | FOCollisionListener.obj | retail, vtable slot, high
-void* __thiscall FUN_00623590_class::FUN_00623590(unsigned int flags)
+void* __thiscall ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_006235c0();
+    FOCollisionListener_View();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_00623820_class
+struct DeleteObjectDamageImpactData_Class
 {
-    void __thiscall FUN_00623850();
-    void* __thiscall FUN_00623820(unsigned int flags);
+    void __thiscall FOCollisionListener_ObjectDamageImpactData();
+    void* __thiscall DeleteObjectDamageImpactData(unsigned int flags);
 };
 // @fnv 0x00623820
+// src: GUESS 0x00623820 (confidence: high)
 // pdb: FOCollisionListener::ObjectDamageImpactData::`scalar deleting destructor' | FOCollisionListener.obj | debug, call graph, high
-void* __thiscall FUN_00623820_class::FUN_00623820(unsigned int flags)
+void* __thiscall DeleteObjectDamageImpactData_Class::DeleteObjectDamageImpactData(unsigned int flags)
 {
-    FUN_00623850();
+    FOCollisionListener_ObjectDamageImpactData();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_0042f760
+struct NiPointer_ActorCause
 {
-    ~FUN_0042f760();
+    ~NiPointer_ActorCause();
 };
-struct FUN_00623850
+struct FOCollisionListener_ObjectDamageImpactData
 {
     GO a;
     int b;
-    FUN_0042f760 c;
-    ~FUN_00623850();
+    NiPointer_ActorCause c;
+    ~FOCollisionListener_ObjectDamageImpactData();
 };
-// Empty destructor for the structure; destroys its members GO and FUN_0042f760.
+// Empty destructor for the structure; destroys its members GO and NiPointer_ActorCause.
 // @fnv 0x00623850
+// src: XBOX_DEBUG_PDB 0x00623850
 // pdb: FOCollisionListener::ObjectDamageImpactData::~ObjectDamageImpactData | FOCollisionListener.obj | debug, object-file gap fill, medium
-FUN_00623850::~FUN_00623850()
+FOCollisionListener_ObjectDamageImpactData::~FOCollisionListener_ObjectDamageImpactData()
 {}
 
-struct FUN_00623510_class
+struct hkpContactListener_View
 {
-    void* FUN_00623510(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00623510
+// src: EXE 0x00623510
 // pdb: hkpContactListener::`scalar deleting destructor' | FOCollisionListener.obj | retail, vtable slot, high
-void* FUN_00623510_class::FUN_00623510(unsigned int flags)
+void* hkpContactListener_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_006234d0*)this)->SetVtableAndProcessState_006234f0();
+    ((bhkContactListener*)this)->DestroyContactListener();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-extern int DAT_011cc224;
+extern int g_pCollisionListener;
 
 struct SubMember
 {
@@ -127,21 +132,22 @@ struct BaseObject
     ~BaseObject();
 };
 
-struct FUN_006235c0 : BaseObject
+struct FOCollisionListener_View : BaseObject
 {
     SubMember m_kSub;
 
     void ProcessPendingRequests();
 
-    ~FUN_006235c0();
+    ~FOCollisionListener_View();
 };
 
-// Clears DAT_011cc224 to 0 and then calls ProcessPendingRequests before the object is destroyed.
+// Clears g_pCollisionListener to 0 and then calls ProcessPendingRequests before the object is destroyed.
 // @fnv 0x006235c0
+// src: XBOX_DEBUG_PDB 0x006235c0
 // pdb: FOCollisionListener::~FOCollisionListener | FOCollisionListener.obj | debug, object-file gap fill, medium
-FUN_006235c0::~FUN_006235c0()
+FOCollisionListener_View::~FOCollisionListener_View()
 {
-    DAT_011cc224 = 0;
+    g_pCollisionListener = 0;
     ProcessPendingRequests();
 }
 
@@ -157,9 +163,9 @@ struct Request
 };
 struct RequestList
 {
-    bool FUN_008256d0();
-    Request** FUN_006815c0();
-    void FUN_0063f7b0();
+    bool IsEmpty_Class_008256d0();
+    Request** GetItem_Class_006815c0();
+    void RemoveHead();
 };
 struct Reference
 {
@@ -167,16 +173,16 @@ struct Reference
 };
 struct Form
 {
-    void* FUN_0044ddc0();
+    void* GetFlags_0044ddc0_2();
 };
-Form* FUN_004b5a20(void*);
+Form* Getbhk(void*);
 Actor* TESObjectREFR_FindReferenceFor3D(void*);
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 struct ActorSystem
 {
     void QueueDamageTask(Actor*, float, int);
 };
-ActorSystem* FUN_004537b0();
+ActorSystem* GetInstance_004537b0();
 extern Actor* g_thePlayer;
 struct Processor
 {
@@ -186,20 +192,21 @@ struct Processor
 };
 // Drains the request list, applying each positive-amount request to its resolved actor and deleting the request.
 // @fnv 0x00623640
+// src: XBOX_DEBUG_PDB 0x00623640
 // pdb: FOCollisionListener::DealObjectDamage | FOCollisionListener.obj | debug, call graph, high
 // pdb locals: plist, pdata, pbody, pcol, pav, pref
 void Processor::ProcessRequests()
 {
     RequestList* pRequests = &requests;
-    while (pRequests && !pRequests->FUN_008256d0())
+    while (pRequests && !pRequests->IsEmpty_Class_008256d0())
     {
-        Request* item = *pRequests->FUN_006815c0();
-        pRequests->FUN_0063f7b0();
+        Request* item = *pRequests->GetItem_Class_006815c0();
+        pRequests->RemoveHead();
         if (item->subject.Modelloader_GetReferencedThis() && item->amount > 0.0)
         {
             void* form = static_cast<Reference*>(item->subject.Modelloader_GetReferencedThis())->Bipedanim_GetReferenceFlagsOrZero();
-            Form* ref = form ? FUN_004b5a20(form) : 0;
-            void* actor = ref ? ref->FUN_0044ddc0() : 0;
+            Form* ref = form ? Getbhk(form) : 0;
+            void* actor = ref ? ref->GetFlags_0044ddc0_2() : 0;
             Actor* base = actor ? TESObjectREFR_FindReferenceFor3D(actor) : 0;
             if (base)
             {
@@ -207,17 +214,17 @@ void Processor::ProcessRequests()
                 if (!AILinearTaskThreadManager_ShouldQueue3DTask())
                     base->DamageObject(item->amount, false);
                 else
-                    FUN_004537b0()->QueueDamageTask(base, item->amount, 0);
-                if (base->FUN_00477ba0() && item->source.Modelloader_GetReferencedThis() &&
+                    GetInstance_004537b0()->QueueDamageTask(base, item->amount, 0);
+                if (base->IsDisabled_00477ba0() && item->source.Modelloader_GetReferencedThis() &&
                     static_cast<SmartRef*>(item->source.Modelloader_GetReferencedThis())->Modelloader_GetReferencedThis() == g_thePlayer)
                     g_thePlayer->SetEffectValue(10, 8.0f, 0);
             }
         }
-        delete reinterpret_cast<FUN_00623850*>(item);
+        delete reinterpret_cast<FOCollisionListener_ObjectDamageImpactData*>(item);
     }
 }
 
-struct S_006240f0_Form
+struct FOCollisionListener_Form
 {
     virtual void vf0();
     virtual void vf4();
@@ -414,28 +421,29 @@ struct S_006240f0_Form
     virtual void vf300();
     virtual int GetKind();
 };
-struct S_006240f0_Char : S_006240f0_Form
+struct GrenadeProjectile_Char : FOCollisionListener_Form
 {
     void HandleContactHit(int arEvent);
 };
-struct S_006240f0
+struct FOCollisionListener
 {
-    void ApplyToCharacter(S_006240f0_Form* form, int arg);
+    void ApplyToCharacter(FOCollisionListener_Form* form, int arg);
 };
 
 // If form is an actor of kind 3, casts it to a character and calls HandleContactHit with arg.
 // @fnv 0x006240f0
+// src: XBOX_DEBUG_PDB 0x006240f0
 // pdb: FOCollisionListener::ReportProjectileImpact | FOCollisionListener.obj | debug, call graph, medium
 // pdb params: apCollidingRef, arEvent
 // pdb locals: pprojectile, pgrenade
-void S_006240f0::ApplyToCharacter(S_006240f0_Form* form, int arg)
+void FOCollisionListener::ApplyToCharacter(FOCollisionListener_Form* form, int arg)
 {
     if (form && form->IsActor())
     {
         Actor* actor = (Actor*)form;
-        if (((S_006240f0_Form*)actor)->GetKind() == 3)
+        if (((FOCollisionListener_Form*)actor)->GetKind() == 3)
         {
-            S_006240f0_Char* pChar = (S_006240f0_Char*)actor;
+            GrenadeProjectile_Char* pChar = (GrenadeProjectile_Char*)actor;
             pChar->HandleContactHit(arg);
         }
     }
@@ -592,19 +600,19 @@ struct HitActor
     virtual bool IsDead();
 
     bool TESForm_GetDestructible();
-    bool FUN_00477ba0();
+    bool IsDisabled_00477ba0();
 };
 
 struct HitSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
-extern HitSetting g_s_011ce75c;
+extern HitSetting fPhysicsDamageSpeedMin;
 
 template <class T> struct HitPtr
 {
     T* m_pObject;
-    HitPtr& FUN_0066b0d0(T* pObject);
+    HitPtr& Reset_Class_0066b0d0(T* pObject);
 };
 struct HitHandle
 {
@@ -616,14 +624,14 @@ struct HitEntry
     HitPtr<HitRefTarget> m_spReferencedObject;
     float m_fAmount;
     HitHandle m_kSource;
-    HitEntry* FUN_00623bd0();
+    HitEntry* FOCollisionListener_ObjectDamageImpactData_View();
     HitEntry();
     void* operator new(unsigned int uiSize);
     void operator delete(void* pvMem);
 };
 struct HitList
 {
-    void FUN_005ae3d0(HitEntry* const& pkEntry);
+    void AddHead_005ae3d0(HitEntry* const& pkEntry);
 };
 
 struct HitTrackerImpl
@@ -634,6 +642,7 @@ struct HitTrackerImpl
 };
 
 // @fnv 0x006238b0
+// src: XBOX_DEBUG_PDB 0x006238b0
 // pdb: FOCollisionListener::StoreObjectDamage | FOCollisionListener.obj | debug, call graph, high
 // pdb params: afProjectedVelocity, apBodyA, apBodyB, apRefA, apRefB
 // pdb locals: fvelocity, fdamage, fmass, pdata
@@ -641,9 +650,9 @@ void HitTrackerImpl::AddHitEntries(float afProjectedVelocity, HitForm* apBodyA, 
                                    HitActor* apRefB)
 {
     float fAbs = NiAbs_00408820(afProjectedVelocity);
-    if (fAbs < *g_s_011ce75c.Setting_Float_00403e20())
+    if (fAbs < *fPhysicsDamageSpeedMin.Float_00403e20())
         return;
-    if (apRefA && apRefA->TESForm_GetDestructible() && !apRefA->FUN_00477ba0() && !apRefA->IsDead() &&
+    if (apRefA && apRefA->TESForm_GetDestructible() && !apRefA->IsDisabled_00477ba0() && !apRefA->IsDead() &&
         (!apRefB || !apRefB->IsDead()))
     {
         float fScaleX = apBodyB->hkpRigidBody_getMass();
@@ -653,13 +662,13 @@ void HitTrackerImpl::AddHitEntries(float afProjectedVelocity, HitForm* apBodyA, 
         if (fValueVal2 > 0.0)
         {
             HitEntry* pkEntry = new HitEntry;
-            pkEntry->m_spReferencedObject.FUN_0066b0d0(bhkEntity_Getbhk(apBodyA));
+            pkEntry->m_spReferencedObject.Reset_Class_0066b0d0(bhkEntity_Getbhk(apBodyA));
             pkEntry->m_fAmount = fValueVal2;
             pkEntry->m_kSource.AssignRetainedObject(apRefB ? apRefB->GetHandle() : 0);
-            m_kEntries.FUN_005ae3d0(pkEntry);
+            m_kEntries.AddHead_005ae3d0(pkEntry);
         }
     }
-    if (apRefB && apRefB->TESForm_GetDestructible() && !apRefB->FUN_00477ba0() && !apRefB->IsDead() &&
+    if (apRefB && apRefB->TESForm_GetDestructible() && !apRefB->IsDisabled_00477ba0() && !apRefB->IsDead() &&
         (!apRefA || !apRefA->IsDead()))
     {
         float fScale2 = apBodyA->hkpRigidBody_getMass();
@@ -669,10 +678,10 @@ void HitTrackerImpl::AddHitEntries(float afProjectedVelocity, HitForm* apBodyA, 
         if (fSecondFunctionValue > 0.0)
         {
             HitEntry* pkEntry2 = new HitEntry;
-            pkEntry2->m_spReferencedObject.FUN_0066b0d0(bhkEntity_Getbhk(apBodyB));
+            pkEntry2->m_spReferencedObject.Reset_Class_0066b0d0(bhkEntity_Getbhk(apBodyB));
             pkEntry2->m_fAmount = fSecondFunctionValue;
             pkEntry2->m_kSource.AssignRetainedObject(apRefA ? apRefA->GetHandle() : 0);
-            m_kEntries.FUN_005ae3d0(pkEntry2);
+            m_kEntries.AddHead_005ae3d0(pkEntry2);
         }
     }
 }
@@ -694,76 +703,78 @@ struct SubHelper
     void AssignRetainedObject(int value);
 };
 
-struct FUN_00623bd0 : BaseNoVtable
+struct FOCollisionListener_ObjectDamageImpactData_View : BaseNoVtable
 {
     float m_04;
     SubHelper m_08;
 
-    FUN_00623bd0();
-    void FUN_0066b0d0(int value);
+    FOCollisionListener_ObjectDamageImpactData_View();
+    void Reset_Class_0066b0d0(int value);
 };
 
-// Initializes the base and helper subobjects with 0, calls FUN_0066b0d0(0), sets m_04 to 0.0f and calls FUN_0042f780(0) on m_08.
+// Initializes the base and helper subobjects with 0, calls Reset_Class_0066b0d0(0), sets m_04 to 0.0f and calls AssignRetainedObject_Class(0) on m_08.
 // @fnv 0x00623bd0
+// src: XBOX_DEBUG_PDB 0x00623bd0
 // pdb: FOCollisionListener::ObjectDamageImpactData::ObjectDamageImpactData | FOCollisionListener.obj | debug, call graph, high
-FUN_00623bd0::FUN_00623bd0() : BaseNoVtable(0), m_08(0)
+FOCollisionListener_ObjectDamageImpactData_View::FOCollisionListener_ObjectDamageImpactData_View() : BaseNoVtable(0), m_08(0)
 {
-    FUN_0066b0d0(0);
+    Reset_Class_0066b0d0(0);
     m_04 = 0.0f;
     m_08.AssignRetainedObject(0);
 }
 
 struct RequestEntry
 {
-    void* FUN_00623820(unsigned int flags);
+    void* DeleteObjectDamageImpactData(unsigned int flags);
 };
 
 // @fnv 0x00623c50
+// src: XBOX_DEBUG_PDB 0x00623c50
 // pdb: FOCollisionListener::ClearDamageImpacts | FOCollisionListener.obj | debug, object-file gap fill, medium
-void FUN_006235c0::ProcessPendingRequests()
+void FOCollisionListener_View::ProcessPendingRequests()
 {
-    while (!((RequestList*)&m_kSub)->FUN_008256d0())
+    while (!((RequestList*)&m_kSub)->IsEmpty_Class_008256d0())
     {
-        Request* b = *((RequestList*)&m_kSub)->FUN_006815c0();
+        Request* b = *((RequestList*)&m_kSub)->GetItem_Class_006815c0();
         Request* a = b;
-        a ? ((RequestEntry*)a)->FUN_00623820(1) : 0;
-        ((RequestList*)&m_kSub)->FUN_0063f7b0();
+        a ? ((RequestEntry*)a)->DeleteObjectDamageImpactData(1) : 0;
+        ((RequestList*)&m_kSub)->RemoveHead();
     }
 }
 
 // ProcessHit: thiscall, one stack arg, /MT /Od /GS /EHsc
 
-extern float DAT_01017870;
-extern double DAT_01012070;
-extern int DAT_011cc270;
+extern float kFloat_0p3_01017870;
+extern double g_maxLen_01012070;
+extern int fMinSoundVel;
 
-struct Ctx_623cb0
+struct BGSDistantTreeBlock_InstanceData_Ctx
 {
-    void BGSPrimitive_EvaluateValue_006240d0();
+    void BGSDistantTreeBlock_InstanceData_InstanceData();
     int m_00;
     int m_04;
     int m_08;
 };
 
-struct Key_623cb0
+struct CFilter_Key
 {
-    void FUN_008c71b0(void* v);
+    void ConstructChangeFlags_Class(void* v);
     int CFilter_GetGroup();
     unsigned char CFilter_QBipLayer();
     int CFilter_GetBipedPart();
     void* m_00;
 };
 
-struct Gen_623cb0
+struct hkpCollidable_Gen
 {
     void* GetLastNode();
     float hkContactPointMaterial_getFriction();
     int hkpCollidable_getType();
     void* hkpCollidable_getCollisionFilterInfo();
-    float FUN_00450410();
+    float real_00450410();
 };
 
-struct Rec_623cb0
+struct FOCollisionListener_Rec
 {
     void* m_00;
     void* m_04;
@@ -776,33 +787,34 @@ struct Rec_623cb0
     int m_20;
 };
 
-// Stores two signed-byte results from FUN_0062b150; shared Pair instead has two int fields and methods.
+// Stores two signed-byte results from GetMaterial; shared Pair instead has two int fields and methods.
 struct CollisionBodyResults
 {
     signed char a;
     signed char b;
 };
 
-struct Owner_623cb0
+struct FOCollisionListener_Owner
 {
     int m_00;
-    void ProcessHit(Rec_623cb0* arEvent);
+    void ProcessHit(FOCollisionListener_Rec* arEvent);
     void AddHitEntries(float afProjectedVelocity, void* apBodyA, void* apBodyB, void* apRefA, void* apRefB);
 };
 
 unsigned char TESHavokUtilities_GetMaterial(void* arBody, void* arPosition);
-void FUN_00458620(Ctx_623cb0* ctx, void* req);
+void SetNiPoint3FromHkVector4_00458620(BGSDistantTreeBlock_InstanceData_Ctx* ctx, void* req);
 float HK2NI(float v);
 float NiAbs_00408820(float v);
-void ImpactMixer_PlayCollisionSound(Ctx_623cb0* arDataIn);
+void ImpactMixer_PlayCollisionSound(BGSDistantTreeBlock_InstanceData_Ctx* arDataIn);
 void* hkpGetRigidBody(void* obj);
 
 // Does nothing if a1->m_20 is set; unless early checks return, calls AddHitEntries with a1->m_1c and the two nodes, then ApplyToCharacter for both.
 // @fnv 0x00623cb0
+// src: XBOX_RETAIL_PDB 0x00623cb0
 // pdb: FOCollisionListener::contactPointAddedCallback | FOCollisionListener.obj | retail, vtable slot, high
 // pdb params: arEvent
 // pdb locals: pbodyA, pcolA, pcb, prefA, prefB, pavA, pca, pavB, pbodyB, pcolB, soundInfo, ifa, ifb, prb
-void Owner_623cb0::ProcessHit(Rec_623cb0* arEvent)
+void FOCollisionListener_Owner::ProcessHit(FOCollisionListener_Rec* arEvent)
 {
     void* node;
     Form* item;
@@ -814,7 +826,7 @@ void Owner_623cb0::ProcessHit(Rec_623cb0* arEvent)
     void* key2;
     void* cell2;
     Form* idx;
-    Ctx_623cb0 ctx2;
+    BGSDistantTreeBlock_InstanceData_Ctx ctx2;
     float cur;
     float extra;
     CollisionBodyResults fval;
@@ -826,19 +838,19 @@ void Owner_623cb0::ProcessHit(Rec_623cb0* arEvent)
     {
         return;
     }
-    ctx2.BGSPrimitive_EvaluateValue_006240d0();
+    ctx2.BGSDistantTreeBlock_InstanceData_InstanceData();
     cur = NiAbs_00408820(HK2NI(arEvent->m_1c));
-    keyTmp = ((Gen_623cb0*)arEvent->m_00)->GetLastNode();
-    entry = ((Gen_623cb0*)arEvent->m_04)->GetLastNode();
+    keyTmp = ((hkpCollidable_Gen*)arEvent->m_00)->GetLastNode();
+    entry = ((hkpCollidable_Gen*)arEvent->m_04)->GetLastNode();
 
-    if (cur >= ((Gen_623cb0*)&DAT_011cc270)->FUN_00450410() && cur >= DAT_01012070)
+    if (cur >= ((hkpCollidable_Gen*)&fMinSoundVel)->real_00450410() && cur >= g_maxLen_01012070)
     {
         if (keyTmp != 0 && entry != 0)
         {
-            Key_623cb0 key1;
-            Key_623cb0 key8;
-            key1.FUN_008c71b0(((Gen_623cb0*)keyTmp)->hkpCollidable_getCollisionFilterInfo());
-            key8.FUN_008c71b0(((Gen_623cb0*)entry)->hkpCollidable_getCollisionFilterInfo());
+            CFilter_Key key1;
+            CFilter_Key key8;
+            key1.ConstructChangeFlags_Class(((hkpCollidable_Gen*)keyTmp)->hkpCollidable_getCollisionFilterInfo());
+            key8.ConstructChangeFlags_Class(((hkpCollidable_Gen*)entry)->hkpCollidable_getCollisionFilterInfo());
             if (key1.CFilter_GetGroup() == key8.CFilter_GetGroup())
             {
                 if (key1.CFilter_QBipLayer())
@@ -861,13 +873,13 @@ void Owner_623cb0::ProcessHit(Rec_623cb0* arEvent)
                 }
             }
         }
-        FUN_00458620(&ctx2, ((RequestList*)arEvent->m_10)->FUN_006815c0());
-        extra = arEvent->m_18 ? ((Gen_623cb0*)((char*)arEvent->m_18 + 8))->hkContactPointMaterial_getFriction() : DAT_01017870;
+        SetNiPoint3FromHkVector4_00458620(&ctx2, ((RequestList*)arEvent->m_10)->GetItem_Class_006815c0());
+        extra = arEvent->m_18 ? ((hkpCollidable_Gen*)((char*)arEvent->m_18 + 8))->hkContactPointMaterial_getFriction() : kFloat_0p3_01017870;
         fval.a = TESHavokUtilities_GetMaterial(arEvent->m_00, &ctx2);
         fval.b = TESHavokUtilities_GetMaterial(arEvent->m_04, &ctx2);
         mid = 0;
         node1 = 0;
-        if (keyTmp != 0 && ((Gen_623cb0*)keyTmp)->hkpCollidable_getType() == 1)
+        if (keyTmp != 0 && ((hkpCollidable_Gen*)keyTmp)->hkpCollidable_getType() == 1)
         {
             void* src = hkpGetRigidBody(keyTmp);
             if (src != 0)
@@ -875,7 +887,7 @@ void Owner_623cb0::ProcessHit(Rec_623cb0* arEvent)
                 mid = bhkEntity_Getbhk((HitForm*)src);
             }
         }
-        if (entry != 0 && ((Gen_623cb0*)entry)->hkpCollidable_getType() == 1)
+        if (entry != 0 && ((hkpCollidable_Gen*)entry)->hkpCollidable_getType() == 1)
         {
             void* src = hkpGetRigidBody(entry);
             if (src != 0)
@@ -888,23 +900,24 @@ void Owner_623cb0::ProcessHit(Rec_623cb0* arEvent)
     }
 
     node = hkpGetRigidBody(keyTmp);
-    item = node ? FUN_004b5a20(node) : 0;
-    cat = item ? item->FUN_0044ddc0() : 0;
+    item = node ? Getbhk(node) : 0;
+    cat = item ? item->GetFlags_0044ddc0_2() : 0;
     cell3 = cat ? TESObjectREFR_FindReferenceFor3D(cat) : 0;
     cell2 = hkpGetRigidBody(entry);
-    idx = cell2 ? FUN_004b5a20(cell2) : 0;
-    key2 = idx ? idx->FUN_0044ddc0() : 0;
+    idx = cell2 ? Getbhk(cell2) : 0;
+    key2 = idx ? idx->GetFlags_0044ddc0_2() : 0;
     hold = key2 ? TESObjectREFR_FindReferenceFor3D(key2) : 0;
     AddHitEntries(arEvent->m_1c, node, cell2, cell3, hold);
-    ((S_006240f0*)this)->ApplyToCharacter((S_006240f0_Form*)cell3, (int)arEvent);
-    ((S_006240f0*)this)->ApplyToCharacter((S_006240f0_Form*)hold, (int)arEvent);
+    ((FOCollisionListener*)this)->ApplyToCharacter((FOCollisionListener_Form*)cell3, (int)arEvent);
+    ((FOCollisionListener*)this)->ApplyToCharacter((FOCollisionListener_Form*)hold, (int)arEvent);
 }
 
-struct FUN_00623540 : FUN_006234d0
+struct hkpContactListener : bhkContactListener
 {
-    virtual ~FUN_00623540();
+    virtual ~hkpContactListener();
 };
 // @fnv 0x00623540
+// src: EXE 0x00623540
 // pdb: bhkContactListener::`scalar deleting destructor' | FOCollisionListener.obj | debug, vtable slot, medium
-FUN_00623540::~FUN_00623540()
+hkpContactListener::~hkpContactListener()
 {}

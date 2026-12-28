@@ -16,13 +16,13 @@ public:
         int b;
 
         Clock();
-        void FUN_008d7f40(float duration);
+        void Start_008d7f40(float duration);
         bool expired();
         float elapsed();
-        float FUN_00435e00();
+        float GetElapsedTime_00435e00();
         float CombatTimer_GetTargetTime();
-        void FUN_009a5eb0(BGSSaveFormBuffer* buffer);
-        void FUN_009a5f20(BGSLoadFormBuffer* apLoadGameBuffer);
+        void CombatTimer_SaveGame(BGSSaveFormBuffer* buffer);
+        void CombatTimer_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     };
 
     CombatProcedureHideFromTarget(int apCombatCoverLocation, float afNumSeconds, bool abIgnoreLOS, bool abClearCoverWhenFinished);
@@ -35,10 +35,10 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     virtual void vf16();
 
-    COMBAT_PROCEDURES GetType_009d60e0();
+    COMBAT_PROCEDURES ScalarDeletingDestructor();
     void Update();
     void PrintState(Output* apDebugText, int aeLocation, int aeJustify);
-    void SetMoveMode_00996e20(int mode);
+    void SetMoveMode(int mode);
     void SetLookAtPoint(const NiPoint3& point, unsigned char mode);
     void CombatProcedure_SetFailed(const char* message);
     void SetState();

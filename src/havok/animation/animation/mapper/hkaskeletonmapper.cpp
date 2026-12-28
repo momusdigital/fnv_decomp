@@ -23,40 +23,40 @@ extern "C" void _mm_store_ss(float*, LocalM128);
 #include "../../../../../include/hkQsTransform.h"
 #include "../../../../../include/hkaSkeletonMapperData.h"
 
-struct FUN_00ce4ab0Allocator
+struct Destroy_Allocator
 {
-    virtual void FUN_00ce4ab0Unused1() = 0;
-    virtual void FUN_00ce4ab0Unused2() = 0;
-    virtual void FUN_00ce4ab0Free(void* object, unsigned short size) = 0;
+    virtual void DestroyUnused1() = 0;
+    virtual void DestroyUnused2() = 0;
+    virtual void DestroyFree(void* object, unsigned short size) = 0;
 };
 
-struct FUN_00ce4ab0Router
+struct Destroy_Router
 {
     unsigned char pad[16];
-    FUN_00ce4ab0Allocator* allocator;
+    Destroy_Allocator* allocator;
 };
 
-FUN_00ce4ab0Router* _D1A0E0GetMemoryRouter();
-void UpdateFields_00ce29e0();
+Destroy_Router* _D1A0E0GetMemoryRouter();
+void DestroySkeletonMapper();
 
-struct FUN_00ce4ab0Class
+struct Destroy_Class
 {
-    FUN_00ce4ab0Class* Destroy(unsigned int flags);
+    Destroy_Class* Destroy(unsigned int flags);
 };
 
-// Calls FUN_00ce29e0, then if flags has bit 0 set frees this through the memory router allocator using the size at offset 4, and returns this.
+// Calls DestroySkeletonMapper, then if flags has bit 0 set frees this through the memory router allocator using the size at offset 4, and returns this.
 // @fnv 0x00ce4ab0
 // pdb: hkaSkeletonMapper::`scalar deleting destructor' | hkaSkeletonMapper.obj | retail, vtable slot, high
-FUN_00ce4ab0Class* FUN_00ce4ab0Class::Destroy(unsigned int flags)
+Destroy_Class* Destroy_Class::Destroy(unsigned int flags)
 {
-    UpdateFields_00ce29e0();
+    DestroySkeletonMapper();
 
     if (flags & 1)
     {
-        FUN_00ce4ab0Router* router = _D1A0E0GetMemoryRouter();
+        Destroy_Router* router = _D1A0E0GetMemoryRouter();
         unsigned short size = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 4);
 
-        router->allocator->FUN_00ce4ab0Free(this, size);
+        router->allocator->DestroyFree(this, size);
     }
 
     return this;
@@ -109,13 +109,13 @@ void ValidateRagdollMapping(hkaSkeletonMapperData* apMapperData)
                     int streamStorage[sizeof(hkOstream) / sizeof(int)];
                     ::new (streamStorage) hkOstream(static_cast<void*>(buf), sizeof(buf));
                     hkOstream& str = *reinterpret_cast<hkOstream*>(streamStorage);
-                    str.ProcessAndReturnValue_00cc01c0("Bones A:")
+                    str.Append("Bones A:")
                         .WriteName(boneA.m_name)
-                        .ProcessAndReturnValue_00cc01c0(" and B:")
+                        .Append(" and B:")
                         .WriteName(boneB.m_name)
-                        .ProcessAndReturnValue_00cc01c0(" are not fully aligned (error :")
+                        .Append(" are not fully aligned (error :")
                         .WriteFloat(len)
-                        .ProcessAndReturnValue_00cc01c0(").");
+                        .Append(").");
                     hkError::s_instance->message(1, 0xabbaefbf, (char*)buf, ".\\Mapper\\hkaSkeletonMapper.cpp", 499);
                     str.hkOstream::~hkOstream();
                 }
@@ -136,7 +136,7 @@ void ValidateRagdollMapping(hkaSkeletonMapperData* apMapperData)
         int streamStorage[sizeof(hkOstream) / sizeof(int)];
         ::new (streamStorage) hkOstream(static_cast<void*>(buf), sizeof(buf));
         hkOstream& str = *reinterpret_cast<hkOstream*>(streamStorage);
-        str.ProcessAndReturnValue_00cc01c0(
+        str.Append(
             "None of the bones in skeleton have translations locked - did you forget to lock translations ?.");
         hkError::s_instance->message(1, 0xabba77a5, (char*)buf, ".\\Mapper\\hkaSkeletonMapper.cpp", 521);
         str.hkOstream::~hkOstream();

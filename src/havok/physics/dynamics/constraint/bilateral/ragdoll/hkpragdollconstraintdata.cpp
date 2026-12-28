@@ -96,6 +96,7 @@ void __stdcall hkpRagdollConstraintData_getRuntimeInfo(int* apUnused, int* apiOu
 }
 
 // @fnv 0x00cde980
+// src: XBOX_DEBUG_PDB 0x00cde980
 // pdb: hkpRagdollConstraintData::setBodyToNotify | hkpRagdollConstraintData.obj | debug, vtable slot, medium
 // pdb params: bodyIdx
 // pdb locals: assertBuf, ostr
@@ -105,6 +106,7 @@ void __thiscall hkpRagdollConstraintData::vf05(int aiBitIndex)
 }
 
 // @fnv 0x00cde960
+// src: GUESS 0x00cde960 (confidence: high)
 void __thiscall hkpRagdollConstraintData::vf03(float a)
 {
     m_kBridgeAtoms.m_kBallSocket.m_maxImpulse = a;
@@ -113,12 +115,14 @@ void __thiscall hkpRagdollConstraintData::vf03(float a)
 void* __cdecl hkpConstraintData_getConstraintInfoUtil(void* a, int b, int infoOut);
 
 // @fnv 0x00cde9b0
+// src: GUESS 0x00cde9b0 (confidence: medium)
 char* hkpRagdollConstraintData::vf15(int aiIndex)
 {
     return (char*)hkpConstraintData_getConstraintInfoUtil(&m_kBridgeAtoms, sizeof(m_kBridgeAtoms), aiIndex);
 }
 
 // @fnv 0x00cdf1f0
+// src: XBOX_RETAIL_PDB 0x00cdf1f0
 // pdb: hkpRagdollConstraintData::~hkpRagdollConstraintData | hkpRagdollConstraintData.obj | retail, upstream name already matches, high
 hkpRagdollConstraintData::~hkpRagdollConstraintData() throw()
 {
@@ -131,12 +135,13 @@ hkpRagdollConstraintData::~hkpRagdollConstraintData() throw()
 }
 
 // @fnv 0x00cde970
+// src: GUESS 0x00cde970 (confidence: high)
 float hkpRagdollConstraintData::vf04()
 {
     return m_kBridgeAtoms.m_kBallSocket.m_maxImpulse;
 }
 
-// FUN_00cde9a0
+// getNotifiedBodyIndex
 //   movzx eax, byte ptr [ecx + 0x13a]
 //   shr   eax, 1
 //   ret
@@ -148,6 +153,7 @@ float hkpRagdollConstraintData::vf04()
 // The getter returns that byte shifted right by one bit.
 
 // @fnv 0x00cde9a0
+// src: XBOX_DEBUG_PDB 0x00cde9a0
 // pdb: hkpRagdollConstraintData::getNotifiedBodyIndex | hkpRagdollConstraintData.obj | debug, vtable slot, medium
 // pdb locals: assertBuf, ostr
 int hkpRagdollConstraintData::vf06()
@@ -171,24 +177,24 @@ void hkpRagdollConstraintData::getConstraintFrameA(hkRotation* out)
     out->m_kColumn2.m_vComponents = m_kBridgeAtoms.m_kTransforms.m_transformA.m_kColumn2;
 }
 
-struct FnvCpu_FUN_00cdf530_CpuAllocator
+struct hkBaseObject_FnvCpu_FUN_CpuAllocator
 {
     virtual void slot00();
     virtual void slot04();
     virtual void Invoke(void* block, unsigned int size);
 };
-struct FnvCpu_FUN_00cdf530_CpuAllocatorHolder
+struct hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    FnvCpu_FUN_00cdf530_CpuAllocator* allocator;
+    hkBaseObject_FnvCpu_FUN_CpuAllocator* allocator;
 };
-FnvCpu_FUN_00cdf530_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
+hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
 __forceinline void hkReferencedObject::operator delete(void* block)
 {
-    FnvCpu_FUN_00cdf530_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
+    hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
     holder->allocator->Invoke(block, static_cast<hkReferencedObject*>(block)->m_memSizeAndFlags);
 }
 
@@ -215,6 +221,7 @@ class LocalhkpLimitedHingeConstraintData : public hkpConstraintData
 
 // Initializes m_kBridgeAtoms with identity transforms, default angular limits, friction, motor, and 2D angular constraint values.
 // @fnv 0x00cb9090
+// src: XBOX_RETAIL_PDB 0x00cb9090
 // pdb: hkpLimitedHingeConstraintData::hkpLimitedHingeConstraintData | hkpLimitedHingeConstraintData.obj | retail, call graph (shared callers), high
 LocalhkpLimitedHingeConstraintData::LocalhkpLimitedHingeConstraintData() throw()
 {
@@ -296,6 +303,7 @@ static __forceinline void hkSetTransposeMul(hkMatrix3& out, const hkMatrix3& a, 
 
 // Builds a constraint basis from twist and plane axes, then stores rotated and translated transforms into the ragdoll bridge atom data.
 // @fnv 0x00cdeae0
+// src: XBOX_RETAIL_PDB 0x00cdeae0
 // pdb: hkpRagdollConstraintData::setInWorldSpace | hkpRagdollConstraintData.obj | retail, upstream name already matches, high
 // pdb params: bodyATransform, bodyBTransform, pivot, twistAxisW, planeAxisW
 // pdb locals: assertBuf, ostr, constraintBaseInW
@@ -321,7 +329,7 @@ void hkpRagdollConstraintData::setInWorldSpace(const hkTransform& bodyATransform
     reinterpret_cast<hkMatrix3&>(m_kBridgeAtoms.m_kMotor.m_target_bRca) = reinterpret_cast<hkMatrix3&>(t.m_kBodyBLocalFrame.m_rotation);
 }
 
-extern const LocalM128 DAT_010c71e0;
+extern const LocalM128 g_rotationOffset_010c71e0;
 
 struct Quat
 {
@@ -342,7 +350,7 @@ __forceinline void Vec4::SetRotatedDirection(const Quat& quat, const Vec4& direc
     const LocalM128& imag = quat.m_vec;
     LocalM128 qreal = _mm_shuffle_ps(imag, imag, 0xff);
     LocalM128 q2minus1 = _mm_mul_ps(qreal, qreal);
-    q2minus1 = _mm_add_ps(q2minus1, DAT_010c71e0);
+    q2minus1 = _mm_add_ps(q2minus1, g_rotationOffset_010c71e0);
     LocalM128 ret = _mm_mul_ps(direction.getQuad(), q2minus1);
     LocalM128 product = _mm_mul_ps(imag, direction.getQuad());
     LocalM128 imagDotDir = _mm_add_ss(_mm_shuffle_ps(product, product, 0xaa),
@@ -380,8 +388,8 @@ void hkpRagdollConstraintData::setPlaneAngularLimit(float afStart, float afEnd)
     m_halfRange = (afEnd - afStart) * 0.5;
 }
 
-// 00ca9360 is also bound as hkUFloat8::FUN_00ca9360 in hkprigidbody's recipe.
-extern "C" float DAT_0104da48;
+// 00ca9360 is also bound as hkUFloat8::FindFloatTableIndex in hkprigidbody's recipe.
+extern "C" float g_D2E9B0MaxDistance_0104da48;
 
 // @fnv 0x00cb9170
 // pdb: hkpLimitedHingeConstraintData::Atoms::Atoms | hkpLimitedHingeConstraintData.obj | retail, object-file run extension, low
@@ -403,7 +411,7 @@ __declspec(noinline) hkpLimitedHingeConstraintDataAtoms::hkpLimitedHingeConstrai
     static_cast<volatile unsigned short&>(m_kBallSocket.m_type) = 5;
     m_kBallSocket.m_bodiesToNotify = 0;
     reinterpret_cast<hkUFloat8&>(m_kBallSocket.m_stabilizationFactor).FindFloatTableIndex(&f);
-    m_kBallSocket.m_maxImpulse = DAT_0104da48;
+    m_kBallSocket.m_maxImpulse = g_D2E9B0MaxDistance_0104da48;
 }
 
 // out = a x b, with the operands passed as (b, a)
@@ -418,6 +426,7 @@ static __forceinline void hkSetCrossReversed(hkVector4& out, const hkVector4& b,
 
 // Stores normalized twist and plane axes, their cross product and the pivot for each body, then copies body B's rotation into the motor axes.
 // @fnv 0x00cded30
+// src: XBOX_RETAIL_PDB 0x00cded30
 // pdb: hkpRagdollConstraintData::setInBodySpace | hkpRagdollConstraintData.obj | retail, upstream name already matches, high
 // pdb params: pivotA, pivotB, planeAxisA, planeAxisB, twistAxisA, twistAxisB
 // pdb locals: assertBuf, ostr

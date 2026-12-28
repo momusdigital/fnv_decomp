@@ -43,16 +43,17 @@ void NiPSysColorModifier::LoadBinary(NiStream& kStream)
     kStream.ResetStreamState();
 }
 
-extern "C" void* g_01202778;
+extern "C" void* g_kNiPSysColorModifierRTTI;
 
 // @fnv 0x00c2d170
 // src: COMMUNITY 0x00c2d170
 void* __cdecl NiPSysColorModifier_GetRTTI()
 {
-    return &g_01202778;
+    return &g_kNiPSysColorModifierRTTI;
 }
 
 // @fnv 0x00c2d0d0
+// src: XBOX_RETAIL_PDB 0x00c2d0d0
 // pdb: NiPSysColorModifier::IsEqual | NiPSysColorModifier.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -91,22 +92,24 @@ void* __fastcall DestroyColorModifier(NiPSysColorModifier* pkModifier, void*, un
 }
 
 // @fnv 0x00c2d1c0
+// src: XBOX_RETAIL_PDB 0x00c2d1c0
 // pdb: NiPSysColorModifier::LinkObject | NiPSysColorModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysColorModifier::LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
-    SetColorData(static_cast<NiColorData*>(kStream.FUN_00a63430()));
+    SetColorData(static_cast<NiColorData*>(kStream.GetLoadedObject_00a63430()));
 }
 
-char* _FUN_00a7d330(void*);
+char* NiGetViewerString_00a7d330(void*);
 
 // The shared base does not declare its viewer-string override.
 void GetPSysModifierViewerStrings();
 
-extern void* _g_01202778;
+extern void* g_kNiPSysColorModifierRTTI_01202778;
 
 // @fnv 0x00c2d2a0
+// src: XBOX_RETAIL_PDB 0x00c2d2a0
 // pdb: NiPSysColorModifier::GetViewerStrings | NiPSysColorModifier.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void NiPSysColorModifier::GetViewerStrings(NiViewerStringsArray* pkViewerStrings)
@@ -114,7 +117,7 @@ void NiPSysColorModifier::GetViewerStrings(NiViewerStringsArray* pkViewerStrings
     StrArr* pkStrings = reinterpret_cast<StrArr*>(pkViewerStrings);
     typedef void (__thiscall *GetViewerStringsFunction)(NiPSysModifier*, StrArr*);
     reinterpret_cast<GetViewerStringsFunction>(GetPSysModifierViewerStrings)(this, pkStrings);
-    char* str = _FUN_00a7d330(_g_01202778);
+    char* str = NiGetViewerString_00a7d330(g_kNiPSysColorModifierRTTI_01202778);
     unsigned int idx = pkStrings->m_usSize;
     unsigned int size = pkStrings->m_usMaxSize;
     if (idx >= size)
@@ -131,6 +134,7 @@ void NiPSysColorModifier::GetViewerStrings(NiViewerStringsArray* pkViewerStrings
 
 // Replaces the stored color data with pkColorData, updating reference counts and recomputing the low and high key times from its key times.
 // @fnv 0x00c2d100
+// src: XBOX_RETAIL_PDB 0x00c2d100
 // pdb: NiPSysColorModifier::SetColorData | NiPSysColorModifier.obj | retail, upstream name already matches, high
 // pdb params: pkColorData
 void NiPSysColorModifier::SetColorData(NiColorData* pkColorData)
@@ -169,6 +173,7 @@ void NiPSysColorModifier::SetColorData(NiColorData* pkColorData)
 }
 
 // @fnv 0x00c2d240
+// src: XBOX_RETAIL_PDB 0x00c2d240
 // pdb: NiPSysColorModifier::CreateClone | NiPSysColorModifier.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -267,6 +272,7 @@ inline float Mn(float a, float b)
 
 // For each active particle, computes a clamped time from PInfo values and samples the color key data to update the particle color array.
 // @fnv 0x00c2cfb0
+// src: XBOX_RETAIL_PDB 0x00c2cfb0
 // pdb: NiPSysColorModifier::Update | NiPSysColorModifier.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkData
 // pdb locals: uiNumKeys, pkKeys, pkCurrentParticle, uiLastIdx, ucSize, usNumParticles, pkColor, fScaledAge, eType, us, kColor

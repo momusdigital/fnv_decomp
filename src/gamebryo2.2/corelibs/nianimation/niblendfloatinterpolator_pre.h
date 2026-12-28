@@ -10,5 +10,5 @@ class NiBinaryStream
     unsigned int(__cdecl* m_pfnWrite)(NiBinaryStream*, const void*, unsigned int, unsigned int*, unsigned int);
 };
 
-extern float DAT_0109696c;
-extern float DAT_0109a918;
+extern float INVALID_TIME_0109696c;
+extern float kFloat_m3p40282e38;

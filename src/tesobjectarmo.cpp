@@ -124,6 +124,7 @@ extern "C" void* __cdecl memset(void*, int, size_t);
 int __cdecl Warning(const char*, ...);
 
 // @fnv 0x00512e10
+// src: XBOX_RETAIL_PDB 0x00512e10
 // pdb: TESObjectARMO::InitializeData | TESObjectARMO.obj | retail, vtable slot, high
 void TESObjectARMO::ResetFormData()
 {
@@ -147,6 +148,7 @@ unsigned char TESObjectARMO::GetArmorWeight()
 }
 
 // @fnv 0x00512e60
+// src: XBOX_RETAIL_PDB 0x00512e60
 // pdb: TESObjectARMO::InitItem | TESObjectARMO.obj | retail, upstream name already matches, high
 // pdb locals: tList, fsnd
 void TESObjectARMO::InitItem()
@@ -182,6 +184,7 @@ void TESObjectARMO::InitItem()
 
 // Reads an ARMO record from the TESFile: checks form type 24, loads the record header, then dispatches each chunk to the matching sub-record loader.
 // @fnv 0x00512fd0
+// src: XBOX_RETAIL_PDB 0x00512fd0
 // pdb: TESObjectARMO::Load | TESObjectARMO.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, tempint, stempval, olddata, itempint, tint, fsnd, idatasize, tempdata
@@ -432,14 +435,14 @@ bool TESObjectARMO::Load(TESFile* apFile)
     return true;
 }
 
-struct FUN_00514450_shell : public TESBipedModelForm
+struct GetIsMediumArmor_Class : public TESBipedModelForm
 {
     bool TESBipedModelForm_IsMedium();
 };
 
 // @fnv 0x00514450
 // src: XBOX_PDB 0x00514450
-bool FUN_00514450_shell::TESBipedModelForm_IsMedium()
+bool GetIsMediumArmor_Class::TESBipedModelForm_IsMedium()
 {
     return *((unsigned char*)this + 8) & 8;
 }
@@ -459,6 +462,7 @@ struct FormSaveGame
 };
 
 // @fnv 0x00514470
+// src: XBOX_RETAIL_PDB 0x00514470
 // pdb: TESObjectCLOT::GetSaveSize | TESObjectCLOT.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: isize
@@ -471,24 +475,27 @@ unsigned short ArmorSaveGame::GetSaveSize(unsigned int aiFlags)
 }
 
 // @fnv 0x00516040
+// src: XBOX_RETAIL_PDB 0x00516040
 // pdb: TESObjectCLOT::SaveGame | TESObjectCLOT.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void ArmorSaveGame::SaveGame(unsigned int aiFlags)
 {
     reinterpret_cast<FormSaveGame*>(this)->SaveGame(aiFlags);
-    reinterpret_cast<TESValueForm*>((char*)this + 0x58)->SaveGame_0048e9e0(aiFlags);
+    reinterpret_cast<TESValueForm*>((char*)this + 0x58)->TESValueForm_SaveGame(aiFlags);
 }
 
 // @fnv 0x00516070
+// src: XBOX_RETAIL_PDB 0x00516070
 // pdb: TESObjectCLOT::LoadGame | TESObjectCLOT.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void ArmorSaveGame::LoadGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     reinterpret_cast<FormSaveGame*>(this)->LoadGame(aiFlags, aiCurrentFlags);
-    reinterpret_cast<TESValueForm*>((char*)this + 0x58)->LoadGame_0048ea10(aiFlags, aiCurrentFlags);
+    reinterpret_cast<TESValueForm*>((char*)this + 0x58)->TESValueForm_LoadGame(aiFlags, aiCurrentFlags);
 }
 
 // @fnv 0x005129f0
+// src: XBOX_RETAIL_PDB 0x005129f0
 // pdb: TESObjectARMO::TESObjectARMO | TESObjectARMO.obj | retail, upstream name already matches, high
 TESObjectARMO::TESObjectARMO()
 {
@@ -497,14 +504,15 @@ TESObjectARMO::TESObjectARMO()
 }
 
 // @fnv 0x00512bd0
+// src: XBOX_RETAIL_PDB 0x00512bd0
 // pdb: TESObjectARMO::~TESObjectARMO | TESObjectARMO.obj | retail, upstream name already matches, high
 TESObjectARMO::~TESObjectARMO()
 {}
 
 bool TESForm_QEndianSwapOnSave();
 void AppendChunk(unsigned int, void*, unsigned int);
-void TESForm_AddChunk_00485910(unsigned int, unsigned int);
-struct FUN_004855a0_shell
+void AddChunk_00485910(unsigned int, unsigned int);
+struct StartForm_Class
 {
     void BeginFormRecord();
     void FinishFormRecord();
@@ -532,20 +540,20 @@ struct PickupPutdownSerialization
 };
 struct RefObj
 {
-    unsigned int _ref_0084e3a0();
+    unsigned int GetFormID_0084e3a0();
 };
 struct FoleyNode : BSSimpleList<SoundDescriptor*>
 {
-    SoundDescriptor*& FUN_006815c0();
-    FoleyNode* FUN_00726070();
+    SoundDescriptor*& GetItem_Class_006815c0();
+    FoleyNode* BSstrcat_00726070();
 };
-struct FUN_00513d60
+struct TutorialMenu
 {
     unsigned int formID;
     unsigned char soundType;
     int value;
-    FUN_00513d60();
-    void FUN_00483710();
+    TutorialMenu();
+    void DoIdle_Class();
 };
 struct ArmorSerializer : TESObjectARMO
 {
@@ -553,12 +561,13 @@ struct ArmorSerializer : TESObjectARMO
 };
 
 // @fnv 0x00513d90
+// src: XBOX_RETAIL_PDB 0x00513d90
 // pdb: TESObjectARMO::Save | TESObjectARMO.obj | retail, vtable slot, high
 // pdb locals: tint, tList, fsnd, tsnd
 void ArmorSerializer::Save()
 {
-    ((FUN_004855a0_shell*)this)->BeginFormRecord();
-    TESFullName::Save_00487010();
+    ((StartForm_Class*)this)->BeginFormRecord();
+    TESFullName::SaveName_00487010();
     TESScriptableForm::Save();
     TESEnchantableForm::Save();
     reinterpret_cast<BipedModelSerialization*>(((char*)this + 0x70))->TESBipedModelForm_Save();
@@ -567,43 +576,43 @@ void ArmorSerializer::Save()
     reinterpret_cast<BipedModelListSerialization*>(((char*)this + 0x164))->BGSBipedModelList_Save();
     BGSEquipType::Save();
     reinterpret_cast<PickupPutdownSerialization*>(((char*)this + 0x16C))->BGSPickupPutdownSounds_Save();
-    ((FUN_004855a0_shell*)this)->TESForm_SaveData();
+    ((StartForm_Class*)this)->TESForm_SaveData();
     if (TESForm_QEndianSwapOnSave())
         reinterpret_cast<ArmorDataEndian*>(&data)->OBJ_WEAP_CRITICAL_Endian();
     AppendChunk(0x4d414e44, &data, sizeof(data));
     if (TESForm_QEndianSwapOnSave())
         reinterpret_cast<ArmorDataEndian*>(&data)->OBJ_WEAP_CRITICAL_Endian();
-    TESForm_AddChunk_00485910(0x4d414e42, m_bUsesSoundList ? 1 : 0);
+    AddChunk_00485910(0x4d414e42, m_bUsesSoundList ? 1 : 0);
     if (!m_bUsesSoundList)
     {
         if (m_pSoundSourceArmor)
         {
-            unsigned int formID = ((RefObj*)m_pSoundSourceArmor)->_ref_0084e3a0();
-            TESForm_AddChunk_00485910(0x4d414e54, formID);
+            unsigned int formID = ((RefObj*)m_pSoundSourceArmor)->GetFormID_0084e3a0();
+            AddChunk_00485910(0x4d414e54, formID);
         }
     }
     else if (m_pPickupPutdownSoundList)
     {
         FoleyNode* node = (FoleyNode*)m_pPickupPutdownSoundList;
-        while (node && node->FUN_006815c0())
+        while (node && node->GetItem_Class_006815c0())
         {
-            SoundDescriptor* sound = node->FUN_006815c0();
-            node = node->FUN_00726070();
+            SoundDescriptor* sound = node->GetItem_Class_006815c0();
+            node = node->BSstrcat_00726070();
             if (sound && sound->SoundAssetTmp)
             {
-                FUN_00513d60 saved;
-                saved.formID = ((RefObj*)sound->SoundAssetTmp)->_ref_0084e3a0();
+                TutorialMenu saved;
+                saved.formID = ((RefObj*)sound->SoundAssetTmp)->GetFormID_0084e3a0();
                 saved.soundType = sound->layoutPadding4[0];
                 saved.value = sound->eType;
                 if (TESForm_QEndianSwapOnSave())
-                    saved.FUN_00483710();
+                    saved.DoIdle_Class();
                 AppendChunk(0x4d414e53, &saved, sizeof(saved));
                 if (TESForm_QEndianSwapOnSave())
-                    saved.FUN_00483710();
+                    saved.DoIdle_Class();
             }
         }
     }
-    ((FUN_004855a0_shell*)this)->FinishFormRecord();
+    ((StartForm_Class*)this)->FinishFormRecord();
 }
 
 void* __cdecl operator new(unsigned int);
@@ -614,6 +623,7 @@ struct ArmorCopy : TESObjectARMO
     void CopyArmorData(TESForm* apCopy);
 };
 // @fnv 0x00513fa0
+// src: XBOX_RETAIL_PDB 0x00513fa0
 // pdb: TESObjectARMO::Copy | TESObjectARMO.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: parmo, tList, fsnd, tsnd
@@ -675,6 +685,7 @@ class TESObjectARMOFoley : public TESObjectARMO
 
 // Scans the armor's foley list for an entry matching eType whose random chance roll succeeds, returning its sound or null.
 // @fnv 0x00512d40
+// src: XBOX_DEBUG_PDB 0x00512d40
 // pdb: TESObjectARMO::GetFoleySound | TESObjectARMO.obj | debug, object-file gap fill, medium
 // pdb params: aeType
 // pdb locals: pSound, pList, pData
@@ -704,6 +715,7 @@ struct ArmorCompare : TESObjectARMO
 };
 // Returns true if form is not an armor or differs in base compare, data, sound source armor, or pickup/putdown sound list entries.
 // @fnv 0x00514220
+// src: XBOX_RETAIL_PDB 0x00514220
 // pdb: TESObjectARMO::Compare | TESObjectARMO.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, tList, bFound, tListc

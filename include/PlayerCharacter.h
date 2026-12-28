@@ -249,8 +249,8 @@ public:
     bool MovingCheck();
     Matrix TESObjectREFR_MultipleMatrixByRace(const Matrix&);
     bool PlayerCharacter_Is3rdPerson();
-    bool FUN_0050d4a0();
-    void FUN_005c1a00(bool, int);
+    bool HasActorMovementAnimation_0050d4a0();
+    void SetFieldsAt654And658_Class(bool, int);
     void PlayerCharacter_SetFirstPerson(bool);
     void PlayerCharacter_ClearSitHeadingDelta();
     bool PlayerCharacter_IsPlayerCharacterInCombat(bool*);
@@ -260,7 +260,7 @@ public:
     void PlayerCharacter_Force3rdPerson(unsigned char);
     void PlayerCharacter_SetAIControlledPackage(bool);   // 0x005cc7a0: stores the flag at +0x79b
     int GetBiped(bool abFirstPerson);
-    void* PlayerCharacter_Get3D_00950bb0(int i);
+    void* PlayerCharacter_Get3D(int i);
     void ApplyAutoAimActor(int apProjectile, void* apReleaseObj, float* apHeading, float* apLooking, int apOrigin,
                    float afStartHeading, float afStartLooking);
     int PlayerCharacter_GetAutoAimActor();
@@ -321,5 +321,5 @@ public:
     void TESForm_SaveGameDataOLD(unsigned int, int);
     void TESForm_LoadGameDataOLD(unsigned int, int);
     bool PlayerCharacter_IsImportantConversationRunning();                        // 0x00969860
-    bool FUN_008defe0();                        // 0x008defe0
+    bool GetPlayerPackageFlag_008defe0();                        // 0x008defe0
 };

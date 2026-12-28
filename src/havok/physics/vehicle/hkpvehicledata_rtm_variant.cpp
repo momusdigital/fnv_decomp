@@ -12,7 +12,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "havok/hkpVehicleData.h"
 #include "../../../../include/hkMemoryRouter.h"
-// Exe 0x00e39ab0 FUN_00e39ab0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e39ab0 init: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 
 #define FNV_FOURFLOATVECTOR_NO_SSE
@@ -79,9 +79,9 @@ public:
     VehiclePacketLocal_00e2* hkVector4_hkVector4(float x, float y, float z, float w);
     void SetValue(VehiclePacketLocal_00e2* vector);
     void __thiscall SetQuaternionComponentsFromVector(const VehiclePacketLocal_00e2* vector);
-    VehiclePacketLocal_00e2& ComputeValue_00e531a0(int parameter);
-    VehiclePacketLocal_00e2 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    VehiclePacketLocal_00e2& AddVector4_00e531a0(int parameter);
+    VehiclePacketLocal_00e2 ComputeVectorSum_00e53260(int parameter);
+    void hkQuaternion_normalize();
 
     void operator=(const VehiclePacketLocal_00e2& vector);
     float& operator()(int index);
@@ -136,7 +136,7 @@ extern "C"
 }
 extern "C" void _ReadWriteBarrier();
 
-extern LocalM128 DAT_01017d10;
+extern LocalM128 absMask_01017d10;
 
 __forceinline hkMemoryAllocator& heapOf(hkMemoryRouter* record)
 {
@@ -180,7 +180,7 @@ __forceinline const float& VehiclePacketLocal_00e2::operator()(int i) const
 }
 __forceinline void VehiclePacketLocal_00e2::setAbs4(const VehiclePacketLocal_00e2& v)
 {
-    reinterpret_cast<LocalM128&>(m_vComponents) = _mm_and_ps(reinterpret_cast<const LocalM128&>(v.m_vComponents), DAT_01017d10);
+    reinterpret_cast<LocalM128&>(m_vComponents) = _mm_and_ps(reinterpret_cast<const LocalM128&>(v.m_vComponents), absMask_01017d10);
 }
 __forceinline void VehiclePacketLocal_00e2::setMul4(const SimdReal& r, const VehiclePacketLocal_00e2& v)
 {
@@ -214,7 +214,7 @@ struct __declspec(align(16)) FloatMatrix3
     {
         return (&m_kColumn0)[i];
     }
-    void FUN_00cd5610(const FloatMatrix3& a, const FloatMatrix3& b);
+    void _setMul(const FloatMatrix3& a, const FloatMatrix3& b);
 };
 
 template <class T>
@@ -277,7 +277,7 @@ struct Motion
     int unkBC;
     VehiclePacketLocal_00e2 m_kInertiaAndMassInv;
 
-    float FUN_00c86430() const;
+    float GetMassValue_00c86430() const;
     __forceinline SimdReal getMassInv() const
     {
         return m_kInertiaAndMassInv.getSimdAt3();
@@ -346,7 +346,7 @@ struct RigidBody
 
     __forceinline float GetMassValue() const
     {
-        return m_pMotionState.FUN_00c86430();
+        return m_pMotionState.GetMassValue_00c86430();
     }
     __forceinline SimdReal getMassInv() const
     {
@@ -497,7 +497,7 @@ __forceinline void initVehicleComponents(hkpVehicleData& self,
             tmp.m_kColumn0.setMul4(inertiaInvDiagOf(self)(0), r.m_kColumn0);
             tmp.m_kColumn1.setMul4(inertiaInvDiagOf(self)(1), r.m_kColumn1);
             tmp.m_kColumn2.setMul4(inertiaInvDiagOf(self)(2), r.m_kColumn2);
-            ci.m_kFrictionMatrix.FUN_00cd5610(tmp, r);
+            ci.m_kFrictionMatrix._setMul(tmp, r);
         }
         ci.m_fMaxVelocityForPositionalFriction = chassis->getMassInv();
         ci.m_kVectorD.setAbs4(orientationOf(self).getColumn(0));
@@ -523,7 +523,7 @@ __forceinline void initVehicleComponents(hkpVehicleData& self,
 }
 
 // @fnv 0x00e39ab0
-// src: HAVOK_SRC 0x00e39ab0
+// src: XBOX_RETAIL_PDB 0x00e39ab0
 // pdb: hkpVehicleData::init | hkpVehicleData.obj | retail, upstream name already matches, high
 // pdb params: suspensionWheelParams, chassis
 // pdb locals: assertBuf, ostr, unitDiagonal, ci, in

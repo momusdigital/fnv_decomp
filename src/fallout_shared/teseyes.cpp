@@ -12,6 +12,7 @@
 
 
 // @fnv 0x005fc050
+// src: XBOX_RETAIL_PDB 0x005fc050
 // pdb: TESEyes::TESEyes | TESEyes.obj | retail, upstream name already matches, high
 TESEyes::TESEyes()
 {
@@ -51,12 +52,13 @@ bool TESEyes::IsFlag4Clear()
     return true;
 }
 
-struct FUN_005e79a0_t
+struct Compare_Class
 {
     bool TESForm_CompareAllComponents(TESForm* apCompare);
 };
 
 // @fnv 0x005fc420
+// src: XBOX_RETAIL_PDB 0x005fc420
 // pdb: TESEyes::Compare | TESEyes.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -65,7 +67,7 @@ bool TESEyes::IsNotEqual(TESForm* apCompare)
     TESEyes* pcomp = dynamic_cast<TESEyes*>(apCompare);
     if (pcomp == 0)
         return true;
-    if (reinterpret_cast<FUN_005e79a0_t*>(this)->TESForm_CompareAllComponents(pcomp))
+    if (reinterpret_cast<Compare_Class*>(this)->TESForm_CompareAllComponents(pcomp))
         return true;
     if (pcomp->IsFlagSet() !=
         this->IsFlagSet())
@@ -93,21 +95,23 @@ void* TESEyes::ReleaseIfFlagged(unsigned int flags)
 
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
 // @fnv 0x005fc1d0
+// src: XBOX_RETAIL_PDB 0x005fc1d0
 // pdb: TESEyes::Save | TESEyes.obj | retail, vtable slot, high
 void TESEyes::SaveEyes()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::SaveName_00487010();
     TESTexture::Save(0x4E4F4349);
     TESForm_AddChunk_3(0x41544144, cFlags);
     TESForm::FinishFormRecord();
 }
 
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void TESForm_CopyAllComponents(TESForm* apForm);
 };
 // @fnv 0x005fc3a0
+// src: XBOX_RETAIL_PDB 0x005fc3a0
 // pdb: TESEyes::Copy | TESEyes.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -116,7 +120,7 @@ void TESEyes::CopyFromEyes(TESForm* apCopy)
     TESEyes* eyes = dynamic_cast<TESEyes*>(apCopy);
     if (!eyes)
         return;
-    ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents(apCopy);
+    ((Copy_Class_005e78f0*)this)->TESForm_CopyAllComponents(apCopy);
     this->SetFlag(eyes->IsFlagSet());
     this->SetMale(eyes->IsNotFlag2Set());
     this->SetFemale(eyes->IsFlag4Clear());
@@ -177,6 +181,7 @@ void TESEyes::SetFemale(bool aFlag)
 
 // Loads a TESEyes record from the file, handling EDID, OBND, FULL, ICON and DATA chunks, and returns false if the record type is not 0xb.
 // @fnv 0x005fc220
+// src: XBOX_RETAIL_PDB 0x005fc220
 // pdb: TESEyes::Load | TESEyes.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage

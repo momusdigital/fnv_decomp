@@ -14,6 +14,7 @@ void* __cdecl operator new(unsigned int);
 
 // Constructs a NiTPrimitiveArray<BGSCameraPath*> by forwarding maxSize and growBy to the NiTArray base constructor.
 // @fnv 0x0058bc30
+// src: XBOX_DEBUG_PDB 0x0058bc30
 // pdb: NiTPrimitiveArray<BGSCameraPath *>::NiTPrimitiveArray<BGSCameraPath *> | BGSCameraPathManager.obj | debug, call graph, medium
 // pdb params: uiMaxSize, uiGrowBy
 template <>
@@ -70,15 +71,15 @@ void CameraPathManager::UpdateCameraPaths()
     m_kCameraPathList.Compact();
 }
 
-struct FUN_0058b510_shell
+struct BGSCameraPath_View
 {
     TESFile* GetCameraPathToPlay(unsigned int apActionRef, unsigned int apTargetRef);
 };
 // This flag-check entry point is not declared by the shared TESFile header.
 bool __fastcall IsTESFileFlag80Set(TESFile* file);
-bool __fastcall _ref_008256d0(const char* s);
+bool __fastcall IsEmpty_008256d0(const char* s);
 // @fnv 0x0058bb50
-// src: COMMUNITY 0x0058bb50
+// src: XBOX_RETAIL_PDB 0x0058bb50
 // pdb: BGSCameraPathManager::GetCameraPathToPlay | BGSCameraPathManager.obj | retail, upstream name already matches, high
 // pdb params: apActionRef, apTargetRef
 // pdb locals: pretpath, icount, i, ppath
@@ -92,7 +93,7 @@ TESFile* CameraPathManager::BGSCameraPathManager_GetCameraPathToPlay(unsigned in
         {
             TESForm* form = PathArray.GetFormAt(i);
             if (form)
-                pFile = reinterpret_cast<FUN_0058b510_shell*>(form)->GetCameraPathToPlay(apActionRef, apTargetRef);
+                pFile = reinterpret_cast<BGSCameraPath_View*>(form)->GetCameraPathToPlay(apActionRef, apTargetRef);
             if (pFile)
                 break;
         }
@@ -101,28 +102,28 @@ TESFile* CameraPathManager::BGSCameraPathManager_GetCameraPathToPlay(unsigned in
     {
         if (IsTESFileFlag80Set(pFile))
         {
-            if (!_ref_008256d0(pFile->GetName()))
+            if (!IsEmpty_008256d0(pFile->GetName()))
                 pFile = 0;
         }
     }
     return pFile;
 }
 
-extern int DAT_01032748;
+extern int _NiTArray_PAVBGSCameraPath_vtable;
 struct ActorCombatGroup;
 #include "../include/NiTMallocInterface.h"
-struct FUN_0058bc00_obj
+struct NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath
 {
     void* vtbl;
     ActorCombatGroup** data;
 };
-// Sets the object's vtbl to DAT_01032748 and deallocates its data array via NiTMallocInterface.
+// Sets the object's vtbl to _NiTArray_PAVBGSCameraPath_vtable and deallocates its data array via NiTMallocInterface.
 // @fnv 0x0058bc00
 // src: XBOX_DEBUG_PDB 0x0058bc00
 // pdb: NiTArray<BGSCameraPath *,NiTMallocInterface<BGSCameraPath *> >::~NiTArray<BGSCameraPath *,NiTMallocInterface<BGSCameraPath *> > | BGSCameraPathManager.obj | debug, call graph (shared callers), high
-void __fastcall NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_dtor(FUN_0058bc00_obj* self)
+void __fastcall NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_dtor(NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath* self)
 {
-    self->vtbl = &DAT_01032748;
+    self->vtbl = &_NiTArray_PAVBGSCameraPath_vtable;
     NiTMallocInterface<ActorCombatGroup*>::Deallocate(self->data);
 }
 
@@ -132,12 +133,12 @@ struct Arr
     unsigned int* GetAt(int index);
 };
 
-struct GlobalObject_00869b10
+struct NiTObjectArray_BipedAnim_GlobalObject
 {
     void RemoveAll();
 };
 
-struct FUN_00863db0_class
+struct ClearItems_Class
 {
     void ClearItems();
 };
@@ -163,9 +164,9 @@ void CameraPathManager::DestroyCameraPaths()
         delete childPath;
     }
 
-    reinterpret_cast<GlobalObject_00869b10*>(reinterpret_cast<unsigned char*>(this) + 0x18)->RemoveAll();
+    reinterpret_cast<NiTObjectArray_BipedAnim_GlobalObject*>(reinterpret_cast<unsigned char*>(this) + 0x18)->RemoveAll();
     CameraPathManager::ms_pDefaultCameraPath = 0;
-    reinterpret_cast<FUN_00863db0_class*>(this)->ClearItems();
+    reinterpret_cast<ClearItems_Class*>(this)->ClearItems();
 }
 
 struct SceneNode
@@ -233,9 +234,9 @@ template <class T> struct NodePtr
     operator T*() const;
 };
 
-extern bool DAT_011e07c3;
+extern bool g_bSnapCameraPending;
 
-struct FUN_0058ccf0_Class
+struct SetSceneNode_Class
 {
     int unk00;
     int unk04;
@@ -271,7 +272,7 @@ struct FUN_0058ccf0_Class
 };
 
 // @fnv 0x0058ccf0
-void FUN_0058ccf0_Class::SetSceneNode(SceneNode* node)
+void SetSceneNode_Class::SetSceneNode(SceneNode* node)
 {
     if (node == 0)
     {
@@ -301,5 +302,5 @@ void FUN_0058ccf0_Class::SetSceneNode(SceneNode* node)
     {
         node70 = node;
     }
-    DAT_011e07c3 = true;
+    g_bSnapCameraPending = true;
 }

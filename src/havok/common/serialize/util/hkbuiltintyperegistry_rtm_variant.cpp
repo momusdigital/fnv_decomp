@@ -11,9 +11,9 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 // This RTM unit only uses the declarations below; the unused class skeletons from
 // hkbuiltintyperegistry.cpp are supplied by shared headers where needed.
-extern int DAT_01269b18;
-extern int DAT_01269b14;
-extern int DAT_01269b10;
+extern int g_pTypeInfoRegistry;
+extern int g_pClassNameRegistry;
+extern int g_pVtableClassRegistry;
 // @fnv 0x00d47860
 struct DefaultNameRegistry
 {
@@ -39,21 +39,21 @@ struct NameRegistryTable
 {
     void hkVtableClassRegistry_registerList(void** infos, void* classes);
 };
-extern int DAT_01268b0c;
-extern void* DAT_010d5430[];
-extern int DAT_010d59b8;
-void __cdecl FUN_00d47860()
+extern int g_kRegisteredBuiltinName;
+extern void* g_akBuiltinClassTable[];
+extern int kBuiltinClassTableEnd;
+void __cdecl RegisterBuiltinTypes_00d47860()
 {
-    DefaultNameRegistry* reg = (DefaultNameRegistry*)DAT_01269b14;
-    reg->registerName(&DAT_01268b0c);
-    RuntimeTypeInfoRegistry* types = (RuntimeTypeInfoRegistry*)DAT_01269b18;
-    void** curr = DAT_010d5430;
+    DefaultNameRegistry* reg = (DefaultNameRegistry*)g_pClassNameRegistry;
+    reg->registerName(&g_kRegisteredBuiltinName);
+    RuntimeTypeInfoRegistry* types = (RuntimeTypeInfoRegistry*)g_pTypeInfoRegistry;
+    void** curr = g_akBuiltinClassTable;
     while (*curr)
     {
         types->registerType(*curr);
         ++curr;
     }
-    ((NameRegistryTable*)DAT_01269b10)->hkVtableClassRegistry_registerList(DAT_010d5430, &DAT_010d59b8);
+    ((NameRegistryTable*)g_pVtableClassRegistry)->hkVtableClassRegistry_registerList(g_akBuiltinClassTable, &kBuiltinClassTableEnd);
 }
 
 extern hkMemoryRouter* _D1A0E0GetMemoryRouter();
@@ -62,7 +62,7 @@ extern hkMemoryRouter* _D1A0E0GetMemoryRouter();
 // src: GUESS 0x00d47820 (confidence: medium)
 hkDefaultBuiltinTypeRegistry* hkDefaultBuiltinTypeRegistry_AllocateStorage()
 {
-    if (DAT_01269b10 != 0 && DAT_01269b14 != 0 && DAT_01269b18 != 0)
+    if (g_pVtableClassRegistry != 0 && g_pClassNameRegistry != 0 && g_pTypeInfoRegistry != 0)
     {
         hkMemoryRouter* router = _D1A0E0GetMemoryRouter();
         void* memory = reinterpret_cast<hkMemoryAllocator*>(router->m_heap)->blockAlloc(8);

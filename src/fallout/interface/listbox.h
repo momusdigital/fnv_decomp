@@ -44,6 +44,7 @@ extern "C" const char kListBoxScrollbar[] = "child(lb_scrollbar)";
 
 template <>
 // @fnv 0x007d87b0
+// src: XBOX_DEBUG_PDB 0x007d87b0
 // pdb: ListBox<BGSSaveLoadFileEntry *>::NumVisible | StartMenu.obj | debug, object-file gap fill, medium
 unsigned int ListBox<BGSSaveLoadFileEntry*>::GetVisibleEntryCount()
 {
@@ -54,6 +55,7 @@ unsigned int ListBox<BGSSaveLoadFileEntry*>::GetVisibleEntryCount()
 
 template <>
 // @fnv 0x007d8d60
+// src: XBOX_DEBUG_PDB 0x007d8d60
 // pdb: ListBox<BGSSaveLoadFileEntry *>::Select | StartMenu.obj | debug, call graph (shared callers), high
 // pdb params: apSelectItem
 bool ListBox<BGSSaveLoadFileEntry*>::SetSelection(Tile* apSelectItem)
@@ -95,6 +97,7 @@ BSSoundHandle& BSSoundHandle::operator=(const BSSoundHandle& other)
 
 template <>
 // @fnv 0x007d7630
+// src: XBOX_DEBUG_PDB 0x007d7630
 // pdb: ListBox<BGSSaveLoadFileEntry *>::IsVisible | StartMenu.obj | debug, call graph (shared callers), medium
 bool ListBox<BGSSaveLoadFileEntry*>::IsEnabled()
 {
@@ -103,6 +106,7 @@ bool ListBox<BGSSaveLoadFileEntry*>::IsEnabled()
 
 template <>
 // @fnv 0x00730ed0
+// src: XBOX_RETAIL_PDB 0x00730ed0
 // pdb: ListBox<ItemChange *>::Highlight | BarterMenu.obj | retail, vtable slot, high
 // pdb params: apHighlightItem
 bool ListBox<InventoryStackRecord*>::Highlight(Tile* apHighlightItem)
@@ -121,6 +125,7 @@ bool ListBox<InventoryStackRecord*>::Highlight(Tile* apHighlightItem)
 }
 template <>
 // @fnv 0x00764a00
+// src: XBOX_RETAIL_PDB 0x00764a00
 // pdb: ListBox<int>::Highlight | DialogMenu.obj | retail, vtable slot, high
 // pdb params: apHighlightItem
 bool ListBox<int>::Highlight(Tile* apHighlightItem)
@@ -139,6 +144,7 @@ bool ListBox<int>::Highlight(Tile* apHighlightItem)
 }
 template <>
 // @fnv 0x007a3170
+// src: XBOX_RETAIL_PDB 0x007a3170
 // pdb: ListBox<BGSNote *>::Highlight | MapMenu.obj | retail, vtable slot, high
 // pdb params: apHighlightItem
 bool ListBox<BGSNote*>::Highlight(Tile* apHighlightItem)
@@ -157,6 +163,7 @@ bool ListBox<BGSNote*>::Highlight(Tile* apHighlightItem)
 }
 template <>
 // @fnv 0x007a4ce0
+// src: XBOX_RETAIL_PDB 0x007a4ce0
 // pdb: ListBox<BGSQuestObjective *>::Highlight | MapMenu.obj | retail, vtable slot, high
 // pdb params: apHighlightItem
 bool ListBox<BGSQuestObjective*>::Highlight(Tile* apHighlightItem)

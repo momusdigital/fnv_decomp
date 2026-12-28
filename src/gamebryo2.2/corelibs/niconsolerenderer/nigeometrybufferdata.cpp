@@ -18,7 +18,7 @@ void NiGeometryBufferData::ReleaseBuffers()
 }
 
 extern void* NiGeometryBufferData_vtable;
-extern int DAT_010f0170;
+extern int RendererData_vtable;
 void __cdecl _NiFreeAlias(void*);
 
 struct UnknownVtable08
@@ -67,30 +67,31 @@ void __fastcall DestroyGeometryBufferData(NiGeometryBufferData* apData)
         pDecl->Release();
     }
 
-    *reinterpret_cast<void**>(apData) = &DAT_010f0170;
+    *reinterpret_cast<void**>(apData) = &RendererData_vtable;
 }
 
-namespace fnv_00e8f170 {
+namespace fnv_ScalarDeletingDestructor {
 extern MemoryManager g_memoryManager;
 // Calls the object's destructor, then frees the object via g_memoryManager when _flags has bit 0 set, and returns _this.
 // @fnv 0x00e8f170
+// src: EXE 0x00e8f170
 // pdb: D3DDevice::EndIndexedVertices | NiXenonRenderer.obj | debug, object-file run extension, low
-void* __fastcall FUN_00e8f170(void* _this, int, unsigned int auiFlags)
+void* __fastcall ScalarDeletingDestructor(void* _this, int, unsigned int auiFlags)
 {
     DestroyGeometryBufferData((NiGeometryBufferData*)_this);
     if (auiFlags & 1)
         g_memoryManager._DeallocateAlias(_this);
     return _this;
 }
-}  // namespace fnv_00e8f170
+}  // namespace fnv_ScalarDeletingDestructor
 
 extern MemoryManager g_memoryManager;
-extern int DAT_010f0170;
-// Sets the object's vtable pointer to DAT_010f0170 and, if bit 0 of a1 is set, deallocates the object via g_memoryManager, then returns this.
+extern int RendererData_vtable;
+// Sets the object's vtable pointer to RendererData_vtable and, if bit 0 of a1 is set, deallocates the object via g_memoryManager, then returns this.
 // @fnv 0x00e8ee80
 void* __fastcall DestroyRendererData(NiGeometryData::RendererData* apData, int, unsigned int auiFlags)
 {
-    *(void**)apData = (void*)&DAT_010f0170;
+    *(void**)apData = (void*)&RendererData_vtable;
     if (auiFlags & 1)
         g_memoryManager._DeallocateAlias(apData);
     return apData;
@@ -110,6 +111,7 @@ void __fastcall SetGeometryGroupIndex(NiGeometryBufferData* apData, int, int aiI
 // Releases the old declaration, stores apDeclaration and AddRefs it when different,
 // then resets the group index.
 // @fnv 0x00e8f040
+// src: XBOX_DEBUG_PDB 0x00e8f040
 // pdb: D3DDevice::SetVertexDeclaration | NiXenonRenderer.obj | debug, upstream name already matches, high
 // pdb params: pDecl
 void __fastcall SetVertexDeclaration(NiGeometryBufferData* apData, int, COMUnknownInterface* apDeclaration)
@@ -167,7 +169,7 @@ class NiSlotSetE8E
 
 // Resizes the slot and flag arrays to uiNewSize, copying existing entries, zeroing new ones, notifying the listener of removed slots, and freeing the old arrays.
 // @fnv 0x00e8ef10
-// src: COMMUNITY 0x00e8ef10
+// src: XBOX_RETAIL_PDB 0x00e8ef10
 // pdb: NiGeometryBufferData::SetStreamCount | NiGeometryBufferData.obj | retail, upstream name already matches, high
 // pdb params: uiStreamCount
 // pdb locals: puiVertexStride, ppkVBChip, uiByteSize, i

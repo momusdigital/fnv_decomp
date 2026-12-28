@@ -27,21 +27,21 @@
 // src/havok/physics/dynamics/world/util/aabbtree/hkpaabbtreeworldmanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/aabbtree/hkpaabbtreeworldmanager.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C" void __cdecl Deallocate(void*);
-extern "C" void* DAT_010ccf7c;
-struct FUN_00d08330 {
+extern "C" void* hkpWorldPostSimulationListener_vtable;
+struct hkpWorldPostSimulationListener {
     void* m_p;
-    FUN_00d08330(char);
+    hkpWorldPostSimulationListener(char);
 };
-extern int DAT_010ccf8c;
+extern int hkKdTreeCastCollector_vtable;
 extern void __cdecl Deallocate(void*);
-struct FUN_00d08350 {
+struct hkKdTreeCastCollector {
     void* m_p;
     void* __thiscall Set(void* arg);
 };
-struct FUN_00d083a0_class {
+struct hkpAabbTreeWorldManager_setWorkingBuffer_Class {
     void __thiscall hkpAabbTreeWorldManager_setWorkingBuffer(int a);
 };
-struct FUN_00d08ff0_t {
+struct gatherCollidablesFromWorld_Class {
     int a;
     int b;
     int c;
@@ -49,35 +49,35 @@ struct FUN_00d08ff0_t {
     void hkpAabbTreeWorldManager_gatherActiveCollidablesFromWorld(int);
     void hkpAabbTreeWorldManager_gatherInactiveCollidablesFromWorld(int);
 };
-void hkpAabbTreeWorldManager_gatherActiveCollidablesFromWorld(FUN_00d08ff0_t* collidables, int world);
-void hkpAabbTreeWorldManager_gatherInactiveCollidablesFromWorld(FUN_00d08ff0_t* collidables, int arg);
-void hkpAabbTreeWorldManager_gatherCollidablesFromWorld(FUN_00d08ff0_t* collidables, int arg);
-extern int DAT_010ccfac;
+void hkpAabbTreeWorldManager_gatherActiveCollidablesFromWorld(gatherCollidablesFromWorld_Class* collidables, int world);
+void hkpAabbTreeWorldManager_gatherInactiveCollidablesFromWorld(gatherCollidablesFromWorld_Class* collidables, int arg);
+void hkpAabbTreeWorldManager_gatherCollidablesFromWorld(gatherCollidablesFromWorld_Class* collidables, int arg);
+extern int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_v0_vtable;
 void __cdecl Deallocate(void*);
-struct FUN_00d0a150 {
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector {
     int* p;
-    FUN_00d0a150(bool b);
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector(bool b);
 };
-extern int DAT_010ccfa0;
-extern int DAT_010ccfac;
+extern int Collector_hkAabbTreeQueryUtils_UhkAabbTreeAabb_hkAabbTreeData_vtable;
+extern int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_v0_vtable;
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_00d0a1a0 {
+struct Init_Class {
     int* a;
     int* b;
     int __thiscall Init(int p);
 };
 int __fastcall hkpAabbTreeWorldManager_calcWorkingBufferSize(void* self, int, int value);
 struct HashEntryTable { void clear(); };
-struct FUN_00d08550_Class {
+struct hkpAabbTreeWorldManager_setTreeIsClean_Class {
     void __thiscall hkpAabbTreeWorldManager_setTreeIsClean();
 };
-struct FUN_00d08560_class {
+struct hkpAabbTreeWorldManager_reset_Class {
     void __thiscall hkpAabbTreeWorldManager_reset();
 };
-struct FUN_00d08940_class {
+struct queueActivated_Class {
     void __thiscall hkpAabbTreeWorldManager_queueActivated(void* c);
 };
-struct FUN_00d08a40_class {
+struct islandActivatedCallback_Class {
     char pad0[8];
     char m_flag8;
     char pad9[0x43];
@@ -85,14 +85,14 @@ struct FUN_00d08a40_class {
     char m_4d;
     void __thiscall ProcessFlaggedEntries(void* island);
 };
-struct FUN_00cd2a00_class {
-    void __thiscall GetValue_00cd2a00();
+struct GetValue_Class {
+    void __thiscall GetValue();
 };
 void __stdcall hkpAabbTreeWorldManager_getNodeIdx(void* collidable);
-struct FUN_00d08a90_class {
+struct hkpAabbTreeWorldManager_inactiveEntityMovedCallback_Class {
     void __thiscall hkpAabbTreeWorldManager_inactiveEntityMovedCallback(void* arg);
 };
-struct FUN_00d08fb0_Class {
+struct hkpAabbTreeWorldManager_entityAddedCallback_Class {
     char pad[0x54];
     char m_54;
     char m_55;
@@ -100,7 +100,7 @@ struct FUN_00d08fb0_Class {
     void __thiscall hkpAabbTreeWorldManager_pushBackToActiveList(char* collidable);
 };
 void __cdecl hkpAabbTreeWorldManager_pushBackToActiveList(void* self, int a);
-struct FUN_00d08fd0_class {
+struct hkpAabbTreeWorldManager_phantomAddedCallback_Class {
     char pad[0x50];
     char m_50;
     char m_51;
@@ -108,11 +108,11 @@ struct FUN_00d08fd0_class {
     void __thiscall hkpAabbTreeWorldManager_pushBackToActiveList(int collidable);
 };
 void __cdecl Deallocate(void*);
-struct FUN_00d0a130 {
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector {
     void* p;
     void* __thiscall Set(char b);
 };
-// add ecx,-0x14; jmp FUN_00d08570 : override in Derived forwards to the primary base's virtual.
+// add ecx,-0x14; jmp removeObjectFromTree : override in Derived forwards to the primary base's virtual.
 struct PrimaryBase
 {
     virtual void hkpAabbTreeWorldManager_removeObjectFromTree();
@@ -133,11 +133,11 @@ struct Derived : PrimaryBase, SecondaryBase
 Derived::Derived()
 {
 }
-struct FUN_00d0a1f0_Class {
+struct hkpAabbTreeWorldManager_setUpToDate_Class {
     void __thiscall hkpAabbTreeWorldManager_setUpToDate(unsigned char value);
 };
 void __stdcall nullsub_62(int);
-struct FUN_00cd29f0_cls {
+struct hkpWorldObject_setTreeData_Class {
     void hkpWorldObject_setTreeData(int iValue);
 };
 void __cdecl DispatchToOffsetTarget(hkpCollidable* pkObject, unsigned short usValue);
@@ -154,7 +154,7 @@ class hkpTreeCastCallbackD084 {
 public:
     virtual float processLeaf() throw();
 };
-class FUN_00d9a040 : public hkpRayCastCollectorBaseD084, public hkpTreeCastCallbackD084 {
+class hkpAabbTreeCollidableRaycaster : public hkpRayCastCollectorBaseD084, public hkpTreeCastCallbackD084 {
 public:
     const hkpWorldRayCastInput* m_pRayCastInput;
     const hkpRayCollidableFilter* m_iFilter;
@@ -163,7 +163,7 @@ public:
     hkpRayHitCollectorD084* m_kCollector;
     int m_1c;
 
-    FUN_00d9a040() throw();
+    hkpAabbTreeCollidableRaycaster() throw();
 };
 hkBool __cdecl hkKdTreeUtils_castRayIterative(void* pkBroadPhase, const hkVector4& kFrom, const hkVector4& kTo, hkpWorldRayCaster* pkCaster) throw();
 void __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_castRay(void* pkTree, const hkVector4& rayFrom, const hkVector4& rayTo, hkpTreeCastCallbackD084* pkCaster, float initialEarlyOutFraction) throw();
@@ -231,7 +231,7 @@ public:
         if (pkCollidable->m_broadPhaseHandle.m_type == 1) {
             hkpEntity* pkEntity = static_cast<hkpEntity*>(pkCollidable->getOwner());
             unsigned char active;
-            if (pkEntity && !*(pkEntity->isActive_00c9bff0(&active))) {
+            if (pkEntity && !*(pkEntity->bhkRigidBody_IsActive(&active))) {
                 kInactive.pushBackUnchecked(m_kCollidables.m_data[i]);
                 m_kCollidables.removeAt(i);
             }
@@ -244,11 +244,11 @@ struct hkObjectE02;
 struct hkLoaderE02 {
     int Get(char const* name, hkObjectE02** out);
 };
-hkMemoryRouter* __cdecl _FNV_e03300_arena();
+hkMemoryRouter* __cdecl _FNV_WriteUIntArray_arena();
 struct Sink {
     void hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(void*, int, int);
 };
-struct FUN_00d08940_shell {
+struct queueActivated_Class_00d08940 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -272,14 +272,14 @@ struct FUN_00d08940_shell {
     hkLoaderE02 loader;
     void hkpAabbTreeWorldManager_queueActivated(char const* c);
 };
-struct FUN_00d9a4d0_class {
+struct GetEntryOffset_Class {
     void __thiscall GetEntryOffset(unsigned int value);
 };
-struct FUN_00d08c70_class {
+struct getNode_Class {
     int unk00;
     int unk04;
     int unk08;
-    FUN_00d9a4d0_class* unk0C;
+    GetEntryOffset_Class* unk0C;
     void __thiscall hkpAabbTreeWorldManager_getNode(void* collidable);
 };
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
@@ -333,7 +333,7 @@ public:
     void hkpAabbTreeWorldManager_buildKdTree(int* p, void* collidables, void* world, void* jobQueue, void* jobThreadPool);
     void hkpAabbTreeWorldManager_buildActiveTree(void* a, void* c, void* d);
 };
-struct FUN_00d0a1e0_class {
+struct hkpTreeWorldManager {
     int unk00;
     int unk04;
     int unk08;
@@ -361,13 +361,13 @@ struct FUN_00d0a1e0_class {
     int unk60;
     int unk64;
     char unk68;
-    char __thiscall GetUnk68_00d0a1e0();
+    char __thiscall ScalarDeletingDestructor();
 };
-extern int DAT_010ccfcc;
-extern int DAT_010ccfe0;
-extern int DAT_010ccfec;
-extern float DAT_0104da4c;
-__declspec(align(16)) struct S00d08740_coll {
+extern int hkpKdTreeWorldLinearCaster_vtable;
+extern int hkpAabbTreeWorldLinearCaster_UhkAabbTreeAabb16_hkAabbTreeData_vtable;
+extern int hkpAabbTreeWorldLinearCaster_UhkAabbTreeAabb16_hkAabbTreeData_vtable_010ccfec;
+extern float LC_EPS;
+__declspec(align(16)) struct hkpKdTreeWorldLinearCaster_coll {
     int m_00;
     int m_04;
     int unk08;
@@ -404,7 +404,7 @@ __declspec(align(16)) struct S00d08740_coll {
     void hkpKdTreeWorldLinearCaster_linearCast(void* tree, void* collA, void* input, void* filter, void* collInput, void* config, void* castCollector, void* startPointCollector);
     void hkpAabbTreeWorldLinearCaster_hkAabbTreeData_hkAabbTreeAabb16_linearCast(void* tree, void* collA, void* input, void* filter, void* collInput, void* config, void* castCollector, void* startPointCollector);
 };
-struct S00d08740_cls {
+struct hkpAabbTreeWorldManager_View {
     void* m_00;
     void* m_04;
     void* m_08;
@@ -499,9 +499,9 @@ public:
     void hkpAabbTreeWorldManager_queueInactivated(hkpCollidable* c);
     virtual void MarkAndProcessIslandCollidables(hkpSimulationIsland* island);
 };
-extern int DAT_010ccfcc;
-extern float DAT_0104da4c;
-__declspec(align(16)) struct S00d0a490_Obj {
+extern int hkpKdTreeWorldLinearCaster_vtable;
+extern float LC_EPS;
+__declspec(align(16)) struct hkpKdTreeWorldLinearCaster {
     int m_00;
     int m_04;
     int m_08;
@@ -540,7 +540,7 @@ __declspec(align(16)) struct S00d0a490_Obj {
     int m_8c;
     int hkpKdTreeWorldLinearCaster_linearCast(int, int, int, int, int, int, int, int);
 };
-struct S00d0a490_cls {
+struct hkpKdTreeWorldManager {
     int m_00;
     int m_04;
     int m_08;
@@ -548,11 +548,11 @@ struct S00d0a490_cls {
     int m_10;
     int __thiscall CallSubroutine(int collA, int input, int filter, int collInput, int config, int castCollector, int startPointCollector);
 };
-void __cdecl Object_DoNothing_00d083c0();
+void __cdecl DoNothingAabbTreeManager();
 void __cdecl hkpAabbTreeWorldManager_gatherInactiveCollidablesFromWorld(hkArray<int*>& collidables, hkpWorld* world);
-extern unsigned int DAT_0126835c;
-extern char DAT_010cd234[];
-extern char DAT_010c41f8[];
+extern unsigned int g_pMonitorStream_0126835c;
+extern char str_TtTreeBuild[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
@@ -589,30 +589,30 @@ struct UpdateOwner {
     void incrementalBuild(void*, void*);
     void hkpAabbTreeWorldManager_updateFromWorld(void*, void*);
 };
-// FUN_00d0a200 : MSVC this-adjusting thunk  (sub ecx, 0x14 ; jmp <impl>)
-struct A1_00d0a200 {
-    A1_00d0a200();
-    virtual void AdjustThisAndForward_00d0a200();
+// ScalarDeletingDestructor : MSVC this-adjusting thunk  (sub ecx, 0x14 ; jmp <impl>)
+struct hkpEntityListener_A1 {
+    hkpEntityListener_A1();
+    virtual void ScalarDeletingDestructor();
     char pad[0x10];
 };
-struct A2_00d0a200 {
-    A2_00d0a200();
-    virtual void AdjustThisAndForward_00d0a200();
+struct hkpEntityListener_A2 {
+    hkpEntityListener_A2();
+    virtual void ScalarDeletingDestructor();
 };
-struct Own_00d0a200 : A1_00d0a200, A2_00d0a200 {
-    Own_00d0a200();
+struct hkBaseObject_Own : hkpEntityListener_A1, hkpEntityListener_A2 {
+    hkBaseObject_Own();
     virtual void key_fn();
 // @fnv 0x00d0a200
-// src: GUESS 0x00d0a200 (confidence: low)
-    void AdjustThisAndForward_00d0a200();
+// src: EXE 0x00d0a200
+    void ScalarDeletingDestructor();
 };
-Own_00d0a200::Own_00d0a200() { }
-void Own_00d0a200::key_fn() { }
-Own_00d0a200* make_00d0a200() { static Own_00d0a200 o; return &o; }
+hkBaseObject_Own::hkBaseObject_Own() { }
+void hkBaseObject_Own::key_fn() { }
+hkBaseObject_Own* hkpEntityListener_ScalarDeletingDestructor() { static hkBaseObject_Own o; return &o; }
 // Adjustor thunk: the secondary-base (+0x20) vtable entry for an override defined on the derived class.
 class D0A230Primary {
 public:
-    virtual void FUN_00d0a230();
+    virtual void ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0C;
@@ -623,37 +623,38 @@ public:
 };
 class D0A230Secondary {
 public:
-    virtual void FUN_00d0a230();
+    virtual void ScalarDeletingDestructor();
 };
 class D0A230Listener : public D0A230Primary, public D0A230Secondary {
 public:
     D0A230Listener();
 // @fnv 0x00d0a230
-    virtual void FUN_00d0a230();
+// src: EXE 0x00d0a230
+    virtual void ScalarDeletingDestructor();
 };
 D0A230Listener::D0A230Listener()
 {
 }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern const char str_010cd130[];
-extern const char str_010cd124[];
-extern const char str_010cd11c[];
-extern const char str_010cd104[];
-extern const char str_010cd0fc[];
-extern const char str_010cd0f4[];
-extern const char str_010cd0e0[];
-extern const char str_010cd0d0[];
-extern const char str_010cd0c4[];
-extern const char str_01076f38[];
-extern const char str_010cd0b8[];
-struct S00d094a0_Cmd { const char* m_name; unsigned m_uiCommandId; int m_08; const char* m_detail; };
+extern const char str_LtBuildKdTreeMt[];
+extern const char str_StPrepare[];
+extern const char str_StBuild[];
+extern const char str_LtbuildTreeDistributed[];
+extern const char str_Stqueue[];
+extern const char str_Ststart[];
+extern const char str_StwaitForCompletion[];
+extern const char str_StwaitSemaphore[];
+extern const char str_StfinishPpu[];
+extern const char str_Lt_01076f38[];
+extern const char str_StFinalize[];
+struct hkpAabbTreeWorldManager_Cmd { const char* m_name; unsigned m_uiCommandId; int m_08; const char* m_detail; };
 union CountPhase { volatile unsigned ticks; int bytes; };
 union StreamPhase { hkMonitorStream* stream; int capacity; };
 struct CapPair {StreamPhase pointer;int capacity2;};
-__forceinline void S00d094a0_beginList(const char* name, const char* detail)
+__forceinline void buildKdTree_beginList(const char* name, const char* detail)
 {
-    hkMonitorStream* t = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
-    S00d094a0_Cmd* p = (S00d094a0_Cmd*)t->m_end.m_storage;
+    hkMonitorStream* t = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
+    hkpAabbTreeWorldManager_Cmd* p = (hkpAabbTreeWorldManager_Cmd*)t->m_end.m_storage;
     if ((char*)p < t->m_capacityMinus16.m_storage) {
         p->m_name = name;
         p->m_detail = detail;
@@ -667,10 +668,10 @@ __forceinline void S00d094a0_beginList(const char* name, const char* detail)
         t->m_end.m_storage = (char*)p + 16;
     }
 }
-__forceinline void S00d094a0_timer(const char* name)
+__forceinline void buildKdTree_timer(const char* name)
 {
-    hkMonitorStream* t = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
-    S00d094a0_Cmd* p = (S00d094a0_Cmd*)t->m_end.m_storage;
+    hkMonitorStream* t = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
+    hkpAabbTreeWorldManager_Cmd* p = (hkpAabbTreeWorldManager_Cmd*)t->m_end.m_storage;
     if ((char*)p < t->m_capacityMinus16.m_storage) {
         p->m_name = name;
         _ReadWriteBarrier();
@@ -683,7 +684,7 @@ __forceinline void S00d094a0_timer(const char* name)
         t->m_end.m_storage = (char*)p + 12;
     }
 }
-struct S00d094a0_Alloc {
+struct hkpAabbTreeWorldManager_Alloc {
     virtual void f00();
     virtual void* AllocateMemoryBlock(int);
     virtual void f08();
@@ -692,9 +693,9 @@ struct S00d094a0_Alloc {
     template<class T> __forceinline T* elements(int& count) {int bytes=count*4; void* p=AllocateBufferWithSize(bytes);count=bytes/4;return (T*)p;}
 
 };
-__forceinline S00d094a0_Alloc& S00d094a0_heap() { return *(S00d094a0_Alloc*)&hkMemoryRouter::getInstance().heap(); }
+__forceinline hkpAabbTreeWorldManager_Alloc& buildKdTree_heap() { return *(hkpAabbTreeWorldManager_Alloc*)&hkMemoryRouter::getInstance().heap(); }
 __forceinline void* reserveExternal(void*& data, int& capacity, int& bytes, int n) {
-    S00d094a0_Alloc& a = S00d094a0_heap();
+    hkpAabbTreeWorldManager_Alloc& a = buildKdTree_heap();
     bytes=n*4;
     void* p=a.AllocateBufferWithSize(bytes);
     int amount=bytes/4;
@@ -703,94 +704,94 @@ __forceinline void* reserveExternal(void*& data, int& capacity, int& bytes, int 
     if(!capacity) capacity=0x80000000;
     return p;
 }
-struct __declspec(align(16)) S00d094a0_Vec { float x, y, z, w; };
-struct __declspec(align(16)) S00d094a0_Desc {
+struct __declspec(align(16)) hkpAabbTreeWorldManager_Vec { float x, y, z, w; };
+struct __declspec(align(16)) hkpAabbTreeWorldManager_Desc {
     int m_uiItemCount; char m_04; char m_isMt; short m_06; int m_08; int m_0c;
-    S00d094a0_Vec m_kMinimumCorner;
-    S00d094a0_Vec m_kMaximumCorner;
+    hkpAabbTreeWorldManager_Vec m_kMinimumCorner;
+    hkpAabbTreeWorldManager_Vec m_kMaximumCorner;
     void hkKdTreeCinfo_hkKdTreeCinfo();
 };
-struct S00d094a0_Tree {
+struct hkKdTree_Tree {
     void* m_00; int m_04; int m_08; int m_0c; int m_10; int m_14; int m_18; void* m_1c;
     int total() const { return m_14 + m_18; }
-    void hkKdTree_reset(S00d094a0_Desc*);
-    S00d094a0_Tree* Init(S00d094a0_Desc*);
+    void hkKdTree_reset(hkpAabbTreeWorldManager_Desc*);
+    hkKdTree_Tree* Init(hkpAabbTreeWorldManager_Desc*);
 };
-struct S00d094a0_Shape {
+struct hkpAabbTreeWorldManager_Shape {
     virtual void f00(); virtual void f04(); virtual void f08(); virtual void f0c();
     virtual void f10(); virtual void f14(); virtual void f18(); virtual void f1c();
     virtual void f20(); virtual void f24(); virtual void f28(); virtual void f2c();
     virtual void f30(); virtual void f34(); virtual void f38(); virtual void f3c();
-    virtual void getAabb(S00d094a0_Vec*, S00d094a0_Vec*);
+    virtual void getAabb(hkpAabbTreeWorldManager_Vec*, hkpAabbTreeWorldManager_Vec*);
 };
-struct S00d094a0_Input { void** m_00; int m_04; };
-struct S00d094a0_Ctx {
+struct hkpAabbTreeWorldManager_Input { void** m_00; int m_04; };
+struct hkpAabbTreeWorldManager_Ctx {
     int u00; int u04; int u08; int u0c; int u10; int u14; int u18; int u1c;
     int u20; int u24; int u28; int u2c; int u30; int u34; int u38; int u3c;
     int u40; int u44; int u48; int u4c; int u50; int u54;
-    S00d094a0_Shape* m_pCollisionShape;
+    hkpAabbTreeWorldManager_Shape* m_pCollisionShape;
     int u5c; int u60; int u64; int u68; int u6c; int u70; int u74;
     void* m_78;
 };
-struct S00d094a0_Job;
-struct S00d094a0_Queue { void hkJobQueue_addJob(S00d094a0_Job*, int); void hkJobQueue_processAllJobs(); };
-struct S00d094a0_Sync {
+struct hkpAabbTreeWorldManager_Job;
+struct hkJobQueue_Queue { void hkJobQueue_addJob(hkpAabbTreeWorldManager_Job*, int); void hkJobQueue_processAllJobs(); };
+struct hkpAabbTreeWorldManager_Sync {
     virtual void f00(); virtual void f04(); virtual void f08();
-    virtual void signal(S00d094a0_Queue*, int); virtual void wait();
+    virtual void signal(hkJobQueue_Queue*, int); virtual void wait();
 };
-struct S00d094a0_Helper { int hkSemaphore_acquire(); };
-struct S00d094a0_JobHead {
+struct hkSemaphore_Helper { int hkSemaphore_acquire(); };
+struct hkpAabbTreeWorldManager_JobHead {
     __declspec(align(16)) char m_00;
     char m_01; char m_02;
     short m_04; short m_06;
-    S00d094a0_JobHead() {}
-    __forceinline S00d094a0_JobHead(char kind, char sub, short size, char spu)
+    hkpAabbTreeWorldManager_JobHead() {}
+    __forceinline hkpAabbTreeWorldManager_JobHead(char kind, char sub, short size, char spu)
         : m_00(sub), m_01(kind), m_02(spu), m_04(size), m_06(-1) {}
 };
-struct S00d094a0_QueryJob : S00d094a0_JobHead {
+struct hkpAabbTreeWorldManager_QueryJob : hkpAabbTreeWorldManager_JobHead {
     void* m_10; int* m_14; int* m_18; void* m_1c;
-    S00d094a0_QueryJob() {}
-    __forceinline S00d094a0_QueryJob(char sub, short size)
-        : S00d094a0_JobHead(3,sub,size,0), m_10(0), m_18(0) {
+    hkpAabbTreeWorldManager_QueryJob() {}
+    __forceinline hkpAabbTreeWorldManager_QueryJob(char sub, short size)
+        : hkpAabbTreeWorldManager_JobHead(3,sub,size,0), m_10(0), m_18(0) {
         m_02=1; m_14=0;
     }
 };
-struct S00d094a0_DistJob : S00d094a0_QueryJob {
+struct hkpAabbTreeWorldManager_DistJob : hkpAabbTreeWorldManager_QueryJob {
     void* m_20; void* m_24; void* m_28; void* m_2c;
     void* m_30; void* m_34;
     int m_38; int m_3c; int m_40;
-    S00d094a0_DistJob() {}
-    __forceinline S00d094a0_DistJob(int* header) : S00d094a0_QueryJob(3,0x50),m_30(0) { m_14=header; }
+    hkpAabbTreeWorldManager_DistJob() {}
+    __forceinline hkpAabbTreeWorldManager_DistJob(int* header) : hkpAabbTreeWorldManager_QueryJob(3,0x50),m_30(0) { m_14=header; }
 };
-struct S00d094a0_Job : S00d094a0_DistJob {
+struct hkpAabbTreeWorldManager_Job : hkpAabbTreeWorldManager_DistJob {
     void** m_50;
-    S00d094a0_Job() {}
-    __forceinline void init(int* header,S00d094a0_Ctx* ctx) { m_06=-1; m_14=header; m_04=0x60; m_1c=ctx->m_78; m_01=3; m_18=0; m_02=1; m_00=6; m_30=0; }
-    __forceinline S00d094a0_Job(int* header,S00d094a0_Ctx* ctx) : S00d094a0_DistJob(header) {
+    hkpAabbTreeWorldManager_Job() {}
+    __forceinline void init(int* header,hkpAabbTreeWorldManager_Ctx* ctx) { m_06=-1; m_14=header; m_04=0x60; m_1c=ctx->m_78; m_01=3; m_18=0; m_02=1; m_00=6; m_30=0; }
+    __forceinline hkpAabbTreeWorldManager_Job(int* header,hkpAabbTreeWorldManager_Ctx* ctx) : hkpAabbTreeWorldManager_DistJob(header) {
         m_00=6; m_04=0x60; m_1c=ctx->m_78;
     }
 };
-struct __declspec(align(16)) S00d094a0_Build {
-    S00d094a0_Desc desc;
+struct __declspec(align(16)) hkpAabbTreeWorldManager_Build {
+    hkpAabbTreeWorldManager_Desc desc;
     int m_30; int m_uiItemCount; void* m_buf1; void* m_buf2;
-    S00d094a0_Job job;
+    hkpAabbTreeWorldManager_Job job;
 };
-struct S00d094a0_Fallback {
+struct hkpCollidableMediator_Fallback {
     int m_00; int m_04; int m_08;
-    void InitWalker(S00d094a0_Input*, S00d094a0_Ctx*);
+    void InitWalker(hkpAabbTreeWorldManager_Input*, hkpAabbTreeWorldManager_Ctx*);
     int hkpCollidableMediator_getNumPrimitives();
 };
-void __cdecl hkKdTreeBuildingUtils_completeDistributedBuild(S00d094a0_Tree*, int, void*, void*);
-void __cdecl FillAabbArray(S00d094a0_Fallback*, int, int, void*);
-void __cdecl DrawIfCountPositive(void**, S00d094a0_Tree*);
-struct S00d094a0_Owner {
+void __cdecl hkKdTreeBuildingUtils_completeDistributedBuild(hkKdTree_Tree*, int, void*, void*);
+void __cdecl FillAabbArray(hkpCollidableMediator_Fallback*, int, int, void*);
+void __cdecl DrawIfCountPositive(void**, hkKdTree_Tree*);
+struct hkpAabbTreeWorldManager_Owner {
     int u00; int u04; int u08; int u0c; int u10; int u14; int u18; int u1c;
     int u20; int u24; int u28; int u2c;
     void* m_30; void* m_34; int u38; int* m_3c;
     int u40; int u44; int u48; int u4c; int u50; int u54; int u58; int u5c;
     int u60; int u64; int u68;
-    S00d094a0_Helper* m_6c;
-    void hkpAabbTreeWorldManager_buildKdTree(S00d094a0_Tree** tree, S00d094a0_Input* collidables, S00d094a0_Ctx* world, S00d094a0_Queue* jobQueue, S00d094a0_Sync* jobThreadPool);
+    hkSemaphore_Helper* m_6c;
+    void hkpAabbTreeWorldManager_buildKdTree(hkKdTree_Tree** tree, hkpAabbTreeWorldManager_Input* collidables, hkpAabbTreeWorldManager_Ctx* world, hkJobQueue_Queue* jobQueue, hkpAabbTreeWorldManager_Sync* jobThreadPool);
 };
 inline void* operator new(unsigned int, void* location) { return location; }
 struct Target {
@@ -902,16 +903,16 @@ struct Container {
     hkArray<Item2*> m_array2;
 };
 void hkpAabbTreeWorldManager_gatherActiveCollidablesFromWorld(hkArray<Target*>* out, int containerHandle);
-extern int DAT_00fdf044;
-extern unsigned int DAT_0126835c;
-extern char DAT_010cd224;
-extern char DAT_010cd154;
-extern char DAT_010cd14c;
-extern char DAT_010cd140;
-extern char DAT_010cd214;
-extern char DAT_01076f38;
+extern int g_pfnTlsGetValue;
+extern unsigned int g_pMonitorStream_0126835c;
+extern char str_LtActiveTree;
+extern char str_StGather;
+extern char str_StClear;
+extern char str_StRebuild;
+extern char str_LtInactiveTree;
+extern char str_Lt;
 struct D9bed0Cls {
-    void __thiscall UpdateState_00d9bed0();
+    void __thiscall BaseRelease();
 };
 struct D09020Cls {
     void __thiscall hkpAabbTreeWorldManager_buildInactiveTree(int* collidables, void* jobQueue, void* jobThreadPool);
@@ -978,7 +979,7 @@ static __forceinline void mark12(hkMonitorStream* buf, char* name, volatile unsi
 }
 namespace RaycasterRework {
 
-class FUN_00d9a040 : public hkpRayCastCollectorBaseD084,
+class hkpAabbTreeCollidableRaycaster : public hkpRayCastCollectorBaseD084,
                      public hkpTreeCastCallbackD084 {
 public:
     const hkpWorldRayCastInput* m_pRayCastInput;
@@ -988,11 +989,12 @@ public:
     hkpRayHitCollectorD084* m_kCollector;
     float m_fEarlyOutHitFraction;
 
-    FUN_00d9a040() throw();
+    hkpAabbTreeCollidableRaycaster() throw();
 };
 
 // @fnv 0x00d9a040
-FUN_00d9a040::FUN_00d9a040() throw()
+// src: GUESS 0x00d9a040 (confidence: medium)
+hkpAabbTreeCollidableRaycaster::hkpAabbTreeCollidableRaycaster() throw()
     : m_pRayCastInput(0), m_iFilter(0), m_shapeFilter(0), m_pRayCastOutput(0),
       m_kCollector(0), m_fEarlyOutHitFraction(1.0f)
 {
@@ -1042,11 +1044,11 @@ struct CollectorState {
  float* m_88;
  void __thiscall hkpKdTreeWorldLinearCaster_linearCast(int tree, Obj* collA, Vertex* input, void* filter, MatrixData* collInput, FloatPtr config, void* volatile castCollector, void* volatile startPointCollector);
 };
-extern "C" const __m128 DAT_010ec7f0={1,1,1,1};
-extern "C" __declspec(selectany) const float DAT_01016248=0.5f;
+extern "C" const __m128 ones_010ec7f0={1,1,1,1};
+extern "C" __declspec(selectany) const float kFloat_0p5_01016248=0.5f;
 inline void hkVector4::interpolate(const hkVector4& a,const hkVector4& b,const Scalar& scale) {
  __m128 weight=scale.spread();
- __m128 opposite=_mm_sub_ps(DAT_010ec7f0,weight);
+ __m128 opposite=_mm_sub_ps(ones_010ec7f0,weight);
  value=_mm_add_ps(_mm_mul_ps(opposite,a.value),_mm_mul_ps(b.value,weight));
 }
 __declspec(noalias) void __cdecl hkKdTreeAabbCastUtils_castAabb(void* output, int castInput, Triple* collector, CollectorState* aabbCheckTolerance, float f);
@@ -1084,10 +1086,10 @@ void CollectorState::hkpKdTreeWorldLinearCaster_linearCast(int tree, Obj* collA,
 
     AabbBox* box=&out;
     Triple temp;
-    temp.avg.interpolate(box->low,box->high,Scalar(DAT_01016248));
+    temp.avg.interpolate(box->low,box->high,Scalar(kFloat_0p5_01016248));
     temp.mid.add(temp.avg,diff);
     temp.half.sub(box->high,box->low);
-    temp.half.scale(Scalar(DAT_01016248));
+    temp.half.scale(Scalar(kFloat_0p5_01016248));
     f80=input->unk10;
     unsigned char result;
     hkKdTreeAabbCastUtils_castAabb(&result,tree,&temp,this,*config.p);

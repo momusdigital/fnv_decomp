@@ -127,7 +127,7 @@ struct PPLightingTextureSlots
 };
 
 // The bone-list extra data that BipedAnim attaches to bone nodes: an NiExtraData-derived block whose node list
-// (TileWorkList, FUN_004700d0 appends) sits at +0x34; its real class is not identified yet.
+// (TileWorkList, NiTPointerListBase_DFALL_NiTListItem_NiAVObject_NiAVObject_AddHead appends) sits at +0x34; its real class is not identified yet.
 struct BoneListExtraView
 {
     unsigned char prefix[0x34];
@@ -279,11 +279,11 @@ extern PlayerCharacter* g_thePlayer;
 extern ModelLoader* g_modelLoader;
 extern TES* g_TES;
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-extern bool DAT_011c5cb4;
-extern SettingT<INISettingCollection> DAT_011c5ef0;
-extern int DAT_01188be8[20];
-extern const char* DAT_01188b98[20];
-extern NiMatrix3 DAT_011a9448;
+extern bool g_bBipedPartsForceLoad;
+extern SettingT<INISettingCollection> bLoadHelmetsInBackground;
+extern int g_aiBipedObjectBoneTable[20];
+extern const char* g_apBipedObjectNameTable[20];
+extern NiMatrix3 IDENTITY_011a9448_2;
 bool BSFaceGenManager_GetUseFaceGenHeads();
 void BSFaceGenManager_ClearBodyTexturesFromPalette(TESBoundObject*);
 bool IsObjectProcessable(NiObject*);
@@ -299,7 +299,7 @@ class DialogMenuInterfaceCalls
 extern "C" void* __cdecl memset(void*, int, size_t);
 
 const NiFixedString& FixedStrings_QDVPG();
-NiAVObject* BSUtilities_GetObjectByName_004ade00(NiNode*, const NiFixedString&);
+NiAVObject* GetObjectByName_004ade00_2(NiNode*, const NiFixedString&);
 void BSstrncpy(char*, const char*, unsigned int);
 int BSstricmp(const char*, const char*);
 extern "C" int __cdecl _strnicmp(const char*, const char*, size_t);
@@ -310,9 +310,9 @@ class SceneObjectLookup
   public:
     static NiAVObject* GetObjectByName(NiAVObject*, const char*);
 };
-ShadowSceneNode* FUN_00450b80(int);
+ShadowSceneNode* GetShadowSceneNodeForIndex_00450b80(int);
 // ShadowSceneNode::RemoveObject (0x00b5b1c0) as AttachFaceGenNode (0x00571b50) calls it: the argument is pushed before
-// FUN_00450b80 runs, the order VC9 /Od gives a non-polymorphic receiver (the shared, polymorphic ShadowSceneNode
+// GetShadowSceneNodeForIndex_00450b80 runs, the order VC9 /Od gives a non-polymorphic receiver (the shared, polymorphic ShadowSceneNode
 // evaluates the receiver first).
 struct SceneObjectRemover
 {
@@ -326,12 +326,12 @@ class VATS
   public:
     void QuitVATSPlayback(bool abForceQuit, bool abFinishCommandPlayback);
 };
-extern VATS DAT_011f2250;
+extern VATS actorVats_011f2250;
 extern TESDataHandler* g_dataHandler;
 class BGSListForm;
 
 class SkyShaderProperty;
-extern NiRTTI DAT_011f4a38, DAT_011f9140, DAT_011f444c;
+extern NiRTTI g_kNiStringExtraDataRTTI, BSFadeNode_ms_RTTI, g_rttiA;
 SkyShaderProperty* NiObject_DynamicCast(const NiRTTI*, NiProperty*);
 const NiFixedString& FixedStrings_QPrn();
 class TimeGlobal
@@ -345,14 +345,14 @@ void bhkNiCollisionObject_EnableCollision(NiNode*, bool);
 void bhkWorld_KillHavok(NiNode*, bool, bool);
 void bhkWorld_SetMotion(NiNode*, int, bool, bool, bool);
 const char* ConvertFromUni(const char*, bool);
-extern const char* DAT_01199e8c[2];
-void FUN_00b4f5e0(char*, const char*, const char*, bool);
-void FUN_00b55840(const char*, bool, NiPointer<NiTexture>&, bool, bool);
+extern const char* xg_SexNames[2];
+void GetModifiedTextureFilename(char*, const char*, const char*, bool);
+void BSShaderManager_GetTexture(const char*, bool, NiPointer<NiTexture>&, bool, bool);
 NiTexture* BSFaceGenUtils_GetDefaultDetailModulationTexture();
-extern int DAT_01188b88[3];
-extern const char* DAT_01188c38[5];
-extern TESModel DAT_011c5d10[20];
-extern SettingT<INISettingCollection> DAT_011d5a10, DAT_011d5a44;
+extern int g_aiRaceSexBipedPartTable[3];
+extern const char* g_apSkinShapeNameTable[5];
+extern TESModel g_aFirstPersonModelTable[20];
+extern SettingT<INISettingCollection> bUseMultiThreadedFaceGen_011d5a10, bUseFaceGenHeads_011d5a44;
 bool Animation_FindSkinnedNode(NiNode*);
 unsigned int NiMaterialProperty_GetType();
 int NiTexturingProperty_GetType();
@@ -375,7 +375,7 @@ class FileFinder
     };
     static FILE_LOCATION Exist(const char*, char*, unsigned int, unsigned int);
 };
-extern ActorTaskManager DAT_011c5cf0;
+extern ActorTaskManager g_FaceGenTaskLock_011c5cf0;
 const NiFixedString& BSXFlags_Tag();
 void TESObjectREFR_AddAddonNodes(NiNode*);
 struct BipedSkinNameMatch
@@ -473,7 +473,7 @@ class TESHairCanBeNPCData
 
 // These object and string getters are identical folded functions in the PC executable.
 #define BIPED_OBJECT_NAME(object) (*(const NiFixedString*)((TESTopicInfoData*)(object))->GetLinkToList())
-#define BIPED_STRING_TEXT(value) ((const char*)((BSFadeNode*)&(value))->FUN_0043b1b0())
+#define BIPED_STRING_TEXT(value) ((const char*)((BSFadeNode*)&(value))->BSstrnicmp())
 #define BIPED_OBJECT_TEXT(object) BIPED_STRING_TEXT(BIPED_OBJECT_NAME(object))
 #define BIPED_EXTRA_STRING(extra) (*(const NiFixedString*)((TESSpellList*)(extra))->GetOffsetC())
 
@@ -483,23 +483,23 @@ struct BipedSkinTextureTarget
     BIPED_OBJECT slot;
 };
 
-class GlobalObject_0045cf30
+class ConstructBoolSetting_GlobalObject
 {
 };
-extern GlobalObject_0045cf30 g_011d5a10, g_011d5a44;
-class GlobalObject_0044fae0
+extern ConstructBoolSetting_GlobalObject bUseMultiThreadedFaceGen, bUseFaceGenHeads;
+class BSCriticalSection_GlobalObject
 {
 };
-extern GlobalObject_0044fae0 g_011c5cf0;
+extern BSCriticalSection_GlobalObject g_FaceGenTaskLock;
 // The canonical initializer name denotes the same 16-byte child array.
-class GlobalObject_004aff00
+class NiTObjectArray_NiPointer_NiAVObject_GlobalObject
 {
   public:
     void* vtable;
     NiPointer<NiAVObject>* data;
     unsigned short capacity, size, count, grow;
-    GlobalObject_004aff00(int, int);
-    ~GlobalObject_004aff00();
+    NiTObjectArray_NiPointer_NiAVObject_GlobalObject(int, int);
+    ~NiTObjectArray_NiPointer_NiAVObject_GlobalObject();
 };
 
 typedef NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > > BipedChildArray;

@@ -14,34 +14,36 @@
 
 // Stores tile into the tile array at index when index is within [0, NUM_TILES).
 // @fnv 0x007a8ab0
+// src: EXE 0x007a8ab0
 void SleepWaitMenu::AssignTileByID(int index, Tile* tile)
 {
     if (index >= 0 && index < NUM_TILES)
         m_pTiles[index] = tile;
 }
 
-namespace fnv_007abdf0 {
+namespace fnv_Close {
 int __cdecl Interface_GetCurrentRenderedMenu();
-extern SleepWaitMenu* DAT_011da618;
-// If DAT_011da618 is set, sets its tile to 0x1772/1, then calls FUN_00a1d9e0 or FUN_00a1d910 depending on FUN_00707ad0.
+extern SleepWaitMenu* g_pQuantityMenu;
+// If g_pQuantityMenu is set, sets its tile to 0x1772/1, then calls InstantFadeOut or StartFadeOut depending on GetCurrentRenderedMenu.
 // @fnv 0x007abdf0
-// src: XBOX_PDB 0x007abdf0
+// src: XBOX_RETAIL_PDB 0x007abdf0
 // pdb: QuantityMenu::Close | QuantityMenu.obj | retail, upstream name already matches, high
 void QuantityMenu_Close()
 {
-    if (DAT_011da618)
+    if (g_pQuantityMenu)
     {
-        DAT_011da618->FUN_00726070()->Set(0x1772, 1);
+        g_pQuantityMenu->BSstrcat_00726070()->Set(0x1772, 1);
         if (Interface_GetCurrentRenderedMenu())
-            DAT_011da618->InstantFadeOut();
+            g_pQuantityMenu->InstantFadeOut();
         else
-            DAT_011da618->FUN_00a1d910();
+            g_pQuantityMenu->StartFadeOut();
     }
 }
-}  // namespace fnv_007abdf0
+}  // namespace fnv_Close
 
 // Handles button 0xA by calling HandleSelection(5, 0) and returns whether the button was handled.
 // @fnv 0x007ac130
+// src: XBOX_RETAIL_PDB 0x007ac130
 // pdb: QuantityMenu::DoGamepadUpEvent | QuantityMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 // pdb locals: bhandled
@@ -70,38 +72,39 @@ struct MenuValueWatcher
     void UpdateThresholdCheck();
 };
 // @fnv 0x007ac170
+// src: XBOX_RETAIL_PDB 0x007ac170
 // pdb: QuantityMenu::DoIdle | QuantityMenu.obj | retail, vtable slot, high
 void MenuValueWatcher::UpdateThresholdCheck()
 {
-    if (NiAbs_00408820(valueSource->FUN_00a011b0(0xfc4) - lastValue) >= thresholdSource->FUN_00a011b0(0x1007))
+    if (NiAbs_00408820(valueSource->GetFloat_00a011b0(0xfc4) - lastValue) >= thresholdSource->GetFloat_00a011b0(0x1007))
     {
         Interface_PlayMenuSound(4);
-        lastValue = valueSource->FUN_00a011b0(0xfc4);
+        lastValue = valueSource->GetFloat_00a011b0(0xfc4);
     }
 }
 
-extern Setting DAT_011d3ac8;
-extern Setting DAT_011d38b8;
-extern Setting DAT_011d29f4;
-extern Setting DAT_011d3bc8;
+extern Setting sHowMany;
+extern Setting sOk;
+extern Setting sCancel;
+extern Setting fPopUpBackgroundOpacity;
 // The tile offsets 0x28/0x38/0x3c and validator 0x007abdb0 match the shared SleepWaitMenu.
-extern SleepWaitMenu* DAT_011da618;
-extern void* DAT_011da614;
+extern SleepWaitMenu* g_pQuantityMenu;
+extern void* g_pSleepWaitCallback_011da614;
 InterfaceManager* InterfaceManager_GetSingleton();
 BSAudio* BSAudio_QInstance();
 int QuantityMenu_GetClassStatic();
 Menu* __cdecl Tile_GetMenuByClass(int id);
 int Interface_GetTopMenuID();
 void Warning_005b5e40(const char* msg);
-float FUN_00a01530();
+float GetInterfaceScale_00a01530();
 int __cdecl MinInt(int a, int b);
-int __cdecl BSMAX_00647b70(int a, int b);
-static const char kMenuFile_7aba00[] = "Data\\Menus\\quantity_menu.xml";
-static const char kWarning_7aba00[] =
+int __cdecl MaxI_00647b70(int a, int b);
+static const char Create_007aba00_5[] = "Data\\Menus\\quantity_menu.xml";
+static const char Create_007aba00_4[] =
     "MENUS: Quantity Menu Creation Failed... Are your menu and art resources up to date?";
-static const char kSound_7aba00[] = "UIPopUpMessageWindow";
-static const char kChild1_7aba00[] = "QM_HowManyText";
-static const char kChild2_7aba00[] = "QM_Background";
+static const char Create_007aba00[] = "UIPopUpMessageWindow";
+static const char Create_007aba00_2[] = "QM_HowManyText";
+static const char Create_007aba00_3[] = "QM_Background";
 // Loads quantity_menu.xml, builds the quantity menu, sets its max/initial/step values and labels, stores the callback, and returns the tile or 0 on failure.
 // @fnv 0x007aba00
 // src: XBOX_RETAIL_PDB 0x007aba00
@@ -117,54 +120,54 @@ Tile* __cdecl QuantityMenu_Create(int aiMaxAmount, void* afpCallback, int aiStar
         delete old;
     if (Interface_GetTopMenuID())
         flag_ = true;
-    Tile* tile6 = im4->CombatController_GetCombatState()->Tile_ReadFile(kMenuFile_7aba00);
-    DAT_011da618 = static_cast<SleepWaitMenu*>(tile6->GetMenu());
-    if (DAT_011da618 && DAT_011da618->GetClass() == QuantityMenu_GetClassStatic())
+    Tile* tile6 = im4->CombatController_GetCombatState()->Tile_ReadFile(Create_007aba00_5);
+    g_pQuantityMenu = static_cast<SleepWaitMenu*>(tile6->GetMenu());
+    if (g_pQuantityMenu && g_pQuantityMenu->GetClass() == QuantityMenu_GetClassStatic())
     {
-        DAT_011da618->FUN_00a1dc70(reinterpret_cast<TileMenu*>(tile6), false);
-        if (!DAT_011da618->QuantityMenu_IsWellFormedMenu())
+        g_pQuantityMenu->Menu_SetMenuTile(reinterpret_cast<TileMenu*>(tile6), false);
+        if (!g_pQuantityMenu->QuantityMenu_IsWellFormedMenu())
         {
-            Warning_005b5e40(kWarning_7aba00);
+            Warning_005b5e40(Create_007aba00_4);
             return 0;
         }
-        BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(kSound_7aba00, 0x121).Play(false);
-        if (tile6->FUN_00a011b0(0xfa7) == 6006.0 || tile6->FUN_00a011b0(0xfa7) == 102.0)
+        BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(Create_007aba00, 0x121).Play(false);
+        if (tile6->GetFloat_00a011b0(0xfa7) == 6006.0 || tile6->GetFloat_00a011b0(0xfa7) == 102.0)
         {
-            tile6->Tile_Set(0xfad, FUN_00a01530(), true);
+            tile6->Tile_Set(0xfad, GetInterfaceScale_00a01530(), true);
         }
         int value9 = MinInt(aiStartAmount, aiMaxAmount);
-        int bigStep = BSMAX_00647b70(aiMaxAmount / 20, 1);
-        int smallStep = BSMAX_00647b70(aiMaxAmount / 4, 1);
+        int bigStep = MaxI_00647b70(aiMaxAmount / 20, 1);
+        int smallStep = MaxI_00647b70(aiMaxAmount / 4, 1);
         if (bigStep > 10)
             bigStep -= bigStep % 10;
-        DAT_011da618->m_pTiles[0]->FUN_00700320(0x1004, aiMaxAmount);
-        DAT_011da618->m_pTiles[0]->FUN_00700320(0x1006, value9);
-        DAT_011da618->m_pTiles[0]->FUN_00700320(0x1007, bigStep);
-        DAT_011da618->m_pTiles[0]->FUN_00700320(0x1008, smallStep);
-        DAT_011da618->m_pTiles[0]->Tile_Set(0xff0, 0.0f, true);
-        DAT_011da614 = afpCallback;
-        tile6->GetNamedChild(kChild1_7aba00)->Tile_Set_00a01350(0xfc4, DAT_011d3ac8.FUN_00403df0(), true);
-        DAT_011da618->m_pTiles[4]->Tile_Set_00a01350(0xfc4, DAT_011d38b8.FUN_00403df0(), true);
-        DAT_011da618->m_pTiles[5]->Tile_Set_00a01350(0xfc4, DAT_011d29f4.FUN_00403df0(), true);
+        g_pQuantityMenu->m_pTiles[0]->Set_00700320(0x1004, aiMaxAmount);
+        g_pQuantityMenu->m_pTiles[0]->Set_00700320(0x1006, value9);
+        g_pQuantityMenu->m_pTiles[0]->Set_00700320(0x1007, bigStep);
+        g_pQuantityMenu->m_pTiles[0]->Set_00700320(0x1008, smallStep);
+        g_pQuantityMenu->m_pTiles[0]->Tile_Set(0xff0, 0.0f, true);
+        g_pSleepWaitCallback_011da614 = afpCallback;
+        tile6->GetNamedChild(Create_007aba00_2)->Set_00a01350(0xfc4, sHowMany.String_00403df0(), true);
+        g_pQuantityMenu->m_pTiles[4]->Set_00a01350(0xfc4, sOk.String_00403df0(), true);
+        g_pQuantityMenu->m_pTiles[5]->Set_00a01350(0xfc4, sCancel.String_00403df0(), true);
         if (flag_)
         {
-            DAT_011da618->FUN_00726070()
-                ->GetNamedChild(kChild2_7aba00)
-                ->Tile_Set(0xfa9, *DAT_011d3bc8.Setting_Float_00403e20() * 255.0, true);
+            g_pQuantityMenu->BSstrcat_00726070()
+                ->GetNamedChild(Create_007aba00_3)
+                ->Tile_Set(0xfa9, *fPopUpBackgroundOpacity.Float_00403e20() * 255.0, true);
         }
-        DAT_011da618->FUN_00a1dc20(false);
+        g_pQuantityMenu->Menu_PrepForVisibility(false);
         return tile6;
     }
     else
     {
-        if (DAT_011da618 && DAT_011da618->FUN_00726070())
-            delete DAT_011da618;
+        if (g_pQuantityMenu && g_pQuantityMenu->BSstrcat_00726070())
+            delete g_pQuantityMenu;
     }
     return 0;
 }
 
 int TruncateFloatToInt(float value);
-float BSMAX_00404010(float a, float b);
+float PrjMax_00404010(float a, float b);
 float BSMIN(float a, float b);
 void __cdecl SleepWaitRefresh();
 extern void(__cdecl* g_pSleepWaitCallback)(int);
@@ -172,6 +175,7 @@ extern const float kNegOne;
 
 
 // @fnv 0x007abe40
+// src: XBOX_RETAIL_PDB 0x007abe40
 // pdb: QuantityMenu::DoClick | QuantityMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 // pdb locals: fquantity, fmaxAmount
@@ -192,14 +196,14 @@ void SleepWaitMenu::HandleSelection(int aiID, Tile* apTarget)
     case 2: {
         float fScaledValue = m_pTiles[0]->GetFloat(0x1004);
         m_pTiles[0]->SetFloat(
-            0x1006, BSMIN(BSMAX_00404010(fValue + (aiID == 2 ? 1.0f : kNegOne), 0.0f), fScaledValue), true);
+            0x1006, BSMIN(PrjMax_00404010(fValue + (aiID == 2 ? 1.0f : kNegOne), 0.0f), fScaledValue), true);
         m_pTiles[0]->SetFloat(0xff0, 0.0f, true);
     }
     break;
     }
 }
 
-float BSMAX_00404010(float afA, float afB);
+float PrjMax_00404010(float afA, float afB);
 float BSMIN(float afA, float afB);
 
 struct QtyMenuStub : public Menu
@@ -213,6 +217,7 @@ struct QtyMenuStub : public Menu
 };
 
 // @fnv 0x007abf80
+// src: XBOX_RETAIL_PDB 0x007abf80
 // pdb: QuantityMenu::DoGamepad | QuantityMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 // pdb locals: bhandled, fjumpSize, fquantity, fmaxAmount, fstepSize
@@ -227,7 +232,7 @@ bool QtyMenuStub::HandleQuantityKey(int aiButton, int afValue)
         float fScaledValue = pScrollTile->GetFloat(0x1004);
         float fStep = pScrollTile->GetFloat(0x1008);
         pScrollTile->SetFloat(
-            0x1006, BSMIN(BSMAX_00404010(fCur4 + (aiButton == 14 ? fStep : -fStep), 0.0f), fScaledValue), true);
+            0x1006, BSMIN(PrjMax_00404010(fCur4 + (aiButton == 14 ? fStep : -fStep), 0.0f), fScaledValue), true);
         pScrollTile->SetFloat(0xFF0, 0.0f, true);
         bHandled = true;
     }
@@ -238,7 +243,7 @@ bool QtyMenuStub::HandleQuantityKey(int aiButton, int afValue)
         float fMax2 = pScrollTile->GetFloat(0x1004);
         float fStep9 = pScrollTile->GetFloat(0x1007);
         pScrollTile->SetFloat(
-            0x1006, BSMIN(BSMAX_00404010(fCur3 + (aiButton == 16 ? fStep9 : -fStep9), 0.0f), fMax2), true);
+            0x1006, BSMIN(PrjMax_00404010(fCur3 + (aiButton == 16 ? fStep9 : -fStep9), 0.0f), fMax2), true);
         pScrollTile->SetFloat(0xFF0, 0.0f, true);
         bHandled = true;
     }

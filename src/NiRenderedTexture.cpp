@@ -9,6 +9,7 @@
 #include "NiRenderedTexture.h"
 
 // @fnv 0x00a7fc00
+// src: XBOX_RETAIL_PDB 0x00a7fc00
 // pdb: NiRenderedTexture::Create | NiRenderedTexture.obj | retail, upstream name already matches, high
 // pdb params: kName, uiWidth, uiHeight, pkRenderer, eMSAAPref, apAliasTex, uiAliasOffset
 NiRenderedTexture* NiRenderedTexture::Create(const NiFixedString& kName, unsigned int uiWidth, unsigned int uiHeight,
@@ -69,8 +70,8 @@ NiRenderedTexture* NiRenderedTexture::Create(const NiFixedString& kName, unsigne
 
 void __fastcall DestroyFogProperty(void*);
 void __fastcall NiTexture_RemoveTextureFromList(void*);
-void __cdecl __Dummy_00b6fef0(void*, unsigned int);
-extern int DAT_0109b944;
+void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
+extern int NiTexture_vtable;
 
 // Need to declare InterlockedDecrement if it's not found.
 // extern "C" long __cdecl InterlockedDecrement(long*);
@@ -94,7 +95,7 @@ void* __fastcall DestroyRenderedTexture(NiRenderedTexture* self, int, unsigned c
     }
 
     void* p24 = *(void**)((char*)self + 0x24);
-    *(void**)self = &DAT_0109b944;
+    *(void**)self = &NiTexture_vtable;
     if (p24)
     {
         void** vtbl24 = *(void***)p24;
@@ -106,18 +107,18 @@ void* __fastcall DestroyRenderedTexture(NiRenderedTexture* self, int, unsigned c
 
     if (flags & 1)
     {
-        __Dummy_00b6fef0(self, 0x48);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(self, 0x48);
     }
 
     return self;
 }
 
-extern char const* const g_012708e4_arg1[];
+extern char const* const NiRenderedCubeMap_ms_RTTI_base[];
 
 // @fnv 0x00a7fbd0
 NiRTTI* NiRenderedTexture::GetType()
 {
-    return reinterpret_cast<NiRTTI*>(const_cast<char const**>(g_012708e4_arg1));
+    return reinterpret_cast<NiRTTI*>(const_cast<char const**>(NiRenderedCubeMap_ms_RTTI_base));
 }
 
 // @fnv 0x00a7fbe0

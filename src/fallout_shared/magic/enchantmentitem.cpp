@@ -12,6 +12,7 @@
 #include "../../../include/TES.h"
 
 // @fnv 0x009d6b60
+// src: EXE 0x009d6b60
 int MagicShaderHitEffect::GetType()
 {
     return BSTempEffect::_Type::MAGIC_SHADER_HIT;
@@ -19,6 +20,7 @@ int MagicShaderHitEffect::GetType()
 
 
 // @fnv 0x00409340
+// src: XBOX_DEBUG_PDB 0x00409340
 // pdb: SpellItem::ClearData | SpellItem.obj | debug, upstream name already matches, high
 void SpellItem::ClearData()
 {
@@ -34,6 +36,7 @@ void EnchantmentItem::ResetFormData()
 }
 
 // @fnv 0x00409080
+// src: XBOX_RETAIL_PDB 0x00409080
 // pdb: EnchantmentItem::EnchantmentItem | EnchantmentItem.obj | retail, upstream name already matches, high
 EnchantmentItem::EnchantmentItem()
 {
@@ -42,17 +45,17 @@ EnchantmentItem::EnchantmentItem()
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_00409160_Class
+struct DestroyIfFlagged_Class
 {
-    void FUN_004092a0();
+    void EnchantmentItem_View();
     void* DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_004092a0, frees this when flags has bit 1 set, and returns this.
+// Calls EnchantmentItem_View, frees this when flags has bit 1 set, and returns this.
 // @fnv 0x00409160
 // pdb: EnchantmentItem::`scalar deleting destructor' | EnchantmentItem.obj | retail, object-file run extension, low
-void* FUN_00409160_Class::DestroyIfFlagged(unsigned int flags)
+void* DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_004092a0();
+    EnchantmentItem_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -60,100 +63,101 @@ void* FUN_00409160_Class::DestroyIfFlagged(unsigned int flags)
 
 struct Unnamed
 {
-    void __thiscall FUN_00409210();
-    void* __thiscall FUN_00409270(unsigned int);
+    void __thiscall DestroyMagicItemForm_Class();
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_00409210, then frees this via _Deallocate when flags has bit 1 set, and returns this.
+// Calls DestroyMagicItemForm_Class, then frees this via _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x00409270
+// src: EXE 0x00409270
 // pdb: EnchantmentItem::~EnchantmentItem | EnchantmentItem.obj | debug, object-file run extension, low
-void* __thiscall Unnamed::FUN_00409270(unsigned int flags)
+void* __thiscall Unnamed::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00409210();
+    DestroyMagicItemForm_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct EP_008c48d0
+struct Actor_EP
 {
     MagicItem* GetEntryPoint();
 };
-struct CP_008c48d0
+struct TESObjectCELL_CP
 {
     TESSound* GetPrevPath();
 };
-struct FUN_00409400_shell
+struct CopySoundAndSpeakerData_Class
 {
     void CopySoundAndSpeakerData(MagicItem*);
 };
 // Casts actor to EnchantmentItem, then copies its conversation data, entry point, prev path and byte at 0x40 into fields of the object at this-0x18.
 // @fnv 0x00409400
-void FUN_00409400_shell::CopySoundAndSpeakerData(MagicItem* apItem)
+void CopySoundAndSpeakerData_Class::CopySoundAndSpeakerData(MagicItem* apItem)
 {
     EnchantmentItem* info = dynamic_cast<EnchantmentItem*>(apItem);
     if (!info)
         return;
     ((BGSAcousticSpace*)((char*)this - 0x18))->SetNoonSound((TESSound*)((TESTopicInfo*)info)->GetConversationData());
-    ((TESTopicInfo*)((char*)this - 0x18))->SetSpeaker(((EP_008c48d0*)info)->GetEntryPoint());
-    ((TES*)((char*)this - 0x18))->SetDawnSound(((CP_008c48d0*)info)->GetPrevPath());
+    ((TESTopicInfo*)((char*)this - 0x18))->SetSpeaker(((Actor_EP*)info)->GetEntryPoint());
+    ((TES*)((char*)this - 0x18))->SetDawnSound(((TESObjectCELL_CP*)info)->GetPrevPath());
     ((char*)this)[0x28] = ((char*)info)[0x40];
 }
 
-namespace fnv_004094a0 {
+namespace fnv_GetCost {
 struct FlaggedData
 {
     bool ContainsAnyFlag(unsigned int);
 };
-struct EP_008c48d0
+struct Actor_EP
 {
     void* GetEntryPoint();
 };
-struct S_004063e0
+struct EffectItemList_View
 {
     float GetTotalCost(int);
 };
 
-struct FUN_004094a0_Class
+struct GetCost_Class
 {
     float EnchantmentItem_GetCost(int);
 };
 
 // Returns the entry point value as a float if the check on the object at this-0x24 passes, otherwise calls GetTotalCost(0).
 // @fnv 0x004094a0
-// src: COMMUNITY 0x004094a0
+// src: XBOX_RETAIL_PDB 0x004094a0
 // pdb: EnchantmentItem::GetCost | EnchantmentItem.obj | retail, upstream name already matches, high
 // pdb params: apActor
-float FUN_004094a0_Class::EnchantmentItem_GetCost(int apActor)
+float GetCost_Class::EnchantmentItem_GetCost(int apActor)
 {
     if (((FlaggedData*)((char*)this - 0x24))->ContainsAnyFlag(1))
     {
-        return (float)(long)((EP_008c48d0*)((char*)this - 0x24))->GetEntryPoint();
+        return (float)(long)((Actor_EP*)((char*)this - 0x24))->GetEntryPoint();
     }
     else
     {
-        return ((S_004063e0*)this)->GetTotalCost(0);
+        return ((EffectItemList_View*)this)->GetTotalCost(0);
     }
 }
-}  // namespace fnv_004094a0
+}  // namespace fnv_GetCost
 
 struct IMH
 {
     int CombatController_GetCombatState(void);
 };
 
-struct FUN_00409fd0_shell : EnchantmentItem
+struct IngredientItem_View : EnchantmentItem
 {
     bool IngredientItem_CompareMagicItemData(MagicItem* apCompare);
 };
 
-// Returns true unless apCompare is an IngredientItem with the same FUN_00586150 value and matching byte at offset 0xa0 as this object.
+// Returns true unless apCompare is an IngredientItem with the same CombatController_GetCombatState value and matching byte at offset 0xa0 as this object.
 // @fnv 0x00409fd0
-// src: COMMUNITY 0x00409fd0
+// src: XBOX_RETAIL_PDB 0x00409fd0
 // pdb: IngredientItem::CompareMagicItemData | IngredientItem.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: palchemy
-bool FUN_00409fd0_shell::IngredientItem_CompareMagicItemData(MagicItem* apCompare)
+bool IngredientItem_View::IngredientItem_CompareMagicItemData(MagicItem* apCompare)
 {
     EnchantmentItem* penchantment = (EnchantmentItem*)dynamic_cast<IngredientItem*>(apCompare);
     if (!penchantment)
@@ -178,16 +182,17 @@ struct TertiaryBase
 {
     virtual void access();
 };
-struct FUN_004092a0 : PrimaryBase, SecondaryBase, TertiaryBase
+struct EnchantmentItem_View : PrimaryBase, SecondaryBase, TertiaryBase
 {
-    void FUN_00409340();
-    ~FUN_004092a0();
+    void SpellItem_ClearData();
+    ~EnchantmentItem_View();
 };
-// Destructor that calls FUN_00409340 before the object is destroyed.
+// Destructor that calls SpellItem_ClearData before the object is destroyed.
 // @fnv 0x004092a0
-FUN_004092a0::~FUN_004092a0()
+// src: GUESS 0x004092a0 (confidence: medium)
+EnchantmentItem_View::~EnchantmentItem_View()
 {
-    FUN_00409340();
+    SpellItem_ClearData();
 }
 
 struct EnchantmentComparison : PrimaryBase, MagicItem
@@ -197,8 +202,8 @@ struct EnchantmentComparison : PrimaryBase, MagicItem
     unsigned int cost;
     unsigned char flags;
     unsigned int GetField38();
-    unsigned int FUN_00639b40();
-    unsigned int FUN_005f36f0();
+    unsigned int GetSpeaker();
+    unsigned int GetPrevPath_005f36f0();
     virtual bool IsMagicItemEqual(MagicItem* object);
 };
 
@@ -212,8 +217,8 @@ bool EnchantmentComparison::IsMagicItemEqual(MagicItem* apMagicItem)
         return true;
 
     if (reinterpret_cast<EnchantmentComparison*>(pEnchantmentItem)->GetField38() != GetField38() ||
-        reinterpret_cast<EnchantmentComparison*>(pEnchantmentItem)->FUN_00639b40() != FUN_00639b40() ||
-        reinterpret_cast<EnchantmentComparison*>(pEnchantmentItem)->FUN_005f36f0() != FUN_005f36f0() ||
+        reinterpret_cast<EnchantmentComparison*>(pEnchantmentItem)->GetSpeaker() != GetSpeaker() ||
+        reinterpret_cast<EnchantmentComparison*>(pEnchantmentItem)->GetPrevPath_005f36f0() != GetPrevPath_005f36f0() ||
         pEnchantmentItem->flags != flags)
         return true;
     return false;

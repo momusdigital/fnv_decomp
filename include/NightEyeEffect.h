@@ -15,7 +15,7 @@ public:
     virtual void Start();
     virtual void Finish();
 
-    void FUN_00825810();
-    void FUN_00825860();
-    void FUN_00825920(Actor* apActor);
+    void NightEyeEffect_Start();
+    void NightEyeEffect_Finish();
+    void NightEyeEffect_InitLoadGame(Actor* apActor);
 };

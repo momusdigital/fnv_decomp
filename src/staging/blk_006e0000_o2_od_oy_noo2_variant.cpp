@@ -8,27 +8,27 @@
 #include "../../include/layout_support.h"
 
 #include <xmmintrin.h>
-struct S006e6ae0_Vector
+struct PathingSearchRayCast_Vector
 {
     __m128 m_vComponents;
 };
 
-struct S006e6ae0_Point3
+struct PathingSearchRayCast_Point3
 {
     float x, y, z;
 };
 
-const S006e6ae0_Vector* __cdecl NI2HK(S006e6ae0_Vector* arhkTran, const S006e6ae0_Point3* arNiTran);
+const PathingSearchRayCast_Vector* __cdecl NI2HK(PathingSearchRayCast_Vector* arhkTran, const PathingSearchRayCast_Point3* arNiTran);
 
-class S006e6ae0_Aabb
+class PathingSearchRayCast_Aabb
 {
   public:
-    S006e6ae0_Aabb();  // FUN_00437c10
-    S006e6ae0_Vector m_kMinimumCorner;
-    S006e6ae0_Vector m_kMaximumCorner;
+    PathingSearchRayCast_Aabb();  // ExtraFollowerSwimBreadcrumb
+    PathingSearchRayCast_Vector m_kMinimumCorner;
+    PathingSearchRayCast_Vector m_kMaximumCorner;
 };
 
-class S006e6ae0_Shape
+class PathingSearchRayCast_Shape
 {
   public:
     virtual void vf00();
@@ -57,43 +57,43 @@ class S006e6ae0_Shape
     virtual void vf5C();
     virtual int vf60();
     virtual void vf64();
-    virtual void vf68(const S006e6ae0_Aabb* pAabb, int iHandle);
+    virtual void vf68(const PathingSearchRayCast_Aabb* pAabb, int iHandle);
 };
 
-class S006e6ae0_Body
+class PathingSearchRayCast_Body
 {
   public:
-    S006e6ae0_Shape* FUN_006286d0();
+    PathingSearchRayCast_Shape* GetThreshold();
 };
 
-class S006e6ae0_World
+class PathingSearchRayCast_World
 {
   public:
-    void FUN_005533c0();
-    S006e6ae0_Body* FUN_00541c80();
+    void GetLocalData_005533c0();
+    PathingSearchRayCast_Body* GetLocalData();
 };
 
-class S006e6ae0_Owner2
+class TESObjectCELL_Owner2
 {
   public:
-    S006e6ae0_World* TESObjectCELL_GetbhkWorld();
+    PathingSearchRayCast_World* TESObjectCELL_GetbhkWorld();
 };
 
-class S006e6ae0_Owner1
+class PathingLocation_Owner1
 {
   public:
-    S006e6ae0_Owner2* FUN_006dd4f0();
+    TESObjectCELL_Owner2* GetCell();
 };
 
-class S006e6ae0_Node
+class PathingSearchRayCast_Node
 {
   public:
-    S006e6ae0_Owner1* GetOffsetC();
+    PathingLocation_Owner1* GetOffsetC();
 };
 
 int __cdecl hkAllocateStack_char(int n, int iFlags);
 
-class S006e6ae0_Object
+class PathingSearchRayCast
 {
   public:
     void PathingSearchRayCast_CreateCache();
@@ -118,29 +118,29 @@ class S006e6ae0_Object
     unsigned int unk48;
     unsigned int unk4C;
     unsigned int unk50;
-    S006e6ae0_Node* m_pkNode;
+    PathingSearchRayCast_Node* m_pkNode;
     unsigned int unk58;
-    S006e6ae0_Point3 m_kMin;
-    S006e6ae0_Point3 m_kMax;
+    PathingSearchRayCast_Point3 m_kMin;
+    PathingSearchRayCast_Point3 m_kMax;
     unsigned int unk74;
     int m_iHandle;
 };
 
 // @fnv 0x006e6ae0
-// src: COMMUNITY 0x006e6ae0
+// src: XBOX_RETAIL_PDB 0x006e6ae0
 // pdb: PathingSearchRayCast::CreateCache | PathingSearchRayCast.obj | retail, upstream name already matches, high
 // pdb locals: pw, aabb, icacheSize
-void S006e6ae0_Object::PathingSearchRayCast_CreateCache()
+void PathingSearchRayCast::PathingSearchRayCast_CreateCache()
 {
-    S006e6ae0_Aabb kAabb;
+    PathingSearchRayCast_Aabb kAabb;
     NI2HK(&kAabb.m_kMinimumCorner, &m_kMin);
     NI2HK(&kAabb.m_kMaximumCorner, &m_kMax);
-    S006e6ae0_World* pkWorld = m_pkNode->GetOffsetC()->FUN_006dd4f0()->TESObjectCELL_GetbhkWorld();
-    pkWorld->FUN_005533c0();
-    S006e6ae0_Shape* pkShape = pkWorld->FUN_00541c80()->FUN_006286d0();
+    PathingSearchRayCast_World* pkWorld = m_pkNode->GetOffsetC()->GetCell()->TESObjectCELL_GetbhkWorld();
+    pkWorld->GetLocalData_005533c0();
+    PathingSearchRayCast_Shape* pkShape = pkWorld->GetLocalData()->GetThreshold();
     int iValue = pkShape->vf60();
     m_iHandle = hkAllocateStack_char(iValue, 0);
-    S006e6ae0_Shape* pkShape2 = pkWorld->FUN_00541c80()->FUN_006286d0();
+    PathingSearchRayCast_Shape* pkShape2 = pkWorld->GetLocalData()->GetThreshold();
     pkShape2->vf68(&kAabb, m_iHandle);
-    pkWorld->FUN_005533c0();
+    pkWorld->GetLocalData_005533c0();
 }

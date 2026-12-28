@@ -9,13 +9,13 @@ struct NiShaderConstantMap
 };
 unsigned int __cdecl NiShaderConstantMap_LookUpPredefinedMappingType_(unsigned int, unsigned int);
 unsigned int __cdecl NiShaderConstantMap_LookUpPredefinedMappingType(const char* name);
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_0126f7c4;
-GlobalObjectO2_00a7b610* __cdecl NiD3DShaderConstantMap_GetRTTI();
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiD3DShaderConstantMap_ms_RTTI;
+ConstructRtti_GlobalObjectO2* __cdecl NiD3DShaderConstantMap_GetRTTI();
 void __fastcall UpdateMatrix(void*);
 char* __fastcall NiTextureTransform_GetMatrix(char* self);
 void* __fastcall NiD3DShaderConstantMap_GetEntryAtIndex(char* self, int unused, unsigned int i);
-struct FUN_00e82ac0_e
+struct UpdateEntryFromKey_e
 {
     char pad[0xc];
     unsigned int key;
@@ -24,14 +24,14 @@ struct FUN_00e82ac0_e
     char pad2[8];
     unsigned int v20;
 };
-extern unsigned char DAT_011f5fb4[];
+extern unsigned char g_aucShaderConstantAttribTable[];
 bool __cdecl LookupShaderConstantMapping(unsigned int, void*&);
 unsigned int __cdecl GetAttributeTypeForMapping(void*, unsigned int*, unsigned int*);
-unsigned int __stdcall UpdateEntryFromKey(FUN_00e82ac0_e* e);
-void __fastcall FUN_00e81c00(void*);
-void __cdecl __Dummy_00b6fef0(void*, unsigned int);
-void* __fastcall FUN_00e83630(void* self, int unused, unsigned int flags);
-struct FUN_00e84b60_prog
+unsigned int __stdcall UpdateEntryFromKey(UpdateEntryFromKey_e* e);
+void __fastcall NiShaderConstantMapEntry_View(void*);
+void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
+void* __fastcall ScalarDeletingDestructor(void* self, int unused, unsigned int flags);
+struct NiD3DShaderConstantMap_prog
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -65,7 +65,7 @@ struct FUN_00e84b60_prog
     virtual bool SetConstant(void* entry, const void* data, unsigned int n);
 };
 const void* __stdcall GetConstantData(void*);
-unsigned int __stdcall NiD3DShaderConstantMap_SetConstantConstant(FUN_00e84b60_prog* prog, void* entry, unsigned int pass);
+unsigned int __stdcall NiD3DShaderConstantMap_SetConstantConstant(NiD3DShaderConstantMap_prog* prog, void* entry, unsigned int pass);
 extern char* EmptyFS;
 struct RMapEntry
 {
@@ -119,7 +119,7 @@ struct RArr
     void NiTObjectArray_NiShaderConstantMapEntry_SetAt(unsigned int, void*);
 };
 unsigned int __fastcall LookupAndReleaseEntry(RMap* self, int unused, const char* name);
-unsigned int __cdecl FUN_00a9bc16();
-unsigned int __cdecl FUN_00a9bc1c();
-int __cdecl FUN_00a9bc22();
-unsigned int __cdecl FUN_00a9bc28();
+unsigned int __cdecl ImportJumpThunk_0();
+unsigned int __cdecl ImportJumpThunk_1();
+int __cdecl ImportJumpThunk_2();
+unsigned int __cdecl ImportJumpThunk_3();

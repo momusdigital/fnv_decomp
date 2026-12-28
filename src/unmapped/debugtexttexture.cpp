@@ -57,35 +57,35 @@ struct PathSource
 
 struct PathStr
 {
-    char* FUN_0043b1b0();
+    char* BSstrnicmp();
 };
 
-int __cdecl FUN_00ec7ec0(const char* a, const char* b, unsigned int n);
-char* __cdecl FUN_00ec7690(const char* s, int c);
+int __cdecl __strnicmp(const char* a, const char* b, unsigned int n);
+char* __cdecl FindCharInString(const char* s, int c);
 
-struct FUN_0071dca0_cls
+struct MenuConsole
 {
     bool MenuConsole_IsMenuTexture(PathSource* apTexture);
 };
 
-// Checks whether the path string returned by src->v9C()->FUN_0043b1b0() contains a "\menus" segment, scanning backslash-delimited parts.
+// Checks whether the path string returned by src->v9C()->BSstrnicmp() contains a "\menus" segment, scanning backslash-delimited parts.
 // @fnv 0x0071dca0
 // src: XBOX_RETAIL_PDB 0x0071dca0
 // pdb: MenuConsole::IsMenuTexture | MenuConsole.obj | retail, string-set bridge, high
 // pdb params: apTexture
 // pdb locals: bretval, pslash
-bool FUN_0071dca0_cls::MenuConsole_IsMenuTexture(PathSource* apTexture)
+bool MenuConsole::MenuConsole_IsMenuTexture(PathSource* apTexture)
 {
     bool bFound = false;
     {
         if (apTexture != 0)
         {
-            if (apTexture->v9C()->FUN_0043b1b0() != 0)
+            if (apTexture->v9C()->BSstrnicmp() != 0)
             {
-                char* pSegment = FUN_00ec7690(apTexture->v9C()->FUN_0043b1b0(), 0x5c);
+                char* pSegment = FindCharInString(apTexture->v9C()->BSstrnicmp(), 0x5c);
                 while (pSegment != 0)
                 {
-                    if (FUN_00ec7ec0(pSegment, "\\menus", 6) == 0)
+                    if (__strnicmp(pSegment, "\\menus", 6) == 0)
                     {
                         bFound = true;
                         pSegment = 0;
@@ -93,7 +93,7 @@ bool FUN_0071dca0_cls::MenuConsole_IsMenuTexture(PathSource* apTexture)
                     else
                     {
                         pSegment = pSegment + 1;
-                        pSegment = FUN_00ec7690(pSegment, 0x5c);
+                        pSegment = FindCharInString(pSegment, 0x5c);
                     }
                 }
             }

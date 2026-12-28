@@ -100,8 +100,8 @@ class BloomImageSpaceEffect : public ImageSpaceEffect
     void Setup(ImageSpaceManager* manager, BloomEffectParamLocalForm* param);
 };
 
-extern float DAT_012023f4;
-extern float DAT_012023f8;
+extern float g_fSunPositionX;
+extern float g_fSunPositionY;
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 106

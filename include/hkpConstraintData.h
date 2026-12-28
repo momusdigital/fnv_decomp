@@ -44,7 +44,7 @@ public:
     hkpConstraintData(FinishingFlag f);
     virtual ~hkpConstraintData() throw();
     static void* __cdecl operator new(std::size_t nbytes);
-    void FUN_00c90510() const throw();
+    void hkReferencedObject_addReference() const throw();
     void removeReference() const throw();
     void removeReference() throw();
     virtual void v03();

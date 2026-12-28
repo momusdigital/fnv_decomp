@@ -29,5 +29,5 @@ public:
 
     NiUnionBV* NiUnionBV_NiUnionBV(void* pkOtherRaw);
     void NiUnionBV_RemoveAllBoundingVolumes();
-    void AddViewerStrings_00e9f0b0(char* pcPrefix, NiTPrimitiveArray<char*>* pkStrings);
+    void NiUnionBV_AddViewerStrings(char* pcPrefix, NiTPrimitiveArray<char*>* pkStrings);
 };

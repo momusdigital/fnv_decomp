@@ -15,7 +15,7 @@
 // Keep the RTM intrinsic representation: the CRT union adds byte arrays that
 // enable /GS buffer instrumentation for local SIMD vectors.
 #define _INCLUDED_MM2
-// Exe 0x00e371d0 FUN_00e371d0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e371d0 ApplySuspensionImpulse: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; unsigned __int64 m128_u64[2]; } __m128, LocalM128;
 #include "../../../../include/Vec4.h"
@@ -31,13 +31,13 @@ typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4];
 #include "../../../../include/hkpRigidBody.h"
 #include "../../../../include/hkpWorld.h"
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 struct VUC_Mon { char* m_kRayStart; char* m_kRayEnd; char* m_cap; char* m_capMinus16; };
 struct VUC_Timer { const char* m_name; unsigned int m_ticks; unsigned int m_auiShapeKeys; };
 // The other declarations copied from hkpvehicleinstance.cpp belonged to functions
 // outside this RTM variant; the five functions below use the shared class layouts.
 struct __declspec(align(16)) VehicleVector4 { float x, y, z, w; };
-extern const float DAT_01011d78;
+extern const float g_fZeroE36120_01011d78;
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
@@ -55,12 +55,12 @@ extern "C" double __cdecl sqrt(double);
 
 // hkpVehicleInstance.h does not declare this unit's wheel-impulse helper.
 struct WheelImpulseVehicle : hkpVehicleInstance {
-    void ComputeValues_00e371d0(float deltaTime, int wheelNum, float force);
+    void ApplySuspensionImpulse(float deltaTime, int wheelNum, float force);
 };
 
 // @fnv 0x00e371d0
-// src: GUESS 0x00e371d0 (confidence: low)
-void WheelImpulseVehicle::ComputeValues_00e371d0(float deltaTime, int wheelNum, float force) {
+// src: GUESS 0x00e371d0 (confidence: high)
+void WheelImpulseVehicle::ApplySuspensionImpulse(float deltaTime, int wheelNum, float force) {
     float impulseScalar = force * deltaTime;
     hkpVehicleInstanceWheelInfo& wheelInfo = this->m_wheelsInfo.m_data[wheelNum];
     VehicleVector4 impulse;
@@ -70,7 +70,7 @@ void WheelImpulseVehicle::ComputeValues_00e371d0(float deltaTime, int wheelNum, 
 
     if (force > 0.0f) {
         hkpEntity* entity = this->m_entity;
-        entity->activate_00c9c1d0();
+        entity->Update_00c9c1d0();
         entity->m_motion.ApplyImpulseAtPoint(reinterpret_cast<const hkVector4&>(impulse), reinterpret_cast<const hkVector4&>(wheelInfo.unk50));
     }
 
@@ -117,7 +117,7 @@ LocalM128 _mm_set_ss(float);
 
 
 
-__declspec(selectany) extern const float DAT_0104da4c = 1.1920928955078125e-7f;
+__declspec(selectany) extern const float LC_EPS = 1.1920928955078125e-7f;
 
 struct __declspec(align(16)) FnvVec {
     float x;
@@ -174,7 +174,7 @@ static __forceinline LocalM128 fnv_normalize3(LocalM128 v)
     LocalM128 z = _mm_shuffle_ps(sq, sq, 0xaa);
     LocalM128 len2 = _mm_add_ss(z, sum);
     LocalM128 r = _mm_rsqrt_ss(len2);
-    LocalM128 eq = _mm_cmpeq_ss(len2, _mm_set_ss(DAT_01011d78));
+    LocalM128 eq = _mm_cmpeq_ss(len2, _mm_set_ss(g_fZeroE36120_01011d78));
     LocalM128 xy = _mm_mul_ss(_mm_mul_ss(len2, r), r);
     LocalM128 t = _mm_sub_ss(_mm_set_ss(3.0f), xy);
     LocalM128 inv = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(0.5f), r), t);
@@ -184,14 +184,14 @@ static __forceinline LocalM128 fnv_normalize3(LocalM128 v)
 }
 
 struct FnvVehicle : hkpVehicleInstance {
-    void ComputeValues_00e37350(int w_it, float linearForceAtWheel, float suspensionForceAtWheel, float estimatedCarSpeed, FnvAxleParams& axle_params);
+    void AccumulateWheelAxleParams(int w_it, float linearForceAtWheel, float suspensionForceAtWheel, float estimatedCarSpeed, FnvAxleParams& axle_params);
 };
 
 // @fnv 0x00e37350
-// src: GUESS 0x00e37350 (confidence: low)
-void FnvVehicle::ComputeValues_00e37350(int w_it, float linearForceAtWheel, float suspensionForceAtWheel, float estimatedCarSpeed, FnvAxleParams& axle_params)
+// src: GUESS 0x00e37350 (confidence: high)
+void FnvVehicle::AccumulateWheelAxleParams(int w_it, float linearForceAtWheel, float suspensionForceAtWheel, float estimatedCarSpeed, FnvAxleParams& axle_params)
 {
-    float threshold = DAT_0104da4c;
+    float threshold = LC_EPS;
     float forwardLen2;
     int wi = w_it;
     int axle = m_data->m_wheelParams.m_data[wi].m_axle;
@@ -250,11 +250,11 @@ struct TorqueOutputRef {
     TorqueOutputRef(TorqueOutput* q) : p(q) {}
 };
 struct TorqueVehicle : hkpVehicleInstance {
-    void UpdateFields_00e376e0(float dt, TorqueOutputRef output) const;
+    void ApplyExtraSteeringTorque(float dt, TorqueOutputRef output) const;
 };
 // @fnv 0x00e376e0
-// src: GUESS 0x00e376e0 (confidence: low)
-void TorqueVehicle::UpdateFields_00e376e0(float dt, TorqueOutputRef output) const
+// src: GUESS 0x00e376e0 (confidence: high)
+void TorqueVehicle::ApplyExtraSteeringTorque(float dt, TorqueOutputRef output) const
 {
     const hkpVehicleData* d = (const hkpVehicleData*)m_data;
     if (d->m_extraTorqueFactor != 0.0f) {
@@ -277,7 +277,7 @@ inline void Vec4::mul4(float r) { float t = r; LocalM128 s = _mm_load_ss(&t); ge
 
 struct TimeInterval;
 
-struct Sub150 { void InitializeFields_00d72030(void* p); };
+struct Sub150 { void CopyVelocityAccumulator(void* p); };
 
 struct Out37
 {
@@ -378,12 +378,12 @@ void hkRigidMotionUtilApplyForcesAndBuildAccumulators(const TimeInterval& info, 
 // The shared vehicle has no declaration for this velocity-output helper.
 struct VehicleVelocityVehicle : hkpVehicleInstance
 {
-    void UpdateFields_00e37740(const TimeInterval& info, Out37& out);
+    void PrepareChassisFrictionData(const TimeInterval& info, Out37& out);
 };
 
 // @fnv 0x00e37740
-// src: GUESS 0x00e37740 (confidence: low)
-void VehicleVelocityVehicle::UpdateFields_00e37740(const TimeInterval& info, Out37& out)
+// src: GUESS 0x00e37740 (confidence: medium)
+void VehicleVelocityVehicle::PrepareChassisFrictionData(const TimeInterval& info, Out37& out)
 {
     hkpMotion* motions[1];
     motions[0] = &m_entity->m_motion;
@@ -398,7 +398,7 @@ void VehicleVelocityVehicle::UpdateFields_00e37740(const TimeInterval& info, Out
     __declspec(align(16)) Vec4 angVel(_mm_mul_ps(angularFactor, ms->m_deltaAngle.m_vComponents));
 
     *(LocalM128*)&out.m_kGravity = m_data->m_chassisFrictionInertiaInvDiag.m_vComponents;
-    out.m_sub150.InitializeFields_00d72030(&out.unkd0);
+    out.m_sub150.CopyVelocityAccumulator(&out.unkd0);
     out.m_sub170.hkVector4_setRotatedDir(&out.unk120, angVel);
     *(LocalM128*)&out.m_kTranslationalVelocity = *(LocalM128*)&linVel;
 }
@@ -408,7 +408,7 @@ extern "C" LocalM128 _mm_load_ss(const float*);
 struct VUBCD_Vec {
     LocalM128 m_vComponents;
     void hkVector4_setRotatedDir(const VUBCD_Vec& quat, const VUBCD_Vec& direction) throw();
-    void setTransformedPos_00c7f640(const VUBCD_Vec& trans, const VUBCD_Vec& pos) throw();
+    void SetTransformedPoint_00c7f640(const VUBCD_Vec& trans, const VUBCD_Vec& pos) throw();
     void setAddMul4(const VUBCD_Vec& a, const VUBCD_Vec& b, const float& r)
     {
         LocalM128 s = _mm_load_ss(&r); m_vComponents = _mm_add_ps(a.m_vComponents, _mm_mul_ps(_mm_shuffle_ps(s, s, 0), b.m_vComponents));
@@ -437,12 +437,12 @@ struct VUBCD_Instance : hkpVehicleInstance { void hkpVehicleInstance_updateBefor
 void VUBCD_WheelCollide::CollideInstance(VUBCD_Instance* inst) {}
 
 // @fnv 0x00e37940
-// src: XBOX_PDB 0x00e37940
+// src: XBOX_RETAIL_PDB 0x00e37940
 // pdb: hkpVehicleInstance::updateBeforeCollisionDetection | hkpVehicleInstance.obj | retail, string-set bridge, high
 // pdb locals: assertBuf, ostr
 void VUBCD_Instance::hkpVehicleInstance_updateBeforeCollisionDetection()
 {
-    VUC_Mon* s = (VUC_Mon*)TlsGetValue(DAT_0126835c);
+    VUC_Mon* s = (VUC_Mon*)TlsGetValue(g_pMonitorStream_0126835c);
     VUC_Timer* h = (VUC_Timer*)s->m_kRayEnd;
     if ((char*)h < s->m_capMinus16) {
         h->m_name = "TtUpdateBeforeCD";
@@ -458,12 +458,12 @@ void VUBCD_Instance::hkpVehicleInstance_updateBeforeCollisionDetection()
     for (int w = 0; w < m_data->m_numWheels; w++) {
         hkpVehicleInstanceWheelInfo& wheelInfo = m_wheelsInfo.m_data[w];
         reinterpret_cast<VUBCD_Vec&>(wheelInfo.unk80).hkVector4_setRotatedDir(carTransform, static_cast<VUBCD_Suspension*>(static_cast<void*>(m_suspension))->m_kWheelParams[w].m_vDirectionChassisSpace);
-        reinterpret_cast<VUBCD_Vec&>(wheelInfo.unk50).setTransformedPos_00c7f640(carTransform, static_cast<VUBCD_Suspension*>(static_cast<void*>(m_suspension))->m_kWheelParams[w].m_vHardpointChassisSpace);
+        reinterpret_cast<VUBCD_Vec&>(wheelInfo.unk50).SetTransformedPoint_00c7f640(carTransform, static_cast<VUBCD_Suspension*>(static_cast<void*>(m_suspension))->m_kWheelParams[w].m_vHardpointChassisSpace);
         const float sum = static_cast<VUBCD_Suspension*>(static_cast<void*>(m_suspension))->m_kWheelParams[w].m_fRestLength + m_data->m_wheelParams.m_data[w].m_radius;
                 reinterpret_cast<VUBCD_Vec&>(wheelInfo.unk60).setAddMul4(reinterpret_cast<VUBCD_Vec&>(wheelInfo.unk50), reinterpret_cast<VUBCD_Vec&>(wheelInfo.unk80), sum);
     }
     static_cast<VUBCD_WheelCollide*>(static_cast<void*>(m_wheelCollide))->CollideInstance(this);
-    s = (VUC_Mon*)TlsGetValue(DAT_0126835c);
+    s = (VUC_Mon*)TlsGetValue(g_pMonitorStream_0126835c);
     h = (VUC_Timer*)s->m_kRayEnd;
     if ((char*)h < s->m_capMinus16) {
         h->m_name = "Et";

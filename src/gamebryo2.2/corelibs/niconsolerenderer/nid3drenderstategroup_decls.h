@@ -5,7 +5,7 @@
 class D3DRenderStateGroup;
 #include "../../../../include/NiTNewInterface.h"
 template <class T, class A> class ObjectPool;
-extern ObjectPool<D3DRenderStateGroup, NiTNewInterface<D3DRenderStateGroup> >* DAT_0126f718;
+extern ObjectPool<D3DRenderStateGroup, NiTNewInterface<D3DRenderStateGroup> >* g_pkE7F610WorkerQueue_0126f718;
 struct D3DRenderStateGroup
 {
     bool m_bHasBeenApplied;

@@ -458,13 +458,13 @@ struct HudBase
     int unk68;
 };
 
-extern float DAT_012007d0;
-extern float DAT_012007d4;
+extern float g_fMenuUnpackOffsetX;
+extern float g_fMenuUnpackOffsetY;
 
 static inline void Remap(float& x, float& y, float& w, float& h, float u, float v, float& e0, float& e1)
 {
-    x = 2.0 * x - 1.0 + DAT_012007d0;
-    y = 1.0 - 2.0 * y - DAT_012007d4;
+    x = 2.0 * x - 1.0 + g_fMenuUnpackOffsetX;
+    y = 1.0 - 2.0 * y - g_fMenuUnpackOffsetY;
     e0 = w + u;
     e1 = h + v;
     w = 2.0 * w;
@@ -492,14 +492,14 @@ struct HudOwner : HudBase, HudInner
 {
 };
 
-extern unsigned short DAT_011ae5e2;
-extern bool DAT_011ae5d4;
-extern RecEntry** DAT_011ae5dc;
-extern GlobalA* DAT_011f91ac;
-extern ScreenSink* DAT_011f4748;
-extern HudParam DAT_01202410;
+extern unsigned short g_usMenuUnpackEntryCount;
+extern bool g_bMenuUnpackPending;
+extern RecEntry** g_apMenuUnpackEntries;
+extern GlobalA* g_pSh651Holder_011f91ac;
+extern ScreenSink* ms_pRenderer_011f4748;
+extern HudParam g_kImageSpaceShaderParam;
 
-// Rebuilds the HUD NiScreenElements from RecEntry rectangles when DAT_011ae5d4 is set, then renders them through the HudOwner and ScreenSink.
+// Rebuilds the HUD NiScreenElements from RecEntry rectangles when g_bMenuUnpackPending is set, then renders them through the HudOwner and ScreenSink.
 // @fnv 0x00bb7530
 // src: XBOX_RETAIL_PDB 0x00bb7530
 // pdb: ImageSpaceShaderMenuUnpack::Render | ImageSpaceShaderMenuUnpack.obj | retail, string-set bridge, high
@@ -508,26 +508,26 @@ extern HudParam DAT_01202410;
 void HudInner::ImageSpaceShaderMenuUnpack_Render(int apGeometry, SurfaceOwner* apRenderer, HudParam* apParam, int abEndFrame)
 {
     ColorA color(0.0f, 1.0f, 1.0f, 0.0f);
-    if (DAT_011ae5e2 != 0)
+    if (g_usMenuUnpackEntryCount != 0)
     {
         HudParam* p = apParam;
         if (p == 0)
-            p = &DAT_01202410;
-        if (DAT_011ae5d4)
+            p = &g_kImageSpaceShaderParam;
+        if (g_bMenuUnpackPending)
         {
             NiPointer<BSRenderedTexture> pTexture = (*unk2c)->ImageSpaceTexture_GetRenderedTexture();
-            ReleasePointer(DAT_011f91ac->unk200);
+            ReleasePointer(g_pSh651Holder_011f91ac->unk200);
             NiScreenElements* pScreenElements =
                 new NiScreenElements(new NiScreenElementsData(false, false, 1, 1, 1, 4, 1, 2, 1));
             int i = 0;
-            for (i = 0; i < DAT_011ae5e2; i++)
+            for (i = 0; i < g_usMenuUnpackEntryCount; i++)
             {
                 unsigned w = apRenderer->GetWidth();
                 unsigned h = apRenderer->GetHeight();
                 float aspect = (float)w / (float)h;
                 aspect = aspect / 1.3333333730697632;
                 static_cast<NiScreenElementsData*>(pScreenElements->m_spModelData.m_pObject)->Insert(4, 0, 0);
-                RecEntry* pRecEntry = DAT_011ae5dc[i];
+                RecEntry* pRecEntry = g_apMenuUnpackEntries[i];
                 double fScale = aspect * 1280.0;
                 float qx = pRecEntry->f10 / fScale;
                 float qy = pRecEntry->f14 / 960.0;
@@ -535,8 +535,8 @@ void HudInner::ImageSpaceShaderMenuUnpack_Render(int apGeometry, SurfaceOwner* a
                 float qh = pRecEntry->f0c / 960.0;
                 float v4 = pRecEntry->f00 / fScale;
                 float v5 = pRecEntry->f04 / 960.0;
-                float fX = 2.0 * qx - 1.0 + DAT_012007d0;
-                float fY = 1.0 - 2.0 * qy - DAT_012007d4;
+                float fX = 2.0 * qx - 1.0 + g_fMenuUnpackOffsetX;
+                float fY = 1.0 - 2.0 * qy - g_fMenuUnpackOffsetY;
                 float fW = 2.0 * qw;
                 float fH = 2.0 * -qh;
                 float e0 = qw + v4;
@@ -544,8 +544,8 @@ void HudInner::ImageSpaceShaderMenuUnpack_Render(int apGeometry, SurfaceOwner* a
                 static_cast<NiScreenElementsData*>(pScreenElements->m_spModelData.m_pObject)->SetRectangle(i, fX, fY, fW, fH);
                 static_cast<NiScreenElementsData*>(pScreenElements->m_spModelData.m_pObject)->NiScreenElementsData_UpdateBound();
                 NiScreenElementsData* pScreenElementsData = static_cast<NiScreenElementsData*>(pScreenElements->m_spModelData.m_pObject);
-                pScreenElementsData->FUN_00a88130(i, 0, v4, v5, e0, e1);
-                static_cast<NiScreenElementsData*>(pScreenElements->m_spModelData.m_pObject)->FUN_00a67050(0);
+                pScreenElementsData->SetTextures(i, 0, v4, v5, e0, e1);
+                static_cast<NiScreenElementsData*>(pScreenElements->m_spModelData.m_pObject)->NiGeometryData_SetConsistency(0);
                 NiFixedString sName(NiGlobalStringTable::AddString("Interface: HUD Unpack Geometry"), 0);
                 pScreenElements->AssignFixedString(&sName);
             }
@@ -553,19 +553,19 @@ void HudInner::ImageSpaceShaderMenuUnpack_Render(int apGeometry, SurfaceOwner* a
             NiUpdateData ud;
             pScreenElements->NiAVObject_Update(&ud);
             pScreenElements->m_spShader = reinterpret_cast<NiShader*>((char*)this - 0x6c);
-            DAT_011f91ac->unk200 = pScreenElements;
+            g_pSh651Holder_011f91ac->unk200 = pScreenElements;
         }
-        NiScreenElements* spr = DAT_011f91ac->unk200;
+        NiScreenElements* spr = g_pSh651Holder_011f91ac->unk200;
         HudOwner* pHudOwner = (HudOwner*)((char*)this - 0x6c);
         pHudOwner->vf14(spr);
         pHudOwner->vf52(p);
         pHudOwner->ProcessEntries();
-        if (DAT_011f4748->unk200 == 1 || DAT_011f4748->unk200 == 2)
+        if (ms_pRenderer_011f4748->unk200 == 1 || ms_pRenderer_011f4748->unk200 == 2)
         {
-            if (DAT_011f4748->unk208 == true)
-                DAT_011f4748->vf64(&color);
+            if (ms_pRenderer_011f4748->unk208 == true)
+                ms_pRenderer_011f4748->vf64(&color);
         }
-        spr->NiScreenElements_Draw(DAT_011f4748);
-        DAT_011ae5d4 = false;
+        spr->NiScreenElements_Draw(ms_pRenderer_011f4748);
+        g_bMenuUnpackPending = false;
     }
 }

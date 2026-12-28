@@ -8,6 +8,7 @@
 
 // Resolves the stored topic ID to a TESTopic via the form's file and warns if the topic is missing.
 // @fnv 0x0067b590
+// src: XBOX_RETAIL_PDB 0x0067b590
 // pdb: TESDialoguePackageData::InitItem | PackageDataDialogue.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: itempint
@@ -21,39 +22,40 @@ void TESDialoguePackageData::InitItem(TESForm* apOwner)
                 apOwner->GetName(), apOwner->GetFormID());
 }
 
-struct FUN_00670b30
+struct Release_Class
 {
     void* __vecDelDtor(unsigned int);
 };
 
 // Destructor that deletes the owned data object via its vector deleting destructor.
 // @fnv 0x0067b280
+// src: XBOX_DEBUG_PDB 0x0067b280
 // pdb: TESDialoguePackageData::~TESDialoguePackageData | PackageDataDialogue.obj | debug, upstream name already matches, high
 TESDialoguePackageData::~TESDialoguePackageData()
 {
-    FUN_00670b30* b = (FUN_00670b30*)pTargetLocation;
-    FUN_00670b30* a = b;
+    Release_Class* b = (Release_Class*)pTargetLocation;
+    Release_Class* a = b;
     a ? a->__vecDelDtor(1) : 0;
 }
 
-struct FUN_0067fc50_impl
+struct PackageLocation_impl
 {
     void PackageLocation_InitLoadGame(BGSLoadFormBuffer*);
 };
-struct FUN_0067b920_host
+struct InitLoadGame_Class
 {
     int pad0;
     int pad4;
     int pad8;
-    FUN_0067fc50_impl* padC;
+    PackageLocation_impl* padC;
     void TESDialoguePackageData_InitLoadGame(BGSLoadFormBuffer*);
 };
 // If padC is non-null, forwards apLoadGameBuffer to padC's ResolveObject.
 // @fnv 0x0067b920
-// src: XBOX_PDB 0x0067b920
+// src: XBOX_DEBUG_PDB 0x0067b920
 // pdb: TESDialoguePackageData::InitLoadGame | PackageDataDialogue.obj | debug, upstream name already matches, high
 // pdb params: apLoadGameBuffer
-void FUN_0067b920_host::TESDialoguePackageData_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void InitLoadGame_Class::TESDialoguePackageData_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (padC != 0)
         padC->PackageLocation_InitLoadGame(apLoadGameBuffer);
@@ -64,7 +66,7 @@ struct LocationDescriptor
     void Save(int);
 };
 
-struct FUN_0067b100_Class
+struct PACK_DIALOGUE_DATA
 {
     float m_fFirstFloat;
     unsigned int m_uiTopicFormID;
@@ -77,13 +79,13 @@ struct FUN_0067b100_Class
     void PACK_DIALOGUE_DATA_Endian();
 };
 
-typedef FUN_0067b100_Class FunctionObject;
+typedef PACK_DIALOGUE_DATA FunctionObject;
 
 void* memset(void*, int, unsigned int);
-bool _FUN_00401500();
-void _FUN_00485990(int, void*, unsigned int);
+bool TESForm_QEndianSwapOnSave_00401500();
+void AddChunkData(int, void*, unsigned int);
 
-struct FUN_0067b630_cls
+struct TESDialoguePackageData_View
 {
     unsigned int pad0;
     float m_fFirstFloat;
@@ -99,9 +101,10 @@ struct FUN_0067b630_cls
 };
 
 // @fnv 0x0067b630
+// src: XBOX_RETAIL_PDB 0x0067b630
 // pdb: TESDialoguePackageData::Save | PackageDataDialogue.obj | retail, vtable slot, high
 // pdb locals: diastruct
-void FUN_0067b630_cls::SaveTopicData()
+void TESDialoguePackageData_View::SaveTopicData()
 {
     FunctionObject saveData;
 
@@ -116,12 +119,12 @@ void FUN_0067b630_cls::SaveTopicData()
     if (pMenuTopicEntry)
         saveData.m_uiTopicFormID = pMenuTopicEntry->GetFormID();
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         saveData.PACK_DIALOGUE_DATA_Endian();
 
-    _FUN_00485990(0x44444b50, &saveData, 0x18);
+    AddChunkData(0x44444b50, &saveData, 0x18);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         saveData.PACK_DIALOGUE_DATA_Endian();
 
     if (m_pTargetLocation)
@@ -133,7 +136,7 @@ struct FUNObj
     void PackageLocation_SaveGame(void*);
 };
 
-struct FUN_0067b6f0_cls : TESPackageData
+struct SaveGame_Class : TESPackageData
 {
     int field4;
     TESTopic* pMenuTopicEntry;
@@ -150,10 +153,11 @@ struct FUN_0067b6f0_cls : TESPackageData
 
 // Serializes the package fields to the save buffer, then saves the topic and, if a location object exists, saves it too.
 // @fnv 0x0067b6f0
+// src: XBOX_RETAIL_PDB 0x0067b6f0
 // pdb: TESDialoguePackageData::SaveGame | PackageDataDialogue.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
 // pdb locals: bhasLocation
-void FUN_0067b6f0_cls::SavePackageData(BGSSaveFormBuffer* apSaveGameBuffer)
+void SaveGame_Class::SavePackageData(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveData(&field4, 4, 0);
     apSaveGameBuffer->SaveData(&field10, 1, 0);
@@ -176,7 +180,7 @@ struct PairOfBytes
     unsigned char second;
 };
 
-extern void* UNK_010688ac;
+extern void* TESDialoguePackageData_vtable;
 
 struct ConstructorHost
 {
@@ -190,12 +194,12 @@ struct ConstructorHost
     unsigned char value18;
     unsigned int value1C;
 
-    void FUN_0067ad20();
+    void InitializePackageDataBase();
     ConstructorHost* TESDialoguePackageData_ctor(float initial, unsigned int object, PairOfBytes flags, float scale,
                                unsigned char enabled, unsigned int reference);
 };
 
-// Calls FUN_0067ad20, sets the vtable, then stores the six arguments into the object's fields and returns this.
+// Calls InitializePackageDataBase, sets the vtable, then stores the six arguments into the object's fields and returns this.
 // @fnv 0x0067b210
 // src: XBOX_DEBUG_PDB 0x0067b210
 // pdb: TESDialoguePackageData::TESDialoguePackageData | PackageDataDialogue.obj | debug, call graph, high
@@ -203,8 +207,8 @@ struct ConstructorHost
 ConstructorHost* ConstructorHost::TESDialoguePackageData_ctor(float initial, unsigned int object, PairOfBytes flags, float scale,
                                             unsigned char enabled, unsigned int reference)
 {
-    FUN_0067ad20();
-    vtable = &UNK_010688ac;
+    InitializePackageDataBase();
+    vtable = &TESDialoguePackageData_vtable;
     value04 = initial;
     value10 = flags.first;
     value08 = object;
@@ -225,17 +229,17 @@ struct TESEatPackageData_
     int field0;
     int field4;
 
-    void PackageLocation_LoadGame_0067fbe0(BGSLoadFormBuffer* apLoadGameBuffer);
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
-struct B0067f030 : TESEatPackageData_
+struct ConstructLocationDescriptor_Class : TESEatPackageData_
 {
     int field8;
 
-    B0067f030();
+    ConstructLocationDescriptor_Class();
 };
 
-struct FUN_0067b7d0_shell
+struct LoadGame_Class
 {
     int field0;
     int field4;
@@ -253,11 +257,11 @@ struct FUN_0067b7d0_shell
 
 // Reads fields from apLoadGameBuffer, resolves pMenuTopicEntry by form ID, and optionally allocates and reads m_pTargetLocation.
 // @fnv 0x0067b7d0
-// src: XBOX_PDB 0x0067b7d0
+// src: XBOX_RETAIL_PDB 0x0067b7d0
 // pdb: TESDialoguePackageData::LoadGame | PackageDataDialogue.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: bhasLocation
-void FUN_0067b7d0_shell::TESDialoguePackageData_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void LoadGame_Class::TESDialoguePackageData_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     apLoadGameBuffer->ReadTypedData((void*)&field4, 4u);
     apLoadGameBuffer->ReadTypedData((void*)&field10, 1u);
@@ -273,7 +277,7 @@ void FUN_0067b7d0_shell::TESDialoguePackageData_LoadGame(BGSLoadFormBuffer* apLo
     apLoadGameBuffer->ReadTypedData((void*)&bhasLocation, 1u);
     if (bhasLocation)
     {
-        m_pTargetLocation = (LocationDescriptor*)new B0067f030;
-        ((TESEatPackageData_*)m_pTargetLocation)->PackageLocation_LoadGame_0067fbe0(apLoadGameBuffer);
+        m_pTargetLocation = (LocationDescriptor*)new ConstructLocationDescriptor_Class;
+        ((TESEatPackageData_*)m_pTargetLocation)->LoadGame(apLoadGameBuffer);
     }
 }

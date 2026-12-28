@@ -9,13 +9,13 @@ public:
     class AvoidanceItems
     {
     public:
-        void FUN_007cb2e0();
+        void AddUninitialized();
     };
 
     PathingRequestCoveredMove();
     virtual ~PathingRequestCoveredMove();
 
-    PathingRequestCoveredMove* FUN_006e4a50();
+    PathingRequestCoveredMove* PathingRequestCoveredMove_View();
 
     void PathingRequestCoveredMove_SetAttackerHealth(float);
     void PathingRequestCoveredMove_SetTargetLocation(unsigned int);

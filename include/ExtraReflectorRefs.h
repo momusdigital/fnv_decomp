@@ -24,10 +24,10 @@ public:
         Item* item;
         Node* next;
 
-        bool FUN_008256d0();
-        Item** FUN_006815c0();
-        Node* FUN_00726070();
-        int FUN_005ae380();
+        bool IsEmpty_Class_008256d0();
+        Item** GetItem_Class_006815c0();
+        Node* BSstrcat_00726070();
+        int srand_005ae380();
     };
 
     virtual ~ExtraReflectorRefs();
@@ -36,10 +36,10 @@ public:
     ExtraReflectorRefs();
     void Copy(BSExtraData* apExtra);
 
-    Item* FUN_00434410(unsigned int key);
-    bool Compare_00434bb0(BSExtraData* apCompare);
-    void* __thiscall FUN_00434af0();
-    void* __thiscall FUN_00411c50(unsigned int flags);
+    Item* FindDecalReference(unsigned int key);
+    bool ExtraReflectorRefs_Compare(BSExtraData* apCompare);
+    void* __thiscall ExtraReflectorRefs_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 
     Node list;
 };

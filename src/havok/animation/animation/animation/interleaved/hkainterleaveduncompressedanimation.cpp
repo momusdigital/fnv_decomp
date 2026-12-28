@@ -8,7 +8,7 @@
 #include "../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../include/hkMonitorStream.h"
 
-struct FUN_00e3f950_class
+struct hkaInterleavedUncompressedAnimation_getNumDataChunks_Class
 {
     int m_00;
     int m_04;
@@ -21,7 +21,7 @@ struct FUN_00e3f950_class
 
 // @fnv 0x00e3f950
 // src: HAVOK_LIB 0x00e3f950
-int FUN_00e3f950_class::hkaInterleavedUncompressedAnimation_getNumDataChunks(int aiUnused1, int aiUnused2)
+int hkaInterleavedUncompressedAnimation_getNumDataChunks_Class::hkaInterleavedUncompressedAnimation_getNumDataChunks(int aiUnused1, int aiUnused2)
 {
     int result = 1;
     if (m_10 > 0)
@@ -31,13 +31,13 @@ int FUN_00e3f950_class::hkaInterleavedUncompressedAnimation_getNumDataChunks(int
     return result;
 }
 
-struct FUN_00e3f970_class
+struct hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks_Class
 {
     int hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks();
 };
 // @fnv 0x00e3f970
 // src: HAVOK_LIB 0x00e3f970
-int FUN_00e3f970_class::hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks()
+int hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks_Class::hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks()
 {
     int* p = (int*)this;
     int a = p[5];
@@ -45,20 +45,20 @@ int FUN_00e3f970_class::hkaInterleavedUncompressedAnimation_getMaxSizeOfCombined
     return (((a * 8 + 31) & ~15) + b * 3 * 32 + 64);
 }
 
-struct FUN_00e3f990_class
+struct GetRatio_Class
 {
     int GetRatio();
 };
 
 // @fnv 0x00e3f990
-int FUN_00e3f990_class::GetRatio()
+int GetRatio_Class::GetRatio()
 {
     if (*(int*)((char*)this + 0x10))
         return *(int*)((char*)this + 0x2c) / *(int*)((char*)this + 0x10);
     return *(int*)((char*)this + 0x38) / *(int*)((char*)this + 0x14);
 }
 
-struct FUN_00e3f920_class
+struct hkaInterleavedUncompressedAnimation_sampleTracks_Class
 {
     virtual void v00();
     virtual void v04();
@@ -69,21 +69,21 @@ struct FUN_00e3f920_class
 // Invokes virtual function at offset 0x10 passing a, m_10, b, m_14, c, d.
 // @fnv 0x00e3f920
 // src: HAVOK_SRC 0x00e3f920
-void FUN_00e3f920_class::hkaInterleavedUncompressedAnimation_sampleTracks(float afValue, int b, int c, int d)
+void hkaInterleavedUncompressedAnimation_sampleTracks_Class::hkaInterleavedUncompressedAnimation_sampleTracks(float afValue, int b, int c, int d)
 {
     ((void(__thiscall*)(void*, float, int, int, int, int, int))(*reinterpret_cast<void***>(this))[4])(
         this, afValue, *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(this) + 0x10), b,
         *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(this) + 0x14), c, d);
 }
 
-struct S00e3fb60_Anim : public hkaInterleavedUncompressedAnimation
+struct hkaAnimation_Anim : public hkaInterleavedUncompressedAnimation
 {
     void hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const;
     void hkaInterleavedUncompressedAnimation_sampleIndividualFloatTracks(float time, const short* tracks, int numTracks, float* floatTracksOut);
 };
 
 // src: HAVOK_LIB 0x00e2f7c0
-__declspec(noinline) void S00e3fb60_Anim::hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const
+__declspec(noinline) void hkaAnimation_Anim::hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const
 {
     unsigned int numPoses = m_transforms.m_iElementCount / m_iNumTransformTracks;
     float f = (time / m_duration) * (float)(numPoses - 1);
@@ -94,11 +94,11 @@ __declspec(noinline) void S00e3fb60_Anim::hkaAnimation_getFrameAndDelta(float ti
 
 // Interpolates float animation tracks between two frames at the given time, writing results to out.
 // @fnv 0x00e3fb60
-// src: HAVOK_LIB 0x00e3fb60
+// src: XBOX_RETAIL_PDB 0x00e3fb60
 // pdb: hkaInterleavedUncompressedAnimation::sampleIndividualFloatTracks | hkaInterleavedUncompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: time, tracks, numTracks, floatTracksOut
 // pdb locals: frame, delta
-void S00e3fb60_Anim::hkaInterleavedUncompressedAnimation_sampleIndividualFloatTracks(float time, const short* tracks, int numTracks, float* floatTracksOut)
+void hkaAnimation_Anim::hkaInterleavedUncompressedAnimation_sampleIndividualFloatTracks(float time, const short* tracks, int numTracks, float* floatTracksOut)
 {
     int frameIndex;
     hkaAnimation_getFrameAndDelta(time, frameIndex, time);
@@ -118,7 +118,7 @@ void S00e3fb60_Anim::hkaInterleavedUncompressedAnimation_sampleIndividualFloatTr
     }
 }
 
-struct S00e3fd20_Desc
+struct hkaInterleavedUncompressedAnimation_Desc
 {
     int m_00;
     int m_04;
@@ -139,11 +139,11 @@ struct S00e3fd20_Desc
 
 // Writes a descriptor into out, storing this pointer, a 0x40 size, and optional segment and alignment data based on m_10 and m_14.
 // @fnv 0x00e3fd20
-// src: HAVOK_LIB 0x00e3fd20
+// src: XBOX_DEBUG_PDB 0x00e3fd20
 // pdb: hkaInterleavedUncompressedAnimation::getDataChunks | hkaInterleavedUncompressedAnimation.obj | debug, upstream name already matches, high
 // pdb params: frame, delta, dataChunks, numDataChunks
 // pdb locals: assertBuf, ostr
-void __thiscall S00e3fd20_Desc::hkaInterleavedUncompressedAnimation_getDataChunks(int frame, int delta, int* dataChunks, int numDataChunks)
+void __thiscall hkaInterleavedUncompressedAnimation_Desc::hkaInterleavedUncompressedAnimation_getDataChunks(int frame, int delta, int* dataChunks, int numDataChunks)
 {
     dataChunks[0] = (int)this;
     dataChunks[1] = 0x40;
@@ -228,10 +228,10 @@ class BaseAnimX
     BaseAnimX(SrcAnimX* src);
 };
 
-class FUN_00e402e0 : public BaseAnimX
+class ConstructInterleavedAnimation_Class : public BaseAnimX
 {
   public:
-    FUN_00e402e0(SrcAnimX* src);
+    ConstructInterleavedAnimation_Class(SrcAnimX* src);
     void* m_vfptr;
     int m_unk04, m_unk08, m_unk0c, m_unk10, m_unk14, m_unk18, m_unk1c, m_unk20, m_unk24;
     XformArrayX m_kTransforms;
@@ -239,14 +239,15 @@ class FUN_00e402e0 : public BaseAnimX
 };
 
 void* hkMemoryRouter_getInstance();
-extern int DAT_010e5474;
+extern int hkaInterleavedUncompressedAnimation_vtable;
 
 // Copies transform and float track arrays from src into m_kTransforms and m_kFloats, resizing via the audio service heap manager when capacity is insufficient.
 // @fnv 0x00e402e0
+// src: GUESS 0x00e402e0 (confidence: high)
 // pdb: hkaInterleavedUncompressedAnimation::hkaInterleavedUncompressedAnimation | hkaInterleavedUncompressedAnimation.obj | retail, object-file run extension, low
 // pdb params: that
-FUN_00e402e0::FUN_00e402e0(SrcAnimX* apSrcAnim)
-    : BaseAnimX(apSrcAnim), m_vfptr((void*)&DAT_010e5474), m_kTransforms(), m_kFloats()
+ConstructInterleavedAnimation_Class::ConstructInterleavedAnimation_Class(SrcAnimX* apSrcAnim)
+    : BaseAnimX(apSrcAnim), m_vfptr((void*)&hkaInterleavedUncompressedAnimation_vtable), m_kTransforms(), m_kFloats()
 {
     {
         HeapMgrX* pHeapMgr = ((AudioSvcX*)hkMemoryRouter_getInstance())->m_pStreamAllocator;
@@ -294,7 +295,7 @@ extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 typedef void*(__stdcall* TlsGetValueFn)(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 
 struct QsTm
 {
@@ -313,7 +314,7 @@ struct SampleRec
     char c;
 };
 
-inline SampleRec* S00e3ffc0_zero(SampleRec* recs)
+inline SampleRec* samplePartialTracks_zero(SampleRec* recs)
 {
     recs[0].a = 0;
     recs[0].b = 0;
@@ -326,11 +327,11 @@ inline SampleRec* S00e3ffc0_zero(SampleRec* recs)
     recs[2].c = 0;
     return recs;
 }
-struct FUN_00e2f7c0_Obj
+struct hkaAnimation_View
 {
     void hkaAnimation_getFrameAndDelta(float a1, int* frameOut, float* deltaOut);
 };
-__forceinline int S00e3ffc0_getFrame(FUN_00e2f7c0_Obj* o, float t, float* d)
+__forceinline int samplePartialTracks_getFrame(hkaAnimation_View* o, float t, float* d)
 {
     int f;
     o->hkaAnimation_getFrameAndDelta(t, &f, d);
@@ -356,7 +357,7 @@ struct hkaAnimSlot : hkaInterleavedUncompressedAnimation
 
 // Samples the animation into tOut and fOut, using the last frame when time is at or beyond the animation duration.
 // @fnv 0x00e3ffc0
-// src: HAVOK_SRC 0x00e3ffc0
+// src: XBOX_RETAIL_PDB 0x00e3ffc0
 // pdb: hkaInterleavedUncompressedAnimation::samplePartialTracks | hkaInterleavedUncompressedAnimation.obj | retail, string-set bridge, high
 // pdb params: time, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut, cache
 // pdb locals: frame, delta, data
@@ -369,7 +370,7 @@ void hkaAnimSlot::hkaInterleavedUncompressedAnimation_samplePartialTracks(float 
         float delta;
     } u;
     {
-        hkMonitorStream* pProfLog = (hkMonitorStream*)pfnTlsGetValue(DAT_0126835c);
+        hkMonitorStream* pProfLog = (hkMonitorStream*)pfnTlsGetValue(g_pMonitorStream_0126835c);
         hkMonitorStream::TimerCommand* pCurRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pProfLog->m_end.m_storage);
         if (reinterpret_cast<char*>(pCurRec) < pProfLog->m_capacityMinus16.m_storage)
         {
@@ -393,7 +394,7 @@ void hkaAnimSlot::hkaInterleavedUncompressedAnimation_samplePartialTracks(float 
         for (unsigned int iFloat = 0; iFloat < maxNumFloatTracks; ++iFloat)
             floatTracksOut[iFloat] = m_floats.m_data[m_floats.m_iElementCount - m_iNumberOfFloatTracks + iFloat];
         {
-            hkMonitorStream* pProfLog = (hkMonitorStream*)pfnTlsGetValue(DAT_0126835c);
+            hkMonitorStream* pProfLog = (hkMonitorStream*)pfnTlsGetValue(g_pMonitorStream_0126835c);
             hkMonitorStream::TimerCommand* pCurRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pProfLog->m_end.m_storage);
             if (reinterpret_cast<char*>(pCurRec) < pProfLog->m_capacityMinus16.m_storage)
             {
@@ -407,13 +408,13 @@ void hkaAnimSlot::hkaInterleavedUncompressedAnimation_samplePartialTracks(float 
         return;
     }
     {
-        int frame = S00e3ffc0_getFrame((FUN_00e2f7c0_Obj*)this, time, &u.delta);
+        int frame = samplePartialTracks_getFrame((hkaAnimation_View*)this, time, &u.delta);
         SampleRec recs[3];
-        SampleIndividualTracks(frame, u.delta, S00e3ffc0_zero(recs), 3);
+        SampleIndividualTracks(frame, u.delta, samplePartialTracks_zero(recs), 3);
         hkaInterleavedUncompressedAnimation_samplePartialWithDataChunks(frame, u.delta, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut, recs, 3);
     }
     {
-        hkMonitorStream* pProfLog = (hkMonitorStream*)pfnTlsGetValue(DAT_0126835c);
+        hkMonitorStream* pProfLog = (hkMonitorStream*)pfnTlsGetValue(g_pMonitorStream_0126835c);
         hkMonitorStream::TimerCommand* pCurRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pProfLog->m_end.m_storage);
         if (reinterpret_cast<char*>(pCurRec) < pProfLog->m_capacityMinus16.m_storage)
         {

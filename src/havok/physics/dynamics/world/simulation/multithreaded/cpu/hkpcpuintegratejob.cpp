@@ -80,7 +80,7 @@ inline void* Group::operator new(unsigned int) throw() { return ((AllocationCont
 struct SizePointer { unsigned int* value; SizePointer(unsigned int* p):value(p) {} unsigned int& operator*() const { return *value; } };
 // Allocates a Block, links it into the block list, copies entries into records, and optionally creates a Group tracking size ranges.
 // @fnv 0x00d94ec0
-// src: HAVOK_LIB 0x00d94ec0
+// src: XBOX_RETAIL_PDB 0x00d94ec0
 // pdb: createAndAppendNewTask | hkpCpuIntegrateJob.obj | retail, upstream name already matches, high
 // pdb params: taskHeader, outBuildCollection, outSolveCollection, prevBuildTask, prevSolveTask, firstTaskOfPreviousBatch, firstTaskOfCurrentBatch, schemas, elemTemp, constraintsForThisTask, batchIndexOfLastTask, currentBatchIndex, ptrToBatchSize, putOnPpuOnlyBuildJacobianTaskList, generateSolveTasks, callbackConstraints
 // pdb locals: schemaStart, elemTempStart, assertBuf, ostr
@@ -186,7 +186,7 @@ extern "C" void _ReadWriteBarrier();
 inline void* operator new(unsigned int, void* ptr) { return ptr; }
 __declspec(nothrow) void* hkMemoryRouter_getInstance();
 __declspec(nothrow) void hkArrayUtil__reserve(void*,void*,int,int);
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 struct FlagByte {
     char value;
     FlagByte() {}
@@ -294,19 +294,19 @@ struct IndexPair { unsigned long key,value; };
 class EntityIndexMap {
     IndexPair* data;
     int count,mask;
-    void FUN_00cb1830(void*,int) throw();
+    void ConstructMapInBuffer_Class(void*,int) throw();
     int hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(TaskAllocator*,unsigned long,unsigned long) throw();
-    unsigned long FUN_00cb1930(unsigned long,unsigned long) const throw();
-    void FUN_00cb1a90(TaskAllocator*) throw();
+    unsigned long LookupHashEntry(unsigned long,unsigned long) const throw();
+    void ProcessArgument(TaskAllocator*) throw();
     void Object_DoNothing() throw();
     void growMap(TaskAllocator*,int) throw();
 public:
-    EntityIndexMap(void* ptr,int bytes) { FUN_00cb1830(ptr,bytes); }
-    void closeMap() { FUN_00cb1a90(TaskMemory::GetMonitorStream().heap); Object_DoNothing(); }
+    EntityIndexMap(void* ptr,int bytes) { ConstructMapInBuffer_Class(ptr,bytes); }
+    void closeMap() { ProcessArgument(TaskMemory::GetMonitorStream().heap); Object_DoNothing(); }
     void insert(unsigned long key,unsigned long val) { hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(TaskMemory::GetMonitorStream().heap,key,val); }
-    unsigned long FindValueForKey(unsigned long key,unsigned long value) const { return FUN_00cb1930(key,value); }
+    unsigned long FindValueForKey(unsigned long key,unsigned long value) const { return LookupHashEntry(key,value); }
 };
-__declspec(noinline) unsigned long EntityIndexMap::FUN_00cb1930(unsigned long key,unsigned long fallback) const throw() {
+__declspec(noinline) unsigned long EntityIndexMap::LookupHashEntry(unsigned long key,unsigned long fallback) const throw() {
  if(mask>0) {
   unsigned i=((key>>4)*2654435761ul)&mask;
   while(data[i].key!=~0ul) {
@@ -478,7 +478,7 @@ struct BuildCollection {
 };
 struct SolveCollection { SolveTask* m_pTasks; unsigned short m_usTaskCount; };
 // A unit-local view: the original inlines a differently shaped variant of this Havok accessor.
-// hkMonitorStream as the original reads it in FUN_00d95130's value records: bare char* members and a flat value
+// hkMonitorStream as the original reads it in createBuildJacobianAndSolveJacobianTaskCollection's value records: bare char* members and a flat value
 // command. The real header's hkPadSpu members and Command-based records change that function's register choice.
 // src: HAVOK_SRC (shape)
 struct hkMonitorStream_raw {
@@ -598,7 +598,7 @@ template<bool Partial> static __forceinline void appendProbe(const JobHeader* he
     }
 }
 
-extern const char str_010d3f1c[], str_010d3d60[], str_010d3f08[], str_010d3d70[], str_010c41f8[];
+extern const char str_TtBuildJacTask[], str_MiNumEntities[], str_MiNumConstraints[], str_MiNumJacobians[], g_CFFCF0TimerEnd_010c41f8_2[];
 
 union EarlyPhase { DWORD ticks; TaskEntity* const* bodies; int pass; };
 union FinalPhase { DWORD ticks; int bytes; };
@@ -616,7 +616,7 @@ static __forceinline void finalizeCounts(JobHeader* state) {
 }
 
 // @fnv 0x00d95130
-// src: HAVOK_LIB 0x00d95130
+// src: XBOX_RETAIL_PDB 0x00d95130
 // pdb: createBuildJacobianAndSolveJacobianTaskCollection | hkpCpuIntegrateJob.obj | retail, upstream name already matches, high
 // pdb params: island, forceCoherentConstraintOrderingInSolver, taskHeader, outBuildCollection, outSolveCollection
 // pdb locals: bodiesEnd, ptrToBatchSize, prevSolveTask, firstTaskOfPreviousBatch, currentBatchIndex, entityGroup, normalPriorityConstraints, batchIndexOfLastTask, callbackConstraints, highPriorityConstraints, numBodies, firstTaskOfCurrentBatch, generateSolveTasks, pointerBuffer, entityPtrToIndex, assertBuf, ostr, info, il, sourceConstraints, nextConstraintLeftOut, fixedEntityGroup
@@ -625,13 +625,13 @@ void createBuildJacobianAndSolveJacobianTaskCollection(SceneInput island, FlagBy
 {
     TaskArray<ProbeEntry,TempPolicy> normal((DelayInit())); TaskArray<ProbeEntry,TempPolicy> high((DelayInit()));
      FinalPhase finalPhase;
-    const DWORD& initialTimerIndex=DAT_0126835c;
+    const DWORD& initialTimerIndex=g_pMonitorStream_0126835c;
     SceneIsland* scene = island;
     {
         hkMonitorStream& stream=*(hkMonitorStream*)TlsGetValue(initialTimerIndex);
         if(static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable()) {
             hkMonitorStream::TimerCommand* event=(hkMonitorStream::TimerCommand*)bytesCopy(stream.getEnd());
-            event->m_commandAndMonitor=str_010d3f1c; _ReadWriteBarrier();
+            event->m_commandAndMonitor=str_TtBuildJacTask; _ReadWriteBarrier();
             DWORD ticks;
             __asm {
                 rdtsc
@@ -694,7 +694,7 @@ void createBuildJacobianAndSolveJacobianTaskCollection(SceneInput island, FlagBy
         hkMonitorStream_raw& stream = hkMonitorStream_raw::get();
         if (stream.memoryAvailable()) {
             hkMonitorStream_raw::AddValueCommand* event = reinterpret_cast<hkMonitorStream_raw::AddValueCommand*>(stream.getEnd());
-            event->m_commandAndMonitor = str_010d3d60;
+            event->m_commandAndMonitor = str_MiNumEntities;
             event->m_value = (float)bodyCount;
             stream.setEnd((char*)(event+1));
         }
@@ -704,7 +704,7 @@ void createBuildJacobianAndSolveJacobianTaskCollection(SceneInput island, FlagBy
         if (stream.memoryAvailable()) {
             hkMonitorStream_raw::AddValueCommand* event = reinterpret_cast<hkMonitorStream_raw::AddValueCommand*>(stream.getEnd());
             SceneIsland* valueOwner=island.p;
-            event->m_commandAndMonitor = str_010d3f08;
+            event->m_commandAndMonitor = str_MiNumConstraints;
             event->m_value = (float)valueOwner->m_iConstraintCount;
             stream.setEnd((char*)(event+1));
         }
@@ -714,7 +714,7 @@ void createBuildJacobianAndSolveJacobianTaskCollection(SceneInput island, FlagBy
         if (stream.memoryAvailable()) {
             hkMonitorStream_raw::AddValueCommand* event = reinterpret_cast<hkMonitorStream_raw::AddValueCommand*>(stream.getEnd());
             SceneIsland* valueOwner=island.p;
-            event->m_commandAndMonitor = str_010d3d70;
+            event->m_commandAndMonitor = str_MiNumJacobians;
             event->m_value = (float)valueOwner->m_kConstraintInfo.m_iSolverResultCount;
             stream.setEnd((char*)(event+1));
         }
@@ -798,10 +798,10 @@ void createBuildJacobianAndSolveJacobianTaskCollection(SceneInput island, FlagBy
     high.closeArray();
     normal.closeArray();
     {
-        hkMonitorStream& stream=*(hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        hkMonitorStream& stream=*(hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         if(static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable()) {
             hkMonitorStream::TimerCommand* event=(hkMonitorStream::TimerCommand*)stream.getEnd();
-            event->m_commandAndMonitor=str_010c41f8; _ReadWriteBarrier();
+            event->m_commandAndMonitor=g_CFFCF0TimerEnd_010c41f8_2; _ReadWriteBarrier();
             DWORD ticks;
             __asm {
                 rdtsc
@@ -823,14 +823,14 @@ __forceinline void hkMonitorStream::TimerCommand::setTime() {
     m_time0 = ticks;
 }
 
-namespace fnv_00d95cf0 {
+namespace fnv_integrateJob {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" int (__stdcall *DAT_00fdf04c)(unsigned long, void*);
+extern "C" int (__stdcall *g_pfnTlsSetValue)(unsigned long, void*);
 
 typedef short sshort;
 typedef unsigned char byte;
 
-extern const char DAT_010cc5c4[], DAT_010cc5bc[], DAT_010cc5b0[], DAT_010d3f64[], DAT_010d3f54[], DAT_01076f38[], DAT_010d3f48[], DAT_010d3f38[], DAT_010d3f2c[];
+extern const char str_LtIntegrate[], str_StInit[], str_StActions[], str_StIslandSplitting[], str_StSplitIslands[], str_Lt[], str_StSingleObj[], str_StSolver1Cpu[], str_StSetupJobs[];
 
 struct FlagByte {
     char value;
@@ -850,7 +850,7 @@ template <class E, class S> struct EnumField {
 template <class T> struct TlsSlot {
     unsigned long slotId;
     __forceinline T get() const { return (T)TlsGetValue(slotId); }
-    __forceinline void set(T p) { DAT_00fdf04c(slotId, (void*)p); }
+    __forceinline void set(T p) { g_pfnTlsSetValue(slotId, (void*)p); }
 };
 
 template <class T> struct PaddedPtr {
@@ -869,14 +869,14 @@ struct SyncCheck {
 
 
 
-extern TlsSlot<hkMonitorStream*> DAT_0126835c;
-extern TlsSlot<int> DAT_012687c8;
-}  // namespace fnv_00d95cf0
+extern TlsSlot<hkMonitorStream*> g_pMonitorStream_0126835c;
+extern TlsSlot<int> g_dwTlsIndex_012687c8;
+}  // namespace fnv_integrateJob
 
-__forceinline hkMonitorStream& hkMonitorStream::getInstance() { return *fnv_00d95cf0::DAT_0126835c.get(); }
-__forceinline hkMonitorStream_raw& hkMonitorStream_raw::get() { return *(hkMonitorStream_raw*)fnv_00d95cf0::DAT_0126835c.get(); }
+__forceinline hkMonitorStream& hkMonitorStream::getInstance() { return *fnv_integrateJob::g_pMonitorStream_0126835c.get(); }
+__forceinline hkMonitorStream_raw& hkMonitorStream_raw::get() { return *(hkMonitorStream_raw*)fnv_integrateJob::g_pMonitorStream_0126835c.get(); }
 
-namespace fnv_00d95cf0 {
+namespace fnv_integrateJob {
 
 struct TaskAllocator {
     virtual ~TaskAllocator();
@@ -966,7 +966,7 @@ struct __declspec(align(16)) QueueStorage : JobQueueEntry {
 };
 
 struct Queue {
-    int __thiscall FUN_00d05190(JobQueueEntry& cmd, int waitMode);
+    int __thiscall ForwardWithZero(JobQueueEntry& cmd, int waitMode);
     void __thiscall hkJobQueue_addJob(JobQueueEntry& job, int priority);
     void __thiscall hkJobQueue_finishJob(const JobQueueEntry* oldJob, int flag);
     void* __thiscall hkJobQueue_lockQueue(void* dynamicDataStorage);
@@ -1194,11 +1194,11 @@ struct AccumulatorsPacket : DynamicsPacket {
     unsigned short numEntities;
 };
 
-extern int __cdecl hkMemoryRouter_UpdateState_00d889f0(SceneIsland& island);
+extern int __cdecl calcBufferSize(SceneIsland& island);
 extern int __cdecl hkRigidMotionUtilApplyForcesAndStep(const SolverParams& solverInfo, const StepTiming& timing, const AccelVec& deltaVel, void* const* entities, int numMotions, int motionOffset);
 extern void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(const void* collisionInput, void* const* entityBatch, int numEntities);
 extern int __cdecl hkpConstraintSolverSetup_solve(const StepTiming& timing, const SolverParams& solver, ConstraintQueryIn& queryIn, SceneIsland& island, void* buffer, int bufferSize, void* const* entities, int numEntities);
-extern void __cdecl FUN_00d942f0(SceneIsland* island, TaskArray<void*>& splitIslands);
+extern void __cdecl ClearFlagsAndMarkDirty(SceneIsland* island, TaskArray<void*>& splitIslands);
 extern int __cdecl hkpConstraintSolverSetup_calcBufferOffsetsForSolve(const SceneIsland& island, char* buffer, int bufferSize, JobHeader& header);
 
 // src: HAVOK_LIB 0x00d95130
@@ -1213,7 +1213,7 @@ __forceinline int estimateIslandSize(int numEntities, int numConstraints) { retu
 __forceinline bool checkIslandSparse(Settings* world, int size) { return size < int(world->minIslandSize); }
 
 // @fnv 0x00d95cf0
-// src: COMMUNITY 0x00d95cf0
+// src: XBOX_RETAIL_PDB 0x00d95cf0
 // pdb: integrateJob | hkpCpuIntegrateJob.obj | retail, string-set bridge, high
 // pdb params: tl, jobQueue, nextJobOut
 // pdb locals: nextJob, jEntry, k, assertBuf, ostr, dynamicDataStorage, splitJob, in, outBuildCollection, fjob, outSolveCollection
@@ -1227,16 +1227,16 @@ int __cdecl integrateJob(TaskOwner& tl, Queue& jobQueue, JobQueueEntry& nextJobO
     char* buffer;
     if (island->schemaSize)
     {
-        bufferSize = hkMemoryRouter_UpdateState_00d889f0(*island);
+        bufferSize = calcBufferSize(*island);
         bufferCapacity = bufferSize;
         buffer = solverBufAlloc<char>(bufferCapacity);
         while (!buffer)
         {
             JobQueueEntry retryJob;
-            int prevThread = DAT_012687c8.get();
-            DAT_012687c8.set(1);
-            int status = jobQueue.FUN_00d05190(retryJob, 1);
-            DAT_012687c8.set(prevThread);
+            int prevThread = g_dwTlsIndex_012687c8.get();
+            g_dwTlsIndex_012687c8.set(1);
+            int status = jobQueue.ForwardWithZero(retryJob, 1);
+            g_dwTlsIndex_012687c8.set(prevThread);
             if (status == 0)
             {
                 jobQueue.hkJobQueue_addJob(nextJobOut, 1);
@@ -1269,8 +1269,8 @@ int __cdecl integrateJob(TaskOwner& tl, Queue& jobQueue, JobQueueEntry& nextJobO
         if (static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable())
         {
             hkMonitorStream::TimerBeginListCommand* ev = reinterpret_cast<hkMonitorStream::TimerBeginListCommand*>(stream.getEnd());
-            ev->m_commandAndMonitor = DAT_010cc5c4;
-            ev->m_nameOfFirstSplit = DAT_010cc5bc;
+            ev->m_commandAndMonitor = str_LtIntegrate;
+            ev->m_nameOfFirstSplit = str_StInit;
             ev->setTime();
             stream.setEnd((char*)(ev + 1));
         }
@@ -1285,7 +1285,7 @@ int __cdecl integrateJob(TaskOwner& tl, Queue& jobQueue, JobQueueEntry& nextJobO
             if (static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable())
             {
                 hkMonitorStream::TimerCommand* ev = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.getEnd());
-                ev->m_commandAndMonitor = DAT_010cc5b0;
+                ev->m_commandAndMonitor = str_StActions;
                 ev->setTime();
                 stream.setEnd((char*)(ev + 1));
             }
@@ -1307,7 +1307,7 @@ int __cdecl integrateJob(TaskOwner& tl, Queue& jobQueue, JobQueueEntry& nextJobO
         if (static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable())
         {
             hkMonitorStream::TimerCommand* ev = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.getEnd());
-            ev->m_commandAndMonitor = DAT_010d3f64;
+            ev->m_commandAndMonitor = str_StIslandSplitting;
             ev->setTime();
             stream.setEnd((char*)(ev + 1));
         }
@@ -1333,7 +1333,7 @@ int __cdecl integrateJob(TaskOwner& tl, Queue& jobQueue, JobQueueEntry& nextJobO
         if (static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable())
         {
             hkMonitorStream::TimerCommand* ev = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.getEnd());
-            ev->m_commandAndMonitor = DAT_010d3f54;
+            ev->m_commandAndMonitor = str_StSplitIslands;
             ev->setTime();
             stream.setEnd((char*)(ev + 1));
         }
@@ -1407,7 +1407,7 @@ int __cdecl integrateJob(TaskOwner& tl, Queue& jobQueue, JobQueueEntry& nextJobO
                 if (static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable())
                 {
                     hkMonitorStream::TimerCommand* ev = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.getEnd());
-                    ev->m_commandAndMonitor = DAT_01076f38;
+                    ev->m_commandAndMonitor = str_Lt;
                     ev->setTime();
                     stream.setEnd((char*)(ev + 1));
                 }
@@ -1429,7 +1429,7 @@ int __cdecl integrateJob(TaskOwner& tl, Queue& jobQueue, JobQueueEntry& nextJobO
             if (static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable())
             {
                 hkMonitorStream::TimerCommand* ev = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.getEnd());
-                ev->m_commandAndMonitor = DAT_010d3f48;
+                ev->m_commandAndMonitor = str_StSingleObj;
                 ev->setTime();
                 stream.setEnd((char*)(ev + 1));
             }
@@ -1451,7 +1451,7 @@ int __cdecl integrateJob(TaskOwner& tl, Queue& jobQueue, JobQueueEntry& nextJobO
             if (static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable())
             {
                 hkMonitorStream::TimerCommand* ev = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.getEnd());
-                ev->m_commandAndMonitor = DAT_010d3f38;
+                ev->m_commandAndMonitor = str_StSolver1Cpu;
                 ev->setTime();
                 stream.setEnd((char*)(ev + 1));
             }
@@ -1470,14 +1470,14 @@ FINISH_BROAD_PHASE:
         SyncCheck::verify(0xF000009E, splitRequested);
         if (splitRequested)
         {
-            FUN_00d942f0(island, header->splitIslands);
+            ClearFlagsAndMarkDirty(island, header->splitIslands);
         }
         {
             hkMonitorStream& stream = hkMonitorStream::getInstance();
             if (static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable())
             {
                 hkMonitorStream::TimerCommand* ev = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.getEnd());
-                ev->m_commandAndMonitor = DAT_01076f38;
+                ev->m_commandAndMonitor = str_Lt;
                 ev->setTime();
                 stream.setEnd((char*)(ev + 1));
             }
@@ -1496,7 +1496,7 @@ FINISH_BROAD_PHASE:
             if (static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable())
             {
                 hkMonitorStream::TimerCommand* ev = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.getEnd());
-                ev->m_commandAndMonitor = DAT_010d3f2c;
+                ev->m_commandAndMonitor = str_StSetupJobs;
                 ev->setTime();
                 stream.setEnd((char*)(ev + 1));
             }
@@ -1531,7 +1531,7 @@ FINISH_BROAD_PHASE:
             if (static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable())
             {
                 hkMonitorStream::TimerCommand* ev = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.getEnd());
-                ev->m_commandAndMonitor = DAT_01076f38;
+                ev->m_commandAndMonitor = str_Lt;
                 ev->setTime();
                 stream.setEnd((char*)(ev + 1));
             }
@@ -1544,4 +1544,4 @@ FINISH_BROAD_PHASE:
         return status;
     }
 }
-}  // namespace fnv_00d95cf0
+}  // namespace fnv_integrateJob

@@ -2,14 +2,14 @@
 
 #include "actorvalue_decls.h"
 
-// Registers all built-in actor values with their flags and callbacks, sets enumerated names for AI attributes, then marks DAT_011d6154 as initialized.
+// Registers all built-in actor values with their flags and callbacks, sets enumerated names for AI attributes, then marks g_bActorValuesRegistered as initialized.
 // @fnv 0x0066f260
 // src: XBOX_RETAIL_PDB 0x0066f260
 // pdb: ActorValue::RegisterActorValues | ActorValue.obj | retail, unique string literal, high
 // pdb locals: pinfo, i
 void ActorValue::RegisterActorValues()
 {
-    if (DAT_011d6154)
+    if (g_bActorValuesRegistered)
         return;
     ActorValueInfo* info;
     RegisterActorValue(ActorValue__Index_AGGRESSION, "Aggression", AI_ATTRIBUTE, 0x101, 0x0, 0x0, AV_Aggression_HandleChange, 0x0);
@@ -135,10 +135,11 @@ void ActorValue::RegisterActorValues()
     for (int index = 0; index < ActorValue__Index_ACTOR_VALUE_COUNT; ++index)
     {
     }
-    DAT_011d6154 = true;
+    g_bActorValuesRegistered = true;
 }
 
 // @fnv 0x006701a0
+// src: XBOX_RETAIL_PDB 0x006701a0
 // pdb: ActorValueInfo::Load | ActorValue.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, pmessage
@@ -193,6 +194,7 @@ bool ActorValueInfo::Load(TESFile* apFile)
 
 // Clamps value to [0,100] when flag 0x10 is set, or to [0 or 1,10] when flag 8 is set, otherwise returns it unchanged.
 // @fnv 0x0066f190
+// src: XBOX_DEBUG_PDB 0x0066f190
 // pdb: ActorValue::ClampActorValue | ActorValue.obj | debug, call graph, medium
 // pdb params: aiWhich, afValue
 // pdb locals: fresult, fmin
@@ -201,12 +203,12 @@ float ActorValue::ClampValue(Index index, float value)
     float result = value;
     if (GetFlag(index, 0x10))
     {
-        result = BSMAX_00404010(0.0f, BSMIN(result, 100.0f));
+        result = PrjMax_00404010(0.0f, BSMIN(result, 100.0f));
     }
     else if (GetFlag(index, 8))
     {
         float minimum = GetFlag(index, 0x8000) ? 1.0f : 0.0f;
-        result = BSMAX_00404010(minimum, BSMIN(result, 10.0f));
+        result = PrjMax_00404010(minimum, BSMIN(result, 10.0f));
     }
     return result;
 }
@@ -261,6 +263,7 @@ unsigned int ActorValue::GetCountForSection(Section section)
 }
 
 // @fnv 0x0066e950
+// src: XBOX_DEBUG_PDB 0x0066e950
 // pdb: ActorValue::GetActorValueName | ActorValue.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: aiIndex
 // pdb locals: pinfo
@@ -303,6 +306,7 @@ bool ActorValue::GetDerivedActorValue(ActorValueOwner* apActor, Index aiWhich, f
 
 // Looks up the ActorValueInfo for index and, if it has a change handler, invokes it with owner, index, oldValue, newValue and source.
 // @fnv 0x0066ee50
+// src: XBOX_DEBUG_PDB 0x0066ee50
 // pdb: ActorValue::CheckCallModifiedCallback | ActorValue.obj | debug, call graph, medium
 // pdb params: apActor, aiWhich, afOriginalValue, afDelta, apActorSource
 // pdb locals: pinfo
@@ -353,6 +357,7 @@ ActorValue::Index* ActorValue::GetDependentActorValueIndices(Index index, int& c
 }
 
 // @fnv 0x0066ef50
+// src: XBOX_RETAIL_PDB 0x0066ef50
 // pdb: ActorValueOwner::GetClampedActorFloatValue | ActorValue.obj | retail, call graph, high
 // pdb params: aiWhich
 // pdb locals: fresult
@@ -364,6 +369,7 @@ float ActorValueOwner::GetActorValueFloatByIndex(ActorValue::Index aiWhich)
 }
 
 // @fnv 0x0066ee10
+// src: XBOX_DEBUG_PDB 0x0066ee10
 // pdb: ActorValue::HasModifiedCallback | ActorValue.obj | debug, call graph, medium
 // pdb params: aiWhich
 // pdb locals: pinfo
@@ -374,6 +380,7 @@ bool ActorValue::HasActorValueChangedCallback(Index index)
 }
 
 // @fnv 0x0066ef20
+// src: XBOX_RETAIL_PDB 0x0066ef20
 // pdb: ActorValueOwner::GetClampedActorValue | ActorValue.obj | retail, call graph, high
 // pdb params: aiWhich
 int ActorValueOwner::GetActorValueAsInteger(ActorValue::Index aiWhich)
@@ -382,6 +389,7 @@ int ActorValueOwner::GetActorValueAsInteger(ActorValue::Index aiWhich)
 }
 
 // @fnv 0x0066fe40
+// src: XBOX_RETAIL_PDB 0x0066fe40
 // pdb: ActorValueInfo::ActorValueInfo | ActorValue.obj | retail, string-set bridge, high
 // pdb params: aiWhich, apScriptName
 // pdb locals: cformID, i
@@ -411,13 +419,14 @@ ActorValueInfo::ActorValueInfo(int aiWhich, const char* apScriptName)
 }
 
 // @fnv 0x0066efe0
+// src: XBOX_RETAIL_PDB 0x0066efe0
 // pdb: ActorValue::RegisterActorValue | ActorValue.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: aiWhich, asScriptName, aeAVType, auFlags, apDerivationFunction, apMappingFunction, apModifiedCallback, aiNumDependentActorValues, ap
 void ActorValue::RegisterActorValue(Index index, char* name, Section section, unsigned int flags,
                                     ActorValueDeriveCallback derive, ActorValueMappingCallback mapping,
                                     ActorValueModifiedCallback modified, int count, ...)
 {
-    if (!g_011d61c8.values[index])
+    if (!g_apActorValueInfoTable.values[index])
     {
         ActorValueInfo* info = new ActorValueInfo(index, name);
         info->eAVType = section;
@@ -437,11 +446,12 @@ void ActorValue::RegisterActorValue(Index index, char* name, Section section, un
             }
             va_end(args);
         }
-        g_011d61c8.values[index] = info;
+        g_apActorValueInfoTable.values[index] = info;
     }
 }
 
 // @fnv 0x00670120
+// src: XBOX_RETAIL_PDB 0x00670120
 // pdb: ActorValueInfo::SetEnumerated | ActorValue.obj | retail, upstream name already matches, high
 // pdb params: aiEnumCount, ap
 // pdb locals: i, pname
@@ -481,6 +491,7 @@ bool ActorValue_IsResistance(ActorValue::Index aeActorValue)
 }
 
 // @fnv 0x0066fd20
+// src: XBOX_DEBUG_PDB 0x0066fd20
 // pdb: ActorValue::GetSection | ActorValue.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: aiWhich
 ActorValue::Section ActorValue::GetSection(Index aiWhich)
@@ -519,6 +530,7 @@ unsigned char ActorValue::ToArrayIndex(int section, Index index)
 }
 
 // @fnv 0x0066fdf0
+// src: XBOX_RETAIL_PDB 0x0066fdf0
 // pdb: ActorValueInfo::GetActorValueFormID | ActorValue.obj | retail, upstream name already matches, high
 // pdb params: aiWhich
 // pdb locals: iresult, esection
@@ -533,8 +545,9 @@ unsigned int ActorValueInfo::GetActorValueFormID(ActorValue::Index aiWhich)
 
 // Initializes all 77 entries of the values array to zero.
 // @fnv 0x0066ef90
+// src: GUESS 0x0066ef90 (confidence: medium)
 // pdb: ActorValue::~ActorValue | ActorValue.obj | debug, object-file run extension, low
-GlobalObject_0066ef90::GlobalObject_0066ef90()
+ConstructActorValueArray_GlobalObject::ConstructActorValueArray_GlobalObject()
 {
     for (int i = 0; i < 77; ++i)
         values[i] = 0;
@@ -554,7 +567,7 @@ bool ActorValue::IsAIAttribute(Index index)
     return index >= 0 && index < 5;
 }
 
-// Returns the pointer stored at index aiIndex in the g_011d61c8 array if aiIndex is in [0, 0x4d), otherwise returns null.
+// Returns the pointer stored at index aiIndex in the g_apActorValueInfoTable array if aiIndex is in [0, 0x4d), otherwise returns null.
 // @fnv 0x0066e920
 // src: XBOX_PDB 0x0066e920
 void* __cdecl ActorValue_GetActorValueInfo(int aiIndex)
@@ -562,14 +575,14 @@ void* __cdecl ActorValue_GetActorValueInfo(int aiIndex)
     void* pinfo = 0;
     if (aiIndex >= 0 && aiIndex < 0x4d)
     {
-        pinfo = ((void**)&g_011d61c8)[aiIndex];
+        pinfo = ((void**)&g_apActorValueInfoTable)[aiIndex];
     }
     return pinfo;
 }
 
 // Returns the full name of the ActorValueInfo for the given actor value index, or null if no info exists.
 // @fnv 0x0066e9f0
-// src: XBOX_PDB 0x0066e9f0
+// src: XBOX_DEBUG_PDB 0x0066e9f0
 // pdb: ActorValue::GetActorValueIcon | ActorValue.obj | debug, upstream name already matches, high
 // pdb params: aiIndex
 // pdb locals: pinfo
@@ -583,7 +596,7 @@ const char* __cdecl ActorValue_GetActorValueIcon(ActorValue::Index aiIndex)
 }
 
 // @fnv 0x0066eac0
-// src: XBOX_PDB 0x0066eac0
+// src: XBOX_DEBUG_PDB 0x0066eac0
 // pdb: ActorValue::GetActorValueScriptName | ActorValue.obj | debug, upstream name already matches, high
 // pdb params: aiIndex
 // pdb locals: pinfo, presult
@@ -597,7 +610,7 @@ const char* __cdecl ActorValue_GetActorValueScriptName(ActorValue::Index aiIndex
 }
 
 // @fnv 0x0066eb00
-// src: XBOX_PDB 0x0066eb00
+// src: XBOX_DEBUG_PDB 0x0066eb00
 // pdb: ActorValue::GetActorValueAbbreviation | ActorValue.obj | debug, upstream name already matches, high
 // pdb params: aiIndex
 // pdb locals: pinfo, presult
@@ -620,14 +633,14 @@ void __fastcall ActorValue_ClearActorValueSlots_Thunk(int)
 }
 
 int _stricmp(const char* a, const char* b);
-// Scans up to 0x4D entries in g_011d61c8, comparing each entry's name case-insensitively to str, and returns the matching index or 0x4D if none match.
+// Scans up to 0x4D entries in g_apActorValueInfoTable, comparing each entry's name case-insensitively to str, and returns the matching index or 0x4D if none match.
 // @fnv 0x0066eb40
 int FindEntryIndexByName(const char* apName)
 {
     int result = 0x4D;
     for (int i = 0; i < 0x4D && result == 0x4D; ++i)
     {
-        if (!_stricmp(g_011d61c8.values[i]->m_pName, apName))
+        if (!_stricmp(g_apActorValueInfoTable.values[i]->m_pName, apName))
             result = i;
     }
     return result;
@@ -664,12 +677,13 @@ const char* __cdecl GetWeaponSkillIconPath(int aiSkillIndex)
 
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 // @fnv 0x006703b0
+// src: XBOX_RETAIL_PDB 0x006703b0
 // pdb: ActorValueInfo::Save | ActorValue.obj | retail, upstream name already matches, high
 void ActorValueInfo::Save()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
-    TESDescription::Save_00482cb0();
+    TESFullName::SaveName_00487010();
+    TESDescription::TESDescription_Save();
     TESTexture::Save(0x4e4f4349);
     if (m_cAbbreviation.Length())
         TESForm_AddChunkArray(0x4d414e41, (void*)m_cAbbreviation.operator const char*(), m_cAbbreviation.Length() + 1);
@@ -678,6 +692,7 @@ void ActorValueInfo::Save()
 
 // Looks up the ActorValueInfo for aiIndex and returns its description via GetDesc, or null if the info is missing.
 // @fnv 0x0066e9b0
+// src: XBOX_DEBUG_PDB 0x0066e9b0
 // pdb: ActorValue::GetActorValueDesc | ActorValue.obj | debug, call graph, high
 // pdb params: aiIndex
 // pdb locals: pinfo
@@ -691,11 +706,11 @@ const char* GetActorValueDescription(ActorValue::Index aiIndex)
     return 0;
 }
 
-extern double DAT_01012060;
+extern double _gModifierZero_01012060;
 bool __cdecl ActorValue_IsFlagSet(int, unsigned int);
 
 // @fnv 0x0066eea0
-// src: COMMUNITY 0x0066eea0
+// src: XBOX_DEBUG_PDB 0x0066eea0
 // pdb: ActorValue::CheckClampDamageModifier | ActorValue.obj | debug, call graph (shared callers), high
 // pdb params: apActor, aiWhich, afDelta
 // pdb locals: fresult, fold
@@ -703,7 +718,7 @@ float __cdecl Actor_CheckClampDamageModifier(ActorValueOwner* apActor, int aiWhi
 {
     float result = afDelta;
 
-    if (afDelta < DAT_01012060)
+    if (afDelta < _gModifierZero_01012060)
     {
         if (ActorValue_IsFlagSet(aiWhich, 0x20))
         {
@@ -718,27 +733,29 @@ float __cdecl Actor_CheckClampDamageModifier(ActorValueOwner* apActor, int aiWhi
     return result;
 }
 
-extern ActorValueInfo* DAT_011d61c8[0x4d];
+extern ActorValueInfo* g_apActorValueInfoTable_011d61c8[0x4d];
 
 // Deletes each non-null actor value, nulls the entries, and clears the initialization flag.
 // @fnv 0x0066f110
+// src: XBOX_DEBUG_PDB 0x0066f110
 // pdb: ActorValue::FreeActorValues | ActorValue.obj | debug, object-file gap fill, medium
 // pdb locals: i
 void ClearActorValueSlots()
 {
     for (int i = 0; i < 0x4d; i++)
     {
-        if (DAT_011d61c8[i] != 0)
+        if (g_apActorValueInfoTable_011d61c8[i] != 0)
         {
-            delete DAT_011d61c8[i];
-            DAT_011d61c8[i] = 0;
+            delete g_apActorValueInfoTable_011d61c8[i];
+            g_apActorValueInfoTable_011d61c8[i] = 0;
         }
     }
-    DAT_011d6154 = 0;
+    g_bActorValuesRegistered = 0;
 }
 
 // Clears data, copies fields and up to 15 array entries from a dynamic-cast ActorValueInfo source, pads the rest, then copies the base form.
 // @fnv 0x00670430
+// src: XBOX_RETAIL_PDB 0x00670430
 // pdb: ActorValueInfo::Copy | ActorValue.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pinfo, i
@@ -767,11 +784,12 @@ void ActorValueInfo::Copy(TESForm* apCopy)
 class ActorValueStringCompare : public BSStringT<char>
 {
 public:
-    bool FUN_00501c30(const BSStringT<char>*);
+    bool BSStringsNotEqual(const BSStringT<char>*);
 };
 
 // Returns true when the cast fails, the base forms compare equal, or the abbreviations compare equal.
 // @fnv 0x00670540
+// src: XBOX_RETAIL_PDB 0x00670540
 // pdb: ActorValueInfo::Compare | ActorValue.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pinfo
@@ -782,12 +800,13 @@ bool ActorValueInfo::Compare(TESForm* apCompare)
         return true;
     if (TESForm::Compare(other))
         return true;
-    if (static_cast<ActorValueStringCompare&>(m_cAbbreviation).FUN_00501c30(&other->m_cAbbreviation))
+    if (static_cast<ActorValueStringCompare&>(m_cAbbreviation).BSStringsNotEqual(&other->m_cAbbreviation))
         return true;
     return false;
 }
 
 // @fnv 0x00670080
+// src: XBOX_RETAIL_PDB 0x00670080
 // pdb: ActorValueInfo::~ActorValueInfo | ActorValue.obj | retail, upstream name already matches, high
 ActorValueInfo::~ActorValueInfo()
 {}

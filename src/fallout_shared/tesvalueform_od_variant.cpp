@@ -12,7 +12,7 @@
 #include "../../include/TESSaveLoadGame.h"
 
 // @fnv 0x0048e7f0
-// src: XBOX_PDB 0x0048e7f0
+// src: XBOX_RETAIL_PDB 0x0048e7f0
 // pdb: TESValueForm::CopyComponent | TESValueForm.obj | retail, upstream name already matches, high
 // pdb params: apCopyFC
 // pdb locals: pCopy
@@ -34,43 +34,43 @@ unsigned short TESValueForm::GetFlaggedDataSize(unsigned int aiFlags)
     return isize;
 }
 
-namespace fnv_0048e9e0 {
+namespace fnv_SaveGame {
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-}  // namespace fnv_0048e9e0
+}  // namespace fnv_SaveGame
 
 // @fnv 0x0048e9e0
-// src: XBOX_PDB 0x0048e9e0
+// src: XBOX_DEBUG_PDB 0x0048e9e0
 // pdb: TESValueForm::SaveGame | TESValueForm.obj | debug, vtable slot, medium
 // pdb params: aiFlags
-void TESValueForm::SaveGame_0048e9e0(unsigned int flags)
+void TESValueForm::TESValueForm_SaveGame(unsigned int flags)
 {
     if (flags & 2)
-        fnv_0048e9e0::g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&iValue, 4);
+        fnv_SaveGame::g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&iValue, 4);
 }
 
 
-namespace fnv_0048ea10 {
+namespace fnv_LoadGame {
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-}  // namespace fnv_0048ea10
+}  // namespace fnv_LoadGame
 
 // @fnv 0x0048ea10
-// src: XBOX_PDB 0x0048ea10
+// src: XBOX_DEBUG_PDB 0x0048ea10
 // pdb: TESValueForm::LoadGame | TESValueForm.obj | debug, vtable slot, medium
 // pdb params: aiFlags, aiCurrentFlags
-void TESValueForm::LoadGame_0048ea10(unsigned int a, unsigned int b)
+void TESValueForm::TESValueForm_LoadGame(unsigned int a, unsigned int b)
 {
     if (a & 2)
-        fnv_0048ea10::g_TESSaveLoadGame->ReadTypedData(&iValue, 4);
+        fnv_LoadGame::g_TESSaveLoadGame->ReadTypedData(&iValue, 4);
 }
 
 
 // @fnv 0x0048ea40
-// src: COMMUNITY 0x0048ea40
+// src: XBOX_DEBUG_PDB 0x0048ea40
 // pdb: TESValueForm::SaveGame | TESValueForm.obj | debug, call graph, medium
 // pdb params: apSaveGameBuffer
-void TESValueForm::SaveGameBGS_0048ea40(BGSSaveFormBuffer* aBuffer)
+void TESValueForm::SaveGame_0048ea40(BGSSaveFormBuffer* aBuffer)
 {
     if (reinterpret_cast<BGSLoadFormBuffer*>(aBuffer)->GetChangeFlags(2).operator bool())
         aBuffer->SaveData(&iValue, 4, 0);
@@ -78,6 +78,7 @@ void TESValueForm::SaveGameBGS_0048ea40(BGSSaveFormBuffer* aBuffer)
 
 
 // @fnv 0x0048ea80
+// src: XBOX_DEBUG_PDB 0x0048ea80
 // pdb: TESValueForm::LoadGame | TESValueForm.obj | debug, call graph, medium
 // pdb params: apLoadGameBuffer
 void TESValueForm::LoadGame(BGSLoadFormBuffer* buffer)
@@ -244,7 +245,7 @@ struct Holder
     Item* ProcessLists_GetActorRefInHigh(void*, int);
 };
 // @fnv 0x00970a20
-// src: XBOX_PDB 0x00970a20
+// src: XBOX_RETAIL_PDB 0x00970a20
 // pdb: ProcessLists::GetActorRefInHigh | ProcessLists.obj | retail, call graph (shared callers), high
 // pdb params: apNpc, abDetection
 // pdb locals: pmob, pretactor, i, pactor, pnpc
@@ -276,6 +277,7 @@ Item* Holder::ProcessLists_GetActorRefInHigh(void* apNpc, int abDetection)
 }
 
 // @fnv 0x0048e840
+// src: XBOX_RETAIL_PDB 0x0048e840
 // pdb: TESValueForm::CompareComponent | TESValueForm.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pCompare

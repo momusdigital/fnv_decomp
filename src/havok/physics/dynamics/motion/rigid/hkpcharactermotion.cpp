@@ -112,6 +112,7 @@ template <class T> inline T MaxScalar(T x, T y)
 }
 
 // @fnv 0x00d1ed40
+// src: XBOX_DEBUG_PDB 0x00d1ed40
 // pdb: hkpCharacterMotion::setInertiaLocal | hkpCharacterMotion.obj | debug, vtable slot, medium
 // pdb params: inertia
 // pdb locals: assertBuf, ostr

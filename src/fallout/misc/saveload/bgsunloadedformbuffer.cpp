@@ -4,23 +4,23 @@
 
 #include "../../../../include/BGSLoadFormBuffer.h"
 
-extern int DAT_0107f494;
+extern int _NiTMap__JH_vtable;
 
-struct FUN_0084b4e0_shell
+struct NiTMap___int64_int
 {
-    void FUN_0084b750(void* arg);
+    void ConstructIntKeyMapBase_Class(void* arg);
     int NiTMap_int64_int_ctor(void* uiHashSize);
 };
 
-// Calls FUN_0084b750 with arg, stores the address of DAT_0107f494 into this, and returns this.
+// Calls ConstructIntKeyMapBase_Class with arg, stores the address of _NiTMap__JH_vtable into this, and returns this.
 // @fnv 0x0084b4e0
-// src: XBOX_DEBUG_PDB 0x0084b4e0 (was EXE)
+// src: XBOX_DEBUG_PDB 0x0084b4e0
 // pdb: NiTMap<__int64,int>::NiTMap<__int64,int> | BGSSaveLoadGame.obj | debug, call graph, high
 // pdb params: uiHashSize
-int FUN_0084b4e0_shell::NiTMap_int64_int_ctor(void* uiHashSize)
+int NiTMap___int64_int::NiTMap_int64_int_ctor(void* uiHashSize)
 {
-    FUN_0084b750(uiHashSize);
-    *(int*)this = (int)&DAT_0107f494;
+    ConstructIntKeyMapBase_Class(uiHashSize);
+    *(int*)this = (int)&_NiTMap__JH_vtable;
     return (int)this;
 }
 
@@ -44,9 +44,9 @@ struct FormBufferContext
 unsigned int __cdecl GetSizeTypeSize(unsigned int);
 unsigned int __fastcall BGSSaveLoadFormInfo_GetSizeType(void*);
 
-// If pBuffer is set, computes a size from the header via FUN_00864520 and FUN_00845d70 and returns pBuffer plus that size plus 2; otherwise returns 0.
+// If pBuffer is set, computes a size from the header via Endian and GetSizeTypeSize and returns pBuffer plus that size plus 2; otherwise returns 0.
 // @fnv 0x00866390
-// src: XBOX_PDB 0x00866390
+// src: XBOX_RETAIL_PDB 0x00866390
 // pdb: BGSUnloadedFormBuffer::GetAdvancedBuffer | BGSUnloadedFormBuffer.obj | retail, upstream name already matches, high
 // pdb locals: punloadedHeader, isizeTypeSize
 char* FormBufferContext::BGSUnloadedFormBuffer_GetAdvancedBuffer()
@@ -67,14 +67,14 @@ typedef unsigned int SIZE_TYPE;
 SIZE_TYPE __fastcall BGSSaveLoadFormInfo_GetSizeType(void*);
 
 // @fnv 0x00866430
-// src: COMMUNITY 0x00866430
+// src: XBOX_DEBUG_PDB 0x00866430
 // pdb: BGSUnloadedFormBuffer::GetSizeType | BGSUnloadedFormBuffer.obj | debug, upstream name already matches, high
 SIZE_TYPE __fastcall BGSUnloadedFormBuffer_GetSizeType(void* a)
 {
     return BGSSaveLoadFormInfo_GetSizeType(*(void**)a);
 }
 
-struct FUN_00866450_shell
+struct BGSUnloadedFormBuffer_View
 {
     unsigned int __thiscall BGSUnloadedFormBuffer_GetSizeType();
     unsigned int __thiscall GetAdjustedValue();
@@ -82,27 +82,27 @@ struct FUN_00866450_shell
 
 unsigned int __cdecl GetSizeTypeSize(unsigned int);
 
-// Calls FUN_00845d70 on the result of FUN_00866430 and returns that value plus 9.
+// Calls GetSizeTypeSize on the result of GetSizeType and returns that value plus 9.
 // @fnv 0x00866450
 // pdb: BGSUnloadedFormBuffer::GetOverhead | BGSUnloadedFormBuffer.obj | debug, object-file run extension, low
 // pdb locals: isizeTypeSize
-unsigned int __thiscall FUN_00866450_shell::GetAdjustedValue()
+unsigned int __thiscall BGSUnloadedFormBuffer_View::GetAdjustedValue()
 {
     unsigned int result = GetSizeTypeSize(BGSUnloadedFormBuffer_GetSizeType());
     return result + 9;
 }
 
 void __cdecl ReadValueBySizeType(void* a1, unsigned int* a2, unsigned int a3);
-struct FUN_008663e0_shell
+struct BGSUnloadedFormBuffer
 {
     char* pBuffer;
     unsigned int BGSUnloadedFormBuffer_GetSize();
 };
 // @fnv 0x008663e0
-// src: COMMUNITY 0x008663e0
+// src: XBOX_RETAIL_PDB 0x008663e0
 // pdb: BGSUnloadedFormBuffer::GetSize | BGSUnloadedFormBuffer.obj | retail, upstream name already matches, high
 // pdb locals: esizeType, padvancedBuffer, isize
-unsigned int FUN_008663e0_shell::BGSUnloadedFormBuffer_GetSize()
+unsigned int BGSUnloadedFormBuffer::BGSUnloadedFormBuffer_GetSize()
 {
     unsigned int uiOut;
     if (pBuffer == 0)
@@ -117,15 +117,15 @@ unsigned int FUN_008663e0_shell::BGSUnloadedFormBuffer_GetSize()
 }
 
 void* __cdecl operator new(unsigned int);
-unsigned int _data_011c16bc;
+unsigned int g_uiSharedDword;
 
 
-struct FUN_0084b450_Class
+struct BGSUnloadedFormBuffer_GetVersion_Class
 {
     unsigned char BGSUnloadedFormBuffer_GetVersion();
 };
 
-struct FUN_00866480_shell : FormBufferContext
+struct CreateFormBuffer_Class : FormBufferContext
 {
     unsigned int BGSUnloadedFormBuffer_GetSizeType();
     BGSLoadFormBuffer* BGSUnloadedFormBuffer_FillLoadFormBuffer();
@@ -135,7 +135,7 @@ struct FUN_00866480_shell : FormBufferContext
 // src: COMMUNITY 0x00866480
 // pdb: BGSUnloadedFormBuffer::CreateLoadFormBuffer | BGSUnloadedFormBuffer.obj | debug, object-file run extension, low
 // pdb locals: esizeType, padvancedBuffer, isize, iposition, ploadFormBuffer
-BGSLoadFormBuffer* FUN_00866480_shell::BGSUnloadedFormBuffer_FillLoadFormBuffer()
+BGSLoadFormBuffer* CreateFormBuffer_Class::BGSUnloadedFormBuffer_FillLoadFormBuffer()
 {
     SIZE_TYPE esizeType;
     char* padvancedBuffer;
@@ -144,7 +144,7 @@ BGSLoadFormBuffer* FUN_00866480_shell::BGSUnloadedFormBuffer_FillLoadFormBuffer(
     BGSLoadFormBuffer* ploadFormBuffer;
 
     ploadFormBuffer = new BGSLoadFormBuffer;
-    ploadFormBuffer->ExtraDismemberedLimbs_SetEaten(reinterpret_cast<FUN_0084b450_Class*>(this)->BGSUnloadedFormBuffer_GetVersion());
+    ploadFormBuffer->ExtraDismemberedLimbs_SetEaten(reinterpret_cast<BGSUnloadedFormBuffer_GetVersion_Class*>(this)->BGSUnloadedFormBuffer_GetVersion());
     esizeType = this->BGSUnloadedFormBuffer_GetSizeType();
     iposition = 2;
     padvancedBuffer = this->pBuffer + 2;
@@ -155,12 +155,12 @@ BGSLoadFormBuffer* FUN_00866480_shell::BGSUnloadedFormBuffer_FillLoadFormBuffer(
     return ploadFormBuffer;
 }
 
-struct FUN_0044ddc0_shell
+struct GetFlags_Class
 {
-    void FUN_0044ddc0();
+    void GetFlags_0044ddc0_2();
 };
 
-struct FUN_00866da0_shell
+struct CallGetFlagsOnEntry_Class
 {
     int unk00;
     int unk04;
@@ -182,15 +182,16 @@ struct FUN_00866da0_shell
     int unk44;
     int unk48;
     int unk4C;
-    FUN_0044ddc0_shell** unk50;
+    GetFlags_Class** unk50;
 
     void CallSlotMethod(int index);
 };
 
 // @fnv 0x00866da0
-void FUN_00866da0_shell::CallSlotMethod(int index)
+// src: GUESS 0x00866da0 (confidence: low)
+void CallGetFlagsOnEntry_Class::CallSlotMethod(int index)
 {
-    unk50[index]->FUN_0044ddc0();
+    unk50[index]->GetFlags_0044ddc0_2();
 }
 
 class Version866

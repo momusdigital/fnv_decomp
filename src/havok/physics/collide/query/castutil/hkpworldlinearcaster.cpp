@@ -43,7 +43,7 @@ struct NodeMatcher
     virtual unsigned char* Match(SlotRecord** ppRecord, int aKey, int aSlot);
 };
 
-struct FUN_00cfae50_cls
+struct hkpWorldLinearCaster
 {
     int unk00;
     int unk04;
@@ -60,9 +60,10 @@ struct FUN_00cfae50_cls
 
 // Looks up a slot target, matches it via m_08, dispatches the handler from the m_20 table by code, and returns m_0c->m_04.
 // @fnv 0x00cfae50
+// src: XBOX_RETAIL_PDB 0x00cfae50
 // pdb: hkpWorldLinearCaster::addBroadPhaseHandle | hkpWorldLinearCaster.obj | retail, vtable slot, high
 // pdb params: broadPhaseHandle, castIndex
-float FUN_00cfae50_cls::InvokeSlotHandler(SlotRecord* broadPhaseHandle, int castIndex)
+float hkpWorldLinearCaster::InvokeSlotHandler(SlotRecord* broadPhaseHandle, int castIndex)
 {
     int iSlotAddr = (int)broadPhaseHandle + broadPhaseHandle->m_05;
     SlotTarget* pTarget = *(SlotTarget**)iSlotAddr;

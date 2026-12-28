@@ -14,9 +14,9 @@ struct ScriptList : ScriptPool
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddHead(unsigned int* element);
     void NiTListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddNodeHead(Node*);
 };
-// Stores the value pointed to by element into the node obtained from FUN_0049fa80 at offset 8, then passes the node to FUN_0049fa20.
+// Stores the value pointed to by element into the node obtained from NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_NewItem at offset 8, then passes the node to NiTListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddNodeHead.
 // @fnv 0x0076b660
-// src: XBOX_PDB 0x0076b660
+// src: XBOX_DEBUG_PDB 0x0076b660
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiAVObject *>::AddHead | BGSDecalManager.obj | debug, call graph, medium
 // pdb params: element
 // pdb locals: pkNode

@@ -7,6 +7,7 @@
 #include "../../include/TESWeightForm.h"
 
 // @fnv 0x0048ebc0
+// src: XBOX_DEBUG_PDB 0x0048ebc0
 // pdb: TESWeightForm::GetFormWeight | TESWeightForm.obj | debug, call graph (shared callers), high
 // pdb params: apForm, abIsHardcore
 // pdb locals: pweight, fWeightOverride, pform
@@ -91,31 +92,31 @@ struct Modifier
     void SetWeight(BaseFormComponent*);
 };
 
-extern int DAT_0101a4c4;
-void __fastcall FUN_008c6060(void* pThis);
+extern int BGSBipedModelList_vtable;
+void __fastcall ClearInstanceData(void* pThis);
 
-// Runs the BaseFormComponent constructor, installs the vtable pointer from DAT_0101a4c4, calls FUN_008c6060, and returns pThis.
+// Runs the BaseFormComponent constructor, installs the vtable pointer from BGSBipedModelList_vtable, calls ClearInstanceData, and returns pThis.
 // @fnv 0x0048eac0
 // src: XBOX_DEBUG_PDB 0x0048eac0
 // pdb: TESWeightForm::TESWeightForm | TESWeightForm.obj | debug, call graph, high
 void* __fastcall TESWeightForm_ctor(void* pThis)
 {
     ((BaseFormComponent*)pThis)->BaseFormComponent::BaseFormComponent();
-    *(int**)pThis = &DAT_0101a4c4;
-    FUN_008c6060(pThis);
+    *(int**)pThis = &BGSBipedModelList_vtable;
+    ClearInstanceData(pThis);
     return pThis;
 }
 
-extern int DAT_0101a4c4;
+extern int BGSBipedModelList_vtable;
 
 void __fastcall DestroyBaseFormComponent(void* component);
 
 // @fnv 0x0048eaf0
-// src: GUESS 0x0048eaf0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0048eaf0
 // pdb: TESWeightForm::~TESWeightForm | TESWeightForm.obj | debug, call graph, medium
-void __fastcall TESWeightForm_UpdateState_0048eaf0(void* pThis)
+void __fastcall TESWeightForm_Destruct(void* pThis)
 {
-    *reinterpret_cast<int*>(pThis) = reinterpret_cast<int>(&DAT_0101a4c4);
+    *reinterpret_cast<int*>(pThis) = reinterpret_cast<int>(&BGSBipedModelList_vtable);
     DestroyBaseFormComponent(pThis);
 }
 
@@ -123,16 +124,16 @@ class PC7d;
 extern PC7d* g_thePlayer;
 void __cdecl Interface_QueueMenuCreate(int, int, int, int, int, int);
 void __cdecl BGSOpenCloseForm_HandleActivate(int, PC7d*, int);
-struct S00517380
+struct TESObjectCONT
 {
     void TESObjectCONT_HandleOpenFinish(int, PC7d*);
 };
-// If a1 is non-zero and a2 is the player, calls FUN_00709470 with (1, a1, 0, 0, 1, 0) then FUN_0047a560(a1, a2, 0).
+// If a1 is non-zero and a2 is the player, calls QueueMenuCreate with (1, a1, 0, 0, 1, 0) then HandleActivate(a1, a2, 0).
 // @fnv 0x00517380
-// src: COMMUNITY 0x00517380
+// src: XBOX_RETAIL_PDB 0x00517380
 // pdb: TESObjectCONT::HandleOpenFinish | TESObjectCONT.obj | retail, upstream name already matches, high
 // pdb params: apItemActivated, apActionRef
-void S00517380::TESObjectCONT_HandleOpenFinish(int apItemActivated, PC7d* apActionRef)
+void TESObjectCONT::TESObjectCONT_HandleOpenFinish(int apItemActivated, PC7d* apActionRef)
 {
     if (apItemActivated != 0 && apActionRef == g_thePlayer)
     {
@@ -143,6 +144,7 @@ void S00517380::TESObjectCONT_HandleOpenFinish(int apItemActivated, PC7d* apActi
 
 // Casts the component to TESWeightForm and, if valid, sets the value to its weight via GetWeightForForm.
 // @fnv 0x0048eb10
+// src: XBOX_RETAIL_PDB 0x0048eb10
 // pdb: TESWeightForm::CopyComponent | TESWeightForm.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pCopy
@@ -160,7 +162,7 @@ struct WeightComparison : TESWeightForm
 };
 // Returns true if the other form is not a TESWeightForm or its weight differs from this form's weight.
 // @fnv 0x0048eb60
-// src: XBOX_PDB 0x0048eb60
+// src: XBOX_RETAIL_PDB 0x0048eb60
 // pdb: TESWeightForm::CompareComponent | TESWeightForm.obj | retail, upstream name already matches, high
 // pdb params: apCompareFC
 // pdb locals: pCompare

@@ -18,7 +18,7 @@ struct PixelData
     static void* operator new(unsigned int n);
     PixelData(unsigned int uiWidth, unsigned int uiHeight, const NiPixelFormat& kFormat, unsigned int uiMipmapLevels, unsigned int uiFaces) throw();
 };
-extern NiPixelFormat DAT_011aa2a0;
+extern NiPixelFormat gNiPoint3StartupSrc_011aa2a0;
 
 struct SrcData
 {
@@ -95,7 +95,7 @@ PixelData* Conv::ConvertTexture(SrcData* src)
     }
 
     PixelData* out =
-        new PixelData(src->GetWidth(), src->GetHeight(), DAT_011aa2a0, src->GetNumMipmapLevels(), src->GetFaceTotal());
+        new PixelData(src->GetWidth(), src->GetHeight(), gNiPoint3StartupSrc_011aa2a0, src->GetNumMipmapLevels(), src->GetFaceTotal());
     unsigned int mips = src->GetNumMipmapLevels();
     unsigned int faces = src->GetFaceTotal();
     {

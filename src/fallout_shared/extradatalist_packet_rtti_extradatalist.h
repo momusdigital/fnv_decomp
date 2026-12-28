@@ -22,21 +22,21 @@ class TaskQueueInterface
   public:
     static TaskQueueInterface* GetSingleton();
 };
-extern TaskQueueInterface* DAT_011df1a8;
+extern TaskQueueInterface* g_pTaskQueueInterface;
 // include/layout_support.h declares TESObjectCELL, TESDataHandler and TESObjectREFR without these members.
-struct FUN_004610d0_shell : public TESDataHandler
+struct GetExtraDataList_Class : public TESDataHandler
 {
     BSSimpleList<TESImageSpaceModifier*>* GetTESImageSpaceModifierList();
 };
-struct FUN_00555bc0_shell : public TESObjectCELL
+struct FindSeenData_Class : public TESObjectCELL
 {
     SeenData* FindSeenData();
 };
-struct FUN_00569140_shell : public TESObjectREFR
+struct GetMyLock_Class : public TESObjectREFR
 {
     LockExtraData* GetMyLock();
 };
-struct FUN_00569580_shell : public TESObjectREFR
+struct GetEmittanceSource_Class_00569580 : public TESObjectREFR
 {
     TESForm* GetOwnerForm();
 };

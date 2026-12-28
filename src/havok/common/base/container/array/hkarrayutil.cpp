@@ -40,6 +40,7 @@ struct CB1BC0Map
 
 // Grows the table if needed, probes for the key, stores key/val, and returns whether the key was newly inserted.
 // @fnv 0x00cb1bc0
+// src: XBOX_RETAIL_PDB 0x00cb1bc0
 // pdb: hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::insert | hkMap.obj | retail, call graph (shared callers), high
 // pdb params: alloc, key, val
 // pdb locals: assertBuf, ostr
@@ -77,10 +78,10 @@ struct SpawnedArray
     unsigned int m_08;
 };
 
-void __cdecl FUN_00ec44d0(int a, int b, int c);
+void __cdecl _memmove_00ec44d0(int a, int b, int c);
 
 // @fnv 0x00c908c0
-// src: HAVOK_LIB 0x00c908c0
+// src: XBOX_RETAIL_PDB 0x00c908c0
 // pdb: hkArrayUtil::_reserve | hkArrayUtil.obj | retail, upstream name already matches, high
 // pdb params: mem, array, numElem, sizeElem
 // pdb locals: reqNumBytes, assertBuf, ostr
@@ -96,7 +97,7 @@ void __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, SpawnedArray* array, i
     else
     {
         int pNewData = (int)mem->bufAlloc(iNewSize);
-        FUN_00ec44d0(pNewData, array->m_00, array->m_04 * sizeElem);
+        _memmove_00ec44d0(pNewData, array->m_00, array->m_04 * sizeElem);
         array->m_00 = pNewData;
         array->m_08 = (unsigned int)(iNewSize / sizeElem);
     }
@@ -120,6 +121,7 @@ struct AudioStream
 extern "C" void* __cdecl FNV_block_copy(void* dst, const void* src, unsigned int size);
 
 // @fnv 0x00c90940
+// src: XBOX_RETAIL_PDB 0x00c90940
 // pdb: hkArrayUtil::_reserveMore | hkArrayUtil.obj | retail, call graph, high
 // pdb params: mem, array, sizeElem
 // pdb locals: reqNumBytes, assertBuf, ostr
@@ -152,20 +154,20 @@ inline void* operator new(unsigned int, void* p)
 inline void operator delete(void*, void*)
 {}
 
-struct S_00da2bd0_Node
+struct FindOrAddCallTrace_Node
 {
     hkUlong m_uiFilterValue;
     int m_parent;
     int m_iFirstChild;
     int m_next;
 
-    S_00da2bd0_Node() : m_uiFilterValue(0), m_parent(-1), m_iFirstChild(-1), m_next(-1)
+    FindOrAddCallTrace_Node() : m_uiFilterValue(0), m_parent(-1), m_iFirstChild(-1), m_next(-1)
     {}
 };
 
-struct S_00da2bd0_CallTree
+struct FindOrAddCallTrace_CallTree
 {
-    S_00da2bd0_Node* m_data;
+    FindOrAddCallTrace_Node* m_data;
     int m_iElementCount;
     int m_iCapacityState;
     void* m_pThreadAllocator;
@@ -176,24 +178,24 @@ struct S_00da2bd0_CallTree
         if (cap < n)
         {
             int cap2 = cap * 2;
-            hkArrayUtil__reserve(alloc, this, n < cap2 ? cap2 : n, sizeof(S_00da2bd0_Node));
+            hkArrayUtil__reserve(alloc, this, n < cap2 ? cap2 : n, sizeof(FindOrAddCallTrace_Node));
         }
         int numNew = n - m_iElementCount;
-        S_00da2bd0_Node* p = m_data + m_iElementCount;
+        FindOrAddCallTrace_Node* p = m_data + m_iElementCount;
         for (int i = 0; i < numNew; ++i)
         {
-            new (p + i) S_00da2bd0_Node();
+            new (p + i) FindOrAddCallTrace_Node();
         }
         m_iElementCount = n;
     }
 
-    __forceinline S_00da2bd0_Node& AllocatePair()
+    __forceinline FindOrAddCallTrace_Node& AllocatePair()
     {
         if (m_iElementCount == (m_iCapacityState & 0x3fffffff))
         {
-            ResizeAudioStream(m_pThreadAllocator, this, sizeof(S_00da2bd0_Node));
+            ResizeAudioStream(m_pThreadAllocator, this, sizeof(FindOrAddCallTrace_Node));
         }
-        new (m_data + m_iElementCount) S_00da2bd0_Node();
+        new (m_data + m_iElementCount) FindOrAddCallTrace_Node();
         return m_data[m_iElementCount++];
     }
 
@@ -203,7 +205,7 @@ struct S_00da2bd0_CallTree
 // @fnv 0x00da2bd0
 // pdb: hkStackTracer::CallTree::insertCallStack | hkStackTracer.obj | debug, call graph, low
 // pdb params: addrs, numAddrs
-int S_00da2bd0_CallTree::FindOrAddCallTrace(const hkUlong* trace, int depth)
+int FindOrAddCallTrace_CallTree::FindOrAddCallTrace(const hkUlong* trace, int depth)
 {
     if (m_iElementCount == 0)
     {
@@ -227,7 +229,7 @@ int S_00da2bd0_CallTree::FindOrAddCallTrace(const hkUlong* trace, int depth)
         if (nextNode == -1)
         {
             nextNode = m_iElementCount;
-            S_00da2bd0_Node& node = AllocatePair();
+            FindOrAddCallTrace_Node& node = AllocatePair();
             node.m_uiFilterValue = ulAddress;
             node.m_parent = curNode;
             node.m_next = m_data[curNode].m_iFirstChild;
@@ -253,13 +255,13 @@ void __cdecl hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeE
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 extern "C" void _ReadWriteBarrier(void);
 
-struct FUN_00e108b0_cls
+struct InitializeStringBuffer_Class
 {
     char* m_pData;
     int m_len;
     unsigned int m_cap;
 
-    FUN_00e108b0_cls* InitializeStringBuffer();
+    InitializeStringBuffer_Class* InitializeStringBuffer();
 };
 
 // Initialises the string buffer (data, length, capacity), grows it to at least 0x40 if needed, appends a null terminator and returns this.
@@ -267,7 +269,7 @@ struct FUN_00e108b0_cls
 // src: GUESS 0x00e108b0 (confidence: medium)
 // pdb: hkArray<hkMonitorStreamAnalyzer::Node *,hkContainerHeapAllocator>::reserveExactly | hkMonitorStreamAnalyzer.obj | debug, object-file run extension, low
 // pdb params: size
-FUN_00e108b0_cls* FUN_00e108b0_cls::InitializeStringBuffer()
+InitializeStringBuffer_Class* InitializeStringBuffer_Class::InitializeStringBuffer()
 {
     m_pData = 0;
     m_len = 0;
@@ -303,21 +305,21 @@ FUN_00e108b0_cls* FUN_00e108b0_cls::InitializeStringBuffer()
 extern __declspec(thread) int g_tlsMemContext;
 
 // local form of hkVector4: 0x00c70de0 needs the trivial copy/default form and reference-returning assignment (shared form: 1042 bytes, exe: 828).
-struct __declspec(align(16)) ArrayVectorLocal_00c70de0
+struct __declspec(align(16)) MakeConvex_ArrayVectorLocal
 {
     char storage[16];
     __forceinline float& component(unsigned i)
     {
         return reinterpret_cast<float*>(storage)[i];
     }
-    __forceinline ArrayVectorLocal_00c70de0& operator=(const ArrayVectorLocal_00c70de0& other)
+    __forceinline MakeConvex_ArrayVectorLocal& operator=(const MakeConvex_ArrayVectorLocal& other)
     {
         *reinterpret_cast<__m128*>(storage) = *reinterpret_cast<const __m128*>(other.storage);
         return *this;
     }
 };
 
-struct S00c70de0_Router
+struct MakeConvex_Router
 {
     int unk00;
     int unk04;
@@ -330,37 +332,37 @@ struct S00c70de0_Router
     }
 };
 
-S00c70de0_Router* __cdecl S00c70de0_getInstance();
+MakeConvex_Router* __cdecl MakeConvex_getInstance();
 
 int __cdecl CreateFromSource(void* arr);
 
-extern "C" float DAT_01267bcc;
-extern "C" double DAT_0101ffa0;
-extern "C" double DAT_01011588;
-extern "C" float DAT_011b0154[];
-extern "C" float DAT_011b0174[];
+extern "C" float GAME_TO_HAVOK_SCALE_01267bcc;
+extern "C" double g_thresholdA;
+extern "C" double kDouble_0p5_01011588;
+extern "C" float kConvexRingCosTable[];
+extern "C" float kConvexRingSinTable[];
 
-struct S00c70de0_Guard
+struct MakeConvex_Guard
 {
     int m_oldContext;
-    __forceinline S00c70de0_Guard(int newContext)
+    __forceinline MakeConvex_Guard(int newContext)
     {
         m_oldContext = g_tlsMemContext;
         g_tlsMemContext = newContext;
     }
-    __forceinline ~S00c70de0_Guard()
+    __forceinline ~MakeConvex_Guard()
     {
         g_tlsMemContext = m_oldContext;
     }
 };
 
-struct S00c70de0_ArrayLocalForm
+struct MakeConvex_ArrayLocalForm
 { // local form of hkArray: 0x00c70de0 needs the original inline/out-of-line helper split; shared replacement changes bytes.
-    ArrayVectorLocal_00c70de0* m_data;
+    MakeConvex_ArrayVectorLocal* m_data;
     int m_iElementCount;
     int m_iCapacityState;
 
-    __forceinline S00c70de0_ArrayLocalForm()
+    __forceinline MakeConvex_ArrayLocalForm()
     {
         m_data = 0;
         m_iElementCount = 0;
@@ -378,26 +380,26 @@ struct S00c70de0_ArrayLocalForm
         {
             int cap2 = cap * 2;
             int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil__reserve(&a, this, newSize, sizeof(ArrayVectorLocal_00c70de0));
+            hkArrayUtil__reserve(&a, this, newSize, sizeof(MakeConvex_ArrayVectorLocal));
         }
     }
     __forceinline void reserve(int n)
     {
-        GrowArrayCapacity(S00c70de0_getInstance()->heap(), n);
+        GrowArrayCapacity(MakeConvex_getInstance()->heap(), n);
     }
 
-    __forceinline void _pushBack(hkMemoryAllocator& a, const ArrayVectorLocal_00c70de0& val)
+    __forceinline void _pushBack(hkMemoryAllocator& a, const MakeConvex_ArrayVectorLocal& val)
     {
         if (m_iElementCount == getCapacity())
         {
-            ResizeAudioStream(&a, this, sizeof(ArrayVectorLocal_00c70de0));
+            ResizeAudioStream(&a, this, sizeof(MakeConvex_ArrayVectorLocal));
         }
         m_data[m_iElementCount] = val;
         m_iElementCount++;
     }
-    __forceinline void AddBack(const ArrayVectorLocal_00c70de0& val)
+    __forceinline void AddBack(const MakeConvex_ArrayVectorLocal& val)
     {
-        _pushBack(S00c70de0_getInstance()->heap(), val);
+        _pushBack(MakeConvex_getInstance()->heap(), val);
     }
 
     __forceinline void _clearAndDeallocate(hkMemoryAllocator& a)
@@ -405,42 +407,42 @@ struct S00c70de0_ArrayLocalForm
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
         {
-            a.bufFree(m_data, getCapacity() * sizeof(ArrayVectorLocal_00c70de0));
+            a.bufFree(m_data, getCapacity() * sizeof(MakeConvex_ArrayVectorLocal));
         }
     }
-    __forceinline ~S00c70de0_ArrayLocalForm()
+    __forceinline ~MakeConvex_ArrayLocalForm()
     {
-        _clearAndDeallocate(S00c70de0_getInstance()->heap());
+        _clearAndDeallocate(MakeConvex_getInstance()->heap());
     }
 };
 
 // Builds 18 vertices using scaled start coordinates, end z, radius, and height, then passes them to CreateFromSource.
 // @fnv 0x00c70de0
-// src: XBOX_PDB 0x00c70de0
+// src: XBOX_RETAIL_PDB 0x00c70de0
 // pdb: MakeConvex | bhkCharacterController.obj | retail, upstream name already matches, high
 // pdb params: arTop, arBottom, afRadius, afStepHeight
 // pdb locals: I, pnt, fstep, tempMemContext, temp, hullA, ps, frad
 int __cdecl MakeConvex(float* arTop, float* arBottom, float afRadius, float afStepHeight)
 {
-    S00c70de0_Guard memGuard(16);
-    float fScaledRadius = afRadius * DAT_01267bcc;
-    S00c70de0_ArrayLocalForm mesh;
+    MakeConvex_Guard memGuard(16);
+    float fScaledRadius = afRadius * GAME_TO_HAVOK_SCALE_01267bcc;
+    MakeConvex_ArrayLocalForm mesh;
     mesh.reserve(18);
 
-    ArrayVectorLocal_00c70de0 vertex;
-    ArrayVectorLocal_00c70de0 ringVertex;
-    vertex.component(0) = arBottom[0] * DAT_01267bcc;
-    vertex.component(1) = arBottom[1] * DAT_01267bcc;
-    vertex.component(2) = arBottom[2] * DAT_01267bcc;
+    MakeConvex_ArrayVectorLocal vertex;
+    MakeConvex_ArrayVectorLocal ringVertex;
+    vertex.component(0) = arBottom[0] * GAME_TO_HAVOK_SCALE_01267bcc;
+    vertex.component(1) = arBottom[1] * GAME_TO_HAVOK_SCALE_01267bcc;
+    vertex.component(2) = arBottom[2] * GAME_TO_HAVOK_SCALE_01267bcc;
     vertex.component(3) = 0.0f;
     vertex.component(2) -= fScaledRadius;
     {
-        hkMemoryAllocator& a = S00c70de0_getInstance()->heap();
+        hkMemoryAllocator& a = MakeConvex_getInstance()->heap();
         if (mesh.m_iElementCount == mesh.getCapacity())
         {
-            ResizeAudioStream(&a, &mesh, sizeof(ArrayVectorLocal_00c70de0));
+            ResizeAudioStream(&a, &mesh, sizeof(MakeConvex_ArrayVectorLocal));
         }
-        double fTopZ = afStepHeight + DAT_0101ffa0 + vertex.component(2);
+        double fTopZ = afStepHeight + g_thresholdA + vertex.component(2);
         mesh.m_data[mesh.m_iElementCount] = vertex;
         mesh.m_iElementCount++;
         vertex.component(2) = (float)fTopZ;
@@ -448,24 +450,24 @@ int __cdecl MakeConvex(float* arTop, float* arBottom, float afRadius, float afSt
     for (unsigned int i = 0; i < 8; ++i)
     {
         ringVertex = vertex;
-        ringVertex.component(0) += fScaledRadius * DAT_011b0154[i];
-        ringVertex.component(1) += fScaledRadius * DAT_011b0174[i];
+        ringVertex.component(0) += fScaledRadius * kConvexRingCosTable[i];
+        ringVertex.component(1) += fScaledRadius * kConvexRingSinTable[i];
         mesh.AddBack(ringVertex);
     }
 
-    vertex.component(0) = arTop[0] * DAT_01267bcc;
-    vertex.component(1) = arTop[1] * DAT_01267bcc;
-    vertex.component(2) = arTop[2] * DAT_01267bcc;
+    vertex.component(0) = arTop[0] * GAME_TO_HAVOK_SCALE_01267bcc;
+    vertex.component(1) = arTop[1] * GAME_TO_HAVOK_SCALE_01267bcc;
+    vertex.component(2) = arTop[2] * GAME_TO_HAVOK_SCALE_01267bcc;
     vertex.component(3) = 0.0f;
 
-    double halfRadius = fScaledRadius * DAT_01011588;
+    double halfRadius = fScaledRadius * kDouble_0p5_01011588;
     vertex.component(2) += halfRadius;
 
     for (unsigned int i = 0; i < 8; ++i)
     {
         ringVertex = vertex;
-        ringVertex.component(0) = fScaledRadius * DAT_011b0154[i];
-        ringVertex.component(1) = fScaledRadius * DAT_011b0174[i];
+        ringVertex.component(0) = fScaledRadius * kConvexRingCosTable[i];
+        ringVertex.component(1) = fScaledRadius * kConvexRingSinTable[i];
         mesh.AddBack(ringVertex);
     }
     vertex.component(2) += halfRadius;
@@ -474,7 +476,7 @@ int __cdecl MakeConvex(float* arTop, float* arBottom, float afRadius, float afSt
     return CreateFromSource(&mesh);
 }
 
-namespace fnv_00c909d0 {
+namespace fnv_reduce {
 struct hkArrayVoid
 {
     void* m_data;
@@ -486,7 +488,7 @@ extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 
 // Reallocates an hkArrayVoid buffer to requestedCapacity, reusing inplaceMem when provided, otherwise calling BufRealloc on the allocator.
 // @fnv 0x00c909d0
-// src: HAVOK_LIB 0x00c909d0
+// src: XBOX_RETAIL_PDB 0x00c909d0
 // pdb: hkArrayUtil::_reduce | hkArrayUtil.obj | retail, upstream name already matches, high
 // pdb params: mem, array, sizeElem, inplaceMem, requestedCapacity
 // pdb locals: assertBuf, ostr, reqNumBytes
@@ -508,7 +510,7 @@ void __cdecl hkArrayUtil__reduce(hkMemoryAllocator& mem, void* array, int sizeEl
         arr.m_iCapacityState = iRequestedBytes / sizeElem;
     }
 }
-}  // namespace fnv_00c909d0
+}  // namespace fnv_reduce
 
 // Adapted from another contributor's verified-close draft (chk_8b483addbe354a1f8074),
 // merged onto the current pack unit (real __m128 from <xmmintrin.h>).
@@ -640,14 +642,14 @@ __declspec(noinline) MeshBool __cdecl CheckDuplicateValues(const MeshTriangle& t
     return MeshBool(tri.a == tri.b || tri.a == tri.c || tri.b == tri.c);
 }
 
-void __cdecl hkMemoryRouter_getInstance_ProcessEntries_00da0f10(ScriptProgram*, MeshArray<MeshVertex>*, MeshArray<int>*, float);
+void __cdecl WeldVerticesWithinTolerance(ScriptProgram*, MeshArray<MeshVertex>*, MeshArray<int>*, float);
 
 // @fnv 0x00da12b0
-// src: GUESS 0x00da12b0 (confidence: low)
+// src: GUESS 0x00da12b0 (confidence: medium)
 // pdb: hkGeometryUtils::weldVertices | hkGeometryUtils.obj | retail, object-file run extension, low
 // pdb params: meshGeometry, threshold, keepVertexOrder, vertexRemapOut, triangleRemapOut
 // pdb locals: originalNumTriangles, uniqueVerts, extraMap, orderedVerts
-void __cdecl hkMemoryAllocator_ProcessEntries_00da12b0(ScriptProgram* mesh, float tolerance, bool unique, MeshArray<int>* vertexMap,
+void __cdecl WeldMeshGeometry(ScriptProgram* mesh, float tolerance, bool unique, MeshArray<int>* vertexMap,
                           MeshArray<int>* triangleMap)
 {
 
@@ -657,7 +659,7 @@ void __cdecl hkMemoryAllocator_ProcessEntries_00da12b0(ScriptProgram* mesh, floa
 
     MeshArray<MeshVertex> vertices = {0, 0, 0x80000000};
 
-    hkMemoryRouter_getInstance_ProcessEntries_00da0f10(mesh, &vertices, vertexMap, tolerance);
+    WeldVerticesWithinTolerance(mesh, &vertices, vertexMap, tolerance);
 
     if (unique)
     {

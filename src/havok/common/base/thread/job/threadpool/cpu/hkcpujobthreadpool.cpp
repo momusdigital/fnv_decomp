@@ -21,6 +21,7 @@ struct hkCpuJobThreadPoolCinfo
 };
 
 // @fnv 0x00d2d380
+// src: GUESS 0x00d2d380 (confidence: high)
 hkCpuJobThreadPoolCinfo::hkCpuJobThreadPoolCinfo()
 {
     m_numThreads = 1;
@@ -49,12 +50,12 @@ class hkThread
 // src/havok/common/base/thread/job/threadpool/cpu/hkcpujobthreadpool.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/thread/job/threadpool/cpu/hkcpujobthreadpool.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00d2ced0
+struct PerformVoidOperation_Class
 {
     void PerformVoidOperation();
 };
 // @fnv 0x00d2ced0
-void FUN_00d2ced0::PerformVoidOperation()
+void PerformVoidOperation_Class::PerformVoidOperation()
 {
     int i = 0;
     if (*(int*)((char*)this + 0x130) > i)
@@ -70,7 +71,7 @@ void FUN_00d2ced0::PerformVoidOperation()
     }
 }
 
-struct FUN_00d2d330_shell
+struct setNumThreads_Class
 {
     void hkCpuJobThreadPool_addThread();
     void hkCpuJobThreadPool_removeThread();
@@ -78,10 +79,10 @@ struct FUN_00d2d330_shell
 };
 
 // @fnv 0x00d2d330
-// src: HAVOK_LIB 0x00d2d330
+// src: XBOX_RETAIL_PDB 0x00d2d330
 // pdb: hkCpuJobThreadPool::setNumThreads | hkCpuJobThreadPool.obj | retail, upstream name already matches, high
 // pdb params: numThreads
-void FUN_00d2d330_shell::hkCpuJobThreadPool_setNumThreads(int numThreads)
+void setNumThreads_Class::hkCpuJobThreadPool_setNumThreads(int numThreads)
 {
     if (numThreads > 6)
         numThreads = 6;
@@ -91,7 +92,7 @@ void FUN_00d2d330_shell::hkCpuJobThreadPool_setNumThreads(int numThreads)
         hkCpuJobThreadPool_removeThread();
 }
 
-struct FUN_00d2ce30_shell
+struct hkCpuJobThreadPool_isProcessing_Class
 {
     unsigned char m_ucValue;
     bool hkCpuJobThreadPool_isProcessing();
@@ -99,12 +100,12 @@ struct FUN_00d2ce30_shell
 
 // @fnv 0x00d2ce30
 // src: HAVOK_LIB 0x00d2ce30
-bool FUN_00d2ce30_shell::hkCpuJobThreadPool_isProcessing()
+bool hkCpuJobThreadPool_isProcessing_Class::hkCpuJobThreadPool_isProcessing()
 {
     return ((unsigned char*)this)[0x13c] != 0;
 }
 
-struct FUN_00d2ce90_class
+struct waitForCompletion_Class
 {
     unsigned char padding_000[0x12c];
     void* m_uiFilterValue;
@@ -118,9 +119,9 @@ struct FUN_00d2ce90_class
 int __fastcall hkSemaphore_acquire(void*);
 
 // @fnv 0x00d2ce90
-// src: HAVOK_LIB 0x00d2ce90
+// src: XBOX_RETAIL_PDB 0x00d2ce90
 // pdb: hkCpuJobThreadPool::waitForCompletion | hkCpuJobThreadPool.obj | retail, upstream name already matches, high
-void FUN_00d2ce90_class::hkCpuJobThreadPool_waitForCompletion()
+void waitForCompletion_Class::hkCpuJobThreadPool_waitForCompletion()
 {
     if (m_running)
     {
@@ -133,56 +134,56 @@ void FUN_00d2ce90_class::hkCpuJobThreadPool_waitForCompletion()
     }
 }
 
-struct FUN_00d2ce40_cls
+struct hkCpuJobThreadPool_getNumThreads_Class
 {
     int hkCpuJobThreadPool_getNumThreads();
 };
 
 // @fnv 0x00d2ce40
 // src: COMMUNITY 0x00d2ce40
-int FUN_00d2ce40_cls::hkCpuJobThreadPool_getNumThreads()
+int hkCpuJobThreadPool_getNumThreads_Class::hkCpuJobThreadPool_getNumThreads()
 {
     return *(int*)((char*)this + 0x130);
 }
 
-class FUN_00d2cf00
+class DestroyCpuJobThreadPool_Class
 {
   public:
-    ~FUN_00d2cf00() throw();
+    ~DestroyCpuJobThreadPool_Class() throw();
 };
 
-class hkMemoryAllocatorXd2d3b0
+class DestroyIfFlagged_hkMemoryAllocatorX
 {
   public:
-    virtual ~hkMemoryAllocatorXd2d3b0() throw();
+    virtual ~DestroyIfFlagged_hkMemoryAllocatorX() throw();
     virtual void* AllocateMemoryBlock(int iNumBytes) throw();
     virtual void ReleaseBlock(void* p, int iNumBytes) throw();
 };
 
-struct hkMemoryRouterXd2d3b0
+struct DestroyIfFlagged_hkMemoryRouterX
 {
     int m_00;
     int m_04;
     int m_08;
     int m_0c;
-    hkMemoryAllocatorXd2d3b0* m_pStreamAllocator;
+    DestroyIfFlagged_hkMemoryAllocatorX* m_pStreamAllocator;
 
-    hkMemoryAllocatorXd2d3b0& heap()
+    DestroyIfFlagged_hkMemoryAllocatorX& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-extern "C" hkMemoryRouterXd2d3b0& __cdecl hkMemoryRouter_getInstance() throw();
+extern "C" DestroyIfFlagged_hkMemoryRouterX& __cdecl hkMemoryRouter_getInstance() throw();
 
-class hkObjd2d3b0 : public FUN_00d2cf00
+class DestroyIfFlagged_hkObj : public DestroyCpuJobThreadPool_Class
 {
   public:
-    hkObjd2d3b0* DestroyIfFlagged(unsigned int uiFlags) throw();
+    DestroyIfFlagged_hkObj* DestroyIfFlagged(unsigned int uiFlags) throw();
 
     static void operator delete(void* p) throw()
     {
-        hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<hkObjd2d3b0*>(p)->GetAllocationSize());
+        hkMemoryRouter_getInstance().heap().ReleaseBlock(p, static_cast<DestroyIfFlagged_hkObj*>(p)->GetAllocationSize());
     }
     int GetAllocationSize() const
     {
@@ -193,18 +194,18 @@ class hkObjd2d3b0 : public FUN_00d2cf00
 // Runs the base destructor and, when bit 0 of uiFlags is set, frees the object via operator delete; returns this.
 // @fnv 0x00d2d3b0
 // pdb: hkCpuJobThreadPool::`scalar deleting destructor' | hkCpuJobThreadPool.obj | retail, vtable slot, high
-hkObjd2d3b0* hkObjd2d3b0::DestroyIfFlagged(unsigned int uiFlags) throw()
+DestroyIfFlagged_hkObj* DestroyIfFlagged_hkObj::DestroyIfFlagged(unsigned int uiFlags) throw()
 {
-    this->FUN_00d2cf00::~FUN_00d2cf00();
+    this->DestroyCpuJobThreadPool_Class::~DestroyCpuJobThreadPool_Class();
     if (uiFlags & 1)
-        hkObjd2d3b0::operator delete(this);
+        DestroyIfFlagged_hkObj::operator delete(this);
     return this;
 }
 
 class ElemD2CD
 {
   public:
-    void FUN_00d04390(int flag);
+    void wait_Class(int flag);
     int unk00[12];
 };
 
@@ -223,9 +224,9 @@ class OwnerD2CD
     void hkCpuJobThreadPool_processAllJobs(int queue, int firstJobType_unused);
 };
 
-// Stores value in m_128, sets m_13C to true, and calls FUN_00d04390(1) on each element up to m_iCapacityFlags.
+// Stores value in m_128, sets m_13C to true, and calls wait_Class(1) on each element up to m_iCapacityFlags.
 // @fnv 0x00d2cde0
-// src: HAVOK_LIB 0x00d2cde0
+// src: XBOX_RETAIL_PDB 0x00d2cde0
 // pdb: hkCpuJobThreadPool::processAllJobs | hkCpuJobThreadPool.obj | retail, upstream name already matches, high
 // pdb params: queue, firstJobType_unused
 // pdb locals: assertBuf, ostr
@@ -234,17 +235,17 @@ void OwnerD2CD::hkCpuJobThreadPool_processAllJobs(int queue, int firstJobType_un
     m_128 = queue;
     m_13C = true;
     for (int i = m_iCapacityFlags - 1; i >= 0; i--)
-        m_pElements[i].FUN_00d04390(1);
+        m_pElements[i].wait_Class(1);
 }
 
-extern char DAT_010ce774;
-extern char DAT_0102e388;
+extern char hkCpuJobThreadPool_vtable;
+extern char hkBaseObject_vtable;
 void hkReferencedObject_setLockMode(int);
 
 struct EventObjD2C
 {
-    void ForwardCall_00d04370();
-    void FUN_00d04390(int);
+    void CloseSemaphoreHandle();
+    void wait_Class(int);
 };
 
 struct ThreadObjD2C
@@ -262,7 +263,7 @@ struct ThreadObjD2C
     int unk24;
     int unk28;
     EventObjD2C m_pTail;
-    void hkThread_stopThread_ForwardCall_00d87a70();
+    void StopThread();
 };
 
 struct VBaseD2C
@@ -282,27 +283,27 @@ struct ClsD2C : VBaseD2C, ArrBaseD2C
 {
     int m_uiItemCount;
     void hkCpuJobThreadPool_waitForCompletion();
-    void ProcessEntries_00d2cf00();
+    void DestroyCpuJobThreadPool();
 };
 
 // @fnv 0x00d2cf00
-// src: GUESS 0x00d2cf00 (confidence: low)
+// src: GUESS 0x00d2cf00 (confidence: high)
 // pdb: hkCpuJobThreadPool::~hkCpuJobThreadPool | hkCpuJobThreadPool.obj | retail, object-file run extension, low
-void ClsD2C::ProcessEntries_00d2cf00()
+void ClsD2C::DestroyCpuJobThreadPool()
 {
-    *(void**)this = (void*)&DAT_010ce774;
+    *(void**)this = (void*)&hkCpuJobThreadPool_vtable;
     hkCpuJobThreadPool_waitForCompletion();
     for (int i = 0; i < m_uiItemCount; ++i)
     {
         ArrBaseD2C::m_threads[i].m_ucState = 1;
-        ArrBaseD2C::m_threads[i].m_evt.FUN_00d04390(1);
+        ArrBaseD2C::m_threads[i].m_evt.wait_Class(1);
     }
     for (int j = 0; j < m_uiItemCount; ++j)
     {
         hkSemaphore_acquire(&ArrBaseD2C::m_threads[5].m_pTail);
     }
     hkReferencedObject_setLockMode(0);
-    ArrBaseD2C::m_threads[5].m_pTail.ForwardCall_00d04370();
+    ArrBaseD2C::m_threads[5].m_pTail.CloseSemaphoreHandle();
     int k = 5;
     ArrBaseD2C* ab = static_cast<ArrBaseD2C*>(this);
     ThreadObjD2C(*arr)[6] = &ab->m_threads;
@@ -310,29 +311,29 @@ void ClsD2C::ProcessEntries_00d2cf00()
     do
     {
         --th;
-        th->m_evt.ForwardCall_00d04370();
-        th->hkThread_stopThread_ForwardCall_00d87a70();
+        th->m_evt.CloseSemaphoreHandle();
+        th->StopThread();
     } while (--k >= 0);
-    *(void**)this = (void*)&DAT_0102e388;
+    *(void**)this = (void*)&hkBaseObject_vtable;
 }
 
-namespace fnv_00d2d110 {
+namespace fnv_hkCpuJobThreadPool {
 extern "C" void __cdecl hkReferencedObject_setLockMode(int iLockMode);
 void* __cdecl hkWorkerThreadFunc(void* v);
 
-class FUN_00d2cd80
+class ConstructSemaphoreOwner_Class
 {
   public:
     int m_00;
     int m_04;
     // Havok shared-data initialization does not throw.
-    FUN_00d2cd80() throw();
+    ConstructSemaphoreOwner_Class() throw();
 };
 
-class FUN_00d2cda0
+class ConstructWorkerThreadData_Class
 {
   public:
-    FUN_00d2cd80* m_sharedData;
+    ConstructSemaphoreOwner_Class* m_sharedData;
     int m_04;
     hkThread m_iThreadHandle;
     int m_uiThreadId;
@@ -344,14 +345,14 @@ class FUN_00d2cda0
     char* m_pOffset2C;
 
     // Havok worker-data initialization does not throw.
-    FUN_00d2cda0() throw();
+    ConstructWorkerThreadData_Class() throw();
 };
 
-class FUN_00d2d110 : public hkReferencedObject
+class hkCpuJobThreadPool_View : public hkReferencedObject
 {
   public:
-    FUN_00d2cda0 m_kThreadData[6];
-    FUN_00d2cd80 m_kSharedData;
+    ConstructWorkerThreadData_Class m_kThreadData[6];
+    ConstructSemaphoreOwner_Class m_kSharedData;
     int m_iHardwareInfoValue;
     int m_iStackSize;
     int m_iThirdValue;
@@ -359,15 +360,16 @@ class FUN_00d2d110 : public hkReferencedObject
     const char* m_pName;
     int m_iTimerBufferPerThreadAllocation;
 
-    FUN_00d2d110(const hkCpuJobThreadPoolCinfo& ci);
+    hkCpuJobThreadPool_View(const hkCpuJobThreadPoolCinfo& ci);
 };
 
 // Initializes the thread pool by copying config, capping thread count, and spawning worker threads with hardware-affinity assignment.
 // @fnv 0x00d2d110
+// src: XBOX_RETAIL_PDB 0x00d2d110
 // pdb: hkCpuJobThreadPool::hkCpuJobThreadPool | hkCpuJobThreadPool.obj | retail, object-file gap fill, high
 // pdb params: ci
 // pdb locals: assertBuf, ostr
-FUN_00d2d110::FUN_00d2d110(const hkCpuJobThreadPoolCinfo& ci)
+hkCpuJobThreadPool_View::hkCpuJobThreadPool_View(const hkCpuJobThreadPoolCinfo& ci)
 {
     m_bFlag = false;
     m_pName = ci.m_threadName;
@@ -385,7 +387,7 @@ FUN_00d2d110::FUN_00d2d110(const hkCpuJobThreadPoolCinfo& ci)
 
     for (int i = 0; i < iNumThreads; i++)
     {
-        FUN_00d2cda0& kData = m_kThreadData[i];
+        ConstructWorkerThreadData_Class& kData = m_kThreadData[i];
         kData.m_sharedData = &m_kSharedData;
         int iThreadId = i + 1;
         kData.m_uiThreadId = iThreadId;
@@ -401,7 +403,7 @@ FUN_00d2d110::FUN_00d2d110(const hkCpuJobThreadPoolCinfo& ci)
     }
     hkReferencedObject_setLockMode(1);
 }
-}  // namespace fnv_00d2d110
+}  // namespace fnv_hkCpuJobThreadPool
 
 #include <xmmintrin.h>
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long dwTlsIndex, void* lpTlsValue);
@@ -418,7 +420,7 @@ struct hkThreadLocalD2
     }
     unsigned long m_slot;
 };
-extern hkThreadLocalD2 DAT_012687c8;
+extern hkThreadLocalD2 g_dwTlsIndex_012687c8;
 
 struct hkMonitorStreamD2
 {
@@ -441,7 +443,7 @@ struct hkMonitorTlsD2
     }
     unsigned long m_slot;
 };
-extern hkMonitorTlsD2 DAT_0126835c;
+extern hkMonitorTlsD2 g_pMonitorStream_0126835c;
 void __cdecl hkMonitorStream_resize(hkMonitorStreamD2* pStream, int iSize);
 void __cdecl hkMonitorStream_reset(hkMonitorStreamD2* pStream);
 
@@ -483,7 +485,7 @@ void __cdecl hkBaseSystem_quitThread();
 
 struct hkSemaphoreD2
 {
-    void FUN_00d04390(int count);
+    void wait_Class(int count);
     void* m_pCompletionSemaphore;
 };
 int __fastcall hkSemaphore_acquire(void*);
@@ -531,7 +533,7 @@ void* __cdecl hkWorkerThreadFunc(void* v)
     hkCpuThreadDataD2& threadData = *static_cast<hkCpuThreadDataD2*>(v);
     SharedJobQueueData* threadPool = threadData.m_threadPool;
 
-    DAT_012687c8.setData(threadData.m_threadNumber);
+    g_dwTlsIndex_012687c8.setData(threadData.m_threadNumber);
     _mm_setcsr(_mm_getcsr() | 0x8000);
     SetThreadIdealProcessor(GetCurrentThread(), threadData.m_iOffset1C);
 
@@ -541,30 +543,30 @@ void* __cdecl hkWorkerThreadFunc(void* v)
 
     if (threadPool->m_iThreadPriority > 0)
     {
-        hkMonitorStreamD2* pStream = DAT_0126835c.getData();
+        hkMonitorStreamD2* pStream = g_pMonitorStream_0126835c.getData();
         hkMonitorStream_resize(pStream, threadPool->m_iThreadPriority);
     }
-    threadData.m_pOffset28 = DAT_0126835c.getData()->GetStreamStart();
-    threadData.m_pOffset2C = DAT_0126835c.getData()->GetStreamEnd();
+    threadData.m_pOffset28 = g_pMonitorStream_0126835c.getData()->GetStreamStart();
+    threadData.m_pOffset2C = g_pMonitorStream_0126835c.getData()->GetStreamEnd();
 
     hkSemaphore_acquire(&threadData.m_pCompletionSemaphore);
     while (!threadData.m_ucState)
     {
         if (threadData.m_bOffset21)
         {
-            hkMonitorStream_reset(DAT_0126835c.getData());
-            threadData.m_pOffset2C = DAT_0126835c.getData()->GetStreamEnd();
+            hkMonitorStream_reset(g_pMonitorStream_0126835c.getData());
+            threadData.m_pOffset2C = g_pMonitorStream_0126835c.getData()->GetStreamEnd();
             threadData.m_bOffset21 = false;
         }
         threadPool->m_kQueues->hkJobQueue_processAllJobs();
-        threadData.m_pOffset2C = DAT_0126835c.getData()->GetStreamEnd();
-        threadPool->m_kWorkerSemaphore.FUN_00d04390(1);
+        threadData.m_pOffset2C = g_pMonitorStream_0126835c.getData()->GetStreamEnd();
+        threadPool->m_kWorkerSemaphore.wait_Class(1);
         hkSemaphore_acquire(&threadData.m_pCompletionSemaphore);
     }
 
     hkBaseSystem_quitThread();
     hkMemorySystem_getInstance()->ThreadQuit(memoryRouter, hkMemorySystemFlagsD2(3));
-    threadPool->m_kWorkerSemaphore.FUN_00d04390(1);
+    threadPool->m_kWorkerSemaphore.wait_Class(1);
     return 0;
 }
 
@@ -579,7 +581,7 @@ struct MonitorStreamRange
 
 typedef hkArrayBase<MonitorStreamRange> MonitorStreamRanges;
 
-struct Record_d2d2c0
+struct hkCpuJobThreadPool_Record
 {
     int m_kPointA;
     int m_kPointB;
@@ -595,7 +597,7 @@ struct Record_d2d2c0
     int unk2C;
 };
 
-struct Owner_d2d2c0
+struct hkCpuJobThreadPool_Owner
 {
     int unk00;
     int unk04;
@@ -609,7 +611,7 @@ struct Owner_d2d2c0
     int unk24;
     int unk28;
     int unk2C;
-    Record_d2d2c0 m_records[5];
+    hkCpuJobThreadPool_Record m_records[5];
     int unk120;
     int unk124;
     int unk128;
@@ -620,10 +622,10 @@ struct Owner_d2d2c0
 };
 
 // @fnv 0x00d2d2c0
-// src: HAVOK_LIB 0x00d2d2c0
+// src: XBOX_RETAIL_PDB 0x00d2d2c0
 // pdb: hkCpuJobThreadPool::appendTimerData | hkCpuJobThreadPool.obj | retail, upstream name already matches, high
 // pdb params: timerDataOut, alloc
-void Owner_d2d2c0::hkCpuJobThreadPool_appendTimerData(MonitorStreamRanges* timerDataOut, void* alloc)
+void hkCpuJobThreadPool_Owner::hkCpuJobThreadPool_appendTimerData(MonitorStreamRanges* timerDataOut, void* alloc)
 {
     int index = 0;
     if (m_uiItemCount > 0)
@@ -647,7 +649,7 @@ void Owner_d2d2c0::hkCpuJobThreadPool_appendTimerData(MonitorStreamRanges* timer
     }
 }
 
-namespace fnv_00d2d240 {
+namespace fnv_addThread {
 void* __cdecl hkWorkerThreadFunc(void* v);
 
 struct hkWorkerThreadPoolBaseD2D
@@ -713,7 +715,7 @@ void hkCpuJobThreadPool::addThread()
 
     m_iHardwareInfoValue++;
 }
-}  // namespace fnv_00d2d240
+}  // namespace fnv_addThread
 
 struct WorkerThreadHandleD2
 {
@@ -747,9 +749,9 @@ struct WorkerThreadPoolViewD2
     void hkCpuJobThreadPool_removeThread();
 };
 
-// Decrements the shared counter, sets the selected worker state to true, calls its semaphore method, calls FUN_00d04380, and closes its thread handle.
+// Decrements the shared counter, sets the selected worker state to true, calls its semaphore method, calls acquire, and closes its thread handle.
 // @fnv 0x00d2ce50
-// src: HAVOK_LIB 0x00d2ce50
+// src: XBOX_RETAIL_PDB 0x00d2ce50
 // pdb: hkCpuJobThreadPool::removeThread | hkCpuJobThreadPool.obj | retail, upstream name already matches, high
 // pdb locals: assertBuf, ostr
 void WorkerThreadPoolViewD2::hkCpuJobThreadPool_removeThread()
@@ -758,7 +760,7 @@ void WorkerThreadPoolViewD2::hkCpuJobThreadPool_removeThread()
     --pool->m_sharedData.m_iHardwareInfoValue;
     WorkerThreadRecordD2& worker = pool->m_workers[pool->m_sharedData.m_iHardwareInfoValue];
     worker.m_ucState = true;
-    worker.m_pCompletionSemaphore.FUN_00d04390(1);
+    worker.m_pCompletionSemaphore.wait_Class(1);
     hkSemaphore_acquire(&pool->m_sharedData.m_kWorkerSemaphore);
     worker.m_iThreadHandle.hkThread_stopThread();
 }

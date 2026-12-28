@@ -100,5 +100,5 @@ public:
     NiPoint3 Coord(SearchReference*);
     bool AcquireRadius(SearchReference*, float&);
     void* DestroyIfFlagged(unsigned int flags);
-    void* FUN_009f67b0();
+    void* SearchPackage_Destruct();
 };

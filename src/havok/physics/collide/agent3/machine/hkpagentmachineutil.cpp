@@ -3,7 +3,7 @@
 // src/havok/physics/collide/agent3/machine/hkpagentmachineutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/hkpagentmachineutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00c91180_Class
+struct IncrementCounter_Class
 {
     void __thiscall IncrementCounter();
     void __thiscall hkpWorld_unlock();
@@ -12,18 +12,18 @@ struct FUN_00c91180_Class
 };
 
 void __cdecl hkpWorldMemoryUtil_watchHeapMemory(void* p);
-struct FUN_00d022b0_Class
+struct hkpMultiThreadedSimulation
 {
     void __thiscall hkpMultiThreadedSimulation_stepBeginSt(void* jobQueue, float physicsDeltaTime);
 };
 
-// If the field at offset 0x50 is set, calls IncrementCounter, FUN_00d01d20 and FUN_00c91190 on self, then forwards a and c to the object at offset 8.
+// If the field at offset 0x50 is set, calls IncrementCounter, watchHeapMemory and hkpWorld_unlock on self, then forwards a and c to the object at offset 8.
 // @fnv 0x00c92d70
-// src: HAVOK_LIB 0x00c92d70
+// src: XBOX_RETAIL_PDB 0x00c92d70
 // pdb: hkpWorld::initMtStep | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: jobQueue, physicsDeltaTime
 // pdb locals: assertBuf, ostr
-void __fastcall hkpWorld_initMtStep(FUN_00c91180_Class* self, int, void* apArg, float afValue)
+void __fastcall hkpWorld_initMtStep(IncrementCounter_Class* self, int, void* apArg, float afValue)
 {
     if (*(int*)((char*)self + 0x50))
     {
@@ -31,12 +31,12 @@ void __fastcall hkpWorld_initMtStep(FUN_00c91180_Class* self, int, void* apArg, 
         hkpWorldMemoryUtil_watchHeapMemory(self);
         self->hkpWorld_unlock();
     }
-    ((FUN_00d022b0_Class*)*(void**)((char*)self + 8))->hkpMultiThreadedSimulation_stepBeginSt(apArg, afValue);
+    ((hkpMultiThreadedSimulation*)*(void**)((char*)self + 8))->hkpMultiThreadedSimulation_stepBeginSt(apArg, afValue);
 }
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(void* p, int size);
 
-struct S_00d97360_Collector
+struct hkpAgentMachineUtil_Collector
 {
     virtual void vf0();
     virtual void vf4();
@@ -50,7 +50,7 @@ struct S_00d97360_Collector
     bool unk10;
 };
 
-struct S_00d97360_Entry
+struct calcNnStatisticsContactMgrsOnly_Entry
 {
     unsigned char m_type;
     unsigned char unk1;
@@ -60,12 +60,12 @@ struct S_00d97360_Entry
     void* m_pContactManager;
 };
 
-struct S_00d97360_Sector
+struct hkpAgentMachineUtil_Sector
 {
     char m_data[0x200];
-    S_00d97360_Entry* getBegin()
+    calcNnStatisticsContactMgrsOnly_Entry* getBegin()
     {
-        return (S_00d97360_Entry*)this;
+        return (calcNnStatisticsContactMgrsOnly_Entry*)this;
     }
 };
 
@@ -74,12 +74,12 @@ template <typename T> __forceinline T* hkAddByteOffset(T* p, int offset)
     return (T*)((char*)p + offset);
 }
 
-typedef hkArrayBase<S_00d97360_Sector*> S_00d97360_SectorArray;
+typedef hkArrayBase<hkpAgentMachineUtil_Sector*> hkpAgentMachineUtil_SectorArray;
 
-struct S_00d97360_Track
+struct calcNnStatisticsContactMgrsOnly_Track
 {
     int m_iBytesUsedInLastSector;
-    S_00d97360_SectorArray m_kSectors;
+    hkpAgentMachineUtil_SectorArray m_kSectors;
 };
 
 // Adds the track's sector array to the collector and, for each sector entry of certain types, adds its object as "ContactMgr".
@@ -88,21 +88,21 @@ struct S_00d97360_Track
 // pdb: hkpAgentMachineUtil::calcNnStatisticsContactMgrsOnly | hkpAgentMachineUtil.obj | retail, string-set bridge, high
 // pdb params: track, collector
 // pdb locals: assertBuf, ostr
-void __cdecl hkpAgentMachineUtil_calcNnStatisticsContactMgrsOnly(S_00d97360_Track& track, S_00d97360_Collector* collector)
+void __cdecl hkpAgentMachineUtil_calcNnStatisticsContactMgrsOnly(calcNnStatisticsContactMgrsOnly_Track& track, hkpAgentMachineUtil_Collector* collector)
 {
     if ((track.m_kSectors.m_iCapacityState & 0x80000000) == 0 || collector->unk10)
     {
         int iAllocatedBytes =
-            hkStatisticsCollector_getAllocatedSize(track.m_kSectors.m_data, track.m_kSectors.getCapacity() * sizeof(S_00d97360_Sector*));
+            hkStatisticsCollector_getAllocatedSize(track.m_kSectors.m_data, track.m_kSectors.getCapacity() * sizeof(hkpAgentMachineUtil_Sector*));
         collector->addArray(3, "Sectors", track.m_kSectors.m_data,
-                            track.m_kSectors.GetLogicalSize() * sizeof(S_00d97360_Sector*), iAllocatedBytes);
+                            track.m_kSectors.GetLogicalSize() * sizeof(hkpAgentMachineUtil_Sector*), iAllocatedBytes);
     }
     for (int i = 0; i < track.m_kSectors.GetLogicalSize();)
     {
-        S_00d97360_Sector* sector = track.m_kSectors[i];
+        hkpAgentMachineUtil_Sector* sector = track.m_kSectors[i];
         i++;
-        S_00d97360_Entry* entry = sector->getBegin();
-        S_00d97360_Entry* end = (i == track.m_kSectors.GetLogicalSize())
+        calcNnStatisticsContactMgrsOnly_Entry* entry = sector->getBegin();
+        calcNnStatisticsContactMgrsOnly_Entry* end = (i == track.m_kSectors.GetLogicalSize())
                                     ? hkAddByteOffset(entry, track.m_iBytesUsedInLastSector)
                                     : hkAddByteOffset(entry, 0x200);
         for (; entry < end; entry = hkAddByteOffset(entry, entry->m_iElementCount))
@@ -122,9 +122,9 @@ void __cdecl hkpAgentMachineUtil_calcNnStatisticsContactMgrsOnly(S_00d97360_Trac
     }
 }
 
-namespace fnv_00d97130 {
+namespace fnv_calcNnStatistics {
 // hkAgentNnMachine_CalcStatistics: reports agent track sectors and per-entry agent data to a statistics collector.
-struct S_00d97130_Collector
+struct hkStatisticsCollector_Collector
 {
     virtual void v00();
     virtual void v04();
@@ -133,7 +133,7 @@ struct S_00d97130_Collector
     void hkStatisticsCollector_addNormalChunk(const char* name, const void* p, int size, int allocated);
 };
 
-struct S_00d97130_Entry
+struct hkpAgentMachineUtil_Entry
 {
     unsigned char m_ucAgentType;
     unsigned char m_ucNnTrackType;
@@ -143,13 +143,13 @@ struct S_00d97130_Entry
     void* m_pContactManager;
 };
 
-struct S_00d97130_Input;
-typedef void(__cdecl* S_00d97130_CalcStatsFunc)(S_00d97130_Entry* entry, void* agentData, const S_00d97130_Input* input,
-                                                S_00d97130_Collector* collector);
+struct hkpAgentMachineUtil_Input;
+typedef void(__cdecl* calcNnStatistics_CalcStatsFunc)(hkpAgentMachineUtil_Entry* entry, void* agentData, const hkpAgentMachineUtil_Input* input,
+                                                hkStatisticsCollector_Collector* collector);
 
-struct S_00d97130_Agent3Funcs
+struct hkpAgentMachineUtil_Agent3Funcs
 {
-    S_00d97130_CalcStatsFunc m_pCalcStats;
+    calcNnStatistics_CalcStatsFunc m_pCalcStats;
     int unk04;
     int unk08;
     int unk0C;
@@ -171,7 +171,7 @@ struct S_00d97130_Agent3Funcs
     int unk4C;
 };
 
-struct S_00d97130_Dispatcher
+struct hkpAgentMachineUtil_Dispatcher
 {
     int unk0000;
     int unk0004;
@@ -1632,33 +1632,34 @@ struct S_00d97130_Dispatcher
     int unk16C0;
     int unk16C4;
     int unk16C8;
-    S_00d97130_Agent3Funcs m_kAgent3FunctionTable[1];
+    hkpAgentMachineUtil_Agent3Funcs m_kAgent3FunctionTable[1];
 };
 
-struct S_00d97130_Input
+struct hkpAgentMachineUtil_Input
 {
-    S_00d97130_Dispatcher* m_pCollisionDispatcher;
+    hkpAgentMachineUtil_Dispatcher* m_pCollisionDispatcher;
 };
 
-typedef hkArrayBase<char*> S_00d97130_Sectors;
+typedef hkArrayBase<char*> hkpAgentMachineUtil_Sectors;
 
-struct S_00d97130_Track
+struct hkpAgentMachineUtil_Track
 {
     int m_bytesAllocatedInLastSector;
-    S_00d97130_Sectors m_kSectors;
+    hkpAgentMachineUtil_Sectors m_kSectors;
 };
 
 // Returns a pointer to base advanced by offset bytes.
-// @fnv 0x00d97130
-// pdb: hkpAgentMachineUtil::calcNnStatistics | hkpAgentMachineUtil.obj | retail, string-set bridge, high
-// pdb params: track, input, collector
-// pdb locals: assertBuf, ostr
 template <typename T> inline T* hkAddByteOffset(T* base, int offset)
 {
     return (T*)((char*)base + offset);
 }
+// @fnv 0x00d97130
+// src: XBOX_RETAIL_PDB 0x00d97130
+// pdb: hkpAgentMachineUtil::calcNnStatistics | hkpAgentMachineUtil.obj | retail, string-set bridge, high
+// pdb params: track, input, collector
+// pdb locals: assertBuf, ostr
 // src: HAVOK_LIB 0x00d97130
-void __cdecl hkpAgentMachineUtil_calcNnStatistics(S_00d97130_Track& track, const S_00d97130_Input* input, S_00d97130_Collector* collector)
+void __cdecl hkpAgentMachineUtil_calcNnStatistics(hkpAgentMachineUtil_Track& track, const hkpAgentMachineUtil_Input* input, hkStatisticsCollector_Collector* collector)
 {
     for (int i = 0; i < track.m_kSectors.GetLogicalSize(); i++)
     {
@@ -1669,9 +1670,9 @@ void __cdecl hkpAgentMachineUtil_calcNnStatistics(S_00d97130_Track& track, const
 
     for (int sectorIndex = 0; sectorIndex < track.m_kSectors.GetLogicalSize();)
     {
-        S_00d97130_Entry* entry = (S_00d97130_Entry*)track.m_kSectors[sectorIndex];
+        hkpAgentMachineUtil_Entry* entry = (hkpAgentMachineUtil_Entry*)track.m_kSectors[sectorIndex];
         sectorIndex++;
-        S_00d97130_Entry* endEntry = (sectorIndex == track.m_kSectors.GetLogicalSize())
+        hkpAgentMachineUtil_Entry* endEntry = (sectorIndex == track.m_kSectors.GetLogicalSize())
                                          ? hkAddByteOffset(entry, track.m_bytesAllocatedInLastSector)
                                          : hkAddByteOffset(entry, 0x200);
         for (; entry < endEntry; entry = hkAddByteOffset(entry, entry->m_iElementCount))
@@ -1692,7 +1693,7 @@ void __cdecl hkpAgentMachineUtil_calcNnStatistics(S_00d97130_Track& track, const
             default:
                 continue;
             }
-            S_00d97130_CalcStatsFunc func =
+            calcNnStatistics_CalcStatsFunc func =
                 input->m_pCollisionDispatcher->m_kAgent3FunctionTable[entry->m_ucNnTrackType].m_pCalcStats;
             if (func)
             {
@@ -1702,7 +1703,7 @@ void __cdecl hkpAgentMachineUtil_calcNnStatistics(S_00d97130_Track& track, const
         }
     }
 }
-}  // namespace fnv_00d97130
+}  // namespace fnv_calcNnStatistics
 
 struct Logger
 {
@@ -1734,7 +1735,7 @@ struct Ent
 unsigned int __cdecl hkStatisticsCollector_getAllocatedSize(void* p, unsigned int size);
 // Logs sector pointer array and iterates sectors dispatching entry operations to registered functions via the logger.
 // @fnv 0x00d97250
-// src: HAVOK_LIB 0x00d97250
+// src: XBOX_RETAIL_PDB 0x00d97250
 // pdb: hkpAgentMachineUtil::calc1nStatistics | hkpAgentMachineUtil.obj | retail, string-set bridge, high
 // pdb params: agentTrack, input, collector
 // pdb locals: assertBuf, ostr

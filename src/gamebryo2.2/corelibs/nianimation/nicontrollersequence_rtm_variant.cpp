@@ -8,10 +8,10 @@
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" unsigned int __cdecl strlen(const char*);
-extern float DAT_01015f5c;
-extern double DAT_010241b0;
-void __cdecl FUN_00ec65a6(char*, unsigned int, const char*);
-void __cdecl _NiFree_00aa10f0(void*);
+extern float g_fMaxFallDistance80F_01015f5c;
+extern double kDouble_m3p40282e38_010241b0;
+void __cdecl _strcpy_s_00ec65a6(char*, unsigned int, const char*);
+void __cdecl NiFree_00aa10f0(void*);
 
 struct RefObj
 {
@@ -20,11 +20,11 @@ struct RefObj
     long m_iObjectReferenceCount;
 };
 void __cdecl ReleaseObjectArray(void*);
-extern float DAT_01096548;
-extern double DAT_010231b0;
-extern unsigned char DAT_01096968;
-extern unsigned int DAT_01096688;
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
+extern float kFloat_3p40282e38;
+extern double kDouble_3p40282e38;
+extern unsigned char g_ucDefaultInterpPriority;
+extern unsigned int NiTObjectArray_V_NiPointer_VNiInterpController_vtable;
+void* __cdecl NiMalloc_00aa1070(unsigned int);
 struct LegacyStream
 {
     unsigned int unk00;
@@ -127,7 +127,7 @@ struct LegacyItem
             controller = 0;
         }
         blend = 0;
-        index = DAT_01096968;
+        index = g_ucDefaultInterpPriority;
         priority = 255;
     }
 };
@@ -165,10 +165,10 @@ static __forceinline void MakeRefs(unsigned int n, LegacyRef*& result)
     else
         result = 0;
 }
-struct S00a352f0_Hold
+struct NiControllerSequence_Hold
 {
     LegacyController* p;
-    S00a352f0_Hold(LegacyController* c) : p(c)
+    NiControllerSequence_Hold(LegacyController* c) : p(c)
     {
         if (p)
             InterlockedIncrement(&p->m_iObjectReferenceCount);
@@ -182,7 +182,7 @@ struct LegacyArray
     unsigned short length;
     unsigned short populated;
     unsigned short grow;
-    void SetEntry(unsigned int, const S00a352f0_Hold&);
+    void SetEntry(unsigned int, const NiControllerSequence_Hold&);
 };
 struct NamesArray
 {
@@ -191,6 +191,7 @@ struct NamesArray
     unsigned short capacity, length, populated, grow;
 };
 // @fnv 0x00a352f0
+// src: XBOX_RETAIL_PDB 0x00a352f0
 // pdb: NiControllerSequence::LinkObject | NiControllerSequence.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: ui, pkCtlr, us
@@ -211,9 +212,9 @@ void NiControllerSequence::LinkObject(NiStream& kStream)
     }
     if (((LegacyStream*)&kStream)->version < 0x0a010068)
     {
-        m_fFirstKeyTime = DAT_01096548;
+        m_fFirstKeyTime = kFloat_3p40282e38;
         unsigned int n = m_uiNumControlledBlocks;
-        m_fLastKeyTime = DAT_01015f5c;
+        m_fLastKeyTime = g_fMaxFallDistance80F_01015f5c;
         unsigned int rangeIndex = 0;
         if (rangeIndex < n)
         {
@@ -229,13 +230,13 @@ void NiControllerSequence::LinkObject(NiStream& kStream)
                 ++rangeIndex;
             } while (rangeIndex < n);
         }
-        if (m_fFirstKeyTime == DAT_010231b0 && m_fLastKeyTime == DAT_010241b0)
+        if (m_fFirstKeyTime == kDouble_3p40282e38 && m_fLastKeyTime == kDouble_m3p40282e38_010241b0)
             m_fFirstKeyTime = m_fLastKeyTime = 0.0f;
         NamesArray names;
         names.capacity = (unsigned short)n;
         names.length = 0;
         if (names.capacity > 0)
-            names.data = (char**)_NiMalloc_00aa1070(names.capacity * 4);
+            names.data = (char**)NiMalloc_00aa1070(names.capacity * 4);
         else
             names.data = 0;
         LegacyArray controllers;
@@ -247,21 +248,21 @@ void NiControllerSequence::LinkObject(NiStream& kStream)
             MakeRefs(controllers.capacity, controllers.data);
         else
             controllers.data = 0;
-        controllers.vtable = &DAT_01096688;
+        controllers.vtable = &NiTObjectArray_V_NiPointer_VNiInterpController_vtable;
         for (unsigned int i = 0; i < m_uiNumControlledBlocks; ++i)
         {
             {
                 const char* name = ((LegacyTag*)m_pkIDTags)[i].name;
                 unsigned int bytes = strlen(name) + 1;
-                char* copy = (char*)_NiMalloc_00aa1070(bytes);
-                FUN_00ec65a6(copy, bytes, name);
+                char* copy = (char*)NiMalloc_00aa1070(bytes);
+                _strcpy_s_00ec65a6(copy, bytes, name);
                 if (i >= names.length)
                     names.length = (unsigned short)(i + 1);
                 names.data[i] = copy;
             }
             ((LegacyTag*)m_pkIDTags)[i].ResetStrings();
             LegacyController* retained = ((LegacyItem*)m_pInterpArray)[i].controller;
-            controllers.SetEntry(i, S00a352f0_Hold(retained));
+            controllers.SetEntry(i, NiControllerSequence_Hold(retained));
             if (retained && !InterlockedDecrement(&retained->m_iObjectReferenceCount))
                 retained->Release();
             ((LegacyItem*)m_pInterpArray)[i].Clear();
@@ -280,8 +281,8 @@ void NiControllerSequence::LinkObject(NiStream& kStream)
             AssignControllers(names.data[i], (NiInterpController*)controller);
         }
         for (unsigned int i = 0; i < names.length; ++i)
-            _NiFree_00aa10f0(names.data[i]);
+            NiFree_00aa10f0(names.data[i]);
         ReleaseObjectArray(controllers.data);
-        _NiFree_00aa10f0(names.data);
+        NiFree_00aa10f0(names.data);
     }
 }

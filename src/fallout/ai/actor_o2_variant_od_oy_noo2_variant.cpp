@@ -20,32 +20,32 @@
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern MemoryManager g_memoryManager;
-extern "C" void* g_012685f8;
+extern "C" void* g_kBhkStiffSpringConstraintRTTI;
 void* __cdecl bhkStiffSpringConstraint_GetRTTI();
 extern "C" void __cdecl _delete(void*, int);
-void __cdecl FUN_00cc58c0();
-struct FUN_00c7fa70_Class
+void __cdecl bhkStiffSpringConstraint();
+struct NiRefObject_View
 {
-    void* __thiscall FUN_00c7fa70(int);
+    void* __thiscall ScalarDeletingDestructor(int);
 };
-extern "C" void __cdecl FUN_0062d4b0();
-extern int DAT_01084e54;
-struct FUN_00cb9900_cls
+extern "C" void __cdecl hkpAllCdBodyPairCollector_Destruct();
+extern int bhkFilteredCdBodyCollector_vtable;
+struct FinalizeCollectorCleanup_Class
 {
-    void __thiscall UpdateFields_00cb9900();
+    void __thiscall FinalizeCollectorCleanup();
 };
 void __cdecl hkaPose_syncModelSpace();
-void __cdecl FUN_00cd9fe0();
-struct FUN_00cda4b0_cls
+void __cdecl AccessModelPose();
+struct hkaPose_View
 {
     void __thiscall hkaPose_accessSyncedPoseModelSpace();
 };
-struct FUN_00cda8d0_class
+struct getSyncedPoseModelSpace_Class
 {
     void hkaPose_syncModelSpace();
     void* hkaPose_getSyncedPoseModelSpace();
 };
-struct FUN_00cdb290
+struct hkaPose
 {
     void __thiscall syncLocalSpace();
     void* __thiscall GetPlus4();
@@ -61,13 +61,13 @@ struct Holder
     char pad[16];
     VObj* p;
 };
-Holder* _FUN_00c85750();
+Holder* hkMemoryRouter_getInstance_00c85750();
 struct Outer
 {
     int _0;
     unsigned short _4;
-    void __thiscall FUN_00c7dc40();
-    Outer* __thiscall FUN_00c7e970(unsigned int);
+    void __thiscall hkaSkeleton_View();
+    Outer* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 struct MyNode
 {
@@ -167,7 +167,7 @@ struct Target
     char pad[0x18];
     Target18* field_18;
 };
-struct FUN_00c6ffc0_Class
+struct bhkCharacterController_View
 {
     Target* bhkCharacterController_FindDisplayGeometry();
     void bhkCharacterController_RemoveCollisionDebug();
@@ -236,7 +236,7 @@ struct RArr
     void ConstructElementArray(RElem*, int);
 };
 struct RCtx;
-RObj* __cdecl BSUtilities_GetObjectByName_00c4b470(RCtx*, RKey*, int);
+RObj* __cdecl GetObjectByName_00c4b470(RCtx*, RKey*, int);
 void __cdecl CopyPoseFunctor(RCtx* ctx, RObj* obj, RArr* arr);
 void __cdecl bhkUtilFunctions_SetCOUseVel(int, void*);
 void __cdecl CopyPoseFunctor(void*, void*, void*);
@@ -246,19 +246,19 @@ inline unsigned char GetFlag6(unsigned short w)
 }
 void __cdecl bhkRagdollController_CopyPoseTo3D(NiNode* apSkeleton, void* apPose, void* arPoseA, char* arbPrevUseVel, unsigned int* arePrevMotion);
 void NI2HK_00c74dd0(void*, NiTransform*);
-extern bool DAT_01267c28;
-extern bool DAT_01267c34;
-extern bool DAT_01267c40;
-extern bool DAT_01267c4c;
-extern bool DAT_01267c58;
-extern bool DAT_01267c64;
+extern bool g_bRagdollAnimStepToggle_0;
+extern bool g_bRagdollAnimStepToggle_1;
+extern bool g_bRagdollAnimStepToggle_2;
+extern bool g_bRagdollAnimStepToggle_3;
+extern bool g_bRagdollAnimStepToggle_4;
+extern bool g_bRagdollPoseMatchingEnabled;
 struct RagScrapMarker
 {
     char* p;
     unsigned int size;
     RagScrapMarker(unsigned int count)
     {
-        char** top = (char**)_FUN_00c85750();
+        char** top = (char**)hkMemoryRouter_getInstance_00c85750();
         unsigned int size = (count * 48 + 0x7f) & ~0x7fu;
         char* old = *top;
         *top = old + size;
@@ -266,7 +266,7 @@ struct RagScrapMarker
     }
     ~RagScrapMarker()
     {
-        *(char**)_FUN_00c85750() = p;
+        *(char**)hkMemoryRouter_getInstance_00c85750() = p;
     }
 };
 struct RagNode
@@ -299,7 +299,7 @@ struct RagMid
         return inner;
     }
 };
-struct FUN_00c7d630_t
+struct DoRagdollAnim_Class
 {
     char pad0[0x48];
     RagMid* m_48;
@@ -318,35 +318,35 @@ struct FUN_00c7d630_t
     void bhkRagdollController_DoRagdollFeedback();
     void bhkRagdollController_SetSGPoseLocalSpace();
 };
-struct FUN_00cb0c00_class
+struct release_Class
 {
-    void Object_UpdateFields_00cb0c00();
+    void release_00cb0c00();
 };
 struct VObjExt : VObj
 {
     virtual void v3();
     virtual void v4(void*, unsigned int);
 };
-struct FUN_00c7d890_cls
+struct ReleaseEntriesAndFreeArray_Class
 {
     void* _0;
     int _4;
     unsigned int _8;
-    void ProcessEntries_00c7d890();
+    void ReleaseEntriesAndFreeArray();
 };
-void* __cdecl FUN_00ec7230(char*, char const*, unsigned int);
+void* __cdecl CopyMemoryBlock(char*, char const*, unsigned int);
 void __stdcall BSSimpleArray_DetailedActorPathHandler_ActorAvoidanceData_1024__MoveItems(char* apDestAddr, char* apSrcAddr, unsigned int aiCount);
 void __cdecl hkaKeyFrameHierarchyUtility_initialize(void*, unsigned int);
-struct FUN_00cdb3e0_cls
+struct hkaRagdollRigidBodyController_reinitialize_Class
 {
     char pad[0x2c];
     void hkaRagdollRigidBodyController_reinitialize();
 };
-struct S_c6a200_Info
+struct bhkWorld_Info
 {
     int unk00, unk04, unk08, unk0c;
 };
-struct S_c6a200_Ev
+struct bhkWorld_Ev
 {
     int unk00;
     unsigned char unk04;
@@ -354,9 +354,9 @@ struct S_c6a200_Ev
     int unk0c;
     int unk10, unk14, unk18;
 };
-extern void* DAT_011afecc;
-S_c6a200_Info* __cdecl GetExtraDataChecked(void* apObject);
-void __cdecl bhkWorld_DoObjectRec(void* apObject, S_c6a200_Ev* arData, void* apFunc);
+extern void* g_pfnSetDisabledObjectCallback;
+bhkWorld_Info* __cdecl GetExtraDataChecked(void* apObject);
+void __cdecl bhkWorld_DoObjectRec(void* apObject, bhkWorld_Ev* arData, void* apFunc);
 bool __cdecl bhkWorld_SetDisabled(void* apObject, unsigned char abDisabled, unsigned char abRecurse, unsigned char abForce);
 struct FlagController
 {
@@ -418,7 +418,7 @@ template <class T> struct HkArray
         m_iCapacityState = 0x80000000;
     }
 };
-struct FUN_00c7c030
+struct DestroyRagdollPoseArrays_Class
 {
     int unk00;
     HkArray<HkElem30> arr04;
@@ -426,7 +426,7 @@ struct FUN_00c7c030
     HkArray<int> arr1C;
     int unk28;
     HkArray<int> arr2C;
-    ~FUN_00c7c030();
+    ~DestroyRagdollPoseArrays_Class();
 };
 struct FreeIface
 {
@@ -436,23 +436,24 @@ struct FreeIface
     virtual void vfn_c();
     virtual void Free(void* p, unsigned int size);
 };
-struct FUN_00c7d480_cls
+struct UpdateGuardedOwnerFields_Class
 {
     void* m_00;
     unsigned int m_04;
     unsigned int m_08;
     unsigned int m_0c;
-    void UpdateFields_00c7d480();
+    void UpdateGuardedOwnerFields();
 };
 struct ScopeGuard
 {
-    FUN_00c7d480_cls* owner;
+    UpdateGuardedOwnerFields_Class* owner;
 // @fnv 0x00c7d480
-    ScopeGuard(void* p) : owner((FUN_00c7d480_cls*)p)
+// src: GUESS 0x00c7d480 (confidence: low)
+    ScopeGuard(void* p) : owner((UpdateGuardedOwnerFields_Class*)p)
     {}
     __forceinline ~ScopeGuard()
     {
-        Holder* h = _FUN_00c85750();
+        Holder* h = hkMemoryRouter_getInstance_00c85750();
         FreeIface* a = (FreeIface*)h->p;
         unsigned int flags = owner->m_08;
         owner->m_04 = 0;
@@ -465,7 +466,7 @@ struct ScopeGuard
     }
 };
 // src: GUESS 0x00c7d480 (confidence: low)
-void FUN_00c7d480_cls::UpdateFields_00c7d480()
+void UpdateGuardedOwnerFields_Class::UpdateGuardedOwnerFields()
 {
     ScopeGuard guard(this);
     unsigned int count = m_0c;
@@ -474,26 +475,26 @@ void FUN_00c7d480_cls::UpdateFields_00c7d480()
     {
         m_04 = 0;
     }
-    *(unsigned int*)_FUN_00c85750() = count;
+    *(unsigned int*)hkMemoryRouter_getInstance_00c85750() = count;
 }
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-struct FUN_00c7d5c0_elem
+struct ReleaseElementsAndFreeArray_elem
 {
     int unk00;
     void Release();
 };
-struct FUN_00c7d5c0_cls
+struct ReleaseElementsAndFreeArray_Class
 {
-    FUN_00c7d5c0_elem* m_pData;
+    ReleaseElementsAndFreeArray_elem* m_pData;
     int m_iArrayLength;
     unsigned int m_uCap;
 
-    void ProcessEntries_00c7d5c0();
+    void ReleaseElementsAndFreeArray();
 };
-extern unsigned int g_01268188;
-extern unsigned int g_012685f4;
-extern const char DAT_0108febc[];
-extern const char DAT_010c52bc[];
+extern unsigned int g_ctrA;
+extern unsigned int g_iWrapperInstanceCount;
+extern const char bhkConstraint_vtable[];
+extern const char bhkStiffSpringConstraint_vtable[];
 struct BaseObject
 {
     const char* classTable;
@@ -506,14 +507,14 @@ struct MiddleObject : BaseObject
     unsigned int initialized0c;
     MiddleObject() : initialized0c(0)
     {
-        classTable = DAT_0108febc;
-        ++g_01268188;
+        classTable = bhkConstraint_vtable;
+        ++g_ctrA;
     }
     ~MiddleObject();
 };
-struct FUN_00c7f9e0 : MiddleObject
+struct bhkConstraint : MiddleObject
 {
-    FUN_00c7f9e0(void* context);
+    bhkConstraint(void* context);
     void SpawnAndAttach(void* arInfo);
 };
 extern __declspec(thread) int g_iCB9810AllocTag;
@@ -604,10 +605,10 @@ struct RTTI_c9b
     const char* m_pcName;
     RTTI_c9b* m_pBaseRTTI;
 };
-extern unsigned char DAT_011f4428;
-class GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_012043f8;
-extern float DAT_01267e30;
+extern unsigned char xNodeRTTI;
+class ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 ms_kRTTI_012043f8;
+extern float g_vZero_01267e30;
 struct S
 {
     virtual void v00();
@@ -668,8 +669,8 @@ struct S
     virtual void v37();
     virtual void v38();
     virtual void SetMode(int iMode);
-    void bhkRigidBody_SetLinearVelocity_00561690(int);
-    void bhkRigidBody_SetAngularVelocity_005617c0(float* arVel);
+    void SetLinearVelocity(int);
+    void SetAngularVelocity(float* arVel);
 };
 struct Cast_c9b
 {
@@ -678,7 +679,7 @@ struct Cast_c9b
 };
 struct Ctrl_c9b
 {
-    Cast_c9b* FUN_00653290(GlobalObjectO2_00a7b610* pkType);
+    Cast_c9b* GetbhkBlendCollisionObject(ConstructRtti_GlobalObjectO2* pkType);
 };
 class Obj_c9b
 {
@@ -699,7 +700,7 @@ __forceinline bool IsNode_c9b(Obj_c9b* pkObj)
     RTTI_c9b* pkRTTI = pkObj->GetRTTI();
     while (pkRTTI)
     {
-        if (pkRTTI == (RTTI_c9b*)&DAT_011f4428)
+        if (pkRTTI == (RTTI_c9b*)&xNodeRTTI)
             return true;
         pkRTTI = pkRTTI->m_pBaseRTTI;
     }
@@ -707,7 +708,7 @@ __forceinline bool IsNode_c9b(Obj_c9b* pkObj)
 }
 void __cdecl bhkBlendController_DoGetUp(Obj_c9b* apObject, float afTime);
 void __stdcall BSSimpleArray_DetailedActorPathHandler_ActorAvoidanceData_1024__MoveItems(char* apDestAddr, char* apSrcAddr, unsigned int aiCount);
-class FUN_00c7f970_cls
+class BSSimpleArray_bhkUtilFunctions_AVLevel_1024_ReallocateBuffer_Class
 {
   public:
     virtual void vfn_0();
@@ -724,7 +725,7 @@ class FUN_00c7f970_cls
 #include <xmmintrin.h>
 #include "../../../include/MemoryManager.h"
 #include "../../../include/bhkRagdollController.h"
-int __cdecl FUN_00458620(int value, int extra);
+int __cdecl SetNiPoint3FromHkVector4_00458620(int value, int extra);
 
 struct __declspec(align(16)) ScratchVec
 {
@@ -793,14 +794,14 @@ struct QueryOwner
 };
 
 // @fnv 0x00560bc0
-// src: XBOX_PDB 0x00560bc0
+// src: XBOX_DEBUG_PDB 0x00560bc0
 // pdb: bhkRigidBody::GetPosition | TESObjectREFR.obj | debug, call graph, high
 // pdb params: arPos
 // pdb locals: hkv
 int QueryOwner::bhkRigidBody_GetPosition(int arPos)
 {
     ScratchVec v;
-    return FUN_00458620(arPos, vfn_d4(&v));
+    return SetNiPoint3FromHkVector4_00458620(arPos, vfn_d4(&v));
 }
 
 class NiPoint3T8
@@ -839,9 +840,9 @@ class hkVector4T8
     __m128 m_vComponents;
 };
 void __cdecl NI2HK(hkVector4T8& arhkTran, const NiPoint3T8& arNiTran);
-NiPoint3T8& __cdecl FUN_00458620(NiPoint3T8& kOut, const hkVector4T8& kIn);
-hkVector4T8 __cdecl Object_ProcessAndReturnValue_00891060(const hkVector4T8& kVec, const hkSimdRealT8& kScale);
-float __cdecl NI2HK_004a3e90(float fValue);
+NiPoint3T8& __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3T8& kOut, const hkVector4T8& kIn);
+hkVector4T8 __cdecl MultiplyScalarVectors(const hkVector4T8& kVec, const hkSimdRealT8& kScale);
+float __cdecl xClampHeight_004a3e90(float fValue);
 float __cdecl BSMIN(float fA, float fB);
 
 class ScriptVarsT8
@@ -1201,7 +1202,7 @@ extern RefT8* g_pkPlayerT8;
 extern const double g_dMaxDeathPushBackT8;
 
 // @fnv 0x00890610
-// src: XBOX_PDB 0x00890610
+// src: XBOX_RETAIL_PDB 0x00890610
 // pdb: Actor::DoTrap | Actor.obj | retail, upstream name already matches, high
 // pdb params: apTrap, apTarget
 // pdb locals: fdeathPushBack, fminVelocity, fdamage, fpushBack, ptrapRef, ptrapExtra, pscript, fvelScale, bcontinuous, plocals, itrapContinuousID, ilevelDamageID, itrapDamageID, itrapMinVelID, itrapPushBackID, itrapDeathPushBackID, ifilt, trapVel, ptrapRB, bwasAlive, pcon, trapLoc, targetVel, fmax ...
@@ -1239,7 +1240,7 @@ void RefT8::Actor_DoTrap(HitT8* apTrap, WeapT8* apTarget)
                 if (fMinVelocity < 0.0)
                     fMinVelocity = 0.0f;
                 else
-                    fMinVelocity = NI2HK_004a3e90(fMinVelocity);
+                    fMinVelocity = xClampHeight_004a3e90(fMinVelocity);
             }
             unsigned int uiContinuous;
             if (pkVars->GetVariable("bTrapContinuous", &uiContinuous))
@@ -1301,7 +1302,7 @@ void RefT8::Actor_DoTrap(HitT8* apTrap, WeapT8* apTarget)
             NI2HK(kMotionVelocity, *GetPos());
             kMotionVelocity.Sub(kSource);
             float& rfZ = kMotionVelocity(2);
-            rfZ += NI2HK_004a3e90(GetHeight() / 2.0);
+            rfZ += xClampHeight_004a3e90(GetHeight() / 2.0);
         }
         bool bWasAlive = !IsDead(0);
         TrapFlagsT8 kFlags(apTrap->m_kSub.GetObj()->GetFlagsValue());
@@ -1324,7 +1325,7 @@ void RefT8::Actor_DoTrap(HitT8* apTrap, WeapT8* apTarget)
             DamageHealth(afDamageAmount, 0.0f, 0);
             NiPoint3T8 kTargetCenter = Get3D()->GetWorldTranslate() + g_kUnitZT8 * (GetHeight() * 0.5);
             NiPoint3T8 kWorldPosition;
-            FUN_00458620(kWorldPosition, kSource);
+            SetNiPoint3FromHkVector4_00458620(kWorldPosition, kSource);
             if (kFlags.GetType() != 0x10)
             {
                 ImpulseT8 kImpulse;
@@ -1336,7 +1337,7 @@ void RefT8::Actor_DoTrap(HitT8* apTrap, WeapT8* apTarget)
                 ApplyHit(afDamageAmount * 2.0, &kImpulse);
                 if (!bContinuous && pkBody && apTarget->GetFormType() != 0x24)
                 {
-                    NiPoint3T8 kPos = FUN_00458620(kPos, kSource);
+                    NiPoint3T8 kPos = SetNiPoint3FromHkVector4_00458620(kPos, kSource);
                     int iOffset = bhkEntity_Getbhk(pkBody);
                     EventT8 kEvent;
                     kEvent.m_fScale = 0.5f;
@@ -1345,7 +1346,7 @@ void RefT8::Actor_DoTrap(HitT8* apTrap, WeapT8* apTarget)
                     kEvent.m_ucType = 0x24;
                     kEvent.m_ucForm = apTarget->GetFormType();
                     kEvent.m_kPos = kPos;
-                    kEvent.m_fAngleZ = Object_ProcessAndReturnValue_00891060(kMotionVelocity.Copy(), hkSimdRealT8(3.0f)).Length3();
+                    kEvent.m_fAngleZ = MultiplyScalarVectors(kMotionVelocity.Copy(), hkSimdRealT8(3.0f)).Length3();
                     kEvent.m_pvTarget = (char*)this + iOffset;
                     ImpactMixer_PlayCollisionSound(&kEvent);
                 }
@@ -1375,7 +1376,7 @@ void RefT8::Actor_DoTrap(HitT8* apTrap, WeapT8* apTarget)
                     if (pkObj)
                     {
                         NiPoint3T8 kImpulse;
-                        FUN_00458620(kImpulse, kMotionVelocity);
+                        SetNiPoint3FromHkVector4_00458620(kImpulse, kMotionVelocity);
                         kImpulse.Unitize();
                         kImpulse *= fPushBack;
                         pkProj->ApplyImpulse(kImpulse, 0.5f);
@@ -1405,7 +1406,7 @@ struct ImpactPoint
     ImpactPoint operator*(float) const;
     void Normalize();
 };
-// FUN_008a4af0 v04 - pack types used directly; shells only for callees the pack does not declare
+// HitMe v04 - pack types used directly; shells only for callees the pack does not declare
 struct GhostH
 {
     bool GetGhost();
@@ -1414,31 +1415,31 @@ struct SettingString
 {
     const char* GetString();
 };
-extern SettingString DAT_011cc83c;
+extern SettingString sHitStart;
 NiAVObject* __cdecl BSUtilities_GetObjectByName(NiAVObject* a, NiFixedString* b);
 struct GetterObj
 {
-    float FUN_00450410();
+    float real_00450410();
 };
-extern GetterObj DAT_011cc77c;
-extern GetterObj DAT_011cc86c;
-extern GetterObj DAT_011cc860;
-extern GetterObj DAT_011cc7dc;
-extern Actor* DAT_011dea3c;
+extern GetterObj fHFMax;
+extern GetterObj fHFMin;
+extern GetterObj fBFMax;
+extern GetterObj fBFMin;
+extern Actor* g_thePlayer_011dea3c_2;
 struct NormObj
 {
     void Unitize_004a0c10();
 };
 struct NodeObj
 {
-    struct ImpactPositionView_00461130;
-    ImpactPositionView_00461130 NiAVObject_GetWorldRotate(int arg);
+    struct NiAVObject_GetWorldRotate_ImpactPositionView;
+    NiAVObject_GetWorldRotate_ImpactPositionView NiAVObject_GetWorldRotate(int arg);
 };
 // 0x00461130 returns three float coordinates (12 bytes); shared Pair is an 8-byte integer/reference pair.
-struct NodeObj::ImpactPositionView_00461130
+struct NodeObj::NiAVObject_GetWorldRotate_ImpactPositionView
 {
     float x, y, z;
-    ImpactPoint* ComputeValue_00524c40();
+    ImpactPoint* position_00524c40();
 };
 struct ParamObj
 {
@@ -1662,7 +1663,7 @@ struct ParamObj
 };
 struct SubObjSrc
 {
-    void* FUN_009306d0();
+    void* GetCharController_009306d0();
 };
 struct Sub410
 {
@@ -1671,11 +1672,11 @@ struct Sub410
 void __cdecl bhkBlendController_DoHit(void* apObject, float afTime, bool abQuad);
 struct GlobalCount
 {
-    int FUN_004503f0();
+    int GetCellStandValue();
 };
-extern GlobalCount DAT_011df838;
+extern GlobalCount iShowHitVector;
 
-extern SettingString DAT_011cc8cc;
+extern SettingString sHitSpot;
 struct __declspec(align(16)) ImpactVector
 {
     __m128 value;
@@ -1701,8 +1702,8 @@ struct ImpactEffectManager
 {
     void Add(ImpactEffect*, float);
 };
-extern ImpactEffectManager* DAT_011dea10;
-extern GetterObj DAT_011df754;
+extern ImpactEffectManager* g_TES_011dea10;
+extern GetterObj fHitVectorDelay;
 ImpactEffect* __cdecl CreateImpactEffect(ImpactPoint const&, ImpactColor const&);
 void __cdecl ConvertImpact(ImpactVector*, ImpactPoint const*);
 void __cdecl ConvertPoint(ImpactPoint*, ImpactPoint const*);
@@ -1743,7 +1744,7 @@ struct HostShell : Actor
     void Actor_HitMeAlt(ParamObj* apAttacker, float afDamage, float afBlocked, int arStartPos, int arStopPos);
 };
 // @fnv 0x008a4af0
-// src: COMMUNITY 0x008a4af0
+// src: XBOX_DEBUG_PDB 0x008a4af0
 // pdb: Actor::HitMe | Actor.obj | debug, unique string literal, high
 // pdb params: apAttacker, afDamage, afBlocked, arStartPos, arStopPos
 // pdb locals: dir, pav, startPos, proot, pspine, pspot, stopPos, fhitForce, fblockForce, frange, b3rd, bquad, pcon, hitVector, parrow, arcl, hitSphere, pbody, hkp, hkHitForce, pcol, pname, blockVector, hkBlockForce
@@ -1752,14 +1753,14 @@ void HostShell::Actor_HitMeAlt(ParamObj* apAttacker, float afDamage, float afBlo
     void* scene = ((ImpactNode*)this)->GetScene();
     if (((ImpactNode*)this)->IsGhost())
         return;
-    void* manager = BSUtilities_GetObjectByName((NiAVObject*)scene, (NiFixedString*)DAT_011cc83c.GetString());
+    void* manager = BSUtilities_GetObjectByName((NiAVObject*)scene, (NiFixedString*)sHitStart.GetString());
     ImpactPoint origin;
     ImpactPoint target;
     NodeObj* node = (NodeObj*)apAttacker->GetNode116();
     if (node)
     {
-        origin = *node->NiAVObject_GetWorldRotate(arStartPos).ComputeValue_00524c40();
-        target = *node->NiAVObject_GetWorldRotate(arStopPos).ComputeValue_00524c40();
+        origin = *node->NiAVObject_GetWorldRotate(arStartPos).position_00524c40();
+        target = *node->NiAVObject_GetWorldRotate(arStopPos).position_00524c40();
     }
     ImpactPoint direction;
     direction = target - origin;
@@ -1769,21 +1770,21 @@ void HostShell::Actor_HitMeAlt(ParamObj* apAttacker, float afDamage, float afBlo
     {
         if (afDamage > 100.0)
             afDamage = 100.0f;
-        float difference = DAT_011cc77c.FUN_00450410() - DAT_011cc86c.FUN_00450410();
-        float primary = difference * afDamage * 0.009999999776482582 + DAT_011cc86c.FUN_00450410();
-        difference = DAT_011cc860.FUN_00450410() - DAT_011cc7dc.FUN_00450410();
-        float amount = difference * afBlocked + DAT_011cc7dc.FUN_00450410();
+        float difference = fHFMax.real_00450410() - fHFMin.real_00450410();
+        float primary = difference * afDamage * 0.009999999776482582 + fHFMin.real_00450410();
+        difference = fBFMax.real_00450410() - fBFMin.real_00450410();
+        float amount = difference * afBlocked + fBFMin.real_00450410();
         if (afBlocked > 75.0)
             primary = 0.0f;
         if (primary != 0.0 || amount != 0.0)
         {
             bool enabled = true;
-            if (this == DAT_011dea3c)
+            if (this == g_thePlayer_011dea3c_2)
                 enabled = ((ImpactNode*)this)->IsActive();
             if (!GetHasKnockedState() && enabled)
             {
                 bool special = false;
-                void* sub = ((SubObjSrc*)this)->FUN_009306d0();
+                void* sub = ((SubObjSrc*)this)->GetCharController_009306d0();
                 if (sub)
                     special = ((Sub410*)((char*)sub + 0x410))->bhkCharacterListener_QQuadruped();
                 bhkBlendController_DoHit(manager, 0.0f, special);
@@ -1791,7 +1792,7 @@ void HostShell::Actor_HitMeAlt(ParamObj* apAttacker, float afDamage, float afBlo
             if (primary != 0.0)
             {
                 ImpactPoint impulse = direction * primary;
-                if (DAT_011df838.FUN_004503f0() > 0)
+                if (iShowHitVector.GetCellStandValue() > 0)
                 {
                     ImpactColor color(0.0f, 0.0f, 0.0f, 0.0f);
                     if (apAttacker->IsSpecial())
@@ -1800,7 +1801,7 @@ void HostShell::Actor_HitMeAlt(ParamObj* apAttacker, float afDamage, float afBlo
                         color = ImpactColor(1.0f, 0.0f, 0.0f, 1.0f);
                     ImpactEffect* effect = CreateImpactEffect(impulse * 0.1f, color);
                     effect->SetPosition(target);
-                    DAT_011dea10->Add(effect, DAT_011df754.FUN_00450410());
+                    g_TES_011dea10->Add(effect, fHitVectorDelay.real_00450410());
                 }
                 if (enabled)
                 {
@@ -1820,7 +1821,7 @@ void HostShell::Actor_HitMeAlt(ParamObj* apAttacker, float afDamage, float afBlo
                     }
                     if (!part)
                         part = (int)BSUtilities_GetObjectByName((NiAVObject*)scene,
-                                                 (NiFixedString*)((SettingString*)&DAT_011cc8cc)->GetString());
+                                                 (NiFixedString*)((SettingString*)&sHitSpot)->GetString());
                     if (part)
                     {
                         const char* name = ((HitPart*)part)->GetNameObject()->GetName();
@@ -2469,7 +2470,7 @@ class HitDataH
 };
 
 float __cdecl RemapValueBySettings(float fForce, bool bActor);
-float __cdecl BSMAX_00404010(float a, float b);
+float __cdecl PrjMax_00404010(float a, float b);
 void __cdecl bhkForceController_RemoveForce(HavokObjectH* apObject);
 void __cdecl bhkWorld_SetMotion(HavokObjectH* apObject, int aeType, int abRecurse, int abForce, int abAllowActivate);
 void __cdecl NI2HK(hkVector4H* arhkTran, const NiPoint3H* arNiTran);
@@ -2602,7 +2603,7 @@ class ActorH
 };
 
 // @fnv 0x008ae000
-// src: XBOX_PDB 0x008ae000
+// src: XBOX_RETAIL_PDB 0x008ae000
 // pdb: Actor::DoWeaponKillForce | Actor.obj | retail, upstream name already matches, high
 // pdb params: apData
 // pdb locals: branged, fdamage, ptarget, pav, startPos, stopPos, p3d, fmagnitude, UpdateData, loc, forceLocation, fKIDSquared, targetPos, targetDist, targetDistSquared, fMagMod
@@ -2664,7 +2665,7 @@ void ActorH::Actor_DoWeaponKillForce(HitDataH* apData)
                             else
                             {
                                 float fScale = (2.0 * fImpulseRadiusSquared - fDistSq) / fImpulseRadiusSquared * (double)0.9f + (double)0.1f;
-                                fScale = BSMAX_00404010(fScale, 0.1f);
+                                fScale = PrjMax_00404010(fScale, 0.1f);
                                 fImpulse = fImpulse * fScale;
                             }
                         }
@@ -2693,18 +2694,18 @@ struct xMat
 {
     xMat();
     float m[9];
-    void FUN_004a0c90(float);
+    void NiMatrix3_MakeZRotation(float);
     void NiMatrix3_GetCol(unsigned int, xP3&);
 };
-xP3 xFUN_004a3760(float, const xP3&);
+xP3 ComputePositionAtTime(float, const xP3&);
 struct xFltSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 extern xFltSetting xg_11d1200;
 struct xBoolSetting
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
 extern xBoolSetting xg_11df868;
 extern float xg_1022958;
@@ -2733,7 +2734,7 @@ struct xHitInfo
 };
 struct xHitList
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
     xHitInfo* GetEntryAt(int);
 };
 struct xHitOwner
@@ -2806,25 +2807,25 @@ struct xWorld
 };
 
 struct xCell;
-xWorld* __fastcall xFUN_004543c0(xCell*);
+xWorld* __fastcall GetbhkWorld(xCell*);
 struct xPlayer
 {
-    xCell* FUN_008d6f30();
+    xCell* GetParentCell_008d6f30_2();
 };
 extern xPlayer* xg_player_11dea3c;
-void* xFUN_004b5820(void*);
+void* GetAVObjectForCollidable(void*);
 struct xActor;
-xActor* xFUN_0056f930(void*);
-void* xFUN_004b59f0(void*);
+xActor* FindReferenceFor3D(void*);
+void* hkpGetRigidBody_004b59f0(void*);
 struct xISParam
 {
     xISParam(float, float, float, float);
     float m[4];
 };
-void* xFUN_004b3890(const xP3&, const xISParam&, const xP3&, const xISParam&, int);
+void* MakeLine(const xP3&, const xISParam&, const xP3&, const xISParam&, int);
 struct xTES
 {
-    void FUN_00458e20(void*, float);
+    void AddTempDebugObject(void*, float);
 };
 extern xTES* xg_TES_11dea10;
 struct xActor
@@ -3005,26 +3006,26 @@ struct xActor
     virtual void v173();
     virtual void v174();
     virtual float FUN_2bc(int);
-    xFilter FUN_00931ed0();
+    xFilter MobileObject_DeleteCurrentProcess();
     float Actor_GetVATSAreaFree(int apTarget, float afAngle);
 };
 
 // @fnv 0x008bd830
-// src: XBOX_PDB 0x008bd830
+// src: XBOX_RETAIL_PDB 0x008bd830
 // pdb: Actor::GetVATSAreaFree | Actor.obj | retail, upstream name already matches, high
 // pdb params: apTarget, afAngle
 // pdb locals: collector, toPos, ffreeDistance, fdistance, rot, bhitFound, fromPos, direction, filter, pd, j, pbody, pav, pref, point, pdebug, color
 float xActor::Actor_GetVATSAreaFree(int apTarget, float afAngle)
 {
     xP3 POS = *FUN_1f4();
-    POS.z = POS.z + *xg_11d1200.Setting_Float_00403e20();
+    POS.z = POS.z + *xg_11d1200.Float_00403e20();
     xP3 DIR;
     xMat MAT;
-    MAT.FUN_004a0c90(FUN_2bc(0) + afAngle);
+    MAT.NiMatrix3_MakeZRotation(FUN_2bc(0) + afAngle);
     MAT.NiMatrix3_GetCol(1, DIR);
     DIR.Unitize_004a0c10();
     float DIST = xg_1022958;
-    xP3 END = POS + xFUN_004a3760(DIST, DIR);
+    xP3 END = POS + ComputePositionAtTime(DIST, DIR);
     bool HIT = false;
     float BEST = 3.402823466e+38F;
     xPick PICK;
@@ -3032,60 +3033,60 @@ float xActor::Actor_GetVATSAreaFree(int apTarget, float afAngle)
     PICK.bhkPickData_SetTo(END);
     xFilter FILTER(0);
     FILTER.CFilter_SetLayer(0x23);
-    FILTER.CFilter_SetGroup(FUN_00931ed0().CFilter_GetGroup());
+    FILTER.CFilter_SetGroup(MobileObject_DeleteCurrentProcess().CFilter_GetGroup());
     PICK.bhkPickData_SetFilter(FILTER);
     xAllHits HITS;
     PICK.bhkPickData_SetAllCollector(&HITS);
-    xWorld* WORLD = xFUN_004543c0(xg_player_11dea3c->FUN_008d6f30());
+    xWorld* WORLD = GetbhkWorld(xg_player_11dea3c->GetParentCell_008d6f30_2());
     WORLD->FUN_c8(&PICK);
-    for (int I = 0; !HIT && I < PICK.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->FUN_00726070(); I++)
+    for (int I = 0; !HIT && I < PICK.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->BSstrcat_00726070(); I++)
     {
         xHitInfo INFO(PICK.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(I));
-        void* OBJ = xFUN_004b5820(INFO.m_50);
-        xActor* ACTOR = xFUN_0056f930(OBJ);
-        void* OTHER = xFUN_004b59f0(INFO.m_50);
+        void* OBJ = GetAVObjectForCollidable(INFO.m_50);
+        xActor* ACTOR = FindReferenceFor3D(OBJ);
+        void* OTHER = hkpGetRigidBody_004b59f0(INFO.m_50);
         if (OBJ && OTHER && ACTOR != this)
         {
             HIT = true;
             BEST = INFO.m_10 * DIST;
         }
     }
-    if (*xg_11df868.FUN_00408d60())
+    if (*xg_11df868.Bool_00408d60())
     {
         xISParam COLOR(1.0f, 1.0f, 0.0f, 1.0f);
-        void* LINE = xFUN_004b3890(POS, COLOR, POS + xFUN_004a3760(BEST, DIR), COLOR, 1);
-        xg_TES_11dea10->FUN_00458e20(LINE, 10.0f);
+        void* LINE = MakeLine(POS, COLOR, POS + ComputePositionAtTime(BEST, DIR), COLOR, 1);
+        xg_TES_11dea10->AddTempDebugObject(LINE, 10.0f);
     }
     return BEST;
 }
 
-namespace fnv_008bdbd0 {
+namespace fnv_GetVATSTargetVisible {
 struct xP3
 {
     xP3();
     float x, y, z;
     xP3 operator+(const xP3&) const;
     xP3 operator-(const xP3&) const;
-    float FUN_00457990() const;
-    xP3* FUN_006815c0();
+    float Length_00457990() const;
+    xP3* GetItem_Class_006815c0();
     void Unitize_004a0c10();
 };
 struct xMat
 {
     xMat();
     float m[9];
-    void FUN_004a0c90(float);
+    void NiMatrix3_MakeZRotation(float);
     void NiMatrix3_GetCol(unsigned int, xP3&);
 };
-xP3 xFUN_004a3760(float, const xP3&);
+xP3 ComputePositionAtTime(float, const xP3&);
 struct xFltSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 extern xFltSetting xg_11d1200;
 struct xBoolSetting
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
 extern xBoolSetting xg_11df868;
 extern xFltSetting xg_11d0850;
@@ -3093,7 +3094,7 @@ extern xFltSetting xg_11d09e8;
 extern const double xg_10231d8;
 struct xBound
 {
-    xP3* FUN_006815c0();
+    xP3* GetItem_Class_006815c0();
 };
 struct xAVObj
 {
@@ -3124,7 +3125,7 @@ struct __declspec(align(16)) xHitInfo
 };
 struct xHitList
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
     xHitInfo* GetEntryAt(int);
 };
 struct xHitOwner
@@ -3197,25 +3198,25 @@ struct xWorld
 };
 
 struct xCell;
-xWorld* __fastcall xFUN_004543c0(xCell*);
+xWorld* __fastcall GetbhkWorld(xCell*);
 struct xPlayer
 {
-    xCell* FUN_008d6f30();
+    xCell* GetParentCell_008d6f30_2();
 };
 extern xPlayer* xg_player_11dea3c;
-void* xFUN_004b5820(void*);
+void* GetAVObjectForCollidable(void*);
 struct xActor;
-xActor* xFUN_0056f930(void*);
-void* xFUN_004b59f0(void*);
+xActor* FindReferenceFor3D(void*);
+void* hkpGetRigidBody_004b59f0(void*);
 struct xISParam
 {
     xISParam(float, float, float, float);
     float m[4];
 };
-void* xFUN_004b3890(const xP3&, const xISParam&, const xP3&, const xISParam&, int);
+void* MakeLine(const xP3&, const xISParam&, const xP3&, const xISParam&, int);
 struct xTES
 {
-    void FUN_00458e20(void*, float);
+    void AddTempDebugObject(void*, float);
 };
 extern xTES* xg_TES_11dea10;
 struct xActor
@@ -3396,12 +3397,12 @@ struct xActor
     virtual void v173();
     virtual void v174();
     virtual float FUN_2bc(int);
-    xFilter FUN_00931ed0();
+    xFilter MobileObject_DeleteCurrentProcess();
     float Actor_GetVATSTargetVisible(xActor* apTarget, float afAngle);
 };
 
 // @fnv 0x008bdbd0
-// src: XBOX_PDB 0x008bdbd0
+// src: XBOX_RETAIL_PDB 0x008bdbd0
 // pdb: Actor::GetVATSTargetVisible | Actor.obj | retail, upstream name already matches, high
 // pdb params: apTarget, afAngle
 // pdb locals: cameraPosBase, ffreeDistance, offset, rot, bhitFound, targetPos, i, collector, offsetDistance, fromPos, filter, pd, pdebug, color, j, pbody, pav, pref, point, fhitActorDistance
@@ -3410,42 +3411,42 @@ float xActor::Actor_GetVATSTargetVisible(xActor* apTarget, float afAngle)
     if (!apTarget || !apTarget->FUN_1d0())
         return 0.0f;
     xP3 POS = *FUN_1f4();
-    POS.z = POS.z + *xg_11d1200.Setting_Float_00403e20();
+    POS.z = POS.z + *xg_11d1200.Float_00403e20();
     xP3 DIR;
     xMat MAT;
-    MAT.FUN_004a0c90(FUN_2bc(0) + afAngle);
+    MAT.NiMatrix3_MakeZRotation(FUN_2bc(0) + afAngle);
     MAT.NiMatrix3_GetCol(1, DIR);
     DIR.Unitize_004a0c10();
-    xP3 TPOS = *apTarget->FUN_1d0()->NiAVObject_GetWorldBound()->FUN_006815c0();
+    xP3 TPOS = *apTarget->FUN_1d0()->NiAVObject_GetWorldBound()->GetItem_Class_006815c0();
     bool DONE = false;
     float RESULT = 0.0f;
-    for (int I = 0; !DONE && I < *xg_11d0850.Setting_Float_00403e20(); I++)
+    for (int I = 0; !DONE && I < *xg_11d0850.Float_00403e20(); I++)
     {
-        float DIST = (I + 1) * *xg_11d09e8.Setting_Float_00403e20();
-        xP3 START = POS + xFUN_004a3760(DIST, DIR);
+        float DIST = (I + 1) * *xg_11d09e8.Float_00403e20();
+        xP3 START = POS + ComputePositionAtTime(DIST, DIR);
         xPick PICK;
         PICK.bhkPickData_SetFrom(&START);
         PICK.bhkPickData_SetTo(TPOS);
         xFilter FILTER(0);
         FILTER.CFilter_SetLayer(0x23);
-        FILTER.CFilter_SetGroup(FUN_00931ed0().CFilter_GetGroup());
+        FILTER.CFilter_SetGroup(MobileObject_DeleteCurrentProcess().CFilter_GetGroup());
         PICK.bhkPickData_SetFilter(FILTER);
         xAllHits HITS;
         PICK.bhkPickData_SetAllCollector(&HITS);
-        if (*xg_11df868.FUN_00408d60())
+        if (*xg_11df868.Bool_00408d60())
         {
             xISParam COLOR(1.0f, 1.0f, 0.0f, 1.0f);
-            void* LINE = xFUN_004b3890(TPOS, COLOR, START, COLOR, 1);
-            xg_TES_11dea10->FUN_00458e20(LINE, 10.0f);
+            void* LINE = MakeLine(TPOS, COLOR, START, COLOR, 1);
+            xg_TES_11dea10->AddTempDebugObject(LINE, 10.0f);
         }
-        xWorld* WORLD = xFUN_004543c0(xg_player_11dea3c->FUN_008d6f30());
+        xWorld* WORLD = GetbhkWorld(xg_player_11dea3c->GetParentCell_008d6f30_2());
         WORLD->FUN_c8(&PICK);
-        for (int J = 0; !DONE && J < PICK.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->FUN_00726070(); J++)
+        for (int J = 0; !DONE && J < PICK.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->BSstrcat_00726070(); J++)
         {
             xHitInfo INFO(PICK.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(J));
-            void* OBJ = xFUN_004b5820(INFO.m_50);
-            xActor* ACTOR = xFUN_0056f930(OBJ);
-            void* OTHER = xFUN_004b59f0(INFO.m_50);
+            void* OBJ = GetAVObjectForCollidable(INFO.m_50);
+            xActor* ACTOR = FindReferenceFor3D(OBJ);
+            void* OTHER = hkpGetRigidBody_004b59f0(INFO.m_50);
             if (OBJ && OTHER && ACTOR != apTarget)
             {
                 DONE = true;
@@ -3453,18 +3454,18 @@ float xActor::Actor_GetVATSTargetVisible(xActor* apTarget, float afAngle)
                     DONE = false;
                 if (ACTOR && ACTOR->FUN_100())
                 {
-                    float D = (TPOS - START).FUN_00457990() * INFO.m_10;
+                    float D = (TPOS - START).Length_00457990() * INFO.m_10;
                     if (D > xg_10231d8)
                         DONE = false;
                 }
             }
         }
         if (!DONE)
-            RESULT = (I + 1) * *xg_11d09e8.Setting_Float_00403e20();
+            RESULT = (I + 1) * *xg_11d09e8.Float_00403e20();
     }
     return RESULT;
 }
-}  // namespace fnv_008bdbd0
+}  // namespace fnv_GetVATSTargetVisible
 
 class NiPoint3C7
 {
@@ -4364,7 +4365,7 @@ class ActorC7 : public RefC7
 extern RefC7* g_pkPlayerC7;
 
 // @fnv 0x00930c70
-// src: XBOX_PDB 0x00930c70
+// src: XBOX_RETAIL_PDB 0x00930c70
 // pdb: MobileObject::InitHavok | MobileObject.obj | retail, upstream name already matches, high
 // pdb locals: phighProcess, pcell, pw, poldAV, pav, pactor, bragdoll, pdismemberedLimbs, pcon, uilimbCount, ui, plimbRoot, plimbParent, dismemberRootName, plimb, i, pchild, info, pdoorPhantom, ifilter, color, phead, phc, prb ...
 void RefC7::MobileObject_InitHavok()
@@ -4498,7 +4499,7 @@ void RefC7::MobileObject_InitHavok()
     }
 }
 
-namespace fnv_0094cae0 {
+namespace fnv_SetParentCell {
 struct kRef;
 struct kShape;
 struct kActor;
@@ -4507,8 +4508,8 @@ template <class T> struct kNodeT
 {
     T** Get();
     kNodeT* Next();
-    void FUN_00470470();
-    bool FUN_008256d0();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
+    bool IsEmpty_Class_008256d0();
 };
 
 struct kP3
@@ -4516,7 +4517,7 @@ struct kP3
     float x, y, z;
     kP3();
     void Subtract(kP3* o);
-    float FUN_00457990();
+    float Length_00457990();
 };
 
 struct kP4
@@ -4552,7 +4553,7 @@ struct kE
     unsigned char TESRegionData_GetPriority();
     kNodeT<kRef>* GetOffsetC();
     void TESRegionDataImposter_SetImpostersVisible(int abVisible, int abInstantly);
-    kNodeT<kRef>* FUN_00413f40();
+    kNodeT<kRef>* GetName_Class();
 };
 
 struct kExt
@@ -4562,9 +4563,9 @@ struct kExt
 
 struct kRef
 {
-    bool FUN_00440d80();
+    bool IsDeleted_00440d80_2();
     void* BGSSaveFormBuffer_GetForm();
-    kNodeT<kShape>* FUN_00441110();
+    kNodeT<kShape>* GetMinLevel_00441110();
     kExt* NiAVObject_GetParent(int k);
     bool TESForm_GetHasSpokenFlag();
 };
@@ -4572,7 +4573,7 @@ struct kRef
 struct kShape
 {
     bool TESRegionPointList_IsInsideRegion(kP2* apTest);
-    bool FUN_008256d0();
+    bool IsEmpty_Class_008256d0();
 };
 
 struct kRefList
@@ -4587,11 +4588,11 @@ struct kPA2
 };
 struct kPA
 {
-    kPA2* FUN_0045cd60();
+    kPA2* GetNext_0045cd60();
 };
 struct kU2
 {
-    int FUN_00500940();
+    int GetHeader_00500940();
 };
 struct kU
 {
@@ -4603,25 +4604,25 @@ struct kCell
 };
 struct kProc
 {
-    void FUN_0063c8f0();
+    void SetCurrentClimate();
 };
-kProc* __stdcall FUN_0046dd00(void* p);
+kProc* __stdcall Sky_GetInstance(void* p);
 void __cdecl BSShaderManager_SetImageSpaceParameters(int apParamData);
 
 struct kActor
 {
-    bool FUN_004518e0();
+    bool HasWater_004518e0();
     float TESObjectCELL_GetWaterHeight();
-    bool FUN_00425fd0();
+    bool GetSeenData();
     int TESObjectCELL_GetMusicType(int apLoc);
     kPA* TESObjectCELL_GetbhkWorld();
     void* TESObjectCELL_GetClimate(int a);
     kU2* TESObjectCELL_GetUsableImageSpace();
-    kCell* FUN_0054ddd0();
-    int FUN_00544c30();
-    int FUN_00544c60();
-    kRefList* FUN_00547110(int abCreateIfNotFound);
-    void FUN_00548230(kRef* apRef, int abOnTop);
+    kCell* GetParentWorldSpace_0054ddd0();
+    int GetDataX();
+    int GetDataY();
+    kRefList* GetRegionList(int abCreateIfNotFound);
+    void TESObjectCELL_AddReference(kRef* apRef, int abOnTop);
 };
 
 bool __cdecl TESWaterSystem_GetCameraInPlaceableWater();
@@ -4631,13 +4632,14 @@ struct kQ2
 {
     void DecalCaster_Add(kPA* apWorld);
 };
-kQ2* __cdecl FUN_00622a70(float f, int a);
+kQ2* __cdecl DecalCaster_GetInstance(float f, int a);
 float __cdecl DecalCaster_GetMaxDecalWidthLarge();
 float __cdecl DecalCaster_GetMaxDecalWidthSmall();
 void __cdecl TESRegionDataImposter_SetImposterVisible(kRef* apImposter, int abVisible, int abInstantly);
 
 struct kZ
 {
+    static void operator delete(void* memory, unsigned int size);
     int unk0, unk4, unk8, unkC, unk10;
     static void* operator new(unsigned int n);
     kZ();
@@ -4710,6 +4712,7 @@ struct __declspec(align(16)) kH
 
 struct kW
 {
+    static void operator delete(void* memory, unsigned int size);
     int unk0, unk4, unk8, unkC, unk10, unk14, unk18;
     static void* operator new(unsigned int n);
     kW(kH* arInfo);
@@ -4786,8 +4789,8 @@ struct kVV3
 
 struct kDec
 {
-    bool FUN_00822510(int a);
-    void FUN_0066b0d0(kW* w);
+    bool Check(int a);
+    void Reset_Class_0066b0d0(kW* w);
     kVV* Modelloader_GetReferencedThis();
 };
 
@@ -4795,22 +4798,22 @@ struct kG1
 {
     void UpdateRelationStates(int a);
 };
-extern kG1* DAT_011c3b3c;
+extern kG1* g_modelLoader_011c3b3c;
 struct kG2
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
-extern kG2 DAT_011e08e0;
+extern kG2 bBorderRegionsEnabled;
 struct kG3
 {
     bool TES_CellTestRunning();
 };
-extern kG3* DAT_011dea10;
-extern kE* DAT_011dd380;
-extern float DAT_01015f5c;
-extern float DAT_01017d00;
-extern double DAT_01017a10;
-extern double DAT_01016968;
+extern kG3* g_TES_011dea10;
+extern kE* g_pPlayerMediaLocation;
+extern float g_fMaxFallDistance80F_01015f5c;
+extern float kFloat_0p001_01017d00;
+extern double kDouble_4096;
+extern double g_dCellHalfSize;
 
 struct kO
 {
@@ -4818,19 +4821,19 @@ struct kO
     int unk4, unk8, unkC;
     kO(int a, int b);
     void NiTArray_char_NiTMallocInterface_char_RemoveAll();
-    void FUN_0096a610(kRef** r);
+    void AddFirstEmpty(kRef** r);
 };
 
 struct kTyped
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
 };
 
 struct kRList
 {
-    void FUN_00470470();
-    bool FUN_008256d0();
-    void FUN_005ae3d0(kRef** r);
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
+    bool IsEmpty_Class_008256d0();
+    void AddHead_005ae3d0(kRef** r);
 };
 
 struct kRList2
@@ -4839,11 +4842,11 @@ struct kRList2
     int unk4;
     kRList2();
     ~kRList2();
-    void FUN_005ae3d0(kRef** r);
+    void AddHead_005ae3d0(kRef** r);
     bool BSSimpleList_TESLevSpell_IsInList(kRef** r);
     void RemoveMatchingItem(kRef** r);
-    void FUN_00470470();
-    bool FUN_008256d0();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
+    bool IsEmpty_Class_008256d0();
 };
 
 struct kContainer
@@ -6056,7 +6059,7 @@ struct kSelf
     int unkDE8;
     kDec mdec;
 
-    kActor* FUN_008d6f30();
+    kActor* GetParentCell_008d6f30_2();
     void SetParentCellAndUpdateController(kActor* p);
     void PlayerCharacter_SetOccupiedRegion(kRef* r);
     struct X5
@@ -6066,7 +6069,7 @@ struct kSelf
     X5* BSFile_GetDevice(int a);
     bool Actor_IsUnConscious();
     bool PlayerCharacter_IsSleeping();
-    kArea* FUN_00891170();
+    kArea* GetFilename();
     void* TESObjectREFR_GetWorldSpace();
     void PlayerCharacter_ResetAudioMarkerList();
     void PlayerCharacter_ResetMapMarkerStructList();
@@ -6074,45 +6077,45 @@ struct kSelf
 };
 
 // @fnv 0x0094cae0
-// src: COMMUNITY 0x0094cae0
+// src: XBOX_RETAIL_PDB 0x0094cae0
 // pdb: PlayerCharacter::SetParentCell | PlayerCharacter.obj | retail, upstream name already matches, high
 // pdb params: apCell
 // pdb locals: pw, bConsciousState, pMapData, OldRegionList, pRegionIter, pRegionList, binBorderRegion, fLowY, sw, nw, pCurrentRegion, fHighY, bDynamicsDrivenState, se, iX, fHighX, fLowX, pSoundOverrideRegion, pworld, iY, ne, pasl, info, loc ...
 void kSelf::PlayerCharacter_SetParentCell(kActor* apCell)
 {
-    if (apCell == FUN_008d6f30())
+    if (apCell == GetParentCell_008d6f30_2())
         return;
     if (!TESWaterSystem_GetCameraInPlaceableWater())
-        TESWaterSystem_SetCameraRelevantWaterHeight((apCell && apCell->FUN_004518e0()) ? apCell->TESObjectCELL_GetWaterHeight() : DAT_01015f5c);
+        TESWaterSystem_SetCameraRelevantWaterHeight((apCell && apCell->HasWater_004518e0()) ? apCell->TESObjectCELL_GetWaterHeight() : g_fMaxFallDistance80F_01015f5c);
     BSFile_GetDevice(0)->ExtraDataList_SetMultiBoundRef();
     SetParentCellAndUpdateController(apCell);
     if (apCell)
     {
-        if (!apCell->FUN_00425fd0())
+        if (!apCell->GetSeenData())
             PlayerCharacter_SetOccupiedRegion(0);
         FalloutRadio_NewCellEntered();
         m7b4 = apCell->TESObjectCELL_GetMusicType(0);
         kPA* pa = apCell->TESObjectCELL_GetbhkWorld();
         if (pa)
         {
-            kPA2* pa2 = pa->FUN_0045cd60();
+            kPA2* pa2 = pa->GetNext_0045cd60();
             pa2->SetFlags_004893c0(1);
         }
         v1fc(0);
-        if (FUN_008d6f30() && FUN_008d6f30()->TESObjectCELL_GetbhkWorld() && FUN_00622a70(DecalCaster_GetMaxDecalWidthLarge(), 0))
-            FUN_00622a70(DecalCaster_GetMaxDecalWidthLarge(), 1)->DecalCaster_Add(FUN_008d6f30()->TESObjectCELL_GetbhkWorld());
-        if (FUN_008d6f30() && FUN_008d6f30()->TESObjectCELL_GetbhkWorld() && FUN_00622a70(DecalCaster_GetMaxDecalWidthSmall(), 0))
-            FUN_00622a70(DecalCaster_GetMaxDecalWidthSmall(), 1)->DecalCaster_Add(FUN_008d6f30()->TESObjectCELL_GetbhkWorld());
-        if (mdec.FUN_00822510(0))
+        if (GetParentCell_008d6f30_2() && GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld() && DecalCaster_GetInstance(DecalCaster_GetMaxDecalWidthLarge(), 0))
+            DecalCaster_GetInstance(DecalCaster_GetMaxDecalWidthLarge(), 1)->DecalCaster_Add(GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld());
+        if (GetParentCell_008d6f30_2() && GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld() && DecalCaster_GetInstance(DecalCaster_GetMaxDecalWidthSmall(), 0))
+            DecalCaster_GetInstance(DecalCaster_GetMaxDecalWidthSmall(), 1)->DecalCaster_Add(GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld());
+        if (mdec.Check(0))
         {
             kZ* z = new kZ;
-            z->bhkSphereShape_Init(DAT_01017d00);
+            z->bhkSphereShape_Init(kFloat_0p001_01017d00);
             kH h;
             h.bhkRigidBodyCinfo_SetShape(z);
             int flags = 0x30000;
             flags |= 0x21;
             h.bhkRigidBodyCinfo_SetCollisionFilter(flags);
-            mdec.FUN_0066b0d0(new kW(&h));
+            mdec.Reset_Class_0066b0d0(new kW(&h));
             mdec.Modelloader_GetReferencedThis()->bhkRigidBody_SetActive(1);
             mdec.Modelloader_GetReferencedThis()->ve4(4);
             mdec.Modelloader_GetReferencedThis()->bhkWorldObject_GetCollidableRw()->NiAlphaProperty_SetTestRef(9);
@@ -6121,15 +6124,15 @@ void kSelf::PlayerCharacter_SetParentCell(kActor* apCell)
             NI2HK(&q, &r);
             mdec.Modelloader_GetReferencedThis()->bhkRigidBody_SetNiPosition(&r);
         }
-        mdec.Modelloader_GetReferencedThis()->v9c(FUN_008d6f30()->TESObjectCELL_GetbhkWorld());
+        mdec.Modelloader_GetReferencedThis()->v9c(GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld());
         bool busy = Actor_IsUnConscious() || v22c(0) || v2e8() || v230();
         bool idle = !busy && !PlayerCharacter_IsSleeping();
         if (idle)
             v494();
-        DAT_011c3b3c->UpdateRelationStates(0);
-        FUN_0046dd00(apCell->TESObjectCELL_GetClimate(0))->FUN_0063c8f0();
-        BSShaderManager_SetImageSpaceParameters(apCell->TESObjectCELL_GetUsableImageSpace()->FUN_00500940());
-        kCell* cell = apCell->FUN_0054ddd0();
+        g_modelLoader_011c3b3c->UpdateRelationStates(0);
+        Sky_GetInstance(apCell->TESObjectCELL_GetClimate(0))->SetCurrentClimate();
+        BSShaderManager_SetImageSpaceParameters(apCell->TESObjectCELL_GetUsableImageSpace()->GetHeader_00500940());
+        kCell* cell = apCell->GetParentWorldSpace_0054ddd0();
         bool found = false;
         m79c = 0;
         if (m7b0)
@@ -6138,41 +6141,41 @@ void kSelf::PlayerCharacter_SetParentCell(kActor* apCell)
             delete m7b0;
             m7b0 = 0;
         }
-        int ix = apCell->FUN_00544c30();
-        int iy = apCell->FUN_00544c60();
+        int ix = apCell->GetDataX();
+        int iy = apCell->GetDataY();
         float x0 = ix << 12;
-        float x1 = x0 + DAT_01017a10;
+        float x1 = x0 + kDouble_4096;
         float y0 = iy << 12;
-        float y1 = y0 + DAT_01017a10;
+        float y1 = y0 + kDouble_4096;
         kP2 c0(x0, y0);
         kP2 c1(x0, y1);
         kP2 c2(x1, y0);
         kP2 c3(x1, y1);
-        m774.FUN_00470470();
-        DAT_011dd380 = 0;
+        m774.BSSimpleList_VATS_COMMAND_RemoveAll();
+        g_pPlayerMediaLocation = 0;
         kRList2 list;
         kNodeT<kRef>* n = &m764 ? &m764.head : 0;
         while (n && *n->Get())
         {
             kRef* x = *n->Get();
             if (x)
-                list.FUN_005ae3d0(&x);
+                list.AddHead_005ae3d0(&x);
             n = n->Next();
         }
-        m764.head.FUN_00470470();
+        m764.head.BSSimpleList_VATS_COMMAND_RemoveAll();
         kE* best = 0;
-        kRefList* rl = apCell->FUN_00547110(1);
+        kRefList* rl = apCell->GetRegionList(1);
         kRef* ref;
         for (kNodeT<kRef>* it = rl ? &rl->head : 0; it && (ref = *it->Get()) != 0; it = it->Next())
         {
-            kP2 pos(&FUN_00891170()->pos);
+            kP2 pos(&GetFilename()->pos);
             kNodeT<kRef>* sub = 0;
-            if (ref->FUN_00440d80() || (ref->BGSSaveFormBuffer_GetForm() && ref->BGSSaveFormBuffer_GetForm() != TESObjectREFR_GetWorldSpace()) ||
-                !ref->FUN_00441110() || ref->FUN_00441110()->FUN_008256d0())
+            if (ref->IsDeleted_00440d80_2() || (ref->BGSSaveFormBuffer_GetForm() && ref->BGSSaveFormBuffer_GetForm() != TESObjectREFR_GetWorldSpace()) ||
+                !ref->GetMinLevel_00441110() || ref->GetMinLevel_00441110()->IsEmpty_Class_008256d0())
                 continue;
             bool done = false;
             kShape* sh;
-            for (kNodeT<kShape>* m = ref->FUN_00441110(); !done && m && (sh = *m->Get()) != 0; m = m->Next())
+            for (kNodeT<kShape>* m = ref->GetMinLevel_00441110(); !done && m && (sh = *m->Get()) != 0; m = m->Next())
             {
                 if (sh->TESRegionPointList_IsInsideRegion(&pos))
                 {
@@ -6184,7 +6187,7 @@ void kSelf::PlayerCharacter_SetParentCell(kActor* apCell)
                     {
                         if (e->TESRegionData_GetOverride() && (!best || (best != e && best->TESRegionData_GetPriority() < e->TESRegionData_GetPriority())))
                         {
-                            m774.FUN_00470470();
+                            m774.BSSimpleList_VATS_COMMAND_RemoveAll();
                             best = e;
                         }
                         if (!best || best == e)
@@ -6192,11 +6195,11 @@ void kSelf::PlayerCharacter_SetParentCell(kActor* apCell)
                             sub = e->GetOffsetC();
                             while (sub && *sub->Get())
                             {
-                                m774.FUN_005ae3d0(sub->Get());
+                                m774.AddHead_005ae3d0(sub->Get());
                                 sub = sub->Next();
                             }
                             if (e->v30())
-                                DAT_011dd380 = e;
+                                g_pPlayerMediaLocation = e;
                         }
                     }
                     if (ref->TESForm_GetHasSpokenFlag())
@@ -6225,16 +6228,16 @@ void kSelf::PlayerCharacter_SetParentCell(kActor* apCell)
             {
                 if (!m7b0)
                     m7b0 = new kO(1, 1);
-                m7b0->FUN_0096a610(&ref);
+                m7b0->AddFirstEmpty(&ref);
             }
         }
-        if (*DAT_011e08e0.FUN_00408d60() && cell && cell->IsFlag8Set() && !DAT_011dea10->TES_CellTestRunning() && !found)
+        if (*bBorderRegionsEnabled.Bool_00408d60() && cell && cell->IsFlag8Set() && !g_TES_011dea10->TES_CellTestRunning() && !found)
         {
             kTyped* t39 = 0;
             kTyped* t41 = 0;
             if (m7ac)
             {
-                switch (m7ac->FUN_00401170())
+                switch (m7ac->GetFormType_00401170())
                 {
                 case 0x39:
                     t39 = m7ac;
@@ -6246,13 +6249,13 @@ void kSelf::PlayerCharacter_SetParentCell(kActor* apCell)
             }
             if (t39 && t39 != (kTyped*)apCell)
                 m79d = 1;
-            else if (t41 && t41 != (kTyped*)apCell->FUN_0054ddd0())
+            else if (t41 && t41 != (kTyped*)apCell->GetParentWorldSpace_0054ddd0())
                 m79d = 1;
             else
             {
                 kP3 d = *v1f4();
                 d.Subtract(&m7a0);
-                if (d.FUN_00457990() > DAT_01016968)
+                if (d.Length_00457990() > g_dCellHalfSize)
                     m79d = 1;
             }
         }
@@ -6285,12 +6288,12 @@ void kSelf::PlayerCharacter_SetParentCell(kActor* apCell)
                 if (e)
                 {
                     kE* e2 = e;
-                    kNodeT<kRef>* k = e2->FUN_00413f40();
+                    kNodeT<kRef>* k = e2->GetName_Class();
                     while (k)
                     {
                         if (*k->Get())
                         {
-                            FUN_008d6f30()->FUN_00548230(*k->Get(), 0);
+                            GetParentCell_008d6f30_2()->TESObjectCELL_AddReference(*k->Get(), 0);
                             TESRegionDataImposter_SetImposterVisible(*k->Get(), 1, 0);
                         }
                         k = k->Next();
@@ -6299,12 +6302,12 @@ void kSelf::PlayerCharacter_SetParentCell(kActor* apCell)
             }
             n2 = n2->Next();
         }
-        list.FUN_00470470();
+        list.BSSimpleList_VATS_COMMAND_RemoveAll();
     }
     else
     {
-        m774.FUN_00470470();
+        m774.BSSimpleList_VATS_COMMAND_RemoveAll();
         UpdateRegionSounds();
     }
 }
-}  // namespace fnv_0094cae0
+}  // namespace fnv_SetParentCell

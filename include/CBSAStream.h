@@ -17,6 +17,6 @@ public:
     virtual void vf05();
     virtual void vf06();
 
-    void Unlock_0082f1d0();
+    void ScalarDeletingDestructor();
     unsigned __int64 GetStreamPosition(unsigned __int64* puiPosition);
 };

@@ -14,8 +14,8 @@ public:
 
     virtual ~ExtraLinkedRefChildren();
 
-    void FUN_004335d0();
-    void* __thiscall FUN_004335a0(unsigned int flags);
+    void ExtraLinkedRefChildren_Destruct();
+    void* __thiscall ScalarDeletingDestructor_004335a0(unsigned int flags);
 
     ListX items;
 };

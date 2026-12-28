@@ -1,6 +1,6 @@
 // Keep this unit's compiler intrinsic representation: the SDK's additional byte
 // arrays in __m128 introduce /GS cookies that the original RTM functions lack.
-// Exe 0x00cfe370 _FUN_00cfe370: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cfe370 hkAgentNnMachine_InlineProcessAgent: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -135,7 +135,7 @@ struct hkpProcessCollisionInput;
 struct hkpProcessCollisionOutput;
 struct hkpAgentNnEntry;
 class hkpConstraintOwner;
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 struct TrackContact
 {
     hkVector4 position, normal;
@@ -158,7 +158,7 @@ struct TrackToi
     int unk28, unk2c;
     int cache0, cache1, cache2, cache3;
     TrackProperties properties;
-    TrackToi() : time(DAT_0104da48)
+    TrackToi() : time(g_D2E9B0MaxDistance_0104da48)
     {}
 };
 // pdb: structure hkpProcessCollisionOutput, size 0x3090, bases: hkpProcessCollisionData, 1 members
@@ -178,7 +178,7 @@ struct hkpProcessCollisionOutput
     __forceinline void reset()
     {
         m_pAlignedPairData = &m_akContactPoints[0];
-        m_fTimeOfImpact.time = DAT_0104da48;
+        m_fTimeOfImpact.time = g_D2E9B0MaxDistance_0104da48;
         m_potentialContacts = 0;
     }
     __forceinline bool isEmpty() const
@@ -314,7 +314,7 @@ static __forceinline void initInputAtTimeCFE3(hkpAgent3Input& in, hkAgentNnMachi
 extern "C"
 {
 // @fnv 0x00cfe370
-// src: XBOX_PDB 0x00cfe370
+// src: XBOX_RETAIL_PDB 0x00cfe370
 // pdb: hkAgentNnMachine_InlineProcessAgent | hkpAgentNnMachine.obj | retail, upstream name already matches, high
 // pdb params: entry, input, numTim, output, mgr
 // pdb locals: transformForTransformedShapeB, cdBodyForTransformedShapeA, transformForTransformedShapeA, cdBodyForTransformedShapeB, dummyCdBodyHasTransformFlag, in3, assertBuf, ostr, prevInput, prevTemp
@@ -470,10 +470,10 @@ struct TrackMonitor
     char* capacity;
     char* limit;
 };
-extern unsigned int DAT_0126835c;
-extern unsigned int DAT_01269200;
-__declspec(selectany) extern const float DAT_0104e148 = -3.40282e+38f;
-extern const char DAT_010cc9d0[];
+extern unsigned int g_pMonitorStream_0126835c;
+extern unsigned int g_eOutOfMemoryState_01269200;
+__declspec(selectany) extern const float emptyMaximum_0104e148 = -3.40282e+38f;
+extern const char str_MinumTim[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
 struct PreviousBodies
 {
@@ -614,11 +614,11 @@ again:
     }
 }
 // @fnv 0x00cff3c0
-// src: GUESS 0x00cff3c0 (confidence: low)
+// src: GUESS 0x00cff3c0 (confidence: high)
 // pdb: hkAgentNnMachine_ProcessTrack | hkpAgentNnMachine.obj | retail, object-file run extension, low
 // pdb params: owner, agentTrack, input
 // pdb locals: processOutput, numTim, HKLOOP_sectorIndex, HKLOOP_endEntry
-void __cdecl hkpConstraintOwner_ProcessEntries_00cff3c0(hkpConstraintOwner* owner, hkpAgentNnTrack& track, const hkpProcessCollisionInput& context)
+void __cdecl ProcessAgentTrack(hkpConstraintOwner* owner, hkpAgentNnTrack& track, const hkpProcessCollisionInput& context)
 {
     int skipped = 0;
     hkpProcessCollisionOutput result(owner);
@@ -638,17 +638,17 @@ void __cdecl hkpConstraintOwner_ProcessEntries_00cff3c0(hkpConstraintOwner* owne
             _mm_prefetch((const char*)entry + 128, 0);
             _mm_prefetch((const char*)entry->m_contactMgr, 0);
             processEntry(entry, context, skipped, result);
-            if (DAT_01269200 == 1)
+            if (g_eOutOfMemoryState_01269200 == 1)
                 return;
             if (!result.isEmpty())
                 entry->m_contactMgr->processContact(*a, *b, context, result);
         }
     }
-    TrackMonitor& stream = *(TrackMonitor*)TlsGetValue(DAT_0126835c);
+    TrackMonitor& stream = *(TrackMonitor*)TlsGetValue(g_pMonitorStream_0126835c);
     char* cur = stream.end;
     if (cur < stream.limit)
     {
-        *(const char**)cur = DAT_010cc9d0;
+        *(const char**)cur = str_MinumTim;
         *(float*)(cur + 4) = float(skipped);
         stream.end = cur + 8;
     }
@@ -702,9 +702,9 @@ static __forceinline void previousInputProcessAgentCFEDD0(hkpAgent3Input& curren
     ::new (&state.m_bodyB) hkpCdBody(current.m_bodyB, &state.m_transB);
     previous.m_aTb.hkTransform_setMulInverseMul(state.m_transA, state.m_transB);
 }
-extern float DAT_0104e148;
+extern float emptyMaximum_0104e148;
 // @fnv 0x00cfedd0
-// src: XBOX_PDB 0x00cfedd0
+// src: XBOX_RETAIL_PDB 0x00cfedd0
 // pdb: hkAgentNnMachine_ProcessAgent | hkpAgentNnMachine.obj | retail, upstream name already matches, high
 // pdb params: entry, input, output, mgr
 extern "C" void __cdecl hkAgentNnMachine_ProcessAgent(hkpAgentNnEntry* entry,

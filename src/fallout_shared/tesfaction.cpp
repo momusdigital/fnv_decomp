@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define DestroyAndFree DestroyAndFree_fnv_005fc8d0
+#define DestroyAndFree DestroyAndFree_fnv
 
 #include "../../include/BSStringT.h"
 // fallout_shared/tesfaction.cpp: faction records, reactions, and rank data.
@@ -51,6 +51,7 @@ extern "C" void* __cdecl memset(void*, int, size_t);
 extern TESDataHandler* g_dataHandler;
 
 // @fnv 0x005fc840
+// src: XBOX_DEBUG_PDB 0x005fc840
 // pdb: TESFaction::ClearData | TESFaction.obj | debug, upstream name already matches, high
 void TESFaction::ClearData()
 {
@@ -58,6 +59,7 @@ void TESFaction::ClearData()
 }
 
 // @fnv 0x005fc800
+// src: XBOX_DEBUG_PDB 0x005fc800
 // pdb: TESFaction::InitializeData | TESFaction.obj | debug, object-file gap fill, medium
 void TESFaction::ResetFormData()
 {
@@ -69,6 +71,7 @@ void TESFaction::ResetFormData()
 
 // Reverts the form from the load buffer, then initializes the reaction's load-game state from the same buffer.
 // @fnv 0x005fd7d0
+// src: XBOX_RETAIL_PDB 0x005fd7d0
 // pdb: TESFaction::InitLoadGame | TESFaction.obj | retail, upstream name already matches, high
 // pdb params: aiFlags, aiOldFlags
 void TESFaction::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -78,6 +81,7 @@ void TESFaction::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x005fd800
+// src: XBOX_RETAIL_PDB 0x005fd800
 // pdb: TESFaction::Revert | TESFaction.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void TESFaction::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -106,6 +110,7 @@ void TESFaction::ClearRankDataList()
 }
 
 // @fnv 0x005fcf80
+// src: XBOX_RETAIL_PDB 0x005fcf80
 // pdb: TESFaction::InitItem | TESFaction.obj | retail, upstream name already matches, high
 // pdb locals: itempint
 void TESFaction::InitItem()
@@ -125,6 +130,7 @@ void TESFaction::InitItem()
 }
 
 // @fnv 0x005fd730
+// src: XBOX_RETAIL_PDB 0x005fd730
 // pdb: TESFaction::LoadGame | TESFaction.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void TESFaction::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -140,28 +146,29 @@ void TESFaction::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
 }
 
-extern unsigned int _data_011c16bc;
-struct SB005fc900
+extern unsigned int g_uiSharedDword;
+struct DestroyEmptyObject_SB
 {
     char p[8];
-    ~SB005fc900();
+    ~DestroyEmptyObject_SB();
 };
-struct TT005fc900
+struct DestroyEmptyObject_TT
 {
-    virtual ~TT005fc900();
+    virtual ~DestroyEmptyObject_TT();
     char p[0xc];
 };
-struct FUN_005fc900 : public SB005fc900
+struct DestroyEmptyObject_Class : public DestroyEmptyObject_SB
 {
-    SB005fc900 s;
-    TT005fc900 t;
-    ~FUN_005fc900();
+    DestroyEmptyObject_SB s;
+    DestroyEmptyObject_TT t;
+    ~DestroyEmptyObject_Class();
 };
-// Destructor for FUN_005fc900 that destroys its embedded SB005fc900 and TT005fc900 members.
+// Destructor for DestroyEmptyObject_Class that destroys its embedded DestroyEmptyObject_SB and DestroyEmptyObject_TT members.
 // @fnv 0x005fc900
+// src: GUESS 0x005fc900 (confidence: low)
 // pdb: TESFaction::AddMinorCrime | TESFaction.obj | retail, object-file run extension, low
 // pdb params: aiCount, bModRep
-FUN_005fc900::~FUN_005fc900()
+DestroyEmptyObject_Class::~DestroyEmptyObject_Class()
 {}
 
 
@@ -174,8 +181,9 @@ int FactionAccess::TESFaction_GetFactionReaction(TESFaction* pFaction)
     return TESReactionForm::GetReaction(pFaction);
 }
 
-// Forwards f and r to the object at this+0x24 via FUN_0048c220, then calls v12(4).
+// Forwards f and r to the object at this+0x24 via SetFightReaction, then calls v12(4).
 // @fnv 0x005fd430
+// src: XBOX_RETAIL_PDB 0x005fd430
 // pdb: TESFaction::SetFactionFightReaction | TESFaction.obj | retail, upstream name already matches, high
 // pdb params: apFaction, aiFightReaction
 void TESFaction::SetFactionFightReaction(TESFaction* apFaction, _FightReaction::Type aiFightReaction)
@@ -216,7 +224,7 @@ void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
@@ -227,7 +235,7 @@ struct DelStandIn
 // pdb: RANK_DATA::`scalar deleting destructor' | TESFaction.obj | debug, object-file run extension, low
 void* DelStandIn::DestroyAndFree(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -235,6 +243,7 @@ void* DelStandIn::DestroyAndFree(unsigned int flags)
 }
 
 // @fnv 0x005fc680
+// src: XBOX_RETAIL_PDB 0x005fc680
 // pdb: TESFaction::TESFaction | TESFaction.obj | retail, upstream name already matches, high
 TESFaction::TESFaction()
 {
@@ -242,22 +251,24 @@ TESFaction::TESFaction()
     SetFormType(static_cast<ENUM_FORM_ID>(8));
 }
 
-namespace fnv_005fc730 {
+namespace fnv_ScalarDeletingDestructor {
 extern "C" void* __cdecl Deallocate(void*);
 }
 
 // @fnv 0x005fc730
+// src: EXE 0x005fc730
 // pdb: TESFaction::`scalar deleting destructor' | TESFaction.obj | retail, vtable slot, high
 void* FactionAccess::DestroyAndFree(unsigned int flags)
 {
     TESFaction::~TESFaction();
     if (flags & 1)
-        fnv_005fc730::Deallocate(this);
+        fnv_ScalarDeletingDestructor::Deallocate(this);
     return this;
 }
 
 // Returns the sum of the save sizes of the object and its sub-object at offset 0x24, plus 4 when aiFlags has bit 2 set.
 // @fnv 0x005fd550
+// src: XBOX_RETAIL_PDB 0x005fd550
 // pdb: TESFaction::GetSaveSize | TESFaction.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: isize
@@ -272,17 +283,17 @@ unsigned short FactionAccess::GetFactionSaveSize(unsigned int aiFlags)
 }
 
 
-struct FUN_005ff520_shell
+struct GetIndexForChild_Class
 {
     unsigned int TESIdleForm_GetIndexForChild(unsigned int apChild);
 };
 
 // @fnv 0x005ff520
-// src: COMMUNITY 0x005ff520
+// src: XBOX_DEBUG_PDB 0x005ff520
 // pdb: TESIdleForm::GetIndexForChild | TESIdleForm.obj | debug, upstream name already matches, high
 // pdb params: apChild
 // pdb locals: iretval
-unsigned int FUN_005ff520_shell::TESIdleForm_GetIndexForChild(unsigned int apChild)
+unsigned int GetIndexForChild_Class::TESIdleForm_GetIndexForChild(unsigned int apChild)
 {
     unsigned int index = 0xffffffff;
     if (*reinterpret_cast<NiFormArray**>(reinterpret_cast<char*>(this) + 0x40))
@@ -297,7 +308,7 @@ template <int N> struct EndianSizeTag
 {
 };
 void __cdecl BSEndian(int*, EndianSizeTag<2>);
-struct Class005a6b10
+struct TESRegionSound
 {
     int m0;
     int m1;
@@ -306,9 +317,9 @@ struct Class005a6b10
 };
 // Byte-swaps the three int fields m0, m1 and m2 via BSEndian.
 // @fnv 0x005a6b10
-// src: XBOX_PDB 0x005a6b10
+// src: XBOX_DEBUG_PDB 0x005a6b10
 // pdb: TESRegionSound::Endian | TESRegionDataSound.obj | debug, upstream name already matches, high
-void Class005a6b10::TESRegionSound_Endian()
+void TESRegionSound::TESRegionSound_Endian()
 {
     BSEndian(&m0, EndianSizeTag<2>());
     BSEndian(&m1, EndianSizeTag<2>());
@@ -329,6 +340,7 @@ struct ReactionLegacyAccess : TESReactionForm
     void LoadReactions(unsigned int aiFlags, unsigned int aiCurrentFlags);
 };
 // @fnv 0x005fd5c0
+// src: XBOX_RETAIL_PDB 0x005fd5c0
 // pdb: TESFaction::SaveGame | TESFaction.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void FactionAccess::SaveLegacyGame(unsigned int aiFlags)
@@ -340,6 +352,7 @@ void FactionAccess::SaveLegacyGame(unsigned int aiFlags)
 }
 
 // @fnv 0x005fd610
+// src: XBOX_RETAIL_PDB 0x005fd610
 // pdb: TESFaction::LoadGame | TESFaction.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void FactionAccess::LoadLegacyGame(unsigned int aiFlags, unsigned int aiCurrentFlags)
@@ -371,7 +384,7 @@ void FactionAccess::TESFaction_SetFactionReaction(struct TESForm* pFaction, int 
     MarkAsModified(4);
 }
 
-// Calls the helper's FUN_0048c0b0 with a and b, then invokes virtual v18 with 4.
+// Calls the helper's ModReaction with a and b, then invokes virtual v18 with 4.
 // @fnv 0x005fd400
 // src: XBOX_RETAIL_PDB 0x005fd400
 // pdb: TESFaction::ModFactionReaction | TESFaction.obj | retail, object-file run extension, high
@@ -387,6 +400,7 @@ struct ReactionResolver
     void ResolveGroupReactionForms(unsigned int, unsigned int);
 };
 // @fnv 0x005fd660
+// src: XBOX_DEBUG_PDB 0x005fd660
 // pdb: TESFaction::InitLoadGame | TESFaction.obj | debug, object-file gap fill, medium
 // pdb params: aiFlags, aiOldFlags
 void FactionAccess::ResolveReactions(unsigned int auiArg1, unsigned int auiArg2)
@@ -420,6 +434,7 @@ struct Flt
 
 // Copies faction data from apCopy: base copy, rotation, noon sound, then deep-copies each rank entry into this faction's rank list.
 // @fnv 0x005fd210
+// src: XBOX_RETAIL_PDB 0x005fd210
 // pdb: TESFaction::Copy | TESFaction.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pCopyRankList, faction, pRankList, pdata
@@ -455,12 +470,13 @@ void FactionAccess::CopyFaction(TESForm* apCopy)
 }
 
 // @fnv 0x005fd690
+// src: XBOX_RETAIL_PDB 0x005fd690
 // pdb: TESFaction::SaveGame | TESFaction.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void FactionAccess::SaveFactionGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     ((BGSSaveFormBuffer*)this)->SaveIfChanged(apSaveGameBuffer);
-    ((BGSSaveFormBuffer*)((char*)this + 0x24))->FUN_0048c9d0(apSaveGameBuffer);
+    ((BGSSaveFormBuffer*)((char*)this + 0x24))->SaveGame_0048c9d0(apSaveGameBuffer);
     if (apSaveGameBuffer->GetChangeFlags(2u).operator bool())
         apSaveGameBuffer->SaveData((char*)this + 0x34, 4, 0);
     if (apSaveGameBuffer->GetChangeFlags(0x80000000).operator bool())
@@ -470,13 +486,13 @@ void FactionAccess::SaveFactionGame(BGSSaveFormBuffer* apSaveGameBuffer)
     }
 }
 
-namespace fnv_005fd850 {
+namespace fnv_ValidateFactionReactions {
 int __fastcall TESDataHandler_GetFactions(int);
 int __fastcall FNV_GetFormType(TESForm*);
 void FNV_Warning(const char*, ...);
-struct Node_006815c0
+struct GetItem_Node
 {
-    void** _ref_006815c0();
+    void** GetItem_ref_006815c0();
 };
 struct TgtOps
 {
@@ -484,9 +500,9 @@ struct TgtOps
 };
 struct _FactionSub
 {
-    int FUN_0048c1b0(TESFaction*);
+    int GetFactionCombatRelation(TESFaction*);
 };
-struct Reaction_5fd850
+struct ValidateFactionReactions_Reaction
 {
     TESFaction* pFaction;
     int iMod;
@@ -501,19 +517,19 @@ void ValidateFactionReactions()
     BSSimpleList<TESFaction*>* pIter = (BSSimpleList<TESFaction*>*)TESDataHandler_GetFactions((int)g_dataHandler);
     while (pIter)
     {
-        TESFaction* pFaction = (TESFaction*)*((Node_006815c0*)pIter)->_ref_006815c0();
+        TESFaction* pFaction = (TESFaction*)*((GetItem_Node*)pIter)->GetItem_ref_006815c0();
         if (pFaction)
         {
-            BSSimpleList<Reaction_5fd850*>* pRIter =
-                (BSSimpleList<Reaction_5fd850*>*)((TgtOps*)((char*)pFaction + 0x24))->GetPosition();
+            BSSimpleList<ValidateFactionReactions_Reaction*>* pRIter =
+                (BSSimpleList<ValidateFactionReactions_Reaction*>*)((TgtOps*)((char*)pFaction + 0x24))->GetPosition();
             while (pRIter)
             {
-                Reaction_5fd850* pReaction = (Reaction_5fd850*)*((Node_006815c0*)pRIter)->_ref_006815c0();
+                ValidateFactionReactions_Reaction* pReaction = (ValidateFactionReactions_Reaction*)*((GetItem_Node*)pRIter)->GetItem_ref_006815c0();
                 if (pReaction && pReaction->pFaction && FNV_GetFormType((TESForm*)pReaction->pFaction) == 8 &&
                     (pReaction->eReaction == 3 || pReaction->eReaction == 2))
                 {
                     TESFaction* pOther = pReaction->pFaction;
-                    int iFactionReaction = ((_FactionSub*)((char*)pOther + 0x24))->FUN_0048c1b0(pFaction);
+                    int iFactionReaction = ((_FactionSub*)((char*)pOther + 0x24))->GetFactionCombatRelation(pFaction);
                     if (iFactionReaction != 2 && iFactionReaction != 3)
                     {
                         FNV_Warning(
@@ -530,9 +546,10 @@ void ValidateFactionReactions()
         pIter = pIter->GetNext();
     }
 }
-}  // namespace fnv_005fd850
+}  // namespace fnv_ValidateFactionReactions
 
 // @fnv 0x005fc760
+// src: XBOX_RETAIL_PDB 0x005fc760
 // pdb: TESFaction::~TESFaction | TESFaction.obj | retail, upstream name already matches, high
 TESFaction::~TESFaction()
 {
@@ -570,6 +587,7 @@ struct TESFactionSaveShell : TESFaction
 };
 
 // @fnv 0x005fc9d0
+// src: XBOX_RETAIL_PDB 0x005fc9d0
 // pdb: TESFaction::Save | TESFaction.obj | retail, vtable slot, high
 // pdb locals: iRank, pRankList, pdata, itempint
 void TESFactionSaveShell::SaveFactionData()
@@ -617,6 +635,7 @@ class FactionLoader : public TESFaction
 
 // Reads a faction record's chunks (editor ID, bounds, full name, reactions, flags, ranks, reputation) from file until no chunks remain and returns true.
 // @fnv 0x005fcb70
+// src: XBOX_RETAIL_PDB 0x005fcb70
 // pdb: TESFaction::Load | TESFaction.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: pRankData, pMessage, pdata, dataOld, pTemp, itempint
@@ -720,9 +739,9 @@ bool FactionLoader::LoadFactionRecord(TESFile* apFile)
 struct FactionCompareAccess : TESFaction
 {
     bool TESForm_CompareAllComponents(TESForm*);
-    const FactionSaveData* NiAVObject_GetRotate_006a9540();
+    const FactionSaveData* NiAVObject_GetLocalTransform();
     TESReputation* GetField38();
-    BSSimpleList<FactionRankPresentation*>* ComputeValue_005a8080();
+    BSSimpleList<FactionRankPresentation*>* GetRankDataList_005a8080();
     bool IsDifferentFrom(TESForm* apCompare);
 };
 
@@ -730,11 +749,12 @@ struct RankStringAccess : BSStringT<char>
 {
     unsigned int BSStringT_char_Length() const;
     const char* Modelloader_GetReferencedThis() const;
-    int FUN_00408a80(const char*, bool) const;
+    int BSStringT_char_StrCmp(const char*, bool) const;
 };
 
 // Returns true if this faction differs from other in save data, reputation, or rank presentation lists; false if identical.
 // @fnv 0x005fd000
+// src: XBOX_RETAIL_PDB 0x005fd000
 // pdb: TESFaction::Compare | TESFaction.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp, pCompRankList, pRankList, pdata, pcompdata
@@ -745,13 +765,13 @@ bool FactionCompareAccess::IsDifferentFrom(TESForm* apCompare)
         return true;
     if (TESForm_CompareAllComponents(faction2))
         return true;
-    if (memcmp(&data, faction2->NiAVObject_GetRotate_006a9540(), 4))
+    if (memcmp(&data, faction2->NiAVObject_GetLocalTransform(), 4))
         return true;
     if (pReputation != faction2->GetField38())
         return true;
 
-    BSSimpleList<FactionRankPresentation*>* node1 = ComputeValue_005a8080();
-    BSSimpleList<FactionRankPresentation*>* node2 = faction2->ComputeValue_005a8080();
+    BSSimpleList<FactionRankPresentation*>* node1 = GetRankDataList_005a8080();
+    BSSimpleList<FactionRankPresentation*>* node2 = faction2->GetRankDataList_005a8080();
     while (node1 && !node1->IsEmpty())
     {
         if (!node2 || !node2->GetItem())
@@ -765,7 +785,7 @@ bool FactionCompareAccess::IsDifferentFrom(TESForm* apCompare)
                 static_cast<RankStringAccess&>(current->m_kMaleRankName).BSStringT_char_Length())
                 return true;
             else if (static_cast<RankStringAccess&>(current2->m_kMaleRankName)
-                         .FUN_00408a80(static_cast<RankStringAccess&>(current->m_kMaleRankName).Modelloader_GetReferencedThis(), false))
+                         .BSStringT_char_StrCmp(static_cast<RankStringAccess&>(current->m_kMaleRankName).Modelloader_GetReferencedThis(), false))
                 return true;
         }
         if (static_cast<RankStringAccess&>(current2->m_kFemaleRankName).BSStringT_char_Length() ||
@@ -775,7 +795,7 @@ bool FactionCompareAccess::IsDifferentFrom(TESForm* apCompare)
                 static_cast<RankStringAccess&>(current->m_kFemaleRankName).BSStringT_char_Length())
                 return true;
             else if (static_cast<RankStringAccess&>(current2->m_kFemaleRankName)
-                         .FUN_00408a80(static_cast<RankStringAccess&>(current->m_kFemaleRankName).Modelloader_GetReferencedThis(),
+                         .BSStringT_char_StrCmp(static_cast<RankStringAccess&>(current->m_kFemaleRankName).Modelloader_GetReferencedThis(),
                                        false))
                 return true;
         }

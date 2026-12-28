@@ -37,7 +37,7 @@ public:
 
     NavMeshInfoMap();
     bool Load(TESFile* file);
-    NavMeshInfo* FUN_00693d70(unsigned int formID);
+    NavMeshInfo* GetNavMeshInfo(unsigned int formID);
     bool CheckAllNavmeshBoundingBoxes();
     void AddInfoToCellKeyMap(NavMeshInfo* apNavMeshInfo);
     void ClearNavMeshInfoMaps();
@@ -47,9 +47,9 @@ public:
     void StartSave();
     void EndSave();
     void SetAlteredAndRevertNavMeshes(bool value);
-    bool FUN_00460340();
+    bool GetDeleted_00460340();
     bool ProcessBeforeSave();
-    bool SavesBefore_006b6910(TESForm* form);
+    bool SavesBefore(TESForm* form);
     void RegisterNavMeshInfo(TeleportableReference* info);
     void RemoveNavMeshInfo(unsigned int auiNavMeshID);
     void RemoveNavMeshInfo(NavMesh* auiNavMeshID);

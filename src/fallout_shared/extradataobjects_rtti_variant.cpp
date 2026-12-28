@@ -37,6 +37,7 @@ void* __cdecl operator new[](unsigned int size);
 void __cdecl operator delete[](void* pointer);
 extern "C" void* __cdecl memcpy(void* destination, const void* source, unsigned int size);
 // @fnv 0x00877a30
+// src: XBOX_DEBUG_PDB 0x00877a30
 // pdb: NiTArray<NiTexturingProperty::Map *,NiTMallocInterface<NiTexturingProperty::Map *> >::GetAt | TESDataHandler.obj | debug, call graph, medium
 // pdb params: uiIndex
 template <> TESObjectREFR*& NiTArray<TESObjectREFR*, NiTNewInterface<TESObjectREFR*> >::GetAt(unsigned int index)
@@ -44,6 +45,7 @@ template <> TESObjectREFR*& NiTArray<TESObjectREFR*, NiTNewInterface<TESObjectRE
     return m_pBase[index];
 }
 // @fnv 0x00438470
+// src: XBOX_RETAIL_PDB 0x00438470
 // pdb: BSStringT<char>::Set | ExtraDataObjects.obj | retail, call graph, medium
 // pdb params: arString
 // pdb locals: inewLen, pold
@@ -89,16 +91,16 @@ void __cdecl ResolveFormID(unsigned int* apFormID, TESFile* apFile);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int auiFormID);
 void __cdecl FNV_Warning(const char* apFormat, ...);
 
-// Shared ExtraLitWaterRefs.h lacks FUN_00434050 (0x00434050, also bound by extradatalist.cpp); retain the real layout locally until it is declared.
+// Shared ExtraLitWaterRefs.h lacks InitItem (0x00434050, also bound by extradatalist.cpp); retain the real layout locally until it is declared.
 class BSExtraDataEx;
 
 
 // @fnv 0x00434050
-// src: XBOX_PDB 0x00434050
+// src: XBOX_RETAIL_PDB 0x00434050
 // pdb: ExtraLitWaterRefs::InitItem | ExtraDataObjects.obj | retail, object-file run extension, high
 // pdb params: apOwner
 // pdb locals: preflist, pnewlist, newlist, pdata, tempint, pref
-void ExtraLitWaterRefs::InitItem_00434050(TESForm* apOwner)
+void ExtraLitWaterRefs::ExtraLitWaterRefs_InitItem(TESForm* apOwner)
 {
     BSSimpleList<TESObjectREFR*>* pNodeB8 = &kRefs;
     BSSimpleList<TESObjectREFR*> kResolved4;

@@ -9,25 +9,25 @@
 // src/gamebryo2.2/corelibs/niparticle/nipsysagedeathmodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysagedeathmodifier.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern NiRTTI g_01202798;
+extern NiRTTI g_kNiPSysAgeDeathModifierRTTI;
 
 // @fnv 0x00c2efe0
 // src: COMMUNITY 0x00c2efe0
 const NiRTTI* __cdecl NiPSysAgeDeathModifier_GetRTTI()
 {
-    return &g_01202798;
+    return &g_kNiPSysAgeDeathModifierRTTI;
 }
 
-extern "C" const void* g_012027a0;
+extern "C" const void* g_kNiPSysAirFieldSpreadCtlrRTTI;
 
 // @fnv 0x00c2f3d0
 // src: COMMUNITY 0x00c2f3d0
 const void* __cdecl NiPSysAirFieldSpreadCtlr_GetRTTI()
 {
-    return &g_012027a0;
+    return &g_kNiPSysAirFieldSpreadCtlrRTTI;
 }
 
-struct FUN_00c2f3f0Target
+struct SetAirFieldSpreadClamped_Target
 {
     char _pad[0x64];
     float unk64;
@@ -37,14 +37,14 @@ struct FUN_00c2f3f0Target
 struct NiPSysAirFieldSpreadCtlr
 {
     char _pad[0x3c];
-    FUN_00c2f3f0Target* unk3c;
-    void __thiscall GetTargetFloatValue_00c2f3e0(float& fValue);
-    void __thiscall SetTargetFloatValue_00c2f3f0(float fValue);
+    SetAirFieldSpreadClamped_Target* unk3c;
+    void __thiscall GetAirFieldSpread(float& fValue);
+    void __thiscall SetAirFieldSpreadClamped(float fValue);
 };
 
 // @fnv 0x00c2f3e0
-// src: XBOX_PDB 0x00c2f3e0
-void __thiscall NiPSysAirFieldSpreadCtlr::GetTargetFloatValue_00c2f3e0(float& fValue)
+// src: GUESS 0x00c2f3e0 (confidence: medium)
+void __thiscall NiPSysAirFieldSpreadCtlr::GetAirFieldSpread(float& fValue)
 {
     unsigned char* base = reinterpret_cast<unsigned char*>(this);
     int* ptr = reinterpret_cast<int*>(*(reinterpret_cast<int*>(base + 0x3c)));
@@ -59,41 +59,41 @@ struct NiPSysAgeDeathModifier : NiPSysModifier
 {
     bool m_bSpawnOnDeath;
     NiPSysSpawnModifier* m_pkSpawnModifier; // src: XBOX_RETAIL_PDB +0x1c (old: m_pSpawnModifier)
-    void LinkObject_00c2ef60(NiStream&);
+    void NiObject_LinkObject(NiStream&);
     void __thiscall ProcessClone_00c2f1a0(CloningProcess&);
     void* __thiscall Destroy(unsigned int);
-    void GetViewerStrings_00c2f2c0(StrArr*);
-    NiPSysAgeDeathModifier* CreateClone_00c2f150(CloningProcess&);
-    bool IsEqual_00c2ef80(NiObject*);
+    void NiPSysAgeDeathModifier_GetViewerStrings(StrArr*);
+    NiPSysAgeDeathModifier* CreateClone(CloningProcess&);
+    bool NiObject_IsEqual(NiObject*);
     void UpdateAges(float, ParticleSystem*);
-    void LoadBinary_00c2f200(NiStream&);
+    void NiObject_LoadBinary(NiStream&);
     void SaveAgeDeathModifier(NiStream*);
 };
 
 // NiStream is opaque here; the unit only needs its existing load/link entry points.
-NiObject* __cdecl FUN_00a63430();
+NiObject* __cdecl GetLoadedObject_00a63430();
 void __cdecl ReadLinkID();
 
 // @fnv 0x00c2ef60
-// src: XBOX_PDB 0x00c2ef60
-void NiPSysAgeDeathModifier::LinkObject_00c2ef60(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x00c2ef60
+void NiPSysAgeDeathModifier::NiObject_LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
     typedef NiObject*(__thiscall * GetLoadedObjectProc)(NiStream*);
-    m_pkSpawnModifier = (NiPSysSpawnModifier*)reinterpret_cast<GetLoadedObjectProc>(&FUN_00a63430)(&kStream);
+    m_pkSpawnModifier = (NiPSysSpawnModifier*)reinterpret_cast<GetLoadedObjectProc>(&GetLoadedObject_00a63430)(&kStream);
 }
 
-namespace fnv_00c2eff0 {
-void __cdecl FUN_00c31750();
+namespace fnv_Destroy {
+void __cdecl DestroyPSysModifier();
 void __cdecl _delete(void*, unsigned int);
-}  // namespace fnv_00c2eff0
-// Calls FUN_00c31750, then frees this with _delete when flag has bit 0 set, and returns this.
+}  // namespace fnv_Destroy
+// Calls DestroyPSysModifier, then frees this with _delete when flag has bit 0 set, and returns this.
 // @fnv 0x00c2eff0
 void* __thiscall NiPSysAgeDeathModifier::Destroy(unsigned int flag)
 {
-    fnv_00c2eff0::FUN_00c31750();
+    fnv_Destroy::DestroyPSysModifier();
     if (flag & 1)
-        fnv_00c2eff0::_delete(this, 0x20);
+        fnv_Destroy::_delete(this, 0x20);
     return this;
 }
 
@@ -119,7 +119,7 @@ typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
 // shared NiTPointerMap specialization by nitimecontroller.cpp and niblendinterpolator.cpp.
 // Calls the base ProcessClone, looks up the clone in the cloning map, and remaps the spawn modifier pointer to its cloned counterpart.
 // @fnv 0x00c2f1a0
-// src: XBOX_PDB 0x00c2f1a0
+// src: XBOX_RETAIL_PDB 0x00c2f1a0
 // pdb: NiPSysAgeDeathModifier::ProcessClone | NiPSysAgeDeathModifier.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: bCloned, pkClone, pkDest
@@ -144,46 +144,46 @@ void __thiscall NiPSysAgeDeathModifier::ProcessClone_00c2f1a0(CloningProcess& kC
     }
 }
 
-struct FUN_00c32d80
+struct NiPSysModifierFloatCtlr_View
 {
-    FUN_00c32d80();
+    NiPSysModifierFloatCtlr_View();
 };
-extern int DAT_010c03cc;
+extern int NiPSysAirFieldSpreadCtlr_vtable;
 inline void* __cdecl operator new(unsigned int, void* p)
 {
     return p;
 }
 // @fnv 0x00c2f3a0
-// src: EXE 0x00c2f3a0
+// src: XBOX_RETAIL_PDB 0x00c2f3a0
 // pdb: NiPSysAirFieldSpreadCtlr::CreateObject | NiPSysAirFieldSpreadCtlr.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
-FUN_00c32d80* __cdecl NiPSysAirFieldSpreadCtlr_CreateObject()
+NiPSysModifierFloatCtlr_View* __cdecl NiPSysAirFieldSpreadCtlr_CreateObject()
 {
-    FUN_00c32d80* p = (FUN_00c32d80*)BSFadeNode::operator new(0x40);
+    NiPSysModifierFloatCtlr_View* p = (NiPSysModifierFloatCtlr_View*)BSFadeNode::operator new(0x40);
     if (p)
     {
-        new (p) FUN_00c32d80();
-        *(int*)p = (int)&DAT_010c03cc;
+        new (p) NiPSysModifierFloatCtlr_View();
+        *(int*)p = (int)&NiPSysAirFieldSpreadCtlr_vtable;
         return p;
     }
     return 0;
 }
 
-void __cdecl FUN_00c319e0();
+void __cdecl NiPSysModifier_GetViewerStrings();
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(char*);
 char* __cdecl NiGetViewerString(char const*, bool);
 char* __cdecl NiGetViewerString_00a7d5e0(char const*, char const*);
-extern char const* const g_011d1f8c_arg1;
+extern char const* const sNone_default;
 // @fnv 0x00c2f2c0
-// src: XBOX_PDB 0x00c2f2c0
+// src: XBOX_RETAIL_PDB 0x00c2f2c0
 // pdb: NiPSysAgeDeathModifier::GetViewerStrings | NiPSysAgeDeathModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: pcSpawnModifierName
-void NiPSysAgeDeathModifier::GetViewerStrings_00c2f2c0(StrArr* pkStrings)
+void NiPSysAgeDeathModifier::NiPSysAgeDeathModifier_GetViewerStrings(StrArr* pkStrings)
 {
     typedef void(__thiscall * ViewerStringsProc)(NiPSysModifier*, StrArr*);
-    reinterpret_cast<ViewerStringsProc>(&FUN_00c319e0)(this, pkStrings);
-    char* pcString = NiViewerStrings_NiGetViewerString_Title(*(char**)&g_01202798);
+    reinterpret_cast<ViewerStringsProc>(&NiPSysModifier_GetViewerStrings)(this, pkStrings);
+    char* pcString = NiViewerStrings_NiGetViewerString_Title(*(char**)&g_kNiPSysAgeDeathModifierRTTI);
     unsigned int uiIndex = ((unsigned short*)pkStrings)[5];
     if (uiIndex >= ((unsigned short*)pkStrings)[4])
         pkStrings->SetSize(((unsigned short*)pkStrings)[7] + uiIndex);
@@ -194,7 +194,7 @@ void NiPSysAgeDeathModifier::GetViewerStrings_00c2f2c0(StrArr* pkStrings)
         pkStrings->SetSize(((unsigned short*)pkStrings)[7] + uiIndex);
     pkStrings->SetAt(uiIndex, pcString);
     char const* pcModifierName =
-        m_pkSpawnModifier ? m_pkSpawnModifier->m_kName.m_kHandle : (char const*)&g_011d1f8c_arg1;
+        m_pkSpawnModifier ? m_pkSpawnModifier->m_kName.m_kHandle : (char const*)&sNone_default;
     pcString = NiGetViewerString_00a7d5e0("Spawn Modifier", pcModifierName);
     uiIndex = ((unsigned short*)pkStrings)[5];
     if (uiIndex >= ((unsigned short*)pkStrings)[4])
@@ -202,19 +202,19 @@ void NiPSysAgeDeathModifier::GetViewerStrings_00c2f2c0(StrArr* pkStrings)
     pkStrings->SetAt(uiIndex, pcString);
 }
 
-extern int DAT_010c0304;
+extern int NiPSysAgeDeathModifier_vtable;
 // @fnv 0x00c2f150
-// src: XBOX_PDB 0x00c2f150
+// src: XBOX_RETAIL_PDB 0x00c2f150
 // pdb: NiPSysAgeDeathModifier::CreateClone | NiPSysAgeDeathModifier.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::CreateClone_00c2f150(CloningProcess& kCloning)
+NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::CreateClone(CloningProcess& kCloning)
 {
     NiPSysAgeDeathModifier* pkObject = (NiPSysAgeDeathModifier*)BSFadeNode::operator new(0x20);
     if (pkObject)
     {
         pkObject->NiPSysModifier::NiPSysModifier();
-        *reinterpret_cast<void**>(pkObject) = &DAT_010c0304;
+        *reinterpret_cast<void**>(pkObject) = &NiPSysAgeDeathModifier_vtable;
         pkObject->m_bSpawnOnDeath = false;
         pkObject->m_pkSpawnModifier = 0;
     }
@@ -228,8 +228,8 @@ NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::CreateClone_00c2f150(CloningProc
 }
 
 // @fnv 0x00c2ef80
-// src: XBOX_PDB 0x00c2ef80
-bool NiPSysAgeDeathModifier::IsEqual_00c2ef80(NiObject* pkObject)
+// src: XBOX_RETAIL_PDB 0x00c2ef80
+bool NiPSysAgeDeathModifier::NiObject_IsEqual(NiObject* pkObject)
 {
     if (!NiPSysModifier::IsEqual(pkObject))
         return false;
@@ -384,11 +384,11 @@ inline void NiBinaryStream::ReadScalar(void* pvValue, unsigned int uiSize)
 }
 
 // @fnv 0x00c2f200
-// src: XBOX_PDB 0x00c2f200
+// src: XBOX_RETAIL_PDB 0x00c2f200
 // pdb: NiPSysAgeDeathModifier::LoadBinary | NiPSysAgeDeathModifier.obj | retail, object-file run extension, low
 // pdb params: kStream
 // pdb locals: bSpawnOnDeath
-void NiPSysAgeDeathModifier::LoadBinary_00c2f200(NiStream& kStream)
+void NiPSysAgeDeathModifier::NiObject_LoadBinary(NiStream& kStream)
 {
     NiPSysModifier::LoadBinary(kStream);
     unsigned char ucFlag;
@@ -411,7 +411,7 @@ inline void NiBinaryStream::WriteSpawnFlag(const bool& onDeath)
 // pdb params: kStream
 void NiPSysAgeDeathModifier::SaveAgeDeathModifier(NiStream* stream)
 {
-    reinterpret_cast<NiPSysModifier*>(this)->FUN_00c31950(*stream);
+    reinterpret_cast<NiPSysModifier*>(this)->NiPSysModifier_SaveBinary(*stream);
     NiPSysAgeDeathModifier* modifier = reinterpret_cast<NiPSysAgeDeathModifier*>(this);
     bool spawnOnDeath = modifier->m_bSpawnOnDeath;
     NiBinaryStream* output = *reinterpret_cast<NiBinaryStream**>(reinterpret_cast<char*>(stream) + 0x250);
@@ -421,22 +421,22 @@ void NiPSysAgeDeathModifier::SaveAgeDeathModifier(NiStream* stream)
     pVtbl[12](stream, modifier->m_pkSpawnModifier);
 }
 
-double g_01012060 = 0.0;
-double g_01012070 = 1.0;
+double _gModifierZero = 0.0;
+double g_maxLen = 1.0;
 
 // Clamps fValue to [0,1] and stores it into the target's unk64 field.
 // @fnv 0x00c2f3f0
-// src: XBOX_PDB 0x00c2f3f0
-void __thiscall NiPSysAirFieldSpreadCtlr::SetTargetFloatValue_00c2f3f0(float fValue)
+// src: GUESS 0x00c2f3f0 (confidence: high)
+void __thiscall NiPSysAirFieldSpreadCtlr::SetAirFieldSpreadClamped(float fValue)
 {
-    FUN_00c2f3f0Target* target = this->unk3c;
+    SetAirFieldSpreadClamped_Target* target = this->unk3c;
     float fClamped = fValue;
 
-    if (fClamped < g_01012060)
+    if (fClamped < _gModifierZero)
     {
         fClamped = 0.0f;
     }
-    if (fClamped > g_01012070)
+    if (fClamped > g_maxLen)
     {
         fClamped = 1.0f;
     }
@@ -447,34 +447,34 @@ void __thiscall NiPSysAirFieldSpreadCtlr::SetTargetFloatValue_00c2f3f0(float fVa
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 struct Host2f440
 {
-    void FUN_00c32de0(FUN_00c32d80* obj, int arg);
-    FUN_00c32d80* CreateAndInit(int arg);
+    void CopyMemberData_00c32de0(NiPSysModifierFloatCtlr_View* obj, int arg);
+    NiPSysModifierFloatCtlr_View* CreateAndInit(int arg);
 };
-// Allocates a 0x40-byte object, constructs it with a vtable, initializes it via FUN_00c32de0 with arg, and returns it (or null on allocation failure).
+// Allocates a 0x40-byte object, constructs it with a vtable, initializes it via CopyMemberData_00c32de0 with arg, and returns it (or null on allocation failure).
 // @fnv 0x00c2f440
-FUN_00c32d80* Host2f440::CreateAndInit(int arg)
+NiPSysModifierFloatCtlr_View* Host2f440::CreateAndInit(int arg)
 {
-    FUN_00c32d80* p = (FUN_00c32d80*)Object_DispatchCommandFour(0x40);
+    NiPSysModifierFloatCtlr_View* p = (NiPSysModifierFloatCtlr_View*)Object_DispatchCommandFour(0x40);
     if (p)
     {
-        new (p) FUN_00c32d80;
-        *(int**)p = &DAT_010c03cc;
+        new (p) NiPSysModifierFloatCtlr_View;
+        *(int**)p = &NiPSysAirFieldSpreadCtlr_vtable;
     }
     else
     {
         p = 0;
     }
-    FUN_00c32de0(p, arg);
+    CopyMemberData_00c32de0(p, arg);
     return p;
 }
 
-void __cdecl FUN_00c31670();
+void __cdecl NiPSysModifier_RegisterStreamables();
 
 // @fnv 0x00c28b60
-// src: XBOX_PDB 0x00c28b60
+// src: XBOX_DEBUG_PDB 0x00c28b60
 // pdb: NiPSysAgeDeathModifier::RegisterStreamables | NiPSysAgeDeathModifier.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl NiPSysAgeDeathModifier_RegisterStreamables()
 {
-    FUN_00c31670();
+    NiPSysModifier_RegisterStreamables();
 }

@@ -35,11 +35,11 @@ struct DDCC60World
     __declspec(nothrow) void removeListener(DDCC60Listener* listener);
     __declspec(nothrow) void removeReference();
 };
-struct FUN_00ddcc60 : DDCC60ReferencedObject, DDCC60Action, DDCC60Listener
+struct hkpWorldViewerBase_View : DDCC60ReferencedObject, DDCC60Action, DDCC60Listener
 {
     DDCC60World* m_pOwningWorld;
 
-    virtual ~FUN_00ddcc60();
+    virtual ~hkpWorldViewerBase_View();
 };
 struct CpuAllocator
 {
@@ -60,11 +60,11 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00ddcc60();
+    void hkpWorldViewerBase_View();
     CpuObject* DestroyOrFree(unsigned int flags);
 };
-extern double DAT_010cd5a8;
-extern double DAT_0101ff40;
+extern double kDouble_0p20944;
+extern double kDouble_3p14159;
 int FindAngleIndex(float angle);
 int __cdecl hkString_strCmp(const char* pcA, const char* pcB);
 class __declspec(novtable) BDDCCB0ReferencedObject
@@ -124,11 +124,11 @@ class BDDCCB0WorldAddedListener
   public:
     virtual ~BDDCCB0WorldAddedListener();
 };
-class FUN_00ddccb0_cls : public BDDCCB0ReferencedObject, public BDDCCB0Process, public BDDCCB0WorldAddedListener
+class hkpWorldViewerBase : public BDDCCB0ReferencedObject, public BDDCCB0Process, public BDDCCB0WorldAddedListener
 {
   public:
-    FUN_00ddccb0_cls(const BDDCCB0Array<BDDCCB0ProcessContext*>& kContexts) throw();
-    virtual ~FUN_00ddccb0_cls();
+    hkpWorldViewerBase(const BDDCCB0Array<BDDCCB0ProcessContext*>& kContexts) throw();
+    virtual ~hkpWorldViewerBase();
 
     BDDCCB0PhysicsContext* m_pkContext;
 };
@@ -144,7 +144,7 @@ struct Flag
     Flag(bool v) : value(v)
     {}
 };
-Flag __cdecl Object_CompareField08_00ddcda0(Item* apLeft, Item* apRight);
+Flag __cdecl IsFieldAt08Less(Item* apLeft, Item* apRight);
 #include <math.h>
 struct DDCE80Point
 {
@@ -174,14 +174,15 @@ inline bool DDCE80IsNearlyEqual(float d)
 DDCE80Bool __cdecl AreZDiffering(const DDCE80Point& a, const DDCE80Point& b);
 #include <xmmintrin.h>
 #include <math.h>
-struct FUN_00ddcc40
+struct hkpPhysicsContextWorldListener
 {
-    virtual ~FUN_00ddcc40();
+    virtual ~hkpPhysicsContextWorldListener();
 };
 struct Base1
 {
 // @fnv 0x00ddcd50
-    virtual void FUN_00ddcd50();
+// src: EXE 0x00ddcd50
+    virtual void ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0c;
@@ -192,47 +193,47 @@ struct Base1
 };
 struct Base2
 {
-    virtual void FUN_00ddcd50();
+    virtual void ScalarDeletingDestructor();
 };
 struct Derived : Base1, Base2
 {
     Derived();
-    virtual void FUN_00ddcd50();
+    virtual void ScalarDeletingDestructor();
 };
 Derived::Derived()
 {}
-// FUN_00ddcd60 : MSVC this-adjusting thunk  (sub ecx, 0x08 ; jmp <impl>)
-struct A1_00ddcd60
+// ScalarDeletingDestructor : MSVC this-adjusting thunk  (sub ecx, 0x08 ; jmp <impl>)
+struct hkProcess_A1
 {
-    A1_00ddcd60();
-    virtual void AdjustThisAndForward_00ddcd60();
+    hkProcess_A1();
+    virtual void ScalarDeletingDestructor();
     char pad[0x04];
 };
-struct A2_00ddcd60
+struct hkProcess_A2
 {
-    A2_00ddcd60();
-    virtual void AdjustThisAndForward_00ddcd60();
+    hkProcess_A2();
+    virtual void ScalarDeletingDestructor();
 };
-struct Own_00ddcd60 : A1_00ddcd60, A2_00ddcd60
+struct hkProcess_Own : hkProcess_A1, hkProcess_A2
 {
-    Own_00ddcd60();
+    hkProcess_Own();
     virtual void key_fn();
 // @fnv 0x00ddcd60
-// src: GUESS 0x00ddcd60 (confidence: low)
-    void AdjustThisAndForward_00ddcd60();
+// src: EXE 0x00ddcd60
+    void ScalarDeletingDestructor();
 };
-Own_00ddcd60::Own_00ddcd60()
+hkProcess_Own::hkProcess_Own()
 {}
-void Own_00ddcd60::key_fn()
+void hkProcess_Own::key_fn()
 {}
-Own_00ddcd60* make_00ddcd60()
+hkProcess_Own* hkProcess_ScalarDeletingDestructor()
 {
-    static Own_00ddcd60 o;
+    static hkProcess_Own o;
     return &o;
 }
 
 namespace ClipSimd {
-// Exe 0x00ddd0b0 FUN_00ddd0b0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00ddd0b0 hkClipEdgeAgainstPlanes: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float x, y, z, w;
@@ -296,7 +297,7 @@ struct Hit
     {}
 };
 // @fnv 0x00ddd0b0
-// src: COMMUNITY 0x00ddd0b0
+// src: XBOX_RETAIL_PDB 0x00ddd0b0
 // pdb: hkClipEdgeAgainstPlanes | hkpMeshWeldingUtility.obj | retail, upstream name already matches, high
 // pdb params: v0, v1, planeCount, planeEquations, lo, hi
 // pdb locals: plane, t

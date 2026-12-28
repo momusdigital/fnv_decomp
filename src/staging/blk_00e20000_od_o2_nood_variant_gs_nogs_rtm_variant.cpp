@@ -47,9 +47,9 @@ struct Face {
     int unk4c;
     __declspec(noinline) Vertex* ComputePlane();
 };
-extern float DAT_01011d78;
-extern float DAT_01017718;
-extern float DAT_01016248;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
 static __forceinline LocalM128 dot3(LocalM128 a, LocalM128 b) {
     LocalM128 v = _mm_mul_ps(a,b);
     return _mm_add_ss(_mm_shuffle_ps(v,v,0xaa), _mm_add_ss(_mm_shuffle_ps(v,v,0x55),v));
@@ -61,8 +61,8 @@ Vertex* Face::ComputePlane() {
     LocalM128 n = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(a,a,0xc9),_mm_shuffle_ps(b,b,0xd2)),_mm_mul_ps(_mm_shuffle_ps(a,a,0xd2),_mm_shuffle_ps(b,b,0xc9)));
     LocalM128 len = dot3(n,n);
     LocalM128 inv = _mm_rsqrt_ss(len);
-    LocalM128 scale = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248),inv), _mm_sub_ss(_mm_set_ss(DAT_01017718), _mm_mul_ss(_mm_mul_ss(len,inv),inv)));
-    scale = _mm_andnot_ps(_mm_cmpeq_ss(len,_mm_set_ss(DAT_01011d78)), scale);
+    LocalM128 scale = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248),inv), _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), _mm_mul_ss(_mm_mul_ss(len,inv),inv)));
+    scale = _mm_andnot_ps(_mm_cmpeq_ss(len,_mm_set_ss(g_fZeroE36120_01011d78)), scale);
     normal = n;
     _ReadWriteBarrier();
     normal = _mm_mul_ps(n,_mm_shuffle_ps(scale,scale,0));
@@ -72,27 +72,27 @@ Vertex* Face::ComputePlane() {
     return first;
 }
 struct InitEntry { int vertexOffset; int faceOffset; int edgeOffset; };
-extern InitEntry DAT_010ed0f0[];
+extern InitEntry g_aTetrahedronEdgeInitTable[];
 struct Hull {
     int unk00; int unk04; int unk08; int unk0c;
     int faceCount; int unk14; int unk18; int unk1c;
     Vertex vertices[55];
     Face* freeFaces[100];
     Face faces[4];
-    void ProcessEntries_00e2d440();
+    void InitializeTetrahedronHull();
 };
 struct E29Src { int idx[4]; int n; };
 struct E29SrcList { E29Src* data; int count; };
 struct E29Item { LocalM128 a; LocalM128 b; char flag20; int val24; };
 struct E29Out1 { E29Item item; void* ptr30; int one34; int zero38; char unk3c; char flag3d; };
 struct E29Out2 { E29Item items[4]; int count; char flagC4; void* ptrs[4]; int unkD8; int unkDC; int zeros[4]; int unkF0; };
-void Runtime_ProcessEntries_00e29a10(E29SrcList* src, const LocalM128* posA, const LocalM128* posB, char* base, E29Out1* out1, int* outCount1, E29Out2* out2, int* outCount2);
+void BuildRaycastCommandClusters(E29SrcList* src, const LocalM128* posA, const LocalM128* posB, char* base, E29Out1* out1, int* outCount1, E29Out2* out2, int* outCount2);
 inline void* operator new(unsigned int, void* p) { return p; }
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 struct __declspec(align(16)) Key_e3a1 {
     float m_ax, m_ay, m_az, m_aw;
     float m_bx, m_by, m_bz, m_bw;
-    Key_e3a1* InitializeFields_00e39e50();
+    Key_e3a1* ZeroTwoVectors();
 };
 struct Track_e3a1 {
     int unk00, unk04;
@@ -105,11 +105,11 @@ using ::_mm_load_ss;
 using ::_mm_unpacklo_ps;
 using ::_mm_store_ps;
 using ::_mm_setr_ps;
-extern int DAT_010dbacc, DAT_010dbad8, DAT_010dbae4, DAT_010dbaf8;
-extern int DAT_010ccfac, DAT_010ccfa0, DAT_010ccf8c, DAT_010c3bb8;
-extern void* DAT_011b3830[];
-void __cdecl Runtime_UpdateState_00d1bb50(void*, void*, void*, void*, void*, void*, void*, void*, void*, int) throw();
-void __cdecl hkAabbTreeQueryUtils_ForwardCall_00d1d490(void*, void*, int, void*, void*, void*) throw();
+extern int hkCpuWorldRayCastCollector_vtable, hkCpuWorldRayCastCollector_vtable_010dbad8, hkCpuWorldRayCastCollector_vtable_010dbae4, hkCpuWorldRayCastCollector_vtable_010dbaf8;
+extern int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_v0_vtable, Collector_hkAabbTreeQueryUtils_UhkAabbTreeAabb_hkAabbTreeData_vtable, hkKdTreeCastCollector_vtable, hkpBroadPhaseCastCollector_vtable;
+extern void* g_aiActiveRayMaskTable[];
+void __cdecl BundleRays(void*, void*, void*, void*, void*, void*, void*, void*, void*, int) throw();
+void __cdecl ForwardCollectRayTreeHits(void*, void*, int, void*, void*, void*) throw();
 typedef LocalM128 FourFloatVector;
 __forceinline FourFloatVector packFractions(float x,float y,float z,float w) { FourFloatVector v; v.m128_f32[0]=x; v.m128_f32[1]=y; v.m128_f32[2]=z; v.m128_f32[3]=w; return v; }
 struct RaySource {
@@ -161,7 +161,7 @@ struct Collector {
 ray.mode=m;         return r;
     }
     __forceinline void init() {
-        ray.fraction = 1.0f; vt0 = &DAT_010dbaf8; vt1 = &DAT_010dbae4; vt2 = &DAT_010dbad8; ray.vtable = &DAT_010dbacc;
+        ray.fraction = 1.0f; vt0 = &hkCpuWorldRayCastCollector_vtable_010dbaf8; vt1 = &hkCpuWorldRayCastCollector_vtable_010dbae4; vt2 = &hkCpuWorldRayCastCollector_vtable_010dbad8; ray.vtable = &hkCpuWorldRayCastCollector_vtable;
         unk50 = 0; unk54 = 0; unk60 = 0; ray.hit = 0;
     }
 };
@@ -172,9 +172,9 @@ struct Bundle {
 struct FractionValues { float x,y,z,w; };
 struct FractionArg { FourFloatVector* ptr; };
 struct Owner { unsigned unk00, unk04, unk08, unk0c; void* context; };
-void __cdecl Runtime_ProcessEntries_00e2b510(Owner* owner, RayBatch* input, int mode, FourFloatVector& fractions);
+void __cdecl CastRayBundleAgainstAabbTree(Owner* owner, RayBatch* input, int mode, FourFloatVector& fractions);
 extern "C" void _ReadWriteBarrier(void);
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 unsigned __int64 __cdecl __rdtsc(void);
 struct ProfRec2 : hkMonitorStream::TimerCommand
 {
@@ -282,10 +282,10 @@ struct SplitResult
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
 };
-void __cdecl Object_ProcessEntries_00e29b80(int a, int b, int n, void* p1, void* p2, void* p3, SplitResult* pOut);
+void __cdecl S_Comparison(int a, int b, int n, void* p1, void* p2, void* p3, SplitResult* pOut);
 __forceinline void ProfMark(const char* pName)
 {
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = (hkMonitorStream::TimerCommand*)pBuf->m_end.m_storage;
@@ -301,7 +301,7 @@ pRec->m_time0 = ticks; }
 }
 __forceinline void ProfMark2(const char* pName, const char* pName2)
 {
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         ProfRec2* pRec = (ProfRec2*)pBuf->m_end.m_storage;
@@ -349,7 +349,7 @@ template <class T> __forceinline void ArrClearFree(hkArray<T>& arr)
 void __cdecl hkTreeBundleRayCastUtil_startWorldRayCastWithAutoBundleJobs(int rayFrom, int rayTo, int numRays, float angleVariance, float distanceVariance2, JobSource* worldRayCastJob, JobQueue* jobQueue, JobWaiter* jobThreadPool, int resultBuffer, bool scanAllInJobs);
 using ::_mm_max_ps;
 namespace SplineMax {
-// Kept POD: FUN_00e314c0 returns MaxVec4 by value through the hidden pointer.
+// Kept POD: ComputeArrayMaximum returns MaxVec4 by value through the hidden pointer.
 struct MaxVec4 { LocalM128 value; };
 typedef hkArray<MaxVec4> Points;
 }
@@ -375,11 +375,11 @@ extern "C" {
 
 extern "C" double __cdecl sqrt(double) throw();
 
-using ::DAT_01016248;
-extern float DAT_0104da48;
-extern const float DAT_0104da4c;
-extern float DAT_0102295c;
-extern double DAT_01012060;
+using ::kFloat_0p5_01016248;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern const float LC_EPS;
+extern float kFloat_m0p5_0102295c;
+extern double _gModifierZero_01012060;
 
 struct S2d6c0_Vector
 {
@@ -419,11 +419,11 @@ static inline S2d6c0_ScalarResult S2d6c0_sqrt(float x) { S2d6c0_ScalarResult r; 
 
 
 // @fnv 0x00e2d6c0
-// src: GUESS 0x00e2d6c0 (confidence: low)
-extern "C" void __cdecl Object_ProcessEntries_00e2d6c0(::Hull* a, ::Hull* b, S2d6c0_Vector* out,
+// src: GUESS 0x00e2d6c0 (confidence: medium)
+extern "C" void __cdecl FindClosestPointsBetweenHulls(::Hull* a, ::Hull* b, S2d6c0_Vector* out,
                           ::Face** pa, ::Face** pb)
 {
-    float best = DAT_0104da48;
+    float best = g_D2E9B0MaxDistance_0104da48;
     float eb = 0.0f;
     float t;
     t = 0.0f;
@@ -439,7 +439,7 @@ extern "C" void __cdecl Object_ProcessEntries_00e2d6c0(::Hull* a, ::Hull* b, S2d
             if (bestS->distance * bestS->distance > best)
                 continue;
             float dot = ((const S2d6c0_Vector&)bestS->normal).dot3((const S2d6c0_Vector&)v->normal);
-            if (DAT_0102295c > dot)
+            if (kFloat_m0p5_0102295c > dot)
                 continue;
             float ra = v->distance;
             float rb = bestS->distance;

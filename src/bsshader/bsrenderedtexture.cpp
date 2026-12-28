@@ -12,6 +12,7 @@ __forceinline bool NiRenderedTexture::IsExactKindOf(const NiRTTI* type)
 }
 
 // @fnv 0x00b6b260
+// src: XBOX_RETAIL_PDB 0x00b6b260
 // pdb: BSRenderedTexture::GetGroup | BSRenderedTexture.obj | retail, upstream name already matches, high
 // pdb locals: prencube, iface
 NiRenderTargetGroup* BSRenderedTexture::GetGroup()
@@ -61,6 +62,7 @@ template <> inline BSStringT<char>::BSStringT()
 }
 
 // @fnv 0x00b6fc90
+// src: XBOX_RETAIL_PDB 0x00b6fc90
 // pdb: BSShaderNoLightingProperty::BSShaderNoLightingProperty | BSShaderNoLightingProperty.obj | retail, upstream name already matches, high
 BSShaderNoLightingProperty::BSShaderNoLightingProperty()
     : TextureClampMode(NiTexturingProperty::WRAP_S_WRAP_T)
@@ -82,9 +84,9 @@ static inline bool QueryFrameState(NiDX9Renderer* renderer)
     return reinterpret_cast<FrameStateQuery>((*reinterpret_cast<void***>(renderer))[95])(renderer);
 }
 
-// Sets the frame state to 2 when it is 0 and virtual slot 95 returns true, then forwards to FUN_00b6b7d0.
+// Sets the frame state to 2 when it is 0 and virtual slot 95 returns true, then forwards to Begin.
 // @fnv 0x00b6b8d0
-// src: COMMUNITY 0x00b6b8d0
+// src: XBOX_RETAIL_PDB 0x00b6b8d0
 // pdb: BSRenderedTexture::StartOffscreen | BSRenderedTexture.obj | retail, upstream name already matches, high
 // pdb params: aiClearMode, apTarget
 bool __cdecl BSRenderedTexture_StartOffscreen(int aiClearMode, NiRenderTargetGroup* apTarget)

@@ -22,26 +22,26 @@ void __stdcall hkpStiffSpringConstraintData_getRuntimeInfo(char a, int* pData)
 
 extern "C" void* __cdecl hkpConstraintData_getConstraintInfoUtil(void* a, int b, int infoOut);
 
-struct FUN_00d4f070_t
+struct hkpStiffSpringConstraintData_getConstraintInfo_Class
 {
     void* hkpStiffSpringConstraintData_getConstraintInfo(int a);
 };
 
 // @fnv 0x00d4f070
 // src: HAVOK_LIB 0x00d4f070
-void* FUN_00d4f070_t::hkpStiffSpringConstraintData_getConstraintInfo(int aiIndex)
+void* hkpStiffSpringConstraintData_getConstraintInfo_Class::hkpStiffSpringConstraintData_getConstraintInfo(int aiIndex)
 {
     return hkpConstraintData_getConstraintInfoUtil((char*)this + 0x10, 0x38, aiIndex);
 }
 
 // @fnv 0x00d4f0e0
-// src: GUESS 0x00d4f0e0 (confidence: low)
-int __cdecl Object_ComputeValue_00d4f0e0()
+// src: GUESS 0x00d4f0e0 (confidence: medium)
+int __cdecl GetStiffSpringDataType()
 {
     return 8;
 }
 
-struct S00d4f0c0
+struct CheckPositive_Class
 {
     unsigned char pad[0x44];
     float f44;
@@ -49,7 +49,7 @@ struct S00d4f0c0
 };
 
 // @fnv 0x00d4f0c0
-void* S00d4f0c0::CheckPositive(bool* pbPositive)
+void* CheckPositive_Class::CheckPositive(bool* pbPositive)
 {
     bool b = f44 > 0.0f;
     *pbPositive = b;

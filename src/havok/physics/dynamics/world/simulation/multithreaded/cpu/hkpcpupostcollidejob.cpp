@@ -5,16 +5,16 @@
 extern "C" unsigned __int64 __rdtsc(void);
 #include <xmmintrin.h>
 extern "C" void _ReadWriteBarrier();
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 extern void* DAT_0fdf044;
-extern void* DAT_010d3de4;
-extern void* DAT_010d3dd4;
-extern void* DAT_010d3dc8;
-extern void* DAT_01076f38;
+extern void* str_LtNarrowPhase;
+extern void* str_StPostCollide;
+extern void* str_MinumCmds;
+extern void* str_Lt;
 
 static void* tlsGetValue()
 {
-    return ((void*(__stdcall*)(unsigned int))DAT_0fdf044)(DAT_0126835c);
+    return ((void*(__stdcall*)(unsigned int))DAT_0fdf044)(g_pMonitorStream_0126835c);
 }
 
 struct ShapeCmds
@@ -102,8 +102,8 @@ int __cdecl hkCpuPostCollideJob(Worker** tl, TargetClass* jobQueue, Caller* next
     char* rec = tls->records;
     if (rec < tls->recordsEnd)
     {
-        *(const void**)rec = &DAT_010d3de4;
-        *(const void**)(rec + 12) = &DAT_010d3dd4;
+        *(const void**)rec = &str_LtNarrowPhase;
+        *(const void**)(rec + 12) = &str_StPostCollide;
         _ReadWriteBarrier();
         volatile unsigned int ts = (unsigned int)__rdtsc();
         *(unsigned int*)(rec + 4) = ts;
@@ -139,7 +139,7 @@ int __cdecl hkCpuPostCollideJob(Worker** tl, TargetClass* jobQueue, Caller* next
             char* rec8 = tls2->records;
             if (rec8 < tls2->recordsEnd)
             {
-                *(const void**)rec8 = &DAT_010d3dc8;
+                *(const void**)rec8 = &str_MinumCmds;
                 *(float*)(rec8 + 4) = (float)val;
                 tls2->records = rec8 + 8;
             }
@@ -155,7 +155,7 @@ int __cdecl hkCpuPostCollideJob(Worker** tl, TargetClass* jobQueue, Caller* next
         char* rec12 = tls3->records;
         if (rec12 < tls3->recordsEnd)
         {
-            *(const void**)rec12 = &DAT_01076f38;
+            *(const void**)rec12 = &str_Lt;
             _ReadWriteBarrier();
             volatile unsigned int ts3 = (unsigned int)__rdtsc();
             *(unsigned int*)(rec12 + 4) = ts3;

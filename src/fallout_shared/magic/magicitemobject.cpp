@@ -2,6 +2,7 @@
 
 #include "magicitemobject_decls.h"
 // @fnv 0x0040c9d0
+// src: XBOX_RETAIL_PDB 0x0040c9d0
 // pdb: MagicItemObject::InitItem | MagicItemObject.obj | retail, upstream name already matches, high
 void MagicItemObject::InitItem()
 {
@@ -14,6 +15,7 @@ void MagicItemObject::InitItem()
 #include <malloc.h>
 // Reads a magic item record's chunks (editor ID, bounds, full name, effects), warns when the effect list is empty, and returns true.
 // @fnv 0x0040c650
+// src: XBOX_RETAIL_PDB 0x0040c650
 // pdb: MagicItemObject::Load | MagicItemObject.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: echunkid, pMessage
@@ -63,10 +65,10 @@ bool MagicItemObject::Load(TESFile* apFile)
 void MagicItemObject::ClearData()
 {
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::SaveName_00487010();
     ClearMagicItemData();
     SaveMagicItemData();
-    FUN_004056d0(reinterpret_cast<char*>(this) + kEffectListOffset);
+    Save_004056d0(reinterpret_cast<char*>(this) + kEffectListOffset);
     TESForm::FinishFormRecord();
 }
 
@@ -87,6 +89,7 @@ public:
 };
 
 // @fnv 0x0040c870
+// src: XBOX_RETAIL_PDB 0x0040c870
 // pdb: MagicItemObject::Compare | MagicItemObject.obj | retail, object-file run extension, high
 // pdb params: apCompare
 // pdb locals: pmagicItem
@@ -104,18 +107,19 @@ bool MagicItemObjectOperations::CompareObject(TESForm* apCompare)
     return false;
 }
 
-extern int DAT_01183028;
-extern int DAT_011830e8;
+extern int FNV_RTTI_TESForm;
+extern int RTTI_MagicItemObject;
 
-MagicItemObject* __cdecl FUN_00ec43fb(TESForm* arg, int a, int* b, int* c, int d);
+MagicItemObject* __cdecl FNV_DynamicCast_00ec43fb(TESForm* arg, int a, int* b, int* c, int d);
 
 // @fnv 0x0040c930
+// src: XBOX_RETAIL_PDB 0x0040c930
 // pdb: MagicItemObject::Copy | MagicItemObject.obj | retail, object-file run extension, high
 // pdb params: apCopy
 // pdb locals: pmagicItem
 void MagicItemObjectOperations::CopyObject(TESForm* apCopy)
 {
-    MagicItemObject* result = FUN_00ec43fb(apCopy, 0, &DAT_01183028, &DAT_011830e8, 0);
+    MagicItemObject* result = FNV_DynamicCast_00ec43fb(apCopy, 0, &FNV_RTTI_TESForm, &RTTI_MagicItemObject, 0);
     if (!result)
         return;
 

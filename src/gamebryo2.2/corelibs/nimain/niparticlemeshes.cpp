@@ -6,6 +6,7 @@
 #include "../../../../include/NiUpdateData.h"
 
 // @fnv 0x00a9b120
+// src: XBOX_RETAIL_PDB 0x00a9b120
 // pdb: NiParticles::NiParticles | NiParticles.obj | retail, call graph, medium
 // pdb params: usVertices, pVertex, pNormal, pColor, pkRots, pfRotationAngles, pkRotationAxes
 NiParticleMeshes::NiParticleMeshes()
@@ -20,15 +21,15 @@ const NiRTTI* NiParticleMeshes::GetRTTI() const
     return reinterpret_cast<const NiRTTI*>(&NiParticleMeshes_ms_RTTI);
 }
 
-extern void __cdecl UpdateFields_00a80580();
+extern void __cdecl DestroyGeometry();
 extern "C" void __cdecl _delete(void*, unsigned int);
 
-// Calls FUN_00a80580, then deletes this with _delete when flags has bit 1 set, and returns this.
+// Calls DestroyGeometry, then deletes this with _delete when flags has bit 1 set, and returns this.
 // @fnv 0x00a98ed0
 void* NiParticleMeshes::Delete(unsigned int flags)
 {
     NiParticleMeshes* p = this;
-    UpdateFields_00a80580();
+    DestroyGeometry();
     if (flags & 1)
         _delete(p, 0xcc);
     return p;
@@ -36,6 +37,7 @@ void* NiParticleMeshes::Delete(unsigned int flags)
 
 class NiParticleMeshesData;
 // @fnv 0x00a99090
+// src: XBOX_RETAIL_PDB 0x00a99090
 // pdb: NiParticleMeshes::PurgeRendererData | NiParticleMeshes.obj | retail, upstream name already matches, high
 // pdb params: pkRenderer
 // pdb locals: pkPMData
@@ -64,9 +66,9 @@ struct StrArr2
     void SetSize(unsigned int);
     void SetAt(unsigned int, char*&);
 };
-char* __cdecl _FUN_00a7d330(const char*);
-extern const char* const g_011f5f14_arg1;
-// Appends the string returned by _FUN_00a7d330(g_011f5f14_arg1) to pkStrings, growing the array if it is full.
+char* __cdecl NiGetViewerString_00a7d330(const char*);
+extern const char* const NiParticleMeshes_ms_RTTI_arg1;
+// Appends the string returned by NiGetViewerString_00a7d330(NiParticleMeshes_ms_RTTI_arg1) to pkStrings, growing the array if it is full.
 // @fnv 0x00a990c0
 // pdb: NiParticleMeshes::GetViewerStrings | NiParticleMeshes.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiParticleMeshes::CreateClone
@@ -74,7 +76,7 @@ extern const char* const g_011f5f14_arg1;
 void NiParticleMeshes::AppendString(StrArr2* pkStrings)
 {
     NiParticles_GetViewerStrings(pkStrings);
-    char* psz = _FUN_00a7d330(g_011f5f14_arg1);
+    char* psz = NiGetViewerString_00a7d330(NiParticleMeshes_ms_RTTI_arg1);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMax = pkStrings->m_usMax;
     if (uiSize >= uiMax)
@@ -83,6 +85,7 @@ void NiParticleMeshes::AppendString(StrArr2* pkStrings)
 }
 
 // @fnv 0x00a99000
+// src: XBOX_RETAIL_PDB 0x00a99000
 // pdb: NiParticleMeshes::SetSelectiveUpdateFlags | NiParticleMeshes.obj | retail, upstream name already matches, high
 // pdb params: bSelectiveUpdate, bSelectiveUpdateTransforms, bRigid
 // pdb locals: pkParticlesContainer
@@ -107,17 +110,19 @@ void NiParticleMeshes::UpdatePropertyState(NiPropertyState* pkParentState)
 }
 
 // @fnv 0x00a98e30
+// src: XBOX_DEBUG_PDB 0x00a98e30
 // pdb: NiParticleMeshes::UpdateDownwardPass | NiParticleMeshes.obj | debug, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 void NiParticleMeshes::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
 {
     m_fLastTime = UpdateData.fTime;
     m_bUpdate = *reinterpret_cast<bool*>(&UpdateData.pad1);
-    FUN_00a59f90(&UpdateData, uFlags);
+    NiAVObject_UpdateDownwardPass(&UpdateData, uFlags);
 }
 
 // Stores kData.fTime into m_fLastTime, then forwards kData to the base UpdateDownwardPassIfSelective.
 // @fnv 0x00a98e50
+// src: XBOX_DEBUG_PDB 0x00a98e50
 // pdb: NiParticleMeshes::UpdateSelectedDownwardPass | NiParticleMeshes.obj | debug, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 void NiParticleMeshes::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
@@ -138,7 +143,7 @@ void NiParticleMeshes::RenderTarget(NiRenderer* pkRenderer)
 }
 
 extern void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern const char DAT_010a0a6c;
+extern const char NiParticleMeshes_vtable;
 
 
 
@@ -154,7 +159,7 @@ NiParticleMeshes* NiParticleMeshes::CreateAndInitObj(void* pArg)
     if (pObj != 0)
     {
         pObj->Init();
-        *(const char**)pObj = &DAT_010a0a6c;
+        *(const char**)pObj = &NiParticleMeshes_vtable;
         pObj->m_bUpdate = true;
     }
     else
@@ -210,6 +215,7 @@ struct A98F60Renderer
 
 // Copies the object's world transform to the meshes node's local transform, updates particle meshes, and calls two functions when the renderer flag is set.
 // @fnv 0x00a98f60
+// src: XBOX_RETAIL_PDB 0x00a98f60
 // pdb: NiParticleMeshes::UpdateWorldData | NiParticleMeshes.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
 // pdb locals: pkData, pkParticlesContainer

@@ -9,7 +9,7 @@
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern char* EmptyFS;
 extern MemoryManager g_memoryManager;
-void Object_ProcessEntries_00a644a0(char** p);
+void FreeTable(char** p);
 const char* __cdecl NiD3DGPUProgramCache_GetPlatformSpecificCodeID();
 extern "C" void* NiGPUProgramCache_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01270920 (old: g_01270920)
 void* __cdecl NiGPUProgramCache_GetRTTI();
@@ -27,11 +27,11 @@ struct Holder
     void ReleaseAll();
 };
 void __cdecl _delete(void*, unsigned int);
-struct S00e8ea20
+struct NiGPUProgramCache_View
 {
     char _pad[0x44];
     char* _s;
-    void FUN_00ee9a60();
+    void NiGPUProgramCache_Destruct();
     void* ReleaseAndDestroy(unsigned int);
 };
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -106,10 +106,10 @@ class E8DF70Writer
     bool WriteShader(E8DF70BinaryStream& kStream, E8DF70Shader* pkShader);
 };
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-struct S_00e8e1d0_Ptr
+struct NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_Ptr
 {
     RefCounted* p;
-    S_00e8e1d0_Ptr(const S_00e8e1d0_Ptr& o) throw() : p(o.p)
+    NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_Ptr(const NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_Ptr& o) throw() : p(o.p)
     {
         if (p)
             InterlockedIncrement(&p->m_ref);
@@ -124,34 +124,34 @@ struct S_00e8e1d0_Ptr
         }
     }
 };
-struct S_00e8e1d0_Node
+struct NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_Node
 {
-    S_00e8e1d0_Node* next;
+    NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_Node* next;
     unsigned key;
-    S_00e8e1d0_Ptr val;
+    NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_Ptr val;
 };
-struct S_00e8e1d0_Map
+struct NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_Map
 {
     virtual void vf0();
-    virtual S_00e8e1d0_Node* Alloc() throw();
+    virtual NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_Node* Alloc() throw();
     unsigned nBuckets;
-    S_00e8e1d0_Node** buckets;
+    NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_Node** buckets;
     unsigned count;
-    void AssignValueHolder(S_00e8e1d0_Node* n, const unsigned* k, S_00e8e1d0_Ptr v) throw();
-    void NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_SetAt(const unsigned* kKey, S_00e8e1d0_Ptr val) throw();
+    void AssignValueHolder(NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_Node* n, const unsigned* k, NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_Ptr v) throw();
+    void NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_SetAt(const unsigned* kKey, NiTFixedStringMapBase_DFALL_NiTMapItem_NiFixedString_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_NiPointer_NiGPUProgramCache_NiGPUProgramDesc_Ptr val) throw();
 };
-extern int DAT_0101dce4;
-extern long DAT_011f4400;
+extern int vftable_NiRefObject_0101dce4;
+extern long ms_lObjectCount_011f4400;
 void __cdecl ReleaseObjectArray(void* apData);
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
-struct FUN_00e8eb10_cls
+void __cdecl _delete_00aa1460(void* apMemory, unsigned int auiSize);
+struct Destroy_Class
 {
     int m_vptr;
     int unk04;
     RefCounted* m_08;
     Holder m_0c;
 
-    FUN_00e8eb10_cls* Destroy(unsigned char acFlags);
+    Destroy_Class* Destroy(unsigned char acFlags);
 };
 struct W20Profiles
 {
@@ -177,15 +177,15 @@ struct W20Base
     __declspec(nothrow) void SetString(const NiFixedString&);
     __declspec(nothrow) void LoadCacheFile();
 };
-struct FUN_00e8e450 : W20Base
+struct NiD3DGPUProgramCache_View : W20Base
 {
     int type;
     bool flag;
     NiFixedString suffix;
     virtual void foo();
-    __declspec(nothrow) FUN_00e8e450(int, const char*, int, const NiFixedString&, const char*, int, bool, int, bool);
+    __declspec(nothrow) NiD3DGPUProgramCache_View(int, const char*, int, const NiFixedString&, const char*, int, bool, int, bool);
 };
-__declspec(nothrow) void FUN_00a305b0(char*, unsigned int, const char*, ...);
+__declspec(nothrow) void NiSprintf_00a305b0(char*, unsigned int, const char*, ...);
 struct ShaderStream8e
 {
     virtual void v00();
@@ -245,7 +245,7 @@ ShaderLibrary8e* __stdcall NiD3DShaderProgramFactory_GetInstance(ShaderProgram8e
 long __stdcall D3DXCreateBuffer_0(unsigned int uiNumBytes, ShaderBuffer8e** ppkBuffer);
 extern const char* NiD3DHLSLVertexShader_ms_RTTI; // src: XBOX_RETAIL_PDB 0x0126fa48 (old: DAT_0126fa48/g_0126fa48)
 extern const char* NiD3DHLSLPixelShader_ms_RTTI; // src: XBOX_RETAIL_PDB 0x0126fa40 (old: DAT_0126fa40/g_0126fa40)
-extern ShaderFactory8e* DAT_0126fa3c;
+extern ShaderFactory8e* g_pHLSLShaderCreator;
 struct ShaderLoader8e
 {
     virtual void v00();
@@ -278,9 +278,9 @@ struct ShaderLoader8e
 
 class NiD3DPass;
 
-namespace sc1d790 {
+namespace NiTObjectArray_NiPointer_NiShaderConstantMapEntry {
 
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 
 }
 
@@ -289,15 +289,15 @@ inline void* operator new[](unsigned int uiSize, MemoryManager& allocator)
     return allocator.Game_DoHeapAlloc(uiSize);
 }
 
-namespace sc1d790 {
+namespace NiTObjectArray_NiPointer_NiShaderConstantMapEntry {
 
 // @fnv 0x00c1d790
-// src: XBOX_PDB 0x00c1d790
+// src: XBOX_RETAIL_PDB 0x00c1d790
 // pdb: NiTObjectArray<NiPointer<NiShaderConstantMapEntry> >::NiTObjectArray<NiPointer<NiShaderConstantMapEntry> > | NiXenonFragmentShader.obj | retail, call graph, medium
 // pdb params: uiMaxSize, uiGrowBy
 NiPointer<NiD3DPass>* NiTObjectArray_NiPointer_NiScreenTexture_NiTObjectArray_NiPointer_NiScreenTexture(unsigned int ItemUpdateArray)
 {
-    return new (DAT_011f6238) NiPointer<NiD3DPass>[ItemUpdateArray];
+    return new (g_memoryManager_011f6238_2) NiPointer<NiD3DPass>[ItemUpdateArray];
 }
 
 }

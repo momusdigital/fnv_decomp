@@ -4,6 +4,7 @@
 
 // Resolves the stored reference form ID against the quest's file, warns if it is missing, then initializes the conditions.
 // @fnv 0x00610040
+// src: XBOX_RETAIL_PDB 0x00610040
 // pdb: TESQuestTarget::InitItem | TESQuestTarget.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: tempID
@@ -47,6 +48,7 @@ void QuestStage::Load(TESFile* file)
 
 // Returns the stored reference, replacing it with its extra-data replacement when it is deleted and resolveDeleted is set.
 // @fnv 0x006101b0
+// src: XBOX_RETAIL_PDB 0x006101b0
 // pdb: TESQuestTarget::GetReference | TESQuestTarget.obj | retail, call graph (shared callers), high
 // pdb params: abAllowPickUpActor
 // pdb locals: pretref, pactor
@@ -63,18 +65,19 @@ TESObjectREFR* RegionObjectEntry::GetReference(bool abAllowPickUpActor)
 }
 
 #include "../../include/PathingPath.h"
-struct FUN_0060ff70
+struct ConstructQuestTarget_Class
 {
     unsigned char cFlags;
     PerkEntryConditionSet m_kInfoConditions;
     void* m_pReference;
     PathingPath m_auiData;
-    FUN_0060ff70();
+    ConstructQuestTarget_Class();
 };
 
 // @fnv 0x0060ff70
+// src: GUESS 0x0060ff70 (confidence: medium)
 // pdb: TESQuestTarget::TESQuestTarget | TESQuestTarget.obj | retail, object-file run extension, low
-FUN_0060ff70::FUN_0060ff70()
+ConstructQuestTarget_Class::ConstructQuestTarget_Class()
 {
     m_pReference = 0;
     cFlags = 0;
@@ -85,16 +88,17 @@ struct TeleportPathHelper
     char _pad[0x10];
     ~TeleportPathHelper();
 };
-struct FUN_0060ffe0
+struct DestroyQuestTarget_Class
 {
     unsigned char cFlags;
     PerkEntryConditionSet mCond;
     void* m_pReference;
     TeleportPathHelper mPath;
-    ~FUN_0060ffe0();
+    ~DestroyQuestTarget_Class();
 };
 // Destructor for the object; the body is empty, so member destruction is handled by the compiler-generated code.
 // @fnv 0x0060ffe0
+// src: GUESS 0x0060ffe0 (confidence: medium)
 // pdb: TESQuestTarget::~TESQuestTarget | TESQuestTarget.obj | retail, object-file run extension, low
-FUN_0060ffe0::~FUN_0060ffe0()
+DestroyQuestTarget_Class::~DestroyQuestTarget_Class()
 {}

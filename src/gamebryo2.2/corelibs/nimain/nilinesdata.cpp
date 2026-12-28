@@ -10,17 +10,17 @@
 // NiLinesData.h currently omits m_pkFlags and these overrides. Keep the real
 // derived class here until the shared declaration supports the +0x40 flags array.
 
-extern "C" void* g_011f5b88;
+extern "C" void* g_pcGeometryDataRTTIName;
 
 // @fnv 0x00a8a7b0
 // src: COMMUNITY 0x00a8a7b0
 void* __cdecl NiLinesData_GetRTTI()
 {
-    return &g_011f5b88;
+    return &g_pcGeometryDataRTTIName;
 }
 
 void* __cdecl NiFreeAlias(void*);
-extern int DAT_0109f23c;
+extern int NiLinesData_vtable;
 void __cdecl operator delete(void* p, unsigned int size);
 
 // @fnv 0x00a8a7c0
@@ -28,7 +28,7 @@ void __cdecl operator delete(void* p, unsigned int size);
 void* NiLinesData::Destroy(unsigned int flags)
 {
     void* pkFlags = m_pkFlags;
-    *(void**)this = (void*)&DAT_0109f23c;
+    *(void**)this = (void*)&NiLinesData_vtable;
     NiFreeAlias(pkFlags);
     NiGeometryData::~NiGeometryData();
     if (flags & 1)
@@ -37,6 +37,7 @@ void* NiLinesData::Destroy(unsigned int flags)
 }
 
 // @fnv 0x00a8a730
+// src: XBOX_RETAIL_PDB 0x00a8a730
 // pdb: NiLinesData::IsEqual | NiLinesData.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkLines, i
@@ -69,6 +70,7 @@ bool NiLinesData::IsEqual(NiObject* pkObject) const
 }
 
 // @fnv 0x00a8a850
+// src: XBOX_RETAIL_PDB 0x00a8a850
 // pdb: NiLinesData::SaveBinary | NiLinesData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiLinesData::SaveBinary(NiStream& kStream)
@@ -95,17 +97,18 @@ inline unsigned int NiTArray<T, TAlloc>::Add(const T& s)
     return i;
 }
 
-extern int DAT_011f5b88;
+extern int g_pcGeometryDataRTTIName_011f5b88;
 const char* NiViewerStrings_NiGetViewerString_Title(int g);
 const char* NiGetViewerString_00a7d5a0(const char* pcPrefix, int pvValue);
 
 // @fnv 0x00a8a890
+// src: XBOX_RETAIL_PDB 0x00a8a890
 // pdb: NiLinesData::GetViewerStrings | NiLinesData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiLinesData::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     RegisterGeometryFields(pkStrings);
-    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(DAT_011f5b88));
+    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(g_pcGeometryDataRTTIName_011f5b88));
     pkStrings->Add(NiGetViewerString_00a7d5a0("m_pkFlags", reinterpret_cast<int>(m_pkFlags)));
 }
 
@@ -132,6 +135,7 @@ template <class T> inline void ReadBinaryValue(NiStream& kStream, T* pValue, uns
 void* NiMalloc(unsigned int stSize);
 
 // @fnv 0x00a8a800
+// src: XBOX_RETAIL_PDB 0x00a8a800
 // pdb: NiLinesData::LoadBinary | NiLinesData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiLinesData::LoadBinary(NiStream& kStream)

@@ -22,7 +22,7 @@
 class NiProperty;
 class SkyShaderProperty;
 SkyShaderProperty* NiObject_DynamicCast(const NiRTTI*, NiProperty*);
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI controllerType_011f36ac;
 #include "../../include/OBJECT_ACTION.h"
 class AIThreadManager
 {
@@ -38,16 +38,17 @@ class TaskQueueInterface
     void TaskQueueInterface_QueueSetOpenState(TESObjectREFR*, bool, bool);
 };
 
-class GlobalObject_0045cf30
+class ConstructBoolSetting_GlobalObject
 {
 };
-extern GlobalObject_0045cf30 g_011d7188;
-extern const char DAT_01011f30[];
-extern const char g_011d22b0_arg1[];
-extern float DAT_0101ab70;
+extern ConstructBoolSetting_GlobalObject bCutDoors;
+extern const char str_Open[];
+extern const char sCloseButton_default[];
+extern float kFloat_3p40282e38;
 void bhkNiCollisionObject_ResetSim(NiNode*, bool);
 
 // @fnv 0x0047a490
+// src: XBOX_DEBUG_PDB 0x0047a490
 // pdb: BGSOpenCloseForm::IsOpenCloseForm | BGSOpenCloseForm.obj | debug, call graph (shared callers), medium
 // pdb params: apForm
 // pdb locals: bskipcheck, bretval, ptest
@@ -78,6 +79,7 @@ bool BGSOpenCloseForm::HasOpenCloseComponent(TESForm* apForm)
 }
 
 // @fnv 0x0047b250
+// src: XBOX_RETAIL_PDB 0x0047b250
 // pdb: BGSOpenCloseForm::GetOpenState | BGSOpenCloseForm.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: eretval, bopen, ptopav, pmanager, po, popenseq, pcloseseq
@@ -95,7 +97,7 @@ int BGSOpenCloseForm::GetOpenState(TESObjectREFR* apRef)
         NiNode* pController = apRef->GetNiNode();                                   // Reference scene node.
         NiTimeController* pNode = pController ? pController->NiObjectNET::GetControllers() : 0;  // Controller chain.
         // Runtime RTTI cast to the controller manager.
-        NiControllerManager* bOpen = (NiControllerManager*)NiObject_DynamicCast(&DAT_011f36ac, (NiProperty*)pNode);
+        NiControllerManager* bOpen = (NiControllerManager*)NiObject_DynamicCast(&controllerType_011f36ac, (NiProperty*)pNode);
         if (bOpen)
         {
             NiControllerSequence* pOpenSequence = bOpen->FindSequenceByName(*TESObjectDOOR::GetOpenSequenceName());
@@ -114,6 +116,7 @@ int BGSOpenCloseForm::GetOpenState(TESObjectREFR* apRef)
 }
 
 // @fnv 0x0047aec0
+// src: XBOX_RETAIL_PDB 0x0047aec0
 // pdb: BGSOpenCloseForm::SetOpenState | BGSOpenCloseForm.obj | retail, upstream name already matches, high
 // pdb params: apRef, abOpen, abSnap
 // pdb locals: bplayedanims, ptopav, pmanager, po, popenseq, pseqtostop, pseqtoplay, pcloseseq, UpdateData
@@ -134,7 +137,7 @@ bool BGSOpenCloseForm::SetOpenState(TESObjectREFR* apRef, bool abOpen, bool abSn
         NiNode* node = apRef->GetNiNode();
         NiTimeController* manager = node ? node->NiObjectNET::GetControllers() : 0;  // Controller chain.
         // Runtime RTTI cast to the controller manager.
-        NiControllerManager* controller = (NiControllerManager*)NiObject_DynamicCast(&DAT_011f36ac, (NiProperty*)manager);
+        NiControllerManager* controller = (NiControllerManager*)NiObject_DynamicCast(&controllerType_011f36ac, (NiProperty*)manager);
         if (controller)
         {
             NiControllerSequence* active = 0;
@@ -153,13 +156,13 @@ bool BGSOpenCloseForm::SetOpenState(TESObjectREFR* apRef, bool abOpen, bool abSn
                     active = closing;
                     inactive = opening;
                 }
-                controller->FUN_0047aa40(true);
+                controller->SetActive(true);
                 if (abSnap)
                 {
                     apRef->GetExtraData()->SetRagDollData(0);
                     controller->StopSequence(active, 0.0f);
                     controller->ActivateControllerSequence(inactive, 0, false, 1.0f, 0.0f, static_cast<NiControllerSequence*>(0));
-                    inactive->PathingLOSGridMap_SetSightRadius(-DAT_0101ab70);
+                    inactive->PathingLOSGridMap_SetSightRadius(-kFloat_3p40282e38);
                     NiUpdateData data(inactive->NiPSysSpawnModifier_GetLifeSpan(), true, false);
                     apRef->GetNiNode()->Update(static_cast<const NiUpdateData&>(data));
                     controller->StopSequence(inactive, 0.0f);
@@ -170,7 +173,7 @@ bool BGSOpenCloseForm::SetOpenState(TESObjectREFR* apRef, bool abOpen, bool abSn
                 {
                     controller->StopSequence(inactive, 0.0f);
                     controller->ActivateControllerSequence(active, 0, false, 1.0f, 0.0f, static_cast<NiControllerSequence*>(0));
-                    active->PathingLOSGridMap_SetSightRadius(-DAT_0101ab70);
+                    active->PathingLOSGridMap_SetSightRadius(-kFloat_3p40282e38);
                     NiUpdateData data(active->NiPSysSpawnModifier_GetLifeSpan(), true, false);
                     apRef->GetNiNode()->Update(static_cast<const NiUpdateData&>(data));
                 }
@@ -180,11 +183,11 @@ bool BGSOpenCloseForm::SetOpenState(TESObjectREFR* apRef, bool abOpen, bool abSn
         else
         {
             if (abOpen)
-                apRef->TESObjectREFR_SetLastFinishedSequence(DAT_01011f30);
+                apRef->TESObjectREFR_SetLastFinishedSequence(str_Open);
             else
-                apRef->TESObjectREFR_SetLastFinishedSequence(g_011d22b0_arg1);
+                apRef->TESObjectREFR_SetLastFinishedSequence(sCloseButton_default);
         }
-        if (abSnap && *((Setting*)&g_011d7188)->FUN_00408d60() &&
+        if (abSnap && *((Setting*)&bCutDoors)->Bool_00408d60() &&
             static_cast<const TESForm*>(apRef->GetObjectReference())->GetFormType() == ENUM_FORM_ID_DOOR_ID && apRef->GetNiNode() &&
             !apRef->GetExtraRadioData())
         {
@@ -211,16 +214,17 @@ void NiControllerSequence::PathingLOSGridMap_SetSightRadius(float afValue)
     m_fSequenceOffset = afValue;
 }
 
-extern NiFixedString* DAT_011c61c4;
+extern NiFixedString* g_pkNodeNameSpecialIdle_AreaEffect;
 
 // @fnv 0x005c1490
 // src: XBOX_PDB 0x005c1490
 NiFixedString* __cdecl FixedStrings_QSpecialIdle_AreaEffect()
 {
-    return DAT_011c61c4;
+    return g_pkNodeNameSpecialIdle_AreaEffect;
 }
 
 // @fnv 0x0047a3a0
+// src: XBOX_DEBUG_PDB 0x0047a3a0
 // pdb: BGSOpenCloseForm::GetAsOpenCloseForm | BGSOpenCloseForm.obj | debug, call graph (shared callers), high
 // pdb params: apForm
 // pdb locals: pretval, pform

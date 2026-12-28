@@ -10,7 +10,7 @@ struct SlotEntry
 
 int __cdecl MatchSlotKey(void* p, SlotEntry* key);
 
-struct FUN_00db7ae0_cls
+struct hkStaticClassNameRegistry_View
 {
     int unk00;
     int unk04;
@@ -23,9 +23,10 @@ struct FUN_00db7ae0_cls
 
 // Resets the slot table, then scans m_slots for the first entry whose Key matches p via MatchSlotKey and returns it, or 0 if none match.
 // @fnv 0x00db7ae0
+// src: XBOX_RETAIL_PDB 0x00db7ae0
 // pdb: hkStaticClassNameRegistry::getClassByName | hkStaticClassNameRegistry.obj | retail, vtable slot, high
 // pdb params: className
-SlotEntry* FUN_00db7ae0_cls::FindSlotByKey(void* className)
+SlotEntry* hkStaticClassNameRegistry_View::FindSlotByKey(void* className)
 {
     ResetSlots();
     int i = 0;
@@ -45,7 +46,7 @@ SlotEntry* FUN_00db7ae0_cls::FindSlotByKey(void* className)
 }
 
 // pdb: class hkStaticClassNameRegistry, size 0x18, bases: hkClassNameRegistry, 4 members
-struct hkStaticClassNameRegistry // src: EXE 0x010d6014 (vtable; old: FUN_00db7b40)
+struct hkStaticClassNameRegistry // src: EXE 0x010d6014 (vtable; old: ConstructStaticClassNameRegistry)
 {
     virtual void v0();
     unsigned short unk04;
@@ -58,6 +59,7 @@ struct hkStaticClassNameRegistry // src: EXE 0x010d6014 (vtable; old: FUN_00db7b
 };
 // Initializes the object: sets unk06 to 1, stores a, b and c into unk0c, unk10 and unk08, and clears unk14.
 // @fnv 0x00db7b40
+// src: GUESS 0x00db7b40 (confidence: high)
 hkStaticClassNameRegistry::hkStaticClassNameRegistry(int aiValue1, int aiValue2, int aiValue3)
 {
     unk06 = 1;
@@ -67,14 +69,14 @@ hkStaticClassNameRegistry::hkStaticClassNameRegistry(int aiValue1, int aiValue2,
     m_name = aiValue3;
 }
 
-struct FUN_00db7b70_Array
+struct hkStaticClassNameRegistry_Array
 {
     void** data;
     int count;
     int capacity;
 };
 
-struct FUN_00c85750_Obj
+struct hkMemoryRouter_getInstance_Class
 {
     int unk00;
     int unk04;
@@ -83,7 +85,7 @@ struct FUN_00c85750_Obj
     void* unk10;
 };
 
-struct FUN_00db7b70_Class
+struct getClasses_Class
 {
     int unk00;
     int unk04;
@@ -92,17 +94,18 @@ struct FUN_00db7b70_Class
     int unk10;
     int unk14;
     void EnsureInitialized();
-    void AppendToArray(FUN_00db7b70_Array* classes);
+    void AppendToArray(hkStaticClassNameRegistry_Array* classes);
 };
 
 void* hkMemoryRouter_getInstance();
-void __cdecl hkArrayUtil__reserve(void* mem, FUN_00db7b70_Array* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil__reserve(void* mem, hkStaticClassNameRegistry_Array* array, int numElem, int sizeElem);
 
 // Appends the null-terminated pointer list in unk0c to the array p, growing its capacity via the memory manager when needed.
 // @fnv 0x00db7b70
+// src: XBOX_RETAIL_PDB 0x00db7b70
 // pdb: hkStaticClassNameRegistry::getClasses | hkStaticClassNameRegistry.obj | retail, vtable slot, high
 // pdb params: classes
-void FUN_00db7b70_Class::AppendToArray(FUN_00db7b70_Array* classes)
+void getClasses_Class::AppendToArray(hkStaticClassNameRegistry_Array* classes)
 {
     this->EnsureInitialized();
 
@@ -110,7 +113,7 @@ void FUN_00db7b70_Class::AppendToArray(FUN_00db7b70_Array* classes)
     while (this->unk0c[count] != 0)
         count++;
 
-    FUN_00c85750_Obj* tls = (FUN_00c85750_Obj*)hkMemoryRouter_getInstance();
+    hkMemoryRouter_getInstance_Class* tls = (hkMemoryRouter_getInstance_Class*)hkMemoryRouter_getInstance();
     void* memmgr = tls->unk10;
     int oldCount = classes->count;
     int iCapacity = classes->capacity;
@@ -128,7 +131,7 @@ void FUN_00db7b70_Class::AppendToArray(FUN_00db7b70_Array* classes)
         ppDest[i] = this->unk0c[i];
 }
 
-struct FnvCpu_FUN_00db7a70_CpuObject
+struct GetValue_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -137,7 +140,7 @@ struct FnvCpu_FUN_00db7a70_CpuObject
 };
 // @fnv 0x00db7a70
 // src: GUESS 0x00db7a70 (confidence: low)
-int FnvCpu_FUN_00db7a70_CpuObject::GetValue()
+int GetValue_FnvCpu_FUN_CpuObject::GetValue()
 {
     return value;
 }

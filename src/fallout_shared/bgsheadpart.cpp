@@ -3,38 +3,38 @@
 #include "../../include/BGSHeadPart.h"
 #include "../../include/TESFile.h"
 
-extern "C" void ref_004013e0();
-extern "C" void ref_0048aa80();
-extern "C" void ref_00624700();
-extern "C" void ref_008256d0();
-extern "C" void ref_006815c0();
-extern "C" void ref_00484e60();
-extern "C" void ref_00485d50();
-extern "C" void ref_004839c0();
-extern "C" void ref_004892d0();
-extern "C" void ref_00ec43fb();
-extern "C" void ref_0084e3a0();
-extern "C" void ref_005b5e40();
-extern "C" void ref_00905330();
-extern "C" void ref_00726070();
-extern "C" void ref_0063f7b0();
-extern "C" void ref_00726c60();
-extern "C" void ref_00484ab0();
-extern "C" void ref_00472660();
-extern "C" void ref_00485110();
-extern "C" void ref_004726b0();
-extern "C" void ref_00401660();
-extern "C" void ref_00ec5ec0();
-extern "C" void ref_00472890();
-extern "C" void ref_00403570();
-extern "C" void ref_004727f0();
-extern "C" void ref_005e7790();
-extern "C" void ref_004726f0();
-extern "C" void ref_00ec408c();
-extern "C" unsigned char data_011863b8[];
-extern "C" unsigned char data_01183028[];
-extern "C" unsigned char data_010465ec[];
-extern "C" unsigned char data_011c16bc[];
+extern "C" void IsFormInitialized_004013e0();
+extern "C" void TESModelTextureSwap_InitItem();
+extern "C" void GetExtraPartList_00624700();
+extern "C" void IsEmpty();
+extern "C" void GetItem_ref();
+extern "C" void GetFile_00484e60();
+extern "C" void AddCompileIndex();
+extern "C" void GetFormByNumericID();
+extern "C" void LoadModelData_004892d0();
+extern "C" void FNV_DynamicCast();
+extern "C" void GetFormID_ref();
+extern "C" void Warning();
+extern "C" void BSSimpleList_VATS_COMMAND_Remove();
+extern "C" void BSstrcat();
+extern "C" void RemoveHead_0063f7b0();
+extern "C" void SetItem_00726c60();
+extern "C" void SetInitializationState_00484ab0();
+extern "C" void GetTESForm_00472660();
+extern "C" void LoadForm_00485110();
+extern "C" void GetTESChunk();
+extern "C" void GetChunkSize_00401660();
+extern "C" void ReferencedRoutineNoArgs();
+extern "C" void GetChunkData_00472890();
+extern "C" void GetFormVersion_00403570();
+extern "C" void GetChunkData_004727f0();
+extern "C" void AddExtraPart_005e7790();
+extern "C" void NextChunk_004726f0();
+extern "C" void CheckSecurityCookie();
+extern "C" unsigned char RTTI_BGSHeadPart[];
+extern "C" unsigned char FNV_RTTI_TESForm[];
+extern "C" unsigned char str_UnableToFindExtraPartForHeadPart[];
+extern "C" unsigned char g_uiSharedDword[];
 
 #include "../../include/ENUM_FORM_ID.h"
 // @fnv 0x005e7440
@@ -44,6 +44,7 @@ void BGSHeadPart::ResetFormData()
 }
 
 // @fnv 0x005e72c0
+// src: XBOX_RETAIL_PDB 0x005e72c0
 // pdb: BGSHeadPart::BGSHeadPart | BGSHeadPart.obj | retail, upstream name already matches, high
 BGSHeadPart::BGSHeadPart() : TESForm(), TESFullName(), TESModelTextureSwap(), ExtraParts()
 {
@@ -54,17 +55,17 @@ BGSHeadPart::BGSHeadPart() : TESForm(), TESFullName(), TESModelTextureSwap(), Ex
 extern "C" void* __cdecl _alloca(size_t);
 
 // @fnv 0x005e7530
-// src: XBOX_PDB 0x005e7530
+// src: XBOX_RETAIL_PDB 0x005e7530
 // pdb: BGSHeadPart::Load | BGSHeadPart.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage, isize, pdata, itempint
-bool BGSHeadPart::Load_005e7530(TESFile* apFile)
+bool BGSHeadPart::BGSHeadPart_Load(TESFile* apFile)
 {
     // The original caller consumes the full EAX result; the shared accessor returns a byte.
-    if (((int(__thiscall*)(TESFile*))ref_00472660)(apFile) != 9)
+    if (((int(__thiscall*)(TESFile*))GetTESForm_00472660)(apFile) != 9)
         return false;
 
-    ((void(__thiscall*)(TESForm*, TESFile*))ref_00485110)(this, apFile);
+    ((void(__thiscall*)(TESForm*, TESFile*))LoadForm_00485110)(this, apFile);
 
     int chunkid;
     while ((chunkid = apFile->ReadCurrentForm()) != 0)
@@ -88,7 +89,7 @@ bool BGSHeadPart::Load_005e7530(TESFile* apFile)
         case 0x44534F4D:
         case 0x54444F4D:
             // This chunk loader differs from the shared model header's helper at 0x0048a990.
-            ((void(__cdecl*)(TESModelTextureSwap*, TESFile*))ref_004892d0)(this, apFile);
+            ((void(__cdecl*)(TESModelTextureSwap*, TESFile*))LoadModelData_004892d0)(this, apFile);
             break;
         case 0x53444F4D: {
             unsigned int isize = apFile->GetChunkSize();
@@ -103,7 +104,7 @@ bool BGSHeadPart::Load_005e7530(TESFile* apFile)
         case 0x4D414E48: {
             unsigned int itempint = 0;
             apFile->GetChunkData(&itempint);
-            ((void(__thiscall*)(BGSHeadPart*, unsigned int))ref_005e7790)(this, itempint);
+            ((void(__thiscall*)(BGSHeadPart*, unsigned int))AddExtraPart_005e7790)(this, itempint);
             break;
         }
         }
@@ -121,54 +122,55 @@ void* BGSHeadPart::GetExtraPartList()
     return &ExtraParts;
 }
 
-struct List_005e7480
+struct BGSHeadPart_List
 {
-    bool FUN_008256d0();
-    BGSHeadPart*& FUN_006815c0();
-    List_005e7480* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    BGSHeadPart*& GetItem_Class_006815c0();
+    BGSHeadPart_List* BSstrcat_00726070();
 };
 // The shared model header does not declare the three-chunk save helper.
-extern "C" void ref_0048a520();
+extern "C" void TESModelTextureSwap_Save();
 void TESForm_AddChunk_3(unsigned int, unsigned char);
-void TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void AddChunk_00485910(unsigned int, unsigned int);
 // @fnv 0x005e7480
+// src: XBOX_RETAIL_PDB 0x005e7480
 // pdb: BGSHeadPart::Save | BGSHeadPart.obj | retail, vtable slot, high
 // pdb locals: plist, itempint, ppart
 void BGSHeadPart::InitializeHeadPart()
 {
     BSSimpleList<BGSHeadPart*>* pCurrentElementNext;
     BeginFormRecord();
-    TESFullName::Save_00487010();
-    ((void(__thiscall*)(TESModelTextureSwap*, unsigned int, unsigned int, unsigned int))ref_0048a520)(
+    TESFullName::SaveName_00487010();
+    ((void(__thiscall*)(TESModelTextureSwap*, unsigned int, unsigned int, unsigned int))TESModelTextureSwap_Save)(
         reinterpret_cast<TESModelTextureSwap*>(reinterpret_cast<char*>(this) + 0x24),
         0x4c444f4d, 0x54444f4d, 0x53444f4d);
     TESForm_AddChunk_3(0x41544144, cFlags);
     pCurrentElementNext = reinterpret_cast<BSSimpleList<BGSHeadPart*>*>(GetExtraPartList());
-    while (pCurrentElementNext && !reinterpret_cast<List_005e7480*>(pCurrentElementNext)->FUN_008256d0())
+    while (pCurrentElementNext && !reinterpret_cast<BGSHeadPart_List*>(pCurrentElementNext)->IsEmpty_Class_008256d0())
     {
         unsigned int itempint;
         BGSHeadPart* ppart;
-        ppart = reinterpret_cast<List_005e7480*>(pCurrentElementNext)->FUN_006815c0();
-        pCurrentElementNext = reinterpret_cast<BSSimpleList<BGSHeadPart*>*>(reinterpret_cast<List_005e7480*>(pCurrentElementNext)->FUN_00726070());
-        itempint = ppart->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        TESForm_AddChunk_00485910(0x4d414e48, itempint);
+        ppart = reinterpret_cast<BGSHeadPart_List*>(pCurrentElementNext)->GetItem_Class_006815c0();
+        pCurrentElementNext = reinterpret_cast<BSSimpleList<BGSHeadPart*>*>(reinterpret_cast<BGSHeadPart_List*>(pCurrentElementNext)->BSstrcat_00726070());
+        itempint = ppart->GetFormID_0084e3a0_2();
+        AddChunk_00485910(0x4d414e48, itempint);
     }
     FinishFormRecord();
 }
 
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
     void RemoveAll();
-    bool FUN_008256d0();
-    BGSHeadPart*& FUN_006815c0();
-    List_009e03e0* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    BGSHeadPart*& GetItem_Class_006815c0();
+    DetailedActorPathHandler_List* BSstrcat_00726070();
 };
 // @fnv 0x005e78f0
-// src: XBOX_PDB 0x005e78f0
+// src: XBOX_RETAIL_PDB 0x005e78f0
 // pdb: BGSHeadPart::Copy | BGSHeadPart.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: plist, pcopy, ppart
-void BGSHeadPart::Copy_005e78f0(TESForm* apCopy)
+void BGSHeadPart::Copy(TESForm* apCopy)
 {
     BSSimpleList<BGSHeadPart*>* pCurrentElementNext;
     BGSHeadPart* pSourcePart;
@@ -178,29 +180,29 @@ void BGSHeadPart::Copy_005e78f0(TESForm* apCopy)
     TESForm::CopyFrom(apCopy);
     cFlags = pSourcePart->cFlags;
     pCurrentElementNext = 0;
-    reinterpret_cast<List_009e03e0*>(GetExtraPartList())->RemoveAll();
+    reinterpret_cast<DetailedActorPathHandler_List*>(GetExtraPartList())->RemoveAll();
     pCurrentElementNext = reinterpret_cast<BSSimpleList<BGSHeadPart*>*>(pSourcePart->GetExtraPartList());
-    while (pCurrentElementNext && !reinterpret_cast<List_009e03e0*>(pCurrentElementNext)->FUN_008256d0())
+    while (pCurrentElementNext && !reinterpret_cast<DetailedActorPathHandler_List*>(pCurrentElementNext)->IsEmpty_Class_008256d0())
     {
-        BGSHeadPart* ppart = reinterpret_cast<List_009e03e0*>(pCurrentElementNext)->FUN_006815c0();
-        pCurrentElementNext = reinterpret_cast<BSSimpleList<BGSHeadPart*>*>(reinterpret_cast<List_009e03e0*>(pCurrentElementNext)->FUN_00726070());
-        FUN_005e7790(ppart);
+        BGSHeadPart* ppart = reinterpret_cast<DetailedActorPathHandler_List*>(pCurrentElementNext)->GetItem_Class_006815c0();
+        pCurrentElementNext = reinterpret_cast<BSSimpleList<BGSHeadPart*>*>(reinterpret_cast<DetailedActorPathHandler_List*>(pCurrentElementNext)->BSstrcat_00726070());
+        BGSHeadPart_AddExtraPart(ppart);
     }
 }
 
 struct LH
 {
     bool IsInList(BGSHeadPart* const&) const;
-    bool FUN_008256d0();
-    BGSHeadPart*& FUN_006815c0();
-    LH* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    BGSHeadPart*& GetItem_Class_006815c0();
+    LH* BSstrcat_00726070();
 };
 // @fnv 0x005e79a0
-// src: XBOX_PDB 0x005e79a0
+// src: XBOX_RETAIL_PDB 0x005e79a0
 // pdb: BGSHeadPart::Compare | BGSHeadPart.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, plist, ppart
-bool BGSHeadPart::Compare_005e79a0(TESForm* apCompare)
+bool BGSHeadPart::BGSHeadPart_Compare(TESForm* apCompare)
 {
     BGSHeadPart* pcomp;
     BSSimpleList<BGSHeadPart*>* pCurrentElementNext;
@@ -212,10 +214,10 @@ bool BGSHeadPart::Compare_005e79a0(TESForm* apCompare)
     if ((char)pcomp->cFlags != (char)cFlags)
         return true;
     pCurrentElementNext = reinterpret_cast<BSSimpleList<BGSHeadPart*>*>(pcomp->GetExtraPartList());
-    while (pCurrentElementNext && !reinterpret_cast<LH*>(pCurrentElementNext)->FUN_008256d0())
+    while (pCurrentElementNext && !reinterpret_cast<LH*>(pCurrentElementNext)->IsEmpty_Class_008256d0())
     {
-        BGSHeadPart* ppart = reinterpret_cast<LH*>(pCurrentElementNext)->FUN_006815c0();
-        pCurrentElementNext = reinterpret_cast<BSSimpleList<BGSHeadPart*>*>(reinterpret_cast<LH*>(pCurrentElementNext)->FUN_00726070());
+        BGSHeadPart* ppart = reinterpret_cast<LH*>(pCurrentElementNext)->GetItem_Class_006815c0();
+        pCurrentElementNext = reinterpret_cast<BSSimpleList<BGSHeadPart*>*>(reinterpret_cast<LH*>(pCurrentElementNext)->BSstrcat_00726070());
         if (!reinterpret_cast<LH*>(GetExtraPartList())->IsInList(ppart))
             return true;
     }
@@ -227,7 +229,7 @@ struct Deleter
 {
     void* Destroy(unsigned int);
 };
-// Calls FUN_005e73a0 on this, frees this when flags has bit 1 set, and returns this.
+// Calls BGSHeadPart::~BGSHeadPart on this, frees this when flags has bit 1 set, and returns this.
 // @fnv 0x005e7370
 // pdb: BGSHeadPart::`scalar deleting destructor' | BGSHeadPart.obj | retail, vtable slot, high
 void* Deleter::Destroy(unsigned int flags)
@@ -239,39 +241,41 @@ void* Deleter::Destroy(unsigned int flags)
 }
 
 // @fnv 0x005e73a0
+// src: XBOX_RETAIL_PDB 0x005e73a0
 // pdb: BGSHeadPart::~BGSHeadPart | BGSHeadPart.obj | retail, upstream name already matches, high
 BGSHeadPart::~BGSHeadPart()
 {
-    ClearData_005e7460();
+    BGSHeadPart_ClearData();
 }
 
-// FUN_005e6600: real destructor (__thiscall, no params) of a class with:
+// BGSEntryPointFunctionDataActivateChoice_View: real destructor (__thiscall, no params) of a class with:
 //   - a polymorphic base at offset 0 (total size 8, its dtor at 0x5e6470)
 //   - a member object at offset 8 whose dtor is 0x5aa1a0
-//   - a destructor body calling this->FUN_005e6c60(0)
+//   - a destructor body calling this->SetLabel(0)
 
-struct FUN_005e6470
+struct BGSEntryPointFunctionData
 {
-    virtual ~FUN_005e6470();
+    virtual ~BGSEntryPointFunctionData();
     void SetLabel(int);
     int unk04;
 };
 
-struct FUN_005aa1a0
+struct Script
 {
-    ~FUN_005aa1a0();
+    ~Script();
 };
 
-struct FUN_005e6600 : FUN_005e6470
+struct BGSEntryPointFunctionDataActivateChoice_View : BGSEntryPointFunctionData
 {
-    FUN_005aa1a0 unk08;
-    ~FUN_005e6600();
+    Script unk08;
+    ~BGSEntryPointFunctionDataActivateChoice_View();
 };
 
-// Destructor that calls FUN_005e6c60 with 0 on this object.
+// Destructor that calls SetLabel with 0 on this object.
 // @fnv 0x005e6600
+// src: XBOX_DEBUG_PDB 0x005e6600
 // pdb: BGSEntryPointFunctionDataActivateChoice::~BGSEntryPointFunctionDataActivateChoice | BGSEntryPointFunction.obj | debug, object-file gap fill, medium
-FUN_005e6600::~FUN_005e6600()
+BGSEntryPointFunctionDataActivateChoice_View::~BGSEntryPointFunctionDataActivateChoice_View()
 {
     this->SetLabel(0);
 }
@@ -285,16 +289,16 @@ unsigned char BGSHeadPart::IsPlayable_005e7a60()
 
 struct HeadPartListOperations
 {
-    void FUN_00470470();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 
 // @fnv 0x005e7460
-// src: COMMUNITY 0x005e7460
+// src: XBOX_DEBUG_PDB 0x005e7460
 // pdb: BGSHeadPart::ClearData | BGSHeadPart.obj | debug, call graph, medium
-void BGSHeadPart::ClearData_005e7460()
+void BGSHeadPart::BGSHeadPart_ClearData()
 {
     reinterpret_cast<HeadPartListOperations*>(GetExtraPartList())
-        ->FUN_00470470();
+        ->BSSimpleList_VATS_COMMAND_RemoveAll();
 }
 
 struct HeadPartList
@@ -310,10 +314,10 @@ void LinkFormID(unsigned int*, TESFile*);
 TESForm* LookupFormByID(unsigned int);
 void FNV_Warning(const char*, ...);
 // @fnv 0x005e77b0
-// src: XBOX_PDB 0x005e77b0
+// src: XBOX_RETAIL_PDB 0x005e77b0
 // pdb: BGSHeadPart::InitItem | BGSHeadPart.obj | retail, string-set bridge, high
 // pdb locals: plist, plastlist, itempint, ppart
-void BGSHeadPart::InitItem_005e77b0()
+void BGSHeadPart::BGSHeadPart_InitItem()
 {
     if (static_cast<const TESForm*>(this)->GetInitialized())
         return;

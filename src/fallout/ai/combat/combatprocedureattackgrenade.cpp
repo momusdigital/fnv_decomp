@@ -73,12 +73,12 @@ public:
 
     bool HasEqualComponents(const LocalPoint& other) const;
     LocalPoint SubtractIntoVector(const LocalPoint& other);
-    LocalPoint FUN_00439e90(const LocalPoint& other);
+    LocalPoint ProjectileLaunched_00439e90(const LocalPoint& other);
     void Unitize_004a0c10();
-    char* GetViewerString_00a59af0(const char* text);
-    float FUN_004a7290() const;
-    float FUN_00435e00();
-    float AStarSearch_EvaluateValue_006a7f50();
+    char* NiPoint3_GetViewerString(const char* text);
+    float BSMultiBound_QShape() const;
+    float GetElapsedTime_00435e00();
+    float GetX_006a7f50();
 
     float& at(int index);
     float at(int index) const;
@@ -121,84 +121,85 @@ namespace loader
 
 
 // @fnv 0x009cafc0
-// src: XBOX_PDB 0x009cafc0
+// src: XBOX_DEBUG_PDB 0x009cafc0
 // pdb: CombatProcedureAttackGrenade::Shutdown | CombatProcedureAttackGrenade.obj | debug, vtable slot, medium
-void CombatProcedureAttackGrenade::Shutdown_009cafc0()
+void CombatProcedureAttackGrenade::Shutdown()
 {
     CombatProcedure::RunProcedure();
 }
 
-struct FUN_009cb440_shell
+struct CombatState_SetTargetFlushed_Class
 {
     void __thiscall CombatState_SetTargetFlushed(unsigned char b);
 };
 
 // @fnv 0x009cb440
 // src: XBOX_PDB 0x009cb440
-void __thiscall FUN_009cb440_shell::CombatState_SetTargetFlushed(unsigned char b)
+void __thiscall CombatState_SetTargetFlushed_Class::CombatState_SetTargetFlushed(unsigned char b)
 {
     *reinterpret_cast<unsigned char*>(this + 0x73) = b;
 }
 
 void __cdecl Deallocate(void*);
 
-struct FUN_009caeb0_shell
+struct ScalarDeletingDestructor_Class
 {
-    void __thiscall UpdateFields_009cafa0();
-    void* __thiscall FUN_009caeb0(unsigned int flags);
+    void __thiscall CombatProcedureAttackGrenade_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_009cafa0, then frees this object with Deallocate when flags has bit 0 set, and returns this.
+// Calls CombatProcedureAttackGrenade::~CombatProcedureAttackGrenade, then frees this object with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x009caeb0
+// src: EXE 0x009caeb0
 // pdb: CombatProcedureAttackGrenade::`scalar deleting destructor' | CombatProcedureAttackGrenade.obj | debug, vtable slot, medium
-void* __thiscall FUN_009caeb0_shell::FUN_009caeb0(unsigned int flags)
+void* __thiscall ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateFields_009cafa0();
+    CombatProcedureAttackGrenade_Destruct();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-extern int DAT_010909bc;
-struct FUN_009ca6c0_shell
+extern int CombatProcedureAttackGrenade_vtable;
+struct DestroyRangedBase_Class
 {
-    void SetVirtualTable_009ca6c0();
+    void DestroyRangedBase();
 };
-struct FUN_009cafa0_shell
+struct CombatProcedureAttackGrenade_Class_009cafa0
 {
-    void UpdateFields_009cafa0();
+    void CombatProcedureAttackGrenade_Destruct();
 };
 // @fnv 0x009cafa0
-// src: GUESS 0x009cafa0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x009cafa0
 // pdb: CombatProcedureAttackGrenade::~CombatProcedureAttackGrenade | CombatProcedureAttackGrenade.obj | debug, object-file gap fill, medium
-void FUN_009cafa0_shell::UpdateFields_009cafa0()
+void CombatProcedureAttackGrenade_Class_009cafa0::CombatProcedureAttackGrenade_Destruct()
 {
-    *reinterpret_cast<int**>(this) = &DAT_010909bc;
-    reinterpret_cast<FUN_009ca6c0_shell*>(this)->SetVirtualTable_009ca6c0();
+    *reinterpret_cast<int**>(this) = &CombatProcedureAttackGrenade_vtable;
+    reinterpret_cast<DestroyRangedBase_Class*>(this)->DestroyRangedBase();
 }
 
-extern Setting originalRuntimeFloatSetting375;
+extern Setting fGrenadeHighArcSpeedPercentage;
 struct IMH
 {
-    struct FUN_009cb440_shell* CombatController_GetCombatState();
+    struct CombatState_SetTargetFlushed_Class* CombatController_GetCombatState();
 };
 struct Helper_caae0
 {
     void __thiscall SetState();
 };
-struct FUN_009cb830_shell
+struct FiredProjectile_Class
 {
     void __thiscall CombatProcedureAttackGrenade_FiredProjectile(Projectile* apProjectile);
 };
 // @fnv 0x009cb830
-// src: XBOX_PDB 0x009cb830
+// src: XBOX_DEBUG_PDB 0x009cb830
 // pdb: CombatProcedureAttackGrenade::FiredProjectile | CombatProcedureAttackGrenade.obj | debug, upstream name already matches, high
 // pdb params: apProjectile
-void __thiscall FUN_009cb830_shell::CombatProcedureAttackGrenade_FiredProjectile(Projectile* apProjectile)
+void __thiscall FiredProjectile_Class::CombatProcedureAttackGrenade_FiredProjectile(Projectile* apProjectile)
 {
     if (*(bool*)((char*)this + 0x30))
     {
-        apProjectile->Projectile_SetSpeedMult(*originalRuntimeFloatSetting375.Float());
+        apProjectile->Projectile_SetSpeedMult(*fGrenadeHighArcSpeedPercentage.Float());
     }
     *(bool*)((char*)this + 0x30) = 0;
     if (*(bool*)((char*)this + 0x14))
@@ -208,23 +209,23 @@ void __thiscall FUN_009cb830_shell::CombatProcedureAttackGrenade_FiredProjectile
     }
 }
 
-struct FUN_009a5eb0_shell
+struct CombatTimer_View
 {
-    void __thiscall FUN_009a5eb0(BGSSaveFormBuffer* p);
+    void __thiscall CombatTimer_SaveGame(BGSSaveFormBuffer* p);
 };
 struct CombatProcedureSaveGameShell
 {
     void __thiscall SaveGame(BGSSaveFormBuffer* p);
 };
-struct FUN_009cb9c0_shell
+struct SaveGame_Class
 {
     void __thiscall CombatProcedureAttackGrenade_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 // @fnv 0x009cb9c0
-// src: XBOX_PDB 0x009cb9c0
+// src: XBOX_RETAIL_PDB 0x009cb9c0
 // pdb: CombatProcedureAttackGrenade::SaveGame | CombatProcedureAttackGrenade.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
-void __thiscall FUN_009cb9c0_shell::CombatProcedureAttackGrenade_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+void __thiscall SaveGame_Class::CombatProcedureAttackGrenade_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     ((CombatProcedureSaveGameShell*)this)->SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData((char*)this + 0x10, 4, 0);
@@ -232,14 +233,14 @@ void __thiscall FUN_009cb9c0_shell::CombatProcedureAttackGrenade_SaveGame(BGSSav
     apSaveGameBuffer->SaveData((char*)this + 0x18, 0xc, 0);
     apSaveGameBuffer->SaveData((char*)this + 0x24, 0xc, 0);
     apSaveGameBuffer->SaveData((char*)this + 0x30, 1, 0);
-    ((FUN_009a5eb0_shell*)((char*)this + 0x34))->FUN_009a5eb0(apSaveGameBuffer);
+    ((CombatTimer_View*)((char*)this + 0x34))->CombatTimer_SaveGame(apSaveGameBuffer);
 }
 
 struct CombatProcedure_LoadGame
 {
     void __thiscall LoadGame(BGSLoadFormBuffer* p);
 };
-struct FUN_009cba50_shell
+struct LoadGame_Class
 {
     int m_kPointA;
     int m_kPointB;
@@ -296,10 +297,10 @@ struct FUN_009cba50_shell
     void __thiscall CombatProcedureAttackGrenade_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 // @fnv 0x009cba50
-// src: XBOX_PDB 0x009cba50
+// src: XBOX_RETAIL_PDB 0x009cba50
 // pdb: CombatProcedureAttackGrenade::LoadGame | CombatProcedureAttackGrenade.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
-void __thiscall FUN_009cba50_shell::CombatProcedureAttackGrenade_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void __thiscall LoadGame_Class::CombatProcedureAttackGrenade_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ((CombatProcedure_LoadGame*)this)->LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->ReadTypedData((char*)this + 0x10, 4);
@@ -313,11 +314,11 @@ void __thiscall FUN_009cba50_shell::CombatProcedureAttackGrenade_LoadGame(BGSLoa
 NiPoint3* __cdecl CombatUtilities_GetAttackerFiringLocation(NiPoint3* apAttacker, void* actor);
 void __cdecl CombatUtilities_GetTargetFiringLocation(NiPoint3* result, void* target, int mode);
 NiPoint3 __cdecl CombatUtilities_GetTargetVelocity(void* target);
-unsigned char __cdecl CombatUtilities_CheckProjectileArc_009a7670(void* apAttacker, void* apTarget, unsigned int apProjectile, NiPoint3 aStartLocation, NiPoint3 aTargetLocation,
+unsigned char __cdecl CheckProjectileArc(void* apAttacker, void* apTarget, unsigned int apProjectile, NiPoint3 aStartLocation, NiPoint3 aTargetLocation,
                                    NiPoint3 aTargetVelocity, unsigned int arbHighArc, unsigned int arTargetedPoint, float afMinHitFraction);
 
 // @fnv 0x009a7580
-// src: XBOX_PDB 0x009a7580
+// src: XBOX_RETAIL_PDB 0x009a7580
 // pdb: CombatUtilities::CheckProjectileArc | CombatUtilities.obj | retail, call graph (shared callers), high
 // pdb params: apAttacker, apTarget, apProjectile, apReleasePoint, arbHighArc, arTargetedPoint, afMinHitFraction
 // pdb locals: targetLoc, attackerLoc, targetVelocity
@@ -327,7 +328,7 @@ unsigned char __cdecl CombatUtilities_CheckProjectileArc(void* apAttacker, void*
     if (!apAttacker || !apTarget)
         return 0;
     float offset[3];
-    reinterpret_cast<NiPoint3*>(offset)->FUN_006815c0();
+    reinterpret_cast<NiPoint3*>(offset)->GetItem_Class_006815c0();
     if (apReleasePoint)
         reinterpret_cast<NiPoint3&>(offset) = *apReleasePoint;
     else
@@ -338,13 +339,13 @@ unsigned char __cdecl CombatUtilities_CheckProjectileArc(void* apAttacker, void*
     float origin[3];
     CombatUtilities_GetTargetFiringLocation(reinterpret_cast<NiPoint3*>(origin), apTarget, 2);
     NiPoint3 direction = CombatUtilities_GetTargetVelocity(apTarget);
-    return CombatUtilities_CheckProjectileArc_009a7670(apAttacker, apTarget, apProjectile, reinterpret_cast<NiPoint3&>(offset), reinterpret_cast<NiPoint3&>(origin), direction, arbHighArc, arTargetedPoint, afMinHitFraction);
+    return CheckProjectileArc(apAttacker, apTarget, apProjectile, reinterpret_cast<NiPoint3&>(offset), reinterpret_cast<NiPoint3&>(origin), direction, arbHighArc, arTargetedPoint, afMinHitFraction);
 }
 
 
 
-extern int DAT_010909bc;
-extern NiPoint3 DAT_011f426c;
+extern int CombatProcedureAttackGrenade_vtable;
+extern NiPoint3 ZERO_011f426c;
 
 struct CombatBaseObj
 {
@@ -362,7 +363,7 @@ struct CombatMember34
     ~CombatMember34();
 };
 
-struct FUN_009cadf0_cls : CombatBaseObj
+struct CombatProcedureAttackGrenade_Class : CombatBaseObj
 {
     int m_10;
     unsigned char m_14;
@@ -370,25 +371,26 @@ struct FUN_009cadf0_cls : CombatBaseObj
     float m_24[3];
     unsigned char m_30;
     CombatMember34 m_34;
-    FUN_009cadf0_cls();
+    CombatProcedureAttackGrenade_Class();
 };
 
-// Initialises the object: sets the vtable, zeroes m_10/m_14/m_30, copies DAT_011f426c into m_18 and m_24, and calls m_34.Init().
+// Initialises the object: sets the vtable, zeroes m_10/m_14/m_30, copies ZERO_011f426c into m_18 and m_24, and calls m_34.Init().
 // @fnv 0x009cadf0
+// src: XBOX_DEBUG_PDB 0x009cadf0
 // pdb: CombatProcedureAttackGrenade::CombatProcedureAttackGrenade | CombatProcedureAttackGrenade.obj | debug, call graph, medium
-FUN_009cadf0_cls::FUN_009cadf0_cls()
+CombatProcedureAttackGrenade_Class::CombatProcedureAttackGrenade_Class()
 {
-    m_vptr = &DAT_010909bc;
+    m_vptr = &CombatProcedureAttackGrenade_vtable;
     m_10 = 0;
     m_14 = 0;
-    reinterpret_cast<NiPoint3&>(m_18) = DAT_011f426c;
-    reinterpret_cast<NiPoint3&>(m_24) = DAT_011f426c;
+    reinterpret_cast<NiPoint3&>(m_18) = ZERO_011f426c;
+    reinterpret_cast<NiPoint3&>(m_24) = ZERO_011f426c;
     m_30 = 0;
     m_34.Init();
 }
 
-namespace fnv_009caee0 {
-extern NiPoint3 DAT_011f426c;
+namespace fnv_CombatProcedureAttackGrenade {
+extern NiPoint3 ZERO_011f426c;
 
 class Base_b6365
 {
@@ -418,33 +420,34 @@ class Member_b6365
     void Reset();
 };
 
-class FUN_009caee0 : public Base_b6365
+class CombatProcedureAttackGrenade_View : public Base_b6365
 {
   public:
-    virtual ~FUN_009caee0();
+    virtual ~CombatProcedureAttackGrenade_View();
     unsigned char m_14;
     float m_18[3];
     float m_24[3];
     unsigned char m_30;
     Member_b6365 m_34;
 
-    FUN_009caee0(const NiPoint3* aTargetLocation, unsigned char abHighArc);
+    CombatProcedureAttackGrenade_View(const NiPoint3* aTargetLocation, unsigned char abHighArc);
 };
 
-// Initialises the object: stores a copy of src into m_18, sets m_24 from DAT_011f426c, m_14 to 1, m_30 to flag, and resets m_34.
+// Initialises the object: stores a copy of src into m_18, sets m_24 from ZERO_011f426c, m_14 to 1, m_30 to flag, and resets m_34.
 // @fnv 0x009caee0
+// src: XBOX_DEBUG_PDB 0x009caee0
 // pdb: CombatProcedureAttackGrenade::CombatProcedureAttackGrenade | CombatProcedureAttackGrenade.obj | debug, call graph, high
 // pdb params: aTargetLocation, abHighArc
-FUN_009caee0::FUN_009caee0(const NiPoint3* aTargetLocation, unsigned char abHighArc) : Base_b6365()
+CombatProcedureAttackGrenade_View::CombatProcedureAttackGrenade_View(const NiPoint3* aTargetLocation, unsigned char abHighArc) : Base_b6365()
 {
     m_10 = 0;
     m_14 = 1;
     reinterpret_cast<NiPoint3&>(m_18) = *aTargetLocation;
-    reinterpret_cast<NiPoint3&>(m_24) = DAT_011f426c;
+    reinterpret_cast<NiPoint3&>(m_24) = ZERO_011f426c;
     m_30 = abHighArc;
     m_34.Reset();
 }
-}  // namespace fnv_009caee0
+}  // namespace fnv_CombatProcedureAttackGrenade
 
 class B9CB380Form;
 class B9CB380Mobile;
@@ -473,8 +476,8 @@ class B9CB380Timer
 {
   public:
     bool CombatTimer_IsSet();
-    bool FUN_008d7f80();
-    void FUN_008d7f40(float fTime);
+    bool Check();
+    void Start_008d7f40(float fTime);
 
     int unk00;
 };
@@ -507,7 +510,7 @@ class B9CB380Package
 };
 
 // @fnv 0x009cb380
-// src: XBOX_PDB 0x009cb380
+// src: XBOX_RETAIL_PDB 0x009cb380
 // pdb: CombatProcedureAttackGrenade::CheckExplosion | CombatProcedureAttackGrenade.obj | retail, upstream name already matches, high
 // pdb params: apExplosion, arLocation, afTime
 // pdb locals: pcombatState, pattacker
@@ -518,8 +521,8 @@ bool B9CB380Package::CombatProcedureAttackGrenade_CheckExplosion(B9CB380Form* ap
     if (!g_pkB9CB380World->IsThreatWithinLimits(pkMobile2, apExplosion, arLocation, afTime))
     {
         if (!m_kTimer.CombatTimer_IsSet())
-            m_kTimer.FUN_008d7f40(*g_kB9CB380Setting.Float());
-        else if (m_kTimer.FUN_008d7f80())
+            m_kTimer.Start_008d7f40(*g_kB9CB380Setting.Float());
+        else if (m_kTimer.Check())
             pkProcess->SetTarget(apExplosion);
         if (m_bFlag14)
         {
@@ -531,14 +534,14 @@ bool B9CB380Package::CombatProcedureAttackGrenade_CheckExplosion(B9CB380Form* ap
     return true;
 }
 
-namespace fnv_009cb6e0 {
+namespace fnv_CalculateTargetedPoint {
 extern const NiPoint3 NiPoint3_ZERO;
 
-extern Setting originalRuntimeFloatSetting375;
+extern Setting fGrenadeHighArcSpeedPercentage;
 
 
 NiPoint3 __cdecl ComputeTrajectory(Actor* apAttacker, void* aTargetLocation, int aTargetVelocity, PathingRequest* apReleasePoint, float apProjectile, bool afProjectileSpeed);
-NiPoint3 __cdecl TESObjectREFR_ForwardCall_009a8d80(Actor* apAttacker, NiPoint3* aTargetLocation, int apReleasePoint, PathingRequest* apProjectile, float afProjectileSpeed, bool abHighArc);
+NiPoint3 __cdecl GetProjectedPointForTarget_009a8d80(Actor* apAttacker, NiPoint3* aTargetLocation, int apReleasePoint, PathingRequest* apProjectile, float afProjectileSpeed, bool abHighArc);
 
 struct CombatProcedureShell
 {
@@ -555,7 +558,7 @@ struct CombatProcedureShell
     bool b30;
 
     Actor* CombatProcedure_GetAttacker();
-    void* GetTarget_00996e00();
+    void* CombatProcedure_GetTarget();
     NiPoint3 CombatProcedureAttackGrenade_CalculateTargetedPoint();
 };
 
@@ -565,25 +568,25 @@ struct CombatProcedureShell
 // pdb locals: pprojectile, fprojectileSpeed, pweapon, targetPoint
 NiPoint3 CombatProcedureShell::CombatProcedureAttackGrenade_CalculateTargetedPoint()
 {
-    if (!b14 && !GetTarget_00996e00())
+    if (!b14 && !CombatProcedure_GetTarget())
     {
         return NiPoint3_ZERO;
     }
     TESObjectREFR* ref = unk04->GetCurrentWeapon();
     PathingRequest* req = ref->GetOrFallback(CombatProcedure_GetAttacker());
-    float dist = req->GetFloatAtOffset68() * (b30 ? *originalRuntimeFloatSetting375.Float() : 1.0f);
+    float dist = req->GetFloatAtOffset68() * (b30 ? *fGrenadeHighArcSpeedPercentage.Float() : 1.0f);
     NiPoint3 point;
     if (!b14)
     {
-        point = ComputeTrajectory(CombatProcedure_GetAttacker(), GetTarget_00996e00(), 0, req, dist, b30);
+        point = ComputeTrajectory(CombatProcedure_GetAttacker(), CombatProcedure_GetTarget(), 0, req, dist, b30);
     }
     else
     {
-        point = TESObjectREFR_ForwardCall_009a8d80(CombatProcedure_GetAttacker(), &pt18, 0, req, dist, b30);
+        point = GetProjectedPointForTarget_009a8d80(CombatProcedure_GetAttacker(), &pt18, 0, req, dist, b30);
     }
     return point;
 }
-}  // namespace fnv_009cb6e0
+}  // namespace fnv_CalculateTargetedPoint
 
 struct Item
 {
@@ -624,7 +627,7 @@ unsigned char Arc(void*, TESObjectREFR*, Item*, LocalPoint, LocalPoint, LocalPoi
 unsigned char Direct(void*, TESObjectREFR*, Item*, LocalPoint*, unsigned char*, LocalPoint*, float);
 float Distance(Item*, LocalPoint, LocalPoint, unsigned char, float);
 // @fnv 0x009cb460
-// src: XBOX_PDB 0x009cb460
+// src: XBOX_RETAIL_PDB 0x009cb460
 // pdb: CombatProcedureAttackGrenade::GetTargetedPoint | CombatProcedureAttackGrenade.obj | retail, upstream name already matches, high
 // pdb params: arTargetedPoint, arReleasePoint
 // pdb locals: pprojectile, pexplosion, pweapon, ptarget, barcValid, pattacker, ftime, hitLocation
@@ -681,7 +684,7 @@ bool Procedure::CombatProcedureAttackGrenade_GetTargetedPoint(LocalPoint* arTarg
     return ptr;
 }
 
-namespace fnv_009cafe0 {
+namespace fnv_Update {
 
 struct Obj70
 {
@@ -965,8 +968,8 @@ struct ProcessObj
 struct ActorObj
 {
     bool Actor_IsAttacking();
-    int GetAnimAction_008a7570();
-    ProcessObj* FUN_008d8520();
+    int Actor_GetAnimAction();
+    ProcessObj* BSShaderNoLightingProperty_GetBaseTexture();
     bool TryAttack(int aeAttack);
     virtual void vfn_000();
     virtual void vfn_004();
@@ -1109,21 +1112,21 @@ struct Obj703
 };
 struct Obj586
 {
-    bool GetHasBufferedDetection_0097ee90();
+    bool CombatState_GetHasBufferedDetection();
     bool CombatState_GetTargetSpaceDifferent();
-    void FUN_00442a80(int a);
+    void SetEffectShader(int a);
 };
 struct Sub04
 {
     Obj586* CombatController_GetCombatState();
     Obj703* GetCurrentWeapon();
-    bool FUN_00981970();
+    bool IsSwitchingWeapons();
 };
 struct GlobalObj
 {
     void CombatDialogueManager_StartDialogue(void* a, int b, int c, int d);
 };
-extern GlobalObj* DAT_011f1708;
+extern GlobalObj* xCombatMgr_011f1708;
 struct Member34
 {
     void TESWeightForm_InitializeDataComponent();
@@ -1150,9 +1153,9 @@ struct Package
     unsigned char m_33;
     Member34 m_34;
     ActorObj* CombatProcedure_GetAttacker();
-    ActorObj* GetTarget_00996e00();
+    ActorObj* CombatProcedure_GetTarget();
     void CombatProcedure_SetFailed(const char* msg);
-    void ClearLookAtTarget_00996ea0();
+    void ClearLookAtTarget();
     void SetLookAtPoint(NiPoint3* p, int a);
     NiPoint3* CombatProcedureAttackGrenade_CalculateTargetedPoint(NiPoint3* out);
     bool CombatProcedureAttackGrenade_CheckExplosion(SoundObj* apExplosion, NiPoint3* arLocation, float afTime);
@@ -1160,6 +1163,7 @@ struct Package
 };
 
 // @fnv 0x009cafe0
+// src: XBOX_RETAIL_PDB 0x009cafe0
 // pdb: CombatProcedureAttackGrenade::Update | CombatProcedureAttackGrenade.obj | retail, string-set bridge, high
 // pdb locals: pprojectile, pexplosion, pweapon, fminRange, fmaxRange, fabsoluteMaxRange, ptarget, pcombatState, targetVector, panim, pattacker, hitLocation
 void Package::UpdateWeaponFire()
@@ -1167,7 +1171,7 @@ void Package::UpdateWeaponFire()
     ActorObj* actor2;
     actor2 = CombatProcedure_GetAttacker();
     ActorObj* i;
-    i = GetTarget_00996e00();
+    i = CombatProcedure_GetTarget();
     Obj586* n;
     n = m_04->CombatController_GetCombatState();
     Obj703* s;
@@ -1183,7 +1187,7 @@ void Package::UpdateWeaponFire()
     {
         m_10 = 1;
     }
-    else if (actor2->GetAnimAction_008a7570() == -1)
+    else if (actor2->Actor_GetAnimAction() == -1)
     {
         m_10 = 0;
     }
@@ -1191,16 +1195,16 @@ void Package::UpdateWeaponFire()
     {
         m_30 = 0;
     }
-    if (!n->GetHasBufferedDetection_0097ee90() || n->CombatState_GetTargetSpaceDifferent())
+    if (!n->CombatState_GetHasBufferedDetection() || n->CombatState_GetTargetSpaceDifferent())
     {
         if (m_10)
         {
-            ClearLookAtTarget_00996ea0();
+            ClearLookAtTarget();
             m_10 = 0;
         }
         return;
     }
-    DAT_011f1708->CombatDialogueManager_StartDialogue(m_04, 2, 0, 0);
+    xCombatMgr_011f1708->CombatDialogueManager_StartDialogue(m_04, 2, 0, 0);
     float AJ[3];
     m_24 = *CombatProcedureAttackGrenade_CalculateTargetedPoint(&reinterpret_cast<NiPoint3&>(AJ));
     float dir3[3];
@@ -1212,19 +1216,19 @@ void Package::UpdateWeaponFire()
     m_24.SubtractIntoVector(&reinterpret_cast<NiPoint3&>(kIter), actor2->vfn_1f4());
     if (reinterpret_cast<NiPoint3&>(kIter).GetSquaredXYLength() > reinterpret_cast<NiPoint3&>(dir3).z * reinterpret_cast<NiPoint3&>(dir3).z)
     {
-        ClearLookAtTarget_00996ea0();
+        ClearLookAtTarget();
         m_10 = 0;
         return;
     }
-    if (m_24.FUN_00439090((NiPoint3*)&DAT_011f426c))
+    if (m_24.Equal_00439090((NiPoint3*)&ZERO_011f426c))
     {
         SetLookAtPoint(&m_24, 4);
     }
-    if (1 == m_10 && (actor2->GetAnimAction_008a7570() != 4 || aPObj->GetSlotValue(4) > 2))
+    if (1 == m_10 && (actor2->Actor_GetAnimAction() != 4 || aPObj->GetSlotValue(4) > 2))
     {
         return;
     }
-    if (!actor2->FUN_008d8520()->vfn_3f8() || m_04->FUN_00981970())
+    if (!actor2->BSShaderNoLightingProperty_GetBaseTexture()->vfn_3f8() || m_04->IsSwitchingWeapons())
     {
         return;
     }
@@ -1252,18 +1256,18 @@ void Package::UpdateWeaponFire()
     }
     if (idx)
     {
-        n->FUN_00442a80(0);
+        n->SetEffectShader(0);
         m_34.TESWeightForm_InitializeDataComponent();
     }
-    actor2->FUN_008d8520()->vfn_43c(1);
+    actor2->BSShaderNoLightingProperty_GetBaseTexture()->vfn_43c(1);
     actor2->TryAttack(0x72);
     m_10 = 1;
     if (idx && IsExplosionRadiusValid(idx))
     {
-        DAT_011f1708->CombatDialogueManager_StartDialogue(m_04, 2, 4, 1);
+        xCombatMgr_011f1708->CombatDialogueManager_StartDialogue(m_04, 2, 4, 1);
     }
 }
-}  // namespace fnv_009cafe0
+}  // namespace fnv_Update
 
 
 struct CTSHelper
@@ -1278,16 +1282,17 @@ struct Modifier
     float __thiscall GetValue();
 };
 
-struct FUN_009cb890_shell
+struct DisplayDebugText_Class
 {
     void __thiscall WriteDebugText(IDebugText* apDebugText, int aeLocation, int aeJustify);
 };
 
 // Writes debug lines for the state, targeted point, high-arc flag and blocked-timer values via debugText->Print.
 // @fnv 0x009cb890
+// src: XBOX_RETAIL_PDB 0x009cb890
 // pdb: CombatProcedureAttackGrenade::DisplayDebugText | CombatProcedureAttackGrenade.obj | retail, string-set bridge, high
 // pdb params: apDebugText, aeLocation, aeJustify
-void FUN_009cb890_shell::WriteDebugText(IDebugText* apDebugText, int aeLocation, int aeJustify)
+void DisplayDebugText_Class::WriteDebugText(IDebugText* apDebugText, int aeLocation, int aeJustify)
 {
     switch (*reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(this) + 0x10))
     {

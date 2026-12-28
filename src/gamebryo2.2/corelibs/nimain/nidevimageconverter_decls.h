@@ -6,14 +6,14 @@
 struct NiPoint3StartupTable;
 extern NiPoint3StartupTable gNiPoint3StartupSrc;
 #define SOURCE_FORMAT_RGB reinterpret_cast<const NiPixelFormat&>(gNiPoint3StartupSrc)
-extern const NiPixelFormat DAT_011aa180;
-extern const NiPixelFormat DAT_011aa1c8;
-extern const NiPixelFormat DAT_011aa210;
-extern const NiPixelFormat DAT_011aa258;
-extern const NiPixelFormat DAT_011aa2e8;
+extern const NiPixelFormat g_kRGB24Format;
+extern const NiPixelFormat g_kRGBA32Format;
+extern const NiPixelFormat kPAL8;
+extern const NiPixelFormat kPALA8;
+extern const NiPixelFormat kScreenshotPixelFormat_011aa2e8;
 extern const NiPixelFormat kBGRA5551;
-extern const NiPixelFormat DAT_011aa3c0;
-extern const NiPixelFormat DAT_011aa408;
+extern const NiPixelFormat kRGBA5551;
+extern const NiPixelFormat kBUMP16;
 extern const NiPixelFormat kBUMPLUMA32;
 template <class T> class ImageConverterPointer
 {
@@ -116,7 +116,7 @@ void __cdecl NiDevImageConverter_ConvertPAL8To32(unsigned, unsigned, unsigned, u
 void __cdecl NiDevImageConverter_ConvertPALA8To16(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
                           const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*,
                           const NiDevImageConverter::PixelFormatBitLayout&);
-void __cdecl Object_ProcessEntries_00a79e20(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
+void __cdecl ConvertPal8ToRGB24(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
                           const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*,
                           const NiDevImageConverter::PixelFormatBitLayout&);
 void __cdecl ConvertPalettizedToFormat(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
@@ -125,7 +125,7 @@ void __cdecl ConvertPalettizedToFormat(unsigned, unsigned, unsigned, unsigned ch
 void __cdecl Object_ConvertBGRPixels(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
                           const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*,
                           const NiDevImageConverter::PixelFormatBitLayout&);
-void __cdecl NiDevImageConverter_ProcessEntries_00a7a1f0(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
+void __cdecl ConvertRgb24Pixels(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
                           const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*,
                           const NiDevImageConverter::PixelFormatBitLayout&);
 bool __cdecl NiIsPowerOf2(unsigned) throw();

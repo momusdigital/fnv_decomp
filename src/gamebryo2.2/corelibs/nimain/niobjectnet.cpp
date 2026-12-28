@@ -55,6 +55,7 @@ bool NiObjectNET::SetExtraDataSize(unsigned short usSize)
 }
 
 // @fnv 0x00a5c080
+// src: XBOX_RETAIL_PDB 0x00a5c080
 // pdb: NiObjectNET::LoadBinary | NiObjectNET.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiObjectNET::LoadBinary(NiStream& kStream)
@@ -80,6 +81,7 @@ void NiObjectNET::LoadBinary(NiStream& kStream)
 
 #pragma optimize("", off)
 // @fnv 0x0043b480
+// src: XBOX_DEBUG_PDB 0x0043b480
 // pdb: NiNode::GetArrayCount | ModelLoader.obj | debug, call graph, medium
 unsigned int NiNode::GetNumChildren()
 {
@@ -89,6 +91,7 @@ unsigned int NiNode::GetNumChildren()
 
 // Calls NiObject::ProcessClone, then ProcessClone on each extra data entry and on the time controller.
 // @fnv 0x00a5b8f0
+// src: XBOX_RETAIL_PDB 0x00a5b8f0
 // pdb: NiObjectNET::ProcessClone | NiObjectNET.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: i, pkExtra
@@ -110,6 +113,7 @@ void NiObjectNET::ProcessClone(CloningProcess& kCloning)
 
 // Links the object's extra data list and time controller from the stream, handling both legacy and current stream versions.
 // @fnv 0x00a5c0e0
+// src: XBOX_RETAIL_PDB 0x00a5c0e0
 // pdb: NiObjectNET::LinkObject | NiObjectNET.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiSize, i, pkNewExtra
@@ -148,6 +152,7 @@ void NiObjectNET::LinkObject(NiStream& kStream)
 
 // Assigns pInterpolator to the interpolator field, releasing the old one and adding a reference to the new one.
 // @fnv 0x00a5c000
+// src: XBOX_DEBUG_PDB 0x00a5c000
 // pdb: NiObjectNET::SetControllers | NiObjectNET.obj | debug, call graph (shared callers), medium
 // pdb params: pkControl
 void NiMorphData::MorphTarget::SetTargetInterpolator(NiInterpolator* pInterpolator)
@@ -165,7 +170,7 @@ void NiMorphData::MorphTarget::SetTargetInterpolator(NiInterpolator* pInterpolat
 }
 
 #pragma optimize("", off)
-// Sets the flags on this object by calling FUN_00439360 with mask 0x1c00 and shift 10.
+// Sets the flags on this object by calling SetField with mask 0x1c00 and shift 10.
 // @fnv 0x004393e0
 // src: XBOX_DEBUG_PDB 0x004393e0
 // pdb: NiAlphaProperty::SetTestMode | MultiBoundMarkerData.obj | debug, call graph (shared callers), high
@@ -205,18 +210,19 @@ void NiObjectNET::PrependController(NiTimeController* pkControl)
 }
 
 #pragma optimize("", off)
-// Increments DAT_01268280 and passes the radius, converted via FUN_004a3e90 when convert is set, to FUN_0056ea00.
+// Increments g_iSphereShapeCount and passes the radius, converted via xClampHeight when convert is set, to Init.
 // @fnv 0x0056e950
+// src: XBOX_RETAIL_PDB 0x0056e950
 // pdb: bhkSphereShape::bhkSphereShape | TESObjectREFR.obj | retail, call graph, high
 bhkSphereShape::bhkSphereShape(float afRadius, bool abBS)
 {
-    DAT_01268280 = DAT_01268280 + 1;
-    bhkSphereShape_Init(abBS ? NI2HK_004a3e90(afRadius) : afRadius);
+    g_iSphereShapeCount = g_iSphereShapeCount + 1;
+    bhkSphereShape_Init(abBS ? xClampHeight_004a3e90(afRadius) : afRadius);
 }
 #pragma optimize("", on)
 
 // @fnv 0x00a5c050
-// src: GAMEBRYO_LIB 0x00a5c050
+// src: XBOX_RETAIL_PDB 0x00a5c050
 // pdb: NiObjectNET::RemoveAllControllers | NiObjectNET.obj | retail, upstream name already matches, high
 void NiObjectNET::RemoveAllControllers()
 {
@@ -229,6 +235,7 @@ void NiObjectNET::RemoveAllControllers()
 
 // Looks up extra data by name on the target NiAVObject and updates the cached reference, adjusting ref counts when it changes.
 // @fnv 0x00a57240
+// src: XBOX_DEBUG_PDB 0x00a57240
 // pdb: NiExtraDataController::GetExtraDataPointerFromName | NiExtraDataController.obj | debug, call graph, medium
 void NiObjectNET::RefreshExtraData()
 {
@@ -263,7 +270,7 @@ void __fastcall AssignFixedString(char* pThis, int, char** ppkName)
     }
 }
 
-struct FUN_00a5bfa0_shell : public NiObjectNET
+struct RemoveAllExtraData_Class : public NiObjectNET
 {
     void ClearExtraData();
 };
@@ -278,9 +285,10 @@ struct NiExtraDataDeleteProxy : public NiObjectNET
 
 // Under the extra-data lock, deletes all extra data entries, frees the extra data array, and resets the count and max size.
 // @fnv 0x00a5bfa0
+// src: XBOX_RETAIL_PDB 0x00a5bfa0
 // pdb: NiObjectNET::RemoveAllExtraData | NiObjectNET.obj | retail, call graph (shared callers), medium
 // pdb locals: i
-void FUN_00a5bfa0_shell::ClearExtraData()
+void RemoveAllExtraData_Class::ClearExtraData()
 {
     EnterCriticalSection(&g_NiObjectNETExtraDataLock);
     for (short i = static_cast<short>(m_usExtraDataSize) - 1; i >= 0; --i)
@@ -294,22 +302,22 @@ void FUN_00a5bfa0_shell::ClearExtraData()
     LeaveCriticalSection(&g_NiObjectNETExtraDataLock);
 }
 
-extern int DAT_0109b23c;
+extern int _NiTArray_GV_NiTMallocInterface_G_vtable;
 
 // @fnv 0x00a5c760
-// src: GUESS 0x00a5c760 (confidence: low)
-void __fastcall Object_UpdateFields_00a5c760(void** pThis)
+// src: GUESS 0x00a5c760 (confidence: medium)
+void __fastcall DestroyMallocArray(void** pThis)
 {
-    *pThis = &DAT_0109b23c;
+    *pThis = &_NiTArray_GV_NiTMallocInterface_G_vtable;
     NiFree(pThis[1]);
 }
 
-extern char const* const g_011f3e6c_arg1;
+extern char const* const g_kExtraDataControllerRTTI_arg1;
 // @fnv 0x00a57290
 // src: COMMUNITY 0x00a57290
 char const* const* __cdecl NiExtraDataController_GetRTTI()
 {
-    return &g_011f3e6c_arg1;
+    return &g_kExtraDataControllerRTTI_arg1;
 }
 
 struct VStream
@@ -368,7 +376,7 @@ struct NiObjectBase
     bool RegisterStreamables(NiStream*);
 };
 // @fnv 0x00a5c180
-// src: XBOX_PDB 0x00a5c180
+// src: XBOX_RETAIL_PDB 0x00a5c180
 // pdb: NiObjectNET::RegisterStreamables | NiObjectNET.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: i, pkExtra
@@ -392,7 +400,7 @@ bool __fastcall NiObjectNET_RegisterStreamables(void* thisp, int, NiStream* kStr
     return true;
 }
 
-namespace fnv_00a5c5b0 {
+namespace fnv_SaveBinary {
 struct VExtra
 {
     virtual void a0();
@@ -512,6 +520,7 @@ struct NiObjSave
     void SaveBinaryX();
 };
 // @fnv 0x00a5c5b0
+// src: XBOX_RETAIL_PDB 0x00a5c5b0
 // pdb: NiObjectNET::SaveBinary | NiObjectNET.obj | retail, call graph, high
 // pdb params: kStream
 // pdb locals: uiExtraDataSize, pkController, i, pkExtra, j
@@ -541,10 +550,10 @@ void __fastcall SaveNiObjectLinks(char* self, int, VStream* kStream)
         pkController = pkController->next;
     kStream->SaveLinkID(pkController);
 }
-}  // namespace fnv_00a5c5b0
+}  // namespace fnv_SaveBinary
 
 class NiBinaryExtraData;
-namespace fnv_00a5c290 {
+namespace fnv_CopyMembers {
 struct CloningProcess
 {
     void __dflt_ctor_closure();
@@ -560,7 +569,7 @@ struct CloningProcess
 typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
 #endif
 #line 559
-struct FUN_00a5c290_shell : public NiObjectNET
+struct CopyMembers_Class : public NiObjectNET
 {
     void NiObjectNET_CopyMembers(NiObjectNET*, CloningProcess*);
 };
@@ -572,15 +581,15 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 extern char* _EmptyFS;
 int strcpy_s(char*, unsigned int, const char*);
 void NiFree(void*);
-struct FUN_00a5d450_holder
+struct CreateVertexBufferSet_holder
 {
     void CreateVertexBufferSet(NiBinaryExtraData*, CloningProcess*);
 };
-struct FUN_00a5b950_holder
+struct SetName_holder
 {
     void AssignFixedString(const NiFixedString&);
 };
-struct RefView_a5c290
+struct NiObjectNET_RefView
 {
     virtual void v00();
     virtual void DeleteThis();
@@ -629,15 +638,15 @@ struct VObj
 
 // Clones the object's name, extra data and time controller onto pkDest according to the cloning flags in kCloning.
 // @fnv 0x00a5c290
-// src: XBOX_PDB 0x00a5c290
+// src: XBOX_RETAIL_PDB 0x00a5c290
 // pdb: NiObjectNET::CopyMembers | NiObjectNET.obj | retail, upstream name already matches, high
 // pdb params: pkDest, kCloning
 // pdb locals: pcNamePlus, iQuantity, i, pkExtra, pkNewExtra
-void FUN_00a5c290_shell::NiObjectNET_CopyMembers(NiObjectNET* pkDest, CloningProcess* kCloning)
+void CopyMembers_Class::NiObjectNET_CopyMembers(NiObjectNET* pkDest, CloningProcess* kCloning)
 {
     char* pcSuffixedName;
     int iNameLen;
-    ((FUN_00a5d450_holder*)this)->CreateVertexBufferSet((NiBinaryExtraData*)pkDest, kCloning);
+    ((CreateVertexBufferSet_holder*)this)->CreateVertexBufferSet((NiBinaryExtraData*)pkDest, kCloning);
 
     if (kCloning->m_eCloneCopyMode == 1)
     {
@@ -666,7 +675,7 @@ void FUN_00a5c290_shell::NiObjectNET_CopyMembers(NiObjectNET* pkDest, CloningPro
             else
                 kName = NiGlobalStringTable::AddString(pcSuffixedName);
             char* kArg = kName;
-            ((FUN_00a5b950_holder*)pkDest)->AssignFixedString(reinterpret_cast<const NiFixedString&>(kArg));
+            ((SetName_holder*)pkDest)->AssignFixedString(reinterpret_cast<const NiFixedString&>(kArg));
             if (kName != _EmptyFS)
                 InterlockedDecrement((long*)(kName - 8));
             NiFree(pcSuffixedName);
@@ -686,28 +695,28 @@ void FUN_00a5c290_shell::NiObjectNET_CopyMembers(NiObjectNET* pkDest, CloningPro
         NiTimeController* pkNew = (NiTimeController*)((VObj*)pkCtrl)->MakeClone(*kCloning);
         if (pkDest->m_spControllers != pkNew)
         {
-            RefView_a5c290* pkOld = (RefView_a5c290*)pkDest->m_spControllers;
+            NiObjectNET_RefView* pkOld = (NiObjectNET_RefView*)pkDest->m_spControllers;
             if (pkOld && InterlockedDecrement(&pkOld->m_uiRefCount) == 0)
                 pkOld->DeleteThis();
             pkDest->m_spControllers = pkNew;
             if (pkNew)
-                InterlockedIncrement(&((RefView_a5c290*)pkNew)->m_uiRefCount);
+                InterlockedIncrement(&((NiObjectNET_RefView*)pkNew)->m_uiRefCount);
         }
     }
 }
-}  // namespace fnv_00a5c290
+}  // namespace fnv_CopyMembers
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct ControllerPointerProxy
 {
     NiTimeController* m_pObject;
-    void FUN_00a5f860(NiTimeController* replacement);
-    void FUN_0045cec0();
+    void Replace(NiTimeController* replacement);
+    void ImageSpaceManager_View();
 };
 struct ControllerLinkProxy
 {
-    void FUN_00a67260(NiTimeController* replacement);
+    void SetProgram(NiTimeController* replacement);
 };
 struct ControllerOwner : NiObjectNET
 {
@@ -715,7 +724,7 @@ struct ControllerOwner : NiObjectNET
 };
 // Removes controller from the owner's controller list, unlinking it and releasing references, or does nothing if it is not present.
 // @fnv 0x00a5c480
-// src: GAMEBRYO_LIB 0x00a5c480
+// src: XBOX_RETAIL_PDB 0x00a5c480
 // pdb: NiObjectNET::RemoveController | NiObjectNET.obj | retail, upstream name already matches, high
 // pdb params: pkControl
 // pdb locals: spSave, pkPrev, pkCurr
@@ -728,7 +737,7 @@ void ControllerOwner::NiObjectNET_RemoveController(NiTimeController* pkControl)
     {
         volatile long* refCount = reinterpret_cast<volatile long*>(&pkControl->m_uiRefCount);
         InterlockedIncrement(refCount);
-        reinterpret_cast<ControllerPointerProxy*>(&m_spControllers)->FUN_00a5f860(pkControl->m_spNext.m_pObject);
+        reinterpret_cast<ControllerPointerProxy*>(&m_spControllers)->Replace(pkControl->m_spNext.m_pObject);
         NiTimeController* following = pkControl->m_spNext.m_pObject;
         if (following)
         {
@@ -750,7 +759,7 @@ void ControllerOwner::NiObjectNET_RemoveController(NiTimeController* pkControl)
     {
         ControllerPointerProxy retainedProxy = {pkControl};
         InterlockedIncrement(reinterpret_cast<volatile long*>(&pkControl->m_uiRefCount));
-        reinterpret_cast<ControllerLinkProxy*>(current)->FUN_00a67260(pkControl->m_spNext.m_pObject);
+        reinterpret_cast<ControllerLinkProxy*>(current)->SetProgram(pkControl->m_spNext.m_pObject);
         NiTimeController* tail = pkControl->m_spNext.m_pObject;
         if (tail)
         {
@@ -758,7 +767,7 @@ void ControllerOwner::NiObjectNET_RemoveController(NiTimeController* pkControl)
                 tail->DeleteThis();
             pkControl->m_spNext.m_pObject = 0;
         }
-        retainedProxy.FUN_0045cec0();
+        retainedProxy.ImageSpaceManager_View();
     }
 }
 
@@ -830,9 +839,9 @@ C7B0ObjectNET* C7B0ObjectNET::DestroyObject(unsigned int uiFlags)
     return this;
 }
 
-namespace fnv_00a5c820 {
-extern int DAT_0109b2d4;
-void* _NiMalloc_00aa1070(unsigned int);
+namespace fnv_IsEqual {
+extern int indexVtable;
+void* NiMalloc_00aa1070(unsigned int);
 
 struct ShortArray
 {
@@ -846,7 +855,7 @@ struct ShortArray
         m_usSize = 0;
         m_usESize = 0;
         m_pBase = 0;
-        m_ppVirtualMethodTable = &DAT_0109b2d4;
+        m_ppVirtualMethodTable = &indexVtable;
     }
     void NiTArray_unsigned_short_NiTMallocInterface_unsigned_short_SetSize(unsigned int);
     void SetEntry(unsigned int, const unsigned short&);
@@ -885,7 +894,7 @@ void ShortArray::NiTArray_unsigned_short_NiTMallocInterface_unsigned_short_SetSi
     m_usMaxSize = (unsigned short)uiMaxSize;
     if (uiMaxSize > 0)
     {
-        m_pBase = (unsigned short*)_NiMalloc_00aa1070(m_usMaxSize * sizeof(unsigned short));
+        m_pBase = (unsigned short*)NiMalloc_00aa1070(m_usMaxSize * sizeof(unsigned short));
         for (i = 0; i < m_usSize; i++)
             m_pBase[i] = pSaveBase[i];
         for (i = m_usSize; i < m_usMaxSize; i++)
@@ -999,7 +1008,7 @@ struct CountController : NiTimeController
 
 // Compares two NiObjectNET objects by checking name handle, geometry controller extra data, and time controller lists for equality.
 // @fnv 0x00a5c820
-// src: XBOX_PDB 0x00a5c820
+// src: XBOX_RETAIL_PDB 0x00a5c820
 // pdb: NiObjectNET::IsEqual | NiObjectNET.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: uiControlCount1, kSelfEntries, uiControlCount0, pkControl0, i, kOtherEntries, pkControl1, pkNET
@@ -1059,7 +1068,7 @@ fail:
     NiFree(first.m_pBase);
     return false;
 }
-}  // namespace fnv_00a5c820
+}  // namespace fnv_IsEqual
 
 extern char g_ExtraTypeA5;
 struct LinkExtraA5
@@ -1105,7 +1114,7 @@ inline bool IsExactTypeA5(const void* type, const LinkExtraA5* object)
 }
 // Links the object from the stream, transfers the old-version extra-data chain, and removes entries whose RTTI pointer equals g_ExtraTypeA5.
 // @fnv 0x00a5c6a0
-// src: XBOX_PDB 0x00a5c6a0
+// src: XBOX_RETAIL_PDB 0x00a5c6a0
 // pdb: NiObjectNET::PostLinkObject | NiObjectNET.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: pkExtra, pkNextExtra, i, pkExtraData
@@ -1146,20 +1155,20 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int uiMaxSize);
-    void FUN_0096ae90(unsigned int uiIndex, char*& element);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int uiMaxSize);
+    void SetAt_0096ae90(unsigned int uiIndex, char*& element);
     void SetAtGrow(unsigned int uiIndex, char*& element)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + m_usGrowBy);
+        SetAt_0096ae90(uiIndex, element);
     }
     void Add(char*& element)
     {
         SetAtGrow(m_usSize, element);
     }
 };
-extern int DAT_011f4304;
+extern int NiObjectNET_ms_RTTI;
 char* NiViewerStrings_NiGetViewerString_Title(int);
 char* NiGetViewerString_00a7d5e0(const char*, ...);
 struct S
@@ -1174,22 +1183,22 @@ struct S
     void AppendCameraPathEntries(StrArray* pStrings);
     void NiObjectNET_GetViewerStrings(StrArray* pkStrings);
 };
-// Appends camera path entries, a string from DAT_011f4304, and a formatted m_kName string to the given StrArray.
+// Appends camera path entries, a string from NiObjectNET_ms_RTTI, and a formatted m_kName string to the given StrArray.
 // @fnv 0x00a5ca80
-// src: XBOX_PDB 0x00a5ca80
+// src: XBOX_RETAIL_PDB 0x00a5ca80
 // pdb: NiObjectNET::GetViewerStrings | NiObjectNET.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void S::NiObjectNET_GetViewerStrings(StrArray* pkStrings)
 {
     AppendCameraPathEntries(pkStrings);
-    char* str = NiViewerStrings_NiGetViewerString_Title(DAT_011f4304);
+    char* str = NiViewerStrings_NiGetViewerString_Title(NiObjectNET_ms_RTTI);
     pkStrings->Add(str);
     str = NiGetViewerString_00a7d5e0("m_kName", GetUnk08());
     pkStrings->Add(str);
 }
 
 #include <string.h>
-struct FUN_00a5bca0_shell : public NiObjectNET
+struct NiObjectNET_View : public NiObjectNET
 {
     bool SetExtraDataName(NiExtraData*);
 };
@@ -1217,17 +1226,18 @@ struct RTTISource
     virtual const RTTIName* GetRTTI() const;
 };
 int NiSprintf(char*, unsigned int, const char*, ...);
-char* FUN_00ec7750(const char*, const char*);
+char* strstr_00ec7750(const char*, const char*);
 char* CopyFilePath(char*, unsigned int, const char*, unsigned int);
 int _strcat_s(char*, unsigned int, const char*);
 void NiFree(void*);
 
-// When the shader filename is empty, derives a name from RTTI and an index, sets it, then returns FUN_00a5ba40's result.
+// When the shader filename is empty, derives a name from RTTI and an index, sets it, then returns InsertExtraData's result.
 // @fnv 0x00a5bca0
+// src: XBOX_RETAIL_PDB 0x00a5bca0
 // pdb: NiObjectNET::AddExtraData | NiObjectNET.obj | retail, string-set bridge, medium
 // pdb note: debug build links it to NiExtraDataController::SetExtraDataName
 // pdb params: kKey, pkExtra
-bool FUN_00a5bca0_shell::SetExtraDataName(NiExtraData* pkExtra)
+bool NiObjectNET_View::SetExtraDataName(NiExtraData* pkExtra)
 {
     if (!pkExtra)
         return false;
@@ -1238,7 +1248,7 @@ bool FUN_00a5bca0_shell::SetExtraDataName(NiExtraData* pkExtra)
         {
             char pcSuffix[6];
             NiSprintf(pcSuffix, 6, "ED%03d", *(unsigned short*)((char*)this + 0x14));
-            const char* pcSubstr = FUN_00ec7750(pcRTTI, "ExtraData");
+            const char* pcSubstr = strstr_00ec7750(pcRTTI, "ExtraData");
             unsigned int uiStrLength = 0;
             if (pcSubstr > pcRTTI)
                 uiStrLength = pcSubstr - pcRTTI;
@@ -1253,17 +1263,18 @@ bool FUN_00a5bca0_shell::SetExtraDataName(NiExtraData* pkExtra)
     return ((Holder*)this)->NiObjectNET_InsertExtraData((NiTexture*)pkExtra);
 }
 
-struct FUN_00a5be90_shell : public NiObjectNET
+struct RemoveExtraData_Class : public NiObjectNET
 {
     bool DeleteExtraDataByKey(const NiFixedString& kKey);
 };
 
 // Binary-searches m_ppkExtra using filename pointer ordering and deletes an entry when its filename pointer equals kKey.
 // @fnv 0x00a5be90
+// src: XBOX_RETAIL_PDB 0x00a5be90
 // pdb: NiObjectNET::RemoveExtraData | NiObjectNET.obj | retail, call graph, high
 // pdb params: kKey
 // pdb locals: sBottom, sTop, sMiddle, dtCompare
-bool FUN_00a5be90_shell::DeleteExtraDataByKey(const NiFixedString& kKey)
+bool RemoveExtraData_Class::DeleteExtraDataByKey(const NiFixedString& kKey)
 {
     if (m_usExtraDataSize == 0)
         return false;
@@ -1306,10 +1317,10 @@ bool FUN_00a5be90_shell::DeleteExtraDataByKey(const NiFixedString& kKey)
 }
 
 extern ::MemoryManager g_memoryManager;
-struct FUN_00a5c780
+struct NiTArray_unsigned_short_NiTMallocInterface_unsigned_short
 {
     void* m_pData;
-    virtual ~FUN_00a5c780();
+    virtual ~NiTArray_unsigned_short_NiTMallocInterface_unsigned_short();
     static void operator delete(void* p)
     {
         g_memoryManager.Deallocate(p);
@@ -1317,7 +1328,8 @@ struct FUN_00a5c780
 };
 // Frees the m_pData buffer held by the object via NiFree.
 // @fnv 0x00a5c780
-FUN_00a5c780::~FUN_00a5c780()
+// src: EXE 0x00a5c780
+NiTArray_unsigned_short_NiTMallocInterface_unsigned_short::~NiTArray_unsigned_short_NiTMallocInterface_unsigned_short()
 {
     NiFree(m_pData);
 }

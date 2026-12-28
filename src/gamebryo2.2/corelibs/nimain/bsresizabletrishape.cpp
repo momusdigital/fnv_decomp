@@ -6,14 +6,14 @@
 // src/gamebryo2.2/corelibs/nimain/bsresizabletrishape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/bsresizabletrishape.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_011f5b34;
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 BSResizableTriShape_ms_RTTI;
 
 // @fnv 0x00a86d20
 // src: COMMUNITY 0x00a86d20
-GlobalObjectO2_00a7b610* __cdecl BSResizableTriShape_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl BSResizableTriShape_GetRTTI()
 {
-    return &g_011f5b34;
+    return &BSResizableTriShape_ms_RTTI;
 }
 
 // @fnv 0x00a86d30
@@ -23,31 +23,31 @@ void* BSResizableTriShape::GetBoundingVolume()
 }
 
 extern "C" void __cdecl _delete(void*, unsigned int);
-void __fastcall FUN_00a89760(void*);
-extern void* DAT_0109e704;
+void __fastcall DestroyEmptyDerivedObject(void*);
+extern void* BSResizableTriShape_vtable;
 
 // Preserve the original x86 field offsets where shared headers expose no matching fields.
 
 // The shared class has no scalar deleting destructor declaration; use the original register ABI here.
-// Sets the vtable pointer, calls FUN_00a89760 on this, and if flags bit 0 is set deletes this with size 0xd8, returning this.
+// Sets the vtable pointer, calls DestroyEmptyDerivedObject on this, and if flags bit 0 is set deletes this with size 0xd8, returning this.
 // @fnv 0x00a86da0
 // pdb: BSResizableTriShape::SaveBinary | BSResizableTriShape.obj | debug, object-file run extension, low
 // pdb params: kStream
 void* __fastcall DestroyResizableTriShape(BSResizableTriShape* self, void*, unsigned int flags)
 {
-    ((void**)(self))[0] = &DAT_0109e704;
-    FUN_00a89760(self);
+    ((void**)(self))[0] = &BSResizableTriShape_vtable;
+    DestroyEmptyDerivedObject(self);
     if (flags & 1)
         _delete(self, 0xd8);
     return self;
 }
 
-struct FUN_00a74600_shell
+struct OnlyRenderImmediate_Class
 {
-    void __thiscall FUN_00a74600(NiRenderer* apRenderer);
+    void __thiscall OnlyRenderImmediate(NiRenderer* apRenderer);
 };
 
-// Copies four dwords from offsets 0xc8-0xd4 into the NiBound at this+0x20, then calls FUN_00a74600 with the renderer.
+// Copies four dwords from offsets 0xc8-0xd4 into the NiBound at this+0x20, then calls OnlyRenderImmediate with the renderer.
 // @fnv 0x00a86e40
 void BSResizableTriShape::RenderWithRenderer(NiRenderer* apRenderer)
 {
@@ -57,10 +57,10 @@ void BSResizableTriShape::RenderWithRenderer(NiRenderer* apRenderer)
     *reinterpret_cast<unsigned int*>(&pkDest->m_kCenter.y) = *(unsigned int*)((char*)this + 0xcc);
     *reinterpret_cast<unsigned int*>(&pkDest->m_kCenter.z) = *(unsigned int*)((char*)this + 0xd0);
     pkDest->m_fRadius = fW;
-    ((FUN_00a74600_shell*)this)->FUN_00a74600(apRenderer);
+    ((OnlyRenderImmediate_Class*)this)->OnlyRenderImmediate(apRenderer);
 }
 
-struct FUN_00a74480_holder
+struct NiTriShape_holder
 {
     void __thiscall NiTriShape_ctor(unsigned int);
 };
@@ -69,13 +69,13 @@ struct FUN_00a74480_holder
 // @fnv 0x00a86dd0
 BSResizableTriShape* __fastcall ConstructResizableTriShape(BSResizableTriShape* self, void*, unsigned int a)
 {
-    ((FUN_00a74480_holder*)self)->NiTriShape_ctor(a);
-    *(void**)self = (void*)&DAT_0109e704;
+    ((NiTriShape_holder*)self)->NiTriShape_ctor(a);
+    *(void**)self = (void*)&BSResizableTriShape_vtable;
     *(unsigned int*)((char*)self + 0xC4) = 0;
     return self;
 }
 
-struct FUN_00a744c0_holder
+struct CopyMembers_holder
 {
     void __thiscall NiTriShape_CopyMembers(BSResizableTriShape* pkClone, CloningProcess& kCloning);
 };
@@ -89,21 +89,21 @@ NiObject* BSResizableTriShape::MakeClone(CloningProcess& kCloning)
     pkObject = (BSResizableTriShape*)BSFadeNode::operator new(0xD8);
     if (pkObject)
     {
-        ((BSFadeNode*)pkObject)->FUN_00a744a0();
-        *(void**)pkObject = (void*)&DAT_0109e704;
+        ((BSFadeNode*)pkObject)->NiTriShape_View();
+        *(void**)pkObject = (void*)&BSResizableTriShape_vtable;
     }
     else
     {
         pkObject = 0;
     }
-    ((FUN_00a744c0_holder*)this)->NiTriShape_CopyMembers(pkObject, kCloning);
+    ((CopyMembers_holder*)this)->NiTriShape_CopyMembers(pkObject, kCloning);
     *(unsigned int*)((char*)pkObject + 0xC4) = *(unsigned int*)((char*)this + 0xC4);
     return (NiObject*)pkObject;
 }
 
 // NiStream has different class/struct declarations in the working and approved headers.
 // Keep the original pointer ABI for these stream entry points without a local stream definition.
-struct FUN_00a71d10_shell
+struct NiParticleMeshes
 {
     void __thiscall NiParticleMeshes_SaveBinary(void*);
 };
@@ -112,7 +112,7 @@ struct FUN_00a71d10_shell
 // pdb params: kStream
 void __fastcall SaveResizableTriShape(BSResizableTriShape* self, void*, void* stream)
 {
-    ((FUN_00a71d10_shell*)self)->NiParticleMeshes_SaveBinary(stream);
+    ((NiParticleMeshes*)self)->NiParticleMeshes_SaveBinary(stream);
     NiBinaryStream* __restrict input = *(NiBinaryStream**)((char*)stream + 0x250);
     unsigned int size = 4;
     *(unsigned int*)((char*)input + 4) +=
@@ -123,7 +123,7 @@ struct BaseX86f10
 {
     void __thiscall NiParticleMeshes_LoadBinary(void*);
 };
-// Calls FUN_00a98ea0, then reads 4 bytes into this+0xc4 and advances the binary stream position.
+// Calls NiParticleMeshes_LoadBinary, then reads 4 bytes into this+0xc4 and advances the binary stream position.
 // @fnv 0x00a86f10
 // pdb: BSResizableTriShape::LoadBinary | BSResizableTriShape.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSResizableTriShape::CopyMembers
@@ -143,8 +143,8 @@ struct P03MM
 };
 extern P03MM g_memoryManager;
 extern unsigned int _NiPoint3_ZERO;
-extern unsigned char DAT_011f4270;
-extern unsigned char DAT_011f4274;
+extern unsigned char g_fZeroVectorY;
+extern unsigned char g_fZeroVectorZ;
 struct NiTransformDummy
 {
     char d[52];
@@ -189,6 +189,7 @@ struct WBHelper
 };
 // Allocates and initialises the world bound if absent, then updates it from the object's bound and transform.
 // @fnv 0x00c1a4a0
+// src: XBOX_DEBUG_PDB 0x00c1a4a0
 // pdb: BSResizableTriShape::UpdateWorldBound | BSResizableTriShape.obj | debug, upstream name already matches, high
 // pdb locals: kBound
 void BSResizableTriShape::UpdateWorldBound()
@@ -200,8 +201,8 @@ void BSResizableTriShape::UpdateWorldBound()
         ((WBHelper*)this)->SetWorldBound(kBound);
         kBound = *(NiBound**)((char*)this + 0x20);
         *reinterpret_cast<unsigned int*>(&kBound->m_kCenter.x) = _NiPoint3_ZERO;
-        *reinterpret_cast<unsigned int*>(&kBound->m_kCenter.y) = *(unsigned int*)&DAT_011f4270;
-        *reinterpret_cast<unsigned int*>(&kBound->m_kCenter.z) = *(unsigned int*)&DAT_011f4274;
+        *reinterpret_cast<unsigned int*>(&kBound->m_kCenter.y) = *(unsigned int*)&g_fZeroVectorY;
+        *reinterpret_cast<unsigned int*>(&kBound->m_kCenter.z) = *(unsigned int*)&g_fZeroVectorZ;
         kBound->m_fRadius = 0.0f;
     }
     ((NiBoundUpdateHelper*)*(NiBound**)((char*)this + 0x20))
@@ -210,15 +211,16 @@ void BSResizableTriShape::UpdateWorldBound()
 
 struct Caller74690
 {
-    void __thiscall FUN_00a74690(StrArr* strings);
+    void __thiscall GetViewerStrings(StrArr* strings);
 };
 
-char* __cdecl _FUN_00a7d330(char* value);
+char* __cdecl NiGetViewerString_00a7d330(char* value);
 char* __cdecl NiGetViewerString_00a7d510(char const* text, char const* value);
 
-extern char str_0109e800[];
+extern char str_NumActivePrimitives[];
 
 // @fnv 0x00a86f50
+// src: XBOX_RETAIL_PDB 0x00a86f50
 // pdb: BSResizableTriShape::GetViewerStrings | BSResizableTriShape.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void BSResizableTriShape::GetViewerStrings(NiViewerStringsArray* pkStrings)
@@ -228,9 +230,9 @@ void BSResizableTriShape::GetViewerStrings(NiViewerStringsArray* pkStrings)
     unsigned int index;
     unsigned int count;
 
-    ((Caller74690*)this)->FUN_00a74690(strings);
+    ((Caller74690*)this)->GetViewerStrings(strings);
 
-    value = _FUN_00a7d330(*reinterpret_cast<char**>(&g_011f5b34));
+    value = NiGetViewerString_00a7d330(*reinterpret_cast<char**>(&BSResizableTriShape_ms_RTTI));
     index = strings->m_usSize;
     count = strings->m_usMaxSize;
 
@@ -239,7 +241,7 @@ void BSResizableTriShape::GetViewerStrings(NiViewerStringsArray* pkStrings)
 
     strings->SetAt(index, value);
 
-    value = NiGetViewerString_00a7d510(str_0109e800, *(char**)((char*)this + 0xc4));
+    value = NiGetViewerString_00a7d510(str_NumActivePrimitives, *(char**)((char*)this + 0xc4));
     index = strings->m_usSize;
     count = strings->m_usMaxSize;
 
@@ -251,7 +253,7 @@ void BSResizableTriShape::GetViewerStrings(NiViewerStringsArray* pkStrings)
 
 struct TriShapeImmediateRenderer
 {
-    void FUN_00a745c0();
+    void NiTriShape_RenderImmediate();
 };
 
 // The shared class only declares RenderImmediate with a renderer argument.
@@ -266,12 +268,12 @@ void __fastcall RenderResizableTriShape(BSResizableTriShape* self, void*)
     *reinterpret_cast<unsigned int*>(&pBound->m_kCenter.y) = *reinterpret_cast<unsigned int*>(&m_bound.m_kCenter.y);
     *reinterpret_cast<unsigned int*>(&pBound->m_kCenter.z) = *reinterpret_cast<unsigned int*>(&m_bound.m_kCenter.z);
     pBound->m_fRadius = w;
-    ((TriShapeImmediateRenderer*)self)->FUN_00a745c0();
+    ((TriShapeImmediateRenderer*)self)->NiTriShape_RenderImmediate();
 }
 
 void __cdecl NiParticleMeshes_LinkObject();
 // @fnv 0x00a86d40
-// src: XBOX_PDB 0x00a86d40
+// src: XBOX_DEBUG_PDB 0x00a86d40
 // pdb: BSResizableTriShape::LinkObject | BSResizableTriShape.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl BSResizableTriShape_LinkObject()
@@ -282,7 +284,7 @@ void __cdecl BSResizableTriShape_LinkObject()
 void __cdecl NiParticleMeshes_IsEqual();
 
 // @fnv 0x00a877f0
-// src: XBOX_PDB 0x00a877f0
+// src: XBOX_DEBUG_PDB 0x00a877f0
 // pdb: BSResizableTriShape::IsEqual | BSResizableTriShape.obj | debug, upstream name already matches, high
 // pdb params: pkObject
 void __cdecl BSResizableTriShape_IsEqual()
@@ -296,6 +298,7 @@ struct TriShapePrimitiveSetter
 };
 
 // @fnv 0x00a87190
+// src: XBOX_RETAIL_PDB 0x00a87190
 void BSResizableTriShape::SetNumPrimitives(unsigned int value)
 {
     ((TriShapePrimitiveSetter*)this)->NiParticleMeshes_RegisterStreamables(value);

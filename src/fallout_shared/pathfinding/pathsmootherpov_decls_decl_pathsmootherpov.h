@@ -22,7 +22,7 @@ class CircularArc
     ANGLE_DIRECTION Direction;
     CircularArc(const SineCosine&, const SineCosine&, ANGLE_DIRECTION);
     CircularArc(const CircularArc&);
-    float FUN_006a07a0(float) const;
+    float GetLength(float) const;
     bool AngleSinCosArc_WithinRange(const SineCosine&) const;
 };
 

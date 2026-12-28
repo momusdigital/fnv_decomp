@@ -14,15 +14,15 @@ struct B1
     virtual ~B1();
 };
 
-struct FUN_0056d6c0_class : B1
+struct hkError_Class : B1
 {
-    void DestroyFields_0056d6c0();
+    void hkError_Destruct();
 };
 
 // @fnv 0x0056d6c0
-// src: GUESS 0x0056d6c0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x0056d6c0
 // pdb: hkError::~hkError | HavokStream.obj | debug, call graph, medium
-void FUN_0056d6c0_class::DestroyFields_0056d6c0()
+void hkError_Class::hkError_Destruct()
 {
     B1::~B1();
 }
@@ -34,21 +34,21 @@ int hkFileSystem::return_1_0(const char*, void*)
     return 1;
 }
 
-struct FUN_006264d0
+struct ResetAllEntries_Class
 {
-    void __thiscall FUN_006264d1();
+    void __thiscall ResetMemberAt14();
 };
 // @fnv 0x00625650
-// src: XBOX_PDB 0x00625650
+// src: XBOX_DEBUG_PDB 0x00625650
 // pdb: HavokError::enableAll | HavokStream.obj | debug, vtable slot, medium
-void __thiscall HavokError::enableAll_00625650()
+void __thiscall HavokError::HavokError_enableAll()
 {
-    ((FUN_006264d0*)((char*)this + 0x14))->FUN_006264d1();
+    ((ResetAllEntries_Class*)((char*)this + 0x14))->ResetMemberAt14();
 }
 
 extern "C" void __cdecl _FNV_Warning(int, const char*);
 // @fnv 0x00625a80
-// src: XBOX_PDB 0x00625a80
+// src: XBOX_DEBUG_PDB 0x00625a80
 // pdb: HavokError::showString | HavokStream.obj | debug, upstream name already matches, high
 // pdb params: apStr
 void HavokError::showString(const char* apStr)
@@ -57,80 +57,81 @@ void HavokError::showString(const char* apStr)
     _FNV_Warning(4, apStr);
 }
 
-struct FUN_00625bd0_class
+struct hkPointerMap_int_int_hkContainerHeapAllocator_View
 {
-    void FUN_006264f0();
-    void ForwardCall_00625bd0();
+    void DestroyUnsignedLongMap_Class();
+    void hkPointerMap_int_int_hkContainerHeapAllocator_Destruct();
 };
 
 // @fnv 0x00625bd0
-// src: GUESS 0x00625bd0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00625bd0
 // pdb: hkPointerMap<int,int,hkContainerHeapAllocator>::~hkPointerMap<int,int,hkContainerHeapAllocator> | HavokStream.obj | debug, call graph, medium
-void FUN_00625bd0_class::ForwardCall_00625bd0()
+void hkPointerMap_int_int_hkContainerHeapAllocator_View::hkPointerMap_int_int_hkContainerHeapAllocator_Destruct()
 {
-    FUN_006264f0();
+    DestroyUnsignedLongMap_Class();
 }
 
-extern int DAT_0104dfb4;
-struct FUN_00538ef0_class
+extern int hkStreamReader_vtable;
+struct ConstructHkReferencedObject_Class_00538ef0
 {
-    void* UpdateState_00538ef0();
+    void* ConstructHkReferencedObject();
 };
-struct FUN_00625fc0_class : FUN_00538ef0_class
+struct ConstructStreamReader_Class : ConstructHkReferencedObject_Class_00538ef0
 {
     void* vtbl;
-    FUN_00625fc0_class();
+    ConstructStreamReader_Class();
 };
 // @fnv 0x00625fc0
-FUN_00625fc0_class::FUN_00625fc0_class()
+// src: GUESS 0x00625fc0 (confidence: high)
+ConstructStreamReader_Class::ConstructStreamReader_Class()
 {
-    UpdateState_00538ef0();
-    vtbl = (void*)&DAT_0104dfb4;
+    ConstructHkReferencedObject();
+    vtbl = (void*)&hkStreamReader_vtable;
 }
 
-namespace fnv_00625fe0 {
-extern int DAT_0104dfe8;
-struct FUN_00538ef0_class
+namespace fnv_hkStreamWriter {
+extern int hkStreamWriter_vtable;
+struct ConstructHkReferencedObject_Class_00538ef0
 {
-    void* UpdateState_00538ef0();
-    void* InitializeFields_00625fe0();
+    void* ConstructHkReferencedObject();
+    void* hkStreamWriter_Construct();
 };
 // @fnv 0x00625fe0
-// src: GUESS 0x00625fe0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00625fe0
 // pdb: hkStreamWriter::hkStreamWriter | HavokStream.obj | debug, call graph, medium
-void* FUN_00538ef0_class::InitializeFields_00625fe0()
+void* ConstructHkReferencedObject_Class_00538ef0::hkStreamWriter_Construct()
 {
-    UpdateState_00538ef0();
-    *(int**)this = &DAT_0104dfe8;
+    ConstructHkReferencedObject();
+    *(int**)this = &hkStreamWriter_vtable;
     return this;
 }
-}  // namespace fnv_00625fe0
+}  // namespace fnv_hkStreamWriter
 
-extern "C" void __cdecl FUN_00625fc0();
+extern "C" void __cdecl ConstructStreamReader();
 
-struct FUN_00626000_Class
+struct ConstructDerivedStreamReader_Class_00626000
 {
     const char* pStr;
     unsigned char b;
     unsigned char pad[3];
     unsigned char flag;
-    void FUN_00625fc0();
-    FUN_00626000_Class* ProcessAndReturnValue_00626000(int);
+    void ConstructStreamReader();
+    ConstructDerivedStreamReader_Class_00626000* ConstructDerivedStreamReader(int);
 };
 
-// Calls FUN_00625fc0, sets pStr to "0`b", writes 1 at offset 0xc, and returns this.
+// Calls ConstructStreamReader, sets pStr to "0`b", writes 1 at offset 0xc, and returns this.
 // @fnv 0x00626000
-// src: GUESS 0x00626000 (confidence: low)
-FUN_00626000_Class* FUN_00626000_Class::ProcessAndReturnValue_00626000(int)
+// src: GUESS 0x00626000 (confidence: medium)
+ConstructDerivedStreamReader_Class_00626000* ConstructDerivedStreamReader_Class_00626000::ConstructDerivedStreamReader(int)
 {
-    FUN_00625fc0();
+    ConstructStreamReader();
     pStr = "0`b";
     *(unsigned char*)((char*)this + 0xc) = 1;
     return this;
 }
 
 
-struct FUN_00626100_shell
+struct read_Class
 {
     void* pad0;
     void* pad1;
@@ -140,15 +141,16 @@ struct FUN_00626100_shell
 
 // Reads size bytes from m_stream into buffer and returns the result of the stream's Read call.
 // @fnv 0x00626100
+// src: XBOX_RETAIL_PDB 0x00626100
 // pdb: HavokFileStreambufReader::read | HavokStream.obj | retail, vtable slot, high
 // pdb params: apBuf, aiBytes
-unsigned int FUN_00626100_shell::ReadFromStream(void* apBuf, unsigned int aiBytes)
+unsigned int read_Class::ReadFromStream(void* apBuf, unsigned int aiBytes)
 {
     return m_stream->Read(apBuf, aiBytes);
 }
 
 
-struct FUN_00626320
+struct HavokFileStreambufWriter_View
 {
     void* p;
     void* unused;
@@ -157,9 +159,10 @@ struct FUN_00626320
 };
 
 // @fnv 0x00626320
+// src: XBOX_RETAIL_PDB 0x00626320
 // pdb: HavokFileStreambufWriter::write | HavokStream.obj | retail, vtable slot, high
 // pdb params: apBuf, aiBytes
-void FUN_00626320::Method(const void* apBuf, unsigned int aiBytes)
+void HavokFileStreambufWriter_View::Method(const void* apBuf, unsigned int aiBytes)
 {
     file->NiBinaryStream_Write(apBuf, aiBytes);
 }
@@ -167,94 +170,97 @@ void FUN_00626320::Method(const void* apBuf, unsigned int aiBytes)
 extern "C" BSAudio* __cdecl hkMemoryRouter_getInstance();
 void __cdecl hkMemoryRouter_easyFree(void* a, void* b);
 // @fnv 0x00626760
-// src: GUESS 0x00626760 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00626760
 // pdb: hkDeallocate<char> | HavokStream.obj | debug, call graph, high
 // pdb params: ptr
 // pdb locals: a
-void __cdecl Object_UpdateFields_00626760(void* ptr)
+void __cdecl hkDeallocate_char(void* ptr)
 {
     BSAudio* p = hkMemoryRouter_getInstance();
     hkMemoryRouter_easyFree(p->GetAudioBackendData(), ptr);
 }
 
-struct FUN_006264b0_Class
+struct hkPointerMap_int_int_hkContainerHeapAllocator_remove_Class
 {
     void hkPointerMap_int_int_hkContainerHeapAllocator_remove(int);
 };
-struct FUN_00626470_Class
+struct hkPointerMap_int_int_hkContainerHeapAllocator_insert_Class
 {
     void hkPointerMap_int_int_hkContainerHeapAllocator_insert(int, int);
 };
 // HavokError: shared header lacks the SetErrorCodeEnabled override used here.
-struct FUN_006255d0_class
+struct setEnabled_Class
 {
     char pad[0x14];
     void HavokError_setEnabled(int id, int enabled);
 };
-// Converts the hkBool stored in b; if true forwards a to FUN_006264b0 at this+0x14, otherwise calls FUN_00626470 with a and 1.
+// Converts the hkBool stored in b; if true forwards a to hkPointerMap_int_int_hkContainerHeapAllocator_remove at this+0x14, otherwise calls hkPointerMap_int_int_hkContainerHeapAllocator_insert with a and 1.
 // @fnv 0x006255d0
-// src: XBOX_PDB 0x006255d0
+// src: XBOX_RETAIL_PDB 0x006255d0
 // pdb: HavokError::setEnabled | HavokStream.obj | retail, upstream name already matches, high
 // pdb params: id, enabled
-void FUN_006255d0_class::HavokError_setEnabled(int id, int enabled)
+void setEnabled_Class::HavokError_setEnabled(int id, int enabled)
 {
     if (reinterpret_cast<const hkBool*>(&enabled)->operator bool())
-        ((FUN_006264b0_Class*)((char*)this + 0x14))->hkPointerMap_int_int_hkContainerHeapAllocator_remove(id);
+        ((hkPointerMap_int_int_hkContainerHeapAllocator_remove_Class*)((char*)this + 0x14))->hkPointerMap_int_int_hkContainerHeapAllocator_remove(id);
     else
-        ((FUN_00626470_Class*)((char*)this + 0x14))->hkPointerMap_int_int_hkContainerHeapAllocator_insert(id, 1);
+        ((hkPointerMap_int_int_hkContainerHeapAllocator_insert_Class*)((char*)this + 0x14))->hkPointerMap_int_int_hkContainerHeapAllocator_insert(id, 1);
 }
 
-void __cdecl Tesland_UpdateState_00538eb0(void*);
-struct FUN_00625f80_class : FUN_0056d6c0_class
+void __cdecl FreeHavokReferencedObject(void*);
+struct ScalarDeletingDestructor_Class : hkError_Class
 {
-    FUN_00625f80_class* FUN_00625f80(unsigned int flags);
+    ScalarDeletingDestructor_Class* hkBaseObject_ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00625f80
-FUN_00625f80_class* FUN_00625f80_class::FUN_00625f80(unsigned int flags)
+// src: EXE 0x00625f80
+ScalarDeletingDestructor_Class* ScalarDeletingDestructor_Class::hkBaseObject_ScalarDeletingDestructor(unsigned int flags)
 {
-    DestroyFields_0056d6c0();
+    hkError_Destruct();
     if (flags & 1)
-        Tesland_UpdateState_00538eb0(this);
+        FreeHavokReferencedObject(this);
     return this;
 }
 
-void __cdecl Tesland_UpdateState_00538eb0(void*);
-struct FUN_00626030_class
+void __cdecl FreeHavokReferencedObject(void*);
+struct ScalarDeletingDestructor_Class_00626030
 {
-    void __thiscall FUN_00626060();
-    void* __thiscall FUN_00626030(unsigned int flags);
+    void __thiscall HavokFileStreambufReader();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00626060, then if the low flag bit is set calls FUN_00538eb0 on this, and returns this.
+// Calls HavokFileStreambufReader, then if the low flag bit is set calls FreeHavokReferencedObject on this, and returns this.
 // @fnv 0x00626030
+// src: EXE 0x00626030
 // pdb: HavokFileStreambufReader::`scalar deleting destructor' | HavokStream.obj | retail, vtable slot, high
-void* __thiscall FUN_00626030_class::FUN_00626030(unsigned int flags)
+void* __thiscall ScalarDeletingDestructor_Class_00626030::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00626060();
+    HavokFileStreambufReader();
     if (flags & 1)
-        Tesland_UpdateState_00538eb0(this);
+        FreeHavokReferencedObject(this);
     return this;
 }
 
-void __cdecl Tesland_UpdateState_00538eb0(void*);
-struct FUN_00626250_class
+void __cdecl FreeHavokReferencedObject(void*);
+struct ScalarDeletingDestructor_Class_00626250
 {
-    void __thiscall FUN_00626280();
-    void* __thiscall FUN_00626250(unsigned int flags);
+    void __thiscall HavokFileStreambufWriter_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00626280, then if bit 0 of flags is set calls FUN_00538eb0 on this, and returns this.
+// Calls HavokFileStreambufWriter_Destruct, then if bit 0 of flags is set calls FreeHavokReferencedObject on this, and returns this.
 // @fnv 0x00626250
+// src: EXE 0x00626250
 // pdb: HavokFileStreambufWriter::`scalar deleting destructor' | HavokStream.obj | retail, vtable slot, high
-void* __thiscall FUN_00626250_class::FUN_00626250(unsigned int flags)
+void* __thiscall ScalarDeletingDestructor_Class_00626250::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00626280();
+    HavokFileStreambufWriter_Destruct();
     if (flags & 1)
-        Tesland_UpdateState_00538eb0(this);
+        FreeHavokReferencedObject(this);
     return this;
 }
 
 int __fastcall BSFile_Tell(char*);
 
-struct FUN_00626390_class
+struct tell_Class
 {
     void* pad0;
     void* pad1;
@@ -262,29 +268,29 @@ struct FUN_00626390_class
     int HavokFileStreambufReader_tell();
 };
 
-// Returns the result of FUN_004720a0 on pFile, or 0 when pFile is null.
+// Returns the result of BSFile_Tell on pFile, or 0 when pFile is null.
 // @fnv 0x00626390
-// src: COMMUNITY 0x00626390
+// src: XBOX_DEBUG_PDB 0x00626390
 // pdb: HavokFileStreambufReader::tell | HavokStream.obj | debug, upstream name already matches, high
-int FUN_00626390_class::HavokFileStreambufReader_tell()
+int tell_Class::HavokFileStreambufReader_tell()
 {
     return pFile ? BSFile_Tell(reinterpret_cast<char*>(pFile)) : 0;
 }
 
 int __cdecl strcat_s(char*, unsigned int, const char*);
-int __cdecl FUN_00462d40(const char*, int, int, int, int, char*, int, char*, int);
-char* __cdecl hkString_strDup_00cb1410(const char*);
-struct FUN_00626420_shell
+int __cdecl SplitPath(const char*, int, int, int, int, char*, int, char*, int);
+char* __cdecl strDup(const char*);
+struct hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_View
 {
     char* p;
     int aiLine;
 };
 struct ErrorFileList
 {
-    char* __thiscall UpdateFields_00626420(FUN_00626420_shell*);
+    char* __thiscall pushBack(hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_View*);
 };
 // @fnv 0x00625e70
-// src: XBOX_PDB 0x00625e70
+// src: XBOX_RETAIL_PDB 0x00625e70
 // pdb: HavokError::disableReport | HavokStream.obj | retail, upstream name already matches, high
 // pdb params: apFile, aiLine
 // pdb locals: ap, pfile, pext
@@ -292,51 +298,54 @@ void HavokError::disableReport(const char* apFile, int aiLine)
 {
     char pfile[128];
     char pext[32];
-    FUN_00626420_shell ap;
-    FUN_00462d40(apFile, 0, 0, 0, 0, pfile, 128, pext, 32);
+    hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_View ap;
+    SplitPath(apFile, 0, 0, 0, 0, pfile, 128, pext, 32);
     strcat_s(pfile, 128, pext);
-    ap.p = hkString_strDup_00cb1410(pfile);
+    ap.p = strDup(pfile);
     ap.aiLine = aiLine;
-    ((ErrorFileList*)((char*)this + 8))->UpdateFields_00626420(&ap);
+    ((ErrorFileList*)((char*)this + 8))->pushBack(&ap);
 }
 
 struct $SG2686
 {
     virtual ~$SG2686();
 };
-struct FUN_00626060 : FUN_0056d6c0_class
+struct HavokFileStreambufReader : hkError_Class
 {
     void* pad;
     void* pFile; // src: XBOX_RETAIL_PDB +0x8 (old: p)
     unsigned char bOwned; // src: XBOX_RETAIL_PDB +0xc (old: flag)
-    virtual ~FUN_00626060();
+    virtual ~HavokFileStreambufReader();
 };
 // @fnv 0x00626060
+// src: XBOX_DEBUG_PDB 0x00626060
 // pdb: HavokFileStreambufReader::~HavokFileStreambufReader | HavokStream.obj | debug, object-file gap fill, medium
-FUN_00626060::~FUN_00626060()
+HavokFileStreambufReader::~HavokFileStreambufReader()
 {
     if (pFile && bOwned)
         delete static_cast<$SG2686*>(pFile);
 }
 
-struct FUN_00626280_shell : FUN_0056d6c0_class
+struct HavokFileStreambufWriter_Class : hkError_Class
 {
     const char* pStr;
     void* pFile; // src: XBOX_RETAIL_PDB +0x8 (old: p)
     unsigned char bOwned; // src: XBOX_RETAIL_PDB +0xc (old: b)
-    virtual ~FUN_00626280_shell();
+    virtual ~HavokFileStreambufWriter_Class();
 };
 // If p is set and b is true, deletes the object pointed to by p.
 // @fnv 0x00626280
+// src: XBOX_DEBUG_PDB 0x00626280
 // pdb: HavokFileStreambufWriter::~HavokFileStreambufWriter | HavokStream.obj | debug, object-file gap fill, medium
-FUN_00626280_shell::~FUN_00626280_shell()
+HavokFileStreambufWriter_Class::~HavokFileStreambufWriter_Class()
 {
     if (pFile && bOwned)
-        delete (FUN_00626280_shell*)pFile;
+        delete (HavokFileStreambufWriter_Class*)pFile;
 }
 
 void __cdecl FNV_Warning(int, const char*, const char*, int, const char*, const char*);
 // @fnv 0x006259b0
+// src: XBOX_DEBUG_PDB 0x006259b0
 // pdb: HavokError::errorMessage | HavokStream.obj | debug, vtable slot, medium
 // pdb params: apWhat, aiID, apDescription, apFile, aiLine
 void HavokError::ReportWarning(const char* apWhat, int aiID, const char* apDescription, const char* apFile,
@@ -348,6 +357,7 @@ void HavokError::ReportWarning(const char* apWhat, int aiID, const char* apDescr
 
 // Reports a Havok error by calling _FNV_Warning with the file, line, description and what text.
 // @fnv 0x00625a40
+// src: XBOX_DEBUG_PDB 0x00625a40
 // pdb: HavokError::programFlowMessage | HavokStream.obj | debug, vtable slot, medium
 // pdb params: apWhat, aiID, apDescription, apFile, aiLine
 void __thiscall HavokError::ReportError(const char* apDescription, int aiID, const char* apWhat,
@@ -358,26 +368,27 @@ void __thiscall HavokError::ReportError(const char* apDescription, int aiID, con
 }
 
 // HavokError: retain the deleting-destructor stand-in until its member layout is shared.
-struct FUN_00625b40_class : HavokError
+struct hkBaseObject_View : HavokError
 {
-    virtual ~FUN_00625b40_class();
-    void* __thiscall FUN_00625b10(unsigned int flags);
+    virtual ~hkBaseObject_View();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00625b10
+// src: EXE 0x00625b10
 // pdb: HavokError::`scalar deleting destructor' | HavokStream.obj | retail, vtable slot, high
-void* __thiscall FUN_00625b40_class::FUN_00625b10(unsigned int flags)
+void* __thiscall hkBaseObject_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_00625b40_class::~FUN_00625b40_class();
+    this->hkBaseObject_View::~hkBaseObject_View();
     if (flags & 1)
-        Tesland_UpdateState_00538eb0(this);
+        FreeHavokReferencedObject(this);
     return this;
 }
 
 struct CalleeObj
 {
-    void UpdateState_00622570(bool);
+    void SetFlag(bool);
 };
-struct FUN_00626160
+struct hkStreamReader_v3_Class
 {
     void* pad0;
     void* pad1;
@@ -385,43 +396,43 @@ struct FUN_00626160
     bool TESAnimGroup_GetDecal();
     CalleeObj* Method(CalleeObj*);
 };
-// Calls FUN_00622570 on o with the result of FUN_008905f0 on pFile, or false when pFile is null, and returns o.
+// Calls SetFlag_Class on o with the result of TESAnimGroup_GetDecal on pFile, or false when pFile is null, and returns o.
 // @fnv 0x00626160
-CalleeObj* FUN_00626160::Method(CalleeObj* apCallee)
+CalleeObj* hkStreamReader_v3_Class::Method(CalleeObj* apCallee)
 {
-    apCallee->UpdateState_00622570(pFile ? ((FUN_00626160*)pFile)->TESAnimGroup_GetDecal() : false);
+    apCallee->SetFlag(pFile ? ((hkStreamReader_v3_Class*)pFile)->TESAnimGroup_GetDecal() : false);
     return apCallee;
 }
 
-extern "C" void* __cdecl Object_AllocateStorage_0056d280(unsigned int size);
+extern "C" void* __cdecl AllocateHavokObject(unsigned int size);
 
-struct FUN_00626000
+struct ConstructDerivedStreamReader_Class
 {
     static void operator delete(void*);
     unsigned int source;
     unsigned int flags;
     unsigned int counter;
     unsigned int state;
-    FUN_00626000(int index);
+    ConstructDerivedStreamReader_Class(int index);
     static __forceinline void* operator new(unsigned int nbytes)
     {
-        return Object_AllocateStorage_0056d280(nbytes);
+        return AllocateHavokObject(nbytes);
     }
 };
 
-struct FUN_00624e90_Class
+struct HavokStreambufFactory
 {
-    FUN_00626000* HavokStreambufFactory_openReader(int apName);
+    ConstructDerivedStreamReader_Class* HavokStreambufFactory_openReader(int apName);
 };
 
-// Allocates and constructs a FUN_00626000 object with the given index, returning the new object.
+// Allocates and constructs a ConstructDerivedStreamReader_Class object with the given index, returning the new object.
 // @fnv 0x00624e90
-// src: XBOX_PDB 0x00624e90
+// src: XBOX_RETAIL_PDB 0x00624e90
 // pdb: HavokStreambufFactory::openReader | HavokStream.obj | retail, upstream name already matches, high
 // pdb params: apName
-FUN_00626000* FUN_00624e90_Class::HavokStreambufFactory_openReader(int apName)
+ConstructDerivedStreamReader_Class* HavokStreambufFactory::HavokStreambufFactory_openReader(int apName)
 {
-    return new FUN_00626000(apName);
+    return new ConstructDerivedStreamReader_Class(apName);
 }
 
 class B625F10Base
@@ -442,16 +453,17 @@ class B625F10List
     B625F10List* m_pkNext;
 };
 
-class FUN_00625f10_cls : public B625F10Base, public B625F10List
+class ConstructError_Class : public B625F10Base, public B625F10List
 {
   public:
-    FUN_00625f10_cls();
-    virtual ~FUN_00625f10_cls();
+    ConstructError_Class();
+    virtual ~ConstructError_Class();
 };
 
 // @fnv 0x00625f10
+// src: GUESS 0x00625f10 (confidence: low)
 // pdb: hkError::hkError | HavokStream.obj | debug, object-file run extension, low
-FUN_00625f10_cls::FUN_00625f10_cls()
+ConstructError_Class::ConstructError_Class()
 {}
 
 extern void __cdecl bhkWorld_QuitSystem();
@@ -463,7 +475,7 @@ void __cdecl HavokSystem_Kill()
     bhkWorld_QuitSystem();
 }
 
-struct FUN_00626120_obj
+struct sysGetFileSize_Class
 {
     virtual void v0();
     virtual void v1();
@@ -478,29 +490,32 @@ struct FUN_00626120_obj
     virtual int v10();
 };
 
-struct FUN_00626120_cls
+struct HavokFileStreambufReader_View
 {
     void* pad0;
     void* pad1;
-    FUN_00626120_obj* m_08;
+    sysGetFileSize_Class* m_08;
     int GetV10OrMinusOne();
 };
 // Returns the result of calling v10 on m_08 if m_08 is non-null, otherwise returns -1.
 // @fnv 0x00626120
+// src: XBOX_DEBUG_PDB 0x00626120
 // pdb: HavokFileStreambufReader::sysGetFileSize | HavokStream.obj | debug, vtable slot, medium
-int FUN_00626120_cls::GetV10OrMinusOne()
+int HavokFileStreambufReader_View::GetV10OrMinusOne()
 {
     return m_08 != 0 ? m_08->v10() : -1;
 }
 
-struct FUN_00625fe0
+struct hkStreamWriter_View
 {
-    FUN_00625fe0();
-    ~FUN_00625fe0();
+    hkStreamWriter_View();
+    ~hkStreamWriter_View();
 };
 
-struct FUN_00b00260
+struct BSFile_View
 {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory);
     int unk00;
     int unk04;
     int unk08;
@@ -587,31 +602,32 @@ struct FUN_00b00260
     int unk14C;
     int unk150;
     int unk154;
-    FUN_00b00260(void* a, int b, int c, int d);
+    BSFile_View(void* a, int b, int c, int d);
 };
 
-struct FUN_006261a0 : FUN_00625fe0
+struct HavokFileStreambufWriter : hkStreamWriter_View
 {
     const char* pStr;
     int unk04;
-    FUN_00b00260* m_08;
+    BSFile_View* m_08;
     unsigned char m_0c;
 
-    FUN_006261a0(void* arg);
+    HavokFileStreambufWriter(void* arg);
 };
 
-// Initializes the object: sets pStr to a string literal, sets m_0c to 1, and allocates a FUN_00b00260 with arg, 1, 0x4000, 0.
+// Initializes the object: sets pStr to a string literal, sets m_0c to 1, and allocates a BSFile_View with arg, 1, 0x4000, 0.
 // @fnv 0x006261a0
+// src: XBOX_DEBUG_PDB 0x006261a0
 // pdb: HavokFileStreambufWriter::HavokFileStreambufWriter | HavokStream.obj | debug, object-file gap fill, medium
 // pdb params: apName
-FUN_006261a0::FUN_006261a0(void* arg)
+HavokFileStreambufWriter::HavokFileStreambufWriter(void* arg)
 {
     pStr = "Pbb";
     m_0c = 1;
-    m_08 = new FUN_00b00260(arg, 1, 0x4000, 0);
+    m_08 = new BSFile_View(arg, 1, 0x4000, 0);
 }
 
-class C626340Handler
+class HavokFileStreambufReader_Handler
 {
   public:
     virtual void vfunc00();
@@ -622,22 +638,23 @@ class C626340Handler
     virtual void Handle(int iA, int iB);
 };
 
-class C626340Dispatcher
+class HavokFileStreambufReader_Dispatcher
 {
   public:
     int unk00;
     int unk04;
-    C626340Handler* m_pkHandler;
+    HavokFileStreambufReader_Handler* m_pkHandler;
 
     int DispatchToHandler(int aiOffset, int aeWhence);
 };
 
 // Calls m_pkHandler->Handle(iA, iB) if the handler is set and returns 0, otherwise returns 1.
 // @fnv 0x00626340
+// src: XBOX_RETAIL_PDB 0x00626340
 // pdb: HavokFileStreambufReader::seek | HavokStream.obj | retail, vtable slot, high
 // pdb params: aiOffset, aeWhence
 // pdb locals: eres
-int C626340Dispatcher::DispatchToHandler(int aiOffset, int aeWhence)
+int HavokFileStreambufReader_Dispatcher::DispatchToHandler(int aiOffset, int aeWhence)
 {
     int iResult = 1;
     if (m_pkHandler)
@@ -650,6 +667,7 @@ int C626340Dispatcher::DispatchToHandler(int aiOffset, int aeWhence)
 
 // Calls MessageHandler::Handler, then logs a warning with file, line, message and type via FNV_Warning.
 // @fnv 0x00625a00
+// src: XBOX_DEBUG_PDB 0x00625a00
 // pdb: HavokError::warningMessage | HavokStream.obj | debug, vtable slot, medium
 // pdb params: apWhat, aiID, apDescription, apFile, aiLine
 void HavokError::WarnWithLocation(const char* message, int unused, const char* type, const char* file, int line)
@@ -701,11 +719,11 @@ class C624F90Handler
 extern const char g_ac624F90EventName[];
 
 // HavokError: shared header lacks this constructor and its handler/event members.
-class FUN_00624f90 : public C624F90Base
+class HavokError_View : public C624F90Base
 {
   public:
-    FUN_00624f90();
-    virtual ~FUN_00624f90();
+    HavokError_View();
+    virtual ~HavokError_View();
 
     void AddHandler(unsigned int id, C624F90Handler enabled);
     void AddEvent(const char* pcName, int m_uiSoundID);
@@ -716,8 +734,9 @@ class FUN_00624f90 : public C624F90Base
 };
 
 // @fnv 0x00624f90
+// src: XBOX_RETAIL_PDB 0x00624f90
 // pdb: HavokError::HavokError | HavokStream.obj | retail, string-set bridge, high
-FUN_00624f90::FUN_00624f90()
+HavokError_View::HavokError_View()
 {
     AddHandler(0x6E8D163B, C624F90Handler(false));
     AddHandler(0x6CEE9071, C624F90Handler(false));
@@ -774,31 +793,31 @@ FUN_00624f90::FUN_00624f90()
     m_bModifierActive = false;
 }
 
-struct FUN_00626490_Class
+struct hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault_Class
 {
     int hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(int a, int b);
 };
 
 // HavokError: shared header lacks the isEnabled override used here.
-struct FUN_00625610_Class
+struct isEnabled_Class
 {
     char unk00[0x14];
-    FUN_00626490_Class m_sub;
+    hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault_Class m_sub;
     CalleeObj* HavokError_isEnabled(CalleeObj* obj, int b);
 };
 
-// Calls FUN_00626490(b, 0) on m_sub, passes whether the result equals 0 to obj->FUN_00622570, and returns obj.
+// Calls hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(b, 0) on m_sub, passes whether the result equals 0 to obj->SetFlag_Class, and returns obj.
 // @fnv 0x00625610
-// src: XBOX_PDB 0x00625610
+// src: XBOX_RETAIL_PDB 0x00625610
 // pdb: HavokError::isEnabled | HavokStream.obj | retail, upstream name already matches, high
 // pdb params: id
-CalleeObj* FUN_00625610_Class::HavokError_isEnabled(CalleeObj* obj, int b)
+CalleeObj* isEnabled_Class::HavokError_isEnabled(CalleeObj* obj, int b)
 {
-    obj->UpdateState_00622570(m_sub.hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(b, 0) == 0);
+    obj->SetFlag(m_sub.hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(b, 0) == 0);
     return obj;
 }
 
-// HavokError: shared header lacks FUN_00625c50 and the typed virtual isEnabled declaration.
+// HavokError: shared header lacks isReportEnabled and the typed virtual isEnabled declaration.
 struct ErrorHandler6256
 {
     virtual void V0();
@@ -821,6 +840,7 @@ struct ErrorHandler6256
 };
 
 // @fnv 0x00625670
+// src: XBOX_RETAIL_PDB 0x00625670
 // pdb: HavokError::message | HavokStream.obj | retail, vtable slot, high
 // pdb params: m, id, description, file, line
 int ErrorHandler6256::ReportMessage(int m, int id, const char* description, const char* file, int line)
@@ -851,9 +871,9 @@ int ErrorHandler6256::ReportMessage(int m, int id, const char* description, cons
     return 1;
 }
 
-int __cdecl FUN_00406d30(char* pcDest, unsigned int uiSize, const char* pcSrc);
-int __cdecl FUN_00406d50(char* pcDest, unsigned int uiSize, const char* pcSrc);
-char* __cdecl FUN_00ec7750(const char* pcString, const char* pcFind);
+int __cdecl BSstrcpy(char* pcDest, unsigned int uiSize, const char* pcSrc);
+int __cdecl strcat_s_00406d50(char* pcDest, unsigned int uiSize, const char* pcSrc);
+char* __cdecl strstr_00ec7750(const char* pcString, const char* pcFind);
 
 struct LogStub6257
 {
@@ -865,10 +885,10 @@ struct LogStub6257
 
 LogStub6257* __cdecl BSCoreMessage_GetInstance();
 
-struct FUN_00622570
+struct SetFlag_Class
 {
-    FUN_00622570(bool bValue);
-    FUN_00622570(const FUN_00622570& kOther);
+    SetFlag_Class(bool bValue);
+    SetFlag_Class(const SetFlag_Class& kOther);
     int m_iValue;
 };
 
@@ -879,7 +899,7 @@ struct ErrorHandler6257
     virtual void V1();
     virtual void V2();
     virtual void V3();
-    virtual void Raise(int aiSoundId, FUN_00622570 kResult);
+    virtual void Raise(int aiSoundId, SetFlag_Class kResult);
     char m_acPad4[0x1c];
     char m_acSdkPath[0x104];
     void HavokError_assertMessage(const char* apWhat, int aiID, const char* apDescription, const char* apFile, int aiLine);
@@ -887,7 +907,7 @@ struct ErrorHandler6257
 
 // Builds a prefix/message string, resolves the report file path against m_acSdkPath, reports it with the line number, and raises on result 5.
 // @fnv 0x00625790
-// src: XBOX_PDB 0x00625790
+// src: XBOX_RETAIL_PDB 0x00625790
 // pdb: HavokError::assertMessage | HavokStream.obj | retail, upstream name already matches, high
 // pdb params: apWhat, aiID, apDescription, apFile, aiLine
 // pdb locals: pfileName, pfile, pmsg, iline
@@ -896,33 +916,33 @@ void ErrorHandler6257::HavokError_assertMessage(const char* apWhat, int aiID, co
 {
     char acMsg[0x400];
     if (apWhat)
-        FUN_00406d30(acMsg, 0x400, apWhat);
+        BSstrcpy(acMsg, 0x400, apWhat);
     else
         acMsg[0] = 0;
     if (apDescription)
     {
-        FUN_00406d50(acMsg, 0x400, " : ");
-        FUN_00406d50(acMsg, 0x400, apDescription);
+        strcat_s_00406d50(acMsg, 0x400, " : ");
+        strcat_s_00406d50(acMsg, 0x400, apDescription);
     }
     int iLineNo = aiLine;
     char acFileName[0x104];
     const char* pcReportFile = 0;
     if (m_acSdkPath[0])
     {
-        pcReportFile = FUN_00ec7750(apFile, "TES4");
+        pcReportFile = strstr_00ec7750(apFile, "TES4");
         if (!pcReportFile)
-            pcReportFile = FUN_00ec7750(apFile, "tes4");
+            pcReportFile = strstr_00ec7750(apFile, "tes4");
         if (pcReportFile)
         {
-            FUN_00406d30(acFileName, 0x104, m_acSdkPath);
-            FUN_00406d50(acFileName, 0x104, pcReportFile);
+            BSstrcpy(acFileName, 0x104, m_acSdkPath);
+            strcat_s_00406d50(acFileName, 0x104, pcReportFile);
             pcReportFile = acFileName;
         }
         else if (apFile[0] == '.' && apFile[1] == '.')
         {
-            FUN_00406d30(acFileName, 0x104, m_acSdkPath);
-            FUN_00406d50(acFileName, 0x104, "TES4\\Havok\\SDK\\Include\\");
-            FUN_00406d50(acFileName, 0x104, apFile + 3);
+            BSstrcpy(acFileName, 0x104, m_acSdkPath);
+            strcat_s_00406d50(acFileName, 0x104, "TES4\\Havok\\SDK\\Include\\");
+            strcat_s_00406d50(acFileName, 0x104, apFile + 3);
             pcReportFile = acFileName;
         }
     }
@@ -932,14 +952,14 @@ void ErrorHandler6257::HavokError_assertMessage(const char* apWhat, int aiID, co
         iLineNo = aiLine;
     }
     if (BSCoreMessage_GetInstance()->Report(pcReportFile, iLineNo, acMsg) == 5)
-        Raise(aiID, FUN_00622570(false));
+        Raise(aiID, SetFlag_Class(false));
 }
 
 const char* __cdecl hkString_strRchr(const char*, int);
 
 
 // @fnv 0x00625aa0
-// src: XBOX_PDB 0x00625aa0
+// src: XBOX_RETAIL_PDB 0x00625aa0
 // pdb: HavokError::hkGetFileBaseName | HavokStream.obj | retail, upstream name already matches, high
 // pdb params: apPath
 // pdb locals: slash, i, pfileName
@@ -957,33 +977,33 @@ const char* HavokError::hkGetFileBaseName(const char* apPath)
     return apPath;
 }
 
-struct FUN_00625bf0_Item
+struct HavokError_Item
 {
     void* unk00;
     void* unk04;
 };
-struct FUN_00625bf0_Container
+struct HavokError_Container
 {
-    int FUN_00726070();
-    FUN_00625bf0_Item* ComputeValue_00626660(int index);
+    int BSstrcat_00726070();
+    HavokError_Item* GetElementAtStride8(int index);
 };
-void __cdecl Object_UpdateFields_00626760(void* ptr);
-struct FUN_00625bf0_Class
+void __cdecl hkDeallocate_char(void* ptr);
+struct KillArray_Class
 {
-    void ProcessEntries_00625bf0(FUN_00625bf0_Container* arArray);
+    void KillArray(HavokError_Container* arArray);
 };
-// Iterates the container's items and calls FUN_00626760 on each item's unk00 pointer.
+// Iterates the container's items and calls hkDeallocate_char on each item's unk00 pointer.
 // @fnv 0x00625bf0
-// src: GUESS 0x00625bf0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00625bf0
 // pdb: HavokError::KillArray | HavokStream.obj | retail, object-file run extension, high
 // pdb params: arArray
 // pdb locals: i, ap
-void FUN_00625bf0_Class::ProcessEntries_00625bf0(FUN_00625bf0_Container* arArray)
+void KillArray_Class::KillArray(HavokError_Container* arArray)
 {
-    for (int index = 0; index < arArray->FUN_00726070(); ++index)
+    for (int index = 0; index < arArray->BSstrcat_00726070(); ++index)
     {
-        FUN_00625bf0_Item item = *arArray->ComputeValue_00626660(index);
-        Object_UpdateFields_00626760(item.unk00);
+        HavokError_Item item = *arArray->GetElementAtStride8(index);
+        hkDeallocate_char(item.unk00);
     }
 }
 
@@ -997,11 +1017,11 @@ struct FileEntry625c
 
 struct FileList625c
 {
-    int FUN_00726070();
-    FileEntry625c* ComputeValue_00626660(int iIndex);
+    int BSstrcat_00726070();
+    FileEntry625c* GetElementAtStride8(int iIndex);
 };
 
-// HavokError: shared header lacks FUN_00625c50 and the file-list member.
+// HavokError: shared header lacks isReportEnabled and the file-list member.
 struct FileFilter625c
 {
     int unk00;
@@ -1013,21 +1033,21 @@ struct FileFilter625c
 
 // Builds a name-plus-extension string from pcPath, then returns false if any list entry matches it and has the same iValue; otherwise returns true.
 // @fnv 0x00625c50
-// src: XBOX_PDB 0x00625c50
+// src: XBOX_RETAIL_PDB 0x00625c50
 // pdb: HavokError::isReportEnabled | HavokStream.obj | retail, upstream name already matches, high
 // pdb params: apFile, aiLine
 // pdb locals: pfile, pext, i, ap
 bool FileFilter625c::HavokError_isReportEnabled(const char* apFile, int aiLine)
 {
-    if (m_kList.FUN_00726070())
+    if (m_kList.BSstrcat_00726070())
     {
         char acExtBuf[32];
         char acName[128];
-        FUN_00462d40(apFile, 0, 0, 0, 0, acName, 0x80, acExtBuf, 0x20);
+        SplitPath(apFile, 0, 0, 0, 0, acName, 0x80, acExtBuf, 0x20);
         strcat_s(acName, 0x80, acExtBuf);
-        for (int i3 = 0; i3 < m_kList.FUN_00726070(); i3++)
+        for (int i3 = 0; i3 < m_kList.BSstrcat_00726070(); i3++)
         {
-            FileEntry625c kEntry = *m_kList.ComputeValue_00626660(i3);
+            FileEntry625c kEntry = *m_kList.GetElementAtStride8(i3);
             if (!CompareStringsCaseInsensitive(acName, kEntry.m_pcName) && aiLine == kEntry.m_iValue)
                 return false;
         }
@@ -1035,7 +1055,7 @@ bool FileFilter625c::HavokError_isReportEnabled(const char* apFile, int aiLine)
     return true;
 }
 
-namespace fnv_00625d60 {
+namespace fnv_enableReport {
 struct FileEntry625c
 {
     const char* m_pcName;
@@ -1044,15 +1064,16 @@ struct FileEntry625c
 
 struct FileList625c
 {
-    int FUN_00726070();
-    FileEntry625c* ComputeValue_00626660(int iIndex);
+    int BSstrcat_00726070();
+    FileEntry625c* GetElementAtStride8(int iIndex);
     void RemoveAt(int iIndex);
 };
 
-}  // namespace fnv_00625d60
+}  // namespace fnv_enableReport
 
 // Builds a name from the path and extension, then removes the first list entry whose name matches and whose value equals iValue.
 // @fnv 0x00625d60
+// src: XBOX_RETAIL_PDB 0x00625d60
 // pdb: HavokError::enableReport | HavokStream.obj | retail, vtable slot, high
 // pdb params: apFile, aiLine
 // pdb locals: pfile, pext, i, ap
@@ -1060,15 +1081,15 @@ void HavokError::RemoveEntryByPathAndValue(const char* apFile, int aiLine)
 {
     char acExtBuf[32];
     char acName[128];
-    FUN_00462d40(apFile, 0, 0, 0, 0, acName, 0x80, acExtBuf, 0x20);
+    SplitPath(apFile, 0, 0, 0, 0, acName, 0x80, acExtBuf, 0x20);
     strcat_s(acName, 0x80, acExtBuf);
-    for (int i3 = 0; i3 < ((fnv_00625d60::FileList625c*)((char*)this + 8))->FUN_00726070(); i3++)
+    for (int i3 = 0; i3 < ((fnv_enableReport::FileList625c*)((char*)this + 8))->BSstrcat_00726070(); i3++)
     {
-        fnv_00625d60::FileEntry625c kEntry = *((fnv_00625d60::FileList625c*)((char*)this + 8))->ComputeValue_00626660(i3);
+        fnv_enableReport::FileEntry625c kEntry = *((fnv_enableReport::FileList625c*)((char*)this + 8))->GetElementAtStride8(i3);
         if (!CompareStringsCaseInsensitive(acName, kEntry.m_pcName) && aiLine == kEntry.m_iValue)
         {
-            Object_UpdateFields_00626760((void*)kEntry.m_pcName);
-            ((fnv_00625d60::FileList625c*)((char*)this + 8))->RemoveAt(i3);
+            hkDeallocate_char((void*)kEntry.m_pcName);
+            ((fnv_enableReport::FileList625c*)((char*)this + 8))->RemoveAt(i3);
             break;
         }
     }
@@ -1088,7 +1109,7 @@ struct StreamObject : StreamBase
     StreamObject(void* path);
     static __forceinline void* operator new(unsigned int nbytes)
     {
-        return Object_AllocateStorage_0056d280(nbytes);
+        return AllocateHavokObject(nbytes);
     }
 };
 struct StreamFactory
@@ -1097,6 +1118,7 @@ struct StreamFactory
 };
 // Allocates and returns a new StreamObject constructed from the given path.
 // @fnv 0x00624f10
+// src: XBOX_RETAIL_PDB 0x00624f10
 // pdb: HavokStreambufFactory::openWriter | HavokStream.obj | retail, vtable slot, high
 // pdb params: apName
 StreamObject* StreamFactory::CreateStreamObject(void* apName)
@@ -1104,48 +1126,49 @@ StreamObject* StreamFactory::CreateStreamObject(void* apName)
     return new StreamObject(apName);
 }
 
-class FUN_0056d6c0
+class hkError_View
 {
   public:
-    virtual ~FUN_0056d6c0();
+    virtual ~hkError_View();
 
     int unk04;
 };
 
-class FUN_0057c530
+class hkArray_HavokError_hkFileLine_hkContainerHeapAllocator
 {
   public:
-    ~FUN_0057c530();
+    ~hkArray_HavokError_hkFileLine_hkContainerHeapAllocator();
 
     int unk00;
     int unk04;
     int unk08;
 };
 
-class FUN_00625bd0
+class hkPointerMap_int_int_hkContainerHeapAllocator
 {
   public:
-    ~FUN_00625bd0();
+    ~hkPointerMap_int_int_hkContainerHeapAllocator();
 
     int unk00;
 };
 
-// HavokError: shared header lacks FUN_00625bf0 and the members requiring destruction.
-class FUN_00625b40 : public FUN_0056d6c0
+// HavokError: shared header lacks KillArray and the members requiring destruction.
+class HavokError_Class : public hkError_View
 {
   public:
-    virtual ~FUN_00625b40();
+    virtual ~HavokError_Class();
 
-    void ProcessEntries_00625bf0(FUN_0057c530* arArray);
+    void KillArray(hkArray_HavokError_hkFileLine_hkContainerHeapAllocator* arArray);
 
-    FUN_0057c530 m_kList;
-    FUN_00625bd0 m_kRef;
+    hkArray_HavokError_hkFileLine_hkContainerHeapAllocator m_kList;
+    hkPointerMap_int_int_hkContainerHeapAllocator m_kRef;
 };
 
-// Destructor that calls FUN_00625bf0 on m_kList before returning.
+// Destructor that calls KillArray on m_kList before returning.
 // @fnv 0x00625b40
+// src: XBOX_DEBUG_PDB 0x00625b40
 // pdb: HavokError::~HavokError | HavokStream.obj | debug, call graph, medium
-FUN_00625b40::~FUN_00625b40()
+HavokError_Class::~HavokError_Class()
 {
-    ProcessEntries_00625bf0(&m_kList);
+    KillArray(&m_kList);
 }

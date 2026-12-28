@@ -6,25 +6,25 @@
 // src/havok/animation/ragdoll/instance/hkaragdollinstance.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/instance/hkaragdollinstance.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "havok/hkaRagdollInstance.h"
-extern int DAT_01268700;
+extern int g_kIdentityQsTransform;
 void __stdcall hkaRagdollInstance_getPoseWorldSpace(int, int, int);
-void __stdcall hkaRagdollInstance_getPoseWorldSpace_00ce18d0(int a);
-struct FUN_00ce2430_Transform
+void __stdcall getWorldPose_00ce18d0(int a);
+struct ApplyValueToTransforms_Transform
 {
     unsigned char pad[0x30];
 };
-struct FUN_00ce2430_Data
+struct ApplyValueToTransforms_Data
 {
     unsigned char pad[0x1c];
     int count;
 };
-struct FUN_00ce2430_Class
+struct ApplyValueToTransforms_Class
 {
     unsigned char pad[0x2c];
-    FUN_00ce2430_Data* data;
+    ApplyValueToTransforms_Data* data;
 
     void hkaRagdollInstance_getApproxWorldFromBoneTransformAt(int, float, void*);
-    void ApplyValueToTransforms(float, FUN_00ce2430_Transform*);
+    void ApplyValueToTransforms(float, ApplyValueToTransforms_Transform*);
 };
 struct MemoryManager
 {
@@ -33,13 +33,13 @@ struct MemoryManager
     virtual void release(void* object, unsigned short value);
 };
 #include "../../../../../include/hkMemoryRouter.h"
-struct FUN_00ce29b0_standin
+struct Destroy_Class
 {
-    void FUN_00ce2600();
+    void DestroyRagdollInstance_Class();
     void* Destroy(unsigned char deletingFlag);
 };
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
-extern int DAT_010cfd84;
+extern int MeshSubpartStorage_vtable;
 struct FnvVtObj
 {
     int m_vptr;
@@ -48,8 +48,8 @@ struct FnvVtObj
 };
 struct ReferenceObject : hkReferencedObject
 {
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 };
 struct ArrayAllocator
 {
@@ -106,29 +106,29 @@ struct RagdollInstance : hkReferencedObject
     void hkaRagdollInstance_commonInit(const ObjectArray<ReferenceObject*>& bodies, const ObjectArray<ReferenceObject*>& constraints,
                       ReferenceObject* skeleton);
 };
-struct FUN_00ce26f0_ObjectC
+struct hkaRagdollInstance_ObjectC
 {
     float hkpWorld_getCurrentTime();
 };
-struct FUN_00ce26f0_ObjectB
+struct hkaRagdollInstance_ObjectB
 {
     void* unk00;
     void* unk04;
-    FUN_00ce26f0_ObjectC* unk08;
+    hkaRagdollInstance_ObjectC* unk08;
 };
-struct FUN_00ce26f0_ObjectA
+struct hkaRagdollInstance_ObjectA
 {
-    FUN_00ce26f0_ObjectB* unk00;
+    hkaRagdollInstance_ObjectB* unk00;
 };
-struct FUN_00ce26f0_Class
+struct getApproxCurrentPoseWorldSpace_Class
 {
     int unk00;
     int unk04;
-    FUN_00ce26f0_ObjectA* unk08;
+    hkaRagdollInstance_ObjectA* unk08;
 
-    void hkaRagdollInstance_getPoseWorldSpace_00ce18d0(FUN_00ce2430_Transform* a);
-    void ApplyValueToTransforms(float a, FUN_00ce2430_Transform* b);
-    void hkaRagdollInstance_getApproxCurrentPoseWorldSpace(FUN_00ce2430_Transform* a);
+    void getWorldPose_00ce18d0(ApplyValueToTransforms_Transform* a);
+    void ApplyValueToTransforms(float a, ApplyValueToTransforms_Transform* b);
+    void hkaRagdollInstance_getApproxCurrentPoseWorldSpace(ApplyValueToTransforms_Transform* a);
 };
 typedef unsigned int hk_size_tR;
 class hkMemoryAllocatorR
@@ -285,7 +285,7 @@ class hkaRagdollInstanceR : public hkReferencedObjectR
     const hkaSkeletonR* m_pSkeleton;
 };
 #include <xmmintrin.h>
-struct FUN_00ce14b0_standin
+struct ConstructIndexedVectorRecord_Class
 {
     int unk00;
     int unk04;
@@ -296,19 +296,19 @@ struct FUN_00ce14b0_standin
     unsigned short unk22;
     unsigned short unk24;
 
-    void UpdateState_00ce14b0(unsigned short a, unsigned short b, unsigned short c, const void* data);
+    void ConstructIndexedVectorRecord(unsigned short a, unsigned short b, unsigned short c, const void* data);
 };
-struct FUN_00ce1680_Body
+struct hkaRagdollInstance_Body
 {
     void* unk00;
     void* unk04;
     void* unk08;
 };
-struct FUN_00c94bd0_Obj
+struct hkpWorld_View
 {
     void hkpWorld_addEntityBatch(void* objects, int count, int flag);
 };
-struct FUN_00c97d30_Obj
+struct addConstraint_Class
 {
     void hkpWorld_addConstraint(void* object);
 };
@@ -316,7 +316,7 @@ struct CallRet
 {
     void hkpWorld_updateCollisionFilterOnEntity(void* object, int a, int b);
 };
-class FUN_00ce1680_Ragdoll : public hkReferencedObject
+class hkaRagdollInstance_Ragdoll : public hkReferencedObject
 {
   public:
     hkArray<void*> m_ppRigidBodies;
@@ -326,7 +326,7 @@ class FUN_00ce1680_Ragdoll : public hkReferencedObject
 
     int addToWorld(void* world, unsigned char flag);
 };
-extern int DAT_010cb830;
+extern int hkaRagdollInstance_vtable;
 void __cdecl hkArrayUtil__reserve(ArrayAllocator* heap, void* array, int numElements, int sizeOfElement);
 struct RouterRef_ce24
 {
@@ -389,13 +389,13 @@ struct RagdollInstance_ce24
 };
 extern "C"
 {
-    extern __m128 DAT_010c71e0;
-    extern __m128 DAT_010c7170;
-    extern __m128 DAT_010c44d0;
-    extern __m128 DAT_010c4c00;
-    extern __m128 DAT_010c4c10;
+    extern __m128 g_rotationOffset_010c71e0;
+    extern __m128 g_rowMask_010c7170;
+    extern __m128 negateMask_010c44d0;
+    extern __m128 negateMask_010c4c00;
+    extern __m128 g_absMask_010c4c10;
 }
-void __cdecl Runtime_ProcessEntries_00ce2d10(unsigned int p0, void* p1, unsigned int p2, int p3, unsigned int p4);
+void __cdecl ConvertLocalPoseToModelPose(unsigned int p0, void* p1, unsigned int p2, int p3, unsigned int p4);
 struct Vec4x3
 {
     __m128 r0;
@@ -403,12 +403,12 @@ struct Vec4x3
     __m128 r2;
 };
 void __cdecl hkaSkeletonMapper_additivePoseFromCombinedPoseAndReferencePose(unsigned int arg0, unsigned int arg1, unsigned int arg2, int count, unsigned int arg4);
-extern float DAT_01267e30;
-extern float DAT_01017d00;
-extern float DAT_01017d10;
+extern float g_vZero_01267e30;
+extern float kFloat_0p001_01017d00;
+extern float absMask_01017d10;
 struct UnkCall
 {
-    void activate_00c9c1d0();
+    void Update_00c9c1d0();
     void hkpRigidBody_setPositionAndRotation(const hkVector4& pos, const hkQuaternion& rot);
 };
 struct hkpMotion
@@ -467,12 +467,12 @@ struct hkpRigidBody : public UnkCall
 
     void SetTranslationalVelocity(const hkVector4& vel)
     {
-        activate_00c9c1d0();
+        Update_00c9c1d0();
         m_pMotionState.SetTranslationalVelocity(vel);
     }
     void SetRotationalVelocity(const hkVector4& vel)
     {
-        activate_00c9c1d0();
+        Update_00c9c1d0();
         m_pMotionState.SetRotationalVelocity(vel);
     }
 };
@@ -507,8 +507,8 @@ template <class T> struct InitArray : ObjectArray<T>
         this->m_iCapacityState = 0x80000000;
     }
 };
-extern "C" int DAT_010cb830;
-struct FUN_00ce2510
+extern "C" int hkaRagdollInstance_vtable;
+struct hkaRagdollInstance_View
 {
     void* m_vptr;
     short m_iWordAt04;
@@ -519,5 +519,5 @@ struct FUN_00ce2510
     int m_2c;
 
     void hkaRagdollInstance_commonInit(int a, int b, int c);
-    FUN_00ce2510(int a, int b, int c, ObjectArray<int>* d);
+    hkaRagdollInstance_View(int a, int b, int c, ObjectArray<int>* d);
 };

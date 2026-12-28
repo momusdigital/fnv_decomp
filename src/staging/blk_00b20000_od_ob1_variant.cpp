@@ -17,54 +17,54 @@
 #include "../../include/Random.h"
 #include "../../include/CVec3.h"
 #include "../../include/CVec3.h"
-extern "C" void __cdecl FUN_00b02c90();
-struct FUN_00b274a0_class
+extern "C" void __cdecl ConstructGeometryRotationRecord();
+struct ResetState_Class
 {
-    void __thiscall FUN_00b02c90();
-    FUN_00b274a0_class* __thiscall ResetState();
+    void __thiscall ConstructGeometryRotationRecord();
+    ResetState_Class* __thiscall ResetState();
 };
-extern "C" void FUN_0044a450(int);
-extern int DAT_010a57fc;
-struct FUN_00b3c440_class
+extern "C" void CopyConstructException_Class(int);
+extern int out_of_range_vtable;
+struct std_out_of_range_out_of_range_Class
 {
     int* vtbl;
     int std_out_of_range_out_of_range(int a);
 };
-extern int DAT_010a31fc;
-struct FUN_00b3c910_class
+extern int facet_locale_std_vtable;
+struct InitVTable_Class
 {
     void InitVTable();
 };
-extern int DAT_010a5890;
-struct FUN_00b3f0a0_Class
+extern int CIdvCamera_vtable;
+struct SetCameraVtable_Class_00b3f0a0
 {
-    void __thiscall SetVirtualTable_00b3f0a0();
+    void __thiscall SetCameraVtable();
 };
-unsigned int __cdecl FUN_00ec7c56();
-struct FUN_00b393b0_Class
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
+struct GetVtblAndValue_Class
 {
     int* vtbl;
     int __thiscall GetVtblAndValue(int a);
 };
-struct FUN_00b3c4b0_class
+struct ResetSplinePoint_Class
 {
-    FUN_00b3c4b0_class* __thiscall UpdateState_00b3c4b0(int a);
+    ResetSplinePoint_Class* __thiscall ResetSplinePoint(int a);
 };
-double __cdecl FUN_00ec6054(double);
-struct FUN_00b3c5a0_class
+double __cdecl SquareRoot(double);
+struct ComputeRootOfSumSquares_Class
 {
     float data[0x14 / 4];
     int count;
     float ComputeRootOfSumSquares();
 };
-struct FUN_00b3c600_class
+struct NormalizeData_Class
 {
     float* pData;
     int* pCount;
     double __thiscall ComputeRootOfSumSquares();
     void NormalizeData();
 };
-struct FUN_00b27660_class
+struct ConstructLeafGeometry_Class
 {
     unsigned char b0;
     unsigned char b1;
@@ -79,9 +79,9 @@ struct FUN_00b27660_class
     int c24;
     unsigned short w28;
     int c2c;
-    FUN_00b27660_class(int a);
+    ConstructLeafGeometry_Class(int a);
 };
-struct FUN_00b373c0_class
+struct ConstructDefaultParameters_Class
 {
     float f0;
     float f4;
@@ -100,9 +100,9 @@ struct FUN_00b373c0_class
     int i38;
     float f3C;
     float f40;
-    FUN_00b373c0_class();
+    ConstructDefaultParameters_Class();
 };
-struct FUN_00b3c550_class
+struct ConstructSplinePointFromValues_Class
 {
     float f0;
     float f4;
@@ -110,9 +110,9 @@ struct FUN_00b3c550_class
     float fC;
     float f10;
     int i14;
-    FUN_00b3c550_class(float a, float b, float c, float d, float e);
+    ConstructSplinePointFromValues_Class(float a, float b, float c, float d, float e);
 };
-struct FUN_00b2e1b0_class
+struct FreeBuffer_Class
 {
     unsigned char _unused[0x0c];
     unsigned char* m_data;
@@ -123,7 +123,7 @@ struct FUN_00b2e1b0_class
 };
 void _Deallocate(void*);
 void _Deallocate(void*);
-struct FUN_00b34d90_class
+struct FreeBufferAndClearRange_Class
 {
     unsigned char padding[0x0c];
     char* begin;
@@ -132,7 +132,7 @@ struct FUN_00b34d90_class
 
     void __thiscall FreeBufferAndClearRange();
 };
-struct FUN_00b3c470_class
+struct ConstructDefaultSplinePoint_Class
 {
     float f0;
     float f4;
@@ -140,10 +140,10 @@ struct FUN_00b3c470_class
     float fc;
     float f10;
     int i14;
-    FUN_00b3c470_class();
+    ConstructDefaultSplinePoint_Class();
 };
 void _Deallocate(void*);
-struct FUN_00b27060_cls
+struct CSimpleBillboard_CSimpleBillboard_Class
 {
     int unk00;
     int unk04;
@@ -158,7 +158,7 @@ struct FUN_00b27060_cls
     int unk28;
     int unk2C;
     unsigned char unk30;
-    FUN_00b27060_cls* CSimpleBillboard_CSimpleBillboard();
+    CSimpleBillboard_CSimpleBillboard_Class* CSimpleBillboard_CSimpleBillboard();
 };
 struct ResourceBufferOwner
 {
@@ -183,12 +183,12 @@ struct ResourceBufferOwner
     void ClearFields();
     void FreeBuffers();
 };
-class FUN_00b276f0_sub
+class Reset_sub
 {
   public:
     void* Destroy(int kind);
 };
-class FUN_00b276f0_cls
+class Reset_Class
 {
   public:
     unsigned int unk00;
@@ -206,9 +206,9 @@ class FUN_00b276f0_cls
 
     void Reset();
 };
-extern void __cdecl FormHeapFreeAndLog_00401030(void* p);
+extern void __cdecl TESFile_FreeDecompressedBuffer(void* p);
 // InitBuffer
-extern "C" int __cdecl Object_AllocateElementStorage_00b2e4a0(unsigned int count, int flag);
+extern "C" int __cdecl AllocateArrayOf84ByteItems(unsigned int count, int flag);
 extern "C" void __cdecl BxLengthError_Thunk();
 struct FnvB2e080
 {
@@ -226,7 +226,7 @@ struct SpanPair
     int b;
     bool Compare(SpanPair& other);
 };
-struct FUN_00b2e250_cls
+struct erase_Class
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -234,16 +234,16 @@ struct FUN_00b2e250_cls
     unsigned int m_0c;
     unsigned int m_10;
     void Update(int newValue, int oldValue);
-    SpanPair* UpdateState_00b2e250(SpanPair* out, int unk04, unsigned int idx1, int unk14, unsigned int idx2);
+    SpanPair* erase_00b2e250(SpanPair* out, int unk04, unsigned int idx1, int unk14, unsigned int idx2);
 };
-extern "C" int __cdecl Runtime_EvaluateValue_00b2e3f0(int, int, int);
+extern "C" int __cdecl CopyRecordRangeForward(int, int, int);
 struct ProbePair
 {
     unsigned int m_00;
     unsigned int m_04;
-    bool AreValuesEqual_00b16830(const ProbePair* key);
+    bool Compare_00b16830(const ProbePair* key);
 };
-struct FUN_00b335c0_tmp
+struct erase_tmp
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -260,22 +260,22 @@ struct FUN_00b335c0_tmp
     unsigned int unk2C;
 };
 unsigned int __cdecl std__Move(unsigned int a, unsigned int b, unsigned int c);
-struct FUN_00b335c0_cls
+struct erase_Class_00b335c0
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int m_0c;
     unsigned int m_10;
-    ProbePair ProcessAndReturnValue_00b335c0(unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5);
+    ProbePair erase_00b335c0(unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5);
 };
-struct FUN_00b33af0_pair
+struct erase_pair
 {
     unsigned int a;
     unsigned int b;
-    bool CompareTo(FUN_00b33af0_pair* other);
+    bool CompareTo(erase_pair* other);
 };
-struct FUN_00b33af0_iter
+struct erase_iter
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -292,7 +292,7 @@ struct FUN_00b33af0_iter
     unsigned int unk28;
     unsigned int unk2c;
 };
-struct FUN_00b33af0_cls
+struct erase_Class_00b33af0
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -300,10 +300,10 @@ struct FUN_00b33af0_cls
     unsigned int m_0c;
     unsigned int m_10;
     unsigned int m_14;
-    FUN_00b33af0_pair* UpdateState_00b33af0(FUN_00b33af0_pair* out, unsigned int unk0c, unsigned int a, unsigned int unk14,
+    erase_pair* erase_00b33af0(erase_pair* out, unsigned int unk0c, unsigned int a, unsigned int unk14,
                                     unsigned int b);
 };
-extern "C" unsigned int __cdecl Runtime_EvaluateValue_00b35c30(unsigned int, unsigned int, unsigned int);
+extern "C" unsigned int __cdecl CopyUShortsForward(unsigned int, unsigned int, unsigned int);
 struct Hldr0044
 {
     int m_iWordAt00;
@@ -311,13 +311,13 @@ struct Hldr0044
     int m_8;
     void Init(unsigned int* p);
 };
-extern "C" void __stdcall FUN_00ec7894(Hldr0044* p, void* dat);
+extern "C" void __stdcall __CxxThrowException_00ec7894(Hldr0044* p, void* dat);
 extern "C" void __cdecl FormHeap_Allocate(unsigned int scaled);
-extern "C" int DAT_01140ef8;
-extern "C" int DAT_010176f8;
+extern "C" int g_kBadAllocThrowInfo;
+extern "C" int bad_alloc_std_vtable;
 // @fnv 0x00b35f00
-// src: GUESS 0x00b35f00 (confidence: low)
-extern "C" void __cdecl Object_UpdateFields_00b35f00(unsigned int n)
+// src: GUESS 0x00b35f00 (confidence: high)
+extern "C" void __cdecl AllocateUShortArray(unsigned int n)
 {
     Hldr0044 h;
     unsigned int tmp;
@@ -332,15 +332,15 @@ extern "C" void __cdecl Object_UpdateFields_00b35f00(unsigned int n)
         {
             tmp = 0;
             h.Init(&tmp);
-            h.m_iWordAt00 = (int)&DAT_010176f8;
-            FUN_00ec7894(&h, &DAT_01140ef8);
+            h.m_iWordAt00 = (int)&bad_alloc_std_vtable;
+            __CxxThrowException_00ec7894(&h, &g_kBadAllocThrowInfo);
         }
     }
 
     FormHeap_Allocate(n * 2);
 }
 
-struct FUN_00b31270
+struct ConstructEmptyIntVector_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -348,10 +348,10 @@ struct FUN_00b31270
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    FUN_00b31270();
-    ~FUN_00b31270();
+    ConstructEmptyIntVector_Class();
+    ~ConstructEmptyIntVector_Class();
 };
-struct FUN_00449fd0
+struct std_vector_float_std_allocator_float_View
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -359,20 +359,20 @@ struct FUN_00449fd0
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    FUN_00449fd0();
-    ~FUN_00449fd0();
+    std_vector_float_std_allocator_float_View();
+    ~std_vector_float_std_allocator_float_View();
 };
-struct FUN_00b37590
+struct ConstructBezierSpline_Class
 {
     float m_00;
     float m_04;
     float m_08;
-    FUN_00b31270 m_0c;
-    FUN_00b31270 m_24;
-    FUN_00449fd0 m_3c;
-    FUN_00b31270 m_54;
-    FUN_00b31270 m_6c;
-    FUN_00b37590();
+    ConstructEmptyIntVector_Class m_0c;
+    ConstructEmptyIntVector_Class m_24;
+    std_vector_float_std_allocator_float_View m_3c;
+    ConstructEmptyIntVector_Class m_54;
+    ConstructEmptyIntVector_Class m_6c;
+    ConstructBezierSpline_Class();
 };
 struct LocalScratch
 {
@@ -471,59 +471,59 @@ struct LocalScratch
     unsigned int unk170;
     unsigned int unk174;
 };
-FUN_00b31270::FUN_00b31270()
+ConstructEmptyIntVector_Class::ConstructEmptyIntVector_Class()
 {}
-FUN_00b31270::~FUN_00b31270()
+ConstructEmptyIntVector_Class::~ConstructEmptyIntVector_Class()
 {}
-FUN_00449fd0::FUN_00449fd0()
+std_vector_float_std_allocator_float_View::std_vector_float_std_allocator_float_View()
 {}
-FUN_00449fd0::~FUN_00449fd0()
+std_vector_float_std_allocator_float_View::~std_vector_float_std_allocator_float_View()
 {}
-struct FUN_00b3c660_cls
+struct AddSplinePoints_Class
 {
     float data[5];
     int count;
-    FUN_00b3c660_cls(int n);
-    ~FUN_00b3c660_cls();
-    FUN_00b3c660_cls ProcessEntries_00b3c660(FUN_00b3c660_cls* other);
+    AddSplinePoints_Class(int n);
+    ~AddSplinePoints_Class();
+    AddSplinePoints_Class AddSplinePoints(AddSplinePoints_Class* other);
 };
-struct FUN_00aa7830_cls
+struct ScalarDeletingDestructor_Class
 {
     float data[5];
     int count;
-    FUN_00aa7830_cls(int n);
-    ~FUN_00aa7830_cls();
+    ScalarDeletingDestructor_Class(int n);
+    ~ScalarDeletingDestructor_Class();
 };
-struct FUN_00b3c750_cls
+struct Subtract_Class
 {
     float data[5];
     int count;
-    FUN_00aa7830_cls __thiscall Subtract(const FUN_00b3c5a0_class* other);
+    ScalarDeletingDestructor_Class __thiscall Subtract(const ComputeRootOfSumSquares_Class* other);
 };
-struct FUN_00aa7830_holder
+struct IMemoryHeap_holder
 {
-    void FUN_00aa7830();
+    void IMemoryHeap_View();
 };
 struct ScaledVec6
 {
     float m_v[6];
     ScaledVec6(int n)
     {
-        FUN_00b3c4b0_class* p = reinterpret_cast<FUN_00b3c4b0_class*>(this);
-        p->UpdateState_00b3c4b0(n);
+        ResetSplinePoint_Class* p = reinterpret_cast<ResetSplinePoint_Class*>(this);
+        p->ResetSplinePoint(n);
     }
     ~ScaledVec6()
     {
-        reinterpret_cast<FUN_00aa7830_holder*>(this)->FUN_00aa7830();
+        reinterpret_cast<IMemoryHeap_holder*>(this)->IMemoryHeap_View();
     }
 };
-struct FUN_00b3c840_cls
+struct ScaleData_Class
 {
     float m_data[5];
     int m_uiItemCount;
     ScaledVec6 ScaleData(float scale);
 };
-// Stand-in for the game object behind FUN_00b3c930.
+// Stand-in for the game object behind CRegion::CRegion.
 //
 // The original is an /Od constructor:
 //   * it has an EH frame - the scope-state variable is the ExceptionState
@@ -533,7 +533,7 @@ struct FUN_00b3c840_cls
 //     sub-object at +0x18 (both through the same constructor),
 //   * it then calls one more member function on `this`.
 // The `this` home is at [ebp-0x10] and the saved fs:[0] at [ebp-0xc].
-struct FNV_00b3c930_Member
+struct CRegion_FNV_Member
 {
     float f00;
     float f04;
@@ -541,23 +541,23 @@ struct FNV_00b3c930_Member
     float f0c;
     float f10;
     int i14;
-    FNV_00b3c930_Member();
-    ~FNV_00b3c930_Member();
+    CRegion_FNV_Member();
+    ~CRegion_FNV_Member();
 };
-struct FUN_00b3c930_Obj
+struct CRegion
 {
-    FNV_00b3c930_Member m00;  // +0x00
-    FNV_00b3c930_Member m18;  // +0x18
-    void FNV_00b3cc30();
-    FUN_00b3c930_Obj();
-    ~FUN_00b3c930_Obj();
+    CRegion_FNV_Member m00;  // +0x00
+    CRegion_FNV_Member m18;  // +0x18
+    void ResetBoundsExtents();
+    CRegion();
+    ~CRegion();
 };
 struct SubB3
 {
     int unk[6];
     SubB3();
 };
-struct FUN_00b3cd60
+struct ConstructLeafInfo_Class
 {
     bool m_b00;
     float m_f04;
@@ -577,7 +577,7 @@ struct FUN_00b3cd60
     int m_i50;
     int m_i54;
 
-    FUN_00b3cd60();
+    ConstructLeafInfo_Class();
 };
 // ClearString : forwards to a string-like member stored at +0x14 and resets it.
 struct StringLike
@@ -591,7 +591,7 @@ struct StringLike
     int unk18;
     void __thiscall Clear(bool flag, unsigned int count);
 };
-struct FUN_00b3d800_cls
+struct ClearString_Class
 {
     int unk00;
     int unk04;
@@ -606,7 +606,7 @@ struct FUN_00b3d800_cls
 // The original reads a 32-bit offset from +0x00 of the object, a byte range
 // (base/end) out of the sub-structure at +0x04, and returns the 32-bit word
 // that lives at (base + offset).
-struct FNV_00b3efe0_Buffer
+struct GetElementAtOffset_FNV_Buffer
 {
     int unk00;
     int unk04;
@@ -614,18 +614,18 @@ struct FNV_00b3efe0_Buffer
     unsigned int unk0c;  // base address
     unsigned int unk10;  // end address
 };
-struct FNV_00b3efe0_Obj
+struct GetElementAtOffset_FNV_Obj
 {
     unsigned int unk00;  // current byte offset
-    FNV_00b3efe0_Buffer unk04;
+    GetElementAtOffset_FNV_Buffer unk04;
     unsigned int GetElementAtOffset();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_00b37880_class
+struct DestroyBezierSpline_Class_00b37880
 {
-    void __thiscall FUN_00b37880();
+    void __thiscall DestroyBezierSpline_Class();
 };
-struct FUN_00b3fdd0_class
+struct SIdvBranchInfo
 {
     int unk00;
     int unk04;
@@ -650,22 +650,22 @@ struct FUN_00b3fdd0_class
     int unk50;
     int unk54;
     int unk58;
-    FUN_00b37880_class* unk5c;
-    void __thiscall SIdvBranchInfo_SetFlexibilityScale(FUN_00b37880_class* pSpline);
+    DestroyBezierSpline_Class_00b37880* unk5c;
+    void __thiscall SIdvBranchInfo_SetFlexibilityScale(DestroyBezierSpline_Class_00b37880* pSpline);
 };
-extern int DAT_010173e8;
-struct FUN_00b3c3b0_Sub
+extern int logic_error_std_vtable;
+struct Initialize_Sub
 {
-    void __thiscall fopen_0044a730(int a, int b);
+    void __thiscall _Tidy_0044a730(int a, int b);
 };
-struct FUN_00b3c3b0_Class
+struct Initialize_Class
 {
     int* unk00;
     int unk04;
     int unk08;
-    FUN_00b3c3b0_Sub unk0c;
+    Initialize_Sub unk0c;
 
-    void __thiscall FUN_00ec79a1();
+    void __thiscall DestroyExceptionBase();
     void __thiscall Initialize();
 };
 struct PtrVector
@@ -675,7 +675,7 @@ struct PtrVector
     void** m_ppLast;   // +0x10
     void** m_ppEnd;    // +0x14
 
-    void*& EvaluateValue_00b31230(unsigned int uiPos);
+    void*& GetPointerElementAt(unsigned int uiPos);
 };
 
 template <class T> struct VecStandIn
@@ -695,7 +695,7 @@ template <class T> struct VecStandIn
     {
         if (size() <= _Pos)
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         return *(_Myfirst + _Pos);
     }
@@ -714,7 +714,7 @@ struct PointOwner
 };
 
 // @fnv 0x00b31020
-// src: COMMUNITY 0x00b31020
+// src: XBOX_DEBUG_PDB 0x00b31020
 // pdb: CIndexedGeometry::GetOrigVertexCoord | IndexedGeometry.obj | debug, upstream name already matches, high
 // pdb params: nVertexIndex
 float* PointOwner::CIndexedGeometry_GetOrigVertexCoord(int nVertexIndex)
@@ -832,7 +832,7 @@ struct B2EString
         B2ETraits::assign(_Myptr()[m_iElementCount = _Newsize], char());
     }
 // src: XBOX_PDB 0x0044a730
-    void fopen_0044a730(bool _Built = false, unsigned int _Newsize = 0)
+    void _Tidy_0044a730(bool _Built = false, unsigned int _Newsize = 0)
     {
         if (!_Built)
             ;
@@ -848,7 +848,7 @@ struct B2EString
     }
     ~B2EString()
     {
-        fopen_0044a730(true);
+        _Tidy_0044a730(true);
     }
 };
 struct B2ESub
@@ -888,8 +888,8 @@ struct LengthErrorB9718 : LengthErrorBaseB9718
     ~LengthErrorB9718() throw();
 };
 // @fnv 0x00b2e4a0
-// src: GUESS 0x00b2e4a0 (confidence: medium)
-void* __cdecl Object_AllocateElementStorage_00b2e4a0(unsigned int count)
+// src: GUESS 0x00b2e4a0 (confidence: high)
+void* __cdecl AllocateArrayOf84ByteItems(unsigned int count)
 {
     if (count <= 0)
     {
@@ -916,7 +916,7 @@ template <class T> struct B30Vec
     T& operator[](unsigned int _Pos)
     {
         if (_Pos >= (unsigned int)(_Mylast - _Myfirst))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return *(_Myfirst + _Pos);
     }
 };
@@ -928,7 +928,7 @@ struct B30Owner
     void CIndexedGeometry_DeleteLodStrip(unsigned short usLodLevel);
 };
 // @fnv 0x00b30c80
-// src: COMMUNITY 0x00b30c80
+// src: XBOX_RETAIL_PDB 0x00b30c80
 // pdb: CIndexedGeometry::DeleteLodStrip | IndexedGeometry.obj | retail, upstream name already matches, high
 // pdb params: usLodLevel
 // pdb locals: i
@@ -942,12 +942,12 @@ void B30Owner::CIndexedGeometry_DeleteLodStrip(unsigned short usLodLevel)
     for (p = 0; p < CIndexedGeometry_GetNumStrips(usLodLevel); p++)
     {
         a = m_kLists[usLodLevel][p];
-        FormHeapFreeAndLog_00401030(a);
+        TESFile_FreeDecompressedBuffer(a);
         m_kLists[usLodLevel][p] = 0;
     }
 }
 
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 struct ScalarTag
 {
 };
@@ -1031,7 +1031,7 @@ struct Value : ValueBase
     static void destroy_scalar(int* first, int* last, Alloc<int>& al, ScalarTag)
     {}
 // src: GUESS 0x00b17f50 (confidence: low)
-    void UpdateState_00b17f50()
+    void Tidy()
     {
         if (unk0c)
         {
@@ -1044,7 +1044,7 @@ struct Value : ValueBase
     }
     ~Value()
     {
-        UpdateState_00b17f50();
+        Tidy();
     }
 };
 struct ObjFields
@@ -1082,22 +1082,22 @@ struct ConstIter : Ranit
     __forceinline ConstIter(Value* p, ObjFields* c)
     {
         if (!c || c->unk0c > p || p > c->unk10)
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         set(c);
         unk04 = p;
     }
     bool equal(const ConstIter& b) const
     {
         if (!unk00 || unk00 != b.unk00)
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return unk04 == b.unk04;
     }
 // src: GUESS 0x00b16830 (confidence: medium)
-    bool AreValuesEqual_00b16830(const ConstIter& b) const
+    bool Compare_00b16830(const ConstIter& b) const
     {
         return !equal(b);
     }
-    ConstIter& UpdateState_00b16890(int n);
+    ConstIter& AdvanceInsertIterator(int n);
 };
 struct Iter : ConstIter
 {
@@ -1105,7 +1105,7 @@ struct Iter : ConstIter
     {}
     __forceinline Iter& operator+=(int n)
     {
-        ((ConstIter*)this)->UpdateState_00b16890(n);
+        ((ConstIter*)this)->AdvanceInsertIterator(n);
         return *this;
     }
     __forceinline Iter operator+(int n) const
@@ -1158,7 +1158,7 @@ struct Obj : ObjFields
     void fill(Value*, Value*, const Value&);
     void move_backward(Value*, Value*, Value*);
 // src: GUESS 0x00b34450 (confidence: low)
-    void UpdateState_00b34450(ConstIter where, unsigned count, const Value& val)
+    void InsertFillNestedVectors(ConstIter where, unsigned count, const Value& val)
     {
         unsigned cap = capacity();
         if (count == 0)
@@ -1236,17 +1236,17 @@ struct Obj : ObjFields
     }
     bool iter_ne(const Iter& a, const Iter& b)
     {
-        return a.AreValuesEqual_00b16830(b);
+        return a.Compare_00b16830(b);
     }
     __forceinline bool iter_lt(const Iter& a, const Iter& b)
     {
         if (a.unk00 != b.unk00)
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return a.unk04 < b.unk04;
     }
     void orphan_range(Value*, Value*);
 // src: GUESS 0x00b33030 (confidence: low)
-    Iter UpdateState_00b33030(ConstIter first_arg, ConstIter last_arg)
+    Iter EraseElementRange(ConstIter first_arg, ConstIter last_arg)
     {
         Iter first = make_iter(first_arg);
         Iter last = make_iter(last_arg);
@@ -1260,16 +1260,16 @@ struct Obj : ObjFields
         }
         return first;
     }
-    void ProcessState_00b32de0(unsigned n, Value val);
+    void resize_00b32de0(unsigned n, Value val);
 };
 // @fnv 0x00b32de0
 // src: GUESS 0x00b32de0 (confidence: low)
-void Obj::ProcessState_00b32de0(unsigned n, Value val)
+void Obj::resize_00b32de0(unsigned n, Value val)
 {
     if (size() < n)
-        UpdateState_00b34450(end(), n - size(), val);
+        InsertFillNestedVectors(end(), n - size(), val);
     else if (n < size())
-        UpdateState_00b33030(begin() + n, end());
+        EraseElementRange(begin() + n, end());
 }
 
 struct CheckedIntSequence;
@@ -1294,7 +1294,7 @@ struct ConstIterator342 : IteratorOwner342
     {
         return owner ? owner->GetContainer() : 0;
     }
-    ConstIterator342& ProcessAndReturnValue_00ac1000(int offset);
+    ConstIterator342& AdvanceCheckedIteratorTenth(int offset);
     ConstIterator342(int*, const CheckedIntSequence*);
     bool IsContainerSet() const
     {
@@ -1307,7 +1307,7 @@ struct ConstIterator342 : IteratorOwner342
     int operator-(const ConstIterator342& other) const
     {
         if (!IsContainerSet() || !SameContainer(other))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return pointer - other.pointer;
     }
 };
@@ -1317,7 +1317,7 @@ struct Iterator342 : ConstIterator342
     {}
     Iterator342& operator+=(int offset)
     {
-        ConstIterator342::ProcessAndReturnValue_00ac1000(offset);
+        ConstIterator342::AdvanceCheckedIteratorTenth(offset);
         return *this;
     }
     Iterator342 operator+(int offset) const
@@ -1342,37 +1342,37 @@ struct CheckedIntSequence
     {
         return Iterator342(first, this);
     }
-    void InsertFilledElements_00abc320(ConstIterator342 where, unsigned int count, const int& value);
-    Iterator342 ProcessAndReturnValue_00b33240(ConstIterator342 where, const int& value);
+    void InsertFilledElements(ConstIterator342 where, unsigned int count, const int& value);
+    Iterator342 InsertOneDword(ConstIterator342 where, const int& value);
 };
 inline ConstIterator342::ConstIterator342(int* value, const CheckedIntSequence* vector)
 {
     if (!vector || vector->first > value || value > vector->last)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     owner = vector->owner;
     pointer = value;
 }
 // src: GUESS 0x00ac1000 (confidence: low)
-inline ConstIterator342& ConstIterator342::ProcessAndReturnValue_00ac1000(int offset)
+inline ConstIterator342& ConstIterator342::AdvanceCheckedIteratorTenth(int offset)
 {
     if (!IsContainerSet())
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     if (!(pointer + offset <= GetContainer()->last && pointer + offset >= GetContainer()->first))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     pointer += offset;
     return *this;
 }
 // @fnv 0x00b33240
-// src: GUESS 0x00b33240 (confidence: low)
-Iterator342 CheckedIntSequence::ProcessAndReturnValue_00b33240(ConstIterator342 where, const int& value)
+// src: GUESS 0x00b33240 (confidence: medium)
+Iterator342 CheckedIntSequence::InsertOneDword(ConstIterator342 where, const int& value)
 {
     unsigned int offset = Size() == 0 ? 0 : where - Begin();
-    InsertFilledElements_00abc320(where, 1, value);
+    InsertFilledElements(where, 1, value);
     return Begin() + offset;
 }
 
-namespace fnv_00b337f0 {
-unsigned int __cdecl FUN_00ec7c56();
+namespace fnv_resize_00b337f0 {
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 struct ScalarTag
 {
 };
@@ -1416,7 +1416,7 @@ template <class T> struct ConstIter : RanIter<T>
     ConstIter(T* p, const ContainerBase* owner)
     {
         if (owner == 0 || ((ShortVec<T>*)owner)->first > p || p > ((ShortVec<T>*)owner)->last)
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         this->setContainer(owner);
         ptr = p;
     }
@@ -1431,14 +1431,14 @@ template <class T> struct ConstIter : RanIter<T>
     bool operator==(const ConstIter& rhs) const
     {
         if (!(hasContainer() && sameContainer(rhs)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return ptr == rhs.ptr;
     }
     bool operator!=(const ConstIter& rhs) const
     {
         return !(*this == rhs);
     }
-    ConstIter& __thiscall UpdateState_00b359d0(int offset);
+    ConstIter& __thiscall OffsetUShortIterator(int offset);
 };
 template <class T> struct VecIter : ConstIter<T>
 {
@@ -1446,7 +1446,7 @@ template <class T> struct VecIter : ConstIter<T>
     {}
     VecIter& operator+=(int offset)
     {
-        ConstIter<T>::UpdateState_00b359d0(offset);
+        ConstIter<T>::OffsetUShortIterator(offset);
         return *this;
     }
     VecIter operator+(int offset) const
@@ -1495,7 +1495,7 @@ template <class T> struct ShortVec : ContainerBase
     void moveBackward(T* a, T* b, T* c);
     void tooLong();
 // src: GUESS 0x00b34e10 (confidence: low)
-    void __thiscall UpdateState_00b34e10(ConstIter<T> where, unsigned int count, const T& val)
+    void __thiscall InsertFillUShorts(ConstIter<T> where, unsigned int count, const T& val)
     {
         unsigned int cap = capacity();
         if (count == 0)
@@ -1568,7 +1568,7 @@ template <class T> struct ShortVec : ContainerBase
     }
     T* copy(T* a, T* b, T* c);
 // src: GUESS 0x00b33af0 (confidence: low)
-    VecIter<T> __thiscall UpdateState_00b33af0(ConstIter<T> a, ConstIter<T> b)
+    VecIter<T> __thiscall erase_00b33af0(ConstIter<T> a, ConstIter<T> b)
     {
         ConstIter<T> firstArgument = a;
         T* firstPointer = firstArgument.ptr;
@@ -1591,19 +1591,19 @@ template <class T> struct ShortVec : ContainerBase
     }
 
 // @fnv 0x00b337f0
-// src: GUESS 0x00b337f0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00b337f0
 // pdb: std::vector<unsigned short,std::allocator<unsigned short> >::resize | IndexedGeometry.obj | retail, call graph, medium
 // pdb params: _Newsize
-    void ProcessState_00b337f0(unsigned int newSize, T val)
+    void std_vector_unsigned_short_std_allocator_unsigned_short_resize(unsigned int newSize, T val)
     {
         if (size() < newSize)
-            UpdateState_00b34e10(end(), newSize - size(), val);
+            InsertFillUShorts(end(), newSize - size(), val);
         else if (newSize < size())
-            UpdateState_00b33af0(begin() + newSize, end());
+            erase_00b33af0(begin() + newSize, end());
     }
 };
-template void ShortVec<unsigned short>::ProcessState_00b337f0(unsigned int, unsigned short);
-}  // namespace fnv_00b337f0
+template void ShortVec<unsigned short>::std_vector_unsigned_short_std_allocator_unsigned_short_resize(unsigned int, unsigned short);
+}  // namespace fnv_resize_00b337f0
 
 // Genuine VC9 secure iterator/auxiliary-container accessors. No scalar
 // uninitialized-read tricks from the historical near match are retained.
@@ -1642,22 +1642,22 @@ struct IteratorBase445
 struct Iterator445 : IteratorBase445
 {
     const unsigned short* pointer;
-    Iterator445& UpdateState_00b359d0(int offset);
+    Iterator445& OffsetUShortIterator(int offset);
 };
 // @fnv 0x00b359d0
-// src: GUESS 0x00b359d0 (confidence: low)
-Iterator445& Iterator445::UpdateState_00b359d0(int offset)
+// src: GUESS 0x00b359d0 (confidence: high)
+Iterator445& Iterator445::OffsetUShortIterator(int offset)
 {
     if (!IsContainerSet())
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     if (!(pointer + offset <= static_cast<const CheckedUShortSequenceBounds*>(GetContainer())->last &&
           pointer + offset >= static_cast<const CheckedUShortSequenceBounds*>(GetContainer())->first))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     pointer += offset;
     return *this;
 }
 
-struct FUN_00b3ff20_Base
+struct SIdvBranchInfo_Base
 {
     int f00;
     int f04;
@@ -1687,23 +1687,23 @@ struct FUN_00b3ff20_Base
     int f64;
 };
 
-class FUN_00b37880
+class DestroyBezierSpline_Class
 {
   public:
-    ~FUN_00b37880();
+    ~DestroyBezierSpline_Class();
 };
 
-struct FUN_00b3ff20_Class : public FUN_00b3ff20_Base
+struct SIdvBranchInfo_View : public SIdvBranchInfo_Base
 {
-    FUN_00b37880* unk68;
-    void SIdvBranchInfo_SetRadiusScale(FUN_00b37880* pSpline);
+    DestroyBezierSpline_Class* unk68;
+    void SIdvBranchInfo_SetRadiusScale(DestroyBezierSpline_Class* pSpline);
 };
 
 // @fnv 0x00b3ff20
 // src: XBOX_DEBUG_PDB 0x00b3ff20
 // pdb: SIdvBranchInfo::SetRadiusScale | BranchInfo.obj | debug, call graph, high
 // pdb params: pSpline
-void FUN_00b3ff20_Class::SIdvBranchInfo_SetRadiusScale(FUN_00b37880* pSpline)
+void SIdvBranchInfo_View::SIdvBranchInfo_SetRadiusScale(DestroyBezierSpline_Class* pSpline)
 {
     if (this->unk68 != pSpline)
     {
@@ -1781,7 +1781,7 @@ struct PointVector
             if (!(i < self->size()))
             {
                 {
-                    FUN_00ec7c56();
+                    InvalidParameterNoInfoS_00ec7c56();
                 }
             }
         }
@@ -1821,7 +1821,7 @@ struct GroupBuilder
     void CLeafGeometry_InitLods(unsigned short usNumLeafLods, PointVector* pvLeafLods);
 };
 // @fnv 0x00b29380
-// src: COMMUNITY 0x00b29380
+// src: XBOX_RETAIL_PDB 0x00b29380
 // pdb: CLeafGeometry::InitLods | LeafGeometry.obj | retail, upstream name already matches, high
 // pdb params: usNumLeafLods, pvLeafLods
 // pdb locals: usLod, pLod, j, i, nStartingMatrix, ucGroup, nMatrixSpan
@@ -1949,18 +1949,18 @@ class FnvVecIter
     {
         return m_pAux ? m_pAux->GetCont() : 0;
     }
-    unsigned int EvaluateValue_00b2ab50();
+    unsigned int DereferenceCheckedIterator();
 };
 
 // @fnv 0x00b2ab50
-// src: GUESS 0x00b2ab50 (confidence: low)
+// src: GUESS 0x00b2ab50 (confidence: medium)
 // pdb: std::vector<CBillboardLeaf *,std::allocator<CBillboardLeaf *> >::begin | LightingEngine.obj | debug, object-file run extension, low
-unsigned int FnvVecIter::EvaluateValue_00b2ab50()
+unsigned int FnvVecIter::DereferenceCheckedIterator()
 {
     if (!(IsContainerSet()))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     if (!(m_uiEdgeIndex < ((FnvCont*)GetMyCont())->m_iElementCount))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     return m_uiEdgeIndex;
 }
 
@@ -2004,16 +2004,16 @@ struct CheckedPointerSequenceStorage : public ContainerBaseAuxB9F1
     ElemB9F1* _Mylast;
     ElemB9F1* _Myend;
 };
-class FUN_00b2abc0_It : public IteratorBaseAuxB9F1
+class IncrementLeafIterator_It : public IteratorBaseAuxB9F1
 {
   public:
-    FUN_00b2abc0_It& ProcessAndReturnValue_00b2abc0();
+    IncrementLeafIterator_It& IncrementLeafIterator();
     ElemB9F1* _Myptr;
 };
 
 // @fnv 0x00b2abc0
-// src: GUESS 0x00b2abc0 (confidence: low)
-FUN_00b2abc0_It& FUN_00b2abc0_It::ProcessAndReturnValue_00b2abc0()
+// src: GUESS 0x00b2abc0 (confidence: medium)
+IncrementLeafIterator_It& IncrementLeafIterator_It::IncrementLeafIterator()
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoC2();
@@ -2023,10 +2023,10 @@ FUN_00b2abc0_It& FUN_00b2abc0_It::ProcessAndReturnValue_00b2abc0()
     return *this;
 }
 
-namespace fnv_00b2df90 {
+namespace fnv_ClearAllElements {
 namespace vecb2d {
-void FUN_00ec7c56();
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+void InvalidParameterNoInfoS_00ec7c56();
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct VcSecureTag
 {
 };
@@ -2034,7 +2034,7 @@ struct VcStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static void assign(char& _Left, const char& _Right)
@@ -2169,7 +2169,7 @@ struct VcConstIterator : VcIterBase
     int operator-(const VcConstIterator& _Right) const
     {
         if (!(this->_Has_container() && this->_Same_container(_Right)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - _Right._Myptr;
     }
 };
@@ -2241,7 +2241,7 @@ inline VcElem* VcCopyOpt(VcElem* _First, VcElem* _Last, VcElem* _Dest, VcRandomT
     return _Result;
 }
 // src: GUESS 0x00b2e3f0 (confidence: low)
-template <class _InIt, class _OutIt> inline _OutIt Runtime_EvaluateValue_00b2e3f0(_InIt _First, _InIt _Last, _OutIt _Dest)
+template <class _InIt, class _OutIt> inline _OutIt CopyRecordRangeForward(_InIt _First, _InIt _Last, _OutIt _Dest)
 {
     return VcCopyOpt(VcCheckedBase(_First), VcCheckedBase(_Last), _Dest, VcIterRandom(_First, _Dest),
                      VcPtrCatC(_First, _Dest), VcRangeCheckedTag());
@@ -2298,7 +2298,7 @@ struct VcVector : VcContainer
         VcIterator _Last = _Make_iter(_Last_arg);
         if (_First != _Last)
         {
-            VcElem* _Ptr = Runtime_EvaluateValue_00b2e3f0(_Last._Myptr, _Mylast, _First._Myptr);
+            VcElem* _Ptr = CopyRecordRangeForward(_Last._Myptr, _Mylast, _First._Myptr);
             _Destroy(_Ptr, _Mylast);
             _Mylast = _Ptr;
         }
@@ -2309,17 +2309,17 @@ struct VcVector : VcContainer
 inline VcConstIterator::VcConstIterator(VcElem* _Ptr, const VcContainer* _Pvector)
 {
     if (!(_Pvector != 0 && ((VcVector*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((VcVector*)_Pvector)->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     this->_Set_container(_Pvector);
     _Myptr = _Ptr;
 }
 inline VcConstIterator& VcConstIterator::operator+=(int _Off)
 {
     if (!this->_Has_container())
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     if (!(_Myptr + _Off <= ((VcVector*)this->_Getmycont())->_Mylast &&
           _Myptr + _Off >= ((VcVector*)this->_Getmycont())->_Myfirst))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myptr += _Off;
     return *this;
 }
@@ -2332,7 +2332,7 @@ void VcVector::ClearAllElements()
 {
     erase(begin(), end());
 }
-}  // namespace fnv_00b2df90
+}  // namespace fnv_ClearAllElements
 
 void __cdecl InvalidParameterNoInfoXC1000();
 struct ContainerBaseAuxXC1000
@@ -2373,16 +2373,16 @@ struct VectorXC1000 : public ContainerBaseAuxXC1000
     ElemXC1000* _Mylast;
     ElemXC1000* _Myend;
 };
-class FUN_00b2e330_It : public IteratorBaseAuxXC1000
+class OffsetConstIterator_It : public IteratorBaseAuxXC1000
 {
   public:
-    FUN_00b2e330_It& UpdateState_00b2e330(int _Off);
+    OffsetConstIterator_It& OffsetConstIterator(int _Off);
     ElemXC1000* _Myptr;
 };
 
 // @fnv 0x00b2e330
-// src: GUESS 0x00b2e330 (confidence: low)
-FUN_00b2e330_It& FUN_00b2e330_It::UpdateState_00b2e330(int _Off)
+// src: GUESS 0x00b2e330 (confidence: high)
+OffsetConstIterator_It& OffsetConstIterator_It::OffsetConstIterator(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoXC1000();
@@ -2395,10 +2395,10 @@ FUN_00b2e330_It& FUN_00b2e330_It::UpdateState_00b2e330(int _Off)
 
 // Supplied other-agent string helper model reused with credit; new record copy below.
 namespace record_model {
-extern const unsigned int DAT_010173f0;
+extern const unsigned int npos_010173f0_2;
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -2406,12 +2406,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -2527,7 +2527,7 @@ struct BxString : public BxStringVal
     }
     BxString& assign(const BxString& other)
     {
-        return AssignSubstring(other, 0, DAT_010173f0);
+        return AssignSubstring(other, 0, npos_010173f0_2);
     }
     BxString& operator=(const BxString& other)
     {
@@ -2731,7 +2731,7 @@ struct BxLengthError : public BxLogicError
     {}
 };
 
-struct FUN_00b2e680
+struct CopyConstructLeafInfo_Class
 {
     unsigned char flag;
     NiPoint3 position;
@@ -2741,7 +2741,7 @@ struct FUN_00b2e680
 };
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 2742
-typedef char FUN_00b2e680SizeCheck[(sizeof(FUN_00b2e680) == 0x54) ? 1 : -1];
+typedef char CopyConstructLeafInfoSizeCheck[(sizeof(CopyConstructLeafInfo_Class) == 0x54) ? 1 : -1];
 #endif
 #line 2743
 struct CheckedRange
@@ -2776,17 +2776,17 @@ template <class I, class O, class C> inline O copyLoop(I _First, I _Last, O _Des
 }
 }
 // @fnv 0x00b2e500
-// src: GUESS 0x00b2e500 (confidence: low)
-record_model::FUN_00b2e680* __cdecl Object_ProcessAndReturnValue_00b2e500(record_model::FUN_00b2e680* _First, record_model::FUN_00b2e680* _Last,
-                                                 record_model::FUN_00b2e680* _Dest)
+// src: GUESS 0x00b2e500 (confidence: high)
+record_model::CopyConstructLeafInfo_Class* __cdecl CopyRecordRangeReturnEnd(record_model::CopyConstructLeafInfo_Class* _First, record_model::CopyConstructLeafInfo_Class* _Last,
+                                                 record_model::CopyConstructLeafInfo_Class* _Dest)
 {
-    record_model::FUN_00b2e680* _Result = _Dest + (_Last - _First);
+    record_model::CopyConstructLeafInfo_Class* _Result = _Dest + (_Last - _First);
     record_model::copyLoop(_First, _Last, record_model::base(_Dest), record_model::ForwardCategory(),
                            record_model::NonScalar(), record_model::CheckedRange());
     return _Result;
 }
 
-void FormHeapFreeAndLog_00401030(void* p);
+void TESFile_FreeDecompressedBuffer(void* p);
 inline void* operator new(unsigned int, void* p)
 {
     return p;
@@ -2796,37 +2796,37 @@ inline void operator delete(void*, void*)
 struct StrY
 {
     char b[0x1c];
-    void fopen_0044a730(bool b, unsigned n);
+    void _Tidy_0044a730(bool b, unsigned n);
 };
-struct FUN_00b2e740
+struct ConstructNamedPointSetCopy_Class
 {
     char a[0x14];
     StrY s;
     char b[0x24];
-    FUN_00b2e740(const FUN_00b2e740& o);
+    ConstructNamedPointSetCopy_Class(const ConstructNamedPointSetCopy_Class& o);
 };
-inline void Del(FUN_00b2e740* p, unsigned int f)
+inline void Del(ConstructNamedPointSetCopy_Class* p, unsigned int f)
 {
     StrY* q = &p->s;
-    q->fopen_0044a730(true, 0);
+    q->_Tidy_0044a730(true, 0);
     if (f & 1)
-        FormHeapFreeAndLog_00401030(p);
+        TESFile_FreeDecompressedBuffer(p);
 }
 inline void DeadX()
 {
     int x[11];
 }
-inline void Construct(FUN_00b2e740* p, const FUN_00b2e740& v)
+inline void Construct(ConstructNamedPointSetCopy_Class* p, const ConstructNamedPointSetCopy_Class& v)
 {
     void* vp = p;
-    ::new (vp) FUN_00b2e740(v);
+    ::new (vp) ConstructNamedPointSetCopy_Class(v);
     DeadX();
 }
 // @fnv 0x00b2e570
-// src: GUESS 0x00b2e570 (confidence: low)
-FUN_00b2e740* Runtime_ProcessEntries_00b2e570(FUN_00b2e740* first, FUN_00b2e740* last, FUN_00b2e740* dest)
+// src: GUESS 0x00b2e570 (confidence: high)
+ConstructNamedPointSetCopy_Class* UninitializedCopyRecords(ConstructNamedPointSetCopy_Class* first, ConstructNamedPointSetCopy_Class* last, ConstructNamedPointSetCopy_Class* dest)
 {
-    FUN_00b2e740* next = dest;
+    ConstructNamedPointSetCopy_Class* next = dest;
     try
     {
         for (; first != last; ++dest, ++first)
@@ -2841,9 +2841,9 @@ FUN_00b2e740* Runtime_ProcessEntries_00b2e570(FUN_00b2e740* first, FUN_00b2e740*
     return dest;
 }
 
-namespace fnv_00b30f80 {
+namespace fnv_GetVertexCoord {
 namespace ptb30 {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 struct PtVector
 {
     int unk00;
@@ -2860,7 +2860,7 @@ struct PtVector
     {
         if (!(_Pos < size()))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         return *(_Myfirst + _Pos);
     }
@@ -2908,14 +2908,14 @@ struct PtOwner
 using namespace ptb30;
 
 // @fnv 0x00b30f80
-// src: COMMUNITY 0x00b30f80
+// src: XBOX_DEBUG_PDB 0x00b30f80
 // pdb: CIndexedGeometry::GetVertexCoord | IndexedGeometry.obj | debug, upstream name already matches, high
 // pdb params: nVertexIndex
 float* PtOwner::CIndexedGeometry_GetVertexCoord(int nVertexIndex)
 {
     return &kPoints[0] + nVertexIndex * 3;
 }
-}  // namespace fnv_00b30f80
+}  // namespace fnv_GetVertexCoord
 
 namespace vecdb314 {
 struct VdNonscalarTag
@@ -3033,21 +3033,22 @@ struct VdElemV : public VdVector<unsigned short>
 {
 };
 }
-struct FUN_00b31480 : public VdVectorImpl<VdElemV>
+struct DestroyElementVector_Class : public VdVectorImpl<VdElemV>
 {
-    ~FUN_00b31480();
+    ~DestroyElementVector_Class();
 };
 
 // @fnv 0x00b31480
-FUN_00b31480::~FUN_00b31480()
+// src: GUESS 0x00b31480 (confidence: medium)
+DestroyElementVector_Class::~DestroyElementVector_Class()
 {
     _Tidy();
 }
 
-namespace fnv_00b319e0 {
+namespace fnv_clear {
 namespace vecb319 {
-void FUN_00ec7c56();
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+void InvalidParameterNoInfoS_00ec7c56();
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 
 struct VdNonscalarTag
 {
@@ -3134,7 +3135,7 @@ template <class T> struct VdVector : VdAuxBase
         _Myend = 0;
     }
 };
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct VsSecureTag
 {
 };
@@ -3142,7 +3143,7 @@ struct VsStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static void assign(char& _Left, const char& _Right)
@@ -3263,7 +3264,7 @@ struct VcConstIterator : VcIterBase
     int operator-(const VcConstIterator& _Right) const
     {
         if (!(this->_Has_container() && this->_Same_container(_Right)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - _Right._Myptr;
     }
 };
@@ -3335,7 +3336,7 @@ inline VcElem* VcCopyOpt(VcElem* _First, VcElem* _Last, VcElem* _Dest, VcRandomT
     return _Result;
 }
 // src: GUESS 0x00b35a90 (confidence: low)
-template <class _InIt, class _OutIt> inline _OutIt Runtime_EvaluateValue_00b35a90(_InIt _First, _InIt _Last, _OutIt _Dest)
+template <class _InIt, class _OutIt> inline _OutIt CopyUShortVectorsForward(_InIt _First, _InIt _Last, _OutIt _Dest)
 {
     return VcCopyOpt(VcCheckedBase(_First), VcCheckedBase(_Last), _Dest, VcIterRandom(_First, _Dest),
                      VcPtrCatC(_First, _Dest), VcRangeCheckedTag());
@@ -3392,7 +3393,7 @@ struct VcVector : VcContainer
         VcIterator _Last = _Make_iter(_Last_arg);
         if (_First != _Last)
         {
-            VcElem* _Ptr = Runtime_EvaluateValue_00b35a90(_Last._Myptr, _Mylast, _First._Myptr);
+            VcElem* _Ptr = CopyUShortVectorsForward(_Last._Myptr, _Mylast, _First._Myptr);
             _Destroy(_Ptr, _Mylast);
             _Mylast = _Ptr;
         }
@@ -3403,17 +3404,17 @@ struct VcVector : VcContainer
 inline VcConstIterator::VcConstIterator(VcElem* _Ptr, const VcContainer* _Pvector)
 {
     if (!(_Pvector != 0 && ((VcVector*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((VcVector*)_Pvector)->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     this->_Set_container(_Pvector);
     _Myptr = _Ptr;
 }
 inline VcConstIterator& VcConstIterator::operator+=(int _Off)
 {
     if (!this->_Has_container())
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     if (!(_Myptr + _Off <= ((VcVector*)this->_Getmycont())->_Mylast &&
           _Myptr + _Off >= ((VcVector*)this->_Getmycont())->_Myfirst))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myptr += _Off;
     return *this;
 }
@@ -3421,15 +3422,15 @@ inline VcConstIterator& VcConstIterator::operator+=(int _Off)
 using namespace vecb319;
 
 // @fnv 0x00b319e0
-// src: COMMUNITY 0x00b319e0
+// src: XBOX_DEBUG_PDB 0x00b319e0
 // pdb: std::vector<std::vector<unsigned short,std::allocator<unsigned short> >,std::allocator<std::vector<unsigned short,std::allocator<unsigned short> > > >::clear | IndexedGeometry.obj | debug, call graph, medium
 void VcVector::m_vStripLengths_clear()
 {
     erase(begin(), end());
 }
-}  // namespace fnv_00b319e0
+}  // namespace fnv_clear
 
-void __cdecl FormHeapFreeAndLog_00401030(void* p);
+void __cdecl TESFile_FreeDecompressedBuffer(void* p);
 
 struct BufferPtr
 {
@@ -3437,22 +3438,23 @@ struct BufferPtr
     __forceinline ~BufferPtr()
     {
         void* pData = m_pData;
-        FormHeapFreeAndLog_00401030(pData);
+        TESFile_FreeDecompressedBuffer(pData);
     }
 };
 
-struct FUN_00b31c00
+struct DestroyStripsVector_Class
 {
     BufferPtr m_buf;
-    void ReleaseStorage_00b331c0();
-    ~FUN_00b31c00();
+    void ReleaseStripVector();
+    ~DestroyStripsVector_Class();
 };
 
 // @fnv 0x00b31c00
-FUN_00b31c00::~FUN_00b31c00()
+// src: GUESS 0x00b31c00 (confidence: low)
+DestroyStripsVector_Class::~DestroyStripsVector_Class()
 {
     int aiUnused[14];
-    ReleaseStorage_00b331c0();
+    ReleaseStripVector();
 }
 
 inline void DA()
@@ -3533,34 +3535,34 @@ struct PbContainer
         Unchecked_uninitialized_fill_n(p, n, v, al);
         return p + n;
     }
-    PbIterator ProcessAndReturnValue_00b33240(PbCIterator where, const T& v);
-    void UpdateState_00b32210(const T& v);
+    PbIterator InsertOneDword(PbCIterator where, const T& v);
+    void PushBackDword(const T& v);
 };
 inline PbCIterator::PbCIterator(T* p, const PbContainer* c)
 {
     owner = 0;
     if (c == 0 || c->first > p || p > c->last)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     owner = c->owner;
     position = p;
 }
 // @fnv 0x00b32210
-// src: GUESS 0x00b32210 (confidence: low)
+// src: GUESS 0x00b32210 (confidence: high)
 // pdb: std::vector<unsigned long,std::allocator<unsigned long> >::push_back | IndexedGeometry.obj | debug, object-file run extension, low
 // pdb params: _Val
 // pdb locals: _Idx
-void PbContainer::UpdateState_00b32210(const T& v)
+void PbContainer::PushBackDword(const T& v)
 {
     if (size() < capacity())
     {
         last = _Ufill(last, 1, v);
     }
     else
-        ProcessAndReturnValue_00b33240(end(), v);
+        InsertOneDword(end(), v);
     DC();
 }
 
-namespace fnv_00b32410 {
+namespace fnv_PushBackUShort {
 inline void DA()
 {
     int a[8];
@@ -3639,32 +3641,32 @@ struct PbContainer
         Unchecked_uninitialized_fill_n(p, n, v, al);
         return p + n;
     }
-    PbIterator UpdateState_00b339d0(PbCIterator where, const T& v);
-    void UpdateState_00b32410(const T& v);
+    PbIterator InsertOneUShort(PbCIterator where, const T& v);
+    void PushBackUShort(const T& v);
 };
 inline PbCIterator::PbCIterator(T* p, const PbContainer* c)
 {
     owner = 0;
     if (c == 0 || c->first > p || p > c->last)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     owner = c->owner;
     position = p;
 }
 // @fnv 0x00b32410
-// src: GUESS 0x00b32410 (confidence: low)
+// src: GUESS 0x00b32410 (confidence: high)
 // pdb: std::vector<unsigned short *,std::allocator<unsigned short *> >::resize | IndexedGeometry.obj | debug, object-file run extension, low
 // pdb params: _Newsize
-void PbContainer::UpdateState_00b32410(const T& v)
+void PbContainer::PushBackUShort(const T& v)
 {
     if (size() < capacity())
     {
         last = _Ufill(last, 1, v);
     }
     else
-        UpdateState_00b339d0(end(), v);
+        InsertOneUShort(end(), v);
     DC();
 }
-}  // namespace fnv_00b32410
+}  // namespace fnv_PushBackUShort
 
 struct input_iterator_tagS
 {
@@ -4003,25 +4005,25 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
     pointer _Mylast;
     pointer _Myend;
 };
-class FUN_00b32540_Vector : public vectorS<int>
+class clear_Vector : public vectorS<int>
 {
   public:
-    void ProcessState_00b32540();
+    void clear_00b32540();
 };
 
 // @fnv 0x00b32540
 // src: GUESS 0x00b32540 (confidence: low)
 // pdb: std::vector<unsigned short *,std::allocator<unsigned short *> >::operator[] | IndexedGeometry.obj | debug, object-file run extension, low
 // pdb params: _Pos
-void FUN_00b32540_Vector::ProcessState_00b32540()
+void clear_Vector::clear_00b32540()
 {
     erase(begin(), end());
 }
 
-namespace fnv_00b32880 {
+namespace fnv_resize {
 inline void FreeQ(void* p)
 {
-    FormHeapFreeAndLog_00401030(p);
+    TESFile_FreeDecompressedBuffer(p);
 }
 struct VB2Q
 {
@@ -4054,7 +4056,7 @@ struct ResizeCIterator
     ResizeCIterator()
     {}
     ResizeCIterator(T* p, const ResizeContainer* c);
-    ResizeCIterator& __thiscall UpdateState_00b16890(unsigned int count);
+    ResizeCIterator& __thiscall AdvanceInsertIterator(unsigned int count);
 };
 struct ResizeIterator : ResizeCIterator
 {
@@ -4064,7 +4066,7 @@ struct ResizeIterator : ResizeCIterator
     {}
     ResizeIterator& operator+=(unsigned int n)
     {
-        (*(ResizeCIterator*)this).UpdateState_00b16890(n);
+        (*(ResizeCIterator*)this).AdvanceInsertIterator(n);
         return *this;
     }
     ResizeIterator operator+(unsigned int n) const
@@ -4093,15 +4095,15 @@ struct ResizeContainer
     {
         return ResizeIterator(last, this);
     }
-    void UpdateState_00b33bd0(ResizeCIterator where, unsigned int count, const T& value);
-    ResizeIterator UpdateState_00b32ad0(ResizeCIterator first, ResizeCIterator last);
-    void ProcessState_00b32880(unsigned int count, T value);
+    void InsertFillVectors(ResizeCIterator where, unsigned int count, const T& value);
+    ResizeIterator erase_00b32ad0(ResizeCIterator first, ResizeCIterator last);
+    void resize_00b32880(unsigned int count, T value);
 };
 inline ResizeCIterator::ResizeCIterator(T* p, const ResizeContainer* c)
 {
     owner = 0;
     if (c == 0 || c->first > p || p > c->last)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     owner = c->owner;
     position = p;
 }
@@ -4111,17 +4113,17 @@ inline void Pad24()
 }
 // @fnv 0x00b32880
 // src: GUESS 0x00b32880 (confidence: low)
-void ResizeContainer::ProcessState_00b32880(unsigned int count, T value)
+void ResizeContainer::resize_00b32880(unsigned int count, T value)
 {
     if (size() < count)
-        UpdateState_00b33bd0(end(), count - size(), value);
+        InsertFillVectors(end(), count - size(), value);
     else if (count < size())
-        UpdateState_00b32ad0(begin() + count, end());
+        erase_00b32ad0(begin() + count, end());
     Pad24();
 }
-}  // namespace fnv_00b32880
+}  // namespace fnv_resize
 
-// FUN_00b32ad0: vector<T(0x18 bytes), game allocator>::erase(first, last), checked iterators (VC9 _SECURE_SCL)
+// erase: vector<T(0x18 bytes), game allocator>::erase(first, last), checked iterators (VC9 _SECURE_SCL)
 struct Elem18
 {
     int f00, f04, f08, f0c, f10, f14;
@@ -4148,7 +4150,7 @@ struct VecConstIter18 : VecIterBase
     VecConstIter18()
     {}
     inline VecConstIter18(Elem18* p, const Vec18* v);
-    bool AreValuesEqual_00b16830(const VecConstIter18& other) const;
+    bool Compare_00b16830(const VecConstIter18& other) const;
 };
 
 struct VecIter18 : VecConstIter18
@@ -4159,7 +4161,7 @@ struct VecIter18 : VecConstIter18
     {}
 };
 
-extern "C" Elem18* __cdecl Runtime_EvaluateValue_00b35a90(Elem18* first, Elem18* last, Elem18* dest);
+extern "C" Elem18* __cdecl CopyUShortVectorsForward(Elem18* first, Elem18* last, Elem18* dest);
 
 struct Vec18
 {
@@ -4168,13 +4170,13 @@ struct Vec18
     int m_08;
     Elem18* m_pHeadNode;
     Elem18* m_last;
-    void ForwardCall_00b32bb0(Elem18* first, Elem18* last);
+    void DestroyRange(Elem18* first, Elem18* last);
     VecIter18 MakeIter(VecConstIter18 where) const
     {
         Dead12();
         return VecIter18(where.m_ptr, this);
     }
-    VecIter18 UpdateState_00b32ad0(VecConstIter18 firstArg, VecConstIter18 lastArg);
+    VecIter18 erase_00b32ad0(VecConstIter18 firstArg, VecConstIter18 lastArg);
 };
 
 inline void VecIterBase::SetContainer(const Vec18* cont)
@@ -4186,7 +4188,7 @@ inline VecConstIter18::VecConstIter18(Elem18* p, const Vec18* v)
 {
     if (v == 0 || v->m_pHeadNode > p || p > v->m_last)
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     SetContainer(v);
     m_ptr = p;
@@ -4194,20 +4196,20 @@ inline VecConstIter18::VecConstIter18(Elem18* p, const Vec18* v)
 
 // @fnv 0x00b32ad0
 // src: GUESS 0x00b32ad0 (confidence: low)
-VecIter18 Vec18::UpdateState_00b32ad0(VecConstIter18 firstArg, VecConstIter18 lastArg)
+VecIter18 Vec18::erase_00b32ad0(VecConstIter18 firstArg, VecConstIter18 lastArg)
 {
     VecIter18 first = MakeIter(firstArg);
     VecIter18 last = MakeIter(lastArg);
-    if (first.AreValuesEqual_00b16830(last))
+    if (first.Compare_00b16830(last))
     {
-        Elem18* ptr = Runtime_EvaluateValue_00b35a90(last.m_ptr, m_last, first.m_ptr);
-        ForwardCall_00b32bb0(ptr, m_last);
+        Elem18* ptr = CopyUShortVectorsForward(last.m_ptr, m_last, first.m_ptr);
+        DestroyRange(ptr, m_last);
         m_last = ptr;
     }
     return first;
 }
 
-namespace fnv_00b33370 {
+namespace fnv_DestroyUIntVector {
 namespace vecdb333 {
 struct VdNonscalarTag
 {
@@ -4319,19 +4321,20 @@ template <class T> struct VdVectorImpl : VdAuxBase
 }
 using namespace vecdb333;
 
-struct FUN_00b33370 : public VdVectorImpl<unsigned int>
+struct DestroyUIntVector_Class : public VdVectorImpl<unsigned int>
 {
-    ~FUN_00b33370();
+    ~DestroyUIntVector_Class();
 };
 
 // @fnv 0x00b33370
-FUN_00b33370::~FUN_00b33370()
+// src: GUESS 0x00b33370 (confidence: high)
+DestroyUIntVector_Class::~DestroyUIntVector_Class()
 {
     _Tidy();
 }
-}  // namespace fnv_00b33370
+}  // namespace fnv_DestroyUIntVector
 
-namespace fnv_00b33780 {
+namespace fnv_DestroyUShortVector {
 namespace vecdb337 {
 struct VdNonscalarTag
 {
@@ -4443,95 +4446,96 @@ template <class T> struct VdVectorImpl : VdAuxBase
 }
 using namespace vecdb337;
 
-struct FUN_00b33780 : public VdVectorImpl<unsigned short>
+struct DestroyUShortVector_Class : public VdVectorImpl<unsigned short>
 {
-    ~FUN_00b33780();
+    ~DestroyUShortVector_Class();
 };
 
 // @fnv 0x00b33780
-FUN_00b33780::~FUN_00b33780()
+// src: GUESS 0x00b33780 (confidence: high)
+DestroyUShortVector_Class::~DestroyUShortVector_Class()
 {
     _Tidy();
 }
-}  // namespace fnv_00b33780
+}  // namespace fnv_DestroyUShortVector
 
-typedef short ElQ_aceeb0;
-struct AlQ_aceeb0
+typedef short InsertCharacter_ElQ;
+struct InsertCharacter_AlQ
 {
 };
-struct CatQ_aceeb0
+struct InsertCharacter_CatQ
 {
 };
-struct TagQ_aceeb0
+struct InsertCharacter_TagQ
 {
 };
 
-inline CatQ_aceeb0 PtrCat_aceeb0(ElQ_aceeb0*&, ElQ_aceeb0*&)
+inline InsertCharacter_CatQ InsertCharacter(InsertCharacter_ElQ*&, InsertCharacter_ElQ*&)
 {
-    CatQ_aceeb0 c;
+    InsertCharacter_CatQ c;
     return c;
 }
-void __cdecl Runtime_ProcessEntries_00ac20d0(ElQ_aceeb0* _First, unsigned int _Count, const ElQ_aceeb0& _Val, AlQ_aceeb0& _Al, CatQ_aceeb0,
-                          TagQ_aceeb0);
-inline void UFillN_aceeb0(ElQ_aceeb0* _First, unsigned int _Count, const ElQ_aceeb0& _Val, AlQ_aceeb0& _Al)
+void __cdecl UninitializedFillElements12(InsertCharacter_ElQ* _First, unsigned int _Count, const InsertCharacter_ElQ& _Val, InsertCharacter_AlQ& _Al, InsertCharacter_CatQ,
+                          InsertCharacter_TagQ);
+inline void InsertCharacter_00aceeb0(InsertCharacter_ElQ* _First, unsigned int _Count, const InsertCharacter_ElQ& _Val, InsertCharacter_AlQ& _Al)
 {
-    Runtime_ProcessEntries_00ac20d0(_First, _Count, _Val, _Al, PtrCat_aceeb0(_First, _First), TagQ_aceeb0());
+    UninitializedFillElements12(_First, _Count, _Val, _Al, InsertCharacter(_First, _First), InsertCharacter_TagQ());
 }
-struct VecQ_aceeb0;
+struct InsertCharacter_VecQ;
 inline void Dead2_q()
 {
     int a[2];
 }
-struct CItQ_aceeb0
+struct InsertCharacter_CItQ
 {
     void* _Myaux;
-    ElQ_aceeb0* _Myptr;
-    CItQ_aceeb0()
+    InsertCharacter_ElQ* _Myptr;
+    InsertCharacter_CItQ()
     {}
-    CItQ_aceeb0(ElQ_aceeb0* _Ptr, const VecQ_aceeb0* _Pvector);
+    InsertCharacter_CItQ(InsertCharacter_ElQ* _Ptr, const InsertCharacter_VecQ* _Pvector);
     bool _Has() const
     {
         return _Myaux != 0;
     }
-    bool _Same(const CItQ_aceeb0& r) const
+    bool _Same(const InsertCharacter_CItQ& r) const
     {
         return _Myaux == r._Myaux;
     }
-    CItQ_aceeb0& UpdateState_00b359d0(int _Off);
-    int operator-(const CItQ_aceeb0& _Right) const
+    InsertCharacter_CItQ& OffsetUShortIterator(int _Off);
+    int operator-(const InsertCharacter_CItQ& _Right) const
     {
         if (!(_Has() && _Same(_Right)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - _Right._Myptr;
     }
 };
-struct ItQ_aceeb0 : CItQ_aceeb0
+struct InsertCharacter_ItQ : InsertCharacter_CItQ
 {
-    ItQ_aceeb0()
+    InsertCharacter_ItQ()
     {}
-    ItQ_aceeb0(ElQ_aceeb0* _Ptr, const VecQ_aceeb0* _Pvector) : CItQ_aceeb0(_Ptr, _Pvector)
+    InsertCharacter_ItQ(InsertCharacter_ElQ* _Ptr, const InsertCharacter_VecQ* _Pvector) : InsertCharacter_CItQ(_Ptr, _Pvector)
     {}
-    ItQ_aceeb0& operator+=(int _Off)
+    InsertCharacter_ItQ& operator+=(int _Off)
     {
-        UpdateState_00b359d0(_Off);
+        OffsetUShortIterator(_Off);
         return *this;
     }
-    ItQ_aceeb0 operator+(int _Off) const
+    InsertCharacter_ItQ operator+(int _Off) const
     {
-        ItQ_aceeb0 _Tmp = *this;
+        InsertCharacter_ItQ _Tmp = *this;
         Dead2_q();
         return (_Tmp += _Off);
     }
 };
-struct VecQ_aceeb0
+struct InsertCharacter_VecQ
 {
     void* _Myownedaux;
     int m04;
-    AlQ_aceeb0 _Alval;
+    InsertCharacter_AlQ _Alval;
     char p09[3];
-    ElQ_aceeb0* _Myfirst;
-    ElQ_aceeb0* _Mylast;
-    ElQ_aceeb0* _Myend;
+    InsertCharacter_ElQ* _Myfirst;
+    InsertCharacter_ElQ* _Mylast;
+    InsertCharacter_ElQ* _Myend;
     unsigned int size() const
     {
         return _Mylast - _Myfirst;
@@ -4540,41 +4544,41 @@ struct VecQ_aceeb0
     {
         return _Myfirst == 0 ? 0 : _Myend - _Myfirst;
     }
-    ItQ_aceeb0 begin()
+    InsertCharacter_ItQ begin()
     {
-        return ItQ_aceeb0(_Myfirst, this);
+        return InsertCharacter_ItQ(_Myfirst, this);
     }
-    void UpdateState_00b34e10(CItQ_aceeb0 _Where, unsigned int _Count, const ElQ_aceeb0& _Val);
-    ItQ_aceeb0 end()
+    void InsertFillUShorts(InsertCharacter_CItQ _Where, unsigned int _Count, const InsertCharacter_ElQ& _Val);
+    InsertCharacter_ItQ end()
     {
-        return ItQ_aceeb0(_Mylast, this);
+        return InsertCharacter_ItQ(_Mylast, this);
     }
-    ElQ_aceeb0* _Ufill(ElQ_aceeb0* _Ptr, unsigned int _Count, const ElQ_aceeb0& _Val)
+    InsertCharacter_ElQ* _Ufill(InsertCharacter_ElQ* _Ptr, unsigned int _Count, const InsertCharacter_ElQ& _Val)
     {
-        UFillN_aceeb0(_Ptr, _Count, _Val, _Alval);
+        InsertCharacter_00aceeb0(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_aceeb0 UpdateState_00b339d0(CItQ_aceeb0 _Where, const ElQ_aceeb0& _Val);
+    InsertCharacter_ItQ InsertOneUShort(InsertCharacter_CItQ _Where, const InsertCharacter_ElQ& _Val);
 };
-inline CItQ_aceeb0::CItQ_aceeb0(ElQ_aceeb0* _Ptr, const VecQ_aceeb0* _Pvector) : _Myaux(0)
+inline InsertCharacter_CItQ::InsertCharacter_CItQ(InsertCharacter_ElQ* _Ptr, const InsertCharacter_VecQ* _Pvector) : _Myaux(0)
 {
     if (!(_Pvector != 0 && _Pvector->_Myfirst <= _Ptr && _Ptr <= _Pvector->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myaux = _Pvector->_Myownedaux;
     _Myptr = _Ptr;
 }
 // @fnv 0x00b339d0
-// src: GUESS 0x00b339d0 (confidence: low)
+// src: GUESS 0x00b339d0 (confidence: high)
 // pdb: std::_Copy<std::vector<unsigned short,std::allocator<unsigned short> > *,std::vector<unsigned short,std::allocator<unsigned short> > *> | IndexedGeometry.obj | retail, object-file run extension, low
 // pdb params: _First, _Last, _Dest
-ItQ_aceeb0 VecQ_aceeb0::UpdateState_00b339d0(CItQ_aceeb0 _Where, const ElQ_aceeb0& _Val)
+InsertCharacter_ItQ InsertCharacter_VecQ::InsertOneUShort(InsertCharacter_CItQ _Where, const InsertCharacter_ElQ& _Val)
 {
     unsigned int _Off = size() == 0 ? 0 : _Where - begin();
-    UpdateState_00b34e10(_Where, 1, _Val);
+    InsertFillUShorts(_Where, 1, _Val);
     return begin() + _Off;
 }
 
-namespace fnv_00b33bd0 {
+namespace fnv_InsertFillVectors {
 struct MoveCatQ
 {
 };
@@ -4643,22 +4647,22 @@ struct AlQ
     }
     void deallocate(ElQ* p, unsigned)
     {
-        FormHeapFreeAndLog_00401030(p);
+        TESFile_FreeDecompressedBuffer(p);
     }
     void destroy(ElQ* p)
     {
         p->~ElQ();
     }
-    static void FormHeapFreeAndLog_00401030(void*);
+    static void TESFile_FreeDecompressedBuffer(void*);
 };
 inline void FreeQ(void* p)
 {
-    AlQ::FormHeapFreeAndLog_00401030(p);
+    AlQ::TESFile_FreeDecompressedBuffer(p);
 }
-ElQ* __cdecl Object_AllocateElementStorage_00b23aa0(unsigned n, ElQ* p);
-ElQ* __cdecl Runtime_ProcessEntries_00b36bf0(ElQ* f, ElQ* l, ElQ* d, AlQ& al, MoveCatQ c, TagQ t);
-ElQ* __cdecl Object_ProcessAndReturnValue_00b35ce0(ElQ* f, ElQ* l, ElQ* d);
-void __cdecl Object_ProcessEntries_00b360a0(ElQ* f, unsigned n, const ElQ& v, AlQ& al, PtrCatQ c, TagQ t);
+ElQ* __cdecl AllocateArrayOf24ByteItems(unsigned n, ElQ* p);
+ElQ* __cdecl UninitializedMoveVectorsBySwap(ElQ* f, ElQ* l, ElQ* d, AlQ& al, MoveCatQ c, TagQ t);
+ElQ* __cdecl MoveVectorsBackward(ElQ* f, ElQ* l, ElQ* d);
+void __cdecl S_Reserve(ElQ* f, unsigned n, const ElQ& v, AlQ& al, PtrCatQ c, TagQ t);
 void __cdecl BxLengthError_Thunk();
 inline ElQ* Checked_base(ElQ* const& it)
 {
@@ -4721,11 +4725,11 @@ inline PtrCatQ Ptr_cat(ElQ*&, ElQ*&)
 }
 inline ElQ* Unchecked_uninitialized_move(ElQ* f, ElQ* l, ElQ* d, AlQ& al)
 {
-    return Runtime_ProcessEntries_00b36bf0(Checked_base2(f), Checked_base(l), d, al, Move_cat(d), TagQ());
+    return UninitializedMoveVectorsBySwap(Checked_base2(f), Checked_base(l), d, al, Move_cat(d), TagQ());
 }
 inline void Unchecked_uninitialized_fill_n(ElQ* f, unsigned n, const ElQ& v, AlQ& al)
 {
-    Object_ProcessEntries_00b360a0(f, n, v, al, Ptr_cat(f, f), TagQ());
+    S_Reserve(f, n, v, al, Ptr_cat(f, f), TagQ());
 }
 __forceinline void Destroy_range2(ElQ* f, ElQ* l, AlQ& al, PtrCatQ)
 {
@@ -4780,16 +4784,16 @@ struct VecQ
         Unchecked_uninitialized_fill_n(p, n, v, m_al);
         return p + n;
     }
-    void ForwardCall_00b32bb0(ElQ* f, ElQ* l);
+    void DestroyRange(ElQ* f, ElQ* l);
     __forceinline void _DestroyI(ElQ* f, ElQ* l)
     {
         Destroy_range(f, l, m_al);
     }
-    void UpdateState_00b33bd0(CItQ _Where, unsigned _Count, const ElQ& _Val);
+    void InsertFillVectors(CItQ _Where, unsigned _Count, const ElQ& _Val);
 };
 // @fnv 0x00b33bd0
-// src: GUESS 0x00b33bd0 (confidence: low)
-void VecQ::UpdateState_00b33bd0(CItQ _Where, unsigned _Count, const ElQ& _Val)
+// src: GUESS 0x00b33bd0 (confidence: medium)
+void VecQ::InsertFillVectors(CItQ _Where, unsigned _Count, const ElQ& _Val)
 {
     unsigned _Capacity = capacity();
     if (_Count == 0)
@@ -4802,7 +4806,7 @@ void VecQ::UpdateState_00b33bd0(CItQ _Where, unsigned _Count, const ElQ& _Val)
         _Capacity = max_size() - _Capacity / 2 < _Capacity ? 0 : _Capacity + _Capacity / 2;
         if (_Capacity < size() + _Count)
             _Capacity = size() + _Count;
-        ElQ* _Newvec = Object_AllocateElementStorage_00b23aa0(_Capacity, 0);
+        ElQ* _Newvec = AllocateArrayOf24ByteItems(_Capacity, 0);
         ElQ* _Ptr = _Newvec;
         try
         {
@@ -4812,14 +4816,14 @@ void VecQ::UpdateState_00b33bd0(CItQ _Where, unsigned _Count, const ElQ& _Val)
         }
         catch (...)
         {
-            ForwardCall_00b32bb0(_Newvec, _Ptr);
+            DestroyRange(_Newvec, _Ptr);
             m_al.deallocate(_Newvec, _Capacity);
             throw;
         }
         _Count += size();
         if (m_pHeadNode != 0)
         {
-            ForwardCall_00b32bb0(m_pHeadNode, m_last);
+            DestroyRange(m_pHeadNode, m_last);
             Dead12();
             m_al.deallocate(m_pHeadNode, m_kRayEnd - m_pHeadNode);
         }
@@ -4849,18 +4853,18 @@ void VecQ::UpdateState_00b33bd0(CItQ _Where, unsigned _Count, const ElQ& _Val)
         ElQ* _Oldend = m_last;
         Dead7();
         m_last = _Umove(_Oldend - _Count, _Oldend, m_last);
-        Object_ProcessAndReturnValue_00b35ce0(_Where.m_ptr, _Oldend - _Count, _Oldend);
+        MoveVectorsBackward(_Where.m_ptr, _Oldend - _Count, _Oldend);
         Dead11();
         Unchecked_fill(_Where.m_ptr, _Where.m_ptr + _Count, *(const ElQ*)&_Tmp);
         Dead7();
     }
 }
-}  // namespace fnv_00b33bd0
+}  // namespace fnv_InsertFillVectors
 
 namespace buyUShort {
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -4868,12 +4872,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -5213,14 +5217,14 @@ struct BxVector
     {
         throw BxLengthError("vector<T> too long");
     }
-    bool UpdateState_00b34cd0(unsigned int _Capacity);
+    bool _Buy(unsigned int _Capacity);
 };
 }
 using namespace buyUShort;
 
 // @fnv 0x00b34cd0
 // src: GUESS 0x00b34cd0 (confidence: low)
-bool BxVector::UpdateState_00b34cd0(unsigned int _Capacity)
+bool BxVector::_Buy(unsigned int _Capacity)
 {
     _Myfirst = 0, _Mylast = 0, _Myend = 0;
     if (_Capacity == 0)
@@ -5241,7 +5245,7 @@ bool BxVector::UpdateState_00b34cd0(unsigned int _Capacity)
 }
 
 // Independent helper model informed by the supplied VC9 matching notes.
-extern "C" int __cdecl FUN_00ec7ce3(void*, unsigned int, const void*, unsigned int);
+extern "C" int __cdecl C44E4A0MemMoveS_00ec7ce3(void*, unsigned int, const void*, unsigned int);
 namespace backward_model {
 struct CheckedRange
 {
@@ -5305,7 +5309,7 @@ template <class I, class O, class C> inline O copyForward(I first, I last, O end
     int _Off = last - first;
     O _Result = end + _Off;
     if (_Off > 0)
-        FUN_00ec7ce3(end, _Off * sizeof(*first), first, _Off * sizeof(*first));
+        C44E4A0MemMoveS_00ec7ce3(end, _Off * sizeof(*first), first, _Off * sizeof(*first));
     return _Result;
 }
 template <class I, class O, class C, class M> inline O moveBack(I first, I last, O end, C order, M, CheckedRange)
@@ -5314,8 +5318,8 @@ template <class I, class O, class C, class M> inline O moveBack(I first, I last,
 }
 }
 // @fnv 0x00b35c30
-// src: GUESS 0x00b35c30 (confidence: low)
-unsigned short* __cdecl Runtime_EvaluateValue_00b35c30(unsigned short* first, unsigned short* last, unsigned short* end)
+// src: GUESS 0x00b35c30 (confidence: high)
+unsigned short* __cdecl CopyUShortsForward(unsigned short* first, unsigned short* last, unsigned short* end)
 {
     using namespace backward_model;
     return copyForward(base(first), base(last), end, category(first, end), pointers(first, end), CheckedRange());
@@ -5373,30 +5377,30 @@ template <class I, class N, class V> inline void fillChecked(I first, N count, c
     fillLoop(base(first), count, value, RangeTag());
 }
 // src: GUESS 0x00b36b10 (confidence: low)
-template <class I, class N, class V> inline void Runtime_ProcessState_00b36b10(I first, N count, const V& value)
+template <class I, class N, class V> inline void FillUninitializedInts(I first, N count, const V& value)
 {
     fillChecked(first, count, value, category(first), RangeTag());
 }
 template <class I, class N, class V, class A>
 inline void initFill(I first, N count, const V& value, A&, ScalarTag, RangeTag)
 {
-    Runtime_ProcessState_00b36b10(first, count, value);
+    FillUninitializedInts(first, count, value);
 }
 }
 // @fnv 0x00b35ca0
-// src: GUESS 0x00b35ca0 (confidence: low)
-void __cdecl Object_ProcessState_00b35ca0(unsigned int* first, unsigned count, const unsigned int& value, void* allocator)
+// src: GUESS 0x00b35ca0 (confidence: high)
+void __cdecl FillUninitializedDwordsChecked(unsigned int* first, unsigned count, const unsigned int& value, void* allocator)
 {
     using namespace fill_model;
     initFill(first, count, value, allocator, pointers(first, first), RangeTag());
 }
 
-namespace fnv_00b35ce0 {
+namespace fnv_MoveVectorsBackward {
 // Supplied other-agent vector model reused withcredit; new swap/move helpers below.
 namespace asgnb36 {
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -5404,12 +5408,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -5726,8 +5730,8 @@ struct AsHeap
     void* Game_DoHeapAlloc(unsigned int _Size);
     void MemoryManager_Deallocate(void* _Ptr);
 };
-void FUN_00ec7c56();
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+void InvalidParameterNoInfoS_00ec7c56();
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct AsNonscalarTag
 {
 };
@@ -5798,7 +5802,7 @@ template <class I, class O, class C> inline O AsCopyOpt(I _First, I _Last, O _De
     O _Result = _Dest + _Off;
     if (_Off > 0)
     {
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     }
     return _Result;
 }
@@ -5813,7 +5817,7 @@ template <class T1, class T2> inline T2 AsUninitCopy(T1 _First, T1 _Last, T2 _De
     T2 _Result = _Dest + _Count;
     if (_Count > 0)
     {
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     }
     return _Result;
 }
@@ -6036,16 +6040,16 @@ struct AsVector : AsContainer
     {
         return AsUncheckedUninitCopy(_First, _Last, _Ptr, _Alval);
     }
-    AsVector& AssignVectorElements_00b36600(const AsVector& _Right);
+    AsVector& AssignVectorElements(const AsVector& _Right);
     AsVector(const AsVector&);
     ~AsVector();
     void _Tidy();
-    void UpdateState_00b37190(AsVector&);
+    void SwapVectorStorage(AsVector&);
 };
 inline AsConstIterator::AsConstIterator(AsElem* _Ptr, const AsContainer* _Pvector)
 {
     if (!(_Pvector != 0 && ((AsVector*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((AsVector*)_Pvector)->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     this->_Set_container(_Pvector);
     _Myptr = _Ptr;
 }
@@ -6053,7 +6057,7 @@ inline AsConstIterator::AsConstIterator(AsElem* _Ptr, const AsContainer* _Pvecto
 using namespace asgnb36;
 
 // src: GUESS 0x00b36600 (confidence: medium)
-inline AsVector& AsVector::AssignVectorElements_00b36600(const AsVector& _Right)
+inline AsVector& AsVector::AssignVectorElements(const AsVector& _Right)
 {
     if (this != &_Right)
     {
@@ -6122,7 +6126,7 @@ inline void AsVector::_Tidy()
     _Myend = 0;
 }
 // src: GUESS 0x00b37190 (confidence: low)
-inline void AsVector::UpdateState_00b37190(AsVector& _Right)
+inline void AsVector::SwapVectorStorage(AsVector& _Right)
 {
     AsVector* receiver = this;
     if (receiver == &_Right)
@@ -6139,8 +6143,8 @@ inline void AsVector::UpdateState_00b37190(AsVector& _Right)
     {
         receiver->_Swap_aux(_Right);
         AsVector saved(*receiver);
-        receiver->AssignVectorElements_00b36600(_Right);
-        _Right.AssignVectorElements_00b36600(saved);
+        receiver->AssignVectorElements(_Right);
+        _Right.AssignVectorElements(saved);
     }
 }
 }
@@ -6155,7 +6159,7 @@ template <class I> inline SwapMove movement(const I&)
 }
 inline void exchange(asgnb36::AsVector& left, asgnb36::AsVector& right)
 {
-    left.UpdateState_00b37190(right);
+    left.SwapVectorStorage(right);
 }
 template <class T> inline void exchangeAdl(T& left, T& right)
 {
@@ -6177,21 +6181,21 @@ inline O moveChecked(I _First, I _Last, O _Dest, asgnb36::AsRandomTag, SwapMove 
 }
 }
 // @fnv 0x00b35ce0
-// src: GUESS 0x00b35ce0 (confidence: low)
-asgnb36::AsVector* __cdecl Object_ProcessAndReturnValue_00b35ce0(asgnb36::AsVector* _First, asgnb36::AsVector* _Last, asgnb36::AsVector* _Dest)
+// src: GUESS 0x00b35ce0 (confidence: high)
+asgnb36::AsVector* __cdecl MoveVectorsBackward(asgnb36::AsVector* _First, asgnb36::AsVector* _Last, asgnb36::AsVector* _Dest)
 {
     return backward24::moveChecked(asgnb36::AsCheckedBase(_First), asgnb36::AsCheckedBase(_Last), _Dest,
                                    asgnb36::AsIterRandom(_First, _Dest), backward24::movement(_Dest),
                                    asgnb36::AsRangeCheckedTag());
 }
-}  // namespace fnv_00b35ce0
+}  // namespace fnv_MoveVectorsBackward
 
-namespace fnv_00b35da0 {
+namespace fnv_MoveNestedVectorsBackward {
 // Supplied other-agent vector model reused withcredit; new swap/move helpers below.
 namespace asgnb36 {
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -6199,12 +6203,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -6521,8 +6525,8 @@ struct AsHeap
     void* Game_DoHeapAlloc(unsigned int _Size);
     void MemoryManager_Deallocate(void* _Ptr);
 };
-void FUN_00ec7c56();
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+void InvalidParameterNoInfoS_00ec7c56();
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct AsNonscalarTag
 {
 };
@@ -6593,7 +6597,7 @@ template <class I, class O, class C> inline O AsCopyOpt(I _First, I _Last, O _De
     O _Result = _Dest + _Off;
     if (_Off > 0)
     {
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     }
     return _Result;
 }
@@ -6608,7 +6612,7 @@ template <class T1, class T2> inline T2 AsUninitCopy(T1 _First, T1 _Last, T2 _De
     T2 _Result = _Dest + _Count;
     if (_Count > 0)
     {
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     }
     return _Result;
 }
@@ -6831,16 +6835,16 @@ struct AsVector : AsContainer
     {
         return AsUncheckedUninitCopy(_First, _Last, _Ptr, _Alval);
     }
-    AsVector& AssignVectorElements_00b36600(const AsVector& _Right);
+    AsVector& AssignVectorElements(const AsVector& _Right);
     AsVector(const AsVector&);
     ~AsVector();
     void _Tidy();
-    void UpdateFields_00b36f60(AsVector&);
+    void SwapVectorContents(AsVector&);
 };
 inline AsConstIterator::AsConstIterator(AsElem* _Ptr, const AsContainer* _Pvector)
 {
     if (!(_Pvector != 0 && ((AsVector*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((AsVector*)_Pvector)->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     this->_Set_container(_Pvector);
     _Myptr = _Ptr;
 }
@@ -6848,7 +6852,7 @@ inline AsConstIterator::AsConstIterator(AsElem* _Ptr, const AsContainer* _Pvecto
 using namespace asgnb36;
 
 // src: GUESS 0x00b36600 (confidence: medium)
-inline AsVector& AsVector::AssignVectorElements_00b36600(const AsVector& _Right)
+inline AsVector& AsVector::AssignVectorElements(const AsVector& _Right)
 {
     if (this != &_Right)
     {
@@ -6917,7 +6921,7 @@ inline void AsVector::_Tidy()
     _Myend = 0;
 }
 // src: GUESS 0x00b36f60 (confidence: low)
-inline void AsVector::UpdateFields_00b36f60(AsVector& _Right)
+inline void AsVector::SwapVectorContents(AsVector& _Right)
 {
     AsVector* receiver = this;
     if (receiver == &_Right)
@@ -6934,8 +6938,8 @@ inline void AsVector::UpdateFields_00b36f60(AsVector& _Right)
     {
         receiver->_Swap_aux(_Right);
         AsVector saved(*receiver);
-        receiver->AssignVectorElements_00b36600(_Right);
-        _Right.AssignVectorElements_00b36600(saved);
+        receiver->AssignVectorElements(_Right);
+        _Right.AssignVectorElements(saved);
     }
 }
 }
@@ -6950,7 +6954,7 @@ template <class I> inline SwapMove movement(const I&)
 }
 inline void exchange(asgnb36::AsVector& left, asgnb36::AsVector& right)
 {
-    left.UpdateFields_00b36f60(right);
+    left.SwapVectorContents(right);
 }
 template <class T> inline void exchangeAdl(T& left, T& right)
 {
@@ -6972,18 +6976,18 @@ inline O moveChecked(I _First, I _Last, O _Dest, asgnb36::AsRandomTag, SwapMove 
 }
 }
 // @fnv 0x00b35da0
-// src: GUESS 0x00b35da0 (confidence: low)
-asgnb36::AsVector* __cdecl Object_ProcessAndReturnValue_00b35da0(asgnb36::AsVector* _First, asgnb36::AsVector* _Last, asgnb36::AsVector* _Dest)
+// src: GUESS 0x00b35da0 (confidence: medium)
+asgnb36::AsVector* __cdecl MoveNestedVectorsBackward(asgnb36::AsVector* _First, asgnb36::AsVector* _Last, asgnb36::AsVector* _Dest)
 {
     return backward24::moveChecked(asgnb36::AsCheckedBase(_First), asgnb36::AsCheckedBase(_Last), _Dest,
                                    asgnb36::AsIterRandom(_First, _Dest), backward24::movement(_Dest),
                                    asgnb36::AsRangeCheckedTag());
 }
-}  // namespace fnv_00b35da0
+}  // namespace fnv_MoveNestedVectorsBackward
 
-namespace fnv_00b35e60 {
+namespace fnv_MoveUShortsBackward {
 // Independent helper model informed by the supplied VC9 matching notes.
-extern "C" int __cdecl FUN_00ec7ce3(void*, unsigned int, const void*, unsigned int);
+extern "C" int __cdecl C44E4A0MemMoveS_00ec7ce3(void*, unsigned int, const void*, unsigned int);
 namespace backward_model {
 struct CheckedRange
 {
@@ -7047,7 +7051,7 @@ template <class I, class O, class C> inline O copyBack(I first, I last, O end, C
     int _Off = last - first;
     O _Result = end - _Off;
     if (_Off > 0)
-        FUN_00ec7ce3(_Result, _Off * sizeof(*first), first, _Off * sizeof(*first));
+        C44E4A0MemMoveS_00ec7ce3(_Result, _Off * sizeof(*first), first, _Off * sizeof(*first));
     return _Result;
 }
 template <class I, class O, class C, class M> inline O moveBack(I first, I last, O end, C order, M, CheckedRange)
@@ -7056,20 +7060,20 @@ template <class I, class O, class C, class M> inline O moveBack(I first, I last,
 }
 }
 // @fnv 0x00b35e60
-// src: GUESS 0x00b35e60 (confidence: low)
-unsigned short* __cdecl Object_ProcessAndReturnValue_00b35e60(unsigned short* first, unsigned short* last, unsigned short* end)
+// src: GUESS 0x00b35e60 (confidence: high)
+unsigned short* __cdecl MoveUShortsBackward(unsigned short* first, unsigned short* last, unsigned short* end)
 {
     using namespace backward_model;
     return moveBack(base(first), base(last), end, category(first, end), movement(end), CheckedRange());
 }
-}  // namespace fnv_00b35e60
+}  // namespace fnv_MoveUShortsBackward
 
-namespace fnv_00b35f60 {
+namespace fnv_CopyVectorRangeReturnEnd {
 // Reuses the supplied other-agent vector helper model with credit; new copy wrapper below.
 namespace asgnb36 {
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -7077,12 +7081,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -7399,8 +7403,8 @@ struct AsHeap
     void* Game_DoHeapAlloc(unsigned int _Size);
     void MemoryManager_Deallocate(void* _Ptr);
 };
-void FUN_00ec7c56();
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+void InvalidParameterNoInfoS_00ec7c56();
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct AsNonscalarTag
 {
 };
@@ -7471,7 +7475,7 @@ template <class I, class O, class C> inline O AsCopyOpt(I _First, I _Last, O _De
     O _Result = _Dest + _Off;
     if (_Off > 0)
     {
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     }
     return _Result;
 }
@@ -7486,7 +7490,7 @@ template <class T1, class T2> inline T2 AsUninitCopy(T1 _First, T1 _Last, T2 _De
     T2 _Result = _Dest + _Count;
     if (_Count > 0)
     {
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     }
     return _Result;
 }
@@ -7658,12 +7662,12 @@ struct AsVector : AsContainer
     {
         return AsUncheckedUninitCopy(_First, _Last, _Ptr, _Alval);
     }
-    AsVector& AssignVectorElements_00b36600(const AsVector& _Right);
+    AsVector& AssignVectorElements(const AsVector& _Right);
 };
 inline AsConstIterator::AsConstIterator(AsElem* _Ptr, const AsContainer* _Pvector)
 {
     if (!(_Pvector != 0 && ((AsVector*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((AsVector*)_Pvector)->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     this->_Set_container(_Pvector);
     _Myptr = _Ptr;
 }
@@ -7671,7 +7675,7 @@ inline AsConstIterator::AsConstIterator(AsElem* _Ptr, const AsContainer* _Pvecto
 using namespace asgnb36;
 
 // src: GUESS 0x00b36600 (confidence: medium)
-inline AsVector& AsVector::AssignVectorElements_00b36600(const AsVector& _Right)
+inline AsVector& AsVector::AssignVectorElements(const AsVector& _Right)
 {
     if (this != &_Right)
     {
@@ -7713,23 +7717,23 @@ template <class I, class O, class C>
 inline O copyElements(I _First, I _Last, O _Dest, C, asgnb36::AsNonscalarTag, asgnb36::AsRangeCheckedTag)
 {
     for (; _First != _Last; ++_Dest, ++_First)
-        _Dest->AssignVectorElements_00b36600(*_First);
+        _Dest->AssignVectorElements(*_First);
     return _Dest;
 }
 }
 // @fnv 0x00b35f60
-// src: GUESS 0x00b35f60 (confidence: low)
-asgnb36::AsVector* __cdecl Object_ProcessAndReturnValue_00b35f60(asgnb36::AsVector* _First, asgnb36::AsVector* _Last, asgnb36::AsVector* _Dest)
+// src: GUESS 0x00b35f60 (confidence: high)
+asgnb36::AsVector* __cdecl CopyVectorRangeReturnEnd(asgnb36::AsVector* _First, asgnb36::AsVector* _Last, asgnb36::AsVector* _Dest)
 {
     asgnb36::AsVector* _Result = _Dest + (_Last - _First);
     copy24_model::copyElements(_First, _Last, asgnb36::AsCheckedBase(_Dest), asgnb36::AsForwardTag(),
                                asgnb36::AsNonscalarTag(), asgnb36::AsRangeCheckedTag());
     return _Result;
 }
-}  // namespace fnv_00b35f60
+}  // namespace fnv_CopyVectorRangeReturnEnd
 
-namespace fnv_00b361b0 {
-void FormHeapFreeAndLog_00401030(void* p);
+namespace fnv_UninitializedFillElements_00b361b0 {
+void TESFile_FreeDecompressedBuffer(void* p);
 inline void* operator new(unsigned int, void* p)
 {
     return p;
@@ -7738,7 +7742,7 @@ inline void operator delete(void*, void*)
 {}
 inline void FreeQ(void* p)
 {
-    FormHeapFreeAndLog_00401030(p);
+    TESFile_FreeDecompressedBuffer(p);
 }
 struct VBQ
 {
@@ -7747,14 +7751,14 @@ struct VBQ
         FreeQ(*(void**)this);
     }
 };
-struct FUN_00b1e970
+struct _Tidy_Class
 {
     char b[0x18];
-    ~FUN_00b1e970();
+    ~_Tidy_Class();
 };
 struct ElemQ : VBQ
 {
-    FUN_00b1e970 m;
+    _Tidy_Class m;
     ElemQ(const ElemQ& o);
 };
 
@@ -7773,8 +7777,8 @@ inline void Construct(ElemQ* p, const ElemQ& v)
     DeadX();
 }
 // @fnv 0x00b361b0
-// src: GUESS 0x00b361b0 (confidence: low)
-void Runtime_ProcessEntries_00b361b0(ElemQ* first, unsigned int n, const ElemQ& val)
+// src: GUESS 0x00b361b0 (confidence: high)
+void UninitializedFillElements(ElemQ* first, unsigned int n, const ElemQ& val)
 {
     ElemQ* next = first;
     try
@@ -7789,34 +7793,34 @@ void Runtime_ProcessEntries_00b361b0(ElemQ* first, unsigned int n, const ElemQ& 
         throw;
     }
 }
-}  // namespace fnv_00b361b0
+}  // namespace fnv_UninitializedFillElements_00b361b0
 
-namespace fnv_00b368d0 {
+namespace fnv_S_Construct {
 inline void* __cdecl operator new(size_t, void* p) throw()
 {
     return p;
 }
 inline void __cdecl operator delete(void*, void*) throw()
 {}
-void __cdecl FormHeapFreeAndLog_00401030(void* p);
-struct S00b368d0_Buf
+void __cdecl TESFile_FreeDecompressedBuffer(void* p);
+struct S_Construct_Buf
 {
     void* p;
-    ~S00b368d0_Buf()
+    ~S_Construct_Buf()
     {
         void* tmp = p;
-        FormHeapFreeAndLog_00401030(tmp);
+        TESFile_FreeDecompressedBuffer(tmp);
     }
 };
-struct S00b368d0_Elem : S00b368d0_Buf
+struct S_Construct_Elem : S_Construct_Buf
 {
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
     int unk14;
-    S00b368d0_Elem(const S00b368d0_Elem& o);
-    ~S00b368d0_Elem()
+    S_Construct_Elem(const S_Construct_Elem& o);
+    ~S_Construct_Elem()
     {
         int pad[7];
         Release();
@@ -7824,35 +7828,35 @@ struct S00b368d0_Elem : S00b368d0_Buf
     void Release();
 };
 
-inline void S00b368d0_Construct(S00b368d0_Elem* p, const S00b368d0_Elem& v)
+inline void S_Construct_Construct(S_Construct_Elem* p, const S_Construct_Elem& v)
 {
     void* vp = p;
-    ::new (vp) S00b368d0_Elem(v);
+    ::new (vp) S_Construct_Elem(v);
 }
 
-inline void S00b368d0_Destroy(S00b368d0_Elem* p)
+inline void S_Construct_Destroy(S_Construct_Elem* p)
 {
-    p->~S00b368d0_Elem();
+    p->~S_Construct_Elem();
 }
 
-struct S00b368d0_Alloc
+struct S_Construct_Alloc
 {
-    void construct(S00b368d0_Elem* p, const S00b368d0_Elem& v)
+    void construct(S_Construct_Elem* p, const S_Construct_Elem& v)
     {
-        S00b368d0_Construct(p, v);
+        S_Construct_Construct(p, v);
     }
-    void destroy(S00b368d0_Elem* p)
+    void destroy(S_Construct_Elem* p)
     {
-        S00b368d0_Destroy(p);
+        S_Construct_Destroy(p);
     }
 };
 
 // @fnv 0x00b368d0
 // src: GUESS 0x00b368d0 (confidence: low)
-S00b368d0_Elem* __cdecl Runtime_ProcessEntries_00b368d0(S00b368d0_Elem* first, S00b368d0_Elem* last, S00b368d0_Elem* dest,
-                                     S00b368d0_Alloc& al)
+S_Construct_Elem* __cdecl S_Construct(S_Construct_Elem* first, S_Construct_Elem* last, S_Construct_Elem* dest,
+                                     S_Construct_Alloc& al)
 {
-    S00b368d0_Elem* next = dest;
+    S_Construct_Elem* next = dest;
     try
     {
         for (; first != last; ++dest, ++first)
@@ -7866,9 +7870,9 @@ S00b368d0_Elem* __cdecl Runtime_ProcessEntries_00b368d0(S00b368d0_Elem* first, S
     }
     return dest;
 }
-}  // namespace fnv_00b368d0
+}  // namespace fnv_S_Construct
 
-namespace fnv_00b369f0 {
+namespace fnv_UninitializedCopyVectors {
 inline void* operator new(unsigned int, void* p)
 {
     return p;
@@ -7877,7 +7881,7 @@ inline void operator delete(void*, void*)
 {}
 inline void FreeQ(void* p)
 {
-    FormHeapFreeAndLog_00401030(p);
+    TESFile_FreeDecompressedBuffer(p);
 }
 struct VBQ
 {
@@ -7898,10 +7902,10 @@ struct ElemQ : VBQ
     ElemQ(const ElemQ& o);
     ~ElemQ()
     {
-        UpdateState_00b17f50();
+        Tidy();
     }
-    void UpdateState_00b17f50();
-    void UpdateFields_00b36f60(ElemQ& o);
+    void Tidy();
+    void SwapVectorContents(ElemQ& o);
     __forceinline void DelQ(unsigned f)
     {
         this->~ElemQ();
@@ -7936,8 +7940,8 @@ inline void Construct(ElemQ* p, const ElemQ& v)
     DeadX();
 }
 // @fnv 0x00b369f0
-// src: GUESS 0x00b369f0 (confidence: low)
-ElemQ* __cdecl Runtime_ProcessEntries_00b369f0(ElemQ* first, ElemQ* last, ElemQ* dest, AlQ& al, SwapTagQ, RngTagQ)
+// src: GUESS 0x00b369f0 (confidence: medium)
+ElemQ* __cdecl UninitializedCopyVectors_00b369f0(ElemQ* first, ElemQ* last, ElemQ* dest, AlQ& al, SwapTagQ, RngTagQ)
 {
     ElemQ* next = dest;
     try
@@ -7954,9 +7958,9 @@ ElemQ* __cdecl Runtime_ProcessEntries_00b369f0(ElemQ* first, ElemQ* last, ElemQ*
     }
     return dest;
 }
-}  // namespace fnv_00b369f0
+}  // namespace fnv_UninitializedCopyVectors
 
-namespace fnv_00b36bf0 {
+namespace fnv_UninitializedMoveVectorsBySwap {
 inline void* operator new(unsigned int, void* p)
 {
     return p;
@@ -7965,7 +7969,7 @@ inline void operator delete(void*, void*)
 {}
 inline void FreeQ(void* p)
 {
-    FormHeapFreeAndLog_00401030(p);
+    TESFile_FreeDecompressedBuffer(p);
 }
 struct VBQ
 {
@@ -7989,7 +7993,7 @@ struct ElemQ : VBQ
         FreeBufferAndClearRange();
     }
     void FreeBufferAndClearRange();
-    void UpdateState_00b37190(ElemQ& o);
+    void SwapVectorStorage(ElemQ& o);
     __forceinline void DelQ(unsigned f)
     {
         this->~ElemQ();
@@ -8024,8 +8028,8 @@ inline void Construct(ElemQ* p, const ElemQ& v)
     DeadX();
 }
 // @fnv 0x00b36bf0
-// src: GUESS 0x00b36bf0 (confidence: low)
-ElemQ* __cdecl Runtime_ProcessEntries_00b36bf0(ElemQ* first, ElemQ* last, ElemQ* dest, AlQ& al, SwapTagQ, RngTagQ)
+// src: GUESS 0x00b36bf0 (confidence: high)
+ElemQ* __cdecl UninitializedMoveVectorsBySwap(ElemQ* first, ElemQ* last, ElemQ* dest, AlQ& al, SwapTagQ, RngTagQ)
 {
     ElemQ* next = dest;
     ElemQ _Val;
@@ -8035,7 +8039,7 @@ ElemQ* __cdecl Runtime_ProcessEntries_00b36bf0(ElemQ* first, ElemQ* last, ElemQ*
         for (; first != last; ++dest, ++first)
         {
             Construct(dest, _Val);
-            dest->UpdateState_00b37190(*first);
+            dest->SwapVectorStorage(*first);
         }
     }
     catch (...)
@@ -8047,9 +8051,9 @@ ElemQ* __cdecl Runtime_ProcessEntries_00b36bf0(ElemQ* first, ElemQ* last, ElemQ*
     }
     return dest;
 }
-}  // namespace fnv_00b36bf0
+}  // namespace fnv_UninitializedMoveVectorsBySwap
 
-namespace fnv_00b36d70 {
+namespace fnv_UninitializedSwapMoveElements {
 inline void* operator new(unsigned int, void* p)
 {
     return p;
@@ -8058,7 +8062,7 @@ inline void operator delete(void*, void*)
 {}
 inline void FreeQ(void* p)
 {
-    FormHeapFreeAndLog_00401030(p);
+    TESFile_FreeDecompressedBuffer(p);
 }
 struct VBQ
 {
@@ -8079,10 +8083,10 @@ struct ElemQ : VBQ
     ElemQ(const ElemQ& o);
     ~ElemQ()
     {
-        UpdateState_00b17f50();
+        Tidy();
     }
-    void UpdateState_00b17f50();
-    void UpdateFields_00b36f60(ElemQ& o);
+    void Tidy();
+    void SwapVectorContents(ElemQ& o);
     __forceinline void DelQ(unsigned f)
     {
         this->~ElemQ();
@@ -8117,8 +8121,8 @@ inline void Construct(ElemQ* p, const ElemQ& v)
     DeadX();
 }
 // @fnv 0x00b36d70
-// src: GUESS 0x00b36d70 (confidence: low)
-ElemQ* __cdecl Runtime_ProcessEntries_00b36d70(ElemQ* first, ElemQ* last, ElemQ* dest, AlQ& al, SwapTagQ, RngTagQ)
+// src: GUESS 0x00b36d70 (confidence: medium)
+ElemQ* __cdecl UninitializedSwapMoveElements(ElemQ* first, ElemQ* last, ElemQ* dest, AlQ& al, SwapTagQ, RngTagQ)
 {
     ElemQ* next = dest;
     ElemQ _Val;
@@ -8128,7 +8132,7 @@ ElemQ* __cdecl Runtime_ProcessEntries_00b36d70(ElemQ* first, ElemQ* last, ElemQ*
         for (; first != last; ++dest, ++first)
         {
             Construct(dest, _Val);
-            dest->UpdateFields_00b36f60(*first);
+            dest->SwapVectorContents(*first);
         }
     }
     catch (...)
@@ -8140,9 +8144,9 @@ ElemQ* __cdecl Runtime_ProcessEntries_00b36d70(ElemQ* first, ElemQ* last, ElemQ*
     }
     return dest;
 }
-}  // namespace fnv_00b36d70
+}  // namespace fnv_UninitializedSwapMoveElements
 
-namespace fnv_00b39090 {
+namespace fnv_DestroyRecordVector {
 namespace vecdb390 {
 struct VdNonscalarTag
 {
@@ -8261,21 +8265,22 @@ struct VdElem18
     ~VdElem18();
 };
 }
-struct FUN_00b39090 : public VdVectorImpl<VdElem18>
+struct DestroyRecordVector_Class : public VdVectorImpl<VdElem18>
 {
-    ~FUN_00b39090();
+    ~DestroyRecordVector_Class();
 };
 
 // @fnv 0x00b39090
-FUN_00b39090::~FUN_00b39090()
+// src: GUESS 0x00b39090 (confidence: medium)
+DestroyRecordVector_Class::~DestroyRecordVector_Class()
 {
     _Tidy();
 }
-}  // namespace fnv_00b39090
+}  // namespace fnv_DestroyRecordVector
 
-namespace fnv_00b39100 {
+namespace fnv_PushBackElement {
 namespace vecb391 {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 struct VcElem
 {
     int unk00;
@@ -8329,7 +8334,7 @@ struct VcConstIterator : VcIterBase
     int operator-(const VcConstIterator& _Right) const
     {
         if (!(this->_Has_container() && this->_Same_container(_Right)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - _Right._Myptr;
     }
 };
@@ -8363,11 +8368,11 @@ struct VcAlloc
 {
     int unk00;
 };
-void Idvspline_ProcessEntries_00b3b5f0(VcElem* _First, unsigned int _Count, const VcElem& _Val, VcAlloc& _Al, VcNonscalarTag,
+void FillConstructSplineElements(VcElem* _First, unsigned int _Count, const VcElem& _Val, VcAlloc& _Al, VcNonscalarTag,
                   VcRangeCheckedTag);
 inline void VcUncheckedFillN(VcElem* _First, unsigned int _Count, const VcElem& _Val, VcAlloc& _Al)
 {
-    Idvspline_ProcessEntries_00b3b5f0(_First, _Count, _Val, _Al, VcPtrCat(_First, _First), VcRangeCheckedTag());
+    FillConstructSplineElements(_First, _Count, _Val, _Al, VcPtrCat(_First, _First), VcRangeCheckedTag());
 }
 struct VcVector : VcContainer
 {
@@ -8397,29 +8402,29 @@ struct VcVector : VcContainer
     {
         return VcIterator(_Myfirst, this);
     }
-    void UpdateState_00b3a0d0(VcConstIterator _Where, unsigned int _Count, const VcElem& _Val);
+    void InsertFillSplinePoints(VcConstIterator _Where, unsigned int _Count, const VcElem& _Val);
     VcIterator insert(VcConstIterator _Where, const VcElem& _Val)
     {
         unsigned int _Off = size() == 0 ? 0 : _Where - begin();
-        UpdateState_00b3a0d0(_Where, 1, _Val);
+        InsertFillSplinePoints(_Where, 1, _Val);
         return begin() + _Off;
     }
-    void UpdateFields_00b39100(const VcElem& _Val);
+    void PushBackElement(const VcElem& _Val);
 };
 inline VcConstIterator::VcConstIterator(VcElem* _Ptr, const VcContainer* _Pvector)
 {
     if (!(_Pvector != 0 && ((VcVector*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((VcVector*)_Pvector)->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     this->_Set_container(_Pvector);
     _Myptr = _Ptr;
 }
 inline VcConstIterator& VcConstIterator::operator+=(int _Off)
 {
     if (!this->_Has_container())
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     if (!(_Myptr + _Off <= ((VcVector*)this->_Getmycont())->_Mylast &&
           _Myptr + _Off >= ((VcVector*)this->_Getmycont())->_Myfirst))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myptr += _Off;
     return *this;
 }
@@ -8427,8 +8432,8 @@ inline VcConstIterator& VcConstIterator::operator+=(int _Off)
 using namespace vecb391;
 
 // @fnv 0x00b39100
-// src: GUESS 0x00b39100 (confidence: low)
-void VcVector::UpdateFields_00b39100(const VcElem& _Val)
+// src: GUESS 0x00b39100 (confidence: high)
+void VcVector::PushBackElement(const VcElem& _Val)
 {
     if (size() < capacity())
     {
@@ -8439,10 +8444,10 @@ void VcVector::UpdateFields_00b39100(const VcElem& _Val)
         insert(end(), _Val);
     }
 }
-}  // namespace fnv_00b39100
+}  // namespace fnv_PushBackElement
 
-namespace fnv_00b39490 {
-typedef FUN_00aa7830_cls T;
+namespace fnv_ResizeElementVector {
+typedef ScalarDeletingDestructor_Class T;
 struct ResizeContainer;
 struct ResizeCIterator
 {
@@ -8451,7 +8456,7 @@ struct ResizeCIterator
     ResizeCIterator()
     {}
     ResizeCIterator(T* p, const ResizeContainer* c);
-    ResizeCIterator& __thiscall UpdateState_00b16890(unsigned int count);
+    ResizeCIterator& __thiscall AdvanceInsertIterator(unsigned int count);
 };
 struct ResizeIterator : ResizeCIterator
 {
@@ -8461,7 +8466,7 @@ struct ResizeIterator : ResizeCIterator
     {}
     ResizeIterator& operator+=(unsigned int n)
     {
-        (*(ResizeCIterator*)this).UpdateState_00b16890(n);
+        (*(ResizeCIterator*)this).AdvanceInsertIterator(n);
         return *this;
     }
     ResizeIterator operator+(unsigned int n) const
@@ -8490,15 +8495,15 @@ struct ResizeContainer
     {
         return ResizeIterator(last, this);
     }
-    void UpdateState_00b3a0d0(ResizeCIterator where, unsigned int count, const T& value);
-    ResizeIterator FUN_00b1ffd0(ResizeCIterator first, ResizeCIterator last);
-    void ProcessState_00b39490(unsigned int count, T value);
+    void InsertFillSplinePoints(ResizeCIterator where, unsigned int count, const T& value);
+    ResizeIterator erase_00b1ffd0(ResizeCIterator first, ResizeCIterator last);
+    void ResizeElementVector(unsigned int count, T value);
 };
 inline ResizeCIterator::ResizeCIterator(T* p, const ResizeContainer* c)
 {
     owner = 0;
     if (c == 0 || c->first > p || p > c->last)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     owner = c->owner;
     position = p;
 }
@@ -8507,20 +8512,20 @@ inline void Pad24()
     int dq[24];
 }
 // @fnv 0x00b39490
-// src: GUESS 0x00b39490 (confidence: low)
-void ResizeContainer::ProcessState_00b39490(unsigned int count, T value)
+// src: GUESS 0x00b39490 (confidence: high)
+void ResizeContainer::ResizeElementVector(unsigned int count, T value)
 {
     if (size() < count)
-        UpdateState_00b3a0d0(end(), count - size(), value);
+        InsertFillSplinePoints(end(), count - size(), value);
     else if (count < size())
-        FUN_00b1ffd0(begin() + count, end());
+        erase_00b1ffd0(begin() + count, end());
     Pad24();
 }
-}  // namespace fnv_00b39490
+}  // namespace fnv_ResizeElementVector
 
-namespace fnv_00b396c0 {
+namespace fnv_insert {
 namespace vecb39 {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 struct VcElem
 {
     int unk00;
@@ -8574,7 +8579,7 @@ struct VcConstIterator : VcIterBase
     int operator-(const VcConstIterator& _Right) const
     {
         if (!(this->_Has_container() && this->_Same_container(_Right)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - _Right._Myptr;
     }
 };
@@ -8608,23 +8613,23 @@ struct VcVector : VcContainer
     {
         return VcIterator(_Myfirst, this);
     }
-    void UpdateState_00b3a0d0(VcConstIterator _Where, unsigned int _Count, const VcElem& _Val);
-    VcIterator ProcessAndReturnValue_00b396c0(VcConstIterator _Where, const VcElem& _Val);
+    void InsertFillSplinePoints(VcConstIterator _Where, unsigned int _Count, const VcElem& _Val);
+    VcIterator insert_00b396c0(VcConstIterator _Where, const VcElem& _Val);
 };
 inline VcConstIterator::VcConstIterator(VcElem* _Ptr, const VcContainer* _Pvector)
 {
     if (!(_Pvector != 0 && ((VcVector*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((VcVector*)_Pvector)->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     this->_Set_container(_Pvector);
     _Myptr = _Ptr;
 }
 inline VcConstIterator& VcConstIterator::operator+=(int _Off)
 {
     if (!this->_Has_container())
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     if (!(_Myptr + _Off <= ((VcVector*)this->_Getmycont())->_Mylast &&
           _Myptr + _Off >= ((VcVector*)this->_Getmycont())->_Myfirst))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myptr += _Off;
     return *this;
 }
@@ -8633,25 +8638,25 @@ using namespace vecb39;
 
 // @fnv 0x00b396c0
 // src: GUESS 0x00b396c0 (confidence: low)
-VcIterator VcVector::ProcessAndReturnValue_00b396c0(VcConstIterator _Where, const VcElem& _Val)
+VcIterator VcVector::insert_00b396c0(VcConstIterator _Where, const VcElem& _Val)
 {
     unsigned int _Off = size() == 0 ? 0 : _Where - begin();
-    UpdateState_00b3a0d0(_Where, 1, _Val);
+    InsertFillSplinePoints(_Where, 1, _Val);
     return begin() + _Off;
 }
-}  // namespace fnv_00b396c0
+}  // namespace fnv_insert
 
 struct BoundsB3
 {
-    FUN_00aa7830_cls lower;
-    FUN_00aa7830_cls upper;
-    BoundsB3 ProcessEntries_00b3c9a0(const BoundsB3& other);
+    ScalarDeletingDestructor_Class lower;
+    ScalarDeletingDestructor_Class upper;
+    BoundsB3 MergeBounds(const BoundsB3& other);
 };
 // @fnv 0x00b3c9a0
-// src: GUESS 0x00b3c9a0 (confidence: low)
+// src: GUESS 0x00b3c9a0 (confidence: high)
 // pdb: operator<< | Region.obj | debug, object-file run extension, low
 // pdb params: cStream, cRegion
-BoundsB3 BoundsB3::ProcessEntries_00b3c9a0(const BoundsB3& other)
+BoundsB3 BoundsB3::MergeBounds(const BoundsB3& other)
 {
     BoundsB3 result(*this);
     for (int i = 0; i < 3; ++i)
@@ -8664,8 +8669,8 @@ BoundsB3 BoundsB3::ProcessEntries_00b3c9a0(const BoundsB3& other)
     return result;
 }
 
-extern const float DAT_01016970;
-extern const float DAT_01015f5c;
+extern const float g_fPrjMaxDistance_01016970;
+extern const float g_fMaxFallDistance80F_01015f5c;
 inline float& CVec3::operator[](int index)
 {
     return (&x)[index];
@@ -8675,18 +8680,18 @@ struct RangeInitializer
     CVec3 first;
     float unk0c, unk10, unk14;
     CVec3 second;
-    void UpdateState_00b3cc30();
+    void ResetBoundsExtents();
 };
 // @fnv 0x00b3cc30
-// src: GUESS 0x00b3cc30 (confidence: low)
-void RangeInitializer::UpdateState_00b3cc30()
+// src: GUESS 0x00b3cc30 (confidence: medium)
+void RangeInitializer::ResetBoundsExtents()
 {
-    first[2] = DAT_01016970;
-    first[1] = DAT_01016970;
-    first[0] = DAT_01016970;
-    second[2] = DAT_01015f5c;
-    second[1] = DAT_01015f5c;
-    second[0] = DAT_01015f5c;
+    first[2] = g_fPrjMaxDistance_01016970;
+    first[1] = g_fPrjMaxDistance_01016970;
+    first[0] = g_fPrjMaxDistance_01016970;
+    second[2] = g_fMaxFallDistance80F_01015f5c;
+    second[1] = g_fMaxFallDistance80F_01015f5c;
+    second[0] = g_fMaxFallDistance80F_01015f5c;
 }
 
 void B2EDestroyRange_Thunk();
@@ -8709,9 +8714,9 @@ struct ListB3CE30
 {
     ~ListB3CE30()
     {
-        UpdateState_00b3db50();
+        ClearElementVector();
     }
-    void UpdateState_00b3db50();
+    void ClearElementVector();
     BufferB3CE30 m_kBuffer;
     int unk04;
     int unk08;
@@ -8731,7 +8736,7 @@ struct ListB3CE30
 // slots that tidy itself reserves for the destroy-range inline it also declines; the caller
 // keeps those slots even though the call stays out of line.
 // src: GUESS 0x00b3db50 (confidence: low)
-inline void ListB3CE30::UpdateState_00b3db50()
+inline void ListB3CE30::ClearElementVector()
 {
     unsigned step, kept, mark, span, head, tail, aux0, aux1, aux2, aux3, aux4;
     step = kept = mark = span = head = tail = aux0 = aux1 = aux2 = aux3 = aux4 = 0;
@@ -8760,7 +8765,7 @@ inline void ListB3CE30::UpdateState_00b3db50()
 class OwnerB3CE30
 {
   public:
-    void ReleaseStorage_00b3ce30();
+    void ReleaseLeafInfo();
     int unk00;
     int unk04;
     int unk08;
@@ -8774,10 +8779,10 @@ class OwnerB3CE30
 };
 
 // @fnv 0x00b3ce30
-// src: GUESS 0x00b3ce30 (confidence: low)
+// src: GUESS 0x00b3ce30 (confidence: medium)
 // pdb: SIdvLeafInfo::~SIdvLeafInfo | LeafInfo.obj | debug, object-file run extension, low
 // pdb locals: i
-void OwnerB3CE30::ReleaseStorage_00b3ce30()
+void OwnerB3CE30::ReleaseLeafInfo()
 {
     delete m_pkData54;
     m_pkData54 = 0;
@@ -8793,7 +8798,7 @@ void OwnerB3CE30::ReleaseStorage_00b3ce30()
     m_kList.ListB3CE30::~ListB3CE30();
 }
 
-namespace fnv_00b3d910 {
+namespace fnv_resize_00b3d910 {
 struct StrQ
 {
     void* p;
@@ -8802,9 +8807,9 @@ struct StrQ
     unsigned res;
     ~StrQ()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
-    void fopen_0044a730(bool, unsigned);
+    void _Tidy_0044a730(bool, unsigned);
 };
 struct Str2Q : StrQ
 {
@@ -8825,7 +8830,7 @@ struct ResizeCIterator
     ResizeCIterator()
     {}
     ResizeCIterator(T* p, const ResizeContainer* c);
-    ResizeCIterator& __thiscall UpdateState_00b3e390(unsigned int count);
+    ResizeCIterator& __thiscall OffsetElementIterator(unsigned int count);
 };
 struct ResizeIterator : ResizeCIterator
 {
@@ -8835,7 +8840,7 @@ struct ResizeIterator : ResizeCIterator
     {}
     ResizeIterator& operator+=(unsigned int n)
     {
-        (*(ResizeCIterator*)this).UpdateState_00b3e390(n);
+        (*(ResizeCIterator*)this).OffsetElementIterator(n);
         return *this;
     }
     ResizeIterator operator+(unsigned int n) const
@@ -8864,15 +8869,15 @@ struct ResizeContainer
     {
         return ResizeIterator(last, this);
     }
-    void UpdateState_00b3dbd0(ResizeCIterator where, unsigned int count, const T& value);
-    ResizeIterator UpdateState_00b2e250(ResizeCIterator first, ResizeCIterator last);
-    void ProcessState_00b3d910(unsigned int count, T value);
+    void InsertFillRecords(ResizeCIterator where, unsigned int count, const T& value);
+    ResizeIterator erase_00b2e250(ResizeCIterator first, ResizeCIterator last);
+    void resize_00b3d910(unsigned int count, T value);
 };
 inline ResizeCIterator::ResizeCIterator(T* p, const ResizeContainer* c)
 {
     owner = 0;
     if (c == 0 || c->first > p || p > c->last)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     owner = c->owner;
     position = p;
 }
@@ -8882,17 +8887,17 @@ inline void Pad24()
 }
 // @fnv 0x00b3d910
 // src: GUESS 0x00b3d910 (confidence: low)
-void ResizeContainer::ProcessState_00b3d910(unsigned int count, T value)
+void ResizeContainer::resize_00b3d910(unsigned int count, T value)
 {
     if (size() < count)
-        UpdateState_00b3dbd0(end(), count - size(), value);
+        InsertFillRecords(end(), count - size(), value);
     else if (count < size())
-        UpdateState_00b2e250(begin() + count, end());
+        erase_00b2e250(begin() + count, end());
     Pad24();
 }
-}  // namespace fnv_00b3d910
+}  // namespace fnv_resize_00b3d910
 
-namespace fnv_00b3dbd0 {
+namespace fnv_InsertFillRecords {
 struct MoveCatQ
 {
 };
@@ -8939,18 +8944,18 @@ struct AlQ
     }
     void deallocate(ElQ* p, unsigned)
     {
-        FormHeapFreeAndLog_00401030(p);
+        TESFile_FreeDecompressedBuffer(p);
     }
-    static void FormHeapFreeAndLog_00401030(void*);
+    static void TESFile_FreeDecompressedBuffer(void*);
 };
-ElQ* __cdecl Runtime_EvaluateValue_00b3e450(ElQ* f, ElQ* l, ElQ* d, AlQ& al);
-ElQ* __cdecl Object_ProcessAndReturnValue_00b3e4a0(ElQ* f, ElQ* l, ElQ* d, AlQ& al);
+ElQ* __cdecl CopyRecordsToUninitialized(ElQ* f, ElQ* l, ElQ* d, AlQ& al);
+ElQ* __cdecl MoveRecordsToUninitialized(ElQ* f, ElQ* l, ElQ* d, AlQ& al);
 inline ElQ* Uninitialized_move(ElQ* f, ElQ* l, ElQ* d, AlQ& al, MoveCatQ mc, TagQ tg)
 {
-    return Runtime_EvaluateValue_00b3e450(f, l, d, al);
+    return CopyRecordsToUninitialized(f, l, d, al);
 }
-ElQ* __cdecl Object_ProcessAndReturnValue_00b3e520(ElQ* f, ElQ* l, ElQ* d, RandQ, PtrCatQ, TagQ);
-void __cdecl Runtime_ProcessEntries_00b3e5b0(ElQ* f, unsigned n, const ElQ& v, AlQ& al, PtrCatQ c, TagQ t);
+ElQ* __cdecl CopyRecordsBackwardChecked(ElQ* f, ElQ* l, ElQ* d, RandQ, PtrCatQ, TagQ);
+void __cdecl UninitializedFillRecords(ElQ* f, unsigned n, const ElQ& v, AlQ& al, PtrCatQ c, TagQ t);
 void __cdecl BxLengthError_Thunk();
 inline ElQ* Checked_base(ElQ* const& it)
 {
@@ -9030,11 +9035,11 @@ inline ElQ* Unchecked_uninitialized_move(ElQ* f, ElQ* l, ElQ* d, AlQ& al)
 }
 inline void Unchecked_uninitialized_fill_n(ElQ* f, unsigned n, const ElQ& v, AlQ& al)
 {
-    Runtime_ProcessEntries_00b3e5b0(f, n, v, al, Ptr_cat(f, f), TagQ());
+    UninitializedFillRecords(f, n, v, al, Ptr_cat(f, f), TagQ());
 }
 inline ElQ* Copy_backward(ElQ* f, ElQ* l, ElQ* d)
 {
-    return Object_ProcessAndReturnValue_00b3e520(Checked_base5(f), Checked_base2(l), d, RandQ(), Ptr_cat(f, d), TagQ());
+    return CopyRecordsBackwardChecked(Checked_base5(f), Checked_base2(l), d, RandQ(), Ptr_cat(f, d), TagQ());
 }
 inline void Fill(ElQ* f, ElQ* l, const ElQ& v)
 {
@@ -9080,7 +9085,7 @@ struct VecQ
     }
     ElQ* _Umove2(ElQ* f, ElQ* l, ElQ* p)
     {
-        return Object_ProcessAndReturnValue_00b3e4a0(f, l, p, m_al);
+        return MoveRecordsToUninitialized(f, l, p, m_al);
     }
     ElQ* _Ufill(ElQ* p, unsigned n, const ElQ& v)
     {
@@ -9088,11 +9093,11 @@ struct VecQ
         return p + n;
     }
     void B2EDestroyRange_Thunk(ElQ* f, ElQ* l);
-    void UpdateState_00b3dbd0(CItQ _Where, unsigned _Count, const ElQ& _Val);
+    void InsertFillRecords(CItQ _Where, unsigned _Count, const ElQ& _Val);
 };
 // @fnv 0x00b3dbd0
-// src: GUESS 0x00b3dbd0 (confidence: low)
-void VecQ::UpdateState_00b3dbd0(CItQ _Where, unsigned _Count, const ElQ& _Val)
+// src: GUESS 0x00b3dbd0 (confidence: medium)
+void VecQ::InsertFillRecords(CItQ _Where, unsigned _Count, const ElQ& _Val)
 {
     unsigned _Capacity = capacity();
     if (_Count == 0)
@@ -9105,7 +9110,7 @@ void VecQ::UpdateState_00b3dbd0(CItQ _Where, unsigned _Count, const ElQ& _Val)
         _Capacity = max_size() - _Capacity / 2 < _Capacity ? 0 : _Capacity + _Capacity / 2;
         if (_Capacity < size() + _Count)
             _Capacity = size() + _Count;
-        ElQ* _Newvec = (ElQ*)Object_AllocateElementStorage_00b2e4a0(_Capacity, 0);
+        ElQ* _Newvec = (ElQ*)AllocateArrayOf84ByteItems(_Capacity, 0);
         ElQ* _Ptr = _Newvec;
         try
         {
@@ -9161,7 +9166,7 @@ void VecQ::UpdateState_00b3dbd0(CItQ _Where, unsigned _Count, const ElQ& _Val)
         Dead5();
     }
 }
-}  // namespace fnv_00b3dbd0
+}  // namespace fnv_InsertFillRecords
 
 struct VecElem54
 {
@@ -9215,21 +9220,21 @@ struct VecIter54
     {
         return _Myaux ? _Myaux->_Getcont() : 0;
     }
-    VecIter54& __thiscall UpdateState_00b3e390(int _Off);
+    VecIter54& __thiscall OffsetElementIterator(int _Off);
 };
 // @fnv 0x00b3e390
-// src: GUESS 0x00b3e390 (confidence: low)
-VecIter54& VecIter54::UpdateState_00b3e390(int _Off)
+// src: GUESS 0x00b3e390 (confidence: high)
+VecIter54& VecIter54::OffsetElementIterator(int _Off)
 {
     if (!(this->_Has_container()))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     if (!(_Myptr + _Off <= _Getmycont()->_Mylast && _Myptr + _Off >= _Getmycont()->_Myfirst))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myptr += _Off;
     return *this;
 }
 
-namespace fnv_00b3e450 {
+namespace fnv_CopyRecordsToUninitialized {
 struct input_iterator_tagS
 {
 };
@@ -9577,15 +9582,15 @@ _FwdIt _Uninit_copyS(_InIt _First, _InIt _Last, _FwdIt _Dest, _Alloc& _Al, _Nons
                      _Range_checked_iterator_tagS);
 
 // @fnv 0x00b3e450
-// src: GUESS 0x00b3e450 (confidence: low)
-Elem3730* __cdecl Runtime_EvaluateValue_00b3e450(Elem3730* _First, Elem3730* _Last, Elem3730* _Dest, allocatorS<Elem3730>& _Al)
+// src: GUESS 0x00b3e450 (confidence: high)
+Elem3730* __cdecl CopyRecordsToUninitialized(Elem3730* _First, Elem3730* _Last, Elem3730* _Dest, allocatorS<Elem3730>& _Al)
 {
     return (_Uninit_copyS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Ptr_catS(_First, _Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00b3e450
+}  // namespace fnv_CopyRecordsToUninitialized
 
-namespace fnv_00b3e4a0 {
+namespace fnv_MoveRecordsToUninitialized {
 struct input_iterator_tagS
 {
 };
@@ -9965,21 +9970,21 @@ struct ElemMOVE
     int unk04;
 };
 // @fnv 0x00b3e4a0
-// src: GUESS 0x00b3e4a0 (confidence: low)
-ElemMOVE* __cdecl Object_ProcessAndReturnValue_00b3e4a0(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+// src: GUESS 0x00b3e4a0 (confidence: high)
+ElemMOVE* __cdecl MoveRecordsToUninitialized(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00b3e4a0
+}  // namespace fnv_MoveRecordsToUninitialized
 
-namespace fnv_00b3e520 {
+namespace fnv_CopyRecordsBackwardChecked {
 // Supplied other-agent string helper model reused with credit; new record copy below.
 namespace record_model {
-extern const unsigned int DAT_010173f0;
+extern const unsigned int npos_010173f0_2;
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -9987,12 +9992,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -10108,7 +10113,7 @@ struct BxString : public BxStringVal
     }
     BxString& assign(const BxString& other)
     {
-        return AssignSubstring(other, 0, DAT_010173f0);
+        return AssignSubstring(other, 0, npos_010173f0_2);
     }
     BxString& operator=(const BxString& other)
     {
@@ -10312,7 +10317,7 @@ struct BxLengthError : public BxLogicError
     {}
 };
 
-struct FUN_00b2e680
+struct CopyConstructLeafInfo_Class
 {
     unsigned char flag;
     NiPoint3 position;
@@ -10322,7 +10327,7 @@ struct FUN_00b2e680
 };
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 10319
-typedef char FUN_00b2e680SizeCheck[(sizeof(FUN_00b2e680) == 0x54) ? 1 : -1];
+typedef char CopyConstructLeafInfoSizeCheck[(sizeof(CopyConstructLeafInfo_Class) == 0x54) ? 1 : -1];
 #endif
 #line 10320
 struct CheckedRange
@@ -10388,17 +10393,17 @@ template <class I, class O> inline NonScalar pointers(const I&, const O&)
 }
 }
 // @fnv 0x00b3e520
-// src: GUESS 0x00b3e520 (confidence: low)
-record_model::FUN_00b2e680* __cdecl Object_ProcessAndReturnValue_00b3e520(record_model::FUN_00b2e680* _First, record_model::FUN_00b2e680* _Last,
-                                                 record_model::FUN_00b2e680* _Dest, record_model::RandomCategory order,
+// src: GUESS 0x00b3e520 (confidence: high)
+record_model::CopyConstructLeafInfo_Class* __cdecl CopyRecordsBackwardChecked(record_model::CopyConstructLeafInfo_Class* _First, record_model::CopyConstructLeafInfo_Class* _Last,
+                                                 record_model::CopyConstructLeafInfo_Class* _Dest, record_model::RandomCategory order,
                                                  record_model::CopyMove, record_model::CheckedRange)
 {
     using namespace record_model;
     return copyBack(_First, _Last, _Dest, order, pointers(_First, _Dest), CheckedRange());
 }
-}  // namespace fnv_00b3e520
+}  // namespace fnv_CopyRecordsBackwardChecked
 
-namespace fnv_00b3e5b0 {
+namespace fnv_UninitializedFillRecords {
 inline void* operator new(unsigned int, void* p)
 {
     return p;
@@ -10413,9 +10418,9 @@ struct StrQ
     unsigned res;
     ~StrQ()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
-    void fopen_0044a730(bool, unsigned);
+    void _Tidy_0044a730(bool, unsigned);
 };
 struct Str2Q : StrQ
 {
@@ -10456,8 +10461,8 @@ inline void Construct(ElemQ* p, const ElemQ& v)
     DeadX();
 }
 // @fnv 0x00b3e5b0
-// src: GUESS 0x00b3e5b0 (confidence: low)
-void __cdecl Runtime_ProcessEntries_00b3e5b0(ElemQ* first, unsigned n, const ElemQ& v, AlQ& al, PtrTagQ, RngTagQ)
+// src: GUESS 0x00b3e5b0 (confidence: high)
+void __cdecl UninitializedFillRecords(ElemQ* first, unsigned n, const ElemQ& v, AlQ& al, PtrTagQ, RngTagQ)
 {
     ElemQ* next = first;
     try
@@ -10473,7 +10478,7 @@ void __cdecl Runtime_ProcessEntries_00b3e5b0(ElemQ* first, unsigned n, const Ele
         throw;
     }
 }
-}  // namespace fnv_00b3e5b0
+}  // namespace fnv_UninitializedFillRecords
 
 namespace setb3f {
 struct SxObj
@@ -10522,8 +10527,8 @@ void SxOwner::SIdvBranchInfo_SetDisturbance(SxObj* pSpline)
     }
 }
 
-namespace fnv_00b3fd60 {
-namespace set00b3fd60 {
+namespace fnv_SetFlexibility {
+namespace SIdvBranchInfo_set {
 struct SxObj
 {
     int unk00;
@@ -10557,7 +10562,7 @@ struct SxOwner
     void SIdvBranchInfo_SetFlexibility(SxObj* pSpline);
 };
 }
-using namespace set00b3fd60;
+using namespace SIdvBranchInfo_set;
 
 // @fnv 0x00b3fd60
 // src: XBOX_DEBUG_PDB 0x00b3fd60
@@ -10571,10 +10576,10 @@ void SxOwner::SIdvBranchInfo_SetFlexibility(SxObj* pSpline)
         pObj = pSpline;
     }
 }
-}  // namespace fnv_00b3fd60
+}  // namespace fnv_SetFlexibility
 
-namespace fnv_00b3fe40 {
-namespace set00b3fe40 {
+namespace fnv_SetLength {
+namespace SetLength_set {
 struct SxObj
 {
     int unk00;
@@ -10610,7 +10615,7 @@ struct SxOwner
     void SIdvBranchInfo_SetLength(SxObj* pSpline);
 };
 }
-using namespace set00b3fe40;
+using namespace SetLength_set;
 
 // @fnv 0x00b3fe40
 // src: XBOX_DEBUG_PDB 0x00b3fe40
@@ -10624,10 +10629,10 @@ void SxOwner::SIdvBranchInfo_SetLength(SxObj* pSpline)
         pObj = pSpline;
     }
 }
-}  // namespace fnv_00b3fe40
+}  // namespace fnv_SetLength
 
-namespace fnv_00b3feb0 {
-namespace set00b3feb0 {
+namespace fnv_SetRadius {
+namespace SetRadius_set {
 struct SxObj
 {
     int unk00;
@@ -10664,7 +10669,7 @@ struct SxOwner
     void SIdvBranchInfo_SetRadius(SxObj* pSpline);
 };
 }
-using namespace set00b3feb0;
+using namespace SetRadius_set;
 
 // @fnv 0x00b3feb0
 // src: XBOX_DEBUG_PDB 0x00b3feb0
@@ -10678,18 +10683,18 @@ void SxOwner::SIdvBranchInfo_SetRadius(SxObj* pSpline)
         pObj = pSpline;
     }
 }
-}  // namespace fnv_00b3feb0
+}  // namespace fnv_SetRadius
 
-void __cdecl FormHeapFreeAndLog_00401030(void* p);
-struct FUN_00b3f0a0
+void __cdecl TESFile_FreeDecompressedBuffer(void* p);
+struct SetCameraVtable_Class
 {
     int m_base[8];
-    ~FUN_00b3f0a0();
+    ~SetCameraVtable_Class();
 };
-struct FUN_00aa7830
+struct IMemoryHeap_View
 {
     int m_00;
-    ~FUN_00aa7830();
+    ~IMemoryHeap_View();
 };
 struct B2AE90_NameBase
 {
@@ -10700,19 +10705,19 @@ struct B2AE90_NameBase
 struct B2AE90_Name : B2AE90_NameBase
 {
     int m_data[14];
-    void fopen_0044a730(bool a, bool b) throw();
+    void _Tidy_0044a730(bool a, bool b) throw();
     ~B2AE90_Name()
     {
         int unused[5];
         (void)unused;
-        fopen_0044a730(true, false);
+        _Tidy_0044a730(true, false);
     }
 };
 struct B2AE90_Allocator
 {
     void deallocate(void* p)
     {
-        FormHeapFreeAndLog_00401030(p);
+        TESFile_FreeDecompressedBuffer(p);
     }
 };
 struct B2AE90_ArrayBase
@@ -10729,40 +10734,41 @@ struct B2AE90_ArrayBase
 struct B2AE90_Array : B2AE90_ArrayBase
 {
     int m_extra[2];
-    void UpdateState_00b17f50();
+    void Tidy();
     ~B2AE90_Array()
     {
         int unused[7];
         (void)unused;
-        UpdateState_00b17f50();
+        Tidy();
     }
 };
-struct FUN_00b3ce30
+struct ReleaseLeafInfo_Class
 {
     int m_00;
-    ~FUN_00b3ce30();
+    ~ReleaseLeafInfo_Class();
 };
-struct B2AE90_Object : FUN_00b3f0a0
+struct B2AE90_Object : SetCameraVtable_Class
 {
-    FUN_00aa7830 m_20;
+    IMemoryHeap_View m_20;
     B2AE90_Name m_24;
     B2AE90_Array m_60;
     int m_78;
     B2AE90_Array m_7c;
-    FUN_00b3ce30 m_94;
+    ReleaseLeafInfo_Class m_94;
     ~B2AE90_Object();
 };
 // @fnv 0x00b2ae90
+// src: GUESS 0x00b2ae90 (confidence: low)
 B2AE90_Object::~B2AE90_Object()
 {}
 
-namespace fnv_00b2e3f0 {
+namespace fnv_CopyRecordRangeForward {
 // Supplied other-agent string helper model reused with credit; new record copy below.
 namespace record_model {
-extern const unsigned int DAT_010173f0;
+extern const unsigned int npos_010173f0_2;
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -10770,12 +10776,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -10891,7 +10897,7 @@ struct BxString : public BxStringVal
     }
     BxString& assign(const BxString& other)
     {
-        return AssignSubstring(other, 0, DAT_010173f0);
+        return AssignSubstring(other, 0, npos_010173f0_2);
     }
     BxString& operator=(const BxString& other)
     {
@@ -11095,7 +11101,7 @@ struct BxLengthError : public BxLogicError
     {}
 };
 
-struct FUN_00b2e680
+struct CopyConstructLeafInfo_Class
 {
     unsigned char flag;
     NiPoint3 position;
@@ -11105,7 +11111,7 @@ struct FUN_00b2e680
 };
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 11098
-typedef char FUN_00b2e680SizeCheck[(sizeof(FUN_00b2e680) == 0x54) ? 1 : -1];
+typedef char CopyConstructLeafInfoSizeCheck[(sizeof(CopyConstructLeafInfo_Class) == 0x54) ? 1 : -1];
 #endif
 #line 11099
 struct CheckedRange
@@ -11178,16 +11184,16 @@ template <class I, class O, class C, class M> inline O moveForward(I _First, I _
 }
 
 // @fnv 0x00b2e3f0
-// src: GUESS 0x00b2e3f0 (confidence: low)
-record_model::FUN_00b2e680* __cdecl Runtime_EvaluateValue_00b2e3f0(record_model::FUN_00b2e680* _First, record_model::FUN_00b2e680* _Last,
-                                                 record_model::FUN_00b2e680* _Dest)
+// src: GUESS 0x00b2e3f0 (confidence: high)
+record_model::CopyConstructLeafInfo_Class* __cdecl CopyRecordRangeForward(record_model::CopyConstructLeafInfo_Class* _First, record_model::CopyConstructLeafInfo_Class* _Last,
+                                                 record_model::CopyConstructLeafInfo_Class* _Dest)
 {
     using namespace record_model;
     return copyLoop(base(_First), base(_Last), _Dest, category(_First, _Dest), pointers(_First, _Dest), CheckedRange());
 }
-}  // namespace fnv_00b2e3f0
+}  // namespace fnv_CopyRecordRangeForward
 
-namespace fnv_00b34450 {
+namespace fnv_InsertFillNestedVectors {
 struct MoveCatQ
 {
 };
@@ -11256,22 +11262,22 @@ struct AlQ
     }
     void deallocate(ElQ* p, unsigned)
     {
-        FormHeapFreeAndLog_00401030(p);
+        TESFile_FreeDecompressedBuffer(p);
     }
     void destroy(ElQ* p)
     {
         p->~ElQ();
     }
-    static void FormHeapFreeAndLog_00401030(void*);
+    static void TESFile_FreeDecompressedBuffer(void*);
 };
 inline void FreeQ(void* p)
 {
-    AlQ::FormHeapFreeAndLog_00401030(p);
+    AlQ::TESFile_FreeDecompressedBuffer(p);
 }
-ElQ* __cdecl Object_AllocateElementStorage_00b23aa0(unsigned n, ElQ* p);
-ElQ* __cdecl Runtime_ProcessEntries_00b36d70(ElQ* f, ElQ* l, ElQ* d, AlQ& al, MoveCatQ c, TagQ t);
-ElQ* __cdecl Object_ProcessAndReturnValue_00b35da0(ElQ* f, ElQ* l, ElQ* d);
-void __cdecl Runtime_ProcessEntries_00b361b0(ElQ* f, unsigned n, const ElQ& v, AlQ& al, PtrCatQ c, TagQ t);
+ElQ* __cdecl AllocateArrayOf24ByteItems(unsigned n, ElQ* p);
+ElQ* __cdecl UninitializedSwapMoveElements(ElQ* f, ElQ* l, ElQ* d, AlQ& al, MoveCatQ c, TagQ t);
+ElQ* __cdecl MoveNestedVectorsBackward(ElQ* f, ElQ* l, ElQ* d);
+void __cdecl UninitializedFillElements(ElQ* f, unsigned n, const ElQ& v, AlQ& al, PtrCatQ c, TagQ t);
 void __cdecl BxLengthError_Thunk();
 inline ElQ* Checked_base(ElQ* const& it)
 {
@@ -11334,11 +11340,11 @@ inline PtrCatQ Ptr_cat(ElQ*&, ElQ*&)
 }
 inline ElQ* Unchecked_uninitialized_move(ElQ* f, ElQ* l, ElQ* d, AlQ& al)
 {
-    return Runtime_ProcessEntries_00b36d70(Checked_base2(f), Checked_base(l), d, al, Move_cat(d), TagQ());
+    return UninitializedSwapMoveElements(Checked_base2(f), Checked_base(l), d, al, Move_cat(d), TagQ());
 }
 inline void Unchecked_uninitialized_fill_n(ElQ* f, unsigned n, const ElQ& v, AlQ& al)
 {
-    Runtime_ProcessEntries_00b361b0(f, n, v, al, Ptr_cat(f, f), TagQ());
+    UninitializedFillElements(f, n, v, al, Ptr_cat(f, f), TagQ());
 }
 __forceinline void Destroy_range2(ElQ* f, ElQ* l, AlQ& al, PtrCatQ)
 {
@@ -11393,16 +11399,16 @@ struct VecQ
         Unchecked_uninitialized_fill_n(p, n, v, m_al);
         return p + n;
     }
-    void ForwardCall_00b33110(ElQ* f, ElQ* l);
+    void DestroyElementRange_00b33110_3(ElQ* f, ElQ* l);
     __forceinline void _DestroyI(ElQ* f, ElQ* l)
     {
         Destroy_range(f, l, m_al);
     }
-    void UpdateState_00b34450(CItQ _Where, unsigned _Count, const ElQ& _Val);
+    void InsertFillNestedVectors(CItQ _Where, unsigned _Count, const ElQ& _Val);
 };
 // @fnv 0x00b34450
-// src: GUESS 0x00b34450 (confidence: low)
-void VecQ::UpdateState_00b34450(CItQ _Where, unsigned _Count, const ElQ& _Val)
+// src: GUESS 0x00b34450 (confidence: medium)
+void VecQ::InsertFillNestedVectors(CItQ _Where, unsigned _Count, const ElQ& _Val)
 {
     unsigned _Capacity = capacity();
     if (_Count == 0)
@@ -11415,7 +11421,7 @@ void VecQ::UpdateState_00b34450(CItQ _Where, unsigned _Count, const ElQ& _Val)
         _Capacity = max_size() - _Capacity / 2 < _Capacity ? 0 : _Capacity + _Capacity / 2;
         if (_Capacity < size() + _Count)
             _Capacity = size() + _Count;
-        ElQ* _Newvec = Object_AllocateElementStorage_00b23aa0(_Capacity, 0);
+        ElQ* _Newvec = AllocateArrayOf24ByteItems(_Capacity, 0);
         ElQ* _Ptr = _Newvec;
         try
         {
@@ -11425,14 +11431,14 @@ void VecQ::UpdateState_00b34450(CItQ _Where, unsigned _Count, const ElQ& _Val)
         }
         catch (...)
         {
-            ForwardCall_00b33110(_Newvec, _Ptr);
+            DestroyElementRange_00b33110_3(_Newvec, _Ptr);
             m_al.deallocate(_Newvec, _Capacity);
             throw;
         }
         _Count += size();
         if (m_pHeadNode != 0)
         {
-            ForwardCall_00b33110(m_pHeadNode, m_last);
+            DestroyElementRange_00b33110_3(m_pHeadNode, m_last);
             Dead12();
             m_al.deallocate(m_pHeadNode, m_kRayEnd - m_pHeadNode);
         }
@@ -11462,19 +11468,19 @@ void VecQ::UpdateState_00b34450(CItQ _Where, unsigned _Count, const ElQ& _Val)
         ElQ* _Oldend = m_last;
         Dead7();
         m_last = _Umove(_Oldend - _Count, _Oldend, m_last);
-        Object_ProcessAndReturnValue_00b35da0(_Where.m_ptr, _Oldend - _Count, _Oldend);
+        MoveNestedVectorsBackward(_Where.m_ptr, _Oldend - _Count, _Oldend);
         Dead11();
         Unchecked_fill(_Where.m_ptr, _Where.m_ptr + _Count, *(const ElQ*)&_Tmp);
         Dead7();
     }
 }
-}  // namespace fnv_00b34450
+}  // namespace fnv_InsertFillNestedVectors
 
-namespace fnv_00b36600 {
+namespace fnv_AssignVectorElements {
 namespace asgnb36 {
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -11482,12 +11488,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -11804,8 +11810,8 @@ struct AsHeap
     void* Game_DoHeapAlloc(unsigned int _Size);
     void MemoryManager_Deallocate(void* _Ptr);
 };
-void FUN_00ec7c56();
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+void InvalidParameterNoInfoS_00ec7c56();
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct AsNonscalarTag
 {
 };
@@ -11876,7 +11882,7 @@ template <class I, class O, class C> inline O AsCopyOpt(I _First, I _Last, O _De
     O _Result = _Dest + _Off;
     if (_Off > 0)
     {
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     }
     return _Result;
 }
@@ -11891,7 +11897,7 @@ template <class T1, class T2> inline T2 AsUninitCopy(T1 _First, T1 _Last, T2 _De
     T2 _Result = _Dest + _Count;
     if (_Count > 0)
     {
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     }
     return _Result;
 }
@@ -12063,12 +12069,12 @@ struct AsVector : AsContainer
     {
         return AsUncheckedUninitCopy(_First, _Last, _Ptr, _Alval);
     }
-    AsVector& AssignVectorElements_00b36600(const AsVector& _Right);
+    AsVector& AssignVectorElements(const AsVector& _Right);
 };
 inline AsConstIterator::AsConstIterator(AsElem* _Ptr, const AsContainer* _Pvector)
 {
     if (!(_Pvector != 0 && ((AsVector*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((AsVector*)_Pvector)->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     this->_Set_container(_Pvector);
     _Myptr = _Ptr;
 }
@@ -12077,7 +12083,7 @@ using namespace asgnb36;
 
 // @fnv 0x00b36600
 // src: GUESS 0x00b36600 (confidence: medium)
-AsVector& AsVector::AssignVectorElements_00b36600(const AsVector& _Right)
+AsVector& AsVector::AssignVectorElements(const AsVector& _Right)
 {
     if (this != &_Right)
     {
@@ -12113,9 +12119,9 @@ AsVector& AsVector::AssignVectorElements_00b36600(const AsVector& _Right)
     }
     return *this;
 }
-}  // namespace fnv_00b36600
+}  // namespace fnv_AssignVectorElements
 
-namespace fnv_00b36b10 {
+namespace fnv_FillUninitializedInts {
 namespace fill_model {
 struct RangeTag
 {
@@ -12178,15 +12184,15 @@ inline void initFill(I first, N count, const V& value, A&, ScalarTag, RangeTag)
 }
 }
 // @fnv 0x00b36b10
-// src: GUESS 0x00b36b10 (confidence: low)
-void __cdecl Runtime_ProcessState_00b36b10(unsigned int* first, unsigned count, const unsigned int& value)
+// src: GUESS 0x00b36b10 (confidence: high)
+void __cdecl FillUninitializedInts(unsigned int* first, unsigned count, const unsigned int& value)
 {
     using namespace fill_model;
     fillChecked(first, count, value, category(first), RangeTag());
 }
-}  // namespace fnv_00b36b10
+}  // namespace fnv_FillUninitializedInts
 
-extern void __cdecl FormHeapFreeAndLog_00401030(void* p);
+extern void __cdecl TESFile_FreeDecompressedBuffer(void* p);
 template <class T> inline void swapq(T& l, T& r)
 {
     if (&l != &r)
@@ -12205,7 +12211,7 @@ struct AuxBaseQ
     AuxQ* m0;
     static void Dealloc(void* p)
     {
-        FormHeapFreeAndLog_00401030(p);
+        TESFile_FreeDecompressedBuffer(p);
     }
     ~AuxBaseQ()
     {
@@ -12224,27 +12230,27 @@ struct ValQ : AuxBaseQ
     ~ValQ()
     {}
 };
-struct FUN_00b357d0 : ValQ
+struct CopyConstructUShortVector_Class : ValQ
 {
     int mc;
     int m10;
     int m14;
-    FUN_00b357d0(const FUN_00b357d0& other);
-    ~FUN_00b357d0()
+    CopyConstructUShortVector_Class(const CopyConstructUShortVector_Class& other);
+    ~CopyConstructUShortVector_Class()
     {
         FreeBufferAndClearRange();
     }
-    FUN_00b357d0& __thiscall AssignVectorElements_00b36600(const FUN_00b357d0& o);
+    CopyConstructUShortVector_Class& __thiscall AssignVectorElements(const CopyConstructUShortVector_Class& o);
     void __thiscall FreeBufferAndClearRange();
-    void __thiscall UpdateFields_00b36f60(FUN_00b357d0& o);
+    void __thiscall SwapVectorContents(CopyConstructUShortVector_Class& o);
 };
 inline void PadQ()
 {
     int dq[81];
 }
 // @fnv 0x00b36f60
-// src: GUESS 0x00b36f60 (confidence: low)
-void __thiscall FUN_00b357d0::UpdateFields_00b36f60(FUN_00b357d0& o)
+// src: GUESS 0x00b36f60 (confidence: high)
+void __thiscall CopyConstructUShortVector_Class::SwapVectorContents(CopyConstructUShortVector_Class& o)
 {
     if (this == &o)
         ;
@@ -12258,15 +12264,15 @@ void __thiscall FUN_00b357d0::UpdateFields_00b36f60(FUN_00b357d0& o)
     else
     {
         SwapAux(o);
-        FUN_00b357d0 ts = *this;
-        AssignVectorElements_00b36600(o);
-        o.AssignVectorElements_00b36600(ts);
+        CopyConstructUShortVector_Class ts = *this;
+        AssignVectorElements(o);
+        o.AssignVectorElements(ts);
         PadQ();
     }
 }
 
-namespace fnv_00b37190 {
-extern void __cdecl FormHeapFreeAndLog_00401030(void* p);
+namespace fnv_SwapVectorStorage {
+extern void __cdecl TESFile_FreeDecompressedBuffer(void* p);
 template <class T> inline void swapq(T& l, T& r)
 {
     if (&l != &r)
@@ -12285,7 +12291,7 @@ struct AuxBaseQ
     AuxQ* m0;
     static void Dealloc(void* p)
     {
-        FormHeapFreeAndLog_00401030(p);
+        TESFile_FreeDecompressedBuffer(p);
     }
     ~AuxBaseQ()
     {
@@ -12304,27 +12310,27 @@ struct ValQ : AuxBaseQ
     ~ValQ()
     {}
 };
-struct FUN_00b357d0 : ValQ
+struct CopyConstructUShortVector_Class : ValQ
 {
     int mc;
     int m10;
     int m14;
-    FUN_00b357d0(const FUN_00b357d0& other);
-    ~FUN_00b357d0()
+    CopyConstructUShortVector_Class(const CopyConstructUShortVector_Class& other);
+    ~CopyConstructUShortVector_Class()
     {
         FreeBufferAndClearRange();
     }
-    FUN_00b357d0& __thiscall AssignVectorElements_00b36600(const FUN_00b357d0& o);
+    CopyConstructUShortVector_Class& __thiscall AssignVectorElements(const CopyConstructUShortVector_Class& o);
     void __thiscall FreeBufferAndClearRange();
-    void __thiscall UpdateState_00b37190(FUN_00b357d0& o);
+    void __thiscall SwapVectorStorage(CopyConstructUShortVector_Class& o);
 };
 inline void PadQ()
 {
     int dq[81];
 }
 // @fnv 0x00b37190
-// src: GUESS 0x00b37190 (confidence: low)
-void __thiscall FUN_00b357d0::UpdateState_00b37190(FUN_00b357d0& o)
+// src: GUESS 0x00b37190 (confidence: high)
+void __thiscall CopyConstructUShortVector_Class::SwapVectorStorage(CopyConstructUShortVector_Class& o)
 {
     if (this == &o)
         ;
@@ -12338,20 +12344,20 @@ void __thiscall FUN_00b357d0::UpdateState_00b37190(FUN_00b357d0& o)
     else
     {
         SwapAux(o);
-        FUN_00b357d0 ts = *this;
-        AssignVectorElements_00b36600(o);
-        o.AssignVectorElements_00b36600(ts);
+        CopyConstructUShortVector_Class ts = *this;
+        AssignVectorElements(o);
+        o.AssignVectorElements(ts);
         PadQ();
     }
 }
-}  // namespace fnv_00b37190
+}  // namespace fnv_SwapVectorStorage
 
-namespace fnv_00b3c3f0 {
+namespace fnv_ConstructRuntimeError {
 extern "C" size_t __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
 extern "C" int __cdecl memmove_s(void* pvDst, unsigned int uiDstSize, const void* pvSrc, unsigned int ItemUpdateArray);
 void* __cdecl operator new(unsigned int uiSize);
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 namespace std {
 class bad_alloc
 {
@@ -12536,7 +12542,7 @@ struct String : public StringVal
     const char& operator[](unsigned int uiOff) const
     {
         if (!(uiOff <= m_uiSize))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         do
         {
         } while (0);
@@ -12648,33 +12654,34 @@ class RuntimeError_b3c3 : public Exception_b3c3
     String m_kStr;
 };
 
-class FUN_00b3c3f0 : public RuntimeError_b3c3
+class ConstructRuntimeError_Class : public RuntimeError_b3c3
 {
 // @fnv 0x00b3c3f0
+// src: GUESS 0x00b3c3f0 (confidence: high)
   public:
-    FUN_00b3c3f0(const String& kMessage) : RuntimeError_b3c3(kMessage)
+    ConstructRuntimeError_Class(const String& kMessage) : RuntimeError_b3c3(kMessage)
     {}
-    virtual ~FUN_00b3c3f0() throw()
+    virtual ~ConstructRuntimeError_Class() throw()
     {}
 };
 
 void* MakeError_b3c3()
 {
-    return new FUN_00b3c3f0(String(""));
+    return new ConstructRuntimeError_Class(String(""));
 }
-}  // namespace fnv_00b3c3f0
+}  // namespace fnv_ConstructRuntimeError
 
-namespace fnv_00b326e0 {
+namespace fnv_ConstructVectorWithAllocator {
 void __cdecl operator delete(void* _Ptr) throw();
 namespace valb326 {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
     _Ptr->~T();
 }
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -12682,12 +12689,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -13193,7 +13200,7 @@ template <class I, class O, class C> inline O GvCopyOpt(I _First, I _Last, O _De
     int _Off = _Last - _First;
     O _Result = _Dest + _Off;
     if (_Off > 0)
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     return _Result;
 }
 template <class I, class O> inline O GvUncheckedCopy(I _First, I _Last, O _Dest)
@@ -13228,7 +13235,7 @@ inline F GvUninitCopy(I _First, I _Last, F _Dest, A&, GvScalarTag, GvRangeChecke
     unsigned int _Count = (unsigned int)(_Last - _First);
     F _Result = _Dest + _Count;
     if (_Count > 0)
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     return _Result;
 }
 template <class I, class F, class A> inline F GvUncheckedUninitCopy(I _First, I _Last, F _Dest, A& _Al)
@@ -13319,7 +13326,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Pvector != 0 && ((GvVector<T>*)_Pvector)->_Myfirst <= _Ptr &&
                   _Ptr <= ((GvVector<T>*)_Pvector)->_Mylast))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         this->_Set_container(_Pvector);
@@ -13330,14 +13337,14 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!this->_Has_container())
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         {
             if (!(_Myptr + _Off <= ((GvVector<T>*)this->_Getmycont())->_Mylast &&
                   _Myptr + _Off >= ((GvVector<T>*)this->_Getmycont())->_Myfirst))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         _Myptr += _Off;
@@ -13348,7 +13355,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         do
@@ -13365,7 +13372,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return _Myptr - _Right._Myptr;
@@ -13544,7 +13551,7 @@ template <class T> struct GvVector : GvVectorVal<T>
         {
             if (!(_Pos < size()))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return *(_Myfirst + _Pos);
@@ -13609,30 +13616,31 @@ template <class T> struct GvVector : GvVectorVal<T>
 };
 }
 using namespace valb326;
-struct FUN_00b326e0 : GvAuxBase<GvAlloc<unsigned short> >
+struct ConstructVectorWithAllocator_Class_00b326e0 : GvAuxBase<GvAlloc<unsigned short> >
 {
     GvAlloc<unsigned short> _Alval;
-    FUN_00b326e0(GvAlloc<unsigned short> _Al);
+    ConstructVectorWithAllocator_Class_00b326e0(GvAlloc<unsigned short> _Al);
 };
 // @fnv 0x00b326e0
+// src: GUESS 0x00b326e0 (confidence: medium)
 // pdb: std::vector<unsigned short *,std::allocator<unsigned short *> >::push_back | IndexedGeometry.obj | debug, object-file run extension, low
 // pdb params: _Val
 // pdb locals: _Idx
-FUN_00b326e0::FUN_00b326e0(GvAlloc<unsigned short> _Al) : GvAuxBase<GvAlloc<unsigned short> >(_Al), _Alval(_Al)
+ConstructVectorWithAllocator_Class_00b326e0::ConstructVectorWithAllocator_Class_00b326e0(GvAlloc<unsigned short> _Al) : GvAuxBase<GvAlloc<unsigned short> >(_Al), _Alval(_Al)
 {}
-}  // namespace fnv_00b326e0
+}  // namespace fnv_ConstructVectorWithAllocator
 
-namespace fnv_00b35a90 {
+namespace fnv_CopyUShortVectorsForward {
 void __cdecl operator delete(void* _Ptr) throw();
 namespace cpyb35a {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
     _Ptr->~T();
 }
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -13640,12 +13648,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -14149,7 +14157,7 @@ template <class I, class O, class C> inline O GvCopyOpt(I _First, I _Last, O _De
     int _Off = _Last - _First;
     O _Result = _Dest + _Off;
     if (_Off > 0)
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     return _Result;
 }
 template <class I, class O> inline O GvUncheckedCopy(I _First, I _Last, O _Dest)
@@ -14184,7 +14192,7 @@ inline F GvUninitCopy(I _First, I _Last, F _Dest, A&, GvScalarTag, GvRangeChecke
     unsigned int _Count = (unsigned int)(_Last - _First);
     F _Result = _Dest + _Count;
     if (_Count > 0)
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     return _Result;
 }
 template <class I, class F, class A> inline F GvUncheckedUninitCopy(I _First, I _Last, F _Dest, A& _Al)
@@ -14275,7 +14283,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Pvector != 0 && ((GvVector<T>*)_Pvector)->_Myfirst <= _Ptr &&
                   _Ptr <= ((GvVector<T>*)_Pvector)->_Mylast))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         this->_Set_container(_Pvector);
@@ -14286,14 +14294,14 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!this->_Has_container())
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         {
             if (!(_Myptr + _Off <= ((GvVector<T>*)this->_Getmycont())->_Mylast &&
                   _Myptr + _Off >= ((GvVector<T>*)this->_Getmycont())->_Myfirst))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         _Myptr += _Off;
@@ -14304,7 +14312,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         do
@@ -14321,7 +14329,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return _Myptr - _Right._Myptr;
@@ -14500,7 +14508,7 @@ template <class T> struct GvVector : GvVectorVal<T>
         {
             if (!(_Pos < size()))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return *(_Myfirst + _Pos);
@@ -14567,47 +14575,47 @@ struct GvItem;
 }
 using namespace cpyb35a;
 // @fnv 0x00b35a90
-// src: GUESS 0x00b35a90 (confidence: low)
-GvVector<unsigned short>* Runtime_EvaluateValue_00b35a90(GvVector<unsigned short>* _First, GvVector<unsigned short>* _Last,
+// src: GUESS 0x00b35a90 (confidence: high)
+GvVector<unsigned short>* CopyUShortVectorsForward(GvVector<unsigned short>* _First, GvVector<unsigned short>* _Last,
                                        GvVector<unsigned short>* _Dest)
 {
     return GvCopyOpt(GvCheckedBase(_First), GvCheckedBase(_Last), _Dest, GvIterRandom(_First, _Dest),
                      GvPtrCat(_First, _Dest), GvRangeCheckedTag());
 }
-}  // namespace fnv_00b35a90
+}  // namespace fnv_CopyUShortVectorsForward
 
 // @fnv 0x00b32bb0
 // src: GUESS 0x00b32bb0 (confidence: low)
-void Vec18::ForwardCall_00b32bb0(Elem18* first, Elem18* last)
+void Vec18::DestroyRange(Elem18* first, Elem18* last)
 {
     VdDestroyRange((VdVector<unsigned short>*)first, (VdVector<unsigned short>*)last,
                    *(VdAlloc<VdVector<unsigned short> >*)this);
 }
 
-inline NonScalarTag PtrCat_b33110(Value*&, Value*&)
+inline NonScalarTag DestroyElementRange(Value*&, Value*&)
 {
     NonScalarTag _Cat;
     return _Cat;
 }
-inline void DRange2_b33110(Value* _First, Value* _Last, NonScalarTag)
+inline void DestroyElementRange_00b33110_2(Value* _First, Value* _Last, NonScalarTag)
 {
     for (; _First != _Last; ++_First)
         _First->~Value();
 }
-__forceinline void DRange1_b33110(Value* _First, Value* _Last)
+__forceinline void DestroyElementRange_00b33110(Value* _First, Value* _Last)
 {
-    DRange2_b33110(_First, _Last, PtrCat_b33110(_First, _Last));
+    DestroyElementRange_00b33110_2(_First, _Last, DestroyElementRange(_First, _Last));
 }
-struct Outer_b33110
+struct DestroyElementRange_Outer
 {
-    void ForwardCall_00b33110(Value* _First, Value* _Last);
+    void DestroyElementRange_00b33110_3(Value* _First, Value* _Last);
 };
 
 // @fnv 0x00b33110
-// src: GUESS 0x00b33110 (confidence: low)
-void Outer_b33110::ForwardCall_00b33110(Value* _First, Value* _Last)
+// src: GUESS 0x00b33110 (confidence: high)
+void DestroyElementRange_Outer::DestroyElementRange_00b33110_3(Value* _First, Value* _Last)
 {
-    DRange1_b33110(_First, _Last);
+    DestroyElementRange_00b33110(_First, _Last);
 }
 
 struct AllocQ
@@ -14621,24 +14629,25 @@ static __forceinline void PadF()
 {
     int aiD[11];
 }
-struct FUN_00b326e0
+struct ConstructVectorWithAllocator_Class_00b326e0
 {
     int first, last, end;
-    FUN_00b326e0(AllocQ a);
-    ~FUN_00b326e0();
+    ConstructVectorWithAllocator_Class_00b326e0(AllocQ a);
+    ~ConstructVectorWithAllocator_Class_00b326e0();
 };
-struct FUN_00b311b0 : FUN_00b326e0
+struct ConstructNullFilledVector_Class : ConstructVectorWithAllocator_Class_00b326e0
 {
-    void UpdateFields_00b32600(unsigned int n, void* const& v);
-    explicit FUN_00b311b0(unsigned int n);
+    void ConstructFilledIntVector(unsigned int n, void* const& v);
+    explicit ConstructNullFilledVector_Class(unsigned int n);
 };
 // @fnv 0x00b311b0
+// src: GUESS 0x00b311b0 (confidence: medium)
 // pdb: std::_Move<std::vector<unsigned short,std::allocator<unsigned short> > *,std::vector<unsigned short,std::allocator<unsigned short> > *> | IndexedGeometry.obj | retail, object-file run extension, low
 // pdb params: _First, _Last, _Dest
-FUN_00b311b0::FUN_00b311b0(unsigned int n) : FUN_00b326e0(AllocQ())
+ConstructNullFilledVector_Class::ConstructNullFilledVector_Class(unsigned int n) : ConstructVectorWithAllocator_Class_00b326e0(AllocQ())
 {
     PadF();
-    UpdateFields_00b32600(n, (void*)0);
+    ConstructFilledIntVector(n, (void*)0);
 }
 
 void __cdecl operator delete(void*) throw();
@@ -14811,7 +14820,7 @@ struct Value31 : VectorVal31<int>
         destroy_range31(first, last, unk08);
     }
 // src: GUESS 0x00b17f50 (confidence: low)
-    void UpdateState_00b17f50()
+    void Tidy()
     {
         if (unk0c)
         {
@@ -14824,21 +14833,22 @@ struct Value31 : VectorVal31<int>
     }
     ~Value31()
     {
-        UpdateState_00b17f50();
+        Tidy();
     }
 };
-struct FUN_00b31ad0 : VectorVal31<Value31>
+struct ConstructStripsVector_Class : VectorVal31<Value31>
 {
     Value31* unk0c;
     Value31* unk10;
     Value31* unk14;
-    void UpdateFields_00b32ce0(unsigned count, const Value31& value);
-    explicit FUN_00b31ad0(unsigned count);
+    void ConstructFilledElementVector(unsigned count, const Value31& value);
+    explicit ConstructStripsVector_Class(unsigned count);
 };
 // @fnv 0x00b31ad0
-FUN_00b31ad0::FUN_00b31ad0(unsigned count) : VectorVal31<Value31>()
+// src: GUESS 0x00b31ad0 (confidence: medium)
+ConstructStripsVector_Class::ConstructStripsVector_Class(unsigned count) : VectorVal31<Value31>()
 {
-    UpdateFields_00b32ce0(count, Value31());
+    ConstructFilledElementVector(count, Value31());
 }
 
 struct Elem24Q
@@ -14852,8 +14862,8 @@ struct AlQ134
 {
     int x;
 };
-void __cdecl Runtime_ProcessEntries_00b361b0(Elem24Q* f, unsigned int n, const Elem24Q& v, AlQ134& al, NonScalarTagQ, RangeTagQ);
-void __stdcall FUN_00ec7894(int, int);
+void __cdecl UninitializedFillElements(Elem24Q* f, unsigned int n, const Elem24Q& v, AlQ134& al, NonScalarTagQ, RangeTagQ);
+void __stdcall __CxxThrowException_00ec7894(int, int);
 inline void PadAQ()
 {
     int a[26];
@@ -14869,7 +14879,7 @@ inline NonScalarTagQ PtrCatQ(Elem24Q*&, Elem24Q*&)
 }
 inline void UfillInnerQ(Elem24Q* f, unsigned int n, const Elem24Q& v, AlQ134& al)
 {
-    Runtime_ProcessEntries_00b361b0(f, n, v, al, PtrCatQ(f, f), RangeTagQ());
+    UninitializedFillElements(f, n, v, al, PtrCatQ(f, f), RangeTagQ());
 }
 struct Vec134Q
 {
@@ -14878,21 +14888,21 @@ struct Vec134Q
     Elem24Q* first;
     Elem24Q* last;
     Elem24Q* end;
-    bool UpdateState_00b1f590(unsigned int n);
-    void ReleaseStorage_00b331c0();
+    bool Buy(unsigned int n);
+    void ReleaseStripVector();
     Elem24Q* UfillQ(Elem24Q* p, unsigned int n, const Elem24Q& v)
     {
         PadAQ();
         UfillInnerQ(p, n, v, al);
         return p + n;
     }
-    void UpdateFields_00b32ce0(unsigned int n, const Elem24Q& v);
+    void ConstructFilledElementVector(unsigned int n, const Elem24Q& v);
 };
 // @fnv 0x00b32ce0
-// src: GUESS 0x00b32ce0 (confidence: low)
-void Vec134Q::UpdateFields_00b32ce0(unsigned int n, const Elem24Q& v)
+// src: GUESS 0x00b32ce0 (confidence: medium)
+void Vec134Q::ConstructFilledElementVector(unsigned int n, const Elem24Q& v)
 {
-    if (UpdateState_00b1f590(n))
+    if (Buy(n))
     {
         try
         {
@@ -14901,8 +14911,8 @@ void Vec134Q::UpdateFields_00b32ce0(unsigned int n, const Elem24Q& v)
         }
         catch (...)
         {
-            ReleaseStorage_00b331c0();
-            FUN_00ec7894(0, 0);
+            ReleaseStripVector();
+            __CxxThrowException_00ec7894(0, 0);
         }
     }
 }
@@ -14910,10 +14920,10 @@ void Vec134Q::UpdateFields_00b32ce0(unsigned int n, const Elem24Q& v)
 struct V24
 {
     int m00, m04, m08, m0c, m10, m14;
-    V24& UpdateState_00b36330(const V24& r);
+    V24& AssignIntVector(const V24& r);
     V24& operator=(const V24& r)
     {
-        return UpdateState_00b36330(r);
+        return AssignIntVector(r);
     }
 };
 static __forceinline void Dead75Q()
@@ -14939,8 +14949,8 @@ __forceinline _OutIt CopyOptF(_InIt _First, _InIt _Last, _OutIt _Dest, random_ac
     return _Result;
 }
 // @fnv 0x00b35b60
-// src: GUESS 0x00b35b60 (confidence: low)
-V24* Object_ProcessAndReturnValue_00b35b60(V24* _First, V24* _Last, V24* _Dest)
+// src: GUESS 0x00b35b60 (confidence: medium)
+V24* CopyVectorRangeForward(V24* _First, V24* _Last, V24* _Dest)
 {
     return CopyOptF(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                     _Ptr_catS(_First, _Dest), _Range_checked_iterator_tagS());
@@ -14949,10 +14959,10 @@ V24* Object_ProcessAndReturnValue_00b35b60(V24* _First, V24* _Last, V24* _Dest)
 struct CopyValue
 {
     char m_data[0x18];
-    CopyValue& UpdateState_00b36330(const CopyValue& other);
+    CopyValue& AssignIntVector(const CopyValue& other);
     CopyValue& operator=(const CopyValue& other)
     {
-        return UpdateState_00b36330(other);
+        return AssignIntVector(other);
     }
 };
 static __forceinline void Dead82()
@@ -14960,8 +14970,8 @@ static __forceinline void Dead82()
     int aiD[82];
 }
 // @fnv 0x00b36000
-// src: GUESS 0x00b36000 (confidence: low)
-CopyValue* __cdecl Object_ProcessAndReturnValue_00b36000(CopyValue* first, CopyValue* last, CopyValue* dest)
+// src: GUESS 0x00b36000 (confidence: high)
+CopyValue* __cdecl CopyValueRangeReturnEnd(CopyValue* first, CopyValue* last, CopyValue* dest)
 {
     CopyValue* result = dest + (last - first);
     Dead82();
@@ -14989,7 +14999,7 @@ template <class T> struct ValueBase : ContainerAlloc31<Alloc31<T> >
         throw buyUShort::BxLengthError("vector<T> too long");
     }
 // src: GUESS 0x00b34cd0 (confidence: low)
-    bool UpdateState_00b34cd0(unsigned capacity)
+    bool _Buy(unsigned capacity)
     {
         first = 0, last = 0, limit = 0;
         if (capacity == 0)
@@ -15006,14 +15016,15 @@ template <class T> struct ValueBase : ContainerAlloc31<Alloc31<T> >
     }
 };
 }
-struct FUN_00b336a0 : vector_ctor_model::ValueBase<unsigned short>
+struct ConstructUShortVector_Class : vector_ctor_model::ValueBase<unsigned short>
 {
-    FUN_00b336a0();
+    ConstructUShortVector_Class();
 };
 // @fnv 0x00b336a0
-FUN_00b336a0::FUN_00b336a0() : vector_ctor_model::ValueBase<unsigned short>()
+// src: GUESS 0x00b336a0 (confidence: high)
+ConstructUShortVector_Class::ConstructUShortVector_Class() : vector_ctor_model::ValueBase<unsigned short>()
 {
-    UpdateState_00b34cd0(0);
+    _Buy(0);
 }
 
 namespace copy_short {
@@ -15037,11 +15048,11 @@ struct Container
 {
     void* proxy;
 };
-struct FUN_00b20ba0 : Container
+struct ConstructContainerProxy_Class : Container
 {
     record_model::BxAllocT<Container> auxiliaryAllocator;
-    FUN_00b20ba0(Allocator allocator);
-    ~FUN_00b20ba0()
+    ConstructContainerProxy_Class(Allocator allocator);
+    ~ConstructContainerProxy_Class()
     {
         auxiliaryAllocator.deallocate((Container*)proxy, 1);
     }
@@ -15101,19 +15112,19 @@ inline unsigned short* initializeCopy(const unsigned short* first, const unsigne
     return result;
 }
 // src: GUESS 0x00b362c0 (confidence: low)
-inline unsigned short* __cdecl Object_ProcessAndReturnValue_00b362c0(Iterator first, Iterator last, unsigned short* dest, Allocator& allocator)
+inline unsigned short* __cdecl CopyUShortsToUninitialized(Iterator first, Iterator last, unsigned short* dest, Allocator& allocator)
 {
     return initializeCopy(checkedBase(first), checkedBase(last), dest, allocator, pointerCategory(first, dest),
                           CheckedRange());
 }
 // Unit-local view of hkVector4 for the code in namespace copy_short: built on the shared hkVector4, that code does not compile or does not match.
-template <class T> struct Vector_copy_short : FUN_00b20ba0
+template <class T> struct Vector_copy_short : ConstructContainerProxy_Class
 {
     Allocator allocator;
     unsigned short* first;
     unsigned short* last;
     unsigned short* limit;
-    Vector_copy_short(Allocator source) : FUN_00b20ba0(source), allocator(source)
+    Vector_copy_short(Allocator source) : ConstructContainerProxy_Class(source), allocator(source)
     {}
     unsigned int size() const
     {
@@ -15132,7 +15143,7 @@ template <class T> struct Vector_copy_short : FUN_00b20ba0
         return allocator.max_size();
     }
 // src: GUESS 0x00b34cd0 (confidence: low)
-    bool UpdateState_00b34cd0(unsigned int _Capacity)
+    bool _Buy(unsigned int _Capacity)
     {
         first = 0, last = 0, limit = 0;
         if (_Capacity == 0)
@@ -15168,25 +15179,26 @@ template <class T> struct Vector_copy_short : FUN_00b20ba0
     }
     unsigned short* copy(Iterator first, Iterator last, unsigned short* dest)
     {
-        return Object_ProcessAndReturnValue_00b362c0(first, last, dest, allocator);
+        return CopyUShortsToUninitialized(first, last, dest, allocator);
     }
 };
 inline Iterator::Iterator(unsigned short* position, const Container* owner)
 {
     if (!owner || ((const Vector_copy_short<unsigned short>*)owner)->first > position ||
         position > ((const Vector_copy_short<unsigned short>*)owner)->last)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     setContainer(owner);
     pointer = position;
 }
-struct FUN_00b357d0 : Vector_copy_short<unsigned short>
+struct CopyConstructUShortVector_Class : Vector_copy_short<unsigned short>
 {
-    FUN_00b357d0(const FUN_00b357d0& other);
+    CopyConstructUShortVector_Class(const CopyConstructUShortVector_Class& other);
 };
 // @fnv 0x00b357d0
-FUN_00b357d0::FUN_00b357d0(const FUN_00b357d0& other) : Vector_copy_short<unsigned short>(other.allocator)
+// src: GUESS 0x00b357d0 (confidence: high)
+CopyConstructUShortVector_Class::CopyConstructUShortVector_Class(const CopyConstructUShortVector_Class& other) : Vector_copy_short<unsigned short>(other.allocator)
 {
-    if (UpdateState_00b34cd0(other.size()))
+    if (_Buy(other.size()))
     {
         try
         {
@@ -15222,17 +15234,17 @@ template <class C, class Traits, class A> class basic_string
   public:
     basic_string(const basic_string& rhs)
     {
-        fopen_0044a730(false, 0);
-        AssignSubstring(rhs, 0, record_model::DAT_010173f0);
+        _Tidy_0044a730(false, 0);
+        AssignSubstring(rhs, 0, record_model::npos_010173f0_2);
     }
     ~basic_string()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
 
   protected:
 // src: XBOX_PDB 0x0044a730
-    void fopen_0044a730(bool built, unsigned count)
+    void _Tidy_0044a730(bool built, unsigned count)
     {
         if (!built)
             ;
@@ -15261,7 +15273,7 @@ template <class C, class Traits, class A> class basic_string
 
   public:
     basic_string& AssignSubstring(const basic_string&, unsigned, unsigned);
-    int UpdateFields_00ac9da0(const basic_string&) const;
+    int compare_00ac9da0(const basic_string&) const;
 };
 typedef basic_string<char, record_model::BxStrTraits, Allocator> MapKey;
 struct MapValue
@@ -15328,16 +15340,16 @@ struct LookupConstIter : Bidit
     LookupConstIter(LookupNode* p, const ContainerBase* owner) : node(p)
     {
         if (!owner)
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         this->_Set_container(owner);
     }
     bool operator==(const LookupConstIter& rhs) const
     {
         if (!(this->_Has_container() && this->_Same_container(rhs)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return node == rhs.node;
     }
-    const MapValue& EvaluateValue_00b3b090() const;
+    const MapValue& DereferenceMapIterator() const;
     LookupNode* getNode() const
     {
         return node;
@@ -15349,14 +15361,14 @@ struct LookupIter : LookupConstIter
     {}
     MapValue& dereference() const
     {
-        return const_cast<MapValue&>(LookupConstIter::EvaluateValue_00b3b090());
+        return const_cast<MapValue&>(LookupConstIter::DereferenceMapIterator());
     }
 };
 struct LookupCompare
 {
     bool operator()(const MapKey& a, const MapKey& b) const
     {
-        return a.UpdateFields_00ac9da0(b) < 0;
+        return a.compare_00ac9da0(b) < 0;
     }
 };
 struct LookupMap : ContainerBase
@@ -15366,11 +15378,11 @@ struct LookupMap : ContainerBase
     int nodeAllocator, pointerAllocator, valueAllocator;
     LookupNode* head;
     unsigned size;
-    LookupNode* ProcessEntries_00b3afe0(const MapKey&);
-    LookupIter ProcessAndReturnValue_00b398c0(LookupConstIter, const MapValue&);
+    LookupNode* FindLowerBoundNode(const MapKey&);
+    LookupIter InsertWithHint(LookupConstIter, const MapValue&);
     LookupIter lower(const MapKey& key)
     {
-        return LookupIter(ProcessEntries_00b3afe0(key), this);
+        return LookupIter(FindLowerBoundNode(key), this);
     }
     LookupIter end()
     {
@@ -15384,38 +15396,38 @@ struct LookupMap : ContainerBase
     {
         return value(p).first;
     }
-    int& UpdateState_00b39210(const MapKey& sought);
+    int& GetOrInsertMapValue(const MapKey& sought);
 };
 
 // src: GUESS 0x00b3b090 (confidence: low)
-inline const MapValue& LookupConstIter::EvaluateValue_00b3b090() const
+inline const MapValue& LookupConstIter::DereferenceMapIterator() const
 {
     if (!this->_Has_container())
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     if (!(node != static_cast<const LookupMap*>(this->_Getmycont())->head))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     return LookupMap::value(node);
 }
 // @fnv 0x00b39210
-// src: GUESS 0x00b39210 (confidence: low)
+// src: GUESS 0x00b39210 (confidence: high)
 // pdb: std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> > >::operator[] | IdvSpline.obj | debug, call graph, medium
 // pdb params: _Keyval
 // pdb locals: _Where
-int& LookupMap::UpdateState_00b39210(const MapKey& sought)
+int& LookupMap::GetOrInsertMapValue(const MapKey& sought)
 {
     LookupIter where = lower(sought);
     if (where == end() || comp(sought, key(where.getNode())))
-        where = ProcessAndReturnValue_00b398c0(where, MapValue(sought, int()));
+        where = InsertWithHint(where, MapValue(sought, int()));
     return where.dereference().second;
 }
 
 }
 
 namespace spill_edge {
-extern "C" ElQ_aceeb0* __cdecl Runtime_EvaluateValue_00b36ef0(ElQ_aceeb0*, ElQ_aceeb0*, ElQ_aceeb0*, AlQ_aceeb0&);
+extern "C" InsertCharacter_ElQ* __cdecl UninitializedCopyUShortRange(InsertCharacter_ElQ*, InsertCharacter_ElQ*, InsertCharacter_ElQ*, InsertCharacter_AlQ&);
 }
 namespace insert16_detail {
-typedef ElQ_aceeb0 E;
+typedef InsertCharacter_ElQ E;
 
 struct _Scalar_ptr_iterator_tag
 {
@@ -15508,14 +15520,14 @@ template <class I, class O> inline _Random_access_iterator_tag iterRandom(const 
     return cat;
 }
 // src: GUESS 0x00b35e60 (confidence: low)
-template <class I, class O> inline O Object_ProcessAndReturnValue_00b35e60(I first, I last, O dest)
+template <class I, class O> inline O MoveUShortsBackward(I first, I last, O dest)
 {
     return moveBackward(_Checked_base(first), _Checked_base(last), dest, iterRandom(first, dest), _Move_cat(dest),
                         _Range_checked_iterator_tag());
 }
 
 // src: GUESS 0x00b35f00 (confidence: low)
-template <class T> inline T* Object_UpdateFields_00b35f00(unsigned int count, T*)
+template <class T> inline T* AllocateUShortArray(unsigned int count, T*)
 {
     if (count <= 0)
         count = 0;
@@ -15535,7 +15547,7 @@ inline O copyScalar(I first, I last, O dest, A&, insert16_detail::_Scalar_ptr_it
     return result;
 }
 // src: GUESS 0x00b36ef0 (confidence: low)
-template <class I, class O, class A> inline O Runtime_EvaluateValue_00b36ef0(I first, I last, O dest, A& al)
+template <class I, class O, class A> inline O UninitializedCopyUShortRange(I first, I last, O dest, A& al)
 {
     return copyScalar(insert16_detail::_Checked_base(first), insert16_detail::_Checked_base(last), dest, al,
                       insert16_detail::_Ptr_cat(first, dest), insert16_detail::_Range_checked_iterator_tag());
@@ -15545,18 +15557,18 @@ void __cdecl Object_FillUInt16Range(E*, unsigned int, const E&);
 
 template <class I, class O, class A> inline O copyRaw(I first, I last, O dest, A& al)
 {
-    return Runtime_EvaluateValue_00b36ef0(first, last, dest, al);
+    return UninitializedCopyUShortRange(first, last, dest, al);
 }
 template <class I, class O, class A, class M>
 inline O moveRaw(I first, I last, O dest, A& al, M, insert16_detail::_Range_checked_iterator_tag)
 {
-    return Runtime_EvaluateValue_00b36ef0(first, last, dest, al);
+    return UninitializedCopyUShortRange(first, last, dest, al);
 }
 
 template <class I, class O, class A, class M>
 inline O moveSpillRaw(I first, I last, O dest, A& al, M, insert16_detail::_Range_checked_iterator_tag)
 {
-    return spill_edge::Runtime_EvaluateValue_00b36ef0(first, last, dest, al);
+    return spill_edge::UninitializedCopyUShortRange(first, last, dest, al);
 }
 template <class I, class O, class A> inline O moveUnchecked(I first, I last, O dest, A& al)
 {
@@ -15598,43 +15610,43 @@ inline unsigned int Insert16Max()
     unsigned int count = 0x7fffffff;
     return 0 < count ? count : 1;
 }
-inline ElQ_aceeb0* Insert16Allocate(unsigned int count)
+inline InsertCharacter_ElQ* Insert16Allocate(unsigned int count)
 {
-    return insert16_detail::Object_UpdateFields_00b35f00(count, (ElQ_aceeb0*)0);
+    return insert16_detail::AllocateUShortArray(count, (InsertCharacter_ElQ*)0);
 }
-inline void Insert16Deallocate(ElQ_aceeb0* ptr, unsigned int)
+inline void Insert16Deallocate(InsertCharacter_ElQ* ptr, unsigned int)
 {
     operator delete(ptr);
 }
-struct Insert16Ops : VecQ_aceeb0
+struct Insert16Ops : InsertCharacter_VecQ
 {
 // src: GUESS 0x00b0fb80 (confidence: medium)
     static void BxLengthError_Thunk()
     {
         throw buyUShort::BxLengthError("vector<T> too long");
     }
-    template <class I> ElQ_aceeb0* move(I first, I last, ElQ_aceeb0* ptr)
+    template <class I> InsertCharacter_ElQ* move(I first, I last, InsertCharacter_ElQ* ptr)
     {
         return insert16_detail::moveUnchecked(first, last, ptr, _Alval);
     }
-    template <class I> __forceinline ElQ_aceeb0* moveSpill(I first, I last, ElQ_aceeb0* ptr)
+    template <class I> __forceinline InsertCharacter_ElQ* moveSpill(I first, I last, InsertCharacter_ElQ* ptr)
     {
         return insert16_detail::moveSpillUnchecked(first, last, ptr, _Alval);
     }
 // src: GUESS 0x00b35580 (confidence: medium)
-    ElQ_aceeb0* Fill_Thunk(ElQ_aceeb0* ptr, unsigned int count, const ElQ_aceeb0& value)
+    InsertCharacter_ElQ* Fill_Thunk(InsertCharacter_ElQ* ptr, unsigned int count, const InsertCharacter_ElQ& value)
     {
         insert16_detail::fillUnchecked(ptr, count, value, _Alval);
         return ptr + count;
     }
-    void destroy(ElQ_aceeb0* first, ElQ_aceeb0* last)
+    void destroy(InsertCharacter_ElQ* first, InsertCharacter_ElQ* last)
     {
         insert16_detail::destroyRaw(first, last, _Alval);
     }
 };
 // @fnv 0x00b34e10
-// src: GUESS 0x00b34e10 (confidence: low)
-void VecQ_aceeb0::UpdateState_00b34e10(CItQ_aceeb0 _Where, unsigned int _Count, const ElQ_aceeb0& _Val)
+// src: GUESS 0x00b34e10 (confidence: high)
+void InsertCharacter_VecQ::InsertFillUShorts(InsertCharacter_CItQ _Where, unsigned int _Count, const InsertCharacter_ElQ& _Val)
 {
 
     unsigned int _Capacity = capacity();
@@ -15648,8 +15660,8 @@ void VecQ_aceeb0::UpdateState_00b34e10(CItQ_aceeb0 _Where, unsigned int _Count, 
         _Capacity = Insert16Max() - _Capacity / 2 < _Capacity ? 0 : _Capacity + _Capacity / 2;
         if (_Capacity < size() + _Count)
             _Capacity = size() + _Count;
-        ElQ_aceeb0* _Newvec = Insert16Allocate(_Capacity);
-        ElQ_aceeb0* _Ptr = _Newvec;
+        InsertCharacter_ElQ* _Newvec = Insert16Allocate(_Capacity);
+        InsertCharacter_ElQ* _Ptr = _Newvec;
 
         try
         {
@@ -15677,7 +15689,7 @@ void VecQ_aceeb0::UpdateState_00b34e10(CItQ_aceeb0 _Where, unsigned int _Count, 
     }
     else if ((unsigned int)(_Mylast - _Where._Myptr) < _Count)
     {
-        ElQ_aceeb0 _Tmp = _Val;
+        InsertCharacter_ElQ _Tmp = _Val;
 
         static_cast<Insert16Ops*>(this)->moveSpill(_Where._Myptr, _Mylast, _Where._Myptr + _Count);
 
@@ -15697,12 +15709,12 @@ void VecQ_aceeb0::UpdateState_00b34e10(CItQ_aceeb0 _Where, unsigned int _Count, 
     }
     else
     {
-        ElQ_aceeb0 _Tmp = _Val;
+        InsertCharacter_ElQ _Tmp = _Val;
 
-        ElQ_aceeb0* _Oldend = _Mylast;
+        InsertCharacter_ElQ* _Oldend = _Mylast;
         _Mylast = static_cast<Insert16Ops*>(this)->move(_Oldend - _Count, _Oldend, _Mylast);
 
-        insert16_detail::Object_ProcessAndReturnValue_00b35e60((unsigned short*)_Where._Myptr, (unsigned short*)(_Oldend - _Count),
+        insert16_detail::MoveUShortsBackward((unsigned short*)_Where._Myptr, (unsigned short*)(_Oldend - _Count),
                                       (unsigned short*)_Oldend);
         insert16_detail::fill(_Where._Myptr, _Where._Myptr + _Count, _Tmp);
     }
@@ -15785,7 +15797,7 @@ template <class P, class N, class V, class A> inline void Initialize(P first, N 
     InitializeScalar(first, count, value, allocator, ClassifyPointer(first, first), CheckedCategory());
 }
 
-struct Receiver : VecQ_aceeb0
+struct Receiver : InsertCharacter_VecQ
 {
     unsigned short* Fill(unsigned short* first, unsigned count, const unsigned short& value)
     {
@@ -15909,7 +15921,7 @@ template <class T> struct AllocatorBackedSequence : ContainerAlloc31<Alloc31<T> 
     T* fillNew(T*, unsigned, const T&);
     void tidy();
 // src: GUESS 0x00b32780 (confidence: medium)
-    void InitializeFilledElements_00b32780(unsigned n, const T& v)
+    void InitializeFilledElements(unsigned n, const T& v)
     {
         if (buy(n))
         {
@@ -15925,40 +15937,41 @@ template <class T> struct AllocatorBackedSequence : ContainerAlloc31<Alloc31<T> 
         }
     }
 };
-struct FUN_00b31350 : AllocatorBackedSequence<Elem313>
+struct ConstructLengthsVector_Class : AllocatorBackedSequence<Elem313>
 {
-    explicit FUN_00b31350(unsigned n);
+    explicit ConstructLengthsVector_Class(unsigned n);
 };
 // @fnv 0x00b31350
-FUN_00b31350::FUN_00b31350(unsigned n)
+// src: GUESS 0x00b31350 (confidence: medium)
+ConstructLengthsVector_Class::ConstructLengthsVector_Class(unsigned n)
 {
-    InitializeFilledElements_00b32780(n, Elem313());
+    InitializeFilledElements(n, Elem313());
 }
 
-struct S00b360a0_Base
+struct S_Reserve_Base
 {
     void* allocation;
-    ~S00b360a0_Base()
+    ~S_Reserve_Base()
     {
         void* p = allocation;
-        FormHeapFreeAndLog_00401030(p);
+        TESFile_FreeDecompressedBuffer(p);
     }
 };
-struct S00b360a0_Vec : S00b360a0_Base
+struct S_Reserve_Vec : S_Reserve_Base
 {
     int unk04;
     int unk08;
     short* begin;
     short* end;
     short* capacity;
-    S00b360a0_Vec(const S00b360a0_Vec&);
+    S_Reserve_Vec(const S_Reserve_Vec&);
     void FreeBufferAndClearRange();
-    ~S00b360a0_Vec()
+    ~S_Reserve_Vec()
     {
         FreeBufferAndClearRange();
     }
 };
-inline void S00b360a0_Reserve()
+inline void S_Reserve_Reserve()
 {
     int u1;
     int u2;
@@ -15970,33 +15983,33 @@ inline void S00b360a0_Reserve()
 }
 // @fnv 0x00b360a0
 // src: GUESS 0x00b360a0 (confidence: low)
-void Object_ProcessEntries_00b360a0(S00b360a0_Vec* current, unsigned int count, const S00b360a0_Vec& value)
+void S_Reserve(S_Reserve_Vec* current, unsigned int count, const S_Reserve_Vec& value)
 {
-    S00b360a0_Vec* first = current;
+    S_Reserve_Vec* first = current;
     try
     {
         for (; count > 0; --count, ++current)
         {
-            S00b360a0_Vec* destination = current;
-            new (destination) S00b360a0_Vec(value);
-            S00b360a0_Reserve();
+            S_Reserve_Vec* destination = current;
+            new (destination) S_Reserve_Vec(value);
+            S_Reserve_Reserve();
         }
     }
     catch (...)
     {
         for (; first != current; ++first)
-            first->~S00b360a0_Vec();
+            first->~S_Reserve_Vec();
         throw;
     }
 }
 
-namespace fnv_00b3a050 {
-extern unsigned int DAT_010173f0;
+namespace fnv_EraseTreeNodes {
+extern unsigned int npos_010173f0_2;
 namespace treeb3a {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -16004,12 +16017,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -16124,12 +16137,12 @@ struct BxString : public BxStringVal
     }
     BxString& assign(const BxString& _Right)
     {
-        return assign(_Right, 0, DAT_010173f0);
+        return assign(_Right, 0, npos_010173f0_2);
     }
     BxString(const BxString& _Right) : BxStringVal(_Right)
     {
         _Tidy();
-        assign(_Right, 0, DAT_010173f0);
+        assign(_Right, 0, npos_010173f0_2);
     }
     ~BxString()
     {
@@ -16145,7 +16158,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         do
         {
@@ -16313,7 +16326,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         return _Myptr()[_Off];
     }
@@ -16328,7 +16341,7 @@ struct BxString : public BxStringVal
         {
             _Count = _Num;
         }
-        if (DAT_010173f0 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
+        if (npos_010173f0_2 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
         {
             _Xlen();
         }
@@ -16345,7 +16358,7 @@ struct BxString : public BxStringVal
         {
             return append(*this, _Ptr - _Myptr(), _Count);
         }
-        if (DAT_010173f0 - _Mysize <= _Count)
+        if (npos_010173f0_2 - _Mysize <= _Count)
         {
             _Xlen();
         }
@@ -16427,36 +16440,36 @@ struct TrTree
     {
         return (TrPair&)(*_Pnode)._Myval;
     }
-    void ProcessEntries_00b3a050(TrNode* _Rootnode);
+    void EraseTreeNodes(TrNode* _Rootnode);
 };
 }
 using namespace treeb3a;
 
 // @fnv 0x00b3a050
-// src: GUESS 0x00b3a050 (confidence: low)
-void TrTree::ProcessEntries_00b3a050(TrNode* _Rootnode)
+// src: GUESS 0x00b3a050 (confidence: high)
+void TrTree::EraseTreeNodes(TrNode* _Rootnode)
 {
     for (TrNode* _Pnode = _Rootnode; !_Isnil(_Pnode); _Rootnode = _Pnode)
     {
-        ProcessEntries_00b3a050(_Right(_Pnode));
+        EraseTreeNodes(_Right(_Pnode));
         _Pnode = _Left(_Pnode);
         this->_Alnod.destroy(_Rootnode);
         this->_Alnod.deallocate(_Rootnode, 1);
     }
 }
-}  // namespace fnv_00b3a050
+}  // namespace fnv_EraseTreeNodes
 
-namespace fnv_00b3d830 {
+namespace fnv_ConstructRowVector {
 void __cdecl operator delete(void* _Ptr) throw();
 namespace vct3d830 {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
     _Ptr->~T();
 }
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -16464,12 +16477,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -16975,7 +16988,7 @@ template <class I, class O, class C> inline O GvCopyOpt(I _First, I _Last, O _De
     int _Off = _Last - _First;
     O _Result = _Dest + _Off;
     if (_Off > 0)
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     return _Result;
 }
 template <class I, class O> inline O GvUncheckedCopy(I _First, I _Last, O _Dest)
@@ -17010,7 +17023,7 @@ inline F GvUninitCopy(I _First, I _Last, F _Dest, A&, GvScalarTag, GvRangeChecke
     unsigned int _Count = (unsigned int)(_Last - _First);
     F _Result = _Dest + _Count;
     if (_Count > 0)
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     return _Result;
 }
 template <class I, class F, class A> inline F GvUncheckedUninitCopy(I _First, I _Last, F _Dest, A& _Al)
@@ -17101,7 +17114,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Pvector != 0 && ((GvVector<T>*)_Pvector)->_Myfirst <= _Ptr &&
                   _Ptr <= ((GvVector<T>*)_Pvector)->_Mylast))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         this->_Set_container(_Pvector);
@@ -17112,14 +17125,14 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!this->_Has_container())
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         {
             if (!(_Myptr + _Off <= ((GvVector<T>*)this->_Getmycont())->_Mylast &&
                   _Myptr + _Off >= ((GvVector<T>*)this->_Getmycont())->_Myfirst))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         _Myptr += _Off;
@@ -17130,7 +17143,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         do
@@ -17147,7 +17160,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return _Myptr - _Right._Myptr;
@@ -17322,7 +17335,7 @@ template <class T> struct GvVector : GvVectorVal<T>
         {
             if (!(_Pos < size()))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return *(_Myfirst + _Pos);
@@ -17444,19 +17457,20 @@ struct GvRow54
 };
 }
 using namespace vct3d830;
-struct FUN_00b3d830 : GvVectorStore<GvRow54>
+struct ConstructRowVector_Class : GvVectorStore<GvRow54>
 {
-    FUN_00b3d830();
+    ConstructRowVector_Class();
 };
 // @fnv 0x00b3d830
-FUN_00b3d830::FUN_00b3d830() : GvVectorStore<GvRow54>()
+// src: GUESS 0x00b3d830 (confidence: medium)
+ConstructRowVector_Class::ConstructRowVector_Class() : GvVectorStore<GvRow54>()
 {
     _Buy(0);
 }
-}  // namespace fnv_00b3d830
+}  // namespace fnv_ConstructRowVector
 
 namespace vector_count_release {
-typedef FUN_00aa7830_cls Element;
+typedef ScalarDeletingDestructor_Class Element;
 struct Checked
 {
 };
@@ -17541,7 +17555,7 @@ struct LengthError : LogicError
     {}
 };
 // src: GUESS 0x00b23aa0 (confidence: medium)
-template <class T> inline T* Object_AllocateElementStorage_00b23aa0(unsigned int count, T*)
+template <class T> inline T* AllocateArrayOf24ByteItems(unsigned int count, T*)
 {
     if (count <= 0)
         count = 0;
@@ -17575,7 +17589,7 @@ template <class T> struct Allocator
     typedef T* pointer;
     T* allocate(unsigned int count)
     {
-        return Object_AllocateElementStorage_00b23aa0(count, (T*)0);
+        return AllocateArrayOf24ByteItems(count, (T*)0);
     }
     void deallocate(T* storage, unsigned int)
     {
@@ -17622,22 +17636,22 @@ template <class I, class O, class A> inline O copyRaw(I first, I last, O dest, A
     return dest;
 }
 // src: GUESS 0x00b3b5a0 (confidence: low)
-template <class I, class O, class A> inline O Object_ProcessAndReturnValue_00b3b5a0(I first, I last, O dest, A& allocator)
+template <class I, class O, class A> inline O CopyConstructRange(I first, I last, O dest, A& allocator)
 {
     return copyRaw(checkedBase(first), checkedBase(last), dest, allocator, pointerCategory(first, dest), Checked());
 }
 template <class I, class O, class A, class M> inline O moveRaw(I first, I last, O dest, A& allocator, M, Checked)
 {
-    return Object_ProcessAndReturnValue_00b3b5a0(first, last, dest, allocator);
+    return CopyConstructRange(first, last, dest, allocator);
 }
 // src: GUESS 0x00b3b6f0 (confidence: low)
-template <class I, class O, class A> inline O Idvspline_EvaluateValue_00b3b6f0(I first, I last, O dest, A& allocator)
+template <class I, class O, class A> inline O UninitializedMoveSplineElements(I first, I last, O dest, A& allocator)
 {
     return moveRaw(checkedBase(first), checkedBase(last), dest, allocator, moveCategory(dest), Checked());
 }
 template <class O, class N, class V, class A>
 // src: GUESS 0x00b3b5f0 (confidence: low)
-inline void Idvspline_ProcessEntries_00b3b5f0(O first, N count, const V& value, A& allocator, NonScalar, Checked)
+inline void FillConstructSplineElements(O first, N count, const V& value, A& allocator, NonScalar, Checked)
 {
     O next = first;
     try
@@ -17654,7 +17668,7 @@ inline void Idvspline_ProcessEntries_00b3b5f0(O first, N count, const V& value, 
 }
 template <class O, class N, class V, class A> inline void fillRaw(O first, N count, const V& value, A& allocator)
 {
-    Idvspline_ProcessEntries_00b3b5f0(first, count, value, allocator, pointerCategory(first, first), Checked());
+    FillConstructSplineElements(first, count, value, allocator, pointerCategory(first, first), Checked());
 }
 template <class I, class O, class C> inline O copyBackward(I first, I last, O dest, C, NonScalar, Checked)
 {
@@ -17673,7 +17687,7 @@ template <class I, class O, class C, class M> inline O moveBackward(I first, I l
     return copyBackward(first, last, dest, category, pointerCategory(first, dest), Checked());
 }
 // src: GUESS 0x00b16a10 (confidence: low)
-template <class I, class O> inline O Runtime_EvaluateValue_00b16a10(I first, I last, O dest)
+template <class I, class O> inline O ShiftElementsBackward(I first, I last, O dest)
 {
     return moveBackward(checkedBase(first), checkedBase(last), dest, iteratorCategory(first, dest), moveCategory(dest),
                         Checked());
@@ -17733,19 +17747,19 @@ struct InsertCountVector : ProxyStorage
     }
     template <class I> pointer _Umove(I first, I last, pointer dest)
     {
-        return Idvspline_EvaluateValue_00b3b6f0(first, last, dest, _Alval);
+        return UninitializedMoveSplineElements(first, last, dest, _Alval);
     }
     pointer _Ufill(pointer dest, size_type count, const value_type& value)
     {
         fillRaw(dest, count, value, _Alval);
         return dest + count;
     }
-    void UpdateState_00b3a0d0(const_iterator, size_type, const value_type&);
+    void InsertFillSplinePoints(const_iterator, size_type, const value_type&);
 };
 
 // @fnv 0x00b3a0d0
-// src: GUESS 0x00b3a0d0 (confidence: low)
-void InsertCountVector::UpdateState_00b3a0d0(const_iterator position, size_type insertCount, const value_type& insertValue)
+// src: GUESS 0x00b3a0d0 (confidence: medium)
+void InsertCountVector::InsertFillSplinePoints(const_iterator position, size_type insertCount, const value_type& insertValue)
 {
 
     size_type capacityLimit = capacity();
@@ -17813,7 +17827,7 @@ void InsertCountVector::UpdateState_00b3a0d0(const_iterator position, size_type 
         pointer oldEnd = _Mylast;
         _Mylast = _Umove(oldEnd - insertCount, oldEnd, _Mylast);
 
-        Runtime_EvaluateValue_00b16a10(position._Myptr, oldEnd - insertCount, oldEnd);
+        ShiftElementsBackward(position._Myptr, oldEnd - insertCount, oldEnd);
         fill(position._Myptr, position._Myptr + insertCount, savedValue);
     }
 }
@@ -17831,7 +17845,7 @@ struct ByteVector18
     __forceinline unsigned char& at(unsigned int index)
     {
         if (index >= (unsigned int)(end - begin))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return begin[index];
     }
 };
@@ -17846,7 +17860,7 @@ struct FloatVector18
     __forceinline float& at(unsigned int index)
     {
         if (index >= (unsigned int)(end - begin))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return begin[index];
     }
 };
@@ -17943,7 +17957,7 @@ static __forceinline float Lerp18(const float& t, float a, float b)
     return a + (b - a) * t;
 }
 // @fnv 0x00b31070
-// src: COMMUNITY 0x00b31070
+// src: XBOX_RETAIL_PDB 0x00b31070
 // pdb: CIndexedGeometry::ChangeTexCoord | IndexedGeometry.obj | retail, upstream name already matches, high
 // pdb params: chChangedMapIndex, pNewTexCoords
 // pdb locals: afTexCoords

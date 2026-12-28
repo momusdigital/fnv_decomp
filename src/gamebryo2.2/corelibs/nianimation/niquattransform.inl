@@ -6,18 +6,19 @@ struct NiQuaternionValue
     float m_fVectorX, m_fVectorY, m_fVectorZ, m_fScalarPart;
 };
 
-extern NiPoint3 DAT_011a8400;
-extern NiQuaternion DAT_011f3704;
-extern float DAT_01096b8c;
+extern NiPoint3 g_kDefaultTranslate;
+extern NiQuaternion g_kDefaultRotate;
+extern float kInvalidTransformValue_01096b8c;
 
 #pragma optimize("", off)
 // @fnv 0x00494260
+// src: XBOX_DEBUG_PDB 0x00494260
 // pdb: NiQuatTransform::IsTransformInvalid | NiBlendAccumTransformInterpolator.obj | debug, call graph, medium
 NiQuatTransform::NiQuatTransform()
 {
-    *(NiPoint3*)&m_kTranslate = DAT_011a8400;
-    *(NiQuaternionValue*)&m_kRotate = *(const NiQuaternionValue*)&DAT_011f3704;
-    m_fScale = DAT_01096b8c;
+    *(NiPoint3*)&m_kTranslate = g_kDefaultTranslate;
+    *(NiQuaternionValue*)&m_kRotate = *(const NiQuaternionValue*)&g_kDefaultRotate;
+    m_fScale = kInvalidTransformValue_01096b8c;
 }
 
 #pragma optimize("", on)

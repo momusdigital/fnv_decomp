@@ -48,8 +48,8 @@ extern "C" DashpotQuadD4DCB0 _mm_add_ps(DashpotQuadD4DCB0 a, DashpotQuadD4DCB0 b
 extern "C" DashpotQuadD4DCB0 _mm_sub_ps(DashpotQuadD4DCB0 a, DashpotQuadD4DCB0 b);
 #endif
 
-extern "C" double DAT_010179e0;
-extern const float DAT_01017d00 = 0.001f;
+extern "C" double g_dMaxDeathPushBackT8;
+extern const float kFloat_0p001_01017d00 = 0.001f;
 
 static const DashpotQuadD4DCB0 DashpotNegXY = {{-0.0f, -0.0f, -0.0f, 0.0f}};
 static const DashpotQuadD4DCB0 DashpotNegAll = {{-0.0f, -0.0f, -0.0f, -0.0f}};
@@ -69,12 +69,13 @@ class AngularDashpotApplyAction : public hkpAngularDashpotAction
 };
 
 // @fnv 0x00d4dcb0
+// src: XBOX_RETAIL_PDB 0x00d4dcb0
 // pdb: hkpAngularDashpotAction::applyAction | hkpAngularDashpotAction.obj | retail, vtable slot, high
 // pdb params: stepInfo
 // pdb locals: rrot, impulse, angle, assertBuf, ostr
 void AngularDashpotApplyAction::applyAction(const hkStepInfo& stepInfo)
 {
-    float w = stepInfo.m_deltaTime * DAT_010179e0;
+    float w = stepInfo.m_deltaTime * g_dMaxDeathPushBackT8;
     hkpEntity* aEnt = m_entityA;
     hkpEntity* bEnt = m_entityB;
     struct AngularDashpotVectors
@@ -92,7 +93,7 @@ void AngularDashpotApplyAction::applyAction(const hkStepInfo& stepInfo)
     float t = quat->hkQuaternion_getAngle();
 
     DashpotQuadD4DCB0 corr = AngularDashpotApplyD4DCB0::_mm_setzero_ps();
-    if (t > DAT_01017d00)
+    if (t > kFloat_0p001_01017d00)
         corr = AngularDashpotApplyD4DCB0::_mm_mul_ps(splat(t), quat->m_vec);
 
     DashpotQuadD4DCB0 strength, damping;
@@ -113,10 +114,10 @@ void AngularDashpotApplyAction::applyAction(const hkStepInfo& stepInfo)
     sum = AngularDashpotApplyD4DCB0::_mm_add_ps(AngularDashpotApplyD4DCB0::_mm_mul_ps(AngularDashpotApplyD4DCB0::_mm_shuffle_ps(damping, damping, 0), v.tmp),
                      AngularDashpotApplyD4DCB0::_mm_mul_ps(AngularDashpotApplyD4DCB0::_mm_shuffle_ps(strength, strength, 0), corr));
 
-    bEnt->activate_00c9c1d0();
+    bEnt->Update_00c9c1d0();
     bEnt->m_motion.ApplyAngularImpulseToBodies(reinterpret_cast<const hkVector4&>(sum));
     sum = AngularDashpotApplyD4DCB0::_mm_xor_ps(sum, DashpotNegAll);
-    aEnt->activate_00c9c1d0();
+    aEnt->Update_00c9c1d0();
     aEnt->m_motion.ApplyAngularImpulseToBodies(reinterpret_cast<const hkVector4&>(sum));
 }
 

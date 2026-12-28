@@ -116,9 +116,9 @@ struct FNV_Ctx
 extern "C" FNV_Ctx* hkMemoryRouter_getInstance() throw();
 
 // ---- shell helpers
-struct FUN_00e29920_shell;
-extern "C" bool Object_ProcessAndReturnValue_00e29920(FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, float, float) throw();
-extern "C" void Runtime_ProcessEntries_00e29a10(E29SrcList*, const LocalM128*, const LocalM128*, char*, E29Out1*, int*, E29Out2*, int*) throw();
+struct IsTriangleWithinTolerance_Class;
+extern "C" bool IsTriangleWithinTolerance(FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, FNV_Vec4*, float, float) throw();
+extern "C" void BuildRaycastCommandClusters(E29SrcList*, const LocalM128*, const LocalM128*, char*, E29Out1*, int*, E29Out2*, int*) throw();
 
 static __forceinline LocalM128 dot3(LocalM128 a, LocalM128 b)
 {
@@ -126,7 +126,7 @@ static __forceinline LocalM128 dot3(LocalM128 a, LocalM128 b)
     return _mm_add_ss(_mm_shuffle_ps(q, q, 0xaa), _mm_add_ss(_mm_shuffle_ps(q, q, 0x55), q));
 }
 // src: GUESS 0x00e29920 (confidence: low)
-extern "C" __declspec(noinline) bool Object_ProcessAndReturnValue_00e29920(FNV_Vec4* a, FNV_Vec4* b, FNV_Vec4* n, FNV_Vec4* a2, FNV_Vec4* b2,
+extern "C" __declspec(noinline) bool IsTriangleWithinTolerance(FNV_Vec4* a, FNV_Vec4* b, FNV_Vec4* n, FNV_Vec4* a2, FNV_Vec4* b2,
                                                   FNV_Vec4* n2, float thresh, float limit) throw()
 {
     float dot;
@@ -157,7 +157,7 @@ static __forceinline LocalM128 normalizeVector(FNV_Vec4& result, LocalM128 value
 }
 
 // @fnv 0x00e2a010
-// src: XBOX_PDB 0x00e2a010
+// src: XBOX_RETAIL_PDB 0x00e2a010
 // pdb: hkTreeBundleRayCastUtil::autoBundleScanAll | hkTreeBundleRaycastUtil.obj | retail, upstream name already matches, high
 // pdb params: octIdx, rayFrom, rayTo, numRays, angleVariance, distanceVariance2, resultBuffer, singleCommandsOut, numSingleCommandsOut, bundledCommandsOut, numBundledCommandsOut
 // pdb locals: clusters, lastCluster
@@ -211,7 +211,7 @@ void hkTreeBundleRayCastUtil_autoBundleScanAll(int octIdx, FNV_Vec4* rayFrom, FN
                         normalizeVector(nrm2, d2);
                         float sc;
                         _mm_store_ss(&sc, _mm_mul_ss(ang, _mm_load_ss(&distanceVariance2)));
-                        if (Object_ProcessAndReturnValue_00e29920(&va, &vb, &nrm1, &va2, &vb2, &nrm2, thresh, sc))
+                        if (IsTriangleWithinTolerance(&va, &vb, &nrm1, &va2, &vb2, &nrm2, thresh, sc))
                         {
                             rec->idx[rec->n] = i;
                             rec->n++;
@@ -232,7 +232,7 @@ void hkTreeBundleRayCastUtil_autoBundleScanAll(int octIdx, FNV_Vec4* rayFrom, FN
             pa++;
         } while (i < numRays);
     }
-    Runtime_ProcessEntries_00e29a10(&list, (const LocalM128*)rayFrom, (const LocalM128*)rayTo, resultBuffer, singleCommandsOut, numSingleCommandsOut, bundledCommandsOut, numBundledCommandsOut);
+    BuildRaycastCommandClusters(&list, (const LocalM128*)rayFrom, (const LocalM128*)rayTo, resultBuffer, singleCommandsOut, numSingleCommandsOut, bundledCommandsOut, numBundledCommandsOut);
     hkMemoryRouter_getInstance()->cur = recs;
     FNV_Ctx* holder = hkMemoryRouter_getInstance();
     FNV_MemObj* allocator = holder->obj;

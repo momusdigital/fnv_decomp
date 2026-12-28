@@ -7,13 +7,13 @@ extern MemoryManager g_memoryManager;
 // pdb: class BSNiAllocator, size 0x4 (here 0x1), bases: NiAllocator, 0 members
 struct BSNiAllocator
 {
-    void Deallocate_00aa22b0(void* pvMemory, int aiAllocationType, unsigned int stSizeInBytes);
+    void DeallocateMemory(void* pvMemory, int aiAllocationType, unsigned int stSizeInBytes);
 };
 // @fnv 0x00aa22b0
-// src: XBOX_PDB 0x00aa22b0
+// src: GUESS 0x00aa22b0 (confidence: high)
 // pdb: BSNiAllocator::Deallocate | BSNiAllocator.obj | debug, object-file run extension, low
 // pdb params: pvMemory, eEventType, stSizeInBytes
-void BSNiAllocator::Deallocate_00aa22b0(void* pvMemory, int aiAllocationType, unsigned int stSizeInBytes)
+void BSNiAllocator::DeallocateMemory(void* pvMemory, int aiAllocationType, unsigned int stSizeInBytes)
 {
     if (aiAllocationType == 10)
     {
@@ -30,10 +30,10 @@ void BSNiAllocator::Deallocate_00aa22b0(void* pvMemory, int aiAllocationType, un
     }
 }
 
-namespace fnv_00aa23e0 {
+namespace fnv_DeallocateExternal {
 extern MemoryManager g_memoryManager;
 // @fnv 0x00aa23e0
-// src: XBOX_PDB 0x00aa23e0
+// src: XBOX_DEBUG_PDB 0x00aa23e0
 // pdb: BSNiAllocator::DeallocateExternal | BSNiAllocator.obj | debug, upstream name already matches, high
 // pdb params: pvMemory, eEventType, stSizeInBytes
 void __stdcall BSNiAllocator_DeallocateExternal(void* pvMemory, int eEventType, unsigned int stSizeInBytes)
@@ -48,26 +48,26 @@ void __stdcall BSNiAllocator_DeallocateExternal(void* pvMemory, int eEventType, 
     }
     g_memoryManager.Deallocate(pvMemory);
 }
-}  // namespace fnv_00aa23e0
+}  // namespace fnv_DeallocateExternal
 
-namespace fnv_00aa24a0 {
+namespace fnv_Destroy {
 extern MemoryManager g_memoryManager;
-extern int DAT_010a24d0;
+extern int NiAllocator_vtable;
 struct BSNiAllocator
 {
     void* Destroy(unsigned int);
 };
-// Sets the vtable pointer to DAT_010a24d0 and, when bit 0 of flags is set, deallocates this via g_memoryManager, then returns this.
+// Sets the vtable pointer to NiAllocator_vtable and, when bit 0 of flags is set, deallocates this via g_memoryManager, then returns this.
 // @fnv 0x00aa24a0
 // pdb: BSNiAllocator::`scalar deleting destructor' | BSNiAllocator.obj | debug, object-file run extension, low
 void* BSNiAllocator::Destroy(unsigned int flags)
 {
-    *(void**)this = (void*)&DAT_010a24d0;
+    *(void**)this = (void*)&NiAllocator_vtable;
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
-}  // namespace fnv_00aa24a0
+}  // namespace fnv_Destroy
 
 // For eType 8, reallocates pBlock with extra *pAdjust bytes and fixes the header offset; otherwise uses tracked reallocation.
 // @fnv 0x00aa22f0
@@ -96,7 +96,7 @@ char* __stdcall ResizeHeapBlock(char* pBlock, int* pSize, unsigned char* pAdjust
     return (char*)g_memoryManager.Reallocate(pBlock, *pSize, (char*)a7, a8, (char*)a9);
 }
 
-void FUN_00ec61c0(unsigned int p, int zero, unsigned int v);
+void _fnv_zlib_memset_00ec61c0(unsigned int p, int zero, unsigned int v);
 
 // @fnv 0x00aa2370
 // pdb: BSNiAllocator::AllocateExternal | BSNiAllocator.obj | debug, object-file run extension, low
@@ -119,7 +119,7 @@ unsigned int __stdcall AllocateAlignedBuffer(unsigned int* puiSize, unsigned cha
     {
         r = (unsigned int)g_memoryManager.Allocate(*puiSize, (const char*)a5, a6, (const char*)a7);
     }
-    FUN_00ec61c0(r, 0, *puiSize);
+    _fnv_zlib_memset_00ec61c0(r, 0, *puiSize);
     return r;
 }
 
@@ -166,7 +166,7 @@ void* __stdcall AllocateZeroedMemory(unsigned int& stSizeInBytes, unsigned int& 
 }
 
 // @fnv 0x00aa2420
-// src: XBOX_PDB 0x00aa2420
+// src: XBOX_DEBUG_PDB 0x00aa2420
 // pdb: BSNiAllocator::ReallocateExternal | BSNiAllocator.obj | debug, upstream name already matches, high
 // pdb params: pvMemory, stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, stSizeCurrent, pcFile, iLine, pcFunction
 // pdb locals: pmem

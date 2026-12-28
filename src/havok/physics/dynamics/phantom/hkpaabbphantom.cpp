@@ -5,7 +5,7 @@
 // Keep the original intrinsic representation: the SDK union adds aliasing views
 // that change code generation in the ray cast.
 #define _INCLUDED_MM2
-// Exe 0x00cf26b0 FUN_00cf26b0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cf26b0 hkpAabbPhantom_castRay: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -109,8 +109,8 @@ template <typename T, typename A> __forceinline hkArray<T, A>& hkArray<T, A>::op
 __forceinline hkAabb::hkAabb() {}
 
 // @fnv 0x00cf2460
-// src: GUESS 0x00cf2460 (confidence: high)
-int __cdecl Object_ReturnZero_00cf2460()
+// src: GUESS 0x00cf2460 (confidence: low)
+int __cdecl ReturnZeroForAabbPhantom()
 {
     return 0;
 }
@@ -124,6 +124,7 @@ class PhantomOverlapSearch : public hkpAabbPhantom
 
 // Searches m_ppOverlappingCollidables for pv and returns true if found, otherwise false.
 // @fnv 0x00cf24d0
+// src: XBOX_DEBUG_PDB 0x00cf24d0
 // pdb: hkpAabbPhantom::isOverlappingCollidableAdded | hkpAabbPhantom.obj | debug, vtable slot, medium
 // pdb params: collidable
 hkBool PhantomOverlapSearch::ContainsItem(void* apItem) const
@@ -154,7 +155,7 @@ struct PhantomOverlapRemoval : hkpAabbPhantom
 };
 // Searches the phantom's collidable list for the given collidable, notifies via NotifyAll whether it was present, and removes it by swapping in the last entry.
 // @fnv 0x00cf2a60
-// src: HAVOK_LIB 0x00cf2a60
+// src: XBOX_RETAIL_PDB 0x00cf2a60
 // pdb: hkpAabbPhantom::removeOverlappingCollidable | hkpAabbPhantom.obj | retail, upstream name already matches, high
 // pdb params: collidable
 void PhantomOverlapRemoval::hkpAabbPhantom_removeOverlappingCollidable(hkpCollidable* collidable)
@@ -189,7 +190,7 @@ search_done:
     }
 }
 
-extern const hkClass DAT_0126902c;
+extern const hkClass hkpPhantomClass;
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(const void* p, int size) throw();
 
@@ -212,13 +213,14 @@ class PhantomStatistics : public hkpAabbPhantom
 
 // Adds the collidable pointer array and the base class data to the statistics collector.
 // @fnv 0x00cf2ae0
+// src: XBOX_RETAIL_PDB 0x00cf2ae0
 // pdb: hkpAabbPhantom::calcContentStatistics | hkpAabbPhantom.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void PhantomStatistics::CollectStatistics(hkStatisticsCollector* collector,
                                          const hkClass* cls) const throw()
 {
     collector->addArray("OvrlpCollPtr", m_overlappingCollidables);
-    hkpPhantom::calcContentStatistics(collector, &DAT_0126902c);
+    hkpPhantom::calcContentStatistics(collector, &hkpPhantomClass);
 }
 
 // 0x00ca94c0 checks overlap acceptance; the shared class lacks the add-overlap method.
@@ -230,6 +232,7 @@ class PhantomOverlapInsertion : public hkpAabbPhantom
 };
 
 // @fnv 0x00cf2b50
+// src: XBOX_RETAIL_PDB 0x00cf2b50
 // pdb: hkpAabbPhantom::addOverlappingCollidable | hkpAabbPhantom.obj | retail, vtable slot, high
 // pdb params: collidable
 void PhantomOverlapInsertion::AddOverlap(void* collidable)
@@ -261,6 +264,7 @@ struct PhantomOverlapSort : public hkpAabbPhantom
 
 // Sorts the overlap array when dirty, then clears the flag.
 // @fnv 0x00cf2bb0
+// src: XBOX_RETAIL_PDB 0x00cf2bb0
 // pdb: hkpAabbPhantom::ensureDeterministicOrder | hkpAabbPhantom.obj | retail, vtable slot, high
 void PhantomOverlapSort::SortIfDirty()
 {
@@ -272,11 +276,12 @@ void PhantomOverlapSort::SortIfDirty()
 }
 
 // @fnv 0x00cf2bf0
+// src: XBOX_RETAIL_PDB 0x00cf2bf0
 // pdb: hkpAabbPhantom::~hkpAabbPhantom | hkpAabbPhantom.obj | retail, upstream name already matches, high
 hkpAabbPhantom::~hkpAabbPhantom() throw()
 {}
 
-namespace fnv_00cf2c50 {
+namespace fnv_deallocateInternalArrays {
 
 // 0x00cf2c50 releases an empty overlap array; the shared class lacks this override.
 class PhantomArrayCleanup : public hkpAabbPhantom
@@ -287,6 +292,7 @@ class PhantomArrayCleanup : public hkpAabbPhantom
 
 // If the overlaps array is empty, frees it via the heap allocator, then calls FreeListenerArrays.
 // @fnv 0x00cf2c50
+// src: XBOX_RETAIL_PDB 0x00cf2c50
 // pdb: hkpAabbPhantom::deallocateInternalArrays | hkpAabbPhantom.obj | retail, vtable slot, high
 // pdb locals: assertBuf, ostr
 void PhantomArrayCleanup::ClearOverlapsIfEmpty()
@@ -295,9 +301,9 @@ void PhantomArrayCleanup::ClearOverlapsIfEmpty()
         m_overlappingCollidables.clearAndDeallocate();
     hkpPhantom::FreeListenerArrays();
 }
-}  // namespace fnv_00cf2c50
+}  // namespace fnv_deallocateInternalArrays
 
-namespace fnv_00cf2d50 {
+namespace fnv_clone {
 
 // 0x00cf2d50 clones an AABB phantom; 0x00ca92a0 copies world-object properties.
 // Only these missing method declarations and this unit's inline allocator remain local.
@@ -319,11 +325,12 @@ class PhantomClone : public hkpAabbPhantom
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 320
-typedef char fnv_check_cf2d50[(sizeof(PhantomClone) == 0xe0) ? 1 : -1];
+typedef char clone[(sizeof(PhantomClone) == 0xe0) ? 1 : -1];
 #endif
 #line 321
 
 // @fnv 0x00cf2d50
+// src: XBOX_RETAIL_PDB 0x00cf2d50
 // pdb: hkpAabbPhantom::clone | hkpAabbPhantom.obj | retail, vtable slot, high
 hkpWorldObject* PhantomClone::Clone() const throw()
 {
@@ -333,9 +340,9 @@ hkpWorldObject* PhantomClone::Clone() const throw()
     pkPhantom->CopyEntriesFrom(this);
     return pkPhantom;
 }
-}  // namespace fnv_00cf2d50
+}  // namespace fnv_clone
 
-namespace fnv_00cf2f60 {
+namespace fnv_DestroyAndFree {
 
 // 0x00cf2f60 is the scalar deleting-destructor body, absent from the shared declaration.
 class PhantomDeletion : public hkpAabbPhantom
@@ -359,12 +366,12 @@ PhantomDeletion* PhantomDeletion::DestroyAndFree(unsigned int uiFlags) throw()
         PhantomDeletion::operator delete(this);
     return this;
 }
-}  // namespace fnv_00cf2f60
+}  // namespace fnv_DestroyAndFree
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern "C" unsigned long DAT_0126835c;
+extern "C" unsigned long g_pMonitorStream_0126835c;
 
 struct WorldRayCastInput
 {
@@ -502,7 +509,7 @@ class PhantomRayCast : public hkpAabbPhantom
 // pdb locals: sinput, assertBuf, ostr
 void PhantomRayCast::hkpAabbPhantom_castRay_00cf26b0(const WorldRayCastInput& input, WorldRayCastOutput& output) const
 {
-    hkMonitorStream* pTlsCursor = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pTlsCursor = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* cmd = pTlsCursor->m_end.m_storage;
     if (cmd < pTlsCursor->m_capacityMinus16.m_storage)
     {
@@ -550,7 +557,7 @@ void PhantomRayCast::hkpAabbPhantom_castRay_00cf26b0(const WorldRayCastInput& in
         output.m_vHitNormal.hkVector4_setRotatedDir(output.m_pRootCollidable->m_pMotionState, &output.m_vHitNormal);
     }
 
-    hkMonitorStream* hit = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* hit = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* cmd2 = hit->m_end.m_storage;
     if (cmd2 < hit->m_capacityMinus16.m_storage)
     {
@@ -581,9 +588,9 @@ struct PhantomBounds : public hkpAabbPhantom
     void __thiscall hkpPhantom_updateBroadPhase(hkAabb* aabb);
     void __thiscall hkpAabbPhantom_setAabb(const hkAabb& newAabb);
 };
-// Copies the minimum and maximum corners from source into the embedded hkAabb at offset 0xb0, then calls FUN_00d07ec0 on it.
+// Copies the minimum and maximum corners from source into the embedded hkAabb at offset 0xb0, then calls updateBroadPhase on it.
 // @fnv 0x00cf24a0
-// src: XBOX_PDB 0x00cf24a0
+// src: XBOX_DEBUG_PDB 0x00cf24a0
 // pdb: hkpAabbPhantom::setAabb | hkpAabbPhantom.obj | debug, upstream name already matches, high
 // pdb params: newAabb
 void PhantomBounds::hkpAabbPhantom_setAabb(const hkAabb& newAabb)
@@ -631,6 +638,7 @@ class AabbPhantomConstruction : public PhantomConstructionBase
 
 // Constructs the Phantom base with a null shape, clears m_bOrderDirty, copies kAabb into m_kBounds and stores the collision filter data.
 // @fnv 0x00cf2cb0
+// src: XBOX_RETAIL_PDB 0x00cf2cb0
 // pdb: hkpAabbPhantom::hkpAabbPhantom | hkpAabbPhantom.obj | retail, object-file gap fill, high
 // pdb params: flag
 AabbPhantomConstruction::AabbPhantomConstruction(const hkAabb& aabb, unsigned int collisionFilterInfo) throw() : PhantomConstructionBase(0)

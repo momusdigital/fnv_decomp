@@ -31,7 +31,7 @@ static inline void replaceInstance(hkReferencedObjectLock* p)
 }
 
 // @fnv 0x00c90420
-// src: HAVOK_LIB 0x00c90420
+// src: XBOX_RETAIL_PDB 0x00c90420
 // pdb: hkReferencedObject::lockInit | hkReferencedObject.obj | retail, upstream name already matches, high
 // pdb params: lockMode
 void __cdecl hkReferencedObject_lockInit(int lockMode)
@@ -48,7 +48,7 @@ void __cdecl hkReferencedObject_lockInit(int lockMode)
     }
 }
 #include <xmmintrin.h>
-struct FUN_00c90e60_cls
+struct SetTauAndDamping_Class
 {
     int unk00;
     float m_fBoundRadius;
@@ -68,12 +68,12 @@ struct FUN_00c90e60_cls
     float m_fRadiusOverHeight;
     float m_fHeightOverHalfRadius;
     float m_fHalfRadiusOverHeight;
-    void UpdateFields_00c90e60(float fRadius, float m_fGlyphExtent);
+    void SetTauAndDamping(float fRadius, float m_fGlyphExtent);
 };
 // @fnv 0x00c90e60
-// src: GUESS 0x00c90e60 (confidence: low)
+// src: GUESS 0x00c90e60 (confidence: medium)
 // pdb: hkpContactMgrFactory::`scalar deleting destructor' | hkpWorld.obj | debug, object-file run extension, low
-void FUN_00c90e60_cls::UpdateFields_00c90e60(float fRadius, float m_fGlyphExtent)
+void SetTauAndDamping_Class::SetTauAndDamping(float fRadius, float m_fGlyphExtent)
 {
     m_fBoundRadius = fRadius;
     float fHalfRadius = fRadius * 0.5;

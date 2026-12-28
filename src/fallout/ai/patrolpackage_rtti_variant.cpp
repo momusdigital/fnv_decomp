@@ -67,7 +67,7 @@ struct PatrolLoadShell
     void PatrolActorPackageData_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 // @fnv 0x009f34e0
-// src: XBOX_PDB 0x009f34e0
+// src: XBOX_RETAIL_PDB 0x009f34e0
 // pdb: PatrolActorPackageData::LoadGame | PatrolPackage.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: isaveGameCount, i, pref
@@ -241,7 +241,7 @@ struct PatrolRefArray
     bool IsEmpty() const;
     TESObjectREFR*& GetAt(unsigned int);
 };
-struct PatrolData9f3610
+struct PatrolActorPackageData_PatrolData
 {
     void* vtable;
     int unk04;
@@ -261,11 +261,11 @@ struct PatrolData9f3610
 };
 
 // @fnv 0x009f3610
-// src: XBOX_PDB 0x009f3610
+// src: XBOX_RETAIL_PDB 0x009f3610
 // pdb: PatrolActorPackageData::InitLoadGame | PatrolPackage.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: bremovedAny, isaveGameCount, i, pref, bremove, ppatrolRef, ppatrolExtra
-void PatrolData9f3610::PatrolActorPackageData_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void PatrolActorPackageData_PatrolData::PatrolActorPackageData_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     bool bAnyRemoved = false;
     unsigned int ItemUpdateArray = kRefs.GetSize();

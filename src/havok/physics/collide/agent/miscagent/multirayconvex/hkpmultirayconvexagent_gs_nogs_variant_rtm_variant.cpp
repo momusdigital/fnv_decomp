@@ -32,17 +32,17 @@
 // src/havok/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 void hkpMultiRayConvexAgent_staticGetPenetrations(int a, int b, int c, int d);
-struct FUN_00d37690_Class {
+struct ForwardToFunction_Class {
     void __thiscall ForwardToFunction(int a, int b, int c, int d);
 };
 void hkpMultiRayConvexAgent_createMultiRayConvexAgent(int bodyA, int bodyB, int input, int mgr);
-void FUN_00d37780(int bodyA, int bodyB, int input, int mgr);
+void hkpMultiRayConvexAgent_createConvexMultiRayAgent(int bodyA, int bodyB, int input, int mgr);
 void hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_staticGetPenetrations(int bodyA, int bodyB, int input, int d);
 void hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_staticGetClosestPoints(int bodyA, int bodyB, int input, int collector);
 void hkpMultiRayConvexAgent_staticGetClosestPoints(int a, int b, int c, int d);
-void Object_ProcessEntries_00daf8e0();
-void Object_UpdateFields_00d3ac80();
-struct FUN_00cfbbe0_Arg {
+void D41FD0StaticLinearCast_00daf8e0();
+void CapsuleTriangleLinearCast();
+struct hkpCollisionDispatcher_Arg {
     void* f0;
     void* f1;
     void* f2;
@@ -50,8 +50,8 @@ struct FUN_00cfbbe0_Arg {
     char f4;
     char f5;
 };
-struct FUN_00cfbbe0_Class {
-    void __thiscall AppendRecordAndRegisterAgents(FUN_00cfbbe0_Arg* f, int typeA, int typeB);
+struct hkpCollisionDispatcher_View {
+    void __thiscall AppendRecordAndRegisterAgents(hkpCollisionDispatcher_Arg* f, int typeA, int typeB);
 };
 void hkpMultiRayConvexAgent_registerAgent(int dispatcher);
 struct Handler {
@@ -70,23 +70,23 @@ struct Owner {
     int count;
     void ProcessValuesAndDelete(int constraintOwner);
 };
-struct S_00d37860_Base {
+struct hkpCdBodyPairCollector_Base {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     bool m_bHit;
-    S_00d37860_Base() : m_bHit(false) {}
+    hkpCdBodyPairCollector_Base() : m_bHit(false) {}
 };
-struct S_00d37860_Collector : S_00d37860_Base {
+struct hkpSymmetricAgentFlipBodyCollector_Collector : hkpCdBodyPairCollector_Base {
     int m_iFilter;
-    S_00d37860_Collector(int filter) : m_iFilter(filter) {}
+    hkpSymmetricAgentFlipBodyCollector_Collector(int filter) : m_iFilter(filter) {}
     virtual void f1();
 };
-void hkpMultiRayConvexAgent_staticGetPenetrations(void* b, void* a, void* c, S_00d37860_Collector* collector);
+void hkpMultiRayConvexAgent_staticGetPenetrations(void* b, void* a, void* c, hkpSymmetricAgentFlipBodyCollector_Collector* collector);
 void hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_staticGetPenetrations(void* bodyA, void* bodyB, void* input, int filter);
 struct Payload { const char* name; float value; int id; };
-extern float DAT_0104da48;
-extern const char DAT_010ce7fc[];
+extern float g_D2E9B0MaxDistance_0104da48;
+extern const char hkpSymmetricAgentFlipCollector_vtable[];
 void hkpMultiRayConvexAgent_staticGetClosestPoints(int, int, int, Payload*);
 void hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_staticGetClosestPoints(int bodyA, int bodyB, int input, int collector);
 struct D376B0Allocator;
@@ -138,9 +138,9 @@ public:
 
     void* m_ulUserData;
 };
-class FUN_00d376b0 : public D376B0Filter {
+class hkpMultiRayConvexAgent_View : public D376B0Filter {
 public:
-    FUN_00d376b0(const hkpCdBody& shape, void* ReportDiagnostic, void* unused1, void* userData);
+    hkpMultiRayConvexAgent_View(const hkpCdBody& shape, void* ReportDiagnostic, void* unused1, void* userData);
     virtual void unk00();
 
     D376B0IndexArray m_ppIndices;
@@ -178,9 +178,9 @@ typedef const hkSimdReal&hkSimdRealParameter;
 class hkMatrix3;
 __forceinline void hkVector4::setInterpolate4(const hkVector4&v0,const hkVector4&v1,hkSimdRealParameter _t)
 {
-extern const hkQuadReal DAT_010ec7f0;
+extern const hkQuadReal ones_010ec7f0;
 hkQuadReal t=_t.broadcast();
-hkQuadReal s=(_mm_sub_ps)(DAT_010ec7f0,t);
+hkQuadReal s=(_mm_sub_ps)(ones_010ec7f0,t);
 m_vComponents=(_mm_add_ps)(
 (_mm_mul_ps)(s,v0.m_vComponents),
 (_mm_mul_ps)(t,v1.m_vComponents));}
@@ -361,17 +361,17 @@ inline ShapeRayCastQuery::ShapeRayCastQuery()
 m_pRayShapeCollectionFilter(0)
 {
 }
-extern const char DAT_010ceda8[];
-extern const char DAT_010c41f8[];
+extern const char str_TtmultiRayCvx[];
+extern const char g_CFFCF0TimerEnd_010c41f8[];
 
 // @fnv 0x00d37280
-// src: XBOX_PDB 0x00d37280
+// src: XBOX_RETAIL_PDB 0x00d37280
 // pdb: hkpMultiRayConvexAgent::staticGetClosestPoints | hkpMultiRayConvexAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: event, rayInput, bTa, rayHit, rayResults, dist
 void __cdecl hkpMultiRayConvexAgent_staticGetClosestPoints(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const CollisionAgentContext&input,class hkpCdPointCollector&collector)
 {
-{hkMonitorStream&mStream=hkMonitorStream::getInstance();if(mStream.memoryAvailable()){hkMonitorStream::TimerCommand*h=reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());h->m_commandAndMonitor=DAT_010ceda8;h->setTime();mStream.setEnd((char*)(h+1));}};
+{hkMonitorStream&mStream=hkMonitorStream::getInstance();if(mStream.memoryAvailable()){hkMonitorStream::TimerCommand*h=reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());h->m_commandAndMonitor=str_TtmultiRayCvx;h->setTime();mStream.setEnd((char*)(h+1));}};
 const hkpMultiRayShape*msA=static_cast<const hkpMultiRayShape*>(bodyA.getShape());
 const hkpConvexShape*convexB=static_cast<const hkpConvexShape*>(bodyB.getShape());
 hkTransform bTa;bTa.SetMulInverse(bodyB.getTransform(),bodyA.getTransform());
@@ -398,5 +398,5 @@ collector.AddCdPoint(event);
 }
 rayA++;
 }
-{hkMonitorStream&mStream=hkMonitorStream::getInstance();if(mStream.memoryAvailable()){hkMonitorStream::TimerCommand*h=reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());h->m_commandAndMonitor=DAT_010c41f8;h->setTime();mStream.setEnd((char*)(h+1));}};
+{hkMonitorStream&mStream=hkMonitorStream::getInstance();if(mStream.memoryAvailable()){hkMonitorStream::TimerCommand*h=reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());h->m_commandAndMonitor=g_CFFCF0TimerEnd_010c41f8;h->setTime();mStream.setEnd((char*)(h+1));}};
 }

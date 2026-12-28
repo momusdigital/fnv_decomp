@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define DestroyIfFlagged DestroyIfFlagged_fnv_00a47cc0
+#define DestroyIfFlagged ScalarDeletingDestructor
 
 // gamebryo2.2/corelibs/nianimation/nisequence.cpp: AHSeqOwner (5 functions)
 
@@ -19,16 +19,17 @@ void* __cdecl NiSequence_GetRTTI()
 
 struct S
 {
-    void __thiscall FUN_00a478f0();
+    void __thiscall NiSequence_View();
     void* __thiscall DestroyIfFlagged(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_00a478f0, then if bit 0 of flag is set deletes this with size 0x34, and returns this.
+// Calls NiSequence_View, then if bit 0 of flag is set deletes this with size 0x34, and returns this.
 // @fnv 0x00a47cc0
+// src: EXE 0x00a47cc0
 // pdb: NiSequence::`scalar deleting destructor' | NiSequence.obj | retail, object-file gap fill, high
 void* __thiscall S::DestroyIfFlagged(unsigned int uiFlags)
 {
-    FUN_00a478f0();
+    NiSequence_View();
     if (uiFlags & 1)
         _delete(this, 0x34);
     return this;
@@ -36,28 +37,28 @@ void* __thiscall S::DestroyIfFlagged(unsigned int uiFlags)
 
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct S_00a47ae0_Rc
+struct CopyFromSource_Rc
 {
     virtual void vf0();
     virtual void vf1();
     volatile long m_ref;
 };
-struct S_00a47ae0_Ptr
+struct CopyFromSource_Ptr
 {
-    S_00a47ae0_Rc* p;
-    S_00a47ae0_Ptr(S_00a47ae0_Rc* q) throw() : p(q)
+    CopyFromSource_Rc* p;
+    CopyFromSource_Ptr(CopyFromSource_Rc* q) throw() : p(q)
     {
         if (p)
             InterlockedIncrement(&p->m_ref);
     }
-    ~S_00a47ae0_Ptr() throw()
+    ~CopyFromSource_Ptr() throw()
     {
         if (p && !InterlockedDecrement(&p->m_ref))
             p->vf1();
     }
-    S_00a47ae0_Ptr& operator=(S_00a47ae0_Rc* q) throw()
+    CopyFromSource_Ptr& operator=(CopyFromSource_Rc* q) throw()
     {
-        S_00a47ae0_Rc* old = p;
+        CopyFromSource_Rc* old = p;
         if (old != q)
         {
             if (old && !InterlockedDecrement(&old->m_ref))
@@ -69,24 +70,24 @@ struct S_00a47ae0_Ptr
         return *this;
     }
 };
-struct S_00a47ae0_Src
+struct CopyFromSource_Src
 {
-    S_00a47ae0_Rc* FUN_00a63430() throw();
+    CopyFromSource_Rc* GetLoadedObject_00a63430() throw();
 };
-struct S_00a47ae0_Arr
+struct CopyFromSource_Arr
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    void FUN_00a47770(unsigned int n) throw();
-    void SetItem(unsigned int i, S_00a47ae0_Rc* const* p) throw();
+    void SetSize(unsigned int n) throw();
+    void SetItem(unsigned int i, CopyFromSource_Rc* const* p) throw();
 };
-struct S_00a47ae0_Base
+struct CopyFromSource_Base
 {
-    void nullsub_3(S_00a47ae0_Src* s) throw();
+    void nullsub_3(CopyFromSource_Src* s) throw();
 };
-struct S_00a47ae0_Obj : S_00a47ae0_Base
+struct CopyFromSource_Class : CopyFromSource_Base
 {
     int unk00;
     int unk04;
@@ -96,21 +97,21 @@ struct S_00a47ae0_Obj : S_00a47ae0_Base
     short unk14;
     unsigned short count;
     int unk18;
-    S_00a47ae0_Arr arr;
-    S_00a47ae0_Ptr ptr;
-    void CopyFromSource(S_00a47ae0_Src* src) throw();
+    CopyFromSource_Arr arr;
+    CopyFromSource_Ptr ptr;
+    void CopyFromSource(CopyFromSource_Src* src) throw();
 };
 // @fnv 0x00a47ae0
-void S_00a47ae0_Obj::CopyFromSource(S_00a47ae0_Src* pSource) throw()
+void CopyFromSource_Class::CopyFromSource(CopyFromSource_Src* pSource) throw()
 {
     nullsub_3(pSource);
-    ptr = pSource->FUN_00a63430();
+    ptr = pSource->GetLoadedObject_00a63430();
     unsigned int n = count;
-    arr.FUN_00a47770(n);
+    arr.SetSize(n);
     for (unsigned int i = 0; i < n; i++)
     {
-        S_00a47ae0_Rc* pObject = pSource->FUN_00a63430();
-        S_00a47ae0_Rc* slot = pObject;
+        CopyFromSource_Rc* pObject = pSource->GetLoadedObject_00a63430();
+        CopyFromSource_Rc* slot = pObject;
         if (pObject)
             InterlockedIncrement(&pObject->m_ref);
         arr.SetItem(i, &slot);
@@ -119,11 +120,11 @@ void S_00a47ae0_Obj::CopyFromSource(S_00a47ae0_Src* pSource) throw()
     }
 }
 
-extern "C" unsigned int DAT_011f3f44;
-extern "C" void* DAT_011f3f40;
+extern "C" unsigned int g_uiNullArrayItemInitFlags;
+extern "C" void* g_pNullArrayItem;
 
-void __cdecl FUN_00ec658f(void(__cdecl* apFunc)());
-void __cdecl FUN_00fdae10();
+void __cdecl _atexit(void(__cdecl* apFunc)());
+void __cdecl DestroyStaticObjectAtExit();
 
 struct RefObject
 {
@@ -132,7 +133,7 @@ struct RefObject
     LONG m_lRefCount;
 };
 
-struct FUN_00a47470_cls
+struct SetItem_Class
 {
     int unk00;
     RefObject** m_ppItems;
@@ -145,35 +146,35 @@ struct FUN_00a47470_cls
 
 // Sets the RefObject at aiIndex in m_ppItems, adjusting m_uCount and m_uSentinelCount, and ref-counts the old and new values.
 // @fnv 0x00a47470
-void FUN_00a47470_cls::SetItem(unsigned int aiIndex, RefObject** appValue)
+void SetItem_Class::SetItem(unsigned int aiIndex, RefObject** appValue)
 {
-    if ((DAT_011f3f44 & 1) == 0)
+    if ((g_uiNullArrayItemInitFlags & 1) == 0)
     {
-        DAT_011f3f44 |= 1;
-        DAT_011f3f40 = 0;
-        FUN_00ec658f(FUN_00fdae10);
+        g_uiNullArrayItemInitFlags |= 1;
+        g_pNullArrayItem = 0;
+        _atexit(DestroyStaticObjectAtExit);
     }
 
     if (aiIndex >= m_uCount)
     {
         m_uCount = (unsigned short)(aiIndex + 1);
-        if (*appValue != (RefObject*)DAT_011f3f40)
+        if (*appValue != (RefObject*)g_pNullArrayItem)
         {
             m_uSentinelCount++;
         }
     }
     else
     {
-        if (*appValue != (RefObject*)DAT_011f3f40)
+        if (*appValue != (RefObject*)g_pNullArrayItem)
         {
-            if (m_ppItems[aiIndex] == (RefObject*)DAT_011f3f40)
+            if (m_ppItems[aiIndex] == (RefObject*)g_pNullArrayItem)
             {
                 m_uSentinelCount++;
             }
         }
         else
         {
-            if (m_ppItems[aiIndex] != (RefObject*)DAT_011f3f40)
+            if (m_ppItems[aiIndex] != (RefObject*)g_pNullArrayItem)
             {
                 m_uSentinelCount--;
             }
@@ -200,7 +201,7 @@ void FUN_00a47470_cls::SetItem(unsigned int aiIndex, RefObject** appValue)
     }
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
+void* __cdecl NiMalloc_00aa1070(unsigned int);
 extern "C" int __cdecl strcpy_s(char*, size_t, const char*);
 
 struct AHNameArray
@@ -211,8 +212,8 @@ struct AHNameArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int uiMaxSize) throw();
-    __declspec(noinline) void FUN_0096ae90(unsigned int uiIndex, char* const& element) throw()
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int uiMaxSize) throw();
+    __declspec(noinline) void SetAt_0096ae90(unsigned int uiIndex, char* const& element) throw()
     {
         if (uiIndex >= m_usSize)
         {
@@ -229,8 +230,8 @@ struct AHNameArray
     unsigned int SetAtGrow(unsigned int uiIndex, char* const& element)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiIndex + m_usGrowBy);
+        SetAt_0096ae90(uiIndex, element);
         return uiIndex;
     }
 };
@@ -238,13 +239,13 @@ struct AHNameArray
 struct AHSeqArray
 {
     void* m_vtbl;
-    S_00a47ae0_Ptr* m_pBase;
+    CopyFromSource_Ptr* m_pBase;
     unsigned short m_usMaxSize;
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_00a47770(unsigned int uiMaxSize) throw();
-    __declspec(noinline) void SetItem(unsigned int uiIndex, const S_00a47ae0_Ptr& element) throw()
+    void SetSize(unsigned int uiMaxSize) throw();
+    __declspec(noinline) void SetItem(unsigned int uiIndex, const CopyFromSource_Ptr& element) throw()
     {
         if (uiIndex >= m_usSize)
         {
@@ -254,10 +255,10 @@ struct AHSeqArray
         }
         m_pBase[uiIndex] = element.p;
     }
-    unsigned int SetAtGrow(unsigned int uiIndex, const S_00a47ae0_Ptr& element)
+    unsigned int SetAtGrow(unsigned int uiIndex, const CopyFromSource_Ptr& element)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_00a47770(uiIndex + m_usGrowBy);
+            SetSize(uiIndex + m_usGrowBy);
         SetItem(uiIndex, element);
         return uiIndex;
     }
@@ -270,16 +271,16 @@ struct AHSeqOwner
     int unk08;
     AHNameArray m_kNames;
     AHSeqArray m_kSeqs;
-    unsigned int AddSeq(const char* pcName, S_00a47ae0_Rc* pkSeq);
+    unsigned int AddSeq(const char* pcName, CopyFromSource_Rc* pkSeq);
 };
 
 // Copies pcName into m_kNames, stores pkSeq at the same index in m_kSeqs, and returns that index.
 // @fnv 0x00a47a20
-unsigned int AHSeqOwner::AddSeq(const char* pcName, S_00a47ae0_Rc* pkSeq)
+unsigned int AHSeqOwner::AddSeq(const char* pcName, CopyFromSource_Rc* pkSeq)
 {
     unsigned int uiIndex = m_kNames.GetSize();
     unsigned int uiLen = strlen(pcName) + 1;
-    char* pcCopy = (char*)_NiMalloc_00aa1070(uiLen);
+    char* pcCopy = (char*)NiMalloc_00aa1070(uiLen);
     strcpy_s(pcCopy, uiLen, pcName);
     m_kNames.SetAtGrow(uiIndex, (char*)pcCopy);
     m_kSeqs.SetAtGrow(uiIndex, pkSeq);

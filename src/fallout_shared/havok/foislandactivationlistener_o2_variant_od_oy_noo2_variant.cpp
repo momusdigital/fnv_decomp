@@ -11,16 +11,16 @@
 // src/fallout_shared/havok/foislandactivationlistener.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/foislandactivationlistener.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C" void __cdecl _Deallocate(void*);
-extern int DAT_0104de10;
-extern int DAT_011f942c;
+extern int MyBase4_vtable;
+extern int g_iMotionBlurredObjectCount;
 void BSShaderManager_ResetMotionBluredObject();
 struct hkVector4;
 struct TopicH
 {
     NiPoint3* GetAddTopicList();
-    NiPoint3& _ref_006815c0();
+    NiPoint3& GetItem_ref_006815c0();
 };
-void HK2NI_00624b10(NiTransform*, NiPoint3*);
+void GethkTransform(NiTransform*, NiPoint3*);
 NiPoint3& SetNiPoint3FromHkVector4(NiPoint3&, const hkVector4&);
 NiTransform* HK2NI_00624ad0(NiTransform* arNiTran, TopicH* arhkTran);
 
@@ -35,7 +35,7 @@ struct Input96
 };
 struct Array96
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
     Node96*& NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(int);
 };
 struct Extra96
@@ -249,13 +249,13 @@ struct Ref96
     virtual void slot198();
     virtual void Reset();
     Extra96* BSFile_GetDevice();
-    Cell96* FUN_008d6f30();
+    Cell96* GetParentCell_008d6f30_2();
     void* BGSSaveFormBuffer_GetForm();
 };
-struct FUN_0056ded0
+struct hkTransform_View
 {
     __m128 x, y, z, position;
-    FUN_0056ded0();
+    hkTransform_View();
 };
 struct Geometry96
 {
@@ -320,7 +320,7 @@ struct Geometry96
     virtual void slot058();
     virtual void slot059();
     virtual void slot060();
-    virtual void GetTransform(FUN_0056ded0*);
+    virtual void GetTransform(hkTransform_View*);
 };
 struct Physics96
 {
@@ -371,7 +371,7 @@ struct Physics96
     virtual void slot044();
     virtual void slot045();
     virtual void SetTransform(NiTransform*);
-    Node96* FUN_0044ddc0();
+    Node96* GetFlags_0044ddc0_2();
     bool bhkNiCollisionObject_GSetLocal();
     void bhkNiCollisionObject_SetSetLocal(bool);
 };
@@ -389,18 +389,18 @@ struct Filter96
     Filter96(int);
     int CFilter_GetLayer();
 };
-Physics96* FUN_004b5a50(Node96*);
+Physics96* Getbhk(Node96*);
 Ref96* TESObjectREFR_FindReferenceFor3D(Node96*);
 Geometry96* bhkEntity_Getbhk(const void*);
 unsigned int GetBSXFlags(unsigned int, unsigned int);
 struct Shadow96
 {
-    void FUN_00b5d9f0(unsigned int, int);
+    void QueueObjectUpdate(unsigned int, int);
 };
-Shadow96* FUN_00450b80(unsigned int);
-extern void* DAT_011ca27c;
-extern void* DAT_011ca280;
-extern char DAT_012681c0;
+Shadow96* GetShadowSceneNodeForIndex_00450b80(unsigned int);
+extern void* xpActiA;
+extern void* xpActiB;
+extern char g_kPSRTTI_RigidBody_012681c0;
 bool NiObject_IsKindOf(const void*, Geometry96*);
 void bhkWorld_SetMotion(Node96*, int, bool, bool, bool);
 struct Manager96
@@ -409,7 +409,7 @@ struct Manager96
 };
 
 // @fnv 0x00624720
-// src: COMMUNITY 0x00624720
+// src: XBOX_RETAIL_PDB 0x00624720
 // pdb: FOIslandActivationListener::islandDeactivatedCallback | FOIslandActivationListener.obj | retail, upstream name already matches, high
 // pdb params: apIsland
 // pdb locals: iarraySize, pentity, pentityArray, ientityIdx, pniColObject, pavObject, bcomplex, pobjectRef, barticulated, pmodelSwap, pcell, pbhkentity, pbody, pcol, nitransf, hktransf
@@ -418,12 +418,12 @@ void Manager96::FOIslandActivationListener_islandDeactivatedCallback(Input96* ap
     if (!apIsland)
         return;
     Array96* items = apIsland->GetExtraPartList();
-    int count = items->FUN_00726070();
+    int count = items->BSstrcat_00726070();
     for (int i = 0; i < count; i++)
     {
         Node96* node = items->NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(i);
-        Physics96* physics = FUN_004b5a50(node);
-        Node96* linked = physics ? physics->FUN_0044ddc0() : 0;
+        Physics96* physics = Getbhk(node);
+        Node96* linked = physics ? physics->GetFlags_0044ddc0_2() : 0;
         Ref96* ref = linked ? TESObjectREFR_FindReferenceFor3D(linked) : 0;
         void* model = ref ? ref->BSFile_GetDevice()->ExtraDataList_GetModelSwap() : 0;
         bool flag8 = ref && GetBSXFlags(ref->GetNode(), 8) ? true : false;
@@ -434,7 +434,7 @@ void Manager96::FOIslandActivationListener_islandDeactivatedCallback(Input96* ap
                 ref->Reset();
             if (!ref->IsDisabled() && !model && ((flag8 && flag128) || !flag8))
             {
-                Cell96* cell = ref->FUN_008d6f30();
+                Cell96* cell = ref->GetParentCell_008d6f30_2();
                 if (cell)
                     cell->TESObjectCELL_AttachReference3D(ref, 0);
                 if (ref->NeedsUpdate())
@@ -443,23 +443,23 @@ void Manager96::FOIslandActivationListener_islandDeactivatedCallback(Input96* ap
             else
             {
                 if (!ref->IsDisabled())
-                    FUN_00450b80(0)->FUN_00b5d9f0(ref->GetNode(), 0);
+                    GetShadowSceneNodeForIndex_00450b80(0)->QueueObjectUpdate(ref->GetNode(), 0);
             }
-            if (ref->BGSSaveFormBuffer_GetForm() == DAT_011ca27c || ref->BGSSaveFormBuffer_GetForm() == DAT_011ca280)
+            if (ref->BGSSaveFormBuffer_GetForm() == xpActiA || ref->BGSSaveFormBuffer_GetForm() == xpActiB)
                 bhkWorld_SetMotion(linked, 5, true, false, true);
         }
         if (Filter96(node->TESDataHandler_GetWorldSpaceList()->hkpCollidable_getCollisionFilterInfo()).CFilter_GetLayer() == 20 && ref && !ref->IsDisabled())
         {
             Geometry96* geometry = bhkEntity_Getbhk(node);
-            if (geometry && NiObject_IsKindOf(&DAT_012681c0, geometry))
+            if (geometry && NiObject_IsKindOf(&g_kPSRTTI_RigidBody_012681c0, geometry))
             {
                 Geometry96* target = geometry;
                 target->SetFlags(4);
-                Physics96* body = FUN_004b5a50(node);
+                Physics96* body = Getbhk(node);
                 if (body && !body->bhkNiCollisionObject_GSetLocal())
                 {
                     body->bhkNiCollisionObject_SetSetLocal(true);
-                    FUN_0056ded0 transform;
+                    hkTransform_View transform;
                     NiTransform niTransform;
                     target->GetTransform(&transform);
                     HK2NI_00624ad0(&niTransform, (TopicH*)&transform);

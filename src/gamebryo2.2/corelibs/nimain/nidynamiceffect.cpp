@@ -41,6 +41,7 @@ inline unsigned int NiBinaryStream::BinaryRead(void* data, unsigned int size, un
 }
 
 // @fnv 0x00a68ea0
+// src: XBOX_RETAIL_PDB 0x00a68ea0
 // pdb: NiDynamicEffect::LoadBinary | NiDynamicEffect.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bValue, iListSize, i, pkNode
@@ -68,6 +69,7 @@ void NiDynamicEffect::LoadBinary(NiStream& kStream)
 }
 
 // @fnv 0x00a69070
+// src: XBOX_RETAIL_PDB 0x00a69070
 // pdb: NiDynamicEffect::LinkObject | NiDynamicEffect.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiSize, pkNode
@@ -98,16 +100,17 @@ void NiDynamicEffect::LinkObject(NiStream& kStream)
 }
 
 // @fnv 0x00a69320
+// src: XBOX_RETAIL_PDB 0x00a69320
 // pdb: NiDynamicEffect::NiDynamicEffect | NiDynamicEffect.obj | retail, upstream name already matches, high
 NiDynamicEffect::NiDynamicEffect()
     : switchState(true), effectType(0xff), pushCount(0), revID(1)
 {
     InitializeEffectNodes(shadowGenerator);
     InitializeEffectNodes(unaffectedNodes);
-    iIndex = InterlockedIncrement(&DAT_011a9b58);
+    iIndex = InterlockedIncrement(&g_iNextDynamicEffectIndex);
 }
 
-void __fastcall ReleaseStorage_00a5a390(void*);
+void __fastcall BaseTeardown(void*);
 void __fastcall NiDynamicEffect_DetachAllUnaffectedNodes(void*);
 void __cdecl _delete(void*, unsigned int);
 
@@ -124,7 +127,7 @@ void* __fastcall DestroyNiDynamicEffect(NiDynamicEffect* effect, void*, unsigned
     NiDynamicEffect_DetachAllUnaffectedNodes(effect);
     reinterpret_cast<BSShaderLightingProperty*>(&effect->unaffectedNodes)->ClearLights();
     reinterpret_cast<BSShaderLightingProperty*>(&effect->shadowGenerator)->ClearLights();
-    ReleaseStorage_00a5a390(effect);
+    BaseTeardown(effect);
     if (flags & 1)
         _delete(effect, 0xc4);
     return effect;
@@ -179,7 +182,7 @@ struct NiAVObjectEffectMethods
 int NiSprintf(char*, unsigned int, const char*, ...);
 char* NiViewerStrings_NiGetViewerString_Title(const char*);
 char* __cdecl NiGetViewerString_00a7d5a0(const char*, void*);
-extern const char* const g_011f4a28_arg1;
+extern const char* const NiLight_ms_RTTI_base;
 static inline NiNode* GetNext(NiTListItem<NiNode*>*& node)
 {
     NiNode*& element = node->m_element;
@@ -187,13 +190,14 @@ static inline NiNode* GetNext(NiTListItem<NiNode*>*& node)
     return element;
 }
 // @fnv 0x00a69140
+// src: XBOX_RETAIL_PDB 0x00a69140
 // pdb: NiDynamicEffect::GetViewerStrings | NiDynamicEffect.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: kPos, i, acPrefix, pkNode
 void NiDynamicEffect::AppendEffectProperties(StrArr* pkStrings)
 {
     reinterpret_cast<NiAVObjectEffectMethods*>(this)->AppendEffectProperties(pkStrings);
-    (pkStrings->*static_cast<unsigned int (StrArr::*)(char* const&)>(&StrArr::Add))(NiViewerStrings_NiGetViewerString_Title(g_011f4a28_arg1));
+    (pkStrings->*static_cast<unsigned int (StrArr::*)(char* const&)>(&StrArr::Add))(NiViewerStrings_NiGetViewerString_Title(NiLight_ms_RTTI_base));
     if (EffectNodes(shadowGenerator).m_kItemCount.m_uiCount)
     {
         NiTListItem<NiNode*>* kPos = EffectNodes(shadowGenerator).m_pkHead;
@@ -230,6 +234,7 @@ static __forceinline void WriteLinkedObject(NiStream* stream, NiNode*& object)
     stream->SaveLinkID(reinterpret_cast<const NiObject*>(object));
 }
 // @fnv 0x00a68f80
+// src: XBOX_RETAIL_PDB 0x00a68f80
 // pdb: NiDynamicEffect::SaveBinary | NiDynamicEffect.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bValue, iListSize, kPos
@@ -255,8 +260,9 @@ void NiDynamicEffect::SaveBinary(NiStream& kStream)
     }
 }
 
-// Returns false if counts differ or paired entries differ in nullness; otherwise returns true if FUN_00a5a260 succeeds.
+// Returns false if counts differ or paired entries differ in nullness; otherwise returns true if NiAVObject_IsEqual succeeds.
 // @fnv 0x00a68d80
+// src: XBOX_RETAIL_PDB 0x00a68d80
 // pdb: NiDynamicEffect::IsEqual | NiDynamicEffect.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkEffect, uiCount0, uiCount1, kPos1, kPos0, pkNode0, pkNode1

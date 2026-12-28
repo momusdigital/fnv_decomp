@@ -130,7 +130,7 @@ struct Cls
 };
 // Writes the flag, optional value, current block and flag byte into the entry at cursor, then advances cursor.
 // @fnv 0x00e65040
-// src: HAVOK_LIB 0x00e65040
+// src: XBOX_RETAIL_PDB 0x00e65040
 // pdb: hkpMoppKDopGeometriesVirtualMachine::pushKDop | hkpMoppKDopGeometriesVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: isTerminal, id
 void Cls::hkpMoppKDopGeometriesVirtualMachine_pushKDop(Flag isTerminal, int id)
@@ -146,7 +146,7 @@ void Cls::hkpMoppKDopGeometriesVirtualMachine_pushKDop(Flag isTerminal, int id)
     cursor = cursor + 1;
 }
 
-struct S_00e65e70
+struct Reset_Class
 {
     int unk00;
     int unk04;
@@ -203,11 +203,11 @@ struct S_00e65e70
     char unkBB;
     int unkBC;
 
-    S_00e65e70* Reset();
+    Reset_Class* Reset();
 };
 
 // @fnv 0x00e65e70
-S_00e65e70* S_00e65e70::Reset()
+Reset_Class* Reset_Class::Reset()
 {
     unk34 = 0;
     unk38 = 0;
@@ -221,7 +221,7 @@ S_00e65e70* S_00e65e70::Reset()
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00e65ea0_cls
+struct ClearArray_Class
 {
     int unk00;
     int unk04;
@@ -246,7 +246,7 @@ struct FUN_00e65ea0_cls
 // Frees the data array through the audio allocator when the high flag bit is clear, then resets the pointer, count and flag.
 // @fnv 0x00e65ea0
 // pdb: hkpMoppKDopGeometriesVirtualMachine::~hkpMoppKDopGeometriesVirtualMachine | hkpMoppKDopGeometriesVirtualMachine.obj | retail, call graph, low
-void FUN_00e65ea0_cls::ClearArray()
+void ClearArray_Class::ClearArray()
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -298,7 +298,7 @@ struct FlagArg
     FlagArg(const FlagArg& o) : b(o.b)
     {}
 };
-struct FUN_00e65080_cls
+struct hkpMoppKDopGeometriesVirtualMachine
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -358,12 +358,12 @@ struct FUN_00e65080_cls
     void hkpMoppKDopGeometriesVirtualMachine_addHit(void* id, unsigned int properties);
 };
 
-// Adds item to m_34 if absent, calls FUN_00e65040 when m_b8 is clear or item matches m_bc, and sets m_c0 when m_b0 is true.
+// Adds item to m_34 if absent, calls pushKDop when m_b8 is clear or item matches m_bc, and sets m_c0 when m_b0 is true.
 // @fnv 0x00e65080
-// src: HAVOK_LIB 0x00e65080
+// src: XBOX_RETAIL_PDB 0x00e65080
 // pdb: hkpMoppKDopGeometriesVirtualMachine::addHit | hkpMoppKDopGeometriesVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: id, properties
-void FUN_00e65080_cls::hkpMoppKDopGeometriesVirtualMachine_addHit(void* id, unsigned int properties)
+void hkpMoppKDopGeometriesVirtualMachine::hkpMoppKDopGeometriesVirtualMachine_addHit(void* id, unsigned int properties)
 {
     if (m_34.indexOf(id) == -1)
     {
@@ -381,8 +381,8 @@ void FUN_00e65080_cls::hkpMoppKDopGeometriesVirtualMachine_addHit(void* id, unsi
         m_c0 = 1;
 }
 
-extern double const DAT_01091c00;
-extern double const DAT_01011590;
+extern double const kDouble_1p67772e07;
+extern double const kDouble_2_01011590;
 struct E65Range
 {
     float m_kMinimumCorner;
@@ -434,14 +434,14 @@ struct E65Solver
     E65Key m_key;
     hkBool m_flag;
     void hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(E65Out* out, int v);
-    void ProcessEntries_00e65d90(E65Input* in, E65Key* key, int param);
+    void solve(E65Input* in, E65Key* key, int param);
 };
 // @fnv 0x00e65d90
 // src: GUESS 0x00e65d90 (confidence: low)
 // pdb: hkpMoppKDopGeometriesVirtualMachine::queryMopp | hkpMoppKDopGeometriesVirtualMachine.obj | retail, object-file run extension, low
 // pdb params: code, queryInput, kDopGeometries
 // pdb locals: query
-void E65Solver::ProcessEntries_00e65d90(E65Input* apInput, E65Key* __restrict key, int aiDataBlock)
+void E65Solver::solve(E65Input* apInput, E65Key* __restrict key, int aiDataBlock)
 {
     m_kIntegerDataBlock = aiDataBlock;
     E65Out out;
@@ -453,13 +453,13 @@ void E65Solver::ProcessEntries_00e65d90(E65Input* apInput, E65Key* __restrict ke
     m_invMass = 1.0f / apInput->m_vec.m_vComponents.m128_f32[3];
     m_vec.m_vComponents = apInput->m_vec.m_vComponents;
     AssignMoppFlag(m_flag, false);
-    float t = (float)(m_invMass * DAT_01091c00);
+    float t = (float)(m_invMass * kDouble_1p67772e07);
     E65Key* __restrict pKey = &m_key;
     pKey->unk00 = *(volatile int*)&key->unk00;
     pKey->unk04 = key->unk04;
     *(volatile int*)&pKey->unk08 = key->unk08;
-    float lo = (float)(-t * DAT_01011590);
-    float hi = (float)(t * DAT_01011590);
+    float lo = (float)(-t * kDouble_2_01011590);
+    float hi = (float)(t * kDouble_2_01011590);
     pKey->unk0C = *(volatile int*)&key->unk0C;
     m_uiEdgeIndex = -1;
     unkAC = 0;
@@ -530,11 +530,11 @@ struct MoppErrorStream
 
     void* writer;
 
-    void FUN_00cb1600(char*, int);
+    void hkErrStream_View(char*, int);
 
-    void ProcessAndReturnValue_00cc01c0(const char*);
+    void Append(const char*);
 
-    void FUN_00cc00e0();
+    void hkOstream_View();
 };
 
 struct MoppError
@@ -549,7 +549,7 @@ struct MoppError
     virtual int message(int, int, const char*, const char*, int);
 };
 
-extern int DAT_01268360;
+extern int s_instance_01268360;
 
 // pdb: class hkpMoppFindAllVirtualMachine, size 0x10 (here 0x4), bases: hkpMoppVirtualMachine, 0 members
 struct hkpMoppFindAllVirtualMachine
@@ -562,7 +562,7 @@ struct hkpMoppFindAllVirtualMachine
 
 // Interprets a MOPP bytecode stream, updating primitiveOffset and properties, and appends decoded primitive indices to results.
 // @fnv 0x00e65ee0
-// src: HAVOK_LIB 0x00e65ee0
+// src: XBOX_RETAIL_PDB 0x00e65ee0
 // pdb: hkpMoppFindAllVirtualMachine::queryOnTree | hkpMoppFindAllVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: query, PC
 // pdb locals: scaledQuery, assertBuf, ostr
@@ -795,18 +795,18 @@ void hkpMoppFindAllVirtualMachine::queryOnTree(const MoppState* query, const uns
 
             MoppErrorStream errorStream;
 
-            errorStream.FUN_00cb1600(reinterpret_cast<char*>(errorBuffer), sizeof(errorBuffer));
+            errorStream.hkErrStream_View(reinterpret_cast<char*>(errorBuffer), sizeof(errorBuffer));
 
-            errorStream.ProcessAndReturnValue_00cc01c0(
+            errorStream.Append(
                 "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
 
-            if (reinterpret_cast<MoppError*>(DAT_01268360)
+            if (reinterpret_cast<MoppError*>(s_instance_01268360)
                     ->message(3, 0x1298fedd, reinterpret_cast<char*>(errorBuffer),
                               ".\\Collide\\Mopp\\Machine\\hkpMoppFindAllVirtualMachine.cpp", 113))
 
                 __debugbreak();
 
-            errorStream.FUN_00cc00e0();
+            errorStream.hkOstream_View();
 
             continue;
         }
@@ -898,7 +898,7 @@ append:
 
 extern "C" void __cdecl __debugbreak(void);
 
-struct S_00e65140_Query
+struct hkpMoppKDopGeometriesVirtualMachine_Query
 {
     int m_offset[3];                // 00
     int m_iIndex;                   // 0c
@@ -906,21 +906,21 @@ struct S_00e65140_Query
     unsigned int m_kProperties[1];  // 14
 };
 
-struct S_00e65140_KDop
+struct hkpMoppKDopGeometriesVirtualMachine_KDop
 {
     float m_kMinimumCorner;
     float m_kMaximumCorner;
 };
 
-struct S_00e65140_Out
+struct hkpMoppKDopGeometriesVirtualMachine_Out
 {
-    S_00e65140_KDop m_kKDopNodes[13];  // 00
+    hkpMoppKDopGeometriesVirtualMachine_KDop m_kKDopNodes[13];  // 00
     int m_key;                         // 68
     char m_depth;                      // 6c
     char m_isLeaf;                     // 6d
 };
 
-struct S00e65140_Dop
+struct hkpMoppKDopGeometriesVirtualMachine_Dop
 {
     enum DOP_AXIS
     {
@@ -958,21 +958,21 @@ struct S00e65140_Dop
     }
 };
 
-static inline float S00e65140_shiftDopLow(S00e65140_Dop& dop, S00e65140_Dop::DOP_AXIS axis, float v)
+static inline float queryMoppKDopGeometriesRecurse_shiftDopLow(hkpMoppKDopGeometriesVirtualMachine_Dop& dop, hkpMoppKDopGeometriesVirtualMachine_Dop::DOP_AXIS axis, float v)
 {
     float old = dop.getLow(axis);
     dop.setLow(axis, v);
     return old;
 }
 
-static inline float S00e65140_shiftDopHigh(S00e65140_Dop& dop, S00e65140_Dop::DOP_AXIS axis, float v)
+static inline float queryMoppKDopGeometriesRecurse_shiftDopHigh(hkpMoppKDopGeometriesVirtualMachine_Dop& dop, hkpMoppKDopGeometriesVirtualMachine_Dop::DOP_AXIS axis, float v)
 {
     float old = dop.getHigh(axis);
     dop.setHigh(axis, v);
     return old;
 }
 
-static inline void S00e65140_doubleCut(S00e65140_Dop& dop, S00e65140_Dop::DOP_AXIS axis, float lo, float hi,
+static inline void queryMoppKDopGeometriesRecurse_doubleCut(hkpMoppKDopGeometriesVirtualMachine_Dop& dop, hkpMoppKDopGeometriesVirtualMachine_Dop::DOP_AXIS axis, float lo, float hi,
                                        float& oldLo, float& oldHi)
 {
     oldLo = dop.getLow(axis);
@@ -981,13 +981,13 @@ static inline void S00e65140_doubleCut(S00e65140_Dop& dop, S00e65140_Dop::DOP_AX
     dop.setHigh(axis, hi);
 }
 
-static inline int S00e65140_read24(const unsigned char* PC)
+static inline int queryMoppKDopGeometriesRecurse_read24(const unsigned char* PC)
 {
     int v = (PC[0] << 16) + (PC[1] << 8) + PC[2];
     return v;
 }
 
-struct S_00e65140_VM
+struct hkpMoppKDopGeometriesVirtualMachine_VM
 {
     int unk00;
     int unk04;
@@ -1005,11 +1005,11 @@ struct S_00e65140_VM
     int unk34;
     int unk38;
     int unk3c;
-    S_00e65140_Out* m_out;  // 40
+    hkpMoppKDopGeometriesVirtualMachine_Out* m_out;  // 40
     union
     {
-        S_00e65140_KDop m_kKDopNodes[13];
-        S00e65140_Dop m_kDop;
+        hkpMoppKDopGeometriesVirtualMachine_KDop m_kKDopNodes[13];
+        hkpMoppKDopGeometriesVirtualMachine_Dop m_kDop;
     };                // 44
     int m_depth;      // ac
     char m_b0;        // b0
@@ -1020,18 +1020,18 @@ struct S_00e65140_VM
 
     void hkpMoppKDopGeometriesVirtualMachine_pushKDop(FlagArg isTerminal, int id);
     void hkpMoppKDopGeometriesVirtualMachine_addHit(int id, const unsigned int* properties);
-    void hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(const S_00e65140_Query* query, const unsigned char* PC);
+    void hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(const hkpMoppKDopGeometriesVirtualMachine_Query* query, const unsigned char* PC);
 };
 
-// Executes a Mopp byte-code stream, updating the DOP bounds and recording primitive hits via FUN_00e65080.
+// Executes a Mopp byte-code stream, updating the DOP bounds and recording primitive hits via addHit.
 // @fnv 0x00e65140
-// src: HAVOK_LIB 0x00e65140
+// src: XBOX_RETAIL_PDB 0x00e65140
 // pdb: hkpMoppKDopGeometriesVirtualMachine::queryMoppKDopGeometriesRecurse | hkpMoppKDopGeometriesVirtualMachine.obj | retail, string-set bridge, high
 // pdb params: query, PC
 // pdb locals: scaledQuery, assertBuf, ostr
-void S_00e65140_VM::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(const S_00e65140_Query* query, const unsigned char* PC)
+void hkpMoppKDopGeometriesVirtualMachine_VM::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(const hkpMoppKDopGeometriesVirtualMachine_Query* query, const unsigned char* PC)
 {
-    S_00e65140_Query scaledQuery;
+    hkpMoppKDopGeometriesVirtualMachine_Query scaledQuery;
     int axis;
     int queryAxis;
     int offset;
@@ -1310,14 +1310,14 @@ void S_00e65140_VM::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesR
             PC += 7;
             rightOffset = (PC[-2] << 8) + PC[-1];
         doSplit: {
-            float old = S00e65140_shiftDopHigh(m_kDop, (S00e65140_Dop::DOP_AXIS)axis, splitMax);
+            float old = queryMoppKDopGeometriesRecurse_shiftDopHigh(m_kDop, (hkpMoppKDopGeometriesVirtualMachine_Dop::DOP_AXIS)axis, splitMax);
             PC += offset;
             hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(query, PC);
-            S00e65140_shiftDopHigh(m_kDop, (S00e65140_Dop::DOP_AXIS)axis, old);
-            old = S00e65140_shiftDopLow(m_kDop, (S00e65140_Dop::DOP_AXIS)axis, splitMin);
+            queryMoppKDopGeometriesRecurse_shiftDopHigh(m_kDop, (hkpMoppKDopGeometriesVirtualMachine_Dop::DOP_AXIS)axis, old);
+            old = queryMoppKDopGeometriesRecurse_shiftDopLow(m_kDop, (hkpMoppKDopGeometriesVirtualMachine_Dop::DOP_AXIS)axis, splitMin);
             PC -= offset - rightOffset;
             hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(query, PC);
-            S00e65140_shiftDopLow(m_kDop, (S00e65140_Dop::DOP_AXIS)axis, old);
+            queryMoppKDopGeometriesRecurse_shiftDopLow(m_kDop, (hkpMoppKDopGeometriesVirtualMachine_Dop::DOP_AXIS)axis, old);
             return;
         }
         }
@@ -1337,9 +1337,9 @@ void S_00e65140_VM::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesR
             {
                 added = false;
             }
-            const S00e65140_Dop::DOP_AXIS axis = (S00e65140_Dop::DOP_AXIS)queryAxis;
+            const hkpMoppKDopGeometriesVirtualMachine_Dop::DOP_AXIS axis = (hkpMoppKDopGeometriesVirtualMachine_Dop::DOP_AXIS)queryAxis;
             float oldLo, oldHi;
-            S00e65140_doubleCut(m_kDop, axis, splitMin, splitMax, oldLo, oldHi);
+            queryMoppKDopGeometriesRecurse_doubleCut(m_kDop, axis, splitMin, splitMax, oldLo, oldHi);
             PC += 3;
             m_depth++;
             hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(query, PC);
@@ -1348,15 +1348,15 @@ void S_00e65140_VM::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesR
             {
                 m_out--;
             }
-            S00e65140_doubleCut(m_kDop, axis, oldLo, oldHi, splitMin, splitMax);
+            queryMoppKDopGeometriesRecurse_doubleCut(m_kDop, axis, oldLo, oldHi, splitMin, splitMax);
             return;
         }
         case 0x29:
         case 0x2a:
         case 0x2b: {
             queryAxis = command - 0x29;
-            splitMin = float(S00e65140_read24(PC + 1)) * m_vScale;
-            splitMax = float(S00e65140_read24(PC + 4)) * m_vScale;
+            splitMin = float(queryMoppKDopGeometriesRecurse_read24(PC + 1)) * m_vScale;
+            splitMax = float(queryMoppKDopGeometriesRecurse_read24(PC + 4)) * m_vScale;
             bool added;
             if (m_iNumNodes == 0 || m_depth < m_iNumNodes)
             {
@@ -1367,9 +1367,9 @@ void S_00e65140_VM::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesR
             {
                 added = false;
             }
-            const S00e65140_Dop::DOP_AXIS axis = (S00e65140_Dop::DOP_AXIS)queryAxis;
+            const hkpMoppKDopGeometriesVirtualMachine_Dop::DOP_AXIS axis = (hkpMoppKDopGeometriesVirtualMachine_Dop::DOP_AXIS)queryAxis;
             float oldLo, oldHi;
-            S00e65140_doubleCut(m_kDop, axis, splitMin, splitMax, oldLo, oldHi);
+            queryMoppKDopGeometriesRecurse_doubleCut(m_kDop, axis, splitMin, splitMax, oldLo, oldHi);
             PC += 7;
             m_depth++;
             hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(query, PC);
@@ -1378,7 +1378,7 @@ void S_00e65140_VM::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesR
             {
                 m_out--;
             }
-            S00e65140_doubleCut(m_kDop, axis, oldLo, oldHi, splitMin, splitMax);
+            queryMoppKDopGeometriesRecurse_doubleCut(m_kDop, axis, oldLo, oldHi, splitMin, splitMax);
             return;
         }
         case 0x50:
@@ -1441,16 +1441,16 @@ void S_00e65140_VM::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesR
         default: {
             unsigned int assertBuf[128];
             MoppErrorStream ostr;
-            ostr.FUN_00cb1600((char*)assertBuf, 0x200);
-            ostr.ProcessAndReturnValue_00cc01c0(
+            ostr.hkErrStream_View((char*)assertBuf, 0x200);
+            ostr.Append(
                 "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
-            if (reinterpret_cast<MoppError*>(DAT_01268360)
+            if (reinterpret_cast<MoppError*>(s_instance_01268360)
                     ->message(3, 0x1298fedd, (const char*)assertBuf,
                               ".\\Collide\\Mopp\\Machine\\hkpMoppKDopGeometriesVirtualMachine.cpp", 0x251))
             {
                 __debugbreak();
             }
-            ostr.FUN_00cc00e0();
+            ostr.hkOstream_View();
             break;
         }
         }

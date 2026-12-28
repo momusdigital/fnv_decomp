@@ -17,7 +17,7 @@ public:
     void UnknownForm();
     void UnknownMap();
     bool Load(TESFile* file);
-    void FUN_00599d00();
+    void TESAmmoEffect_Destruct();
     void* DestroyIfFlagged(unsigned int flags);
     void SaveAmmoEffect();
     void CopyFromAmmoEffect(TESForm* form);

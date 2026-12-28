@@ -29,6 +29,7 @@
 #include "../../include/NiPointer.h"
 
 // @fnv 0x0057ef10
+// src: XBOX_RETAIL_PDB 0x0057ef10
 // pdb: TESWaterForm::InitializeData | TESWaterForm.obj | retail, vtable slot, high
 // pdb locals: i
 void TESWaterForm::ResetFormData()
@@ -48,47 +49,48 @@ void TESWaterForm::ResetFormData()
 void WaterShaderSettings::Initialize()
 {
     SplatterSettings = g_splatterDefaultSecond;
-    m_fSecondParameter = DAT_010249d8;
+    m_fSecondParameter = kFloat_90_010249d8;
     m_fThirdParameter = 0.5f;
     m_fFourthSetting = 1.0f;
-    SevenFloatParameterData = DAT_0101b268;
+    SevenFloatParameterData = kFloat_50_0101b268;
     SevenFloatParameters = 0.5f;
-    SevenFloatData = DAT_010313d4;
+    SevenFloatData = kFloat_0p025_010313d4;
     m_fEighthParameter = 0.0f;
     FiveFloatAndTwoUnsignedIntegerRecord = 0.0f;
     FourFloatAndThreeUnsignedIntegerRecord = 0.0f;
     WaterFogSettings = 1.0f;
     fUnderwaterFogDistNear = 0.0f;
-    fUnderwaterFogDistFar = DAT_01013974;
+    fUnderwaterFogDistFar = kFloat_1000_01013974;
     fUnderwaterFogAmount = 1.0f;
     FloatColorSettingsRecord = 0x00808000;
     ShaderColorParameterBlock = 0x00190000;
     ColorSettingsRecord = 0x00FFFFFF;
     SplatterColorSettings = g_splatterDefaultSecond;
-    SplatterScalarSettings = DAT_01018180;
-    SplatterFloatSettings = DAT_010231a4;
-    SplatterParameterSet = DAT_010162c0;
+    SplatterScalarSettings = kFloat_0p6_01018180;
+    SplatterFloatSettings = kFloat_0p985;
+    SplatterParameterSet = kFloat_2_010162c0;
     SplatterTimingSettings = 0.01f;
-    SevenFloatRecordWithGlobals = DAT_010231a8;
-    SevenFloatRecordWithStepAndGlobals = DAT_01018180;
-    SevenFloatRecordWithStep = DAT_010231a4;
+    SevenFloatRecordWithGlobals = kFloat_0p4_010231a8;
+    SevenFloatRecordWithStepAndGlobals = kFloat_0p6_01018180;
+    SevenFloatRecordWithStep = kFloat_0p985;
     SevenFloatFormatBlock = 10.0f;
-    SevenFloatRecordWithUnitValue = DAT_010181bc;
+    SevenFloatRecordWithUnitValue = kFloat_0p05_010181bc;
     m_fWaterFogParameter1 = 0.0f;
     m_fValueBeforeWaterFogSettings = 0.0f;
     SevenFloatParameterSet = 1.0f;
-    WaterFogParameterData = DAT_01013d84;
+    WaterFogParameterData = kFloat_500_01013d84;
     m_fWaterParameter1 = 100.0f;
     m_fWaterParameter2 = 100.0f;
     m_fWaterParameter3 = 100.0f;
-    WaterShaderProperties = DAT_0101b2d0;
+    WaterShaderProperties = kFloat_250_0101b2d0;
     m_fShininess = 100.0f;
     WaterShaderParameters = 1.0f;
-    MaterialParametersWithLeadingFloat = DAT_01022958;
+    MaterialParametersWithLeadingFloat = kFloat_10000_01022958;
     MaterialParameters = 1.0f;
 }
 
 // @fnv 0x0057f8b0
+// src: XBOX_RETAIL_PDB 0x0057f8b0
 // pdb: TESWaterForm::InitItem | TESWaterForm.obj | retail, string-set bridge, high
 // pdb locals: itempint, plist, pdamageRadiationEffect, prestoreHealthEffect, peffect, i
 void TESWaterForm::InitItem()
@@ -149,6 +151,7 @@ void TESWaterForm::InitItem()
 
 // Reads a TESWaterForm record from file: checks form type 78, loads the header, then processes chunks (EDID, OBND, FULL, DATA, DNAM, etc.) into the form's fields.
 // @fnv 0x0057ef80
+// src: XBOX_RETAIL_PDB 0x0057ef80
 // pdb: TESWaterForm::Load | TESWaterForm.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, idatasize, itempint, pmessage, i
@@ -267,7 +270,7 @@ unsigned int TESWaterForm::GetMember()
 }
 
 // @fnv 0x0057fef0
-// src: COMMUNITY 0x0057fef0
+// src: XBOX_DEBUG_PDB 0x0057fef0
 // pdb: TESWaterForm::SetMaterialName | TESWaterForm.obj | debug, upstream name already matches, high
 // pdb params: apMaterial
 void TESWaterForm::SetMaterialName(const char* apMaterial)
@@ -285,7 +288,7 @@ bool TESWaterForm::IsDangerous()
 }
 
 // @fnv 0x00580080
-// src: COMMUNITY 0x00580080
+// src: XBOX_DEBUG_PDB 0x00580080
 // pdb: TESWaterForm::GetNoiseTextureNameLength | TESWaterForm.obj | debug, upstream name already matches, high
 unsigned int TESWaterForm::GetNoiseTextureNameLength()
 {
@@ -294,7 +297,7 @@ unsigned int TESWaterForm::GetNoiseTextureNameLength()
 
 
 // @fnv 0x005800a0
-// src: COMMUNITY 0x005800a0
+// src: XBOX_DEBUG_PDB 0x005800a0
 // pdb: TESWaterForm::GetNoiseTextureName | TESWaterForm.obj | debug, upstream name already matches, high
 char const* TESWaterForm::GetNoiseTextureName() const
 {
@@ -308,21 +311,21 @@ void TESWaterForm::SetNP(void* apValue)
 }
 
 // @fnv 0x005806e0
-// src: XBOX_PDB 0x005806e0
+// src: XBOX_RETAIL_PDB 0x005806e0
 // pdb: TESWaterForm::SaveGame | TESWaterForm.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
-void TESWaterForm::SaveGame_005806e0(BGSSaveFormBuffer* apSaveGameBuffer)
+void TESWaterForm::TESWaterForm_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     TESForm::SaveGame(apSaveGameBuffer);
     if (apSaveGameBuffer->GetChangeFlags(0x80000000).operator bool())
-        apSaveGameBuffer->FUN_00865df0(pRemappedWaterForm, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(pRemappedWaterForm, 0);
 }
 
 // @fnv 0x005807a0
-// src: COMMUNITY 0x005807a0
+// src: XBOX_RETAIL_PDB 0x005807a0
 // pdb: TESWaterForm::Revert | TESWaterForm.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void TESWaterForm::Revert_005807a0(BGSLoadFormBuffer* apLoadGameBuffer)
+void TESWaterForm::TESWaterForm_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::Revert((unsigned int)apLoadGameBuffer);
     if (static_cast<const BGSLoadFormBuffer*>(apLoadGameBuffer)->GetOldChangeFlags(0x80000000).operator bool())
@@ -330,24 +333,24 @@ void TESWaterForm::Revert_005807a0(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // BGSPlaceableWater.h does not yet declare the helper at 0x005802f0.
-struct FUN_005802f0_shell
+struct BGSPlaceableWater_View
 {
     void BGSPlaceableWater_SetReflectsLODTrees(bool abValue);
 };
 // @fnv 0x005802f0
-// src: COMMUNITY 0x005802f0
+// src: XBOX_DEBUG_PDB 0x005802f0
 // pdb: BGSPlaceableWater::SetReflectsLODTrees | TESWaterForm.obj | debug, upstream name already matches, high
 // pdb params: abValue
-void FUN_005802f0_shell::BGSPlaceableWater_SetReflectsLODTrees(bool abValue)
+void BGSPlaceableWater_View::BGSPlaceableWater_SetReflectsLODTrees(bool abValue)
 {
     ((BGSPlaceableWater*)this)->BGSPlaceableWater_SetFlag(0x20, abValue);
 }
 
 // @fnv 0x00580730
-// src: XBOX_PDB 0x00580730
+// src: XBOX_RETAIL_PDB 0x00580730
 // pdb: TESWaterForm::LoadGame | TESWaterForm.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void TESWaterForm::LoadGame_00580730(BGSLoadFormBuffer* apLoadGameBuffer)
+void TESWaterForm::TESWaterForm_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::LoadGame(apLoadGameBuffer);
     if (apLoadGameBuffer->GetChangeFlags(0x80000000).operator bool())
@@ -356,7 +359,7 @@ void TESWaterForm::LoadGame_00580730(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // Returns the stored string pointer if the field is nonzero, otherwise an empty string literal.
 // @fnv 0x0057fda0
-// src: COMMUNITY 0x0057fda0
+// src: XBOX_DEBUG_PDB 0x0057fda0
 // pdb: TESWaterForm::GetMaterialName | TESWaterForm.obj | debug, upstream name already matches, high
 const char* TESWaterForm::GetMaterialName()
 {
@@ -366,32 +369,33 @@ const char* TESWaterForm::GetMaterialName()
 extern double g_d100;
 // @fnv 0x00580100
 // src: COMMUNITY 0x00580100
-float TESWaterForm::GetOpacity_00580100()
+float TESWaterForm::GetOpacity()
 {
     return cAlpha / g_d100;
 }
 
 // TESForm.h does not yet declare the serialization helper at 0x00485e00.
-struct FUN_00485e00_shell
+struct SaveData_Class
 {
     void TESForm_SaveData();
 };
 void TESForm_AddChunkArray(unsigned int aeChunkID, void* apData, unsigned int aiSize);
 void TESForm_AddChunk_3(unsigned int aeChunkID, unsigned char aiData);
-void TESForm_AddChunk_00485910(unsigned int id, unsigned int value);
+void AddChunk_00485910(unsigned int id, unsigned int value);
 void AppendChunk(unsigned int id, void* data, unsigned int size);
-void TESForm_AddChunkArray_00485710(unsigned int aeChunkID, unsigned int* apData, unsigned int aiCount);
+void AddChunkArray(unsigned int aeChunkID, unsigned int* apData, unsigned int aiCount);
 bool TESForm_QEndianSwapOnSave();
 
 // Serializes the water form: writes name, model, flags, form IDs, and a 0xc4-byte Data block, swapping endianness when needed.
 // @fnv 0x0057fbf0
+// src: XBOX_RETAIL_PDB 0x0057fbf0
 // pdb: TESWaterForm::Save | TESWaterForm.obj | retail, vtable slot, high
 // pdb locals: tmpid, itempint, i
 void TESWaterForm::SaveWaterForm()
 {
     unsigned int auiFormIds[3];
     TESForm::BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::SaveName_00487010();
     TESForm_AddChunkArray(0x4d414e4e, (void*)NoiseTexture.GetTextureResourceName(),
                  NoiseTexture.GetTextureNameLength() + 1);
     TESForm_AddChunk_3(0x4d414e41, cAlpha);
@@ -400,14 +404,14 @@ void TESWaterForm::SaveWaterForm()
     if (pWaterSound)
     {
         unsigned int itempint = pWaterSound->TESForm::GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e53, itempint);
+        AddChunk_00485910(0x4d414e53, itempint);
     }
     if (pSpellItem)
     {
         unsigned int itempint = pSpellItem->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e58, itempint);
+        AddChunk_00485910(0x4d414e58, itempint);
     }
-    ((FUN_00485e00_shell*)this)->TESForm_SaveData();
+    ((SaveData_Class*)this)->TESForm_SaveData();
     if (TESForm_QEndianSwapOnSave())
         Data.WaterShaderData_Endian();
     AppendChunk(0x4d414e44, &Data, 0xc4);
@@ -420,7 +424,7 @@ void TESWaterForm::SaveWaterForm()
         else
             auiFormIds[i] = 0;
     }
-    TESForm_AddChunkArray_00485710(0x4d414e47, auiFormIds, 3);
+    AddChunkArray(0x4d414e47, auiFormIds, 3);
     TESForm::FinishFormRecord();
 }
 
@@ -429,11 +433,11 @@ void TESWaterForm::SaveWaterForm()
 extern int __cdecl _memcmp(const void*, const void*, unsigned int);
 
 // @fnv 0x0057ff10
-// src: XBOX_PDB 0x0057ff10
+// src: XBOX_RETAIL_PDB 0x0057ff10
 // pdb: TESWaterForm::Compare | TESWaterForm.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool TESWaterForm::Compare_0057ff10(TESForm* apCompare)
+bool TESWaterForm::TESWaterForm_Compare(TESForm* apCompare)
 {
     TESWaterForm* pcomp;
 
@@ -472,17 +476,17 @@ bool TESWaterForm::Compare_0057ff10(TESForm* apCompare)
 }
 
 // BGSPlaceableWater.h lacks these three no-op helper declarations.
-struct FUN_00580310_t
+struct SetRefractsActors_Class
 {
     void SetFlag400(bool);
 };
 
-struct FUN_005802d0_shell
+struct SetReflectsLODBuildings_Class
 {
     void BGSPlaceableWater_SetReflectsLODBuildings(bool);
 };
 
-struct FUN_00589f50_shell
+struct ExtraDataList_View
 {
     void SetSound(void*);
 };
@@ -490,19 +494,19 @@ struct FUN_00589f50_shell
 void* __cdecl operator new(unsigned int);
 int _sprintf_s(char*, unsigned int, const char*, ...);
 
-void FUN_00580310_t::SetFlag400(bool)
+void SetRefractsActors_Class::SetFlag400(bool)
 {}
 
 // src: COMMUNITY 0x005802d0
-void FUN_005802d0_shell::BGSPlaceableWater_SetReflectsLODBuildings(bool)
+void SetReflectsLODBuildings_Class::BGSPlaceableWater_SetReflectsLODBuildings(bool)
 {}
 
-void FUN_00589f50_shell::SetSound(void*)
+void ExtraDataList_View::SetSound(void*)
 {}
 
 // Returns the BGSPlaceableWater stored at offset 0x180, creating and initialising it with editor ID "PlaceableAutoWater" if it is null.
 // @fnv 0x00580130
-// src: XBOX_PDB 0x00580130
+// src: XBOX_RETAIL_PDB 0x00580130
 // pdb: TESWaterForm::GetPlaceableAutoWater | TESWaterForm.obj | retail, string-set bridge, high
 // pdb locals: ptempname
 BGSPlaceableWater* TESWaterForm::GetPlaceableAutoWater()
@@ -518,16 +522,16 @@ BGSPlaceableWater* TESWaterForm::GetPlaceableAutoWater()
 
         (pPlaceableAutoWater)->BGSPlaceableWater_SetAutomaticWater(true);
 
-        reinterpret_cast<FUN_00580310_t*>(pPlaceableAutoWater)
+        reinterpret_cast<SetRefractsActors_Class*>(pPlaceableAutoWater)
             ->SetFlag400(true);
 
         (pPlaceableAutoWater)->BGSPlaceableWater_SetReflectsLODLand(true);
 
-        reinterpret_cast<FUN_005802d0_shell*>(
+        reinterpret_cast<SetReflectsLODBuildings_Class*>(
             pPlaceableAutoWater)
             ->BGSPlaceableWater_SetReflectsLODBuildings(true);
 
-        reinterpret_cast<FUN_005802f0_shell*>(
+        reinterpret_cast<BGSPlaceableWater_View*>(
             pPlaceableAutoWater)
             ->BGSPlaceableWater_SetReflectsLODTrees(true);
 
@@ -536,7 +540,7 @@ BGSPlaceableWater* TESWaterForm::GetPlaceableAutoWater()
         (pPlaceableAutoWater)
             ->SetEditorID_AtRuntime(ptempname);
 
-        reinterpret_cast<FUN_00589f50_shell*>(
+        reinterpret_cast<ExtraDataList_View*>(
             pPlaceableAutoWater)
             ->SetSound(this);
     }
@@ -545,7 +549,7 @@ BGSPlaceableWater* TESWaterForm::GetPlaceableAutoWater()
 }
 
 // @fnv 0x00580330
-// src: XBOX_PDB 0x00580330
+// src: XBOX_RETAIL_PDB 0x00580330
 // pdb: TESWaterForm::GetPlaceableLODWater | TESWaterForm.obj | retail, string-set bridge, high
 // pdb locals: ptempname
 BGSPlaceableWater* TESWaterForm::GetPlaceableLODWater()
@@ -565,9 +569,9 @@ BGSPlaceableWater* TESWaterForm::GetPlaceableLODWater()
         pPlaceableLODWater->BGSPlaceableWater_SetReflectsLand(false);
         pPlaceableLODWater->BGSPlaceableWater_SetReflectsLODLand(true);
 
-        reinterpret_cast<FUN_005802d0_shell*>(pPlaceableLODWater)->BGSPlaceableWater_SetReflectsLODBuildings(true);
+        reinterpret_cast<SetReflectsLODBuildings_Class*>(pPlaceableLODWater)->BGSPlaceableWater_SetReflectsLODBuildings(true);
 
-        reinterpret_cast<FUN_005802f0_shell*>(pPlaceableLODWater)->BGSPlaceableWater_SetReflectsLODTrees(false);
+        reinterpret_cast<BGSPlaceableWater_View*>(pPlaceableLODWater)->BGSPlaceableWater_SetReflectsLODTrees(false);
 
         pPlaceableLODWater->BGSPlaceableWater_SetReflectsSky(true);
         pPlaceableLODWater->SetFlag80(false);
@@ -577,7 +581,7 @@ BGSPlaceableWater* TESWaterForm::GetPlaceableLODWater()
 
         reinterpret_cast<TESForm*>(pPlaceableLODWater)->SetEditorID_AtRuntime(ptempname);
 
-        reinterpret_cast<FUN_00589f50_shell*>(pPlaceableLODWater)->SetSound(this);
+        reinterpret_cast<ExtraDataList_View*>(pPlaceableLODWater)->SetSound(this);
     }
 
     return pPlaceableLODWater;
@@ -585,6 +589,7 @@ BGSPlaceableWater* TESWaterForm::GetPlaceableLODWater()
 
 // Release the noise texture before destroying the other components.
 // @fnv 0x0057ee10
+// src: XBOX_RETAIL_PDB 0x0057ee10
 // pdb: TESWaterForm::~TESWaterForm | TESWaterForm.obj | retail, upstream name already matches, high
 TESWaterForm::~TESWaterForm()
 {
@@ -592,6 +597,7 @@ TESWaterForm::~TESWaterForm()
 }
 
 // @fnv 0x0057eba0
+// src: XBOX_RETAIL_PDB 0x0057eba0
 // pdb: TESWaterForm::TESWaterForm | TESWaterForm.obj | retail, upstream name already matches, high
 TESWaterForm::TESWaterForm()
     : spNoiseNormalMap(0), fTexScroll0(0.0f, 0.0f, 0.0f, 0.0f),
@@ -680,7 +686,7 @@ void WaterShaderSettings::WaterShaderData_Endian()
 }
 
 // @fnv 0x005800e0
-// src: COMMUNITY 0x005800e0
+// src: XBOX_DEBUG_PDB 0x005800e0
 // pdb: TESWaterForm::GetNoiseTexture | TESWaterForm.obj | debug, upstream name already matches, high
 // pdb params: aspTexture
 void TESWaterForm::GetNoiseTexture(NiPointer<NiTexture>& aspTexture)
@@ -692,11 +698,11 @@ void TESWaterForm::GetNoiseTexture(NiPointer<NiTexture>& aspTexture)
 
 // Copies water effect settings from apCopy into this, including flags, opacity, shader, spell item, and noise map texture.
 // @fnv 0x0057fde0
-// src: XBOX_PDB 0x0057fde0
+// src: XBOX_RETAIL_PDB 0x0057fde0
 // pdb: TESWaterForm::Copy | TESWaterForm.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
-void TESWaterForm::Copy_0057fde0(TESForm* apCopy)
+void TESWaterForm::Copy(TESForm* apCopy)
 {
     TESWaterForm* pcopy = dynamic_cast<TESWaterForm*>(apCopy);
     if (!pcopy)

@@ -8,8 +8,9 @@
 extern void _delete(void* p, unsigned int size);
 
 // @fnv 0x006e5d70
+// src: EXE 0x006e5d70
 // pdb: PathingRequestOptimalLocation::`scalar deleting destructor' | PathingRequestOptimalLocation.obj | retail, vtable slot, high
-void* PathingRequestOptimalLocation::FUN_006e5d70(unsigned int flags)
+void* PathingRequestOptimalLocation::ScalarDeletingDestructor(unsigned int flags)
 {
     this->PathingRequest::DestroyPathingRequest();
     if (flags & 1)
@@ -17,20 +18,22 @@ void* PathingRequestOptimalLocation::FUN_006e5d70(unsigned int flags)
     return this;
 }
 
-extern float g_011c7b14_arg1;
+extern float fSurfaceTileSize_default;
 
 // Initializes the PathingRequest base and the four optimal-location values.
 // @fnv 0x006e5d10
+// src: XBOX_DEBUG_PDB 0x006e5d10
 // pdb: PathingRequestOptimalLocation::PathingRequestOptimalLocation | PathingRequestOptimalLocation.obj | debug, call graph, medium
 PathingRequestOptimalLocation::PathingRequestOptimalLocation() : PathingRequest()
 {
     fPointHeight = 128.0f;
-    m_fUnknownValue2 = g_011c7b14_arg1;
+    m_fUnknownValue2 = fSurfaceTileSize_default;
     m_fUnknownValue3 = 128.0f;
-    m_fUnknownValue4 = g_011c7b14_arg1;
+    m_fUnknownValue4 = fSurfaceTileSize_default;
 }
 
 // @fnv 0x006e5e60
+// src: XBOX_RETAIL_PDB 0x006e5e60
 // pdb: PathingRequestOptimalLocation::CopyTo | PathingRequestOptimalLocation.obj | retail, upstream name already matches, high
 // pdb params: apDest
 // pdb locals: pdest
@@ -39,12 +42,13 @@ void PathingRequestOptimalLocation::CopyTo(PathingRequest* apDest)
     PathingRequest* pdest = apDest;
     PathingRequest::CopyTo(pdest);
     pdest->PathingRequestClosePoint_SetMinDistance(fPointHeight);
-    pdest->SetMaxDistance_006e5ee0(m_fUnknownValue2);
+    pdest->SetFadeAmount(m_fUnknownValue2);
     pdest->PathingRequestCoveredMove_SetAttackerHeight(m_fUnknownValue3);
     pdest->PathingRequestCoveredMove_SetAttackerSneakHeight(m_fUnknownValue4);
 }
 
 // @fnv 0x006e5db0
+// src: GUESS 0x006e5db0 (confidence: high)
 // pdb: PathingRequestOptimalLocation::PathingRequestOptimalLocation | PathingRequestOptimalLocation.obj | retail, object-file run extension, low
 PathingRequestOptimalLocation::PathingRequestOptimalLocation(PathingRequestOptimalLocation* pSource)
     : PathingRequest(pSource)

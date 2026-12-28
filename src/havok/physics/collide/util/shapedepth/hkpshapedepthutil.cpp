@@ -30,35 +30,36 @@ struct ChildScratch
     ScratchMatrix m7;
 };
 
-struct FUN_00d21960_Node;
+struct hkpShapeDepthUtil_Node;
 
-struct FUN_00d21960_Children
+struct hkpShapeDepthUtil_Children
 {
     virtual void unk00();
     virtual void unk04();
     virtual int First();
     virtual int Next(int index);
     virtual void unk10();
-    virtual FUN_00d21960_Node* GetChild(int index, ChildScratch* scratch);
+    virtual hkpShapeDepthUtil_Node* GetChild(int index, ChildScratch* scratch);
 };
 
-struct FUN_00d21960_Node
+struct hkpShapeDepthUtil_Node
 {
     virtual void unk00();
     virtual void unk04();
     virtual void unk08();
     virtual void unk0C();
-    virtual FUN_00d21960_Children* GetChildren();
+    virtual hkpShapeDepthUtil_Children* GetChildren();
 };
 
 // Recursively computes the depth of a node's child subtree, returning 0 for nodes without children and max child depth plus one otherwise.
 // @fnv 0x00d21960
+// src: XBOX_RETAIL_PDB 0x00d21960
 // pdb: hkpShapeDepthUtil::getShapeDepth | hkpShapeDepthUtil.obj | retail, call graph, medium
 // pdb params: shape
 // pdb locals: buffer, assertBuf, ostr
-unsigned char __cdecl GetSubtreeDepth(FUN_00d21960_Node* node)
+unsigned char __cdecl GetSubtreeDepth(hkpShapeDepthUtil_Node* node)
 {
-    FUN_00d21960_Children* children = node->GetChildren();
+    hkpShapeDepthUtil_Children* children = node->GetChildren();
     if (children)
     {
         unsigned char maxDepth = 0;

@@ -4,7 +4,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x00ddcdd0
-// src: HAVOK_LIB 0x00ddcdd0
+// src: XBOX_DEBUG_PDB 0x00ddcdd0
 // pdb: hkpMeshWeldingUtility::modifyCombinedEdgesBitcode | hkpMeshWeldingUtility.obj | debug, upstream name already matches, high
 // pdb params: combinedBitcode, edgeIndex, bitcode
 unsigned int hkpMeshWeldingUtility_modifyCombinedEdgesBitcode(unsigned int combinedBitcode, unsigned int edgeIndex, unsigned int bitcode)
@@ -54,17 +54,18 @@ struct DDCC60World
     __declspec(nothrow) void removeReference();
 };
 
-struct FUN_00ddcc60 : DDCC60ReferencedObject, DDCC60Action, DDCC60Listener
+struct hkpWorldViewerBase_View : DDCC60ReferencedObject, DDCC60Action, DDCC60Listener
 {
     DDCC60World* m_pOwningWorld;
 
-    virtual ~FUN_00ddcc60();
+    virtual ~hkpWorldViewerBase_View();
 };
 
 // If the world pointer is set, removes this listener and reference from it, then clears the pointer.
 // @fnv 0x00ddcc60
+// src: XBOX_RETAIL_PDB 0x00ddcc60
 // pdb: hkpWorldViewerBase::~hkpWorldViewerBase | hkpWorldViewerBase.obj | retail, call graph, high
-FUN_00ddcc60::~FUN_00ddcc60()
+hkpWorldViewerBase_View::~hkpWorldViewerBase_View()
 {
     if (m_pOwningWorld)
     {
@@ -93,15 +94,15 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00ddcc60();
+    void hkpWorldViewerBase_View();
     CpuObject* DestroyOrFree(unsigned int flags);
 };
-// Calls FUN_00ddcc60, then if flags has bit 1 set, invokes the allocator from FUN_00c85750 on this with size, and returns this.
+// Calls hkpWorldViewerBase_View, then if flags has bit 1 set, invokes the allocator from hkMemoryRouter_getInstance on this with size, and returns this.
 // @fnv 0x00ddcd70
 // pdb: hkpWorldViewerBase::`scalar deleting destructor' | hkpWorldViewerBase.obj | retail, vtable slot, high
 CpuObject* CpuObject::DestroyOrFree(unsigned int flags)
 {
-    FUN_00ddcc60();
+    hkpWorldViewerBase_View();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
@@ -110,8 +111,8 @@ CpuObject* CpuObject::DestroyOrFree(unsigned int flags)
     return this;
 }
 
-extern double DAT_010cd5a8;
-extern double DAT_0101ff40;
+extern double kDouble_0p20944;
+extern double kDouble_3p14159;
 // Scans 31 candidate angles computed from index and returns the first index whose candidate is >= angle, decremented when angle is positive and not equal.
 // @fnv 0x00ddce10
 int FindAngleIndex(float angle)
@@ -120,7 +121,7 @@ int FindAngleIndex(float angle)
     float candidate;
     while (index < 31)
     {
-        candidate = (float)((double)index * DAT_010cd5a8 - DAT_0101ff40);
+        candidate = (float)((double)index * kDouble_0p20944 - kDouble_3p14159);
         if (candidate >= angle)
         {
             if (angle > 0.0f && candidate != angle)
@@ -183,19 +184,20 @@ class BDDCCB0WorldAddedListener
     virtual ~BDDCCB0WorldAddedListener();
 };
 
-class FUN_00ddccb0_cls : public BDDCCB0ReferencedObject, public BDDCCB0Process, public BDDCCB0WorldAddedListener
+class hkpWorldViewerBase : public BDDCCB0ReferencedObject, public BDDCCB0Process, public BDDCCB0WorldAddedListener
 {
   public:
-    FUN_00ddccb0_cls(const hkArrayBase<BDDCCB0ProcessContext*>& contexts) throw();
-    virtual ~FUN_00ddccb0_cls();
+    hkpWorldViewerBase(const hkArrayBase<BDDCCB0ProcessContext*>& contexts) throw();
+    virtual ~hkpWorldViewerBase();
 
     BDDCCB0PhysicsContext* m_pkContext;
 };
 
 // @fnv 0x00ddccb0
+// src: XBOX_RETAIL_PDB 0x00ddccb0
 // pdb: hkpWorldViewerBase::hkpWorldViewerBase | hkpWorldViewerBase.obj | retail, call graph, high
 // pdb params: contexts
-FUN_00ddccb0_cls::FUN_00ddccb0_cls(const hkArrayBase<BDDCCB0ProcessContext*>& contexts) throw()
+hkpWorldViewerBase::hkpWorldViewerBase(const hkArrayBase<BDDCCB0ProcessContext*>& contexts) throw()
     : BDDCCB0Process(true), m_pkContext(0)
 {
     int iSize = contexts.GetLogicalSize();
@@ -231,8 +233,8 @@ struct Flag
 
 // Compares unk08 of two Item objects and returns a Flag holding whether the first is less than the second.
 // @fnv 0x00ddcda0
-// src: GUESS 0x00ddcda0 (confidence: low)
-Flag __cdecl Object_CompareField08_00ddcda0(Item* apLeft, Item* apRight)
+// src: GUESS 0x00ddcda0 (confidence: high)
+Flag __cdecl IsFieldAt08Less(Item* apLeft, Item* apRight)
 {
     bool r;
     if (apLeft->unk08 < apRight->unk08)
@@ -281,9 +283,9 @@ DDCE80Bool __cdecl AreZDiffering(const DDCE80Point& a, const DDCE80Point& b)
 
 #include <xmmintrin.h>
 #include <math.h>
-namespace fnv_00ddd040 {
+namespace fnv_IsDotProductBelowThreshold {
 extern "C" double __cdecl fabs(double);
-extern double DAT_0103c7c8;
+extern double kDouble_0p05;
 struct S_V
 {
     __m128 q;
@@ -296,7 +298,7 @@ struct S_P
         return p;
     }
 };
-// Computes the dot product of the first three components of two vectors, takes its absolute value, and stores 1 in out if below DAT_0103c7c8, else 0.
+// Computes the dot product of the first three components of two vectors, takes its absolute value, and stores 1 in out if below kDouble_0p05, else 0.
 // @fnv 0x00ddd040
 unsigned char* __cdecl IsDotProductBelowThreshold(unsigned char* out, S_P a, S_P b)
 {
@@ -309,7 +311,7 @@ unsigned char* __cdecl IsDotProductBelowThreshold(unsigned char* out, S_P a, S_P
     _mm_store_ss(&d, vSum);
     d = (float)fabs(d);
     unsigned char r;
-    if (d < DAT_0103c7c8)
+    if (d < kDouble_0p05)
     {
         r = 1;
     }
@@ -320,22 +322,24 @@ unsigned char* __cdecl IsDotProductBelowThreshold(unsigned char* out, S_P a, S_P
     *(volatile unsigned char*)out = r;
     return out;
 }
-}  // namespace fnv_00ddd040
+}  // namespace fnv_IsDotProductBelowThreshold
 
-struct FUN_00ddcc40
+struct hkpPhysicsContextWorldListener
 {
-    virtual ~FUN_00ddcc40();
+    virtual ~hkpPhysicsContextWorldListener();
 };
 
 // @fnv 0x00ddcc40
+// src: EXE 0x00ddcc40
 // pdb: hkpPhysicsContextWorldListener::`scalar deleting destructor' | hkpWorldViewerBase.obj | retail, vtable slot, high
-FUN_00ddcc40::~FUN_00ddcc40()
+hkpPhysicsContextWorldListener::~hkpPhysicsContextWorldListener()
 {}
 
 struct Base1
 {
 // @fnv 0x00ddcd50
-    virtual void FUN_00ddcd50();
+// src: EXE 0x00ddcd50
+    virtual void ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0c;
@@ -346,42 +350,42 @@ struct Base1
 };
 struct Base2
 {
-    virtual void FUN_00ddcd50();
+    virtual void ScalarDeletingDestructor();
 };
 struct Derived : Base1, Base2
 {
     Derived();
-    virtual void FUN_00ddcd50();
+    virtual void ScalarDeletingDestructor();
 };
 Derived::Derived()
 {}
 
-// FUN_00ddcd60 : MSVC this-adjusting thunk  (sub ecx, 0x08 ; jmp <impl>)
-struct A1_00ddcd60
+// ScalarDeletingDestructor : MSVC this-adjusting thunk  (sub ecx, 0x08 ; jmp <impl>)
+struct hkProcess_A1
 {
-    A1_00ddcd60();
-    virtual void AdjustThisAndForward_00ddcd60();
+    hkProcess_A1();
+    virtual void ScalarDeletingDestructor();
     char pad[0x04];
 };
-struct A2_00ddcd60
+struct hkProcess_A2
 {
-    A2_00ddcd60();
-    virtual void AdjustThisAndForward_00ddcd60();
+    hkProcess_A2();
+    virtual void ScalarDeletingDestructor();
 };
-struct Own_00ddcd60 : A1_00ddcd60, A2_00ddcd60
+struct hkProcess_Own : hkProcess_A1, hkProcess_A2
 {
-    Own_00ddcd60();
+    hkProcess_Own();
     virtual void key_fn();
 // @fnv 0x00ddcd60
-// src: GUESS 0x00ddcd60 (confidence: low)
-    void AdjustThisAndForward_00ddcd60();
+// src: EXE 0x00ddcd60
+    void ScalarDeletingDestructor();
 };
-Own_00ddcd60::Own_00ddcd60()
+hkProcess_Own::hkProcess_Own()
 {}
-void Own_00ddcd60::key_fn()
+void hkProcess_Own::key_fn()
 {}
-Own_00ddcd60* make_00ddcd60()
+hkProcess_Own* hkProcess_ScalarDeletingDestructor()
 {
-    static Own_00ddcd60 o;
+    static hkProcess_Own o;
     return &o;
 }

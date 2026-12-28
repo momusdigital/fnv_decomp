@@ -9,24 +9,24 @@
 #include "../../include/bhkRefObject.h"
 
 #include <xmmintrin.h>
-class S004b4db0_SimdReal
+class SetQuaternionComponentsFromVector_SimdReal
 {
   public:
-    operator float() const;  // FUN_004586d0
+    operator float() const;  // getReal
     __m128 m_vValue;
 };
 
-class S004b4db0_Vector4
+class hkVector4_Vector4
 {
   public:
-    S004b4db0_SimdReal getComponent(int i) const;  // FUN_00458700
+    SetQuaternionComponentsFromVector_SimdReal getComponent(int i) const;  // getSimdAt
     __m128 m_vComponents;
 };
 
-class S004b4db0_Quaternion
+class SetQuaternionComponentsFromVector_Quaternion
 {
   public:
-    S004b4db0_Quaternion& SetQuaternionComponentsFromVector(const S004b4db0_Vector4& v);
+    SetQuaternionComponentsFromVector_Quaternion& SetQuaternionComponentsFromVector(const hkVector4_Vector4& v);
     float m_fVectorY;
     float m_fVectorZ;
     float m_fScalarPart;
@@ -35,7 +35,7 @@ class S004b4db0_Quaternion
 
 // @fnv 0x004b4db0
 // src: GUESS 0x004b4db0 (confidence: high)
-S004b4db0_Quaternion& S004b4db0_Quaternion::SetQuaternionComponentsFromVector(const S004b4db0_Vector4& v)
+SetQuaternionComponentsFromVector_Quaternion& SetQuaternionComponentsFromVector_Quaternion::SetQuaternionComponentsFromVector(const hkVector4_Vector4& v)
 {
     m_fVectorY = v.getComponent(0);
     m_fVectorZ = v.getComponent(1);

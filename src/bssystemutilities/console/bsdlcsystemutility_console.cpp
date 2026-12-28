@@ -34,6 +34,7 @@ bool DownloadableContentManager::IsDLCAvailable()
 }
 
 // @fnv 0x005dfa10
+// src: XBOX_DEBUG_PDB 0x005dfa10
 // pdb: BSSystemUtility::QDLCUtility | TESDataHandler.obj | debug, upstream name already matches, high
 DownloadableContentManager& BSSystemUtility::QDLCUtility()
 {
@@ -101,7 +102,7 @@ unsigned int DownloadableContentManager::BSDLCSystemUtility_MountDLC(unsigned in
 
 // Zeroes the object's first three words and clears three list nodes at offsets 0xc, 0x14 and 0x1c, then returns self.
 // @fnv 0x00af27c0
-// src: XBOX_PDB 0x00af27c0
+// src: XBOX_DEBUG_PDB 0x00af27c0
 // pdb: BSDLCSystemUtility::BSDLCSystemUtility | BSDLCSystemUtility_Xenon.obj | debug, upstream name already matches, high
 DownloadableContentManager* __fastcall BSDLCSystemUtility_BSDLCSystemUtility(DownloadableContentManager* self)
 {
@@ -121,26 +122,26 @@ DownloadableContentManager* __fastcall BSDLCSystemUtility_BSDLCSystemUtility(Dow
 }
 
 extern MemoryManager g_memoryManager;
-struct FUN_00af2850
+struct DestroyDLCSystemUtility_Class
 {
-    ~FUN_00af2850();
+    ~DestroyDLCSystemUtility_Class();
     void operator delete(void* p)
     {
         g_memoryManager.Deallocate(p);
     }
     char pad[0x24];
 };
-extern FUN_00af2850* DAT_011f7244;
-// Deletes the global object pointed to by DAT_011f7244 and clears the pointer.
+extern DestroyDLCSystemUtility_Class* g_pDownloadableContentManager;
+// Deletes the global object pointed to by g_pDownloadableContentManager and clears the pointer.
 // @fnv 0x00af2760
 // src: XBOX_DEBUG_PDB 0x00af2760
 // pdb: BSDLCSystemUtility::Destroy | BSDLCSystemUtility_Xenon.obj | debug, call graph, high
 void __cdecl BSDLCSystemUtility_Destroy()
 {
-    if (DAT_011f7244)
+    if (g_pDownloadableContentManager)
     {
-        delete DAT_011f7244;
-        DAT_011f7244 = 0;
+        delete g_pDownloadableContentManager;
+        g_pDownloadableContentManager = 0;
     }
 }
 
@@ -160,11 +161,11 @@ bool S::InvokeCallback(int aiUnused, void(__cdecl* b)(int, int, int), int aiValu
 void __fastcall nullsub_(int ecx)
 {}
 
-namespace fnv_00af2850 {
-struct List_009e03e0
+namespace fnv_DestroyDLCSystemUtility {
+struct DetailedActorPathHandler_List
 {
     void RemoveAll();
-    ~List_009e03e0()
+    ~DetailedActorPathHandler_List()
     {
         RemoveAll();
     }
@@ -185,18 +186,19 @@ struct A60Helper
     void __thiscall ClearItems(int);
 };
 
-struct FUN_00af2850
+struct DestroyDLCSystemUtility_Class
 {
     char _pad0[0xc];
     BSHelper m0;
     BSHelper m1;
-    List_009e03e0 m2;
-    ~FUN_00af2850();
+    DetailedActorPathHandler_List m2;
+    ~DestroyDLCSystemUtility_Class();
 };
 
 // @fnv 0x00af2850
+// src: GUESS 0x00af2850 (confidence: medium)
 // pdb: BSDLCSystemUtility::~BSDLCSystemUtility | BSDLCSystemUtility_Xenon.obj | debug, object-file run extension, low
-FUN_00af2850::~FUN_00af2850()
+DestroyDLCSystemUtility_Class::~DestroyDLCSystemUtility_Class()
 {
     int a0;
     int a1;
@@ -209,9 +211,9 @@ FUN_00af2850::~FUN_00af2850()
     int a8;
     reinterpret_cast<A60Helper*>(this)->ClearItems(0);
 }
-}  // namespace fnv_00af2850
+}  // namespace fnv_DestroyDLCSystemUtility
 
-namespace fnv_00af2940 {
+namespace fnv_LoadDLC {
 struct SaveContentDescriptor
 {
     unsigned long DeviceID;
@@ -241,7 +243,7 @@ struct ContentMountRecord
 typedef char _sizecheck_BSContentPackage[sizeof(ContentMountRecord) == 316 ? 1 : -1];
 #endif
 #line 240
-struct FUN_00af2940_shell : public DownloadableContentManager
+struct LoadDLC_Class : public DownloadableContentManager
 {
     unsigned int AddInstalledDlcPackages(unsigned int, unsigned int);
 };
@@ -259,13 +261,13 @@ class ISteamApps
     virtual bool BIsDlcInstalled(unsigned int);
 };
 extern "C" __declspec(dllimport) ISteamApps* __cdecl SteamApps();
-struct DLCEntry_00af2940
+struct BSDLCSystemUtility_DLCEntry
 {
     unsigned int appId;
     unsigned int name;
 };
-extern DLCEntry_00af2940 DAT_011accb8[];
-struct FUN_00b008b0
+extern BSDLCSystemUtility_DLCEntry g_akDlcPackageTable[];
+struct SetM0_Class
 {
     __forceinline static void* operator new(unsigned int s)
     {
@@ -275,18 +277,18 @@ struct FUN_00b008b0
     {
         g_memoryManager.Deallocate(p);
     }
-    FUN_00b008b0(unsigned int);
+    SetM0_Class(unsigned int);
     int a;
     int b;
 };
-struct FUN_00af2420_class
+struct BSAwardsSystemUtility
 {
     void* item;
-    FUN_00af2420_class* next;
-    void FUN_00af25b0(void** apItem)
+    BSAwardsSystemUtility* next;
+    void AddTail(void** apItem)
     {
-        FUN_00af2420_class* pnode = this;
-        FUN_00af2420_class* plast = 0;
+        BSAwardsSystemUtility* pnode = this;
+        BSAwardsSystemUtility* plast = 0;
         while (pnode)
         {
             plast = pnode;
@@ -294,7 +296,7 @@ struct FUN_00af2420_class
         }
         if (plast->item)
         {
-            plast->next = new FUN_00af2420_class;
+            plast->next = new BSAwardsSystemUtility;
             plast->next->item = *apItem;
             plast->next->next = 0;
         }
@@ -302,33 +304,34 @@ struct FUN_00af2420_class
             plast->item = *apItem;
     }
 };
-struct FUN_00af2a60_obj
+struct BSDLCSystemUtility_View
 {
     void ClearItems(int);
 };
 // @fnv 0x00af2940
+// src: XBOX_RETAIL_PDB 0x00af2940
 // pdb: BSDLCSystemUtility::LoadDLC | BSDLCSystemUtility_Xenon.obj | retail, call graph, medium
 // pdb params: anPlayerIndex, anDevice
 // pdb locals: hFiles, rv, MAX_CONTENT_PACKAGES, space, num, packages, ok, DOWNLOADED_CONTENT_PATH, rootEnd, rootSz, root, i, list, package
-unsigned int FUN_00af2940_shell::AddInstalledDlcPackages(unsigned int anPlayerIndex, unsigned int anDevice)
+unsigned int LoadDLC_Class::AddInstalledDlcPackages(unsigned int anPlayerIndex, unsigned int anDevice)
 {
-    ((FUN_00af2a60_obj*)this)->ClearItems(1);
+    ((BSDLCSystemUtility_View*)this)->ClearItems(1);
     unsigned int uiInstalledCount = 0;
     if (SteamApps())
     {
-        for (unsigned long uiIndex = 0; DAT_011accb8[uiIndex].appId != -1; uiIndex++)
+        for (unsigned long uiIndex = 0; g_akDlcPackageTable[uiIndex].appId != -1; uiIndex++)
         {
-            if (SteamApps()->BIsDlcInstalled(DAT_011accb8[uiIndex].appId))
+            if (SteamApps()->BIsDlcInstalled(g_akDlcPackageTable[uiIndex].appId))
             {
                 uiInstalledCount++;
-                void* package = new FUN_00b008b0(DAT_011accb8[uiIndex].name);
-                ((FUN_00af2420_class*)((char*)this + 0xc))->FUN_00af25b0(&package);
+                void* package = new SetM0_Class(g_akDlcPackageTable[uiIndex].name);
+                ((BSAwardsSystemUtility*)((char*)this + 0xc))->AddTail(&package);
             }
         }
     }
     return uiInstalledCount;
 }
-}  // namespace fnv_00af2940
+}  // namespace fnv_LoadDLC
 
 extern "C" __declspec(dllimport) void* __cdecl SteamFriends();
 extern "C" __declspec(dllimport) void* __cdecl SteamUtils();
@@ -374,18 +377,18 @@ struct SteamFriendsObj
     virtual int v22(int);
 };
 
-struct FUN_00af28f0_cls
+struct BSDLCSystemUtility
 {
     int BSDLCSystemUtility_ShowMarketplace(int anPlayerIndex);
 };
 
 // If both SteamFriends and SteamUtils are available, returns the friends interface's v22 called with the utils interface's v9 value.
 // @fnv 0x00af28f0
-// src: COMMUNITY 0x00af28f0
+// src: XBOX_DEBUG_PDB 0x00af28f0
 // pdb: BSDLCSystemUtility::ShowMarketplace | BSDLCSystemUtility_Xenon.obj | debug, upstream name already matches, high
 // pdb params: anPlayerIndex
 // pdb locals: result
-int FUN_00af28f0_cls::BSDLCSystemUtility_ShowMarketplace(int anPlayerIndex)
+int BSDLCSystemUtility::BSDLCSystemUtility_ShowMarketplace(int anPlayerIndex)
 {
     if (SteamFriends() != 0)
     {
@@ -417,7 +420,7 @@ struct NodQ
 struct LstQ
 {
     NodQ kHead;
-    void ProcessEntries_00ae83e0();
+    void RemoveAll();
 };
 struct OwnQ
 {
@@ -426,8 +429,9 @@ struct OwnQ
     void nullsub_();
     void ClearItems(bool bFlag);
 };
-// Optionally calls FUN_00af2c20 when bFlag is set, then deletes every item in kList and resets the list via FUN_00ae83e0.
+// Optionally calls nullsub_ when bFlag is set, then deletes every item in kList and resets the list via RemoveAll_Class_00ae83e0.
 // @fnv 0x00af2a60
+// src: XBOX_DEBUG_PDB 0x00af2a60
 // pdb: BSDLCSystemUtility::UnloadDLC | BSDLCSystemUtility_Xenon.obj | debug, object-file gap fill, medium
 // pdb params: unmount
 // pdb locals: pList
@@ -441,5 +445,5 @@ void OwnQ::ClearItems(bool bFlag)
         delete pNode->pItem;
         pNode = pNode->pNext;
     }
-    kList.ProcessEntries_00ae83e0();
+    kList.RemoveAll();
 }

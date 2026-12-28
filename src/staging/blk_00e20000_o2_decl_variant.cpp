@@ -1,6 +1,6 @@
 
 // src/staging/blk_00e20000_o2_decl_variant.cpp - declaration variant unit created 2026-10-27 by decl_variants.py for paused function 0x00e315a0: the skeleton of src/staging/blk_00e20000_o2.cpp
-// with declarations corrected to what the original code does (unit: int __cdecl FUN_00e315a0(unsigned char a1, unsigned int a2, -> void __cdecl FUN_00e315a0(unsigned char a1, unsigned int a2,). Move the function to its real unit once
+// with declarations corrected to what the original code does (unit: int __cdecl handleEndianScalarControlPoints(unsigned char a1, unsigned int a2, -> void __cdecl handleEndianScalarControlPoints(unsigned char a1, unsigned int a2,). Move the function to its real unit once
 // that unit declares it this way.
 
 // src/staging/blk_00e20000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
@@ -9,80 +9,80 @@
 #include "../../include/hkMemoryRouter.h"
 #include "../../include/hkMemoryAllocator.h"
 #include "../../include/hkStringPtr.h"
-// hkRefPtrE_blk_00e20000_o2_decl_variant: local type (was include/hkRefPtrE.h, which had no evidence of one real class); no method of it is bound to a named game function
+// TestSoundStateFlagBit17_hkRefPtrE_blk_o2_decl_variant: local type (was include/hkRefPtrE.h, which had no evidence of one real class); no method of it is bound to a named game function
 #include "../../include/hkReferencedObject.h"
 
-class hkRefPtrE_blk_00e20000_o2_decl_variant
+class TestSoundStateFlagBit17_hkRefPtrE_blk_o2_decl_variant
 {
 public:
     hkReferencedObject* m_pRetainedObject;
 
-    ~hkRefPtrE_blk_00e20000_o2_decl_variant();
+    ~TestSoundStateFlagBit17_hkRefPtrE_blk_o2_decl_variant();
 };
 #include "../../include/hkTypeIsClass.h"
 #include "../../include/hkArray.h"
 int __cdecl PackBitFields(int a, int b, int c);
-extern void* DAT_011be488[];
+extern void* g_apfnHandlerTable[];
 void __cdecl CallHandlerByIndex(int a, int b, int c);
-struct FUN_00e39e60_class
+struct ComputeIndex_Class
 {
     int ComputeIndex(int param);
 };
-struct FUN_00e3f340_Class
+struct getVariableValue_Class
 {
     int __thiscall FindEntryByKey(int arg);
     void* __thiscall hkxEnvironment_getVariableValue(int name);
 };
-struct FUN_00e3f900_class
+struct ConstructAndReturnSelf_Class
 {
     int __thiscall ReturnSelf(int a);
-    int __thiscall ProcessAndReturnValue_00e3f900(int a);
+    int __thiscall ConstructAndReturnSelf(int a);
 };
 int __cdecl hkaSplineCompressedAnimation_packMaskAndQuantizationType(int a, int floatQuatization);
-struct S_00df8990_Obj;
-extern void(__cdecl* DAT_0126ec04)(void*, void*, S_00df8990_Obj*);
-void __cdecl Runtime_ProcessEntries_00e2b9b0(void*, void*, S_00df8990_Obj*);
-void __cdecl Runtime_SetDAT0126ec04();
-extern int DAT_010eb3b8[];
-extern int DAT_010eb3d0[];
+struct hkpFixedBufferRayHitCollector_View;
+extern void(__cdecl* g_pFixedBufferRayHitCallback)(void*, void*, hkpFixedBufferRayHitCollector_View*);
+void __cdecl addRayHitImplementation_00e2b9b0(void*, void*, hkpFixedBufferRayHitCollector_View*);
+void __cdecl Runtime_Setg_pFixedBufferRayHitCallback();
+extern int kQuantizationAlignmentTable[];
+extern int kQuantizationByteSizeTable[];
 int __cdecl hkaSplineCompressedAnimation_handleEndianQuaternion(int type, int dataInOut);
 void __cdecl AlignAndAdvance(char flags, int a, int b, int* p);
-extern int DAT_010eb770;
-struct FUN_00e34800
+extern int hkaMeshBinding_vtable;
+struct ConstructMeshBindingOnLoad_Class
 {
     int vtbl;
     int a;
     int b;
     int c;
     void __thiscall m(int);
-    FUN_00e34800(int x);
+    ConstructMeshBindingOnLoad_Class(int x);
 };
 struct CB2FC0Object
 {
     void __thiscall hkRotation_set(void*);
 };
-struct FUN_00e3b4d0_Class
+struct ApplyToBothObjects_Class
 {
     void __thiscall ApplyToBothObjects(void* a, void* b);
 };
 int __cdecl CompareStringsCaseInsensitive(int, int);
-struct FUN_00e3ec30_Class
+struct FindEntryByName_Class
 {
-    int __thiscall ProcessEntries_00e3ec30(int arg);
+    int __thiscall FindEntryByName(int arg);
 };
 struct D481D0RefVariant
 {
     void set(void*, const void*);
 };
-struct FUN_00e3f8d0_class
+struct SetVariantAtOffset4_Class
 {
     void Set_Thunk(void* a, const void* b);
 };
-struct FUN_00e29620_class
+struct InvertMatrix6_Class
 {
-    void __thiscall ProcessEntries_00e29620(int param);
+    void __thiscall InvertMatrix6(int param);
 };
-void __cdecl Runtime_ForwardCall_00e298f0(FUN_00e29620_class* object, int param);
+void __cdecl InvertSixByMatrix(InvertMatrix6_Class* object, int param);
 struct SplitChunk
 {
     int unk00;
@@ -163,10 +163,10 @@ struct E2baaDst
     int unk54;
 };
 E2baaDst* __cdecl setCollector(E2baaDst* out, E2baaSrc* src, int flag);
-struct FUN_00e2d0d0_cls;
+struct TraverseNode_Class;
 struct E2d0Ref;
 struct E2d0Node;
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 struct E2d0Owner
 {
     unsigned int unk00;
@@ -206,9 +206,9 @@ struct E2d0Node
     unsigned int unk10;
     unsigned int unk14;
     E2d0Slot m_slots[3];
-    int Probe(int a, FUN_00e2d0d0_cls* self, int* out);
+    int Probe(int a, TraverseNode_Class* self, int* out);
 };
-struct FUN_00e2d0d0_cls
+struct TraverseNode_Class
 {
     unsigned int unk00;
     int m_04;
@@ -1113,32 +1113,32 @@ struct KeyedEntryE2
     float m_key;
     RefHolderE2 m_uiFilterValue;
 };
-struct FUN_00e2f680_Class
+struct CopyFrom_Class
 {
     RefHolderE2 m_ref;
     hkArray<KeyedEntryE2> m_entries;
 
-    FUN_00e2f680_Class& CopyFrom(const FUN_00e2f680_Class& other);
+    CopyFrom_Class& CopyFrom(const CopyFrom_Class& other);
 };
-class FUN_00e30f10
+class ConstructContactPointPair_Class
 {
   public:
     unsigned short m_kPointA;
     unsigned char m_kPointB;
-    FUN_00e30f10();
+    ConstructContactPointPair_Class();
 };
 unsigned short NormalizeToUShort(float fMin, float fScaledValue, float fValue);
 void __cdecl SwapBytesAndAdvance(int n, unsigned char** pp);
 void __cdecl FillInterpolatedValues(int count, float** array, float first, float last);
 unsigned int __cdecl hkaSplineCompressedAnimation_handleEndianKnots(unsigned char a1, unsigned int* a2);
 void __cdecl hkaSplineCompressedAnimation_handleEndianScalarControlPoints(unsigned char a1, unsigned int n, unsigned int type, unsigned int* dataInOut);
-void __cdecl Object_UpdateFields_00e31740(unsigned char flag, unsigned int a2, unsigned int* out);
+void __cdecl DecodeScalarSplineBlock(unsigned char flag, unsigned int a2, unsigned int* out);
 int __cdecl hkaSplineCompressedAnimation_handleEndianKnots(int a, int* c);
 void __cdecl AlignAndAdvance(int a, int result, int b, int* c);
-void __cdecl Object_UpdateFields_00e31780(int a, int b, int* c);
+void __cdecl DecodeKnotsAndAlignCursor(int a, int b, int* c);
 int __cdecl FindKeyInterval(int a, int b, unsigned char key, unsigned char* t);
 unsigned char* StoreBoolFlag(unsigned char* pDest, int value);
-struct FUN_00e33910_item
+struct hkaSplineCompressedAnimation_TrackCompressionParams_item
 {
     int unk00;
     int unk04;
@@ -1149,15 +1149,15 @@ struct FUN_00e33910_item
     int unk18;
     bool* Test(bool* result);
 };
-class FUN_00e33910_cls
+class AreAllItemsValid_Class
 {
   public:
-    FUN_00e33910_item* m_pItems;
+    hkaSplineCompressedAnimation_TrackCompressionParams_item* m_pItems;
     int m_uiItemCount;
     bool* AreAllItemsValid(bool* out);
 };
 extern "C" void _ReadWriteBarrier(void);
-extern int DAT_010eb770;
+extern int hkaMeshBinding_vtable;
 struct SubObj_b4888
 {
     SubObj_b4888();
@@ -1172,11 +1172,11 @@ struct Base_b4888
     Base_b4888()
     {
         m_06 = 1;
-        *(int**)this = &DAT_010eb770;
+        *(int**)this = &hkaMeshBinding_vtable;
         m_08 = 0;
     }
 };
-struct FUN_00e347c0 : Base_b4888
+struct ConstructTwoEmptyArrays_Class : Base_b4888
 {
     SubObj_b4888 m_0c;
     unsigned int m_10;
@@ -1187,9 +1187,9 @@ struct FUN_00e347c0 : Base_b4888
     unsigned int m_24;
     unsigned int m_28;
 
-    FUN_00e347c0();
+    ConstructTwoEmptyArrays_Class();
 };
-struct S_00e34950_Foo
+struct Init_Foo
 {
     unsigned short unk00;
     unsigned short unk02;
@@ -1199,10 +1199,10 @@ struct S_00e34950_Foo
     float unk10;
     float unk14;
 
-    S_00e34950_Foo* Init();
+    Init_Foo* Init();
 };
-extern int DAT_010df9f4;
-class FUN_00e39a80
+extern int hkpVehicleDefaultBrake_vtable;
+class ConstructVehicleDefaultBrake_Class
 {
   public:
     int m_vptr00;
@@ -1212,18 +1212,18 @@ class FUN_00e39a80
     int m_0c;
     int m_10;
     float m_14;
-    FUN_00e39a80();
+    ConstructVehicleDefaultBrake_Class();
 };
-struct S_00e3a270_RefObj
+struct S__RefObj_RefObj
 {
     virtual void FUN_vfn0();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    S_00e3a270_RefObj() : m_sReferenceCount(1)
+    S__RefObj_RefObj() : m_sReferenceCount(1)
     {}
 };
-struct FUN_00e3a270 : S_00e3a270_RefObj
+struct S__RefObj_Class : S__RefObj_RefObj
 {
     int unk08;
     int unk0c;
@@ -1231,11 +1231,11 @@ struct FUN_00e3a270 : S_00e3a270_RefObj
     int m_iElementCount;
     int m_iCapacityState;
 
-    FUN_00e3a270();
+    S__RefObj_Class();
     virtual void FUN_vfn0();
 };
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-struct S_00e3ae70_Item
+struct SetItemValues_Item
 {
     int unk00;
     int unk04;
@@ -1243,18 +1243,18 @@ struct S_00e3ae70_Item
     float m_0c;
     float m_10;
 };
-struct S_00e3ae70_Array
+struct SetItemValues_Array
 {
-    S_00e3ae70_Item** pBuffer;
+    SetItemValues_Item** pBuffer;
     int iSize;
     unsigned int SimpleArrayStorage;
 };
-struct S_00e3ae70_cls
+struct SetItemValues_Class
 {
-    void CollectSlotValues(unsigned int a1, unsigned int a2, S_00e3ae70_Array* pOut);
+    void CollectSlotValues(unsigned int a1, unsigned int a2, SetItemValues_Array* pOut);
     void SetItemValues(unsigned int a1, unsigned int a2, float a3, float a4);
 };
-extern void* DAT_010eb98c;
+extern void* hkpStiffSpringChainData_vtable;
 union ReleaseFlags
 {
     int releaseHandle;
@@ -1267,58 +1267,58 @@ struct LinkOwner
     void* unk08;
     void __thiscall hkpBridgeConstraintAtom_init(void*);
 };
-struct FUN_00e3b060_Class
+struct ReleaseLinks_Class
 {
     void* vtable;
     int unk04;
     int unk08;
     LinkOwner links;
-    FUN_00e3b060_Class* __thiscall ReleaseLinks(ReleaseFlags flags);
+    ReleaseLinks_Class* __thiscall ReleaseLinks(ReleaseFlags flags);
 };
-struct S_00e3c5b0_Obj
+struct ConstructSimpleMeshShape_Class
 {
     int unk04;
     int unk08;
     int unk0c;
     virtual void vf0();
 };
-struct S_00e3c5b0_Act
+struct ConstructSimpleMeshShape_Act
 {
     int unk14;
     virtual void vf1();
 };
-struct S_00e3c5b0_Base : S_00e3c5b0_Obj, S_00e3c5b0_Act
+struct ConstructSimpleMeshShape_Base : ConstructSimpleMeshShape_Class, ConstructSimpleMeshShape_Act
 {
-    S_00e3c5b0_Base(int type, int flag) throw();
+    ConstructSimpleMeshShape_Base(int type, int flag) throw();
 };
-struct S_00e3c5b0_Arr
+struct ConstructSimpleMeshShape_Arr
 {
     int* data;
     int size;
     int cap;
-    S_00e3c5b0_Arr()
+    ConstructSimpleMeshShape_Arr()
     {
         data = 0;
         size = 0;
         cap = (int)0x80000000;
     }
 };
-struct FUN_00e3c5b0 : S_00e3c5b0_Base
+struct hkpSimpleMeshShape : ConstructSimpleMeshShape_Base
 {
-    S_00e3c5b0_Arr a;
-    S_00e3c5b0_Arr b;
-    S_00e3c5b0_Arr c;
+    ConstructSimpleMeshShape_Arr a;
+    ConstructSimpleMeshShape_Arr b;
+    ConstructSimpleMeshShape_Arr c;
     float unk3c;
     unsigned char unk40;
-    FUN_00e3c5b0(float f);
+    hkpSimpleMeshShape(float f);
 };
-struct FUN_00e3dfb0_arg
+struct hkxVertexBuffer_arg
 {
     int value;
     unsigned short m_type;
     unsigned short unk06;
 };
-class FUN_00e3dfb0_cls
+class hkxVertexBuffer
 {
   public:
     int unk00;
@@ -1337,9 +1337,9 @@ class FUN_00e3dfb0_cls
     int unk34;
     int m_38;
 
-    int hkxVertexBuffer_getVertexDataPtr(FUN_00e3dfb0_arg* elem);
+    int hkxVertexBuffer_getVertexDataPtr(hkxVertexBuffer_arg* elem);
 };
-struct FUN_00e3ec00_Class
+struct GetTotal_Class
 {
     void* unk00;
     void* unk04;
@@ -1351,13 +1351,13 @@ struct FUN_00e3ec00_Class
     void* unk1c;
     void* unk20;
     void* unk24;
-    FUN_00e3ec00_Class** unk28;
+    GetTotal_Class** unk28;
     int unk2c;
 
     int __thiscall GetTotal();
 };
-struct S_00e3ed00_Foo;
-struct S_00e3ed00_Result
+struct AppendToTraversalList_Foo;
+struct AppendToTraversalList_Result
 {
     int unk00;
     int unk04;
@@ -1365,13 +1365,13 @@ struct S_00e3ed00_Result
     int unk0c;
     int unk10;
 };
-struct S_00e3ed00_List
+struct AppendToTraversalList_List
 {
-    S_00e3ed00_Foo** elements;
+    AppendToTraversalList_Foo** elements;
     int count;
     int capacity;
 };
-struct S_00e3ed00_Foo
+struct AppendToTraversalList_Foo
 {
     int unk00;
     int unk04;
@@ -1383,13 +1383,13 @@ struct S_00e3ed00_Foo
     int unk1c;
     int unk20;
     int unk24;
-    S_00e3ed00_Foo** children;
+    AppendToTraversalList_Foo** children;
     int childCount;
 
-    S_00e3ed00_Result* __thiscall hkMemoryRouter_getInstance();
-    int __thiscall AppendToTraversalList(S_00e3ed00_Foo* param1, S_00e3ed00_List* param2);
+    AppendToTraversalList_Result* __thiscall hkMemoryRouter_getInstance();
+    int __thiscall AppendToTraversalList(AppendToTraversalList_Foo* param1, AppendToTraversalList_List* param2);
 };
-void __cdecl ResizeAudioStream(int mem, S_00e3ed00_List* array, int sizeElem);
+void __cdecl ResizeAudioStream(int mem, AppendToTraversalList_List* array, int sizeElem);
 hkMemoryRouter& GetMemoryRouter();
 struct hkReferencedObj
 {
@@ -1451,15 +1451,15 @@ struct BaseE3EAA0
     virtual void vf0();
     void Shutdown();
 };
-struct FUN_00e3ed80 : BaseE3EAA0
+struct hkxNode : BaseE3EAA0
 {
     hkStringPtr m_14;
     ReferenceCountedPointer m_18;
     hkArray<Elem40> m_1c;
-    hkArray<hkRefPtrE_blk_00e20000_o2_decl_variant> m_28;
+    hkArray<TestSoundStateFlagBit17_hkRefPtrE_blk_o2_decl_variant> m_28;
     hkArray<Pair8> m_34;
     hkStringPtr m_40;
-    virtual ~FUN_00e3ed80();
+    virtual ~hkxNode();
 };
 struct E3F0F0Less
 {
@@ -1476,24 +1476,24 @@ struct E3F0F0Owner
     int* m_piFirst;
     int* m_piLast;
 
-    void ProcessState_00e3f0f0();
+    void SortElementRange();
 };
-struct FUN_00e3f210_cls
+struct HasDelimiter_Class
 {
     char m_buf[2];
     unsigned char HasDelimiter();
 };
 int __cdecl CompareStringsCaseInsensitive(unsigned int a, int b);
-struct FUN_00e3f230_Entry
+struct hkxEnvironment_Entry
 {
     unsigned int m_flagged;
     unsigned int unk04;
 };
-struct FUN_00e3f230_cls
+struct hkxEnvironment
 {
     int unk00;
     int unk04;
-    FUN_00e3f230_Entry* m_pEntries;
+    hkxEnvironment_Entry* m_pEntries;
     int m_uiItemCount;
     int FindEntryByKey(int arg);
 };
@@ -1522,7 +1522,7 @@ class BE3E7E0Table
 };
 void __cdecl SetEntity();
 void __cdecl Object_SetEntity_Thunk();
-struct FUN_00e39e80_class
+struct GetUnk1C_Class
 {
     int unk00;
     int unk04;
@@ -1532,11 +1532,11 @@ struct FUN_00e39e80_class
     int unk14;
     int unk18;
     float unk1C;
-    float GetUnk1C_00e39e80();
+    float GetUnk1C();
 };
-struct FUN_00e3df50_Class
+struct ReturnSelf_Class
 {
-    FUN_00e3df50_Class* __thiscall ReturnSelf(int param);
+    ReturnSelf_Class* __thiscall ReturnSelf(int param);
 };
 int __cdecl hkxVertexBuffer_getVertexDataPtr(int elem, int* param_2);
 int __cdecl Object_HkxVertexBuffer_getVertexDataPtr_Thunk(int param_1, int* param_2);
@@ -1566,7 +1566,7 @@ class Base
     int unk0C;
     int GetUnk0C();
 };
-struct FUN_00e31080
+struct ConstructToleranceSettings_Class
 {
     float f0;
     float f4;
@@ -1580,7 +1580,7 @@ struct FUN_00e31080
     unsigned char b19;
     unsigned char b1a;
     unsigned char b1b;
-    FUN_00e31080();
+    ConstructToleranceSettings_Class();
 };
 bool* IsValidMode(bool* out, unsigned int mode);
 struct E3F290Entry
@@ -1595,28 +1595,28 @@ struct E3F290Class
     E3F290Entry* unk08;
     int __thiscall GetEntryValue(int index);
 };
-struct FUN_00e3f370_handle
+struct hkxEnvironment_handle
 {
     int unk00;
     void Release();
 };
-struct FUN_00e3f370_pair
+struct hkxEnvironment_pair
 {
-    FUN_00e3f370_handle first;
-    FUN_00e3f370_handle second;
+    hkxEnvironment_handle first;
+    hkxEnvironment_handle second;
 };
-struct FUN_00e3f370_cls
+struct hkxEnvironment_View
 {
     int unk00;
     int unk04;
-    FUN_00e3f370_pair* m_pItems;
+    hkxEnvironment_pair* m_pItems;
     int m_iArrayLength;
     void hkxEnvironment_clear();
 };
 
 extern "C" unsigned int __cdecl _rotl(unsigned int, int);
 // @fnv 0x00e315a0
-// src: HAVOK_LIB 0x00e315a0
+// src: XBOX_DEBUG_PDB 0x00e315a0
 // pdb: hkaSplineCompressedAnimation::handleEndianScalarControlPoints | hkaSplineCompressedAnimationCtor.obj | debug, upstream name already matches, high
 // pdb params: mask, n, type, dataInOut
 // pdb locals: assertBuf, ostr

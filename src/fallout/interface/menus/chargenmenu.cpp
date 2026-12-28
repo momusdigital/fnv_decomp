@@ -10,8 +10,8 @@
 #include "../../../../include/Setting.h"
 
 // @fnv 0x00753340
-// src: COMMUNITY 0x00753340
-int __thiscall CharGenMenu::GetMenuID_00753340()
+// src: EXE 0x00753340
+int __thiscall CharGenMenu::ScalarDeletingDestructor()
 {
     return 0x418;
 }
@@ -37,25 +37,25 @@ int __cdecl CharGenMenu_GetMenuID_()
 // pdb: CharGenMenu::`scalar deleting destructor' | CharGenMenu.obj | retail, vtable slot, high
 
 extern "C" double _gModifierZero;
-extern int DAT_011d9220;
-extern int DAT_011d92a0;
+extern int g_iCharGenSelectedTrait;
+extern int g_iTaggedSkillIndex;
 struct PC7d
 {
     TESClass* GetClass();
 };
 extern PC7d* g_thePlayer;
 // @fnv 0x00754530
-// src: COMMUNITY 0x00754530
+// src: XBOX_RETAIL_PDB 0x00754530
 // pdb: CharGenMenu::TagSkillsFunc | CharGenMenu.obj | retail, upstream name already matches, high
 // pdb params: apTile, aeIndex
 void __cdecl CharGenMenu_TagSkillsFunc(Tile* apTile, ActorValue::Index aeIndex)
 {
     if (apTile->GetFloat(0xfac) == _gModifierZero)
-        DAT_011d92a0 = 0;
-    if (apTile->ContainsTrait(DAT_011d9220))
+        g_iTaggedSkillIndex = 0;
+    if (apTile->ContainsTrait(g_iCharGenSelectedTrait))
     {
-        g_thePlayer->GetClass()->SetClassSkillAtIndex(DAT_011d92a0, aeIndex);
-        DAT_011d92a0++;
+        g_thePlayer->GetClass()->SetClassSkillAtIndex(g_iTaggedSkillIndex, aeIndex);
+        g_iTaggedSkillIndex++;
     }
 }
 
@@ -75,6 +75,7 @@ struct CharGenUISound
 };
 
 // @fnv 0x007542d0
+// src: XBOX_RETAIL_PDB 0x007542d0
 // pdb: CharGenMenu::DoGamepadUpEvent | CharGenMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 // pdb locals: bhandled
@@ -95,69 +96,71 @@ bool __thiscall CharGenMenu::HandleButton(int aiButton, float afValue)
     return bhandled;
 }
 
-extern CharGenMenu* DAT_011d920c;
+extern CharGenMenu* menu753_011d920c;
 // Clears the active menu; the shared list member and Menu base then destroy themselves.
 // @fnv 0x007533b0
+// src: XBOX_RETAIL_PDB 0x007533b0
 // pdb: CharGenMenu::~CharGenMenu | CharGenMenu.obj | retail, upstream name already matches, high
 CharGenMenu::~CharGenMenu()
 {
-    DAT_011d920c = 0;
+    menu753_011d920c = 0;
 }
 
-extern CharGenMenu* DAT_011d920c;
-extern int DAT_011d9210;
-extern int DAT_011d9214;
-extern int DAT_011d9224;
+extern CharGenMenu* menu753_011d920c;
+extern int g_iCharGenBaseValueTrait;
+extern int g_iCharGenExtraValueTrait;
+extern int g_iCharGenModifierTrait;
 
 // @fnv 0x00754330
-// src: COMMUNITY 0x00754330
+// src: XBOX_DEBUG_PDB 0x00754330
 // pdb: CharGenMenu::ResetAttributesFunc | CharGenMenu.obj | debug, object-file gap fill, medium
 // pdb params: apTile, aeIndex
 void __cdecl callback_Tile_T(Tile* tile)
 {
-    if (DAT_011d920c)
+    if (menu753_011d920c)
     {
-        if (!DAT_011d920c->m_bValueStringNeedsUpdate)
+        if (!menu753_011d920c->m_bValueStringNeedsUpdate)
         {
-            DAT_011d920c->m_iPointsUsed +=
-                (int)((double)tile->GetFloat(DAT_011d9210) + tile->GetFloat(DAT_011d9214) - 1.0);
+            menu753_011d920c->m_iPointsUsed +=
+                (int)((double)tile->GetFloat(g_iCharGenBaseValueTrait) + tile->GetFloat(g_iCharGenExtraValueTrait) - 1.0);
         }
-        tile->Set(DAT_011d9224, 0.0f, true);
-        DAT_011d920c->SetDisplayString(tile);
+        tile->Set(g_iCharGenModifierTrait, 0.0f, true);
+        menu753_011d920c->SetDisplayString(tile);
     }
 }
 
-namespace fnv_007543c0 {
+namespace fnv_ResetSkillsFunc {
 
-extern CharGenMenu* DAT_011d920c;
-extern int DAT_011d9224;
+extern CharGenMenu* menu753_011d920c;
+extern int g_iCharGenModifierTrait;
 // @fnv 0x007543c0
+// src: XBOX_DEBUG_PDB 0x007543c0
 // pdb: CharGenMenu::ResetSkillsFunc | CharGenMenu.obj | debug, object-file gap fill, medium
 // pdb params: apTile, aeIndex
 void __cdecl UpdateTagSkillTile(Tile* apTile, ActorValue::Index aeIndex)
 {
-    if (apTile->ContainsTrait(DAT_011d9220))
+    if (apTile->ContainsTrait(g_iCharGenSelectedTrait))
     {
-        if (!DAT_011d920c->m_bValueStringNeedsUpdate ||
+        if (!menu753_011d920c->m_bValueStringNeedsUpdate ||
             !g_thePlayer->GetClass()->IsTagSkill(aeIndex))
         {
-            apTile->Set(DAT_011d9220, 0);
-            apTile->Set(DAT_011d9224, 0.0f, true);
+            apTile->Set(g_iCharGenSelectedTrait, 0);
+            apTile->Set(g_iCharGenModifierTrait, 0.0f, true);
         }
-        else if (!DAT_011d920c->m_bValueStringNeedsUpdate)
+        else if (!menu753_011d920c->m_bValueStringNeedsUpdate)
         {
-            DAT_011d920c->m_iPointsUsed++;
+            menu753_011d920c->m_iPointsUsed++;
         }
     }
-    DAT_011d920c->SetDisplayString(apTile);
+    menu753_011d920c->SetDisplayString(apTile);
 }
-}  // namespace fnv_007543c0
+}  // namespace fnv_ResetSkillsFunc
 
-extern Setting g_011d390c;
-extern Setting g_011d4138;
-extern Setting g_011d4de0;
-extern Setting g_011d3888;
-extern char const g_011d3d6c_arg1[];
+extern Setting sAttributesTitle;
+extern Setting sSkillsTitle;
+extern Setting sAttributesCount;
+extern Setting sSkillsCount;
+extern char const sPluralPlain_default[];
 
 int __cdecl _sprintf_s(char*, unsigned int, char const*, ...);
 int __cdecl FNV_strcat_s(char*, unsigned int, char const*);
@@ -173,10 +176,10 @@ void CharGenMenu::UpdatePointCounter()
     int ipointsLeft;
     char strtemp[128];
 
-    strtitleStrings[0] = g_011d390c.String();
-    strtitleStrings[1] = g_011d4138.String();
-    strcounterStrings[0] = g_011d4de0.String();
-    strcounterStrings[1] = g_011d3888.String();
+    strtitleStrings[0] = sAttributesTitle.String();
+    strtitleStrings[1] = sSkillsTitle.String();
+    strcounterStrings[0] = sAttributesCount.String();
+    strcounterStrings[1] = sSkillsCount.String();
 
     ipointsLeft = m_iPointsRemaining - m_iPointsUsed;
 
@@ -193,7 +196,7 @@ void CharGenMenu::UpdatePointCounter()
 
         if (ipointsLeft != 1)
         {
-            FNV_strcat_s(strtemp, 0x80, g_011d3d6c_arg1);
+            FNV_strcat_s(strtemp, 0x80, sPluralPlain_default);
         }
 
         m_pTiles[4]->Set(0xfc4, strtemp, true);
@@ -203,23 +206,23 @@ void CharGenMenu::UpdatePointCounter()
 
 int __cdecl GetTileValueID(char const*, int);
 
-struct FUN_00754950_shell
+struct ListBox_enum_ActorValue_Index
 {
     bool __thiscall ListBox_enum_ActorValue_Index_IsSelected(Tile* apSelectItem);
 };
 
 // @fnv 0x00754950
-// src: XBOX_PDB 0x00754950
+// src: XBOX_DEBUG_PDB 0x00754950
 // pdb: ListBox<enum ActorValue::Index>::IsSelected | CharGenMenu.obj | debug, call graph, high
 // pdb params: apSelectItem
-bool FUN_00754950_shell::ListBox_enum_ActorValue_Index_IsSelected(Tile* apSelectItem)
+bool ListBox_enum_ActorValue_Index::ListBox_enum_ActorValue_Index_IsSelected(Tile* apSelectItem)
 {
     static int selectedTrait = GetTileValueID("_selected", -1);
 
     return selectedTrait != 0 && apSelectItem != 0 && apSelectItem->ContainsTrait(selectedTrait);
 }
 
-struct Proxy_884350
+struct Actor_Proxy
 {
     void* Actor_GetClass();
 };
@@ -227,36 +230,36 @@ struct Proxy_884350b
 {
     void* Actor_GetClass(int, int);
 };
-struct Proxy_5f6e80
+struct TESClass_Proxy
 {
-    void FUN_005f6e80();
+    void SetTagSkill();
 };
-extern int DAT_011dea3c;
+extern int g_thePlayer_011dea3c_2;
 int __cdecl NiStencilProperty_GetType();
 void __cdecl CharGenMenu_SetAttributesFunc(Tile*, int);
 
 // @fnv 0x007537b0
-// src: XBOX_PDB 0x007537b0
+// src: XBOX_RETAIL_PDB 0x007537b0
 // pdb: CharGenMenu::Close | CharGenMenu.obj | retail, upstream name already matches, high
 // pdb locals: iskillCt
 void __cdecl CharGenMenu_Close()
 {
-    if (DAT_011d920c != 0)
+    if (menu753_011d920c != 0)
     {
-        if (DAT_011d920c->eMode == 0)
+        if (menu753_011d920c->eMode == 0)
         {
-            DAT_011d920c->lbItemList.Traverse((void(__cdecl*)(Tile*, ActorValue::Index))CharGenMenu_SetAttributesFunc, 0, 0x7fffffff);
+            menu753_011d920c->lbItemList.Traverse((void(__cdecl*)(Tile*, ActorValue::Index))CharGenMenu_SetAttributesFunc, 0, 0x7fffffff);
         }
         else
         {
-            for (int i = 0; ((Proxy_884350*)DAT_011dea3c)->Actor_GetClass(), i < NiStencilProperty_GetType(); i++)
+            for (int i = 0; ((Actor_Proxy*)g_thePlayer_011dea3c_2)->Actor_GetClass(), i < NiStencilProperty_GetType(); i++)
             {
-                ((Proxy_5f6e80*)((Proxy_884350b*)DAT_011dea3c)->Actor_GetClass(i, -1))->FUN_005f6e80();
+                ((TESClass_Proxy*)((Proxy_884350b*)g_thePlayer_011dea3c_2)->Actor_GetClass(i, -1))->SetTagSkill();
             }
-            DAT_011d920c->lbItemList.Traverse(CharGenMenu_TagSkillsFunc, 0, 0x7fffffff);
+            menu753_011d920c->lbItemList.Traverse(CharGenMenu_TagSkillsFunc, 0, 0x7fffffff);
         }
-        DAT_011d920c->FUN_00726070()->Set(0x1772, 1);
-        DAT_011d920c->LoadMenuData();
+        menu753_011d920c->BSstrcat_00726070()->Set(0x1772, 1);
+        menu753_011d920c->LoadMenuData();
     }
 }
 
@@ -270,6 +273,7 @@ char const* __cdecl GetActorValueDescription(ActorValue::Index);
 void __cdecl Interface_PlayMenuSound(int);
 
 // @fnv 0x00753870
+// src: XBOX_RETAIL_PDB 0x00753870
 // pdb: CharGenMenu::DoEnter | CharGenMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 void CharGenMenu::HandleTileClick(int aiID, Tile* apTarget)
@@ -290,17 +294,17 @@ void CharGenMenu::HandleTileClick(int aiID, Tile* apTarget)
         break;
     case 10:
     case 11:
-        ((LBList*)&lbItemList)->Select(apTarget->FUN_0045cd60());
-        HandleMouseover(8, apTarget->FUN_0045cd60());
+        ((LBList*)&lbItemList)->Select(apTarget->GetNext_0045cd60());
+        HandleMouseover(8, apTarget->GetNext_0045cd60());
         break;
     }
 }
 
-namespace fnv_007539a0 {
+namespace fnv_InitAttributeList {
 struct List
 {
     Tile* items;
-    void FUN_0075a0d0(Tile*, const char*);
+    void Initialize(Tile*, const char*);
     Tile* AddListEntry(int, const char*, int, int);
 };
 struct Animation
@@ -621,9 +625,9 @@ struct MenuState
     Animation animation;
 };
 MenuState* __cdecl InterfaceManager_GetSingleton();
-unsigned int __cdecl FUN_0066ecf0(int);
-int __cdecl FUN_0066ec10(int, unsigned char);
-const char* __cdecl FUN_0066e950(int);
+unsigned int __cdecl GetCountForSection(int);
+int __cdecl GetActorValueForSectionIndex(int, unsigned char);
+const char* __cdecl GetActorValueName(int);
 struct Player
 {
     unsigned int unk00;
@@ -669,12 +673,12 @@ struct Player
     unsigned int unka0;
     ActorValueOwner values;
 };
-extern Player* DAT_011dea3c;
-extern int DAT_011d9210, DAT_011d9224;
-extern const float DAT_01071c84;
-extern const char DAT_01071c88[];
+extern Player* g_thePlayer_011dea3c_2;
+extern int g_iCharGenBaseValueTrait, g_iCharGenModifierTrait;
+extern const float kFloat_105;
+extern const char str_CGMAttributeTemplate[];
 
-}  // namespace fnv_007539a0
+}  // namespace fnv_InitAttributeList
 
 // Builds attribute tiles and counts the points already assigned.
 
@@ -687,27 +691,27 @@ void CharGenMenu::InitAttributeList()
     m_iPointsUsed = 0;
     if (!editing)
         m_iPointsRemaining -= 7;
-    ((fnv_007539a0::List*)&lbItemList)->FUN_0075a0d0(m_pTiles[1], fnv_007539a0::DAT_01071c88);
-    m_pTiles[1]->Tile_Set(4002, fnv_007539a0::DAT_01071c84, true);
-    fnv_007539a0::InterfaceManager_GetSingleton()->animation.InterfaceManager_TutorialManager_ShowMessage(12, GetClass(), 500);
-    for (unsigned int i = 0; i < fnv_007539a0::FUN_0066ecf0(0); ++i)
+    ((fnv_InitAttributeList::List*)&lbItemList)->Initialize(m_pTiles[1], fnv_InitAttributeList::str_CGMAttributeTemplate);
+    m_pTiles[1]->Tile_Set(4002, fnv_InitAttributeList::kFloat_105, true);
+    fnv_InitAttributeList::InterfaceManager_GetSingleton()->animation.InterfaceManager_TutorialManager_ShowMessage(12, GetClass(), 500);
+    for (unsigned int i = 0; i < fnv_InitAttributeList::GetCountForSection(0); ++i)
     {
-        int e = fnv_007539a0::FUN_0066ec10(0, (unsigned char)i);
-        Tile* j = ((fnv_007539a0::List*)&lbItemList)->AddListEntry(e, fnv_007539a0::FUN_0066e950(e), 0, 0);
-        int c = fnv_007539a0::DAT_011dea3c->values.GetPermanentActorValue((ActorValue::Index)e);
-        j->FUN_00700320(4010, 8);
-        j->FUN_00700320(fnv_007539a0::DAT_011d9210, c);
-        j->Tile_Set(fnv_007539a0::DAT_011d9224, 0.0f, true);
+        int e = fnv_InitAttributeList::GetActorValueForSectionIndex(0, (unsigned char)i);
+        Tile* j = ((fnv_InitAttributeList::List*)&lbItemList)->AddListEntry(e, fnv_InitAttributeList::GetActorValueName(e), 0, 0);
+        int c = fnv_InitAttributeList::g_thePlayer_011dea3c_2->values.GetPermanentActorValue((ActorValue::Index)e);
+        j->Set_00700320(4010, 8);
+        j->Set_00700320(fnv_InitAttributeList::g_iCharGenBaseValueTrait, c);
+        j->Tile_Set(fnv_InitAttributeList::g_iCharGenModifierTrait, 0.0f, true);
         SetDisplayString(j);
         if (!editing)
             m_iPointsUsed += c - 1;
     }
 }
 
-extern int DAT_011dea3c;
+extern int g_thePlayer_011dea3c_2;
 
 
-struct FUN_00754460_obj
+struct PlayerCharacter
 {
     virtual void p000();
     virtual void p001();
@@ -945,25 +949,25 @@ struct FUN_00754460_obj
 };
 
 // @fnv 0x00754460
-// src: COMMUNITY 0x00754460
+// src: XBOX_RETAIL_PDB 0x00754460
 // pdb: CharGenMenu::SetAttributesFunc | CharGenMenu.obj | retail, upstream name already matches, high
 // pdb params: apTile, aeIndex
 void __cdecl CharGenMenu_SetAttributesFunc(Tile* apTile, int aeIndex)
 {
-    if (DAT_011d920c != 0 && DAT_011d920c->m_bValueStringNeedsUpdate != 0 &&
-        DAT_011d920c->eMode == 0)
+    if (menu753_011d920c != 0 && menu753_011d920c->m_bValueStringNeedsUpdate != 0 &&
+        menu753_011d920c->eMode == 0)
     {
-        int v = ((FUN_00754460_obj*)DAT_011dea3c)->m_a4.GetBaseActorValue((ActorValue::Index)aeIndex);
-        ((FUN_00754460_obj*)DAT_011dea3c)->v229(aeIndex, (float)((double)v + apTile->FUN_00a011b0(DAT_011d9224)));
+        int v = ((PlayerCharacter*)g_thePlayer_011dea3c_2)->m_a4.GetBaseActorValue((ActorValue::Index)aeIndex);
+        ((PlayerCharacter*)g_thePlayer_011dea3c_2)->v229(aeIndex, (float)((double)v + apTile->GetFloat_00a011b0(g_iCharGenModifierTrait)));
     }
     else
     {
-        ((FUN_00754460_obj*)DAT_011dea3c)
-            ->PlayerCharacter_SetActorBaseValueF(aeIndex, (float)((double)apTile->FUN_00a011b0(DAT_011d9210) + apTile->FUN_00a011b0(DAT_011d9224)));
+        ((PlayerCharacter*)g_thePlayer_011dea3c_2)
+            ->PlayerCharacter_SetActorBaseValueF(aeIndex, (float)((double)apTile->GetFloat_00a011b0(g_iCharGenBaseValueTrait) + apTile->GetFloat_00a011b0(g_iCharGenModifierTrait)));
     }
 }
 
-extern const char str_01071c5c[], str_01071c08[], str_01071bfc[];
+extern const char str_DataMenusCharGenCharGenMenuXml[], str_MENUSCharGenMenuCreationFailedAre[], str_OnlyAdd[];
 struct Manager753
 {
     Tile* Root();
@@ -973,7 +977,7 @@ CharGenMenu* __cdecl Lookup753(int);
 float __cdecl Scale753();
 void __cdecl FNV_Warning(const char*);
 int __cdecl Tile_TextToTrait(const char*);
-extern Setting g_011d33d8, g_011d35c4;
+extern Setting sReset, sDone;
 struct List753
 {
     Tile* Selected();
@@ -981,13 +985,13 @@ struct List753
 };
 
 extern CharGenMenu* menu753;
-extern int DAT_011d9218, DAT_011d921c;
+extern int g_iCharGenCurrPointsTrait, g_iCharGenMaxPointsTrait;
 int __cdecl CharGenMenu_GetMenuID_();
 const char* __cdecl Name753(int);
 const char* __cdecl Desc753(int);
 // Validates kind and points, rebuilds the menu from a tile file, attaches it, sets kind/points/flags and labels, then shows it and returns the tile.
 // @fnv 0x00753420
-// src: COMMUNITY 0x00753420
+// src: XBOX_RETAIL_PDB 0x00753420
 // pdb: CharGenMenu::Create | CharGenMenu.obj | retail, upstream name already matches, high
 // pdb params: aiItemType, aiMaxPoints, abOnlyAddValues, abShowTaggedSkills
 // pdb locals: pin, ptile, pold_menu_tile, efirstIndex
@@ -999,14 +1003,14 @@ Tile* __cdecl CharGenMenu_Create(int aiItemType, int aiMaxPoints, bool abOnlyAdd
         return 0;
     if (oldMenu)
         delete oldMenu;
-    Tile* aTile = manager->Root()->ReadFile(str_01071c5c);
+    Tile* aTile = manager->Root()->ReadFile(str_DataMenusCharGenCharGenMenuXml);
     menu753 = static_cast<CharGenMenu*>(aTile->GetMenu());
     if (menu753 && menu753->GetClass() == CharGenMenu_GetMenuID_())
     {
-        menu753->FUN_00a1dc70((TileMenu*)aTile, false);
+        menu753->Menu_SetMenuTile((TileMenu*)aTile, false);
         if (!menu753->HasAllSlotsSet())
         {
-            FNV_Warning(str_01071c08);
+            FNV_Warning(str_MENUSCharGenMenuCreationFailedAre);
             return 0;
         }
         if (aTile->GetFloat(0xfa7) == 6006.0 || aTile->GetFloat(0xfa7) == 102.0)
@@ -1015,15 +1019,15 @@ Tile* __cdecl CharGenMenu_Create(int aiItemType, int aiMaxPoints, bool abOnlyAdd
         menu753->eMode = aiItemType;
         menu753->flag = abShowTaggedSkills;
         menu753->onlyAdd = abOnlyAddValues;
-        menu753->FUN_00726070()->SetInt(Tile_TextToTrait(str_01071bfc), abOnlyAddValues);
-        menu753->m_pTiles[5]->Set(0xfc4, g_011d33d8.String(), true);
-        menu753->m_pTiles[6]->Set(0xfc4, g_011d35c4.String(), true);
+        menu753->BSstrcat_00726070()->SetInt(Tile_TextToTrait(str_OnlyAdd), abOnlyAddValues);
+        menu753->m_pTiles[5]->Set(0xfc4, sReset.String(), true);
+        menu753->m_pTiles[6]->Set(0xfc4, sDone.String(), true);
         if (aiItemType == 0)
             menu753->InitAttributeList();
         else
             menu753->InitSkillList();
-        menu753->FUN_00726070()->SetInt(DAT_011d9218, menu753->m_iPointsUsed);
-        menu753->FUN_00726070()->SetInt(DAT_011d921c, menu753->m_iPointsRemaining);
+        menu753->BSstrcat_00726070()->SetInt(g_iCharGenCurrPointsTrait, menu753->m_iPointsUsed);
+        menu753->BSstrcat_00726070()->SetInt(g_iCharGenMaxPointsTrait, menu753->m_iPointsRemaining);
         menu753->UpdatePointCounter();
         int iSelectedValue = ((List753*)&menu753->lbItemList)->Value(((List753*)&menu753->lbItemList)->Selected());
         menu753->m_pTiles[2]->Set(0xfcc, Name753(iSelectedValue), true);
@@ -1032,16 +1036,16 @@ Tile* __cdecl CharGenMenu_Create(int aiItemType, int aiMaxPoints, bool abOnlyAdd
         menu753->m_pTiles[3]->SetInt(0xfa3, 1);
         if (menu753)
         {
-            menu753->FUN_00a1dc20(false);
+            menu753->Menu_PrepForVisibility(false);
             return aTile;
         }
     }
-    else if (menu753 && menu753->FUN_00726070())
+    else if (menu753 && menu753->BSstrcat_00726070())
         delete menu753;
     return 0;
 }
 
-namespace fnv_00753b10 {
+namespace fnv_InitSkillList {
 struct SkillList
 {
     virtual void v0();
@@ -1419,16 +1423,16 @@ struct SkillInterface
     SkillInterfacePart skills;
 };
 SkillInterface* __cdecl InterfaceManager_GetSingleton();
-unsigned int __cdecl FUN_0066ecf0(int);
-ActorValue::Index __cdecl FUN_0066ec10(int, unsigned char);
+unsigned int __cdecl GetCountForSection(int);
+ActorValue::Index __cdecl GetActorValueForSectionIndex(int, unsigned char);
 bool __cdecl ActorValue_IsFlagSet(ActorValue::Index, unsigned int);
-const char* __cdecl FUN_0066e950(ActorValue::Index);
+const char* __cdecl GetActorValueName(ActorValue::Index);
 void __cdecl CompareActorValueNames();
-extern Setting DAT_011ccf5c;
-extern const char DAT_01071ca0[];
-extern const float g_011c72f0_arg1;
+extern Setting fAVDTagSkillBonus;
+extern const char str_CGMSelectItemTemplate[];
+extern const float fEyeEnvMapLOD2_default;
 
-}  // namespace fnv_00753b10
+}  // namespace fnv_InitSkillList
 
 // Builds skill tiles with their values and tag state, then sorts the list.
 
@@ -1438,26 +1442,26 @@ extern const float g_011c72f0_arg1;
 // pdb locals: ivalueCt, currValue, pnew, fbaseValue
 void CharGenMenu::InitSkillList()
 {
-    ((fnv_00753b10::SkillList*)&lbItemList)->Initialize(m_pTiles[1], fnv_00753b10::DAT_01071ca0);
-    m_pTiles[1]->Set(4002, fnv_00753b10::g_011c72f0_arg1, true);
-    fnv_00753b10::InterfaceManager_GetSingleton()->skills.InterfaceManager_TutorialManager_ShowMessage(14, GetClass(), 500);
-    for (unsigned int i = 0; i < fnv_00753b10::FUN_0066ecf0(2); ++i)
+    ((fnv_InitSkillList::SkillList*)&lbItemList)->Initialize(m_pTiles[1], fnv_InitSkillList::str_CGMSelectItemTemplate);
+    m_pTiles[1]->Set(4002, fnv_InitSkillList::fEyeEnvMapLOD2_default, true);
+    fnv_InitSkillList::InterfaceManager_GetSingleton()->skills.InterfaceManager_TutorialManager_ShowMessage(14, GetClass(), 500);
+    for (unsigned int i = 0; i < fnv_InitSkillList::GetCountForSection(2); ++i)
     {
-        ActorValue::Index skill = fnv_00753b10::FUN_0066ec10(2, (unsigned char)i);
-        if (!fnv_00753b10::ActorValue_IsFlagSet(skill, 8192))
+        ActorValue::Index skill = fnv_InitSkillList::GetActorValueForSectionIndex(2, (unsigned char)i);
+        if (!fnv_InitSkillList::ActorValue_IsFlagSet(skill, 8192))
         {
-            Tile* tile = ((fnv_00753b10::SkillList*)&lbItemList)->AddListEntry(skill, fnv_00753b10::FUN_0066e950(skill), 0, 0);
-            float value = (float)((fnv_00753b10::SkillPlayer*)g_thePlayer)->values.GetPermanentActorValue(skill);
-            tile->SetName(fnv_00753b10::FUN_0066e950(skill));
+            Tile* tile = ((fnv_InitSkillList::SkillList*)&lbItemList)->AddListEntry(skill, fnv_InitSkillList::GetActorValueName(skill), 0, 0);
+            float value = (float)((fnv_InitSkillList::SkillPlayer*)g_thePlayer)->values.GetPermanentActorValue(skill);
+            tile->SetName(fnv_InitSkillList::GetActorValueName(skill));
             tile->Set(4010, 9);
-            tile->Set(DAT_011d9210, value, true);
+            tile->Set(g_iCharGenBaseValueTrait, value, true);
             if (g_thePlayer->GetClass()->IsTagSkill(skill))
             {
-                tile->Set(DAT_011d9210, value - *fnv_00753b10::DAT_011ccf5c.Float(), true);
+                tile->Set(g_iCharGenBaseValueTrait, value - *fnv_InitSkillList::fAVDTagSkillBonus.Float(), true);
                 if (showTagged)
                 {
-                    tile->Set(DAT_011d9220, 1);
-                    tile->Set(DAT_011d9224, *fnv_00753b10::DAT_011ccf5c.Float(), true);
+                    tile->Set(g_iCharGenSelectedTrait, 1);
+                    tile->Set(g_iCharGenModifierTrait, *fnv_InitSkillList::fAVDTagSkillBonus.Float(), true);
                     if (!editing)
                         ++m_iPointsUsed;
                 }
@@ -1465,7 +1469,7 @@ void CharGenMenu::InitSkillList()
             SetDisplayString(tile);
         }
     }
-    ((fnv_00753b10::SkillList*)&lbItemList)->Sort(fnv_00753b10::CompareActorValueNames);
+    ((fnv_InitSkillList::SkillList*)&lbItemList)->Sort(fnv_InitSkillList::CompareActorValueNames);
 }
 
 class Handle754
@@ -1481,11 +1485,11 @@ class Handle754
     int unk08;
 };
 
-class FUN_00754b40 : public Menu
+class CompanionWheelMenu : public Menu
 {
   public:
-    FUN_00754b40();
-    virtual ~FUN_00754b40();
+    CompanionWheelMenu();
+    virtual ~CompanionWheelMenu();
 
     // Menu ctor is 0x00a1c4a0; this derived layout starts its own fields at 0x70.
     unsigned char layoutExtension[0x48];
@@ -1497,8 +1501,9 @@ class FUN_00754b40 : public Menu
 
 // Initializes the menu: clears m_bFlag, sets m_iIndex to -1, and assigns a zero-valued Handle754 to m_kHandle.
 // @fnv 0x00754b40
+// src: XBOX_DEBUG_PDB 0x00754b40
 // pdb: CompanionWheelMenu::CompanionWheelMenu | CompanionWheelMenu.obj | debug, call graph, medium
-FUN_00754b40::FUN_00754b40()
+CompanionWheelMenu::CompanionWheelMenu()
 {
     m_bFlag = false;
     m_iIndex = -1;
@@ -1506,24 +1511,24 @@ FUN_00754b40::FUN_00754b40()
     m_kHandle = kEmpty;
 }
 
-struct Proxy_724430
+struct ListBox_enum_ActorValue_Index_Proxy
 {
     bool ListBox_enum_ActorValue_Index_IsEnabled();
 };
 
-struct Proxy_7242f0
+struct ContainsKey_Proxy
 {
     bool ContainsKey(void* value);
 };
 
-struct Proxy_754a00
+struct SetTraitSelected_Proxy
 {
     bool SetTraitSelected(void* parameter, int action);
 };
 
-extern void* volatile DAT_011d92ac;
-extern volatile int DAT_011d92b0;
-extern char const DAT_01071b64[];
+extern void* volatile selectedTrait_011d92ac;
+extern volatile int g_iUnreferencedCounter;
+extern char const str_Selected[];
 
 struct ScopeGuard
 {
@@ -1536,13 +1541,13 @@ struct ScopeGuard
 // pdb: ListBox<enum ActorValue::Index>::Traverse | CharGenMenu.obj | debug, object-file run extension, low
 // pdb params: apTraversalFn, aiStart, aiEnd
 // pdb locals: pnode
-bool Proxy_754a00::SetTraitSelected(void* pTarget, int action)
+bool SetTraitSelected_Proxy::SetTraitSelected(void* pTarget, int action)
 {
-    if (((Proxy_724430*)this)->ListBox_enum_ActorValue_Index_IsEnabled())
+    if (((ListBox_enum_ActorValue_Index_Proxy*)this)->ListBox_enum_ActorValue_Index_IsEnabled())
     {
         if (pTarget != 0)
         {
-            if (((Proxy_7242f0*)this)->ContainsKey(pTarget))
+            if (((ContainsKey_Proxy*)this)->ContainsKey(pTarget))
             {
                 static int selectedTrait = GetTileValueID("_selected", -1);
 
@@ -1553,19 +1558,19 @@ bool Proxy_754a00::SetTraitSelected(void* pTarget, int action)
                 case 0:
                     if (!selected)
                     {
-                        static_cast<Tile*>(pTarget)->FUN_00700320(selectedTrait, 1);
+                        static_cast<Tile*>(pTarget)->Set_00700320(selectedTrait, 1);
                         return true;
                     }
                     break;
                 case 1:
                     if (selected)
                     {
-                        static_cast<Tile*>(pTarget)->FUN_00700320(selectedTrait, 0);
+                        static_cast<Tile*>(pTarget)->Set_00700320(selectedTrait, 0);
                         return true;
                     }
                     break;
                 case 2:
-                    static_cast<Tile*>(pTarget)->FUN_00700320(selectedTrait, selected ? 0 : 1);
+                    static_cast<Tile*>(pTarget)->Set_00700320(selectedTrait, selected ? 0 : 1);
                     return true;
                 }
             }
@@ -1588,8 +1593,8 @@ void CharGenMenu::SetDisplayString(Tile* apTile)
 {
     int iValue;
     char strtemp[16];
-    iValue = (int)(apTile->Read(DAT_011d9210) + apTile->Read(DAT_011d9214) +
-                   apTile->Read(DAT_011d9224));
+    iValue = (int)(apTile->Read(g_iCharGenBaseValueTrait) + apTile->Read(g_iCharGenExtraValueTrait) +
+                   apTile->Read(g_iCharGenModifierTrait));
     if (0 == eMode)
         iValue = xMin(MaxI(iValue, 1), 10);
     else if (1 == eMode)
@@ -1600,7 +1605,7 @@ void CharGenMenu::SetDisplayString(Tile* apTile)
 
 struct SkPerkList
 {
-    bool FUN_005a5f40(void*);
+    bool IsTagSkill(void*);
 };
 struct SkMgr
 {
@@ -1617,6 +1622,7 @@ struct SkItemList
 
 // Processes skill menu commands by ID, toggling or adjusting skill points and updating the display accordingly.
 // @fnv 0x00753ea0
+// src: XBOX_RETAIL_PDB 0x00753ea0
 // pdb: CharGenMenu::DoClick | CharGenMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 // pdb locals: bisSelected, currValue, idelta, eindex, iorigPointCount
@@ -1628,14 +1634,14 @@ void CharGenMenu::HandleSkillMenuCommand(int aiID, Tile* apTarget)
         void* pItemData = ((SkItemList*)&lbItemList)->FindItemData(apTarget);
         bool selected = ((SkItemList*)&lbItemList)->ListBox_enum_ActorValue_Index_IsSelected(apTarget);
         if ((!selected && m_iPointsUsed < m_iPointsRemaining) ||
-            (selected && (!bLimit || !g_skMgr_11dea3c->Actor_GetClass()->FUN_005a5f40(pItemData))))
+            (selected && (!bLimit || !g_skMgr_11dea3c->Actor_GetClass()->IsTagSkill(pItemData))))
         {
             ((SkItemList*)&lbItemList)->ListBox_enum_ActorValue_Index_ToggleSelection(apTarget);
-            apTarget->Tile_Set(DAT_011d9224, ((SkItemList*)&lbItemList)->ListBox_enum_ActorValue_Index_IsSelected(apTarget) ? *g_skSetting_11ccf5c.Setting_Float_00403e20() : 0.0f,
+            apTarget->Tile_Set(g_iCharGenModifierTrait, ((SkItemList*)&lbItemList)->ListBox_enum_ActorValue_Index_IsSelected(apTarget) ? *g_skSetting_11ccf5c.Float_00403e20() : 0.0f,
                                   true);
             Interface_PlayMenuSound(3);
             m_iPointsUsed += selected ? -1 : 1;
-            FUN_00726070()->Set(DAT_011d9218, m_iPointsUsed);
+            BSstrcat_00726070()->Set(g_iCharGenCurrPointsTrait, m_iPointsUsed);
             SetDisplayString(apTarget);
             UpdatePointCounter();
         }
@@ -1643,13 +1649,13 @@ void CharGenMenu::HandleSkillMenuCommand(int aiID, Tile* apTarget)
     }
     case 10:
     case 11: {
-        void* pEntry = ((SkItemList*)&lbItemList)->FindItemData(apTarget->FUN_0045cd60());
+        void* pEntry = ((SkItemList*)&lbItemList)->FindItemData(apTarget->GetNext_0045cd60());
         int delta = aiID != 10 ? 1 : -1;
         m_iPointsUsed += delta;
-        FUN_00726070()->Set(DAT_011d9218, m_iPointsUsed);
-        apTarget->FUN_0045cd60()->Tile_Set(DAT_011d9224, apTarget->FUN_0045cd60()->FUN_00a011b0(DAT_011d9224) + delta,
+        BSstrcat_00726070()->Set(g_iCharGenCurrPointsTrait, m_iPointsUsed);
+        apTarget->GetNext_0045cd60()->Tile_Set(g_iCharGenModifierTrait, apTarget->GetNext_0045cd60()->GetFloat_00a011b0(g_iCharGenModifierTrait) + delta,
                                                true);
-        SetDisplayString(apTarget->FUN_0045cd60());
+        SetDisplayString(apTarget->GetNext_0045cd60());
         UpdatePointCounter();
         break;
     }
@@ -1662,8 +1668,8 @@ void CharGenMenu::HandleSkillMenuCommand(int aiID, Tile* apTarget)
         if (eMode == 0)
             lbItemList.Traverse((void(__cdecl*)(Tile*, ActorValue::Index))callback_Tile_T, 0, 0x7fffffff);
         if (eMode == 1)
-            lbItemList.Traverse(fnv_007543c0::UpdateTagSkillTile, 0, 0x7fffffff);
-        FUN_00726070()->Set(DAT_011d9218, m_iPointsUsed);
+            lbItemList.Traverse(fnv_ResetSkillsFunc::UpdateTagSkillTile, 0, 0x7fffffff);
+        BSstrcat_00726070()->Set(g_iCharGenCurrPointsTrait, m_iPointsUsed);
         UpdatePointCounter();
         if (m_iPointsUsed != iOldPointsUsed)
             Interface_PlayMenuSound(1);
@@ -1679,11 +1685,11 @@ struct SubList
 };
 
 // @fnv 0x00754150
-// src: GUESS 0x00754150 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00754150
 // pdb: CharGenMenu::DoGamepad | CharGenMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 // pdb locals: bhandled, parrowTile, earrowID
-bool CharGenMenu::UpdateState_00754150(int aiButton, float afValue)
+bool CharGenMenu::DoGamepad(int aiButton, float afValue)
 {
     bool result = false;
 

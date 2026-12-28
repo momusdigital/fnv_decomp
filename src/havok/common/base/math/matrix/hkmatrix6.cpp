@@ -22,7 +22,7 @@ inline void hkMatrix3::add(const hkMatrix3& a)
     m_kColumn2.add4(a.m_kColumn2);
 }
 
-struct FUN_00e29290_Block
+struct AddMatrix6InPlace_Block
 {
     hkMatrix3 f0;
     hkMatrix3 f1;
@@ -34,8 +34,8 @@ struct FUN_00e29290_Block
 
 // Adds each matrix and vector of b into the corresponding member of a.
 // @fnv 0x00e29290
-// src: GUESS 0x00e29290 (confidence: medium)
-extern "C" void __cdecl hkMatrix6_AddMatricesAndVectorsInPlace(FUN_00e29290_Block* pDst, const FUN_00e29290_Block* pSrc)
+// src: GUESS 0x00e29290 (confidence: high)
+extern "C" void __cdecl hkMatrix6_AddMatricesAndVectorsInPlace(AddMatrix6InPlace_Block* pDst, const AddMatrix6InPlace_Block* pSrc)
 {
     pDst->f0.add(pSrc->f0);
     pDst->f1.add(pSrc->f1);
@@ -61,8 +61,8 @@ void __cdecl _hkMatrix6SetTranspose(E29250Matrix6& out, const E29250Matrix6& in)
 }
 
 // @fnv 0x00e29510
-// src: GUESS 0x00e29510 (confidence: low)
-void hkVector4_ComputeValues_00e29510(__m128* out, const __m128* aMatrix, const __m128* aVectors)
+// src: GUESS 0x00e29510 (confidence: medium)
+void TransformVectorPairByBlockMatrix(__m128* out, const __m128* aMatrix, const __m128* aVectors)
 {
     __m128 v0 = aVectors[0];
     __m128 a = _mm_mul_ps(_mm_shuffle_ps(v0, v0, 0x55), aMatrix[1]);
@@ -118,8 +118,8 @@ extern "C" void __cdecl hkMatrix3_MultiplyMatrixColumns(void* out, const void* a
                                          b);
 
 // @fnv 0x00e29470
-// src: GUESS 0x00e29470 (confidence: low)
-void __cdecl hkMatrix3_ProcessEntries_00e29470(void* apDest, WrappedPointer src, WrappedPointer rhs)
+// src: GUESS 0x00e29470 (confidence: medium)
+void __cdecl MultiplyBlockMatrices(void* apDest, WrappedPointer src, WrappedPointer rhs)
 
 {
 

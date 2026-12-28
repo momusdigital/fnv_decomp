@@ -22,29 +22,30 @@ void MiddleLowProcess::SetProcessInteger(int argument0)
     iHourPackageEvaluated = argument0;
 }
 
-struct Base_0092c950
+struct MiddleLowProcess_Base
 {
     char pad[0xb4];
-    Base_0092c950();
-    virtual ~Base_0092c950();
+    MiddleLowProcess_Base();
+    virtual ~MiddleLowProcess_Base();
 };
-struct Mem_0092c950
+struct MiddleLowProcess_Mem
 {
     char pad[0x10];
-    Mem_0092c950();
-    ~Mem_0092c950();
+    MiddleLowProcess_Mem();
+    ~MiddleLowProcess_Mem();
 };
-struct FUN_0092c950 : Base_0092c950
+struct MiddleLowProcess_Class : MiddleLowProcess_Base
 {
-    Mem_0092c950 m;
-    FUN_0092c950();
+    MiddleLowProcess_Mem m;
+    MiddleLowProcess_Class();
     void SetSkillLevel(int);
-    virtual ~FUN_0092c950();
+    virtual ~MiddleLowProcess_Class();
 };
 // Constructs the object and initializes its skill level to 2 via SetSkillLevel.
 // @fnv 0x0092c950
+// src: XBOX_RETAIL_PDB 0x0092c950
 // pdb: MiddleLowProcess::MiddleLowProcess | MiddleLowProcess.obj | retail, call graph, high
-FUN_0092c950::FUN_0092c950()
+MiddleLowProcess_Class::MiddleLowProcess_Class()
 {
     SetSkillLevel(2);
 }
@@ -125,7 +126,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_0092ce00_shell : public MiddleLowProcess
+struct GetActorValueWithModifiers_Class : public MiddleLowProcess
 {
     float GetActorValueWithModifiers(TESActorBase*, int, Actor*);
 };
@@ -133,37 +134,37 @@ struct FUN_0092ce00_shell : public MiddleLowProcess
 namespace ActorValue {
 bool GetFlag(int, unsigned int);
 }
-struct ML_0092ce00
+struct ModifierList_ML
 {
     float GetActorValueModifierAmount(char);
 };
-struct LP_0092ce00
+struct LowProcess_LP
 {
     char pad[0xb8];
-    ML_0092ce00 mods;
+    ModifierList_ML mods;
     float GetCurrentActorValue(TESActorBase*, int, Actor*);
 };
 // @fnv 0x0092ce00
 // pdb: MiddleLowProcess::GetActorFloatValue | MiddleLowProcess.obj | retail, object-file run extension, low
 // pdb params: apActorBase, aiWhich, apActor
-float FUN_0092ce00_shell::GetActorValueWithModifiers(TESActorBase* apActorBase, int aiWhich, Actor* apActor)
+float GetActorValueWithModifiers_Class::GetActorValueWithModifiers(TESActorBase* apActorBase, int aiWhich, Actor* apActor)
 {
     if (ActorValue::GetFlag(aiWhich, 0x100))
-        return ((LP_0092ce00*)this)->GetCurrentActorValue(apActorBase, aiWhich, apActor);
-    return ((LP_0092ce00*)this)->GetCurrentActorValue(apActorBase, aiWhich, apActor) +
-           ((LP_0092ce00*)this)->mods.GetActorValueModifierAmount((char)aiWhich);
+        return ((LowProcess_LP*)this)->GetCurrentActorValue(apActorBase, aiWhich, apActor);
+    return ((LowProcess_LP*)this)->GetCurrentActorValue(apActorBase, aiWhich, apActor) +
+           ((LowProcess_LP*)this)->mods.GetActorValueModifierAmount((char)aiWhich);
 }
 
-namespace fnv_0092eaa0 {
+namespace fnv_BaseLoadGame {
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 158
 typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : -1];
 typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
 #endif
 #line 160
-struct FUN_0092eaa0_shell : public MiddleLowProcess
+struct BaseLoadGame_Class : public MiddleLowProcess
 {
-    void MiddleLowProcess_LoadGame_0092eaa0(BGSLoadFormBuffer*);
+    void BaseLoadGame(BGSLoadFormBuffer*);
 };
 
 struct LowProcessCall
@@ -181,7 +182,7 @@ struct ModifierListCall
 // pdb: MiddleLowProcess::LoadGame | MiddleLowProcess.obj | retail, object-file run extension, low
 // pdb params: aiFlags, aiCurrentFlags, pmob
 // pdb locals: istartBufferPosition, iblockSize, iblockHeader, pheader, pform, icurrentBufferPosition
-void FUN_0092eaa0_shell::MiddleLowProcess_LoadGame_0092eaa0(BGSLoadFormBuffer* apLoadGameBuffer)
+void BaseLoadGame_Class::BaseLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     reinterpret_cast<LowProcessCall*>(this)->LoadGame(apLoadGameBuffer);
     static_cast<BGSLoadGameBuffer*>(apLoadGameBuffer)->ReadTypedData(reinterpret_cast<void*>(&iHourPackageEvaluated), 4);
@@ -190,18 +191,18 @@ void FUN_0092eaa0_shell::MiddleLowProcess_LoadGame_0092eaa0(BGSLoadFormBuffer* a
         reinterpret_cast<ModifierListCall*>(&pTemporaryModifiers)->LoadGame(apLoadGameBuffer);
     }
 }
-}  // namespace fnv_0092eaa0
+}  // namespace fnv_BaseLoadGame
 
-namespace fnv_0092eb00 {
+namespace fnv_RevertFromLoadBuffer {
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 192
 typedef char _sizecheck_BGSLoadGameBuffer[sizeof(BGSLoadGameBuffer) == 16 ? 1 : -1];
 typedef char _sizecheck_BGSLoadFormBuffer[sizeof(BGSLoadFormBuffer) == 48 ? 1 : -1];
 #endif
 #line 194
-struct FUN_0092eb00_shell : public MiddleLowProcess
+struct RevertFromLoadBuffer_Class : public MiddleLowProcess
 {
-    void MiddleLowProcess_Revert_0092eb00(BGSLoadFormBuffer*);
+    void RevertFromLoadBuffer(BGSLoadFormBuffer*);
 };
 
 struct LowProcess_helper
@@ -211,20 +212,20 @@ struct LowProcess_helper
 
 struct ModifierList_helper
 {
-    void FUN_00937d50(BGSLoadFormBuffer*);
+    void InitLoadGame(BGSLoadFormBuffer*);
 };
 
 // @fnv 0x0092eb00
-// src: XBOX_PDB 0x0092eb00
+// src: GUESS 0x0092eb00 (confidence: high)
 // pdb: MiddleLowProcess::Revert | MiddleLowProcess.obj | retail, object-file run extension, low
 // pdb params: aiFlags, pmob
-void FUN_0092eb00_shell::MiddleLowProcess_Revert_0092eb00(BGSLoadFormBuffer* apLoadGameBuffer)
+void RevertFromLoadBuffer_Class::RevertFromLoadBuffer(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     reinterpret_cast<LowProcess_helper*>(this)->Revert(apLoadGameBuffer);
     if (apLoadGameBuffer->GetOldChangeFlags()(0x100000))
-        reinterpret_cast<ModifierList_helper*>(reinterpret_cast<char*>(this) + 0xb8)->FUN_00937d50(apLoadGameBuffer);
+        reinterpret_cast<ModifierList_helper*>(reinterpret_cast<char*>(this) + 0xb8)->InitLoadGame(apLoadGameBuffer);
 }
-}  // namespace fnv_0092eb00
+}  // namespace fnv_RevertFromLoadBuffer
 
 template <int N> struct Lvl;
 template <> struct Lvl<0>
@@ -254,6 +255,7 @@ struct StandIn : Lvl<23>
 };
 // Converts the third integer argument to float and forwards all three arguments to Target.
 // @fnv 0x00907430
+// src: XBOX_DEBUG_PDB 0x00907430
 // pdb: LowProcess::DamageModActorValue | LowProcess.obj | debug, object-file gap fill, medium
 // pdb params: apActor, aiWhich, aiValue
 void StandIn::CallTargetWithFloat(int aiArg1, int aiArg2, int aiArg3)
@@ -261,21 +263,22 @@ void StandIn::CallTargetWithFloat(int aiArg1, int aiArg2, int aiArg3)
     Target(aiArg1, aiArg2, (float)aiArg3);
 }
 
-struct S0092ca00
+struct MiddleLowProcess_View
 {
-    void FUN_0092ca00();
+    void MiddleLowProcess_Class_0092ca00();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_0092c9d0_shell
+struct BaseProcess_View
 {
-    void* FUN_0092c9d0(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_0092ca00 on this, frees this when bit 0 of flags is set, and returns this.
+// Calls MiddleLowProcess_Class_0092ca00 on this, frees this when bit 0 of flags is set, and returns this.
 // @fnv 0x0092c9d0
+// src: EXE 0x0092c9d0
 // pdb: MiddleLowProcess::`scalar deleting destructor' | MiddleLowProcess.obj | debug, object-file gap fill, medium
-void* FUN_0092c9d0_shell::FUN_0092c9d0(unsigned int flags)
+void* BaseProcess_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((S0092ca00*)this)->FUN_0092ca00();
+    ((MiddleLowProcess_View*)this)->MiddleLowProcess_Class_0092ca00();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -289,7 +292,7 @@ struct ModHack
 {
     void __thiscall ModifyModifier(char, float, int);
 };
-struct FUN_0092ce70_shell
+struct ApplyModifierIfNotFlagged_Class
 {
     void ApplyModifierIfNotFlagged(void* a1, int a2, int a3);
 };
@@ -297,72 +300,72 @@ struct FUN_0092ce70_shell
 // @fnv 0x0092ce70
 // pdb: MiddleLowProcess::TempModActorValue | MiddleLowProcess.obj | retail, object-file run extension, low
 // pdb params: apActor, aiWhich, aiValue
-void FUN_0092ce70_shell::ApplyModifierIfNotFlagged(void* apUnused, int aiArg, int afValue)
+void ApplyModifierIfNotFlagged_Class::ApplyModifierIfNotFlagged(void* apUnused, int aiArg, int afValue)
 {
     if (P09AV::GetFlag(aiArg, 0x100))
         return;
     ((ModHack*)((char*)this + 0xB8))->ModifyModifier((char)aiArg, (float)afValue, 2);
 }
 
-namespace fnv_0092cf10 {
-struct ML_0092ce00
+namespace fnv_MiddleLowProcess_GetMagicModifier {
+struct ModifierList_ML
 {
     float GetActorValueModifierAmount(char);
 };
-struct FUN_0092cf10_shell
+struct MiddleLowProcess_GetMagicModifier_Class
 {
     char _pad[0xB8];
-    ML_0092ce00 _m;
+    ModifierList_ML _m;
     float MiddleLowProcess_GetMagicModifier(char);
 };
 // @fnv 0x0092cf10
 // src: COMMUNITY 0x0092cf10
 // pdb: MiddleLowProcess::GetTemporaryModifier | MiddleLowProcess.obj | debug, object-file run extension, low
 // pdb params: aiWhich
-float FUN_0092cf10_shell::MiddleLowProcess_GetMagicModifier(char aWhich)
+float MiddleLowProcess_GetMagicModifier_Class::MiddleLowProcess_GetMagicModifier(char aWhich)
 {
     return _m.GetActorValueModifierAmount(aWhich);
 }
-}  // namespace fnv_0092cf10
+}  // namespace fnv_MiddleLowProcess_GetMagicModifier
 
 struct LowHolder
 {
-    void UpdateAlt_0090c360(void*, float);
+    void UpdateLowProcess(void*, float);
 };
 struct Holder
 {
     void MiddleLowProcess_UpdateAlt(void*, float);
 };
 // @fnv 0x0092e400
-// src: COMMUNITY 0x0092e400
+// src: XBOX_DEBUG_PDB 0x0092e400
 // pdb: MiddleLowProcess::Update | MiddleLowProcess.obj | debug, object-file gap fill, medium
 // pdb params: apRef, fTimeDelta
 void Holder::MiddleLowProcess_UpdateAlt(void* a, float afValue)
 {
-    ((LowHolder*)this)->UpdateAlt_0090c360(a, afValue);
+    ((LowHolder*)this)->UpdateLowProcess(a, afValue);
 }
 
-struct FUN_00910310_shell
+struct ResetAndClear_Class
 {
     void ResetAndClear(unsigned int, class MobileObject*);
 };
-struct FUN_00937b30_shell
+struct ModifierList
 {
-    void FUN_00937b30();
+    void ModifierList_Revert();
 };
-struct FUN_0092e9f0_shell
+struct Revert_Class
 {
     void MiddleLowProcess_Revert(unsigned int, class MobileObject*);
 };
 // @fnv 0x0092e9f0
-// src: XBOX_PDB 0x0092e9f0
+// src: XBOX_RETAIL_PDB 0x0092e9f0
 // pdb: MiddleLowProcess::Revert | MiddleLowProcess.obj | retail, object-file run extension, high
 // pdb params: aiFlags, pmob
-void FUN_0092e9f0_shell::MiddleLowProcess_Revert(unsigned int aiFlags, class MobileObject* pmob)
+void Revert_Class::MiddleLowProcess_Revert(unsigned int aiFlags, class MobileObject* pmob)
 {
-    ((FUN_00910310_shell*)this)->ResetAndClear(aiFlags, pmob);
+    ((ResetAndClear_Class*)this)->ResetAndClear(aiFlags, pmob);
     if (aiFlags & 0x100000)
-        ((FUN_00937b30_shell*)((char*)this + 0xB8))->FUN_00937b30();
+        ((ModifierList*)((char*)this + 0xB8))->ModifierList_Revert();
 }
 
 struct Inner096a970
@@ -376,7 +379,7 @@ struct Host096d450
     void ProcessLists_AddReference(MobileObject*, int, bool, bool, MobileObject*);
 };
 // @fnv 0x0096d450
-// src: XBOX_PDB 0x0096d450
+// src: XBOX_DEBUG_PDB 0x0096d450
 // pdb: ProcessLists::AddReference | ProcessLists.obj | debug, upstream name already matches, high
 // pdb params: apActor, aWhichList, aiWhere, abinsert, apInsertActor
 void Host096d450::ProcessLists_AddReference(MobileObject* apActor, int aWhichList, bool aiWhere, bool abinsert,
@@ -385,8 +388,8 @@ void Host096d450::ProcessLists_AddReference(MobileObject* apActor, int aWhichLis
     inner.InsertAt(apActor, aWhichList);
 }
 
-namespace fnv_0092cd90 {
-struct ML_0092ce00
+namespace fnv_GetActorValue {
+struct ModifierList_ML
 {
     float GetActorValueModifierAmount(char);
 };
@@ -394,37 +397,37 @@ struct P09AV
 {
     static bool GetFlag(int, unsigned int);
 };
-struct FUN_0092cd90_shell : LowProcess
+struct GetActorValue_Class : LowProcess
 {
     int GetActorValue(TESActorBase*, ActorValue__Index, Actor*);
 };
 // @fnv 0x0092cd90
 // pdb: MiddleLowProcess::GetActorValue | MiddleLowProcess.obj | retail, object-file run extension, low
 // pdb params: apActorBase, aiWhich, apActor
-int FUN_0092cd90_shell::GetActorValue(TESActorBase* apActorBase, ActorValue__Index index, Actor* actorPtr)
+int GetActorValue_Class::GetActorValue(TESActorBase* apActorBase, ActorValue__Index index, Actor* actorPtr)
 {
     if (P09AV::GetFlag((int)index, 0x100))
         return BaseProcess::GetActorValueI(apActorBase, (ActorValue::Index)index, actorPtr);
     return BaseProcess::GetActorValueI(apActorBase, (ActorValue::Index)index, actorPtr) +
-           (int)(float)((ML_0092ce00*)((char*)this + 0xB8))->GetActorValueModifierAmount((char)index);
+           (int)(float)((ModifierList_ML*)((char*)this + 0xB8))->GetActorValueModifierAmount((char)index);
 }
-}  // namespace fnv_0092cd90
+}  // namespace fnv_GetActorValue
 
-extern Setting originalRuntimeSetting236;
+extern Setting fCombatRoundAmount;
 
-struct FUN_0092cc90_shell
+struct ProcessCombatOneHour_Class
 {
     bool MiddleLowProcess_ProcessCombatOneHour(Actor* apActor, float afTimeDelta);
 };
 
 // @fnv 0x0092cc90
-// src: COMMUNITY 0x0092cc90
+// src: XBOX_RETAIL_PDB 0x0092cc90
 // pdb: MiddleLowProcess::ProcessCombatOneHour | MiddleLowProcess.obj | retail, upstream name already matches, high
 // pdb params: apActor, afTimeDelta
 // pdb locals: inumber, ptarget
-bool FUN_0092cc90_shell::MiddleLowProcess_ProcessCombatOneHour(Actor* apActor, float afTimeDelta)
+bool ProcessCombatOneHour_Class::MiddleLowProcess_ProcessCombatOneHour(Actor* apActor, float afTimeDelta)
 {
-    int iCount = (int)(*originalRuntimeSetting236.Float() * 4.0);
+    int iCount = (int)(*fCombatRoundAmount.Float() * 4.0);
     Actor* ptarget = 0;
 
     while (iCount)
@@ -447,7 +450,7 @@ bool FUN_0092cc90_shell::MiddleLowProcess_ProcessCombatOneHour(Actor* apActor, f
     return false;
 }
 
-namespace fnv_0092cf30 {
+namespace fnv_MiddleLowProcess_GameModActorValueF {
 struct P09AV
 {
     static bool __cdecl GetFlag(int, unsigned int);
@@ -460,14 +463,14 @@ struct ModHack
     void ModifyModifier(char, float, int);
 };
 
-struct FUN_0092cf30_shell
+struct MiddleLowProcess_GameModActorValueF_Class
 {
     void MiddleLowProcess_GameModActorValueF(Actor* apActor, int aiWhich, float afValue);
 };
 
 // @fnv 0x0092cf30
 // src: COMMUNITY 0x0092cf30
-void FUN_0092cf30_shell::MiddleLowProcess_GameModActorValueF(Actor* apActor, int aiWhich, float afValue)
+void MiddleLowProcess_GameModActorValueF_Class::MiddleLowProcess_GameModActorValueF(Actor* apActor, int aiWhich, float afValue)
 {
     if (P09AV::GetFlag(aiWhich, 0x100))
         return;
@@ -477,7 +480,7 @@ void FUN_0092cf30_shell::MiddleLowProcess_GameModActorValueF(Actor* apActor, int
 
     ((ModHack*)((char*)this + 0x94))->ModifyModifier((char)aiWhich, fclamped, eclampStyle);
 }
-}  // namespace fnv_0092cf30
+}  // namespace fnv_MiddleLowProcess_GameModActorValueF
 
 // Exe 0x0092e420: unit-local MiddlelowprocessInterfaceView view used by this matched implementation.
 struct MiddlelowprocessInterfaceView
@@ -485,20 +488,20 @@ struct MiddlelowprocessInterfaceView
     static void __cdecl PrintDebugMessage(const char*, ...);
 };
 
-struct HitSoundData_0092e420
+struct MiddleLowProcess_HitSoundData
 {
     unsigned int formID;
     unsigned char pad;
 };
 
-extern Setting g_011de4e8;
-extern TESSaveLoadGame* DAT_011de45c;
+extern Setting bDebugSaveBuffer;
+extern TESSaveLoadGame* g_TESSaveLoadGame_011de45c_2;
 
 TESForm* _GetFormByNumericID(unsigned int);
 
-struct FUN_0092e420_shell
+struct GetSaveSize_Class
 {
-    unsigned short GetSaveSize_0090f8b0(unsigned int, int);
+    unsigned short LowProcess_GetSaveSize(unsigned int, int);
 
     struct SaveSizePart
     {
@@ -512,21 +515,21 @@ struct FUN_0092e420_shell
 };
 
 // @fnv 0x0092e420
-// src: COMMUNITY 0x0092e420
+// src: XBOX_RETAIL_PDB 0x0092e420
 // pdb: MiddleLowProcess::GetSaveSize | MiddleLowProcess.obj | retail, upstream name already matches, high
 // pdb params: aiFlags, pmob
 // pdb locals: isize, itempStartSize, pheader, pform
-unsigned short FUN_0092e420_shell::MiddleLowProcess_GetSaveSize(unsigned int aiFlags, int pmob)
+unsigned short GetSaveSize_Class::MiddleLowProcess_GetSaveSize(unsigned int aiFlags, int pmob)
 {
     unsigned short usSize = 0;
     unsigned short usInitialSize;
-    HitSoundData_0092e420* hitSound;
+    MiddleLowProcess_HitSoundData* hitSound;
     TESForm* form;
 
-    usSize += this->GetSaveSize_0090f8b0(aiFlags, pmob);
+    usSize += this->LowProcess_GetSaveSize(aiFlags, pmob);
     usInitialSize = usSize;
 
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         usSize += 4;
         usSize += 2;
@@ -539,9 +542,9 @@ unsigned short FUN_0092e420_shell::MiddleLowProcess_GetSaveSize(unsigned int aiF
         usSize += this->saveSizePart.ModifierList_GetSaveSize();
     }
 
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
-        hitSound = static_cast<HitSoundData_0092e420*>(DAT_011de45c->GetHitSound());
+        hitSound = static_cast<MiddleLowProcess_HitSoundData*>(g_TESSaveLoadGame_011de45c_2->GetHitSound());
 
         if (hitSound)
         {
@@ -566,19 +569,19 @@ unsigned short FUN_0092e420_shell::MiddleLowProcess_GetSaveSize(unsigned int aiF
 
 // Fluent wrapper: forwards the argument to the helper member on this and
 // hands back the object itself so calls can be chained.
-class FUN_00501c10_cls
+class BSStringT_char
 {
   public:
-    void FUN_00438470(int arg);
-    FUN_00501c10_cls* CallAndReturnSelf(int arString);
+    void BSStringT_char_Set(int arg);
+    BSStringT_char* CallAndReturnSelf(int arString);
 };
 
 // @fnv 0x00501c10
 // pdb: BSStringT<char>::operator= | BGSTerminal.obj | debug, call graph, high
 // pdb params: arString
-FUN_00501c10_cls* FUN_00501c10_cls::CallAndReturnSelf(int arString)
+BSStringT_char* BSStringT_char::CallAndReturnSelf(int arString)
 {
-    FUN_00438470(arString);
+    BSStringT_char_Set(arString);
     return this;
 }
 
@@ -588,19 +591,19 @@ struct FNVTimeClock
 };
 extern FNVTimeClock g_GameClock;
 
-struct FUN_0092cfd0_shell : MiddleLowProcess
+struct LowProcess_View : MiddleLowProcess
 {
-    bool FUN_0090a1a0(int apActor, bool abFlag);
+    bool CheckforNewPackage(int apActor, bool abFlag);
     bool MiddleLowProcess_CheckforNewPackage(int apActor, bool abFlag);
 };
 
-// Re-evaluates the current package via FUN_0090a1a0 when forced, no package is active, or the clock's integer second changed, caching that second.
+// Re-evaluates the current package via CheckforNewPackage when forced, no package is active, or the clock's integer second changed, caching that second.
 // @fnv 0x0092cfd0
-// src: XBOX_PDB 0x0092cfd0
+// src: XBOX_RETAIL_PDB 0x0092cfd0
 // pdb: MiddleLowProcess::CheckforNewPackage | MiddleLowProcess.obj | retail, upstream name already matches, high
 // pdb params: apActor, abFlag
 // pdb locals: fhour, bnewPackage
-bool FUN_0092cfd0_shell::MiddleLowProcess_CheckforNewPackage(int apActor, bool abFlag)
+bool LowProcess_View::MiddleLowProcess_CheckforNewPackage(int apActor, bool abFlag)
 {
     bool result;
     {
@@ -608,14 +611,14 @@ bool FUN_0092cfd0_shell::MiddleLowProcess_CheckforNewPackage(int apActor, bool a
         result = false;
         if (abFlag || !GetCurrentPackage() || iHourPackageEvaluated != static_cast<int>(currentTime))
         {
-            result = FUN_0090a1a0(apActor, abFlag);
+            result = CheckforNewPackage(apActor, abFlag);
             iHourPackageEvaluated = static_cast<int>(currentTime);
         }
     }
     return result;
 }
 
-struct FormFlags_92e560
+struct MiddleLowProcess_FormFlags
 {
     unsigned char b0;
     unsigned char b1;
@@ -623,11 +626,11 @@ struct FormFlags_92e560
     unsigned char b3;
 };
 
-struct SaveFormData_92e560
+struct MiddleLowProcess_SaveFormData
 {
     unsigned int formID;
     unsigned char unk04;
-    FormFlags_92e560 flags;
+    MiddleLowProcess_FormFlags flags;
 };
 
 // ActorValueModifierList lacks the no-argument save method bound at 0x009378d0.
@@ -643,12 +646,13 @@ struct ProcessSave : MiddleLowProcess
 };
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-extern Setting g_bSaveDebug_92e560;
-TESForm* __cdecl LookupFormByID_92e560(unsigned int auiFormID);
-void __cdecl DebugPrintf_92e560(const char* apFmt, ...);
-void __cdecl SaveWarning_92e560(const char* apFmt, ...);
+extern Setting SaveGame_0092e560_2;
+TESForm* __cdecl SaveGame_0092e560_3(unsigned int auiFormID);
+void __cdecl MiddleLowProcess_SaveGame(const char* apFmt, ...);
+void __cdecl SaveGame_0092e560(const char* apFmt, ...);
 
 // @fnv 0x0092e560
+// src: XBOX_RETAIL_PDB 0x0092e560
 // pdb: MiddleLowProcess::SaveGame | MiddleLowProcess.obj | retail, object-file gap fill, high
 // pdb params: aiFlags, pmob
 // pdb locals: itempStartPosition, iblockSize, pblockSize, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition
@@ -657,86 +661,87 @@ void ProcessSave::SaveGameTES(unsigned int aiFlags, MobileObject* pmob)
     LowProcess::SaveGameTES(aiFlags, pmob);
     unsigned short usBlockSize = 0;
     unsigned short* pBlockSize3 = 0;
-    unsigned int _uiStart = g_TESSaveLoadGame->FUN_00825c00();
-    if (*g_bSaveDebug_92e560.Bool())
-        _uiStart = g_TESSaveLoadGame->FUN_00825c00();
+    unsigned int _uiStart = g_TESSaveLoadGame->GetSection_00825c00();
+    if (*SaveGame_0092e560_2.Bool())
+        _uiStart = g_TESSaveLoadGame->GetSection_00825c00();
     if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int uiMarker6 = 0x424c4f4b;
         g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&uiMarker6, 4);
-        pBlockSize3 = (unsigned short*)g_TESSaveLoadGame->FUN_00825c00();
+        pBlockSize3 = (unsigned short*)g_TESSaveLoadGame->GetSection_00825c00();
         g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&usBlockSize, 2);
     }
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&iHourPackageEvaluated, 4);
     if (aiFlags & 0x100000)
         reinterpret_cast<ModifierSaveCall*>(&pTemporaryModifiers)->ModifierList_SaveGame();
-    if (*g_bSaveDebug_92e560.Bool())
+    if (*SaveGame_0092e560_2.Bool())
     {
-        unsigned int uiEnd4 = g_TESSaveLoadGame->FUN_00825c00();
-        SaveFormData_92e560* pFormData3 = static_cast<SaveFormData_92e560*>(g_TESSaveLoadGame->GetHitSound());
+        unsigned int uiEnd4 = g_TESSaveLoadGame->GetSection_00825c00();
+        MiddleLowProcess_SaveFormData* pFormData3 = static_cast<MiddleLowProcess_SaveFormData*>(g_TESSaveLoadGame->GetHitSound());
         if (pFormData3)
         {
-            TESForm* pForm = LookupFormByID_92e560(pFormData3->formID);
-            DebugPrintf_92e560("SaveGame(): %-5i for form %08X %s with flags %08X ending at line %i in file %s",
+            TESForm* pForm = SaveGame_0092e560_3(pFormData3->formID);
+            MiddleLowProcess_SaveGame("SaveGame(): %-5i for form %08X %s with flags %08X ending at line %i in file %s",
                                uiEnd4 - _uiStart, pFormData3->formID, pForm->GetName(), pFormData3->flags, 634,
                                "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\ai\\MiddleLowProcess.cpp");
         }
         else
         {
-            DebugPrintf_92e560("SaveGame(): %-5i ending at line %i in file %s", uiEnd4 - _uiStart, 634,
+            MiddleLowProcess_SaveGame("SaveGame(): %-5i ending at line %i in file %s", uiEnd4 - _uiStart, 634,
                                "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\ai\\MiddleLowProcess.cpp");
         }
     }
     if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned int uiCur2 = g_TESSaveLoadGame->FUN_00825c00();
+        unsigned int uiCur2 = g_TESSaveLoadGame->GetSection_00825c00();
         unsigned int uiBase2 = (unsigned int)pBlockSize3;
         if (uiCur2 > uiBase2 + 0xffff)
-            SaveWarning_92e560("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
+            SaveGame_0092e560("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
                                "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\ai\\MiddleLowProcess.cpp", 634);
         *pBlockSize3 = (unsigned short)(uiCur2 - uiBase2);
     }
 }
 
-struct FUN_00865e50_shell
+struct SaveData_Class
 {
-    BGSChangeFlags* FUN_00428110(unsigned int* out);
-    void FUN_00865e50(void* buf, unsigned int size, int flags);
+    BGSChangeFlags* GetChangeFlags_00428110(unsigned int* out);
+    void SaveData_00865e50(void* buf, unsigned int size, int flags);
 };
 struct TemporaryModifiers_shell
 {
-    void ModifierList_SaveGameBGS(FUN_00865e50_shell* a);
+    void ModifierList_SaveGameBGS(SaveData_Class* a);
 };
-struct FUN_0092ea30_shell : public LowProcess
+struct SaveGame_Class : public LowProcess
 {
     int m_iValueB4;
     TemporaryModifiers_shell m_kProcessModifierList;
-    void SaveGame_00910450(FUN_00865e50_shell* a);
-    void LoadFromStream(FUN_00865e50_shell* apSaveGameBuffer);
+    void BaseProcess_SaveGame(SaveData_Class* a);
+    void LoadFromStream(SaveData_Class* apSaveGameBuffer);
 };
 // @fnv 0x0092ea30
+// src: XBOX_RETAIL_PDB 0x0092ea30
 // pdb: MiddleLowProcess::SaveGame | MiddleLowProcess.obj | retail, object-file run extension, high
 // pdb params: aiFlags, pmob
 // pdb locals: itempStartPosition, iblockSize, pblockSize, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void FUN_0092ea30_shell::LoadFromStream(FUN_00865e50_shell* apSaveGameBuffer)
+void SaveGame_Class::LoadFromStream(SaveData_Class* apSaveGameBuffer)
 {
     unsigned int flags;
-    SaveGame_00910450(apSaveGameBuffer);
-    apSaveGameBuffer->FUN_00865e50(&m_iValueB4, 4, 0);
-    if (apSaveGameBuffer->FUN_00428110(&flags)->Test(0x100000))
+    BaseProcess_SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData_00865e50(&m_iValueB4, 4, 0);
+    if (apSaveGameBuffer->GetChangeFlags_00428110(&flags)->Test(0x100000))
     {
         m_kProcessModifierList.ModifierList_SaveGameBGS(apSaveGameBuffer);
     }
 }
 
-namespace fnv_0092e730 {
-extern "C" char DAT_0108a3f0;
-extern "C" char DAT_01015718;
-extern "C" char DAT_010156a8;
-extern "C" char DAT_01015588;
-extern "C" char DAT_01015500;
-extern "C" char DAT_010154a0;
-extern "C" char DAT_01015440;
+namespace fnv_LoadGame {
+extern "C" char str_DFallout3PlatformsCommonCodeFallout;
+extern "C" char str_SAVELOADLoadGameBufferErrorBlock_01015718;
+extern "C" char str_SAVELOADLoadGameBufferErrorBlock;
+extern "C" char str_SAVELOADLoadGameBufferOverrunOfBytes_01015588;
+extern "C" char str_SAVELOADLoadGameBufferUnderrunOf_01015500;
+extern "C" char str_SAVELOADLoadGameBufferOverrunOfBytes;
+extern "C" char str_SAVELOADLoadGameBufferUnderrunOf;
 struct Record92
 {
     unsigned id;
@@ -746,7 +751,7 @@ struct Record92
 };
 struct Base92
 {
-    void LoadGame_0090fd80(unsigned, unsigned, unsigned);
+    void LowProcess_LoadGame(unsigned, unsigned, unsigned);
 };
 struct Sub92
 {
@@ -763,54 +768,54 @@ struct Target92
 };
 // Calls the base handler, reads a 4-byte field from the save stream, logs a mismatch record, and compares stream position against a stored offset.
 // @fnv 0x0092e730
-// src: XBOX_PDB 0x0092e730
+// src: XBOX_RETAIL_PDB 0x0092e730
 // pdb: MiddleLowProcess::LoadGame | MiddleLowProcess.obj | retail, string-set bridge, high
 // pdb params: aiFlags, aiCurrentFlags, pmob
 // pdb locals: istartBufferPosition, iblockSize, iblockHeader, pheader, pform, icurrentBufferPosition
 void Target92::MiddleLowProcess_LoadGame(unsigned aiFlags, unsigned aiCurrentFlags, unsigned pmob)
 {
-    ((Base92*)this)->LoadGame_0090fd80(aiFlags, aiCurrentFlags, pmob);
+    ((Base92*)this)->LowProcess_LoadGame(aiFlags, aiCurrentFlags, pmob);
     unsigned short a = 0;
     unsigned b = 0;
-    if (::DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (::g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned uiMagic;
-        ::DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&uiMagic, 4);
+        ::g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&uiMagic, 4);
         if (uiMagic != 0x424c4f4b)
         {
-            Record92* pRecord = static_cast<Record92*>(::DAT_011de45c->BGSProjectile_GetExplosion());
+            Record92* pRecord = static_cast<Record92*>(::g_TESSaveLoadGame_011de45c_2->BGSProjectile_GetExplosion());
             if (pRecord)
             {
                 TESForm* pVirtual = TESForm_GetFormByNumericID(pRecord->id);
-                Warning_005b5e40(&DAT_01015718, &DAT_0108a3f0, 0x287, pRecord->id, pVirtual->GetName(), pRecord->kind,
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferErrorBlock_01015718, &str_DFallout3PlatformsCommonCodeFallout, 0x287, pRecord->id, pVirtual->GetName(), pRecord->kind,
                              *(unsigned*)pRecord->value);
             }
             else
             {
-                Warning_005b5e40(&DAT_010156a8, &DAT_0108a3f0, 0x287, ::DAT_011de45c->FUN_008df040());
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferErrorBlock, &str_DFallout3PlatformsCommonCodeFallout, 0x287, ::g_TESSaveLoadGame_011de45c_2->Version());
             }
         }
-        b = ::DAT_011de45c->FUN_00825c00();
-        ::DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&a, 2);
+        b = ::g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+        ::g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&a, 2);
     }
-    ::DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&field, 4);
+    ::g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&field, 4);
     if (aiFlags & 0x100000)
         sub.ModifierList_LoadGame();
-    if (::DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (::g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned uiNewPos = ::DAT_011de45c->FUN_00825c00();
-        Record92* pRecord2 = static_cast<Record92*>(::DAT_011de45c->BGSProjectile_GetExplosion());
+        unsigned uiNewPos = ::g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+        Record92* pRecord2 = static_cast<Record92*>(::g_TESSaveLoadGame_011de45c_2->BGSProjectile_GetExplosion());
         if (pRecord2)
         {
             TESForm* pVirtual2 = TESForm_GetFormByNumericID(pRecord2->id);
             if (uiNewPos > b + a)
             {
-                Warning_005b5e40(&DAT_01015588, uiNewPos - (b + a), &DAT_0108a3f0, 0x290, pRecord2->id, pVirtual2->GetName(),
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferOverrunOfBytes_01015588, uiNewPos - (b + a), &str_DFallout3PlatformsCommonCodeFallout, 0x290, pRecord2->id, pVirtual2->GetName(),
                              pRecord2->kind, *(unsigned*)pRecord2->value);
             }
             else if (uiNewPos < b + a)
             {
-                Warning_005b5e40(&DAT_01015500, (b + a) - uiNewPos, &DAT_0108a3f0, 0x290, pRecord2->id, pVirtual2->GetName(),
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferUnderrunOf_01015500, (b + a) - uiNewPos, &str_DFallout3PlatformsCommonCodeFallout, 0x290, pRecord2->id, pVirtual2->GetName(),
                              pRecord2->kind, *(unsigned*)pRecord2->value);
             }
         }
@@ -818,27 +823,27 @@ void Target92::MiddleLowProcess_LoadGame(unsigned aiFlags, unsigned aiCurrentFla
         {
             if (uiNewPos > b + a)
             {
-                Warning_005b5e40(&DAT_010154a0, uiNewPos - (b + a), &DAT_0108a3f0, 0x290,
-                             ::DAT_011de45c->FUN_008df040());
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferOverrunOfBytes, uiNewPos - (b + a), &str_DFallout3PlatformsCommonCodeFallout, 0x290,
+                             ::g_TESSaveLoadGame_011de45c_2->Version());
             }
             else if (uiNewPos < b + a)
             {
-                Warning_005b5e40(&DAT_01015440, (b + a) - uiNewPos, &DAT_0108a3f0, 0x290,
-                             ::DAT_011de45c->FUN_008df040());
+                Warning_005b5e40(&str_SAVELOADLoadGameBufferUnderrunOf, (b + a) - uiNewPos, &str_DFallout3PlatformsCommonCodeFallout, 0x290,
+                             ::g_TESSaveLoadGame_011de45c_2->Version());
             }
         }
     }
 }
-}  // namespace fnv_0092e730
+}  // namespace fnv_LoadGame
 
 bool ActorValue_IsFlagSet(int aiValue, int aiFlag);
 
-struct Sub0092cec0
+struct ModifierList_Sub
 {
-    void __thiscall FUN_00937480(unsigned char acKey, float afValue, int aeClampStyle);
+    void __thiscall AdjustModifier(unsigned char acKey, float afValue, int aeClampStyle);
 };
 
-struct Owner0092cec0
+struct AlterActorValue_Owner
 {
     int unk00;
     int unk04;
@@ -886,24 +891,24 @@ struct Owner0092cec0
     int unkAC;
     int unkB0;
     int unkB4;
-    Sub0092cec0 unkB8;
+    ModifierList_Sub unkB8;
 
     void MiddleLowProcess_MagicModActorValueF(int aiUnused, int aiIndex, float afValue);
 };
 
-// Returns when FUN_00406d70(aiIndex, 0x100) is true; otherwise calls unkB8.FUN_00937480(aiIndex, afValue, 2).
+// Returns when GetFlag(aiIndex, 0x100) is true; otherwise calls unkB8.AdjustModifier(aiIndex, afValue, 2).
 // @fnv 0x0092cec0
 // src: COMMUNITY 0x0092cec0
 // pdb: MiddleLowProcess::TempModActorValue | MiddleLowProcess.obj | debug, object-file run extension, low
 // pdb params: apActor, aiWhich, afValue
-void Owner0092cec0::MiddleLowProcess_MagicModActorValueF(int aiUnused, int aiIndex, float afValue)
+void AlterActorValue_Owner::MiddleLowProcess_MagicModActorValueF(int aiUnused, int aiIndex, float afValue)
 {
     if (ActorValue_IsFlagSet(aiIndex, 0x100))
         return;
-    unkB8.FUN_00937480(aiIndex, afValue, 2);
+    unkB8.AdjustModifier(aiIndex, afValue, 2);
 }
 
-namespace fnv_0092d050 {
+namespace fnv_Update {
 struct Ref;
 struct Pkg;
 struct Ext;
@@ -925,7 +930,7 @@ struct ItemList
 
 struct TargetInfo
 {
-    int FUN_0067f390_dummy;
+    int GetLocationReference_dummy;
     Ext* GetTarget();
     int GetKind();
 };
@@ -1605,29 +1610,29 @@ struct Queue
     void Add(Owner* apPoint1Cell, int aPoint1, int afRadius1, void (*aPoint2)(), Ref* afRadius2);
 };
 
-extern Lock DAT_011e0528;
-extern GameTime DAT_011de7b8;
-extern int* DAT_011a3ff0[];
-extern float DAT_01012054;
-extern float DAT_01030020;
-extern double DAT_010356d8;
-extern double DAT_01012640;
-extern double DAT_01012060;
-extern double DAT_01011590;
-extern Queue* DAT_011c3f2c;
-extern int DAT_011ca248;
-extern Ref* DAT_011dea3c;
-extern Setting DAT_011cdad0;
-extern Setting DAT_011cdbac;
-extern Setting DAT_011cd82c;
-extern int DAT_0119bcb0[];
+extern Lock MiddleLowUpdateTimer;
+extern GameTime g_calendar_011de7b8_2;
+extern int* g_apPackageProcedureTable_011a3ff0[];
+extern float kFloat_m1_01012054;
+extern float kFloat_5000_01030020;
+extern double kDouble_24;
+extern double kDouble_3600;
+extern double _gModifierZero_01012060;
+extern double kDouble_2_01011590;
+extern Queue* g_dataHandler_011c3f2c_2;
+extern int g_pCombatMarker_011ca248;
+extern Ref* g_thePlayer_011dea3c_2;
+extern Setting iNumberActorsAllowedToFollowPlayer;
+extern Setting fAIEscortWaitDistanceInterior;
+extern Setting fAIEscortWaitDistanceExterior;
+extern int g_packageTypeNames[];
 
 Spell* TESForm_GetFormByNumericID(int id);
-void FUN_0090d480();
-void FUN_0090d570();
+void LockDoorsatLocation();
+void UnLockDoorsatLocation();
 Ref* Interface_GetTargetREFR();
 const char* ConvertFromUni(int a, int b);
-int FUN_00ec623a(char* buf, const char* fmt, ...);
+int sprintf_00ec623a(char* buf, const char* fmt, ...);
 void Interface_PrintLine(const char* s);
 void Script_SetActionFlag(Pkg* p, int a, int b);
 
@@ -2178,19 +2183,19 @@ struct ProcStandIn
 };
 
 // @fnv 0x0092d050
-// src: XBOX_PDB 0x0092d050
+// src: XBOX_RETAIL_PDB 0x0092d050
 // pdb: MiddleLowProcess::Update | MiddleLowProcess.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: apActor, fHour, ppack, string, pRef, ploc, pproc, ftimedelta, fradius, fhour, ptimescale, ftargetangle, pact, fwaitdistance, idistpack, pobj, ptemp
 void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
 {
-    DAT_011e0528.Enter();
+    MiddleLowUpdateTimer.Enter();
     if (apRef == 0)
     {
         return;
     }
     Ref* pActor = apRef->IsActor() ? apRef : 0;
-    float fHour = DAT_011de7b8.GetGameTime();
+    float fHour = g_calendar_011de7b8_2.GetGameTime();
     {
         Pkg* pPkg;
         TargetInfo* pInfoA;
@@ -2210,7 +2215,7 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                 pInfoA = GetAssignedPackage()->GetTarget();
                 pExt = 0;
                 char acBuffer[304];
-                switch (DAT_011a3ff0[GetAssignedPackage()->GetType()][GetProcedureIndex()])
+                switch (g_apPackageProcedureTable_011a3ff0[GetAssignedPackage()->GetType()][GetProcedureIndex()])
                 {
                 case 0:
                     if (pInfoA != 0)
@@ -2222,16 +2227,16 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                         BaseObj* pBase = pActor->GetBase();
                         pExt = pBase != 0 ? pBase->Get514() : 0;
                     }
-                    if (!GetAssignedPackage()->CheckA(pActor, 0, DAT_01012054, 0) && pActor->IsBusy())
+                    if (!GetAssignedPackage()->CheckA(pActor, 0, kFloat_m1_01012054, 0) && pActor->IsBusy())
                     {
                         Spell* m_pEffectInstance = TESForm_GetFormByNumericID(0x3a);
-                        float fNowVal = DAT_011de7b8.GetGameTime();
+                        float fNowVal = g_calendar_011de7b8_2.GetGameTime();
                         if (fNowVal < GetTime())
                         {
-                            fNowVal += DAT_010356d8;
+                            fNowVal += kDouble_24;
                         }
                         float fElapsedX = fNowVal - GetTime();
-                        fElapsedX = DAT_01012640 / m_pEffectInstance->GetDur() * fElapsedX;
+                        fElapsedX = kDouble_3600 / m_pEffectInstance->GetDur() * fElapsedX;
                         float fImpulseRadiusSquared = GetAssignedPackage()->GetRange(pActor, 0);
                         if (GetAssignedPackage()->GetProcType() == 5)
                         {
@@ -2240,23 +2245,23 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                         pActor->ApplyThing(GetAssignedPackage()->GetC(pActor), GetAssignedPackage()->GetB(pActor),
                                            GetAssignedPackage()->GetA(pActor, fImpulseRadiusSquared, 0));
                     }
-                    if (pActor->GetBase()->GetLevel() == 2 && GetAssignedPackage()->CheckA(pActor, 0, DAT_01012054, 0))
+                    if (pActor->GetBase()->GetLevel() == 2 && GetAssignedPackage()->CheckA(pActor, 0, kFloat_m1_01012054, 0))
                     {
                         if (!Is1bc())
                         {
                             if (GetAssignedPackage()->FlagA())
                             {
-                                DAT_011c3f2c->Add(pActor->GetOwner(), pActor->GetNear(DAT_01030020),
-                                                  pActor->GetNear(DAT_01030020), FUN_0090d480, pActor);
+                                g_dataHandler_011c3f2c_2->Add(pActor->GetOwner(), pActor->GetNear(kFloat_5000_01030020),
+                                                  pActor->GetNear(kFloat_5000_01030020), LockDoorsatLocation, pActor);
                             }
                             Set1c0(1);
                         }
                         if (GetAssignedPackage()->FlagB())
                         {
-                            DAT_011c3f2c->Add(pActor->GetOwner(), pActor->GetNear(DAT_01030020),
-                                              pActor->GetNear(DAT_01030020), FUN_0090d570, pActor);
+                            g_dataHandler_011c3f2c_2->Add(pActor->GetOwner(), pActor->GetNear(kFloat_5000_01030020),
+                                              pActor->GetNear(kFloat_5000_01030020), UnLockDoorsatLocation, pActor);
                         }
-                        if ((pExt != 0 && pExt->GetRace() == DAT_011ca248) ||
+                        if ((pExt != 0 && pExt->GetRace() == g_pCombatMarker_011ca248) ||
                             (GetAssignedPackage()->GetTarget() != 0 && GetAssignedPackage()->GetTarget()->GetKind() == 3))
                         {
                             float fAngleDifference = 0.0f;
@@ -2294,7 +2299,7 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                     if (pTarget != 0)
                     {
                         if (GetAssignedPackage()->GetLocationPointer() == 0 ||
-                            GetAssignedPackage()->CheckB(pTarget, pActor, 0, DAT_01012054, 1))
+                            GetAssignedPackage()->CheckB(pTarget, pActor, 0, kFloat_m1_01012054, 1))
                         {
                             Proc7c8(pActor, 1);
                         }
@@ -2309,7 +2314,7 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                     {
                         Do08c(pActor);
                     }
-                    if (m_pFlagTarget != 0 && m_pFlagTarget != DAT_011dea3c)
+                    if (m_pFlagTarget != 0 && m_pFlagTarget != g_thePlayer_011dea3c_2)
                     {
                         Do0c8(pActor, pPkg, 1);
                     }
@@ -2361,16 +2366,16 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                 case 4:
                     if (Interface_GetTargetREFR() == pActor)
                     {
-                        FUN_00ec623a(acBuffer, "%s is sleeping with %s", pActor->GetName(),
-                                     ConvertFromUni(DAT_0119bcb0[GetAssignedPackage()->GetProcType()], 0));
+                        sprintf_00ec623a(acBuffer, "%s is sleeping with %s", pActor->GetName(),
+                                     ConvertFromUni(g_packageTypeNames[GetAssignedPackage()->GetProcType()], 0));
                         Interface_PrintLine(acBuffer);
                     }
                     break;
                 case 5:
                     if (Interface_GetTargetREFR() == pActor)
                     {
-                        FUN_00ec623a(acBuffer, "%s is eating with %s", pActor->GetName(),
-                                     ConvertFromUni(DAT_0119bcb0[GetAssignedPackage()->GetProcType()], 0));
+                        sprintf_00ec623a(acBuffer, "%s is eating with %s", pActor->GetName(),
+                                     ConvertFromUni(g_packageTypeNames[GetAssignedPackage()->GetProcType()], 0));
                         Interface_PrintLine(acBuffer);
                     }
                     break;
@@ -2394,7 +2399,7 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                     }
                     else if (pPkg->IsDone())
                     {
-                        if (!DAT_011dea3c->PlayerCharacter_IsPlayerFollower(pActor) && DAT_011dea3c->CountMembers() < *DAT_011cdad0.Int())
+                        if (!g_thePlayer_011dea3c_2->PlayerCharacter_IsPlayerFollower(pActor) && g_thePlayer_011dea3c_2->CountMembers() < *iNumberActorsAllowedToFollowPlayer.Int())
                         {
                             pPkg->TESPackage_SetWaiting(0);
                         }
@@ -2417,15 +2422,15 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                             {
                                 iMaxA = 200;
                             }
-                            if (fDist == DAT_01012060 && pActor->GetOwner() != 0 && pActor->GetOwner()->IsSet())
+                            if (fDist == _gModifierZero_01012060 && pActor->GetOwner() != 0 && pActor->GetOwner()->IsSet())
                             {
-                                fDist = *DAT_011cdbac.Float();
+                                fDist = *fAIEscortWaitDistanceInterior.Float();
                             }
-                            else if (fDist == DAT_01012060)
+                            else if (fDist == _gModifierZero_01012060)
                             {
-                                fDist = *DAT_011cd82c.Float();
+                                fDist = *fAIEscortWaitDistanceExterior.Float();
                             }
-                            if (pActor->GetDistance(m_pFlagTarget, 0, 0) <= fDist / DAT_01011590)
+                            if (pActor->GetDistance(m_pFlagTarget, 0, 0) <= fDist / kDouble_2_01011590)
                             {
                                 Done(pActor, 1);
                             }
@@ -2447,7 +2452,7 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                     break;
                 }
                 if (pActor->GetMode() == 2 && GetAssignedPackage() != 0 &&
-                    DAT_011a3ff0[GetAssignedPackage()->GetType()][GetProcedureIndex()] == 0x36)
+                    g_apPackageProcedureTable_011a3ff0[GetAssignedPackage()->GetType()][GetProcedureIndex()] == 0x36)
                 {
                     if (!Is5a4())
                     {
@@ -2457,14 +2462,14 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                     }
                     Set1c8(0);
                     if (GetAssignedPackage() != 0 && GetAssignedPackage()->GetType() == 0 &&
-                        !GetAssignedPackage()->CheckA(pActor, 0, DAT_01012054, 0))
+                        !GetAssignedPackage()->CheckA(pActor, 0, kFloat_m1_01012054, 0))
                     {
                         Done(pActor, -1);
                         return;
                     }
                     if (GetAssignedPackage() != 0 && GetAssignedPackage()->FlagC())
                     {
-                        pActor->SetPkgState(GetAssignedPackage(), DAT_011de7b8.IsSet());
+                        pActor->SetPkgState(GetAssignedPackage(), g_calendar_011de7b8_2.IsSet());
                     }
                     if (GetAssignedPackage() != 0 && GetAssignedPackage()->FlagD())
                     {
@@ -2472,8 +2477,8 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                     }
                     if (Interface_GetTargetREFR() == pActor)
                     {
-                        FUN_00ec623a(acBuffer, "%s is done with %s", pActor->GetName(),
-                                     ConvertFromUni(DAT_0119bcb0[GetAssignedPackage()->GetProcType()], 0));
+                        sprintf_00ec623a(acBuffer, "%s is done with %s", pActor->GetName(),
+                                     ConvertFromUni(g_packageTypeNames[GetAssignedPackage()->GetProcType()], 0));
                         Interface_PrintLine(acBuffer);
                     }
                     delete m_pInventoryEntryData;
@@ -2507,4 +2512,4 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
         }
     }
 }
-}  // namespace fnv_0092d050
+}  // namespace fnv_Update

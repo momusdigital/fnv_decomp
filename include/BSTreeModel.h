@@ -89,12 +89,12 @@ class BSTreeModel : public NiRefObject
     void vf04();
     void vf05();
     void vf06();
-    unsigned int FUN_00726070();
+    unsigned int BSstrcat_00726070();
     bool BSTreeModel_InitFromBase(TESObjectTREE*, unsigned int);
     bool BSTreeModel_InitFromBase(TreeModelInput*, int);
     bool CombatProcedure_GetFinished();
     unsigned short __thiscall GetNumBranchLODLevels();
-    unsigned short FUN_006699d0();
+    unsigned short GetNumLeafLODLevels();
     unsigned short GetUnsignedShort();
     bool CloneFromModel(BSTreeModel*);
     void SetByteAtOffset44(unsigned char);

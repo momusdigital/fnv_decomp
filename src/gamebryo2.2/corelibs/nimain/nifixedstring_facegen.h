@@ -9,7 +9,7 @@ struct FaceGenImageView
     float* pixels;
     unsigned int stride;
     FaceGenImageView();
-    float* ForwardCall_0064dbd0();
+    float* GetValueComponents();
 };
 struct FaceGenColor
 {
@@ -42,7 +42,7 @@ class FaceGenImage : public NiMemObject
 struct TextureChannel
 {
     unsigned char data[24];
-    const signed char* GetElementChecked_0065cc70(unsigned int);
+    const signed char* GetElementChecked(unsigned int);
 };
 struct TextureRow
 {
@@ -53,8 +53,8 @@ struct TextureRow
 struct TextureBasis
 {
     unsigned char data[24];
-    unsigned int GetPointerSpanCount_0065cea0();
-    TextureRow* ProcessEntries_0065cec0(unsigned int);
+    unsigned int GetCount();
+    TextureRow* GetItem(unsigned int);
 };
 struct FaceGenTextureFile
 {
@@ -72,7 +72,7 @@ struct FaceGenCoordinateValue
 struct FaceGenCoordinateBasis
 {
     unsigned char data[32];
-    FaceGenCoordinateValue ForwardCall_0060b370(unsigned int, unsigned int);
+    FaceGenCoordinateValue GetRowCoordinates(unsigned int, unsigned int);
 };
 class BSFaceGenTexture
 {
@@ -89,9 +89,9 @@ void BSFaceGenManager_LockFaceGenAccess();
 void BSFaceGenManager_UnlockFaceGenAccess();
 int Warning(const char*, ...);
 void ReportAssertionViolation(const char*, unsigned int);
-extern double DAT_010231d8;
-extern float DAT_01065b9c;
-extern float DAT_01065b98;
+extern double xg_10231d8;
+extern float kFloat_1p52588em05;
+extern float kFloat_m255;
 struct NiPoint3StartupTable;
 extern NiPoint3StartupTable gNiPoint3StartupSrc;
 extern "C" void* __cdecl memset(void*, int, unsigned int);

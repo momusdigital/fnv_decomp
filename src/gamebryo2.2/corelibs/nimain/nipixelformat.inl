@@ -24,6 +24,7 @@ bool NiPixelFormat::operator==(const NiPixelFormat& other) const throw()
 }
 
 // @fnv 0x00a765c0
+// src: GUESS 0x00a765c0 (confidence: high)
 bool NiPixelFormat::operator!=(const NiPixelFormat& other) const
 {
     if (other.m_eFormat != m_eFormat ||

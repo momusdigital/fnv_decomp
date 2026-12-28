@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include "../../../../../../../../include/Pair.h"
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 extern "C" void _ReadWriteBarrier(void);
 unsigned __int64 __cdecl __rdtsc(void);
 struct __declspec(align(8)) ScratchWord
@@ -74,7 +74,7 @@ struct __declspec(align(16)) VecA
     float z;
     float w;
 };
-extern float DAT_012684d0[4];
+extern float g_mixMask[4];
 struct InElem
 {
     DWORD* m_20ptr;
@@ -174,7 +174,7 @@ struct Ctx
     int ProcessCallback(ArgStruct* oldJob, ArgStruct* jobOut, int waitStatus);
 };
 extern "C" void __cdecl hkKdTreeBuildingUtils_buildTree(Head* buffers, char* treeOut, int projEntOut, int treeSize, int numPrims, int _numAvailableEmptyNodes, DWORD* maxDepth);
-extern "C" void __cdecl ProcessEntries_00df37b0(Head* a1, char* a2, int a3, int a4, void* a5, int* a6, unsigned short* a7);
+extern "C" void __cdecl PartitionKdTreePrimitives(Head* a1, char* a2, int a3, int a4, void* a5, int* a6, unsigned short* a7);
 struct ContextHandle
 {
     Ctx* object;
@@ -195,7 +195,7 @@ struct ArgHandle
         return object;
     }
 };
-// If arg->m_38 < 8 calls MixChannels, else calls FUN_00df37b0 and queues four child elements on ctx, with trace records around it and a final ProcessCallback call.
+// If arg->m_38 < 8 calls MixChannels, else calls PartitionKdTreePrimitives and queues four child elements on ctx, with trace records around it and a final ProcessCallback call.
 // @fnv 0x00df7e20
 // src: XBOX_RETAIL_PDB 0x00df7e20
 // pdb: hkCpuKdTreeBuildFastDistributedJob | hkpCpuKdTreeBuildJob.obj | retail, string-set bridge, high
@@ -204,7 +204,7 @@ struct ArgHandle
 int __cdecl hkCpuKdTreeBuildFastDistributedJob(ContextHandle jobQueue, ArgStruct* nextJobOut, ...)
 {
     ScratchWord scratch;
-    TraceBuffer* pTraceBuf = (TraceBuffer*)TlsGetValue(DAT_0126835c);
+    TraceBuffer* pTraceBuf = (TraceBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
     TraceRecord* pTraceRec = pTraceBuf->m_pCurrent;
     if (pTraceRec < pTraceBuf->m_pRecordEnd)
     {
@@ -236,7 +236,7 @@ int __cdecl hkCpuKdTreeBuildFastDistributedJob(ContextHandle jobQueue, ArgStruct
     else
     {
         InElem in[4];
-        __m128 initial = _mm_load_ps(DAT_012684d0);
+        __m128 initial = _mm_load_ps(g_mixMask);
         // The helper fills these pairs without running Pair constructors.
         int pairStorage[4 * sizeof(Pair) / sizeof(int)];
         Pair* pairs = reinterpret_cast<Pair*>(pairStorage);
@@ -258,7 +258,7 @@ int __cdecl hkCpuKdTreeBuildFastDistributedJob(ContextHandle jobQueue, ArgStruct
         _mm_store_ps(&in[2].initialVector.x, initial);
         in[3].m_28 = -1;
         _mm_store_ps(&in[3].initialVector.x, initial);
-        ProcessEntries_00df37b0(&head, arg->m_28, arg->m_3c, arg->m_38, &in[0].m_20ptr, arg->m_34, &head.s0);
+        PartitionKdTreePrimitives(&head, arg->m_28, arg->m_3c, arg->m_38, &in[0].m_20ptr, arg->m_34, &head.s0);
         OutElem out[4];
         result = 0;
         int iQuarter = arg->m_40 / 4;
@@ -381,7 +381,7 @@ int __cdecl hkCpuKdTreeBuildFastDistributedJob(ContextHandle jobQueue, ArgStruct
         (void)buf;
     }
     zero = jobQueue->ProcessCallback(arg, arg, result);
-    TraceBuffer* pTraceBuf2 = (TraceBuffer*)TlsGetValue(DAT_0126835c);
+    TraceBuffer* pTraceBuf2 = (TraceBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pTraceBuf2->m_pCurrent < pTraceBuf2->m_pRecordEnd)
     {
         TraceRecord* pTraceRec2 = pTraceBuf2->m_pCurrent;
@@ -394,13 +394,13 @@ int __cdecl hkCpuKdTreeBuildFastDistributedJob(ContextHandle jobQueue, ArgStruct
     return zero;
 }
 
-extern unsigned long DAT_0126835c;
-extern char str_010cc5c4;
-extern char str_010d3ea4;
-extern char str_010d3eb8;
-extern char str_01076f38;
+extern unsigned long g_pMonitorStream_0126835c;
+extern char str_LtIntegrate_010cc5c4;
+extern char str_StSolve;
+extern char str_StSolverExport;
+extern char str_Lt_01076f38;
 
-struct S00d947e0_Tls
+struct hkCpuSolveConstraintsJob_Tls
 {
     int unk00;
     char* unk04;
@@ -408,12 +408,12 @@ struct S00d947e0_Tls
     char* unk0C;
 };
 
-struct S00d947e0_Obj
+struct hkCpuSolveConstraintsJob_Class
 {
     char unk000;
 };
 
-struct S00d947e0_Info
+struct hkCpuSolveConstraintsJob_Info
 {
     int unk00;
     int unk04;
@@ -449,7 +449,7 @@ struct S00d947e0_Info
     int unk78;
 };
 
-struct S00d947e0_Data
+struct hkCpuSolveConstraintsJob_Data
 {
     int unk00;
     int unk04;
@@ -458,7 +458,7 @@ struct S00d947e0_Data
     short unk10;
     short unk12;
     int unk14;
-    S00d947e0_Info* unk18;
+    hkCpuSolveConstraintsJob_Info* unk18;
     int unk1c;
     int unk20;
     int unk24;
@@ -469,58 +469,58 @@ struct S00d947e0_Data
     int unk38;
 };
 
-enum S00d947e0_JobType
+enum hkCpuSolveConstraintsJob_JobType
 {
-    S00d947e0_JOB_DYNAMICS = 0
+    hkCpuSolveConstraintsJob_JOB_DYNAMICS = 0
 };
-enum S00d947e0_SpuType
+enum hkCpuSolveConstraintsJob_SpuType
 {
-    S00d947e0_SPU_DISABLED = 2
+    hkCpuSolveConstraintsJob_SPU_DISABLED = 2
 };
 
-template <class E, class S> struct S00d947e0_Enum
+template <class E, class S> struct hkCpuSolveConstraintsJob_Enum
 {
     S m_kStorage;
-    __forceinline S00d947e0_Enum(E e)
+    __forceinline hkCpuSolveConstraintsJob_Enum(E e)
     {
         m_kStorage = static_cast<S>(e);
     }
 };
 
-struct __declspec(align(16)) S00d947e0_Job
+struct __declspec(align(16)) hkCpuSolveConstraintsJob_Job
 {
     unsigned char m_subType;
-    S00d947e0_Enum<S00d947e0_JobType, unsigned char> m_eJobType;
-    S00d947e0_Enum<S00d947e0_SpuType, unsigned char> m_spuType;
+    hkCpuSolveConstraintsJob_Enum<hkCpuSolveConstraintsJob_JobType, unsigned char> m_eJobType;
+    hkCpuSolveConstraintsJob_Enum<hkCpuSolveConstraintsJob_SpuType, unsigned char> m_spuType;
     unsigned char m_03;
     unsigned short m_iElementCount;
     short m_iAffinity;
     int m_08;
     int m_0c;
 
-    __forceinline S00d947e0_Job(unsigned char subType, unsigned short size)
-        : m_subType(subType), m_eJobType(S00d947e0_JOB_DYNAMICS), m_spuType(S00d947e0_SPU_DISABLED), m_iElementCount(size),
+    __forceinline hkCpuSolveConstraintsJob_Job(unsigned char subType, unsigned short size)
+        : m_subType(subType), m_eJobType(hkCpuSolveConstraintsJob_JOB_DYNAMICS), m_spuType(hkCpuSolveConstraintsJob_SPU_DISABLED), m_iElementCount(size),
           m_iAffinity(-1)
     {}
 };
 
-struct S00d947e0_DynJob : S00d947e0_Job
+struct hkCpuSolveConstraintsJob_DynJob : hkCpuSolveConstraintsJob_Job
 {
     short m_10;
     short m_12;
     int m_14;
-    S00d947e0_Info* m_18;
+    hkCpuSolveConstraintsJob_Info* m_18;
     int m_1c;
 
-    __forceinline S00d947e0_DynJob(unsigned char subType, unsigned short size, const S00d947e0_Data& src)
-        : S00d947e0_Job(subType, size)
+    __forceinline hkCpuSolveConstraintsJob_DynJob(unsigned char subType, unsigned short size, const hkCpuSolveConstraintsJob_Data& src)
+        : hkCpuSolveConstraintsJob_Job(subType, size)
     {
         m_10 = src.unk10;
         m_14 = src.unk14;
     }
 };
 
-struct S00d947e0_Cmd : S00d947e0_DynJob
+struct hkCpuSolveConstraintsJob_Cmd : hkCpuSolveConstraintsJob_DynJob
 {
     int m_20;
     int m_24;
@@ -550,7 +550,7 @@ struct S00d947e0_Cmd : S00d947e0_DynJob
     int m_78;
     int m_7c;
 
-    __forceinline S00d947e0_Cmd(const S00d947e0_Data& src, S00d947e0_Info* info) : S00d947e0_DynJob(0xb, 0x40, src)
+    __forceinline hkCpuSolveConstraintsJob_Cmd(const hkCpuSolveConstraintsJob_Data& src, hkCpuSolveConstraintsJob_Info* info) : hkCpuSolveConstraintsJob_DynJob(0xb, 0x40, src)
     {
         m_18 = info;
         m_1c = src.unk1c;
@@ -562,13 +562,13 @@ struct S00d947e0_Cmd : S00d947e0_DynJob
     }
 };
 
-struct S00d947e0_Queue
+struct hkJobQueue_Queue
 {
-    void hkJobQueue_addJob(const S00d947e0_Job& job, int priority);
-    void ProcessCallback(S00d947e0_Data* oldJob, S00d947e0_Data* jobOut, int waitStatus);
+    void hkJobQueue_addJob(const hkCpuSolveConstraintsJob_Job& job, int priority);
+    void ProcessCallback(hkCpuSolveConstraintsJob_Data* oldJob, hkCpuSolveConstraintsJob_Data* jobOut, int waitStatus);
 };
 
-static __forceinline void S00d947e0_memClear16(int* p, int n)
+static __forceinline void hkCpuSolveConstraintsJob_memClear16(int* p, int n)
 {
     for (int i = 0; i < n; i++)
     {
@@ -583,22 +583,22 @@ static __forceinline void S00d947e0_memClear16(int* p, int n)
 void __cdecl hkSolveConstraints(void* a, int b, int c, int d);
 void __cdecl hkExportImpulsesAndRhs(void* a, int b, int c, int d);
 
-// Writes profiler records, clears a buffer, calls FUN_00d8d030, queues an S00d947e0_Cmd via a2->FUN_00d04b50, calls FUN_00df0680, then calls a2->ProcessCallback.
+// Writes profiler records, clears a buffer, calls hkSolveConstraints, queues an hkCpuSolveConstraintsJob_Cmd via a2->addJob, calls hkExportImpulsesAndRhs, then calls a2->ProcessCallback.
 // @fnv 0x00d947e0
-// src: HAVOK_LIB 0x00d947e0
+// src: XBOX_RETAIL_PDB 0x00d947e0
 // pdb: hkCpuSolveConstraintsJob | hkpCpuSolveConstraintsJobs.obj | retail, string-set bridge, high
 // pdb params: tl, jobQueue, jobInOut
 // pdb locals: zero, assertBuf, ostr, jobBuffer
-void __cdecl hkCpuSolveConstraintsJob(S00d947e0_Obj** tl, S00d947e0_Queue* jobQueue, S00d947e0_Data* jobInOut)
+void __cdecl hkCpuSolveConstraintsJob(hkCpuSolveConstraintsJob_Class** tl, hkJobQueue_Queue* jobQueue, hkCpuSolveConstraintsJob_Data* jobInOut)
 {
     volatile unsigned int tb;
 
-    S00d947e0_Tls* tls = (S00d947e0_Tls*)TlsGetValue(DAT_0126835c);
+    hkCpuSolveConstraintsJob_Tls* tls = (hkCpuSolveConstraintsJob_Tls*)TlsGetValue(g_pMonitorStream_0126835c);
     char* cur = tls->unk04;
     if (cur < tls->unk0C)
     {
-        *(char**)cur = &str_010cc5c4;
-        *(char**)(cur + 0xc) = &str_010d3ea4;
+        *(char**)cur = &str_LtIntegrate_010cc5c4;
+        *(char**)(cur + 0xc) = &str_StSolve;
         _ReadWriteBarrier();
         tb = (unsigned int)__rdtsc();
         *(unsigned int*)(cur + 4) = tb;
@@ -610,17 +610,17 @@ void __cdecl hkCpuSolveConstraintsJob(S00d947e0_Obj** tl, S00d947e0_Queue* jobQu
     int p2c = jobInOut->unk2c + base;
     int p30 = jobInOut->unk30 + base;
     unsigned int bytes = (jobInOut->unk38 * 4 + 15) & 0xfffffff0u;
-    S00d947e0_memClear16((int*)p30, bytes / 16);
+    hkCpuSolveConstraintsJob_memClear16((int*)p30, bytes / 16);
     hkSolveConstraints(&(*tl)->unk000 + 0x1e0, p2c, p28, p30);
 
-    S00d947e0_Info* info = jobInOut->unk18;
-    jobQueue->hkJobQueue_addJob(S00d947e0_Cmd(*jobInOut, info), 0);
+    hkCpuSolveConstraintsJob_Info* info = jobInOut->unk18;
+    jobQueue->hkJobQueue_addJob(hkCpuSolveConstraintsJob_Cmd(*jobInOut, info), 0);
 
-    tls = (S00d947e0_Tls*)TlsGetValue(DAT_0126835c);
+    tls = (hkCpuSolveConstraintsJob_Tls*)TlsGetValue(g_pMonitorStream_0126835c);
     cur = tls->unk04;
     if (cur < tls->unk0C)
     {
-        *(char**)cur = &str_010d3eb8;
+        *(char**)cur = &str_StSolverExport;
         _ReadWriteBarrier();
         tb = (unsigned int)__rdtsc();
         *(unsigned int*)(cur + 4) = tb;
@@ -629,11 +629,11 @@ void __cdecl hkCpuSolveConstraintsJob(S00d947e0_Obj** tl, S00d947e0_Queue* jobQu
 
     hkExportImpulsesAndRhs(&(*tl)->unk000 + 0x1e0, info->unk40, info->unk3c, info->unk30);
 
-    tls = (S00d947e0_Tls*)TlsGetValue(DAT_0126835c);
+    tls = (hkCpuSolveConstraintsJob_Tls*)TlsGetValue(g_pMonitorStream_0126835c);
     cur = tls->unk04;
     if (cur < tls->unk0C)
     {
-        *(char**)cur = &str_01076f38;
+        *(char**)cur = &str_Lt_01076f38;
         _ReadWriteBarrier();
         tb = (unsigned int)__rdtsc();
         *(unsigned int*)(cur + 4) = tb;

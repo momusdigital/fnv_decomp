@@ -10,21 +10,21 @@
 #include "../../include/NiPointer.h"
 #include "../../include/NiTMallocInterface.h"
 #include "../../include/Setting.h"
-// NiNodeHolder_blk_004e0000_od: local type (was include/NiNodeHolder.h, which had no evidence of one real class); its methods are 0x00559450 NiPointer<PathingSolution>::operator->, 0x0066b0d0 NiPointer<PathingSolution>::operator=
+// ImageSpaceManager_NiNodeHolder_blk_od: local type (was include/NiNodeHolder.h, which had no evidence of one real class); its methods are 0x00559450 NiPointer<PathingSolution>::operator->, 0x0066b0d0 NiPointer<PathingSolution>::operator=
 #include "../../include/NiRefObject.h"
 
 class NiNode;
 class CleanupObject;
 
-class NiNodeHolder_blk_004e0000_od
+class ImageSpaceManager_NiNodeHolder_blk_od
 {
 public:
     NiRefObject* value;
 
-    NiNodeHolder_blk_004e0000_od(NiRefObject* p);
-    ~NiNodeHolder_blk_004e0000_od();
+    ImageSpaceManager_NiNodeHolder_blk_od(NiRefObject* p);
+    ~ImageSpaceManager_NiNodeHolder_blk_od();
     operator NiNode*() const;
-    void FUN_0066b0d0(CleanupObject* object);
+    void Reset_Class_0066b0d0(CleanupObject* object);
     CleanupObject* Modelloader_GetReferencedThis();
 };
 #include "../../include/NiAVObject.h"
@@ -89,61 +89,61 @@ double MinOrEq(float afValue, double b)
     return result;
 }
 
-struct FUN_004e2100_Class
+struct SetByteAtOffset166_Class
 {
     void SetByteAtOffset166(int value);
 };
 
 // @fnv 0x004e2100
-void FUN_004e2100_Class::SetByteAtOffset166(int value)
+void SetByteAtOffset166_Class::SetByteAtOffset166(int value)
 {
     ((unsigned char*)this)[0x166] = (unsigned char)value;
 }
 
 
 
-struct FUN_004e3280_shell
+struct BGSPlaceableWater_View
 {
     BGSPlaceableWater* p;
     void BGSPlaceableWater_GetRefractionEnabled();
 };
 
 // @fnv 0x004e3280
-// src: COMMUNITY 0x004e3280
+// src: XBOX_DEBUG_PDB 0x004e3280
 // pdb: BGSPlaceableWater::GetRefractionEnabled | TESWater.obj | debug, upstream name already matches, high
-void FUN_004e3280_shell::BGSPlaceableWater_GetRefractionEnabled()
+void BGSPlaceableWater_View::BGSPlaceableWater_GetRefractionEnabled()
 {
     reinterpret_cast<BGSPlaceableWater*>(this)->IsFlagSet(0x200);
 }
 
-namespace fnv_004e3300 {
+namespace fnv_GetSilhouetteReflections {
 
 
-struct FUN_004e3300_shell : BGSPlaceableWater
+struct GetSilhouetteReflections_Class : BGSPlaceableWater
 {
     void BGSPlaceableWater_GetSilhouetteReflections();
 };
 
 // @fnv 0x004e3300
-// src: COMMUNITY 0x004e3300
+// src: XBOX_DEBUG_PDB 0x004e3300
 // pdb: BGSPlaceableWater::GetSilhouetteReflections | TESWater.obj | debug, upstream name already matches, high
-void FUN_004e3300_shell::BGSPlaceableWater_GetSilhouetteReflections()
+void GetSilhouetteReflections_Class::BGSPlaceableWater_GetSilhouetteReflections()
 {
     IsFlagSet(0x40000);
 }
-}  // namespace fnv_004e3300
+}  // namespace fnv_GetSilhouetteReflections
 
 void ClearField();
 
-struct FUN_004e3c00_Class
+struct BSShaderProperty
 {
     void BSShaderProperty_ClearRenderPasses();
 };
 
 // @fnv 0x004e3c00
-// src: COMMUNITY 0x004e3c00
+// src: XBOX_DEBUG_PDB 0x004e3c00
 // pdb: BSShaderProperty::ClearRenderPasses | TESWater.obj | debug, upstream name already matches, high
-void FUN_004e3c00_Class::BSShaderProperty_ClearRenderPasses()
+void BSShaderProperty::BSShaderProperty_ClearRenderPasses()
 {
     if (*reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x3c))
     {
@@ -152,13 +152,13 @@ void FUN_004e3c00_Class::BSShaderProperty_ClearRenderPasses()
     }
 }
 
-struct FUN_004e3c20_class
+struct ClearField_Class
 {
     void ClearField();
 };
 
 // @fnv 0x004e3c20
-void FUN_004e3c20_class::ClearField()
+void ClearField_Class::ClearField()
 {
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x10) = 0;
 }
@@ -167,7 +167,7 @@ void FUN_004e3c20_class::ClearField()
 
 
 // @fnv 0x004e3c50
-// src: COMMUNITY 0x004e3c50
+// src: XBOX_DEBUG_PDB 0x004e3c50
 // pdb: BGSPlaceableWater::GetReflectionEnabled | TESWater.obj | debug, upstream name already matches, high
 bool BGSPlaceableWater::GetReflectionEnabled()
 {
@@ -175,12 +175,12 @@ bool BGSPlaceableWater::GetReflectionEnabled()
 }
 
 
-namespace fnv_004e3c70 {
+namespace fnv_BGSPlaceableWater_GetUnderwaterFog {
 
 
 
 
-struct FUN_004e3c70_shell : BGSPlaceableWater
+struct BGSPlaceableWater_GetUnderwaterFog_Class : BGSPlaceableWater
 {
     bool BGSPlaceableWater_GetUnderwaterFog();
 };
@@ -188,11 +188,11 @@ struct FUN_004e3c70_shell : BGSPlaceableWater
 // @fnv 0x004e3c70
 // src: COMMUNITY 0x004e3c70
 // pdb: BGSPlaceableWater::IsUnderwaterFoggingPassEnabled | TESWater.obj | debug, object-file run extension, low
-bool FUN_004e3c70_shell::BGSPlaceableWater_GetUnderwaterFog()
+bool BGSPlaceableWater_GetUnderwaterFog_Class::BGSPlaceableWater_GetUnderwaterFog()
 {
     return !IsFlagSet(0x80000000);
 }
-}  // namespace fnv_004e3c70
+}  // namespace fnv_BGSPlaceableWater_GetUnderwaterFog
 
 
 
@@ -204,174 +204,175 @@ void BGSPlaceableWater::GetObjectTexCoordsEnabled()
 }
 
 
-struct FUN_004e3cc0_Class
+struct Explosion
 {
     float GetFloatAtOffset9C();
 };
 
 // @fnv 0x004e3cc0
+// src: XBOX_DEBUG_PDB 0x004e3cc0
 // pdb: Explosion::GetExplosionBase | Explosion.obj | debug, call graph (shared callers), medium
-float FUN_004e3cc0_Class::GetFloatAtOffset9C()
+float Explosion::GetFloatAtOffset9C()
 {
     return *(float*)((char*)this + 0x9c);
 }
 
-struct FUN_004e3ce0_class
+struct TESWaterForm_GetFogScale_Class
 {
     float TESWaterForm_GetFogScale() const;
 };
 
 // @fnv 0x004e3ce0
 // src: COMMUNITY 0x004e3ce0
-float FUN_004e3ce0_class::TESWaterForm_GetFogScale() const
+float TESWaterForm_GetFogScale_Class::TESWaterForm_GetFogScale() const
 {
     return *(const float*)((const char*)this + 0x108);
 }
 
-struct FUN_004e3d20_class
+struct GetFloatAtOffset128_Class
 {
     float GetFloatAtOffset128();
 };
 
 // @fnv 0x004e3d20
-float FUN_004e3d20_class::GetFloatAtOffset128()
+float GetFloatAtOffset128_Class::GetFloatAtOffset128()
 {
     return *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x128);
 }
 
-struct FUN_004e3d40_Class
+struct GetFloatAtOffset12C_Class
 {
     float __thiscall GetFloatAtOffset12C();
 };
 
 // @fnv 0x004e3d40
-float __thiscall FUN_004e3d40_Class::GetFloatAtOffset12C()
+float __thiscall GetFloatAtOffset12C_Class::GetFloatAtOffset12C()
 {
     return *(float*)((char*)this + 0x12c);
 }
 
-float FUN_004e44d0(float);
+float SinFloat(float);
 
 // @fnv 0x004e44b0
 // src: XBOX_PDB 0x004e44b0
-float sin_004e44b0(float value)
+float PFSin(float value)
 {
-    return FUN_004e44d0(value);
+    return SinFloat(value);
 }
 
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011c7ac4;
+extern ConstructBoolSetting_GlobalObject bUseWaterDisplacements;
 // @fnv 0x004e89e0
-// src: COMMUNITY 0x004e89e0
+// src: XBOX_DEBUG_PDB 0x004e89e0
 // pdb: TESWaterSystem::GetUseWaterDisplacements | TESWater.obj | debug, object-file gap fill, medium
 unsigned char Water_bUseWaterDisplacements_Get()
 {
-    return *g_011c7ac4.Bool();
+    return *bUseWaterDisplacements.Bool();
 }
 
 
-extern NiPointer<NiNode> g_011d86bc;
+extern NiPointer<NiNode> g_spTerrainTreeNode;
 struct Flt
 {
     operator unsigned int();
 };
-struct FUN_004ea9e0_Class
+struct BGSTerrainManager_View
 {
     NiNode* __thiscall BGSTerrainManager_GetTreeNode();
 };
 // @fnv 0x004ea9e0
-// src: COMMUNITY 0x004ea9e0
+// src: XBOX_DEBUG_PDB 0x004ea9e0
 // pdb: BGSTerrainManager::GetTreeNode | TESWater.obj | debug, upstream name already matches, high
-NiNode* __thiscall FUN_004ea9e0_Class::BGSTerrainManager_GetTreeNode()
+NiNode* __thiscall BGSTerrainManager_View::BGSTerrainManager_GetTreeNode()
 {
-    return (NiNode*)((Flt*)&g_011d86bc)->operator unsigned int();
+    return (NiNode*)((Flt*)&g_spTerrainTreeNode)->operator unsigned int();
 }
 
-extern "C" void* DAT_010231f4;
-struct FUN_004ed7a0_class
+extern "C" void* _NiTPointerMap_PAVTESObjectREFR_vtable;
+struct ConstructReferenceMap_Class_004ed7a0
 {
     void* m_ptr;
-    void __thiscall FUN_004ed960(void* a);
-    void* __thiscall InitializeFields_004ed7a0(void* a);
+    void __thiscall Init_Class(void* a);
+    void* __thiscall ConstructReferenceMap(void* a);
 };
-// Calls FUN_004ed960(a), sets m_ptr to &DAT_010231f4, and returns this.
+// Calls Init_Class(a), sets m_ptr to &_NiTPointerMap_PAVTESObjectREFR_vtable, and returns this.
 // @fnv 0x004ed7a0
-// src: GUESS 0x004ed7a0 (confidence: low)
+// src: GUESS 0x004ed7a0 (confidence: medium)
 // pdb: NiTPointerMap<TESObjectREFR *,TESObjectREFR *>::NiTPointerMap<TESObjectREFR *,TESObjectREFR *> | TESWater.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
-void* __thiscall FUN_004ed7a0_class::InitializeFields_004ed7a0(void* apArg)
+void* __thiscall ConstructReferenceMap_Class_004ed7a0::ConstructReferenceMap(void* apArg)
 {
-    FUN_004ed960(apArg);
-    m_ptr = &DAT_010231f4;
+    Init_Class(apArg);
+    m_ptr = &_NiTPointerMap_PAVTESObjectREFR_vtable;
     return this;
 }
 
-extern int DAT_01023214;
+extern int _NiTPointerMap_PAVTESWaterForm_vtable;
 
-struct FUN_004ed7d0_class
+struct ConstructWaterFormMap_Class_004ed7d0
 {
     int* p;
     void NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool_NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool(int a);
-    FUN_004ed7d0_class* UpdateState_004ed7d0(int a);
+    ConstructWaterFormMap_Class_004ed7d0* ConstructWaterFormMap(int a);
 };
 
-// Calls FUN_004eda60 with a, sets p to point at DAT_01023214, and returns this.
+// Calls NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool_NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool with a, sets p to point at _NiTPointerMap_PAVTESWaterForm_vtable, and returns this.
 // @fnv 0x004ed7d0
-// src: GUESS 0x004ed7d0 (confidence: low)
+// src: GUESS 0x004ed7d0 (confidence: medium)
 // pdb: NiTPointerMap<TESWaterForm *,bool>::NiTPointerMap<TESWaterForm *,bool> | TESWater.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
-FUN_004ed7d0_class* FUN_004ed7d0_class::UpdateState_004ed7d0(int a)
+ConstructWaterFormMap_Class_004ed7d0* ConstructWaterFormMap_Class_004ed7d0::ConstructWaterFormMap(int a)
 {
     NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool_NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool(a);
-    p = &DAT_01023214;
+    p = &_NiTPointerMap_PAVTESWaterForm_vtable;
     return this;
 }
 
 extern "C" void __cdecl NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData_NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData(int);
-extern int DAT_01023234;
+extern int _NiTPointerMap_PAVTESObjectREFR_vtable_01023234;
 
-struct FUN_004ed800Class
+struct ConstructWadingWaterMap_Class_004ed800
 {
     int* p;
     void __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData_NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData(int arg);
-    FUN_004ed800Class* __thiscall InitializeFields_004ed800(int arg);
+    ConstructWadingWaterMap_Class_004ed800* __thiscall ConstructWadingWaterMap(int arg);
 };
 
-// Calls FUN_004edb60 with arg, sets p to point at DAT_01023234, and returns this.
+// Calls NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData_NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData with arg, sets p to point at _NiTPointerMap_PAVTESObjectREFR_vtable_01023234, and returns this.
 // @fnv 0x004ed800
-// src: GUESS 0x004ed800 (confidence: low)
+// src: GUESS 0x004ed800 (confidence: medium)
 // pdb: NiTPointerMap<TESObjectREFR *,WadingWaterData *>::NiTPointerMap<TESObjectREFR *,WadingWaterData *> | TESWater.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
-FUN_004ed800Class* __thiscall FUN_004ed800Class::InitializeFields_004ed800(int aiValue)
+ConstructWadingWaterMap_Class_004ed800* __thiscall ConstructWadingWaterMap_Class_004ed800::ConstructWadingWaterMap(int aiValue)
 {
     this->NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData_NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData(aiValue);
-    p = &DAT_01023234;
+    p = &_NiTPointerMap_PAVTESObjectREFR_vtable_01023234;
     return this;
 }
 
-struct FUN_0043ba10_shell
+struct AssignInternedString_Class
 {
-    FUN_0043ba10_shell* AssignInternedString(FUN_0043ba10_shell*);
+    AssignInternedString_Class* AssignInternedString(AssignInternedString_Class*);
 };
 
-struct FUN_004eeae0_shell
+struct SetMode_Class
 {
-    void ForwardCall_004eeae0(int arg);
+    void SetMode(int arg);
 };
 
 // @fnv 0x004eeae0
 // src: GUESS 0x004eeae0 (confidence: low)
 // pdb: NiControllerSequence::SetAccumRootName | BSAnimGroupSequence.obj | debug, object-file run extension, low
 // pdb params: kAccumRootName
-void FUN_004eeae0_shell::ForwardCall_004eeae0(int arg)
+void SetMode_Class::SetMode(int arg)
 {
-    ((FUN_0043ba10_shell*)((char*)this + 0x5c))->AssignInternedString((FUN_0043ba10_shell*)arg);
+    ((AssignInternedString_Class*)((char*)this + 0x5c))->AssignInternedString((AssignInternedString_Class*)arg);
 }
 
-struct FUN_00456630_helper
+struct NiAVObject_helper
 {
     bool NiAVObject_GetBit(unsigned int);
 };
@@ -379,33 +380,33 @@ struct FUN_00456630_helper
 
 
 // @fnv 0x004f0140
-// src: XBOX_PDB 0x004f0140
+// src: XBOX_DEBUG_PDB 0x004f0140
 // pdb: NiAVObject::GetSelectiveUpdate | BSBipNode.obj | debug, upstream name already matches, high
 bool NiAVObject::GetSelectiveUpdate()
 {
-    return ((FUN_00456630_helper*)this)->NiAVObject_GetBit(2);
+    return ((NiAVObject_helper*)this)->NiAVObject_GetBit(2);
 }
 
-struct FUN_004f0360_class
+struct HasFlag_Class
 {
     bool HasFlag(unsigned short mask);
 };
 // @fnv 0x004f0360
-bool FUN_004f0360_class::HasFlag(unsigned short mask)
+bool HasFlag_Class::HasFlag(unsigned short mask)
 {
     return (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 8) & mask) != 0;
 }
 
-struct FUN_004f05a0_Class
+struct NiTimeController_View
 {
     void HasFlag(int);
     void NiTimeController_GetActive();
 };
 
 // @fnv 0x004f05a0
-// src: XBOX_PDB 0x004f05a0
+// src: XBOX_DEBUG_PDB 0x004f05a0
 // pdb: NiTimeController::GetActive | BSBipNode.obj | debug, upstream name already matches, high
-void FUN_004f05a0_Class::NiTimeController_GetActive()
+void NiTimeController_View::NiTimeController_GetActive()
 {
     HasFlag(8);
 }
@@ -418,7 +419,7 @@ struct TaskQueueInterface
 };
 
 // @fnv 0x004f2620
-// src: COMMUNITY 0x004f2620
+// src: XBOX_DEBUG_PDB 0x004f2620
 // pdb: NiAVObject::SetRelevantImposter | TESRegionDataImposter.obj | debug, upstream name already matches, high
 // pdb params: abRelevant
 void TaskQueueInterface::NiAVObject_SetRelevantImposter(bool abRelevant)
@@ -426,42 +427,42 @@ void TaskQueueInterface::NiAVObject_SetRelevantImposter(bool abRelevant)
     SetTaskFlagDWord(abRelevant, 0x10000000);
 }
 
-struct FUN_004f2770_Class
+struct PlayerCharacter_GetAllOccupiedRegions_Class
 {
     void* PlayerCharacter_GetAllOccupiedRegions();
 };
 
 // @fnv 0x004f2770
 // src: COMMUNITY 0x004f2770
-void* FUN_004f2770_Class::PlayerCharacter_GetAllOccupiedRegions()
+void* PlayerCharacter_GetAllOccupiedRegions_Class::PlayerCharacter_GetAllOccupiedRegions()
 {
     return reinterpret_cast<char*>(this) + 0x764;
 }
 
-struct GlobalObject_00633c90;
-extern GlobalObject_00633c90 g_011c7ef8;
-extern GlobalObject_00633c90 g_011c7f0c;
+struct Init_GlobalObject_00633c90;
+extern Init_GlobalObject_00633c90 g_spWaterGlobalObject;
+extern Init_GlobalObject_00633c90 g_spDefaultFullMaskTextureProp;
 
 
 // @fnv 0x004f3310
 void __cdecl ClearGlobalObjects()
 {
-    *(GO*)&g_011c7f0c = 0;
-    *(GO*)&g_011c7ef8 = 0;
+    *(GO*)&g_spDefaultFullMaskTextureProp = 0;
+    *(GO*)&g_spWaterGlobalObject = 0;
 }
 
-struct FUN_004f3660_class
+struct ConstructEmptyRegionDataList_Class
 {
     const char* p;
     int v;
-    FUN_004f3660_class* InitializeFields_004f3660();
+    ConstructEmptyRegionDataList_Class* ConstructEmptyRegionDataList();
 };
 
 // Sets the object's p field to "p`r" and v to 0, then returns this.
 // @fnv 0x004f3660
 // src: GUESS 0x004f3660 (confidence: low)
 // pdb: BSSimpleList<TESRegionData *>::~BSSimpleList<TESRegionData *> | TESRegionDataList.obj | debug, object-file run extension, low
-FUN_004f3660_class* FUN_004f3660_class::InitializeFields_004f3660()
+ConstructEmptyRegionDataList_Class* ConstructEmptyRegionDataList_Class::ConstructEmptyRegionDataList()
 {
     p = "p`r";
     v = 0;
@@ -481,56 +482,57 @@ unsigned int S7010::GetLengthPlusOne()
     return Length() + 1;
 }
 
-struct FUN_004f6fc0_shell
+struct TESRegionPoint_Class
 {
     void TESRegionPoint_TESRegionPoint();
-    FUN_004f6fc0_shell* ProcessAndReturnValue_004f87e0();
+    TESRegionPoint_Class* ConstructRegionPoint();
 };
 
 // @fnv 0x004f87e0
 // src: GUESS 0x004f87e0 (confidence: low)
 // pdb: TESRegionPointList::ScaleResult::ScaleResult | TESRegionPointList.obj | debug, object-file run extension, low
-FUN_004f6fc0_shell* FUN_004f6fc0_shell::ProcessAndReturnValue_004f87e0()
+TESRegionPoint_Class* TESRegionPoint_Class::ConstructRegionPoint()
 {
     TESRegionPoint_TESRegionPoint();
     return this;
 }
 
-struct FUN_004f8a60_class
+struct SettingCollection_Setting
 {
     void __thiscall SettingCollection_SetIniPath(int);
     void __thiscall SetField108(int);
 };
 
-// Calls FUN_004f8ac0(0) and stores a at offset 0x108 of this object.
+// Calls SettingCollection_SetIniPath(0) and stores a at offset 0x108 of this object.
 // @fnv 0x004f8a60
+// src: XBOX_DEBUG_PDB 0x004f8a60
 // pdb: SettingCollection<Setting>::SetFileHandle | XGameSetting.obj | debug, object-file gap fill, medium
 // pdb params: apHandle
-void __thiscall FUN_004f8a60_class::SetField108(int aiValue)
+void __thiscall SettingCollection_Setting::SetField108(int aiValue)
 {
     SettingCollection_SetIniPath(0);
     *(int*)((char*)this + 0x108) = aiValue;
 }
 
 
-struct FUN_004f8a90_Class
+struct SettingCollectionMap_Setting
 {
     void SettingCollectionMap_Setting_Get(unsigned int apID, unsigned int& arpGS);
 };
 
 // Looks up the value for key in the DummyPointerMap at offset 0x10c of this object and writes it to value.
 // @fnv 0x004f8a90
-// src: XBOX_PDB 0x004f8a90
+// src: XBOX_DEBUG_PDB 0x004f8a90
 // pdb: SettingCollectionMap<Setting>::Get | XGameSetting.obj | debug, call graph, high
 // pdb params: apID, arpGS
-void FUN_004f8a90_Class::SettingCollectionMap_Setting_Get(unsigned int apID, unsigned int& arpGS)
+void SettingCollectionMap_Setting::SettingCollectionMap_Setting_Get(unsigned int apID, unsigned int& arpGS)
 {
     ((DummyPointerMap*)((char*)this + 0x10c))->GetAt(apID, arpGS);
 }
 
 
 
-struct FUN_004f9ef0_shell
+struct BGSDebrisData
 {
     int m0;
     int m1;
@@ -539,19 +541,20 @@ struct FUN_004f9ef0_shell
 };
 
 // @fnv 0x004f9ef0
+// src: XBOX_DEBUG_PDB 0x004f9ef0
 // pdb: BGSDebrisData::~BGSDebrisData | BGSDebris.obj | debug, object-file gap fill, medium
-void FUN_004f9ef0_shell::CallInnerMethod()
+void BGSDebrisData::CallInnerMethod()
 {
     m2.FileEntryList::~FileEntryList();
 }
 
-struct FUN_004fb970_class
+struct GetByteAtOffsetD9_Class
 {
     unsigned char GetByteAtOffsetD9() const;
 };
 
 // @fnv 0x004fb970
-unsigned char FUN_004fb970_class::GetByteAtOffsetD9() const
+unsigned char GetByteAtOffsetD9_Class::GetByteAtOffsetD9() const
 {
     return ((const unsigned char*)this)[0xd9];
 }
@@ -564,14 +567,14 @@ EffectSetting* __thiscall MagicProjectile::GetAVEffect()
     return *(EffectSetting**)((char*)this + 0xa0);
 }
 
-struct FUN_004fd4f0_Class
+struct BGSProjectile_GetMotionType_Class
 {
     int __thiscall BGSProjectile_GetMotionType();
 };
 
 // @fnv 0x004fd4f0
 // src: XBOX_PDB 0x004fd4f0
-int __thiscall FUN_004fd4f0_Class::BGSProjectile_GetMotionType()
+int __thiscall BGSProjectile_GetMotionType_Class::BGSProjectile_GetMotionType()
 {
     return *(int*)((char*)this + 0x60) & 0x1f0000;
 }
@@ -579,7 +582,7 @@ int __thiscall FUN_004fd4f0_Class::BGSProjectile_GetMotionType()
 
 
 // @fnv 0x004fdf20
-// src: COMMUNITY 0x004fdf20
+// src: XBOX_DEBUG_PDB 0x004fdf20
 // pdb: BGSProjectile::GetCanTurnOff | BGSProjectile.obj | debug, upstream name already matches, high
 bool BGSProjectile::GetCanTurnOff() const
 {
@@ -590,7 +593,7 @@ bool BGSProjectile::GetCanTurnOff() const
 
 
 // @fnv 0x004fdf40
-// src: COMMUNITY 0x004fdf40
+// src: XBOX_DEBUG_PDB 0x004fdf40
 // pdb: BGSProjectile::GetCanPickup | BGSProjectile.obj | debug, upstream name already matches, high
 bool BGSProjectile::GetCanPickup()
 {
@@ -598,17 +601,17 @@ bool BGSProjectile::GetCanPickup()
 }
 
 
-struct FUN_004ffa60_class
+struct BSSimpleList_float_BSSimpleList_float_Class
 {
     float f;
     int i;
-    FUN_004ffa60_class* BSSimpleList_float_BSSimpleList_float(const FUN_004ffa60_class* src);
+    BSSimpleList_float_BSSimpleList_float_Class* BSSimpleList_float_BSSimpleList_float(const BSSimpleList_float_BSSimpleList_float_Class* src);
 };
 
 // Copies the float field from src into this object and resets the int field to zero, then returns this.
 // @fnv 0x004ffa60
 // src: COMMUNITY 0x004ffa60
-FUN_004ffa60_class* FUN_004ffa60_class::BSSimpleList_float_BSSimpleList_float(const FUN_004ffa60_class* apSource)
+BSSimpleList_float_BSSimpleList_float_Class* BSSimpleList_float_BSSimpleList_float_Class::BSSimpleList_float_BSSimpleList_float(const BSSimpleList_float_BSSimpleList_float_Class* apSource)
 {
     f = apSource->f;
     i = 0;
@@ -616,62 +619,65 @@ FUN_004ffa60_class* FUN_004ffa60_class::BSSimpleList_float_BSSimpleList_float(co
 }
 
 extern "C" void __cdecl Deallocate(void*);
-struct FUN_004ed830_Class
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_TESObjectREFR
 {
-    void* __thiscall FUN_004ed830(unsigned int flags);
-    void __thiscall FUN_004ed9d0();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall DestroyDerivedPointerList_Class();
 };
-// Calls FUN_004ed9d0, then frees this with Deallocate when flags has bit 0 set, and returns this.
+// Calls DestroyDerivedPointerList_Class, then frees this with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x004ed830
+// src: EXE 0x004ed830
 // pdb: NiTPointerMap<TESObjectREFR *,TESObjectREFR *>::`scalar deleting destructor' | TESWater.obj | retail, vtable slot, high
-void* __thiscall FUN_004ed830_Class::FUN_004ed830(unsigned int flags)
+void* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_TESObjectREFR::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004ed9d0();
+    DestroyDerivedPointerList_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 void __cdecl Deallocate(void* p);
-struct FUN_004edad0_shell
+struct DestroyPointerList_Class_004edad0
 {
-    void __thiscall FUN_004edad0();
+    void __thiscall DestroyPointerList_Class();
 };
-struct FUN_004ed860_class
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool
 {
-    void* __thiscall FUN_004ed860(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_004edad0 on this, deallocates this when flags has bit 1 set, and returns this.
+// Calls DestroyPointerList_Class on this, deallocates this when flags has bit 1 set, and returns this.
 // @fnv 0x004ed860
+// src: EXE 0x004ed860
 // pdb: NiTPointerMap<TESWaterForm *,bool>::`scalar deleting destructor' | TESWater.obj | retail, vtable slot, high
-void* __thiscall FUN_004ed860_class::FUN_004ed860(unsigned int flags)
+void* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESWaterForm_bool::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_004edad0_shell*)this)->FUN_004edad0();
+    ((DestroyPointerList_Class_004edad0*)this)->DestroyPointerList_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
 void __cdecl Deallocate(void* p);
-struct FUN_004ed890_Class
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData
 {
-    void __thiscall FUN_004edbd0();
-    void* __thiscall FUN_004ed890(unsigned int flags);
+    void __thiscall DestroyClearAndFreeMap_Class();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_004edbd0, frees this via Deallocate when flags has bit 1 set, and returns this.
+// Calls DestroyClearAndFreeMap_Class, frees this via Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x004ed890
+// src: EXE 0x004ed890
 // pdb: NiTPointerMap<TESObjectREFR *,WadingWaterData *>::`scalar deleting destructor' | TESWater.obj | retail, vtable slot, high
-void* __thiscall FUN_004ed890_Class::FUN_004ed890(unsigned int flags)
+void* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_WadingWaterData::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004edbd0();
+    DestroyClearAndFreeMap_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-extern unsigned int DAT_011c7870;
+extern unsigned int g_uiPendingSleepTime;
 void __cdecl BSSleep(unsigned long);
-// If DAT_011c7870 is nonzero, clamps it to 0x14, passes it to FUN_0040fca0, then resets DAT_011c7870 to 0.
+// If g_uiPendingSleepTime is nonzero, clamps it to 0x14, passes it to BSSleep, then resets g_uiPendingSleepTime to 0.
 // @fnv 0x004e1610
 // src: COMMUNITY 0x004e1610
 // pdb: BSSimpleArray<NiPoint2,1024>::Add | TESWater.obj | retail, object-file run extension, low
@@ -679,14 +685,14 @@ void __cdecl BSSleep(unsigned long);
 // pdb locals: iindex
 void SleepManager_RunSleep()
 {
-    if (DAT_011c7870 != 0)
+    if (g_uiPendingSleepTime != 0)
     {
-        if (DAT_011c7870 > 0x14)
+        if (g_uiPendingSleepTime > 0x14)
         {
-            DAT_011c7870 = 0x14;
+            g_uiPendingSleepTime = 0x14;
         }
-        BSSleep(DAT_011c7870);
-        DAT_011c7870 = 0;
+        BSSleep(g_uiPendingSleepTime);
+        g_uiPendingSleepTime = 0;
     }
 }
 
@@ -703,81 +709,81 @@ double MaxOrEq(float afValue, double b)
     return r;
 }
 
-extern unsigned char DAT_011ad7b4;
+extern unsigned char g_bFadeNodeFadingEnabled;
 
 // @fnv 0x004e20b0
 // src: COMMUNITY 0x004e20b0
 void BSFadeNode_SetFadeEnabled(unsigned char value)
 {
-    DAT_011ad7b4 = value;
+    g_bFadeNodeFadingEnabled = value;
 }
 
-extern unsigned char DAT_011f91c4;
+extern unsigned char g_ucCurrentSceneGraphIndex;
 // @fnv 0x004e20f0
 // src: COMMUNITY 0x004e20f0
 void BSShaderManager_SetCurrentSceneGraph(unsigned char value)
 {
-    DAT_011f91c4 = value;
+    g_ucCurrentSceneGraphIndex = value;
 }
 
-struct GlobalObject_00633c90;
-extern GlobalObject_00633c90 g_011c7c28;
+struct Init_GlobalObject_00633c90;
+extern Init_GlobalObject_00633c90 g_spWaterRootNode;
 
 // @fnv 0x004e7ff0
-// src: XBOX_PDB 0x004e7ff0
+// src: XBOX_DEBUG_PDB 0x004e7ff0
 // pdb: TESWaterSystem::GetWaterRoot | TESWater.obj | debug, upstream name already matches, high
 unsigned int TESWaterSystem_GetWaterRoot()
 {
-    return ((Flt*)&g_011c7c28)->operator unsigned int();
+    return ((Flt*)&g_spWaterRootNode)->operator unsigned int();
 }
 
-namespace fnv_004e8000 {
+namespace fnv_ClearWaterRoot {
 struct IdleCleanup { void NiNode_RemoveAllChildren(); };
 
 
-extern GlobalObject_00633c90 g_011c7c28;
+extern Init_GlobalObject_00633c90 g_spWaterRootNode;
 
-// If the global object holds a non-null pointer, calls FUN_004def90 on it, then assigns 0 to the global object.
+// If the global object holds a non-null pointer, calls RemoveAllChildren on it, then assigns 0 to the global object.
 // @fnv 0x004e8000
-// src: COMMUNITY 0x004e8000
+// src: XBOX_RETAIL_PDB 0x004e8000
 // pdb: TESWaterSystem::ClearWaterRoot | TESWater.obj | retail, upstream name already matches, high
 void TESWaterSystem_ClearWaterRoot()
 {
-    if (reinterpret_cast<Flt*>(&g_011c7c28)->operator unsigned int())
-        reinterpret_cast<IdleCleanup*>(reinterpret_cast<Flt*>(&g_011c7c28)->operator unsigned int())->NiNode_RemoveAllChildren();
-    reinterpret_cast<GO*>(&g_011c7c28)->operator=(0);
+    if (reinterpret_cast<Flt*>(&g_spWaterRootNode)->operator unsigned int())
+        reinterpret_cast<IdleCleanup*>(reinterpret_cast<Flt*>(&g_spWaterRootNode)->operator unsigned int())->NiNode_RemoveAllChildren();
+    reinterpret_cast<GO*>(&g_spWaterRootNode)->operator=(0);
 }
-}  // namespace fnv_004e8000
+}  // namespace fnv_ClearWaterRoot
 
-struct FUN_004e8910_Class
+struct Subtract_Class
 {
     float f0;
     float f4;
-    FUN_004e8910_Class* __thiscall Subtract(FUN_004e8910_Class* other);
+    Subtract_Class* __thiscall Subtract(Subtract_Class* other);
 };
 // Subtracts the other object's f0 and f4 from this object's f0 and f4 and returns this.
 // @fnv 0x004e8910
-FUN_004e8910_Class* __thiscall FUN_004e8910_Class::Subtract(FUN_004e8910_Class* other)
+Subtract_Class* __thiscall Subtract_Class::Subtract(Subtract_Class* other)
 {
     f0 -= other->f0;
     f4 -= other->f4;
     return this;
 }
 
-struct FUN_004f0110_Data
+struct bhkBlendCollisionObjectAddRotation_SetAdditionalRotation_Data
 {
     int v[9];
 };
-struct FUN_004f0110_Holder
+struct bhkBlendCollisionObjectAddRotation_SetAdditionalRotation_Holder
 {
     char pad[0x2c];
-    FUN_004f0110_Data d;
-    void __thiscall bhkBlendCollisionObjectAddRotation_SetAdditionalRotation(FUN_004f0110_Data* src);
+    bhkBlendCollisionObjectAddRotation_SetAdditionalRotation_Data d;
+    void __thiscall bhkBlendCollisionObjectAddRotation_SetAdditionalRotation(bhkBlendCollisionObjectAddRotation_SetAdditionalRotation_Data* src);
 };
 // Copies the nine-int data block pointed to by src into the holder's d field.
 // @fnv 0x004f0110
 // src: XBOX_PDB 0x004f0110
-void __thiscall FUN_004f0110_Holder::bhkBlendCollisionObjectAddRotation_SetAdditionalRotation(FUN_004f0110_Data* pSource)
+void __thiscall bhkBlendCollisionObjectAddRotation_SetAdditionalRotation_Holder::bhkBlendCollisionObjectAddRotation_SetAdditionalRotation(bhkBlendCollisionObjectAddRotation_SetAdditionalRotation_Data* pSource)
 {
     d = *pSource;
 }
@@ -787,103 +793,106 @@ struct Modifier
 {
     float GetValue();
 };
-extern float DAT_01023900;
-struct FUN_004f02e0_This
+extern float kFloat_3p40282e38_01023900;
+struct NiQuatTransform_View
 {
     unsigned char _pad[12];
     Modifier mod;
     bool NiQuatTransform_IsRotateValid();
 };
-// Returns true when the modifier's value differs from the negated DAT_01023900 constant.
+// Returns true when the modifier's value differs from the negated kFloat_3p40282e38_01023900 constant.
 // @fnv 0x004f02e0
-// src: COMMUNITY 0x004f02e0
+// src: XBOX_DEBUG_PDB 0x004f02e0
 // pdb: NiQuatTransform::IsRotateValid | BSBipNode.obj | debug, upstream name already matches, high
-bool FUN_004f02e0_This::NiQuatTransform_IsRotateValid()
+bool NiQuatTransform_View::NiQuatTransform_IsRotateValid()
 {
-    return mod.GetValue() != -DAT_01023900;
+    return mod.GetValue() != -kFloat_3p40282e38_01023900;
 }
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" float DAT_01023900;
+extern "C++" float kFloat_3p40282e38_01023900;
 #else
-extern "C" float DAT_01023900;
+extern "C" float kFloat_3p40282e38_01023900;
 #endif
-struct FUN_004f0320_class
+struct IsScaleValid_Class
 {
     bool __thiscall NiQuatTransform_IsScaleValid();
 };
-// Returns whether the float at this+0x1c differs from the negation of DAT_01023900.
+// Returns whether the float at this+0x1c differs from the negation of kFloat_3p40282e38_01023900.
 // @fnv 0x004f0320
 // src: COMMUNITY 0x004f0320
-bool __thiscall FUN_004f0320_class::NiQuatTransform_IsScaleValid()
+bool __thiscall IsScaleValid_Class::NiQuatTransform_IsScaleValid()
 {
-    return *(float*)((char*)this + 0x1c) != -DAT_01023900;
+    return *(float*)((char*)this + 0x1c) != -kFloat_3p40282e38_01023900;
 }
 
-struct FUN_004f32e0_class
+struct SetMaskedBits_Class
 {
     void __thiscall SetMaskedBits(unsigned short set, unsigned short clear, unsigned short shift);
 };
 // Clears the bits in clear and sets the shifted set bits in the 16-bit field at offset 4 of this object.
 // @fnv 0x004f32e0
-void __thiscall FUN_004f32e0_class::SetMaskedBits(unsigned short set, unsigned short clear, unsigned short shift)
+void __thiscall SetMaskedBits_Class::SetMaskedBits(unsigned short set, unsigned short clear, unsigned short shift)
 {
     *(unsigned short*)((char*)this + 4) = (*(unsigned short*)((char*)this + 4) & ~clear) | (set << shift);
 }
 
-struct FUN_004f3330 : SL
+struct ConstructListWithOwnershipFlag_Class : SL
 {
     bool m_8;
-    FUN_004f3330(bool v);
+    ConstructListWithOwnershipFlag_Class(bool v);
 };
 // Constructs the object and stores the given bool into m_8.
 // @fnv 0x004f3330
-FUN_004f3330::FUN_004f3330(bool abValue)
+// src: GUESS 0x004f3330 (confidence: medium)
+ConstructListWithOwnershipFlag_Class::ConstructListWithOwnershipFlag_Class(bool abValue)
 {
     m_8 = abValue;
 }
 
-struct FUN_004f5600_shell
+struct ConstructRegionObjectBase_Class
 {
-    FUN_004f5600_shell();
+    ConstructRegionObjectBase_Class();
 };
-extern int DAT_01023ec4;
-struct FUN_004f5590 : FUN_004f5600_shell
+extern int TESRegionGrassObject_vtable;
+struct ConstructRegionGrassObject_Class : ConstructRegionObjectBase_Class
 {
     int m4;
     int m8;
-    FUN_004f5590(int, int);
+    ConstructRegionGrassObject_Class(int, int);
 };
 // @fnv 0x004f5590
+// src: GUESS 0x004f5590 (confidence: medium)
 // pdb: TESRegionGrassObject::TESRegionGrassObject | TESRegionGrassObject.obj | debug, object-file run extension, low
 // pdb params: apObject, apParent
-FUN_004f5590::FUN_004f5590(int aiFirst, int aiSecond)
+ConstructRegionGrassObject_Class::ConstructRegionGrassObject_Class(int aiFirst, int aiSecond)
 {
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_01023ec4);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&TESRegionGrassObject_vtable);
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 4) = aiFirst;
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 8) = aiSecond;
 }
 
-namespace fnv_004f5db0 {
-struct FUN_004f5db0 : SL
+namespace fnv_ConstructGrassObjectList {
+struct TESRegionGrassObjectList : SL
 {
-    virtual ~FUN_004f5db0();
+    virtual ~TESRegionGrassObjectList();
     unsigned char mC;
     int m10;
-    FUN_004f5db0(unsigned char a);
+    TESRegionGrassObjectList(unsigned char a);
 };
 // Initializes the object by storing the byte argument in mC and setting m10 to zero.
 // @fnv 0x004f5db0
+// src: GUESS 0x004f5db0 (confidence: medium)
 // pdb: TESRegionGrassObjectList::TESRegionGrassObjectList | TESRegionGrassObjectList.obj | debug, object-file run extension, low
 // pdb params: abOwnsTESRegionGrassObjectMemory
-FUN_004f5db0::FUN_004f5db0(unsigned char aucValue)
+TESRegionGrassObjectList::TESRegionGrassObjectList(unsigned char aucValue)
 {
     mC = aucValue;
     m10 = 0;
 }
-}  // namespace fnv_004f5db0
+}  // namespace fnv_ConstructGrassObjectList
 
-float __cdecl FUN_004f6e40(float);
+float __cdecl ArcCos_004f6e40(float);
 struct Vec3i
 {
     int x;
@@ -891,7 +900,7 @@ struct Vec3i
     int z;
 };
 // @fnv 0x004f6e00
-// src: XBOX_PDB 0x004f6e00
+// src: XBOX_RETAIL_PDB 0x004f6e00
 // pdb: TESRegionObject::ConvertNormalToAngle | TESRegionObject.obj | retail, upstream name already matches, high
 // pdb params: aNormal
 // pdb locals: flength, temp
@@ -903,7 +912,7 @@ float TESRegionObject_ConvertNormalToAngle(int aiX, int aiY, int aiZ)
     v.y = aiY;
     v.z = aiZ;
     len = ((NiPoint3*)&v)->GetLengthSquared();
-    return FUN_004f6e40(*(float*)&v.z / len);
+    return ArcCos_004f6e40(*(float*)&v.z / len);
 }
 
 struct BaseS
@@ -912,17 +921,18 @@ struct BaseS
     int m1;
     BaseS();
 };
-struct FUN_004f7000 : BaseS
+struct CopyConstructFromSource_Class : BaseS
 {
-    FUN_004f7000(BaseS* p);
+    CopyConstructFromSource_Class(BaseS* p);
 };
 // @fnv 0x004f7000
-FUN_004f7000::FUN_004f7000(BaseS* apSource) : BaseS()
+// src: GUESS 0x004f7000 (confidence: medium)
+CopyConstructFromSource_Class::CopyConstructFromSource_Class(BaseS* apSource) : BaseS()
 {
     *(BaseS*)this = *apSource;
 }
 
-namespace fnv_004f7030 {
+namespace fnv_TESRegionPoint_004f7030 {
 struct BaseS
 {
     BaseS();
@@ -935,22 +945,23 @@ struct AlphaColor
 {
     void __thiscall TESRegionPoint_SetX(float);
 };
-struct FUN_004f7030 : BaseS
+struct TESRegionPoint : BaseS
 {
-    FUN_004f7030(float* p);
+    TESRegionPoint(float* p);
 };
-// Initializes the object by passing p[0] to FUN_0052ce20 and p[1] to SetValue.
+// Initializes the object by passing p[0] to TESRegionPoint_SetX and p[1] to SetValue.
 // @fnv 0x004f7030
+// src: XBOX_DEBUG_PDB 0x004f7030
 // pdb: TESRegionPoint::TESRegionPoint | TESRegionPoint.obj | debug, call graph (shared callers), medium
 // pdb params: aNP3
-FUN_004f7030::FUN_004f7030(float* afPair)
+TESRegionPoint::TESRegionPoint(float* afPair)
 {
     ((AlphaColor*)this)->TESRegionPoint_SetX(afPair[0]);
     ((Modifier*)this)->SetValue(afPair[1]);
 }
-}  // namespace fnv_004f7030
+}  // namespace fnv_TESRegionPoint_004f7030
 
-namespace fnv_004f7070 {
+namespace fnv_SetValues {
 struct Modifier
 {
     void __thiscall SetValue(float);
@@ -961,43 +972,44 @@ struct AlphaColor
 };
 struct BaseS
 {
-    void __thiscall _ref_006815c0();
+    void __thiscall GetItem_ref_006815c0();
 };
-struct FUN_004f7070_shell
+struct NiActorManager_TimelineData
 {
     void* __thiscall SetValues(float, float);
 };
-// Calls _ref_006815c0, then FUN_0052ce20 with a and SetValue with b, and returns this.
+// Calls GetItem_ref_006815c0, then TESRegionPoint_SetX with a and SetValue with b, and returns this.
 // @fnv 0x004f7070
+// src: XBOX_DEBUG_PDB 0x004f7070
 // pdb: NiActorManager::TimelineData::SetValues | NiActorManager.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: fEventTime, eEventType, eSequenceID, pkMatchObject, kTextKeyMatched
-void* __thiscall FUN_004f7070_shell::SetValues(float afFirst, float afSecond)
+void* __thiscall NiActorManager_TimelineData::SetValues(float afFirst, float afSecond)
 {
-    ((BaseS*)this)->_ref_006815c0();
+    ((BaseS*)this)->GetItem_ref_006815c0();
     ((AlphaColor*)this)->TESRegionPoint_SetX(afFirst);
     ((Modifier*)this)->SetValue(afSecond);
     return this;
 }
-}  // namespace fnv_004f7070
+}  // namespace fnv_SetValues
 
 float __cdecl ConvertDoubleResult(float);
-struct FUN_004f71f0_Class
+struct GetDistanceToPoint_Class
 {
     float SquaredDistanceTo(int);
-    float EvaluateValue_004f71f0(int);
+    float GetDistanceToPoint(int);
 };
 // @fnv 0x004f71f0
-// src: GUESS 0x004f71f0 (confidence: low)
+// src: GUESS 0x004f71f0 (confidence: medium)
 // pdb: TESRegionPoint::GetDistance | TESRegionPoint.obj | debug, object-file run extension, low
 // pdb params: apOther
-float FUN_004f71f0_Class::EvaluateValue_004f71f0(int a)
+float GetDistanceToPoint_Class::GetDistanceToPoint(int a)
 {
     if (a == 0)
         return -1.0f;
     return ConvertDoubleResult(SquaredDistanceTo(a));
 }
 
-namespace fnv_004f7230 {
+namespace fnv_SquaredDistanceTo {
 struct RegionPoint
 {
     float GetX() const;
@@ -1006,13 +1018,13 @@ struct Modifier
 {
     float GetValue() const;
 };
-struct FUN_004f7230_Class
+struct SquaredDistanceTo_Class
 {
     float SquaredDistanceTo(RegionPoint* other) const;
 };
 // Returns the squared distance between this object and other using GetValue and GetX, or -1.0f when other is null.
 // @fnv 0x004f7230
-float FUN_004f7230_Class::SquaredDistanceTo(RegionPoint* other) const
+float SquaredDistanceTo_Class::SquaredDistanceTo(RegionPoint* other) const
 {
     if (!other)
         return -1.0f;
@@ -1020,7 +1032,7 @@ float FUN_004f7230_Class::SquaredDistanceTo(RegionPoint* other) const
     float fDeltaX = ((RegionPoint*)this)->GetX() - ((RegionPoint*)other)->GetX();
     return fDeltaValue * fDeltaValue + fDeltaX * fDeltaX;
 }
-}  // namespace fnv_004f7230
+}  // namespace fnv_SquaredDistanceTo
 
 struct TaskQueueAttachHelper
 {
@@ -1030,7 +1042,7 @@ struct TaskQueueAttachHelper
 // src: COMMUNITY 0x004f8ac0
 // pdb: SettingCollection<Setting>::SetFileName | XGameSetting.obj | debug, object-file run extension, low
 // pdb params: apFileName
-void __thiscall FUN_004f8a60_class::SettingCollection_SetIniPath(int apSource)
+void __thiscall SettingCollection_Setting::SettingCollection_SetIniPath(int apSource)
 {
     if (apSource)
         TaskQueueAttachHelper::CopyStringToBuffer((char*)this + 4, 0x104, (const char*)apSource);
@@ -1044,26 +1056,26 @@ struct BlkOffset08View
 {
     bool HasFlag10000000();
 };
-struct S_004fee20
+struct BGSTalkingActivator_View
 {
     bool BGSTalkingActivator_IsNonPipboyRadioStation();
 };
 // Returns true when the talking activator is a radio station and the associated check succeeds.
 // @fnv 0x004fee20
-// src: XBOX_RETAIL_PDB 0x004fee20 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x004fee20
 // pdb: BGSTalkingActivator::IsNonPipboyRadioStation | BGSTalkingActivator.obj | retail, object-file run extension, high
-bool S_004fee20::BGSTalkingActivator_IsNonPipboyRadioStation()
+bool BGSTalkingActivator_View::BGSTalkingActivator_IsNonPipboyRadioStation()
 {
     return ((BGSTalkingActivator*)this)->IsRadioStation() && ((BlkOffset08View*)this)->HasFlag10000000();
 }
 
-namespace fnv_004fee60 {
+namespace fnv_IsNonPipboyRadioStation {
 
-struct FUN_004fee20_shell
+struct IsNonPipboyRadioStation_Class
 {
     bool BGSTalkingActivator_IsNonPipboyRadioStation() const;
 };
-// Returns true if form is a talking activator (type 0x16) that is a radio station and passes the FUN_004fee20 check.
+// Returns true if form is a talking activator (type 0x16) that is a radio station and passes the IsNonPipboyRadioStation check.
 // @fnv 0x004fee60
 // src: XBOX_RETAIL_PDB 0x004fee60
 // pdb: BGSTalkingActivator::IsNonPipboyRadioStation | BGSTalkingActivator.obj | retail, object-file run extension, high
@@ -1073,14 +1085,14 @@ bool BGSTalkingActivator_IsNonPipboyRadioStation(TESForm* form)
     if (form && form->GetFormType() == 0x16)
     {
         BGSTalkingActivator* activator = (BGSTalkingActivator*)form;
-        if (activator->IsRadioStation() && ((FUN_004fee20_shell*)activator)->BGSTalkingActivator_IsNonPipboyRadioStation())
+        if (activator->IsRadioStation() && ((IsNonPipboyRadioStation_Class*)activator)->BGSTalkingActivator_IsNonPipboyRadioStation())
             result = true;
     }
     return result;
 }
-}  // namespace fnv_004fee60
+}  // namespace fnv_IsNonPipboyRadioStation
 
-struct FUN_004e83e0_class
+struct TESWaterSystem
 {
     bool __thiscall TESWaterSystem_ActorWithinRangeOfWadingWater(void* apGroup);
 };
@@ -1088,20 +1100,20 @@ struct ReferenceList4e
 {
     void* DereferenceIfNotNull(void*);
 };
-struct FUN_006317a0_struct
+struct AddEight_struct
 {
     int AddEight(int);
 };
-struct FUN_004e8950_class
+struct CheckUpdateActorsInWater_Class
 {
     bool __thiscall TESWaterSystem_CheckUpdateActorsInWater();
 };
 // Iterates the list at offset 0x3c and returns true if IsPlayerNearWaterActor accepts any referenced object, otherwise false.
 // @fnv 0x004e8950
-// src: COMMUNITY 0x004e8950
+// src: XBOX_RETAIL_PDB 0x004e8950
 // pdb: TESWaterSystem::CheckUpdateActorsInWater | TESWater.obj | retail, upstream name already matches, high
 // pdb locals: next, iter, pgroup
-bool __thiscall FUN_004e8950_class::TESWaterSystem_CheckUpdateActorsInWater()
+bool __thiscall CheckUpdateActorsInWater_Class::TESWaterSystem_CheckUpdateActorsInWater()
 {
     if (Water_bUseWaterDisplacements_Get())
     {
@@ -1114,9 +1126,9 @@ bool __thiscall FUN_004e8950_class::TESWaterSystem_CheckUpdateActorsInWater()
             if (count)
             {
                 TESObjectREFR* item = *reinterpret_cast<TESObjectREFR**>(
-                    reinterpret_cast<FUN_006317a0_struct*>(reinterpret_cast<unsigned char*>(this) + 0x3c)
+                    reinterpret_cast<AddEight_struct*>(reinterpret_cast<unsigned char*>(this) + 0x3c)
                         ->AddEight(count));
-                if (reinterpret_cast<FUN_004e83e0_class*>(this)->TESWaterSystem_ActorWithinRangeOfWadingWater(item))
+                if (reinterpret_cast<TESWaterSystem*>(this)->TESWaterSystem_ActorWithinRangeOfWadingWater(item))
                     return true;
             }
             count = reinterpret_cast<unsigned int>(next);
@@ -1136,43 +1148,43 @@ struct RDLItem
 };
 struct RDLNode
 {
-    RDLItem** FUN_006815c0();
-    RDLNode* FUN_00726070();
+    RDLItem** GetItem_Class_006815c0();
+    RDLNode* BSstrcat_00726070();
 };
-struct RDL_004f3330
+struct TESRegionDataList_RDL
 {
     int list[2];
     bool owns;
-    RDL_004f3330(bool owns);
+    TESRegionDataList_RDL(bool owns);
     bool TESRegionDataList_Add(RDLItem* apData);
-    RDL_004f3330* TESRegionDataList_Copy(RDL_004f3330* apCopyIntoList);
+    TESRegionDataList_RDL* TESRegionDataList_Copy(TESRegionDataList_RDL* apCopyIntoList);
 };
 // Copies each item of the node list into dest (or a new list), cloning items when the list owns them, and returns the destination list.
 // @fnv 0x004f3470
-// src: COMMUNITY 0x004f3470
+// src: XBOX_RETAIL_PDB 0x004f3470
 // pdb: TESRegionDataList::Copy | TESRegionDataList.obj | retail, upstream name already matches, high
 // pdb params: apCopyIntoList
 // pdb locals: pdataCopy, pcopy, pcurrent
-RDL_004f3330* RDL_004f3330::TESRegionDataList_Copy(RDL_004f3330* apCopyIntoList)
+TESRegionDataList_RDL* TESRegionDataList_RDL::TESRegionDataList_Copy(TESRegionDataList_RDL* apCopyIntoList)
 {
     RDLNode* node = (RDLNode*)this;
     {
-        RDL_004f3330* result = apCopyIntoList ? apCopyIntoList : new RDL_004f3330(owns);
+        TESRegionDataList_RDL* result = apCopyIntoList ? apCopyIntoList : new TESRegionDataList_RDL(owns);
         {
             RDLItem* copy = 0;
             while (node)
             {
                 if (result->owns)
                 {
-                    copy = (*node->FUN_006815c0())->Clone();
+                    copy = (*node->GetItem_Class_006815c0())->Clone();
                     if (!result->TESRegionDataList_Add(copy))
                         delete copy;
                 }
                 else
                 {
-                    result->TESRegionDataList_Add(*node->FUN_006815c0());
+                    result->TESRegionDataList_Add(*node->GetItem_Class_006815c0());
                 }
-                node = node->FUN_00726070();
+                node = node->BSstrcat_00726070();
             }
             return result;
         }
@@ -1186,13 +1198,13 @@ struct RegionPoint
     float GetZ();
 };
 bool __cdecl FloatEQ(float, float, float);
-struct FUN_004f70b0_Class
+struct AreRegionPointsEqual_Class
 {
     bool j_8TESRegionPoint_QEBA_NAEBV0_Z(RegionPoint* other);
 };
 // @fnv 0x004f70b0
-// src: COMMUNITY 0x004f70b0
-bool FUN_004f70b0_Class::j_8TESRegionPoint_QEBA_NAEBV0_Z(RegionPoint* other)
+// src: GUESS 0x004f70b0 (confidence: high)
+bool AreRegionPointsEqual_Class::j_8TESRegionPoint_QEBA_NAEBV0_Z(RegionPoint* other)
 {
     if (FloatEQ(((RegionPoint*)this)->GetX(), other->GetX(), 0.001f) &&
         FloatEQ(((RegionPoint*)this)->GetY(), other->GetY(), 0.001f))
@@ -1204,6 +1216,7 @@ bool FUN_004f70b0_Class::j_8TESRegionPoint_QEBA_NAEBV0_Z(RegionPoint* other)
 
 
 // @fnv 0x004f93b0
+// src: XBOX_RETAIL_PDB 0x004f93b0
 // pdb: BGSConstructibleObject::BGSConstructibleObject | BGSConstructibleObject.obj | retail, upstream name already matches, high
 BGSConstructibleObject::BGSConstructibleObject()
 {
@@ -1212,8 +1225,8 @@ BGSConstructibleObject::BGSConstructibleObject()
 }
 
 class ActorCombatGroup;
-extern int DAT_010232b4;
-struct FUN_004edf70
+extern int NiTArray_W4eTextureType_BSTextureManager_vtable;
+struct ConstructTextureTypeArray_Class
 {
     int* vtbl;
     void* data;
@@ -1221,13 +1234,14 @@ struct FUN_004edf70
     unsigned short b;
     unsigned short c;
     unsigned short d;
-    FUN_004edf70(unsigned short x, unsigned short y);
+    ConstructTextureTypeArray_Class(unsigned short x, unsigned short y);
 };
 // Sets the vtable, stores x and y into a and d, zeroes b and c, and allocates a bytes for data when a is greater than zero, otherwise sets data to null.
 // @fnv 0x004edf70
-FUN_004edf70::FUN_004edf70(unsigned short ausSize, unsigned short y)
+// src: GUESS 0x004edf70 (confidence: high)
+ConstructTextureTypeArray_Class::ConstructTextureTypeArray_Class(unsigned short ausSize, unsigned short y)
 {
-    vtbl = &DAT_010232b4;
+    vtbl = &NiTArray_W4eTextureType_BSTextureManager_vtable;
     a = ausSize;
     d = y;
     b = 0;
@@ -1238,9 +1252,9 @@ FUN_004edf70::FUN_004edf70(unsigned short ausSize, unsigned short y)
         data = 0;
 }
 
-namespace fnv_004edfe0 {
-extern int DAT_010232c4;
-struct FUN_004edfe0
+namespace fnv_ConstructFilterModeArray {
+extern int _NiTArray_W4FilterMode_NiTexturingProperty_vtable;
+struct ConstructFilterModeArray_Class
 {
     int* p;
     ActorCombatGroup** data;
@@ -1248,12 +1262,13 @@ struct FUN_004edfe0
     unsigned short m0a;
     unsigned short m0c;
     unsigned short m0e;
-    FUN_004edfe0(unsigned short a, unsigned short b);
+    ConstructFilterModeArray_Class(unsigned short a, unsigned short b);
 };
 // @fnv 0x004edfe0
-FUN_004edfe0::FUN_004edfe0(unsigned short ausCount, unsigned short b)
+// src: GUESS 0x004edfe0 (confidence: high)
+ConstructFilterModeArray_Class::ConstructFilterModeArray_Class(unsigned short ausCount, unsigned short b)
 {
-    p = &DAT_010232c4;
+    p = &_NiTArray_W4FilterMode_NiTexturingProperty_vtable;
     count = ausCount;
     m0e = b;
     m0a = 0;
@@ -1263,31 +1278,31 @@ FUN_004edfe0::FUN_004edfe0(unsigned short ausCount, unsigned short b)
     else
         data = 0;
 }
-}  // namespace fnv_004edfe0
+}  // namespace fnv_ConstructFilterModeArray
 
 
-extern unsigned int DAT_011d6a20;
-struct GlobalObject_004ee810
+extern unsigned int g_uiActiveDecalCount;
+struct BSSimpleList_NiPointer_bhkSerializable_GlobalObject
 {
     void Remove(const NiPointer<NiRefObject>&);
 };
-extern GlobalObject_004ee810 g_011d6a30;
+extern BSSimpleList_NiPointer_bhkSerializable_GlobalObject g_kActiveDecalList;
 
-// Wraps p in a NiPointer, removes it from g_011d6a30, then decrements DAT_011d6a20.
+// Wraps p in a NiPointer, removes it from g_kActiveDecalList, then decrements g_uiActiveDecalCount.
 // @fnv 0x004ee2e0
-// src: COMMUNITY 0x004ee2e0
+// src: XBOX_RETAIL_PDB 0x004ee2e0
 // pdb: BSTempEffect::RemoveDecalFromList | BGSDecalNode.obj | retail, upstream name already matches, high
 // pdb params: apDecal
 void __cdecl BSTempEffect_RemoveDecalFromList(void* apDecal)
 {
     {
         NiPointer<NiRefObject> tmp(static_cast<NiRefObject*>(apDecal));
-        g_011d6a30.Remove(tmp);
+        g_kActiveDecalList.Remove(tmp);
     }
-    DAT_011d6a20 -= 1;
+    g_uiActiveDecalCount -= 1;
 }
 
-struct FUN_004ede90_Class
+struct InsertBefore_Class
 {
     void* m0;  // +0x0
     int m4;    // +0x4
@@ -1297,7 +1312,7 @@ struct FUN_004ede90_Class
 
 // Links b into the doubly linked list before a, fixes the head pointer when a has no predecessor, and increments the count.
 // @fnv 0x004ede90
-void* __thiscall FUN_004ede90_Class::InsertBefore(void* apNode, void** apNewNode)
+void* __thiscall InsertBefore_Class::InsertBefore(void* apNode, void** apNewNode)
 {
     void* local = apNode;
     *apNewNode = local;
@@ -1374,13 +1389,13 @@ void NiInterpController::NiMultiTargetTransformController_RemoveNodeRecurse(NiAV
 
 
 
-class FUN_00a35fc0_shell
+class SetSlotValue_Class
 {
   public:
     void SetSlotValue(unsigned short index, void* data);
 };
 
-class FUN_00a35910_shell : public FUN_00a35fc0_shell
+class FindIndexByValue_Class : public SetSlotValue_Class
 {
   public:
     unsigned short FindIndexByValue(NiAVObject* object);
@@ -1392,11 +1407,11 @@ class FUN_00a35910_shell : public FUN_00a35fc0_shell
 // pdb: BSTransCon::RemoveTreadControlledItems | BSBipNode.obj | debug, object-file run extension, low
 // pdb params: apObject
 // pdb locals: pmtt, pnode, usindex, I
-void FUN_00a35910_shell::BSMultiTargetTreadTransfController_RemoveNodeRecurse(NiAVObject* object)
+void FindIndexByValue_Class::BSMultiTargetTreadTransfController_RemoveNodeRecurse(NiAVObject* object)
 {
     NiNode* node;
     {
-        FUN_00a35910_shell* self = this;
+        FindIndexByValue_Class* self = this;
 
         if (object)
         {
@@ -1414,12 +1429,12 @@ void FUN_00a35910_shell::BSMultiTargetTreadTransfController_RemoveNodeRecurse(Ni
     }
 }
 
-struct FUN_00564f00_shell
+struct GetIsImposter_Class
 {
     bool TESObjectREFR_GetIsImposter();
 };
 
-struct FUN_00564f40_shell
+struct TESObjectREFR_View
 {
     void TESObjectREFR_SetIsImposter(int abIsImposter);
 };
@@ -1427,7 +1442,7 @@ struct FUN_00564f40_shell
 void _FNV_Warning(int value1, const char* value2, const char* value3, unsigned int value4);
 
 // @fnv 0x004f24e0
-// src: COMMUNITY 0x004f24e0
+// src: XBOX_RETAIL_PDB 0x004f24e0
 // pdb: TESRegionDataImposter::SetImposterVisible | TESRegionDataImposter.obj | retail, upstream name already matches, high
 // pdb params: apImposter, abVisible, abInstantly
 // pdb locals: pFadeNode
@@ -1436,9 +1451,9 @@ void TESRegionDataImposter_SetImposterVisible(TESObjectREFR* apImposter, bool ab
     if (apImposter == 0)
         return;
 
-    if (!reinterpret_cast<FUN_00564f00_shell*>(apImposter)->TESObjectREFR_GetIsImposter())
+    if (!reinterpret_cast<GetIsImposter_Class*>(apImposter)->TESObjectREFR_GetIsImposter())
     {
-        reinterpret_cast<FUN_00564f40_shell*>(apImposter)->TESObjectREFR_SetIsImposter(1);
+        reinterpret_cast<TESObjectREFR_View*>(apImposter)->TESObjectREFR_SetIsImposter(1);
         _FNV_Warning(0xe, "SetImposterVisible: ObjectREFR is not flagged as an imposter (%s:%X)", apImposter->GetName(),
                      apImposter->GetFormID());
     }
@@ -1469,38 +1484,38 @@ void TESRegionDataImposter_SetImposterVisible(TESObjectREFR* apImposter, bool ab
     }
 }
 
-extern unsigned char DAT_011c7a58;
+extern unsigned char waterOverride;
 
 // @fnv 0x004e3c40
 // src: COMMUNITY 0x004e3c40
 unsigned char TESWaterListener_GetUnderwater()
 {
-    return DAT_011c7a58;
+    return waterOverride;
 }
 
-struct GlobalObject_00633c90 : BSStringT<char>
+struct Init_GlobalObject_00633c90 : BSStringT<char>
 {
 };
-extern GlobalObject_00633c90 g_011d86a8;
-struct FUN_004ea9a0_Class
+extern Init_GlobalObject_00633c90 g_spLODLandRootNode;
+struct BGSTerrainManager
 {
     const char* BGSTerrainManager_GetLODLandRoot();
 };
 // @fnv 0x004ea9a0
-// src: COMMUNITY 0x004ea9a0
+// src: XBOX_DEBUG_PDB 0x004ea9a0
 // pdb: BGSTerrainManager::GetLODLandRoot | TESWater.obj | debug, upstream name already matches, high
-const char* FUN_004ea9a0_Class::BGSTerrainManager_GetLODLandRoot()
+const char* BGSTerrainManager::BGSTerrainManager_GetLODLandRoot()
 {
-    return g_011d86a8.String();
+    return g_spLODLandRootNode.String();
 }
 
-namespace fnv_004ea9c0 {
-struct GlobalObject_00633c90
+namespace fnv_GetLODObjectRoot {
+struct Init_GlobalObject_00633c90
 {
     void* operator->() const;
 };
 
-extern GlobalObject_00633c90 g_011d8690;
+extern Init_GlobalObject_00633c90 g_spLODObjectRootNode;
 
 struct GlobalNodeAccessor
 {
@@ -1508,18 +1523,18 @@ struct GlobalNodeAccessor
 };
 
 // @fnv 0x004ea9c0
-// src: COMMUNITY 0x004ea9c0
+// src: XBOX_DEBUG_PDB 0x004ea9c0
 // pdb: BGSTerrainManager::GetLODObjectRoot | TESWater.obj | debug, upstream name already matches, high
 void* GlobalNodeAccessor::BGSTerrainManager_GetLODObjectRoot()
 {
-    return g_011d8690.operator->();
+    return g_spLODObjectRootNode.operator->();
 }
-}  // namespace fnv_004ea9c0
+}  // namespace fnv_GetLODObjectRoot
 
-struct FUN_00a5e930
+struct NiNode_View
 {
     virtual void ReservedVirtual();
-    ~FUN_00a5e930();
+    ~NiNode_View();
     unsigned int unk004;
     unsigned int unk008;
     unsigned int unk00c;
@@ -1567,38 +1582,39 @@ struct ListCursor
 {
     void* Modelloader_GetReferencedThis();
 };
-struct FUN_004ee360
+struct BSSimpleList_NiPointer_BSTempEffect
 {
     bool BSSimpleList_NiRefObjectPtr_IsEmpty();
-    ListCursor* FUN_006815c0();
+    ListCursor* GetItem_Class_006815c0();
     void PopHead();
-    ~FUN_004ee360();
+    ~BSSimpleList_NiPointer_BSTempEffect();
 };
 struct GlobalRemovalList
 {
     void RemoveMatchingItem(void** object);
 };
-extern GlobalRemovalList g_011c7d20;
+extern GlobalRemovalList g_DecalNodeList;
 void __cdecl BSTempEffect_RemoveDecalFromList(void* apDecal);
 
-struct FUN_004ee1e0 : FUN_00a5e930
+struct BGSDecalNode_View : NiNode_View
 {
-    FUN_004ee360* entries;
-    virtual ~FUN_004ee1e0();
+    BSSimpleList_NiPointer_BSTempEffect* entries;
+    virtual ~BGSDecalNode_View();
 };
 // @fnv 0x004ee1e0
+// src: GUESS 0x004ee1e0 (confidence: medium)
 // pdb: BSSimpleList<NiPointer<BSTempEffect> >::RemoveAll | BGSDecalNode.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BGSDecalNode::~BGSDecalNode
 // pdb locals: pkSave
-FUN_004ee1e0::~FUN_004ee1e0()
+BGSDecalNode_View::~BGSDecalNode_View()
 {
-    FUN_004ee1e0* self = this;
-    g_011c7d20.RemoveMatchingItem((void**)&self);
+    BGSDecalNode_View* self = this;
+    g_DecalNodeList.RemoveMatchingItem((void**)&self);
     if (entries)
     {
         while (!entries->BSSimpleList_NiRefObjectPtr_IsEmpty())
         {
-            BSTempEffect_RemoveDecalFromList(entries->FUN_006815c0()->Modelloader_GetReferencedThis());
+            BSTempEffect_RemoveDecalFromList(entries->GetItem_Class_006815c0()->Modelloader_GetReferencedThis());
             entries->PopHead();
         }
         delete entries;
@@ -1606,13 +1622,13 @@ FUN_004ee1e0::~FUN_004ee1e0()
     }
 }
 
-extern int DAT_011c61d4;
+extern int g_pkNodeNameDecalNode;
 
 // @fnv 0x004ee440
 // src: XBOX_PDB 0x004ee440
 int __cdecl FixedStrings_QDecalNode()
 {
-    return DAT_011c61d4;
+    return g_pkNodeNameDecalNode;
 }
 
 class SubObjectAC
@@ -1620,7 +1636,7 @@ class SubObjectAC
   public:
     void BSSimpleList_NiPointer_bhkAction_RemoveAll();
 };
-class FUN_004ee770_cls
+class RemoveDecals_Class
 {
   public:
     virtual void v00();
@@ -1684,7 +1700,7 @@ class FUN_004ee770_cls
     virtual void v58();
     virtual void v59();
     virtual void v60(int index);
-    unsigned int FUN_0043b480();
+    unsigned int GetArrayCount();
     int unk04;
     int unk08;
     int unk0C;
@@ -1730,18 +1746,18 @@ class FUN_004ee770_cls
     SubObjectAC* m_ac;
     void BGSDecalNode_RemoveDecals();
 };
-// Calls FUN_004ee920 on m_ac if set, then invokes v60 for every index up to FUN_0043b480().
+// Calls BSSimpleList_NiPointer_bhkAction_RemoveAll on m_ac if set, then invokes v60 for every index up to GetArrayCount().
 // @fnv 0x004ee770
-// src: COMMUNITY 0x004ee770
+// src: XBOX_DEBUG_PDB 0x004ee770
 // pdb: BGSDecalNode::RemoveDecals | BGSDecalNode.obj | debug, upstream name already matches, high
 // pdb locals: i
-void FUN_004ee770_cls::BGSDecalNode_RemoveDecals()
+void RemoveDecals_Class::BGSDecalNode_RemoveDecals()
 {
     if (m_ac != 0)
     {
         m_ac->BSSimpleList_NiPointer_bhkAction_RemoveAll();
     }
-    for (unsigned int i = 0; i < FUN_0043b480(); ++i)
+    for (unsigned int i = 0; i < GetArrayCount(); ++i)
     {
         v60((int)i);
     }
@@ -1757,17 +1773,17 @@ struct SubObj_b4473
     ~SubObj_b4473();
 };
 
-struct FUN_004ee840_cls : EmptyBase_b4473
+struct Release_Class : EmptyBase_b4473
 {
     SubObj_b4473 m_00;
-    ~FUN_004ee840_cls();
+    ~Release_Class();
 };
 
 // Destructor for the class; destroys its embedded sub-object and base.
 // @fnv 0x004ee840
 // pdb: BSSimpleList<NiPointer<ObstacleData> >::~BSSimpleList<NiPointer<ObstacleData> > | NavMeshObstacleManager.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to BSSimpleList<NiPointer<bhkSerializable> >::~BSSimpleList<NiPointer<bhkSerializable> >
-FUN_004ee840_cls::~FUN_004ee840_cls()
+Release_Class::~Release_Class()
 {}
 
 class B4EFE80UpdateData
@@ -1835,7 +1851,7 @@ class B4EFE80Controller
 class B4EFE80Node
 {
   public:
-    void FUN_004eff50(B4EFE80UpdateData& UpdateData, bool bProperties);
+    void UpdateObjectControllers(B4EFE80UpdateData& UpdateData, bool bProperties);
 };
 
 extern B4EFE80RTTI g_kB4EFE80RTTIA;
@@ -1872,36 +1888,37 @@ void B4EFE80Object::UpdateControllers(float fTime, B4EFE80Node* pkNode)
     if (pkNode)
     {
         B4EFE80UpdateData kNodeData(fTime, true, false);
-        pkNode->FUN_004eff50(kNodeData, true);
+        pkNode->UpdateObjectControllers(kNodeData, true);
     }
     bhkNiCollisionObject_SetSyncMode(0);
 }
 
-struct FUN_004f1730_obj
+struct DestroyAndDeleteOwnedMember_Class
 {
     virtual int v00(int flags);
 };
 
-struct FUN_004f1730_base
+struct TESRegionData_base
 {
-    virtual ~FUN_004f1730_base();
+    virtual ~TESRegionData_base();
 };
 
-struct FUN_004f1730 : FUN_004f1730_base
+struct TESRegionDataGrass_View : TESRegionData_base
 {
     int unk04;
-    FUN_004f1730_obj* m_08;
+    DestroyAndDeleteOwnedMember_Class* m_08;
 
-    virtual ~FUN_004f1730();
+    virtual ~TESRegionDataGrass_View();
 };
 
 // @fnv 0x004f1730
-FUN_004f1730::~FUN_004f1730()
+// src: GUESS 0x004f1730 (confidence: medium)
+TESRegionDataGrass_View::~TESRegionDataGrass_View()
 {
     if (m_08 != 0)
     {
-        FUN_004f1730_obj* pObj = m_08;
-        FUN_004f1730_obj* pCur = pObj;
+        DestroyAndDeleteOwnedMember_Class* pObj = m_08;
+        DestroyAndDeleteOwnedMember_Class* pCur = pObj;
         pCur != 0 ? pCur->v00(1) : 0;
     }
 }
@@ -1922,7 +1939,7 @@ struct QueryContext
 };
 struct RegionList
 {
-    RDLNode* FUN_00413f40();
+    RDLNode* GetName_Class();
 };
 struct RegionContainer
 {
@@ -1934,7 +1951,7 @@ struct RegionEntry
 };
 struct InnerRegion
 {
-    NodeHolder* FUN_00547110();
+    NodeHolder* GetRegionList();
 };
 struct RegionSource
 {
@@ -1949,7 +1966,7 @@ extern TESObjectREFR* _g_thePlayer;
 
 // Walks the player's region node list and returns true if any child list contains target.
 // @fnv 0x004f2640
-// src: COMMUNITY 0x004f2640
+// src: XBOX_DEBUG_PDB 0x004f2640
 // pdb: TESRegionDataImposter::IsImposterInActiveRegionList | TESRegionDataImposter.obj | debug, call graph, high
 // pdb params: apImposter
 // pdb locals: pRegionIter, pRegion, pData, pImposterData, pList
@@ -1961,32 +1978,32 @@ bool __cdecl TESObjectREFR_IsImposterInActiveRegionList(RDLItem* apImposter)
     RegionList* listReference;
     RDLNode* entryNode;
     QueryContext queryBuffer;
-    if (regionNode == 0 || *regionNode->FUN_006815c0() == 0)
+    if (regionNode == 0 || *regionNode->GetItem_Class_006815c0() == 0)
     {
         regionNode = reinterpret_cast<RegionPlayer*>(_g_thePlayer)
                          ->TESObjectREFR_GetWorldLocation(&queryBuffer, true)
                          ->BGSWorldLocation_GetCell()
-                         ->FUN_00547110();
+                         ->GetRegionList();
     }
-    while (regionNode != 0 && *regionNode->FUN_006815c0() != 0)
+    while (regionNode != 0 && *regionNode->GetItem_Class_006815c0() != 0)
     {
-        listEntry = *regionNode->FUN_006815c0();
+        listEntry = *regionNode->GetItem_Class_006815c0();
         if (listEntry != 0)
         {
             childList = reinterpret_cast<RegionEntry*>(listEntry)->NiAVObject_GetParent(8)->TESRegionDataList_Find();
             if (childList != 0)
             {
                 listReference = childList;
-                entryNode = listReference->FUN_00413f40();
+                entryNode = listReference->GetName_Class();
                 while (entryNode != 0)
                 {
-                    if (*entryNode->FUN_006815c0() != 0 && *entryNode->FUN_006815c0() == apImposter)
+                    if (*entryNode->GetItem_Class_006815c0() != 0 && *entryNode->GetItem_Class_006815c0() == apImposter)
                         return true;
-                    entryNode = entryNode->FUN_00726070();
+                    entryNode = entryNode->BSstrcat_00726070();
                 }
             }
         }
-        regionNode = regionNode->FUN_00726070();
+        regionNode = regionNode->BSstrcat_00726070();
     }
     return false;
 }
@@ -2005,7 +2022,7 @@ struct ActionItem
 };
 struct ActionIterator
 {
-    ActionItem** FUN_006815c0();
+    ActionItem** GetItem_Class_006815c0();
     bool CheckAllActionStates();
 };
 // Walks the iterator's action items and returns false as soon as one item's CheckState fails, otherwise true.
@@ -2016,106 +2033,108 @@ struct ActionIterator
 bool ActionIterator::CheckAllActionStates()
 {
     ActionIterator* pIterator = this;
-    while (pIterator != 0 && *pIterator->FUN_006815c0() != 0)
+    while (pIterator != 0 && *pIterator->GetItem_Class_006815c0() != 0)
     {
-        if (!(*pIterator->FUN_006815c0())->CheckState())
+        if (!(*pIterator->GetItem_Class_006815c0())->CheckState())
             return false;
     }
     return true;
 }
 
-class FUN_004f50e0_sub
+class DestroyEmptyBase_sub
 {
   public:
     unsigned int m_00;
     unsigned int m_04;
-    ~FUN_004f50e0_sub();
+    ~DestroyEmptyBase_sub();
 };
 
-class FUN_004f50e0_base
+class DestroyEmptyBase_base
 {
   public:
     virtual void Update();
     unsigned int m_04;
-    ~FUN_004f50e0_base();
+    ~DestroyEmptyBase_base();
 };
 
-class FUN_004f50e0_cls : public FUN_004f50e0_base
+class TESRegionDataWeather : public DestroyEmptyBase_base
 {
   public:
-    FUN_004f50e0_sub m_08;
-    ~FUN_004f50e0_cls();
+    DestroyEmptyBase_sub m_08;
+    ~TESRegionDataWeather();
 };
 
-// Destructor for FUN_004f50e0_cls; empty body, base and member destructors run implicitly.
+// Destructor for TESRegionDataWeather; empty body, base and member destructors run implicitly.
 // @fnv 0x004f50e0
-FUN_004f50e0_cls::~FUN_004f50e0_cls()
+// src: GUESS 0x004f50e0 (confidence: low)
+TESRegionDataWeather::~TESRegionDataWeather()
 {}
 
-struct SL_4f6320
+struct TESRegionList_SL
 {
     int _0;
     int _4;
-    SL_4f6320();
-    ~SL_4f6320();
+    TESRegionList_SL();
+    ~TESRegionList_SL();
 };
 
-struct PooledObj_4f6320
+struct TESRegionList_PooledObj
 {
-    virtual ~PooledObj_4f6320();
+    virtual ~TESRegionList_PooledObj();
 };
 
-struct PoolEntry_4f6320
+struct TESRegionList_PoolEntry
 {
-    PooledObj_4f6320* first;
-    PooledObj_4f6320* second;
+    TESRegionList_PooledObj* first;
+    TESRegionList_PooledObj* second;
 };
 
-extern PoolEntry_4f6320 g_poolEntries_4f6320[9];
-extern int g_poolInitCount_4f6320;
+extern TESRegionList_PoolEntry TESRegionList_Construct[9];
+extern int TESRegionList_Construct_004f6320;
 
-struct FUN_004f6320 : SL_4f6320
+struct TESRegionList_View : TESRegionList_SL
 {
     bool owns;
-    virtual ~FUN_004f6320();
-    FUN_004f6320(bool abOwnsRegionMemory);
+    virtual ~TESRegionList_View();
+    TESRegionList_View(bool abOwnsRegionMemory);
 };
 
 // Stores the ownership flag; if owned and the pool is uninitialised, deletes both objects in each of the 9 pool entries and increments the pool init count.
 // @fnv 0x004f6320
+// src: XBOX_RETAIL_PDB 0x004f6320
 // pdb: TESRegionList::TESRegionList | TESRegionList.obj | retail, call graph, high
 // pdb params: abOwnsRegionMemory
 // pdb locals: plistDelete, pdataDelete, i
-FUN_004f6320::FUN_004f6320(bool abOwnsRegionMemory)
+TESRegionList_View::TESRegionList_View(bool abOwnsRegionMemory)
 {
     owns = abOwnsRegionMemory;
     if (owns)
     {
-        if (g_poolInitCount_4f6320 == 0)
+        if (TESRegionList_Construct_004f6320 == 0)
         {
-            PooledObj_4f6320* second = 0;
-            PooledObj_4f6320* first = 0;
+            TESRegionList_PooledObj* second = 0;
+            TESRegionList_PooledObj* first = 0;
             for (unsigned int i = 0; i < 9; i++)
             {
-                first = g_poolEntries_4f6320[i].first;
+                first = TESRegionList_Construct[i].first;
                 if (first)
                 {
-                    g_poolEntries_4f6320[i].first = 0;
+                    TESRegionList_Construct[i].first = 0;
                     delete first;
                 }
-                second = g_poolEntries_4f6320[i].second;
+                second = TESRegionList_Construct[i].second;
                 if (second)
                 {
-                    g_poolEntries_4f6320[i].second = 0;
+                    TESRegionList_Construct[i].second = 0;
                     delete second;
                 }
             }
         }
-        g_poolInitCount_4f6320++;
+        TESRegionList_Construct_004f6320++;
     }
 }
 
-struct FUN_004f6640_item
+struct TESRegionList_item
 {
     virtual void v0();
     virtual void v1();
@@ -2124,56 +2143,56 @@ struct FUN_004f6640_item
     virtual int v4(int flag);
 };
 
-struct FUN_004f6640_node
+struct TESRegionList_node
 {
     int m_unk00;
     int m_unk04;
-    FUN_004f6640_item** FUN_006815c0();
-    void FUN_0063f7b0();
+    TESRegionList_item** GetItem_Class_006815c0();
+    void RemoveHead();
 };
 
-struct FUN_004f6640_cls
+struct Clear_Class
 {
     int m_unk00;
-    FUN_004f6640_node m_node;
+    TESRegionList_node m_node;
     unsigned char m_flag0c;
     void TESRegionList_Clear();
 };
 
 // @fnv 0x004f6640
-// src: XBOX_PDB 0x004f6640
+// src: XBOX_RETAIL_PDB 0x004f6640
 // pdb: TESRegionList::Clear | TESRegionList.obj | retail, upstream name already matches, high
 // pdb locals: premove
-void FUN_004f6640_cls::TESRegionList_Clear()
+void Clear_Class::TESRegionList_Clear()
 {
-    FUN_004f6640_item* item = *m_node.FUN_006815c0();
+    TESRegionList_item* item = *m_node.GetItem_Class_006815c0();
     while (item != 0)
     {
-        m_node.FUN_0063f7b0();
+        m_node.RemoveHead();
         if (m_flag0c != 0)
         {
-            FUN_004f6640_item* tmp = item;
-            FUN_004f6640_item* cur = tmp;
+            TESRegionList_item* tmp = item;
+            TESRegionList_item* cur = tmp;
             (cur != 0) ? cur->v4(1) : 0;
         }
-        item = *m_node.FUN_006815c0();
+        item = *m_node.GetItem_Class_006815c0();
     }
 }
 
-// FUN_004f6850 worker4 v2: v1 + real new-expr for the collection (EH frame + state stores)
+// TESRegionList_GetDerivedData worker4 v2: v1 + real new-expr for the collection (EH frame + state stores)
 struct NiMemObject4f
 {
     static void* operator new(unsigned int);
 };
 struct RDLItemX : RDLItem
 {
-    bool FUN_00440d80();
+    bool IsDeleted_00440d80_2();
     int BGSSaveFormBuffer_GetForm();
     struct MidX* NiAVObject_GetParent(int);
     bool _GetByte05();
     bool TESRegionData_GetOverride();
     unsigned char TESRegionData_GetPriority();
-    RDLNode* FUN_00441110();
+    RDLNode* GetMinLevel_00441110();
     bool TESRegionPointList_IsInsideRegion(int);
 };
 struct MidX
@@ -2187,8 +2206,8 @@ struct RDLItemV7 : RDLItem
 };
 struct Sub470
 {
-    void FUN_00470470();
-    void* FUN_005ae380();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
+    void* srand_005ae380();
 };
 struct Coll : NiMemObject4f
 {
@@ -2205,9 +2224,9 @@ struct DataBufferInfo
     RDLItem* first;
     Coll* second;
 };
-extern DataBufferInfo DAT_011c7f80[];
+extern DataBufferInfo caches[];
 
-struct FUN_004f6850_Class
+struct TESRegionList_GetDerivedData_Class
 {
     int m0;
     RDLNode m_node;
@@ -2219,7 +2238,7 @@ struct FUN_004f6850_Class
 // pdb: TESRegionList::GetDerivedData | TESRegionList.obj | debug, object-file run extension, low
 // pdb params: aeFind, apPoint, apWorldSpace
 // pdb locals: shighestOverride, bfoundOverride, ppoints, pfound, pderived, pcurrent, pregion, pRegionsWithData, phighestOverride, plistDelete, pdataDelete
-RDLItem* FUN_004f6850_Class::TESRegionList_GetDerivedData(int arg0, int arg1, int arg2)
+RDLItem* TESRegionList_GetDerivedData_Class::TESRegionList_GetDerivedData(int arg0, int arg1, int arg2)
 {
     bool foundC = false;
     unsigned short bestPrioB = 0;
@@ -2231,77 +2250,77 @@ RDLItem* FUN_004f6850_Class::TESRegionList_GetDerivedData(int arg0, int arg1, in
     RDLNode* node2C = 0;
     Coll* collH = new Coll(0);
 
-    while (nodeB != 0 && *nodeB->FUN_006815c0() != 0)
+    while (nodeB != 0 && *nodeB->GetItem_Class_006815c0() != 0)
     {
-        curB = *nodeB->FUN_006815c0();
-        if (((RDLItemX*)curB)->FUN_00440d80())
+        curB = *nodeB->GetItem_Class_006815c0();
+        if (((RDLItemX*)curB)->IsDeleted_00440d80_2())
         {
-            nodeB = nodeB->FUN_00726070();
+            nodeB = nodeB->BSstrcat_00726070();
             continue;
         }
         if (arg2 != 0 && arg2 != ((RDLItemX*)curB)->BGSSaveFormBuffer_GetForm())
         {
-            nodeB = nodeB->FUN_00726070();
+            nodeB = nodeB->BSstrcat_00726070();
             continue;
         }
         itemB = ((RDLItemX*)curB)->NiAVObject_GetParent(arg0)->TESRegionDataList_Find();
         if (itemB == 0 || ((RDLItemX*)itemB)->_GetByte05())
         {
-            nodeB = nodeB->FUN_00726070();
+            nodeB = nodeB->BSstrcat_00726070();
             continue;
         }
         if (arg1 != 0)
         {
-            node2C = ((RDLItemX*)curB)->FUN_00441110();
-            while (node2C != 0 && *node2C->FUN_006815c0() != 0)
+            node2C = ((RDLItemX*)curB)->GetMinLevel_00441110();
+            while (node2C != 0 && *node2C->GetItem_Class_006815c0() != 0)
             {
-                if (((RDLItemX*)*node2C->FUN_006815c0())->TESRegionPointList_IsInsideRegion(arg1))
+                if (((RDLItemX*)*node2C->GetItem_Class_006815c0())->TESRegionPointList_IsInsideRegion(arg1))
                 {
                     collH->AddRegion(curB);
                     break;
                 }
-                node2C = node2C->FUN_00726070();
+                node2C = node2C->BSstrcat_00726070();
             }
         }
         else
         {
             collH->AddRegion(curB);
         }
-        nodeB = nodeB->FUN_00726070();
+        nodeB = nodeB->BSstrcat_00726070();
     }
 
-    if (DAT_011c7f80[arg0].first != 0 && DAT_011c7f80[arg0].second != 0 &&
-        DAT_011c7f80[arg0].second->HasEqualListContents(collH))
+    if (caches[arg0].first != 0 && caches[arg0].second != 0 &&
+        caches[arg0].second->HasEqualListContents(collH))
     {
-        ((Sub470*)((char*)collH + 4))->FUN_00470470();
+        ((Sub470*)((char*)collH + 4))->BSSimpleList_VATS_COMMAND_RemoveAll();
         delete collH;
-        return DAT_011c7f80[arg0].first;
+        return caches[arg0].first;
     }
     else
     {
         Coll* oldSecondA = 0;
         RDLItem* oldFirstD = 0;
-        oldFirstD = DAT_011c7f80[arg0].first;
+        oldFirstD = caches[arg0].first;
         if (oldFirstD != 0)
         {
-            DAT_011c7f80[arg0].first = 0;
+            caches[arg0].first = 0;
             delete oldFirstD;
         }
-        oldSecondA = DAT_011c7f80[arg0].second;
+        oldSecondA = caches[arg0].second;
         if (oldSecondA != 0)
         {
-            DAT_011c7f80[arg0].second = 0;
+            caches[arg0].second = 0;
             delete oldSecondA;
         }
     }
 
     nodeB = collH ? (RDLNode*)((char*)collH + 4) : 0;
-    while (nodeB != 0 && *nodeB->FUN_006815c0() != 0)
+    while (nodeB != 0 && *nodeB->GetItem_Class_006815c0() != 0)
     {
-        itemB = ((RDLItemX*)*nodeB->FUN_006815c0())->NiAVObject_GetParent(arg0)->TESRegionDataList_Find();
+        itemB = ((RDLItemX*)*nodeB->GetItem_Class_006815c0())->NiAVObject_GetParent(arg0)->TESRegionDataList_Find();
         if (itemB == 0)
         {
-            nodeB = nodeB->FUN_00726070();
+            nodeB = nodeB->BSstrcat_00726070();
             continue;
         }
         if (((RDLItemX*)itemB)->TESRegionData_GetOverride())
@@ -2322,14 +2341,14 @@ RDLItem* FUN_004f6850_Class::TESRegionList_GetDerivedData(int arg0, int arg1, in
         {
             if (resultD != 0)
             {
-                ((RDLItemV7*)resultD)->FUN_v7(itemB, ((Sub470*)((char*)collH + 4))->FUN_005ae380());
+                ((RDLItemV7*)resultD)->FUN_v7(itemB, ((Sub470*)((char*)collH + 4))->srand_005ae380());
             }
             else
             {
                 resultD = itemB->Clone();
             }
         }
-        nodeB = nodeB->FUN_00726070();
+        nodeB = nodeB->BSstrcat_00726070();
     }
 
     if (foundC)
@@ -2338,22 +2357,22 @@ RDLItem* FUN_004f6850_Class::TESRegionList_GetDerivedData(int arg0, int arg1, in
     }
     if (resultD != 0)
     {
-        if (DAT_011c7f80[arg0].first != 0)
+        if (caches[arg0].first != 0)
         {
-            delete DAT_011c7f80[arg0].first;
+            delete caches[arg0].first;
         }
-        DAT_011c7f80[arg0].first = resultD;
-        if (DAT_011c7f80[arg0].second != 0)
+        caches[arg0].first = resultD;
+        if (caches[arg0].second != 0)
         {
-            ((Sub470*)((char*)DAT_011c7f80[arg0].second + 4))->FUN_00470470();
-            delete DAT_011c7f80[arg0].second;
+            ((Sub470*)((char*)caches[arg0].second + 4))->BSSimpleList_VATS_COMMAND_RemoveAll();
+            delete caches[arg0].second;
         }
-        DAT_011c7f80[arg0].second = collH;
+        caches[arg0].second = collH;
         collH = 0;
     }
     if (collH != 0)
     {
-        ((Sub470*)((char*)collH + 4))->FUN_00470470();
+        ((Sub470*)((char*)collH + 4))->BSSimpleList_VATS_COMMAND_RemoveAll();
         delete collH;
     }
     return resultD;
@@ -2362,7 +2381,7 @@ RDLItem* FUN_004f6850_Class::TESRegionList_GetDerivedData(int arg0, int arg1, in
 
 
 
-class FUN_004f6f70_cls
+class IsLandTexture_Class
 {
   public:
     unsigned int unk00;
@@ -2374,7 +2393,7 @@ class FUN_004f6f70_cls
 // @fnv 0x004f6f70
 // pdb: acosf | TESRegionObject.obj | debug, object-file run extension, low
 // pdb params: _X
-unsigned char FUN_004f6f70_cls::IsLandTexture()
+unsigned char IsLandTexture_Class::IsLandTexture()
 {
     return m_04 != 0 ? (unsigned char)(dynamic_cast<TESLandTexture*>(m_04) != 0) : (unsigned char)0;
 }
@@ -2384,34 +2403,34 @@ class SpawnedObject
   public:
     SpawnedObject();
     void TESRegionPoint_SetX(float v);
-    void FUN_004f5d90(float v);
+    void SetValue(float v);
     int unk00;
     int unk04;
 };
 
-class FUN_004f7130_cls
+class TESRegionPoint_View
 {
   public:
-    float AStarSearch_EvaluateValue_006a7f50();
+    float GetX_006a7f50();
     float CombatTimer_GetTargetTime();
     SpawnedObject* TESRegionPoint_Copy(SpawnedObject* apCopyInto);
 };
 
-// Creates a SpawnedObject if src is null, sets its two float values from FUN_006a7f50 and FUN_006b9130, and returns it.
+// Creates a SpawnedObject if src is null, sets its two float values from GetX and CombatTimer_GetTargetTime, and returns it.
 // @fnv 0x004f7130
-// src: COMMUNITY 0x004f7130
+// src: XBOX_RETAIL_PDB 0x004f7130
 // pdb: TESRegionPoint::Copy | TESRegionPoint.obj | retail, upstream name already matches, high
 // pdb params: apCopyInto
 // pdb locals: pcopy
-SpawnedObject* FUN_004f7130_cls::TESRegionPoint_Copy(SpawnedObject* apCopyInto)
+SpawnedObject* TESRegionPoint_View::TESRegionPoint_Copy(SpawnedObject* apCopyInto)
 {
     SpawnedObject* obj = apCopyInto ? apCopyInto : new SpawnedObject();
-    obj->TESRegionPoint_SetX(this->AStarSearch_EvaluateValue_006a7f50());
-    obj->FUN_004f5d90(this->CombatTimer_GetTargetTime());
+    obj->TESRegionPoint_SetX(this->GetX_006a7f50());
+    obj->SetValue(this->CombatTimer_GetTargetTime());
     return obj;
 }
 
-class FUN_004ff0e0_arg
+class BGSTalkingActivator_arg
 {
   public:
     virtual void vf000();
@@ -2480,7 +2499,7 @@ class FUN_004ff0e0_arg
     virtual void vf0FC();
     virtual unsigned char vf100();
 };
-class FUN_004ff0e0_cls
+class SetTempRef_Class
 {
   public:
     virtual void vf000();
@@ -2538,14 +2557,14 @@ class FUN_004ff0e0_cls
     unsigned int unk84;
     unsigned int unk88;
     unsigned int unk8C;
-    FUN_004ff0e0_arg* m_090;
-    void BGSTalkingActivator_SetTempRef(FUN_004ff0e0_arg* pref);
+    BGSTalkingActivator_arg* m_090;
+    void BGSTalkingActivator_SetTempRef(BGSTalkingActivator_arg* pref);
 };
 // @fnv 0x004ff0e0
-// src: COMMUNITY 0x004ff0e0
+// src: XBOX_RETAIL_PDB 0x004ff0e0
 // pdb: BGSTalkingActivator::SetTempRef | BGSTalkingActivator.obj | retail, upstream name already matches, high
 // pdb params: pref
-void FUN_004ff0e0_cls::BGSTalkingActivator_SetTempRef(FUN_004ff0e0_arg* pref)
+void SetTempRef_Class::BGSTalkingActivator_SetTempRef(BGSTalkingActivator_arg* pref)
 {
     if (pref == 0 || pref->vf100() != 0)
     {
@@ -2565,77 +2584,77 @@ void FUN_004ff0e0_cls::BGSTalkingActivator_SetTempRef(FUN_004ff0e0_arg* pref)
 
 
 
-class FUN_00a5ecb0 : public AnimIdle
+class NiNode_Class : public AnimIdle
 {
   public:
     char pad00[0xa4];
-    FUN_00a5ecb0(unsigned int uiValue);
+    NiNode_Class(unsigned int uiValue);
     static void operator delete(void*, unsigned int);
 };
 
-class FUN_006815c0
+class GetItem_Class_006815c0
 {
   public:
     float x;
     float y;
-    FUN_006815c0();
+    GetItem_Class_006815c0();
 };
 
-class FUN_0048f200
+class ImageSpaceManager_View
 {
   public:
     char pad00[0xc];
-    FUN_0048f200();
-    ~FUN_0048f200();
+    ImageSpaceManager_View();
+    ~ImageSpaceManager_View();
 };
 
-class FUN_004ed7a0
+class ConstructReferenceMap_Class
 {
   public:
     char pad00[0x10];
-    FUN_004ed7a0(int iSize);
-    ~FUN_004ed7a0();
+    ConstructReferenceMap_Class(int iSize);
+    ~ConstructReferenceMap_Class();
 };
 
-class FUN_004ed7d0
+class ConstructWaterFormMap_Class
 {
   public:
     char pad00[0x10];
-    FUN_004ed7d0(int iSize);
-    ~FUN_004ed7d0();
+    ConstructWaterFormMap_Class(int iSize);
+    ~ConstructWaterFormMap_Class();
 };
 
-class FUN_004ed800
+class ConstructWadingWaterMap_Class
 {
   public:
     char pad00[0x10];
-    FUN_004ed800(int iSize);
-    ~FUN_004ed800();
+    ConstructWadingWaterMap_Class(int iSize);
+    ~ConstructWadingWaterMap_Class();
 };
 
-class FUN_0041a250
+class BSSoundHandle_View
 {
   public:
     char pad00[0xc];
-    FUN_0041a250();
-    ~FUN_0041a250();
+    BSSoundHandle_View();
+    ~BSSoundHandle_View();
 };
 
-class FUN_00414430
+class Floats__4_Class
 {
   public:
     float r;
     float g;
     float b;
     float a;
-    FUN_00414430(float fR, float fG, float fB, float fA);
+    Floats__4_Class(float fR, float fG, float fB, float fA);
 };
 
-class FUN_00438170
+class NiFixedString_View
 {
   public:
     void* m_pResource;
-    FUN_00438170(const char* pcName);
+    NiFixedString_View(const char* pcName);
 };
 
 
@@ -2647,29 +2666,29 @@ struct Value4e1
 
 struct TES4e1
 {
-    NiNode* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    NiNode* GetFormID_0084e3a0_2();
 };
 
-extern TES4e1* DAT_011dea10;
-extern Setting DAT_011c7bbc;
-extern bool DAT_011ff100;
-extern bool DAT_011ad86e;
-extern const float DAT_01016248;
-extern const float DAT_0101e2bc;
-extern FUN_00414430 DAT_011ff3b8;
-extern FUN_00414430 DAT_011ff3c8;
-extern FUN_00414430 DAT_011ff3d8;
-extern int DAT_011c7a3c;
-extern FUN_006815c0 DAT_011f4980;
-extern FUN_00438170* DAT_011c7a54;
-extern Value4e1 DAT_011c7bec;
-extern Value4e1 DAT_011c7afc;
-extern int DAT_011c7a44;
-extern int DAT_011c7a40;
+extern TES4e1* g_TES_011dea10;
+extern Setting bUseWaterDepth_011c7bbc;
+extern bool g_bUseWaterDepth;
+extern bool g_bWaterSystemEnabled;
+extern const float kFloat_0p5_01016248;
+extern const float kFloat_0p1_0101e2bc;
+extern Floats__4_Class g_kWaterShaderColor;
+extern Floats__4_Class g_DefaultColor;
+extern Floats__4_Class g_kDefaultImageSpaceColor;
+extern int g_iCurrentWaterType;
+extern GetItem_Class_006815c0 g_kZeroPoint2;
+extern NiFixedString_View* g_pWaterFixedString;
+extern Value4e1 uMaxExteriorWaterReflections;
+extern Value4e1 uMaxInteriorWaterReflections;
+extern int g_iMaxExteriorWaterReflections;
+extern int g_iMaxInteriorWaterReflections;
 
 unsigned int __cdecl TESWaterSystem_GetWaterRoot();
 
-class FUN_004e1650
+class TESWaterSystem_View
 {
   public:
     int m00;
@@ -2682,202 +2701,203 @@ class FUN_004e1650
     NiPointer<AnimIdle> sp1c;
     NiPointer<AnimIdle> sp20;
     float f24;
-    FUN_006815c0 kPoint28;
+    GetItem_Class_006815c0 kPoint28;
     int m30;
     bool b34;
     float f38;
-    FUN_0048f200 k3c;
+    ImageSpaceManager_View k3c;
     int m48;
-    FUN_004ed7a0 k4c;
-    FUN_004ed7a0 k5c;
-    FUN_004ed7d0 k6c;
-    FUN_004ed800 k7c;
-    FUN_0041a250 k8c;
+    ConstructReferenceMap_Class k4c;
+    ConstructReferenceMap_Class k5c;
+    ConstructWaterFormMap_Class k6c;
+    ConstructWadingWaterMap_Class k7c;
+    BSSoundHandle_View k8c;
     float f98;
     bool b9c;
 
-    FUN_004e1650();
+    TESWaterSystem_View();
 };
 
 // @fnv 0x004e1650
+// src: XBOX_RETAIL_PDB 0x004e1650
 // pdb: TESWaterSystem::TESWaterSystem | TESWater.obj | retail, string-set bridge, high
-FUN_004e1650::FUN_004e1650()
+TESWaterSystem_View::TESWaterSystem_View()
     : sp08(0), sp0c(0), sp10(0), sp14(0), sp18(0), sp1c(0), sp20(0), k4c(0x25), k5c(0x25), k6c(0x25), k7c(0x25)
 {
     f24 = 0.0f;
-    DAT_011ff100 = *DAT_011c7bbc.FUN_00408d60();
-    DAT_011ad86e = 0;
+    g_bUseWaterDepth = *bUseWaterDepth_011c7bbc.Bool_00408d60();
+    g_bWaterSystemEnabled = 0;
     if (!TESWaterSystem_GetWaterRoot())
     {
-        *(NiPointer<AnimIdle>*)&g_011c7c28 = new FUN_00a5ecb0(0);
-        DAT_011dea10->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->AttachChildInAvailableSlot(reinterpret_cast<NiAVObject*>(static_cast<AnimIdle*>(*(NiPointer<AnimIdle>*)&g_011c7c28)), true);
+        *(NiPointer<AnimIdle>*)&g_spWaterRootNode = new NiNode_Class(0);
+        g_TES_011dea10->GetFormID_0084e3a0_2()->AttachChildInAvailableSlot(reinterpret_cast<NiAVObject*>(static_cast<AnimIdle*>(*(NiPointer<AnimIdle>*)&g_spWaterRootNode)), true);
     }
-    DAT_011ff3b8 = FUN_00414430(0.0f, DAT_01016248, DAT_01016248, 1.0f);
-    DAT_011ff3c8 = FUN_00414430(0.0f, 0.0f, DAT_0101e2bc, 1.0f);
-    DAT_011ff3d8 = FUN_00414430(1.0f, 1.0f, 1.0f, 1.0f);
-    DAT_011c7a3c = 0;
+    g_kWaterShaderColor = Floats__4_Class(0.0f, kFloat_0p5_01016248, kFloat_0p5_01016248, 1.0f);
+    g_DefaultColor = Floats__4_Class(0.0f, 0.0f, kFloat_0p1_0101e2bc, 1.0f);
+    g_kDefaultImageSpaceColor = Floats__4_Class(1.0f, 1.0f, 1.0f, 1.0f);
+    g_iCurrentWaterType = 0;
     m30 = 0;
     f38 = 0.0f;
     b34 = 0;
     sp18 = 0;
-    kPoint28 = DAT_011f4980;
+    kPoint28 = g_kZeroPoint2;
     m00 = 0;
-    DAT_011c7a54 = new FUN_00438170("WATER");
+    g_pWaterFixedString = new NiFixedString_View("WATER");
     m48 = 0;
     f98 = 0.0f;
     b9c = 0;
-    DAT_011c7a44 = DAT_011c7bec.Setting_Int();
-    DAT_011c7a40 = DAT_011c7afc.Setting_Int();
+    g_iMaxExteriorWaterReflections = uMaxExteriorWaterReflections.Setting_Int();
+    g_iMaxInteriorWaterReflections = uMaxInteriorWaterReflections.Setting_Int();
 }
 
-namespace fnv_004e19c0 {
-struct TexName_4e19c0
+namespace fnv_TexList {
+struct TexList_TexName
 {
-    TexName_4e19c0& operator=(const char* text);
+    TexList_TexName& operator=(const char* text);
     operator const char*() const;
 };
-struct TexList_4e19c0
+struct TexList_TexList
 {
     void RemoveAll();
 };
 BSTextureManager* __stdcall BSShaderManager_GetTextureManager();
 
-extern TexName_4e19c0 g_011c7be8;
-extern TexName_4e19c0 g_011c7cb8;
-extern TexName_4e19c0 g_011c7c2c;
-extern TexName_4e19c0 g_011c7ad4;
-extern TexName_4e19c0 g_011c7b68;
-extern TexList_4e19c0 g_011c7bcc;
-extern TexList_4e19c0 g_011c7c30;
-extern TexList_4e19c0 g_011c7ce4;
-extern TexList_4e19c0 g_011c7b80;
+extern TexList_TexName g_spWaterAccumulator;
+extern TexList_TexName g_spWaterReflectionAccumulator;
+extern TexList_TexName waterTarget;
+extern TexList_TexName g_spSharedWaterTexture;
+extern TexList_TexName g_spWaterRenderedTexture_1;
+extern TexList_TexList g_kWaterListA;
+extern TexList_TexList g_kWaterListB;
+extern TexList_TexList g_kWaterReflectionSceneList;
+extern TexList_TexList g_kWaterReflectionVisibleList;
 
-struct Owned_4e19c0
+struct TexList_Owned
 {
     int unk00;
-    ~Owned_4e19c0();
+    ~TexList_Owned();
 };
-extern Owned_4e19c0* DAT_011c7a54;
+extern TexList_Owned* g_pWaterFixedString;
 
-struct Ptr_4e19c0
+struct TexList_Ptr
 {
     void* m_pObject;
-    ~Ptr_4e19c0();
+    ~TexList_Ptr();
 };
-struct ListA_4e19c0
+struct TexList_ListA
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    ~ListA_4e19c0();
+    ~TexList_ListA();
 };
-struct ListB_4e19c0
+struct TexList_ListB
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    ~ListB_4e19c0();
+    ~TexList_ListB();
 };
-struct ListC_4e19c0
+struct TexList_ListC
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    ~ListC_4e19c0();
+    ~TexList_ListC();
 };
-struct ListD_4e19c0
+struct TexList_ListD
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    ~ListD_4e19c0();
+    ~TexList_ListD();
 };
-struct ListE_4e19c0
+struct TexList_ListE
 {
     int unk00;
-    ~ListE_4e19c0();
+    ~TexList_ListE();
 };
 
-struct FUN_004e19c0
+struct TexList_Class
 {
     int unk00;
     int unk04;
-    Ptr_4e19c0 m_08;
-    Ptr_4e19c0 m_0c;
-    Ptr_4e19c0 m_10;
-    Ptr_4e19c0 m_14;
-    Ptr_4e19c0 m_18;
-    Ptr_4e19c0 m_1c;
-    Ptr_4e19c0 m_20;
+    TexList_Ptr m_08;
+    TexList_Ptr m_0c;
+    TexList_Ptr m_10;
+    TexList_Ptr m_14;
+    TexList_Ptr m_18;
+    TexList_Ptr m_1c;
+    TexList_Ptr m_20;
     int unk24;
     int unk28;
     int unk2c;
     int unk30;
     int unk34;
     int unk38;
-    ListA_4e19c0 m_3c;
-    ListB_4e19c0 m_4c;
-    ListB_4e19c0 m_5c;
-    ListC_4e19c0 m_6c;
-    ListD_4e19c0 m_7c;
-    ListE_4e19c0 m_8c;
+    TexList_ListA m_3c;
+    TexList_ListB m_4c;
+    TexList_ListB m_5c;
+    TexList_ListC m_6c;
+    TexList_ListD m_7c;
+    TexList_ListE m_8c;
     void TESWaterSystem_DisableWaterSystem(int a, int b);
-    ~FUN_004e19c0();
+    ~TexList_Class();
 };
 
-// Shuts down the object, clears texture name globals, releases two textures by name, empties four lists and deletes DAT_011c7a54.
+// Shuts down the object, clears texture name globals, releases two textures by name, empties four lists and deletes g_pWaterFixedString.
 // @fnv 0x004e19c0
-FUN_004e19c0::~FUN_004e19c0()
+TexList_Class::~TexList_Class()
 {
     TESWaterSystem_DisableWaterSystem(1, 1);
-    g_011c7be8 = 0;
-    g_011c7cb8 = 0;
-    if (g_011c7c2c)
-        BSShaderManager_GetTextureManager()->ReleaseByName(g_011c7c2c);
-    g_011c7c2c = 0;
-    if (g_011c7ad4)
-        BSShaderManager_GetTextureManager()->ReleaseByName(g_011c7ad4);
-    g_011c7ad4 = 0;
-    g_011c7b68 = 0;
-    g_011c7bcc.RemoveAll();
-    g_011c7c30.RemoveAll();
-    g_011c7ce4.RemoveAll();
-    g_011c7b80.RemoveAll();
-    delete DAT_011c7a54;
-    DAT_011c7a54 = 0;
+    g_spWaterAccumulator = 0;
+    g_spWaterReflectionAccumulator = 0;
+    if (waterTarget)
+        BSShaderManager_GetTextureManager()->ReleaseByName(waterTarget);
+    waterTarget = 0;
+    if (g_spSharedWaterTexture)
+        BSShaderManager_GetTextureManager()->ReleaseByName(g_spSharedWaterTexture);
+    g_spSharedWaterTexture = 0;
+    g_spWaterRenderedTexture_1 = 0;
+    g_kWaterListA.RemoveAll();
+    g_kWaterListB.RemoveAll();
+    g_kWaterReflectionSceneList.RemoveAll();
+    g_kWaterReflectionVisibleList.RemoveAll();
+    delete g_pWaterFixedString;
+    g_pWaterFixedString = 0;
 }
-}  // namespace fnv_004e19c0
+}  // namespace fnv_TexList
 
 struct CleanupObject
 {
-    unsigned int FUN_00726070();
+    unsigned int BSstrcat_00726070();
     void ClearTextureAndShaderTextures();
     void BSTextureManager_ReturnRenderedTexture();
 };
 
-namespace fnv_004ed3e0 {
-struct GlobalObject_0048f200
+namespace fnv_DestroyPlaceableWaterGroup {
+struct ConstructStringPointerList_GlobalObject
 {
     void* head;
     void* tail;
     unsigned int count;
-    ~GlobalObject_0048f200();
-    void FUN_004ed900();
+    ~ConstructStringPointerList_GlobalObject();
+    void RemoveAll_004ed900();
 };
 struct CleanupOwner
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
-    NiNodeHolder_blk_004e0000_od node;
+    ImageSpaceManager_NiNodeHolder_blk_od node;
 };
 struct CleanupRegistry
 {
     CleanupObject* DetailedActorPathHandler_GetCurrentNodeIndex(void* object, int mode, int flags);
 };
-extern CleanupRegistry* DAT_011dea10;
+extern CleanupRegistry* g_TES_011dea10;
 CleanupObject* __stdcall BSShaderManager_GetTextureManager(CleanupObject* object);
 struct CleanupManager
 {
@@ -2941,50 +2961,51 @@ struct CleanupManager
     virtual void v0e4();
     virtual void Release(CleanupObject* object);
 };
-struct FUN_004ed3e0
+struct DestroyPlaceableWaterGroup_Class
 {
     CleanupOwner* owner;
     unsigned int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
-    GlobalObject_0048f200 list24;
-    GlobalObject_0048f200 list30;
-    GlobalObject_0048f200 list3c;
-    GlobalObject_0048f200 list48;
-    NiNodeHolder_blk_004e0000_od ptr54;
-    NiNodeHolder_blk_004e0000_od ptr58;
+    ConstructStringPointerList_GlobalObject list24;
+    ConstructStringPointerList_GlobalObject list30;
+    ConstructStringPointerList_GlobalObject list3c;
+    ConstructStringPointerList_GlobalObject list48;
+    ImageSpaceManager_NiNodeHolder_blk_od ptr54;
+    ImageSpaceManager_NiNodeHolder_blk_od ptr58;
     unsigned int unk5c, unk60;
-    GlobalObject_0048f200 list64;
-    GlobalObject_0048f200 list70;
-    GlobalObject_0048f200 list7c;
-    GlobalObject_0048f200 list88;
-    NiNodeHolder_blk_004e0000_od ptr94;
-    NiNodeHolder_blk_004e0000_od ptr98;
+    ConstructStringPointerList_GlobalObject list64;
+    ConstructStringPointerList_GlobalObject list70;
+    ConstructStringPointerList_GlobalObject list7c;
+    ConstructStringPointerList_GlobalObject list88;
+    ImageSpaceManager_NiNodeHolder_blk_od ptr94;
+    ImageSpaceManager_NiNodeHolder_blk_od ptr98;
     unsigned int unk9c, unka0;
-    NiNodeHolder_blk_004e0000_od ptra4;
-    NiNodeHolder_blk_004e0000_od ptra8;
-    ~FUN_004ed3e0();
+    ImageSpaceManager_NiNodeHolder_blk_od ptra4;
+    ImageSpaceManager_NiNodeHolder_blk_od ptra8;
+    ~DestroyPlaceableWaterGroup_Class();
 };
 
 // @fnv 0x004ed3e0
+// src: GUESS 0x004ed3e0 (confidence: medium)
 // pdb: PlaceableWaterGroup::~PlaceableWaterGroup | TESWater.obj | debug, object-file run extension, low
-FUN_004ed3e0::~FUN_004ed3e0()
+DestroyPlaceableWaterGroup_Class::~DestroyPlaceableWaterGroup_Class()
 {
-    ptr94.FUN_0066b0d0(0);
-    ptr98.FUN_0066b0d0(0);
-    DAT_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex(this, 1, 0)->ClearTextureAndShaderTextures();
-    if (owner && owner->node.Modelloader_GetReferencedThis() && owner->node.Modelloader_GetReferencedThis()->FUN_00726070() == 2)
+    ptr94.Reset_Class_0066b0d0(0);
+    ptr98.Reset_Class_0066b0d0(0);
+    g_TES_011dea10->DetailedActorPathHandler_GetCurrentNodeIndex(this, 1, 0)->ClearTextureAndShaderTextures();
+    if (owner && owner->node.Modelloader_GetReferencedThis() && owner->node.Modelloader_GetReferencedThis()->BSstrcat_00726070() == 2)
     {
         BSShaderManager_GetTextureManager(owner->node.Modelloader_GetReferencedThis())->BSTextureManager_ReturnRenderedTexture();
-        owner->node.FUN_0066b0d0(0);
+        owner->node.Reset_Class_0066b0d0(0);
     }
-    list30.FUN_004ed900();
-    list3c.FUN_004ed900();
+    list30.RemoveAll_004ed900();
+    list3c.RemoveAll_004ed900();
     if (ptr58.Modelloader_GetReferencedThis())
     {
         ((CleanupManager*)TESWaterSystem_GetWaterRoot())->Release(ptr58.Modelloader_GetReferencedThis());
-        ptr58.FUN_0066b0d0(0);
+        ptr58.Reset_Class_0066b0d0(0);
     }
 }
-}  // namespace fnv_004ed3e0
+}  // namespace fnv_DestroyPlaceableWaterGroup
 
 class Handle4EE
 {
@@ -3058,21 +3079,22 @@ class Base4EE
     int unk70;
 };
 
-class FUN_004ee9f0 : public Base4EE
+class BSAnimGroupSequence_View : public Base4EE
 {
   public:
-    FUN_004ee9f0(const void* pvTarget, Source4EE* pkSource);
-    virtual ~FUN_004ee9f0();
+    BSAnimGroupSequence_View(const void* pvTarget, Source4EE* pkSource);
+    virtual ~BSAnimGroupSequence_View();
 
     Handle4EE m_kRoomNode;
 };
 
 // Initializes a Base4EE-derived object from a source: stores target and source name handles, copies interval and mode, then registers with the source.
 // @fnv 0x004ee9f0
+// src: GUESS 0x004ee9f0 (confidence: medium)
 // pdb: BSAnimGroupSequence::BSAnimGroupSequence | BSAnimGroupSequence.obj | debug, object-file run extension, low
 // pdb params: apAnimGroup, apSeq
 // pdb locals: cloningProcess
-FUN_004ee9f0::FUN_004ee9f0(const void* pvTarget, Source4EE* pkSource)
+BSAnimGroupSequence_View::BSAnimGroupSequence_View(const void* pvTarget, Source4EE* pkSource)
     : Base4EE(pkSource->GetList(), 0, 1), m_kRoomNode(0)
 {
     m_kRoomNode.Reset(pvTarget);
@@ -3084,10 +3106,10 @@ FUN_004ee9f0::FUN_004ee9f0(const void* pvTarget, Source4EE* pkSource)
 }
 
 
-struct FUN_004f5e20
+struct TESRegionGrassObjectList_View
 {
-    FUN_004f5e20(int flag);
-    ~FUN_004f5e20();
+    TESRegionGrassObjectList_View(int flag);
+    ~TESRegionGrassObjectList_View();
     int m_00;
     int m_04;
     int m_08;
@@ -3095,20 +3117,21 @@ struct FUN_004f5e20
     int m_10;
 };
 
-struct FUN_004f15f0 : TESRegionData
+struct TESRegionDataGrass : TESRegionData
 {
-    FUN_004f15f0();
-    ~FUN_004f15f0();
+    TESRegionDataGrass();
+    ~TESRegionDataGrass();
     virtual void v0();
-    FUN_004f5e20* m_08;
+    TESRegionGrassObjectList_View* m_08;
 };
 
-// Constructs the object and allocates a new FUN_004f5e20 with flag 1, storing it in m_08.
+// Constructs the object and allocates a new TESRegionGrassObjectList_View with flag 1, storing it in m_08.
 // @fnv 0x004f15f0
+// src: XBOX_DEBUG_PDB 0x004f15f0
 // pdb: TESRegionDataGrass::TESRegionDataGrass | TESRegionDataGrass.obj | debug, call graph, medium
-FUN_004f15f0::FUN_004f15f0()
+TESRegionDataGrass::TESRegionDataGrass()
 {
-    m_08 = new FUN_004f5e20(1);
+    m_08 = new TESRegionGrassObjectList_View(1);
 }
 
 class Base4F4
@@ -3142,11 +3165,11 @@ class List4F4
     void* m_pkNext;
 };
 
-class FUN_004f42a0 : public Base4F4
+class TESRegionDataSound : public Base4F4
 {
   public:
-    FUN_004f42a0();
-    virtual ~FUN_004f42a0();
+    TESRegionDataSound();
+    virtual ~TESRegionDataSound();
 
     RegionSoundCollectionState m_kData;
     List4F4 m_kList;
@@ -3154,8 +3177,9 @@ class FUN_004f42a0 : public Base4F4
 
 // Initializes the data range to zero and clears the list.
 // @fnv 0x004f42a0
+// src: XBOX_DEBUG_PDB 0x004f42a0
 // pdb: TESRegionDataSound::TESRegionDataSound | TESRegionDataSound.obj | debug, call graph, medium
-FUN_004f42a0::FUN_004f42a0()
+TESRegionDataSound::TESRegionDataSound()
 {
     m_kData.m_iFirst = 0;
     m_kData.m_iLast = 0;
@@ -3171,7 +3195,7 @@ class B4F72A0Point
 
 // Linearly interpolates between two points' values at fTime using their times, returning 0 if either point is null.
 // @fnv 0x004f72a0
-// src: COMMUNITY 0x004f72a0
+// src: XBOX_DEBUG_PDB 0x004f72a0
 // pdb: TESRegionPoint::XIntercept | TESRegionPoint.obj | debug, upstream name already matches, high
 // pdb params: apVertex1, apVertex2, afTestY
 // pdb locals: fxV2, fyV2
@@ -3187,7 +3211,7 @@ float __cdecl TESRegionPoint_XIntercept(B4F72A0Point* apVertex1, B4F72A0Point* a
 
 // Returns false if any point is null or the segments' bounding boxes don't overlap, then tests the segment intersection parameters against the denominator.
 // @fnv 0x004f7310
-// src: COMMUNITY 0x004f7310
+// src: XBOX_DEBUG_PDB 0x004f7310
 // pdb: TESRegionPoint::LineSegmentsIntersect | TESRegionPoint.obj | debug, upstream name already matches, high
 // pdb params: apP1, apP2, apR1, apR2
 // pdb locals: fyDistP1R1, fyLow, fP1P2xP1R1, fxLow, fxDistP1P2, fP1R1xR1R2, fyDistP1P2, fxHigh, fP1P2xR1R2, fyDistR1R2, fxDistP1R1, fxDistR1R2, fyHigh
@@ -3269,18 +3293,18 @@ bool __cdecl TESRegionPoint_LineSegmentsIntersect(NiPoint3* apP1, NiPoint3* apP2
 
 struct PolygonPoint
 {
-    float AStarSearch_EvaluateValue_006a7f50();
+    float GetX_006a7f50();
     float CombatTimer_GetTargetTime();
 };
 struct PolygonNode
 {
-    PolygonNode* FUN_00726070();
-    PolygonPoint** FUN_006815c0();
+    PolygonNode* BSstrcat_00726070();
+    PolygonPoint** GetItem_Class_006815c0();
 };
 float TESRegionPoint_XIntercept(PolygonPoint*, PolygonPoint*, float);
 struct Polygon : PolygonNode
 {
-    unsigned int FUN_0059bb30();
+    unsigned int GetThreadID_0059bb30();
     float TESRegionPointList_GetMinX();
     float TESRegionPointList_GetMaxX();
     float TESRegionPointList_GetMinY();
@@ -3289,7 +3313,7 @@ struct Polygon : PolygonNode
 };
 // NiPoint3-in-polygon test (even-odd crossing rule) after a bounding-box reject.
 // @fnv 0x004f8360
-// src: COMMUNITY 0x004f8360
+// src: XBOX_RETAIL_PDB 0x004f8360
 // pdb: TESRegionPointList::IsInsideRegion | TESRegionPointList.obj | retail, upstream name already matches, high
 // pdb params: apTest
 // pdb locals: pcurrentItem, fytest, fynext, fycurrent, pnext, pnextItem, pcurrent, icrossings, fxcurrent, fxnext, fxtest, buse
@@ -3303,9 +3327,9 @@ bool Polygon::TESRegionPointList_IsInsideRegion(PolygonPoint* apTest)
     float ay_;
     int count7 = 0;
     bool _crossing = false;
-    if (!apTest || FUN_0059bb30() < 3)
+    if (!apTest || GetThreadID_0059bb30() < 3)
         return false;
-    float x = apTest->AStarSearch_EvaluateValue_006a7f50();
+    float x = apTest->GetX_006a7f50();
     float by = apTest->CombatTimer_GetTargetTime();
     if (x < TESRegionPointList_GetMinX() || x > TESRegionPointList_GetMaxX() || by < TESRegionPointList_GetMinY() || by > GetMaxY())
         return false;
@@ -3313,13 +3337,13 @@ bool Polygon::TESRegionPointList_IsInsideRegion(PolygonPoint* apTest)
     PolygonNode* nextX = 0;
     do
     {
-        nextX = node6->FUN_00726070();
+        nextX = node6->BSstrcat_00726070();
         if (!nextX)
             nextX = this;
-        a2 = *node6->FUN_006815c0();
-        b_ = *nextX->FUN_006815c0();
-        bx = a2->AStarSearch_EvaluateValue_006a7f50();
-        ax = b_->AStarSearch_EvaluateValue_006a7f50();
+        a2 = *node6->GetItem_Class_006815c0();
+        b_ = *nextX->GetItem_Class_006815c0();
+        bx = a2->GetX_006a7f50();
+        ax = b_->GetX_006a7f50();
         if (bx > x && ax > x)
             _crossing = true;
         else if (bx > x || ax > x)
@@ -3348,19 +3372,19 @@ bool Polygon::TESRegionPointList_IsInsideRegion(PolygonPoint* apTest)
 struct RegionPointMatch
 {
     float SquaredDistanceTo(RegionPointMatch* other);
-    float EvaluateValue_004f71f0(RegionPointMatch* other);
+    float GetDistanceToPoint(RegionPointMatch* other);
     void TESRegionPoint_Copy(void* apCopyInto);
 };
 struct RegionNodeMatch
 {
     RegionPointMatch* point;
     RegionNodeMatch* next;
-    RegionPointMatch** FUN_006815c0();
-    RegionNodeMatch* FUN_00726070();
+    RegionPointMatch** GetItem_Class_006815c0();
+    RegionNodeMatch* BSstrcat_00726070();
 };
-struct FUN_004f87e0
+struct ConstructRegionPoint_Class
 {
-    FUN_004f87e0();
+    ConstructRegionPoint_Class();
     int x;
     int y;
     float range;
@@ -3369,7 +3393,7 @@ struct FUN_004f87e0
 };
 struct RegionMatch : RegionNodeMatch
 {
-    FUN_004f87e0* cache;
+    ConstructRegionPoint_Class* cache;
     bool TESRegionPointList_IsInsideRegion(RegionPointMatch* apTest);
     float ComputeRegionValue(RegionPointMatch* point, float range);
 };
@@ -3403,16 +3427,16 @@ float RegionMatch::ComputeRegionValue(RegionPointMatch* point, float range)
     g = this;
     do
     {
-        l = g->FUN_00726070();
+        l = g->BSstrcat_00726070();
         if (!l)
         {
             l = this;
             d = true;
         }
-        j = point->SquaredDistanceTo(*g->FUN_006815c0());
-        a = point->SquaredDistanceTo(*l->FUN_006815c0());
-        c = (*g->FUN_006815c0())->EvaluateValue_004f71f0(*l->FUN_006815c0());
-        b = (*g->FUN_006815c0())->SquaredDistanceTo(*l->FUN_006815c0());
+        j = point->SquaredDistanceTo(*g->GetItem_Class_006815c0());
+        a = point->SquaredDistanceTo(*l->GetItem_Class_006815c0());
+        c = (*g->GetItem_Class_006815c0())->GetDistanceToPoint(*l->GetItem_Class_006815c0());
+        b = (*g->GetItem_Class_006815c0())->SquaredDistanceTo(*l->GetItem_Class_006815c0());
         e = b - a + j;
         e /= (2.0 * c);
         if (e >= c)
@@ -3432,7 +3456,7 @@ float RegionMatch::ComputeRegionValue(RegionPointMatch* point, float range)
         i = f / range;
     if (cache)
         delete cache;
-    cache = new FUN_004f87e0;
+    cache = new ConstructRegionPoint_Class;
     point->TESRegionPoint_Copy(cache);
     cache->range = range;
     cache->value = i;
@@ -3490,7 +3514,7 @@ class Owner4FF
 };
 
 // @fnv 0x004ff070
-// src: XBOX_PDB 0x004ff070
+// src: XBOX_RETAIL_PDB 0x004ff070
 // pdb: BGSTalkingActivator::AddMobileObjectExtra | BGSTalkingActivator.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pobject
@@ -3507,13 +3531,13 @@ int Owner4FF::BGSTalkingActivator_AddMobileObjectExtra(Ref4FF* apRef)
 struct NodeLinkX
 {
     int unk0;
-    FUN_004ee360* m_pNext;
+    BSSimpleList_NiPointer_BSTempEffect* m_pNext;
 };
 class ListX
 {
   public:
     NiPointer<BSTempEffect> m_spNode;
-    FUN_004ee360* m_pHead;
+    BSSimpleList_NiPointer_BSTempEffect* m_pHead;
     void BSSimpleList_NiPointer_bhkAction_RemoveAll();
 };
 // Deletes all nodes in the m_pHead linked list and resets m_spNode to null.
@@ -3526,7 +3550,7 @@ void ListX::BSSimpleList_NiPointer_bhkAction_RemoveAll()
 {
     while (m_pHead)
     {
-        FUN_004ee360* pNext = ((NodeLinkX*)m_pHead)->m_pNext;
+        BSSimpleList_NiPointer_BSTempEffect* pNext = ((NodeLinkX*)m_pHead)->m_pNext;
         ((NodeLinkX*)m_pHead)->m_pNext = 0;
         delete m_pHead;
         m_pHead = pNext;
@@ -3534,30 +3558,31 @@ void ListX::BSSimpleList_NiPointer_bhkAction_RemoveAll()
     m_spNode = NiPointer<BSTempEffect>(0);
 }
 
-class List_009e03e0
+class DetailedActorPathHandler_List
 {
   public:
     void* m_pHead;
     void* m_pTail;
-    ~List_009e03e0();
+    ~DetailedActorPathHandler_List();
 };
 
 // The terminal description component follows the activator base at 0x90.
-class FUN_004ffba0 : public TESObjectACTI, public TESDescription
+class BGSTerminal : public TESObjectACTI, public TESDescription
 {
   public:
-    List_009e03e0 m_kList;
+    DetailedActorPathHandler_List m_kList;
 
-    void FUN_004ffc90();
-    virtual ~FUN_004ffba0();
+    void BGSTerminal_ClearData();
+    virtual ~BGSTerminal();
 };
 
-// Destructor that calls FUN_004ffc90.
+// Destructor that calls BGSTerminal_ClearData.
 // @fnv 0x004ffba0
+// src: XBOX_DEBUG_PDB 0x004ffba0
 // pdb: BGSTerminal::~BGSTerminal | BGSTerminal.obj | debug, object-file gap fill, medium
-FUN_004ffba0::~FUN_004ffba0()
+BGSTerminal::~BGSTerminal()
 {
-    FUN_004ffc90();
+    BGSTerminal_ClearData();
 }
 
 struct xMemObj
@@ -3792,16 +3817,17 @@ xNode* CreateScatterShapes(unsigned int aiQuadCount)
     return qpTd;
 }
 
-struct FUN_004f09e0
+struct DestroyRegionDataList_Class
 {
-    virtual ~FUN_004f09e0();
+    virtual ~DestroyRegionDataList_Class();
 };
 // @fnv 0x004f09e0
+// src: GUESS 0x004f09e0 (confidence: low)
 // pdb: TESRegionDataList::`scalar deleting destructor' | TESRegion.obj | debug, object-file gap fill, medium
-FUN_004f09e0::~FUN_004f09e0()
+DestroyRegionDataList_Class::~DestroyRegionDataList_Class()
 {}
 
-namespace fnv_004f6fc0 {
+namespace fnv_TESRegionPoint {
 struct Modifier
 {
     void __thiscall SetValue(float);
@@ -3810,28 +3836,28 @@ struct AlphaColor
 {
     void __thiscall TESRegionPoint_SetX(float);
 };
-struct Base006815c0
+struct GetItem_Base
 {
-    void __thiscall _ref_006815c0();
+    void __thiscall GetItem_ref_006815c0();
 };
-struct MyClass004f6fc0
+struct TESRegionPoint_MyClass
 {
-    MyClass004f6fc0* __thiscall TESRegionPoint_TESRegionPoint();
+    TESRegionPoint_MyClass* __thiscall TESRegionPoint_TESRegionPoint();
 };
-// Calls _ref_006815c0, then FUN_0052ce20 and SetValue each with 0.0f, and returns this.
+// Calls GetItem_ref_006815c0, then TESRegionPoint_SetX and SetValue each with 0.0f, and returns this.
 // @fnv 0x004f6fc0
-// src: XBOX_PDB 0x004f6fc0
+// src: XBOX_DEBUG_PDB 0x004f6fc0
 // pdb: TESRegionPoint::TESRegionPoint | TESRegionPoint.obj | debug, call graph, medium
-MyClass004f6fc0* __thiscall MyClass004f6fc0::TESRegionPoint_TESRegionPoint()
+TESRegionPoint_MyClass* __thiscall TESRegionPoint_MyClass::TESRegionPoint_TESRegionPoint()
 {
-    ((Base006815c0*)this)->_ref_006815c0();
+    ((GetItem_Base*)this)->GetItem_ref_006815c0();
     ((AlphaColor*)this)->TESRegionPoint_SetX(0.0f);
     ((Modifier*)this)->SetValue(0.0f);
     return this;
 }
-}  // namespace fnv_004f6fc0
+}  // namespace fnv_TESRegionPoint
 
-// FUN_004e3d60 v05 - one-pass transcription from the packet alone (/Od /Oy-)
+// UpdateWaterNoise v05 - one-pass transcription from the packet alone (/Od /Oy-)
 struct Vec4f
 {
     float v[4];
@@ -3966,8 +3992,8 @@ struct NavPtr
 {
     void* p;
     void* Modelloader_GetReferencedThis();
-    NavPtr& FUN_006e5cc0(const NavPtr& other);
-    void FUN_0066b0d0(void* arg);
+    NavPtr& Assign(const NavPtr& other);
+    void Reset_Class_0066b0d0(void* arg);
 };
 struct PropPtr
 {
@@ -3997,7 +4023,7 @@ struct Obj20
     float GetFloatAt144();
     float Sky_GetCurrentWeatherPct();
     float TESObjectWEAP_GetSpeed();
-    float FUN_006447f0();
+    float GetMaxFarNearRatio();
 };
 struct PropObj
 {
@@ -4025,12 +4051,12 @@ struct ParamObj
 };
 struct ProcObj
 {
-    int FUN_008d8520();
+    int BSShaderNoLightingProperty_GetBaseTexture();
 };
 struct ItemObj
 {
     ProcObj* CombatController_GetTarget();
-    PropObj* FUN_00a59d30(int arg);
+    PropObj* NiAVObject_GetProperty(int arg);
 };
 struct G4680Obj
 {
@@ -4042,12 +4068,12 @@ struct Map6c
     bool NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_GetAt(Obj20* obj, bool& oflag);
     void NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_SetAt(Obj20* obj, bool value);
 };
-extern GlobalObject_0045cf30 g_011c7b98;
+extern ConstructBoolSetting_GlobalObject bUsePerWorldSpaceWaterNoise;
 
 
 struct TESObj
 {
-    void FUN_004568c0(void* apfilename);
+    void TES_CreateTextureImage(void* apfilename);
 };
 struct ImgMgr
 {
@@ -4056,25 +4082,25 @@ struct ImgMgr
 };
 int __cdecl ImageSpaceEffectNoise_GetInstance();
 float __cdecl BSShaderManager_GetTimer(bool arg);
-float __cdecl sin_004e44b0(float value);
+float __cdecl PFSin(float value);
 float __cdecl cos(float value);
-float __cdecl FUN_004e4430(float value);
-float __cdecl BSMAX_00404010(float a, float b);
+float __cdecl RoundScaledValue_004e4430(float value);
+float __cdecl PrjMax_00404010(float a, float b);
 void __cdecl BSWrap(float* ptr, float a, float b);
 void* __cdecl BSShaderManager_GetRenderer();
 BSTextureManager* __stdcall BSShaderManager_GetTextureManager();
-extern int DAT_011ad81c;
-extern int DAT_011ad820;
-extern float DAT_011ffe48;
-extern Vec4f DAT_011ffe4c;
-extern Vec4f DAT_011ffe5c;
-extern Vec4f DAT_011ffe6c;
-extern float DAT_011ffe7c;
-extern float DAT_011ffe80;
-extern float DAT_011ffe84;
-extern float DAT_011ffe8c;
-extern float DAT_011ffe90;
-extern float DAT_011ffe94;
+extern int g_uiWaterNoiseWidth;
+extern int g_uiWaterNoiseHeight;
+extern float g_akB9B830Vectors_011ffe48;
+extern Vec4f g_fWaterNoiseLayerX_0;
+extern Vec4f g_fWaterNoiseLayerX_1;
+extern Vec4f g_fWaterNoiseLayerX_2;
+extern float g_fWaterNoiseScale_0;
+extern float g_fWaterNoiseScale_1;
+extern float g_fWaterNoiseScale_2;
+extern float g_fWaterNoiseStrength_0;
+extern float g_fWaterNoiseStrength_1;
+extern float g_fWaterNoiseShaderParamZ;
 struct Self
 {
     int f00[27];
@@ -4083,9 +4109,9 @@ struct Self
     void AssignMemberToSource(void* arg);
     void TESWaterSystem_UpdateWaterNoise(ParamObj* apWaterGroup);
 };
-// Iterates param's list; for entries whose ProcObj FUN_008d8520 returns 13, updates texture pointers and vectors and writes DAT_011ffe* globals.
+// Iterates param's list; for entries whose ProcObj BSShaderNoLightingProperty_GetBaseTexture returns 13, updates texture pointers and vectors and writes DAT_011ffe* globals.
 // @fnv 0x004e3d60
-// src: COMMUNITY 0x004e3d60
+// src: XBOX_RETAIL_PDB 0x004e3d60
 // pdb: TESWaterSystem::UpdateWaterNoise | TESWater.obj | retail, upstream name already matches, high
 // pdb params: apWaterGroup
 // pdb locals: waternext, wateriter, ptype, pwater, pref, pobj, pshader, pgeom, bfound, pprop, pkWaterProp, spTempTexture, dir1, dir2, ftime, dir0
@@ -4114,11 +4140,11 @@ void Self::TESWaterSystem_UpdateWaterNoise(ParamObj* apWaterGroup)
                     ProcObj* proc = item3->CombatController_GetTarget();
                     if (proc != 0)
                     {
-                        if (proc->FUN_008d8520() == 13)
+                        if (proc->BSShaderNoLightingProperty_GetBaseTexture() == 13)
                         {
-                            PropObj* propTemp = item->FUN_00a59d30(3);
+                            PropObj* propTemp = item->NiAVObject_GetProperty(3);
                             PropObj* pprop = propTemp;
-                            if (*g_011c7b98.Bool())
+                            if (*bUsePerWorldSpaceWaterNoise.Bool())
                             {
                                 if (pprop->m_134.Modelloader_GetReferencedThis() == 0)
                                 {
@@ -4137,7 +4163,7 @@ void Self::TESWaterSystem_UpdateWaterNoise(ParamObj* apWaterGroup)
                                     }
                                     else
                                     {
-                                        ((TESObj*)DAT_011dea10)->FUN_004568c0(obj->GetNoiseTextureName(&pprop->m_134, 1, 0));
+                                        ((TESObj*)g_TES_011dea10)->TES_CreateTextureImage(obj->GetNoiseTextureName(&pprop->m_134, 1, 0));
                                     }
                                     obj->SetByteAtOffset190(0);
                                 }
@@ -4146,49 +4172,49 @@ void Self::TESWaterSystem_UpdateWaterNoise(ParamObj* apWaterGroup)
                             {
                                 if (obj->m_30.Modelloader_GetReferencedThis() == 0)
                                 {
-                                    DAT_011ad81c = pprop->m_134.Modelloader_GetReferencedThis()->get37();
-                                    DAT_011ad820 = pprop->m_134.Modelloader_GetReferencedThis()->get38();
-                                    obj->m_30.FUN_0066b0d0(BSShaderManager_GetTextureManager()->BSTextureManager_BorrowRenderedTexture(BSShaderManager_GetRenderer(), 0x13, 0, 0, 0));
+                                    g_uiWaterNoiseWidth = pprop->m_134.Modelloader_GetReferencedThis()->get37();
+                                    g_uiWaterNoiseHeight = pprop->m_134.Modelloader_GetReferencedThis()->get38();
+                                    obj->m_30.Reset_Class_0066b0d0(BSShaderManager_GetTextureManager()->BSTextureManager_BorrowRenderedTexture(BSShaderManager_GetRenderer(), 0x13, 0, 0, 0));
                                 }
                             }
-                            pprop->m_138.FUN_006e5cc0(obj->m_30);
+                            pprop->m_138.Assign(obj->m_30);
                             bool oflag = false;
                             if (!m_6c.NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectREFR_bool_GetAt(obj, oflag))
                             {
                                 if (pprop->m_134.Modelloader_GetReferencedThis() != 0)
                                 {
-                                    DAT_011ffe48 = pprop->m_11c;
+                                    g_akB9B830Vectors_011ffe48 = pprop->m_11c;
                                     float f_44 = BSShaderManager_GetTimer(true);
                                     float f_40 = obj->GetFieldE8Float();
                                     float zf4c = obj->GetFieldEC();
                                     float f48 = obj->Projectile_GetSpreadLooking();
-                                    obj->m_34.v[0] += (double)sin_004e44b0((float)(f_40 * 0.01745329238474369)) *
+                                    obj->m_34.v[0] += (double)PFSin((float)(f_40 * 0.01745329238474369)) *
                                                       (obj->Sky_GetCurrentWeatherPct() * f_44);
                                     obj->m_34.v[1] +=
                                         (double)cos((float)(f_40 * 0.01745329238474369)) * (obj->Sky_GetCurrentWeatherPct() * f_44);
-                                    obj->m_44.v[0] += (double)sin_004e44b0((float)(zf4c * 0.01745329238474369)) *
+                                    obj->m_44.v[0] += (double)PFSin((float)(zf4c * 0.01745329238474369)) *
                                                       (obj->TESObjectWEAP_GetSpeed() * f_44);
                                     obj->m_44.v[1] +=
                                         (double)cos((float)(zf4c * 0.01745329238474369)) * (obj->TESObjectWEAP_GetSpeed() * f_44);
-                                    obj->m_54.v[0] += (double)sin_004e44b0((float)(f48 * 0.01745329238474369)) *
-                                                      (obj->FUN_006447f0() * f_44);
+                                    obj->m_54.v[0] += (double)PFSin((float)(f48 * 0.01745329238474369)) *
+                                                      (obj->GetMaxFarNearRatio() * f_44);
                                     obj->m_54.v[1] +=
-                                        (double)cos((float)(f48 * 0.01745329238474369)) * (obj->FUN_006447f0() * f_44);
+                                        (double)cos((float)(f48 * 0.01745329238474369)) * (obj->GetMaxFarNearRatio() * f_44);
                                     BSWrap(&obj->m_34.v[0], 0.0f, 1.0f);
                                     BSWrap(&obj->m_34.v[1], 0.0f, 1.0f);
                                     BSWrap(&obj->m_44.v[0], 0.0f, 1.0f);
                                     BSWrap(&obj->m_44.v[1], 0.0f, 1.0f);
                                     BSWrap(&obj->m_54.v[0], 0.0f, 1.0f);
                                     BSWrap(&obj->m_54.v[1], 0.0f, 1.0f);
-                                    DAT_011ffe4c = obj->m_34;
-                                    DAT_011ffe5c = obj->m_44;
-                                    DAT_011ffe6c = obj->m_54;
-                                    DAT_011ffe7c = BSMAX_00404010(1.0f, FUN_004e4430(obj->GetField130() / 100.0));
-                                    DAT_011ffe80 = BSMAX_00404010(1.0f, FUN_004e4430(obj->TESObjectWEAP_GetShotsPerSecond() / 100.0));
-                                    DAT_011ffe84 = BSMAX_00404010(1.0f, FUN_004e4430(obj->GetFootWeight() / 100.0));
-                                    DAT_011ffe8c = obj->TESEffectShader_GetAddOnScaleStart();
-                                    DAT_011ffe90 = obj->TESObjectWEAP_GetFiringRumbleRightMotorStrength();
-                                    DAT_011ffe94 = obj->GetFloatAt144();
+                                    g_fWaterNoiseLayerX_0 = obj->m_34;
+                                    g_fWaterNoiseLayerX_1 = obj->m_44;
+                                    g_fWaterNoiseLayerX_2 = obj->m_54;
+                                    g_fWaterNoiseScale_0 = PrjMax_00404010(1.0f, RoundScaledValue_004e4430(obj->GetField130() / 100.0));
+                                    g_fWaterNoiseScale_1 = PrjMax_00404010(1.0f, RoundScaledValue_004e4430(obj->TESObjectWEAP_GetShotsPerSecond() / 100.0));
+                                    g_fWaterNoiseScale_2 = PrjMax_00404010(1.0f, RoundScaledValue_004e4430(obj->GetFootWeight() / 100.0));
+                                    g_fWaterNoiseStrength_0 = obj->TESEffectShader_GetAddOnScaleStart();
+                                    g_fWaterNoiseStrength_1 = obj->TESObjectWEAP_GetFiringRumbleRightMotorStrength();
+                                    g_fWaterNoiseShaderParamZ = obj->GetFloatAt144();
                                     ImgMgr::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_RenderEffect_2(0x21, BSShaderManager_GetRenderer(),
                                                                          pprop->m_134.Modelloader_GetReferencedThis(),
                                                                          obj->m_30.Modelloader_GetReferencedThis(), 0, 1);

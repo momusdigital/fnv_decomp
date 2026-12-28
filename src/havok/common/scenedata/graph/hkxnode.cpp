@@ -45,10 +45,10 @@ template <typename T, typename A> __forceinline hkArray<T, A>::~hkArray()
     this->m_iCapacityState = 0x80000000;
 }
 
-class FUN_00dff6a0
+class hkpDisplayBindingData_PhysicsSystem
 {
   public:
-    ~FUN_00dff6a0() throw();
+    ~hkpDisplayBindingData_PhysicsSystem() throw();
 
     hkReferencedObject m_kBase;
     hkArray<hkDFF6::ReferenceCountedPointer<hkReferencedObject> > m_kChildList;
@@ -57,6 +57,7 @@ class FUN_00dff6a0
 
 // Destructor for a DFF6 node that releases its child list and owner reference.
 // @fnv 0x00dff6a0
+// src: XBOX_RETAIL_PDB 0x00dff6a0
 // pdb: hkpDisplayBindingData::PhysicsSystem::~PhysicsSystem | hkpDisplayBindingDataClass.obj | retail, object-file gap fill, high
-FUN_00dff6a0::~FUN_00dff6a0() throw()
+hkpDisplayBindingData_PhysicsSystem::~hkpDisplayBindingData_PhysicsSystem() throw()
 {}

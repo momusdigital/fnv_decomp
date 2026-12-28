@@ -7,5 +7,5 @@ class ActorManagerPacket
 };
 #include "../../../../include/NiFixedString.h"
 extern NiFixedString EmptyFS;
-extern char* DAT_011f3ec0;
-extern char* DAT_011f3ec4;
+extern char* g_kEndTextKeyName;
+extern char* g_kStartTextKeyName;

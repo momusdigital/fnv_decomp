@@ -60,7 +60,7 @@ struct Q4
     int r4;
 };
 
-extern void*(__stdcall* DAT_00fdf28c)(int, int, int, void*);
+extern void*(__stdcall* g_pfnSendMessage)(int, int, int, void*);
 int sprintf_s(char*, unsigned int, const char*, ...);
 const char* PrepareScriptMessage(const char*, bool);
 
@@ -129,22 +129,22 @@ void LockCtx::NiTreeCtrl_AddControllerSequence(int arg1, NiControllerSequence* a
         if (h)
         {
             sprintf_s(eb, 0x100, "%s: %s, Count: %d, Blend: %0.2f", arg2->GetTESPackageList()->a, s,
-                      arg2->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), (double)h / 30.0);
+                      arg2->GetFormID_0084e3a0_2(), (double)h / 30.0);
         }
         else if (a || p)
         {
             sprintf_s(eb, 0x100, "%s: %s, Count: %d, BlendIn: %0.2f, BlendOut: %0.2f", arg2->GetTESPackageList()->a,
-                      s, arg2->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), (double)a / 30.0, (double)p / 30.0);
+                      s, arg2->GetFormID_0084e3a0_2(), (double)a / 30.0, (double)p / 30.0);
         }
         else
         {
-            sprintf_s(eb, 0x100, "%s: %s, Count: %d", arg2->GetTESPackageList()->a, s, arg2->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            sprintf_s(eb, 0x100, "%s: %s, Count: %d", arg2->GetTESPackageList()->a, s, arg2->GetFormID_0084e3a0_2());
         }
         ba.msg = PrepareScriptMessage(eb, false);
         b.kind = 5;
         b.kind2 = b.kind;
         k.v = arg1;
-        k.v = (int)DAT_00fdf28c(m_iThirdValue, 0x1100, 0, &k.v);
+        k.v = (int)g_pfnSendMessage(m_iThirdValue, 0x1100, 0, &k.v);
         arg1 = k.v;
         arg2->GetViewerStrings(reinterpret_cast<NiViewerStringsArray*>(f));
         unsigned int i;
@@ -153,7 +153,7 @@ void LockCtx::NiTreeCtrl_AddControllerSequence(int arg1, NiControllerSequence* a
             ba.msg = PrepareScriptMessage(*f->GetFlag(i), false);
             b.kind = 6;
             b.kind2 = b.kind;
-            DAT_00fdf28c(m_iThirdValue, 0x1100, 0, &k.v);
+            g_pfnSendMessage(m_iThirdValue, 0x1100, 0, &k.v);
         }
         f->RemoveAll();
         delete f;
@@ -165,15 +165,15 @@ void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 struct CellFile
 {
-    unsigned char FUN_00472660();
-    bool FUN_00471c20();
-    void* FUN_00467bb0();
+    unsigned char GetTESForm();
+    bool IsMasterFile();
+    void* GetOffset();
     int TESFile_GetTESChunk();
     unsigned int GetField25C();
-    void FUN_00472890(void*, unsigned int);
+    void TESFile_GetChunkData(void*, unsigned int);
     void ReadChunkInt(void*);
-    bool FUN_00401680();
-    bool FUN_004726f0();
+    bool IsEndianConversionRequired();
+    bool TESFile_NextChunk();
 };
 struct CellForm
 {
@@ -267,7 +267,7 @@ struct CellFullName
     unsigned int stringData, stringLength;
 };
 void ReadFullName(CellFullName*, CellFile*);
-struct FUN_0058efd0
+struct ImpactSwap_Class
 {
     unsigned int unk000;
     unsigned int unk004;
@@ -356,20 +356,20 @@ struct FUN_0058efd0
     unsigned int unk150;
     unsigned int unk154;
     unsigned int unk158;
-    FUN_0058efd0();
-    void FUN_0058f180(CellFile*);
+    ImpactSwap_Class();
+    void Load_Class(CellFile*);
 };
 struct CellExtra
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     void ExtraDataList_Load(CellFile*, CellForm*);
-    FUN_0058efd0* ExtraDataList_GetImpactSwap();
-    void ExtraDataList_SetImpactSwap(FUN_0058efd0*);
+    ImpactSwap_Class* ExtraDataList_GetImpactSwap();
+    void ExtraDataList_SetImpactSwap(ImpactSwap_Class*);
 };
 struct CellString
 {
     unsigned int data, size;
-    void FUN_00489100(char*);
+    void SetFullName(char*);
 };
 struct CellExterior
 {
@@ -383,8 +383,8 @@ struct CellEnvironment
 {
     bool TESDataHandler_GetSaveLoadGame();
 };
-extern CellEnvironment* DAT_011c3f2c;
-extern float DAT_01016970;
+extern CellEnvironment* g_dataHandler_011c3f2c_2;
+extern float g_fPrjMaxDistance_01016970;
 struct CellLoader : CellForm, CellFullName
 {
     unsigned char flags;
@@ -427,26 +427,26 @@ struct CellLoader : CellForm, CellFullName
     CellExtra* GetExtraDataList();
     void TESObjectCELL_SetWaterHeight(float);
     void CreateCellData();
-    bool FUN_00425fd0();
+    bool GetSeenData();
     void SetInteriorDataValue(void*);
     CellExterior* GetExteriorData_005445d0();
     CellInterior* GetInteriorData_00544600();
-    void FUN_00484ab0(bool);
+    void SetInitializationState_00484ab0(bool);
     bool TESObjectCELL_Load(CellFile* apFile);
 };
 // @fnv 0x005422d0
-// src: XBOX_PDB 0x005422d0
+// src: XBOX_RETAIL_PDB 0x005422d0
 // pdb: TESObjectCELL::Load | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, iformoffset, formid, pMessage, pswap, iid, isize, ptemp, ival, pdata
 bool CellLoader::TESObjectCELL_Load(CellFile* apFile)
 {
-    unsigned char formTypeSlot15 = apFile->FUN_00472660();
+    unsigned char formTypeSlot15 = apFile->GetTESForm();
     if (formTypeSlot15 != 0x39)
         return false;
     void* savedSourceSlot15 = 0;
-    if (apFile->FUN_00471c20())
-        savedSourceSlot15 = apFile->FUN_00467bb0();
+    if (apFile->IsMasterFile())
+        savedSourceSlot15 = apFile->GetOffset();
     CallWithThis(apFile);
     do
     {
@@ -456,7 +456,7 @@ bool CellLoader::TESObjectCELL_Load(CellFile* apFile)
         case 0x44494445:  // EDID
         {
             char* editorId = (char*)_alloca(apFile->GetField25C());
-            apFile->FUN_00472890(editorId, 512);
+            apFile->TESFile_GetChunkData(editorId, 512);
             SetEditorId(editorId);
             break;
         }
@@ -558,13 +558,13 @@ bool CellLoader::TESObjectCELL_Load(CellFile* apFile)
         case 0x46504d49:  // IMPF
         case 0x53504d49:  // IMPS
         {
-            ::FUN_0058efd0* imageSpace = GetExtraDataList()->ExtraDataList_GetImpactSwap();
+            ::ImpactSwap_Class* imageSpace = GetExtraDataList()->ExtraDataList_GetImpactSwap();
             if (!imageSpace)
             {
-                imageSpace = new ::FUN_0058efd0;
+                imageSpace = new ::ImpactSwap_Class;
                 GetExtraDataList()->ExtraDataList_SetImpactSwap(imageSpace);
             }
-            imageSpace->FUN_0058f180(apFile);
+            imageSpace->Load_Class(apFile);
             break;
         }
         case 0x504d544c:  // LTMP
@@ -580,8 +580,8 @@ bool CellLoader::TESObjectCELL_Load(CellFile* apFile)
             if (textSize)
             {
                 char* text = (char*)_alloca(textSize);
-                apFile->FUN_00472890(text, textSize);
-                name.FUN_00489100(text);
+                apFile->TESFile_GetChunkData(text, textSize);
+                name.SetFullName(text);
             }
             break;
         }
@@ -599,15 +599,15 @@ bool CellLoader::TESObjectCELL_Load(CellFile* apFile)
                 flags = (unsigned char)oldFlags;
             }
             else
-                apFile->FUN_00472890(&flags, 1);
+                apFile->TESFile_GetChunkData(&flags, 1);
             if (!(flags & 1))
                 flags |= 2;
             if ((flags & 1) && (flags & 0x80))
-                TESObjectCELL_SetWaterHeight(DAT_01016970);
-            if (!DAT_011c3f2c->TESDataHandler_GetSaveLoadGame())
+                TESObjectCELL_SetWaterHeight(g_fPrjMaxDistance_01016970);
+            if (!g_dataHandler_011c3f2c_2->TESDataHandler_GetSaveLoadGame())
                 flags &= ~0x40;
             CreateCellData();
-            if (FUN_00425fd0() && savedSourceSlot15)
+            if (GetSeenData() && savedSourceSlot15)
                 SetInteriorDataValue(savedSourceSlot15);
             break;
         }
@@ -616,10 +616,10 @@ bool CellLoader::TESObjectCELL_Load(CellFile* apFile)
             CellExterior* exterior = GetExteriorData_005445d0();
             if (exterior)
             {
-                if (apFile->FUN_00401680() && apFile->GetField25C() != 12)
+                if (apFile->IsEndianConversionRequired() && apFile->GetField25C() != 12)
                     exterior->TwoValues_Endian();
-                apFile->FUN_00472890(exterior, 12);
-                if (apFile->FUN_00401680())
+                apFile->TESFile_GetChunkData(exterior, 12);
+                if (apFile->IsEndianConversionRequired())
                     exterior->TwoValues_Endian();
             }
             break;
@@ -629,16 +629,16 @@ bool CellLoader::TESObjectCELL_Load(CellFile* apFile)
             CellInterior* interior = GetInteriorData_00544600();
             if (interior)
             {
-                if (apFile->FUN_00401680() && apFile->GetField25C() != 44)
+                if (apFile->IsEndianConversionRequired() && apFile->GetField25C() != 44)
                     interior->INTERIOR_DATA_Endian();
-                apFile->FUN_00472890(interior, 44);
-                if (apFile->FUN_00401680())
+                apFile->TESFile_GetChunkData(interior, 44);
+                if (apFile->IsEndianConversionRequired())
                     interior->INTERIOR_DATA_Endian();
             }
             break;
         }
         }
-    } while (apFile->FUN_004726f0());
-    FUN_00484ab0(false);
+    } while (apFile->TESFile_NextChunk());
+    SetInitializationState_00484ab0(false);
     return true;
 }

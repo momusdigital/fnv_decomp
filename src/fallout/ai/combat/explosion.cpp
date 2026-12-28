@@ -31,10 +31,10 @@
 
 
 // @fnv 0x009ac170
-// src: COMMUNITY 0x009ac170
+// src: GUESS 0x009ac170 (confidence: high)
 // pdb: Explosion::SetActorCause | Explosion.obj | debug, object-file gap fill, low
 // pdb params: apActorCause
-void __thiscall Explosion::SetActorCause_009ac170(ActorCause* apActorCause)
+void __thiscall Explosion::SetExplosionActorCause(ActorCause* apActorCause)
 {
     spActorCause = apActorCause;
 }
@@ -52,12 +52,12 @@ void* Explosion::Destroy(unsigned int flags)
     return this;
 }
 
-extern NiRTTI g_01268420;
+extern NiRTTI g_kBhkLiquidActionRTTI;
 
 // @fnv 0x009ae240
 const NiRTTI* __thiscall bhkLiquidAction::GetRTTI() const
 {
-    return &g_01268420;
+    return &g_kBhkLiquidActionRTTI;
 }
 
 // src: XBOX_PDB 0x00458b50
@@ -66,16 +66,16 @@ NavMesh* NavMeshPtr::AnimatingText_GetFullText()
     return 0;
 }
 
-struct FUN_009afc30_shell
+struct getHits_Class
 {
     NavMeshPtr m_navMeshPtr;
     NavMesh* hkpFixedBufferCdPointCollector_getHits();
 };
 
 // @fnv 0x009afc30
-// src: XBOX_PDB 0x009afc30
+// src: XBOX_DEBUG_PDB 0x009afc30
 // pdb: hkpFixedBufferCdPointCollector::getHits | Explosion.obj | debug, upstream name already matches, high
-NavMesh* FUN_009afc30_shell::hkpFixedBufferCdPointCollector_getHits()
+NavMesh* getHits_Class::hkpFixedBufferCdPointCollector_getHits()
 {
     return ((NavMeshPtr*)((char*)this + 8))->AnimatingText_GetFullText();
 }
@@ -88,10 +88,10 @@ struct MobileObjectLoadStep
 };
 
 // @fnv 0x009b2770
-// src: XBOX_PDB 0x009b2770
+// src: XBOX_DEBUG_PDB 0x009b2770
 // pdb: Explosion::FinishLoadGame | Explosion.obj | debug, object-file gap fill, medium
 // pdb params: apLoadGameBuffer
-void Explosion::FinishLoadGame_009b2770(BGSLoadFormBuffer* apLoadGameBuffer)
+void Explosion::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     reinterpret_cast<MobileObjectLoadStep*>(this)->ApplyLoadBuffer(apLoadGameBuffer);
 }
@@ -104,32 +104,33 @@ int BSOcclusionPlane::Explosion_IsDistant()
     return !GetCullResult();
 }
 
-struct FUN_009afbb0_shell
+struct ScalarDeletingDestructor_Class
 {
-    virtual ~FUN_009afbb0_shell();
-    void* FUN_009afbb0(unsigned int flags);
+    virtual ~ScalarDeletingDestructor_Class();
+    void* ScalarDeletingDestructor(unsigned int flags);
     void hkpFixedBufferCdPointCollector_dtor();
 };
 
-extern "C" void __cdecl Object_UpdateFields_009afbe0(void*);
+extern "C" void __cdecl FreeHavokBlockOf24Bytes(void*);
 
-// Calls FUN_009afc10, then if bit 0 of flags is set calls FUN_009afbe0 on this, and returns this.
+// Calls hkpFixedBufferCdPointCollector::~hkpFixedBufferCdPointCollector, then if bit 0 of flags is set calls FreeHavokBlockOf24Bytes on this, and returns this.
 // @fnv 0x009afbb0
+// src: EXE 0x009afbb0
 // pdb: hkpFixedBufferCdPointCollector::`scalar deleting destructor' | Explosion.obj | retail, vtable slot, high
-void* FUN_009afbb0_shell::FUN_009afbb0(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
     hkpFixedBufferCdPointCollector_dtor();
     if (flags & 1)
-        Object_UpdateFields_009afbe0(this);
+        FreeHavokBlockOf24Bytes(this);
     return this;
 }
 
-struct FUN_00621100_shell
+struct SetVtable_Class
 {
     void __thiscall SetVtable(void);
 };
 
-struct FUN_009afc10_shell
+struct hkpFixedBufferCdPointCollector_Class
 {
     void __thiscall hkpFixedBufferCdPointCollector_dtor();
 };
@@ -137,12 +138,12 @@ struct FUN_009afc10_shell
 // @fnv 0x009afc10
 // src: XBOX_DEBUG_PDB 0x009afc10
 // pdb: hkpFixedBufferCdPointCollector::~hkpFixedBufferCdPointCollector | Explosion.obj | debug, call graph (shared callers), high
-void __thiscall FUN_009afc10_shell::hkpFixedBufferCdPointCollector_dtor()
+void __thiscall hkpFixedBufferCdPointCollector_Class::hkpFixedBufferCdPointCollector_dtor()
 {
-    ((FUN_00621100_shell*)this)->SetVtable();
+    ((SetVtable_Class*)this)->SetVtable();
 }
 
-struct FUN_009afc50_shell
+struct getNumHits_Class
 {
     char m_auiShapeKeys[0x14];
     NavMeshPtr m_navMeshPtr;
@@ -150,45 +151,47 @@ struct FUN_009afc50_shell
 };
 
 // @fnv 0x009afc50
-// src: XBOX_PDB 0x009afc30
+// src: XBOX_DEBUG_PDB 0x009afc50
 // pdb: hkpFixedBufferCdPointCollector::getNumHits | Explosion.obj | debug, call graph, high
-NavMesh* FUN_009afc50_shell::hkpFixedBufferCdPointCollector_getHits()
+NavMesh* getNumHits_Class::hkpFixedBufferCdPointCollector_getHits()
 {
     return m_navMeshPtr.AnimatingText_GetFullText();
 }
 
-void __cdecl FUN_009ac940(void*);
-struct FUN_009ac910_shell
+void __cdecl DestroyTargetList_Class(void*);
+struct DeleteExplosionTarget_Class
 {
-    void __thiscall FUN_009ac940();
-    void* __thiscall FUN_009ac910(unsigned int flags);
+    void __thiscall DestroyTargetList_Class();
+    void* __thiscall DeleteExplosionTarget(unsigned int flags);
 };
-// Calls FUN_009ac940, then frees this with _Deallocate when flags has bit 0 set, and returns this.
+// Calls DestroyTargetList_Class, then frees this with _Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x009ac910
+// src: GUESS 0x009ac910 (confidence: medium)
 // pdb: Explosion::ExplosionTarget::`scalar deleting destructor' | Explosion.obj | debug, object-file run extension, low
-void* __thiscall FUN_009ac910_shell::FUN_009ac910(unsigned int flags)
+void* __thiscall DeleteExplosionTarget_Class::DeleteExplosionTarget(unsigned int flags)
 {
-    FUN_009ac940();
+    DestroyTargetList_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00cbc920_shell
+struct DestroyLiquidAction_Class_00cbc920
 {
-    void __thiscall FUN_00cbc920();
+    void __thiscall DestroyLiquidAction_Class();
 };
 struct StandIn
 {
-    void* __thiscall FUN_009ae250(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00cbc920 on this, then frees this with _delete when flags has bit 0 set, and returns this.
+// Calls DestroyLiquidAction_Class on this, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x009ae250
+// src: EXE 0x009ae250
 // pdb: bhkLiquidAction::`scalar deleting destructor' | Explosion.obj | retail, vtable slot, high
-void* StandIn::FUN_009ae250(unsigned int flags)
+void* StandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_00cbc920_shell*)this)->FUN_00cbc920();
+    ((DestroyLiquidAction_Class_00cbc920*)this)->DestroyLiquidAction_Class();
     if (flags & 1)
         _delete(this, 0x40);
     return this;
@@ -202,7 +205,7 @@ struct GameTimerAccessorBridge
 extern GameTimerRecord g_timeGlobal;
 
 // @fnv 0x009ae580
-// src: XBOX_PDB 0x009ae580
+// src: XBOX_RETAIL_PDB 0x009ae580
 // pdb: Explosion::ProcessMovement | Explosion.obj | retail, upstream name already matches, high
 // pdb params: afDelta
 // pdb locals: fdelta
@@ -213,7 +216,7 @@ void Explosion::ProcessMovement(float afDelta)
     fAge += fdelta;
 }
 
-BSAudio* __cdecl _FUN_00c85750();
+BSAudio* __cdecl hkMemoryRouter_getInstance_00c85750();
 struct UnkObj
 {
     virtual void f0();
@@ -221,35 +224,35 @@ struct UnkObj
     virtual void f2(void*, int);
 };
 // @fnv 0x009afbe0
-// src: GUESS 0x009afbe0 (confidence: low)
+// src: GUESS 0x009afbe0 (confidence: high)
 // pdb: hkpFixedBufferCdPointCollector::operator delete | Explosion.obj | debug, call graph, medium
 // pdb params: p
-void __cdecl Object_UpdateFields_009afbe0(void* a1)
+void __cdecl FreeHavokBlockOf24Bytes(void* a1)
 {
     if (a1 != 0)
     {
-        UnkObj* v = (UnkObj*)_FUN_00c85750()->GetAudioBackendData();
+        UnkObj* v = (UnkObj*)hkMemoryRouter_getInstance_00c85750()->GetAudioBackendData();
         v->f2(a1, 0x18);
     }
 }
 
-struct H00622570
+struct SetFlag_Class
 {
-    void __thiscall UpdateState_00622570(bool);
+    void __thiscall SetFlag(bool);
 };
-struct S009afc70
+struct hkpFixedBufferCdPointCollector
 {
     char m_auiShapeKeys[0x14];
     NavMeshPtr m_navMeshPtr;
     void* __thiscall hkpFixedBufferCdPointCollector_hasHit(void*);
 };
-// Calls FUN_00622570 on a1 with true when m_navMeshPtr.FUN_00458b50() returns a value greater than 0, then returns a1.
+// Calls SetFlag_Class on a1 with true when m_navMeshPtr.GetFullText() returns a value greater than 0, then returns a1.
 // @fnv 0x009afc70
-// src: COMMUNITY 0x009afc70
+// src: XBOX_DEBUG_PDB 0x009afc70
 // pdb: hkpFixedBufferCdPointCollector::hasHit | Explosion.obj | debug, upstream name already matches, high
-void* __thiscall S009afc70::hkpFixedBufferCdPointCollector_hasHit(void* apTarget)
+void* __thiscall hkpFixedBufferCdPointCollector::hkpFixedBufferCdPointCollector_hasHit(void* apTarget)
 {
-    ((H00622570*)apTarget)->UpdateState_00622570((int)m_navMeshPtr.AnimatingText_GetFullText() > 0);
+    ((SetFlag_Class*)apTarget)->SetFlag((int)m_navMeshPtr.AnimatingText_GetFullText() > 0);
     return apTarget;
 }
 
@@ -302,19 +305,19 @@ struct RagdollCallView
     virtual void F21(int)
     {}
 };
-struct FUN_009b0d30_shell
+struct hkpRigidBody_View
 {
-    void __thiscall activate_00c9c1d0();
+    void __thiscall Update_00c9c1d0();
     void __thiscall hkpRigidBody_applyAngularImpulse(int);
 };
 // @fnv 0x009b0d30
-// src: COMMUNITY 0x009b0d30
+// src: XBOX_RETAIL_PDB 0x009b0d30
 // pdb: hkpRigidBody::applyAngularImpulse | Explosion.obj | retail, upstream name already matches, high
 // pdb params: imp
 // pdb locals: assertBuf, ostr
-void __thiscall FUN_009b0d30_shell::hkpRigidBody_applyAngularImpulse(int imp)
+void __thiscall hkpRigidBody_View::hkpRigidBody_applyAngularImpulse(int imp)
 {
-    this->activate_00c9c1d0();
+    this->Update_00c9c1d0();
     reinterpret_cast<RagdollCallView*>(reinterpret_cast<TESDataHandler*>(this)->GetBGSRagdollList())->F21(imp);
 }
 
@@ -373,17 +376,18 @@ struct ExplosionFlagAccessor
 {
     bool __thiscall HasAnyFlags(int);
 };
-extern Setting originalRuntimeFloatSetting818;
+extern Setting fBSUnitsPerFoot;
 // @fnv 0x009ad5a0
+// src: XBOX_DEBUG_PDB 0x009ad5a0
 // pdb: BGSExplosion::GetRadiationRadiusBSUnits | Explosion.obj | debug, object-file gap fill, medium
 float __thiscall BGSExplosion::GetScaledValue()
 {
     return (float)(reinterpret_cast<ExplosionFlagAccessor*>(this)->HasAnyFlags(1) ? (double)Data.m_fImpactThirdValue
-                                  : (double)(Data.m_fImpactThirdValue * *originalRuntimeFloatSetting818.Float()));
+                                  : (double)(Data.m_fImpactThirdValue * *fBSUnitsPerFoot.Float()));
 }
 
-extern const float runtimeFloatSettingDefault247;
-struct FUN_009ae0f0
+extern const float kFloat_5000_01030020;
+struct hkUnaryActionCinfo
 {
     char _pad[8];
     float m8;
@@ -391,15 +395,15 @@ struct FUN_009ae0f0
     float m10;
     float m14;
     void __thiscall hkUnaryActionCinfo_hkUnaryActionCinfo();
-    FUN_009ae0f0();
+    hkUnaryActionCinfo();
 };
-// Calls FUN_00537bb0, then sets m8 to runtimeFloatSettingDefault247 and mC, m10, m14 to 15.0f, 64.0f, 15.0f.
+// Calls hkUnaryActionCinfo::hkUnaryActionCinfo, then sets m8 to kFloat_5000_01030020 and mC, m10, m14 to 15.0f, 64.0f, 15.0f.
 // @fnv 0x009ae0f0
 // pdb: hkLiquidActionCinfo::hkLiquidActionCinfo | Explosion.obj | debug, object-file run extension, low
-FUN_009ae0f0::FUN_009ae0f0()
+hkUnaryActionCinfo::hkUnaryActionCinfo()
 {
     hkUnaryActionCinfo_hkUnaryActionCinfo();
-    m8 = runtimeFloatSettingDefault247;
+    m8 = kFloat_5000_01030020;
     mC = 15.0f;
     m10 = 64.0f;
     m14 = 15.0f;
@@ -410,7 +414,7 @@ void* __cdecl operator new(unsigned int);
 // the SOUND_LEVEL typedef imported by BaseProcess.h.
 TESForm* GetFormByID(unsigned int);
 ActorCause* ActorCause_GetActorCauseByID(int);
-struct FUN_00825ad0
+struct ConstructExtraDataWithValue_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -421,15 +425,15 @@ struct FUN_00825ad0
     unsigned int uiFormID18;
     unsigned int uiFormID1C;
     unsigned int uiFormID20;
-    FUN_00825ad0(void* apOwner);
+    ConstructExtraDataWithValue_Class(void* apOwner);
 };
 
 // @fnv 0x009b22c0
-// src: XBOX_PDB 0x009b22c0
+// src: XBOX_RETAIL_PDB 0x009b22c0
 // pdb: Explosion::LoadGame | Explosion.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
 // pdb locals: iactorCauseID, bhasCaster
-void Explosion::LoadGame_009b22c0(BGSLoadFormBuffer* apLoadGameBuffer)
+void Explosion::Explosion_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     MobileObject::ApplyLoadBuffer(apLoadGameBuffer);
     apLoadGameBuffer->ReadTypedData(static_cast<void*>(&fAge), 4u);
@@ -462,10 +466,10 @@ void Explosion::LoadGame_009b22c0(BGSLoadFormBuffer* apLoadGameBuffer)
     if (bhasCaster)
     {
         if (!pCaster)
-            pCaster = reinterpret_cast<NonActorMagicCaster*>(new FUN_00825ad0(this));
-        apLoadGameBuffer->ReadFormIdentifier(static_cast<void*>(&reinterpret_cast<FUN_00825ad0*>(pCaster)->uiFormID18));
-        apLoadGameBuffer->ReadFormIdentifier(static_cast<void*>(&reinterpret_cast<FUN_00825ad0*>(pCaster)->uiFormID1C));
-        apLoadGameBuffer->ReadFormIdentifier(static_cast<void*>(&reinterpret_cast<FUN_00825ad0*>(pCaster)->uiFormID20));
+            pCaster = reinterpret_cast<NonActorMagicCaster*>(new ConstructExtraDataWithValue_Class(this));
+        apLoadGameBuffer->ReadFormIdentifier(static_cast<void*>(&reinterpret_cast<ConstructExtraDataWithValue_Class*>(pCaster)->uiFormID18));
+        apLoadGameBuffer->ReadFormIdentifier(static_cast<void*>(&reinterpret_cast<ConstructExtraDataWithValue_Class*>(pCaster)->uiFormID1C));
+        apLoadGameBuffer->ReadFormIdentifier(static_cast<void*>(&reinterpret_cast<ConstructExtraDataWithValue_Class*>(pCaster)->uiFormID20));
     }
     if (iFrameCount > 0)
     {
@@ -481,11 +485,11 @@ struct Vec3f
     float y;
     float z;
 };
-extern const float g_fConst010162c0;
-void* __fastcall Callee00439e90(void* p);
-void* __fastcall Callee0053d280(void* p);
+extern const float g_fConstkFloat_2_010162c0;
+void* __fastcall ProjectileLaunched(void* p);
+void* __fastcall Divide_0053d280(void* p);
 // TESObjectREFR.h lacks this helper and the corresponding virtual signatures.
-struct FUN_005762b0_cls
+struct TESObjectREFR_View
 {
     virtual void vf0()
     {}
@@ -747,25 +751,25 @@ struct FUN_005762b0_cls
     }
     int TESObjectREFR_GetLookingAtLocation(int a1);
 };
-// Calls vf125 with a1 and the result of a chain of vf118/vf119 calls on local Vec3f values, then passes that to Callee00439e90, and returns a1.
+// Calls vf125 with a1 and the result of a chain of vf118/vf119 calls on local Vec3f values, then passes that to ProjectileLaunched, and returns a1.
 // @fnv 0x005762b0
-// src: COMMUNITY 0x005762b0
+// src: XBOX_RETAIL_PDB 0x005762b0
 // pdb: TESObjectREFR::GetLookingAtLocation | TESObjectREFR.obj | retail, upstream name already matches, high
-int FUN_005762b0_cls::TESObjectREFR_GetLookingAtLocation(int a1)
+int TESObjectREFR_View::TESObjectREFR_GetLookingAtLocation(int a1)
 {
     Vec3f a2;
     Vec3f bTmp;
     Vec3f c;
     Vec3f d;
-    Callee00439e90(
-        vf125(a1, Callee0053d280(Callee00439e90(vf118((unsigned int*)&d, &bTmp, vf119(&c, &a2, g_fConst010162c0))))));
+    ProjectileLaunched(
+        vf125(a1, Divide_0053d280(ProjectileLaunched(vf118((unsigned int*)&d, &bTmp, vf119(&c, &a2, g_fConstkFloat_2_010162c0))))));
     return a1;
 }
 
-extern Setting originalRuntimeFloatSetting818;
+extern Setting fBSUnitsPerFoot;
 
 // Retained: Explosion.h does not declare GetEffectiveValue (0x009ac550).
-struct FUN_009ac550_cls : ExplosionFlagAccessor
+struct GetEffectiveValue_Class : ExplosionFlagAccessor
 {
     char _pad[0x8b];
     float m_8C;
@@ -775,9 +779,9 @@ struct FUN_009ac550_cls : ExplosionFlagAccessor
 // Returns m_8C, or m_8C multiplied by the float setting when HasAnyFlags(1) is zero.
 // @fnv 0x009ac550
 // pdb: BGSExplosion::GetImageSpaceRadiusBSUnits | Explosion.obj | debug, object-file run extension, low
-float FUN_009ac550_cls::GetEffectiveValue()
+float GetEffectiveValue_Class::GetEffectiveValue()
 {
-    return (float)((HasAnyFlags(1) != 0) ? (double)m_8C : (double)(m_8C * *originalRuntimeFloatSetting818.Float()));
+    return (float)((HasAnyFlags(1) != 0) ? (double)m_8C : (double)(m_8C * *fBSUnitsPerFoot.Float()));
 }
 
 extern int g_ae140Count;
@@ -801,9 +805,9 @@ struct Ae140Base
     Ae140Base();
 };
 
-struct FUN_009ae140_cls : Ae140Base
+struct bhkLiquidAction_View : Ae140Base
 {
-    virtual ~FUN_009ae140_cls();
+    virtual ~bhkLiquidAction_View();
     int m_10;
     float m_14;
     float m_18;
@@ -814,14 +818,15 @@ struct FUN_009ae140_cls : Ae140Base
     unsigned char m_3c;
 
     void Setup(unsigned int arInfo);
-    FUN_009ae140_cls(unsigned int aArg);
+    bhkLiquidAction_View(unsigned int aArg);
 };
 
 // Initialises the object's fields to defaults, calls Setup with aArg, and increments g_ae140Count.
 // @fnv 0x009ae140
+// src: XBOX_RETAIL_PDB 0x009ae140
 // pdb: bhkLiquidAction::bhkLiquidAction | Explosion.obj | retail, call graph, medium
 // pdb params: arInfo
-FUN_009ae140_cls::FUN_009ae140_cls(unsigned int aArg)
+bhkLiquidAction_View::bhkLiquidAction_View(unsigned int aArg)
 {
     m_10 = 0;
     m_14 = 0.0f;
@@ -838,11 +843,11 @@ FUN_009ae140_cls::FUN_009ae140_cls(unsigned int aArg)
 struct VectorHolder
 {
     unsigned int handle;
-    void __thiscall FUN_006815c0();
-    void __thiscall FUN_00537e90(unsigned int);
+    void __thiscall GetItem_Class_006815c0();
+    void __thiscall SetQuantity_Class(unsigned int);
     VectorHolder()
     {
-        FUN_006815c0();
+        GetItem_Class_006815c0();
     }
 };
 struct BaseObject
@@ -855,41 +860,43 @@ struct BaseObject
         hkpCdPointCollector_hkpCdPointCollector();
     }
 };
-struct FUN_009afaf0 : BaseObject
+struct hkpFixedBufferCdPointCollector_View : BaseObject
 {
     VectorHolder first;
     VectorHolder second;
     VectorHolder third;
     VectorHolder fourth;
-    FUN_009afaf0(unsigned int firstValue, unsigned int secondValue);
-    virtual ~FUN_009afaf0();
+    hkpFixedBufferCdPointCollector_View(unsigned int firstValue, unsigned int secondValue);
+    virtual ~hkpFixedBufferCdPointCollector_View();
 };
 // Constructs the object and initialises its four VectorHolder members with firstValue, firstValue, secondValue and 0.
 // @fnv 0x009afaf0
+// src: XBOX_DEBUG_PDB 0x009afaf0
 // pdb: hkpFixedBufferCdPointCollector::hkpFixedBufferCdPointCollector | Explosion.obj | debug, object-file gap fill, medium
 // pdb params: buffer, capacity
-FUN_009afaf0::FUN_009afaf0(unsigned int firstValue, unsigned int secondValue)
+hkpFixedBufferCdPointCollector_View::hkpFixedBufferCdPointCollector_View(unsigned int firstValue, unsigned int secondValue)
 {
-    first.FUN_00537e90(firstValue);
-    second.FUN_00537e90(firstValue);
-    third.FUN_00537e90(secondValue);
-    fourth.FUN_00537e90(0);
+    first.SetQuantity_Class(firstValue);
+    second.SetQuantity_Class(firstValue);
+    third.SetQuantity_Class(secondValue);
+    fourth.SetQuantity_Class(0);
 }
 
-struct FUN_009afca0_holder
+struct hkpFixedBufferCdPointCollector_holder
 {
     void __thiscall InvokeCallback(void* param);
 };
 
-extern void(__cdecl* g_01268430)(void* param, void* thisptr);
+extern void(__cdecl* g_pfnDefaultAddCdPoint)(void* param, void* thisptr);
 
 // @fnv 0x009afca0
+// src: XBOX_DEBUG_PDB 0x009afca0
 // pdb: hkpFixedBufferCdPointCollector::addCdPoint | Explosion.obj | debug, vtable slot, medium
 // pdb params: event
 // pdb locals: assertBuf, ostr
-void __thiscall FUN_009afca0_holder::InvokeCallback(void* param)
+void __thiscall hkpFixedBufferCdPointCollector_holder::InvokeCallback(void* param)
 {
-    g_01268430(param, this);
+    g_pfnDefaultAddCdPoint(param, this);
 }
 
 struct EntryRecord
@@ -900,9 +907,9 @@ struct EntryRecord
 };
 struct SearchNode
 {
-    EntryRecord** FUN_006815c0();
-    SearchNode* FUN_00726070();
-    bool FUN_008256d0();
+    EntryRecord** GetItem_Class_006815c0();
+    SearchNode* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
 };
 // Retained: Explosion.h does not declare FindEntryResultByCategory (0x009b1720).
 struct SearchOwner : MobileObject
@@ -913,6 +920,7 @@ struct SearchOwner : MobileObject
 };
 // Walks the entries node chain until a matching category is found, returning a pointer to that entry's result or null.
 // @fnv 0x009b1720
+// src: XBOX_DEBUG_PDB 0x009b1720
 // pdb: Explosion::GetAffectedLimbList | Explosion.obj | debug, object-file gap fill, medium
 // pdb params: apTarget
 // pdb locals: ptargets, presult, ptarget
@@ -920,12 +928,12 @@ int* SearchOwner::FindEntryResultByCategory(int category)
 {
     int* pResult = 0;
     SearchNode* node = &entries;
-    while (pResult == 0 && node != 0 && !node->FUN_008256d0())
+    while (pResult == 0 && node != 0 && !node->IsEmpty_Class_008256d0())
     {
-        EntryRecord* entry = *node->FUN_006815c0();
+        EntryRecord* entry = *node->GetItem_Class_006815c0();
         if (entry != 0 && entry->category == category)
             pResult = &entry->result;
-        node = node->FUN_00726070();
+        node = node->BSstrcat_00726070();
     }
     return pResult;
 }
@@ -954,10 +962,10 @@ struct MobileObjectFinishLoadStep
 };
 
 // @fnv 0x009b25b0
-// src: COMMUNITY 0x009b25b0
+// src: XBOX_RETAIL_PDB 0x009b25b0
 // pdb: Explosion::InitLoadGame | Explosion.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void Explosion::InitLoadGame_009b25b0(void* apLoadGameBuffer)
+void Explosion::InitLoadGame(void* apLoadGameBuffer)
 {
     reinterpret_cast<MobileObjectFinishLoadStep*>(this)->BaseFinishLoad(apLoadGameBuffer);
     pOwner = pOwner ? dynamic_cast<TESObjectREFR*>(GetFormByID((unsigned int)pOwner)) : 0;
@@ -973,47 +981,47 @@ void Explosion::InitLoadGame_009b25b0(void* apLoadGameBuffer)
         Initialize();
 }
 
-struct GlobalObject_00633c90
+struct Init_GlobalObject_00633c90
 {
-    GlobalObject_00633c90(int v);
-    ~GlobalObject_00633c90();
+    Init_GlobalObject_00633c90(int v);
+    ~Init_GlobalObject_00633c90();
     int m_ptr;
-    GlobalObject_00633c90& operator=(void* p);
+    Init_GlobalObject_00633c90& operator=(void* p);
 };
-struct GlobalObject_0096a2d0
+struct BSSpinLock_GlobalObject
 {
-    GlobalObject_0096a2d0();
-    ~GlobalObject_0096a2d0();
+    BSSpinLock_GlobalObject();
+    ~BSSpinLock_GlobalObject();
     int m_item;
     int m_next;
 };
-struct GlobalObject_0041a250
+struct BSSoundHandle_GlobalObject
 {
-    GlobalObject_0041a250();
-    ~GlobalObject_0041a250();
+    BSSoundHandle_GlobalObject();
+    ~BSSoundHandle_GlobalObject();
     int m_00;
     int m_04;
     int m_08;
 };
-struct GlobalObject_0042f730
+struct NiPointer_ActorCause_GlobalObject
 {
-    GlobalObject_0042f730(void* p);
-    ~GlobalObject_0042f730();
+    NiPointer_ActorCause_GlobalObject(void* p);
+    ~NiPointer_ActorCause_GlobalObject();
     int m_ptr;
     void AssignRetainedObject(void* p);
 };
-struct GlobalObject_006815c0
+struct GetItem_GlobalObject
 {
-    GlobalObject_006815c0();
+    GetItem_GlobalObject();
     float x;
     float y;
     float z;
 };
 extern "C" Vec3f NiPoint3_ZERO;
 
-struct Base1_9abf30
+struct ConstructExplosion_Base1
 {
-    virtual ~Base1_9abf30();
+    virtual ~ConstructExplosion_Base1();
     virtual void bvtbl00();
     int bf04;
     int bf08;
@@ -1021,19 +1029,19 @@ struct Base1_9abf30
     int bf10;
     int bf14;
 };
-struct Base2_9abf30
+struct ConstructExplosion_Base2
 {
     virtual void wvtbl00();
 };
 
-struct FUN_0092eb50 : Base1_9abf30, Base2_9abf30
+struct MobileObject_View : ConstructExplosion_Base1, ConstructExplosion_Base2
 {
-    FUN_0092eb50();
-    virtual ~FUN_0092eb50();
+    MobileObject_View();
+    virtual ~MobileObject_View();
 };
 
 // Retained: Explosion.h does not declare the default constructor (0x009abf30).
-struct FUN_009abf30 : FUN_0092eb50
+struct Explosion_View : MobileObject_View
 {
     int m_1c;
     int m_20;
@@ -1068,14 +1076,14 @@ struct FUN_009abf30 : FUN_0092eb50
     float m_94;
     float m_98;
     float m_9c;
-    GlobalObject_00633c90 m_a0;
-    GlobalObject_0096a2d0 m_a4;
-    GlobalObject_0041a250 m_ac;
-    GlobalObject_0041a250 m_b8;
-    GlobalObject_00633c90 m_c4;
+    Init_GlobalObject_00633c90 m_a0;
+    BSSpinLock_GlobalObject m_a4;
+    BSSoundHandle_GlobalObject m_ac;
+    BSSoundHandle_GlobalObject m_b8;
+    Init_GlobalObject_00633c90 m_c4;
     int m_c8;
     int m_cc;
-    GlobalObject_0042f730 m_d0;
+    NiPointer_ActorCause_GlobalObject m_d0;
     unsigned char m_d4;
     unsigned char m_d5;
     unsigned char m_d6;
@@ -1087,16 +1095,17 @@ struct FUN_009abf30 : FUN_0092eb50
     int m_dc;
     int m_e0;
     int m_e4;
-    GlobalObject_006815c0 m_e8;
-    GlobalObject_006815c0 m_f4;
+    GetItem_GlobalObject m_e8;
+    GetItem_GlobalObject m_f4;
     float m_100;
-    FUN_009abf30();
-    virtual ~FUN_009abf30();
+    Explosion_View();
+    virtual ~Explosion_View();
 };
 
 // @fnv 0x009abf30
+// src: GUESS 0x009abf30 (confidence: high)
 // pdb: Explosion::Explosion | Explosion.obj | debug, call graph, low
-FUN_009abf30::FUN_009abf30() : m_a0(0), m_c4(0), m_d0(0)
+Explosion_View::Explosion_View() : m_a0(0), m_c4(0), m_d0(0)
 {
     m_68 = 0;
     m_e4 = 0;
@@ -1119,12 +1128,12 @@ FUN_009abf30::FUN_009abf30() : m_a0(0), m_c4(0), m_d0(0)
     m_d8 = 0;
     m_d9 = 0;
     m_dc = 0;
-    m_e8 = *(GlobalObject_006815c0*)&NiPoint3_ZERO;
-    m_f4 = *(GlobalObject_006815c0*)&NiPoint3_ZERO;
+    m_e8 = *(GetItem_GlobalObject*)&NiPoint3_ZERO;
+    m_f4 = *(GetItem_GlobalObject*)&NiPoint3_ZERO;
     m_100 = -1.0f;
 }
 
-namespace fnv_009ac200 {
+namespace fnv_ConstructExplosionFromForm {
 struct PrimaryC
 {
     virtual ~PrimaryC();
@@ -1281,12 +1290,12 @@ struct OwnerC
     virtual void f63();
     virtual bool IsSpecial();
 };
-extern MatrixC DAT_011a9448;
+extern MatrixC IDENTITY_011a9448_2;
 extern PointC NiPoint3_ZERO;
-extern const float DAT_01017718;
-extern const float DAT_01012054;
+extern const float kFloat_3_01017718;
+extern const float kFloat_m1_01012054;
 // Retained: Explosion.h does not declare this constructor overload (0x009ac200).
-struct FUN_009ac200 : MobileC
+struct ConstructExplosionFromForm_Class : MobileC
 {
     float age, lifetime, timer, radius, force, scale;
     SmartC object;
@@ -1298,19 +1307,20 @@ struct FUN_009ac200 : MobileC
     CauseC cause;
     bool flagD4, flagD5, flagD6, flagD7, flagD8, flagD9;
     short unkDA;
-    FUN_00825ad0* caster;
+    ConstructExtraDataWithValue_Class* caster;
     void* weapon;
     int frames;
     PointC position, velocity;
     float finalValue;
-    virtual ~FUN_009ac200();
-    FUN_009ac200(void*, OwnerC*, void*, Vec3f, MatrixC);
+    virtual ~ConstructExplosionFromForm_Class();
+    ConstructExplosionFromForm_Class(void*, OwnerC*, void*, Vec3f, MatrixC);
 };
 // @fnv 0x009ac200
+// src: GUESS 0x009ac200 (confidence: high)
 // pdb: Explosion::FindTargets | Explosion.obj | retail, object-file run extension, low
 // pdb note: debug build links it to Explosion::Explosion
 // pdb locals: pplayerTargetEntry, i, pav, pref, pbody, ptargetEntry, bdynamic, pactor
-FUN_009ac200::FUN_009ac200(void* form, OwnerC* source, void* parent, Vec3f location, MatrixC rotation)
+ConstructExplosionFromForm_Class::ConstructExplosionFromForm_Class(void* form, OwnerC* source, void* parent, Vec3f location, MatrixC rotation)
     : object(0), another(0), cause(0)
 {
     u68 = 0;
@@ -1326,10 +1336,10 @@ FUN_009ac200::FUN_009ac200(void* form, OwnerC* source, void* parent, Vec3f locat
         force = GetActorBase()->Force();
         flagD8 = GetActorBase()->HasFlag(64);
         if (GetActorBase()->HasFlag(2))
-            SetRotation(DAT_011a9448);
+            SetRotation(IDENTITY_011a9448_2);
     }
     frames = 0;
-    lifetime = DAT_01017718;
+    lifetime = kFloat_3_01017718;
     timer = 0.0f;
     age = 0.0f;
     scale = 1.0f;
@@ -1342,12 +1352,12 @@ FUN_009ac200::FUN_009ac200(void* form, OwnerC* source, void* parent, Vec3f locat
     flagD6 = false;
     flagD7 = false;
     flagD9 = false;
-    caster = source && source->IsSpecial() ? 0 : new FUN_00825ad0(this);
+    caster = source && source->IsSpecial() ? 0 : new ConstructExtraDataWithValue_Class(this);
     position = NiPoint3_ZERO;
     velocity = NiPoint3_ZERO;
-    finalValue = DAT_01012054;
+    finalValue = kFloat_m1_01012054;
 }
-}  // namespace fnv_009ac200
+}  // namespace fnv_ConstructExplosionFromForm
 
 // When the reference's 3D is loaded, run a world update on its root node with the current time.
 
@@ -1374,6 +1384,7 @@ class B17A0Node
 
 // If the 3D is loaded and present, builds update data from the current time and updates the 3D node.
 // @fnv 0x009b17a0
+// src: XBOX_DEBUG_PDB 0x009b17a0
 // pdb: Explosion::UpdateNonRenderSafeMovement | Explosion.obj | debug, object-file gap fill, medium
 // pdb params: afDelta
 // pdb locals: update
@@ -1386,26 +1397,26 @@ void Explosion::Update3D(int iUnused)
     }
 }
 
-// FUN_009b2790 v01 - worker7 data round
+// Revert v01 - worker7 data round
 
-struct AC_0042f730;
-struct Holder0042f780
+struct ActorCause_AC;
+struct AssignRetainedObject_Holder
 {
     int m_00;
-    Holder0042f780* AssignRetainedObject(AC_0042f730* p);
+    AssignRetainedObject_Holder* AssignRetainedObject(ActorCause_AC* p);
 };
 
 struct HeadW7
 {
-    void* FUN_009ac910(unsigned int flags);
+    void* DeleteExplosionTarget(unsigned int flags);
 };
 
 struct ListW7
 {
     int m_00;
-    bool _ref_008256d0();
-    HeadW7** _ref_006815c0();
-    void _ref_0063f7b0();
+    bool IsEmpty_008256d0();
+    HeadW7** GetItem_ref_006815c0();
+    void RemoveHead_0063f7b0();
 };
 
 struct Vec3W7
@@ -1417,28 +1428,28 @@ struct Vec3W7
 extern Vec3W7 __NiPoint3_ZERO;
 
 // @fnv 0x009b2790
-// src: COMMUNITY 0x009b2790
+// src: XBOX_RETAIL_PDB 0x009b2790
 // pdb: Explosion::Revert | Explosion.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
-void Explosion::RevertBGS_009b2790(BGSLoadFormBuffer* apLoadGameBuffer)
+void Explosion::Explosion_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     MobileObject::Revert(apLoadGameBuffer);
     bDecalsPlaced = 0;
     bTargetsFound = 0;
     bTargetsProcessed = 0;
     bForcesApplied = 0;
-    reinterpret_cast<Holder0042f780&>(spActorCause).AssignRetainedObject(0);
+    reinterpret_cast<AssignRetainedObject_Holder&>(spActorCause).AssignRetainedObject(0);
     fWeaponCondition = 1.0f;
     bIgnoreImageSpaceSwap = 0;
     bUnderWater = 0;
     reinterpret_cast<Vec3W7&>(ClosestPoint) = __NiPoint3_ZERO;
     reinterpret_cast<Vec3W7&>(ClosestPointNormal) = __NiPoint3_ZERO;
-    while (!reinterpret_cast<ListW7&>(TargetList)._ref_008256d0())
+    while (!reinterpret_cast<ListW7&>(TargetList).IsEmpty_008256d0())
     {
-        HeadW7* head = *reinterpret_cast<ListW7&>(TargetList)._ref_006815c0();
+        HeadW7* head = *reinterpret_cast<ListW7&>(TargetList).GetItem_ref_006815c0();
         HeadW7* toFree = head;
-        toFree ? toFree->FUN_009ac910(1) : 0;
-        reinterpret_cast<ListW7&>(TargetList)._ref_0063f7b0();
+        toFree ? toFree->DeleteExplosionTarget(1) : 0;
+        reinterpret_cast<ListW7&>(TargetList).RemoveHead_0063f7b0();
     }
 }
 
@@ -1453,7 +1464,7 @@ struct MatrixWater
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
     MatrixWater();
-    void FUN_004a0c90(float);
+    void NiMatrix3_MakeZRotation(float);
 };
 struct SaveX
 {
@@ -1526,7 +1537,7 @@ struct SceneX
     virtual void v61();
     virtual void v62();
     virtual void v63();
-    void FUN_00450f90(bool);
+    void NiAVObject_SetAppCulled(bool);
     void BSFadeNode_TurnFadeNodeOn();
     void NiAVObject_SetTranslate(const ExplosionPosition&);
     void UpdateProperties();
@@ -1537,16 +1548,16 @@ struct IdFlagState
     IdFlagState();
     ~IdFlagState();
     void operator=(const IdFlagState&);
-    bool FUN_00ad8ce0();
-    bool FUN_00ad8b60(float, float, float);
-    bool FUN_00ad8830(bool);
+    bool IsValid();
+    bool SetPosition(float, float, float);
+    bool Play(bool);
 };
 struct AudioX
 {
     IdFlagState BSAudio_GetSoundHandleByEditorName(const char*, unsigned);
 };
 AudioX* BSAudio_QInstance();
-extern Setting DAT_011d0520, DAT_011d0280, DAT_011d0da4, DAT_011d0ce4, DAT_011d0a78, DAT_011c7ae8;
+extern Setting fExplosionImageSpaceSwapPower, fCameraShakeExplosionDistMult, fExplosionSplashRadius, sExplosionSplashParticles_011d0ce4, iExplosionDebug, bReflectExplosions;
 struct RefX;
 struct BaseX
 {
@@ -1559,7 +1570,7 @@ struct CellX
 {
     void RemoveReference(RefX*);
     void AddReference(RefX*, bool);
-    SceneX* FUN_005497a0();
+    SceneX* TESObjectCELL_DynamicNode();
     float TESObjectCELL_GetWaterHeight();
 };
 struct ActorProcX
@@ -1810,15 +1821,15 @@ struct RefX
     int unkD4;
     bool disabled;
 
-    BaseX* FUN_004181e0();
+    BaseX* Actor_GetActorBase();
     float Explosion_GetRadius();
     void Explosion_TestExplosionUnderWater();
     void Init3D();
     bool Explosion_IsDistant();
     void Explosion_AttachDistant();
     void* TESObjectREFR_GetWorldSpace();
-    CellX* FUN_008d6f30();
-    const ExplosionPosition& FUN_00430830();
+    CellX* GetParentCell_008d6f30_2();
+    const ExplosionPosition& GetAngleOnReference_00430830();
     void Explosion_UpdateRadiation();
     struct ExtraX* BSFile_GetDevice();
     void UpdateCastSound();
@@ -1827,7 +1838,7 @@ struct RefX
     unsigned char GetByteAtOffsetD9();
     void UpdateExplosion();
 };
-extern RefX* DAT_011dea3c;
+extern RefX* g_thePlayer_011dea3c_2;
 struct ExtraX
 {
     void ExtraDataList_SetRadius(float);
@@ -1836,28 +1847,29 @@ struct HandlerX
 {
     void PlaceObjectReference(void*, const ExplosionPosition&, const ExplosionPosition&, CellX*, void*, int, int, int);
 };
-extern HandlerX* DAT_011c3f2c;
-extern ProcessLists DAT_011e0e80;
+extern HandlerX* g_dataHandler_011c3f2c_2;
+extern ProcessLists g_processLists_011e0e80_2;
 struct ListX
 {
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddHead(RefX* const&);
 };
-extern ListX DAT_011c7b8c;
+extern ListX g_kDRRefList_011c7b8c;
 struct TesX
 {
-    void FUN_00458e20(SceneX*, float);
+    void AddTempDebugObject(SceneX*, float);
 };
-extern TesX* DAT_011dea10;
+extern TesX* g_TES_011dea10;
 SceneX* CreateOctahedron(float, const NiColorA*, int);
 void* TESImageSpaceModifier_GetExplosionInFace();
-void FUN_005299a0(void*, float, SceneX*);
+void Trigger(void*, float, SceneX*);
 float ComputeSquaredRatioComplement(float, float);
 float FindTimeForNoteKey(SceneX*, const char*, const char*);
 void ShakeCamera(float, const ExplosionPosition&);
 float RandomFloatTwoPi();
-void BSTempEffectParticle_Spawn_00689210(CellX*, float, const char*, MatrixWater, ExplosionPosition, float, int, int);
+void Spawn(CellX*, float, const char*, MatrixWater, ExplosionPosition, float, int, int);
 // Updates an explosion reference: scales by distance, spawns effects, updates cell membership, reacts actors, plays splash sounds and applies image-space effects.
 // @fnv 0x009acd60
+// src: XBOX_RETAIL_PDB 0x009acd60
 // pdb: Explosion::Initialize | Explosion.obj | retail, unique string literal, high
 // pdb locals: bcreateProcess, fdistance, tempMemContext, fpower, bloadingSaveGame, pcell, pfade, pav, pnode, pcause, pact, underWaterSound, splashLocation, fscale, rotation, white, pdebug
 void RefX::UpdateExplosion()
@@ -1867,28 +1879,28 @@ void RefX::UpdateExplosion()
     bool newProcess2 = (bool)(unsigned char)(process == 0);
     if (newProcess2)
         process = new HighProcess;
-    float distance = (DAT_011dea3c->GetPosition() - GetPosition()).Length();
+    float distance = (g_thePlayer_011dea3c_2->GetPosition() - GetPosition()).Length();
     float scaled = ComputeSquaredRatioComplement(Explosion_GetRadius(), distance);
-    if (scaled > *DAT_011d0520.Setting_Float_00403e20() && !disabled)
-        FUN_005299a0(TESImageSpaceModifier_GetExplosionInFace(), 1.0f, 0);
+    if (scaled > *fExplosionImageSpaceSwapPower.Float_00403e20() && !disabled)
+        Trigger(TESImageSpaceModifier_GetExplosionInFace(), 1.0f, 0);
     Explosion_TestExplosionUnderWater();
     Init3D();
     if (Explosion_IsDistant())
         Explosion_AttachDistant();
     else
     {
-        if (!loading4 && FUN_004181e0()->EffectSetting_GetLight())
-            DAT_011c3f2c->PlaceObjectReference(FUN_004181e0()->EffectSetting_GetLight(), GetPosition(), FUN_00430830(),
-                                               FUN_008d6f30(), TESObjectREFR_GetWorldSpace(), 0, 0, 0);
-        if (!loading4 && FUN_004181e0()->GetScaledValue() > 0.0 && FUN_004181e0()->NiAVObject_GetWorldScale() > 0.0)
+        if (!loading4 && Actor_GetActorBase()->EffectSetting_GetLight())
+            g_dataHandler_011c3f2c_2->PlaceObjectReference(Actor_GetActorBase()->EffectSetting_GetLight(), GetPosition(), GetAngleOnReference_00430830(),
+                                               GetParentCell_008d6f30_2(), TESObjectREFR_GetWorldSpace(), 0, 0, 0);
+        if (!loading4 && Actor_GetActorBase()->GetScaledValue() > 0.0 && Actor_GetActorBase()->NiAVObject_GetWorldScale() > 0.0)
         {
             Explosion_UpdateRadiation();
-            BSFile_GetDevice()->ExtraDataList_SetRadius(FUN_004181e0()->GetScaledValue());
+            BSFile_GetDevice()->ExtraDataList_SetRadius(Actor_GetActorBase()->GetScaledValue());
             SetFlags(0x40000000);
         }
         UpdateCastSound();
         Initialize();
-        CellX* cell = FUN_008d6f30();
+        CellX* cell = GetParentCell_008d6f30_2();
         if (cell)
         {
             if (!loading4)
@@ -1897,9 +1909,9 @@ void RefX::UpdateExplosion()
         }
         SceneX* sceneB = GetScene();
         if (sceneB)
-            sceneB->FUN_00450f90(scaled > *DAT_011d0520.Setting_Float_00403e20() && !disabled);
-        if (sceneB && cell->FUN_005497a0())
-            cell->FUN_005497a0()->Attach(sceneB, true);
+            sceneB->NiAVObject_SetAppCulled(scaled > *fExplosionImageSpaceSwapPower.Float_00403e20() && !disabled);
+        if (sceneB && cell->TESObjectCELL_DynamicNode())
+            cell->TESObjectCELL_DynamicNode()->Attach(sceneB, true);
         SceneX* node7 = sceneB ? sceneB->AsNode() : 0;
         SceneX* fade9 = node7 ? node7->AsFade() : 0;
         if (fade9)
@@ -1909,46 +1921,46 @@ void RefX::UpdateExplosion()
     if (!loading4)
     {
         NiPointer<Actor>* actorPointer = GetActor();
-        if (actorPointer && static_cast<Actor*>(*actorPointer) && static_cast<Actor*>(*actorPointer)->FUN_008d8520())
+        if (actorPointer && static_cast<Actor*>(*actorPointer) && static_cast<Actor*>(*actorPointer)->BSShaderNoLightingProperty_GetBaseTexture())
         {
             Actor* actor = static_cast<Actor*>(*actorPointer);
-            reinterpret_cast<ActorProcX*>(actor->FUN_008d8520())->React((RefX*)actor, GetPosition(), FUN_004181e0()->BGSExplosion_GetSoundLevelValue(), 2,
+            reinterpret_cast<ActorProcX*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->React((RefX*)actor, GetPosition(), Actor_GetActorBase()->BGSExplosion_GetSoundLevelValue(), 2,
                                          QUserData());
         }
         StartSounds();
-        if (soundAC.FUN_00ad8ce0() || soundB8.FUN_00ad8ce0())
-            ShakeCamera(radius * *DAT_011d0280.Setting_Float_00403e20(), GetPosition());
-        if (FUN_008d6f30() && GetByteAtOffsetD9())
+        if (soundAC.IsValid() || soundB8.IsValid())
+            ShakeCamera(radius * *fCameraShakeExplosionDistMult.Float_00403e20(), GetPosition());
+        if (GetParentCell_008d6f30_2() && GetByteAtOffsetD9())
         {
             ExplosionPosition position8 = GetPosition();
-            position8.z = FUN_008d6f30()->TESObjectCELL_GetWaterHeight();
-            float size_2 = Explosion_GetRadius() / *DAT_011d0da4.Setting_Float_00403e20();
+            position8.z = GetParentCell_008d6f30_2()->TESObjectCELL_GetWaterHeight();
+            float size_2 = Explosion_GetRadius() / *fExplosionSplashRadius.Float_00403e20();
             MatrixWater rotationA;
-            rotationA.FUN_004a0c90(RandomFloatTwoPi());
-            BSTempEffectParticle_Spawn_00689210(DAT_011dea3c->FUN_008d6f30(), 1.0f, DAT_011d0ce4.FUN_00403df0(), rotationA, position8, size_2,
+            rotationA.NiMatrix3_MakeZRotation(RandomFloatTwoPi());
+            Spawn(g_thePlayer_011dea3c_2->GetParentCell_008d6f30_2(), 1.0f, sExplosionSplashParticles_011d0ce4.String_00403df0(), rotationA, position8, size_2,
                          7, 0);
             IdFlagState sound;
             sound = BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("CWaterExplosionSplash", 0x102);
-            if (sound.FUN_00ad8ce0())
+            if (sound.IsValid())
             {
-                sound.FUN_00ad8b60(position8.x, position8.y, position8.z);
-                sound.FUN_00ad8830(false);
+                sound.SetPosition(position8.x, position8.y, position8.z);
+                sound.Play(false);
             }
         }
     }
-    if (*DAT_011d0a78.Setting_Int() > 0)
+    if (*iExplosionDebug.Setting_Int() > 0)
     {
         NiColorA params(1.0f, 1.0f, 1.0f, 0.65f);
         SceneX* effect2 = CreateOctahedron(2.5f, &params, 1);
         effect2->UpdateProperties();
         effect2->NiAVObject_SetTranslate(GetPosition());
-        DAT_011dea10->FUN_00458e20(effect2, 10.0f);
+        g_TES_011dea10->AddTempDebugObject(effect2, 10.0f);
     }
     if (newProcess2)
-        DAT_011e0e80.ProcessLists_AddReference(this, 0, false, 0, false);
-    if (*DAT_011c7ae8.FUN_00408d60())
+        g_processLists_011e0e80_2.ProcessLists_AddReference(this, 0, false, 0, false);
+    if (*bReflectExplosions.Bool_00408d60())
     {
-        DAT_011c7b8c.NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddHead(this);
+        g_kDRRefList_011c7b8c.NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddHead(this);
     }
 }
 
@@ -2158,7 +2170,7 @@ struct DRRef : DRRefPrimary, DRRefSecondary
 
 // Retained: defining the destructor with the shared member types changes
 // the original machine code at 0x009ac5a0.
-struct FUN_009ac5a0 : DRRef
+struct DestroyExplosion_Class : DRRef
 {
     DRPointer<DRController> spController;
     DRItemList kItems;
@@ -2172,13 +2184,14 @@ struct FUN_009ac5a0 : DRRef
     int unkD8;
     DRDeletable* pOwned;
 
-    virtual ~FUN_009ac5a0();
+    virtual ~DestroyExplosion_Class();
 };
 
 // @fnv 0x009ac5a0
+// src: GUESS 0x009ac5a0 (confidence: high)
 // pdb: Explosion::~Explosion | Explosion.obj | debug, object-file run extension, low
 // pdb locals: pcell, p3d, bFoundObj, bFound, nextobj, iterobj, pobjref, pgraph
-FUN_009ac5a0::~FUN_009ac5a0()
+DestroyExplosion_Class::~DestroyExplosion_Class()
 {
     if (Get3DSimple() && Get3DSimple()->GetAsNode() && DRIsAttached(Get3DSimple()->GetAsNode()))
         DRDetachNode(Get3DSimple()->GetAsNode());
@@ -2237,7 +2250,7 @@ FUN_009ac5a0::~FUN_009ac5a0()
 class SavedActorCause
 {
   public:
-    unsigned int FUN_00825c00();
+    unsigned int GetSection_00825c00();
 };
 class SavedActorCausePointer
 {
@@ -2248,7 +2261,7 @@ class SavedActorCausePointer
 class CasterReference
 {
   public:
-    unsigned int FUN_0040a1e0();
+    unsigned int GetMagicItemFormID();
 };
 class CasterSource
 {
@@ -2272,37 +2285,38 @@ struct MobileObjectSaveStep
 
 // Writes explosion save fields, actor cause ID, and optional caster data to the save buffer.
 // @fnv 0x009b2040
+// src: XBOX_RETAIL_PDB 0x009b2040
 // pdb: Explosion::SaveGame | Explosion.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
 // pdb locals: iactorCauseID, bhasCaster
 void Explosion::WriteToSaveBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     reinterpret_cast<MobileObjectSaveStep*>(this)->MobileObject_SaveGame(apSaveGameBuffer);
-    apSaveGameBuffer->FUN_00865e50(&fAge, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fLifetime, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fRadius, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fImageSpaceRadius, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&bDecalsPlaced, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&iFrameCount, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fBuildTime, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&fWeaponCondition, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&bIgnoreImageSpaceSwap, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&bUnderWater, 1, 0);
-    apSaveGameBuffer->FUN_00865e50(&ClosestPoint, 12, 0);
-    apSaveGameBuffer->FUN_00865e50(&ClosestPointNormal, 12, 0);
-    apSaveGameBuffer->FUN_00865e50(&fCalculatedDamage, 4, 0);
-    apSaveGameBuffer->FUN_00865df0(pOwner, 0);
-    apSaveGameBuffer->FUN_00865df0(pExplodedRef, 0);
-    apSaveGameBuffer->FUN_00865df0(pWeaponSource, 0);
-    unsigned int causeID = reinterpret_cast<SavedActorCausePointer&>(spActorCause).Modelloader_GetReferencedThis() ? reinterpret_cast<SavedActorCausePointer&>(spActorCause).Modelloader_GetReferencedThis()->FUN_00825c00() : -1;
-    apSaveGameBuffer->FUN_00865e50(&causeID, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&fAge, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&fLifetime, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&fRadius, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&fImageSpaceRadius, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&bDecalsPlaced, 1, 0);
+    apSaveGameBuffer->SaveData_00865e50(&iFrameCount, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&fBuildTime, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&fWeaponCondition, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&bIgnoreImageSpaceSwap, 1, 0);
+    apSaveGameBuffer->SaveData_00865e50(&bUnderWater, 1, 0);
+    apSaveGameBuffer->SaveData_00865e50(&ClosestPoint, 12, 0);
+    apSaveGameBuffer->SaveData_00865e50(&ClosestPointNormal, 12, 0);
+    apSaveGameBuffer->SaveData_00865e50(&fCalculatedDamage, 4, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(pOwner, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(pExplodedRef, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(pWeaponSource, 0);
+    unsigned int causeID = reinterpret_cast<SavedActorCausePointer&>(spActorCause).Modelloader_GetReferencedThis() ? reinterpret_cast<SavedActorCausePointer&>(spActorCause).Modelloader_GetReferencedThis()->GetSection_00825c00() : -1;
+    apSaveGameBuffer->SaveData_00865e50(&causeID, 4, 0);
     bool casterPresent = reinterpret_cast<ExplosionCasterData*>(pCaster);
-    apSaveGameBuffer->FUN_00865e50(&casterPresent, 1, 0);
+    apSaveGameBuffer->SaveData_00865e50(&casterPresent, 1, 0);
     if (casterPresent)
     {
-        apSaveGameBuffer->FUN_00865db0(reinterpret_cast<ExplosionCasterData*>(pCaster)->reference ? reinterpret_cast<ExplosionCasterData*>(pCaster)->reference->FUN_0040a1e0() : 0, 0);
-        apSaveGameBuffer->FUN_00865db0(reinterpret_cast<ExplosionCasterData*>(pCaster)->source ? reinterpret_cast<ExplosionCasterData*>(pCaster)->source->RefreshItem() : 0, 0);
-        apSaveGameBuffer->FUN_00865df0(reinterpret_cast<ExplosionCasterData*>(pCaster)->weapon, 0);
+        apSaveGameBuffer->SaveFormID(reinterpret_cast<ExplosionCasterData*>(pCaster)->reference ? reinterpret_cast<ExplosionCasterData*>(pCaster)->reference->GetMagicItemFormID() : 0, 0);
+        apSaveGameBuffer->SaveFormID(reinterpret_cast<ExplosionCasterData*>(pCaster)->source ? reinterpret_cast<ExplosionCasterData*>(pCaster)->source->RefreshItem() : 0, 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID(reinterpret_cast<ExplosionCasterData*>(pCaster)->weapon, 0);
     }
 }
 
@@ -2314,27 +2328,27 @@ struct Base2
 {
     int unk04;
 };
-struct FUN_0057c400_shell
+struct bhkTTNode_TESObjectREFR
 {
     Base2* bhkTTNode_TESObjectREFR_GetEntry(int a);
 };
 // TESObjectREFR.h does not declare this adjusted-result helper.
-struct FUN_00576870_cls
+struct ZoneEntry
 {
     int unk00;
-    FUN_0057c400_shell m_sub;
+    bhkTTNode_TESObjectREFR m_sub;
     Base1* ZoneEntry_GetZoneEntry_0(int a);
 };
 struct Derived : Base1, Base2
 {
 };
 
-// Calls m_sub.FUN_0057c400(a) and returns the result cast to Derived*.
+// Calls m_sub.GetEntry(a) and returns the result cast to Derived*.
 // @fnv 0x00576870
-// src: COMMUNITY 0x00576870
+// src: XBOX_DEBUG_PDB 0x00576870
 // pdb: ZoneEntry::GetZoneEntry | TESObjectREFR.obj | debug, object-file gap fill, medium
 // pdb params: apZone
-Base1* FUN_00576870_cls::ZoneEntry_GetZoneEntry_0(int a)
+Base1* ZoneEntry::ZoneEntry_GetZoneEntry_0(int a)
 {
     return static_cast<Derived*>(m_sub.bhkTTNode_TESObjectREFR_GetEntry(a));
 }

@@ -17,7 +17,7 @@ struct Callback
     virtual void slot10();
     virtual void invoke(unsigned short, int);
 };
-struct FUN_00d3b3d0_Class
+struct hkpCapsuleCapsuleAgent_View
 {
     virtual void release(int);
     int unk04;
@@ -31,7 +31,7 @@ typedef void(__cdecl* HandlerFn)();
 void __cdecl hkpCapsuleCapsuleAgent_createCapsuleCapsuleAgent();
 void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations();
 void __cdecl staticGetClosestPoints();
-void __cdecl Object_ProcessEntries_00daf8e0();
+void __cdecl D41FD0StaticLinearCast_00daf8e0();
 struct HandlerSet
 {
     HandlerFn m_pfnFirst;
@@ -120,9 +120,9 @@ struct HitHandler
     virtual void slot04(Capsule*, Capsule*);
 };
 
-extern int DAT_0126835c;
-extern char DAT_010cefcc[];
-extern char DAT_010c41f8[];
+extern int g_pMonitorStream_0126835c;
+extern char str_TtCapsCaps[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 extern "C" void _ReadWriteBarrier();
 
 void __cdecl hkLineSegmentUtil_closestLineSegLineSeg(void*, void*, void*, void*, void*);
@@ -142,17 +142,17 @@ template <class T> struct LazyPtr
     }
 };
 // @fnv 0x00d3b420
-// src: XBOX_PDB 0x00d3b420
+// src: XBOX_RETAIL_PDB 0x00d3b420
 // pdb: hkpCapsuleCapsuleAgent::staticGetPenetrations | hkpCapsuleCapsuleAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: result, pB, dA, pA, dB
 void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations(Capsule* bodyA, Capsule* bodyB, void* input, HitHandler* collector)
 {
-    ProfilerTls* pTls = (ProfilerTls*)TlsGetValue(DAT_0126835c);
+    ProfilerTls* pTls = (ProfilerTls*)TlsGetValue(g_pMonitorStream_0126835c);
     char* pCur = pTls->unk04;
     if (pCur < pTls->unk0C)
     {
-        *(const char**)pCur = DAT_010cefcc;
+        *(const char**)pCur = str_TtCapsCaps;
         _ReadWriteBarrier();
         volatile unsigned ts = (unsigned)__rdtsc();
         *(unsigned*)(pCur + 4) = ts;
@@ -258,11 +258,11 @@ void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations(Capsule* bodyA, Capsul
     }
 
     // --- leave the profiler ---
-    pTls = (ProfilerTls*)TlsGetValue(DAT_0126835c);
+    pTls = (ProfilerTls*)TlsGetValue(g_pMonitorStream_0126835c);
     pCur = pTls->unk04;
     if (pCur < pTls->unk0C)
     {
-        *(const char**)pCur = DAT_010c41f8;
+        *(const char**)pCur = g_CFFCF0TimerEnd_010c41f8;
         _ReadWriteBarrier();
         volatile unsigned ts = (unsigned)__rdtsc();
         *(unsigned*)(pCur + 4) = ts;
@@ -271,7 +271,7 @@ void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations(Capsule* bodyA, Capsul
 }
 
 #include <xmmintrin.h>
-namespace fnv_00d3b6f0 {
+namespace fnv_getThreeClosestPointsInl {
 struct __declspec(align(16)) MatRow
 {
     unsigned int c0, c1, c2, c3;
@@ -301,7 +301,7 @@ struct TransformOutput
 };
 void __cdecl hkCollideCapsuleUtilManifoldCapsVsCaps(const void*, float, const void*, float, TransformOutput*);
 // @fnv 0x00d3b6f0
-// src: XBOX_PDB 0x00d3b6f0
+// src: XBOX_RETAIL_PDB 0x00d3b6f0
 // pdb: getThreeClosestPointsInl | hkpCapsuleCapsuleAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, points
 // pdb locals: pB, pA
@@ -388,7 +388,7 @@ void invokeTransform()
 {
     getThreeClosestPointsInl(firstSource, outputSource, contextSource, secondSource);
 }
-}  // namespace fnv_00d3b6f0
+}  // namespace fnv_getThreeClosestPointsInl
 
 struct TimerEntry
 {
@@ -487,24 +487,24 @@ struct MyCallback
 extern "C" void __cdecl hkCollideCapsuleUtilManifoldCapsVsCaps(const Vec4* capsAPointsIn, float capsARadius, const Vec4* capsBPoints, float capsBRadius,
                                      PointResult* points);
 
-struct Agent : FUN_00d3b3d0_Class
+struct Agent : hkpCapsuleCapsuleAgent_View
 {
     void hkpCapsuleCapsuleAgent_processCollision(const CdBody* bodyA, const CdBody* bodyB, const CollisionInput* input, Collector* result);
 };
 
 // @fnv 0x00d3c060
-// src: HAVOK_SRC 0x00d3c060
+// src: XBOX_RETAIL_PDB 0x00d3c060
 // pdb: hkpCapsuleCapsuleAgent::processCollision | hkpCapsuleCapsuleAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: points, assertBuf, ostr
 void Agent::hkpCapsuleCapsuleAgent_processCollision(const CdBody* bodyA, const CdBody* bodyB, const CollisionInput* input, Collector* result)
 {
-    ProfilerTls* ms = (ProfilerTls*)TlsGetValue(DAT_0126835c);
+    ProfilerTls* ms = (ProfilerTls*)TlsGetValue(g_pMonitorStream_0126835c);
     {
         TimerEntry* cursor = (TimerEntry*)ms->unk04;
         if (cursor < (TimerEntry*)ms->unk0C)
         {
-            cursor->tag = DAT_010cefcc;
+            cursor->tag = str_TtCapsCaps;
             _ReadWriteBarrier();
             volatile unsigned timestamp = (unsigned)__rdtsc();
             cursor->stamp = timestamp;
@@ -643,12 +643,12 @@ void Agent::hkpCapsuleCapsuleAgent_processCollision(const CdBody* bodyA, const C
         res++;
     }
 
-    ms = (ProfilerTls*)TlsGetValue(DAT_0126835c);
+    ms = (ProfilerTls*)TlsGetValue(g_pMonitorStream_0126835c);
     {
         TimerEntry* cursor = (TimerEntry*)ms->unk04;
         if (cursor < (TimerEntry*)ms->unk0C)
         {
-            cursor->tag = DAT_010c41f8;
+            cursor->tag = g_CFFCF0TimerEnd_010c41f8;
             _ReadWriteBarrier();
             volatile unsigned timestamp = (unsigned)__rdtsc();
             cursor->stamp = timestamp;

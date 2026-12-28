@@ -2,7 +2,7 @@
 // src/havok/physics/collide/boxbox/hkpboxboxmanifold.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/boxbox/hkpboxboxmanifold.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00db0920
+struct InitializeEmptyEntries_Class
 {
     struct Entry
     {
@@ -18,7 +18,7 @@ struct FUN_00db0920
 };
 // Scans entries backwards for one whose key0 and key1 match the two key bytes, writing 1 to result if found and 0 otherwise.
 // @fnv 0x00db09b0
-unsigned char* FUN_00db0920::ContainsKey(unsigned char* result, const unsigned char* key)
+unsigned char* InitializeEmptyEntries_Class::ContainsKey(unsigned char* result, const unsigned char* key)
 {
     for (int i = count - 1; i >= 0; --i)
     {
@@ -32,7 +32,7 @@ unsigned char* FUN_00db0920::ContainsKey(unsigned char* result, const unsigned c
     return result;
 }
 
-struct FUN_00db0920_cls
+struct InitializeEmptyEntries_Class_00db0920
 {
     struct Entry
     {
@@ -45,13 +45,13 @@ struct FUN_00db0920_cls
     unsigned char count;
     unsigned char flag22;
 
-    FUN_00db0920_cls* InitializeEmptyEntries();
+    InitializeEmptyEntries_Class_00db0920* InitializeEmptyEntries();
 };
 
 // Zeroes all entry values, count, and flag fields, then returns this.
 // @fnv 0x00db0920
 // src: GUESS 0x00db0920 (confidence: medium)
-FUN_00db0920_cls* FUN_00db0920_cls::InitializeEmptyEntries()
+InitializeEmptyEntries_Class_00db0920* InitializeEmptyEntries_Class_00db0920::InitializeEmptyEntries()
 {
     unsigned short* pEntryValues = &entries[0].value;
     pEntryValues[0] = 0;
@@ -74,7 +74,7 @@ class BoxPointLookup
     unsigned char* ContainsKey(unsigned char* result, const unsigned char* key);
 };
 
-class BoxPointInsertion : public FUN_00db0920
+class BoxPointInsertion : public InitializeEmptyEntries_Class
 {
   public:
     int hkpBoxBoxManifold_addPoint(unsigned int bodyA, unsigned int bodyB, const unsigned char* fcp);
@@ -82,12 +82,12 @@ class BoxPointInsertion : public FUN_00db0920
 
 // Inserts a key into the entries array if the count is under 8 and the key is not already present, returning the index or -1 on failure.
 // @fnv 0x00db0960
-// src: HAVOK_LIB 0x00db0960
+// src: XBOX_RETAIL_PDB 0x00db0960
 // pdb: hkpBoxBoxManifold::addPoint | hkpBoxBoxManifold.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, fcp
 int BoxPointInsertion::hkpBoxBoxManifold_addPoint(unsigned int bodyA, unsigned int bodyB, const unsigned char* fcp)
 {
-    FUN_00db0920* self = this;
+    InitializeEmptyEntries_Class* self = this;
     unsigned char count = self->count;
     if (count > 8)
     {

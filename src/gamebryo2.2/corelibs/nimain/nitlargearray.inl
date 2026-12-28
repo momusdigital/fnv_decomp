@@ -43,6 +43,7 @@ void NiTLargeArray<unsigned int, NiTMallocInterface<unsigned int> >::RemoveAll()
 
 #pragma optimize("", off)
 // @fnv 0x00864240
+// src: XBOX_DEBUG_PDB 0x00864240
 // pdb: NiTLargeArray<TESTopicInfo *,NiTMallocInterface<TESTopicInfo *> >::SetAtGrow | TESTopic.obj | debug, call graph, medium
 // pdb params: uiIndex, element
 template <>
@@ -55,6 +56,7 @@ unsigned int NiTLargeArray<unsigned int, NiTMallocInterface<unsigned int> >::Set
 }
 
 // @fnv 0x0061bd20
+// src: XBOX_DEBUG_PDB 0x0061bd20
 // pdb: NiTLargeArray<TESTopicInfo *,NiTMallocInterface<TESTopicInfo *> >::SetAt | TESTopic.obj | debug, call graph, medium
 // pdb params: uiIndex, element
 void NiFormArray::SetSize(unsigned int index, unsigned int* value)
@@ -78,6 +80,7 @@ void NiFormArray::SetSize(unsigned int index, unsigned int* value)
 }
 
 // @fnv 0x0061bdc0
+// src: XBOX_RETAIL_PDB 0x0061bdc0
 // pdb: NiTLargeArray<TESTopicInfo *,NiTMallocInterface<TESTopicInfo *> >::Compact | TESTopic.obj | retail, call graph, high
 // pdb locals: pSaveBase, j, i
 template <>

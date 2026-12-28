@@ -19,10 +19,10 @@ public:
     virtual void SaveBinary(NiStream& arStream);
     virtual bool IsEqual(NiObject* pkObject) const;
 
-    bool FUN_00a954f0(NiStream&);
+    bool NiScreenTexture_RegisterStreamables(NiStream&);
     void LinkTexturingProperty(NiStream&);
-    void __thiscall ReleaseReference_00a95590();
-    void* __thiscall FUN_00a95740(unsigned int);
+    void __thiscall ReleaseReference();
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 
     RendererDataRecord* m_kScreenRects; // src: XBOX_RETAIL_PDB +0x8 (old: m_pBase)
     unsigned int m_uiElementCount;

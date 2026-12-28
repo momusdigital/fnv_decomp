@@ -13,7 +13,7 @@ NiAVObject* TESMain_GetWeatherRoot();
 
 class Cell_Sub;
 
-class FUN_00544f60
+class ConstructLoadedCellData_Class
 {
   public:
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -23,7 +23,7 @@ class FUN_00544f60
     BSSimpleList<TESObjectREFR*> list54;
     int unk5c, unk60;
 
-    FUN_00544f60();
+    ConstructLoadedCellData_Class();
 };
 
 struct CellC4Holder
@@ -35,49 +35,49 @@ struct CellC4Holder
     int f80, f84, f88, f8c, f90, f94, f98, f9c;
     int fa0, fa4, fa8, fac, fb0, fb4, fb8, fbc;
     int fc0;
-    FUN_00544f60* unkC4;
+    ConstructLoadedCellData_Class* unkC4;
 };
 
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 
-class FUN_00439f90_shell
+class IsMultiBoundRef_Class
 {
   public:
     bool TESObjectREFR_IsMultiBoundRef();
 };
 
-class FUN_00569ac0_shell
+class GetMultiBoundRef_Class_00569ac0
 {
   public:
     TESObjectREFR* TESObjectREFR_GetMultiBoundRef();
 };
 
-class FUN_005656d0_shell
+class TESObjectREFR_View
 {
   public:
     bool TESObjectREFR_HasScript();
 };
 
-class FUN_0056a250_shell
+class IsActivatingChildren_Class
 {
   public:
     bool TESObjectREFR_IsActivatingChildren();
 };
 
-class FUN_00545740_shell
+class TESObjectCELL_View
 {
   public:
     void TESObjectCELL_AddMultiBoundRef(TESObjectREFR*);
 };
 
-class FUN_00545960_shell
+class GetMultiBoundNode_Class
 {
   public:
     void* TESObjectCELL_GetMultiBoundNode(TESObjectREFR*);
 };
 
-class FUN_00587870_shell
+class TESWorldSpace_View
 {
   public:
     BSSimpleList<TESObjectREFR*>* TESWorldSpace_GetOverlappedMultiBoundRefs(TESObjectCELL*);
@@ -86,7 +86,7 @@ class FUN_00587870_shell
 class BSSimpleList_standin
 {
   public:
-    void FUN_0063f7b0();
+    void RemoveHead();
 };
 
 
@@ -158,28 +158,28 @@ class Cell_Sub : public TESObjectCELL
 };
 
 // @fnv 0x00544ce0
-// src: COMMUNITY 0x00544ce0
+// src: XBOX_RETAIL_PDB 0x00544ce0
 // pdb: TESObjectCELL::CreateLoadedData | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb locals: plist, boundchildren, pworld, pref, pparent, pparentnode, pnode
 void Cell_Sub::TESObjectCELL_CreateLoadedData()
 {
     if (((CellC4Holder*)this)->unkC4 == 0)
     {
-        ((CellC4Holder*)this)->unkC4 = new FUN_00544f60();
+        ((CellC4Holder*)this)->unkC4 = new ConstructLoadedCellData_Class();
     }
     CellRefLockEnter();
     BSSimpleList<TESObjectREFR*> localList9;
-    BSSimpleList<TESObjectREFR*>* iter = (BSSimpleList<TESObjectREFR*>*)GetRefList_009604f0();
+    BSSimpleList<TESObjectREFR*>* iter = (BSSimpleList<TESObjectREFR*>*)GetRefs_009604f0();
     while (iter != 0 && !iter->IsEmpty())
     {
         TESObjectREFR* item5 = iter->GetItem();
         iter = iter->GetNext();
         if (!((TESForm*)item5)->GetDeleted() || g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading())
         {
-            if (((FUN_00439f90_shell*)item5)->TESObjectREFR_IsMultiBoundRef())
+            if (((IsMultiBoundRef_Class*)item5)->TESObjectREFR_IsMultiBoundRef())
             {
-                ((FUN_00545740_shell*)this)->TESObjectCELL_AddMultiBoundRef(item5);
-                if (((FUN_00569ac0_shell*)item5)->TESObjectREFR_GetMultiBoundRef())
+                ((TESObjectCELL_View*)this)->TESObjectCELL_AddMultiBoundRef(item5);
+                if (((GetMultiBoundRef_Class_00569ac0*)item5)->TESObjectREFR_GetMultiBoundRef())
                 {
                     localList9.AddHead(item5);
                 }
@@ -188,12 +188,12 @@ void Cell_Sub::TESObjectCELL_CreateLoadedData()
             {
                 if (!((TESForm*)item5)->IsActor())
                 {
-                    if (((FUN_005656d0_shell*)item5)->TESObjectREFR_HasScript())
+                    if (((TESObjectREFR_View*)item5)->TESObjectREFR_HasScript())
                     {
                         ((CellC4Holder*)this)->unkC4->list4C.AddHead(item5);
                     }
                 }
-                if (((FUN_0056a250_shell*)item5)->TESObjectREFR_IsActivatingChildren())
+                if (((IsActivatingChildren_Class*)item5)->TESObjectREFR_IsActivatingChildren())
                 {
                     ((CellC4Holder*)this)->unkC4->list54.AddHead(item5);
                 }
@@ -204,10 +204,10 @@ void Cell_Sub::TESObjectCELL_CreateLoadedData()
     while (!localList9.IsEmpty())
     {
         TESObjectREFR* item3 = localList9.GetItem();
-        ((BSSimpleList_standin*)&localList9)->FUN_0063f7b0();
-        TESObjectREFR* other = ((FUN_00569ac0_shell*)item3)->TESObjectREFR_GetMultiBoundRef();
-        CellSubTarget* a8 = (CellSubTarget*)((FUN_00545960_shell*)this)->TESObjectCELL_GetMultiBoundNode(item3);
-        CellSubTarget* b2 = (CellSubTarget*)((FUN_00545960_shell*)this)->TESObjectCELL_GetMultiBoundNode(other);
+        ((BSSimpleList_standin*)&localList9)->RemoveHead();
+        TESObjectREFR* other = ((GetMultiBoundRef_Class_00569ac0*)item3)->TESObjectREFR_GetMultiBoundRef();
+        CellSubTarget* a8 = (CellSubTarget*)((GetMultiBoundNode_Class*)this)->TESObjectCELL_GetMultiBoundNode(item3);
+        CellSubTarget* b2 = (CellSubTarget*)((GetMultiBoundNode_Class*)this)->TESObjectCELL_GetMultiBoundNode(other);
         if (a8 != b2)
         {
             b2->Unk_37(a8, 1);
@@ -216,10 +216,10 @@ void Cell_Sub::TESObjectCELL_CreateLoadedData()
     TESWorldSpace* extra9 = GetParentWorldSpace();
     if (extra9 != 0)
     {
-        iter = ((FUN_00587870_shell*)extra9)->TESWorldSpace_GetOverlappedMultiBoundRefs(this);
+        iter = ((TESWorldSpace_View*)extra9)->TESWorldSpace_GetOverlappedMultiBoundRefs(this);
         while (iter != 0 && !iter->IsEmpty())
         {
-            ((FUN_00545740_shell*)this)->TESObjectCELL_AddMultiBoundRef(iter->GetItem());
+            ((TESObjectCELL_View*)this)->TESObjectCELL_AddMultiBoundRef(iter->GetItem());
             iter = iter->GetNext();
         }
     }

@@ -6,19 +6,19 @@
 // src/speedtree/billboardleaf.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/speedtree/billboardleaf.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00b28440_Class
+struct Scale_Class
 {
     float m_v[3];
-    FUN_00b28440_Class& Scale(float s);
+    Scale_Class& Scale(float s);
     const float& operator[](int i) const;
 };
 
-inline const float& FUN_00b28440_Class::operator[](int i) const
+inline const float& Scale_Class::operator[](int i) const
 {
     return m_v[i];
 }
 
-struct FUN_00b404c0_cls
+struct CBillboardLeaf
 {
     int unk00;
     int unk04;
@@ -28,17 +28,17 @@ struct FUN_00b404c0_cls
     int unk14;
     unsigned char unk18;
 
-    void CBillboardLeaf_SetColor(const FUN_00b28440_Class* cColor, bool bApplyDimming);
+    void CBillboardLeaf_SetColor(const Scale_Class* cColor, bool bApplyDimming);
 };
 
 // @fnv 0x00b404c0
-// src: COMMUNITY 0x00b404c0
+// src: XBOX_DEBUG_PDB 0x00b404c0
 // pdb: CBillboardLeaf::SetColor | BillboardLeaf.obj | debug, upstream name already matches, high
 // pdb params: cColor, bApplyDimming
 // pdb locals: cScaledColor, i
-void FUN_00b404c0_cls::CBillboardLeaf_SetColor(const FUN_00b28440_Class* cColor, bool bApplyDimming)
+void CBillboardLeaf::CBillboardLeaf_SetColor(const Scale_Class* cColor, bool bApplyDimming)
 {
-    FUN_00b28440_Class v = *cColor;
+    Scale_Class v = *cColor;
     int i;
     if (bApplyDimming)
     {
@@ -64,34 +64,34 @@ struct V3
     float y;
     float z;
 };
-struct FUN_0044a4c0
+struct CIdvFilename
 {
     int iAl;
     char acBuf[16];
     int iSize;
     int iRes;
-    FUN_0044a4c0(const char* s);
-    FUN_0044a4c0(const FUN_0044a4c0& r);
-    ~FUN_0044a4c0()
+    CIdvFilename(const char* s);
+    CIdvFilename(const CIdvFilename& r);
+    ~CIdvFilename()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
-    void fopen_0044a730(unsigned char b, unsigned n);
+    void _Tidy_0044a730(unsigned char b, unsigned n);
 };
-struct FUN_00b096a0
+struct ConstructRuntimeError_Class
 {
     int aiBase[9];
-    FUN_00b096a0(const FUN_0044a4c0& s);
-    virtual ~FUN_00b096a0();
+    ConstructRuntimeError_Class(const CIdvFilename& s);
+    virtual ~ConstructRuntimeError_Class();
 };
-struct FUN_00b09480 : FUN_00b096a0
+struct IdvFileError_View : ConstructRuntimeError_Class
 {
-    FUN_00b09480(const FUN_0044a4c0& msg, unsigned char bErrno) : FUN_00b096a0(bErrno ? FUN_0044a4c0("e") : msg)
+    IdvFileError_View(const CIdvFilename& msg, unsigned char bErrno) : ConstructRuntimeError_Class(bErrno ? CIdvFilename("e") : msg)
     {
         int dq[40];
         dq[0] = 0;
     }
-    virtual ~FUN_00b09480();
+    virtual ~IdvFileError_View();
 };
 struct ByteVec
 {
@@ -140,7 +140,7 @@ struct LeafQ
     }
 };
 // @fnv 0x00b405c0
-// src: XBOX_PDB 0x00b405c0
+// src: XBOX_RETAIL_PDB 0x00b405c0
 // pdb: CBillboardLeaf::Parse | BillboardLeaf.obj | retail, string-set bridge, high
 // pdb params: cFile
 // pdb locals: nToken, pLeaf
@@ -180,7 +180,7 @@ LeafQ* CBillboardLeaf_Parse(Parser* cFile)
             cFile->CTreeFileAccess_ParseFloat();
             break;
         default:
-            throw FUN_00b09480("malformed billboard leaf", false);
+            throw IdvFileError_View("malformed billboard leaf", false);
         }
         iToken = cFile->GetNextElement();
     } while (iToken != 0x1b5d);

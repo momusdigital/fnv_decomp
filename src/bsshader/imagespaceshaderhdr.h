@@ -5,6 +5,7 @@
 #include "imagespaceshaderhdr_support.h"
 
 // @fnv 0x00b90720
+// src: XBOX_RETAIL_PDB 0x00b90720
 // pdb: ImageSpaceShaderHDRBrightPassFilter::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void ImageSpaceShaderHDRVariantFive::SetupShader()
@@ -44,6 +45,7 @@ void ImageSpaceShaderHDRVariantFive::SetupShader()
 }
 
 // @fnv 0x00b908a0
+// src: XBOX_RETAIL_PDB 0x00b908a0
 // pdb: ImageSpaceShaderHDRDownSample16::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void ImageSpaceShaderHDRVariantSix::SetupShader()
@@ -83,6 +85,7 @@ void ImageSpaceShaderHDRVariantSix::SetupShader()
 }
 
 // @fnv 0x00b90590
+// src: XBOX_RETAIL_PDB 0x00b90590
 // pdb: ImageSpaceShaderHDRBlur::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void ImageSpaceShaderHDRVariantFour::SetupShader()
@@ -122,6 +125,7 @@ void ImageSpaceShaderHDRVariantFour::SetupShader()
 }
 
 // @fnv 0x00b90a30
+// src: XBOX_RETAIL_PDB 0x00b90a30
 // pdb: ImageSpaceShaderHDRDownSample9::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void HDRBaseImageSpaceShaderVariant4::SetupShader()
@@ -161,6 +165,7 @@ void HDRBaseImageSpaceShaderVariant4::SetupShader()
 }
 
 // @fnv 0x00b90bc0
+// src: XBOX_RETAIL_PDB 0x00b90bc0
 // pdb: ImageSpaceShaderHDRDownSample4::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void HDRBaseImageSpaceShaderVariant1::SetupShader()
@@ -200,6 +205,7 @@ void HDRBaseImageSpaceShaderVariant1::SetupShader()
 }
 
 // @fnv 0x00b90d50
+// src: XBOX_RETAIL_PDB 0x00b90d50
 // pdb: ImageSpaceShaderHDRLightAdapt::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void HDRBaseImageSpaceShaderVariant5::SetupShader()
@@ -239,6 +245,7 @@ void HDRBaseImageSpaceShaderVariant5::SetupShader()
 }
 
 // @fnv 0x00b90ee0
+// src: XBOX_RETAIL_PDB 0x00b90ee0
 // pdb: ImageSpaceShaderHDRLumClamp::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void HDRBaseImageSpaceShaderVariant6::SetupShader()
@@ -278,6 +285,7 @@ void HDRBaseImageSpaceShaderVariant6::SetupShader()
 }
 
 // @fnv 0x00b91070
+// src: XBOX_RETAIL_PDB 0x00b91070
 // pdb: ImageSpaceShaderHDRDownSample4LightAdapt::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void HDRBaseImageSpaceShaderVariant2::SetupShader()
@@ -321,6 +329,7 @@ void HDRBaseImageSpaceShaderVariant2::SetupShader()
 }
 
 // @fnv 0x00b91210
+// src: XBOX_RETAIL_PDB 0x00b91210
 // pdb: ImageSpaceShaderHDRDownSample4LumClamp::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void HDRBaseImageSpaceShaderVariant3::SetupShader()
@@ -364,6 +373,7 @@ void HDRBaseImageSpaceShaderVariant3::SetupShader()
 }
 
 // @fnv 0x00b913b0
+// src: XBOX_RETAIL_PDB 0x00b913b0
 // pdb: ImageSpaceShaderHDRDownSample16LightAdapt::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void ImageSpaceShaderHDRVariantSeven::SetupShader()
@@ -407,6 +417,7 @@ void ImageSpaceShaderHDRVariantSeven::SetupShader()
 }
 
 // @fnv 0x00b91550
+// src: XBOX_RETAIL_PDB 0x00b91550
 // pdb: ImageSpaceShaderHDRDownSample16LumClamp::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void ImageSpaceShaderHDRVariantEight::SetupShader()
@@ -450,6 +461,7 @@ void ImageSpaceShaderHDRVariantEight::SetupShader()
 }
 
 // @fnv 0x00b90060
+// src: XBOX_RETAIL_PDB 0x00b90060
 // pdb: ImageSpaceShaderHDRBlendInShader::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void ImageSpaceShaderHDRVariantOne::SetupShader()
@@ -495,6 +507,7 @@ void ImageSpaceShaderHDRVariantOne::SetupShader()
 }
 
 // @fnv 0x00b90200
+// src: XBOX_RETAIL_PDB 0x00b90200
 // pdb: ImageSpaceShaderHDRBlendInShaderCinematic::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void ImageSpaceShaderHDRVariantTwo::SetupShader()
@@ -544,6 +557,7 @@ void ImageSpaceShaderHDRVariantTwo::SetupShader()
 }
 
 // @fnv 0x00b903a0
+// src: XBOX_RETAIL_PDB 0x00b903a0
 // pdb: ImageSpaceShaderHDRBlendInShaderCinematicAlphamask::ReloadShaders | ImageSpaceManager.obj | retail, string-set bridge, high
 // pdb locals: vshader, pcvtarget, pcptarget, pshader, pcname, _pshader
 void ImageSpaceShaderHDRVariantThree::SetupShader()
@@ -595,6 +609,7 @@ void ImageSpaceShaderHDRVariantThree::SetupShader()
 }
 
 // @fnv 0x00b90190
+// src: GUESS 0x00b90190 (confidence: medium)
 // pdb: ImageSpaceShaderHDRBlendInShader::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRBlendInShaderCinematic::ImageSpaceShaderHDRBlendInShaderCinematic
 ImageSpaceShaderHDRVariantTwo::ImageSpaceShaderHDRVariantTwo()
@@ -603,6 +618,7 @@ ImageSpaceShaderHDRVariantTwo::ImageSpaceShaderHDRVariantTwo()
 }
 
 // @fnv 0x00b90330
+// src: GUESS 0x00b90330 (confidence: medium)
 // pdb: ImageSpaceShaderHDRBlendInShaderCinematic::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRBlendInShaderCinematicAlphamask::ImageSpaceShaderHDRBlendInShaderCinematicAlphamask
 ImageSpaceShaderHDRVariantThree::ImageSpaceShaderHDRVariantThree()
@@ -611,6 +627,7 @@ ImageSpaceShaderHDRVariantThree::ImageSpaceShaderHDRVariantThree()
 }
 
 // @fnv 0x00b90520
+// src: GUESS 0x00b90520 (confidence: medium)
 // pdb: ImageSpaceShaderHDRBlendInShaderCinematicAlphamask::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRBlur::ImageSpaceShaderHDRBlur
 ImageSpaceShaderHDRVariantFour::ImageSpaceShaderHDRVariantFour()
@@ -619,6 +636,7 @@ ImageSpaceShaderHDRVariantFour::ImageSpaceShaderHDRVariantFour()
 }
 
 // @fnv 0x00b906b0
+// src: GUESS 0x00b906b0 (confidence: medium)
 // pdb: ImageSpaceShaderHDRBlur::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRBrightPassFilter::ImageSpaceShaderHDRBrightPassFilter
 ImageSpaceShaderHDRVariantFive::ImageSpaceShaderHDRVariantFive()
@@ -627,6 +645,7 @@ ImageSpaceShaderHDRVariantFive::ImageSpaceShaderHDRVariantFive()
 }
 
 // @fnv 0x00b90830
+// src: GUESS 0x00b90830 (confidence: medium)
 // pdb: ImageSpaceShaderHDRBrightPassFilter::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRDownSample16::ImageSpaceShaderHDRDownSample16
 ImageSpaceShaderHDRVariantSix::ImageSpaceShaderHDRVariantSix()
@@ -635,6 +654,7 @@ ImageSpaceShaderHDRVariantSix::ImageSpaceShaderHDRVariantSix()
 }
 
 // @fnv 0x00b909c0
+// src: GUESS 0x00b909c0 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample16::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRDownSample9::ImageSpaceShaderHDRDownSample9
 HDRBaseImageSpaceShaderVariant4::HDRBaseImageSpaceShaderVariant4()
@@ -643,6 +663,7 @@ HDRBaseImageSpaceShaderVariant4::HDRBaseImageSpaceShaderVariant4()
 }
 
 // @fnv 0x00b90b50
+// src: GUESS 0x00b90b50 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample9::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRDownSample4::ImageSpaceShaderHDRDownSample4
 HDRBaseImageSpaceShaderVariant1::HDRBaseImageSpaceShaderVariant1()
@@ -651,6 +672,7 @@ HDRBaseImageSpaceShaderVariant1::HDRBaseImageSpaceShaderVariant1()
 }
 
 // @fnv 0x00b91000
+// src: GUESS 0x00b91000 (confidence: medium)
 // pdb: ImageSpaceShaderHDRLumClamp::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRDownSample4LightAdapt::ImageSpaceShaderHDRDownSample4LightAdapt
 HDRBaseImageSpaceShaderVariant2::HDRBaseImageSpaceShaderVariant2()
@@ -659,6 +681,7 @@ HDRBaseImageSpaceShaderVariant2::HDRBaseImageSpaceShaderVariant2()
 }
 
 // @fnv 0x00b911a0
+// src: GUESS 0x00b911a0 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample4LightAdapt::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRDownSample4LumClamp::ImageSpaceShaderHDRDownSample4LumClamp
 HDRBaseImageSpaceShaderVariant3::HDRBaseImageSpaceShaderVariant3()
@@ -667,6 +690,7 @@ HDRBaseImageSpaceShaderVariant3::HDRBaseImageSpaceShaderVariant3()
 }
 
 // @fnv 0x00b91340
+// src: GUESS 0x00b91340 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample4LumClamp::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRDownSample16LightAdapt::ImageSpaceShaderHDRDownSample16LightAdapt
 ImageSpaceShaderHDRVariantSeven::ImageSpaceShaderHDRVariantSeven()
@@ -675,6 +699,7 @@ ImageSpaceShaderHDRVariantSeven::ImageSpaceShaderHDRVariantSeven()
 }
 
 // @fnv 0x00b914e0
+// src: GUESS 0x00b914e0 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample16LightAdapt::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRDownSample16LumClamp::ImageSpaceShaderHDRDownSample16LumClamp
 ImageSpaceShaderHDRVariantEight::ImageSpaceShaderHDRVariantEight()
@@ -683,6 +708,7 @@ ImageSpaceShaderHDRVariantEight::ImageSpaceShaderHDRVariantEight()
 }
 
 // @fnv 0x00b90ce0
+// src: GUESS 0x00b90ce0 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample4::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRLightAdapt::ImageSpaceShaderHDRLightAdapt
 HDRBaseImageSpaceShaderVariant5::HDRBaseImageSpaceShaderVariant5()
@@ -691,6 +717,7 @@ HDRBaseImageSpaceShaderVariant5::HDRBaseImageSpaceShaderVariant5()
 }
 
 // @fnv 0x00b90e70
+// src: GUESS 0x00b90e70 (confidence: medium)
 // pdb: ImageSpaceShaderHDRLightAdapt::`scalar deleting destructor' | ImageSpaceManager.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceShaderHDRLumClamp::ImageSpaceShaderHDRLumClamp
 HDRBaseImageSpaceShaderVariant6::HDRBaseImageSpaceShaderVariant6()

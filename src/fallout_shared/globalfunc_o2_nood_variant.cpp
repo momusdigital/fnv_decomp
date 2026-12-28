@@ -55,10 +55,10 @@ struct MemoryContextScope
 };
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 char* __cdecl NiGetViewerString_00a7d550(const char*, float);
-extern const float DAT_01016248;
-extern const float DAT_01017870;
-extern const float DAT_0101b2d0;
-extern const float str_0101ffc0;
+extern const float kFloat_0p5_01016248;
+extern const float kFloat_0p3_01017870;
+extern const float kFloat_250_0101b2d0;
+extern const float kFloat_0p95_0101ffc0;
 extern const char* bhkMouseSpringAction_ms_RTTI; // src: XBOX_RETAIL_PDB 0x0126812c (old: DAT_0126812c/g_0126812c)
 struct __declspec(align(16)) SpringInfo
 {
@@ -87,7 +87,7 @@ static void AppendString(StrArr* strings, char*& value)
     strings->SetAt(index, value);
 }
 // @fnv 0x00c873d0
-// src: XBOX_PDB 0x00c873d0
+// src: XBOX_RETAIL_PDB 0x00c873d0
 // pdb: bhkMouseSpringAction::GetViewerStrings | bhkMouseSpringAction.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: tempMemContext, ci
@@ -108,10 +108,10 @@ void MouseSpringDiagnostic::bhkMouseSpringAction_GetViewerStrings(StrArr* apStri
     info.vel[1] = 0;
     info.vel[2] = 0;
     info.unk2c = 0;
-    info.damping = DAT_01016248;
-    info.elasticity = DAT_01017870;
-    info.maxForce = DAT_0101b2d0;
-    info.objectDamping = str_0101ffc0;
+    info.damping = kFloat_0p5_01016248;
+    info.elasticity = kFloat_0p3_01017870;
+    info.maxForce = kFloat_250_0101b2d0;
+    info.objectDamping = kFloat_0p95_0101ffc0;
     bhkMouseSpringAction_CopyCinfo(&info);
     str = NiGetViewerString_00a7d550("Damping", info.damping);
     AppendString(apStrings, str);
@@ -180,12 +180,12 @@ struct MouseSpringAction
         p->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return p;
     }
-    static void operator delete(void* p, unsigned int nbytes);
+    static void operator delete(void* memory);
 
     MouseSpringAction(const hkVector4& positionInRbLocal, const hkVector4& mousePositionInWorld, float springDamping,
                       float springElasticity, float objectDamping, void* rb, int appliedCallbacks);
     void hkpMouseSpringAction_setMaxRelativeForce(float fMaxRelativeForce);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 
     int unk08;
     int unk0C;
@@ -265,7 +265,7 @@ struct MouseSpringOwner
 };
 
 // @fnv 0x00c87260
-// src: XBOX_PDB 0x00c87260
+// src: XBOX_RETAIL_PDB 0x00c87260
 // pdb: bhkMouseSpringAction::Init | bhkMouseSpringAction.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: hkva, po, tempMemContext, hkvb, cinfo
@@ -278,6 +278,6 @@ void MouseSpringOwner::bhkMouseSpringAction_Init(MouseSpringInfo* arInfo)
         arInfo->m_fSpringElasticity, arInfo->m_fObjectDamping, arInfo->m_pkBody, 0);
     pkAction->hkpMouseSpringAction_setMaxRelativeForce(arInfo->m_fMaxRelativeForce);
     RegisterAction(pkAction);
-    pkAction->FUN_00c905b0();
+    pkAction->hkReferencedObject_removeReference();
     finish(arInfo);
 }

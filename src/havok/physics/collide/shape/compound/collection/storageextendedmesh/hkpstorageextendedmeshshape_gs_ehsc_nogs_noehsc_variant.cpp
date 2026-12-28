@@ -45,7 +45,7 @@ struct Subpart
     unsigned int indexStride;
     unsigned char indexType, extrusion;
     unsigned short flags;
-    void UpdateState_00d4abf0(const Subpart&);
+    void AssignTrianglesSubpart(const Subpart&);
 };
 struct MaterialName
 {
@@ -76,7 +76,7 @@ struct MeshMaterial : public hkpMeshMaterial
 void hkArrayUtil__reserve(void*, void*, int, int);
 void ResizeAudioStream(void*, void*, int);
 // src: HAVOK_LIB 0x00d49c20
-static __declspec(noinline) int numIndices_00d49c20(int stride, int triangles)
+static __declspec(noinline) int numIndices(int stride, int triangles)
 {
     switch (stride)
     {
@@ -88,8 +88,8 @@ static __declspec(noinline) int numIndices_00d49c20(int stride, int triangles)
         return triangles * 4;
     }
 }
-class GlobalObjectO2_00d472a0;
-extern GlobalObjectO2_00d472a0 hkpNamedMeshMaterialClass, hkpStorageExtendedMeshShapeMaterialClass; // src: XBOX_RETAIL_PDB hkpStorageExtendedMeshShapeMaterialClass 0x01268c8c (old: DAT_01268c8c/g_01268c8c/g_kHkpMeshMaterialClass); hkpNamedMeshMaterialClass 0x01269bb4 (old: g_01269bb4/g_unk01269bb4)
+class hkClass_GlobalObjectO2;
+extern hkClass_GlobalObjectO2 hkpNamedMeshMaterialClass, hkpStorageExtendedMeshShapeMaterialClass; // src: XBOX_RETAIL_PDB hkpStorageExtendedMeshShapeMaterialClass 0x01268c8c (old: DAT_01268c8c/g_01268c8c/g_kHkpMeshMaterialClass); hkpNamedMeshMaterialClass 0x01269bb4 (old: g_01269bb4/g_unk01269bb4)
 
 template <class T> inline void initializeItems(T*, int)
 {}
@@ -189,7 +189,7 @@ struct SourceArg
     {}
 };
 // @fnv 0x00d4a2b0
-// src: XBOX_PDB 0x00d4a2b0
+// src: XBOX_RETAIL_PDB 0x00d4a2b0
 // pdb: hkpStorageExtendedMeshShape::addTrianglesSubpart | hkpStorageExtendedMeshShape.obj | retail, upstream name already matches, high
 // pdb params: partIn
 // pdb locals: assertBuf, ostr
@@ -197,7 +197,7 @@ void hkpStorageExtendedMeshShape::addTrianglesSubpart(SourceArg partIn)
 {
     Subpart* destination = hkpExtendedMeshShape_expandOneTriangleSubparts();
     const Subpart& source = *partIn.p;
-    destination->UpdateState_00d4abf0(source);
+    destination->AssignTrianglesSubpart(source);
     hkpStorageExtendedMeshShapeMeshSubpartStorage* created = new hkpStorageExtendedMeshShapeMeshSubpartStorage;
     hkArray<hkReferencedObject*>& mesh = reinterpret_cast<hkArray<hkReferencedObject*>&>(m_meshstorage);
     append(mesh, static_cast<hkReferencedObject*>(created));
@@ -220,7 +220,7 @@ void hkpStorageExtendedMeshShape::addTrianglesSubpart(SourceArg partIn)
         const int inputStride = source.indexStride;
         const int stride = inputStride <= 2 ? inputStride : 4;
         destination->indexStride = stride * sizeof(unsigned char);
-        int count = numIndices_00d49c20(inputStride, source.numTriangles);
+        int count = numIndices(inputStride, source.numTriangles);
         unsigned char* data = Buffer_grow(storage->indices8, count);
         hkString_memSet(data, 0, count * sizeof(unsigned char));
         const char* input = source.indexBase;
@@ -241,7 +241,7 @@ void hkpStorageExtendedMeshShape::addTrianglesSubpart(SourceArg partIn)
         const unsigned int inputStride = source.indexStride >> 1;
         const int stride = static_cast<int>(inputStride) <= 2 ? inputStride : 4;
         destination->indexStride = stride * sizeof(unsigned short);
-        int count = numIndices_00d49c20(inputStride, source.numTriangles);
+        int count = numIndices(inputStride, source.numTriangles);
         unsigned short* data = Buffer_grow(storage->indices16, count);
         hkString_memSet(data, 0, count * sizeof(unsigned short));
         const char* input = source.indexBase;
@@ -262,7 +262,7 @@ void hkpStorageExtendedMeshShape::addTrianglesSubpart(SourceArg partIn)
         const unsigned int inputStride = source.indexStride >> 2;
         const int stride = static_cast<int>(inputStride) <= 2 ? inputStride : 4;
         destination->indexStride = stride * sizeof(unsigned int);
-        int count = numIndices_00d49c20(inputStride, source.numTriangles);
+        int count = numIndices(inputStride, source.numTriangles);
         unsigned int* data = Buffer_grow(storage->indices32, count);
         hkString_memSet(data, 0, count * sizeof(unsigned int));
         const char* input = source.indexBase;

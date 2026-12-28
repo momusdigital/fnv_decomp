@@ -7,8 +7,8 @@
 #include "../../include/NiPointer.h"
 #include "../../include/NiRefObject.h"
 
-extern unsigned long DAT_011c9f6c;
-extern unsigned int DAT_011f9ef4, DAT_011f9ef8;
+extern unsigned long g_uiGrassDensityEvalSize;
+extern unsigned int g_uiGrassMemoryContextCount, g_uiTotalGrassCount;
 class NiShader;
 class TallGrassShaderProperty;
 #include "../../include/NiTPointerAllocator.h"

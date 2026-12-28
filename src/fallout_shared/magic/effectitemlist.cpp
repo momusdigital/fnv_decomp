@@ -6,7 +6,7 @@
 // The folded getter at 0x0084e3a0 as this unit calls it on EffectItem (the shared header does not name it).
 struct EffectItemFoldedGetter
 {
-    int _ref_0084e3a0();
+    int GetFormID_0084e3a0();
 };
 #include "../../../include/EffectSetting.h"
 #include "../../../include/PerkEntryConditionSet.h"
@@ -39,6 +39,7 @@ bool __cdecl IsFlagSet(_Type::Type, unsigned int);
 }
 
 // @fnv 0x004064b0
+// src: XBOX_DEBUG_PDB 0x004064b0
 // pdb: EffectSetting::IsAssociatedFormUsed | EffectItemList.obj | debug, call graph, high
 bool __fastcall IsArchetypeFlagSet(EffectSetting* pThis)
 {
@@ -60,7 +61,7 @@ typedef char _sizecheck_EffectItem[sizeof(EffectItem) == 36 ? 1 : -1];
 #line 57
 
 // @fnv 0x004065e0
-// src: XBOX_PDB 0x004065e0
+// src: XBOX_RETAIL_PDB 0x004065e0
 // pdb: EffectItemList::GetAssociatedSkill | EffectItemList.obj | retail, upstream name already matches, high
 // pdb locals: eresult, peffect
 int __fastcall EffectItemList_GetAssociatedSkill(EffectItemList* pthis)
@@ -74,22 +75,22 @@ int __fastcall EffectItemList_GetAssociatedSkill(EffectItemList* pthis)
     return eresult;
 }
 
-double __cdecl FUN_00ec6940(double);
+double __cdecl FloorDouble(double);
 
 // @fnv 0x00406ce0
-// src: XBOX_PDB 0x00406ce0
+// src: XBOX_DEBUG_PDB 0x00406ce0
 // pdb: floorf | EffectItemList.obj | debug, upstream name already matches, high
 // pdb params: _X
 float __cdecl floorf(float _X)
 {
-    return static_cast<float>(FUN_00ec6940(_X));
+    return static_cast<float>(FloorDouble(_X));
 }
 
 int __cdecl _vsprintf_s(char*, int, const char*, char*);
 
 // Calls _vsprintf_s to format the variadic arguments following apFormat into apString1 using aiSize as the buffer size.
 // @fnv 0x00406d00
-// src: XBOX_PDB 0x00406d00
+// src: XBOX_RETAIL_PDB 0x00406d00
 // pdb: BSsprintf | EffectItemList.obj | retail, upstream name already matches, high
 // pdb params: apString1, aiSize, apFormat, vList
 int __cdecl BSsprintf(char* apString1, int aiSize, const char* apFormat, ...)
@@ -98,13 +99,13 @@ int __cdecl BSsprintf(char* apString1, int aiSize, const char* apFormat, ...)
     return _vsprintf_s(apString1, aiSize, apFormat, vList);
 }
 
-extern unsigned int* g_011d61c8[];
+extern unsigned int* g_apActorValueInfoTable[];
 
 // @fnv 0x00406d70
 // src: XBOX_PDB 0x00406d70
 bool __cdecl ActorValue_IsFlagSet(int aiIndex, int aiFlag)
 {
-    return (g_011d61c8[aiIndex][0x11] & aiFlag) != 0;
+    return (g_apActorValueInfoTable[aiIndex][0x11] & aiFlag) != 0;
 }
 
 void _FNV_Warning(const char*);
@@ -129,49 +130,51 @@ EffectItem* EffectItemList::GetEffectItemByIndex(unsigned char aiIndex)
     return 0;
 }
 
-int __cdecl FUN_00ec6cc4(char*, const char*, char*);
+int __cdecl FormatStringVarArgs(char*, const char*, char*);
 
 // @fnv 0x00407000
-// src: XBOX_PDB 0x00407000
+// src: XBOX_DEBUG_PDB 0x00407000
 // pdb: BSvsprintf | EffectItemList.obj | debug, upstream name already matches, high
 // pdb params: apString1, apFormat, aList
 int __cdecl BSvsprintf(char* apString1, const char* apFormat, char* aList)
 {
-    return FUN_00ec6cc4(apString1, apFormat, aList);
+    return FormatStringVarArgs(apString1, apFormat, aList);
 }
 
-extern int DAT_01070020;
+extern int NamedEffectsList_vtable;
 
 // @fnv 0x0071f540
+// src: XBOX_DEBUG_PDB 0x0071f540
 // pdb: StatsMenu::NamedEffectsList::NamedEffectsList | MenuManager.obj | debug, call graph (shared callers), medium
 void* __fastcall ConstructWithVTable(void* apObject)
 {
     reinterpret_cast<RecursiveSpinLock*>(reinterpret_cast<char*>(apObject) + 4)->RecursiveSpinLock::RecursiveSpinLock();
-    *reinterpret_cast<int**>(apObject) = &DAT_01070020;
+    *reinterpret_cast<int**>(apObject) = &NamedEffectsList_vtable;
     return apObject;
 }
 
-extern int DAT_01011cf4;
-extern int DAT_01011d0c;
-struct FUN_004056a0
+extern int MagicItem_vtable;
+extern int MagicItem_vtable_01011d0c;
+struct EffectItemList_View
 {
-    FUN_004056a0();
-    ~FUN_004056a0();
+    EffectItemList_View();
+    ~EffectItemList_View();
     void* vt1;
 };
-struct FUN_00402c90
+struct MagicItem_View
 {
     TESFullName fullName;
-    FUN_004056a0 component;
-    FUN_00402c90();
+    EffectItemList_View component;
+    MagicItem_View();
 };
-// Sets the two vtable pointers of the object to DAT_01011d0c and DAT_01011cf4.
+// Sets the two vtable pointers of the object to MagicItem_vtable_01011d0c and MagicItem_vtable.
 // @fnv 0x00402c90
+// src: XBOX_DEBUG_PDB 0x00402c90
 // pdb: MagicItem::MagicItem | AlchemyItem.obj | debug, call graph, medium
-FUN_00402c90::FUN_00402c90()
+MagicItem_View::MagicItem_View()
 {
-    *reinterpret_cast<void**>(&fullName) = &DAT_01011d0c;
-    component.vt1 = &DAT_01011cf4;
+    *reinterpret_cast<void**>(&fullName) = &MagicItem_vtable_01011d0c;
+    component.vt1 = &MagicItem_vtable;
 }
 
 // @fnv 0x00405f30
@@ -187,7 +190,7 @@ bool EffectItemList::HasTargetEffect()
     while (pCurrentElementNext && !bfound)
     {
         EffectItem* pitem = pCurrentElementNext->GetItem();
-        if (pitem && reinterpret_cast<EffectItemFoldedGetter*>(pitem)->_ref_0084e3a0() == 2 && !pitem->IsDisabled())
+        if (pitem && reinterpret_cast<EffectItemFoldedGetter*>(pitem)->GetFormID_0084e3a0() == 2 && !pitem->IsDisabled())
             bfound = true;
         pCurrentElementNext = (EffectItemList*)pCurrentElementNext->GetNext();
     }
@@ -195,7 +198,7 @@ bool EffectItemList::HasTargetEffect()
 }
 
 // @fnv 0x00405da0
-// src: XBOX_PDB 0x00405da0
+// src: XBOX_RETAIL_PDB 0x00405da0
 // pdb: EffectItemList::CanBePoison | EffectItemList.obj | retail, upstream name already matches, high
 // pdb locals: plist, pitem
 bool EffectItemList::CanBePoison()
@@ -219,7 +222,7 @@ struct EffectItemDeleter
 };
 
 // @fnv 0x00406340
-// src: COMMUNITY 0x00406340
+// src: XBOX_RETAIL_PDB 0x00406340
 // pdb: EffectItemList::RemoveAllEffects | EffectItemList.obj | retail, upstream name already matches, high
 // pdb locals: plist, pitem
 void EffectItemList::RemoveAllEffects()
@@ -240,12 +243,12 @@ void EffectItemList::RemoveAllEffects()
     }
 }
 
-namespace fnv_00403ca0 {
+namespace fnv_ConstructEffectItemCopy {
 
 // local form of MagicEffectEntry: 0x00403ca0 needs the out-of-line 0x00403ba0 ctor; shared POD replacement changes bytes.
-struct FUN_00403ba0
+struct ConstructEffectItem_Class
 {
-    FUN_00403ba0();
+    ConstructEffectItem_Class();
     int m_iMagnitude;
     int m_iArea;
     int m_iPayloadInteger;
@@ -253,28 +256,30 @@ struct FUN_00403ba0
     int m_eAssociatedActorValue;
 };
 // local form of EffectItem: 0x00403ca0 needs automatic data construction at 0x00403ba0; the shared union/POD form changes bytes.
-struct FUN_00403ca0
+struct EffectItem_View
 {
-    FUN_00403ba0 data;
+    ConstructEffectItem_Class data;
     EffectSetting* m_pEffectSetting;
     float m_fCost;
     PerkEntryConditionSet Conditions;
-    FUN_00403ca0(EffectItem* other);
-    void Initialize_00403be0(EffectSetting* setting);
+    EffectItem_View(EffectItem* other);
+    void Init_00403be0(EffectSetting* setting);
     void CopyFrom(EffectItem* other);
 };
 
 // @fnv 0x00403ca0
+// src: GUESS 0x00403ca0 (confidence: high)
 // pdb: EffectItem::EffectItem | EffectItem.obj | debug, object-file run extension, low
-FUN_00403ca0::FUN_00403ca0(EffectItem* pEffectItem)
+EffectItem_View::EffectItem_View(EffectItem* pEffectItem)
 {
-    Initialize_00403be0(pEffectItem->GetEffectSetting());
+    Init_00403be0(pEffectItem->GetEffectSetting());
     m_pEffectSetting = 0;
     CopyFrom(pEffectItem);
 }
-}  // namespace fnv_00403ca0
+}  // namespace fnv_ConstructEffectItemCopy
 
 // @fnv 0x004062a0
+// src: XBOX_DEBUG_PDB 0x004062a0
 // pdb: EffectItemList::IsDisabled | EffectItemList.obj | debug, object-file gap fill, medium
 // pdb locals: plist, bresult, pitem
 bool EffectItemList::HasDetrimentalEffect()
@@ -319,7 +324,7 @@ EffectItem* EffectItemList::GetCostliestEffect(int aeRange, bool abAreaOnly)
             if (abAreaOnly ? pitem->GetArea() > 0 : 1)
             {
                 if (aeRange == 3 ||
-                    (aeRange != 3 && reinterpret_cast<EffectItemFoldedGetter*>(pitem)->_ref_0084e3a0() == aeRange))
+                    (aeRange != 3 && reinterpret_cast<EffectItemFoldedGetter*>(pitem)->GetFormID_0084e3a0() == aeRange))
                 {
                     pBestItem = pitem;
                     imaxCost = iItemCost;
@@ -332,17 +337,18 @@ EffectItem* EffectItemList::GetCostliestEffect(int aeRange, bool abAreaOnly)
 }
 
 void _Deallocate(void*);
-struct Fake406e40
+struct StatsMenu_StatusDataList_Fake
 {
-    void FUN_00406de0();
-    void* FUN_00406e40(unsigned int);
+    void StatsMenu_StatusDataList();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00406de0, then frees this via _Deallocate when flags has bit 1 set, and returns this.
+// Calls StatsMenu_StatusDataList, then frees this via _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x00406e40
+// src: EXE 0x00406e40
 // pdb: StatsMenu::StatusDataList::`scalar deleting destructor' | EffectItemList.obj | retail, vtable slot, high
-void* Fake406e40::FUN_00406e40(unsigned int flags)
+void* StatsMenu_StatusDataList_Fake::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00406de0();
+    StatsMenu_StatusDataList();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -361,7 +367,7 @@ struct Obj93
     Mid93 m;
     void __thiscall PlayerCharacter_GetInventoryEncumbrance(float*, float*);
 };
-// Stores FUN_008a0c20(this) into *p2 and the result of m.f2(46) into *p1.
+// Stores GetMaxCarryWeight(this) into *p2 and the result of m.f2(46) into *p1.
 // @fnv 0x0093abe0
 // src: XBOX_DEBUG_PDB 0x0093abe0
 // pdb: PlayerCharacter::GetInventoryEncumbrance | PlayerCharacter.obj | debug, call graph, high
@@ -373,7 +379,7 @@ void __thiscall Obj93::PlayerCharacter_GetInventoryEncumbrance(float* afCurrentE
 }
 
 // @fnv 0x00405fe0
-// src: XBOX_PDB 0x00405fe0
+// src: XBOX_DEBUG_PDB 0x00405fe0
 // pdb: EffectItemList::HasTouchEffect | EffectItemList.obj | debug, upstream name already matches, high
 // pdb locals: plist, bfound, pitem
 bool EffectItemList::HasTouchEffect()
@@ -386,7 +392,7 @@ bool EffectItemList::HasTouchEffect()
     while (pCurrentElementNext && !bfound)
     {
         EffectItem* pitem = pCurrentElementNext->GetItem();
-        if (pitem && reinterpret_cast<EffectItemFoldedGetter*>(pitem)->_ref_0084e3a0() == 1 && !pitem->IsDisabled())
+        if (pitem && reinterpret_cast<EffectItemFoldedGetter*>(pitem)->GetFormID_0084e3a0() == 1 && !pitem->IsDisabled())
             bfound = true;
 
         pCurrentElementNext = (EffectItemList*)pCurrentElementNext->GetNext();
@@ -395,7 +401,7 @@ bool EffectItemList::HasTouchEffect()
 }
 
 // @fnv 0x00406090
-// src: XBOX_PDB 0x00406090
+// src: XBOX_DEBUG_PDB 0x00406090
 // pdb: EffectItemList::HasSelfEffect | EffectItemList.obj | debug, upstream name already matches, high
 // pdb locals: plist, bfound, pitem
 bool EffectItemList::HasSelfEffect()
@@ -416,7 +422,7 @@ bool EffectItemList::HasSelfEffect()
 
         pitem = pCurrentElementNext->GetItem();
 
-        if (pitem && !reinterpret_cast<EffectItemFoldedGetter*>(pitem)->_ref_0084e3a0() && !pitem->IsDisabled())
+        if (pitem && !reinterpret_cast<EffectItemFoldedGetter*>(pitem)->GetFormID_0084e3a0() && !pitem->IsDisabled())
             bfound = true;
 
         pCurrentElementNext = (EffectItemList*)pCurrentElementNext->GetNext();
@@ -557,9 +563,10 @@ EffectItem* EffectItemList::GetUsageMonitorEffect()
     return pkResult;
 }
 
-extern double DAT_01012060;
+extern double _gModifierZero_01012060;
 float __cdecl FloatFloor(float);
 // @fnv 0x004063e0
+// src: XBOX_RETAIL_PDB 0x004063e0
 // pdb: EffectItemList::GetCost | EffectItemList.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: plist, fcost, pitem
@@ -577,10 +584,11 @@ float EffectItemList::GetTotalCost(Actor* apActor)
             total += item->GetCost(apActor);
         p5 = static_cast<EffectItemList*>(p5->GetNext());
     }
-    return total < DAT_01012060 ? 0.0f : FloatFloor(total);
+    return total < _gModifierZero_01012060 ? 0.0f : FloatFloor(total);
 }
 
 // @fnv 0x00406e70
+// src: XBOX_DEBUG_PDB 0x00406e70
 // pdb: EffectItemList::GetEffectItemIndex | EffectItemList.obj | debug, unique string literal, high
 // pdb params: apEffect
 // pdb locals: plist, iindex
@@ -670,7 +678,7 @@ struct FaceGenCache
 
 // Iterates the cache map and logs each entry's ref count, key, texture size and data size, warning and optionally adding the line to apLog.
 // @fnv 0x0064fe80
-// src: XBOX_PDB 0x0064fe80
+// src: XBOX_RETAIL_PDB 0x0064fe80
 // pdb: BSFaceGenModelMap::OutputModelMapContents | BSFaceGenManager.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: spentry, pfilename, itr, textline
@@ -716,16 +724,16 @@ struct EI
     int range;
     int actorValue;
     bool IsUsageMonitorEffect();
-    Condition* _ref_00409140();
-    Setting* _ref_00825c00();
+    Condition* GetConditions();
+    Setting* GetSection();
     Text EffectName();
 };
 struct Node
 {
     EI* item;
     Node* next;
-    EI** _ref_006815c0();
-    Node* _ref_00726070();
+    EI** GetItem_ref_006815c0();
+    Node* BSstrcat_00726070_2();
 };
 struct ListBase
 {
@@ -740,9 +748,9 @@ struct TempList : ListBase
 };
 struct Player
 {
-    double _ref_008bebb0();
-    double _ref_008bec80();
-    float _ref_008c4330();
+    double GetMedicineEffectivenessMultiplier();
+    double GetSurvivalEffectivenessMultiplier();
+    float GetRadiationResistanceMult();
 };
 extern Player* _g_thePlayer;
 void ApplyPerkModifiers(int, Player*, ...);
@@ -776,16 +784,16 @@ void Description::EffectItemList_BuildMenuString(char* astrResult, unsigned int 
         bool aA = false;
         *astrResult = 0;
         bufferA[0] = 0;
-        for (Node* nodeB = this ? &head : 0; nodeB && *nodeB->_ref_006815c0(); nodeB = nodeB->_ref_00726070())
+        for (Node* nodeB = this ? &head : 0; nodeB && *nodeB->GetItem_ref_006815c0(); nodeB = nodeB->BSstrcat_00726070_2())
         {
-            if ((*nodeB->_ref_006815c0())->IsUsageMonitorEffect())
+            if ((*nodeB->GetItem_ref_006815c0())->IsUsageMonitorEffect())
                 continue;
-            if (!(*nodeB->_ref_006815c0())->_ref_00409140() ||
-                (*nodeB->_ref_006815c0())->_ref_00409140()->IsTrue(_g_thePlayer, 0, &s, 0))
+            if (!(*nodeB->GetItem_ref_006815c0())->GetConditions() ||
+                (*nodeB->GetItem_ref_006815c0())->GetConditions()->IsTrue(_g_thePlayer, 0, &s, 0))
             {
-                if ((*nodeB->_ref_006815c0())->_ref_00825c00()->IsFlagSet_00403e60(0x2000))
+                if ((*nodeB->GetItem_ref_006815c0())->GetSection()->EffectSetting_IsFlagSet(0x2000))
                 {
-                    CopyText(bufferA, 128, (*nodeB->_ref_006815c0())->EffectName());
+                    CopyText(bufferA, 128, (*nodeB->GetItem_ref_006815c0())->EffectName());
                     if (aA)
                     {
                         strcat_s(astrResult, auiResultLen, "\n");
@@ -798,17 +806,17 @@ void Description::EffectItemList_BuildMenuString(char* astrResult, unsigned int 
                     }
                 }
                 else
-                    p9.Add(*nodeB->_ref_006815c0());
+                    p9.Add(*nodeB->GetItem_ref_006815c0());
             }
         }
-        for (Node* current5 = (Node*)(ListBase*)&p9; current5 && *current5->_ref_006815c0();
-             current5 = current5->_ref_00726070())
+        for (Node* current5 = (Node*)(ListBase*)&p9; current5 && *current5->GetItem_ref_006815c0();
+             current5 = current5->BSstrcat_00726070_2())
         {
-            if ((*current5->_ref_006815c0())->magnitude && (*current5->_ref_006815c0())->actorValue != -1)
+            if ((*current5->GetItem_ref_006815c0())->magnitude && (*current5->GetItem_ref_006815c0())->actorValue != -1)
             {
-                int iValueVal = (*current5->_ref_006815c0())->actorValue;
-                int kAMagnitude = (*current5->_ref_006815c0())->magnitude;
-                float pDuration2 = (float)(*current5->_ref_006815c0())->duration;
+                int iValueVal = (*current5->GetItem_ref_006815c0())->actorValue;
+                int kAMagnitude = (*current5->GetItem_ref_006815c0())->magnitude;
+                float pDuration2 = (float)(*current5->GetItem_ref_006815c0())->duration;
                 char hUnit4 = 's';
                 if (pDuration2 >= 3600.0)
                 {
@@ -824,20 +832,20 @@ void Description::EffectItemList_BuildMenuString(char* astrResult, unsigned int 
                     kAMagnitude = -kAMagnitude;
                 if (i)
                 {
-                    float scaled5 = kAMagnitude * _g_thePlayer->_ref_008bebb0();
+                    float scaled5 = kAMagnitude * _g_thePlayer->GetMedicineEffectivenessMultiplier();
                     if (iValueVal == 16)
                         ApplyPerkModifiers(12, _g_thePlayer, &scaled5);
                     kAMagnitude = (int)scaled5;
                 }
                 if (hA && iValueVal != 54)
                 {
-                    float scaledOther4 = kAMagnitude * _g_thePlayer->_ref_008bec80();
+                    float scaledOther4 = kAMagnitude * _g_thePlayer->GetSurvivalEffectivenessMultiplier();
                     if (iValueVal == 16)
                         ApplyPerkModifiers(12, _g_thePlayer, &scaledOther4);
                     kAMagnitude = (int)scaledOther4;
                 }
                 if (iValueVal == 54 && kAMagnitude > 0)
-                    kAMagnitude = (int)floor(kAMagnitude * _g_thePlayer->_ref_008c4330());
+                    kAMagnitude = (int)floor(kAMagnitude * _g_thePlayer->GetRadiationResistanceMult());
                 if (hA && iValueVal == 54)
                 {
                     float multiplier6 = 1.0f;
@@ -848,7 +856,7 @@ void Description::EffectItemList_BuildMenuString(char* astrResult, unsigned int 
                     kAMagnitude = 1;
                 if (*astrResult)
                     strcat_s(astrResult, 128, ", ");
-                if ((*current5->_ref_006815c0())->duration)
+                if ((*current5->GetItem_ref_006815c0())->duration)
                 {
                     if (pDuration2 != floor(pDuration2))
                         sprintf_s(bufferA, 128, kDurationFormat, ValueEffectName(iValueVal), kAMagnitude, pDuration2,

@@ -2,183 +2,187 @@
 
 #include "imagespaceshaderhdr.h"
 
-extern int DAT_010b3574;
-extern int DAT_010b3598;
-struct H00b90150
+extern int g_kHDRBlendInShaderSecondVtable;
+extern int g_kHDRBlendInShaderVtable;
+struct DeleteHDRBlendInShader_Class
 {
-    void FUN_00c03a20();
+    void SpawnedSecondary();
 };
 void __cdecl _delete(void*, unsigned int);
-struct S00b90150
+struct DeleteHDRBlendInShader_Class_00b90150
 {
-    void* FUN_00b90150(unsigned int);
+    void* DeleteHDRBlendInShader(unsigned int);
 };
 // @fnv 0x00b90150
+// src: GUESS 0x00b90150 (confidence: medium)
 // pdb: ImageSpaceShaderHDRBlendInShader::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* S00b90150::FUN_00b90150(unsigned int auiFlags)
+void* DeleteHDRBlendInShader_Class_00b90150::DeleteHDRBlendInShader(unsigned int auiFlags)
 {
-    *(void**)this = (void*)&DAT_010b3598;
-    *(void**)((char*)this + 0x6c) = (void*)&DAT_010b3574;
-    ((H00b90150*)this)->FUN_00c03a20();
+    *(void**)this = (void*)&g_kHDRBlendInShaderVtable;
+    *(void**)((char*)this + 0x6c) = (void*)&g_kHDRBlendInShaderSecondVtable;
+    ((DeleteHDRBlendInShader_Class*)this)->SpawnedSecondary();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
 }
 
 extern int vftable_ImageSpaceShaderHDRBlendInShaderCinematicAlphamask;
-extern int DAT_010B3934;
-struct Helper00c03a20
+extern int kImageSpaceShaderMemberVtable;
+struct SpawnedSecondary_Helper
 {
-    void FUN_00c03a20();
+    void SpawnedSecondary();
 };
 void __cdecl _delete(void*, unsigned int);
-struct StandIn00b904e0
+struct DestroyImageSpaceShader_Class
 {
     void* DestroyImageSpaceShader(unsigned int);
 };
 // @fnv 0x00b904e0
 // pdb: ImageSpaceShaderHDRBlendInShaderCinematicAlphamask::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* StandIn00b904e0::DestroyImageSpaceShader(unsigned int auiFlags)
+void* DestroyImageSpaceShader_Class::DestroyImageSpaceShader(unsigned int auiFlags)
 {
     *(void**)this = (void*)&vftable_ImageSpaceShaderHDRBlendInShaderCinematicAlphamask;
-    *(void**)((char*)this + 0x6c) = (void*)&DAT_010B3934;
-    ((Helper00c03a20*)this)->FUN_00c03a20();
+    *(void**)((char*)this + 0x6c) = (void*)&kImageSpaceShaderMemberVtable;
+    ((SpawnedSecondary_Helper*)this)->SpawnedSecondary();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
 }
 
 extern int vftable_ImageSpaceShaderHDRBrightPassFilter;
-extern int DAT_010b3c58;
+extern int vftable_ImageSpaceShaderHDRBrightPassFilter_010b3c58;
 void __cdecl _delete(void*, unsigned int);
 struct Caller
 {
-    void FUN_00c03a20();
+    void SpawnedSecondary();
 };
 struct StandIn
 {
-    void* FUN_00b907f0(unsigned int);
+    void* DeleteHDRBrightPassFilterShader(unsigned int);
 };
 // @fnv 0x00b907f0
+// src: GUESS 0x00b907f0 (confidence: medium)
 // pdb: ImageSpaceShaderHDRBrightPassFilter::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* StandIn::FUN_00b907f0(unsigned int auiFlags)
+void* StandIn::DeleteHDRBrightPassFilterShader(unsigned int auiFlags)
 {
-    *(void**)this = (void*)&DAT_010b3c58;
+    *(void**)this = (void*)&vftable_ImageSpaceShaderHDRBrightPassFilter_010b3c58;
     *(void**)((char*)this + 0x6c) = (void*)&vftable_ImageSpaceShaderHDRBrightPassFilter;
-    ((Caller*)this)->FUN_00c03a20();
+    ((Caller*)this)->SpawnedSecondary();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
 }
 
 extern int vftable_ImageSpaceShaderHDRLightAdapt;
-extern int DAT_010B42A4;
+extern int kHDRLightAdaptMemberVtable;
 void _delete(void*, unsigned int);
-struct C00c03a20
+struct SpawnedSecondary_Class
 {
-    void FUN_00c03a20();
+    void SpawnedSecondary();
 };
-struct S00b90e30
+struct DestroyImageSpaceShaderHDRLightAdapt_Class
 {
     void* DestroyImageSpaceShaderHDRLightAdapt(unsigned int);
 };
-// Sets the vtable and a field, calls FUN_00c03a20, and if flags bit 0 is set frees this with size 0xd0; returns this.
+// Sets the vtable and a field, calls SpawnedSecondary, and if flags bit 0 is set frees this with size 0xd0; returns this.
 // @fnv 0x00b90e30
 // pdb: ImageSpaceShaderHDRLightAdapt::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* S00b90e30::DestroyImageSpaceShaderHDRLightAdapt(unsigned int flags)
+void* DestroyImageSpaceShaderHDRLightAdapt_Class::DestroyImageSpaceShaderHDRLightAdapt(unsigned int flags)
 {
     *(void**)this = (void*)&vftable_ImageSpaceShaderHDRLightAdapt;
-    *(void**)((char*)this + 0x6c) = (void*)&DAT_010B42A4;
-    ((C00c03a20*)this)->FUN_00c03a20();
+    *(void**)((char*)this + 0x6c) = (void*)&kHDRLightAdaptMemberVtable;
+    ((SpawnedSecondary_Class*)this)->SpawnedSecondary();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
 }
 
 extern void* vftable_ImageSpaceShaderHDRDownSample16;
-extern void* DAT_010B3DF4;
+extern void* kHDRDownSample16MemberVtable;
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00b90980_shell
+struct DestroyImageSpaceShaderHDRDownSample16_Class
 {
-    void FUN_00c03a20();
+    void SpawnedSecondary();
     void* DestroyImageSpaceShaderHDRDownSample16(unsigned int);
 };
 // @fnv 0x00b90980
 // pdb: ImageSpaceShaderHDRDownSample16::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* FUN_00b90980_shell::DestroyImageSpaceShaderHDRDownSample16(unsigned int auiFlags)
+void* DestroyImageSpaceShaderHDRDownSample16_Class::DestroyImageSpaceShaderHDRDownSample16(unsigned int auiFlags)
 {
     *(void**)this = &vftable_ImageSpaceShaderHDRDownSample16;
-    *(void**)((char*)this + 0x6c) = &DAT_010B3DF4;
-    FUN_00c03a20();
+    *(void**)((char*)this + 0x6c) = &kHDRDownSample16MemberVtable;
+    SpawnedSecondary();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
 }
 
 extern int vftable_ImageSpaceShaderHDRDownSample16LightAdapt;
-extern int DAT_010B4914;
+extern int kHDRDownSampleAdaptMemberVtable;
 void __cdecl _delete(void*, unsigned int);
 struct Unk914
 {
-    void FUN_00c03a20();
-    void* FUN_00b914a0(unsigned int);
+    void SpawnedSecondary();
+    void* DeleteHDRDownSample16LightAdaptShader(unsigned int);
 };
-// Sets the vtable and a member pointer, calls FUN_00c03a20, and if flags bit 0 is set deletes this with size 0xd0, returning this.
+// Sets the vtable and a member pointer, calls SpawnedSecondary, and if flags bit 0 is set deletes this with size 0xd0, returning this.
 // @fnv 0x00b914a0
+// src: GUESS 0x00b914a0 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample16LightAdapt::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* Unk914::FUN_00b914a0(unsigned int flags)
+void* Unk914::DeleteHDRDownSample16LightAdaptShader(unsigned int flags)
 {
     *(void**)this = &vftable_ImageSpaceShaderHDRDownSample16LightAdapt;
-    *(void**)((char*)this + 0x6c) = &DAT_010B4914;
-    this->FUN_00c03a20();
+    *(void**)((char*)this + 0x6c) = &kHDRDownSampleAdaptMemberVtable;
+    this->SpawnedSecondary();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
 }
 
-void __cdecl FUN_00c03a20(void);
+void __cdecl SpawnedSecondary(void);
 extern int vftable_ImageSpaceShaderHDRDownSample9;
 extern int vftable_ImageSpaceShaderHDRDownSample9_2;
 
-struct FUN_00b90b10_shell
+struct DestroyImageSpaceShaderHDRDownSample9_Class
 {
     void* DestroyImageSpaceShaderHDRDownSample9(unsigned int flags);
 };
 
 // @fnv 0x00b90b10
 // pdb: ImageSpaceShaderHDRDownSample9::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* FUN_00b90b10_shell::DestroyImageSpaceShaderHDRDownSample9(unsigned int flags)
+void* DestroyImageSpaceShaderHDRDownSample9_Class::DestroyImageSpaceShaderHDRDownSample9(unsigned int flags)
 {
     *(int*)this = (int)&vftable_ImageSpaceShaderHDRDownSample9;
     *(int*)((char*)this + 0x6c) = (int)&vftable_ImageSpaceShaderHDRDownSample9_2;
-    FUN_00c03a20();
+    SpawnedSecondary();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
 }
 
-extern int DAT_010b37a8;
-extern int DAT_010b3788;
+extern int ImageSpaceShaderHDRVariantTwo_vtable_010b37a8;
+extern int ImageSpaceShaderHDRVariantTwo_vtable;
 struct Candidate : ImageSpaceShaderHDRVariantFour
 {
-    void* FUN_00b902f0(unsigned int flags);
+    void* DeleteHDRBlendInCinematicShader(unsigned int flags);
 };
-// Sets two vtable pointers, calls FUN_00c03a20, and if flags bit 0 is set frees this with size 0xd0; returns this.
+// Sets two vtable pointers, calls SpawnedSecondary, and if flags bit 0 is set frees this with size 0xd0; returns this.
 // @fnv 0x00b902f0
+// src: GUESS 0x00b902f0 (confidence: medium)
 // pdb: ImageSpaceShaderHDRBlendInShaderCinematic::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-void* Candidate::FUN_00b902f0(unsigned int flags)
+void* Candidate::DeleteHDRBlendInCinematicShader(unsigned int flags)
 {
-    *reinterpret_cast<void**>(this) = &DAT_010b37a8;
-    *reinterpret_cast<void**>(static_cast<ImageSpaceShaderHDRSecondary*>(this)) = &DAT_010b3788;
-    reinterpret_cast<H00b90150*>(this)->FUN_00c03a20();
+    *reinterpret_cast<void**>(this) = &ImageSpaceShaderHDRVariantTwo_vtable_010b37a8;
+    *reinterpret_cast<void**>(static_cast<ImageSpaceShaderHDRSecondary*>(this)) = &ImageSpaceShaderHDRVariantTwo_vtable;
+    reinterpret_cast<DeleteHDRBlendInShader_Class*>(this)->SpawnedSecondary();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
 }
 
-extern int DAT_010b3af0;
-extern int DAT_010b3ad0;
-void __cdecl FUN_00aa1460(void*, unsigned int);
+extern int ImageSpaceShaderHDRVariantFour_vtable_010b3af0;
+extern int ImageSpaceShaderHDRVariantFour_vtable;
+void __cdecl _delete_00aa1460(void*, unsigned int);
 struct Target
 {
     void* table;
@@ -209,25 +213,26 @@ struct Target
     unsigned int unk64;
     unsigned int unk68;
     void* secondary;
-    void FUN_00c03a20();
-    Target* FUN_00b90670(unsigned int flags);
+    void SpawnedSecondary();
+    Target* DeleteHDRBlurShader(unsigned int flags);
 };
 // @fnv 0x00b90670
+// src: GUESS 0x00b90670 (confidence: medium)
 // pdb: ImageSpaceShaderHDRBlur::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-Target* Target::FUN_00b90670(unsigned int flags)
+Target* Target::DeleteHDRBlurShader(unsigned int flags)
 {
-    table = &DAT_010b3af0;
-    secondary = &DAT_010b3ad0;
-    FUN_00c03a20();
+    table = &ImageSpaceShaderHDRVariantFour_vtable_010b3af0;
+    secondary = &ImageSpaceShaderHDRVariantFour_vtable;
+    SpawnedSecondary();
     if (flags & 1)
-        FUN_00aa1460(this, 0xd0);
+        _delete_00aa1460(this, 0xd0);
     return this;
 }
 
-extern int DAT_010b47a0;
-extern int DAT_010b477c;
+extern int HDRBaseImageSpaceShaderVariant3_vtable_010b47a0;
+extern int HDRBaseImageSpaceShaderVariant3_vtable;
 
-struct FUN_00b91300_cls
+struct DeleteHDRDownSample4LumClampShader_Class
 {
     void* table;
     unsigned int unk04;
@@ -258,20 +263,21 @@ struct FUN_00b91300_cls
     unsigned int unk68;
     void* secondary;
 
-    void FUN_00c03a20();
-    FUN_00b91300_cls* FUN_00b91300(unsigned int flags);
+    void SpawnedSecondary();
+    DeleteHDRDownSample4LumClampShader_Class* DeleteHDRDownSample4LumClampShader(unsigned int flags);
 };
 
 // @fnv 0x00b91300
+// src: GUESS 0x00b91300 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample4LumClamp::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-FUN_00b91300_cls* FUN_00b91300_cls::FUN_00b91300(unsigned int flags)
+DeleteHDRDownSample4LumClampShader_Class* DeleteHDRDownSample4LumClampShader_Class::DeleteHDRDownSample4LumClampShader(unsigned int flags)
 {
-    table = reinterpret_cast<void*>(&DAT_010b47a0);
-    secondary = reinterpret_cast<void*>(&DAT_010b477c);
-    FUN_00c03a20();
+    table = reinterpret_cast<void*>(&HDRBaseImageSpaceShaderVariant3_vtable_010b47a0);
+    secondary = reinterpret_cast<void*>(&HDRBaseImageSpaceShaderVariant3_vtable);
+    SpawnedSecondary();
     if (flags & 1)
     {
-        FUN_00aa1460(this, 0xd0);
+        _delete_00aa1460(this, 0xd0);
     }
     return this;
 }
@@ -280,7 +286,7 @@ FUN_00b91300_cls* FUN_00b91300_cls::FUN_00b91300(unsigned int flags)
 // lands at offset 0x6C in ThkDerived.
 struct ThkPrim
 {
-    virtual void* FUN_00b90180(unsigned int flags);
+    virtual void* DeleteHDRBlendInShaderThunk(unsigned int flags);
     int p04, p08, p0C, p10, p14, p18, p1C;
     int p20, p24, p28, p2C, p30, p34, p38;
     int p3C, p40, p44, p48, p4C, p50, p54;
@@ -289,15 +295,16 @@ struct ThkPrim
 
 struct ThkSec
 {
-    virtual void* FUN_00b90180(unsigned int flags);
+    virtual void* DeleteHDRBlendInShaderThunk(unsigned int flags);
 };
 
 // Override in both vftables; declared only, never defined, so the generated
-// [thunk] is the unique defined symbol containing FUN_00b90180.
+// [thunk] is the unique defined symbol containing DeleteHDRBlendInShaderThunk.
 struct ThkDerived : ThkPrim, ThkSec
 {
 // @fnv 0x00b90180
-    virtual void* FUN_00b90180(unsigned int flags);
+// src: GUESS 0x00b90180 (confidence: medium)
+    virtual void* DeleteHDRBlendInShaderThunk(unsigned int flags);
 };
 
 // Forces vftable emission -> VC9 emits the 0x6C adjustor thunk
@@ -308,7 +315,7 @@ static ThkDerived g_thunk;
 // PrimaryBase = vptr (4) + 26 named ints (104) = 0x6c.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00b90320();
+    virtual void DeleteHDRBlendInCinematicShaderThunk();
     int unk04;
     int unk08;
     int unk0C;
@@ -339,54 +346,55 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00b90320();
+    virtual void DeleteHDRBlendInCinematicShaderThunk();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00b90320
-// src: GUESS 0x00b90320 (confidence: low)
-    virtual void AdjustThisAndForward_00b90320();
+// src: GUESS 0x00b90320 (confidence: medium)
+    virtual void DeleteHDRBlendInCinematicShaderThunk();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_00b90510 {
+namespace fnv_DeleteHDRCinematicAlphamaskShaderThunk {
 // Adjustor thunk: sub ecx,0x6c ; jmp <base implementation>
 struct PrimaryBase
 {
-    virtual void* FUN_00b90510(unsigned int);
+    virtual void* DeleteHDRCinematicAlphamaskShaderThunk(unsigned int);
     char unk04[0x68];
 };
 
 struct SecondaryBase
 {
-    virtual void* FUN_00b90510(unsigned int);
+    virtual void* DeleteHDRCinematicAlphamaskShaderThunk(unsigned int);
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00b90510
-    virtual void* FUN_00b90510(unsigned int);
+// src: GUESS 0x00b90510 (confidence: low)
+    virtual void* DeleteHDRCinematicAlphamaskShaderThunk(unsigned int);
 };
 
 Derived::Derived()
 {}
 
 Derived g_derived;
-}  // namespace fnv_00b90510
+}  // namespace fnv_DeleteHDRCinematicAlphamaskShaderThunk
 
-namespace fnv_00b90820 {
+namespace fnv_DeleteHDRBrightPassFilterShaderThunk {
 // Adjustor thunk: sub ecx,0x6c; jmp <base implementation>
 // The derived class overrides a virtual that both of its bases declare, so the
 // secondary base's vtable holds a thunk that moves `this` back by the size of
 // the primary base (vptr 4 + 26 int fields 104 = 0x6c) before jumping.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00b90820();
+    virtual void DeleteHDRBrightPassFilterShaderThunk();
     int unk04;
     int unk08;
     int unk0C;
@@ -417,26 +425,26 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00b90820();
+    virtual void DeleteHDRBrightPassFilterShaderThunk();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00b90820
-// src: GUESS 0x00b90820 (confidence: low)
-    virtual void AdjustThisAndForward_00b90820();
+// src: GUESS 0x00b90820 (confidence: medium)
+    virtual void DeleteHDRBrightPassFilterShaderThunk();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00b90820
+}  // namespace fnv_DeleteHDRBrightPassFilterShaderThunk
 
-namespace fnv_00b909b0 {
+namespace fnv_DeleteHDRDownSample16ShaderThunk {
 // sub ecx,0x6c; jmp target  ==  MSVC adjustor thunk for a virtual overridden through the second base.
 struct PrimaryBase
 {
-    virtual void FUN_00b909b0();
+    virtual void DeleteHDRDownSample16ShaderThunk();
     int unk04;
     int unk08;
     int unk0C;
@@ -467,24 +475,25 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00b909b0();
+    virtual void DeleteHDRDownSample16ShaderThunk();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00b909b0
-    virtual void FUN_00b909b0();
+// src: GUESS 0x00b909b0 (confidence: low)
+    virtual void DeleteHDRDownSample16ShaderThunk();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00b909b0
+}  // namespace fnv_DeleteHDRDownSample16ShaderThunk
 
-namespace fnv_00b90b40 {
+namespace fnv_DeleteHDRDownSample9ShaderThunk {
 struct Base1
 {
-    virtual void AdjustThisAndForward_00b90b40();
+    virtual void DeleteHDRDownSample9ShaderThunk();
     int unk04;
     int unk08;
     int unk0C;
@@ -514,23 +523,23 @@ struct Base1
 };
 struct Base2
 {
-    virtual void AdjustThisAndForward_00b90b40();
+    virtual void DeleteHDRDownSample9ShaderThunk();
 };
 struct Derived : Base1, Base2
 {
     Derived();
 // @fnv 0x00b90b40
 // src: GUESS 0x00b90b40 (confidence: low)
-    virtual void AdjustThisAndForward_00b90b40();
+    virtual void DeleteHDRDownSample9ShaderThunk();
 };
 Derived::Derived()
 {}
-}  // namespace fnv_00b90b40
+}  // namespace fnv_DeleteHDRDownSample9ShaderThunk
 
 #include "../../include/NiMemObject.h"
-struct FUN_00b90ca0_BaseA : NiMemObject
+struct DestroyHDRDownSample4Shader_BaseA : NiMemObject
 {
-    virtual ~FUN_00b90ca0_BaseA();
+    virtual ~DestroyHDRDownSample4Shader_BaseA();
     int unk04;
     int unk08;
     int unk0c;
@@ -558,15 +567,15 @@ struct FUN_00b90ca0_BaseA : NiMemObject
     int unk64;
     int unk68;
 };
-struct FUN_00b90ca0_BaseB
+struct DestroyHDRDownSample4Shader_BaseB
 {
     virtual void unk00();
 };
-struct FUN_00b90ca0_Base : FUN_00b90ca0_BaseA, FUN_00b90ca0_BaseB
+struct DestroyHDRDownSample4Shader_Base : DestroyHDRDownSample4Shader_BaseA, DestroyHDRDownSample4Shader_BaseB
 {
-    ~FUN_00b90ca0_Base();
+    ~DestroyHDRDownSample4Shader_Base();
 };
-struct FUN_00b90ca0 : FUN_00b90ca0_Base
+struct DestroyHDRDownSample4Shader_Class : DestroyHDRDownSample4Shader_Base
 {
     int unk70;
     int unk74;
@@ -592,19 +601,20 @@ struct FUN_00b90ca0 : FUN_00b90ca0_Base
     int unkc4;
     int unkc8;
     int unkcc;
-    virtual ~FUN_00b90ca0();
+    virtual ~DestroyHDRDownSample4Shader_Class();
 };
 
 // @fnv 0x00b90ca0
+// src: GUESS 0x00b90ca0 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample4::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-FUN_00b90ca0::~FUN_00b90ca0()
+DestroyHDRDownSample4Shader_Class::~DestroyHDRDownSample4Shader_Class()
 {}
 
 // Adjustor thunk: this-adjusting thunk that converts a secondary-base pointer
 // back into the most-derived pointer before tail-jumping to the implementation.
 struct ThunkPrimaryBase
 {
-    virtual void FUN_00b90cd0();
+    virtual void DeleteHDRDownSample4ShaderThunk();
     int m_i00;
     int m_i01;
     int m_i02;
@@ -635,25 +645,26 @@ struct ThunkPrimaryBase
 
 struct ThunkSecondaryBase
 {
-    virtual void FUN_00b90cd0();
+    virtual void DeleteHDRDownSample4ShaderThunk();
 };
 
 struct ThunkDerived : ThunkPrimaryBase, ThunkSecondaryBase
 {
     ThunkDerived();
 // @fnv 0x00b90cd0
-    virtual void FUN_00b90cd0();
+// src: GUESS 0x00b90cd0 (confidence: low)
+    virtual void DeleteHDRDownSample4ShaderThunk();
 };
 
 ThunkDerived::ThunkDerived()
 {}
 
-namespace fnv_00b90e60 {
+namespace fnv_DeleteHDRLightAdaptShaderThunk {
 // MSVC adjustor thunk: the primary base occupies 0x6c bytes; both bases declare the virtual,
 // the derived class defines only its constructor, so the compiler emits the this-adjusting thunk.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00b90e60();
+    virtual void DeleteHDRLightAdaptShaderThunk();
     int unk04;
     int unk08;
     int unk0C;
@@ -684,7 +695,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00b90e60();
+    virtual void DeleteHDRLightAdaptShaderThunk();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -692,16 +703,16 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00b90e60
 // src: GUESS 0x00b90e60 (confidence: low)
-    virtual void AdjustThisAndForward_00b90e60();
+    virtual void DeleteHDRLightAdaptShaderThunk();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00b90e60
+}  // namespace fnv_DeleteHDRLightAdaptShaderThunk
 
-struct FUN_00b90fc0_BaseA : NiMemObject
+struct DestroyHDRLumClampShader_BaseA : NiMemObject
 {
-    virtual ~FUN_00b90fc0_BaseA();
+    virtual ~DestroyHDRLumClampShader_BaseA();
     int unk04;
     int unk08;
     int unk0c;
@@ -729,15 +740,15 @@ struct FUN_00b90fc0_BaseA : NiMemObject
     int unk64;
     int unk68;
 };
-struct FUN_00b90fc0_BaseB
+struct DestroyHDRLumClampShader_BaseB
 {
     virtual void unk00();
 };
-struct FUN_00b90fc0_Base : FUN_00b90fc0_BaseA, FUN_00b90fc0_BaseB
+struct DestroyHDRLumClampShader_Base : DestroyHDRLumClampShader_BaseA, DestroyHDRLumClampShader_BaseB
 {
-    ~FUN_00b90fc0_Base();
+    ~DestroyHDRLumClampShader_Base();
 };
-struct FUN_00b90fc0 : FUN_00b90fc0_Base
+struct DestroyHDRLumClampShader_Class : DestroyHDRLumClampShader_Base
 {
     int unk70;
     int unk74;
@@ -763,20 +774,21 @@ struct FUN_00b90fc0 : FUN_00b90fc0_Base
     int unkc4;
     int unkc8;
     int unkcc;
-    virtual ~FUN_00b90fc0();
+    virtual ~DestroyHDRLumClampShader_Class();
 };
 
 // @fnv 0x00b90fc0
+// src: GUESS 0x00b90fc0 (confidence: medium)
 // pdb: ImageSpaceShaderHDRLumClamp::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
-FUN_00b90fc0::~FUN_00b90fc0()
+DestroyHDRLumClampShader_Class::~DestroyHDRLumClampShader_Class()
 {}
 
-namespace fnv_00b90ff0 {
+namespace fnv_DeleteHDRLumClampShaderThunk {
 // sub ecx,0x6c; jmp target == MSVC adjustor thunk for a second base virtual.
 // PrimaryBase = vptr (4) + 26 named ints (104) = 0x6c.
 struct PrimaryBase
 {
-    virtual void FUN_00b90ff0();
+    virtual void DeleteHDRLumClampShaderThunk();
     int unk04;
     int unk08;
     int unk0C;
@@ -807,19 +819,20 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00b90ff0();
+    virtual void DeleteHDRLumClampShaderThunk();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00b90ff0
-    virtual void FUN_00b90ff0();
+// src: GUESS 0x00b90ff0 (confidence: low)
+    virtual void DeleteHDRLumClampShaderThunk();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00b90ff0
+}  // namespace fnv_DeleteHDRLumClampShaderThunk
 
 extern "C" void __cdecl operator_delete_sized(void* pvMem, unsigned int uiSize);
 
@@ -863,15 +876,16 @@ class B91160Secondary
     virtual void vfn00();
 };
 
-class FUN_00b91160 : public B91160Primary, public B91160Secondary
+class DestroyHDRDownSample4LightAdaptShader_Class : public B91160Primary, public B91160Secondary
 {
     // The constructor body is empty.
 // @fnv 0x00b91160
+// src: GUESS 0x00b91160 (confidence: medium)
 // pdb: ImageSpaceShaderHDRDownSample4LightAdapt::`scalar deleting destructor' | ImageSpaceManager.obj | debug, object-file run extension, low
   public:
-    FUN_00b91160()
+    DestroyHDRDownSample4LightAdaptShader_Class()
     {}
-    virtual ~FUN_00b91160()
+    virtual ~DestroyHDRDownSample4LightAdaptShader_Class()
     {}
 
     static void* operator new(unsigned int, void* p)
@@ -913,14 +927,14 @@ class FUN_00b91160 : public B91160Primary, public B91160Secondary
 
 void* B91160Construct(void* pvMem)
 {
-    return new (pvMem) FUN_00b91160;
+    return new (pvMem) DestroyHDRDownSample4LightAdaptShader_Class;
 }
 
-namespace fnv_00b91190 {
+namespace fnv_DeleteHDRDownSample4LightAdaptThunk {
 // sub ecx,0x6c; jmp target == MSVC adjustor thunk (multiple inheritance, primary base sizeof 0x6c).
 struct PrimaryBase
 {
-    virtual void FUN_00b91190();
+    virtual void DeleteHDRDownSample4LightAdaptThunk();
     int unk04;
     int unk08;
     int unk0C;
@@ -951,27 +965,28 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00b91190();
+    virtual void DeleteHDRDownSample4LightAdaptThunk();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00b91190
-    virtual void FUN_00b91190();
+// src: GUESS 0x00b91190 (confidence: medium)
+    virtual void DeleteHDRDownSample4LightAdaptThunk();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00b91190
+}  // namespace fnv_DeleteHDRDownSample4LightAdaptThunk
 
-namespace fnv_00b91330 {
-// Adjustor thunk for FUN_00b91330: sub ecx,0x6c; jmp FUN_00b91300.
+namespace fnv_DeleteHDRDownSample4LumClampThunk {
+// Adjustor thunk for DeleteHDRDownSample4LumClampThunk: sub ecx,0x6c; jmp DeleteHDRDownSample4LumClampShader.
 // Primary base = vptr + 26 ints (4 + 26*4 = 0x6c); both bases declare the
 // claimed virtual, the derived class redeclares it and defines only its ctor.
 struct PrimaryBase
 {
-    virtual void FUN_00b91330();
+    virtual void DeleteHDRDownSample4LumClampThunk();
     int unk04;
     int unk08;
     int unk0C;
@@ -1002,24 +1017,25 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00b91330();
+    virtual void DeleteHDRDownSample4LumClampThunk();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00b91330
-    virtual void FUN_00b91330();
+// src: GUESS 0x00b91330 (confidence: medium)
+    virtual void DeleteHDRDownSample4LumClampThunk();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00b91330
+}  // namespace fnv_DeleteHDRDownSample4LumClampThunk
 
-namespace fnv_00b914d0 {
+namespace fnv_DeleteHDRDownSample16LightAdaptThunk {
 struct Base1
 {
-    virtual void FUN_00b914d0();
+    virtual void DeleteHDRDownSample16LightAdaptThunk();
     int unk04;
     int unk08;
     int unk0C;
@@ -1049,36 +1065,38 @@ struct Base1
 };
 struct Base2
 {
-    virtual void FUN_00b914d0();
+    virtual void DeleteHDRDownSample16LightAdaptThunk();
 };
 struct Derived : Base1, Base2
 {
     Derived();
 // @fnv 0x00b914d0
-    virtual void FUN_00b914d0();
+// src: GUESS 0x00b914d0 (confidence: medium)
+    virtual void DeleteHDRDownSample16LightAdaptThunk();
 };
 Derived::Derived()
 {}
-}  // namespace fnv_00b914d0
+}  // namespace fnv_DeleteHDRDownSample16LightAdaptThunk
 
 struct B906A0Primary : ThkPrim
 {
-    virtual void* FUN_00b906a0(unsigned int flags);
+    virtual void* DeleteHDRBlurShaderThunk_00b906a0(unsigned int flags);
 };
 
 struct B906A0Secondary
 {
-    virtual void* FUN_00b906a0(unsigned int flags);
+    virtual void* DeleteHDRBlurShaderThunk_00b906a0(unsigned int flags);
 };
 
 struct B906A0Derived : B906A0Primary, B906A0Secondary
 {
     B906A0Derived();
 // @fnv 0x00b906a0
-    virtual void* FUN_00b906a0(unsigned int flags);
+// src: GUESS 0x00b906a0 (confidence: medium)
+    virtual void* DeleteHDRBlurShaderThunk_00b906a0(unsigned int flags);
 };
 
 B906A0Derived::B906A0Derived()
 {}
 
-static B906A0Derived g_b906a0;
+static B906A0Derived DeleteHDRBlurShaderThunk;

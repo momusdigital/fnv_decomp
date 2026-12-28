@@ -3,22 +3,22 @@
 // src/havok/common/base/system/error/hkdefaulterror.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/error/hkdefaulterror.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00626490_Class
+struct hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault_Class
 {
     int LookupHashEntry(int first, int second);
 };
-struct FUN_00d2b3b0_Class
+struct isEnabled_Class
 {
     int unk00;
     int unk04;
-    FUN_00626490_Class helper;
+    hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault_Class helper;
     unsigned char* hkDefaultError_isEnabled(unsigned char* result, int value);
 };
 // @fnv 0x00d2b3b0
-// src: HAVOK_LIB 0x00d2b3b0
+// src: XBOX_RETAIL_PDB 0x00d2b3b0
 // pdb: hkDefaultError::isEnabled | hkDefaultError.obj | retail, upstream name already matches, high
 // pdb params: id
-unsigned char* FUN_00d2b3b0_Class::hkDefaultError_isEnabled(unsigned char* result, int value)
+unsigned char* isEnabled_Class::hkDefaultError_isEnabled(unsigned char* result, int value)
 {
     *result = (helper.LookupHashEntry(value, 0) == 0);
     return result;
@@ -45,12 +45,12 @@ void D2B3D0Owner::hkDefaultError_enableAll()
     m_map.clear();
 }
 
-struct FUN_00cb18f0_t
+struct hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long
 {
     int hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(int value);
     void hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(int managerValue, int value, int flag);
 };
-struct FUN_00c85750_return
+struct hkMemoryRouter_getInstance_return
 {
     int unk00;
     int unk04;
@@ -58,31 +58,31 @@ struct FUN_00c85750_return
     int unk0c;
     int unk10;
 };
-FUN_00c85750_return* __cdecl hkMemoryRouter_getInstance();
-struct FUN_00d2b5c0_class
+hkMemoryRouter_getInstance_return* __cdecl hkMemoryRouter_getInstance();
+struct setEnabled_Class
 {
     int unk00;
     int unk04;
-    FUN_00cb18f0_t sub;
+    hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long sub;
     void hkDefaultError_setEnabled(int id, char enabled);
 };
-// If flag is set, forwards value to sub.FUN_00cb1fb0; otherwise passes manager->unk10 and value to sub.FUN_00cb1870.
+// If flag is set, forwards value to sub.remove; otherwise passes manager->unk10 and value to sub.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert.
 // @fnv 0x00d2b5c0
-// src: HAVOK_LIB 0x00d2b5c0
+// src: XBOX_RETAIL_PDB 0x00d2b5c0
 // pdb: hkDefaultError::setEnabled | hkDefaultError.obj | retail, upstream name already matches, high
 // pdb params: id, enabled
-void FUN_00d2b5c0_class::hkDefaultError_setEnabled(int id, char enabled)
+void setEnabled_Class::hkDefaultError_setEnabled(int id, char enabled)
 {
     if (enabled != 0)
     {
         sub.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(id);
         return;
     }
-    FUN_00c85750_return* manager = hkMemoryRouter_getInstance();
+    hkMemoryRouter_getInstance_return* manager = hkMemoryRouter_getInstance();
     sub.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(manager->unk10, id, 1);
 }
 
-namespace fnv_00d2b710 {
+namespace fnv_GetSelfWithNotify {
 struct ManagerVTable
 {
     virtual void ReportDiagnostic();
@@ -122,7 +122,7 @@ void* Widget::GetSelfWithNotify(unsigned char flags)
     }
     return this;
 }
-}  // namespace fnv_00d2b710
+}  // namespace fnv_GetSelfWithNotify
 
 struct D2B600Allocator;
 
@@ -184,6 +184,7 @@ struct D2B600Container
 
 // Appends the given object pointer to the container's object array via its push-back method.
 // @fnv 0x00d2b600
+// src: XBOX_RETAIL_PDB 0x00d2b600
 // pdb: hkDefaultError::sectionBegin | hkDefaultError.obj | retail, vtable slot, high
 // pdb params: id, sectionName
 void D2B600Container::AppendObject(D2B600Object* id, int sectionName)
@@ -191,7 +192,7 @@ void D2B600Container::AppendObject(D2B600Object* id, int sectionName)
     m_kTrackedObjects.pushBack(id);
 }
 
-extern char DAT_010ce5d4[];
+extern char hkDefaultError_vtable[];
 
 struct D2B640Sub
 {
@@ -224,12 +225,12 @@ struct D2B640Object
 D2B640Object* D2B640Object::hkDefaultError_ctor(int errorReportFunction, int errorReportObject)
 {
     *(unsigned short volatile*)&m_06 = 1;
-    m_vtbl = DAT_010ce5d4;
+    m_vtbl = hkDefaultError_vtable;
     D2B640Sub* sub = (D2B640Sub*)((char*)this + 8);
     *(unsigned int volatile*)&sub->m_00 = 0;
     *(unsigned int volatile*)&sub->m_04 = 0;
     *(unsigned int volatile*)&sub->m_08 = 0xffffffffu;
-    FUN_00c85750_return* pResult = hkMemoryRouter_getInstance();
+    hkMemoryRouter_getInstance_return* pResult = hkMemoryRouter_getInstance();
     sub->EnsureCapacity(pResult->unk10, 0);
     *(unsigned int volatile*)&m_14 = 0;
     *(unsigned int volatile*)&m_18 = 0;
@@ -258,9 +259,9 @@ struct D2B6Sub
     void Object_DoNothing();
 };
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vtable;
 
-struct FUN_00d2b6b0_cls
+struct hkDefaultError_View
 {
     int m_vptr00;
     int unk04;
@@ -276,9 +277,9 @@ struct FUN_00d2b6b0_cls
 // @fnv 0x00d2b6b0
 // src: XBOX_RETAIL_PDB 0x00d2b6b0
 // pdb: hkDefaultError::~hkDefaultError | hkDefaultError.obj | retail, object-file gap fill, high
-void FUN_00d2b6b0_cls::hkDefaultError_dtor()
+void hkDefaultError_View::hkDefaultError_dtor()
 {
-    FUN_00c85750_return* pHolder = hkMemoryRouter_getInstance();
+    hkMemoryRouter_getInstance_return* pHolder = hkMemoryRouter_getInstance();
     D2B6Allocator* pAllocator = (D2B6Allocator*)pHolder->unk10;
     m_iArrayLength = 0;
     unsigned int uCapacityFlags = m_uCapBits;
@@ -291,12 +292,12 @@ void FUN_00d2b6b0_cls::hkDefaultError_dtor()
     D2B6Sub* pSub = &m_sub;
     pSub->ProcessArgument(hkMemoryRouter_getInstance()->unk10);
     pSub->Object_DoNothing();
-    m_vptr00 = (int)&DAT_0102e388;
+    m_vptr00 = (int)&hkBaseObject_vtable;
 }
 
 extern "C" int __cdecl hkString_snprintf(char* buf, unsigned size, const char* fmt, ...);
 
-struct S_00d2b3e0_Mgr
+struct hkStackTracer_Mgr
 {
     unsigned short unk00;
     unsigned short unk02;
@@ -306,10 +307,10 @@ struct S_00d2b3e0_Mgr
     int hkStackTracer_getStackTrace(void** trace, int maxtrace);
     void hkStackTracer_dumpStackTrace(void** trace, int maxtrace, void(__cdecl* pfunc)(const char*, int), int user);
 };
-extern S_00d2b3e0_Mgr* DAT_01269a84;
-S_00d2b3e0_Mgr* __cdecl hkStackTracer_create();
+extern hkStackTracer_Mgr* g_pStackTracer;
+hkStackTracer_Mgr* __cdecl hkStackTracer_create();
 
-struct S_00d2b3e0
+struct hkDefaultError
 {
     int unk00;
     int unk04;
@@ -324,13 +325,13 @@ struct S_00d2b3e0
     void hkDefaultError_showMessage(const char* what, int id, const char* desc, const char* file, int line, char stackTrace);
 };
 
-// Formats a message with optional file/line/code/kind, invokes m_callback, and optionally dumps a stack trace via DAT_01269a84.
+// Formats a message with optional file/line/code/kind, invokes m_callback, and optionally dumps a stack trace via g_pStackTracer.
 // @fnv 0x00d2b3e0
-// src: HAVOK_LIB 0x00d2b3e0
+// src: XBOX_RETAIL_PDB 0x00d2b3e0
 // pdb: hkDefaultError::showMessage | hkDefaultError.obj | retail, upstream name already matches, high
 // pdb params: what, id, desc, file, line, stackTrace
 // pdb locals: buffer, trace
-void S_00d2b3e0::hkDefaultError_showMessage(const char* what, int id, const char* desc, const char* file, int line, char stackTrace)
+void hkDefaultError::hkDefaultError_showMessage(const char* what, int id, const char* desc, const char* file, int line, char stackTrace)
 {
     unsigned int buf[512];
     if (id == 0 && file == 0)
@@ -341,25 +342,25 @@ void S_00d2b3e0::hkDefaultError_showMessage(const char* what, int id, const char
     m_callback((char*)buf, m_user);
     if (stackTrace)
     {
-        if (!DAT_01269a84)
+        if (!g_pStackTracer)
         {
-            S_00d2b3e0_Mgr* pCurMgr = hkStackTracer_create();
-            S_00d2b3e0_Mgr* pOldMgr = DAT_01269a84;
+            hkStackTracer_Mgr* pCurMgr = hkStackTracer_create();
+            hkStackTracer_Mgr* pOldMgr = g_pStackTracer;
             if (pOldMgr)
                 pOldMgr->ReleaseReference();
-            DAT_01269a84 = pCurMgr;
+            g_pStackTracer = pCurMgr;
         }
         void* frames[20];
-        int n = DAT_01269a84->hkStackTracer_getStackTrace(frames, 20);
+        int n = g_pStackTracer->hkStackTracer_getStackTrace(frames, 20);
         if (n > 2)
         {
             m_callback("Stack trace is:\n", m_user);
-            DAT_01269a84->hkStackTracer_dumpStackTrace(frames + 2, n - 2, m_callback, m_user);
+            g_pStackTracer->hkStackTracer_dumpStackTrace(frames + 2, n - 2, m_callback, m_user);
         }
     }
 }
 
-struct FUN_00d2b5b0_Class
+struct sectionEnd_Class
 {
     int unk00;
     int unk04;
@@ -371,9 +372,9 @@ struct FUN_00d2b5b0_Class
     void hkDefaultError_sectionEnd();
 };
 // @fnv 0x00d2b5b0
-// src: XBOX_PDB 0x00d2b5b0
+// src: XBOX_DEBUG_PDB 0x00d2b5b0
 // pdb: hkDefaultError::sectionEnd | hkDefaultError.obj | debug, upstream name already matches, high
-void FUN_00d2b5b0_Class::hkDefaultError_sectionEnd()
+void sectionEnd_Class::hkDefaultError_sectionEnd()
 {
     unk18--;
 }
@@ -417,9 +418,9 @@ struct D2ErrorHost
     int hkDefaultError_message(int msg, int id, int description, int file, int line);
 };
 
-// Resolves index to last item if -1, validates it via v14, maps mode to a name and flag, calls FUN_00d2b3e0, returns 1 for modes 2 or 3.
+// Resolves index to last item if -1, validates it via v14, maps mode to a name and flag, calls showMessage, returns 1 for modes 2 or 3.
 // @fnv 0x00d2b4f0
-// src: HAVOK_LIB 0x00d2b4f0
+// src: XBOX_RETAIL_PDB 0x00d2b4f0
 // pdb: hkDefaultError::message | hkDefaultError.obj | retail, upstream name already matches, high
 // pdb params: msg, id, description, file, line
 int D2ErrorHost::hkDefaultError_message(int msg, int id, int description, int file, int line)

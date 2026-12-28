@@ -9,36 +9,37 @@
 #include "../../../../include/NiPlane.h"
 #include "../../../../include/NiProperty.h"
 
-extern NiFogProperty* DAT_011f5f3c;
+extern NiFogProperty* g_spDefaultFogProperty;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 // Releases the global fog property and clears the pointer.
 // @fnv 0x00a9a120
-// src: COMMUNITY 0x00a9a120
+// src: XBOX_RETAIL_PDB 0x00a9a120
 // pdb: NiFogProperty::_SDMShutdown | NiFogProperty.obj | retail, upstream name already matches, high
 void NiFogProperty__SDMShutdown()
 {
-    if (DAT_011f5f3c)
+    if (g_spDefaultFogProperty)
     {
-        NiFogProperty* p = DAT_011f5f3c;
-        if (!InterlockedDecrement(reinterpret_cast<volatile long*>(&DAT_011f5f3c->m_uiRefCount)))
+        NiFogProperty* p = g_spDefaultFogProperty;
+        if (!InterlockedDecrement(reinterpret_cast<volatile long*>(&g_spDefaultFogProperty->m_uiRefCount)))
             p->DeleteThis();
-        DAT_011f5f3c = 0;
+        g_spDefaultFogProperty = 0;
     }
 }
 
-extern NiColor DAT_011f4998;
-extern int DAT_011f499c;
-extern int DAT_011f49a0;
+extern NiColor g_kColorZero;
+extern int g_fDefaultColorGreen;
+extern int g_fDefaultColorBlue;
 inline NiColor::NiColor(float red, float green, float blue) : r(red), g(green), b(blue)
 {}
 
 // @fnv 0x00a99ed0
+// src: XBOX_RETAIL_PDB 0x00a99ed0
 // pdb: NiFogProperty::NiFogProperty | BSFogProperty.obj | retail, upstream name already matches, high
 NiFogProperty::NiFogProperty() : m_kColor(0.0f, 0.0f, 0.0f)
 {
     m_uFlags = 0;
     m_fDepth = 1.0f;
-    m_kColor = DAT_011f4998;
+    m_kColor = g_kColorZero;
 }
 
 enum FogFunction
@@ -156,7 +157,7 @@ __forceinline void ConstructFogPropertyInPlace(NiFogProperty* property)
     property->m_kColor.NiColor::NiColor(0.0f, 0.0f, 0.0f);
     property->m_uFlags = 0;
     property->m_fDepth = 1.0f;
-    property->m_kColor = DAT_011f4998;
+    property->m_kColor = g_kColorZero;
 }
 
 // Allocates memory for a NiFogProperty and constructs it in place, returning the new object or null on allocation failure.
@@ -198,7 +199,7 @@ bool __thiscall FogPropertyRoutines::IsEqual(NiFogProperty* other)
                     NiPlane* color = reinterpret_cast<NiPlane*>(&self->m_kColor);
                     const NiPlane* otherColor = reinterpret_cast<const NiPlane*>(&other->m_kColor);
 
-                    if (!color->FUN_00439090(otherColor))
+                    if (!color->Equal_00439090(otherColor))
                         return true;
                 }
             }
@@ -219,9 +220,10 @@ struct PropertyFlagWord
         value = retained;
     }
 };
-void __stdcall FUN_00a5d7f0(NiStream*);
+void __stdcall NiProperty_LoadBinary(NiStream*);
 // Loads property flags and extra data from the stream based on version, then loads the sub-object at offset 0x20.
 // @fnv 0x00a9a150
+// src: XBOX_RETAIL_PDB 0x00a9a150
 // pdb: NiFogProperty::LoadBinary | NiFogProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: bFog, eFunc
@@ -229,7 +231,7 @@ void FogPropertyRoutines::LoadPropertyData(NiStream* kStream)
 {
     NiFogProperty* self = reinterpret_cast<NiFogProperty*>(this);
     NiStream* original = kStream;
-    FUN_00a5d7f0(original);
+    NiProperty_LoadBinary(original);
     if (original->m_uiNifFileVersion < 0x0a000102)
     {
         unsigned raw = original->m_usNiPropertyFlags;
@@ -308,6 +310,7 @@ struct PropertyBase
 };
 
 // @fnv 0x00a9a2a0
+// src: XBOX_RETAIL_PDB 0x00a9a2a0
 // pdb: NiFogProperty::GetViewerStrings | NiFogProperty.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void FogPropertyRoutines::GetViewerStrings(ViewerStrings* pkStrings)
@@ -348,6 +351,7 @@ class PropertySaveRoutines
 
 // Saves the base property, flags, depth and RGB tint to the output stream.
 // @fnv 0x00a9a230
+// src: XBOX_RETAIL_PDB 0x00a9a230
 // pdb: NiFogProperty::SaveBinary | NiFogProperty.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void FogPropertyRoutines::SaveBinary(NiStream& kStream)
@@ -388,12 +392,12 @@ template <class T> struct PtrRef
         }
     }
 };
-// Allocates a NiFogProperty and assigns it to DAT_011f5f3c through a reference-counting smart pointer.
+// Allocates a NiFogProperty and assigns it to g_spDefaultFogProperty through a reference-counting smart pointer.
 // @fnv 0x00a9a090
-// src: COMMUNITY 0x00a9a090
+// src: XBOX_RETAIL_PDB 0x00a9a090
 // pdb: NiFogProperty::_SDMInit | NiFogProperty.obj | retail, upstream name already matches, high
 void NiFogProperty__SDMInit()
 {
-    PtrRef<NiFogProperty> r(DAT_011f5f3c);
+    PtrRef<NiFogProperty> r(g_spDefaultFogProperty);
     r = new (Object_DispatchCommandFour(sizeof(NiFogProperty))) NiFogProperty;
 }

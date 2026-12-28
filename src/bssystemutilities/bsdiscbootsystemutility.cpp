@@ -6,11 +6,13 @@
 extern "C" int __cdecl strcpy_s(char*, unsigned int, const char*);
 
 // @fnv 0x00af3ae0
+// src: XBOX_DEBUG_PDB 0x00af3ae0
 // pdb: BSDiscBootSystemUtility::Destroy | BSDiscBootSystemUtility.obj | debug, upstream name already matches, high
 void BSDiscBootSystemUtility::Destroy()
 {}
 
 // @fnv 0x00af3aa0
+// src: XBOX_RETAIL_PDB 0x00af3aa0
 // pdb: BSDiscBootSystemUtility::Initialize | BSDiscBootSystemUtility.obj | retail, upstream name already matches, high
 // pdb params: apcDefaultTitleID, auiDefaultParentalLevel
 void BSDiscBootSystemUtility::Initialize(const char* apcDefaultTitleID, unsigned int auiDefaultParentalLevel)
@@ -27,6 +29,7 @@ extern MemoryManager g_memoryManager;
 // The original destructor resets the vtable and expects this in ECX.
 extern "C" void BSDiscBootSystemUtility_ResetVtable();
 // @fnv 0x00af3af0
+// src: EXE 0x00af3af0
 // pdb: BSDiscBootSystemUtility::`scalar deleting destructor' | BSDiscBootSystemUtility.obj | debug, object-file run extension, low
 void* BSDiscBootSystemUtility::vf00(unsigned int flags)
 {

@@ -12,7 +12,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 #define FNV_VEC4_SCALAR
 #include "../../../../../include/Vec4.h"
 
-struct FUN_00d5a5e0_ctxA
+struct hkgpConvexHull_ctxA
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -26,7 +26,7 @@ struct FUN_00d5a5e0_ctxA
     void FinishA();
 };
 
-struct FUN_00d5a5e0_ctxB
+struct InitAndSetB_ctxB
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -44,8 +44,8 @@ struct FUN_00d5a5e0_ctxB
 // pdb params: arInfo
 void __cdecl InitAndSetB(void* a1, int a2)
 {
-    FUN_00d5a5e0_ctxB b;
-    FUN_00d5a5e0_ctxA a;
+    InitAndSetB_ctxB b;
+    hkgpConvexHull_ctxA a;
 
     a.InitA();
     b.InitB();
@@ -57,7 +57,7 @@ void __cdecl InitAndSetB(void* a1, int a2)
     a.FinishA();
 }
 
-struct FUN_00d5a630_ctxA
+struct hkGeometryUtility_createConvexGeometry_ctxA
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -73,7 +73,7 @@ struct FUN_00d5a630_ctxA
     void FinishA();
 };
 
-struct FUN_00d5a630_ctxB
+struct hkGeometryUtility_createConvexGeometry_ctxB
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -85,7 +85,7 @@ struct FUN_00d5a630_ctxB
     void InitB();
 };
 
-extern float DAT_0106ea1c;
+extern float s_faderClearedAlpha_0106ea1c;
 
 // Initialises two context objects, sets a flag, looks up a1 in the first context and, if found, applies a2 and a3 and a float constant before finishing.
 // @fnv 0x00d5a630
@@ -93,8 +93,8 @@ extern float DAT_0106ea1c;
 // pdb: bhkCharControllerShape::`scalar deleting destructor' | bhkCharControllerShape.obj | retail, object-file run extension, low
 void __cdecl hkGeometryUtility_createConvexGeometry(void* a1, int a2, int a3)
 {
-    FUN_00d5a630_ctxB b;
-    FUN_00d5a630_ctxA a;
+    hkGeometryUtility_createConvexGeometry_ctxB b;
+    hkGeometryUtility_createConvexGeometry_ctxA a;
 
     a.InitA();
     b.InitB();
@@ -102,13 +102,13 @@ void __cdecl hkGeometryUtility_createConvexGeometry(void* a1, int a2, int a3)
     if (a.FindB(a1, &b) != -1)
     {
         a.SetB(0, a2);
-        a.SetF(DAT_0106ea1c, 0);
+        a.SetF(s_faderClearedAlpha_0106ea1c, 0);
         a.SetC(a3);
     }
     a.FinishA();
 }
 
-struct S_00d5a6b0_Array
+struct SubtractFromW_Array
 {
     Vec4* m_data;
     int m_iElementCount;
@@ -116,7 +116,7 @@ struct S_00d5a6b0_Array
 
 // Subtracts val from the w component of every element in the array.
 // @fnv 0x00d5a6b0
-void SubtractFromW(S_00d5a6b0_Array* pArray, float val)
+void SubtractFromW(SubtractFromW_Array* pArray, float val)
 {
     for (int i = 0; i < pArray->m_iElementCount; ++i)
         pArray->m_data[i].w -= val;
@@ -221,36 +221,36 @@ void __cdecl hkGeometryUtility_createVerticesFromPlaneEquations(const void* shap
 }
 
 #include <math.h>
-struct S00d5ad60_cls
+struct approxEquals_Class
 {
     float m_f00;
-    unsigned char S00d5ad60_call(float* other, float threshold);
+    unsigned char approxEquals_call(float* other, float threshold);
 };
 
 // Returns whether the absolute difference between m_f00 and *other is less than threshold.
 // @fnv 0x00d5ad60
 // src: HAVOK_LIB 0x00d5ad60
-static __declspec(noinline) unsigned char approxEquals(S00d5ad60_cls* self, float* other, float threshold)
+static __declspec(noinline) unsigned char approxEquals(approxEquals_Class* self, float* other, float threshold)
 {
     float d = *other - self->m_f00;
     d = fabs(d);
     return d < threshold;
 }
 
-unsigned char S00d5ad60_cls::S00d5ad60_call(float* other, float threshold)
+unsigned char approxEquals_Class::approxEquals_call(float* other, float threshold)
 {
     return approxEquals(this, other, threshold);
 }
 
 #ifndef _INCLUDED_MM2
-// Exe 0x00d5ad90 FUN_00d5ad90 SIMD maximum: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d5ad90 Hkgeometryutility_IsMaximumAbsoluteComponentNearOne SIMD maximum: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 
 #endif
 #ifndef _INCLUDED_MM2
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
 #endif
-extern float DAT_01011d78;
+extern float g_fZeroE36120_01011d78;
 
 // Checks whether the maximum absolute value of pVec[0..2] differs from 1.0 by less than fTol.
 // @fnv 0x00d5ad90
@@ -260,7 +260,7 @@ static __declspec(noinline) int Hkgeometryutility_IsMaximumAbsoluteComponentNear
     float a2 = fabs(pVec[2]);
     float a1 = fabs(pVec[1]);
     float a0 = fabs(pVec[0]);
-    LocalM128 v = _mm_setr_ps(a0, a1, a2, DAT_01011d78);
+    LocalM128 v = _mm_setr_ps(a0, a1, a2, g_fZeroE36120_01011d78);
     float fMaxAbs = (v.m128_f32[0] > v.m128_f32[1]) ? v.m128_f32[0] : v.m128_f32[1];
     if (v.m128_f32[2] > fMaxAbs)
         fMaxAbs = v.m128_f32[2];
@@ -270,19 +270,19 @@ static __declspec(noinline) int Hkgeometryutility_IsMaximumAbsoluteComponentNear
     return 0;
 }
 
-int __cdecl S00d5ad90_Wrap(const float* pVec, float fTol)
+int __cdecl Hkgeometryutility_IsMaximumAbsoluteComponentNearOne_Wrap(const float* pVec, float fTol)
 {
     return Hkgeometryutility_IsMaximumAbsoluteComponentNearOne(pVec, fTol);
 }
 
-struct S00d5c060_Src
+struct hkGeometryUtility_Src
 {
     char* m_pData;
     int m_uiItemCount;
     int m_iElementIndex;
 };
 
-struct __declspec(align(16)) S00d5c060_Result
+struct __declspec(align(16)) hkGeometryUtility_Result
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -292,17 +292,17 @@ struct __declspec(align(16)) S00d5c060_Result
 
 char* __cdecl AllocateWithHeader(D5C110Allocator* alloc, int size);
 char* __cdecl hkMemoryRouter_easyFree(D5C110Allocator* owner, char* data);
-void __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(S00d5c060_Result* self, char* data, int count, int flags, float scale);
+void __cdecl ComputeMinimumSphereRecursive(hkGeometryUtility_Result* self, char* data, int count, int flags, float scale);
 
-// Allocates a buffer, copies vertex coordinates from src->m_pData into it, and passes it to FUN_00d5beb0 to produce a result.
+// Allocates a buffer, copies vertex coordinates from src->m_pData into it, and passes it to ComputeMinimumSphereRecursive to produce a result.
 // @fnv 0x00d5c060
-// src: HAVOK_LIB 0x00d5c060
+// src: XBOX_RETAIL_PDB 0x00d5c060
 // pdb: hkGeometryUtility::createMinBoundingSphere | hkGeometryUtility.obj | retail, upstream name already matches, high
 // pdb params: stridedVertsIn, radiusEpsilon
 // pdb locals: assertBuf, ostr
-S00d5c060_Result hkGeometryUtility_createMinBoundingSphere(const S00d5c060_Src* stridedVertsIn, float radiusEpsilon)
+hkGeometryUtility_Result hkGeometryUtility_createMinBoundingSphere(const hkGeometryUtility_Src* stridedVertsIn, float radiusEpsilon)
 {
-    S00d5c060_Result result;
+    hkGeometryUtility_Result result;
     int count = stridedVertsIn->m_uiItemCount;
     char* data = AllocateWithHeader(&hkMemoryRouter_getInstance().heap(), count * 16);
     int quad = stridedVertsIn->m_iElementIndex / 4;
@@ -313,14 +313,14 @@ S00d5c060_Result hkGeometryUtility_createMinBoundingSphere(const S00d5c060_Src* 
         d[i].y = ((const float*)stridedVertsIn->m_pData)[i * quad + 1];
         d[i].z = ((const float*)stridedVertsIn->m_pData)[i * quad + 2];
     }
-    Hkgeometryutility_ProcessEntries_00d5beb0(&result, data, stridedVertsIn->m_uiItemCount, 0, radiusEpsilon);
+    ComputeMinimumSphereRecursive(&result, data, stridedVertsIn->m_uiItemCount, 0, radiusEpsilon);
     hkMemoryRouter_easyFree(&hkMemoryRouter_getInstance().heap(), data);
     return result;
 }
 
-namespace fnv_00d5d270 {
+namespace fnv_calcObb {
 #ifndef _INCLUDED_MM2
-// Exe 0x00d5ad90 FUN_00d5ad90 SIMD maximum: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d5ad90 Hkgeometryutility_IsMaximumAbsoluteComponentNearOne SIMD maximum: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -335,9 +335,9 @@ extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
 #endif
 #endif
 
-extern float DAT_01013ea4;
-extern float DAT_01011d78;
-extern float DAT_01012068;
+extern float kFloat_0p01_01013ea4;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_1;
 extern "C" int ae60_mix(int);
 extern "C" void _ReadWriteBarrier(void);
 
@@ -410,7 +410,7 @@ struct ObbGeom
 
     ObbGeom() : verts(0), numVerts(0), vcap(0x80000000), tris(0), numTris(0), tcap(0x80000000)
     {}
-    void FUN_00cce530();
+    void hkGeometry();
 };
 
 struct ObbArr
@@ -432,10 +432,10 @@ struct ObbFlag
 void __cdecl hkArrayUtil__reserve(void*, void*, int, int);
 bool __cdecl getIsBoxGeometry(void* geom, void* halfExtents, void* transform, float tolerance);
 void __cdecl getMeanAndCovariance(void*, int, int, void*, void*, ObbFlag);
-void __cdecl HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(void*, void*, void*, void*, void*);
+void __cdecl ComputePrincipalAxes(void*, void*, void*, void*, void*);
 
 // src: GUESS 0x00d5ae60 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const char* verts, const char* mat, int count, int stride, S4 extents,
+static __declspec(noinline) void S_addByteOffset(const char* verts, const char* mat, int count, int stride, S4 extents,
                                               S4 center)
 {
     int n = count / 3;
@@ -453,7 +453,7 @@ static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const char* vert
 }
 
 // src: GUESS 0x00d5b990 (confidence: low)
-static __declspec(noinline) float Hkgeometryutility_UpdateState_00d5b990(S4 verts, S4 count, S4 src, int steps, int stride, char* dest)
+static __declspec(noinline) float RefineOrientedBoxAxes(S4 verts, S4 count, S4 src, int steps, int stride, char* dest)
 {
     *(int*)dest = stride + steps;
     int acc = verts.v + count.v + src.v + steps + stride + (int)dest;
@@ -462,7 +462,7 @@ static __declspec(noinline) float Hkgeometryutility_UpdateState_00d5b990(S4 vert
 
 // Computes the oriented bounding box of a shape's triangle vertices, writing the half-extents and transform to outExt and outXf.
 // @fnv 0x00d5d270
-// src: XBOX_PDB 0x00d5d270
+// src: XBOX_RETAIL_PDB 0x00d5d270
 // pdb: hkGeometryUtility::calcObb | hkGeometryUtility.obj | retail, upstream name already matches, high
 // pdb params: stridedVertsIn, halfExtents, transform, mode
 // pdb locals: cov, positionAabb, geom, axesCov, axesAabb, halfExtentsCov, halfExtentsAabb, triangleVerts, positionCov, mu, assertBuf, ostr
@@ -498,7 +498,7 @@ void hkGeometryUtility_calcObb(const void* stridedVertsIn, ObbVec* halfExtents, 
         arr.m_data[i * 3 + 2].q = geom.verts[geom.tris[i].i2].q;
     }
 
-    if (getIsBoxGeometry(&geom, halfExtents, transform, DAT_01013ea4))
+    if (getIsBoxGeometry(&geom, halfExtents, transform, kFloat_0p01_01013ea4))
     {
         char* saved = arr.m_pTrailingData;
         if (saved == (char*)arr.m_data)
@@ -510,7 +510,7 @@ void hkGeometryUtility_calcObb(const void* stridedVertsIn, ObbVec* halfExtents, 
             alloc.ReturnMemory(arr.m_data, (arr.m_cap & 0x3fffffff) * 16);
         arr.m_cap = 0x80000000;
         arr.m_data = 0;
-        geom.FUN_00cce530();
+        geom.hkGeometry();
         return;
     }
 
@@ -518,26 +518,26 @@ void hkGeometryUtility_calcObb(const void* stridedVertsIn, ObbVec* halfExtents, 
     int count = arr.m_iElementCount;
 
     ObbFrame f;
-    f.rot0.c0.q = _mm_setr_ps(DAT_01012068, DAT_01011d78, DAT_01011d78, DAT_01011d78);
-    f.rot0.c1.q = _mm_setr_ps(DAT_01011d78, DAT_01012068, DAT_01011d78, DAT_01011d78);
-    f.rot0.c2.q = _mm_setr_ps(DAT_01011d78, DAT_01011d78, DAT_01012068, DAT_01011d78);
+    f.rot0.c0.q = _mm_setr_ps(kFloat_1, g_fZeroE36120_01011d78, g_fZeroE36120_01011d78, g_fZeroE36120_01011d78);
+    f.rot0.c1.q = _mm_setr_ps(g_fZeroE36120_01011d78, kFloat_1, g_fZeroE36120_01011d78, g_fZeroE36120_01011d78);
+    f.rot0.c2.q = _mm_setr_ps(g_fZeroE36120_01011d78, g_fZeroE36120_01011d78, kFloat_1, g_fZeroE36120_01011d78);
 
-    Object_ProcessEntries_00d5ae60(data, (const char*)&f.rot0, count, 16, S4((int)&f.ext0), S4((int)&f.ctr0));
+    S_addByteOffset(data, (const char*)&f.rot0, count, 16, S4((int)&f.ext0), S4((int)&f.ctr0));
     float vol0 = f.ext0.y() * f.ext0.x() * f.ext0.z();
     ObbFlag flag;
     flag.c = 0;
     getMeanAndCovariance((void*)data, count, 16, &f.cov, &f.ctr1, flag);
     char ok;
-    HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(&ok, &f.cov, &f.rot1.c0, &f.rot1.c1, &f.rot1.c2);
-    Object_ProcessEntries_00d5ae60(data, (const char*)&f.rot1, count, 16, S4((int)&f.ext1), S4((int)&f.ctr1));
+    ComputePrincipalAxes(&ok, &f.cov, &f.rot1.c0, &f.rot1.c1, &f.rot1.c2);
+    S_addByteOffset(data, (const char*)&f.rot1, count, 16, S4((int)&f.ext1), S4((int)&f.ctr1));
     float vol1 = f.ext1.y() * f.ext1.x() * f.ext1.z();
 
     if (mode == 2)
     {
-        vol0 = Hkgeometryutility_UpdateState_00d5b990(S4((int)data), S4(count), S4((int)&f.rot0), 20, 16, (char*)&f.rot0);
-        Object_ProcessEntries_00d5ae60(data, (const char*)&f.rot0, count, 16, S4((int)&f.ext0), S4((int)&f.ctr0));
-        vol1 = Hkgeometryutility_UpdateState_00d5b990(S4((int)data), S4(count), S4((int)&f.rot1), 20, 16, (char*)&f.rot1);
-        Object_ProcessEntries_00d5ae60(data, (const char*)&f.rot1, count, 16, S4((int)&f.ext1), S4((int)&f.ctr1));
+        vol0 = RefineOrientedBoxAxes(S4((int)data), S4(count), S4((int)&f.rot0), 20, 16, (char*)&f.rot0);
+        S_addByteOffset(data, (const char*)&f.rot0, count, 16, S4((int)&f.ext0), S4((int)&f.ctr0));
+        vol1 = RefineOrientedBoxAxes(S4((int)data), S4(count), S4((int)&f.rot1), 20, 16, (char*)&f.rot1);
+        S_addByteOffset(data, (const char*)&f.rot1, count, 16, S4((int)&f.ext1), S4((int)&f.ctr1));
     }
 
     LocalM128 vPickedCtr;
@@ -573,9 +573,9 @@ void hkGeometryUtility_calcObb(const void* stridedVertsIn, ObbVec* halfExtents, 
         alloc2.ReturnMemory(arr.m_data, (arr.m_cap & 0x3fffffff) * 16);
     arr.m_cap = 0x80000000;
     arr.m_data = 0;
-    geom.FUN_00cce530();
+    geom.hkGeometry();
 }
-}  // namespace fnv_00d5d270
+}  // namespace fnv_calcObb
 
 extern "C" LocalM128 _mm_add_ss(LocalM128, LocalM128);
 extern "C" float _mm_cvtss_f32(LocalM128);
@@ -586,17 +586,17 @@ extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 extern "C" LocalM128 _mm_sqrt_ss(LocalM128);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 
-extern const float DAT_01012054;
+extern const float kFloat_m1_01012054;
 
 struct MyPoint
 {
     LocalM128 v;
 };
 
-// FUN_00d5bb10, FUN_00d5bb80 and FUN_00d5bce0 are stand-ins: the real 2-, 3- and 4-point sphere builders live
-// elsewhere. Their bodies only keep the static calling sequence the original uses; FUN_00d5beb0 is the function compared.
+// ComputeSphereFromTwoPoints, S_hkSimdReal and g_Slack are stand-ins: the real 2-, 3- and 4-point sphere builders live
+// elsewhere. Their bodies only keep the static calling sequence the original uses; ComputeMinimumSphereRecursive is the function compared.
 // src: GUESS 0x00d5bb10 (confidence: low)
-static __declspec(noinline) Vec4* Hkgeometryutilityfull_UpdateState_00d5bb10(Vec4* res, Vec4* p0, Vec4* p1, float t)
+static __declspec(noinline) Vec4* ComputeSphereFromTwoPoints(Vec4* res, Vec4* p0, Vec4* p1, float t)
 {
     res->x = 0.0f;
     Vec4::Aligned a = *p0;
@@ -606,7 +606,7 @@ static __declspec(noinline) Vec4* Hkgeometryutilityfull_UpdateState_00d5bb10(Vec
 }
 
 // src: GUESS 0x00d5bb80 (confidence: low)
-static __declspec(noinline) Vec4* Object_ProcessAndReturnValue_00d5bb80(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, float t)
+static __declspec(noinline) Vec4* S_hkSimdReal_00d5bb80(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, float t)
 {
     res->x = 0.0f;
     Vec4::Aligned a = *p0;
@@ -616,7 +616,7 @@ static __declspec(noinline) Vec4* Object_ProcessAndReturnValue_00d5bb80(Vec4* re
 }
 
 // src: GUESS 0x00d5bce0 (confidence: low)
-static __declspec(noinline) Vec4* Object_ComputeValue_00d5bce0(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, Vec4* p3, float t)
+static __declspec(noinline) Vec4* g_Slack(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, Vec4* p3, float t)
 {
     res->x = 0.0f;
     Vec4::Aligned a = *p0;
@@ -627,10 +627,10 @@ static __declspec(noinline) Vec4* Object_ComputeValue_00d5bce0(Vec4* res, Vec4* 
 
 // Moves points whose XYZ distance from out exceeds out[3] to the front, then recurses on the preceding points.
 // @fnv 0x00d5beb0
-// src: GUESS 0x00d5beb0 (confidence: low)
+// src: GUESS 0x00d5beb0 (confidence: high)
 // pdb: miniSphereRecurseCall | hkGeometryUtility.obj | retail, object-file run extension, low
 // pdb params: verts, numVerts, supportSize, radiusEpsilon
-LocalM128* __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(LocalM128* apResult, MyPoint* apPoints, int count, int depth, float t)
+LocalM128* __cdecl ComputeMinimumSphereRecursive(LocalM128* apResult, MyPoint* apPoints, int count, int depth, float t)
 {
     Vec4::Aligned rTempA(Vec4::Uninitialized);
     Vec4::Aligned rTempB(Vec4::Uninitialized);
@@ -640,7 +640,7 @@ LocalM128* __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(LocalM128* apResult
     {
     case 0:
         *(LocalM128*)&rTempA = _mm_setzero_ps();
-        ((float*)&rTempA)[3] = DAT_01012054;
+        ((float*)&rTempA)[3] = kFloat_m1_01012054;
         *apResult = *(LocalM128*)&rTempA;
         break;
     case 1:
@@ -649,14 +649,14 @@ LocalM128* __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(LocalM128* apResult
         *apResult = *(LocalM128*)&rTempA;
         break;
     case 2:
-        *apResult = *(LocalM128*)Hkgeometryutilityfull_UpdateState_00d5bb10(&rTempA, (Vec4*)&apPoints[-1], (Vec4*)&apPoints[-2], t);
+        *apResult = *(LocalM128*)ComputeSphereFromTwoPoints(&rTempA, (Vec4*)&apPoints[-1], (Vec4*)&apPoints[-2], t);
         break;
     case 3:
         *apResult =
-            *(LocalM128*)Object_ProcessAndReturnValue_00d5bb80(&rTempB, (Vec4*)&apPoints[-1], (Vec4*)&apPoints[-2], (Vec4*)&apPoints[-3], t);
+            *(LocalM128*)S_hkSimdReal_00d5bb80(&rTempB, (Vec4*)&apPoints[-1], (Vec4*)&apPoints[-2], (Vec4*)&apPoints[-3], t);
         break;
     default:
-        *apResult = *(LocalM128*)Object_ComputeValue_00d5bce0(&rTempC, (Vec4*)&apPoints[-1], (Vec4*)&apPoints[-2], (Vec4*)&apPoints[-3],
+        *apResult = *(LocalM128*)g_Slack(&rTempC, (Vec4*)&apPoints[-1], (Vec4*)&apPoints[-2], (Vec4*)&apPoints[-3],
                                            (Vec4*)&apPoints[-4], t);
         return apResult;
     }
@@ -681,7 +681,7 @@ LocalM128* __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(LocalM128* apResult
                 apPoints[iSwap - 1].v = *(LocalM128*)&rTempA;
             }
 
-            *apResult = *Hkgeometryutility_ProcessEntries_00d5beb0((LocalM128*)&rTempB, apPoints + 1, i, depth + 1, t);
+            *apResult = *ComputeMinimumSphereRecursive((LocalM128*)&rTempB, apPoints + 1, i, depth + 1, t);
         }
     }
 
@@ -788,7 +788,7 @@ struct ObbWord
 
 extern "C" int obbMix(int);
 // src: GUESS 0x00d5ae60 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* verts, int count, int stride, ObbWord ext,
+static __declspec(noinline) void S_addByteOffset(const float* verts, int count, int stride, ObbWord ext,
                                               const ObbAxis* axes, ObbWord pos)
 {
     int triangles = count / 3;
@@ -806,7 +806,7 @@ static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* ver
 }
 
 // src: GUESS 0x00d5b0c0 (confidence: low)
-static __declspec(noinline) float Object_ProcessAndReturnValue_00d5b0c0(const float* verts, int count, int stride, const ObbAxis* axes)
+static __declspec(noinline) float ComputeObbVolume(const float* verts, int count, int stride, const ObbAxis* axes)
 {
     ObbAxis tmp[3];
     tmp[0] = axes[0];
@@ -818,11 +818,11 @@ static __declspec(noinline) float Object_ProcessAndReturnValue_00d5b0c0(const fl
     tmp[2].cross(axes[0], axes[1]);
     tmp[2].normalize();
     ObbAxis position, extents;
-    Object_ProcessEntries_00d5ae60(verts, count, stride, ObbWord((int)&extents), tmp, ObbWord((int)&position));
+    S_addByteOffset(verts, count, stride, ObbWord((int)&extents), tmp, ObbWord((int)&position));
     return extents(1) * extents(0) * extents(2);
 }
 // src: GUESS 0x00d5b440 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5b440(const ObbAxis* axes, ObbAxis* direction, float step, ObbAxis* out)
+static __declspec(noinline) void StepObbAxes(const ObbAxis* axes, ObbAxis* direction, float step, ObbAxis* out)
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -842,17 +842,17 @@ inline float obbRoot(float f)
 }
 // Finds the OBB step size along direction that minimizes the OBB volume using golden-section search, returning -1.0f on failure.
 // @fnv 0x00d5b640
-// src: GUESS 0x00d5b640 (confidence: low)
-static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* apVertices, int numVertices, int aiStride,
+// src: GUESS 0x00d5b640 (confidence: high)
+static __declspec(noinline) float SearchObbRotationStep(const float* apVertices, int numVertices, int aiStride,
                                                const ObbAxis* axes, float afStep, ObbAxis* direction, int maxIter)
 {
     float fb = 0;
     float fc = 0;
     float a = 0;
-    float fa = Object_ProcessAndReturnValue_00d5b0c0(apVertices, numVertices, aiStride, axes);
+    float fa = ComputeObbVolume(apVertices, numVertices, aiStride, axes);
     ObbAxis tempAxes[3];
-    Object_ProcessEntries_00d5b440(axes, direction, afStep, tempAxes);
-    float fTempVol = Object_ProcessAndReturnValue_00d5b0c0(apVertices, numVertices, aiStride, tempAxes);
+    StepObbAxes(axes, direction, afStep, tempAxes);
+    float fTempVol = ComputeObbVolume(apVertices, numVertices, aiStride, tempAxes);
     float b, c;
     if (fTempVol < fa)
     {
@@ -862,8 +862,8 @@ static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* ap
         for (int i = 0; i < maxIter; i++)
         {
             c *= double(1.2f);
-            Object_ProcessEntries_00d5b440(axes, direction, c, tempAxes);
-            fc = Object_ProcessAndReturnValue_00d5b0c0(apVertices, numVertices, aiStride, tempAxes);
+            StepObbAxes(axes, direction, c, tempAxes);
+            fc = ComputeObbVolume(apVertices, numVertices, aiStride, tempAxes);
             if (fb < fc)
                 break;
             else
@@ -883,8 +883,8 @@ static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* ap
         for (int i = 0; i < maxIter; i++)
         {
             b = (a + b) * 0.5;
-            Object_ProcessEntries_00d5b440(axes, direction, b, tempAxes);
-            fb = Object_ProcessAndReturnValue_00d5b0c0(apVertices, numVertices, aiStride, tempAxes);
+            StepObbAxes(axes, direction, b, tempAxes);
+            fb = ComputeObbVolume(apVertices, numVertices, aiStride, tempAxes);
             if (fb < fa && fb < fc)
                 break;
             if (i == maxIter - 1)
@@ -902,8 +902,8 @@ static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* ap
         if (fLenLeft > fLenRight)
         {
             x = b - GoldenRatio * fLenLeft;
-            Object_ProcessEntries_00d5b440(axes, direction, x, tempAxes);
-            fx = Object_ProcessAndReturnValue_00d5b0c0(apVertices, numVertices, aiStride, tempAxes);
+            StepObbAxes(axes, direction, x, tempAxes);
+            fx = ComputeObbVolume(apVertices, numVertices, aiStride, tempAxes);
             if (fx < fb)
             {
                 c = b;
@@ -920,8 +920,8 @@ static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* ap
         else
         {
             x = b + GoldenRatio * fLenRight;
-            Object_ProcessEntries_00d5b440(axes, direction, x, tempAxes);
-            fx = Object_ProcessAndReturnValue_00d5b0c0(apVertices, numVertices, aiStride, tempAxes);
+            StepObbAxes(axes, direction, x, tempAxes);
+            fx = ComputeObbVolume(apVertices, numVertices, aiStride, tempAxes);
             if (fx < fb)
             {
                 a = b;
@@ -945,7 +945,7 @@ volatile int obbCount, obbStride, obbIter;
 volatile float obbStep, obbAnswer;
 void obbCaller()
 {
-    obbAnswer = Object_ProcessEntries_00d5b640(obbVerts, obbCount, obbStride, obbAxes, obbStep, obbDir, obbIter);
+    obbAnswer = SearchObbRotationStep(obbVerts, obbCount, obbStride, obbAxes, obbStep, obbDir, obbIter);
 }
 
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
@@ -957,7 +957,7 @@ extern "C" LocalM128 _mm_load_ss(const float*);
 extern "C" LocalM128 _mm_cmpeq_ss(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_set_ss(float);
-__declspec(selectany) extern const float DAT_010d1018 = 0.0000011920928955078125f;
+__declspec(selectany) extern const float kFloat_1p19209em06 = 0.0000011920928955078125f;
 
 struct S4
 {
@@ -1086,7 +1086,7 @@ __forceinline float axisInvSqrt(float f)
 }
 
 // src: GUESS 0x00d5ae60 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* data, int count, int stride, Axis& size, const Axis* axes,
+static __declspec(noinline) void S_addByteOffset(const float* data, int count, int stride, Axis& size, const Axis* axes,
                                               Axis& center)
 {
     Axis lower;
@@ -1139,7 +1139,7 @@ static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* dat
 }
 
 // src: GUESS 0x00d5b0c0 (confidence: low)
-static __declspec(noinline) float Object_ProcessAndReturnValue_00d5b0c0(const float* data, int count, int stride, const Axis* axes)
+static __declspec(noinline) float ComputeObbVolume(const float* data, int count, int stride, const Axis* axes)
 {
     Axis adjusted[3];
     adjusted[0] = axes[0];
@@ -1152,25 +1152,25 @@ static __declspec(noinline) float Object_ProcessAndReturnValue_00d5b0c0(const fl
     adjusted[2].normalize3();
     Axis center;
     Axis size;
-    Object_ProcessEntries_00d5ae60(data, count, stride, size, adjusted, center);
+    S_addByteOffset(data, count, stride, size, adjusted, center);
     return size(0) * size(1) * size(2);
 }
 
 // src: GUESS 0x00d5b2a0 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5b2a0(const float* data, int count, int stride, const Axis* axes, float delta,
+static __declspec(noinline) void ComputeObbVolumeGradient(const float* data, int count, int stride, const Axis* axes, float delta,
                                               Axis* direction)
 {
     Axis changed[3];
     changed[0] = axes[0];
     changed[1] = axes[1];
-    float base = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, axes);
+    float base = ComputeObbVolume(data, count, stride, axes);
     float invDelta = 1 / delta;
     for (int row = 0; row < 2; ++row)
     {
         for (int col = 0; col < 3; ++col)
         {
             changed[row](col) += delta;
-            float volume = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            float volume = ComputeObbVolume(data, count, stride, changed);
             direction[row](col) = (volume - base) * invDelta;
             changed[row](col) = axes[row](col);
         }
@@ -1186,7 +1186,7 @@ static __declspec(noinline) void Object_ProcessEntries_00d5b2a0(const float* dat
 }
 
 // src: GUESS 0x00d5b440 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5b440(const Axis* input, Axis* direction, float step, Axis* output)
+static __declspec(noinline) void StepObbAxes(const Axis* input, Axis* direction, float step, Axis* output)
 {
     for (int axis = 0; axis < 2; ++axis)
     {
@@ -1202,15 +1202,15 @@ static __declspec(noinline) void Object_ProcessEntries_00d5b440(const Axis* inpu
 }
 
 // src: GUESS 0x00d5b640 (confidence: low)
-static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* data, int count, int stride, const Axis* axes, float start,
+static __declspec(noinline) float SearchObbRotationStep(const float* data, int count, int stride, const Axis* axes, float start,
                                                Axis* direction, int limit)
 {
     float fb = 0, fc = 0;
     float a = 0;
-    float fa = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, axes);
+    float fa = ComputeObbVolume(data, count, stride, axes);
     Axis changed[3];
-    Object_ProcessEntries_00d5b440(axes, direction, start, changed);
-    float trial = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+    StepObbAxes(axes, direction, start, changed);
+    float trial = ComputeObbVolume(data, count, stride, changed);
     float b, c;
     if (fa > trial)
     {
@@ -1220,8 +1220,8 @@ static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* da
         for (int iter = 0; iter < limit; ++iter)
         {
             c *= 1.2f;
-            Object_ProcessEntries_00d5b440(axes, direction, c, changed);
-            fc = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            StepObbAxes(axes, direction, c, changed);
+            fc = ComputeObbVolume(data, count, stride, changed);
             if (fc > fb)
                 break;
             else
@@ -1241,8 +1241,8 @@ static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* da
         for (int iter = 0; iter < limit; ++iter)
         {
             b = (a + b) * 0.5;
-            Object_ProcessEntries_00d5b440(axes, direction, b, changed);
-            fb = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            StepObbAxes(axes, direction, b, changed);
+            fb = ComputeObbVolume(data, count, stride, changed);
             if (fa > fb && fc > fb)
                 break;
             if (iter == limit - 1)
@@ -1260,8 +1260,8 @@ static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* da
         if (bc < ab)
         {
             x = b - golden * ab;
-            Object_ProcessEntries_00d5b440(axes, direction, x, changed);
-            fx = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            StepObbAxes(axes, direction, x, changed);
+            fx = ComputeObbVolume(data, count, stride, changed);
             if (fb > fx)
             {
                 c = b;
@@ -1278,8 +1278,8 @@ static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* da
         else
         {
             x = b + golden * bc;
-            Object_ProcessEntries_00d5b440(axes, direction, x, changed);
-            fx = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, changed);
+            StepObbAxes(axes, direction, x, changed);
+            fx = ComputeObbVolume(data, count, stride, changed);
             if (fb > fx)
             {
                 a = b;
@@ -1299,13 +1299,13 @@ static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* da
 
 // Iteratively adjusts the axes to reduce the measured volume using a finite-difference direction and golden-section search.
 // @fnv 0x00d5b990
-// src: GUESS 0x00d5b990 (confidence: low)
-static __declspec(noinline) float Hkgeometryutility_UpdateState_00d5b990(const float* data, int count, int stride, const Axis* apInitialAxes,
+// src: GUESS 0x00d5b990 (confidence: medium)
+static __declspec(noinline) float RefineOrientedBoxAxes(const float* data, int count, int stride, const Axis* apInitialAxes,
                                                Axis* apResultAxes, int aiMaxIterations)
 {
     float delta = 0.0001f;
     float step = 0.001f;
-    float volume = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, apInitialAxes);
+    float volume = ComputeObbVolume(data, count, stride, apInitialAxes);
     apResultAxes[0] = apInitialAxes[0];
     apResultAxes[1] = apInitialAxes[1];
     apResultAxes[2] = apInitialAxes[2];
@@ -1316,13 +1316,13 @@ static __declspec(noinline) float Hkgeometryutility_UpdateState_00d5b990(const f
         previous[0] = apResultAxes[0];
         previous[1] = apResultAxes[1];
         previous[2] = apResultAxes[2];
-        Object_ProcessEntries_00d5b2a0(data, count, stride, apResultAxes, delta, direction);
-        step = Object_ProcessEntries_00d5b640(data, count, stride, apResultAxes, step, direction, aiMaxIterations);
+        ComputeObbVolumeGradient(data, count, stride, apResultAxes, delta, direction);
+        step = SearchObbRotationStep(data, count, stride, apResultAxes, step, direction, aiMaxIterations);
         if (step < 0.0)
             break;
-        Object_ProcessEntries_00d5b440(apResultAxes, direction, step, apResultAxes);
+        StepObbAxes(apResultAxes, direction, step, apResultAxes);
         float lastVolume = volume;
-        volume = Object_ProcessAndReturnValue_00d5b0c0(data, count, stride, apResultAxes);
+        volume = ComputeObbVolume(data, count, stride, apResultAxes);
         if (lastVolume < volume)
         {
             volume = lastVolume;
@@ -1331,7 +1331,7 @@ static __declspec(noinline) float Hkgeometryutility_UpdateState_00d5b990(const f
             apResultAxes[2] = previous[2];
             break;
         }
-        if (step < DAT_010d1018)
+        if (step < kFloat_1p19209em06)
             break;
     }
     return volume;
@@ -1344,5 +1344,5 @@ Axis* volatile probeOutput;
 volatile float probeSink;
 void runProbe()
 {
-    probeSink = Hkgeometryutility_UpdateState_00d5b990(probeData, probeCount, probeStride, probeAxes, probeOutput, probeLimit);
+    probeSink = RefineOrientedBoxAxes(probeData, probeCount, probeStride, probeAxes, probeOutput, probeLimit);
 }

@@ -14,13 +14,13 @@
 #pragma intrinsic(memcpy)
 
 class LocalBlock20;
-class FUN_00577110_slot;
+class SetMatrixZero_slot;
 
-class FUN_00577110_cls
+class SetMatrixZero_Class
 {
   public:
-    FUN_00577110_slot* GetSlot(unsigned int index, LocalBlock20* scratch);
-    void ProcessState_00577110();
+    SetMatrixZero_slot* GetSlot(unsigned int index, LocalBlock20* scratch);
+    void SetMatrixZero();
 };
 
 class __declspec(align(16)) LocalBlock20
@@ -31,17 +31,17 @@ class __declspec(align(16)) LocalBlock20
     char buffer[0x10];
 };
 
-class FUN_00577110_slot
+class SetMatrixZero_slot
 {
   public:
     void Run();
 };
 
 // @fnv 0x00577110
-// src: GUESS 0x00577110 (confidence: low)
+// src: GUESS 0x00577110 (confidence: medium)
 // pdb: hkMatrix3::setZero | TESObjectREFR.obj | debug, object-file run extension, low
 // pdb locals: zero
-void FUN_00577110_cls::ProcessState_00577110()
+void SetMatrixZero_Class::SetMatrixZero()
 {
     LocalBlock20 local;
     local.Init();
@@ -50,27 +50,27 @@ void FUN_00577110_cls::ProcessState_00577110()
     GetSlot(2, &local)->Run();
 }
 
-struct __declspec(align(16)) FUN_0056ded0
+struct __declspec(align(16)) hkTransform_View
 {
     unsigned char transformData[64];
-    FUN_0056ded0();
+    hkTransform_View();
 };
-FUN_0056ded0& __cdecl FUN_0056df80(FUN_0056ded0& destination, const NiTransform& source);
-struct FUN_0056df20_Class
+hkTransform_View& __cdecl FromHK(hkTransform_View& destination, const NiTransform& source);
+struct bhkShapePhantom
 {
-    void bhkShapePhantom_setTransform(FUN_0056ded0*);
+    void bhkShapePhantom_setTransform(hkTransform_View*);
     void bhkShapePhantom_SetTransform(const NiTransform& arTrans);
 };
 // Built from prior 2026-10-25 contributions, with byte-addressable transform storage.
 // @fnv 0x0056df20
-// src: XBOX_PDB 0x0056df20
+// src: XBOX_RETAIL_PDB 0x0056df20
 // pdb: bhkShapePhantom::SetTransform | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: arTrans
 // pdb locals: hkt
-void FUN_0056df20_Class::bhkShapePhantom_SetTransform(const NiTransform& arTrans)
+void bhkShapePhantom::bhkShapePhantom_SetTransform(const NiTransform& arTrans)
 {
-    FUN_0056ded0 local;
-    bhkShapePhantom_setTransform(&FUN_0056df80(local, arTrans));
+    hkTransform_View local;
+    bhkShapePhantom_setTransform(&FromHK(local, arTrans));
 }
 
 extern const NiMatrix3 g_kIdentity56D;
@@ -282,7 +282,7 @@ class Middle56D
 };
 
 void __cdecl NI2HK(hkVector4& arhkTran, const NiPoint3& arNiTran);
-float __cdecl NI2HK_004a3e90(float fValue);
+float __cdecl xClampHeight_004a3e90(float fValue);
 
 class Ref56D
 {
@@ -448,7 +448,7 @@ class Ref56D
 // The shared SIMD union needs the same stack protection as the original vector storage.
 #pragma strict_gs_check(push, on)
 // @fnv 0x0056d7e0
-// src: COMMUNITY 0x0056d7e0
+// src: XBOX_RETAIL_PDB 0x0056d7e0
 // pdb: TESObjectREFR::InitHavokForPrimitiveTrigger | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pprim, pw, trn, transform, pcoll, pflags, elayer, UpdateData, hkvec, pdata, pshape, info, nivec, ifilterset, pphantom
 void Ref56D::TESObjectREFR_InitHavokForPrimitiveTrigger()
@@ -495,7 +495,7 @@ void Ref56D::TESObjectREFR_InitHavokForPrimitiveTrigger()
                 pkShape = new BoxShape56D(m_kPoint2);
             }
             if (pkBound->GetType() == 2)
-                pkShape = new SphereShape56D(NI2HK_004a3e90(pkBound->GetExtents().x), 0);
+                pkShape = new SphereShape56D(xClampHeight_004a3e90(pkBound->GetExtents().x), 0);
             BodyCinfo56D kInfo;
             kInfo.m_pvShape = pkShape->GetShape();
             kInfo.m_kMotion.Set(2);
@@ -530,7 +530,7 @@ struct HavokTransform264
     HavokTransform264();
     void hkTransform_setIdentity();
 };
-void __cdecl FUN_0056df80(HavokTransform264*, const NiTransform*);
+void __cdecl FromHK(HavokTransform264*, const NiTransform*);
 struct NativeA264
 {
     void hkNiTriStripsShape_CalcWorldAabb(const HavokTransform264&);
@@ -565,8 +565,8 @@ struct Collision264
 struct Scene264;
 struct SceneChildren264
 {
-    unsigned int FUN_0043b480();
-    Scene264* FUN_0043b4a0(unsigned int);
+    unsigned int GetArrayCount();
+    Scene264* NiNode_GetAt(unsigned int);
 };
 struct Scene264
 {
@@ -619,15 +619,15 @@ struct Scene264
     virtual void Update(UpdateData264&);
     const NiTransform& NiAVObject_GetWorldRotate();
 };
-Collision264* __cdecl FUN_0043b610(Scene264*);
+Collision264* __cdecl GetbhkCollisionObject(Scene264*);
 bool __cdecl NiObject_IsKindOf(const void*, const void*);
-extern char DAT_012682e8, DAT_012682dc, DAT_012682d0;
+extern char g_kAabbShapeRTTI_1_012682e8, g_kAabbShapeRTTI_0_012682dc, bhkBvTreeShape_ms_RTTI;
 struct Owner264
 {
     void TESObjectREFR_PreCalcTriStripsShapeAabb(Scene264*);
 };
 // @fnv 0x00576d50
-// src: COMMUNITY 0x00576d50
+// src: XBOX_RETAIL_PDB 0x00576d50
 // pdb: TESObjectREFR::PreCalcTriStripsShapeAabb | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb params: ap3D
 // pdb locals: niwtrans, hkwtrans, pbody, updatedata, pcol, pshape, pnode, pstripshape, ppackedStripShape, pbhkstripshape, pbhkshapecol, pbhktreeshape, icount, i
@@ -642,34 +642,34 @@ void Owner264::TESObjectREFR_PreCalcTriStripsShapeAabb(Scene264* ap3D)
     memcpy(transform, &ap3D->NiAVObject_GetWorldRotate(), sizeof(transform));
     HavokTransform264 converted;
     converted.hkTransform_setIdentity();
-    FUN_0056df80(&converted, reinterpret_cast<const NiTransform*>(transform));
-    Collision264* collision = FUN_0043b610(ap3D);
+    FromHK(&converted, reinterpret_cast<const NiTransform*>(transform));
+    Collision264* collision = GetbhkCollisionObject(ap3D);
     World264* world = collision ? collision->bhkNiCollisionObject_GetWorldObject() : 0;
     Shape264* shape = world ? world->bhkWorldObject_GetShape() : 0;
     if (shape)
     {
         NativeA264* nativeA = 0;
         NativeB264* nativeB = 0;
-        if (NiObject_IsKindOf(&DAT_012682e8, shape))
+        if (NiObject_IsKindOf(&g_kAabbShapeRTTI_1_012682e8, shape))
         {
             ShapeA264* typed = (ShapeA264*)shape;
             nativeA = typed->GetReferenceFlags();
         }
-        else if (NiObject_IsKindOf(&DAT_012682dc, shape))
+        else if (NiObject_IsKindOf(&g_kAabbShapeRTTI_0_012682dc, shape))
         {
             ShapeB264* typed = (ShapeB264*)shape;
             nativeB = typed->GetReferenceFlags();
         }
-        else if (NiObject_IsKindOf(&DAT_012682d0, shape))
+        else if (NiObject_IsKindOf(&bhkBvTreeShape_ms_RTTI, shape))
         {
             WrappedShape264* typed = (WrappedShape264*)shape;
             Shape264* child = typed->bhkBvTreeShape_GetShapeCollection();
-            if (child && NiObject_IsKindOf(&DAT_012682e8, child))
+            if (child && NiObject_IsKindOf(&g_kAabbShapeRTTI_1_012682e8, child))
             {
                 ShapeA264* typedA = (ShapeA264*)child;
                 nativeA = typedA->GetReferenceFlags();
             }
-            else if (child && NiObject_IsKindOf(&DAT_012682dc, child))
+            else if (child && NiObject_IsKindOf(&g_kAabbShapeRTTI_0_012682dc, child))
             {
                 ShapeB264* typedB = (ShapeB264*)child;
                 nativeB = typedB->GetReferenceFlags();
@@ -683,8 +683,8 @@ void Owner264::TESObjectREFR_PreCalcTriStripsShapeAabb(Scene264* ap3D)
     SceneChildren264* children = ap3D->AsNode();
     if (children)
     {
-        unsigned int count = children->FUN_0043b480();
+        unsigned int count = children->GetArrayCount();
         for (unsigned int i = 0; i < count; ++i)
-            TESObjectREFR_PreCalcTriStripsShapeAabb(children->FUN_0043b4a0(i));
+            TESObjectREFR_PreCalcTriStripsShapeAabb(children->NiNode_GetAt(i));
     }
 }

@@ -4,12 +4,12 @@
 #include "../../../../include/NiAccumulator.h"
 #include "../../../../include/NiSkinPartition.h"
 
-struct Twin_00af3000 : public NiAccumulator
+struct SetSortingCamera_Twin : public NiAccumulator
 {
     void SetSortingCamera(const NiCamera* camera);
 };
 // @fnv 0x00af3000
-void Twin_00af3000::SetSortingCamera(const NiCamera* camera)
+void SetSortingCamera_Twin::SetSortingCamera(const NiCamera* camera)
 {
     m_pkCamera = camera;
 }

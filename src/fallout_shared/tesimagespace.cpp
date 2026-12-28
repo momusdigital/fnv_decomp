@@ -10,6 +10,7 @@
 
 // Zeroes out the Data member of the TESImageSpace form using memset.
 // @fnv 0x0052b410
+// src: XBOX_DEBUG_PDB 0x0052b410
 // pdb: TESImageSpace::InitializeData | TESImageSpace.obj | debug, call graph, medium
 void TESImageSpace::ResetFormData()
 {
@@ -18,6 +19,7 @@ void TESImageSpace::ResetFormData()
 
 // Reads a TESImageSpace record from file, handling EDID, OBND and DNAM chunks, and returns false if the form type is not 0x53.
 // @fnv 0x0052b440
+// src: XBOX_RETAIL_PDB 0x0052b440
 // pdb: TESImageSpace::Load | TESImageSpace.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, data, pMessage
@@ -68,6 +70,7 @@ bool TESImageSpace::Load(TESFile* apFile)
 }
 
 // @fnv 0x0052b3b0
+// src: XBOX_DEBUG_PDB 0x0052b3b0
 // pdb: TESImageSpace::~TESImageSpace | TESImageSpace.obj | debug, upstream name already matches, high
 TESImageSpace::~TESImageSpace()
 {
@@ -77,6 +80,7 @@ TESImageSpace::~TESImageSpace()
 bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(unsigned int, char*, unsigned int);
 // @fnv 0x0052b630
+// src: XBOX_RETAIL_PDB 0x0052b630
 // pdb: TESImageSpace::Save | TESImageSpace.obj | retail, upstream name already matches, high
 void TESImageSpace::Save()
 {
@@ -90,6 +94,7 @@ void TESImageSpace::Save()
 }
 
 // @fnv 0x0052b700
+// src: XBOX_RETAIL_PDB 0x0052b700
 // pdb: TESImageSpace::Compare | TESImageSpace.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -119,6 +124,7 @@ void* TESImageSpace::DestroyAndDeallocate(unsigned int flags)
 
 // Copies the TESImageSpace data after copying its base form.
 // @fnv 0x0052b6a0
+// src: XBOX_RETAIL_PDB 0x0052b6a0
 // pdb: TESImageSpace::Copy | TESImageSpace.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pcopy

@@ -27,7 +27,7 @@ struct ArgB
 
 
 // @fnv 0x00ca5460
-// src: XBOX_PDB 0x00ca5460
+// src: XBOX_RETAIL_PDB 0x00ca5460
 // pdb: bhkPackedNiTriStripsShape::CopyMembers | bhkPackedNiTriStripsShape.obj | retail, upstream name already matches, high
 // pdb params: apDest, arCloneData
 // pdb locals: cinfo

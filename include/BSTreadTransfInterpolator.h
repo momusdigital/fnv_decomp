@@ -29,12 +29,12 @@ class BSTreadTransfInterpolator : public NiKeyBasedInterpolator
     virtual void vf61(unsigned short usChannel);
 
     void CopyMembers(BSTreadTransfInterpolator* pkDest, void* kCloning);
-    BSTreadTransfInterpolator* CreateClone_00a439e0(void* kCloning);
-    void FUN_00a43690(BSTreadTransfInterpolator* pkDest, void* kCloning);
+    BSTreadTransfInterpolator* CreateClone(void* kCloning);
+    void BSTreadTransfInterpolator_CopyMembers(BSTreadTransfInterpolator* pkDest, void* kCloning);
     bool UpdateSampleValue(float time, int, int);
     void* GetKeyType(unsigned short usChannel);
     bool GetChannelPosed(int usChannel);
-    void* FUN_00a43a50(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 
     TreadTransformEntry* Links; // src: XBOX_RETAIL_PDB +0xc (old: entries)
     unsigned int uiNumLinks; // src: XBOX_RETAIL_PDB +0x10 (old: count)

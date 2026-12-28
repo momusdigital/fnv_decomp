@@ -18,10 +18,10 @@ public:
     virtual ~IntSeenData();
     virtual void AddToNode(NiNode* apDrawNode, NiPoint3& aSeenStart, bool abDrawSeen) override;
     virtual unsigned short GetSaveSize(bool abRecursing) override;
-    virtual void SaveGame_0087a060(bool abRecursing) override;
+    virtual void SeenData_SaveGame(bool abRecursing) override;
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer) override;
-    virtual void LoadGame_0087a090(unsigned short count) override;
+    virtual void SeenData_LoadGame(unsigned short count) override;
 
     void SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer);
-    void* FUN_0087a140(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };

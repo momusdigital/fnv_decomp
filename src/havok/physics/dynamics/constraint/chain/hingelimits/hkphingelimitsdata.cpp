@@ -56,7 +56,7 @@ class HingeLimitsRotationValidationView
 };
 
 // @fnv 0x00d52f50
-// src: XBOX_PDB 0x00d52f50
+// src: XBOX_RETAIL_PDB 0x00d52f50
 // pdb: hkpHingeLimitsData::isValid | hkpHingeLimitsData.obj | retail, upstream name already matches, high
 hkBool HingeLimitsRotationValidationView::hkpHingeLimitsData_isValid() const
 {

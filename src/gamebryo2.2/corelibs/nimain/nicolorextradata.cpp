@@ -24,17 +24,17 @@ void* __cdecl NiColorExtraData_GetRTTI()
     return &NiColorExtraData_ms_RTTI;
 }
 
-extern "C" void __cdecl _FUN_00a7b300();
+extern "C" void __cdecl NiExtraData_Destruct();
 extern void __cdecl _delete(void*, unsigned int);
-extern int DAT_0109eccc;
+extern int A89400ColorExtraData_vtable;
 
 // @fnv 0x00a89560
 // pdb: NiColorExtraData::LinkObject | NiColorExtraData.obj | debug, object-file run extension, low
 // pdb params: kStream
 NiColorExtraData* __fastcall DestroyColorExtraData(NiColorExtraData* self, void*, unsigned int flags)
 {
-    *reinterpret_cast<int**>(self) = &DAT_0109eccc;
-    _FUN_00a7b300();
+    *reinterpret_cast<int**>(self) = &A89400ColorExtraData_vtable;
+    NiExtraData_Destruct();
     if (flags & 1)
         _delete(self, 0x1c);
     return self;
@@ -45,8 +45,8 @@ extern const NiColorA kBlackColor;
 // Keep construction and copying inline, as in the original clone routine.
 static __forceinline NiColorExtraData* InitializeColorExtraData(NiColorExtraData* self) throw()
 {
-    self->NiExtraData::FUN_00a7b2e0();
-    *reinterpret_cast<int**>(self) = &DAT_0109eccc;
+    self->NiExtraData::NiExtraData_Class();
+    *reinterpret_cast<int**>(self) = &A89400ColorExtraData_vtable;
     volatile float* pColor = &self->m_kColorA.r;
     pColor[0] = 0.0f;
     pColor[1] = 0.0f;
@@ -63,8 +63,8 @@ static __forceinline void CopyColorExtraData(NiColorExtraData* self, NiColorExtr
 }
 
 // @fnv 0x00a893d0
-// src: XBOX_PDB 0x00a893d0
-void NiColorExtraData::SaveBinary_00a893d0(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x00a893d0
+void NiColorExtraData::NiObject_SaveBinary(NiStream& kStream)
 {
     NiExtraData::SaveBinary(kStream);
     m_kColorA.SaveBinary(kStream);
@@ -133,48 +133,49 @@ struct StreamShell
     unsigned short m_usHold;
     unsigned short m_usAdd;
 
-    void FUN_0096ad30(unsigned int uiNewEnd);
-    void FUN_0096ae90(unsigned int uiPos, void* pvData);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int uiNewEnd);
+    void SetAt_0096ae90(unsigned int uiPos, void* pvData);
 };
 
-void __stdcall FUN_00a7b580(void* pv);
+void __stdcall NiExtraData_GetViewerStrings(void* pv);
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* pv);
 
 // Writes a pointer obtained from g_011f5b68 and the result of ToString("Color = ") into kStream, growing the stream when its position reaches its size.
 // @fnv 0x00a895c0
+// src: XBOX_RETAIL_PDB 0x00a895c0
 // pdb: NiColorExtraData::GetViewerStrings | NiColorExtraData.obj | retail, string-set bridge, high
 // pdb params: pStrings
 void __fastcall WriteColorToStream(NiColorExtraData* self, void*, StreamShell& kStream)
 {
-    FUN_00a7b580(&kStream);
+    NiExtraData_GetViewerStrings(&kStream);
     void* p = NiViewerStrings_NiGetViewerString_Title(NiColorExtraData_ms_RTTI);
     unsigned int uiPos = kStream.m_usPos;
     unsigned int uiSize = kStream.m_usSize;
     if (uiPos >= uiSize)
     {
-        kStream.FUN_0096ad30(uiPos + kStream.m_usAdd);
+        kStream.NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiPos + kStream.m_usAdd);
     }
-    kStream.FUN_0096ae90(uiPos, &p);
+    kStream.SetAt_0096ae90(uiPos, &p);
     p = self->m_kColorA.GetViewerString("Color = ");
     uiPos = kStream.m_usPos;
     uiSize = kStream.m_usSize;
     if (uiPos >= uiSize)
     {
-        kStream.FUN_0096ad30(uiPos + kStream.m_usAdd);
+        kStream.NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(uiPos + kStream.m_usAdd);
     }
-    kStream.FUN_0096ae90(uiPos, &p);
+    kStream.SetAt_0096ae90(uiPos, &p);
 }
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_0109eccc;
-extern int DAT_011a9bd0;
-extern int DAT_011a9bd4;
-extern int DAT_011a9bd8;
-extern int DAT_011a9bdc;
+extern int A89400ColorExtraData_vtable;
+extern int g_kDefaultColor_011a9bd0;
+extern int g_fDefaultColorGreen;
+extern int g_fDefaultColorBlue;
+extern int g_fDefaultColorAlpha;
 
 // Obtains a 0x1c byte block, calls a method on it, writes a global pointer and four global values, and returns it.
 // @fnv 0x00a89490
-// src: EXE 0x00a89490
+// src: XBOX_RETAIL_PDB 0x00a89490
 // pdb: NiColorExtraData::CreateObject | NiColorExtraData.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 unsigned int* __cdecl NiColorExtraData_CreateObject()
@@ -183,9 +184,9 @@ unsigned int* __cdecl NiColorExtraData_CreateObject()
 
     if (ptr != NULL)
     {
-        ((NiExtraData*)ptr)->FUN_00a7b2e0();
+        ((NiExtraData*)ptr)->NiExtraData_Class();
 
-        ptr[0] = (unsigned int)&DAT_0109eccc;
+        ptr[0] = (unsigned int)&A89400ColorExtraData_vtable;
 
         float f[4];
         f[0] = 0.0f;
@@ -199,10 +200,10 @@ unsigned int* __cdecl NiColorExtraData_CreateObject()
         vf[2] = f[2];
         vf[3] = f[3];
 
-        ptr[3] = DAT_011a9bd0;
-        ptr[4] = DAT_011a9bd4;
-        ptr[5] = DAT_011a9bd8;
-        ptr[6] = DAT_011a9bdc;
+        ptr[3] = g_kDefaultColor_011a9bd0;
+        ptr[4] = g_fDefaultColorGreen;
+        ptr[5] = g_fDefaultColorBlue;
+        ptr[6] = g_fDefaultColorAlpha;
 
         return ptr;
     }

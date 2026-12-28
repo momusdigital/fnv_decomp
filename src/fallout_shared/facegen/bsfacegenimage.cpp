@@ -3,7 +3,7 @@
 
 #include "../../../include/BSFaceGenImage.h"
 
-extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
 
 // An aggregate keeps flags on the stack while __fastcall passes self in ECX.
 struct BSFaceGenImageDeleteFlags
@@ -12,11 +12,12 @@ struct BSFaceGenImageDeleteFlags
 };
 
 // @fnv 0x0064cdf0
+// src: EXE 0x0064cdf0
 // pdb: BSFaceGenImage::`scalar deleting destructor' | BSFaceGenImage.obj | retail, vtable slot, high
-void* __fastcall FUN_0064cdf0(BSFaceGenImage* self, BSFaceGenImageDeleteFlags flags)
+void* __fastcall ScalarDeletingDestructor(BSFaceGenImage* self, BSFaceGenImageDeleteFlags flags)
 {
     self->BSFaceGenImage::~BSFaceGenImage();
     if (flags.value & 1)
-        __Dummy_00b6fef0(self, 0x2c);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(self, 0x2c);
     return self;
 }

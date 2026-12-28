@@ -4,7 +4,7 @@
 
 // Keep the unit's minimal SIMD type: the CRT's additional byte arrays change /GS code generation.
 #define _INCLUDED_MM2
-// Exe 0x00d26510 FUN_00d26510: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d26510 getChildShape: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -23,7 +23,7 @@ extern "C" void _mm_store_ss(float* p, LocalM128 a);
 #include "../../../../../../../include/hkpSampledHeightFieldShape.h"
 #include "../../../../../../../include/hkpTriSampledHeightFieldCollection.h"
 
-struct FUN_00d263f0_t
+struct calcSizeForSpu_Class
 {
     char pad0[0x18];
     void* m_obj;    // +0x18
@@ -36,10 +36,10 @@ struct FUN_00d263f0_t
 
 // Calls a virtual function on m_obj with a and b-0x40, then maps the result to an offset in m_buf40 or stores it in m_field1c, returning -1 when out of range.
 // @fnv 0x00d263f0
-// src: HAVOK_LIB 0x00d263f0
+// src: XBOX_RETAIL_PDB 0x00d263f0
 // pdb: hkpTriSampledHeightFieldCollection::calcSizeForSpu | hkpTriSampledHeightFieldCollection.obj | retail, upstream name already matches, high
 // pdb params: input, spuBufferSizeLeft
-int FUN_00d263f0_t::hkpTriSampledHeightFieldCollection_calcSizeForSpu(int input, int spuBufferSizeLeft)
+int calcSizeForSpu_Class::hkpTriSampledHeightFieldCollection_calcSizeForSpu(int input, int spuBufferSizeLeft)
 {
     int iAdjusted = spuBufferSizeLeft - 0x40;
     void* obj = m_obj;
@@ -57,42 +57,42 @@ int FUN_00d263f0_t::hkpTriSampledHeightFieldCollection_calcSizeForSpu(int input,
     return -1;
 }
 
-struct FUN_00d26760_StandIn
+struct hkpTriSampledHeightFieldCollection_Class_00d26760
 {
-    void FUN_00d26760();
+    void hkpTriSampledHeightFieldCollection_Class();
 };
 
-struct FUN_00d26880_MemoryManagerClient
+struct hkpTriSampledHeightFieldCollection_Destroy_MemoryManagerClient
 {
     virtual void BeforeAllocate1() = 0;
     virtual void BeforeAllocate2() = 0;
     virtual void Deallocate(void* object, unsigned short size) = 0;
 };
 
-struct FUN_00d26880_MemoryRouter
+struct hkpTriSampledHeightFieldCollection_Destroy_MemoryRouter
 {
     unsigned char Padding[0x10];
-    FUN_00d26880_MemoryManagerClient* Manager;
+    hkpTriSampledHeightFieldCollection_Destroy_MemoryManagerClient* Manager;
 };
 
-FUN_00d26880_MemoryRouter* _D1A0E0GetMemoryRouter();
+hkpTriSampledHeightFieldCollection_Destroy_MemoryRouter* _D1A0E0GetMemoryRouter();
 
-struct FUN_00d26880_StandIn : public hkpTriSampledHeightFieldCollection
+struct hkpTriSampledHeightFieldCollection_Destroy_Class : public hkpTriSampledHeightFieldCollection
 {
     hkpTriSampledHeightFieldCollection* hkpTriSampledHeightFieldCollection_Destroy(unsigned int flags);
 };
 
-// Runs FUN_00d26760 on this, then if flags bit 0 is set, frees this through the memory router's manager using the size at offset 4, and returns this.
+// Runs hkpTriSampledHeightFieldCollection_Class on this, then if flags bit 0 is set, frees this through the memory router's manager using the size at offset 4, and returns this.
 // @fnv 0x00d26880
 // src: COMMUNITY 0x00d26880
 // pdb: hkpTriSampledHeightFieldCollection::`scalar deleting destructor' | hkpTriSampledHeightFieldCollection.obj | retail, vtable slot, high
-hkpTriSampledHeightFieldCollection* FUN_00d26880_StandIn::hkpTriSampledHeightFieldCollection_Destroy(unsigned int flags)
+hkpTriSampledHeightFieldCollection* hkpTriSampledHeightFieldCollection_Destroy_Class::hkpTriSampledHeightFieldCollection_Destroy(unsigned int flags)
 {
-    reinterpret_cast<FUN_00d26760_StandIn*>(this)->FUN_00d26760();
+    reinterpret_cast<hkpTriSampledHeightFieldCollection_Class_00d26760*>(this)->hkpTriSampledHeightFieldCollection_Class();
 
     if (flags & 1u)
     {
-        FUN_00d26880_MemoryRouter* router = _D1A0E0GetMemoryRouter();
+        hkpTriSampledHeightFieldCollection_Destroy_MemoryRouter* router = _D1A0E0GetMemoryRouter();
         unsigned short size = *reinterpret_cast<unsigned short*>(reinterpret_cast<unsigned char*>(this) + 4);
         router->Manager->Deallocate(this, size);
     }
@@ -107,7 +107,7 @@ int hkpTriSampledHeightFieldCollection_ReturnZero()
     return 0;
 }
 
-struct FUN_00d263a0_cls
+struct GetNextKey_Class
 {
     int unk00;
     int unk04;
@@ -117,7 +117,7 @@ struct FUN_00d263a0_cls
 
 // Returns the next key in a sequence derived from the given key, or -1 when the sequence is exhausted.
 // @fnv 0x00d263a0
-int __thiscall FUN_00d263a0_cls::GetNextKey(unsigned int key)
+int __thiscall GetNextKey_Class::GetNextKey(unsigned int key)
 {
     if ((key & 1) == 0)
         return key | 1;
@@ -136,13 +136,13 @@ int __thiscall FUN_00d263a0_cls::GetNextKey(unsigned int key)
 }
 
 // @fnv 0x00d26440
-// src: GUESS 0x00d26440 (confidence: high)
-int __stdcall Object_ReturnZero_00d26440(int arg0)
+// src: XBOX_RETAIL_PDB 0x00d26440
+int __stdcall getCollisionFilterInfo(int arg0)
 {
     return 0;
 }
 
-struct FUN_00d26450_Obj
+struct hkpTriSampledHeightFieldCollection_getHeightFieldShape_Class_00d26450
 {
     int unk00;
     int unk04;
@@ -155,47 +155,47 @@ struct FUN_00d26450_Obj
 };
 // @fnv 0x00d26450
 // src: XBOX_PDB 0x00d26450
-void* FUN_00d26450_Obj::hkpTriSampledHeightFieldCollection_getHeightFieldShape()
+void* hkpTriSampledHeightFieldCollection_getHeightFieldShape_Class_00d26450::hkpTriSampledHeightFieldCollection_getHeightFieldShape()
 {
     return unk18;
 }
 
-struct S_d264d0_Coll : public hkpTriSampledHeightFieldCollection
+struct setWeldingInfo_Coll : public hkpTriSampledHeightFieldCollection
 {
     hkpSampledHeightFieldShape* hkpTriSampledHeightFieldCollection_getHeightFieldShape();
     void hkpTriSampledHeightFieldCollection_setWeldingInfo(unsigned int key, unsigned short weldingInfo);
 };
 
 // src: XBOX_PDB 0x00d26450
-__declspec(noinline) hkpSampledHeightFieldShape* S_d264d0_Coll::hkpTriSampledHeightFieldCollection_getHeightFieldShape()
+__declspec(noinline) hkpSampledHeightFieldShape* setWeldingInfo_Coll::hkpTriSampledHeightFieldCollection_getHeightFieldShape()
 {
     return m_heightfield;
 }
 
 // Computes an index from key and count, then stores value in m_kWeldingInfo.m_data at that index.
 // @fnv 0x00d264d0
-// src: HAVOK_LIB 0x00d264d0
+// src: XBOX_DEBUG_PDB 0x00d264d0
 // pdb: hkpTriSampledHeightFieldCollection::setWeldingInfo | hkpTriSampledHeightFieldCollection.obj | debug, upstream name already matches, high
 // pdb params: key, weldingInfo
 // pdb locals: assertBuf, ostr
-void S_d264d0_Coll::hkpTriSampledHeightFieldCollection_setWeldingInfo(unsigned int key, unsigned short weldingInfo)
+void setWeldingInfo_Coll::hkpTriSampledHeightFieldCollection_setWeldingInfo(unsigned int key, unsigned short weldingInfo)
 {
     unsigned int count = hkpTriSampledHeightFieldCollection_getHeightFieldShape()->m_xRes;
     unsigned int idx = ((count - 1) * (key >> 16) + ((key >> 1) & 0x7fff)) * 2 | (key & 1);
     m_weldingInfo.m_data[idx] = weldingInfo;
 }
 
-extern int DAT_010ce390;
-extern int DAT_010ce370;
+extern int hkpTriSampledHeightFieldCollection_vtable_010ce390;
+extern int hkpTriSampledHeightFieldCollection_vtable;
 
-void __stdcall FUN_00d21410(int a, int b);
+void __stdcall hkpShapeCollection_View(int a, int b);
 
 struct Target26700
 {
-    void __thiscall FUN_00c90510();
+    void __thiscall hkReferencedObject_addReference();
 };
 
-struct FUN_00d26700
+struct hkpTriSampledHeightFieldCollection_View
 {
     void* m_vptr1;  // +0x00
     int m_04;
@@ -211,26 +211,27 @@ struct FUN_00d26700
     volatile int m_uiZ;  // +0x2c
     LocalM128 m_v;          // +0x30
 
-    FUN_00d26700(void* shape, float radius);
+    hkpTriSampledHeightFieldCollection_View(void* shape, float radius);
 };
 
-// Initializes a FUN_00d26700 object with a pointer and float, sets vtable pointers and default values, then calls a method on the pointer.
+// Initializes a hkpTriSampledHeightFieldCollection_View object with a pointer and float, sets vtable pointers and default values, then calls a method on the pointer.
 // @fnv 0x00d26700
+// src: XBOX_RETAIL_PDB 0x00d26700
 // pdb: hkpTriSampledHeightFieldCollection::hkpTriSampledHeightFieldCollection | hkpTriSampledHeightFieldCollection.obj | retail, object-file gap fill, high
 // pdb params: shape, radius
 // pdb locals: assertBuf, ostr
-FUN_00d26700::FUN_00d26700(void* shape, float radius)
+hkpTriSampledHeightFieldCollection_View::hkpTriSampledHeightFieldCollection_View(void* shape, float radius)
 {
-    FUN_00d21410(7, 2);
-    m_vptr1 = &DAT_010ce390;
-    m_vptr2 = &DAT_010ce370;
+    hkpShapeCollection_View(7, 2);
+    m_vptr1 = &hkpTriSampledHeightFieldCollection_vtable_010ce390;
+    m_vptr2 = &hkpTriSampledHeightFieldCollection_vtable;
     m_uiX = 0;
     m_uiY = 0;
     m_uiZ = 0x80000000;
     m_f = radius;
     m_p = shape;
     m_v = _mm_setzero_ps();
-    ((Target26700*)shape)->FUN_00c90510();
+    ((Target26700*)shape)->hkReferencedObject_addReference();
 }
 
 // hkMemoryRouter is the shared Havok memory router: 0x00c85750 returns it, heap at +0x10.
@@ -257,7 +258,7 @@ __forceinline hkArray<T, Allocator>::~hkArray() throw()
 
 struct RefD267 : public hkReferencedObject
 {
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 
 class hkBase0D267
@@ -278,29 +279,30 @@ class hkBase1D267
     int unk14;
 };
 
-class FUN_00d26760 : public hkBase0D267, public hkBase1D267
+class hkpTriSampledHeightFieldCollection_Class : public hkBase0D267, public hkBase1D267
 {
   public:
     RefD267* m_pkRef;
     int unk1C[2];
     hkArray<short> m_ppData;
 
-    virtual ~FUN_00d26760() throw();
+    virtual ~hkpTriSampledHeightFieldCollection_Class() throw();
 };
 
 // @fnv 0x00d26760
+// src: XBOX_RETAIL_PDB 0x00d26760
 // pdb: hkpTriSampledHeightFieldCollection::~hkpTriSampledHeightFieldCollection | hkpTriSampledHeightFieldCollection.obj | retail, object-file gap fill, high
-FUN_00d26760::~FUN_00d26760() throw()
+hkpTriSampledHeightFieldCollection_Class::~hkpTriSampledHeightFieldCollection_Class() throw()
 {
-    m_pkRef->FUN_00c905b0();
+    m_pkRef->hkReferencedObject_removeReference();
 }
 
-struct FUN_00d26450_S
+struct hkpTriSampledHeightFieldCollection_getHeightFieldShape_Class
 {
     hkpSampledHeightFieldShape* hkpTriSampledHeightFieldCollection_getHeightFieldShape();
 };
 
-struct FUN_00d267c0_Alloc
+struct hkpTriSampledHeightFieldCollection_Alloc
 {
     virtual void unk00();
     virtual void unk04();
@@ -312,18 +314,18 @@ struct FUN_00d267c0_Alloc
 void* hkMemoryRouter_getInstance(void);
 void hkArrayUtil__reserve(int mem, int array, int numElem, int sizeElem);
 
-struct FUN_00d267c0_t : FUN_00d26450_S
+struct initWeldingInfo_Class : hkpTriSampledHeightFieldCollection_getHeightFieldShape_Class
 {
     void hkpTriSampledHeightFieldCollection_initWeldingInfo(int weldingType);
 };
 
 // Resizes the internal buffer to the computed index when mode is not 6, otherwise frees the buffer and resets its state fields.
 // @fnv 0x00d267c0
-// src: HAVOK_LIB 0x00d267c0
+// src: XBOX_RETAIL_PDB 0x00d267c0
 // pdb: hkpTriSampledHeightFieldCollection::initWeldingInfo | hkpTriSampledHeightFieldCollection.obj | retail, upstream name already matches, high
 // pdb params: weldingType
 // pdb locals: assertBuf, ostr
-void FUN_00d267c0_t::hkpTriSampledHeightFieldCollection_initWeldingInfo(int weldingType)
+void initWeldingInfo_Class::hkpTriSampledHeightFieldCollection_initWeldingInfo(int weldingType)
 {
     if (weldingType != 6)
     {
@@ -348,7 +350,7 @@ void FUN_00d267c0_t::hkpTriSampledHeightFieldCollection_initWeldingInfo(int weld
     else
     {
         char* cur = (char*)hkMemoryRouter_getInstance();
-        FUN_00d267c0_Alloc* alloc = *(FUN_00d267c0_Alloc**)(cur + 0x10);
+        hkpTriSampledHeightFieldCollection_Alloc* alloc = *(hkpTriSampledHeightFieldCollection_Alloc**)(cur + 0x10);
         int a = *(int*)((char*)this + 0x2c);
         *(int*)((char*)this + 0x28) = 0;
         if (!(a & 0x80000000))
@@ -360,7 +362,7 @@ void FUN_00d267c0_t::hkpTriSampledHeightFieldCollection_initWeldingInfo(int weld
     }
 }
 
-struct S00d26510_Vec
+struct hkpTriSampledHeightFieldCollection_Vec
 {
     LocalM128 m_vComponents;
     void set(float a, float b, float c, float d)
@@ -373,23 +375,23 @@ struct S00d26510_Vec
     }
 };
 
-struct S00d26510_Shape
+struct hkpTriSampledHeightFieldCollection_Shape
 {
-    virtual ~S00d26510_Shape();
+    virtual ~hkpTriSampledHeightFieldCollection_Shape();
     unsigned short m_usMemSizeAndFlags;
     unsigned short m_sReferenceCount;
     int m_ulUserData;
     int m_type;
 };
 
-struct S00d26510_ShapeB
+struct hkpTriSampledHeightFieldCollection_ShapeB
 {
-    virtual ~S00d26510_ShapeB();
+    virtual ~hkpTriSampledHeightFieldCollection_ShapeB();
     unsigned short m_usMemSizeAndFlags;
     unsigned short m_sReferenceCount;
     int m_ulUserData;
     int m_type;
-    S00d26510_ShapeB(int type)
+    hkpTriSampledHeightFieldCollection_ShapeB(int type)
     {
         m_sReferenceCount = 1;
         m_ulUserData = 0;
@@ -397,16 +399,16 @@ struct S00d26510_ShapeB
     }
 };
 
-struct S00d26510_Convex : public S00d26510_ShapeB
+struct hkpTriSampledHeightFieldCollection_Convex : public hkpTriSampledHeightFieldCollection_ShapeB
 {
     float m_fSphereRadius;
-    S00d26510_Convex(int type, float radius) : S00d26510_ShapeB(type)
+    hkpTriSampledHeightFieldCollection_Convex(int type, float radius) : hkpTriSampledHeightFieldCollection_ShapeB(type)
     {
         m_fSphereRadius = radius;
     }
 };
 
-struct S00d26510_Tri : public S00d26510_Convex
+struct hkpTriangleShape_Tri : public hkpTriSampledHeightFieldCollection_Convex
 {
     unsigned short m_kWeldingInfo;
     unsigned char m_eWeldingType;
@@ -422,23 +424,23 @@ struct S00d26510_Tri : public S00d26510_Convex
     {
         return p;
     }
-    S00d26510_Tri(float radius) : S00d26510_Convex(3, radius)
+    hkpTriangleShape_Tri(float radius) : hkpTriSampledHeightFieldCollection_Convex(3, radius)
     {
         m_kWeldingInfo = 0;
         m_eWeldingType = 6;
         m_kVertexTransform = _mm_setzero_ps();
         m_ucWeldingPadding = 0;
     }
-    virtual ~S00d26510_Tri();
+    virtual ~hkpTriangleShape_Tri();
 };
 
-struct S00d26510_Container
+struct hkpTriSampledHeightFieldCollection_Container
 {
-    virtual ~S00d26510_Container();
-    virtual const S00d26510_ShapeB* AllocateStorage_00d26510(unsigned int key, void* buffer) const;
+    virtual ~hkpTriSampledHeightFieldCollection_Container();
+    virtual const hkpTriSampledHeightFieldCollection_ShapeB* getChildShape(unsigned int key, void* buffer) const;
 };
 
-struct S00d26510_Coll : public S00d26510_Shape, public S00d26510_Container
+struct hkpTriSampledHeightFieldCollection_Coll : public hkpTriSampledHeightFieldCollection_Shape, public hkpTriSampledHeightFieldCollection_Container
 {
     int unk14;
     hkpSampledHeightFieldShape* m_pHeightFieldShape;
@@ -450,28 +452,28 @@ struct S00d26510_Coll : public S00d26510_Shape, public S00d26510_Container
     LocalM128 m_kTriangleExtrusion;
 
     hkpSampledHeightFieldShape* getHF() const;
-    virtual const S00d26510_ShapeB* AllocateStorage_00d26510(unsigned int key, void* buffer) const;
+    virtual const hkpTriSampledHeightFieldCollection_ShapeB* getChildShape(unsigned int key, void* buffer) const;
 };
 
-__declspec(noinline) hkpSampledHeightFieldShape* S00d26510_Coll::getHF() const
+__declspec(noinline) hkpSampledHeightFieldShape* hkpTriSampledHeightFieldCollection_Coll::getHF() const
 {
     return m_pHeightFieldShape;
 }
 
 // Constructs a triangle shape in the provided buffer from heightfield vertices, welding data, and extrusion vector.
 // @fnv 0x00d26510
-// src: GUESS 0x00d26510 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d26510
 // pdb: hkpTriSampledHeightFieldCollection::getChildShape | hkpTriSampledHeightFieldCollection.obj | retail, vtable slot, high
 // pdb params: key, buffer
 // pdb locals: p
-const S00d26510_ShapeB* S00d26510_Coll::AllocateStorage_00d26510(unsigned int key, void* buffer) const
+const hkpTriSampledHeightFieldCollection_ShapeB* hkpTriSampledHeightFieldCollection_Coll::getChildShape(unsigned int key, void* buffer) const
 {
-    const S00d26510_Coll* coll = this;
+    const hkpTriSampledHeightFieldCollection_Coll* coll = this;
     const hkpSampledHeightFieldShape* hf = coll->getHF();
     int x = (key & 0xffff) >> 1;
     int z = key >> 16;
-    S00d26510_Tri* tri = new (buffer) S00d26510_Tri(m_fSphereRadius);
-    S00d26510_Vec vertices[4];
+    hkpTriangleShape_Tri* tri = new (buffer) hkpTriangleShape_Tri(m_fSphereRadius);
+    hkpTriSampledHeightFieldCollection_Vec vertices[4];
     for (int i = 0; i < 4; i++)
     {
         int xx = ((key & 0xffff) >> 1) + (i >> 1);
@@ -505,7 +507,7 @@ const S00d26510_ShapeB* S00d26510_Coll::AllocateStorage_00d26510(unsigned int ke
     return tri;
 }
 
-// FUN_00d26870 - MSVC this-adjusting thunk for a secondary base.
+// ScalarDeletingDestructor - MSVC this-adjusting thunk for a secondary base.
 //
 // The original is 8 bytes:
 //     00d26870  83 e9 10          sub  ecx, 0x10
@@ -535,14 +537,14 @@ const S00d26510_ShapeB* S00d26510_Coll::AllocateStorage_00d26510(unsigned int ke
 //   * a DEFINED key function in the derived class makes the compiler emit the
 //     vftable, and with it the thunk.
 //
-// The thunk is the only DEFINED function symbol carrying the name FUN_00d26870
+// The thunk is the only DEFINED function symbol carrying the name ScalarDeletingDestructor
 // (the three declarations below are undefined externals), which is what the
 // canary requires.
 
 struct TtrcHeightFieldShapeBase
 {
     TtrcHeightFieldShapeBase();
-    virtual void FUN_00d26870();
+    virtual void ScalarDeletingDestructor();
     char pad[0x0c];  // the vptr plus padding: this base is 0x10 bytes
 };
 
@@ -550,14 +552,15 @@ struct TtrcHeightFieldShape
 {
     TtrcHeightFieldShape();
 // @fnv 0x00d26870
-    virtual void FUN_00d26870();
+// src: EXE 0x00d26870
+    virtual void ScalarDeletingDestructor();
 };
 
 struct TtrcHeightFieldCollection : public TtrcHeightFieldShapeBase, public TtrcHeightFieldShape
 {
     TtrcHeightFieldCollection();
     virtual void key_fn();  // key function - defined, so the vftable is emitted
-    void FUN_00d26870();    // the shared override - declared only
+    void ScalarDeletingDestructor();    // the shared override - declared only
 };
 
 TtrcHeightFieldCollection::TtrcHeightFieldCollection()

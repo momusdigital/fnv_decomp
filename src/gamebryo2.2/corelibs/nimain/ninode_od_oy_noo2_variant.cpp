@@ -16,7 +16,7 @@
 #pragma optimize("", off)
 #pragma optimize("", on)
 
-namespace s005468d0 {
+namespace BSMultiBoundNode_SetCullingMode_Class {
 
 struct Owner
 {

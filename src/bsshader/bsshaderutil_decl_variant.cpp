@@ -19,7 +19,7 @@ public:
     NiNodeHolder_bsshaderutil_decl_variant(NiRefObject* p);
     ~NiNodeHolder_bsshaderutil_decl_variant();
     operator NiNode*() const;
-    void FUN_0066b0d0(CleanupObject* object);
+    void Reset_Class_0066b0d0(CleanupObject* object);
     CleanupObject* Modelloader_GetReferencedThis();
 };
 #pragma optimize("", off)
@@ -35,14 +35,14 @@ template <class T> inline NiPointer<T>::operator T*() const
 extern NiPointer<NiRefObject> g_spCurrentAccumulator;
 void BSShaderManager_SetCurrentAccumulator(BSShaderAccumulatorView* accumulator);
 
-extern __declspec(thread) int DAT_012722bc;
+extern __declspec(thread) int g_threadIndex;
 struct AccumulatorContext
 {
     int unk00, unk04;
     NiRefObject* object;
     void NiTexturingProperty_Map_SetTexture(NiRefObject*);
 };
-extern AccumulatorContext* DAT_011f4748;
+extern AccumulatorContext* ms_pRenderer_011f4748;
 inline NiNodeHolder_bsshaderutil_decl_variant::NiNodeHolder_bsshaderutil_decl_variant(NiRefObject* p) : value(p)
 {
     if (value)
@@ -50,18 +50,18 @@ inline NiNodeHolder_bsshaderutil_decl_variant::NiNodeHolder_bsshaderutil_decl_va
 }
 void BSShaderManager_SetAccumulator(NiRefObject*);
 // @fnv 0x00b6bee0
-// src: COMMUNITY 0x00b6bee0
+// src: XBOX_RETAIL_PDB 0x00b6bee0
 // pdb: BSShaderUtil::AccumulateScene | BSShaderUtil.obj | retail, upstream name already matches, high
 // pdb params: apCamera, apScene, aCuller
 // pdb locals: prenderer, spaccum
 void BSShaderUtil_AccumulateScene(void* apCamera, void* apScene, BSShaderAccumulatorView* aCuller)
 {
-    if (DAT_011f4748 && apCamera && apScene)
+    if (ms_pRenderer_011f4748 && apCamera && apScene)
     {
-        if (!DAT_012722bc)
+        if (!g_threadIndex)
         {
-            NiNodeHolder_bsshaderutil_decl_variant guard(DAT_011f4748->object);
-            DAT_011f4748->NiTexturingProperty_Map_SetTexture(aCuller->texture);
+            NiNodeHolder_bsshaderutil_decl_variant guard(ms_pRenderer_011f4748->object);
+            ms_pRenderer_011f4748->NiTexturingProperty_Map_SetTexture(aCuller->texture);
         }
         BSShaderManager_SetAccumulator(aCuller->texture);
         aCuller->vfn_48(apCamera, apScene, 0);

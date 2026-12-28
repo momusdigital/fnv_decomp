@@ -14,11 +14,11 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 // src/fallout/ai/combat/missileprojectile.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/missileprojectile.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern int DAT_011c6278;
+extern int g_pPinnedLimbNodeName;
 int __cdecl FixedStrings_QPinnedLimb();
-extern char const* const g_01268310_arg1;
-extern "C" void __cdecl FUN_00c89640(void*);
-extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
+extern char const* const g_kShaderPropertyRTTI_arg1;
+extern "C" void __cdecl DestroyConstraint_Class(void*);
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
 extern "C" void __cdecl _delete(void*, unsigned int);
 struct TlsBlock_t
 {
@@ -252,14 +252,14 @@ class SpawnedObject_t : public ChainA_t
         g_ctrD += 1;
     }
 };
-struct FUN_00cbdd60_cls
+struct CreateClone_Class
 {
     int unk00;
     int unk04;
     void bhkConstraint_CopyMembers(SpawnedObject_t* pDest, unsigned int arCloneData);
     SpawnedObject_t* bhkHingeConstraint_CreateClone(unsigned int arCloneData);
 };
-struct S_cbde40_Tls
+struct bhkHingeConstraint_Tls
 {
     int unk000;
     int unk004;
@@ -436,53 +436,53 @@ struct S_cbde40_Tls
     int unk2B0;
     int unk2B4;
 };
-extern __declspec(thread) S_cbde40_Tls g_tls_cbde40;
-struct S_cbde40_Guard
+extern __declspec(thread) bhkHingeConstraint_Tls CreateCinfo;
+struct bhkHingeConstraint_Guard
 {
     int saved;
-    S_cbde40_Guard()
+    bhkHingeConstraint_Guard()
     {
-        saved = g_tls_cbde40.unk2B4;
-        g_tls_cbde40.unk2B4 = 0x10;
+        saved = CreateCinfo.unk2B4;
+        CreateCinfo.unk2B4 = 0x10;
     }
-    ~S_cbde40_Guard()
+    ~bhkHingeConstraint_Guard()
     {
-        g_tls_cbde40.unk2B4 = saved;
+        CreateCinfo.unk2B4 = saved;
     }
 };
-struct S_cbde40_Pool
+struct MemoryManager_Pool
 {
     void* Game_DoHeapAlloc(unsigned int n);
 };
-extern S_cbde40_Pool DAT_011f6238;
-extern int DAT_0108ff98;
-struct S_cbde40_Base
+extern MemoryManager_Pool g_memoryManager_011f6238_2;
+extern int hkHingeConstraintCinfo_vtable;
+struct bhkHingeConstraint_Base
 {
     int unk00;
 };
-struct S_cbde40_Obj
+struct bhkHingeConstraint_View
 {
     int* unk00;
-    S_cbde40_Base base;
+    bhkHingeConstraint_Base base;
     int unk08;
     int unk0c;
     int unk10;
     static void* operator new(unsigned int n)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(n);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(n);
     }
 };
-struct S_cbde40
+struct bhkConstraint_View
 {
     int unk00;
     int unk04;
     int unk08;
-    S_cbde40_Base* unk0c;
-    void CopyFromSource(S_cbde40_Obj* arInfo);
-    S_cbde40_Base* bhkHingeConstraint_CreateCinfo(bool* arCreated);
+    bhkHingeConstraint_Base* unk0c;
+    void CopyFromSource(bhkHingeConstraint_View* arInfo);
+    bhkHingeConstraint_Base* bhkHingeConstraint_CreateCinfo(bool* arCreated);
 };
 
-namespace fnv_009b90b0 {
+namespace fnv_ProcessImpale {
 struct Obj;
 struct Big;
 struct V9;
@@ -492,13 +492,13 @@ struct V
     float x;
     float y;
     float z;
-    V* FUN_006815c0();
+    V* GetItem_Class_006815c0();
     V* ApplyScaled(V* out, float f);
     V* SubtractIntoVector(V* out, const V* a);
     void Unitize_004a0c10();
-    void FUN_0043d410(float x, int y, int z);
-    V* FUN_00439e90(V* out, V* a);
-    void normalize3_0062aea0();
+    void UpdateObjectLighting_Class(float x, int y, int z);
+    V* ProjectileLaunched_00439e90(V* out, V* a);
+    void hkVector4_normalize3();
 };
 
 struct V5
@@ -508,15 +508,15 @@ struct V5
     float c;
     float d;
     float e;
-    V5* FUN_006815c0();
-    void normalize3_0062aea0();
+    V5* GetItem_Class_006815c0();
+    void hkVector4_normalize3();
 };
 
 struct V6
 {
     V5 q;
     float f;
-    V6* FUN_006815c0();
+    V6* GetItem_Class_006815c0();
 };
 
 struct V9
@@ -530,10 +530,10 @@ struct V9
     float m20;
     float m21;
     float m22;
-    V9* FUN_006815c0();
-    void FUN_004a0c90(float fAngle);
-    void FUN_00524ac0(float fAngle);
-    V9* FUN_0043f8d0(V9* out, V9* b);
+    V9* GetItem_Class_006815c0();
+    void NiMatrix3_MakeZRotation(float fAngle);
+    void NiMatrix3_MakeXRotation(float fAngle);
+    V9* Multiply_0043f8d0(V9* out, V9* b);
     void NiMatrix3_GetCol(int uiCol, V* col);
 };
 
@@ -544,8 +544,8 @@ struct Xform
     float scale;
     void NiTransform_NiTransform();
     void InvertTransform(Xform* out);
-    Xform* FUN_0062c250(Xform* out, Xform* b);
-    V* ComputeValue_00524c40(V* out, V* b);
+    Xform* Multiply_0062c250(Xform* out, Xform* b);
+    V* position_00524c40(V* out, V* b);
 };
 
 
@@ -578,8 +578,8 @@ struct Item
 
 struct Arr
 {
-    unsigned int FUN_0044ddc0();
-    Item** FUN_00877a30(unsigned int i);
+    unsigned int GetFlags_0044ddc0_2();
+    Item** NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int i);
 };
 
 struct Rec
@@ -609,12 +609,12 @@ struct Rec
     int unk58;
     int unk5C;
     int unk60;
-    void hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(Rec* r);
+    void hkpWorldRayCastOutput_hkpWorldRayCastOutput(Rec* r);
 };
 
 struct List
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
     Rec* GetEntryAt(int i);
 };
 
@@ -671,7 +671,7 @@ struct Big
     int unkAC;
     int unkB0;
     int unkB4;
-    void FUN_004a3c20();
+    void bhkPickData();
     void bhkPickData_SetFrom(const V* v);
     void bhkPickData_SetLength(V* arLength);
     void bhkPickData_SetAllCollector(struct Res* r);
@@ -704,6 +704,7 @@ struct Path
 
 struct PathRef
 {
+    static void operator delete(void* memory, unsigned int size);
     int unk00;
     int unk04;
     int unk08;
@@ -721,7 +722,7 @@ struct Name
 {
     char buf[64];
     Name(int a);
-    Obj* FUN_006815c0();
+    Obj* GetItem_Class_006815c0();
 };
 
 struct Color
@@ -730,13 +731,13 @@ struct Color
     float g;
     float b;
     float a;
-    void FUN_00414430(float r, float g, float b, float a);
+    void Floats__4_Class(float r, float g, float b, float a);
 };
 
 struct Handle
 {
     int val;
-    void FUN_008c71b0(int a);
+    void ConstructChangeFlags_Class(int a);
     void CFilter_SetLayer(int a);
     void CFilter_SetGroup(int a);
 };
@@ -750,9 +751,9 @@ struct HandleSrc
 struct Sub
 {
     int unk00;
-    bool FUN_008256d0();
-    Obj** FUN_006815c0();
-    Obj* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    Obj** GetItem_Class_006815c0();
+    Obj* BSstrcat_00726070();
 };
 
 struct Obj
@@ -933,19 +934,19 @@ struct Obj
     virtual void v173();
     virtual void v174();
     virtual float vf2bc(int a);
-    Obj** FUN_006815c0();
-    Obj* FUN_0042e8c0();
+    Obj** GetItem_Class_006815c0();
+    Obj* GetDismemberedLimbs_0042e8c0();
     float NiAVObject_GetWorldScale();
-    Obj* FUN_00a5d2c0(Ctrl* c);
+    Obj* NiObject_Clone(Ctrl* c);
     void RemoveLimb(int a);
-    void FUN_00450f90(int a);
+    void NiAVObject_SetAppCulled(int a);
     void NiAVObject_SetScale(float f);
-    unsigned int FUN_0043b480();
-    Obj* FUN_0043b4a0(unsigned int i);
+    unsigned int GetArrayCount();
+    Obj* NiNode_GetAt(unsigned int i);
     void NiAVObject_Update(NiPoint3* v);
     Obj* TESObjectCELL_GetbhkWorld();
     void NiAVObject_SetTranslate(void* a);
-    void SetRotate_0043fa80(void* a);
+    void NiPointer_NiGeometryData_Destruct(void* a);
     int NiNode_GetAtChecked(int i);
     Xform* NiAVObject_GetWorldRotate();
     void AssignFixedString(int a);
@@ -956,7 +957,7 @@ struct Obj
     void bhkRigidBody_AddActCon(PathRef* apActCon);
     void UpdateMatchingNodes(Obj* apWorld);
     HandleSrc* bhkCharacterController_GetCollisionFilter(int* out);
-    HandleSrc* FUN_00931ed0(int* out);
+    HandleSrc* MobileObject_DeleteCurrentProcess(int* out);
     int CFilter_GetLayer();
     Obj* bhkWorldObject_GetCollisionFilter(int* out);
     int bhkRigidBody_GetMotionType();
@@ -991,23 +992,23 @@ struct Holder
 
 struct Glob
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
     bool BGSSaveLoadGame_GetSaveGameLoading();
-    void FUN_00458e20(int a, float f);
+    void AddTempDebugObject(int a, float f);
     V* GetNegatedVector(V* out);
     Obj* BGSSaveFormBuffer_GetForm();
     void SetValue(int apProjectile);
 };
 
-extern Glob DAT_011ce1e8;
-extern Glob* DAT_011ddf38;
-extern int DAT_01196d6c[];
-extern int DAT_011f426c;
-extern int DAT_011a9448;
-extern Glob DAT_011a9478;
-extern Glob DAT_011f210c;
-extern Glob* DAT_011dea10;
-extern Glob DAT_011f2250;
+extern Glob fCombatMissileImpaleDepth;
+extern Glob* g_BGSSaveLoadGame_011ddf38;
+extern int g_apcNamesC7[];
+extern int ZERO_011f426c;
+extern int IDENTITY_011a9448_2;
+extern Glob xg_11a9478_011a9478;
+extern Glob fProjectileDebugDuration_011f210c;
+extern Glob* g_TES_011dea10;
+extern Glob actorVats_011f2250;
 
 bool Animation_FindSkinnedNode(Obj* a);
 void BipedAnim_AttachToSkeleton(Obj* apSkeleton, Obj* apSkin, Obj* apParentNode, int abShowWarnings);
@@ -1019,7 +1020,7 @@ void bhkWorld_EnableCollision(Obj* apObject, int abEnable, int abRecurse, int ab
 bool Projectile_PickSceneGraph(Big* apPickData, Obj* apObject, int abIgnoreHead, int abSort);
 int GetAVObjectForCollidable(int aphkCol);
 Obj* FindFirstCollisionObject(Obj* ap3D);
-void FUN_00553fc0(V5* arhkV, V* arNiP);
+void NI2HKNS(V5* arhkV, V* arNiP);
 void NI2HK(void* arhkTran, V* arNiTran);
 int bhkCollisionFilter_GetNewSystemGroup();
 int MakeLine(V* aStart, Color* aStartColor, V* aEnd, Color* aEndColor, int abWithNoLightingProp);
@@ -1031,23 +1032,23 @@ void TESHavokUtilities_AddVelocity(Obj* a, V* b, int c);
 
 struct VRes
 {
-    void ProcessAndReturnValue_0053d280();
+    void Divide_0053d280_2();
 };
 
-}  // namespace fnv_009b90b0
+}  // namespace fnv_ProcessImpale
 
 // @fnv 0x009b90b0
-// src: XBOX_PDB 0x009b90b0
+// src: XBOX_RETAIL_PDB 0x009b90b0
 // pdb: MissileProjectile::ProcessImpale | MissileProjectile.obj | retail, upstream name already matches, high
 // pdb locals: bloading, pimpact, p3d, pactor, blimbExploded, pextraLimbs, ptarget3D, ui, pcloneLimbObj, phw, UpdateData, updateData, pdismemberedNode, plimbNodeName, pdismemberedLimb, f3dScale, cloneProcess, bCanPinLimbToWall, n, pobj, projectileWorld, rotMult, rot, pconstrainedObject ...
 void MissileProjectile::ProcessImpale()
 {
-    using namespace fnv_009b90b0;
-    using fnv_009b90b0::Obj;
-    using fnv_009b90b0::V;
-    using fnv_009b90b0::Path;
-    static float s_offset = *DAT_011ce1e8.Setting_Float_00403e20();
-    bool noMove = DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading();
+    using namespace fnv_ProcessImpale;
+    using fnv_ProcessImpale::Obj;
+    using fnv_ProcessImpale::V;
+    using fnv_ProcessImpale::Path;
+    static float s_offset = *fCombatMissileImpaleDepth.Float_00403e20();
+    bool noMove = g_BGSSaveLoadGame_011ddf38->BGSSaveLoadGame_GetSaveGameLoading();
     if (!kImpacts.IsEmpty())
     {
         Obj* p24 = ((Obj*)GetNiNode());
@@ -1065,18 +1066,18 @@ void MissileProjectile::ProcessImpale()
             Obj* p34 = owner->unk00;
             if (reinterpret_cast<Actor*>(p34)->GetDismembered(owner->unk24))
             {
-                Holder* p38 = (Holder*)reinterpret_cast<Obj*>(reinterpret_cast<Actor*>(p34)->BSFile_GetDevice())->FUN_0042e8c0();
+                Holder* p38 = (Holder*)reinterpret_cast<Obj*>(reinterpret_cast<Actor*>(p34)->BSFile_GetDevice())->GetDismemberedLimbs_0042e8c0();
                 bool found = false;
-                for (unsigned int i = 0; i < p38->unk20.FUN_0044ddc0(); i++)
+                for (unsigned int i = 0; i < p38->unk20.GetFlags_0044ddc0_2(); i++)
                 {
-                    if ((*p38->unk20.FUN_00877a30(i))->unk00 == (char)owner->unk24 &&
-                        (*p38->unk20.FUN_00877a30(i))->unk01)
+                    if ((*p38->unk20.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i))->unk00 == (char)owner->unk24 &&
+                        (*p38->unk20.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i))->unk01)
                         found = true;
                 }
                 Obj* p48 = owner->unk00 ? owner->unk00->vf1d0() : 0;
                 if (p48 && !found)
                 {
-                    int p4c = DAT_01196d6c[owner->unk24];
+                    int p4c = g_apcNamesC7[owner->unk24];
                     Obj* p60 = p48 ? p48->vf9c(Str(p4c)) : 0;
                     float f64 = p60->NiAVObject_GetWorldScale();
                     if (p60 == 0)
@@ -1087,55 +1088,55 @@ void MissileProjectile::ProcessImpale()
                     {
                         Ctrl ctrl(1.0f);
                         ctrl.SetScale(1.0f);
-                        Obj* p84 = p60->FUN_00a5d2c0(&ctrl);
+                        Obj* p84 = p60->NiObject_Clone(&ctrl);
                         p34->RemoveLimb(owner->unk24);
                         p60 = p84;
-                        p60->FUN_00450f90(0);
+                        p60->NiAVObject_SetAppCulled(0);
                         p60->NiAVObject_SetScale(f64);
                         Obj* p88 = p60->vfc();
                         if (p88)
                         {
-                            for (unsigned int j = 0; j < p88->FUN_0043b480(); j++)
+                            for (unsigned int j = 0; j < p88->GetArrayCount(); j++)
                             {
-                                Obj* p90 = p88->FUN_0043b4a0(j);
+                                Obj* p90 = p88->NiNode_GetAt(j);
                                 if (p90 && Animation_FindSkinnedNode(p90))
                                     BipedAnim_AttachToSkeleton(p88, p90, p88, 0);
                             }
                         }
                         V v9c;
-                        v9c.FUN_0043d410(0.0f, 0, 0);
+                        v9c.UpdateObjectLighting_Class(0.0f, 0, 0);
                         p60->NiAVObject_Update((NiPoint3*)&v9c);
                         Obj* pa0 = ((Obj*)GetParentCell())->TESObjectCELL_GetbhkWorld();
                         if (pa0)
                             pa0->vfd0(p60, 1, 0, 0, 1);
-                        p60->NiAVObject_SetTranslate(&DAT_011f426c);
-                        p60->SetRotate_0043fa80(&DAT_011a9448);
+                        p60->NiAVObject_SetTranslate(&ZERO_011f426c);
+                        p60->NiPointer_NiGeometryData_Destruct(&IDENTITY_011a9448_2);
                         if (p88 && p88->NiNode_GetAtChecked(0))
                         {
-                            Xform xd4 = *p88->FUN_0043b4a0(0)->NiAVObject_GetWorldRotate();
+                            Xform xd4 = *p88->NiNode_GetAt(0)->NiAVObject_GetWorldRotate();
                             if (!noMove)
                                 SetLocationOnReference(*(NiPoint3*)&owner->unk04);
-                            FUN_009bf470(0, 0);
+                            Sync3DWithReference(0, 0);
                             V ve0;
-                            ve0.FUN_0043d410(0.0f, 0, 0);
+                            ve0.UpdateObjectLighting_Class(0.0f, 0, 0);
                             p28->vfb8((V*)&ve0);
                             Xform x114 = *p28->NiAVObject_GetWorldRotate();
                             Xform x148;
                             x148.NiTransform_NiTransform();
                             x114.InvertTransform(&x148);
                             Xform x17c;
-                            xd4 = *x148.FUN_0062c250(&x17c, &xd4);
+                            xd4 = *x148.Multiply_0062c250(&x17c, &xd4);
                             xd4.pos.y -= s_offset;
-                            p88->FUN_0043b4a0(0)->NiAVObject_SetTranslate(&xd4.pos);
-                            p88->FUN_0043b4a0(0)->SetRotate_0043fa80(&xd4);
-                            p88->FUN_0043b4a0(0)->NiAVObject_SetScale(xd4.scale);
+                            p88->NiNode_GetAt(0)->NiAVObject_SetTranslate(&xd4.pos);
+                            p88->NiNode_GetAt(0)->NiPointer_NiGeometryData_Destruct(&xd4);
+                            p88->NiNode_GetAt(0)->NiAVObject_SetScale(xd4.scale);
                         }
                         p28->vfdc(p60, 1);
-                        p60->AssignFixedString(fnv_009b90b0::FixedStrings_QPinnedLimb());
+                        p60->AssignFixedString(fnv_ProcessImpale::FixedStrings_QPinnedLimb());
                         bhkWorld_UpdatePosition(p60, 1, 1);
                         bhkWorld_SetMotion(p60, 4, 1, 1, 1);
                         V v188;
-                        v188.FUN_0043d410(0.0f, 0, 0);
+                        v188.UpdateObjectLighting_Class(0.0f, 0, 0);
                         p28->NiAVObject_Update((NiPoint3*)&v188);
                         bool blocked = false;
                         if (p60)
@@ -1143,20 +1144,20 @@ void MissileProjectile::ProcessImpale()
                             int p190 = 0;
                             Obj* p194 = ((Obj*)GetParentCell())->TESObjectCELL_GetbhkWorld();
                             Big big;
-                            big.FUN_004a3c20();
+                            big.bhkPickData();
                             V v25c;
-                            v25c.FUN_006815c0();
+                            v25c.GetItem_Class_006815c0();
                             V v268;
-                            v268.FUN_006815c0();
+                            v268.GetItem_Class_006815c0();
                             v25c = *((V*)static_cast<const MobileObject*>(this)->GetPos());
                             V9 m28c;
-                            m28c.FUN_006815c0();
-                            m28c.FUN_004a0c90(GetCurrentTargetDistance(false));
+                            m28c.GetItem_Class_006815c0();
+                            m28c.NiMatrix3_MakeZRotation(GetCurrentTargetDistance(false));
                             V9 m2b0;
-                            m2b0.FUN_006815c0();
-                            m2b0.FUN_00524ac0(GetLooking());
+                            m2b0.GetItem_Class_006815c0();
+                            m2b0.NiMatrix3_MakeXRotation(GetLooking());
                             V9 m2d4;
-                            m28c = *m28c.FUN_0043f8d0(&m2d4, &m2b0);
+                            m28c = *m28c.Multiply_0043f8d0(&m2d4, &m2b0);
                             m28c.NiMatrix3_GetCol(1, &v268);
                             v268.Unitize_004a0c10();
                             V t2e0;
@@ -1168,7 +1169,7 @@ void MissileProjectile::ProcessImpale()
                                 Res res;
                                 big.bhkPickData_SetAllCollector(&res);
                                 bool ok = Projectile_PickSceneGraph(&big, p60, 0, 1);
-                                if (ok && big.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->FUN_00726070() > 0)
+                                if (ok && big.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->BSstrcat_00726070() > 0)
                                     p190 = GetAVObjectForCollidable(big.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(0)->unk50);
                             }
                             if (p190)
@@ -1184,23 +1185,23 @@ void MissileProjectile::ProcessImpale()
                                     path.hkConstraintCinfo_SetEntities(p63c, p630);
                                     Name n690(p63c->Bipedanim_GetReferenceFlagsOrZero()->hkpRigidBody_getTransform());
                                     Name n6d0(p630->Bipedanim_GetReferenceFlagsOrZero()->hkpRigidBody_getTransform());
-                                    n690.FUN_006815c0()->hkRotation_renormalize();
-                                    n6d0.FUN_006815c0()->hkRotation_renormalize();
+                                    n690.GetItem_Class_006815c0()->hkRotation_renormalize();
+                                    n6d0.GetItem_Class_006815c0()->hkRotation_renormalize();
                                     V v6dc;
-                                    v6dc.FUN_006815c0();
+                                    v6dc.GetItem_Class_006815c0();
                                     ((Obj*)GetNiNode())->NiAVObject_GetWorldRotate()->rot.NiMatrix3_GetCol(1, &v6dc);
                                     V5 v6f0;
-                                    v6f0.FUN_006815c0();
-                                    FUN_00553fc0(&v6f0, &v6dc);
-                                    v6f0.normalize3_0062aea0();
+                                    v6f0.GetItem_Class_006815c0();
+                                    NI2HKNS(&v6f0, &v6dc);
+                                    v6f0.hkVector4_normalize3();
                                     Xform x724 = *((Obj*)GetNiNode())->NiAVObject_GetWorldRotate();
                                     V v730;
                                     V v73c;
                                     V v748;
-                                    DAT_011a9478.GetNegatedVector(&v73c)->ApplyScaled(&v730, s_offset);
-                                    x724.ComputeValue_00524c40(&v748, &v730);
+                                    xg_11a9478_011a9478.GetNegatedVector(&v73c)->ApplyScaled(&v730, s_offset);
+                                    x724.position_00524c40(&v748, &v730);
                                     V6 v760;
-                                    v760.FUN_006815c0();
+                                    v760.GetItem_Class_006815c0();
                                     NI2HK(&v760, &v748);
                                     path.hkHingeConstraintCinfo_SetInWorldSpace(&n690, &n6d0, &v760.q, &v6f0);
                                     PathRef* ref = new PathRef(&path);
@@ -1208,24 +1209,24 @@ void MissileProjectile::ProcessImpale()
                                     p63c->UpdateMatchingNodes(((Obj*)GetParentCell())->TESObjectCELL_GetbhkWorld());
                                     Obj* p774 = ((Obj*)GetParentCell())->TESObjectCELL_GetbhkWorld();
                                     Big big2;
-                                    big2.FUN_004a3c20();
+                                    big2.bhkPickData();
                                     V v83c;
-                                    v83c.FUN_006815c0();
+                                    v83c.GetItem_Class_006815c0();
                                     V v848;
-                                    v848.FUN_006815c0();
+                                    v848.GetItem_Class_006815c0();
                                     v83c = *((V*)static_cast<const MobileObject*>(this)->GetPos());
                                     V9 m86c;
-                                    m86c.FUN_006815c0();
-                                    m86c.FUN_004a0c90(GetCurrentTargetDistance(false));
+                                    m86c.GetItem_Class_006815c0();
+                                    m86c.NiMatrix3_MakeZRotation(GetCurrentTargetDistance(false));
                                     V9 m890;
-                                    m890.FUN_006815c0();
-                                    m890.FUN_00524ac0(GetLooking());
+                                    m890.GetItem_Class_006815c0();
+                                    m890.NiMatrix3_MakeXRotation(GetLooking());
                                     V9 m8b4;
-                                    m86c = *m86c.FUN_0043f8d0(&m8b4, &m890);
+                                    m86c = *m86c.Multiply_0043f8d0(&m8b4, &m890);
                                     m86c.NiMatrix3_GetCol(1, &v848);
                                     v848.Unitize_004a0c10();
                                     Handle h;
-                                    h.FUN_008c71b0(0);
+                                    h.ConstructChangeFlags_Class(0);
                                     int t8bc;
                                     if (((Obj*)GetPhysicsCharacterController()))
                                     {
@@ -1237,7 +1238,7 @@ void MissileProjectile::ProcessImpale()
                                         Obj* p8c0;
                                         int t8c4;
                                         if (((Obj*)Projectile_GetShooter()) && (p8c0 = ((Obj*)Projectile_GetShooter()), p8c0->vf100()))
-                                            h.CFilter_SetGroup(((Obj*)Projectile_GetShooter())->FUN_00931ed0(&t8c4)->CFilter_GetGroup());
+                                            h.CFilter_SetGroup(((Obj*)Projectile_GetShooter())->MobileObject_DeleteCurrentProcess(&t8c4)->CFilter_GetGroup());
                                         else
                                             h.CFilter_SetGroup(bhkCollisionFilter_GetNewSystemGroup());
                                     }
@@ -1253,16 +1254,16 @@ void MissileProjectile::ProcessImpale()
                                     if (0)
                                     {
                                         Color c;
-                                        c.FUN_00414430(1.0f, 0.5f, 0.5f, 1.0f);
+                                        c.Floats__4_Class(1.0f, 0.5f, 0.5f, 1.0f);
                                         V tc20;
-                                        int c24 = MakeLine(&v83c, &c, v83c.FUN_00439e90(&tc20, &v8e0), &c, 1);
-                                        DAT_011dea10->FUN_00458e20(c24, *DAT_011f210c.Setting_Float_00403e20());
+                                        int c24 = MakeLine(&v83c, &c, v83c.ProjectileLaunched_00439e90(&tc20, &v8e0), &c, 1);
+                                        g_TES_011dea10->AddTempDebugObject(c24, *fProjectileDebugDuration_011f210c.Float_00403e20());
                                     }
-                                    for (int k = 0; !blocked && k < big2.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->FUN_00726070();
+                                    for (int k = 0; !blocked && k < big2.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->BSstrcat_00726070();
                                          k++)
                                     {
                                         Rec rec;
-                                        rec.hkpWorldRayCastOutput_hkpWorldRayCastOutput_00696c30(big2.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(k));
+                                        rec.hkpWorldRayCastOutput_hkpWorldRayCastOutput(big2.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->GetEntryAt(k));
                                         int pc94 = GetAVObjectForCollidable(rec.unk50);
                                         Obj* pc98 = bhkEntity_Getbhk(hkpGetRigidBody(rec.unk50));
                                         Obj* pc9c = TESObjectREFR_FindReferenceFor3D(pc94);
@@ -1287,7 +1288,7 @@ void MissileProjectile::ProcessImpale()
                         if (blocked)
                         {
                             if (MiddleHighProcess_GetCurrentFurniture())
-                                FUN_008126e0(0);
+                                SetWhich(0);
                             bhkWorld_UpdatePosition(p60, 1, 1);
                             bhkWorld_SetMotion(p60, 4, 1, 1, 1);
                             if (((Obj*)GetPhysicsCharacterController()))
@@ -1298,11 +1299,11 @@ void MissileProjectile::ProcessImpale()
                                 {
                                     SetLocationOnReference(*(NiPoint3*)&owner->unk04);
                                     V5 vcc0;
-                                    vcc0.FUN_006815c0();
+                                    vcc0.GetItem_Class_006815c0();
                                     NI2HK(&vcc0, &owner->unk04);
                                     ((Obj*)GetPhysicsCharacterController())->bhkCharacterController_SetPosition(&vcc0);
                                 }
-                                FUN_009bf470(0, 0);
+                                Sync3DWithReference(0, 0);
                             }
                             if (!noMove)
                                 byte90 = 0;
@@ -1311,12 +1312,12 @@ void MissileProjectile::ProcessImpale()
                         {
                             if (!noMove)
                                 SetLocationOnReference(*(NiPoint3*)&owner->unk04);
-                            FUN_009bf470(0, 0);
+                            Sync3DWithReference(0, 0);
                             Projectile_SetFlag(4, 1);
                             Unk_A9();
                             bhkWorld_UpdatePosition(p60, 1, 1);
                             int tcc4;
-                            bhkWorld_SetGroup(p28, p34->FUN_00931ed0(&tcc4)->CFilter_GetGroup(), 1, 1);
+                            bhkWorld_SetGroup(p28, p34->MobileObject_DeleteCurrentProcess(&tcc4)->CFilter_GetGroup(), 1, 1);
                             bhkWorld_SetMotion(p28, 1, 1, 1, 1);
                             bhkWorld_EnableCollision(p28, 1, 1, 0);
                             V vcd0;
@@ -1324,11 +1325,11 @@ void MissileProjectile::ProcessImpale()
                                 V vcdc;
                                 V vce8;
                                 ((VRes*)((V*)Projectile_GetMovementDirection((NiPoint3*)&vce8))->ApplyScaled(&vcdc, Projectile_GetSpeed((NiPoint3*)&vcd0, 2.0f)))
-                                    ->ProcessAndReturnValue_0053d280();
+                                    ->Divide_0053d280_2();
                             }
                             TESHavokUtilities_AddVelocity(p28, &vcd0, 1);
-                            if (DAT_011f2250.BGSSaveFormBuffer_GetForm() == (Obj*)this)
-                                DAT_011f2250.SetValue(0);
+                            if (actorVats_011f2250.BGSSaveFormBuffer_GetForm() == (Obj*)this)
+                                actorVats_011f2250.SetValue(0);
                         }
                     }
                     return;

@@ -7,6 +7,7 @@ extern MemoryManager g_memoryManager;
 
 // Frees each of the 8 stored string pointers via g_memoryManager.Deallocate and clears the slots.
 // @fnv 0x00af3680
+// src: XBOX_RETAIL_PDB 0x00af3680
 // pdb: BSSystemUtilitiesStrings::Destroy | BSSystemUtilitiesStrings.obj | retail, upstream name already matches, high
 // pdb locals: i
 void BSSystemUtilitiesStrings::Destroy()
@@ -23,6 +24,7 @@ void BSSystemUtilitiesStrings::Destroy()
 }
 
 // @fnv 0x00af3660
+// src: XBOX_DEBUG_PDB 0x00af3660
 // pdb: BSSystemUtilitiesStrings::Initialize | BSSystemUtilitiesStrings.obj | debug, object-file gap fill, medium
 void BSSystemUtilitiesStrings::CallVTableMethod()
 {
@@ -33,7 +35,7 @@ void BSSystemUtilitiesStrings::CallVTableMethod()
 // pdb: BSSystemUtilitiesStrings::`scalar deleting destructor' | BSSystemUtilitiesStrings.obj | debug, object-file run extension, low
 void* BSSystemUtilitiesStrings::DestroyIfFlagged(unsigned int flags)
 {
-    SetVirtualTable_00af35c0();
+    BSSystemUtilitiesStrings_Destruct();
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;

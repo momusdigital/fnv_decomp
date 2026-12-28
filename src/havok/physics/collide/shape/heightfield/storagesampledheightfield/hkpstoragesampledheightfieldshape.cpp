@@ -21,29 +21,30 @@ int __stdcall hkpCompressedSampledHeightFieldShape_calcSizeForSpu(int unused, in
 }
 
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010cfb34;
+extern int hkpStorageSampledHeightFieldShape_vtable;
 
-struct FUN_00d496d0
+struct hkBaseObject_View
 {
     int vtbl;
-    void SetVirtualTable_00d24660();
-    ~FUN_00d496d0();
+    void DestroyBaseObject();
+    ~hkBaseObject_View();
 };
 
 // @fnv 0x00d496d0
-FUN_00d496d0::~FUN_00d496d0()
+// src: GUESS 0x00d496d0 (confidence: high)
+hkBaseObject_View::~hkBaseObject_View()
 {
-    *(void**)this = &DAT_010cfb34;
+    *(void**)this = &hkpStorageSampledHeightFieldShape_vtable;
     if (*(char*)((char*)this + 0x70))
         Deallocate(*(void**)((char*)this + 0x60));
-    SetVirtualTable_00d24660();
+    DestroyBaseObject();
 }
 
 #pragma pack(push, 4)
-struct FUN_00d248a0
+struct ConstructSampledHeightFieldShape_Class
 {
-    FUN_00d248a0(int resolution, int mode);
-    virtual ~FUN_00d248a0();
+    ConstructSampledHeightFieldShape_Class(int resolution, int mode);
+    virtual ~ConstructSampledHeightFieldShape_Class();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     unsigned long m_ulUserData;
@@ -69,7 +70,7 @@ struct FUN_00d248a0
     __declspec(property(get=get_SetCenterPosition)) hkVector4 SetCenterPosition;
 };
 #pragma pack(pop)
-struct FUN_00d49700 : public FUN_00d248a0
+struct hkpStorageSampledHeightFieldShape_View : public ConstructSampledHeightFieldShape_Class
 {
     int* values;
     bool cleared;
@@ -79,12 +80,13 @@ struct FUN_00d49700 : public FUN_00d248a0
     int capacity;
     float scale;
     bool initialized;
-    FUN_00d49700(int resolution, int* source, float value);
-    virtual ~FUN_00d49700();
+    hkpStorageSampledHeightFieldShape_View(int resolution, int* source, float value);
+    virtual ~hkpStorageSampledHeightFieldShape_View();
 };
 // Initializes the base with resolution and mode 0, then stores the source pointer, capacity (zResolution - 1) and scale, clearing the flags.
 // @fnv 0x00d49700
-FUN_00d49700::FUN_00d49700(int resolution, int* source, float value) : FUN_00d248a0(resolution, 0)
+// src: GUESS 0x00d49700 (confidence: medium)
+hkpStorageSampledHeightFieldShape_View::hkpStorageSampledHeightFieldShape_View(int resolution, int* source, float value) : ConstructSampledHeightFieldShape_Class(resolution, 0)
 {
     const int& zResolution = m_zResolution;
     cleared = false;
@@ -114,34 +116,34 @@ extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 extern "C" void _mm_store_ss(float*, LocalM128);
 extern "C" void _mm_store_ps(float*, LocalM128);
 
-struct HfVec_d49850
+struct hkpStorageSampledHeightFieldShape_HfVec
 {
     LocalM128 m_vComponents;
     __forceinline void set(float a, float b, float c, float d)
     {
         m_vComponents = _mm_setr_ps(a, b, c, d);
     }
-    __forceinline void setMul4(const HfVec_d49850& a, const HfVec_d49850& b)
+    __forceinline void setMul4(const hkpStorageSampledHeightFieldShape_HfVec& a, const hkpStorageSampledHeightFieldShape_HfVec& b)
     {
         m_vComponents = _mm_mul_ps(a.m_vComponents, b.m_vComponents);
     }
-    __forceinline void setAdd4(const HfVec_d49850& a, const HfVec_d49850& b)
+    __forceinline void setAdd4(const hkpStorageSampledHeightFieldShape_HfVec& a, const hkpStorageSampledHeightFieldShape_HfVec& b)
     {
         m_vComponents = _mm_add_ps(a.m_vComponents, b.m_vComponents);
     }
-    __forceinline void setSub4(const HfVec_d49850& a, const HfVec_d49850& b)
+    __forceinline void setSub4(const hkpStorageSampledHeightFieldShape_HfVec& a, const hkpStorageSampledHeightFieldShape_HfVec& b)
     {
         m_vComponents = _mm_sub_ps(a.m_vComponents, b.m_vComponents);
     }
-    __forceinline void mul4(const HfVec_d49850& a)
+    __forceinline void mul4(const hkpStorageSampledHeightFieldShape_HfVec& a)
     {
         m_vComponents = _mm_mul_ps(m_vComponents, a.m_vComponents);
     }
-    __forceinline void add4(const HfVec_d49850& a)
+    __forceinline void add4(const hkpStorageSampledHeightFieldShape_HfVec& a)
     {
         m_vComponents = _mm_add_ps(m_vComponents, a.m_vComponents);
     }
-    __forceinline float dot3(const HfVec_d49850& a) const
+    __forceinline float dot3(const hkpStorageSampledHeightFieldShape_HfVec& a) const
     {
         LocalM128 t = _mm_mul_ps(m_vComponents, a.m_vComponents);
         LocalM128 s = _mm_add_ss(_mm_shuffle_ps(t, t, 0xaa), _mm_add_ss(_mm_shuffle_ps(t, t, 0x55), t));
@@ -170,21 +172,21 @@ struct HfVec_d49850
     }
 };
 
-extern const HfVec_d49850 DAT_011b1bd0;
+extern const hkpStorageSampledHeightFieldShape_HfVec magicQuad;
 
-struct HfInput_d49850
+struct hkpStorageSampledHeightFieldShape_HfInput
 {
-    HfVec_d49850* m_kSpheres;
+    hkpStorageSampledHeightFieldShape_HfVec* m_kSpheres;
     int m_iSphereCount;
 };
-typedef hkBool HfBool_d49850;
+typedef hkBool hkpStorageSampledHeightFieldShape_HfBool;
 
-static inline const HfVec_d49850& HfQ_d49850(const hkVector4& v)
+static inline const hkpStorageSampledHeightFieldShape_HfVec& collideSpheres(const hkVector4& v)
 {
-    return reinterpret_cast<const HfVec_d49850&>(v);
+    return reinterpret_cast<const hkpStorageSampledHeightFieldShape_HfVec&>(v);
 }
 
-class HfShape_d49850 : public hkpSampledHeightFieldShape
+class hkpStorageSampledHeightFieldShape_HfShape : public hkpSampledHeightFieldShape
 {
   public:
     virtual void v01();
@@ -200,36 +202,36 @@ class HfShape_d49850 : public hkpSampledHeightFieldShape
     virtual void v11();
     virtual void v12();
     virtual float GetHeightAtGridPoint(int x, int z) const;
-    virtual HfBool_d49850 IsTriangleWindingFlipped() const;
+    virtual hkpStorageSampledHeightFieldShape_HfBool IsTriangleWindingFlipped() const;
 
-    void Collide(const HfInput_d49850& input, HfVec_d49850* outputArray) const;
+    void Collide(const hkpStorageSampledHeightFieldShape_HfInput& input, hkpStorageSampledHeightFieldShape_HfVec* outputArray) const;
 };
 
-static __forceinline void HfCollide_d49850(const HfShape_d49850& hf, const HfInput_d49850& input,
-                                           HfVec_d49850* outputArray)
+static __forceinline void hkpStorageSampledHeightFieldShape_collideSpheres(const hkpStorageSampledHeightFieldShape_HfShape& hf, const hkpStorageSampledHeightFieldShape_HfInput& input,
+                                           hkpStorageSampledHeightFieldShape_HfVec* outputArray)
 {
-    HfVec_d49850* sphere = input.m_kSpheres;
-    HfVec_d49850 defaultOut;
+    hkpStorageSampledHeightFieldShape_HfVec* sphere = input.m_kSpheres;
+    hkpStorageSampledHeightFieldShape_HfVec defaultOut;
     defaultOut.set(0.0f, 1.0f, 0.0f, 3.40282e+38f);
     for (int i = input.m_iSphereCount - 1; i >= 0; sphere++, outputArray++, i--)
     {
-        HfVec_d49850& output = *outputArray;
+        hkpStorageSampledHeightFieldShape_HfVec& output = *outputArray;
         output.m_vComponents = defaultOut.m_vComponents;
 
-        const HfVec_d49850& scale = HfQ_d49850(hf.m_floatToIntScale);
-        HfVec_d49850 sc;
+        const hkpStorageSampledHeightFieldShape_HfVec& scale = collideSpheres(hf.m_floatToIntScale);
+        hkpStorageSampledHeightFieldShape_HfVec sc;
         sc.m_vComponents = scale.m_vComponents;
-        const HfVec_d49850& pos = *sphere;
-        HfVec_d49850 localPos;
+        const hkpStorageSampledHeightFieldShape_HfVec& pos = *sphere;
+        hkpStorageSampledHeightFieldShape_HfVec localPos;
         localPos.setMul4(pos, sc);
         union
         {
-            HfVec_d49850 v;
+            hkpStorageSampledHeightFieldShape_HfVec v;
             unsigned int u[4];
         } fc;
-        fc.v.setAdd4(pos, HfQ_d49850(hf.m_floatToIntOffsetFloorCorrected));
+        fc.v.setAdd4(pos, collideSpheres(hf.m_floatToIntOffsetFloorCorrected));
         fc.v.mul4(sc);
-        fc.v.add4(DAT_011b1bd0);
+        fc.v.add4(magicQuad);
         struct
         {
             unsigned short a, b, c, d;
@@ -250,7 +252,7 @@ static __forceinline void HfCollide_d49850(const HfShape_d49850& hf, const HfInp
         float height;
         int cornerX;
         float cornerH;
-        HfBool_d49850 flip = hf.IsTriangleWindingFlipped();
+        hkpStorageSampledHeightFieldShape_HfBool flip = hf.IsTriangleWindingFlipped();
         if (flip.m_cBooleanValue)
         {
             float h00 = hf.GetHeightAtGridPoint(x, z);
@@ -303,7 +305,7 @@ static __forceinline void HfCollide_d49850(const HfShape_d49850& hf, const HfInp
         }
 
         output.setMul4(scale, output);
-        HfVec_d49850 normal;
+        hkpStorageSampledHeightFieldShape_HfVec normal;
         normal.m_vComponents = output.m_vComponents;
         normal.normalize3();
         _mm_store_ps(&output(0), normal.m_vComponents);
@@ -315,27 +317,28 @@ static __forceinline void HfCollide_d49850(const HfShape_d49850& hf, const HfInp
         }
         else
         {
-            HfVec_d49850 corner;
+            hkpStorageSampledHeightFieldShape_HfVec corner;
             corner.set((float)cornerX, cornerH, (float)z, 0.0f);
-            HfVec_d49850 d;
+            hkpStorageSampledHeightFieldShape_HfVec d;
             d.setSub4(localPos, corner);
-            d.mul4(HfQ_d49850(hf.m_intToFloatScale));
+            d.mul4(collideSpheres(hf.m_intToFloatScale));
             dist = d.dot3(normal) - (*sphere)(3);
         }
         output(3) = dist;
     }
 }
 
-// Delegates to HfCollide_d49850 to compute sphere-heightfield collision results into outputArray.
+// Delegates to hkpStorageSampledHeightFieldShape_collideSpheres to compute sphere-heightfield collision results into outputArray.
 // @fnv 0x00d49850
+// src: XBOX_RETAIL_PDB 0x00d49850
 // pdb: hkpStorageSampledHeightFieldShape::collideSpheres | hkpStorageSampledHeightFieldShape.obj | retail, vtable slot, high
 // pdb params: input, outputArray
-void HfShape_d49850::Collide(const HfInput_d49850& input, HfVec_d49850* outputArray) const
+void hkpStorageSampledHeightFieldShape_HfShape::Collide(const hkpStorageSampledHeightFieldShape_HfInput& input, hkpStorageSampledHeightFieldShape_HfVec* outputArray) const
 {
-    HfCollide_d49850(*this, input, outputArray);
+    hkpStorageSampledHeightFieldShape_collideSpheres(*this, input, outputArray);
 }
 
-extern int DAT_010cfb34;
+extern int hkpStorageSampledHeightFieldShape_vtable;
 
 struct HeightFieldSource;
 struct HeightFieldVtable
@@ -374,7 +377,7 @@ struct HeightFieldSource
     LocalM128 m_kOffset;
     LocalM128 SetCenterPosition;
 };
-struct FUN_00d49750
+struct ConstructStorageHeightFieldFromSource_Class
 {
     int* volatile vtable;
     unsigned short m_usMemSizeAndFlags;
@@ -397,17 +400,18 @@ struct FUN_00d49750
     unsigned int m_bufferOptions;
     unsigned char m_sState;
 
-    FUN_00d49750(HeightFieldSource* source);
+    ConstructStorageHeightFieldFromSource_Class(HeightFieldSource* source);
 };
 // Copies resolution, scale, offset and flip settings from a HeightFieldSource, allocates a height buffer, and fills it with sampled heights.
 // @fnv 0x00d49750
+// src: GUESS 0x00d49750 (confidence: high)
 // pdb: hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape | hkpStorageSampledHeightFieldShape.obj | retail, object-file run extension, low
 // pdb params: info, samples, offset
-FUN_00d49750::FUN_00d49750(HeightFieldSource* source) : m_sReferenceCount(1)
+ConstructStorageHeightFieldFromSource_Class::ConstructStorageHeightFieldFromSource_Class(HeightFieldSource* source) : m_sReferenceCount(1)
 {
     m_ulUserData = 0;
     m_type = 13;
-    vtable = &DAT_010cfb34;
+    vtable = &hkpStorageSampledHeightFieldShape_vtable;
     m_ucHeightFieldType = 0;
     m_iXResolution = source->m_iXResolution;
     m_iZResolution = source->m_iZResolution;

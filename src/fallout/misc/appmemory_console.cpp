@@ -28,7 +28,7 @@ struct Critical
     void* semaphore;
     unsigned spinCount;
 };
-struct FUN_00aa78a0 : Heap
+struct ConstructMemoryHeap_Class : Heap
 {
     const char* name;
     int alignment, blockHeaderSize;
@@ -43,9 +43,9 @@ struct FUN_00aa78a0 : Heap
     Critical lock;
     bool flag, initialized;
     unsigned short unk20F2;
-    FUN_00aa78a0(unsigned, unsigned, const char*, bool);
+    ConstructMemoryHeap_Class(unsigned, unsigned, const char*, bool);
 };
-struct FUN_00aa7400 : Heap
+struct ZeroOverheadHeap_View : Heap
 {
     int unk4;
     int unk8;
@@ -62,9 +62,9 @@ struct FUN_00aa7400 : Heap
     int unk34;
     int unk38;
     int unk3C;
-    FUN_00aa7400(unsigned, const char*);
+    ZeroOverheadHeap_View(unsigned, const char*);
 };
-extern char DAT_010824fc, DAT_010824f0, DAT_010824e4;
+extern char str_DefaultHeap, str_StaticHeap, str_FileHeap;
 // Clears the context heap array, allocates three heaps, assigns them to context slots, and resets the physical heap count.
 // @fnv 0x00866e00
 // src: XBOX_RETAIL_PDB 0x00866e00
@@ -75,13 +75,13 @@ void MemoryManager::SpecifyMemoryLayout()
     ourMemset(pHeapsByContextA, 0, 0x108);
     iNumHeaps = 3;
     ppHeaps = new IMemoryHeap*[iNumHeaps];
-    ppHeaps[0] = reinterpret_cast<IMemoryHeap*>(new FUN_00aa78a0(0xc800000, 0x5500000, &DAT_010824fc, false));
+    ppHeaps[0] = reinterpret_cast<IMemoryHeap*>(new ConstructMemoryHeap_Class(0xc800000, 0x5500000, &str_DefaultHeap, false));
     pHeapsByContextA[65] = ppHeaps[0];
-    ppHeaps[1] = reinterpret_cast<IMemoryHeap*>(new FUN_00aa7400(0x183800, &DAT_010824f0));
+    ppHeaps[1] = reinterpret_cast<IMemoryHeap*>(new ZeroOverheadHeap_View(0x183800, &str_StaticHeap));
     pHeapsByContextA[0] = ppHeaps[1];
     pHeapsByContextA[9] = ppHeaps[1];
     pHeapsByContextA[3] = ppHeaps[1];
-    ppHeaps[2] = reinterpret_cast<IMemoryHeap*>(new FUN_00aa78a0(0x4000000, 0x200000, &DAT_010824e4, false));
+    ppHeaps[2] = reinterpret_cast<IMemoryHeap*>(new ConstructMemoryHeap_Class(0x4000000, 0x200000, &str_FileHeap, false));
     pHeapsByContextA[23] = ppHeaps[2];
     iNumPhysicalHeaps = 0;
 }

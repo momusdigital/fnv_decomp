@@ -4,18 +4,18 @@
 
 #include "havok/hkxAttribute.h"
 
-struct FUN_00e3f8e0
+struct ConstructAttribute_Class
 {
     void* m_vftable;
     int m_field;
-    FUN_00e3f8e0();
+    ConstructAttribute_Class();
 };
 
-void __cdecl FUN_00cb0a60();
+void __cdecl Init_Class_00cb0a60();
 
 // @fnv 0x00e3f8e0
-FUN_00e3f8e0::FUN_00e3f8e0()
+ConstructAttribute_Class::ConstructAttribute_Class()
 {
-    FUN_00cb0a60();
+    Init_Class_00cb0a60();
     m_field = 0;
 }

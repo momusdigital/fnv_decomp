@@ -14,8 +14,8 @@ template <class T> class NiPointer;
 MemoryManager* MemoryManager_Instance();
 
 
-extern unsigned int DAT_01084074;
-extern unsigned int DAT_0108c228;
+extern unsigned int _BSScrapArray_V_NiPointer_VNiAVObject_vtable;
+extern unsigned int _BSScrapArray_PAVAnimation_vtable;
 
 
 // local form of BSScrapArray: 0x0087d1b0/0x009789e0 needs the BSSimpleArray base ctor and EH cleanup.

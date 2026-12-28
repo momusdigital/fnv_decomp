@@ -14,10 +14,10 @@
 
 // src/gamebryo2.2/corelibs/niparticle/nipsysradialfieldmodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysradialfieldmodifier.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern "C" void* g_012026b0;
+extern "C" void* g_kNiPSysRadialFieldModifierRTTI;
 void* __cdecl NiPSysRadialFieldModifier_GetRTTI();
-extern int DAT_010c0b5c;
-struct FUN_00c31ff0 : NiPSysPositionModifier
+extern int NiPSysFieldModifier_vtable;
+struct NiPSysFieldModifier_View : NiPSysPositionModifier
 {
     int _m18;
     float _m1c;
@@ -25,11 +25,11 @@ struct FUN_00c31ff0 : NiPSysPositionModifier
     bool _m24;
     float _m28;
     float _m2c;
-    FUN_00c31ff0();
+    NiPSysFieldModifier_View();
 };
-extern "C" char __stdcall FUN_00c32060(void*);
+extern "C" char __stdcall IsEqual(void*);
 unsigned char __stdcall NiPSysRadialFieldModifier_IsEqual(void* pkObject);
-struct S_00c28a90_Arr
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr
 {
     int unk00;
     int unk04;
@@ -37,10 +37,10 @@ struct S_00c28a90_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char*&);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int);
+    void SetAt_0096ae90(unsigned int, char*&);
 };
-struct S_00c28a90_Base
+struct NiPSysRadialFieldModifier_Base
 {
     int unk00;
     int unk04;
@@ -54,22 +54,22 @@ struct S_00c28a90_Base
     int unk24;
     int unk28;
     int unk2c;
-    void FUN_00c322b0(S_00c28a90_Arr* a);
+    void GetViewerStrings(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr* a);
 };
-extern const char* DAT_012026b0;
+extern const char* g_kNiPSysRadialFieldModifierRTTI_012026b0;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* s);
 char* __cdecl NiGetViewerString_00a7d550(const char* name, float value);
-struct S_00c28a90 : S_00c28a90_Base
+struct NiPSysRadialFieldModifier_View : NiPSysRadialFieldModifier_Base
 {
     float m30;
-    void WriteToArray(S_00c28a90_Arr* pkStrings);
+    void WriteToArray(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr* pkStrings);
 };
-__forceinline void S_00c28a90_Add(S_00c28a90_Arr* a, char* s)
+__forceinline void GetViewerStrings_Add(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->FUN_0096ad30(i + a->growBy);
-    a->FUN_0096ae90(i, s);
+        a->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(i + a->growBy);
+    a->SetAt_0096ae90(i, s);
 }
 
 struct Point3ParameterData
@@ -95,24 +95,24 @@ struct FieldMod
     void Update(float fTime, NiPSysData* pkData);
 };
 
-extern int DAT_010be99c;
+extern int NiPSysRadialFieldModifier_vtable;
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-struct RadialFieldObject_00c285d0 : FUN_00c31ff0
+struct NiPSysRadialFieldModifier_RadialFieldObject : NiPSysFieldModifier_View
 {
     static void* operator new(unsigned int, void* where) throw()
     {
         return where;
     }
     float m30;
-    RadialFieldObject_00c285d0()
+    NiPSysRadialFieldModifier_RadialFieldObject()
     {
         m30 = 0.0f;
-        *((int*)this) = (int)&DAT_010be99c;
+        *((int*)this) = (int)&NiPSysRadialFieldModifier_vtable;
     }
 };
 
-struct FUN_00c285d0_cls
+struct CreateClone_Class
 {
     int unk0;
     void NiPSysFieldModifier_CopyMembers(void* pkDest, unsigned int kCloning);
@@ -120,13 +120,13 @@ struct FUN_00c285d0_cls
 };
 
 // @fnv 0x00c285d0
-// src: XBOX_PDB 0x00c285d0
+// src: XBOX_RETAIL_PDB 0x00c285d0
 // pdb: NiPSysRadialFieldModifier::CreateClone | NiPSysRadialFieldModifier.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-void* FUN_00c285d0_cls::NiPSysRadialFieldModifier_CreateClone(unsigned int kCloning)
+void* CreateClone_Class::NiPSysRadialFieldModifier_CreateClone(unsigned int kCloning)
 {
-    RadialFieldObject_00c285d0* p = new (Object_DispatchCommandFour(0x34)) RadialFieldObject_00c285d0;
+    NiPSysRadialFieldModifier_RadialFieldObject* p = new (Object_DispatchCommandFour(0x34)) NiPSysRadialFieldModifier_RadialFieldObject;
     NiPSysFieldModifier_CopyMembers(p, kCloning);
     return p;
 }

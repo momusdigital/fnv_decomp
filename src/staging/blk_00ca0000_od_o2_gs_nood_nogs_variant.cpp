@@ -12,9 +12,9 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 
-extern unsigned int DAT_0126835c;
-extern char DAT_010c9268[];
-extern char DAT_010c41f8[];
+extern unsigned int g_pMonitorStream_0126835c;
+extern char str_TtRayCstCached[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 
 struct CbfTimerCmd
 {
@@ -33,7 +33,7 @@ struct CbfMonitor
 
 __forceinline void cbfTimer(const char* name)
 {
-    CbfMonitor* stream = (CbfMonitor*)TlsGetValue(DAT_0126835c);
+    CbfMonitor* stream = (CbfMonitor*)TlsGetValue(g_pMonitorStream_0126835c);
     CbfTimerCmd* cmd = (CbfTimerCmd*)stream->m_kRayEnd;
     if (cmd < (CbfTimerCmd*)stream->m_pCurrentCommand)
     {
@@ -117,13 +117,13 @@ struct CbfOwner
 };
 
 // @fnv 0x00cbf860
-// src: COMMUNITY 0x00cbf860
+// src: XBOX_RETAIL_PDB 0x00cbf860
 // pdb: hkpWorldRayCaster::castRay | hkpWorldRayCaster.obj | retail, string-set bridge, high
 // pdb params: broadphase, input, filter, cache, collector
 // pdb locals: rayInput, assertBuf, ostr
 void CbfOwner::hkpWorldRayCaster_castRay(CbfTarget* broadphase, CbfSrc* input, int* filter, int cache, int collector)
 {
-    cbfTimer(DAT_010c9268);
+    cbfTimer(str_TtRayCstCached);
     m_04 = input;
     m_0C = collector;
     m_10 = 0;
@@ -141,5 +141,5 @@ void CbfOwner::hkpWorldRayCaster_castRay(CbfTarget* broadphase, CbfSrc* input, i
     local.m_iFilter = cache;
     _mm_store_ps(&local.x, from);
     broadphase->Cast(&local, this, 0);
-    cbfTimer(DAT_010c41f8);
+    cbfTimer(g_CFFCF0TimerEnd_010c41f8);
 }

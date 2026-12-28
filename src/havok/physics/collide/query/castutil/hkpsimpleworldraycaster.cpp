@@ -3,7 +3,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #include <xmmintrin.h>
-struct S_00cfa890_Vector4
+struct hkpSimpleWorldRayCaster_Vector4
 {
     float x, y, z, w;
     __m128& q()
@@ -15,7 +15,7 @@ struct S_00cfa890_Vector4
         return reinterpret_cast<const __m128&>(*this);
     }
 
-    __forceinline void _setRotatedDir(const S_00cfa890_Vector4* r, const S_00cfa890_Vector4& b)
+    __forceinline void _setRotatedDir(const hkpSimpleWorldRayCaster_Vector4* r, const hkpSimpleWorldRayCaster_Vector4& b)
     {
         const __m128 b0 = _mm_shuffle_ps(b.q(), b.q(), _MM_SHUFFLE(0, 0, 0, 0));
         const __m128 r0 = _mm_mul_ps(r[0].q(), b0);
@@ -26,7 +26,7 @@ struct S_00cfa890_Vector4
         q() = _mm_add_ps(_mm_add_ps(r0, r1), r2);
     }
 
-    __forceinline void _setRotatedInverseDir(const S_00cfa890_Vector4* r, const __m128& b)
+    __forceinline void _setRotatedInverseDir(const hkpSimpleWorldRayCaster_Vector4* r, const __m128& b)
     {
         __m128 c0 = r[0].q();
         __m128 c1 = r[1].q();
@@ -48,14 +48,14 @@ struct S_00cfa890_Vector4
         q() = _mm_add_ps(_mm_add_ps(r0, r1), r2);
     }
 
-    __forceinline void _setTransformedInversePos(const S_00cfa890_Vector4* t, const S_00cfa890_Vector4& b)
+    __forceinline void _setTransformedInversePos(const hkpSimpleWorldRayCaster_Vector4* t, const hkpSimpleWorldRayCaster_Vector4& b)
     {
         __m128 t0 = _mm_sub_ps(b.q(), t[3].q());
         _setRotatedInverseDir(t, t0);
     }
 };
 
-struct S_00cfa890_Bool
+struct hkpSimpleWorldRayCaster_Bool
 {
     char m_cBooleanValue;
     operator bool() const
@@ -64,28 +64,28 @@ struct S_00cfa890_Bool
     }
 };
 
-struct S_00cfa890_RayInput
+struct hkpSimpleWorldRayCaster_RayInput
 {
-    S_00cfa890_Vector4 m_vFrom;
-    S_00cfa890_Vector4 m_vTo;
+    hkpSimpleWorldRayCaster_Vector4 m_vFrom;
+    hkpSimpleWorldRayCaster_Vector4 m_vTo;
     int m_bEnableShapeCollectionFilter;
     unsigned int m_uiFilterInfo;
     int unk28;
     int unk2C;
 };
 
-struct S_00cfa890_ShapeRayInput
+struct hkpSimpleWorldRayCaster_ShapeRayInput
 {
-    S_00cfa890_Vector4 m_vFrom;
-    S_00cfa890_Vector4 m_vTo;
+    hkpSimpleWorldRayCaster_Vector4 m_vFrom;
+    hkpSimpleWorldRayCaster_Vector4 m_vTo;
     unsigned int m_uiFilterInfo;
 };
 
-struct S_00cfa890_Collidable;
+struct hkpSimpleWorldRayCaster_Collidable;
 
-struct S_00cfa890_Output
+struct hkpSimpleWorldRayCaster_Output
 {
-    S_00cfa890_Vector4 m_vHitNormal;
+    hkpSimpleWorldRayCaster_Vector4 m_vHitNormal;
     float m_fHitFraction;
     int unk14;
     int unk18;
@@ -102,10 +102,10 @@ struct S_00cfa890_Output
     int unk44;
     int unk48;
     int unk4C;
-    const S_00cfa890_Collidable* m_pRootCollidable;
+    const hkpSimpleWorldRayCaster_Collidable* m_pRootCollidable;
 };
 
-struct S_00cfa890_Shape
+struct hkpSimpleWorldRayCaster_Shape
 {
     virtual void v00();
     virtual void v04();
@@ -115,22 +115,22 @@ struct S_00cfa890_Shape
     virtual void v14();
     virtual void v18();
     virtual void v1C();
-    virtual S_00cfa890_Bool RayCast(const S_00cfa890_ShapeRayInput& input, S_00cfa890_Output& output) const;
+    virtual hkpSimpleWorldRayCaster_Bool RayCast(const hkpSimpleWorldRayCaster_ShapeRayInput& input, hkpSimpleWorldRayCaster_Output& output) const;
 };
 
-struct S_00cfa890_Collidable
+struct hkpSimpleWorldRayCaster_Collidable
 {
-    const S_00cfa890_Shape* m_pCollisionShape;
+    const hkpSimpleWorldRayCaster_Shape* m_pCollisionShape;
     unsigned int m_uiCollisionShapeKey;
     const void* m_pMotionState;
-    const S_00cfa890_Collidable* m_parent;
-    const S_00cfa890_Vector4* getTransform() const
+    const hkpSimpleWorldRayCaster_Collidable* m_parent;
+    const hkpSimpleWorldRayCaster_Vector4* getTransform() const
     {
-        return (const S_00cfa890_Vector4*)m_pMotionState;
+        return (const hkpSimpleWorldRayCaster_Vector4*)m_pMotionState;
     }
 };
 
-struct S_00cfa890_Handle
+struct hkpSimpleWorldRayCaster_Handle
 {
     int m_iOwnerObjectOffset;
     char unk04;
@@ -141,41 +141,42 @@ struct S_00cfa890_Handle
     }
 };
 
-struct S_00cfa890_Filter
+struct hkpSimpleWorldRayCaster_Filter
 {
     virtual void v00();
-    virtual S_00cfa890_Bool IsCollisionEnabled(const S_00cfa890_RayInput& input,
-                                               const S_00cfa890_Collidable& col) const;
+    virtual hkpSimpleWorldRayCaster_Bool IsCollisionEnabled(const hkpSimpleWorldRayCaster_RayInput& input,
+                                               const hkpSimpleWorldRayCaster_Collidable& col) const;
 };
 
-struct S_00cfa890_RayCaster
+struct hkpSimpleWorldRayCaster_RayCaster
 {
     void* vtbl;
-    const S_00cfa890_RayInput* m_pRayCastInput;
-    const S_00cfa890_Filter* m_iFilter;
-    S_00cfa890_Output* m_result;
-    S_00cfa890_ShapeRayInput m_kShapeRayInput;
+    const hkpSimpleWorldRayCaster_RayInput* m_pRayCastInput;
+    const hkpSimpleWorldRayCaster_Filter* m_iFilter;
+    hkpSimpleWorldRayCaster_Output* m_result;
+    hkpSimpleWorldRayCaster_ShapeRayInput m_kShapeRayInput;
 
-    float RayCastCollidable(const S_00cfa890_Handle* broadPhaseHandle, int castIndex);
+    float RayCastCollidable(const hkpSimpleWorldRayCaster_Handle* broadPhaseHandle, int castIndex);
 };
 
 // Transforms the ray into the collidable's local space, tests its shape for a hit, and stores the hit fraction and root collidable in m_result.
 // @fnv 0x00cfa890
+// src: XBOX_RETAIL_PDB 0x00cfa890
 // pdb: hkpSimpleWorldRayCaster::addBroadPhaseHandle | hkpSimpleWorldRayCaster.obj | retail, vtable slot, high
 // pdb params: broadPhaseHandle, castIndex
-float S_00cfa890_RayCaster::RayCastCollidable(const S_00cfa890_Handle* broadPhaseHandle, int castIndex)
+float hkpSimpleWorldRayCaster_RayCaster::RayCastCollidable(const hkpSimpleWorldRayCaster_Handle* broadPhaseHandle, int castIndex)
 {
-    const S_00cfa890_Collidable* col = (const S_00cfa890_Collidable*)broadPhaseHandle->getOwner();
-    const S_00cfa890_Shape* shape = col->m_pCollisionShape;
+    const hkpSimpleWorldRayCaster_Collidable* col = (const hkpSimpleWorldRayCaster_Collidable*)broadPhaseHandle->getOwner();
+    const hkpSimpleWorldRayCaster_Shape* shape = col->m_pCollisionShape;
     if (shape)
     {
         if (m_iFilter->IsCollisionEnabled(m_pRayCastInput[castIndex], *col))
         {
-            const S_00cfa890_Vector4* pTransform = col->getTransform();
+            const hkpSimpleWorldRayCaster_Vector4* pTransform = col->getTransform();
             m_kShapeRayInput.m_vFrom._setTransformedInversePos(pTransform, m_pRayCastInput[castIndex].m_vFrom);
             m_kShapeRayInput.m_vTo._setTransformedInversePos(pTransform, m_pRayCastInput[castIndex].m_vTo);
             m_kShapeRayInput.m_uiFilterInfo = m_pRayCastInput[castIndex].m_uiFilterInfo;
-            S_00cfa890_Bool hit = shape->RayCast(m_kShapeRayInput, *m_result);
+            hkpSimpleWorldRayCaster_Bool hit = shape->RayCast(m_kShapeRayInput, *m_result);
             if (hit)
             {
                 m_result->m_pRootCollidable = col;

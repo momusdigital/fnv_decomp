@@ -16,17 +16,17 @@ NiMaterial* NiSingleShaderMaterialLibrary::vf02(const NiFixedString* kName)
     return FindOrCreateShaderEntry((NiMaterial*)p, 1);
 }
 
-extern NiMaterial* DAT_011f5e40;
+extern NiMaterial* g_pkSingleShaderMaterialLibrary;
 
 // @fnv 0x00a8fcc0
-// src: XBOX_PDB 0x00a8fcc0
+// src: XBOX_RETAIL_PDB 0x00a8fcc0
 // pdb: NiSingleShaderMaterialLibrary::_SDMShutdown | NiSingleShaderMaterialLibrary.obj | retail, upstream name already matches, high
 void __cdecl NiSingleShaderMaterialLibrary__SDMShutdown()
 {
-    NiMaterial* material = DAT_011f5e40;
+    NiMaterial* material = g_pkSingleShaderMaterialLibrary;
     if (material)
         ((void(__thiscall*)(NiMaterial*, int))(*reinterpret_cast<void***>(material))[0])(material, 1);
-    DAT_011f5e40 = 0;
+    g_pkSingleShaderMaterialLibrary = 0;
 }
 
 // Local declarations pending include/NiShaderLibraryDesc.h: 0x00a9ffd0 reads count at 0x44; 0x00a9ffe0 indexes the array at 0x3C.
@@ -72,20 +72,21 @@ unsigned int NiSingleShaderMaterialLibrary::vf04()
 
 // Registers the class name string as the library name, then zeroes _c and _d.
 // @fnv 0x00a8fce0
+// src: XBOX_RETAIL_PDB 0x00a8fce0
 // pdb: NiSingleShaderMaterialLibrary::NiSingleShaderMaterialLibrary | NiSingleShaderMaterialLibrary.obj | retail, string-set bridge, high
 NiSingleShaderMaterialLibrary::NiSingleShaderMaterialLibrary()
     : NiMaterialLibrary(NiFixedString("NiSingleShaderMaterialLibrary")), m_pkLastLibrary(0), m_uiLastDesc(0)
 {
 }
 
-extern int DAT_0109f7b4;
+extern int NiSingleShaderMaterialLibrary_vtable;
 void __cdecl _delete(void*, unsigned int);
-// Sets the vfptr to DAT_0109f7b4, clears _c and _d, calls the NiMaterialLibrary destructor, and deletes this with size 0x14 when flag bit 0 is set.
+// Sets the vfptr to NiSingleShaderMaterialLibrary_vtable, clears _c and _d, calls the NiMaterialLibrary destructor, and deletes this with size 0x14 when flag bit 0 is set.
 // @fnv 0x00a8fd30
 // pdb: NiSingleShaderMaterialLibrary::~NiSingleShaderMaterialLibrary | NiSingleShaderMaterialLibrary.obj | debug, object-file run extension, low
 void* NiSingleShaderMaterialLibrary::Destroy(unsigned int auiFlags)
 {
-    *(void**)this = (void*)&DAT_0109f7b4;
+    *(void**)this = (void*)&NiSingleShaderMaterialLibrary_vtable;
     m_pkLastLibrary = 0;
     m_uiLastDesc = 0;
     NiMaterialLibrary::~NiMaterialLibrary();

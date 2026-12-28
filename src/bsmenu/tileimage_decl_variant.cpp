@@ -605,7 +605,7 @@ typedef basic_string<char> string;
 }
 typedef std::string AtlasPath;
 // @fnv 0x00a06dd0
-// src: COMMUNITY 0x00a06dd0
+// src: XBOX_RETAIL_PDB 0x00a06dd0
 // pdb: Tile::GetTextureAtlasInfo | Tile.obj | retail, upstream name already matches, high
 // pdb params: strAtlasFilename, strSubtextureFilename, strAtlasTextureFilename, ResultRect
 // pdb locals: atlasFile, pfullFileNameA, bufferA, bfound, plastBackslash, balreadyLoadedFile, pnode, strManip, pnewEntry, ireadCt

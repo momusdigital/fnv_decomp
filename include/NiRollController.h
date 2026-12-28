@@ -26,8 +26,8 @@ public:
                             unsigned char& keySize);
     void AppendString(StrArr* strings);
     void GetViewerStrings_00a48790(StrArr* strings);
-    NiObject* CreateClone_00a486f0(CloningProcess& process);
-    void Update_00a485e0(NiUpdateData& update);
-    void FUN_00a57990();
+    NiObject* CreateClone(CloningProcess& process);
+    void NiTimeController_Update(NiUpdateData& update);
+    void NiFloatController_Destruct();
     void* DestroyIfFlagged(unsigned int flags);
 };

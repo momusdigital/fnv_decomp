@@ -12,24 +12,24 @@ class NavMeshSearchLink;
 
 extern "C" void __cdecl Deallocate(void*);
 
-struct FUN_006ac1b0_shell
+struct NavMeshSearchSLPoint_View
 {
-    void __thiscall FUN_006ac1b0();
+    void __thiscall NavMeshSearchSLPoint_Destruct();
     void* __thiscall Destroy(unsigned int flags);
 };
 
-// Calls FUN_006ac1b0, frees this with Deallocate when flags has bit 0 set, and returns this.
+// Calls NavMeshSearchSLPoint_Destruct, frees this with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x006ac180
 // pdb: NavMeshSearchSLPoint::`scalar deleting destructor' | NavMeshSearchSLPoint.obj | retail, vtable slot, high
-void* __thiscall FUN_006ac1b0_shell::Destroy(unsigned int flags)
+void* __thiscall NavMeshSearchSLPoint_View::Destroy(unsigned int flags)
 {
-    FUN_006ac1b0();
+    NavMeshSearchSLPoint_Destruct();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_006ac340_shell : NavMeshSearch
+struct BuildPathToSafeStraightLine_Class : NavMeshSearch
 {
     PathingLocation pLocation;
     bool NavMeshSearchSLPoint_BuildPathToSafeStraightLine(PathingRequest* apRequest, NavMeshTriangleReference const& aStartNode,
@@ -42,7 +42,7 @@ struct FUN_006ac340_shell : NavMeshSearch
 // src: XBOX_DEBUG_PDB 0x006ac340
 // pdb: NavMeshSearchSLPoint::BuildPathToSafeStraightLine | NavMeshSearchSLPoint.obj | debug, call graph, high
 // pdb params: apRequest, aStartNode, aGoalNode, apNodes, apLinks
-bool FUN_006ac340_shell::NavMeshSearchSLPoint_BuildPathToSafeStraightLine(PathingRequest* apRequest, NavMeshTriangleReference const& aStartNode,
+bool BuildPathToSafeStraightLine_Class::NavMeshSearchSLPoint_BuildPathToSafeStraightLine(PathingRequest* apRequest, NavMeshTriangleReference const& aStartNode,
                                                        NavMeshTriangleReference const& aGoalNode,
                                                        BSSimpleArray<NavMeshTriangleReference, 1024>* apNodes,
                                                        BSSimpleArray<NavMeshTriangleEdgeReference, 1024>* apLinks)
@@ -56,7 +56,7 @@ bool FUN_006ac340_shell::NavMeshSearchSLPoint_BuildPathToSafeStraightLine(Pathin
 }
 
 #include "../../../include/BSSimpleArray.h"
-struct FUN_006ac220_shell : NavMeshSearch
+struct FindStraightLinePath_Class : NavMeshSearch
 {
     PathingLocation pLocation;
     int unk20CC, unk20D0, unk20D4,
@@ -71,13 +71,14 @@ struct FUN_006ac220_shell : NavMeshSearch
 
 // Copies the request's location and radius bounds into the search object, then runs the path search between start and end using fresh node and link arrays.
 // @fnv 0x006ac220
+// src: XBOX_DEBUG_PDB 0x006ac220
 // pdb: NavMeshSearchSLPoint::FindStraightLinePath | NavMeshSearchSLPoint.obj | debug, object-file gap fill, medium
 // pdb params: apRequest, aStartNode, aGoalNode
 // pdb locals: nodes, links
-bool FUN_006ac220_shell::SearchPath(PathingRequest* request, NavMeshTriangleReference const& start,
+bool FindStraightLinePath_Class::SearchPath(PathingRequest* request, NavMeshTriangleReference const& start,
                                     NavMeshTriangleReference const& end)
 {
-    pLocation = *request->NiAVObject_GetRotate_006a9540();
+    pLocation = *request->NiAVObject_GetLocalTransform();
     m_fCenterRadius = request->GetCenterRadius();
     fLowerBound = request->GetFieldB4Float() + request->GetCenterRadius();
     fUpperBound = request->GetFloatAtOffsetB0() + request->GetCenterRadius();
@@ -125,6 +126,7 @@ struct Search : NavMeshSearch
 };
 // Tests whether a node's mesh triangle intersects the search volume, sampling along the direction when the triangle is large enough, and stores the hit in result.
 // @fnv 0x006ac3f0
+// src: XBOX_RETAIL_PDB 0x006ac3f0
 // pdb: NavMeshSearchSLPoint::IsGoalNode | NavMeshSearchSLPoint.obj | retail, vtable slot, high
 // pdb params: apNode
 // pdb locals: nodeToTargetVec, circumCenter, targetLoc, ftriangleRadius, fradii, fdistanceSqr, fradiiSqr, circumCenterToVert0Vec, pmesh, itriIndex, triCenter, validPoint, fminCheckRadii, fvecLen, icount, fmaxDotLen, fcount, translatedTestVec, fsamples, testPoint, pverts, targetToVertVec, translatedStartTestPoint, fsampleDistance ...
@@ -177,7 +179,7 @@ bool Search::TestNode(Node* apNode)
             NiPoint3 end3 = origin + direction * minProjection3;
             NiPoint3 segment = end3;
             segment -= start2;
-            float length4 = segment.FUN_00457910();  // 0x00457910: normalizes and returns the length
+            float length4 = segment.NiPoint3_UnitizeGetLength();  // 0x00457910: normalizes and returns the length
             float countFloat = length4 / step;
             float countRounded9 = ceilf(countFloat);
             int count0 = (int)countRounded9;
@@ -200,19 +202,20 @@ bool Search::TestNode(Node* apNode)
     return false;
 }
 
-struct FUN_006ac1b0_sub
+struct NavMeshSearchSLPoint_sub
 {
-    ~FUN_006ac1b0_sub();
+    ~NavMeshSearchSLPoint_sub();
 };
 
-struct FUN_006ac1b0_cls : NavMeshSearch
+struct NavMeshSearchSLPoint : NavMeshSearch
 {
-    FUN_006ac1b0_sub m_20a4;
-    virtual ~FUN_006ac1b0_cls();
+    NavMeshSearchSLPoint_sub m_20a4;
+    virtual ~NavMeshSearchSLPoint();
 };
 
 // The destructor body is empty.
 // @fnv 0x006ac1b0
+// src: XBOX_DEBUG_PDB 0x006ac1b0
 // pdb: NavMeshSearchSLPoint::~NavMeshSearchSLPoint | NavMeshSearchSLPoint.obj | debug, call graph, high
-FUN_006ac1b0_cls::~FUN_006ac1b0_cls()
+NavMeshSearchSLPoint::~NavMeshSearchSLPoint()
 {}

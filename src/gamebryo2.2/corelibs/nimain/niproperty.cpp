@@ -32,6 +32,7 @@ inline void NiStream::SetLastNiTimeControllerFlags(unsigned short flags)
 }
 
 // @fnv 0x00a5d7f0
+// src: XBOX_RETAIL_PDB 0x00a5d7f0
 // pdb: NiProperty::LoadBinary | NiProperty.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: usFlags
@@ -48,17 +49,18 @@ void NiProperty::LoadBinary(NiStream& kStream)
     }
 }
 
-struct PropHack00a5d7c0
+struct NiProperty_PropHack
 {
     char _pad[12];
     NiTimeController* m_pControllers;
     void UpdateControllerChain(NiUpdateData& UpdateData);
 };
 // @fnv 0x00a5d7c0
+// src: XBOX_RETAIL_PDB 0x00a5d7c0
 // pdb: NiProperty::Update | NiProperty.obj | retail, vtable slot, high
 // pdb params: UpdateData
 // pdb locals: pkControl
-void PropHack00a5d7c0::UpdateControllerChain(NiUpdateData& UpdateData)
+void NiProperty_PropHack::UpdateControllerChain(NiUpdateData& UpdateData)
 {
     NiTimeController* pkControl = m_pControllers;
     while (pkControl)
@@ -80,21 +82,22 @@ inline unsigned short StrArr::GetGrowBy() const
 {
     return m_usGrowBy;
 }
-struct FUN_00a62a40_this
+struct NiProperty_View
 {
     void NiObjectNET_GetViewerStrings(StrArr*);
     void AppendString(StrArr*);
 };
-extern char const* const g_011f4408_arg1;
-char* __cdecl _FUN_00a7d330(char const*);
-// Appends the string returned by _FUN_00a7d330(g_011f4408_arg1) to pkStrings, growing the array if it is full.
+extern char const* const NiAlphaProperty_ms_RTTI_arg1;
+char* __cdecl NiGetViewerString_00a7d330(char const*);
+// Appends the string returned by NiGetViewerString_00a7d330(NiAlphaProperty_ms_RTTI_arg1) to pkStrings, growing the array if it is full.
 // @fnv 0x00a5d850
+// src: XBOX_RETAIL_PDB 0x00a5d850
 // pdb: NiProperty::GetViewerStrings | NiProperty.obj | retail, call graph, high
 // pdb params: pkStrings
-void FUN_00a62a40_this::AppendString(StrArr* pkStrings)
+void NiProperty_View::AppendString(StrArr* pkStrings)
 {
     NiObjectNET_GetViewerStrings(pkStrings);
-    char* pcStr = _FUN_00a7d330(g_011f4408_arg1);
+    char* pcStr = NiGetViewerString_00a7d330(NiAlphaProperty_ms_RTTI_arg1);
     unsigned int uiSize = static_cast<const StrArr*>(pkStrings)->GetSize();
     if (uiSize >= pkStrings->GetMaxSize())
         pkStrings->SetSize(uiSize + pkStrings->GetGrowBy());

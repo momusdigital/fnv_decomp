@@ -78,6 +78,7 @@ extern "C" void* __cdecl memset(void*, int, size_t);
 // at AStarSearch construction: the receiver is this + 0x1ff4.
 // Default-constructs the AStarOpenList, initializing m_fValue to -1.0f and zeroing the m_ppNodes array.
 // @fnv 0x006b9470
+// src: XBOX_DEBUG_PDB 0x006b9470
 // pdb: AStarQueue<CombatPlanNode *,CombatPlanLink *>::AStarQueue<CombatPlanNode *,CombatPlanLink *> | CombatController.obj | debug, call graph, medium
 template <> AStarOpenList<const NavMeshInfo*, TESObjectREFR*>::AStarOpenList()
 {
@@ -93,6 +94,7 @@ bool NavMeshInfoSearch::HasReachedGoal(const AStarNodeType* pNode)
 
 // Builds the A* connection list for pNode from its mesh's connections, preferred connections and door portals, computing costs and adding nodes to pConnections.
 // @fnv 0x006b8490
+// src: XBOX_RETAIL_PDB 0x006b8490
 // pdb: NavMeshInfoSearch::GetNodeConnections | NavMeshInfoSearch.obj | retail, vtable slot, high
 // pdb params: apNode, apRetNodes
 // pdb locals: fcostFactor, isize, fparentCost, ipreferredSize, pparentInfo, i, end, fcost, pnode, pportal, begin, pextraPortal, bcanOpenLock, bmustPick, potherDoor, pdoor, fdoorAdditionalCost, pinfo
@@ -101,7 +103,7 @@ bool NavMeshInfoSearch::CollectConnections(const AStarNodeType* apNode,
 {
     float fInitialCost = apNode->m_fPathingCostCur;
     const NavMeshInfo* m_pNavigationMesh = apNode->ObjectResolver;
-    float fCostMultiplier = 1.0f - m_pNavigationMesh->FUN_007df1f0() * 100.0;
+    float fCostMultiplier = 1.0f - m_pNavigationMesh->GetDuration_007df1f0() * 100.0;
     BSClamp_float(fCostMultiplier, 0.1f, 1.0f);
     unsigned int ItemUpdateArray = const_cast<NavMeshInfo*>(m_pNavigationMesh)->AdjacentNavMeshes.GetSize();
     for (unsigned int i = 0; i < ItemUpdateArray; ++i)
@@ -261,6 +263,7 @@ FNV_STATIC_ASSERT(offsetof(NavMeshInfoSearchConstruction, c) == offsetof(NavMesh
 // The shared headers lack the out-of-line default constructors used here.
 // Initializes the three integer members i1, i2 and i3 to zero.
 // @fnv 0x006b8340
+// src: XBOX_DEBUG_PDB 0x006b8340
 // pdb: NavMeshInfoSearch::NavMeshInfoSearch | NavMeshInfoSearch.obj | debug, call graph, high
 NavMeshInfoSearchConstruction::NavMeshInfoSearchConstruction()
 {
@@ -271,6 +274,7 @@ NavMeshInfoSearchConstruction::NavMeshInfoSearchConstruction()
 
 // Destroys the shared door-access state and the A* search base.
 // @fnv 0x006b8420
+// src: XBOX_RETAIL_PDB 0x006b8420
 // pdb: NavMeshInfoSearch::~NavMeshInfoSearch | NavMeshInfoSearch.obj | retail, upstream name already matches, high
 NavMeshInfoSearch::~NavMeshInfoSearch()
 {}
@@ -289,6 +293,7 @@ void* NavMeshInfoSearch::DestroyAndFree(unsigned int flags)
 }
 
 // @fnv 0x006b6940
+// src: XBOX_RETAIL_PDB 0x006b6940
 // pdb: NavMeshInfoMap::AddNavMeshInfo | NavMeshInfoMap.obj | retail, call graph, medium
 // pdb params: apNavMeshInfo
 void NavMeshInfoMap::RegisterNavMeshInfo(TeleportableReference* pInfo)
@@ -300,6 +305,7 @@ void NavMeshInfoMap::RegisterNavMeshInfo(TeleportableReference* pInfo)
 
 TESWorldSpace* __fastcall NavMeshInfo_GetWorldSpace(const NavMeshInfo*);
 // @fnv 0x006b8c50
+// src: XBOX_DEBUG_PDB 0x006b8c50
 // pdb: NavMeshInfoSearch::Pathfind | NavMeshInfoSearch.obj | debug, call graph (shared callers), medium
 // pdb params: apActorLockData, aStartLocation, apStartMesh, aGoalLocation, apGoalMesh, apReturnNodes, apReturnLinks, aeDoorLockDisposition
 // pdb locals: fstartheuristic

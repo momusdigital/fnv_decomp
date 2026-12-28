@@ -157,19 +157,19 @@ FNV_STATIC_ASSERT(offsetof(ActiveEffect, pMagicItem) == 68);
 void ActiveEffect_RevertActiveEffectList(BGSLoadFormBuffer*, BSSimpleList<ActiveEffect*>*);
 void ActiveEffect_InitLoadActiveEffectList(BGSLoadFormBuffer*, BSSimpleList<ActiveEffect*>*);
 
-class GlobalObject_0096d020 : public ProcessLists
+class ProcessLists_GlobalObject : public ProcessLists
 {
 };
-extern GlobalObject_0096d020 g_011e0e80;
+extern ProcessLists_GlobalObject g_processLists_011e0e80;
 class TESObjectREFR;
 
 float FloatFloor(float);
 
 void LogWarning(const char*, ...);
-extern const char DAT_010794a8[];
+extern const char str_GAMEEFFECTSCouldNotLoadActiveEffect_010794a8[];
 #include "../../../include/BSSimpleList.h"
 
-extern SettingT_GameSettingCollection_ g_011d17dc;
+extern SettingT_GameSettingCollection_ fActiveEffectConditionUpdateInterval;
 extern "C" double floor(float);
 
 #include "../../../include/BaseFormComponent.h"
@@ -224,6 +224,7 @@ void ActiveEffect::FinishLoadActiveEffectList(BGSLoadFormBuffer* apLoadGameBuffe
 
 // Resolves the caster, target and item pointers from their stored ids, then forwards InitLoadGame to each MagicHitEffect in the list.
 // @fnv 0x008066d0
+// src: XBOX_RETAIL_PDB 0x008066d0
 // pdb: ActiveEffect::InitLoadGame | ActiveEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: isourceID, icasterID, itargetID, plist, phitEffect
@@ -252,6 +253,7 @@ int EffectSetting::GetArchetype()
 }
 
 // @fnv 0x00804160
+// src: XBOX_DEBUG_PDB 0x00804160
 // pdb: ActiveEffect::Finalize | ActiveEffect.obj | debug, upstream name already matches, high
 void ActiveEffect::Finalize()
 {
@@ -261,6 +263,7 @@ void ActiveEffect::Finalize()
 
 // Reads a count from the buffer, then loads that many ActiveEffect objects and inserts each non-null one into the list.
 // @fnv 0x00806a90
+// src: XBOX_DEBUG_PDB 0x00806a90
 // pdb: ActiveEffect::LoadActiveEffectList | ActiveEffect.obj | debug, call graph, high
 // pdb params: apLoadGameBuffer, apActiveEffectList
 // pdb locals: isaveGameCount, iloop, pactiveEffect
@@ -277,6 +280,7 @@ void ActiveEffect::LoadActiveEffectList(BGSLoadFormBuffer* apLoadGameBuffer, BSS
 }
 
 // @fnv 0x008067b0
+// src: XBOX_RETAIL_PDB 0x008067b0
 // pdb: ActiveEffect::FinishLoadGame | ActiveEffect.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
 // pdb locals: plist, phitEffect
@@ -292,28 +296,29 @@ void ActiveEffect::ApplyLoadBuffer(BGSLoadFormBuffer* apLoadGameBuffer)
         if (effect)
         {
             effect->ApplyLoadBuffer(apLoadGameBuffer);
-            g_011e0e80.RegisterTempEffect(reinterpret_cast<BSTempEffect*>(effect));
+            g_processLists_011e0e80.RegisterTempEffect(reinterpret_cast<BSTempEffect*>(effect));
         }
         node = node->GetNext();
     }
 }
 
 // @fnv 0x00804bc0
+// src: XBOX_DEBUG_PDB 0x00804bc0
 // pdb: ActiveEffect::AdjustEffectiveness | ActiveEffect.obj | debug, call graph (shared callers), medium
 // pdb params: afMultiplier
 void ActiveEffect::SetEffectiveness(float effectiveness)
 {
-    if (GetHavokWorldObjectCountInSceneGraph_0084e3a0()
+    if (GetFormID_0084e3a0_2()
             ->GetEffectSetting()
             ->HasAllFlags(0x180))
         return;
     if (effectiveness == 1.0)
         return;
-    if (GetHavokWorldObjectCountInSceneGraph_0084e3a0()
+    if (GetFormID_0084e3a0_2()
             ->GetEffectSetting()
             ->IsFlagSet(0x100))
     {
-        BaseProcess_SetLastTimeProcessed(FUN_007df1f0() * effectiveness);
+        BaseProcess_SetLastTimeProcessed(GetDuration_007df1f0() * effectiveness);
     }
     else
     {
@@ -354,11 +359,12 @@ ActiveEffect* ActiveEffect::LoadActiveEffect(BGSLoadFormBuffer* apLoadGameBuffer
         }
     }
     apLoadGameBuffer->AddToOffset(apLoadGameBuffer->ReadElementCount());
-    LogWarning(DAT_010794a8, archetype, index, formID);
+    LogWarning(str_GAMEEFFECTSCouldNotLoadActiveEffect_010794a8, archetype, index, formID);
     return 0;
 }
 
 // @fnv 0x00803d30
+// src: XBOX_RETAIL_PDB 0x00803d30
 // pdb: ActiveEffect::ActiveEffect | ActiveEffect.obj | retail, upstream name already matches, high
 // pdb params: apCaster, apSpell, apEffect
 // pdb locals: plist
@@ -387,6 +393,7 @@ ActiveEffect::ActiveEffect(MagicCaster* apCaster, MagicItem* apSpell, EffectItem
 }
 
 // @fnv 0x008043f0
+// src: XBOX_RETAIL_PDB 0x008043f0
 // pdb: ActiveEffect::EvaluateConditions | ActiveEffect.obj | retail, call graph (shared callers), high
 // pdb params: afTimeDelta, abForceUpdate
 // pdb locals: ptarget, bcheck, fcheckConditionsRate, bactive
@@ -398,11 +405,11 @@ void ActiveEffect::AdvanceEffect(float afTimeDelta, bool abForceUpdate)
         reinterpret_cast<MagicTarget*>(reinterpret_cast<ActorMover*>(this)->GetCurrentMoveModeType());
     if (caster && caster->GetMagicTargetReference())
     {
-        float interval = g_011d17dc.Float()->f;
+        float interval = fActiveEffectConditionUpdateInterval.Float()->f;
         bool evaluate = abForceUpdate || floor(GetAge() / interval) != floor((GetAge() + afTimeDelta) / interval);
         if (evaluate)
         {
-            bool result = GetHavokWorldObjectCountInSceneGraph_0084e3a0()
+            bool result = GetFormID_0084e3a0_2()
                               ->GetConditions()
                               ->ContainsTrait(caster->GetMagicTargetReference(), 0);
             result &= !IsTerminated();
@@ -504,11 +511,12 @@ void ActiveEffect::InitFromSource(TESBoundObject* apSource)
 
 struct ListNodeFns
 {
-    ActiveEffect** _ref_006815c0();
-    ListNodeFns* _ref_00726070();
+    ActiveEffect** GetItem_ref_006815c0();
+    ListNodeFns* BSstrcat_00726070_2();
 };
 // Scans the actor's active-effect list for an effect matching the spell or a potion of the same spell, clearing the result if the actor ignores addiction.
 // @fnv 0x00804250
+// src: XBOX_RETAIL_PDB 0x00804250
 // pdb: ActiveEffect::CheckDisplacementSpellOnTarget | ActiveEffect.obj | retail, call graph, high
 // pdb locals: bignoreAddiction, bresult, pspell, pactor, plist, pitem, ppotion
 bool EffectStateAccess::HasMatchingActiveEffect()
@@ -532,7 +540,7 @@ bool EffectStateAccess::HasMatchingActiveEffect()
         ListNodeFns* node = (ListNodeFns*)((MagicTarget*)((ActorMover*)this)->GetCurrentMoveModeType())->GetActiveEffectList();
         while (node && !bresult)
         {
-            ActiveEffect* pitem = *node->_ref_006815c0();
+            ActiveEffect* pitem = *node->GetItem_ref_006815c0();
             if (pitem && pitem->ActiveEffect_IsActive())
             {
                 if (pitem->pSpell == pMagicItem)
@@ -548,7 +556,7 @@ bool EffectStateAccess::HasMatchingActiveEffect()
                     }
                 }
             }
-            node = node->_ref_00726070();
+            node = node->BSstrcat_00726070_2();
         }
     }
     if (bresult && bignoreAddiction)
@@ -572,12 +580,12 @@ struct ActiveeffectInterfaceView
 {
     static bool __cdecl IsSaveLoadActive();
 };
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
-    ~List_009e03e0();
+    ~DetailedActorPathHandler_List();
     void RemoveAll();
 };
-struct TSL_008c48d0
+struct Actor_TSL
 {
     static bool __cdecl RemoveSpell(int);
 };
@@ -595,6 +603,7 @@ class EffectItemListFoodQuery
 
 
 // @fnv 0x00804560
+// src: XBOX_RETAIL_PDB 0x00804560
 // pdb: ActiveEffect::UpdateEffect | ActiveEffect.obj | retail, upstream name already matches, high
 // pdb params: afSecondsElapsed
 // pdb locals: ptargetStatsObject, ptarget, bpermanent, pspell, ppotion, bisFood, pingredient, fupdateTime, bdeferredSound, bdeferredHitEffect, pactor
@@ -607,7 +616,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
         MagicItem* pspell = (MagicItem*)((ActiveeffectOffset08View*)this)->GetFlags();
         MagicTarget* ptarget = (MagicTarget*)((ActorMover*)this)->GetCurrentMoveModeType();
         TESObjectREFR* ptargetStatsObject = ptarget->GetMagicTargetReference();
-        bool bpermanent = TSL_008c48d0::RemoveSpell(m_eSpellType);
+        bool bpermanent = Actor_TSL::RemoveSpell(m_eSpellType);
         if (!bEffectFlag && !bWasPlaying && bActive)
         {
             if (ptargetStatsObject == (TESObjectREFR*)g_thePlayer && ActiveeffectInterfaceView::IsSaveLoadActive())
@@ -645,8 +654,8 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
                             {
                                 if (pHitEffectList)
                                 {
-                                    ((List_009e03e0*)pHitEffectList)->RemoveAll();
-                                    delete (List_009e03e0*)pHitEffectList;
+                                    ((DetailedActorPathHandler_List*)pHitEffectList)->RemoveAll();
+                                    delete (DetailedActorPathHandler_List*)pHitEffectList;
                                     pHitEffectList = 0;
                                 }
                                 if (IsConditionMet())
@@ -663,10 +672,10 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
         if (!bPickResultFound)
         {
             float fupdateTime = afSecondsElapsed;
-            if (!bpermanent && !IsFlagged() && GetAge() + fupdateTime > FUN_007df1f0())
+            if (!bpermanent && !IsFlagged() && GetAge() + fupdateTime > GetDuration_007df1f0())
             {
-                fupdateTime = FUN_007df1f0() - GetAge();
-                m_fEffectMagnitude = FUN_007df1f0();
+                fupdateTime = GetDuration_007df1f0() - GetAge();
+                m_fEffectMagnitude = GetDuration_007df1f0();
             }
             else
             {
@@ -683,8 +692,8 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
                     {
                         if (pHitEffectList)
                         {
-                            ((List_009e03e0*)pHitEffectList)->RemoveAll();
-                            delete (List_009e03e0*)pHitEffectList;
+                            ((DetailedActorPathHandler_List*)pHitEffectList)->RemoveAll();
+                            delete (DetailedActorPathHandler_List*)pHitEffectList;
                             pHitEffectList = 0;
                         }
                         pHitEffectList = MagicHitEffect::InstantiateHitEffects(this);
@@ -702,7 +711,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
             {
                 if (pEffect->GetEffectSetting()->IsFlagSet(0x80))
                     bPickResultFound = true;
-                else if (m_fEffectMagnitude >= FUN_007df1f0())
+                else if (m_fEffectMagnitude >= GetDuration_007df1f0())
                     bPickResultFound = true;
             }
             if (pTarget->IsActor())
@@ -743,6 +752,7 @@ void EffectStateAccess::ActiveEffect_ForceNoHitEffect()
 // ActiveEffect::Copy (v04)
 // Allocates a new ActiveEffect from the spell and effect, copies data into it, and returns it.
 // @fnv 0x00803fe0
+// src: XBOX_RETAIL_PDB 0x00803fe0
 // pdb: ActiveEffect::Copy | ActiveEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
 ActiveEffect* ActiveEffect::Copy()
@@ -757,19 +767,20 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 
 // ActiveEffect::FinishLoadGameTES (v2C)
 // @fnv 0x00805760
+// src: XBOX_RETAIL_PDB 0x00805760
 // pdb: ActiveEffect::FinishInitLoadGame | ActiveEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: plist, phitEffect
 void ActiveEffect::FinishLoadGameTES(Actor* apActor)
 {
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x2a)
+    if (g_TESSaveLoadGame->Version() >= 0x2a)
     {
         BSSimpleList<MagicHitEffect*>* pCurrentElementNext = pHitEffectList;
         while (pCurrentElementNext && !pCurrentElementNext->IsEmpty())
         {
             MagicHitEffect* phitEffect = pCurrentElementNext->GetItem();
             phitEffect->FinishLoadGameTES(this, reinterpret_cast<TESObjectREFR*>(apActor), 0);
-            g_011e0e80.RegisterTempEffect(phitEffect);
+            g_processLists_011e0e80.RegisterTempEffect(phitEffect);
             pCurrentElementNext = pCurrentElementNext->GetNext();
         }
     }
@@ -780,27 +791,28 @@ void ActiveEffect::FinishLoadGameTES(Actor* apActor)
 class TESObjectCELL;
 class TESObjectREFR;
 
-struct CF_0081c630
+struct ConstructMagicModelHitEffect_CF
 {
-    CF_0081c630();
+    ConstructMagicModelHitEffect_CF();
 };
 
-struct FUN_0081c530 : MagicHitEffect
+struct MagicShaderHitEffect_View : MagicHitEffect
 {
     bool bFlag28;
     bool bFlag29;
     int iState;
     GO spNode30;
     GO spNode34;
-    CF_0081c630 kData;
-    FUN_0081c530();
-    virtual ~FUN_0081c530();
+    ConstructMagicModelHitEffect_CF kData;
+    MagicShaderHitEffect_View();
+    virtual ~MagicShaderHitEffect_View();
 };
 
 // Initializes the two node handles to null, clears both flags, and sets iState to 0.
 // @fnv 0x0081c530
+// src: XBOX_RETAIL_PDB 0x0081c530
 // pdb: MagicShaderHitEffect::MagicShaderHitEffect | MagicShaderHitEffect.obj | retail, call graph, medium
-FUN_0081c530::FUN_0081c530() : spNode30(0), spNode34(0)
+MagicShaderHitEffect_View::MagicShaderHitEffect_View() : spNode30(0), spNode34(0)
 {
     spNode30 = 0;
     spNode34 = 0;
@@ -809,47 +821,48 @@ FUN_0081c530::FUN_0081c530() : spNode30(0), spNode34(0)
     bFlag28 = false;
 }
 
-namespace fnv_0081f220 {
+namespace fnv_ConstructHitEffectDefault {
 
-struct FUN_00822530
+struct BSSimpleArray_NiPointer_ParticleShaderProperty_1024
 {
     void* pBuffer;
     unsigned int uiSize;
     unsigned int uiAllocSize;
     unsigned int uiGrowSize;
-    FUN_00822530();
-    ~FUN_00822530();
+    BSSimpleArray_NiPointer_ParticleShaderProperty_1024();
+    ~BSSimpleArray_NiPointer_ParticleShaderProperty_1024();
 };
 
-struct FUN_00822580
+struct BSSimpleArray_NiPointer_NiAVObject_1024
 {
     void* pBuffer;
     unsigned int uiSize;
     unsigned int uiAllocSize;
-    FUN_00822580();
-    virtual ~FUN_00822580();
+    BSSimpleArray_NiPointer_NiAVObject_1024();
+    virtual ~BSSimpleArray_NiPointer_NiAVObject_1024();
 };
 
-struct FUN_0081f220 : MagicHitEffect
+struct ConstructHitEffectDefault_Class : MagicHitEffect
 {
     bool bFlag28;
     int iState;
     void* m_kModelObjectsItem;
     float m_fPackageValue;
-    FUN_00822530 kEffects;
+    BSSimpleArray_NiPointer_ParticleShaderProperty_1024 kEffects;
     GO spNode48;
     bool bFlag4C;
-    FUN_00822580 kObjects;
+    BSSimpleArray_NiPointer_NiAVObject_1024 kObjects;
     float fScale60;
     float fScale64;
     GO spNode68;
-    FUN_0081f220();
-    virtual ~FUN_0081f220();
+    ConstructHitEffectDefault_Class();
+    virtual ~ConstructHitEffectDefault_Class();
 };
 
 // Initializes the object's fields: clears pointers and flags, sets state to 0, and sets both scale fields to 1.0.
 // @fnv 0x0081f220
-FUN_0081f220::FUN_0081f220() : spNode48(0), spNode68(0)
+// src: GUESS 0x0081f220 (confidence: low)
+ConstructHitEffectDefault_Class::ConstructHitEffectDefault_Class() : spNode48(0), spNode68(0)
 {
     m_kModelObjectsItem = 0;
     spNode68 = 0;
@@ -861,10 +874,11 @@ FUN_0081f220::FUN_0081f220() : spNode48(0), spNode68(0)
     fScale60 = 1.0f;
     fScale64 = 1.0f;
 }
-}  // namespace fnv_0081f220
+}  // namespace fnv_ConstructHitEffectDefault
 
 
 // @fnv 0x00804210
+// src: XBOX_DEBUG_PDB 0x00804210
 // pdb: ActiveEffect::Dispel | ActiveEffect.obj | debug, upstream name already matches, high
 // pdb params: abNow
 void ActiveEffect::Dispel(bool abNow)
@@ -885,47 +899,47 @@ void EffectStateAccess::ClearFlags(unsigned int mask)
     iFlags &= ~mask;
 }
 
-struct ListProxy008060e0
+struct ActiveEffect_ListProxy
 {
-    bool _ref_008256d0();
-    ActiveEffect*& _ref_006815c0();
-    BSSimpleList<ActiveEffect*>* _ref_00726070();
+    bool IsEmpty_008256d0();
+    ActiveEffect*& GetItem_ref_006815c0();
+    BSSimpleList<ActiveEffect*>* BSstrcat_00726070_2();
 };
 // @fnv 0x008060e0
-// src: XBOX_PDB 0x008060e0
+// src: XBOX_RETAIL_PDB 0x008060e0
 // pdb: ActiveEffect::InitLoadGameActiveEffectList | ActiveEffect.obj | retail, upstream name already matches, high
 // pdb params: apActiveEffectList, apActor
 // pdb locals: peffect
 void ActiveEffect_InitLoadGameActiveEffectList(BSSimpleList<ActiveEffect*>* apActiveEffectList, Actor* apActor)
 {
     ActiveEffect* pEffect;
-    while (apActiveEffectList && !((ListProxy008060e0*)apActiveEffectList)->_ref_008256d0())
+    while (apActiveEffectList && !((ActiveEffect_ListProxy*)apActiveEffectList)->IsEmpty_008256d0())
     {
-        pEffect = ((ListProxy008060e0*)apActiveEffectList)->_ref_006815c0();
+        pEffect = ((ActiveEffect_ListProxy*)apActiveEffectList)->GetItem_ref_006815c0();
         pEffect->InitLoadGame(apActor);
-        apActiveEffectList = ((ListProxy008060e0*)apActiveEffectList)->_ref_00726070();
+        apActiveEffectList = ((ActiveEffect_ListProxy*)apActiveEffectList)->BSstrcat_00726070_2();
     }
 }
 
-struct Node008061b0
+struct Actor_RevertActiveEffectsInChain_Node
 {
-    bool _ref_008256d0();
-    ActiveEffect** _ref_006815c0();
-    Node008061b0* _ref_00726070();
+    bool IsEmpty_008256d0();
+    ActiveEffect** GetItem_ref_006815c0();
+    Actor_RevertActiveEffectsInChain_Node* BSstrcat_00726070_2();
 };
-// Walks the node chain from a, calling s13(b) on each node's item until a node satisfies _ref_008256d0 or the chain ends.
+// Walks the node chain from a, calling s13(b) on each node's item until a node satisfies IsEmpty_008256d0 or the chain ends.
 // @fnv 0x008061b0
 // src: GUESS 0x008061b0 (confidence: high)
 // pdb: ActiveEffect::RevertActiveEffectList | ActiveEffect.obj | retail, object-file run extension, low
 // pdb params: apActiveEffectList, apActor
 // pdb locals: peffect
-void Actor_RevertActiveEffectsInChain(Node008061b0* pNode, Actor* b)
+void Actor_RevertActiveEffectsInChain(Actor_RevertActiveEffectsInChain_Node* pNode, Actor* b)
 {
-    while (pNode && !pNode->_ref_008256d0())
+    while (pNode && !pNode->IsEmpty_008256d0())
     {
-        ActiveEffect* item = *pNode->_ref_006815c0();
+        ActiveEffect* item = *pNode->GetItem_ref_006815c0();
         item->Revert(b);
-        pNode = pNode->_ref_00726070();
+        pNode = pNode->BSstrcat_00726070_2();
     }
 }
 
@@ -945,7 +959,7 @@ bool EffectStateAccess::ClearCasterIfMatch(MagicCaster* apCaster)
 void ActiveEffect_SaveActiveEffectBGS(BGSSaveFormBuffer*, BGSPerkEntry*);
 
 // @fnv 0x00806a10
-// src: COMMUNITY 0x00806a10
+// src: XBOX_DEBUG_PDB 0x00806a10
 // pdb: ActiveEffect::SaveActiveEffectList | ActiveEffect.obj | debug, call graph, high
 // pdb params: apSaveGameBuffer, apActiveEffectList
 // pdb locals: plist, isaveGameBufferPos, isaveGameCount, pactiveEffect
@@ -964,22 +978,22 @@ void ActiveEffect_SaveActiveEffectListBGS(BGSSaveFormBuffer* apSaveGameBuffer, B
         }
         pCurrent = pCurrent->GetNext();
     }
-    apSaveGameBuffer->SaveVariableSizedValue_00865ff0(count, size);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(count, size);
 }
 
 
-extern TESSaveLoadGame* DAT_011de45c;
+extern TESSaveLoadGame* g_TESSaveLoadGame_011de45c_2;
 
 // @fnv 0x00805810
-// src: GUESS 0x00805810 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00805810
 // pdb: ActiveEffect::GetActiveEffectSaveSize | ActiveEffect.obj | debug, object-file gap fill, medium
 // pdb params: apEffect, apActor
 // pdb locals: isize
-unsigned short ActiveEffect_UpdateState_00805810(void* pObject, void* pArg)
+unsigned short GetActiveEffectSaveSize(void* pObject, void* pArg)
 {
     unsigned short result = 0;
 
-    if (DAT_011de45c->FUN_008df040() >= 0x2a)
+    if (g_TESSaveLoadGame_011de45c_2->Version() >= 0x2a)
         result += 2;
 
     result += 4;
@@ -1005,11 +1019,11 @@ struct SaveChangeHeader
 };
 extern TESSaveLoadGame* g_pSaveLoadGameStub;
 
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
+extern ConstructBoolSetting_GlobalObject bDebugSaveBuffer;
 
 struct SaveSizeForm
 {
@@ -1092,19 +1106,19 @@ struct SaveSizeForm
     virtual const char* GetEditorName();
 };
 SaveSizeForm* LookupFormByNumericID(unsigned int id);
-unsigned short ActiveEffect_UpdateState_00805810(void* pObject, void* pArg);
+unsigned short GetActiveEffectSaveSize(void* pObject, void* pArg);
 void __cdecl DebugSaveSizeOutput(const char* fmt, ...);
 
 struct SaveSizeListNode
 {
-    bool _ref_008256d0();
-    void** _ref_006815c0();
-    SaveSizeListNode* _ref_00726070();
+    bool IsEmpty_008256d0();
+    void** GetItem_ref_006815c0();
+    SaveSizeListNode* BSstrcat_00726070_2();
 };
 
-// Computes a save size by adding fixed header bytes and per-node sizes from FUN_00805810, optionally logging the delta and current form header.
+// Computes a save size by adding fixed header bytes and per-node sizes from GetActiveEffectSaveSize, optionally logging the delta and current form header.
 // @fnv 0x00805a00
-// src: XBOX_PDB 0x00805a00
+// src: XBOX_RETAIL_PDB 0x00805a00
 // pdb: ActiveEffect::GetActiveEffectListSaveSize | ActiveEffect.obj | retail, upstream name already matches, high
 // pdb params: apActiveEffectList, apActor
 // pdb locals: isize, itempStartSize, pheader, pform
@@ -1118,14 +1132,14 @@ unsigned short ActiveEffect_GetActiveEffectListSaveSize(SaveSizeListNode* apActi
         uiSize += 2;
     }
     uiSize += 2;
-    while (apActiveEffectList && !apActiveEffectList->_ref_008256d0())
+    while (apActiveEffectList && !apActiveEffectList->IsEmpty_008256d0())
     {
-        uiSize += ActiveEffect_UpdateState_00805810(*apActiveEffectList->_ref_006815c0(), apActor);
-        apActiveEffectList = apActiveEffectList->_ref_00726070();
+        uiSize += GetActiveEffectSaveSize(*apActiveEffectList->GetItem_ref_006815c0(), apActor);
+        apActiveEffectList = apActiveEffectList->BSstrcat_00726070_2();
     }
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
-        SaveChangeHeader* pHeader = static_cast<SaveChangeHeader*>(g_pSaveLoadGameStub->FUN_004fd3e0());
+        SaveChangeHeader* pHeader = static_cast<SaveChangeHeader*>(g_pSaveLoadGameStub->GetHitSound_004fd3e0());
         if (pHeader)
         {
             SaveSizeForm* pForm = LookupFormByNumericID(pHeader->formID);
@@ -1161,28 +1175,28 @@ struct ProcessRefreshDispatch : OpaqueVirtualInterface<351>
 
 struct ActiveEffectListBridge
 {
-    bool FUN_008256d0();
-    ActiveEffect** FUN_006815c0();
-    ActiveEffectListBridge* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    ActiveEffect** GetItem_Class_006815c0();
+    ActiveEffectListBridge* BSstrcat_00726070();
 };
 // @fnv 0x00806130
-// src: XBOX_PDB 0x00806130
+// src: XBOX_RETAIL_PDB 0x00806130
 // pdb: ActiveEffect::FinishInitLoadGameActiveEffectList | ActiveEffect.obj | retail, upstream name already matches, high
 // pdb params: apActiveEffectList, apActor
 // pdb locals: peffect
 void __cdecl ActiveEffect_FinishInitLoadGameActiveEffectList(ActiveEffectListBridge* apActiveEffectList, Actor* apActor)
 {
-    while (apActiveEffectList != 0 && !apActiveEffectList->FUN_008256d0())
+    while (apActiveEffectList != 0 && !apActiveEffectList->IsEmpty_Class_008256d0())
     {
-        ActiveEffect* effect = *apActiveEffectList->FUN_006815c0();
+        ActiveEffect* effect = *apActiveEffectList->GetItem_Class_006815c0();
         effect->FinishLoadGameTES(reinterpret_cast<Actor*>(apActor));
-        apActiveEffectList = apActiveEffectList->FUN_00726070();
+        apActiveEffectList = apActiveEffectList->BSstrcat_00726070();
     }
     if (apActor != 0)
     {
-        if (apActor->FUN_008d8520())
+        if (apActor->BSShaderNoLightingProperty_GetBaseTexture())
         {
-            ProcessRefreshDispatch* dispatcher = (ProcessRefreshDispatch*)apActor->FUN_008d8520();
+            ProcessRefreshDispatch* dispatcher = (ProcessRefreshDispatch*)apActor->BSShaderNoLightingProperty_GetBaseTexture();
             dispatcher->Refresh(1, 1, 1);
         }
     }
@@ -1196,7 +1210,7 @@ void __cdecl ActiveEffect_FinishInitLoadGameActiveEffectList(ActiveEffectListBri
 class TESObjectCELL;
 class TESObjectREFR;
 
-extern float DAT_01016970;
+extern float g_fPrjMaxDistance_01016970;
 
 // @fnv 0x0081b650
 MagicHitEffect::MagicHitEffect() : BSTempEffect(0, 0.0f)
@@ -1204,7 +1218,7 @@ MagicHitEffect::MagicHitEffect() : BSTempEffect(0, 0.0f)
     pTarget = 0;
     pEffect = 0;
     m_fFirstFloatValue = 0.0f;
-    m_fParticleParameter5 = DAT_01016970;
+    m_fParticleParameter5 = g_fPrjMaxDistance_01016970;
     bWasPlaying = 0;
 }
 
@@ -1224,7 +1238,7 @@ struct SoundData36
 
 struct MidObj
 {
-    int __thiscall GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int __thiscall GetFormID_0084e3a0_2();
     SoundData36 __thiscall CopyBig();
 };
 
@@ -1365,7 +1379,7 @@ struct ObjB
 {
     virtual void FirstVirtual();
     virtual ObjC* GetObjC();
-    Obj14* __thiscall FUN_00822b40();
+    Obj14* __thiscall GetOwnerActor_00822b40();
 };
 struct Obj80
 {
@@ -1379,7 +1393,7 @@ struct Obj80
 };
 struct AudioSys
 {
-    BSSoundHandle __thiscall GetSoundHandleByFormID_00ad73b0(int a, int b);
+    BSSoundHandle __thiscall BSAudio_GetSoundHandleByNumericID(int a, int b);
 };
 AudioSys* __cdecl BSAudio_QInstance();
 void* __cdecl GetFlagMask(int v);
@@ -1393,19 +1407,19 @@ void __thiscall ActiveEffect::StartSound()
     int var10_2;
     Obj14* var4;
     bool flag_;
-    var10_2 = reinterpret_cast<MidObj*>(FUN_007df1d0()->GetHitSound()) ? reinterpret_cast<MidObj*>(FUN_007df1d0()->GetHitSound())->GetHavokWorldObjectCountInSceneGraph_0084e3a0() : 0;
+    var10_2 = reinterpret_cast<MidObj*>(ActiveEffect_GetEffectSetting()->GetHitSound()) ? reinterpret_cast<MidObj*>(ActiveEffect_GetEffectSetting()->GetHitSound())->GetFormID_0084e3a0_2() : 0;
     if (var10_2 != 0)
     {
-        if (reinterpret_cast<ObjB*>(FUN_0059bb30()))
+        if (reinterpret_cast<ObjB*>(GetThreadID_0059bb30()))
         {
-            if (reinterpret_cast<Obj80*>(FUN_0044ddc0())->GetVal18() != 4)
+            if (reinterpret_cast<Obj80*>(GetFlags_0044ddc0_2())->GetVal18() != 4)
             {
                 BSSoundHandle sound8;
-                var4 = reinterpret_cast<ObjB*>(FUN_0059bb30()) ? reinterpret_cast<ObjB*>(FUN_0059bb30())->FUN_00822b40() : 0;
-                flag_ = FUN_007df1d0()->IsFlagSet_00403e60(0x400);
-                if (reinterpret_cast<MidObj*>(FUN_007df1d0()->GetHitSound()))
+                var4 = reinterpret_cast<ObjB*>(GetThreadID_0059bb30()) ? reinterpret_cast<ObjB*>(GetThreadID_0059bb30())->GetOwnerActor_00822b40() : 0;
+                flag_ = ActiveEffect_GetEffectSetting()->EffectSetting_IsFlagSet(0x400);
+                if (reinterpret_cast<MidObj*>(ActiveEffect_GetEffectSetting()->GetHitSound()))
                 {
-                    flag_ = GetFlagMask(reinterpret_cast<MidObj*>(FUN_007df1d0()->GetHitSound())->CopyBig().f4) ? true : false;
+                    flag_ = GetFlagMask(reinterpret_cast<MidObj*>(ActiveEffect_GetEffectSetting()->GetHitSound())->CopyBig().f4) ? true : false;
                 }
                 if (var4)
                 {
@@ -1416,11 +1430,11 @@ void __thiscall ActiveEffect::StartSound()
                 else
                 {
                     ObjC* objC2;
-                    objC2 = reinterpret_cast<ObjB*>(FUN_0059bb30())->GetObjC();
+                    objC2 = reinterpret_cast<ObjB*>(GetThreadID_0059bb30())->GetObjC();
                     if (objC2)
                     {
                         struct { float x, y, z; } pt5;
-                        BSSoundHandle sound2 = BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(var10_2, 0x102);
+                        BSSoundHandle sound2 = BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID(var10_2, 0x102);
                         *reinterpret_cast<NiPoint3*>(&pt5) = *objC2->GetPoint1f4();
                         sound2.SetPosition(pt5.x, pt5.y, pt5.z);
                         sound2.Play(flag_);
@@ -1443,6 +1457,7 @@ void __thiscall ActiveEffect::StartSound()
 
 
 // @fnv 0x00804f80
+// src: XBOX_RETAIL_PDB 0x00804f80
 // pdb: ActiveEffect::GetSaveSize | ActiveEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: isize, plist, phitEffect, btempNoHitEffect
@@ -1459,7 +1474,7 @@ unsigned short ActiveEffect::GetSaveSize(Actor* apActor)
     usSize += 4;
     usSize += 4;
     usSize += 4;
-    if (g_TESSaveLoadGame->FUN_008df040() >= 42)
+    if (g_TESSaveLoadGame->Version() >= 42)
     {
         usSize += 1;
         BSSimpleList<MagicHitEffect*>* pIter = pHitEffectList;
@@ -1471,11 +1486,11 @@ unsigned short ActiveEffect::GetSaveSize(Actor* apActor)
             pIter = pIter->GetNext();
         }
     }
-    if (g_TESSaveLoadGame->FUN_008df040() >= 72)
+    if (g_TESSaveLoadGame->Version() >= 72)
     {
         usSize += 4;
     }
-    else if (g_TESSaveLoadGame->FUN_008df040() >= 65)
+    else if (g_TESSaveLoadGame->Version() >= 65)
     {
         char b = 0;
         usSize += 1;
@@ -1493,40 +1508,41 @@ struct TargetSaveID
 };
 struct SourceSaveID
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct HitEffectSaveNode
 {
-    bool FUN_008256d0();
-    MagicHitEffect** FUN_006815c0();
-    HitEffectSaveNode* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    MagicHitEffect** GetItem_Class_006815c0();
+    HitEffectSaveNode* BSstrcat_00726070();
 };
 // @fnv 0x008050d0
+// src: XBOX_RETAIL_PDB 0x008050d0
 // pdb: ActiveEffect::SaveGame | ActiveEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: isourceID, icasterID, itargetID, plist, pcount, ccount, chitEffectType, phitEffect, btempNoHitEffect
 void ActiveEffect::SaveGame(Actor* apActor)
 {
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&m_fEffectMagnitude, 4);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&bActive, 1);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&bEffectFlag, 1);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&bWasPlaying, 1);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&bPickResultFound, 1);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&m_bEffectState, 1);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&m_fElapsedTime, 4);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&fDuration, 4);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&m_fEffectMagnitude, 4);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&bActive, 1);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&bEffectFlag, 1);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&bWasPlaying, 1);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&bPickResultFound, 1);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&m_bEffectState, 1);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&m_fElapsedTime, 4);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&fDuration, 4);
     unsigned int casterID = 0;
     if (m_pEffectInstance)
         casterID = ((CasterSaveID*)m_pEffectInstance)->MagicCaster_GetMagicCasterFormID();
-    DAT_011de45c->TESSaveLoadGame_SaveNumericID(&casterID, 4u);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&casterID, 4u);
     unsigned int targetID = 0;
     if (pTarget)
         targetID = ((TargetSaveID*)pTarget)->RefreshItem();
-    DAT_011de45c->TESSaveLoadGame_SaveNumericID(&targetID, 4u);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&targetID, 4u);
     unsigned int sourceID = 0;
     if (pSource)
-        sourceID = ((SourceSaveID*)pSource)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    DAT_011de45c->TESSaveLoadGame_SaveNumericID(&sourceID, 4u);
+        sourceID = ((SourceSaveID*)pSource)->GetFormID_0084e3a0_2();
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&sourceID, 4u);
     {
         // Local identifiers preserve the original MSVC9 stack allocation.
         unsigned char a;           // hit-effect count
@@ -1535,39 +1551,39 @@ void ActiveEffect::SaveGame(Actor* apActor)
         MagicHitEffect* d;  // current hit effect
         bool e;                    // legacy flag
         unsigned char* f;          // saved count position
-        if (DAT_011de45c->FUN_008df040() >= 42)
+        if (g_TESSaveLoadGame_011de45c_2->Version() >= 42)
         {
             a = 0;
-            f = reinterpret_cast<unsigned char*>(DAT_011de45c->FUN_00825c00());
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&a, 1);
+            f = reinterpret_cast<unsigned char*>(g_TESSaveLoadGame_011de45c_2->GetSection_00825c00());
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&a, 1);
             b = (HitEffectSaveNode*)pHitEffectList;
-            while (b && !b->FUN_008256d0())
+            while (b && !b->IsEmpty_Class_008256d0())
             {
-                d = *b->FUN_006815c0();
+                d = *b->GetItem_Class_006815c0();
                 c = static_cast<unsigned char>(d->GetType());
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&c, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&c, 1);
                 d->SaveGame(this, reinterpret_cast<TESObjectREFR*>(apActor));
                 ++a;
-                b = b->FUN_00726070();
+                b = b->BSstrcat_00726070();
             }
             *f = a;
         }
-        if (DAT_011de45c->FUN_008df040() >= 72)
+        if (g_TESSaveLoadGame_011de45c_2->Version() >= 72)
         {
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&iFlags, 4);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&iFlags, 4);
         }
-        else if (DAT_011de45c->FUN_008df040() >= 65)
+        else if (g_TESSaveLoadGame_011de45c_2->Version() >= 65)
         {
             e = HasFlag(1);
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&e, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&e, 1);
         }
     }
 }
 
-struct ShaderHitEffect : FUN_0081c530
+struct ShaderHitEffect : MagicShaderHitEffect_View
 {
     static void* operator new(unsigned int);
-    static void operator delete(void*);
+    static void operator delete(void*, unsigned int size);
     ShaderHitEffect();
 };
 struct ModelHitEffect : MagicHitEffect
@@ -1590,7 +1606,7 @@ struct ModelHitEffect : MagicHitEffect
     unsigned int unk64;
     unsigned int unk68;
     static void* operator new(unsigned int);
-    static void operator delete(void*);
+    static void operator delete(void*, unsigned int size);
     ModelHitEffect();
 };
 struct HitEffectList : BSSimpleList<MagicHitEffect*>
@@ -1602,6 +1618,7 @@ extern const char hitEffectLoadWarning[];
 void __cdecl HitEffectWarning(const char*, ...);
 // Reads an active magic effect's fields from the save stream, recreates its hit effects, and reads flags or a version-gated byte.
 // @fnv 0x00805330
+// src: XBOX_RETAIL_PDB 0x00805330
 // pdb: ActiveEffect::LoadGame | ActiveEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: isourceID, icasterID, itargetID, ccount, i, chitEffectType, phitEffect, btempNoHitEffect
@@ -1616,26 +1633,26 @@ void ActiveEffect::LoadGame(Actor* apActor)
     MagicHitEffect* d;  // Hit effect being restored.
     unsigned char g;    // Number of saved hit effects.
     unsigned int h;     // Serialized target form ID.
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&m_fEffectMagnitude, 4);
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&bActive, 1);
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&bEffectFlag, 1);
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&bWasPlaying, 1);
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&bPickResultFound, 1);
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&m_bEffectState, 1);
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&m_fElapsedTime, 4);
-    DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&fDuration, 4);
-    DAT_011de45c->FUN_00857aa0(&a, 4);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&m_fEffectMagnitude, 4);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&bActive, 1);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&bEffectFlag, 1);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&bWasPlaying, 1);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&bPickResultFound, 1);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&m_bEffectState, 1);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&m_fElapsedTime, 4);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&fDuration, 4);
+    g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&a, 4);
     m_pEffectInstance = (MagicCaster*)a;
-    DAT_011de45c->FUN_00857aa0(&h, 4);
+    g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&h, 4);
     pTarget = (MagicTarget*)h;
-    DAT_011de45c->FUN_00857aa0(&f, 4);
+    g_TESSaveLoadGame_011de45c_2->LoadNumericID_Class(&f, 4);
     pSource = (TESBoundObject*)f;
-    if (DAT_011de45c->FUN_008df040() >= 42)
+    if (g_TESSaveLoadGame_011de45c_2->Version() >= 42)
     {
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&g, 1);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&g, 1);
         for (b = 0; b < g; ++b)
         {
-            DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&c, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&c, 1);
             d = 0;
             switch (c)
             {
@@ -1656,11 +1673,11 @@ void ActiveEffect::LoadGame(Actor* apActor)
                 ((HitEffectList*)pHitEffectList)->AddHead(d);
         }
     }
-    if (DAT_011de45c->FUN_008df040() >= 72)
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&iFlags, 4);
-    else if (DAT_011de45c->FUN_008df040() >= 65)
+    if (g_TESSaveLoadGame_011de45c_2->Version() >= 72)
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&iFlags, 4);
+    else if (g_TESSaveLoadGame_011de45c_2->Version() >= 65)
     {
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&e, 1);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&e, 1);
         if (e)
             static_cast<EffectStateAccess*>(this)->ActiveEffect_ForceNoHitEffect();
     }
@@ -1700,12 +1717,13 @@ class SaveEffectObj
 
 // Writes the effect's save word (version >= 0x2a), owner key, a checked flag byte, then calls SaveData.
 // @fnv 0x00805880
+// src: XBOX_RETAIL_PDB 0x00805880
 // pdb: ActiveEffect::SaveActiveEffect | ActiveEffect.obj | retail, object-file run extension, high
 // pdb params: apEffect, apActor
 // pdb locals: ieffectIndex, ispellID, isize
 void SaveEffectData(SaveEffectObj* apEffect, unsigned int apActor)
 {
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x2a)
+    if (g_TESSaveLoadGame->Version() >= 0x2a)
     {
         unsigned short usSaveWord = apEffect->GetSaveWord(apActor);
         g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&usSaveWord, 2);
@@ -1717,13 +1735,13 @@ void SaveEffectData(SaveEffectObj* apEffect, unsigned int apActor)
     apEffect->SaveData(apActor);
 }
 
-namespace fnv_00805b40 {
-class GlobalObject_0045cf30
+namespace fnv_SaveActiveEffectList {
+class ConstructBoolSetting_GlobalObject
 {
   public:
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
+extern ConstructBoolSetting_GlobalObject bDebugSaveBuffer;
 struct FormIDEntry
 {
     unsigned int formID;
@@ -1824,7 +1842,7 @@ void ProcessActiveEffect(ActiveEffect* apEffect, Actor* apActor);
 
 // Serializes the active-effect list for an actor, writing a block marker and size, counting entries, and logging the block size when debug output is enabled.
 // @fnv 0x00805b40
-// src: COMMUNITY 0x00805b40
+// src: XBOX_RETAIL_PDB 0x00805b40
 // pdb: ActiveEffect::SaveActiveEffectList | ActiveEffect.obj | retail, object-file run extension, high
 // pdb params: apActiveEffectList, apActor
 // pdb locals: icount, itempStartPosition, iblockSize, pcount, pblockSize, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition
@@ -1832,18 +1850,18 @@ void ActiveEffect_SaveActiveEffectList(AENode* apActiveEffectList, Actor* apActo
 {
     unsigned short usZero6 = 0;
     char* pSizePos8 = 0;
-    char* pStart4 = reinterpret_cast<char*>(g_SaveLoadMgr->FUN_00825c00());
-    if (*g_011de4e8.Bool())
-        pStart4 = reinterpret_cast<char*>(g_SaveLoadMgr->FUN_00825c00());
+    char* pStart4 = reinterpret_cast<char*>(g_SaveLoadMgr->GetSection_00825c00());
+    if (*bDebugSaveBuffer.Bool())
+        pStart4 = reinterpret_cast<char*>(g_SaveLoadMgr->GetSection_00825c00());
     if (g_SaveLoadMgr->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int uiMarker = 0x424c4f4b;
         g_SaveLoadMgr->TESSaveLoadGame_SaveGameDataOLD(&uiMarker, 4);
-        pSizePos8 = reinterpret_cast<char*>(g_SaveLoadMgr->FUN_00825c00());
+        pSizePos8 = reinterpret_cast<char*>(g_SaveLoadMgr->GetSection_00825c00());
         g_SaveLoadMgr->TESSaveLoadGame_SaveGameDataOLD(&usZero6, 2);
     }
     unsigned short usCount2 = 0;
-    char* pCountPos3 = reinterpret_cast<char*>(g_SaveLoadMgr->FUN_00825c00());
+    char* pCountPos3 = reinterpret_cast<char*>(g_SaveLoadMgr->GetSection_00825c00());
     g_SaveLoadMgr->TESSaveLoadGame_SaveGameDataOLD(&usCount2, 2);
     while (apActiveEffectList && !apActiveEffectList->IsEmpty())
     {
@@ -1852,10 +1870,10 @@ void ActiveEffect_SaveActiveEffectList(AENode* apActiveEffectList, Actor* apActo
         apActiveEffectList = apActiveEffectList->GetNext();
     }
     *(unsigned short*)pCountPos3 = usCount2;
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
-        char* pEnd6 = reinterpret_cast<char*>(g_SaveLoadMgr->FUN_00825c00());
-        FormIDEntry* pHeader2 = static_cast<FormIDEntry*>(g_SaveLoadMgr->FUN_004fd3e0());
+        char* pEnd6 = reinterpret_cast<char*>(g_SaveLoadMgr->GetSection_00825c00());
+        FormIDEntry* pHeader2 = static_cast<FormIDEntry*>(g_SaveLoadMgr->GetHitSound_004fd3e0());
         if (pHeader2)
         {
             SaveForm* pForm = LookupFormByID(pHeader2->formID);
@@ -1871,7 +1889,7 @@ void ActiveEffect_SaveActiveEffectList(AENode* apActiveEffectList, Actor* apActo
     }
     if (g_SaveLoadMgr->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        char* pCur = reinterpret_cast<char*>(g_SaveLoadMgr->FUN_00825c00());
+        char* pCur = reinterpret_cast<char*>(g_SaveLoadMgr->GetSection_00825c00());
         {
             char* pBlockStart = pSizePos8;
             if (pCur > pBlockStart + 0xffff)
@@ -1881,7 +1899,7 @@ void ActiveEffect_SaveActiveEffectList(AENode* apActiveEffectList, Actor* apActo
         }
     }
 }
-}  // namespace fnv_00805b40
+}  // namespace fnv_SaveActiveEffectList
 
 struct SaveFormBuf : public BGSSaveFormBuffer
 {
@@ -1900,6 +1918,7 @@ struct SaveHitNode
 
 // Serializes the active effect's fields, caster/target/spell IDs, source form and hit effects into the save buffer.
 // @fnv 0x00806230
+// src: XBOX_RETAIL_PDB 0x00806230
 // pdb: ActiveEffect::SaveGame | ActiveEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: isourceID, icasterID, itargetID, plist, pcount, ccount, chitEffectType, phitEffect, btempNoHitEffect
@@ -1933,24 +1952,24 @@ void ActiveEffect::SaveGame(BGSSaveFormBuffer* apBuffer)
         }
         pNode = pNode->GetNext();
     }
-    apBuffer->SaveVariableSizedValue_00865ff0(iCount7, uiOffset2);
+    apBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(iCount7, uiOffset2);
 }
 
-class B806840EffectItem;
+class ActiveEffect_SaveActiveEffectBGS_EffectItem;
 
-class B806840EffectItem
+class ActiveEffect_SaveActiveEffectBGS_EffectItem
 {
   public:
     EffectSetting* GetEffectSetting();
 };
 
-class B806840EffectList
+class EffectItemList_EffectList
 {
   public:
-    bool Contains(B806840EffectItem* apEffect);
+    bool Contains(ActiveEffect_SaveActiveEffectBGS_EffectItem* apEffect);
 };
 
-class B806840SaveBuffer
+class BGSSaveGameBuffer_SaveBuffer
 {
   public:
     void SerializeFormData(unsigned int aiFormID, unsigned int aiUnusuedMetaDataArg);
@@ -1968,10 +1987,10 @@ class B806840SaveBuffer
 // pdb note: debug build links it to ActiveEffect::SaveActiveEffect
 // pdb params: apActiveEffectList, apActor
 // pdb locals: icount, itempStartPosition, iblockSize, pcount, pblockSize, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void __cdecl ActiveEffect_SaveActiveEffectBGS(B806840SaveBuffer* pkBuffer, ActiveEffect* pkEffect)
+void __cdecl ActiveEffect_SaveActiveEffectBGS(BGSSaveGameBuffer_SaveBuffer* pkBuffer, ActiveEffect* pkEffect)
 {
     pkBuffer->SerializeFormData(pkEffect->pSpell ? GetMagicItemFormID(pkEffect->pSpell) : 0, 0);
-    bool bInList2 = ((B806840EffectList*)(reinterpret_cast<char*>(pkEffect->pSpell) + (offsetof(MagicItem, m_iEffectCount) - offsetof(EffectItemList, m_iEffectCount))))->Contains(reinterpret_cast<B806840EffectItem*>(pkEffect->pEffect));
+    bool bInList2 = ((EffectItemList_EffectList*)(reinterpret_cast<char*>(pkEffect->pSpell) + (offsetof(MagicItem, m_iEffectCount) - offsetof(EffectItemList, m_iEffectCount))))->Contains(reinterpret_cast<ActiveEffect_SaveActiveEffectBGS_EffectItem*>(pkEffect->pEffect));
     pkBuffer->SaveData(&bInList2, 1, 0);
     int eArchetype2 = pkEffect->pEffect->GetEffectSetting()->GetArchetype();
     pkBuffer->SaveInt(eArchetype2);
@@ -1984,10 +2003,11 @@ void __cdecl ActiveEffect_SaveActiveEffectBGS(B806840SaveBuffer* pkBuffer, Activ
 
 
 TESForm* TESForm_GetFormByNumericID(unsigned int id);
-MagicCaster* FUN_00818c60(MagicCaster* aiFormID);
-MagicTarget* FUN_00825550(MagicTarget* aiFormID);
+MagicCaster* GetMagicCasterByNumericID(MagicCaster* aiFormID);
+MagicTarget* GetMagicTargetByNumericID(MagicTarget* aiFormID);
 
 // @fnv 0x00805670
+// src: XBOX_RETAIL_PDB 0x00805670
 // pdb: ActiveEffect::InitLoadGame | ActiveEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 // pdb locals: isourceID, icasterID, itargetID, plist, phitEffect
@@ -1998,14 +2018,14 @@ void ActiveEffect::InitLoadGame(Actor* apActor)
     TESBoundObject* source;
     pkCaster = m_pEffectInstance;
     if (pkCaster)
-        m_pEffectInstance = FUN_00818c60(pkCaster);
+        m_pEffectInstance = GetMagicCasterByNumericID(pkCaster);
     pkTarget = pTarget;
     if (pkTarget)
-        pTarget = FUN_00825550(pkTarget);
+        pTarget = GetMagicTargetByNumericID(pkTarget);
     source = pSource;
     if (pkTarget)
         pSource = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID((unsigned int)source));
-    if (DAT_011de45c->FUN_008df040() >= 0x2a)
+    if (g_TESSaveLoadGame_011de45c_2->Version() >= 0x2a)
     {
         BSSimpleList<MagicHitEffect*>* it = pHitEffectList;
         while (it && !it->IsEmpty())
@@ -2017,12 +2037,12 @@ void ActiveEffect::InitLoadGame(Actor* apActor)
     }
 }
 
-struct Shell81c530 : public FUN_0081c530
+struct MagicShaderHitEffect_Class : public MagicShaderHitEffect_View
 {
     static void* operator new(unsigned int size);
-    Shell81c530();
+    MagicShaderHitEffect_Class();
 };
-struct FUN_0081f220 : public MagicHitEffect
+struct ConstructHitEffectDefault_Class : public MagicHitEffect
 {
     static void* operator new(unsigned int size);
     int field28;
@@ -2042,19 +2062,20 @@ struct FUN_0081f220 : public MagicHitEffect
     int field60;
     int field64;
     int field68;
-    FUN_0081f220();
+    ConstructHitEffectDefault_Class();
 };
-struct FUN_00470440
+struct ConstructSimpleListNode_Class
 {
     MagicHitEffect* m_item;
-    FUN_00470440* m_pkNext;
-    FUN_00470440(BGSPerkEntry* const& item);
+    ConstructSimpleListNode_Class* m_pkNext;
+    ConstructSimpleListNode_Class(BGSPerkEntry* const& item);
 };
 TESForm* TESForm_GetFormByNumericID(unsigned int id);
 void __cdecl FNV_Warning(const char* fmt, ...);
 
 // Reads effect fields and tagged hit effects from the buffer, loads each effect, and adds it to pHitEffectList.
 // @fnv 0x00806420
+// src: XBOX_RETAIL_PDB 0x00806420
 // pdb: ActiveEffect::LoadGame | ActiveEffect.obj | retail, string-set bridge, high
 // pdb params: apActor
 // pdb locals: isourceID, icasterID, itargetID, ccount, i, chitEffectType, phitEffect, btempNoHitEffect
@@ -2072,8 +2093,8 @@ void ActiveEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->ReadFormIdentifier(&m_pEffectInstance);
     apLoadGameBuffer->ReadFormIdentifier(&pTarget);
     apLoadGameBuffer->ReadFormIdentifier(&pMagicItem);
-    pSource = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apLoadGameBuffer->FUN_008648a0()));
-    int count = apLoadGameBuffer->FUN_00864a60();
+    pSource = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apLoadGameBuffer->LoadFormID()));
+    int count = apLoadGameBuffer->LoadVariableSizedValue();
     for (unsigned int i = 0; i < (unsigned int)count; ++i)
     {
         MagicHitEffect* pHitEffect;
@@ -2083,21 +2104,21 @@ void ActiveEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         switch (uiTag)
         {
         case 5:
-            pHitEffect = (MagicHitEffect*)new Shell81c530();
+            pHitEffect = (MagicHitEffect*)new MagicShaderHitEffect_Class();
             break;
         case 6:
-            pHitEffect = (MagicHitEffect*)new FUN_0081f220();
+            pHitEffect = (MagicHitEffect*)new ConstructHitEffectDefault_Class();
             break;
         default:
             FNV_Warning("SAVELOAD: Unknown magic hit effect type: %i", uiTag);
             break;
         }
-        pHitEffect->FUN_00984f60(reinterpret_cast<unsigned int>(this));
+        pHitEffect->FORenderedTerminal_Construct_00984f60(reinterpret_cast<unsigned int>(this));
         ((BSTempEffect*)pHitEffect)->LoadGame(apLoadGameBuffer);
         if (pHitEffectList == 0)
         {
             pHitEffectList =
-                (BSSimpleList<MagicHitEffect*>*)new FUN_00470440(reinterpret_cast<BGSPerkEntry*&>(pHitEffect));
+                (BSSimpleList<MagicHitEffect*>*)new ConstructSimpleListNode_Class(reinterpret_cast<BGSPerkEntry*&>(pHitEffect));
         }
         else
         {
@@ -2221,7 +2242,7 @@ class ActiveEffectList_5d40 : public BSSimpleList<ActiveEffect*>
 };
 
 // @fnv 0x00805d40
-// src: XBOX_PDB 0x00805d40
+// src: XBOX_RETAIL_PDB 0x00805d40
 // pdb: ActiveEffect::LoadActiveEffectList | ActiveEffect.obj | retail, string-set bridge, high
 // pdb params: apActiveEffectList, apActor
 // pdb locals: plist, icount, istartBufferPosition, iblockSize, i, fvampirismMagnitude, iblockHeader, pheader, pform, peffect, pvampirismEffect, icurrentBufferPosition
@@ -2263,10 +2284,10 @@ void ActiveEffect_LoadActiveEffectList(ActiveEffectList_5d40* apActiveEffectList
                 FNV_Warning(
                     "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Current version is %i",
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Magic\\ActiveEffect.cpp", 1000,
-                    (int)g_TESSaveLoadGame->FUN_008df040());
+                    (int)g_TESSaveLoadGame->Version());
             }
         }
-        i = g_TESSaveLoadGame->FUN_00825c00();
+        i = g_TESSaveLoadGame->GetSection_00825c00();
         g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&a, 2);
     }
 
@@ -2302,7 +2323,7 @@ void ActiveEffect_LoadActiveEffectList(ActiveEffectList_5d40* apActiveEffectList
 
     if (g_TESSaveLoadGame->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        e = g_TESSaveLoadGame->FUN_00825c00();
+        e = g_TESSaveLoadGame->GetSection_00825c00();
         c = (SaveLoadRecord_5d40*)g_TESSaveLoadGame->BGSProjectile_GetExplosion();
         if (c)
         {
@@ -2332,7 +2353,7 @@ void ActiveEffect_LoadActiveEffectList(ActiveEffectList_5d40* apActiveEffectList
                     "SAVELOAD: LoadGame Buffer overrun of %i bytes in file %s on line %i.  Current version is %i",
                     e - ((unsigned int)a + i),
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Magic\\ActiveEffect.cpp", 1039,
-                    (int)g_TESSaveLoadGame->FUN_008df040());
+                    (int)g_TESSaveLoadGame->Version());
             }
             else if (e < (unsigned int)a + i)
             {
@@ -2340,7 +2361,7 @@ void ActiveEffect_LoadActiveEffectList(ActiveEffectList_5d40* apActiveEffectList
                     "SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Current version is %i",
                     ((unsigned int)a + i) - e,
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Magic\\ActiveEffect.cpp", 1039,
-                    (int)g_TESSaveLoadGame->FUN_008df040());
+                    (int)g_TESSaveLoadGame->Version());
             }
         }
     }
@@ -2348,24 +2369,25 @@ void ActiveEffect_LoadActiveEffectList(ActiveEffectList_5d40* apActiveEffectList
 
 struct HitEffectNode
 {
-    bool _ref_008256d0();
-    MagicHitEffect** _ref_006815c0();
-    HitEffectNode* _ref_00726070();
+    bool IsEmpty_008256d0();
+    MagicHitEffect** GetItem_ref_006815c0();
+    HitEffectNode* BSstrcat_00726070_2();
 };
 
 
 // @fnv 0x00803ed0
+// src: XBOX_RETAIL_PDB 0x00803ed0
 // pdb: ActiveEffect::~ActiveEffect | ActiveEffect.obj | retail, upstream name already matches, high
 // pdb locals: plist, peffect
 ActiveEffect::~ActiveEffect()
 {
     HitEffectNode* pIter = (HitEffectNode*)pHitEffectList;
-    while (pIter && !pIter->_ref_008256d0())
+    while (pIter && !pIter->IsEmpty_008256d0())
     {
-        MagicHitEffect* pHitEffect = *pIter->_ref_006815c0();
+        MagicHitEffect* pHitEffect = *pIter->GetItem_ref_006815c0();
         pHitEffect->SetByteAt24(1);
-        pHitEffect->FUN_00984f60(0);
-        pIter = pIter->_ref_00726070();
+        pHitEffect->FORenderedTerminal_Construct_00984f60(0);
+        pIter = pIter->BSstrcat_00726070_2();
     }
     if (pHitEffectList)
         pHitEffectList->RemoveAll();

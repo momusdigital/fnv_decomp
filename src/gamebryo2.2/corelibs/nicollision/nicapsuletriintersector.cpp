@@ -42,7 +42,7 @@ struct CollisionTriangle
     NiPoint3 origin, edge0, edge1;
     NiPoint3 NiTrigon_GetNormal() const;
 };
-struct S_eb5ce0_Obj
+struct NiCapsuleTriIntersector
 {
     int unk00;
     int unk04;
@@ -63,10 +63,10 @@ struct S_eb5ce0_Obj
 };
 // Computes the contact point and opposing triangle normal, then applies motion at the contact time in mode 2.
 // @fnv 0x00eb5ce0
-// src: GAMEBRYO_SRC 0x00eb5ce0
+// src: XBOX_RETAIL_PDB 0x00eb5ce0
 // pdb: NiCapsuleTriIntersector::ComputeContactInformation | NiCapsuleTriIntersector.obj | retail, upstream name already matches, high
 // pdb params: kV0, kV1
-void S_eb5ce0_Obj::NiCapsuleTriIntersector_ComputeContactInformation(int kV0, const NiPoint3* kV1)
+void NiCapsuleTriIntersector::NiCapsuleTriIntersector_ComputeContactInformation(int kV0, const NiPoint3* kV1)
 {
     p20 = (triangle.origin + triangle.edge0 * s64) + triangle.edge1 * s68;
     p2c = -triangle.NiTrigon_GetNormal();
@@ -76,7 +76,7 @@ void S_eb5ce0_Obj::NiCapsuleTriIntersector_ComputeContactInformation(int kV0, co
     }
 }
 
-extern double DAT_01012070;
+extern double g_maxLen_01012070;
 // Two 12-byte points describe the capsule axis; shared Pair holds two integers (8 bytes).
 struct CapsuleAxis
 {
@@ -120,5 +120,5 @@ float Native856::Evaluate(const NiPoint3* apOffset, const NiPoint3* b, float s)
     pair.points[0] += *apOffset * s;
     localTriple.points[0] += *b * s;
     float time;
-    return (float)((double)(NiSqrDistance_Compute_00eb1d20(pair.points, localTriple.points, &time, &p, &q) * scale) - DAT_01012070);
+    return (float)((double)(NiSqrDistance_Compute_00eb1d20(pair.points, localTriple.points, &time, &p, &q) * scale) - g_maxLen_01012070);
 }

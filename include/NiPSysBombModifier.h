@@ -22,10 +22,10 @@ public:
     virtual void Update(float time, NiPSysData* data);
 
     void ProcessClone_00c2e610(CloningProcess& process);
-    bool IsEqual_00c2eaf0(NiObject* object);
-    void Update_00c2e670(float time, NiPSysData* data);
-    bool FUN_00c31830(NiObject* object);
-    void FUN_00c319e0(StrArr* strings);
+    bool NiObject_IsEqual(NiObject* object);
+    void NiPSysModifier_Update(float time, NiPSysData* data);
+    bool NiPSysModifier_IsEqual(NiObject* object);
+    void NiPSysModifier_GetViewerStrings(StrArr* strings);
     void AppendToStrings(StrArr* strings);
     NiObject* Bomb();
 

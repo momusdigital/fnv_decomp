@@ -61,7 +61,7 @@ class BEB3890Base
 };
 
 // pdb: class NiBoxCapsuleIntersector, size 0x50, bases: NiIntersector, 4 members
-class NiBoxCapsuleIntersector : public BEB3890Base // src: EXE 0x010f1af4 (vtable; old: FUN_00eb3890_cls)
+class NiBoxCapsuleIntersector : public BEB3890Base // src: EXE 0x010f1af4 (vtable; old: NiBoxCapsuleIntersector::NiBoxCapsuleIntersector)
 {
   public:
     NiBoxCapsuleIntersector(BEB3890Body* kBox, BEB3890Body* kCapsule, float fMaxTime, float fDerivativeTimeStep, float fPseudodistanceThreshold, int iMaxIterations);
@@ -76,6 +76,7 @@ class NiBoxCapsuleIntersector : public BEB3890Base // src: EXE 0x010f1af4 (vtabl
 };
 
 // @fnv 0x00eb3890
+// src: XBOX_RETAIL_PDB 0x00eb3890
 // pdb: NiBoxCapsuleIntersector::NiBoxCapsuleIntersector | NiBoxCapsuleIntersector.obj | retail, call graph (shared callers), high
 // pdb params: kBox, kCapsule, fMaxTime, fDerivativeTimeStep, fPseudodistanceThreshold, iMaxIterations
 // pdb locals: i

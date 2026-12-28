@@ -3,7 +3,7 @@
 #include "../../../../include/NiTexturingProperty.h"
 
 // @fnv 0x00533f40
-// src: COMMUNITY 0x00533f40
+// src: XBOX_DEBUG_PDB 0x00533f40
 // pdb: NiTexturingProperty::SetBaseMap | TESLand.obj | debug, upstream name already matches, high
 // pdb params: pkMap
 // pdb locals: pkOld

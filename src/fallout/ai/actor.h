@@ -46,6 +46,7 @@ int Actor::GetBaseLevel()
 }
 
 // @fnv 0x008a3b30
+// src: XBOX_RETAIL_PDB 0x008a3b30
 // pdb: Actor::IsMoving | Animation.obj | retail, upstream name already matches, high
 bool Actor::IsMoving()
 {
@@ -57,6 +58,7 @@ BSSimpleList<ActiveEffect*>* MiddleHighProcess::GetActiveEffectList() const
     return pActiveEffectList;
 }
 // @fnv 0x004997b0
+// src: XBOX_RETAIL_PDB 0x004997b0
 // pdb: Actor::IsSneaking | Animation.obj | retail, upstream name already matches, high
 bool Actor::IsSneaking()
 {
@@ -75,9 +77,9 @@ NiPoint3 Actor::GetMovementPosition()
 // pdb locals: retval
 NiPoint3* Actor::GetMagicCaster(NiPoint3* output)
 {
-    if (!*(unsigned char*)((char*)this + 0x64a) && DAT_011e07d0)
+    if (!*(unsigned char*)((char*)this + 0x64a) && xpCameraB_011e07d0)
     {
-        NiPoint3 result = DAT_011e07d0->NiAVObject_GetWorldTranslate();
+        NiPoint3 result = xpCameraB_011e07d0->NiAVObject_GetWorldTranslate();
         *output = result;
         return output;
     }
@@ -91,7 +93,7 @@ NiPoint3* Actor::GetMagicCaster(NiPoint3* output)
 void Actor::UpdateActorMovement(float delta)
 {
     Animation* pCurrentAnimation;
-    g_011df69c.IsInCombat();
+    g_kActorMovementQueryObject.IsInCombat();
     if (((ActorPacketView*)this)->GetNiNode() && ((ActorPacketView*)this)->GetNiNode()->GetParent())
     {
         GetAnimation();
@@ -102,9 +104,9 @@ void Actor::UpdateActorMovement(float delta)
             GetProcess() && ((ActorProcessView*)GetProcess())->GetBuffer())
         {
             unsigned int steps = 0;
-            if ((unsigned int)(pCurrentAnimation->FUN_00453700() * 1000.0) >
+            if ((unsigned int)(pCurrentAnimation->GetCoverOffset() * 1000.0) >
                 ((ActorProcessView*)GetProcess())->GetTime())
-                steps = ((unsigned int)(pCurrentAnimation->FUN_00453700() * 1000.0) -
+                steps = ((unsigned int)(pCurrentAnimation->GetCoverOffset() * 1000.0) -
                          ((ActorProcessView*)GetProcess())->GetTime()) /
                         33;
             pCurrentAnimation->SetAnimationAmount(((ActorProcessView*)GetProcess())->GetBuffer()->LipSynchAnim_GetPuppetValue(steps));
@@ -135,8 +137,8 @@ void Actor::UpdateActorMovement(float delta)
                     NiControllerSequence* sequence = pCurrentAnimation->GetControllerSequence(1);
                     if (sequence)
                     {
-                        sequence->PathingLOSGridMap_SetSightRadius(sequence->GetEndKeyTime_00508100());
-                        pCurrentAnimation->Update(this, 0.0f, sequence->GetEndKeyTime_00508100());
+                        sequence->PathingLOSGridMap_SetSightRadius(sequence->GetEndTime());
+                        pCurrentAnimation->Update(this, 0.0f, sequence->GetEndTime());
                         pCurrentAnimation->UpdateMovement(this);
                     }
                     RefreshActorData();
@@ -146,11 +148,11 @@ void Actor::UpdateActorMovement(float delta)
         }
         if (pCurrentProcess)
         {
-            if (((BSSimpleArray<ParentSpaceNode, 1024>*)&DAT_011f2250)->GetSize() == 4 && this == DAT_011f21cc)
+            if (((BSSimpleArray<ParentSpaceNode, 1024>*)&actorVats_011f2250)->GetSize() == 4 && this == g_pkUAMVATSTarget_011f21cc)
                 ((ActorProcessView*)pCurrentProcess)
-                    ->Update(this, g_timeGlobal.FUN_0084d030() * DAT_011f2250.GetUpdateTimeScale());
+                    ->Update(this, g_timeGlobal.BSPerformanceTimer_Start() * actorVats_011f2250.GetUpdateTimeScale());
             else
-                ((ActorProcessView*)pCurrentProcess)->Update(this, g_timeGlobal.FUN_0084d030());
+                ((ActorProcessView*)pCurrentProcess)->Update(this, g_timeGlobal.BSPerformanceTimer_Start());
         }
         if (!((ActorPacketView*)this)->IsMoving(false) && ((ActorProcessView*)GetProcess())->IsInIdleState() &&
             pCurrentAnimation && !pCurrentAnimation->GetControllerSequence(4))
@@ -158,14 +160,14 @@ void Actor::UpdateActorMovement(float delta)
         UpdateAnimationMovement(pCurrentAnimation, delta);
         if (!((ActorPacketView*)this)->IsDead())
             speed = ((PlayerCharacter*)this)->HasCombatState()
-                        ? *(float*)((SettingT_GameSettingCollection_*)&g_011f2ac4)->Float()
-                        : *(float*)((SettingT_GameSettingCollection_*)&g_011f2ad8)->Float();
+                        ? *(float*)((SettingT_GameSettingCollection_*)&fAICombatTurnSpeedScale)->Float()
+                        : *(float*)((SettingT_GameSettingCollection_*)&fAITurnSpeedScale)->Float();
         else
             speed = ((PlayerCharacter*)this)->HasCombatState()
-                        ? *(float*)((SettingT_GameSettingCollection_*)&g_011f2b10)->Float()
-                        : *(float*)((SettingT_GameSettingCollection_*)&g_011f2c10)->Float();
+                        ? *(float*)((SettingT_GameSettingCollection_*)&fCreatureCombatTurnSpeedScale)->Float()
+                        : *(float*)((SettingT_GameSettingCollection_*)&fCreatureTurnSpeedScale)->Float();
         PickAnimations(1.0f, speed);
     }
-    g_011df69c.IsInCombat();
+    g_kActorMovementQueryObject.IsInCombat();
 }
 #endif

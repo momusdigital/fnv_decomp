@@ -30,6 +30,7 @@ class EngineHelper : public hkpVehicleDefaultEngine
 
 // Computes net engine torque from RPM, accelerator input, and transmission output, storing results in engineOutput.
 // @fnv 0x00e440a0
+// src: XBOX_DEBUG_PDB 0x00e440a0
 // pdb: hkpVehicleDefaultEngine::calcEngineInfo | hkpVehicleDefaultEngine.obj | debug, vtable slot, medium
 // pdb params: deltaTime, vehicle, filteredDriverInputInfo, transmissionInfo, engineOutput
 // pdb locals: assertBuf, ostr

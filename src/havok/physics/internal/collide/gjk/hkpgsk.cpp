@@ -55,7 +55,7 @@ class Comparison;
 class Transform;
 class hkRotation;
 
-class GskVectorCallLocal_00da8500
+class TestTriangleOrientationAndSwapVertices_GskVectorCallLocal
 {
 public:
     union
@@ -70,11 +70,11 @@ public:
         };
     };
 
-    __forceinline GskVectorCallLocal_00da8500() {}
-    __forceinline GskVectorCallLocal_00da8500(const GskVectorCallLocal_00da8500& vector) : q(vector.q) {}
-    __forceinline GskVectorCallLocal_00da8500(const __m128& vector) : q(vector) {}
-    GskVectorCallLocal_00da8500(float x, float y, float z);
-    __forceinline GskVectorCallLocal_00da8500& operator=(const GskVectorCallLocal_00da8500& vector)
+    __forceinline TestTriangleOrientationAndSwapVertices_GskVectorCallLocal() {}
+    __forceinline TestTriangleOrientationAndSwapVertices_GskVectorCallLocal(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector) : q(vector.q) {}
+    __forceinline TestTriangleOrientationAndSwapVertices_GskVectorCallLocal(const __m128& vector) : q(vector) {}
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal(float x, float y, float z);
+    __forceinline TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& operator=(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector)
     {
         q = vector.q;
         return *this;
@@ -84,9 +84,9 @@ public:
         q = vector;
     }
     operator __m128() const;
-    GskVectorCallLocal_00da8500 operator*(float value) const;
-    GskVectorCallLocal_00da8500 operator+(const GskVectorCallLocal_00da8500& vector) const;
-    GskVectorCallLocal_00da8500 operator-() const;
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal operator*(float value) const;
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal operator+(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector) const;
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal operator-() const;
     float& operator()(int index);
     const float& operator()(int index) const;
     __m128& packet();
@@ -95,35 +95,35 @@ public:
     void set(float x, float y, float z, float w = 0.0f);
     void zero();
     void setZero4();
-    void subtract(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b);
-    void sub(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b);
-    void setSub(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b);
-    void setSub4(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b);
-    void add(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b);
-    void setAdd(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b);
-    void setAdd4(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b);
-    void add4(const GskVectorCallLocal_00da8500& vector);
-    void mul(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b);
-    void mul4(const GskVectorCallLocal_00da8500& vector);
+    void subtract(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b);
+    void sub(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b);
+    void setSub(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b);
+    void setSub4(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b);
+    void add(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b);
+    void setAdd(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b);
+    void setAdd4(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b);
+    void add4(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector);
+    void mul(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b);
+    void mul4(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector);
     void mul4(const Scalar& scalar);
     void multiply(const Scalar& scalar);
     void scale(const Scalar& scalar);
-    void product(const Scalar& scalar, const GskVectorCallLocal_00da8500& vector);
-    void cross(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b);
-    void setCross(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b);
-    void negate(const GskVectorCallLocal_00da8500& vector);
-    void setNeg4(const GskVectorCallLocal_00da8500& vector);
-    void addMul(const GskVectorCallLocal_00da8500& a, __m128 scale, const GskVectorCallLocal_00da8500& b);
-    void setAddMul4(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b, const Scalar& scalar);
-    void interpolate(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b, const Scalar& t);
-    void setInterpolate4(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b, const Scalar& t);
-    void Interpolate(const GskVectorCallLocal_00da8500& oldValue, const GskVectorCallLocal_00da8500& newValue, float factor);
-    void SetTransformedPoint(const Transform& transform, const GskVectorCallLocal_00da8500& point);
+    void product(const Scalar& scalar, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector);
+    void cross(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b);
+    void setCross(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b);
+    void negate(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector);
+    void setNeg4(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector);
+    void addMul(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, __m128 scale, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b);
+    void setAddMul4(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b, const Scalar& scalar);
+    void interpolate(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b, const Scalar& t);
+    void setInterpolate4(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b, const Scalar& t);
+    void Interpolate(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& oldValue, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& newValue, float factor);
+    void SetTransformedPoint(const Transform& transform, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& point);
 
     Scalar getSimdAt(int index) const;
-    Scalar dot(const GskVectorCallLocal_00da8500& vector) const;
-    Scalar dot3(const GskVectorCallLocal_00da8500& vector) const;
-    float DotProduct(const GskVectorCallLocal_00da8500& vector);
+    Scalar dot(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector) const;
+    Scalar dot3(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector) const;
+    float DotProduct(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector);
     Scalar sum() const;
     Scalar norm() const;
     Scalar lengthSquared3() const;
@@ -139,21 +139,21 @@ public:
     float GetAngle();
 
     void SetComponents(float x, float y, float z);
-    GskVectorCallLocal_00da8500 SubtractIntoVector(const GskVectorCallLocal_00da8500& vector);
-    GskVectorCallLocal_00da8500 FUN_00439e90(const GskVectorCallLocal_00da8500& vector);
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal SubtractIntoVector(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector);
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal ProjectileLaunched_00439e90(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector);
     void ScaleComponents(float value);
     void Unitize_004a0c10();
-    void normalize_005611c0();
-    void setMul(const GskVectorCallLocal_00da8500* a, const GskVectorCallLocal_00da8500* b);
-    void setMulInverse(const GskVectorCallLocal_00da8500* a, const GskVectorCallLocal_00da8500* b);
-    void hkQuaternion_getAxis(GskVectorCallLocal_00da8500* vector);
-    void setTransformedPos_00c7f640(const Transform& transform, const GskVectorCallLocal_00da8500& point);
-    void hkQuaternion_setAxisAngle(const GskVectorCallLocal_00da8500* vector, float value);
-    void FUN_00cb26e0(const hkRotation* rotation);
+    void hkQuaternion_normalize();
+    void setMul(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* b);
+    void setMulInverse(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* b);
+    void hkQuaternion_getAxis(TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* vector);
+    void SetTransformedPoint_00c7f640(const Transform& transform, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& point);
+    void hkQuaternion_setAxisAngle(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* vector, float value);
+    void SetFromRotation_00cb26e0(const hkRotation* rotation);
 
-    template <int I> void splat(const GskVectorCallLocal_00da8500& vector);
+    template <int I> void splat(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& vector);
 
-    static const GskVectorCallLocal_00da8500& getZero();
+    static const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& getZero();
 };
 
 
@@ -237,10 +237,10 @@ static __forceinline hkSimdReal vectorLengthInverse3(const hkVector4& vector)
     return _mm_andnot_ps(_mm_cmpeq_ss(len2, _mm_set_ss(0.0f)), r);
 }
 
-extern const __m128 DAT_010c44d0;
+extern const __m128 negateMask_010c44d0;
 __forceinline void hkVector4::setFlipSign(const hkVector4& vector, const hkSimdReal& sign)
 {
-    m_vComponents = _mm_xor_ps(_mm_and_ps(sign.broadcast(), DAT_010c44d0), vector.m_vComponents);
+    m_vComponents = _mm_xor_ps(_mm_and_ps(sign.broadcast(), negateMask_010c44d0), vector.m_vComponents);
 }
 
 __forceinline void hkVector4::mul4(const hkSimdReal& s)
@@ -377,11 +377,11 @@ extern const __m128 signMask;
 struct Simplex
 {
     int countA, countB, unk08, unk0c, unk10, status, unk18, unk1c;
-    GskVectorCallLocal_00da8500 a[4];
-    GskVectorCallLocal_00da8500 unk60, unk70, unk80, unk90;
-    GskVectorCallLocal_00da8500 verticesB[8];
-    GskVectorCallLocal_00da8500 result, axis, unk140, unk150, weights;
-    int TestTriangleOrientationAndSwapVertices(const GskVectorCallLocal_00da8500* point, GskVectorCallLocal_00da8500* vertices, int orient);
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal a[4];
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal unk60, unk70, unk80, unk90;
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal verticesB[8];
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal result, axis, unk140, unk150, weights;
+    int TestTriangleOrientationAndSwapVertices(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* point, TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* vertices, int orient);
 };
 
 static __forceinline __m128 cross(__m128 a, __m128 b)
@@ -395,14 +395,14 @@ static __forceinline void swapFloat(float& a, float& b)
     a = b;
     b = temp;
 }
-static __forceinline GskVectorCallLocal_00da8500 copyVector(const PlainVector& p)
+static __forceinline TestTriangleOrientationAndSwapVertices_GskVectorCallLocal copyVector(const PlainVector& p)
 {
-    GskVectorCallLocal_00da8500 v;
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal v;
     reinterpret_cast<PlainVector&>(v.q) = p;
     return v;
 }
 
-static __forceinline __m128 triangleSideTests(const GskVectorCallLocal_00da8500* point, GskVectorCallLocal_00da8500* vertices, GskVectorCallLocal_00da8500& normal, GskVectorCallLocal_00da8500& weights)
+static __forceinline __m128 triangleSideTests(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* point, TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* vertices, TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& normal, TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& weights)
 {
     __m128 edgeA = _mm_sub_ps(vertices[2].q, vertices[1].q);
     __m128 edgeB = _mm_sub_ps(vertices[0].q, vertices[2].q);
@@ -426,9 +426,9 @@ static __forceinline __m128 triangleSideTests(const GskVectorCallLocal_00da8500*
 // Computes barycentric side tests for point against a triangle, optionally flips orientation and swaps vertices if the point is behind the face.
 // @fnv 0x00da8500
 // src: GUESS 0x00da8500 (confidence: medium)
-int Simplex::TestTriangleOrientationAndSwapVertices(const GskVectorCallLocal_00da8500* point, GskVectorCallLocal_00da8500* vertices, int orient)
+int Simplex::TestTriangleOrientationAndSwapVertices(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* point, TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* vertices, int orient)
 {
-    GskVectorCallLocal_00da8500 normalVector;
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal normalVector;
     __m128& normal = normalVector.q;
     __m128 tested = triangleSideTests(point, vertices, normalVector, weights);
     int bits = _mm_movemask_ps(_mm_cmplt_ps(tested, _mm_setzero_ps())) & 7;
@@ -445,7 +445,7 @@ int Simplex::TestTriangleOrientationAndSwapVertices(const GskVectorCallLocal_00d
             {
                 normal = _mm_xor_ps(normal, signMask);
                 result.q = normal;
-                GskVectorCallLocal_00da8500 tmp = copyVector(reinterpret_cast<const PlainVector&>(vertices[0].q));
+                TestTriangleOrientationAndSwapVertices_GskVectorCallLocal tmp = copyVector(reinterpret_cast<const PlainVector&>(vertices[0].q));
                 vertices[0] = vertices[1];
                 vertices[1] = tmp;
                 tmp = copyVector(reinterpret_cast<const PlainVector&>(vertices[4].q));
@@ -459,7 +459,7 @@ int Simplex::TestTriangleOrientationAndSwapVertices(const GskVectorCallLocal_00d
     return bits;
 }
 
-namespace fnv_00da8700 {
+namespace fnv_hkVector4_ComputeSignedTrianglePlaneDistance {
 
 struct Tri
 {
@@ -492,7 +492,7 @@ void Caller00da(const Tri* tri, hkVector4* normal, const hkVector4* ref, hkSimdR
 {
     *dist = hkVector4_ComputeSignedTrianglePlaneDistance(tri, normal, ref, point);
 }
-}  // namespace fnv_00da8700
+}  // namespace fnv_hkVector4_ComputeSignedTrianglePlaneDistance
 
 struct SpawnedSrc
 {
@@ -506,7 +506,7 @@ struct SpawnedDst
     float m_f20;
 };
 
-struct __declspec(align(16)) FUN_00da9880_cls
+struct __declspec(align(16)) hkpGsk
 {
     int m_i00;
     int m_i04;
@@ -585,10 +585,10 @@ struct __declspec(align(16)) FUN_00da9880_cls
 
 // Copies apSrc's vector and float into apDst, then sets m_v10 to m_v20 if m_i00 is 1, to a w-scaled blend with m_va0 if m_i04 is 1, else to m_v130.
 // @fnv 0x00da9880
-// src: XBOX_PDB 0x00da9880
+// src: XBOX_DEBUG_PDB 0x00da9880
 // pdb: hkpGsk::convertFeatureToClosestDistance | hkpGsk.obj | debug, upstream name already matches, high
 // pdb params: separatingNormal, out
-void FUN_00da9880_cls::hkpGsk_convertFeatureToClosestDistance(const SpawnedSrc* separatingNormal, SpawnedDst* out)
+void hkpGsk::hkpGsk_convertFeatureToClosestDistance(const SpawnedSrc* separatingNormal, SpawnedDst* out)
 {
     out->m_f20 = *(const volatile float*)((const char*)separatingNormal + 0xc);
     out->m_v00 = separatingNormal->m_v;
@@ -616,18 +616,18 @@ extern "C" __m128 _mm_add_ss(__m128, __m128);
 extern "C" __m128 _mm_shuffle_ps(__m128, __m128, int);
 extern "C" int _mm_movemask_ps(__m128);
 
-extern const signed char DAT_010cb440[];
+extern const signed char g_aiCyclicVertexIndexTable[];
 
 // For each i, when dist[a] and dist[b] are both non-negative, sets one to -1 from a dot-product test with p and v[3]; returns first index with dist > 0, else -1.
 // @fnv 0x00da8390
-// src: GUESS 0x00da8390 (confidence: low)
-static __declspec(noinline) int __cdecl hkVector4_ProcessEntries_00da8390(const hkVector4* apVertices, const hkVector4* apPoint,
+// src: GUESS 0x00da8390 (confidence: medium)
+static __declspec(noinline) int __cdecl SelectTetrahedronClosestFace(const hkVector4* apVertices, const hkVector4* apPoint,
                                                      float* apDistances)
 {
     for (int i = 0; i < 3; ++i)
     {
-        int a = DAT_010cb440[i + 2];
-        int b = DAT_010cb440[i];
+        int a = g_aiCyclicVertexIndexTable[i + 2];
+        int b = g_aiCyclicVertexIndexTable[i];
         if (apDistances[a] >= 0.0f && apDistances[b] >= 0.0f)
         {
             hkVector4 ea;
@@ -667,9 +667,9 @@ static __declspec(noinline) int __cdecl hkVector4_ProcessEntries_00da8390(const 
     return -1;
 }
 
-int S00da8390_Call(const hkVector4* p, float* dist, const hkVector4* v)
+int SelectTetrahedronClosestFace_Call(const hkVector4* p, float* dist, const hkVector4* v)
 {
-    return hkVector4_ProcessEntries_00da8390(v, p, dist);
+    return SelectTetrahedronClosestFace(v, p, dist);
 }
 
 extern "C"
@@ -682,9 +682,9 @@ extern "C"
     void _mm_store_ss(float*, __m128);
 }
 
-extern const __m128 DAT_010c44d0;
+extern const __m128 negateMask_010c44d0;
 
-struct S00da8820_Result
+struct hkVector4_ComputeEdgeContactPlane_Result
 {
     hkVector4 m_kFirstVector;
     hkVector4 m_kClosestPointOnSecond;
@@ -692,7 +692,7 @@ struct S00da8820_Result
 };
 
 int __cdecl hkLineSegmentUtil_closestLineSegLineSeg(const hkVector4& A, const hkVector4& dA, const hkVector4& B,
-                         const hkVector4& dB, S00da8820_Result& result);
+                         const hkVector4& dB, hkVector4_ComputeEdgeContactPlane_Result& result);
 
 // Finds the closest points of two edges, builds a plane from their cross product (using oldNormal if near-parallel), and stores the point and plane.
 // @fnv 0x00da8820
@@ -706,7 +706,7 @@ static __declspec(noinline) void __cdecl hkVector4_ComputeEdgeContactPlane(hkVec
     hkVector4 dB;
     dB.setSub4(edgeB[1], edgeB[0]);
 
-    S00da8820_Result result;
+    hkVector4_ComputeEdgeContactPlane_Result result;
     hkLineSegmentUtil_closestLineSegLineSeg(edgeA[0], dA, edgeB[0], dB, result);
 
     planeOut.setCross(dA, dB);
@@ -738,7 +738,7 @@ static __declspec(noinline) void __cdecl hkVector4_ComputeEdgeContactPlane(hkVec
     planeOut.setW(w);
 }
 
-void __cdecl S00da8820_RecalcContact(hkVector4* vA, hkVector4* vB, const hkVector4& n, hkVector4& p,
+void __cdecl hkVector4_ComputeEdgeContactPlane_RecalcContact(hkVector4* vA, hkVector4* vB, const hkVector4& n, hkVector4& p,
                                      hkVector4& plane)
 {
     hkVector4_ComputeEdgeContactPlane(vA, vB, n, p, plane);
@@ -826,14 +826,14 @@ struct Collision_hit
     Collision_vector normal;
     float fraction;
 };
-extern const float DAT_01017718, DAT_01016248, DAT_01011d78;
-extern const double DAT_01016978;
-extern const float DAT_010d51b0;
-extern const double DAT_010d51a8;
-extern const float DAT_01012054;
-extern const double DAT_0109cc78;
-extern const __m128 DAT_010c44d0;
-extern const signed char DAT_010cb438[], DAT_010cb440[], DAT_010cb442[];
+extern const float kFloat_3_01017718, kFloat_0p5_01016248, g_fZeroE36120_01011d78;
+extern const double kDouble_0p001;
+extern const float kFloat_1e07;
+extern const double kDouble_1e14;
+extern const float kFloat_m1_01012054;
+extern const double kDouble_1em10;
+extern const __m128 negateMask_010c44d0;
+extern const signed char g_aiVertexMaskToIndexTable[], g_aiCyclicVertexIndexTable[], g_aiCyclicVertexIndexTableFromTwo[];
 struct Transform_result : Collision_vector
 {
     void hkVector4_setRotatedDir(Collision_mat*, Collision_vector*);
@@ -867,7 +867,7 @@ struct Collision_workspace
     int TestTriangleOrientationAndSwapVertices(Collision_vector*, Collision_vector*, int);
     int ClipPolygonAgainstSegment(Collision_vector*, Collision_vector*, int*, int*, SmallBool, int);
     __forceinline int updateSimplex(Collision_vector& edgeB);
-    SmallBool ProcessEntries_00da9b30(Collision_vcls*, Collision_vcls*, Collision_mat*, Collision_vector*, Collision_hit*);
+    SmallBool LinearCast(Collision_vcls*, Collision_vcls*, Collision_mat*, Collision_vector*, Collision_hit*);
 };
 static __forceinline __m128 broadcast(const float* value)
 {
@@ -893,22 +893,22 @@ static __forceinline __m128 dot(__m128 a, __m128 b)
 }
 static __forceinline void flipSign(Collision_vector& v, __m128 d)
 {
-    v.simd() = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(d, d, 0), DAT_010c44d0), v.simd());
+    v.simd() = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(d, d, 0), negateMask_010c44d0), v.simd());
 }
 static __forceinline void flipSignC(Collision_vector& v, const Collision_vector& d)
 {
-    v.simd() = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(d.simd(), d.simd(), 0), DAT_010c44d0), v.simd());
+    v.simd() = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(d.simd(), d.simd(), 0), negateMask_010c44d0), v.simd());
 }
 static __forceinline int sign(__m128 v)
 {
     return _mm_movemask_ps(v) & 1;
 }
-extern const __m128 DAT_01017d10;
-extern const float DAT_0104da48, DAT_010c6090;
-extern const double DAT_010290f8;
-extern int __cdecl hkVector4_ProcessEntries_00da8390(const Collision_vector*, const Collision_vector*);
+extern const __m128 absMask_01017d10;
+extern const float g_D2E9B0MaxDistance_0104da48, kFloat_1em06_010c6090;
+extern const double kDouble_1p1;
+extern int __cdecl SelectTetrahedronClosestFace(const Collision_vector*, const Collision_vector*);
 // src: GUESS 0x00da8fb0 (confidence: low)
-static int Hkpgsk_ProcessEntries_00da8fb0(const Collision_vector* vertices, const Collision_vector* point, float orientation)
+static int FindSeparatingTetrahedronFace(const Collision_vector* vertices, const Collision_vector* point, float orientation)
 {
     __m128 v0 = vertices[0].simd(), v1 = vertices[1].simd(), v2 = vertices[2].simd(), v3 = vertices[3].simd();
     Collision_vector normals[3];
@@ -926,7 +926,7 @@ static int Hkpgsk_ProcessEntries_00da8fb0(const Collision_vector* vertices, cons
         _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(rel, rel, 0x55), cy), _mm_mul_ps(_mm_shuffle_ps(rel, rel, 0), cx)),
         _mm_mul_ps(_mm_shuffle_ps(rel, rel, 0xaa), cz));
     Collision_vector weighted;
-    weighted.simd() = _mm_mul_ps(_mm_and_ps(dots.simd(), DAT_01017d10), dots.simd());
+    weighted.simd() = _mm_mul_ps(_mm_and_ps(dots.simd(), absMask_01017d10), dots.simd());
     float dist[3];
     for (int i = 0; i < 3; i++)
     {
@@ -934,7 +934,7 @@ static int Hkpgsk_ProcessEntries_00da8fb0(const Collision_vector* vertices, cons
         if (lengthSquared != 0.0f)
             dist[i] = (&weighted.x)[i] / lengthSquared;
         else
-            dist[i] = DAT_0104da48;
+            dist[i] = g_D2E9B0MaxDistance_0104da48;
     }
     int index = 1;
     if (dist[1] < dist[0])
@@ -958,12 +958,12 @@ static int Hkpgsk_ProcessEntries_00da8fb0(const Collision_vector* vertices, cons
     }
     else
         index = 2;
-    if (dist[2] < DAT_010c6090)
+    if (dist[2] < kFloat_1em06_010c6090)
         return -1;
-    if (dist[1] * DAT_010290f8 < dist[2])
+    if (dist[1] * kDouble_1p1 < dist[2])
         return index;
     Collision_vector projected = dots;
-    return hkVector4_ProcessEntries_00da8390(point, &projected);
+    return SelectTetrahedronClosestFace(point, &projected);
 }
 __forceinline void Collision_vector::normalize3(const __m128& zero, const __m128& three, const __m128& half)
 {
@@ -1041,7 +1041,7 @@ redispatch:
         goto redispatch;
     }
     case 12: {
-        int index = Hkpgsk_ProcessEntries_00da8fb0(b, a, 1.0f);
+        int index = FindSeparatingTetrahedronFace(b, a, 1.0f);
         if (index < 0)
             goto finish;
         countB--;
@@ -1052,7 +1052,7 @@ redispatch:
         int result = TestTriangleOrientationAndSwapVertices(a, b, 1);
         if (result == 7)
             goto nextAxis;
-        int index = DAT_010cb438[result];
+        int index = g_aiVertexMaskToIndexTable[result];
         if (index < 0)
         {
             index += 8;
@@ -1063,8 +1063,8 @@ redispatch:
             sourceB[index].simd() = sourceB[2].simd();
             goto edgeB;
         }
-        int s = DAT_010cb440[index];
-        int c = DAT_010cb442[index];
+        int s = g_aiCyclicVertexIndexTable[index];
+        int c = g_aiCyclicVertexIndexTableFromTwo[index];
         __m128 base = b[index].simd();
         __m128 toward = _mm_sub_ps(a[0].simd(), base);
         __m128 ds = _mm_sub_ps(b[s].simd(), base);
@@ -1123,7 +1123,7 @@ redispatch:
         return 0;
     }
     case 33: {
-        int index = Hkpgsk_ProcessEntries_00da8fb0(a, b, DAT_01012054);
+        int index = FindSeparatingTetrahedronFace(a, b, kFloat_m1_01012054);
         if (index < 0)
             goto finish;
         countA--;
@@ -1133,7 +1133,7 @@ redispatch:
         int result = TestTriangleOrientationAndSwapVertices(b, a, -1);
         if (result == 7)
             goto nextAxis;
-        int index = DAT_010cb438[result];
+        int index = g_aiVertexMaskToIndexTable[result];
         if (index < 0)
         {
             index += 8;
@@ -1143,8 +1143,8 @@ redispatch:
             a[index].simd() = a[2].simd();
             goto edgeA;
         }
-        int s = DAT_010cb440[index];
-        int c = DAT_010cb442[index];
+        int s = g_aiCyclicVertexIndexTable[index];
+        int c = g_aiCyclicVertexIndexTableFromTwo[index];
         __m128 base = a[index].simd();
         __m128 toward = _mm_sub_ps(b[0].simd(), base);
         __m128 ds = _mm_sub_ps(a[s].simd(), base);
@@ -1211,17 +1211,17 @@ finish:
 
 // GJK-style cast of path against shapeA (or shapeA minus transformed shapeB); returns true and updates hit's fraction and normal when it hits sooner.
 // @fnv 0x00da9b30
-// src: GUESS 0x00da9b30 (confidence: low)
+// src: GUESS 0x00da9b30 (confidence: medium)
 // pdb: hkpGsk::linearCast | hkpGsk.obj | retail, object-file run extension, low
 // pdb params: shapeA, shapeB, aRb, input, output
 // pdb locals: radiusAB, supportVertex, hitFraction, count, supportVertexB, zero, tmpv, rotSupportVertexB, supportB
-SmallBool Collision_workspace::ProcessEntries_00da9b30(Collision_vcls* shapeA, Collision_vcls* shapeB, Collision_mat* transform,
+SmallBool Collision_workspace::LinearCast(Collision_vcls* shapeA, Collision_vcls* shapeB, Collision_mat* transform,
                                             Collision_vector* path, Collision_hit* hit)
 {
     Collision_vector displacement;
     displacement.simd() = _mm_sub_ps(path[1].simd(), path[0].simd());
     float initialSupport = shapeB ? shapeA->radius() + shapeB->radius() : shapeA->radius();
-    float radiusSquared = float((initialSupport + DAT_01016978) * (DAT_01016978 + initialSupport));
+    float radiusSquared = float((initialSupport + kDouble_0p001) * (kDouble_0p001 + initialSupport));
     float r = 0.0f;
     Collision_vector w = path[0];
     Collision_vector denominator;
@@ -1232,13 +1232,13 @@ SmallBool Collision_workspace::ProcessEntries_00da9b30(Collision_vcls* shapeA, C
         Collision_vector initialPoint;
         int seed = 0;
         shapeA->vertices(&seed, 1, &initialPoint);
-        pForm = DAT_010d51b0;
+        pForm = kFloat_1e07;
         axis.simd() = _mm_sub_ps(w.simd(), initialPoint.simd());
     }
     Collision_vector direction = axis;
-    __m128 half = _mm_set_ss(DAT_01016248);
+    __m128 half = _mm_set_ss(kFloat_0p5_01016248);
     __m128 magnitude = _mm_set_ss(3.0f);
-    __m128 q = _mm_set_ss(DAT_01011d78);
+    __m128 q = _mm_set_ss(g_fZeroE36120_01011d78);
     direction.normalize3(q, magnitude, half);
     countA = 0;
     countB = 1;
@@ -1248,7 +1248,7 @@ SmallBool Collision_workspace::ProcessEntries_00da9b30(Collision_vcls* shapeA, C
     supportB = x;
     double threshold = radiusSquared;
     int iterations = 0;
-    if (!(threshold < DAT_010d51a8))
+    if (!(threshold < kDouble_1e14))
         goto finish;
 
     for (;;)
@@ -1257,7 +1257,7 @@ SmallBool Collision_workspace::ProcessEntries_00da9b30(Collision_vcls* shapeA, C
         if (shapeB)
         {
             __m128 axisValue = axis.simd();
-            __m128 signMask = DAT_010c44d0;
+            __m128 signMask = negateMask_010c44d0;
             __m128 v = _mm_xor_ps(signMask, axisValue);
             __m128 r0 = transform->m_00;
             __m128 r1 = transform->m_10;
@@ -1315,7 +1315,7 @@ SmallBool Collision_workspace::ProcessEntries_00da9b30(Collision_vcls* shapeA, C
         if (updateSimplex(denominator))
             goto finish;
         oldCountB = countB;
-        __m128 point = _mm_mul_ps(broadcast(&DAT_01012054), axis.simd());
+        __m128 point = _mm_mul_ps(broadcast(&kFloat_m1_01012054), axis.simd());
         direction.simd() = point;
         axis.simd() = point;
         direction.normalize3(q, magnitude, half);
@@ -1330,7 +1330,7 @@ SmallBool Collision_workspace::ProcessEntries_00da9b30(Collision_vcls* shapeA, C
         __m128 change = _mm_sub_ps(axis.simd(), previousAxis.simd());
         float changeSquared;
         changeSquared = real(dot(change, change));
-        if (changeSquared < DAT_0109cc78)
+        if (changeSquared < kDouble_1em10)
         {
             ++iterations;
             if (iterations >= 3)
@@ -1351,7 +1351,7 @@ finish:
         return SmallBool(false);
 }
 
-extern const __m128 DAT_010c7160;
+extern const __m128 kFloat_0;
 
 class ContactScalar
 {
@@ -1380,7 +1380,7 @@ class ContactScalar
 };
 __forceinline ContactScalar operator-(const ContactScalar& scalar)
 {
-    return _mm_sub_ss(DAT_010c7160, scalar.getQuad());
+    return _mm_sub_ss(kFloat_0, scalar.getQuad());
 }
 
 class ContactVector
@@ -1511,7 +1511,7 @@ int hkLineSegmentUtil_closestLineSegLineSeg(const ContactVector&, const ContactV
 static __forceinline void orient(ContactVector& out, const ContactVector& axis)
 {
     ContactScalar alignment = out.dot3(axis);
-    out.getQuad() = _mm_xor_ps(_mm_and_ps(alignment.broadcast(), DAT_010c44d0), out.getQuad());
+    out.getQuad() = _mm_xor_ps(_mm_and_ps(alignment.broadcast(), negateMask_010c44d0), out.getQuad());
 }
 
 static __forceinline ContactScalar pointToEdge(ContactVector* first, ContactVector* second, const ContactVector& axis,
@@ -1635,8 +1635,8 @@ void Object_ComputeContactPointAndNormal(ContactVector* first, ContactVector* se
     }
 }
 
-extern const __m128 DAT_01017d10;
-extern const float DAT_010c6090;
+extern const __m128 absMask_01017d10;
+extern const float kFloat_1em06_010c6090;
 extern "C" __m128 _mm_and_ps(__m128, __m128);
 extern "C" __m128 _mm_load_ss(const float*);
 extern "C" void _mm_store_ss(float*, __m128);
@@ -1646,10 +1646,10 @@ struct Int4
     int i[4];
 };
 
-// Weights the point against three face normals of a 4-vertex shape; returns -1, a face index, or the FUN_00da8390 result when two best distances are close.
+// Weights the point against three face normals of a 4-vertex shape; returns -1, a face index, or the SelectTetrahedronClosestFace result when two best distances are close.
 // @fnv 0x00da8fb0
-// src: GUESS 0x00da8fb0 (confidence: low)
-static __declspec(noinline) int Hkpgsk_ProcessEntries_00da8fb0(const hkVector4* vertices, const hkVector4* point, float orient)
+// src: GUESS 0x00da8fb0 (confidence: medium)
+static __declspec(noinline) int FindSeparatingTetrahedronFace(const hkVector4* vertices, const hkVector4* point, float orient)
 {
     __m128 e21 = _mm_sub_ps(vertices[2].m_vComponents, vertices[1].m_vComponents);
     __m128 e02 = _mm_sub_ps(vertices[0].m_vComponents, vertices[2].m_vComponents);
@@ -1680,12 +1680,12 @@ static __declspec(noinline) int Hkpgsk_ProcessEntries_00da8fb0(const hkVector4* 
     __m128 y = _mm_shuffle_ps(dir, dir, 0x55);
     __m128 z = _mm_shuffle_ps(dir, dir, 0xaa);
 
-    GskVectorCallLocal_00da8500 weights;
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal weights;
     weights.q = _mm_add_ps(_mm_add_ps(_mm_mul_ps(y, c1), _mm_mul_ps(x, c0)),
                               _mm_mul_ps(z, c2));
 
-    GskVectorCallLocal_00da8500 dotsSqr;
-    dotsSqr.q = _mm_mul_ps(_mm_and_ps(weights.q, DAT_01017d10), weights.q);
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal dotsSqr;
+    dotsSqr.q = _mm_mul_ps(_mm_and_ps(weights.q, absMask_01017d10), weights.q);
 
     float dist[4];
     for (int i = 0; i < 3; ++i)
@@ -1725,7 +1725,7 @@ static __declspec(noinline) int Hkpgsk_ProcessEntries_00da8fb0(const hkVector4* 
         bestIdx = 2;
     }
 
-    if (dist[2] < DAT_010c6090)
+    if (dist[2] < kFloat_1em06_010c6090)
     {
         return -1;
     }
@@ -1734,7 +1734,7 @@ static __declspec(noinline) int Hkpgsk_ProcessEntries_00da8fb0(const hkVector4* 
         return bestIdx;
     }
     *(Int4*)dist = *(const Int4*)&weights;
-    return hkVector4_ProcessEntries_00da8390((const hkVector4*)vertices, (const hkVector4*)point, dist);
+    return SelectTetrahedronClosestFace((const hkVector4*)vertices, (const hkVector4*)point, dist);
 }
 
 hkVector4* g_v;
@@ -1744,14 +1744,14 @@ int g_out;
 
 void dummy()
 {
-    g_out = Hkpgsk_ProcessEntries_00da8fb0(g_v, g_p, g_f);
+    g_out = FindSeparatingTetrahedronFace(g_v, g_p, g_f);
 }
 
 extern "C" __m128 _mm_load_ss(const float*);
 extern "C" __m128 _mm_rsqrt_ss(__m128);
 extern "C" __m128 _mm_andnot_ps(__m128, __m128);
 extern "C" __m128 _mm_cmpeq_ss(__m128, __m128);
-extern const float DAT_010d51c4;
+extern const float kFloat_1em10;
 
 class GapScalar
 {
@@ -1992,7 +1992,7 @@ inline float absolute(float v)
     return ::fabsf(v);
 }
 }
-extern const signed char DAT_010cb438[], DAT_010cb440[];
+extern const signed char g_aiVertexMaskToIndexTable[], g_aiCyclicVertexIndexTable[];
 namespace GapUtil {
 __forceinline void signs(GapVector& out, const GapVector& v)
 {
@@ -2080,11 +2080,11 @@ class GapSolver
 };
 
 // src: GUESS 0x00da8390 (confidence: low)
-static __declspec(noinline) int hkVector4_ProcessEntries_00da8390(const GapVector& point, const GapVector* tetra, GapVector& weights)
+static __declspec(noinline) int SelectTetrahedronClosestFace(const GapVector& point, const GapVector* tetra, GapVector& weights)
 {
     for (int i = 0; i < 3; ++i)
     {
-        int next = DAT_010cb440[i + 2], prev = DAT_010cb440[i];
+        int next = g_aiCyclicVertexIndexTable[i + 2], prev = g_aiCyclicVertexIndexTable[i];
         if (weights(next) >= 0.0f && weights(prev) >= 0.0f)
         {
             GapVector e0, e1, d0, d3;
@@ -2108,7 +2108,7 @@ static __declspec(noinline) int hkVector4_ProcessEntries_00da8390(const GapVecto
     return -1;
 }
 // src: GUESS 0x00da8fb0 (confidence: low)
-static __declspec(noinline) int Hkpgsk_ProcessEntries_00da8fb0(const GapVector& point, const GapVector* tetra, float sign)
+static __declspec(noinline) int FindSeparatingTetrahedronFace(const GapVector& point, const GapVector* tetra, float sign)
 {
     GapRotation normals;
     GapVector e0, e1, e2;
@@ -2130,12 +2130,12 @@ static __declspec(noinline) int Hkpgsk_ProcessEntries_00da8fb0(const GapVector& 
     GapVector distances;
     distances.inverseDirection(normals, relative);
     GapVector squared;
-    squared.bits() = _mm_mul_ps(_mm_and_ps(distances.bits(), DAT_01017d10), distances.bits());
+    squared.bits() = _mm_mul_ps(_mm_and_ps(distances.bits(), absMask_01017d10), distances.bits());
     float scores[3];
     for (int i = 0; i < 3; ++i)
     {
         float denominator = normals.column(i).squaredLength();
-        scores[i] = denominator != 0.0f ? squared(i) / denominator : DAT_0104da48;
+        scores[i] = denominator != 0.0f ? squared(i) / denominator : g_D2E9B0MaxDistance_0104da48;
     }
     int selected = 1;
     if (scores[1] >= scores[0])
@@ -2156,12 +2156,12 @@ static __declspec(noinline) int Hkpgsk_ProcessEntries_00da8fb0(const GapVector& 
             selected = 2;
         }
     }
-    if (DAT_010c6090 > scores[0])
+    if (kFloat_1em06_010c6090 > scores[0])
         return -1;
-    if (scores[1] * DAT_010290f8 >= scores[0])
+    if (scores[1] * kDouble_1p1 >= scores[0])
         return selected;
     GapVector fallback = distances;
-    return hkVector4_ProcessEntries_00da8390(point, tetra, fallback);
+    return SelectTetrahedronClosestFace(point, tetra, fallback);
 }
 static __forceinline void process_point_edge(GapVector* __restrict vertexA, GapVector* __restrict vertexB,
                                              GapValue<int>& dimB, GapVector& support, GapSolver::SupportTypes stype)
@@ -2277,7 +2277,7 @@ __forceinline GapSolver::ReduceDimensionResult GapSolver::reduce()
             {
                 break;
             }
-            int CI = DAT_010cb438[mask];
+            int CI = g_aiVertexMaskToIndexTable[mask];
             ;
             if (CI < 0)
             {
@@ -2291,8 +2291,8 @@ __forceinline GapSolver::ReduceDimensionResult GapSolver::reduce()
                 sourceB[CI] = sourceB[2];
                 goto case_point_edge;
             }
-            int LI = DAT_010cb440[CI];
-            int UI = DAT_010cb440[CI + 2];
+            int LI = g_aiCyclicVertexIndexTable[CI];
+            int UI = g_aiCyclicVertexIndexTable[CI + 2];
             GapVector diff;
             diff.subtract(verticesA[0], verticesB[CI]);
             GapVector ledge;
@@ -2331,7 +2331,7 @@ __forceinline GapSolver::ReduceDimensionResult GapSolver::reduce()
             {
                 break;
             }
-            int CI = DAT_010cb438[mask];
+            int CI = g_aiVertexMaskToIndexTable[mask];
             ;
             if (CI < 0)
             {
@@ -2344,8 +2344,8 @@ __forceinline GapSolver::ReduceDimensionResult GapSolver::reduce()
                 verticesA[CI] = verticesA[2];
                 goto case_edge_point;
             }
-            int LI = DAT_010cb440[CI];
-            int UI = DAT_010cb440[CI + 2];
+            int LI = g_aiCyclicVertexIndexTable[CI];
+            int UI = g_aiCyclicVertexIndexTable[CI + 2];
             GapVector diff;
             diff.subtract(verticesB[0], verticesA[CI]);
             GapVector ledge;
@@ -2440,7 +2440,7 @@ __forceinline GapSolver::ReduceDimensionResult GapSolver::reduce()
             continue;
         }
         case GSK_POINT_TETRA: {
-            int maxIndex = Hkpgsk_ProcessEntries_00da8fb0(verticesA[0], verticesB, 1.0f);
+            int maxIndex = FindSeparatingTetrahedronFace(verticesA[0], verticesB, 1.0f);
             if (maxIndex >= 0)
             {
                 ;
@@ -2452,7 +2452,7 @@ __forceinline GapSolver::ReduceDimensionResult GapSolver::reduce()
             goto penetration;
         }
         case GSK_TETRA_POINT: {
-            int maxIndex = Hkpgsk_ProcessEntries_00da8fb0(verticesB[0], verticesA, -1.0f);
+            int maxIndex = FindSeparatingTetrahedronFace(verticesB[0], verticesA, -1.0f);
             if (maxIndex >= 0)
             {
                 ;
@@ -2485,7 +2485,7 @@ __forceinline float hkGskCalcSupportDistSquared(const GapVector& support, const 
     return GapMath::absolute(dot0) * dot0;
 }
 // @fnv 0x00daad40
-// src: XBOX_PDB 0x00daad40
+// src: XBOX_RETAIL_PDB 0x00daad40
 // pdb: hkpGsk::getClosestFeature | hkpGsk.obj | retail, upstream name already matches, high
 // pdb params: shapeA, shapeB, aTb, separatingNormalOut
 // pdb locals: loopCounter, supportA, supportB
@@ -2655,24 +2655,24 @@ static inline __m128 crossDA(__m128 cx, __m128 cy)
 }
 struct SimplexDA
 {
-    GskVectorCallLocal_00da8500 m_kPointA[4];
-    GskVectorCallLocal_00da8500 m_kPointB[4];
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal m_kPointA[4];
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal m_kPointB[4];
 };
-static __forceinline GskVectorCallLocal_00da8500 subV(const GskVectorCallLocal_00da8500& a, const GskVectorCallLocal_00da8500& b)
+static __forceinline TestTriangleOrientationAndSwapVertices_GskVectorCallLocal subV(const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& a, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal& b)
 {
-    GskVectorCallLocal_00da8500 r(a);
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal r(a);
     r.q = _mm_sub_ps(r.q, b.q);
     return r;
 }
 // @fnv 0x00da9210
-// src: GUESS 0x00da9210 (confidence: low)
-static void Hkpgsk_ComputeValues_00da9210(SimplexDA* apSimplex, int* apCount, int flag, GskVectorCallLocal_00da8500* out, const GskVectorCallLocal_00da8500* apPoint)
+// src: GUESS 0x00da9210 (confidence: medium)
+static void ReduceLineSimplexGetDirection(SimplexDA* apSimplex, int* apCount, int flag, TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* out, const TestTriangleOrientationAndSwapVertices_GskVectorCallLocal* apPoint)
 {
-    GskVectorCallLocal_00da8500 vPoint;
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal vPoint;
     vPoint.q = apPoint->q;
-    GskVectorCallLocal_00da8500 vDir = subV(apSimplex->m_kPointA[1], apSimplex->m_kPointA[0]);
-    GskVectorCallLocal_00da8500 vA = subV(apSimplex->m_kPointA[1], vPoint);
-    GskVectorCallLocal_00da8500 vB = subV(apSimplex->m_kPointA[0], vPoint);
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal vDir = subV(apSimplex->m_kPointA[1], apSimplex->m_kPointA[0]);
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal vA = subV(apSimplex->m_kPointA[1], vPoint);
+    TestTriangleOrientationAndSwapVertices_GskVectorCallLocal vB = subV(apSimplex->m_kPointA[0], vPoint);
     __m128 d1 = dot3DA(vA.q, vDir.q);
     __m128 d2 = dot3DA(vB.q, vDir.q);
     int sg1 = _mm_movemask_ps(d1) & 1;
@@ -2703,11 +2703,11 @@ static void Hkpgsk_ComputeValues_00da9210(SimplexDA* apSimplex, int* apCount, in
 
 static SimplexDA g_sxDA;
 static int g_numDA;
-static GskVectorCallLocal_00da8500 g_outDA;
-static GskVectorCallLocal_00da8500 g_ppDA;
+static TestTriangleOrientationAndSwapVertices_GskVectorCallLocal g_outDA;
+static TestTriangleOrientationAndSwapVertices_GskVectorCallLocal g_ppDA;
 void CallerDA()
 {
-    Hkpgsk_ComputeValues_00da9210(&g_sxDA, &g_numDA, 1, &g_outDA, &g_ppDA);
+    ReduceLineSimplexGetDirection(&g_sxDA, &g_numDA, 1, &g_outDA, &g_ppDA);
 }
 
 extern "C"
@@ -2774,11 +2774,11 @@ static __forceinline __m128 dotThree(__m128 vector, __m128 normal)
     __m128 xy = _mm_add_ss(_mm_shuffle_ps(products, products, 0x55), products);
     return _mm_add_ss(_mm_shuffle_ps(products, products, 0xaa), xy);
 }
-extern const __m128 DAT_010ec7f0;
+extern const __m128 ones_010ec7f0;
 static __forceinline __m128 blendPoints(__m128 start, __m128 end, __m128 proportion)
 {
     __m128 amount = _mm_shuffle_ps(proportion, proportion, 0);
-    return _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, amount), start), _mm_mul_ps(end, amount));
+    return _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, amount), start), _mm_mul_ps(end, amount));
 }
 struct CollisionPlanes
 {
@@ -2957,7 +2957,7 @@ collapse1:
 }
 
 extern "C" void _mm_store_ps(float* _V, __m128 _A);
-template <class T> struct S00daac40_RayArgument
+template <class T> struct hkpGsk_RayArgument
 {
     T value;
     __forceinline operator T() const
@@ -2967,33 +2967,33 @@ template <class T> struct S00daac40_RayArgument
 };
 extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 
 extern "C" unsigned __int64 __rdtsc(void);
 
-struct S00daac40_ProfRec
+struct hkpGsk_ProfRec
 {
     const char* m_pName;
     unsigned long m_iTick;
     unsigned long unk08;
 };
 
-struct S00daac40_ProfBuf
+struct hkpGsk_ProfBuf
 {
     unsigned long unk00;
-    S00daac40_ProfRec* m_pCur;
+    hkpGsk_ProfRec* m_pCur;
     unsigned long unk08;
-    S00daac40_ProfRec* m_pRecordEnd;
+    hkpGsk_ProfRec* m_pRecordEnd;
 };
 
-struct S00daac40_Mat3
+struct hkpGsk_Mat3
 {
     hkVector4 r0;
     hkVector4 r1;
     hkVector4 r2;
 };
 
-struct S00daac40_RayParams
+struct hkpGsk_RayParams
 {
     unsigned long unk00;
     unsigned long unk04;
@@ -3018,38 +3018,38 @@ struct S00daac40_RayParams
     unsigned long unk4C;
 };
 
-class S00daac40_RayCastTarget
+class hkpGsk_RayCastTarget
 {
   public:
-    void ProcessEntries_009c1aa0(S00daac40_RayParams* p);
+    void CopyRayCastOutput(hkpGsk_RayParams* p);
 };
 
-class S00daac40_FUN_00daac40_cls
+class hkpGsk_FUN_00daac40_cls
 {
   public:
-    bool* hkpGsk_castRay(S00daac40_RayArgument<bool*> out, int p2, int p3,
-                       S00daac40_RayArgument<S00daac40_RayParams*> p4);
-    void ProcessEntries_00da9b30(bool* hit, int p2, int zero, S00daac40_Mat3* m, int p3, S00daac40_RayParams* p);
+    bool* hkpGsk_castRay(hkpGsk_RayArgument<bool*> out, int p2, int p3,
+                       hkpGsk_RayArgument<hkpGsk_RayParams*> p4);
+    void LinearCast(bool* hit, int p2, int zero, hkpGsk_Mat3* m, int p3, hkpGsk_RayParams* p);
 };
 
-// Records a GJK ray-cast profile tick, runs FUN_00da9b30 with an identity matrix, and sets out true when hit and local.m_z10 is non-zero.
+// Records a GJK ray-cast profile tick, runs LinearCast with an identity matrix, and sets out true when hit and local.m_z10 is non-zero.
 // @fnv 0x00daac40
 // src: XBOX_RETAIL_PDB 0x00daac40
 // pdb: hkpGsk::castRay | hkpGsk.obj | retail, string-set bridge, high
 // pdb params: shape, input, output
 // pdb locals: I, tmpOutput, result
-bool* S00daac40_FUN_00daac40_cls::hkpGsk_castRay(S00daac40_RayArgument<bool*> out, int p2, int p3,
-                                               S00daac40_RayArgument<S00daac40_RayParams*> apRayParams)
+bool* hkpGsk_FUN_00daac40_cls::hkpGsk_castRay(hkpGsk_RayArgument<bool*> out, int p2, int p3,
+                                               hkpGsk_RayArgument<hkpGsk_RayParams*> apRayParams)
 {
     volatile unsigned long ticks;
-    __declspec(align(16)) S00daac40_Mat3 m;
-    __declspec(align(16)) S00daac40_RayParams rayParams;
+    __declspec(align(16)) hkpGsk_Mat3 m;
+    __declspec(align(16)) hkpGsk_RayParams rayParams;
     bool hit;
 
-    S00daac40_ProfBuf* pProfBuf = (S00daac40_ProfBuf*)TlsGetValue(DAT_0126835c);
+    hkpGsk_ProfBuf* pProfBuf = (hkpGsk_ProfBuf*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pProfBuf->m_pCur < pProfBuf->m_pRecordEnd)
     {
-        S00daac40_ProfRec* pProfRec = pProfBuf->m_pCur;
+        hkpGsk_ProfRec* pProfRec = pProfBuf->m_pCur;
         pProfRec->m_pName = "TtGJK Ray Cast";
         _ReadWriteBarrier();
         ticks = (unsigned long)__rdtsc();
@@ -3066,12 +3066,12 @@ bool* S00daac40_FUN_00daac40_cls::hkpGsk_castRay(S00daac40_RayArgument<bool*> ou
     _mm_store_ps((float*)&m.r2, _mm_setzero_ps());
     m.r2.z = one;
 
-    this->ProcessEntries_00da9b30(&hit, p2, 0, &m, p3, &rayParams);
+    this->LinearCast(&hit, p2, 0, &m, p3, &rayParams);
 
-    pProfBuf = (S00daac40_ProfBuf*)TlsGetValue(DAT_0126835c);
+    pProfBuf = (hkpGsk_ProfBuf*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pProfBuf->m_pCur < pProfBuf->m_pRecordEnd)
     {
-        S00daac40_ProfRec* pProfRec = pProfBuf->m_pCur;
+        hkpGsk_ProfRec* pProfRec = pProfBuf->m_pCur;
         pProfRec->m_pName = "Et";
         _ReadWriteBarrier();
         ticks = (unsigned long)__rdtsc();
@@ -3081,7 +3081,7 @@ bool* S00daac40_FUN_00daac40_cls::hkpGsk_castRay(S00daac40_RayArgument<bool*> ou
 
     if (hit && rayParams.m_z10 != 0.0f)
     {
-        reinterpret_cast<S00daac40_RayCastTarget*>((S00daac40_RayParams*)apRayParams)->ProcessEntries_009c1aa0(&rayParams);
+        reinterpret_cast<hkpGsk_RayCastTarget*>((hkpGsk_RayParams*)apRayParams)->CopyRayCastOutput(&rayParams);
         bool* destination = out;
         *destination = true;
         return destination;

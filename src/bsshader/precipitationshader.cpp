@@ -69,7 +69,7 @@ inline void NiD3DPass::DecRefCount()
 {
     int* p = reinterpret_cast<int*>(&m_uiRefCount);
     if (--*p == 0)
-        FUN_00e80190();
+        ReturnPassToPool();
 }
 
 template <class T> inline NiPointer<T>::NiPointer() : m_pObject(0)
@@ -104,13 +104,13 @@ template <class T> inline NiPointer<T>::operator T*() const
     return m_pObject;
 }
 
-extern "C" void* g_012005c0;
+extern "C" void* PrecipitationShader_ms_RTTI;
 
 // @fnv 0x00bb0540
 // src: XBOX_PDB 0x00bb0540
 void* __cdecl PrecipitationShader_GetRTTI()
 {
-    return &g_012005c0;
+    return &PrecipitationShader_ms_RTTI;
 }
 
 extern void* PrecipitationShaderProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012005fc (old: DAT_012005fc/g_012005fc)
@@ -122,50 +122,50 @@ void* __cdecl PrecipitationShaderProperty_GetRTTI()
     return &PrecipitationShaderProperty_ms_RTTI;
 }
 
-struct FUN_00bb0d20_shell
+struct PrecipitationShaderProperty_GetClampNI_Class
 {
     void* __thiscall PrecipitationShaderProperty_GetClampNI();
 };
 
 // @fnv 0x00bb0d20
 // src: XBOX_PDB 0x00bb0d20
-void* FUN_00bb0d20_shell::PrecipitationShaderProperty_GetClampNI()
+void* PrecipitationShaderProperty_GetClampNI_Class::PrecipitationShaderProperty_GetClampNI()
 {
     return *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(this) + 0x94);
 }
 
-struct FUN_00bb0d30_shell
+struct PrecipitationShaderProperty_SetClampNI_Class
 {
     void __thiscall PrecipitationShaderProperty_SetClampNI(int value);
 };
 
 // @fnv 0x00bb0d30
 // src: XBOX_PDB 0x00bb0d30
-void __thiscall FUN_00bb0d30_shell::PrecipitationShaderProperty_SetClampNI(int value)
+void __thiscall PrecipitationShaderProperty_SetClampNI_Class::PrecipitationShaderProperty_SetClampNI(int value)
 {
     *(int*)((char*)this + 0x94) = value;
 }
 
-void* __cdecl FUN_00bb0550();
+void* __cdecl DestroyPrecipitationShader_Class();
 extern "C" void __cdecl operator delete(void*, unsigned int);
-struct FUN_00bb0a50_shell
+struct PrecipitationShader_ScalarDtor_Class
 {
     void* __thiscall PrecipitationShader_ScalarDtor(int flags);
 };
 // @fnv 0x00bb0a50
 // src: XBOX_RETAIL_PDB 0x00bb0a50
 // pdb: PrecipitationShader::`scalar deleting destructor' | PrecipitationShader.obj | retail, object-file gap fill, high
-void* __thiscall FUN_00bb0a50_shell::PrecipitationShader_ScalarDtor(int flags)
+void* __thiscall PrecipitationShader_ScalarDtor_Class::PrecipitationShader_ScalarDtor(int flags)
 {
-    FUN_00bb0550();
+    DestroyPrecipitationShader_Class();
     if (flags & 1)
         operator delete(this, 0xac);
     return this;
 }
 
-extern NiPoint3 g_011a9b7c;
+extern NiPoint3 g_kBlackColor;
 
-struct FUN_00bb04b0 : BSShader
+struct PrecipitationShader : BSShader
 {
     int unk6c;
     int unk70;
@@ -180,18 +180,19 @@ struct FUN_00bb04b0 : BSShader
     int m_9c;
     NiPoint3 m_a0;
 
-    FUN_00bb04b0();
+    PrecipitationShader();
     virtual void vf();
 };
 
-// Initializes the object's fields: sets iShaderType to 0x12, zeroes m_90, copies g_011a9b7c into m_a0, and sets m_bUsesNiRenderState to 1.
+// Initializes the object's fields: sets iShaderType to 0x12, zeroes m_90, copies g_kBlackColor into m_a0, and sets m_bUsesNiRenderState to 1.
 // @fnv 0x00bb04b0
+// src: XBOX_RETAIL_PDB 0x00bb04b0
 // pdb: PrecipitationShader::PrecipitationShader | PrecipitationShader.obj | retail, call graph, medium
-FUN_00bb04b0::FUN_00bb04b0() : m_9c(0), m_a0(0.0f, 0.0f, 0.0f)
+PrecipitationShader::PrecipitationShader() : m_9c(0), m_a0(0.0f, 0.0f, 0.0f)
 {
     iShaderType = 0x12;
     m_90 = NiPoint3(0.0f, 0.0f, 0.0f);
-    m_a0 = g_011a9b7c;
+    m_a0 = g_kBlackColor;
     m_bUsesNiRenderState = 1;
 }
 
@@ -220,15 +221,15 @@ struct SpawnedObject : BSShader
     unsigned int unkA8;
 };
 
-extern "C" void* g_011f9508;
+extern "C" void* g_pkRenderer_011f9508;
 
 // @fnv 0x00bb0660
-// src: COMMUNITY 0x00bb0660
+// src: XBOX_RETAIL_PDB 0x00bb0660
 // pdb: PrecipitationShader::CreateShader | PrecipitationShader.obj | retail, upstream name already matches, high
 // pdb locals: pshaderDecl, eInput, pshader
 void* __cdecl PrecipitationShader_CreateShader()
 {
-    NiDX9ShaderDeclaration* pHost = NiDX9ShaderDeclaration::Create((NiRenderer*)g_011f9508, 3, 2);
+    NiDX9ShaderDeclaration* pHost = NiDX9ShaderDeclaration::Create((NiRenderer*)g_pkRenderer_011f9508, 3, 2);
     pHost->SetEntry(0, 0, (NiShaderDeclaration::ShaderParameter)0, (NiShaderDeclaration::ShaderParameterType)2, 0);
     pHost->SetEntry(1, 7, (NiShaderDeclaration::ShaderParameter)5, (NiShaderDeclaration::ShaderParameterType)1, 0);
     pHost->SetEntryAlt(1, 0, 6, (NiShaderDeclaration::ShaderParameter)0x80000000, (NiShaderDeclaration::ShaderParameterType)2, (NiShaderDeclaration::ShaderParameterUsage)5, 1, (NiShaderDeclaration::ShaderParameterTesselator)0);
@@ -248,12 +249,12 @@ class D3DRenderStateGroup
 public:
     void SetNodeValue(unsigned int uiState, unsigned int uiValue, bool bSave);
 };
-D3DRenderStateGroup* __cdecl FUN_00e7f5d0();
+D3DRenderStateGroup* __cdecl GetFreeRenderStateGroup();
 
 inline D3DRenderStateGroup*& GetRenderState(D3DRenderStateGroup*& state)
 {
     if (!state)
-        state = FUN_00e7f5d0();
+        state = GetFreeRenderStateGroup();
     return state;
 }
 
@@ -276,42 +277,42 @@ public:
     }
 };
 
-extern NiD3DPass* g_pkPass_012005e0;
-extern NiD3DVertexShader* g_pkPixelShader_012005d0;
-extern NiD3DPixelShader* g_pkVertexShader_012005c8;
+extern NiD3DPass* g_pkPass_g_spSharedResource;
+extern NiD3DVertexShader* g_pkPixelShader_g_aspLarge;
+extern NiD3DPixelShader* g_pkVertexShader_g_aspSmall;
 
-void __cdecl FUN_00e804d0(NiD3DPass** ppkPass);
+void __cdecl CreateNewPass(NiD3DPass** ppkPass);
 void __cdecl AssignStageFromPool(NiPointer<BeamStage>* pspPass);
 void __cdecl ConfigureBeamStage(BeamStage* apStage, int aiStageNum, int aiAddressValue, int aiMipFilter, int abAniso);
 
 // @fnv 0x00bb0770
-// src: COMMUNITY 0x00bb0770
+// src: XBOX_RETAIL_PDB 0x00bb0770
 // pdb: PrecipitationShader::LoadStagesAndPasses | PrecipitationShader.obj | retail, upstream name already matches, high
 // pdb locals: spStage
 bool __cdecl PrecipitationShader_LoadStagesAndPasses()
 {
     NiPointer<BeamStage> spRenderPass;
-    FUN_00e804d0(&g_pkPass_012005e0);
+    CreateNewPass(&g_pkPass_g_spSharedResource);
     AssignStageFromPool(&spRenderPass);
     ConfigureBeamStage(spRenderPass, 0, 3, 2, 1);
     spRenderPass->NiD3DTextureStage_SetFilterMode(1);
-    g_pkPass_012005e0->NiD3DPass_SetStage(g_pkPass_012005e0->m_uiCurrentStage, spRenderPass);
-    g_pkPass_012005e0->m_spVertexShader = g_pkPixelShader_012005d0;
-    g_pkPass_012005e0->m_spPixelShader = g_pkVertexShader_012005c8;
-    GetRenderState(g_pkPass_012005e0->m_pkRenderStateGroup)->SetNodeValue(7, 1, true);
-    GetRenderState(g_pkPass_012005e0->m_pkRenderStateGroup)->SetNodeValue(0xe, 0, true);
-    GetRenderState(g_pkPass_012005e0->m_pkRenderStateGroup)->SetNodeValue(0x17, 4, true);
-    GetRenderState(g_pkPass_012005e0->m_pkRenderStateGroup)->SetNodeValue(0x1b, 1, true);
-    D3DRenderStateGroup*& kRS = g_pkPass_012005e0->m_pkRenderStateGroup;
+    g_pkPass_g_spSharedResource->NiD3DPass_SetStage(g_pkPass_g_spSharedResource->m_uiCurrentStage, spRenderPass);
+    g_pkPass_g_spSharedResource->m_spVertexShader = g_pkPixelShader_g_aspLarge;
+    g_pkPass_g_spSharedResource->m_spPixelShader = g_pkVertexShader_g_aspSmall;
+    GetRenderState(g_pkPass_g_spSharedResource->m_pkRenderStateGroup)->SetNodeValue(7, 1, true);
+    GetRenderState(g_pkPass_g_spSharedResource->m_pkRenderStateGroup)->SetNodeValue(0xe, 0, true);
+    GetRenderState(g_pkPass_g_spSharedResource->m_pkRenderStateGroup)->SetNodeValue(0x17, 4, true);
+    GetRenderState(g_pkPass_g_spSharedResource->m_pkRenderStateGroup)->SetNodeValue(0x1b, 1, true);
+    D3DRenderStateGroup*& kRS = g_pkPass_g_spSharedResource->m_pkRenderStateGroup;
     GetRenderState(kRS)->SetNodeValue(0x13, 5, true);
     GetRenderState(kRS)->SetNodeValue(0x14, 6, true);
-    GetRenderState(g_pkPass_012005e0->m_pkRenderStateGroup)->SetNodeValue(0xf, 0, true);
-    GetRenderState(g_pkPass_012005e0->m_pkRenderStateGroup)->SetNodeValue(0xa8, 7, true);
+    GetRenderState(g_pkPass_g_spSharedResource->m_pkRenderStateGroup)->SetNodeValue(0xf, 0, true);
+    GetRenderState(g_pkPass_g_spSharedResource->m_pkRenderStateGroup)->SetNodeValue(0xa8, 7, true);
     return true;
 }
 
-extern float g_afEyePos_012005e4[4];
-extern float g_afCamUp_012005f0[4];
+extern float g_afPrecipitationEyePos[4];
+extern float g_afPrecipitationCamUp[4];
 
 struct ShaderConstantsImpl : BSShader
 {
@@ -339,16 +340,16 @@ void ShaderConstantsImpl::PrecipitationShader_CreateConstantMaps()
     {
         m_spVertexConstantMap = new NiD3DShaderConstantMap(m_pkD3DRenderer, 0u);
         m_spVertexConstantMap->SetConstant("WorldViewProjTranspose", 0x20000009, 0, 0, 4, 0, 0, 0, 0, false);
-        m_spVertexConstantMap->SetConstant("eye pos", 0x10000006, 0, 8, 1, "", 0xc, 4, g_afEyePos_012005e4, false);
+        m_spVertexConstantMap->SetConstant("eye pos", 0x10000006, 0, 8, 1, "", 0xc, 4, g_afPrecipitationEyePos, false);
         m_spVertexConstantMap->SetConstant("velocity", 0x10000006, 0, 9, 1, "", 0xc, 4, m_afVelocity, false);
         m_spVertexConstantMap->SetConstant("min", 0x10000006, 0, 0xa, 1, "", 0xc, 4, m_afMin, false);
         m_spVertexConstantMap->SetConstant("max", 0x10000006, 0, 0xb, 1, "", 0xc, 4, m_afMax, false);
         m_spVertexConstantMap->SetConstant("params", 0x10000006, 0, 0xc, 1, "", 0xc, 4, m_afParams, false);
-        m_spVertexConstantMap->SetConstant("cam up", 0x10000006, 0, 0xd, 1, "", 0xc, 4, g_afCamUp_012005f0, false);
+        m_spVertexConstantMap->SetConstant("cam up", 0x10000006, 0, 0xd, 1, "", 0xc, 4, g_afPrecipitationCamUp, false);
     }
 }
 
-struct FUN_00bb0cf0_cls : BSShader
+struct PrecipitationShaderProperty_SetClampD3D_Class : BSShader
 {
     int unk6C;
     int unk70;
@@ -366,7 +367,7 @@ struct FUN_00bb0cf0_cls : BSShader
 
 // @fnv 0x00bb0cf0
 // src: XBOX_PDB 0x00bb0cf0
-void FUN_00bb0cf0_cls::PrecipitationShaderProperty_SetClampD3D(int value)
+void PrecipitationShaderProperty_SetClampD3D_Class::PrecipitationShaderProperty_SetClampD3D(int value)
 {
     m_94 = (value != 3) ? 3 : 0;
 }
@@ -375,7 +376,7 @@ extern NiPointer<NiRefObject> g_aspSmall[2];
 extern NiPointer<NiRefObject> g_aspLarge[4];
 extern NiPointer<NiD3DPass> g_spSharedResource;
 
-class FUN_00bb0550 : public BSShader
+class DestroyPrecipitationShader_Class : public BSShader
 {
   public:
     int unk6C;
@@ -392,14 +393,15 @@ class FUN_00bb0550 : public BSShader
     int unk98;
     NiPointer<NiRefObject> m_spUnk9C;
     virtual void vf00();
-    ~FUN_00bb0550();
+    ~DestroyPrecipitationShader_Class();
 };
 
 // Destructor that clears the four g_aspLarge and two g_aspSmall NiPointers and the g_spSharedResource NiPointer to null.
 // @fnv 0x00bb0550
+// src: GUESS 0x00bb0550 (confidence: medium)
 // pdb: PrecipitationShader::~PrecipitationShader | PrecipitationShader.obj | retail, object-file run extension, low
 // pdb locals: i
-FUN_00bb0550::~FUN_00bb0550()
+DestroyPrecipitationShader_Class::~DestroyPrecipitationShader_Class()
 {
     for (int i = 0; i < 4; i++)
         g_aspLarge[i] = 0;
@@ -411,18 +413,18 @@ FUN_00bb0550::~FUN_00bb0550()
 class ShaderManager_bb09
 {
   public:
-    bool FUN_00be0870();
+    bool BSShader_Initialize();
     bool PrecipitationShader_Initialize();
 };
 
-// Calls FUN_00be0870, zeroes g_aspLarge, g_aspSmall, and g_spSharedResource, then returns the result of FUN_00be0870.
+// Calls BSShader_Initialize, zeroes g_aspLarge, g_aspSmall, and g_spSharedResource, then returns the result of BSShader_Initialize.
 // @fnv 0x00bb09b0
 // src: XBOX_RETAIL_PDB 0x00bb09b0
 // pdb: PrecipitationShader::Initialize | PrecipitationShader.obj | retail, object-file gap fill, high
 // pdb locals: retval, i
 bool ShaderManager_bb09::PrecipitationShader_Initialize()
 {
-    bool bResult = FUN_00be0870();
+    bool bResult = BSShader_Initialize();
     for (int i = 0; i < 4; i++)
         g_aspLarge[i] = 0;
     for (int i = 0; i < 2; i++)

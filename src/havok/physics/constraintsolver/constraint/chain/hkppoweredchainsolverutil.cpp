@@ -5,7 +5,7 @@
 #include "../../../../../../include/hkAabb.h"
 #include "../../../../../../include/hkVector4.h"
 
-struct FUN_00df0810_Channel
+struct CopyChannelValue_Channel
 {
     float value1;
     float value2;
@@ -14,13 +14,13 @@ struct FUN_00df0810_Channel
     int unk10;
 };
 
-struct FUN_00df0810_Source
+struct CopyChannelValue_Source
 {
     unsigned char modes;
-    FUN_00df0810_Channel channels[3];
+    CopyChannelValue_Channel channels[3];
 };
 
-struct FUN_00df0810_Dest
+struct CopyChannelValue_Dest
 {
     int unk00;
     int unk04;
@@ -32,10 +32,10 @@ struct FUN_00df0810_Dest
 
 // Selects value1 or value2 of a source channel based on its 2-bit mode and stores it into the destination's values array.
 // @fnv 0x00df0810
-void __cdecl CopyChannelValue(int index, int channel, FUN_00df0810_Source* sources, FUN_00df0810_Dest* dests)
+void __cdecl CopyChannelValue(int index, int channel, CopyChannelValue_Source* sources, CopyChannelValue_Dest* dests)
 {
-    FUN_00df0810_Source* source = &sources[index];
-    FUN_00df0810_Dest* dest = &dests[index];
+    CopyChannelValue_Source* source = &sources[index];
+    CopyChannelValue_Dest* dest = &dests[index];
     float value;
     if (((source->modes >> (channel * 2)) & 3) == 1)
         value = source->channels[channel].value1;
@@ -502,16 +502,16 @@ struct __declspec(align(16)) BufB
 };
 
 extern void __cdecl ResetJacobianRows(int a, int b, void* c, void* d);
-extern void __cdecl Object_ProcessEntries_00df07c0(int a, void* b);
+extern void __cdecl ZeroLockedAxisVelocities(int a, void* b);
 extern void __cdecl _hkMatrix6SetTranspose(void* a, void* b);
-extern void __cdecl hkMatrix3_ProcessEntries_00e29470(void* a, void* b, int c);
+extern void __cdecl MultiplyBlockMatrices(void* a, void* b, int c);
 extern void __cdecl Object_SubtractVectorBundles(void* a, void* b);
-extern void __cdecl Runtime_ForwardCall_00e298f0(void* a, void* b);
-extern float DAT_0104da4c;
+extern void __cdecl InvertSixByMatrix(void* a, void* b);
+extern float LC_EPS;
 
 // @fnv 0x00df0870
-// src: GUESS 0x00df0870 (confidence: low)
-void __cdecl Hkppoweredchainsolverutil_UpdateState_00df0870(int arg0, ObjF* __restrict obj, int arg2, __m128* arg3, int* arg4)
+// src: GUESS 0x00df0870 (confidence: medium)
+void __cdecl FactorPoweredChainRow(int arg0, ObjF* __restrict obj, int arg2, __m128* arg3, int* arg4)
 {
     void* p180;
     float fClamped;
@@ -547,9 +547,9 @@ void __cdecl Hkppoweredchainsolverutil_UpdateState_00df0870(int arg0, ObjF* __re
     *(__m128*)&A.f170 = *(__m128*)&obj->f3b0;
 
     ResetJacobianRows(arg2, arg0, &A.f000, &A.f0c0);
-    Object_ProcessEntries_00df07c0(arg2, arg3);
+    ZeroLockedAxisVelocities(arg2, arg3);
     _hkMatrix6SetTranspose(obj, arg3);
-    hkMatrix3_ProcessEntries_00e29470(&C, obj, *arg4);
+    MultiplyBlockMatrices(&C, obj, *arg4);
 
     dst = (__m128*)(&obj->f0c0);
     dst[0] = *(__m128*)&A.f000;
@@ -568,22 +568,22 @@ void __cdecl Hkppoweredchainsolverutil_UpdateState_00df0870(int arg0, ObjF* __re
     Object_SubtractVectorBundles(dst, &C);
 
     input = obj->f0c0;
-    fClamped = (DAT_0104da4c < input) ? input : DAT_0104da4c;
+    fClamped = (LC_EPS < input) ? input : LC_EPS;
     obj->f0c0 = fClamped;
     input = obj->f150;
-    fClamped = (DAT_0104da4c < input) ? input : DAT_0104da4c;
+    fClamped = (LC_EPS < input) ? input : LC_EPS;
     obj->f150 = fClamped;
     input = obj->f0d4;
-    fClamped = (DAT_0104da4c < input) ? input : DAT_0104da4c;
+    fClamped = (LC_EPS < input) ? input : LC_EPS;
     obj->f0d4 = fClamped;
     input = obj->f164;
-    fClamped = (DAT_0104da4c < input) ? input : DAT_0104da4c;
+    fClamped = (LC_EPS < input) ? input : LC_EPS;
     obj->f164 = fClamped;
     input = obj->f0e8;
-    fClamped = (DAT_0104da4c < input) ? input : DAT_0104da4c;
+    fClamped = (LC_EPS < input) ? input : LC_EPS;
     obj->f0e8 = fClamped;
     input = obj->f178;
-    fClamped = (DAT_0104da4c < input) ? input : DAT_0104da4c;
+    fClamped = (LC_EPS < input) ? input : LC_EPS;
     obj->f178 = fClamped;
 
     *(__m128*)&B.f000 = dst[0];
@@ -599,10 +599,10 @@ void __cdecl Hkppoweredchainsolverutil_UpdateState_00df0870(int arg0, ObjF* __re
     *(__m128*)&B.f0a0 = dst[10];
     *(__m128*)&B.f0b0 = dst[11];
 
-    Runtime_ForwardCall_00e298f0(dst, &B.f000);
+    InvertSixByMatrix(dst, &B.f000);
 
     p180 = &obj->f180;
-    hkMatrix3_ProcessEntries_00e29470(p180, dst, (int)(&A.f0c0));
+    MultiplyBlockMatrices(p180, dst, (int)(&A.f0c0));
 
     arg3[0] = *(__m128*)&obj->f300;
     arg3[1] = *(__m128*)&obj->f310;
@@ -629,11 +629,11 @@ struct InputStruct
     hkAabb* aabbs;
 };
 
-extern "C" void __cdecl hkVector4_ComputeValues_00e29510(void* out, const void* matrix, const void* in);
+extern "C" void __cdecl TransformVectorPairByBlockMatrix(void* out, const void* matrix, const void* in);
 
 // @fnv 0x00df11a0
-// src: GUESS 0x00df11a0 (confidence: low)
-void __cdecl hkAabb_ProcessEntries_00df11a0(InputStruct* apInput, hkAabb* out)
+// src: GUESS 0x00df11a0 (confidence: medium)
+void __cdecl ForwardSubstituteChain(InputStruct* apInput, hkAabb* out)
 {
     out++;
     out[-1].m_kMinimumCorner.m_vComponents = _mm_setzero_ps();
@@ -654,12 +654,12 @@ void __cdecl hkAabb_ProcessEntries_00df11a0(InputStruct* apInput, hkAabb* out)
             float maxX, maxY, maxZ, maxW;
         } tempAabbStorage;
         hkAabb& tempAabb = *(hkAabb*)&tempAabbStorage;
-        hkVector4_ComputeValues_00e29510(&tempAabb, &apInput->matrices[i].data0, &out[i - 1]);
+        TransformVectorPairByBlockMatrix(&tempAabb, &apInput->matrices[i].data0, &out[i - 1]);
         tempAabb.m_kMinimumCorner.m_vComponents =
             _mm_sub_ps(_mm_load_ps(&aabb->m_kMinimumCorner.x), tempAabb.m_kMinimumCorner.m_vComponents);
         tempAabb.m_kMaximumCorner.m_vComponents =
             _mm_sub_ps(_mm_load_ps(&aabb->m_kMaximumCorner.x), tempAabb.m_kMaximumCorner.m_vComponents);
-        hkVector4_ComputeValues_00e29510(&out[i], &apInput->matrices[i].data1, &tempAabb);
+        TransformVectorPairByBlockMatrix(&out[i], &apInput->matrices[i].data1, &tempAabb);
         ++i;
         offset += sizeof(hkAabb);
     } while (i < apInput->count);

@@ -9,14 +9,14 @@ typedef ::__m128 LocalM128;
 #include "../../../../../../include/Vec4.h"
 #include "../../../../../../include/hkMemoryRouter.h"
 
-struct FUN_00dc35e0_class
+struct GetFirstUsedIterator_Class
 {
-    int __thiscall ProcessEntries_00dc35e0();
+    int __thiscall GetFirstUsedIterator();
 };
 
 // @fnv 0x00dc35e0
-// src: GUESS 0x00dc35e0 (confidence: low)
-int __thiscall FUN_00dc35e0_class::ProcessEntries_00dc35e0()
+// src: GUESS 0x00dc35e0 (confidence: medium)
+int __thiscall GetFirstUsedIterator_Class::GetFirstUsedIterator()
 {
     int count = *(int*)((char*)this + 8);
     int result = 0;
@@ -64,7 +64,7 @@ struct Callback
     virtual void unk04();
     virtual void update(void* entries, int bytes);
 };
-struct FUN_00dc3b60_class
+struct NotifyCallback_Class
 {
     void** entries;
     unsigned int flags;
@@ -74,22 +74,22 @@ struct FUN_00dc3b60_class
 };
 // Calls ResetEntries, then if the high flag bit is clear, invokes callback->update with entries and (count + 1) * 12 bytes.
 // @fnv 0x00dc3b60
-void FUN_00dc3b60_class::NotifyCallback(Callback* callback)
+void NotifyCallback_Class::NotifyCallback(Callback* callback)
 {
     ResetEntries();
     if ((flags & 0x80000000) == 0)
         callback->update(entries, (count + 1) * 12);
 }
 
-struct S_00dc3b90_Pair
+struct hkMapBase_hkDataObject_Handle_hkDataObject_Handle_Copier_HandleOps_Pair
 {
     unsigned __int64 key;
     unsigned __int64 val;
 };
 
-struct S_00dc3b90
+struct hkMapBase_hkDataObject_Handle_hkDataObject_Handle_Copier_HandleOps
 {
-    S_00dc3b90_Pair* m_kPrimitiveElement;
+    hkMapBase_hkDataObject_Handle_hkDataObject_Handle_Copier_HandleOps_Pair* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
 
@@ -98,9 +98,10 @@ struct S_00dc3b90
 };
 
 // @fnv 0x00dc3b90
+// src: XBOX_RETAIL_PDB 0x00dc3b90
 // pdb: hkMapBase<hkDataObject::Handle,hkDataObject::Handle,Copier::HandleOps>::get | hkDataObjectUtil.obj | retail, call graph, medium
 // pdb params: key, out
-int S_00dc3b90::LookupValue(unsigned __int64 key, unsigned __int64* out)
+int hkMapBase_hkDataObject_Handle_hkDataObject_Handle_Copier_HandleOps::LookupValue(unsigned __int64 key, unsigned __int64* out)
 {
     int i = FindEntry(key);
     if (i <= m_iPairCount)
@@ -134,26 +135,26 @@ void DC3CC0Map::hkMapBase_hkDataObject_Handle_void_Copier_HandleOps_resizeTable(
     ResizeStorage(alloc, cap);
 }
 
-struct S_00dc3ce0_Allocator
+struct AddEntry_Allocator
 {
     int unk0;
 };
 
 hkMemoryRouter& __cdecl GetAudioHolder();
 
-inline S_00dc3ce0_Allocator& GetStreamAllocator(hkMemoryRouter& holder)
+inline AddEntry_Allocator& GetStreamAllocator(hkMemoryRouter& holder)
 {
-    return *(S_00dc3ce0_Allocator*)holder.m_heap;
+    return *(AddEntry_Allocator*)holder.m_heap;
 }
 
-void ResizeAudioStream(S_00dc3ce0_Allocator& mem, void* array, int sizeElem);
+void ResizeAudioStream(AddEntry_Allocator& mem, void* array, int sizeElem);
 
-struct S_00dc3ce0_Entry
+struct AddEntry_Entry
 {
     int m_kPointA;
     int m_kPointB;
     int m_iThirdValue;
-    S_00dc3ce0_Entry(int a, int b, int c) : m_kPointA(a), m_kPointB(b), m_iThirdValue(c)
+    AddEntry_Entry(int a, int b, int c) : m_kPointA(a), m_kPointB(b), m_iThirdValue(c)
     {}
 };
 
@@ -162,31 +163,31 @@ inline void* operator new(unsigned int, void* p)
     return p;
 }
 
-struct S_00dc3ce0_ArrayLocalForm
+struct AddEntry_ArrayLocalForm
 { // local form of hkArray: 0x00dc2d60 needs the original inline/out-of-line helper split; shared replacement changes bytes.
-    S_00dc3ce0_Entry* m_data;
+    AddEntry_Entry* m_data;
     int m_iElementCount;
     int m_iCapacityState;
     int getCapacity() const
     {
         return m_iCapacityState & 0x3fffffff;
     }
-    __forceinline void pushBack(S_00dc3ce0_Allocator& alloc, const S_00dc3ce0_Entry& e)
+    __forceinline void pushBack(AddEntry_Allocator& alloc, const AddEntry_Entry& e)
     {
         if (m_iElementCount == getCapacity())
         {
-            ResizeAudioStream(alloc, this, sizeof(S_00dc3ce0_Entry));
+            ResizeAudioStream(alloc, this, sizeof(AddEntry_Entry));
         }
-        new (m_data + m_iElementCount) S_00dc3ce0_Entry(e);
+        new (m_data + m_iElementCount) AddEntry_Entry(e);
         m_iElementCount++;
     }
-    __forceinline void pushBack(const S_00dc3ce0_Entry& e)
+    __forceinline void pushBack(const AddEntry_Entry& e)
     {
         pushBack(GetStreamAllocator(GetAudioHolder()), e);
     }
 };
 
-struct S_00dc3ce0
+struct AddEntry_Class
 {
     int unk0;
     int unk4;
@@ -204,7 +205,7 @@ struct S_00dc3ce0
     int unk34;
     int unk38;
     int unk3C;
-    S_00dc3ce0_ArrayLocalForm m_entries;
+    AddEntry_ArrayLocalForm m_entries;
     void AddEntry(int a, int b, int c);
 };
 
@@ -212,9 +213,9 @@ struct S_00dc3ce0
 // @fnv 0x00dc3ce0
 // pdb: hkPackfileData::addChunk | hkDataObjectUtil.obj | retail, object-file run extension, low
 // pdb params: p, n, c
-void S_00dc3ce0::AddEntry(int aiFirst, int aiSecond, int aiThird)
+void AddEntry_Class::AddEntry(int aiFirst, int aiSecond, int aiThird)
 {
-    m_entries.pushBack(S_00dc3ce0_Entry(aiFirst, aiSecond, aiThird));
+    m_entries.pushBack(AddEntry_Entry(aiFirst, aiSecond, aiThird));
 }
 
 struct Temp
@@ -226,7 +227,7 @@ struct Temp
 };
 
 // @fnv 0x00dc32c0
-// src: XBOX_PDB 0x00dc32c0
+// src: XBOX_RETAIL_PDB 0x00dc32c0
 // pdb: hkDataObjectUtil::toObjectWithRegistry | hkDataObjectUtil.obj | retail, upstream name already matches, high
 // pdb params: src, classReg, typeReg
 int __cdecl hkDataObjectUtil_toObjectWithRegistry(void* a1, void* classReg, void* typeReg)
@@ -244,24 +245,24 @@ struct GlobalObj_cls
     virtual int v10();
 };
 
-extern GlobalObj_cls* DAT_01268b08;
+extern GlobalObj_cls* g_pkBuiltinTypeRegistryN;
 
 extern "C" int __cdecl hkDataObjectUtil_toObjectWithRegistry(int a1, int classReg, int typeReg);
 
-// Calls v0c on DAT_01268b08, then passes a1, obj->v10() and that result to FUN_00dc32c0 and returns its result.
+// Calls v0c on g_pkBuiltinTypeRegistryN, then passes a1, obj->v10() and that result to toObjectWithRegistry and returns its result.
 // @fnv 0x00dc3500
-// src: GUESS 0x00dc3500 (confidence: low)
+// src: GUESS 0x00dc3500 (confidence: medium)
 // pdb: hkDataObjectUtil::toObject | hkDataObjectUtil.obj | debug, object-file run extension, low
 // pdb params: src
-int __cdecl Object_ProcessAndReturnValue_00dc3500(int a1)
+int __cdecl ConvertToNativeObject(int a1)
 {
-    GlobalObj_cls* obj = DAT_01268b08;
-    int r1 = DAT_01268b08->v0c();
+    GlobalObj_cls* obj = g_pkBuiltinTypeRegistryN;
+    int r1 = g_pkBuiltinTypeRegistryN->v0c();
     return hkDataObjectUtil_toObjectWithRegistry(a1, obj->v10(), r1);
 }
 
-namespace fnv_00dc3530 {
-extern int DAT_01268b08;
+namespace fnv_ConvertToResourceWithBuiltinRegistry {
+extern int g_pkBuiltinTypeRegistryN;
 
 int __cdecl hkDataObjectUtil_toResourceWithRegistry(int a1, int classReg);
 
@@ -275,19 +276,19 @@ struct SvcHolder_b0466
 };
 
 // @fnv 0x00dc3530
-// src: GUESS 0x00dc3530 (confidence: low)
-int __cdecl hkDataObjectUtil_toResourceWithRegistry_UpdateState_00dc3530(int a1)
+// src: GUESS 0x00dc3530 (confidence: high)
+int __cdecl ConvertToResourceWithBuiltinRegistry(int a1)
 {
-    SvcHolder_b0466* svc = (SvcHolder_b0466*)DAT_01268b08;
+    SvcHolder_b0466* svc = (SvcHolder_b0466*)g_pkBuiltinTypeRegistryN;
     int r = svc->unk10();
     return hkDataObjectUtil_toResourceWithRegistry(a1, r);
 }
-}  // namespace fnv_00dc3530
+}  // namespace fnv_ConvertToResourceWithBuiltinRegistry
 
 struct Handle
 {
     void* p;
-    void ReleaseStorage_00dba7f0();
+    void release_00dba7f0();
 };
 
 struct X
@@ -307,7 +308,7 @@ struct Slt
     void* m0;
     void* m4;
     int m8;
-    void ProcessEntries_00dc3bd0(void*, int);
+    void ReserveHashTable(void*, int);
     void FreeStorage(void*);
 };
 
@@ -328,8 +329,8 @@ struct CT
 void* __cdecl hkMemoryRouter_getInstance();
 
 // @fnv 0x00dc3550
-// src: GUESS 0x00dc3550 (confidence: low)
-int hkMemoryRouter_getInstance_UpdateState_00dc3550(CT ct)
+// src: GUESS 0x00dc3550 (confidence: medium)
+int CopyDataObject(CT ct)
 {
     Rec home;
     home.f1 = ct.f1;
@@ -338,11 +339,11 @@ int hkMemoryRouter_getInstance_UpdateState_00dc3550(CT ct)
     home.slt.m4 = 0;
     home.slt.m8 = -1;
     void* mgr = hkMemoryRouter_getInstance();
-    home.slt.ProcessEntries_00dc3bd0(((void**)mgr)[4], 0);
+    home.slt.ReserveHashTable(((void**)mgr)[4], 0);
     (void)home.f1.p;  // keep
     home.copyObject(&ct.f1, home.f2->V7(&ct.f2));
-    ct.f1.ReleaseStorage_00dba7f0();
-    ct.f2.ReleaseStorage_00dba7f0();
+    ct.f1.release_00dba7f0();
+    ct.f2.release_00dba7f0();
     mgr = hkMemoryRouter_getInstance();
     home.slt.FreeStorage(((void**)mgr)[4]);
     return 0;
@@ -417,7 +418,7 @@ int DC3600Map::InsertKeyValue(DC3600Allocator& alloc, DC3600Key key, int val)
     return isNewKey;
 }
 
-struct FUN_00dc36b0_cls
+struct Lookup_Class
 {
     struct HashEntry
     {
@@ -435,7 +436,7 @@ struct FUN_00dc36b0_cls
 
 // Probes the hash table for the entry matching aKey0 and aKey1, returning its value or aDefault when not found.
 // @fnv 0x00dc36b0
-unsigned int FUN_00dc36b0_cls::Lookup(unsigned int aKey0, unsigned int aKey1, unsigned int aDefault)
+unsigned int Lookup_Class::Lookup(unsigned int aKey0, unsigned int aKey1, unsigned int aDefault)
 {
     unsigned int mask = m_uMask;
     if ((int)mask > 0)
@@ -463,18 +464,18 @@ unsigned int FUN_00dc36b0_cls::Lookup(unsigned int aKey0, unsigned int aKey1, un
 
 struct Wrapper
 {
-    void __thiscall ProcessEntries_00dc3bd0(int first, int count);
-    void __thiscall ProcessEntries_00dc39b0(int, int);
+    void __thiscall ReserveHashTable(int first, int count);
+    void __thiscall ResizeHashTable(int, int);
 };
 // @fnv 0x00dc3bd0
-// src: GUESS 0x00dc3bd0 (confidence: low)
-void __thiscall Wrapper::ProcessEntries_00dc3bd0(int first, int count)
+// src: GUESS 0x00dc3bd0 (confidence: medium)
+void __thiscall Wrapper::ReserveHashTable(int first, int count)
 {
     int needed = count + count;
     int capacity = 8;
     while (capacity < needed)
         capacity += capacity;
-    ProcessEntries_00dc39b0(first, capacity);
+    ResizeHashTable(first, capacity);
 }
 
 struct DC3BF0Allocator
@@ -531,7 +532,7 @@ void DC3BF0Map::ResizeAndRehashPairs(DC3BF0Allocator& alloc, int aiNewCapacity)
         alloc.ReleaseBlock(pOldPairs, sizeof(DC3BF0Pair) * iOldCapacity);
 }
 
-namespace fnv_00dc43a0 {
+namespace fnv_Copier {
 struct DC43A0Allocator
 {
     virtual void unk00();
@@ -599,12 +600,12 @@ struct DC43A0Pair
 };
 
 typedef hkArray<DC43A0Pair> DC43A0PairArray;
-} // namespace fnv_00dc43a0
-template<> __forceinline hkArray<fnv_00dc43a0::DC43A0Pair>::~hkArray()
+} // namespace fnv_Copier
+template<> __forceinline hkArray<fnv_Copier::DC43A0Pair>::~hkArray()
 {
-    using namespace fnv_00dc43a0;
+    using namespace fnv_Copier;
 
-        DC43A0Allocator& alloc = GetHeap(fnv_00dc43a0::hkMemoryRouter_getInstance());
+        DC43A0Allocator& alloc = GetHeap(fnv_Copier::hkMemoryRouter_getInstance());
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
             alloc.ReturnMemory(m_data, (m_iCapacityState & 0x3fffffff) * sizeof(DC43A0Pair));
@@ -612,10 +613,10 @@ template<> __forceinline hkArray<fnv_00dc43a0::DC43A0Pair>::~hkArray()
         m_iCapacityState = 0x80000000;
     
 }
-namespace fnv_00dc43a0 {
+namespace fnv_Copier {
 
 
-struct FUN_00dc43a0
+struct Copier_Class
 {
     DC43A0RefPtr<DC43A0ReferencedObject> m_pHeadNode;
     DC43A0RefPtr<DC43A0ReferencedObject> m_iSecondInteger;
@@ -624,23 +625,24 @@ struct FUN_00dc43a0
     DC43A0MapA m_mapA;
     DC43A0PairArray m_pairs;
 
-    ~FUN_00dc43a0() throw();
+    ~Copier_Class() throw();
 };
 
 // Destructor that destroys the two reference pointers, both maps and the pair array in reverse declaration order.
 // @fnv 0x00dc43a0
+// src: XBOX_RETAIL_PDB 0x00dc43a0
 // pdb: Copier::~Copier | hkDataObjectUtil.obj | retail, call graph, high
-FUN_00dc43a0::~FUN_00dc43a0() throw()
+Copier_Class::~Copier_Class() throw()
 {}
-}  // namespace fnv_00dc43a0
+}  // namespace fnv_Copier
 
-namespace fnv_00dc4f20 {
+namespace fnv_Copier_00dc4f20 {
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
 struct ObjectRef
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 
 struct SubRecord
@@ -653,7 +655,7 @@ struct SubRecord
     void hkMapBase_hkDataObject_Handle_void_Copier_HandleOps_resizeTable(int aiValue, int aiZero);
 };
 
-struct FUN_00dc4f20_cls
+struct Copier_Class_00dc4f20
 {
     ObjectRef* m_pReference;
     int m_i04;
@@ -664,18 +666,18 @@ struct FUN_00dc4f20_cls
     int unk28;
     unsigned int m_uFlags2c;
 
-    FUN_00dc4f20_cls* Copier_ctor(ObjectRef* creg, int allocatedOnHeap);
+    Copier_Class_00dc4f20* Copier_ctor(ObjectRef* creg, int allocatedOnHeap);
 };
 
 // @fnv 0x00dc4f20
 // src: XBOX_RETAIL_PDB 0x00dc4f20
 // pdb: Copier::Copier | hkDataObjectUtil.obj | retail, call graph, high
 // pdb params: creg, allocatedOnHeap
-FUN_00dc4f20_cls* FUN_00dc4f20_cls::Copier_ctor(ObjectRef* creg, int allocatedOnHeap)
+Copier_Class_00dc4f20* Copier_Class_00dc4f20::Copier_ctor(ObjectRef* creg, int allocatedOnHeap)
 {
     if (creg != 0)
     {
-        creg->FUN_00c90510();
+        creg->hkReferencedObject_addReference();
     }
 
     m_pReference = creg;
@@ -701,10 +703,10 @@ FUN_00dc4f20_cls* FUN_00dc4f20_cls::Copier_ctor(ObjectRef* creg, int allocatedOn
     m_uFlags2c = 0x80000000;
     return this;
 }
-}  // namespace fnv_00dc4f20
+}  // namespace fnv_Copier_00dc4f20
 
-namespace fnv_00dc58a0 {
-struct S_00dc58a0_Alloc
+namespace fnv_copyObjectMembers {
+struct Cloner_Alloc
 {
     virtual void v0();
     virtual void v1();
@@ -712,23 +714,23 @@ struct S_00dc58a0_Alloc
     virtual void v3();
     virtual void ReturnMemory(void* p, int n);
 };
-inline S_00dc58a0_Alloc& GetBufferAllocator(hkMemoryRouter& holder)
+inline Cloner_Alloc& GetBufferAllocator(hkMemoryRouter& holder)
 {
-    return *(S_00dc58a0_Alloc*)holder.m_temp;
+    return *(Cloner_Alloc*)holder.m_temp;
 }
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
 
-struct S_00dc58a0_Obj
+struct Cloner_View
 {
     int unk0;
-    ~S_00dc58a0_Obj() throw();
+    ~Cloner_View() throw();
 };
-struct S_00dc58a0_Src
+struct hkDataObject_Src
 {
-    S_00dc58a0_Obj GetObjectValue();
+    Cloner_View GetObjectValue();
 };
-struct S_00dc58a0_Item
+struct Cloner_Item
 {
     int unk0;
     int unk4;
@@ -736,38 +738,38 @@ struct S_00dc58a0_Item
     int unkC;
     int unk10;
 };
-struct S_00dc58a0_Arr
-{ // local form of hkArrayBase: 0x00dc58a0 needs ClearAndRelease(S_00dc58a0_Alloc&) through the unit allocator ABI, absent from the shared base.
-    S_00dc58a0_Item* m_data;
+struct Cloner_Arr
+{ // local form of hkArrayBase: 0x00dc58a0 needs ClearAndRelease(Cloner_Alloc&) through the unit allocator ABI, absent from the shared base.
+    Cloner_Item* m_data;
     int m_iElementCount;
     int m_iCapacityState;
-    void ClearAndRelease(S_00dc58a0_Alloc& a)
+    void ClearAndRelease(Cloner_Alloc& a)
     {
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
-            a.ReturnMemory(m_data, (m_iCapacityState & 0x3fffffff) * sizeof(S_00dc58a0_Item));
+            a.ReturnMemory(m_data, (m_iCapacityState & 0x3fffffff) * sizeof(Cloner_Item));
         m_data = 0;
         m_iCapacityState = 0x80000000;
     }
 };
 
-struct FUN_00dc58a0_cls
+struct copyObjectMembers_Class
 {
-    void Cloner_getClassMemberInfos(S_00dc58a0_Arr& out, const S_00dc58a0_Obj& a, const S_00dc58a0_Obj& b) throw();
-    void Cloner_copyValue(S_00dc58a0_Src* a, S_00dc58a0_Src* b, S_00dc58a0_Item* item) throw();
-    void Cloner_copyObjectMembers(S_00dc58a0_Src* dstObject, S_00dc58a0_Src* srcObject) throw();
+    void Cloner_getClassMemberInfos(Cloner_Arr& out, const Cloner_View& a, const Cloner_View& b) throw();
+    void Cloner_copyValue(hkDataObject_Src* a, hkDataObject_Src* b, Cloner_Item* item) throw();
+    void Cloner_copyObjectMembers(hkDataObject_Src* dstObject, hkDataObject_Src* srcObject) throw();
 };
 
-// Builds an item array from two sources, applies FUN_00dc4210 to each item, then frees the array via the router's allocator.
+// Builds an item array from two sources, applies copyValue to each item, then frees the array via the router's allocator.
 // @fnv 0x00dc58a0
 // src: XBOX_RETAIL_PDB 0x00dc58a0
 // pdb: Cloner::copyObjectMembers | hkDataObjectUtil.obj | retail, object-file gap fill, high
 // pdb params: dstObject, srcObject
 // pdb locals: dstClass, minfos
-void FUN_00dc58a0_cls::Cloner_copyObjectMembers(S_00dc58a0_Src* dstObject, S_00dc58a0_Src* srcObject) throw()
+void copyObjectMembers_Class::Cloner_copyObjectMembers(hkDataObject_Src* dstObject, hkDataObject_Src* srcObject) throw()
 {
-    S_00dc58a0_Obj ha = dstObject->GetObjectValue();
-    S_00dc58a0_Arr arr;
+    Cloner_View ha = dstObject->GetObjectValue();
+    Cloner_Arr arr;
     arr.m_data = 0;
     arr.m_iElementCount = 0;
     arr.m_iCapacityState = 0x80000000;
@@ -776,71 +778,71 @@ void FUN_00dc58a0_cls::Cloner_copyObjectMembers(S_00dc58a0_Src* dstObject, S_00d
         Cloner_copyValue(dstObject, srcObject, &arr.m_data[i]);
     arr.ClearAndRelease(GetBufferAllocator(*hkMemoryRouter_getInstance()));
 }
-}  // namespace fnv_00dc58a0
+}  // namespace fnv_copyObjectMembers
 
-struct S_00dc5970_Allocator;
-struct S_00dc5970_ClassImpl;
-struct S_00dc5970_ObjectImpl;
+struct Cloner_Allocator;
+struct Cloner_ClassImpl;
+struct Cloner_ObjectImpl;
 
-inline S_00dc5970_Allocator& GetCloneAllocator(hkMemoryRouter& holder) throw()
+inline Cloner_Allocator& GetCloneAllocator(hkMemoryRouter& holder) throw()
 {
-    return *(S_00dc5970_Allocator*)holder.m_heap;
+    return *(Cloner_Allocator*)holder.m_heap;
 }
 
 hkMemoryRouter& __cdecl GetAudioHolderForCloning() throw();
 
-struct S_00dc5970_Handle
+struct Cloner_Handle
 {
     void* p0;
     void* p1;
 };
 
-struct S_00dc5970_Class
+struct copyObject_Class
 {
-    S_00dc5970_ClassImpl* m_pClassImpl;
+    Cloner_ClassImpl* m_pClassImpl;
 
-    S_00dc5970_Class(S_00dc5970_ClassImpl* impl) throw();     // FUN_00dba650
-    ~S_00dc5970_Class() throw();                              // FUN_00dba660
-    S_00dc5970_ClassImpl* getImplementation() const throw();  // FUN_00dba680
+    copyObject_Class(Cloner_ClassImpl* impl) throw();     // hkDataClass
+    ~copyObject_Class() throw();                              // DoNothingDataObjectStub_Class
+    Cloner_ClassImpl* getImplementation() const throw();  // hkDataClass_getName
 };
 
-struct S_00dc5970_Object
+struct hkDataObject_View
 {
-    S_00dc5970_ObjectImpl* m_pClassImpl;
+    Cloner_ObjectImpl* m_pClassImpl;
 
-    S_00dc5970_Object(S_00dc5970_ObjectImpl* impl) throw();  // FUN_00dba760
-    S_00dc5970_Object(const S_00dc5970_Object& o) throw();   // AssignRef
-    ~S_00dc5970_Object() throw();                            // FUN_00dba7f0
-    int GetObjectKind() const throw();                       // FUN_00dba980
-    S_00dc5970_Handle GetObjectHandle() const throw();       // GetSourcePair
-    S_00dc5970_Class GetVariantValue() const throw();        // GetObjectValue
+    hkDataObject_View(Cloner_ObjectImpl* impl) throw();  // hkDataObject::hkDataObject
+    hkDataObject_View(const hkDataObject_View& o) throw();   // AssignRef
+    ~hkDataObject_View() throw();                            // release_Class
+    int GetObjectKind() const throw();                       // hkDataObject_isNull
+    Cloner_Handle GetObjectHandle() const throw();       // GetSourcePair
+    copyObject_Class GetVariantValue() const throw();        // GetObjectValue
 };
 
-struct S_00dc5970_World
+struct Cloner_World
 {
     virtual void vf0() throw();
     virtual void vf1() throw();
     virtual void vf2() throw();
     virtual void vf3() throw();
-    virtual S_00dc5970_ObjectImpl* GetObject(const S_00dc5970_Class& pClassInfo) throw();
+    virtual Cloner_ObjectImpl* GetObject(const copyObject_Class& pClassInfo) throw();
     virtual void vf5() throw();
     virtual void vf6() throw();
     virtual void vf7() throw();
     virtual void vf8() throw();
     virtual void vf9() throw();
-    virtual S_00dc5970_Object GetSelectionItem(const S_00dc5970_Handle& handle) throw();
+    virtual hkDataObject_View GetSelectionItem(const Cloner_Handle& handle) throw();
 };
 
-struct S_00dc5970_Map
+struct hkMapBase_hkDataObject_Handle_hkDataObject_Handle_Copier_HandleOps_Map
 {
-    int LookupValue(S_00dc5970_Handle key, S_00dc5970_Handle* out) throw();                          // get
-    void Insert(S_00dc5970_Allocator& alloc, S_00dc5970_Handle key, S_00dc5970_Handle val) throw();  // insert
+    int LookupValue(Cloner_Handle key, Cloner_Handle* out) throw();                          // get
+    void Insert(Cloner_Allocator& alloc, Cloner_Handle key, Cloner_Handle val) throw();  // insert
 
-    int get(S_00dc5970_Handle key, S_00dc5970_Handle* out) throw()
+    int get(Cloner_Handle key, Cloner_Handle* out) throw()
     {
         return LookupValue(key, out);
     }
-    void insert(S_00dc5970_Handle key, S_00dc5970_Handle val) throw()
+    void insert(Cloner_Handle key, Cloner_Handle val) throw()
     {
         Insert(GetCloneAllocator(GetAudioHolderForCloning()), key, val);
     }
@@ -854,13 +856,13 @@ struct Object;
 // pdb: structure Cloner, size 0x14 (here 0xc), 3 members
 struct Cloner
 {
-    S_00dc5970_World& m_kSourceWorld;
+    Cloner_World& m_kSourceWorld;
     int unk4;
-    S_00dc5970_Map m_kHandleMap;
+    hkMapBase_hkDataObject_Handle_hkDataObject_Handle_Copier_HandleOps_Map m_kHandleMap;
 
-    S_00dc5970_ClassImpl* findDestClass(S_00dc5970_ClassImpl* classname) throw();  // copyClass
-    void copyObjectMembers(S_00dc5970_Object& dstObject, const S_00dc5970_Object& srcObject) throw();
-    S_00dc5970_Object copyObject(const S_00dc5970_Object& srcObject) throw();
+    Cloner_ClassImpl* findDestClass(Cloner_ClassImpl* classname) throw();  // copyClass
+    void copyObjectMembers(hkDataObject_View& dstObject, const hkDataObject_View& srcObject) throw();
+    hkDataObject_View copyObject(const hkDataObject_View& srcObject) throw();
     void CopyValue(ValueQ dst, const ValueQ& src) throw();
     Object copyObject(const Object& srcObject) throw();
     void CopyValueByType(Element dst, const Element& src);
@@ -872,24 +874,24 @@ struct Cloner
 // pdb: Cloner::copyObject | hkDataObjectUtil.obj | retail, call graph (shared callers), high
 // pdb params: srcObject
 // pdb locals: dstHandle, dstClass, dstObject
-S_00dc5970_Object Cloner::copyObject(const S_00dc5970_Object& srcObject) throw()
+hkDataObject_View Cloner::copyObject(const hkDataObject_View& srcObject) throw()
 {
     if (!srcObject.GetObjectKind())
     {
-        S_00dc5970_Handle dstHandle;
+        Cloner_Handle dstHandle;
         if (m_kHandleMap.get(srcObject.GetObjectHandle(), &dstHandle) == 0)
             return m_kSourceWorld.GetSelectionItem(dstHandle);
 
-        S_00dc5970_Class dstClass(findDestClass(srcObject.GetVariantValue().getImplementation()));
-        S_00dc5970_Object dstObj(m_kSourceWorld.GetObject(dstClass));
+        copyObject_Class dstClass(findDestClass(srcObject.GetVariantValue().getImplementation()));
+        hkDataObject_View dstObj(m_kSourceWorld.GetObject(dstClass));
         m_kHandleMap.insert(srcObject.GetObjectHandle(), dstObj.GetObjectHandle());
         copyObjectMembers(dstObj, srcObject);
         return dstObj;
     }
-    return S_00dc5970_Object(0);
+    return hkDataObject_View(0);
 }
 
-struct FUN_00dc38f0_cls
+struct ResetEntries_Class
 {
     struct E
     {
@@ -904,7 +906,7 @@ struct FUN_00dc38f0_cls
 
 // Sets the k field of the first m_08 + 1 entries to -1 and clears all but the top bit of m_04.
 // @fnv 0x00dc38f0
-void FUN_00dc38f0_cls::ResetEntries()
+void ResetEntries_Class::ResetEntries()
 {
     int count = m_08 + 1;
     for (int i = 0; i < count; ++i)
@@ -912,7 +914,7 @@ void FUN_00dc38f0_cls::ResetEntries()
     m_04 &= 0x80000000u;
 }
 
-// FUN_00dc39b0 - rehash a hash table into a freshly allocated one.
+// ResizeHashTable - rehash a hash table into a freshly allocated one.
 //
 // The table owns an array of 16-byte entries; the allocator is a polymorphic
 // object whose virtual slot 4 allocates and slot 8 frees.  Every entry that
@@ -944,15 +946,15 @@ struct HashTable_cls
     unsigned int m_08;
 
     void Insert(Allocator_cls* alloc, DataObjectHandleKey key, DataObjectHandleKey val);
-    void ProcessEntries_00dc39b0(Allocator_cls* alloc, int newSize);
+    void ResizeHashTable(Allocator_cls* alloc, int newSize);
 };
 
 // @fnv 0x00dc39b0
-// src: GUESS 0x00dc39b0 (confidence: low)
+// src: GUESS 0x00dc39b0 (confidence: high)
 // pdb: hkMapBase<hkDataObject::Handle,hkDataObject::Handle,Copier::HandleOps>::resizeTable | hkDataObjectUtil.obj | retail, object-file run extension, low
 // pdb params: alloc, newcap
 // pdb locals: assertBuf, ostr
-void HashTable_cls::ProcessEntries_00dc39b0(Allocator_cls* alloc, int newSize)
+void HashTable_cls::ResizeHashTable(Allocator_cls* alloc, int newSize)
 {
     int n = newSize;
     if (n <= 8)
@@ -982,7 +984,7 @@ void HashTable_cls::ProcessEntries_00dc39b0(Allocator_cls* alloc, int newSize)
     }
 }
 
-extern int DAT_010d6b98[];
+extern int kDataBlock_010d6b98[];
 struct DC1C50Shape
 {
     int unk00;
@@ -992,11 +994,11 @@ struct DC1C50Shape
 };
 struct DC1C50Collection
 {
-    int FUN_00d46f00();
+    int GetNumMembers();
     DC1C50Shape* getMember(int memberIndex);
 };
 
-// Maps a type/subtype pair to a flag value from DAT_010d6b98, resolving subtype 0x19 against the collection's child types and optionally OR-ing 0x20.
+// Maps a type/subtype pair to a flag value from kDataBlock_010d6b98, resolving subtype 0x19 against the collection's child types and optionally OR-ing 0x20.
 // @fnv 0x00dc1c50
 // src: XBOX_RETAIL_PDB 0x00dc1c50
 // pdb: hkDataObjectUtil::getTypeFromMemberType | hkDataObjectUtil.obj | retail, call graph (shared callers), high
@@ -1008,7 +1010,7 @@ int __cdecl hkDataObjectUtil_getTypeFromMemberType(int mtype, int stype, DC1C50C
         mtype = stype;
         stype = 0;
     }
-    int iFlags = DAT_010d6b98[mtype];
+    int iFlags = kDataBlock_010d6b98[mtype];
     if (iFlags == 0x10)
     {
         switch (stype)
@@ -1045,14 +1047,14 @@ int __cdecl hkDataObjectUtil_getTypeFromMemberType(int mtype, int stype, DC1C50C
         case 31:
         case 32:
         case 33:
-            iFlags = DAT_010d6b98[stype] | 0x10;
+            iFlags = kDataBlock_010d6b98[stype] | 0x10;
             break;
         case 4:
             iFlags = 0x11;
             break;
         case 0x19: {
             int bValid = 1;
-            for (int i = 0; i < klass->FUN_00d46f00(); i++)
+            for (int i = 0; i < klass->GetNumMembers(); i++)
             {
                 int iChildType = klass->getMember(i)->m_type;
                 if (iChildType == 0x16 || (iChildType > 0x19 && iChildType <= 0x1b))
@@ -1076,20 +1078,21 @@ struct ValueQ
     void* m_pClassImpl;
     int m_handle;
     int QueryAndWriteResult() const throw();
-    int ForwardCall_00dba990() const throw();
-    float InvokeVirtualMethod_00dbaa00() const throw();
+    int S__Target() const throw();
+    float GetRealValue() const throw();
     const float* DispatchToInterface(int n) const throw();
-    S_00dc5970_Object GetWrappedDataObject() const throw();
+    hkDataObject_View GetWrappedDataObject() const throw();
     const char* hkDataObject_Value_asString() const throw();
-    void ForwardCall_00dbaa30(int i) throw();
+    void SetIntValue(int i) throw();
     void DispatchFloatToVtbl(float r) throw();
     void Apply_Thunk(const float* v, int n) throw();
-    void DispatchToObject(const S_00dc5970_Object& o) throw();
-    void ForwardCall_00dbab30(const char* s) throw();
+    void DispatchToObject(const hkDataObject_View& o) throw();
+    void S__Target_00dbab30(const char* s) throw();
 };
 
 // Copies src into dst by dispatching on src's type tag and calling the matching setter for int, float, float array, object or string values.
 // @fnv 0x00dc5ab0
+// src: XBOX_RETAIL_PDB 0x00dc5ab0
 // pdb: Cloner::copySimpleValue<hkDataObject::Value> | hkDataObjectUtil.obj | retail, call graph, high
 // pdb params: dst, src
 void Cloner::CopyValue(ValueQ dst, const ValueQ& src) throw()
@@ -1098,10 +1101,10 @@ void Cloner::CopyValue(ValueQ dst, const ValueQ& src) throw()
     {
     case 1:
     case 2:
-        dst.ForwardCall_00dbaa30(src.ForwardCall_00dba990());
+        dst.SetIntValue(src.S__Target());
         break;
     case 3:
-        dst.DispatchFloatToVtbl(src.InvokeVirtualMethod_00dbaa00());
+        dst.DispatchFloatToVtbl(src.GetRealValue());
         break;
     case 4:
     case 5:
@@ -1116,7 +1119,7 @@ void Cloner::CopyValue(ValueQ dst, const ValueQ& src) throw()
         dst.DispatchToObject(copyObject(src.GetWrappedDataObject()));
         break;
     case 10:
-        dst.ForwardCall_00dbab30(src.hkDataObject_Value_asString());
+        dst.S__Target_00dbab30(src.hkDataObject_Value_asString());
         break;
     }
 }
@@ -1152,11 +1155,11 @@ class hkPairMapDC37
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    void ProcessEntries_00dc39b0(hkMemoryAllocatorDC37& alloc, int iNewCap);
+    void ResizeHashTable(hkMemoryAllocatorDC37& alloc, int iNewCap);
     int Insert(hkMemoryAllocatorDC37& alloc, hkPairKeyDC37 key, hkPairValueDC37 value);
 };
 
-// Checks for the key, calls FUN_00dc39b0 under the shown condition, stores the key/value, and returns whether the key was new.
+// Checks for the key, calls ResizeHashTable under the shown condition, stores the key/value, and returns whether the key was new.
 // @fnv 0x00dc3740
 // pdb: hkMapBase<hkDataObject::Handle,hkDataObject::Handle,Copier::HandleOps>::insert | hkDataObjectUtil.obj | retail, call graph (shared callers), low
 // pdb params: alloc, key, val
@@ -1164,7 +1167,7 @@ class hkPairMapDC37
 int hkPairMapDC37::Insert(hkMemoryAllocatorDC37& alloc, hkPairKeyDC37 key, hkPairValueDC37 value)
 {
     if ((m_iCapacityFlags & 0x7fffffff) * 2 > m_iPairCount)
-        ProcessEntries_00dc39b0(alloc, m_iPairCount * 2 + 2);
+        ResizeHashTable(alloc, m_iPairCount * 2 + 2);
 
     unsigned int i = ((key.m_k1 >> 4) * 0x9e3779b1) & m_iPairCount;
     int isNewKey = 1;
@@ -1184,20 +1187,20 @@ int hkPairMapDC37::Insert(hkMemoryAllocatorDC37& alloc, hkPairKeyDC37 key, hkPai
 }
 
 #include <xmmintrin.h>
-class FUN_00c6cd00_cls
+class CopyThreeVectors_Class
 {
   public:
     LocalM128 m_v0;
     LocalM128 m_v1;
     LocalM128 m_v2;
 
-    void __thiscall CopyThreeVectors(const FUN_00c6cd00_cls* src);
+    void __thiscall CopyThreeVectors(const CopyThreeVectors_Class* src);
 };
 
 // Copies the three __m128 vector fields from src into the current object.
 // @fnv 0x00c6cd00
 // src: GUESS 0x00c6cd00 (confidence: medium)
-void FUN_00c6cd00_cls::CopyThreeVectors(const FUN_00c6cd00_cls* src)
+void CopyThreeVectors_Class::CopyThreeVectors(const CopyThreeVectors_Class* src)
 {
     m_v0 = src->m_v0;
     m_v1 = src->m_v1;
@@ -1235,28 +1238,28 @@ struct Mat3b
 struct Mat4a
 {
     Vec4 c0, c1, c2, c3;
-    void InitializeFields_00dc3710(const float* p) throw();
+    void CopyTransform(const float* p) throw();
 };
 
 struct Mat4b
 {
     Vec4 c0, c1, c2, c3;
-    void FUN_00c6cd60(const float* p) throw();
+    void AssignMatrix(const float* p) throw();
 };
 
 struct DKlass
 {
-    int FUN_00d470d0() throw();
+    int GetObjectSize() throw();
 };
 
 struct DObj
 {
     int unk00;
     int hkDataObject_isNull() throw();
-    void ReleaseStorage_00dba7f0() throw();
+    void release_00dba7f0() throw();
     __forceinline ~DObj() throw()
     {
-        ReleaseStorage_00dba7f0();
+        release_00dba7f0();
     }
 };
 
@@ -1276,7 +1279,7 @@ struct DValue
 
 struct DArray
 {
-    int InvokeVirtualMethod_00dbac00() throw();
+    int GetArraySize() throw();
     DValue CreateResultPair(int i) throw();
 };
 
@@ -1362,7 +1365,7 @@ struct DReader
 // pdb locals: o, v, assertBuf, ostr
 int DReader::Copier_copyIntoNativeArray(DOutArray* address, DMember* member, DArray* srcArray) throw()
 {
-    if (srcArray->InvokeVirtualMethod_00dbac00() == 0)
+    if (srcArray->GetArraySize() == 0)
     {
         if (member->unk0C == 0x16)
         {
@@ -1380,130 +1383,130 @@ int DReader::Copier_copyIntoNativeArray(DOutArray* address, DMember* member, DAr
     case 0:
         goto checkTrack;
     case 1: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<bool>(address->unk04);
         elemSize = 1;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((bool*)address->unk00)[i] = srcArray->CreateResultPair(i).CallVirtualWithArg() != 0;
         }
         break;
     }
     case 2: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<char>(address->unk04);
         elemSize = 1;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((char*)address->unk00)[i] = (char)srcArray->CreateResultPair(i).CallVirtualWithArg();
         }
         break;
     }
     case 3: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<unsigned char>(address->unk04);
         elemSize = 1;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((unsigned char*)address->unk00)[i] = (unsigned char)srcArray->CreateResultPair(i).CallVirtualWithArg();
         }
         break;
     }
     case 4: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<char>(address->unk04);
         elemSize = 1;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((char*)address->unk00)[i] = (char)srcArray->CreateResultPair(i).CallVirtualWithArg();
         }
         break;
     }
     case 5: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<short>(address->unk04);
         elemSize = 2;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((short*)address->unk00)[i] = (short)srcArray->CreateResultPair(i).CallVirtualWithArg();
         }
         break;
     }
     case 6: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<unsigned short>(address->unk04);
         elemSize = 2;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((unsigned short*)address->unk00)[i] = (unsigned short)srcArray->CreateResultPair(i).CallVirtualWithArg();
         }
         break;
     }
     case 7: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<int>(address->unk04);
         elemSize = 4;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((int*)address->unk00)[i] = srcArray->CreateResultPair(i).CallVirtualWithArg();
         }
         break;
     }
     case 8: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<unsigned int>(address->unk04);
         elemSize = 4;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((unsigned int*)address->unk00)[i] = srcArray->CreateResultPair(i).CallVirtualWithArg();
         }
         break;
     }
     case 9: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<__int64>(address->unk04);
         elemSize = 8;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((__int64*)address->unk00)[i] = srcArray->CreateResultPair(i).CallVirtualWithArg();
         }
         break;
     }
     case 10: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<unsigned __int64>(address->unk04);
         elemSize = 8;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((unsigned __int64*)address->unk00)[i] = srcArray->CreateResultPair(i).CallVirtualWithArg();
         }
         break;
     }
     case 30: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<unsigned long>(address->unk04);
         elemSize = 4;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((unsigned long*)address->unk00)[i] = srcArray->CreateResultPair(i).CallVirtualWithArg();
         }
         break;
     }
     case 11: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<float>(address->unk04);
         elemSize = 4;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((float*)address->unk00)[i] = srcArray->CreateResultPair(i).ApplyValue();
         }
         break;
     }
     case 32: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<short>(address->unk04);
         elemSize = 2;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             union
             {
@@ -1516,72 +1519,72 @@ int DReader::Copier_copyIntoNativeArray(DOutArray* address, DMember* member, DAr
         break;
     }
     case 12: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<Vec4>(address->unk04);
         elemSize = 16;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             *(M128*)&((Vec4*)address->unk00)[i] = *(const M128*)srcArray->CreateResultPair(i).asVector<4>();
         }
         break;
     }
     case 13: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<Vec4>(address->unk04);
         elemSize = 16;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             *(M128*)&((Vec4*)address->unk00)[i] = *(const M128*)srcArray->CreateResultPair(i).asVector<4>();
         }
         break;
     }
     case 14: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<Mat3a>(address->unk04);
         elemSize = 48;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((Mat3a*)address->unk00)[i].CopyThreeVectors(srcArray->CreateResultPair(i).asVector<12>());
         }
         break;
     }
     case 15: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<Mat3b>(address->unk04);
         elemSize = 48;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((Mat3b*)address->unk00)[i].CopyFromFloatArray(srcArray->CreateResultPair(i).asVector<12>());
         }
         break;
     }
     case 16: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<Mat3b>(address->unk04);
         elemSize = 48;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             ((Mat3b*)address->unk00)[i].CopyFromFloatArray(srcArray->CreateResultPair(i).asVector<12>());
         }
         break;
     }
     case 17: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<Mat4a>(address->unk04);
         elemSize = 64;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
-            ((Mat4a*)address->unk00)[i].InitializeFields_00dc3710(srcArray->CreateResultPair(i).asVector<16>());
+            ((Mat4a*)address->unk00)[i].CopyTransform(srcArray->CreateResultPair(i).asVector<16>());
         }
         break;
     }
     case 18: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<Mat4b>(address->unk04);
         elemSize = 64;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
-            ((Mat4b*)address->unk00)[i].FUN_00c6cd60(srcArray->CreateResultPair(i).asVector<16>());
+            ((Mat4b*)address->unk00)[i].AssignMatrix(srcArray->CreateResultPair(i).asVector<16>());
         }
         break;
     }
@@ -1589,16 +1592,16 @@ int DReader::Copier_copyIntoNativeArray(DOutArray* address, DMember* member, DAr
         DKlass* pClassInfo = Copier_getMemberClassAndCheck(member, srcArray->CreateResultPair(0).CreateValueInto());
         if (pClassInfo)
         {
-            address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
-            int totalBytes = pClassInfo->FUN_00d470d0() * address->unk04;
+            address->unk04 = srcArray->GetArraySize();
+            int totalBytes = pClassInfo->GetObjectSize() * address->unk04;
             hkMemoryRouter* mem = (hkMemoryRouter*)hkMemoryRouter_getInstance();
             {
                 int numBytes = totalBytes;
                 address->unk00 = CopyClassBytes(*(DAllocator*)mem->m_heap, numBytes);
             }
-            elemSize = pClassInfo->FUN_00d470d0();
-            hkString_memSet(address->unk00, 0, pClassInfo->FUN_00d470d0() * srcArray->InvokeVirtualMethod_00dbac00());
-            for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+            elemSize = pClassInfo->GetObjectSize();
+            hkString_memSet(address->unk00, 0, pClassInfo->GetObjectSize() * srcArray->GetArraySize());
+            for (int i = 0; i < srcArray->GetArraySize(); i++)
             {
                 if (result != 0)
                 {
@@ -1606,7 +1609,7 @@ int DReader::Copier_copyIntoNativeArray(DOutArray* address, DMember* member, DAr
                 }
                 void* p;
                 {
-                    int offset = pClassInfo->FUN_00d470d0() * i;
+                    int offset = pClassInfo->GetObjectSize() * i;
                     p = (char*)address->unk00 + offset;
                 }
                 result = Copier_fillNativeMembers(p, srcArray->CreateResultPair(i).CreateValueInto());
@@ -1617,11 +1620,11 @@ int DReader::Copier_copyIntoNativeArray(DOutArray* address, DMember* member, DAr
         break;
     }
     case 20: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<void*>(address->unk04);
         elemSize = 4;
         hkString_memSet(address->unk00, 0, address->unk04 * 4);
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             DObj o = srcArray->CreateResultPair(i).CreateValueInto();
             if (!o.hkDataObject_isNull())
@@ -1640,11 +1643,11 @@ int DReader::Copier_copyIntoNativeArray(DOutArray* address, DMember* member, DAr
         break;
     }
     case 28: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<DVariant>(address->unk04);
         elemSize = 8;
         hkString_memSet(address->unk00, 0, address->unk04 * 8);
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             DObj o = srcArray->CreateResultPair(i).CreateValueInto();
             if (!o.hkDataObject_isNull())
@@ -1663,9 +1666,9 @@ int DReader::Copier_copyIntoNativeArray(DOutArray* address, DMember* member, DAr
         break;
     }
     case 29: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<char*>(address->unk04);
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             if (result != 0)
             {
@@ -1677,10 +1680,10 @@ int DReader::Copier_copyIntoNativeArray(DOutArray* address, DMember* member, DAr
         }
     }
     case 33: {
-        address->unk04 = srcArray->InvokeVirtualMethod_00dbac00();
+        address->unk04 = srcArray->GetArraySize();
         address->unk00 = AllocElems<char*>(address->unk04);
         elemSize = 4;
-        for (int i = 0; i < srcArray->InvokeVirtualMethod_00dbac00(); i++)
+        for (int i = 0; i < srcArray->GetArraySize(); i++)
         {
             if (result != 0)
             {
@@ -1726,13 +1729,13 @@ struct DC3710Transform
     Vec4 m_kColumn2;
     Vec4 m_vTranslation;
 
-    void InitializeFields_00dc3710(const DC3710Transform& t);
+    void CopyTransform(const DC3710Transform& t);
 };
 
 // Copies the four vector fields from the source transform into this transform.
 // @fnv 0x00dc3710
-// src: GUESS 0x00dc3710 (confidence: low)
-void DC3710Transform::InitializeFields_00dc3710(const DC3710Transform& akSource)
+// src: GUESS 0x00dc3710 (confidence: high)
+void DC3710Transform::CopyTransform(const DC3710Transform& akSource)
 {
     m_kColumn0 = akSource.m_kColumn0;
     m_kColumn1 = akSource.m_kColumn1;
@@ -1740,38 +1743,38 @@ void DC3710Transform::InitializeFields_00dc3710(const DC3710Transform& akSource)
     m_vTranslation = akSource.m_vTranslation;
 }
 
-struct S_00dc4a80_Reader
+struct Copier_Reader
 {
     void* __thiscall DispatchToVTableSlot8(int count) throw();
-    const char* __thiscall ForwardCall_00dbac70() throw();
+    const char* __thiscall GetStringValue() throw();
     float __thiscall ApplyValue() throw();
     int __thiscall CallVirtualWithArg() throw();
-    S_00dc5970_Object __thiscall CreateValueInto() throw();
+    hkDataObject_View __thiscall CreateValueInto() throw();
 };
 
-struct S_00dc4a80_M3
+struct Copier_M3
 {
     void __thiscall CopyThreeVectors(void*) throw();
 };
 
-struct S_00dc4a80_Rot
+struct Copier_Rot
 {
     void __thiscall CopyFromFloatArray(void*) throw();
 };
 
-struct S_00dc4a80_QsTr
+struct Copier_QsTr
 {
     void __thiscall CopyFromFloatArray(void*) throw();
 };
 
-struct S_00dc4a80_M4
+struct Copier_M4
 {
-    void __thiscall InitializeFields_00dc3710(void*) throw();
+    void __thiscall CopyTransform(void*) throw();
 };
 
-struct S_00dc4a80_Tr
+struct Copier_Tr
 {
-    void __thiscall FUN_00c6cd60(void*) throw();
+    void __thiscall AssignMatrix(void*) throw();
 };
 
 __forceinline void constructStrings(char** p, int n, char* const& str) throw()
@@ -1789,7 +1792,7 @@ return reinterpret_cast<hkMemoryAllocator&>(*reinterpret_cast<hkMemoryAllocator*
 }
 template<> __forceinline void hkArrayBase<char*>::_pushBack(hkMemoryAllocator& sharedAlloc, char* const& str)
 {
-S_00dc3ce0_Allocator& alloc = reinterpret_cast<S_00dc3ce0_Allocator&>(sharedAlloc);
+AddEntry_Allocator& alloc = reinterpret_cast<AddEntry_Allocator&>(sharedAlloc);
 
         if (m_iElementCount == (m_iCapacityState & 0x3fffffff))
         {
@@ -1819,26 +1822,27 @@ struct StringHolder
     StringArray m_pStringFunctions;
 };
 
-extern "C" char* __cdecl hkString_strDup_00cb1410(const char*) throw();
+extern "C" char* __cdecl strDup(const char*) throw();
 
-struct S_00dc4a80
+struct Copier
 {
     int unk00;
     StringHolder* unk04;
     int unk08;
 
-    void __thiscall Copier_findOrCopy(S_00dc5970_Handle* obj, const S_00dc5970_Object& owningReference, int arg4) throw();
-    int __thiscall Copier_fillNativeMembers(void* dstObject, const S_00dc5970_Object& srcObj) throw();
+    void __thiscall Copier_findOrCopy(Cloner_Handle* obj, const hkDataObject_View& owningReference, int arg4) throw();
+    int __thiscall Copier_fillNativeMembers(void* dstObject, const hkDataObject_View& srcObj) throw();
 
-    int __thiscall ReadValue(void* address, int mtype, S_00dc4a80_Reader* value, int structClass, int owningReference) throw();
+    int __thiscall ReadValue(void* address, int mtype, Copier_Reader* value, int structClass, int owningReference) throw();
 };
 
 // Reads a value of the given type from reader into out, returning 1 on failure.
 // @fnv 0x00dc4a80
+// src: XBOX_RETAIL_PDB 0x00dc4a80
 // pdb: Copier::fillNativeSimpleMember<hkDataArray::Value> | hkDataObjectUtil.obj | retail, object-file gap fill, high
 // pdb params: address, mtype, value, structClass, owningReference
 // pdb locals: o, v, assertBuf, ostr
-int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader* value, int structClass, int owningReference) throw()
+int __thiscall Copier::ReadValue(void* address, int mtype, Copier_Reader* value, int structClass, int owningReference) throw()
 {
     switch (mtype)
     {
@@ -1886,10 +1890,10 @@ int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader
     case 20:
         if (structClass)
         {
-            S_00dc5970_Object obj = value->CreateValueInto();
+            hkDataObject_View obj = value->CreateValueInto();
             if (!obj.GetObjectKind())
             {
-                __declspec(align(8)) S_00dc5970_Handle h;
+                __declspec(align(8)) Cloner_Handle h;
                 Copier_findOrCopy(&h, obj, owningReference);
                 if (!h.p0)
                 {
@@ -1916,19 +1920,19 @@ int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader
         *(LocalM128*)address = *(LocalM128*)value->DispatchToVTableSlot8(4);
         return 0;
     case 14:
-        ((S_00dc4a80_M3*)address)->CopyThreeVectors(value->DispatchToVTableSlot8(12));
+        ((Copier_M3*)address)->CopyThreeVectors(value->DispatchToVTableSlot8(12));
         return 0;
     case 15:
-        ((S_00dc4a80_Rot*)address)->CopyFromFloatArray(value->DispatchToVTableSlot8(12));
+        ((Copier_Rot*)address)->CopyFromFloatArray(value->DispatchToVTableSlot8(12));
         return 0;
     case 16:
-        ((S_00dc4a80_QsTr*)address)->CopyFromFloatArray(value->DispatchToVTableSlot8(12));
+        ((Copier_QsTr*)address)->CopyFromFloatArray(value->DispatchToVTableSlot8(12));
         return 0;
     case 17:
-        ((S_00dc4a80_M4*)address)->InitializeFields_00dc3710(value->DispatchToVTableSlot8(16));
+        ((Copier_M4*)address)->CopyTransform(value->DispatchToVTableSlot8(16));
         return 0;
     case 18:
-        ((S_00dc4a80_Tr*)address)->FUN_00c6cd60(value->DispatchToVTableSlot8(16));
+        ((Copier_Tr*)address)->AssignMatrix(value->DispatchToVTableSlot8(16));
         return 0;
     case 29: {
         if (unk08)
@@ -1936,9 +1940,9 @@ int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader
             return 1;
         }
         char* copy;
-        if (value->ForwardCall_00dbac70())
+        if (value->GetStringValue())
         {
-            copy = hkString_strDup_00cb1410(value->ForwardCall_00dbac70());
+            copy = strDup(value->GetStringValue());
             unk04->m_pStringFunctions.pushBack(copy);
         }
         else
@@ -1950,9 +1954,9 @@ int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader
     }
     case 33: {
         int val;
-        if (value->ForwardCall_00dbac70())
+        if (value->GetStringValue())
         {
-            char* copy = hkString_strDup_00cb1410(value->ForwardCall_00dbac70());
+            char* copy = strDup(value->GetStringValue());
             unk04->m_pStringFunctions.pushBack(copy);
             val = (int)copy;
         }
@@ -1974,16 +1978,16 @@ int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader
             return 1;
         }
         {
-            S_00dc5970_Object obj = value->CreateValueInto();
+            hkDataObject_View obj = value->CreateValueInto();
             if (!obj.GetObjectKind())
             {
-                __declspec(align(8)) S_00dc5970_Handle h;
+                __declspec(align(8)) Cloner_Handle h;
                 Copier_findOrCopy(&h, obj, owningReference);
                 if (!h.p0)
                 {
                     return 1;
                 }
-                *(S_00dc5970_Handle*)address = h;
+                *(Cloner_Handle*)address = h;
             }
         }
         break;
@@ -1993,41 +1997,41 @@ int __thiscall S_00dc4a80::ReadValue(void* address, int mtype, S_00dc4a80_Reader
     return 0;
 }
 
-namespace fnv_00dc4fa0 {
+namespace fnv_fillNativeSimpleMember_hkDataObject_Value {
 typedef ::__m128 LocalM128;
 
-struct S_00dc4fa0_Reader
+struct hkDataObject_Value_Reader
 {
     void* __thiscall DispatchToInterface(int count) throw();
     const char* __thiscall hkDataObject_Value_asString() throw();
-    float __thiscall InvokeVirtualMethod_00dbaa00() throw();
-    int __thiscall ForwardCall_00dba990() throw();
-    S_00dc5970_Object __thiscall GetWrappedDataObject() throw();
+    float __thiscall GetRealValue() throw();
+    int __thiscall S__Target() throw();
+    hkDataObject_View __thiscall GetWrappedDataObject() throw();
 };
 
-struct S_00dc4fa0_M3
+struct fillNativeSimpleMember_hkDataObject_Value_M3
 {
     void __thiscall CopyThreeVectors(void*) throw();
 };
 
-struct S_00dc4fa0_Rot
+struct fillNativeSimpleMember_hkDataObject_Value_Rot
 {
     void __thiscall CopyFromFloatArray(void*) throw();
 };
 
-struct S_00dc4fa0_QsTr
+struct fillNativeSimpleMember_hkDataObject_Value_QsTr
 {
     void __thiscall CopyFromFloatArray(void*) throw();
 };
 
-struct S_00dc4fa0_M4
+struct fillNativeSimpleMember_hkDataObject_Value_M4
 {
-    void __thiscall InitializeFields_00dc3710(void*) throw();
+    void __thiscall CopyTransform(void*) throw();
 };
 
-struct S_00dc4fa0_Tr
+struct fillNativeSimpleMember_hkDataObject_Value_Tr
 {
-    void __thiscall FUN_00c6cd60(void*) throw();
+    void __thiscall AssignMatrix(void*) throw();
 };
 
 typedef hkArray<char*> StringArray;
@@ -2050,78 +2054,78 @@ struct StringHolder
     StringArray m_pStringFunctions;
 };
 
-extern "C" char* __cdecl hkString_strDup_00cb1410(const char*) throw();
+extern "C" char* __cdecl strDup(const char*) throw();
 
-struct S_00dc4fa0
+struct Copier_View
 {
     int unk00;
     StringHolder* unk04;
     int unk08;
 
-    void __thiscall Copier_findOrCopy(S_00dc5970_Handle* obj, const S_00dc5970_Object& owningReference, int arg4) throw();
-    int __thiscall Copier_fillNativeMembers(void* dstObject, const S_00dc5970_Object& srcObj) throw();
+    void __thiscall Copier_findOrCopy(Cloner_Handle* obj, const hkDataObject_View& owningReference, int arg4) throw();
+    int __thiscall Copier_fillNativeMembers(void* dstObject, const hkDataObject_View& srcObj) throw();
 
-    int __thiscall ReadTypedValue(void* address, int mtype, S_00dc4fa0_Reader* value, int structClass, int owningReference) throw();
+    int __thiscall ReadTypedValue(void* address, int mtype, hkDataObject_Value_Reader* value, int structClass, int owningReference) throw();
 };
 
 // Reads a typed value from reader into out based on type, returning 1 on error or unsupported type.
 // @fnv 0x00dc4fa0
-// src: GUESS 0x00dc4fa0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00dc4fa0
 // pdb: Copier::fillNativeSimpleMember<hkDataObject::Value> | hkDataObjectUtil.obj | retail, object-file gap fill, high
 // pdb params: address, mtype, value, structClass, owningReference
 // pdb locals: o, v, assertBuf, ostr
-int __thiscall S_00dc4fa0::ReadTypedValue(void* address, int mtype, S_00dc4fa0_Reader* value, int structClass, int owningReference) throw()
+int __thiscall Copier_View::ReadTypedValue(void* address, int mtype, hkDataObject_Value_Reader* value, int structClass, int owningReference) throw()
 {
     switch (mtype)
     {
     case 1:
-        *(bool*)address = (value->ForwardCall_00dba990() != 0);
+        *(bool*)address = (value->S__Target() != 0);
         return 0;
     case 2:
-        *(unsigned char*)address = (unsigned char)value->ForwardCall_00dba990();
+        *(unsigned char*)address = (unsigned char)value->S__Target();
         return 0;
     case 3:
-        *(char*)address = (char)value->ForwardCall_00dba990();
+        *(char*)address = (char)value->S__Target();
         return 0;
     case 4:
-        *(unsigned char*)address = (unsigned char)value->ForwardCall_00dba990();
+        *(unsigned char*)address = (unsigned char)value->S__Target();
         return 0;
     case 5:
-        *(short*)address = (short)value->ForwardCall_00dba990();
+        *(short*)address = (short)value->S__Target();
         return 0;
     case 6:
-        *(unsigned short*)address = (unsigned short)value->ForwardCall_00dba990();
+        *(unsigned short*)address = (unsigned short)value->S__Target();
         return 0;
     case 7:
-        *(int*)address = value->ForwardCall_00dba990();
+        *(int*)address = value->S__Target();
         return 0;
     case 8:
-        *(unsigned int*)address = (unsigned int)value->ForwardCall_00dba990();
+        *(unsigned int*)address = (unsigned int)value->S__Target();
         return 0;
     case 30:
-        *(int*)address = value->ForwardCall_00dba990();
+        *(int*)address = value->S__Target();
         return 0;
     case 9:
-        *(__int64*)address = value->ForwardCall_00dba990();
+        *(__int64*)address = value->S__Target();
         return 0;
     case 10:
-        *(__int64*)address = value->ForwardCall_00dba990();
+        *(__int64*)address = value->S__Target();
         return 0;
     case 11:
-        *(float*)address = value->InvokeVirtualMethod_00dbaa00();
+        *(float*)address = value->GetRealValue();
         return 0;
     case 32: {
-        float f = value->InvokeVirtualMethod_00dbaa00();
+        float f = value->GetRealValue();
         *(short*)address = (short)(*(int*)&f >> 16);
         return 0;
     }
     case 20:
         if (structClass)
         {
-            S_00dc5970_Object obj = value->GetWrappedDataObject();
+            hkDataObject_View obj = value->GetWrappedDataObject();
             if (!obj.GetObjectKind())
             {
-                __declspec(align(8)) S_00dc5970_Handle h;
+                __declspec(align(8)) Cloner_Handle h;
                 Copier_findOrCopy(&h, obj, owningReference);
                 if (!h.p0)
                 {
@@ -2148,19 +2152,19 @@ int __thiscall S_00dc4fa0::ReadTypedValue(void* address, int mtype, S_00dc4fa0_R
         *(LocalM128*)address = *(LocalM128*)value->DispatchToInterface(4);
         return 0;
     case 14:
-        ((S_00dc4fa0_M3*)address)->CopyThreeVectors(value->DispatchToInterface(12));
+        ((fillNativeSimpleMember_hkDataObject_Value_M3*)address)->CopyThreeVectors(value->DispatchToInterface(12));
         return 0;
     case 15:
-        ((S_00dc4fa0_Rot*)address)->CopyFromFloatArray(value->DispatchToInterface(12));
+        ((fillNativeSimpleMember_hkDataObject_Value_Rot*)address)->CopyFromFloatArray(value->DispatchToInterface(12));
         return 0;
     case 16:
-        ((S_00dc4fa0_QsTr*)address)->CopyFromFloatArray(value->DispatchToInterface(12));
+        ((fillNativeSimpleMember_hkDataObject_Value_QsTr*)address)->CopyFromFloatArray(value->DispatchToInterface(12));
         return 0;
     case 17:
-        ((S_00dc4fa0_M4*)address)->InitializeFields_00dc3710(value->DispatchToInterface(16));
+        ((fillNativeSimpleMember_hkDataObject_Value_M4*)address)->CopyTransform(value->DispatchToInterface(16));
         return 0;
     case 18:
-        ((S_00dc4fa0_Tr*)address)->FUN_00c6cd60(value->DispatchToInterface(16));
+        ((fillNativeSimpleMember_hkDataObject_Value_Tr*)address)->AssignMatrix(value->DispatchToInterface(16));
         return 0;
     case 29: {
         if (unk08)
@@ -2170,7 +2174,7 @@ int __thiscall S_00dc4fa0::ReadTypedValue(void* address, int mtype, S_00dc4fa0_R
         char* copy;
         if (value->hkDataObject_Value_asString())
         {
-            copy = hkString_strDup_00cb1410(value->hkDataObject_Value_asString());
+            copy = strDup(value->hkDataObject_Value_asString());
             unk04->m_pStringFunctions.pushBack(copy);
         }
         else
@@ -2184,7 +2188,7 @@ int __thiscall S_00dc4fa0::ReadTypedValue(void* address, int mtype, S_00dc4fa0_R
         int val;
         if (value->hkDataObject_Value_asString())
         {
-            char* copy = hkString_strDup_00cb1410(value->hkDataObject_Value_asString());
+            char* copy = strDup(value->hkDataObject_Value_asString());
             unk04->m_pStringFunctions.pushBack(copy);
             val = (int)copy;
         }
@@ -2206,16 +2210,16 @@ int __thiscall S_00dc4fa0::ReadTypedValue(void* address, int mtype, S_00dc4fa0_R
             return 1;
         }
         {
-            S_00dc5970_Object obj = value->GetWrappedDataObject();
+            hkDataObject_View obj = value->GetWrappedDataObject();
             if (!obj.GetObjectKind())
             {
-                __declspec(align(8)) S_00dc5970_Handle h;
+                __declspec(align(8)) Cloner_Handle h;
                 Copier_findOrCopy(&h, obj, owningReference);
                 if (!h.p0)
                 {
                     return 1;
                 }
-                *(S_00dc5970_Handle*)address = h;
+                *(Cloner_Handle*)address = h;
             }
         }
         break;
@@ -2224,7 +2228,7 @@ int __thiscall S_00dc4fa0::ReadTypedValue(void* address, int mtype, S_00dc4fa0_R
     }
     return 0;
 }
-}  // namespace fnv_00dc4fa0
+}  // namespace fnv_fillNativeSimpleMember_hkDataObject_Value
 
 struct DCNode;
 struct DCWorld
@@ -2313,13 +2317,13 @@ __forceinline void clearPart(int flags, int* cap, DCAlloc* other)
 // pdb: Cloner::findDestClass | hkDataObjectUtil.obj | retail, object-file gap fill, high
 // pdb params: classname
 // pdb locals: cinfos, sc, minfo
-S_00dc5970_ClassImpl* Cloner::findDestClass(S_00dc5970_ClassImpl* classname) throw()
+Cloner_ClassImpl* Cloner::findDestClass(Cloner_ClassImpl* classname) throw()
 {
 
     DCNode* arg = (DCNode*)classname;
     DCNode* result = ((DCWorld*)&m_kSourceWorld)->find(arg);
     if (result)
-        return (S_00dc5970_ClassImpl*)result;
+        return (Cloner_ClassImpl*)result;
     {
         DCArray a = {0, 0, (int)0x80000000};
         hkMemoryRouter* r = (hkMemoryRouter*)hkMemoryRouter_getInstance();
@@ -2354,9 +2358,9 @@ S_00dc5970_ClassImpl* Cloner::findDestClass(S_00dc5970_ClassImpl* classname) thr
             } member = {0, 0, 0, 0, 0};
             pClass->member(i, &member);
             if (member.x[3])
-                findDestClass((S_00dc5970_ClassImpl*)((DCNode*)member.x[3])->get());
+                findDestClass((Cloner_ClassImpl*)((DCNode*)member.x[3])->get());
         }
-        classname = (S_00dc5970_ClassImpl*)((DCWorld*)&m_kSourceWorld)->find(arg);
+        classname = (Cloner_ClassImpl*)((DCWorld*)&m_kSourceWorld)->find(arg);
         DCAlloc* heap = (DCAlloc*)((hkMemoryRouter*)hkMemoryRouter_getInstance())->m_temp;
         if (a.size > 0)
         {
@@ -2475,7 +2479,7 @@ struct DWC_MemberArray
 
 struct DWC_Class
 {
-    int ForwardCall_00dba730() const throw();
+    int GetNumMembers() const throw();
     void hkDataClass_getAllMemberInfo(DWC_MemberArray& minfos) const throw();
 };
 
@@ -2494,13 +2498,13 @@ struct DWC_Cloner
 void DWC_Cloner::Cloner_getClassMemberInfos(DWC_MemberArray& dstInfos, const DWC_Class& dstClass, const DWC_Class& srcClass) throw()
 {
     DWC_MemberArray srcInfos;
-    srcInfos.SetSizeAndGrow(srcClass.ForwardCall_00dba730());
+    srcInfos.SetSizeAndGrow(srcClass.GetNumMembers());
     srcClass.hkDataClass_getAllMemberInfo(srcInfos);
 
-    dstInfos.SetSizeAndGrow(dstClass.ForwardCall_00dba730());
+    dstInfos.SetSizeAndGrow(dstClass.GetNumMembers());
     dstClass.hkDataClass_getAllMemberInfo(dstInfos);
 
-    for (int i = 0; i < srcClass.ForwardCall_00dba730(); ++i)
+    for (int i = 0; i < srcClass.GetNumMembers(); ++i)
     {
         if (srcInfos[i].m_class && !dstInfos[i].m_class)
         {
@@ -2510,30 +2514,30 @@ void DWC_Cloner::Cloner_getClassMemberInfos(DWC_MemberArray& dstInfos, const DWC
 }
 
 extern "C" void _ReadWriteBarrier(void);
-struct S_00dc3920_E
+struct FindEntry_E
 {
     unsigned int key0;
     unsigned int key1;
     unsigned int unk08;
     unsigned int unk0C;
 };
-struct FUN_00dc3920_cls
+struct FindEntry_Class
 {
-    S_00dc3920_E* m_pEntries;
+    FindEntry_E* m_pEntries;
     unsigned int unk04;
     int m_iMask;
     unsigned int FindEntry(unsigned int a, unsigned int b);
 };
 // Linearly probes the hash table m_pEntries for a matching key pair (a, b) and returns the slot index, or mask+1 when not found.
 // @fnv 0x00dc3920
-unsigned int FUN_00dc3920_cls::FindEntry(unsigned int auiKey0, unsigned int auiKey1)
+unsigned int FindEntry_Class::FindEntry(unsigned int auiKey0, unsigned int auiKey1)
 {
     int mask = m_iMask;
     if (mask > 0)
     {
-        S_00dc3920_E* pEntries = m_pEntries;
+        FindEntry_E* pEntries = m_pEntries;
         unsigned int idx = ((auiKey0 >> 4) * 0x9e3779b1u) & mask;
-        S_00dc3920_E* e = &pEntries[idx];
+        FindEntry_E* e = &pEntries[idx];
         while (e->key0 != 0xffffffffu)
         {
             _ReadWriteBarrier();
@@ -2561,29 +2565,29 @@ struct Member355
         return name;
     }
     int getCstyleArraySize() throw();
-    int FUN_00d86980() throw();
+    int getSizeInBytes() throw();
     void* getClass() throw();
 };
 struct Class355
 {
-    int FUN_00d46f70() throw();
-    Member355* FUN_00d46f80(int index) throw();
-    Class355* FUN_00d46d50() throw();
-    int FUN_00d470d0() throw();
+    int GetNumDeclaredMembers_00d46f70() throw();
+    Member355* GetDeclaredMember_00d46f80(int index) throw();
+    Class355* CellMopp_GetParent() throw();
+    int GetObjectSize() throw();
 };
 struct ClassHandle355
 {
     void* impl;
     void* hkDataClass_getName() throw();
-    void Object_DoNothing_00dba660() throw();
+    void DoNothingDataObjectStub() throw();
 };
 struct Object355;
 struct Value355;
 struct Array355
 {
     void* impl;
-    int InvokeVirtualMethod_00dbac00() throw();
-    Value355 UpdateState_00dbab90(int index) throw();
+    int GetArraySize() throw();
+    Value355 GetElementValueAt(int index) throw();
     ~Array355() throw();
 };
 struct Value355
@@ -2598,8 +2602,8 @@ struct Object355
 {
     void* impl;
     ClassHandle355* GetObjectValue(ClassHandle355* out) throw();
-    int ForwardCall_00dba910(const char* name) throw();
-    Value355 UpdateState_00dba870(const char* name) throw();
+    int ForwardMemberArgToImpl(const char* name) throw();
+    Value355 GetMemberByName(const char* name) throw();
     ~Object355() throw();
 };
 struct Registry355
@@ -2628,13 +2632,13 @@ struct Sequence355
 struct NativeObjectCopier
 {
     Registry355* registry;
-    S_00dc3ce0* tracker;
+    AddEntry_Class* tracker;
     int restricted;
     int Copier_fillNativeMembers(char* dstObject, Object355* srcObj) throw();
     int ReadTypedValue(char* address, int mtype, Value355* value, void* structClass, int owningReference) throw();
     int ReadValue(char* address, int mtype, Value355* value, void* structClass, int owningReference) throw();
     int Copier_copyIntoNativeArray(char* address, Member355* member, Array355* srcArray) throw();
-    int hkClassMember_UpdateState_00dc1bf0(char* destination, Member355* member, Value355* value, Class355* type) throw();
+    int SetEnumMemberValue(char* destination, Member355* member, Value355* value, Class355* type) throw();
     Class355* Copier_getMemberClassAndCheck(Member355* member, Object355* object) throw();
 };
 // Deserializes an Object355 into destination by iterating class members and dispatching on member type, returning 1 on failure.
@@ -2648,27 +2652,27 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
     int result = 0;
     ClassHandle355 classHandle;
     void* name = srcObj->GetObjectValue(&classHandle)->hkDataClass_getName();
-    classHandle.Object_DoNothing_00dba660();
+    classHandle.DoNothingDataObjectStub();
     Class355* type = registry->find(name);
     if (!type)
         goto finished;
     do
     {
-        for (int memberIndex = 0; memberIndex < type->FUN_00d46f70(); ++memberIndex)
+        for (int memberIndex = 0; memberIndex < type->GetNumDeclaredMembers_00d46f70(); ++memberIndex)
         {
-            Member355* member = type->FUN_00d46f80(memberIndex);
+            Member355* member = type->GetDeclaredMember_00d46f80(memberIndex);
             char* output = dstObject + member->offset;
-            if (!srcObj->ForwardCall_00dba910(member->getName()))
+            if (!srcObj->ForwardMemberArgToImpl(member->getName()))
             {
                 if (member->type == 22)
                     ((Sequence355*)output)->count = 0x80000000;
                 continue;
             }
-            Value355 value = srcObj->UpdateState_00dba870(member->getName());
+            Value355 value = srcObj->GetMemberByName(member->getName());
             int count = member->getCstyleArraySize();
             if (!count)
                 count = 1;
-            int stride = member->FUN_00d86980() / count;
+            int stride = member->getSizeInBytes() / count;
             unsigned char kind = member->type;
             int owned = ((unsigned short)~member->flags >> 9) & 1;
             switch (kind)
@@ -2704,10 +2708,10 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
                 else
                 {
                     Array355 array = value.GetResult();
-                    for (int i = 0; i < array.InvokeVirtualMethod_00dbac00() && !result; ++i, output += stride)
+                    for (int i = 0; i < array.GetArraySize() && !result; ++i, output += stride)
                     {
 
-                        result = ReadValue(output, kind, &array.UpdateState_00dbab90(i), member->getClass(), owned);
+                        result = ReadValue(output, kind, &array.GetElementValueAt(i), member->getClass(), owned);
                     }
                 }
                 break;
@@ -2726,10 +2730,10 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
                     else
                     {
                         Array355 array = value.GetResult();
-                        for (int i = 0; i < array.InvokeVirtualMethod_00dbac00() && !result; ++i)
+                        for (int i = 0; i < array.GetArraySize() && !result; ++i)
                         {
 
-                            result = ReadValue(output, 29, &array.UpdateState_00dbab90(i), 0, owned);
+                            result = ReadValue(output, 29, &array.GetElementValueAt(i), 0, owned);
                             output += stride;
                         }
                     }
@@ -2744,18 +2748,18 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
                     else
                     {
                         Array355 array = value.GetResult();
-                        for (int i = 0; i < array.InvokeVirtualMethod_00dbac00() && !result; ++i, output += stride)
+                        for (int i = 0; i < array.GetArraySize() && !result; ++i, output += stride)
                         {
 
-                            result = ReadValue(output, kind, &array.UpdateState_00dbab90(i),
-                                               Copier_getMemberClassAndCheck(member, &array.UpdateState_00dbab90(i).CreateValueInto()), owned);
+                            result = ReadValue(output, kind, &array.GetElementValueAt(i),
+                                               Copier_getMemberClassAndCheck(member, &array.GetElementValueAt(i).CreateValueInto()), owned);
                         }
                     }
                 }
                 break;
             case 24:
             case 31:
-                result = hkClassMember_UpdateState_00dc1bf0(output, member, &value, type);
+                result = SetEnumMemberValue(output, member, &value, type);
                 break;
             case 27: {
                 if (restricted)
@@ -2763,10 +2767,10 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
                 Array355 array = value.GetResult();
 
                 Sequence355* sequence = (Sequence355*)output;
-                sequence->elementClass = Copier_getMemberClassAndCheck(member, &array.UpdateState_00dbab90(0).CreateValueInto());
+                sequence->elementClass = Copier_getMemberClassAndCheck(member, &array.GetElementValueAt(0).CreateValueInto());
 
-                sequence->count = array.InvokeVirtualMethod_00dbac00();
-                int elementSize = sequence->elementClass->FUN_00d470d0();
+                sequence->count = array.GetArraySize();
+                int elementSize = sequence->elementClass->GetObjectSize();
                 {
                     int bytes = sequence->count * elementSize;
                     sequence->data = AllocElems<char>(bytes);
@@ -2781,7 +2785,7 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
                     {
                         char* elementDestination = sequence->data + offset;
 
-                        result = Copier_fillNativeMembers(elementDestination, &array.UpdateState_00dbab90(i).CreateValueInto());
+                        result = Copier_fillNativeMembers(elementDestination, &array.GetElementValueAt(i).CreateValueInto());
                     }
                 }
                 break;
@@ -2792,7 +2796,7 @@ int NativeObjectCopier::Copier_fillNativeMembers(char* dstObject, Object355* src
             if (result == 1)
                 goto failed;
         }
-        type = type->FUN_00d46d50();
+        type = type->CellMopp_GetParent();
     } while (type);
     goto finished;
 failed:
@@ -2823,7 +2827,7 @@ struct S_Blk
 };
 struct S_Str
 {
-    const char* FUN_00d46d40();
+    const char* getName_00d46d40();
 };
 struct S_Key
 {
@@ -2835,7 +2839,7 @@ struct S_Ent
     S_Key k;
     int v8;
 };
-struct S_Arr12 : FUN_00dc35e0_class
+struct S_Arr12 : GetFirstUsedIterator_Class
 {
     S_Ent* data;
     int m4;
@@ -2874,8 +2878,8 @@ struct S_Obj
     S_Map m10;
     S_Obj* hkPackfileData_hkPackfileData();
     void SetValue08(int a, const char* b) throw();
-    void FUN_00c90510() throw();
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_addReference() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 struct S_PH;
 struct S_X
@@ -2899,8 +2903,8 @@ struct S_PH
     S_PH* GetObjectValue(S_PH* out);
     S_X* hkDataClass_getWorld();
     const char* hkDataClass_getName();
-    void Object_DoNothing_00dba660() throw();
-    void ReleaseStorage_00dba7f0() throw();
+    void DoNothingDataObjectStub() throw();
+    void release_00dba7f0() throw();
 };
 struct S_Dom
 {
@@ -2929,7 +2933,7 @@ struct S_Owner
     void operator=(S_Obj* n)
     {
         if (p && p != n)
-            p->FUN_00c905b0();
+            p->hkReferencedObject_removeReference();
         p = n;
     }
 };
@@ -2948,10 +2952,10 @@ struct S_Ctx
     S_Ctx* Copier_ctor(S_Dom* creg, int allocatedOnHeap) throw();
     ~S_Ctx() throw()
     {
-        FUN_00dc43a0();
+        Copier_Class();
     }
     __declspec(noalias) void Copier_findOrCopy(S_T2* obj, S_PH* owningReference, int f) throw();
-    void FUN_00dc43a0() throw();
+    void Copier_Class() throw();
 };
 
 __forceinline S_Obj* S_toResource(S_Ctx* context, S_PH* object) throw()
@@ -2969,8 +2973,8 @@ __forceinline S_Obj* S_toResource(S_Ctx* context, S_PH* object) throw()
         {
             S_PH temporary;
             S_X* x = object->GetObjectValue(&temporary)->hkDataClass_getWorld();
-            temporary.Object_DoNothing_00dba660();
-            int index = context->m18.ProcessEntries_00dc35e0();
+            temporary.DoNothingDataObjectStub();
+            int index = context->m18.GetFirstUsedIterator();
             while (index <= context->m18.m8)
             {
                 S_Key key = context->m18.GetIteratorKey(index);
@@ -2978,21 +2982,21 @@ __forceinline S_Obj* S_toResource(S_Ctx* context, S_PH* object) throw()
                 x->v10(&value, &key);
                 S_PH text;
                 const char* name = value.GetObjectValue(&text)->hkDataClass_getName();
-                text.Object_DoNothing_00dba660();
+                text.DoNothingDataObjectStub();
                 S_Str* string = context->m0->v4(name);
                 int number = context->m18.getValue(index);
                 S_Obj* owner = context->m4;
-                const char* keyName = string->FUN_00d46d40();
+                const char* keyName = string->getName_00d46d40();
                 S_Heap& heap = S_heap();
                 owner->m10.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert(&heap, number, keyName);
-                value.ReleaseStorage_00dba7f0();
+                value.release_00dba7f0();
                 index = context->m18.next(index);
             }
             S_Obj* owner = context->m4;
-            const char* name = target.f4->FUN_00d46d40();
+            const char* name = target.f4->getName_00d46d40();
             owner->SetValue08(target.f0, name);
             result = context->m4;
-            result->FUN_00c90510();
+            result->hkReferencedObject_addReference();
             context->m4 = 0;
             return result;
         }
@@ -3003,7 +3007,7 @@ __forceinline S_Obj* S_toResource(S_Ctx* context, S_PH* object) throw()
 
 // Constructs a context from domain and delegates to S_toResource to build an S_Obj from object.
 // @fnv 0x00dc3300
-// src: XBOX_PDB 0x00dc3300
+// src: XBOX_RETAIL_PDB 0x00dc3300
 // pdb: hkDataObjectUtil::toResourceWithRegistry | hkDataObjectUtil.obj | retail, upstream name already matches, high
 // pdb params: src, classReg
 S_Obj* __cdecl hkDataObjectUtil_toResourceWithRegistry(S_PH* object, S_Dom* classReg) throw()
@@ -3020,27 +3024,27 @@ struct Object
     {}
     ~Object() throw()
     {
-        ReleaseStorage_00dba7f0();
+        release_00dba7f0();
     }
-    void ReleaseStorage_00dba7f0() throw();
+    void release_00dba7f0() throw();
 };
 struct Element
 {
     void* array;
     int index;
-    int InvokeVirtualMethod_00dbac40() const throw();
+    int GetValueType() const throw();
     int CallVirtualWithArg() const throw();
     float ApplyValue() const throw();
     const float* DispatchToVTableSlot8(int) const throw();
-    const char* ForwardCall_00dbac70() const throw();
+    const char* GetStringValue() const throw();
     Object CreateValueInto() const throw();
     void InvokeOnInterface(int) throw();
     void Apply_Thunk(float) throw();
-    void InvokeVirtualMethod_00dbad60(const float*, int) throw();
-    void InvokeVirtualMethod_00dbad00(const Object&) throw();
-    void InvokeVirtualMethod_00dbadc0(const char*) throw();
+    void SetVectorValue(const float*, int) throw();
+    void SetObjectValue(const Object&) throw();
+    void SetStringValue(const char*) throw();
 };
-// Dispatches on the value returned by src.FUN_00dbac40() and invokes the corresponding destination method for handled cases.
+// Dispatches on the value returned by src.GetValueType() and invokes the corresponding destination method for handled cases.
 // @fnv 0x00dc37f0
 // src: GUESS 0x00dc37f0 (confidence: medium)
 // pdb: Cloner::copySimpleValue<hkDataArray::Value> | hkDataObjectUtil.obj | retail, object-file run extension, low
@@ -3048,7 +3052,7 @@ struct Element
 void Cloner::CopyValueByType(Element dst, const Element& src)
 {
 
-    switch (src.InvokeVirtualMethod_00dbac40())
+    switch (src.GetValueType())
     {
     case 1:
     case 2:
@@ -3061,48 +3065,48 @@ void Cloner::CopyValueByType(Element dst, const Element& src)
     case 5:
     case 6:
     case 7: {
-        int n = 4 * (src.InvokeVirtualMethod_00dbac40() - 3);
-        dst.InvokeVirtualMethod_00dbad60(src.DispatchToVTableSlot8(n), n);
+        int n = 4 * (src.GetValueType() - 3);
+        dst.SetVectorValue(src.DispatchToVTableSlot8(n), n);
         break;
     }
     case 8:
     case 9: {
-        dst.InvokeVirtualMethod_00dbad00(copyObject(&dst ? src.CreateValueInto() : Object()));
+        dst.SetObjectValue(copyObject(&dst ? src.CreateValueInto() : Object()));
         break;
     }
     case 10:
-        dst.InvokeVirtualMethod_00dbadc0(src.ForwardCall_00dbac70());
+        dst.SetStringValue(src.GetStringValue());
         break;
     }
 }
 
-struct S_00dc4710_Alloc
+struct Copier_Alloc
 {
     virtual void v0();
     virtual void* AllocateMemoryBlock(int n);
 };
 
-inline S_00dc4710_Alloc& GetReferenceAllocator(hkMemoryRouter& holder)
+inline Copier_Alloc& GetReferenceAllocator(hkMemoryRouter& holder)
 {
-    return *(S_00dc4710_Alloc*)holder.m_heap;
+    return *(Copier_Alloc*)holder.m_heap;
 }
 
-struct S_00dc4710_Ref
+struct hkReferencedObject_Ref
 {
     virtual void v0();
     short m_iElementCount;
     short m_iObjectReferenceCount;
-    void removeReference() throw();  // FUN_00c905b0
+    void removeReference() throw();  // hkReferencedObject_removeReference
     static void* operator new(unsigned int n)
     {
         void* p = GetReferenceAllocator(*(hkMemoryRouter*)hkMemoryRouter_getInstance()).AllocateMemoryBlock(n);
-        ((S_00dc4710_Ref*)p)->m_iElementCount = (short)n;
+        ((hkReferencedObject_Ref*)p)->m_iElementCount = (short)n;
         return p;
     }
     static void operator delete(void*)
     {}
 };
-struct S_00dc4710_Thing : S_00dc4710_Ref
+struct Copier_Thing : hkReferencedObject_Ref
 {
     int unk08;
     int unk0c;
@@ -3127,26 +3131,26 @@ struct S_00dc4710_Thing : S_00dc4710_Ref
     int unk58;
     int unk5c;
     int unk60;
-    S_00dc4710_Thing() throw();  // FUN_00e05700
+    Copier_Thing() throw();  // hkPackfileData::hkPackfileData
 };
-struct S_00dc4710_Key
+struct Copier_Key
 {
     int a;
     int b;
 };
-struct S_00dc4710_Ret
+struct Copier_Ret
 {
     int p;
     int q;
 };
-struct S_00dc4710_Bool
+struct Copier_Bool
 {
     char b;
-    S_00dc4710_Bool()
+    Copier_Bool()
     {}
 };
 
-template <typename K, typename V> struct hkMap_dc4710
+template <typename K, typename V> struct Copier_hkMap
 {
     // hkMapBase<KEY,VAL>::Pair (Havok hkMap.h: key, val); renamed so it does not take include/Pair.h's name
     struct KeyValue
@@ -3214,37 +3218,37 @@ template <typename K, typename V> struct hkMap_dc4710
         return getPair(i).val;
     }
 };
-struct S_00dc4710_ClassC
+struct Copier_ClassC
 {
-    int FUN_00d470d0() throw();
-    const char* FUN_00d46d40() throw();
-    S_00dc4710_Bool GetLastNodeFlag() throw();
+    int GetObjectSize() throw();
+    const char* getName_00d46d40() throw();
+    Copier_Bool GetLastNodeFlag() throw();
 };
-struct S_00dc4710_Owner
+struct Copier_Owner
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual S_00dc4710_ClassC* vf10(void* impl) throw();
+    virtual Copier_ClassC* vf10(void* impl) throw();
 };
-struct S_00dc4710_ClassImpl;
-struct S_00dc4710_Obj;
-struct S_00dc4710_Class
+struct Copier_ClassImpl;
+struct hkDataObject;
+struct toObject_Class_00dc4710
 {
-    S_00dc4710_ClassImpl* m_pClassImpl;
-    ~S_00dc4710_Class() throw();                        // FUN_00dba660
-    S_00dc4710_ClassImpl* getImplementation() throw();  // FUN_00dba680
-    struct S_00dc4710_World* hkDataClass_getWorld() throw();
+    Copier_ClassImpl* m_pClassImpl;
+    ~toObject_Class_00dc4710() throw();                        // DoNothingDataObjectStub_Class
+    Copier_ClassImpl* getImplementation() throw();  // hkDataClass_getName
+    struct Copier_World* hkDataClass_getWorld() throw();
 };
-struct S_00dc4710_ObjImpl;
-struct S_00dc4710_Obj
+struct Copier_ObjImpl;
+struct hkDataObject
 {
-    S_00dc4710_ObjImpl* m_pClassImpl;
-    ~S_00dc4710_Obj() throw();  // FUN_00dba7f0
-    S_00dc4710_Class GetObjectValue() throw();
+    Copier_ObjImpl* m_pClassImpl;
+    ~hkDataObject() throw();  // release_Class
+    toObject_Class_00dc4710 GetObjectValue() throw();
 };
-struct S_00dc4710_World
+struct Copier_World
 {
     virtual void v0();
     virtual void v1();
@@ -3256,14 +3260,14 @@ struct S_00dc4710_World
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    virtual S_00dc4710_Obj vf28(const S_00dc4710_Key& k) throw();
+    virtual hkDataObject vf28(const Copier_Key& k) throw();
 };
-struct S_00dc4710_Entry
+struct Copier_Entry
 {
-    S_00dc4710_Key key;
+    Copier_Key key;
     unsigned short* item;
 };
-struct S_00dc4710_Sink
+struct Copier_Sink
 {
     virtual void v0();
     virtual void v1();
@@ -3271,65 +3275,65 @@ struct S_00dc4710_Sink
     virtual void v3();
     virtual void* vf10(void* item, const char* name) throw();
 };
-struct S_00dc4710_Err
+struct Copier_Err
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void vc(int a, int id, const char* msg, const char* file, int line) throw();
 };
-extern S_00dc4710_Err* DAT_01268360;
-struct S_00dc4710_Stream
+extern Copier_Err* s_instance_01268360;
+struct Copier_Stream
 {
     int unk0;
     int unk4;
     int unk8;
-    S_00dc4710_Stream(char* buf, int bufSize) throw();  // FUN_00cb1600
-    ~S_00dc4710_Stream() throw();               // FUN_00cc00e0
-    S_00dc4710_Stream& ProcessAndReturnValue_00cc01c0(const char* s) throw();
+    Copier_Stream(char* buf, int bufSize) throw();  // hkErrStream_View
+    ~Copier_Stream() throw();               // hkOstream_View
+    Copier_Stream& Append(const char* s) throw();
 };
-struct S_00dc4710_Result : S_00dc4710_Ref
+struct hkObjectResource_Result : hkReferencedObject_Ref
 {
     int unk08;
     int unk0c;
     int unk10;
     int unk14;
-    S_00dc4710_Result(const S_00dc4710_Ret& r) throw();  // Initialize
-    void hkObjectResource_setClassNameRegistry(S_00dc4710_Owner* classReg) throw();
-    void hkObjectResource_setTypeInfoRegistry(S_00dc4710_Sink* typeReg) throw();
+    hkObjectResource_Result(const Copier_Ret& r) throw();  // Initialize
+    void hkObjectResource_setClassNameRegistry(Copier_Owner* classReg) throw();
+    void hkObjectResource_setTypeInfoRegistry(Copier_Sink* typeReg) throw();
 };
-struct S_00dc4710_Map
+struct Copier_Map
 {
     int unk0;
     int unk4;
     int unk8;
     unsigned short LookupHashEntry(unsigned short* item, int z) throw();
 };
-struct S_00dc4710_Cls
+struct toObject_Class
 {
-    S_00dc4710_Owner* m_pOwnerObject;
-    S_00dc4710_Thing* m_thing;
+    Copier_Owner* m_pOwnerObject;
+    Copier_Thing* m_thing;
     int unk08;
-    S_00dc4710_Map m_map;
-    hkMap_dc4710<S_00dc4710_Key, unsigned short*> m_entries;
-    S_00dc4710_Ret Copier_findOrCopy(S_00dc4710_Obj* obj, int owningReference) throw();
-    S_00dc4710_Result* Copier_toObject(S_00dc4710_Obj* a1, S_00dc4710_Sink* typeReg) throw();
+    Copier_Map m_map;
+    Copier_hkMap<Copier_Key, unsigned short*> m_entries;
+    Copier_Ret Copier_findOrCopy(hkDataObject* obj, int owningReference) throw();
+    hkObjectResource_Result* Copier_toObject(hkDataObject* a1, Copier_Sink* typeReg) throw();
 };
 
-// Creates a Result from a1, updates m_entries via m_map and m_pOwnerObject, and reports unregistered classes through DAT_01268360.
+// Creates a Result from a1, updates m_entries via m_map and m_pOwnerObject, and reports unregistered classes through s_instance_01268360.
 // @fnv 0x00dc4710
-// src: XBOX_PDB 0x00dc4710
+// src: XBOX_RETAIL_PDB 0x00dc4710
 // pdb: Copier::toObject | hkDataObjectUtil.obj | retail, string-set bridge, high
 // pdb params: obj, typeReg
 // pdb locals: ret, world, objHandle, foundObj, assertBuf, ostr
-S_00dc4710_Result* S_00dc4710_Cls::Copier_toObject(S_00dc4710_Obj* apObj, S_00dc4710_Sink* typeReg) throw()
+hkObjectResource_Result* toObject_Class::Copier_toObject(hkDataObject* apObj, Copier_Sink* typeReg) throw()
 {
-    S_00dc4710_Thing* t = new S_00dc4710_Thing;
+    Copier_Thing* t = new Copier_Thing;
     if (m_thing && m_thing != t)
         m_thing->removeReference();
     m_thing = t;
-    S_00dc4710_Ret ret = Copier_findOrCopy(apObj, 1);
-    S_00dc4710_World* world = apObj->GetObjectValue().hkDataClass_getWorld();
+    Copier_Ret ret = Copier_findOrCopy(apObj, 1);
+    Copier_World* world = apObj->GetObjectValue().hkDataClass_getWorld();
     if (ret.p == 0)
     {
         m_thing->unk30 = 0;
@@ -3340,38 +3344,38 @@ S_00dc4710_Result* S_00dc4710_Cls::Copier_toObject(S_00dc4710_Obj* apObj, S_00dc
     }
     for (int i = m_entries.GetFirstIterator(); m_entries.isValid(i); i = m_entries.getNext(i))
     {
-        S_00dc4710_Obj obj = world->vf28(m_entries.GetIteratorKey(i));
-        S_00dc4710_ClassImpl* impl = obj.GetObjectValue().getImplementation();
-        S_00dc4710_ClassC* c = m_pOwnerObject->vf10(impl);
+        hkDataObject obj = world->vf28(m_entries.GetIteratorKey(i));
+        Copier_ClassImpl* impl = obj.GetObjectValue().getImplementation();
+        Copier_ClassC* c = m_pOwnerObject->vf10(impl);
         unsigned short* item = m_entries.getValue(i);
         unsigned short n = m_map.LookupHashEntry(item, 0);
         if ((short)n > 0)
         {
-            item[2] = (unsigned short)c->FUN_00d470d0();
+            item[2] = (unsigned short)c->GetObjectSize();
             item[3] = n;
         }
     }
     for (int i = m_entries.GetFirstIterator(); m_entries.isValid(i); i = m_entries.getNext(i))
     {
-        S_00dc4710_Obj obj = world->vf28(m_entries.GetIteratorKey(i));
-        S_00dc4710_ClassImpl* impl = obj.GetObjectValue().getImplementation();
-        S_00dc4710_ClassC* c = m_pOwnerObject->vf10(impl);
+        hkDataObject obj = world->vf28(m_entries.GetIteratorKey(i));
+        Copier_ClassImpl* impl = obj.GetObjectValue().getImplementation();
+        Copier_ClassC* c = m_pOwnerObject->vf10(impl);
         unsigned short* item = m_entries.getValue(i);
-        void* r = typeReg->vf10(item, c->FUN_00d46d40());
+        void* r = typeReg->vf10(item, c->getName_00d46d40());
         if (c->GetLastNodeFlag().b != 0 && r == 0)
         {
             unsigned int buf[128];
-            S_00dc4710_Stream s((char*)buf, 512);
-            s.ProcessAndReturnValue_00cc01c0("Cannot finish virtual object of class ")
-                .ProcessAndReturnValue_00cc01c0(c->FUN_00d46d40())
-                .ProcessAndReturnValue_00cc01c0(". Please make sure the class is registered.");
-            DAT_01268360->vc(1, 0x7c303834, (const char*)buf, ".\\Data\\Util\\hkDataObjectUtil.cpp", 0x133);
+            Copier_Stream s((char*)buf, 512);
+            s.Append("Cannot finish virtual object of class ")
+                .Append(c->getName_00d46d40())
+                .Append(". Please make sure the class is registered.");
+            s_instance_01268360->vc(1, 0x7c303834, (const char*)buf, ".\\Data\\Util\\hkDataObjectUtil.cpp", 0x133);
         }
     }
-    S_00dc4710_Result* pResult = new S_00dc4710_Result(ret);
+    hkObjectResource_Result* pResult = new hkObjectResource_Result(ret);
     pResult->hkObjectResource_setClassNameRegistry(m_pOwnerObject);
     pResult->hkObjectResource_setTypeInfoRegistry(typeReg);
-    S_00dc4710_Thing* pThing = m_thing;
+    Copier_Thing* pThing = m_thing;
     pThing->unk30 = 0;
     pThing->unk38 = 0;
     pThing->unk44 = 0;
@@ -3381,14 +3385,14 @@ S_00dc4710_Result* S_00dc4710_Cls::Copier_toObject(S_00dc4710_Obj* apObj, S_00dc
     return pResult;
 }
 
-namespace fnv_00dc3d40 {
+namespace fnv_copyArray {
 struct DObj
 {
     int unk00;
-    void ReleaseStorage_00dba7f0() throw();
+    void release_00dba7f0() throw();
     __forceinline ~DObj() throw()
     {
-        ReleaseStorage_00dba7f0();
+        release_00dba7f0();
     }
 };
 struct DArray;
@@ -3406,14 +3410,14 @@ struct DValue
     int CallVirtualWithArg() throw();
     float ApplyValue() throw();
     const float* DispatchToVTableSlot8(int n) throw();
-    const char* ForwardCall_00dbac70() throw();
+    const char* GetStringValue() throw();
     DObj CreateValueInto() throw();
     DArray GetMemberArrayValue() throw();
     void InvokeOnInterface(int v) throw();
     void Apply_Thunk(float v) throw();
-    void InvokeVirtualMethod_00dbad60(const float* v, int n) throw();
-    void InvokeVirtualMethod_00dbad00(const DObj& v) throw();
-    void InvokeVirtualMethod_00dbadc0(const char* v) throw();
+    void SetVectorValue(const float* v, int n) throw();
+    void SetObjectValue(const DObj& v) throw();
+    void SetStringValue(const char* v) throw();
 };
 struct DMember
 {
@@ -3487,28 +3491,28 @@ struct DMembers
 struct DClass
 {
     int impl;
-    int ForwardCall_00dba730() throw();
+    int GetNumMembers() throw();
     void hkDataClass_getAllMemberInfo(DMembers& minfos) throw();
-    void Object_DoNothing_00dba660() throw();
+    void DoNothingDataObjectStub() throw();
     __forceinline ~DClass() throw()
     {
-        Object_DoNothing_00dba660();
+        DoNothingDataObjectStub();
     }
 };
 struct DArray
 {
     int impl;
-    int ForwardCall_00dbac10() throw();
-    int InvokeVirtualMethod_00dbac00() throw();
+    int GetUnderlyingType() throw();
+    int GetArraySize() throw();
     DValue CreateResultPair(int i) throw();
-    DValue UpdateState_00dbab90(int i) throw();
+    DValue GetElementValueAt(int i) throw();
     void Get_Thunk(int n) throw();
-    DClass ProcessAndReturnValue_00dbac20() throw();
+    DClass GetElementClass() throw();
     DArray InvokeCallbackInto(const char* name) throw();
-    void ReleaseStorage_00dbab70() throw();
+    void ReleaseEntryReference() throw();
     __forceinline ~DArray() throw()
     {
-        ReleaseStorage_00dbab70();
+        ReleaseEntryReference();
     }
 };
 struct DCloner
@@ -3519,42 +3523,42 @@ struct DCloner
 };
 // Copies n elements from source array to destination array, dispatching on element type to clone scalars, vectors, objects, classes, or strings.
 // @fnv 0x00dc3d40
-// src: XBOX_PDB 0x00dc3d40
+// src: XBOX_RETAIL_PDB 0x00dc3d40
 // pdb: Cloner::copyArray | hkDataObjectUtil.obj | retail, upstream name already matches, high
 // pdb params: dst, src, arraySize
 // pdb locals: srcClass, minfos, d, s, da
 void DCloner::Cloner_copyArray(DArray& dst, const DArray& source, int arraySize) throw()
 {
     DArray& src = const_cast<DArray&>(source);
-    switch (src.ForwardCall_00dbac10())
+    switch (src.GetUnderlyingType())
     {
     case 1:
     case 2:
         for (int i = 0; i < arraySize; ++i)
-            dst.UpdateState_00dbab90(i).InvokeOnInterface(src.CreateResultPair(i).CallVirtualWithArg());
+            dst.GetElementValueAt(i).InvokeOnInterface(src.CreateResultPair(i).CallVirtualWithArg());
         break;
     case 3:
         for (int i = 0; i < arraySize; ++i)
-            dst.UpdateState_00dbab90(i).Apply_Thunk(src.CreateResultPair(i).ApplyValue());
+            dst.GetElementValueAt(i).Apply_Thunk(src.CreateResultPair(i).ApplyValue());
         break;
     case 4:
     case 5:
     case 6:
     case 7: {
-        int iVectorSize = (src.ForwardCall_00dbac10() - 3) * 4;
+        int iVectorSize = (src.GetUnderlyingType() - 3) * 4;
         for (int i = 0; i < arraySize; ++i)
-            dst.UpdateState_00dbab90(i).InvokeVirtualMethod_00dbad60(src.CreateResultPair(i).DispatchToVTableSlot8(iVectorSize), iVectorSize);
+            dst.GetElementValueAt(i).SetVectorValue(src.CreateResultPair(i).DispatchToVTableSlot8(iVectorSize), iVectorSize);
         break;
     }
     case 8:
         dst.Get_Thunk(arraySize);
         for (int i = 0; i < arraySize; ++i)
-            dst.UpdateState_00dbab90(i).InvokeVirtualMethod_00dbad00(copyObject(src.CreateResultPair(i).CreateValueInto()));
+            dst.GetElementValueAt(i).SetObjectValue(copyObject(src.CreateResultPair(i).CreateValueInto()));
         break;
     case 9: {
         dst.Get_Thunk(arraySize);
-        DClass pClassInfo = src.ProcessAndReturnValue_00dbac20();
-        int numMembers = pClassInfo.ForwardCall_00dba730();
+        DClass pClassInfo = src.GetElementClass();
+        int numMembers = pClassInfo.GetNumMembers();
         DMembers members(numMembers);
         members.setSizeUnchecked(numMembers);
         pClassInfo.hkDataClass_getAllMemberInfo(members);
@@ -3569,17 +3573,17 @@ void DCloner::Cloner_copyArray(DArray& dst, const DArray& source, int arraySize)
                 {
                     for (int i = 0; i < arraySize; ++i)
                     {
-                        int iLength = (member.type & 0x10) ? dstMember.UpdateState_00dbab90(i).GetMemberArrayValue().InvokeVirtualMethod_00dbac00()
+                        int iLength = (member.type & 0x10) ? dstMember.GetElementValueAt(i).GetMemberArrayValue().GetArraySize()
                                                            : member.tupleSize;
-                        DArray dstNested = dstMember.UpdateState_00dbab90(i).GetMemberArrayValue();
-                        Cloner_copyArray(dstNested, srcMember.UpdateState_00dbab90(i).GetMemberArrayValue(), iLength);
+                        DArray dstNested = dstMember.GetElementValueAt(i).GetMemberArrayValue();
+                        Cloner_copyArray(dstNested, srcMember.GetElementValueAt(i).GetMemberArrayValue(), iLength);
                     }
                 }
                 else
                 {
                     for (int i = 0; i < arraySize; ++i)
                     {
-                        CopyValueByType(dstMember.UpdateState_00dbab90(i), srcMember.UpdateState_00dbab90(i));
+                        CopyValueByType(dstMember.GetElementValueAt(i), srcMember.GetElementValueAt(i));
                     }
                 }
             }
@@ -3588,11 +3592,11 @@ void DCloner::Cloner_copyArray(DArray& dst, const DArray& source, int arraySize)
     }
     case 10:
         for (int i = 0; i < arraySize; ++i)
-            dst.UpdateState_00dbab90(i).InvokeVirtualMethod_00dbadc0(src.CreateResultPair(i).ForwardCall_00dbac70());
+            dst.GetElementValueAt(i).SetStringValue(src.CreateResultPair(i).GetStringValue());
         break;
     }
 }
-}  // namespace fnv_00dc3d40
+}  // namespace fnv_copyArray
 
 struct ArrayImpl;
 struct MemberInfo
@@ -3604,15 +3608,15 @@ struct MemberInfo
     int m_uiItemCount;
 };
 
-struct FUN_00dbab70
+struct hkDataArray_View
 {
     ArrayImpl* m_pClassImpl;
-    FUN_00dbab70() throw()
+    hkDataArray_View() throw()
     {}
-    ~FUN_00dbab70() throw();
-    void FUN_00dbab50(ArrayImpl* impl) throw();
+    ~hkDataArray_View() throw();
+    void hkDataArray(ArrayImpl* impl) throw();
     void Get_Thunk(int size) throw();
-    int InvokeVirtualMethod_00dbac00() const throw();
+    int GetArraySize() const throw();
 };
 
 struct DataObject;
@@ -3626,10 +3630,10 @@ struct DataWorld
     virtual ArrayImpl* m_ppNewArray(DataObject& obj, const MemberInfo& minfo) throw();
 };
 
-struct FUN_00dba660
+struct DoNothingDataObjectStub_Class
 {
     void* m_pClassImpl;
-    ~FUN_00dba660() throw();
+    ~DoNothingDataObjectStub_Class() throw();
     DataWorld* hkDataClass_getWorld() const throw();
 };
 
@@ -3637,21 +3641,21 @@ struct DataValue
 {
     void* m_pClassImpl;
     void* m_handle;
-    FUN_00dbab70 GetResult() const throw();
+    hkDataArray_View GetResult() const throw();
 };
 
 struct DataObject
 {
     void* m_pClassImpl;
-    FUN_00dba660 GetObjectValue() const throw();
-    DataValue* UpdateState_00dba870(DataValue* out, const char* name) throw();
+    DoNothingDataObjectStub_Class GetObjectValue() const throw();
+    DataValue* GetMemberByName(DataValue* out, const char* name) throw();
     DataValue* Get_Thunk(DataValue* out, const char* name) const throw();
     DataValue Get_Thunk(const char* name) const throw();
 };
 
 struct ValueCloner
 {
-    void Cloner_copyArray(FUN_00dbab70& dst, const FUN_00dbab70& src, int arraySize) throw();
+    void Cloner_copyArray(hkDataArray_View& dst, const hkDataArray_View& src, int arraySize) throw();
     void CopyValue(DataValue dst, const DataValue& src) throw();
     void Cloner_copyValue(DataObject& dstObj, const DataObject& srcObj, const MemberInfo& minfo) throw();
 };
@@ -3670,7 +3674,7 @@ template <class T> struct CheckedReference
 };
 // Clones a data member from srcObj to dstObj based on minfo.m_type, handling arrays and plain values.
 // @fnv 0x00dc4210
-// src: XBOX_PDB 0x00dc4210
+// src: XBOX_RETAIL_PDB 0x00dc4210
 // pdb: Cloner::copyValue | hkDataObjectUtil.obj | retail, upstream name already matches, high
 // pdb params: dstObj, srcObj, minfo
 // pdb locals: src, dst, d
@@ -3680,27 +3684,27 @@ void ValueCloner::Cloner_copyValue(DataObject& dstObj, const DataObject& srcObj,
 
     if (minfo.m_type & 0x20)
     {
-        FUN_00dbab70 srcArray =
+        hkDataArray_View srcArray =
             ((const DataObject&)((minfo.m_type & 0x20) ? CheckedReference<const DataObject>(srcObj)
                                                        : CheckedReference<const DataObject>(srcObj)))
                 .Get_Thunk(&v, minfo.m_name)
                 ->GetResult();
-        FUN_00dbab70 dstArray;
-        dstArray.FUN_00dbab50(dstObj.GetObjectValue().hkDataClass_getWorld()->m_ppNewArray(dstObj, minfo));
+        hkDataArray_View dstArray;
+        dstArray.hkDataArray(dstObj.GetObjectValue().hkDataClass_getWorld()->m_ppNewArray(dstObj, minfo));
         dstArray.Get_Thunk(minfo.m_uiItemCount);
         Cloner_copyArray(dstArray, srcArray, minfo.m_uiItemCount);
     }
     else if (minfo.m_type & 0x10)
     {
-        FUN_00dbab70 srcArray = srcObj.Get_Thunk(&v, minfo.m_name)->GetResult();
-        FUN_00dbab70 dstArray;
-        dstArray.FUN_00dbab50(dstObj.GetObjectValue().hkDataClass_getWorld()->m_ppNewArray(dstObj, minfo));
-        dstArray.Get_Thunk(srcArray.InvokeVirtualMethod_00dbac00());
-        Cloner_copyArray(dstArray, srcArray, srcArray.InvokeVirtualMethod_00dbac00());
+        hkDataArray_View srcArray = srcObj.Get_Thunk(&v, minfo.m_name)->GetResult();
+        hkDataArray_View dstArray;
+        dstArray.hkDataArray(dstObj.GetObjectValue().hkDataClass_getWorld()->m_ppNewArray(dstObj, minfo));
+        dstArray.Get_Thunk(srcArray.GetArraySize());
+        Cloner_copyArray(dstArray, srcArray, srcArray.GetArraySize());
     }
     else
     {
-        dstObj.UpdateState_00dba870(&v, minfo.m_name);
+        dstObj.GetMemberByName(&v, minfo.m_name);
         CopyValue(v, srcObj.Get_Thunk(minfo.m_name));
     }
 }
@@ -3708,9 +3712,9 @@ void ValueCloner::Cloner_copyValue(DataObject& dstObj, const DataObject& srcObj,
 extern "C" void _ReadWriteBarrier();
 struct AllocatorVtbl;
 __declspec(restrict) void* __cdecl hkMemoryRouter_getInstance() throw();
-__forceinline S_00dc3ce0_Allocator& GetMapAllocator(hkMemoryRouter& holder) throw()
+__forceinline AddEntry_Allocator& GetMapAllocator(hkMemoryRouter& holder) throw()
 {
-    return *(S_00dc3ce0_Allocator*)holder.m_heap;
+    return *(AddEntry_Allocator*)holder.m_heap;
 }
 
 struct FlagBool
@@ -3727,7 +3731,7 @@ struct FlagBool
         return value != 0;
     }
 };
-void ResizeAudioStream(S_00dc3ce0_Allocator& mem, void* array, int sizeElem) throw();
+void ResizeAudioStream(AddEntry_Allocator& mem, void* array, int sizeElem) throw();
 
 struct Key64
 {
@@ -3751,13 +3755,13 @@ struct DObjWrap
     ~DObjWrap() throw();
     int TestValue() throw();
     int hkDataClass_getName() throw();
-    int ForwardCall_00dba690() throw();
+    int GetNumOwnMembers() throw();
 };
 
 struct ObjB
 {
-    int FUN_00d47120() throw();
-    int FUN_00d470d0() throw();
+    int GetDescribedVersion() throw();
+    int GetObjectSize() throw();
     FlagBool GetLastNodeFlag() throw();
 };
 
@@ -3800,7 +3804,7 @@ struct KeyArrayLocalForm
         return -1;
     }
 
-    __forceinline void pushBack(S_00dc3ce0_Allocator& alloc, const Key64& e) throw()
+    __forceinline void pushBack(AddEntry_Allocator& alloc, const Key64& e) throw()
     {
         if (m_iElementCount == getCapacity())
         {
@@ -3828,7 +3832,7 @@ struct Map18
     int m_iPairCount;
 
     void* Lookup(unsigned __int64 key, void* defVal) throw();
-    void InsertKeyValue(S_00dc3ce0_Allocator& alloc, unsigned __int64 key, void* val) throw();
+    void InsertKeyValue(AddEntry_Allocator& alloc, unsigned __int64 key, void* val) throw();
 };
 
 struct Pair0C
@@ -3843,17 +3847,17 @@ struct Map0C
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    int InsertKeyIfAbsent(S_00dc3ce0_Allocator& alloc, void* key, int defVal) throw();
+    int InsertKeyIfAbsent(AddEntry_Allocator& alloc, void* key, int defVal) throw();
 };
 
-class GlobalObjectO2_00d472a0
+class hkClass_GlobalObjectO2
 {
   public:
     FlagBool hkClass_isSuperClass(ObjB* k) throw();
 };
-extern GlobalObjectO2_00d472a0 g_01268748;
+extern hkClass_GlobalObjectO2 g_kDefaultStatisticsObject;
 
-extern "C" void* __cdecl _FUN_00cb1280(void*, int, unsigned int) throw();
+extern "C" void* __cdecl hkString_memSet_00cb1280(void*, int, unsigned int) throw();
 
 struct AllocatorVtbl
 {
@@ -3870,7 +3874,7 @@ struct RetDC4430
 struct DC4430_Class
 {
     ObjA* m_obj00;
-    S_00dc3ce0* m_obj04;
+    AddEntry_Class* m_obj04;
     int m_unk08;
     Map0C m_map0c;
     Map18 m_map18;
@@ -3936,13 +3940,13 @@ RetDC4430 DC4430_Class::Copier_findOrCopy(Arg1* obj, int owningReference) throw(
         result.first = m_map18.Lookup(obj->GetSourcePair(&key)->val, 0);
         if (result.first == 0)
         {
-            (obj->GetObjectValue().ForwardCall_00dba690(), pClassInfo->FUN_00d47120());
-            int mem = pClassInfo->FUN_00d470d0();
+            (obj->GetObjectValue().GetNumOwnMembers(), pClassInfo->GetDescribedVersion());
+            int mem = pClassInfo->GetObjectSize();
             hkMemoryRouter* memory = (hkMemoryRouter*)hkMemoryRouter_getInstance();
             AllocatorVtbl* heap = (AllocatorVtbl*)memory->m_heap;
             result.first = heap->allocate(mem);
             m_obj04->AddEntry((int)result.first, mem, 6);
-            _FUN_00cb1280(result.first, 0, pClassInfo->FUN_00d470d0());
+            hkString_memSet_00cb1280(result.first, 0, pClassInfo->GetObjectSize());
 
             Key64 temp;
             Key64* __restrict pReturnedKey = obj->GetSourcePair(&temp);
@@ -3962,7 +3966,7 @@ RetDC4430 DC4430_Class::Copier_findOrCopy(Arg1* obj, int owningReference) throw(
             if (ret)
             {
 
-                if (pClassInfo->GetLastNodeFlag() && g_01268748.hkClass_isSuperClass(pClassInfo))
+                if (pClassInfo->GetLastNodeFlag() && g_kDefaultStatisticsObject.hkClass_isSuperClass(pClassInfo))
                 {
                     int b = m_map0c.InsertKeyIfAbsent(GetMapAllocator(*(hkMemoryRouter*)hkMemoryRouter_getInstance()), result.first, 0);
                     m_map0c.m_kPrimitiveElement[b].val++;
@@ -3980,7 +3984,7 @@ RetDC4430 DC4430_Class::Copier_findOrCopy(Arg1* obj, int owningReference) throw(
     return result;
 }
 
-struct DBool_dc3a80
+struct Copier_DBool
 {
     char m_cBooleanValue;
     operator bool() const throw()
@@ -3988,32 +3992,32 @@ struct DBool_dc3a80
         return m_cBooleanValue != 0;
     }
 };
-struct DKlass_dc3a80
+struct hkClass_DKlass
 {
-    const char* FUN_00d46d40() throw();
-    DBool_dc3a80 hkClass_isSuperClass(const DKlass_dc3a80* k) throw();
+    const char* getName_00d46d40() throw();
+    Copier_DBool hkClass_isSuperClass(const hkClass_DKlass* k) throw();
 };
-struct DClass_dc3a80
+struct Copier_DClass
 {
     void* m_pClassImpl;
     const char* hkDataClass_getName() const throw();
-    void Object_DoNothing_00dba660() throw();
-    __forceinline ~DClass_dc3a80() throw()
+    void DoNothingDataObjectStub() throw();
+    __forceinline ~Copier_DClass() throw()
     {
-        Object_DoNothing_00dba660();
+        DoNothingDataObjectStub();
     }
 };
-struct DObj_dc3a80
+struct hkDataObject_DObj
 {
     int unk00;
     int hkDataObject_isNull() const throw();
-    DClass_dc3a80 GetObjectValue() const throw();
+    Copier_DClass GetObjectValue() const throw();
 };
-struct DAttribute_dc3a80
+struct Copier_DAttribute
 {
     void** unk00;
 };
-struct DMember_dc3a80
+struct Copier_DMember
 {
     int unk00;
     int unk04;
@@ -4022,47 +4026,47 @@ struct DMember_dc3a80
     unsigned char unk0D;
     unsigned short unk0E;
     unsigned short unk10;
-    DKlass_dc3a80* getClass() const throw();
-    DAttribute_dc3a80* getAttribute_00d86960(const char* name) const throw();
+    hkClass_DKlass* getClass() const throw();
+    Copier_DAttribute* getAttribute(const char* name) const throw();
 };
-struct DWorld_dc3a80
+struct Copier_DWorld
 {
     virtual void v00() throw();
     virtual void v04() throw();
     virtual void v08() throw();
     virtual void v0c() throw();
-    virtual DKlass_dc3a80* GetClassFromName(const char* name) throw();
+    virtual hkClass_DKlass* GetClassFromName(const char* name) throw();
 };
 extern "C" int __cdecl hkString_strCmp(const char* a, const char* b) throw();
-struct DReader_dc3a80
+struct Copier_DReader
 {
-    DWorld_dc3a80* unk00;
+    Copier_DWorld* unk00;
     void* unk04;
     int unk08;
-    DKlass_dc3a80* Copier_getMemberClassAndCheck(const DMember_dc3a80* member, const DObj_dc3a80& obj) throw();
+    hkClass_DKlass* Copier_getMemberClassAndCheck(const Copier_DMember* member, const hkDataObject_DObj& obj) throw();
 };
 // Resolves the DKlass for a DMember by comparing the object's class name against the expected class and the hk.DataObjectType attribute.
 // @fnv 0x00dc3a80
-// src: XBOX_PDB 0x00dc3a80
+// src: XBOX_RETAIL_PDB 0x00dc3a80
 // pdb: Copier::getMemberClassAndCheck | hkDataObjectUtil.obj | retail, string-set bridge, high
 // pdb params: member, obj
 // pdb locals: assertBuf, ostr
-DKlass_dc3a80* DReader_dc3a80::Copier_getMemberClassAndCheck(const DMember_dc3a80* member, const DObj_dc3a80& obj) throw()
+hkClass_DKlass* Copier_DReader::Copier_getMemberClassAndCheck(const Copier_DMember* member, const hkDataObject_DObj& obj) throw()
 {
     if (obj.hkDataObject_isNull())
         return 0;
-    DKlass_dc3a80* pExpectedClass = member->getClass();
+    hkClass_DKlass* pExpectedClass = member->getClass();
     const char* name = obj.GetObjectValue().hkDataClass_getName();
-    DKlass_dc3a80* pActualClass = name ? unk00->GetClassFromName(name) : 0;
+    hkClass_DKlass* pActualClass = name ? unk00->GetClassFromName(name) : 0;
     if (!pExpectedClass)
         return pActualClass;
     if (!pActualClass)
         return 0;
-    if (!hkString_strCmp(pExpectedClass->FUN_00d46d40(), name))
+    if (!hkString_strCmp(pExpectedClass->getName_00d46d40(), name))
         return pExpectedClass;
     if (pExpectedClass->hkClass_isSuperClass(pActualClass))
         return pActualClass;
-    DAttribute_dc3a80* pAttribute = member->getAttribute_00d86960("hk.DataObjectType");
+    Copier_DAttribute* pAttribute = member->getAttribute("hk.DataObjectType");
     if (pAttribute)
     {
         const char* pcTypeName = (const char*)*pAttribute->unk00;

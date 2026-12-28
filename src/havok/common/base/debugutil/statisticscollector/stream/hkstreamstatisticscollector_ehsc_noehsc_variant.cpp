@@ -23,7 +23,7 @@ struct VirtualBase
     virtual void v6();
     virtual void Dispatch();
 };
-struct FUN_00ddf020_Class
+struct CallVirtualDispatch_Class
 {
     void __thiscall Dispatch_Thunk();
 };
@@ -104,8 +104,8 @@ struct MonitorString
 {
     unsigned int tagged;
     void InitializeTextHandle(const char* s);
-    void FUN_00cb0bd0(const MonitorString& s);
-    void Object_UpdateFields_00cb0c00();
+    void hkStringPtr_Construct(const MonitorString& s);
+    void release_00cb0c00();
 };
 struct MonitorStrings
 {
@@ -141,9 +141,9 @@ static __declspec(noinline) MonitorNode* _newNode(const char* name, MonitorStrin
             if (strings->size == (strings->capacity & 0x3fffffff))
                 ResizeAudioStream(heap, strings, 4);
             if (&strings->data[strings->size])
-                strings->data[strings->size].FUN_00cb0bd0(text);
+                strings->data[strings->size].hkStringPtr_Construct(text);
             ++strings->size;
-            text.Object_UpdateFields_00cb0c00();
+            text.release_00cb0c00();
             name = (const char*)(strings->data[strings->size - 1].tagged & ~1u);
         }
         hkMemoryAllocator* allocator = audio()->m_heap;
@@ -158,7 +158,7 @@ static __declspec(noinline) MonitorNode* _newNode(const char* name, MonitorStrin
 }
 void __cdecl _sumNodes(MonitorNode* n, MonitorStrings* stringTable);
 // hkArray.h identifies hkMemoryRouter as the shared hkMemoryRouter definition:
-// FUN_00c85750 is the TLS accessor, and its heap allocator is at +0x10.
+// hkMemoryRouter_getInstance is the TLS accessor, and its heap allocator is at +0x10.
 template <class T, class Allocator> __forceinline hkArray<T, Allocator>::~hkArray()
 {
     this->_clearAndDeallocate(hkMemoryRouter::getInstance().heap());
@@ -188,10 +188,10 @@ class ObjDDF9
 };
 void __stdcall hkStreamStatisticsCollector_makeTree(hkArray<ObjDDF9*>& m_nodesOut, int stringTable) throw();
 void __stdcall hkStreamStatisticsCollector_writeStatistics(int outstream, int reportLevel);
-extern int DAT_010d8040;
+extern int hkStreamStatisticsCollector_vtable;
 struct SubBase
 {
-    void FUN_00d06f50(int a1);
+    void hkStatisticsCollector_View(int a1);
 };
 inline hkMemoryRouter* holderGet()
 {
@@ -222,7 +222,7 @@ struct SpawnedHandle
         m_uiFilterValue = n;
     }
 };
-struct FUN_00ddf170_cls
+struct hkStreamStatisticsCollector_View
 {
     void* m_vtbl;
     int unk04;
@@ -232,7 +232,7 @@ struct FUN_00ddf170_cls
     SpawnedHandle m_14;
     SpawnedHandle m_20;
 
-    FUN_00ddf170_cls* hkStreamStatisticsCollector_hkStreamStatisticsCollector(int vtblReg, int memSize);
+    hkStreamStatisticsCollector_View* hkStreamStatisticsCollector_hkStreamStatisticsCollector(int vtblReg, int memSize);
 };
 int hkString_strLen(const char* s);
 struct StrPacker
@@ -241,11 +241,11 @@ struct StrPacker
     hkArray<char> m14;
     void hkStreamStatisticsCollector_pushDir(const char* dirName);
 };
-struct FUN_00ddeff0
+struct ConstructStreamStatisticsCollector_Class
 {
     int unk4;
-    FUN_00ddeff0();
-    virtual ~FUN_00ddeff0();
+    ConstructStreamStatisticsCollector_Class();
+    virtual ~ConstructStreamStatisticsCollector_Class();
     void operator delete(void* p, unsigned int nbytes)
     {
         if (p)
@@ -272,7 +272,7 @@ struct FUN_00ddeff0
     int unk50;
     int unk54;
 };
-struct FUN_00ddf640_Cls : Obj
+struct popDir_Class : Obj
 {
     unsigned char* hkStreamStatisticsCollector_popDir();
 };
@@ -282,7 +282,7 @@ struct MonitorTreeNode
     void hkMonitorStreamAnalyzer_Node_dtor();
 };
 
-extern char DAT_01063cbc;
+extern char kPathSeparator;
 
 template <class T> __forceinline void constructRange(T* p, int count, const T& value)
 {
@@ -313,7 +313,7 @@ struct MonitorTreeBuilder : Obj
 };
 
 // @fnv 0x00ddf740
-// src: HAVOK_LIB 0x00ddf740
+// src: XBOX_RETAIL_PDB 0x00ddf740
 // pdb: hkStreamStatisticsCollector::makeTree | hkStreamStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: m_nodesOut, stringTable
 // pdb locals: node, currentStack, assertBuf, ostr, n
@@ -338,7 +338,7 @@ void MonitorTreeBuilder::hkStreamStatisticsCollector_makeTree(hkArray<MonitorNod
     else
     {
         void* storage = audio()->m_heap->blockAlloc(sizeof(MonitorNode));
-        top = storage ? new (storage) MonitorNode(0, &DAT_01063cbc, 1) : 0;
+        top = storage ? new (storage) MonitorNode(0, &kPathSeparator, 1) : 0;
         m_nodesOut->pushBack(top);
     }
     stack.pushBack(top);

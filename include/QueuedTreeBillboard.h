@@ -14,8 +14,8 @@ public:
 
     void ApplyQueuedTexture();
     void QueueForPostProcess();
-    bool GetDescription_0043d820(char* apDescription, unsigned int aiBufferSize);
+    bool QueuedTreeBillboard_GetDescription(char* apDescription, unsigned int aiBufferSize);
     bool QueuedFileEntry_GetDescription(char* apDescription, unsigned int aiBufferSize, const char* apFileEntryTypeDescription);
-    void __thiscall FUN_0043d5b0();
-    void* __thiscall FUN_0043d580(unsigned int flags);
+    void __thiscall QueuedTreeBillboard_Destruct();
+    void* __thiscall BSTask___int64_ScalarDeletingDestructor(unsigned int flags);
 };

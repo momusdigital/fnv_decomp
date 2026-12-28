@@ -98,7 +98,7 @@ int D51Writer::hkpConstraintConstructionKit_setAngularBasisA(const D51Input& dof
     return index;
 }
 
-namespace fnv_00d52640 {
+namespace fnv_setAngularMotor {
 
 void ResizeAudioStream(void* mem, void* array, int sizeElem);
 
@@ -110,7 +110,7 @@ template <typename T> __forceinline void hkConstructWithCopy(T* p, int n, const 
     }
 }
 
-}  // namespace fnv_00d52640
+}  // namespace fnv_setAngularMotor
 
 // hkArray<T>::pushBack: _pushBack through hkContainerHeapAllocator (hkThreadMemory's heap here).
 __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
@@ -121,15 +121,15 @@ template <typename T> __forceinline void hkArrayBase<T>::_pushBack(hkMemoryAlloc
 {
     if (m_iElementCount == (m_iCapacityState & 0x3fffffff))
     {
-        fnv_00d52640::ResizeAudioStream(&allocator, this, sizeof(T));
+        fnv_setAngularMotor::ResizeAudioStream(&allocator, this, sizeof(T));
     }
-    fnv_00d52640::hkConstructWithCopy(m_data + m_iElementCount, 1, t);
+    fnv_setAngularMotor::hkConstructWithCopy(m_data + m_iElementCount, 1, t);
     m_iElementCount++;
 }
 
-namespace fnv_00d52640 {
+namespace fnv_setAngularMotor {
 
-struct S00d52640_Writer
+struct hkpConstraintConstructionKit_Writer
 {
     int unk00;
     int unk04;
@@ -143,10 +143,10 @@ struct S00d52640_Writer
     hkArray<const hkReferencedObject*> m_kTrackedObjects;
 };
 
-struct FUN_00d52640_c
+struct hkpConstraintConstructionKit
 {
     int unk00;
-    S00d52640_Writer* m_pStreamWriter;
+    hkpConstraintConstructionKit_Writer* m_pStreamWriter;
     int hkpConstraintConstructionKit_setAngularMotor(bool axis, const hkReferencedObject* motor);
 };
 
@@ -155,7 +155,7 @@ struct FUN_00d52640_c
 // pdb: hkpConstraintConstructionKit::setAngularMotor | hkpConstraintConstructionKit.obj | retail, object-file gap fill, high
 // pdb params: axis, motor
 // pdb locals: motorData, assertBuf, ostr
-int FUN_00d52640_c::hkpConstraintConstructionKit_setAngularMotor(bool axis, const hkReferencedObject* motor)
+int hkpConstraintConstructionKit::hkpConstraintConstructionKit_setAngularMotor(bool axis, const hkReferencedObject* motor)
 {
     // A leading assembly label suppresses MSVC /GS parameter copies for the shared vector's union.
     // It emits no instructions and preserves the original stack layout.
@@ -170,53 +170,53 @@ int FUN_00d52640_c::hkpConstraintConstructionKit_setAngularMotor(bool axis, cons
     m_pStreamWriter->m_kShapeVectorData.pushBack(v);
     m_pStreamWriter->m_kTrackedObjects.pushBack(motor);
 
-    S00d52640_Writer* writer = m_pStreamWriter;
+    hkpConstraintConstructionKit_Writer* writer = m_pStreamWriter;
     writer->unk08 += 1;
     writer->unk04 += 0x40;
     writer->unk0c += 3;
     return index;
 }
-}  // namespace fnv_00d52640
+}  // namespace fnv_setAngularMotor
 
-namespace fnv_00d56470 {
+namespace fnv_ShapesSubpart {
 
-extern const __m128 DAT_01017d10;
-static const float DAT_01017d00 = 0.001f;
+extern const __m128 absMask_01017d10;
+static const float kFloat_0p001_01017d00 = 0.001f;
 
 // The shared vector has no equals3 member; preserve the three-lane comparison here.
 inline bool equals3(const hkVector4& a, const hkVector4& b, float fEpsilon)
 {
-    const __m128 kDiff = _mm_and_ps(_mm_sub_ps(a.m_vComponents, b.m_vComponents), DAT_01017d10);
+    const __m128 kDiff = _mm_and_ps(_mm_sub_ps(a.m_vComponents, b.m_vComponents), absMask_01017d10);
     const __m128 kEps = _mm_load_ps1(&fEpsilon);
     return (_mm_movemask_ps(_mm_cmple_ps(kDiff, kEps)) & 7) == 7;
 }
 
-extern hkVector4 DAT_01267e30;
+extern hkVector4 g_vZero_01267e30;
 
-struct FUN_00d56470_cls
+struct hkpExtendedMeshShape_ShapesSubpart
 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     hkQuaternion m_rotation;
     hkVector4 m_vTranslation;
 
-    FUN_00d56470_cls* hkpExtendedMeshShape_ShapesSubpart_ShapesSubpart(int flag);
+    hkpExtendedMeshShape_ShapesSubpart* hkpExtendedMeshShape_ShapesSubpart_ShapesSubpart(int flag);
 };
 
 // @fnv 0x00d56470
-// src: XBOX_PDB 0x00d56470
+// src: XBOX_RETAIL_PDB 0x00d56470
 // pdb: hkpExtendedMeshShape::ShapesSubpart::ShapesSubpart | hkpExtendedMeshShape.obj | retail, object-file gap fill, high
 // pdb params: flag
-FUN_00d56470_cls* FUN_00d56470_cls::hkpExtendedMeshShape_ShapesSubpart_ShapesSubpart(int flag)
+hkpExtendedMeshShape_ShapesSubpart* hkpExtendedMeshShape_ShapesSubpart::hkpExtendedMeshShape_ShapesSubpart_ShapesSubpart(int flag)
 {
     if (flag)
     {
-        const int iTranslated = !equals3(m_vTranslation, DAT_01267e30, DAT_01017d00);
-        const int iRotated = (m_rotation.getAngle() < DAT_01017d00) ? 0 : 2;
+        const int iTranslated = !equals3(m_vTranslation, g_vZero_01267e30, kFloat_0p001_01017d00);
+        const int iRotated = (m_rotation.getAngle() < kFloat_0p001_01017d00) ? 0 : 2;
         reinterpret_cast<int*>(&m_vTranslation)[3] = iRotated | iTranslated | 0x3f000000;
     }
     return this;
 }
-}  // namespace fnv_00d56470
+}  // namespace fnv_ShapesSubpart
 
 // The original registration helper inlines this shared table's default initialization.
 inline hkpCollisionDispatcher::Agent3FunctionTable::Agent3FunctionTable()
@@ -234,7 +234,7 @@ inline hkpCollisionDispatcher::Agent3FunctionTable::Agent3FunctionTable()
 void __cdecl hkBoxBoxAgent3_initAgentFunc(void* buf);
 
 // @fnv 0x00d40130
-// src: HAVOK_LIB 0x00d40130
+// src: XBOX_RETAIL_PDB 0x00d40130
 // pdb: hkBoxBoxAgent3::registerAgent3 | hkpBoxBoxAgent3.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: f
@@ -245,13 +245,13 @@ void __cdecl hkBoxBoxAgent3_registerAgent3(hkpCollisionDispatcher* dispatcher)
     dispatcher->registerAgent3(&kFuncs, 4, 4);
 }
 
-struct Handle_d49550
+struct getVtablehkpRigidBody_Handle
 {
     int m_v;
 };
-struct __declspec(align(16)) FUN_00c9ce00
+struct __declspec(align(16)) hkpEntity
 {
-    FUN_00c9ce00(Handle_d49550 kHandle);
+    hkpEntity(getVtablehkpRigidBody_Handle kHandle);
     int unk000;
     int unk004;
     int unk008;
@@ -389,22 +389,22 @@ struct __declspec(align(16)) FUN_00c9ce00
     int unk218;
     int unk21C;
 };
-extern int DAT_010c7888;
+extern int hkpRigidBody_vtable;
 // @fnv 0x00d49550
-// src: HAVOK_LIB 0x00d49550
+// src: HAVOK_SRC 0x00d49550
 // pdb: getVtablehkpRigidBody | hkpRigidBodyClass.obj | retail, upstream name already matches, high
 // pdb locals: u
 int* __cdecl getVtablehkpRigidBody()
 {
-    Handle_d49550 kHandle = {0};
-    FUN_00c9ce00 kObject(kHandle);
-    return &DAT_010c7888;
+    getVtablehkpRigidBody_Handle kHandle = {0};
+    hkpEntity kObject(kHandle);
+    return &hkpRigidBody_vtable;
 }
 
-class __declspec(align(16)) S00d4b1a0_Object
+class __declspec(align(16)) getVtablehkpStorageExtendedMeshShapeMeshSubpartStorage_Class
 {
   public:
-    S00d4b1a0_Object(FinishingFlag flag);  // FUN_00d4a170
+    getVtablehkpStorageExtendedMeshShapeMeshSubpartStorage_Class(FinishingFlag flag);  // SetVptr_Class
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -437,21 +437,21 @@ class __declspec(align(16)) S00d4b1a0_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00d4b1a0
-// src: GUESS 0x00d4b1a0 (confidence: medium)
-const void* __cdecl Object_GetConstructedVirtualTable_00d4b1a0()
+// src: HAVOK_SRC 0x00d4b1a0
+const void* __cdecl getVtablehkpStorageExtendedMeshShapeMeshSubpartStorage()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00d4b1a0_Object kObject(flag);
+    getVtablehkpStorageExtendedMeshShapeMeshSubpartStorage_Class kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
 
-struct W_00d49c40
+struct SetShapeSubpartStorageVtable_W
 {
     int x;
 };
 
-struct __declspec(align(16)) S_00d49c40
+struct __declspec(align(16)) SetShapeSubpartStorageVtable_Class
 {
     int unk00;
     int unk04;
@@ -466,19 +466,19 @@ struct __declspec(align(16)) S_00d49c40
     int unk28;
     int unk2C;
 
-    void SetVirtualTable_00d49c40(W_00d49c40 w);
+    void SetShapeSubpartStorageVtable(SetShapeSubpartStorageVtable_W w);
 };
 
 // @fnv 0x00d4b200
-// src: GUESS 0x00d4b200 (confidence: low)
-int Object_ProcessAndReturnValue_00d4b200()
+// src: HAVOK_SRC 0x00d4b200
+int getVtablehkpStorageExtendedMeshShapeShapeSubpartStorage()
 {
-    S_00d49c40 obj;
-    obj.SetVirtualTable_00d49c40(W_00d49c40());
+    SetShapeSubpartStorageVtable_Class obj;
+    obj.SetShapeSubpartStorageVtable(SetShapeSubpartStorageVtable_W());
     return obj.unk00;
 }
 
-struct W_d4a180
+struct ConstructStorageExtendedMeshOnLoad_W
 {
     int x;
 };
@@ -494,17 +494,17 @@ struct __declspec(align(16)) SpawnedObject
     int unk0C0, unk0C4, unk0C8, unk0CC, unk0D0, unk0D4, unk0D8, unk0DC;
     int unk0E0, unk0E4, unk0E8, unk0EC, unk0F0, unk0F4, unk0F8, unk0FC;
     int unk100, unk104, unk108;
-    void FUN_00d4a180(W_d4a180 w);
+    void ConstructStorageExtendedMeshOnLoad_Class(ConstructStorageExtendedMeshOnLoad_W w);
 };
 
 // @fnv 0x00d4b260
-// src: HAVOK_LIB 0x00d4b260
+// src: HAVOK_SRC 0x00d4b260
 // pdb: getVtablehkpStorageExtendedMeshShape | hkpStorageExtendedMeshShapeClass.obj | retail, upstream name already matches, high
 // pdb locals: u
 int getVtablehkpStorageExtendedMeshShape()
 {
     SpawnedObject obj;
-    obj.FUN_00d4a180(W_d4a180());
+    obj.ConstructStorageExtendedMeshOnLoad_Class(ConstructStorageExtendedMeshOnLoad_W());
     return obj.unk000;
 }
 
@@ -576,44 +576,44 @@ struct __declspec(align(16)) HolderD4B
     int unkE8;
     int unkEC;
 
-    void FUN_00d56f10(ZeroD4B arg);
+    void hkpExtendedMeshShape_View(ZeroD4B arg);
 };
 
 // @fnv 0x00d4b330
-// src: GUESS 0x00d4b330 (confidence: low)
-int Runtime_UpdateState_00d4b330()
+// src: HAVOK_SRC 0x00d4b330
+int getVtablehkpExtendedMeshShape()
 {
     HolderD4B holder;
     ZeroD4B z = {0};
-    holder.FUN_00d56f10(z);
+    holder.hkpExtendedMeshShape_View(z);
     return *(int*)&holder.unk00;
 }
 
-namespace fnv_00d4be60 {
-class __declspec(align(16)) S00d4be60_Object
+namespace fnv_getVtablehkpStorageMeshShapeSubpartStorage {
+class __declspec(align(16)) getVtablehkpStorageMeshShapeSubpartStorage_Class
 {
   public:
-    S00d4be60_Object(FinishingFlag flag);  // FUN_00d4b3b0
+    getVtablehkpStorageMeshShapeSubpartStorage_Class(FinishingFlag flag);  // UpdateEntity
     virtual void vf00();
     int m_kNextStreamField[19];
 };
 
 // @fnv 0x00d4be60
-// src: GUESS 0x00d4be60 (confidence: low)
-const void* __cdecl Object_ProcessAndReturnValue_00d4be60()
+// src: HAVOK_SRC 0x00d4be60
+const void* __cdecl getVtablehkpStorageMeshShapeSubpartStorage()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00d4be60_Object kObject(flag);
+    getVtablehkpStorageMeshShapeSubpartStorage_Class kObject(flag);
     return *reinterpret_cast<const void**>(&kObject);
 }
-}  // namespace fnv_00d4be60
+}  // namespace fnv_getVtablehkpStorageMeshShapeSubpartStorage
 
-namespace fnv_00d4bec0 {
-class __declspec(align(16)) S00d4bec0_Object
+namespace fnv_getVtablehkpStorageMeshShape {
+class __declspec(align(16)) getVtablehkpStorageMeshShape_Class
 {
   public:
-    S00d4bec0_Object(FinishingFlag flag);  // FUN_00d4ba30
+    getVtablehkpStorageMeshShape_Class(FinishingFlag flag);  // ConstructStorageMeshOnLoad_Class
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -646,21 +646,21 @@ class __declspec(align(16)) S00d4bec0_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00d4bec0
-// src: GUESS 0x00d4bec0 (confidence: medium)
-const void* __cdecl Object_GetConstructedVirtualTable_00d4bec0()
+// src: HAVOK_SRC 0x00d4bec0
+const void* __cdecl getVtablehkpStorageMeshShape()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00d4bec0_Object kObject(flag);
+    getVtablehkpStorageMeshShape_Class kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
-}  // namespace fnv_00d4bec0
+}  // namespace fnv_getVtablehkpStorageMeshShape
 
-namespace fnv_00d4bf40 {
-class __declspec(align(16)) S00d4bf40_Object
+namespace fnv_getVtablehkpMeshShape {
+class __declspec(align(16)) getVtablehkpMeshShape_Class
 {
   public:
-    S00d4bf40_Object(FinishingFlag flag);  // FUN_00dcd380
+    getVtablehkpMeshShape_Class(FinishingFlag flag);  // FinishLoadMesh_Class
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -689,23 +689,23 @@ class __declspec(align(16)) S00d4bf40_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00d4bf40
-// src: GUESS 0x00d4bf40 (confidence: medium)
-const void* __cdecl Object_GetConstructedVirtualTable_00d4bf40()
+// src: HAVOK_SRC 0x00d4bf40
+const void* __cdecl getVtablehkpMeshShape()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00d4bf40_Object kObject(flag);
+    getVtablehkpMeshShape_Class kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
-}  // namespace fnv_00d4bf40
+}  // namespace fnv_getVtablehkpMeshShape
 
-struct FnvCpu_FUN_00d4f7f0_CpuData0
+struct CopyVectorsFrom20To40_FnvCpu_FUN_CpuData0
 {
     __m128 field00;
     __m128 field10;
     __m128 field20;
 };
-struct FnvCpu_FUN_00d4f7f0_CpuObject
+struct CopyVectorsFrom20To40_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -718,24 +718,24 @@ struct FnvCpu_FUN_00d4f7f0_CpuObject
     __m128 field20;
     __m128 field30;
     __m128 field40;
-    void UpdateState_00d4f7f0(FnvCpu_FUN_00d4f7f0_CpuData0* input0);
+    void CopyVectorsFrom20To40(CopyVectorsFrom20To40_FnvCpu_FUN_CpuData0* input0);
 };
 // @fnv 0x00d4f7f0
-// src: GUESS 0x00d4f7f0 (confidence: low)
-void FnvCpu_FUN_00d4f7f0_CpuObject::UpdateState_00d4f7f0(FnvCpu_FUN_00d4f7f0_CpuData0* input0)
+// src: GUESS 0x00d4f7f0 (confidence: high)
+void CopyVectorsFrom20To40_FnvCpu_FUN_CpuObject::CopyVectorsFrom20To40(CopyVectorsFrom20To40_FnvCpu_FUN_CpuData0* input0)
 {
     input0->field00 = this->field20;
     input0->field10 = this->field30;
     input0->field20 = this->field40;
 }
 
-struct FnvCpu_FUN_00d4f820_CpuData0
+struct CopyVectorsFrom50To70_FnvCpu_FUN_CpuData0
 {
     __m128 field00;
     __m128 field10;
     __m128 field20;
 };
-struct FnvCpu_FUN_00d4f820_CpuObject
+struct CopyVectorsFrom50To70_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -760,18 +760,18 @@ struct FnvCpu_FUN_00d4f820_CpuObject
     __m128 field50;
     __m128 field60;
     __m128 field70;
-    void UpdateFields_00d4f820(FnvCpu_FUN_00d4f820_CpuData0* input0);
+    void CopyVectorsFrom50To70(CopyVectorsFrom50To70_FnvCpu_FUN_CpuData0* input0);
 };
 // @fnv 0x00d4f820
-// src: GUESS 0x00d4f820 (confidence: low)
-void FnvCpu_FUN_00d4f820_CpuObject::UpdateFields_00d4f820(FnvCpu_FUN_00d4f820_CpuData0* input0)
+// src: GUESS 0x00d4f820 (confidence: high)
+void CopyVectorsFrom50To70_FnvCpu_FUN_CpuObject::CopyVectorsFrom50To70(CopyVectorsFrom50To70_FnvCpu_FUN_CpuData0* input0)
 {
     input0->field00 = this->field50;
     input0->field10 = this->field60;
     input0->field20 = this->field70;
 }
 
-namespace fnv_00d51890 {
+namespace fnv_AddLinearDofA {
 void ResizeAudioStream(void* mem, void* array, int sizeElem);
 
 template <typename T> inline void D51ConstructWithCopy(T* p, int n, const T& t)
@@ -788,8 +788,8 @@ static __forceinline void HkArrD51_AddBack(hkArrayBase<T>& self, const T& t)
 {
         hkThreadMemory* r = hkThreadMemory::GetMonitorStream();
         if (self.m_iElementCount == self.getCapacity())
-            fnv_00d51890::ResizeAudioStream(r->m_pMemoryAllocator, (&self), sizeof(T));
-        fnv_00d51890::D51ConstructWithCopy<T>(self.m_data + self.m_iElementCount, 1, t);
+            fnv_AddLinearDofA::ResizeAudioStream(r->m_pMemoryAllocator, (&self), sizeof(T));
+        fnv_AddLinearDofA::D51ConstructWithCopy<T>(self.m_data + self.m_iElementCount, 1, t);
         self.m_iElementCount++;
     }
 
@@ -811,14 +811,14 @@ struct HkOwnerD51
     int unk0C;
     unsigned char m_flags[4];
 
-    int UpdateState_00d51890(const hkVector4& v, int index);
+    int AddLinearDofA(const hkVector4& v, int index);
 };
 
 // @fnv 0x00d51890
-// src: GUESS 0x00d51890 (confidence: low)
+// src: GUESS 0x00d51890 (confidence: medium)
 // pdb: hkpConstraintConstructionKit::setLinearDofA | hkpConstraintConstructionKit.obj | retail, object-file run extension, low
 // pdb params: dof, axis
-int HkOwnerD51::UpdateState_00d51890(const hkVector4& v, int index)
+int HkOwnerD51::AddLinearDofA(const hkVector4& v, int index)
 {
     HkArrD51_AddBack(m_core->m_auiHeaderValues, 3);
     HkArrD51_AddBack(m_core->m_auiHeaderValues, index);
@@ -827,9 +827,9 @@ int HkOwnerD51::UpdateState_00d51890(const hkVector4& v, int index)
     m_flags[index] = 1;
     return result;
 }
-}  // namespace fnv_00d51890
+}  // namespace fnv_AddLinearDofA
 
-namespace fnv_00d51d40 {
+namespace fnv_setAngularBasisB {
 
 void __cdecl ResizeAudioStream(void* mem, void* array, unsigned int sizeElem);
 template <typename T> inline void hkConstructWithCopy(T* p, int n, const T& t)
@@ -880,7 +880,7 @@ unsigned int GeometryBuilder::hkpConstraintConstructionKit_setAngularBasisB(cons
     IndexArray* indexBuffer = &arrays->indices;
     hkThreadMemory* heap = hkThreadMemory::GetMonitorStream();
     if (indexBuffer->count == (indexBuffer->capacityFlags & 0x3fffffff))
-        fnv_00d51d40::ResizeAudioStream(heap->m_pMemoryAllocator, indexBuffer, 4);
+        fnv_setAngularBasisB::ResizeAudioStream(heap->m_pMemoryAllocator, indexBuffer, 4);
     hkConstructWithCopy(indexBuffer->elements + indexBuffer->count, 1, 9u);
     ++indexBuffer->count;
 
@@ -888,30 +888,30 @@ unsigned int GeometryBuilder::hkpConstraintConstructionKit_setAngularBasisB(cons
     VectorArray* positions = &arrays->vertices;
     heap = hkThreadMemory::GetMonitorStream();
     if (positions->count == (positions->capacityFlags & 0x3fffffff))
-        fnv_00d51d40::ResizeAudioStream(heap->m_pMemoryAllocator, positions, 16);
+        fnv_setAngularBasisB::ResizeAudioStream(heap->m_pMemoryAllocator, positions, 16);
     positions->elements[positions->count] = dofBasis[0];
     ++positions->count;
 
     positions = &arrays->vertices;
     heap = hkThreadMemory::GetMonitorStream();
     if (positions->count == (positions->capacityFlags & 0x3fffffff))
-        fnv_00d51d40::ResizeAudioStream(heap->m_pMemoryAllocator, positions, 16);
+        fnv_setAngularBasisB::ResizeAudioStream(heap->m_pMemoryAllocator, positions, 16);
     positions->elements[positions->count] = dofBasis[1];
     ++positions->count;
 
     positions = &arrays->vertices;
     heap = hkThreadMemory::GetMonitorStream();
     if (positions->count == (positions->capacityFlags & 0x3fffffff))
-        fnv_00d51d40::ResizeAudioStream(heap->m_pMemoryAllocator, positions, 16);
+        fnv_setAngularBasisB::ResizeAudioStream(heap->m_pMemoryAllocator, positions, 16);
     positions->elements[positions->count] = dofBasis[2];
     ++positions->count;
 
     updated = true;
     return previousCount;
 }
-}  // namespace fnv_00d51d40
+}  // namespace fnv_setAngularBasisB
 
-namespace fnv_00d52000 {
+namespace fnv_setPivotA {
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 template <typename T> inline void D52ConstructWithCopy(T* p, int n, const T& t)
 {
@@ -927,7 +927,7 @@ static __forceinline void ArrayD52_AddBack(hkArrayBase<T>& self, const T& val)
 {
         hkThreadMemory& router = *hkThreadMemory::GetMonitorStream();
         if (self.m_iElementCount == self.getCapacity())
-            fnv_00d52000::ResizeAudioStream(router.m_pMemoryAllocator, (&self), sizeof(T));
+            fnv_setPivotA::ResizeAudioStream(router.m_pMemoryAllocator, (&self), sizeof(T));
         D52ConstructWithCopy<T>(self.m_data + self.m_iElementCount, 1, val);
         self.m_iElementCount++;
     }
@@ -957,9 +957,9 @@ int D52Class::hkpConstraintConstructionKit_setPivotA(const hkVector4& pivot)
     m_dirty = true;
     return index;
 }
-}  // namespace fnv_00d52000
+}  // namespace fnv_setPivotA
 
-static const float DAT_01011d78 = 0.0f;
+static const float g_fZeroE36120_01011d78 = 0.0f;
 template <typename T> inline void D529E0_ConstructWithCopy(T* p, int n, const T& t)
 {
     for (int i = 0; i < n; i++)
@@ -1001,7 +1001,7 @@ int D529E0_Builder::hkpConstraintConstructionKit_setLinearFriction(unsigned char
 {
     D51Array_AddBack(m_batch->m_commands, 0x15);
     D529E0_Array_AddBack<int>(m_batch->m_commands, axis);
-    __m128 v = _mm_setr_ps(maxImpulse, DAT_01011d78, DAT_01011d78, DAT_01011d78);
+    __m128 v = _mm_setr_ps(maxImpulse, g_fZeroE36120_01011d78, g_fZeroE36120_01011d78, g_fZeroE36120_01011d78);
     int index = m_batch->m_kShapeVectorData.m_iElementCount;
     D51Array_AddBack(m_batch->m_kShapeVectorData, v);
     D529E0_Batch* batch = m_batch;
@@ -1048,11 +1048,11 @@ struct BasisPair
     hkVector4 axisC;
     hkVector4 axisD;
     hkVector4 normalB;
-    const hkVector4* ProcessAndReturnValue_00d52ce0(const hkVector4* a, const hkVector4* c, const hkVector4* b, const hkVector4* d);
+    const hkVector4* SetBasisAxesAndNormals(const hkVector4* a, const hkVector4* c, const hkVector4* b, const hkVector4* d);
 };
 // @fnv 0x00d52ce0
-// src: GUESS 0x00d52ce0 (confidence: low)
-const hkVector4* BasisPair::ProcessAndReturnValue_00d52ce0(const hkVector4* a, const hkVector4* c, const hkVector4* b, const hkVector4* d)
+// src: GUESS 0x00d52ce0 (confidence: medium)
+const hkVector4* BasisPair::SetBasisAxesAndNormals(const hkVector4* a, const hkVector4* c, const hkVector4* b, const hkVector4* d)
 {
     axisA = *a;
     axisA.normalize3();
@@ -1081,7 +1081,7 @@ struct Frame172
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     Row172 row20, row30, row40, row50, row60, row70;
-    void UpdateFields_00d53060(int first, int second, const hkVector4* direction);
+    void SetHingeAxesInBodySpace(int first, int second, const hkVector4* direction);
 };
 static __forceinline float Absolute172(float value)
 {
@@ -1102,11 +1102,11 @@ static __forceinline __m128 Normalize172(__m128 vector)
     return _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, 0), vector);
 }
 // @fnv 0x00d53060
-// src: GUESS 0x00d53060 (confidence: low)
+// src: GUESS 0x00d53060 (confidence: medium)
 // pdb: hkpHingeLimitsData::setInBodySpace | hkpHingeLimitsData.obj | retail, object-file run extension, low
 // pdb params: axisA, axisB, axisAPerp, axisBPerp
 // pdb locals: assertBuf, ostr
-void Frame172::UpdateFields_00d53060(int first, int second, const hkVector4* direction)
+void Frame172::SetHingeAxesInBodySpace(int first, int second, const hkVector4* direction)
 {
     float ax = Absolute172(direction->m_f[0]);
     float ay = Absolute172(direction->m_f[1]);
@@ -1166,11 +1166,11 @@ __forceinline __m128 cross3(const __m128& a, const __m128& b)
 // Reuse the current source's vector layout and basis storage without redefining either.
 struct BasisPairSetup : BasisPair
 {
-    const __m128& UpdateState_00d4f5d0(const __m128&, const __m128&, const __m128&, const __m128&);
+    const __m128& BuildAxisPairBasis(const __m128&, const __m128&, const __m128&, const __m128&);
 };
 // @fnv 0x00d4f5d0
-// src: GUESS 0x00d4f5d0 (confidence: low)
-const __m128& BasisPairSetup::UpdateState_00d4f5d0(const __m128& referenceA, const __m128& referenceB, const __m128& inputAxisA,
+// src: GUESS 0x00d4f5d0 (confidence: medium)
+const __m128& BasisPairSetup::BuildAxisPairBasis(const __m128& referenceA, const __m128& referenceB, const __m128& inputAxisA,
                                            const __m128& inputAxisB)
 {
     axisA.quad = normalize3(inputAxisA);
@@ -1194,14 +1194,14 @@ struct Writer
     unsigned char m_specifiedA[3];
     unsigned char m_specifiedB[3];
 
-    int UpdateState_00d51a50(const hkVector4& direction, int axis);
+    int AddLinearDofWorld(const hkVector4& direction, int axis);
 };
 
 // @fnv 0x00d51a50
-// src: GUESS 0x00d51a50 (confidence: low)
+// src: GUESS 0x00d51a50 (confidence: medium)
 // pdb: hkpConstraintConstructionKit::setLinearDofWorld | hkpConstraintConstructionKit.obj | retail, object-file run extension, low
 // pdb params: dof, axis
-int Writer::UpdateState_00d51a50(const hkVector4& direction, int axis)
+int Writer::AddLinearDofWorld(const hkVector4& direction, int axis)
 {
     D51Array_AddBack(m_stream->m_commands, 5);
     D51Array_AddBack(m_stream->m_commands, axis);

@@ -10,6 +10,7 @@ unsigned int BaseProcess::GetAttackChance(Actor* argument0, float argument1, flo
 }
 
 // @fnv 0x008d03a0
+// src: XBOX_DEBUG_PDB 0x008d03a0
 // pdb: BaseProcess::ClearCurrentPackage | BaseProcess.obj | debug, call graph, medium
 void BaseProcess::StopPackage()
 {
@@ -17,6 +18,7 @@ void BaseProcess::StopPackage()
 }
 
 // @fnv 0x00859670
+// src: XBOX_DEBUG_PDB 0x00859670
 // pdb: BaseProcess::GetPackageThatIsRunning | TESSaveLoadGame.obj | debug, object-file gap fill, medium
 TESPackage* BaseProcess::GetOneTimePackage() const
 {

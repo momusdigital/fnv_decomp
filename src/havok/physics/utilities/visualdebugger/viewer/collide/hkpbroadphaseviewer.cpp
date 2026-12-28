@@ -29,28 +29,28 @@ int Owner::ClearAdjustedValue(Container* container)
     return container->ClearValue(value);
 }
 
-struct FUN_00dd9380_StandIn
+struct hkProcessFactory
 {
     int hkProcessFactory_registerProcess(const char* viewerName, void* creationFunction);
 };
-extern FUN_00dd9380_StandIn* DAT_01269cd0;
-extern int DAT_01269028;
-extern char DAT_010c65b0;
+extern hkProcessFactory* hkProcessFactory_registerProcess_01269cd0;
+extern int g_iBroadphaseViewerTag;
+extern char str_Broadphase;
 void hkpBroadphaseViewer_create();
 // @fnv 0x00d6ad40
 // src: XBOX_RETAIL_PDB 0x00d6ad40
 // pdb: hkpBroadphaseViewer::registerViewer | hkpBroadphaseViewer.obj | retail, string-set bridge, high
 void __cdecl hkpBroadphaseViewer_registerViewer()
 {
-    DAT_01269028 = DAT_01269cd0->hkProcessFactory_registerProcess(&DAT_010c65b0, (void*)&hkpBroadphaseViewer_create);
+    g_iBroadphaseViewerTag = hkProcessFactory_registerProcess_01269cd0->hkProcessFactory_registerProcess(&str_Broadphase, (void*)&hkpBroadphaseViewer_create);
 }
 
-extern int DAT_01269028;
+extern int g_iBroadphaseViewerTag;
 // @fnv 0x00d6ad60
-// src: GUESS 0x00d6ad60 (confidence: low)
-int Object_GetDAT_01269028_00d6ad60()
+// src: EXE 0x00d6ad60
+int Object_Getg_iBroadphaseViewerTag_00d6ad60()
 {
-    return DAT_01269028;
+    return g_iBroadphaseViewerTag;
 }
 
 struct Target
@@ -58,7 +58,7 @@ struct Target
     void hkpWorld_addWorldPostSimulationListener(void* worldListener);
 };
 
-struct FUN_00d6a8e0_cls
+struct hkpPhysicsContextWorldListener
 {
     int unk00;
     int unk04;
@@ -72,15 +72,16 @@ struct FUN_00d6a8e0_cls
     void CallTargetWithSelfOffset(Target* apTarget);
 };
 
-// Passes a pointer derived from this (this+8, or null when this-0x20 is null) to apTarget's FUN_00c93920.
+// Passes a pointer derived from this (this+8, or null when this-0x20 is null) to apTarget's addWorldPostSimulationListener.
 // @fnv 0x00d6a8e0
-void FUN_00d6a8e0_cls::CallTargetWithSelfOffset(Target* apTarget)
+// src: XBOX_RETAIL_PDB 0x00d6a8e0
+void hkpPhysicsContextWorldListener::CallTargetWithSelfOffset(Target* apTarget)
 {
     apTarget->hkpWorld_addWorldPostSimulationListener(((char*)this - 0x20) != 0 ? (char*)this + 8 : 0);
 }
 
 // ---------------------------------------------------------------------------
-// FUN_00d6a940  (0x00d6a940, 112 bytes) - the constructor of the game's
+// hkpBroadphaseViewer  (0x00d6a940, 112 bytes) - the constructor of the game's
 // hkpBroadphaseViewer.
 //
 //   8b442404          mov eax,[esp+4]        ; the ctor argument
@@ -100,7 +101,7 @@ void FUN_00d6a8e0_cls::CallTargetWithSelfOffset(Target* apTarget)
 //   8b4624            mov eax,[esi+0x24]     ; the shape list of the world
 //   3bc7 741f         cmp eax,edi / je end
 //   397870 7e1a       cmp [eax+0x70],edi / jle end
-//   ...loop: for each shape, shape->FUN_00c93920(this+0x28)
+//   ...loop: for each shape, shape->addWorldPostSimulationListener(this+0x28)
 //   5f 8bc6 5e 5b     pop edi / mov eax,esi / pop esi / pop ebx
 //   c20400            ret 4
 //
@@ -207,22 +208,22 @@ struct WorldViewerBase : PrimBase, ProcBase, CtxListenerBase
 
 // hkpBroadphaseViewer itself (the class is named after the function so that
 // its constructor's decorated name carries the tag the checker looks for)
-struct FUN_00d6a940 : WorldViewerBase, PostSimListener
+struct hkpBroadphaseViewer : WorldViewerBase, PostSimListener
 {
     int unk2c;  // +0x2c
     int unk30;  // +0x30
     int unk34;  // +0x34
-    FUN_00d6a940(void* a);
+    hkpBroadphaseViewer(void* a);
 
   private:
-    ~FUN_00d6a940();  // never defined: keeps a second tagged
+    ~hkpBroadphaseViewer();  // never defined: keeps a second tagged
                       // symbol out of the object file
 };
 
 // @fnv 0x00d6a940
 // pdb: hkpBroadphaseViewer::hkpBroadphaseViewer | hkpBroadphaseViewer.obj | retail, object-file run extension, low
 // pdb params: contexts
-FUN_00d6a940::FUN_00d6a940(void* a) : WorldViewerBase(a)
+hkpBroadphaseViewer::hkpBroadphaseViewer(void* a) : WorldViewerBase(a)
 {
     // The three flags are written through a pointer: that gives the stores an
     // unknown member displacement, so MSVC may not hoist the load of the
@@ -342,18 +343,19 @@ struct SubObject
     {}
 };
 
-struct FUN_00d6ac40_cls : PrimaryBase, MidBase, TailBase, SubObject
+struct hkpBroadphaseViewer_Class : PrimaryBase, MidBase, TailBase, SubObject
 {
     SpawnedItem* m_pData;
     int m_iField30;
     unsigned int m_uiObjectFlags;
 
-    ~FUN_00d6ac40_cls() throw();
+    ~hkpBroadphaseViewer_Class() throw();
 };
 
 // @fnv 0x00d6ac40
+// src: XBOX_RETAIL_PDB 0x00d6ac40
 // pdb: hkpBroadphaseViewer::~hkpBroadphaseViewer | hkpBroadphaseViewer.obj | retail, object-file gap fill, high
-FUN_00d6ac40_cls::~FUN_00d6ac40_cls() throw()
+hkpBroadphaseViewer_Class::~hkpBroadphaseViewer_Class() throw()
 {
     if (m_pSharedOwner != 0)
     {
@@ -388,7 +390,7 @@ FUN_00d6ac40_cls::~FUN_00d6ac40_cls() throw()
     m_uiObjectFlags = 0x80000000u;
 }
 
-namespace fnv_00d6ad00 {
+namespace fnv_create {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
 struct SpawnedObject
@@ -413,7 +415,7 @@ struct SpawnedObject
 
 // Allocates a 0x38-byte object from the holder's allocator, sets its size, calls Init(arg), and returns the result plus 8 or 0.
 // @fnv 0x00d6ad00
-// src: XBOX_RETAIL_PDB 0x00d6ad00 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00d6ad00
 // pdb: hkpBroadphaseViewer::create | hkpBroadphaseViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
 int hkpBroadphaseViewer_create(int contexts)
@@ -426,14 +428,14 @@ int hkpBroadphaseViewer_create(int contexts)
     int iInitResult = pObject->Init(contexts);
     return iInitResult != 0 ? iInitResult + 8 : 0;
 }
-}  // namespace fnv_00d6ad00
+}  // namespace fnv_create
 
-namespace fnv_00d6ad70 {
+namespace fnv_ScalarDeletingDestructor {
 // MSVC adjustor thunk: the primary base occupies 0x20 bytes; both bases declare the virtual,
 // the derived class defines only its constructor, so the compiler emits the this-adjusting thunk.
 struct PrimaryBase
 {
-    virtual void FUN_00d6ad70();
+    virtual void ScalarDeletingDestructor_00d6ad70();
     int unk04;
     int unk08;
     int unk0C;
@@ -445,31 +447,32 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00d6ad70();
+    virtual void ScalarDeletingDestructor_00d6ad70();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d6ad70
-    virtual void FUN_00d6ad70();
+// src: EXE 0x00d6ad70
+    virtual void ScalarDeletingDestructor_00d6ad70();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00d6ad70
+}  // namespace fnv_ScalarDeletingDestructor
 
 struct D6AD80Primary
 {
     virtual void vfunc00();
-    virtual void AdjustThisAndForward_00d6ad80();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
 };
 
 struct D6AD80Secondary
 {
-    virtual void AdjustThisAndForward_00d6ad80();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct D6AD80Object : D6AD80Primary, D6AD80Secondary
@@ -477,8 +480,8 @@ struct D6AD80Object : D6AD80Primary, D6AD80Secondary
     D6AD80Object();
 
 // @fnv 0x00d6ad80
-// src: GUESS 0x00d6ad80 (confidence: low)
-    virtual void AdjustThisAndForward_00d6ad80();
+// src: EXE 0x00d6ad80
+    virtual void ScalarDeletingDestructor();
 };
 
 D6AD80Object::D6AD80Object()
@@ -487,7 +490,7 @@ D6AD80Object::D6AD80Object()
 struct D6AD90Primary
 {
     virtual void vfunc00();
-    virtual void FUN_00d6ad90();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
     int unk08;
@@ -502,7 +505,7 @@ struct D6AD90Primary
 
 struct D6AD90Secondary
 {
-    virtual void FUN_00d6ad90();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct D6AD90Object : D6AD90Primary, D6AD90Secondary
@@ -510,13 +513,14 @@ struct D6AD90Object : D6AD90Primary, D6AD90Secondary
     D6AD90Object();
 
 // @fnv 0x00d6ad90
-    virtual void FUN_00d6ad90();
+// src: EXE 0x00d6ad90
+    virtual void ScalarDeletingDestructor();
 };
 
 D6AD90Object::D6AD90Object()
 {}
 
-namespace fnv_00d6ada0 {
+namespace fnv_ScalarDeletingDestructor_00d6ada0 {
 hkMemoryRouter* hkMemoryRouter_getInstance();
 
 inline hkMemoryAllocator& Heap(hkMemoryRouter* holder)
@@ -530,27 +534,28 @@ inline void ReleaseBlock(hkMemoryAllocator& allocator, void* p, int numBytes)
         *reinterpret_cast<char**>(&allocator) + 8))(&allocator, p, numBytes);
 }
 
-struct S_00d6ada0_ReferencedObject
+struct hkBaseObject_ReferencedObject
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
     void operator delete(void* p, unsigned int)
     {
-        S_00d6ada0_ReferencedObject* b = static_cast<S_00d6ada0_ReferencedObject*>(p);
+        hkBaseObject_ReferencedObject* b = static_cast<hkBaseObject_ReferencedObject*>(p);
         ReleaseBlock(Heap(hkMemoryRouter_getInstance()), p, b->m_usMemSizeAndFlags);
     }
-    virtual ~S_00d6ada0_ReferencedObject()
+    virtual ~hkBaseObject_ReferencedObject()
     {}
 };
 
-struct FUN_00d6ada0 : S_00d6ada0_ReferencedObject
+struct hkBaseObject : hkBaseObject_ReferencedObject
 {
-    FUN_00d6ada0();
-    virtual ~FUN_00d6ada0();
+    hkBaseObject();
+    virtual ~hkBaseObject();
 };
 
 // @fnv 0x00d6ada0
+// src: EXE 0x00d6ada0
 // pdb: hkpBroadphaseViewer::`scalar deleting destructor' | hkpBroadphaseViewer.obj | retail, vtable slot, high
-FUN_00d6ada0::FUN_00d6ada0()
+hkBaseObject::hkBaseObject()
 {}
-}  // namespace fnv_00d6ada0
+}  // namespace fnv_ScalarDeletingDestructor_00d6ada0

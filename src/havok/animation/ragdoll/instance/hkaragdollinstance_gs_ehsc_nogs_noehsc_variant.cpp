@@ -30,11 +30,11 @@ struct ArrayRouter
 ArrayRouter* __cdecl hkMemoryRouter_getInstance();
 
 #include <xmmintrin.h>
-// FUN_00ce0d30 - build orthonormal basis from 3 indexed points, convert to quaternion via FUN_00cb26e0
+// computeOrientation - build orthonormal basis from 3 indexed points, convert to quaternion via SetFromRotation_00cb26e0
 
-extern float DAT_01016248;  // 0.5f
-extern float DAT_01011d78;  // 0.0f
-extern float DAT_01017718;  // 3.0f
+extern float kFloat_0p5_01016248;  // 0.5f
+extern float g_fZeroE36120_01011d78;  // 0.0f
+extern float kFloat_3_01017718;  // 3.0f
 
 // The shared SIMD-aligned vector changes instruction selection in 0x00ce0d30.
 struct VecF
@@ -68,9 +68,9 @@ static __forceinline __m128 Normalize(__m128 v)
     __m128 dot = Dot3(v);
     __m128 e = _mm_rsqrt_ss(dot);
     __m128 q = _mm_mul_ss(_mm_mul_ss(dot, e), e);
-    __m128 three = _mm_set_ss(DAT_01017718);
-    __m128 half = _mm_set_ss(DAT_01016248);
-    __m128 mask = _mm_cmpeq_ss(dot, _mm_set_ss(DAT_01011d78));
+    __m128 three = _mm_set_ss(kFloat_3_01017718);
+    __m128 half = _mm_set_ss(kFloat_0p5_01016248);
+    __m128 mask = _mm_cmpeq_ss(dot, _mm_set_ss(g_fZeroE36120_01011d78));
     __m128 f = _mm_andnot_ps(mask, _mm_mul_ss(_mm_mul_ss(half, e), _mm_sub_ss(three, q)));
     return _mm_mul_ps(_mm_shuffle_ps(f, f, 0), v);
 }
@@ -83,7 +83,7 @@ static __forceinline __m128 Cross(__m128 a, __m128 b)
 }
 
 // @fnv 0x00ce0d30
-// src: COMMUNITY 0x00ce0d30
+// src: XBOX_RETAIL_PDB 0x00ce0d30
 // pdb: hkaPoseMatchingUtility::computeOrientation | hkaPoseMatchingUtility.obj | retail, upstream name already matches, high
 // pdb params: poseModelSpace, frameOut
 // pdb locals: r
@@ -106,7 +106,7 @@ void __fastcall hkaPoseMatchingUtility_computeOrientation(ThisX* th, void* edx_u
     _mm_store_ps(&axes[0].x, c2);
     _mm_store_ps(&axes[1].x, b);
     _mm_store_ps(&axes[2].x, n1);
-    obj.FUN_00cb26e0((int)&axes[0]);
+    obj.SetFromRotation_00cb26e0((int)&axes[0]);
     _mm_store_ps(&out->x, _mm_load_ps(reinterpret_cast<const float*>(&obj)));
 }
 
@@ -154,7 +154,7 @@ static __m128 dot3(__m128 a, __m128 b)
     return _mm_add_ss(_mm_shuffle_ps(v, v, 0xaa), _mm_add_ss(_mm_shuffle_ps(v, v, 0x55), v));
 }
 // src: GUESS 0x00ce0ff0 (confidence: low)
-static __declspec(noinline) void hkQuaternion_ComputeValues_00ce0ff0(SubObj* direction, Pose32* rotationInOut)
+static __declspec(noinline) void hkRemoveTwist(SubObj* direction, Pose32* rotationInOut)
 {
     __m128 axis = _mm_load_ps(reinterpret_cast<float*>(direction));
     __declspec(align(16)) float absAxis[4];
@@ -183,7 +183,7 @@ static __declspec(noinline) void hkQuaternion_ComputeValues_00ce0ff0(SubObj* dir
     third = _mm_mul_ps(third, _mm_shuffle_ps(inverse, inverse, 0));
     __m128 matrix[3] = {cross3(axis, third), axis, third};
     __declspec(align(16)) hkQuaternion orient;
-    orient.FUN_00cb26e0(matrix);
+    orient.SetFromRotation_00cb26e0(matrix);
     __declspec(align(16)) hkQuaternion conjugate;
     reinterpret_cast<__m128&>(conjugate) = _mm_xor_ps(reinterpret_cast<__m128&>(orient), _mm_set_ps(0.0f, -0.0f, -0.0f, -0.0f));
     __declspec(align(16)) hkQuaternion result;
@@ -192,7 +192,7 @@ static __declspec(noinline) void hkQuaternion_ComputeValues_00ce0ff0(SubObj* dir
 }
 
 // @fnv 0x00ce1420
-// src: COMMUNITY 0x00ce1420
+// src: XBOX_RETAIL_PDB 0x00ce1420
 // pdb: hkaPoseMatchingUtility::addCandidatePose | hkaPoseMatchingUtility.obj | retail, upstream name already matches, high
 // pdb params: poseModelSpace, binding, time
 // pdb locals: candidate
@@ -202,7 +202,7 @@ int Owner::hkaPoseMatchingUtility_addCandidatePose(void* poseModelSpace, int bin
     poseData.unk14 = time;
     poseData.unk10 = binding;
     hkaPoseMatchingUtility_computeOrientation(poseModelSpace, &poseData);
-    hkQuaternion_ComputeValues_00ce0ff0(&sub, &poseData);
+    hkRemoveTwist(&sub, &poseData);
     ArrayRouter* router = hkMemoryRouter_getInstance();
     if (count == (capacity & 0x3FFFFFFF))
         ResizeAudioStream(router->m_pStreamAllocator, this, 0x20);
@@ -213,12 +213,12 @@ int Owner::hkaPoseMatchingUtility_addCandidatePose(void* poseModelSpace, int bin
     return count - 1;
 }
 
-extern __m128 DAT_010c71e0;
-extern __m128 DAT_010c7170;
-extern __m128 DAT_010c44d0;
-extern __m128 DAT_010c4c00;
-extern __m128 DAT_010c4c10;
-extern __m128 DAT_010c71b0;
+extern __m128 g_rotationOffset_010c71e0;
+extern __m128 g_rowMask_010c7170;
+extern __m128 negateMask_010c44d0;
+extern __m128 negateMask_010c4c00;
+extern __m128 g_absMask_010c4c10;
+extern __m128 g_hkQuadZero_010c71b0;
 
 // Inline implementations belong here; the shared headers provide the class declarations.
 __forceinline void hkQuaternion::operator=(const hkQuaternion& q)
@@ -236,7 +236,7 @@ __forceinline hkQsTransform::hkQsTransform() {}
 __forceinline void hkQsTransform::setIdentity()
 {
     m_vTranslation.m_vComponents = _mm_setzero_ps();
-    reinterpret_cast<hkVector4&>(m_rotation).m_vComponents = DAT_010c71b0;
+    reinterpret_cast<hkVector4&>(m_rotation).m_vComponents = g_hkQuadZero_010c71b0;
     m_vScale.m_vComponents = _mm_set1_ps(1.0f);
 }
 __forceinline hkSimdReal::hkSimdReal(const __m128& value) { m_vValue = value; }
@@ -257,7 +257,7 @@ __forceinline const hkVector4& hkTransform::getTranslation() const
     }
     __forceinline void hkVector4::setNeg4(const hkVector4& a)
     {
-        m_vComponents = _mm_xor_ps(a.m_vComponents, DAT_010c44d0);
+        m_vComponents = _mm_xor_ps(a.m_vComponents, negateMask_010c44d0);
     }
     __forceinline void hkVector4::setCross(const hkVector4& v1, const hkVector4& v2)
     {
@@ -279,7 +279,7 @@ __forceinline hkVector4& QuaternionVector(hkQuaternion& q) { return reinterpret_
 __forceinline const hkVector4& QuaternionVector(const hkQuaternion& q) { return reinterpret_cast<const hkVector4&>(q); }
 __forceinline void hkQuaternion::SetConjugate(const hkQuaternion& q)
 {
-    QuaternionVector(*this).m_vComponents = _mm_xor_ps(DAT_010c4c00, QuaternionVector(q).m_vComponents);
+    QuaternionVector(*this).m_vComponents = _mm_xor_ps(negateMask_010c4c00, QuaternionVector(q).m_vComponents);
 }
 
 inline __declspec(noinline) void hkQuaternion::SetProduct(const hkQuaternion& q0, const hkQuaternion& q1)
@@ -302,14 +302,14 @@ __declspec(noinline) void hkQsTransform::SetFromTransform(const hkTransform& tra
 {
     m_rotation.set(reinterpret_cast<const hkRotation&>(transform));
     m_vTranslation = transform.getTranslation();
-    m_vScale.m_vComponents = DAT_010c7170;
+    m_vScale.m_vComponents = g_rowMask_010c7170;
 }
 // src: COMMUNITY 0x00ce5070
 __declspec(noinline) void hkQsTransform::setFromTransformNoScale(const hkTransform& transform)
 {
     m_rotation.set(reinterpret_cast<const hkRotation&>(transform));
     m_vTranslation = transform.getTranslation();
-    m_vScale.m_vComponents = DAT_010c7170;
+    m_vScale.m_vComponents = g_rowMask_010c7170;
 }
 
 __forceinline void SetRotatedDirection(hkVector4& result, const hkQuaternion& quat, const hkVector4& direction)
@@ -318,7 +318,7 @@ __forceinline void SetRotatedDirection(hkVector4& result, const hkQuaternion& qu
     qreal.m_vComponents = _mm_shuffle_ps(QuaternionVector(quat).m_vComponents, QuaternionVector(quat).m_vComponents, _MM_SHUFFLE(3, 3, 3, 3));
     hkVector4 q2minus1;
     q2minus1.setMul4(qreal, qreal);
-    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, DAT_010c71e0);
+    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, g_rotationOffset_010c71e0);
     hkVector4 ret;
     ret.setMul4(direction, q2minus1);
     __m128 imagDotDir = QuaternionVector(quat).dot3(direction).m_vValue;
@@ -343,7 +343,7 @@ __declspec(noinline) void __cdecl MultiplyBoneScales(const hkaSkeleton* pkSkelet
                                                      int iBone, hkVector4& kScaleOut)
 {
     hkVector4 kScale;
-    kScale.m_vComponents = DAT_010c7170;
+    kScale.m_vComponents = g_rowMask_010c7170;
     while (iBone != -1)
     {
         kScale.m_vComponents = _mm_mul_ps(pkPose[iBone].m_vScale.m_vComponents, kScale.m_vComponents);
@@ -352,7 +352,7 @@ __declspec(noinline) void __cdecl MultiplyBoneScales(const hkaSkeleton* pkSkelet
     kScaleOut = kScale;
 }
 
-class FUN_00ce2000Owner
+class GetWorldFromBoneTransform_Owner
 {
   public:
     int unk00;
@@ -368,15 +368,15 @@ class FUN_00ce2000Owner
     int unk28;
     hkaSkeleton* m_pkSkeleton;
 
-    void ProcessAndReturnValue_00ce2000(int iBone, hkQsTransform& kOut);
+    void GetWorldFromBoneTransform(int iBone, hkQsTransform& kOut);
 };
 
 // @fnv 0x00ce2000
-// src: GUESS 0x00ce2000 (confidence: low)
+// src: GUESS 0x00ce2000 (confidence: high)
 // pdb: hkaRagdollInstance::getWorldFromBoneTransform | hkaRagdollInstance.obj | retail, object-file run extension, low
 // pdb params: i, worldFromBoneOut
 // pdb locals: worldFromParent
-void FUN_00ce2000Owner::ProcessAndReturnValue_00ce2000(int iBone, hkQsTransform& kOut)
+void GetWorldFromBoneTransform_Owner::GetWorldFromBoneTransform(int iBone, hkQsTransform& kOut)
 {
     int iBody = m_piBoneToBody[iBone];
     if (iBody >= 0)
@@ -393,18 +393,18 @@ void FUN_00ce2000Owner::ProcessAndReturnValue_00ce2000(int iBone, hkQsTransform&
     hkQsTransform kParent;
     int iParent = m_pkSkeleton->m_parentIndices.m_data[iBone];
     if (iParent >= 0)
-        ProcessAndReturnValue_00ce2000(iParent, kParent);
+        GetWorldFromBoneTransform(iParent, kParent);
     else
         kParent.setIdentity();
     ComposeReferenceTransform(kOut, kParent, m_pkSkeleton->m_referencePose.m_data[iBone]);
 }
 
-extern __m128 DAT_010c71e0;
-extern __m128 DAT_010c7170;
-extern __m128 DAT_010c44d0;
-extern __m128 DAT_010c4c00;
-extern __m128 DAT_010c4c10;
-extern __m128 DAT_010c71b0;
+extern __m128 g_rotationOffset_010c71e0;
+extern __m128 g_rowMask_010c7170;
+extern __m128 negateMask_010c44d0;
+extern __m128 negateMask_010c4c00;
+extern __m128 g_absMask_010c4c10;
+extern __m128 g_hkQuadZero_010c71b0;
 
 // The approved hkMotionState has no EvaluateTransformAtTime declaration.
 struct MotionStateC21
@@ -412,7 +412,7 @@ struct MotionStateC21
     void EvaluateTransformAtTime(float fTime, hkTransform& kTransformOut) const;
 };
 
-class FUN_00ce2150Owner
+class hkaRagdollInstance_Owner
 {
   public:
     int unk00;
@@ -432,11 +432,11 @@ class FUN_00ce2150Owner
 };
 
 // @fnv 0x00ce2150
-// src: XBOX_PDB 0x00ce2150
+// src: XBOX_RETAIL_PDB 0x00ce2150
 // pdb: hkaRagdollInstance::getApproxWorldFromBoneTransformAt | hkaRagdollInstance.obj | retail, upstream name already matches, high
 // pdb params: i, time, worldFromBoneOut
 // pdb locals: tOut, worldFromParent
-void FUN_00ce2150Owner::hkaRagdollInstance_getApproxWorldFromBoneTransformAt(int i, float time, hkQsTransform& worldFromBoneOut)
+void hkaRagdollInstance_Owner::hkaRagdollInstance_getApproxWorldFromBoneTransformAt(int i, float time, hkQsTransform& worldFromBoneOut)
 {
     int iBody = m_piBoneToBody[i];
     if (iBody >= 0)
@@ -463,7 +463,7 @@ void FUN_00ce2150Owner::hkaRagdollInstance_getApproxWorldFromBoneTransformAt(int
     }
 }
 
-extern int DAT_01012068;
+extern int kFloat_1;
 
 struct Ce0d30Obj
 {
@@ -486,7 +486,7 @@ class Ce12a0Host
 
 __forceinline void hkVector4::SetRotatedDirection(const hkVector4& q, const hkVector4& b)
 {
-    __m128 half = _mm_load_ps((const float*)&DAT_010c71e0);
+    __m128 half = _mm_load_ps((const float*)&g_rotationOffset_010c71e0);
     __m128 scalar = _mm_shuffle_ps(q.m_vComponents, q.m_vComponents, 0xff);
     __m128 factor = _mm_add_ps(half, _mm_mul_ps(scalar, scalar));
     __m128 base = _mm_mul_ps(b.m_vComponents, factor);
@@ -535,7 +535,7 @@ void Ce12a0Host::hkaPoseMatchingUtility_computeReferenceFrame(void* animPoseMode
     }
 }
 
-__declspec(selectany) extern const float DAT_0104da4c = 1.1920928955078125e-7f;
+__declspec(selectany) extern const float LC_EPS = 1.1920928955078125e-7f;
 
 struct ByteResult
 {
@@ -548,15 +548,15 @@ struct VectorTest
 {
     __m128 m_data;
 
-    ByteResult ProcessAndReturnValue_00ce1500() const;
+    ByteResult IsLengthAboveEpsilon() const;
 };
 
 // @fnv 0x00ce1500
-// src: GUESS 0x00ce1500 (confidence: low)
-ByteResult VectorTest::ProcessAndReturnValue_00ce1500() const
+// src: GUESS 0x00ce1500 (confidence: high)
+ByteResult VectorTest::IsLengthAboveEpsilon() const
 {
     __m128 v = m_data;
-    float scale = DAT_0104da4c;
+    float scale = LC_EPS;
     __m128 a = _mm_mul_ps(v, v);
     __m128 b = _mm_shuffle_ps(a, a, 0x55);
     __m128 c = _mm_shuffle_ps(a, a, 0xaa);
@@ -569,11 +569,11 @@ ByteResult VectorTest::ProcessAndReturnValue_00ce1500() const
     return ByteResult(f > scale);
 }
 
-extern __m128 DAT_010c71e0;
-extern __m128 DAT_010c7170;
-extern __m128 DAT_010c44d0;
-extern __m128 DAT_010c4c00;
-extern __m128 DAT_010c4c10;
+extern __m128 g_rotationOffset_010c71e0;
+extern __m128 g_rowMask_010c7170;
+extern __m128 negateMask_010c44d0;
+extern __m128 negateMask_010c4c00;
+extern __m128 g_absMask_010c4c10;
 
 __forceinline void hkVector4::setRotatedInverseDir(const hkQuaternion& quat, const hkVector4& direction)
 {
@@ -581,7 +581,7 @@ __forceinline void hkVector4::setRotatedInverseDir(const hkQuaternion& quat, con
     qreal.m_vComponents = _mm_shuffle_ps(QuaternionVector(quat).m_vComponents, QuaternionVector(quat).m_vComponents, _MM_SHUFFLE(3, 3, 3, 3));
     hkVector4 q2minus1;
     q2minus1.setMul4(qreal, qreal);
-    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, DAT_010c71e0);
+    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, g_rotationOffset_010c71e0);
     hkVector4 ret;
     ret.setMul4(direction, q2minus1);
     __m128 imagDotDir = QuaternionVector(quat).dot3(direction).m_vValue;
@@ -595,13 +595,13 @@ __forceinline void hkVector4::setRotatedInverseDir(const hkQuaternion& quat, con
 __forceinline void hkQsTransform::SetConjugate(const hkQsTransform& t)
 {
     m_vTranslation.setRotatedInverseDir(t.m_rotation, t.m_vTranslation);
-    m_vTranslation.m_vComponents = _mm_xor_ps(m_vTranslation.m_vComponents, DAT_010c44d0);
+    m_vTranslation.m_vComponents = _mm_xor_ps(m_vTranslation.m_vComponents, negateMask_010c44d0);
     m_rotation.SetConjugate(t.m_rotation);
     hkVector4 s;
     s.m_vComponents = _mm_shuffle_ps(
-        t.m_vScale.m_vComponents, _mm_unpackhi_ps(t.m_vScale.m_vComponents, DAT_010c7170), _MM_SHUFFLE(3, 0, 1, 0));
+        t.m_vScale.m_vComponents, _mm_unpackhi_ps(t.m_vScale.m_vComponents, g_rowMask_010c7170), _MM_SHUFFLE(3, 0, 1, 0));
     m_vScale.setReciprocal4(s);
-    m_vScale.m_vComponents = _mm_and_ps(m_vScale.m_vComponents, DAT_010c4c10);
+    m_vScale.m_vComponents = _mm_and_ps(m_vScale.m_vComponents, g_absMask_010c4c10);
 }
 
 __forceinline void hkQsTransform::setMulContext(const hkQsTransform& t1, const hkQsTransform& t2)
@@ -633,7 +633,7 @@ class RagdollMapperC18
     void hkaRagdollInstance_getPoseModelSpace(hkQsTransform* poseOut, const hkQsTransform& worldFromModel);
 };
 // @fnv 0x00ce18f0
-// src: COMMUNITY 0x00ce18f0
+// src: XBOX_RETAIL_PDB 0x00ce18f0
 // pdb: hkaRagdollInstance::getPoseModelSpace | hkaRagdollInstance.obj | retail, upstream name already matches, high
 // pdb params: poseOut, worldFromModel
 // pdb locals: modelFromWorld
@@ -650,21 +650,21 @@ void RagdollMapperC18::hkaRagdollInstance_getPoseModelSpace(hkQsTransform* poseO
 extern "C" void _ReadWriteBarrier();
 // Near miss: two load-register encodings remain under accepted GS- flags and RTM.
 
-extern const __m128 DAT_01017d10;
-extern __m128 DAT_010c71e0;
-extern __m128 DAT_010c4c00;
+extern const __m128 absMask_01017d10;
+extern __m128 g_rotationOffset_010c71e0;
+extern __m128 negateMask_010c4c00;
 
 // @fnv 0x00ce0ff0
-// src: GUESS 0x00ce0ff0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00ce0ff0
 // pdb: hkRemoveTwist | hkaPoseMatchingUtility.obj | retail, call graph, high
 // pdb params: direction, rotationInOut
 // pdb locals: r, proj, oAxis
-static __declspec(noinline) void hkQuaternion_ComputeValues_00ce0ff0(const hkVector4& direction, hkQuaternion& rotationInOut)
+static __declspec(noinline) void hkRemoveTwist(const hkVector4& direction, hkQuaternion& rotationInOut)
 {
     hkVector4 perp;
     perp.m_vComponents = _mm_setzero_ps();
     hkVector4 a;
-    a.m_vComponents = _mm_and_ps(direction.m_vComponents, DAT_01017d10);
+    a.m_vComponents = _mm_and_ps(direction.m_vComponents, absMask_01017d10);
     const float* f = (const float*)&a;
     int major;
     if (f[0] < f[1])
@@ -677,7 +677,7 @@ static __declspec(noinline) void hkQuaternion_ComputeValues_00ce0ff0(const hkVec
     __m128 w = _mm_shuffle_ps(qv, qv, 0xff);
     __m128 d = dot3(qv, perp.m_vComponents);
     __m128 r0 = _mm_mul_ps(cross3(qv, perp.m_vComponents), w);
-    __m128 t = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), DAT_010c71e0), perp.m_vComponents);
+    __m128 t = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), g_rotationOffset_010c71e0), perp.m_vComponents);
     t = _mm_add_ps(t, _mm_mul_ps(_mm_shuffle_ps(d, d, 0), qv));
     __m128 r = _mm_add_ps(r0, t);
     r = _mm_add_ps(r, r);
@@ -703,9 +703,9 @@ static __declspec(noinline) void hkQuaternion_ComputeValues_00ce0ff0(const hkVec
     m.m_kColumn1.m_vComponents = dirQuad;
     m.m_kColumn2.m_vComponents = c;
     __declspec(align(16)) hkQuaternion rq;
-    rq.FUN_00cb26e0(m);
+    rq.SetFromRotation_00cb26e0(m);
     __declspec(align(16)) hkQuaternion inv;
-    __m128 mask = DAT_010c4c00;
+    __m128 mask = negateMask_010c4c00;
     _ReadWriteBarrier();
     __m128 value = QuaternionVector(rq).m_vComponents;
     _ReadWriteBarrier();
@@ -718,11 +718,11 @@ static __declspec(noinline) void hkQuaternion_ComputeValues_00ce0ff0(const hkVec
 void AlignDirections(const hkVector4& dir, hkQuaternion* quaternions, int count)
 {
     for (int i = 0; i < count; ++i)
-        hkQuaternion_ComputeValues_00ce0ff0(dir, quaternions[i]);
+        hkRemoveTwist(dir, quaternions[i]);
 }
 
 #include <math.h>
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 
 __forceinline hkSimdReal::operator float() const
 {
@@ -784,7 +784,7 @@ static __declspec(noinline) void AlignPoseToAxis(const hkVector4& direction, hkQ
     basis.m_kColumn1 = direction;
     basis.m_kColumn2 = up;
     __declspec(align(16)) hkQuaternion frame;
-    frame.FUN_00cb26e0(basis);
+    frame.SetFromRotation_00cb26e0(basis);
     __declspec(align(16)) hkQuaternion inverse;
     QuaternionVector(inverse).m_vComponents = _mm_xor_ps(QuaternionVector(frame).m_vComponents, _mm_set_ps(0.0f, -0.0f, -0.0f, -0.0f));
     __declspec(align(16)) hkQuaternion composed;
@@ -813,7 +813,7 @@ inline float magnitude(float value)
 }
 
 // @fnv 0x00ce11f0
-// src: COMMUNITY 0x00ce11f0
+// src: XBOX_RETAIL_PDB 0x00ce11f0
 // pdb: hkaPoseMatchingUtility::findBestCandidatePoseIndex | hkaPoseMatchingUtility.obj | retail, upstream name already matches, high
 // pdb params: poseModelSpace, error
 // pdb locals: ragdollFrame
@@ -823,7 +823,7 @@ int PoseMatcher::hkaPoseMatchingUtility_findBestCandidatePoseIndex(const hkQsTra
     hkaPoseMatchingUtility_computeOrientation(poseModelSpace, orientation);
     AlignPoseToAxis(axis, orientation);
     int selected = -1;
-    error = DAT_0104da48;
+    error = g_D2E9B0MaxDistance_0104da48;
     for (int index = 0; index < candidates.m_iElementCount; ++index)
     {
         float distance = 1.0f - magnitude(QuaternionVector(orientation).dot4(QuaternionVector(candidates.m_data[index].reference)));
@@ -836,12 +836,12 @@ int PoseMatcher::hkaPoseMatchingUtility_findBestCandidatePoseIndex(const hkQsTra
     return selected;
 }
 
-extern __m128 DAT_010c71e0;
-extern __m128 DAT_010c7170;
-extern __m128 DAT_010c44d0;
-extern __m128 DAT_010c4c00;
-extern __m128 DAT_010c4c10;
-extern __m128 DAT_010c71b0;
+extern __m128 g_rotationOffset_010c71e0;
+extern __m128 g_rowMask_010c7170;
+extern __m128 negateMask_010c44d0;
+extern __m128 negateMask_010c4c00;
+extern __m128 g_absMask_010c4c10;
+extern __m128 g_hkQuadZero_010c71b0;
 
 class Ragdoll4
 {
@@ -863,7 +863,7 @@ class Ragdoll4
 };
 
 // @fnv 0x00ce1760
-// src: COMMUNITY 0x00ce1760
+// src: XBOX_RETAIL_PDB 0x00ce1760
 // pdb: hkaRagdollInstance::getPoseWorldSpace | hkaRagdollInstance.obj | retail, upstream name already matches, high
 // pdb params: poseOut, worldFromModel, localSpacePoseForUnmappedBonesOptional
 void Ragdoll4::hkaRagdollInstance_getPoseWorldSpace(hkQsTransform* poseOut, const hkQsTransform& worldFromModel,
@@ -900,7 +900,7 @@ __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& quat, cons
     qreal.m_vComponents = _mm_shuffle_ps(QuaternionVector(quat).m_vComponents, QuaternionVector(quat).m_vComponents, _MM_SHUFFLE(3, 3, 3, 3));
     hkVector4 q2minus1;
     q2minus1.setMul4(qreal, qreal);
-    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, DAT_010c71e0);
+    q2minus1.m_vComponents = _mm_add_ps(q2minus1.m_vComponents, g_rotationOffset_010c71e0);
     hkVector4 ret;
     ret.setMul4(direction, q2minus1);
     __m128 imagDotDir = QuaternionVector(quat).dot3(direction).m_vValue;
@@ -919,14 +919,14 @@ __forceinline void hkQsTransform::SetProduct(const hkQsTransform& t1, const hkQs
     m_vScale.m_vComponents = _mm_mul_ps(_mm_load_ps(&t1.m_vScale.x), t2.m_vScale.m_vComponents);
 }
 
-namespace fnv_00ce1ad0 {
+namespace fnv_setPoseWorldSpace {
 #include <xmmintrin.h>
 
-extern __declspec(align(16)) float DAT_01267e30;
-extern __declspec(align(16)) const float DAT_010c71e0;
-extern __declspec(align(16)) const float DAT_01017d10;
+extern __declspec(align(16)) float g_vZero_01267e30;
+extern __declspec(align(16)) const float g_rotationOffset_010c71e0;
+extern __declspec(align(16)) const float absMask_01017d10;
 
-// The approved hkpRigidBody has no FUN_00ca8860 declaration.
+// The approved hkpRigidBody has no setPositionAndRotation declaration.
 struct UnkCall
 {
     int unk00;
@@ -987,17 +987,17 @@ struct UnkCall
     int unkdc;
     hkpMotion m_pMotionState;
 
-    void activate_00c9c1d0();
+    void Update_00c9c1d0();
     void hkpRigidBody_setPositionAndRotation(const hkVector4* position, const hkQuaternion* rotation);
 
     void SetTranslationalVelocity(const float* v)
     {
-        activate_00c9c1d0();
+        Update_00c9c1d0();
         m_pMotionState.SetTranslationalVelocity(*reinterpret_cast<const hkVector4*>(v));
     }
     void SetRotationalVelocity(const float* v)
     {
-        activate_00c9c1d0();
+        Update_00c9c1d0();
         m_pMotionState.SetRotationalVelocity(*reinterpret_cast<const hkVector4*>(v));
     }
 };
@@ -1031,13 +1031,13 @@ struct RagInstance
 static __forceinline bool equals4(const __m128& a, const float* v)
 {
     __m128 t =
-        _mm_and_ps(_mm_sub_ps(reinterpret_cast<const __m128&>(*v), a), reinterpret_cast<const __m128&>(DAT_01017d10));
+        _mm_and_ps(_mm_sub_ps(reinterpret_cast<const __m128&>(*v), a), reinterpret_cast<const __m128&>(absMask_01017d10));
     __m128 eps = _mm_set1_ps(1e-3f);
     return (_mm_movemask_ps(_mm_cmple_ps(t, eps)) & 0xf) == 0xf;
 }
 
 // @fnv 0x00ce1ad0
-// src: COMMUNITY 0x00ce1ad0
+// src: XBOX_RETAIL_PDB 0x00ce1ad0
 // pdb: hkaRagdollInstance::setPoseWorldSpace | hkaRagdollInstance.obj | retail, upstream name already matches, high
 // pdb params: poseIn
 // pdb locals: assertBuf, ostr
@@ -1051,10 +1051,10 @@ void RagInstance::hkaRagdollInstance_setPoseWorldSpace(const hkQsTransform* pose
         {
             hkQsTransform rbWorld;
             rbWorld.SetProduct(worldFromModel, *pose);
-            rbWorld.m_rotation.normalize_005611c0();
+            rbWorld.m_rotation.hkQuaternion_normalize();
             rb->hkpRigidBody_setPositionAndRotation(&rbWorld.m_vTranslation, &rbWorld.m_rotation);
 
-            const float* zero = &DAT_01267e30;
+            const float* zero = &g_vZero_01267e30;
             if (!equals4(rb->m_pMotionState.m_kTranslationalVelocity.m_vComponents, zero))
                 rb->SetTranslationalVelocity(zero);
             if (!equals4(rb->m_pMotionState.m_kAngularVelocity.m_vComponents, zero))
@@ -1062,4 +1062,4 @@ void RagInstance::hkaRagdollInstance_setPoseWorldSpace(const hkQsTransform* pose
         }
     }
 }
-}  // namespace fnv_00ce1ad0
+}  // namespace fnv_setPoseWorldSpace

@@ -8,7 +8,7 @@
 __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* lpPerformanceCount);
 __declspec(dllimport) int __stdcall QueryPerformanceFrequency(__int64* lpFrequency);
 
-extern double DAT_0106b798;
+extern double g_positionWeight;
 
 struct Obj
 {
@@ -22,7 +22,7 @@ struct Obj
 unsigned __int64 g_freq;
 
 // @fnv 0x00dd8e20
-// src: HAVOK_LIB 0x00dd8e20
+// src: XBOX_RETAIL_PDB 0x00dd8e20
 // pdb: hkWindowsSystemClock::getTicksPerSecond | hkSystemClock.obj | retail, upstream name already matches, high
 // pdb locals: qticks2, qticks, x
 unsigned __int64 Obj::hkWindowsSystemClock_getTicksPerSecond()
@@ -30,7 +30,7 @@ unsigned __int64 Obj::hkWindowsSystemClock_getTicksPerSecond()
     if (g_freq != 0)
         return g_freq;
 
-    double best = DAT_0106b798;
+    double best = g_positionWeight;
     int count = 10;
     while (count != 0)
     {

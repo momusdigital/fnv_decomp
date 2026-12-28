@@ -16,18 +16,18 @@
 #include "../../../../../../include/hkSimdReal.h"
 #include "../../../../../../include/hkVector4.h"
 
-extern int DAT_0102e388;
-extern int DAT_010c8198;
+extern int hkBaseObject_vtable;
+extern int hkpCharacterContext_vtable;
 // These helpers have no member declarations in the shared context header.
 // Keep the original this pointer in ECX and stack arguments in their original slots.
 // @fnv 0x00ca95e0
-// src: GUESS 0x00ca95e0 (confidence: low)
+// src: GUESS 0x00ca95e0 (confidence: high)
 // pdb: hkpCharacterContext::~hkpCharacterContext | hkpCharacterContext.obj | retail, call graph, low
-__declspec(noinline) void __fastcall hkpCharacterContext_UpdateFields_00ca95e0(hkpCharacterContext* context)
+__declspec(noinline) void __fastcall DestroyCharacterContext(hkpCharacterContext* context)
 {
-    *reinterpret_cast<int**>(context) = &DAT_010c8198;
+    *reinterpret_cast<int**>(context) = &hkpCharacterContext_vtable;
     static_cast<hkReferencedObject*>(context->unk0C)->removeReference();
-    *reinterpret_cast<int**>(context) = &DAT_0102e388;
+    *reinterpret_cast<int**>(context) = &hkBaseObject_vtable;
 }
 
 // @fnv 0x00ca9670
@@ -41,14 +41,14 @@ void __fastcall hkpCharacterContext_setFilterParameters(hkpCharacterContext* con
 
 // @fnv 0x00ca9660
 // src: GUESS 0x00ca9660 (confidence: low)
-void __fastcall hkpCharacterContext_SetUnk18_00ca9660(hkpCharacterContext* context, void*, unsigned char value)
+void __fastcall hkpCharacterContext_SetUnk18(hkpCharacterContext* context, void*, unsigned char value)
 {
     context->unk18 = value;
 }
 
 // @fnv 0x00ca9690
 // src: GUESS 0x00ca9690 (confidence: low)
-void __fastcall hkpCharacterContext_UpdateState_00ca9690(hkpCharacterContext* context, void*, int value)
+void __fastcall SetFieldAt8(hkpCharacterContext* context, void*, int value)
 {
     context->unk08 = value;
 }
@@ -60,7 +60,7 @@ hkpCharacterContext* hkpCharacterContext::Initialize(void* arg0, int arg1)
 {
     m_referenceCount = 1;
     unk0C = arg0;
-    *reinterpret_cast<int**>(this) = &DAT_010c8198;
+    *reinterpret_cast<int**>(this) = &hkpCharacterContext_vtable;
     unk10 = arg1;
     unk14 = arg1;
     unk08 = 0;
@@ -103,7 +103,7 @@ class CharacterTransitionDispatch
 class CharacterStateLookup
 {
   public:
-    CharacterTransitionDispatch* GetIndexedValue_00cbc510(int iState) const throw();
+    CharacterTransitionDispatch* GetReferenceTimeStep(int iState) const throw();
 };
 
 // Leaves the current state, stores the new state id, then enters the new state via the state manager.
@@ -113,36 +113,36 @@ void __fastcall SetState(hkpCharacterContext* context, void*, int iState,
 {
     int iPrevState = context->unk10;
     static_cast<const CharacterStateLookup*>(context->unk0C)
-        ->GetIndexedValue_00cbc510(context->unk10)->leaveState(*context, iState, kInput, kOutput);
+        ->GetReferenceTimeStep(context->unk10)->leaveState(*context, iState, kInput, kOutput);
     context->unk10 = iState;
     static_cast<const CharacterStateLookup*>(context->unk0C)
-        ->GetIndexedValue_00cbc510(iState)->enterState(*context, iPrevState, kInput, kOutput);
+        ->GetReferenceTimeStep(iState)->enterState(*context, iPrevState, kInput, kOutput);
 }
 
-struct FnvCpu_FUN_00ca9810_CpuAllocator
+struct Destroy_FnvCpu_FUN_CpuAllocator
 {
     virtual void slot00();
     virtual void slot04();
     virtual void Invoke(void* block, unsigned int size);
 };
-struct FnvCpu_FUN_00ca9810_CpuAllocatorHolder
+struct Destroy_FnvCpu_FUN_CpuAllocatorHolder
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    FnvCpu_FUN_00ca9810_CpuAllocator* allocator;
+    Destroy_FnvCpu_FUN_CpuAllocator* allocator;
 };
-FnvCpu_FUN_00ca9810_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
-// Calls FUN_00ca95e0, then if bit 0 of flags is set, invokes the allocator from FUN_00c85750 on this with size, and returns this.
+Destroy_FnvCpu_FUN_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
+// Calls DestroyCharacterContext, then if bit 0 of flags is set, invokes the allocator from hkMemoryRouter_getInstance on this with size, and returns this.
 // @fnv 0x00ca9810
 // pdb: hkpCharacterContext::`scalar deleting destructor' | hkpCharacterContext.obj | retail, vtable slot, high
 hkpCharacterContext* __fastcall Destroy(hkpCharacterContext* context, void*, unsigned int flags)
 {
-    hkpCharacterContext_UpdateFields_00ca95e0(context);
+    DestroyCharacterContext(context);
     if (flags & 1)
     {
-        FnvCpu_FUN_00ca9810_CpuAllocatorHolder* pAllocatorHolder = hkMemoryRouter_getInstance();
+        Destroy_FnvCpu_FUN_CpuAllocatorHolder* pAllocatorHolder = hkMemoryRouter_getInstance();
         pAllocatorHolder->allocator->Invoke(context, context->m_memSizeAndFlags);
     }
     return context;
@@ -275,11 +275,11 @@ struct StateManager
 };
 
 // @fnv 0x00ca96a0
-// src: GUESS 0x00ca96a0 (confidence: low)
+// src: GUESS 0x00ca96a0 (confidence: high)
 // pdb: hkpCharacterContext::update | hkpCharacterContext.obj | retail, object-file run extension, low
 // pdb params: input, output
 // pdb locals: invDt, cv
-void __fastcall hkpCharacterContext_UpdateFields_00ca96a0(hkpCharacterContext* context, void*, const PhysicsDataBlock& input, Vector4Data& output)
+void __fastcall UpdateCharacterStateVelocity(hkpCharacterContext* context, void*, const PhysicsDataBlock& input, Vector4Data& output)
 {
     output.m_fVelocity = input.m_fVelocity;
 

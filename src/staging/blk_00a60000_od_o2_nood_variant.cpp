@@ -8,8 +8,8 @@
 // src/staging/blk_00a60000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
 // (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
 #include "../../include/layout_support.h"
-extern unsigned char DAT_011f4a54;
-extern int DAT_011f4a50;
+extern unsigned char g_bProcessorIdentified;
+extern int g_iProcessorType;
 int __cdecl NiTransformVectorsPentium();
 int __cdecl NiTransformPointsPentium();
 void __cdecl NiProcessorSpecificCode_IdentifyProcessor();

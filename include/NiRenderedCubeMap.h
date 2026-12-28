@@ -9,9 +9,9 @@ class NiRenderedCubeMap : public NiRenderedTexture
     NiRenderedCubeMap() throw();
     virtual ~NiRenderedCubeMap();
 
-    void __thiscall ReleaseReference_00ee82b0();
+    void __thiscall ReleaseReference();
 
-    static NiRenderedCubeMap* Create_00ee8330(unsigned int uiFaceSize, NiRenderer* pkRenderer,
+    static NiRenderedCubeMap* S__IsPowerOf2(unsigned int uiFaceSize, NiRenderer* pkRenderer,
                                          NiTexture::TextureFormatPreferences& kPrefs);
 
     int m_eFace; // src: XBOX_RETAIL_PDB +0x48 (old: unk48)

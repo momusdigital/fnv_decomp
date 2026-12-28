@@ -25,7 +25,7 @@ struct blob8
 {
     char b[8];
 };
-struct FUN_004870f0_shell : public TESFullName
+struct TESFullName_View : public TESFullName
 {
     void CopyFullNameFrom(BaseFormComponent*);
 };
@@ -38,10 +38,11 @@ struct FNStub
 
 // Casts apCopyFC to TESFullName and, if successful, copies its full name into this object's ::BSStringT<char> at offset 4.
 // @fnv 0x004870f0
+// src: XBOX_RETAIL_PDB 0x004870f0
 // pdb: TESFullName::CopyComponent | TESFullName.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pCopy
-void FUN_004870f0_shell::CopyFullNameFrom(BaseFormComponent* apCopyFC)
+void TESFullName_View::CopyFullNameFrom(BaseFormComponent* apCopyFC)
 {
     TESFullName* pCopy = dynamic_cast<TESFullName*>(apCopyFC);
     if (!pCopy)
@@ -51,7 +52,7 @@ void FUN_004870f0_shell::CopyFullNameFrom(BaseFormComponent* apCopyFC)
 
 // Casts apObj to TESFullName and returns its full name, or an empty string if the cast fails.
 // @fnv 0x00482720
-// src: XBOX_PDB 0x00482720
+// src: XBOX_RETAIL_PDB 0x00482720
 // pdb: TESFullName::GetFullName | TESContainer.obj | retail, upstream name already matches, high
 // pdb params: apObj
 // pdb locals: pFullName
@@ -78,6 +79,7 @@ class FullNameShell487 : public TESFullName
 
 // Compares this full name with another TESFullName component: returns true if lengths differ or names differ case-insensitively, false if equal.
 // @fnv 0x00487140
+// src: XBOX_RETAIL_PDB 0x00487140
 // pdb: TESFullName::CompareComponent | TESFullName.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pCompare
@@ -104,6 +106,7 @@ struct TESFullNameSetter : public TESFullName
 
 // Reads the FULL chunk from apFile and sets the name on apName via TESFullNameSetter::SetName.
 // @fnv 0x00487050
+// src: XBOX_DEBUG_PDB 0x00487050
 // pdb: TESFullName::LoadFullNameChunk | TESFullName.obj | debug, call graph, medium
 // pdb params: apFullName, apFile
 // pdb locals: chunk, tmp, pMessage

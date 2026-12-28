@@ -39,14 +39,14 @@ struct CloneDataA : CloneDataBase
     Block5 unk80;
     Block5b unk94;
     Block5 unka8;
-    CloneDataA* FUN_00d4f2a0();
+    CloneDataA* hkpRagdollLimitsData();
     void hkpRagdollLimitsData_setConeLimitStabilization(hkBool flag);
 };
 
 struct CloneDataB : CloneDataBase
 {
     Block5 unk80;
-    CloneDataB* FUN_00d52fc0();
+    CloneDataB* hkpHingeLimitsData();
 };
 
 struct SourceDataHeader
@@ -96,7 +96,7 @@ struct Instance : hkReferencedObject
     void* unk14;
     void* unk18;
     unsigned char unk1c;
-    Instance* FUN_00cf3ea0(void* entityA, void* entityB, CloneDataBase* data, int priority);
+    Instance* hkpConstraintInstance_View(void* entityA, void* entityB, CloneDataBase* data, int priority);
 };
 
 inline void* hkAlloc(int size)
@@ -118,7 +118,7 @@ Instance* __cdecl CloneInstanceFromSource(Instance* apSource)
     {
     case 7: {
         SourceDataA* s = (SourceDataA*)data;
-        CloneDataA* pCloneTyped = ((CloneDataA*)hkAlloc(0xc0))->FUN_00d4f2a0();
+        CloneDataA* pCloneTyped = ((CloneDataA*)hkAlloc(0xc0))->hkpRagdollLimitsData();
         clone = pCloneTyped;
         pCloneTyped->unk20 = s->unk20;
         pCloneTyped->unk30 = s->unk30;
@@ -135,7 +135,7 @@ Instance* __cdecl CloneInstanceFromSource(Instance* apSource)
     }
     case 2: {
         SourceDataB* s = (SourceDataB*)data;
-        CloneDataB* pCloneTyped = ((CloneDataB*)hkAlloc(0xa0))->FUN_00d52fc0();
+        CloneDataB* pCloneTyped = ((CloneDataB*)hkAlloc(0xa0))->hkpHingeLimitsData();
         clone = pCloneTyped;
         pCloneTyped->unk20 = s->unk20;
         pCloneTyped->unk30 = s->unk30;
@@ -161,7 +161,7 @@ Instance* __cdecl CloneInstanceFromSource(Instance* apSource)
     int iPriority = apSource->unk1c;
     void* eb = apSource->unk18;
     void* ea = apSource->unk14;
-    Instance* pInstance = pInstanceMem->FUN_00cf3ea0(ea, eb, clone, iPriority);
+    Instance* pInstance = pInstanceMem->hkpConstraintInstance_View(ea, eb, clone, iPriority);
     clone->removeReference();
     return pInstance;
 }
@@ -175,7 +175,7 @@ class FnvSink
     virtual void Write(int level, unsigned int hash, const char* msg, const char* file, int line) throw();
 };
 
-extern FnvSink* DAT_01268360;
+extern FnvSink* s_instance_01268360;
 
 class MsgWriter
 {
@@ -219,7 +219,7 @@ class FnvHolder
 
 // Reads the inner constraint's kind and copies two __m128 vectors into a1/a2, or logs an unsupported-type error and returns 1.
 // @fnv 0x00e5ad40
-// src: XBOX_PDB 0x00e5ad40
+// src: XBOX_RETAIL_PDB 0x00e5ad40
 // pdb: hkpConstraintUtils::getConstraintPivots | hkpConstraintUtils.obj | retail, upstream name already matches, high
 // pdb params: constraint, pivotInAOut, pivotInBOut
 // pdb locals: assertBuf, ostr
@@ -252,32 +252,32 @@ int hkpConstraintUtils_getConstraintPivots(FnvHolder* pHolder, LocalM128* pivotI
     char* buf = (char*)bufStorage;
     writer.Init(buf, 0x200);
     writer.Append("Unsupported type of constraint in prepareSystemForRagdoll()");
-    DAT_01268360->Write(1, 0xabbabf3b, buf, ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 0xe2);
+    s_instance_01268360->Write(1, 0xabbabf3b, buf, ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 0xe2);
     writer.Finish();
     return 1;
 }
 
-namespace fnv_00e5ae60 {
-struct S_00e5ae60_Stream
+namespace fnv_getConstraintMotors {
+struct hkpConstraintUtils_Stream
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00e5ae60_Stream(char* buf, int bufSize) throw();
-    S_00e5ae60_Stream& ProcessAndReturnValue_00cc01c0(const char* s) throw();
-    ~S_00e5ae60_Stream() throw();
+    hkpConstraintUtils_Stream(char* buf, int bufSize) throw();
+    hkpConstraintUtils_Stream& Append(const char* s) throw();
+    ~hkpConstraintUtils_Stream() throw();
 };
 
-struct S_00e5ae60_Err
+struct hkpConstraintUtils_Err
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual int FUN_message(int type, int id, const char* text, const char* file, int line) throw();
 };
-extern S_00e5ae60_Err* DAT_01268360;
+extern hkpConstraintUtils_Err* s_instance_01268360;
 
-struct S_00e5ae60_Constraint
+struct hkpConstraintUtils_Constraint
 {
     virtual void v0();
     virtual void v1();
@@ -343,7 +343,7 @@ struct S_00e5ae60_Constraint
 // pdb: hkpConstraintUtils::getConstraintMotors | hkpConstraintUtils.obj | retail, string-set bridge, high
 // pdb params: constraintData, motor0, motor1, motor2
 // pdb locals: assertBuf, ostr
-int __cdecl hkpConstraintUtils_getConstraintMotors(S_00e5ae60_Constraint* constraintData, int* motor0, int* motor1,
+int __cdecl hkpConstraintUtils_getConstraintMotors(hkpConstraintUtils_Constraint* constraintData, int* motor0, int* motor1,
                                      int* motor2) throw()
 {
     switch (constraintData->GetType())
@@ -364,12 +364,12 @@ int __cdecl hkpConstraintUtils_getConstraintMotors(S_00e5ae60_Constraint* constr
         *motor0 = 0;
         {
             unsigned int buf[128];  // 512-byte text buffer (int array avoids a GS cookie)
-            S_00e5ae60_Stream s((char*)buf, 0x200);
-            s.ProcessAndReturnValue_00cc01c0("This type of constraint does not have motors");
-            DAT_01268360->FUN_message(1, 0xabbae233, (const char*)buf,
+            hkpConstraintUtils_Stream s((char*)buf, 0x200);
+            s.Append("This type of constraint does not have motors");
+            s_instance_01268360->FUN_message(1, 0xabbae233, (const char*)buf,
                                       ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 0x104);
         }
         return 1;
     }
 }
-}  // namespace fnv_00e5ae60
+}  // namespace fnv_getConstraintMotors

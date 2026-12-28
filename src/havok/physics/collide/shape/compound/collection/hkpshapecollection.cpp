@@ -30,17 +30,17 @@ int hkpShapeCollection_L::hkpShapeCollection_getContainer()
     return 0;
 }
 
-extern char const* const DAT_01268910;
+extern char const* const hkpShapeClass;
 void __cdecl hkReferencedObject_calcContentStatistics(char const* const* collector, char const* const* cls);
 // @fnv 0x00d213e0
-// src: XBOX_PDB 0x00d213e0
+// src: XBOX_RETAIL_PDB 0x00d213e0
 void __cdecl hkpShapeCollection_calcContentStatistics(char const* const* first, char const* const* ignored)
 {
-    hkReferencedObject_calcContentStatistics(first, &DAT_01268910);
+    hkReferencedObject_calcContentStatistics(first, &hkpShapeClass);
 }
 
 // @fnv 0x00d213f0
-// src: COMMUNITY 0x00d213f0
+// src: XBOX_DEBUG_PDB 0x00d213f0
 // pdb: hkpShapeCollection::setWeldingInfo | hkpShapeCollection.obj | debug, vtable slot, medium
 // pdb params: key, weldingInfo
 // pdb locals: assertBuf, ostr
@@ -48,7 +48,7 @@ void __stdcall nullsub_53(int, int)
 {}
 
 // @fnv 0x00d21400
-// src: COMMUNITY 0x00d21400
+// src: XBOX_DEBUG_PDB 0x00d21400
 // pdb: hkpShapeCollection::initWeldingInfo | hkpShapeCollection.obj | debug, vtable slot, medium
 // pdb params: weldingType
 // pdb locals: assertBuf, ostr
@@ -69,8 +69,8 @@ struct MemorySystem
     unsigned int field0c;
     Allocator* allocator;
 };
-extern char DAT_010c6fb0;
-extern char DAT_0102e388;
+extern char hkpShapeContainerD5E0_vtable;
+extern char hkBaseObject_vtable;
 struct Holder
 {
     void* vtable;
@@ -87,8 +87,8 @@ struct Holder
 // pdb: hkpShapeCollection::`scalar deleting destructor' | hkpShapeCollection.obj | retail, vtable slot, high
 Holder* __thiscall Holder::Destroy(unsigned char flags)
 {
-    shapeVtable = &DAT_010c6fb0;
-    vtable = &DAT_0102e388;
+    shapeVtable = &hkpShapeContainerD5E0_vtable;
+    vtable = &hkBaseObject_vtable;
     if ((flags & 1) != 0)
     {
         MemorySystem* memory = hkMemoryRouter_getInstance();
@@ -100,7 +100,7 @@ Holder* __thiscall Holder::Destroy(unsigned char flags)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern "C" unsigned long DAT_0126835c;
+extern "C" unsigned long g_pMonitorStream_0126835c;
 
 struct hkBoolRet
 {
@@ -111,7 +111,7 @@ struct hkBoolRet
     {}
 };
 
-class FUN_00d21450_Class : public hkpShapeCollection
+class castRayImpl_Class : public hkpShapeCollection
 {
   public:
     hkBoolRet hkpShapeCollection_castRayImpl(const ShapeRayCastQuery& input, ShapeRayCastOutput& results) const;
@@ -147,14 +147,14 @@ struct ShapeRayCastOutput
 
 // Casts a ray against each filtered child and stores the last hit shape key in output.m_uiShapeKeys.
 // @fnv 0x00d21450
-// src: HAVOK_LIB 0x00d21450
+// src: XBOX_RETAIL_PDB 0x00d21450
 // pdb: hkpShapeCollection::castRayImpl | hkpShapeCollection.obj | retail, upstream name already matches, high
 // pdb params: input, results
 // pdb locals: shapeBuffer
-hkBoolRet FUN_00d21450_Class::hkpShapeCollection_castRayImpl(const ShapeRayCastQuery& input, ShapeRayCastOutput& results) const
+hkBoolRet castRayImpl_Class::hkpShapeCollection_castRayImpl(const ShapeRayCastQuery& input, ShapeRayCastOutput& results) const
 {
     volatile unsigned int time;
-    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* current = stream->m_end.m_storage;
     if (current < stream->m_capacityMinus16.val())
     {
@@ -204,7 +204,7 @@ hkBoolRet FUN_00d21450_Class::hkpShapeCollection_castRayImpl(const ShapeRayCastQ
     {
         results.m_uiShapeKeys[results.m_uiShapeKeyIndex] = uiHitKey;
     }
-    hkMonitorStream* streamEnd = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* streamEnd = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* currentEnd = streamEnd->m_end.m_storage;
     if (currentEnd < streamEnd->m_capacityMinus16.val())
     {
@@ -218,12 +218,12 @@ hkBoolRet FUN_00d21450_Class::hkpShapeCollection_castRayImpl(const ShapeRayCastQ
     return hkBoolRet(uiHitKey != 0xffffffff);
 }
 
-namespace fnv_00d217d0 {
+namespace fnv_castRayWithCollectorImpl {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwIndex);
 
-extern "C" unsigned int DAT_0126835c;
-extern "C" char str_010ce1f8[];
-extern "C" char str_010c41f8[];
+extern "C" unsigned int g_pMonitorStream_0126835c;
+extern "C" char str_TtrcShpCollect[];
+extern "C" char g_CFFCF0TimerEnd_010c41f8_2[];
 
 class Arg0_L;
 class Arg1_L;
@@ -295,19 +295,19 @@ class Owner_L : public hkpShapeCollection
 };
 
 // @fnv 0x00d217d0
-// src: HAVOK_LIB 0x00d217d0
+// src: XBOX_RETAIL_PDB 0x00d217d0
 // pdb: hkpShapeCollection::castRayWithCollectorImpl | hkpShapeCollection.obj | retail, upstream name already matches, high
 // pdb params: input, cdBody, collector
 // pdb locals: shapeBuffer, assertBuf, ostr, childBody
 void Owner_L::hkpShapeCollection_castRayWithCollectorImpl(Arg0_L* input, Arg1_L* cdBody, Arg2_L* collector)
 {
     volatile unsigned int uiTimestamp;
-    hkMonitorStream* pProfSlot = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pProfSlot = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     hkMonitorStream::TimerCommand* pProfRec =
         reinterpret_cast<hkMonitorStream::TimerCommand*>(pProfSlot->m_end.val());
     if (reinterpret_cast<char*>(pProfRec) < pProfSlot->m_capacityMinus16.val())
     {
-        pProfRec->m_commandAndMonitor = str_010ce1f8;
+        pProfRec->m_commandAndMonitor = str_TtrcShpCollect;
         _ReadWriteBarrier();
         uiTimestamp = (unsigned int)__rdtsc();
         pProfRec->m_time0 = uiTimestamp;
@@ -351,28 +351,28 @@ void Owner_L::hkpShapeCollection_castRayWithCollectorImpl(Arg0_L* input, Arg1_L*
             } while (key != -1);
         }
     }
-    pProfSlot = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    pProfSlot = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     pProfRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pProfSlot->m_end.val());
     if (reinterpret_cast<char*>(pProfRec) < pProfSlot->m_capacityMinus16.val())
     {
-        pProfRec->m_commandAndMonitor = str_010c41f8;
+        pProfRec->m_commandAndMonitor = g_CFFCF0TimerEnd_010c41f8_2;
         _ReadWriteBarrier();
         uiTimestamp = (unsigned int)__rdtsc();
         pProfRec->m_time0 = uiTimestamp;
         pProfSlot->m_end.m_storage = reinterpret_cast<char*>(pProfRec + 1);
     }
 }
-}  // namespace fnv_00d217d0
+}  // namespace fnv_castRayWithCollectorImpl
 
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern float DAT_0104e148;
-extern const char str_010ce228[];
-extern const char str_010c41f8[];
+extern float emptyMaximum_0104e148;
+extern const char str_TthkpShapeCollection[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 
-__forceinline void S00d216e0_timer(const char* name)
+__forceinline void getMaximumProjection_timer(const char* name)
 {
-    hkMonitorStream& kCtx = *(hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream& kCtx = *(hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (kCtx.m_end.val() < kCtx.m_capacityMinus16.val())
     {
         hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(kCtx.m_end.val());
@@ -393,6 +393,7 @@ class CollectionProjectionTraversal : public hkpShapeCollection
 
 // Returns the largest child-shape projection, between two timer records.
 // @fnv 0x00d216e0
+// src: XBOX_RETAIL_PDB 0x00d216e0
 // pdb: hkpShapeCollection::getMaximumProjection | hkpShapeCollection.obj | retail, string-set bridge, high
 // pdb params: direction
 // pdb locals: shapeBuffer
@@ -401,12 +402,12 @@ hkReal CollectionProjectionTraversal::getMaximumProjection(const hkVector4& dire
     volatile float maxProj;
     __declspec(align(16)) float buf[125];
 
-    S00d216e0_timer(str_010ce228);
+    getMaximumProjection_timer(str_TthkpShapeCollection);
 
     const hkpShapeContainer* iter =
         reinterpret_cast<const hkpShapeContainer*>(reinterpret_cast<const char*>(this) + sizeof(hkpShape));
 
-    maxProj = DAT_0104e148;
+    maxProj = emptyMaximum_0104e148;
     int idx = iter->GetFirstKey();
 
     while (idx != -1)
@@ -422,7 +423,7 @@ hkReal CollectionProjectionTraversal::getMaximumProjection(const hkVector4& dire
         idx = iter->GetNextShapeKey(idx);
     }
 
-    S00d216e0_timer(str_010c41f8);
+    getMaximumProjection_timer(g_CFFCF0TimerEnd_010c41f8_2);
 
     return maxProj;
 }
@@ -431,7 +432,7 @@ hkReal CollectionProjectionTraversal::getMaximumProjection(const hkVector4& dire
 // bases declare; the second base's vtable gets a thunk that moves `this` back by sizeof(PrimaryBase) = 0x10.
 struct PrimaryBase
 {
-    virtual void FUN_00cf57d0();
+    virtual void hkpShapeContainer_ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0C;
@@ -439,14 +440,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00cf57d0();
+    virtual void hkpShapeContainer_ScalarDeletingDestructor();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00cf57d0
-    virtual void FUN_00cf57d0();
+// src: EXE 0x00cf57d0
+    virtual void hkpShapeContainer_ScalarDeletingDestructor();
 };
 
 Derived::Derived()
@@ -474,17 +476,18 @@ struct WeldingAndType
     }
 };
 
-class FUN_00d21410 : public hkpShape_ctor, public hkpShapeContainer
+class hkpShapeCollection_View : public hkpShape_ctor, public hkpShapeContainer
 {
   public:
     WeldingAndType m_info;
-    FUN_00d21410(int type, char collectionType);
-    ~FUN_00d21410();
+    hkpShapeCollection_View(int type, char collectionType);
+    ~hkpShapeCollection_View();
     virtual int hkpShapeCollection_getContainer();
 };
 
 // Constructs a shape object, initializing the reference count, user data, type, and collection type fields.
 // @fnv 0x00d21410
-FUN_00d21410::FUN_00d21410(int type, char collectionType)
+// src: GUESS 0x00d21410 (confidence: high)
+hkpShapeCollection_View::hkpShapeCollection_View(int type, char collectionType)
     : hkpShape_ctor(type), hkpShapeContainer(), m_info(collectionType)
 {}

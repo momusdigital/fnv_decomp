@@ -29,9 +29,9 @@ typedef unsigned int NiUInt32;
 // Nivid3D pixel shader program.
 struct NiD3DPixelShader;
 void __cdecl NiD3DShaderProgramFactory_RecreatePixelShader(NiD3DPixelShader*);
-struct FUN_00e898d0_shell : NiD3DPixelShader
+struct BuildVertexShader_Class : NiD3DPixelShader
 {
-    void FUN_00e898d0();
+    void BuildVertexShader_00e898d0();
 };
 // ---- stand-ins for identities not defined in this unit ----
 struct FakeShader;
@@ -39,35 +39,35 @@ struct FakeRenderer
 {
     void PurgeShader(FakeShader* shader);
 };
-struct FUN_00e898c0_shell : NiD3DPixelShader
+struct UnloadShader_Class : NiD3DPixelShader
 {
-    void FUN_00e898c0();
+    void UnloadShader_00e898c0();
 };
 
-extern "C" unsigned int DAT_011f5fc4[];
+extern "C" unsigned int g_auiSCAttributeTypes_011f5fc4[];
 
 inline ScriptAttributeTypes::AttributeType NiShaderConstantMapEntry::GetAttributeType() const
 {
-    return static_cast<ScriptAttributeTypes::AttributeType>(DAT_011f5fc4[m_uiFlags & 0xff]);
+    return static_cast<ScriptAttributeTypes::AttributeType>(g_auiSCAttributeTypes_011f5fc4[m_uiFlags & 0xff]);
 }
 
-typedef void(__stdcall* S_00e89a40_Callback)(void* object, void* source, void* destination, unsigned int stride);
+typedef void(__stdcall* SetShaderConstantArray_Callback)(void* object, void* source, void* destination, unsigned int stride);
 
-struct S_00e89a40_Shell : NiD3DPixelShader
+struct NiD3DPixelShader_View : NiD3DPixelShader
 {
     bool NiD3DPixelShader_SetShaderConstantArray(NiShaderConstantMapEntry* pkEntry, void* pvDataSource, unsigned int uiNumEntries, unsigned int uiRegistersPerEntry,
                       const unsigned short* pusReorderArray);
 };
 
 // @fnv 0x00e89a40
-// src: XBOX_PDB 0x00e89a40
+// src: XBOX_RETAIL_PDB 0x00e89a40
 // pdb: NiD3DPixelShader::SetShaderConstantArray | NiD3DPixelShader.obj | retail, upstream name already matches, high
 // pdb params: pkEntry, pvDataSource, uiNumEntries, uiRegistersPerEntry, pusReorderArray
 // pdb locals: uiRegister, i, usNewIndex, bSuccess
-bool __thiscall S_00e89a40_Shell::NiD3DPixelShader_SetShaderConstantArray(NiShaderConstantMapEntry* pkEntry, void* pvDataSource, unsigned int uiNumEntries,
+bool __thiscall NiD3DPixelShader_View::NiD3DPixelShader_SetShaderConstantArray(NiShaderConstantMapEntry* pkEntry, void* pvDataSource, unsigned int uiNumEntries,
                                                unsigned int uiRegistersPerEntry, const unsigned short* pusReorderArray)
 {
-    unsigned int type = DAT_011f5fc4[pkEntry->m_uiFlags & 0xff];
+    unsigned int type = g_auiSCAttributeTypes_011f5fc4[pkEntry->m_uiFlags & 0xff];
 
     if (type != 8 && type != 9)
         return false;
@@ -80,7 +80,7 @@ bool __thiscall S_00e89a40_Shell::NiD3DPixelShader_SetShaderConstantArray(NiShad
         void* object = *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(renderer) + 0x10f8);
         void** vtable = *reinterpret_cast<void***>(object);
 
-        S_00e89a40_Callback callback = reinterpret_cast<S_00e89a40_Callback>(vtable[0x1b4 / sizeof(void*)]);
+        SetShaderConstantArray_Callback callback = reinterpret_cast<SetShaderConstantArray_Callback>(vtable[0x1b4 / sizeof(void*)]);
 
         unsigned int item = static_cast<unsigned int>(pusReorderArray[index]);
         item *= uiRegistersPerEntry;
@@ -95,7 +95,7 @@ bool __thiscall S_00e89a40_Shell::NiD3DPixelShader_SetShaderConstantArray(NiShad
     return true;
 }
 
-namespace fnv_00e899a0 {
+namespace fnv_SetShaderConstant {
 template <int N> struct ShaderDeviceSlots : ShaderDeviceSlots<N - 1>
 {
     virtual void Reserved(ShaderDeviceSlots<N>*);
@@ -136,17 +136,17 @@ struct ShaderConstantRenderState
     }
 };
 
-struct FUN_00e899a0_shell : NiD3DPixelShader
+struct SetShaderConstant_Class : NiD3DPixelShader
 {
     bool NiD3DPixelShader_SetShaderConstant(NiShaderConstantMapEntry* pkEntry, const void* pvDataSource, unsigned int uiRegisterCount);
 };
 
 // @fnv 0x00e899a0
-// src: XBOX_PDB 0x00e899a0
+// src: XBOX_RETAIL_PDB 0x00e899a0
 // pdb: NiD3DPixelShader::SetShaderConstant | NiD3DPixelShader.obj | retail, upstream name already matches, high
 // pdb params: pkEntry, pvDataSource, uiRegisterCount
 // pdb locals: eAttributeType
-bool FUN_00e899a0_shell::NiD3DPixelShader_SetShaderConstant(NiShaderConstantMapEntry* pkEntry, const void* pvDataSource,
+bool SetShaderConstant_Class::NiD3DPixelShader_SetShaderConstant(NiShaderConstantMapEntry* pkEntry, const void* pvDataSource,
                                       unsigned int uiRegisterCount)
 {
     if (!pvDataSource)
@@ -177,4 +177,4 @@ bool FUN_00e899a0_shell::NiD3DPixelShader_SetShaderConstant(NiShaderConstantMapE
             ->SetPixelShaderConstantF(pkEntry->m_uiShaderRegister, static_cast<const float*>(pvDataSource), uiRegisterCount);
     }
 }
-}  // namespace fnv_00e899a0
+}  // namespace fnv_SetShaderConstant

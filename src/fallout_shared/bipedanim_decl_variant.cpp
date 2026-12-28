@@ -1,12 +1,12 @@
 
 // src/fallout_shared/bipedanim_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x004abd30: the skeleton of src/fallout_shared/bipedanim.cpp
-// with declarations corrected to what the original code does (bipedanim_decls.h: BipedAnim += void FUN_004abd30(IO_TASK_PRIORITY priority, NiPointer<QueuedHelmet>& queuedHelmet, QueuedFile* file);). Move the function to its real unit once
+// with declarations corrected to what the original code does (bipedanim_decls.h: BipedAnim += void QueueBipedParts(IO_TASK_PRIORITY priority, NiPointer<QueuedHelmet>& queuedHelmet, QueuedFile* file);). Move the function to its real unit once
 // that unit declares it this way.
 
 #include "bipedanim_decls_decl_bipedanim.h"
 
 // @fnv 0x004abd30
-// src: XBOX_PDB 0x004abd30
+// src: XBOX_RETAIL_PDB 0x004abd30
 // pdb: BipedAnim::QueueBipedParts | BipedAnim.obj | retail, upstream name already matches, high
 // pdb params: aePriority, aspQueuedHelmet, apParent
 // pdb locals: iskinFlags, pnpc, spqueuedHelmet, n, pbipedModel, pmodel, pconstaint
@@ -25,7 +25,7 @@ void BipedAnim::QueueBipedParts(IO_TASK_PRIORITY aePriority, NiPointer<QueuedHel
             if (object[i].m_pModel && object[i].m_pModel != (TESModel*)-1)
             {
                 modelFlags |= object[i].m_pModel->TESModel_GetSkinFlags();
-                if (IsSlotHidden((BIPED_OBJECT)i) && *DAT_011c5ef0.Bool() && BSFaceGenManager_GetUseFaceGenHeads() &&
+                if (IsSlotHidden((BIPED_OBJECT)i) && *bLoadHelmetsInBackground.Bool() && BSFaceGenManager_GetUseFaceGenHeads() &&
                     CanLoadHiddenBipedObjects())
                 {
                     RequestModelLoad(aePriority, apParent, pHelmetQueueEntry, (BIPED_OBJECT)i);

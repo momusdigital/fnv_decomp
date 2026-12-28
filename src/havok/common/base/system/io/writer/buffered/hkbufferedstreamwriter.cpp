@@ -13,7 +13,7 @@
 
 // The +0x10 allocator and getter at 0x00c85750 match the shared hkMemoryRouter.
 
-struct FUN_00d27260_standin
+struct write_Class
 {
     void* m_unknown00;
     void* m_unknown04;
@@ -26,13 +26,13 @@ struct FUN_00d27260_standin
     int hkBufferedStreamWriter_write(const void* mem, int memSize);
 };
 
-void _FUN_00cb1260(void* destination, const void* source, unsigned int size);
+void hkString_memCpy(void* destination, const void* source, unsigned int size);
 
 // @fnv 0x00d27260
-// src: HAVOK_LIB 0x00d27260
+// src: XBOX_RETAIL_PDB 0x00d27260
 // pdb: hkBufferedStreamWriter::write | hkBufferedStreamWriter.obj | retail, upstream name already matches, high
 // pdb params: mem, memSize
-int __thiscall FUN_00d27260_standin::hkBufferedStreamWriter_write(const void* mem, int memSize)
+int __thiscall write_Class::hkBufferedStreamWriter_write(const void* mem, int memSize)
 {
     int remaining = memSize;
     const char* bytes = static_cast<const char*>(mem);
@@ -40,7 +40,7 @@ int __thiscall FUN_00d27260_standin::hkBufferedStreamWriter_write(const void* me
 
     while (remaining > available)
     {
-        _FUN_00cb1260(m_buffer + m_vContactPosition, bytes, available);
+        hkString_memCpy(m_buffer + m_vContactPosition, bytes, available);
         m_vContactPosition += available;
 
         int position = m_vContactPosition;
@@ -53,12 +53,12 @@ int __thiscall FUN_00d27260_standin::hkBufferedStreamWriter_write(const void* me
         available = m_kRayEnd - m_vContactPosition;
     }
 
-    _FUN_00cb1260(m_buffer + m_vContactPosition, bytes, remaining);
+    hkString_memCpy(m_buffer + m_vContactPosition, bytes, remaining);
     m_vContactPosition += remaining;
     return memSize;
 }
 
-struct FUN_00d27420_class
+struct calcContentStatistics_Class
 {
     virtual void m0() = 0;
     virtual void m1() = 0;
@@ -67,14 +67,15 @@ struct FUN_00d27420_class
     virtual void m4() = 0;
     virtual void m5(int, const char*, void*, void*, int) = 0;
 
-    void WriteToStream(FUN_00d27420_class*, int);
+    void WriteToStream(calcContentStatistics_Class*, int);
 };
 
 // Writes the Buffer and stream members to the given stream via its virtual methods.
 // @fnv 0x00d27420
+// src: XBOX_RETAIL_PDB 0x00d27420
 // pdb: hkBufferedStreamWriter::calcContentStatistics | hkBufferedStreamWriter.obj | retail, string-set bridge, high
 // pdb params: collector, cls
-void FUN_00d27420_class::WriteToStream(FUN_00d27420_class* collector, int)
+void calcContentStatistics_Class::WriteToStream(calcContentStatistics_Class* collector, int)
 {
     collector->m5(1, "Buffer", *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x0c),
                *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x14), 0);
@@ -86,10 +87,10 @@ void __cdecl hkBufferedStreamWriter_flush();
 hkMemoryRouter* __cdecl _D1A0E0GetMemoryRouter();
 void __cdecl hkMemoryRouter_alignedFree(void*, void*);
 
-extern int DAT_010ce448;
-extern int _DAT_0102e388;
+extern int hkBufferedStreamWriter_vtable;
+extern int hkBaseObject_vtable;
 
-struct FUN_00d27520
+struct hkBufferedStreamWriter_View
 {
     void* m_vtbl;           // +0x00
     int m_04;               // +0x04
@@ -99,14 +100,15 @@ struct FUN_00d27520
     int m_14;               // +0x14
     char m_18;              // +0x18
 
-    ~FUN_00d27520();
+    ~hkBufferedStreamWriter_View();
 };
 
 // @fnv 0x00d27520
+// src: XBOX_RETAIL_PDB 0x00d27520
 // pdb: hkBufferedStreamWriter::~hkBufferedStreamWriter | hkBufferedStreamWriter.obj | retail, call graph (shared callers), medium
-FUN_00d27520::~FUN_00d27520()
+hkBufferedStreamWriter_View::~hkBufferedStreamWriter_View()
 {
-    m_vtbl = &DAT_010ce448;
+    m_vtbl = &hkBufferedStreamWriter_vtable;
     hkBufferedStreamWriter_flush();
     if (m_pWorld)
         m_pWorld->removeReference();
@@ -116,25 +118,25 @@ FUN_00d27520::~FUN_00d27520()
         hkMemoryRouter* router = _D1A0E0GetMemoryRouter();
         hkMemoryRouter_alignedFree(router->m_heap, pData);
     }
-    m_vtbl = &_DAT_0102e388;
+    m_vtbl = &hkBaseObject_vtable;
 }
 
-namespace fnv_00d27570 {
-struct FUN_00d27570Writer
+namespace fnv_DestroyWriter {
+struct hkBufferedStreamWriter_Writer
 {
     void* vftable;
     unsigned short id;
 
-    void FUN_00d27520();
+    void hkBufferedStreamWriter_View();
     void* DestroyWriter(unsigned char deletingFlag);
 };
 
-// Calls FUN_00d27520, then if deletingFlag has bit 0 set, deallocates this through the memory router using id, and returns this.
+// Calls hkBufferedStreamWriter_View, then if deletingFlag has bit 0 set, deallocates this through the memory router using id, and returns this.
 // @fnv 0x00d27570
 // pdb: hkBufferedStreamWriter::`scalar deleting destructor' | hkBufferedStreamWriter.obj | retail, vtable slot, high
-void* FUN_00d27570Writer::DestroyWriter(unsigned char deletingFlag)
+void* hkBufferedStreamWriter_Writer::DestroyWriter(unsigned char deletingFlag)
 {
-    FUN_00d27520();
+    hkBufferedStreamWriter_View();
 
     if (deletingFlag & 1)
     {
@@ -144,15 +146,15 @@ void* FUN_00d27570Writer::DestroyWriter(unsigned char deletingFlag)
 
     return this;
 }
-}  // namespace fnv_00d27570
+}  // namespace fnv_DestroyWriter
 
-extern int DAT_012689e4;
+extern int hkBufferedStreamWriterClass;
 
 // @fnv 0x00d27560
-// src: GUESS 0x00d27560 (confidence: low)
-void* __cdecl Object_GetGlobalObjectAddress_00d27560()
+// src: EXE 0x00d27560
+void* __cdecl ScalarDeletingDestructor()
 {
-    return &DAT_012689e4;
+    return &hkBufferedStreamWriterClass;
 }
 
 struct StreamBufferD27210
@@ -197,7 +199,7 @@ struct StreamWriterFlushView
     virtual void flush();
 };
 
-struct FUN_00d272e0_class
+struct flush_Class
 {
     virtual void vf00()
     {}
@@ -217,11 +219,11 @@ struct FUN_00d272e0_class
 };
 
 // @fnv 0x00d272e0
-// src: HAVOK_LIB 0x00d272e0
+// src: XBOX_RETAIL_PDB 0x00d272e0
 // pdb: hkBufferedStreamWriter::flush | hkBufferedStreamWriter.obj | retail, upstream name already matches, high
-void FUN_00d272e0_class::hkBufferedStreamWriter_flush()
+void flush_Class::hkBufferedStreamWriter_flush()
 {
-    reinterpret_cast<FUN_00d27260_standin*>(this)->FlushToDestination();
+    reinterpret_cast<write_Class*>(this)->FlushToDestination();
 
     if (unk08 != 0)
     {
@@ -253,6 +255,7 @@ class hkObjD273
 };
 
 // @fnv 0x00d27300
+// src: XBOX_RETAIL_PDB 0x00d27300
 // pdb: hkBufferedStreamWriter::isOk | hkBufferedStreamWriter.obj | retail, vtable slot, high
 hkBool hkObjD273::GetBool()
 {
@@ -294,7 +297,7 @@ class hkBufferedStreamD273
 };
 
 // @fnv 0x00d27380
-// src: HAVOK_LIB 0x00d27380
+// src: XBOX_RETAIL_PDB 0x00d27380
 // pdb: hkBufferedStreamWriter::seek | hkBufferedStreamWriter.obj | retail, upstream name already matches, high
 // pdb params: relOffset, whence
 hkResultD273 hkBufferedStreamD273::hkBufferedStreamWriter_seek(int relOffset, int whence)
@@ -334,7 +337,7 @@ hkResultD273 hkBufferedStreamD273::hkBufferedStreamWriter_seek(int relOffset, in
 
 extern "C" void __cdecl hkString_memSet(void* pvDest, int iValue, int iCount) throw();
 
-class FUN_00d274c0 : public hkReferencedObject
+class hkBufferedStreamWriter : public hkReferencedObject
 {
   public:
     int m_offset;
@@ -343,14 +346,15 @@ class FUN_00d274c0 : public hkReferencedObject
     int m_iCapacity;
     char m_overflowed;
 
-    FUN_00d274c0(void* pvMem, int m_uiSizeAndFlags, char bMemoryIsString) throw();
-    virtual ~FUN_00d274c0() throw();
+    hkBufferedStreamWriter(void* pvMem, int m_uiSizeAndFlags, char bMemoryIsString) throw();
+    virtual ~hkBufferedStreamWriter() throw();
 };
 
 // @fnv 0x00d274c0
+// src: XBOX_RETAIL_PDB 0x00d274c0
 // pdb: hkBufferedStreamWriter::hkBufferedStreamWriter | hkBufferedStreamWriter.obj | retail, call graph (shared callers), medium
 // pdb params: mem, memSize, memoryIsString
-FUN_00d274c0::FUN_00d274c0(void* pvMem, int aiSize, char bMemoryIsString) throw()
+hkBufferedStreamWriter::hkBufferedStreamWriter(void* pvMem, int aiSize, char bMemoryIsString) throw()
 {
     m_offset = 0;
     m_buf = (char*)pvMem;
@@ -374,7 +378,7 @@ class StreamWriterSeekSupportView
     virtual hkBool seekTellSupported() const;
 };
 
-class FUN_00d27340_cls
+class seekTellSupported_Class
 {
   public:
     int unk00, unk04;
@@ -385,8 +389,9 @@ class FUN_00d27340_cls
 
 // Returns StreamWriterSeekTellSupported(m_inner) when m_inner is non-null, otherwise true.
 // @fnv 0x00d27340
+// src: XBOX_RETAIL_PDB 0x00d27340
 // pdb: hkBufferedStreamWriter::seekTellSupported | hkBufferedStreamWriter.obj | retail, vtable slot, high
-hkBool FUN_00d27340_cls::IsValid() const
+hkBool seekTellSupported_Class::IsValid() const
 {
     return m_inner ? m_inner->seekTellSupported() : hkBool(true);
 }
@@ -406,7 +411,7 @@ class StreamWriterPositionView
     virtual int tell() const;
 };
 
-class FUN_00d273f0_cls
+class tell_Class
 {
   public:
     int unk00, unk04;
@@ -419,9 +424,9 @@ class FUN_00d273f0_cls
 
 // Returns the wrapped stream position plus buffered bytes, or -1 for an invalid position.
 // @fnv 0x00d273f0
-// src: HAVOK_LIB 0x00d273f0
+// src: XBOX_RETAIL_PDB 0x00d273f0
 // pdb: hkBufferedStreamWriter::tell | hkBufferedStreamWriter.obj | retail, upstream name already matches, high
-int FUN_00d273f0_cls::hkBufferedStreamWriter_tell() const
+int tell_Class::hkBufferedStreamWriter_tell() const
 {
     int n = m_inner ? m_inner->tell() : 0;
     if (n >= 0)
@@ -446,6 +451,7 @@ class hkBufStreamWriterD274 : public hkStreamWriter
 };
 // Stores s, allocates bufSize bytes with alignment argument 0x40, and initializes the buffer size and position.
 // @fnv 0x00d27460
+// src: XBOX_DEBUG_PDB 0x00d27460
 // pdb: hkBufferedStreamWriter::hkBufferedStreamWriter | hkBufferedStreamWriter.obj | debug, call graph, medium
 // pdb params: s, bufSize
 // pdb locals: assertBuf, ostr

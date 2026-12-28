@@ -4,22 +4,22 @@
 // to their real unit once identified.
 
 int __stdcall hkMemorySystem_debugTagAddress(int a, int b);
-extern int DAT_01268418;
+extern int g_CBBFD0Value_01268418;
 int hkMemorySystem_getInstance();
 extern int g_CBBFD0Value;
 int __cdecl hkMemorySystem_GetCBBFD0Value();
-extern int DAT_010c8efc;
-struct FUN_00cbbfe0_This
+extern int hkMemorySystem_vtable;
+struct ConstructMemorySystem_Class
 {
     int unk00;
-    void __thiscall SetVirtualTable_00cbbfe0();
+    void __thiscall ConstructMemorySystem();
 };
-// FUN_00cbc450 - 10 bytes
+// DeleteMemorySystem - 10 bytes
 //   call 0xcbbfe0
 //   mov eax, ecx
 //   ret 4
 //
-// The callee FUN_00cbbfe0 is DEFINED here (stand-in) because MSVC must be able
+// The callee ConstructMemorySystem is DEFINED here (stand-in) because MSVC must be able
 // to see that it leaves ECX untouched: the original returns `this` in EAX right
 // after the call, so `this` has to stay live in ECX across it.  Declaring the
 // helper only would make MSVC spill `this` to a callee-saved register.
@@ -31,17 +31,17 @@ struct VTable
 {
     void* entries[4];
 };
-extern void FUN_00cbbfe0_dummy();
+extern void ConstructMemorySystem_dummy();
 static const VTable g_vtbl = {
-    {(void*)&FUN_00cbbfe0_dummy, (void*)&FUN_00cbbfe0_dummy, (void*)&FUN_00cbbfe0_dummy, (void*)&FUN_00cbbfe0_dummy}};
+    {(void*)&ConstructMemorySystem_dummy, (void*)&ConstructMemorySystem_dummy, (void*)&ConstructMemorySystem_dummy, (void*)&ConstructMemorySystem_dummy}};
 struct MyCls
 {
     const VTable* m_vtbl;
-    __declspec(noinline) void SetVirtualTable_00cbbfe0();
-    MyCls* EvaluateValue_00cbc450(int arg);
+    __declspec(noinline) void ConstructMemorySystem();
+    MyCls* DeleteMemorySystem(int arg);
 };
 // src: GUESS 0x00cbbfe0 (confidence: low)
-void MyCls::SetVirtualTable_00cbbfe0()
+void MyCls::ConstructMemorySystem()
 {
     m_vtbl = &g_vtbl;
 }
@@ -51,7 +51,7 @@ struct Quantity
     unsigned int m_quantity;
     void SetQuantity(unsigned int q);
 };
-unsigned int __cdecl hkAddByteOffset_005e0b50(void* p, int v);
+unsigned int __cdecl hkAddByteOffset(void* p, int v);
 struct QuantitySet
 {
     Quantity m_kPointA;
@@ -60,12 +60,12 @@ struct QuantitySet
     void hkStackMemory_initMemory(unsigned int p, int size);
 };
 // @fnv 0x008c70c0
-// src: XBOX_PDB 0x008c70c0
+// src: XBOX_DEBUG_PDB 0x008c70c0
 // pdb: hkStackMemory::initMemory | AILinearTaskThread.obj | debug, upstream name already matches, high
 // pdb params: p, size
 void QuantitySet::hkStackMemory_initMemory(unsigned int p, int size)
 {
     m_kPointB.SetQuantity(p);
     m_kPointA.SetQuantity(p);
-    m_iThirdValue.SetQuantity(hkAddByteOffset_005e0b50((void*)p, size));
+    m_iThirdValue.SetQuantity(hkAddByteOffset((void*)p, size));
 }

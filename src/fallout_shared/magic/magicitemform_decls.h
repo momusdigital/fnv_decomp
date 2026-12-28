@@ -13,6 +13,6 @@
 class EffectSetting;
 
 int Warning(const char* format, ...);
-extern const char DAT_0101361c[];
+extern const char str_GAMEEFFECTSEffectItemHasNoEffects[];
 
 #endif

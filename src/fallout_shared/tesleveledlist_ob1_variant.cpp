@@ -25,9 +25,9 @@ extern "C" double __cdecl floor(double value);
 extern "C" int __cdecl _ftol2_sse();
 unsigned int DialogueRandom();
 
-extern const char str_010c3570[];
-extern const char str_010c3568[];
-extern const char str_01015a9c[];
+extern const char str_PointA[];
+extern const char str_PointB[];
+extern const char str_Radius[];
 
 inline const char* NiRTTI::GetName() const
 {
@@ -90,14 +90,14 @@ class NiPointModifier : public NiBaseModifier
 };
 
 // @fnv 0x00c61120
-// src: XBOX_PDB 0x00c61120
+// src: XBOX_RETAIL_PDB 0x00c61120
 // pdb: BSMultiBoundCapsule::GetViewerStrings | BSMultiBoundCapsule.obj | retail, string-set bridge, high
 // pdb params: apStrings
 void NiPointModifier::BSMultiBoundCapsule_GetViewerStrings(NiViewerStringsArray* apStrings)
 {
     NiBaseModifier::GetViewerStrings(apStrings);
     apStrings->Add(CreateDebugString(static_cast<const NiRTTI&>(ms_kRTTI).GetName()));
-    apStrings->Add(m_kPathOffset.FormatToBuffer(str_010c3570));
-    apStrings->Add(m_kLightVector.FormatToBuffer(str_010c3568));
-    apStrings->Add(CreateDebugString(str_01015a9c, GetAttributeStrength()));
+    apStrings->Add(m_kPathOffset.FormatToBuffer(str_PointA));
+    apStrings->Add(m_kLightVector.FormatToBuffer(str_PointB));
+    apStrings->Add(CreateDebugString(str_Radius, GetAttributeStrength()));
 }

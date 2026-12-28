@@ -162,7 +162,7 @@ public:
     const char* GetFullName();
     PathingRequest* GetOrFallback(Actor* apWeaponHolder);
     TESObjectCELL* GetTarget(void* query);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     void SetLocationOnReference(const NiPoint3&);
     float GetLightLevelAtPoint(const NiPoint3&);
     void IsBoundItem();
@@ -179,7 +179,7 @@ public:
     void Lock();
     void Unlock();
     void TESObjectREFR_SetTargeted(bool);
-    const NiPoint3* FUN_00430830();
+    const NiPoint3* GetAngleOnReference_00430830();
     TESForm* GetOwner();
     bool TESObjectREFR_IsFurniture();
     void TESObjectREFR_RunScript();
@@ -208,7 +208,7 @@ public:
     bool GetReferencePersistence();
     const LLD_Point3& GetAngle() const;
     void SetReferencePosition(NiPoint3);
-    void FUN_0046a010(int);
+    void SetLoaded_0046a010(int);
     void PostLoad();
     void Actor_SetEditorLocationForm(TESForm*);
     static TESObjectREFR* GetReferenceFromNiAVObject( NiAVObject*);
@@ -229,11 +229,11 @@ public:
     int GetReferenceLockLevel();
     TESGlobal* GetLockLevelGlobal();
     unsigned int GetReferenceLevel(bool abAllowShift);
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool GetRefPersists_005653d0();
     BGSAcousticSpace* GetAcousticSpace();
     static TESObjectREFR* GetReferenceFromNiAVObject(void* p);
-    bool FUN_00440da0();
-    bool FUN_00440d80();
+    bool GetDisabled_00440da0_2();
+    bool IsDeleted_00440d80_2();
     TESBoundObject* GetBase();
     bool IsDeleted();
     float GetRadius();
@@ -248,9 +248,9 @@ public:
     NiMatrix3 GetRotation();
     TESObjectREFR* TESObjectREFR_GetXTarget();
     TESWorldSpace* TESObjectREFR_GetWorldSpace();
-    void FUN_00484490();
+    void TESForm_SetTemporary();
     void TESObjectREFR_AddBoundObjectItem(TESForm*, ExtraDataList*, int);
-    void FUN_00571b50();
+    void TESObjectREFR_RemoveWeapon();
     bool TESObjectREFR_WearingObject(TESBoundObject*);
     void Actor_CastPermanentMagic(bool);
     static TESObjectREFR* CreateReference(unsigned char, bool);
@@ -269,8 +269,8 @@ public:
     void Actor_ForceIdleAnimation();
     void InitializeReference(TESObjectREFR*, TESBoundObject*, int);
     bool HasLeveledCreatureCalced();
-    bool FUN_00477ba0();
-    void FUN_00693ef0(bool);
+    bool IsDisabled_00477ba0();
+    void SetCollisionDisabled_00693ef0(bool);
     TESBoundObject* BGSSaveFormBuffer_GetForm();
     bool TESObjectREFR_HasTemp3D();
     bool TESObjectREFR_Is3DHighPriority();
@@ -289,7 +289,7 @@ public:
     void TESObjectREFR_InitScript();
     const NiPoint3& TESObjectREFR_GetMultiBoundHalfExtent();
     Matrix TESObjectREFR_GetOrientation();
-    float TESObjectREFR_GetScale_00567400();
+    float GetScale_00567400();
     void Actor_InitiateSurfacePackage();
     ParentCellStub* GetParentCellStub();
     TESObjectCELL* GetParentCell() const;

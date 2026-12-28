@@ -14,6 +14,7 @@ public:
 };
 
 // @fnv 0x00c74fb0
+// src: XBOX_DEBUG_PDB 0x00c74fb0
 // pdb: RagdollFeedbackData::Compare | bhkRagdollController.obj | debug, call graph, medium
 // pdb params: arData
 // pdb locals: bret, ui

@@ -25,11 +25,11 @@ struct MatrixE1
 struct MatrixOwnerE1
 {
     void SetMatrix(const MatrixE1&);
-    void UpdateFields_00e11ba0(const void*);
+    void SetTransformFromInput(const void*);
 };
 // @fnv 0x00e11ba0
 // src: GUESS 0x00e11ba0 (confidence: low)
-void MatrixOwnerE1::UpdateFields_00e11ba0(const void* input)
+void MatrixOwnerE1::SetTransformFromInput(const void* input)
 {
     __declspec(align(16)) MatrixScalarsE1 identity;
     identity.c0 = g_identityMatrixE1.c0;

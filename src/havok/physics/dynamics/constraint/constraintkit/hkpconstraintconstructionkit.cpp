@@ -3,7 +3,7 @@
 // src/havok/physics/dynamics/constraint/constraintkit/hkpconstraintconstructionkit.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/constraintkit/hkpconstraintconstructionkit.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00d524d0 FUN_00d524d0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d524d0 setTwistLimit: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -20,7 +20,7 @@ __forceinline void hkVector4::set(float x, float y, float z, float w)
     m_vComponents = _mm_setr_ps(x, y, z, w);
 }
 
-struct FUN_00d522b0_Ctx
+struct hkpConstraintConstructionKit_Ctx
 {
     int m_00;
     int m_04;
@@ -29,30 +29,30 @@ struct FUN_00d522b0_Ctx
     void* m_10;
 };
 
-struct FUN_00d522b0_Vec
+struct hkpConstraintConstructionKit_Vec
 {
     void* m_ptr;
     int m_uiItemCount;
     int m_cap;
 };
 
-struct FUN_00d522b0_P
+struct hkpConstraintConstructionKit_P
 {
     int m_00;
     int m_04;
     int m_08;
     int m_0c;
-    FUN_00d522b0_Vec m_verts;
-    FUN_00d522b0_Vec m_cmds;
+    hkpConstraintConstructionKit_Vec m_verts;
+    hkpConstraintConstructionKit_Vec m_cmds;
 };
 
 extern void* __cdecl hkMemoryRouter_getInstance(void);
 extern void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
-struct FUN_00d522b0_cls
+struct hkpConstraintConstructionKit_View
 {
     int m_00;
-    FUN_00d522b0_P* m_04;
+    hkpConstraintConstructionKit_P* m_04;
     int hkpConstraintConstructionKit_setAngularLimit(unsigned char axis, float aX, float aY);
 };
 
@@ -61,10 +61,10 @@ struct FUN_00d522b0_cls
 // pdb: hkpConstraintConstructionKit::setAngularLimit | hkpConstraintConstructionKit.obj | retail, object-file gap fill, high
 // pdb params: axis, min, max
 // pdb locals: limit, assertBuf, ostr
-int FUN_00d522b0_cls::hkpConstraintConstructionKit_setAngularLimit(unsigned char axis, float aX, float aY)
+int hkpConstraintConstructionKit_View::hkpConstraintConstructionKit_setAngularLimit(unsigned char axis, float aX, float aY)
 {
-    FUN_00d522b0_Vec* pCmds = &m_04->m_cmds;
-    FUN_00d522b0_Ctx* ctx = (FUN_00d522b0_Ctx*)hkMemoryRouter_getInstance();
+    hkpConstraintConstructionKit_Vec* pCmds = &m_04->m_cmds;
+    hkpConstraintConstructionKit_Ctx* ctx = (hkpConstraintConstructionKit_Ctx*)hkMemoryRouter_getInstance();
     if (pCmds->m_uiItemCount == (pCmds->m_cap & 0x3fffffff))
         ResizeAudioStream(ctx->m_10, pCmds, 4);
     int* piSlot = (int*)pCmds->m_ptr + pCmds->m_uiItemCount;
@@ -75,7 +75,7 @@ int FUN_00d522b0_cls::hkpConstraintConstructionKit_setAngularLimit(unsigned char
     int flag = axis;
 
     pCmds = &m_04->m_cmds;
-    ctx = (FUN_00d522b0_Ctx*)hkMemoryRouter_getInstance();
+    ctx = (hkpConstraintConstructionKit_Ctx*)hkMemoryRouter_getInstance();
     if (pCmds->m_uiItemCount == (pCmds->m_cap & 0x3fffffff))
         ResizeAudioStream(ctx->m_10, pCmds, 4);
     int* piFlagSlot = (int*)pCmds->m_ptr + pCmds->m_uiItemCount;
@@ -86,21 +86,21 @@ int FUN_00d522b0_cls::hkpConstraintConstructionKit_setAngularLimit(unsigned char
     LocalM128 v = _mm_setr_ps(aX, aY, 0.0f, 0.0f);
     int iOldVertexCount = m_04->m_verts.m_uiItemCount;
 
-    FUN_00d522b0_Vec* vert = &m_04->m_verts;
-    ctx = (FUN_00d522b0_Ctx*)hkMemoryRouter_getInstance();
+    hkpConstraintConstructionKit_Vec* vert = &m_04->m_verts;
+    ctx = (hkpConstraintConstructionKit_Ctx*)hkMemoryRouter_getInstance();
     if (vert->m_uiItemCount == (vert->m_cap & 0x3fffffff))
         ResizeAudioStream(ctx->m_10, vert, 16);
     _mm_store_ps((float*)((char*)vert->m_ptr + (vert->m_uiItemCount << 4)), v);
     ++vert->m_uiItemCount;
 
-    FUN_00d522b0_P* p = m_04;
+    hkpConstraintConstructionKit_P* p = m_04;
     p->m_04 += 0x30;
     p->m_08 += 1;
     p->m_0c += 1;
     return iOldVertexCount;
 }
 
-struct FUN_00d52140_cls
+struct hkpConstraintConstructionKit
 {
     int unk00;
     int unk04;
@@ -116,11 +116,11 @@ struct FUN_00d52140_cls
 };
 
 // @fnv 0x00d52140
-// src: HAVOK_LIB 0x00d52140
+// src: XBOX_RETAIL_PDB 0x00d52140
 // pdb: hkpConstraintConstructionKit::setPivotsHelper | hkpConstraintConstructionKit.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, pivot
 // pdb locals: attachB, attachA
-int FUN_00d52140_cls::hkpConstraintConstructionKit_setPivotsHelper(char* bodyA, char* bodyB, const LocalM128* pivot)
+int hkpConstraintConstructionKit::hkpConstraintConstructionKit_setPivotsHelper(char* bodyA, char* bodyB, const LocalM128* pivot)
 {
     hkVector4 t1;
     hkVector4 t2;
@@ -215,8 +215,8 @@ inline void FillWords328(int* dest, int n, const int& value)
         dest[i] = value;
 }
 
-extern float DAT_01011d78;
-extern float DAT_01016410;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_100_01016410;
 
 struct Draw328_Holder
 {
@@ -287,7 +287,7 @@ unsigned int Draw328_cls::hkpConstraintConstructionKit_setConeLimit(unsigned cha
     ++ints->count;
 
     float x = cosf(angle);
-    LocalM128 v = _mm_setr_ps(x, DAT_01016410, DAT_01011d78, DAT_01011d78);
+    LocalM128 v = _mm_setr_ps(x, kFloat_100_01016410, g_fZeroE36120_01011d78, g_fZeroE36120_01011d78);
 
     Draw328_mgr* mgr = m_pMgr;
     unsigned int uiIndex = (unsigned int)mgr->m_vec.count;

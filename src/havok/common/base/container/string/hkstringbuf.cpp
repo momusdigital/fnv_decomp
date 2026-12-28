@@ -84,7 +84,7 @@ struct StringBuf : public BufferOwner
 };
 // Formats fmt into the buffer with va_list args, growing capacity until the write fits, then null-terminates.
 // @fnv 0x00d61d00
-// src: HAVOK_LIB 0x00d61d00
+// src: XBOX_RETAIL_PDB 0x00d61d00
 // pdb: hkStringBuf::printf | hkStringBuf.obj | retail, upstream name already matches, high
 // pdb params: fmt, args
 void StringBuf::hkStringBuf_printf(const char* fmt, ...)

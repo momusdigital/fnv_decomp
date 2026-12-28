@@ -10,7 +10,7 @@
 #include "../../include/NiPoint3.h"
 #include "../../include/Setting.h"
 #include "../../include/hkVector4.h"
-void __cdecl FUN_00458620(NiPoint3* pDest, const hkVector4* pSrc);
+void __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3* pDest, const hkVector4* pSrc);
 extern Setting g_kSettingE70;
 extern Setting g_kSettingDBC;
 extern Setting g_kSettingC9C;
@@ -24,11 +24,11 @@ struct HandleB09
 };
 struct FormB09
 {
-    void* FUN_0044ddc0();
+    void* GetFlags_0044ddc0_2();
 };
 struct ProcessB09
 {
-    float FUN_009b0bd0();
+    float GetCenterRadius_009b0bd0();
 };
 struct RefB09
 {
@@ -98,11 +98,11 @@ struct RefB09
     void bhkRigidBody_ApplyLinearImpulseNi(const NiPoint3& arImpulse);
     void bhkRigidBody_ApplyAngularImpulseNi(const NiPoint3& arImpulse);
 };
-FormB09* __cdecl FUN_004b5a20(void* apBody);
+FormB09* __cdecl Getbhk(void* apBody);
 void* __cdecl TESObjectREFR_FindReferenceFor3D(void* pForm);
 float __cdecl TESHavokUtilities_ScaleGameplayImpulseForce(float afBaseForce, RefB09* apPushedBody, int abUseMinMass);
 float __cdecl BSMIN(float fA, float fB);
-float __cdecl FUN_00476b70(float afMin, float afMax);
+float __cdecl RandomFloat_00476b70(float afMin, float afMax);
 struct OwnerB09
 {
     virtual void vo000();
@@ -231,7 +231,7 @@ struct OwnerB09
     virtual void vo07b();
     virtual void vo07c();
     virtual NiPoint3* GetPos1F4();
-    ProcessB09* FUN_004181e0();
+    ProcessB09* Actor_GetActorBase();
     void* QUserData();
     void Explosion_PushRigidBody(RefB09* apRigidBody);
 };
@@ -239,7 +239,7 @@ struct OwnerB09
 // Shared vector unions need strict GS checking to retain the original stack cookies.
 #pragma strict_gs_check(push, on)
 // @fnv 0x009b0920
-// src: COMMUNITY 0x009b0920
+// src: XBOX_RETAIL_PDB 0x009b0920
 // pdb: Explosion::PushRigidBody | Explosion.obj | retail, upstream name already matches, high
 // pdb params: apRigidBody
 // pdb locals: fforce, tmp, bexplodedBody, direction, kangularForce, rbLoc, pcol, pav, pref
@@ -247,12 +247,12 @@ void OwnerB09::Explosion_PushRigidBody(RefB09* apRigidBody)
 {
     if (apRigidBody)
     {
-        float fForce = FUN_004181e0()->FUN_009b0bd0();
+        float fForce = Actor_GetActorBase()->GetCenterRadius_009b0bd0();
         if (fForce > 0.0)
         {
             hkVector4 kPos;
             NiPoint3 kRefPos;
-            FUN_00458620(&kRefPos, apRigidBody->GetPosF0(&kPos));
+            SetNiPoint3FromHkVector4_00458620(&kRefPos, apRigidBody->GetPosF0(&kPos));
             NiPoint3 kWorldPosition = kRefPos - *GetPos1F4();
             kWorldPosition.Unitize();
             HandleB09 kHandle;
@@ -261,8 +261,8 @@ void OwnerB09::Explosion_PushRigidBody(RefB09* apRigidBody)
             bool bMatched = false;
             if (QUserData())
             {
-                FormB09* pForm = FUN_004b5a20(apRigidBody->Bipedanim_GetReferenceFlagsOrZero());
-                void* pBase = pForm ? pForm->FUN_0044ddc0() : 0;
+                FormB09* pForm = Getbhk(apRigidBody->Bipedanim_GetReferenceFlagsOrZero());
+                void* pBase = pForm ? pForm->GetFlags_0044ddc0_2() : 0;
                 void* pOther = TESObjectREFR_FindReferenceFor3D(pBase);
                 if (pOther && pOther == QUserData())
                 {
@@ -277,42 +277,42 @@ void OwnerB09::Explosion_PushRigidBody(RefB09* apRigidBody)
             if (!bMatched)
                 fForce = BSMIN(fForce, *g_kSettingC9C.GetFloat());
             apRigidBody->bhkRigidBody_ApplyLinearImpulseNi(kWorldPosition * fForce * *g_kSettingF64.GetFloat());
-            NiPoint3 kRandom(FUN_00476b70(-1.0f, 1.0f), FUN_00476b70(-1.0f, 1.0f), FUN_00476b70(-1.0f, 1.0f));
+            NiPoint3 kRandom(RandomFloat_00476b70(-1.0f, 1.0f), RandomFloat_00476b70(-1.0f, 1.0f), RandomFloat_00476b70(-1.0f, 1.0f));
             apRigidBody->bhkRigidBody_ApplyAngularImpulseNi(kRandom * fForce * *g_kSetting2EC.GetFloat());
         }
     }
 }
 
 int __cdecl NI2HK(hkVector4*, int);
-struct S009b0bf0_Obj
+struct bhkRigidBody_View
 {
     void bhkRigidBody_ApplyLinearImpulse(int);
     void bhkRigidBody_ApplyLinearImpulseNi(int arImpulse);
 };
 // @fnv 0x009b0bf0
-// src: COMMUNITY 0x009b0bf0
+// src: XBOX_DEBUG_PDB 0x009b0bf0
 // pdb: bhkRigidBody::ApplyLinearImpulse | Explosion.obj | debug, call graph, high
 // pdb params: arImpulse
 // pdb locals: hkv
-void S009b0bf0_Obj::bhkRigidBody_ApplyLinearImpulseNi(int arImpulse)
+void bhkRigidBody_View::bhkRigidBody_ApplyLinearImpulseNi(int arImpulse)
 {
     hkVector4 box;
     bhkRigidBody_ApplyLinearImpulse(NI2HK(&box, arImpulse));
 }
 
 hkVector4& NI2HK(hkVector4& arhkTran, const NiPoint3& arNiTran);
-struct S_009b0c90
+struct bhkRigidBody
 {
     int unk00;
     void bhkRigidBody_ApplyAngularImpulse(const hkVector4& arImpulse);
     void bhkRigidBody_ApplyAngularImpulseNi(const NiPoint3& arImpulse);
 };
 // @fnv 0x009b0c90
-// src: COMMUNITY 0x009b0c90
+// src: XBOX_DEBUG_PDB 0x009b0c90
 // pdb: bhkRigidBody::ApplyAngularImpulse | Explosion.obj | debug, call graph, high
 // pdb params: arImpulse
 // pdb locals: hkv
-void S_009b0c90::bhkRigidBody_ApplyAngularImpulseNi(const NiPoint3& arImpulse)
+void bhkRigidBody::bhkRigidBody_ApplyAngularImpulseNi(const NiPoint3& arImpulse)
 {
     hkVector4 v;
     bhkRigidBody_ApplyAngularImpulse(NI2HK(v, arImpulse));
@@ -322,7 +322,7 @@ void S_009b0c90::bhkRigidBody_ApplyAngularImpulseNi(const NiPoint3& arImpulse)
 
 typedef __m128 ContactVector369;
 // A 112-byte root contact: two vectors and each root body / shape-key path.
-struct FUN_00621c40
+struct hkpRootCdPoint
 {
     ContactVector369 position, normal;
     void* rootA;
@@ -331,24 +331,24 @@ struct FUN_00621c40
     void* rootB;
     unsigned int keyB;
     unsigned int shapePathB[8];
-    FUN_00621c40();
-    FUN_00621c40& InitializeFields_006212c0(const FUN_00621c40&);
+    hkpRootCdPoint();
+    hkpRootCdPoint& CopyRootContactPoint(const hkpRootCdPoint&);
 };
 struct Predicate369
 {
     bool flag;
-    int CompareBool(const FUN_00621c40&, const FUN_00621c40&) const;
+    int CompareBool(const hkpRootCdPoint&, const hkpRootCdPoint&) const;
 };
 // @fnv 0x009b2ed0
 // src: XBOX_PDB 0x009b2ed0
-void hkAlgorithm_quickSortRecursive_hkpRootCdPoint_hkAlgorithm_less_hkpRootCdPoint(FUN_00621c40* base, int lo, int hi, Predicate369 predicate)
+void hkAlgorithm_quickSortRecursive_hkpRootCdPoint_hkAlgorithm_less_hkpRootCdPoint(hkpRootCdPoint* base, int lo, int hi, Predicate369 predicate)
 {
-    FUN_00621c40 pivot;
+    hkpRootCdPoint pivot;
 // Reuse the pivot while iterating the right partition (tail recursion).
 restart: {
     int j = hi;
     int i = lo;
-    pivot.InitializeFields_006212c0(base[(lo + hi) >> 1]);
+    pivot.CopyRootContactPoint(base[(lo + hi) >> 1]);
     do
     {
         while (predicate.CompareBool(base[i], pivot))
@@ -359,12 +359,12 @@ restart: {
         {
             if (j != i)
             {
-                FUN_00621c40 temp;
-                FUN_00621c40* high = &base[j];
-                FUN_00621c40* low = &base[i];
-                temp.InitializeFields_006212c0(*high);
-                high->InitializeFields_006212c0(*low);
-                low->InitializeFields_006212c0(temp);
+                hkpRootCdPoint temp;
+                hkpRootCdPoint* high = &base[j];
+                hkpRootCdPoint* low = &base[i];
+                temp.CopyRootContactPoint(*high);
+                high->CopyRootContactPoint(*low);
+                low->CopyRootContactPoint(temp);
             }
             --j;
             ++i;

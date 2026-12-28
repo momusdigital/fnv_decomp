@@ -52,7 +52,7 @@ class TerminalMenuItem
     TerminalMenuItem();
     void TERMINAL_MENU_ITEM_RunResultScript(Script* apActivator);
 };
-extern ScriptVariableInfo* DAT_011c83d4;
+extern ScriptVariableInfo* g_pLoadingScriptVariableTerminal;
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 56
 typedef char terminal_size_check[sizeof(BGSTerminal) == 0xa8 ? 1 : -1];
@@ -67,6 +67,7 @@ unsigned int SetWarningState(bool);
 
 // Loads a terminal record from the file, dispatching each chunk to set the editor ID, model, script, menu items, sounds, and conditions.
 // @fnv 0x00500000
+// src: XBOX_RETAIL_PDB 0x00500000
 // pdb: BGSTerminal::Load | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, plastitem, pMessage, isize, pdata, tempint, tmpdata, n, pNewItem, tempID, itempint, pitem, ptext
@@ -124,15 +125,15 @@ bool BGSTerminal::Load(TESFile* apFile)
         case 'RVCS': {
             if (apFile->GetChunkID() == 'DSLS')
             {
-                DAT_011c83d4 = new ScriptVariableInfo;
-                DAT_011c83d4->Load(apFile);
-                current->m_kScript.GetVariableList()->AddTail(DAT_011c83d4);
+                g_pLoadingScriptVariableTerminal = new ScriptVariableInfo;
+                g_pLoadingScriptVariableTerminal->Load(apFile);
+                current->m_kScript.GetVariableList()->AddTail(g_pLoadingScriptVariableTerminal);
             }
-            else if (DAT_011c83d4)
+            else if (g_pLoadingScriptVariableTerminal)
             {
                 char* variableName = (char*)_alloca(apFile->GetChunkSize());
                 apFile->GetChunkData(variableName, 0x200);
-                DAT_011c83d4->name.Set(variableName, 0);
+                g_pLoadingScriptVariableTerminal->name.Set(variableName, 0);
             }
             break;
         }
@@ -237,6 +238,7 @@ bool BGSTerminal::Load(TESFile* apFile)
 
 // Resolves the terminal's password and each menu item's note/submenu forms, runs their InitItem scripts and conditions, and warns on lookup or script errors.
 // @fnv 0x004ffcb0
+// src: XBOX_RETAIL_PDB 0x004ffcb0
 // pdb: BGSTerminal::InitItem | BGSTerminal.obj | retail, string-set bridge, high
 // pdb locals: plist, itempint, iindex, pitem, iwarnings, iprevwarnings
 void BGSTerminal::InitItem()
@@ -255,7 +257,7 @@ void BGSTerminal::InitItem()
                     GetFormID());
     }
     count = 0;
-    BSSimpleList<TerminalMenuItem*>* pList = FUN_00461150();
+    BSSimpleList<TerminalMenuItem*>* pList = GetTESChallengeList_00461150();
     while (pList && !pList->IsEmpty())
     {
         TerminalMenuItem* item = pList->GetItem();
@@ -311,6 +313,7 @@ void BGSTerminal::InitItem()
 }
 
 // @fnv 0x004ffc50
+// src: XBOX_RETAIL_PDB 0x004ffc50
 // pdb: BGSTerminal::InitializeData | BGSTerminal.obj | retail, vtable slot, high
 void BGSTerminal::ResetFormData()
 {
@@ -321,6 +324,7 @@ void BGSTerminal::ResetFormData()
 
 // Returns true if note is non-null and present in the notes list.
 // @fnv 0x00966c10
+// src: XBOX_DEBUG_PDB 0x00966c10
 // pdb: PlayerCharacter::HasNote | PlayerCharacter.obj | debug, upstream name already matches, high
 // pdb params: apNote
 bool PlayerCharacter::HasNote(BGSNote* apNote)
@@ -329,7 +333,7 @@ bool PlayerCharacter::HasNote(BGSNote* apNote)
 }
 
 // @fnv 0x00501a10
-// src: COMMUNITY 0x00501a10
+// src: XBOX_DEBUG_PDB 0x00501a10
 // pdb: BGSTerminal::ResetState | BGSTerminal.obj | debug, upstream name already matches, high
 // pdb params: apRef
 void __cdecl BGSTerminal_ResetState(Script* apRef)
@@ -339,7 +343,7 @@ void __cdecl BGSTerminal_ResetState(Script* apRef)
 }
 
 // @fnv 0x005012c0
-// src: XBOX_PDB 0x005012c0
+// src: XBOX_RETAIL_PDB 0x005012c0
 // pdb: BGSTerminal::IsTerminalRefInUse | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: bretval, plinkedref
@@ -383,7 +387,7 @@ struct TerminalStateAccess : BGSTerminal
     unsigned int BGSTerminal_GetHackMiniGameValue(TESObjectREFR* ref);
     int BGSTerminal_GetRawDifficulty(Script* apRef);
     void BGSTerminal_SetRawDifficulty(Script* apRef, int aeVal);
-    bool BGSTerminal_IsUnlocked_00501ae0(TESObjectREFR* ref);
+    bool CanUse(TESObjectREFR* ref);
     void TESObjectACTI_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     void BGSTerminal_LoadGame(BGSLoadFormBuffer* buffer);
     bool IsFlagSet();
@@ -391,7 +395,7 @@ struct TerminalStateAccess : BGSTerminal
 };
 
 // @fnv 0x005015d0
-// src: XBOX_PDB 0x005015d0
+// src: XBOX_RETAIL_PDB 0x005015d0
 // pdb: BGSTerminal::IsUnlocked | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: bunlocked, clock
@@ -401,7 +405,7 @@ bool TerminalStateAccess::BGSTerminal_IsUnlocked()
 }
 
 // @fnv 0x00501b40
-// src: COMMUNITY 0x00501b40
+// src: XBOX_DEBUG_PDB 0x00501b40
 // pdb: BGSTerminal::SetUnlocked | BGSTerminal.obj | debug, upstream name already matches, high
 // pdb params: apRef
 void TerminalStateAccess::BGSTerminal_SetUnlocked(Script* apRef)
@@ -420,7 +424,7 @@ void __thiscall TerminalStateAccess::TESObjectACTI_SaveGame(void* apSaveGameBuff
 {}
 
 // @fnv 0x00501b90
-// src: XBOX_PDB 0x00501b90
+// src: XBOX_DEBUG_PDB 0x00501b90
 // pdb: BGSTerminal::SaveGame | BGSTerminal.obj | debug, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 void __thiscall TerminalStateAccess::BGSTerminal_SaveGame(void* apSaveGameBuffer)
@@ -429,7 +433,7 @@ void __thiscall TerminalStateAccess::BGSTerminal_SaveGame(void* apSaveGameBuffer
 }
 
 // @fnv 0x00501270
-// src: XBOX_PDB 0x00501270
+// src: XBOX_RETAIL_PDB 0x00501270
 // pdb: BGSTerminal::GetHackMiniGameValue | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: ilockval
@@ -450,7 +454,7 @@ struct TermHack
     float __thiscall BGSTerminal_GetMinSkillRequiredToHack(TESObjectREFR* apItemActivated);
     bool __thiscall BGSTerminal_IsHackEligible(TESObjectREFR* apItemActivated, float afSkill);
 };
-// Returns whether the skill value returned by FUN_005017a0 for the activated reference is less than or equal to afSkill.
+// Returns whether the skill value returned by GetMinSkillRequiredToHack for the activated reference is less than or equal to afSkill.
 // @fnv 0x00501760
 // src: XBOX_RETAIL_PDB 0x00501760
 // pdb: BGSTerminal::IsHackEligible | BGSTerminal.obj | retail, call graph, high
@@ -462,7 +466,7 @@ bool __thiscall TermHack::BGSTerminal_IsHackEligible(TESObjectREFR* apItemActiva
 
 // Returns true if apRef is non-null and the state byte from its referenced object list has bit 0x80 set.
 // @fnv 0x00501870
-// src: COMMUNITY 0x00501870
+// src: XBOX_RETAIL_PDB 0x00501870
 // pdb: BGSTerminal::IsHacked | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: bretval, cstate
@@ -481,7 +485,7 @@ bool __cdecl BGSTerminal_IsHacked(TESObjectREFR* apRef)
 }
 
 // @fnv 0x00501a30
-// src: XBOX_PDB 0x00501a30
+// src: XBOX_RETAIL_PDB 0x00501a30
 // pdb: BGSTerminal::GetRawDifficulty | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: clock
@@ -500,7 +504,7 @@ int __thiscall TerminalStateAccess::BGSTerminal_GetRawDifficulty(Script* apRef)
 }
 
 // @fnv 0x00501a80
-// src: XBOX_PDB 0x00501a80
+// src: XBOX_DEBUG_PDB 0x00501a80
 // pdb: BGSTerminal::SetRawDifficulty | BGSTerminal.obj | debug, upstream name already matches, high
 // pdb params: apRef, aeVal
 void TerminalStateAccess::BGSTerminal_SetRawDifficulty(Script* apRef, int aeVal)
@@ -516,7 +520,7 @@ void TerminalStateAccess::BGSTerminal_SetRawDifficulty(Script* apRef, int aeVal)
 
 // @fnv 0x00501ae0
 // src: XBOX_PDB 0x00501ae0
-bool TerminalStateAccess::BGSTerminal_IsUnlocked_00501ae0(TESObjectREFR* apRef)
+bool TerminalStateAccess::CanUse(TESObjectREFR* apRef)
 {
     bool bunlocked;
     bunlocked = BGSTerminal_IsUnlocked();
@@ -533,7 +537,7 @@ bool TerminalStateAccess::BGSTerminal_IsUnlocked_00501ae0(TESObjectREFR* apRef)
 }
 
 // @fnv 0x00501bb0
-// src: XBOX_PDB 0x00501bb0
+// src: XBOX_RETAIL_PDB 0x00501bb0
 // pdb: BGSTerminal::LoadGame | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: ptempData
@@ -556,14 +560,14 @@ bool __thiscall TerminalStateAccess::IsFlagSet()
     return (Data.cFlags & 1) ? true : false;
 }
 
-extern Setting g_011d961c;
-extern Setting g_011d9660;
-extern Setting g_011d9684;
-extern Setting g_011d95d4;
-extern Setting g_011d9640;
+extern Setting fHackingMinSkillVeryEasy;
+extern Setting fHackingMinSkillEasy;
+extern Setting fHackingMinSkillAverage;
+extern Setting fHackingMinSkillHard;
+extern Setting fHackingMinSkillVeryHard;
 
 // @fnv 0x005017a0
-// src: XBOX_PDB 0x005017a0
+// src: XBOX_RETAIL_PDB 0x005017a0
 // pdb: BGSTerminal::GetMinSkillRequiredToHack | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apItemActivated
 float TermHack::BGSTerminal_GetMinSkillRequiredToHack(TESObjectREFR* apItemActivated)
@@ -571,15 +575,15 @@ float TermHack::BGSTerminal_GetMinSkillRequiredToHack(TESObjectREFR* apItemActiv
     switch (((TerminalStateAccess*)this)->BGSTerminal_GetHackDifficultyLockLevel(apItemActivated))
     {
     case 0:
-        return *g_011d961c.Float();
+        return *fHackingMinSkillVeryEasy.Float();
     case 1:
-        return *g_011d9660.Float();
+        return *fHackingMinSkillEasy.Float();
     case 2:
-        return *g_011d9684.Float();
+        return *fHackingMinSkillAverage.Float();
     case 3:
-        return *g_011d95d4.Float();
+        return *fHackingMinSkillHard.Float();
     case 4:
-        return *g_011d9640.Float();
+        return *fHackingMinSkillVeryHard.Float();
     default:
         return 3.402823466e+38F;
     }
@@ -591,7 +595,7 @@ extern void* g_thePlayer;
 
 // Checks the script's referenced object state: returns false for state 0, compares a perk modifier against _gModifierZero for state 1, and true otherwise.
 // @fnv 0x00501990
-// src: XBOX_PDB 0x00501990
+// src: XBOX_RETAIL_PDB 0x00501990
 // pdb: BGSTerminal::IsLockedOut | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: cstate, fhasperk
@@ -637,20 +641,20 @@ void __cdecl BGSTerminal_LockOut(Script* apRef, bool abLock)
 }
 
 // @fnv 0x00501830
-// src: XBOX_PDB 0x00501830
+// src: XBOX_RETAIL_PDB 0x00501830
 // pdb: TERMINAL_MENU_ITEM::RunResultScript | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apActivator
 void TerminalMenuItem::TERMINAL_MENU_ITEM_RunResultScript(Script* apActivator)
 {
     m_kScript.GetHeader()->m_bQuest = false;
 
-    m_kScript.FUN_005ac1e0(reinterpret_cast<TESObjectREFR*>(apActivator),
+    m_kScript.Script_Run(reinterpret_cast<TESObjectREFR*>(apActivator),
                        reinterpret_cast<ExtraDataList*>(apActivator->GetReferencedObjectList())->GetScriptLocalData(), 0,
                        true);
 }
 
 // @fnv 0x005018b0
-// src: XBOX_PDB 0x005018b0
+// src: XBOX_RETAIL_PDB 0x005018b0
 // pdb: BGSTerminal::SetHacked | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apRef, abVal
 // pdb locals: cstate
@@ -681,6 +685,7 @@ int __cdecl BSstrcmp(const char* pcString1, const char* pcString2);
 
 // Compares this string's C string with pcOther, case-insensitively when bIgnoreCase is set, returning 0 when both are null.
 // @fnv 0x00408a80
+// src: XBOX_DEBUG_PDB 0x00408a80
 // pdb: BSStringT<char>::StrCmp | EffectSetting.obj | debug, call graph, medium
 // pdb params: apString, abIgnoreCase
 // pdb locals: ires
@@ -698,10 +703,11 @@ template <> int BSStringT<char>::StrCmp(const char* pcOther, bool bIgnoreCase) c
 
 struct TerminalCleanup
 {
-    void FUN_00483710();
+    void DoIdle_Class();
 };
 
 // @fnv 0x004ffc90
+// src: XBOX_RETAIL_PDB 0x004ffc90
 // pdb: BGSTerminal::ClearData | BGSTerminal.obj | retail, upstream name already matches, high
 void BGSTerminal::ClearData()
 {
@@ -721,6 +727,7 @@ struct ConditionCopy
 };
 
 // @fnv 0x00500cb0
+// src: XBOX_RETAIL_PDB 0x00500cb0
 // pdb: BGSTerminal::Copy | BGSTerminal.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: plist, pcopy, pcopyitem, pitem
@@ -733,7 +740,7 @@ void BGSTerminal::CopyFrom(const TESForm* apCopy)
     BGSTerminal_SetPassword(((TerminalPasswordAccess*)pTerminal)->GetPassword());
     memcpy(&Data, &pTerminal->Data, sizeof(Data));
     reinterpret_cast<TerminalStateAccess*>(this)->BGSTerminal_ClearMenuItemList();
-    pIter = pTerminal->FUN_00461150();
+    pIter = pTerminal->GetTESChallengeList_00461150();
     while (pIter && !pIter->IsEmpty())
     {
         TerminalMenuItem* pSrc = pIter->GetItem();
@@ -767,6 +774,7 @@ struct TerminalMenuList
 };
 
 // @fnv 0x00500e60
+// src: XBOX_RETAIL_PDB 0x00500e60
 // pdb: BGSTerminal::Compare | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp, plist, pcomplist, pcompitem, pitem
@@ -781,8 +789,8 @@ bool BGSTerminal::Compare(TESForm* apCompare)
     if (memcmp(&Data, &pTerminal->Data, sizeof(TerminalCompareData)))
         return true;
 
-    BSSimpleList<TerminalMenuItem*>* pThisIter5 = FUN_00461150();
-    BSSimpleList<TerminalMenuItem*>* pOtherIter = pTerminal->FUN_00461150();
+    BSSimpleList<TerminalMenuItem*>* pThisIter5 = GetTESChallengeList_00461150();
+    BSSimpleList<TerminalMenuItem*>* pOtherIter = pTerminal->GetTESChallengeList_00461150();
     if (((TerminalMenuList*)pThisIter5)->GetSize() != ((TerminalMenuList*)pOtherIter)->GetSize())
         return true;
 
@@ -815,11 +823,11 @@ bool BGSTerminal::Compare(TESForm* apCompare)
 
 struct TerminalMenuItemDisposal
 {
-    int FUN_005010c0(int aFlag);
+    int DeleteTerminalMenuItem(int aFlag);
 };
 
 // @fnv 0x00501050
-// src: COMMUNITY 0x00501050
+// src: XBOX_RETAIL_PDB 0x00501050
 // pdb: BGSTerminal::ClearMenuItemList | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb locals: pitem
 void TerminalStateAccess::BGSTerminal_ClearMenuItemList()
@@ -830,7 +838,7 @@ void TerminalStateAccess::BGSTerminal_ClearMenuItemList()
         m_kMenuItems.RemoveHead();
         TerminalMenuItemDisposal* tmp = a;
         TerminalMenuItemDisposal* b2 = tmp;
-        (b2 != 0 ? b2->FUN_005010c0(1) : 0);
+        (b2 != 0 ? b2->DeleteTerminalMenuItem(1) : 0);
     }
 }
 
@@ -840,7 +848,7 @@ struct SaveModel : TESModelTextureSwap
 };
 struct DestructibleSaveAccess : BGSDestructibleObjectForm
 {
-    void FUN_00477f20();
+    void BGSDestructibleObjectForm_Save();
 };
 struct SaveScript
 {
@@ -850,38 +858,39 @@ bool __cdecl TESForm_QEndianSwapOnSave();
 unsigned int __cdecl BSStringLength(const char*);
 void __cdecl TESForm_AddChunkArray(unsigned int, const void*, unsigned int);
 void __cdecl TESForm_AddChunk_3(unsigned int, unsigned char);
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl AddChunk_00485910(unsigned int, unsigned int);
 void __cdecl AppendChunk(unsigned int, void*, unsigned int);
 
 // @fnv 0x00500a40
+// src: XBOX_RETAIL_PDB 0x00500a40
 // pdb: BGSTerminal::Save | BGSTerminal.obj | retail, vtable slot, high
 // pdb locals: plist, itempint, pitem
 void BGSTerminal::SaveForm()
 {
     BeginFormRecord();
-    TESFullName::Save_00487010();
+    TESFullName::SaveName_00487010();
     reinterpret_cast<SaveModel*>(reinterpret_cast<char*>(this) +
         offsetof(BGSTerminal, m_kModelFilePath) - offsetof(TESModelTextureSwap, m_kModelFilePath))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    TESScriptableForm::Save_0048cca0();
+    TESScriptableForm::TESScriptableForm_Save();
     reinterpret_cast<DestructibleSaveAccess*>(reinterpret_cast<char*>(this) +
-        offsetof(BGSTerminal, pData) - offsetof(BGSDestructibleObjectForm, pData))->FUN_00477f20();
-    TESDescription::Save_00482cb0();
+        offsetof(BGSTerminal, pData) - offsetof(BGSDestructibleObjectForm, pData))->BGSDestructibleObjectForm_Save();
+    TESDescription::TESDescription_Save();
     if (m_pSoundEffect)
     {
         unsigned int soundID = reinterpret_cast<TESForm*>(m_pSoundEffect)->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e53, soundID);
+        AddChunk_00485910(0x4d414e53, soundID);
     }
     if (reinterpret_cast<TerminalPasswordAccess*>(this)->GetPassword())
     {
         unsigned int passwordID = reinterpret_cast<TerminalPasswordAccess*>(this)->GetPassword()->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e50, passwordID);
+        AddChunk_00485910(0x4d414e50, passwordID);
     }
     if (TESForm_QEndianSwapOnSave())
-        reinterpret_cast<TerminalCleanup*>(&Data)->FUN_00483710();
+        reinterpret_cast<TerminalCleanup*>(&Data)->DoIdle_Class();
     AppendChunk(0x4d414e44, &Data, 4);
     if (TESForm_QEndianSwapOnSave())
-        reinterpret_cast<TerminalCleanup*>(&Data)->FUN_00483710();
-    BSSimpleList<TerminalMenuItem*>* pMenuNode = FUN_00461150();
+        reinterpret_cast<TerminalCleanup*>(&Data)->DoIdle_Class();
+    BSSimpleList<TerminalMenuItem*>* pMenuNode = GetTESChallengeList_00461150();
     while (pMenuNode && !pMenuNode->IsEmpty())
     {
         TerminalMenuItem* item = pMenuNode->GetItem();
@@ -891,23 +900,23 @@ void BGSTerminal::SaveForm()
                 0x54585449, static_cast<const char*>(item->ResponseText),
                 BSStringLength(static_cast<const char*>(item->ResponseText)) + 1);
         else
-            TESForm_AddChunk_00485910(0x54585449, 0);
+            AddChunk_00485910(0x54585449, 0);
         if (static_cast<const char*>(item->m_kMenuText))
             TESForm_AddChunkArray(
                 0x4d414e52, static_cast<const char*>(item->m_kMenuText),
                 BSStringLength(static_cast<const char*>(item->m_kMenuText)) + 1);
         else
-            TESForm_AddChunk_00485910(0x4d414e52, 0);
+            AddChunk_00485910(0x4d414e52, 0);
         TESForm_AddChunk_3(0x4d414e41, item->cFlags);
         if (item->m_pNote)
         {
             unsigned int noteID = item->m_pNote->GetFormID();
-            TESForm_AddChunk_00485910(0x4d414e49, noteID);
+            AddChunk_00485910(0x4d414e49, noteID);
         }
         if (item->m_pTerminal)
         {
             unsigned int submenuID = item->m_pTerminal->GetFormID();
-            TESForm_AddChunk_00485910(0x4d414e54, submenuID);
+            AddChunk_00485910(0x4d414e54, submenuID);
         }
         reinterpret_cast<SaveScript*>(&item->m_kScript)->Script_SaveResultScript();
         reinterpret_cast<TESConditionSave_bgsterminal*>(&item->Conditions)->Save();
@@ -950,7 +959,7 @@ struct Audio
     Sound GetSoundHandleByEditorID(const char*, unsigned int);
     static Audio* GetSingleton();
 };
-extern Setting g_011c8394, g_011d4810, originalRuntimeFloatSetting282;
+extern Setting sHackIneligible, sObjectInUse, fKarmaModStealing;
 const char* GetActorValueName(int);
 float Clamp(float, float);
 bool QueueUIMessage(const char*, int, const char*, const char*, float, bool);
@@ -1043,6 +1052,7 @@ struct TerminalActivationAccess : BGSTerminal
     bool ActivateTerminal(Ref* apItemActivated, Ref* apActionRef, int abIDFlag, int apObjectToGet, int aiCount);
 };
 // @fnv 0x00501310
+// src: XBOX_RETAIL_PDB 0x00501310
 // pdb: BGSTerminal::Activate | BGSTerminal.obj | retail, string-set bridge, high
 // pdb params: apItemActivated, apActionRef, abIDFlag, apObjectToGet, aiCount
 // pdb locals: strmsg, pActionActor, bkarma, powner, pactor, pfaction, pnpc, ealign
@@ -1059,13 +1069,13 @@ bool TerminalActivationAccess::ActivateTerminal(Ref* apItemActivated, Ref* apAct
     else if (apActionRef == (Ref*)_g_thePlayer && _g_thePlayer->Check(apItemActivated) == 4)
     {
         BSStringT<char> message;
-        message.PrintfString( g_011c8394.GetString(), GetActorValueName(40), (int)Clamp(BGSTerminal_GetMinSkillRequiredToHack(apItemActivated), 1.0f));
+        message.PrintfString( sHackIneligible.GetString(), GetActorValueName(40), (int)Clamp(BGSTerminal_GetMinSkillRequiredToHack(apItemActivated), 1.0f));
         QueueUIMessage(message, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_angry.dds", 0, 2.0f, false);
         Audio::GetSingleton()->GetSoundHandleByEditorID("UIPopUpMessageGeneral", 0x121).Play(false);
     }
     else if (apActionRef == (Ref*)_g_thePlayer && BGSTerminal_IsTerminalRefInUse(apItemActivated))
     {
-        QueueUIMessage(g_011d4810.String(), 0, 0, 0, 2.0f, false);
+        QueueUIMessage(sObjectInUse.String(), 0, 0, 0, 2.0f, false);
         return false;
     }
     else
@@ -1093,7 +1103,7 @@ bool TerminalActivationAccess::ActivateTerminal(Ref* apItemActivated, Ref* apAct
                 }
             }
             if (crime)
-                _g_thePlayer->Penalize((int)*originalRuntimeFloatSetting282.Float());
+                _g_thePlayer->Penalize((int)*fKarmaModStealing.Float());
         }
         BGSOpenCloseForm_HandleActivate(apItemActivated, apActionRef, 0);
     }
@@ -1101,6 +1111,7 @@ bool TerminalActivationAccess::ActivateTerminal(Ref* apItemActivated, Ref* apAct
 }
 
 // @fnv 0x004ffaa0
+// src: XBOX_RETAIL_PDB 0x004ffaa0
 // pdb: BGSTerminal::BGSTerminal | BGSTerminal.obj | retail, upstream name already matches, high
 BGSTerminal::BGSTerminal()
 {
@@ -1108,14 +1119,14 @@ BGSTerminal::BGSTerminal()
     ResetFormData();
 }
 
-extern float DAT_011c83c4;
-extern void* DAT_011dea3c;
-float* __fastcall Setting_Float_00403e20(float*);
-unsigned short __fastcall GetLevel_0087f9f0(void*);
+extern float fHackLevelMult;
+extern void* g_thePlayer_011dea3c_2;
+float* __fastcall Float_00403e20(float*);
+unsigned short __fastcall Actor_GetLevel(void*);
 
 // Returns the initial result, optionally adding a scaled level value and capping it at 4 when the flag is set.
 // @fnv 0x005011a0
-// src: XBOX_PDB 0x005011a0
+// src: XBOX_RETAIL_PDB 0x005011a0
 // pdb: BGSTerminal::GetHackDifficultyLockLevel | BGSTerminal.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: ilevel, icalclevel
@@ -1125,8 +1136,8 @@ int __thiscall TerminalStateAccess::BGSTerminal_GetHackDifficultyLockLevel(TESOb
     if (IsFlagSet())
     {
         unsigned int level =
-            apRef ? apRef->GetReferenceLevel(false) : GetLevel_0087f9f0(DAT_011dea3c);
-        result += (unsigned int)((double)level * *Setting_Float_00403e20(&DAT_011c83c4));
+            apRef ? apRef->GetReferenceLevel(false) : Actor_GetLevel(g_thePlayer_011dea3c_2);
+        result += (unsigned int)((double)level * *Float_00403e20(&fHackLevelMult));
         if (result > 4)
             result = 4;
     }

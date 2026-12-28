@@ -53,7 +53,7 @@ class TESAmmoInitCalls
 
 bool IsValidSandboxProcedure(int aiProcedure);
 
-extern unsigned int(__stdcall* DAT_00fdf1b0)(void*);
+extern unsigned int(__stdcall* g_pfnTryEnterCriticalSection)(void*);
 
 #pragma pack(push, 4)
 #include "../../../include/FurnitureMark.h"

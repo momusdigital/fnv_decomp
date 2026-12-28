@@ -11,8 +11,8 @@
 
 
 // @fnv 0x00527ce0
-// src: XBOX_PDB 0x00527ce0
-void __thiscall ExteriorCellLoaderTask::Finish_00527ce0()
+// src: GUESS 0x00527ce0 (confidence: medium)
+void __thiscall ExteriorCellLoaderTask::SubmitLoaderTask()
 {
     ((IOManager*)this)->SubmitTask();
 }
@@ -28,6 +28,7 @@ extern "C" char* __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 
 // Formats the cell coordinates of the task's cell into apDescription using _sprintf_s and returns true.
 // @fnv 0x00527df0
+// src: XBOX_RETAIL_PDB 0x00527df0
 // pdb: ExteriorCellLoaderTask::GetDescription | ExteriorCellLoader.obj | retail, string-set bridge, high
 // pdb params: apDescription, aiBufferSize
 bool ExteriorCellLoaderTask::GetDescription(char* apDescription, unsigned int aiBufferSize)
@@ -44,7 +45,7 @@ char __fastcall GetTESRegionState(TES* tes)
     return (char)tes->bShowLANDborders;
 }
 
-struct FUN_005287e0_shell
+struct BSTask_IsCompleted_Class
 {
     int m_00;
     int m_04;
@@ -55,33 +56,33 @@ struct FUN_005287e0_shell
 
 // @fnv 0x005287e0
 // src: COMMUNITY 0x005287e0
-bool FUN_005287e0_shell::BSTask_IsCompleted()
+bool BSTask_IsCompleted_Class::BSTask_IsCompleted()
 {
     return m_0c == 5;
 }
 
-extern int DAT_0102d078;
+extern int LockFreeMapIterator_vtable;
 
-struct FUN_00528800_shell
+struct SetLockFreeMapIteratorVtable_Class
 {
     int m_val;
-    void UpdateFields_00528800();
+    void SetLockFreeMapIteratorVtable();
 };
 
 // @fnv 0x00528800
-// src: GUESS 0x00528800 (confidence: low)
-void FUN_00528800_shell::UpdateFields_00528800()
+// src: GUESS 0x00528800 (confidence: high)
+void SetLockFreeMapIteratorVtable_Class::SetLockFreeMapIteratorVtable()
 {
-    m_val = (int)&DAT_0102d078;
+    m_val = (int)&LockFreeMapIterator_vtable;
 }
 
-struct FUN_00528820_shell
+struct ClearField_Class
 {
     void ClearField();
 };
 
 // @fnv 0x00528820
-void FUN_00528820_shell::ClearField()
+void ClearField_Class::ClearField()
 {
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 8) = 0;
 }
@@ -89,6 +90,7 @@ void FUN_00528820_shell::ClearField()
 extern "C" void __cdecl _Deallocate(void*);
 
 // @fnv 0x00527c70
+// src: XBOX_RETAIL_PDB 0x00527c70
 // pdb: ExteriorCellLoaderTask::~ExteriorCellLoaderTask | ExteriorCellLoader.obj | retail, upstream name already matches, high
 ExteriorCellLoaderTask::~ExteriorCellLoaderTask()
 {
@@ -98,21 +100,21 @@ ExteriorCellLoaderTask::~ExteriorCellLoaderTask()
 
 extern int g_TES;
 
-struct FUN_005287b0_shell
+struct ExteriorCellLoader
 {
     void ExteriorCellLoader_AttachLoadedCell(TESObjectCELL* apCell);
 };
 
 // If the cell has a node, add it to the TES cell buffer.
 // @fnv 0x005287b0
-// src: XBOX_PDB 0x005287b0
+// src: XBOX_RETAIL_PDB 0x005287b0
 // pdb: ExteriorCellLoader::AttachLoadedCell | ExteriorCellLoader.obj | retail, upstream name already matches, high
 // pdb params: apCell
-void FUN_005287b0_shell::ExteriorCellLoader_AttachLoadedCell(TESObjectCELL* apCell)
+void ExteriorCellLoader::ExteriorCellLoader_AttachLoadedCell(TESObjectCELL* apCell)
 {
     if (apCell)
     {
-        if (apCell->Get3D_00545cb0())
+        if (apCell->TESObjectCELL_Get3D())
         {
             ((TES*)g_TES)->AddToBuffer(apCell);
         }
@@ -125,6 +127,7 @@ struct DH
 };
 extern DH* g_dataHandler;
 // @fnv 0x00527d80
+// src: XBOX_RETAIL_PDB 0x00527d80
 // pdb: ExteriorCellLoaderTask::Cancel | ExteriorCellLoader.obj | retail, upstream name already matches, high
 // pdb params: aePreviousState, apTaskOwner
 void ExteriorCellLoaderTask::Cancel(BS_TASK_STATE, void*)
@@ -134,17 +137,18 @@ void ExteriorCellLoaderTask::Cancel(BS_TASK_STATE, void*)
     (*(TESWorldSpace**)((char*)this + 0x18))->GetCellAtGridCoord(((IntPoint2D*)*(void**)((char*)this + 0x1c))->iX, ((IntPoint2D*)*(void**)((char*)this + 0x1c))->iY);
 }
 
-struct FUN_00528840_shell : public FUN_00528800_shell
+struct LockFreeMap_unsigned_int_NiPointer_ExteriorCellLoaderTask_LockFreeMapIterator : public SetLockFreeMapIteratorVtable_Class
 {
-    void* FUN_00528840(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00528800, then deallocates this when flags has bit 0 set, and returns this.
+// Calls SetLockFreeMapIteratorVtable, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x00528840
+// src: EXE 0x00528840
 // pdb: LockFreeMap<unsigned int,NiPointer<ExteriorCellLoaderTask> >::LockFreeMapIterator::`scalar deleting destructor' | ExteriorCellLoader.obj | retail, vtable slot, high
-void* FUN_00528840_shell::FUN_00528840(unsigned int flags)
+void* LockFreeMap_unsigned_int_NiPointer_ExteriorCellLoaderTask_LockFreeMapIterator::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateFields_00528800();
+    SetLockFreeMapIteratorVtable();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -160,6 +164,7 @@ struct MyCellEx
     TESObjectCELL* pObj;
 };
 // @fnv 0x00527cb0
+// src: XBOX_RETAIL_PDB 0x00527cb0
 // pdb: ExteriorCellLoaderTask::Run | ExteriorCellLoader.obj | retail, upstream name already matches, high
 void ExteriorCellLoaderTask::Run()
 {
@@ -168,6 +173,7 @@ void ExteriorCellLoaderTask::Run()
 }
 
 // @fnv 0x00527d00
+// src: XBOX_RETAIL_PDB 0x00527d00
 // pdb: ExteriorCellLoaderTask::PostProcess | ExteriorCellLoader.obj | retail, vtable slot, high
 void ExteriorCellLoaderTask::Finish()
 {
@@ -177,7 +183,7 @@ void ExteriorCellLoaderTask::Finish()
         {
             if (*(unsigned char*)(*(char**)((char*)this + 0x1c) + 0x10) != 0)
             {
-                (*(FUN_005287b0_shell**)((char*)this + 0x18))->ExteriorCellLoader_AttachLoadedCell((TESObjectCELL*)*(int*)(*(char**)((char*)this + 0x1c) + 0xc));
+                (*(ExteriorCellLoader**)((char*)this + 0x18))->ExteriorCellLoader_AttachLoadedCell((TESObjectCELL*)*(int*)(*(char**)((char*)this + 0x1c) + 0xc));
             }
         }
     }
@@ -190,7 +196,7 @@ struct WorldSpaceAccess : TESWorldSpace
 {
     CellEffects* __thiscall TESWorldSpace_LoadCell(int aiX, int aiY);
 };
-// FUN_00546fb0 returns landscape data, not a scene node.
+// GetLand returns landscape data, not a scene node.
 struct LandscapeEffects
 {
     void __thiscall TESObjectLAND_LoadVertices(bool abLoad3D);
@@ -207,20 +213,20 @@ struct CellEffects : TESObjectCELL
     bool __thiscall TESClimate_GetVolatilityIndex();
     float __thiscall TESObjectCELL_GetWaterHeight();
     void __thiscall SetFlag2(bool value);
-    bool __thiscall FUN_004518e0();
+    bool __thiscall HasWater_004518e0();
     void __thiscall SetByteAt54(bool value);
 };
 struct GameWorld : TES
 {
-    CellEffects* __thiscall FUN_00461330(int mode, int x, int y, WorldSpaceAccess* worldSpace);
+    CellEffects* __thiscall NewCell(int mode, int x, int y, WorldSpaceAccess* worldSpace);
 };
-extern GameWorld* DAT_011c3f2c;
-extern TES* DAT_011dea10;
+extern GameWorld* g_dataHandler_011c3f2c_2;
+extern TES* g_TES_011dea10;
 struct GlobalSettings
 {
-    unsigned char* __thiscall FUN_00408d60();
+    unsigned char* __thiscall Bool_00408d60();
 };
-extern GlobalSettings DAT_011c7adc;
+extern GlobalSettings bUseWater_011c7adc;
 void __cdecl BGSAutoWater_GeneratePlaceableWaterForCell(CellEffects* apCell);
 struct CellLoadData : IntPoint2D
 {
@@ -233,7 +239,7 @@ struct CellLoader
     void __thiscall ExteriorCellLoader_LoadCellData(CellLoadData* apCellData);
 };
 // @fnv 0x00528620
-// src: XBOX_PDB 0x00528620
+// src: XBOX_RETAIL_PDB 0x00528620
 // pdb: ExteriorCellLoader::LoadCellData | ExteriorCellLoader.obj | retail, upstream name already matches, high
 // pdb params: apCellData
 // pdb locals: pland, extents
@@ -244,13 +250,13 @@ void CellLoader::ExteriorCellLoader_LoadCellData(CellLoadData* apCellData)
         if (apCellData->cell == 0)
             apCellData->cell = apCellData->worldSpace->TESWorldSpace_LoadCell(apCellData->iX, apCellData->iY);
         if (apCellData->cell == 0)
-            apCellData->cell = DAT_011c3f2c->FUN_00461330(0, apCellData->iX, apCellData->iY, apCellData->worldSpace);
+            apCellData->cell = g_dataHandler_011c3f2c_2->NewCell(0, apCellData->iX, apCellData->iY, apCellData->worldSpace);
         apCellData->cell->GetOrCreateWidget();
         LandscapeEffects* pLandscape = apCellData->cell->TESObjectCELL_GetLand();
         if (pLandscape != 0)
         {
             pLandscape->TESObjectLAND_LoadVertices(true);
-            pLandscape->TESObjectLAND_DrawLandBorder(GetTESRegionState(DAT_011dea10));
+            pLandscape->TESObjectLAND_DrawLandBorder(GetTESRegionState(g_TES_011dea10));
         }
         if (!apCellData->cell->TESClimate_GetVolatilityIndex())
         {
@@ -258,7 +264,7 @@ void CellLoader::ExteriorCellLoader_LoadCellData(CellLoadData* apCellData)
             float position[2];
             apCellData->cell->TESObjectCELL_GetLand((NiPoint2*)position)->TESObjectLAND_GetMinMaxLandHeight();
             apCellData->cell->SetFlag2(position[0] < apCellData->cell->TESObjectCELL_GetWaterHeight());
-            if (*DAT_011c7adc.FUN_00408d60() && apCellData->cell->FUN_004518e0() && !apCellData->cell->TESClimate_GetVolatilityIndex())
+            if (*bUseWater_011c7adc.Bool_00408d60() && apCellData->cell->HasWater_004518e0() && !apCellData->cell->TESClimate_GetVolatilityIndex())
             {
                 BGSAutoWater_GeneratePlaceableWaterForCell(apCellData->cell);
             }
@@ -282,7 +288,7 @@ struct QueuedTask
     void Model_IncManualRefCount();
     void BSTask_int64_DecRefCount();
 };
-struct FUN_00528870_shell
+struct BSTaskManager___int64
 {
     void BSTaskManager_int64_RemoveTask(QueuedTask* pTask);
     bool BSTaskManager_int64_TryCancelTask(QueuedTask* apTask, void* apTaskOwner);
@@ -293,7 +299,7 @@ struct FUN_00528870_shell
 // pdb: BSTaskManager<__int64>::TryCancelTask | ExteriorCellLoader.obj | debug, call graph (shared callers), high
 // pdb params: apTask, apTaskOwner
 // pdb locals: estate
-bool FUN_00528870_shell::BSTaskManager_int64_TryCancelTask(QueuedTask* apTask, void* apTaskOwner)
+bool BSTaskManager___int64::BSTaskManager_int64_TryCancelTask(QueuedTask* apTask, void* apTaskOwner)
 {
     while (true)
     {

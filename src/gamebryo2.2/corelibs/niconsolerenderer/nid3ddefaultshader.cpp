@@ -10,18 +10,19 @@
 struct GeomX;
 struct GeometryTextureSetBufferView;
 struct StateX;
-struct S_00e7c720_State;
+struct BeginDefaultShaderPass_State;
 extern void __fastcall GetDefaultShaderLocalData(NiD3DDefaultShader* shader);
 extern unsigned int __fastcall FinishD3DShaderPass(
     NiD3DShader*, void*, void*, void*, void*, void*, void*, void*, void*);
 extern unsigned int __fastcall BeginD3DShaderPass(
-    NiD3DShader*, void*, void*, void*, void*, S_00e7c720_State*, void*, void*, void*);
+    NiD3DShader*, void*, void*, void*, void*, BeginDefaultShaderPass_State*, void*, void*, void*);
 extern void __fastcall SetDefaultShaderValue(NiD3DDefaultShader*, void*, unsigned int);
 unsigned int __fastcall CreateDefaultShaderPass(
     NiD3DDefaultShader*, void*, GeomX*, void*, GeometryTextureSetBufferView*, StateX*, void*, void*, void*);
 
 // Initializes the default shader without an exception-unwind path, as in the game.
 // @fnv 0x00e7c6b0
+// src: XBOX_RETAIL_PDB 0x00e7c6b0
 // pdb: NiD3DDefaultShader::NiD3DDefaultShader | NiD3DDefaultShader.obj | retail, string-set bridge, high
 __declspec(nothrow) NiD3DDefaultShader::NiD3DDefaultShader()
 {
@@ -32,7 +33,7 @@ __declspec(nothrow) NiD3DDefaultShader::NiD3DDefaultShader()
     m_spPixelConstantMap.m_pObject = 0;
     m_spVertexConstantMap.m_pObject = 0;
     m_uiCurrentPass = 0;
-    *(void**)this = (void*)DAT_010eecac;
+    *(void**)this = (void*)NiD3DDefaultShader_vtable;
     m_peFogPassArray = 0;
     m_uiFogPassArraySize = 0;
     m_pkLastState = 0;
@@ -118,9 +119,9 @@ extern void _delete(void*, unsigned int);
 void* __fastcall DestroyDefaultShader(NiD3DDefaultShader* shader, void*, unsigned int auiFlags)
 {
     void* p = shader->m_peFogPassArray;
-    *(void**)shader = (void*)DAT_010eecac;
+    *(void**)shader = (void*)NiD3DDefaultShader_vtable;
     NiFree(p);
-    shader->NiD3DShader::FUN_00e806c0();
+    shader->NiD3DShader::NiD3DShader_Destruct();
     if (auiFlags & 1)
     {
         _delete(shader, sizeof(NiD3DDefaultShader));
@@ -128,7 +129,7 @@ void* __fastcall DestroyDefaultShader(NiD3DDefaultShader* shader, void*, unsigne
     return shader;
 }
 
-struct S_00e7c720_Renderer
+struct BeginDefaultShaderPass_Renderer
 {
     virtual void f00();
     virtual void f01();
@@ -159,11 +160,11 @@ struct S_00e7c720_Renderer
     virtual void f26();
     virtual unsigned int f27(unsigned int v);
 };
-struct S_00e7c720_Mgr
+struct BeginDefaultShaderPass_Mgr
 {
     void ApplyRenderModes(void* a, void* b, int c);
 };
-struct S_00e7c720_Owner
+struct BeginDefaultShaderPass_Owner
 {
     int unk00;
     int unk04;
@@ -727,9 +728,9 @@ struct S_00e7c720_Owner
     int unk8bc;
     int unk8c0;
     int unk8c4;
-    S_00e7c720_Mgr* unk8c8;
+    BeginDefaultShaderPass_Mgr* unk8c8;
 };
-struct S_00e7c720_State
+struct BeginDefaultShaderPass_State
 {
     int unk00;
     int unk04;
@@ -745,14 +746,14 @@ struct S_00e7c720_State
 // pdb params: eSrcBlend, eDestBlend, bReturnBaseTextureAlpha, bReturnVertexColorAlpha
 // pdb locals: spTempD3DPass
 unsigned int __fastcall BeginDefaultShaderPass(
-    NiD3DDefaultShader* shader, void*, void* apArg1, void* apArg2, void* apArg3, S_00e7c720_State* apState,
+    NiD3DDefaultShader* shader, void*, void* apArg1, void* apArg2, void* apArg3, BeginDefaultShaderPass_State* apState,
     void* apArg5, void* apArg6, void* apArg7)
 {
-    reinterpret_cast<S_00e7c720_Renderer*>(shader->m_pkD3DRenderState)->f02(apState);
-    reinterpret_cast<S_00e7c720_Owner*>(shader->m_pkD3DRenderer)->unk8c8->ApplyRenderModes(apArg5, apState->unk14, 0);
-    unsigned int r = reinterpret_cast<unsigned int(__thiscall*)(NiD3DShader*, void*, void*, void*, S_00e7c720_State*, void*, void*, void*)>(
+    reinterpret_cast<BeginDefaultShaderPass_Renderer*>(shader->m_pkD3DRenderState)->f02(apState);
+    reinterpret_cast<BeginDefaultShaderPass_Owner*>(shader->m_pkD3DRenderer)->unk8c8->ApplyRenderModes(apArg5, apState->unk14, 0);
+    unsigned int r = reinterpret_cast<unsigned int(__thiscall*)(NiD3DShader*, void*, void*, void*, BeginDefaultShaderPass_State*, void*, void*, void*)>(
         BeginD3DShaderPass)(shader, apArg1, apArg2, apArg3, apState, apArg5, apArg6, apArg7);
-    shader->m_uiOldLightingValue = reinterpret_cast<S_00e7c720_Renderer*>(shader->m_pkD3DRenderState)->f27(0x89);
+    shader->m_uiOldLightingValue = reinterpret_cast<BeginDefaultShaderPass_Renderer*>(shader->m_pkD3DRenderState)->f27(0x89);
     return r;
 }
 
@@ -770,9 +771,9 @@ struct Sub30Cls
     void Create(unsigned int size, int a, int b);
 };
 
-extern void* DAT_0126f74c;
-extern unsigned int DAT_011bf558;
-extern unsigned int DAT_011bf55c;
+extern void* g_pCurrentShaderObject_0126f74c;
+extern unsigned int g_uiTextureStageSlotCount;
+extern unsigned int g_uiAvailableTextureSlotCount;
 extern void GetOwner(ShaderOwner** out);
 extern void* MakeSub30();
 
@@ -786,10 +787,10 @@ void __fastcall ConfigureDefaultShader(
 {
     ShaderOwner* p = 0;
     int delta = -1;
-    DAT_0126f74c = 0;
+    g_pCurrentShaderObject_0126f74c = 0;
     GetOwner(&p);
     void*& pSub30 = p->m_30;
-    DAT_0126f74c = p;
+    g_pCurrentShaderObject_0126f74c = p;
     if (pSub30 == 0)
     {
         pSub30 = MakeSub30();
@@ -798,8 +799,8 @@ void __fastcall ConfigureDefaultShader(
     // Preserve the incoming flag bytes without bool normalization.
     reinterpret_cast<unsigned char&>(shader->m_bBaseTextureAlphaNeeded) = a3;
     reinterpret_cast<unsigned char&>(shader->m_bVertexColorAlphaNeeded) = a4;
-    shader->m_uiRemainingStages = DAT_011bf558;
-    shader->m_uiRemainingTextures = DAT_011bf55c;
+    shader->m_uiRemainingStages = g_uiTextureStageSlotCount;
+    shader->m_uiRemainingTextures = g_uiAvailableTextureSlotCount;
     if (a3)
     {
         shader->m_uiRemainingStages += delta;
@@ -816,7 +817,7 @@ void __fastcall ConfigureDefaultShader(
     }
 }
 
-namespace fnv_00e7c830 {
+namespace fnv_CreatePass {
 struct PassRenderState
 {
     void Set(unsigned int state, unsigned int value, bool save);
@@ -878,7 +879,7 @@ struct ShaderPassManager
     bool Prepare(unsigned int count, int material);
     void Register(void* group, ShaderPass* pass);
 };
-extern ShaderPassManager* DAT_0126f74c;
+extern ShaderPassManager* g_pCurrentShaderObject_0126f74c;
 void __cdecl AssignStageFromPool(ShaderPass** pass);
 
 // Prepares a pass slot, configures render states and texture binding from the material, registers the pass, and returns it.
@@ -886,7 +887,7 @@ void __cdecl AssignStageFromPool(ShaderPass** pass);
 ShaderPass* __fastcall CreateDefaultShaderTexturePass(
     NiD3DDefaultShader* shader, void*, ShaderMaterial* material, unsigned int value)
 {
-    if (!DAT_0126f74c || !DAT_0126f74c->Prepare(1, material != 0))
+    if (!g_pCurrentShaderObject_0126f74c || !g_pCurrentShaderObject_0126f74c->Prepare(1, material != 0))
         return 0;
     ShaderPass* pass = 0;
     AssignStageFromPool(&pass);
@@ -944,32 +945,32 @@ ShaderPass* __fastcall CreateDefaultShaderTexturePass(
             --shader->m_uiRemainingTextures;
     }
     --shader->m_uiRemainingStages;
-    DAT_0126f74c->Register(DAT_0126f74c->group, result);
+    g_pCurrentShaderObject_0126f74c->Register(g_pCurrentShaderObject_0126f74c->group, result);
     if (pass)
         pass->Release();
     return result;
 }
-}  // namespace fnv_00e7c830
+}  // namespace fnv_CreatePass
 
-namespace fnv_00e7ca20 {
-extern unsigned int DAT_0126f74c;
+namespace fnv_ConfigureDefaultShaderTexture {
+extern unsigned int g_pCurrentShaderObject_0126f74c;
 
-struct FUN_00e7ca20_setter
+struct ConfigureDefaultShaderTexture_setter
 {
     void SetStageValue(int a, int b, int c);
 };
 
-struct FUN_00e7ca20_holder
+struct ConfigureDefaultShaderTexture_holder
 {
     unsigned int unk00, unk04, unk08, unk0c;
-    FUN_00e7ca20_setter* m_10;
+    ConfigureDefaultShaderTexture_setter* m_10;
 };
 
 // Configures the alpha texture stage and clears the remaining stage and texture counts.
 // @fnv 0x00e7ca20
 void __fastcall ConfigureDefaultShaderTexture(NiD3DDefaultShader* shader, void*, void* p)
 {
-    if (DAT_0126f74c != 0)
+    if (g_pCurrentShaderObject_0126f74c != 0)
     {
         if (shader->m_bBaseTextureAlphaNeeded != 0 && p != 0)
         {
@@ -980,8 +981,8 @@ void __fastcall ConfigureDefaultShaderTexture(NiD3DDefaultShader* shader, void*,
             {
                 c = (unsigned short)shader->m_uiMaxTextureIndex;
             }
-            FUN_00e7ca20_holder* pHolder = reinterpret_cast<FUN_00e7ca20_holder*(__thiscall*)(NiD3DDefaultShader*, void*, unsigned int)>(
-                fnv_00e7c830::CreateDefaultShaderTexturePass)(shader, p, (unsigned int)c);
+            ConfigureDefaultShaderTexture_holder* pHolder = reinterpret_cast<ConfigureDefaultShaderTexture_holder*(__thiscall*)(NiD3DDefaultShader*, void*, unsigned int)>(
+                fnv_CreatePass::CreateDefaultShaderTexturePass)(shader, p, (unsigned int)c);
             if (pHolder != 0)
             {
                 pHolder->m_10->SetStageValue(1, 3, 0);
@@ -1000,7 +1001,7 @@ void __fastcall ConfigureDefaultShaderTexture(NiD3DDefaultShader* shader, void*,
         shader->m_uiRemainingTextures = 0;
     }
 }
-}  // namespace fnv_00e7ca20
+}  // namespace fnv_ConfigureDefaultShaderTexture
 
 struct StageX
 {
@@ -1066,7 +1067,7 @@ struct GeometryTextureSetBufferView
     char unk05;
     char unk06;
     unsigned char m_ucCount;
-    bool FUN_00e8eeb0();
+    bool HasPendingPackets();
 };
 struct SkinX
 {
@@ -1142,7 +1143,7 @@ unsigned int __fastcall CreateDefaultShaderPass(
 {
     if (!pkGeometry)
     {
-        if (!pkData || !pkData->FUN_00e8eeb0() || !pkState)
+        if (!pkData || !pkData->HasPendingPackets() || !pkState)
             return 0xffffffff;
     }
     else if (!pkData)
@@ -1186,7 +1187,7 @@ unsigned int __fastcall CreateDefaultShaderPass(
             if (usIdx > shader->m_uiMaxTextureIndex)
                 usIdx = (unsigned short)shader->m_uiMaxTextureIndex;
             pkPass = reinterpret_cast<PassX*(__thiscall*)(NiD3DDefaultShader*, MapX*, unsigned int)>(
-                fnv_00e7c830::CreateDefaultShaderTexturePass)(shader, pkMap, usIdx);
+                fnv_CreatePass::CreateDefaultShaderTexturePass)(shader, pkMap, usIdx);
             if (bAlpha)
             {
                 pkPass->m_pkStage->SetStageValue(1, 4, 0);
@@ -1203,12 +1204,12 @@ unsigned int __fastcall CreateDefaultShaderPass(
         else
         {
             pkPass = reinterpret_cast<PassX*(__thiscall*)(NiD3DDefaultShader*, MapX*, unsigned int)>(
-                fnv_00e7c830::CreateDefaultShaderTexturePass)(shader, 0, 0);
+                fnv_CreatePass::CreateDefaultShaderTexturePass)(shader, 0, 0);
             pkPass->m_pkStage->SetStageValue(1, 2, 0);
             pkPass->m_pkStage->SetStageValue(4, 2, 0);
         }
         reinterpret_cast<void(__thiscall*)(NiD3DDefaultShader*, MapX*)>(
-            fnv_00e7ca20::ConfigureDefaultShaderTexture)(shader, pkMap);
+            fnv_ConfigureDefaultShaderTexture::ConfigureDefaultShaderTexture)(shader, pkMap);
     }
     return 0;
 }

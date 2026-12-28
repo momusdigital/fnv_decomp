@@ -14,9 +14,9 @@ int __cdecl Object_GetCurrentState() {
 
 struct Built { int field00; short field04; int field08; int __thiscall hkpToiContactPointViewer_hkpToiContactPointViewer(int); };
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-// Allocates a 0x2c-byte Built via the global allocator, sets its field04 to 0x2c, calls FUN_00d682d0(arg), and returns result+8 or 0.
+// Allocates a 0x2c-byte Built via the global allocator, sets its field04 to 0x2c, calls hkpToiContactPointViewer::hkpToiContactPointViewer(arg), and returns result+8 or 0.
 // @fnv 0x00d686b0
-// src: XBOX_PDB 0x00d686b0
+// src: XBOX_RETAIL_PDB 0x00d686b0
 // pdb: hkpToiContactPointViewer::create | hkpToiContactPointViewer.obj | retail, upstream name already matches, high
 // pdb params: contexts
 int __cdecl hkpToiContactPointViewer_create(int contexts)
@@ -38,7 +38,7 @@ struct SpawnedChild {
     void Dispatch(int mousePositionInWorld);
 };
 
-struct FUN_00d66bf0_cls {
+struct DispatchToChild_Class {
     int unk00;
     int unk04;
     int unk08;
@@ -56,7 +56,7 @@ struct FUN_00d66bf0_cls {
 };
 
 // @fnv 0x00d66bf0
-void FUN_00d66bf0_cls::DispatchToChild(int arg)
+void DispatchToChild_Class::DispatchToChild(int arg)
 {
     SpawnedChild* child = m_pChildObject;
     if (child != 0 && child->m_i08 != 0) {
@@ -68,7 +68,7 @@ struct Target {
     void hkpWorld_removeContactListener(void* collisionListener);
 };
 
-struct FUN_00d682a0_cls {
+struct InvokeTargetWithSelfOffset_Class {
     int unk00;
     int unk04;
     int unk08;
@@ -81,24 +81,24 @@ struct FUN_00d682a0_cls {
     void InvokeTargetWithSelfOffset(Target* apTarget);
 };
 
-// Calls apTarget->FUN_00c91a20 with a pointer to this+8, or null if this-0x20 is null.
+// Calls apTarget->removeContactListener with a pointer to this+8, or null if this-0x20 is null.
 // @fnv 0x00d682a0
 // pdb: hkpToiContactPointViewer::operator new | hkpToiContactPointViewer.obj | debug, object-file run extension, low
 // pdb params: nbytes
-void FUN_00d682a0_cls::InvokeTargetWithSelfOffset(Target* apTarget)
+void InvokeTargetWithSelfOffset_Class::InvokeTargetWithSelfOffset(Target* apTarget)
 {
     apTarget->hkpWorld_removeContactListener(((char*)this - 0x20) != 0 ? (char*)this + 8 : 0);
 }
 
-extern char DAT_0104dd7c[];
-extern char DAT_010d1f0c[];
-extern char DAT_010d1eec[];
-extern char DAT_010d1edc[];
-extern char DAT_010d1ebc[];
+extern char hkpContactListener_vtable[];
+extern char hkpToiContactPointViewer_vtable_010d1f0c[];
+extern char Part1_t_vtable[];
+extern char hkpToiContactPointViewer_vtable_010d1edc[];
+extern char hkpToiContactPointViewer_vtable[];
 
-void __stdcall FUN_00ddccb0(int contexts);
+void __stdcall hkpWorldViewerBase_Class(int contexts);
 
-struct FUN_00d682d0_cls {
+struct hkpToiContactPointViewer {
     int unk00;
     int unk04;
     int unk08;
@@ -114,19 +114,19 @@ struct FUN_00d682d0_cls {
     void* hkpToiContactPointViewer_hkpToiContactPointViewer(int contexts);
 };
 
-// Calls FUN_00ddccb0 with a1, then stores five DAT_ pointers into this at offsets 0x28, 0x00, 0x08, 0x20 and 0x28, and returns this.
+// Calls hkpWorldViewerBase_Class with a1, then stores five DAT_ pointers into this at offsets 0x28, 0x00, 0x08, 0x20 and 0x28, and returns this.
 // @fnv 0x00d682d0
-// src: HAVOK_LIB 0x00d682d0
+// src: XBOX_RETAIL_PDB 0x00d682d0
 // pdb: hkpToiContactPointViewer::hkpToiContactPointViewer | hkpToiContactPointViewer.obj | retail, upstream name already matches, high
 // pdb params: contexts
-void* FUN_00d682d0_cls::hkpToiContactPointViewer_hkpToiContactPointViewer(int contexts)
+void* hkpToiContactPointViewer::hkpToiContactPointViewer_hkpToiContactPointViewer(int contexts)
 {
-    FUN_00ddccb0(contexts);
-    *(void* volatile*)((char*)this + 0x28) = (void*)&DAT_0104dd7c;
-    *(void* volatile*)((char*)this + 0x00) = (void*)&DAT_010d1f0c;
-    *(void* volatile*)((char*)this + 0x08) = (void*)&DAT_010d1eec;
-    *(void* volatile*)((char*)this + 0x20) = (void*)&DAT_010d1edc;
-    *(void* volatile*)((char*)this + 0x28) = (void*)&DAT_010d1ebc;
+    hkpWorldViewerBase_Class(contexts);
+    *(void* volatile*)((char*)this + 0x28) = (void*)&hkpContactListener_vtable;
+    *(void* volatile*)((char*)this + 0x00) = (void*)&hkpToiContactPointViewer_vtable_010d1f0c;
+    *(void* volatile*)((char*)this + 0x08) = (void*)&Part1_t_vtable;
+    *(void* volatile*)((char*)this + 0x20) = (void*)&hkpToiContactPointViewer_vtable_010d1edc;
+    *(void* volatile*)((char*)this + 0x28) = (void*)&hkpToiContactPointViewer_vtable;
     return this;
 }
 
@@ -147,20 +147,20 @@ struct Sub {
     virtual void v1(void* item);
 };
 
-class FUN_00d68310_cls {
+class hkpToiContactPointViewer_View {
 public:
     int unk00; int unk04; int unk08; int unk0c;
     int unk10; int unk14;
     Sub m_sub;          // +0x18
     ItemList* m_kNode;   // +0x1c
-    void ProcessEntries_00d68310();
+    void hkpToiContactPointViewer_init();
 };
 
 // Iterates the item list and calls m_sub.v1 on each item until the list ends or the count is reached.
 // @fnv 0x00d68310
-// src: GUESS 0x00d68310 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d68310
 // pdb: hkpToiContactPointViewer::init | hkpToiContactPointViewer.obj | retail, vtable slot, high
-void FUN_00d68310_cls::ProcessEntries_00d68310() {
+void hkpToiContactPointViewer_View::hkpToiContactPointViewer_init() {
     int i = 0;
     while (m_kNode != 0) {
         if (i >= m_kNode->count) break;
@@ -234,7 +234,7 @@ struct ParentBase_t
     void Init();
 };
 
-class FUN_00d68350_cls : public Part0_t, public Part1_t
+class hkpToiContactPointViewer_Class : public Part0_t, public Part1_t
 {
 public:
     int m_u0c;
@@ -252,7 +252,7 @@ public:
 // @fnv 0x00d68350
 // src: XBOX_RETAIL_PDB 0x00d68350
 // pdb: hkpToiContactPointViewer::~hkpToiContactPointViewer | hkpToiContactPointViewer.obj | retail, object-file gap fill, high
-void FUN_00d68350_cls::hkpToiContactPointViewer_dtor()
+void hkpToiContactPointViewer_Class::hkpToiContactPointViewer_dtor()
 {
     int i = 0;
     this->Part0_t::~Part0_t();
@@ -279,17 +279,17 @@ struct StateTarget {
 
 extern StateTarget* g_stateTarget;
 extern int g_stateResult;
-extern const char str_010d1ea0[];
+extern const char str_ContactPointsTOI[];
 
 // @fnv 0x00d686f0
 // src: XBOX_RETAIL_PDB 0x00d686f0
 // pdb: hkpToiContactPointViewer::registerViewer | hkpToiContactPointViewer.obj | retail, string-set bridge, high
 void hkpToiContactPointViewer_registerViewer()
 {
-    g_stateResult = g_stateTarget->Dispatch(str_010d1ea0, hkpToiContactPointViewer_create);
+    g_stateResult = g_stateTarget->Dispatch(str_ContactPointsTOI, hkpToiContactPointViewer_create);
 }
 
-struct FUN_00d68270_Base0 {
+struct hkpPhysicsContextWorldListener_Base0 {
     int unk00;
     int unk04;
     int unk08;
@@ -299,32 +299,32 @@ struct FUN_00d68270_Base0 {
     int unk18;
     int unk1C;
 };
-struct FUN_00d68270_Base1 {
+struct hkpPhysicsContextWorldListener_Base1 {
     int unk00;
     int unk04;
-    void ForwardCall_00d68270(struct FUN_00d68270_Arg* arg);
+    void worldAddedCallback(struct hkpWorld_Arg* arg);
 };
-struct FUN_00d68270_Base2 {
+struct hkpPhysicsContextWorldListener_Base2 {
     int unk00;
 };
-struct FUN_00d68270_Derived : public FUN_00d68270_Base0, public FUN_00d68270_Base1, public FUN_00d68270_Base2 {
+struct hkpPhysicsContextWorldListener_Derived : public hkpPhysicsContextWorldListener_Base0, public hkpPhysicsContextWorldListener_Base1, public hkpPhysicsContextWorldListener_Base2 {
 };
-struct FUN_00d68270_Arg {
-    void hkpWorld_addContactListener(FUN_00d68270_Base2* collisionListener);
+struct hkpWorld_Arg {
+    void hkpWorld_addContactListener(hkpPhysicsContextWorldListener_Base2* collisionListener);
 };
-// Calls arg->FUN_00c93a20 with the address 8 bytes past this, treated as the Base2 part of the enclosing Derived object.
+// Calls arg->addContactListener with the address 8 bytes past this, treated as the Base2 part of the enclosing Derived object.
 // @fnv 0x00d68270
-// src: GUESS 0x00d68270 (confidence: low)
-void FUN_00d68270_Base1::ForwardCall_00d68270(FUN_00d68270_Arg* arg)
+// src: XBOX_RETAIL_PDB 0x00d68270
+void hkpPhysicsContextWorldListener_Base1::worldAddedCallback(hkpWorld_Arg* arg)
 {
-    arg->hkpWorld_addContactListener(reinterpret_cast<FUN_00d68270_Derived*>(reinterpret_cast<char*>(this) - sizeof(FUN_00d68270_Base0)));
+    arg->hkpWorld_addContactListener(reinterpret_cast<hkpPhysicsContextWorldListener_Derived*>(reinterpret_cast<char*>(this) - sizeof(hkpPhysicsContextWorldListener_Base0)));
 }
 
 // sub ecx,0x20; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x20).
 struct PrimaryBase
 {
-    virtual void FUN_00d68710();
+    virtual void hkpPhysicsContextWorldListener_ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0c;
@@ -336,47 +336,48 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00d68710();
+    virtual void hkpPhysicsContextWorldListener_ScalarDeletingDestructor();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d68710
-    virtual void FUN_00d68710();
+// src: EXE 0x00d68710
+    virtual void hkpPhysicsContextWorldListener_ScalarDeletingDestructor();
 };
 
 Derived::Derived()
 {
 }
 
-// FUN_00d68720 : MSVC this-adjusting thunk  (sub ecx, 0x08 ; jmp <impl>)
-struct A1_00d68720 {
-    A1_00d68720();
-    virtual void AdjustThisAndForward_00d68720();
+// ScalarDeletingDestructor : MSVC this-adjusting thunk  (sub ecx, 0x08 ; jmp <impl>)
+struct hkProcess_A1 {
+    hkProcess_A1();
+    virtual void hkProcess_ScalarDeletingDestructor();
     char pad[0x04];
 };
-struct A2_00d68720 {
-    A2_00d68720();
-    virtual void AdjustThisAndForward_00d68720();
+struct hkProcess_A2 {
+    hkProcess_A2();
+    virtual void hkProcess_ScalarDeletingDestructor();
 };
-struct Own_00d68720 : A1_00d68720, A2_00d68720 {
-    Own_00d68720();
+struct hkBaseObject_Own : hkProcess_A1, hkProcess_A2 {
+    hkBaseObject_Own();
     virtual void key_fn();
 // @fnv 0x00d68720
-// src: GUESS 0x00d68720 (confidence: low)
-    void AdjustThisAndForward_00d68720();
+// src: EXE 0x00d68720
+    void hkProcess_ScalarDeletingDestructor();
 };
-Own_00d68720::Own_00d68720() { }
-void Own_00d68720::key_fn() { }
-Own_00d68720* make_00d68720() { static Own_00d68720 o; return &o; }
+hkBaseObject_Own::hkBaseObject_Own() { }
+void hkBaseObject_Own::key_fn() { }
+hkBaseObject_Own* ScalarDeletingDestructor() { static hkBaseObject_Own o; return &o; }
 
-namespace fnv_00d68730 {
+namespace fnv_ScalarDeletingDestructor {
 // sub ecx,0x28; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x28).
 struct PrimaryBase
 {
-    virtual void FUN_00d68730();
+    virtual void hkpContactListener_ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0c;
@@ -390,33 +391,34 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00d68730();
+    virtual void hkpContactListener_ScalarDeletingDestructor();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d68730
-    virtual void FUN_00d68730();
+// src: EXE 0x00d68730
+    virtual void hkpContactListener_ScalarDeletingDestructor();
 };
 
 Derived::Derived()
 {
 }
-}  // namespace fnv_00d68730
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00d68740 {
+namespace fnv_ScalarDeletingDestructor_00d68740 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00d68740 {
+struct hkBaseObject {
     unsigned short m_u04;
     unsigned short m_u06;
-    FUN_00d68740();
-    virtual ~FUN_00d68740();
+    hkBaseObject();
+    virtual ~hkBaseObject();
     static void operator delete(void* apMemory)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
-        unsigned int uiSize = ((FUN_00d68740*)apMemory)->m_u04;
+        unsigned int uiSize = ((hkBaseObject*)apMemory)->m_u04;
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
         // This allocator frees through vtable slot 2; the shared Free declaration is nonvirtual.
         typedef void (__thiscall* FreeFunction)(hkMemoryAllocator*, void*, unsigned int);
@@ -426,17 +428,18 @@ struct FUN_00d68740 {
 
 // Constructor that zero-initializes m_u04 and m_u06.
 // @fnv 0x00d68740
+// src: EXE 0x00d68740
 // pdb: hkpToiContactPointViewer::`scalar deleting destructor' | hkpToiContactPointViewer.obj | retail, vtable slot, high
-FUN_00d68740::FUN_00d68740()
+hkBaseObject::hkBaseObject()
 {
     m_u04 = 0;
     m_u06 = 0;
 }
-}  // namespace fnv_00d68740
+}  // namespace fnv_ScalarDeletingDestructor_00d68740
 
 #include <math.h>
 
-// Exe 0x00d683b0 FUN_00d683b0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d683b0 hkToiContactPointViewer_displayArrow: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct { float lane0, lane1, lane2, lane3; };
@@ -463,15 +466,15 @@ extern "C" LocalM128 _mm_setzero_ps(void);
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-extern float DAT_0104da4c;
-extern float DAT_01011d78;
-extern float DAT_01017718;
-extern float DAT_01016248;
-extern float DAT_01019de0;
-extern float DAT_010c69c4;
-__declspec(selectany) extern const float DAT_010c69c0=(0.85f-1.0f);
-extern float DAT_010ec7f0;
-extern unsigned long DAT_0126835c;
+extern float LC_EPS;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
+extern float kFloat_0p85_01019de0;
+extern float kFloat_0p15;
+__declspec(selectany) extern const float kFloat_m0p15=(0.85f-1.0f);
+extern float ones_010ec7f0;
+extern unsigned long g_pMonitorStream_0126835c;
 
 // The unit keeps its own __m128 (float lanes only, so /GS adds no cookie); hkVector4.h uses it.
 #include "../../../../../../../include/hkVector4.h"
@@ -512,9 +515,9 @@ __forceinline LocalM128 lengthSquared3(LocalM128 v) {
 
 __forceinline LocalM128 sqrtInverse(LocalM128 len2) {
     LocalM128 y0 = _mm_rsqrt_ss(len2);
-    LocalM128 zero = _mm_set_ss(DAT_01011d78);
-    LocalM128 three = _mm_set_ss(DAT_01017718);
-    LocalM128 half = _mm_set_ss(DAT_01016248);
+    LocalM128 zero = _mm_set_ss(g_fZeroE36120_01011d78);
+    LocalM128 three = _mm_set_ss(kFloat_3_01017718);
+    LocalM128 half = _mm_set_ss(kFloat_0p5_01016248);
     LocalM128 r2 = _mm_mul_ss(_mm_mul_ss(len2, y0), y0);
     LocalM128 eq = _mm_cmpeq_ss(len2, zero);
     LocalM128 inv = _mm_mul_ss(_mm_mul_ss(half, y0), _mm_sub_ss(three, r2));
@@ -527,7 +530,7 @@ __forceinline LocalM128 splat(float s) {
 }
 
 // @fnv 0x00d683b0
-// src: XBOX_PDB 0x00d683b0
+// src: XBOX_RETAIL_PDB 0x00d683b0
 // pdb: hkToiContactPointViewer_displayArrow | hkpToiContactPointViewer.obj | retail, upstream name already matches, high
 // pdb params: handler, from, dir, color, id, tag
 // pdb locals: p1, p0, to, ort
@@ -536,7 +539,7 @@ static __declspec(noinline) void hkToiContactPointViewer_displayArrow(Handler* h
 
     _mm_store_ss(&lenSq, lengthSquared3(dir->v));
     if (lenSq > 1.1920928955078125e-07f) {
-        { MonStream* s = (MonStream*)TlsGetValue(DAT_0126835c);
+        { MonStream* s = (MonStream*)TlsGetValue(g_pMonitorStream_0126835c);
         if (s->m_kRayEnd < s->m_cap) {
             TimerCmd* h = s->m_kRayEnd;
             h->m_pCommandName = "TtToiDisplayArrow";
@@ -571,18 +574,18 @@ static __declspec(noinline) void hkToiContactPointViewer_displayArrow(Handler* h
         LocalM128 inv = sqrtInverse(lengthSquared3(endpoints.perp.v));
         LocalM128 len = _mm_sqrt_ss(lengthSquared3(dir->v));
         LocalM128 perpS = _mm_mul_ps(_mm_mul_ps(endpoints.perp.v, _mm_shuffle_ps(inv, inv, 0)), _mm_shuffle_ps(len, len, 0));
-        float coeff = DAT_01019de0;
+        float coeff = kFloat_0p85_01019de0;
         LocalM128 cb = splat(coeff);
-        LocalM128 one = _mm_load_ps(&DAT_010ec7f0);
+        LocalM128 one = _mm_load_ps(&ones_010ec7f0);
         LocalM128 base = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, cb), from->v), _mm_mul_ps(cb, to.v));
-        float scalePos = DAT_010c69c4;
+        float scalePos = kFloat_0p15;
         endpoints.head1.v = _mm_add_ps(base, _mm_mul_ps(splat(scalePos), perpS));
-        float scaleNeg = DAT_010c69c0;
+        float scaleNeg = kFloat_m0p15;
         head2.v = _mm_add_ps(base, _mm_mul_ps(splat(scaleNeg), perpS));
         handler->DisplayLine(*from, to, color, id, tag);
         handler->DisplayLine(to, endpoints.head1, color, id, tag);
         handler->DisplayLine(to, head2, color, id, tag);
-        { MonStream* s = (MonStream*)TlsGetValue(DAT_0126835c);
+        { MonStream* s = (MonStream*)TlsGetValue(g_pMonitorStream_0126835c);
         if (s->m_kRayEnd < s->m_cap) {
             TimerCmd* h = s->m_kRayEnd;
             h->m_pCommandName = "Et";
@@ -601,45 +604,45 @@ void RenderLine(Handler* handler, hkVector4* direction, hkVector4* origin, int c
     hkToiContactPointViewer_displayArrow(handler, origin, direction, color, id, tag);
 }
 
-extern int DAT_01269004;
+extern int currentState_01269004;
 
-class S00d68670_hkBool {
+class hkpToiContactPointViewer_contactPointCallback_hkBool {
 public:
-    S00d68670_hkBool(bool b) { m_cBooleanValue = (char)b; }
+    hkpToiContactPointViewer_contactPointCallback_hkBool(bool b) { m_cBooleanValue = (char)b; }
     operator bool() const { return m_cBooleanValue != 0; }
     char m_cBooleanValue;
 };
 
-struct S00d68670_ContactPoint {
+struct hkpToiContactPointViewer_contactPointCallback_ContactPoint {
     hkVector4 m_vContactPosition;
     hkVector4 m_vSeparatingNormal;
     const hkVector4& getPosition() { return m_vContactPosition; }
     const hkVector4& getNormal() const { return m_vSeparatingNormal; }
 };
 
-struct S00d68670_Collidable {
+struct hkpToiContactPointViewer_contactPointCallback_Collidable {
     int unk00;
 };
 
-struct S00d68670_Entity {
+struct hkpToiContactPointViewer_contactPointCallback_Entity {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S00d68670_Collidable m_kCollidable;
-    const S00d68670_Collidable* getCollidable() const { return &m_kCollidable; }
+    hkpToiContactPointViewer_contactPointCallback_Collidable m_kCollidable;
+    const hkpToiContactPointViewer_contactPointCallback_Collidable* getCollidable() const { return &m_kCollidable; }
 };
 
-struct S00d68670_ContactPointEvent {
+struct hkpToiContactPointViewer_contactPointCallback_ContactPointEvent {
     void* m_pObservedSource;
-    S00d68670_Entity* m_apEntities[2];
+    hkpToiContactPointViewer_contactPointCallback_Entity* m_apEntities[2];
     void* m_pContactManager;
     int m_type;
-    S00d68670_ContactPoint* m_vContactPoint;
-    S00d68670_hkBool isToi() const { return m_type <= 0; }
+    hkpToiContactPointViewer_contactPointCallback_ContactPoint* m_vContactPoint;
+    hkpToiContactPointViewer_contactPointCallback_hkBool isToi() const { return m_type <= 0; }
 };
 
-struct S00d68670_WorldViewerBase {
+struct hkpToiContactPointViewer_contactPointCallback_WorldViewerBase {
     virtual void v00();
     int unk04;
     int unk08;
@@ -649,21 +652,21 @@ struct S00d68670_WorldViewerBase {
     int unk18;
 };
 
-struct S00d68670_ContactListener {
-    virtual void hkpToiContactPointViewer_contactPointCallback(const S00d68670_ContactPointEvent& event);
+struct hkpToiContactPointViewer_contactPointCallback_ContactListener {
+    virtual void hkpToiContactPointViewer_contactPointCallback(const hkpToiContactPointViewer_contactPointCallback_ContactPointEvent& event);
 };
 
-struct S00d68670_ToiContactPointViewer : S00d68670_WorldViewerBase, S00d68670_ContactListener {
-    virtual void hkpToiContactPointViewer_contactPointCallback(const S00d68670_ContactPointEvent& event);
+struct hkpToiContactPointViewer_contactPointCallback_ToiContactPointViewer : hkpToiContactPointViewer_contactPointCallback_WorldViewerBase, hkpToiContactPointViewer_contactPointCallback_ContactListener {
+    virtual void hkpToiContactPointViewer_contactPointCallback(const hkpToiContactPointViewer_contactPointCallback_ContactPointEvent& event);
 };
 
 // @fnv 0x00d68670
 // src: XBOX_PDB 0x00d68670
-void S00d68670_ToiContactPointViewer::hkpToiContactPointViewer_contactPointCallback(const S00d68670_ContactPointEvent& event)
+void hkpToiContactPointViewer_contactPointCallback_ToiContactPointViewer::hkpToiContactPointViewer_contactPointCallback(const hkpToiContactPointViewer_contactPointCallback_ContactPointEvent& event)
 {
     if (event.isToi())
     {
-        const S00d68670_Collidable* collidable = event.m_apEntities[0]->getCollidable();
-        hkToiContactPointViewer_displayArrow(m_pDisplayHandler, (hkVector4*)&event.m_vContactPoint->getPosition(), (hkVector4*)&event.m_vContactPoint->getNormal(), 0xffff0000, (int)collidable, DAT_01269004);
+        const hkpToiContactPointViewer_contactPointCallback_Collidable* collidable = event.m_apEntities[0]->getCollidable();
+        hkToiContactPointViewer_displayArrow(m_pDisplayHandler, (hkVector4*)&event.m_vContactPoint->getPosition(), (hkVector4*)&event.m_vContactPoint->getNormal(), 0xffff0000, (int)collidable, currentState_01269004);
     }
 }

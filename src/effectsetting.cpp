@@ -103,6 +103,7 @@ bool EffectSetting::HasNoAssociatedActorValue()
 
 // Loads an EffectSetting record from a TESFile, dispatching on chunk IDs to read editor ID, name, description, texture, model, data and counter effects.
 // @fnv 0x00407ac0
+// src: XBOX_RETAIL_PDB 0x00407ac0
 // pdb: EffectSetting::Load | EffectSetting.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: echunkid, pMessage, uiID, psetting
@@ -178,6 +179,7 @@ bool EffectSetting::Load(TESFile* apFile)
 
 // Resolves the effect's associated item, light, sounds and shaders by form ID, warns on missing forms, and marks the item initialized.
 // @fnv 0x00407e50
+// src: XBOX_RETAIL_PDB 0x00407e50
 // pdb: EffectSetting::InitItem | EffectSetting.obj | retail, string-set bridge, high
 // pdb locals: itempInt, itempint
 void EffectSetting::InitItem()
@@ -284,6 +286,7 @@ void EffectSetting::SetFlag(EffectFlag flag, bool value)
     value ? data.iFlags |= flag : data.iFlags &= ~flag;
 }
 // @fnv 0x00408970
+// src: XBOX_RETAIL_PDB 0x00408970
 // pdb: EffectSetting::QueueAssociatedItem | EffectSetting.obj | retail, upstream name already matches, high
 int EffectSetting::QueueAssociatedItem()
 {
@@ -301,14 +304,14 @@ int EffectSetting::NormalizeEffectLoadedCount()
     return m_iActorValue;
 }
 
-struct FUN_004077c0_shell : public TESForm
+struct IsTemporary_Class : public TESForm
 {
     bool TESForm_GetTemporary();
 };
 
 // @fnv 0x004077c0
 // src: XBOX_PDB 0x004077c0
-bool FUN_004077c0_shell::TESForm_GetTemporary()
+bool IsTemporary_Class::TESForm_GetTemporary()
 {
     return (*(unsigned int*)((char*)this + 8) & 0x4000) ? true : false;
 }
@@ -322,7 +325,7 @@ void* EffectSetting::TESDataHandler_GetRecipes()
 
 // @fnv 0x00407820
 // src: XBOX_PDB 0x00407820
-TESEffectShader* EffectSetting::GetEffectShader_00407820()
+TESEffectShader* EffectSetting::GetFormTwo_00407820()
 {
     return data.m_pEffectShader;
 }
@@ -374,7 +377,7 @@ float __cdecl abs(float);
 }
 
 // @fnv 0x00408820
-// src: XBOX_PDB 0x00408820
+// src: XBOX_DEBUG_PDB 0x00408820
 // pdb: NiAbs | EffectSetting.obj | debug, call graph, medium
 // pdb params: fValue
 double NiAbs_00408820(float fValue)
@@ -385,7 +388,7 @@ double NiAbs_00408820(float fValue)
 double __cdecl _fabs(double);
 
 // @fnv 0x00408860
-// src: XBOX_PDB 0x00408860
+// src: XBOX_DEBUG_PDB 0x00408860
 // pdb: fabsf | EffectSetting.obj | debug, call graph, medium
 // pdb params: _X
 float fabsf_00408860(float afValue)
@@ -393,15 +396,15 @@ float fabsf_00408860(float afValue)
     return (float)_fabs((double)afValue);
 }
 
-int __cdecl FUN_00ec6da0(const char*, const char*);
+int __cdecl CompareEvent(const char*, const char*);
 
 // @fnv 0x00408b20
-// src: XBOX_PDB 0x00408b20
+// src: XBOX_DEBUG_PDB 0x00408b20
 // pdb: BSstrcmp | EffectSetting.obj | debug, upstream name already matches, high
 // pdb params: apString1, apString2
 int __cdecl BSstrcmp(const char* apString1, const char* apString2)
 {
-    return FUN_00ec6da0(apString1, apString2);
+    return CompareEvent(apString1, apString2);
 }
 
 // @fnv 0x004ee4b0
@@ -411,14 +414,14 @@ void EffectSetting::BSShaderProperty_SetDepthBias(float afBaseCost)
     data.m_fBaseCost = afBaseCost;
 }
 
-struct FUN_00591300_shell : public TESFullName
+struct DestroyFullNameString_Class : public TESFullName
 {
     void BSStringT_Thunk();
 };
 
 // @fnv 0x00591300
-// src: GUESS 0x00591300 (confidence: medium)
-void FUN_00591300_shell::BSStringT_Thunk()
+// src: GUESS 0x00591300 (confidence: high)
+void DestroyFullNameString_Class::BSStringT_Thunk()
 {
     ((BSStringT<char>*)((char*)this + 4))->BSStringT<char>::~BSStringT<char>();
 }
@@ -458,15 +461,15 @@ void* __fastcall DestroyEffectSettingIfFlagged(EffectSetting* self, EffectDestro
     return self;
 }
 
-extern "C" short __cdecl FUN_00ec3bda(short);
+extern "C" short __cdecl SwapByteOrder16(short);
 
-// Replaces the short value pointed to by p with the result of FUN_00ec3bda applied to it.
+// Replaces the short value pointed to by p with the result of SwapByteOrder16 applied to it.
 // @fnv 0x00407a90
 // src: XBOX_PDB 0x00407a90
 void __cdecl BSEndian_00407a90(short* psValue)
 {
     short* tmp = psValue;
-    *tmp = FUN_00ec3bda(*tmp);
+    *tmp = SwapByteOrder16(*tmp);
 }
 
 // @fnv 0x00408550
@@ -476,10 +479,11 @@ int __fastcall GetEffectCounterCount(EffectSetting* self)
 }
 
 // @fnv 0x004086a0
+// src: XBOX_DEBUG_PDB 0x004086a0
 // pdb: EffectSetting::GetProjectileType | EffectSetting.obj | debug, call graph (shared callers), medium
 int __fastcall GetEffectFlagMode(EffectSetting* self)
 {
-    return (self->IsFlagSet_00403e60(0x2000000) ? 2 : 0) + (self->IsFlagSet_00403e60(0x4000000) ? 1 : 0);
+    return (self->EffectSetting_IsFlagSet(0x2000000) ? 2 : 0) + (self->EffectSetting_IsFlagSet(0x4000000) ? 1 : 0);
 }
 
 // Steps the int at offset 0xAC one unit toward zero and returns the resulting value.
@@ -493,7 +497,7 @@ int __fastcall ClampEffectCounterTowardZero(EffectSetting* self)
     return self->m_iEffectID;
 }
 
-// Converts the int at offset 0xac to float, passes it to FUN_00408820, stores the result back at 0xac and returns it.
+// Converts the int at offset 0xac to float, passes it to NiAbs, stores the result back at 0xac and returns it.
 // @fnv 0x004087e0
 int __fastcall NormalizeEffectCounter(EffectSetting* self)
 {
@@ -551,6 +555,7 @@ bool __fastcall BSStringsEqual(BSStringT<char>* self, BSStringArgument string)
 }
 
 // @fnv 0x00501c90
+// src: XBOX_DEBUG_PDB 0x00501c90
 // pdb: BSStringT<char>::StrCmp | BGSTerminal.obj | debug, call graph, high
 // pdb params: arString, abIgnoreCase
 int __fastcall CompareBSStrings(BSStringT<char>* self, BSStringCompareArguments args)
@@ -609,6 +614,7 @@ void __fastcall CopyEffectCounterValues(EffectSetting* self, EffectCounterSource
 
 // Copies fields from an EffectSetting into this object, assigning a new ref ID when this form is non-temporary and has no form ID.
 // @fnv 0x00407600
+// src: XBOX_RETAIL_PDB 0x00407600
 // pdb: EffectSetting::Copy | EffectSetting.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: psetting
@@ -653,6 +659,7 @@ void BSEndian(unsigned int*, EndianSizeTag<2>);
 
 // Byte-swaps the 4-byte fields at offsets 0x00-0x40 and the 2-byte field at 0x14 of this object via BSEndian.
 // @fnv 0x004078c0
+// src: XBOX_RETAIL_PDB 0x004078c0
 // pdb: EffectSetting::EffectSettingData::Endian | EffectSetting.obj | retail, call graph (shared callers), medium
 void EffectSetting__EffectSettingData::Endian()
 {
@@ -677,6 +684,7 @@ void EffectSetting__EffectSettingData::Endian()
 }
 
 // @fnv 0x00407230
+// src: XBOX_RETAIL_PDB 0x00407230
 // pdb: EffectSetting::~EffectSetting | EffectSetting.obj | retail, upstream name already matches, high
 EffectSetting::~EffectSetting()
 {
@@ -703,17 +711,18 @@ void __fastcall CopyEffectCounterValues(EffectSetting* self, EffectCounterSource
 double __fastcall GetEffectBaseCostForComparison(EffectSetting* setting);
 double __fastcall GetEffectCenterRadiusForComparison(EffectSetting* setting);
 
-extern int DAT_01183028;
-extern int DAT_011837c4;
-void* __cdecl FUN_00ec43fb(void* a1, int a2, int* a3, int* a4, int a5);
+extern int FNV_RTTI_TESForm;
+extern int RTTI_EffectSetting;
+void* __cdecl FNV_DynamicCast_00ec43fb(void* a1, int a2, int* a3, int* a4, int a5);
 
 // @fnv 0x004082f0
+// src: XBOX_RETAIL_PDB 0x004082f0
 // pdb: EffectSetting::Compare | EffectSetting.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: psetting, ptmp1, ptmp2, ptest1, ptest2
 bool EffectSetting::CompareWithBase(BaseFormComponent* apCompare)
 {
-    EffectSetting* other = (EffectSetting*)FUN_00ec43fb(apCompare, 0, &DAT_01183028, &DAT_011837c4, 0);
+    EffectSetting* other = (EffectSetting*)FNV_DynamicCast_00ec43fb(apCompare, 0, &FNV_RTTI_TESForm, &RTTI_EffectSetting, 0);
     if (other == 0)
         return 1;
     if (TESForm::Compare(reinterpret_cast<TESForm*>(apCompare)))

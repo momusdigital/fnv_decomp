@@ -3,8 +3,8 @@
 // with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /Od /Oy- /GS /EHsc /Gy /GF /Ob1 (unit lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton.
 
 
-extern int DAT_010173f0;
-extern "C" int DAT_011f6238;
+extern int npos_010173f0_2;
+extern "C" int g_memoryManager_011f6238_2;
 void __cdecl operator delete(void* _Ptr) throw();
 inline void* operator new(unsigned int, void* _Where) throw()
 {
@@ -13,11 +13,11 @@ inline void* operator new(unsigned int, void* _Where) throw()
 inline void operator delete(void*, void*) throw()
 {}
 namespace skac53 {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 extern "C" unsigned int __cdecl strlen(const char* _Str);
 extern "C" int __cdecl memcmp(const void* _Buf1, const void* _Buf2, unsigned int _Size);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -25,12 +25,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -149,12 +149,12 @@ struct BxString : public BxStringVal
     }
     BxString& assign(const BxString& _Right)
     {
-        return assign(_Right, 0, DAT_010173f0);
+        return assign(_Right, 0, npos_010173f0_2);
     }
     BxString(const BxString& _Right) : BxStringVal(_Right)
     {
         _Tidy();
-        assign(_Right, 0, DAT_010173f0);
+        assign(_Right, 0, npos_010173f0_2);
     }
     ~BxString()
     {
@@ -170,7 +170,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         do
         {
@@ -338,7 +338,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         return _Myptr()[_Off];
     }
@@ -353,7 +353,7 @@ struct BxString : public BxStringVal
         {
             _Count = _Num;
         }
-        if (DAT_010173f0 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
+        if (npos_010173f0_2 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
         {
             _Xlen();
         }
@@ -370,7 +370,7 @@ struct BxString : public BxStringVal
         {
             return append(*this, _Ptr - _Myptr(), _Count);
         }
-        if (DAT_010173f0 - _Mysize <= _Count)
+        if (npos_010173f0_2 - _Mysize <= _Count)
         {
             _Xlen();
         }
@@ -432,15 +432,15 @@ struct SeekBinaryFile
     skac53::GvFileHandle* pFile;
     virtual void v00();
     void FutBinaryFileC_close();
-    __declspec(noinline) bool ProcessAndReturnValue_00ac53a0(long offset);
+    __declspec(noinline) bool SeekToOffset(long offset);
 };
 
 // @fnv 0x00ac53a0
-// src: GUESS 0x00ac53a0 (confidence: low)
+// src: GUESS 0x00ac53a0 (confidence: high)
 // pdb: FutBinaryFileC::FutBinaryFileC | binaryFile.obj | retail, object-file run extension, low
 // pdb note: debug build links it to FutBinaryFileC::seek
 // pdb params: a_fileId
-bool SeekBinaryFile::ProcessAndReturnValue_00ac53a0(long offset)
+bool SeekBinaryFile::SeekToOffset(long offset)
 {
     if (pFile == 0)
     {

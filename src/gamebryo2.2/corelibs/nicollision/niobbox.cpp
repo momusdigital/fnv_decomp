@@ -66,7 +66,7 @@ inline NiPoint3 NiMatrix3::operator*(const NiPoint3& kV) const
 }
 #undef M3_ROW_DOT_V
 
-struct S_00eba480
+struct NiOBBox
 {
     NiPoint3 m_kCenter;
     NiPoint3 m_akAxes[3];
@@ -83,7 +83,7 @@ struct S_00eba480
 // src: XBOX_RETAIL_PDB 0x00eba480
 // pdb: NiOBBox::Transform | NiOBBox.obj | retail, call graph, high
 // pdb params: xform
-void S_00eba480::NiOBBox_Transform(const NiTransform& xform)
+void NiOBBox::NiOBBox_Transform(const NiTransform& xform)
 {
     m_kWorldCenter = xform.m_fScale * (xform.m_Rotate * m_kCenter) + xform.m_Translate;
     m_akWorldAxis[0] = xform.m_Rotate * m_akAxes[0];
@@ -94,9 +94,9 @@ void S_00eba480::NiOBBox_Transform(const NiTransform& xform)
     m_afWorldExtent[2] = m_afExtents[2] * xform.m_fScale;
 }
 
-extern double DAT_01032980;
+extern double kDouble_0p0001;
 
-struct S_00ebf4a0_Class
+struct NiOBBox_View
 {
     int unk00;
     int unk04;
@@ -129,7 +129,7 @@ struct S_00ebf4a0_Class
 // pdb: NiOBBox::ComputeNormal | NiOBBox.obj | retail, call graph, high
 // pdb params: p, normal
 // pdb locals: diff, fEpsilon, unitExtent
-void S_00ebf4a0_Class::NiOBBox_ComputeNormal(const NiPoint3* p, NiPoint3* normal)
+void NiOBBox_View::NiOBBox_ComputeNormal(const NiPoint3* p, NiPoint3* normal)
 {
     NiPoint3 norm;
     norm.x = unk6C;
@@ -137,17 +137,17 @@ void S_00ebf4a0_Class::NiOBBox_ComputeNormal(const NiPoint3* p, NiPoint3* normal
     norm.z = unk74;
     norm.Unitize_004a0c10();
 
-    if (norm.x <= DAT_01032980)
+    if (norm.x <= kDouble_0p0001)
     {
         *normal = unk48;
         return;
     }
-    if (norm.y <= DAT_01032980)
+    if (norm.y <= kDouble_0p0001)
     {
         *normal = unk54;
         return;
     }
-    if (norm.z <= DAT_01032980)
+    if (norm.z <= kDouble_0p0001)
     {
         *normal = unk60;
         return;
@@ -191,7 +191,7 @@ struct NiOBB
 
 // Tests swept OBB collision against kBox, writing the earliest collision time to rfTime and the contact point to rkPoint, returning 1 on hit or 0 on miss.
 // @fnv 0x00ebc2a0
-// src: GAMEBRYO_LIB 0x00ebc2a0
+// src: XBOX_RETAIL_PDB 0x00ebc2a0
 // pdb: NiOBBox::FindIntersection | NiOBBox.obj | retail, upstream name already matches, high
 // pdb params: box, t, p
 // pdb locals: u1, d1, side, j, dt, tintr, D, V1, A, r0, epsilon, bd, rsum, C, d0, extA, B, V, tmax, div, DTW, tmp, extB, u0 ...
@@ -1114,15 +1114,15 @@ int NiOBB::NiOBBox_FindIntersection(const NiOBB& box, float& t, NiPoint3& p)
     return 1;
 }
 
-extern float DAT_01015f5c;
-extern float DAT_01016970;
+extern float g_fMaxFallDistance80F_01015f5c;
+extern float g_fPrjMaxDistance_01016970;
 
-static inline float S_00ebf610_Abs(float f)
+static inline float TestIntersection_Abs(float f)
 {
     return (float)fabs(f);
 }
 
-struct S_00ebf610_Box
+struct NiOBBox_Box
 {
     int unk00;
     int unk04;
@@ -1151,14 +1151,14 @@ struct S_00ebf610_Box
 // pdb: NiOBBox::TestIntersection | NiOBBox.obj | retail, call graph, high
 // pdb params: box
 // pdb locals: u1, d1, afVA, dt, D, A, r0, kVxD, R, rsum, C, d0, extA, R01, B, V, R0, extB, u0, r1, afVB, R1
-int S_00ebf610_Box::NiOBBox_TestIntersection(const NiPoint3& origin, const NiPoint3& dir)
+int NiOBBox_Box::NiOBBox_TestIntersection(const NiPoint3& origin, const NiPoint3& dir)
 {
-    float fNearT = DAT_01015f5c;
-    float fFarT = DAT_01016970;
+    float fNearT = g_fMaxFallDistance80F_01015f5c;
+    float fFarT = g_fPrjMaxDistance_01016970;
     float afExtents[3];
-    afExtents[0] = S_00ebf610_Abs(m_fExtents[0]);
-    afExtents[1] = S_00ebf610_Abs(m_fExtents[1]);
-    afExtents[2] = S_00ebf610_Abs(m_fExtents[2]);
+    afExtents[0] = TestIntersection_Abs(m_fExtents[0]);
+    afExtents[1] = TestIntersection_Abs(m_fExtents[1]);
+    afExtents[2] = TestIntersection_Abs(m_fExtents[2]);
     NiPoint3 kDelta;
     kDelta.x = m_kCenterPosition.x - origin.x;
     kDelta.y = m_kCenterPosition.y - origin.y;
@@ -1169,7 +1169,7 @@ int S_00ebf610_Box::NiOBBox_TestIntersection(const NiPoint3& origin, const NiPoi
         const float* pfAxis = &m_kAxisEndPoints[i].x;
         float p = kDelta.x * pfAxis[0] + kDelta.y * pfAxis[1] + kDelta.z * pfAxis[2];
         float q = dir.x * m_kAxisEndPoints[i].x + dir.y * kAxis.y + dir.z * kAxis.z;
-        if (S_00ebf610_Abs(q) > 1.0000000116860974e-07)
+        if (TestIntersection_Abs(q) > 1.0000000116860974e-07)
         {
             float inv = 1.0f / q;
             float t1;
@@ -1188,14 +1188,14 @@ int S_00ebf610_Box::NiOBBox_TestIntersection(const NiPoint3& origin, const NiPoi
             if (fNearT > fFarT || fFarT < 0.0f)
                 return 0;
         }
-        else if (S_00ebf610_Abs(p) > afExtents[i])
+        else if (TestIntersection_Abs(p) > afExtents[i])
             return 0;
     }
     return 1;
 }
 
 #include <math.h>
-namespace fnv_00eba680 {
+namespace fnv_TestIntersection {
 extern "C" double fabs(double);
 static float magnitude(float v)
 {
@@ -1248,7 +1248,7 @@ struct BoxE
 };
 // Performs a swept OBB vs OBB collision test using relative motion over root->GetDeltaTime(), returning 1 if the boxes intersect during the sweep.
 // @fnv 0x00eba680
-// src: GAMEBRYO_LIB 0x00eba680
+// src: XBOX_RETAIL_PDB 0x00eba680
 // pdb: NiOBBox::TestIntersection | NiOBBox.obj | retail, call graph, high
 // pdb params: box
 // pdb locals: u1, d1, afVA, dt, D, A, r0, kVxD, R, rsum, C, d0, extA, R01, B, V, R0, extB, u0, r1, afVB, R1
@@ -1528,4 +1528,4 @@ int BoxE::NiOBBox_TestIntersection(const BoxE& box)
         return 0;
     return 1;
 }
-}  // namespace fnv_00eba680
+}  // namespace fnv_TestIntersection

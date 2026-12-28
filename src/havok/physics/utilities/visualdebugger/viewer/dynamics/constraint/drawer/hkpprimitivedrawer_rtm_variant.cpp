@@ -11,7 +11,7 @@ struct CpuObject
 
 namespace ArrowDraw {
 namespace ArrowDrawMath {
-// Exe 0x00e10d50 FUN_00e10d50: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e10d50 Hk__splat: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct
@@ -30,10 +30,10 @@ extern "C"
 }
 }
 
-extern const float DAT_01064f60;
-extern float DAT_01016b78;
-extern double DAT_010c4ab0;
-extern const ArrowDrawMath::LocalM128 DAT_010c71e0;
+extern const float kFloat_0p785398;
+extern float kFloat_m1p5708;
+extern double kDouble_0p333;
+extern const ArrowDrawMath::LocalM128 g_rotationOffset_010c71e0;
 
 struct ArrowDrawVector
 {
@@ -71,20 +71,20 @@ struct ArrowDrawTarget
 
 struct ArrowDrawObject : ::CpuObject
 {
-    void ProcessEntries_00e11180(const ArrowDrawVector* p1, int p2, const ArrowDrawVector* p3, int p4, float p5, int p6, int p7);
-    void ComputeValues_00e10d50(const ArrowDrawVector* a0, int a1, const ArrowDrawVector* a2, int a3, float a4, int a5, int a6);
+    void DrawPlane(const ArrowDrawVector* p1, int p2, const ArrowDrawVector* p3, int p4, float p5, int p6, int p7);
+    void Hk__splat(const ArrowDrawVector* a0, int a1, const ArrowDrawVector* a2, int a3, float a4, int a5, int a6);
 };
 
-static __forceinline ArrowDrawMath::LocalM128 Hk_e10d50_splat(float f)
+static __forceinline ArrowDrawMath::LocalM128 Hk_Hk__splat_splat(float f)
 {
     ArrowDrawMath::LocalM128 v = ArrowDrawMath::_mm_load_ss(&f);
     return ArrowDrawMath::_mm_shuffle_ps(v, v, 0);
 }
 
-static __forceinline ArrowDrawMath::LocalM128 Hk_e10d50_rot(const ArrowDrawMath::LocalM128& q, ArrowDrawMath::LocalM128 v)
+static __forceinline ArrowDrawMath::LocalM128 Hk_Hk__splat_rot(const ArrowDrawMath::LocalM128& q, ArrowDrawMath::LocalM128 v)
 {
     ArrowDrawMath::LocalM128 w = ArrowDrawMath::_mm_shuffle_ps(q, q, 0xff);
-    ArrowDrawMath::LocalM128 ww = ArrowDrawMath::_mm_add_ps(DAT_010c71e0, ArrowDrawMath::_mm_mul_ps(w, w));
+    ArrowDrawMath::LocalM128 ww = ArrowDrawMath::_mm_add_ps(g_rotationOffset_010c71e0, ArrowDrawMath::_mm_mul_ps(w, w));
     ArrowDrawMath::LocalM128 r = ArrowDrawMath::_mm_mul_ps(v, ww);
     ArrowDrawMath::LocalM128 p = ArrowDrawMath::_mm_mul_ps(q, v);
     ArrowDrawMath::LocalM128 xy = ArrowDrawMath::_mm_add_ss(ArrowDrawMath::_mm_shuffle_ps(p, p, 0x55), p);
@@ -101,24 +101,24 @@ static __forceinline ArrowDrawMath::LocalM128 Hk_e10d50_rot(const ArrowDrawMath:
 
 // @fnv 0x00e10d50
 // src: GUESS 0x00e10d50 (confidence: low)
-void ArrowDrawObject::ComputeValues_00e10d50(const ArrowDrawVector* a0, int a1, const ArrowDrawVector* a2, int a3, float a4,
+void ArrowDrawObject::Hk__splat(const ArrowDrawVector* a0, int a1, const ArrowDrawVector* a2, int a3, float a4,
                                    int a5, int a6)
 {
     ArrowDrawVector p1, p2;
     ArrowDrawQuaternion q1, q2;
-    p1.m = ArrowDrawMath::_mm_add_ps(ArrowDrawMath::_mm_mul_ps(Hk_e10d50_splat(a4), ((const ArrowDrawVector*)a1)->m),
+    p1.m = ArrowDrawMath::_mm_add_ps(ArrowDrawMath::_mm_mul_ps(Hk_Hk__splat_splat(a4), ((const ArrowDrawVector*)a1)->m),
                                      a0->m);
     ((ArrowDrawTarget*)value)->edge(a0, &p1, a3, a5, a6);
-    q1.hkQuaternion_setAxisAngle((int)a2, DAT_01064f60);
-    q2.hkQuaternion_setAxisAngle((int)a2, DAT_01016b78);
+    q1.hkQuaternion_setAxisAngle((int)a2, kFloat_0p785398);
+    q2.hkQuaternion_setAxisAngle((int)a2, kFloat_m1p5708);
     double na = -a4;
-    ArrowDrawMath::LocalM128 r1 = Hk_e10d50_rot(*(ArrowDrawMath::LocalM128*)&q1, ((const ArrowDrawVector*)a1)->m);
-    volatile float s = (float)(na * DAT_010c4ab0);
+    ArrowDrawMath::LocalM128 r1 = Hk_Hk__splat_rot(*(ArrowDrawMath::LocalM128*)&q1, ((const ArrowDrawVector*)a1)->m);
+    volatile float s = (float)(na * kDouble_0p333);
     ArrowDrawTarget* nextSink = (ArrowDrawTarget*)value;
-    p2.m = ArrowDrawMath::_mm_add_ps(ArrowDrawMath::_mm_mul_ps(Hk_e10d50_splat(s), r1), p1.m);
+    p2.m = ArrowDrawMath::_mm_add_ps(ArrowDrawMath::_mm_mul_ps(Hk_Hk__splat_splat(s), r1), p1.m);
     nextSink->edge(&p1, &p2, a3, a5, a6);
-    ArrowDrawMath::LocalM128 r2 = Hk_e10d50_rot(*(ArrowDrawMath::LocalM128*)&q2, r1);
-    p2.m = ArrowDrawMath::_mm_add_ps(ArrowDrawMath::_mm_mul_ps(Hk_e10d50_splat(s), r2), p1.m);
+    ArrowDrawMath::LocalM128 r2 = Hk_Hk__splat_rot(*(ArrowDrawMath::LocalM128*)&q2, r1);
+    p2.m = ArrowDrawMath::_mm_add_ps(ArrowDrawMath::_mm_mul_ps(Hk_Hk__splat_splat(s), r2), p1.m);
     ((ArrowDrawTarget*)value)->edge(&p1, &p2, a3, a5, a6);
 }
 

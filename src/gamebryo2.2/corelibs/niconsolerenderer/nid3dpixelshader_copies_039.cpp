@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define SetD3DPixelShader SetD3DPixelShader_fnv_0086cf00
+#define SetD3DPixelShader SetIcon
 
 
 // Provisional build file (plan B2): exact copies of the nid3dpixelshader recipe for other original addresses.
@@ -25,7 +25,7 @@ struct PixelShaderArgument
 };
 
 // @fnv 0x00c3cf40
-// src: XBOX_PDB 0x00c3cf40
+// src: XBOX_DEBUG_PDB 0x00c3cf40
 // pdb: QueuedFileEntry::SetFileEntry | QueuedFiles.obj | debug, upstream name already matches, high
 // pdb params: apEntry
 void __fastcall QueuedFileEntry_SetFileEntry(NiD3DPixelShader* shader, PixelShaderArgument argument)

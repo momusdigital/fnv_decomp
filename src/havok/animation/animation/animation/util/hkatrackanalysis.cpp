@@ -44,6 +44,7 @@ void hkaTrackAnalysis_calcDynamicStatsQsTransform(const unsigned short* mask, un
 
 // Analyzes the first value range via AnalyzeTrackBits, then counts zero entries in values and stores the count at result+0x28.
 // @fnv 0x00e4e610
+// src: XBOX_RETAIL_PDB 0x00e4e610
 // pdb: hkaTrackAnalysis::calcDynamicStats | hkaTrackAnalysis.obj | retail, call graph, high
 // pdb params: staticMaskT, staticMaskF, numTracksT, numTracksF, out
 void AnalyzeTrackWithZeroCount(const unsigned short* staticMaskT, const unsigned short* staticMaskF,
@@ -73,33 +74,33 @@ struct TraceSink
     virtual void begin(unsigned int, const char*);
     virtual void end();
 };
-extern TraceSink* DAT_01268360;
-extern const char str_010ec758[];
-extern const char str_010ec724[];
-extern const char str_010ec74c[];
-extern const char str_010ec70c[];
-extern const char str_010ec6f4[];
-extern const char str_010ec6e0[];
-extern const char str_010ec6cc[];
-extern const char str_010ec6b4[];
-extern const char str_010ec69c[];
-extern const char str_010ec688[];
-extern const char str_010ec670[];
-extern const char str_010ec658[];
-extern const char str_010ec644[];
+extern TraceSink* s_instance_01268360;
+extern const char str_TrackAnalysis[];
+extern const char str_AnimationUtilHkaTrackAnalysisCpp[];
+extern const char str_TotalDOFs[];
+extern const char str_StaticPositionDOFs[];
+extern const char str_StaticRotationDOFs[];
+extern const char str_StaticScaleDOFs[];
+extern const char str_StaticFloatDOFs[];
+extern const char str_ClearPositionDOFs[];
+extern const char str_ClearRotationDOFs[];
+extern const char str_ClearScaleDOFs[];
+extern const char str_DynamicPositionDOFs[];
+extern const char str_DynamicRotationDOFs[];
+extern const char str_DynamicScaleDOFs[];
 extern const char str_010ec6f40[];
-extern const char str_010ec624[];
+extern const char str_Redundancy[];
 struct TextBuilder
 {
     int state;
     int length;
     int bufferCapacity;
-    void FUN_00cb1600(char*, unsigned int);
-    TextBuilder* ProcessAndReturnValue_00cc01c0(const char*, int);
-    TextBuilder* ProcessAndReturnValue_00cc01c0(const char*, float);
-    void EvaluateValue_00cc02d0();
+    void hkErrStream_View(char*, unsigned int);
+    TextBuilder* Append(const char*, int);
+    TextBuilder* Append(const char*, float);
+    void AppendFormattedInteger();
     void WriteFloat();
-    void FUN_00cc00e0();
+    void hkOstream_View();
 };
 struct TrackStatistics
 {
@@ -129,61 +130,61 @@ void TrackStatistics::hkaTrackAnalysis_AnalysisStats_displayReport()
     {
         TextBuilder textBuilder;
         char* outputWords[128];
-        DAT_01268360->begin(0x432434a4u, str_010ec758);
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec74c, total0 + total1)->EvaluateValue_00cc02d0();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 47);
-        textBuilder.FUN_00cc00e0();
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec70c, field0)->EvaluateValue_00cc02d0();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 48);
-        textBuilder.FUN_00cc00e0();
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec6f4, field1)->EvaluateValue_00cc02d0();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 49);
-        textBuilder.FUN_00cc00e0();
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec6e0, field2)->EvaluateValue_00cc02d0();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 50);
-        textBuilder.FUN_00cc00e0();
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec6cc, field3)->EvaluateValue_00cc02d0();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 51);
-        textBuilder.FUN_00cc00e0();
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec6b4, field4)->EvaluateValue_00cc02d0();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 52);
-        textBuilder.FUN_00cc00e0();
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec69c, field5)->EvaluateValue_00cc02d0();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 53);
-        textBuilder.FUN_00cc00e0();
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec688, field6)->EvaluateValue_00cc02d0();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 54);
-        textBuilder.FUN_00cc00e0();
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec670, field7)->EvaluateValue_00cc02d0();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 55);
-        textBuilder.FUN_00cc00e0();
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec658, field8)->EvaluateValue_00cc02d0();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 56);
-        textBuilder.FUN_00cc00e0();
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec644, field9)->EvaluateValue_00cc02d0();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 57);
-        textBuilder.FUN_00cc00e0();
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec6f40, field10)->EvaluateValue_00cc02d0();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 58);
-        textBuilder.FUN_00cc00e0();
-        textBuilder.FUN_00cb1600(reinterpret_cast<char*>(outputWords), 512);
-        textBuilder.ProcessAndReturnValue_00cc01c0(str_010ec624, rate)->WriteFloat();
-        DAT_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_010ec724, 59);
-        textBuilder.FUN_00cc00e0();
+        s_instance_01268360->begin(0x432434a4u, str_TrackAnalysis);
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_TotalDOFs, total0 + total1)->AppendFormattedInteger();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 47);
+        textBuilder.hkOstream_View();
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_StaticPositionDOFs, field0)->AppendFormattedInteger();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 48);
+        textBuilder.hkOstream_View();
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_StaticRotationDOFs, field1)->AppendFormattedInteger();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 49);
+        textBuilder.hkOstream_View();
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_StaticScaleDOFs, field2)->AppendFormattedInteger();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 50);
+        textBuilder.hkOstream_View();
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_StaticFloatDOFs, field3)->AppendFormattedInteger();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 51);
+        textBuilder.hkOstream_View();
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_ClearPositionDOFs, field4)->AppendFormattedInteger();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 52);
+        textBuilder.hkOstream_View();
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_ClearRotationDOFs, field5)->AppendFormattedInteger();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 53);
+        textBuilder.hkOstream_View();
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_ClearScaleDOFs, field6)->AppendFormattedInteger();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 54);
+        textBuilder.hkOstream_View();
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_DynamicPositionDOFs, field7)->AppendFormattedInteger();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 55);
+        textBuilder.hkOstream_View();
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_DynamicRotationDOFs, field8)->AppendFormattedInteger();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 56);
+        textBuilder.hkOstream_View();
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_DynamicScaleDOFs, field9)->AppendFormattedInteger();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 57);
+        textBuilder.hkOstream_View();
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_010ec6f40, field10)->AppendFormattedInteger();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 58);
+        textBuilder.hkOstream_View();
+        textBuilder.hkErrStream_View(reinterpret_cast<char*>(outputWords), 512);
+        textBuilder.Append(str_Redundancy, rate)->WriteFloat();
+        s_instance_01268360->write(0, -1, reinterpret_cast<char*>(outputWords), str_AnimationUtilHkaTrackAnalysisCpp, 59);
+        textBuilder.hkOstream_View();
     }
-    return DAT_01268360->end();
+    return s_instance_01268360->end();
 }
 
 // hkMemoryRouter is the shared memory router: GetMonitorStream is 0x00c85750,
@@ -211,16 +212,16 @@ template <class T> inline void hkArrayBase<T>::_setSize(hkMemoryAllocator& kAllo
     m_iElementCount = n;
 }
 
-struct TrackHeader_e50650
+struct ExpandTrackSource_TrackHeader
 {
     int m_iUnk00;
     int m_iArrayLength;
     int m_iUnk08;
 };
 
-struct TrackSource_e50650
+struct ExpandTrackSource_TrackSource
 {
-    TrackHeader_e50650 m_kHeader;
+    ExpandTrackSource_TrackHeader m_kHeader;
     float m_fCoefficientA;
     float m_fB;
     float m_fC;
@@ -228,9 +229,9 @@ struct TrackSource_e50650
     unsigned char m_ucE;
 };
 
-struct TrackBuffers_e50650
+struct ExpandTrackSource_TrackBuffers
 {
-    TrackHeader_e50650 m_kHeader;
+    ExpandTrackSource_TrackHeader m_kHeader;
     hkArray<float> m_kA;
     hkArray<float> m_kB;
     hkArray<float> m_kC;
@@ -240,17 +241,17 @@ struct TrackBuffers_e50650
     void ReleaseFiveArrays();
 };
 
-void hkaTrackAnalysis_analyzeQsTransform(TrackBuffers_e50650* input, void* staticMask, void* staticDOFs, hkBool displayStatsReport);
+void hkaTrackAnalysis_analyzeQsTransform(ExpandTrackSource_TrackBuffers* input, void* staticMask, void* staticDOFs, hkBool displayStatsReport);
 
 // @fnv 0x00e50650
 // pdb: hkaTrackAnalysis::analyze | hkaTrackAnalysis.obj | retail, object-file run extension, low
 // pdb params: input, staticMask, staticDOFs
 // pdb locals: perBoneInput
-void ExpandTrackSource(const TrackSource_e50650* pkSource, void* pkArg, void* pkArgCur)
+void ExpandTrackSource(const ExpandTrackSource_TrackSource* pkSource, void* pkArg, void* pkArgCur)
 {
-    // The original explicitly destroys this buffer through FUN_00e50ca0.
-    void* bufferStorage[sizeof(TrackBuffers_e50650) / sizeof(void*)];
-    TrackBuffers_e50650& kBuffers = *(TrackBuffers_e50650*)bufferStorage;
+    // The original explicitly destroys this buffer through ReleaseFiveArrays.
+    void* bufferStorage[sizeof(ExpandTrackSource_TrackBuffers) / sizeof(void*)];
+    ExpandTrackSource_TrackBuffers& kBuffers = *(ExpandTrackSource_TrackBuffers*)bufferStorage;
     kBuffers.m_kA.m_data = 0;
     kBuffers.m_kA.m_iElementCount = 0;
     kBuffers.m_kA.m_iCapacityState = 0x80000000;
@@ -305,7 +306,7 @@ __declspec(noinline) void __cdecl CountTail(const unsigned short* staticMaskT, v
 }
 // Initializes selected StatsB0 fields, counts mask values from both inputs, and computes derived fields and a ratio in m_34.
 // @fnv 0x00e4ebb0
-// src: HAVOK_LIB 0x00e4ebb0
+// src: XBOX_RETAIL_PDB 0x00e4ebb0
 // pdb: hkaTrackAnalysis::calcStats | hkaTrackAnalysis.obj | retail, upstream name already matches, high
 // pdb params: staticMaskT, staticMaskF, numTracksT, numTracksF, out
 void __cdecl hkaTrackAnalysis_calcStats(const unsigned short* staticMaskT, void* staticMaskF, unsigned int numTracksT,
@@ -349,8 +350,8 @@ void __cdecl hkaTrackAnalysis_calcStats(const unsigned short* staticMaskT, void*
 
 #include <xmmintrin.h>
 #include <math.h>
-namespace fnv_00e4f640 {
-// Exe 0x00e4f640 FUN_00e4f640: retain this LocalM128 view; the CRT type changes the matched code.
+namespace fnv_recompose {
+// Exe 0x00e4f640 recompose: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -378,16 +379,16 @@ struct TrackData
     const float* dynamicData;
     const float* dynamicFloats;
 };
-extern const __declspec(align(16)) float DAT_010c71b0[4];
-extern const float DAT_01012068;
-extern const float DAT_010ec620;
+extern const __declspec(align(16)) float g_hkQuadZero_010c71b0[4];
+extern const float kFloat_1;
+extern const float kAnimationFloatConstant;
 static float readComponent(const float*& stat, const float*& dynamic, unsigned int isDynamic)
 {
     return isDynamic ? *dynamic++ : *stat++;
 }
 // Decodes transform and float tracks from static/dynamic data into 12-float transforms and a float array, using masks to select sources and defaults.
 // @fnv 0x00e4f640
-// src: XBOX_PDB 0x00e4f640
+// src: XBOX_RETAIL_PDB 0x00e4f640
 // pdb: hkaTrackAnalysis::recompose | hkaTrackAnalysis.obj | retail, upstream name already matches, high
 // pdb params: input, outputPose, outputFloatTracks
 // pdb locals: assertBuf, ostr
@@ -433,7 +434,7 @@ void hkaTrackAnalysis_recompose(const TrackData* input, float* outputPose, float
         }
         else
         {
-            _mm_store_ps(p + 4, _mm_load_ps(DAT_010c71b0));
+            _mm_store_ps(p + 4, _mm_load_ps(g_hkQuadZero_010c71b0));
         }
         if ((mask & 0x30) != 0x20)
         {
@@ -456,7 +457,7 @@ void hkaTrackAnalysis_recompose(const TrackData* input, float* outputPose, float
             outputFloatTracks[iFloat] = *staticFloats++;
     }
 }
-}  // namespace fnv_00e4f640
+}  // namespace fnv_recompose
 
 struct PerTransformIn
 {
@@ -554,7 +555,7 @@ struct FloatLocalArray
 void __cdecl hkaTrackAnalysis_analyze(const PerTransformIn& input, const PerFloatIn& apFloatIn, unsigned short* staticMask,
                           float* staticDOFs, hkBool displayStatsReport)
 {
-    hkaTrackAnalysis_analyzeQsTransform((TrackBuffers_e50650*)&input, staticMask, staticDOFs, false);
+    hkaTrackAnalysis_analyzeQsTransform((ExpandTrackSource_TrackBuffers*)&input, staticMask, staticDOFs, false);
     TrackStatistics statistics;
     ClearStatistics(statistics);
     hkaTrackAnalysis_calcStatsQsTransform(staticMask, input.numberOfTransformTracks, &statistics);
@@ -623,9 +624,9 @@ __declspec(noinline) void hkaTrackAnalysis_calcDynamicStatsQsTransform(const uns
         out->field9 += ((v >> 9) & 1) + ((v >> 8) & 1) + ((v >> 7) & 1);
     }
 }
-// Accumulates bit-field counts from mask values, calls FUN_00e4e570 for remaining fields, and computes a rate from total0 and the summed counts.
+// Accumulates bit-field counts from mask values, calls calcDynamicStatsQsTransform for remaining fields, and computes a rate from total0 and the summed counts.
 // @fnv 0x00e4ead0
-// src: HAVOK_LIB 0x00e4ead0
+// src: XBOX_RETAIL_PDB 0x00e4ead0
 // pdb: hkaTrackAnalysis::calcStatsQsTransform | hkaTrackAnalysis.obj | retail, upstream name already matches, high
 // pdb params: mask, numTracks, out
 void __cdecl hkaTrackAnalysis_calcStatsQsTransform(const unsigned short* mask, unsigned int numTracks, StatisticsResult* out)

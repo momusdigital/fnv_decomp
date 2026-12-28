@@ -15,12 +15,12 @@ class TimedAnimationKey;
 typedef void(__cdecl* NiRotKeyDeleteFunction)(TimedRotationKey*);
 typedef void(__cdecl* NiPosKeyDeleteFunction)(PositionKeyInterpolator*);
 typedef void(__cdecl* NiFloatKeyDeleteFunction)(TimedAnimationKey*);
-extern NiRotKeyDeleteFunction DAT_011f38d0[NiAnimationKey::NUMKEYTYPES];
-extern NiPosKeyDeleteFunction DAT_011f38b8[NiAnimationKey::NUMKEYTYPES];
-extern NiFloatKeyDeleteFunction DAT_011f38a0[NiAnimationKey::NUMKEYTYPES];
-extern unsigned char DAT_011f3764[NiAnimationKey::NUMKEYTYPES];
-extern unsigned char DAT_011f375e[NiAnimationKey::NUMKEYTYPES];
-extern unsigned char DAT_011f3758[NiAnimationKey::NUMKEYTYPES];
+extern NiRotKeyDeleteFunction g_apfnDeleteRotKeys[NiAnimationKey::NUMKEYTYPES];
+extern NiPosKeyDeleteFunction g_apfnDeletePosKeys[NiAnimationKey::NUMKEYTYPES];
+extern NiFloatKeyDeleteFunction g_apfnA26E20Copy[NiAnimationKey::NUMKEYTYPES];
+extern unsigned char g_aucRotKeySizes[NiAnimationKey::NUMKEYTYPES];
+extern unsigned char g_aucPosKeySizeTable[NiAnimationKey::NUMKEYTYPES];
+extern unsigned char g_aucAnimationKeySizeTable[NiAnimationKey::NUMKEYTYPES];
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 25

@@ -24,9 +24,9 @@ struct CB2FC0Object
     void hkRotation_renormalize();
 };
 
-// Builds a CB2FC0Snapshot from this object and passes it to FUN_00cb2d90.
+// Builds a CB2FC0Snapshot from this object and passes it to hkRotation_set.
 // @fnv 0x00cb2fc0
-// src: HAVOK_LIB 0x00cb2fc0
+// src: XBOX_RETAIL_PDB 0x00cb2fc0
 // pdb: hkRotation::renormalize | hkRotation.obj | retail, upstream name already matches, high
 // pdb locals: q
 void CB2FC0Object::hkRotation_renormalize()
@@ -45,52 +45,53 @@ struct __declspec(align(16)) SpawnedSnap
     SpawnedSnap(int axis, float angle);
 };
 
-class FUN_00cb2e30_cls
+class hkRotation_View
 {
   public:
     void hkRotation_setAxisAngle(int axis, float angle);
 };
 
-// Builds a SpawnedSnap from value and scale, then passes it to FUN_00cb2d90 on this object.
+// Builds a SpawnedSnap from value and scale, then passes it to hkRotation_set on this object.
 // @fnv 0x00cb2e30
 // src: XBOX_DEBUG_PDB 0x00cb2e30
 // pdb: hkRotation::setAxisAngle | hkRotation.obj | debug, call graph (shared callers), high
 // pdb params: axis, angle
 // pdb locals: q
-void FUN_00cb2e30_cls::hkRotation_setAxisAngle(int axis, float angle)
+void hkRotation_View::hkRotation_setAxisAngle(int axis, float angle)
 {
     SpawnedSnap snap(axis, angle);
     ((CB2FC0Object*)this)->hkRotation_set(&snap);
 }
 
-extern int DAT_012683c0;
+extern int g_iRigidBodyTCount;
 
-class FUN_00cb2ff0_base
+class DestroyCountedObject_base
 {
   public:
     virtual void unk00();
-    ~FUN_00cb2ff0_base();
+    ~DestroyCountedObject_base();
     int unk04;
 };
 
-class FUN_00cb2ff0 : public FUN_00cb2ff0_base
+class bhkRigidBodyT : public DestroyCountedObject_base
 {
   public:
-    virtual ~FUN_00cb2ff0();
+    virtual ~bhkRigidBodyT();
     void unk08();
 };
 
-// Calls unk08 on this object, then decrements the global counter DAT_012683c0.
+// Calls unk08 on this object, then decrements the global counter g_iRigidBodyTCount.
 // @fnv 0x00cb2ff0
-FUN_00cb2ff0::~FUN_00cb2ff0()
+// src: GUESS 0x00cb2ff0 (confidence: low)
+bhkRigidBodyT::~bhkRigidBodyT()
 {
     this->unk08();
-    DAT_012683c0--;
+    g_iRigidBodyTCount--;
 }
 
 #include <xmmintrin.h>
 #include <math.h>
-namespace fnv_00cb2e70 {
+namespace fnv_IsOrthonormal {
 // Exe 0x00cb2e70 IsOrthonormal: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
@@ -124,12 +125,12 @@ extern "C"
     int _mm_movemask_ps(LocalM128);
 }
 #endif
-extern LocalM128 DAT_01017d10;
-}  // namespace fnv_00cb2e70
+extern LocalM128 absMask_01017d10;
+}  // namespace fnv_IsOrthonormal
 
 __forceinline float hkVector4q::lengthSquared3() const
 {
-    typedef fnv_00cb2e70::LocalM128 Quad;
+    typedef fnv_IsOrthonormal::LocalM128 Quad;
     const Quad& components = reinterpret_cast<const Quad&>(m_vComponents);
     Quad sq = _mm_mul_ps(components, components);
     Quad t = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
@@ -141,17 +142,17 @@ __forceinline float hkVector4q::lengthSquared3() const
 
 __forceinline hkBool hkVector4q::equals3(const hkVector4q& v, float epsilon) const
 {
-    typedef fnv_00cb2e70::LocalM128 Quad;
+    typedef fnv_IsOrthonormal::LocalM128 Quad;
     Quad diff = _mm_and_ps(_mm_sub_ps(reinterpret_cast<const Quad&>(m_vComponents),
-                                    reinterpret_cast<const Quad&>(v.m_vComponents)), fnv_00cb2e70::DAT_01017d10);
-    Quad eps = fnv_00cb2e70::_mm_set_ps1(epsilon);
+                                    reinterpret_cast<const Quad&>(v.m_vComponents)), fnv_IsOrthonormal::absMask_01017d10);
+    Quad eps = fnv_IsOrthonormal::_mm_set_ps1(epsilon);
     int mask = _mm_movemask_ps(_mm_cmple_ps(diff, eps)) & 7;
     return mask == 7;
 }
 #include "../../../../../../include/hkRotation.h"
 
 
-namespace fnv_00cb2e70 {
+namespace fnv_IsOrthonormal {
 __forceinline __m128 hkCross(__m128 a, __m128 b)
 {
     __m128 cross0 = _mm_mul_ps(_mm_shuffle_ps(a, a, 0xc9), _mm_shuffle_ps(b, b, 0xd2));
@@ -171,7 +172,7 @@ __forceinline float hkLen2(__m128 v)
 
 // Checks that each column's squared length is within epsilon of 1 and the first two columns' cross product matches the third within epsilon.
 // @fnv 0x00cb2e70
-} // namespace fnv_00cb2e70
+} // namespace fnv_IsOrthonormal
 
 hkBool hkRotation::IsOrthonormal(float epsilon) const
 {
@@ -191,14 +192,14 @@ hkBool hkRotation::IsOrthonormal(float epsilon) const
         return false;
     }
     hkVector4q col0crosscol1;
-    fnv_00cb2e70::LocalM128 cross = fnv_00cb2e70::hkCross(reinterpret_cast<const fnv_00cb2e70::LocalM128&>(m_kColumn0.m_vComponents),
-                             reinterpret_cast<const fnv_00cb2e70::LocalM128&>(m_kColumn1.m_vComponents));
+    fnv_IsOrthonormal::LocalM128 cross = fnv_IsOrthonormal::hkCross(reinterpret_cast<const fnv_IsOrthonormal::LocalM128&>(m_kColumn0.m_vComponents),
+                             reinterpret_cast<const fnv_IsOrthonormal::LocalM128&>(m_kColumn1.m_vComponents));
     col0crosscol1.m_vComponents = reinterpret_cast<const ::__m128&>(cross);
     return col0crosscol1.equals3(reinterpret_cast<const hkVector4q&>(m_kColumn2), epsilon);
 }
 
 
-struct FUN_00cd4d90_cls
+struct ScaleRows_Class
 {
     __m128 m_row0;
     __m128 m_row1;
@@ -209,7 +210,7 @@ struct FUN_00cd4d90_cls
 
 // Multiplies each row by the first value at scale, adds it to the corresponding row, and returns scale.
 // @fnv 0x00cd4d90
-const __m128* FUN_00cd4d90_cls::ScaleRows(const __m128* scale, const __m128* matrix)
+const __m128* ScaleRows_Class::ScaleRows(const __m128* scale, const __m128* matrix)
 {
     m_row0 = _mm_add_ps(
         _mm_mul_ps(_mm_shuffle_ps(_mm_load_ps((const float*)scale), _mm_load_ps((const float*)scale), 0), matrix[0]),
@@ -223,9 +224,9 @@ const __m128* FUN_00cd4d90_cls::ScaleRows(const __m128* scale, const __m128* mat
     return scale;
 }
 
-extern const __m128 DAT_010c7180;
-extern const __m128 DAT_010c8770;
-extern const __m128 DAT_010c8780;
+extern const __m128 kCylinderUnitBasisVector;
+extern const __m128 kRotationSignFlipMask_0;
+extern const __m128 kRotationSignFlipMask_1;
 class ProductHolder
 {
     struct __declspec(align(16)) Words
@@ -244,7 +245,7 @@ class ProductHolder
         return _mm_load_ps(&value.x);
     }
 };
-struct RotationRows : FUN_00cd4d90_cls
+struct RotationRows : ScaleRows_Class
 {
     void* hkRotation_set(void* snapshot);
 };
@@ -257,12 +258,12 @@ static __forceinline void convertRotation(RotationRows& output, __m128 quaternio
     __m128 products = _mm_mul_ps(pairInputs, crossInputs);
     ProductHolder savedProducts(products);
     __assume((reinterpret_cast<unsigned>(&output) & 15) == 0);
-    __m128 diagonalStart = _mm_sub_ss(DAT_010c7180, squareX);
-    __m128 signs = DAT_010c8780;
-    __m128 signedProducts = _mm_xor_ps(static_cast<__m128>(savedProducts), DAT_010c8780);
+    __m128 diagonalStart = _mm_sub_ss(kCylinderUnitBasisVector, squareX);
+    __m128 signs = kRotationSignFlipMask_1;
+    __m128 signedProducts = _mm_xor_ps(static_cast<__m128>(savedProducts), kRotationSignFlipMask_1);
     __m128 mixed = _mm_mul_ps(_mm_shuffle_ps(quaternion, quaternion, 0xfe), _mm_shuffle_ps(twice, twice, 0x1a));
-    mixed = _mm_xor_ps(mixed, _mm_load_ps((const float*)&DAT_010c8770));
-    mixed = _mm_add_ss(mixed, DAT_010c7180);
+    mixed = _mm_xor_ps(mixed, _mm_load_ps((const float*)&kRotationSignFlipMask_0));
+    mixed = _mm_add_ss(mixed, kCylinderUnitBasisVector);
     __m128 row0 = _mm_sub_ps(mixed, signedProducts);
     output.m_row0 = row0;
     __m128 row1 = _mm_xor_ps(mixed, *(const __m128*)&signs);

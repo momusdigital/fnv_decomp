@@ -8,6 +8,7 @@
 
 // Constructor: sets the form type to ENUM_FORM_ID_CHIP_ID and clears the object's data.
 // @fnv 0x00503bd0
+// src: XBOX_RETAIL_PDB 0x00503bd0
 // pdb: TESCasinoChips::TESCasinoChips | TESCasinoChips.obj | retail, upstream name already matches, high
 TESCasinoChips::TESCasinoChips()
 {
@@ -16,6 +17,7 @@ TESCasinoChips::TESCasinoChips()
 }
 
 // @fnv 0x00503e70
+// src: XBOX_DEBUG_PDB 0x00503e70
 // pdb: TESCasinoChips::ClearData | TESCasinoChips.obj | debug, upstream name already matches, high
 void TESCasinoChips::ClearData()
 {
@@ -24,6 +26,7 @@ void TESCasinoChips::ClearData()
 
 // If the form is not already initialized, initializes the destructible object, model texture swap and pickup/putdown sounds components, then marks it initialized.
 // @fnv 0x00503e90
+// src: XBOX_RETAIL_PDB 0x00503e90
 // pdb: TESCasinoChips::InitItem | TESCasinoChips.obj | retail, upstream name already matches, high
 void TESCasinoChips::InitItem()
 {
@@ -37,6 +40,7 @@ void TESCasinoChips::InitItem()
 
 // Reads a TESFile record: checks form type 108, loads the record header, then dispatches chunk handlers until no more chunks, returning true.
 // @fnv 0x00503ef0
+// src: XBOX_RETAIL_PDB 0x00503ef0
 // pdb: TESCasinoChips::Load | TESCasinoChips.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, isize, pdata, itempint, ptemp
@@ -116,6 +120,7 @@ bool TESCasinoChips::LoadForm(TESFile* apFile)
 }
 
 // @fnv 0x005048d0
+// src: XBOX_RETAIL_PDB 0x005048d0
 // pdb: TESCasino::Load | TESCasinoChips.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: chunkid, m_index1, data_index, t_index2, s_index, formid, t_index1, pMessage, pmessage
@@ -197,31 +202,32 @@ bool TESCasino::LoadForm(TESFile* apFile)
     return true;
 }
 
-struct FUN_00504480 : public TESForm, public TESFullName
+struct TESCasino_Class : public TESForm, public TESFullName
 {
     TESModelTextureSwap unk24[10];
     TESTexture unk164[11];
 
-    FUN_00504480();
-    virtual ~FUN_00504480();
+    TESCasino_Class();
+    virtual ~TESCasino_Class();
 };
 
 // Initializes the form by setting its form type to 0x6d.
 // @fnv 0x00504480
+// src: XBOX_RETAIL_PDB 0x00504480
 // pdb: TESCasino::TESCasino | TESCasinoChips.obj | retail, call graph, high
-FUN_00504480::FUN_00504480()
+TESCasino_Class::TESCasino_Class()
 {
     SetFormType(static_cast<ENUM_FORM_ID>(0x6d));
 }
 
-struct FUN_005046e0_shell : public TESCasino
+struct TESCasino_InitItem_Class : public TESCasino
 {
     void TESCasino_InitItem();
 };
 
 // @fnv 0x005046e0
 // src: COMMUNITY 0x005046e0
-void FUN_005046e0_shell::TESCasino_InitItem()
+void TESCasino_InitItem_Class::TESCasino_InitItem()
 {
     TESForm::RemapFormIDForFile(*(unsigned int*)((char*)this + 0x214), GetFile(-1));
 }
@@ -230,16 +236,16 @@ void __cdecl Deallocate(void*);
 
 struct TESCasinoChips_shell
 {
-    void __thiscall FUN_00503d40();
+    void __thiscall TESCasinoChips_Destruct();
     void* __thiscall Destroy(unsigned int flags);
 };
 
-// Calls FUN_00503d40, then frees this with Deallocate when flags has bit 0 set, and returns this.
+// Calls TESCasinoChips_Destruct, then frees this with Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00503d10
 // pdb: TESCasinoChips::`scalar deleting destructor' | TESCasinoChips.obj | retail, vtable slot, high
 void* __thiscall TESCasinoChips_shell::Destroy(unsigned int flags)
 {
-    FUN_00503d40();
+    TESCasinoChips_Destruct();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -247,32 +253,33 @@ void* __thiscall TESCasinoChips_shell::Destroy(unsigned int flags)
 
 extern "C" void* __cdecl memset(void* dest, int value, size_t count);
 
-struct FUN_00504620_shell
+struct ClearData_Class
 {
     void __thiscall ClearFields();
 };
 
 // Zeroes 0x38 bytes starting at offset 0x1e8 of this object via memset.
 // @fnv 0x00504620
+// src: XBOX_DEBUG_PDB 0x00504620
 // pdb: TESCasino::ClearData | TESCasinoChips.obj | debug, object-file gap fill, medium
-void __thiscall FUN_00504620_shell::ClearFields()
+void __thiscall ClearData_Class::ClearFields()
 {
     memset(this + 0x1e8, 0, 0x38);
 }
 
-struct FUN_00504e00_shell
+struct TESCasino_GetModel_Class
 {
     void* __thiscall TESCasino_GetModel(int index);
 };
 
 // @fnv 0x00504e00
 // src: XBOX_PDB 0x00504e00
-void* __thiscall FUN_00504e00_shell::TESCasino_GetModel(int index)
+void* __thiscall TESCasino_GetModel_Class::TESCasino_GetModel(int index)
 {
     return (void**)((char*)this + 0x24 + index * 32);
 }
 
-struct FUN_00504e20_shell
+struct TESCasino_GetNthSlotReel_Class
 {
     unsigned char _pad[0x164];
     unsigned char m_aiIndexedValues[0x200];
@@ -281,57 +288,57 @@ struct FUN_00504e20_shell
 
 // @fnv 0x00504e20
 // src: COMMUNITY 0x00504e20
-unsigned char* __thiscall FUN_00504e20_shell::TESCasino_GetNthSlotReel(int aiIndex)
+unsigned char* __thiscall TESCasino_GetNthSlotReel_Class::TESCasino_GetNthSlotReel(int aiIndex)
 {
     return &m_aiIndexedValues[aiIndex * 0xc];
 }
 
 extern "C" TESForm* __cdecl GetFormByID(unsigned int);
 
-struct FUN_00504e40_shell
+struct GetQuest_Class
 {
     unsigned int m_0218;
     TESForm* __thiscall TESCasino_GetQuest();
 };
 
 // @fnv 0x00504e40
-// src: XBOX_PDB 0x00504e40
+// src: XBOX_DEBUG_PDB 0x00504e40
 // pdb: TESCasino::GetQuest | TESCasinoChips.obj | debug, upstream name already matches, high
-TESForm* __thiscall FUN_00504e40_shell::TESCasino_GetQuest()
+TESForm* __thiscall GetQuest_Class::TESCasino_GetQuest()
 {
     return GetFormByID(*(unsigned int*)((char*)this + 0x218));
 }
 
-struct FUN_00504e60_shell
+struct TESCasino_GetData_Class
 {
     char* TESCasino_GetData();
 };
 
 // @fnv 0x00504e60
 // src: XBOX_PDB 0x00504e60
-char* FUN_00504e60_shell::TESCasino_GetData()
+char* TESCasino_GetData_Class::TESCasino_GetData()
 {
     return reinterpret_cast<char*>(this) + 0x1E8;
 }
 
 void __cdecl _Deallocate(void*);
-struct S504540
+struct TESCasino_View
 {
-    void FUN_00504570();
+    void TESCasino_Destruct();
     void* DestroyIfFlagged(unsigned int);
 };
 // @fnv 0x00504540
 // pdb: TESCasino::`scalar deleting destructor' | TESCasinoChips.obj | retail, vtable slot, high
-void* S504540::DestroyIfFlagged(unsigned int flags)
+void* TESCasino_View::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00504570();
+    TESCasino_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-namespace fnv_00504cc0 {
-struct ModelSrc_504cc0
+namespace fnv_Copy {
+struct TESCasino_ModelSrc
 {
     virtual void v00();
     virtual void v04();
@@ -340,7 +347,7 @@ struct ModelSrc_504cc0
     virtual void v10();
     virtual const char* GetModelFilePath();
 };
-struct ModelElem_504cc0
+struct TESCasino_ModelElem
 {
     virtual void v00();
     virtual void v04();
@@ -368,34 +375,34 @@ struct FullNameEx
     unsigned int unk04;
     unsigned int unk08;
 };
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
-struct FUN_00504e00_shell
+struct TESCasino_GetModel_Class
 {
     void* TESCasino_GetModel(int);
 };
-struct FUN_00504e20_shell
+struct TESCasino_GetNthSlotReel_Class
 {
     unsigned char* TESCasino_GetNthSlotReel(int);
 };
-struct FUN_00504e40_shell
+struct GetQuest_Class
 {
     TESForm* TESCasino_GetQuest();
 };
-struct FUN_00504e60_shell
+struct TESCasino_GetData_Class
 {
     char* TESCasino_GetData();
 };
 int __fastcall FNV_GetFormType(TESForm*);
 // 0x004f15a0 stores its argument byte at +4 (the form type here); the same folded code is BSSoundHandle::SetAssumeSuccess.
-struct FormTypeSetter_4f15a0
+struct SetFormType_FormTypeSetter
 {
     void SetFormType(int);
 };
 
-struct Casino_504cc0
+struct TESCasino_Casino
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -406,7 +413,7 @@ struct Casino_504cc0
     unsigned int unk18;
     unsigned int unk1C;
     unsigned int unk20;
-    ModelElem_504cc0 m_kModelTextureSwaps[10];
+    TESCasino_ModelElem m_kModelTextureSwaps[10];
     FullNameEx m_kIconTextures[11];
     // Casino record at +0x1E8 is 0x38 bytes with its form ID at +0x30, matching EndianConvertibleData.
     EndianConvertibleData data;
@@ -415,36 +422,37 @@ struct Casino_504cc0
 
 // Copies model names, full names and data from a TESCasino into this object, then sets the form type.
 // @fnv 0x00504cc0
+// src: XBOX_RETAIL_PDB 0x00504cc0
 // pdb: TESCasino::Copy | TESCasinoChips.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pCopy, i
-void Casino_504cc0::CopyFromCasino(TESForm* apCopy)
+void TESCasino_Casino::CopyFromCasino(TESForm* apCopy)
 {
     TESCasino* pSourceCasino = dynamic_cast<TESCasino*>(apCopy);
     if (!pSourceCasino)
         return;
-    ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents(pSourceCasino);
+    ((Copy_Class_005e78f0*)this)->TESForm_CopyAllComponents(pSourceCasino);
     for (int i = 0; i < 10; i++)
     {
         m_kModelTextureSwaps[i].SetModelFilePath(
-            ((ModelSrc_504cc0*)((FUN_00504e00_shell*)pSourceCasino)->TESCasino_GetModel(i))->GetModelFilePath());
+            ((TESCasino_ModelSrc*)((TESCasino_GetModel_Class*)pSourceCasino)->TESCasino_GetModel(i))->GetModelFilePath());
     }
     for (int i = 0; i < 11; i++)
     {
-        m_kIconTextures[i].SetFullName(((FNStub*)((FUN_00504e20_shell*)pSourceCasino)->TESCasino_GetNthSlotReel(i))->GetFullName());
+        m_kIconTextures[i].SetFullName(((FNStub*)((TESCasino_GetNthSlotReel_Class*)pSourceCasino)->TESCasino_GetNthSlotReel(i))->GetFullName());
     }
-    if (((FUN_00504e40_shell*)pSourceCasino)->TESCasino_GetQuest())
-        data.uiChunkType = ((FUN_00504e40_shell*)pSourceCasino)->TESCasino_GetQuest()->GetFormID();
+    if (((GetQuest_Class*)pSourceCasino)->TESCasino_GetQuest())
+        data.uiChunkType = ((GetQuest_Class*)pSourceCasino)->TESCasino_GetQuest()->GetFormID();
     else
         data.uiChunkType = 0;
-    data = *(EndianConvertibleData*)((FUN_00504e60_shell*)pSourceCasino)->TESCasino_GetData();
-    ((fnv_00504cc0::FormTypeSetter_4f15a0*)this)->SetFormType(fnv_00504cc0::FNV_GetFormType(pSourceCasino));
+    data = *(EndianConvertibleData*)((TESCasino_GetData_Class*)pSourceCasino)->TESCasino_GetData();
+    ((fnv_Copy::SetFormType_FormTypeSetter*)this)->SetFormType(fnv_Copy::FNV_GetFormType(pSourceCasino));
 }
-}  // namespace fnv_00504cc0
+}  // namespace fnv_Copy
 
 extern void* vftable_TESCasinoChips;
 
-struct FUN_00503d40_shell : public TESBoundObject,
+struct TESCasinoChips_View : public TESBoundObject,
                             public TESFullName,
                             public TESModelTextureSwap,
                             public TESIcon,
@@ -455,25 +463,26 @@ struct FUN_00503d40_shell : public TESBoundObject,
 {
     BSStringT<char> m_kPrimaryString;
 
-    ~FUN_00503d40_shell();
+    ~TESCasinoChips_View();
 };
 
 // Destructor that calls TESCasinoChips::ClearData on this object to release its data.
 // @fnv 0x00503d40
+// src: XBOX_DEBUG_PDB 0x00503d40
 // pdb: TESCasinoChips::~TESCasinoChips | TESCasinoChips.obj | debug, object-file gap fill, medium
-FUN_00503d40_shell::~FUN_00503d40_shell()
+TESCasinoChips_View::~TESCasinoChips_View()
 {
     reinterpret_cast<TESCasinoChips*>(this)->TESCasinoChips::ClearData();
 }
 
-struct FUN_004855a0
+struct StartForm_Class
 {
     void M();
 };
 
 struct DoorPart30
 {
-    void Save_00487010();
+    void SaveName_00487010();
 };
 
 struct DoorPart3c
@@ -481,22 +490,22 @@ struct DoorPart3c
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
 
-struct FUN_0048e370_obj
+struct Save_Class
 {
     void TESTexture_Save(unsigned int);
 };
 
-struct FUN_0047a240_shell
+struct BGSMessageIcon_View
 {
-    void FUN_0047a240(unsigned int);
+    void BGSMessageIcon_Save(unsigned int);
 };
 
 struct DoorPart68
 {
-    void FUN_00477f20();
+    void BGSDestructibleObjectForm_Save();
 };
 
-struct FUN_0047b560_holder
+struct BGSPickupPutdownSounds_holder
 {
     void BGSPickupPutdownSounds_Save();
 };
@@ -506,12 +515,12 @@ struct S7010
     unsigned int Length();
 };
 
-struct FUN_00485680
+struct CloseForm_Class
 {
     void M();
 };
 
-struct FUN_00504280_shell
+struct Save_Class_00504280
 {
     void TESCasinoChips_Save();
 };
@@ -519,18 +528,18 @@ struct FUN_00504280_shell
 void TESForm_AddChunkArray(unsigned int, void*, unsigned int);
 
 // @fnv 0x00504280
-// src: XBOX_PDB 0x00504280
+// src: XBOX_RETAIL_PDB 0x00504280
 // pdb: TESCasinoChips::Save | TESCasinoChips.obj | retail, upstream name already matches, high
-void FUN_00504280_shell::TESCasinoChips_Save()
+void Save_Class_00504280::TESCasinoChips_Save()
 {
-    reinterpret_cast<struct FUN_004855a0*>(this)->M();
-    reinterpret_cast<DoorPart30*>(reinterpret_cast<char*>(this) + 0x30)->Save_00487010();
+    reinterpret_cast<struct StartForm_Class*>(this)->M();
+    reinterpret_cast<DoorPart30*>(reinterpret_cast<char*>(this) + 0x30)->SaveName_00487010();
     reinterpret_cast<DoorPart3c*>(reinterpret_cast<char*>(this) + 0x3c)
         ->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    reinterpret_cast<FUN_0048e370_obj*>(reinterpret_cast<char*>(this) + 0x5c)->TESTexture_Save(0x4e4f4349);
-    reinterpret_cast<FUN_0047a240_shell*>(reinterpret_cast<char*>(this) + 0x68)->FUN_0047a240(0x4f43494d);
-    reinterpret_cast<DoorPart68*>(reinterpret_cast<char*>(this) + 0x80)->FUN_00477f20();
-    reinterpret_cast<FUN_0047b560_holder*>(reinterpret_cast<char*>(this) + 0x88)->BGSPickupPutdownSounds_Save();
+    reinterpret_cast<Save_Class*>(reinterpret_cast<char*>(this) + 0x5c)->TESTexture_Save(0x4e4f4349);
+    reinterpret_cast<BGSMessageIcon_View*>(reinterpret_cast<char*>(this) + 0x68)->BGSMessageIcon_Save(0x4f43494d);
+    reinterpret_cast<DoorPart68*>(reinterpret_cast<char*>(this) + 0x80)->BGSDestructibleObjectForm_Save();
+    reinterpret_cast<BGSPickupPutdownSounds_holder*>(reinterpret_cast<char*>(this) + 0x88)->BGSPickupPutdownSounds_Save();
 
     if (reinterpret_cast<S7010*>(reinterpret_cast<char*>(this) + 0x94)->Length())
     {
@@ -540,12 +549,12 @@ void FUN_00504280_shell::TESCasinoChips_Save()
                      reinterpret_cast<S7010*>(reinterpret_cast<char*>(this) + 0x94)->Length() + 1);
     }
 
-    reinterpret_cast<struct FUN_00485680*>(this)->M();
+    reinterpret_cast<struct CloseForm_Class*>(this)->M();
 }
 
 extern "C" void* __cdecl memset(void* destination, int value, size_t count);
 
-struct FUN_00504640_shell
+struct InitializeData_Class
 {
     struct Model
     {
@@ -571,10 +580,10 @@ struct FUN_00504640_shell
 
 // Zeroes the data block, then calls Init on all 10 Model entries and all 11 Texture entries.
 // @fnv 0x00504640
-// src: COMMUNITY 0x00504640
+// src: XBOX_RETAIL_PDB 0x00504640
 // pdb: TESCasino::InitializeData | TESCasinoChips.obj | retail, vtable slot, high
 // pdb locals: i
-void FUN_00504640_shell::TESCasino_SetDefault()
+void InitializeData_Class::TESCasino_SetDefault()
 {
     memset(this->data, 0, sizeof(this->data));
 
@@ -589,18 +598,18 @@ void FUN_00504640_shell::TESCasino_SetDefault()
     }
 }
 
-namespace fnv_00504710 {
-struct FUN_004855a0
+namespace fnv_Save {
+struct StartForm_Class
 {
     void M();
 };
 
 struct DoorPart30
 {
-    void Save_00487010();
+    void SaveName_00487010();
 };
 
-struct FUN_00485e00_shell
+struct SaveData_Class
 {
     void TESForm___SaveData(int, int);
 };
@@ -612,42 +621,42 @@ struct DoorPart3c
 
 
 
-struct FUN_0048e370_obj
+struct Save_Class
 {
     void TESTexture_Save(unsigned int);
 };
 
-struct FUN_00485680
+struct CloseForm_Class
 {
     void M();
 };
 
-bool _FUN_00401500();
+bool TESForm_QEndianSwapOnSave_00401500();
 
-struct FUN_00504710_shell : public TESCasino
+struct Save_Class_00504710 : public TESCasino
 {
     void TESCasino_Save();
 };
 
 // @fnv 0x00504710
-// src: XBOX_PDB 0x00504710
+// src: XBOX_RETAIL_PDB 0x00504710
 // pdb: TESCasino::Save | TESCasinoChips.obj | retail, upstream name already matches, high
 // pdb locals: i
-void FUN_00504710_shell::TESCasino_Save()
+void Save_Class_00504710::TESCasino_Save()
 {
-    reinterpret_cast<struct FUN_004855a0*>(this)->M();
-    reinterpret_cast<DoorPart30*>(reinterpret_cast<unsigned char*>(this) + 0x18)->Save_00487010();
+    reinterpret_cast<struct StartForm_Class*>(this)->M();
+    reinterpret_cast<DoorPart30*>(reinterpret_cast<unsigned char*>(this) + 0x18)->SaveName_00487010();
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
     {
         reinterpret_cast<EndianConvertibleData*>(reinterpret_cast<unsigned char*>(this) + 0x1E8)->Endian();
     }
 
-    reinterpret_cast<FUN_00485e00_shell*>(this)->TESForm___SaveData(
+    reinterpret_cast<SaveData_Class*>(this)->TESForm___SaveData(
         reinterpret_cast<int>(reinterpret_cast<EndianConvertibleData*>(reinterpret_cast<unsigned char*>(this) + 0x1E8)),
         0x38);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
     {
         reinterpret_cast<EndianConvertibleData*>(reinterpret_cast<unsigned char*>(this) + 0x1E8)->Endian();
     }
@@ -687,7 +696,7 @@ void FUN_00504710_shell::TESCasino_Save()
         int i;
         for (i = 0; i < 7; ++i)
         {
-            reinterpret_cast<FUN_0048e370_obj*>(reinterpret_cast<unsigned char*>(this) + 0x164 + i * 0x0C)
+            reinterpret_cast<Save_Class*>(reinterpret_cast<unsigned char*>(this) + 0x164 + i * 0x0C)
                 ->TESTexture_Save(0x4E4F4349);
         }
     }
@@ -696,16 +705,16 @@ void FUN_00504710_shell::TESCasino_Save()
         int i;
         for (i = 7; i < 0x0B; ++i)
         {
-            reinterpret_cast<FUN_0048e370_obj*>(reinterpret_cast<unsigned char*>(this) + 0x164 + i * 0x0C)
+            reinterpret_cast<Save_Class*>(reinterpret_cast<unsigned char*>(this) + 0x164 + i * 0x0C)
                 ->TESTexture_Save(0x324F4349);
         }
     }
 
-    reinterpret_cast<struct FUN_00485680*>(this)->M();
+    reinterpret_cast<struct CloseForm_Class*>(this)->M();
 }
-}  // namespace fnv_00504710
+}  // namespace fnv_Save
 
-struct FUN_00504340_shell : public TESCasinoChips
+struct Copy_Class : public TESCasinoChips
 {
     void CopyBoundObject(TESForm* pkForm);
     unsigned int GetChipsFormType();
@@ -714,16 +723,17 @@ struct FUN_00504340_shell : public TESCasinoChips
 };
 
 // @fnv 0x00504340
+// src: XBOX_RETAIL_PDB 0x00504340
 // pdb: TESCasinoChips::Copy | TESCasinoChips.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pCopy
-void FUN_00504340_shell::CopyFromChipsForm(TESForm* apCopy)
+void Copy_Class::CopyFromChipsForm(TESForm* apCopy)
 {
     TESCasinoChips* pkChips = dynamic_cast<TESCasinoChips*>(apCopy);
     if (!pkChips)
         return;
     CopyBoundObject(pkChips);
-    SetChipsFormType(static_cast<FUN_00504340_shell*>(pkChips)->GetChipsFormType());
+    SetChipsFormType(static_cast<Copy_Class*>(pkChips)->GetChipsFormType());
     cDesc.Set(pkChips->cDesc.String(), 0);
 }
 
@@ -776,57 +786,58 @@ void IntFieldContainer::SwapAllFields()
 
 // Structural layout informed by a prior contributor's unverified October 22, 2026 attempt.
 // This destructor reconstruction and exact-match check are independently verified.
-struct Primary_504570
+struct TESCasino_Primary
 {
     virtual void v00();
     virtual void v01();
     virtual void v02();
     unsigned int a04, a08, a0c, a10, a14;
-    void FUN_00483630();
-    ~Primary_504570()
+    void TESForm_View();
+    ~TESCasino_Primary()
     {
-        FUN_00483630();
+        TESForm_View();
     }
 };
-struct Secondary_504570
+struct TESCasino_Secondary
 {
     virtual void v00();
     unsigned int b04;
     void BSStringT_Thunk();
-    ~Secondary_504570()
+    ~TESCasino_Secondary()
     {
         BSStringT_Thunk();
     }
 };
-struct Elem32_504570
+struct TESCasino_Elem32
 {
     int a0, a4, a8, ac, a10, a14, a18, a1c;
-    void FUN_0048a490();
-    ~Elem32_504570()
+    void TESModelTextureSwap_View();
+    ~TESCasino_Elem32()
     {
-        FUN_0048a490();
+        TESModelTextureSwap_View();
     }
 };
-struct Elem12_504570
+struct TESCasino_Elem12
 {
     int a0, a4, a8;
-    void FUN_0048e2e0();
-    ~Elem12_504570()
+    void TESTexture_View();
+    ~TESCasino_Elem12()
     {
-        FUN_0048e2e0();
+        TESTexture_View();
     }
 };
-struct FUN_00504570_cls : Primary_504570, Secondary_504570
+struct TESCasino_Class_00504570 : TESCasino_Primary, TESCasino_Secondary
 {
     unsigned int unk20;
-    Elem32_504570 models[10];
-    Elem12_504570 textures[11];
+    TESCasino_Elem32 models[10];
+    TESCasino_Elem12 textures[11];
     void ClearFields();
-    ~FUN_00504570_cls();
+    ~TESCasino_Class_00504570();
 };
 // @fnv 0x00504570
+// src: XBOX_DEBUG_PDB 0x00504570
 // pdb: TESCasino::~TESCasino | TESCasinoChips.obj | debug, object-file gap fill, medium
-FUN_00504570_cls::~FUN_00504570_cls()
+TESCasino_Class_00504570::~TESCasino_Class_00504570()
 {
     ClearFields();
 }
@@ -848,7 +859,7 @@ struct CasinoAccess : TESCasino
 };
 // Returns true when the cast fails or any subsequent comparison check returns nonzero.
 // @fnv 0x00504e80
-// src: XBOX_PDB 0x00504e80
+// src: XBOX_RETAIL_PDB 0x00504e80
 // pdb: TESCasino::Compare | TESCasinoChips.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pComp, i
@@ -894,7 +905,7 @@ struct CasinoChipCompareView : public ::TESCasinoChips
 };
 
 // @fnv 0x005043b0
-// src: XBOX_PDB 0x005043b0
+// src: XBOX_RETAIL_PDB 0x005043b0
 // pdb: TESCasinoChips::Compare | TESCasinoChips.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pComp

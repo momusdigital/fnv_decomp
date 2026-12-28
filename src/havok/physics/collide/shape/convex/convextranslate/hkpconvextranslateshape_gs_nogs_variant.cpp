@@ -19,6 +19,7 @@ typedef void (__thiscall* ConvexShapeOutputCall)(const hkpShape*, hkVector4*);
 // The shared translate-shape header omits these overrides. An unused EDX argument
 // preserves their thiscall ABI while using the shared class without a local copy.
 // @fnv 0x00dd5fa0
+// src: XBOX_RETAIL_PDB 0x00dd5fa0
 // pdb: hkpConvexTranslateShape::getCentreImpl | hkpConvexTranslateShape.obj | retail, vtable slot, high
 // pdb params: centreOut
 void __fastcall GetConvexTranslateOutput(const hkpConvexTranslateShape* self, void*, hkVector4* value)
@@ -30,6 +31,7 @@ void __fastcall GetConvexTranslateOutput(const hkpConvexTranslateShape* self, vo
 }
 
 // @fnv 0x00dd5fd0
+// src: XBOX_RETAIL_PDB 0x00dd5fd0
 // pdb: hkpConvexTranslateShape::getFirstVertex | hkpConvexTranslateShape.obj | retail, vtable slot, high
 // pdb params: v
 void __fastcall GetConvexTranslateFirstVertex(const hkpConvexTranslateShape* self, void*, hkVector4* value)

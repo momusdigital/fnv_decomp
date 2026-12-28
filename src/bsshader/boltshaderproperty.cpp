@@ -2,8 +2,8 @@
 // src/bsshader/boltshaderproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/boltshaderproperty.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern float DAT_0101e2bc;
-extern double DAT_0101ffa0;
+extern float kFloat_0p1_0101e2bc;
+extern double g_thresholdA;
 
 class Ring216
 {
@@ -137,7 +137,7 @@ void Ring216::BoltShaderProperty_CleanupSegments(int idx)
 // pdb locals: fmove, fsegRemove, fsegAdd
 void Ring216::AddValue(float afValue, float p2, float afScale, float afUnused)
 {
-    float fScaledValue = ((double)afValue > DAT_0101ffa0) ? DAT_0101e2bc : afValue;
+    float fScaledValue = ((double)afValue > g_thresholdA) ? kFloat_0p1_0101e2bc : afValue;
     fScaledValue = fScaledValue * afScale;
     this->AddValueToColumnRange(fScaledValue);
     float c = this->m_144;

@@ -46,39 +46,40 @@ void WaterShader::CreateConstantMaps()
         NiD3DShaderConstantMap* vertexMap = new NiD3DShaderConstantMap(m_pkD3DRenderer, 0u);
         m_spVertexConstantMap = vertexMap;
         m_spVertexConstantMap.m_pObject->AddConstant8("WorldViewProjTranspose", 0x20000009, 0, "", 0, 0, 0, false);
-        DAT_011ff4a0 = LookupWaterConstant(m_spVertexConstantMap.m_pObject, "WorldViewProjTranspose");
+        g_aPtrA_011ff4a0 = LookupWaterConstant(m_spVertexConstantMap.m_pObject, "WorldViewProjTranspose");
         m_spVertexConstantMap.m_pObject->AddConstant8("WorldTranspose", 0x20000009, 4, "", 0, 0, 0, false);
-        DAT_011ff4a4 = LookupWaterConstant(m_spVertexConstantMap.m_pObject, "WorldTranspose");
-        m_spVertexConstantMap.m_pObject->SetConstant("CommonData", 0x10000009, 0, 8, 3, "", 0x30, 4, DAT_011ff548,
+        g_spWaterWorldTransposeConstant = LookupWaterConstant(m_spVertexConstantMap.m_pObject, "WorldTranspose");
+        m_spVertexConstantMap.m_pObject->SetConstant("CommonData", 0x10000009, 0, 8, 3, "", 0x30, 4, g_afWaterVertexCommonData,
                                                      false);
-        DAT_011ff4a8 = LookupWaterConstant(m_spVertexConstantMap.m_pObject, "CommonData");
+        g_spWaterCommonDataConstant = LookupWaterConstant(m_spVertexConstantMap.m_pObject, "CommonData");
     }
     if (!m_spPixelConstantMap.m_pObject)
     {
         NiD3DShaderConstantMap* pixelMap = new NiD3DShaderConstantMap(m_pkD3DRenderer, 2u);
         m_spPixelConstantMap = pixelMap;
-        m_spPixelConstantMap.m_pObject->SetConstant("CommonData", 0x10000009, 0, 1, 7, "", 0x70, 4, DAT_011ff588,
+        m_spPixelConstantMap.m_pObject->SetConstant("CommonData", 0x10000009, 0, 1, 7, "", 0x70, 4, g_afWaterPixelCommonData,
                                                     false);
-        DAT_011ff4ac = LookupWaterConstant(m_spPixelConstantMap.m_pObject, "CommonData");
-        m_spPixelConstantMap.m_pObject->SetConstant("VarAmounts", 0x10000007, 0, 8, 1, "", 0x10, 4, DAT_011ff5f8,
+        g_aPtrB_011ff4ac = LookupWaterConstant(m_spPixelConstantMap.m_pObject, "CommonData");
+        m_spPixelConstantMap.m_pObject->SetConstant("VarAmounts", 0x10000007, 0, 8, 1, "", 0x10, 4, g_afWaterVarAmounts,
                                                     false);
-        DAT_011ff4b0 = LookupWaterConstant(m_spPixelConstantMap.m_pObject, "VarAmounts");
-        m_spPixelConstantMap.m_pObject->SetConstant("FogData", 0x1000000c, 0, 9, 2, "", 0x20, 4, DAT_011ff608, false);
-        DAT_011ff4b4 = LookupWaterConstant(m_spPixelConstantMap.m_pObject, "FogData");
-        m_spPixelConstantMap.m_pObject->SetConstant("DepthData", 0x10000007, 0, 11, 1, "", 0x10, 4, DAT_011ff628,
+        g_spWaterVarAmountsConstant = LookupWaterConstant(m_spPixelConstantMap.m_pObject, "VarAmounts");
+        m_spPixelConstantMap.m_pObject->SetConstant("FogData", 0x1000000c, 0, 9, 2, "", 0x20, 4, g_afWaterFogData, false);
+        g_spWaterFogDataConstant = LookupWaterConstant(m_spPixelConstantMap.m_pObject, "FogData");
+        m_spPixelConstantMap.m_pObject->SetConstant("DepthData", 0x10000007, 0, 11, 1, "", 0x10, 4, g_afWaterDepthData,
                                                     false);
-        DAT_011ff4b8 = LookupWaterConstant(m_spPixelConstantMap.m_pObject, "DepthData");
-        m_spPixelConstantMap.m_pObject->SetConstant("SunLightData", 0x1000000c, 0, 12, 2, "", 0x20, 4, DAT_011ff638,
+        g_spWaterDepthDataConstant = LookupWaterConstant(m_spPixelConstantMap.m_pObject, "DepthData");
+        m_spPixelConstantMap.m_pObject->SetConstant("SunLightData", 0x1000000c, 0, 12, 2, "", 0x20, 4, g_afWaterSunLightData,
                                                     false);
-        DAT_011ff4bc = LookupWaterConstant(m_spPixelConstantMap.m_pObject, "SunLightData");
-        m_spPixelConstantMap.m_pObject->SetConstant("LightData", 0x10000009, 0, 14, 17, "", 0x110, 4, DAT_011ff658,
+        g_spWaterSunLightDataConstant = LookupWaterConstant(m_spPixelConstantMap.m_pObject, "SunLightData");
+        m_spPixelConstantMap.m_pObject->SetConstant("LightData", 0x10000009, 0, 14, 17, "", 0x110, 4, g_afWaterLightData,
                                                     false);
-        DAT_011ff4c0 = LookupWaterConstant(m_spPixelConstantMap.m_pObject, "LightData");
+        g_spWaterLightDataConstant = LookupWaterConstant(m_spPixelConstantMap.m_pObject, "LightData");
     }
     m_uiMemoryContext.Restore(threadState);
 }
 
 // @fnv 0x00b86bd0
+// src: XBOX_RETAIL_PDB 0x00b86bd0
 // pdb: WaterShader::WaterShader | WaterShader.obj | retail, upstream name already matches, high
 WaterShader::WaterShader()
 {
@@ -88,26 +89,27 @@ WaterShader::WaterShader()
     m_spTexture4 = 0;
     m_spFirstTexture = 0;
     WaterShaderTextures = 0;
-    DAT_011ff370 = this;
-    DAT_011ff104 = false;
-    DAT_011ff103 = false;
-    DAT_011ff102 = false;
-    DAT_011ff458 = NiColorA(0.0f, 0.0f, 0.0f, 0.0f);
+    g_pWaterShader = this;
+    waterShaderUnder = false;
+    g_bWaterShaderOverride = false;
+    g_bWaterShaderStartFlag = false;
+    g_kWaterZeroColor = NiColorA(0.0f, 0.0f, 0.0f, 0.0f);
     if (fnv_particle_shader_renderer_level <= 2)
-        DAT_011ff100 = false;
-    memset(&DAT_011ff118, 0, sizeof(DAT_011ff118.count) + sizeof(DAT_011ff118.active));
-    memset(&DAT_011ff110, 0, sizeof(DAT_011ff110.frame) + sizeof(DAT_011ff110.flags));
+        g_bUseWaterDepth = false;
+    memset(&g_bWaterUpdateFlag_0, 0, sizeof(g_bWaterUpdateFlag_0.count) + sizeof(g_bWaterUpdateFlag_0.active));
+    memset(&g_bWaterFrameFlag_0, 0, sizeof(g_bWaterFrameFlag_0.frame) + sizeof(g_bWaterFrameFlag_0.flags));
 }
 
 // Builds a vertex declaration with four entries, creates and initializes a WaterShader, assigns the declaration, and returns the shader.
 // @fnv 0x00b86de0
+// src: XBOX_RETAIL_PDB 0x00b86de0
 // pdb: WaterShader::CreateShader | WaterShader.obj | retail, upstream name already matches, high
 // pdb locals: tempMemContext, spShaderDecl, pshader
 BSShader* WaterShader::CreateShader()
 {
     WaterShaderThreadState* threadState = WaterShaderGetThreadState();
     WaterShaderMemContext m_uiMemoryContext(threadState, 29);
-    NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create(DAT_011f9508, 4, 1);
+    NiD3DVertexDeclaration* declaration = NiD3DVertexDeclaration::Create(g_pkRenderer_011f9508, 4, 1);
     declaration->SetEntry(0, 0, (NiShaderDeclaration::ShaderParameter)0, (NiShaderDeclaration::ShaderParameterType)2, 0);
     declaration->SetEntry(1, 3, (NiShaderDeclaration::ShaderParameter)3, (NiShaderDeclaration::ShaderParameterType)2, 0);
     declaration->SetEntry(2, 5, (NiShaderDeclaration::ShaderParameter)4, (NiShaderDeclaration::ShaderParameterType)4, 0);
@@ -123,142 +125,142 @@ BSShader* WaterShader::CreateShader()
     return shader;
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
 };
-extern GlobalObjectO2_00a7b610 WaterShader_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011ff498 (old: g_011ff498)
+extern ConstructRtti_GlobalObjectO2 WaterShader_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011ff498 (old: g_011ff498)
 
 // @fnv 0x00b827b0
 // src: COMMUNITY 0x00b827b0
-GlobalObjectO2_00a7b610* __cdecl WaterShader_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl WaterShader_GetRTTI()
 {
     return &WaterShader_ms_RTTI;
 }
 
 extern "C" void __cdecl _delete(void*, int);
 
-struct FUN_00b86db0_shell
+struct WaterShader_ScalarDtor_Class
 {
     void* WaterShader_ScalarDtor(int);
 };
 
-// Calls FUN_00b824b0, then deletes this with size 0x250 when bit 0 of arg is set, and returns this.
+// Calls WaterShader_Destruct, then deletes this with size 0x250 when bit 0 of arg is set, and returns this.
 // @fnv 0x00b86db0
 // src: XBOX_RETAIL_PDB 0x00b86db0
 // pdb: WaterShader::`scalar deleting destructor' | WaterShader.obj | retail, object-file gap fill, high
-void* FUN_00b86db0_shell::WaterShader_ScalarDtor(int aiFlags)
+void* WaterShader_ScalarDtor_Class::WaterShader_ScalarDtor(int aiFlags)
 {
-    extern void __cdecl FUN_00b824b0();
-    FUN_00b824b0();
+    extern void __cdecl WaterShader_Destruct();
+    WaterShader_Destruct();
     if (aiFlags & 1)
         _delete(this, 0x250);
     return this;
 }
 
-extern unsigned int DAT_011f91e4;
+extern unsigned int g_iSh651Pass;
 void __cdecl BSRenderState_SetWireframeEnable(int, int);
-void __cdecl _FUN_00b98070(int, int);
-struct FUN_00b86b80_inner
+void __cdecl SetStencilEnable(int, int);
+struct WaterShader_SetStencil_inner
 {
     unsigned char _0[0x24];
     unsigned int m_flags;
     unsigned char _1[0x38];
     unsigned char m_b60;
 };
-struct FUN_00b86b80_arg
+struct WaterShader_SetStencil_arg
 {
     unsigned char _0[0xc];
-    FUN_00b86b80_inner* m_p;
+    WaterShader_SetStencil_inner* m_p;
 };
-// Reads the global mode and the inner object's flags and byte, calling FUN_00b98480 or _FUN_00b98070 depending on the mode and flag checks.
+// Reads the global mode and the inner object's flags and byte, calling SetWireframeEnable or SetStencilEnable depending on the mode and flag checks.
 // @fnv 0x00b86b80
 // src: COMMUNITY 0x00b86b80
 // pdb: WaterShader::PostGeometry | WaterShader.obj | debug, object-file run extension, low
 // pdb params: apState
 // pdb locals: uiCurrentPass, pprop
-void __stdcall WaterShader_SetStencil(FUN_00b86b80_arg* apArg)
+void __stdcall WaterShader_SetStencil(WaterShader_SetStencil_arg* apArg)
 {
-    FUN_00b86b80_inner* pInner = apArg->m_p;
-    unsigned int mode = DAT_011f91e4;
+    WaterShader_SetStencil_inner* pInner = apArg->m_p;
+    unsigned int mode = g_iSh651Pass;
     if (pInner && (pInner->m_flags & 0x10000) > 0)
         BSRenderState_SetWireframeEnable(0, 0);
     if (mode != 0x288 && mode != 0x289 && pInner->m_b60 != 0)
-        _FUN_00b98070(0, 0);
+        SetStencilEnable(0, 0);
 }
 
 
-extern unsigned int DAT_11ff120;
-extern unsigned int DAT_11ff124;
-extern unsigned int DAT_11ff128;
-extern unsigned int DAT_11ff12c;
-extern unsigned int DAT_11ff130;
-extern unsigned int DAT_11ff134;
-extern unsigned int DAT_11ff138;
-extern unsigned int DAT_11ff13c;
-extern unsigned int DAT_11ff140;
-extern unsigned int DAT_11ff144;
-extern unsigned int DAT_11ff148;
-extern unsigned int DAT_11ff14c;
-extern unsigned int DAT_11ff150;
-extern unsigned int DAT_11ff154;
-extern unsigned int DAT_11ff158;
-extern unsigned int DAT_11ff15c;
-extern unsigned int DAT_11ff160;
-extern unsigned int DAT_11ff164;
-extern unsigned int DAT_11ff168;
-extern unsigned int DAT_11ff16c;
-extern unsigned int DAT_11ff170;
-extern unsigned int DAT_11ff174;
-extern unsigned int DAT_11ff178;
-extern unsigned int DAT_11ff17c;
-extern unsigned int DAT_11ff180;
-extern unsigned int DAT_11ff184;
-extern unsigned int DAT_11ff188;
-extern unsigned int DAT_11ff18c;
-extern unsigned int DAT_11ff190;
-extern unsigned int DAT_11ff198;
-extern unsigned int DAT_11ff19c;
-extern unsigned int DAT_11ff1a0;
-extern unsigned int DAT_11ff1a4;
-extern unsigned int DAT_11ff1a8;
-extern unsigned int DAT_11ff1ac;
-extern unsigned int DAT_11ff1b0;
-extern unsigned int DAT_11ff1b4;
-extern unsigned int DAT_11ff1b8;
-extern unsigned int DAT_11ff1bc;
-extern unsigned int DAT_11ff1c0;
-extern unsigned int DAT_11ff1c4;
-extern unsigned int DAT_11ff1c8;
-extern unsigned int DAT_11ff1cc;
-extern unsigned int DAT_11ff1d0;
-extern unsigned int DAT_11ff1d4;
-extern unsigned int DAT_11ff1d8;
-extern unsigned int DAT_11ff1dc;
-extern unsigned int DAT_11ff1e0;
-extern unsigned int DAT_11ff1e4;
-extern unsigned int DAT_11ff1e8;
-extern unsigned int DAT_11ff1ec;
-extern unsigned int DAT_11ff1f0;
-extern unsigned int DAT_11ff1f4;
-extern unsigned int DAT_11ff1f8;
-extern unsigned int DAT_11ff1fc;
-extern unsigned int DAT_11ff200;
-extern unsigned int DAT_11ff204;
-extern unsigned int DAT_11ff208;
-extern unsigned int DAT_11ff20c;
-extern unsigned int DAT_11ff210;
-extern unsigned int DAT_11ff214;
-extern unsigned int DAT_11ff218;
-extern unsigned int DAT_11ff21c;
-extern unsigned int DAT_11ff220;
-extern unsigned int DAT_11ff224;
-extern unsigned int DAT_11ff228;
-extern unsigned int DAT_11ff230;
-extern unsigned int DAT_11ff234;
-extern unsigned int DAT_11ff238;
-extern unsigned int DAT_11ff23c;
-extern unsigned int DAT_11ff240;
-extern unsigned int DAT_11ff244;
+extern unsigned int g_auiWaterPassFeatureFlags;
+extern unsigned int g_auiWaterPassStageFlags_0;
+extern unsigned int g_auiWaterPassStageFlags_1;
+extern unsigned int g_auiWaterPassStageFlags_2;
+extern unsigned int g_auiWaterPassStageFlags_3;
+extern unsigned int g_auiWaterPassStageFlags_4;
+extern unsigned int g_auiWaterPassStageFlags_5;
+extern unsigned int g_auiWaterPassStageFlags_6;
+extern unsigned int g_auiWaterPassStageFlags_7;
+extern unsigned int g_auiWaterPassStageFlags_8;
+extern unsigned int g_auiWaterPassStageFlags_9;
+extern unsigned int g_auiWaterPassStageFlags_10;
+extern unsigned int g_auiWaterPassStageFlags_11;
+extern unsigned int g_auiWaterPassStageFlags_12;
+extern unsigned int g_auiWaterPassStageFlags_13;
+extern unsigned int g_auiWaterPassStageFlags_14;
+extern unsigned int g_auiWaterPassStageFlags_15;
+extern unsigned int g_auiWaterPassStageFlags_16;
+extern unsigned int g_auiWaterPassStageFlags_17;
+extern unsigned int g_auiWaterPassStageFlags_18;
+extern unsigned int g_auiWaterPassStageFlags_19;
+extern unsigned int g_auiWaterPassStageFlags_20;
+extern unsigned int g_auiWaterPassStageFlags_21;
+extern unsigned int g_auiWaterPassStageFlags_22;
+extern unsigned int g_auiWaterPassStageFlags_23;
+extern unsigned int g_auiWaterPassStageFlags_24;
+extern unsigned int g_auiWaterPassStageFlags_25;
+extern unsigned int g_auiWaterPassStageFlags_26;
+extern unsigned int g_auiWaterPassStageFlags_27;
+extern unsigned int g_auiWaterPassStageFlags_29;
+extern unsigned int g_auiWaterPassStageFlags_30;
+extern unsigned int g_auiWaterPassStageFlags_31;
+extern unsigned int g_auiWaterPassStageFlags_32;
+extern unsigned int g_auiWaterPassStageFlags_33;
+extern unsigned int g_auiWaterPassStageFlags_34;
+extern unsigned int g_auiWaterPassStageFlags_35;
+extern unsigned int g_auiWaterPassStageFlags_36;
+extern unsigned int g_auiWaterPassStageFlags_37;
+extern unsigned int g_auiWaterPassStageFlags_38;
+extern unsigned int g_auiWaterPassStageFlags_39;
+extern unsigned int g_auiWaterPassStageFlags_40;
+extern unsigned int g_auiWaterPassStageFlags_41;
+extern unsigned int g_auiWaterPassStageFlags_42;
+extern unsigned int g_auiWaterPassStageFlags_43;
+extern unsigned int g_auiWaterPassStageFlags_44;
+extern unsigned int g_auiWaterPassStageFlags_45;
+extern unsigned int g_auiWaterPassStageFlags_46;
+extern unsigned int g_auiWaterPassStageFlags_47;
+extern unsigned int g_auiWaterPassStageFlags_48;
+extern unsigned int g_auiWaterPassStageFlags_49;
+extern unsigned int g_auiWaterPassStageFlags_50;
+extern unsigned int g_auiWaterPassStageFlags_51;
+extern unsigned int g_auiWaterPassStageFlags_52;
+extern unsigned int g_auiWaterPassStageFlags_53;
+extern unsigned int g_auiWaterPassStageFlags_54;
+extern unsigned int g_auiWaterPassStageFlags_55;
+extern unsigned int g_auiWaterPassStageFlags_56;
+extern unsigned int g_auiWaterPassStageFlags_57;
+extern unsigned int g_auiWaterPassStageFlags_58;
+extern unsigned int g_auiWaterPassStageFlags_59;
+extern unsigned int g_auiWaterPassStageFlags_60;
+extern unsigned int g_auiWaterPassStageFlags_61;
+extern unsigned int g_auiWaterPassStageFlags_62;
+extern unsigned int g_auiWaterPassStageFlags_63;
+extern unsigned int g_auiWaterPassStageFlags_64;
+extern unsigned int g_auiWaterPassStageFlags_65;
+extern unsigned int g_auiWaterPassStageFlags_67;
+extern unsigned int g_auiWaterPassStageFlags_68;
+extern unsigned int g_auiWaterPassStageFlags_69;
+extern unsigned int g_auiWaterPassStageFlags_70;
+extern unsigned int g_auiWaterPassStageFlags_71;
+extern unsigned int g_auiWaterPassStageFlags_72;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 struct Stage112
@@ -312,14 +314,14 @@ struct WaterConstantState
 {
     void SetNodeValue(unsigned int, unsigned int, unsigned int);
 };
-extern WaterConstantState* __cdecl FUN_00e7f5d0();
-extern void __cdecl FUN_00e804d0(NiD3DPass**);
+extern WaterConstantState* __cdecl GetFreeRenderStateGroup();
+extern void __cdecl CreateNewPass(NiD3DPass**);
 extern void __cdecl AssignStageFromPool(Stage112**);
 extern void __cdecl ConfigureBeamStage(Stage112*, unsigned int, unsigned int, unsigned int, unsigned int);
 static __forceinline void AssignPassConstant(NiD3DPass* pass, unsigned int index, unsigned int kind, unsigned int stages)
 {
     if (!reinterpret_cast<WaterConstantState*&>(pass->m_pkRenderStateGroup))
-        reinterpret_cast<WaterConstantState*&>(pass->m_pkRenderStateGroup) = FUN_00e7f5d0();
+        reinterpret_cast<WaterConstantState*&>(pass->m_pkRenderStateGroup) = GetFreeRenderStateGroup();
     reinterpret_cast<WaterConstantState*&>(pass->m_pkRenderStateGroup)->SetNodeValue(index, kind, stages);
 }
 template <class T> static __forceinline void AssignWaterShader(NiPointer<T>& dst, T* src)
@@ -357,7 +359,7 @@ bool Water112::WaterShader_LoadStagesAndPasses()
         NiD3DPass** slot = (NiD3DPass**)&spRenderPass[iPass];
         if ((*slot) == 0)
         {
-            FUN_00e804d0(slot);
+            CreateNewPass(slot);
             StagePtr112 declaration;
             AssignStageFromPool(&declaration.p);
             ConfigureBeamStage(declaration.p, 0, 3, 2, 1);
@@ -422,226 +424,226 @@ bool Water112::WaterShader_LoadStagesAndPasses()
     }
     AssignWaterShader(spRenderPass[0].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[0].m_pObject->m_spPixelShader, m_aspPixelShaders[0].m_pObject);
-    DAT_11ff120 = 0x3e;
+    g_auiWaterPassFeatureFlags = 0x3e;
     AssignWaterShader(spRenderPass[1].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[1].m_pObject->m_spPixelShader, m_aspPixelShaders[1].m_pObject);
-    DAT_11ff124 = 0x3e;
+    g_auiWaterPassStageFlags_0 = 0x3e;
     AssignWaterShader(spRenderPass[2].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[2].m_pObject->m_spPixelShader, m_aspPixelShaders[2].m_pObject);
-    DAT_11ff128 = 0x3e;
+    g_auiWaterPassStageFlags_1 = 0x3e;
     AssignWaterShader(spRenderPass[3].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[3].m_pObject->m_spPixelShader, m_aspPixelShaders[3].m_pObject);
-    DAT_11ff12c = 0x3e;
+    g_auiWaterPassStageFlags_2 = 0x3e;
     AssignWaterShader(spRenderPass[4].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[4].m_pObject->m_spPixelShader, m_aspPixelShaders[4].m_pObject);
-    DAT_11ff130 = 0x2e;
+    g_auiWaterPassStageFlags_3 = 0x2e;
     AssignWaterShader(spRenderPass[5].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[5].m_pObject->m_spPixelShader, m_aspPixelShaders[5].m_pObject);
-    DAT_11ff134 = 0x2e;
+    g_auiWaterPassStageFlags_4 = 0x2e;
     AssignWaterShader(spRenderPass[6].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[6].m_pObject->m_spPixelShader, m_aspPixelShaders[6].m_pObject);
-    DAT_11ff138 = 0x2e;
+    g_auiWaterPassStageFlags_5 = 0x2e;
     AssignWaterShader(spRenderPass[7].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[7].m_pObject->m_spPixelShader, m_aspPixelShaders[7].m_pObject);
-    DAT_11ff13c = 0x2e;
+    g_auiWaterPassStageFlags_6 = 0x2e;
     AssignWaterShader(spRenderPass[8].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[8].m_pObject->m_spPixelShader, m_aspPixelShaders[8].m_pObject);
-    DAT_11ff140 = 0x1e;
+    g_auiWaterPassStageFlags_7 = 0x1e;
     AssignWaterShader(spRenderPass[9].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[9].m_pObject->m_spPixelShader, m_aspPixelShaders[9].m_pObject);
-    DAT_11ff144 = 0x1e;
+    g_auiWaterPassStageFlags_8 = 0x1e;
     AssignWaterShader(spRenderPass[10].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[10].m_pObject->m_spPixelShader, m_aspPixelShaders[10].m_pObject);
-    DAT_11ff148 = 0x1e;
+    g_auiWaterPassStageFlags_9 = 0x1e;
     AssignWaterShader(spRenderPass[11].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[11].m_pObject->m_spPixelShader, m_aspPixelShaders[11].m_pObject);
-    DAT_11ff14c = 0x1e;
+    g_auiWaterPassStageFlags_10 = 0x1e;
     AssignWaterShader(spRenderPass[12].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[12].m_pObject->m_spPixelShader, m_aspPixelShaders[12].m_pObject);
-    DAT_11ff150 = 0xe;
+    g_auiWaterPassStageFlags_11 = 0xe;
     AssignWaterShader(spRenderPass[13].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[13].m_pObject->m_spPixelShader, m_aspPixelShaders[13].m_pObject);
-    DAT_11ff154 = 0xe;
+    g_auiWaterPassStageFlags_12 = 0xe;
     AssignWaterShader(spRenderPass[14].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[14].m_pObject->m_spPixelShader, m_aspPixelShaders[14].m_pObject);
-    DAT_11ff158 = 0xe;
+    g_auiWaterPassStageFlags_13 = 0xe;
     AssignWaterShader(spRenderPass[15].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[15].m_pObject->m_spPixelShader, m_aspPixelShaders[15].m_pObject);
-    DAT_11ff15c = 0xe;
+    g_auiWaterPassStageFlags_14 = 0xe;
     AssignWaterShader(spRenderPass[16].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[16].m_pObject->m_spPixelShader, m_aspPixelShaders[16].m_pObject);
-    DAT_11ff160 = 0xe;
+    g_auiWaterPassStageFlags_15 = 0xe;
     AssignWaterShader(spRenderPass[17].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[17].m_pObject->m_spPixelShader, m_aspPixelShaders[17].m_pObject);
-    DAT_11ff164 = 0x3e;
+    g_auiWaterPassStageFlags_16 = 0x3e;
     AssignWaterShader(spRenderPass[18].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[18].m_pObject->m_spPixelShader, m_aspPixelShaders[18].m_pObject);
-    DAT_11ff168 = 0x3e;
+    g_auiWaterPassStageFlags_17 = 0x3e;
     AssignWaterShader(spRenderPass[19].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[19].m_pObject->m_spPixelShader, m_aspPixelShaders[19].m_pObject);
-    DAT_11ff16c = 0x3e;
+    g_auiWaterPassStageFlags_18 = 0x3e;
     AssignWaterShader(spRenderPass[20].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[20].m_pObject->m_spPixelShader, m_aspPixelShaders[20].m_pObject);
-    DAT_11ff170 = 0x3e;
+    g_auiWaterPassStageFlags_19 = 0x3e;
     AssignWaterShader(spRenderPass[21].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[21].m_pObject->m_spPixelShader, m_aspPixelShaders[21].m_pObject);
-    DAT_11ff174 = 0x2e;
+    g_auiWaterPassStageFlags_20 = 0x2e;
     AssignWaterShader(spRenderPass[22].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[22].m_pObject->m_spPixelShader, m_aspPixelShaders[22].m_pObject);
-    DAT_11ff178 = 0x2e;
+    g_auiWaterPassStageFlags_21 = 0x2e;
     AssignWaterShader(spRenderPass[23].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[23].m_pObject->m_spPixelShader, m_aspPixelShaders[23].m_pObject);
-    DAT_11ff17c = 0x2e;
+    g_auiWaterPassStageFlags_22 = 0x2e;
     AssignWaterShader(spRenderPass[24].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[24].m_pObject->m_spPixelShader, m_aspPixelShaders[24].m_pObject);
-    DAT_11ff180 = 0x2e;
+    g_auiWaterPassStageFlags_23 = 0x2e;
     AssignWaterShader(spRenderPass[25].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[25].m_pObject->m_spPixelShader, m_aspPixelShaders[25].m_pObject);
-    DAT_11ff184 = 0x1e;
+    g_auiWaterPassStageFlags_24 = 0x1e;
     AssignWaterShader(spRenderPass[26].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[26].m_pObject->m_spPixelShader, m_aspPixelShaders[26].m_pObject);
-    DAT_11ff188 = 0x1e;
+    g_auiWaterPassStageFlags_25 = 0x1e;
     AssignWaterShader(spRenderPass[27].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[27].m_pObject->m_spPixelShader, m_aspPixelShaders[27].m_pObject);
-    DAT_11ff18c = 0x1e;
+    g_auiWaterPassStageFlags_26 = 0x1e;
     AssignWaterShader(spRenderPass[28].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[28].m_pObject->m_spPixelShader, m_aspPixelShaders[28].m_pObject);
-    DAT_11ff190 = 0x1e;
+    g_auiWaterPassStageFlags_27 = 0x1e;
     AssignWaterShader(spRenderPass[29].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[29].m_pObject->m_spPixelShader, m_aspPixelShaders[29].m_pObject);
-    DAT_11ff190 = 0xe;
+    g_auiWaterPassStageFlags_27 = 0xe;
     AssignWaterShader(spRenderPass[30].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[30].m_pObject->m_spPixelShader, m_aspPixelShaders[30].m_pObject);
-    DAT_11ff198 = 0xe;
+    g_auiWaterPassStageFlags_29 = 0xe;
     AssignWaterShader(spRenderPass[31].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[31].m_pObject->m_spPixelShader, m_aspPixelShaders[31].m_pObject);
-    DAT_11ff19c = 0xe;
+    g_auiWaterPassStageFlags_30 = 0xe;
     AssignWaterShader(spRenderPass[32].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[32].m_pObject->m_spPixelShader, m_aspPixelShaders[32].m_pObject);
-    DAT_11ff1a0 = 0xe;
+    g_auiWaterPassStageFlags_31 = 0xe;
     AssignWaterShader(spRenderPass[33].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[33].m_pObject->m_spPixelShader, m_aspPixelShaders[33].m_pObject);
-    DAT_11ff1a4 = 0x2e;
+    g_auiWaterPassStageFlags_32 = 0x2e;
     AssignWaterShader(spRenderPass[34].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[34].m_pObject->m_spPixelShader, m_aspPixelShaders[34].m_pObject);
-    DAT_11ff1a8 = 0x2e;
+    g_auiWaterPassStageFlags_33 = 0x2e;
     AssignWaterShader(spRenderPass[35].m_pObject->m_spVertexShader, m_spVertexShader1.m_pObject);
     AssignWaterShader(spRenderPass[35].m_pObject->m_spPixelShader, m_aspPixelShaders[35].m_pObject);
-    DAT_11ff1ac = 0;
+    g_auiWaterPassStageFlags_34 = 0;
     AssignWaterShader(spRenderPass[36].m_pObject->m_spVertexShader, m_spVertexShader3.m_pObject);
     AssignWaterShader(spRenderPass[36].m_pObject->m_spPixelShader, m_aspPixelShaders[36].m_pObject);
-    DAT_11ff1b0 = 0x4e;
+    g_auiWaterPassStageFlags_35 = 0x4e;
     AssignWaterShader(spRenderPass[37].m_pObject->m_spVertexShader, m_spVertexShader3.m_pObject);
     AssignWaterShader(spRenderPass[37].m_pObject->m_spPixelShader, m_aspPixelShaders[37].m_pObject);
-    DAT_11ff1b4 = 0x4e;
+    g_auiWaterPassStageFlags_36 = 0x4e;
     AssignWaterShader(spRenderPass[38].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     AssignWaterShader(spRenderPass[38].m_pObject->m_spPixelShader, m_aspPixelShaders[0].m_pObject);
-    DAT_11ff1b8 = 0x3e;
+    g_auiWaterPassStageFlags_37 = 0x3e;
     AssignWaterShader(spRenderPass[39].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     AssignWaterShader(spRenderPass[39].m_pObject->m_spPixelShader, m_aspPixelShaders[1].m_pObject);
-    DAT_11ff1bc = 0x3e;
+    g_auiWaterPassStageFlags_38 = 0x3e;
     AssignWaterShader(spRenderPass[40].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     AssignWaterShader(spRenderPass[40].m_pObject->m_spPixelShader, m_aspPixelShaders[2].m_pObject);
-    DAT_11ff1c0 = 0x3e;
+    g_auiWaterPassStageFlags_39 = 0x3e;
     AssignWaterShader(spRenderPass[41].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     AssignWaterShader(spRenderPass[41].m_pObject->m_spPixelShader, m_aspPixelShaders[3].m_pObject);
-    DAT_11ff1c4 = 0x3e;
+    g_auiWaterPassStageFlags_40 = 0x3e;
     AssignWaterShader(spRenderPass[42].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     AssignWaterShader(spRenderPass[42].m_pObject->m_spPixelShader, m_aspPixelShaders[4].m_pObject);
-    DAT_11ff1c8 = 0x2e;
+    g_auiWaterPassStageFlags_41 = 0x2e;
     AssignWaterShader(spRenderPass[43].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     AssignWaterShader(spRenderPass[43].m_pObject->m_spPixelShader, m_aspPixelShaders[5].m_pObject);
-    DAT_11ff1cc = 0x2e;
+    g_auiWaterPassStageFlags_42 = 0x2e;
     AssignWaterShader(spRenderPass[44].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     AssignWaterShader(spRenderPass[44].m_pObject->m_spPixelShader, m_aspPixelShaders[6].m_pObject);
-    DAT_11ff1d0 = 0x2e;
+    g_auiWaterPassStageFlags_43 = 0x2e;
     AssignWaterShader(spRenderPass[45].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     AssignWaterShader(spRenderPass[45].m_pObject->m_spPixelShader, m_aspPixelShaders[7].m_pObject);
-    DAT_11ff1d4 = 0x2e;
+    g_auiWaterPassStageFlags_44 = 0x2e;
     AssignWaterShader(spRenderPass[46].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     AssignWaterShader(spRenderPass[46].m_pObject->m_spPixelShader, m_aspPixelShaders[8].m_pObject);
-    DAT_11ff1d8 = 0x1e;
+    g_auiWaterPassStageFlags_45 = 0x1e;
     AssignWaterShader(spRenderPass[47].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     AssignWaterShader(spRenderPass[47].m_pObject->m_spPixelShader, m_aspPixelShaders[9].m_pObject);
-    DAT_11ff1dc = 0x1e;
+    g_auiWaterPassStageFlags_46 = 0x1e;
     AssignWaterShader(spRenderPass[48].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     AssignWaterShader(spRenderPass[48].m_pObject->m_spPixelShader, m_aspPixelShaders[10].m_pObject);
-    DAT_11ff1e0 = 0x1e;
+    g_auiWaterPassStageFlags_47 = 0x1e;
     AssignWaterShader(spRenderPass[49].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     AssignWaterShader(spRenderPass[49].m_pObject->m_spPixelShader, m_aspPixelShaders[11].m_pObject);
-    DAT_11ff1e4 = 0x1e;
+    g_auiWaterPassStageFlags_48 = 0x1e;
     AssignWaterShader(spRenderPass[50].m_pObject->m_spVertexShader, m_spVertexShader2.m_pObject);
     spRenderPass[50].m_pObject->SetPixelShader(m_aspPixelShaders[12].m_pObject);
-    DAT_11ff1e8 = 0xe;
+    g_auiWaterPassStageFlags_49 = 0xe;
     spRenderPass[51].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[51].m_pObject->SetPixelShader(m_aspPixelShaders[13].m_pObject);
-    DAT_11ff1ec = 0xe;
+    g_auiWaterPassStageFlags_50 = 0xe;
     spRenderPass[52].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[52].m_pObject->SetPixelShader(m_aspPixelShaders[14].m_pObject);
-    DAT_11ff1f0 = 0xe;
+    g_auiWaterPassStageFlags_51 = 0xe;
     spRenderPass[53].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[53].m_pObject->SetPixelShader(m_aspPixelShaders[15].m_pObject);
-    DAT_11ff1f4 = 0xe;
+    g_auiWaterPassStageFlags_52 = 0xe;
     spRenderPass[54].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[54].m_pObject->SetPixelShader(m_aspPixelShaders[16].m_pObject);
-    DAT_11ff1f8 = 0xe;
+    g_auiWaterPassStageFlags_53 = 0xe;
     spRenderPass[55].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[55].m_pObject->SetPixelShader(m_aspPixelShaders[17].m_pObject);
-    DAT_11ff1fc = 0x3e;
+    g_auiWaterPassStageFlags_54 = 0x3e;
     spRenderPass[56].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[56].m_pObject->SetPixelShader(m_aspPixelShaders[18].m_pObject);
-    DAT_11ff200 = 0x3e;
+    g_auiWaterPassStageFlags_55 = 0x3e;
     spRenderPass[57].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[57].m_pObject->SetPixelShader(m_aspPixelShaders[19].m_pObject);
-    DAT_11ff204 = 0x3e;
+    g_auiWaterPassStageFlags_56 = 0x3e;
     spRenderPass[58].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[58].m_pObject->SetPixelShader(m_aspPixelShaders[20].m_pObject);
-    DAT_11ff208 = 0x3e;
+    g_auiWaterPassStageFlags_57 = 0x3e;
     spRenderPass[59].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[59].m_pObject->SetPixelShader(m_aspPixelShaders[21].m_pObject);
-    DAT_11ff20c = 0x2e;
+    g_auiWaterPassStageFlags_58 = 0x2e;
     spRenderPass[60].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[60].m_pObject->SetPixelShader(m_aspPixelShaders[22].m_pObject);
-    DAT_11ff210 = 0x2e;
+    g_auiWaterPassStageFlags_59 = 0x2e;
     spRenderPass[61].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[61].m_pObject->SetPixelShader(m_aspPixelShaders[23].m_pObject);
-    DAT_11ff214 = 0x2e;
+    g_auiWaterPassStageFlags_60 = 0x2e;
     spRenderPass[62].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[62].m_pObject->SetPixelShader(m_aspPixelShaders[24].m_pObject);
-    DAT_11ff218 = 0x2e;
+    g_auiWaterPassStageFlags_61 = 0x2e;
     spRenderPass[63].m_pObject->SetVertexShader(m_spVertexShader1.m_pObject);
     spRenderPass[63].m_pObject->SetPixelShader(m_aspPixelShaders[25].m_pObject);
-    DAT_11ff21c = 0x1e;
+    g_auiWaterPassStageFlags_62 = 0x1e;
     spRenderPass[64].m_pObject->SetVertexShader(m_spVertexShader1.m_pObject);
     spRenderPass[64].m_pObject->SetPixelShader(m_aspPixelShaders[26].m_pObject);
-    DAT_11ff220 = 0x1e;
+    g_auiWaterPassStageFlags_63 = 0x1e;
     spRenderPass[65].m_pObject->SetVertexShader(m_spVertexShader1.m_pObject);
     spRenderPass[65].m_pObject->SetPixelShader(m_aspPixelShaders[27].m_pObject);
-    DAT_11ff224 = 0x1e;
+    g_auiWaterPassStageFlags_64 = 0x1e;
     spRenderPass[66].m_pObject->SetVertexShader(m_spVertexShader1.m_pObject);
     spRenderPass[66].m_pObject->SetPixelShader(m_aspPixelShaders[28].m_pObject);
-    DAT_11ff228 = 0x1e;
+    g_auiWaterPassStageFlags_65 = 0x1e;
     spRenderPass[67].m_pObject->SetVertexShader(m_spVertexShader1.m_pObject);
     spRenderPass[67].m_pObject->SetPixelShader(m_aspPixelShaders[29].m_pObject);
-    DAT_11ff228 = 0xe;
+    g_auiWaterPassStageFlags_65 = 0xe;
     spRenderPass[68].m_pObject->SetVertexShader(m_spVertexShader1.m_pObject);
     spRenderPass[68].m_pObject->SetPixelShader(m_aspPixelShaders[30].m_pObject);
-    DAT_11ff230 = 0xe;
+    g_auiWaterPassStageFlags_67 = 0xe;
     spRenderPass[69].m_pObject->SetVertexShader(m_spVertexShader1.m_pObject);
     spRenderPass[69].m_pObject->SetPixelShader(m_aspPixelShaders[31].m_pObject);
-    DAT_11ff234 = 0xe;
+    g_auiWaterPassStageFlags_68 = 0xe;
     spRenderPass[70].m_pObject->SetVertexShader(m_spVertexShader1.m_pObject);
     spRenderPass[70].m_pObject->SetPixelShader(m_aspPixelShaders[32].m_pObject);
-    DAT_11ff238 = 0xe;
+    g_auiWaterPassStageFlags_69 = 0xe;
     spRenderPass[71].m_pObject->SetVertexShader(m_spVertexShader2.m_pObject);
     spRenderPass[71].m_pObject->SetPixelShader(m_aspPixelShaders[35].m_pObject);
-    DAT_11ff23c = 0;
+    g_auiWaterPassStageFlags_70 = 0;
     spRenderPass[72].m_pObject->SetVertexShader(m_spVertexShader3.m_pObject);
     spRenderPass[72].m_pObject->SetPixelShader(m_aspPixelShaders[36].m_pObject);
-    DAT_11ff240 = 0x4e;
+    g_auiWaterPassStageFlags_71 = 0x4e;
     spRenderPass[73].m_pObject->SetVertexShader(m_spVertexShader3.m_pObject);
     spRenderPass[73].m_pObject->SetPixelShader(m_aspPixelShaders[37].m_pObject);
-    DAT_11ff244 = 0x4e;
+    g_auiWaterPassStageFlags_72 = 0x4e;
     return true;
 }
 
@@ -671,9 +673,9 @@ struct ShaderState
     int unk20;
     TextureBindings* bindings;
 };
-extern ShaderState* DAT_0126f74c;
-extern TextureReceiver* DAT_011f943c;
-extern void* DAT_011f9510;
+extern ShaderState* g_pCurrentShaderObject_0126f74c;
+extern TextureReceiver* g_pPostResolveTargetTexture;
+extern void* g_spDefaultNormalMap;
 struct MaterialProperties
 {
     int unk00;
@@ -843,8 +845,8 @@ struct MaterialShader
 // pdb locals: uiCurrentPass, ppass, pkWaterProp
 void MaterialShader::BindMaterialTextures(ShaderArgument* argument)
 {
-    unsigned int mode = DAT_011f91e4;
-    ShaderState* state = DAT_0126f74c;
+    unsigned int mode = g_iSh651Pass;
+    ShaderState* state = g_pCurrentShaderObject_0126f74c;
     MaterialProperties* properties = argument->properties;
     state->bindings->slots[0]->texture = 0;
     state->bindings->slots[1]->texture = 0;
@@ -859,11 +861,11 @@ void MaterialShader::BindMaterialTextures(ShaderArgument* argument)
             target->texture = properties->texture13C->BSRenderedTexture_GetTexture(0);
         }
         else
-            state->bindings->slots[0]->texture = DAT_011f9510;
-        if (DAT_011f943c && properties->flag81)
+            state->bindings->slots[0]->texture = g_spDefaultNormalMap;
+        if (g_pPostResolveTargetTexture && properties->flag81)
         {
             TextureBinding* target = state->bindings->slots[1];
-            target->texture = DAT_011f943c->BSRenderedTexture_GetTexture(0);
+            target->texture = g_pPostResolveTargetTexture->BSRenderedTexture_GetTexture(0);
         }
         if (properties->texture138)
         {
@@ -871,7 +873,7 @@ void MaterialShader::BindMaterialTextures(ShaderArgument* argument)
             target->texture = properties->texture138->BSRenderedTexture_GetTexture(0);
         }
         else
-            state->bindings->slots[2]->texture = DAT_011f9510;
+            state->bindings->slots[2]->texture = g_spDefaultNormalMap;
         if (properties->flag60 && properties->texture148)
             state->bindings->slots[3]->texture = properties->texture148;
         if (properties->texture144 && properties->flag63)
@@ -896,6 +898,7 @@ extern ShaderConstantB824B0 g_akPixelConstantsB824B0[31];
 
 // Destructor that nulls the water shader NiPointers and arrays and zeroes the global vertex and pixel constant arrays.
 // @fnv 0x00b824b0
+// src: XBOX_RETAIL_PDB 0x00b824b0
 // pdb: WaterShader::~WaterShader | WaterShader.obj | retail, upstream name already matches, high
 // pdb locals: i
 WaterShader::~WaterShader()
@@ -949,20 +952,17 @@ inline void InitWaterVertexVariant(WaterShaderDesc& desc, const char* macro)
     fnv_zlib_memset(&desc.kMacros[1].Definition, 0, 60);
 }
 
-class WaterShaderMemScope
+extern __declspec(thread) int t_memoryContext;
+struct WaterShaderMemScope
 {
-    WaterShaderThreadState* pState;
-    int iPrevious;
-
-  public:
-    WaterShaderMemScope(int m_uiMemoryContext) : pState(WaterShaderGetThreadState())
+    int previous;
+    WaterShaderMemScope() : previous(t_memoryContext)
     {
-        iPrevious = pState->m_uiMemoryContext;
-        pState->m_uiMemoryContext = m_uiMemoryContext;
+        t_memoryContext = 0x1d;
     }
     ~WaterShaderMemScope()
     {
-        pState->m_uiMemoryContext = iPrevious;
+        t_memoryContext = previous;
     }
 };
 
@@ -973,12 +973,12 @@ class WaterShaderLoader : public WaterShader
 };
 
 // @fnv 0x00b827c0
-// src: COMMUNITY 0x00b827c0
+// src: XBOX_RETAIL_PDB 0x00b827c0
 // pdb: WaterShader::LoadShaders | WaterShader.obj | retail, upstream name already matches, high
 // pdb locals: pShader, ptempFName, vertexShaderParams_Lighting, vertexShaderParams_Vc, ptarget, tempMemContext, vertexShaderParams, pdir, pcacheFName, plighting, i
 void WaterShaderLoader::WaterShader_LoadShaders()
 {
-    WaterShaderMemScope kScope(0x1d);
+    WaterShaderMemScope kScope;
 
     WaterShaderScratch scratch;
     InitWaterVertexBase(scratch.kVertexDelta);
@@ -1079,7 +1079,7 @@ struct WaterShaderReleaser : WaterShader
 };
 
 // @fnv 0x00b861c0
-// src: COMMUNITY 0x00b861c0
+// src: XBOX_RETAIL_PDB 0x00b861c0
 // pdb: WaterShader::ReloadShaders | WaterShader.obj | retail, upstream name already matches, high
 void WaterShaderReleaser::WaterShader_ReloadShaders()
 {
@@ -1606,19 +1606,19 @@ struct WaterFog
     float power;
 };
 
-extern WaterGeometry** DAT_011f91e0;
+extern WaterGeometry** g_pkSh651Pass;
 
-extern WaterVec4 DAT_011fa2a0, DAT_011f4288;
+extern WaterVec4 g_kBSOrigin_011fa2a0, g_defaultBound;
 
-extern WaterVec3 DAT_011f474c;
+extern WaterVec3 g_kWorldPositionOffset;
 
-extern unsigned char DAT_011f91c4;
+extern unsigned char g_ucCurrentSceneGraphIndex;
 
-extern double DAT_01020758;
+extern double kDouble_10;
 
-extern const double DAT_01012070;
+extern const double g_maxLen_01012070;
 
-extern float DAT_011ff108;
+extern float g_fWaterSurfaceShaderValue;
 
 WaterFog* BSShaderManager_GetFogProperty(int);
 
@@ -1630,41 +1630,41 @@ void BSRenderState_SetStencilAction(int, int, int, int);
 
 void BSRenderState_SetStencilWriteMask(unsigned int, int);
 
-extern WaterVec4 DAT_011ff598;
+extern WaterVec4 g_kWaterPixelColor_1;
 
-extern WaterVec4 DAT_011ff5a8;
+extern WaterVec4 g_kWaterPixelColor_2;
 
-extern WaterVec4 DAT_011ff5b8;
+extern WaterVec4 g_kWaterPixelColor_3;
 
-extern WaterVec4 DAT_011ff618;
+extern WaterVec4 g_kWaterFogColorAndAlpha;
 
-extern WaterVec4 DAT_011ff648;
+extern WaterVec4 g_kWaterOffset;
 
-extern WaterVec4 DAT_011ff398;
+extern WaterVec4 waterLightX;
 
-extern WaterVec4 DAT_011ff3a8;
+extern WaterVec4 waterOffsetX;
 
-extern WaterVec4 DAT_011ff568;
+extern WaterVec4 g_kWaterVertexOpacity;
 
-extern float DAT_011ff5c8;
+extern float g_fWaterHeight;
 
-extern float DAT_011ff5cc;
+extern float g_fWaterPower;
 
-extern float DAT_011ff5d0;
+extern float g_fWaterAmount;
 
-extern float DAT_011ff5d4;
+extern float g_fWaterRefraction;
 
-extern float DAT_011ff5d8;
+extern float g_fWaterScaleX;
 
-extern float DAT_011ff5dc;
+extern float g_fWaterScaleY;
 
-extern float DAT_011ff5e0;
+extern float g_fWaterReflection;
 
-extern float DAT_011ff5e4;
+extern float g_fWaterPixelSurfaceValue;
 
-extern WaterVec3 DAT_011ff5e8, DAT_011ff558;
+extern WaterVec3 g_kWaterPixelCameraPosition, g_kWaterVertexCameraPosition;
 
-extern WaterVec4 DAT_011ff668[], DAT_011ff6e8[];
+extern WaterVec4 g_akWaterLightArray_0[], g_akWaterLightArray_1[];
 
 __forceinline void SetWaterAlpha(WaterMaterial* material, unsigned int mode)
 {
@@ -1705,7 +1705,7 @@ __forceinline void SetWaterAlpha(WaterMaterial* material, unsigned int mode)
 
 // Fills global water shader constants from the material, fog and lights, then configures the vertex and pixel shader constant maps.
 // @fnv 0x00b864d0
-// src: COMMUNITY 0x00b864d0
+// src: XBOX_RETAIL_PDB 0x00b864d0
 // pdb: WaterShader::SetupGeometryConstants | WaterShader.obj | retail, upstream name already matches, high
 // pdb params: apState
 // pdb locals: pgeometry, keyeposcol, kiter, keyepos, uiCurrentPass, qposadjust, worldTransform, pfog, pbsfog, apRenderPass, i, worldBound, pbufferData, pskin, pkWaterProp, kfogcolor, knear, fpower, kfar, plight, lightpos, pcolor
@@ -1714,16 +1714,16 @@ void WaterSetup::WaterShader_SetupGeometryConstants(WaterRenderArg* apState)
 
     WaterSetup* volatile savedSetup = this;
 
-    unsigned int mode = DAT_011f91e4;
+    unsigned int mode = g_iSh651Pass;
 
-    WaterGeometry* geometry = *DAT_011f91e0;
+    WaterGeometry* geometry = *g_pkSh651Pass;
 
     void* world = &geometry->unk068;
 
     void* bound = geometry->bound;
 
     if (!bound)
-        bound = &DAT_011f4288;
+        bound = &g_defaultBound;
 
     void* properties = geometry->properties->data;
 
@@ -1731,47 +1731,47 @@ void WaterSetup::WaterShader_SetupGeometryConstants(WaterRenderArg* apState)
 
     transform->NiDX9Renderer_SetModelTransform(world, 0);
 
-    WaterVec4 light = DAT_011fa2a0;
+    WaterVec4 light = g_kBSOrigin_011fa2a0;
 
-    WaterVec3 vDifference = WaterVec3(light.x, light.y, light.z) - DAT_011f474c;
+    WaterVec3 vDifference = WaterVec3(light.x, light.y, light.z) - g_kWorldPositionOffset;
 
-    (*reinterpret_cast<WaterVec4*>(DAT_011ff588)) = WaterVec4(vDifference.x, vDifference.y, vDifference.z, 0);
+    (*reinterpret_cast<WaterVec4*>(g_afWaterPixelCommonData)) = WaterVec4(vDifference.x, vDifference.y, vDifference.z, 0);
 
     WaterMaterial* material = apState->material;
 
-    DAT_011ff598 = material->color1;
+    g_kWaterPixelColor_1 = material->color1;
 
-    DAT_011ff5a8 = material->color2;
+    g_kWaterPixelColor_2 = material->color2;
 
-    DAT_011ff5b8 = material->color3;
+    g_kWaterPixelColor_3 = material->color3;
 
-    DAT_011ff5c8 = material->height;
+    g_fWaterHeight = material->height;
 
-    DAT_011ff5d0 = material->amount;
+    g_fWaterAmount = material->amount;
 
-    const float refraction = material->refraction / DAT_01020758;
+    const float refraction = material->refraction / kDouble_10;
 
-    DAT_011ff5d4 = refraction < DAT_01012070 ? 1.0f : refraction;
+    g_fWaterRefraction = refraction < g_maxLen_01012070 ? 1.0f : refraction;
 
-    DAT_011ff5d8 = material->scaleX;
+    g_fWaterScaleX = material->scaleX;
 
-    DAT_011ff5dc = material->scaleY;
+    g_fWaterScaleY = material->scaleY;
 
-    DAT_011ff5e0 = material->reflection;
+    g_fWaterReflection = material->reflection;
 
-    DAT_011ff5e4 = DAT_011ff108;
+    g_fWaterPixelSurfaceValue = g_fWaterSurfaceShaderValue;
 
-    WaterVec3 vCamera = DAT_011f474c;
+    WaterVec3 vCamera = g_kWorldPositionOffset;
 
-    DAT_011ff558.x = DAT_011ff5e8.x = vCamera.x;
+    g_kWaterVertexCameraPosition.x = g_kWaterPixelCameraPosition.x = vCamera.x;
 
-    DAT_011ff558.y = DAT_011ff5e8.y = vCamera.y;
+    g_kWaterVertexCameraPosition.y = g_kWaterPixelCameraPosition.y = vCamera.y;
 
-    DAT_011ff558.z = DAT_011ff5e8.z = vCamera.z;
+    g_kWaterVertexCameraPosition.z = g_kWaterPixelCameraPosition.z = vCamera.z;
 
-    (*reinterpret_cast<WaterVec4*>(DAT_011ff5f8)) = material->color4;
+    (*reinterpret_cast<WaterVec4*>(g_afWaterVarAmounts)) = material->color4;
 
-    WaterFog* fog = BSShaderManager_GetFogProperty(DAT_011f91c4);
+    WaterFog* fog = BSShaderManager_GetFogProperty(g_ucCurrentSceneGraphIndex);
 
     if (fog)
     {
@@ -1782,37 +1782,37 @@ void WaterSetup::WaterShader_SetupGeometryConstants(WaterRenderArg* apState)
 
         WaterVec3 color = fog->color;
 
-        (*reinterpret_cast<WaterVec4*>(DAT_011ff608)) =
+        (*reinterpret_cast<WaterVec4*>(g_afWaterFogData)) =
             WaterVec4(farDistance, farDistance - fog->nearDistance, material->fogFactor, material->fogHeight);
 
-        DAT_011ff618 = WaterVec4(color.x, color.y, color.z, material->fogAlpha);
+        g_kWaterFogColorAndAlpha = WaterVec4(color.x, color.y, color.z, material->fogAlpha);
 
-        DAT_011ff5cc = power;
+        g_fWaterPower = power;
     }
 
-    (*reinterpret_cast<WaterVec4*>(DAT_011ff628)) = material->color5;
+    (*reinterpret_cast<WaterVec4*>(g_afWaterDepthData)) = material->color5;
 
-    (*reinterpret_cast<WaterVec4*>(DAT_011ff638)) = DAT_011ff398;
+    (*reinterpret_cast<WaterVec4*>(g_afWaterSunLightData)) = waterLightX;
 
-    DAT_011ff648 = DAT_011ff3a8;
+    g_kWaterOffset = waterOffsetX;
 
     float reflectivity = material->reflectivity;
 
-    (*reinterpret_cast<WaterVec4*>(DAT_011ff548)).x = reflectivity;
-    (*reinterpret_cast<WaterVec4*>(DAT_011ff548)).y = reflectivity;
-    (*reinterpret_cast<WaterVec4*>(DAT_011ff548)).z = reflectivity;
-    (*reinterpret_cast<WaterVec4*>(DAT_011ff548)).w = reflectivity;
+    (*reinterpret_cast<WaterVec4*>(g_afWaterVertexCommonData)).x = reflectivity;
+    (*reinterpret_cast<WaterVec4*>(g_afWaterVertexCommonData)).y = reflectivity;
+    (*reinterpret_cast<WaterVec4*>(g_afWaterVertexCommonData)).z = reflectivity;
+    (*reinterpret_cast<WaterVec4*>(g_afWaterVertexCommonData)).w = reflectivity;
 
     SetWaterAlpha(material, mode);
 
     float opacity = material->opacity;
 
-    DAT_011ff568.x = opacity;
-    DAT_011ff568.y = opacity;
-    DAT_011ff568.z = opacity;
-    DAT_011ff568.w = opacity;
+    g_kWaterVertexOpacity.x = opacity;
+    g_kWaterVertexOpacity.y = opacity;
+    g_kWaterVertexOpacity.z = opacity;
+    g_kWaterVertexOpacity.w = opacity;
 
-    DAT_011ff658[0] = (float)material->lightCount;
+    g_afWaterLightData[0] = (float)material->lightCount;
 
     if (material->lights)
     {
@@ -1833,7 +1833,7 @@ void WaterSetup::WaterShader_SetupGeometryConstants(WaterRenderArg* apState)
 
                 WaterVec3 position = pointLight->position;
 
-                reinterpret_cast<WaterVec4*>(DAT_011ff658 + 4)[index] =
+                reinterpret_cast<WaterVec4*>(g_afWaterLightData + 4)[index] =
                     WaterVec4(position.x, position.y, position.z, pointLight->radius);
 
                 float strength = pointLight->intensity;
@@ -1844,7 +1844,7 @@ void WaterSetup::WaterShader_SetupGeometryConstants(WaterRenderArg* apState)
 
                 WaterVec3 vScaled = diffuse * material->lightScale;
 
-                reinterpret_cast<WaterVec4*>(DAT_011ff658 + 36)[index] = WaterVec4(vScaled.x, vScaled.y, vScaled.z, 1);
+                reinterpret_cast<WaterVec4*>(g_afWaterLightData + 36)[index] = WaterVec4(vScaled.x, vScaled.y, vScaled.z, 1);
 
                 index++;
             }
@@ -1856,7 +1856,7 @@ void WaterSetup::WaterShader_SetupGeometryConstants(WaterRenderArg* apState)
     NiD3DShaderConstantMap* vertex = setup->vertex;
     if (vertex)
     {
-        NiD3DShaderProgram* shader = reinterpret_cast<NiD3DPass*>(DAT_0126f74c)->m_spPixelShader.m_pObject;
+        NiD3DShaderProgram* shader = reinterpret_cast<NiD3DPass*>(g_pCurrentShaderObject_0126f74c)->m_spPixelShader.m_pObject;
         if (shader)
             vertex->ConfigureShaderConstantMap(shader, reinterpret_cast<NiGeometry*>(geometry),
                 static_cast<const NiSkinInstance*>(geometryData), static_cast<const NiSkinPartition::Partition*>(0),
@@ -1868,7 +1868,7 @@ void WaterSetup::WaterShader_SetupGeometryConstants(WaterRenderArg* apState)
     NiD3DShaderConstantMap* pixel = setup->pixel;
     if (pixel)
     {
-        NiD3DShaderProgram* shader = reinterpret_cast<NiD3DPass*>(DAT_0126f74c)->m_spVertexShader.m_pObject;
+        NiD3DShaderProgram* shader = reinterpret_cast<NiD3DPass*>(g_pCurrentShaderObject_0126f74c)->m_spVertexShader.m_pObject;
         if (shader)
             pixel->ConfigureShaderConstantMap(shader, reinterpret_cast<NiGeometry*>(geometry),
                 static_cast<const NiSkinInstance*>(geometryData), static_cast<const NiSkinPartition::Partition*>(0),

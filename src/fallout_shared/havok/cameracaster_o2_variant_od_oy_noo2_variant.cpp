@@ -9,16 +9,16 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "../../../include/bhkCharacterListener.h"
 
-extern int DAT_0104da3c;
-struct FUN_00621100_shell
+extern int hkpCdPointCollector_vtable;
+struct SetVtable_Class
 {
     void SetVtable();
 };
-extern float DAT_0104da4c;
-struct FUN_00621290_shell
+extern float LC_EPS;
+struct hkpLinearCastInput
 {
     void* InitFloats();
-    void _ref_006815c0();
+    void GetItem_ref_006815c0();
 };
 
 struct xP3
@@ -41,7 +41,7 @@ struct __declspec(align(16)) xVec4b
     int m_auiShapeKeys[4];
     xVec4b();
 };
-void xFUN_004a3e00(void*, const xP3&);
+void NI2HK_004a3e00(void*, const xP3&);
 struct xHit
 {
     int m_iWordAt00[18];
@@ -49,13 +49,13 @@ struct xHit
 };
 struct xHitList
 {
-    int FUN_00726070();
-    xHit* EvaluateValue_00807770(int);
+    int BSstrcat_00726070();
+    xHit* GetEntryAt(int);
 };
 struct xTag
 {
     xTag();
-    bool FUN_005609f0();
+    bool IsHit();
     char m_iThirdValue;
 };
 struct __declspec(align(16)) xCollector
@@ -77,12 +77,12 @@ struct xFilter
     int CFilter_GetLayer();
     unsigned int m_uiFilterValue;
 };
-unsigned int __fastcall xFUN_0043b540(void*);
+unsigned int __fastcall getCollisionFilterInfo(void*);
 struct xNode
 {
-    bool GetAppCulled_00456610();
+    bool NiAVObject_GetAppCulled();
 };
-xNode* xFUN_00c7fa90(void*);
+xNode* GetNiAVObject(void*);
 struct xOwnerP
 {
     bool bhkCharacterController_QChaseBip();
@@ -153,10 +153,10 @@ struct xActor
     virtual void v61();
     virtual void v62();
     virtual bool FUN_fc();
-    xOwnerP* FUN_009306d0();
+    xOwnerP* GetCharController_009306d0();
 };
 
-xActor* xFUN_0056f930(xNode*);
+xActor* FindReferenceFor3D(xNode*);
 struct xMenuItem
 {
     int m_iWordAt00[3];
@@ -164,7 +164,7 @@ struct xMenuItem
 };
 struct MenuItemCollection
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     xMenuItem* VATS_GetCurrentAction();
 };
 extern MenuItemCollection xg_11f2250;
@@ -172,10 +172,10 @@ extern xActor* xg_11f21cc;
 extern xActor* xg_player_11dea3c;
 struct xOutHit
 {
-    void InitializeFields_006212c0(xHit*);
-    xVec4* FUN_006815c0();
+    void CopyRootContactPoint(xHit*);
+    xVec4* GetItem_Class_006815c0();
 };
-void xFUN_00458620(xP3&, xVec4*);
+void SetNiPoint3FromHkVector4(xP3&, xVec4*);
 struct xPtr
 {
     xPhantom* Modelloader_GetReferencedThis();
@@ -187,7 +187,7 @@ struct xCaster
     bool CameraCaster_Pick(const xP3& arFrom, xP3& arTo, xOutHit* arPoint);
 };
 // @fnv 0x00620bc0
-// src: XBOX_PDB 0x00620bc0
+// src: XBOX_RETAIL_PDB 0x00620bc0
 // pdb: CameraCaster::Pick | CameraCaster.obj | retail, upstream name already matches, high
 // pdb params: arFrom, arTo, arPoint
 // pdb locals: bres, hkTo, hkFrom, input, col, bvatsPlayback, ipoint, pvatsTarget, buse, pcurrentVATSAction, elayer, pcollide, pav, filter, pref, pmob, pcon
@@ -199,16 +199,16 @@ bool xCaster::CameraCaster_Pick(const xP3& arFrom, xP3& arTo, xOutHit* arPoint)
         xVec4 FROM;
         xCollector COL;
         xVec4b TO;
-        xFUN_004a3e00(&FROM, arFrom);
-        xFUN_004a3e00(&TO, arTo);
+        NI2HK_004a3e00(&FROM, arFrom);
+        NI2HK_004a3e00(&TO, arTo);
         m_iWordAt00.Modelloader_GetReferencedThis()->InvokeInterfaceCall(&FROM, &TO, &COL, 0);
-        RESULT = COL.hkpAllCdPointCollector_hasHit().FUN_005609f0();
+        RESULT = COL.hkpAllCdPointCollector_hasHit().IsHit();
         if (RESULT)
         {
             COL.hkpAllCdPointCollector_sortHits();
             int I = 0;
             bool FOUND = false;
-            bool ISX = xg_11f2250.FUN_0044ddc0() == 4;
+            bool ISX = xg_11f2250.GetFlags_0044ddc0_2() == 4;
             xActor* TARGET = 0;
             if (ISX)
             {
@@ -220,13 +220,13 @@ bool xCaster::CameraCaster_Pick(const xP3& arFrom, xP3& arTo, xOutHit* arPoint)
                 if (!TARGET)
                     TARGET = xg_player_11dea3c;
             }
-            while (!FOUND && I < COL.TESDataHandler_GetWorldSpaceList()->FUN_00726070())
+            while (!FOUND && I < COL.TESDataHandler_GetWorldSpaceList()->BSstrcat_00726070())
             {
-                void* SHAPE = COL.TESDataHandler_GetWorldSpaceList()->EvaluateValue_00807770(I)->m_48;
-                xFilter FILTER(xFUN_0043b540(SHAPE));
+                void* SHAPE = COL.TESDataHandler_GetWorldSpaceList()->GetEntryAt(I)->m_48;
+                xFilter FILTER(getCollisionFilterInfo(SHAPE));
                 int TYPE = FILTER.CFilter_GetLayer();
-                xNode* NODE = xFUN_00c7fa90(SHAPE);
-                if (TYPE != 0x11 && (!NODE || NODE->GetAppCulled_00456610()))
+                xNode* NODE = GetNiAVObject(SHAPE);
+                if (TYPE != 0x11 && (!NODE || NODE->NiAVObject_GetAppCulled()))
                 {
                     I++;
                     continue;
@@ -246,7 +246,7 @@ bool xCaster::CameraCaster_Pick(const xP3& arFrom, xP3& arTo, xOutHit* arPoint)
                 case 32:
                     if (NODE)
                     {
-                        xActor* ACTOR = xFUN_0056f930(NODE);
+                        xActor* ACTOR = FindReferenceFor3D(NODE);
                         if (ACTOR)
                         {
                             if (ISX && ACTOR == TARGET)
@@ -254,7 +254,7 @@ bool xCaster::CameraCaster_Pick(const xP3& arFrom, xP3& arTo, xOutHit* arPoint)
                             else if (ACTOR->FUN_fc())
                             {
                                 xActor* PACTOR = ACTOR;
-                                xOwnerP* OWNER = PACTOR->FUN_009306d0();
+                                xOwnerP* OWNER = PACTOR->GetCharController_009306d0();
                                 if (OWNER && OWNER->bhkCharacterController_QChaseBip())
                                     FOUND = false;
                             }
@@ -265,12 +265,12 @@ bool xCaster::CameraCaster_Pick(const xP3& arFrom, xP3& arTo, xOutHit* arPoint)
                 if (!FOUND)
                     I++;
                 else if (ISX)
-                    void* LAST = COL.TESDataHandler_GetWorldSpaceList()->EvaluateValue_00807770(I)->m_48;
+                    void* LAST = COL.TESDataHandler_GetWorldSpaceList()->GetEntryAt(I)->m_48;
             }
             if (FOUND)
             {
-                arPoint->InitializeFields_006212c0(COL.TESDataHandler_GetWorldSpaceList()->EvaluateValue_00807770(I));
-                xFUN_00458620(arTo, arPoint->FUN_006815c0());
+                arPoint->CopyRootContactPoint(COL.TESDataHandler_GetWorldSpaceList()->GetEntryAt(I));
+                SetNiPoint3FromHkVector4(arTo, arPoint->GetItem_Class_006815c0());
             }
             else
                 RESULT = false;

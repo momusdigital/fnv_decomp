@@ -6,21 +6,21 @@
 #include "bipedanim_decls.h"
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
-extern char* DAT_0109b220;
-char* __cdecl FUN_00a5b690(const char* s);
+extern char* ms_pcEmptyString_0109b220_2;
+char* __cdecl NiGlobalStringTable_AddString(const char* s);
 struct FixStrQ
 {
     char* m_kHandle;
     FixStrQ(const char* s)
     {
         if (s == 0)
-            m_kHandle = DAT_0109b220;
+            m_kHandle = ms_pcEmptyString_0109b220_2;
         else
-            m_kHandle = FUN_00a5b690(s);
+            m_kHandle = NiGlobalStringTable_AddString(s);
     }
     ~FixStrQ()
     {
-        if (m_kHandle == DAT_0109b220)
+        if (m_kHandle == ms_pcEmptyString_0109b220_2)
             return;
         long* pRef = (long*)(m_kHandle - 8);
         InterlockedDecrement(pRef);
@@ -44,7 +44,7 @@ struct ExtQ
         return p;
     }
 };
-extern "C" char DAT_011f36ac;
+extern "C" char controllerType_011f36ac;
 struct ObjQ
 {
     virtual void v00(), v01(), v02(), v03(), v04(), v05(), v06(), v07(), v08(), v09(), v10(), v11(), v12(), v13(),
@@ -54,14 +54,14 @@ struct ObjQ
     ExtQ* __thiscall NiObjectNET_GetController(void* rtti);
 };
 // @fnv 0x00c4b310
-// src: XBOX_PDB 0x00c4b310
+// src: XBOX_RETAIL_PDB 0x00c4b310
 // pdb: BSUtilities::GetObjectByName | BSUtilities.obj | retail, call graph, high
 // pdb params: apScene, apName
-ResultQ* __cdecl BSUtilities_GetObjectByName_00c4b310(ObjQ* apScene, const char* apName, bool bTestScenegraph)
+ResultQ* __cdecl GetObjectByName_00c4b310(ObjQ* apScene, const char* apName, bool bTestScenegraph)
 {
     if (!apScene || !apName)
         return 0;
-    ExtQ* pExt3 = apScene->NiObjectNET_GetController(&DAT_011f36ac);
+    ExtQ* pExt3 = apScene->NiObjectNET_GetController(&controllerType_011f36ac);
     FixStrQ kName9(apName);
     if (pExt3)
     {

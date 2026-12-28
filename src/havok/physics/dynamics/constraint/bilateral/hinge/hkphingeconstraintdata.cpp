@@ -32,7 +32,7 @@ public:
 };
 
 // @fnv 0x00cbe1b0
-// src: HAVOK_LIB 0x00cbe1b0
+// src: XBOX_DEBUG_PDB 0x00cbe1b0
 // pdb: hkpHingeConstraintData::setBodyToNotify | hkpHingeConstraintData.obj | debug, upstream name already matches, high
 // pdb params: bodyIdx
 // pdb locals: assertBuf, ostr
@@ -83,7 +83,7 @@ float hkpHingeConstraintData::getMaxLinearImpulse()
 // Reads a flag byte at +0xA6 and returns it shifted right by one.
 
 // @fnv 0x00cbe1d0
-// src: HAVOK_LIB 0x00cbe1d0
+// src: XBOX_DEBUG_PDB 0x00cbe1d0
 // pdb: hkpHingeConstraintData::getNotifiedBodyIndex | hkpHingeConstraintData.obj | debug, upstream name already matches, high
 // pdb locals: assertBuf, ostr
 unsigned int hkpHingeConstraintData::getNotifiedBodyIndex()
@@ -100,7 +100,7 @@ int __cdecl hkpHingeConstraintData_ReturnOne()
 
 // The old transform stand-in called hkRotation::IsOrthonormal (0x00CB2E70), as bound by other units.
 // @fnv 0x00cbe750
-// src: HAVOK_LIB 0x00cbe750
+// src: XBOX_RETAIL_PDB 0x00cbe750
 // pdb: hkpPointToPlaneConstraintData::isValid | hkpPointToPlaneConstraintData.obj | retail, upstream name already matches, high
 hkBool hkpHingeConstraintData::hkpPointToPlaneConstraintData_isValid() const
 {
@@ -111,7 +111,7 @@ hkBool hkpHingeConstraintData::hkpPointToPlaneConstraintData_isValid() const
 
 #include <xmmintrin.h>
 #include <math.h>
-namespace fnv_00cbe240 {
+namespace fnv_SetLocalTransforms {
 // Exe 0x00cbe240 SetLocalTransforms: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
@@ -151,7 +151,7 @@ extern "C"
 #endif
 
 // local hkVector4q form for 0x00cbe240: built on this namespace's own __m128 union with inline const operator(); the shared hkVector4q uses the real __m128 and declares const operator() out of line
-union hkVector4qView_00cbe240
+union SetLocalTransforms_hkVector4qView
 {
     LocalM128 m_vComponents;
 
@@ -164,7 +164,7 @@ union hkVector4qView_00cbe240
         return reinterpret_cast<const hkReal*>(&m_vComponents)[i];
     }
 
-    void hkVector4_setRotatedInverseDir(const hkRotation& r, const hkVector4qView_00cbe240& v);
+    void hkVector4_setRotatedInverseDir(const hkRotation& r, const SetLocalTransforms_hkVector4qView& v);
     void hkVector4_setTransformedInversePos(const hkTransform& t, const hkVector4& v);
 };
 
@@ -175,10 +175,10 @@ struct hkpSetLocalTransformsAtom
     hkUint32 unk04;
     hkUint32 unk08;
     hkUint32 unk0C;
-    hkVector4qView_00cbe240 m_kRotationA[3];
-    hkVector4qView_00cbe240 m_kTranslationA;
-    hkVector4qView_00cbe240 m_kRotationB[3];
-    hkVector4qView_00cbe240 m_kTranslationB;
+    SetLocalTransforms_hkVector4qView m_kRotationA[3];
+    SetLocalTransforms_hkVector4qView m_kTranslationA;
+    SetLocalTransforms_hkVector4qView m_kRotationB[3];
+    SetLocalTransforms_hkVector4qView m_kTranslationB;
 };
 
 static __forceinline hkReal hkFabs(hkReal r)
@@ -186,7 +186,7 @@ static __forceinline hkReal hkFabs(hkReal r)
     return (hkReal)fabs(r);
 }
 
-static __forceinline void hkNormalize3(hkVector4qView_00cbe240& v)
+static __forceinline void hkNormalize3(SetLocalTransforms_hkVector4qView& v)
 {
     LocalM128 p = _mm_mul_ps(v.m_vComponents, v.m_vComponents);
     LocalM128 len2 = _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p);
@@ -198,7 +198,7 @@ static __forceinline void hkNormalize3(hkVector4qView_00cbe240& v)
     v.m_vComponents = _mm_mul_ps(_mm_shuffle_ps(r, r, 0), v.m_vComponents);
 }
 
-static __forceinline void hkCalculatePerpendicularVector(const hkVector4qView_00cbe240& in, hkVector4qView_00cbe240& out)
+static __forceinline void hkCalculatePerpendicularVector(const SetLocalTransforms_hkVector4qView& in, SetLocalTransforms_hkVector4qView& out)
 {
     int min = 0;
     int ok1 = 1;
@@ -226,7 +226,7 @@ static __forceinline void hkCalculatePerpendicularVector(const hkVector4qView_00
     out(ok2) = -in(ok1);
 }
 
-static __forceinline void hkSetCross(hkVector4qView_00cbe240& out, const hkVector4qView_00cbe240& v0, const hkVector4qView_00cbe240& v1)
+static __forceinline void hkSetCross(SetLocalTransforms_hkVector4qView& out, const SetLocalTransforms_hkVector4qView& v0, const SetLocalTransforms_hkVector4qView& v1)
 {
     LocalM128 cross0 = _mm_mul_ps(_mm_shuffle_ps(v0.m_vComponents, v0.m_vComponents, 0xc9),
                                _mm_shuffle_ps(v1.m_vComponents, v1.m_vComponents, 0xd2));
@@ -235,9 +235,9 @@ static __forceinline void hkSetCross(hkVector4qView_00cbe240& out, const hkVecto
     out.m_vComponents = _mm_sub_ps(cross0, cross1);
 }
 
-}  // namespace fnv_00cbe240
+}  // namespace fnv_SetLocalTransforms
 
-// Builds a perpendicular basis from axis, then writes each body's rotation and translation (pivot) into m_kBridgeAtoms via FUN_004b4ab0 and FUN_00c7f690.
+// Builds a perpendicular basis from axis, then writes each body's rotation and translation (pivot) into m_kBridgeAtoms via hkVector4_setRotatedInverseDir and hkVector4_setTransformedInversePos.
 // @fnv 0x00cbe240
 // pdb: hkpPointToPlaneConstraintData::setInWorldSpace | hkpPointToPlaneConstraintData.obj | debug, object-file run extension, low
 // pdb params: bodyATransform, bodyBTransform, pivotW, planeNormalW
@@ -245,12 +245,12 @@ static __forceinline void hkSetCross(hkVector4qView_00cbe240& out, const hkVecto
 void hkpHingeConstraintData::SetLocalTransforms(const hkTransform& bodyATransform, const hkTransform& bodyBTransform,
                                                   const hkVector4& pivot, const hkVector4& axis)
 {
-    using namespace fnv_00cbe240;
+    using namespace fnv_SetLocalTransforms;
     hkpSetLocalTransformsAtom& t = *reinterpret_cast<hkpSetLocalTransformsAtom*>(&m_atoms);
-    const hkVector4qView_00cbe240& axle = reinterpret_cast<const hkVector4qView_00cbe240&>(axis);
+    const SetLocalTransforms_hkVector4qView& axle = reinterpret_cast<const SetLocalTransforms_hkVector4qView&>(axis);
 
-    hkVector4qView_00cbe240 perpToAxle1;
-    hkVector4qView_00cbe240 perpToAxle2;
+    SetLocalTransforms_hkVector4qView perpToAxle1;
+    SetLocalTransforms_hkVector4qView perpToAxle2;
     hkCalculatePerpendicularVector(axle, perpToAxle1);
     hkNormalize3(perpToAxle1);
     hkSetCross(perpToAxle2, axle, perpToAxle1);
@@ -267,7 +267,7 @@ void hkpHingeConstraintData::SetLocalTransforms(const hkTransform& bodyATransfor
 }
 
 
-namespace fnv_00cbe400 {
+namespace fnv_SetConstraintPivotFrames {
 // Exe 0x00cbe240 SetLocalTransforms: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
@@ -307,7 +307,7 @@ extern "C"
 #endif
 
 // local hkVector4q form for 0x00cbe400: built on this namespace's own __m128 union with inline const operator(); the shared hkVector4q uses the real __m128 and declares const operator() out of line
-union hkVector4qView_00cbe400
+union SetConstraintPivotFrames_hkVector4qView
 {
     LocalM128 m_vComponents;
 
@@ -323,16 +323,16 @@ union hkVector4qView_00cbe400
 
 struct hkMatrix3q
 {
-    hkVector4qView_00cbe400 m_col[3];
+    SetConstraintPivotFrames_hkVector4qView m_col[3];
 };
 
 struct hkpHingeTransforms
 {
     char pad0[0x10];
     hkMatrix3q m_kRotationA;
-    hkVector4qView_00cbe400 m_kTranslationA;
+    SetConstraintPivotFrames_hkVector4qView m_kTranslationA;
     hkMatrix3q m_kRotationB;
-    hkVector4qView_00cbe400 m_kTranslationB;
+    SetConstraintPivotFrames_hkVector4qView m_kTranslationB;
 };
 
 static __forceinline hkReal hkFabs(hkReal r)
@@ -340,7 +340,7 @@ static __forceinline hkReal hkFabs(hkReal r)
     return (hkReal)fabs(r);
 }
 
-static __forceinline void hkNormalize3(hkVector4qView_00cbe400& v)
+static __forceinline void hkNormalize3(SetConstraintPivotFrames_hkVector4qView& v)
 {
     LocalM128 p = _mm_mul_ps(v.m_vComponents, v.m_vComponents);
     LocalM128 len2 = _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p);
@@ -352,7 +352,7 @@ static __forceinline void hkNormalize3(hkVector4qView_00cbe400& v)
     v.m_vComponents = _mm_mul_ps(_mm_shuffle_ps(r, r, 0), v.m_vComponents);
 }
 
-static __forceinline void hkCalculatePerpendicularVector(const hkVector4qView_00cbe400& in, hkVector4qView_00cbe400& out)
+static __forceinline void hkCalculatePerpendicularVector(const SetConstraintPivotFrames_hkVector4qView& in, SetConstraintPivotFrames_hkVector4qView& out)
 {
     int min = 0;
     int ok1 = 1;
@@ -380,7 +380,7 @@ static __forceinline void hkCalculatePerpendicularVector(const hkVector4qView_00
     out(ok2) = -in(ok1);
 }
 
-static __forceinline void hkSetCross(hkVector4qView_00cbe400& out, const hkVector4qView_00cbe400& v0, const hkVector4qView_00cbe400& v1)
+static __forceinline void hkSetCross(SetConstraintPivotFrames_hkVector4qView& out, const SetConstraintPivotFrames_hkVector4qView& v0, const SetConstraintPivotFrames_hkVector4qView& v1)
 {
     LocalM128 cross0 = _mm_mul_ps(_mm_shuffle_ps(v0.m_vComponents, v0.m_vComponents, 0xc9),
                                _mm_shuffle_ps(v1.m_vComponents, v1.m_vComponents, 0xd2));
@@ -389,7 +389,7 @@ static __forceinline void hkSetCross(hkVector4qView_00cbe400& out, const hkVecto
     out.m_vComponents = _mm_sub_ps(cross0, cross1);
 }
 
-}  // namespace fnv_00cbe400
+}  // namespace fnv_SetConstraintPivotFrames
 
 // Stores pivotA and pivotB as translations, and builds rotation matrices for A and B from axisA and axisB using hkCalculatePerpendicularVector and hkSetCross.
 // @fnv 0x00cbe400
@@ -400,21 +400,21 @@ static __forceinline void hkSetCross(hkVector4qView_00cbe400& out, const hkVecto
 void hkpHingeConstraintData::SetConstraintPivotFrames(const hkVector4& pivotA, const hkVector4& pivotB, const hkVector4& axisA,
                                             const hkVector4& axisB)
 {
-    using namespace fnv_00cbe400;
+    using namespace fnv_SetConstraintPivotFrames;
     hkpHingeTransforms& t = *reinterpret_cast<hkpHingeTransforms*>(&m_atoms);
 
-    t.m_kTranslationA.m_vComponents = reinterpret_cast<const hkVector4qView_00cbe400&>(pivotA).m_vComponents;
-    t.m_kTranslationB.m_vComponents = reinterpret_cast<const hkVector4qView_00cbe400&>(pivotB).m_vComponents;
+    t.m_kTranslationA.m_vComponents = reinterpret_cast<const SetConstraintPivotFrames_hkVector4qView&>(pivotA).m_vComponents;
+    t.m_kTranslationB.m_vComponents = reinterpret_cast<const SetConstraintPivotFrames_hkVector4qView&>(pivotB).m_vComponents;
 
-    hkVector4qView_00cbe400& axleA = t.m_kRotationA.m_col[0];
-    axleA.m_vComponents = reinterpret_cast<const hkVector4qView_00cbe400&>(axisA).m_vComponents;
+    SetConstraintPivotFrames_hkVector4qView& axleA = t.m_kRotationA.m_col[0];
+    axleA.m_vComponents = reinterpret_cast<const SetConstraintPivotFrames_hkVector4qView&>(axisA).m_vComponents;
     hkNormalize3(axleA);
     hkCalculatePerpendicularVector(axleA, t.m_kRotationA.m_col[1]);
     hkNormalize3(t.m_kRotationA.m_col[1]);
     hkSetCross(t.m_kRotationA.m_col[2], axleA, t.m_kRotationA.m_col[1]);
 
-    hkVector4qView_00cbe400& axleB = t.m_kRotationB.m_col[0];
-    axleB.m_vComponents = reinterpret_cast<const hkVector4qView_00cbe400&>(axisB).m_vComponents;
+    SetConstraintPivotFrames_hkVector4qView& axleB = t.m_kRotationB.m_col[0];
+    axleB.m_vComponents = reinterpret_cast<const SetConstraintPivotFrames_hkVector4qView&>(axisB).m_vComponents;
     hkNormalize3(axleB);
     hkCalculatePerpendicularVector(axleB, t.m_kRotationB.m_col[1]);
     hkNormalize3(t.m_kRotationB.m_col[1]);

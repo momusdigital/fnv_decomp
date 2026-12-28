@@ -2,6 +2,7 @@
 #include "nifixedstring_decls.h"
 
 // @fnv 0x00a2e750
+// src: GUESS 0x00a2e750 (confidence: high)
 NiFixedString& NiFixedString::operator=(const char* pcString)
 {
     char* oldHandle = m_kHandle;
@@ -60,9 +61,9 @@ bool BSFaceGenModel::ApplyCoordinateTexturingToMesh(FaceGenCoordinates* apCoord,
     }
     unsigned int kColor = 0; // texture width
     unsigned int uiHeight = 0;
-    if (pTextureData->m_pTextureData->basis[0].GetPointerSpanCount_0065cea0()) {
-        kColor = pTextureData->m_pTextureData->basis[0].ProcessEntries_0065cec0(0)->width;
-        uiHeight = pTextureData->m_pTextureData->basis[0].ProcessEntries_0065cec0(0)->height;
+    if (pTextureData->m_pTextureData->basis[0].GetCount()) {
+        kColor = pTextureData->m_pTextureData->basis[0].GetItem(0)->width;
+        uiHeight = pTextureData->m_pTextureData->basis[0].GetItem(0)->height;
     }
     if (!kColor || !uiHeight) {
         BSFaceGenManager_UnlockFaceGenAccess();
@@ -70,7 +71,7 @@ bool BSFaceGenModel::ApplyCoordinateTexturingToMesh(FaceGenCoordinates* apCoord,
     }
     unsigned int uiBasis;
     for (uiBasis = 0; uiBasis < 2; ++uiBasis) {
-        if (reinterpret_cast<unsigned int>(reinterpret_cast<NiAVObject*>(&reinterpret_cast<FaceGenCoordinateBasis*>(apCoord->data + 64)[uiBasis])->GetParent()) < pTextureData->m_pTextureData->basis[uiBasis].GetPointerSpanCount_0065cea0()) {
+        if (reinterpret_cast<unsigned int>(reinterpret_cast<NiAVObject*>(&reinterpret_cast<FaceGenCoordinateBasis*>(apCoord->data + 64)[uiBasis])->GetParent()) < pTextureData->m_pTextureData->basis[uiBasis].GetCount()) {
             Warning("MODELS: FaceGen - Tried to apply a coordinate that did not match the EGT basis.");
             BSFaceGenManager_UnlockFaceGenAccess();
             return false;
@@ -95,25 +96,25 @@ bool BSFaceGenModel::ApplyCoordinateTexturingToMesh(FaceGenCoordinates* apCoord,
     unsigned int ItemUpdateArray;
     if (aiForceBasisSize) {
         ItemUpdateArray = aiForceBasisSize;
-        if (ItemUpdateArray > pTextureData->m_pTextureData->basis[uiWidth].GetPointerSpanCount_0065cea0())
-            ItemUpdateArray = pTextureData->m_pTextureData->basis[uiWidth].GetPointerSpanCount_0065cea0();
+        if (ItemUpdateArray > pTextureData->m_pTextureData->basis[uiWidth].GetCount())
+            ItemUpdateArray = pTextureData->m_pTextureData->basis[uiWidth].GetCount();
     } else {
-        ItemUpdateArray = pTextureData->m_pTextureData->basis[uiWidth].GetPointerSpanCount_0065cea0();
+        ItemUpdateArray = pTextureData->m_pTextureData->basis[uiWidth].GetCount();
     }
     for (unsigned int mode = 0; mode < ItemUpdateArray; ++mode) {
-        if (pTextureData->m_pTextureData->basis[uiWidth].ProcessEntries_0065cec0(mode)->width == uiRenderPassIndex) {}
+        if (pTextureData->m_pTextureData->basis[uiWidth].GetItem(mode)->width == uiRenderPassIndex) {}
         else ReportAssertionViolation("D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\FaceGen\\BSFaceGenModel.cpp", 1162);
-        if (pTextureData->m_pTextureData->basis[uiWidth].ProcessEntries_0065cec0(mode)->height == piAccum) {}
+        if (pTextureData->m_pTextureData->basis[uiWidth].GetItem(mode)->height == piAccum) {}
         else ReportAssertionViolation("D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\FaceGen\\BSFaceGenModel.cpp", 1163);
         FaceGenModeParameters modeData;
-        modeData.weight = static_cast<int>(*reinterpret_cast<FaceGenCoordinateBasis*>(apCoord->data + 64)[uiWidth].ForwardCall_0060b370(mode, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt() * DAT_010231d8);
+        modeData.weight = static_cast<int>(*reinterpret_cast<FaceGenCoordinateBasis*>(apCoord->data + 64)[uiWidth].GetRowCoordinates(mode, 0).NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt() * xg_10231d8);
         if (!modeData.weight)
             continue;
-        modeData.stride = pTextureData->m_pTextureData->basis[uiWidth].ProcessEntries_0065cec0(mode)->width + pTextureData->m_pTextureData->basis[uiWidth].ProcessEntries_0065cec0(mode)->rowPadding;
+        modeData.stride = pTextureData->m_pTextureData->basis[uiWidth].GetItem(mode)->width + pTextureData->m_pTextureData->basis[uiWidth].GetItem(mode)->rowPadding;
         for (unsigned int channel = 0; channel < 3; ++channel) {
             FaceGenChannelData channelData;
-            channelData.scale = static_cast<int>(pTextureData->m_pTextureData->basis[uiWidth].ProcessEntries_0065cec0(mode)->scale * DAT_010231d8) * modeData.weight;
-            channelData.row = pTextureData->m_pTextureData->basis[uiWidth].ProcessEntries_0065cec0(mode)->rows[channel].GetElementChecked_0065cc70(0);
+            channelData.scale = static_cast<int>(pTextureData->m_pTextureData->basis[uiWidth].GetItem(mode)->scale * xg_10231d8) * modeData.weight;
+            channelData.row = pTextureData->m_pTextureData->basis[uiWidth].GetItem(mode)->rows[channel].GetElementChecked(0);
             for (unsigned int y = 0; y < piAccum; ++y) {
                 for (unsigned int x = 0; x < uiRenderPassIndex; ++x)
                     uiOutWidth[(y * uiRenderPassIndex + x) * 3 + channel] += channelData.row[x] * channelData.scale;
@@ -123,21 +124,22 @@ bool BSFaceGenModel::ApplyCoordinateTexturingToMesh(FaceGenCoordinates* apCoord,
     }
     for (unsigned int channel = 0; channel < 3; ++channel) {
         FaceGenOutputData outputData;
-        outputData.multiplier = DAT_01065b9c;
+        outputData.multiplier = kFloat_1p52588em05;
         pkImage = uiOutHeight->_Doraise();
-        outputData.output = pkImage.ForwardCall_0064dbd0();
+        outputData.output = pkImage.GetValueComponents();
         for (unsigned int y = 0; y < piAccum; ++y) {
             for (unsigned int x = 0; x < uiRenderPassIndex; ++x)
                 outputData.output[(y * uiRenderPassIndex + x) * 4 + channel] = uiOutWidth[(y * uiRenderPassIndex + x) * 3 + channel] * outputData.multiplier;
         }
     }
     delete[] uiOutWidth;
-    aspReturnBaseMod = static_cast<NiTexture*>(spTexture)->BSFaceGenImage_GetCompressedImage(DAT_01065b98, 255.0f, 0.5f, &gNiPoint3StartupSrc);
+    aspReturnBaseMod = static_cast<NiTexture*>(spTexture)->BSFaceGenImage_GetCompressedImage(kFloat_m255, 255.0f, 0.5f, &gNiPoint3StartupSrc);
     BSFaceGenManager_UnlockFaceGenAccess();
     return true;
 }
 
 // @fnv 0x0065c3a0
+// src: XBOX_RETAIL_PDB 0x0065c3a0
 // pdb: BSFaceGenModel::UnloadEGTData | BSFaceGenModel.obj | retail, object-file run extension, high
 void BSFaceGenModel::ClearTextureData()
 {

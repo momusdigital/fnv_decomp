@@ -17,8 +17,8 @@
 // src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpphantomdisplayviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpphantomdisplayviewer.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern int DAT_01269cd0;
-extern int DAT_01268ff0;
+extern int hkProcessFactory_registerProcess_01269cd0;
+extern int g_iPhantomViewerTag;
 void* __cdecl hkpPhantomDisplayViewer_create();
 struct HKProcessFactory
 {
@@ -30,8 +30,8 @@ void* __cdecl hkProcessFactory_registerProcess(void* factory, const char* name, 
 // pdb: hkpPhantomDisplayViewer::registerViewer | hkpPhantomDisplayViewer.obj | retail, call graph, high
 void* __cdecl hkpPhantomDisplayViewer_registerViewer()
 {
-    DAT_01268ff0 = (int)((HKProcessFactory*)DAT_01269cd0)->RegisterProcess("Phantoms", (void*)&hkpPhantomDisplayViewer_create);
-    return (void*)DAT_01268ff0;
+    g_iPhantomViewerTag = (int)((HKProcessFactory*)hkProcessFactory_registerProcess_01269cd0)->RegisterProcess("Phantoms", (void*)&hkpPhantomDisplayViewer_create);
+    return (void*)g_iPhantomViewerTag;
 }
 
 struct Container
@@ -51,7 +51,7 @@ struct hkpPhantomDisplayViewer
 };
 
 // @fnv 0x00d66250
-// src: HAVOK_LIB 0x00d66250
+// src: XBOX_RETAIL_PDB 0x00d66250
 // pdb: hkpPhantomDisplayViewer::removeWorld | hkpPhantomDisplayViewer.obj | retail, upstream name already matches, high
 // pdb params: world
 void hkpPhantomDisplayViewer::removeWorld(void* world)
@@ -75,20 +75,21 @@ void hkpPhantomDisplayViewer::removeWorld(void* world)
     }
 }
 
-struct FUN_00c93860_stub
+struct hkpWorld_View
 {
     void hkpWorld_addPhantomListener(void* worldListener);
 };
 
-struct FUN_00d662c0_stub
+struct addWorld_Class
 {
     void AttachToIsland(void* world);
 };
 
 // @fnv 0x00d662c0
+// src: XBOX_RETAIL_PDB 0x00d662c0
 // pdb: hkpPhantomDisplayViewer::addWorld | hkpPhantomDisplayViewer.obj | retail, object-file gap fill, high
 // pdb params: world
-void FUN_00d662c0_stub::AttachToIsland(void* world)
+void addWorld_Class::AttachToIsland(void* world)
 {
     char* pSelf = (char*)this;
     void* p1;
@@ -97,7 +98,7 @@ void FUN_00d662c0_stub::AttachToIsland(void* world)
     else
         p1 = 0;
     hkpWorld* edi = (hkpWorld*)world;
-    ((FUN_00c93860_stub*)edi)->hkpWorld_addPhantomListener(p1);
+    ((hkpWorld_View*)edi)->hkpWorld_addPhantomListener(p1);
     void* p2;
     if (pSelf)
         p2 = pSelf + 0x2c;
@@ -120,7 +121,7 @@ void FUN_00d662c0_stub::AttachToIsland(void* world)
 
 void* _D1A0E0GetMemoryRouter();
 
-struct FUN_00d663f0_Class
+struct AppendInt_Class
 {
     void* m_unknown0;
     void* m_unknown1;
@@ -132,7 +133,7 @@ struct FUN_00d663f0_Class
 // @fnv 0x00d663f0
 // pdb: hkpUserShapePhantomTypeIdentifier::registerShapePhantomType | hkpPhantomDisplayViewer.obj | retail, object-file run extension, low
 // pdb params: t
-void __thiscall FUN_00d663f0_Class::AppendInt(int value)
+void __thiscall AppendInt_Class::AppendInt(int value)
 {
     hkArray<int>& array = m_ppData;
     hkMemoryRouter* router = static_cast<hkMemoryRouter*>(_D1A0E0GetMemoryRouter());
@@ -147,13 +148,13 @@ void __thiscall FUN_00d663f0_Class::AppendInt(int value)
     ++array.m_iElementCount;
 }
 
-namespace fnv_00d66b60 {
+namespace fnv_Destroy {
 struct hkpPhantomDisplayViewer
 {
     void* m_vptr;
     unsigned short m_iElementCount;
 
-    void FUN_00d66490();
+    void hkpPhantomDisplayViewer_Class();
     void* Destroy(int flags);
 };
 
@@ -163,7 +164,7 @@ hkMemoryRouter* __cdecl _D1A0E0GetMemoryRouter();
 // pdb: hkpPhantomDisplayViewer::`scalar deleting destructor' | hkpPhantomDisplayViewer.obj | retail, vtable slot, high
 void* hkpPhantomDisplayViewer::Destroy(int flags)
 {
-    FUN_00d66490();
+    hkpPhantomDisplayViewer_Class();
 
     if (flags & 1)
     {
@@ -175,21 +176,21 @@ void* hkpPhantomDisplayViewer::Destroy(int flags)
 
     return this;
 }
-}  // namespace fnv_00d66b60
+}  // namespace fnv_Destroy
 
-struct FnvCpu_FUN_00d66370_CpuTarget
+struct hkpPhantomDisplayViewer_FnvCpu_FUN_CpuTarget
 {
     void removeWorld();
 };
-struct FnvCpu_FUN_00d66370_CpuOwner
+struct hkpPhysicsContextWorldListener_FnvCpu_FUN_CpuOwner
 {
-    void ProcessState_00d66370();
+    void worldRemovedCallback();
 };
 // @fnv 0x00d66370
-// src: GUESS 0x00d66370 (confidence: low)
-void FnvCpu_FUN_00d66370_CpuOwner::ProcessState_00d66370()
+// src: XBOX_RETAIL_PDB 0x00d66370
+void hkpPhysicsContextWorldListener_FnvCpu_FUN_CpuOwner::worldRemovedCallback()
 {
-    reinterpret_cast<FnvCpu_FUN_00d66370_CpuTarget*>(reinterpret_cast<char*>(this) + (-32))->removeWorld();
+    reinterpret_cast<hkpPhantomDisplayViewer_FnvCpu_FUN_CpuTarget*>(reinterpret_cast<char*>(this) + (-32))->removeWorld();
 }
 
 // add ecx,-0x20; jmp AttachToIsland : override in Derived forwards to the primary base's virtual.
@@ -227,16 +228,16 @@ void Derived::AttachToIsland_Thunk()
     this->PrimaryBase::AttachToIsland();
 }
 
-extern int DAT_01268ff0;
+extern int g_iPhantomViewerTag;
 
 // @fnv 0x00d66b10
 // src: GUESS 0x00d66b10 (confidence: low)
-int __cdecl Hkpphantomdisplayviewer_GetDAT01268ff0()
+int __cdecl g_iPhantomViewerTag_01268ff0()
 {
-    return DAT_01268ff0;
+    return g_iPhantomViewerTag;
 }
 
-struct FUN_00d66330_StandIn
+struct init_Class
 {
     void* m_ppVirtualMethodTable;
     void* unk04;
@@ -246,18 +247,18 @@ struct FUN_00d66330_StandIn
     void* unk14;
     void* unk18;
     hkpPhysicsContext* m_pShapeCollection;
-    void ProcessEntries_00d66330();
+    void hkpPhantomDisplayViewer_init();
 };
 // @fnv 0x00d66330
-// src: GUESS 0x00d66330 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d66330
 // pdb: hkpPhantomDisplayViewer::init | hkpPhantomDisplayViewer.obj | retail, vtable slot, high
-void FUN_00d66330_StandIn::ProcessEntries_00d66330()
+void init_Class::hkpPhantomDisplayViewer_init()
 {
     if (m_pShapeCollection)
     {
         for (int i = 0; i < m_pShapeCollection->m_numWorlds; ++i)
         {
-            reinterpret_cast<FUN_00d662c0_stub*>(reinterpret_cast<char*>(this) - 8)
+            reinterpret_cast<addWorld_Class*>(reinterpret_cast<char*>(this) - 8)
                 ->AttachToIsland(m_pShapeCollection->m_ppWorlds[i]);
         }
     }
@@ -279,7 +280,7 @@ struct Callback
     virtual void notify(void* field, int global, void* value);
 };
 
-extern int DAT_01268ff0;
+extern int g_iPhantomViewerTag;
 
 struct OwnerBase
 {
@@ -303,6 +304,7 @@ struct ViewerOwner : OwnerBase, ViewerList
 
 // Scans entries for target, decrements count, moves the last entry into its slot, and notifies the owner's callback with the target's callbackState.
 // @fnv 0x00d66390
+// src: XBOX_DEBUG_PDB 0x00d66390
 // pdb: hkpPhantomDisplayViewer::phantomRemovedCallback | hkpPhantomDisplayViewer.obj | debug, vtable slot, medium
 // pdb params: phantom
 void ViewerList::RemoveViewer(Viewer* pViewer)
@@ -324,7 +326,7 @@ void ViewerList::RemoveViewer(Viewer* pViewer)
                         entries[index] = entries[newCount];
 
                     ViewerOwner* owner = static_cast<ViewerOwner*>(this);
-                    owner->callback->notify(&pViewer->callbackState, DAT_01268ff0, pViewer->callbackState);
+                    owner->callback->notify(&pViewer->callbackState, g_iPhantomViewerTag, pViewer->callbackState);
                     return;
                 }
                 return;
@@ -338,31 +340,31 @@ void ViewerList::RemoveViewer(Viewer* pViewer)
 }
 
 void* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00d66770_CpuBlock
+struct hkpPhantomDisplayViewer_FnvCpu_FUN_CpuBlock
 {
     unsigned int unk00;
     unsigned short size;
-    FnvCpu_FUN_00d66770_CpuBlock* FUN_00d66430(unsigned int value);
+    hkpPhantomDisplayViewer_FnvCpu_FUN_CpuBlock* hkpPhantomDisplayViewer_View(unsigned int value);
 };
 // @fnv 0x00d66770
-// src: XBOX_PDB 0x00d66770
+// src: XBOX_RETAIL_PDB 0x00d66770
 // pdb: hkpPhantomDisplayViewer::create | hkpPhantomDisplayViewer.obj | retail, upstream name already matches, high
 // pdb params: contexts
 void* __cdecl hkpPhantomDisplayViewer_create(unsigned int contexts)
 {
     hkMemoryRouter* pCpuHolder = static_cast<hkMemoryRouter*>(hkMemoryRouter_getInstance());
-    FnvCpu_FUN_00d66770_CpuBlock* pCpuBlock =
-        static_cast<FnvCpu_FUN_00d66770_CpuBlock*>(reinterpret_cast<hkMemoryAllocator*>(pCpuHolder->m_heap)->blockAlloc(60));
+    hkpPhantomDisplayViewer_FnvCpu_FUN_CpuBlock* pCpuBlock =
+        static_cast<hkpPhantomDisplayViewer_FnvCpu_FUN_CpuBlock*>(reinterpret_cast<hkMemoryAllocator*>(pCpuHolder->m_heap)->blockAlloc(60));
     pCpuBlock->size = 60;
-    pCpuBlock = pCpuBlock->FUN_00d66430(contexts);
+    pCpuBlock = pCpuBlock->hkpPhantomDisplayViewer_View(contexts);
     if (pCpuBlock)
         return reinterpret_cast<char*>(pCpuBlock) + 8;
     return 0;
 }
 
-namespace fnv_00e015d0 {
+namespace fnv_ScalarDeletingDestructor_00e015d0 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-extern char DAT_0102e388;
+extern char hkBaseObject_vtable;
 struct HavokArrayOwner : hkReferencedObject
 {
     hkArray<unsigned int> m_items;
@@ -370,6 +372,7 @@ struct HavokArrayOwner : hkReferencedObject
 };
 // Frees the owned data array through the allocator, resets the owner to empty, and optionally deallocates the object itself.
 // @fnv 0x00e015d0
+// src: EXE 0x00e015d0
 HavokArrayOwner* HavokArrayOwner::DestroyHavokArrayOwner(unsigned int deletionFlags)
 {
     hkMemoryRouter* router = hkMemoryRouter_getInstance();
@@ -382,7 +385,7 @@ HavokArrayOwner* HavokArrayOwner::DestroyHavokArrayOwner(unsigned int deletionFl
     }
     m_items.m_data = 0;
     m_items.m_iCapacityState = 0x80000000;
-    *reinterpret_cast<void**>(this) = &DAT_0102e388;
+    *reinterpret_cast<void**>(this) = &hkBaseObject_vtable;
     if (deletionFlags & 1)
     {
         hkMemoryRouter* router2 = hkMemoryRouter_getInstance();
@@ -390,21 +393,22 @@ HavokArrayOwner* HavokArrayOwner::DestroyHavokArrayOwner(unsigned int deletionFl
     }
     return this;
 }
-}  // namespace fnv_00e015d0
+}  // namespace fnv_ScalarDeletingDestructor_00e015d0
 
-class FUN_00d66430 : public hkpWorldViewerBase,
+class hkpPhantomDisplayViewer_View : public hkpWorldViewerBase,
                      protected hkpPhantomListener,
                      protected hkpWorldPostSimulationListener
 {
   public:
-    FUN_00d66430(const void* contexts);
+    hkpPhantomDisplayViewer_View(const void* contexts);
     hkArray<void*> m_kContexts;
 };
 // Constructor that passes contexts to the shared viewer base; its own body is empty.
 // @fnv 0x00d66430
+// src: GUESS 0x00d66430 (confidence: medium)
 // pdb: hkpPhantomDisplayViewer::hkpPhantomDisplayViewer | hkpPhantomDisplayViewer.obj | retail, object-file run extension, low
 // pdb params: contexts
-FUN_00d66430::FUN_00d66430(const void* contexts) : hkpWorldViewerBase(contexts)
+hkpPhantomDisplayViewer_View::hkpPhantomDisplayViewer_View(const void* contexts) : hkpWorldViewerBase(contexts)
 {}
 
 namespace phantomViewerMemory {
@@ -498,7 +502,7 @@ inline hkpPhantomListener::~hkpPhantomListener()
 inline hkpWorldPostSimulationListener::~hkpWorldPostSimulationListener() throw()
 {}
 
-namespace FUN_00d66490 {
+namespace hkpPhantomDisplayViewer_Class {
 class hkpPhantomDisplayViewer : public hkpWorldViewerBase,
                                 public hkpPhantomListener,
                                 public hkpWorldPostSimulationListener
@@ -517,6 +521,7 @@ class hkpPhantomDisplayViewer : public hkpWorldViewerBase,
 
 // Destructor that detaches from each world in the physics context when it is set.
 // @fnv 0x00d66490
+// src: XBOX_RETAIL_PDB 0x00d66490
 // pdb: hkpPhantomDisplayViewer::~hkpPhantomDisplayViewer | hkpPhantomDisplayViewer.obj | retail, upstream name already matches, high
 hkpPhantomDisplayViewer::~hkpPhantomDisplayViewer()
 {
@@ -536,9 +541,9 @@ inline void* operator new(unsigned int, void* p)
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
-extern "C" const char str_010d1c38[];
-extern "C" const char str_010c41f8[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern "C" const char str_TthkpPhantomDisplayViewer[];
+extern "C" const char g_CFFCF0TimerEnd_010c41f8_2[];
 struct MonitorCommand
 {
     const char* name;
@@ -559,7 +564,7 @@ struct MonitorCommand
 
 inline hkMonitorStream& hkMonitorStream::getInstance()
 {
-    return *(hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    return *(hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
 }
 
 static __forceinline void Monitor(const char* name)
@@ -585,7 +590,7 @@ static __forceinline void Monitor(const char* name, volatile unsigned int& slot)
     }
 }
 void* __cdecl hkMemoryRouter_getInstance();
-static __forceinline hkMemoryRouter* S00d667b0_router()
+static __forceinline hkMemoryRouter* postSimulationCallback_router()
 {
     return (hkMemoryRouter*)hkMemoryRouter_getInstance();
 }
@@ -601,7 +606,7 @@ template <class T> struct LocalArray
         data = 0;
         size = 0;
         capacity = 0x80000000;
-        hkMemoryRouter* router = S00d667b0_router();
+        hkMemoryRouter* router = postSimulationCallback_router();
         T* cur = (T*)router->m_stack.m_next.m_storage;
         router->m_stack.m_next.m_storage = (void*)((int)((char*)cur + (((unsigned int)count * sizeof(T) + 127u) & ~127u)));
         capacity = count | 0x80000000;
@@ -636,7 +641,7 @@ template <class T> struct LocalArray
     }
     __forceinline void SetSizeAndGrow(int count)
     {
-        reserve(*reinterpret_cast<hkMemoryAllocator*>(S00d667b0_router()->m_heap), count);
+        reserve(*reinterpret_cast<hkMemoryAllocator*>(postSimulationCallback_router()->m_heap), count);
         destruct(data + count, size - count);
         construct(data + size, count - size);
         size = count;
@@ -652,8 +657,8 @@ template <class T> struct LocalArray
         if (localMemory == data)
             clear();
         T* lm = localMemory;
-        S00d667b0_router()->m_stack.m_next.m_storage =(void*)( (void*)((int)lm));
-        deallocate(*reinterpret_cast<hkMemoryAllocator*>(S00d667b0_router()->m_heap));
+        postSimulationCallback_router()->m_stack.m_next.m_storage =(void*)( (void*)((int)lm));
+        deallocate(*reinterpret_cast<hkMemoryAllocator*>(postSimulationCallback_router()->m_heap));
     }
     __forceinline void releaseAndReset()
     {
@@ -676,11 +681,11 @@ struct DisplayGeometry : hkReferencedObject
     Transform transform;
     int type;
 };
-struct FUN_00de1210 : DisplayGeometry
+struct hkDisplayAABB : DisplayGeometry
 {
     Aabb bounds;
-    FUN_00de1210();
-    virtual ~FUN_00de1210();
+    hkDisplayAABB();
+    virtual ~hkDisplayAABB();
     void hkDisplayAABB_setExtents(const hkVector4&, const hkVector4&);
 };
 struct Collidable
@@ -725,8 +730,8 @@ struct ProcessBase
     int unk10, unk14, unk18, unk1c;
 };
 
-extern int DAT_01268ff0;
-struct S00d667b0_Viewer : ProcessBase, hkpWorldPostSimulationListener
+extern int g_iPhantomViewerTag;
+struct hkpPhantomDisplayViewer_Viewer : ProcessBase, hkpWorldPostSimulationListener
 {
     Phantom** tracked;
     int trackedCount;
@@ -737,24 +742,25 @@ struct S00d667b0_Viewer : ProcessBase, hkpWorldPostSimulationListener
         for (int i = 0; i < trackedCount; ++i)
         {
             Phantom* phantom = tracked[i];
-            displayHandler->m_bUpdateGeometry(phantom->collidable.motion, &phantom->collidable, DAT_01268ff0);
+            displayHandler->m_bUpdateGeometry(phantom->collidable.motion, &phantom->collidable, g_iPhantomViewerTag);
         }
     }
 };
-extern int DAT_01268ff0;
-extern int DAT_01268ff4;
+extern int g_iPhantomViewerTag;
+extern int g_iPhantomGeometryId;
 // Builds display geometry boxes from the phantom world's AABBs, submits them to the display handler, and updates tracked phantoms.
 // @fnv 0x00d667b0
+// src: XBOX_RETAIL_PDB 0x00d667b0
 // pdb: hkpPhantomDisplayViewer::postSimulationCallback | hkpPhantomDisplayViewer.obj | retail, string-set bridge, high
 // pdb params: world
 // pdb locals: displayGeometries, phantomAabbGeometries, aabb
-void S00d667b0_Viewer::postSimulationCallback(hkpWorld* pkWorld)
+void hkpPhantomDisplayViewer_Viewer::postSimulationCallback(hkpWorld* pkWorld)
 {
     hkpWorld* world = pkWorld;
-    Monitor(str_010d1c38);
+    Monitor(str_TthkpPhantomDisplayViewer);
     {
         const hkArray<hkpPhantom*>& phantoms = world->m_phantoms;
-        LocalArray<FUN_00de1210> boxes(phantoms.m_iElementCount);
+        LocalArray<hkDisplayAABB> boxes(phantoms.m_iElementCount);
         boxes.SetSizeAndGrow(phantoms.m_iElementCount);
         LocalArray<DisplayGeometry*> geometries(phantoms.m_iElementCount);
         geometries.SetSizeAndGrow(phantoms.m_iElementCount);
@@ -766,20 +772,20 @@ void S00d667b0_Viewer::postSimulationCallback(hkpWorld* pkWorld)
             geometries.data[i] = boxes.data + i;
         }
         DisplayHandler* handler = displayHandler;
-        handler->DisplayGeometryList(geometries, DAT_01268ff4, 0, DAT_01268ff0);
+        handler->DisplayGeometryList(geometries, g_iPhantomGeometryId, 0, g_iPhantomViewerTag);
         geometries.releaseAndReset();
         boxes.releaseLocal();
     }
     updateTracked();
-    Monitor(str_010c41f8);
+    Monitor(g_CFFCF0TimerEnd_010c41f8_2);
 }
 
-namespace fnv_00d66b20 {
+namespace fnv_ScalarDeletingDestructor {
 // sub ecx,0x20; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x20).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00d66b20();
+    virtual void ScalarDeletingDestructor_00d66b20();
     int unk04;
     int unk08;
     int unk0C;
@@ -791,52 +797,53 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00d66b20();
+    virtual void ScalarDeletingDestructor_00d66b20();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d66b20
-// src: GUESS 0x00d66b20 (confidence: low)
-    virtual void AdjustThisAndForward_00d66b20();
+// src: EXE 0x00d66b20
+    virtual void ScalarDeletingDestructor_00d66b20();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00d66b20
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00d66b30 {
+namespace fnv_ScalarDeletingDestructor_00d66b30 {
 // sub ecx,8; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (8).
 struct PrimaryBase
 {
-    virtual void FUN_00d66b30();
+    virtual void ScalarDeletingDestructor_00d66b30();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00d66b30();
+    virtual void ScalarDeletingDestructor_00d66b30();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d66b30
-    virtual void FUN_00d66b30();
+// src: EXE 0x00d66b30
+    virtual void ScalarDeletingDestructor_00d66b30();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00d66b30
+}  // namespace fnv_ScalarDeletingDestructor_00d66b30
 
-namespace fnv_00d66b40 {
+namespace fnv_ScalarDeletingDestructor_00d66b40 {
 // sub ecx,0x28; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x28).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00d66b40();
+    virtual void ScalarDeletingDestructor_00d66b40();
     int unk04;
     int unk08;
     int unk0C;
@@ -850,22 +857,22 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00d66b40();
+    virtual void ScalarDeletingDestructor_00d66b40();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d66b40
-// src: GUESS 0x00d66b40 (confidence: low)
-    virtual void AdjustThisAndForward_00d66b40();
+// src: EXE 0x00d66b40
+    virtual void ScalarDeletingDestructor_00d66b40();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00d66b40
+}  // namespace fnv_ScalarDeletingDestructor_00d66b40
 
-// Candidate 2 for FUN_00d66b50: this-adjusting thunk {adjustor 0x2c}. The displacement is the
+// Candidate 2 for ScalarDeletingDestructor: this-adjusting thunk {adjustor 0x2c}. The displacement is the
 // distance between the two copies of the host base, so the host base is made 44 bytes:
 // Plat(8) + Host(44) at 8, Shim : Host at +0x34 -> copies at 8 and 0x34-8? -> delta 0x2c.
 // The final overrider's body lives in the next translation unit (0xd66b60), declared only.
@@ -888,7 +895,7 @@ struct ThunkH_Host
     void* h_unk20;
     void* h_unk24;
     void* h_unk28;
-    virtual void FUN_00d66b50(int* pArg);
+    virtual void ScalarDeletingDestructor(int* pArg);
 };
 
 struct ThunkH_Shim : ThunkH_Host
@@ -900,18 +907,19 @@ struct ThunkH_Derived : ThunkH_Plat, ThunkH_Host, ThunkH_Shim
 {
     ThunkH_Derived();
 // @fnv 0x00d66b50
-    void FUN_00d66b50(int* pArg);
+// src: EXE 0x00d66b50
+    void ScalarDeletingDestructor(int* pArg);
     void* d_unk40;
 };
 
 ThunkH_Derived::ThunkH_Derived()
 {}
 
-namespace fnv_00d66530 {
-extern int DAT_01268ff0;
-extern int DAT_01268ff4;
-extern const char str_010d196c[];
-extern const char str_010d1be8[];
+namespace fnv_phantomAddedCallback {
+extern int g_iPhantomViewerTag;
+extern int g_iPhantomGeometryId;
+extern const char str_UnableToBuildDisplayGeometryFrom[];
+extern const char str_VisualDebuggerViewerDynamics[];
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
@@ -967,7 +975,7 @@ struct Vw66530Global
     int unk04;
     hkArray<int> m_types;
 };
-extern Vw66530Global* DAT_01268fec;
+extern Vw66530Global* g_pPhantomViewerTypeFilter;
 
 struct Vw66530Logger
 {
@@ -976,16 +984,16 @@ struct Vw66530Logger
     virtual void v08();
     virtual void log(int a, int b, const char* msg, const char* file, int line);
 };
-extern Vw66530Logger* DAT_01268360;
+extern Vw66530Logger* s_instance_01268360;
 
 struct Vw66530Str
 {
     int unk00;
     int unk04;
     int unk08;
-    void FUN_00cb1600(char* buf, int bufSize);
-    void ProcessAndReturnValue_00cc01c0(const char* s);
-    void FUN_00cc00e0();
+    void hkErrStream_View(char* buf, int bufSize);
+    void Append(const char* s);
+    void hkOstream_View();
 };
 
 struct Vw66530Obj
@@ -1032,7 +1040,7 @@ struct Vw66530Outer
 
 // For an allowed type and nonzero root, collects entries, drops and logs some, stores arg, then calls the dispatcher's add and update.
 // @fnv 0x00d66530
-// src: HAVOK_LIB 0x00d66530
+// src: XBOX_RETAIL_PDB 0x00d66530
 // pdb: hkpPhantomDisplayViewer::phantomAddedCallback | hkpPhantomDisplayViewer.obj | retail, string-set bridge, high
 // pdb params: phantom
 // pdb locals: displayGeometries, shapeBuilder, env, reportBuf, ostr
@@ -1048,7 +1056,7 @@ void Vw66530Self::hkpPhantomDisplayViewer_phantomAddedCallback(Vw66530Arg* phant
     int buf[0x80];
     bool bValid = true;
     if (type != 1 && type != 2)
-        bValid = DAT_01268fec->m_types.indexOf(type) != -1;
+        bValid = g_pPhantomViewerTypeFilter->m_types.indexOf(type) != -1;
     if (!bValid || root == 0)
         goto done;
     o.hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_hkpShapeDisplayBuilderEnvironment();
@@ -1059,20 +1067,20 @@ void Vw66530Self::hkpPhantomDisplayViewer_phantomAddedCallback(Vw66530Arg* phant
         Vw66530Entry* pEntry = entries.m_data[i];
         if (pEntry->unk50 == 6 && pEntry->unk08 == 0)
         {
-            str.FUN_00cb1600((char*)buf, 0x200);
-            str.ProcessAndReturnValue_00cc01c0(str_010d196c);
-            DAT_01268360->log(0, -1, (char*)buf, str_010d1be8, 0x91);
-            str.FUN_00cc00e0();
+            str.hkErrStream_View((char*)buf, 0x200);
+            str.Append(str_UnableToBuildDisplayGeometryFrom);
+            s_instance_01268360->log(0, -1, (char*)buf, str_VisualDebuggerViewerDynamics, 0x91);
+            str.hkOstream_View();
             entries.removeAt(i);
         }
     }
     m_args.pushBack(phantom);
     Vw66530Outer* outer = reinterpret_cast<Vw66530Outer*>((char*)this - 0x10);
-    outer->m_disp->add(&entries, info->unk08, info, DAT_01268ff0, root);
-    outer->m_disp->update(DAT_01268ff4, info, DAT_01268ff0);
+    outer->m_disp->add(&entries, info->unk08, info, g_iPhantomViewerTag, root);
+    outer->m_disp->update(g_iPhantomGeometryId, info, g_iPhantomViewerTag);
     for (int k = 0; k < entries.m_iElementCount; k++)
         delete entries.m_data[k];
 done:
     entries._clearAndDeallocate(hkContainerHeapAllocator().get(&entries));
 }
-}  // namespace fnv_00d66530
+}  // namespace fnv_phantomAddedCallback

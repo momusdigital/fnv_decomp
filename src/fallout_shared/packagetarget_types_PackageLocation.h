@@ -30,7 +30,7 @@ class LocationDescriptor
     void PackageLocation_SetLocReference(TESObjectREFR* reference);
     TESObjectCELL* GetLocationCellReference();
     void PackageLocation_SetLocCell(TESObjectCELL* cell);
-    TESBoundObject* FUN_0067f430();
+    TESBoundObject* GetLocationObject_0067f430();
     void SetValue(TESForm* form);
     PACKAGE_OBJECT_TYPE GetObjectType();
     void PackageLocation_SetLocObjectType(PACKAGE_OBJECT_TYPE type);

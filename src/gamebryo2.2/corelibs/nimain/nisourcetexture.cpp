@@ -10,6 +10,7 @@
 
 // Releases the app pixel data object: decrements its ref count, deletes it when the count reaches zero, and clears the pointer.
 // @fnv 0x00a60910
+// src: XBOX_DEBUG_PDB 0x00a60910
 // pdb: NiSourceTexture::DestroyAppPixelData | NiSourceTexture.obj | debug, upstream name already matches, high
 void NiSourceTexture::DestroyAppPixelData()
 {
@@ -23,6 +24,7 @@ void NiSourceTexture::DestroyAppPixelData()
 }
 
 // @fnv 0x00a5fd70
+// src: XBOX_DEBUG_PDB 0x00a5fd70
 // pdb: NiSourceTexture::Create | NiSourceTexture.obj | debug, call graph, medium
 // pdb params: kFilename, kPrefs, bLoadDirectToRendererHint, bSrcRendererDataIsPersistent
 // pdb locals: pkTexture
@@ -49,7 +51,7 @@ NiSourceTexture* NiSourceTexture::Create(const NiFixedString& name, NiTexture::T
     NiStandardizeFilePath(filename);
     NiImageConverter_ConvertFilenameToPlatformSpecific(filename, &texture->m_kPlatformFilename);
 
-    if (DAT_011a9594 && !reinterpret_cast<NiSourceTextureVCall*>(texture)->vfn_0ac())
+    if (g_bUsePreloading && !reinterpret_cast<NiSourceTextureVCall*>(texture)->vfn_0ac())
     {
         reinterpret_cast<NiSourceTextureDeleteVCall*>(texture)->Delete(1);
         return 0;

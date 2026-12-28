@@ -7,7 +7,7 @@
 // to their real unit once identified.
 // src/havok/common/internal/convexhull/hkgeometryutility.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00d5a5e0_ctxA
+struct hkgpConvexHull_ctxA
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -20,7 +20,7 @@ struct FUN_00d5a5e0_ctxA
     void SetB(int inputs, int geometry);
     void FinishA();
 };
-struct FUN_00d5a5e0_ctxB
+struct InitAndSetB_ctxB
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -32,7 +32,7 @@ struct FUN_00d5a5e0_ctxB
     void InitB();
 };
 void __cdecl InitAndSetB(void* a1, int a2);
-struct FUN_00d5a630_ctxA
+struct hkGeometryUtility_createConvexGeometry_ctxA
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -47,7 +47,7 @@ struct FUN_00d5a630_ctxA
     void SetC(int a3);
     void FinishA();
 };
-struct FUN_00d5a630_ctxB
+struct hkGeometryUtility_createConvexGeometry_ctxB
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -58,21 +58,21 @@ struct FUN_00d5a630_ctxB
 
     void InitB();
 };
-extern float DAT_0106ea1c;
+extern float s_faderClearedAlpha_0106ea1c;
 void __cdecl hkGeometryUtility_createConvexGeometry(void* a1, int a2, int a3);
-struct S_00d5a6b0_Elem
+struct SubtractFromW_Elem
 {
     float x;
     float y;
     float z;
     float w;
 };
-struct S_00d5a6b0_Array
+struct SubtractFromW_Array
 {
-    S_00d5a6b0_Elem* m_data;
+    SubtractFromW_Elem* m_data;
     int m_iElementCount;
 };
-void SubtractFromW(S_00d5a6b0_Array* arr, float val);
+void SubtractFromW(SubtractFromW_Array* arr, float val);
 struct D5C110Allocator
 {
     virtual void unk00();
@@ -141,35 +141,35 @@ struct D5C110VertexArray;
 void __cdecl ProcessArg(const void* shape, D5C110VertexArray& vertices);
 void __cdecl hkGeometryUtility_createVerticesFromPlaneEquations(const void* shape, D5C110VertexArray& vertices);
 #include <xmmintrin.h>
-struct S_00d5ac50_R
+struct ComputePrincipalAxes_R
 {
     char v;
-    S_00d5ac50_R()
+    ComputePrincipalAxes_R()
     {}
 };
-struct __declspec(align(16)) S_00d5ac50_V
+struct __declspec(align(16)) ComputePrincipalAxes_V
 {
     float x, y, z, w;
 };
-struct S_00d5ac50_M
+struct ComputePrincipalAxes_M
 {
-    S_00d5ac50_V c0, c1, c2;
+    ComputePrincipalAxes_V c0, c1, c2;
 };
-struct S_00d5ac50_P
+struct ComputePrincipalAxes_P
 {
-    S_00d5ac50_V* p;
-    S_00d5ac50_V& get() const
+    ComputePrincipalAxes_V* p;
+    ComputePrincipalAxes_V& get() const
     {
         return *p;
     }
 };
-extern __m128 DAT_010c44d0;
-S_00d5ac50_R Object_ProcessEntries_00d5a6e0(S_00d5ac50_M& m, int iters);
-static __forceinline __m128& S_q(S_00d5ac50_V& v)
+extern __m128 negateMask_010c44d0;
+ComputePrincipalAxes_R S_FindCol(ComputePrincipalAxes_M& m, int iters);
+static __forceinline __m128& S_q(ComputePrincipalAxes_V& v)
 {
     return reinterpret_cast<__m128&>(v);
 }
-static __forceinline void S_set(S_00d5ac50_V& v, float x, float y, float z, float w)
+static __forceinline void S_set(ComputePrincipalAxes_V& v, float x, float y, float z, float w)
 {
     S_q(v) = _mm_setr_ps(x, y, z, w);
 }
@@ -177,14 +177,14 @@ static __forceinline float S_dot3(__m128 x)
 {
     return _mm_cvtss_f32(_mm_add_ss(_mm_shuffle_ps(x, x, 0xaa), _mm_add_ss(_mm_shuffle_ps(x, x, 0x55), x)));
 }
-S_00d5ac50_R HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(S_00d5ac50_M& m, S_00d5ac50_V* p0, S_00d5ac50_V* p1, S_00d5ac50_V* p2);
+ComputePrincipalAxes_R ComputePrincipalAxes(ComputePrincipalAxes_M& m, ComputePrincipalAxes_V* p0, ComputePrincipalAxes_V* p1, ComputePrincipalAxes_V* p2);
 
-struct S00d5bb80_hkSimdReal
+struct S_hkSimdReal_hkSimdReal
 {
     __m128 m_vValue;
-    S00d5bb80_hkSimdReal(__m128 x) : m_vValue(x)
+    S_hkSimdReal_hkSimdReal(__m128 x) : m_vValue(x)
     {}
-    S00d5bb80_hkSimdReal(float f)
+    S_hkSimdReal_hkSimdReal(float f)
     {
         m_vValue = _mm_load_ss(&f);
     }
@@ -196,14 +196,14 @@ struct S00d5bb80_hkSimdReal
     }
 };
 
-struct S00d5bb80_hkVector4
+struct S_hkSimdReal_hkVector4
 {
     __m128 m_vComponents;
-    void setSub4(const S00d5bb80_hkVector4& a, const S00d5bb80_hkVector4& b)
+    void setSub4(const S_hkSimdReal_hkVector4& a, const S_hkSimdReal_hkVector4& b)
     {
         m_vComponents = _mm_sub_ps(a.m_vComponents, b.m_vComponents);
     }
-    void setCross(const S00d5bb80_hkVector4& v1, const S00d5bb80_hkVector4& v2)
+    void setCross(const S_hkSimdReal_hkVector4& v1, const S_hkSimdReal_hkVector4& v2)
     {
         __m128 c0 = _mm_mul_ps(_mm_shuffle_ps(v1.m_vComponents, v1.m_vComponents, 0xc9),
                                _mm_shuffle_ps(v2.m_vComponents, v2.m_vComponents, 0xd2));
@@ -211,12 +211,12 @@ struct S00d5bb80_hkVector4
                                _mm_shuffle_ps(v2.m_vComponents, v2.m_vComponents, 0xc9));
         m_vComponents = _mm_sub_ps(c0, c1);
     }
-    S00d5bb80_hkSimdReal lengthSquared3() const
+    S_hkSimdReal_hkSimdReal lengthSquared3() const
     {
         __m128 x2 = _mm_mul_ps(m_vComponents, m_vComponents);
         return _mm_add_ss(_mm_shuffle_ps(x2, x2, 0xaa), _mm_add_ss(_mm_shuffle_ps(x2, x2, 0x55), x2));
     }
-    S00d5bb80_hkSimdReal length3() const
+    S_hkSimdReal_hkSimdReal length3() const
     {
         __m128 x2 = _mm_mul_ps(m_vComponents, m_vComponents);
         return _mm_sqrt_ss(_mm_add_ss(_mm_shuffle_ps(x2, x2, 0xaa), _mm_add_ss(_mm_shuffle_ps(x2, x2, 0x55), x2)));
@@ -225,20 +225,20 @@ struct S00d5bb80_hkVector4
     {
         m_vComponents = _mm_setzero_ps();
     }
-    void addMul4(const S00d5bb80_hkSimdReal& r, const S00d5bb80_hkVector4& a)
+    void addMul4(const S_hkSimdReal_hkSimdReal& r, const S_hkSimdReal_hkVector4& a)
     {
         m_vComponents =
             _mm_add_ps(m_vComponents, _mm_mul_ps(_mm_shuffle_ps(r.m_vValue, r.m_vValue, 0), a.m_vComponents));
     }
-    void mul4(const S00d5bb80_hkSimdReal& r)
+    void mul4(const S_hkSimdReal_hkSimdReal& r)
     {
         m_vComponents = _mm_mul_ps(m_vComponents, _mm_shuffle_ps(r.m_vValue, r.m_vValue, 0));
     }
-    void setAdd4(const S00d5bb80_hkVector4& a, const S00d5bb80_hkVector4& b)
+    void setAdd4(const S_hkSimdReal_hkVector4& a, const S_hkSimdReal_hkVector4& b)
     {
         m_vComponents = _mm_add_ps(a.m_vComponents, b.m_vComponents);
     }
-    void add4(const S00d5bb80_hkVector4& a)
+    void add4(const S_hkSimdReal_hkVector4& a)
     {
         m_vComponents = _mm_add_ps(m_vComponents, a.m_vComponents);
     }
@@ -248,9 +248,9 @@ struct S00d5bb80_hkVector4
     }
 };
 
-struct S00d5bb80_hkSphere
+struct S_hkSimdReal_hkSphere
 {
-    S00d5bb80_hkVector4 m_pos;
+    S_hkSimdReal_hkVector4 m_pos;
 };
 
 // @fnv 0x00d5bb80
@@ -258,40 +258,40 @@ struct S00d5bb80_hkSphere
 // pdb: lineMinimize | hkGeometryUtility.obj | debug, object-file run extension, low
 // pdb params: vertexArray, numVertices, striding, axes, stepIn, direction, maxIter
 // pdb locals: tempAxes
-static __declspec(noinline) S00d5bb80_hkSphere
-    Object_ProcessAndReturnValue_00d5bb80(const S00d5bb80_hkVector4& a, const S00d5bb80_hkVector4& b, const S00d5bb80_hkVector4& c, float radius)
+static __declspec(noinline) S_hkSimdReal_hkSphere
+    S_hkSimdReal_00d5bb80(const S_hkSimdReal_hkVector4& a, const S_hkSimdReal_hkVector4& b, const S_hkSimdReal_hkVector4& c, float radius)
 {
-    S00d5bb80_hkVector4 ab;
+    S_hkSimdReal_hkVector4 ab;
     ab.setSub4(b, a);
-    S00d5bb80_hkVector4 ac;
+    S_hkSimdReal_hkVector4 ac;
     ac.setSub4(c, a);
-    S00d5bb80_hkVector4 center = a;
-    S00d5bb80_hkVector4 n;
+    S_hkSimdReal_hkVector4 center = a;
+    S_hkSimdReal_hkVector4 n;
     n.setCross(ab, ac);
     float inv = 0.5 / float(n.lengthSquared3());
-    S00d5bb80_hkVector4 c1;
+    S_hkSimdReal_hkVector4 c1;
     c1.setCross(n, ab);
-    S00d5bb80_hkVector4 c2;
+    S_hkSimdReal_hkVector4 c2;
     c2.setCross(ac, n);
-    S00d5bb80_hkVector4 t;
+    S_hkSimdReal_hkVector4 t;
     t.setZero4();
     t.addMul4(ac.lengthSquared3(), c1);
     t.addMul4(ab.lengthSquared3(), c2);
     t.mul4(inv);
     float len = t.length3();
-    S00d5bb80_hkSphere s;
+    S_hkSimdReal_hkSphere s;
     s.m_pos.setAdd4(center, t);
     s.m_pos(3) = len + radius;
     return s;
 }
 
-S00d5bb80_hkVector4* volatile g_a;
-S00d5bb80_hkVector4* volatile g_b;
-S00d5bb80_hkVector4* volatile g_c;
+S_hkSimdReal_hkVector4* volatile g_a;
+S_hkSimdReal_hkVector4* volatile g_b;
+S_hkSimdReal_hkVector4* volatile g_c;
 volatile float g_r;
-S00d5bb80_hkSphere g_out;
-void CallTarget_d5bb80()
+S_hkSimdReal_hkSphere g_out;
+void S_hkSimdReal()
 {
-    g_out = Object_ProcessAndReturnValue_00d5bb80(*g_a, *g_b, *g_c, g_r);
-    g_out = Object_ProcessAndReturnValue_00d5bb80(*g_a, *g_b, *g_c, g_r);
+    g_out = S_hkSimdReal_00d5bb80(*g_a, *g_b, *g_c, g_r);
+    g_out = S_hkSimdReal_00d5bb80(*g_a, *g_b, *g_c, g_r);
 }

@@ -30,8 +30,8 @@
 #include "../../../../include/MapMenu.h"
 
 InterfaceManager* InterfaceManager_GetSingleton();
-extern MapMenu* DAT_011da368;
-extern bool DAT_011da36d;
-extern int DAT_011da348;
+extern MapMenu* g_pkMenu79B_011da368;
+extern bool g_bShowChallengeList;
+extern int g_iMapSelectedTrait;
 
 #endif

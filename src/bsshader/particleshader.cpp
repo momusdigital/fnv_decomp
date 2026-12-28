@@ -4,7 +4,7 @@
 #include "particleshader_decls.h"
 #include "../../include/BSShader.h"
 // 0x00ba53f0 zeroes four scalar rows at unaligned offset 0xec.
-struct ParticleShaderRow_00ba53f0 { float x, y, z, w; };
+struct ParticleShader_ParticleShaderRow { float x, y, z, w; };
 #include "../../include/MemoryManager.h"
 #include "../../include/NiAVObject.h"
 #include "../../include/NiBound.h"
@@ -26,6 +26,7 @@ inline NiBound::NiBound(const NiBound& bound)
     { memcpy(this, &bound, sizeof(*this)); }
 // Returns the cached particle count, computing it from the renderer level (26, or 78 when level >= 2) if not yet set.
 // @fnv 0x00ba52d0
+// src: XBOX_DEBUG_PDB 0x00ba52d0
 // pdb: ParticleShader::GetNumParticles | ParticleShader.obj | debug, call graph, medium
 unsigned int ParticleShader::GetShaderParticleCount()
 {
@@ -39,18 +40,19 @@ unsigned int ParticleShader::GetShaderParticleCount()
 }
 
 // @fnv 0x00ba58b0
+// src: XBOX_RETAIL_PDB 0x00ba58b0
 // pdb: ParticleShader::CreateShader | ParticleShader.obj | retail, upstream name already matches, high
 // pdb locals: spShaderDecl, eInput, pshader
 BSShader* ParticleShader::CreateShader()
 {
-    NiD3DVertexDeclaration* d = NiD3DVertexDeclaration::Create(DAT_011f9508, 5, 1);
+    NiD3DVertexDeclaration* d = NiD3DVertexDeclaration::Create(g_pkRenderer_011f9508, 5, 1);
     d->vfn_8c(0, 0, 0, 2, 0);
     d->vfn_8c(1, 3, 3, 2, 0);
     d->vfn_8c(2, 5, 4, 3, 0);
     d->vfn_8c(3, 7, 5, 1, 0);
     d->vfn_94(0, 4, 6, 0x80000000, 0, 10, 1, 0);
     d->vfn_b4();
-    ParticleShader* pParticleShader = new FUN_00ba53f0(d);
+    ParticleShader* pParticleShader = new ParticleShader_View(d);
     pParticleShader->Initialize();
     pParticleShader->vfn_13c();
     pParticleShader->vfn_140();
@@ -94,20 +96,20 @@ void* __cdecl ParticleShader_GetRTTI()
     return &ParticleShader_ms_RTTI;
 }
 
-struct FUN_00ba6ce0_shell
+struct ParticleShaderProperty_SetupGeometry_Class
 {
     char __thiscall ParticleShaderProperty_SetupGeometry(int value);
 };
 
 // @fnv 0x00ba6ce0
 // src: XBOX_PDB 0x00ba6ce0
-char __thiscall FUN_00ba6ce0_shell::ParticleShaderProperty_SetupGeometry(int value)
+char __thiscall ParticleShaderProperty_SetupGeometry_Class::ParticleShaderProperty_SetupGeometry(int value)
 {
     *(int*)((char*)this + 0x12c) = value;
     return 1;
 }
 
-struct FUN_00ba52f0_shell
+struct ClearPassStages_Class
 {
     char _pad[0x74];
     void* _a;
@@ -116,17 +118,17 @@ struct FUN_00ba52f0_shell
 };
 // Calls the virtual function at vtable slot 74 twice, passing _a and then _b.
 // @fnv 0x00ba52f0
-// src: XBOX_PDB 0x00ba52f0
+// src: XBOX_RETAIL_PDB 0x00ba52f0
 // pdb: ParticleShader::ClearPassStages | ParticleShader.obj | retail, upstream name already matches, high
-void __thiscall FUN_00ba52f0_shell::ParticleShader_ClearPassStages()
+void __thiscall ClearPassStages_Class::ParticleShader_ClearPassStages()
 {
-    typedef void(__thiscall * Fn)(FUN_00ba52f0_shell*, void*);
+    typedef void(__thiscall * Fn)(ClearPassStages_Class*, void*);
     (*(Fn**)this)[74](this, _a);
     (*(Fn**)this)[74](this, _b);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-extern "C" void FUN_00be0f10();
+extern "C" void BSShader_View();
 
 struct ComTarget
 {
@@ -222,9 +224,9 @@ struct ComSlot2
 
 extern MemoryManager g_memoryManager;
 
-extern "C" ComTarget* DAT_012003f4;
+extern "C" ComTarget* g_spParticleGeometry;
 
-struct FUN_00ba5740 : BSShader
+struct DestroyParticleShader_Class : BSShader
 {
     int unk6c;
     void* slot70;
@@ -233,22 +235,23 @@ struct FUN_00ba5740 : BSShader
     ComSlot1 slot7c;
     ComSlot2 slot80;
 
-    virtual ~FUN_00ba5740();
+    virtual ~DestroyParticleShader_Class();
 };
 
 // Releases the global ComTarget, frees slot70 through g_memoryManager, and releases the four reference slots.
 // @fnv 0x00ba5740
+// src: GUESS 0x00ba5740 (confidence: medium)
 // pdb: ParticleShader::~ParticleShader | ParticleShader.obj | retail, object-file run extension, low
-FUN_00ba5740::~FUN_00ba5740()
+DestroyParticleShader_Class::~DestroyParticleShader_Class()
 {
-    if (DAT_012003f4)
+    if (g_spParticleGeometry)
     {
-        ComTarget* p = DAT_012003f4;
-        if (InterlockedDecrement(&DAT_012003f4->refCount) == 0)
+        ComTarget* p = g_spParticleGeometry;
+        if (InterlockedDecrement(&g_spParticleGeometry->refCount) == 0)
         {
             p->vfn_4();
         }
-        DAT_012003f4 = 0;
+        g_spParticleGeometry = 0;
     }
     g_memoryManager.Deallocate(slot70);
     slot70 = 0;
@@ -258,7 +261,7 @@ FUN_00ba5740::~FUN_00ba5740()
     slot80.Release();
 }
 
-namespace fnv_00ba69f0 {
+namespace fnv_CreateConstantMaps {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 struct ConstantMap
@@ -437,9 +440,9 @@ void ShaderState::ParticleShader_CreateConstantMaps()
     if (!field30.ptr)
         field30 = new ConstantMap(field18, 2);
 }
-}  // namespace fnv_00ba69f0
+}  // namespace fnv_CreateConstantMaps
 
-struct S_00ba5320_Inner
+struct ParticleShader_UpdateFov_Inner
 {
     virtual void v00();
     virtual void v01();
@@ -480,7 +483,7 @@ struct S_00ba5320_Inner
     virtual unsigned int GetHeight(int value);
 };
 
-struct S_00ba5320_Outer
+struct ParticleShader_UpdateFov_Outer
 {
     virtual void v00();
     virtual void v01();
@@ -532,15 +535,15 @@ struct S_00ba5320_Outer
     virtual void v47();
     virtual void v48();
     virtual void v49();
-    virtual S_00ba5320_Inner* GetRenderTarget();
+    virtual ParticleShader_UpdateFov_Inner* GetRenderTarget();
 };
 
-extern S_00ba5320_Outer* DAT_011f4748;
-extern float DAT_011adcc8;
-extern float DAT_011adccc;
-extern float DAT_011adcd0;
-extern float DAT_011adcd4;
-extern float DAT_011adcd8;
+extern ParticleShader_UpdateFov_Outer* ms_pRenderer_011f4748;
+extern float g_fFovTangentScale;
+extern float scaleAdjustment_011adccc;
+extern float g_fParticleShaderFovScale;
+extern float g_fParticleShaderFovFactorX;
+extern float g_fParticleShaderFovFactorY;
 
 // @fnv 0x00ba5320
 // src: COMMUNITY 0x00ba5320
@@ -548,25 +551,25 @@ extern float DAT_011adcd8;
 // pdb locals: faspect, fwindowWidth, fwindowHeight
 void __cdecl ParticleShader_UpdateFov()
 {
-    S_00ba5320_Inner* pRenderTarget = DAT_011f4748->GetRenderTarget();
+    ParticleShader_UpdateFov_Inner* pRenderTarget = ms_pRenderer_011f4748->GetRenderTarget();
     unsigned int uiWidth = pRenderTarget->GetWidth(0);
     float value1 = (float)uiWidth;
 
-    S_00ba5320_Inner* pRenderTarget2 = DAT_011f4748->GetRenderTarget();
+    ParticleShader_UpdateFov_Inner* pRenderTarget2 = ms_pRenderer_011f4748->GetRenderTarget();
     double dWidth = value1;
     unsigned int uiHeight = pRenderTarget2->GetHeight(0);
     float value2 = (float)uiHeight;
 
     float quotient = (float)(dWidth / value2);
     // Retain reciprocal precision while also storing the public float value.
-    double inverse = 1.0f / DAT_011adcc8;
-    DAT_011adccc = inverse;
-    DAT_011adcd0 = inverse * quotient;
-    DAT_011adcd8 = DAT_011adcd4 = 1.0f;
+    double inverse = 1.0f / g_fFovTangentScale;
+    scaleAdjustment_011adccc = inverse;
+    g_fParticleShaderFovScale = inverse * quotient;
+    g_fParticleShaderFovFactorY = g_fParticleShaderFovFactorX = 1.0f;
 }
 
-extern NiBound DAT_011f4288;
-extern int DAT_012003f0;
+extern NiBound g_defaultBound;
+extern int g_iActiveParticleShaderCount;
 
 struct BoundHolder
 {
@@ -591,10 +594,10 @@ struct ArgObj
 };
 
 NiObject* __cdecl ParticleShader_GetParticleGeometry();
-void __cdecl FUN_00b57e30(NiObject*, int, int);
+void __cdecl PrepareObject(NiObject*, int, int);
 
 // @fnv 0x00ba68d0
-// src: XBOX_PDB 0x00ba68d0
+// src: XBOX_RETAIL_PDB 0x00ba68d0
 // pdb: ParticleShader::Start | ParticleShader.obj | retail, upstream name already matches, high
 // pdb params: apRoot, apObject
 // pdb locals: pnode, UpdateData, pparticleGeometry, pclone, bound, ppsProp, pprop
@@ -612,7 +615,7 @@ NiProperty* __cdecl ParticleShader_Start(NiAVObject* apRoot, ArgObj* apArg)
             NiBound b = holder->bound;
             NiBound* pOtherBound = apArg->bound;
             if (!pOtherBound)
-                pOtherBound = &DAT_011f4288;
+                pOtherBound = &g_defaultBound;
             float t = pOtherBound->m_fRadius * 2.0f;
             float newRadius = (b.m_fRadius > t) ? b.m_fRadius : t;
             holder->bound.m_fRadius = newRadius;
@@ -626,7 +629,7 @@ NiProperty* __cdecl ParticleShader_Start(NiAVObject* apRoot, ArgObj* apArg)
             updateData.pad4 = 0;
             updateData.pad5 = 0;
             obj->NiAVObject::Update(updateData);
-            FUN_00b57e30(clone, 0, 0);
+            PrepareObject(clone, 0, 0);
             NiProperty* pProperty = clone->GetProperty(3);
             int bValidType = 0;
             if (pProperty)
@@ -638,7 +641,7 @@ NiProperty* __cdecl ParticleShader_Start(NiAVObject* apRoot, ArgObj* apArg)
                 typedef void (__thiscall *SetGeometry)(NiProperty*, NiObject*);
                 (*(SetGeometry**)pKeptProperty)[0x9c / 4](pKeptProperty, clone);
                 ParticleShader_GetParticleGeometry();
-                ++DAT_012003f0;
+                ++g_iActiveParticleShaderCount;
             }
             return pKeptProperty;
         }
@@ -656,9 +659,9 @@ struct Q64_Pt2
     float x;
     float y;
 };
-extern Q64_Pool DAT_011f6238;
-extern int DAT_011f91c0;
-extern unsigned int DAT_012003ec;
+extern Q64_Pool g_memoryManager_011f6238_2;
+extern int _fnv_particle_shader_renderer_level_011f91c0;
+extern unsigned int g_uiParticleConstantRecordCount;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
@@ -671,15 +674,15 @@ inline void* operator new[](unsigned int n, Q64_Pool& p)
 
 inline unsigned short* Q64_allocIdx(unsigned short t)
 {
-    return new (DAT_011f6238) unsigned short[t * 3];
+    return new (g_memoryManager_011f6238_2) unsigned short[t * 3];
 }
 inline NiPoint3* Q64_allocPos(unsigned short n)
 {
-    return ::new (DAT_011f6238) NiPoint3[n];
+    return ::new (g_memoryManager_011f6238_2) NiPoint3[n];
 }
 inline Q64_Pt2* Q64_allocUv(unsigned short n)
 {
-    return new (DAT_011f6238) Q64_Pt2[n];
+    return new (g_memoryManager_011f6238_2) Q64_Pt2[n];
 }
 
 struct Q64_Obj
@@ -706,6 +709,8 @@ struct Q64_Sub
 
 struct Q64_Buf : Q64_Obj
 {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
     int unk00;
     int unk04;
     int unk08;
@@ -724,6 +729,8 @@ struct Q64_Buf : Q64_Obj
 };
 struct Q64_Geo : Q64_Obj
 {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
     int unk00;
     int unk04;
     int unk08;
@@ -746,12 +753,14 @@ struct Q64_Geo : Q64_Obj
     int unk4c;
     int unk50;
     int unk54;
-    void __thiscall FUN_00a67260(Q64_Buf* a);
+    void __thiscall SetProgram(Q64_Buf* a);
     Q64_Geo(unsigned short nv, NiPoint3* verts, int a, int b, Q64_Pt2* uv, int c, int d, unsigned short tris,
             unsigned short* idx);
 };
 struct Q64_Ren : Q64_Obj
 {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
     int unk00;
     int unk04;
     int unk08;
@@ -839,6 +848,8 @@ struct Q64_Ren : Q64_Obj
 };
 struct Q64_Top : Q64_Obj
 {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
     int unk00;
     int unk04;
     int unk08;
@@ -907,19 +918,19 @@ struct RefObj : ComTarget
 using ::NiPointer;
 // Builds and caches a Q64_Top containing repeated quad geometry with vertices, UVs, and a renderer.
 // @fnv 0x00ba64e0
-// src: XBOX_PDB 0x00ba64e0
+// src: XBOX_RETAIL_PDB 0x00ba64e0
 // pdb: ParticleShader::GetParticleGeometry | ParticleShader.obj | retail, upstream name already matches, high
 // pdb locals: pnewGeometry, inumparticles, ptex, ptriangleIndices, pnewShapeData, pdata, pvertex, inumTriangles, bound, inumVertices, pprop, i, itri, usvert
 NiObject* __cdecl ParticleShader_GetParticleGeometry()
 {
-    if (!DAT_011f91c0)
+    if (!_fnv_particle_shader_renderer_level_011f91c0)
         return 0;
-    if (DAT_012003f4)
-        return reinterpret_cast<NiObject*>(DAT_012003f4);
+    if (g_spParticleGeometry)
+        return reinterpret_cast<NiObject*>(g_spParticleGeometry);
 
-    if (!DAT_012003ec)
-        DAT_012003ec = 0x1a + (DAT_011f91c0 < 2 ? 0 : 0x34);
-    unsigned short n = (unsigned short)DAT_012003ec;
+    if (!g_uiParticleConstantRecordCount)
+        g_uiParticleConstantRecordCount = 0x1a + (_fnv_particle_shader_renderer_level_011f91c0 < 2 ? 0 : 0x34);
+    unsigned short n = (unsigned short)g_uiParticleConstantRecordCount;
     unsigned int tris = (unsigned short)(n * 2);
     unsigned short nv = (unsigned short)(n * 4);
 
@@ -964,7 +975,7 @@ NiObject* __cdecl ParticleShader_GetParticleGeometry()
     buf->SetSize_Thunk(1);
     buf->NiAdditionalGeometryData_SetDataBlock(0, ParticleShaderProperty_GetInstanceIndex(), nv * 4, 1);
     buf->NiAdditionalGeometryData_SetDataStream(0, 0, 0, 1, nv, 4, 4);
-    geo->FUN_00a67260(buf);
+    geo->SetProgram(buf);
 
     Q64_Top* top = new Q64_Top(geo);
     Q64_Sub* sub = top->sub;
@@ -975,17 +986,17 @@ NiObject* __cdecl ParticleShader_GetParticleGeometry()
     Q64_Ren* ren = new Q64_Ren;
     top->NiAVObject_AttachProperty(ren);
 
-    if (DAT_012003f4 != (ComTarget*)top)
+    if (g_spParticleGeometry != (ComTarget*)top)
     {
-        if (DAT_012003f4)
-            ((RefObj*)DAT_012003f4)->DecRefCount();
-        DAT_012003f4 = (ComTarget*)top;
-        ((RefObj*)DAT_012003f4)->IncRefCount();
+        if (g_spParticleGeometry)
+            ((RefObj*)g_spParticleGeometry)->DecRefCount();
+        g_spParticleGeometry = (ComTarget*)top;
+        ((RefObj*)g_spParticleGeometry)->IncRefCount();
     }
-    return reinterpret_cast<NiObject*>(DAT_012003f4);
+    return reinterpret_cast<NiObject*>(g_spParticleGeometry);
 }
 
-extern void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
+extern void* __cdecl _fnv_zlib_memset_00ec61c0(void*, int, unsigned int);
 
 struct ParticleMemoryManager
 {
@@ -1052,7 +1063,7 @@ struct Particle
         return particleMemoryManager.Game_DoHeapAlloc(size);
     }
 };
-class FUN_00ba53f0 : public BSShader
+class ParticleShader_View : public BSShader
 {
   public:
     unsigned int unk6c;
@@ -1082,10 +1093,10 @@ class FUN_00ba53f0 : public BSShader
     NiPoint3 position, direction;
     // The shader stores these rows at 0xec with 4-byte alignment. Keep their
     // storage unaligned; all accesses below use the shared scalar members.
-    unsigned char rowStorage[4 * sizeof(ParticleShaderRow_00ba53f0)];
-    FUN_00ba53f0(NiD3DVertexDeclaration* declaration);
+    unsigned char rowStorage[4 * sizeof(ParticleShader_ParticleShaderRow)];
+    ParticleShader_View(NiD3DVertexDeclaration* declaration);
 };
-inline void InitializeShaderRow(ParticleShaderRow_00ba53f0& row)
+inline void InitializeShaderRow(ParticleShader_ParticleShaderRow& row)
 {
     row.x = 0;
     row.y = 0;
@@ -1093,7 +1104,7 @@ inline void InitializeShaderRow(ParticleShaderRow_00ba53f0& row)
     row.w = 0;
 }
 
-inline void ZeroShaderRow(ParticleShaderRow_00ba53f0& row)
+inline void ZeroShaderRow(ParticleShader_ParticleShaderRow& row)
 {
     float components[4] = {0, 0, 0, 0};
     memcpy(&row, components, sizeof(components));
@@ -1101,15 +1112,16 @@ inline void ZeroShaderRow(ParticleShaderRow_00ba53f0& row)
 
 // Initializes a particle shader with a vertex declaration, sets up particle arrays based on renderer level, and zeroes out matrix rows.
 // @fnv 0x00ba53f0
+// src: XBOX_RETAIL_PDB 0x00ba53f0
 // pdb: ParticleShader::ParticleShader | ParticleShader.obj | retail, call graph, medium
 // pdb params: apShaderDecl
 // pdb locals: iparticleCount
-FUN_00ba53f0::FUN_00ba53f0(NiD3DVertexDeclaration* apVertexDeclaration)
+ParticleShader_View::ParticleShader_View(NiD3DVertexDeclaration* apVertexDeclaration)
 {
-    InitializeShaderRow(*reinterpret_cast<ParticleShaderRow_00ba53f0*>(rowStorage + 0 * sizeof(ParticleShaderRow_00ba53f0)));
-    InitializeShaderRow(*reinterpret_cast<ParticleShaderRow_00ba53f0*>(rowStorage + 1 * sizeof(ParticleShaderRow_00ba53f0)));
-    InitializeShaderRow(*reinterpret_cast<ParticleShaderRow_00ba53f0*>(rowStorage + 2 * sizeof(ParticleShaderRow_00ba53f0)));
-    InitializeShaderRow(*reinterpret_cast<ParticleShaderRow_00ba53f0*>(rowStorage + 3 * sizeof(ParticleShaderRow_00ba53f0)));
+    InitializeShaderRow(*reinterpret_cast<ParticleShader_ParticleShaderRow*>(rowStorage + 0 * sizeof(ParticleShader_ParticleShaderRow)));
+    InitializeShaderRow(*reinterpret_cast<ParticleShader_ParticleShaderRow*>(rowStorage + 1 * sizeof(ParticleShader_ParticleShaderRow)));
+    InitializeShaderRow(*reinterpret_cast<ParticleShader_ParticleShaderRow*>(rowStorage + 2 * sizeof(ParticleShader_ParticleShaderRow)));
+    InitializeShaderRow(*reinterpret_cast<ParticleShader_ParticleShaderRow*>(rowStorage + 3 * sizeof(ParticleShader_ParticleShaderRow)));
     iShaderType = 14;
     m_bUsesNiRenderState = true;
     unk6c = 0x241;
@@ -1120,10 +1132,10 @@ FUN_00ba53f0::FUN_00ba53f0(NiD3DVertexDeclaration* apVertexDeclaration)
     pixelProgram.reset(0);
     position = NiPoint3(0.0f, 0.0f, 0.0f);
     direction = NiPoint3(0.0f, 0.0f, 0.0f);
-    ZeroShaderRow(*reinterpret_cast<ParticleShaderRow_00ba53f0*>(rowStorage + 0 * sizeof(ParticleShaderRow_00ba53f0)));
-    ZeroShaderRow(*reinterpret_cast<ParticleShaderRow_00ba53f0*>(rowStorage + 1 * sizeof(ParticleShaderRow_00ba53f0)));
-    ZeroShaderRow(*reinterpret_cast<ParticleShaderRow_00ba53f0*>(rowStorage + 2 * sizeof(ParticleShaderRow_00ba53f0)));
-    ZeroShaderRow(*reinterpret_cast<ParticleShaderRow_00ba53f0*>(rowStorage + 3 * sizeof(ParticleShaderRow_00ba53f0)));
+    ZeroShaderRow(*reinterpret_cast<ParticleShader_ParticleShaderRow*>(rowStorage + 0 * sizeof(ParticleShader_ParticleShaderRow)));
+    ZeroShaderRow(*reinterpret_cast<ParticleShader_ParticleShaderRow*>(rowStorage + 1 * sizeof(ParticleShader_ParticleShaderRow)));
+    ZeroShaderRow(*reinterpret_cast<ParticleShader_ParticleShaderRow*>(rowStorage + 2 * sizeof(ParticleShader_ParticleShaderRow)));
+    ZeroShaderRow(*reinterpret_cast<ParticleShader_ParticleShaderRow*>(rowStorage + 3 * sizeof(ParticleShader_ParticleShaderRow)));
     unsigned int count = fnv_particle_shader_particle_count;
     if (!count)
     {
@@ -1131,7 +1143,7 @@ FUN_00ba53f0::FUN_00ba53f0(NiD3DVertexDeclaration* apVertexDeclaration)
         fnv_particle_shader_particle_count = count;
     }
     particles = new Particle[count];
-    FUN_00ec61c0(particles, 0, count * 48);
-    FUN_00ec61c0(&unk84, 0, 80);
+    _fnv_zlib_memset_00ec61c0(particles, 0, count * 48);
+    _fnv_zlib_memset_00ec61c0(&unk84, 0, 80);
 }
 }

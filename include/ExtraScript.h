@@ -16,7 +16,7 @@ public:
 
     bool BaseCompare(BSExtraData* pkOther);
     bool CompareScriptExtra(BSExtraData* pkOther);
-    void FUN_00432040();
+    void ExtraScript_Destruct();
 
     Script* pScript;
     ScriptLocals* m_pLocals;

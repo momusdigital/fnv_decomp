@@ -6,6 +6,7 @@
 
 // Copies the override form type and priority from the given data into this region data, returning false if data is null.
 // @fnv 0x004f1560
+// src: XBOX_DEBUG_PDB 0x004f1560
 // pdb: TESRegionData::LoadRegionData | TESRegionData.obj | debug, vtable slot, medium
 // pdb params: apData
 bool TESRegionData::ApplyEntry(RegionDataEntry* data)
@@ -81,6 +82,7 @@ struct RegionDataAccess : TESRegionData
 };
 
 // @fnv 0x004f14c0
+// src: XBOX_RETAIL_PDB 0x004f14c0
 // pdb: TESRegionData::Save | TESRegionData.obj | retail, upstream name already matches, high
 // pdb locals: data
 void TESRegionData::Save()

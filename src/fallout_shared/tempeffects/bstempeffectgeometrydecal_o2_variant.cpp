@@ -7,45 +7,45 @@
 #include "../../../include/NiRTTI.h"
 #include "../../../include/BSDismemberSkinInstance.h"
 #include "../../../include/BSTempEffectGeometryDecal.h"
-extern const NiRTTI g_011d6b04;
-extern unsigned char* DAT_011f5b04;
+extern const NiRTTI BSTempEffectGeometryDecal_ms_RTTI;
+extern unsigned char* g_pParallelUpdateTaskManager;
 unsigned char* NiParallelUpdateTaskManager_Get();
 extern "C" void __cdecl PowFloat(float, int);
 void __cdecl ForwardFloatAndInt(float f, int i);
 struct NiFixedString;
-extern NiFixedString* DAT_011c6228;
+extern NiFixedString* g_pDecalNodeName;
 NiFixedString* __cdecl FixedStrings_GetDecal();
-extern const NiRTTI g_011f5b2c;
-void* __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
-struct FUN_00685e60_shell
+extern const NiRTTI globalName;
+void* __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* p, unsigned int size);
+struct NiSkinPartition_View
 {
     void __thiscall NiSkinPartition_ReplacePartitions(unsigned int, unsigned int);
 };
 extern "C" void __cdecl _delete(void* p, unsigned int size);
 
-extern "C" void __cdecl _Call_a5d3a0();
-extern int DAT_0109e47c;
-struct FUN_00a81f90_class
+extern "C" void __cdecl NiObject_Call();
+extern int NiSkinPartition_vtable;
+struct NiSkinPartition_Class
 {
     void* __thiscall NiSkinPartition_NiSkinPartition();
 };
 // @fnv 0x00a81f90
-// src: EXE 0x00a81f90
+// src: XBOX_RETAIL_PDB 0x00a81f90
 // pdb: NiSkinPartition::NiSkinPartition | NiSkinPartition.obj | retail, upstream name already matches, high
-void* __thiscall FUN_00a81f90_class::NiSkinPartition_NiSkinPartition()
+void* __thiscall NiSkinPartition_Class::NiSkinPartition_NiSkinPartition()
 {
-    _Call_a5d3a0();
-    *(int*)this = (int)&DAT_0109e47c;
+    NiObject_Call();
+    *(int*)this = (int)&NiSkinPartition_vtable;
     *(int*)((char*)this + 0xc) = 0;
     return this;
 }
 
 #include <windows.h>
 #include "../../../include/NiSkinInstance.h"
-void __cdecl _NiFree_00aa10f0(void* p) throw();
-struct S_00a85580_RefObject
+void __cdecl NiFree_00aa10f0(void* p) throw();
+struct NiSkinInstance_RefObject
 {
-    virtual ~S_00a85580_RefObject() throw();
+    virtual ~NiSkinInstance_RefObject() throw();
     virtual void DeleteThis() throw();
     volatile LONG m_uiRefCount;
     void DecRefCount() throw()
@@ -54,24 +54,24 @@ struct S_00a85580_RefObject
             DeleteThis();
     }
 };
-template <class T> struct S_00a85580_Pointer
+template <class T> struct NiSkinInstance_Pointer
 {
     T* m_pObject;
-    ~S_00a85580_Pointer() throw()
+    ~NiSkinInstance_Pointer() throw()
     {
         if (m_pObject != 0)
             m_pObject->DecRefCount();
     }
 };
-struct S_00a85580_Object
+struct NiSkinInstance_Class_00a85580
 {
-    virtual ~S_00a85580_Object() throw();
+    virtual ~NiSkinInstance_Class_00a85580() throw();
     int m_uiRefCount;
 };
-struct S_00a85580_Renderer;
-extern S_00a85580_Renderer* DAT_011f4748;
-struct FUN_00a85580;
-struct S_00a85580_Renderer
+struct NiSkinInstance_Renderer;
+extern NiSkinInstance_Renderer* ms_pRenderer_011f4748;
+struct NiSkinInstance_Class;
+struct NiSkinInstance_Renderer
 {
     virtual void vfn_000();
     virtual void vfn_004();
@@ -138,21 +138,22 @@ struct S_00a85580_Renderer
     virtual void vfn_0f8();
     virtual void vfn_0fc();
     virtual void vfn_100();
-    virtual void PurgeSkinInstance(FUN_00a85580* skin) throw();
+    virtual void PurgeSkinInstance(NiSkinInstance_Class* skin) throw();
 };
-struct FUN_00a85580 : S_00a85580_Object
+struct NiSkinInstance_Class : NiSkinInstance_Class_00a85580
 {
-    S_00a85580_Pointer<S_00a85580_RefObject> unk8;
-    S_00a85580_Pointer<S_00a85580_RefObject> unkC;
+    NiSkinInstance_Pointer<NiSkinInstance_RefObject> unk8;
+    NiSkinInstance_Pointer<NiSkinInstance_RefObject> unkC;
     int unk10;
     void* unk14;
-    ~FUN_00a85580() throw();
+    ~NiSkinInstance_Class() throw();
 };
 // @fnv 0x00a85580
+// src: XBOX_DEBUG_PDB 0x00a85580
 // pdb: NiSkinInstance::~NiSkinInstance | NiSkinInstance_Xenon.obj | debug, call graph, medium
-FUN_00a85580::~FUN_00a85580() throw()
+NiSkinInstance_Class::~NiSkinInstance_Class() throw()
 {
-    _NiFree_00aa10f0(unk14);
-    if (DAT_011f4748)
-        DAT_011f4748->PurgeSkinInstance(this);
+    NiFree_00aa10f0(unk14);
+    if (ms_pRenderer_011f4748)
+        ms_pRenderer_011f4748->PurgeSkinInstance(this);
 }

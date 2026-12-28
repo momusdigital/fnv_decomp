@@ -9,21 +9,21 @@
 
 extern "C" void __cdecl ProcessElements(int, int, int);
 
-struct FUN_00dc0ed0_class
+struct ForwardElementsSwapped_Class
 {
     void ProcessElements_Thunk(int a, int b);
 };
 
 // @fnv 0x00dc0ed0
-// src: GUESS 0x00dc0ed0 (confidence: medium)
-void FUN_00dc0ed0_class::ProcessElements_Thunk(int aiFirst, int aiSecond)
+// src: GUESS 0x00dc0ed0 (confidence: low)
+void ForwardElementsSwapped_Class::ProcessElements_Thunk(int aiFirst, int aiSecond)
 {
     ProcessElements(*(int*)((char*)this + 8), aiSecond, aiFirst);
 }
 
 void __cdecl hkNativePackfileUtils_unload(void*, void*);
 
-struct FUN_00dc0ef0_class
+struct CallResourceDestructors_Class
 {
     void* m_00;
     void* m_04;
@@ -32,14 +32,14 @@ struct FUN_00dc0ef0_class
     int m_10;
     int m_14;
     int m_18;
-    void UpdateState_00dc0ef0();
+    void CallResourceDestructors();
 };
 
-// If m_14 is set, calls FUN_00dc0de0 on m_08 and m_0c, then clears m_14 and m_18.
+// If m_14 is set, calls unload on m_08 and m_0c, then clears m_14 and m_18.
 // @fnv 0x00dc0ef0
-// src: GUESS 0x00dc0ef0 (confidence: low)
+// src: GUESS 0x00dc0ef0 (confidence: high)
 // pdb: `anonymous namespace'::hkNativeResource::callDestructors | hkNativePackfileUtils.obj | retail, vtable slot, high
-void FUN_00dc0ef0_class::UpdateState_00dc0ef0()
+void CallResourceDestructors_Class::CallResourceDestructors()
 {
     if (m_14)
     {
@@ -49,7 +49,7 @@ void FUN_00dc0ef0_class::UpdateState_00dc0ef0()
     }
 }
 
-struct FUN_00dc08f0_Element
+struct ApplyImportsAndExports_Element
 {
     int unk00;
     int unk04;
@@ -67,26 +67,27 @@ struct FUN_00dc08f0_Element
     void SecondPass(void* data, int arg);
 };
 
-struct FUN_00dc08f0_Header
+struct ApplyImportsAndExports_Header
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
-    FUN_00dc08f0_Element* elements;
+    ApplyImportsAndExports_Element* elements;
     int count;
 };
 
 // @fnv 0x00dc08f0
+// src: GUESS 0x00dc08f0 (confidence: medium)
 // pdb: hkNativePackfileUtils::getImportsExports | hkNativePackfileUtils.obj | retail, object-file run extension, low
 // pdb params: loadedBuffer, expOut, impOut
 extern "C" void __cdecl ProcessElements(int header, int first, int second)
 {
-    FUN_00dc08f0_Header* pHeader = (FUN_00dc08f0_Header*)header;
+    ApplyImportsAndExports_Header* pHeader = (ApplyImportsAndExports_Header*)header;
     for (int i = 0; i < pHeader->count; i++)
     {
-        FUN_00dc08f0_Element* pElement = &pHeader->elements[i];
+        ApplyImportsAndExports_Element* pElement = &pHeader->elements[i];
         void* data = (char*)pHeader + pElement->dataOffset;
         pElement->IsRendererActive(data, first);
         pElement->SecondPass(data, second);
@@ -105,22 +106,22 @@ inline hkMemoryRouter& GetMonitorStream() throw()
     return *hkMemoryRouter_getInstance();
 }
 
-struct S_00dc0de0_Value
+struct hkNativePackfileUtils_Value
 {
     int unk00;
     int unk04;
     void (*m_callback)(unsigned int key);
 };
 
-struct S_00dc0de0_Pair
+struct hkNativePackfileUtils_Pair
 {
     unsigned int key;
-    S_00dc0de0_Value* val;
+    hkNativePackfileUtils_Value* val;
 };
 
-struct S_00dc0de0_Map
+struct hkDataArrayNative_Map
 {
-    S_00dc0de0_Pair* m_kPrimitiveElement;
+    hkNativePackfileUtils_Pair* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
 
@@ -148,7 +149,7 @@ struct S_00dc0de0_Map
     {
         return m_kPrimitiveElement[it].key;
     }
-    S_00dc0de0_Value* getValue(int it) const
+    hkNativePackfileUtils_Value* getValue(int it) const
     {
         return m_kPrimitiveElement[it].val;
     }
@@ -156,7 +157,7 @@ struct S_00dc0de0_Map
     void Object_DoNothing();
 };
 
-struct S_00dc0de0_Elem
+struct hkNativePackfileUtils_Elem
 {
     int unk00;
     int unk04;
@@ -172,40 +173,40 @@ struct S_00dc0de0_Elem
     int unk2c;
 };
 
-typedef hkArrayBase<S_00dc0de0_Elem> S_00dc0de0_Array;
-template<> __forceinline void hkArrayBase<S_00dc0de0_Elem>::_clearAndDeallocate(hkMemoryAllocator& sharedAlloc)
+typedef hkArrayBase<hkNativePackfileUtils_Elem> hkNativePackfileUtils_Array;
+template<> __forceinline void hkArrayBase<hkNativePackfileUtils_Elem>::_clearAndDeallocate(hkMemoryAllocator& sharedAlloc)
 {
 hkMemoryAllocator& alloc = reinterpret_cast<hkMemoryAllocator&>(sharedAlloc);
 
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
-            alloc.bufFree(m_data, (int)((m_iCapacityState & 0x3fffffff) * sizeof(S_00dc0de0_Elem)));
+            alloc.bufFree(m_data, (int)((m_iCapacityState & 0x3fffffff) * sizeof(hkNativePackfileUtils_Elem)));
         m_data = 0;
         m_iCapacityState = 0x80000000;
     
 }
 
 
-struct S_00dc0de0
+struct hkNativePackfileUtils
 {
     int m_00;
     int unk04;
-    S_00dc0de0_Map m_map;
-    S_00dc0de0_Array m_ppData;
+    hkDataArrayNative_Map m_map;
+    hkNativePackfileUtils_Array m_ppData;
 };
 
 // @fnv 0x00dc0de0
-// src: XBOX_PDB 0x00dc0de0
+// src: XBOX_RETAIL_PDB 0x00dc0de0
 // pdb: hkNativePackfileUtils::unload | hkNativePackfileUtils.obj | retail, upstream name already matches, high
 // pdb params: buffer, bufferSize
 // pdb locals: assertBuf, ostr
-void hkNativePackfileUtils_unload(S_00dc0de0* s)
+void hkNativePackfileUtils_unload(hkNativePackfileUtils* s)
 {
     s->m_00 = 0;
-    S_00dc0de0_Map& map = s->m_map;
+    hkDataArrayNative_Map& map = s->m_map;
     for (int it = map.GetFirstIterator(); map.isValid(it); it = map.getNext(it))
     {
-        S_00dc0de0_Value* pValue = map.getValue(it);
+        hkNativePackfileUtils_Value* pValue = map.getValue(it);
         if (pValue->m_callback)
             pValue->m_callback(map.GetIteratorKey(it));
     }
@@ -214,16 +215,16 @@ void hkNativePackfileUtils_unload(S_00dc0de0* s)
     map.Object_DoNothing();
 }
 
-extern char DAT_010d6ab4[];
+extern char str_HkNativeResource[];
 
 // @fnv 0x00dc0eb0
 // src: GUESS 0x00dc0eb0 (confidence: low)
-void* __cdecl Hknativepackfileutils_GetDAT010d6ab4()
+void* __cdecl Hknativepackfileutils_Getstr_HkNativeResource()
 {
-    return DAT_010d6ab4;
+    return str_HkNativeResource;
 }
 
-struct FUN_00dc0ec0_cls
+struct hkResource
 {
     int unk00;
     int unk04;
@@ -231,11 +232,11 @@ struct FUN_00dc0ec0_cls
     int unk0c;
     int unk10;
     int unk14;
-    int GetUnk14_00dc0ec0(int first, int second);
+    int getContentsPointer(int first, int second);
 };
 // @fnv 0x00dc0ec0
-// src: GUESS 0x00dc0ec0 (confidence: low)
-int FUN_00dc0ec0_cls::GetUnk14_00dc0ec0(int first, int second)
+// src: XBOX_RETAIL_PDB 0x00dc0ec0
+int hkResource::getContentsPointer(int first, int second)
 {
     return unk14;
 }
@@ -243,24 +244,24 @@ int FUN_00dc0ec0_cls::GetUnk14_00dc0ec0(int first, int second)
 extern "C" int __cdecl hkPackfile_ComputeNativeStorageSize(void*, void*) throw();
 extern "C" void __cdecl hkArrayUtil__reserve(void*, void*, int, int) throw();
 extern "C" void* __cdecl UnpackPackfile(void*, void*, void*, int, void*) throw();
-extern "C" void* DAT_010d6a94;
+extern "C" void* hkNativeResource_vtable;
 
-struct S_00dc0cd0_Map
+struct hkNativePackfileUtils_Map
 {
     void* LookupHashEntry(void* key, int defVal) throw();
 };
 
-struct S_00dc0cd0_Base0
+struct hkNativePackfileUtils_Base0
 {
     int unk00;
     int unk04;
 };
 
-struct S_00dc0cd0_Data : public S_00dc0cd0_Base0, public S_00dc0cd0_Map
+struct hkNativePackfileUtils_Data : public hkNativePackfileUtils_Base0, public hkNativePackfileUtils_Map
 {
 };
 
-struct S_00dc0cd0_MemberArray
+struct hkNativePackfileUtils_MemberArray
 {
     void* m_data;
     int m_iElementCount;
@@ -276,13 +277,13 @@ struct S_00dc0cd0_MemberArray
     void SwapThreeInts(void* other) throw();
 };
 
-struct S_00dc0cd0_ArrayLocalForm
+struct hkNativePackfileUtils_ArrayLocalForm
 { // local form of hkArray: 0x00dc0cd0 needs the original inline/out-of-line helper split; shared replacement changes bytes.
-    S_00dc0cd0_Data* m_data;
+    hkNativePackfileUtils_Data* m_data;
     int m_iElementCount;
     int m_iCapacityState;
 
-    S_00dc0cd0_ArrayLocalForm() throw()
+    hkNativePackfileUtils_ArrayLocalForm() throw()
     {
         m_data = 0;
         m_iElementCount = 0;
@@ -315,7 +316,7 @@ struct S_00dc0cd0_ArrayLocalForm
         _setSize(GetHeap(&GetMonitorStream()), n);
     }
 
-    ~S_00dc0cd0_ArrayLocalForm() throw()
+    ~hkNativePackfileUtils_ArrayLocalForm() throw()
     {
         hkMemoryAllocator& alloc = GetHeap(&GetMonitorStream());
         m_iElementCount = 0;
@@ -327,12 +328,12 @@ struct S_00dc0cd0_ArrayLocalForm
     }
 };
 
-struct S_00dc0cd0_Resource
+struct hkNativePackfileUtils_Resource
 {
     void* m_00;
     short m_04;
     short m_06;
-    S_00dc0cd0_MemberArray m_ppData;
+    hkNativePackfileUtils_MemberArray m_ppData;
     void* m_14;
     void* m_18;
 };
@@ -344,22 +345,22 @@ struct S_00dc0cd0_Resource
 // pdb locals: inSections, assertBuf, ostr
 void* __cdecl hkNativePackfileUtils_load(void* packfileData, void* dataSize, void* userRegistry) throw()
 {
-    S_00dc0cd0_ArrayLocalForm tempArray;
+    hkNativePackfileUtils_ArrayLocalForm tempArray;
     int needed = hkPackfile_ComputeNativeStorageSize(packfileData, dataSize);
     tempArray.SetSizeAndGrow(needed);
     void* pKey = UnpackPackfile(packfileData, dataSize, tempArray.m_data, needed, userRegistry);
-    S_00dc0cd0_Map* map = (S_00dc0cd0_Map*)((char*)tempArray.m_data + 8);
+    hkNativePackfileUtils_Map* map = (hkNativePackfileUtils_Map*)((char*)tempArray.m_data + 8);
     void* pFound = 0;
     void** ppValue = (void**)map->LookupHashEntry(pKey, 0);
     if (ppValue)
     {
         pFound = *ppValue;
     }
-    S_00dc0cd0_Resource* pResource =
-        (S_00dc0cd0_Resource*)GetHeap(&GetMonitorStream()).blockAlloc(0x1c);
+    hkNativePackfileUtils_Resource* pResource =
+        (hkNativePackfileUtils_Resource*)GetHeap(&GetMonitorStream()).blockAlloc(0x1c);
     pResource->m_04 = 0x1c;
     pResource->m_06 = 1;
-    pResource->m_00 = &DAT_010d6a94;
+    pResource->m_00 = &hkNativeResource_vtable;
     pResource->m_ppData.init();
     pResource->m_14 = pKey;
     pResource->m_18 = pFound;
@@ -368,14 +369,14 @@ void* __cdecl hkNativePackfileUtils_load(void* packfileData, void* dataSize, voi
 }
 
 class BSAudio;
-namespace fnv_00dc0f20 {
-extern int DAT_010d6a94;
-extern int DAT_0102e388;
+namespace fnv_DestroyNativeResource {
+extern int hkNativeResource_vtable;
+extern int hkBaseObject_vtable;
 
 void __cdecl hkNativePackfileUtils_unload(void*, void*);
 
 
-struct FUN_00dc0f20_cls
+struct DestroyNativeResource_Class
 {
     int m_vptr;
     int unk04;
@@ -389,11 +390,11 @@ struct FUN_00dc0f20_cls
 };
 
 // @fnv 0x00dc0f20
-// src: XBOX_RETAIL_PDB 0x00dc0f20
+// src: GUESS 0x00dc0f20 (confidence: high)
 // pdb: `anonymous namespace'::hkNativeResource::~hkNativeResource | hkNativePackfileUtils.obj | retail, object-file gap fill, high
-void FUN_00dc0f20_cls::anonymous_namespace_hkNativeResource_dtor()
+void DestroyNativeResource_Class::anonymous_namespace_hkNativeResource_dtor()
 {
-    m_vptr = (int)&DAT_010d6a94;
+    m_vptr = (int)&hkNativeResource_vtable;
     if (m_14 != 0)
     {
         hkNativePackfileUtils_unload(m_08, m_0c);
@@ -410,9 +411,9 @@ void FUN_00dc0f20_cls::anonymous_namespace_hkNativeResource_dtor()
     }
     m_08 = 0;
     m_10 = 0x80000000u;
-    *(volatile int*)&m_vptr = (int)&DAT_0102e388;
+    *(volatile int*)&m_vptr = (int)&hkBaseObject_vtable;
 }
-}  // namespace fnv_00dc0f20
+}  // namespace fnv_DestroyNativeResource
 
 struct StructureLayoutRules
 {
@@ -422,7 +423,7 @@ struct StructureLayoutRules
     unsigned char m_bEmptyBaseClassOptimization;
 };
 
-extern StructureLayoutRules DAT_011b7b88;
+extern StructureLayoutRules g_kHostLayoutRules;
 
 void __cdecl hkString_memSet(void* p, int a, int b);
 void* __cdecl hkVersionUtil_getCurrentVersion();
@@ -488,7 +489,7 @@ int __cdecl hkNativePackfileUtils_validatePackfileHeader(const hkPackfileHeader*
         return 1;
     }
 
-    const StructureLayoutRules& hostRules = DAT_011b7b88;
+    const StructureLayoutRules& hostRules = g_kHostLayoutRules;
     if (packfileData->m_layoutRules != hostRules.m_ucBytesInPointer)
     {
         if (errOut)
@@ -501,13 +502,13 @@ int __cdecl hkNativePackfileUtils_validatePackfileHeader(const hkPackfileHeader*
             *errOut = "Trying to process a binary file with a different endian than this platform.";
         return 1;
     }
-    if (packfileData->m_layoutRules_2 != DAT_011b7b88.m_bReusePaddingOptimization)
+    if (packfileData->m_layoutRules_2 != g_kHostLayoutRules.m_bReusePaddingOptimization)
     {
         if (errOut)
             *errOut = "Trying to process a binary file with a different padding optimization than this platform.";
         return 1;
     }
-    if (packfileData->m_layoutRules_3 != DAT_011b7b88.m_bEmptyBaseClassOptimization)
+    if (packfileData->m_layoutRules_3 != g_kHostLayoutRules.m_bEmptyBaseClassOptimization)
     {
         if (errOut)
             *errOut =
@@ -707,7 +708,7 @@ extern "C" void* __cdecl UnpackPackfile(void* packfileData, void* dataSize, void
     return (char*)outBuffer + out->m_iContentsVersion;
 }
 
-struct Entry_dc07b0
+struct GetEntryAddressIfFlagged_Entry
 {
     int unk00;
     int unk04;
@@ -723,14 +724,14 @@ struct Entry_dc07b0
     int unk2C;
 };
 
-struct Table_dc07b0
+struct GetEntryAddressIfFlagged_Table
 {
-    Entry_dc07b0* entries;
+    GetEntryAddressIfFlagged_Entry* entries;
 };
 
 // @fnv 0x00dc07b0
-// src: GUESS 0x00dc07b0 (confidence: low)
-static __declspec(noinline) int Hknativepackfileutils_EvaluateValue_00dc07b0(Table_dc07b0* apTable, int aiIndex, int a, int b)
+// src: GUESS 0x00dc07b0 (confidence: medium)
+static __declspec(noinline) int GetEntryAddressIfFlagged_00dc07b0_6(GetEntryAddressIfFlagged_Table* apTable, int aiIndex, int a, int b)
 {
     if (apTable->entries[aiIndex].unk18 != 0)
     {
@@ -739,18 +740,18 @@ static __declspec(noinline) int Hknativepackfileutils_EvaluateValue_00dc07b0(Tab
     return 0;
 }
 
-volatile int g_idx_dc07b0;
-volatile int g_a_dc07b0;
-volatile int g_b_dc07b0;
-Table_dc07b0* volatile g_t_dc07b0;
-volatile int g_out_dc07b0;
+volatile int GetEntryAddressIfFlagged_00dc07b0_3;
+volatile int GetEntryAddressIfFlagged;
+volatile int GetEntryAddressIfFlagged_00dc07b0;
+GetEntryAddressIfFlagged_Table* volatile GetEntryAddressIfFlagged_00dc07b0_2;
+volatile int GetEntryAddressIfFlagged_00dc07b0_4;
 
-void CallTarget_dc07b0()
+void GetEntryAddressIfFlagged_00dc07b0_5()
 {
-    g_out_dc07b0 = Hknativepackfileutils_EvaluateValue_00dc07b0(g_t_dc07b0, g_idx_dc07b0, g_a_dc07b0, g_b_dc07b0);
+    GetEntryAddressIfFlagged_00dc07b0_4 = GetEntryAddressIfFlagged_00dc07b0_6(GetEntryAddressIfFlagged_00dc07b0_2, GetEntryAddressIfFlagged_00dc07b0_3, GetEntryAddressIfFlagged, GetEntryAddressIfFlagged_00dc07b0);
 }
 
-extern "C" int __cdecl Hkmap_ProcessEntries_00cb17f0(int);
+extern "C" int __cdecl GetHashMapSizeInBytes(int);
 
 // pdb: class hkPackfileSectionHeader, size 0x30, 9 members
 struct hkPackfileSectionHeader
@@ -800,25 +801,26 @@ extern "C" int __cdecl hkPackfile_ComputeNativeStorageSize(void* packfileData, v
         numVirtualFixups += sections[i].getVirtualFixupsSize() / (3 * (int)sizeof(int));
         dataSize += sections[i].getDataSize() + sections[i].getExportsSize() + sections[i].getImportsSize();
     }
-    int mapSize = Hkmap_ProcessEntries_00cb17f0(numVirtualFixups);
+    int mapSize = GetHashMapSizeInBytes(numVirtualFixups);
     return 0x20 + header->m_numSections * (int)sizeof(hkPackfileSectionHeader) + dataSize + mapSize;
 }
 
-namespace fnv_00dc0f80 {
+namespace fnv_ScalarDeletingDestructor {
 hkMemoryRouter* hkMemoryRouter_getInstance();
-struct FUN_00dc0f80
+struct hkBaseObject
 {
     unsigned short allocationSize;
-    FUN_00dc0f80();
-    virtual ~FUN_00dc0f80();
+    hkBaseObject();
+    virtual ~hkBaseObject();
     void operator delete(void* ptr)
     {
         hkMemoryRouter* manager = hkMemoryRouter_getInstance();
-        reinterpret_cast<hkMemoryAllocator*>(manager->m_heap)->blockFree(ptr, static_cast<FUN_00dc0f80*>(ptr)->allocationSize);
+        reinterpret_cast<hkMemoryAllocator*>(manager->m_heap)->blockFree(ptr, static_cast<hkBaseObject*>(ptr)->allocationSize);
     }
 };
 // @fnv 0x00dc0f80
+// src: EXE 0x00dc0f80
 // pdb: `anonymous namespace'::hkNativeResource::`scalar deleting destructor' | hkNativePackfileUtils.obj | retail, vtable slot, high
-FUN_00dc0f80::FUN_00dc0f80()
+hkBaseObject::hkBaseObject()
 {}
-}  // namespace fnv_00dc0f80
+}  // namespace fnv_ScalarDeletingDestructor

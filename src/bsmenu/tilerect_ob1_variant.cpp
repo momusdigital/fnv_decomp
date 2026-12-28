@@ -55,17 +55,18 @@ template <> inline NiPointer<NiNode>& NiPointer<NiNode>::operator=(NiNode* objec
     return *this;
 }
 
-extern const char DAT_010954cc[];
+extern const char str_Tileptr[];
 
 inline Tile::Extra::Extra(Tile* tile, NiNode* node) : pTile(tile), pNode(node)
 {
-    SetName(NiFixedString(DAT_010954cc));
+    SetName(NiFixedString(str_Tileptr));
 }
 
 NiNode* Interface_GetInterfaceRoot();
 void Interface_SetNeedToUpdate(int abSet);
 
 // @fnv 0x00a1f3b0
+// src: XBOX_RETAIL_PDB 0x00a1f3b0
 // pdb: TileRect::MakeNode | TileRect.obj | retail, vtable slot, high
 // pdb locals: apParent
 NiNode* TileRect::CalculateNode()

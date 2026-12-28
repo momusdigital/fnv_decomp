@@ -14,23 +14,23 @@ const char kTESObjectCELLCellRefLockEnter[] = "TESObjectCELL::CellRefLockEnter()
 unsigned int TESTerrainLODManager_GetGrassNode();
 NiAVObject* TESMain_GetWeatherRoot();
 
-extern double DAT_01017cf8;
+extern double kDouble_1em06;
 float __cdecl NiAbs_00408820(float);
-double __cdecl FUN_00ec6cde(double);
-double __cdecl FUN_00ec9f30(double);
+double __cdecl fabs_00ec6cde(double);
+double __cdecl Cosine(double);
 
 inline double NiAbs(float fValue)
 {
-    return (float)FUN_00ec6cde(fValue);
+    return (float)fabs_00ec6cde(fValue);
 }
 inline float NiFunc(float fValue)
 {
-    return (float)FUN_00ec9f30(fValue);
+    return (float)Cosine(fValue);
 }
 
 __forceinline double AbsRef(const float& value)
 {
-    return (float)FUN_00ec6cde(value);
+    return (float)fabs_00ec6cde(value);
 }
 __forceinline float ComputeAbs(const float& y)
 {
@@ -55,11 +55,11 @@ inline NiPoint3 NiPoint3::operator-(const NiPoint3& b) const
     return result;
 }
 
-struct FUN_004b4600_Class
+struct NiMatrix3_View
 {
-    void FUN_004b4600();
+    void MakeZero();
 };
-struct M_004b4500 : FUN_004b4600_Class
+struct NiMatrix3_M : NiMatrix3_View
 {
     union
     {
@@ -69,15 +69,15 @@ struct M_004b4500 : FUN_004b4600_Class
         };
         float entry[3][3];
     };
-    bool FUN_004b46a0(M_004b4500*);
-    M_004b4500 Inverse()
+    bool NiMatrix3_Inverse(NiMatrix3_M*);
+    NiMatrix3_M Inverse()
     {
-        M_004b4500 inverse;
-        if (!FUN_004b46a0(&inverse))
-            inverse.FUN_004b4600();
+        NiMatrix3_M inverse;
+        if (!NiMatrix3_Inverse(&inverse))
+            inverse.MakeZero();
         return inverse;
     }
-    NiPoint3 FUN_004b4500(const NiPoint3* p)
+    NiPoint3 Transform_004b4500(const NiPoint3* p)
     {
         NiPoint3 result;
         result.x = m00 * p->x + m01 * p->y + m02 * p->z;
@@ -97,20 +97,20 @@ struct BoxInput
     NiPoint3 center;
     float halfWidth;
     float halfDepth;
-    M_004b4500 rotation;
+    NiMatrix3_M rotation;
     unsigned char BSOcclusionPlane_TestIntersection(const SphereInput* aBound);
 };
 
 // @fnv 0x00c34890
-// src: COMMUNITY 0x00c34890
+// src: XBOX_RETAIL_PDB 0x00c34890
 // pdb: BSOcclusionPlane::TestIntersection | BSOcclusionPlane.obj | retail, upstream name already matches, high
 // pdb params: aBound
 // pdb locals: kvect, kboundcenter, fradius, kinv, frad
 unsigned char BoxInput::BSOcclusionPlane_TestIntersection(const SphereInput* aBound)
 {
     float halfA;
-    M_004b4500 rotationB = rotation.Inverse();
-    NiPoint3 point7 = rotationB.FUN_004b4500(&(*aBound - center));
+    NiMatrix3_M rotationB = rotation.Inverse();
+    NiPoint3 point7 = rotationB.Transform_004b4500(&(*aBound - center));
     NiPoint3 bound;
     float radius6;
     {
@@ -126,17 +126,17 @@ unsigned char BoxInput::BSOcclusionPlane_TestIntersection(const SphereInput* aBo
     return (point7.x - halfA <= halfWidth && point7.y - halfA <= halfDepth) ? 1 : 0;
 }
 
-extern int(__stdcall* DAT_00fdf1c0)(void*);
-extern int(__stdcall* DAT_00fdf1c4)(void*);
+extern int(__stdcall* g_pfnInterlockedIncrement)(void*);
+extern int(__stdcall* LocalDecrement_00fdf1c4)(void*);
 
 inline void NiRefObject::IncRefCount()
 {
-    DAT_00fdf1c0(&m_uiRefCount);
+    g_pfnInterlockedIncrement(&m_uiRefCount);
 }
 
 inline void NiRefObject::DecRefCount()
 {
-    if (!DAT_00fdf1c4(&m_uiRefCount))
+    if (!LocalDecrement_00fdf1c4(&m_uiRefCount))
         DeleteThis();
 }
 
@@ -161,7 +161,7 @@ template <class T> struct CellRefPointer
         if (m_pObject != 0)
             m_pObject->DecRefCount();
     }
-    CellRefPointer& FUN_0066b0d0(T* pObject);
+    CellRefPointer& Reset_Class_0066b0d0(T* pObject);
 };
 
 
@@ -178,7 +178,7 @@ typedef NiTPointerListBase<CellRefAllocator, CellRefPointer<NiRefObject> > CellR
 template <> inline void NiTPointerListBase<CellRefAllocator, CellRefPointer<NiRefObject> >::DeleteItem(NiTListItem<CellRefPointer<NiRefObject> >* pkItem)
 {
         int unused[5];  // compiled-out debug locals of the inlined helper
-        pkItem->m_element.FUN_0066b0d0(0);
+        pkItem->m_element.Reset_Class_0066b0d0(0);
         m_kItemCount.NiTPointerAllocator_unsigned_int_Deallocate(pkItem);
         m_kItemCount.m_uiCount--;
     }
@@ -211,7 +211,7 @@ template <> CellRefPointer<NiRefObject> NiTPointerListBase<CellRefAllocator, Cel
 
 #include <windows.h>
 
-extern CRITICAL_SECTION DAT_01203328;
+extern CRITICAL_SECTION g_kAlwaysRenderChildLock;
 
 template <class T> class SmartPtr5b
 {
@@ -230,7 +230,7 @@ template <class T> class SmartPtr5b
             m_pObject->DecRefCount();
     }
 
-    SmartPtr5b& FUN_006e5cc0(const SmartPtr5b& rhs)
+    SmartPtr5b& Assign(const SmartPtr5b& rhs)
     {
         if (m_pObject != rhs.m_pObject)
         {
@@ -278,7 +278,7 @@ struct List5b
     void AddHead(const SmartPtr5b<NiRefObject>& element)
     {
         ListItem5b* pkNode = m_kItemCount.NiGeometry_AddProperty();
-        pkNode->m_element.FUN_006e5cc0(element);
+        pkNode->m_element.Assign(element);
         NiTListBase_AddNodeTail(pkNode);
     }
 
@@ -313,7 +313,7 @@ struct Owner5b
 };
 
 // @fnv 0x00c5b1c0
-// src: COMMUNITY 0x00c5b1c0
+// src: XBOX_RETAIL_PDB 0x00c5b1c0
 // pdb: BSPortalGraph::AttachAlwaysRenderChild | BSPortalGraph.obj | retail, upstream name already matches, high
 // pdb params: pkChild
 // pdb locals: kaditer, pdobj, kprev, pobj
@@ -321,7 +321,7 @@ void Owner5b::BSPortalGraph_AttachAlwaysRenderChild(NiRefObject* pkChild)
 {
     if (!pkChild)
         return;
-    EnterCriticalSection(&DAT_01203328);
+    EnterCriticalSection(&g_kAlwaysRenderChildLock);
     ListItem5b* pos = m_list50.GetHeadPos();
     while (pos)
     {
@@ -343,10 +343,10 @@ void Owner5b::BSPortalGraph_AttachAlwaysRenderChild(NiRefObject* pkChild)
             }
         }
     }
-    LeaveCriticalSection(&DAT_01203328);
+    LeaveCriticalSection(&g_kAlwaysRenderChildLock);
 }
 
-namespace fnv_00c5b370 {
+namespace fnv_DetachAlwaysRenderChild {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
@@ -424,7 +424,7 @@ struct PendingList
     }
 };
 
-extern char DAT_01203328;
+extern char g_kAlwaysRenderChildLock;
 
 struct ItemQueue
 {
@@ -456,13 +456,13 @@ struct ItemQueue
 };
 
 // @fnv 0x00c5b370
-// src: XBOX_PDB 0x00c5b370
+// src: XBOX_RETAIL_PDB 0x00c5b370
 // pdb: BSPortalGraph::DetachAlwaysRenderChild | BSPortalGraph.obj | retail, upstream name already matches, high
 // pdb params: pkChild
 // pdb locals: kaditer, kprev, pobj
 void ItemQueue::BSPortalGraph_DetachAlwaysRenderChild(NiRefObject* pkChild)
 {
-    EnterCriticalSection(&DAT_01203328);
+    EnterCriticalSection(&g_kAlwaysRenderChildLock);
     items.AddTail(pkChild);
     NiRefObject* p;
     ItemNode* it;
@@ -478,6 +478,6 @@ void ItemQueue::BSPortalGraph_DetachAlwaysRenderChild(NiRefObject* pkChild)
             break;
         }
     }
-    LeaveCriticalSection(&DAT_01203328);
+    LeaveCriticalSection(&g_kAlwaysRenderChildLock);
 }
-}  // namespace fnv_00c5b370
+}  // namespace fnv_DetachAlwaysRenderChild

@@ -17,8 +17,8 @@ class SleepStageDataOperations
     void SwapEndian();
 };
 
-extern "C" unsigned int DAT_011c31b0;
-extern "C" BGSSleepDeprevationStage** DAT_011c31b4;
+extern "C" unsigned int g_uiSleepDeprivationStageCount;
+extern "C" BGSSleepDeprevationStage** g_ppSleepDeprivationStages;
 
 void operator delete(void* pointer);
 

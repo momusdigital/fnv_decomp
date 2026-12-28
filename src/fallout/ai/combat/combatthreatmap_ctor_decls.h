@@ -19,7 +19,7 @@ public:
     ~CombatThreatRecord_combatthreatmap_ctor_decls();
     bool IsXLessThan(float);
     void LoadGame(BGSLoadGameBuffer*);
-    void __thiscall SetVtableAndProcessState_009a5e50();
+    void __thiscall NiTMapBase_DFALL_NiTMapItem_unsigned_int_CombatThreat_unsigned_int_CombatThreat_Destruct();
 };
 class TESForm;
 class ReadWriteLock
@@ -28,29 +28,29 @@ class ReadWriteLock
     volatile unsigned int m_uiLockState;
     unsigned int m_uiWriterThreadId;
 };
-extern float DAT_0108d9b0;
-class FUN_00906f60
+extern float kFloat_3p40282e38_0108d9b0;
+class Init_Class
 {
   public:
     unsigned int data[2];
-    FUN_00906f60();
+    Init_Class();
 };
 class NiAVObject;
-class FUN_00993960
+class Init_Class_00993960
 {
   public:
     NiTMap<unsigned int, CombatThreatRecord_combatthreatmap_ctor_decls*> map;
     ReadWriteLock Lock;
     unsigned int padding[2];
-    FUN_00993960(int, int);
-    ~FUN_00993960();
+    Init_Class_00993960(int, int);
+    ~Init_Class_00993960();
 };
 // LocalCombatThreatMap: unit-local CombatThreatMap: its ctor 0x00991080 builds the map through the out-of-line base ctor 0x00993960(0, 1), unlike the shared class (NiTMap base, inline lock/pair members)
-class LocalCombatThreatMap : public FUN_00993960
+class LocalCombatThreatMap : public Init_Class_00993960
 {
   public:
     CombatTargetTimestamp stamp;
-    FUN_00906f60 pair1, pair2;
+    Init_Class pair1, pair2;
     unsigned int mode;
     NiPointer<NiAVObject> object;
     LocalCombatThreatMap();

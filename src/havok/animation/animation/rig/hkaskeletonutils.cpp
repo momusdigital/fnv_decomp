@@ -3,7 +3,7 @@
 // The original intrinsic exposes only float lanes. The VC9 CRT version adds
 // byte arrays, causing /GS to change the code of functions with SIMD locals.
 #define _INCLUDED_MM2
-// Exe 0x00cdd550 FUN_00cdd550: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cdd550 Hkaskeletonutils_ProcessIndexedTransformSlots: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -22,7 +22,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x00cdd3f0
-// src: HAVOK_LIB 0x00cdd3f0
+// src: XBOX_DEBUG_PDB 0x00cdd3f0
 // pdb: hkaSkeletonUtils::unlockTranslations | hkaSkeletonUtils.obj | debug, upstream name already matches, high
 // pdb params: skeleton
 void hkaSkeletonUtils_unlockTranslations(hkaSkeleton* skeleton)
@@ -33,31 +33,32 @@ void hkaSkeletonUtils_unlockTranslations(hkaSkeleton* skeleton)
 }
 
 extern "C" void __cdecl hkaSkeletonUtils_transformLocalPoseToWorldPose(int, int, int*, int, int);
-extern int DAT_01268700;
+extern int g_kIdentityQsTransform;
 
-// Calls FUN_00cddad0 with a, b, the address of DAT_01268700, c and d.
+// Calls transformLocalPoseToWorldPose with a, b, the address of g_kIdentityQsTransform, c and d.
 // @fnv 0x00cddcf0
+// src: GUESS 0x00cddcf0 (confidence: high)
 void __cdecl CallWithGlobal(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
-    hkaSkeletonUtils_transformLocalPoseToWorldPose(aiArg1, aiArg2, &DAT_01268700, aiArg3, aiArg4);
+    hkaSkeletonUtils_transformLocalPoseToWorldPose(aiArg1, aiArg2, &g_kIdentityQsTransform, aiArg3, aiArg4);
 }
 
 extern "C" void __cdecl Object_ToLocal_Thunk(void* a, void* b, void* c, void* d, void* e);
-extern int DAT_01268700;
+extern int g_kIdentityQsTransform;
 
-// Calls FUN_00cddd20 with a, b, the address of DAT_01268700, c and d.
+// Calls ConvertModelPoseToLocal with a, b, the address of g_kIdentityQsTransform, c and d.
 // @fnv 0x00cddef0
 // src: COMMUNITY 0x00cddef0
 void hkaSkeletonUtils_transformModelPoseToLocalPose(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
-    Object_ToLocal_Thunk(apArg1, apArg2, &DAT_01268700, apArg3, apArg4);
+    Object_ToLocal_Thunk(apArg1, apArg2, &g_kIdentityQsTransform, apArg3, apArg4);
 }
 
 extern "C" void __cdecl Atan2(float, float);
 
 // @fnv 0x00ce00f0
-// src: GUESS 0x00ce00f0 (confidence: low)
-void __cdecl Hkaskeletonutils_ForwardCall_00ce00f0(float afFirst, float afSecond)
+// src: GUESS 0x00ce00f0 (confidence: high)
+void __cdecl ForwardAtan2(float afFirst, float afSecond)
 {
     Atan2(afFirst, afSecond);
 }
@@ -75,6 +76,7 @@ static inline void* GetBoneName(const hkaSkeleton* skeleton, int index)
 
 // Searches the table's entries for one matching pKey via pfnCompare (default CompareStringsCaseInsensitive) and returns its index, or -1 if none match.
 // @fnv 0x00cdd390
+// src: XBOX_RETAIL_PDB 0x00cdd390
 // pdb: hkaSkeletonUtils::findBoneWithName | hkaSkeletonUtils.obj | retail, call graph, medium
 // pdb params: skeleton, name, compare
 short __cdecl FindIndexByKey(hkaSkeleton* pSearchEntries, const void* pKey,
@@ -151,7 +153,7 @@ struct Logger
     virtual void v2();
     virtual void Report(int a, int code, void* msg, const char* file, int line);
 };
-extern Logger* DAT_01268360;
+extern Logger* s_instance_01268360;
 struct Track
 {
     int pad[4];
@@ -190,7 +192,7 @@ int __cdecl hkaSkeletonUtils_bindByName(hkaSkeleton* skeleton, Src* anim, CmpFn 
         Msg m;
         m.Init(buf, 0x200);
         m.Add("Binding is not initiialized");
-        DAT_01268360->Report(1, 0x654e3435, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1b7);
+        s_instance_01268360->Report(1, 0x654e3435, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1b7);
         m.Done();
         return 1;
     }
@@ -200,7 +202,7 @@ int __cdecl hkaSkeletonUtils_bindByName(hkaSkeleton* skeleton, Src* anim, CmpFn 
         Msg m;
         m.Init(buf, 0x200);
         m.Add("No track names present in animation");
-        DAT_01268360->Report(1, 0x654e3437, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1be);
+        s_instance_01268360->Report(1, 0x654e3437, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1be);
         m.Done();
         return 1;
     }
@@ -214,7 +216,7 @@ int __cdecl hkaSkeletonUtils_bindByName(hkaSkeleton* skeleton, Src* anim, CmpFn 
             Msg m;
             m.Init(buf, 0x200);
             m.Add("No bone name for bone ", i).Fin();
-            DAT_01268360->Report(1, 0x654e3437, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1c8);
+            s_instance_01268360->Report(1, 0x654e3437, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1c8);
             m.Done();
             return 1;
         }
@@ -239,7 +241,7 @@ int __cdecl hkaSkeletonUtils_bindByName(hkaSkeleton* skeleton, Src* anim, CmpFn 
             Msg m;
             m.Init(buf, 0x200);
             m.Add("No match for track ", (int)uiTrackKey).Add();
-            DAT_01268360->Report(1, 0x654e3438, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1de);
+            s_instance_01268360->Report(1, 0x654e3438, buf, ".\\Rig\\hkaSkeletonUtils.cpp", 0x1de);
             m.Done();
             return 1;
         }
@@ -258,7 +260,7 @@ struct HolderRec
 
 struct ScanObj
 {
-    void ForwardCall_00cde940(int a, int b, void* c);
+    void InsertRangeWithDefaultFlag(int a, int b, void* c);
 };
 
 HolderRec* hkMemoryRouter_getInstance();
@@ -277,7 +279,7 @@ unsigned char* WalkChainUntilLimit(unsigned char* pabResult, hkaSkeleton* rec, s
             if ((short)idx == sLimit)
                 break;
             HolderRec* h = hkMemoryRouter_getInstance();
-            obj->ForwardCall_00cde940(h->m_10, 0, &iCurrent);
+            obj->InsertRangeWithDefaultFlag(h->m_10, 0, &iCurrent);
             idx = ((const unsigned short*)rec->m_parentIndices.m_data)[(short)idx];
             iCurrent = idx;
         } while ((short)idx > 0);
@@ -285,14 +287,14 @@ unsigned char* WalkChainUntilLimit(unsigned char* pabResult, hkaSkeleton* rec, s
     {
         int out;
         HolderRec* h = hkMemoryRouter_getInstance();
-        obj->ForwardCall_00cde940(h->m_10, 0, &out);
+        obj->InsertRangeWithDefaultFlag(h->m_10, 0, &out);
     }
     *pabResult = ((short)idx >= 0);
     return pabResult;
 }
 
-namespace fnv_00cde450 {
-struct S_00cde450_Heap
+namespace fnv_CollectReachableNodes {
+struct CollectReachableNodes_Heap
 {
     virtual void v0();
     virtual void v1();
@@ -301,28 +303,28 @@ struct S_00cde450_Heap
     virtual void ReturnMemory(void* p, int n);
 };
 
-struct S_00cde450_Router
+struct CollectReachableNodes_Router
 {
     char* m_fMinimumV;
     int unk04;
     int unk08;
     int unk0c;
-    S_00cde450_Heap* m_pStreamAllocator;
-    S_00cde450_Heap& heap()
+    CollectReachableNodes_Heap* m_pStreamAllocator;
+    CollectReachableNodes_Heap& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-S_00cde450_Router* __cdecl hkMemoryRouter_getInstance();
+CollectReachableNodes_Router* __cdecl hkMemoryRouter_getInstance();
 
-struct S_00cde450_ByteArr;
-struct S_00cde450_UShortArr;
-void __cdecl FUN_00ec61c0(void* dst, int value, int size);
-void __cdecl hkArrayUtil__reserve(S_00cde450_Heap& mem, S_00cde450_ByteArr* array, int numElem, int sizeElem);
-void __cdecl ResizeAudioStream(S_00cde450_Heap& mem, S_00cde450_UShortArr* array, int sizeElem);
+struct CollectReachableNodes_ByteArr;
+struct CollectReachableNodes_UShortArr;
+void __cdecl _fnv_zlib_memset_00ec61c0(void* dst, int value, int size);
+void __cdecl hkArrayUtil__reserve(CollectReachableNodes_Heap& mem, CollectReachableNodes_ByteArr* array, int numElem, int sizeElem);
+void __cdecl ResizeAudioStream(CollectReachableNodes_Heap& mem, CollectReachableNodes_UShortArr* array, int sizeElem);
 
-struct S_00cde450_UShortArr
+struct CollectReachableNodes_UShortArr
 {
     unsigned short* m_data;
     int m_iElementCount;
@@ -330,7 +332,7 @@ struct S_00cde450_UShortArr
 
     void AddBack(unsigned short v)
     {
-        S_00cde450_Heap& h = hkMemoryRouter_getInstance()->heap();
+        CollectReachableNodes_Heap& h = hkMemoryRouter_getInstance()->heap();
         if (m_iElementCount == (m_cap & 0x3fffffff))
             ResizeAudioStream(h, this, 2);
         unsigned short* p = m_data + m_iElementCount;
@@ -340,7 +342,7 @@ struct S_00cde450_UShortArr
     }
 };
 
-struct S_00cde450_ByteArr
+struct CollectReachableNodes_ByteArr
 {
     char* m_data;
     int m_iElementCount;
@@ -348,7 +350,7 @@ struct S_00cde450_ByteArr
     char* m_pTrailingData;
 };
 
-static __forceinline void S_00cde450_SetSize(S_00cde450_ByteArr& a, int n)
+static __forceinline void CollectReachableNodes_SetSize(CollectReachableNodes_ByteArr& a, int n)
 {
     int diff = n - a.m_iElementCount;
     char* p = a.m_data + a.m_iElementCount;
@@ -357,21 +359,21 @@ static __forceinline void S_00cde450_SetSize(S_00cde450_ByteArr& a, int n)
         a.m_iElementCount = n;
         return;
     }
-    FUN_00ec61c0(p, 0, diff);
+    _fnv_zlib_memset_00ec61c0(p, 0, diff);
     a.m_iElementCount = n;
 }
 
 // @fnv 0x00cde450
-void __cdecl CollectReachableNodes(hkaSkeleton* g, short asStartIndex, S_00cde450_UShortArr* pOutList,
+void __cdecl CollectReachableNodes(hkaSkeleton* g, short asStartIndex, CollectReachableNodes_UShortArr* pOutList,
                                    bool abIncludeStart)
 {
     int iNodeCount = g->m_bones.m_iElementCount;
-    S_00cde450_ByteArr bits;
+    CollectReachableNodes_ByteArr bits;
     bits.m_data = 0;
     bits.m_iElementCount = 0;
     bits.m_cap = 0x80000000;
     {
-        S_00cde450_Router* r = hkMemoryRouter_getInstance();
+        CollectReachableNodes_Router* r = hkMemoryRouter_getInstance();
         char* top = r->m_fMinimumV;
         r->m_fMinimumV = top + ((iNodeCount + 0x7f) & ~0x7f);
         bits.m_cap = iNodeCount | 0x80000000;
@@ -380,12 +382,12 @@ void __cdecl CollectReachableNodes(hkaSkeleton* g, short asStartIndex, S_00cde45
     }
     int n = g->m_bones.m_iElementCount;
     {
-        S_00cde450_Heap& h = hkMemoryRouter_getInstance()->heap();
+        CollectReachableNodes_Heap& h = hkMemoryRouter_getInstance()->heap();
         int c = bits.m_cap & 0x3fffffff;
         if (c < n)
             hkArrayUtil__reserve(h, &bits, (n < c * 2) ? c * 2 : n, 1);
     }
-    S_00cde450_SetSize(bits, n);
+    CollectReachableNodes_SetSize(bits, n);
 
     if (abIncludeStart)
         pOutList->AddBack(asStartIndex);
@@ -405,17 +407,17 @@ void __cdecl CollectReachableNodes(hkaSkeleton* g, short asStartIndex, S_00cde45
     if (pAllocBase == bits.m_data)
         bits.m_iElementCount = 0;
     hkMemoryRouter_getInstance()->m_fMinimumV = pAllocBase;
-    S_00cde450_Heap& h2 = hkMemoryRouter_getInstance()->heap();
+    CollectReachableNodes_Heap& h2 = hkMemoryRouter_getInstance()->heap();
     bits.m_iElementCount = 0;
     if ((bits.m_cap & 0x80000000) == 0)
         h2.ReturnMemory(bits.m_data, bits.m_cap & 0x3fffffff);
 }
-}  // namespace fnv_00cde450
+}  // namespace fnv_CollectReachableNodes
 
 extern "C" LocalM128 _mm_load_ss(const float* p);
 __forceinline V4::V4() {}
-extern "C" void __cdecl hkQsTransform_UpdateFields_00cde740(void* a, void* b, V4* v, void* c);
-// For each of count entries, calls FUN_00cde740 on 0x30-byte slots at idx[i]*0x30 offsets in b1, b2, b3, passing w as a float vector.
+extern "C" void __cdecl BlendTransform_00cde740(void* a, void* b, V4* v, void* c);
+// For each of count entries, calls BlendTransform on 0x30-byte slots at idx[i]*0x30 offsets in b1, b2, b3, passing w as a float vector.
 // @fnv 0x00cdd550
 // src: GUESS 0x00cdd550 (confidence: low)
 void __cdecl Hkaskeletonutils_ProcessIndexedTransformSlots(unsigned int count, const short* idx, char* b1, char* b2, float w, char* b3)
@@ -425,7 +427,7 @@ void __cdecl Hkaskeletonutils_ProcessIndexedTransformSlots(unsigned int count, c
     for (unsigned int i = 0; i < count; i++)
     {
         int off = idx[i] * 0x30;
-        hkQsTransform_UpdateFields_00cde740(b1 + off, b2 + off, &v, b3 + off);
+        BlendTransform_00cde740(b1 + off, b2 + off, &v, b3 + off);
     }
 }
 
@@ -437,7 +439,7 @@ extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_add_ss(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 
-extern const LocalM128 DAT_010c71e0;
+extern const LocalM128 g_rotationOffset_010c71e0;
 
 
 __forceinline void hkVector4::setCross(const hkVector4& v1, const hkVector4& v2)
@@ -478,7 +480,7 @@ __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& quat, cons
 {
     const hkVector4& imag = reinterpret_cast<const hkVector4&>(quat);
     const LocalM128 qreal = _mm_shuffle_ps(imag.m_vComponents, imag.m_vComponents, 0xff);
-    const LocalM128 q2minus1 = _mm_add_ps(_mm_mul_ps(qreal, qreal), DAT_010c71e0);
+    const LocalM128 q2minus1 = _mm_add_ps(_mm_mul_ps(qreal, qreal), g_rotationOffset_010c71e0);
     hkVector4 ret;
     ret.setMul4(q2minus1, direction);
     const LocalM128 imagDotDir = imag.dot3(direction).m_vValue;
@@ -538,13 +540,13 @@ void __cdecl hkaSkeleton_RestoreLockedBoneTranslations(const hkaSkeleton* skelet
 }
 
 extern "C" LocalM128 _mm_xor_ps(LocalM128, LocalM128);
-extern "C" const LocalM128 DAT_010c44d0;
+extern "C" const LocalM128 negateMask_010c44d0;
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
-extern char DAT_010cb7dc[];
-extern char DAT_010c41f8[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern char str_TtSetSurfVel[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 
 struct TimerEntry
 {
@@ -561,7 +563,7 @@ struct Monitor
 };
 static __forceinline void timer(const char* tag)
 {
-    Monitor* monitor = static_cast<Monitor*>(TlsGetValue(DAT_0126835c));
+    Monitor* monitor = static_cast<Monitor*>(TlsGetValue(g_pMonitorStream_0126835c));
     TimerEntry* entry = monitor->current;
     if (entry < monitor->end)
     {
@@ -647,7 +649,7 @@ struct Property
 extern "C" Property* __cdecl FindModifierConstraintAtom(HkEntity*, int);
 extern "C" void __cdecl hkpWorldConstraintUtil_addModifier(HkEntity*, HkObj*, Property*);
 
-// Stores a Vec4 into a Property's vector field on an HkEntity, XORing it with DAT_010c44d0 when the entity's owner matches the given owner.
+// Stores a Vec4 into a Property's vector field on an HkEntity, XORing it with negateMask_010c44d0 when the entity's owner matches the given owner.
 // @fnv 0x00cdfcd0
 // src: XBOX_RETAIL_PDB 0x00cdfcd0
 // pdb: hkpResponseModifier::setSurfaceVelocity | hkpResponseModifier.obj | retail, object-file gap fill, high
@@ -658,12 +660,12 @@ void hkpResponseModifier_setSurfaceVelocity(HkWorld* manager, int body, HkObj* c
     if (e)
     {
         constraintOwner->Begin();
-        timer(DAT_010cb7dc);
+        timer(str_TtSetSurfVel);
         VectorValue t;
         *reinterpret_cast<Vec4*>(&t.quad) = *velWorld;
         if (e->owner == body)
         {
-            t.quad = _mm_xor_ps(t.quad, DAT_010c44d0);
+            t.quad = _mm_xor_ps(t.quad, negateMask_010c44d0);
         }
         Property* p = FindModifierConstraintAtom(e, 0x1a);
         if (p)
@@ -676,13 +678,13 @@ void hkpResponseModifier_setSurfaceVelocity(HkWorld* manager, int body, HkObj* c
             p->vector = t.quad;
             hkpWorldConstraintUtil_addModifier(e, constraintOwner, p);
         }
-        timer(DAT_010c41f8);
+        timer(g_CFFCF0TimerEnd_010c41f8);
     }
 }
 
-extern LocalM128 DAT_010c7170;
+extern LocalM128 g_rowMask_010c7170;
 
-struct S_00cdd600_Out
+struct hkaSkeletonUtils_Out
 {
     LocalM128* p;
     LocalM128* val() const
@@ -692,11 +694,12 @@ struct S_00cdd600_Out
 };
 // Multiplies the scale vectors of a chain of bones starting at idx into r, then stores the result in out.
 // @fnv 0x00cdd600
+// src: XBOX_DEBUG_PDB 0x00cdd600
 // pdb: hkaSkeletonUtils::getModelSpaceScale | hkaSkeletonUtils.obj | debug, call graph, medium
 // pdb params: skeleton, poseLocal, boneId, scaleOut
-void __cdecl MultiplyBoneScales(hkaSkeleton* obj, hkQsTransform* bones, int aiStartIndex, S_00cdd600_Out out)
+void __cdecl MultiplyBoneScales(hkaSkeleton* obj, hkQsTransform* bones, int aiStartIndex, hkaSkeletonUtils_Out out)
 {
-    LocalM128 r = DAT_010c7170;
+    LocalM128 r = g_rowMask_010c7170;
     for (; aiStartIndex != -1; aiStartIndex = obj->m_parentIndices.m_data[aiStartIndex])
         r = _mm_mul_ps(bones[aiStartIndex].m_vScale.m_vComponents, r);
     *out.val() = r;
@@ -719,8 +722,8 @@ extern "C"
     void _ReadWriteBarrier(void);
 }
 
-extern const LocalM128 DAT_010c71c0;
-extern const LocalM128 DAT_010c71d0;
+extern const LocalM128 kQuadThree;
+extern const LocalM128 kVectorHalf;
 
 struct Simd
 {
@@ -732,7 +735,7 @@ struct Simd
         return f;
     }
 };
-// A 16-byte hkVector4/hkQuaternion lane of hkQsTransform (Item = translation, rotation, scale) with the unit's own inline lengthSquared4/mul4 forms; FUN_00cdd660 normalizes the rotations.
+// A 16-byte hkVector4/hkQuaternion lane of hkQsTransform (Item = translation, rotation, scale) with the unit's own inline lengthSquared4/mul4 forms; Object_NormalizeRotationVectors normalizes the rotations.
 struct QsVector4
 {
     LocalM128 m;
@@ -790,8 +793,8 @@ void Object_NormalizeRotationVectors(Item* items, int count)
             LocalM128 r2 = _mm_mul_ps(x, len);
             r2 = _mm_mul_ps(r2, x);
             LocalM128 sub;
-            sub = _mm_sub_ps(DAT_010c71c0, r2);
-            LocalM128 j = _mm_mul_ps(DAT_010c71d0, x);
+            sub = _mm_sub_ps(kQuadThree, r2);
+            LocalM128 j = _mm_mul_ps(kVectorHalf, x);
             LocalM128 factor = _mm_mul_ps(sub, j);
 
             Simd sc0;
@@ -853,8 +856,8 @@ extern "C" LocalM128 _mm_unpackhi_ps(LocalM128, LocalM128);
 
 extern "C"
 {
-    extern const unsigned int DAT_010c4c00[4];
-    extern const unsigned int DAT_010c4c10[4];
+    extern const unsigned int negateMask_010c4c00[4];
+    extern const unsigned int g_absMask_010c4c10[4];
 }
 
 class SReal
@@ -964,15 +967,15 @@ class QVec
     }
     __forceinline void setNeg4(const QVec& v)
     {
-        m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0);
+        m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0);
     }
     __forceinline void setNeg3(const QVec& v)
     {
-        m_vComponents = _mm_xor_ps(v.m_vComponents, *(const LocalM128*)&DAT_010c4c00);
+        m_vComponents = _mm_xor_ps(v.m_vComponents, *(const LocalM128*)&negateMask_010c4c00);
     }
     __forceinline void setXYZ0(const QVec& xyz)
     {
-        m_vComponents = _mm_and_ps(xyz, *(const LocalM128*)&DAT_010c4c10);
+        m_vComponents = _mm_and_ps(xyz, *(const LocalM128*)&g_absMask_010c4c10);
     }
     __forceinline void setXYZW(const QVec& xyz, const QVec& w)
     {
@@ -985,7 +988,7 @@ class QVec
     __forceinline void setReciprocal3(const QVec& v)
     {
         QVec ones;
-        ones.getQuad() = DAT_010c7170;
+        ones.getQuad() = g_rowMask_010c7170;
         QVec padded;
         padded.setXYZW(v, ones);
         setReciprocal4(padded);
@@ -1064,7 +1067,7 @@ inline void QRot::SetProduct(const QRot& a, const QRot& b)
 __forceinline void QVec::rotate(const QRot& q, const QVec& d)
 {
     QVec half;
-    half.getQuad() = DAT_010c71e0;
+    half.getQuad() = g_rotationOffset_010c71e0;
     QVec w;
     w.setSplat(q.m_vec, 3);
     QVec w2;
@@ -1084,7 +1087,7 @@ __forceinline void QVec::rotate(const QRot& q, const QVec& d)
 __forceinline void QVec::rotateInverse(const QRot& q, const QVec& d)
 {
     QVec half;
-    half.getQuad() = DAT_010c71e0;
+    half.getQuad() = g_rotationOffset_010c71e0;
     QVec w;
     w.setSplat(q.m_vec, 3);
     QVec w2;
@@ -1151,7 +1154,7 @@ __forceinline void toLocal(int count, const short* parents, const QsXform& root,
 
 // Converts world-space QsXform transforms to local-space by calling toLocal with the given count, parents, root, world, and localOut arguments.
 // @fnv 0x00cddd20
-// src: GUESS 0x00cddd20 (confidence: medium)
+// src: GUESS 0x00cddd20 (confidence: high)
 extern "C" void __cdecl Object_ToLocal_Thunk(void* aiCount, void* apParents, void* apRoot, void* apWorld, void* apLocalOut)
 {
     toLocal((int)aiCount, (const short*)apParents, *(const QsXform*)apRoot, (const QsXform*)apWorld,

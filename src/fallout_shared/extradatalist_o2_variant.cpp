@@ -111,7 +111,7 @@ template <class T> class MyList
         unsigned int count;
         NiTListItem<T>* NiGeometry_AddProperty();
     } allocator;
-    __declspec(noinline) void FUN_00a5a310(const T& value)
+    __declspec(noinline) void AddTail(const T& value)
     {
         NiTListItem<T>* node = allocator.NiGeometry_AddProperty();
         node->m_element = value;
@@ -297,14 +297,14 @@ struct B5Lock
     unsigned int count;
     void BSSpinLock_Lock(const char* name);
 };
-extern B5Lock DAT_011f9ea0;
+extern B5Lock g_kMultiBoundLockB5D_011f9ea0;
 void B5Owner::AddBound(const NiPointer<B5Item>& ptr)
 {
     if (ptr.m_pObject && m_1fc)
     {
-        DAT_011f9ea0.BSSpinLock_Lock(0);
-        pending.FUN_00a5a310(ptr);
-        if (--DAT_011f9ea0.count == 0)
-            DAT_011f9ea0.owner = 0;
+        g_kMultiBoundLockB5D_011f9ea0.BSSpinLock_Lock(0);
+        pending.AddTail(ptr);
+        if (--g_kMultiBoundLockB5D_011f9ea0.count == 0)
+            g_kMultiBoundLockB5D_011f9ea0.owner = 0;
     }
 }

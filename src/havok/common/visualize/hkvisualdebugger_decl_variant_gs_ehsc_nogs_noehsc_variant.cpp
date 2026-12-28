@@ -16,11 +16,11 @@ typedef unsigned __int64 TickCount;
 TickCount __cdecl hkStopwatch_getTickCounter();
 TickCount __cdecl hkStopwatch_getTicksPerSecond();
 double __cdecl DivideInt64ToFloat(TickCount, TickCount);
-extern float DAT_0104da4c;
-extern const char DAT_010caf8c[];
-extern const char DAT_010caf48[];
-extern const char DAT_010cae1c[];
-extern hkError* DAT_01268360;
+extern float LC_EPS;
+extern const char str_ClientDies[];
+extern const char str_ClientHasDiedCleaningUpHostNameNot[];
+extern const char str_HkVisualDebuggerCpp[];
+extern hkError* s_instance_01268360;
 struct ClientProcess
 {
     virtual void unknown00();
@@ -37,6 +37,7 @@ struct ClientHandler
     ClientProcess process;
 };
 // @fnv 0x00cd0ec0
+// src: XBOX_RETAIL_PDB 0x00cd0ec0
 // pdb: hkVisualDebugger::step | hkVisualDebugger.obj | retail, string-set bridge, high
 // pdb params: frameTimeInMs
 // pdb locals: reportBuf, ostr
@@ -71,14 +72,14 @@ void hkVisualDebugger::step(float frameTimeInMs)
         ClientHandler* handler = reinterpret_cast<ClientHandler*>(client->m_processHandler);
         if (!handler->process.alive())
         {
-            DAT_01268360->beginSection(0x76e3a642, DAT_010caf8c);
+            s_instance_01268360->beginSection(0x76e3a642, str_ClientDies);
             {
                 char buffer[512];
                 hkOstream stream(static_cast<void*>(buffer), 512);
-                stream << DAT_010caf48;
-                DAT_01268360->message(0, -1, buffer, DAT_010cae1c, 0x120);
+                stream << str_ClientHasDiedCleaningUpHostNameNot;
+                s_instance_01268360->message(0, -1, buffer, str_HkVisualDebuggerCpp, 0x120);
             }
-            DAT_01268360->endSection();
+            s_instance_01268360->endSection();
             deleteClient(index);
         }
     }

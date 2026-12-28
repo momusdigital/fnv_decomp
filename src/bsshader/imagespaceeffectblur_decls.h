@@ -6,7 +6,7 @@
 #include "../../include/MemoryManager.h"
 #include "../../include/NiTexturingProperty.h"
 extern MemoryManager g_memoryManager;
-extern float DAT_011ae6c8, DAT_011ae6cc;
+extern float g_fFourTexturePassConstantY, g_fFourTexturePassConstantZ;
 // SetAt changes array storage without retaining the argument reference.
 template <>
 __declspec(noalias) void NiTArray<ImageSpaceEffectParam*, NiTMallocInterface<ImageSpaceEffectParam*> >::SetAt(unsigned int, ImageSpaceEffectParam* const&);

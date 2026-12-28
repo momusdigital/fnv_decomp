@@ -41,23 +41,23 @@ extern "C"
 
 #include "../../../../../../../include/hkVector4.h"
 
-struct S_00dad640_Entry
+struct hkGskManifold_cleanup_Entry
 {
     unsigned short unk0;
     unsigned short id;
     unsigned int unk4;
 };
 
-struct S_00dad640_Set
+struct hkGskManifold_cleanup_Set
 {
     unsigned char unk0;
     unsigned char unk1;
     unsigned char count;
     unsigned char unk3;
-    S_00dad640_Entry entries[1];
+    hkGskManifold_cleanup_Entry entries[1];
 };
 
-struct S_00dad640_Target
+struct hkGskManifold_cleanup_Target
 {
     virtual void unk0();
     virtual void unk4();
@@ -71,7 +71,7 @@ struct S_00dad640_Target
 // src: XBOX_RETAIL_PDB 0x00dad640
 // pdb: hkGskManifold_cleanup | hkpGskManifoldUtil.obj | retail, call graph, high
 // pdb params: manifold, mgr, constraintOwner
-void hkGskManifold_cleanup(S_00dad640_Set* manifold, S_00dad640_Target* mgr, void* constraintOwner)
+void hkGskManifold_cleanup(hkGskManifold_cleanup_Set* manifold, hkGskManifold_cleanup_Target* mgr, void* constraintOwner)
 {
     for (unsigned int i = 0; i < manifold->count; i++)
     {
@@ -84,13 +84,13 @@ void hkGskManifold_cleanup(S_00dad640_Set* manifold, S_00dad640_Target* mgr, voi
     manifold->unk1 = 0;
 }
 
-struct S_00dad4d0_Key
+struct FindAndPromoteEntry_Key
 {
     unsigned short ids[4];
     unsigned char numA;
     unsigned char numB;
 };
-struct S_00dad4d0_Entry
+struct FindAndPromoteEntry_Entry
 {
     unsigned char numA;
     unsigned char numB;
@@ -98,18 +98,18 @@ struct S_00dad4d0_Entry
     unsigned char unk3;
     unsigned char offs[4];
 };
-struct S_00dad4d0_Raw
+struct FindAndPromoteEntry_Raw
 {
     unsigned int lo;
     unsigned int hi;
 };
-struct S_00dad4d0_Set
+struct FindAndPromoteEntry_Set
 {
     unsigned char unk0;
     unsigned char unk1;
     unsigned char count;
     unsigned char unk3;
-    S_00dad4d0_Entry entries[1];
+    FindAndPromoteEntry_Entry entries[1];
 
     unsigned short Id(unsigned char off)
     {
@@ -120,12 +120,12 @@ struct S_00dad4d0_Set
 // @fnv 0x00dad4d0
 // pdb: hkGskManifold_doesPointExistAndResort | hkpGskManifoldUtil.obj | retail, object-file run extension, low
 // pdb params: manifold, newPoint
-bool FindAndPromoteEntry(S_00dad4d0_Set* set, S_00dad4d0_Key* key)
+bool FindAndPromoteEntry(FindAndPromoteEntry_Set* set, FindAndPromoteEntry_Key* key)
 {
     unsigned i;
     for (i = 0; i < set->count; i++)
     {
-        S_00dad4d0_Entry* pEntry = &set->entries[i];
+        FindAndPromoteEntry_Entry* pEntry = &set->entries[i];
         if (key->numA == pEntry->numA && key->numB == pEntry->numB)
         {
             int iIdCount = key->numA + key->numB;
@@ -135,8 +135,8 @@ bool FindAndPromoteEntry(S_00dad4d0_Set* set, S_00dad4d0_Key* key)
             {
                 if (i > 0)
                 {
-                    S_00dad4d0_Raw* pRawEntries = (S_00dad4d0_Raw*)set->entries;
-                    S_00dad4d0_Raw rawTemp = pRawEntries[i];
+                    FindAndPromoteEntry_Raw* pRawEntries = (FindAndPromoteEntry_Raw*)set->entries;
+                    FindAndPromoteEntry_Raw rawTemp = pRawEntries[i];
                     pRawEntries[i] = pRawEntries[0];
                     pRawEntries[0] = rawTemp;
                 }
@@ -148,7 +148,7 @@ bool FindAndPromoteEntry(S_00dad4d0_Set* set, S_00dad4d0_Key* key)
     {
         for (unsigned uiScanIndex = 0; uiScanIndex < set->count; uiScanIndex++)
         {
-            S_00dad4d0_Entry* pEntry = &set->entries[uiScanIndex];
+            FindAndPromoteEntry_Entry* pEntry = &set->entries[uiScanIndex];
             if (key->numA == 1 && pEntry->numA == 1 && set->Id(pEntry->offs[0]) == key->ids[0])
             {
                 pEntry->numA = 0;
@@ -166,13 +166,13 @@ bool FindAndPromoteEntry(S_00dad4d0_Set* set, S_00dad4d0_Key* key)
     return false;
 }
 
-void __fastcall hkGskManifold_garbageCollect(int unused, S_00dad640_Set* set);
+void __fastcall hkGskManifold_garbageCollect(int unused, hkGskManifold_cleanup_Set* set);
 
 // @fnv 0x00dae340
-// src: HAVOK_LIB 0x00dae340
+// src: XBOX_DEBUG_PDB 0x00dae340
 // pdb: hkGskManifold_removePoint | hkpGskManifoldUtil.obj | debug, object-file gap fill, medium
 // pdb params: manifold, index
-void __cdecl _hkGskManifold_removePoint(S_00dad640_Set* set, unsigned int index)
+void __cdecl _hkGskManifold_removePoint(hkGskManifold_cleanup_Set* set, unsigned int index)
 {
     unsigned int n = set->count;
     unsigned int last = n - 1;
@@ -190,8 +190,8 @@ void __cdecl _hkGskManifold_removePoint(S_00dad640_Set* set, unsigned int index)
     hkGskManifold_garbageCollect(iShift, set);
 }
 
-extern float DAT_01011d78, DAT_01017718, DAT_01016248;
-extern __m128 DAT_010ec7f0, DAT_010c44d0;
+extern float g_fZeroE36120_01011d78, kFloat_3_01017718, kFloat_0p5_01016248;
+extern __m128 ones_010ec7f0, negateMask_010c44d0;
 
 class Scalar
 {
@@ -426,7 +426,7 @@ struct ContactResult
     hkVector4 point, delta, normal;
 };
 
-static __forceinline int pointPoint(const ContactWork& w, const S_00dad4d0_Entry& f, ContactResult& r)
+static __forceinline int pointPoint(const ContactWork& w, const FindAndPromoteEntry_Entry& f, ContactResult& r)
 {
     const hkVector4& a = w.vertex(f.offs[0]);
     const hkVector4& b = w.vertex(f.offs[1]);
@@ -440,7 +440,7 @@ static __forceinline int pointPoint(const ContactWork& w, const S_00dad4d0_Entry
     r.point.m_vComponents = a.m_vComponents;
     return 0;
 }
-static __forceinline int pointEdge(const ContactWork& w, const S_00dad4d0_Entry& f, ContactResult& r)
+static __forceinline int pointEdge(const ContactWork& w, const FindAndPromoteEntry_Entry& f, ContactResult& r)
 {
     const hkVector4& a = w.vertex(f.offs[0]);
     const hkVector4& b = w.vertex(f.offs[1]);
@@ -463,7 +463,7 @@ static __forceinline int pointEdge(const ContactWork& w, const S_00dad4d0_Entry&
     r.delta.setSub4(a, closest);
     return 0;
 }
-static __forceinline int edgePoint(const ContactWork& w, const S_00dad4d0_Entry& f, ContactResult& r)
+static __forceinline int edgePoint(const ContactWork& w, const FindAndPromoteEntry_Entry& f, ContactResult& r)
 {
     const hkVector4& a = w.vertex(f.offs[0]);
     const hkVector4& b = w.vertex(f.offs[1]);
@@ -485,7 +485,7 @@ static __forceinline int edgePoint(const ContactWork& w, const S_00dad4d0_Entry&
     r.delta.setSub4(r.point, c);
     return 0;
 }
-static __forceinline int pointFace(const ContactWork& w, const S_00dad4d0_Entry& f, ContactResult& r)
+static __forceinline int pointFace(const ContactWork& w, const FindAndPromoteEntry_Entry& f, ContactResult& r)
 {
     const hkVector4& a = w.vertex(f.offs[0]);
     const hkVector4& b = w.vertex(f.offs[1]);
@@ -515,7 +515,7 @@ static __forceinline int pointFace(const ContactWork& w, const S_00dad4d0_Entry&
         r.normal.setNeg4(normal);
     return (mask & 7) ^ 7;
 }
-static __forceinline int facePoint(const ContactWork& w, const S_00dad4d0_Entry& f, ContactResult& r)
+static __forceinline int facePoint(const ContactWork& w, const FindAndPromoteEntry_Entry& f, ContactResult& r)
 {
     const hkVector4& a = w.vertex(f.offs[0]);
     const hkVector4& b = w.vertex(f.offs[1]);
@@ -547,7 +547,7 @@ static __forceinline int facePoint(const ContactWork& w, const S_00dad4d0_Entry&
         r.normal.setNeg4(normal);
     return (mask & 7) ^ 7;
 }
-static __forceinline int edgeEdge(const ContactWork& w, const S_00dad4d0_Entry& f, ContactResult& r)
+static __forceinline int edgeEdge(const ContactWork& w, const FindAndPromoteEntry_Entry& f, ContactResult& r)
 {
     const hkVector4& a = w.vertex(f.offs[0]);
     const hkVector4& b = w.vertex(f.offs[1]);
@@ -578,7 +578,7 @@ static __forceinline int edgeEdge(const ContactWork& w, const S_00dad4d0_Entry& 
 }
 struct EntryParameter
 {
-    const S_00dad4d0_Entry* p;
+    const FindAndPromoteEntry_Entry* p;
 };
 // Switches on 4 * f.numA + f.numB to call pointPoint, pointEdge, pointFace, edgePoint, edgeEdge or facePoint; returns 1 for other combinations.
 // @fnv 0x00dad990
@@ -587,7 +587,7 @@ struct EntryParameter
 // pdb params: work, feature, out
 static __declspec(noinline) int Hkpgskmanifoldutil_DispatchFeaturePairQuery(const ContactWork& w, ContactResult& r, EntryParameter entry)
 {
-    const S_00dad4d0_Entry& f = *entry.p;
+    const FindAndPromoteEntry_Entry& f = *entry.p;
     switch (4 * f.numA + f.numB)
     {
     case 0:
@@ -608,7 +608,7 @@ static __declspec(noinline) int Hkpgskmanifoldutil_DispatchFeaturePairQuery(cons
         return 1;
     }
 }
-int probeCaller(const ContactWork& w, ContactResult& r, const S_00dad4d0_Entry* f)
+int probeCaller(const ContactWork& w, ContactResult& r, const FindAndPromoteEntry_Entry* f)
 {
     EntryParameter e = {f};
     return Hkpgskmanifoldutil_DispatchFeaturePairQuery(w, r, e);

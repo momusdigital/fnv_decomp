@@ -18,10 +18,10 @@ __declspec(noinline) __declspec(nothrow) void NiColorData::ReplaceAnim(
     ColorAnimationKey* pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType)
 {
     if (m_pkKeys)
-        DAT_011f38e8[m_eType](m_pkKeys);
+        g_apfnColorDeleteTable[m_eType](m_pkKeys);
     if (pkKeys && uiNumKeys)
     {
-        m_ucKeySize = DAT_011f376a[eType];
+        m_ucKeySize = g_aucColorKeySizeTable[eType];
         m_pkKeys = pkKeys;
         m_uiNumKeys = uiNumKeys;
         m_eType = eType;
@@ -44,6 +44,7 @@ struct ColorDataDestruction : public NiColorData
 };
 
 // @fnv 0x00a3d120
+// src: XBOX_DEBUG_PDB 0x00a3d120
 // pdb: NiColorData::~NiColorData | NiColorData.obj | debug, call graph, medium
 // pdb locals: pfnDeleteFunc
 void ColorDataDestruction::DestroyColorData()
@@ -51,7 +52,7 @@ void ColorDataDestruction::DestroyColorData()
     *(const void**)this = &vftable_NiColorData;
     if (m_pkKeys)
     {
-        DAT_011f38e8[m_eType](m_pkKeys);
+        g_apfnColorDeleteTable[m_eType](m_pkKeys);
     }
     this->NiObject::~NiObject();
 }
@@ -70,7 +71,7 @@ void ColorDataKeyRange::GuaranteeKeysAtStartAndEnd(float afValue1, float afValue
     m_pkKeys = (ColorAnimationKey*)pkKeys;
 }
 
-namespace fnv_00a3d150 {
+namespace fnv_CreateNiColorData {
 extern int vftable_NiColorData;
 
 // Allocates a 0x18-byte object, runs its constructor, installs the NiColorData vtable and zeroes three int fields at offsets 8, 0xc and 0x10.
@@ -91,9 +92,9 @@ void* CreateNiColorData()
     }
     return 0;
 }
-}  // namespace fnv_00a3d150
+}  // namespace fnv_CreateNiColorData
 
-extern bool(__cdecl* DAT_011f3b28[])(ColorAnimationKey*, ColorAnimationKey*);
+extern bool(__cdecl* g_apfnColorEqualsTable[])(ColorAnimationKey*, ColorAnimationKey*);
 
 // NiColorData.h lacks the key-comparison override; this adapter adds no storage.
 struct ColorDataEquality : public NiColorData
@@ -102,6 +103,7 @@ struct ColorDataEquality : public NiColorData
 };
 
 // @fnv 0x00a3d190
+// src: XBOX_RETAIL_PDB 0x00a3d190
 // pdb: NiColorData::IsEqual | NiColorData.obj | retail, vtable slot, high
 // pdb params: pkObject
 // pdb locals: equal, pkData, uiI
@@ -115,7 +117,7 @@ bool ColorDataEquality::CompareKeys(NiColorData* pkObject)
         return false;
     if (m_ucKeySize != pkObject->m_ucKeySize)
         return false;
-    bool(__cdecl * pfnKeyCompare)(ColorAnimationKey*, ColorAnimationKey*) = DAT_011f3b28[m_eType];
+    bool(__cdecl * pfnKeyCompare)(ColorAnimationKey*, ColorAnimationKey*) = g_apfnColorEqualsTable[m_eType];
     for (unsigned int i = 0; i < m_uiNumKeys; ++i)
     {
         ColorAnimationKey* kOther = (ColorAnimationKey*)((char*)pkObject->m_pkKeys + m_ucKeySize * i);
@@ -164,6 +166,7 @@ class ColorDataBinaryLoader : public NiColorData
 
 // Loads the base object, reads the key count, and if nonzero reads the key type and creates and stores the color keys via the matching create function.
 // @fnv 0x00a3d370
+// src: XBOX_RETAIL_PDB 0x00a3d370
 // pdb: NiColorData::LoadBinary | NiColorData.obj | retail, vtable slot, high
 // pdb params: stream
 // pdb locals: uiNumKeys, eColorType, pkColorKeys, cf
@@ -183,7 +186,7 @@ void ColorDataBinaryLoader::LoadColorKeys(NiStream& stream)
     }
 }
 
-extern void(__cdecl* DAT_011f3a98[])(NiStream*, ColorAnimationKey*, unsigned);
+extern void(__cdecl* g_apfnColorSaveKeysTable[])(NiStream*, ColorAnimationKey*, unsigned);
 
 inline void WriteColorDataScalar(NiBinaryStream* stream, const void* src, unsigned bytes)
 {
@@ -204,6 +207,7 @@ struct ColorDataBinarySaver : NiColorData
 
 // Writes the key count and, when nonzero, the key type and key array through the matching save function.
 // @fnv 0x00a3d410
+// src: XBOX_RETAIL_PDB 0x00a3d410
 // pdb: NiColorData::SaveBinary | NiColorData.obj | retail, vtable slot, high
 // pdb params: stream
 // pdb locals: sf
@@ -215,7 +219,7 @@ void ColorDataBinarySaver::SaveColorKeys(NiStream* stream)
     if (n > 0)
     {
         SaveColorDataScalar(stream, m_eType);
-        DAT_011f3a98[m_eType](stream, m_pkKeys, n);
+        g_apfnColorSaveKeysTable[m_eType](stream, m_pkKeys, n);
     }
 }
 
@@ -224,7 +228,7 @@ extern void* NiColorData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3750 (old: DAT_0
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* p);
 void* __cdecl NiGetViewerString_00a7d510(const char* s, unsigned int count);
 
-struct FUN_00a3d490_arr
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -232,38 +236,39 @@ struct FUN_00a3d490_arr
     unsigned short m_usElementCount;  // +0xa
     unsigned short unk0c;             // +0xc
     unsigned short m_usGrow;          // +0xe
-    void FUN_0096ad30(unsigned int newCap);
-    void FUN_0096ae90(unsigned int index, void** item);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int newCap);
+    void SetAt_0096ae90(unsigned int index, void** item);
 };
 
 // NiColorData.h lacks its viewer-string override; the key count comes from the shared layout.
 class ColorDataViewerStrings : public NiColorData
 {
   public:
-    void CollectViewerStrings(FUN_00a3d490_arr* pStrings);
+    void CollectViewerStrings(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr* pStrings);
 };
 
 // @fnv 0x00a3d490
+// src: XBOX_RETAIL_PDB 0x00a3d490
 // pdb: NiColorData::GetViewerStrings | NiColorData.obj | retail, vtable slot, high
 // pdb params: pStrings
-void ColorDataViewerStrings::CollectViewerStrings(FUN_00a3d490_arr* pStrings)
+void ColorDataViewerStrings::CollectViewerStrings(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr* pStrings)
 {
     NiObject::AddViewerStrings((NiViewerStringsArray*)pStrings);
     void* item = NiViewerStrings_NiGetViewerString_Title(NiColorData_ms_RTTI);
     unsigned int index = pStrings->m_usElementCount;
     if (index >= pStrings->m_usCap)
     {
-        pStrings->FUN_0096ad30(index + pStrings->m_usGrow);
+        pStrings->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(index + pStrings->m_usGrow);
     }
-    pStrings->FUN_0096ae90(index, &item);
+    pStrings->SetAt_0096ae90(index, &item);
 
     item = NiGetViewerString_00a7d510("m_uiNumKeys", m_uiNumKeys);
     index = pStrings->m_usElementCount;
     if (index >= pStrings->m_usCap)
     {
-        pStrings->FUN_0096ad30(index + pStrings->m_usGrow);
+        pStrings->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(index + pStrings->m_usGrow);
     }
-    pStrings->FUN_0096ae90(index, &item);
+    pStrings->SetAt_0096ae90(index, &item);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);

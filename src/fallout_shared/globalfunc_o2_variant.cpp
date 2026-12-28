@@ -39,7 +39,7 @@ int GetCollisionObjectCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreWeaponB
 LANGUAGE GetConfiguredLanguage();
 bool IsSettingEnabled();
 
-extern int DAT_0126f74c;
+extern int g_pCurrentShaderObject_0126f74c;
 struct BeamStage
 {
     void ApplyPairToState(unsigned int);
@@ -57,7 +57,7 @@ struct OutBa
     InBa* fC;
 };
 // @fnv 0x00ba6240
-// src: XBOX_PDB 0x00ba6240
+// src: XBOX_RETAIL_PDB 0x00ba6240
 // pdb: ParticleShader::SetupGeometryTextures | ParticleShader.obj | retail, upstream name already matches, high
 // pdb params: apState
 // pdb locals: pstage, pcurrentpass, ppsProp, pprop
@@ -70,7 +70,7 @@ void __stdcall ParticleShader_SetupGeometryTextures(OutBa* apState)
     InBa* q = cond ? p : 0;
     if (!q)
         return;
-    int b = DAT_0126f74c;
+    int b = g_pCurrentShaderObject_0126f74c;
     int e = *(int*)(b + 0x24);
     int v = q->f118;
     BeamStage* s = *(BeamStage**)e;
@@ -131,7 +131,7 @@ struct S86870
     void bhkUnaryAction_LinkObject(NiStream* arStream);
 };
 // @fnv 0x00c86870
-// src: XBOX_PDB 0x00c86870
+// src: XBOX_RETAIL_PDB 0x00c86870
 // pdb: bhkUnaryAction::LinkObject | bhkUnaryAction.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pbody, cinfo
@@ -158,17 +158,17 @@ template <class T, class A> struct NiTPrimitiveArrayWithAllocator
     void SetSize(unsigned int);
     void SetAt(unsigned int, T&);
 };
-extern const char* const g_0126811c_arg1;
-char* __cdecl _FUN_00a7d330(const char*);
+extern const char* const bhkUnaryAction_ms_RTTI_base;
+char* __cdecl NiGetViewerString_00a7d330(const char*);
 void __stdcall bhkSerializable_GetViewerStrings(NiTPrimitiveArrayWithAllocator<char*, NiTMallocInterface<char*> >*);
 // @fnv 0x00c87be0
-// src: XBOX_PDB 0x00c87be0
+// src: XBOX_RETAIL_PDB 0x00c87be0
 // pdb: bhkAction::GetViewerStrings | bhkAction.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 void __stdcall bhkAction_GetViewerStrings(NiTPrimitiveArrayWithAllocator<char*, NiTMallocInterface<char*> >* apStrings)
 {
     bhkSerializable_GetViewerStrings(apStrings);
-    char* v = _FUN_00a7d330(g_0126811c_arg1);
+    char* v = NiGetViewerString_00a7d330(bhkUnaryAction_ms_RTTI_base);
     unsigned int idx = apStrings->m_kOutgoingTangent;
     if (idx >= apStrings->m_8)
     {
@@ -177,7 +177,7 @@ void __stdcall bhkAction_GetViewerStrings(NiTPrimitiveArrayWithAllocator<char*, 
     apStrings->SetAt(idx, v);
 }
 
-namespace fnv_00c86790 {
+namespace fnv_LoadBinary {
 struct RetVal
 {
     int a;
@@ -231,23 +231,23 @@ struct Holder
     virtual void v43();
     virtual void v44();
     virtual RetVal* MyVirt(int*);
-    void FUN_00c87650(NiStream*);
+    void bhkSerializable_LoadBinary(NiStream*);
     void bhkUnaryAction_LoadBinary(NiStream*);
 };
 // @fnv 0x00c86790
-// src: XBOX_PDB 0x00c86790
+// src: XBOX_RETAIL_PDB 0x00c86790
 // pdb: bhkUnaryAction::LoadBinary | bhkUnaryAction.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
 void Holder::bhkUnaryAction_LoadBinary(NiStream* arStream)
 {
     arStream->ResetStreamState();
-    FUN_00c87650(arStream);
+    bhkSerializable_LoadBinary(arStream);
     int tmp;
     RetVal* p = MyVirt(&tmp);
     p->b = 0;
 }
-}  // namespace fnv_00c86790
+}  // namespace fnv_LoadBinary
 
 short __cdecl FindIndexByKey(void* apSkeleton, const char* apName, int aiUnk);
 struct ArmTarget_S
@@ -278,7 +278,7 @@ struct SkelHolder_S
     char pad[0xc];
     void* pSkeleton;
 };
-struct FUN_00c75460_S
+struct bhkRagdollController
 {
     char pad000[0x42];
     bool bEnabled;
@@ -292,10 +292,10 @@ struct FUN_00c75460_S
     bool bhkRagdollController_InitGrabIK();
 };
 // @fnv 0x00c75460
-// src: XBOX_PDB 0x00c75460
+// src: XBOX_RETAIL_PDB 0x00c75460
 // pdb: bhkRagdollController::InitGrabIK | bhkRagdollController.obj | retail, string-set bridge, high
 // pdb locals: bret, pskel, i
-bool FUN_00c75460_S::bhkRagdollController_InitGrabIK()
+bool bhkRagdollController::bhkRagdollController_InitGrabIK()
 {
     bool bResult = bEnabled;
     if (bResult)
@@ -328,7 +328,7 @@ bool FUN_00c75460_S::bhkRagdollController_InitGrabIK()
 void __cdecl BSRenderState_SetZFunc(int, int);
 
 // @fnv 0x00ba5de0
-// src: XBOX_PDB 0x00ba5de0
+// src: XBOX_RETAIL_PDB 0x00ba5de0
 // pdb: ParticleShader::SetupGeometryRenderStates | ParticleShader.obj | retail, upstream name already matches, high
 // pdb params: apState, abFirstPass
 // pdb locals: ppsProp, pprop
@@ -355,7 +355,7 @@ void __stdcall ParticleShader_SetupGeometryRenderStates(OutBa* apState, int abFi
     BSRenderState_SetZFunc(arr[idx - 1], 0);
 }
 
-struct CallTarget_00ba5320
+struct ParticleShader_UpdateFov_CallTarget
 {
     int ParticleShader_UpdateFov();
 };
@@ -364,78 +364,79 @@ struct SearchObject
     int ParticleShader_SetupPassConstants(unsigned int auiCurrentPass);
 };
 // @fnv 0x00ba5ed0
-// src: XBOX_PDB 0x00ba5ed0
+// src: XBOX_DEBUG_PDB 0x00ba5ed0
 // pdb: ParticleShader::SetupPassConstants | ParticleShader.obj | debug, upstream name already matches, high
 // pdb params: auiCurrentPass
 int SearchObject::ParticleShader_SetupPassConstants(unsigned int auiCurrentPass)
 {
-    unsigned int callResult0 = (unsigned int)((CallTarget_00ba5320*)this)->ParticleShader_UpdateFov();
+    unsigned int callResult0 = (unsigned int)((ParticleShader_UpdateFov_CallTarget*)this)->ParticleShader_UpdateFov();
     return (int)callResult0;
 }
 
-struct S_00c85ef0_Pair
+struct bhkWorldObject_Pair
 {
     int first;
     int second;
-    S_00c85ef0_Pair()
+    bhkWorldObject_Pair()
     {}
 };
-struct S_00c85ef0_Map
+struct bhkWorldObject_Map
 {
-    S_00c85ef0_Pair FindEntry(int key, int def);
+    bhkWorldObject_Pair FindEntry(int key, int def);
 };
-struct S_00c85ef0_Ret
+struct bhkWorldObject_Ret
 {
     __int64 v;
-    S_00c85ef0_Ret(__int64 x) : v(x)
+    bhkWorldObject_Ret(__int64 x) : v(x)
     {}
 };
 // @fnv 0x00c85ef0
-// src: XBOX_PDB 0x00c85ef0
+// src: XBOX_RETAIL_PDB 0x00c85ef0
 // pdb: bhkWorldObject::GetProperty | bhkWorldObject.obj | retail, upstream name already matches, medium
 // pdb note: debug build links it to bhkWorldObject::MarkWrite
 // pdb params: apObj, aiKey
 // pdb locals: hkv, isetVal, pw, blocked
-S_00c85ef0_Ret bhkWorldObject_GetProperty(S_00c85ef0_Map* map, int key)
+bhkWorldObject_Ret bhkWorldObject_GetProperty(bhkWorldObject_Map* map, int key)
 {
     int r = 0;
     if (map)
         r = map->FindEntry(key, 0).first;
-    return S_00c85ef0_Ret(r);
+    return bhkWorldObject_Ret(r);
 }
 
-extern int DAT_01268118;
+extern int g_iActionInstanceCount;
 
-class FUN_00c86720_base
+class DestroyCountedAction_base
 {
   public:
     virtual void unk00();
-    ~FUN_00c86720_base();
+    ~DestroyCountedAction_base();
     int unk04;
 };
 
-class FUN_00c86720 : public FUN_00c86720_base
+class bhkUnaryAction_View : public DestroyCountedAction_base
 {
   public:
-    virtual ~FUN_00c86720();
+    virtual ~bhkUnaryAction_View();
     void unk08();
 };
 
 // @fnv 0x00c86720
+// src: GUESS 0x00c86720 (confidence: low)
 // pdb: bhkUnaryAction::~bhkUnaryAction | bhkUnaryAction.obj | retail, object-file run extension, low
-FUN_00c86720::~FUN_00c86720()
+bhkUnaryAction_View::~bhkUnaryAction_View()
 {
     this->unk08();
-    DAT_01268118--;
+    g_iActionInstanceCount--;
 }
 
-struct FUN_00c867d0_out
+struct bhkUnaryAction_out
 {
     void* unk00;
     void* unk04;
 };
 
-struct FUN_00c867d0_inner
+struct bhkUnaryAction_inner
 {
     int unk00;
     int unk04;
@@ -446,21 +447,21 @@ struct FUN_00c867d0_inner
     void* unk18;
 };
 
-class FUN_00c867d0_cls
+class CopyCinfo_Class
 {
   public:
     void* unk00;
     void* unk04;
-    FUN_00c867d0_inner* unk08;
-    void* bhkAction_CopyCinfo(FUN_00c867d0_out* arInfo);
-    void bhkUnaryAction_CopyCinfo(FUN_00c867d0_out* arInfo);
+    bhkUnaryAction_inner* unk08;
+    void* bhkAction_CopyCinfo(bhkUnaryAction_out* arInfo);
+    void bhkUnaryAction_CopyCinfo(bhkUnaryAction_out* arInfo);
 };
 
 // @fnv 0x00c867d0
-// src: XBOX_PDB 0x00c867d0
+// src: XBOX_RETAIL_PDB 0x00c867d0
 // pdb: bhkUnaryAction::CopyCinfo | bhkUnaryAction.obj | retail, upstream name already matches, high
 // pdb params: arInfo
-void FUN_00c867d0_cls::bhkUnaryAction_CopyCinfo(FUN_00c867d0_out* arInfo)
+void CopyCinfo_Class::bhkUnaryAction_CopyCinfo(bhkUnaryAction_out* arInfo)
 {
     this->bhkAction_CopyCinfo(arInfo);
 
@@ -474,13 +475,13 @@ void FUN_00c867d0_cls::bhkUnaryAction_CopyCinfo(FUN_00c867d0_out* arInfo)
 }
 
 
-struct FUN_00c86800_Link
+struct bhkUnaryAction_Link
 {
     int unk00;
     void* m04;
 };
 
-struct FUN_00c86800_Node
+struct bhkUnaryAction_Node
 {
     int unk00;
     int unk04;
@@ -488,7 +489,7 @@ struct FUN_00c86800_Node
     void* key0C;
 };
 
-struct FUN_00c86800_Target
+struct bhkUnaryAction_Target
 {
     int unk00;
     int unk04;
@@ -496,42 +497,42 @@ struct FUN_00c86800_Target
 };
 
 // GetAt at 0x00a53c30 is the shared NiTMapBase lookup; this clone table uses object-pointer keys.
-struct FUN_00c86800_Table
+struct bhkUnaryAction_Table
 {
     NiTPointerMap<void*, void*>* map;
 };
 
-struct FUN_00c86800_Class : S86870
+struct CopyMembers_Class : S86870
 {
-    void bhkUnaryAction_CopyMembers(int pDest, FUN_00c86800_Table* arCloneData);
-    void bhkSerializable_CopyMembers(int pDest, FUN_00c86800_Table* arCloneData);
+    void bhkUnaryAction_CopyMembers(int pDest, bhkUnaryAction_Table* arCloneData);
+    void bhkSerializable_CopyMembers(int pDest, bhkUnaryAction_Table* arCloneData);
 };
 
 // @fnv 0x00c86800
-// src: XBOX_PDB 0x00c86800
+// src: XBOX_RETAIL_PDB 0x00c86800
 // pdb: bhkUnaryAction::CopyMembers | bhkUnaryAction.obj | retail, upstream name already matches, high
 // pdb params: pDest, arCloneData
 // pdb locals: pba, cinfo, pc
-void FUN_00c86800_Class::bhkUnaryAction_CopyMembers(int pDest, FUN_00c86800_Table* arCloneData)
+void CopyMembers_Class::bhkUnaryAction_CopyMembers(int pDest, bhkUnaryAction_Table* arCloneData)
 {
     char key;
-    FUN_00c86800_Link* link = (FUN_00c86800_Link*)GetLink(&key);
-    FUN_00c86800_Node* node = (FUN_00c86800_Node*)link->m04;
+    bhkUnaryAction_Link* link = (bhkUnaryAction_Link*)GetLink(&key);
+    bhkUnaryAction_Node* node = (bhkUnaryAction_Node*)link->m04;
     void* keyValue = node ? node->key0C : 0;
-    FUN_00c86800_Table* table = arCloneData;
+    bhkUnaryAction_Table* table = arCloneData;
     link->m04 = 0;
     if (keyValue != 0)
     {
         if (table->map->GetAt(keyValue, (void*&)arCloneData))
         {
-            FUN_00c86800_Target* target = (FUN_00c86800_Target*)arCloneData;
+            bhkUnaryAction_Target* target = (bhkUnaryAction_Target*)arCloneData;
             link->m04 = target ? target->m08 : 0;
         }
     }
     bhkSerializable_CopyMembers(pDest, table);
 }
 
-struct FUN_00c868f0_inner
+struct IsEqual_inner
 {
     int unk00;
     int unk04;
@@ -542,33 +543,33 @@ struct FUN_00c868f0_inner
     void* m_18;
 };
 
-class FUN_00c868f0_cls
+class BSAnimNotes
 {
   public:
     int unk00;
     int unk04;
-    FUN_00c868f0_inner* m_08;
-    bool BSAnimNotes_IsEqual(FUN_00c868f0_cls* apObject);
-    unsigned char bhkUnaryAction_IsEqual(FUN_00c868f0_cls* apObject);
+    IsEqual_inner* m_08;
+    bool BSAnimNotes_IsEqual(BSAnimNotes* apObject);
+    unsigned char bhkUnaryAction_IsEqual(BSAnimNotes* apObject);
 };
 
 // @fnv 0x00c868f0
-// src: XBOX_PDB 0x00c868f0
+// src: XBOX_RETAIL_PDB 0x00c868f0
 // pdb: bhkUnaryAction::IsEqual | bhkUnaryAction.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bres, pobj
-unsigned char FUN_00c868f0_cls::bhkUnaryAction_IsEqual(FUN_00c868f0_cls* apObject)
+unsigned char BSAnimNotes::bhkUnaryAction_IsEqual(BSAnimNotes* apObject)
 {
     unsigned char result = this->BSAnimNotes_IsEqual(apObject);
     if (result)
     {
-        FUN_00c868f0_inner* l = 0;
+        IsEqual_inner* l = 0;
         if (this != 0)
         {
             l = this->m_08;
         }
         void* left = l != 0 ? l->m_18 : 0;
-        FUN_00c868f0_inner* r = 0;
+        IsEqual_inner* r = 0;
         if (apObject != 0)
         {
             r = apObject->m_08;
@@ -655,10 +656,10 @@ class Item
     int unk00;
     int unk04;
     int matchingValue;
-    void bhkWorld_Add_00c6b3c0(int);
+    void bhkWorld_Add(int);
 };
 // @fnv 0x00c86ab0
-// src: XBOX_PDB 0x00c86ab0
+// src: XBOX_RETAIL_PDB 0x00c86ab0
 // pdb: bhkUnaryAction::Add | bhkUnaryAction.obj | retail, upstream name already matches, high
 // pdb params: apWorld
 // pdb locals: bres, pa, tempMemContext, pcur
@@ -675,7 +676,7 @@ bool ObjectCandidate::bhkUnaryAction_Add(Item* apWorld)
             {
                 Reset();
                 ProcessEntity(apWorld);
-                apWorld->bhkWorld_Add_00c6b3c0(current);
+                apWorld->bhkWorld_Add(current);
                 result = true;
             }
         }
@@ -739,7 +740,7 @@ struct Wrapper86b80
 };
 
 // @fnv 0x00c86b80
-// src: XBOX_PDB 0x00c86b80
+// src: XBOX_RETAIL_PDB 0x00c86b80
 // pdb: bhkUnaryAction::GetViewerStrings | bhkUnaryAction.obj | retail, string-set bridge, high
 // pdb params: apStrings
 // pdb locals: tempMemContext, pstr
@@ -747,7 +748,7 @@ void Wrapper86b80::bhkUnaryAction_GetViewerStrings(StringArray* apStrings)
 {
     HeapContextGuard guard(0x10);
     bhkAction_GetViewerStrings(apStrings);
-    char* s = _FUN_00a7d330(g_name86b80);
+    char* s = NiGetViewerString_00a7d330(g_name86b80);
     AddString(apStrings, s);
     void* p;
     if (this && m_pObject)
@@ -760,29 +761,30 @@ void Wrapper86b80::bhkUnaryAction_GetViewerStrings(StringArray* apStrings)
     AddString(apStrings, s);
 }
 
-extern int DAT_01268124;
+extern int g_iLiveSerializableCount;
 
-class FUN_00c86cb0_base
+class bhkMouseSpringAction_base
 {
   public:
     virtual void unk00();
-    ~FUN_00c86cb0_base();
+    ~bhkMouseSpringAction_base();
     int unk04;
 };
 
-class FUN_00c86cb0 : public FUN_00c86cb0_base
+class bhkMouseSpringAction_Class : public bhkMouseSpringAction_base
 {
   public:
-    virtual ~FUN_00c86cb0();
+    virtual ~bhkMouseSpringAction_Class();
     void unk08();
 };
 
 // @fnv 0x00c86cb0
+// src: XBOX_RETAIL_PDB 0x00c86cb0
 // pdb: bhkMouseSpringAction::~bhkMouseSpringAction | bhkMouseSpringAction.obj | retail, object-file run extension, high
-FUN_00c86cb0::~FUN_00c86cb0()
+bhkMouseSpringAction_Class::~bhkMouseSpringAction_Class()
 {
     this->unk08();
-    DAT_01268124--;
+    g_iLiveSerializableCount--;
 }
 
 struct InnerData
@@ -800,18 +802,18 @@ struct OutputData
     float x30, y34, z38, w3c;
 };
 void __stdcall bhkUnaryAction_CopyCinfo(OutputData*);
-struct FUN_00c86d20_Class
+struct CopyCinfo_Class_00c86d20
 {
     int unk00, unk04;
     InnerData* inner;
     void __thiscall bhkMouseSpringAction_CopyCinfo(OutputData* arInfo);
 };
 // @fnv 0x00c86d20
-// src: XBOX_PDB 0x00c86d20
+// src: XBOX_RETAIL_PDB 0x00c86d20
 // pdb: bhkMouseSpringAction::CopyCinfo | bhkMouseSpringAction.obj | retail, upstream name already matches, high
 // pdb params: arInfo
 // pdb locals: pa
-void FUN_00c86d20_Class::bhkMouseSpringAction_CopyCinfo(OutputData* arInfo)
+void CopyCinfo_Class_00c86d20::bhkMouseSpringAction_CopyCinfo(OutputData* arInfo)
 {
     bhkUnaryAction_CopyCinfo(arInfo);
     arInfo->x30 = (this && inner) ? inner->x40 : 0.0f;
@@ -839,7 +841,7 @@ void FUN_00c86d20_Class::bhkMouseSpringAction_CopyCinfo(OutputData* arInfo)
     arInfo->z38 = 0.0f;
 }
 
-struct FUN_00c871c0_tls
+struct bhkBoxShape_tls
 {
     unsigned int unk0000;
     unsigned int unk0004;
@@ -1016,13 +1018,13 @@ struct FUN_00c871c0_tls
     unsigned int unk02B0;
     unsigned int m_2b4;
 };
-extern __declspec(thread) FUN_00c871c0_tls g_tls;
+extern __declspec(thread) bhkBoxShape_tls g_tls;
 
-struct FUN_00c871c0_pool
+struct MemoryManager_pool
 {
     void MemoryManager_Deallocate(int);
 };
-extern FUN_00c871c0_pool DAT_011f6238;
+extern MemoryManager_pool g_memoryManager_011f6238_2;
 
 struct TlsFlagGuard
 {
@@ -1038,7 +1040,7 @@ struct TlsFlagGuard
     }
 };
 
-class FUN_00c871c0_cls
+class bhkBoxShape
 {
   public:
     unsigned int unk00;
@@ -1049,11 +1051,11 @@ class FUN_00c871c0_cls
 };
 
 // @fnv 0x00c871c0
-// src: XBOX_PDB 0x00c871c0
+// src: XBOX_RETAIL_PDB 0x00c871c0
 // pdb: bhkBoxShape::KillCinfo | bhkBoxShape.obj | retail, upstream name already matches, high
 // pdb params: abCreated
 // pdb locals: tempMemContext, pi
-void FUN_00c871c0_cls::bhkBoxShape_KillCinfo(bool abCreated)
+void bhkBoxShape::bhkBoxShape_KillCinfo(bool abCreated)
 {
     TlsFlagGuard guard;
     if (abCreated)
@@ -1062,7 +1064,7 @@ void FUN_00c871c0_cls::bhkBoxShape_KillCinfo(bool abCreated)
         if (p != 0)
         {
             unsigned char len = (unsigned char)p[-1];
-            DAT_011f6238.MemoryManager_Deallocate((int)(p - len));
+            g_memoryManager_011f6238_2.MemoryManager_Deallocate((int)(p - len));
         }
         m_0c = 0;
     }
@@ -1103,7 +1105,7 @@ extern const char* g_pcC878C0Name;
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString);
 
-class FUN_00c878c0_cls
+class bhkRefObject_View
 {
   public:
     void AddDebugStrings(BC878C0StringArray* pkArray);
@@ -1111,11 +1113,11 @@ class FUN_00c878c0_cls
 };
 
 // @fnv 0x00c878c0
-// src: XBOX_PDB 0x00c878c0
+// src: XBOX_RETAIL_PDB 0x00c878c0
 // pdb: bhkSerializable::GetViewerStrings | bhkSerializable.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 // pdb locals: tempMemContext
-void FUN_00c878c0_cls::bhkSerializable_GetViewerStrings(BC878C0StringArray* apStrings)
+void bhkRefObject_View::bhkSerializable_GetViewerStrings(BC878C0StringArray* apStrings)
 {
     BC878C0AllocTagScope kScope(0x10);
     AddDebugStrings(apStrings);
@@ -1123,25 +1125,26 @@ void FUN_00c878c0_cls::bhkSerializable_GetViewerStrings(BC878C0StringArray* apSt
     apStrings->Add(pcName);
 }
 
-extern int DAT_01268154;
-struct FUN_00c877b0
+extern int g_ctorCount1_01268154;
+struct bhkSerializable_View
 {
-    virtual ~FUN_00c877b0();
+    virtual ~bhkSerializable_View();
 };
-struct FUN_00c87970 : FUN_00c877b0
+struct bhkAction_Class : bhkSerializable_View
 {
-    virtual ~FUN_00c87970();
+    virtual ~bhkAction_Class();
     void bhkSerializable_Kill();
 };
 // @fnv 0x00c87970
+// src: XBOX_RETAIL_PDB 0x00c87970
 // pdb: bhkAction::~bhkAction | bhkAction.obj | retail, call graph, high
-FUN_00c87970::~FUN_00c87970()
+bhkAction_Class::~bhkAction_Class()
 {
     bhkSerializable_Kill();
-    --DAT_01268154;
+    --g_ctorCount1_01268154;
 }
 
-// FUN_00ead0d0 - walks a singly linked list and returns the first node whose
+// FindAncestorWithCollisionData - walks a singly linked list and returns the first node whose
 // flag field is set (0 if the list ends or the head pointer is null).
 // The original was written as a tail-recursive helper; MSVC's tail-call
 // optimisation turns it into the loop that is actually emitted here.
@@ -1158,7 +1161,7 @@ struct FadeNodeEntry
 };
 
 // @fnv 0x00ead0d0
-// src: XBOX_PDB 0x00ead0d0
+// src: XBOX_DEBUG_PDB 0x00ead0d0
 // pdb: NiCollisionData::FindAncestorWithCollisionData | NiCollisionData.obj | debug, upstream name already matches, high
 // pdb params: pkObj
 // pdb locals: pkParent, pkData
@@ -1200,7 +1203,7 @@ void __cdecl DevCallbackMode(int, int);
 void __cdecl BSRenderState_SetAlphaBlendFunc(int, int, int);
 
 // @fnv 0x00ba5e60
-// src: XBOX_PDB 0x00ba5e60
+// src: XBOX_RETAIL_PDB 0x00ba5e60
 // pdb: ParticleShader::SetupGeometryAlphaBlending | ParticleShader.obj | retail, upstream name already matches, high
 // pdb params: apState
 // pdb locals: ppsProp, pprop
@@ -1250,10 +1253,10 @@ static inline unsigned int C69EE0IsEnabled(NiAVObject* pkObject)
     C69EE0Properties* pkProps = GetExtraDataChecked(pkObject);
     return pkProps ? (pkProps->m_uiValue1 & 2) : 0;
 }
-extern void (*DAT_011afe8c)(NiCollisionObject*, CollisionObjectCountContext*);
+extern void (*g_pfnCountRemovedCollisionObject)(NiCollisionObject*, CollisionObjectCountContext*);
 
 // @fnv 0x00c69ee0
-// src: XBOX_PDB 0x00c69ee0
+// src: XBOX_RETAIL_PDB 0x00c69ee0
 // pdb: bhkWorld::RemoveObjects | bhkWorld.obj | retail, upstream name already matches, high
 // pdb params: apObject, abRecurse, abForce
 // pdb locals: bres, tempAutoEvent, recData
@@ -1267,8 +1270,8 @@ bool bhkWorld_RemoveObjects(NiAVObject* apObject, bool abRecurse, bool abForce)
         kContext.pCurrentObject = 0;
         kContext.bRecurse = abRecurse;
         kContext.uiTraversalFlags = 1;
-        if (DAT_011afe8c)
-            bhkWorld_DoObjectRec(apObject, &kContext, DAT_011afe8c);
+        if (g_pfnCountRemovedCollisionObject)
+            bhkWorld_DoObjectRec(apObject, &kContext, g_pfnCountRemovedCollisionObject);
     }
     return bResult;
 }
@@ -1372,7 +1375,7 @@ struct D3DRenderStateGroup
 {
     void SetRenderState(unsigned int uiState, unsigned int uiValue, bool bSave);
 };
-D3DRenderStateGroup* __cdecl FUN_00e7f5d0();
+D3DRenderStateGroup* __cdecl GetFreeRenderStateGroup();
 
 inline unsigned int NiD3DPass::GetStageCount() const
 {
@@ -1382,7 +1385,7 @@ inline unsigned int NiD3DPass::GetStageCount() const
 inline void NiD3DPass::SetRenderState(unsigned int state, unsigned int value, bool save)
 {
     if (!m_pkRenderStateGroup)
-        m_pkRenderStateGroup = FUN_00e7f5d0();
+        m_pkRenderStateGroup = GetFreeRenderStateGroup();
     m_pkRenderStateGroup->SetRenderState(state, value, save);
 }
 
@@ -1499,7 +1502,7 @@ void BeamPassShader::ParticleShader_PresetStages()
     spRenderPass->SetRenderState(0xe, 0, true);
 }
 
-void* __cdecl FUN_00ec44d0(void*, const void*, unsigned int);
+void* __cdecl _memmove_00ec44d0(void*, const void*, unsigned int);
 
 // The original scratch vector is left uninitialized.
 struct Update
@@ -1702,11 +1705,11 @@ struct Manager
     int unk58;
     void* unk5c;
 };
-extern Geom** DAT_011f91e0;
-extern int DAT_011f91c0;
-extern int DAT_0126f74c;
-extern int DAT_012003ec;
-extern int DAT_011f4288;
+extern Geom** g_pkSh651Pass;
+extern int _fnv_particle_shader_renderer_level_011f91c0;
+extern int g_pCurrentShaderObject_0126f74c;
+extern int g_uiParticleConstantRecordCount;
+extern int g_defaultBound;
 struct Obj
 {
     int unk00;
@@ -1771,13 +1774,13 @@ inline int isSource(Source* p)
     return p->unk1c == 17;
 }
 // @fnv 0x00ba5ee0
-// src: XBOX_PDB 0x00ba5ee0
+// src: XBOX_RETAIL_PDB 0x00ba5ee0
 // pdb: ParticleShader::SetupGeometryConstants | ParticleShader.obj | retail, upstream name already matches, high
 // pdb params: apState
 // pdb locals: pgeometry, worldTransform, apRenderPass, ppsProp, pprop, worldBound, pbufferData, pskin, windPoint, geometryWorldInvert
 void Obj::ParticleShader_SetupGeometryConstants(Arg* apState)
 {
-    Geom* geom = *DAT_011f91e0;
+    Geom* geom = *g_pkSh651Pass;
     unk18->NiDX9Renderer_SetModelTransform(&geom->GetWorldTransform(), 0);
     Source* raw = apState->unk0c;
     Source* source = isSource(raw) ? raw : 0;
@@ -1795,9 +1798,9 @@ void Obj::ParticleShader_SetupGeometryConstants(Arg* apState)
             // These NiTransform operations use only rotation, position, and scale.
             float transformStorage[13];
             Transform& transform = *reinterpret_cast<Transform*>(transformStorage);
-            geom->GetWorldTransform().FUN_004b4880(&transform);
+            geom->GetWorldTransform().Invert_004b4880(&transform);
             NiPoint3 result;
-            NiPoint3* __restrict moved = transform.ComputeValue_00524c40(&result, &point);
+            NiPoint3* __restrict moved = transform.position_00524c40(&result, &point);
             memcpy(&point, moved, sizeof(NiPoint3));
         }
         unkec.x = point.x;
@@ -1827,22 +1830,22 @@ void Obj::ParticleShader_SetupGeometryConstants(Arg* apState)
         unkc0 = source->unk130;
         unkc4 = 1.0f / source->unk134;
         unkc8 = 1.0f / source->unk138;
-        if (!DAT_012003ec)
-            DAT_012003ec = DAT_011f91c0 >= 2 ? 78 : 26;
-        FUN_00ec44d0(unk70, source->unk60, DAT_012003ec * 48);
+        if (!g_uiParticleConstantRecordCount)
+            g_uiParticleConstantRecordCount = _fnv_particle_shader_renderer_level_011f91c0 >= 2 ? 78 : 26;
+        _memmove_00ec44d0(unk70, source->unk60, g_uiParticleConstantRecordCount * 48);
     }
-    void* data = geom->unk20 ? geom->unk20 : &DAT_011f4288;
+    void* data = geom->unk20 ? geom->unk20 : &g_defaultBound;
     int extra = geom->unkb8->unk34;
     int other = geom->unkbc;
     if (unk30)
     {
-        void* resource = ((Manager*)DAT_0126f74c)->unk44;
+        void* resource = ((Manager*)g_pCurrentShaderObject_0126f74c)->unk44;
         if (resource)
             unk30->apply(resource, geom, other, 0, extra, apState, 0, &geom->GetWorldTransform(), data, 0, 1);
     }
     if (unk34)
     {
-        void* resource = ((Manager*)DAT_0126f74c)->unk5c;
+        void* resource = ((Manager*)g_pCurrentShaderObject_0126f74c)->unk5c;
         if (resource)
             unk34->apply(resource, geom, other, 0, extra, apState, 0, &geom->GetWorldTransform(), data, 0, 1);
     }
@@ -1879,7 +1882,7 @@ struct C868_Iface
 
 extern "C" void _ReadWriteBarrier(void);
 
-class FUN_00c868b0_cls
+class SaveBinary_Class
 {
   public:
     int unk00, unk04;
@@ -1889,10 +1892,10 @@ class FUN_00c868b0_cls
 };
 
 // @fnv 0x00c868b0
-// src: XBOX_PDB 0x00c868b0
+// src: XBOX_RETAIL_PDB 0x00c868b0
 // pdb: bhkUnaryAction::SaveBinary | bhkUnaryAction.obj | retail, upstream name already matches, high
 // pdb params: arStream
-void FUN_00c868b0_cls::bhkUnaryAction_SaveBinary(C868_Iface* arStream)
+void SaveBinary_Class::bhkUnaryAction_SaveBinary(C868_Iface* arStream)
 {
     C868_L3* l3;
     if (this != 0 && m_08 != 0)
@@ -1911,12 +1914,12 @@ void FUN_00c868b0_cls::bhkUnaryAction_SaveBinary(C868_Iface* arStream)
     this->SaveSerializeData(arStream);
 }
 
-extern int DAT_01268154;
-extern int DAT_01268118;
-extern int DAT_01268124;
-extern int DAT_0102016c;
-extern int DAT_0102009c;
-extern int DAT_0101ffcc;
+extern int g_ctorCount1_01268154;
+extern int g_iActionInstanceCount;
+extern int g_iLiveSerializableCount;
+extern int bhkAction_vtable;
+extern int bhkEntity_vtable;
+extern int bhkMouseSpringAction_vtable;
 
 
 class TESObjectDoorController
@@ -1937,18 +1940,18 @@ class RefObjC86D : public TESObjectDoorController
     __forceinline RefObjC86D()
     {
         ((bhkRefObject*)this)->Initialize();
-        m_vptr = &DAT_0102016c;
+        m_vptr = &bhkAction_vtable;
         unk0C = 0;
-        DAT_01268154++;
-        m_vptr = &DAT_0102009c;
-        DAT_01268118++;
-        m_vptr = &DAT_0101ffcc;
-        DAT_01268124++;
+        g_ctorCount1_01268154++;
+        m_vptr = &bhkEntity_vtable;
+        g_iActionInstanceCount++;
+        m_vptr = &bhkMouseSpringAction_vtable;
+        g_iLiveSerializableCount++;
     }
 };
 
 // @fnv 0x00c86de0
-// src: EXE 0x00c86de0
+// src: XBOX_RETAIL_PDB 0x00c86de0
 // pdb: bhkMouseSpringAction::CreateObject | bhkMouseSpringAction.obj | retail, upstream name already matches, high
 RefObjC86D* __cdecl bhkMouseSpringAction_CreateObject()
 {
@@ -1958,9 +1961,9 @@ RefObjC86D* __cdecl bhkMouseSpringAction_CreateObject()
 void bhkSerializable_CloneCritLock();
 void bhkSerializable_CloneCritUnlock();
 void* __cdecl Object_DispatchCommandFour(unsigned int bytes);
-extern int DAT_0102016c;
-extern int DAT_0102009c;
-extern int DAT_0101ffcc;
+extern int bhkAction_vtable;
+extern int bhkEntity_vtable;
+extern int bhkMouseSpringAction_vtable;
 
 class AllocatedNode
 {
@@ -1974,33 +1977,33 @@ class AllocatedNode
     {
         return Object_DispatchCommandFour(n);
     }
-    void UpdateState_00c87c30();
+    void Initialize();
 
     AllocatedNode()
     {
-        UpdateState_00c87c30();
-        vtable = &DAT_0102016c;
+        Initialize();
+        vtable = &bhkAction_vtable;
         unk0c = 0;
-        ++DAT_01268154;
-        vtable = &DAT_0102009c;
-        ++DAT_01268118;
-        vtable = &DAT_0101ffcc;
-        ++DAT_01268124;
+        ++g_ctorCount1_01268154;
+        vtable = &bhkEntity_vtable;
+        ++g_iActionInstanceCount;
+        vtable = &bhkMouseSpringAction_vtable;
+        ++g_iLiveSerializableCount;
     }
 };
 
-class FUN_00c87010_cls : public FUN_00c86800_Class
+class bhkMouseSpringAction_View : public CopyMembers_Class
 {
   public:
-    AllocatedNode* bhkMouseSpringAction_CreateClone(FUN_00c86800_Table* arCloneData);
+    AllocatedNode* bhkMouseSpringAction_CreateClone(bhkUnaryAction_Table* arCloneData);
 };
 
 // @fnv 0x00c87010
-// src: XBOX_PDB 0x00c87010
+// src: XBOX_RETAIL_PDB 0x00c87010
 // pdb: bhkMouseSpringAction::CreateClone | bhkMouseSpringAction.obj | retail, upstream name already matches, high
 // pdb params: arCloneData
 // pdb locals: tempMemContext, pobj
-AllocatedNode* FUN_00c87010_cls::bhkMouseSpringAction_CreateClone(FUN_00c86800_Table* arCloneData)
+AllocatedNode* bhkMouseSpringAction_View::bhkMouseSpringAction_CreateClone(bhkUnaryAction_Table* arCloneData)
 {
     ScopedAllocationMode mode;
     bhkSerializable_CloneCritLock();
@@ -2090,7 +2093,7 @@ struct bhkWorldRefS
     hkWorldHolderS* m_pHkObject;
 };
 // @fnv 0x00c86940
-// src: XBOX_PDB 0x00c86940
+// src: XBOX_RETAIL_PDB 0x00c86940
 // pdb: bhkUnaryAction::ProcessEntity | bhkUnaryAction.obj | retail, string-set bridge, high
 // pdb params: apWorld
 // pdb locals: pe, tempMemContext, assertBuf, ostr
@@ -2181,7 +2184,7 @@ class Owner7100
 };
 
 // @fnv 0x00c87100
-// src: XBOX_PDB 0x00c87100
+// src: XBOX_RETAIL_PDB 0x00c87100
 // pdb: bhkMouseSpringAction::CreateCinfo | bhkMouseSpringAction.obj | retail, upstream name already matches, high
 // pdb params: arCreated
 // pdb locals: tempMemContext
@@ -2393,17 +2396,17 @@ struct TlsGuard_t
     }
 };
 
-struct S00c87a70_Obj : ObjectCandidate
+struct bhkAction_View : ObjectCandidate
 {
     bool bhkAction_Add(Item* apWorld);
 };
 
 // @fnv 0x00c87a70
-// src: XBOX_PDB 0x00c87a70
+// src: XBOX_RETAIL_PDB 0x00c87a70
 // pdb: bhkAction::Add | bhkAction.obj | retail, upstream name already matches, high
 // pdb params: apWorld
 // pdb locals: bres, pa, tempMemContext, pcur
-bool S00c87a70_Obj::bhkAction_Add(Item* apWorld)
+bool bhkAction_View::bhkAction_Add(Item* apWorld)
 {
     TlsGuard_t guard;
     int active = this ? activeObject : 0;
@@ -2416,7 +2419,7 @@ bool S00c87a70_Obj::bhkAction_Add(Item* apWorld)
             if (v != apWorld->matchingValue)
             {
                 Reset();
-                apWorld->bhkWorld_Add_00c6b3c0(active);
+                apWorld->bhkWorld_Add(active);
                 result = true;
             }
         }
@@ -2495,7 +2498,7 @@ class EntityOwner_c87b
 };
 
 // @fnv 0x00c87b40
-// src: XBOX_PDB 0x00c87b40
+// src: XBOX_RETAIL_PDB 0x00c87b40
 // pdb: bhkAction::Remove | bhkAction.obj | retail, upstream name already matches, high
 // pdb locals: bres, pbw, tempMemContext
 bool EntityOwner_c87b::bhkAction_Remove()
@@ -2582,10 +2585,10 @@ struct RefSet6b3c0
     void BSSimpleList_NiPointer_ObstacleData_AddHead(const RefPtr6b3c0& item);  // 0xc68b50
 };
 
-extern bool DAT_012677a2;
-extern unsigned int DAT_011afe80;
+extern bool g_bC6B540Processing;
+extern unsigned int g_uiC6B540MaxPerFrame;
 
-class World6b3c0
+class bhkWorld_Worl
 {
   public:
     virtual void v00();
@@ -2667,7 +2670,7 @@ class World6b3c0
     void bhkWorld_AddBatchedPhantoms();                                // 0xc676e0
     void Step2();                                // 0xc6aac0
     void bhkWorld_AddBatchedConstraints();                                // 0xc67850
-    void bhkWorld_Add_00c6b3c0(Entry6b3c0* apObject);
+    void bhkWorld_Add(Entry6b3c0* apObject);
 };
 
 // Defined here (as in the original unit) so the compiler sees Insert never modifies its argument.
@@ -2686,10 +2689,10 @@ void RefSet6b3c0::BSSimpleList_NiPointer_ObstacleData_AddHead(const RefPtr6b3c0&
 }
 
 // @fnv 0x00c6b3c0
-// src: XBOX_PDB 0x00c6b3c0
+// src: XBOX_RETAIL_PDB 0x00c6b3c0
 // pdb: bhkWorld::Add | bhkWorld.obj | retail, call graph, high
 // pdb params: apObj
-void World6b3c0::bhkWorld_Add_00c6b3c0(Entry6b3c0* apObject)
+void bhkWorld_Worl::bhkWorld_Add(Entry6b3c0* apObject)
 {
     TlsFlagGuard guard;
     if (this != 0)
@@ -2701,18 +2704,18 @@ void World6b3c0::bhkWorld_Add_00c6b3c0(Entry6b3c0* apObject)
             {
                 if (pendingCount40 >= 100)
                 {
-                    if (unk30 > 0 && !DAT_012677a2)
+                    if (unk30 > 0 && !g_bC6B540Processing)
                     {
                         if (unk30 >= 3000)
                             unk30 = 3000;
                         unsigned int total = unk30;
-                        unsigned int count = DAT_011afe80;
+                        unsigned int count = g_uiC6B540MaxPerFrame;
                         if (total < count)
                             count = total;
                         unsigned int rest = total - count;
                         Flush(unk2C + rest, count);
                         unk30 = rest;
-                        DAT_012677a2 = true;
+                        g_bC6B540Processing = true;
                     }
                     bhkWorld_AddBatchedPhantoms();
                     Step2();
@@ -2753,11 +2756,11 @@ struct Block86
     int m_00, m_04, m_08, m_0c;
     unsigned long m_aulData[12];
 };
-struct FUN_00c86790_t
+struct LoadBinary_Class
 {
     void bhkUnaryAction_LoadBinary(NiStream86* arStream);
 };
-class FUN_00c86e80_t
+class bhkMouseSpringAction
 {
   public:
     virtual void v00();
@@ -2809,13 +2812,13 @@ class FUN_00c86e80_t
     void bhkMouseSpringAction_LoadBinary(NiStream86* arStream);
 };
 // @fnv 0x00c86e80
-// src: XBOX_PDB 0x00c86e80
+// src: XBOX_RETAIL_PDB 0x00c86e80
 // pdb: bhkMouseSpringAction::LoadBinary | bhkMouseSpringAction.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void FUN_00c86e80_t::bhkMouseSpringAction_LoadBinary(NiStream86* arStream)
+void bhkMouseSpringAction::bhkMouseSpringAction_LoadBinary(NiStream86* arStream)
 {
-    ((FUN_00c86790_t*)this)->bhkUnaryAction_LoadBinary(arStream);
+    ((LoadBinary_Class*)this)->bhkUnaryAction_LoadBinary(arStream);
     if (arStream->m_bSameEndian == 1)
         return;
     int iSize;
@@ -2834,7 +2837,7 @@ void FUN_00c86e80_t::bhkMouseSpringAction_LoadBinary(NiStream86* arStream)
     Swap86(&pkBlock->m_aulData[11]);
 }
 
-struct FUN_00c86f10_arg
+struct bhkMouseSpringAction_arg
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -2960,7 +2963,7 @@ struct FUN_00c86f10_arg
     unsigned char m_1e4;
 };
 
-class FUN_00c86f10_cls
+class SaveBinary_Class_00c86f10
 {
   public:
     virtual void v00();
@@ -3009,16 +3012,16 @@ class FUN_00c86f10_cls
     virtual void v2B();
     virtual void v2C();
     virtual volatile unsigned int* vGet(unsigned char* out);
-    void bhkUnaryAction_SaveBinary(FUN_00c86f10_arg* arStream);
-    void bhkMouseSpringAction_SaveBinary(FUN_00c86f10_arg* arStream);
+    void bhkUnaryAction_SaveBinary(bhkMouseSpringAction_arg* arStream);
+    void bhkMouseSpringAction_SaveBinary(bhkMouseSpringAction_arg* arStream);
 };
 
 // @fnv 0x00c86f10
-// src: XBOX_PDB 0x00c86f10
+// src: XBOX_RETAIL_PDB 0x00c86f10
 // pdb: bhkMouseSpringAction::SaveBinary | bhkMouseSpringAction.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: cinfo
-void FUN_00c86f10_cls::bhkMouseSpringAction_SaveBinary(FUN_00c86f10_arg* arStream)
+void SaveBinary_Class_00c86f10::bhkMouseSpringAction_SaveBinary(bhkMouseSpringAction_arg* arStream)
 {
     unsigned int tmp;
     volatile unsigned int* p = vGet((unsigned char*)&tmp + 3);

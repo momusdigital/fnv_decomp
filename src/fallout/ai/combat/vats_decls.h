@@ -127,8 +127,8 @@ float BSTimer_QGlobalTimeMultiplierTarget();
 
 extern TimeGlobal g_timeGlobal;
 extern PlayerCharacter* g_thePlayer;
-extern VATS DAT_011f2250;
-extern bool DAT_011f21d0;
-extern SettingT_GameSettingCollection_ DAT_011cf374;
+extern VATS actorVats_011f2250;
+extern bool g_bPlayerOneShotUpdatePending;
+extern SettingT_GameSettingCollection_ fVATSPlayerTimeUpdateMult;
 
 #endif

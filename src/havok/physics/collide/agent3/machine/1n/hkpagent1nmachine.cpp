@@ -16,7 +16,7 @@
 // Retain this unit's original intrinsic layout for the matching compiler.
 #if defined(_MSC_VER) && _MSC_VER == 1500 && !defined(_INCLUDED_MM2)
 #define _INCLUDED_MM2
-// Exe 0x00da3510 FUN_00da3510: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00da3510 InvalidateAgentSeparationCaches: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -137,18 +137,18 @@ void __cdecl hkAgent1nMachine_Create(BlockPoolArrayLocalForm* agentTrack)
 
 // hkAgentNmMachine: update the collision filter of one agent entry
 
-struct S_00da40e0_Shape;
-struct S_00da40e0_CollisionInput;
-struct S_00da40e0_ContactMgr;
-struct S_00da40e0_ConstraintOwner;
-struct S_00da40e0_Dispatcher;
+struct ProcessCollisionEntry_Shape;
+struct ProcessCollisionEntry_CollisionInput;
+struct ProcessCollisionEntry_ContactMgr;
+struct ProcessCollisionEntry_ConstraintOwner;
+struct ProcessCollisionEntry_Dispatcher;
 
-struct S_00da40e0_Bool
+struct ProcessCollisionEntry_Bool
 {
     char m_cBooleanValue;
-    S_00da40e0_Bool()
+    ProcessCollisionEntry_Bool()
     {}
-    S_00da40e0_Bool(bool b)
+    ProcessCollisionEntry_Bool(bool b)
     {
         m_cBooleanValue = (char)b;
     }
@@ -158,7 +158,7 @@ struct S_00da40e0_Bool
     }
 };
 
-struct __declspec(align(16)) S_00da40e0_MotionState
+struct __declspec(align(16)) ProcessCollisionEntry_MotionState
 {
     int unk00;
     int unk04;
@@ -206,89 +206,89 @@ struct __declspec(align(16)) S_00da40e0_MotionState
     int unkAC;
 };
 
-struct S_00da40e0_CdBody
+struct ProcessCollisionEntry_CdBody
 {
-    const S_00da40e0_Shape* m_pCollisionShape;
+    const ProcessCollisionEntry_Shape* m_pCollisionShape;
     unsigned int m_uiCollisionShapeKey;
-    const S_00da40e0_MotionState* m_pMotionState;
-    const S_00da40e0_CdBody* m_parent;
+    const ProcessCollisionEntry_MotionState* m_pMotionState;
+    const ProcessCollisionEntry_CdBody* m_parent;
 
-    S_00da40e0_CdBody()
+    ProcessCollisionEntry_CdBody()
     {}
-    S_00da40e0_CdBody(const S_00da40e0_CdBody* parent)
+    ProcessCollisionEntry_CdBody(const ProcessCollisionEntry_CdBody* parent)
     {
         m_parent = parent;
         m_pMotionState = parent->m_pMotionState;
     }
-    void SetCollisionShapeAndKey(const S_00da40e0_Shape* shape, unsigned int key)
+    void SetCollisionShapeAndKey(const ProcessCollisionEntry_Shape* shape, unsigned int key)
     {
         m_pCollisionShape = shape;
         m_uiCollisionShapeKey = key;
     }
 };
 
-struct __declspec(align(16)) S_00da40e0_ShapeBuffer
+struct __declspec(align(16)) ProcessCollisionEntry_ShapeBuffer
 {
     unsigned int m_data[128];
 };
 
-struct S_00da40e0_ShapeContainer
+struct ProcessCollisionEntry_ShapeContainer
 {
-    virtual ~S_00da40e0_ShapeContainer();
+    virtual ~ProcessCollisionEntry_ShapeContainer();
     virtual int GetNumChildShapes() const;
     virtual unsigned int GetFirstKey() const;
     virtual unsigned int GetNextShapeKey(unsigned int oldKey) const;
     virtual unsigned int GetFilterInfoForKey(unsigned int key) const;
-    virtual const S_00da40e0_Shape* GetShapeForKey(unsigned int key, S_00da40e0_ShapeBuffer& buffer) const;
+    virtual const ProcessCollisionEntry_Shape* GetShapeForKey(unsigned int key, ProcessCollisionEntry_ShapeBuffer& buffer) const;
 };
 
-struct S_00da40e0_ShapeCollectionFilter
+struct ProcessCollisionEntry_ShapeCollectionFilter
 {
-    virtual S_00da40e0_Bool IsCollisionEnabled(const S_00da40e0_CollisionInput& input, const S_00da40e0_CdBody& a,
-                                               const S_00da40e0_CdBody& b,
-                                               const S_00da40e0_ShapeContainer& containerShapeA,
-                                               const S_00da40e0_ShapeContainer& containerShapeB, unsigned int keyA,
+    virtual ProcessCollisionEntry_Bool IsCollisionEnabled(const ProcessCollisionEntry_CollisionInput& input, const ProcessCollisionEntry_CdBody& a,
+                                               const ProcessCollisionEntry_CdBody& b,
+                                               const ProcessCollisionEntry_ShapeContainer& containerShapeA,
+                                               const ProcessCollisionEntry_ShapeContainer& containerShapeB, unsigned int keyA,
                                                unsigned int keyB) const = 0;
 };
 
-struct S_00da40e0_CollidableCollidableFilter
+struct ProcessCollisionEntry_CollidableCollidableFilter
 {
     virtual void unk0();
 };
 
-struct S_00da40e0_ShapeKeyPair
+struct ProcessCollisionEntry_ShapeKeyPair
 {
     unsigned int m_uiShapeKeyA;
     unsigned int m_uiShapeKeyB;
 };
 
-struct S_00da40e0_Entry
+struct ProcessCollisionEntry_Entry
 {
     unsigned char m_ucAgentType;
     unsigned char m_ucNnTrackType;
     unsigned char m_usNumContactPoints;
     unsigned char m_iElementCount;
-    S_00da40e0_ShapeKeyPair m_kShapeKeyPair;
+    ProcessCollisionEntry_ShapeKeyPair m_kShapeKeyPair;
 };
 
-struct S_00da40e0_AgentData;
+struct ProcessCollisionEntry_AgentData;
 
-typedef void(__cdecl* S_00da40e0_DestroyFunc)(S_00da40e0_Entry* entry, S_00da40e0_AgentData* agentData,
-                                              S_00da40e0_ContactMgr* mgr, S_00da40e0_ConstraintOwner& constraintOwner,
-                                              S_00da40e0_Dispatcher* dispatcher);
-typedef void(__cdecl* S_00da40e0_UpdateFilterFunc)(S_00da40e0_Entry* entry, S_00da40e0_AgentData* agentData,
-                                                   const S_00da40e0_CdBody& bodyA, const S_00da40e0_CdBody& bodyB,
-                                                   const S_00da40e0_CollisionInput& input, S_00da40e0_ContactMgr* mgr,
-                                                   S_00da40e0_ConstraintOwner& constraintOwner);
+typedef void(__cdecl* ProcessCollisionEntry_DestroyFunc)(ProcessCollisionEntry_Entry* entry, ProcessCollisionEntry_AgentData* agentData,
+                                              ProcessCollisionEntry_ContactMgr* mgr, ProcessCollisionEntry_ConstraintOwner& constraintOwner,
+                                              ProcessCollisionEntry_Dispatcher* dispatcher);
+typedef void(__cdecl* ProcessCollisionEntry_UpdateFilterFunc)(ProcessCollisionEntry_Entry* entry, ProcessCollisionEntry_AgentData* agentData,
+                                                   const ProcessCollisionEntry_CdBody& bodyA, const ProcessCollisionEntry_CdBody& bodyB,
+                                                   const ProcessCollisionEntry_CollisionInput& input, ProcessCollisionEntry_ContactMgr* mgr,
+                                                   ProcessCollisionEntry_ConstraintOwner& constraintOwner);
 
-struct S_00da40e0_Agent3Funcs
+struct ProcessCollisionEntry_Agent3Funcs
 {
-    S_00da40e0_DestroyFunc m_pAgent3DestroyFuncs;
+    ProcessCollisionEntry_DestroyFunc m_pAgent3DestroyFuncs;
     void* unk04;
     void* unk08;
     void* unk0C;
     void* unk10;
-    S_00da40e0_UpdateFilterFunc m_pUpdateFilterFunc;
+    ProcessCollisionEntry_UpdateFilterFunc m_pUpdateFilterFunc;
     void* unk18;
     void* unk1C;
     void* unk20;
@@ -305,7 +305,7 @@ struct S_00da40e0_Agent3Funcs
     void* unk4C;
 };
 
-struct S_00da40e0_Dispatcher
+struct ProcessCollisionEntry_Dispatcher
 {
     int unk0;
     int unk4;
@@ -1760,78 +1760,78 @@ struct S_00da40e0_Dispatcher
     int unk16A8;
     int unk16AC;
     int unk16B0;
-    S_00da40e0_Agent3Funcs m_kAgent3FunctionTable[1];
+    ProcessCollisionEntry_Agent3Funcs m_kAgent3FunctionTable[1];
 };
 
-struct S_00da40e0_FilterHolder;
+struct ProcessCollisionEntry_FilterHolder;
 
-struct S_00da40e0_CollisionInput
+struct ProcessCollisionEntry_CollisionInput
 {
-    S_00da40e0_Dispatcher* m_pCollisionDispatcher;
+    ProcessCollisionEntry_Dispatcher* m_pCollisionDispatcher;
     int unk04;
     int unk08;
-    S_00da40e0_FilterHolder* m_iFilter;
+    ProcessCollisionEntry_FilterHolder* m_iFilter;
 };
 
-struct S_00da40e0_FilterHolder : S_00da40e0_CollidableCollidableFilter
+struct ProcessCollisionEntry_FilterHolder : ProcessCollisionEntry_CollidableCollidableFilter
 {
     int unk04;
     int unk08;
 };
 
-struct S_00da40e0_Filter : S_00da40e0_FilterHolder, S_00da40e0_ShapeCollectionFilter
+struct ProcessCollisionEntry_Filter : ProcessCollisionEntry_FilterHolder, ProcessCollisionEntry_ShapeCollectionFilter
 {
 };
 
-struct S_00da40e0_Input
+struct ProcessCollisionEntry_Input
 {
-    const S_00da40e0_CdBody* m_pBodyA;
-    const S_00da40e0_CdBody* m_pBodyB;
-    const S_00da40e0_ShapeContainer* m_containerA;
-    const S_00da40e0_ShapeContainer* m_containerB;
-    const S_00da40e0_CollisionInput* m_pRayCastInput;
-    S_00da40e0_ContactMgr* m_pContactManager;
-    S_00da40e0_ConstraintOwner* m_pConstraintOwner;
+    const ProcessCollisionEntry_CdBody* m_pBodyA;
+    const ProcessCollisionEntry_CdBody* m_pBodyB;
+    const ProcessCollisionEntry_ShapeContainer* m_containerA;
+    const ProcessCollisionEntry_ShapeContainer* m_containerB;
+    const ProcessCollisionEntry_CollisionInput* m_pRayCastInput;
+    ProcessCollisionEntry_ContactMgr* m_pContactManager;
+    ProcessCollisionEntry_ConstraintOwner* m_pConstraintOwner;
 };
 
-const S_00da40e0_CdBody* __cdecl hkAgentMachine_processTransformedShapes(const S_00da40e0_CdBody* cdBody, S_00da40e0_CdBody* newCdBodies,
-                                              S_00da40e0_MotionState* newMotionStates, int numSlots,
+const ProcessCollisionEntry_CdBody* __cdecl hkAgentMachine_processTransformedShapes(const ProcessCollisionEntry_CdBody* cdBody, ProcessCollisionEntry_CdBody* newCdBodies,
+                                              ProcessCollisionEntry_MotionState* newMotionStates, int numSlots,
                                               unsigned char& cdBodyHasTransformFlag);
 
 // @fnv 0x00da40e0
 // pdb: hkAgentNmMachine_UpdateShapeCollectionFilterVisitor | hkpAgent1nMachine.obj | retail, object-file run extension, low
 // pdb params: vin, entry, agentData
 // pdb locals: shapeKeyPair, assertBuf, ostr, transformForTransformedShapeB, cdBodyForTransformedShapeA, shapeBufferA, transformForTransformedShapeA, childCdBodyB, shapeBufferB, childCdBodyA, cdBodyForTransformedShapeB, dummyCdBodyHasTransformFlag
-S_00da40e0_Entry* __cdecl ProcessCollisionEntry(const S_00da40e0_Input& aInput, S_00da40e0_Entry* entry,
-                                                S_00da40e0_AgentData* agentData)
+ProcessCollisionEntry_Entry* __cdecl ProcessCollisionEntry(const ProcessCollisionEntry_Input& aInput, ProcessCollisionEntry_Entry* entry,
+                                                ProcessCollisionEntry_AgentData* agentData)
 {
-    S_00da40e0_ShapeKeyPair keys = entry->m_kShapeKeyPair;
-    const S_00da40e0_Filter* filter = static_cast<const S_00da40e0_Filter*>(aInput.m_pRayCastInput->m_iFilter);
+    ProcessCollisionEntry_ShapeKeyPair keys = entry->m_kShapeKeyPair;
+    const ProcessCollisionEntry_Filter* filter = static_cast<const ProcessCollisionEntry_Filter*>(aInput.m_pRayCastInput->m_iFilter);
     if (filter->IsCollisionEnabled(*aInput.m_pRayCastInput, *aInput.m_pBodyA, *aInput.m_pBodyB, *aInput.m_containerA,
                                    *aInput.m_containerB, keys.m_uiShapeKeyA, keys.m_uiShapeKeyB))
     {
-        S_00da40e0_UpdateFilterFunc func =
+        ProcessCollisionEntry_UpdateFilterFunc func =
             aInput.m_pRayCastInput->m_pCollisionDispatcher->m_kAgent3FunctionTable[entry->m_ucNnTrackType]
                 .m_pUpdateFilterFunc;
         if (func)
         {
-            S_00da40e0_ShapeBuffer shapeBufferB;
-            S_00da40e0_ShapeBuffer shapeBufferA;
-            const S_00da40e0_Shape* shapeB = aInput.m_containerB->GetShapeForKey(keys.m_uiShapeKeyB, shapeBufferB);
-            const S_00da40e0_Shape* shapeA = aInput.m_containerA->GetShapeForKey(keys.m_uiShapeKeyA, shapeBufferA);
+            ProcessCollisionEntry_ShapeBuffer shapeBufferB;
+            ProcessCollisionEntry_ShapeBuffer shapeBufferA;
+            const ProcessCollisionEntry_Shape* shapeB = aInput.m_containerB->GetShapeForKey(keys.m_uiShapeKeyB, shapeBufferB);
+            const ProcessCollisionEntry_Shape* shapeA = aInput.m_containerA->GetShapeForKey(keys.m_uiShapeKeyA, shapeBufferA);
 
-            S_00da40e0_CdBody bodyB(aInput.m_pBodyB);
+            ProcessCollisionEntry_CdBody bodyB(aInput.m_pBodyB);
             bodyB.SetCollisionShapeAndKey(shapeB, keys.m_uiShapeKeyB);
-            S_00da40e0_CdBody bodyA(aInput.m_pBodyA);
+            ProcessCollisionEntry_CdBody bodyA(aInput.m_pBodyA);
             bodyA.SetCollisionShapeAndKey(shapeA, keys.m_uiShapeKeyA);
 
-            const S_00da40e0_CdBody* pBodyB = &bodyB;
-            const S_00da40e0_CdBody* pBodyA = &bodyA;
+            const ProcessCollisionEntry_CdBody* pBodyB = &bodyB;
+            const ProcessCollisionEntry_CdBody* pBodyA = &bodyA;
 
-            S_00da40e0_CdBody newCdBodiesA[4];
-            S_00da40e0_MotionState newMotionStatesA[4];
-            S_00da40e0_CdBody newCdBodiesB[4];
-            S_00da40e0_MotionState newMotionStatesB[4];
+            ProcessCollisionEntry_CdBody newCdBodiesA[4];
+            ProcessCollisionEntry_MotionState newMotionStatesA[4];
+            ProcessCollisionEntry_CdBody newCdBodiesB[4];
+            ProcessCollisionEntry_MotionState newMotionStatesB[4];
 
             if (entry->m_ucAgentType & 8)
             {
@@ -1852,11 +1852,11 @@ S_00da40e0_Entry* __cdecl ProcessCollisionEntry(const S_00da40e0_Input& aInput, 
                      *aInput.m_pConstraintOwner);
             }
         }
-        return (S_00da40e0_Entry*)((char*)entry + entry->m_iElementCount);
+        return (ProcessCollisionEntry_Entry*)((char*)entry + entry->m_iElementCount);
     }
     else
     {
-        S_00da40e0_Dispatcher* dispatcher = aInput.m_pRayCastInput->m_pCollisionDispatcher;
+        ProcessCollisionEntry_Dispatcher* dispatcher = aInput.m_pRayCastInput->m_pCollisionDispatcher;
         dispatcher->m_kAgent3FunctionTable[entry->m_ucNnTrackType].m_pAgent3DestroyFuncs(
             entry, agentData, aInput.m_pContactManager, *aInput.m_pConstraintOwner, dispatcher);
         return entry;
@@ -1866,17 +1866,17 @@ S_00da40e0_Entry* __cdecl ProcessCollisionEntry(const S_00da40e0_Input& aInput, 
 // hkpAgent1nMachine shape-collection filter visitor (one container side): re-check the filter for
 struct ShapeCollectionFilter1n
 {
-    virtual S_00da40e0_Bool IsCollisionEnabled(const S_00da40e0_CollisionInput& input, const S_00da40e0_CdBody& a,
-                                               const S_00da40e0_CdBody& b,
-                                               const S_00da40e0_ShapeContainer& containerShapeB,
+    virtual ProcessCollisionEntry_Bool IsCollisionEnabled(const ProcessCollisionEntry_CollisionInput& input, const ProcessCollisionEntry_CdBody& a,
+                                               const ProcessCollisionEntry_CdBody& b,
+                                               const ProcessCollisionEntry_ShapeContainer& containerShapeB,
                                                unsigned int keyB) const = 0;
-    virtual S_00da40e0_Bool IsCollisionEnabled(const S_00da40e0_CollisionInput& input, const S_00da40e0_CdBody& a,
-                                               const S_00da40e0_CdBody& b,
-                                               const S_00da40e0_ShapeContainer& containerShapeA,
-                                               const S_00da40e0_ShapeContainer& containerShapeB, unsigned int keyA,
+    virtual ProcessCollisionEntry_Bool IsCollisionEnabled(const ProcessCollisionEntry_CollisionInput& input, const ProcessCollisionEntry_CdBody& a,
+                                               const ProcessCollisionEntry_CdBody& b,
+                                               const ProcessCollisionEntry_ShapeContainer& containerShapeA,
+                                               const ProcessCollisionEntry_ShapeContainer& containerShapeB, unsigned int keyA,
                                                unsigned int keyB) const = 0;
 };
-struct Filter1n : S_00da40e0_FilterHolder, ShapeCollectionFilter1n
+struct Filter1n : ProcessCollisionEntry_FilterHolder, ShapeCollectionFilter1n
 {
 };
 
@@ -1884,30 +1884,30 @@ struct Filter1n : S_00da40e0_FilterHolder, ShapeCollectionFilter1n
 // pdb: hkAgent1nMachine_UpdateShapeCollectionFilterVisitor | hkpAgent1nMachine.obj | retail, object-file run extension, low
 // pdb params: vin, entry, agentData
 // pdb locals: shapeKeyPair, assertBuf, ostr, transformForTransformedShapeB, childCdBodyB, shapeBufferB, cdBodyForTransformedShapeB, dummyCdBodyHasTransformFlag
-S_00da40e0_Entry* __cdecl ProcessEntryPair(const S_00da40e0_Input& in, S_00da40e0_Entry* entry,
-                                           S_00da40e0_AgentData* agentData)
+ProcessCollisionEntry_Entry* __cdecl ProcessEntryPair(const ProcessCollisionEntry_Input& in, ProcessCollisionEntry_Entry* entry,
+                                           ProcessCollisionEntry_AgentData* agentData)
 {
-    S_00da40e0_ShapeKeyPair keys = entry->m_kShapeKeyPair;
+    ProcessCollisionEntry_ShapeKeyPair keys = entry->m_kShapeKeyPair;
     const Filter1n* filter = static_cast<const Filter1n*>(in.m_pRayCastInput->m_iFilter);
     if (filter->IsCollisionEnabled(*in.m_pRayCastInput, *in.m_pBodyA, *in.m_pBodyB, *in.m_containerB,
                                    keys.m_uiShapeKeyB))
     {
-        S_00da40e0_UpdateFilterFunc updateFunc =
+        ProcessCollisionEntry_UpdateFilterFunc updateFunc =
             in.m_pRayCastInput->m_pCollisionDispatcher->m_kAgent3FunctionTable[entry->m_ucNnTrackType]
                 .m_pUpdateFilterFunc;
         if (updateFunc)
         {
-            S_00da40e0_ShapeBuffer shapeBuffer;
-            const S_00da40e0_Shape* childShape = in.m_containerB->GetShapeForKey(keys.m_uiShapeKeyB, shapeBuffer);
-            S_00da40e0_CdBody bodyB(in.m_pBodyB);
+            ProcessCollisionEntry_ShapeBuffer shapeBuffer;
+            const ProcessCollisionEntry_Shape* childShape = in.m_containerB->GetShapeForKey(keys.m_uiShapeKeyB, shapeBuffer);
+            ProcessCollisionEntry_CdBody bodyB(in.m_pBodyB);
             bodyB.SetCollisionShapeAndKey(childShape, keys.m_uiShapeKeyB);
-            const S_00da40e0_CdBody* pBodyA = in.m_pBodyA;
-            const S_00da40e0_CdBody* pBodyB = &bodyB;
+            const ProcessCollisionEntry_CdBody* pBodyA = in.m_pBodyA;
+            const ProcessCollisionEntry_CdBody* pBodyB = &bodyB;
             if (entry->m_ucAgentType & 8)
             {
                 unsigned char changeCounter = 0;
-                S_00da40e0_MotionState motionStates[4];
-                S_00da40e0_CdBody cdBodies[4];
+                ProcessCollisionEntry_MotionState motionStates[4];
+                ProcessCollisionEntry_CdBody cdBodies[4];
                 pBodyB = hkAgentMachine_processTransformedShapes(pBodyB, cdBodies, motionStates, 4, changeCounter);
             }
             unsigned char command = entry->m_ucAgentType & 7;
@@ -1918,14 +1918,14 @@ S_00da40e0_Entry* __cdecl ProcessEntryPair(const S_00da40e0_Input& in, S_00da40e
                 updateFunc(entry, agentData, *pBodyA, *pBodyB, *in.m_pRayCastInput, in.m_pContactManager,
                            *in.m_pConstraintOwner);
         }
-        return (S_00da40e0_Entry*)((char*)entry + entry->m_iElementCount);
+        return (ProcessCollisionEntry_Entry*)((char*)entry + entry->m_iElementCount);
     }
     in.m_pRayCastInput->m_pCollisionDispatcher->m_kAgent3FunctionTable[entry->m_ucNnTrackType].m_pAgent3DestroyFuncs(
         entry, agentData, in.m_pContactManager, *in.m_pConstraintOwner, in.m_pRayCastInput->m_pCollisionDispatcher);
     return entry;
 }
 
-extern const float DAT_01012054;
+extern const float kFloat_m1_01012054;
 
 inline void hkVector4::setZero4()
 {
@@ -1975,8 +1975,8 @@ struct CollisionAgentContext
 
 // Walks the agent sectors, calling each entry's dispatcher function; for types 4, 5, 12 and 13 it first sets m_fFloatValue and zeroes the separating normal.
 // @fnv 0x00da3510
-// src: GUESS 0x00da3510 (confidence: low)
-void hkpAgent1nSector_ProcessEntries_00da3510(AgentSectorPointerArray& agentTrack, CollisionAgentContext& input)
+// src: GUESS 0x00da3510 (confidence: medium)
+void InvalidateAgentSeparationCaches(AgentSectorPointerArray& agentTrack, CollisionAgentContext& input)
 {
     hkpAgent1nSector* sector = agentTrack.m_kSectors.m_data[0];
     FourByteState* entry = sector->getBegin();
@@ -2009,7 +2009,7 @@ void hkpAgent1nSector_ProcessEntries_00da3510(AgentSectorPointerArray& agentTrac
             case 13: {
                 void* agentData = static_cast<ByteStateWithMixedNumericData*>(entry) + 1;
                 ByteStateWithMixedNumericData* pMixedState = static_cast<ByteStateWithMixedNumericData*>(current);
-                pMixedState->m_fFloatValue = DAT_01012054;
+                pMixedState->m_fFloatValue = kFloat_m1_01012054;
                 pMixedState->m_vSeparatingNormal.setZero4();
                 entry = (FourByteState*)((char*)entry + entry->m_iElementCount);
                 InvalidateTimFunc func =
@@ -2180,12 +2180,12 @@ __forceinline BlockPoolHeap& fullHeap()
 
 // Iterates over all agent entries in the block pool, dispatches their destroy functions, then releases the blocks and resets the array.
 // @fnv 0x00da42b0
-// src: XBOX_PDB 0x00da42b0
+// src: XBOX_RETAIL_PDB 0x00da42b0
 // pdb: hkAgent1nMachine_Destroy | hkpAgent1nMachine.obj | retail, upstream name already matches, high
 // pdb params: agentTrack, dispatcher, mgr, constraintOwner
 // pdb locals: assertBuf, ostr
-void hkAgent1nMachine_Destroy(BlockPoolArrayLocalForm* agentTrack, S_00da40e0_Dispatcher* dispatcher, S_00da40e0_ContactMgr* mgr,
-                  S_00da40e0_ConstraintOwner& constraintOwner)
+void hkAgent1nMachine_Destroy(BlockPoolArrayLocalForm* agentTrack, ProcessCollisionEntry_Dispatcher* dispatcher, ProcessCollisionEntry_ContactMgr* mgr,
+                  ProcessCollisionEntry_ConstraintOwner& constraintOwner)
 {
     BlockPoolBlock** sectors = agentTrack->m_data;
     BlockPoolBlock* sector = sectors[0];
@@ -2194,7 +2194,7 @@ void hkAgent1nMachine_Destroy(BlockPoolArrayLocalForm* agentTrack, S_00da40e0_Di
     int index = 0;
     for (;;)
     {
-        S_00da40e0_Entry* entry = (S_00da40e0_Entry*)cursor;
+        ProcessCollisionEntry_Entry* entry = (ProcessCollisionEntry_Entry*)cursor;
         switch (entry->m_ucAgentType)
         {
         case 2:
@@ -2203,7 +2203,7 @@ void hkAgent1nMachine_Destroy(BlockPoolArrayLocalForm* agentTrack, S_00da40e0_Di
         case 10:
         case 11:
         case 14: {
-            S_00da40e0_AgentData* agentData = (S_00da40e0_AgentData*)(cursor + 16);
+            ProcessCollisionEntry_AgentData* agentData = (ProcessCollisionEntry_AgentData*)(cursor + 16);
             cursor += entry->m_iElementCount;
             dispatcher->m_kAgent3FunctionTable[entry->m_ucNnTrackType].m_pAgent3DestroyFuncs(entry, agentData, mgr,
                                                                                              constraintOwner, dispatcher);
@@ -2213,7 +2213,7 @@ void hkAgent1nMachine_Destroy(BlockPoolArrayLocalForm* agentTrack, S_00da40e0_Di
         case 5:
         case 12:
         case 13: {
-            S_00da40e0_AgentData* agentData = (S_00da40e0_AgentData*)(cursor + 32);
+            ProcessCollisionEntry_AgentData* agentData = (ProcessCollisionEntry_AgentData*)(cursor + 32);
             cursor += entry->m_iElementCount;
             dispatcher->m_kAgent3FunctionTable[entry->m_ucNnTrackType].m_pAgent3DestroyFuncs(entry, agentData, mgr,
                                                                                              constraintOwner, dispatcher);
@@ -2292,7 +2292,7 @@ void __cdecl hkMemUtil_memMove(void*, const void*, unsigned int);
 typedef unsigned char*(__cdecl* StreamTransform)(void*, unsigned char*, unsigned char*);
 // Walks records in the BlockPoolArrayLocalForm blocks, copies them into new 512-byte blocks, applies the callback to some record types, and replaces the array contents.
 // @fnv 0x00da44d0
-// src: HAVOK_LIB 0x00da44d0
+// src: XBOX_RETAIL_PDB 0x00da44d0
 // pdb: hkAgent1nMachine_VisitAllAgents | hkpAgent1nMachine.obj | retail, upstream name already matches, high
 // pdb params: agentTrack, vin, visitor
 // pdb locals: extensionBuffer, currentSectorIndex, readEnd, currentSector, spareSector, readData, inExtensionBuffer, readSector, bytesUsedInCurrentSector, vmod, assertBuf, ostr
@@ -2434,12 +2434,12 @@ struct __declspec(align(16)) TOIBody
 
 // Computes dot products from the two bodies' position difference and directions, then returns 0, 1 or 2 from threshold comparisons.
 // @fnv 0x00da37d0
-// src: GUESS 0x00da37d0 (confidence: low)
+// src: GUESS 0x00da37d0 (confidence: medium)
 // pdb: hkAgent1nMachine_WarpTime | hkpAgent1nMachine.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkAgent1nMachine_FindAgent
 // pdb params: agentTrack, oldTime, newTime, input
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) int Hkpagent1nmachine_ComputeValues_00da37d0(const TOIBody* b, const TOIBody* a, float p0, const float* p1, float p2)
+static __declspec(noinline) int CompareContactPointPair_00da37d0(const TOIBody* b, const TOIBody* a, float p0, const float* p1, float p2)
 {
     LocalM128 d = _mm_sub_ps(a->m_pos, b->m_pos);
     LocalM128 m0 = _mm_mul_ps(b->m_dir, d);
@@ -2477,7 +2477,7 @@ volatile int g_toiB;
 volatile float g_toiF;
 volatile int g_toiP;
 volatile int g_toiOut;
-void CallTarget_da37d0()
+void CompareContactPointPair()
 {
-    g_toiOut = Hkpagent1nmachine_ComputeValues_00da37d0((const TOIBody*)g_toiB, (const TOIBody*)g_toiA, g_toiF, (const float*)g_toiP, g_toiF);
+    g_toiOut = CompareContactPointPair_00da37d0((const TOIBody*)g_toiB, (const TOIBody*)g_toiA, g_toiF, (const float*)g_toiP, g_toiF);
 }

@@ -7,12 +7,12 @@
 // CheckFloatsFinite (0x00c7f4e0, 21 bytes)
 //
 // The original is a __thiscall member of a class whose object *is* the float
-// array.  It forwards to a file-static helper FUN_00c7f4a0(out, self, count).
+// array.  It forwards to a file-static helper hkVector4isOk(out, self, count).
 //
 // MSVC 2008 gives an internal-linkage (file-static) helper its own internal
 // "register argument" convention: instead of pushing the arguments on the
 // stack they are passed in registers.  With the helper declared as
-//     static void* FUN_00c7f4a0(void* out, void* self, int count)
+//     static void* hkVector4isOk(void* out, void* self, int count)
 // MSVC 2008 assigns  out->EAX, self->ESI, count->EDX  and the call site
 // becomes exactly
 //     mov eax,[esp+4] / push esi / mov edx,3 / mov esi,ecx / call / pop esi / ret 4
@@ -20,7 +20,7 @@
 // to EAX; the parameter order (out, self, count) is what makes the call site
 // materialise EDX before ESI.
 
-struct Cls_c7f4e0
+struct CheckFloatsFinite_Class
 {
     float unk00[8];
     void CheckFloatsFinite(void* out);
@@ -44,16 +44,16 @@ static __declspec(noinline) void* hkVector4isOk(void* out, void* self, int count
 }
 
 // @fnv 0x00c7f4e0
-void Cls_c7f4e0::CheckFloatsFinite(void* pResult)
+void CheckFloatsFinite_Class::CheckFloatsFinite(void* pResult)
 {
     hkVector4isOk(pResult, this, 3);
 }
 
 #include <xmmintrin.h>
-extern __m128 DAT_01267e30;
+extern __m128 g_vZero_01267e30;
 
 struct SubVecHolder;
-struct FUN_00c7f700_cls
+struct hkVector4
 {
     __m128 m_result;
     void hkVector4_setRotatedDir(void* quat, void* direction);
@@ -75,6 +75,7 @@ extern void __fastcall bhkCharacterProxy_MarkRead(bhkCharacterController* contro
 
 // Subtracts res.m_result from the selected vector and stores the difference in out.
 // @fnv 0x00c6e300
+// src: XBOX_RETAIL_PDB 0x00c6e300
 // pdb: bhkCharacterController::GetPosition | bhkCharacterController.obj | retail, object-file run extension, high
 // pdb params: arPos
 // pdb locals: hkp
@@ -83,10 +84,10 @@ void bhkCharacterController::SubtractVectors(Vec4* arPos)
     HolderNode* holder = *(HolderNode**)((char*)this + 0x594);
     char* base = holder ? holder->m_p08 : 0;
 
-    FUN_00c7f700_cls res;
+    hkVector4 res;
     res.hkVector4_setRotatedDir(base + 0xb0, (char*)this + 0x570);
 
-    __m128* vec = &DAT_01267e30;
+    __m128* vec = &g_vZero_01267e30;
     VecSource* src = reinterpret_cast<VecSource*>(phkObject);
     if (src != 0)
     {
@@ -203,24 +204,24 @@ struct Node
 
 extern float __fastcall GetSettingFloat(bhkCharacterController* controller);
 
-extern float DAT_01011d78;
-extern float DAT_01267bcc;
-extern double DAT_010290b0;
-extern double DAT_0102f070;
+extern float g_fZeroE36120_01011d78;
+extern float GAME_TO_HAVOK_SCALE_01267bcc;
+extern double kDouble_0p25_010290b0;
+extern double kDouble_32;
 
 // Casts rays between transformed points, adjusts both z coordinates by advance, and returns true when a cast fraction is below 1.
 // @fnv 0x00c6fa20
-// src: COMMUNITY 0x00c6fa20
+// src: XBOX_RETAIL_PDB 0x00c6fa20
 // pdb: bhkCharacterController::CheckInsideOfObject | bhkCharacterController.obj | retail, upstream name already matches, high
 // pdb locals: fhghtAdj, posOffset, worldEnd, pp, rcols, worldStart, icols, pcollidable, elayer, etype, ps, iflt, theInput, bhit, theOutput, I
 bool bhkCharacterController::CheckInsideOfObject()
 {
     Node* node = *(Node**)((char*)this + 0x594);
     State* state = node ? node->state : 0;
-    float advance = *(float*)((char*)this + 0x564) * DAT_010290b0;
-    float range = DAT_01267bcc * DAT_0102f070 + GetSettingFloat(this);
+    float advance = *(float*)((char*)this + 0x564) * kDouble_0p25_010290b0;
+    float range = GAME_TO_HAVOK_SCALE_01267bcc * kDouble_32 + GetSettingFloat(this);
     CastVector value;
-    *(__m128*)&value = _mm_setr_ps(DAT_01011d78, range, DAT_01011d78, DAT_01011d78);
+    *(__m128*)&value = _mm_setr_ps(g_fZeroE36120_01011d78, range, g_fZeroE36120_01011d78, g_fZeroE36120_01011d78);
     State* transformState = node ? node->state : 0;
     value.hkVector4_setRotatedDir((char*)transformState + 0xb0, &value);
     CastVector vStart;
@@ -312,17 +313,17 @@ struct __declspec(align(16)) SpawnedMatrix
     __m128 m_row3;
 };
 
-struct __declspec(align(16)) FUN_00c7f640_cls
+struct __declspec(align(16)) SetTransformedPoint_Class
 {
     __m128 m_vResult;
 
-    void setTransformedPos_00c7f640(const SpawnedMatrix* apMatrix, const __m128* apVector);
+    void SetTransformedPoint_00c7f640(const SpawnedMatrix* apMatrix, const __m128* apVector);
 };
 
 // Combines the vector's first three components with matrix rows 0-2, adds row3, and stores the result in m_vResult.
 // @fnv 0x00c7f640
 // src: XBOX_PDB 0x00c7f640
-void FUN_00c7f640_cls::setTransformedPos_00c7f640(const SpawnedMatrix* apMatrix, const __m128* apVector)
+void SetTransformedPoint_Class::SetTransformedPoint_00c7f640(const SpawnedMatrix* apMatrix, const __m128* apVector)
 {
     __m128 vVec = *apVector;
     __m128 vY = _mm_shuffle_ps(vVec, vVec, 0x55);
@@ -336,25 +337,25 @@ void FUN_00c7f640_cls::setTransformedPos_00c7f640(const SpawnedMatrix* apMatrix,
     m_vResult = _mm_add_ps(vT1, vT3);
 }
 
-struct S_00c7f690_V
+struct hkVector4_setTransformedInversePos_V
 {
     __m128 q;
 };
-struct S_00c7f690_M
+struct hkVector4_setTransformedInversePos_M
 {
-    S_00c7f690_V c0, c1, c2, c3;
+    hkVector4_setTransformedInversePos_V c0, c1, c2, c3;
 };
-struct FUN_00c7f690_cls
+struct hkVector4_setTransformedInversePos_Class
 {
-    void hkVector4_setTransformedInversePos(const S_00c7f690_M* m, const S_00c7f690_V* v);
+    void hkVector4_setTransformedInversePos(const hkVector4_setTransformedInversePos_M* m, const hkVector4_setTransformedInversePos_V* v);
 };
 
 // Subtracts m->c3 from v, multiplies the difference by components assembled from m->c0 through m->c2, and stores the result in this.
 // @fnv 0x00c7f690
 // src: XBOX_PDB 0x00c7f690
-void FUN_00c7f690_cls::hkVector4_setTransformedInversePos(const S_00c7f690_M* apMatrix, const S_00c7f690_V* apVector)
+void hkVector4_setTransformedInversePos_Class::hkVector4_setTransformedInversePos(const hkVector4_setTransformedInversePos_M* apMatrix, const hkVector4_setTransformedInversePos_V* apVector)
 {
-    S_00c7f690_V vDelta;
+    hkVector4_setTransformedInversePos_V vDelta;
     vDelta.q = _mm_sub_ps(apVector->q, apMatrix->c3.q);
     __m128 a0 = apMatrix->c0.q, a1 = apMatrix->c1.q, a2 = apMatrix->c2.q;
     __m128 vTmp0 = _mm_unpacklo_ps(a0, a1);
@@ -365,10 +366,10 @@ void FUN_00c7f690_cls::hkVector4_setTransformedInversePos(const S_00c7f690_M* ap
     __m128 x = _mm_shuffle_ps(vDelta.q, vDelta.q, 0x00);
     __m128 y = _mm_shuffle_ps(vDelta.q, vDelta.q, 0x55);
     __m128 z = _mm_shuffle_ps(vDelta.q, vDelta.q, 0xaa);
-    ((S_00c7f690_V*)this)->q = _mm_add_ps(_mm_add_ps(_mm_mul_ps(y, a1), _mm_mul_ps(x, a0)), _mm_mul_ps(a2, z));
+    ((hkVector4_setTransformedInversePos_V*)this)->q = _mm_add_ps(_mm_add_ps(_mm_mul_ps(y, a1), _mm_mul_ps(x, a0)), _mm_mul_ps(a2, z));
 }
 
-namespace fnv_00c7f700 {
+namespace fnv_setRotatedDir {
 struct MatrixRows3x4
 {
     __m128 row0;
@@ -377,7 +378,7 @@ struct MatrixRows3x4
     __m128 row3;
 };
 
-struct FUN_00c7f700_cls
+struct hkVector4
 {
     __m128 m_result;
 
@@ -386,11 +387,11 @@ struct FUN_00c7f700_cls
 
 // Multiplies a 3D vector by the first three rows of a 3x4 matrix and stores the result in m_result.
 // @fnv 0x00c7f700
-// src: XBOX_PDB 0x00c7f700
+// src: XBOX_DEBUG_PDB 0x00c7f700
 // pdb: hkVector4::setRotatedDir | TESWaterListener.obj | debug, upstream name already matches, high
 // pdb params: quat, direction
 // pdb locals: q2minus1, imagCrossDir, qreal, ret, minusHalf, imagDotDir
-void FUN_00c7f700_cls::hkVector4_setRotatedDir(MatrixRows3x4* quat, __m128* direction)
+void hkVector4::hkVector4_setRotatedDir(MatrixRows3x4* quat, __m128* direction)
 {
     __m128 v = *direction;
     __m128 vx = _mm_shuffle_ps(v, v, 0x00);
@@ -402,16 +403,16 @@ void FUN_00c7f700_cls::hkVector4_setRotatedDir(MatrixRows3x4* quat, __m128* dire
     r = _mm_add_ps(r, _mm_mul_ps(vz, quat->row2));
     m_result = r;
 }
-}  // namespace fnv_00c7f700
+}  // namespace fnv_setRotatedDir
 
-struct FUN_00c7f750_shell
+struct hkVector4_setMul3_Class
 {
     void __thiscall hkVector4_setMul3(float* matrix, float* vector);
 };
 // Multiplies a 3D vector by a 3x3 matrix using SSE and stores the resulting vector in the object.
 // @fnv 0x00c7f750
 // src: XBOX_PDB 0x00c7f750
-void __thiscall FUN_00c7f750_shell::hkVector4_setMul3(float* matrix, float* vector)
+void __thiscall hkVector4_setMul3_Class::hkVector4_setMul3(float* matrix, float* vector)
 {
     __m128 v = *(__m128*)vector;
     __m128 y = _mm_mul_ps(_mm_shuffle_ps(v, v, _MM_SHUFFLE(1, 1, 1, 1)), *(__m128*)(matrix + 4));
@@ -473,7 +474,7 @@ struct QueryVector
         q = ref;
         return *this;
     }
-    void setTransformedPos_00c7f640(void* a, const QueryVector* v);
+    void SetTransformedPoint_00c7f640(void* a, const QueryVector* v);
     void hkVector4_setTransformedInversePos(const Mat16* t, const QueryVector* v);
 };
 struct Mat16
@@ -717,7 +718,7 @@ char __cdecl bhkCharacterController_IsShapeConsideredPenetrating(BoundingVolumeN
 typedef char(__cdecl* PredFn)(int v);
 extern PredFn bhkCharacterController_pfGetMaterialStairCallback; // src: XBOX_RETAIL_PDB 0x01267bc8 (old: DAT_01267bc8)
 extern "C" void _ReadWriteBarrier();
-extern float DAT_01011d78;
+extern float g_fZeroE36120_01011d78;
 static __forceinline float scalar(__m128 x)
 {
     float value;
@@ -770,6 +771,7 @@ struct CastWorkspace
 };
 // Checks filters and geometry, may run a ray cast or contact query, and returns the resulting flag.
 // @fnv 0x00c6eb00
+// src: XBOX_RETAIL_PDB 0x00c6eb00
 // pdb: bhkCharacterController::IsStep | bhkCharacterController.obj | retail, upstream name already matches, high
 // pdb params: arPoint
 // pdb locals: bcontactPointTooHigh, bstep, prb, uiclosestFBIdx, pp, psc, rayTo, fstepHeightAdjust, fhitz, contactPos, contactNorm, pcurShape, pc, rayFrom, fheight, frad, bstairMaterialOnly, diffs, ui, vert, ps, points, endPoints, dist1 ...
@@ -860,7 +862,7 @@ char __fastcall bhkCharacterController_IsStep(bhkCharacterController* controller
                     if (i == 1)
                         direction.q.m128_f32[1] = (float)(direction.q.m128_f32[1] * -1.0);
                 }
-                (reinterpret_cast<QueryVector*>((char*)controller + 0x5b0))[i].setTransformedPos_00c7f640(tm, &direction);
+                (reinterpret_cast<QueryVector*>((char*)controller + 0x5b0))[i].SetTransformedPoint_00c7f640(tm, &direction);
                 (reinterpret_cast<QueryVector*>((char*)controller + 0x5b0))[i].q.m128_f32[2] += (*reinterpret_cast<float*>((char*)controller + 0x470));
                 input.vectors[i] = subtractVectors(pos, (reinterpret_cast<QueryVector*>((char*)controller + 0x5b0))[i]);
             }

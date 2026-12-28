@@ -191,7 +191,7 @@ struct BooleanKey : public NiAnimationKey
 };
 
 typedef void(__cdecl* InterpFn)(float, const NiAnimationKey*, const NiAnimationKey*, void*);
-extern InterpFn DAT_011f3d08[];
+extern InterpFn g_apfnBoolInterpTable[];
 
 // Returns the single BooleanKey value for one key or sentinel time; otherwise interpolates between bracketing keys and returns the result.
 // @fnv 0x00a29250
@@ -235,14 +235,14 @@ bool NiBoolKey_GenInterp(float fTime, const NiAnimationKey* pkKeys, unsigned int
 
     bool bResult;
     typedef void(__cdecl * InterpFnType)(float, const NiAnimationKey*, const NiAnimationKey*, void*);
-    InterpFnType pfnInterp = DAT_011f3d08[eType];
+    InterpFnType pfnInterp = g_apfnBoolInterpTable[eType];
     pfnInterp(fNormTime, pkKey0, pkKey1, &bResult);
 
     *puiLastIdx = uiLastIdx;
     return bResult;
 }
 
-namespace sa27320 {
+namespace SaveKeys_Class {
 
 class BinaryStream
 {

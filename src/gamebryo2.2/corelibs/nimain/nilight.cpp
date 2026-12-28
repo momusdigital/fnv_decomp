@@ -37,6 +37,7 @@ inline NiColor::NiColor()
 
 // Loads the dimmer value and ambient, diffuse and specular colors from the stream after the base NiDynamicEffect data.
 // @fnv 0x00a72080
+// src: XBOX_RETAIL_PDB 0x00a72080
 // pdb: NiLight::LoadBinary | NiLight.obj | retail, upstream name already matches, high
 // pdb params: stream
 void NiLight::LoadBinary(NiStream& stream)
@@ -59,22 +60,22 @@ void NiLight::CopyMemberData(NiLight* clone, CloningProcess& process)
     clone->switchState = switchState;
 }
 
-extern const char* const g_011f4a68_arg1;
+extern const char* const g_kDirLightRTTI_arg1;
 
 // @fnv 0x00a72000
 const NiRTTI* NiLight::GetRTTI() const
 {
-    return reinterpret_cast<const NiRTTI*>(&g_011f4a68_arg1);
+    return reinterpret_cast<const NiRTTI*>(&g_kDirLightRTTI_arg1);
 }
 
-extern int DAT_0109ce4c;
+extern int NiLight_vtable;
 void __fastcall DestroyDynamicEffect(NiDynamicEffect*);
 
 // @fnv 0x00a72010
 void NiLight::DestroyMembers()
 {
     typedef void(__thiscall * Fn_t)(NiRenderer*, void*);
-    *(void**)this = (void*)&DAT_0109ce4c;
+    *(void**)this = (void*)&NiLight_vtable;
     NiRenderer* pkRenderer = NiRenderer::ms_pRenderer;
     if (pkRenderer)
         ((Fn_t*)*(void**)pkRenderer)[62](pkRenderer, this);
@@ -82,6 +83,7 @@ void NiLight::DestroyMembers()
 }
 
 // @fnv 0x00a72160
+// src: XBOX_RETAIL_PDB 0x00a72160
 // pdb: NiLight::IsEqual | NiLight.obj | retail, upstream name already matches, high
 // pdb params: pObject
 // pdb locals: pLight
@@ -97,11 +99,12 @@ bool NiLight::IsEqual(NiObject* pObject) const
     return false;
 }
 
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_00a7d330(const char*);
 char* __cdecl NiGetViewerString_00a7d550(const char*, float);
 
 // Appends formatted strings for the dimmer, ambient, diffuse and specular properties to pArray, growing it when full.
 // @fnv 0x00a721e0
+// src: XBOX_RETAIL_PDB 0x00a721e0
 // pdb: NiLight::GetViewerStrings | NiLight.obj | retail, string-set bridge, high
 // pdb params: pStrings
 void NiLight::AppendEffectProperties(StrArr* pStrings)
@@ -110,7 +113,7 @@ void NiLight::AppendEffectProperties(StrArr* pStrings)
 
     NiDynamicEffect::AppendEffectProperties(pStrings);
 
-    pString = _FUN_00a7d330(g_011f4a68_arg1);
+    pString = NiGetViewerString_00a7d330(g_kDirLightRTTI_arg1);
     {
         unsigned int nIndex = pStrings->m_usSize;
         unsigned int nCapacity = pStrings->m_usMaxSize;
@@ -171,10 +174,11 @@ void NiLight::AppendEffectProperties(StrArr* pStrings)
     }
 }
 
-extern int DAT_0109ce4c;
+extern int NiLight_vtable;
 
 // Initializes the base and colors, clears the material pointer, and sets the dimmer and colors to 1.0f.
 // @fnv 0x00a71f60
+// src: XBOX_RETAIL_PDB 0x00a71f60
 // pdb: NiLight::NiLight | NiLight.obj | retail, upstream name already matches, high
 NiLight::NiLight()
 {
@@ -199,6 +203,7 @@ inline unsigned int NiBinaryStream::Write(const void* data, unsigned int size)
     return written;
 }
 // @fnv 0x00a720f0
+// src: XBOX_RETAIL_PDB 0x00a720f0
 // pdb: NiLight::SaveBinary | NiLight.obj | retail, upstream name already matches, high
 // pdb params: stream
 void NiLight::SaveBinary(NiStream& stream)
@@ -211,6 +216,7 @@ void NiLight::SaveBinary(NiStream& stream)
 }
 
 // @fnv 0x00a71f50
+// src: XBOX_DEBUG_PDB 0x00a71f50
 // pdb: NiLight::LinkObject | NiLight.obj | debug, upstream name already matches, high
 // pdb params: stream
 void NiLight::LinkObject(NiStream& stream)
@@ -221,7 +227,7 @@ void NiLight::LinkObject(NiStream& stream)
 void __cdecl NiDynamicEffect_RegisterStreamables();
 
 // @fnv 0x00a90010
-// src: XBOX_PDB 0x00a90010
+// src: XBOX_DEBUG_PDB 0x00a90010
 // pdb: NiLight::RegisterStreamables | NiLight.obj | debug, upstream name already matches, high
 // pdb params: stream
 void __cdecl NiLight_RegisterStreamables()
@@ -231,14 +237,14 @@ void __cdecl NiLight_RegisterStreamables()
 
 void __fastcall DestroyDynamicEffect(NiDynamicEffect*);
 void __cdecl _delete(void*, unsigned int);
-extern int DAT_0109ce4c;
+extern int NiLight_vtable;
 
 // Sets the vtable, calls UnkF8 on the renderer when present, destroys the dynamic effect, and optionally frees memory when flag bit 0 is set.
 // @fnv 0x00a72040
 // pdb: NiLight::`scalar deleting destructor' | NiLight.obj | retail, object-file run extension, low
 void* NiLight::Destroy(unsigned int auiFlags)
 {
-    *(void**)this = &DAT_0109ce4c;
+    *(void**)this = &NiLight_vtable;
     typedef void(__thiscall * Fn_t)(NiRenderer*, void*);
     if (NiRenderer::ms_pRenderer)
         ((Fn_t*)*(void**)NiRenderer::ms_pRenderer)[62](NiRenderer::ms_pRenderer, this);

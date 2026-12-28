@@ -6,8 +6,8 @@
 #include "../../include/NiExtraData.h"
 #include "../../include/Tile.h"
 
-extern float DAT_01094c4c;
-extern const char DAT_01093f80[];
+extern float kFloat_nan;
+extern const char kSpecialTileNamePrefix[];
 extern "C" int __cdecl _stricmp(const char*, const char*);
 extern "C" int __cdecl memcmp(const void*, const void*, size_t);
 extern "C" int __cdecl tolower(int);
@@ -51,11 +51,11 @@ class Tile__BuildStorage
     void SetTileTemplate(Tile__TileTemplate* apTemplate);
 };
 
-extern void FUN_00f1d2eb();
-extern void FUN_00f1e4f0();
+extern void RunExternalRoutine_0();
+extern void RunExternalRoutine_1();
 extern "C" unsigned int __security_cookie;
-extern void* DAT_01094cfc;
-extern const char DAT_010954cc[];
+extern void* Extra_vtable;
+extern const char str_Tileptr[];
 class NiNode;
 class Tile__Extra : public NiExtraData
 {

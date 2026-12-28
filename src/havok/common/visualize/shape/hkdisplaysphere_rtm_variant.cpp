@@ -11,8 +11,8 @@ struct __declspec(align(16)) hkVec4f
 {
     float x, y, z, w;
 };
-extern float DAT_012683b0;
-struct FUN_008cd6a0_Class
+extern float g_kIdentityQuaternion;
+struct set_Class
 {
     hkVector4 m_kColumn0;
     hkVector4 m_kColumn1;
@@ -35,7 +35,7 @@ struct FUN_008cd6a0_Class
 struct __declspec(align(16)) ShapeBase : hkReferencedObject
 {
     int m_ulUserData;
-    FUN_008cd6a0_Class m_kMotionTransform;
+    set_Class m_kMotionTransform;
     int m_type;
 
     ShapeBase()
@@ -45,21 +45,21 @@ struct __declspec(align(16)) ShapeBase : hkReferencedObject
         m_kMotionTransform.setIdentity();
     }
 };
-struct __declspec(align(16)) FUN_00e0af50 : ShapeBase
+struct __declspec(align(16)) hkDisplaySphere : ShapeBase
 {
     hkVec4f m_vec;
     int m_kPointA;
     int m_kPointB;
 
-    FUN_00e0af50(const hkVec4f& v, int a, int b);
+    hkDisplaySphere(const hkVec4f& v, int a, int b);
 };
 void __stdcall nullsub_91(int a, int b);
 
 extern "C" ::__m128 _mm_setr_ps(float, float, float, float);
 extern "C" void _ReadWriteBarrier();
 
-extern double DAT_010ea650;
-extern double DAT_010ea648;
+extern double kDouble_0p525731;
+extern double kDouble_0p850651;
 
 struct SphereBuildAllocator
 {
@@ -160,7 +160,7 @@ struct SphereMeshBuilder
 };
 
 // @fnv 0x00e0b360
-// src: HAVOK_SRC 0x00e0b360
+// src: XBOX_RETAIL_PDB 0x00e0b360
 // pdb: hkDisplaySphere::buildGeometry | hkDisplaySphere.obj | retail, upstream name already matches, high
 __declspec(noinline) void SphereMeshBuilder::hkDisplaySphere_buildGeometry()
 {
@@ -187,8 +187,8 @@ __declspec(noinline) void SphereMeshBuilder::hkDisplaySphere_buildGeometry()
     m_08 = geo;
     _ReadWriteBarrier();
     float v = m_6c;
-    float s = (float)(v * DAT_010ea650);
-    float t = (float)(v * DAT_010ea648);
+    float s = (float)(v * kDouble_0p525731);
+    float t = (float)(v * kDouble_0p850651);
     _ReadWriteBarrier();
     SphereBuildMemory* vertexHolder = hkMemoryRouter_getInstance();
     SphereBuildAllocator* va = vertexHolder->m_10;

@@ -8,6 +8,7 @@
 #include "../../include/NiStream.h"
 
 // @fnv 0x0043cfd0
+// src: XBOX_RETAIL_PDB 0x0043cfd0
 // pdb: BSStream::BSStream | ModelLoader.obj | retail, upstream name already matches, high
 BSStream::BSStream() : m_spNodeReferences(0)
 {

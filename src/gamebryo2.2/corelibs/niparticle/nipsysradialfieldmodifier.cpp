@@ -12,13 +12,13 @@
 // src/gamebryo2.2/corelibs/niparticle/nipsysradialfieldmodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysradialfieldmodifier.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern "C" void* g_012026b0;
+extern "C" void* g_kNiPSysRadialFieldModifierRTTI;
 
 // @fnv 0x00c285c0
 // src: COMMUNITY 0x00c285c0
 void* __cdecl NiPSysRadialFieldModifier_GetRTTI()
 {
-    return &g_012026b0;
+    return &g_kNiPSysRadialFieldModifierRTTI;
 }
 
 // The shared stream declarations keep their storage opaque.
@@ -33,8 +33,8 @@ inline NiBinaryStream& NiStream::Istr()
 }
 
 // @fnv 0x00c27770
-// src: XBOX_PDB 0x00c27770
-void NiPSysRadialFieldModifier::SaveBinary_00c27770(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x00c27770
+void NiPSysRadialFieldModifier::NiObject_SaveBinary(NiStream& kStream)
 {
     NiPSysFieldModifier::SaveBinary(kStream);
     NiBinaryStream* __restrict output = kStream.GetBinaryStream();
@@ -45,8 +45,8 @@ void NiPSysRadialFieldModifier::SaveBinary_00c27770(NiStream& kStream)
 }
 
 // @fnv 0x00c28760
-// src: XBOX_PDB 0x00c28760
-void NiPSysRadialFieldModifier::LoadBinary_00c28760(NiStream& stream)
+// src: XBOX_RETAIL_PDB 0x00c28760
+void NiPSysRadialFieldModifier::NiObject_LoadBinary(NiStream& stream)
 {
     NiPSysFieldModifier::LoadBinary(stream);
     NiBinaryStream* __restrict input = &stream.Istr();
@@ -56,10 +56,11 @@ void NiPSysRadialFieldModifier::LoadBinary_00c28760(NiStream& stream)
             input, &m_fRadialType, 4, &size, 1);
 }
 
-extern int DAT_010c0b5c;
+extern int NiPSysFieldModifier_vtable;
 // The shared modifier base has no constructor declaration. Keep its original
 // initialization call through the existing position-modifier constructor.
 // @fnv 0x00c31ff0
+// src: XBOX_RETAIL_PDB 0x00c31ff0
 // pdb: NiPSysFieldModifier::NiPSysFieldModifier | NiPSysFieldModifier.obj | retail, call graph, high
 // pdb params: pcName, pkFieldObj, fMagnitude, fAttenuation, bUseMaxDistance, fMaxDistance
 NiPSysFieldModifier* __fastcall ConstructFieldModifier(NiPSysFieldModifier* modifier)
@@ -71,22 +72,22 @@ NiPSysFieldModifier* __fastcall ConstructFieldModifier(NiPSysFieldModifier* modi
     modifier->m_bUseMaxDistance = false;
     modifier->m_fMaxDistance = 0.0f;
     modifier->m_fMaxDistanceSqr = 0.0f;
-    *(int*)modifier = (int)&DAT_010c0b5c;
+    *(int*)modifier = (int)&NiPSysFieldModifier_vtable;
     return modifier;
 }
 
-extern "C" char __stdcall FUN_00c32060(void*);
+extern "C" char __stdcall IsEqual(void*);
 
 // @fnv 0x00c285a0
-// src: XBOX_PDB 0x00c285a0
+// src: XBOX_RETAIL_PDB 0x00c285a0
 // pdb: NiPSysRadialFieldModifier::IsEqual | NiPSysRadialFieldModifier.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 unsigned char __stdcall NiPSysRadialFieldModifier_IsEqual(void* pkObject)
 {
-    return FUN_00c32060(pkObject) != 0;
+    return IsEqual(pkObject) != 0;
 }
 
-struct S_00c28a90_Arr
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr
 {
     int unk00;
     int unk04;
@@ -94,8 +95,8 @@ struct S_00c28a90_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char*&);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int);
+    void SetAt_0096ae90(unsigned int, char*&);
 };
 // The shared field header does not declare its viewer-string override yet.
 // This method-only adapter preserves that direct base call without class storage.
@@ -103,25 +104,26 @@ struct FieldModifierViewerStrings
 {
     void GetViewerStrings(NiViewerStringsArray* strings);
 };
-extern const char* DAT_012026b0;
+extern const char* g_kNiPSysRadialFieldModifierRTTI_012026b0;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* s);
 char* __cdecl NiGetViewerString_00a7d550(const char* name, float value);
-__forceinline void S_00c28a90_Add(S_00c28a90_Arr* a, char* s)
+__forceinline void GetViewerStrings_Add(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->FUN_0096ad30(i + a->growBy);
-    a->FUN_0096ae90(i, s);
+        a->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(i + a->growBy);
+    a->SetAt_0096ae90(i, s);
 }
 // @fnv 0x00c28a90
+// src: XBOX_RETAIL_PDB 0x00c28a90
 // pdb: NiPSysRadialFieldModifier::GetViewerStrings | NiPSysRadialFieldModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiPSysRadialFieldModifier::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     reinterpret_cast<FieldModifierViewerStrings*>(this)->GetViewerStrings(pkStrings);
-    S_00c28a90_Arr* pArray = reinterpret_cast<S_00c28a90_Arr*>(pkStrings);
-    S_00c28a90_Add(pArray, NiViewerStrings_NiGetViewerString_Title(DAT_012026b0));
-    S_00c28a90_Add(pArray, NiGetViewerString_00a7d550("RadialType", m_fRadialType));
+    NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr* pArray = reinterpret_cast<NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr*>(pkStrings);
+    GetViewerStrings_Add(pArray, NiViewerStrings_NiGetViewerString_Title(g_kNiPSysRadialFieldModifierRTTI_012026b0));
+    GetViewerStrings_Add(pArray, NiGetViewerString_00a7d550("RadialType", m_fRadialType));
 }
 
 inline NiPoint3::NiPoint3(float fX, float fY, float fZ)
@@ -166,6 +168,7 @@ struct Point3ParameterData
 };
 // Applies a time-scaled field influence to each active particle's position using the delta between the field object and target transforms.
 // @fnv 0x00c28620
+// src: XBOX_RETAIL_PDB 0x00c28620
 // pdb: NiPSysRadialFieldModifier::Update | NiPSysRadialFieldModifier.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkData
 // pdb locals: kRadial, kInvPSys, kPosition, kPSys, kRadialToPSys, fHalfAttenuation, us, pkCurrentParticle, fDeltaT, kParticlePosition, fDistanceSqr, kDirection, kDeltaV
@@ -183,7 +186,7 @@ void NiPSysRadialFieldModifier::Update(float fTime, NiPSysData* data)
         float previousStorage[sizeof(NiTransform) / sizeof(float)];
         NiTransform& kPrev = *reinterpret_cast<NiTransform*>(previousStorage);
         memcpy(&kPrev, &reinterpret_cast<NiAVObject*>(m_pkTarget)->m_kWorld, sizeof(kPrev));
-        kPrev.FUN_004b4880(kInv);
+        kPrev.Invert_004b4880(kInv);
     }
     {
         NiTransform kDelta = reinterpret_cast<const FieldTransformProduct*>(&kInv)->Multiply(kField);

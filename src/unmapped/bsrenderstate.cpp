@@ -1,33 +1,33 @@
 
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern int DAT_011ad8a8[];
-extern void* DAT_011f9508;
-extern int DAT_011ff9d8[];
-extern unsigned int DAT_011ffa7c;
-extern unsigned int DAT_011ffa80;
+extern int g_aiD3DBlendStencilTable[];
+extern void* g_pkRenderer_011f9508;
+extern int g_aiB7DE0PushCounts_011ff9d8[];
+extern unsigned int g_uiSrcBlendStateSlot;
+extern unsigned int g_uiDestBlendStateSlot;
 
-// Adds c to two counters indexed by DAT_011ffa7c and DAT_011ffa80, first invoking a virtual call with 0x13/0x14 and DAT_011ad8a8[a]/[b] when each counter is zero.
+// Adds c to two counters indexed by g_uiSrcBlendStateSlot and g_uiDestBlendStateSlot, first invoking a virtual call with 0x13/0x14 and g_aiD3DBlendStencilTable[a]/[b] when each counter is zero.
 // @fnv 0x00b97ff0
 // src: XBOX_RETAIL_PDB 0x00b97ff0
 // pdb: BSRenderState::SetAlphaBlendFunc | BSRenderState_Xenon.obj | retail, call graph, high
 // pdb params: aeSrcRGB, aeDestRGB, aeLock
 void BSRenderState_SetAlphaBlendFunc(int aeSrcRGB, int aeDestRGB, int aeLock)
 {
-    int iCounterIndex = DAT_011ffa7c;
-    if (DAT_011ff9d8[iCounterIndex] == 0)
+    int iCounterIndex = g_uiSrcBlendStateSlot;
+    if (g_aiB7DE0PushCounts_011ff9d8[iCounterIndex] == 0)
     {
-        ((void(__thiscall*)(void*, int, int, int, int))(*(void***)*(void**)((char*)DAT_011f9508 + 0x8b8))[0x68 / 4])(
-            *(void**)((char*)DAT_011f9508 + 0x8b8), 0x13, DAT_011ad8a8[aeSrcRGB], 0, 0);
+        ((void(__thiscall*)(void*, int, int, int, int))(*(void***)*(void**)((char*)g_pkRenderer_011f9508 + 0x8b8))[0x68 / 4])(
+            *(void**)((char*)g_pkRenderer_011f9508 + 0x8b8), 0x13, g_aiD3DBlendStencilTable[aeSrcRGB], 0, 0);
     }
-    DAT_011ff9d8[iCounterIndex] += aeLock;
-    iCounterIndex = DAT_011ffa80;
-    if (DAT_011ff9d8[iCounterIndex] == 0)
+    g_aiB7DE0PushCounts_011ff9d8[iCounterIndex] += aeLock;
+    iCounterIndex = g_uiDestBlendStateSlot;
+    if (g_aiB7DE0PushCounts_011ff9d8[iCounterIndex] == 0)
     {
-        ((void(__thiscall*)(void*, int, int, int, int))(*(void***)*(void**)((char*)DAT_011f9508 + 0x8b8))[0x68 / 4])(
-            *(void**)((char*)DAT_011f9508 + 0x8b8), 0x14, DAT_011ad8a8[aeDestRGB], 0, 0);
+        ((void(__thiscall*)(void*, int, int, int, int))(*(void***)*(void**)((char*)g_pkRenderer_011f9508 + 0x8b8))[0x68 / 4])(
+            *(void**)((char*)g_pkRenderer_011f9508 + 0x8b8), 0x14, g_aiD3DBlendStencilTable[aeDestRGB], 0, 0);
     }
-    DAT_011ff9d8[iCounterIndex] += aeLock;
+    g_aiB7DE0PushCounts_011ff9d8[iCounterIndex] += aeLock;
 }
 
 struct B98070Renderer
@@ -640,6 +640,7 @@ extern int g_B98070Counts[];
 
 // Adjusts the renderer state 0x34 when the current index's count is zero, then adds count to g_B98070Counts[index].
 // @fnv 0x00b98070
+// src: XBOX_RETAIL_PDB 0x00b98070
 // pdb: BSRenderState::SetStencilEnable | BSRenderState_Xenon.obj | retail, call graph, high
 // pdb params: abEnabled, aeLock
 void __cdecl UpdateRendererStateCount(bool abEnabled, int aeLock)
@@ -650,46 +651,46 @@ void __cdecl UpdateRendererStateCount(bool abEnabled, int aeLock)
     g_B98070Counts[index] += aeLock;
 }
 
-extern int DAT_011ad8a8[];
-extern void* DAT_011f9508;
-extern int DAT_011ff9d8[];
-extern unsigned int DAT_011ffb04;
-extern unsigned int DAT_011ffb08;
-extern unsigned int DAT_011ffb0c;
+extern int g_aiD3DBlendStencilTable[];
+extern void* g_pkRenderer_011f9508;
+extern int g_aiB7DE0PushCounts_011ff9d8[];
+extern unsigned int g_uiStencilFailStateSlot;
+extern unsigned int g_uiStencilZFailStateSlot;
+extern unsigned int g_uiStencilPassStateSlot;
 struct DeviceView
 {
     void** vtable;
 };
-// If the three tracked slots are zero, calls device vtable[26] with opcodes 0x35/0x36/0x37 and values from DAT_011ad8a8, then adds delta to the third slot.
+// If the three tracked slots are zero, calls device vtable[26] with opcodes 0x35/0x36/0x37 and values from g_aiD3DBlendStencilTable, then adds delta to the third slot.
 // @fnv 0x00b980c0
-// src: COMMUNITY 0x00b980c0
+// src: XBOX_RETAIL_PDB 0x00b980c0
 // pdb: BSRenderState::SetStencilAction | BSRenderState_Xenon.obj | retail, upstream name already matches, high
 // pdb params: aeFail, aeZFail, aePass, aeLock
 void __cdecl BSRenderState_SetStencilAction(int aeFail, int aeZFail, int aePass, int aeLock)
 {
-    if (DAT_011ff9d8[DAT_011ffb04] == 0)
+    if (g_aiB7DE0PushCounts_011ff9d8[g_uiStencilFailStateSlot] == 0)
     {
-        void* renderer = *(void* volatile*)&DAT_011f9508;
+        void* renderer = *(void* volatile*)&g_pkRenderer_011f9508;
         DeviceView* device = *(DeviceView**)((char*)renderer + 0x8b8);
         ((void(__thiscall*)(DeviceView*, unsigned int, int, int, int))device->vtable[26])(
-            device, 0x35, DAT_011ad8a8[aeFail + 11], 0, 0);
+            device, 0x35, g_aiD3DBlendStencilTable[aeFail + 11], 0, 0);
     }
-    if (DAT_011ff9d8[DAT_011ffb08] == 0)
+    if (g_aiB7DE0PushCounts_011ff9d8[g_uiStencilZFailStateSlot] == 0)
     {
-        void* renderer = *(void* volatile*)&DAT_011f9508;
+        void* renderer = *(void* volatile*)&g_pkRenderer_011f9508;
         DeviceView* device = *(DeviceView**)((char*)renderer + 0x8b8);
         ((void(__thiscall*)(DeviceView*, unsigned int, int, int, int))device->vtable[26])(
-            device, 0x36, DAT_011ad8a8[aeZFail + 11], 0, 0);
+            device, 0x36, g_aiD3DBlendStencilTable[aeZFail + 11], 0, 0);
     }
-    unsigned int index = DAT_011ffb0c;
-    if (DAT_011ff9d8[index] == 0)
+    unsigned int index = g_uiStencilPassStateSlot;
+    if (g_aiB7DE0PushCounts_011ff9d8[index] == 0)
     {
-        void* renderer = DAT_011f9508;
+        void* renderer = g_pkRenderer_011f9508;
         DeviceView* device = *(DeviceView**)((char*)renderer + 0x8b8);
         ((void(__thiscall*)(DeviceView*, unsigned int, int, int, int))device->vtable[26])(
-            device, 0x37, DAT_011ad8a8[aePass + 11], 0, 0);
+            device, 0x37, g_aiD3DBlendStencilTable[aePass + 11], 0, 0);
     }
-    DAT_011ff9d8[index] += aeLock;
+    g_aiB7DE0PushCounts_011ff9d8[index] += aeLock;
 }
 
 struct RenderState
@@ -1285,37 +1286,37 @@ class GraphicsRenderer
     int unk8B4;
     RenderState* state;
 };
-extern unsigned int DAT_011ffb10;
-extern bool DAT_011ad884;
-extern unsigned int DAT_011ffb14;
-extern unsigned int DAT_011ffb18;
-extern int DAT_011ff9d8[];
+extern unsigned int g_uiStencilFuncStateSlot;
+extern bool m_bHasEndOfFrameEffects_011ad884;
+extern unsigned int g_uiStencilRefStateSlot;
+extern unsigned int g_uiStencilMaskStateSlot;
+extern int g_aiB7DE0PushCounts_011ff9d8[];
 extern GraphicsRenderer* volatile g_pkRenderer;
 // @fnv 0x00b98180
-// src: COMMUNITY 0x00b98180
+// src: XBOX_RETAIL_PDB 0x00b98180
 // pdb: BSRenderState::SetStencilFunc | BSRenderState_Xenon.obj | retail, upstream name already matches, high
 // pdb params: aeFunc, auiRef, auiTestMask, aeLock
 void BSRenderState_SetStencilFunc(int aeFunc, int auiRef, int auiTestMask, int aeLock)
 {
-    if (DAT_011ff9d8[DAT_011ffb10] == 0)
+    if (g_aiB7DE0PushCounts_011ff9d8[g_uiStencilFuncStateSlot] == 0)
     {
         GraphicsRenderer* renderer = g_pkRenderer;
         RenderState* state = renderer->state;
-        state->Send(0x38, *(reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&DAT_011ad884) + 4) + aeFunc), 0, 0);
+        state->Send(0x38, *(reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&m_bHasEndOfFrameEffects_011ad884) + 4) + aeFunc), 0, 0);
     }
-    if (DAT_011ff9d8[DAT_011ffb14] == 0)
+    if (g_aiB7DE0PushCounts_011ff9d8[g_uiStencilRefStateSlot] == 0)
     {
         GraphicsRenderer* renderer = g_pkRenderer;
         RenderState* state = renderer->state;
         state->Send(0x39, auiRef, 0, 0);
     }
-    unsigned int index = DAT_011ffb18;
-    if (DAT_011ff9d8[index] == 0)
+    unsigned int index = g_uiStencilMaskStateSlot;
+    if (g_aiB7DE0PushCounts_011ff9d8[index] == 0)
         g_pkRenderer->state->Send(0x3A, auiTestMask, 0, 0);
-    DAT_011ff9d8[index] += aeLock;
+    g_aiB7DE0PushCounts_011ff9d8[index] += aeLock;
 }
 
-namespace fnv_00b98320 {
+namespace fnv_SetDepthBias {
 struct RenderState
 {
     virtual int v00(int a, int b, int c, int d);
@@ -1908,11 +1909,12 @@ struct Renderer
     int unk8b4;
     RenderState* state;
 };
-extern unsigned int DAT_011ffd3c;
-extern int DAT_011ff9d8[];
+extern unsigned int g_uiFloatAddStateSlot;
+extern int g_aiB7DE0PushCounts_011ff9d8[];
 extern Renderer* g_pkRenderer;
 // Sends opcode 0xc3 with the float's bit pattern when the renderer slot is zero, then adds addend to that slot.
 // @fnv 0x00b98320
+// src: XBOX_DEBUG_PDB 0x00b98320
 // pdb: BSRenderState::SetDepthBias | BSRenderState_Xenon.obj | debug, object-file gap fill, medium
 // pdb params: afDepthBias, aeLock
 void SendFloatAdd(float value, int addend)
@@ -1923,17 +1925,17 @@ void SendFloatAdd(float value, int addend)
         int bits;
     } uBits;
     uBits.f = value;
-    unsigned int index = DAT_011ffd3c;
-    if (DAT_011ff9d8[index] == 0)
+    unsigned int index = g_uiFloatAddStateSlot;
+    if (g_aiB7DE0PushCounts_011ff9d8[index] == 0)
     {
         g_pkRenderer->state->Send(0xc3, uBits.bits, 0, 0);
     }
-    DAT_011ff9d8[index] += addend;
+    g_aiB7DE0PushCounts_011ff9d8[index] += addend;
 }
-}  // namespace fnv_00b98320
+}  // namespace fnv_SetDepthBias
 
-extern int DAT_011ffb1c;
-extern int DAT_011ff9d8[];
+extern int g_uiRenderStateSlotTwelve;
+extern int g_aiB7DE0PushCounts_011ff9d8[];
 
 struct Service
 {
@@ -1973,18 +1975,18 @@ struct Service
 // pdb params: auiWriteMask, aeLock
 void __cdecl BSRenderState_SetStencilWriteMask(void* auiWriteMask, int aeLock)
 {
-    int iSlotIndex = DAT_011ffb1c;
-    if (DAT_011ff9d8[iSlotIndex] == 0)
+    int iSlotIndex = g_uiRenderStateSlotTwelve;
+    if (g_aiB7DE0PushCounts_011ff9d8[iSlotIndex] == 0)
     {
-        Service* pService = *(Service**)((char*)DAT_011f9508 + 0x8b8);
+        Service* pService = *(Service**)((char*)g_pkRenderer_011f9508 + 0x8b8);
         pService->V68(0x3b, auiWriteMask, 0, 0);
     }
-    DAT_011ff9d8[iSlotIndex] += aeLock;
+    g_aiB7DE0PushCounts_011ff9d8[iSlotIndex] += aeLock;
 }
 
-extern int DAT_011ffc90;
-extern void* DAT_011f9508;
-extern int DAT_011ff9d8[];
+extern int g_uiRenderStateSlotFifteen;
+extern void* g_pkRenderer_011f9508;
+extern int g_aiB7DE0PushCounts_011ff9d8[];
 
 struct SpawnedObject
 {
@@ -2018,15 +2020,16 @@ struct SpawnedObject
 };
 
 // @fnv 0x00b98280
+// src: XBOX_RETAIL_PDB 0x00b98280
 // pdb: BSRenderState::SetUserClipPlaneEnables | BSRenderState_Xenon.obj | retail, call graph, high
 // pdb params: abPlane0, abPlane1, abPlane2, abPlane3, abPlane4, abPlane5, aeLock
 void UpdateSpawnedObjectFlags(unsigned char abPlane0, unsigned char abPlane1, unsigned char abPlane2,
                               unsigned char abPlane3, unsigned char abPlane4, unsigned char abPlane5, int aeLock)
 {
-    int iIndex = DAT_011ffc90;
-    if (DAT_011ff9d8[iIndex] == 0)
+    int iIndex = g_uiRenderStateSlotFifteen;
+    if (g_aiB7DE0PushCounts_011ff9d8[iIndex] == 0)
     {
-        SpawnedObject* pObject = *(SpawnedObject**)((char*)DAT_011f9508 + 0x8b8);
+        SpawnedObject* pObject = *(SpawnedObject**)((char*)g_pkRenderer_011f9508 + 0x8b8);
         unsigned int flags = (abPlane0 != 0) ? 1u : 0u;
         flags |= (abPlane1 != 0) ? 2u : 0u;
         flags |= (abPlane2 != 0) ? 4u : 0u;
@@ -2035,5 +2038,5 @@ void UpdateSpawnedObjectFlags(unsigned char abPlane0, unsigned char abPlane1, un
         flags |= (abPlane4 != 0) ? 0x10u : 0u;
         pObject->v26(0x98, (int)flags, 0, 0);
     }
-    DAT_011ff9d8[iIndex] += aeLock;
+    g_aiB7DE0PushCounts_011ff9d8[iIndex] += aeLock;
 }

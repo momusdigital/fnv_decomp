@@ -7,21 +7,21 @@
 // src/fallout_shared/havok/teshavokutilities.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/teshavokutilities.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct __declspec(align(16)) V_0062b8d0
+struct __declspec(align(16)) TESHavokUtilities_AddVelocity_V
 {
     char buf[16];
 
-    V_0062b8d0();
+    TESHavokUtilities_AddVelocity_V();
 };
 
-extern "C" void __cdecl NI2HK(V_0062b8d0* arhkTran, const void* arNiTran);
-extern "C" void __cdecl TESHavokUtilities_AddVelocity_0(void* object, V_0062b8d0* aVelocity, unsigned char abReset);
+extern "C" void __cdecl NI2HK(TESHavokUtilities_AddVelocity_V* arhkTran, const void* arNiTran);
+extern "C" void __cdecl TESHavokUtilities_AddVelocity_0(void* object, TESHavokUtilities_AddVelocity_V* aVelocity, unsigned char abReset);
 
 // @fnv 0x0062b8d0
 // src: XBOX_PDB 0x0062b8d0
 void __cdecl TESHavokUtilities_AddVelocity(void* object, const void* in, unsigned char flag)
 {
-    V_0062b8d0 v;
+    TESHavokUtilities_AddVelocity_V v;
 
     NI2HK(&v, in);
     TESHavokUtilities_AddVelocity_0(object, &v, flag);

@@ -1,22 +1,22 @@
 
 // src/havok/physics/vehicle/transmission/default/hkpvehicledefaulttransmission_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00e43d40: the skeleton of src/havok/physics/vehicle/transmission/default/hkpvehicledefaulttransmission.cpp
-// with declarations corrected to what the original code does (hkpVehicleDefaultTransmission.h: hkpVehicleDefaultTransmission += float FUN_00e43d40(const struct Vehicle* vehicle, const void* input);; hkpVehicleTransmission.h: hkpVehicleTransmission += virtual void T01(); virtual void T02(); virtual void T03(); virtual void T04(); virtual void T05(); virtual voi). Move the function to its real unit once
+// with declarations corrected to what the original code does (hkpVehicleDefaultTransmission.h: hkpVehicleDefaultTransmission += float calcTransmissionRPM(const struct Vehicle* vehicle, const void* input);; hkpVehicleTransmission.h: hkpVehicleTransmission += virtual void T01(); virtual void T02(); virtual void T03(); virtual void T04(); virtual void T05(); virtual voi). Move the function to its real unit once
 // that unit declares it this way.
 
 // src/havok/physics/vehicle/transmission/default/hkpvehicledefaulttransmission.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/transmission/default/hkpvehicledefaulttransmission.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "havok/hkpVehicleDefaultTransmission_decl_hkpvehicledefaulttransmission.h"
-struct FUN_00e43d00_arg1
+struct calcMainTransmittedTorque_arg1
 {
     char pad_00[0xb4];
     float value;
 };
-struct FUN_00e43d00_arg2
+struct hkpVehicleDefaultTransmission_arg2
 {
     char pad_00[0x0f];
     unsigned char flag;
 };
-struct FUN_00e43d00_class
+struct calcMainTransmittedTorque_Class
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -26,21 +26,21 @@ struct FUN_00e43d00_class
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual void v7() = 0;
-    virtual float v8(FUN_00e43d00_arg1*, FUN_00e43d00_arg2*) = 0;
+    virtual float v8(calcMainTransmittedTorque_arg1*, hkpVehicleDefaultTransmission_arg2*) = 0;
 
-    float hkpVehicleDefaultTransmission_calcMainTransmittedTorque(FUN_00e43d00_arg1*, FUN_00e43d00_arg2*);
+    float hkpVehicleDefaultTransmission_calcMainTransmittedTorque(calcMainTransmittedTorque_arg1*, hkpVehicleDefaultTransmission_arg2*);
 };
-struct FUN_00e43c30_arg1
+struct hkpVehicleDefaultTransmission_arg1
 {
     char pad_00[0x10];
 };
-struct FUN_00e43c30_state
+struct hkpVehicleDefaultTransmission_state
 {
     char pad_00[0x0d];
     unsigned char m_reverse;
     signed char m_iGearCapacity;
 };
-struct FUN_00e43c30_class
+struct getCurrentRatio_Class
 {
     char pad_00[0x10];
     float m_fPrimaryRatio;
@@ -48,7 +48,7 @@ struct FUN_00e43c30_class
     float m_fReverseRatio;
     float* m_pfGearRatios;
 
-    float GetGearRatio(FUN_00e43c30_arg1* pUnused, FUN_00e43c30_state* pState);
+    float GetGearRatio(hkpVehicleDefaultTransmission_arg1* pUnused, hkpVehicleDefaultTransmission_state* pState);
 };
 struct E43Arg
 {
@@ -65,7 +65,7 @@ struct StatusResult
 {
     unsigned char value;
 };
-struct FUN_00e43c80_s
+struct hkpVehicleDefaultTransmission_View
 {
     virtual void v0() = 0;
     virtual void v1() = 0;
@@ -80,7 +80,7 @@ struct FUN_00e43c80_s
     int unk2c;
     void ComputeOutput(float deltaTime, E43Arg* vehicle, E43Result* transmissionOut);
 };
-struct FUN_00e43ea0_State
+struct hkpVehicleDefaultTransmission_updateCurrentGear_State
 {
     float unk00;
     int unk04;
@@ -91,7 +91,7 @@ struct FUN_00e43ea0_State
     unsigned char unk0F;
     float unk10;
 };
-struct FUN_00e43ea0_Class
+struct hkpVehicleDefaultTransmission_updateCurrentGear_Class
 {
     int unk00;
     int unk04;
@@ -102,7 +102,7 @@ struct FUN_00e43ea0_Class
     int unk18;
     int unk1C;
     int unk20;
-    void hkpVehicleDefaultTransmission_updateCurrentGear(float a, int b, FUN_00e43ea0_State* st);
+    void hkpVehicleDefaultTransmission_updateCurrentGear(float a, int b, hkpVehicleDefaultTransmission_updateCurrentGear_State* st);
 };
 
 extern "C" const double gModifierZero;
@@ -200,7 +200,7 @@ struct Vehicle
     VehicleWheelInfo* wheels;
 };
 // @fnv 0x00e43d40
-// src: HAVOK_LIB 0x00e43d40
+// src: XBOX_RETAIL_PDB 0x00e43d40
 // pdb: hkpVehicleDefaultTransmission::calcTransmissionRPM | hkpVehicleDefaultTransmission.obj | retail, upstream name already matches, high
 // pdb params: vehicle, transmissionOut
 float hkpVehicleDefaultTransmission::calcTransmissionRPM(const Vehicle* vehicle, const void* transmissionOut)

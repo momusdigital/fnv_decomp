@@ -39,7 +39,7 @@ inline void NiD3DPass::IncRefCount() { ++m_uiRefCount; }
 inline void NiD3DPass::DecRefCount()
 {
     if (--m_uiRefCount == 0)
-        FUN_00e80190();
+        ReturnPassToPool();
 }
 inline NiColorA::NiColorA(float red, float green, float blue, float alpha)
     : r(red), g(green), b(blue), a(alpha) {}
@@ -53,8 +53,8 @@ int* __cdecl BSDistantTreeShader_GetRTTI()
     return &BSDistantTreeShader_ms_RTTI;
 }
 
-extern int DAT_0126f74c;
-struct Unknown_00bb62b0
+extern int g_pCurrentShaderObject_0126f74c;
+struct BSDistantTreeShader_Unknown
 {
     char _0[0x6c];
     int m_6c;
@@ -63,72 +63,72 @@ struct Unknown_00bb62b0
     NiGPUProgram* m_80;
     NiPointer_NiGPUProgram_& BSDistantTreeShader_InitPass(int);
 };
-// Stores m_6c or m_70 into DAT_0126f74c based on a, then replaces the GPU program pointer at offset 0x28 with m_80.
+// Stores m_6c or m_70 into g_pCurrentShaderObject_0126f74c based on a, then replaces the GPU program pointer at offset 0x28 with m_80.
 // @fnv 0x00bb62b0
-// src: XBOX_PDB 0x00bb62b0
+// src: XBOX_DEBUG_PDB 0x00bb62b0
 // pdb: BSDistantTreeShader::InitPass | BSDistantTreeShader.obj | debug, upstream name already matches, high
 // pdb params: auiCurrentPass
-NiPointer_NiGPUProgram_& Unknown_00bb62b0::BSDistantTreeShader_InitPass(int auiCurrentPass)
+NiPointer_NiGPUProgram_& BSDistantTreeShader_Unknown::BSDistantTreeShader_InitPass(int auiCurrentPass)
 {
     switch (auiCurrentPass)
     {
     case 0x236:
-        DAT_0126f74c = m_6c;
+        g_pCurrentShaderObject_0126f74c = m_6c;
         return ((NiPointerDispatch*)((char*)this + 0x28))->Replace(m_80);
     case 0x237:
-        DAT_0126f74c = m_70;
+        g_pCurrentShaderObject_0126f74c = m_70;
         return ((NiPointerDispatch*)((char*)this + 0x28))->Replace(m_80);
     }
 }
 
 void __cdecl BSRenderState_SetWireframeEnable(int, int);
-struct S_00bb6b60_a
+struct BSDistantTreeShader_a
 {
     char _0[0x24];
     unsigned int m_24;
 };
-struct S_00bb6b60_b
+struct BSDistantTreeShader_b
 {
     char _0[0xC];
-    S_00bb6b60_a* m_C;
+    BSDistantTreeShader_a* m_C;
 };
 // @fnv 0x00bb6b60
-// src: XBOX_PDB 0x00bb6b60
+// src: XBOX_DEBUG_PDB 0x00bb6b60
 // pdb: BSDistantTreeShader::PostGeometry | BSDistantTreeShader.obj | debug, upstream name already matches, high
 // pdb params: apState
 // pdb locals: pprop
-void __stdcall BSDistantTreeShader_PostGeometry(S_00bb6b60_b* apState)
+void __stdcall BSDistantTreeShader_PostGeometry(BSDistantTreeShader_b* apState)
 {
-    S_00bb6b60_a* pFlagHolder = apState->m_C;
+    BSDistantTreeShader_a* pFlagHolder = apState->m_C;
     if (pFlagHolder && ((pFlagHolder->m_24 & 0x10000) > 0))
         BSRenderState_SetWireframeEnable(0, 0);
 }
 
 void __cdecl _delete(void*, unsigned int);
-struct Struct00bb6e00
+struct BSDistantTreeShader_Struct
 {
-    void FUN_00bb6300();
+    void BSDistantTreeShader_View();
     void* BSDistantTreeShader_ScalarDtor(unsigned int);
 };
-// Calls FUN_00bb6300, then deletes this with size 0xfc when flags has bit 0 set, and returns this.
+// Calls BSDistantTreeShader_View, then deletes this with size 0xfc when flags has bit 0 set, and returns this.
 // @fnv 0x00bb6e00
 // src: XBOX_RETAIL_PDB 0x00bb6e00
 // pdb: BSDistantTreeShader::`scalar deleting destructor' | BSDistantTreeShader.obj | retail, object-file gap fill, high
-void* Struct00bb6e00::BSDistantTreeShader_ScalarDtor(unsigned int flags)
+void* BSDistantTreeShader_Struct::BSDistantTreeShader_ScalarDtor(unsigned int flags)
 {
-    FUN_00bb6300();
+    BSDistantTreeShader_View();
     if (flags & 1)
         _delete(this, 0xfc);
     return this;
 }
 
-struct FUN_00bb6060_shell : public BSDistantTreeShader
+struct LoadShaders_Class : public BSDistantTreeShader
 {
     void BSDistantTreeShader_LoadShaders();
 };
 
 int _sprintf_s(char*, unsigned int, const char*, ...);
-void __cdecl FUN_00be0c00(const char*, char*);
+void __cdecl MakePath(const char*, char*);
 void* fnv_zlib_memset(void*, int, int);
 struct ShMacro
 {
@@ -173,10 +173,10 @@ struct ShPtr
 };
 
 // @fnv 0x00bb6060
-// src: COMMUNITY 0x00bb6060
+// src: XBOX_RETAIL_PDB 0x00bb6060
 // pdb: BSDistantTreeShader::LoadShaders | BSDistantTreeShader.obj | retail, string-set bridge, high
 // pdb locals: ptempFName, vertexShaderParamsTex, pcacheFName, pixelShaderParamsTexSilhouette, pixelShaderParamsTex
-void FUN_00bb6060_shell::BSDistantTreeShader_LoadShaders()
+void LoadShaders_Class::BSDistantTreeShader_LoadShaders()
 {
     char tempName[260];
     ShaderSourceInfo vertexShaderParams;
@@ -203,15 +203,15 @@ void FUN_00bb6060_shell::BSDistantTreeShader_LoadShaders()
     fnv_zlib_memset(&pixelShaderParamsSilhouette.macros[2].Definition, 0, 0x34);
 
     char* pThis = (char*)this;
-    FUN_00be0c00(vertexShaderParams.pFile, cacheName);
+    MakePath(vertexShaderParams.pFile, cacheName);
     _sprintf_s(tempName, 260, "DISTTREE.vso");
     *(ShPtr*)(pThis + 0x74) =
         (ShRefObj*)CompileVertexShader(cacheName, (const _D3DXMACRO*)vertexShaderParams.macros, "vs_1_1", tempName);
-    FUN_00be0c00(pixelShaderParams.pFile, cacheName);
+    MakePath(pixelShaderParams.pFile, cacheName);
     _sprintf_s(tempName, 260, "DISTTREE.pso");
     *(ShPtr*)(pThis + 0x78) =
         (ShRefObj*)CompilePixelShader(cacheName, (const _D3DXMACRO*)pixelShaderParams.macros, "ps_2_a", tempName);
-    FUN_00be0c00(pixelShaderParamsSilhouette.pFile, cacheName);
+    MakePath(pixelShaderParamsSilhouette.pFile, cacheName);
     _sprintf_s(tempName, 260, "DISTTREESil.pso");
     *(ShPtr*)(pThis + 0x7c) = (ShRefObj*)CompilePixelShader(
         cacheName, (const _D3DXMACRO*)pixelShaderParamsSilhouette.macros, "ps_2_a", tempName);
@@ -222,7 +222,7 @@ inline void FreeTreeMemory(void* ptr)
 {
     g_memoryManager.Deallocate(ptr);
 }
-struct FUN_00bb6300 : BSShader
+struct BSDistantTreeShader_View : BSShader
 {
     NiPointer<NiD3DPass> passes[2];
     NiPointer<ShRefObj> vertex[1];
@@ -231,13 +231,14 @@ struct FUN_00bb6300 : BSShader
     NiColorA fog[2];
     unsigned int count;
     void* instances;
-    virtual ~FUN_00bb6300();
+    virtual ~BSDistantTreeShader_View();
 };
 // Releases the shader's pass, vertex, pixel and declaration references, frees the instances buffer, and clears the declaration pointer.
 // @fnv 0x00bb6300
+// src: XBOX_DEBUG_PDB 0x00bb6300
 // pdb: BSDistantTreeShader::~BSDistantTreeShader | BSDistantTreeShader.obj | debug, call graph, medium
 // pdb locals: ui
-FUN_00bb6300::~FUN_00bb6300()
+BSDistantTreeShader_View::~BSDistantTreeShader_View()
 {
     for (unsigned int i = 0; i < 2; ++i)
         passes[i] = 0;
@@ -251,7 +252,7 @@ FUN_00bb6300::~FUN_00bb6300()
 
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);
 
-extern unsigned int DAT_012007b8;
+extern unsigned int g_uiDistantTreeInstanceCount;
 extern "C" int fnv_particle_shader_renderer_level;
 
 struct BB6B90Particle
@@ -352,9 +353,9 @@ struct BB6B90ParticleShader
 
     static unsigned int GetMaxParticles()
     {
-        if (!DAT_012007b8)
-            DAT_012007b8 = fnv_particle_shader_renderer_level >= 2 ? 114 : 40;
-        return DAT_012007b8;
+        if (!g_uiDistantTreeInstanceCount)
+            g_uiDistantTreeInstanceCount = fnv_particle_shader_renderer_level >= 2 ? 114 : 40;
+        return g_uiDistantTreeInstanceCount;
     }
 
     void CopyParticlesFromSource(BB6B90ParticleSource* source);
@@ -396,9 +397,9 @@ struct DistantTreeInstance
     int unk1C;
     static unsigned int GetMaxCount()
     {
-        if (!DAT_012007b8)
-            DAT_012007b8 = fnv_particle_shader_renderer_level >= 2 ? 114 : 40;
-        return DAT_012007b8;
+        if (!g_uiDistantTreeInstanceCount)
+            g_uiDistantTreeInstanceCount = fnv_particle_shader_renderer_level >= 2 ? 114 : 40;
+        return g_uiDistantTreeInstanceCount;
     }
     static void* operator new[](unsigned int size)
     {
@@ -426,7 +427,7 @@ struct DistantTreeFogColors
 };
 
 
-struct FUN_00bb6c30 : public BSShader
+struct BSDistantTreeShader_Class : public BSShader
 {
     NiPointer<NiD3DPass> spRenderPass[2];
     NiPointer<NiD3DVertexShader> m_spTreeVertexShader[1];
@@ -441,23 +442,24 @@ struct FUN_00bb6c30 : public BSShader
     NiColorA m_kColor4;
     NiColorA m_kColor5;
 
-    FUN_00bb6c30(NiD3DVertexDeclaration* apDecl);
-    virtual ~FUN_00bb6c30();
+    BSDistantTreeShader_Class(NiD3DVertexDeclaration* apDecl);
+    virtual ~BSDistantTreeShader_Class();
     virtual BSShader* CreateShader();
 };
 
 // Initializes the shader: stores the declaration, sets a value to 25, and allocates the instance array sized by GetMaxCount().
 // @fnv 0x00bb6c30
+// src: XBOX_RETAIL_PDB 0x00bb6c30
 // pdb: BSDistantTreeShader::BSDistantTreeShader | BSDistantTreeShader.obj | retail, call graph, high
 // pdb params: apDecl
-FUN_00bb6c30::FUN_00bb6c30(NiD3DVertexDeclaration* apDecl)
+BSDistantTreeShader_Class::BSDistantTreeShader_Class(NiD3DVertexDeclaration* apDecl)
 {
     iShaderType = 25;
     m_spVertexDeclaration = apDecl;
     m_pInstances = new DistantTreeInstance[DistantTreeInstance::GetMaxCount()];
 }
 
-namespace fnv_00bb6e30 {
+namespace fnv_CreateShader {
 struct TreeVertexDecl
 {
     virtual void Slot0();
@@ -510,8 +512,9 @@ struct TreeVertexDecl
 
 TreeVertexDecl* NiDX9ShaderDeclaration_Create(void*, int, bool);
 void* Object_DispatchCommandFour(unsigned int);
-struct FUN_00bb6c30
+struct BSDistantTreeShader_Class
 {
+    static void operator delete(void* memory, unsigned int size);
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -650,22 +653,23 @@ struct FUN_00bb6c30
     {
         return Object_DispatchCommandFour(bytes);
     }
-    FUN_00bb6c30(TreeVertexDecl*);
+    BSDistantTreeShader_Class(TreeVertexDecl*);
     void BSDistantTreeShader_LoadShaders();
     void BSDistantTreeShader_LoadStagesAndPasses();
 };
 // @fnv 0x00bb6e30
+// src: XBOX_RETAIL_PDB 0x00bb6e30
 // pdb: BSDistantTreeShader::CreateShader | BSDistantTreeShader.obj | retail, call graph, high
 // pdb locals: pdecl, eInput, pshader
-FUN_00bb6c30* CreateTreeShader()
+BSDistantTreeShader_Class* CreateTreeShader()
 {
-    TreeVertexDecl* declaration = NiDX9ShaderDeclaration_Create(DAT_011f9508, 4, true);
+    TreeVertexDecl* declaration = NiDX9ShaderDeclaration_Create(g_pkRenderer_011f9508, 4, true);
     declaration->SetElement(0, 0, 0, 2, 0);
     declaration->SetElement(1, 1, 5, 1, 0);
     declaration->SetElement(2, 2, 3, 2, 0);
     declaration->SetConstant(0, 3, 3, 0x80000000u, 0, 5, 1, 0);
     declaration->Finalize();
-    FUN_00bb6c30* shader = new FUN_00bb6c30(declaration);
+    BSDistantTreeShader_Class* shader = new BSDistantTreeShader_Class(declaration);
     shader->Initialize();
     shader->BSDistantTreeShader_LoadShaders();
     shader->BSDistantTreeShader_LoadStagesAndPasses();
@@ -673,7 +677,7 @@ FUN_00bb6c30* CreateTreeShader()
     shader->SetDecl(declaration);
     return shader;
 }
-}  // namespace fnv_00bb6e30
+}  // namespace fnv_CreateShader
 
 struct ZVec
 {
@@ -1084,9 +1088,9 @@ struct ZSky
 ZFog* __cdecl BSShaderManager_GetFogProperty(int);
 ZRenderer* __cdecl BSShaderManager_GetAccumulator();
 ZSky* __cdecl BSShaderManager_GetCurrentAccumulator();
-extern unsigned char DAT_011f91c4;
-extern unsigned int DAT_011f91b8;
-extern NiColorA DAT_011a9bd0;
+extern unsigned char g_ucCurrentSceneGraphIndex;
+extern unsigned int g_uiShaderRenderMode;
+extern NiColorA g_kDefaultColor_011a9bd0;
 struct ZTree
 {
     int unk00;
@@ -1127,7 +1131,7 @@ struct ZTree
     NiColorA unkAC, unkBC, unkCC;
     void BSDistantTreeShader_SetupPassConstants(int);
 };
-// Sets the tree's fog and ambient/directional light colors from the current fog, sky, or scene light, depending on DAT_011f91b8.
+// Sets the tree's fog and ambient/directional light colors from the current fog, sky, or scene light, depending on g_uiShaderRenderMode.
 // @fnv 0x00bb6700
 // src: XBOX_RETAIL_PDB 0x00bb6700
 // pdb: BSDistantTreeShader::SetupPassConstants | BSDistantTreeShader.obj | retail, object-file run extension, high
@@ -1135,7 +1139,7 @@ struct ZTree
 // pdb locals: pbsfog, kfogcolor, knear, fpower, kfar, plight, kptup, ksundir, pdirlight, kcolor
 void ZTree::BSDistantTreeShader_SetupPassConstants(int auiCurrentPass)
 {
-    ZFog* fog = BSShaderManager_GetFogProperty(DAT_011f91c4);
+    ZFog* fog = BSShaderManager_GetFogProperty(g_ucCurrentSceneGraphIndex);
     if (fog)
     {
         float fFogStart = fog->unk2C;
@@ -1145,7 +1149,7 @@ void ZTree::BSDistantTreeShader_SetupPassConstants(int auiCurrentPass)
         if (fFogEnd == 0.0f && fFogStart == 0.0f)
         {
             unk84 = NiColorA(500000.0f, 0.0f, power, 0.0f);
-            unk94 = DAT_011a9bd0;
+            unk94 = g_kDefaultColor_011a9bd0;
         }
         else
         {
@@ -1153,11 +1157,11 @@ void ZTree::BSDistantTreeShader_SetupPassConstants(int auiCurrentPass)
             unk94 = NiColorA(fogColor.x, fogColor.y, fogColor.z, 1.0f);
         }
     }
-    if (DAT_011f91b8 == 15)
+    if (g_uiShaderRenderMode == 15)
     {
         unkAC = BSShaderManager_GetCurrentAccumulator()->unk154;
-        unkCC = DAT_011a9bd0;
-        unkBC = DAT_011a9bd0;
+        unkCC = g_kDefaultColor_011a9bd0;
+        unkBC = g_kDefaultColor_011a9bd0;
         return;
     }
     ZLight* light = BSShaderManager_GetAccumulator()->unk194->unkE0->unkF8;
@@ -1173,8 +1177,8 @@ void ZTree::BSDistantTreeShader_SetupPassConstants(int auiCurrentPass)
     }
 }
 
-extern unsigned int DAT_012007b8;
-extern char DAT_01011584;
+extern unsigned int g_uiDistantTreeInstanceCount;
+extern char g_emptyTopicInfoPrompt_01011584;
 
 
 static void AssignRef(NiD3DShaderConstantMap*& slot, NiD3DShaderConstantMap* nobj)
@@ -1224,12 +1228,12 @@ void This::BSDistantTreeShader_CreateConstantMaps()
         NiD3DShaderConstantMap* nobj = new NiD3DShaderConstantMap(this->m_18, 0u);
         AssignRef(this->m_34, nobj);
         this->m_34->SetConstant("WorldViewProjTranspose", 0x20000009, 0, 0, 4, 0, 0, 0, 0, 0);
-        this->m_34->SetConstant("fog", 0x10000009, 0, 4, 2, &DAT_01011584, 0x20, 4, &this->m_84, 0);
-        this->m_34->SetConstant("instances", 0x10000009, 0, 9, DAT_012007b8 + DAT_012007b8, &DAT_01011584,
-                             DAT_012007b8 << 5, 4, this->m_a8, 0);
-        this->m_34->SetConstant("Diffuse Light direction", 0x10000007, 0, 6, 1, &DAT_01011584, 0x10, 4, &this->m_bc, 0);
-        this->m_34->SetConstant("Diffuse Light color", 0x10000007, 0, 7, 1, &DAT_01011584, 0x10, 4, &this->m_cc, 0);
-        this->m_34->SetConstant("ambient color", 0x10000007, 0, 8, 1, &DAT_01011584, 0x10, 4, &this->m_ac, 0);
+        this->m_34->SetConstant("fog", 0x10000009, 0, 4, 2, &g_emptyTopicInfoPrompt_01011584, 0x20, 4, &this->m_84, 0);
+        this->m_34->SetConstant("instances", 0x10000009, 0, 9, g_uiDistantTreeInstanceCount + g_uiDistantTreeInstanceCount, &g_emptyTopicInfoPrompt_01011584,
+                             g_uiDistantTreeInstanceCount << 5, 4, this->m_a8, 0);
+        this->m_34->SetConstant("Diffuse Light direction", 0x10000007, 0, 6, 1, &g_emptyTopicInfoPrompt_01011584, 0x10, 4, &this->m_bc, 0);
+        this->m_34->SetConstant("Diffuse Light color", 0x10000007, 0, 7, 1, &g_emptyTopicInfoPrompt_01011584, 0x10, 4, &this->m_cc, 0);
+        this->m_34->SetConstant("ambient color", 0x10000007, 0, 8, 1, &g_emptyTopicInfoPrompt_01011584, 0x10, 4, &this->m_ac, 0);
     }
 }
 
@@ -1285,7 +1289,7 @@ struct BSDistantTreeShaderPasses : public BSDistantTreeShader
 
 // Creates two D3D passes, configures a beam texture stage for each, and assigns the tree vertex and pixel shader variants to the pass data.
 // @fnv 0x00bb64a0
-// src: COMMUNITY 0x00bb64a0
+// src: XBOX_RETAIL_PDB 0x00bb64a0
 // pdb: BSDistantTreeShader::LoadStagesAndPasses | BSDistantTreeShader.obj | retail, upstream name already matches, high
 // pdb locals: spStage
 bool BSDistantTreeShaderPasses::BSDistantTreeShader_LoadStagesAndPasses()
@@ -1311,7 +1315,7 @@ bool BSDistantTreeShaderPasses::BSDistantTreeShader_LoadStagesAndPasses()
     return true;
 }
 
-struct FUN_00bb66b0
+struct LoadShadersStagesAndPasses_Class
 {
     void BSDistantTreeShader_LoadShaders();
     void BSDistantTreeShader_LoadStagesAndPasses();
@@ -1319,7 +1323,8 @@ struct FUN_00bb66b0
 };
 
 // @fnv 0x00bb66b0
-void FUN_00bb66b0::Call()
+// src: GUESS 0x00bb66b0 (confidence: high)
+void LoadShadersStagesAndPasses_Class::Call()
 {
     BSDistantTreeShader_LoadShaders();
     BSDistantTreeShader_LoadStagesAndPasses();
@@ -1458,8 +1463,8 @@ struct GeomSettings
     int unk58;
     int unk5C;
 };
-extern GeomObj** DAT_011f91e0;
-extern char DAT_011f4288[];
+extern GeomObj** g_pkSh651Pass;
+extern char g_defaultBound[];
 struct GeomShader
 {
     virtual void V00();
@@ -1559,16 +1564,17 @@ struct GeomShader
 };
 // Sets up geometry, then calls Render on the two GeomRenderer slots if their settings flags are non-zero.
 // @fnv 0x00bb6a80
+// src: XBOX_DEBUG_PDB 0x00bb6a80
 // pdb: BSDistantTreeShader::SetupGeometryConstants | BSDistantTreeShader.obj | debug, object-file gap fill, medium
 // pdb params: apState
 // pdb locals: pgeometry, worldTransform, apRenderPass, worldBound, pprop, pbufferData, pskin
 void GeomShader::RenderGeometry(int arg)
 {
-    GeomObj* geom = *DAT_011f91e0;
+    GeomObj* geom = *g_pkSh651Pass;
     int* bound = &geom->unk68;
     char* name = geom->unk20;
     if (!name)
-        name = DAT_011f4288;
+        name = g_defaultBound;
     int b8 = geom->unkB8->unk34;
     int bc = geom->unkBC;
     SetupGeometry(arg);
@@ -1576,14 +1582,14 @@ void GeomShader::RenderGeometry(int arg)
     GeomRenderer* r = unk30;
     if (r)
     {
-        int iSetting = ((GeomSettings*)DAT_0126f74c)->unk44;
+        int iSetting = ((GeomSettings*)g_pCurrentShaderObject_0126f74c)->unk44;
         if (iSetting)
             r->Render(iSetting, geom, bc, 0, b8, arg, 0, bound, name, 0, 1);
     }
     r = unk34;
     if (r)
     {
-        int iSetting = ((GeomSettings*)DAT_0126f74c)->unk5C;
+        int iSetting = ((GeomSettings*)g_pCurrentShaderObject_0126f74c)->unk5C;
         if (iSetting)
             r->Render(iSetting, geom, bc, 0, b8, arg, 0, bound, name, 0, 1);
     }

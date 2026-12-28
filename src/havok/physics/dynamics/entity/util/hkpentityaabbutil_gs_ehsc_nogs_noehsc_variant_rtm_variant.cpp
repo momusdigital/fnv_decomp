@@ -9,36 +9,36 @@
 // to their real unit once identified.
 // src/havok/physics/dynamics/entity/util/hkpentityaabbutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/util/hkpentityaabbutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct S_00d1b1d0_Item {
+struct SortPairsByKeyRecursive_Item {
     unsigned int m_key;
     int m_uiFilterValue;
 };
-struct S_00d1b1d0_Less {
-    bool operator()(const S_00d1b1d0_Item& a, const S_00d1b1d0_Item& b) const { return a.m_key < b.m_key; }
+struct SortPairsByKeyRecursive_Less {
+    bool operator()(const SortPairsByKeyRecursive_Item& a, const SortPairsByKeyRecursive_Item& b) const { return a.m_key < b.m_key; }
 };
 template <typename T>
-__forceinline void S_00d1b1d0_swap(T& x, T& y)
+__forceinline void SortPairsByKeyRecursive_swap(T& x, T& y)
 {
     __declspec(align(16)) T t(x);
     x = y;
     y = t;
 }
-void Hkpentityaabbutil_ProcessEntries_00d1b1d0(S_00d1b1d0_Item* pItems, int iLow, int iHigh, S_00d1b1d0_Less cmpLess);
+void SortPairsByKeyRecursive(SortPairsByKeyRecursive_Item* pItems, int iLow, int iHigh, SortPairsByKeyRecursive_Less cmpLess);
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
 // Computes quantized and expanded bounds for compound or single collision objects, sorts and scatters compound records.
 
 #include <xmmintrin.h>
 
-extern "C" double DAT_01011588;
+extern "C" double kDouble_0p5_01011588;
 
-extern "C" float DAT_01016248;
+extern "C" float kFloat_0p5_01016248;
 
-extern "C" float DAT_010ec7f0[4];
+extern "C" float ones_010ec7f0[4];
 
-extern "C" __m128 DAT_011b6d70;
+extern "C" __m128 g_aabbQuantMax;
 
-extern "C" float DAT_01267e30[4];
+extern "C" float g_vZero_01267e30[4];
 
 
 class ScalarLane {
@@ -70,7 +70,7 @@ __forceinline void Vec4::lower(const Vec4& left,const Vec4& right) { reinterpret
 __forceinline void Vec4::upper(const Vec4& left,const Vec4& right) { reinterpret_cast<__m128&>(*this)=_mm_max_ps(reinterpret_cast<const __m128&>(left),reinterpret_cast<const __m128&>(right)); }
 __forceinline void Vec4::blend(const Vec4& left,const Vec4& right,const ScalarLane& ratio) {
     __m128 amount=ratio.spread();
-    __m128 complement=_mm_sub_ps(_mm_load_ps(DAT_010ec7f0),amount);
+    __m128 complement=_mm_sub_ps(_mm_load_ps(ones_010ec7f0),amount);
     reinterpret_cast<__m128&>(*this)=_mm_add_ps(_mm_mul_ps(complement,reinterpret_cast<const __m128&>(left)),_mm_mul_ps(amount,reinterpret_cast<const __m128&>(right)));
 }
 __forceinline ScalarLane Vec4::radius() const {
@@ -200,7 +200,7 @@ __forceinline void Vec4::transform(const Mat4Like& matrix,const Vec4& input) {
     reinterpret_cast<__m128&>(*this)=_mm_add_ps(_mm_add_ps(rowx,rowy),_mm_add_ps(rowz,matrix.r3.getQuad()));
 }
 
-static __forceinline const Vec4& ZeroVector() { return *reinterpret_cast<const Vec4*>(DAT_01267e30); }
+static __forceinline const Vec4& ZeroVector() { return *reinterpret_cast<const Vec4*>(g_vZero_01267e30); }
 
 // Preserve the original no-initialization bounds and whole-record copy behavior.
 struct UpperVector : Vec4 {
@@ -236,7 +236,7 @@ static __forceinline void ConvertToUint32(const Vec4& maximum,const __m128& mini
 
 static __forceinline void ConvertAabb(const FloatBounds& aabb, const Vec4& offsetLow,const Vec4& offsetHigh,const Vec4& scale,BoundsRecord& out) {
     Vec4 maxVal;
-    maxVal.getQuad() = DAT_011b6d70;
+    maxVal.getQuad() = g_aabbQuantMax;
     ConvertToUint32(maxVal,ZeroVector().getQuad(),aabb.minimum,offsetLow,scale,out.minimum);
     ConvertToUint32(maxVal,ZeroVector().getQuad(),aabb.maximum,offsetHigh,scale,out.maximum);
 }
@@ -263,7 +263,7 @@ static __forceinline void CompressExpanded(const BoundsRecord& expanded, BoundsR
 
 static __forceinline void SweepOffset(const OffsetInput& input, const FloatBounds& aabb, FloatBounds& swept) {
 
-    ScalarLane fraction(DAT_01016248);
+    ScalarLane fraction(kFloat_0p5_01016248);
     Vec4 halfSize; halfSize.difference(aabb.maximum,aabb.minimum); halfSize.multiply(fraction);
     Vec4 middle; middle.blend(aabb.maximum,aabb.minimum,fraction);
     Vec4 localArm; localArm.transform(input.inverseEnd,middle);
@@ -331,12 +331,12 @@ static __forceinline void CopyQuads(void* destination, const void* source, int c
 }
 
 // @fnv 0x00d1a330
-// src: XBOX_PDB 0x00d1a330
+// src: XBOX_RETAIL_PDB 0x00d1a330
 // pdb: hkpEntityAabbUtil::entityBatchRecalcAabb | hkpEntityAabbUtil.obj | retail, upstream name already matches, high
 // pdb params: collisionInput, entityBatch, numEntities
 // pdb locals: entityIndex, collidable, input, shapeBuffer, rootAabb, rootSweptAabb, aabb, sweptAabb, assertBuf, ostr
 extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(const CollisionContext* collisionInput,EntityNode*const* entityBatch,int numEntities) {
-    const float slack=(float)((double)collisionInput->getTolerance()*DAT_01011588);
+    const float slack=(float)((double)collisionInput->getTolerance()*kDouble_0p5_01011588);
     for(int at=0;at<numEntities;++at) {
         EntityNode* object=entityBatch[at];
         const EntityNode* collider=object->getCollidable();
@@ -389,7 +389,7 @@ extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(const CollisionContext* 
             CompressExpanded(expanded,*output);
             if (n) {
                 stack = (int*)hkMemoryRouter_getInstance();
-                S_00d1b1d0_Item* pairs = (S_00d1b1d0_Item*)*stack;
+                SortPairsByKeyRecursive_Item* pairs = (SortPairsByKeyRecursive_Item*)*stack;
                 *stack += (n * 8 + 127) & -128;
                 if (n > 1) {
                     int* fillValues=reinterpret_cast<int*>(pairs);
@@ -398,9 +398,9 @@ extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(const CollisionContext* 
                         fillValues[1]=i;
                         reinterpret_cast<unsigned int*>(fillValues)[0]=sourceCursor->minimum[0];
                     }
-                    S_00d1b1d0_Less less;
+                    SortPairsByKeyRecursive_Less less;
                     *reinterpret_cast<unsigned char*>(&less) = 0;
-                    Hkpentityaabbutil_ProcessEntries_00d1b1d0(pairs,0,n-1,less);
+                    SortPairsByKeyRecursive(pairs,0,n-1,less);
                 } else if (n == 1) pairs[0].m_uiFilterValue = 0;
                 BoundsRecord* destination = (BoundsRecord*)collider->childBounds;
                 int* destinationKeys = reinterpret_cast<int*>(collider->childKeys);

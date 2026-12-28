@@ -142,5 +142,5 @@ extern "C" void* __cdecl _alloca(size_t);
 
 class INISettingCollection;
 
-extern SettingT<INISettingCollection> DAT_011c94d0;
+extern SettingT<INISettingCollection> bForceNPCsUseAmmo;
 #endif

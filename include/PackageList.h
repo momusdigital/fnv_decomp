@@ -13,8 +13,8 @@ public:
     BSSimpleList<TESPackage*> listPackages; // src: XBOX_RETAIL_PDB +0x0 (old: m_kPackages)
 
     ~PackageList();
-    void FUN_0067e3a0();
-    int FUN_00726070();
+    void PackageList_Destruct();
+    int BSstrcat_00726070();
     BSSimpleList<TESPackage*>* GetListOfPackages();
     BSSimpleList<TESPackage*>* GetListOfPackages() const;
     void Copy(const PackageList* apPackList);

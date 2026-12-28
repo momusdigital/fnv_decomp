@@ -14,7 +14,7 @@ class NiAVObject;
 class Animation;
 class BSAnimGroupSequence;
 class NiBSBoneLODController;
-class GlobalObject_0045d260;
+class TutorialMenu_GlobalObject;
 class DetectionEvent;
 class DetectionViewData;
 class ActorGroupState;
@@ -60,12 +60,12 @@ class LipSyncAnimation
     static void operator delete(void*);
 };
 
-class GlobalObject_0040e0b0
+class ConstructGameFloatSetting_GlobalObject
 {
 };
 
 #include "../../../include/SettingT_GameSettingCollection_.h"
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting175;
+extern SettingT<GameSettingCollection> fAItalktosameNPCtimer;
 class HighProcessDetectionActor
 {
   public:
@@ -235,12 +235,12 @@ class HighProcessPlayerAlpha
 
 #include "../../../include/QuestDialogueInfo.h"
 extern ProcessLists g_processLists;   // 0x011e0e80
-extern GlobalObject_0045d260 g_011e0244;
-extern BSSimpleList<TESTopicInfo*> DAT_011e0280;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting87, originalRuntimeFloatSetting103,
-    originalRuntimeFloatSetting922;
-extern SettingT_GameSettingCollection_ DAT_011cf788;
-extern const double DAT_01084d28, runtimeInitializationDouble2;
+extern TutorialMenu_GlobalObject RunDetectionTimer;
+extern BSSimpleList<TESTopicInfo*> g_kDetectionTopicInfoList;
+extern SettingT<GameSettingCollection> fSneakMaxDistance, fDetectionViewCone,
+    fDetectionTimerSetting;
+extern SettingT_GameSettingCollection_ g_kAIGameSetting;
+extern const double kDouble_8192, kDouble_2_01011590;
 int AiFormulas_GetDetectedEvent(int, bool, float, int, int, bool, bool, bool, int, bool, bool);
 
 
@@ -254,9 +254,9 @@ class HighProcessCombatSource
 
 
 double TESAIForm_GetConfidenceLevel(unsigned char);
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting106;
-extern GlobalObject_0040e0b0 g_011cdf10;
-extern SettingT_GameSettingCollection_ DAT_011cf414;
+extern SettingT<GameSettingCollection> fSneakNoticedMin;
+extern ConstructGameFloatSetting_GlobalObject fSneakSeenMin;
+extern SettingT_GameSettingCollection_ iCombatTargetPlayerSoftCap;
 
 
 
@@ -265,13 +265,13 @@ class TimeGlobal
 {
   public:
     unsigned int GetTimeStamp();
-    double FUN_0084d030();
+    double BSPerformanceTimer_Start();
 };
 extern TimeGlobal g_timeGlobal;
 class PlayerCharacter;
 extern PlayerCharacter* g_thePlayer;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting109;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting108;
+extern SettingT<GameSettingCollection> fPlayerTeleportFadeSeconds;
+extern SettingT<GameSettingCollection> fActorTeleportFadeSeconds;
 class DetectionEventData
 {
   public:
@@ -283,22 +283,22 @@ class BSPortalGraph;
 
 
 unsigned int DialogueRandom();
-extern const float g_011c72ac_arg1;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting134;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting135;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting136;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting137;
+extern const float fLightLODMinStartFade_default;
+extern SettingT<GameSettingCollection> fAISocialRadiusToTriggerConversation;
+extern SettingT<GameSettingCollection> fAISocialRadiusToTriggerConversationInterior;
+extern SettingT<GameSettingCollection> fAISocialchanceForConversation;
+extern SettingT<GameSettingCollection> fAISocialchanceForConversationInterior;
 
 class CombatDamageCalculator
 {
   public:
     static double GetDamageMultiplier(float, float);
 };
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting148;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting147;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting138;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting139;
-extern unsigned int DAT_011e01e0;
+extern SettingT<GameSettingCollection> fIdleChatterCommentTimerMax_011cd18c;
+extern SettingT<GameSettingCollection> fIdleChatterCommentTimer_011cd008;
+extern SettingT<GameSettingCollection> fAISocialTimerForConversationsMax_011cd038;
+extern SettingT<GameSettingCollection> fAISocialTimerForConversationsMin_011cd328;
+extern unsigned int g_uiNextDetectionCounter;
 
 
 
@@ -329,7 +329,7 @@ class DetectionEvent
     int eEventType; // src: XBOX_RETAIL_PDB +0x14 (old: state)
     TESObjectREFR* pRef; // src: XBOX_RETAIL_PDB +0x18 (old: source)
     DetectionEvent();
-    void LoadFields_008d72e0(BGSLoadFormBuffer*);
+    void LoadGame(BGSLoadFormBuffer*);
     void SetTargetReference(BGSLoadFormBuffer*);
 };
 class TopicInfoRecord
@@ -337,8 +337,8 @@ class TopicInfoRecord
   public:
     unsigned char state[52];
     TopicInfoRecord();
-    void FUN_008d7420(BGSLoadFormBuffer*);
-    void UpdateFields_008d74a0(BGSLoadFormBuffer*);
+    void AvoidAreaStruct_View(BGSLoadFormBuffer*);
+    void ResolveLoadedTargetReference(BGSLoadFormBuffer*);
 };
 
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
@@ -350,13 +350,13 @@ class FaderManager
     float GetFadeValue(FADER_ENUM);
 };
 // Exe callers use 0x011d8804 as the fade manager, calling GetFadeValue (0x007014e0).
-extern FaderManager* DAT_011d8804;
+extern FaderManager* reloadFade_011d8804;
 
-class GlobalObject_0045d260
+class TutorialMenu_GlobalObject
 {
 };
-extern GlobalObject_0045d260 g_011e0246;
-extern bool DAT_011f1221;
+extern TutorialMenu_GlobalObject HighUpdateTimer;
+extern bool g_bAIDetectionEnabled;
 #include "../../../include/PTYPE.h"
 
 // pdb: class Calendar, size 0x1c (here 0x1), 7 members
@@ -366,13 +366,13 @@ class Calendar
     float GetGameTime();
 };
 extern Calendar g_calendar;
-extern int* DAT_011a3ff0[];
-extern const double DAT_010240c0, DAT_0101a6b0;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting246;
-extern SettingT_GameSettingCollection_ DAT_011cdd30;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1045;
-extern GlobalObject_0040e0b0 g_011d1314;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting1046;
+extern int* g_apPackageProcedureTable_011a3ff0[];
+extern const double lengthThreshold, b4225_kCompareConst;
+extern SettingT<GameSettingCollection> fAIIdleAnimationDistance_011cd674;
+extern SettingT_GameSettingCollection_ fAIIdleWaitTime;
+extern SettingT<GameSettingCollection> fRadiationReevaluationRate;
+extern ConstructGameFloatSetting_GlobalObject fRadiationDecayRate;
+extern SettingT<GameSettingCollection> fRadiationAccumulationRate;
 float BSMIN(float, float);
 double NiAbs_00408820(float);
 double fabsf_00408860(float);
@@ -393,14 +393,14 @@ class IdleAnimationManager
   public:
     TESIdleForm* FindIdleFormForObject(MobileObject*, TESObjectREFR*);
 };
-extern IdleAnimationManager* DAT_011cb6a0;
-extern BSSimpleArray<unsigned int, 1024> DAT_011f2250;
+extern IdleAnimationManager* g_pSvc_011cb6a0;
+extern BSSimpleArray<unsigned int, 1024> actorVats_011f2250;
 
 // pdb: class Animation, size 0x13c (here 0x1), 33 members
 class Animation
 {
   public:
-    NiControllerManager* GetControllerManager_00496940();
+    NiControllerManager* GetControllerManager();
     void SpecialIdleFree(bool, bool);
     bool Animation_SpecialIdleDonePlaying(); // 0x004985f0
     void PlaySpecialIdle(TESIdleForm*, Actor*, int, AnimIdle::PLAY_TYPE_ENUM);
@@ -429,7 +429,7 @@ class LocationDescriptor
     TESObjectREFR* ResolveLocationReference(Actor*);
     unsigned int PackageLocation_GetRadius();
     TESObjectREFR* GetLocationReference();   // 0x0067f390
-    TESObjectCELL* FUN_0067f3e0(); // 0x0067f3e0
+    TESObjectCELL* GetLocationCellReference(); // 0x0067f3e0
     int PackageLocation_GetLocType();                      // 0x00678ca0
 };
 
@@ -451,15 +451,15 @@ class MuzzleFlash
     ~MuzzleFlash();
     static void operator delete(void*);
 };
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting185;
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting347;
-extern const float runtimeFloatSettingDefault13;
+extern SettingT<GameSettingCollection> fAIHoldDefaultHeadTrackTimer;
+extern SettingT<GameSettingCollection> fDetectionEventExpireTime;
+extern const float kFloat_0p75_01016264;
 struct PlayerDetectionCounter
 {
     unsigned int frame;
     unsigned char flags[4];
 };
-extern PlayerDetectionCounter DAT_011a3780[];
+extern PlayerDetectionCounter g_aDetectionStateTable[];
 float FloatFloor(float);
 
 
@@ -494,7 +494,7 @@ class Biped;
 bool BSShaderManager_IsRefractionEnabled();
 void AttachControllerManager(NiAVObject*, NiAVObjectPalette*);
 void SetReferenceIDOnScenegraph(NiAVObject*, unsigned int);
-extern bool DAT_011c5cb4;
+extern bool g_bBipedPartsForceLoad;
 
 
 #endif

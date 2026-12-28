@@ -4,15 +4,15 @@
 
 #include "PlayerCharacter.h"
 
-struct FUN_00c6fd20_class
+struct bhkCharacterController_View
 {
     void* m_60c;
     int bhkCharacterController_GetSupportBody();
 };
 // @fnv 0x00c6fd20
-// src: XBOX_PDB 0x00c6fd20
+// src: XBOX_DEBUG_PDB 0x00c6fd20
 // pdb: bhkCharacterController::GetSupportBody | bhkCharacterController.obj | debug, upstream name already matches, high
-int FUN_00c6fd20_class::bhkCharacterController_GetSupportBody()
+int bhkCharacterController_View::bhkCharacterController_GetSupportBody()
 {
     if (*reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x60c))
         return *reinterpret_cast<int*>(

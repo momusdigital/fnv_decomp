@@ -50,12 +50,12 @@
 
 #include "../../include/MEM_CONTEXT.h"
 
-namespace fnv_004965d0 {
-extern "C" char DAT_0101dcd8;
-extern "C" char DAT_0101dccc;
-extern "C" char DAT_0101dcc4;
-extern "C" char DAT_011c3f2c;
-extern "C" char DAT_011c3b3c;
+namespace fnv_AnimIdle {
+extern "C" char AnimIdle_vtable;
+extern "C" char xg_Meshes;
+extern "C" char kModelPathFormat;
+extern "C" char g_dataHandler_011c3f2c_2;
+extern "C" char g_modelLoader_011c3b3c;
 
 struct ItemPad4965
 {
@@ -89,7 +89,7 @@ struct Manager4965
 };
 struct Anim4965
 {
-    Manager4965* GetControllerManager_00496940();
+    Manager4965* GetControllerManager();
 };
 
 
@@ -103,7 +103,7 @@ struct RefKF4965
     void* p;
     RefKF4965(void*);
     ~RefKF4965();
-    void* UpdateState_0044b070(void*);
+    void* AssignKFModelPointer(void*);
     void* Modelloader_GetReferencedThis();
 };
 struct RefSol4965
@@ -116,10 +116,10 @@ struct RefSol4965
     void* Modelloader_GetReferencedThis();
 };
 
-}  // namespace fnv_004965d0
+}  // namespace fnv_AnimIdle
 
 
-// LocalAnimIdle: unit-local AnimIdle with its 0x38-byte layout (RTTI object size 0x38): the ctor 0x004965d0 constructs the smart-pointer members through out-of-line ctors (fnv_004965d0::RefKF4965/RefSol4965); the shared AnimIdle declares no data members
+// LocalAnimIdle: unit-local AnimIdle with its 0x38-byte layout (RTTI object size 0x38): the ctor 0x004965d0 constructs the smart-pointer members through out-of-line ctors (fnv_AnimIdle::RefKF4965/RefSol4965); the shared AnimIdle declares no data members
 class LocalAnimIdle : public NiRefObject
 {
   public:
@@ -136,12 +136,12 @@ class LocalAnimIdle : public NiRefObject
     void SetRotate(const void*);
     int ready;
     void* fieldc;
-    fnv_004965d0::RefKF4965 model;
+    fnv_AnimIdle::RefKF4965 model;
     void* field14;
-    fnv_004965d0::RefSol4965 solution;
-    fnv_004965d0::Item4965* items[2];
-    fnv_004965d0::RefSol4965 sols[2];
-    fnv_004965d0::Item4965* source;
+    fnv_AnimIdle::RefSol4965 solution;
+    fnv_AnimIdle::Item4965* items[2];
+    fnv_AnimIdle::RefSol4965 sols[2];
+    fnv_AnimIdle::Item4965* source;
     int field30;
     Actor* actor;
 };
@@ -251,7 +251,7 @@ class AnimationNodeAccess : public NiNode
   public:
     const NiFixedString& GetName() const;
     void NiAVObject_SetSelectiveUpdate(bool);
-    void SetRotate_0043fa80(void*);
+    void NiPointer_NiGeometryData_Destruct(void*);
     void Update(const NiUpdateData&);
 };
 #include "../../include/NiMemObject.h"
@@ -281,8 +281,8 @@ class ModelLoader
     void NewItem(void*);
 };
 extern ModelLoader* g_modelLoader;
-extern const char* DAT_01199bcc[];
-extern char DAT_011a9448;
+extern const char* g_apAnimSectionBoneNameTable[];
+extern char IDENTITY_011a9448_2;
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 extern "C" void* memset(void*, int, unsigned int);
@@ -338,13 +338,14 @@ class Animation
     bool IsAnimationLoaded();
     bool AddAnimation(KFModel*, bool);
     void UpdateFlags(unsigned char, unsigned char, unsigned char);
-    NiControllerManager* GetControllerManager_00496940();
+    NiControllerManager* GetControllerManager();
     bool SpecialIdleReplace_0();
     bool SpecialIdlePlay();
     BSAnimGroupSequence* Animation_PlayGroup(unsigned int, int, int, int);
 };
 
 // @fnv 0x00498910
+// src: XBOX_RETAIL_PDB 0x00498910
 // pdb: Animation::SpecialIdleFree | Animation.obj | retail, upstream name already matches, high
 // pdb params: abFreeQueued, abForceDelete
 // pdb locals: esection
@@ -444,6 +445,7 @@ void Animation::SpecialIdleFree(bool abFreeQueued, bool abForceDelete)
 
 // Validates files, root and actor, loads KF models into the animation list, creates the controller manager and optionally activates the first sequence.
 // @fnv 0x0048ffd0
+// src: XBOX_RETAIL_PDB 0x0048ffd0
 // pdb: Animation::Init | Animation.obj | retail, upstream name already matches, high
 // pdb params: apFileList, apRoot, apRef, abUpdate3D
 // pdb locals: tempMemContext, panimSeq, bNPC, bqueueAnims, bretVal, esection, pkfModel, pfilename, pwarningGroup, plist, ssearchGroup, pprevKFModel, pseq, UpdateData
@@ -460,9 +462,9 @@ bool Animation::Init(AnimationList<const char*>* apFileList, NiNode* apRoot, TES
     bool bIsCreature = apRef->GetObjectReference()->GetFormType() == 42;
     pAnimRoot = apRoot;
     for (int i = 0; i <= 7; ++i)
-        if (DAT_01199bcc[i])
+        if (g_apAnimSectionBoneNameTable[i])
             pSoundPriorityBone[i] =
-                static_cast<TESObjectREFR_AnimationExt*>(apRef)->TESObjectREFR_GetActorBone(apRoot, DAT_01199bcc[i]);
+                static_cast<TESObjectREFR_AnimationExt*>(apRef)->TESObjectREFR_GetActorBone(apRoot, g_apAnimSectionBoneNameTable[i]);
     static_cast<AnimationNodeAccess*>((NiNode*)pAnimRoot)->NiAVObject_SetSelectiveUpdate(false);
     spManager = new NiControllerManager(pAnimRoot, true);
     bool bQueue = IsAnimationLoaded();
@@ -476,7 +478,7 @@ bool Animation::Init(AnimationList<const char*>* apFileList, NiNode* apRoot, TES
         apFileList->RemoveHead();
     }
     if (pAccumRoot)
-        static_cast<AnimationNodeAccess*>(pAccumRoot)->SetRotate_0043fa80(&DAT_011a9448);
+        static_cast<AnimationNodeAccess*>(pAccumRoot)->NiPointer_NiGeometryData_Destruct(&IDENTITY_011a9448_2);
     delete apFileList;
     bool m_bHeaderParsed = pAnimSequenceMap->GetAt(0, pSequence);
     if (m_bHeaderParsed && abUpdate3D)
@@ -493,6 +495,7 @@ bool Animation::Init(AnimationList<const char*>* apFileList, NiNode* apRoot, TES
     return m_bHeaderParsed;
 }
 // @fnv 0x0048f810
+// src: XBOX_RETAIL_PDB 0x0048f810
 // pdb: Animation::Animation | Animation.obj | retail, call graph, high
 Animation::Animation() : pAnimRoot(0), spManager(0), spAnimIdle(0), spAnimIdleQueued(0)
 {
@@ -529,21 +532,21 @@ Animation::Animation() : pAnimRoot(0), spManager(0), spAnimIdle(0), spAnimIdleQu
     bShutDown = false;
 }
 
-struct FUN_0048ef40_shell : public AnimSequenceBase
+struct DestroyAnimSequenceBase_Class : public AnimSequenceBase
 {
-    void SetVirtualTable_0048ef40();
+    void DestroyAnimSequenceBase();
 };
 
-extern int DAT_0101d8e8;
+extern int AnimSequenceBase_vtable_0101d8e8;
 
 // @fnv 0x0048ef40
-// src: GUESS 0x0048ef40 (confidence: low)
-void FUN_0048ef40_shell::SetVirtualTable_0048ef40()
+// src: GUESS 0x0048ef40 (confidence: medium)
+void DestroyAnimSequenceBase_Class::DestroyAnimSequenceBase()
 {
-    *(int**)this = &DAT_0101d8e8;
+    *(int**)this = &AnimSequenceBase_vtable_0101d8e8;
 }
 
-namespace fnv_0048f010 {
+namespace fnv_SetSequence {
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 548
@@ -564,9 +567,10 @@ struct WaitableObject
     void NiRefObject_IncRefCount();
 };
 
-}  // namespace fnv_0048f010
+}  // namespace fnv_SetSequence
 
 // @fnv 0x0048f010
+// src: XBOX_RETAIL_PDB 0x0048f010
 // pdb: AnimSequenceSingle::SetSequence | Animation.obj | retail, vtable slot, high
 // pdb params: apSeq, abReleaseModelLoader
 void AnimSequenceSingle::AssignSequence(BSAnimGroupSequence* apSeq, bool abReleaseModelLoader)
@@ -575,7 +579,7 @@ void AnimSequenceSingle::AssignSequence(BSAnimGroupSequence* apSeq, bool abRelea
     {
         if (abReleaseModelLoader)
         {
-            ((fnv_0048f010::NiTMapView<unsigned int, fnv_0048f010::CombatThreatRecord*>*)g_modelLoader)
+            ((fnv_SetSequence::NiTMapView<unsigned int, fnv_SetSequence::CombatThreatRecord*>*)g_modelLoader)
                 ->NewItem((void*)(const char*)((NiAVObject*)pSeq)->GetName());
         }
         ((NiAVObject*)pSeq)->DecRefCount();
@@ -583,64 +587,65 @@ void AnimSequenceSingle::AssignSequence(BSAnimGroupSequence* apSeq, bool abRelea
     pSeq = apSeq;
     if (pSeq)
     {
-        ((fnv_0048f010::WaitableObject*)pSeq)->NiRefObject_IncRefCount();
+        ((fnv_SetSequence::WaitableObject*)pSeq)->NiRefObject_IncRefCount();
     }
 }
 
 
-extern int DAT_0101d908;
+extern int AnimSequenceMultiple_vtable;
 
-struct GlobalObject_0048f200
+struct ConstructStringPointerList_GlobalObject
 {
     int pad[3];
-    GlobalObject_0048f200();
+    ConstructStringPointerList_GlobalObject();
 };
 
 
-struct FUN_0048f1b0
+struct ConstructAnimSequenceBase_Class
 {
     void* m_ppVirtualMethodTable;
-    FUN_0048f1b0();
-    ~FUN_0048f1b0();
+    ConstructAnimSequenceBase_Class();
+    ~ConstructAnimSequenceBase_Class();
 };
 
 // The shared class has no converting constructor with base-lifetime cleanup.
-struct FUN_0048f0c0 : public FUN_0048f1b0
+struct AnimSequenceMultiple_Class : public ConstructAnimSequenceBase_Class
 {
     void* m_pSingleSequence;
-    FUN_0048f0c0(AnimSequenceSingle* apSingleSeq);
-    void FUN_0048f3a0(BSAnimGroupSequence*, bool);
+    AnimSequenceMultiple_Class(AnimSequenceSingle* apSingleSeq);
+    void SetSequence(BSAnimGroupSequence*, bool);
 };
 
 // @fnv 0x0048f0c0
+// src: XBOX_DEBUG_PDB 0x0048f0c0
 // pdb: AnimSequenceMultiple::AnimSequenceMultiple | Animation.obj | debug, call graph, high
 // pdb params: apSingleSeq
-FUN_0048f0c0::FUN_0048f0c0(AnimSequenceSingle* apSingleSeq)
+AnimSequenceMultiple_Class::AnimSequenceMultiple_Class(AnimSequenceSingle* apSingleSeq)
 {
-    m_ppVirtualMethodTable = &DAT_0101d908;
-    m_pSingleSequence = new GlobalObject_0048f200;
-    FUN_0048f3a0(apSingleSeq->GetSequenceAtIndex(-1), true);
+    m_ppVirtualMethodTable = &AnimSequenceMultiple_vtable;
+    m_pSingleSequence = new ConstructStringPointerList_GlobalObject;
+    SetSequence(apSingleSeq->GetSequenceAtIndex(-1), true);
     typedef void (__thiscall *AssignSlot)(AnimSequenceSingle*, BSAnimGroupSequence*, bool);
     reinterpret_cast<AssignSlot>((*reinterpret_cast<void***>(apSingleSeq))[1])(apSingleSeq, 0, false);
     // The shared sequence base exposes slot zero without a deleting-destructor signature.
     delete reinterpret_cast<NiObject*>(apSingleSeq);
 }
 
-extern int DAT_0101d8e8;
+extern int AnimSequenceBase_vtable_0101d8e8;
 
 // @fnv 0x0048f1b0
-// src: GUESS 0x0048f1b0 (confidence: low)
-int* __fastcall Animation_UpdateState_0048f1b0(int* pThis)
+// src: GUESS 0x0048f1b0 (confidence: medium)
+int* __fastcall ConstructAnimSequenceBase(int* pThis)
 {
-    *pThis = (int)&DAT_0101d8e8;
+    *pThis = (int)&AnimSequenceBase_vtable_0101d8e8;
     return pThis;
 }
 
 void __fastcall NiTPointerListBase_DFALL_NiTListItem_BSStringT_char_BSStringT_char_NiTPointerListBase_DFALL_NiTListItem_BSStringT_char_BSStringT_char(void* pThis);
 
 // @fnv 0x0048f200
-// src: GUESS 0x0048f200 (confidence: low)
-void* __fastcall Object_ProcessAndReturnValue_0048f200(void* pThis)
+// src: GUESS 0x0048f200 (confidence: medium)
+void* __fastcall ConstructStringPointerList(void* pThis)
 {
     NiTPointerListBase_DFALL_NiTListItem_BSStringT_char_BSStringT_char_NiTPointerListBase_DFALL_NiTListItem_BSStringT_char_BSStringT_char(pThis);
     return pThis;
@@ -651,7 +656,7 @@ struct SequenceListHead48
 {
     unsigned int Modelloader_GetReferencedThis() const;
 };
-struct FUN_006317a0_struct
+struct AddEight_struct
 {
     int AddEight(int);
 };
@@ -672,18 +677,19 @@ struct WaitableObject
 {
     void NiRefObject_IncRefCount();
 };
-struct ST_0048f3a0
+struct AnimSequenceMultiple_View
 {
     void NiTPointerListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_AddTail(BSAnimGroupSequence**);
 };
 // Calls a function on seq, then passes seq by address to a function on the object at this+4.
 // @fnv 0x0048f3a0
+// src: XBOX_RETAIL_PDB 0x0048f3a0
 // pdb: AnimSequenceMultiple::SetSequence | Animation.obj | retail, vtable slot, high
 // pdb params: apSeq, abReleaseModelLoader
 void AnimSequenceMultiple::AssignSequence(BSAnimGroupSequence* apSeq, bool abReleaseModelLoader)
 {
     ((WaitableObject*)apSeq)->NiRefObject_IncRefCount();
-    (*(ST_0048f3a0**)((char*)this + 4))->NiTPointerListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_AddTail(&apSeq);
+    (*(AnimSequenceMultiple_View**)((char*)this + 4))->NiTPointerListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_AddTail(&apSeq);
 }
 
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
@@ -695,7 +701,7 @@ class TaskQueueInterface
 };
 
 // @fnv 0x004902f0
-// src: XBOX_PDB 0x004902f0
+// src: XBOX_DEBUG_PDB 0x004902f0
 // pdb: NiAVObject::SetSelectiveUpdate | Animation.obj | debug, upstream name already matches, high
 // pdb params: bUpdate
 void TaskQueueInterface::NiAVObject_SetSelectiveUpdate(bool bUpdate)
@@ -703,29 +709,29 @@ void TaskQueueInterface::NiAVObject_SetSelectiveUpdate(bool bUpdate)
     SetTaskFlagDWord(bUpdate, 2);
 }
 
-struct FUN_00490310_shell : public TESObjectREFR
+struct TESObjectREFR_View : public TESObjectREFR
 {
     NiAVObject* TESObjectREFR_GetActorBone(NiAVObject*, NiFixedString*);
 };
 
-NiAVObject* __cdecl BSUtilities_GetObjectByName_00c4b310(NiAVObject*, NiFixedString*, int);
+NiAVObject* __cdecl GetObjectByName_00c4b310(NiAVObject*, NiFixedString*, int);
 
 // @fnv 0x00490310
-// src: XBOX_PDB 0x00490310
+// src: XBOX_DEBUG_PDB 0x00490310
 // pdb: TESObjectREFR::GetActorBone | Animation.obj | debug, call graph (shared callers), high
 // pdb params: apRoot, apSearch
-NiAVObject* FUN_00490310_shell::TESObjectREFR_GetActorBone(NiAVObject* apRoot, NiFixedString* apSearch)
+NiAVObject* TESObjectREFR_View::TESObjectREFR_GetActorBone(NiAVObject* apRoot, NiFixedString* apSearch)
 {
-    return BSUtilities_GetObjectByName_00c4b310(apRoot, apSearch, 1);
+    return GetObjectByName_00c4b310(apRoot, apSearch, 1);
 }
 
-namespace fnv_00490d90 {
+namespace fnv_GetAccumRoot {
 struct AnimationManagerRootAccess : public NiControllerManager
 {
     NiAVObject* NiControllerManager_GetAccumRoot();
 };
 
-class GlobalObject_004aff00
+class NiTObjectArray_NiPointer_NiAVObject_GlobalObject
 {
   public:
     unsigned int GetSize(void);
@@ -748,7 +754,7 @@ template <class T> class BSStringTView
 
 
 // @fnv 0x00490d90
-// src: COMMUNITY 0x00490d90
+// src: XBOX_DEBUG_PDB 0x00490d90
 // pdb: NiControllerManager::GetAccumRoot | Animation.obj | debug, upstream name already matches, high
 // pdb locals: I
 NiAVObject* AnimationManagerRootAccess::NiControllerManager_GetAccumRoot()
@@ -756,7 +762,7 @@ NiAVObject* AnimationManagerRootAccess::NiControllerManager_GetAccumRoot()
     if (m_bCumulative)
     {
         for (unsigned int uiIndex = 0;
-             uiIndex < reinterpret_cast<GlobalObject_004aff00*>(&m_kSequenceArray)->GetSize();
+             uiIndex < reinterpret_cast<NiTObjectArray_NiPointer_NiAVObject_GlobalObject*>(&m_kSequenceArray)->GetSize();
              ++uiIndex)
         {
             if (reinterpret_cast<const BSStringTView<char>&>(
@@ -779,7 +785,7 @@ NiAVObject* AnimationManagerRootAccess::NiControllerManager_GetAccumRoot()
     }
     return 0;
 }
-}  // namespace fnv_00490d90
+}  // namespace fnv_GetAccumRoot
 
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
@@ -789,21 +795,21 @@ typedef char _sizecheck_AnimSequenceSingle[sizeof(AnimSequenceSingle) == 8 ? 1 :
 #line 778
 
 
-void __fastcall Animation_UpdateState_0048f1b0(void* pThis);
-extern int DAT_0101d8c8;
+void __fastcall ConstructAnimSequenceBase(void* pThis);
+extern int AnimSequenceSingle_vtable;
 
 // @fnv 0x00490e10
 // src: XBOX_DEBUG_PDB 0x00490e10
 // pdb: AnimSequenceSingle::AnimSequenceSingle | Animation.obj | debug, call graph, high
 void* __fastcall AnimSequenceSingle_ctor(AnimSequenceSingle* pThis)
 {
-    Animation_UpdateState_0048f1b0(pThis);
-    *reinterpret_cast<void**>(pThis) = &DAT_0101d8c8;
+    ConstructAnimSequenceBase(pThis);
+    *reinterpret_cast<void**>(pThis) = &AnimSequenceSingle_vtable;
     pThis->pSeq = 0;
     return pThis;
 }
 
-namespace fnv_00490e40 {
+namespace fnv_GetParticleObject {
 
 // BSStringTView: unit-local view (declares only what 0x00490e40 calls), not the shared BSStringT; renamed so no local type keeps the shared name
 template <class T> class BSStringTView
@@ -812,17 +818,18 @@ template <class T> class BSStringTView
     operator const T*() const;
 };
 
-}  // namespace fnv_00490e40
+}  // namespace fnv_GetParticleObject
 
 // @fnv 0x00490e40
+// src: XBOX_DEBUG_PDB 0x00490e40
 // pdb: BSTempEffectParticle::GetParticleObject | BGSDecalManager.obj | debug, call graph, medium
 BSAnimGroupSequence* LocalAnimIdle::GetControllerSequence()
 {
-    return (BSAnimGroupSequence*)(const char*)*(fnv_00490e40::BSStringTView<char>*)((char*)this + 0x18);
+    return (BSAnimGroupSequence*)(const char*)*(fnv_GetParticleObject::BSStringTView<char>*)((char*)this + 0x18);
 }
 
 
-namespace fnv_00490f80 {
+namespace fnv_GetInventory3D {
 // BSStringTView: unit-local view (declares only what 0x00490f80 calls), not the shared BSStringT; renamed so no local type keeps the shared name
 template <class T> class BSStringTView
 {
@@ -831,26 +838,26 @@ template <class T> class BSStringTView
 };
 
 // @fnv 0x00490f80
-// src: XBOX_PDB 0x00490f80
+// src: XBOX_DEBUG_PDB 0x00490f80
 // pdb: PlayerCharacter::GetInventory3D | Animation.obj | debug, upstream name already matches, high
 const char* __fastcall PlayerCharacter_GetInventory3D(char* pThis)
 {
     return *(const BSStringTView<char>*)(pThis + 0x69c);
 }
-}  // namespace fnv_00490f80
+}  // namespace fnv_GetInventory3D
 
 
 
 
 struct _FakeNiNode
 {
-    unsigned int FUN_0043b480();
-    NiAVObject* FUN_0043b4a0(unsigned int);
+    unsigned int GetArrayCount();
+    NiAVObject* NiNode_GetAt(unsigned int);
 };
 
 // Recursively checks whether apAVObject or any descendant is a NiTriBasedGeom with a skin instance, returning true if found.
 // @fnv 0x004910d0
-// src: XBOX_PDB 0x004910d0
+// src: XBOX_RETAIL_PDB 0x004910d0
 // pdb: Animation::FindSkinnedNode | Animation.obj | retail, upstream name already matches, high
 // pdb params: apAVObject
 // pdb locals: pnode, pGeom, bretVal, n, pAVObj
@@ -867,9 +874,9 @@ bool __cdecl Animation_FindSkinnedNode(NiAVObject* apAVObject)
     NiNode* pnode = reinterpret_cast<NiAVObject*>(apAVObject)->IsSceneNode();
     if (pnode)
     {
-        for (unsigned int n = 0; n < reinterpret_cast<_FakeNiNode*>(pnode)->FUN_0043b480(); ++n)
+        for (unsigned int n = 0; n < reinterpret_cast<_FakeNiNode*>(pnode)->GetArrayCount(); ++n)
         {
-            NiAVObject* pChildObject = reinterpret_cast<_FakeNiNode*>(pnode)->FUN_0043b4a0(n);
+            NiAVObject* pChildObject = reinterpret_cast<_FakeNiNode*>(pnode)->NiNode_GetAt(n);
             if (pChildObject)
             {
                 bretVal = Animation_FindSkinnedNode(pChildObject);
@@ -902,20 +909,21 @@ struct AnimationSequenceTimingAccess : public NiControllerSequence
 
 
 // @fnv 0x00493770
-// src: XBOX_PDB 0x00493770
+// src: XBOX_DEBUG_PDB 0x00493770
 // pdb: NiControllerSequence::GetPhase | Animation.obj | debug, upstream name already matches, high
 float AnimationSequenceTimingAccess::NiControllerSequence_GetPhase()
 {
     return GetSequenceEndTime(this) - ((NiControllerSequence*)this)->NiPSysSpawnModifier_GetLifeSpan();
 }
 
-namespace fnv_004937a0 {
+namespace fnv_GetInterpolatorAt {
 struct AnimationSequenceInterpolatorAccess : public NiControllerSequence
 {
     NiInterpolator* NiControllerSequence_GetInterpolatorAt(unsigned int);
 };
 
 // @fnv 0x004937a0
+// src: XBOX_DEBUG_PDB 0x004937a0
 // pdb: NiControllerSequence::GetInterpolatorAt | Animation.obj | debug, upstream name already matches, high
 // pdb params: uiIndex
 // BSStringTView: unit-local view (declares only what 0x004937a0 calls), not the shared BSStringT; renamed so no local type keeps the shared name
@@ -929,78 +937,78 @@ NiInterpolator* AnimationSequenceInterpolatorAccess::NiControllerSequence_GetInt
 {
     return (NiInterpolator*)(const char*)*(BSStringTView<char>*)((char*)(*(char**)((char*)this + 0x14)) + (uiIndex << 4));
 }
-}  // namespace fnv_004937a0
+}  // namespace fnv_GetInterpolatorAt
 
-namespace fnv_00493800 {
+namespace fnv_GetTime {
 
 
-struct FUN_00493800_impl : public Animation
+struct Animation_impl : public Animation
 {
     float Animation_GetTime(BGSCameraShot* apSequence);
 };
 
 // @fnv 0x00493800
-// src: XBOX_PDB 0x00493800
+// src: XBOX_DEBUG_PDB 0x00493800
 // pdb: Animation::GetTime | Animation.obj | debug, upstream name already matches, high
 // pdb params: apSequence
-float FUN_00493800_impl::Animation_GetTime(BGSCameraShot* apSequence)
+float Animation_impl::Animation_GetTime(BGSCameraShot* apSequence)
 {
     return GetSequenceEndTime(apSequence) + *(float*)((char*)this + 0xd0);
 }
-}  // namespace fnv_00493800
+}  // namespace fnv_GetTime
 
-struct FUN_00493830_shell : public Animation
+struct GetAnimsLoading_Class : public Animation
 {
     bool Animation_GetAnimsLoading();
 };
 
-bool __fastcall _ref_008256d0(void* pThis);
+bool __fastcall IsEmpty_008256d0(void* pThis);
 
 // @fnv 0x00493830
-// src: XBOX_PDB 0x00493830
+// src: XBOX_DEBUG_PDB 0x00493830
 // pdb: Animation::GetAnimsLoading | Animation.obj | debug, upstream name already matches, high
-bool FUN_00493830_shell::Animation_GetAnimsLoading()
+bool GetAnimsLoading_Class::Animation_GetAnimsLoading()
 {
-    return !_ref_008256d0(reinterpret_cast<char*>(this) + 0x104);
+    return !IsEmpty_008256d0(reinterpret_cast<char*>(this) + 0x104);
 }
 
-struct FUN_00493860_shell : public Animation
+struct SetMoved_Class_00493860 : public Animation
 {
     void Animation_SetMoved(bool);
 };
 
-struct ST_00493860
+struct SetMoved_Class
 {
     void SetFlag(bool, bool);
 };
 // @fnv 0x00493860
-// src: XBOX_PDB 0x00493860
+// src: XBOX_DEBUG_PDB 0x00493860
 // pdb: Animation::SetMoved | Animation.obj | debug, upstream name already matches, high
 // pdb params: abFlag
-void FUN_00493860_shell::Animation_SetMoved(bool abFlag)
+void SetMoved_Class_00493860::Animation_SetMoved(bool abFlag)
 {
-    ((ST_00493860*)this)->SetFlag(abFlag, true);
+    ((SetMoved_Class*)this)->SetFlag(abFlag, true);
 }
 
-struct FUN_00493b90_shell : public Animation
+struct GetMoved_Class : public Animation
 {
     bool Animation_GetMoved();
 };
 
-struct FUN_00493990_helper
+struct HasFlag_helper
 {
     bool HasFlag(int);
 };
 
 // @fnv 0x00493b90
-// src: XBOX_PDB 0x00493b90
+// src: XBOX_DEBUG_PDB 0x00493b90
 // pdb: Animation::GetMoved | Animation.obj | debug, upstream name already matches, high
-bool FUN_00493b90_shell::Animation_GetMoved()
+bool GetMoved_Class::Animation_GetMoved()
 {
-    return ((FUN_00493990_helper*)this)->HasFlag(1);
+    return ((HasFlag_helper*)this)->HasFlag(1);
 }
 
-struct FUN_004941c0_shell : public AnimationVector
+struct ScaleByInverse_Class : public AnimationVector
 {
     AnimationVector* ScaleByInverse(float);
 };
@@ -1009,7 +1017,7 @@ struct FUN_004941c0_shell : public AnimationVector
 // @fnv 0x004941c0
 // pdb: NiControllerSequence::GetTargetAt | Animation.obj | debug, object-file run extension, low
 // pdb params: uiIndex
-AnimationVector* FUN_004941c0_shell::ScaleByInverse(float fScalar)
+AnimationVector* ScaleByInverse_Class::ScaleByInverse(float fScalar)
 {
     float fReciprocal = 1.0f / fScalar;
     x *= fReciprocal;
@@ -1018,7 +1026,7 @@ AnimationVector* FUN_004941c0_shell::ScaleByInverse(float fScalar)
     return this;
 }
 
-namespace fnv_00494210 {
+namespace fnv_GetItemIconFormID {
 // BSStringTView: unit-local view (declares only what 0x00494210 calls), not the shared BSStringT; renamed so no local type keeps the shared name
 template <class T> struct BSStringTView
 {
@@ -1028,26 +1036,26 @@ struct BGSMessageInitAccess
 {
     unsigned int GetIconFormID();
 };
-struct FUN_00494210_item
+struct GetItemIconFormID_item
 {
     char pad[4];
     BSStringTView<char> s;
     char pad2[0xb];
 };
-struct FUN_00494210_cls
+struct GetItemIconFormID_Class
 {
     char pad[0x14];
-    FUN_00494210_item* items;
+    GetItemIconFormID_item* items;
     unsigned int GetItemIconFormID(unsigned int i);
 };
 // @fnv 0x00494210
-unsigned int FUN_00494210_cls::GetItemIconFormID(unsigned int uiIndex)
+unsigned int GetItemIconFormID_Class::GetItemIconFormID(unsigned int uiIndex)
 {
     if (items[uiIndex].s.operator const char*())
         return ((BGSMessageInitAccess*)items[uiIndex].s.operator const char*())->GetIconFormID();
     return 0;
 }
-}  // namespace fnv_00494210
+}  // namespace fnv_GetItemIconFormID
 
 struct NiStream;
 struct blob32
@@ -1058,16 +1066,16 @@ struct blob32
 typedef char _sizecheck_NiQuatTransform[sizeof(NiQuatTransform) == 32 ? 1 : -1];
 
 
-extern float DAT_0101d890;
+extern float kFloat_3p40282e38_0101d890;
 
-// Returns whether m_kTranslate.x differs from the negation of DAT_0101d890.
+// Returns whether m_kTranslate.x differs from the negation of kFloat_3p40282e38_0101d890.
 // @fnv 0x004942c0
 bool NiQuatTransform::IsTranslateXNotNegatedConstant()
 {
-    return m_kTranslate != -DAT_0101d890;
+    return m_kTranslate != -kFloat_3p40282e38_0101d890;
 }
 
-struct FUN_00494300_shell : public Animation
+struct GetGroupSpeed_Class : public Animation
 {
     short Animation_GetGroupSpeed(unsigned short);
 };
@@ -1083,14 +1091,14 @@ struct AnimSequenceBase_vtable
     virtual BSAnimGroupSequence* vfn_10(int);
 };
 
-TESAnimGroup* __fastcall FUN_0048f7f0(const BSAnimGroupSequence*);
+TESAnimGroup* __fastcall BSAnimGroupSequence_GetAnimGroup(const BSAnimGroupSequence*);
 
 // @fnv 0x00494300
-// src: COMMUNITY 0x00494300
+// src: XBOX_RETAIL_PDB 0x00494300
 // pdb: Animation::GetGroupSpeed | Animation.obj | retail, upstream name already matches, high
 // pdb params: asAnimGroup
 // pdb locals: panimGroup, panimSeq
-short FUN_00494300_shell::Animation_GetGroupSpeed(unsigned short asAnimGroup)
+short GetGroupSpeed_Class::Animation_GetGroupSpeed(unsigned short asAnimGroup)
 {
     AnimSequenceBase* panimSeq;
     TESAnimGroup* panimGroup;
@@ -1106,7 +1114,7 @@ short FUN_00494300_shell::Animation_GetGroupSpeed(unsigned short asAnimGroup)
         }
         else
         {
-            panimGroup = FUN_0048f7f0(reinterpret_cast<AnimSequenceBase_vtable*>(panimSeq)->vfn_10(-1));
+            panimGroup = BSAnimGroupSequence_GetAnimGroup(reinterpret_cast<AnimSequenceBase_vtable*>(panimSeq)->vfn_10(-1));
         }
     }
     else
@@ -1117,49 +1125,49 @@ short FUN_00494300_shell::Animation_GetGroupSpeed(unsigned short asAnimGroup)
     return panimGroup->GetAnimationSpeed();
 }
 
-struct FUN_004946a0_shell : public Animation
+struct AddGroup_Class : public Animation
 {
     void Animation_AddGroup(TESAnimGroup*);
 };
 
 
 
-struct FUN_00493d50_helper
+struct Animation_helper
 {
     void Animation_InitGroupSpeed(TESAnimGroup*);
 };
 
 // @fnv 0x004946a0
-// src: COMMUNITY 0x004946a0
+// src: XBOX_RETAIL_PDB 0x004946a0
 // pdb: Animation::AddGroup | Animation.obj | retail, upstream name already matches, high
 // pdb params: pAnimGroup
-void FUN_004946a0_shell::Animation_AddGroup(TESAnimGroup* pAnimGroup)
+void AddGroup_Class::Animation_AddGroup(TESAnimGroup* pAnimGroup)
 {
     if (!pAnimGroup)
         return;
 
     if (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 0x4e) == 0xff &&
         *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 0x9e) == 0xff &&
-        reinterpret_cast<TESActorBaseData*>(pAnimGroup)->GetAnimGroupType_0047d3b0() == 0)
+        reinterpret_cast<TESActorBaseData*>(pAnimGroup)->GetCalcLevelMax_0047d3b0() == 0)
     {
         *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 0x9e) =
-            reinterpret_cast<TESActorBaseData*>(pAnimGroup)->GetAnimGroupType_0047d3b0();
+            reinterpret_cast<TESActorBaseData*>(pAnimGroup)->GetCalcLevelMax_0047d3b0();
     }
 
-    reinterpret_cast<FUN_00493d50_helper*>(this)->Animation_InitGroupSpeed(pAnimGroup);
+    reinterpret_cast<Animation_helper*>(this)->Animation_InitGroupSpeed(pAnimGroup);
 }
 
-struct FUN_00494710_shell : public Animation
+struct GroupLoaded_Class : public Animation
 {
     bool Animation_GroupLoaded(unsigned short);
 };
 
 // @fnv 0x00494710
-// src: XBOX_PDB 0x00494710
+// src: XBOX_RETAIL_PDB 0x00494710
 // pdb: Animation::GroupLoaded | Animation.obj | retail, upstream name already matches, high
 // pdb params: asTestGroup
 // pdb locals: panimSeq
-bool FUN_00494710_shell::Animation_GroupLoaded(unsigned short asTestGroup)
+bool GroupLoaded_Class::Animation_GroupLoaded(unsigned short asTestGroup)
 {
     AnimSequenceBase* panimSeq;
     return pAnimSequenceMap->GetAt(asTestGroup, panimSeq);
@@ -1204,14 +1212,14 @@ unsigned char __fastcall GetMaxByte(unsigned char* pThis)
 
 
 
-extern Setting g_01267c30;
+extern Setting bFootIK;
 
 // @fnv 0x00495580
-// src: XBOX_PDB 0x00495580
+// src: XBOX_DEBUG_PDB 0x00495580
 // pdb: bhkRagdollController::QFootIK | Animation.obj | debug, upstream name already matches, high
 unsigned char bhkRagdollController_QFootIK()
 {
-    return *g_01267c30.FUN_00408d60();
+    return *bFootIK.Bool_00408d60();
 }
 
 class NiMatrix3;
@@ -1248,24 +1256,24 @@ bool __fastcall bhkRagdollController_GetsFootIKActive(bhkRagdollController* pThi
 
 
 
-class GlobalObject_004aff00
+class NiTObjectArray_NiPointer_NiAVObject_GlobalObject
 {
   public:
     unsigned int GetSize(void);
 };
 
 // @fnv 0x00495d00
-// src: XBOX_PDB 0x00495d00
+// src: XBOX_DEBUG_PDB 0x00495d00
 // pdb: NiControllerManager::GetSequenceCount | Animation.obj | debug, call graph, high
-unsigned int NiControllerManager::GetSequenceCount_00495d00()
+unsigned int NiControllerManager::NiControllerManager_GetSequenceCount()
 {
-    return ((GlobalObject_004aff00*)&m_kSequenceArray)->GetSize();
+    return ((NiTObjectArray_NiPointer_NiAVObject_GlobalObject*)&m_kSequenceArray)->GetSize();
 }
 
 
 
 
-namespace fnv_00495d20 {
+namespace fnv_GetSequenceAt {
 // BSStringTView: unit-local view (declares only what 0x00495d20 calls), not the shared BSStringT; renamed so no local type keeps the shared name
 template <typename T> class BSStringTView
 {
@@ -1280,31 +1288,31 @@ template <typename T, unsigned int N> class BSSimpleArrayView
     T& GetAt(unsigned int);
 };
 
-}  // namespace fnv_00495d20
+}  // namespace fnv_GetSequenceAt
 
 // Returns the controller sequence stored at the given index in the array at offset 0x34, reinterpreted as a NiControllerSequence pointer.
 // @fnv 0x00495d20
-// src: XBOX_PDB 0x00495d20
+// src: XBOX_DEBUG_PDB 0x00495d20
 // pdb: NiControllerManager::GetSequenceAt | Animation.obj | debug, call graph, medium
 // pdb params: uiIndex
-NiControllerSequence* NiControllerManager::GetSequenceAt_00495d20(unsigned int uiIndex)
+NiControllerSequence* NiControllerManager::NiControllerManager_GetSequenceAt(unsigned int uiIndex)
 {
-    return (NiControllerSequence*)(const char*)reinterpret_cast<fnv_00495d20::BSStringTView<char>&>(
-        reinterpret_cast<fnv_00495d20::BSSimpleArrayView<unsigned int, 1024>*>(&m_kSequenceArray)->GetAt(uiIndex));
+    return (NiControllerSequence*)(const char*)reinterpret_cast<fnv_GetSequenceAt::BSStringTView<char>&>(
+        reinterpret_cast<fnv_GetSequenceAt::BSSimpleArrayView<unsigned int, 1024>*>(&m_kSequenceArray)->GetAt(uiIndex));
 }
 
 
 // @fnv 0x00495f30
-// src: XBOX_PDB 0x00495f30
+// src: XBOX_DEBUG_PDB 0x00495f30
 // pdb: NiControllerSequence::GetTextKeys | Animation.obj | debug, call graph (shared callers), high
-TimedTextEntry* NiTextKeyExtraData::GetKeys_00495f30(unsigned int* uiNumKeys)
+TimedTextEntry* NiTextKeyExtraData::GetTextKeys(unsigned int* uiNumKeys)
 {
     *uiNumKeys = m_uiNumKeys;
     return m_pKeys;
 }
 
-namespace fnv_00496080 {
-struct FUN_00496080_shell : public Animation
+namespace fnv_ClearGroup {
+struct ClearGroup_Class_00496080 : public Animation
 {
     void Animation_ClearGroup(int, float);
 };
@@ -1322,11 +1330,11 @@ template <typename T> class BSStringTView
 
 
 // @fnv 0x00496080
-// src: XBOX_PDB 0x00496080
+// src: XBOX_RETAIL_PDB 0x00496080
 // pdb: Animation::ClearGroup | Animation.obj | retail, upstream name already matches, high
 // pdb params: aeSection, afEaseOutTime
 // pdb locals: esection
-void FUN_00496080_shell::Animation_ClearGroup(int aeSection, float afEaseOutTime)
+void ClearGroup_Class_00496080::Animation_ClearGroup(int aeSection, float afEaseOutTime)
 {
     int esection = aeSection;
     switch (esection)
@@ -1379,16 +1387,16 @@ void FUN_00496080_shell::Animation_ClearGroup(int aeSection, float afEaseOutTime
     reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 0x9c)[esection] = 0xff;
     reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x5c)[esection] = -1;
 }
-}  // namespace fnv_00496080
+}  // namespace fnv_ClearGroup
 
-struct FUN_00496280_shell : public Animation
+struct ZeroGlobalTransform_Class : public Animation
 {
     void Animation_ZeroGlobalTransform();
 };
 
 void __fastcall Animation_ClearAccumRootTranslate(void*);
 void* __cdecl DynamicCastByRTTI(const void*, void*);
-extern char const* const g_011f36ec_arg1;
+extern char const* const g_kAccumRootControllerRTTI_arg1;
 extern int NiBlendAccumTransformInterpolator_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f371c (old: g_011f371c)
 
 
@@ -1404,7 +1412,7 @@ class Model
 
 
 
-class FakeVtable_00496280
+class Animation_FakeVtable
 {
   public:
     virtual void v00();
@@ -1460,22 +1468,22 @@ class FakeVtable_00496280
 };
 
 // @fnv 0x00496280
-// src: XBOX_PDB 0x00496280
+// src: XBOX_RETAIL_PDB 0x00496280
 // pdb: Animation::ZeroGlobalTransform | Animation.obj | retail, upstream name already matches, high
 // pdb locals: pcont, pinter, pinter2, pblendInter
-void FUN_00496280_shell::Animation_ZeroGlobalTransform()
+void ZeroGlobalTransform_Class::Animation_ZeroGlobalTransform()
 {
     if (*(NiNode**)((char*)this + 0xc) == 0)
         return;
 
     Animation_ClearAccumRootTranslate(this);
-    (*(NiNode**)((char*)this + 0xc))->SetRotate_0043fa80(&DAT_011a9448);
+    (*(NiNode**)((char*)this + 0xc))->NiPointer_NiGeometryData_Destruct(&IDENTITY_011a9448_2);
     (*(NiAVObject**)((char*)this + 0xc))->SetEffectColor((const NiPoint3&)AnimationVector::ZERO);
 
     NiTimeController* pTimeController = (NiTimeController*)((*(Model**)((char*)this + 0xc))->GetObject3D());
     while (pTimeController)
     {
-        FakeVtable_00496280* pinter = (FakeVtable_00496280*)DynamicCastByRTTI(&g_011f36ec_arg1, pTimeController);
+        Animation_FakeVtable* pinter = (Animation_FakeVtable*)DynamicCastByRTTI(&g_kAccumRootControllerRTTI_arg1, pTimeController);
         if (pinter)
         {
             void* pinter2 = pinter->vc4(0);
@@ -1496,6 +1504,7 @@ void FUN_00496280_shell::Animation_ZeroGlobalTransform()
 
 
 // @fnv 0x00496420
+// src: XBOX_DEBUG_PDB 0x00496420
 // pdb: NiQuatTransform::SetScale | Animation.obj | debug, upstream name already matches, high
 // pdb params: fScale
 void NiQuatTransform::SetScale(float fScale)
@@ -1505,7 +1514,7 @@ void NiQuatTransform::SetScale(float fScale)
 }
 
 
-struct FUN_004964d0_shell : public Animation
+struct Animation_ClearAccumRootTranslate_Class : public Animation
 {
     void Animation_ClearAccumRootTranslate();
 };
@@ -1513,12 +1522,12 @@ struct FUN_004964d0_shell : public Animation
 // Sets the AnimationVector at offset 0x1c of this Animation object to AnimationVector::ZERO.
 // @fnv 0x004964d0
 // src: XBOX_PDB 0x004964d0
-void FUN_004964d0_shell::Animation_ClearAccumRootTranslate()
+void Animation_ClearAccumRootTranslate_Class::Animation_ClearAccumRootTranslate()
 {
     *reinterpret_cast<AnimationVector*>(reinterpret_cast<char*>(this) + 0x1c) = AnimationVector::ZERO;
 }
 
-struct FUN_00496550_shell : public Animation
+struct GetSmallestHavokBlendValue_Class : public Animation
 {
     float GetMinBlendValue(NiNode*);
 };
@@ -1531,10 +1540,11 @@ struct Calendar
 };
 
 // @fnv 0x00496550
+// src: XBOX_DEBUG_PDB 0x00496550
 // pdb: Animation::GetSmallestHavokBlendValue | Animation.obj | debug, object-file gap fill, medium
 // pdb params: apNode
 // pdb locals: fretVal, fblendValue
-float FUN_00496550_shell::GetMinBlendValue(NiNode* apNode)
+float GetSmallestHavokBlendValue_Class::GetMinBlendValue(NiNode* apNode)
 {
     float fMinBlend = 1.0f;
     if (apNode != 0)
@@ -1552,19 +1562,19 @@ float FUN_00496550_shell::GetMinBlendValue(NiNode* apNode)
     return fMinBlend;
 }
 
-extern long volatile DAT_011f4400;
+extern long volatile ms_lObjectCount_011f4400;
 extern int vftable_NiRefObject;
 void __cdecl FinishScriptRunLock(void*);
-// Sets the object's vtable to vftable_NiRefObject and calls FinishScriptRunLock on DAT_011f4400.
+// Sets the object's vtable to vftable_NiRefObject and calls FinishScriptRunLock on ms_lObjectCount_011f4400.
 // @fnv 0x00496910
 // src: GUESS 0x00496910 (confidence: medium)
 void __fastcall Animation_ResetVtableAndFinishScriptRunLock(int** apObject)
 {
     *apObject = &vftable_NiRefObject;
-    FinishScriptRunLock((void*)&DAT_011f4400);
+    FinishScriptRunLock((void*)&ms_lObjectCount_011f4400);
 }
 
-namespace fnv_00496940 {
+namespace fnv_GetControllerManager {
 
 
 // BSStringTView: unit-local view (declares only what 0x00496940 calls), not the shared BSStringT; renamed so no local type keeps the shared name
@@ -1574,29 +1584,30 @@ template <typename T> class BSStringTView
     operator const char*() const;
 };
 
-}  // namespace fnv_00496940
+}  // namespace fnv_GetControllerManager
 
 // @fnv 0x00496940
-// src: XBOX_PDB 0x00496940
+// src: XBOX_DEBUG_PDB 0x00496940
 // pdb: Animation::GetControllerManager | Animation.obj | debug, call graph (shared callers), medium
-NiControllerManager* Animation::GetControllerManager_00496940()
+NiControllerManager* Animation::GetControllerManager()
 {
-    return (NiControllerManager*)(const char*)*(fnv_00496940::BSStringTView<char>*)((char*)this + 0xd8);
+    return (NiControllerManager*)(const char*)*(fnv_GetControllerManager::BSStringTView<char>*)((char*)this + 0xd8);
 }
 
-void __fastcall FUN_004969b0(void*);
+void __fastcall DestroyAndDetachObjectModels_Class(void*);
 
-struct FUN_00496980_caller
+struct NiRefObject_caller
 {
-    void* FUN_00496980(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_004969b0 on this, then frees this with NiMemObject::operator delete when flags has bit 1 set, and returns this.
+// Calls DestroyAndDetachObjectModels_Class on this, then frees this with NiMemObject::operator delete when flags has bit 1 set, and returns this.
 // @fnv 0x00496980
+// src: EXE 0x00496980
 // pdb: AnimIdle::`scalar deleting destructor' | Animation.obj | retail, vtable slot, high
-void* FUN_00496980_caller::FUN_00496980(unsigned int flags)
+void* NiRefObject_caller::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004969b0(this);
+    DestroyAndDetachObjectModels_Class(this);
     if (flags & 1)
     {
         NiMemObject::operator delete(this, 0x38);
@@ -1604,17 +1615,17 @@ void* FUN_00496980_caller::FUN_00496980(unsigned int flags)
     return this;
 }
 
-namespace fnv_00496fe0 {
+namespace fnv_PlayAnim {
 // BSStringTView: unit-local view (declares only what 0x00496fe0 calls), not the shared BSStringT; renamed so no local type keeps the shared name
 template <class T> struct BSStringTView
 {
     operator const char*() const;
 };
-struct FUN_00496fe0_tgt
+struct Actor_tgt
 {
     void Actor_SetAnimAction(int, const char*);
 };
-struct FUN_00496fe0_cls
+struct PlayAnim_Class
 {
     char pad0[8];
     int state;
@@ -1622,14 +1633,14 @@ struct FUN_00496fe0_cls
     char pad1[8];
     AnimationPointer<NiNode> node;
     char pad2[0x34 - 0x1c];
-    FUN_00496fe0_tgt* tgt;
+    Actor_tgt* tgt;
     bool AnimIdle_PlayAnim(NiNode* apSeq);
 };
 // @fnv 0x00496fe0
-// src: COMMUNITY 0x00496fe0
+// src: XBOX_RETAIL_PDB 0x00496fe0
 // pdb: AnimIdle::PlayAnim | Animation.obj | retail, upstream name already matches, high
 // pdb params: apSeq
-bool FUN_00496fe0_cls::AnimIdle_PlayAnim(NiNode* apSeq)
+bool PlayAnim_Class::AnimIdle_PlayAnim(NiNode* apSeq)
 {
     if (state != 1)
         return false;
@@ -1639,16 +1650,16 @@ bool FUN_00496fe0_cls::AnimIdle_PlayAnim(NiNode* apSeq)
         tgt->Actor_SetAnimAction(0xd, ((BSStringTView<char>*)&node)->operator const char*());
     return true;
 }
-}  // namespace fnv_00496fe0
+}  // namespace fnv_PlayAnim
 
-struct FUN_004974a0_shell : public Animation
+struct Animation_SkipNextBlend_Class : public Animation
 {
     void Animation_SkipNextBlend();
 };
 
 // @fnv 0x004974a0
 // src: XBOX_PDB 0x004974a0
-void FUN_004974a0_shell::Animation_SkipNextBlend()
+void Animation_SkipNextBlend_Class::Animation_SkipNextBlend()
 {
     *reinterpret_cast<char*>(reinterpret_cast<char*>(this) + 0x120) = 1;
 }
@@ -1738,7 +1749,7 @@ struct blob12
 {
     char b[12];
 };
-struct FUN_00497f20_shell : public Animation
+struct SpecialIdleAuto_Class : public Animation
 {
     void Animation_SpecialIdleAuto(TESIdleForm*, Actor*, int, int);
 };
@@ -1746,7 +1757,7 @@ struct FUN_00497f20_shell : public Animation
 
 
 
-void __fastcall FUN_004965d0(void* pThis, int, TESIdleForm*, int, int, Actor*, int, Animation*);
+void __fastcall AnimIdle_View(void* pThis, int, TESIdleForm*, int, int, Actor*, int, Animation*);
 void __fastcall SpecialIdlePlay(Animation* pThis);
 
 
@@ -1984,11 +1995,11 @@ struct VTable0x390
 };
 
 // @fnv 0x00497f20
-// src: XBOX_PDB 0x00497f20
+// src: XBOX_RETAIL_PDB 0x00497f20
 // pdb: Animation::SpecialIdleAuto | Animation.obj | retail, upstream name already matches, high
 // pdb params: apIdleForm, apActor, aeSection, aeType
 // pdb locals: tempMemContext, etype
-void FUN_00497f20_shell::Animation_SpecialIdleAuto(TESIdleForm* apIdleForm, Actor* apActor, int aeSection, int aeType)
+void SpecialIdleAuto_Class::Animation_SpecialIdleAuto(TESIdleForm* apIdleForm, Actor* apActor, int aeSection, int aeType)
 {
     AutoMemContext tempMemContext((MEM_CONTEXT)0x33, true,
                                   "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\Animation.cpp", 0x129d);
@@ -2008,7 +2019,7 @@ void FUN_00497f20_shell::Animation_SpecialIdleAuto(TESIdleForm* apIdleForm, Acto
 }
 
 class bhkWorldObject;
-namespace fnv_00498170 {
+namespace fnv_SpecialIdleReplace_0 {
 
 
 // BSStringTView: unit-local view (declares only what 0x00498170 calls), not the shared BSStringT; renamed so no local type keeps the shared name
@@ -2025,7 +2036,7 @@ struct TESObjectREFR_GetFlags_Helper
     unsigned int GetFlags();
 };
 
-}  // namespace fnv_00498170
+}  // namespace fnv_SpecialIdleReplace_0
 
 // @fnv 0x00498170
 // src: COMMUNITY 0x00498170
@@ -2034,14 +2045,14 @@ struct TESObjectREFR_GetFlags_Helper
 // pdb params: apActor
 bool Animation::SpecialIdleReplace_0()
 {
-    if (reinterpret_cast<fnv_00498170::BSStringTView<char>*>(&spAnimIdleQueued)->operator const char*() &&
-        reinterpret_cast<fnv_00498170::TESObjectREFR_GetFlags_Helper*>(
-            const_cast<char*>(reinterpret_cast<fnv_00498170::BSStringTView<char>*>(&spAnimIdleQueued)->operator const char*()))
+    if (reinterpret_cast<fnv_SpecialIdleReplace_0::BSStringTView<char>*>(&spAnimIdleQueued)->operator const char*() &&
+        reinterpret_cast<fnv_SpecialIdleReplace_0::TESObjectREFR_GetFlags_Helper*>(
+            const_cast<char*>(reinterpret_cast<fnv_SpecialIdleReplace_0::BSStringTView<char>*>(&spAnimIdleQueued)->operator const char*()))
                 ->GetFlags() == 1 &&
         AddAnimation(
             reinterpret_cast<KFModel*>(
                 reinterpret_cast<bhkCollisionObject*>(
-                    const_cast<char*>(reinterpret_cast<fnv_00498170::BSStringTView<char>*>(&spAnimIdleQueued)->operator const char*()))
+                    const_cast<char*>(reinterpret_cast<fnv_SpecialIdleReplace_0::BSStringTView<char>*>(&spAnimIdleQueued)->operator const char*()))
                     ->GetWorldObject()),
             false))
     {
@@ -2052,17 +2063,17 @@ bool Animation::SpecialIdleReplace_0()
 }
 
 
-struct FUN_00498910_shell : public Animation
+struct SpecialIdleFree_Class : public Animation
 {
     void Animation_SpecialIdleFree(bool, bool);
 };
 
 // @fnv 0x00498910
-// src: XBOX_PDB 0x00498910
+// src: XBOX_RETAIL_PDB 0x00498910
 // pdb: Animation::SpecialIdleFree | Animation.obj | retail, upstream name already matches, high
 // pdb params: abFreeQueued, abForceDelete
 // pdb locals: esection
-void FUN_00498910_shell::Animation_SpecialIdleFree(bool abFreeQueued, bool abForceDelete)
+void SpecialIdleFree_Class::Animation_SpecialIdleFree(bool abFreeQueued, bool abForceDelete)
 {
     if (spAnimIdle)
     {
@@ -2164,8 +2175,8 @@ void FUN_00498910_shell::Animation_SpecialIdleFree(bool abFreeQueued, bool abFor
     }
 }
 
-namespace fnv_00498cf0 {
-struct FUN_00498cf0_shell : public Animation
+namespace fnv_SpecialIdleGetSequence {
+struct SpecialIdleGetSequence_Class : public Animation
 {
     BSAnimGroupSequence* Animation_SpecialIdleGetSequence();
 };
@@ -2178,26 +2189,27 @@ template <class T> class BSStringTView
 };
 
 // @fnv 0x00498cf0
-// src: XBOX_PDB 0x00498cf0
+// src: XBOX_DEBUG_PDB 0x00498cf0
 // pdb: Animation::SpecialIdleGetSequence | Animation.obj | debug, upstream name already matches, high
-BSAnimGroupSequence* FUN_00498cf0_shell::Animation_SpecialIdleGetSequence()
+BSAnimGroupSequence* SpecialIdleGetSequence_Class::Animation_SpecialIdleGetSequence()
 {
     if (!*(BSStringTView<char>*)((char*)this + 0x124))
         return 0;
     return ((LocalAnimIdle*)(const char*)*(BSStringTView<char>*)((char*)this + 0x124))->GetControllerSequence();
 }
-}  // namespace fnv_00498cf0
+}  // namespace fnv_SpecialIdleGetSequence
 
-struct FUN_00498ea0_wrap
+struct Animation_wrap
 {
     bool impl(BSAnimGroupSequence* pSequence);
 };
 
 // Checks the four LocalAnimIdle pointers at offsets 0x124-0x130 and returns true if any of their sequences equals pSequence.
 // @fnv 0x00498ea0
+// src: XBOX_DEBUG_PDB 0x00498ea0
 // pdb: Animation::SpecialIdleWorking | Animation.obj | debug, object-file gap fill, medium
 // pdb params: apSeq
-bool FUN_00498ea0_wrap::impl(BSAnimGroupSequence* pSequence)
+bool Animation_wrap::impl(BSAnimGroupSequence* pSequence)
 {
     if (*(AnimationPointer<LocalAnimIdle>*)((char*)this + 0x124) != 0)
     {
@@ -2222,18 +2234,18 @@ bool FUN_00498ea0_wrap::impl(BSAnimGroupSequence* pSequence)
     return false;
 }
 
-namespace fnv_00498f80 {
+namespace fnv_SpecialIdleWorking {
 // BSStringTView: unit-local view (declares only what 0x00498f80 calls), not the shared BSStringT; renamed so no local type keeps the shared name
 template <class T> struct BSStringTView
 {
     int x;
     operator const char*() const;
 };
-struct FUN_00498f80_flags
+struct Animation_flags
 {
     unsigned int GetFlags();
 };
-struct FUN_00498f80_cls
+struct SpecialIdleWorking_Class_00498f80
 {
     char pad[0x124];
     BSStringTView<char> a;
@@ -2241,15 +2253,15 @@ struct FUN_00498f80_cls
     bool Animation_SpecialIdleWorking();
 };
 // @fnv 0x00498f80
-// src: XBOX_PDB 0x00498f80
+// src: XBOX_DEBUG_PDB 0x00498f80
 // pdb: Animation::SpecialIdleWorking | Animation.obj | debug, call graph, high
-bool FUN_00498f80_cls::Animation_SpecialIdleWorking()
+bool SpecialIdleWorking_Class_00498f80::Animation_SpecialIdleWorking()
 {
     if (a.operator const char*())
     {
         if (((LocalAnimIdle*)a.operator const char*())->GetControllerSequence() == 0)
         {
-            if (((FUN_00498f80_flags*)a.operator const char*())->GetFlags() == 3)
+            if (((Animation_flags*)a.operator const char*())->GetFlags() == 3)
                 return false;
             return true;
         }
@@ -2281,19 +2293,20 @@ bool FUN_00498f80_cls::Animation_SpecialIdleWorking()
     }
     return false;
 }
-}  // namespace fnv_00498f80
+}  // namespace fnv_SpecialIdleWorking
 
-struct FUN_0049bb20_cls : public NiMemObject
+struct BSAnimGroupSequence_View : public NiMemObject
 {
-    void FUN_004eeb00();
-    void* FUN_0049bb20(unsigned int f);
+    void BSAnimGroupSequence_Class();
+    void* ScalarDeletingDestructor(unsigned int f);
 };
-// Calls FUN_004eeb00, then if bit 0 of f is set frees this with operator delete and returns this.
+// Calls BSAnimGroupSequence_Class, then if bit 0 of f is set frees this with operator delete and returns this.
 // @fnv 0x0049bb20
+// src: EXE 0x0049bb20
 // pdb: BSAnimGroupSequence::`scalar deleting destructor' | Animation.obj | retail, vtable slot, high
-void* FUN_0049bb20_cls::FUN_0049bb20(unsigned int auiFlags)
+void* BSAnimGroupSequence_View::ScalarDeletingDestructor(unsigned int auiFlags)
 {
-    FUN_004eeb00();
+    BSAnimGroupSequence_Class();
     if (auiFlags & 1)
         NiMemObject::operator delete(this, 0x78);
     return this;
@@ -2302,7 +2315,7 @@ void* FUN_0049bb20_cls::FUN_0049bb20(unsigned int auiFlags)
 
 // @fnv 0x00508100
 // src: XBOX_PDB 0x00508100
-float NiControllerSequence::GetEndKeyTime_00508100()
+float NiControllerSequence::GetEndTime()
 {
     return m_fLastKeyTime;
 }
@@ -2327,7 +2340,7 @@ float NiControllerSequence::TESCombatStyle_GetTargetingFOV()
     return m_fSequenceOffset;
 }
 
-struct FUN_006d2c40_dummy
+struct GetFieldB4Float_dummy
 {
     float m_func();
 };
@@ -2348,7 +2361,7 @@ class MagicTarget;
 class SpellItem;
 class TESObjectCELL;
 class hkpRigidBody;
-namespace fnv_00825c00 {
+namespace fnv_GetSection {
 struct MagicEffectCollection;
 struct blob12
 {
@@ -2364,7 +2377,7 @@ typedef char _sizecheck_MagicCaster[sizeof(MagicCaster) == 12 ? 1 : -1];
 #line 2349
 
 
-}  // namespace fnv_00825c00
+}  // namespace fnv_GetSection
 
 // @fnv 0x00825c00
 unsigned int GameTimerRecord::GetTime()
@@ -2376,17 +2389,18 @@ void __cdecl Deallocate(void*);
 namespace p07 {
 struct DtorStandIn
 {
-    void FUN_0083dec0();
+    void MenuTopic_Class();
 };
 struct DelStandIn
 {
-    void* FUN_0048efc0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x0048efc0
+// src: EXE 0x0048efc0
 // pdb: AnimSequenceSingle::`scalar deleting destructor' | Animation.obj | retail, vtable slot, high
-void* DelStandIn::FUN_0048efc0(unsigned int flags)
+void* DelStandIn::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((DtorStandIn*)this)->FUN_0083dec0();
+    ((DtorStandIn*)this)->MenuTopic_Class();
     if (flags & 1)
         Deallocate(this);
     return this;
@@ -2404,17 +2418,18 @@ struct SeqObj
     void NiRefObject_DecRefCount();
 };
 
-struct FUN_0048ef40
+struct AnimSequenceBase_View
 {
-    virtual ~FUN_0048ef40();
+    virtual ~AnimSequenceBase_View();
 };
-struct FUN_0048ee70 : public FUN_0048ef40
+struct AnimSequenceSingle_View : public AnimSequenceBase_View
 {
     SeqObj* pForwardSequence;
-    ~FUN_0048ee70();
+    ~AnimSequenceSingle_View();
 };
 // @fnv 0x0048ee70
-FUN_0048ee70::~FUN_0048ee70()
+// src: GUESS 0x0048ee70 (confidence: medium)
+AnimSequenceSingle_View::~AnimSequenceSingle_View()
 {
     char seqFilename[260];
     if (pForwardSequence)
@@ -2425,7 +2440,7 @@ FUN_0048ee70::~FUN_0048ee70()
     }
 }
 
-namespace fnv_0048f450 {
+namespace fnv_GetSequenceToPlay {
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 2414
@@ -2443,7 +2458,7 @@ struct Flt
 {
     operator unsigned int() const;
 };
-struct FUN_006317a0_struct
+struct AddEight_struct
 {
     int* AddEight(int);
 };
@@ -2452,13 +2467,14 @@ struct NiTPointerList_TESObjectREFR
     void* DereferenceIfNotNull(void*) const;
 };
 unsigned int __cdecl DialogueRandom();
-struct SeqListT : public AnimationOffset08View, public Flt, public FUN_006317a0_struct, public NiTPointerList_TESObjectREFR
+struct SeqListT : public AnimationOffset08View, public Flt, public AddEight_struct, public NiTPointerList_TESObjectREFR
 {
 };
-}  // namespace fnv_0048f450
+}  // namespace fnv_GetSequenceToPlay
 
 // Returns the BSAnimGroupSequence at aiSequenceIndex, or a random one when the index is -1 or out of range, by walking the list.
 // @fnv 0x0048f450
+// src: XBOX_RETAIL_PDB 0x0048f450
 // pdb: AnimSequenceMultiple::GetSequenceToPlay | Animation.obj | retail, vtable slot, high
 // pdb params: aiSequenceIndex
 // pdb locals: listIt, irand, pseq
@@ -2467,24 +2483,24 @@ BSAnimGroupSequence* AnimSequenceMultiple::GetSequenceAtIndex(char aiSequenceInd
     BSAnimGroupSequence* pForwardSequence;
     void* listIt;
     int iTargetIndex;
-    if (aiSequenceIndex != -1 && (unsigned int)aiSequenceIndex < ((fnv_0048f450::AnimationOffset08View*)pSeqList)->GetFlags())
+    if (aiSequenceIndex != -1 && (unsigned int)aiSequenceIndex < ((fnv_GetSequenceToPlay::AnimationOffset08View*)pSeqList)->GetFlags())
         iTargetIndex = aiSequenceIndex;
     else
-        iTargetIndex = fnv_0048f450::DialogueRandom() % ((fnv_0048f450::AnimationOffset08View*)pSeqList)->GetFlags();
-    listIt = (void*)(unsigned int)*(fnv_0048f450::Flt*)pSeqList;
+        iTargetIndex = fnv_GetSequenceToPlay::DialogueRandom() % ((fnv_GetSequenceToPlay::AnimationOffset08View*)pSeqList)->GetFlags();
+    listIt = (void*)(unsigned int)*(fnv_GetSequenceToPlay::Flt*)pSeqList;
     while (listIt)
     {
-        pForwardSequence = *(BSAnimGroupSequence**)((fnv_0048f450::FUN_006317a0_struct*)pSeqList)->AddEight((int)listIt);
+        pForwardSequence = *(BSAnimGroupSequence**)((fnv_GetSequenceToPlay::AddEight_struct*)pSeqList)->AddEight((int)listIt);
         if (iTargetIndex-- == 0)
             return pForwardSequence;
-        listIt = ((fnv_0048f450::NiTPointerList_TESObjectREFR*)pSeqList)->DereferenceIfNotNull(listIt);
+        listIt = ((fnv_GetSequenceToPlay::NiTPointerList_TESObjectREFR*)pSeqList)->DereferenceIfNotNull(listIt);
     }
     return 0;
 }
 
 
-namespace fnv_00493d50 {
-struct FUN_00493d50_shell : public Animation
+namespace fnv_InitGroupSpeed {
+struct InitGroupSpeed_Class : public Animation
 {
     void Animation_InitGroupSpeed(TESAnimGroup*);
 };
@@ -2553,7 +2569,7 @@ struct NiPoint3_sub : public AnimationVector
 
 
 
-struct FUN_004941c0_shell
+struct ScaleByInverse_Class
 {
     AnimationVector* ScaleByInverse(float);
 };
@@ -2567,9 +2583,9 @@ struct AnimGroupInfo
     int pad_10[5];
 };
 
-extern AnimGroupInfo DAT_011977d8[];
-extern const char* DAT_01197794[];
-extern const char* DAT_011977a4[];
+extern AnimGroupInfo g_animGroupInfo_011977d8[];
+extern const char* g_groupNamesA[];
+extern const char* xg_IdleNames[];
 extern double _gModifierZero;
 
 // @fnv 0x00493d50
@@ -2577,9 +2593,9 @@ extern double _gModifierZero;
 // pdb: Animation::InitGroupSpeed | Animation.obj | retail, unique string literal, high
 // pdb params: apAnimGroup
 // pdb locals: pbip01, eanimGroup, estart, sanimGroup, panimSeq, estop, bcheckForMovement, spseq, interpDelta, n, pinterp, fstopTime, fstartTime, quatStop, quatStart, delta
-void FUN_00493d50_shell::Animation_InitGroupSpeed(TESAnimGroup* apAnimGroup)
+void InitGroupSpeed_Class::Animation_InitGroupSpeed(TESAnimGroup* apAnimGroup)
 {
-    unsigned short sanimGroup = ((TESActorBaseData*)apAnimGroup)->GetAnimGroupType_0047d3b0();
+    unsigned short sanimGroup = ((TESActorBaseData*)apAnimGroup)->GetCalcLevelMax_0047d3b0();
     unsigned int eanimGroup = apAnimGroup->GetType();
     AnimSequenceBase* panimSeq;
     if (!((Animation_Layout*)this)->m_acReservedBytes ||
@@ -2587,7 +2603,7 @@ void FUN_00493d50_shell::Animation_InitGroupSpeed(TESAnimGroup* apAnimGroup)
         return;
     if (eanimGroup == 1 || eanimGroup == 2)
         return;
-    NiAVObject* pbip01 = ((fnv_00490d90::AnimationManagerRootAccess*)(unsigned int)((Animation_Layout*)this)->m_acReservedBytes)->NiControllerManager_GetAccumRoot();
+    NiAVObject* pbip01 = ((fnv_GetAccumRoot::AnimationManagerRootAccess*)(unsigned int)((Animation_Layout*)this)->m_acReservedBytes)->NiControllerManager_GetAccumRoot();
     if (!pbip01)
     {
         Warning("ANIMATION: Could not find AccumRoot in animation '%s'.",
@@ -2599,9 +2615,9 @@ void FUN_00493d50_shell::Animation_InitGroupSpeed(TESAnimGroup* apAnimGroup)
     bool bcheckForMovement = false;
     int estart = 0;
     int estop = 1;
-    if (((AnimSequenceBase_Helper*)panimSeq)->vfn_04(-1) && !DAT_011977d8[eanimGroup].bNoMove)
+    if (((AnimSequenceBase_Helper*)panimSeq)->vfn_04(-1) && !g_animGroupInfo_011977d8[eanimGroup].bNoMove)
     {
-        switch (DAT_011977d8[eanimGroup].moveType)
+        switch (g_animGroupInfo_011977d8[eanimGroup].moveType)
         {
         case 0:
         case 1:
@@ -2652,7 +2668,7 @@ void FUN_00493d50_shell::Animation_InitGroupSpeed(TESAnimGroup* apAnimGroup)
             {
                 NiInterpolator* pinterp = ((AnimIdle_Helper*)(unsigned int)(*(Flt*)&spseq))->NiControllerSequence_GetInterpolatorAt(n);
                 float fstartTime = ((NiControllerSequence*)(unsigned int)(*(Flt*)&spseq))->NiPSysSpawnModifier_GetLifeSpan();
-                float fstopTime = ((NiControllerSequence*)(unsigned int)(*(Flt*)&spseq))->GetEndKeyTime_00508100();
+                float fstopTime = ((NiControllerSequence*)(unsigned int)(*(Flt*)&spseq))->GetEndTime();
                 NiQuatTransform quatStart;
                 NiQuatTransform quatStop;
                 pinterp->UpdateTransform(fstartTime, 0, quatStart);
@@ -2660,7 +2676,7 @@ void FUN_00493d50_shell::Animation_InitGroupSpeed(TESAnimGroup* apAnimGroup)
                 if (quatStart.IsTranslateXNotNegatedConstant() && quatStop.IsTranslateXNotNegatedConstant())
                 {
                     AnimationVector delta = ((const NiPoint3_sub&)quatStop.GetTranslate()) - ((const NiPoint3_sub&)quatStart.GetTranslate());
-                    ((FUN_004941c0_shell*)&delta)->ScaleByInverse(fstopTime - fstartTime);
+                    ((ScaleByInverse_Class*)&delta)->ScaleByInverse(fstopTime - fstartTime);
                     ((AnimGroupMovementAccess*)apAnimGroup)->SetSpeed(&delta);
                 }
                 break;
@@ -2684,8 +2700,8 @@ void FUN_00493d50_shell::Animation_InitGroupSpeed(TESAnimGroup* apAnimGroup)
         if (apAnimGroup->GetAnimationSpeed() == _gModifierZero)
         {
             Warning("ANIMATION: AnimGroup '%s%s%s' for '%s' was exported with 'Animate in Place' from MAX.\r\n",
-                    DAT_01197794[apAnimGroup->GetMoveAnimGroup()], DAT_011977a4[GetAnimGroupWeaponType(apAnimGroup)],
-                    DAT_011977d8[apAnimGroup->GetType()].name,
+                    g_groupNamesA[apAnimGroup->GetMoveAnimGroup()], xg_IdleNames[GetAnimGroupWeaponType(apAnimGroup)],
+                    g_animGroupInfo_011977d8[apAnimGroup->GetType()].name,
                     (const char*)((
                         const NiFixedString_access&)(((NiAVObject*)(unsigned int)((Animation_Layout*)this)->m_acHeaderData)
                                                          ->GetName())));
@@ -2693,7 +2709,7 @@ void FUN_00493d50_shell::Animation_InitGroupSpeed(TESAnimGroup* apAnimGroup)
         break;
     }
 }
-}  // namespace fnv_00493d50
+}  // namespace fnv_InitGroupSpeed
 
 int __cdecl GetType(unsigned short);
 struct AnimGroupInfo
@@ -2701,7 +2717,7 @@ struct AnimGroupInfo
     int iType;
     int rest[8];
 };
-extern AnimGroupInfo DAT_011977e0[];
+extern AnimGroupInfo g_akAnimGroupInfoTable_011977e0[];
 struct SeqIface
 {
     virtual void vfn_0();
@@ -2711,17 +2727,18 @@ struct SeqIface
     virtual SeqIface* GetSequenceAtIndex(int);
     SeqIface* AnimSequenceMultiple_GetCorrespondingSequence(void*, int);
 };
-struct FUN_004948c0_shell : public Animation
+struct StartGroup_Class : public Animation
 {
     SeqIface* GetSequenceForGroup(unsigned short, int);
     SeqIface* Animation_StartGroup(SeqIface*, unsigned short, int);
 };
-// Looks up the sequence base for a group, resolves its type when type is -1, picks a single or multiple sequence, and passes it to FUN_004949a0.
+// Looks up the sequence base for a group, resolves its type when type is -1, picks a single or multiple sequence, and passes it to StartGroup.
 // @fnv 0x004948c0
+// src: XBOX_RETAIL_PDB 0x004948c0
 // pdb: Animation::StartGroup | Animation.obj | retail, call graph (shared callers), high
 // pdb params: asNewGroup, aeSection
 // pdb locals: etestSection, panimSeq, pseq, pmultiple
-SeqIface* FUN_004948c0_shell::GetSequenceForGroup(unsigned short asNewGroup, int aeSection)
+SeqIface* StartGroup_Class::GetSequenceForGroup(unsigned short asNewGroup, int aeSection)
 {
     AnimSequenceBase* pSeqBase;
     SeqIface* pseqX;
@@ -2731,7 +2748,7 @@ SeqIface* FUN_004948c0_shell::GetSequenceForGroup(unsigned short asNewGroup, int
         return 0;
     iType = aeSection;
     if (iType == -1)
-        iType = DAT_011977e0[GetType(asNewGroup)].iType;
+        iType = g_akAnimGroupInfoTable_011977e0[GetType(asNewGroup)].iType;
     switch (iType)
     {
     case 5:
@@ -2748,8 +2765,8 @@ SeqIface* FUN_004948c0_shell::GetSequenceForGroup(unsigned short asNewGroup, int
     return Animation_StartGroup(pseqX, asNewGroup, aeSection);
 }
 
-namespace fnv_00495740 {
-struct FUN_00495740_shell : public Animation
+namespace fnv_PickBestAnimation {
+struct PickBestAnimation_Class : public Animation
 {
     unsigned short ResolveAnimGroup(unsigned short, bool);
 };
@@ -2766,15 +2783,16 @@ struct AnimGroupInfo
     int unk10;
     int unk14[4];
 };
-extern AnimGroupInfo DAT_011977d8[];
+extern AnimGroupInfo g_animGroupInfo_011977d8[];
 int __cdecl TESAnimGroup_GetWeapon(unsigned short);
 
 // Resolves an animation group to an available sequence group, recursing through variant and iron-sights fallbacks and returning 0 when none is found.
 // @fnv 0x00495740
+// src: XBOX_RETAIL_PDB 0x00495740
 // pdb: Animation::PickBestAnimation | Animation.obj | retail, call graph (shared callers), high
 // pdb params: asAnimGroup, abRecursive
 // pdb locals: panimSeq, sreturnGroup, stestGroup
-unsigned short FUN_00495740_shell::ResolveAnimGroup(unsigned short asAnimGroup, bool abRecursive)
+unsigned short PickBestAnimation_Class::ResolveAnimGroup(unsigned short asAnimGroup, bool abRecursive)
 {
     AnimSequenceBase* panimSeq;
     unsigned short sreturnGroup;
@@ -2794,7 +2812,7 @@ unsigned short FUN_00495740_shell::ResolveAnimGroup(unsigned short asAnimGroup, 
     if (((Animation*)this)->pActorRef == g_thePlayer && (Animation*)this == g_thePlayer->GetAnimation(true) &&
         (asAnimGroup & 0x7000))
     {
-        switch (DAT_011977d8[asAnimGroup & 0xff].sequenceType)
+        switch (g_animGroupInfo_011977d8[asAnimGroup & 0xff].sequenceType)
         {
         case 4:
         case 5:
@@ -2809,7 +2827,7 @@ unsigned short FUN_00495740_shell::ResolveAnimGroup(unsigned short asAnimGroup, 
     if (TESAnimGroup::IsIronSightsAction(asAnimGroup))
         return ResolveAnimGroup(asAnimGroup - 3, true);
 
-    switch (DAT_011977d8[TESAnimGroup::GetType(asAnimGroup)].sequenceType)
+    switch (g_animGroupInfo_011977d8[TESAnimGroup::GetType(asAnimGroup)].sequenceType)
     {
     case 5:
     case 6:
@@ -2887,9 +2905,9 @@ unsigned short FUN_00495740_shell::ResolveAnimGroup(unsigned short asAnimGroup, 
     }
     return 0;
 }
-}  // namespace fnv_00495740
+}  // namespace fnv_PickBestAnimation
 
-namespace fnv_004969b0 {
+namespace fnv_DestroyAndDetachObjectModels {
 struct EBase
 {
     int pad;
@@ -2902,9 +2920,9 @@ struct KFP
     KFModel* p;
     ~KFP();
 };
-struct FUN_004969b0;
-void __cdecl DetachObjectModels(FUN_004969b0*);
-struct FUN_004969b0 : public EBase
+struct DestroyAndDetachObjectModels_Class;
+void __cdecl DetachObjectModels(DestroyAndDetachObjectModels_Class*);
+struct DestroyAndDetachObjectModels_Class : public EBase
 {
     int eFlags;
     int eType;
@@ -2913,18 +2931,19 @@ struct FUN_004969b0 : public EBase
     NP pForwardSequence;
     int m_iSectionValues[2];
     NP m_kSectionEntries[2];
-    ~FUN_004969b0();
+    ~DestroyAndDetachObjectModels_Class();
 };
 // @fnv 0x004969b0
+// src: GUESS 0x004969b0 (confidence: medium)
 // pdb: Animation::SetLipTime | Animation.obj | retail, object-file run extension, low
 // pdb note: debug build links it to AnimIdle::~AnimIdle
 // pdb params: afPercent
 // pdb locals: ftimeDelta
-FUN_004969b0::~FUN_004969b0()
+DestroyAndDetachObjectModels_Class::~DestroyAndDetachObjectModels_Class()
 {
     DetachObjectModels(this);
 }
-}  // namespace fnv_004969b0
+}  // namespace fnv_DestroyAndDetachObjectModels
 
 struct AnimationIdleStateAccess : public LocalAnimIdle
 {
@@ -2941,7 +2960,7 @@ struct HA
     void Actor_SetAnimAction(int, int);
 };
 // @fnv 0x00497040
-// src: COMMUNITY 0x00497040
+// src: XBOX_RETAIL_PDB 0x00497040
 // pdb: AnimIdle::Update | Animation.obj | retail, upstream name already matches, high
 // pdb params: apAnimation
 void AnimationIdleStateAccess::AnimIdle_Update(Animation* apAnimation)
@@ -2964,43 +2983,43 @@ void AnimationIdleStateAccess::AnimIdle_Update(Animation* apAnimation)
     }
 }
 
-namespace fnv_0049bca0 {
-struct FUN_0049bca0_shell : public Animation
+namespace fnv_UpdateBipOnly {
+struct UpdateBipOnly_Class_0049bca0 : public Animation
 {
     void Animation_UpdateBipOnly(float, AnimationVector*, bool);
 };
 
-struct FUN_00440460_S
+struct NiAVObject_View
 {
     void NiAVObject_SetTranslate(const AnimationVector*);
 };
-struct FUN_004efe80_S
+struct UpdateControllers_Class
 {
     void UpdateControllers();
 };
 struct Flt
 {
-    FUN_004efe80_S* Modelloader_GetReferencedThis(float, FUN_00440460_S*);
+    UpdateControllers_Class* Modelloader_GetReferencedThis(float, NiAVObject_View*);
 };
 // @fnv 0x0049bca0
-// src: XBOX_PDB 0x0049bca0
+// src: XBOX_RETAIL_PDB 0x0049bca0
 // pdb: Animation::UpdateBipOnly | Animation.obj | retail, upstream name already matches, high
 // pdb params: afTime, apTranslate, abControllers
-void FUN_0049bca0_shell::Animation_UpdateBipOnly(float afTime, AnimationVector* apTranslate, bool abControllers)
+void UpdateBipOnly_Class_0049bca0::Animation_UpdateBipOnly(float afTime, AnimationVector* apTranslate, bool abControllers)
 {
-    if ((*(FUN_00440460_S**)((char*)this + 0xc)))
-        (*(FUN_00440460_S**)((char*)this + 0xc))->NiAVObject_SetTranslate((AnimationVector*)((char*)this + 0x1c));
-    ((Flt*)((char*)this + 8))->Modelloader_GetReferencedThis(afTime, (*(FUN_00440460_S**)((char*)this + 0xc)))->UpdateControllers();
-    if ((*(FUN_00440460_S**)((char*)this + 0xc)))
+    if ((*(NiAVObject_View**)((char*)this + 0xc)))
+        (*(NiAVObject_View**)((char*)this + 0xc))->NiAVObject_SetTranslate((AnimationVector*)((char*)this + 0x1c));
+    ((Flt*)((char*)this + 8))->Modelloader_GetReferencedThis(afTime, (*(NiAVObject_View**)((char*)this + 0xc)))->UpdateControllers();
+    if ((*(NiAVObject_View**)((char*)this + 0xc)))
     {
         if (apTranslate)
         {
-            *apTranslate = *reinterpret_cast<AnimationVector*>(((TESDataHandler*)(*(FUN_00440460_S**)((char*)this + 0xc)))->GetTESEyesList());
+            *apTranslate = *reinterpret_cast<AnimationVector*>(((TESDataHandler*)(*(NiAVObject_View**)((char*)this + 0xc)))->GetTESEyesList());
         }
-        (*(FUN_00440460_S**)((char*)this + 0xc))->NiAVObject_SetTranslate(&AnimationVector::ZERO);
+        (*(NiAVObject_View**)((char*)this + 0xc))->NiAVObject_SetTranslate(&AnimationVector::ZERO);
     }
 }
-}  // namespace fnv_0049bca0
+}  // namespace fnv_UpdateBipOnly
 
 struct AnimSequenceBase;
 struct MapItem
@@ -3025,6 +3044,7 @@ struct MapBase
 
 // Looks up the key in the hash bucket; updates the existing item's value, or allocates a new item, inserts it at the bucket head and increments the count.
 // @fnv 0x0049c170
+// src: XBOX_DEBUG_PDB 0x0049c170
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned short,AnimSequenceBase *>::SetAt | Animation.obj | debug, call graph, high
 // pdb params: key, val
 // pdb locals: pkItem, uiIndex, uiDepth
@@ -3061,49 +3081,49 @@ void __fastcall FinishScriptRunLockIfActive(void* p)
         FinishScriptRunLock((char*)p + 0x10);
 }
 
-extern float DAT_0101d890;
+extern float kFloat_3p40282e38_0101d890;
 
 // @fnv 0x004954c0
 void __fastcall SetNegatedGlobal(void* thisPtr)
 {
-    *(float*)((char*)thisPtr + 0x48) = -DAT_0101d890;
+    *(float*)((char*)thisPtr + 0x48) = -kFloat_3p40282e38_0101d890;
 }
 
-struct FUN_00497280_shell
+struct GetFieldAt124_Class
 {
     unsigned int fieldAt124;
     unsigned int GetFieldAt124();
 };
 
 // @fnv 0x00497280
-unsigned int FUN_00497280_shell::GetFieldAt124()
+unsigned int GetFieldAt124_Class::GetFieldAt124()
 {
     return *(unsigned int*)((char*)this + 0xDC);
 }
 
-extern NiFixedString* DAT_011c61bc;
+extern NiFixedString* g_pkNodeNameMagicNode;
 
 // @fnv 0x00499b70
 // src: XBOX_PDB 0x00499b70
 NiFixedString* __cdecl FixedStrings_QMagicNode()
 {
-    return DAT_011c61bc;
+    return g_pkNodeNameMagicNode;
 }
 
-extern NiFixedString* DAT_011c61c0;
+extern NiFixedString* g_pkNodeNameSpecialIdle_Cast;
 
 // @fnv 0x00499b80
 // src: COMMUNITY 0x00499b80
 NiFixedString* __cdecl get_g_SpecialIdle_Cast()
 {
-    return DAT_011c61c0;
+    return g_pkNodeNameSpecialIdle_Cast;
 }
 
-bool __fastcall _ref_008256d0(void* pThis);
+bool __fastcall IsEmpty_008256d0(void* pThis);
 
-struct FUN_00726070_standin
+struct BSstrcat_Class
 {
-    FUN_00726070_standin* FUN_00726070();
+    BSstrcat_Class* BSstrcat_00726070();
 };
 
 // @fnv 0x0049bd30
@@ -3113,13 +3133,13 @@ struct FUN_00726070_standin
 int __fastcall Animation_GetAnimsLoadingCount(void* pThis)
 {
     int count = 0;
-    if (!_ref_008256d0((char*)pThis + 0x104))
+    if (!IsEmpty_008256d0((char*)pThis + 0x104))
     {
-        FUN_00726070_standin* list = (FUN_00726070_standin*)((char*)pThis + 0x104);
+        BSstrcat_Class* list = (BSstrcat_Class*)((char*)pThis + 0x104);
         while (list)
         {
             ++count;
-            list = list->FUN_00726070();
+            list = list->BSstrcat_00726070();
         }
     }
     return count;
@@ -3135,7 +3155,7 @@ typedef char _sizecheck_NiRTTI[sizeof(NiRTTI) == 8 ? 1 : -1];
 
 
 // @fnv 0x00653270
-// src: XBOX_PDB 0x00653270
+// src: XBOX_DEBUG_PDB 0x00653270
 // pdb: NiObject::DynamicCast | ModelLoader.obj | debug, call graph, medium
 // pdb params: pkRTTI, pkObject
 NiObject* __cdecl NiObject_DynamicCast(NiRTTI const* pkRTTI, NiObject* pkObject)
@@ -3151,18 +3171,18 @@ struct FileListNode
     const char** GetItem();
     AnimationList<const char*>* GetNext();
 };
-struct FUN_00490330_t : public Animation
+struct AddSpecialAnimations_Class : public Animation
 {
     void Animation_AddSpecialAnimations(AnimationList<const char*>* apFileList, const char* apPath);
 };
 
 // Builds a path from apPath, "SpecialAnims" and each file name, loads the KF model and adds it as an animation.
 // @fnv 0x00490330
-// src: COMMUNITY 0x00490330
+// src: XBOX_RETAIL_PDB 0x00490330
 // pdb: Animation::AddSpecialAnimations | Animation.obj | retail, string-set bridge, high
 // pdb params: apFileList, apPath
 // pdb locals: pfileList, pkfModel, message, pfilename, bqueueAnims
-void FUN_00490330_t::Animation_AddSpecialAnimations(AnimationList<const char*>* apFileList, const char* apPath)
+void AddSpecialAnimations_Class::Animation_AddSpecialAnimations(AnimationList<const char*>* apFileList, const char* apPath)
 {
     AnimationList<const char*>* pfileList;
     if (!apFileList)
@@ -3184,31 +3204,31 @@ void FUN_00490330_t::Animation_AddSpecialAnimations(AnimationList<const char*>* 
     }
 }
 
-namespace fnv_004955c0 {
-struct FUN_00496080_t
+namespace fnv_ForceSection {
+struct ClearGroup_Class
 {
     void Animation_ClearGroup(int, float);
 };
-struct FUN_00494710_shell
+struct GroupLoaded_Class
 {
     bool Animation_GroupLoaded(unsigned short);
 };
 struct SeqIface;
-struct FUN_004948c0_shell
+struct StartGroup_Class
 {
     SeqIface* Animation_StartGroup(SeqIface*, unsigned short, int);
 };
-struct FUN_004955c0_t : public Animation
+struct ForceSection_Class : public Animation
 {
     void Animation_ForceSection(int aeSection, unsigned short asNewGroup, int aeNewAction, float afNewTime, bool aiSequenceIndex);
 };
 
 // @fnv 0x004955c0
-// src: XBOX_PDB 0x004955c0
+// src: XBOX_RETAIL_PDB 0x004955c0
 // pdb: Animation::ForceSection | Animation.obj | retail, upstream name already matches, high
 // pdb params: aeSection, asNewGroup, aeNewAction, afNewTime, aiSequenceIndex
 // pdb locals: esection, panimSeq, pseq
-void FUN_004955c0_t::Animation_ForceSection(int aeSection, unsigned short asNewGroup, int aeNewAction, float afNewTime, bool aiSequenceIndex)
+void ForceSection_Class::Animation_ForceSection(int aeSection, unsigned short asNewGroup, int aeNewAction, float afNewTime, bool aiSequenceIndex)
 {
     int iSlot = aeSection;
     switch (iSlot)
@@ -3222,7 +3242,7 @@ void FUN_004955c0_t::Animation_ForceSection(int aeSection, unsigned short asNewG
     }
     if (aeNewAction == -1)
     {
-        ((FUN_00496080_t*)this)->Animation_ClearGroup(aeSection, 0.0f);
+        ((ClearGroup_Class*)this)->Animation_ClearGroup(aeSection, 0.0f);
         if (asNewGroup != 0xff)
         {
             AnimSequenceBase* pAnimSeqBase;
@@ -3239,13 +3259,13 @@ void FUN_004955c0_t::Animation_ForceSection(int aeSection, unsigned short asNewG
     }
     else
     {
-        if (((FUN_00494710_shell*)this)->Animation_GroupLoaded(asNewGroup))
+        if (((GroupLoaded_Class*)this)->Animation_GroupLoaded(asNewGroup))
         {
             AnimSequenceBase* pBase;
             if (pAnimSequenceMap->GetAt(asNewGroup, pBase))
             {
                 BSAnimGroupSequence* pSequence = pBase->GetSequenceAtIndex(aiSequenceIndex);
-                ((FUN_004948c0_shell*)this)->Animation_StartGroup((SeqIface*)pSequence, asNewGroup, aeSection);
+                ((StartGroup_Class*)this)->Animation_StartGroup((SeqIface*)pSequence, asNewGroup, aeSection);
             }
             action[iSlot] = (ANIM_GROUP_ACTION)aeNewAction;
         }
@@ -3253,7 +3273,7 @@ void FUN_004955c0_t::Animation_ForceSection(int aeSection, unsigned short asNewG
     group[iSlot] = asNewGroup;
     time = afNewTime;
 }
-}  // namespace fnv_004955c0
+}  // namespace fnv_ForceSection
 
 
 // No shared VATS.h exists; the global at 0x011f2250 and its command accessor at 0x009c71c0 identify VATS.
@@ -3263,19 +3283,20 @@ class VATS
   public:
     unsigned int GetFlags();
     void* GetTarget();
-    int FUN_0044ddc0();
+    int GetFlags_0044ddc0_2();
     float GetTargetUpdateMult();
 };
-extern VATS DAT_011f2250;
-struct FUN_00498d30_t : public Animation
+extern VATS actorVats_011f2250;
+struct SpecialIdleWorking_Class : public Animation
 {
     bool HasIdleForm(TESIdleForm* apIdleForm);
 };
 
 // @fnv 0x00498d30
+// src: XBOX_DEBUG_PDB 0x00498d30
 // pdb: Animation::SpecialIdleWorking | Animation.obj | debug, call graph (shared callers), high
 // pdb params: apIdleForm
-bool FUN_00498d30_t::HasIdleForm(TESIdleForm* apIdleForm)
+bool SpecialIdleWorking_Class::HasIdleForm(TESIdleForm* apIdleForm)
 {
     if (spAnimIdle && ((Script*)(LocalAnimIdle*)spAnimIdle)->GetText() == (void*)apIdleForm &&
         ((LocalAnimIdle*)spAnimIdle)->GetFlags() != 1)
@@ -3287,20 +3308,20 @@ bool FUN_00498d30_t::HasIdleForm(TESIdleForm* apIdleForm)
     {
         if (((Script*)(LocalAnimIdle*)spAnimIdleFreeWhenInactiveA[0])->GetText() == (void*)apIdleForm)
             return true;
-        else if (DAT_011f2250.GetFlags() == 4 && ((LocalAnimIdle*)spAnimIdleFreeWhenInactiveA[0])->GetControllerSequence())
+        else if (actorVats_011f2250.GetFlags() == 4 && ((LocalAnimIdle*)spAnimIdleFreeWhenInactiveA[0])->GetControllerSequence())
             return true;
     }
     if (spAnimIdleFreeWhenInactiveA[1])
     {
         if (((Script*)(LocalAnimIdle*)spAnimIdleFreeWhenInactiveA[1])->GetText() == (void*)apIdleForm)
             return true;
-        else if (DAT_011f2250.GetFlags() == 4 && ((LocalAnimIdle*)spAnimIdleFreeWhenInactiveA[1])->GetControllerSequence())
+        else if (actorVats_011f2250.GetFlags() == 4 && ((LocalAnimIdle*)spAnimIdleFreeWhenInactiveA[1])->GetControllerSequence())
             return true;
     }
     return false;
 }
 
-extern Setting g_011cfcec;
+extern Setting fVATSTargetTimeUpdateMult;
 
 float __cdecl BSTimer_QGlobalTimeMultiplierTarget();
 struct CameraShotHelper
@@ -3310,7 +3331,7 @@ struct CameraShotHelper
 };
 
 // @fnv 0x009c8d60
-// src: XBOX_PDB 0x009c8d60
+// src: XBOX_RETAIL_PDB 0x009c8d60
 // pdb: VATS::GetTargetUpdateMult | VATS.obj | retail, upstream name already matches, high
 // pdb locals: ftargetUpdateMult
 float VATS::GetTargetUpdateMult()
@@ -3324,37 +3345,37 @@ float VATS::GetTargetUpdateMult()
                  (*(CameraShotHelper**)((char*)this + 0x10))->GetField4C() > 0.0)
             fMultiplier = (*(CameraShotHelper**)((char*)this + 0x10))->GetField4C();
         else
-            fMultiplier = *g_011cfcec.Float();
+            fMultiplier = *fVATSTargetTimeUpdateMult.Float();
     }
     fMultiplier = BSTimer_QGlobalTimeMultiplierTarget() / hkpCharacterContext::GetReferenceTimeStep() * fMultiplier;
     return fMultiplier;
 }
 
-struct FUN_0048ef90_shell
+struct AnimSequenceSingle_GetSequenceToPlay_Class
 {
     unsigned int __thiscall AnimSequenceSingle_GetSequenceToPlay(unsigned int dummy);
 };
 
 // @fnv 0x0048ef90
 // src: COMMUNITY 0x0048ef90
-unsigned int __thiscall FUN_0048ef90_shell::AnimSequenceSingle_GetSequenceToPlay(unsigned int dummy)
+unsigned int __thiscall AnimSequenceSingle_GetSequenceToPlay_Class::AnimSequenceSingle_GetSequenceToPlay(unsigned int dummy)
 {
     return *(unsigned int*)((char*)this + 4);
 }
 
-struct FUN_0048efb0_shell
+struct AnimSequenceSingle_GetSequenceIndex_Class
 {
     char AnimSequenceSingle_GetSequenceIndex(int arg1);
 };
 
 // @fnv 0x0048efb0
 // src: XBOX_PDB 0x0048efb0
-char FUN_0048efb0_shell::AnimSequenceSingle_GetSequenceIndex(int arg1)
+char AnimSequenceSingle_GetSequenceIndex_Class::AnimSequenceSingle_GetSequenceIndex(int arg1)
 {
     return -1;
 }
 
-struct FUN_00493880_shell
+struct SetFlag_Class
 {
     unsigned char m_flags;
     void SetFlag(bool set, unsigned char mask);
@@ -3362,7 +3383,7 @@ struct FUN_00493880_shell
 
 // Sets or clears the bits of m_flags selected by mask, according to set.
 // @fnv 0x00493880
-void FUN_00493880_shell::SetFlag(bool set, unsigned char mask)
+void SetFlag_Class::SetFlag(bool set, unsigned char mask)
 {
     if (set)
         m_flags |= mask;
@@ -3370,59 +3391,59 @@ void FUN_00493880_shell::SetFlag(bool set, unsigned char mask)
         m_flags &= ~mask;
 }
 
-struct FUN_00493990_shell
+struct HasFlag_Class
 {
     bool HasFlag(unsigned char aFlag);
 };
 
 // @fnv 0x00493990
-bool FUN_00493990_shell::HasFlag(unsigned char aFlag)
+bool HasFlag_Class::HasFlag(unsigned char aFlag)
 {
     return (*reinterpret_cast<unsigned char*>(this) & aFlag) != 0;
 }
 
-namespace fnv_004939b0 {
-struct ST_00493860
+namespace fnv_SetDelayUpdateScenegraph {
+struct SetMoved_Class
 {
     void SetFlag(bool, int);
     void Animation_SetDelayUpdateScenegraph(bool abFlag);
 };
 
-void ST_00493860::SetFlag(bool, int)
+void SetMoved_Class::SetFlag(bool, int)
 {}
 
 // @fnv 0x004939b0
-// src: XBOX_PDB 0x004939b0
+// src: XBOX_DEBUG_PDB 0x004939b0
 // pdb: Animation::SetDelayUpdateScenegraph | Animation.obj | debug, upstream name already matches, high
 // pdb params: abFlag
-void ST_00493860::Animation_SetDelayUpdateScenegraph(bool abFlag)
+void SetMoved_Class::Animation_SetDelayUpdateScenegraph(bool abFlag)
 {
     SetFlag(abFlag, 2);
 }
-}  // namespace fnv_004939b0
+}  // namespace fnv_SetDelayUpdateScenegraph
 
-struct FUN_00495560_shell
+struct GetFieldAt_Class
 {
     int m_01c4;
     int GetFieldAt(int index);
 };
 
 // @fnv 0x00495560
-int FUN_00495560_shell::GetFieldAt(int index)
+int GetFieldAt_Class::GetFieldAt(int index)
 {
     return *(int*)((char*)this + 0x1c4 + index * 4);
 }
 
 
 
-extern float DAT_0101d890;
+extern float kFloat_3p40282e38_0101d890;
 
-// If abFlag is false, stores the negated DAT_0101d890 into the float at this+0x1c.
+// If abFlag is false, stores the negated kFloat_3p40282e38_0101d890 into the float at this+0x1c.
 // @fnv 0x004964a0
 void NiQuatTransform::SetScaleValid(bool abFlag)
 {
     if (!abFlag)
-        m_fScale = -DAT_0101d890;
+        m_fScale = -kFloat_3p40282e38_0101d890;
 }
 
 
@@ -3435,50 +3456,51 @@ void AnimationActorOperations::SetByteAt14E(unsigned char value)
 
 
 
-struct FUN_004970e0_shell
+struct SetSequence_Class
 {
     GO m_GO;
     void AssignGO(void* p);
 };
 
 // @fnv 0x004970e0
+// src: XBOX_DEBUG_PDB 0x004970e0
 // pdb: AnimIdle::SetSequence | Animation.obj | debug, object-file gap fill, medium
 // pdb params: apSeq
-void FUN_004970e0_shell::AssignGO(void* apValue)
+void SetSequence_Class::AssignGO(void* apValue)
 {
     ((GO*)((char*)this + 0x18))->operator=(apValue);
 }
 
-struct FUN_0049bd90_shell : KFModel
+struct RemoveObject_Class : KFModel
 {
     void Animation_RemoveObject(void* apObject);
 };
 
-struct FUN_004f05c0_shell
+struct ApplyFlagsToEntries_Class
 {
     void ApplyFlagsToEntries(void* a1);
 };
 
-void FUN_004f05c0_shell::ApplyFlagsToEntries(void* a1)
+void ApplyFlagsToEntries_Class::ApplyFlagsToEntries(void* a1)
 {}
 
 // @fnv 0x0049bd90
-// src: COMMUNITY 0x0049bd90
+// src: XBOX_DEBUG_PDB 0x0049bd90
 // pdb: Animation::RemoveObject | Animation.obj | debug, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: pn
-void FUN_0049bd90_shell::Animation_RemoveObject(void* apObject)
+void RemoveObject_Class::Animation_RemoveObject(void* apObject)
 {
     void* seq = GetControllerSequence();
     if (seq)
-        ((FUN_004f05c0_shell*)seq)->ApplyFlagsToEntries(apObject);
+        ((ApplyFlagsToEntries_Class*)seq)->ApplyFlagsToEntries(apObject);
 }
 
 
 
 // This entry point calls slot 0x04 with the assignment signature.
 // @fnv 0x0048f080
-// src: XBOX_PDB 0x0048f080
+// src: XBOX_RETAIL_PDB 0x0048f080
 // pdb: AnimSequenceSingle::RemoveSequence | Animation.obj | retail, upstream name already matches, high
 // pdb params: apSeq, abReleaseModelLoader
 bool AnimSequenceSingle::RemoveSequence(BSAnimGroupSequence* apSeq, bool abReleaseModelLoader)
@@ -3494,6 +3516,7 @@ bool AnimSequenceSingle::RemoveSequence(BSAnimGroupSequence* apSeq, bool abRelea
 
 void __cdecl _Deallocate(void*);
 // @fnv 0x0048f1d0
+// src: EXE 0x0048f1d0
 // pdb: AnimSequenceMultiple::`scalar deleting destructor' | Animation.obj | retail, vtable slot, high
 void* AnimSequenceMultiple::ScalarDeletingDestructor(unsigned int flags)
 {
@@ -3506,17 +3529,18 @@ void* AnimSequenceMultiple::ScalarDeletingDestructor(unsigned int flags)
 
 
 void __cdecl _Deallocate(void*);
-struct S48f370
+struct NiTList_TESObjectREFR
 {
-    void ForwardCall_0054da00();
-    void* FUN_0048f370(unsigned int);
+    void NiTList_TESObjectREFR_Destruct();
+    void* DeleteAnimSequenceList(unsigned int);
 };
-// Calls FUN_0054da00 on this, deallocates this when flags has bit 1 set, and returns this.
+// Calls NiTList_TESObjectREFR on this, deallocates this when flags has bit 1 set, and returns this.
 // @fnv 0x0048f370
+// src: GUESS 0x0048f370 (confidence: medium)
 // pdb: NiTList<BSAnimGroupSequence const *>::~NiTList<BSAnimGroupSequence const *> | Animation.obj | debug, object-file run extension, low
-void* S48f370::FUN_0048f370(unsigned int flags)
+void* NiTList_TESObjectREFR::DeleteAnimSequenceList(unsigned int flags)
 {
-    this->ForwardCall_0054da00();
+    this->NiTList_TESObjectREFR_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -3528,9 +3552,9 @@ struct ThisStub
     void Animation_UpdateSceneGraphNoController();
     void Animation_UpdateMovement(void* apRef);
 };
-// Calls UpdateAnimationForRef with apRef, then calls FUN_00493bd0.
+// Calls UpdateAnimationForRef with apRef, then calls UpdateSceneGraphNoController.
 // @fnv 0x00493900
-// src: XBOX_PDB 0x00493900
+// src: XBOX_RETAIL_PDB 0x00493900
 // pdb: Animation::UpdateMovement | Animation.obj | retail, upstream name already matches, high
 // pdb params: apRef
 void ThisStub::Animation_UpdateMovement(void* apRef)
@@ -3539,18 +3563,18 @@ void ThisStub::Animation_UpdateMovement(void* apRef)
     Animation_UpdateSceneGraphNoController();
 }
 
-struct C00493930
+struct Animation_View
 {
     bool Animation_GetDelayUpdateScenegraph();
     void Animation_SetDelayUpdateScenegraph(int);
     void Animation_UpdateSceneGraphNoController();
     bool Animation_UpdateQueuedScenegraph();
 };
-// If FUN_00493970 succeeds, calls FUN_00493bd0 and FUN_004939b0(0), then returns true; otherwise returns false.
+// If GetDelayUpdateScenegraph succeeds, calls UpdateSceneGraphNoController and SetDelayUpdateScenegraph(0), then returns true; otherwise returns false.
 // @fnv 0x00493930
-// src: XBOX_PDB 0x00493930
+// src: XBOX_RETAIL_PDB 0x00493930
 // pdb: Animation::UpdateQueuedScenegraph | Animation.obj | retail, upstream name already matches, high
-bool C00493930::Animation_UpdateQueuedScenegraph()
+bool Animation_View::Animation_UpdateQueuedScenegraph()
 {
     if (Animation_GetDelayUpdateScenegraph())
     {
@@ -3561,14 +3585,14 @@ bool C00493930::Animation_UpdateQueuedScenegraph()
     return false;
 }
 
-extern float DAT_0101d890;
+extern float kFloat_3p40282e38_0101d890;
 
-// If b is false, sets field0 to the negation of DAT_0101d890.
+// If b is false, sets field0 to the negation of kFloat_3p40282e38_0101d890.
 // @fnv 0x00496440
 void NiQuatTransform::SetTranslateValid(bool b)
 {
     if (!b)
-        m_kTranslate = -DAT_0101d890;
+        m_kTranslate = -kFloat_3p40282e38_0101d890;
 }
 
 // pdb: class Modifier, size 0x8 (here 0x1), 2 members
@@ -3576,16 +3600,17 @@ struct Modifier
 {
     void SetValue(float);
 };
-extern float DAT_0101d890;
+extern float kFloat_3p40282e38_0101d890;
 
-// If flag is false, sets the modifier's value to the negation of DAT_0101d890.
+// If flag is false, sets the modifier's value to the negation of kFloat_3p40282e38_0101d890.
 // @fnv 0x00496470
+// src: XBOX_DEBUG_PDB 0x00496470
 // pdb: NiQuatTransform::SetRotateValid | Animation.obj | debug, upstream name already matches, high
 // pdb params: bValid
 void NiQuatTransform::SetRotateValid(bool bValid)
 {
     if (!bValid)
-        ((Modifier*)&m_kRotate)->SetValue(-DAT_0101d890);
+        ((Modifier*)&m_kRotate)->SetValue(-kFloat_3p40282e38_0101d890);
 }
 
 struct EBase
@@ -3593,15 +3618,16 @@ struct EBase
     ~EBase();
 };
 void __cdecl _delete(void*, unsigned int);
-struct FUN_004968e0_shell : EBase
+struct NiRefObject_View : EBase
 {
-    void* FUN_004968e0(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // Runs the base destructor, frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x004968e0
+// src: EXE 0x004968e0
 // pdb: NiRefObject::`scalar deleting destructor' | Animation.obj | retail, vtable slot, high
 // pdb params: this
-void* FUN_004968e0_shell::FUN_004968e0(unsigned int flags)
+void* NiRefObject_View::ScalarDeletingDestructor(unsigned int flags)
 {
     this->EBase::~EBase();
     if (flags & 1)
@@ -3609,7 +3635,7 @@ void* FUN_004968e0_shell::FUN_004968e0(unsigned int flags)
     return this;
 }
 
-namespace fnv_00498230 {
+namespace fnv_Animation_SpecialIdlePlay {
 struct Flt
 {
     operator unsigned int() const;
@@ -3641,9 +3667,9 @@ bool Holder::Animation_SpecialIdlePlay(void* apActor)
     }
     return false;
 }
-}  // namespace fnv_00498230
+}  // namespace fnv_Animation_SpecialIdlePlay
 
-namespace fnv_004985b0 {
+namespace fnv_SpecialIdlePlaying {
 struct Flt
 {
     operator unsigned int() const;
@@ -3652,49 +3678,52 @@ struct TESObjectREFR_GetFlags_Helper
 {
     unsigned int CallGetFlags();
 };
-struct FUN_004985b0_Owner
+struct Animation_Owner
 {
     bool IsFlaggedAsTwo();
 };
 // @fnv 0x004985b0
+// src: XBOX_DEBUG_PDB 0x004985b0
 // pdb: Animation::SpecialIdlePlaying | Animation.obj | debug, call graph, high
-bool FUN_004985b0_Owner::IsFlaggedAsTwo()
+bool Animation_Owner::IsFlaggedAsTwo()
 {
     if ((unsigned int)*(Flt*)((char*)this + 0x124) == 0)
         return 0;
     return ((TESObjectREFR_GetFlags_Helper*)(unsigned int)*(Flt*)((char*)this + 0x124))->CallGetFlags() == 2;
 }
-}  // namespace fnv_004985b0
+}  // namespace fnv_SpecialIdlePlaying
 
-struct S_0049c050
+struct NiTPointerMap_unsigned_short_AnimSequenceBase
 {
     void NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_NiTMapBase(int);
     void* Construct(int);
 };
-extern int DAT_0101ded0;
-// Calls FUN_0049c100 with a, stores the address of DAT_0101ded0 into this, and returns this.
+extern int _NiTPointerMap_GPAVAnimSequenceBase_vtable;
+// Calls NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_NiTMapBase with a, stores the address of _NiTPointerMap_GPAVAnimSequenceBase_vtable into this, and returns this.
 // @fnv 0x0049c050
+// src: XBOX_DEBUG_PDB 0x0049c050
 // pdb: NiTPointerMap<unsigned short,AnimSequenceBase *>::NiTPointerMap<unsigned short,AnimSequenceBase *> | Animation.obj | debug, object-file gap fill, medium
 // pdb params: uiHashSize
-void* S_0049c050::Construct(int a)
+void* NiTPointerMap_unsigned_short_AnimSequenceBase::Construct(int a)
 {
     NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_NiTMapBase(a);
-    *(void**)this = (void*)&DAT_0101ded0;
+    *(void**)this = (void*)&_NiTPointerMap_GPAVAnimSequenceBase_vtable;
     return this;
 }
 
 void __cdecl _Deallocate(void*);
-struct Holder_49c080
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_Holder
 {
-    void FUN_0049c510();
-    void* FUN_0049c080(unsigned int);
+    void DestroyKFModelList_Class();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_0049c510, frees this when flags has bit 0 set, and returns this.
+// Calls DestroyKFModelList_Class, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x0049c080
+// src: EXE 0x0049c080
 // pdb: NiTPointerMap<unsigned short,AnimSequenceBase *>::`scalar deleting destructor' | Animation.obj | retail, vtable slot, high
-void* Holder_49c080::FUN_0049c080(unsigned int flags)
+void* NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_Holder::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0049c510();
+    DestroyKFModelList_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -3713,35 +3742,35 @@ TESForm* AnimationFormList::FindOrSelf(TESForm* const& form)
     return ptr ? RemoveNode(&ptr) : form;
 }
 
-struct FUN_004bc1f0_S
+struct SetTranslate_Class
 {
-    void NiAVObject_SetTranslate_004bc1f0(float, float, float);
+    void SetTranslate_004bc1f0(float, float, float);
 };
-extern float const g_011da6a4_arg1;
-struct S00739970
+extern float const fRSMFaceSliderDefaultMin_default;
+struct BlackJackMenu
 {
     unsigned char _pad[0x0DBC];
-    FUN_004bc1f0_S* _p;
+    SetTranslate_Class* _p;
     void BlackJackMenu_SetSideHandVisibility(bool);
 };
-// Calls FUN_004bc1f0 on _p with zero x/y and a z of g_011da6a4_arg1 when b is false, or 0.0 when b is true.
+// Calls SetTranslate on _p with zero x/y and a z of fRSMFaceSliderDefaultMin_default when b is false, or 0.0 when b is true.
 // @fnv 0x00739970
-// src: XBOX_PDB 0x00739970
+// src: XBOX_DEBUG_PDB 0x00739970
 // pdb: BlackJackMenu::SetSideHandVisibility | BlackJackMenu.obj | debug, upstream name already matches, high
 // pdb params: bVisible
-void S00739970::BlackJackMenu_SetSideHandVisibility(bool bVisible)
+void BlackJackMenu::BlackJackMenu_SetSideHandVisibility(bool bVisible)
 {
     if (!bVisible)
     {
-        _p->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, g_011da6a4_arg1);
+        _p->SetTranslate_004bc1f0(0.0f, 0.0f, fRSMFaceSliderDefaultMin_default);
     }
     else
     {
-        _p->NiAVObject_SetTranslate_004bc1f0(0.0f, 0.0f, 0.0f);
+        _p->SetTranslate_004bc1f0(0.0f, 0.0f, 0.0f);
     }
 }
 
-namespace fnv_00921e30 {
+namespace fnv_GetSpecialIdleSequence {
 struct Flt
 {
     operator unsigned int() const;
@@ -3753,18 +3782,19 @@ struct StandIn
     BSAnimGroupSequence* Animation_GetSpecialIdleSequence();
 };
 // @fnv 0x00921e30
-// src: XBOX_PDB 0x00921e30
+// src: XBOX_DEBUG_PDB 0x00921e30
 // pdb: Animation::GetSpecialIdleSequence | MiddleHighProcess.obj | debug, upstream name already matches, high
 BSAnimGroupSequence* StandIn::Animation_GetSpecialIdleSequence()
 {
     return m_kHandle ? ((LocalAnimIdle*)(unsigned int)m_kHandle)->GetControllerSequence() : 0;
 }
-}  // namespace fnv_00921e30
+}  // namespace fnv_GetSpecialIdleSequence
 
 
 
 
 // @fnv 0x004937c0
+// src: XBOX_DEBUG_PDB 0x004937c0
 // pdb: TESAnimGroup::IsAimAction | Animation.obj | debug, call graph, high
 bool __fastcall IsAimAnimGroup(TESAnimGroup* group)
 {
@@ -3772,42 +3802,43 @@ bool __fastcall IsAimAnimGroup(TESAnimGroup* group)
 }
 
 
-namespace fnv_004937e0 {
+namespace fnv_IsAttackAction {
 
 
 // @fnv 0x004937e0
+// src: XBOX_DEBUG_PDB 0x004937e0
 // pdb: TESAnimGroup::IsAttackAction | Animation.obj | debug, call graph, high
 bool __fastcall IsAnimGroupActionValid(TESAnimGroup* group)
 {
     return TESAnimGroup::IsActionTypeValid(group->sType);
 }
-}  // namespace fnv_004937e0
+}  // namespace fnv_IsAttackAction
 
-namespace fnv_00493970 {
-struct FUN_00493990_shell
+namespace fnv_GetDelayUpdateScenegraph {
+struct HasFlag_Class
 {
     bool HasFlag(unsigned char);
     bool Animation_GetDelayUpdateScenegraph();
 };
 
 // @fnv 0x00493970
-// src: XBOX_PDB 0x00493970
+// src: XBOX_DEBUG_PDB 0x00493970
 // pdb: Animation::GetDelayUpdateScenegraph | Animation.obj | debug, upstream name already matches, high
-bool FUN_00493990_shell::Animation_GetDelayUpdateScenegraph()
+bool HasFlag_Class::Animation_GetDelayUpdateScenegraph()
 {
     return HasFlag(2);
 }
-}  // namespace fnv_00493970
+}  // namespace fnv_GetDelayUpdateScenegraph
 
 extern "C" void* _NiMalloc(unsigned int);
-extern int DAT_0101def0;
-struct FUN_0049c100_shell
+extern int NiTMapBase_V_NiTPointerAllocator_I_vtable;
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_NiTMapBase_Class
 {
     void* vft;
     int count;
     void* data;
     int unused;
-    FUN_0049c100_shell* NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_NiTMapBase(int n);
+    NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_NiTMapBase_Class* NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_NiTMapBase(int n);
 };
 // Sets the vtable, stores n in count, allocates count*4 zeroed bytes into data and returns this.
 // @fnv 0x0049c100
@@ -3815,9 +3846,9 @@ struct FUN_0049c100_shell
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned short,AnimSequenceBase *>::NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned short,AnimSequenceBase *> | Animation.obj | debug, object-file run extension, low
 // pdb params: uiHashSize
 // pdb locals: uiSize
-FUN_0049c100_shell* FUN_0049c100_shell::NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_NiTMapBase(int aiCount)
+NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_NiTMapBase_Class* NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_NiTMapBase_Class::NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_NiTMapBase(int aiCount)
 {
-    vft = (void*)&DAT_0101def0;
+    vft = (void*)&NiTMapBase_V_NiTPointerAllocator_I_vtable;
     count = aiCount;
     unused = 0;
     unsigned int uiSize = count * 4;
@@ -3826,13 +3857,13 @@ FUN_0049c100_shell* FUN_0049c100_shell::NiTMapBase_NiTPointerAllocator_unsigned_
     return this;
 }
 
-namespace fnv_00495d50 {
+namespace fnv_GetValueForIndex {
 struct Flt
 {
     unsigned char _d[0x18];
     operator unsigned int() const;
 };
-struct Holder_00495d50
+struct GetValueForIndex_Holder
 {
     unsigned char _pad0[0xE];
     unsigned char f0E;
@@ -3844,13 +3875,13 @@ struct Holder_00495d50
 };
 // Returns v18 when f0E is 1 and a equals f0F, otherwise converts p14[a] to unsigned int.
 // @fnv 0x00495d50
-unsigned int Holder_00495d50::GetValueForIndex(unsigned char a)
+unsigned int GetValueForIndex_Holder::GetValueForIndex(unsigned char a)
 {
     if (f0E == 1 && a == f0F)
         return v18;
     return (unsigned int)p14[a];
 }
-}  // namespace fnv_00495d50
+}  // namespace fnv_GetValueForIndex
 
 struct SeqHack
 {
@@ -3862,7 +3893,7 @@ struct SeqHack
 };
 struct GrpHack
 {
-    TESAnimGroup* FUN_0048f7f0();
+    TESAnimGroup* BSAnimGroupSequence_GetAnimGroup();
 };
 struct HackAnim
 {
@@ -3872,7 +3903,7 @@ struct HackAnim
 };
 // Looks up the sequence for asGroup in the map and returns the anim group from its sequence, or null if not found.
 // @fnv 0x00496500
-// src: XBOX_RETAIL_PDB 0x00496500 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00496500
 // pdb: Animation::GetTESAnimGroup | Animation.obj | retail, call graph, high
 // pdb params: asGroup
 // pdb locals: panimSeq
@@ -3881,7 +3912,7 @@ TESAnimGroup* HackAnim::Animation_GetTESAnimGroup(unsigned short asGroup)
     AnimSequenceBase* panimSeq;
     if (m_pOwnerReference->GetAt(asGroup, panimSeq))
     {
-        return ((GrpHack*)((SeqHack*)panimSeq)->GetSeq(-1))->FUN_0048f7f0();
+        return ((GrpHack*)((SeqHack*)panimSeq)->GetSeq(-1))->BSAnimGroupSequence_GetAnimGroup();
     }
     return 0;
 }
@@ -4053,8 +4084,8 @@ unsigned short Animation_GetAnimationSaveSize(void* apRef, void* apAnimation)
     return usSize;
 }
 
-namespace fnv_00490e60 {
-struct FUN_00490e60_shell : public Animation
+namespace fnv_ShouldQueueSequenceCloning {
+struct ShouldQueueSequenceCloning_Class : public Animation
 {
     bool ShouldQueueAnimations();
 };
@@ -4063,16 +4094,16 @@ struct Flt
 {
     operator unsigned int();
 };
-struct _FUN_00822510_Class
+struct Check_Class
 {
     bool operator==(int) const;
 };
-struct PC_00605d70
+struct PlayerCharacter_PC
 {
     NiNode* GetNode(bool);
     int PlayerCharacter_GetInventory3D();
 };
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
     int* Int();
 };
@@ -4091,29 +4122,30 @@ struct AnimationInterfaceView
     static bool IsSaveLoadActive();
     static bool IsMenuActive(enumMenus, unsigned int);
 };
-struct FUN_00451530_shell
+struct TES_CellTestRunning_Class
 {
     bool TES_CellTestRunning();
 };
-extern PC_00605d70* g_thePlayer;
-extern GlobalObject_0045cfe0 g_011c5778;
+extern PlayerCharacter_PC* g_thePlayer;
+extern ConstructIntSetting_GlobalObject iAnimationClonePerLoop;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
-extern FUN_00451530_shell* g_TES;
+extern TES_CellTestRunning_Class* g_TES;
 
 // @fnv 0x00490e60
+// src: XBOX_RETAIL_PDB 0x00490e60
 // pdb: Animation::ShouldQueueSequenceCloning | Animation.obj | retail, call graph, high
 // pdb locals: bqueueAnims
-bool FUN_00490e60_shell::ShouldQueueAnimations()
+bool ShouldQueueSequenceCloning_Class::ShouldQueueAnimations()
 {
     bool bqueueAnims = false;
     bqueueAnims = true;
-    if (!g_thePlayer || !g_thePlayer->GetNode(false) || !*g_011c5778.Int())
+    if (!g_thePlayer || !g_thePlayer->GetNode(false) || !*iAnimationClonePerLoop.Int())
     {
         bqueueAnims = false;
     }
     else if ((NiNode*)(unsigned int)*(Flt*)((char*)this + 8) == g_thePlayer->GetNode(false) ||
              (NiNode*)(unsigned int)*(Flt*)((char*)this + 8) == g_thePlayer->GetNode(true) ||
-             *(const _FUN_00822510_Class*)((char*)this + 8) == g_thePlayer->PlayerCharacter_GetInventory3D())
+             *(const Check_Class*)((char*)this + 8) == g_thePlayer->PlayerCharacter_GetInventory3D())
     {
         if (!AnimationInterfaceView::IsMenuActive((AnimationInterfaceView::enumMenus)0x40c, 0))
             bqueueAnims = false;
@@ -4136,14 +4168,14 @@ bool FUN_00490e60_shell::ShouldQueueAnimations()
     }
     return bqueueAnims;
 }
-}  // namespace fnv_00490e60
+}  // namespace fnv_ShouldQueueSequenceCloning
 
-namespace fnv_0048f720 {
+namespace fnv_GetSequenceIndex {
 struct Flt
 {
     operator unsigned int();
 };
-struct FUN_006317a0_struct
+struct AddEight_struct
 {
     int AddEight(int);
 };
@@ -4152,49 +4184,50 @@ struct AnimationFormList
     void* DereferenceIfNotNull(void*);
 };
 
-}  // namespace fnv_0048f720
+}  // namespace fnv_GetSequenceIndex
 
 // Walks the sequence list from the head, returning the zero-based index of apSeq or -1 if it is not found.
 // @fnv 0x0048f720
+// src: XBOX_DEBUG_PDB 0x0048f720
 // pdb: AnimSequenceMultiple::GetSequenceIndex | Animation.obj | debug, vtable slot, medium
 // pdb params: apSeq
 // pdb locals: icount, listIt, pseq
 char AnimSequenceMultiple::ContainsSequence(BSAnimGroupSequence* apSeq)
 {
-    void* listIt = (void*)(unsigned int)*(fnv_0048f720::Flt*)pSeqList;
+    void* listIt = (void*)(unsigned int)*(fnv_GetSequenceIndex::Flt*)pSeqList;
     char iIndex = 0;
     while (listIt)
     {
         BSAnimGroupSequence* pSequence =
-            *(BSAnimGroupSequence**)((fnv_0048f720::FUN_006317a0_struct*)pSeqList)->AddEight((int)listIt);
+            *(BSAnimGroupSequence**)((fnv_GetSequenceIndex::AddEight_struct*)pSeqList)->AddEight((int)listIt);
         if (apSeq == pSequence)
             return iIndex;
         ++iIndex;
-        listIt = ((fnv_0048f720::AnimationFormList*)pSeqList)->DereferenceIfNotNull(listIt);
+        listIt = ((fnv_GetSequenceIndex::AnimationFormList*)pSeqList)->DereferenceIfNotNull(listIt);
     }
     return -1;
 }
 
 
-namespace fnv_00497100 {
+namespace fnv_GetSaveSize {
 struct Flt
 {
     operator unsigned int();
 };
-struct FUN_004efb10_shell
+struct GetSaveSize_Class_004efb10
 {
-    unsigned short GetSaveSize_004efb10();
+    unsigned short GetSaveSize();
 };
-struct FUN_00497100_shell
+struct GetSaveSize_Class
 {
     unsigned short AnimIdle_GetSaveSize();
 };
-// Computes a size: sums 4+4+4+1, and if the field at offset 0x18 is nonzero adds its FUN_004efb10 result plus 1.
+// Computes a size: sums 4+4+4+1, and if the field at offset 0x18 is nonzero adds its GetSaveSize result plus 1.
 // @fnv 0x00497100
-// src: COMMUNITY 0x00497100
+// src: XBOX_DEBUG_PDB 0x00497100
 // pdb: AnimIdle::GetSaveSize | Animation.obj | debug, upstream name already matches, high
 // pdb locals: isize
-unsigned short FUN_00497100_shell::AnimIdle_GetSaveSize()
+unsigned short GetSaveSize_Class::AnimIdle_GetSaveSize()
 {
     unsigned short v = 0;
     v += 4;
@@ -4202,14 +4235,14 @@ unsigned short FUN_00497100_shell::AnimIdle_GetSaveSize()
     v += 4;
     v += 1;
     if ((unsigned int)*(Flt*)((char*)this + 0x18))
-        v += (unsigned short)(unsigned short)((FUN_004efb10_shell*)((unsigned int)*(Flt*)((char*)this + 0x18)))
-                 ->GetSaveSize_004efb10() +
+        v += (unsigned short)(unsigned short)((GetSaveSize_Class_004efb10*)((unsigned int)*(Flt*)((char*)this + 0x18)))
+                 ->GetSaveSize() +
              1;
     return v;
 }
-}  // namespace fnv_00497100
+}  // namespace fnv_GetSaveSize
 
-namespace fnv_004981f0 {
+namespace fnv_SpecialIdleLoaded {
 
 
 struct Crime
@@ -4217,25 +4250,25 @@ struct Crime
     TESObjectREFR* GetTarget();
 };
 
-struct FUN_004981f0_shell
+struct SpecialIdleLoaded_Class
 {
     bool Animation_SpecialIdleLoaded();
 };
 
 // Returns true if the GO at offset 0x124 is nonzero and its Crime target equals 1, otherwise false.
 // @fnv 0x004981f0
-// src: XBOX_PDB 0x004981f0
+// src: XBOX_DEBUG_PDB 0x004981f0
 // pdb: Animation::SpecialIdleLoaded | Animation.obj | debug, upstream name already matches, high
-bool FUN_004981f0_shell::Animation_SpecialIdleLoaded()
+bool SpecialIdleLoaded_Class::Animation_SpecialIdleLoaded()
 {
     if (!((GO*)((char*)this + 0x124))->operator unsigned int())
         return false;
     return (unsigned int)((Crime*)((GO*)((char*)this + 0x124))->operator unsigned int())->GetTarget() == 1;
 }
-}  // namespace fnv_004981f0
+}  // namespace fnv_SpecialIdleLoaded
 
 // The shared base has no nontrivial destructor, so it cannot emit this cleanup region.
-namespace fnv_0048f220 {
+namespace fnv_DestroySequenceListEntry {
 int __cdecl strcpy_s(char*, unsigned int, const char*);
 struct NiFixedStr
 {
@@ -4247,9 +4280,9 @@ struct SeqObj
     void NiRefObject_DecRefCount();
 };
 
-struct FUN_0048ef40
+struct AnimSequenceBase_View
 {
-    virtual ~FUN_0048ef40();
+    virtual ~AnimSequenceBase_View();
 };
 
 struct SeqNameList
@@ -4260,15 +4293,16 @@ struct SeqNameList
     ~SeqNameList();
 };
 
-struct FUN_0048f220 : public FUN_0048ef40
+struct DestroySequenceListEntry_Class : public AnimSequenceBase_View
 {
     SeqNameList* pList;
-    virtual ~FUN_0048f220();
+    virtual ~DestroySequenceListEntry_Class();
 };
 
-// Iterates the sequence name list, copies each entry's name, calls FUN_00401970 on it, passes the name to g_modelLoader->NewItem, then deletes the list.
+// Iterates the sequence name list, copies each entry's name, calls DecRefCount on it, passes the name to g_modelLoader->NewItem, then deletes the list.
 // @fnv 0x0048f220
-FUN_0048f220::~FUN_0048f220()
+// src: GUESS 0x0048f220 (confidence: medium)
+DestroySequenceListEntry_Class::~DestroySequenceListEntry_Class()
 {
     if (pList)
     {
@@ -4285,9 +4319,9 @@ FUN_0048f220::~FUN_0048f220()
         delete pList;
     }
 }
-}  // namespace fnv_0048f220
+}  // namespace fnv_DestroySequenceListEntry
 
-struct S_00490400_Anim : public Animation
+struct AddAnimationsFromList_Anim : public Animation
 {
     bool ShouldQueueAnimations();
     void Animation_AddAnimationsFromList(AnimationList<const char*>* apFileList);
@@ -4295,11 +4329,11 @@ struct S_00490400_Anim : public Animation
 
 // Loads each path in the list as a KF model, adds it as an animation with a flag from ShouldQueueAnimations, then frees the paths and the list.
 // @fnv 0x00490400
-// src: XBOX_PDB 0x00490400
+// src: XBOX_RETAIL_PDB 0x00490400
 // pdb: Animation::AddAnimationsFromList | Animation.obj | retail, upstream name already matches, high
 // pdb params: apFileList
 // pdb locals: tempMemContext, bqueueAnims, pkfModel, pfilename
-void S_00490400_Anim::Animation_AddAnimationsFromList(AnimationList<const char*>* apFileList)
+void AddAnimationsFromList_Anim::Animation_AddAnimationsFromList(AnimationList<const char*>* apFileList)
 {
     if (!apFileList)
         return;
@@ -4343,7 +4377,7 @@ struct AnimSequenceStub
 
 // Scans the sequence's text keys for one starting with "a:" and returns the lowercased character after the prefix, optionally storing its time.
 // @fnv 0x00495e40
-// src: XBOX_PDB 0x00495e40
+// src: XBOX_RETAIL_PDB 0x00495e40
 // pdb: Animation::FindSwitchKey | Animation.obj | retail, upstream name already matches, high
 // pdb params: pTime
 // pdb locals: isearchKeyLength, inumKeys, psearchKey, ptext, pkeys, i, pkeyText
@@ -4352,9 +4386,9 @@ char AnimSequenceStub::Animation_FindSwitchKey(float* pTime)
     const char* pcPrefixVal = "a:";
     if (!m_pkSequence)
         return 0;
-    NiTextKeyExtraData* _pkTextKeys = m_pkSequence->GetName_00700300();
+    NiTextKeyExtraData* _pkTextKeys = m_pkSequence->Tile_GetName();
     unsigned int kUiNumKeys;
-    NiTextKey* pkKeys6 = reinterpret_cast<NiTextKey*>(_pkTextKeys->GetKeys_00495f30(&kUiNumKeys));
+    NiTextKey* pkKeys6 = reinterpret_cast<NiTextKey*>(_pkTextKeys->GetTextKeys(&kUiNumKeys));
     unsigned int uiPrefixLen = BSStringLength(pcPrefixVal);
     if (!uiPrefixLen)
         return 0;
@@ -4487,19 +4521,19 @@ void QueuedAnimStub::LoadQueuedAnim(float afTime, AnimStub* apAnimation)
 struct ActiveManager
 {
     unsigned char __thiscall TESSaveLoadGame_UseSaveGameBlocks();
-    struct MessageInfo* __thiscall FUN_004fd3e0();
+    struct MessageInfo* __thiscall GetHitSound_004fd3e0();
 };
-extern "C" ActiveManager* DAT_011de45c;
+extern "C" ActiveManager* g_TESSaveLoadGame_011de45c_2;
 struct ParameterObject
 {
-    int __thiscall FUN_0055b980();
+    int __thiscall GetText_0055b980();
     unsigned short __thiscall AnimIdle_GetSaveSize();
 };
 struct StringManager
 {
-    const unsigned char* __thiscall FUN_00408d60();
+    const unsigned char* __thiscall Bool_00408d60();
 };
-extern "C" StringManager DAT_011de4e8;
+extern "C" StringManager bDebugSaveBuffer_011de4e8;
 struct MessageInfo
 {
     int id;
@@ -4587,9 +4621,9 @@ struct MessageProvider
 };
 extern "C" MessageProvider* __cdecl TESForm_GetFormByNumericID(int);
 int __cdecl ProgramFlow(const char*, ...);
-extern "C" const char DAT_01012cb0[];
-extern "C" const char DAT_01012c78[];
-extern "C" const char DAT_0101d930[];
+extern "C" const char str_GetSaveSizeForFormWithFlagsEndingAt[];
+extern "C" const char str_GetSaveSizeEndingAtLineInFile[];
+extern "C" const char str_DFallout3PlatformsCommonCodeFallout[];
 // Computes a message size by summing fixed and variable field sizes, then logs the total with the message id and display value.
 // @fnv 0x004974c0
 // pdb: AnimIdle::GetAnimIdleSaveSize | Animation.obj | retail, object-file run extension, low
@@ -4599,45 +4633,46 @@ unsigned short __cdecl GetMessageSize(void* unused, ParameterObject* param)
 {
     unsigned short count = 0;
     unsigned short usInitialSize = count;
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         count += 4;
         count += 2;
     }
     count += 4;
-    if (param != 0 && param->FUN_0055b980())
+    if (param != 0 && param->GetText_0055b980())
     {
         count += 2;
         count += param->AnimIdle_GetSaveSize();
     }
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
-        MessageInfo* message = DAT_011de45c->FUN_004fd3e0();
+        MessageInfo* message = g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
         if (message)
         {
             MessageProvider* provider = TESForm_GetFormByNumericID(message->id);
-            ProgramFlow(DAT_01012cb0, count - usInitialSize, message->id, provider->GetDisplayValue(),
-                         *(int*)((char*)message + 5), 0x11f3, DAT_0101d930);
+            ProgramFlow(str_GetSaveSizeForFormWithFlagsEndingAt, count - usInitialSize, message->id, provider->GetDisplayValue(),
+                         *(int*)((char*)message + 5), 0x11f3, str_DFallout3PlatformsCommonCodeFallout);
         }
         else
         {
-            ProgramFlow(DAT_01012c78, count - usInitialSize, 0x11f3, DAT_0101d930);
+            ProgramFlow(str_GetSaveSizeEndingAtLineInFile, count - usInitialSize, 0x11f3, str_DFallout3PlatformsCommonCodeFallout);
         }
     }
     return count;
 }
 
-struct FUN_0049bdc0_shell : Animation
+struct SetLipTime_Class : Animation
 {
     void SetAnimationAmount(float amount);
     void Animation_ClearGroup(int, float);
     void Animation_PlayGroup(unsigned short, int, int, int);
 };
 // @fnv 0x0049bdc0
+// src: XBOX_DEBUG_PDB 0x0049bdc0
 // pdb: Animation::SetLipTime | Animation.obj | debug, object-file gap fill, medium
 // pdb params: afPercent
 // pdb locals: ftimeDelta
-void FUN_0049bdc0_shell::SetAnimationAmount(float amount)
+void SetLipTime_Class::SetAnimationAmount(float amount)
 {
     if (amount == 0.0)
     {
@@ -4661,42 +4696,42 @@ void FUN_0049bdc0_shell::SetAnimationAmount(float amount)
         if (pCurrentSequence[3] && pCurrentSequence[3]->GetState() == 1)
         {
             float delta =
-                pCurrentSequence[3]->GetEndKeyTime_00508100() - pCurrentSequence[3]->NiPSysSpawnModifier_GetLifeSpan();
+                pCurrentSequence[3]->GetEndTime() - pCurrentSequence[3]->NiPSysSpawnModifier_GetLifeSpan();
             fLipTime = pCurrentSequence[3]->NiPSysSpawnModifier_GetLifeSpan() + delta * amount;
             pCurrentSequence[3]->SetSequenceTime(fLipTime - time, true);
         }
     }
 }
 
-struct Seq_48f3d0
+struct NiRefObject_Seq
 {
     void NiRefObject_DecRefCount();
 };
-struct List_48f3d0
+struct AnimSequenceMultiple_List
 {
-    void FindOrSelf(Seq_48f3d0* const& item);
+    void FindOrSelf(NiRefObject_Seq* const& item);
     bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
-    void* FUN_0048f370(int flags);
+    void* DeleteAnimSequenceList(int flags);
 };
 struct C48F3D0
 {
     int unk00;
-    List_48f3d0* pList;
-    bool AnimSequenceMultiple_RemoveSequence(Seq_48f3d0* apSeq, bool abReleaseModelLoader);
+    AnimSequenceMultiple_List* pList;
+    bool AnimSequenceMultiple_RemoveSequence(NiRefObject_Seq* apSeq, bool abReleaseModelLoader);
 };
 // @fnv 0x0048f3d0
-// src: XBOX_PDB 0x0048f3d0
+// src: XBOX_RETAIL_PDB 0x0048f3d0
 // pdb: AnimSequenceMultiple::RemoveSequence | Animation.obj | retail, upstream name already matches, high
 // pdb params: apSeq, abReleaseModelLoader
-bool C48F3D0::AnimSequenceMultiple_RemoveSequence(Seq_48f3d0* apSeq, bool abReleaseModelLoader)
+bool C48F3D0::AnimSequenceMultiple_RemoveSequence(NiRefObject_Seq* apSeq, bool abReleaseModelLoader)
 {
     apSeq->NiRefObject_DecRefCount();
     pList->FindOrSelf(apSeq);
     if (pList->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
     {
-        List_48f3d0* a = pList;
-        List_48f3d0* p = a;
-        p ? p->FUN_0048f370(1) : 0;
+        AnimSequenceMultiple_List* a = pList;
+        AnimSequenceMultiple_List* p = a;
+        p ? p->DeleteAnimSequenceList(1) : 0;
         pList = 0;
         return true;
     }
@@ -4970,13 +5005,13 @@ struct Info490
     int u1c;
     int u20;
 };
-extern Info490 DAT_011977dc[];
-extern int DAT_011c7d74;
-extern int DAT_011f49e0;
-extern const char DAT_0101d930[];
-extern const char DAT_0101da38[];
-extern const char DAT_0101d9a8[];
-extern const char DAT_0101d970[];
+extern Info490 g_akAnimGroupInfoTable[];
+extern int BSAnimGroupSequence_ms_RTTI;
+extern int g_kEmptyFixedString_011f49e0;
+extern const char str_DFallout3PlatformsCommonCodeFallout[];
+extern const char str_ANIMATIONAnimationSequenceNotFoundIn[];
+extern const char str_ANIMATIONUnableToAddToKeyframe[];
+extern const char str_ANIMATIONObjectInSequenceButNot[];
 void Warning490(const char*, ...);
 bool Menu490(int, unsigned int);
 bool Cast490(const void*, Root490*);
@@ -5055,6 +5090,7 @@ struct Anim490
 };
 // Adds a model's animation sequence to the manager, queuing it or replacing the current sequence for its group, with warnings on failure.
 // @fnv 0x00490500
+// src: XBOX_RETAIL_PDB 0x00490500
 // pdb: Animation::AddAnimation | Animation.obj | retail, unique string literal, high
 // pdb params: apKFModel, abDelaySequenceClone
 // pdb locals: eanimGroup, spanimGroup, sanimGroup, tempMemContext, panimSeq, panimSingle, bremoveSequence, pseq, n, pagSeq, bresult, bbsSeq, bdeleteAnimSeq, pname
@@ -5068,10 +5104,10 @@ bool Anim490::AddModel(KFModel* apKFModel, bool abDelaySequenceClone)
     if (groupTypeTmp == 255)
     {
         if (apKFModel->GetRoot())
-            Warning490(DAT_0101da38, (const char*)apKFModel->GetRoot()->GetName(), (const char*)*apKFModel);
+            Warning490(str_ANIMATIONAnimationSequenceNotFoundIn, (const char*)apKFModel->GetRoot()->GetName(), (const char*)*apKFModel);
         return false;
     }
-    Context490 memContext(51, true, DAT_0101d930, 794);
+    Context490 memContext(51, true, str_DFallout3PlatformsCommonCodeFallout, 794);
     Base490* base = 0;
     if (!map->GetAt(code, base))
     {
@@ -5080,7 +5116,7 @@ bool Anim490::AddModel(KFModel* apKFModel, bool abDelaySequenceClone)
     }
     if (base->IsSingle() && base->Get(-1))
     {
-        if (DAT_011977dc[groupTypeTmp].multiple)
+        if (g_akAnimGroupInfoTable[groupTypeTmp].multiple)
         {
             map->Erase(code);
             Single490* single = (Single490*)base;
@@ -5134,24 +5170,24 @@ bool Anim490::AddModel(KFModel* apKFModel, bool abDelaySequenceClone)
             return false;
         }
         Seq490* seq = 0;
-        bool aCompatible = Cast490(&DAT_011c7d74, original4);
+        bool aCompatible = Cast490(&BSAnimGroupSequence_ms_RTTI, original4);
         if (aCompatible && original4->GetKind() == 1)
             seq = (Seq490*)original4;
         else
             seq = new Seq490(((Group490*)apKFModel->GetControllerSequence()), original4);
         base->Set(seq, true);
-        bool added = ((Manager490*)manager)->Add(seq, &DAT_011f49e0, true);
+        bool added = ((Manager490*)manager)->Add(seq, &g_kEmptyFixedString_011f49e0, true);
         if (!added)
         {
             bool removed = false;
-            Warning490(DAT_0101d9a8, (const char*)seq->GetName(), (const char*)((Root490*)root)->GetName());
+            Warning490(str_ANIMATIONUnableToAddToKeyframe, (const char*)seq->GetName(), (const char*)((Root490*)root)->GetName());
             Toggle490(true);
             for (unsigned int target = 0; target < seq->GetCount(); target++)
             {
                 char* name = 0;
                 seq->GetTarget(target, name);
                 if (!((Root490*)root)->Find(String490(name)))
-                    Warning490(DAT_0101d970, name);
+                    Warning490(str_ANIMATIONObjectInSequenceButNot, name);
                 delete name;
             }
             Toggle490(false);
@@ -5620,12 +5656,12 @@ struct IntSettingStub
 {
     unsigned int* Int();
 };
-class GlobalObject_0044f440
+class ConstructRegisteredFloatSetting_GlobalObject
 {
   public:
     float* Float();
 };
-class GlobalObjectO2_00a7b610
+class ConstructRtti_GlobalObjectO2
 {
 };
 
@@ -5643,18 +5679,18 @@ struct TESAnimGroupActionEntry
 };
 
 extern TimeGlobalStub g_timeGlobal;
-extern IntSettingStub g_011c5778;
-extern GlobalObject_0044f440 g_011c5724;
-extern unsigned int DAT_011c56e8;
-extern bool DAT_011e0783;
+extern IntSettingStub iAnimationClonePerLoop;
+extern ConstructRegisteredFloatSetting_GlobalObject fAnimationMult;
+extern unsigned int g_iAnimationCloneCountThisLoop;
+extern bool xbAutoFire;
 extern PlayerCharacter* g_thePlayer;
-extern TESAnimGroupActionEntry DAT_011977e4[];
-extern "C" const NiRTTI g_011f36ec;
-extern GlobalObjectO2_00a7b610 g_011f36fc;
+extern TESAnimGroupActionEntry eventActions_011977e4[];
+extern "C" const NiRTTI g_kAccumRootControllerRTTI;
+extern ConstructRtti_GlobalObjectO2 NiBlendInterpolator_ms_RTTI;
 bool __fastcall IsWeaponReloadType(int aiType);
 bool __cdecl IsVATSCameraActive();
 
-struct FUN_00491180_shell : public Animation
+struct Update_Class : public Animation
 {
     bool HasQueuedSequences();
     BSAnimGroupSequence* PlayGroupEx(unsigned short asGroup, int aeFlags, int aiLoops, int aeSection);
@@ -5669,16 +5705,16 @@ struct FUN_00491180_shell : public Animation
 
 // Advances animation sequences, handles queued groups, reload actions, idle cleanup, movement accumulation and sound updates for the reference.
 // @fnv 0x00491180
-// src: XBOX_PDB 0x00491180
+// src: XBOX_RETAIL_PDB 0x00491180
 // pdb: Animation::Update | Animation.obj | retail, upstream name already matches, high
 // pdb params: ownerObject, fSecondsPassed, forceTime
 // pdb locals: timeDelta, ppreSeq, fAppTimeMod, egroup, enextGroup, pactor, esection, bInDialog, flastScaledTime, pkfModel, pweapSeq, pAct, bLoopReload, pWeap, pdelayList, pdelay, i, UpdateData, ft, pcurrentSequence, bupdate, pprocess, floopDelta, bfakeDelta ...
-void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSecondsPassed, float forceTime)
+void Update_Class::Animation_Update(TESObjectREFR* ownerObject, float fSecondsPassed, float forceTime)
 {
     float fTimeMultiplier = g_timeGlobal.GetTimeMult() * m_fGlobalTimeMultiplier;
     if (HasQueuedSequences())
     {
-        for (; DAT_011c56e8 < *g_011c5778.Int(); DAT_011c56e8++)
+        for (; g_iAnimationCloneCountThisLoop < *iAnimationClonePerLoop.Int(); g_iAnimationCloneCountThisLoop++)
         {
             KFModel* m_kModelObjectsItem = kfModelList.GetItem();
             AddAnimation(m_kModelObjectsItem, false);
@@ -5896,7 +5932,7 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
 
         if (bUpdate && pSequence->GetState() == 1)
         {
-            switch (DAT_011977e4[iGroup].iSequenceType)
+            switch (eventActions_011977e4[iGroup].iSequenceType)
             {
             case 5:
                 if (action[i] < 4 &&
@@ -5935,7 +5971,7 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
                     {
                         BlendOut(i, false);
                         if (pRefActor &&
-                            (DAT_011977e4[iGroup].iSequenceType == 3 || DAT_011977e4[iGroup].iSequenceType == 4))
+                            (eventActions_011977e4[iGroup].iSequenceType == 3 || eventActions_011977e4[iGroup].iSequenceType == 4))
                         {
                             BaseProcess* pProcess = pRefActor->GetCurrentAIProcess();
                             if (pProcess)
@@ -5990,9 +6026,9 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
                     GetSequenceTime(pSequence) > pSequence->GetAnimGroup()->GetActionTime(action[i] + 1))
                     action[i] = (ANIM_GROUP_ACTION)(action[i] + 1);
                 if (action[i] == 2 && pRefActor && pRefActor->GetCurrentAIProcess() &&
-                    ((pRefActor->GetCurrentAIProcess()->GetSustainedFire() && pRefActor->GetAnimAction_008a7570() == 2) ||
-                     (pActorRef == g_thePlayer && DAT_011f2250.GetFlags() == 4 &&
-                      DAT_011f2250.GetTarget())) &&
+                    ((pRefActor->GetCurrentAIProcess()->GetSustainedFire() && pRefActor->Actor_GetAnimAction() == 2) ||
+                     (pActorRef == g_thePlayer && actorVats_011f2250.GetFlags() == 4 &&
+                      actorVats_011f2250.GetTarget())) &&
                     pSequence->GetAnimGroup()->GetActionTime(2) >= afPrevTimes[i])
                 {
                     float fLoopTime =
@@ -6004,7 +6040,7 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
                     }
                     action[i] = (ANIM_GROUP_ACTION)(action[i] - 1);
                 }
-                if (DAT_011e0783 && action[i] == 1 && pSequence->GetAnimGroup()->GetActionTime(2) >= afPrevTimes[i])
+                if (xbAutoFire && action[i] == 1 && pSequence->GetAnimGroup()->GetActionTime(2) >= afPrevTimes[i])
                 {
                     float fLoopTime =
                         pSequence->GetAnimGroup()->GetActionTime(2) - pSequence->GetAnimGroup()->GetActionTime(1);
@@ -6167,7 +6203,7 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
                         bUseMoveData = true;
                     }
                 }
-                ControllerStub* pController = ((AccumRootStub*)pAccumRoot)->GetController(&g_011f36ec);
+                ControllerStub* pController = ((AccumRootStub*)pAccumRoot)->GetController(&g_kAccumRootControllerRTTI);
                 ControllerStub* pMgr = pController;
                 BlendStub* pBlendInterpolator = pMgr->GetInterpolator(0);
                 if (pBlendInterpolator)
@@ -6177,7 +6213,7 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
                     {
                         int iHighPriority = pBlend->GetHighPriority();
                         void* pSeqInterp = ((SeqStub*)pCurrentSequence[1])->GetInterpolator(0);
-                        pBlend = (BlendStub*)NiObject_DynamicCast((const NiRTTI*)&g_011f36fc, (NiObject*)pSeqInterp);
+                        pBlend = (BlendStub*)NiObject_DynamicCast((const NiRTTI*)&NiBlendInterpolator_ms_RTTI, (NiObject*)pSeqInterp);
                         if (((SeqStub*)pCurrentSequence[1])->GetPriority(((AccumRootStub*)pAccumRoot)->GetName(), 0) <
                             iHighPriority)
                             bUseMoveData = false;
@@ -6210,7 +6246,7 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
                     if (iType == ((SeqStub*)pCurrentSequence[1])->GetAnimGroup()->GetGroupType())
                     {
                         kMoveDelta = ((SeqStub*)pCurrentSequence[1])->GetAnimGroup()->GetMoveVector() *
-                                     fTimeMultiplier * *g_011c5724.Float() * m_fMoveSpeed;
+                                     fTimeMultiplier * *fAnimationMult.Float() * m_fMoveSpeed;
                     }
                     else
                     {
@@ -6224,7 +6260,7 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
                                 SeqStub* pMoveSeq = (SeqStub*)pSeqBase->GetSequenceAtIndex(-1);
                                 if (pMoveSeq)
                                     kMoveDelta = pMoveSeq->GetAnimGroup()->GetMoveVector() * fTimeMultiplier *
-                                                 *g_011c5724.Float() * m_fMoveSpeed;
+                                                 *fAnimationMult.Float() * m_fMoveSpeed;
                             }
                         }
                     }
@@ -6243,8 +6279,8 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
             movementDelta.x = kTranslateDelta.x;
             movementDelta.y = kTranslateDelta.y;
         }
-        movementDelta.x = ((Actor*)ownerObject)->TESObjectREFR_GetScale_00567400() * movementDelta.x;
-        movementDelta.y = ((Actor*)ownerObject)->TESObjectREFR_GetScale_00567400() * movementDelta.y;
+        movementDelta.x = ((Actor*)ownerObject)->GetScale_00567400() * movementDelta.x;
+        movementDelta.y = ((Actor*)ownerObject)->GetScale_00567400() * movementDelta.y;
         if (!bUseMoveData && !pCurrentSequence[1] && pLastMovementSequence && pLastMovementSequence->GetState())
         {
             movementDelta.y = 0.0f;
@@ -6291,7 +6327,7 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
                     (pForwardSequence->GetState() == 1 || pForwardSequence->GetState() == 2 || pForwardSequence->GetState() == 5))
                 {
                     bool bPlaySounds = true;
-                    if (DAT_01199bcc[i])
+                    if (g_apAnimSectionBoneNameTable[i])
                     {
                         if (pSoundPriorityBone[i])
                         {
@@ -6322,7 +6358,7 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
                     if (bPlaySounds)
                     {
                         float fNewTime = pForwardSequence->GetEaseTime(time);
-                        if (-DAT_0101d890 != fNewTime && -DAT_0101d890 != afPrevTimes[i] && fNewTime != afPrevTimes[i])
+                        if (-kFloat_3p40282e38_0101d890 != fNewTime && -kFloat_3p40282e38_0101d890 != afPrevTimes[i] && fNewTime != afPrevTimes[i])
                             pForwardSequence->GetAnimGroup()->UpdateSounds(ownerObject, afPrevTimes[i], fNewTime, pForwardSequence);
                     }
                 }
@@ -6384,12 +6420,12 @@ struct AnimRoot3D
     NiTimeController* GetControllers() const;
     void SetControllers(NiTimeController*);
 };
-struct GlobalObject2_0040c150
+struct SettingT_GameSettingCollection_GlobalObject2
 {
     int* Int();
 };
-extern GlobalObject2_0040c150 g_011c3ea4;
-extern char DAT_011e07a8;
+extern SettingT_GameSettingCollection_GlobalObject2 iNumHWThreads;
+extern char g_cUAMPlayerUpdateDepth;
 
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
@@ -6455,14 +6491,14 @@ struct AnimSwap
 
 // If both animation roots exist, temporarily detaches their controllers, updates the first node with fTime, then restores the controllers.
 // @fnv 0x00493bd0
-// src: XBOX_PDB 0x00493bd0
+// src: XBOX_RETAIL_PDB 0x00493bd0
 // pdb: Animation::UpdateSceneGraphNoController | Animation.obj | retail, upstream name already matches, high
 // pdb locals: updateData, spAccumRootCon, spAnimRootCon
 void AnimSwap::Animation_UpdateSceneGraphNoController()
 {
     if (!m_pRootNode || !pOther)
         return;
-    if (*g_011c3ea4.Int() > 1 && !DAT_011e07a8 && !Animation_GetDelayUpdateScenegraph() && !g_BGSSaveLoadGame->IsLoading())
+    if (*iNumHWThreads.Int() > 1 && !g_cUAMPlayerUpdateDepth && !Animation_GetDelayUpdateScenegraph() && !g_BGSSaveLoadGame->IsLoading())
     {
         Animation_SetDelayUpdateScenegraph(1);
         return;
@@ -6482,15 +6518,15 @@ struct BlendAnimation;
 struct BlendSequence;
 struct BlendString
 {
-    const char* FUN_0043b1b0();
+    const char* BSstrnicmp();
 };
 struct BlendObject
 {
-    BlendString* FUN_00413f40();
+    BlendString* GetName_Class();
 };
 struct BlendGroup
 {
-    int FUN_005f2420();
+    int GetType();
     signed char IsUnk28Set();
     unsigned char GetMaxByte();
     unsigned char GetMaxOfTwoBytes();
@@ -6507,11 +6543,11 @@ struct BlendNodePtr
 {
     BlendObject* value;
     BlendObject* Modelloader_GetReferencedThis();
-    bool FUN_00822510(BlendObject*);
+    bool Check(BlendObject*);
 };
 struct BlendSequence
 {
-    BlendString* FUN_00413f40();
+    BlendString* GetName_Class();
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -6548,19 +6584,19 @@ struct BlendSequence
     virtual void v33();
     virtual void v34();
     virtual void Deactivate(float, int);
-    int FUN_008041a0();
+    int GetState_008041a0();
     float GetFloatAtOffset1C();
     void NiControllerSequence_SetSequenceWeight(float);
-    void* FUN_0059bb30();
+    void* GetThreadID_0059bb30();
     void SetNegatedGlobal();
-    BlendGroup* FUN_0048f7f0();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    BlendGroup* BSAnimGroupSequence_GetAnimGroup();
+    unsigned int GetFormID_0084e3a0_2();
     bool CanSyncTo(BlendSequence*);
     void SetPhase(float, int);
 };
 struct BlendProcess
 {
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
     BlendSequence* GetFieldAt(int);
 };
 struct BlendRagdoll
@@ -6678,18 +6714,18 @@ struct BlendActor
     int unka4;
     int unka8;
     BlendRagdoll* ragdoll;
-    BlendAnimation* FUN_00950a60(int);
-    BlendProcess* FUN_008d8520();
-    BlendObject* PlayerCharacter_Get3D_00950bb0(int);
+    BlendAnimation* PlayerCharacter_GetAnimation(int);
+    BlendProcess* BSShaderNoLightingProperty_GetBaseTexture();
+    BlendObject* PlayerCharacter_Get3D(int);
     BlendObject* PlayerCharacter_GetInventory3D();
 };
 struct BlendManager
 {
-    void FUN_0047aab0(BlendSequence*, int, int, float, float, int);
-    void CallFUN_00a351d0(BlendSequence*, BlendSequence*, float, int, float, float);
+    void ActivateSequence(BlendSequence*, int, int, float, float, int);
+    void CrossFadeTo_00a351d0(BlendSequence*, BlendSequence*, float, int, float, float);
     bool NiControllerManager_CrossFade(BlendSequence*, BlendSequence*, float, int, int, float, int);
     void NiControllerManager_BlendFromPose(BlendSequence*, float, float, int, int);
-    void FUN_0047b220(BlendSequence*, float);
+    void StopSequence_0047b220(BlendSequence*, float);
 };
 struct BlendManagerPtr
 {
@@ -6698,32 +6734,32 @@ struct BlendManagerPtr
 };
 struct BlendSettings
 {
-    const float* Setting_Float_00403e20();
+    const float* Float_00403e20();
 };
-extern BlendSettings DAT_011c56fc, DAT_011c5740, DAT_011c5724;
+extern BlendSettings fAnimationDefaultBlend, fMenuModeAnimBlend, fAnimationMult_011c5724;
 struct BlendGame
 {
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
 };
-extern BlendGame* DAT_011de45c;
-extern VATS DAT_011f2250;
+extern BlendGame* g_TESSaveLoadGame_011de45c_2;
+extern VATS actorVats_011f2250;
 struct BlendMain
 {
     bool TES_CellTestRunning();
 };
-extern BlendMain* DAT_011dea10;
-extern BlendActor* DAT_011dea3c;
-extern const double DAT_0101db88, DAT_01011588, DAT_01016408;
-extern const float DAT_01016248;
-extern const char DAT_0101dc58[], DAT_0101dbe8[], DAT_0101db90[];
+extern BlendMain* g_TES_011dea10;
+extern BlendActor* g_thePlayer_011dea3c_2;
+extern const double kDouble_30, kDouble_0p5_01011588, kDouble_0p01;
+extern const float kFloat_0p5_01016248;
+extern const char str_ANIMATIONMorphErrorMorphTagsAre[], str_ANIMATIONMorphErrorControllerCount[], str_ANIMATIONMorphErrorTryingToMorphFrom[];
 struct BlendGroupInfo
 {
     int section, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
 };
-extern BlendGroupInfo DAT_011977e0[];
-int FUN_005f2440(unsigned short);
-bool FUN_005f2630(unsigned short);
-bool FUN_005f2540(unsigned short);
+extern BlendGroupInfo g_akAnimGroupInfoTable_011977e0[];
+int GetType_005f2440(unsigned short);
+bool TESAnimGroup_IsAimAction(unsigned short);
+bool TESAnimGroup_IsAttackAction(unsigned short);
 bool Interface_IsInMenuMode();
 bool Interface_IsInPipboyMenu();
 bool Interface_IsMenuIDVisible(int, int);
@@ -6779,24 +6815,24 @@ struct BlendAnimation
     int unkdc;
     BlendSequence* sequences[16];
     signed char force;
-    bool FUN_00498ea0(BlendSequence*);
+    bool SpecialIdleWorking(BlendSequence*);
     void Animation_ClearGroup(int, float);
     BlendSequence* Animation_StartGroup(BlendSequence*, unsigned short, int);
 };
 // @fnv 0x004949a0
-// src: XBOX_PDB 0x004949a0
+// src: XBOX_RETAIL_PDB 0x004949a0
 // pdb: Animation::StartGroup | Animation.obj | retail, string-set bridge, high
 // pdb params: asNewGroup, aeSection
 // pdb locals: etestSection, panimSeq, pseq, pmultiple
 BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsigned short asNewGroup, int aeSection)
 {
-    if (FUN_00498ea0(apSeq))
+    if (SpecialIdleWorking(apSeq))
         return 0;
-    int type4 = FUN_005f2440(asNewGroup);
+    int type4 = GetType_005f2440(asNewGroup);
     int section3 = aeSection;
     BlendActor* owner2 = actor;
     if (section3 == -1)
-        section3 = DAT_011977e0[type4].section;
+        section3 = g_akAnimGroupInfoTable_011977e0[type4].section;
     int originalSection = section3;
     switch (section3)
     {
@@ -6808,27 +6844,27 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsign
         break;
     }
     BlendSequence* previous2 = sequences[section3];
-    int previousType = FUN_005f2440(groups[section3]);
+    int previousType = GetType_005f2440(groups[section3]);
     bool synchronize = false;
     int state = 0;
     if (previous2)
-        state = previous2->FUN_008041a0();
+        state = previous2->GetState_008041a0();
     if (!apSeq || asNewGroup == 255)
         return 0;
     if (apSeq)
     {
         if (section3 == 4 || section3 == 5 || section3 == 6)
         {
-            if (actor == DAT_011dea3c && this == DAT_011dea3c->FUN_00950a60(1))
+            if (actor == g_thePlayer_011dea3c_2 && this == g_thePlayer_011dea3c_2->PlayerCharacter_GetAnimation(1))
             {
                 apSeq->NiControllerSequence_SetSequenceWeight(section3 == 4 ? 1.0f : 0.0f);
             }
             else
             {
-                BlendProcess* process = actor->FUN_008d8520();
+                BlendProcess* process = actor->BSShaderNoLightingProperty_GetBaseTexture();
                 bool reset = true;
-                if ((FUN_005f2630((unsigned short)type4) || FUN_005f2540((unsigned short)type4)) && process &&
-                    process->FUN_0045cd60() <= 1)
+                if ((TESAnimGroup_IsAimAction((unsigned short)type4) || TESAnimGroup_IsAttackAction((unsigned short)type4)) && process &&
+                    process->GetNext_0045cd60() <= 1)
                 {
                     BlendProcess* highProcess = process;
                     BlendSequence* priorA = highProcess->GetFieldAt(section3 - 4);
@@ -6842,21 +6878,21 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsign
                     apSeq->NiControllerSequence_SetSequenceWeight(0.0f);
             }
         }
-        if (apSeq->FUN_008041a0() == 3)
+        if (apSeq->GetState_008041a0() == 3)
             apSeq->Deactivate(0.0f, 0);
-        if (((apSeq->FUN_008041a0() != 0 && !apSeq->FUN_0059bb30()) ||
-             (apSeq->FUN_008041a0() == 1 && apSeq == previous2)) &&
-            (!Interface_IsInMenuMode() || apSeq->FUN_008041a0() == 1))
+        if (((apSeq->GetState_008041a0() != 0 && !apSeq->GetThreadID_0059bb30()) ||
+             (apSeq->GetState_008041a0() == 1 && apSeq == previous2)) &&
+            (!Interface_IsInMenuMode() || apSeq->GetState_008041a0() == 1))
         {
             flags[section3] = 0;
             apSeq->SetNegatedGlobal();
             return apSeq;
         }
-        if (Interface_IsInMenuMode() && node.Modelloader_GetReferencedThis() == DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(0) && !DAT_011de45c->FUN_0047c850() &&
-            !DAT_011f2250.FUN_0044ddc0())
+        if (Interface_IsInMenuMode() && node.Modelloader_GetReferencedThis() == g_thePlayer_011dea3c_2->PlayerCharacter_Get3D(0) && !g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces() &&
+            !actorVats_011f2250.GetFlags_0044ddc0_2())
         {
         }
-        else if (Interface_IsInPipboyMenu() && node.Modelloader_GetReferencedThis() == DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(1) && type4 == 1 &&
+        else if (Interface_IsInPipboyMenu() && node.Modelloader_GetReferencedThis() == g_thePlayer_011dea3c_2->PlayerCharacter_Get3D(1) && type4 == 1 &&
                  aeSection == 0 && previous2)
         {
             Animation_ClearGroup(originalSection, 0.0f);
@@ -6865,7 +6901,7 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsign
         }
         else if (previous2 && section3 == 2)
         {
-            int priorType = previous2->FUN_0048f7f0()->FUN_005f2420();
+            int priorType = previous2->BSAnimGroupSequence_GetAnimGroup()->GetType();
             if (type4 == 226 || (type4 == 240 && priorType >= 230 && priorType <= 235))
             {
                 Animation_ClearGroup(originalSection, 0.0f);
@@ -6876,16 +6912,16 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsign
         {
             if (state != 1)
             {
-                if (actor != DAT_011dea3c && section3 == 1)
+                if (actor != g_thePlayer_011dea3c_2 && section3 == 1)
                     return 0;
                 Animation_ClearGroup(originalSection, 0.0f);
                 previous2 = 0;
             }
-            else if (originalSection != section3 || force || apSeq->FUN_008041a0() != 0)
+            else if (originalSection != section3 || force || apSeq->GetState_008041a0() != 0)
             {
                 Animation_ClearGroup(originalSection, 0.0f);
             }
-            else if (originalSection == 4 && (type4 <= 25 || type4 > 212) && !FUN_005f2630((unsigned short)type4))
+            else if (originalSection == 4 && (type4 <= 25 || type4 > 212) && !TESAnimGroup_IsAimAction((unsigned short)type4))
             {
                 Animation_ClearGroup(5, 0.0f);
                 Animation_ClearGroup(6, 0.0f);
@@ -6893,81 +6929,81 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsign
         }
         groups[section3] = asNewGroup;
         sequences[section3] = apSeq;
-        if ((!Interface_IsInMenuMode() || node.Modelloader_GetReferencedThis() != DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(0)) && apSeq && previous2)
+        if ((!Interface_IsInMenuMode() || node.Modelloader_GetReferencedThis() != g_thePlayer_011dea3c_2->PlayerCharacter_Get3D(0)) && apSeq && previous2)
         {
-            BlendGroupPtr newGroup3(apSeq->FUN_0048f7f0());
-            BlendGroupPtr oldGroup(previous2->FUN_0048f7f0());
+            BlendGroupPtr newGroup3(apSeq->BSAnimGroupSequence_GetAnimGroup());
+            BlendGroupPtr oldGroup(previous2->BSAnimGroupSequence_GetAnimGroup());
             if (oldGroup.Modelloader_GetReferencedThis()->IsUnk28Set() &&
                 oldGroup.Modelloader_GetReferencedThis()->IsUnk28Set() == newGroup3.Modelloader_GetReferencedThis()->IsUnk28Set())
             {
-                if (previous2->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == apSeq->GetHavokWorldObjectCountInSceneGraph_0084e3a0())
+                if (previous2->GetFormID_0084e3a0_2() == apSeq->GetFormID_0084e3a0_2())
                 {
                     if (apSeq->CanSyncTo(previous2))
                         synchronize = true;
                     else
-                        Warning_005b5e40(DAT_0101dc58, previous2->FUN_00413f40()->FUN_0043b1b0(),
-                                     apSeq->FUN_00413f40()->FUN_0043b1b0(),
-                                     node.Modelloader_GetReferencedThis()->FUN_00413f40()->FUN_0043b1b0());
+                        Warning_005b5e40(str_ANIMATIONMorphErrorMorphTagsAre, previous2->GetName_Class()->BSstrnicmp(),
+                                     apSeq->GetName_Class()->BSstrnicmp(),
+                                     node.Modelloader_GetReferencedThis()->GetName_Class()->BSstrnicmp());
                 }
                 else
-                    Warning_005b5e40(DAT_0101dbe8, previous2->FUN_00413f40()->FUN_0043b1b0(), previous2->GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
-                                 apSeq->FUN_00413f40()->FUN_0043b1b0(), apSeq->GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
-                                 node.Modelloader_GetReferencedThis()->FUN_00413f40()->FUN_0043b1b0());
+                    Warning_005b5e40(str_ANIMATIONMorphErrorControllerCount, previous2->GetName_Class()->BSstrnicmp(), previous2->GetFormID_0084e3a0_2(),
+                                 apSeq->GetName_Class()->BSstrnicmp(), apSeq->GetFormID_0084e3a0_2(),
+                                 node.Modelloader_GetReferencedThis()->GetName_Class()->BSstrnicmp());
             }
             if (synchronize && apSeq == previous2)
             {
-                Warning_005b5e40(DAT_0101db90, previous2->FUN_00413f40()->FUN_0043b1b0(),
-                             node.Modelloader_GetReferencedThis()->FUN_00413f40()->FUN_0043b1b0());
+                Warning_005b5e40(str_ANIMATIONMorphErrorTryingToMorphFrom, previous2->GetName_Class()->BSstrnicmp(),
+                             node.Modelloader_GetReferencedThis()->GetName_Class()->BSstrnicmp());
                 synchronize = false;
             }
         }
-        float duration = *DAT_011c56fc.Setting_Float_00403e20();
+        float duration = *fAnimationDefaultBlend.Float_00403e20();
         unsigned char priority = 0;
         if (previous2)
-            priority = previous2->FUN_0048f7f0()->GetMaxByte();
-        if (apSeq->FUN_0048f7f0()->GetMaxOfTwoBytes() > priority)
-            priority = apSeq->FUN_0048f7f0()->GetMaxOfTwoBytes();
+            priority = previous2->BSAnimGroupSequence_GetAnimGroup()->GetMaxByte();
+        if (apSeq->BSAnimGroupSequence_GetAnimGroup()->GetMaxOfTwoBytes() > priority)
+            priority = apSeq->BSAnimGroupSequence_GetAnimGroup()->GetMaxOfTwoBytes();
         if (priority)
-            duration = priority / DAT_0101db88;
-        if ((Interface_IsInMenuMode() && node.FUN_00822510(DAT_011dea3c->PlayerCharacter_GetInventory3D())) || Interface_IsMenuIDVisible(1036, 0))
-            duration = *DAT_011c5740.Setting_Float_00403e20();
-        if (type4 >= 177 && type4 <= 199 && previous2 && owner2 != DAT_011dea3c && duration < DAT_01011588)
+            duration = priority / kDouble_30;
+        if ((Interface_IsInMenuMode() && node.Check(g_thePlayer_011dea3c_2->PlayerCharacter_GetInventory3D())) || Interface_IsMenuIDVisible(1036, 0))
+            duration = *fMenuModeAnimBlend.Float_00403e20();
+        if (type4 >= 177 && type4 <= 199 && previous2 && owner2 != g_thePlayer_011dea3c_2 && duration < kDouble_0p5_01011588)
         {
-            switch (apSeq->FUN_0048f7f0()->GetMoveAnimGroup())
+            switch (apSeq->BSAnimGroupSequence_GetAnimGroup()->GetMoveAnimGroup())
             {
             case 1:
-                if (previous2->FUN_0048f7f0()->GetMoveAnimGroup() != 1)
-                    duration = DAT_01016248;
+                if (previous2->BSAnimGroupSequence_GetAnimGroup()->GetMoveAnimGroup() != 1)
+                    duration = kFloat_0p5_01016248;
                 break;
             default:
-                if (previous2->FUN_0048f7f0()->GetMoveAnimGroup() == 1)
-                    duration = DAT_01016248;
+                if (previous2->BSAnimGroupSequence_GetAnimGroup()->GetMoveAnimGroup() == 1)
+                    duration = kFloat_0p5_01016248;
                 break;
             }
         }
-        if (FUN_005f2540((unsigned short)previousType) && type4 >= 173 && type4 <= 199 && owner2 == DAT_011dea3c)
+        if (TESAnimGroup_IsAttackAction((unsigned short)previousType) && type4 >= 173 && type4 <= 199 && owner2 == g_thePlayer_011dea3c_2)
             duration = 0.0f;
         if (force)
             duration = 0.0f;
-        duration /= *DAT_011c5724.Setting_Float_00403e20();
+        duration /= *fAnimationMult_011c5724.Float_00403e20();
         apSeq->SetPhase(0.0f, 0);
         if (!previous2 && (section3 == 5 || section3 == 6))
-            manager.Modelloader_GetReferencedThis()->FUN_0047aab0(apSeq, 0, 1, apSeq->GetFloatAtOffset1C(), duration, 0);
-        else if (duration < DAT_01016408)
-            manager.Modelloader_GetReferencedThis()->FUN_0047aab0(apSeq, 0, 1, apSeq->GetFloatAtOffset1C(), 0.0f, 0);
+            manager.Modelloader_GetReferencedThis()->ActivateSequence(apSeq, 0, 1, apSeq->GetFloatAtOffset1C(), duration, 0);
+        else if (duration < kDouble_0p01)
+            manager.Modelloader_GetReferencedThis()->ActivateSequence(apSeq, 0, 1, apSeq->GetFloatAtOffset1C(), 0.0f, 0);
         else if (synchronize)
-            manager.Modelloader_GetReferencedThis()->CallFUN_00a351d0(previous2, apSeq, duration, 0,
+            manager.Modelloader_GetReferencedThis()->CrossFadeTo_00a351d0(previous2, apSeq, duration, 0,
                                                      previous2->GetFloatAtOffset1C(), apSeq->GetFloatAtOffset1C());
         else
         {
             bool blended = false;
-            if (previous2 && previous2->FUN_008041a0())
+            if (previous2 && previous2->GetState_008041a0())
                 blended = manager.Modelloader_GetReferencedThis()->NiControllerManager_CrossFade(previous2, apSeq, duration, 0, 1,
                                                                apSeq->GetFloatAtOffset1C(), 0);
             if (!blended)
             {
-                if (DAT_011dea10->TES_CellTestRunning())
-                    manager.Modelloader_GetReferencedThis()->FUN_0047aab0(apSeq, 0, 1, 1.0f, 0.0f, 0);
+                if (g_TES_011dea10->TES_CellTestRunning())
+                    manager.Modelloader_GetReferencedThis()->ActivateSequence(apSeq, 0, 1, 1.0f, 0.0f, 0);
                 else
                 {
                     if (actor && actor->IsActor())
@@ -6982,12 +7018,12 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsign
         }
         if (previous2 && previous2 != apSeq)
         {
-            switch (previous2->FUN_008041a0())
+            switch (previous2->GetState_008041a0())
             {
             case 1:
             case 2:
             case 5:
-                manager.Modelloader_GetReferencedThis()->FUN_0047b220(previous2, 0.0f);
+                manager.Modelloader_GetReferencedThis()->StopSequence_0047b220(previous2, 0.0f);
                 break;
             }
         }
@@ -7049,34 +7085,34 @@ BSAnimGroupSequence* FNV_AnimationOwner::GetSequenceForKey(BSAnimGroupSequence* 
     if (!pSeqObj)
         return 0;
 
-    return (BSAnimGroupSequence*)((FUN_004948c0_shell*)this)->Animation_StartGroup(pSeqObj, usKey, -1);
+    return (BSAnimGroupSequence*)((StartGroup_Class*)this)->Animation_StartGroup(pSeqObj, usKey, -1);
 }
 
 struct SequenceRef
 {
-    signed char* FUN_0043b1b0();
+    signed char* BSstrnicmp();
 };
 struct TrackEntry
 {
     void* controller;
     void* interpolationData;
-    SequenceRef* FUN_00717e50();
-    float AStarSearch_EvaluateValue_006a7f50();
+    SequenceRef* GetPosition_00717e50();
+    float GetX_006a7f50();
 };
 struct SequenceInterface : BSAnimGroupSequence
 {
-    float FUN_00598040();
+    float GetScale_00598040();
 };
 unsigned int __cdecl BSstrlen(int actionId);
-int __cdecl FUN_00ec7ec0(signed char* sequenceData, int actionId, unsigned int trackCount);
-char __cdecl FUN_00ec67aa(int character);
+int __cdecl __strnicmp(signed char* sequenceData, int actionId, unsigned int trackCount);
+char __cdecl _tolower_00ec67aa(int character);
 
 struct AnimationInterface : Animation
 {
     char Animation_FindNextNoteKey(int aeSection, int apSearchKey, float* apKeyTime);
 };
 // @fnv 0x00495f50
-// src: COMMUNITY 0x00495f50
+// src: XBOX_RETAIL_PDB 0x00495f50
 // pdb: Animation::FindNextNoteKey | Animation.obj | retail, upstream name already matches, high
 // pdb params: aeSection, apSearchKey, apKeyTime
 // pdb locals: isearchKeyLength, inumKeys, fcurrentTime, ptext, pkeys, i, pkeyText
@@ -7089,21 +7125,21 @@ char AnimationInterface::Animation_FindNextNoteKey(int aeSection, int apSearchKe
         return 0;
 
     unsigned int entries;
-    float tracks = static_cast<SequenceInterface*>(pCurrentSequence[aeSection])->FUN_00598040();
-    NiTextKeyExtraData* sequenceTime = pCurrentSequence[aeSection]->GetName_00700300();
-    TrackEntry* key = reinterpret_cast<TrackEntry*>(sequenceTime->GetKeys_00495f30(&entries));
+    float tracks = static_cast<SequenceInterface*>(pCurrentSequence[aeSection])->GetScale_00598040();
+    NiTextKeyExtraData* sequenceTime = pCurrentSequence[aeSection]->Tile_GetName();
+    TrackEntry* key = reinterpret_cast<TrackEntry*>(sequenceTime->GetTextKeys(&entries));
     unsigned int trackCount = BSstrlen(apSearchKey);
     if (!trackCount)
         return 0;
 
     for (unsigned int i = 0; i < static_cast<unsigned int>(entries); ++i)
     {
-        signed char* object = key[i].FUN_00717e50()->FUN_0043b1b0();
-        if (object != 0 && FUN_00ec7ec0(object, apSearchKey, trackCount) == 0 && tracks <= key[i].AStarSearch_EvaluateValue_006a7f50())
+        signed char* object = key[i].GetPosition_00717e50()->BSstrnicmp();
+        if (object != 0 && __strnicmp(object, apSearchKey, trackCount) == 0 && tracks <= key[i].GetX_006a7f50())
         {
             if (apKeyTime != 0)
-                *apKeyTime = key[i].AStarSearch_EvaluateValue_006a7f50();
-            return FUN_00ec67aa(object[trackCount]);
+                *apKeyTime = key[i].GetX_006a7f50();
+            return _tolower_00ec67aa(object[trackCount]);
         }
     }
     return 0;
@@ -7112,7 +7148,7 @@ char AnimationInterface::Animation_FindNextNoteKey(int aeSection, int apSearchKe
 class IdleAnimGroupAccess498
 {
   public:
-    unsigned int FUN_005f2420();
+    unsigned int GetType();
 };
 
 class IdleReplayDelayAccess498
@@ -7124,17 +7160,17 @@ class IdleReplayDelayAccess498
 class IdleModelAccess : public KFModel
 {
   public:
-    IdleAnimGroupAccess498* FUN_005585e0();
+    IdleAnimGroupAccess498* GetMapName();
 };
 class AnimIdleAccess : public LocalAnimIdle
 {
   public:
-    int FUN_0044ddc0();
+    int GetFlags_0044ddc0_2();
     IdleModelAccess* bhkNiCollisionObject_GetWorldObject();
-    TESIdleForm* FUN_0055b980();
+    TESIdleForm* GetText_0055b980();
     void AnimIdle_PlayAnim(BSAnimGroupSequence*);
-    void FUN_00403550(int);
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void SetFlags(int);
+    int GetFormID_0084e3a0_2();
 };
 
 
@@ -7234,12 +7270,12 @@ struct IdleStream
     bool TESSaveLoadGame_UseSaveGameBlocks();
     void TESSaveLoadGame_LoadGameDataOLD(void*, unsigned int);
     IdleLog* BGSProjectile_GetExplosion();
-    bool FUN_008df040();
-    unsigned int FUN_00825c00();
-    bool FUN_00857aa0(void*, unsigned int);
-    void FUN_00857bd0(unsigned int);
+    bool Version();
+    unsigned int GetSection_00825c00();
+    bool LoadNumericID_Class(void*, unsigned int);
+    void Init_Class_00857bd0(unsigned int);
 };
-struct FUN_004965d0 : NiMemObject
+struct AnimIdle_View : NiMemObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -7255,14 +7291,14 @@ struct FUN_004965d0 : NiMemObject
     unsigned int unk2c;
     unsigned int unk30;
     unsigned int unk34;
-    FUN_004965d0(TESIdleForm*, int, int, Actor*, int, Animation*);
+    AnimIdle_View(TESIdleForm*, int, int, Actor*, int, Animation*);
     void LoadQueuedAnim(float, Animation*);
 };
-typedef struct FUN_004965d0 IdleLoadTask;
+typedef struct AnimIdle_View IdleLoadTask;
 extern TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 extern void __cdecl Warning_005b5e40(const char*, ...);
-extern const char DAT_0101d930[], DAT_01015718[], DAT_010156a8[], DAT_0101dcec[], DAT_01015588[], DAT_01015500[],
-    DAT_010154a0[], DAT_01015440[];
+extern const char str_DFallout3PlatformsCommonCodeFallout[], str_SAVELOADLoadGameBufferErrorBlock_01015718[], str_SAVELOADLoadGameBufferErrorBlock[], str_FORMSCouldNotFindIdleFormWhenLoading[], str_SAVELOADLoadGameBufferOverrunOfBytes_01015588[], str_SAVELOADLoadGameBufferUnderrunOf_01015500[],
+    str_SAVELOADLoadGameBufferOverrunOfBytes[], str_SAVELOADLoadGameBufferUnderrunOf[];
 // Reads an idle block from the stream, creates an IdleLoadTask for the matching TESIdleForm and logs block-size mismatches.
 // @fnv 0x004977e0
 // src: XBOX_DEBUG_PDB 0x004977e0
@@ -7271,35 +7307,35 @@ extern const char DAT_0101d930[], DAT_01015718[], DAT_010156a8[], DAT_0101dcec[]
 // pdb locals: tempMemContext, panimIdle, istartBufferPosition, bforcedToZero, iblockSize, iformID, iblockHeader, pheader, pform, pidle, isize, icurrentBufferPosition
 IdleLoadTask* __cdecl AnimIdle_LoadAnimIdle(Actor* apActor, Animation* apAnimation, float afTime)
 {
-    AutoMemContext context4((MEM_CONTEXT)51, true, DAT_0101d930, 0x1218);
+    AutoMemContext context4((MEM_CONTEXT)51, true, str_DFallout3PlatformsCommonCodeFallout, 0x1218);
     IdleLoadTask* result2 = 0;
     unsigned short blockSize4 = 0;
     unsigned int start = 0;
-    if (((IdleStream*)DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    if (((IdleStream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int magic;
-        ((IdleStream*)DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&magic, 4);
+        ((IdleStream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_LoadGameDataOLD(&magic, 4);
         if (magic != 0x424c4f4b)
         {
-            IdleLog* log = ((IdleStream*)DAT_011de45c)->BGSProjectile_GetExplosion();
+            IdleLog* log = ((IdleStream*)g_TESSaveLoadGame_011de45c_2)->BGSProjectile_GetExplosion();
             if (log)
             {
                 IdleLogName* name = (IdleLogName*)TESForm_GetFormByNumericID(log->id);
-                Warning_005b5e40(DAT_01015718, DAT_0101d930, 0x121c, log->id, name->Name(), log->index,
+                Warning_005b5e40(str_SAVELOADLoadGameBufferErrorBlock_01015718, str_DFallout3PlatformsCommonCodeFallout, 0x121c, log->id, name->Name(), log->index,
                              *(unsigned int*)&log->flags);
             }
             else
-                Warning_005b5e40(DAT_010156a8, DAT_0101d930, 0x121c, ((IdleStream*)DAT_011de45c)->FUN_008df040());
+                Warning_005b5e40(str_SAVELOADLoadGameBufferErrorBlock, str_DFallout3PlatformsCommonCodeFallout, 0x121c, ((IdleStream*)g_TESSaveLoadGame_011de45c_2)->Version());
         }
-        start = ((IdleStream*)DAT_011de45c)->FUN_00825c00();
-        ((IdleStream*)DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&blockSize4, 2);
+        start = ((IdleStream*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        ((IdleStream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_LoadGameDataOLD(&blockSize4, 2);
     }
     unsigned int id4;
-    bool present4 = ((IdleStream*)DAT_011de45c)->FUN_00857aa0(&id4, 4);
+    bool present4 = ((IdleStream*)g_TESSaveLoadGame_011de45c_2)->LoadNumericID_Class(&id4, 4);
     if (id4 || present4)
     {
         unsigned short size;
-        ((IdleStream*)DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&size, 2);
+        ((IdleStream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_LoadGameDataOLD(&size, 2);
         TESIdleForm* idle = 0;
         if (id4)
             idle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(id4));
@@ -7310,52 +7346,52 @@ IdleLoadTask* __cdecl AnimIdle_LoadAnimIdle(Actor* apActor, Animation* apAnimati
         }
         else
         {
-            Warning_005b5e40(DAT_0101dcec, id4, ((IdleLogName*)apActor)->Name());
-            ((IdleStream*)DAT_011de45c)->FUN_00857bd0(size);
+            Warning_005b5e40(str_FORMSCouldNotFindIdleFormWhenLoading, id4, ((IdleLogName*)apActor)->Name());
+            ((IdleStream*)g_TESSaveLoadGame_011de45c_2)->Init_Class_00857bd0(size);
         }
     }
-    if (((IdleStream*)DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    if (((IdleStream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned int position = ((IdleStream*)DAT_011de45c)->FUN_00825c00();
-        IdleLog* logEndA = ((IdleStream*)DAT_011de45c)->BGSProjectile_GetExplosion();
+        unsigned int position = ((IdleStream*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        IdleLog* logEndA = ((IdleStream*)g_TESSaveLoadGame_011de45c_2)->BGSProjectile_GetExplosion();
         if (logEndA)
         {
             IdleLogName* nameEnd = (IdleLogName*)TESForm_GetFormByNumericID(logEndA->id);
             if (position > start + blockSize4)
-                Warning_005b5e40(DAT_01015588, position - (start + blockSize4), DAT_0101d930, 0x1237, logEndA->id,
+                Warning_005b5e40(str_SAVELOADLoadGameBufferOverrunOfBytes_01015588, position - (start + blockSize4), str_DFallout3PlatformsCommonCodeFallout, 0x1237, logEndA->id,
                              nameEnd->Name(), logEndA->index, *(unsigned int*)&logEndA->flags);
             else if (position < start + blockSize4)
-                Warning_005b5e40(DAT_01015500, start + blockSize4 - position, DAT_0101d930, 0x1237, logEndA->id,
+                Warning_005b5e40(str_SAVELOADLoadGameBufferUnderrunOf_01015500, start + blockSize4 - position, str_DFallout3PlatformsCommonCodeFallout, 0x1237, logEndA->id,
                              nameEnd->Name(), logEndA->index, *(unsigned int*)&logEndA->flags);
         }
         else
         {
             if (position > start + blockSize4)
-                Warning_005b5e40(DAT_010154a0, position - (start + blockSize4), DAT_0101d930, 0x1237,
-                             ((IdleStream*)DAT_011de45c)->FUN_008df040());
+                Warning_005b5e40(str_SAVELOADLoadGameBufferOverrunOfBytes, position - (start + blockSize4), str_DFallout3PlatformsCommonCodeFallout, 0x1237,
+                             ((IdleStream*)g_TESSaveLoadGame_011de45c_2)->Version());
             else if (position < start + blockSize4)
-                Warning_005b5e40(DAT_01015440, start + blockSize4 - position, DAT_0101d930, 0x1237,
-                             ((IdleStream*)DAT_011de45c)->FUN_008df040());
+                Warning_005b5e40(str_SAVELOADLoadGameBufferUnderrunOf, start + blockSize4 - position, str_DFallout3PlatformsCommonCodeFallout, 0x1237,
+                             ((IdleStream*)g_TESSaveLoadGame_011de45c_2)->Version());
         }
     }
     return result2;
 }
 
-extern "C" const char DAT_0101dd28[];
+extern "C" const char str_ANIMATIONTryingToSpecialIdleQueueAn[];
 
-struct FUN_00497ca0_shell : public Animation
+struct SpecialIdleQueue_Class : public Animation
 {
     void Animation_SpecialIdleQueue(TESIdleForm*, int);
 };
 
 // @fnv 0x00497ca0
-// src: XBOX_PDB 0x00497ca0
+// src: XBOX_RETAIL_PDB 0x00497ca0
 // pdb: Animation::SpecialIdleQueue | Animation.obj | retail, upstream name already matches, high
 // pdb params: apIdleForm, aeSection
 // pdb locals: tempMemContext, esection
-void FUN_00497ca0_shell::Animation_SpecialIdleQueue(TESIdleForm* apIdleForm, int aeSection)
+void SpecialIdleQueue_Class::Animation_SpecialIdleQueue(TESIdleForm* apIdleForm, int aeSection)
 {
-    AutoMemContext ctx(MEM_CONTEXT_MEM_CONTEXT_ANIMATION, true, DAT_0101d930, 4701);
+    AutoMemContext ctx(MEM_CONTEXT_MEM_CONTEXT_ANIMATION, true, str_DFallout3PlatformsCommonCodeFallout, 4701);
     if (spAnimIdle)
     {
         int section = spAnimIdle->GetSection();
@@ -7376,7 +7412,7 @@ void FUN_00497ca0_shell::Animation_SpecialIdleQueue(TESIdleForm* apIdleForm, int
                 {
                 case 2:
                 case 5:
-                    Warning(DAT_0101dd28, (const char*)static_cast<const NiControllerSequence*>(spAnimIdle->GetControllerSequence())->GetName());
+                    Warning(str_ANIMATIONTryingToSpecialIdleQueueAn, (const char*)static_cast<const NiControllerSequence*>(spAnimIdle->GetControllerSequence())->GetName());
                     return;
                 default:
                     break;
@@ -7402,7 +7438,7 @@ void FUN_00497ca0_shell::Animation_SpecialIdleQueue(TESIdleForm* apIdleForm, int
     spAnimIdle = (LocalAnimIdle*)new LocalAnimIdle(apIdleForm, aeSection, 1, (Actor*)pActorRef, 0, 0);
 }
 
-namespace fnv_00498030 {
+namespace fnv_SpecialIdleReplace {
 
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 struct AnimationFinish
@@ -7414,7 +7450,7 @@ struct WorkerAnimation : Animation
     void Animation_SpecialIdleReplace(TESIdleForm*, Actor*, int);
 };
 // @fnv 0x00498030
-// src: COMMUNITY 0x00498030
+// src: XBOX_RETAIL_PDB 0x00498030
 // pdb: Animation::SpecialIdleReplace | Animation.obj | retail, call graph (shared callers), high
 // pdb params: apIdleForm, apActor, aeSection
 // pdb locals: tempMemContext, panim
@@ -7433,38 +7469,38 @@ void WorkerAnimation::Animation_SpecialIdleReplace(TESIdleForm* apIdleForm, Acto
     }
     ((AnimationFinish*)p)->SpecialIdleReplace_0();
 }
-}  // namespace fnv_00498030
+}  // namespace fnv_SpecialIdleReplace
 
-namespace fnv_00499080 {
-struct FUN_00499080_shell : public Animation
+namespace fnv_ClearBlendInterps {
+struct ClearBlendInterps_Class : public Animation
 {
     void Animation_ClearBlendInterps();
 };
 
 void __fastcall BSAnimGroupSequence_ClearBlendInterp(NiObject* object);
-extern NiRTTI DAT_011c7d74;
+extern NiRTTI BSAnimGroupSequence_ms_RTTI;
 
 // @fnv 0x00499080
-// src: COMMUNITY 0x00499080
+// src: XBOX_RETAIL_PDB 0x00499080
 // pdb: Animation::ClearBlendInterps | Animation.obj | retail, upstream name already matches, high
 // pdb locals: icount, n, pbsSeq, pseq, pkfmodel
-void FUN_00499080_shell::Animation_ClearBlendInterps()
+void ClearBlendInterps_Class::Animation_ClearBlendInterps()
 {
     if (!spManager)
         return;
-    unsigned int sequenceCount = spManager->GetSequenceCount_00495d00();
+    unsigned int sequenceCount = spManager->NiControllerManager_GetSequenceCount();
 
     for (unsigned int index = 0; index < sequenceCount; ++index)
     {
         NiControllerSequence* sequence =
-            ((NiControllerManager*)(NiControllerManager*)spManager)->GetSequenceAt_00495d20(index);
-        NiObject* matchingObject = NiObject_DynamicCast(&DAT_011c7d74, (NiObject*)sequence);
+            ((NiControllerManager*)(NiControllerManager*)spManager)->NiControllerManager_GetSequenceAt(index);
+        NiObject* matchingObject = NiObject_DynamicCast(&BSAnimGroupSequence_ms_RTTI, (NiObject*)sequence);
         if (matchingObject)
         {
             BSAnimGroupSequence_ClearBlendInterp(matchingObject);
         }
     }
-    while (((FUN_00493830_shell*)this)->Animation_GetAnimsLoading())
+    while (((GetAnimsLoading_Class*)this)->Animation_GetAnimsLoading())
     {
         KFModel* model = kfModelList.GetItem();
         FinishScriptRunLockIfActive(model);
@@ -7472,13 +7508,13 @@ void FUN_00499080_shell::Animation_ClearBlendInterps()
         kfModelList.RemoveHead();
     }
 }
-}  // namespace fnv_00499080
+}  // namespace fnv_ClearBlendInterps
 
-extern NiRTTI DAT_011f3714;
-extern NiRTTI DAT_011f36bc;
-struct S_00499160_Node;
+extern NiRTTI NiSingleInterpController_ms_RTTI;
+extern NiRTTI resetControllerRTTI_011f36bc;
+struct NiNode_Node;
 
-struct S_00499160_Mgr
+struct Animation_Mgr
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -7532,19 +7568,19 @@ struct S_00499160_Mgr
     virtual void vfn_c4();
     virtual void vfn_c8(int a, int b);
 };
-struct S_00499160_Seq
+struct NiMultiTargetTransformController_Seq
 {
     void __thiscall ClearInterpolators();
 };
 
-struct S_00499160_Node
+struct NiNode_Node
 {
-    unsigned int FUN_0043b480();
-    NiAVObject* FUN_0043b4a0(unsigned int i);
+    unsigned int GetArrayCount();
+    NiAVObject* NiNode_GetAt(unsigned int i);
 };
 
 // @fnv 0x00499160
-// src: XBOX_PDB 0x00499160
+// src: XBOX_RETAIL_PDB 0x00499160
 // pdb: Animation::ClearControllersInterpolators | Animation.obj | retail, upstream name already matches, high
 // pdb params: apObj
 // pdb locals: pnode, pcont, pinter, pmultiTargetTransformController, n, pchild
@@ -7555,25 +7591,25 @@ void __cdecl Animation_ClearControllersInterpolators(NiAVObject* apObj)
     NiTimeController* c = apObj->GetControllers();
     while (c)
     {
-        S_00499160_Mgr* m = (S_00499160_Mgr*)NiObject_DynamicCast(&DAT_011f3714, (NiObject*)c);
+        Animation_Mgr* m = (Animation_Mgr*)NiObject_DynamicCast(&NiSingleInterpController_ms_RTTI, (NiObject*)c);
         if (m)
         {
             m->vfn_c8(0, 0);
         }
         else
         {
-            S_00499160_Seq* s = (S_00499160_Seq*)NiObject_DynamicCast(&DAT_011f36bc, (NiObject*)c);
+            NiMultiTargetTransformController_Seq* s = (NiMultiTargetTransformController_Seq*)NiObject_DynamicCast(&resetControllerRTTI_011f36bc, (NiObject*)c);
             if (s)
                 s->ClearInterpolators();
         }
         c = c->GetNext();
     }
-    S_00499160_Node* node = (S_00499160_Node*)apObj->IsSceneNode();
+    NiNode_Node* node = (NiNode_Node*)apObj->IsSceneNode();
     if (node)
     {
-        for (unsigned int i = 0; i < node->FUN_0043b480(); i++)
+        for (unsigned int i = 0; i < node->GetArrayCount(); i++)
         {
-            NiAVObject* child = node->FUN_0043b4a0(i);
+            NiAVObject* child = node->NiNode_GetAt(i);
             Animation_ClearControllersInterpolators(child);
         }
     }
@@ -7673,7 +7709,7 @@ struct ResetAnimation
     void Animation_ReloadTargets(bool abReload);
 };
 // @fnv 0x00499240
-// src: XBOX_PDB 0x00499240
+// src: XBOX_RETAIL_PDB 0x00499240
 // pdb: Animation::ReloadTargets | Animation.obj | retail, upstream name already matches, high
 // pdb params: abReload
 // pdb locals: ppalette, itransControllerCount, tempAutoEvent, pmultiTread, pmulti, pdefaultPalette, n, pseq
@@ -7728,8 +7764,8 @@ void ResetAnimation::Animation_ReloadTargets(bool abReload)
     }
 }
 
-namespace fnv_004994f0 {
-struct FUN_004994f0_shell : Animation
+namespace fnv_BlendOut {
+struct BlendOut_Class : Animation
 {
     void Animation_BlendOut(int aeSection, bool abIronSightsToggle);
     void Animation_ClearGroup(int section, float timeTmp);
@@ -7740,9 +7776,9 @@ struct BlendActor : Actor
     void Actor_StartWeaponGroup(int aeBaseAnimGroup, Animation* apAnim);
 };
 bool __fastcall IsWeaponDrawn(Actor*);
-int __fastcall GetAnimAction_008a7570(Actor*);
+int __fastcall Actor_GetAnimAction(Actor*);
 bool __fastcall TESDataHandler_GetClearingData(TESDataHandler*);
-float* __fastcall Setting_Float_00403e20(void*);
+float* __fastcall Float_00403e20(void*);
 struct BlendGroup : TESAnimGroup
 {
     int GetMoveAnimGroup();
@@ -7750,16 +7786,16 @@ struct BlendGroup : TESAnimGroup
 };
 bool __cdecl IsIronSightsAction(ANIM_GROUP_ENUM);
 extern Actor* g_thePlayer;
-extern "C" TESDataHandler* DAT_011c3f2c;
-extern "C" int DAT_011c56fc;
-extern "C" int DAT_011c5724;
+extern "C" TESDataHandler* g_dataHandler_011c3f2c_2;
+extern "C" int fAnimationDefaultBlend;
+extern "C" int fAnimationMult_011c5724;
 extern AnimationVector NiPoint3_ZERO;
 // @fnv 0x004994f0
-// src: XBOX_PDB 0x004994f0
+// src: XBOX_RETAIL_PDB 0x004994f0
 // pdb: Animation::BlendOut | Animation.obj | retail, upstream name already matches, high
 // pdb params: aeSection, abIronSightsToggle
 // pdb locals: bstartAim, eseqSection, bclearGroup, pactor, fduration, bstartAttack, pblendOutSeq, cblendFrames, eattackAnim
-void FUN_004994f0_shell::Animation_BlendOut(int aeSection, bool abIronSightsToggle)
+void BlendOut_Class::Animation_BlendOut(int aeSection, bool abIronSightsToggle)
 {
     int kIndex = aeSection;
     switch (aeSection)
@@ -7778,27 +7814,27 @@ void FUN_004994f0_shell::Animation_BlendOut(int aeSection, bool abIronSightsTogg
     float timeTmp = 0.0f;
     if (sequence_ && !cSkipNextBlend)
     {
-        timeTmp = *Setting_Float_00403e20(&DAT_011c56fc);
-        char frames = GetMaxByte(reinterpret_cast<unsigned char*>(FUN_0048f7f0(sequence_)));
+        timeTmp = *Float_00403e20(&fAnimationDefaultBlend);
+        char frames = GetMaxByte(reinterpret_cast<unsigned char*>(BSAnimGroupSequence_GetAnimGroup(sequence_)));
         if (frames)
             timeTmp = frames / 30.0;
-        timeTmp /= *Setting_Float_00403e20(&DAT_011c5724);
+        timeTmp /= *Float_00403e20(&fAnimationMult_011c5724);
     }
     bool allowed = true;
     bool _overrideFlag = false;
     bool aChanged = false;
-    if (pActorRef && (kIndex == 4 || aeSection == 20) && IsWeaponDrawn(actor) && !TESDataHandler_GetClearingData(DAT_011c3f2c))
+    if (pActorRef && (kIndex == 4 || aeSection == 20) && IsWeaponDrawn(actor) && !TESDataHandler_GetClearingData(g_dataHandler_011c3f2c_2))
     {
-        if (abIronSightsToggle && GetAnimAction_008a7570(actor) == 2 && actor->GetProcess()->GetActorProcessTime())
+        if (abIronSightsToggle && Actor_GetAnimAction(actor) == 2 && actor->GetProcess()->GetActorProcessTime())
             _overrideFlag = true;
         else
             aChanged = true;
         if (kIndex == 4)
         {
             allowed = false;
-            if ((GetAnimAction_008a7570(actor) == 9 || GetAnimAction_008a7570(actor) == 17) && actor != g_thePlayer && timeTmp < 0.5)
+            if ((Actor_GetAnimAction(actor) == 9 || Actor_GetAnimAction(actor) == 17) && actor != g_thePlayer && timeTmp < 0.5)
             {
-                switch (static_cast<BlendGroup*>(FUN_0048f7f0(sequence_))->GetMoveAnimGroup())
+                switch (static_cast<BlendGroup*>(BSAnimGroupSequence_GetAnimGroup(sequence_))->GetMoveAnimGroup())
                 {
                 case 1:
                     if (!actor->IsSneaking())
@@ -7819,7 +7855,7 @@ void FUN_004994f0_shell::Animation_BlendOut(int aeSection, bool abIronSightsTogg
     if (_overrideFlag)
     {
         ANIM_GROUP_ENUM group =
-            static_cast<BlendGroup*>(FUN_0048f7f0(actor->GetProcess()->GetActorProcessTime()))->GetType();
+            static_cast<BlendGroup*>(BSAnimGroupSequence_GetAnimGroup(actor->GetProcess()->GetActorProcessTime()))->GetType();
         if (IsIronSightsAction(group))
             group = static_cast<ANIM_GROUP_ENUM>(group - 3);
         actor->Actor_StartWeaponGroup(group, this);
@@ -7829,15 +7865,15 @@ void FUN_004994f0_shell::Animation_BlendOut(int aeSection, bool abIronSightsTogg
         actor->Actor_StartWeaponGroup(17, this);
     }
 }
-}  // namespace fnv_004994f0
+}  // namespace fnv_BlendOut
 
 struct SequenceSize : BSAnimGroupSequence
 {
-    unsigned short GetSaveSize_004efb10();
+    unsigned short GetSaveSize();
 };
 struct SaveVersion : ActiveManager
 {
-    unsigned char FUN_008df040();
+    unsigned char Version();
 };
 
 
@@ -7905,7 +7941,7 @@ struct SequenceController : NiObject
 {
     SequenceSize* NiControllerManager_GetSequenceByName(NiFixedString*);
 };
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI controllerType_011f36ac;
 struct MessageRecord
 {
     int id;
@@ -7922,7 +7958,7 @@ unsigned short FakeAnim::Animation_GetSaveSize(void* apRef)
 {
     unsigned short p = 0;
     unsigned short i = p;
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         p += 4;
         p += 2;
@@ -7945,7 +7981,7 @@ unsigned short FakeAnim::Animation_GetSaveSize(void* apRef)
             p += 4;
             p += 1;
             if (((Animation*)this)->pCurrentSequence[h])
-                p += ((SequenceSize*)((Animation*)this)->pCurrentSequence[h])->GetSaveSize_004efb10();
+                p += ((SequenceSize*)((Animation*)this)->pCurrentSequence[h])->GetSaveSize();
         }
     }
     Actor* a = 0;
@@ -7956,11 +7992,11 @@ unsigned short FakeAnim::Animation_GetSaveSize(void* apRef)
     else
         p += GetMessageSize(a, (ParameterObject*)(LocalAnimIdle*)((Animation*)this)->spAnimIdle);
     p += 1;
-    if (((SaveVersion*)DAT_011de45c)->FUN_008df040() >= 64)
+    if (((SaveVersion*)g_TESSaveLoadGame_011de45c_2)->Version() >= 64)
         p += 1;
     if (a->GetSelectedMagicItem())
     {
-        SceneResult* result = ((ManagerView*)((Animation*)this)->GetControllerManager_00496940()->GetStringAtOffset())->Find(FixedStrings_QMagicNode());
+        SceneResult* result = ((ManagerView*)((Animation*)this)->GetControllerManager()->GetStringAtOffset())->Find(FixedStrings_QMagicNode());
         if (result)
         {
             SceneObject* node = result->GetNode();
@@ -7970,13 +8006,13 @@ unsigned short FakeAnim::Animation_GetSaveSize(void* apRef)
                 if (pSceneProperty)
                 {
                     NiObject* object = pSceneProperty->NiObjectNET_GetControllers();
-                    SequenceController* controller = (SequenceController*)NiObject_DynamicCast(&DAT_011f36ac, object);
+                    SequenceController* controller = (SequenceController*)NiObject_DynamicCast(&controllerType_011f36ac, object);
                     if (controller)
                     {
                         SequenceSize* sequence = controller->NiControllerManager_GetSequenceByName(get_g_SpecialIdle_Cast());
                         if (sequence)
                         {
-                            p += sequence->GetSaveSize_004efb10();
+                            p += sequence->GetSaveSize();
                             p += 4;
                         }
                     }
@@ -7984,92 +8020,92 @@ unsigned short FakeAnim::Animation_GetSaveSize(void* apRef)
             }
         }
     }
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
-        MessageRecord* message = (MessageRecord*)DAT_011de45c->FUN_004fd3e0();
+        MessageRecord* message = (MessageRecord*)g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
         if (message)
         {
             MessageProvider* provider = TESForm_GetFormByNumericID(message->id);
-            ProgramFlow(DAT_01012cb0, p - i, message->id, provider->GetDisplayValue(),
-                         *(unsigned int*)message->parameter, 5560, DAT_0101d930);
+            ProgramFlow(str_GetSaveSizeForFormWithFlagsEndingAt, p - i, message->id, provider->GetDisplayValue(),
+                         *(unsigned int*)message->parameter, 5560, str_DFallout3PlatformsCommonCodeFallout);
         }
         else
         {
-            ProgramFlow(DAT_01012c78, p - i, 5560, DAT_0101d930);
+            ProgramFlow(str_GetSaveSizeEndingAtLineInFile, p - i, 5560, str_DFallout3PlatformsCommonCodeFallout);
         }
     }
     return p;
 }
 
-namespace fnv_00499b90 {
+namespace fnv_SaveGame {
 struct PaddedByte
 {
     unsigned char b00, b01, b02, b03, b04;
     unsigned char value;
 };
-extern char DAT_011f36ac;
-extern char UNK_0101ddc8;
-extern char UNK_0101d930;
-extern char UNK_0101536c;
-extern char UNK_010153a0;
-extern char UNK_01015318;
+extern char controllerType_011f36ac;
+extern char str_SAVELOADHasASequenceInSlotWithGroup;
+extern char str_DFallout3PlatformsCommonCodeFallout_0101d930;
+extern char str_SaveGameEndingAtLineInFile;
+extern char str_SaveGameForFormWithFlagsEndingAtLine;
+extern char str_SAVELOADSaveGameBlockInFileOnLineIs;
 
 void __cdecl AnimIdle_SaveAnimIdle(void* apActor, unsigned int apAnimIdle, void* apAnimation, float fD);
 void* __cdecl NiObject_DynamicCast(void* pKey, unsigned int uVal);
 void* __cdecl TESForm_GetFormByNumericID(unsigned int uVal);
-struct Stream_00499b90
+struct TESSaveLoadGame_Stream
 {
-    unsigned int FUN_00825c00();
+    unsigned int GetSection_00825c00();
     bool TESSaveLoadGame_UseSaveGameBlocks();
     void TESSaveLoadGame_SaveGameDataOLD(const void* apData, unsigned int aiSize);
-    unsigned char FUN_008df040();
-    unsigned int FUN_004fd3e0();
+    unsigned char Version();
+    unsigned int GetHitSound_004fd3e0();
 };
-struct Detect_00499b90
+struct Animation_Detect
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
-struct Lookup_00499b90
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_Lookup
 {
     bool Lookup(unsigned short usId, void** ppOut);
 };
-struct Elem_00499b90
+struct BSAnimGroupSequence_Elem
 {
-    void SaveGameTES_004efb20(float fVal);
+    void BSAnimGroupSequence_SaveGame(float fVal);
 };
-struct Span_00499b90
+struct ImageSpaceManager_Span
 {
     unsigned int Modelloader_GetReferencedThis();
 };
-struct Root_00499b90
+struct Animation_Root
 {
-    void* GetControllerManager_00496940();
+    void* GetControllerManager();
 };
-struct NodeMgr_00499b90
+struct Animation_NodeMgr
 {
     void* GetStringAtOffset();
 };
-struct Chan_00499b90
+struct Animation_Chan
 {
     int NiNode_GetAtChecked(unsigned int uA);
 };
-struct Bc_00499b90
+struct NiNode_Bc
 {
     int NiNode_GetAtChecked(unsigned int i);
 };
-struct Chan2_00499b90
+struct NiObjectNET_Chan2
 {
     unsigned int NiObjectNET_GetControllers();
 };
-struct Chan3_00499b90
+struct NiControllerManager_Chan3
 {
     unsigned int NiControllerManager_GetSequenceByName(unsigned int uVal);
 };
-struct Anim_00499b90
+struct Animation_Anim
 {
     float ActorPackage_GetPackageStartTime();
 };
-struct OutObj_00499b90
+struct Animation_OutObj
 {
     virtual void v00();
     virtual void v04();
@@ -8079,14 +8115,14 @@ struct OutObj_00499b90
     virtual void v14();
     virtual char FUN_0018(unsigned int uVal);
 };
-struct ChnObj_00499b90
+struct Animation_ChnObj
 {
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual int FUN_000c();
 };
-struct NodeObj_00499b90
+struct Animation_NodeObj
 {
     virtual void v00();
     virtual void v04();
@@ -8102,9 +8138,9 @@ struct NodeObj_00499b90
     virtual void v2c();
     virtual void v30();
     virtual int FUN_0034();
-    void* FUN_00726070();
+    void* BSstrcat_00726070();
 };
-struct MemObj_00499b90
+struct Animation_MemObj
 {
     virtual void v00();
     virtual void v04();
@@ -8184,9 +8220,9 @@ struct MemObj_00499b90
     virtual void v12c();
     virtual unsigned int FUN_0130();
 };
-struct Class2_00499b90
+struct SaveGame_Class
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     virtual void v00();
     virtual void v04();
     virtual void v08();
@@ -8297,9 +8333,9 @@ struct Class2_00499b90
     unsigned int unk7c;
     unsigned int unk80;
     unsigned int unk84;
-    NodeObj_00499b90 m_88;
+    Animation_NodeObj m_88;
 };
-struct Holder_00499b90
+struct Animation_Holder
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -8342,7 +8378,7 @@ struct Holder_00499b90
     char unk121, unk122, unk123;
     void* f124;
     void* f128;
-    void Animation_SaveGame(Class2_00499b90* apRef);
+    void Animation_SaveGame(SaveGame_Class* apRef);
 };
 // Serializes the holder's fields and per-slot data to the stream, writing a KOLB block header and patching its length afterwards.
 // @fnv 0x00499b90
@@ -8350,7 +8386,7 @@ struct Holder_00499b90
 // pdb: Animation::SaveGame | Animation.obj | retail, unique string literal, high
 // pdb params: apRef
 // pdb locals: itempStartPosition, iblockSize, coccupied, pactor, bsavedMagicNode, pblockSize, i, iblockHeader, panimSeq, csequenceIndex, pobj, pnode, pdata3D, pmanager, po, pseq, plight, ffadeTimer, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void Holder_00499b90::Animation_SaveGame(Class2_00499b90* apRef)
+void Animation_Holder::Animation_SaveGame(SaveGame_Class* apRef)
 {
     unsigned short lengthA5;
     unsigned int uStart7;
@@ -8358,28 +8394,28 @@ void Holder_00499b90::Animation_SaveGame(Class2_00499b90* apRef)
     char cb_;
     char bMask7;
     unsigned char bFlagVal;
-    Class2_00499b90* pPi14;
+    SaveGame_Class* pPi14;
     void __cdecl Warning_005b5e40(void*, ...);
     lengthA5 = 0;
     uMark2 = 0;
-    uStart7 = ((Stream_00499b90*)DAT_011de45c)->FUN_00825c00();
-    if (*((Detect_00499b90*)&DAT_011de4e8)->FUN_00408d60() != '\0')
+    uStart7 = ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+    if (*((Animation_Detect*)&bDebugSaveBuffer_011de4e8)->Bool_00408d60() != '\0')
     {
-        uStart7 = ((Stream_00499b90*)DAT_011de45c)->FUN_00825c00();
+        uStart7 = ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
     }
-    if (((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    if (((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int uKolb;
         uKolb = 0x424c4f4b;
-        ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&uKolb, 4);
-        uMark2 = ((Stream_00499b90*)DAT_011de45c)->FUN_00825c00();
-        ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&lengthA5, 2);
+        ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&uKolb, 4);
+        uMark2 = ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&lengthA5, 2);
     }
-    ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&this->unk10c, 4);
-    ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&this->unk110, 4);
-    ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(this->f10, 0xc);
-    ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&this->unk48, 4);
-    ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&this->fcc, 1);
+    ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&this->unk10c, 4);
+    ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&this->unk110, 4);
+    ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(this->f10, 0xc);
+    ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&this->unk48, 4);
+    ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&this->fcc, 1);
     bMask7 = 0;
     for (cb_ = 0; (char)cb_ < 8; cb_++)
     {
@@ -8388,33 +8424,33 @@ void Holder_00499b90::Animation_SaveGame(Class2_00499b90* apRef)
             bMask7 |= 1 << cb_;
         }
     }
-    ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&bMask7, 1);
+    ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&bMask7, 1);
     for (cb_ = 0; (char)cb_ < 8; cb_++)
     {
         if (this->f4c[cb_] != 0xff && this->f4c[cb_] != 0xffff)
         {
-            ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&this->f4c[cb_], 2);
-            ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&this->f5c[cb_], 4);
-            ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&this->f7c[cb_], 4);
-            ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&this->f9c[cb_], 2);
-            ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&this->fac[cb_], 4);
+            ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&this->f4c[cb_], 2);
+            ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&this->f5c[cb_], 4);
+            ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&this->f7c[cb_], 4);
+            ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&this->f9c[cb_], 2);
+            ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&this->fac[cb_], 4);
             unsigned char bId;
             void* pOut;
             bId = 0xff;
-            if (((Lookup_00499b90*)this->fdc)->Lookup(this->f4c[cb_], &pOut))
+            if (((NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_short_AnimSequenceBase_Lookup*)this->fdc)->Lookup(this->f4c[cb_], &pOut))
             {
-                bId = (unsigned char)((OutObj_00499b90*)pOut)->FUN_0018((unsigned int)this->fe0[cb_]);
+                bId = (unsigned char)((Animation_OutObj*)pOut)->FUN_0018((unsigned int)this->fe0[cb_]);
             }
             if (this->fe0[cb_] == 0)
             {
-                Warning_005b5e40(&UNK_0101ddc8, apRef->FUN_0130(), apRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), (int)cb_, (int)this->f4c[cb_],
+                Warning_005b5e40(&str_SAVELOADHasASequenceInSlotWithGroup, apRef->FUN_0130(), apRef->GetFormID_0084e3a0_2(), (int)cb_, (int)this->f4c[cb_],
                              this->f5c[cb_]);
                 bId = 0xfe;
             }
-            ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&bId, 1);
+            ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&bId, 1);
             if (this->fe0[cb_] != 0)
             {
-                ((Elem_00499b90*)this->fe0[cb_])->SaveGameTES_004efb20(*(float*)&this->fd0);
+                ((BSAnimGroupSequence_Elem*)this->fe0[cb_])->BSAnimGroupSequence_SaveGame(*(float*)&this->fd0);
             }
         }
     }
@@ -8426,102 +8462,102 @@ void Holder_00499b90::Animation_SaveGame(Class2_00499b90* apRef)
             pPi14 = apRef;
         }
     }
-    if (((Span_00499b90*)&this->f128)->Modelloader_GetReferencedThis() != 0)
+    if (((ImageSpaceManager_Span*)&this->f128)->Modelloader_GetReferencedThis() != 0)
     {
-        AnimIdle_SaveAnimIdle(pPi14, ((Span_00499b90*)&this->f128)->Modelloader_GetReferencedThis(), ((void*)this), *(float*)&this->fd0);
+        AnimIdle_SaveAnimIdle(pPi14, ((ImageSpaceManager_Span*)&this->f128)->Modelloader_GetReferencedThis(), ((void*)this), *(float*)&this->fd0);
     }
     else
     {
-        AnimIdle_SaveAnimIdle(pPi14, ((Span_00499b90*)&this->f124)->Modelloader_GetReferencedThis(), ((void*)this), *(float*)&this->fd0);
+        AnimIdle_SaveAnimIdle(pPi14, ((ImageSpaceManager_Span*)&this->f124)->Modelloader_GetReferencedThis(), ((void*)this), *(float*)&this->fd0);
     }
-    ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&this->f120, 1);
+    ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&this->f120, 1);
     bFlagVal = 0;
     if (pPi14->m_88.FUN_0034() != 0)
     {
         void* pV;
-        pV = ((Class2_00499b90*)((NodeMgr_00499b90*)((Root_00499b90*)((void*)this))->GetControllerManager_00496940())
+        pV = ((SaveGame_Class*)((Animation_NodeMgr*)((Animation_Root*)((void*)this))->GetControllerManager())
                   ->GetStringAtOffset())
                  ->v8c(FixedStrings_QMagicNode());
         if (pV != 0)
         {
             int iVar;
-            iVar = ((ChnObj_00499b90*)pV)->FUN_000c();
+            iVar = ((Animation_ChnObj*)pV)->FUN_000c();
             if (iVar != 0)
             {
-                Chan_00499b90* p38;
-                p38 = (Chan_00499b90*)((Bc_00499b90*)iVar)->NiNode_GetAtChecked(0);
+                Animation_Chan* p38;
+                p38 = (Animation_Chan*)((NiNode_Bc*)iVar)->NiNode_GetAtChecked(0);
                 if (p38 != 0)
                 {
                     unsigned int u38;
                     unsigned int u3c3;
-                    u38 = ((Chan2_00499b90*)p38)->NiObjectNET_GetControllers();
-                    u3c3 = (unsigned int)NiObject_DynamicCast(&DAT_011f36ac, u38);
+                    u38 = ((NiObjectNET_Chan2*)p38)->NiObjectNET_GetControllers();
+                    u3c3 = (unsigned int)NiObject_DynamicCast(&controllerType_011f36ac, u38);
                     if (u3c3 != 0)
                     {
                         unsigned int u40;
-                        u40 = ((Chan3_00499b90*)u3c3)->NiControllerManager_GetSequenceByName((unsigned int)get_g_SpecialIdle_Cast());
+                        u40 = ((NiControllerManager_Chan3*)u3c3)->NiControllerManager_GetSequenceByName((unsigned int)get_g_SpecialIdle_Cast());
                         if (u40 != 0)
                         {
                             bFlagVal = 1;
-                            if (((Stream_00499b90*)DAT_011de45c)->FUN_008df040() >= 0x40)
+                            if (((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->Version() >= 0x40)
                             {
-                                ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&bFlagVal, 1);
+                                ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&bFlagVal, 1);
                             }
-                            ((Elem_00499b90*)u40)->SaveGameTES_004efb20(*(float*)&this->fd0);
+                            ((BSAnimGroupSequence_Elem*)u40)->BSAnimGroupSequence_SaveGame(*(float*)&this->fd0);
                             float f44;
                             void* pSequence3;
-                            pSequence3 = pPi14->m_88.FUN_00726070();
+                            pSequence3 = pPi14->m_88.BSstrcat_00726070();
                             f44 = 0.0f;
                             if (pSequence3 != 0)
                             {
-                                f44 = ((Anim_00499b90*)pSequence3)->ActorPackage_GetPackageStartTime();
+                                f44 = ((Animation_Anim*)pSequence3)->ActorPackage_GetPackageStartTime();
                             }
-                            ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&f44, 4);
+                            ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&f44, 4);
                         }
                     }
                 }
             }
         }
     }
-    if (((Stream_00499b90*)DAT_011de45c)->FUN_008df040() >= 0x40 && bFlagVal == 0)
+    if (((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->Version() >= 0x40 && bFlagVal == 0)
     {
-        ((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&bFlagVal, 1);
+        ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&bFlagVal, 1);
     }
-    if (*((Detect_00499b90*)&DAT_011de4e8)->FUN_00408d60() != '\0')
+    if (*((Animation_Detect*)&bDebugSaveBuffer_011de4e8)->Bool_00408d60() != '\0')
     {
         unsigned int u50_2;
         unsigned int u4c4;
-        u50_2 = ((Stream_00499b90*)DAT_011de45c)->FUN_00825c00();
-        u4c4 = ((Stream_00499b90*)DAT_011de45c)->FUN_004fd3e0();
+        u50_2 = ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        u4c4 = ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->GetHitSound_004fd3e0();
         if (u4c4 != 0)
         {
-            MemObj_00499b90* p54;
-            p54 = (MemObj_00499b90*)TESForm_GetFormByNumericID(*(unsigned int*)u4c4);
-            ProgramFlow((const char*)&UNK_010153a0, (int)(u50_2 - uStart7), *(unsigned int*)u4c4, p54->FUN_0130(),
+            Animation_MemObj* p54;
+            p54 = (Animation_MemObj*)TESForm_GetFormByNumericID(*(unsigned int*)u4c4);
+            ProgramFlow((const char*)&str_SaveGameForFormWithFlagsEndingAtLine, (int)(u50_2 - uStart7), *(unsigned int*)u4c4, p54->FUN_0130(),
                          *reinterpret_cast<const unsigned int*>(&((const PaddedByte*)u4c4)->value), 0x1628,
-                         &UNK_0101d930);
+                         &str_DFallout3PlatformsCommonCodeFallout_0101d930);
         }
         else
         {
-            ProgramFlow((const char*)&UNK_0101536c, (int)(u50_2 - uStart7), 0x1628, (unsigned int)&UNK_0101d930);
+            ProgramFlow((const char*)&str_SaveGameEndingAtLineInFile, (int)(u50_2 - uStart7), 0x1628, (unsigned int)&str_DFallout3PlatformsCommonCodeFallout_0101d930);
         }
     }
-    if (((Stream_00499b90*)DAT_011de45c)->TESSaveLoadGame_UseSaveGameBlocks())
+    if (((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int u58;
         unsigned int u5c;
-        u58 = ((Stream_00499b90*)DAT_011de45c)->FUN_00825c00();
+        u58 = ((TESSaveLoadGame_Stream*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
         u5c = uMark2;
         if (u58 > u5c + 0xffff)
         {
-            Warning_005b5e40(&UNK_01015318, (unsigned int)&UNK_0101d930, 0x1628);
+            Warning_005b5e40(&str_SAVELOADSaveGameBlockInFileOnLineIs, (unsigned int)&str_DFallout3PlatformsCommonCodeFallout_0101d930, 0x1628);
         }
         *(unsigned short*)uMark2 = (unsigned short)(u58 - u5c);
     }
 }
-}  // namespace fnv_00499b90
+}  // namespace fnv_SaveGame
 
-namespace fnv_0049bb70 {
+namespace fnv_Animation_Revert {
 class IdleReplayDelayEntry
 {
 };
@@ -8529,12 +8565,12 @@ class IdleReplayDelayEntry
 
 struct ReplayDelayNode
 {
-    IdleReplayDelayEntry** FUN_006815c0();
-    ReplayDelayNode* FUN_00726070();
-    void FUN_00470470();
+    IdleReplayDelayEntry** GetItem_Class_006815c0();
+    ReplayDelayNode* BSstrcat_00726070();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 
-struct FUN_0049bb70_shell : public FUN_00496280_shell
+struct Animation_Revert_Class : public ZeroGlobalTransform_Class
 {
     void Animation_ClearGroup(int, float);
     void RemoveItemFromMap(AnimationPointer<LocalAnimIdle>*);
@@ -8546,7 +8582,7 @@ struct FUN_0049bb70_shell : public FUN_00496280_shell
 // pdb: Animation::Revert | Animation.obj | debug, object-file run extension, low
 // pdb params: apLoadGameBuffer
 // pdb locals: pdelayList, i, pdelay
-void FUN_0049bb70_shell::Animation_Revert(int aiUnused)
+void Animation_Revert_Class::Animation_Revert(int aiUnused)
 {
     cSkipNextBlend = 0;
     Animation_ClearGroup(20, 0.0f);
@@ -8565,20 +8601,20 @@ void FUN_0049bb70_shell::Animation_Revert(int aiUnused)
     Animation_ClearGroup(7, 0.0f);
     if (spManager)
     {
-        ((NiControllerManager*)(NiControllerManager*)spManager)->FUN_0048fef0(0.0f);
+        ((NiControllerManager*)(NiControllerManager*)spManager)->DeactivateAll(0.0f);
     }
     ReplayDelayNode* pIter = (ReplayDelayNode*)&replayDelayList;
     while (pIter)
     {
-        IdleReplayDelayEntry* pDelay = *pIter->FUN_006815c0();
+        IdleReplayDelayEntry* pDelay = *pIter->GetItem_Class_006815c0();
         delete pDelay;
-        pIter = pIter->FUN_00726070();
+        pIter = pIter->BSstrcat_00726070();
     }
-    ((ReplayDelayNode*)&replayDelayList)->FUN_00470470();
+    ((ReplayDelayNode*)&replayDelayList)->BSSimpleList_VATS_COMMAND_RemoveAll();
 }
-}  // namespace fnv_0049bb70
+}  // namespace fnv_Animation_Revert
 
-namespace fnv_0049bf10 {
+namespace fnv_SetLipTime {
 extern const double _gModifierZero;
 
 struct TimeGlobal
@@ -8590,6 +8626,7 @@ extern TimeGlobal g_timeGlobal;
 
 
 // @fnv 0x0049bf10
+// src: XBOX_DEBUG_PDB 0x0049bf10
 // pdb: Animation::SetLipTime | Animation.obj | debug, object-file gap fill, medium
 // pdb params: afPercent, apManager, apSeq
 // pdb locals: ftimeDelta, flipTime
@@ -8610,21 +8647,21 @@ void SetSequenceProgress(float afPercent, NiControllerManager* apManager, NiCont
     {
         if (apSequence->GetState() == 0)
         {
-            apManager->FUN_0047aa40(true);
+            apManager->SetActive(true);
             apManager->ActivateControllerSequence(apSequence, 0, false, 1.0f, 0.0f, static_cast<NiControllerSequence*>(0));
             apSequence->Update(g_timeGlobal.GetMilliseconds() / 1000.0 + apSequence->NiPSysSpawnModifier_GetLifeSpan(), true);
         }
         if (apSequence->GetState() == 1)
         {
-            float fScaleMultiplier = apSequence->GetEndKeyTime_00508100() - apSequence->NiPSysSpawnModifier_GetLifeSpan();
+            float fScaleMultiplier = apSequence->GetEndTime() - apSequence->NiPSysSpawnModifier_GetLifeSpan();
             float fTime2 = apSequence->NiPSysSpawnModifier_GetLifeSpan() + fScaleMultiplier * afPercent;
             apSequence->SetSequenceTime(fTime2 - g_timeGlobal.GetMilliseconds() / 1000.0f, true);
         }
     }
 }
-}  // namespace fnv_0049bf10
+}  // namespace fnv_SetLipTime
 
-namespace fnv_004939d0 {
+namespace fnv_UpdateMovementNoWorldUpdate {
 extern TESObjectREFR* g_thePlayer;
 
 
@@ -8638,56 +8675,56 @@ struct AnimNode_Vtable
     virtual PathingRequest* vfn_10();
 };
 
-struct FUN_00493b90_shell
+struct GetMoved_Class
 {
     bool Animation_GetMoved();
 };
 
-struct FUN_00493860_shell
+struct SetMoved_Class_00493860
 {
     void Animation_SetMoved(bool);
 };
 
-struct FUN_004f8960_shell
+struct GameSettingCollection_File_Class
 {
     int GameSettingCollection_File();
 };
 
-struct FUN_00493bb0_shell
+struct Actor_IsInCombat_Class
 {
     bool Actor_IsInCombat();
 };
 
-struct FUN_008b0140_shell
+struct SetVisibilityMask_Class
 {
     void SetVisibilityMask(bool, int);
 };
 
-struct FUN_0084e3a0_shell
+struct GetFormID_Class
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
 };
 
-struct FUN_00b63680_shell
+struct CheckVolumeState_Class
 {
     bool CheckVolumeState(unsigned int, bool);
 };
 
-struct FUN_00b7b930_Ctx;
-FUN_00b7b930_Ctx* __cdecl BSShaderManager_GetAccumulator();
+struct BSShaderAccumulator_Ctx;
+BSShaderAccumulator_Ctx* __cdecl BSShaderManager_GetAccumulator();
 
 class _FakeNiNode : public NiNode
 {
   public:
-    NiAVObject* FUN_0043b4a0(unsigned int);
+    NiAVObject* NiNode_GetAt(unsigned int);
 };
 
-struct FUN_0043c490_shell
+struct GetTranslate_Class
 {
-    AnimationVector& GetTranslate_0043c490();
+    AnimationVector& NiAVObject_GetTranslate();
 };
 
-struct FUN_004f0040_shell
+struct UpdateControls_Class
 {
     void UpdateControls(float);
 };
@@ -8708,7 +8745,7 @@ void AnimationShell::Animation_UpdateMovementNoWorldUpdate(TESObjectREFR* apRef)
     if (!pAnimRoot || !pAccumRoot)
         return;
 
-    if (reinterpret_cast<FUN_00493b90_shell*>(this)->Animation_GetMoved())
+    if (reinterpret_cast<GetMoved_Class*>(this)->Animation_GetMoved())
         return;
 
     bool bOther = apRef != g_thePlayer;
@@ -8717,8 +8754,8 @@ void AnimationShell::Animation_UpdateMovementNoWorldUpdate(TESObjectREFR* apRef)
     NiNode* pNode5 = apRef->GetNiNode();
     PathingRequest* pReq = pNode5 ? reinterpret_cast<AnimNode_Vtable*>(pNode5)->vfn_10() : 0;
 
-    if (bOther && (reinterpret_cast<FUN_004f8960_shell*>(apRef)->GameSettingCollection_File() == 1 ||
-                   reinterpret_cast<FUN_00493bb0_shell*>(apRef)->Actor_IsInCombat()))
+    if (bOther && (reinterpret_cast<GameSettingCollection_File_Class*>(apRef)->GameSettingCollection_File() == 1 ||
+                   reinterpret_cast<Actor_IsInCombat_Class*>(apRef)->Actor_IsInCombat()))
     {
         bOther = false;
     }
@@ -8727,46 +8764,46 @@ void AnimationShell::Animation_UpdateMovementNoWorldUpdate(TESObjectREFR* apRef)
         bNearLimit2 = true;
     }
 
-    reinterpret_cast<FUN_008b0140_shell*>(apRef)->SetVisibilityMask(true, 1);
+    reinterpret_cast<SetVisibilityMask_Class*>(apRef)->SetVisibilityMask(true, 1);
 
-    FUN_00b7b930_Ctx* pCtx5 = BSShaderManager_GetAccumulator();
-    if (pCtx5 && reinterpret_cast<FUN_00b63680_shell*>(pCtx5)->CheckVolumeState(
-                     reinterpret_cast<FUN_0084e3a0_shell*>(apRef)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), false))
+    BSShaderAccumulator_Ctx* pCtx5 = BSShaderManager_GetAccumulator();
+    if (pCtx5 && reinterpret_cast<CheckVolumeState_Class*>(pCtx5)->CheckVolumeState(
+                     reinterpret_cast<GetFormID_Class*>(apRef)->GetFormID_0084e3a0_2(), false))
     {
-        reinterpret_cast<FUN_008b0140_shell*>(apRef)->SetVisibilityMask(false, 2);
+        reinterpret_cast<SetVisibilityMask_Class*>(apRef)->SetVisibilityMask(false, 2);
     }
     else
     {
-        reinterpret_cast<FUN_008b0140_shell*>(apRef)->SetVisibilityMask(true, 2);
+        reinterpret_cast<SetVisibilityMask_Class*>(apRef)->SetVisibilityMask(true, 2);
     }
 
     if (pReq && pReq->GetFieldB4Float() < 0.00001f)
     {
-        reinterpret_cast<FUN_008b0140_shell*>(apRef)->SetVisibilityMask(false, 4);
+        reinterpret_cast<SetVisibilityMask_Class*>(apRef)->SetVisibilityMask(false, 4);
     }
     else
     {
-        reinterpret_cast<FUN_008b0140_shell*>(apRef)->SetVisibilityMask(true, 4);
+        reinterpret_cast<SetVisibilityMask_Class*>(apRef)->SetVisibilityMask(true, 4);
     }
 
     float fOldZ =
-        reinterpret_cast<FUN_0043c490_shell*>(static_cast<_FakeNiNode*>(pAccumRoot)->FUN_0043b4a0(0))->GetTranslate_0043c490().z;
+        reinterpret_cast<GetTranslate_Class*>(static_cast<_FakeNiNode*>(pAccumRoot)->NiNode_GetAt(0))->NiAVObject_GetTranslate().z;
 
-    reinterpret_cast<FUN_004f0040_shell*>((NiNode*)pAnimRoot)->UpdateControls(time);
+    reinterpret_cast<UpdateControls_Class*>((NiNode*)pAnimRoot)->UpdateControls(time);
 
-    movementDelta.z = reinterpret_cast<FUN_0043c490_shell*>(static_cast<_FakeNiNode*>(pAccumRoot)->FUN_0043b4a0(0))
-                          ->GetTranslate_0043c490()
+    movementDelta.z = reinterpret_cast<GetTranslate_Class*>(static_cast<_FakeNiNode*>(pAccumRoot)->NiNode_GetAt(0))
+                          ->NiAVObject_GetTranslate()
                           .z -
                       fOldZ;
 
-    reinterpret_cast<FUN_00493860_shell*>(this)->Animation_SetMoved(true);
+    reinterpret_cast<SetMoved_Class_00493860*>(this)->Animation_SetMoved(true);
 }
-}  // namespace fnv_004939d0
+}  // namespace fnv_UpdateMovementNoWorldUpdate
 
-class FUN_0048f810
+class Animation_Class
 {
   public:
-    FUN_0048f810();
+    Animation_Class();
 
     void UpdateFlags(unsigned char ucArg0, unsigned char ucArg1, unsigned char ucArg2);
 
@@ -8807,13 +8844,14 @@ class FUN_0048f810
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 8784
-typedef char AnimationSizeCheck[sizeof(FUN_0048f810) == 0x13c ? 1 : -1];
+typedef char AnimationSizeCheck[sizeof(Animation_Class) == 0x13c ? 1 : -1];
 #endif
 #line 8785
 
 // @fnv 0x0048f810
+// src: XBOX_RETAIL_PDB 0x0048f810
 // pdb: Animation::Animation | Animation.obj | retail, call graph, high
-FUN_0048f810::FUN_0048f810() : m_acHeaderData(0), m_acReservedBytes(0), LocalInput(0), LocalStateValue(0)
+Animation_Class::Animation_Class() : m_acHeaderData(0), m_acReservedBytes(0), LocalInput(0), LocalStateValue(0)
 {
     m_acHeaderData = 0;
     m_pObjectNode = 0;
@@ -8848,7 +8886,7 @@ FUN_0048f810::FUN_0048f810() : m_acHeaderData(0), m_acReservedBytes(0), LocalInp
     m_bIsPlaying = false;
 }
 
-namespace fnv_00496a50 {
+namespace fnv_FreeAnimIdleData {
 template <int N> struct Slots496 : Slots496<N - 1>
 {
     virtual void pad(Slots496<N>*);
@@ -8866,7 +8904,7 @@ struct Manager496
 };
 struct Anim496
 {
-    Manager496* GetControllerManager_00496940();
+    Manager496* GetControllerManager();
     void Animation_RemoveObject(void*);
 };
 
@@ -8883,20 +8921,20 @@ struct Ref496
 {
     void* value;
     Object496* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(void*);
+    void Reset_Class_0066b0d0(void*);
 };
 struct Queue496
 {
-    static Queue496* FUN_004537b0();
+    static Queue496* GetInstance_004537b0();
     void TaskQueueInterface_QueueSSNRemoveObject(void*, int);
     void TaskQueueInterface_QueueNodeDetach(void*);
 };
 struct Shadow496
 {
-    void RemoveObject_00b5b1c0(void*);
+    void ShadowSceneNode_RemoveObject(void*);
 };
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
-Shadow496* FUN_00450b80(unsigned);
+Shadow496* GetShadowSceneNodeForIndex_00450b80(unsigned);
 void RecurseAndRemoveObjectsFromPalette(void*, void*);
 
 
@@ -8919,15 +8957,16 @@ struct Loader496
 };
 struct Save496
 {
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
 };
-extern "C" char DAT_011c3b3c;
-extern "C" char DAT_011de45c;
+extern "C" char g_modelLoader_011c3b3c;
+extern "C" char g_TESSaveLoadGame_011de45c_2;
 struct Target496
 {
     static void DetachObjectModels(PendingIdleRecord* data);
 };
 // @fnv 0x00496a50
+// src: XBOX_DEBUG_PDB 0x00496a50
 // pdb: AnimIdle::FreeAnimIdleData | Animation.obj | debug, object-file gap fill, medium
 // pdb params: apFreeIdle
 // pdb locals: n, ppal, pa, ptmpPal
@@ -8942,10 +8981,10 @@ void Target496::DetachObjectModels(PendingIdleRecord* data)
             if (data->actor)
             {
                 if (AILinearTaskThreadManager_ShouldQueue3DTask())
-                    Queue496::FUN_004537b0()->TaskQueueInterface_QueueSSNRemoveObject(data->objects[i].Modelloader_GetReferencedThis(), 0);
+                    Queue496::GetInstance_004537b0()->TaskQueueInterface_QueueSSNRemoveObject(data->objects[i].Modelloader_GetReferencedThis(), 0);
                 else
-                    FUN_00450b80(0)->RemoveObject_00b5b1c0(data->objects[i].Modelloader_GetReferencedThis());
-                void* anim = ((Anim496*)data->actor->GetAnimData())->GetControllerManager_00496940()->GetStringAtOffset();
+                    GetShadowSceneNodeForIndex_00450b80(0)->ShadowSceneNode_RemoveObject(data->objects[i].Modelloader_GetReferencedThis());
+                void* anim = ((Anim496*)data->actor->GetAnimData())->GetControllerManager()->GetStringAtOffset();
                 void* copy7 = anim;
                 RecurseAndRemoveObjectsFromPalette(data->objects[i].Modelloader_GetReferencedThis(), copy7);
                 Anim496* manager5 = ((Anim496*)data->actor->GetAnimData());
@@ -8953,29 +8992,29 @@ void Target496::DetachObjectModels(PendingIdleRecord* data)
                     manager5->Animation_RemoveObject(data->objects[i].Modelloader_GetReferencedThis());
             }
             if (AILinearTaskThreadManager_ShouldQueue3DTask())
-                Queue496::FUN_004537b0()->TaskQueueInterface_QueueNodeDetach(data->objects[i].Modelloader_GetReferencedThis());
+                Queue496::GetInstance_004537b0()->TaskQueueInterface_QueueNodeDetach(data->objects[i].Modelloader_GetReferencedThis());
             else
             {
                 Node496* nodeB = data->objects[i].Modelloader_GetReferencedThis()->NiAVObject_GetParent();
                 nodeB->remove(data->objects[i].Modelloader_GetReferencedThis());
             }
-            (*(Loader496**)&DAT_011c3b3c)->ModelLoader_ReleaseFile(data->models[i]->GetModelFilePath());
-            data->objects[i].FUN_0066b0d0(0);
+            (*(Loader496**)&g_modelLoader_011c3b3c)->ModelLoader_ReleaseFile(data->models[i]->GetModelFilePath());
+            data->objects[i].Reset_Class_0066b0d0(0);
             if (data->root.Modelloader_GetReferencedThis())
                 data->root.Modelloader_GetReferencedThis()->ValidateTargets();
         }
     }
     if (!data->count)
-        (*(Loader496**)&DAT_011c3b3c)->ModelLoader_CancelAnimIdle(data);
-    if (!(*(Save496**)&DAT_011de45c)->FUN_0047c850() && data->actor && data->actor->GetAnimAction_008a7570() == 13)
+        (*(Loader496**)&g_modelLoader_011c3b3c)->ModelLoader_CancelAnimIdle(data);
+    if (!(*(Save496**)&g_TESSaveLoadGame_011de45c_2)->GetCanBeAllRaces() && data->actor && data->actor->Actor_GetAnimAction() == 13)
     {
-        Process496* process = (Process496*)data->actor->FUN_008d8520();
+        Process496* process = (Process496*)data->actor->BSShaderNoLightingProperty_GetBaseTexture();
         if (process->get() == data->root.Modelloader_GetReferencedThis())
             ((AnimationActorOperations*)data->actor)->SetAnimAction(-1, 0);
     }
     data->actor = 0;
 }
-}  // namespace fnv_00496a50
+}  // namespace fnv_FreeAnimIdleData
 
 
 
@@ -8996,7 +9035,7 @@ class SeqPtr
 {
   public:
     SeqX* m_p;
-    SeqPtr& FUN_0066b0d0(SeqX*);
+    SeqPtr& Reset_Class_0066b0d0(SeqX*);
     SeqX* Modelloader_GetReferencedThis() const;
 };
 class StrX
@@ -9010,15 +9049,15 @@ class KFPtr
 {
   public:
     KFModel* m_p;
-    KFPtr& UpdateState_0044b070(KFModel*);
+    KFPtr& AssignKFModelPointer(KFModel*);
 };
 
 SeqX* BipedAnim_LoadAndAttachAddOn(SeqX*, SeqBase18*, int, Actor*, int);
 void AddObjectToPaletteRecursive(SeqX*, void*);
-class FUN_00496cd0_cls
+class Loaded_Class
 {
   public:
-    virtual ~FUN_00496cd0_cls();
+    virtual ~Loaded_Class();
     int unk04;
     int m_uiImageSpaceModifierCount;
     int iType;
@@ -9037,19 +9076,19 @@ class FUN_00496cd0_cls
 // pdb: AnimIdle::Loaded | Animation.obj | debug, call graph (shared callers), high
 // pdb params: apKFModel
 // pdb locals: tempMemContext, n, ppal, ptmpPal, panim
-void FUN_00496cd0_cls::AnimIdle_Loaded(KFModel* apKFModel)
+void Loaded_Class::AnimIdle_Loaded(KFModel* apKFModel)
 {
     AutoMemContext kContext(0x33, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\Animation.cpp",
                              0x1101);
-    m_pRenderedNodeEntry.UpdateState_0044b070(apKFModel);
+    m_pRenderedNodeEntry.AssignKFModelPointer(apKFModel);
     if (apKFModel)
     {
         for (int i = 0; i < 2; i++)
         {
             if (apSeq[i] && pActor)
             {
-                aspSeq[i].FUN_0066b0d0(BipedAnim_LoadAndAttachAddOn(apSeq[i], apSeq[i], -1, pActor, 0));
-                void* pMgr = ((Animation*)pActor->GetAnimData())->GetControllerManager_00496940()->GetStringAtOffset();
+                aspSeq[i].Reset_Class_0066b0d0(BipedAnim_LoadAndAttachAddOn(apSeq[i], apSeq[i], -1, pActor, 0));
+                void* pMgr = ((Animation*)pActor->GetAnimData())->GetControllerManager()->GetStringAtOffset();
                 void* pAnimMgrCopy = pMgr;
                 AddObjectToPaletteRecursive(aspSeq[i].Modelloader_GetReferencedThis(), pAnimMgrCopy);
                 ((AnimationActorOperations*)pActor)->SetByteAt14E(true);
@@ -9100,10 +9139,10 @@ void FUN_00496cd0_cls::AnimIdle_Loaded(KFModel* apKFModel)
 struct Node
 {
     Node* bhkNiCollisionObject_GetWorldObject();
-    Node* FUN_005585e0();
-    unsigned short GetAnimGroupType_0047d3b0();
-    void* FUN_00490e40();
-    unsigned FUN_00825c00();
+    Node* GetMapName();
+    unsigned short GetCalcLevelMax_0047d3b0();
+    void* GetParticleObject();
+    unsigned GetSection_00825c00();
     void ReleaseObject(void*);
 };
 struct Ref
@@ -9112,8 +9151,8 @@ struct Ref
     Ref(int);
     ~Ref();
     Node* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(void*);
-    bool FUN_00822510(void*);
+    void Reset_Class_0066b0d0(void*);
+    bool Check(void*);
 };
 struct Item
 {
@@ -9127,7 +9166,7 @@ struct Item
 struct AnimationMapView
 {
     bool Lookup(unsigned short, Item*&);
-    void FUN_0049c250(unsigned short);
+    void Erase(unsigned short);
 };
 void __cdecl DetachObjectModels(Node*);
 struct Target
@@ -9144,6 +9183,7 @@ struct Target
 };
 // Looks up the map entry for the node's key, clears the matching value slot, updates current and the ref, then removes and deletes the item.
 // @fnv 0x00498670
+// src: XBOX_RETAIL_PDB 0x00498670
 // pdb: Animation::AnimIdleFree | Animation.obj | retail, call graph (shared callers), high
 // pdb params: aspAnimIdle
 // pdb locals: pkfModel, sanimGroup, panimSeq, spfadeSeq
@@ -9153,22 +9193,22 @@ void Target::RemoveItemFromMap(Ref* aspAnimIdle)
     Item* item5 = 0;
     unsigned short key5 = 255;
     Ref hold3(0);
-    if (world && world->FUN_005585e0())
+    if (world && world->GetMapName())
     {
-        key5 = world->FUN_005585e0()->GetAnimGroupType_0047d3b0();
+        key5 = world->GetMapName()->GetCalcLevelMax_0047d3b0();
         map->Lookup(key5, item5);
-        if (item5 && item5->v4(-1) != aspAnimIdle->Modelloader_GetReferencedThis()->FUN_00490e40())
+        if (item5 && item5->v4(-1) != aspAnimIdle->Modelloader_GetReferencedThis()->GetParticleObject())
         {
             item5 = 0;
         }
         else
         {
-            if (values[aspAnimIdle->Modelloader_GetReferencedThis()->FUN_00825c00()] == aspAnimIdle->Modelloader_GetReferencedThis()->FUN_00490e40())
-                Animation_ClearGroup(aspAnimIdle->Modelloader_GetReferencedThis()->FUN_00825c00(), 0.0f);
+            if (values[aspAnimIdle->Modelloader_GetReferencedThis()->GetSection_00825c00()] == aspAnimIdle->Modelloader_GetReferencedThis()->GetParticleObject())
+                Animation_ClearGroup(aspAnimIdle->Modelloader_GetReferencedThis()->GetSection_00825c00(), 0.0f);
         }
     }
     if (!item5)
-        hold3.FUN_0066b0d0(aspAnimIdle->Modelloader_GetReferencedThis()->FUN_00490e40());
+        hold3.Reset_Class_0066b0d0(aspAnimIdle->Modelloader_GetReferencedThis()->GetParticleObject());
     if (!flag)
     {
         if (item5)
@@ -9179,36 +9219,36 @@ void Target::RemoveItemFromMap(Ref* aspAnimIdle)
         }
         else if (hold3.Modelloader_GetReferencedThis())
         {
-            if (hold3.FUN_00822510(current))
+            if (hold3.Check(current))
                 current = 0;
             ref.Modelloader_GetReferencedThis()->ReleaseObject(hold3.Modelloader_GetReferencedThis());
         }
     }
     DetachObjectModels(aspAnimIdle->Modelloader_GetReferencedThis());
-    aspAnimIdle->FUN_0066b0d0(0);
+    aspAnimIdle->Reset_Class_0066b0d0(0);
     if (item5)
     {
-        map->FUN_0049c250(key5);
+        map->Erase(key5);
         delete item5;
         item5 = 0;
     }
     if (!hold3.Modelloader_GetReferencedThis() && !item5)
-        map->FUN_0049c250(key5);
+        map->Erase(key5);
 }
 
-namespace fnv_00494390 {
+namespace fnv_GetDelta {
 struct MotionPoint
 {
     float x, y, z;
 };
-extern const MotionPoint DAT_011f426c;
+extern const MotionPoint ZERO_011f426c;
 struct MotionMatrix
 {
     float m[3][3];
 };
 struct MotionRoot
 {
-    const MotionMatrix& NiAVObject_GetRotate_006a9540();
+    const MotionMatrix& NiAVObject_GetLocalTransform();
 };
 struct RootHandle
 {
@@ -9217,17 +9257,17 @@ struct RootHandle
 };
 struct MotionGroup
 {
-    int FUN_005f2420();
-    float FUN_005f4c70();
+    int GetType();
+    float GetSpeed();
 };
 struct MotionSequence
 {
-    MotionGroup* FUN_0048f7f0();
-    int FUN_008041a0();
+    MotionGroup* BSAnimGroupSequence_GetAnimGroup();
+    int GetState_008041a0();
 };
 struct TimeGlobal
 {
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };
 extern TimeGlobal g_timeGlobal;
 struct MotionActor
@@ -9369,7 +9409,7 @@ struct MotionActor
     virtual void slot134();
     virtual bool disabled();
     bool IsMoving_004938e0();
-    float TESObjectREFR_GetScale_00567400();
+    float GetScale_00567400();
 };
 void NiMatrix3_TransformVertices(const MotionMatrix*, const MotionPoint*, int, const MotionPoint*, MotionPoint*);
 struct MovementAnimation
@@ -9397,6 +9437,7 @@ struct MovementAnimation
 };
 // Builds a movement vector, limits its components under a sequence condition, optionally removes Z, and rotates it.
 // @fnv 0x00494390
+// src: XBOX_RETAIL_PDB 0x00494390
 // pdb: Animation::GetDelta | Animation.obj | retail, call graph (shared callers), high
 // pdb params: delta, apRef, applyRot, zeroZ
 // pdb locals: fAppTimeMod, offset, rot, posIn, fspeed, fmaxDelta, fattackSpeed, fscale
@@ -9405,18 +9446,18 @@ bool MovementAnimation::GetMovement(MotionPoint* delta, MotionActor* apRef, bool
     float alternate, speed2, limitVal, scale4;
     if (!root.Modelloader_GetReferencedThis())
         return false;
-    float deltaTime7 = g_timeGlobal.FUN_0084d030() * globalTimeMultiplier;
-    const MotionPoint zero3 = DAT_011f426c;
+    float deltaTime7 = g_timeGlobal.BSPerformanceTimer_Start() * globalTimeMultiplier;
+    const MotionPoint zero3 = ZERO_011f426c;
     MotionPoint origin3 = zero3;
     MotionPoint delta3 = movement;
-    MotionMatrix rotation5 = root.Modelloader_GetReferencedThis()->NiAVObject_GetRotate_006a9540();
+    MotionMatrix rotation5 = root.Modelloader_GetReferencedThis()->NiAVObject_GetLocalTransform();
     if (!apRef->disabled() && apRef->IsMoving_004938e0() && sequences[1] &&
-        sequences[1]->FUN_0048f7f0()->FUN_005f2420() >= 3 && sequences[1]->FUN_0048f7f0()->FUN_005f2420() <= 16)
+        sequences[1]->BSAnimGroupSequence_GetAnimGroup()->GetType() >= 3 && sequences[1]->BSAnimGroupSequence_GetAnimGroup()->GetType() <= 16)
     {
-        speed2 = sequences[1]->FUN_0048f7f0()->FUN_005f4c70() * moveSpeed * deltaTime7 * owner->TESObjectREFR_GetScale_00567400();
-        if (sequences[4] && sequences[4]->FUN_008041a0() == 1)
+        speed2 = sequences[1]->BSAnimGroupSequence_GetAnimGroup()->GetSpeed() * moveSpeed * deltaTime7 * owner->GetScale_00567400();
+        if (sequences[4] && sequences[4]->GetState_008041a0() == 1)
         {
-            alternate = sequences[4]->FUN_0048f7f0()->FUN_005f4c70() * attackSpeed * deltaTime7 * owner->TESObjectREFR_GetScale_00567400();
+            alternate = sequences[4]->BSAnimGroupSequence_GetAnimGroup()->GetSpeed() * attackSpeed * deltaTime7 * owner->GetScale_00567400();
             if (alternate > speed2)
                 speed2 = alternate;
         }
@@ -9445,7 +9486,7 @@ bool MovementAnimation::GetMovement(MotionPoint* delta, MotionActor* apRef, bool
         case 5:
         case 8:
         case 10: {
-            scale4 = apRef->TESObjectREFR_GetScale_00567400();
+            scale4 = apRef->GetScale_00567400();
             delta3.x /= scale4;
             delta3.y /= scale4;
             break;
@@ -9462,9 +9503,9 @@ bool MovementAnimation::GetMovement(MotionPoint* delta, MotionActor* apRef, bool
         *delta = delta3;
     return true;
 }
-}  // namespace fnv_00494390
+}  // namespace fnv_GetDelta
 
-namespace fnv_00494740 {
+namespace fnv_PlayGroup {
 
 struct AnimGroupInfo
 {
@@ -9478,31 +9519,31 @@ struct AnimGroupInfo
     int iBlendOut;
     int iSoundPriority;
 };
-extern AnimGroupInfo DAT_011977d8[];
+extern AnimGroupInfo g_animGroupInfo_011977d8[];
 struct SeqIface;
-struct FUN_004948c0_shell
+struct StartGroup_Class
 {
     SeqIface* GetSequenceForGroup(unsigned short, int);
 };
-struct FUN_0049bca0_t
+struct UpdateBipOnly_Class
 {
     void Animation_UpdateBipOnly(float, bool, bool);
 };
-struct FUN_00494740_t : public Animation
+struct PlayGroup_Class : public Animation
 {
     BSAnimGroupSequence* Animation_PlayGroup(unsigned short asNewGroup, int aeFlags, int aiLoops, int aeSection);
 };
 
 // Resolves the group type and section, then updates stored group data or retrieves a sequence according to key type and flags.
 // @fnv 0x00494740
-// src: XBOX_PDB 0x00494740
+// src: XBOX_RETAIL_PDB 0x00494740
 // pdb: Animation::PlayGroup | Animation.obj | retail, upstream name already matches, high
 // pdb params: asNewGroup, aeFlags, aiLoops, aeSection
 // pdb locals: enewGroup, esection, pretSeq
-BSAnimGroupSequence* FUN_00494740_t::Animation_PlayGroup(unsigned short asNewGroup, int aeFlags, int aiLoops, int aeSection)
+BSAnimGroupSequence* PlayGroup_Class::Animation_PlayGroup(unsigned short asNewGroup, int aeFlags, int aiLoops, int aeSection)
 {
     int iGroupType = TESAnimGroup::GetType(asNewGroup);
-    int esection = aeSection == -1 ? DAT_011977d8[iGroupType].m_iSectionIndex : aeSection;
+    int esection = aeSection == -1 ? g_animGroupInfo_011977d8[iGroupType].m_iSectionIndex : aeSection;
     BSAnimGroupSequence* pretSeq = 0;
     switch (esection)
     {
@@ -9515,7 +9556,7 @@ BSAnimGroupSequence* FUN_00494740_t::Animation_PlayGroup(unsigned short asNewGro
     }
     if (iGroupType == 0xff)
         return pretSeq;
-    switch (DAT_011977d8[iGroupType].eKeyType)
+    switch (g_animGroupInfo_011977d8[iGroupType].eKeyType)
     {
     case 0:
     case 1:
@@ -9529,8 +9570,8 @@ BSAnimGroupSequence* FUN_00494740_t::Animation_PlayGroup(unsigned short asNewGro
         case 1:
             nextGroup[esection] = 0xff;
             loopCount[esection] = aiLoops;
-            pretSeq = (BSAnimGroupSequence*)((FUN_004948c0_shell*)this)->GetSequenceForGroup(asNewGroup, aeSection);
-            ((FUN_0049bca0_t*)this)->Animation_UpdateBipOnly(time, false, true);
+            pretSeq = (BSAnimGroupSequence*)((StartGroup_Class*)this)->GetSequenceForGroup(asNewGroup, aeSection);
+            ((UpdateBipOnly_Class*)this)->Animation_UpdateBipOnly(time, false, true);
             break;
         }
         break;
@@ -9542,15 +9583,15 @@ BSAnimGroupSequence* FUN_00494740_t::Animation_PlayGroup(unsigned short asNewGro
     case 8:
     case 9:
     case 10:
-        pretSeq = (BSAnimGroupSequence*)((FUN_004948c0_shell*)this)->GetSequenceForGroup(asNewGroup, aeSection);
-        ((FUN_0049bca0_t*)this)->Animation_UpdateBipOnly(time, false, true);
+        pretSeq = (BSAnimGroupSequence*)((StartGroup_Class*)this)->GetSequenceForGroup(asNewGroup, aeSection);
+        ((UpdateBipOnly_Class*)this)->Animation_UpdateBipOnly(time, false, true);
         break;
     }
     return pretSeq;
 }
-}  // namespace fnv_00494740
+}  // namespace fnv_PlayGroup
 
-namespace fnv_00495be0 {
+namespace fnv_ShouldBeMoving {
 struct BoneStub
 {
     const NiFixedString& GetName() const;
@@ -9620,13 +9661,13 @@ bool PriorityAnimation::Animation_ShouldBeMoving()
     }
     return false;
 }
-}  // namespace fnv_00495be0
+}  // namespace fnv_ShouldBeMoving
 
-namespace fnv_00497180 {
+namespace fnv_SaveState {
 namespace save497 {
 struct S49Obj
 {
-    void SaveGameTES_004efb20(float value);
+    void BSAnimGroupSequence_SaveGame(float value);
 };
 struct S49Checker
 {
@@ -9644,15 +9685,15 @@ struct S49Result
 };
 struct S49Key
 {
-    int FUN_005f2420();
+    int GetType();
 };
 struct S49Base
 {
-    S49Key* FUN_005585e0();
+    S49Key* GetMapName();
 };
 struct S49Map
 {
-    S49Result* FUN_00497280(int key, S49Checker** found);
+    S49Result* GetFieldAt124(int key, S49Checker** found);
 };
 template <class T> struct S49Ptr
 {
@@ -9676,9 +9717,9 @@ struct S49Entry
 };
 }
 using namespace save497;
-extern S49Save* DAT_011de45c;
+extern S49Save* g_TESSaveLoadGame_011de45c_2;
 
-// Writes iA, iB, iC, and an object flag; if an object exists, writes a checker result or -1, then calls kObj's FUN_004efb20.
+// Writes iA, iB, iC, and an object flag; if an object exists, writes a checker result or -1, then calls kObj's SaveGame.
 // @fnv 0x00497180
 // src: COMMUNITY 0x00497180
 // pdb: AnimIdle::SaveGame | Animation.obj | debug, object-file run extension, low
@@ -9687,41 +9728,42 @@ extern S49Save* DAT_011de45c;
 void S49Entry::AnimIdle_SaveGameTES(float value, S49Map* map)
 {
     bool bHasObj;
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&iA, 4);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&iB, 4);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&iC, 4);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&iA, 4);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&iB, 4);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&iC, 4);
     bHasObj = false;
     if (kObj.Modelloader_GetReferencedThis())
     {
         bHasObj = true;
     }
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&bHasObj, 1);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&bHasObj, 1);
     if (bHasObj)
     {
         char cCheckResult = -1;
         S49Checker* pChecker;
-        if (map->FUN_00497280(kBase.Modelloader_GetReferencedThis()->FUN_005585e0()->FUN_005f2420(), &pChecker)->Lookup())
+        if (map->GetFieldAt124(kBase.Modelloader_GetReferencedThis()->GetMapName()->GetType(), &pChecker)->Lookup())
         {
             cCheckResult = pChecker->Check18(kObj.Modelloader_GetReferencedThis());
         }
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&cCheckResult, 1);
-        kObj.Modelloader_GetReferencedThis()->SaveGameTES_004efb20(value);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&cCheckResult, 1);
+        kObj.Modelloader_GetReferencedThis()->BSAnimGroupSequence_SaveGame(value);
     }
 }
-}  // namespace fnv_00497180
+}  // namespace fnv_SaveState
 
 // Calls the virtual destructor of the object and frees its memory when the low bit of flags is set, returning the original pointer.
 // @fnv 0x0048ef60
+// src: EXE 0x0048ef60
 // pdb: AnimSequenceBase::`scalar deleting destructor' | Animation.obj | retail, vtable slot, high
-void* FUN_0048ef60(void* apThis, unsigned int flags)
+void* AnimSequenceBase_ScalarDeletingDestructor(void* apThis, unsigned int flags)
 {
-    struct FUN_0048ef40_shell
+    struct DestroyAnimSequenceBase_Class
     {
-        virtual ~FUN_0048ef40_shell()
+        virtual ~DestroyAnimSequenceBase_Class()
         {}
     };
-    FUN_0048ef40_shell* self = static_cast<FUN_0048ef40_shell*>(apThis);
-    self->~FUN_0048ef40_shell();
+    DestroyAnimSequenceBase_Class* self = static_cast<DestroyAnimSequenceBase_Class*>(apThis);
+    self->~DestroyAnimSequenceBase_Class();
     if (flags & 1)
         operator delete(apThis);
     return apThis;
@@ -9729,6 +9771,7 @@ void* FUN_0048ef60(void* apThis, unsigned int flags)
 
 // Initializes item model and solution refs, loads KF model via idle or direct load, and adds objects to palette if model is valid.
 // @fnv 0x004965d0
+// src: XBOX_RETAIL_PDB 0x004965d0
 // pdb: AnimIdle::AnimIdle | Animation.obj | retail, call graph, high
 // pdb params: apIdleForm, aeSection, aeType, apActor, abForceLoad, apAnimation
 // pdb locals: filename, n, ppal, ptmpPal
@@ -9736,27 +9779,27 @@ LocalAnimIdle::LocalAnimIdle(TESIdleForm* apIdleForm, int aeSection, int aeType,
                    Animation* apAnimation)
     : model(0), solution(0), sols()
 {
-    using namespace fnv_004965d0;
+    using namespace fnv_AnimIdle;
     solution.Reset(0);
     field14 = (void*)aeSection;
     fieldc = (void*)aeType;
-    source = (fnv_004965d0::Item4965*)apIdleForm;
+    source = (fnv_AnimIdle::Item4965*)apIdleForm;
     for (int i = 0; i < 2; ++i)
     {
-        items[i] = (Item4965*)(*(Container4965**)&DAT_011c3f2c)->FindNthMatchingItem(apIdleForm, i);
+        items[i] = (Item4965*)(*(Container4965**)&g_dataHandler_011c3f2c_2)->FindNthMatchingItem(apIdleForm, i);
         sols[i].Reset(0);
     }
     field30 = (int)apAnimation;
     actor = apActor;
     StrMem strModelPath;
-    BSStringT_char_SPrintF(&strModelPath, &DAT_0101dcc4, &DAT_0101dccc, ((ItemBase4965*)((char*)apIdleForm + 24))->v5());
+    BSStringT_char_SPrintF(&strModelPath, &kModelPathFormat, &xg_Meshes, ((ItemBase4965*)((char*)apIdleForm + 24))->v5());
     if (!abForceLoad)
     {
-        model.UpdateState_0044b070((*(Loader4965**)&DAT_011c3b3c)->ModelLoader_QueueAnimIdle(strModelPath.GetText(), this, 0, apActor));
+        model.AssignKFModelPointer((*(Loader4965**)&g_modelLoader_011c3b3c)->ModelLoader_QueueAnimIdle(strModelPath.GetText(), this, 0, apActor));
     }
     else
     {
-        model.UpdateState_0044b070((*(Loader4965**)&DAT_011c3b3c)->LoadKFModel(strModelPath.GetText()));
+        model.AssignKFModelPointer((*(Loader4965**)&g_modelLoader_011c3b3c)->LoadKFModel(strModelPath.GetText()));
     }
     if (model.Modelloader_GetReferencedThis())
     {
@@ -9766,7 +9809,7 @@ LocalAnimIdle::LocalAnimIdle(TESIdleForm* apIdleForm, int aeSection, int aeType,
             {
                 sols[j].Reset(BipedAnim_LoadAndAttachAddOn(items[j], (ItemBase4965*)items[j], -1, apActor, 0));
                 void* manager = ((Anim4965*)apActor->GetAnimData())
-                                    ->GetControllerManager_00496940()
+                                    ->GetControllerManager()
                                     ->GetStringAtOffset();
                 void* pointer = manager;
                 AddObjectToPaletteRecursive(sols[j].Modelloader_GetReferencedThis(), pointer);
@@ -9785,7 +9828,7 @@ LocalAnimIdle::LocalAnimIdle(TESIdleForm* apIdleForm, int aeSection, int aeType,
 
 
 class TESForm;
-namespace fnv_004975e0 {
+namespace fnv_SaveAnimIdle {
 
 struct SaveFormInfo
 {
@@ -9806,7 +9849,7 @@ struct BoolSetting
 {
     unsigned char* Bool();
 };
-extern BoolSetting g_011de4e8;
+extern BoolSetting bDebugSaveBuffer;
 
 struct SaveRef
 {
@@ -9907,7 +9950,7 @@ void LogWarning(const char* apFormat, ...);
 
 // Writes the animation save block to the save buffer, including the target refID, save group, and animation state, then patches the block size.
 // @fnv 0x004975e0
-// src: COMMUNITY 0x004975e0
+// src: XBOX_RETAIL_PDB 0x004975e0
 // pdb: AnimIdle::SaveAnimIdle | Animation.obj | retail, upstream name already matches, high
 // pdb params: apActor, apAnimIdle, apAnimation, afTime
 // pdb locals: itempStartPosition, iblockSize, iformID, pblockSize, iblockHeader, isize, icurrentBufferPosition, pheader, pform, istartBufferPosition
@@ -9916,7 +9959,7 @@ void AnimIdle_SaveAnimIdle(void* apActor, SavedAnim* apAnimIdle, int apAnimation
     unsigned short usBlockSize4 = 0;
     char* pSizePos8 = 0;
     char* pStart4 = g_TESSaveLoadGame->GetBufferPos();
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
         pStart4 = g_TESSaveLoadGame->GetBufferPos();
     if (g_TESSaveLoadGame->IsSaving())
     {
@@ -9935,7 +9978,7 @@ void AnimIdle_SaveAnimIdle(void* apActor, SavedAnim* apAnimIdle, int apAnimation
         g_TESSaveLoadGame->WriteData(&usGroup, 2);
         apAnimIdle->SaveState(afTime, apAnimation);
     }
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
         char* pEnd6 = g_TESSaveLoadGame->GetBufferPos();
         SaveFormInfo* pInfo2 = g_TESSaveLoadGame->GetCurrentForm();
@@ -9965,49 +10008,49 @@ void AnimIdle_SaveAnimIdle(void* apActor, SavedAnim* apAnimIdle, int apAnimation
         }
     }
 }
-}  // namespace fnv_004975e0
+}  // namespace fnv_SaveAnimIdle
 
 // May free an idle, add a model, obtain a sequence, and pass it to an idle method.
 // @fnv 0x00498290
-// src: XBOX_RETAIL_PDB 0x00498290 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00498290
 // pdb: Animation::SpecialIdlePlay | Animation.obj | retail, call graph (shared callers), high
 // pdb params: apActor
 bool Animation::SpecialIdlePlay()
 {
     if ((LocalAnimIdle*)spAnimIdleQueued)
     {
-        if (static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdleQueued)->FUN_0044ddc0() == 1)
+        if (static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdleQueued)->GetFlags_0044ddc0_2() == 1)
             SpecialIdleFree(false, true);
         else
             return false;
     }
-    if ((LocalAnimIdle*)spAnimIdle && static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->FUN_0044ddc0() == 1)
+    if ((LocalAnimIdle*)spAnimIdle && static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetFlags_0044ddc0_2() == 1)
     {
         IdleModelAccess* pkModel = static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->bhkNiCollisionObject_GetWorldObject();
-        if (pkModel && AddAnimation(pkModel, false) && pkModel->FUN_005585e0())
+        if (pkModel && AddAnimation(pkModel, false) && pkModel->GetMapName())
         {
             BSAnimGroupSequence* pkSequence = 0;
             if (!static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetSection() &&
-                static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->bhkNiCollisionObject_GetWorldObject()->FUN_005585e0()->FUN_005f2420() ==
+                static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->bhkNiCollisionObject_GetWorldObject()->GetMapName()->GetType() ==
                     1)
             {
-                pkSequence = Animation_PlayGroup(pkModel->FUN_005585e0()->FUN_005f2420(), 1, -1,
+                pkSequence = Animation_PlayGroup(pkModel->GetMapName()->GetType(), 1, -1,
                                           static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetSection());
             }
             else
             {
                 pkSequence =
-                    Animation_PlayGroup(pkModel->FUN_005585e0()->FUN_005f2420(), 1,
-                                 static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->FUN_0055b980()->GetRandomValue(),
+                    Animation_PlayGroup(pkModel->GetMapName()->GetType(), 1,
+                                 static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetText_0055b980()->GetRandomValue(),
                                  static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetSection());
             }
             if (pkSequence)
             {
-                if (static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->FUN_0055b980()->GetField3C() > 0.0)
+                if (static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetText_0055b980()->GetField3C() > 0.0)
                 {
                     IdleReplayDelayAccess498* pDelay = new IdleReplayDelayAccess498;
-                    pDelay->idle = static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->FUN_0055b980();
-                    pDelay->delay = static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->FUN_0055b980()->GetField3C();
+                    pDelay->idle = static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetText_0055b980();
+                    pDelay->delay = static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetText_0055b980()->GetField3C();
                     replayDelayList.AddTail(reinterpret_cast<IdleReplayDelayEntry*&>(pDelay));
                 }
                 static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->AnimIdle_PlayAnim(pkSequence);
@@ -10015,17 +10058,17 @@ bool Animation::SpecialIdlePlay()
             }
             else
             {
-                static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->FUN_00403550(3);
-                if (static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == 2 ||
-                    static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == 3)
+                static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->SetFlags(3);
+                if (static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetFormID_0084e3a0_2() == 2 ||
+                    static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetFormID_0084e3a0_2() == 3)
                     SpecialIdleFree(true, false);
             }
         }
         else
         {
-            static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->FUN_00403550(3);
-            if (static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == 2 ||
-                static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == 3)
+            static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->SetFlags(3);
+            if (static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetFormID_0084e3a0_2() == 2 ||
+                static_cast<AnimIdleAccess*>((LocalAnimIdle*)spAnimIdle)->GetFormID_0084e3a0_2() == 3)
                 SpecialIdleFree(true, false);
         }
     }
@@ -10034,6 +10077,7 @@ bool Animation::SpecialIdlePlay()
 
 // Iterates m_pSingleSequence's list and returns the first BSAnimGroupSequence whose group matches apAnimGroup, or null.
 // @fnv 0x0048f790
+// src: XBOX_DEBUG_PDB 0x0048f790
 // pdb: AnimSequenceMultiple::GetSequence | Animation.obj | debug, vtable slot, medium
 // pdb params: apAnimGroup
 // pdb locals: listIt, pseq
@@ -10044,8 +10088,8 @@ BSAnimGroupSequence* AnimSequenceMultiple::GetControllerSequence(TESAnimGroup* a
     while (listIt != 0)
     {
         BSAnimGroupSequence* pseq;
-        pseq = *(BSAnimGroupSequence**)((FUN_006317a0_struct*)pSeqList)->AddEight((int)listIt);
-        if (::FUN_0048f7f0(pseq) == apAnimGroup)
+        pseq = *(BSAnimGroupSequence**)((AddEight_struct*)pSeqList)->AddEight((int)listIt);
+        if (::BSAnimGroupSequence_GetAnimGroup(pseq) == apAnimGroup)
             return pseq;
         listIt = ((NiTPointerList_SV<TESObjectREFR*>*)pSeqList)->DereferenceIfNotNull(listIt);
     }

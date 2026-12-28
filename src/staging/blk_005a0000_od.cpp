@@ -13,43 +13,43 @@
 #include "../../include/Script.h"
 #include "../../include/NiNode.h"
 
-struct FUN_005a3740_cls
+struct GetByteAt14C_Class
 {
     unsigned char GetByteAt14C();
 };
 
 // @fnv 0x005a3740
-unsigned char FUN_005a3740_cls::GetByteAt14C()
+unsigned char GetByteAt14C_Class::GetByteAt14C()
 {
     return *(unsigned char*)((char*)this + 0x14c);
 }
 
-struct FUN_005a3790Class
+struct TESForm_GetIgnoreFriendlyHits_Class
 {
     bool TESForm_GetIgnoreFriendlyHits();
 };
 
-// Sets result to 0.0, then to 1.0 if the reference's FUN_005a3790 check succeeds, and returns true.
+// Sets result to 0.0, then to 1.0 if the reference's TESForm_GetIgnoreFriendlyHits check succeeds, and returns true.
 // @fnv 0x005a3760
-// src: XBOX_PDB 0x005a3760
+// src: XBOX_DEBUG_PDB 0x005a3760
 // pdb: Script::GetIgnoreFriendlyHitsConditionFunction | TESConditionFunctions.obj | debug, upstream name already matches, high
 // pdb params: apRefObject, apParam1, apParam2, afReturnValue
 bool __cdecl Script_GetIgnoreFriendlyHitsConditionFunction(void* apRefObject, void* apParam1, void* apParam2, double& afReturnValue)
 {
     afReturnValue = 0.0;
-    if (((FUN_005a3790Class*)apRefObject)->TESForm_GetIgnoreFriendlyHits())
+    if (((TESForm_GetIgnoreFriendlyHits_Class*)apRefObject)->TESForm_GetIgnoreFriendlyHits())
         afReturnValue = 1.0;
     return true;
 }
 
-struct FUN_005a7840_Class
+struct ClearFlag_Class
 {
     void ClearFlag(unsigned char bFlag);
 };
 
 // Clears the bit(s) of bFlag in the byte at offset 0x24 of this object.
 // @fnv 0x005a7840
-void FUN_005a7840_Class::ClearFlag(unsigned char bFlag)
+void ClearFlag_Class::ClearFlag(unsigned char bFlag)
 {
     *(unsigned char*)((char*)this + 0x24) &= ~bFlag;
 }
@@ -62,25 +62,25 @@ void TESRecipe::SetCategory(TESRecipeCategory* apCategory)
 
 // @fnv 0x005a8080
 // src: GUESS 0x005a8080 (confidence: low)
-BSSimpleList<RecipeItem*>* TESRecipe::ComputeValue_005a8080()
+BSSimpleList<RecipeItem*>* TESRecipe::GetRankDataList_005a8080()
 {
     return reinterpret_cast<BSSimpleList<RecipeItem*>*>(&ingredientlist);
 }
 
-extern unsigned char DAT_0118c684;
-extern int DAT_011cac64;
+extern unsigned char g_cMessageButtonPressed;
+extern int g_uiMessageBoxOwnerFormID;
 
 // @fnv 0x005b4940
 // src: COMMUNITY 0x005b4940
 void Script_ClearButtonPressed()
 {
-    DAT_0118c684 = 0xff;
-    DAT_011cac64 = 0;
+    g_cMessageButtonPressed = 0xff;
+    g_uiMessageBoxOwnerFormID = 0;
 }
 
 extern int g_TES;
 
-struct FUN_00456a60_class
+struct TES_View
 {
     void __thiscall TES_ToggleCollisionGeometry();
 };
@@ -89,65 +89,65 @@ struct FUN_00456a60_class
 // src: EXE 0x005b9220
 bool Cmd_ToggleCollisionGeometry_Execute()
 {
-    ((FUN_00456a60_class*)g_TES)->TES_ToggleCollisionGeometry();
+    ((TES_View*)g_TES)->TES_ToggleCollisionGeometry();
     return true;
 }
 
 extern int g_TES;
-extern char DAT_012680fc;
-struct FUN_00456a60_Class
+extern char g_bC11F0Debug;
+struct TES
 {
     void __thiscall TES_ToggleCollisionGeometry();
 };
-// Sets DAT_012680fc to 1, calls FUN_00456a60 on g_TES, resets DAT_012680fc to 0 and returns 1.
+// Sets g_bC11F0Debug to 1, calls ToggleCollisionGeometry on g_TES, resets g_bC11F0Debug to 0 and returns 1.
 // @fnv 0x005b9240
 // src: EXE 0x005b9240
 char __cdecl Cmd_ToggleMaterialGeometry_Execute()
 {
-    DAT_012680fc = 1;
-    ((FUN_00456a60_Class*)(int)g_TES)->TES_ToggleCollisionGeometry();
-    DAT_012680fc = 0;
+    g_bC11F0Debug = 1;
+    ((TES*)(int)g_TES)->TES_ToggleCollisionGeometry();
+    g_bC11F0Debug = 0;
     return 1;
 }
 
-struct FUN_005b92e0_class
+struct GetField59C_Class
 {
     int __thiscall GetField59C();
 };
 
 // @fnv 0x005b92e0
-int __thiscall FUN_005b92e0_class::GetField59C()
+int __thiscall GetField59C_Class::GetField59C()
 {
     return *(int*)((char*)this + 0x59c);
 }
 
-struct FUN_005a7220_class
+struct Initialize_Class_005a7220
 {
     void Initialize();
 };
-struct FUN_005a71d0_class
+struct Initialize_Class_005a71d0
 {
-    void* __thiscall UpdateState_005a71d0();
+    void* __thiscall Initialize();
 };
 // Calls Initialize on the sub-objects at offsets 4 and 0x2c, then sets the fields at 0, 0x50 and 0x54 and returns this.
 // @fnv 0x005a71d0
 // src: GUESS 0x005a71d0 (confidence: low)
-void* __thiscall FUN_005a71d0_class::UpdateState_005a71d0()
+void* __thiscall Initialize_Class_005a71d0::Initialize()
 {
-    ((FUN_005a7220_class*)((char*)this + 4))->Initialize();
-    ((FUN_005a7220_class*)((char*)this + 0x2c))->Initialize();
+    ((Initialize_Class_005a7220*)((char*)this + 4))->Initialize();
+    ((Initialize_Class_005a7220*)((char*)this + 0x2c))->Initialize();
     *(int*)this = 0;
     *(int*)((char*)this + 0x50) = 4;
     *(int*)((char*)this + 0x54) = 3;
     return this;
 }
 
-struct FUN_005a7220_cls
+struct Initialize_Class
 {
     int __thiscall Initialize();
 };
 // @fnv 0x005a7220
-int __thiscall FUN_005a7220_cls::Initialize()
+int __thiscall Initialize_Class::Initialize()
 {
     *(int*)this = 0;
     *(int*)(this + 4) = 0;
@@ -172,17 +172,17 @@ struct BSSimpleListBase
     BSSimpleListBase* GetNext();
 };
 
-struct FUN_005a7c00_class : public BSSimpleListBase
+struct TESRecipeComponent : public BSSimpleListBase
 {
     char __thiscall TESRecipeComponent_Compare(BSSimpleListBase* apCompare);
 };
 
 // Compares this list node's value and next pointer against another's, returning 1 if either differs, else 0.
 // @fnv 0x005a7c00
-// src: COMMUNITY 0x005a7c00
+// src: XBOX_DEBUG_PDB 0x005a7c00
 // pdb: TESRecipeComponent::Compare | TESRecipe.obj | debug, upstream name already matches, high
 // pdb params: apCompare
-char __thiscall FUN_005a7c00_class::TESRecipeComponent_Compare(BSSimpleListBase* apCompare)
+char __thiscall TESRecipeComponent::TESRecipeComponent_Compare(BSSimpleListBase* apCompare)
 {
     if (reinterpret_cast<Flt*>(this)->operator unsigned int() != reinterpret_cast<Flt*>(apCompare)->operator unsigned int())
         return 1;
@@ -191,18 +191,18 @@ char __thiscall FUN_005a7c00_class::TESRecipeComponent_Compare(BSSimpleListBase*
     return 0;
 }
 
-struct FUN_005a8e20_cls
+struct ScriptLocals_View
 {
     int __thiscall ScriptLocals_GetActionObject(void* param, bool flag);
     void __thiscall AttachScriptLocals(void* apActionForm);
     char __thiscall ScriptLocals_CheckActionFlag(int apActionForm, int aiFlag);
 };
 // @fnv 0x005a8ef0
-// src: COMMUNITY 0x005a8ef0
+// src: XBOX_RETAIL_PDB 0x005a8ef0
 // pdb: ScriptLocals::CheckActionFlag | TESScript.obj | retail, upstream name already matches, high
 // pdb params: apActionForm, aiFlag
 // pdb locals: action
-char __thiscall FUN_005a8e20_cls::ScriptLocals_CheckActionFlag(int apActionForm, int aiFlag)
+char __thiscall ScriptLocals_View::ScriptLocals_CheckActionFlag(int apActionForm, int aiFlag)
 {
     int result = ScriptLocals_GetActionObject((void*)apActionForm, false);
     if (!result)
@@ -218,7 +218,7 @@ char __cdecl ConsumeByteAtE4();
 // src: COMMUNITY 0x005b4a70
 void ShowMessageBox_Callback()
 {
-    DAT_0118c684 = ConsumeByteAtE4();
+    g_cMessageButtonPressed = ConsumeByteAtE4();
 }
 
 extern unsigned char g_bLimbConditionEffectInitialized;
@@ -229,72 +229,72 @@ void SetIsMagicStatsEnabled(unsigned char value)
     g_bLimbConditionEffectInitialized = value;
 }
 
-namespace fnv_005bac20 {
+namespace fnv_IsActiveSplatter {
 struct Flt
 {
     operator unsigned int();
 };
-extern Flt g_011c786c;
-// Returns false if g_011c786c is null, otherwise returns whether its FUN_00453470 result is greater than zero.
+extern Flt g_spScreenSplatterRootNode;
+// Returns false if g_spScreenSplatterRootNode is null, otherwise returns whether its GetChildCount result is greater than zero.
 // @fnv 0x005bac20
-// src: COMMUNITY 0x005bac20
+// src: XBOX_DEBUG_PDB 0x005bac20
 // pdb: ScreenSplatter::IsActiveSplatter | Main.obj | debug, upstream name already matches, high
 bool __cdecl ScreenSplatter_IsActiveSplatter()
 {
-    if ((unsigned int)g_011c786c == 0)
+    if ((unsigned int)g_spScreenSplatterRootNode == 0)
         return false;
-    return 0 < ((NiNode*)(unsigned int)g_011c786c)->NiNode_GetChildCount();
+    return 0 < ((NiNode*)(unsigned int)g_spScreenSplatterRootNode)->NiNode_GetChildCount();
 }
-}  // namespace fnv_005bac20
+}  // namespace fnv_IsActiveSplatter
 
-namespace fnv_005bac50 {
+namespace fnv_GetCurrentRoot {
 struct Flt
 {
     operator unsigned int() const;
 };
-extern Flt g_011c786c;
+extern Flt g_spScreenSplatterRootNode;
 // @fnv 0x005bac50
-// src: COMMUNITY 0x005bac50
+// src: XBOX_DEBUG_PDB 0x005bac50
 // pdb: ScreenSplatter::GetCurrentRoot | Main.obj | debug, call graph, medium
 unsigned int ScreenSplatter_GetRoot()
 {
-    return g_011c786c;
+    return g_spScreenSplatterRootNode;
 }
-}  // namespace fnv_005bac50
+}  // namespace fnv_GetCurrentRoot
 
-extern NiPointer<NiNode> g_011dee84;
+extern NiPointer<NiNode> g_spInterfaceSceneGraph;
 
 // @fnv 0x005bac60
-// src: COMMUNITY 0x005bac60
+// src: XBOX_DEBUG_PDB 0x005bac60
 // pdb: Main::MenuRootNode | InterfaceManager.obj | debug, call graph, medium
 NiNode* TESMain_GetMenuRoot()
 {
-    return g_011dee84.operator->();
+    return g_spInterfaceSceneGraph.operator->();
 }
 
-struct GlobalObject_00633c90
+struct Init_GlobalObject_00633c90
 {
     void* operator->() const;
 };
-extern GlobalObject_00633c90 g_011deca4;
+extern Init_GlobalObject_00633c90 spMenuSceneGraph;
 // @fnv 0x005bac70
-// src: COMMUNITY 0x005bac70
+// src: XBOX_DEBUG_PDB 0x005bac70
 // pdb: Main::MenuRootNode3D | InterfaceManager.obj | debug, call graph, medium
 void* TESMain_Get3DMenuRoot()
 {
-    return g_011deca4.operator->();
+    return spMenuSceneGraph.operator->();
 }
 
-extern int DAT_011c6f18;
+extern int g_pfnTreeCtrlCallback;
 
 // @fnv 0x005bac80
 // src: COMMUNITY 0x005bac80
 void NiTreeCtrl_SetCallback(int value)
 {
-    DAT_011c6f18 = value;
+    g_pfnTreeCtrlCallback = value;
 }
 
-struct FUN_00483370
+struct TESForm_Class
 {
     virtual void DestructorEntry();
     unsigned int unk04;
@@ -302,10 +302,10 @@ struct FUN_00483370
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    FUN_00483370();
-    ~FUN_00483370();
+    TESForm_Class();
+    ~TESForm_Class();
 };
-struct FUN_00402d00
+struct TESFullName_Class
 {
     virtual void DestructorEntry();
     unsigned int unk04;
@@ -314,19 +314,20 @@ struct FUN_00402d00
     unsigned int unk10;
     unsigned int unk14;
     unsigned int unk18;
-    FUN_00402d00();
-    ~FUN_00402d00();
+    TESFullName_Class();
+    ~TESFullName_Class();
 };
-// Constructs the object and calls FUN_004f15a0 with 0x6a.
+// Constructs the object and calls SetFormType_004f15a0 with 0x6a.
 // @fnv 0x005a7c50
+// src: XBOX_RETAIL_PDB 0x005a7c50
 // pdb: TESRecipe::TESRecipe | TESRecipe.obj | retail, upstream name already matches, high
 TESRecipe::TESRecipe()
 {
-    FUN_004f15a0(0x6a);
+    SetFormType_004f15a0(0x6a);
 }
 
-// FUN_005bd580 : float member getter, returns *m_pIntegerData if present else 0.0f
-struct FUN_005bd580_cls
+// Font_GetFontSize : float member getter, returns *m_pIntegerData if present else 0.0f
+struct Font_GetFontSize_Class
 {
     int m_i00;
     int m_i01;
@@ -348,42 +349,44 @@ struct FUN_005bd580_cls
 
 // @fnv 0x005bd580
 // src: COMMUNITY 0x005bd580
-float FUN_005bd580_cls::Font_GetFontSize()
+float Font_GetFontSize_Class::Font_GetFontSize()
 {
     return this->m_pIntegerData != 0 ? *this->m_pIntegerData : 0.0f;
 }
 
-struct FUN_005a77b0 : FUN_00483370, FUN_00402d00
+struct TESRecipeCategory_View : TESForm_Class, TESFullName_Class
 {
     virtual void Extra();
-    FUN_005a77b0();
+    TESRecipeCategory_View();
 };
-// Constructor that calls FUN_004f15a0 with 0x6b and ClearFlag with 1 on this object.
+// Constructor that calls SetFormType_004f15a0 with 0x6b and ClearFlag with 1 on this object.
 // @fnv 0x005a77b0
+// src: XBOX_RETAIL_PDB 0x005a77b0
 // pdb: TESRecipeCategory::TESRecipeCategory | TESRecipe.obj | retail, call graph, medium
-FUN_005a77b0::FUN_005a77b0()
+TESRecipeCategory_View::TESRecipeCategory_View()
 {
-    ((TESRecipe*)this)->FUN_004f15a0(0x6b);
-    ((FUN_005a7840_Class*)this)->ClearFlag(1);
+    ((TESRecipe*)this)->SetFormType_004f15a0(0x6b);
+    ((ClearFlag_Class*)this)->ClearFlag(1);
 }
 
-struct FUN_005a78a0 : FUN_00483370, FUN_00402d00
+struct TESRecipeCategory_Class : TESForm_Class, TESFullName_Class
 {
     virtual void Extra();
-    virtual ~FUN_005a78a0();
+    virtual ~TESRecipeCategory_Class();
 };
 // @fnv 0x005a78a0
+// src: XBOX_DEBUG_PDB 0x005a78a0
 // pdb: TESRecipeCategory::~TESRecipeCategory | TESRecipe.obj | debug, object-file gap fill, medium
-FUN_005a78a0::~FUN_005a78a0()
+TESRecipeCategory_Class::~TESRecipeCategory_Class()
 {}
 
-struct FUN_00483710_shell
+struct TutorialMenu
 {
-    void FUN_00483710();
+    void DoIdle_Class();
 };
 unsigned char __cdecl TESForm_QEndianSwapOnSave();
 
-struct FUN_005a7a90_shell
+struct Save_Class
 {
     int unk00;
     int unk04;
@@ -405,21 +408,21 @@ struct FUN_005a7a90_shell
 };
 
 // @fnv 0x005a7a90
-// src: COMMUNITY 0x005a7a90
+// src: XBOX_RETAIL_PDB 0x005a7a90
 // pdb: TESRecipeCategory::Save | TESRecipe.obj | retail, vtable slot, high
-void FUN_005a7a90_shell::TESRecipeCategory_SaveAlt()
+void Save_Class::TESRecipeCategory_SaveAlt()
 {
     ((TESForm*)this)->BeginFormRecord();
-    ((TESFullName*)((char*)this + 0x18))->Save_00487010();
+    ((TESFullName*)((char*)this + 0x18))->SaveName_00487010();
     if (TESForm_QEndianSwapOnSave())
-        ((FUN_00483710_shell*)((char*)this + 0x24))->FUN_00483710();
+        ((TutorialMenu*)((char*)this + 0x24))->DoIdle_Class();
     ((TESForm*)this)->TESForm___SaveData((char*)this + 0x24, 1);
     if (TESForm_QEndianSwapOnSave())
-        ((FUN_00483710_shell*)((char*)this + 0x24))->FUN_00483710();
+        ((TutorialMenu*)((char*)this + 0x24))->DoIdle_Class();
     ((TESForm*)this)->FinishFormRecord();
 }
 
-struct FUN_005a7b00_Record
+struct TESRecipeCategory_Record
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -432,12 +435,12 @@ struct FUN_005a7b00_Record
     unsigned int unk20;
     unsigned int m_24;
 };
-extern int DAT_01186490;
-extern int DAT_01183028;
-FUN_005a7b00_Record* __cdecl FUN_00ec43fb(unsigned int id, int unused, const int* descriptor, const int* type,
+extern int RTTI_TESRecipeCategory;
+extern int FNV_RTTI_TESForm;
+TESRecipeCategory_Record* __cdecl FNV_DynamicCast_00ec43fb(unsigned int id, int unused, const int* descriptor, const int* type,
                                           int flag);
-void __cdecl FUN_00401460(unsigned int* destination, unsigned int* source, int flag);
-struct FUN_005a7b00_Class
+void __cdecl __memcpy_00401460(unsigned int* destination, unsigned int* source, int flag);
+struct Copy_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -452,43 +455,44 @@ struct FUN_005a7b00_Class
     void TESForm_CopyAllComponents(unsigned int id);
     void InitializeFromRecord(unsigned int apCopy);
 };
-// Looks up a record by id, copies its m_24 field into this object's m_24, then calls FUN_004851b0 with the id.
+// Looks up a record by id, copies its m_24 field into this object's m_24, then calls CopyAllComponents with the id.
 // @fnv 0x005a7b00
+// src: XBOX_RETAIL_PDB 0x005a7b00
 // pdb: TESRecipeCategory::Copy | TESRecipe.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pmisc
-void FUN_005a7b00_Class::InitializeFromRecord(unsigned int apCopy)
+void Copy_Class::InitializeFromRecord(unsigned int apCopy)
 {
-    FUN_005a7b00_Record* record = FUN_00ec43fb(apCopy, 0, &DAT_01183028, &DAT_01186490, 0);
+    TESRecipeCategory_Record* record = FNV_DynamicCast_00ec43fb(apCopy, 0, &FNV_RTTI_TESForm, &RTTI_TESRecipeCategory, 0);
     if (record == 0)
         return;
-    FUN_00401460(&m_24, &record->m_24, 1);
+    __memcpy_00401460(&m_24, &record->m_24, 1);
     TESForm_CopyAllComponents(apCopy);
 }
 
-namespace fnv_005a8660 {
-extern "C" char DAT_011864b0;
+namespace fnv_Copy {
+extern "C" char RTTI_TESRecipe;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" char DAT_01183028 __asm__("_DAT_01183028");
+extern "C++" char FNV_RTTI_TESForm __asm__("_DAT_01183028");
 #else
-extern "C" char DAT_01183028;
+extern "C" char FNV_RTTI_TESForm;
 #endif
-struct FUN_005a7be0
+struct ImageSpaceManager
 {
     int data[2];
-    FUN_005a7be0();
+    ImageSpaceManager();
     unsigned int Modelloader_GetReferencedThis();
-    void* FUN_00726070();
-    void FUN_00537e90(unsigned int);
-    void FUN_006ecd40(void*);
+    void* BSstrcat_00726070();
+    void SetQuantity_Class(unsigned int);
+    void Initialize_006ecd40(void*);
 };
 struct CopyList
 {
-    bool FUN_008256d0();
-    void FUN_0063f7b0();
-    FUN_005a7be0** FUN_006815c0();
-    CopyList* FUN_00726070();
-    void FUN_00905820(FUN_005a7be0* const&);
+    bool IsEmpty_Class_008256d0();
+    void RemoveHead();
+    ImageSpaceManager** GetItem_Class_006815c0();
+    CopyList* BSstrcat_00726070();
+    void AddTail_00905820(ImageSpaceManager* const&);
 };
 struct CopyString
 {
@@ -497,176 +501,178 @@ struct CopyString
 struct CopyForm
 {
     char data[0x34];
-    CopyString* NiAVObject_GetRotate_006a9540();
-    CopyList* ComputeValue_005a8080();
+    CopyString* NiAVObject_GetLocalTransform();
+    CopyList* GetRankDataList_005a8080();
     CopyList* BSFile_GetDevice();
     void TESForm_CopyAllComponents(void*);
-    int FUN_0059bb30();
-    int FUN_0045cd60();
+    int GetThreadID_0059bb30();
+    int GetNext_0045cd60();
     int GetField54();
-    int FUN_006286d0();
-    void FUN_007037c0(int);
-    void FUN_0061cc40(int);
+    int GetThreshold();
+    void BGSMenuPacker_RecomputePacking(int);
+    void SetSkillLevel_0061cc40(int);
     void SetField54(int);
-    void FUN_005a8060(int);
+    void SetPackageObjectType(int);
     void CopyFrom(void*);
 };
-void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
+void* __cdecl FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
 void* __cdecl memcpy(void*, const void*, unsigned int);
-// Copies data from the form returned by FUN_00ec43fb into this form, cloning its two node lists and copying several fields.
+// Copies data from the form returned by FNV_DynamicCast_00ec43fb into this form, cloning its two node lists and copying several fields.
 // @fnv 0x005a8660
+// src: XBOX_RETAIL_PDB 0x005a8660
 // pdb: TESRecipe::Copy | TESRecipe.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: plist, pmisc, pComp, pNew
 void CopyForm::CopyFrom(void* apCopy)
 {
-    CopyForm* source3 = (CopyForm*)FUN_00ec43fb(apCopy, 0, &DAT_01183028, &DAT_011864b0, 0);
+    CopyForm* source3 = (CopyForm*)FNV_DynamicCast_00ec43fb(apCopy, 0, &FNV_RTTI_TESForm, &RTTI_TESRecipe, 0);
     if (!source3)
         return;
-    NiAVObject_GetRotate_006a9540()->Copy(source3->NiAVObject_GetRotate_006a9540(), 0);
+    NiAVObject_GetLocalTransform()->Copy(source3->NiAVObject_GetLocalTransform(), 0);
     memcpy(data + 0x24, source3->data + 0x24, 0x10);
     TESForm_CopyAllComponents(apCopy);
-    while (!ComputeValue_005a8080()->FUN_008256d0())
-        ComputeValue_005a8080()->FUN_0063f7b0();
-    CopyList* iter = source3->ComputeValue_005a8080();
-    while (iter && !iter->FUN_008256d0())
+    while (!GetRankDataList_005a8080()->IsEmpty_Class_008256d0())
+        GetRankDataList_005a8080()->RemoveHead();
+    CopyList* iter = source3->GetRankDataList_005a8080();
+    while (iter && !iter->IsEmpty_Class_008256d0())
     {
-        FUN_005a7be0* oldNode = *iter->FUN_006815c0();
-        FUN_005a7be0* newNode = new FUN_005a7be0;
-        newNode->FUN_00537e90(oldNode->Modelloader_GetReferencedThis());
-        newNode->FUN_006ecd40(oldNode->FUN_00726070());
-        ComputeValue_005a8080()->FUN_00905820(newNode);
-        iter = iter->FUN_00726070();
+        ImageSpaceManager* oldNode = *iter->GetItem_Class_006815c0();
+        ImageSpaceManager* newNode = new ImageSpaceManager;
+        newNode->SetQuantity_Class(oldNode->Modelloader_GetReferencedThis());
+        newNode->Initialize_006ecd40(oldNode->BSstrcat_00726070());
+        GetRankDataList_005a8080()->AddTail_00905820(newNode);
+        iter = iter->BSstrcat_00726070();
     }
-    while (!BSFile_GetDevice()->FUN_008256d0())
-        BSFile_GetDevice()->FUN_0063f7b0();
+    while (!BSFile_GetDevice()->IsEmpty_Class_008256d0())
+        BSFile_GetDevice()->RemoveHead();
     iter = source3->BSFile_GetDevice();
-    while (iter && !iter->FUN_008256d0())
+    while (iter && !iter->IsEmpty_Class_008256d0())
     {
-        FUN_005a7be0* oldNode = *iter->FUN_006815c0();
-        FUN_005a7be0* newNode = new FUN_005a7be0;
-        newNode->FUN_00537e90(oldNode->Modelloader_GetReferencedThis());
-        newNode->FUN_006ecd40(oldNode->FUN_00726070());
-        BSFile_GetDevice()->FUN_00905820(newNode);
-        iter = iter->FUN_00726070();
+        ImageSpaceManager* oldNode = *iter->GetItem_Class_006815c0();
+        ImageSpaceManager* newNode = new ImageSpaceManager;
+        newNode->SetQuantity_Class(oldNode->Modelloader_GetReferencedThis());
+        newNode->Initialize_006ecd40(oldNode->BSstrcat_00726070());
+        BSFile_GetDevice()->AddTail_00905820(newNode);
+        iter = iter->BSstrcat_00726070();
     }
-    FUN_007037c0(source3->FUN_0059bb30());
-    FUN_0061cc40(source3->FUN_0045cd60());
+    BGSMenuPacker_RecomputePacking(source3->GetThreadID_0059bb30());
+    SetSkillLevel_0061cc40(source3->GetNext_0045cd60());
     SetField54(source3->GetField54());
-    FUN_005a8060(source3->FUN_006286d0());
+    SetPackageObjectType(source3->GetThreshold());
 }
-}  // namespace fnv_005a8660
+}  // namespace fnv_Copy
 
-namespace fnv_005a8910 {
-extern "C" char DAT_011864b0;
+namespace fnv_Compare {
+extern "C" char RTTI_TESRecipe;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" char DAT_01183028 __asm__("_DAT_01183028");
+extern "C++" char FNV_RTTI_TESForm __asm__("_DAT_01183028");
 #else
-extern "C" char DAT_01183028;
+extern "C" char FNV_RTTI_TESForm;
 #endif
-extern "C" void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
+extern "C" void* __cdecl FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
 struct SubItem
 {
     unsigned char TESRecipeComponent_Compare(SubItem*);
 };
 struct SubList
 {
-    unsigned int FUN_005ae380();
-    bool FUN_008256d0();
-    SubItem** FUN_006815c0();
-    SubList* FUN_00726070();
+    unsigned int srand_005ae380();
+    bool IsEmpty_Class_008256d0();
+    SubItem** GetItem_Class_006815c0();
+    SubList* BSstrcat_00726070();
 };
 struct SubString
 {
-    bool FUN_00680b70(SubString&);
+    bool TESCondition_Compare(SubString&);
 };
 struct SubChallenge
 {
     int GetField54();
-    int FUN_006286d0();
-    unsigned int FUN_0059bb30();
-    int FUN_0045cd60();
+    int GetThreshold();
+    unsigned int GetThreadID_0059bb30();
+    int GetNext_0045cd60();
     bool TESForm_CompareAllComponents(SubChallenge*);
-    SubString& NiAVObject_GetRotate_006a9540();
-    SubList* ComputeValue_005a8080();
+    SubString& NiAVObject_GetLocalTransform();
+    SubList* GetRankDataList_005a8080();
     SubList* BSFile_GetDevice();
     bool IsNotEqual(void*);
 };
 // Resolves input to a SubChallenge and returns true if any field, string, list size or list element differs from this object's, false if all match.
 // @fnv 0x005a8910
+// src: XBOX_RETAIL_PDB 0x005a8910
 // pdb: TESRecipe::Compare | TESRecipe.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, copyoutput, output, ingredients, copyingredients, pRecipeComponent, pRecipeComponentCopy
 bool SubChallenge::IsNotEqual(void* apCompare)
 {
-    SubChallenge* other = (SubChallenge*)FUN_00ec43fb(apCompare, 0, &DAT_01183028, &DAT_011864b0, 0);
+    SubChallenge* other = (SubChallenge*)FNV_DynamicCast_00ec43fb(apCompare, 0, &FNV_RTTI_TESForm, &RTTI_TESRecipe, 0);
     if (!other)
         return true;
     if (GetField54() != other->GetField54())
         return true;
-    if (FUN_006286d0() != other->FUN_006286d0())
+    if (GetThreshold() != other->GetThreshold())
         return true;
-    if (FUN_0059bb30() != other->FUN_0059bb30())
+    if (GetThreadID_0059bb30() != other->GetThreadID_0059bb30())
         return true;
-    if (FUN_0045cd60() != other->FUN_0045cd60())
+    if (GetNext_0045cd60() != other->GetNext_0045cd60())
         return true;
     if (TESForm_CompareAllComponents(other))
         return true;
-    if (NiAVObject_GetRotate_006a9540().FUN_00680b70(other->NiAVObject_GetRotate_006a9540()))
+    if (NiAVObject_GetLocalTransform().TESCondition_Compare(other->NiAVObject_GetLocalTransform()))
         return true;
-    if (ComputeValue_005a8080()->FUN_005ae380() != other->ComputeValue_005a8080()->FUN_005ae380())
+    if (GetRankDataList_005a8080()->srand_005ae380() != other->GetRankDataList_005a8080()->srand_005ae380())
         return true;
-    if (BSFile_GetDevice()->FUN_005ae380() != other->BSFile_GetDevice()->FUN_005ae380())
+    if (BSFile_GetDevice()->srand_005ae380() != other->BSFile_GetDevice()->srand_005ae380())
         return true;
-    SubList* a = ComputeValue_005a8080();
-    SubList* b5 = other->ComputeValue_005a8080();
-    while (b5 && !b5->FUN_008256d0())
+    SubList* a = GetRankDataList_005a8080();
+    SubList* b5 = other->GetRankDataList_005a8080();
+    while (b5 && !b5->IsEmpty_Class_008256d0())
     {
-        if (!a || a->FUN_008256d0())
+        if (!a || a->IsEmpty_Class_008256d0())
             return true;
-        SubItem* x = *a->FUN_006815c0();
-        SubItem* y = *b5->FUN_006815c0();
+        SubItem* x = *a->GetItem_Class_006815c0();
+        SubItem* y = *b5->GetItem_Class_006815c0();
         if (x->TESRecipeComponent_Compare(y))
             return true;
-        b5 = b5->FUN_00726070();
-        a = a->FUN_00726070();
+        b5 = b5->BSstrcat_00726070();
+        a = a->BSstrcat_00726070();
     }
     SubList* c3 = BSFile_GetDevice();
     SubList* d2 = other->BSFile_GetDevice();
-    while (d2 && !d2->FUN_008256d0())
+    while (d2 && !d2->IsEmpty_Class_008256d0())
     {
-        if (!c3 || c3->FUN_008256d0())
+        if (!c3 || c3->IsEmpty_Class_008256d0())
             return true;
-        SubItem* x = *c3->FUN_006815c0();
-        SubItem* y = *d2->FUN_006815c0();
+        SubItem* x = *c3->GetItem_Class_006815c0();
+        SubItem* y = *d2->GetItem_Class_006815c0();
         if (x->TESRecipeComponent_Compare(y))
             return true;
-        d2 = d2->FUN_00726070();
-        c3 = c3->FUN_00726070();
+        d2 = d2->BSstrcat_00726070();
+        c3 = c3->BSstrcat_00726070();
     }
     return false;
 }
-}  // namespace fnv_005a8910
+}  // namespace fnv_Compare
 
 extern "C" int __cdecl memcmp(const void* a, const void* b, unsigned int n);
 
 
 
-struct FUN_008ad910_rd;
+struct Actor_rd;
 
-class FUN_008ad910_ref
+class TESObjectREFR_ref
 {
   public:
-    FUN_008ad910_rd* GetData();
+    Actor_rd* GetData();
 };
 
-class FUN_005e79a0_t
+class Compare_Class
 {
   public:
     bool TESForm_CompareAllComponents(TESForm* apCompare);
 };
 
-class FUN_005a7b60_cls
+class Compare_Class_005a7b60
 {
   public:
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20;
@@ -675,20 +681,20 @@ class FUN_005a7b60_cls
     bool TESRecipeCategory_Compare(TESForm* apCompare);
 };
 
-// Returns true if pkForm is not a TESRecipeCategory, its first data byte differs from m_data, or FUN_00485270 returns true; otherwise false.
+// Returns true if pkForm is not a TESRecipeCategory, its first data byte differs from m_data, or CompareAllComponents returns true; otherwise false.
 // @fnv 0x005a7b60
-// src: XBOX_PDB 0x005a7b60
+// src: XBOX_RETAIL_PDB 0x005a7b60
 // pdb: TESRecipeCategory::Compare | TESRecipe.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool FUN_005a7b60_cls::TESRecipeCategory_Compare(TESForm* apCompare)
+bool Compare_Class_005a7b60::TESRecipeCategory_Compare(TESForm* apCompare)
 {
     TESRecipeCategory* pkCategory = dynamic_cast<TESRecipeCategory*>(apCompare);
     if (!pkCategory)
         return true;
-    if (memcmp(&m_data, reinterpret_cast<FUN_008ad910_ref*>(pkCategory)->GetData(), 1))
+    if (memcmp(&m_data, reinterpret_cast<TESObjectREFR_ref*>(pkCategory)->GetData(), 1))
         return true;
-    if (reinterpret_cast<FUN_005e79a0_t*>(this)->TESForm_CompareAllComponents(pkCategory))
+    if (reinterpret_cast<Compare_Class*>(this)->TESForm_CompareAllComponents(pkCategory))
         return true;
     return false;
 }
@@ -696,15 +702,15 @@ bool FUN_005a7b60_cls::TESRecipeCategory_Compare(TESForm* apCompare)
 void __cdecl operator delete(void*);
 struct DeletingObject
 {
-    void FUN_005a7d40();
+    void TESRecipe_Class();
     void* Destroy(unsigned int flags);
 };
-// Calls FUN_005a7d40, then frees this via operator delete when the low bit of flags is set, and returns this.
+// Calls TESRecipe_Class, then frees this via operator delete when the low bit of flags is set, and returns this.
 // @fnv 0x005a7d10
 // pdb: TESRecipe::`scalar deleting destructor' | TESRecipe.obj | retail, vtable slot, high
 void* DeletingObject::Destroy(unsigned int flags)
 {
-    FUN_005a7d40();
+    TESRecipe_Class();
     if (flags & 1)
         ::operator delete(this);
     return this;
@@ -714,7 +720,7 @@ struct RecipeItem
 {
     unsigned int quantity;
     TESForm* form;
-    TESForm* FUN_00726070();
+    TESForm* BSstrcat_00726070();
     unsigned int Modelloader_GetReferencedThis();
 };
 struct RecipeItemProcessor
@@ -731,32 +737,32 @@ struct RecipeData
     TESForm* subcategory;
     void SCRIPT_HEADER_Endian();
 };
-void TESForm_AddChunk_00485910(unsigned int type, unsigned int value);
-// Stores category and subcategory form IDs, then calls FUN_00485910 with the form ID and count of each ingredient and each output item.
+void AddChunk_00485910(unsigned int type, unsigned int value);
+// Stores category and subcategory form IDs, then calls AddChunk with the form ID and count of each ingredient and each output item.
 // @fnv 0x005a8490
-// src: COMMUNITY 0x005a8490
+// src: XBOX_RETAIL_PDB 0x005a8490
 // pdb: TESRecipe::Save | TESRecipe.obj | retail, vtable slot, high
 // pdb locals: pComponent, pCompList
-void TESRecipe::SaveAlt_005a8490()
+void TESRecipe::TESRecipe_Save()
 {
     BeginFormRecord();
-    TESFullName::Save_00487010();
-    NiAVObject_GetRotate_006a9540()->Save();
-    FUN_00430830()->category = reinterpret_cast<TESForm*>(GetField54() ? GetField54()->GetFormID() : 0);
-    FUN_00430830()->subcategory = reinterpret_cast<TESForm*>(FUN_006286d0() ? FUN_006286d0()->GetFormID() : 0);
+    TESFullName::SaveName_00487010();
+    NiAVObject_GetLocalTransform()->Save();
+    GetAngleOnReference_00430830()->category = reinterpret_cast<TESForm*>(GetField54() ? GetField54()->GetFormID() : 0);
+    GetAngleOnReference_00430830()->subcategory = reinterpret_cast<TESForm*>(GetThreshold() ? GetThreshold()->GetFormID() : 0);
     if (TESForm_QEndianSwapOnSave())
         reinterpret_cast<RecipeData*>(&data)->SCRIPT_HEADER_Endian();
     TESForm___SaveData(&data, 16);
     if (TESForm_QEndianSwapOnSave())
         reinterpret_cast<RecipeData*>(&data)->SCRIPT_HEADER_Endian();
-    BSSimpleList<RecipeItem*>* iter = ComputeValue_005a8080();
+    BSSimpleList<RecipeItem*>* iter = GetRankDataList_005a8080();
     RecipeItem* item = 0;
     while (iter && iter->GetItem())
     {
         item = iter->GetItem();
         iter = iter->GetNext();
-        TESForm_AddChunk_00485910(0x4c494352, item->FUN_00726070()->GetFormID());
-        TESForm_AddChunk_00485910(0x59514352, item->Modelloader_GetReferencedThis());
+        AddChunk_00485910(0x4c494352, item->BSstrcat_00726070()->GetFormID());
+        AddChunk_00485910(0x59514352, item->Modelloader_GetReferencedThis());
     }
     iter = BSFile_GetDevice();
     item = 0;
@@ -764,20 +770,21 @@ void TESRecipe::SaveAlt_005a8490()
     {
         item = iter->GetItem();
         iter = iter->GetNext();
-        TESForm_AddChunk_00485910(0x444f4352, item->FUN_00726070()->GetFormID());
-        TESForm_AddChunk_00485910(0x59514352, item->Modelloader_GetReferencedThis());
+        AddChunk_00485910(0x444f4352, item->BSstrcat_00726070()->GetFormID());
+        AddChunk_00485910(0x59514352, item->Modelloader_GetReferencedThis());
     }
     FinishFormRecord();
 }
 
-struct FUN_005a7870_cls
+struct TESForm_View
 {
-    virtual ~FUN_005a7870_cls();
+    virtual ~TESForm_View();
 };
 
 // @fnv 0x005a7870
+// src: EXE 0x005a7870
 // pdb: TESRecipeCategory::`scalar deleting destructor' | TESRecipe.obj | retail, vtable slot, high
-FUN_005a7870_cls::~FUN_005a7870_cls()
+TESForm_View::~TESForm_View()
 {}
 
 void* memset(void* destination, int value, unsigned int size);

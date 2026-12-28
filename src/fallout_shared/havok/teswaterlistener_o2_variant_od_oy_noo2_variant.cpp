@@ -13,17 +13,17 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 // src/fallout_shared/havok/teswaterlistener.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/teswaterlistener.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_0062e750_shell
+struct hkpEntityListener
 {
-    void* __thiscall FUN_0062e750(unsigned int flags);
-    void __thiscall FUN_0062e860();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
+    void __thiscall DestroyResettableDualBase();
 };
 void __cdecl _Deallocate(void* p);
-extern int DAT_011c7a3c;
+extern int g_iCurrentWaterType;
 void TESWaterSystem_SetCurrentWaterType(int value);
-extern unsigned char DAT_011c7a5a;
+extern unsigned char g_bCameraInPlaceableWater;
 void TESWaterSystem_SetCameraInPlaceableWater(unsigned char value);
-extern float _DAT_011c7a5c;
+extern float g_fCameraWaterHeight;
 void TESWaterSystem_SetCameraRelevantWaterHeight(float value);
 unsigned int __cdecl GetOcclusionPlaneThreadID(BSOcclusionPlane* pPlane);
 extern "C" float __cdecl ExpFloat(float);
@@ -32,21 +32,21 @@ extern "C" double __cdecl _exp(double);
 float ExpFloat(float value);
 extern float _gModifierZero;
 float __cdecl SignOfFloat(float a);
-struct FUN_005631e0_shell
+struct bhkWorldObject
 {
     int __thiscall MaskWithField(int a);
     bool __thiscall IsNonZero(int a);
 };
-float __cdecl NI2HK_004a3e90(float);
-struct FUN_0062e710_shell
+float __cdecl xClampHeight_004a3e90(float);
+struct SetWaterHeight_Class
 {
     void __thiscall TESWaterListener_SetWaterHeight(float afWaterHeight, int auX, int auY);
 };
-struct FUN_006310c0_shell
+struct hkpRigidBody_View
 {
     void __thiscall hkpRigidBody_getCenterOfMassInWorld();
 };
-struct FUN_00c9a460_shell
+struct bhkEntityListener
 {
     void __thiscall bhkEntityListener_AddEntity(int apEntity);
     void __thiscall bhkEntityListener_entityAddedCallback(int apEntity);
@@ -54,6 +54,7 @@ struct FUN_00c9a460_shell
 
 #include <xmmintrin.h>
 // @fnv 0x0062b0a0
+// src: XBOX_DEBUG_PDB 0x0062b0a0
 // pdb: hkVector4::dot3 | TESWaterListener.obj | debug, upstream name already matches, high
 // pdb params: x
 // pdb locals: res
@@ -71,7 +72,7 @@ class NiPoint3E
 };
 
 void __cdecl NI2HK(hkVector4* arhkTran, const NiPoint3E* arNiTran);
-float __cdecl NI2HK_004a3e90(float fValue);
+float __cdecl xClampHeight_004a3e90(float fValue);
 float __cdecl HK2NI(float fValue);
 
 class SettingE
@@ -120,7 +121,7 @@ class InterfaceE
 extern InterfaceE* g_pkInterfaceE;
 
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
-AudioE* __cdecl FUN_004537b0();
+AudioE* __cdecl GetInstance_004537b0();
 ImpactObjE* __cdecl TESHavokUtilities_FindCollidableRef(void* apCol);
 
 class BodyE;
@@ -388,7 +389,7 @@ class SpawnManagerE
 // Preserve the original /GS prologue with the shared union storage.
 #pragma strict_gs_check(push, on)
 // @fnv 0x0062ee60
-// src: COMMUNITY 0x0062ee60
+// src: XBOX_RETAIL_PDB 0x0062ee60
 // pdb: TESWaterListener::Update | TESWaterListener.obj | retail, upstream name already matches, high
 // pdb params: afTime
 // pdb locals: plist, fwaterHeight, fdistanceWater, positionPlayer, playerDistance, fdistanceLODSquared, pzone, pentity, pb, phkBody, iresult, apTarget, ptarg, bprocessed, i, pcoll
@@ -399,8 +400,8 @@ void SpawnManagerE::TESWaterListener_Update(float afTime)
         m_fTimer -= afTime;
         float fRadius = g_kSpawnRadiusE.GetValue();
         fRadius = fRadius * fRadius;
-        fRadius = NI2HK_004a3e90(fRadius);
-        float m_fGlyphExtent = NI2HK_004a3e90(g_kSpawnHeightE.GetValue());
+        fRadius = xClampHeight_004a3e90(fRadius);
+        float m_fGlyphExtent = xClampHeight_004a3e90(g_kSpawnHeightE.GetValue());
         hkVector4 kPlayerPos;
         NI2HK(&kPlayerPos, g_pkPlayerE->GetPosition());
         hkVector4 kUnused;
@@ -425,8 +426,8 @@ void SpawnManagerE::TESWaterListener_Update(float afTime)
                     {
                         if (!pkObj->IsPlaying())
                         {
-                            if (AILinearTaskThreadManager_ShouldQueue3DTask() && FUN_004537b0())
-                                FUN_004537b0()->PlayIn(0, pkObj, fFoundHeight);
+                            if (AILinearTaskThreadManager_ShouldQueue3DTask() && GetInstance_004537b0())
+                                GetInstance_004537b0()->PlayIn(0, pkObj, fFoundHeight);
                             else
                                 g_pkInterfaceE->GetAudio()->TESWaterSystem_AddTESObjectToWaterGroup(0, pkObj, fFoundHeight);
                         }
@@ -437,8 +438,8 @@ void SpawnManagerE::TESWaterListener_Update(float afTime)
                         pkObj->SetPlaying(false);
                         if (!pkObj->IsPlaying())
                         {
-                            if (AILinearTaskThreadManager_ShouldQueue3DTask() && FUN_004537b0())
-                                FUN_004537b0()->PlayOut(0, pkObj, fFoundHeight);
+                            if (AILinearTaskThreadManager_ShouldQueue3DTask() && GetInstance_004537b0())
+                                GetInstance_004537b0()->PlayOut(0, pkObj, fFoundHeight);
                             else
                                 g_pkInterfaceE->GetAudio()->SetPlaybackTime(0, pkObj, fFoundHeight);
                         }
@@ -532,8 +533,8 @@ class GameSettingW
 extern GameSettingW g_kFloorOffsetW;
 
 void* __cdecl bhkEntity_Getbhk(const void* apEnt);
-NiPoint3W* __cdecl FUN_00458620(NiPoint3W* pkOut, const hkVector4* pkIn);
-float __cdecl NI2HK_004a3e90(float fHavok);
+NiPoint3W* __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3W* pkOut, const hkVector4* pkIn);
+float __cdecl xClampHeight_004a3e90(float fHavok);
 int __cdecl FloatToInt(float fValue);
 
 class HeightGridW
@@ -561,7 +562,7 @@ class HeightGridW
 // Preserve the original /GS prologue with the shared union storage.
 #pragma strict_gs_check(push, on)
 // @fnv 0x0062ff10
-// src: COMMUNITY 0x0062ff10
+// src: XBOX_RETAIL_PDB 0x0062ff10
 // pdb: TESWaterListener::ShouldProcessRigidBody | TESWaterListener.obj | retail, upstream name already matches, high
 // pdb params: phkBody, positionPlayer, fdistanceLODSquared, apZone, fwaterHeight
 // pdb locals: fdistanceWater, pb, playerDistance, position, positionNI, iy, ix
@@ -570,7 +571,7 @@ bool HeightGridW::TESWaterListener_ShouldProcessRigidBody(TESObjectREFRW* phkBod
 {
     if (phkBody)
     {
-        FUN_005631e0_shell* pkCharacter = (FUN_005631e0_shell*)bhkEntity_Getbhk(phkBody);
+        bhkWorldObject* pkCharacter = (bhkWorldObject*)bhkEntity_Getbhk(phkBody);
         if (!pkCharacter)
             return false;
 
@@ -589,12 +590,12 @@ bool HeightGridW::TESWaterListener_ShouldProcessRigidBody(TESObjectREFRW* phkBod
 
         if (apZone)
         {
-            *fwaterHeight = NI2HK_004a3e90(apZone->m_fOriginZ);
+            *fwaterHeight = xClampHeight_004a3e90(apZone->m_fOriginZ);
         }
         else if (m_uiCells > 1)
         {
             NiPoint3W kPoint;
-            FUN_00458620(&kPoint, &kPos);
+            SetNiPoint3FromHkVector4_00458620(&kPoint, &kPos);
             int iX = FloatToInt(kPoint.x) >> 12;
             int iY = FloatToInt(kPoint.y) >> 12;
             iX -= m_iOriginX;
@@ -606,7 +607,7 @@ bool HeightGridW::TESWaterListener_ShouldProcessRigidBody(TESObjectREFRW* phkBod
             *fwaterHeight = GetHeight(0, 0);
         }
 
-        float fProjectionAlongAim = NI2HK_004a3e90(g_kFloorOffsetW.GetValue());
+        float fProjectionAlongAim = xClampHeight_004a3e90(g_kFloorOffsetW.GetValue());
         if (*fwaterHeight + fProjectionAlongAim < kPos.getComponent(2).getReal())
             return pkCharacter->IsNonZero(0x88);
         return true;
@@ -616,24 +617,26 @@ bool HeightGridW::TESWaterListener_ShouldProcessRigidBody(TESObjectREFRW* phkBod
 
 #pragma strict_gs_check(pop)
 
-class S00630ae0_Source
+class hkVector4_Source
 {
   public:
     hkVector4 hkSimdReal_broadcast() const;
 };
 
 // @fnv 0x00630ae0
+// src: XBOX_DEBUG_PDB 0x00630ae0
 // pdb: hkVector4::setMul4 | TESWaterListener.obj | debug, upstream name already matches, high
 // pdb params: r, x
 void hkVector4::setMul4(const hkSimdReal& r, const hkVector4& x)
 {
-    m_vComponents = _mm_mul_ps(reinterpret_cast<const S00630ae0_Source&>(r).hkSimdReal_broadcast().m_vComponents, x.m_vComponents);
+    m_vComponents = _mm_mul_ps(reinterpret_cast<const hkVector4_Source&>(r).hkSimdReal_broadcast().m_vComponents, x.m_vComponents);
 }
 
 // Emit the game entry point even though the shared declaration is inline.
 hkSimdReal (hkVector4::*g_length3Implementation)() const = &hkVector4::length3;
 
 // @fnv 0x00630b40
+// src: XBOX_DEBUG_PDB 0x00630b40
 // pdb: hkVector4::length3 | TESWaterListener.obj | debug, upstream name already matches, high
 // pdb locals: invLen3, temp, res
 hkSimdReal hkVector4::length3() const
@@ -641,7 +644,7 @@ hkSimdReal hkVector4::length3() const
     return hkSimdReal(_mm_sqrt_ss(dot3(*this).getQuad()));
 }
 
-extern const __m128 DAT_010c71e0;
+extern const __m128 g_rotationOffset_010c71e0;
 
 // Preserve the original /GS prologue with the shared union storage.
 #pragma strict_gs_check(push, on)
@@ -649,7 +652,7 @@ extern const __m128 DAT_010c71e0;
 void hkVector4::SetRotatedDirection(const hkVector4& source, const hkVector4& param)
 {
     hkVector4 kA;
-    kA.getQuad() = DAT_010c71e0;
+    kA.getQuad() = g_rotationOffset_010c71e0;
     hkVector4 kB;
     kB.setBroadcast(source, 3);
     hkVector4 kC;
@@ -661,7 +664,7 @@ void hkVector4::SetRotatedDirection(const hkVector4& source, const hkVector4& pa
     kE.broadcast(0);
     kD.addMul4(kE, reinterpret_cast<const hkVector4&>(source.getQuad()));
     hkVector4 kF;
-    kF.ComputeValues_00630df0(reinterpret_cast<const hkVector4&>(source.getQuad()), param);
+    kF.SetCrossProduct_00630df0(reinterpret_cast<const hkVector4&>(source.getQuad()), param);
     kD.addMul4(kB, kF);
     setAdd4(kD, kD);
 }
@@ -675,6 +678,7 @@ void hkVector4::setMul4(const hkVector4& a, const hkVector4& b)
 }
 
 // @fnv 0x00630d90
+// src: XBOX_DEBUG_PDB 0x00630d90
 // pdb: hkVector4::setAddMul4 | bhkCharacterController.obj | debug, upstream name already matches, high
 // pdb params: a, b, r
 void hkVector4::setAddMul4(const hkVector4& a, const hkVector4& b, const hkVector4& r)
@@ -683,8 +687,8 @@ void hkVector4::setAddMul4(const hkVector4& a, const hkVector4& b, const hkVecto
 }
 
 // @fnv 0x00630df0
-// src: GUESS 0x00630df0 (confidence: low)
-void hkVector4::ComputeValues_00630df0(const hkVector4& a, const hkVector4& b)
+// src: GUESS 0x00630df0 (confidence: high)
+void hkVector4::SetCrossProduct_00630df0(const hkVector4& a, const hkVector4& b)
 {
     const __m128 cross0 = _mm_mul_ps(_mm_shuffle_ps(a.m_vComponents, a.m_vComponents, _MM_SHUFFLE(3, 0, 2, 1)),
                                      _mm_shuffle_ps(b.m_vComponents, b.m_vComponents, _MM_SHUFFLE(3, 1, 0, 2)));
@@ -694,6 +698,7 @@ void hkVector4::ComputeValues_00630df0(const hkVector4& a, const hkVector4& b)
 }
 
 // @fnv 0x00630ed0
+// src: XBOX_DEBUG_PDB 0x00630ed0
 // pdb: hkVector4::broadcast | TESWaterListener.obj | debug, upstream name already matches, high
 // pdb params: i
 void hkVector4::broadcast(int i)
@@ -709,6 +714,7 @@ void hkVector4::broadcast(int i)
 }
 
 // @fnv 0x00630fa0
+// src: XBOX_DEBUG_PDB 0x00630fa0
 // pdb: hkVector4::setBroadcast | TESWaterListener.obj | debug, upstream name already matches, high
 // pdb params: v, i
 void hkVector4::setBroadcast(const hkVector4& v, int i)

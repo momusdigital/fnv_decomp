@@ -11,8 +11,8 @@ class DurationData
     int PackageLocation_GetLocType();
     int GetSecondByte();
     char Main_GameReset();
-    char FUN_0086a460();
-    int FUN_00726070();
+    char GetGameHour_0086a460();
+    int BSstrcat_00726070();
 };
 
 // pdb: class Calendar, size 0x1c (here 0x1), 7 members

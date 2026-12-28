@@ -4,7 +4,7 @@
 // to their real unit once identified.
 
 // src/havok/common/base/reflection/hkclassenum_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00db7600: the skeleton of src/havok/common/base/reflection/hkclassenum.cpp
-// with declarations corrected to what the original code does (hkBase.h: typedef char hkBool; -> class hkBool { public: __forceinline hkBool() {} _; hkClassEnum.h: hkClassEnum += void FUN_00db7600(class hkStreamWriter* writer) const;). Move the function to its real unit once
+// with declarations corrected to what the original code does (hkBase.h: typedef char hkBool; -> class hkBool { public: __forceinline hkBool() {} _; hkClassEnum.h: hkClassEnum += void writeSignature(class hkStreamWriter* writer) const;). Move the function to its real unit once
 // that unit declares it this way.
 // src/havok/common/base/reflection/hkclassenum.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclassenum.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
@@ -22,7 +22,7 @@ class hkClassEnumItem
 };
 int __cdecl hkString_strLen(const char*);
 // @fnv 0x00db7600
-// src: HAVOK_LIB 0x00db7600
+// src: XBOX_RETAIL_PDB 0x00db7600
 // pdb: hkClassEnum::writeSignature | hkClassEnum.obj | retail, upstream name already matches, high
 // pdb params: w
 // pdb locals: oa

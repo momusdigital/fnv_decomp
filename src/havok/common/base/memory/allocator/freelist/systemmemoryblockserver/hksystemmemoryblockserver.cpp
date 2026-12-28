@@ -5,12 +5,12 @@
 #include "../../../../../../../../include/hkBool.h"
 #include "../../../../../../../../include/hkMemoryAllocator.h"
 
-struct FUN_00d60480
+struct GetValueAsInteger_Class
 {
     int __thiscall GetValueAsInteger();
 };
 // @fnv 0x00d60480
-int __thiscall FUN_00d60480::GetValueAsInteger()
+int __thiscall GetValueAsInteger_Class::GetValueAsInteger()
 {
     int end = *(int*)((char*)this + 0xc);
     if (!end)
@@ -45,53 +45,53 @@ unsigned int hkSystemMemoryBlockServer::GetBlockSize(unsigned int size)
     return (size + 0x7fffu) & 0xffff8000u;
 }
 
-struct FUN_00d60460_Block
+struct hkSystemMemoryBlockServer_free_Block
 {
 // @fnv 0x00d60460
-    virtual void FUN_00d60460_dummy1()
+    virtual void hkSystemMemoryBlockServer_free_dummy1()
     {}
-    virtual void FUN_00d60460_dummy2()
+    virtual void hkSystemMemoryBlockServer_free_dummy2()
     {}
     virtual void free(void*, int)
     {}
 };
 
-struct FUN_00d60460_Class
+struct hkSystemMemoryBlockServer_free_Class
 {
     int m_auiShapeKeys[2];
     int m_uiBufferCapacity;
     int m_pAuxiliaryObject;
-    FUN_00d60460_Block* m_block;
+    hkSystemMemoryBlockServer_free_Block* m_block;
 
     void hkSystemMemoryBlockServer_free(void*, int);
 };
 
 // src: HAVOK_LIB 0x00d60460
-void FUN_00d60460_Class::hkSystemMemoryBlockServer_free(void* p, int size)
+void hkSystemMemoryBlockServer_free_Class::hkSystemMemoryBlockServer_free(void* p, int size)
 {
     m_uiBufferCapacity -= size;
     m_block->free(p, size);
 }
 
-struct FUN_00d604e0_inner
+struct hkSystemMemoryBlockServer_criticalAlloc_inner
 {
     virtual void v00();
     virtual void Tail(int a);
 };
 
-struct FUN_00d604e0_cls
+struct hkSystemMemoryBlockServer_criticalAlloc_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    FUN_00d604e0_inner* m_pInner;
+    hkSystemMemoryBlockServer_criticalAlloc_inner* m_pInner;
     void hkSystemMemoryBlockServer_criticalAlloc(int a);
 };
 
 // @fnv 0x00d604e0
 // src: HAVOK_LIB 0x00d604e0
-void FUN_00d604e0_cls::hkSystemMemoryBlockServer_criticalAlloc(int a)
+void hkSystemMemoryBlockServer_criticalAlloc_Class::hkSystemMemoryBlockServer_criticalAlloc(int a)
 {
     m_pInner->Tail(a);
 }
@@ -103,7 +103,7 @@ struct SpawnedTarget
     virtual void Forward(int a);
 };
 
-struct FUN_00d604f0_cls
+struct hkSystemMemoryBlockServer_criticalFree_Class
 {
     int unk00;
     int unk04;
@@ -115,12 +115,12 @@ struct FUN_00d604f0_cls
 
 // @fnv 0x00d604f0
 // src: HAVOK_LIB 0x00d604f0
-void FUN_00d604f0_cls::hkSystemMemoryBlockServer_criticalFree(int a)
+void hkSystemMemoryBlockServer_criticalFree_Class::hkSystemMemoryBlockServer_criticalFree(int a)
 {
     m_10->Forward(a);
 }
 
-// FUN_00d60530: stdcall, 5 stack params, clears one byte through the first param.
+// hkSystemMemoryBlockServer_resize: stdcall, 5 stack params, clears one byte through the first param.
 // Original: mov eax,[esp+4]; mov byte ptr [eax],0; ret 0x14
 
 // @fnv 0x00d60530
@@ -154,7 +154,7 @@ int hkObjD604::ReadBytes(int iNumBytes, int* piOut)
     return reinterpret_cast<int>(m_system->blockAlloc(iNumBytes));
 }
 
-struct FUN_00d60490_cls
+struct GetUnk0C_Class
 {
     int unk00;
     int unk04;
@@ -165,12 +165,12 @@ struct FUN_00d60490_cls
 
 // @fnv 0x00d60490
 // src: GUESS 0x00d60490 (confidence: low)
-int FUN_00d60490_cls::GetUnk0C()
+int GetUnk0C_Class::GetUnk0C()
 {
     return unk0C;
 }
 
-namespace fnv_00d604a0 {
+namespace fnv_hkSystemMemoryBlockServer_setMemoryLimit {
 struct hkObjD604
 {
     int unk00;
@@ -195,4 +195,4 @@ hkBool hkObjD604::hkSystemMemoryBlockServer_setMemoryLimit(unsigned int n)
     m_iElementCount = n;
     return true;
 }
-}  // namespace fnv_00d604a0
+}  // namespace fnv_hkSystemMemoryBlockServer_setMemoryLimit

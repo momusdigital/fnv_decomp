@@ -65,9 +65,9 @@ def run(tool, compiler, arguments):
     # Start the Wine server detached from our output first: its background services inherit the starting process's
     # descriptors and would otherwise keep a caller's pipe open forever.
     quiet = dict(env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    if subprocess.run(['wineserver', '-p'], **quiet).returncode == 2:
+    if subprocess.run(['wineserver', '-p60'], **quiet).returncode == 2:
         subprocess.run(['wine', 'cmd', '/c', 'exit'], start_new_session=True, **quiet)
-        subprocess.run(['wineserver', '-p'], **quiet)
+        subprocess.run(['wineserver', '-p60'], **quiet)     # exits 60 seconds after the last compile
     with tempfile.TemporaryFile() as output:
         code = subprocess.run(['wine', str(root / 'VC/bin' / (tool + '.exe'))] + converted, env=env,
                               stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT).returncode

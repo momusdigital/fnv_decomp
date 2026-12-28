@@ -4,11 +4,11 @@
 
 #include "../../include/layout_support.h"
 
-extern bool DAT_011acdf9;
+extern bool g_bArchiveInvalidation;
 int __cdecl _strcpy_s(char*, unsigned int, const char*);
 int __cdecl _strcat_s(char*, unsigned int, const char*);
-int __cdecl FUN_00ecbf05(const char* path, int mode);
-struct FUN_00afb190_entry
+int __cdecl CheckFileAccess(const char* path, int mode);
+struct Archive_entry
 {
     unsigned int uiHashLow;
     unsigned int uiHashHigh;
@@ -28,25 +28,25 @@ struct FUN_00afb190_entry
         uiElapsedMilliseconds = (o & 0x7fffffff) | (uiElapsedMilliseconds & 0x80000000);
     }
 };
-struct FUN_00afb190_shell
+struct Archive
 {
-    bool Archive_CheckInvalidateFile(FUN_00afb190_entry* apFile, const char* apFileName);
+    bool Archive_CheckInvalidateFile(Archive_entry* apFile, const char* apFileName);
 };
 // @fnv 0x00afb190
-// src: COMMUNITY 0x00afb190
+// src: XBOX_RETAIL_PDB 0x00afb190
 // pdb: Archive::CheckInvalidateFile | Archive.obj | retail, upstream name already matches, high
 // pdb params: apFile, apFileName
 // pdb locals: pfilename
-bool FUN_00afb190_shell::Archive_CheckInvalidateFile(FUN_00afb190_entry* apFile, const char* apFileName)
+bool Archive::Archive_CheckInvalidateFile(Archive_entry* apFile, const char* apFileName)
 {
     char path[0x104];
-    if (DAT_011acdf9 && !apFile->IsChecked())
+    if (g_bArchiveInvalidation && !apFile->IsChecked())
     {
         if (apFileName)
         {
             _strcpy_s(path, 0x104, "Data\\");
             _strcat_s(path, 0x104, apFileName);
-            if (FUN_00ecbf05(path, 0) != -1)
+            if (CheckFileAccess(path, 0) != -1)
             {
                 apFile->SetOffset(0);
                 return true;

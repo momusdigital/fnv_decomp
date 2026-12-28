@@ -88,9 +88,9 @@ public:
 #endif
     ~CombatManager();
     void SwapAndDispatch(void*, void*);
-    void FUN_008d0600(void*, void*);
+    void TESForm_ScalarDeletingDestructor(void*, void*);
     void CombatManager_UpdateCombatants();
     ActorCombatGroup* FindByKey(unsigned int aiGroupID);
-    void FUN_00993800(BGSLoadGameBuffer*);
-    void InitLoadGame_00993600(void* apLoadGameBuffer);
+    void CombatManager_Revert(BGSLoadGameBuffer*);
+    void CombatManager_InitLoadGame(void* apLoadGameBuffer);
 };

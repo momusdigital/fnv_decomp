@@ -27,6 +27,7 @@ class hkpPhantom;
 // The shared hkpReorientAction lacks the constructor at 0x00e444f0 and Clone at 0x00e44540.
 
 // @fnv 0x00e44540
+// src: XBOX_RETAIL_PDB 0x00e44540
 // pdb: hkpReorientAction::clone | hkpReorientAction.obj | retail, vtable slot, high
 // pdb params: newEntities, newPhantoms
 // pdb locals: assertBuf, ostr

@@ -7,7 +7,7 @@
 
 void __cdecl ReportAssertionViolation(const char*, unsigned int);
 
-struct Fg_aaed70_Vec
+struct Fg__CIter_Fg_Vec
 {
     void* unk00;
     void* unk04;
@@ -15,36 +15,36 @@ struct Fg_aaed70_Vec
     float* _Myfirst;
     float* _Mylast;
     float* _Myend;
-    Fg_aaed70_Vec();
-    ~Fg_aaed70_Vec();
+    Fg__CIter_Fg_Vec();
+    ~Fg__CIter_Fg_Vec();
     void resize(unsigned int, float);
-    struct Fg_aaed70_CIter end() const;
+    struct Fg__CIter_Fg_CIter end() const;
 };
 
-struct Fg_aaed70_CIter
+struct Fg__CIter_Fg_CIter
 {
     float* m_ptr;
     const void* m_pOwnerObject;
-    Fg_aaed70_CIter(float*, const void*);
+    Fg__CIter_Fg_CIter(float*, const void*);
     void DoNothing();
-    bool IsNotIdentical(const Fg_aaed70_CIter&) const;
-    const float& ProcessEntries_0064dda0() const;
-    Fg_aaed70_CIter operator++(int)
+    bool IsNotIdentical(const Fg__CIter_Fg_CIter&) const;
+    const float& Value_0064dda0() const;
+    Fg__CIter_Fg_CIter operator++(int)
     {
-        Fg_aaed70_CIter tmp = *this;
+        Fg__CIter_Fg_CIter tmp = *this;
         DoNothing();
         return tmp;
     }
 };
 
-inline Fg_aaed70_CIter Fg_aaed70_Vec::end() const
+inline Fg__CIter_Fg_CIter Fg__CIter_Fg_Vec::end() const
 {
-    return Fg_aaed70_CIter(_Mylast, this);
+    return Fg__CIter_Fg_CIter(_Mylast, this);
 }
 
-struct Fg_aaed70_Iter : Fg_aaed70_CIter
+struct Fg__CIter_Fg_Iter : Fg__CIter_Fg_CIter
 {
-    Fg_aaed70_Iter(float* p, const void* o) : Fg_aaed70_CIter(p, o)
+    Fg__CIter_Fg_Iter(float* p, const void* o) : Fg__CIter_Fg_CIter(p, o)
     {}
     float& operator*() const
     {
@@ -52,24 +52,24 @@ struct Fg_aaed70_Iter : Fg_aaed70_CIter
         int w2;
         int w3;
         int w4;
-        return (float&)ProcessEntries_0064dda0();
+        return (float&)Value_0064dda0();
     }
-    Fg_aaed70_Iter operator++(int)
+    Fg__CIter_Fg_Iter operator++(int)
     {
-        Fg_aaed70_Iter tmp = *this;
+        Fg__CIter_Fg_Iter tmp = *this;
         DoNothing();
         return tmp;
     }
 };
 
-struct Fg_aaed70_Mat
+struct Fg__CIter_Fg_Mat
 {
-    Fg_aaed70_Vec data;
+    Fg__CIter_Fg_Vec data;
     unsigned int m18;
     unsigned int m1c;
 
-    Fg_aaed70_Mat(const Fg_aaed70_Mat&);
-    ~Fg_aaed70_Mat()
+    Fg__CIter_Fg_Mat(const Fg__CIter_Fg_Mat&);
+    ~Fg__CIter_Fg_Mat()
     {
         int v1;
         int v2;
@@ -87,12 +87,12 @@ struct Fg_aaed70_Mat
         int v14;
     }
 
-    Fg_aaed70_Mat(unsigned int r, unsigned int c) : data(), m18(r), m1c(c)
+    Fg__CIter_Fg_Mat(unsigned int r, unsigned int c) : data(), m18(r), m1c(c)
     {
         unsigned int n = m1c * m18;
         data.resize(n, 0.0f);
     }
-    Fg_aaed70_Mat ProcessEntries_00aaed70(const Fg_aaed70_Mat& m) const;
+    Fg__CIter_Fg_Mat Fg__CIter(const Fg__CIter_Fg_Mat& m) const;
 };
 
 // @fnv 0x00aaed70
@@ -100,7 +100,7 @@ struct Fg_aaed70_Mat
 // pdb: FR2MatrixVTC<float>::operator- | FanControls.obj | debug, call graph, high
 // pdb params: m
 // pdb locals: d1, newMat, d2, nd
-Fg_aaed70_Mat Fg_aaed70_Mat::ProcessEntries_00aaed70(const Fg_aaed70_Mat& m) const
+Fg__CIter_Fg_Mat Fg__CIter_Fg_Mat::Fg__CIter(const Fg__CIter_Fg_Mat& m) const
 {
     if (m18 == m.m18 && m1c == m.m1c)
     {
@@ -109,13 +109,13 @@ Fg_aaed70_Mat Fg_aaed70_Mat::ProcessEntries_00aaed70(const Fg_aaed70_Mat& m) con
     {
         ReportAssertionViolation("d:\\_fallout3\\platforms\\common\\code\\sdk\\facegen\\matrixVT.hpp", 0x1ca);
     }
-    Fg_aaed70_Mat ret(m18, m1c);
-    Fg_aaed70_Iter it3(ret.data._Myfirst, &ret.data);
-    Fg_aaed70_CIter it9(data._Myfirst, &data);
-    Fg_aaed70_CIter it2(m.data._Myfirst, &m.data);
+    Fg__CIter_Fg_Mat ret(m18, m1c);
+    Fg__CIter_Fg_Iter it3(ret.data._Myfirst, &ret.data);
+    Fg__CIter_Fg_CIter it9(data._Myfirst, &data);
+    Fg__CIter_Fg_CIter it2(m.data._Myfirst, &m.data);
     for (; it9.IsNotIdentical(data.end()); it9++, it2++, it3++)
     {
-        *it3 = it9.ProcessEntries_0064dda0() - it2.ProcessEntries_0064dda0();
+        *it3 = it9.Value_0064dda0() - it2.Value_0064dda0();
     }
     return ret;
 }
@@ -125,12 +125,12 @@ struct RttiX
     const char* m_pcName;
     const RttiX* m_pkBase;
 };
-extern RttiX DAT_011f4280;
+extern RttiX NiAVObject_ms_RTTI;
 extern RttiX NiTexturingProperty_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f49a4 (old: DAT_011f49a4/g_011f49a4/g_kTexturingPropertyRTTI)
 struct ObjX;
 struct MapX
 {
-    bool FUN_00853130(void* pkKey, void** ppVal);
+    bool GetAt_00853130(void* pkKey, void** ppVal);
     void AddOrUpdate(void* pkKey, ObjX* pkObj);
     void RemoveKey(void* pkKey);
 };
@@ -148,7 +148,7 @@ struct ObjX
         int aiPad[10];
         return p;
     }
-    bool NiObject_IsKindOf_006532c0(const RttiX* pk);
+    bool IsKindOfType(const RttiX* pk);
     bool IsKindOfX(const RttiX* pk)
     {
         const RttiX* r = GetRTTI();
@@ -234,7 +234,7 @@ class WalkX
     void BSStream_ObjectRefRec(ObjX* apObject, unsigned int aiLevels);
 };
 // @fnv 0x00c3a9c0
-// src: XBOX_PDB 0x00c3a9c0
+// src: XBOX_DEBUG_PDB 0x00c3a9c0
 // pdb: BSStream::ObjectRefRec | BSStream.obj | debug, upstream name already matches, high
 // pdb params: apObject, aiLevels
 // pdb locals: pname, pn, pav, pnode, iter, pprop, I, pchild, ptexProp, ptex
@@ -248,7 +248,7 @@ void WalkX::BSStream_ObjectRefRec(ObjX* apObject, unsigned int aiLevels)
             if (aiLevels & 0x80)
             {
                 void* pkVal;
-                if (!m_pTaskMap->FUN_00853130(pkKey, &pkVal))
+                if (!m_pTaskMap->GetAt_00853130(pkKey, &pkVal))
                     m_pTaskMap->AddOrUpdate(pkKey, apObject);
             }
             else
@@ -262,7 +262,7 @@ void WalkX::BSStream_ObjectRefRec(ObjX* apObject, unsigned int aiLevels)
             if (!apObject)
                 pkNode = 0;
             else
-                pkNode = (NodeX*)(apObject->NiObject_IsKindOf_006532c0(&DAT_011f4280) ? apObject : 0);
+                pkNode = (NodeX*)(apObject->IsKindOfType(&NiAVObject_ms_RTTI) ? apObject : 0);
             if (pkNode)
             {
                 if (aiLevels & 4)
@@ -308,7 +308,7 @@ void WalkX::BSStream_ObjectRefRec(ObjX* apObject, unsigned int aiLevels)
     }
 }
 
-extern unsigned char DAT_011f4304[];
+extern unsigned char NiObjectNET_ms_RTTI[];
 struct StreamRTTI
 {
     const char* name;
@@ -756,7 +756,7 @@ struct TargetStream
     unsigned int unk5bc;
     unsigned int unk5c0;
     DummyPointerMap* map;
-    void FUN_00a644f0();
+    void RemoveAllObjects();
     bool LoadRTTIAndObjects();
     void LoadObjectGroups();
     void NiStream_SetSelectiveUpdateFlagsForOldVersions();
@@ -780,7 +780,7 @@ struct TargetStream
     bool BSStream_LoadStream();
 };
 // @fnv 0x00c3ac10
-// src: XBOX_PDB 0x00c3ac10
+// src: XBOX_RETAIL_PDB 0x00c3ac10
 // pdb: BSStream::LoadStream | BSStream.obj | retail, string-set bridge, high
 // pdb locals: pObject, uiObjects, bNew, pn
 bool TargetStream::BSStream_LoadStream()
@@ -792,7 +792,7 @@ bool TargetStream::BSStream_LoadStream()
         postIndex = 0;
         linkIndex = 0;
         loadIndex = 0;
-        FUN_00a644f0();
+        RemoveAllObjects();
         bool groupB;
         unsigned int count;
         StreamObject* objectTmp;
@@ -834,7 +834,7 @@ bool TargetStream::BSStream_LoadStream()
             if (!objectTmp)
                 specialObject9 = 0;
             else
-                specialObject9 = objectTmp->IsKindOfType((StreamRTTI*)DAT_011f4304) ? objectTmp : 0;
+                specialObject9 = objectTmp->IsKindOfType((StreamRTTI*)NiObjectNET_ms_RTTI) ? objectTmp : 0;
             if (specialObject9 && LookupMapped(specialObject9))
             {
             }
@@ -851,7 +851,7 @@ bool TargetStream::BSStream_LoadStream()
             if (!objectTmp)
                 specialObject6 = 0;
             else
-                specialObject6 = objectTmp->IsKindOfType((StreamRTTI*)DAT_011f4304) ? objectTmp : 0;
+                specialObject6 = objectTmp->IsKindOfType((StreamRTTI*)NiObjectNET_ms_RTTI) ? objectTmp : 0;
             if (specialObject6 && LookupMapped(specialObject6))
             {
             }
@@ -870,11 +870,11 @@ bool TargetStream::BSStream_LoadStream()
     return true;
 }
 
-namespace fnv_00c3afc0 {
+namespace fnv_RegisterSaveObject {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct RttiY;
-extern RttiY DAT_011f4304;
+extern RttiY NiObjectNET_ms_RTTI;
 struct RefY
 {
     virtual void v0();
@@ -911,15 +911,16 @@ struct SpY
 struct ObjY : RefY
 {
     void* m8;
-    bool NiObject_IsKindOf_006532c0(const RttiY* pk);
+    bool IsKindOfType(const RttiY* pk);
 };
-struct FUN_00a5d3a0 : RefY
+struct NiObject_Class : RefY
 {
-    FUN_00a5d3a0();
-    ~FUN_00a5d3a0();
+    NiObject_Class();
+    ~NiObject_Class();
 };
-struct Z : FUN_00a5d3a0
+struct Z : NiObject_Class
 {
+    static void operator delete(void* memory, unsigned int size);
     void* operator new(unsigned int n);
     void* m8;
     Z(void* p)
@@ -932,12 +933,12 @@ struct Z : FUN_00a5d3a0
 };
 struct MapY
 {
-    bool FUN_00853130(void* k, void** pv);
+    bool GetAt_00853130(void* k, void** pv);
 };
 struct Map274
 {
     int m0;
-    bool FUN_00a53c30(ObjY* k, unsigned int* pv);
+    bool GetAt(ObjY* k, unsigned int* pv);
     void InsertOrUpdate(ObjY* k, unsigned int v);
 };
 struct ArrY
@@ -947,8 +948,8 @@ struct ArrY
     unsigned int m_uiSize;
     int m10;
     unsigned int m_uiGrow;
-    void FUN_00a64fe0(unsigned int n);
-    void FUN_00cc1a10(unsigned int i, const SpY* p);
+    void SetSize(unsigned int n);
+    void SetAt(unsigned int i, const SpY* p);
     unsigned int GetSize()
     {
         unsigned int n = m_uiSize;
@@ -959,8 +960,8 @@ struct ArrY
     {
         unsigned int i = m_uiSize;
         if (i >= m_uiCap)
-            FUN_00a64fe0(i + m_uiGrow);
-        FUN_00cc1a10(i, &sp);
+            SetSize(i + m_uiGrow);
+        SetAt(i, &sp);
     }
 };
 class WalkY;
@@ -1349,14 +1350,14 @@ class WalkY
         void* aVal = object->m8;
         void* aItem = 0;
         if (m_pTaskMap && aVal)
-            m_pTaskMap->FUN_00853130(aVal, &aItem);
+            m_pTaskMap->GetAt_00853130(aVal, &aItem);
         return aItem;
     }
     bool BSStream_RegisterSaveObject(ObjY* apObject);
 };
 
 // @fnv 0x00c3afc0
-// src: XBOX_PDB 0x00c3afc0
+// src: XBOX_RETAIL_PDB 0x00c3afc0
 // pdb: BSStream::RegisterSaveObject | BSStream.obj | retail, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: pn, uiLinkID, spref, obj2
@@ -1366,14 +1367,14 @@ bool WalkY::BSStream_RegisterSaveObject(ObjY* apObject)
     {
         RefY* pkCur = apObject;
         unsigned int uiIndexVal;
-        if (m_kFormatEntries.FUN_00a53c30(apObject, &uiIndexVal))
+        if (m_kFormatEntries.GetAt(apObject, &uiIndexVal))
             return false;
         SpY spNew9;
         ObjY* pkNode2;
         if (!apObject)
             pkNode2 = 0;
         else
-            pkNode2 = (ObjY*)(apObject->NiObject_IsKindOf_006532c0(&DAT_011f4304) ? apObject : 0);
+            pkNode2 = (ObjY*)(apObject->IsKindOfType(&NiObjectNET_ms_RTTI) ? apObject : 0);
         if (pkNode2 && Lookup(pkNode2))
         {
             spNew9.AssignReferencedObject(new Z(pkNode2->m8));
@@ -1393,7 +1394,7 @@ bool WalkY::BSStream_RegisterSaveObject(ObjY* apObject)
         return AddObject(apObject);
     }
 }
-}  // namespace fnv_00c3afc0
+}  // namespace fnv_RegisterSaveObject
 
 __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 class Task
@@ -1435,7 +1436,7 @@ class TaskPtr
 class Queue
 {
   public:
-    void FUN_00442600();
+    void SignalSemaphore();
 };
 class Target
 {
@@ -1513,16 +1514,16 @@ bool Target::BSTaskManager_int64_AddTask(Task* task)
     {
         IncrementBucket(bucket);
         InterlockedIncrement(&unk58);
-        unk50[priority]->FUN_00442600();
+        unk50[priority]->SignalSemaphore();
         return true;
     }
     return false;
 }
 
-extern int DAT_010c1670;
-extern int DAT_010c1664;
+extern int LockFreeMapIterator_LockFreeMap__JV_NiPointer_V_BSTask__J_vtable;
+extern int _BSTaskManagerIterator__J_vtable;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-struct S00c3fce0_Iter
+struct CancelAllTasks_Iter
 {
     int* table;
     int unk04;
@@ -1532,55 +1533,55 @@ struct S00c3fce0_Iter
     void* tail;
     unsigned char flags;
     int unk1C;
-    __forceinline S00c3fce0_Iter()
+    __forceinline CancelAllTasks_Iter()
     {
-        table = &DAT_010c1670;
+        table = &LockFreeMapIterator_LockFreeMap__JV_NiPointer_V_BSTask__J_vtable;
         index = 0;
         current = 0;
         tail = 0;
         flags = 0;
-        table = &DAT_010c1664;
+        table = &_BSTaskManagerIterator__J_vtable;
     }
-    __forceinline ~S00c3fce0_Iter()
+    __forceinline ~CancelAllTasks_Iter()
     {
-        table = &DAT_010c1670;
+        table = &LockFreeMapIterator_LockFreeMap__JV_NiPointer_V_BSTask__J_vtable;
     }
     __forceinline bool atEnd() const
     {
         return flags & 2;
     }
 };
-struct S00c3fce0_Obj
+struct CancelAllTasks_Class
 {
     int unk00, unk04;
     long references;
     void BSTask_int64_DecRefCount();
 };
-struct S00c3fce0_Key
+struct CancelAllTasks_Key
 {
     int first, second, third;
 };
-struct S00c3fce0_Ptr
+struct CancelAllTasks_Ptr
 {
-    S00c3fce0_Obj* object;
+    CancelAllTasks_Class* object;
 };
-struct S00c3fce0_Args
+struct CancelAllTasks_Args
 {
-    S00c3fce0_Key key;
-    S00c3fce0_Ptr item;
-    __forceinline S00c3fce0_Args()
+    CancelAllTasks_Key key;
+    CancelAllTasks_Ptr item;
+    __forceinline CancelAllTasks_Args()
     {
         key.first = 0;
         key.second = 0;
         item.object = 0;
         if (item.object)
         {
-            S00c3fce0_Obj* ref = item.object;
+            CancelAllTasks_Class* ref = item.object;
             InterlockedIncrement(&ref->references);
         }
     }
 
-    __forceinline ~S00c3fce0_Args()
+    __forceinline ~CancelAllTasks_Args()
     {
         int t1;
         int t2;
@@ -1601,7 +1602,7 @@ struct S00c3fce0_Args
             item.object->BSTask_int64_DecRefCount();
     }
 };
-struct S00c3fce0_Tmp
+struct CancelAllTasks_Tmp
 {
     int t1;
     int t2;
@@ -1619,25 +1620,25 @@ struct S00c3fce0_Tmp
     int t14;
     int t15;
 };
-struct S00c3fce0_cls
+struct BSTaskManager___int64
 {
-    bool LockFreeMap_int64_NiPointer_BSTask_int64_GetNext(S00c3fce0_Iter*, S00c3fce0_Key*, S00c3fce0_Ptr*, bool);
-    void BSTaskManager_CancelTask(S00c3fce0_Obj*, int);
-    void ProcessEntries_00c3fce0();
+    bool LockFreeMap_int64_NiPointer_BSTask_int64_GetNext(CancelAllTasks_Iter*, CancelAllTasks_Key*, CancelAllTasks_Ptr*, bool);
+    void BSTaskManager_CancelTask(CancelAllTasks_Class*, int);
+    void CancelAllTasks_00c3fce0();
 };
 // @fnv 0x00c3fce0
-// src: GUESS 0x00c3fce0 (confidence: low)
-void S00c3fce0_cls::ProcessEntries_00c3fce0()
+// src: GUESS 0x00c3fce0 (confidence: high)
+void BSTaskManager___int64::CancelAllTasks_00c3fce0()
 {
     bool changed = true;
     int x1;
     while (changed)
     {
         changed = false;
-        S00c3fce0_Iter iterator;
+        CancelAllTasks_Iter iterator;
         while (!iterator.atEnd())
         {
-            S00c3fce0_Args a;
+            CancelAllTasks_Args a;
 
             if (LockFreeMap_int64_NiPointer_BSTask_int64_GetNext(&iterator, &a.key, &a.item, true))
             {
@@ -1650,9 +1651,9 @@ void S00c3fce0_cls::ProcessEntries_00c3fce0()
 
 __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_010c13f4;
-extern int DAT_01069d84;
-class FUN_00a5d3a0
+extern int BSNodeReferences_vtable;
+extern int NiTPrimitiveArray_PAVNiAVObject_vtable;
+class NiObject_Class
 {
   public:
     virtual void vf00();
@@ -1667,11 +1668,11 @@ class FUN_00a5d3a0
             DeleteThis();
     }
     virtual void DeleteThis();
-    FUN_00a5d3a0();
-    ~FUN_00a5d3a0();
+    NiObject_Class();
+    ~NiObject_Class();
 };
-extern int DAT_01069d7c;
-void* FUN_0096afc0(unsigned int);
+extern int NiTArray_PAVNiAVObject_vtable;
+void* Allocate_0096afc0(unsigned int);
 class C3B270_SubBase
 {
   public:
@@ -1681,14 +1682,14 @@ class C3B270_SubBase
 // src: COMMUNITY 0x0068ac40
     void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject(unsigned int uiMaxSize, unsigned int uiGrowBy)
     {
-        table = &DAT_01069d7c;
+        table = &NiTArray_PAVNiAVObject_vtable;
         capacity = (unsigned short)uiMaxSize;
         grow = (unsigned short)uiGrowBy;
         size = 0;
         live = 0;
         unsigned int count = capacity;
         if (count > 0)
-            data = (void**)FUN_0096afc0(count);
+            data = (void**)Allocate_0096afc0(count);
         else
             data = 0;
     }
@@ -1699,11 +1700,11 @@ class C3B270_Sub : public C3B270_SubBase
     __forceinline C3B270_Sub()
     {
         NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject(0, 1);
-        table = &DAT_01069d84;
+        table = &NiTPrimitiveArray_PAVNiAVObject_vtable;
     }
 };
 // pdb: class BSNodeReferences, size 0x18, bases: NiObject, 1 members
-class BSNodeReferences : public FUN_00a5d3a0 // src: EXE 0x010c13f4 (vtable; old: C3B270_Object)
+class BSNodeReferences : public NiObject_Class // src: EXE 0x010c13f4 (vtable; old: C3B270_Object)
 {
   public:
     C3B270_Sub RefNodeA; // src: XBOX_RETAIL_PDB +0x8 (old: m_08)
@@ -1711,6 +1712,7 @@ class BSNodeReferences : public FUN_00a5d3a0 // src: EXE 0x010c13f4 (vtable; old
     {
         return Object_DispatchCommandFour(size);
     }
+    static void operator delete(void* memory, unsigned int size);
     virtual void vf00();
     __forceinline BSNodeReferences()
     {}
@@ -2109,12 +2111,12 @@ struct C3B270_Owner
     int unk5C0;
     int m_5C4;
     C3B270_Ref m_5C8;
-    void FUN_00a66370(BSNodeReferences* pkObject);
+    void InsertObject(BSNodeReferences* pkObject);
     bool NiStream_SaveStream();
     bool BSStream_SaveStream();
 };
 // @fnv 0x00c3b270
-// src: XBOX_PDB 0x00c3b270
+// src: XBOX_RETAIL_PDB 0x00c3b270
 // pdb: BSStream::SaveStream | BSStream.obj | retail, upstream name already matches, high
 // pdb locals: bres
 bool C3B270_Owner::BSStream_SaveStream()
@@ -2122,7 +2124,7 @@ bool C3B270_Owner::BSStream_SaveStream()
     if (m_5C4)
     {
         m_5C8.AssignReferencedObject(new BSNodeReferences);
-        FUN_00a66370(m_5C8);
+        InsertObject(m_5C8);
     }
     bool result = NiStream_SaveStream();
     m_5C8.AssignReferencedObject(0);
@@ -2315,13 +2317,14 @@ struct Aade20Matrix : Aade20FloatVector
         clear();
     }
 };
-struct FUN_00aade20 : Aade20Matrix
+struct ConstructEmptyMatrix_Class : Aade20Matrix
 {
     std::basic_string<char, std::char_traits<char>, std::allocator<char> > text;
-    FUN_00aade20();
+    ConstructEmptyMatrix_Class();
 };
 // @fnv 0x00aade20
+// src: GUESS 0x00aade20 (confidence: low)
 // pdb: std::allocator<FanLinCtlS>::allocate | FanControls.obj | retail, object-file run extension, low
 // pdb params: _Count
-FUN_00aade20::FUN_00aade20()
+ConstructEmptyMatrix_Class::ConstructEmptyMatrix_Class()
 {}

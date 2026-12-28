@@ -8,23 +8,23 @@
 unsigned long GetCurrentThreadId();
 void FalloutAudioMedia_MediaAccessLeave();
 
-extern char DAT_011dd310;
-extern char DAT_011dd311;
-extern unsigned char DAT_011dd313;
-extern unsigned long DAT_011dd314;
-extern unsigned long DAT_011dd334;
-extern unsigned long DAT_011dd348;
-extern unsigned long DAT_011dd368;
-extern float DAT_011dd300;
-extern float DAT_011dd304;
-extern float DAT_011dd308;
-extern unsigned long DAT_011dd328;
-extern unsigned long DAT_011dd32c;
-extern float DAT_011dd338;
-extern float DAT_011dd33c;
-extern float DAT_011dd340;
-extern unsigned long DAT_011dd35c;
-extern unsigned long DAT_011dd360;
+extern char g_ucMediaChannel0Flags;
+extern char g_ucMediaChannel1Flags;
+extern unsigned char g_bRadioPlayingOverride;
+extern unsigned long g_iMediaChannel0Type;
+extern unsigned long g_iMediaChannel0ID;
+extern unsigned long g_iMediaChannel1Type;
+extern unsigned long g_iMediaChannel1ID;
+extern float g_fMediaChannel0Volume;
+extern float g_fMediaBaseVolume_0;
+extern float g_fMediaChannel0TargetVolume;
+extern unsigned long g_uiMediaChannel0FadeTime;
+extern unsigned long g_uiMediaChannel0FadeEnd;
+extern float g_fMediaChannel1Volume;
+extern float g_fMediaBaseVolume_1;
+extern float g_fMediaChannel1TargetVolume;
+extern unsigned long g_uiMediaChannel1FadeTime;
+extern unsigned long g_uiMediaChannel1FadeEnd;
 // pdb: class FalloutAudioMedia, size 0x1, 0 members
 class FalloutAudioMedia
 {

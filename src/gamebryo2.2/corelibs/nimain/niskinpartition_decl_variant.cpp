@@ -1,6 +1,6 @@
 
 // src/gamebryo2.2/corelibs/nimain/niskinpartition_decl_variant.cpp - declaration variant unit created 2026-10-24 by decl_variants.py for paused function 0x00a839d0: the skeleton of src/gamebryo2.2/corelibs/nimain/niskinpartition.cpp
-// with declarations corrected to what the original code does (unit: __declspec(nothrow) void FUN_00a839d0(unsigned int,SkinItems -> __declspec(nothrow) void FUN_00a839d0(SkinItems*) throw();). Move the function to its real unit once
+// with declarations corrected to what the original code does (unit: __declspec(nothrow) void MergeBoneSets(unsigned int,SkinItems -> __declspec(nothrow) void MergeBoneSets(SkinItems*) throw();). Move the function to its real unit once
 // that unit declares it this way.
 
 #include "../../../../include/NiAccumulator.h"
@@ -9,7 +9,7 @@
 #include "../../../../include/Pair.h"
 
 const void* __cdecl NiSkinPartition_GetRTTI();
-void __stdcall FUN_00a82600(int a, int b, float c);
+void __stdcall SetValue(int a, int b, float c);
 struct Holder
 {
     unsigned short* m_pusData;
@@ -17,7 +17,7 @@ struct Holder
     unsigned int m_uiCount;
     bool ContainsSortedSubset(const Holder* pkOther);
 };
-extern int DAT_0109e47c;
+extern int NiSkinPartition_vtable;
 struct P03MM
 {
     void __thiscall _DeallocateAlias(void* apMem);
@@ -28,7 +28,7 @@ struct S : NiRefObject
     int f4;
     int f8;
     void* fC;
-    void __thiscall SetVtableAndProcessState_00a824d0();
+    void __thiscall DestroySkinPartition();
 };
 struct NiTAbstractPoolAllocator_unsigned_int
 {
@@ -36,28 +36,28 @@ struct NiTAbstractPoolAllocator_unsigned_int
     struct RecursiveSpinLock* ms_kPoolState;
 };
 #include "../../../../include/RecursiveSpinLock.h"
-extern RecursiveSpinLock g_011c5f80;
-extern unsigned int DAT_011c5f84;
+extern RecursiveSpinLock ms_kPoolState_011c5f80;
+extern unsigned int g_uiAlphaNodePoolUseCount;
 extern NiTAbstractPoolAllocator_unsigned_int NiTAbstractPoolAllocator_unsigned_int_instance;
 void __stdcall PoolFreeUIntNode(void* a);
 void* __cdecl NiMalloc(unsigned int);
 void __cdecl NiFreeAlias(void*);
-struct FUN_00a82710_shell
+struct NiTSet_UInt16_Add_Class
 {
     void* m_p;
     unsigned int m_iElementCount;
     unsigned int m_uiItemCount;
     void NiTSet_UInt16_Add(unsigned int n);
 };
-struct FUN_00a82890_shell
+struct ContainsAllIndexedTriples_Class
 {
     char __thiscall ContainsAllValues(void*);
     char __thiscall ContainsAllIndexedTriples(const unsigned short* a, const void* b);
 };
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00a82c70_holder
+struct DestroyIfFlagged_holder
 {
-    void SetVtableAndProcessState_00a824d0();
+    void DestroySkinPartition();
     void* DestroyIfFlagged(unsigned int);
 };
 struct C082d30
@@ -80,22 +80,22 @@ struct MyCls
     Dummy13 _0c;
     int _40;
     int _44;
-    void _Call_a5d3a0();
+    void NiObject_Call();
     void NiSkinData_ComputeBoneBounds(int);
     MyCls* InitFromData(int, int, const Dummy13&, int);
 };
-extern int DAT_0109e574;
+extern int NiSkinData_vtable;
 int __cdecl NiSkinData_ComputeBoneBounds();
 void* __cdecl _NiMalloc(unsigned int);
 void __cdecl _NiFree(void*);
-struct FUN_00a826b0_shell
+struct SetCapacity_Class
 {
     void* m_p;
     unsigned int m_uiItemCount;
     unsigned int m_uiBufferCapacity;
-    void ReleaseStorage_00a826b0(unsigned int n);
+    void SetCapacity(unsigned int n);
 };
-struct FUN_00a81ff0_elem
+struct NiSkinPartition_Partition_elem
 {
     int m_00;
     int m_04;
@@ -108,42 +108,42 @@ struct FUN_00a81ff0_elem
     int m_20;
     int m_24;
     int m_28;
-    bool NiSkinPartition_Partition_IsEqual(const FUN_00a81ff0_elem* kPartition);
+    bool NiSkinPartition_Partition_IsEqual(const NiSkinPartition_Partition_elem* kPartition);
 };
-struct FUN_00a81ff0_cls
+struct NiObject_View
 {
     int m_00;
     int m_04;
     unsigned int m_uiItemCount;
-    FUN_00a81ff0_elem* m_pElements;
-    bool IsSameAs(const FUN_00a81ff0_cls* pObject);
-    bool Equals(const FUN_00a81ff0_cls* other);
+    NiSkinPartition_Partition_elem* m_pElements;
+    bool IsSameAs(const NiObject_View* pObject);
+    bool Equals(const NiObject_View* other);
 };
-struct S_00a82050_Node
+struct SetAt_Node
 {
-    S_00a82050_Node* pNext;
+    SetAt_Node* pNext;
     int iValue;
     float fValue;
 };
-struct S_00a82050_Base
+struct SetAt_Base
 {
-    virtual ~S_00a82050_Base();
+    virtual ~SetAt_Base();
 };
-struct S_00a82050_Class : S_00a82050_Base
+struct SetAt_Class : SetAt_Base
 {
     void* p04;
-    S_00a82050_Node** ppNodes;
+    SetAt_Node** ppNodes;
     unsigned int uCount;
 
     virtual int __thiscall GetIndex(int);
     virtual bool __thiscall Compare(int, int);
-    virtual void __thiscall Initialize(S_00a82050_Node*, int, float);
+    virtual void __thiscall Initialize(SetAt_Node*, int, float);
     virtual void Unknown();
-    virtual S_00a82050_Node* __thiscall GetNode();
+    virtual SetAt_Node* __thiscall GetNode();
 
-    void __thiscall FUN_00a82050(int, float);
+    void __thiscall SetAt(int, float);
 };
-S_00a82050_Base::~S_00a82050_Base()
+SetAt_Base::~SetAt_Base()
 {}
 // Candidate reconstruction of ContainsAllValues (0x00a821f0, 83 bytes).
 //
@@ -270,7 +270,7 @@ struct WeightedMap
     virtual bool KeysEqual(void* left, void* right);
     unsigned int unk04;
     WeightedMapNode** buckets;
-    void FUN_00a82050(void* key, float weight);
+    void SetAt(void* key, float weight);
 };
 void __stdcall MergeGroupWeights(WeightedMap* map, const unsigned short* groupIndices, EntryGroup* __restrict groups);
 struct ItemSet
@@ -281,14 +281,14 @@ struct ItemSet
 };
 int __cdecl FindMatchingItem(ItemSet* set, const unsigned short* a2, const void* a3, unsigned char* flags,
                              unsigned char key);
-// FUN_00a833a0 : constructor of a three-dword value object; zeroes all members.
-struct FUN_00a833a0_cls
+// ZeroThreeFields : constructor of a three-dword value object; zeroes all members.
+struct ZeroThreeFields_Class
 {
     int m_i00;
     int m_i04;
     int m_i08;
 
-    FUN_00a833a0_cls();
+    ZeroThreeFields_Class();
 };
 __forceinline bool EqualBuffers(const void* right, const void* left, unsigned int bytes)
 {
@@ -515,7 +515,7 @@ struct SkinMap
 {
     virtual ~SkinMap() throw()
     {
-        FUN_00438af0();
+        RemoveAll_00438af0();
         NiFreeAlias(buckets);
     }
     virtual __declspec(nothrow) unsigned int Hash(int key) throw();
@@ -528,9 +528,9 @@ struct SkinMap
         buckets = (SkinMapNode**)NiMalloc(size * sizeof(SkinMapNode*));
         fnv_zlib_memset(buckets, 0, size * sizeof(SkinMapNode*));
     }
-    __declspec(nothrow) void FUN_00438af0() throw();
+    __declspec(nothrow) void RemoveAll_00438af0() throw();
     __declspec(nothrow) void InsertOrUpdate(int key, int value) throw();
-    __declspec(nothrow) bool FUN_00a53c30(int key, int& value) throw();
+    __declspec(nothrow) bool GetAt(int key, int& value) throw();
     __declspec(nothrow) int Lookup(int key) throw()
     {
         SkinMapNode* node = buckets[Hash(key)];
@@ -549,7 +549,7 @@ struct SkinPointerMap : SkinMap
     {}
     ~SkinPointerMap() throw()
     {
-        FUN_00438af0();
+        RemoveAll_00438af0();
     }
 };
 struct SkinBuilder
@@ -694,7 +694,7 @@ inline Pair::Pair() throw()
 {}
 
 // @fnv 0x00a839d0
-// src: COMMUNITY 0x00a839d0
+// src: XBOX_RETAIL_PDB 0x00a839d0
 // pdb: NiSkinPartition::MergeBoneSets | NiSkinPartition.obj | retail, upstream name already matches, high
 // pdb params: ucBonesPerPartition, kBoneSets
 // pdb locals: inext, prefArraySize, prefArrayA, iMaxShare, auiMergeSets, p0, kBoneSet0, p1, kBoneSet1, uiMergeSize, iShare, pkNewSet, p, pkSet, q, itemp, ptemp

@@ -8,6 +8,7 @@
 #include "../../include/BaseFormComponent.h"
 
 // @fnv 0x00479430
+// src: XBOX_DEBUG_PDB 0x00479430
 // pdb: BGSEquipType::GetEquipType | BGSEquipType.obj | debug, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: erettype
@@ -39,22 +40,23 @@ BGSEquipType::EQUIP_TYPE BGSEquipType::GetEquipType(TESForm* apForm)
 }
 
 // @fnv 0x00479320
+// src: XBOX_DEBUG_PDB 0x00479320
 // pdb: BGSEquipType::BGSEquipType | BGSEquipType.obj | debug, upstream name already matches, high
 BGSEquipType::BGSEquipType()
 {
     BGSEquipType::InitializeComponent();
 }
 
-extern int DAT_011c4b54[14];
+extern int g_apEquipTypeIconTable[14];
 
-// Returns DAT_011c4b54[a1] when a1 is between 0 and 13, otherwise returns 0.
+// Returns g_apEquipTypeIconTable[a1] when a1 is between 0 and 13, otherwise returns 0.
 // @fnv 0x00479510
 BGSMenuIcon* BGSEquipType::GetEquipTypeIcon(int aiIndex)
 {
     BGSMenuIcon* iValue = 0;
     if (aiIndex > -1 && aiIndex < 14)
     {
-        iValue = (BGSMenuIcon*)DAT_011c4b54[aiIndex];
+        iValue = (BGSMenuIcon*)g_apEquipTypeIconTable[aiIndex];
     }
     return iValue;
 }
@@ -73,38 +75,39 @@ char* BGSEquipType::GetEquipTypeIconFilename(int aeType)
     return "";
 }
 
-struct FUN_004029d0_shell
+struct AlchemyItem_IsFlagSet_Class
 {
     bool AlchemyItem_IsFlagSet(int);
 };
-struct S_004036b0
+struct TES_QPlaceableWaterCount_Class
 {
     int TES_QPlaceableWaterCount();
 };
-struct S_004063e0
+struct EffectItemList_View
 {
     float GetTotalCost(int);
 };
-struct FUN_00403660_shell
+struct AlchemyItem
 {
     float GetValue(int);
 };
 // @fnv 0x00403660
+// src: XBOX_RETAIL_PDB 0x00403660
 // pdb: AlchemyItem::GetCost | AlchemyItem.obj | retail, vtable slot, high
 // pdb params: apActor
-float FUN_00403660_shell::GetValue(int)
+float AlchemyItem::GetValue(int)
 {
-    if (((FUN_004029d0_shell*)((char*)this - 0x3c))->AlchemyItem_IsFlagSet(1))
+    if (((AlchemyItem_IsFlagSet_Class*)((char*)this - 0x3c))->AlchemyItem_IsFlagSet(1))
     {
-        return (float)((S_004036b0*)((char*)this - 0x3c))->TES_QPlaceableWaterCount();
+        return (float)((TES_QPlaceableWaterCount_Class*)((char*)this - 0x3c))->TES_QPlaceableWaterCount();
     }
     else
     {
-        return ((S_004063e0*)this)->GetTotalCost(0);
+        return ((EffectItemList_View*)this)->GetTotalCost(0);
     }
 }
 
-struct S_0040a0a0_Primary
+struct IngredientItem_Primary
 {
     virtual void vfn_00();
     int unk04;
@@ -123,13 +126,13 @@ struct S_0040a0a0_Primary
     int unk38;
 };
 
-struct S_0040a0a0_AVOwner
+struct EffectItemList_AVOwner
 {
     virtual float IngredientItem_GetCost(int avCode);
     float GetTotalCost(int apActor);
 };
 
-struct S_0040a0a0_Actor : S_0040a0a0_Primary, S_0040a0a0_AVOwner
+struct IngredientItem_Actor : IngredientItem_Primary, EffectItemList_AVOwner
 {
     bool IngredientItem_GetFlag(unsigned int flag);
     int CombatController_GetCombatState();
@@ -137,10 +140,10 @@ struct S_0040a0a0_Actor : S_0040a0a0_Primary, S_0040a0a0_AVOwner
 };
 
 // @fnv 0x0040a0a0
-// src: COMMUNITY 0x0040a0a0
+// src: XBOX_RETAIL_PDB 0x0040a0a0
 // pdb: IngredientItem::GetCost | IngredientItem.obj | retail, upstream name already matches, high
 // pdb params: apActor
-float S_0040a0a0_Actor::IngredientItem_GetCost(int apActor)
+float IngredientItem_Actor::IngredientItem_GetCost(int apActor)
 {
     if (IngredientItem_GetFlag(1))
     {
@@ -152,16 +155,17 @@ float S_0040a0a0_Actor::IngredientItem_GetCost(int apActor)
     }
 }
 
-extern const char DAT_01183040[];
-extern const char DAT_01183290[];
-extern "C" void* __cdecl FUN_00ec43fb(int, int, const char*, const char*, int);
+extern const char RTTI_BaseFormComponent[];
+extern const char RTTI_BGSEquipType[];
+extern "C" void* __cdecl FNV_DynamicCast_00ec43fb(int, int, const char*, const char*, int);
 // @fnv 0x004793d0
+// src: XBOX_RETAIL_PDB 0x004793d0
 // pdb: BGSEquipType::CompareComponent | BGSEquipType.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pcompare
 bool BGSEquipType::CompareWithBase(BaseFormComponent* apCompareFC)
 {
-    void* found = FUN_00ec43fb((int)apCompareFC, 0, DAT_01183040, DAT_01183290, 0);
+    void* found = FNV_DynamicCast_00ec43fb((int)apCompareFC, 0, RTTI_BaseFormComponent, RTTI_BGSEquipType, 0);
     if (found == 0)
         return true;
     if (GetEquipType() != ((BGSEquipType*)found)->GetEquipType())
@@ -170,12 +174,13 @@ bool BGSEquipType::CompareWithBase(BaseFormComponent* apCompareFC)
 }
 
 // @fnv 0x00479380
+// src: XBOX_RETAIL_PDB 0x00479380
 // pdb: BGSEquipType::CopyComponent | BGSEquipType.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pcopy
 void BGSEquipType::CopyFromBase(BaseFormComponent* apCopyFC)
 {
-    BGSEquipType* obj = (BGSEquipType*)FUN_00ec43fb((int)apCopyFC, 0, DAT_01183040, DAT_01183290, 0);
+    BGSEquipType* obj = (BGSEquipType*)FNV_DynamicCast_00ec43fb((int)apCopyFC, 0, RTTI_BaseFormComponent, RTTI_BGSEquipType, 0);
     if (obj == 0)
     {
     }

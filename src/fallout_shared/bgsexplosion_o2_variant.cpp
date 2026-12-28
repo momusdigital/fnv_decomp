@@ -5,10 +5,10 @@
 #include "bgsexplosion_types_BGSExplosion.h"
 #include "bgsexplosion_decls.h"
 
-// sub ecx,0x3c; jmp FUN_004facf0  ==  MSVC adjustor thunk (multiple inheritance, primary base size 0x3c)
+// sub ecx,0x3c; jmp ScalarDeletingDestructor  ==  MSVC adjustor thunk (multiple inheritance, primary base size 0x3c)
 struct PrimaryBase
 {
-    virtual void FUN_004fb9f0();
+    virtual void ForwardExplosionModelSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -27,14 +27,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_004fb9f0();
+    virtual void ForwardExplosionModelSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x004fb9f0
-    virtual void FUN_004fb9f0();
+// src: GUESS 0x004fb9f0 (confidence: low)
+    virtual void ForwardExplosionModelSlot4();
 };
 
 Derived::Derived()

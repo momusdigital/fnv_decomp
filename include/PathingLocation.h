@@ -67,7 +67,7 @@ public:
     NiPoint3 GetLocation();
     NiPoint3 GetLocation() const;
     NiPoint3 GetPoint() const;
-    NiPoint3 FUN_005c3420() const;
+    NiPoint3 GetLocation_005c3420() const;
     template <class Point>
     Point GetLocation();
     template <class Point>
@@ -75,12 +75,12 @@ public:
     template <class Point>
     Point GetPoint() const;
     template <class Point>
-    Point FUN_005c3420() const;
+    Point GetLocation_005c3420() const;
     NiPoint3 FastNavMeshTriLocation_GetLocation();
     TESObjectCELL* GetContainingCell();
-    TESObjectCELL* FUN_006dd4f0() const;
+    TESObjectCELL* GetCell() const;
     TESWorldSpace* GetParentWorldspace();
-    TESWorldSpace* FUN_00441110() const;
+    TESWorldSpace* GetMinLevel_00441110() const;
     TESObjectCELL* GetCellSimple();
     TESWorldSpace* GetWorldspaceSimple();
     void* GetAssociatedNavMesh();
@@ -99,12 +99,12 @@ public:
     bool HasPathingLocation();
     bool IsPathingLocationFlagSet();
     bool PathingLocation_QUnused();
-    bool FUN_006dd610(void*);
-    bool FUN_006dd640(NavMeshPtr*, unsigned short*);
-    bool FUN_006dd6a0();
-    bool FUN_006dd6f0(int);
-    bool FUN_006dd6f0(bool);
-    bool FUN_006de250();
+    bool GetNavMesh(void*);
+    bool GetNavMeshAndTriangle(NavMeshPtr*, unsigned short*);
+    bool HasNavMeshData();
+    bool ResolveNavMeshInfo(int);
+    bool ResolveNavMeshInfo(bool);
+    bool ResolveNavMeshInfoOnly();
     bool QUnused();
     void SetUnused();
     void ClearUnused();

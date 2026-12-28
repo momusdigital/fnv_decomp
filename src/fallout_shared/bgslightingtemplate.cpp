@@ -10,6 +10,7 @@
 #include "../../include/TESFile.h"
 
 // @fnv 0x005265c0
+// src: XBOX_RETAIL_PDB 0x005265c0
 // pdb: BGSLightingTemplate::BGSLightingTemplate | BGSLightingTemplate.obj | retail, upstream name already matches, high
 BGSLightingTemplate::BGSLightingTemplate()
 {
@@ -18,6 +19,7 @@ BGSLightingTemplate::BGSLightingTemplate()
 }
 
 // @fnv 0x00526710
+// src: XBOX_DEBUG_PDB 0x00526710
 // pdb: BGSLightingTemplate::InitializeData | BGSLightingTemplate.obj | debug, object-file gap fill, medium
 void BGSLightingTemplate::ResetFormData()
 {
@@ -26,6 +28,7 @@ void BGSLightingTemplate::ResetFormData()
 
 // Reads the LGTM record header and chunks (EDID, OBND, DATA) into the lighting template, converting endianness if required.
 // @fnv 0x005268a0
+// src: XBOX_RETAIL_PDB 0x005268a0
 // pdb: BGSLightingTemplate::Load | BGSLightingTemplate.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage
@@ -79,6 +82,7 @@ InteriorData::InteriorData()
 }
 
 // @fnv 0x005266f0
+// src: XBOX_DEBUG_PDB 0x005266f0
 // pdb: BGSLightingTemplate::~BGSLightingTemplate | BGSLightingTemplate.obj | debug, upstream name already matches, high
 BGSLightingTemplate::~BGSLightingTemplate()
 {}
@@ -95,6 +99,7 @@ struct LightingTemplateOperations : BGSLightingTemplate
 
 extern "C" bool __cdecl TESForm_QEndianSwapOnSave();
 // @fnv 0x00526730
+// src: XBOX_RETAIL_PDB 0x00526730
 // pdb: BGSLightingTemplate::Save | BGSLightingTemplate.obj | retail, vtable slot, high
 void LightingTemplateOperations::SaveForm()
 {
@@ -135,6 +140,7 @@ extern "C" void* __cdecl _memcpy(void* dst, const void* src, unsigned int size);
 
 // Copies InteriorData from a BGSLightingTemplate source and calls the base class copy routine.
 // @fnv 0x005269f0
+// src: XBOX_RETAIL_PDB 0x005269f0
 // pdb: BGSLightingTemplate::Copy | BGSLightingTemplate.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -153,6 +159,7 @@ void LightingTemplateOperations::CopyFrom(TESForm* apCopy)
 
 // If the form is not yet initialized, clears its data and marks it as initialized.
 // @fnv 0x005269c0
+// src: XBOX_DEBUG_PDB 0x005269c0
 // pdb: BGSLightingTemplate::InitItem | BGSLightingTemplate.obj | debug, object-file gap fill, medium
 void LightingTemplateOperations::ClearData()
 {
@@ -165,6 +172,7 @@ void LightingTemplateOperations::ClearData()
 extern "C" int __cdecl _memcmp(const void*, const void*, unsigned int);
 // Returns true when the cast fails, the InteriorData bytes differ, or TESForm::Compare returns true.
 // @fnv 0x00526a50
+// src: XBOX_RETAIL_PDB 0x00526a50
 // pdb: BGSLightingTemplate::Compare | BGSLightingTemplate.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp

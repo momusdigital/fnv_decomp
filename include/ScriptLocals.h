@@ -56,5 +56,5 @@ public:
     static void ProcessPendingTasks();
     FormFlagRecord* ScriptLocals_GetActionObject(ScriptLocals* locals, bool create);
     bool SetActionFlag(TESForm* apActionForm, unsigned int aiFlag);
-    void FUN_005a85c0();
+    void RunVoidRoutine();
 };

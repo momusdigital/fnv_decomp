@@ -5,10 +5,10 @@
 unsigned int gm_GetTickCount();
 void __cdecl operator delete(void*);
 template <> void BSSimpleList<const char*>::RemoveHead();
-class GlobalObject2_0096a2d0
+class BSSimpleList_VATS_COMMAND_GlobalObject2
 {
 };
-extern GlobalObject2_0096a2d0 g_011e0098;
+extern BSSimpleList_VATS_COMMAND_GlobalObject2 g_timedEntryList;
 class BarkPlaybackEntry
 {
   public:

@@ -6,7 +6,7 @@
 // Baseline from an unnamed contributor, 2026-10-28, packet score 58 (unverified).
 // The inherited volatile-global caller is replaced by an ordinary argument-forwarding caller.
 // No unverified non-aliasing qualifier is imposed on the result pointer.
-// Exe 0x00e62740 FUN_00e62740: retain this LocalM128 view; the CRT type changes the matched code.
+// Exe 0x00e62740 SamplingRecipSqrt: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct
@@ -35,7 +35,7 @@ extern "C"
     float _mm_cvtss_f32(LocalM128);
 }
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
-extern const LocalM128 DAT_010c44d0;
+extern const LocalM128 negateMask_010c44d0;
 struct Matrix;
 struct Scalar
 {
@@ -70,7 +70,7 @@ struct CvxDistVector4
     }
     void negative(const CvxDistVector4& n)
     {
-        v = _mm_xor_ps(n.v, DAT_010c44d0);
+        v = _mm_xor_ps(n.v, negateMask_010c44d0);
     }
     void inv(const Matrix& m, const CvxDistVector4& n);
     void point(const Matrix& m, const CvxDistVector4& b);
@@ -138,14 +138,14 @@ struct Result
 {
     CvxDistVector4 pointA, pointB, localB, plane;
 };
-static void Object_UpdateFields_00e625c0(const Matrix* matrix, Shape* shape, Shape* other, const CvxDistVector4* normal, Result* result);
+static void UpdatePlaneFromSupportAxis(const Matrix* matrix, Shape* shape, Shape* other, const CvxDistVector4* normal, Result* result);
 void ProjectShapes(const Matrix* matrix, Shape* shape, Shape* other, const CvxDistVector4* normal, Result* result);
 
 #include <string.h>
 
 #include <math.h>
 
-extern const float DAT_01017d00 = 0.001f;
+extern const float kFloat_0p001_01017d00 = 0.001f;
 
 extern "C" ::LocalM128(_mm_setzero_ps)();
 
@@ -159,14 +159,14 @@ extern "C" ::LocalM128(_mm_andnot_ps)(::LocalM128, ::LocalM128);
 
 extern "C" ::LocalM128(_mm_mul_ss)(::LocalM128, ::LocalM128);
 
-extern ::CvxDistVector4 DAT_01268370;
+extern ::CvxDistVector4 g_kIdentityTransformC8C;
 
-struct SamplingOutPair_e62740
+struct SamplingRecipSqrt_SamplingOutPair
 {
     ::CvxDistVector4 first, second;
 };
 
-static __forceinline ::LocalM128 SamplingRecipSqrt_e62740(::LocalM128 r, const ::CvxDistVector4& three, const ::CvxDistVector4& half,
+static __forceinline ::LocalM128 SamplingRecipSqrt_00e62740_5(::LocalM128 r, const ::CvxDistVector4& three, const ::CvxDistVector4& half,
                                                        const ::CvxDistVector4& zero)
 
 {
@@ -182,25 +182,25 @@ static __forceinline ::LocalM128 SamplingRecipSqrt_e62740(::LocalM128 r, const :
     return (_mm_andnot_ps)(cmp, q);
 }
 
-static __forceinline void SamplingSetMul_e62740(::CvxDistVector4& o, ::LocalM128 s, const ::CvxDistVector4& a)
+static __forceinline void SamplingRecipSqrt_00e62740(::CvxDistVector4& o, ::LocalM128 s, const ::CvxDistVector4& a)
 
 {
 
     o.v = (_mm_mul_ps)(s, a.v);
 }
 
-struct SamplingShuffles_e62740
+struct SamplingRecipSqrt_SamplingShuffles
 {
     ::CvxDistVector4 d, c;
 };
 
-static __forceinline void SamplingPrepare_e62740(SamplingShuffles_e62740& sh, ::LocalM128 q)
+static __forceinline void SamplingRecipSqrt_00e62740_3(SamplingRecipSqrt_SamplingShuffles& sh, ::LocalM128 q)
 {
     sh.d.v = (_mm_shuffle_ps)(q, q, 0xd2);
     sh.c.v = (_mm_shuffle_ps)(q, q, 0xc9);
 }
 
-static __forceinline void SamplingCross_e62740(::CvxDistVector4& o, const ::CvxDistVector4& a, const SamplingShuffles_e62740& sh)
+static __forceinline void SamplingRecipSqrt(::CvxDistVector4& o, const ::CvxDistVector4& a, const SamplingRecipSqrt_SamplingShuffles& sh)
 
 {
 
@@ -211,7 +211,7 @@ static __forceinline void SamplingCross_e62740(::CvxDistVector4& o, const ::CvxD
     o.v = (_mm_sub_ps)(m2, m1);
 }
 
-static __forceinline void SamplingSetMulS_e62740(::CvxDistVector4& o, ::LocalM128 s, const ::CvxDistVector4& a)
+static __forceinline void SamplingRecipSqrt_00e62740_4(::CvxDistVector4& o, ::LocalM128 s, const ::CvxDistVector4& a)
 
 {
 
@@ -219,7 +219,7 @@ static __forceinline void SamplingSetMulS_e62740(::CvxDistVector4& o, ::LocalM12
 }
 
 // src: GUESS 0x00e625c0 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00e625c0(const Matrix* matrix, Shape* shape, Shape* other, CvxDistVector4* normal,
+static __declspec(noinline) void UpdatePlaneFromSupportAxis(const Matrix* matrix, Shape* shape, Shape* other, CvxDistVector4* normal,
                                               Result* result)
 {
     Result* output = result;
@@ -245,8 +245,8 @@ static __declspec(noinline) void Object_UpdateFields_00e625c0(const Matrix* matr
 
 // @fnv 0x00e62740
 // src: GUESS 0x00e62740 (confidence: low)
-__declspec(noinline) void Object_CopyData_00e62740(Shape* shape, Shape* other, const Matrix* matrix, ::CvxDistVector4* outA, ::CvxDistVector4* outB,
-                                       SamplingOutPair_e62740* outPair)
+__declspec(noinline) void SamplingRecipSqrt_00e62740_2(Shape* shape, Shape* other, const Matrix* matrix, ::CvxDistVector4* outA, ::CvxDistVector4* outB,
+                                       SamplingRecipSqrt_SamplingOutPair* outPair)
 
 {
 
@@ -254,7 +254,7 @@ __declspec(noinline) void Object_CopyData_00e62740(Shape* shape, Shape* other, c
 
     result.plane.w = -3.402820018375656e+38f;
 
-    const ::CvxDistVector4* axisPtr = &DAT_01268370;
+    const ::CvxDistVector4* axisPtr = &g_kIdentityTransformC8C;
 
     int count = 3;
 
@@ -267,11 +267,11 @@ __declspec(noinline) void Object_CopyData_00e62740(Shape* shape, Shape* other, c
 
         axisPtr += 1;
 
-        axis.v = (_mm_xor_ps)(DAT_010c44d0, axis.v);
+        axis.v = (_mm_xor_ps)(negateMask_010c44d0, axis.v);
 
-        Object_UpdateFields_00e625c0(matrix, shape, other, &axis, &result);
+        UpdatePlaneFromSupportAxis(matrix, shape, other, &axis, &result);
 
-        Object_UpdateFields_00e625c0(matrix, shape, other, &axis, &result);
+        UpdatePlaneFromSupportAxis(matrix, shape, other, &axis, &result);
 
     } while (--count != 0);
 
@@ -334,38 +334,38 @@ __declspec(noinline) void Object_CopyData_00e62740(Shape* shape, Shape* other, c
 
         ::CvxDistVector4 perpN;
 
-        SamplingSetMulS_e62740(perpN, SamplingRecipSqrt_e62740(perp.dot(perp).v, cThree, cHalf, zeroB), perp);
+        SamplingRecipSqrt_00e62740_4(perpN, SamplingRecipSqrt_00e62740_5(perp.dot(perp).v, cThree, cHalf, zeroB), perp);
 
         ::LocalM128 ls1 = (_mm_load_ss)(&limit);
 
         ::LocalM128 ls2 = (_mm_load_ss)(&limit);
 
-        SamplingShuffles_e62740 sh;
-        SamplingPrepare_e62740(sh, perpN.v);
+        SamplingRecipSqrt_SamplingShuffles sh;
+        SamplingRecipSqrt_00e62740_3(sh, perpN.v);
 
         ::CvxDistVector4 scaledPerp;
 
-        SamplingSetMulS_e62740(scaledPerp, ls1, perpN);
+        SamplingRecipSqrt_00e62740_4(scaledPerp, ls1, perpN);
 
         ::CvxDistVector4 cross;
 
-        SamplingCross_e62740(cross, result.plane, sh);
+        SamplingRecipSqrt(cross, result.plane, sh);
 
         ::CvxDistVector4 crossScaled;
 
-        SamplingSetMulS_e62740(crossScaled, ls2, cross);
+        SamplingRecipSqrt_00e62740_4(crossScaled, ls2, cross);
 
         ::CvxDistVector4 sum;
 
         sum.v = (_mm_add_ps)(result.plane.v, scaledPerp.v);
 
-        ::LocalM128 is2 = SamplingRecipSqrt_e62740(sum.dot(sum).v, cThree, cHalf, zeroB);
+        ::LocalM128 is2 = SamplingRecipSqrt_00e62740_5(sum.dot(sum).v, cThree, cHalf, zeroB);
 
         ::LocalM128 splat2 = (_mm_shuffle_ps)(is2, is2, 0);
 
         ::CvxDistVector4 n1;
 
-        SamplingSetMul_e62740(n1, splat2, sum);
+        SamplingRecipSqrt_00e62740(n1, splat2, sum);
 
         ::CvxDistVector4 n2;
 
@@ -383,17 +383,17 @@ __declspec(noinline) void Object_CopyData_00e62740(Shape* shape, Shape* other, c
 
         n4.v = (_mm_mul_ps)(sub4, splat2);
 
-        Object_UpdateFields_00e625c0(matrix, shape, other, &n1, &result);
+        UpdatePlaneFromSupportAxis(matrix, shape, other, &n1, &result);
 
-        Object_UpdateFields_00e625c0(matrix, shape, other, &n2, &result);
+        UpdatePlaneFromSupportAxis(matrix, shape, other, &n2, &result);
 
-        Object_UpdateFields_00e625c0(matrix, shape, other, &n3, &result);
+        UpdatePlaneFromSupportAxis(matrix, shape, other, &n3, &result);
 
-        Object_UpdateFields_00e625c0(matrix, shape, other, &n4, &result);
+        UpdatePlaneFromSupportAxis(matrix, shape, other, &n4, &result);
 
         limit = (float)(limit * 0.5);
 
-    } while (limit > DAT_01017d00);
+    } while (limit > kFloat_0p001_01017d00);
 
     *outA = result.pointA;
 

@@ -15,6 +15,7 @@ BSFaceGenMorph::~BSFaceGenMorph()
 {}
 
 // @fnv 0x00660700
+// src: XBOX_RETAIL_PDB 0x00660700
 // pdb: BSFaceGenMorphDifferential::BSFaceGenMorphDifferential | BSFaceGenMorph.obj | retail, upstream name already matches, high
 // pdb params: aiVertsCount
 BSFaceGenMorphDifferential::BSFaceGenMorphDifferential(unsigned int aiVertsCount)
@@ -27,6 +28,7 @@ BSFaceGenMorphDifferential::BSFaceGenMorphDifferential(unsigned int aiVertsCount
 }
 
 // @fnv 0x00660820
+// src: XBOX_DEBUG_PDB 0x00660820
 // pdb: BSFaceGenMorphDifferential::~BSFaceGenMorphDifferential | BSFaceGenMorph.obj | debug, upstream name already matches, high
 BSFaceGenMorphDifferential::~BSFaceGenMorphDifferential()
 {
@@ -38,6 +40,7 @@ BSFaceGenMorphDifferential::~BSFaceGenMorphDifferential()
 }
 
 // @fnv 0x00660970
+// src: XBOX_RETAIL_PDB 0x00660970
 // pdb: BSFaceGenMorphStatistical::BSFaceGenMorphStatistical | BSFaceGenMorph.obj | retail, upstream name already matches, high
 // pdb params: aiVertsCount, aiFirstIndex
 BSFaceGenMorphStatistical::BSFaceGenMorphStatistical(unsigned int aiVertsCount, unsigned int aiFirstIndex)
@@ -51,6 +54,7 @@ BSFaceGenMorphStatistical::BSFaceGenMorphStatistical(unsigned int aiVertsCount, 
 }
 
 // @fnv 0x00660a50
+// src: XBOX_DEBUG_PDB 0x00660a50
 // pdb: BSFaceGenMorphStatistical::~BSFaceGenMorphStatistical | BSFaceGenMorph.obj | debug, upstream name already matches, high
 BSFaceGenMorphStatistical::~BSFaceGenMorphStatistical()
 {
@@ -72,6 +76,7 @@ void GeometryVertexBuffer::SetVertex(unsigned int index, const NiPoint3& vertex)
 
 // Applies a weighted morph differential to the geometry's vertex positions when geom is valid and weight is in (0,1].
 // @fnv 0x00660860
+// src: XBOX_RETAIL_PDB 0x00660860
 // pdb: BSFaceGenMorphDifferential::ApplyMorph | BSFaceGenMorph.obj | retail, vtable slot, high
 // pdb params: apGeom, apExtraData, afModifierValue
 // pdb locals: pdest, istride, vmodifier, pmorphmodeldata, iter, pskinInstance, ppartition, uipartitionCount, ppartitions, pskinPartition, ipartition, imorphIndex, iverts, pbufferdata, pggroup, uistreamCount, i, ivert, psrc, vvertexData, vfirstVert, val
@@ -88,12 +93,13 @@ void BSFaceGenMorphDifferential::ApplyDifferentialMorph(NiTriBasedGeom* apGeom, 
     for (unsigned int i = 0; i < ItemUpdateArray; ++i, localC.AddToA())
     {
         localC.CopyV3(localD);
-        localD.ComputeValue_0063c8a0(((NiPoint3*)data[0])[i] * afModifierValue);
+        localD.AddTo_0063c8a0(((NiPoint3*)data[0])[i] * afModifierValue);
         localC.SetPoint(localD);
     }
 }
 
 // @fnv 0x00660a90
+// src: XBOX_RETAIL_PDB 0x00660a90
 // pdb: BSFaceGenMorphStatistical::ApplyMorph | BSFaceGenMorph.obj | retail, vtable slot, high
 // pdb params: apGeom, apExtraData, afModifierValue
 // pdb locals: pskinInstance, istride, vModifier, pmorphmodeldata, pverts, pmorphedVertsSrc, iter, pmorphedVertsDest, pskinPartition, ivertCount, uipartitionCount, ppartitions, vertexMap, itotalVerts, ipartition, pbufferdata, ppartition, ivert, pggroup, uistreamCount, i, result, imemIndex, iwhichvert ...
@@ -112,13 +118,14 @@ void BSFaceGenMorphStatistical::ApplyDifferentialMorph(NiTriBasedGeom* apGeom, B
     {
         ItemUpdateArray = ((unsigned long*)data[0])[i];
         localC.NiGeometryDataIteratorNiPoint3_Get(ItemUpdateArray, localD);
-        localD.ComputeValue_0063c8a0((pData[this->iFirstIndex + i] - pData[ItemUpdateArray]) * afModifierValue);
+        localD.AddTo_0063c8a0((pData[this->iFirstIndex + i] - pData[ItemUpdateArray]) * afModifierValue);
         localC.SetVertex(ItemUpdateArray, localD);
     }
 }
 
 // Returns the smaller of a 16-bit value and a 32-bit value, comparing them as unsigned integers.
 // @fnv 0x00660940
+// src: XBOX_DEBUG_PDB 0x00660940
 // pdb: GPU_CONVERT_CPU_TO_CPU_CACHED_READONLY_ADDRESS | BSFaceGenMorph.obj | debug, object-file gap fill, medium
 // pdb params: CpuAddress
 unsigned int __cdecl MinUnsigned(unsigned short ausValue, unsigned int auValue)
@@ -139,7 +146,7 @@ struct B65EB90Entry
     B65EB90Entry& operator=(const B65EB90Entry& kRight);
 };
 
-class FUN_0065eb90
+class CopyAssignMorphRecord_Class_0065eb90
 {
   public:
     float m_fValue;
@@ -148,12 +155,13 @@ class FUN_0065eb90
     int unk0C;
     B65EB90Entry m_akEntries[3];
 
-    FUN_0065eb90& operator=(const FUN_0065eb90& kRight);
+    CopyAssignMorphRecord_Class_0065eb90& operator=(const CopyAssignMorphRecord_Class_0065eb90& kRight);
 };
 
 // Copies m_fValue, unk04, unk08, unk0C and the three m_akEntries from kRight into this object and returns *this.
 // @fnv 0x0065eb90
-FUN_0065eb90& FUN_0065eb90::operator=(const FUN_0065eb90& kRight)
+// src: GUESS 0x0065eb90 (confidence: medium)
+CopyAssignMorphRecord_Class_0065eb90& CopyAssignMorphRecord_Class_0065eb90::operator=(const CopyAssignMorphRecord_Class_0065eb90& kRight)
 {
     m_fValue = kRight.m_fValue;
     unk04 = kRight.unk04;

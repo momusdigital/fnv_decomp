@@ -1,6 +1,6 @@
 
 // src/staging/blk_00660000_od_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x0066e100: the skeleton of src/staging/blk_00660000_od.cpp
-// with declarations corrected to what the original code does (unit: struct G2 : public List_009e03e0 { void AddHead(Detectio -> struct G2 : public List_009e03e0 { void AddHead(Detectio). Move the function to its real unit once
+// with declarations corrected to what the original code does (unit: struct G2 : public DetailedActorPathHandler_List { void AddHead(Detectio -> struct G2 : public DetailedActorPathHandler_List { void AddHead(Detectio). Move the function to its real unit once
 // that unit declares it this way.
 
 // src/staging/blk_00660000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
@@ -21,41 +21,41 @@
 #include "../../include/NiPoint3.h"
 #include "../../include/bhkCharacterController.h"
 void __cdecl CopyConstructEntry(int a, int b);
-struct FUN_006601f0_Class
+struct ForwardCopyConstructEntry_Class
 {
     void __thiscall CopyConstructEntry_Thunk(int a, int b);
 };
-extern "C" void __cdecl Object_DispatchIteratorRange_00660340(void*, void*, void*, void*);
-void __cdecl Runtime_ForwardCall_00660210(void* a1, void* a2, void* a3, void* a4);
-extern "C" void __cdecl Object_DispatchIteratorRange_006603a0(void* a, void* b, void* c, void* d);
-void __cdecl Runtime_ForwardCall_00660230(void* a, void* b, void* c, void* d);
+extern "C" void __cdecl UninitializedCopyVectorElements(void*, void*, void*, void*);
+void __cdecl ForwardIteratorRangeCopy(void* a1, void* a2, void* a3, void* a4);
+extern "C" void __cdecl CopyConstructRange_006603a0(void* a, void* b, void* c, void* d);
+void __cdecl ForwardIteratorRangeMove(void* a, void* b, void* c, void* d);
 extern "C" int __cdecl ConstructInPlace(int, int);
-struct FUN_00660300_Class
+struct ForwardConstructInPlace_Class
 {
     int __thiscall ConstructInPlace_Thunk(int a, int b);
 };
 extern "C" void __cdecl CopyConstructElement(int, int);
-struct FUN_00660320_Class
+struct ForwardCopyConstructElement_Class
 {
     void __thiscall CopyConstructElement_Thunk(int a, int b);
 };
-extern const char* const g_011d5ba8_arg1;
-struct FUN_00661d30_cls
+extern const char* const BSFaceGenMorphDataHair_ms_RTTI_base;
+struct GetArg1Ptr_Class
 {
     const char* const* GetArg1Ptr();
 };
 extern "C" void* __cdecl NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectTREE_NiPointer_BSTreeModel_NiTMapBase(void*);
-extern int DAT_01066434;
-struct FUN_00665c50
+extern int _NiTPointerMap_PAVTESObjectTREE_vtable;
+struct NiTPointerMap_TESObjectTREE_NiPointer_BSTreeModel
 {
     void* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectTREE_NiPointer_BSTreeModel_NiTMapBase(int a);
     void* __thiscall Set(int a);
 };
-struct FUN_00665f10_class
+struct Identity_Class
 {
     int __thiscall Identity(int a);
 };
-extern Setting originalRuntimeFloatSetting1297;
+extern Setting fTreeSizeConversion;
 float BSTreeManager_GetSizeConversion();
 extern "C" void* __cdecl BSTreeManager_GetInstance(int);
 struct Flt
@@ -63,43 +63,43 @@ struct Flt
     operator unsigned int();
 };
 unsigned int __cdecl GetFltValueAtOffset16();
-struct FUN_0066dd80_Class
+struct IsFlag8Set_Class
 {
     bool IsFlag8Set() const;
 };
 bool ActionPoints_IsThrownAttackAction(int type);
-extern int DAT_01068884;
-struct FUN_0067ad20_Class
+extern int TESPackageData_vtable;
+struct InitializePackageDataBase_Class
 {
     int* vtbl;
-    FUN_0067ad20_Class();
+    InitializePackageDataBase_Class();
 };
-extern int DAT_01068884;
-struct FUN_0067ad70_Class
+extern int TESPackageData_vtable;
+struct DestroyTESPackageData_Class_0067ad70
 {
-    void SetVtableAndProcessState_0067ad70();
+    void DestroyTESPackageData();
 };
-extern int DAT_01068aa4;
+extern int ActorPackageData_vtable;
 ActorPackageData::ActorPackageData()
 {}
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" int DAT_01068aa4;
+extern "C++" int ActorPackageData_vtable;
 #else
-extern "C" int DAT_01068aa4;
+extern "C" int ActorPackageData_vtable;
 #endif
-struct FUN_0067d970_Class
+struct SetM_Class
 {
     int m;
     void __thiscall SetM();
 };
-struct FUN_0067f4b0_class
+struct PackageLocation_SetLocObjectType_Class
 {
     unsigned char b;
     int a;
     int c;
     void PackageLocation_SetLocObjectType(int d);
 };
-struct FUN_00666020
+struct Init_Class
 {
     void* vtbl;
     int a;
@@ -115,27 +115,27 @@ struct S6
     short c;
 };
 S6* __cdecl CopyTripleShorts(S6* a1, S6* a2, S6* a3);
-struct FUN_00661d40_shell
+struct BSFaceGenMorphData
 {
     void __thiscall SetVTableAndDestroy();
-    void* __thiscall FUN_00661d60(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
-extern const char* DAT_0119b49c[];
+extern const char* g_apsCustomMorphText[];
 const char* BSFaceGenManager_GetCustomMorphText(int i);
 struct StatisticalArray
 {
     int _pad[3];
     int m_base;
-    unsigned int __thiscall EvaluateValue_0065cc30();
-    int __thiscall GetElementChecked_00662890(unsigned int);
+    unsigned int __thiscall GetCountOf56ByteElements();
+    int __thiscall GetElementChecked(unsigned int);
 };
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 void __cdecl Deallocate(void* p);
-struct FUN_00665c80_Class
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectTREE_NiPointer_BSTreeModel
 {
-    void __thiscall FUN_00665fc0();
-    void* __thiscall FUN_00665c80(unsigned int flags);
+    void __thiscall DestroyMap_Class();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 struct Inner0080
 {
@@ -150,7 +150,7 @@ struct Inner0080
     virtual void f8();
     virtual int Func(int a, int b);
 };
-struct FUN_00665f20_Holder
+struct AdvanceWithInnerResult_Holder
 {
     Inner0080* p;
     void __thiscall AdvanceState(int a);
@@ -159,7 +159,7 @@ struct FUN_00665f20_Holder
 void* __cdecl _NiMalloc(unsigned int);
 void* __cdecl memset(void* dest, int value, unsigned int count);
 extern int $SG6086;
-struct FUN_00665f50_Class
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectTREE_NiPointer_BSTreeModel_NiTMapBase_Class
 {
     int* vtbl;
     int count;
@@ -167,28 +167,28 @@ struct FUN_00665f50_Class
     int zero;
     void* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_TESObjectTREE_NiPointer_BSTreeModel_NiTMapBase(int a);
 };
-struct FUN_006661b0_Class
+struct InterfacedClass
 {
-    void __thiscall FUN_006661e0();
-    void* __thiscall FUN_006661b0(unsigned int flags);
+    void __thiscall DestroyRefrTreeNodeMap_Class();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl _Deallocate(void*);
-struct FUN_00666270_Holder
+struct InitAndMaybeDeallocate_Holder
 {
     void* __thiscall InitAndMaybeDeallocate(unsigned int);
 };
-void __cdecl ReleaseEntries_006665c0();
+void __cdecl ReleaseEntries();
 void __cdecl Deallocate(void*);
-struct FUN_00666570_Class
+struct DeleteEntryContainer_Class
 {
-    void __thiscall ReleaseEntries_006665c0();
-    void* __thiscall FUN_00666570(unsigned int flags);
+    void __thiscall ReleaseEntries();
+    void* __thiscall DeleteEntryContainer(unsigned int flags);
 };
 struct T_
 {
     void SetValue(void*);
 };
-struct FUN_0066c9c0_Class
+struct hkContactPoint
 {
     T_ a;
     T_ b;
@@ -199,9 +199,9 @@ struct Date
 {
     ~Date();
 };
-struct FUN_0066da50 : Date
+struct DestroyHavokVector4Array_Class : Date
 {
-    ~FUN_0066da50();
+    ~DestroyHavokVector4Array_Class();
     void hkArray_hkVector4_hkContainerHeapAllocator_clearAndDeallocate();
 };
 struct H_A100
@@ -212,7 +212,7 @@ struct H_6db70
 {
     void hkMemoryAllocator_bufFree_hkpRootCdBodyPair(void* a, void* b);
 };
-struct FUN_0066dae0_Class
+struct hkArrayBase_hkVector4_clearAndDeallocate_Class
 {
     void* p;
     unsigned int pad;
@@ -220,7 +220,7 @@ struct FUN_0066dae0_Class
     void __thiscall DestroyRange();
     void __thiscall hkArrayBase_hkVector4_clearAndDeallocate(void* a);
 };
-struct FUN_0066db70_Class
+struct hkMemoryAllocator_bufFree_hkpRootCdBodyPair_Class
 {
     virtual void v0()
     {}
@@ -235,49 +235,49 @@ struct FUN_0066db70_Class
     void __thiscall hkMemoryAllocator_bufFree_hkpRootCdBodyPair(int a, int b);
 };
 void __cdecl Deallocate(void* p);
-struct FUN_0066df40_Class
+struct ClearEffectsAndRegisterOwner_Class
 {
     void __thiscall ClearEffectsAndRegisterOwner();
-    void* __thiscall FUN_0066e300(unsigned int flags);
+    void* __thiscall DeleteActorCause(unsigned int flags);
 };
-struct FUN_00671a70_Class
+struct SandboxSetLocationIsLinkedRef_Class
 {
     unsigned short flags;
     void SandboxSetLocationIsLinkedRef(bool set);
 };
-struct FUN_00671ad0_Class
+struct SandboxSetAllowEating_Class
 {
     void __thiscall SandboxSetAllowEating(bool a);
 };
-struct FUN_00671b30_Class
+struct SandboxSetAllowSleeping_Class
 {
     unsigned short m_0024;
     void SandboxSetAllowSleeping(bool a);
 };
-struct FUN_00671b90_Class
+struct SandboxSetAllowConversation_Class
 {
     void __thiscall SandboxSetAllowConversation(bool b);
 };
-struct FUN_00671bf0_Class
+struct SandboxSetAllowIdleMarkers_Class
 {
     void __thiscall SandboxSetAllowIdleMarkers(bool a);
 };
-struct FUN_00671c50_Class
+struct SandboxSetAllowFurniture_Class
 {
     void __thiscall SandboxSetAllowFurniture(bool bSet);
 };
-struct FUN_00671cb0_Class
+struct SetFlag20_Class
 {
     void __thiscall SetFlag20(bool b);
 };
-struct FUN_0067ac70_Class
+struct SetFlag100_Class
 {
     unsigned short wFlags;  // +0x22
     void __thiscall SetFlag100(bool bSet);
 };
-struct FUN_0067ad70_cls
+struct DestroyTESPackageData_Class
 {
-    virtual ~FUN_0067ad70_cls();
+    virtual ~DestroyTESPackageData_Class();
     void* __thiscall DestroyAndFree(unsigned int);
 };
 void __cdecl _Deallocate(void*);
@@ -291,31 +291,31 @@ struct Holder
     FUNObj* q;
     void __thiscall SaveToBuffer(void*);
 };
-extern int DAT_010689e4;
-struct FUN_0067c3f0_Class : public FUN_0067ad20_Class
+extern int TESPatrolPackageData_vtable;
+struct ConstructTESPatrolPackageData_Class : public InitializePackageDataBase_Class
 {
     unsigned char b;
     unsigned char c;
-    FUN_0067c3f0_Class();
+    ConstructTESPatrolPackageData_Class();
 };
 template <int N> struct EndianSizeTag
 {
 };
 void __cdecl BSEndian(unsigned char* p, EndianSizeTag<1>);
 void __cdecl BSEndian(unsigned char* p, EndianSizeTag<2>);
-struct FUN_0067eff0_Class
+struct PACK_LOC_FILE
 {
     void __thiscall PACK_LOC_FILE_Endian();
 };
-struct FUN_0067b170
+struct TESDialoguePackageData_View
 {
     int pad[4];
     unsigned char flag;
     int pad2[3];
-    FUN_0067b170();
+    TESDialoguePackageData_View();
 };
 void __cdecl BSEndian(unsigned char* p, EndianSizeTag<1>);
-struct FUN_0067b100_Class
+struct PACK_DIALOGUE_DATA
 {
     unsigned char b0;
     unsigned char b4;
@@ -323,24 +323,24 @@ struct FUN_0067b100_Class
     unsigned char b14;
     void __thiscall PACK_DIALOGUE_DATA_Endian();
 };
-extern int DAT_01066e2c;
-extern int DAT_01268324;
-struct FUN_0066d6a0 : bhkConvexShape
+extern int bhkCapsuleShape_vtable;
+extern int ms_uiInstances;
+struct bhkCapsuleShape : bhkConvexShape
 {
     int* vtbl;
-    FUN_0066d6a0(int a);
+    bhkCapsuleShape(int a);
 };
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
     int* Int();
 };
 struct Pair8
 {
-    GlobalObject_0045cfe0* a;
-    GlobalObject_0045cfe0* b;
+    ConstructIntSetting_GlobalObject* a;
+    ConstructIntSetting_GlobalObject* b;
 };
 int FindPairValue(int a, Pair8* b, int c);
-struct FUN_00672c40_Class
+struct TESPackage_View
 {
     int GetPackType();
     void SetDialogueFOV(float afFov);
@@ -353,31 +353,31 @@ BSSimpleList<int>* BSSimpleList_GetNext_Thunk(BSSimpleList<int>* a)
     return a->GetNext();
 }
 void* __cdecl operator new(unsigned int);
-struct FUN_0044d000
+struct ConstructWithFourValues_Class
 {
     int pad[9];
-    FUN_0044d000(int a, int b, int c, int d);
+    ConstructWithFourValues_Class(int a, int b, int c, int d);
 };
-struct FUN_00665e30_Class
+struct LockFreeMap_TESObjectREFR_BSTreeNode_AllocateInterface_Class
 {
     int pad;
     int* data;
-    FUN_0044d000* __thiscall LockFreeMap_TESObjectREFR_BSTreeNode_AllocateInterface(int index);
+    ConstructWithFourValues_Class* __thiscall LockFreeMap_TESObjectREFR_BSTreeNode_AllocateInterface(int index);
 };
 void* __cdecl operator new(unsigned int);
 struct DetectionViewData;
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
     void* padding[2];
 
     void RemoveAll();
 };
-struct G2 : public List_009e03e0
+struct G2 : public DetailedActorPathHandler_List
 {
     void AddHead(DetectionViewData** value);
     bool IsEmpty();
-    struct DetectionGroup*& FUN_006815c0();
-    G2* FUN_00726070();
+    struct DetectionGroup*& GetItem_Class_006815c0();
+    G2* BSstrcat_00726070();
 };
 struct DetectionViewData
 {
@@ -393,18 +393,18 @@ struct DetectionViewData
 };
 void* __cdecl operator new(unsigned int);
 void __cdecl ReportAssertionViolation(char const*, int);
-struct FUN_0067caa0
+struct TESUseWeaponPackageData_View
 {
     int m_auiShapeKeys[9];
 
-    FUN_0067caa0();
+    TESUseWeaponPackageData_View();
 };
-struct FUN_00672d10_Class
+struct GetOrCreateUseWeaponPackageData_Class
 {
     unsigned char m_auiShapeKeys[0x28];
-    FUN_0067caa0* m_pObject;
+    TESUseWeaponPackageData_View* m_pObject;
 
-    FUN_0067caa0* __thiscall GetOrCreateUseWeaponPackageData();
+    TESUseWeaponPackageData_View* __thiscall GetOrCreateUseWeaponPackageData();
 };
 struct C0130Iterator
 {
@@ -437,7 +437,7 @@ C0190ScalarPtrTag __cdecl C0190PtrCat(C0190Iterator& first, C0190Iterator& dest)
 char* __cdecl C0190CheckedBase(C0190Iterator& iter);
 char* __cdecl C0190CopyOpt(char* first, char* last, C0190Iterator dest, C0190ScalarPtrTag ptrCat,
                            C0190RangeCheckedTag checked);
-char* __cdecl Runtime_EvaluateValue_00660190(C0190Iterator first, C0190Iterator last, C0190Iterator dest);
+char* __cdecl CopyCheckedIteratorRange(C0190Iterator first, C0190Iterator last, C0190Iterator dest);
 void __cdecl BSSimpleList_GetNext_Thunk(void* a1, unsigned char flag);
 void __cdecl CallWithUninitializedFlag(void* a1);
 void* operator new(unsigned int uiSize, void* pvWhere);
@@ -456,8 +456,8 @@ struct SpawnedFlagBox
     bool v;
 };
 // @fnv 0x006603a0
-// src: GUESS 0x006603a0 (confidence: low)
-extern "C" void __cdecl Object_DispatchIteratorRange_006603a0(void* a, void* b, void* c, void* d)
+// src: GUESS 0x006603a0 (confidence: medium)
+extern "C" void __cdecl CopyConstructRange_006603a0(void* a, void* b, void* c, void* d)
 {
     SpawnedFlagBox flagA3 = {};
     bool flagB;
@@ -497,35 +497,35 @@ struct C60490Element
     C60490Element(const C60490Element& kOther);
 };
 void __cdecl CopyConstructElement(C60490Element* pkPtr, const C60490Element& kVal);
-struct FUN_006665c0_Item
+struct ReleaseEntries_Item
 {
     int unk00;
     int unk04;
     int Dispose(int flags);
 };
-struct FUN_006665c0_Entry
+struct ReleaseEntries_Entry
 {
     int unk00;
-    FUN_006665c0_Item* m_item;
+    ReleaseEntries_Item* m_item;
 };
-void __cdecl FormHeapFreeAndLog_00401030(void* p);
+void __cdecl TESFile_FreeDecompressedBuffer(void* p);
 void __cdecl _TlsFree(void* p);
-struct FUN_006665c0_cls
+struct ImageSpaceManager
 {
     int unk00;
     void* m_04;
-    FUN_006665c0_Entry* m_08;
+    ReleaseEntries_Entry* m_08;
 
     unsigned int GetCount();
-    void ReleaseEntries_006665c0();
+    void ReleaseEntries();
 };
 extern const double g_dblConst;
 extern int g_timerA;
 extern int g_timerB;
 extern unsigned char g_counter;
-float* __fastcall Setting_Float_00403e20(void* obj);
+float* __fastcall Float_00403e20(void* obj);
 int* __fastcall Setting_Int(void* obj);
-struct FUN_0066ca50_cls
+struct BSTreeNode
 {
     int unk00;
     int unk01;
@@ -598,19 +598,19 @@ struct SpawnedObject
     bool IsReady() const;
     float GetValue();
 };
-extern int DAT_011ca278;
-extern int DAT_011dea3c;
+extern int g_uiConditionFunctionState_011ca278;
+extern int g_thePlayer_011dea3c_2;
 int __cdecl ActionPoints_GetAttackAction(int a);
 float __cdecl ActionPoints_GetCost(int a);
-void __cdecl FUN_005e58f0(int a, int b, int c, float* d);
+void __cdecl HandleEntryPoint(int a, int b, int c, float* d);
 float __cdecl ActionPoints_GetWeaponAttackActionPoints(SpawnedObject* obj);
-extern "C" int __cdecl FUN_004019a0(void*);
-struct S_0066e2b0_Class : public FUN_0066df40_Class
+extern "C" int __cdecl WaitForSingleObjectEx(void*);
+struct ActorCause : public ClearEffectsAndRegisterOwner_Class
 {
     void __thiscall ActorCause_DecRefCount();
 };
 struct G2;
-extern G2 g_011d6124;
+extern G2 g_kB66E810List;
 DetectionViewData* __cdecl ActorCause_GetActorCauseByID(int aiActorCauseID);
 struct SaveItemCls
 {
@@ -618,8 +618,8 @@ struct SaveItemCls
 };
 struct SaveNodeCls
 {
-    SaveItemCls** __thiscall FUN_006815c0();
-    SaveNodeCls* __thiscall FUN_00726070();
+    SaveItemCls** __thiscall GetItem_Class_006815c0();
+    SaveNodeCls* __thiscall BSstrcat_00726070();
 };
 struct DetClassCls
 {
@@ -629,14 +629,14 @@ struct DetClassCls
     unsigned int m_14;
     void __thiscall WriteToSaveBuffer(BGSSaveFormBuffer* buffer);
 };
-extern double DAT_01012060;
-extern double DAT_01017a40;
+extern double _gModifierZero_01012060;
+extern double g_d100_01017a40;
 class StatsGetterCls
 {
   public:
     int* GetValuePtr();
 };
-extern StatsGetterCls DAT_011d6458;
+extern StatsGetterCls iXPDeathRewardHealthThreshold;
 bool __cdecl IsScaledValueAboveThreshold(float a, float b);
 void __cdecl BSEndian_00407a90(void* p, bool flag);
 void __cdecl BSEndian_00401080(void* p, bool flag);
@@ -644,7 +644,7 @@ struct SpawnedFlag
 {
     bool m_bValue;
 };
-struct FUN_0067ca10_cls
+struct PACK_USE_WEAPON_DATA_PKW2
 {
     void PACK_USE_WEAPON_DATA_PKW2_Endian();
 };
@@ -659,10 +659,10 @@ class F5FC0MapBase
     void** m_ppkHashTable;
     unsigned int m_uiCount;
 };
-class FUN_00665fc0 : public F5FC0MapBase
+class DestroyMap_Class : public F5FC0MapBase
 {
   public:
-    virtual ~FUN_00665fc0();
+    virtual ~DestroyMap_Class();
 };
 // Forward the position for the given key (obtained through a stateless helper) to the erase routine.
 class D9B0Container;
@@ -696,7 +696,7 @@ struct ComparisonEntry
     int PackageLocation_GetLocType();
     int GetSecondByte();
     signed char Main_GameReset();
-    signed char FUN_0086a460();
+    signed char GetGameHour_0086a460();
 };
 struct ComparisonOwner
 {
@@ -712,12 +712,12 @@ struct E640Cls : DetClassCls
 {
     void __thiscall ActorCause_InitLoadGame(BGSSaveFormBuffer* apLoadGameBuffer);
 };
-struct S_00660510_Context
+struct S__Context_Context
 {
     void __thiscall ConstructInPlace_Thunk(int dest, int src);
-    void __thiscall ForwardCall_0065ea40(int element);
+    void __thiscall AllocatorDestroy28Byte(int element);
 };
-int __cdecl Runtime_ProcessEntries_00660510(int first, int last, int dest, S_00660510_Context* context);
+int __cdecl S__Context(int first, int last, int dest, S__Context_Context* context);
 struct Elem6605
 {
     char m_data[0x58];
@@ -725,7 +725,7 @@ struct Elem6605
 struct Alloc6605
 {
     void CopyConstructElement_Thunk(Elem6605* pDest, const Elem6605& kSrc);
-    void ForwardCall_0065ea60(Elem6605* pElem);
+    void AllocatorDestroy88Byte(Elem6605* pElem);
 };
 struct NonscalarTag6605
 {
@@ -747,7 +747,7 @@ Elem6605* __cdecl CopyConstructRange(Elem6605* _First, Elem6605* _Last, Elem6605
     catch (...)
     {
         for (; _Next != _Dest; ++_Next)
-            _Al.ForwardCall_0065ea60(_Next);
+            _Al.AllocatorDestroy88Byte(_Next);
         throw;
     }
     return _Dest;
@@ -755,14 +755,14 @@ Elem6605* __cdecl CopyConstructRange(Elem6605* _First, Elem6605* _Last, Elem6605
 }
 
 float __cdecl ActionPoints_GetCost(int value);
-float* __fastcall Setting_Float_00403e20(void* object);
-extern unsigned char DAT_011d5f88;
+float* __fastcall Float_00403e20(void* object);
+extern unsigned char fActionPointsRunAndGunMult;
 float __cdecl GetRequiredAPForAction(int value, bool unscaled);
-extern NiPoint3 DAT_011f426c;
+extern NiPoint3 ZERO_011f426c;
 struct SaveNodeExtended : SaveNodeCls
 {
-    bool FUN_008256d0();
-    void FUN_0063f7b0();
+    bool IsEmpty_Class_008256d0();
+    void RemoveHead();
     ~SaveNodeExtended();
 };
 struct DetClassExtended : DetClassCls
@@ -778,8 +778,8 @@ struct DetectionEntryList
 {
     DetectionEntry* item;
     DetectionEntryList* next;
-    DetectionEntry*& FUN_006815c0();
-    DetectionEntryList* FUN_00726070();
+    DetectionEntry*& GetItem_Class_006815c0();
+    DetectionEntryList* BSstrcat_00726070();
     void RemoveMatchingItem(DetectionEntry* const& entry);
 };
 struct DetectionGroup
@@ -788,34 +788,34 @@ struct DetectionGroup
     DetectionEntryList* entries;
     bool ActorCause_IsValid();
     unsigned int Modelloader_GetReferencedThis();
-    DetectionEntryList* FUN_00726070();
+    DetectionEntryList* BSstrcat_00726070();
     void ClearAndReset();
 };
 // @fnv 0x0066e100
-// src: COMMUNITY 0x0066e100
+// src: XBOX_RETAIL_PDB 0x0066e100
 // pdb: ActorCause::ClearActor | ActorCause.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: plist, pcause, bfound, pdetection, pstate
 void __cdecl ActorCause_ClearActor(unsigned int apActor)
 {
-    G2* node = &g_011d6124;
+    G2* node = &g_kB66E810List;
     while (node && !node->IsEmpty())
     {
-        DetectionGroup* group = node->FUN_006815c0();
-        node = node->FUN_00726070();
+        DetectionGroup* group = node->GetItem_Class_006815c0();
+        node = node->BSstrcat_00726070();
         if (group && group->ActorCause_IsValid())
         {
             if (group->Modelloader_GetReferencedThis() == apActor)
                 group->ClearAndReset();
-            DetectionEntryList* child = group->FUN_00726070();
+            DetectionEntryList* child = group->BSstrcat_00726070();
             bool removed = false;
-            while (!removed && child && child->FUN_006815c0())
+            while (!removed && child && child->GetItem_Class_006815c0())
             {
-                DetectionEntry* entry = child->FUN_006815c0();
-                child = child->FUN_00726070();
+                DetectionEntry* entry = child->GetItem_Class_006815c0();
+                child = child->BSstrcat_00726070();
                 if (entry->key == apActor)
                 {
-                    group->FUN_00726070()->RemoveMatchingItem(entry);
+                    group->BSstrcat_00726070()->RemoveMatchingItem(entry);
                     delete entry;
                     removed = true;
                 }

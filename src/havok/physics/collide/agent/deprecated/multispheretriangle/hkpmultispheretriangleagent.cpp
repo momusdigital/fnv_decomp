@@ -1,4 +1,4 @@
-extern "C" void* const DAT_010ce81c[];
+extern "C" void* const hkpSymmetricAgentFlipBodyCollector_vtable[];
 
 #define FNV64_HKVECTOR4_OWN_ADD4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 #define FNV64_HKVECTOR4_OWN_ADDMUL4_consthkVector4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
@@ -12,7 +12,7 @@ extern "C" void* const DAT_010ce81c[];
 // src/havok/physics/collide/agent/deprecated/multispheretriangle/hkpmultispheretriangleagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/deprecated/multispheretriangle/hkpmultispheretriangleagent.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe FUN_00d37ed0/FUN_00d38130: CRT byte-array storage adds /GS cookies; preserve the float-only LocalM128 view.
+// Exe getPenetrations/staticGetPenetrations: CRT byte-array storage adds /GS cookies; preserve the float-only LocalM128 view.
 // VC9 requires the __m128 compatibility typedef for the native intrinsic ABI (a renamed tag causes C2719).
 #define _INCLUDED_MM2
 typedef union __declspec(intrin_type) __declspec(align(16))
@@ -28,26 +28,26 @@ typedef union __declspec(intrin_type) __declspec(align(16))
 #include "../../../../../../../include/hkpContactMgr.h"
 #include "../../../../../../../include/hkpTriangleShape.h"
 
-struct S_00d37e60_Allocator
+struct hkpMultiSphereTriangleAgent_Allocator
 {
     virtual void v0();
     virtual void* AllocateMemoryBlock(int nbytes);
 };
 
-struct S_00d37e60_Router
+struct hkpMultiSphereTriangleAgent_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d37e60_Allocator* m_pStreamAllocator;
-    S_00d37e60_Allocator& heap()
+    hkpMultiSphereTriangleAgent_Allocator* m_pStreamAllocator;
+    hkpMultiSphereTriangleAgent_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-S_00d37e60_Router* hkMemoryRouter_getInstance();
+hkpMultiSphereTriangleAgent_Router* hkMemoryRouter_getInstance();
 
 void hkpCollideTriangleUtil_setupClosestPointTriangleCache(const void* verts, hkpMultiSphereTriangleAgent::TriangleNormal* out) throw();
 
@@ -100,7 +100,7 @@ void __cdecl hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_staticGetPe
     D38AC0Data data;
     data.unk08 = collector;
     data.unk04 = 0;
-    data.unk00 = (int)DAT_010ce81c;
+    data.unk00 = (int)hkpSymmetricAgentFlipBodyCollector_vtable;
     hkpMultiSphereTriangleAgent_staticGetPenetrations(bodyB, bodyA, input, &data);
 }
 
@@ -110,16 +110,16 @@ struct CpuCallData
     float bound;
     unsigned int value;
 };
-extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern unsigned char hkpSymmetricAgentFlipCollector_vtable;
 struct CpuObject
 {
-    void FUN_00d38390(void*, void*, unsigned int, CpuCallData*);
+    void getClosestPoints(void*, void*, unsigned int, CpuCallData*);
     void hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_getClosestPoints(void*, void*, unsigned int, unsigned int);
 };
-// Builds a CpuCallData from fourth, DAT_0104da48 and DAT_010ce7fc, then forwards second, first and third to FUN_00d38390.
+// Builds a CpuCallData from fourth, g_D2E9B0MaxDistance_0104da48 and hkpSymmetricAgentFlipCollector_vtable, then forwards second, first and third to getClosestPoints.
 // @fnv 0x00d38e90
-// src: XBOX_PDB 0x00d38e90
+// src: XBOX_RETAIL_PDB 0x00d38e90
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::getClosestPoints | hkpMultiSphereTriangleAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: flip
@@ -127,13 +127,14 @@ void CpuObject::hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_getClose
 {
     CpuCallData data;
     data.value = collector;
-    data.bound = DAT_0104da48;
-    data.descriptor = &DAT_010ce7fc;
-    FUN_00d38390(bodyB, bodyA, input, &data);
+    data.bound = g_D2E9B0MaxDistance_0104da48;
+    data.descriptor = &hkpSymmetricAgentFlipCollector_vtable;
+    getClosestPoints(bodyB, bodyA, input, &data);
 }
 
 // Removes each stored contact point, then destroys the agent.
 // @fnv 0x00d37e10
+// src: XBOX_RETAIL_PDB 0x00d37e10
 // pdb: hkpMultiSphereTriangleAgent::cleanup | hkpMultiSphereTriangleAgent.obj | retail, vtable slot, high
 // pdb params: constraintOwner
 void hkpMultiSphereTriangleAgent::vf07(int constraintOwner)
@@ -164,17 +165,17 @@ struct CallbackState
     unsigned context;
 };
 
-extern const unsigned vtable_010ce81c[];
+extern const unsigned vtable_hkpSymmetricAgentFlipBodyCollector_vtable[];
 
 struct Operation
 {
-    void getPenetrations_00d37ed0(unsigned second, unsigned first, unsigned third, CallbackState* callback);
+    void getPenetrations(unsigned second, unsigned first, unsigned third, CallbackState* callback);
     void hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_getPenetrations(unsigned bodyA, unsigned bodyB, unsigned input, unsigned collector);
 };
 
-// Initialises a CallbackState with the given context and vtable, then calls FUN_00d37ed0 with the reordered arguments and the callback.
+// Initialises a CallbackState with the given context and vtable, then calls getPenetrations with the reordered arguments and the callback.
 // @fnv 0x00d38a80
-// src: XBOX_PDB 0x00d38a80
+// src: XBOX_RETAIL_PDB 0x00d38a80
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::getPenetrations | hkpMultiSphereTriangleAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: flip
@@ -183,14 +184,14 @@ void Operation::hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_getPenet
     CallbackState callback;
     callback.context = collector;
     callback.completed = false;
-    callback.type = vtable_010ce81c;
-    getPenetrations_00d37ed0(bodyB, bodyA, input, &callback);
+    callback.type = vtable_hkpSymmetricAgentFlipBodyCollector_vtable;
+    getPenetrations(bodyB, bodyA, input, &callback);
 }
 
 // Stand-in for the 12-byte record the callee receives by pointer.
 // Field order/offsets come from the target frame layout:
 //   +0 : pointer, +4 : float, +8 : dword
-struct FUN_00d38ed0_Local
+struct hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_Local
 {
     const char* unk00;
     float unk04;
@@ -205,7 +206,7 @@ extern char unk_10ce7fc[];
 
 // Callee at 0x00d386c0: __cdecl, four arguments,
 // the last one being a pointer to the record built on the stack.
-void __cdecl hkpMultiSphereTriangleAgent_staticGetClosestPoints(int unk04, int unk08, int unk0c, FUN_00d38ed0_Local* unk10);
+void __cdecl hkpMultiSphereTriangleAgent_staticGetClosestPoints(int unk04, int unk08, int unk0c, hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_Local* unk10);
 
 // @fnv 0x00d38ed0
 // src: XBOX_RETAIL_PDB 0x00d38ed0
@@ -214,7 +215,7 @@ void __cdecl hkpMultiSphereTriangleAgent_staticGetClosestPoints(int unk04, int u
 // pdb locals: flip
 void __cdecl hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_staticGetClosestPoints(int bodyA, int bodyB, int input, int collector)
 {
-    FUN_00d38ed0_Local local;
+    hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_Local local;
 
     local.unk04 = unk_104da48;
     local.unk08 = collector;
@@ -231,7 +232,7 @@ extern "C"
     LocalM128 _mm_xor_ps(LocalM128, LocalM128);
 }
 
-extern LocalM128 DAT_010c4c00;
+extern LocalM128 negateMask_010c4c00;
 
 struct SimplexVertex
 {
@@ -282,7 +283,7 @@ struct Agent : AgentBase
 };
 
 // @fnv 0x00d38f10
-// src: XBOX_PDB 0x00d38f10
+// src: XBOX_RETAIL_PDB 0x00d38f10
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::processCollision | hkpMultiSphereTriangleAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, result
 void Agent::hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_processCollision(int bodyA, int bodyB, int input, Simplex* result)
@@ -295,12 +296,12 @@ void Agent::hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_processColli
         const LocalM128* pb = &v->m_kPointB;
         LocalM128 w = _mm_shuffle_ps(*pb, *pb, 0xff);
         v->m_kPointA = _mm_add_ps(_mm_mul_ps(w, v->m_kPointB), v->m_kPointA);
-        v->m_kPointB = _mm_xor_ps(v->m_kPointB, DAT_010c4c00);
+        v->m_kPointB = _mm_xor_ps(v->m_kPointB, negateMask_010c4c00);
     }
     if (oldDistance != result->m_fClosestPointDistanceSquared)
     {
         LocalM128* n = &result->m_vHitNormal;
-        *n = _mm_xor_ps(*n, DAT_010c4c00);
+        *n = _mm_xor_ps(*n, negateMask_010c4c00);
         {
             unsigned char t = result->m_dims.m_ucLowNibble;
             result->m_dims.m_ucLowNibble = result->m_dims.m_ucHighNibble;
@@ -392,11 +393,11 @@ static __forceinline void TransformPointArray(const hkTransformf& t, const hkVec
 }
 
 // @fnv 0x00d37ed0
-// src: HAVOK_SRC 0x00d37ed0
+// src: XBOX_RETAIL_PDB 0x00d37ed0
 // pdb: hkpMultiSphereTriangleAgent::getPenetrations | hkpMultiSphereTriangleAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: triVertices, worldSpheres, cptr
-void hkpMultiSphereTriangleAgent::getPenetrations_00d37ed0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const void* input,
+void hkpMultiSphereTriangleAgent::getPenetrations(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const void* input,
                                                hkpCdBodyPairCollector& collector)
 {
     const hkpMultiSphereShape* msA = reinterpret_cast<const hkpMultiSphereShape*>(bodyA.m_shape);
@@ -429,7 +430,7 @@ void hkpMultiSphereTriangleAgent::getPenetrations_00d37ed0(const hkpCdBody& body
 void __cdecl hkpCollideTriangleUtil_closestPointTriangle(const hkVector4& position, const hkVector4* triangle, const hkpMultiSphereTriangleAgent::TriangleNormal& cache,
                           CollisionDistanceInfo& result, void* featureOutput);
 // @fnv 0x00d38130
-// src: XBOX_PDB 0x00d38130
+// src: XBOX_RETAIL_PDB 0x00d38130
 // pdb: hkpMultiSphereTriangleAgent::staticGetPenetrations | hkpMultiSphereTriangleAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: triVertices, closestPointTriangleCache, worldSpheres, cptr

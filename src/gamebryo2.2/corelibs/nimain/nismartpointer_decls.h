@@ -76,6 +76,6 @@ class NiGPUProgramOwner
     void SetProgram(NiGPUProgram*);
 };
 
-extern BSTFreeList<ActorPathingMessage> g_011d77f0;
+extern BSTFreeList<ActorPathingMessage> g_kActorPathingMessageFreeList;
 
 #endif

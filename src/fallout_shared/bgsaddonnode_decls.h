@@ -25,7 +25,7 @@ class TESFileAccessor
     bool GetChunkData();
 };
 
-extern unsigned int DAT_011c8054;
+extern unsigned int g_uiMasterParticleSystemCount;
 
 TESForm* GetFormByID(unsigned int formID);
 int __cdecl Warning(const char* format, ...);

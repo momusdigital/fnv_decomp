@@ -6,7 +6,7 @@
 
 // Calls ClearCasterIfMatch on the caster; if it returns true, dispels the effect and returns that result.
 // @fnv 0x0080ba50
-// src: XBOX_PDB 0x0080ba50
+// src: XBOX_RETAIL_PDB 0x0080ba50
 // pdb: TurnUndeadEffect::CheckDeletedCaster | TurnUndeadEffect.obj | retail, vtable slot, high
 // pdb params: apCaster
 // pdb locals: bresult
@@ -20,22 +20,22 @@ bool __thiscall CalmEffect::AbsorbEffect_CheckDeletedCaster(MagicCaster* apCaste
 
 // Allocates a CalmEffect from the caster, spell and effect, copies its state, and returns it.
 // @fnv 0x0080a930
-// src: XBOX_PDB 0x0080a930
+// src: XBOX_RETAIL_PDB 0x0080a930
 // pdb: CalmEffect::Copy | CalmEffect.obj | retail, vtable slot, high
 // pdb locals: presult
-CalmEffect* CalmEffect::Copy_0080a930()
+CalmEffect* CalmEffect::CalmEffect_Copy()
 {
     CalmEffect* presult = new CalmEffect(m_pEffectInstance, pSpell, pEffect);
     CopyData(presult);
     return presult;
 }
 
-struct FUN_00483710_Class
+struct TutorialMenu
 {
-    void FUN_00483710();
+    void DoIdle_Class();
 };
 
-struct FUN_0080abf0_Target
+struct CalmEffect_Target
 {
     virtual void v000();
     virtual void v004();
@@ -303,31 +303,31 @@ struct FUN_0080abf0_Target
     virtual void v41c();
     virtual void v420();
     virtual void v424();
-    virtual FUN_00483710_Class* v428();
+    virtual TutorialMenu* v428();
 };
 
-struct FUN_00822b40_Class
+struct GetOwnerActor_Class
 {
-    FUN_0080abf0_Target* FUN_00822b40();
+    CalmEffect_Target* GetOwnerActor_00822b40();
 };
 
 
 
 // @fnv 0x0080abf0
-// src: XBOX_PDB 0x0080abf0
+// src: XBOX_RETAIL_PDB 0x0080abf0
 // pdb: CalmEffect::Finish | CalmEffect.obj | retail, vtable slot, high
 // pdb locals: ptarget
-void CalmEffect::Finish_0080abf0()
+void CalmEffect::CalmEffect_Finish()
 {
     ApplyEffect();
-    FUN_0080abf0_Target* target = ActiveEffect::FUN_0059bb30() ? ((FUN_00822b40_Class*)ActiveEffect::FUN_0059bb30())->FUN_00822b40() : 0;
+    CalmEffect_Target* target = ActiveEffect::GetThreadID_0059bb30() ? ((GetOwnerActor_Class*)ActiveEffect::GetThreadID_0059bb30())->GetOwnerActor_00822b40() : 0;
     if (target && target->v428())
     {
-        target->v428()->FUN_00483710();
+        target->v428()->DoIdle_Class();
     }
 }
 
-struct FUN_0080a9e0_Effect
+struct CalmEffect_Effect
 {
     virtual void vf000();
     virtual void vf001();
@@ -518,32 +518,32 @@ struct FUN_0080a9e0_Effect
     virtual bool vf0BA();
 };
 
-struct FUN_0080a9e0_Caster
+struct CalmEffect_Caster
 {
-    FUN_0080a9e0_Effect* FUN_00822b40();
+    CalmEffect_Effect* GetOwnerActor_00822b40();
 };
 
-struct FUN_0080a9e0_Helper
+struct Actor_Helper
 {
     bool Actor_IsInCombat();
-    unsigned short GetLevel_0087f9f0();
+    unsigned short Actor_GetLevel();
 };
 
 bool __cdecl MagicFormulas_CheckTargetLevelMagnitude(unsigned short a, float b);
 
 
 // @fnv 0x0080a9e0
-// src: XBOX_PDB 0x0080a9e0
+// src: XBOX_RETAIL_PDB 0x0080a9e0
 // pdb: CalmEffect::CheckTarget | CalmEffect.obj | retail, vtable slot, high
 // pdb params: apTarget
 // pdb locals: pactor
-bool CalmEffect::CheckTarget_0080a9e0(MagicCaster* apTarget)
+bool CalmEffect::CheckTarget(MagicCaster* apTarget)
 {
-    FUN_0080a9e0_Effect* pEffect;
-    pEffect = (apTarget != 0) ? ((FUN_0080a9e0_Caster*)apTarget)->FUN_00822b40() : 0;
-    if (pEffect != 0 && !pEffect->vf08B(false) && !pEffect->vf0BA() && ((FUN_0080a9e0_Helper*)pEffect)->Actor_IsInCombat())
+    CalmEffect_Effect* pEffect;
+    pEffect = (apTarget != 0) ? ((CalmEffect_Caster*)apTarget)->GetOwnerActor_00822b40() : 0;
+    if (pEffect != 0 && !pEffect->vf08B(false) && !pEffect->vf0BA() && ((Actor_Helper*)pEffect)->Actor_IsInCombat())
     {
-        if (MagicFormulas_CheckTargetLevelMagnitude(((FUN_0080a9e0_Helper*)pEffect)->GetLevel_0087f9f0(),
+        if (MagicFormulas_CheckTargetLevelMagnitude(((Actor_Helper*)pEffect)->Actor_GetLevel(),
                          GetFloatAtOffset1C()))
         {
             return true;
@@ -552,12 +552,12 @@ bool CalmEffect::CheckTarget_0080a9e0(MagicCaster* apTarget)
     return false;
 }
 
-struct FUN_0080aa90_Ret
+struct CombatController_Ret
 {
     void StartCalmed();
 };
 
-struct FUN_0080aa90_Obj
+struct CalmEffect_View
 {
     virtual void v000();
     virtual void v001();
@@ -825,26 +825,26 @@ struct FUN_0080aa90_Obj
     virtual void v263();
     virtual void v264();
     virtual void v265();
-    virtual FUN_0080aa90_Ret* Virt266();
+    virtual CombatController_Ret* Virt266();
 };
 
-struct FUN_0080aa90_Holder
+struct CalmEffect_Holder
 {
-    FUN_0080aa90_Obj* FUN_00822b40();
+    CalmEffect_View* GetOwnerActor_00822b40();
 };
 
 
 // Starts the value modifier, then stops the target actor moving when its process is available.
 // @fnv 0x0080aa90
-// src: XBOX_PDB 0x0080aa90
+// src: XBOX_RETAIL_PDB 0x0080aa90
 // pdb: CalmEffect::Start | CalmEffect.obj | retail, vtable slot, high
 // pdb locals: ptarget
-void CalmEffect::Start_0080aa90()
+void CalmEffect::CalmEffect_Start()
 {
-    FUN_0080aa90_Obj* pObject;
+    CalmEffect_View* pObject;
 
     ValueModifierEffect::Start();
-    pObject = ActiveEffect::FUN_0059bb30() != 0 ? ((FUN_0080aa90_Holder*)ActiveEffect::FUN_0059bb30())->FUN_00822b40() : 0;
+    pObject = ActiveEffect::GetThreadID_0059bb30() != 0 ? ((CalmEffect_Holder*)ActiveEffect::GetThreadID_0059bb30())->GetOwnerActor_00822b40() : 0;
     if (pObject != 0)
     {
         if (pObject->Virt266() != 0)
@@ -854,8 +854,8 @@ void CalmEffect::Start_0080aa90()
     }
 }
 
-struct FUN_0080ab10_obj;
-struct FUN_0080ab10_obj
+struct TESActorBaseData;
+struct TESActorBaseData
 {
     virtual void v000();
     virtual void v001();
@@ -1123,26 +1123,26 @@ struct FUN_0080ab10_obj
     virtual void v263();
     virtual void v264();
     virtual void v265();
-    virtual FUN_0080ab10_obj* v266();
-    unsigned char FUN_0047c850();
-    FUN_0080ab10_obj* FUN_00822b40();
+    virtual TESActorBaseData* v266();
+    unsigned char GetCanBeAllRaces();
+    TESActorBaseData* GetOwnerActor_00822b40();
 };
 
 
 // @fnv 0x0080ab10
-// src: XBOX_PDB 0x0080ab10
+// src: XBOX_RETAIL_PDB 0x0080ab10
 // pdb: CalmEffect::Update | CalmEffect.obj | retail, vtable slot, high
 // pdb params: afSecondsElapsed
 // pdb locals: ptarget, bcalmed
-void CalmEffect::Update_0080ab10(float afSecondsElapsed)
+void CalmEffect::CalmEffect_Update(float afSecondsElapsed)
 {
     unsigned char flag;
-    FUN_0080ab10_obj* obj;
+    TESActorBaseData* obj;
     ValueModifierEffect::Update(afSecondsElapsed);
-    obj = (ActiveEffect::FUN_0059bb30() != 0) ? ((FUN_0080ab10_obj*)ActiveEffect::FUN_0059bb30())->FUN_00822b40() : 0;
+    obj = (ActiveEffect::GetThreadID_0059bb30() != 0) ? ((TESActorBaseData*)ActiveEffect::GetThreadID_0059bb30())->GetOwnerActor_00822b40() : 0;
     if (obj != 0)
     {
-        flag = (obj != 0 && obj->v266() != 0) ? obj->v266()->FUN_0047c850() : (unsigned char)1;
+        flag = (obj != 0 && obj->v266() != 0) ? obj->v266()->GetCanBeAllRaces() : (unsigned char)1;
         if (obj->v139(0) || obj->v186() || !flag)
         {
             this->Dispel(false);

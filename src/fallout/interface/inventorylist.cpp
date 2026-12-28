@@ -5,7 +5,7 @@
 #include "../../../include/InventoryStackRecord.h"
 int __cdecl _mbscmp(const unsigned char*, const unsigned char*);
 // @fnv 0x00719c80
-// src: COMMUNITY 0x00719c80
+// src: XBOX_RETAIL_PDB 0x00719c80
 // pdb: InventoryList::SortByName | InventoryList.obj | retail, upstream name already matches, high
 // pdb params: apItem1, apItem2
 int __cdecl InventoryList_SortByName(InventoryStackRecord* apItem1, InventoryStackRecord* apItem2)

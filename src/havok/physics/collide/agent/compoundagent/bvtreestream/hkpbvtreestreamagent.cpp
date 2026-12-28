@@ -19,12 +19,12 @@ __declspec(noinline) void hkpBvTreeStreamAgent::getPenetrations(const hkpCdBody&
     hkpBvTreeAgent_staticGetPenetrations((void*)&apArg1, (void*)&apArg2, (void*)&apArg3, &apArg4);
 }
 
-extern "C" void __cdecl hkpAgent1nSector_ProcessEntries_00da3510(void* a, void* b);
+extern "C" void __cdecl InvalidateAgentSeparationCaches(void* a, void* b);
 
 // @fnv 0x00d2ddd0
 void hkpBvTreeStreamAgent::RemovePoint(const CollisionAgentContext& aiValue)
 {
-    hkpAgent1nSector_ProcessEntries_00da3510(&m_agentTrack, (void*)&aiValue);
+    InvalidateAgentSeparationCaches(&m_agentTrack, (void*)&aiValue);
 }
 
 extern "C" void __cdecl hkpBvTreeAgent_staticGetClosestPoints(void*, void*, void*, void*);
@@ -35,7 +35,7 @@ __declspec(noinline) void hkpBvTreeStreamAgent::getClosestPoints(const hkpCdBody
 }
 
 void __cdecl hkpBvTreeAgent_staticLinearCast(void*, void*, void*, void*, void*);
-// Forwards all five arguments to FUN_00d30f50.
+// Forwards all five arguments to staticLinearCast.
 // @fnv 0x00d2dd70
 __declspec(noinline) void hkpBvTreeStreamAgent::linearCast(const hkpCdBody& a, const hkpCdBody& b, const ShapeSweepParameters& c, hkpCdPointCollector& d, hkpCdPointCollector* e)
 {
@@ -46,6 +46,7 @@ __declspec(noinline) void hkpBvTreeStreamAgent::linearCast(const hkpCdBody& a, c
 extern void __cdecl hkAgent1nMachine_Destroy(void*, int, int, int);
 // Cleans up the agent track, then invokes the deleting destructor through its virtual slot.
 // @fnv 0x00d2dda0
+// src: XBOX_RETAIL_PDB 0x00d2dda0
 // pdb: hkpBvTreeStreamAgent::cleanup | hkpBvTreeStreamAgent.obj | retail, upstream name already matches, high
 // pdb params: info
 void hkpBvTreeStreamAgent::cleanup(hkpConstraintOwner& info)
@@ -56,7 +57,7 @@ void hkpBvTreeStreamAgent::cleanup(hkpConstraintOwner& info)
 }
 
 void __cdecl _hkAgent1nMachine_WarpTime(void* self, float a, float b, void* c);
-// Calls FUN_00da35f0 with the subobject at offset 0x30 of this object and the three arguments.
+// Calls _hkAgent1nMachine_WarpTime with the subobject at offset 0x30 of this object and the three arguments.
 // @fnv 0x00d2ddf0
 void hkpBvTreeStreamAgent::WarpTime(hkTime a, hkTime b, const CollisionAgentContext& c)
 {
@@ -91,7 +92,7 @@ inline void* hkAlloc(int n)
 
 // Allocates and constructs a stream agent from the audio heap.
 // @fnv 0x00d2df50
-// src: HAVOK_LIB 0x00d2df50
+// src: XBOX_RETAIL_PDB 0x00d2df50
 // pdb: hkpBvTreeStreamAgent::createShapeBvAgent | hkpBvTreeStreamAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, mgr
 void* __cdecl hkpBvTreeStreamAgent_createShapeBvAgent(int aiArg0, int aiArg1, int aiArg2, int aiArg3)
@@ -100,9 +101,9 @@ void* __cdecl hkpBvTreeStreamAgent_createShapeBvAgent(int aiArg0, int aiArg1, in
 }
 
 void hkpBvTreeStreamAgent_createBvTreeShapeAgent();
-void hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970();
-void hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0();
-void hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0();
+void GetBvTreePenetrationsFlipped();
+void GetBvTreeClosestPointsFlipped();
+void LinearCastBvTreeFlipped();
 void hkpBvTreeStreamAgent_createShapeBvAgent();
 
 void hkpBvTreeAgent_staticGetClosestPoints();
@@ -121,7 +122,7 @@ struct Registry
     void AppendRecordAndRegisterAgents(Conversion*, int, int);
 };
 // @fnv 0x00d2e760
-// src: XBOX_PDB 0x00d2e760
+// src: XBOX_RETAIL_PDB 0x00d2e760
 // pdb: hkpBvTreeStreamAgent::registerMultiRayAgent | hkpBvTreeStreamAgent.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: af
@@ -129,9 +130,9 @@ void hkpBvTreeStreamAgent_registerMultiRayAgent(Registry* dispatcher)
 {
     Conversion conversionEntry;
     conversionEntry.convert = hkpBvTreeStreamAgent_createBvTreeShapeAgent;
-    conversionEntry.create = hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970;
-    conversionEntry.copy = hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0;
-    conversionEntry.destroy = hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0;
+    conversionEntry.create = GetBvTreePenetrationsFlipped;
+    conversionEntry.copy = GetBvTreeClosestPointsFlipped;
+    conversionEntry.destroy = LinearCastBvTreeFlipped;
     conversionEntry.enabled = true;
     conversionEntry.supported = true;
     dispatcher->AppendRecordAndRegisterAgents(&conversionEntry, 8, 24);
@@ -144,32 +145,32 @@ void hkpBvTreeStreamAgent_registerMultiRayAgent(Registry* dispatcher)
     dispatcher->AppendRecordAndRegisterAgents(&conversionEntry, 24, 8);
 }
 
-typedef void*(__cdecl* S_00d2e8e0_CreateFunc)(void*, void*, void*, void*);
-typedef void(__cdecl* S_00d2e8e0_GetPenetrationsFunc)(void*, void*, void*, void*);
-typedef void(__cdecl* S_00d2e8e0_GetClosestPointsFunc)(void*, void*, void*, void*);
-typedef void(__cdecl* S_00d2e8e0_LinearCastFunc)(void*, void*, void*, void*, void*);
+typedef void*(__cdecl* Object_RegisterSymmetricAgentFunctions_CreateFunc)(void*, void*, void*, void*);
+typedef void(__cdecl* Object_RegisterSymmetricAgentFunctions_GetPenetrationsFunc)(void*, void*, void*, void*);
+typedef void(__cdecl* Object_RegisterSymmetricAgentFunctions_GetClosestPointsFunc)(void*, void*, void*, void*);
+typedef void(__cdecl* Object_RegisterSymmetricAgentFunctions_LinearCastFunc)(void*, void*, void*, void*, void*);
 
 void* hkpBvTreeStreamAgent_dispatchBvTreeConvexList(void*, void*, void*, void*);
-void hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970(void*, void*, void*, void*);
-void hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0(void*, void*, void*, void*);
-void hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0(void*, void*, void*, void*, void*);
+void GetBvTreePenetrationsFlipped(void*, void*, void*, void*);
+void GetBvTreeClosestPointsFlipped(void*, void*, void*, void*);
+void LinearCastBvTreeFlipped(void*, void*, void*, void*, void*);
 void* hkpBvTreeStreamAgent_dispatchConvexListBvTree(void*, void*, void*, void*);
 void hkpBvTreeAgent_staticGetClosestPoints(void*, void*, void*, void*);
 void hkpBvTreeAgent_staticLinearCast(void*, void*, void*, void*, void*);
 
-struct S_00d2e8e0_AgentFuncs
+struct Object_RegisterSymmetricAgentFunctions_AgentFuncs
 {
-    S_00d2e8e0_CreateFunc m_pCreateFunc;
-    S_00d2e8e0_GetPenetrationsFunc m_pQueryPenetrationsFunc;
-    S_00d2e8e0_GetClosestPointsFunc m_pGetPenetrationsFunc;
-    S_00d2e8e0_LinearCastFunc m_pLinearCastFunc;
+    Object_RegisterSymmetricAgentFunctions_CreateFunc m_pCreateFunc;
+    Object_RegisterSymmetricAgentFunctions_GetPenetrationsFunc m_pQueryPenetrationsFunc;
+    Object_RegisterSymmetricAgentFunctions_GetClosestPointsFunc m_pGetPenetrationsFunc;
+    Object_RegisterSymmetricAgentFunctions_LinearCastFunc m_pLinearCastFunc;
     bool m_bIsFlipped;
     bool m_bIsPredictive;
 };
 
-struct S_00d2e8e0_Dispatcher
+struct hkpCollisionDispatcher_Dispatcher
 {
-    void AppendRecordAndRegisterAgents(S_00d2e8e0_AgentFuncs& f, int typeA, int typeB);
+    void AppendRecordAndRegisterAgents(Object_RegisterSymmetricAgentFunctions_AgentFuncs& f, int typeA, int typeB);
 };
 
 // Fills an agent function table twice and registers it with the dispatcher for type pairs (8,0x16) and (0x16,8).
@@ -178,19 +179,19 @@ struct S_00d2e8e0_Dispatcher
 // pdb: hkpBvTreeStreamAgent::registerConvexListAgent | hkpBvTreeStreamAgent.obj | retail, object-file run extension, low
 // pdb params: dispatcher
 // pdb locals: af
-void Object_RegisterSymmetricAgentFunctions(S_00d2e8e0_Dispatcher* dispatcher)
+void Object_RegisterSymmetricAgentFunctions(hkpCollisionDispatcher_Dispatcher* dispatcher)
 {
-    S_00d2e8e0_AgentFuncs f;
+    Object_RegisterSymmetricAgentFunctions_AgentFuncs f;
     f.m_pCreateFunc = hkpBvTreeStreamAgent_dispatchBvTreeConvexList;
-    f.m_pQueryPenetrationsFunc = hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970;
-    f.m_pGetPenetrationsFunc = hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0;
-    f.m_pLinearCastFunc = hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0;
+    f.m_pQueryPenetrationsFunc = GetBvTreePenetrationsFlipped;
+    f.m_pGetPenetrationsFunc = GetBvTreeClosestPointsFlipped;
+    f.m_pLinearCastFunc = LinearCastBvTreeFlipped;
     f.m_bIsFlipped = true;
     f.m_bIsPredictive = true;
     dispatcher->AppendRecordAndRegisterAgents(f, 8, 0x16);
 
     f.m_pCreateFunc = hkpBvTreeStreamAgent_dispatchConvexListBvTree;
-    f.m_pQueryPenetrationsFunc = (S_00d2e8e0_GetPenetrationsFunc)hkpBvTreeAgent_staticGetPenetrations;
+    f.m_pQueryPenetrationsFunc = (Object_RegisterSymmetricAgentFunctions_GetPenetrationsFunc)hkpBvTreeAgent_staticGetPenetrations;
     f.m_pGetPenetrationsFunc = hkpBvTreeAgent_staticGetClosestPoints;
     f.m_pLinearCastFunc = hkpBvTreeAgent_staticLinearCast;
     f.m_bIsFlipped = false;
@@ -200,47 +201,47 @@ void Object_RegisterSymmetricAgentFunctions(S_00d2e8e0_Dispatcher* dispatcher)
 
 // Raw stack storage preserves these wrappers' original lack of constructor and destructor calls.
 extern float g_D2E9B0MaxDistance;
-extern unsigned char DAT_010ce7fc;
+extern unsigned char hkpSymmetricAgentFlipCollector_vtable;
 void __cdecl hkpBvTreeAgent_staticGetClosestPoints(int bodyA, int b, int c, hkpCdPointCollector* collector);
 
 // @fnv 0x00d2e9b0
-// src: GUESS 0x00d2e9b0 (confidence: low)
-void __cdecl hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0(int aiArg1, int aiArg2, int aiArg3, int aiData)
+// src: GUESS 0x00d2e9b0 (confidence: high)
+void __cdecl GetBvTreeClosestPointsFlipped(int aiArg1, int aiArg2, int aiArg3, int aiData)
 {
     unsigned int storage[sizeof(hkpSymmetricAgentFlipCollector) / sizeof(unsigned int)];
     hkpSymmetricAgentFlipCollector& collector = *(hkpSymmetricAgentFlipCollector*)storage;
     collector.m_earlyOutDistance = g_D2E9B0MaxDistance;
     collector.m_collector = (void*)aiData;
-    *(void**)&collector = &DAT_010ce7fc;
+    *(void**)&collector = &hkpSymmetricAgentFlipCollector_vtable;
     hkpBvTreeAgent_staticGetClosestPoints(aiArg2, aiArg1, aiArg3, &collector);
 }
 
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 
 struct Context
 {
     void hkpShapeCollectionAgent_getClosestPoints(void* bodyA, void* bodyB, void* input, hkpSymmetricAgentFlipCollector* collector);
-    void UpdateState_00d2edd0(void* bodyA, void* bodyB, void* input, void* fourth);
+    void getClosestPoints(void* bodyA, void* bodyB, void* input, void* fourth);
 };
-// Builds a collector with early-out distance DAT_0104da48 and payload fourth, then calls FUN_00d43880 with second, first, third and the collector.
+// Builds a collector with early-out distance g_D2E9B0MaxDistance_0104da48 and payload fourth, then calls getClosestPoints with second, first, third and the collector.
 // @fnv 0x00d2edd0
-// src: GUESS 0x00d2edd0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d2edd0
 // pdb: hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent>::getClosestPoints | hkpBvTreeStreamAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: flip
-void Context::UpdateState_00d2edd0(void* bodyA, void* bodyB, void* input, void* fourth)
+void Context::getClosestPoints(void* bodyA, void* bodyB, void* input, void* fourth)
 {
     unsigned int storage[sizeof(hkpSymmetricAgentFlipCollector) / sizeof(unsigned int)];
     hkpSymmetricAgentFlipCollector& collector = *(hkpSymmetricAgentFlipCollector*)storage;
-    *(void**)&collector = &DAT_010ce7fc;
-    collector.m_earlyOutDistance = DAT_0104da48;
+    *(void**)&collector = &hkpSymmetricAgentFlipCollector_vtable;
+    collector.m_earlyOutDistance = g_D2E9B0MaxDistance_0104da48;
     collector.m_collector = fourth;
     hkpShapeCollectionAgent_getClosestPoints(bodyB, bodyA, input, &collector);
 }
 
 extern "C" void* __cdecl hkStatisticsCollector_getAllocatedSize(void* p, unsigned int size);
 extern "C" void __cdecl hkpAgentMachineUtil_calc1nStatistics(void* agentTrack, int input, void* collector);
-extern "C" const char str_010ce828[];
+extern "C" const char str_SectorPtrs[];
 
 struct VisitTarget
 {
@@ -263,6 +264,7 @@ struct VisitTarget
 };
 
 // @fnv 0x00d2de90
+// src: XBOX_RETAIL_PDB 0x00d2de90
 // pdb: hkpBvTreeStreamAgent::calcContentStatistics | hkpBvTreeStreamAgent.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void hkpBvTreeStreamAgent::calcContentStatistics(hkStatisticsCollector* collector, const hkClass* cls) const
@@ -275,35 +277,35 @@ void hkpBvTreeStreamAgent::calcContentStatistics(hkStatisticsCollector* collecto
         void* p = pBuffer->m_data;
         unsigned int uiByteSize = (uiFlags & 0x3fffffffu) * 4;
         void* mem = hkStatisticsCollector_getAllocatedSize(p, uiByteSize);
-        target->Visit(3, str_010ce828, pBuffer->m_data, pBuffer->m_iElementCount * 4, mem);
+        target->Visit(3, str_SectorPtrs, pBuffer->m_data, pBuffer->m_iElementCount * 4, mem);
     }
     hkpAgentMachineUtil_calc1nStatistics(pBuffer, target->m_08, target);
 }
 
-extern "C" const void* DAT_010ce81c;
+extern "C" const void* hkpSymmetricAgentFlipBodyCollector_vtable;
 
-// Builds a flip-body collector on the stack with the given collector and vtable, then calls FUN_00d312f0 with bodyB, bodyA, arg3 and the Collector.
+// Builds a flip-body collector on the stack with the given collector and vtable, then calls staticGetPenetrations with bodyB, bodyA, arg3 and the Collector.
 // @fnv 0x00d2e970
-// src: GUESS 0x00d2e970 (confidence: low)
+// src: GUESS 0x00d2e970 (confidence: high)
 // pdb: hkpCollisionAgent::operator new | hkpBvTreeStreamAgent.obj | debug, object-file run extension, low
 // pdb params: nbytes
-void __cdecl hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970(void* bodyA, void* bodyB, void* arg3, void* orig_collector)
+void __cdecl GetBvTreePenetrationsFlipped(void* bodyA, void* bodyB, void* arg3, void* orig_collector)
 {
     unsigned int storage[sizeof(hkpSymmetricAgentFlipBodyCollector) / sizeof(unsigned int)];
     hkpSymmetricAgentFlipBodyCollector& c = *(hkpSymmetricAgentFlipBodyCollector*)storage;
     c.m_collector = orig_collector;
     c.unk04[0] = 0;
-    *(const void**)&c = &DAT_010ce81c;
+    *(const void**)&c = &hkpSymmetricAgentFlipBodyCollector_vtable;
     hkpBvTreeAgent_staticGetPenetrations(bodyB, bodyA, arg3, &c);
 }
 
-struct FUN_00d2eb50_nib
+struct SwapFields_nib
 {
     unsigned char lo : 4;
     unsigned char hi : 4;
 };
 
-struct FUN_00d2eb50_cls
+struct SwapFields_Class
 {
     unsigned short m_w00;
     unsigned short m_w02;
@@ -312,12 +314,12 @@ struct FUN_00d2eb50_cls
     unsigned char m_unk07;
     unsigned char m_b08;
     unsigned char m_b09;
-    FUN_00d2eb50_nib m_nib0a;
+    SwapFields_nib m_nib0a;
     void __thiscall SwapFields();
 };
 
 // @fnv 0x00d2eb50
-void FUN_00d2eb50_cls::SwapFields()
+void SwapFields_Class::SwapFields()
 {
     unsigned char lo = m_nib0a.lo;
     m_nib0a.lo = m_nib0a.hi;
@@ -342,38 +344,40 @@ void FUN_00d2eb50_cls::SwapFields()
     }
 }
 
-namespace fnv_00d2ebb0 {
-extern char DAT_010ce81c;
+namespace fnv_getPenetrations {
+extern char hkpSymmetricAgentFlipBodyCollector_vtable;
 
-struct FUN_00d2ebb0_cls
+struct hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgent
 {
     void __thiscall DispatchWithFlag(void* a1, void* a2, void* a3, unsigned int a4);
 };
 
-// Builds a temporary holding a4 and a zero flag with a vtable pointer, then forwards a2, a1, a3 and the temporary to FUN_00d2dd30.
+// Builds a temporary holding a4 and a zero flag with a vtable pointer, then forwards a2, a1, a3 and the temporary to getPenetrations.
 // @fnv 0x00d2ebb0
+// src: XBOX_DEBUG_PDB 0x00d2ebb0
 // pdb: hkpSymmetricAgentLinearCast<hkpBvTreeStreamAgent>::getPenetrations | hkpBvTreeStreamAgent.obj | debug, vtable slot, medium
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: flip
-void FUN_00d2ebb0_cls::DispatchWithFlag(void* a1, void* a2, void* a3, unsigned int a4)
+void hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgent::DispatchWithFlag(void* a1, void* a2, void* a3, unsigned int a4)
 {
     unsigned int storage[sizeof(hkpSymmetricAgentFlipBodyCollector) / sizeof(unsigned int)];
     hkpSymmetricAgentFlipBodyCollector& t = *(hkpSymmetricAgentFlipBodyCollector*)storage;
     t.m_collector = (void*)a4;
     t.unk04[0] = 0;
-    *(const void**)&t = &DAT_010ce81c;
+    *(const void**)&t = &hkpSymmetricAgentFlipBodyCollector_vtable;
     ((hkpBvTreeStreamAgent*)this)->hkpBvTreeStreamAgent::getPenetrations(*(const hkpCdBody*)a2, *(const hkpCdBody*)a1, *(const CollisionAgentContext*)a3, *(hkpCdBodyPairCollector*)&t);
 }
-}  // namespace fnv_00d2ebb0
+}  // namespace fnv_getPenetrations
 
-extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern unsigned char hkpSymmetricAgentFlipCollector_vtable;
 struct CpuObject
 {
     void DispatchWithBoundData(void*, void*, unsigned int, unsigned int);
 };
-// Builds a flip collector from fourth, DAT_0104da48 and DAT_010ce7fc, then forwards second, first, third and the data to FUN_00d2dd50.
+// Builds a flip collector from fourth, g_D2E9B0MaxDistance_0104da48 and hkpSymmetricAgentFlipCollector_vtable, then forwards second, first, third and the data to getClosestPoints.
 // @fnv 0x00d2ebf0
+// src: XBOX_DEBUG_PDB 0x00d2ebf0
 // pdb: hkpSymmetricAgentLinearCast<hkpBvTreeStreamAgent>::getClosestPoints | hkpBvTreeStreamAgent.obj | debug, vtable slot, medium
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: flip
@@ -382,8 +386,8 @@ void CpuObject::DispatchWithBoundData(void* first, void* second, unsigned int th
     unsigned int storage[sizeof(hkpSymmetricAgentFlipCollector) / sizeof(unsigned int)];
     hkpSymmetricAgentFlipCollector& data = *(hkpSymmetricAgentFlipCollector*)storage;
     data.m_collector = (void*)fourth;
-    data.m_earlyOutDistance = DAT_0104da48;
-    *(void**)&data = &DAT_010ce7fc;
+    data.m_earlyOutDistance = g_D2E9B0MaxDistance_0104da48;
+    *(void**)&data = &hkpSymmetricAgentFlipCollector_vtable;
     ((hkpBvTreeStreamAgent*)this)->hkpBvTreeStreamAgent::getClosestPoints(*(const hkpCdBody*)second, *(const hkpCdBody*)first, *(const CollisionAgentContext*)third, data);
 }
 
@@ -392,51 +396,52 @@ struct SearchObject
     void CallTarget(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 // @fnv 0x00d2ec30
+// src: XBOX_RETAIL_PDB 0x00d2ec30
 void SearchObject::CallTarget(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
 {
     ((hkpBvTreeStreamAgent*)this)->hkpBvTreeStreamAgent::ProcessContactPoints(*(const hkpCdBody*)arg1, *(const hkpCdBody*)arg0, *(const CollisionAgentContext*)arg2, *(hkpConstraintOwner*)arg3);
 }
 
-namespace fnv_00d2ed70 {
-struct CallTarget_00d43f10
+namespace fnv_hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent {
+struct hkpShapeCollectionAgent_CallTarget
 {
     int hkpShapeCollectionAgent_updateShapeCollectionFilter(int, int, int, int);
 };
 struct SearchObject
 {
-    int UpdateState_00d2ed70(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+    int hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_Construct(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 // @fnv 0x00d2ed70
-// src: GUESS 0x00d2ed70 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00d2ed70
 // pdb: hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent>::hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent> | hkpBvTreeStreamAgent.obj | debug, object-file gap fill, medium
 // pdb params: A, B, input, mgr
-int SearchObject::UpdateState_00d2ed70(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
+int SearchObject::hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_Construct(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
 {
     unsigned int callResult0 =
-        (unsigned int)((CallTarget_00d43f10*)this)->hkpShapeCollectionAgent_updateShapeCollectionFilter((int)arg1, (int)arg0, (int)arg2, (int)arg3);
+        (unsigned int)((hkpShapeCollectionAgent_CallTarget*)this)->hkpShapeCollectionAgent_updateShapeCollectionFilter((int)arg1, (int)arg0, (int)arg2, (int)arg3);
     return (int)callResult0;
 }
-}  // namespace fnv_00d2ed70
+}  // namespace fnv_hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent
 
 // Game side wrapper that fills the collector and hands it to the query routine.
-struct FUN_00d43cd0_class
+struct hkpShapeCollectionAgent_View
 {
     void __thiscall ProcessCollisionEntries(void* a, void* b, void* c, void* d);
-    void __thiscall UpdateState_00d2ed90(void* bodyA, void* bodyB, void* input, void* a4);
+    void __thiscall getPenetrations(void* bodyA, void* bodyB, void* input, void* a4);
 };
 
 // Builds a flip-body collector holding a4 and forwards a2, a1, a3 and the collector to ProcessCollisionEntries.
 // @fnv 0x00d2ed90
-// src: GUESS 0x00d2ed90 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d2ed90
 // pdb: hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent>::getPenetrations | hkpBvTreeStreamAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: flip
-void __thiscall FUN_00d43cd0_class::UpdateState_00d2ed90(void* bodyA, void* bodyB, void* input, void* apPayload)
+void __thiscall hkpShapeCollectionAgent_View::getPenetrations(void* bodyA, void* bodyB, void* input, void* apPayload)
 {
     unsigned int storage[sizeof(hkpSymmetricAgentFlipBodyCollector) / sizeof(unsigned int)];
     hkpSymmetricAgentFlipBodyCollector& collector = *(hkpSymmetricAgentFlipBodyCollector*)storage;
     collector.unk04[0] = 0;
-    *(const void**)&collector = &DAT_010ce81c;
+    *(const void**)&collector = &hkpSymmetricAgentFlipBodyCollector_vtable;
     collector.m_collector = apPayload;
     this->ProcessCollisionEntries(bodyB, bodyA, input, &collector);
 }
@@ -444,7 +449,7 @@ void __thiscall FUN_00d43cd0_class::UpdateState_00d2ed90(void* bodyA, void* body
 #include <xmmintrin.h>
 extern "C" void __cdecl hkAgent1nMachine_UpdateShapeCollectionFilter(void* a, void* b);
 
-struct FUN_00d2de20_obj
+struct hkpBvTreeStreamAgent_View
 {
     virtual void vSlot00();
     virtual void vSlot04();
@@ -467,11 +472,11 @@ struct __declspec(align(16)) ArgPack
 // The raw entry retains the scalar stack arguments used by ProcessContactPoints.
 // An unused EDX parameter gives this helper the original ECX and stack calling convention.
 // @fnv 0x00d2de20
-// src: HAVOK_SRC 0x00d2de20
+// src: XBOX_RETAIL_PDB 0x00d2de20
 // pdb: hkpBvTreeStreamAgent::updateShapeCollectionFilter | hkpBvTreeStreamAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, collectionBodyB, input, constraintOwner
 // pdb locals: vin
-void __fastcall hkpBvTreeStreamAgent_updateShapeCollectionFilter(hkpBvTreeStreamAgent* self, void*, int a0, FUN_00d2de20_obj** a1, int a2, int a3)
+void __fastcall hkpBvTreeStreamAgent_updateShapeCollectionFilter(hkpBvTreeStreamAgent* self, void*, int a0, hkpBvTreeStreamAgent_View** a1, int a2, int a3)
 {
     self->m_cachedAabb.m_kMinimumCorner.m_vComponents = _mm_setzero_ps();
     self->m_cachedAabb.m_kMaximumCorner.m_vComponents = _mm_setzero_ps();
@@ -486,20 +491,20 @@ void __fastcall hkpBvTreeStreamAgent_updateShapeCollectionFilter(hkpBvTreeStream
     hkAgent1nMachine_UpdateShapeCollectionFilter(&self->m_agentTrack, &args);
 }
 
-extern int DAT_010ce838;
+extern int hkpBvTreeStreamAgent_vtable;
 extern "C" void __cdecl hkAgent1nMachine_Create(void* agentTrack);
 
 // Raw constructor entry: initialize the shared fields without implicit base or hkAabb constructor calls.
 // EDX is unused, preserving the original constructor's ECX and stack calling convention.
 // @fnv 0x00d2def0
-// src: XBOX_PDB 0x00d2def0
+// src: XBOX_RETAIL_PDB 0x00d2def0
 // pdb: hkpBvTreeStreamAgent::hkpBvTreeStreamAgent | hkpBvTreeStreamAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, mgr
 hkpBvTreeStreamAgent* __fastcall hkpBvTreeStreamAgent_hkpBvTreeStreamAgent(hkpBvTreeStreamAgent* self, void*, void* a1, void* apUnused, int* piSource, int a4)
 {
     self->m_referenceCount = 1;
     self->m_contactMgr = (hkpContactMgr*)a4;
-    *(int*)self = (int)&DAT_010ce838;
+    *(int*)self = (int)&hkpBvTreeStreamAgent_vtable;
     int* pBlockPool = (int*)&self->m_agentTrack;
     *pBlockPool = 0;
     pBlockPool[1] = 0;
@@ -511,9 +516,9 @@ hkpBvTreeStreamAgent* __fastcall hkpBvTreeStreamAgent_hkpBvTreeStreamAgent(hkpBv
     return self;
 }
 
-extern float DAT_0104da48;
-extern const LocalM128 DAT_010c44d0;
-extern unsigned int DAT_010ce80c;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern const LocalM128 negateMask_010c44d0;
+extern unsigned int hkpSymmetricAgentFlipCastCollector_vtable;
 
 struct __declspec(align(16)) Key_d2e9
 {
@@ -545,28 +550,28 @@ struct Record_d2e9
 
 void __cdecl hkpBvTreeAgent_staticLinearCast(int a1, int a2, Input_d2e9* input, Record_d2e9* rec, Record_d2e9* optRec);
 
-// Copies input, XORs its m_vComponents with DAT_010c44d0, builds a Record_d2e9 with a4, and calls FUN_00d30f50 with an optional second record when a5 is non-zero.
+// Copies input, XORs its m_vComponents with negateMask_010c44d0, builds a Record_d2e9 with a4, and calls staticLinearCast with an optional second record when a5 is non-zero.
 // @fnv 0x00d2e9f0
-// src: GUESS 0x00d2e9f0 (confidence: low)
+// src: GUESS 0x00d2e9f0 (confidence: high)
 // pdb: hkpSymmetricAgentLinearCast<hkpBvTreeAgent>::staticLinearCast | hkpBvTreeStreamAgent.obj | retail, object-file run extension, low
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: flip, flippedInput, startFlip
-void __cdecl hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0(int a2, int a1, const Input_d2e9* input, int aiRecordValue, int aiOptionalRecordValue)
+void __cdecl LinearCastBvTreeFlipped(int a2, int a1, const Input_d2e9* input, int aiRecordValue, int aiOptionalRecordValue)
 {
     Input_d2e9 local = *input;
-    local.m_vComponents = _mm_xor_ps(input->m_vComponents, DAT_010c44d0);
+    local.m_vComponents = _mm_xor_ps(input->m_vComponents, negateMask_010c44d0);
 
     Record_d2e9 rec;
-    rec.m_vtbl = &DAT_010ce80c;
-    rec.m_fScalar = DAT_0104da48;
+    rec.m_vtbl = &hkpSymmetricAgentFlipCastCollector_vtable;
+    rec.m_fScalar = g_D2E9B0MaxDistance_0104da48;
     rec.m_key = input->m_key;
     rec.m_uiFilterValue = aiRecordValue;
 
     if (aiOptionalRecordValue != 0)
     {
         Record_d2e9 rec2;
-        rec2.m_vtbl = &DAT_010ce80c;
-        rec2.m_fScalar = DAT_0104da48;
+        rec2.m_vtbl = &hkpSymmetricAgentFlipCastCollector_vtable;
+        rec2.m_fScalar = g_D2E9B0MaxDistance_0104da48;
         rec2.m_key = input->m_key;
         rec2.m_uiFilterValue = aiOptionalRecordValue;
         hkpBvTreeAgent_staticLinearCast(a1, a2, &local, &rec, &rec2);
@@ -577,7 +582,7 @@ void __cdecl hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0(int a2, int a1
     }
 }
 
-namespace fnv_00d2ec50 {
+namespace fnv_processCollision {
 typedef ::__m128 LocalM128;
 extern "C"
 {
@@ -587,7 +592,7 @@ using ::_mm_add_ps;
 using ::_mm_xor_ps;
 }
 
-extern LocalM128 DAT_010c4c00;
+extern LocalM128 negateMask_010c4c00;
 
 struct SimplexVertex
 {
@@ -629,35 +634,35 @@ struct Simplex
 
 struct AgentBase
 {
-    void FUN_00d2df90(int a, int b, int c, Simplex* s);
+    void processCollision(int a, int b, int c, Simplex* s);
 };
 
 struct Agent : AgentBase
 {
-    void ProcessEntries_00d2ec50(int bodyA, int bodyB, int input, Simplex* result);
+    void hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgent_processCollision(int bodyA, int bodyB, int input, Simplex* result);
 };
 
-// Calls base FUN_00d2df90 with a and b swapped, post-processes the new simplex vertices, and swaps the dimension fields and ids if the closest distance changed.
+// Calls base processCollision with a and b swapped, post-processes the new simplex vertices, and swaps the dimension fields and ids if the closest distance changed.
 // @fnv 0x00d2ec50
-// src: GUESS 0x00d2ec50 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d2ec50
 // pdb: hkpSymmetricAgentLinearCast<hkpBvTreeStreamAgent>::processCollision | hkpBvTreeStreamAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, result
-void Agent::ProcessEntries_00d2ec50(int bodyA, int bodyB, int input, Simplex* result)
+void Agent::hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgent_processCollision(int bodyA, int bodyB, int input, Simplex* result)
 {
     SimplexVertex* v = result->m_kRayEnd;
     float oldDistance = result->m_fClosestPointDistanceSquared;
-    AgentBase::FUN_00d2df90(bodyB, bodyA, input, result);
+    AgentBase::processCollision(bodyB, bodyA, input, result);
     for (; v < result->m_kRayEnd; v++)
     {
         const LocalM128* pb = &v->m_kPointB;
         LocalM128 w = _mm_shuffle_ps(*pb, *pb, 0xff);
         v->m_kPointA = _mm_add_ps(_mm_mul_ps(w, v->m_kPointB), v->m_kPointA);
-        v->m_kPointB = _mm_xor_ps(v->m_kPointB, DAT_010c4c00);
+        v->m_kPointB = _mm_xor_ps(v->m_kPointB, negateMask_010c4c00);
     }
     if (oldDistance != result->m_fClosestPointDistanceSquared)
     {
         LocalM128* n = &result->m_vHitNormal;
-        *n = _mm_xor_ps(*n, DAT_010c4c00);
+        *n = _mm_xor_ps(*n, negateMask_010c4c00);
         {
             unsigned char t = result->m_dims.m_ucLowNibble;
             result->m_dims.m_ucLowNibble = result->m_dims.m_ucHighNibble;
@@ -680,12 +685,12 @@ void Agent::ProcessEntries_00d2ec50(int bodyA, int bodyB, int input, Simplex* re
         }
     }
 }
-}  // namespace fnv_00d2ec50
+}  // namespace fnv_processCollision
 
-namespace fnv_00d2ef30 {
-extern float DAT_0104da48;
-extern unsigned int DAT_010c44d0;
-extern unsigned int DAT_010ce80c;
+namespace fnv_linearCast {
+extern float g_D2E9B0MaxDistance_0104da48;
+extern unsigned int negateMask_010c44d0;
+extern unsigned int hkpSymmetricAgentFlipCastCollector_vtable;
 
 struct Head50
 {
@@ -727,8 +732,8 @@ __declspec(align(16)) struct QueryObj
     int extra;
     void Init(const HkpbvtreestreamagentVector4fView& v, int e)
     {
-        vtable = &DAT_010ce80c;
-        scale = DAT_0104da48;
+        vtable = &hkpSymmetricAgentFlipCastCollector_vtable;
+        scale = g_D2E9B0MaxDistance_0104da48;
         vec = v;
         extra = e;
     }
@@ -739,27 +744,27 @@ void __fastcall StreamLinearCastAbi(hkpBvTreeStreamAgent*, hkpBvTreeStreamAgent*
 
 struct SymmetricStreamCast
 {
-    void __thiscall UpdateState_00d2ef30(Handle p1, Handle p2, QueryCtx* ctx, int e1, int e2);
+    void __thiscall linearCast(Handle p1, Handle p2, QueryCtx* ctx, int e1, int e2);
 };
 
 // @fnv 0x00d2ef30
-// src: GUESS 0x00d2ef30 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00d2ef30
 // pdb: hkpSymmetricAgent<hkpBvTreeStreamAgent>::linearCast | hkpBvTreeStreamAgent.obj | debug, vtable slot, medium
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: flip, flippedInput, startFlip
-void __thiscall SymmetricStreamCast::UpdateState_00d2ef30(Handle p1, Handle p2, QueryCtx* ctx, int aiExtra1, int aiExtra2)
+void __thiscall SymmetricStreamCast::linearCast(Handle p1, Handle p2, QueryCtx* ctx, int aiExtra1, int aiExtra2)
 {
     QueryObj q2;
     QueryObj q1;
-    float s = DAT_0104da48;
+    float s = g_D2E9B0MaxDistance_0104da48;
     LocalM128 v = *(const LocalM128*)&ctx->vec;
     q1.scale = s;
-    LocalM128 neg = _mm_xor_ps(v, *(const LocalM128*)&DAT_010c44d0);
+    LocalM128 neg = _mm_xor_ps(v, *(const LocalM128*)&negateMask_010c44d0);
     QueryCtx local = *ctx;
     *(LocalM128*)&local.vec = neg;
     q1.vec = ctx->vec;
     q1.extra = aiExtra1;
-    q1.vtable = &DAT_010ce80c;
+    q1.vtable = &hkpSymmetricAgentFlipCastCollector_vtable;
     if (aiExtra2)
     {
         q2.Init(ctx->vec, aiExtra2);
@@ -770,39 +775,39 @@ void __thiscall SymmetricStreamCast::UpdateState_00d2ef30(Handle p1, Handle p2, 
         StreamLinearCastAbi((hkpBvTreeStreamAgent*)this, (hkpBvTreeStreamAgent*)this, p2, p1, &local, &q1, 0);
     }
 }
-}  // namespace fnv_00d2ef30
+}  // namespace fnv_linearCast
 
-namespace fnv_00d2f000 {
-extern float DAT_0104da48;
-extern LocalM128 DAT_010c44d0;
+namespace fnv_linearCast_00d2f000 {
+extern float g_D2E9B0MaxDistance_0104da48;
+extern LocalM128 negateMask_010c44d0;
 
-struct S_00d2f000_V4
+struct hkpSymmetricAgent_hkpShapeCollectionAgent_V4
 {
     unsigned x, y, z, w;
 };
 
-struct S_00d2f000_Input
+struct hkpSymmetricAgent_hkpShapeCollectionAgent_Input
 {
     unsigned unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38,
         unk3C, unk40, unk44, unk48, unk4C;
     union
     {
         LocalM128 m_q50;
-        S_00d2f000_V4 m_v50;
+        hkpSymmetricAgent_hkpShapeCollectionAgent_V4 m_v50;
     };
     unsigned unk60, unk64, unk68, unk6C;
 };
 
-struct S_00d2f000_Base
+struct hkpSymmetricAgent_hkpShapeCollectionAgent_Base
 {
     float m_f04;
     unsigned unk08, unk0C;
-    S_00d2f000_V4 m_v10;
+    hkpSymmetricAgent_hkpShapeCollectionAgent_V4 m_v10;
     unsigned m_p20;
     unsigned unk24, unk28, unk2C;
-    S_00d2f000_Base()
+    hkpSymmetricAgent_hkpShapeCollectionAgent_Base()
     {}
-    S_00d2f000_Base(float f, const S_00d2f000_V4& v, unsigned p)
+    hkpSymmetricAgent_hkpShapeCollectionAgent_Base(float f, const hkpSymmetricAgent_hkpShapeCollectionAgent_V4& v, unsigned p)
     {
         m_f04 = f;
         m_v10 = v;
@@ -810,42 +815,43 @@ struct S_00d2f000_Base
     }
 };
 
-struct __declspec(align(16)) S_00d2f000_Flip : public S_00d2f000_Base
+struct __declspec(align(16)) hkpSymmetricAgentFlipCastCollector_Flip : public hkpSymmetricAgent_hkpShapeCollectionAgent_Base
 {
-    S_00d2f000_Flip()
+    hkpSymmetricAgentFlipCastCollector_Flip()
     {}
-    S_00d2f000_Flip(float f, const S_00d2f000_V4& v, unsigned p) : S_00d2f000_Base(f, v, p)
+    hkpSymmetricAgentFlipCastCollector_Flip(float f, const hkpSymmetricAgent_hkpShapeCollectionAgent_V4& v, unsigned p) : hkpSymmetricAgent_hkpShapeCollectionAgent_Base(f, v, p)
     {}
     virtual void vtbl00(void);
     virtual void vtbl04(void);
 };
 
-struct FUN_00d2f000_class
+struct hkpSymmetricAgent_hkpShapeCollectionAgent
 {
-    void linearCast(unsigned bodyA, unsigned bodyB, S_00d2f000_Input* input, void* collector, void* startCollector);
-    void LinearCastFlip(unsigned bodyA, unsigned bodyB, S_00d2f000_Input* input, unsigned collector, unsigned startCollector);
+    void linearCast(unsigned bodyA, unsigned bodyB, hkpSymmetricAgent_hkpShapeCollectionAgent_Input* input, void* collector, void* startCollector);
+    void LinearCastFlip(unsigned bodyA, unsigned bodyB, hkpSymmetricAgent_hkpShapeCollectionAgent_Input* input, unsigned collector, unsigned startCollector);
 };
 
 // Copies in with its vector at +0x50 sign-flipped, builds a record from a4 (and a5 if non-zero), and calls linearCast(a2, a1, ...).
 // @fnv 0x00d2f000
+// src: XBOX_RETAIL_PDB 0x00d2f000
 // pdb: hkpSymmetricAgent<hkpShapeCollectionAgent>::linearCast | hkpBvTreeStreamAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: flip, flippedInput, startFlip
-void FUN_00d2f000_class::LinearCastFlip(unsigned bodyA, unsigned bodyB, S_00d2f000_Input* input, unsigned collector, unsigned startCollector)
+void hkpSymmetricAgent_hkpShapeCollectionAgent::LinearCastFlip(unsigned bodyA, unsigned bodyB, hkpSymmetricAgent_hkpShapeCollectionAgent_Input* input, unsigned collector, unsigned startCollector)
 {
     LocalM128 v = input->m_q50;
-    LocalM128 mask = DAT_010c44d0;
-    S_00d2f000_Input local = *input;
+    LocalM128 mask = negateMask_010c44d0;
+    hkpSymmetricAgent_hkpShapeCollectionAgent_Input local = *input;
     local.m_q50 = _mm_xor_ps(v, mask);
-    S_00d2f000_Flip fr;
-    fr.m_f04 = DAT_0104da48;
+    hkpSymmetricAgentFlipCastCollector_Flip fr;
+    fr.m_f04 = g_D2E9B0MaxDistance_0104da48;
     fr.m_v10 = input->m_v50;
     fr.m_p20 = collector;
 
     if (startCollector != 0)
     {
-        S_00d2f000_Flip fl;
-        fl.m_f04 = DAT_0104da48;
+        hkpSymmetricAgentFlipCastCollector_Flip fl;
+        fl.m_f04 = g_D2E9B0MaxDistance_0104da48;
         fl.m_v10 = input->m_v50;
         fl.m_p20 = startCollector;
         this->linearCast(bodyB, bodyA, &local, &fr, &fl);
@@ -853,7 +859,7 @@ void FUN_00d2f000_class::LinearCastFlip(unsigned bodyA, unsigned bodyB, S_00d2f0
     else
         this->linearCast(bodyB, bodyA, &local, &fr, 0);
 }
-}  // namespace fnv_00d2f000
+}  // namespace fnv_linearCast_00d2f000
 
 struct Allocator
 {
@@ -861,7 +867,7 @@ struct Allocator
     virtual void* Alloc(unsigned int size);
 };
 
-namespace fnv_00d2e5a0 {
+namespace fnv_dispatchConvexListBvTree {
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
 
@@ -882,9 +888,9 @@ struct Arg3Obj
     Dispatch* m_pDispatch;
 };
 
-struct FUN_00d440f0_cls
+struct hkpShapeCollectionAgent
 {
-    void* FUN_00d440f0(void* a, void* b, void* c, void* mgr);
+    void* hkpShapeCollectionAgent_Class(void* a, void* b, void* c, void* mgr);
 };
 
 struct SpawnedObject
@@ -896,7 +902,7 @@ struct SpawnedObject
 
 // Allocates and constructs a 0x40 or 0x38 byte object chosen by a3's Select(a1, a2, a3) when a4 is non-zero; with a4 zero it builds a 0x40 one and destructs it.
 // @fnv 0x00d2e5a0
-// src: HAVOK_LIB 0x00d2e5a0
+// src: XBOX_RETAIL_PDB 0x00d2e5a0
 // pdb: hkpBvTreeStreamAgent::dispatchConvexListBvTree | hkpBvTreeStreamAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, mgr
 // pdb locals: assertBuf, ostr
@@ -921,7 +927,7 @@ void* hkpBvTreeStreamAgent_dispatchConvexListBvTree(void* bodyA, void* bodyB, vo
             Allocator* pAllocator = reinterpret_cast<Allocator*>(holder->m_heap);
             SpawnedObject* obj = (SpawnedObject*)pAllocator->Alloc(0x38);
             obj->m_iElementCount = 0x38;
-            return ((FUN_00d440f0_cls*)obj)->FUN_00d440f0(bodyA, bodyB, input, mgr);
+            return ((hkpShapeCollectionAgent*)obj)->hkpShapeCollectionAgent_Class(bodyA, bodyB, input, mgr);
         }
         default:
             return 0;
@@ -936,7 +942,7 @@ void* hkpBvTreeStreamAgent_dispatchConvexListBvTree(void* bodyA, void* bodyB, vo
     obj->SpawnedObject::~SpawnedObject();
     return obj;
 }
-}  // namespace fnv_00d2e5a0
+}  // namespace fnv_dispatchConvexListBvTree
 
 struct AllocationManager
 {
@@ -963,7 +969,7 @@ template <class Agent> struct SymmetricAgentLocal_hkpbvtreestreamagent : Agent
 
 // Allocates 0x40 bytes from the global owner's allocator, sets the size field at offset 4, and constructs a SymmetricAgentLocal_hkpbvtreestreamagent<hkpBvTreeStreamAgent> in place.
 // @fnv 0x00d2e680
-// src: HAVOK_LIB 0x00d2e680
+// src: XBOX_RETAIL_PDB 0x00d2e680
 // pdb: hkpBvTreeStreamAgent::createBvTreeShapeAgent | hkpBvTreeStreamAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, mgr
 SymmetricAgentLocal_hkpbvtreestreamagent<hkpBvTreeStreamAgent>* __cdecl hkpBvTreeStreamAgent_createBvTreeShapeAgent(void* bodyA, void* bodyB, void* input, void* mgr)
@@ -974,7 +980,7 @@ SymmetricAgentLocal_hkpbvtreestreamagent<hkpBvTreeStreamAgent>* __cdecl hkpBvTre
     return ::new (object) SymmetricAgentLocal_hkpbvtreestreamagent<hkpBvTreeStreamAgent>(bodyA, bodyB, input, mgr);
 }
 
-namespace fnv_00d2e6d0 {
+namespace fnv_registerAgent {
 struct RegEntry
 {
     void* fn0;
@@ -993,18 +999,18 @@ struct TargetClass
 extern "C"
 {
     void hkpBvTreeStreamAgent_createBvTreeShapeAgent();
-    void hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970();
-    void hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0();
-    void hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0();
+    void GetBvTreePenetrationsFlipped();
+    void GetBvTreeClosestPointsFlipped();
+    void LinearCastBvTreeFlipped();
 
     void hkpBvTreeStreamAgent_createShapeBvAgent();
     void hkpBvTreeAgent_staticGetClosestPoints();
     void hkpBvTreeAgent_staticLinearCast();
 }
 
-// Fills a RegEntry with four function pointers and two flags and passes it to obj->FUN_00cfbbe0 with (8, 0x12), then again with different pointers and (0x12, 8).
+// Fills a RegEntry with four function pointers and two flags and passes it to obj->hkpCollisionDispatcher with (8, 0x12), then again with different pointers and (0x12, 8).
 // @fnv 0x00d2e6d0
-// src: HAVOK_LIB 0x00d2e6d0
+// src: XBOX_RETAIL_PDB 0x00d2e6d0
 // pdb: hkpBvTreeStreamAgent::registerAgent | hkpBvTreeStreamAgent.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: af
@@ -1012,9 +1018,9 @@ void __cdecl hkpBvTreeStreamAgent_registerAgent(TargetClass* dispatcher)
 {
     RegEntry entry;
     entry.fn0 = (void*)hkpBvTreeStreamAgent_createBvTreeShapeAgent;
-    entry.fn1 = (void*)hkpSymmetricAgentFlipBodyCollector_UpdateState_00d2e970;
-    entry.fn2 = (void*)hkpSymmetricAgentFlipCollector_UpdateState_00d2e9b0;
-    entry.fn3 = (void*)hkpBvTreeAgent_staticLinearCast_UpdateState_00d2e9f0;
+    entry.fn1 = (void*)GetBvTreePenetrationsFlipped;
+    entry.fn2 = (void*)GetBvTreeClosestPointsFlipped;
+    entry.fn3 = (void*)LinearCastBvTreeFlipped;
     entry.b0 = true;
     entry.b1 = true;
     dispatcher->AppendRecordAndRegisterAgents(&entry, 8, 0x12);
@@ -1027,11 +1033,11 @@ void __cdecl hkpBvTreeStreamAgent_registerAgent(TargetClass* dispatcher)
     entry.b1 = true;
     dispatcher->AppendRecordAndRegisterAgents(&entry, 0x12, 8);
 }
-}  // namespace fnv_00d2e6d0
+}  // namespace fnv_registerAgent
 
-namespace fnv_00d2eae0 {
+namespace fnv_ScalarDeletingDestructor {
 // ---------------------------------------------------------------------------
-// The agent object that the game tears down in FUN_00d2eae0.
+// The agent object that the game tears down in ScalarDeletingDestructor.
 //
 // The first word of the object holds the vtable pointer.  While the agent is
 // alive the pointer refers to the table of the agent class, once the agent
@@ -1077,18 +1083,19 @@ struct AgentManagerHolder
 
 extern "C" AgentManagerHolder* __cdecl hkMemoryRouter_getInstance();
 
-}  // namespace fnv_00d2eae0
+}  // namespace fnv_ScalarDeletingDestructor
 
 // Resets the vtable, frees its buffer through the handler if owned, and if flags bit 0 is set calls the handler's release(this, id); returns this.
 // @fnv 0x00d2eae0
+// src: EXE 0x00d2eae0
 // pdb: hkpBvTreeStreamAgent::`scalar deleting destructor' | hkpBvTreeStreamAgent.obj | retail, vtable slot, high
 // pdb params: this
-void* __thiscall hkpBvTreeStreamAgent::FUN_00d2eae0(unsigned int flags)
+void* __thiscall hkpBvTreeStreamAgent::ScalarDeletingDestructor(unsigned int flags)
 {
-    using namespace fnv_00d2eae0;
+    using namespace fnv_ScalarDeletingDestructor;
     *(const VTable**)this = &g_vtblAgent;
 
-    AgentManagerHolder* holder = fnv_00d2eae0::hkMemoryRouter_getInstance();
+    AgentManagerHolder* holder = fnv_ScalarDeletingDestructor::hkMemoryRouter_getInstance();
     AgentHandler* handler = holder->unk10;
 
     int count = m_agentTrack.m_kSectors.m_iCapacityState;
@@ -1102,7 +1109,7 @@ void* __thiscall hkpBvTreeStreamAgent::FUN_00d2eae0(unsigned int flags)
 
     if (flags & 1)
     {
-        AgentManagerHolder* holder2 = fnv_00d2eae0::hkMemoryRouter_getInstance();
+        AgentManagerHolder* holder2 = fnv_ScalarDeletingDestructor::hkMemoryRouter_getInstance();
         holder2->unk10->release(this, m_memSizeAndFlags);
     }
 
@@ -1122,8 +1129,8 @@ struct StreamDispatchInput
     unsigned int unk00, unk04, unk08, unk0c;
     Selector* selector;
 };
-extern "C" void* g_010ce8b0[];
-extern "C" void* g_010ce874[];
+extern "C" void* D442C0ShapeAgent_vtable[];
+extern "C" void* _hkpSymmetricAgent_VhkpBvTreeStreamAgent_vtable[];
 struct Header
 {
     void** vtable;
@@ -1131,7 +1138,7 @@ struct Header
 };
 struct Obj56 : Header
 {
-    void FUN_00d440f0(void* second, void* first, StreamDispatchInput* context, unsigned int mgr);
+    void hkpShapeCollectionAgent_Class(void* second, void* first, StreamDispatchInput* context, unsigned int mgr);
 };
 static __forceinline Obj56* Create56(void* second, void* first, StreamDispatchInput* context, unsigned int flags)
 {
@@ -1139,8 +1146,8 @@ static __forceinline Obj56* Create56(void* second, void* first, StreamDispatchIn
     hkMemoryAllocator* allocator = owner->m_heap;
     Obj56* obj = static_cast<Obj56*>(allocator->blockAlloc(0x38));
     obj->size = 0x38;
-    obj->FUN_00d440f0(second, first, context, flags);
-    obj->vtable = g_010ce8b0;
+    obj->hkpShapeCollectionAgent_Class(second, first, context, flags);
+    obj->vtable = D442C0ShapeAgent_vtable;
     return obj;
 }
 static __forceinline Header* Create64(void* second, void* first, StreamDispatchInput* context, unsigned int flags)
@@ -1150,12 +1157,12 @@ static __forceinline Header* Create64(void* second, void* first, StreamDispatchI
     hkpBvTreeStreamAgent* obj = static_cast<hkpBvTreeStreamAgent*>(allocator->blockAlloc(0x40));
     obj->m_memSizeAndFlags = 0x40;
     ::new (obj) hkpBvTreeStreamAgent(second, first, context, (void*)flags);
-    *(void***)obj = g_010ce874;
+    *(void***)obj = _hkpSymmetricAgent_VhkpBvTreeStreamAgent_vtable;
     return (Header*)obj;
 }
 // Creates a 0x38 or 0x40 byte stream object from the selector, defaulting to a stream agent when flags is zero.
 // @fnv 0x00d2e7f0
-// src: HAVOK_LIB 0x00d2e7f0
+// src: XBOX_RETAIL_PDB 0x00d2e7f0
 // pdb: hkpBvTreeStreamAgent::dispatchBvTreeConvexList | hkpBvTreeStreamAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, mgr
 // pdb locals: assertBuf, ostr

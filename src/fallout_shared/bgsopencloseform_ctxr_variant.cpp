@@ -20,7 +20,7 @@
 class SoundH
 {
   public:
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0(unsigned int);
+    unsigned int GetFormID_0084e3a0_2(unsigned int);
 };
 class BSAudio;
 class BSAudioSoundHandle;
@@ -32,7 +32,7 @@ class BSAudioS_
 class BSAudio2
 {
   public:
-    BSAudioSoundHandle GetSoundHandleByFormID_00ad73b0(unsigned int);
+    BSAudioSoundHandle BSAudio_GetSoundHandleByNumericID(unsigned int);
 };
 class TaskQ2
 {
@@ -44,7 +44,7 @@ class RefX
   public:
     void SetQuickKeysEnabled(int);
 };
-extern Setting DAT_011c4c64;
+extern Setting bAnimateDoorPhysics;
 
 class BSAudioSoundHandle
 {
@@ -56,7 +56,7 @@ class BSAudioSoundHandle
     ~BSAudioSoundHandle();
     void ExtraDataList_GetSound(const void*);
     bool Play(bool);
-    bool FUN_00ad8b60(float, float, float);
+    bool SetPosition(float, float, float);
 };
 
 extern TESObjectREFR* _g_thePlayer;
@@ -74,11 +74,11 @@ void __fastcall ExtraDataList_SetOpenCloseActivateRef(ExtraDataList*, LinkedRefe
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 void bhkWorld_Activate(NiAVObject*, bool, bool, int);
 void bhkWorld_RemoveObjects(void*, bool, bool);
-NiFixedString& FUN_0047a500();
-NiFixedString& FUN_0047a510();
+NiFixedString& GetOpenSequenceName_0047a500();
+NiFixedString& FindSequenceByName_0047a510();
 
 // @fnv 0x0047a560
-// src: XBOX_PDB 0x0047a560
+// src: XBOX_RETAIL_PDB 0x0047a560
 // pdb: BGSOpenCloseForm::HandleActivate | BGSOpenCloseForm.obj | retail, upstream name already matches, high
 // pdb params: apItemActivated, apActionRef, apOpenCloseForm
 // pdb locals: bhasanims, pmanager, po, popenSeq, pcloseSeq, pplayThisSeq, soundThisSeq, pDoor, bremovehavok, pdoor, pav, SoundHandle, loc, pocform, bopen
@@ -92,11 +92,11 @@ void BGSOpenCloseForm_HandleActivate(TESObjectREFR* apItemActivated, TESObjectRE
         if (apItemActivated->GetNiNode()->NiObjectNET::GetControllers())
         {
             NiTimeController* p3d = apItemActivated->GetNiNode()->NiObjectNET::GetControllers();
-            NiControllerManager* pAV = (NiControllerManager*)NiObject_DynamicCast(&DAT_011f36ac, (NiProperty*)p3d);
+            NiControllerManager* pAV = (NiControllerManager*)NiObject_DynamicCast(&controllerType_011f36ac, (NiProperty*)p3d);
             if (pAV)
             {
-                NiControllerSequence* pSeqA = pAV->NiControllerManager_GetSequenceByName(FUN_0047a500());
-                NiControllerSequence* pSeqB = pAV->NiControllerManager_GetSequenceByName(FUN_0047a510());
+                NiControllerSequence* pSeqA = pAV->NiControllerManager_GetSequenceByName(GetOpenSequenceName_0047a500());
+                NiControllerSequence* pSeqB = pAV->NiControllerManager_GetSequenceByName(FindSequenceByName_0047a510());
                 if (pSeqA && pSeqB)
                 {
                     bFlag = true;
@@ -119,7 +119,7 @@ void BGSOpenCloseForm_HandleActivate(TESObjectREFR* apItemActivated, TESObjectRE
                             p2c = pSeqB;
                             apItemActivated->CloseReference(OBJECT_ACTION_OBJECT_ACTION_OPEN);
                         }
-                        if (!*DAT_011c4c64.Bool() && apActionRef && apActionRef->IsActor() &&
+                        if (!*bAnimateDoorPhysics.Bool() && apActionRef && apActionRef->IsActor() &&
                             apActionRef != _g_thePlayer && apItemActivated->GetNiNode())
                         {
                             bool bSkip = true;
@@ -143,23 +143,23 @@ void BGSOpenCloseForm_HandleActivate(TESObjectREFR* apItemActivated, TESObjectRE
                                 }
                             }
                         }
-                        pAV->FUN_0047aa40(true);
-                        pAV->FUN_0047aab0(p2c, 0, 0, 1.0f, 0.0f, static_cast<NiControllerSequence*>(0));
-                        p2c->PathingLOSGridMap_SetSightRadius(-DAT_0101ab70);
+                        pAV->SetActive(true);
+                        pAV->ActivateSequence(p2c, 0, 0, 1.0f, 0.0f, static_cast<NiControllerSequence*>(0));
+                        p2c->PathingLOSGridMap_SetSightRadius(-kFloat_3p40282e38);
                         if (p28)
                         {
                             BSAudioSoundHandle h;
                             if (apActionRef == _g_thePlayer)
                             {
                                 h.ExtraDataList_GetSound(&((BSAudio2*)BSAudioS_::GetSingleton())
-                                                    ->GetSoundHandleByFormID_00ad73b0(p28->GetHavokWorldObjectCountInSceneGraph_0084e3a0(0x80000121u)));
+                                                    ->BSAudio_GetSoundHandleByNumericID(p28->GetFormID_0084e3a0_2(0x80000121u)));
                             }
                             else
                             {
                                 h.ExtraDataList_GetSound(
-                                    &((BSAudio2*)BSAudioS_::GetSingleton())->GetSoundHandleByFormID_00ad73b0(p28->GetHavokWorldObjectCountInSceneGraph_0084e3a0(0x102)));
+                                    &((BSAudio2*)BSAudioS_::GetSingleton())->BSAudio_GetSoundHandleByNumericID(p28->GetFormID_0084e3a0_2(0x102)));
                                 NiPoint3 pt = *static_cast<const TESObjectREFR*>(apItemActivated)->GetPos();
-                                h.FUN_00ad8b60(pt.x, pt.y, pt.z);
+                                h.SetPosition(pt.x, pt.y, pt.z);
                             }
                             h.Play(false);
                         }

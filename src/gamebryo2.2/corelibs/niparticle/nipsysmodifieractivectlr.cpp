@@ -12,24 +12,24 @@ void NiPSysAirFieldAirFrictionCtlr::CopyMemberData(NiPSysAirFieldAirFrictionCtlr
 }
 
 void __fastcall NiPSysModifierCtlr_NiPSysModifierCtlr(void*);
-extern int DAT_010c0d2c;
+extern int NiPSysModifierBoolCtlr_vtable;
 
 // @fnv 0x00c32b60
-// src: EXE 0x00c32b60
+// src: XBOX_RETAIL_PDB 0x00c32b60
 // pdb: NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr | NiPSysModifierBoolCtlr.obj | retail, upstream name already matches, high
 // pdb params: pcModifierName
 void* __fastcall NiPSysModifierBoolCtlr_NiPSysModifierBoolCtlr(void* pcModifierName)
 {
     NiPSysModifierCtlr_NiPSysModifierCtlr(pcModifierName);
-    *(int**)pcModifierName = &DAT_010c0d2c;
+    *(int**)pcModifierName = &NiPSysModifierBoolCtlr_vtable;
     return pcModifierName;
 }
 
-void* __fastcall FUN_00a532d0(void* p, int, bool bValue);
+void* __fastcall NiBoolInterpolator_Construct(void* p, int, bool bValue);
 
 // Reads a bool via virtual call at offset 0xf0, allocates a 0x18-byte BSFadeNode, and constructs it with that bool, returning null on allocation failure.
 // @fnv 0x00c32b80
-// src: XBOX_PDB 0x00c32b80
+// src: XBOX_RETAIL_PDB 0x00c32b80
 // pdb: NiPSysModifierBoolCtlr::CreatePoseInterpolator | NiPSysModifierBoolCtlr.obj | retail, upstream name already matches, high
 // pdb params: usIndex
 // pdb locals: bValue
@@ -39,48 +39,48 @@ void* __fastcall NiPSysModifierBoolCtlr_CreatePoseInterpolator(void* pThis, int,
     (*(void(__thiscall**)(void*, bool*))(*(int*)pThis + 0xf0))(pThis, &bValue);
     void* p = BSFadeNode::operator new(0x18);
     if (p)
-        return ((void*(__thiscall*)(void*, bool))FUN_00a532d0)(p, bValue);
+        return ((void*(__thiscall*)(void*, bool))NiBoolInterpolator_Construct)(p, bValue);
     return 0;
 }
 
 // @fnv 0x00c32bc0
-// src: GUESS 0x00c32bc0 (confidence: low)
-bool __fastcall Object_InvokeVirtualMethod_00c32bc0(const void* pThis, int, void* pkInterpolator, unsigned short usIndex)
+// src: XBOX_RETAIL_PDB 0x00c32bc0
+bool __fastcall InterpolatorIsCorrectType(const void* pThis, int, void* pkInterpolator, unsigned short usIndex)
 {
     return (*(bool(__thiscall**)(void*))(*(int*)pkInterpolator + 0xa4))(pkInterpolator);
 }
 
-struct FUN_00c29d50_shell
+struct NiPSysModifierActiveCtlr_View
 {
     void __thiscall NiPSysModifierActiveCtlr_GetTargetBoolValue(char* bValue);
 };
 
 // @fnv 0x00c29d50
-// src: XBOX_PDB 0x00c29d50
+// src: XBOX_DEBUG_PDB 0x00c29d50
 // pdb: NiPSysModifierActiveCtlr::GetTargetBoolValue | NiPSysModifierActiveCtlr.obj | debug, upstream name already matches, high
 // pdb params: bValue
-void __thiscall FUN_00c29d50_shell::NiPSysModifierActiveCtlr_GetTargetBoolValue(char* bValue)
+void __thiscall NiPSysModifierActiveCtlr_View::NiPSysModifierActiveCtlr_GetTargetBoolValue(char* bValue)
 {
     *bValue = *(char*)(*(int*)((char*)this + 0x3c) + 0x14);
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiPSysModifierActiveCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012026d0 (old: g_012026d0)
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiPSysModifierActiveCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012026d0 (old: g_012026d0)
 
 // @fnv 0x00c29d40
 // src: COMMUNITY 0x00c29d40
-GlobalObjectO2_00a7b610* __cdecl NiPSysModifierActiveCtlr_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl NiPSysModifierActiveCtlr_GetRTTI()
 {
     return &NiPSysModifierActiveCtlr_ms_RTTI;
 }
 
-extern char const* const g_012026d0_arg1;
+extern char const* const NiPSysModifierActiveCtlr_ms_RTTI_arg1;
 
 // @fnv 0x00c32be0
 // src: COMMUNITY 0x00c32be0
 const char* __cdecl NiPSysModifierBoolCtlr_GetRTTI()
 {
-    return reinterpret_cast<const char*>(&g_012026d0_arg1);
+    return reinterpret_cast<const char*>(&NiPSysModifierActiveCtlr_ms_RTTI_arg1);
 }
 
 struct BaseStandIn
@@ -89,14 +89,14 @@ struct BaseStandIn
 };
 struct PsStandIn
 {
-    NiPSysModifier* FUN_00c1b0f0(void*);
+    NiPSysModifier* GetModifier_00c1b0f0(void*);
 };
 struct StandIn
 {
     bool NiPSysModifierActiveCtlr_InterpTargetIsCorrectType(NiObjectNET*);
 };
 // @fnv 0x00c29dd0
-// src: XBOX_PDB 0x00c29dd0
+// src: XBOX_RETAIL_PDB 0x00c29dd0
 // pdb: NiPSysModifierActiveCtlr::InterpTargetIsCorrectType | NiPSysModifierActiveCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkTarget
 // pdb locals: pkModifier
@@ -105,13 +105,13 @@ bool StandIn::NiPSysModifierActiveCtlr_InterpTargetIsCorrectType(NiObjectNET* pk
     NiPSysModifier* pkModifier;
     if (!((BaseStandIn*)this)->IsTargetParticleSystem(pkTarget))
         return false;
-    pkModifier = ((PsStandIn*)pkTarget)->FUN_00c1b0f0((void*)((char*)this + 0x38));
+    pkModifier = ((PsStandIn*)pkTarget)->GetModifier_00c1b0f0((void*)((char*)this + 0x38));
     return pkModifier;
 }
 
 extern "C" void* __cdecl NiViewerStrings_NiGetViewerString_Title(const void*);
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiPSysModifierActiveCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012026d0 (old: g_012026d0)
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiPSysModifierActiveCtlr_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012026d0 (old: g_012026d0)
 // pdb: class NiPSysModifierActiveCtlr, size 0x40, bases: NiPSysModifierBoolCtlr, 0 members
 class NiPSysModifierActiveCtlr : public NiPSysModifierBoolCtlr
 {
@@ -122,10 +122,10 @@ public:
 
     void __thiscall GetViewerStrings_00c29e00(StrArr*);
     void CopyMemberData(NiPSysModifierActiveCtlr* destination, void* cloning);
-    NiPSysModifierActiveCtlr* CreateClone_00c29d80(void* cloning);
+    NiPSysModifierActiveCtlr* CreateClone(void* cloning);
 };
 // @fnv 0x00c29e00
-// src: XBOX_PDB 0x00c29e00
+// src: XBOX_RETAIL_PDB 0x00c29e00
 // pdb: NiPSysModifierActiveCtlr::GetViewerStrings | NiPSysModifierActiveCtlr.obj | retail, object-file run extension, low
 // pdb params: pkStrings
 void __thiscall NiPSysModifierActiveCtlr::GetViewerStrings_00c29e00(StrArr* pArray)
@@ -139,7 +139,7 @@ void __thiscall NiPSysModifierActiveCtlr::GetViewerStrings_00c29e00(StrArr* pArr
     pArray->SetAt(uiIndex, p);
 }
 
-// FUN_00c29d60 (0x00c29d60, 31 bytes)
+// SetTargetBoolValue (0x00c29d60, 31 bytes)
 //
 //   mov edx, dword ptr [ecx + 0x3c]      ; target = this->unk3c
 //   mov eax, dword ptr [esp + 4]          ; the 4-byte stack argument
@@ -235,7 +235,7 @@ struct FNV_C29D60_Owner
 };
 
 // @fnv 0x00c29d60
-// src: XBOX_PDB 0x00c29d60
+// src: XBOX_DEBUG_PDB 0x00c29d60
 // pdb: NiPSysModifierActiveCtlr::SetTargetBoolValue | NiPSysModifierActiveCtlr.obj | debug, upstream name already matches, high
 // pdb params: bValue
 void FNV_C29D60_Owner::NiPSysModifierActiveCtlr_SetTargetBoolValue(unsigned int bValue)
@@ -247,26 +247,26 @@ void FNV_C29D60_Owner::NiPSysModifierActiveCtlr_SetTargetBoolValue(unsigned int 
 }
 
 // @fnv 0x00c29d80
-// src: XBOX_PDB 0x00c29d80
+// src: XBOX_RETAIL_PDB 0x00c29d80
 // pdb: NiPSysModifierActiveCtlr::CreateClone | NiPSysModifierActiveCtlr.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::CreateClone_00c29d80(void* pvCloning)
+NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::CreateClone(void* pvCloning)
 {
     NiPSysModifierActiveCtlr* pkClone = new NiPSysModifierActiveCtlr;
     CopyMemberData(pkClone, pvCloning);
     return pkClone;
 }
 
-extern "C" void __cdecl jmp_0xc32bf0();
+extern "C" void __cdecl LinkObject_00c32bf0();
 
 // @fnv 0x00c29d30
-// src: XBOX_PDB 0x00c29d30
+// src: XBOX_DEBUG_PDB 0x00c29d30
 // pdb: NiPSysModifierActiveCtlr::LinkObject | NiPSysModifierActiveCtlr.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiPSysModifierActiveCtlr_LinkObject()
 {
-    jmp_0xc32bf0();
+    LinkObject_00c32bf0();
 }
 
 #include <windows.h>
@@ -281,20 +281,20 @@ struct RefCountedStandIn
 
 struct NewStandIn
 {
-    RefCountedStandIn* FUN_00a52f00(void* pArg);
+    RefCountedStandIn* NiBoolTimelineInterpolator_Construct(void* pArg);
 };
 
 struct ArgStandIn
 {
     char unk00[0xd8];
     unsigned int m_d8;
-    void* FUN_00a63430();
+    void* GetLoadedObject_00a63430();
 };
 
 // The shared header does not declare the bool-controller LinkObject override.
 // This fastcall helper preserves its thiscall ABI while using the shared layout.
 // @fnv 0x00c32bf0
-// src: XBOX_PDB 0x00c32bf0
+// src: XBOX_RETAIL_PDB 0x00c32bf0
 // pdb: NiPSysModifierBoolCtlr::LinkObject | NiPSysModifierBoolCtlr.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: pkBoolData
@@ -306,12 +306,12 @@ void __fastcall NiPSysModifierBoolCtlr_LinkObject(NiPSysModifierBoolCtlr* contro
     {
         return;
     }
-    void* pSource = arg->FUN_00a63430();
+    void* pSource = arg->GetLoadedObject_00a63430();
     void* n = Object_DispatchCommandFour(0x20);
     RefCountedStandIn* pNew;
     if (n != 0)
     {
-        pNew = ((NewStandIn*)n)->FUN_00a52f00(pSource);
+        pNew = ((NewStandIn*)n)->NiBoolTimelineInterpolator_Construct(pSource);
     }
     else
     {

@@ -26,7 +26,7 @@ extern unsigned int __cdecl GetEncodedIntegerSize(unsigned int value);
 extern void __cdecl WriteEncodedInteger(char* destination, unsigned int value);
 extern "C" void* __cdecl memcpy(void* destination, const void* source, unsigned int size);
 
-struct FUN_008659c0_Buffer;
+struct BGSSaveFormBuffer_Buffer;
 
 // The shared reference layout is used throughout. These non-virtual save/load
 // entry points are not declared by TESObjectREFR.h yet; this adapter adds no data.
@@ -35,13 +35,14 @@ class ReferenceSubBufferAccess : public TESObjectREFR
 public:
     void LoadHavokData(BGSLoadFormBuffer* apLoadGameBuffer);
     void SaveAnimation(void* buffer);
-    void SaveHavokData(FUN_008659c0_Buffer* apSaveGameBuffer);
+    void SaveHavokData(BGSSaveFormBuffer_Buffer* apSaveGameBuffer);
 };
 
 typedef LockFreeMap<TESObjectREFR*, BSTreeNode*>::ThreadSafeHashTableNode QueuedHashListNode;
 typedef LockFreeMap<TESObjectREFR*, BSTreeNode*>::ThreadSafePointer<QueuedHashListNode> QueuedMarkedPointer;
 
 // @fnv 0x008655a0
+// src: XBOX_RETAIL_PDB 0x008655a0
 // pdb: BGSLoadGameSubBuffer::LoadGame | BGSLoadGameSubBuffer.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: pbuffer, isize, isubBufferSize, ivariableValueSize, pheader
@@ -77,6 +78,7 @@ void BGSLoadGameSubBuffer::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
 // Loads a queued sub-buffer, resolves the form key, and stores the loaded reference in the map for the given type.
 // @fnv 0x008652f0
+// src: XBOX_DEBUG_PDB 0x008652f0
 // pdb: BGSSaveLoadQueuedSubBufferMap::QueueSubBuffer | BGSLoadGameSubBuffer.obj | debug, object-file gap fill, medium
 // pdb params: aeType, apLoadFormBuffer, apParentForm
 // pdb locals: subBuffer, pform
@@ -126,6 +128,7 @@ BGSLoadFormBuffer* BGSLoadGameSubBuffer::CreateLoadFormBuffer(TESForm* apForm)
 
 // Resolves the form's load buffer and loads its queued animation for actors, or logs an error for non-references and actors without animation.
 // @fnv 0x00864b00
+// src: XBOX_RETAIL_PDB 0x00864b00
 // pdb: BGSLoadGameSubBuffer::LoadAnimation | BGSLoadGameSubBuffer.obj | retail, string-set bridge, high
 // pdb params: apForm
 // pdb locals: b1stPerson, ploadFormBuffer, pref, panimation
@@ -170,6 +173,7 @@ void BGSLoadGameSubBuffer::RestoreAnimation(TESForm* apForm)
 
 // Iterates the queued sub-buffer for the given type, loading or deferring each form, then clears the map.
 // @fnv 0x00865390
+// src: XBOX_DEBUG_PDB 0x00865390
 // pdb: BGSSaveLoadQueuedSubBufferMap::LoadQueuedSubBuffers | BGSLoadGameSubBuffer.obj | debug, object-file gap fill, medium
 // pdb params: aeType
 // pdb locals: it, pref, pactor, bhas3D, pform, subBuffer
@@ -258,7 +262,7 @@ void BGSLoadGameSubBuffer::LoadCharController(TESForm* apForm)
             if (mobile->GetPhysicsCharacterController())
             {
                 MiddleHighProcess* process = reinterpret_cast<MiddleHighProcess*>(
-                    mobile->FUN_008d8520());
+                    mobile->BSShaderNoLightingProperty_GetBaseTexture());
                 TargetDoorController* saved = reinterpret_cast<TargetDoorController*>(process);
                 reinterpret_cast<MiddleHighProcess*>(saved)->ReadAnimationState(loadBuffer);
             }
@@ -277,6 +281,7 @@ void BGSLoadGameSubBuffer::LoadCharController(TESForm* apForm)
 }
 
 // @fnv 0x00865360
+// src: XBOX_DEBUG_PDB 0x00865360
 // pdb: BGSSaveLoadQueuedSubBufferMap::LoadAllQueuedSubBuffers | BGSLoadGameSubBuffer.obj | debug, object-file gap fill, medium
 void LoadGameSubBufferQueue::QueueAnimationAndCharController()
 {
@@ -287,6 +292,7 @@ void LoadGameSubBufferQueue::QueueAnimationAndCharController()
 
 // Empty constructor for the class; performs no initialization.
 // @fnv 0x008651d0
+// src: XBOX_RETAIL_PDB 0x008651d0
 // pdb: BGSSaveLoadQueuedSubBufferMap::BGSSaveLoadQueuedSubBufferMap | BGSLoadGameSubBuffer.obj | retail, call graph, high
 LoadGameSubBufferQueue::LoadGameSubBufferQueue()
 {}
@@ -353,12 +359,12 @@ void SubBufferMap::GetNextEntry(void*& apPosition, TESForm*& key, SubBufferValue
 
 struct Holder
 {
-    void FUN_0085efc0(DummyPointerMap*, unsigned int, unsigned short);
+    void QueueBufferLoad(DummyPointerMap*, unsigned int, unsigned short);
     void TESSaveLoadGame_QueueAnimationLoad(TESForm*, unsigned short);
 };
-// Looks up the parent form's ID in the map at offset 0x58; if present, uses 0 instead, then passes the ID and type to FUN_0085efc0.
+// Looks up the parent form's ID in the map at offset 0x58; if present, uses 0 instead, then passes the ID and type to QueueBufferLoad.
 // @fnv 0x0085f010
-// src: COMMUNITY 0x0085f010
+// src: XBOX_RETAIL_PDB 0x0085f010
 // pdb: TESSaveLoadGame::QueueAnimationLoad | TESSaveLoadGame.obj | retail, upstream name already matches, high
 // pdb params: apRef, aiSize
 // pdb locals: pbuffer, iformID
@@ -368,11 +374,12 @@ void Holder::TESSaveLoadGame_QueueAnimationLoad(TESForm* apRef, unsigned short a
     unsigned int formID = apRef->GetFormID();
     if ((*(const DummyPointerMap**)((char*)this + 0x58))->GetAt(formID, uiExistingValue))
         formID = 0;
-    FUN_0085efc0(*(DummyPointerMap**)((char*)this + 0x58), formID, aiSize);
+    QueueBufferLoad(*(DummyPointerMap**)((char*)this + 0x58), formID, aiSize);
 }
 
 // Reads a size from the buffer, writes it to the save game buffer, then writes the following data of that size.
 // @fnv 0x00865510
+// src: XBOX_RETAIL_PDB 0x00865510
 // pdb: BGSLoadGameSubBuffer::SaveGame | BGSLoadGameSubBuffer.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 // pdb locals: padvancedBuffer, isize
@@ -387,32 +394,33 @@ void BGSLoadGameSubBuffer::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     apSaveGameBuffer->WriteAtOffset(padvancedBuffer, isize, 1);
 }
 
-struct FUN_00865660_This
+struct NiTMap_TESForm_BGSLoadGameSubBuffer
 {
     void* vtable;
     void NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer(unsigned int);
-    FUN_00865660_This* Construct(unsigned int);
+    NiTMap_TESForm_BGSLoadGameSubBuffer* Construct(unsigned int);
 };
-extern int DAT_01082288;
-// Calls FUN_008656c0 with size, sets the vtable to DAT_01082288, and returns this.
+extern int _NiTMap_PAVTESForm_vtable;
+// Calls NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer with size, sets the vtable to _NiTMap_PAVTESForm_vtable, and returns this.
 // @fnv 0x00865660
+// src: XBOX_DEBUG_PDB 0x00865660
 // pdb: NiTMap<TESForm *,BGSLoadGameSubBuffer>::NiTMap<TESForm *,BGSLoadGameSubBuffer> | BGSLoadGameSubBuffer.obj | debug, object-file gap fill, medium
 // pdb params: uiHashSize
-FUN_00865660_This* FUN_00865660_This::Construct(unsigned int size)
+NiTMap_TESForm_BGSLoadGameSubBuffer* NiTMap_TESForm_BGSLoadGameSubBuffer::Construct(unsigned int size)
 {
     NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer(size);
-    vtable = (void*)&DAT_01082288;
+    vtable = (void*)&_NiTMap_PAVTESForm_vtable;
     return this;
 }
 
-struct Dummy00865690
+struct DestroyAndFreeIfFlagged_Dummy
 {
     void* DestroyAndFreeIfFlagged(unsigned int);
 };
 // Destructs the NiTMap_TESForm___BGSLoadGameSubBuffer_ object and, if bit 0 of flags is set, frees it with operator delete; returns this.
 // @fnv 0x00865690
 // pdb: NiTMap<TESForm *,BGSLoadGameSubBuffer>::`scalar deleting destructor' | BGSLoadGameSubBuffer.obj | retail, vtable slot, high
-void* Dummy00865690::DestroyAndFreeIfFlagged(unsigned int flags)
+void* DestroyAndFreeIfFlagged_Dummy::DestroyAndFreeIfFlagged(unsigned int flags)
 {
     ((NiTMap_TESForm___BGSLoadGameSubBuffer_*)this)
         ->NiTMap_TESForm___BGSLoadGameSubBuffer_::~NiTMap_TESForm___BGSLoadGameSubBuffer_();
@@ -423,6 +431,7 @@ void* Dummy00865690::DestroyAndFreeIfFlagged(unsigned int flags)
 
 // Loads queued havok data into the form if it is a reference, otherwise logs an error, then deletes the load buffer.
 // @fnv 0x00864d80
+// src: XBOX_RETAIL_PDB 0x00864d80
 // pdb: BGSLoadGameSubBuffer::LoadHavokData | BGSLoadGameSubBuffer.obj | retail, string-set bridge, high
 // pdb params: apForm
 // pdb locals: ploadFormBuffer, pref
@@ -442,24 +451,24 @@ void BGSLoadGameSubBuffer::LoadHavokData(TESForm* apForm)
 
 extern void* __cdecl NiMalloc(unsigned int);
 void* __cdecl memset(void*, int, unsigned int);
-extern int DAT_010822a8;
-struct FUN_008656c0_This
+extern int NiTMapBase_V_DFALL_V_NiTMapItem_PAVTESForm_vtable;
+struct NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_Class
 {
     void* vtable;
     unsigned int m_uiCount;
     void* m_pItems;
     unsigned int m_uiSize;
-    FUN_008656c0_This* NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer(unsigned int count);
+    NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_Class* NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer(unsigned int count);
 };
 // Sets the vtable, stores count, allocates count*4 bytes for m_pItems, zeroes them, and returns this.
 // @fnv 0x008656c0
 // src: COMMUNITY 0x008656c0
 // pdb: BGSSaveLoadQueuedSubBufferMap::LoadAllQueuedSubBuffers | BGSLoadGameSubBuffer.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiTMapBase<DFALL<NiTMapItem<TESForm *,BGSLoadGameSubBuffer> >,TESForm *,BGSLoadGameSubBuffer>::NiTMapBase<DFALL<NiTMapItem<TESForm *,BGSLoadGameSubBuffer> >,TESForm *,BGSLoadGameSubBuffer>
-FUN_008656c0_This* FUN_008656c0_This::NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer(unsigned int count)
+NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_Class* NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_Class::NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer_NiTMapBase_DFALL_NiTMapItem_TESForm_BGSLoadGameSubBuffer_TESForm_BGSLoadGameSubBuffer(unsigned int count)
 {
     unsigned int uiBytes;
-    vtable = (void*)&DAT_010822a8;
+    vtable = (void*)&NiTMapBase_V_DFALL_V_NiTMapItem_PAVTESForm_vtable;
     m_uiCount = count;
     m_uiSize = 0;
     uiBytes = m_uiCount << 2;
@@ -541,19 +550,20 @@ class QueuedSubBufferTable
     void RemoveAll();
 };
 
-class FUN_00865220
+class BGSSaveLoadQueuedSubBufferMap_View
 {
   public:
     QueuedSubBufferTable m_akMaps[3];
 
-    ~FUN_00865220();
+    ~BGSSaveLoadQueuedSubBufferMap_View();
 };
 
 // Frees every queued sub-buffer value in each of the three maps, then removes all entries from each map.
 // @fnv 0x00865220
+// src: XBOX_DEBUG_PDB 0x00865220
 // pdb: BGSSaveLoadQueuedSubBufferMap::~BGSSaveLoadQueuedSubBufferMap | BGSLoadGameSubBuffer.obj | debug, object-file gap fill, medium
 // pdb locals: i, it, pform, subBuffer
-FUN_00865220::~FUN_00865220()
+BGSSaveLoadQueuedSubBufferMap_View::~BGSSaveLoadQueuedSubBufferMap_View()
 {
     for (unsigned int i = 0; i < 3; i++)
     {
@@ -610,6 +620,7 @@ extern F4F20Counter* g_pF4F20Counter;
 void __cdecl F4F20Log(const char* pcFormat, ...);
 
 // @fnv 0x00864f20
+// src: XBOX_RETAIL_PDB 0x00864f20
 // pdb: BGSLoadGameSubBuffer::SaveAnimation | BGSLoadGameSubBuffer.obj | retail, upstream name already matches, high
 // pdb params: apForm
 // pdb locals: saveFormBuffer, pref
@@ -631,19 +642,19 @@ void BGSLoadGameSubBuffer::SaveAnimation(TESForm* apForm)
     }
 }
 
-extern "C" const char DAT_01082228[];
-struct FUN_008c71b0
+extern "C" const char str_SAVELOADFormPassedTo[];
+struct ConstructChangeFlags_Class
 {
     unsigned int value;
-    explicit FUN_008c71b0(unsigned int v);
-    FUN_008c71b0(const FUN_008c71b0& other);
+    explicit ConstructChangeFlags_Class(unsigned int v);
+    ConstructChangeFlags_Class(const ConstructChangeFlags_Class& other);
 };
-struct SaveContext_00851110
+struct GetConstant27_SaveContext
 {
     void* GetConstant27();
 };
-extern "C" SaveContext_00851110* DAT_011de134;
-struct FUN_008659c0_Buffer
+extern "C" GetConstant27_SaveContext* travelSave_011de134;
+struct BGSSaveFormBuffer_Buffer
 {
     void* vtable;
     char* data;
@@ -654,10 +665,10 @@ struct FUN_008659c0_Buffer
     TESForm* form;
     unsigned int flags;
     void* stream;
-    FUN_008659c0_Buffer();
-    ~FUN_008659c0_Buffer();
-    void InitFormEntry(unsigned int formID, FUN_008c71b0 flags, TESBoundObject* base, void* context);
-    void FUN_0050f9c0(TESForm* form);
+    BGSSaveFormBuffer_Buffer();
+    ~BGSSaveFormBuffer_Buffer();
+    void InitFormEntry(unsigned int formID, ConstructChangeFlags_Class flags, TESBoundObject* base, void* context);
+    void SetSpeakerIdle(TESForm* form);
 };
 // Saves a reference form to a sub-buffer, or logs a warning if the form is not a reference.
 // @fnv 0x00865020
@@ -670,15 +681,15 @@ void BGSLoadGameSubBuffer::SaveHavokData(TESForm* apForm)
     if (apForm->GetIsReference())
     {
         ReferenceSubBufferAccess* ref = static_cast<ReferenceSubBufferAccess*>(apForm);
-        FUN_008659c0_Buffer buffer;
-        buffer.InitFormEntry(apForm->GetFormID(), FUN_008c71b0(4), reinterpret_cast<TESBoundObject*>(apForm->FUN_00401170()),
-                            DAT_011de134->GetConstant27());
-        buffer.FUN_0050f9c0(apForm);
+        BGSSaveFormBuffer_Buffer buffer;
+        buffer.InitFormEntry(apForm->GetFormID(), ConstructChangeFlags_Class(4), reinterpret_cast<TESBoundObject*>(apForm->GetFormType_00401170()),
+                            travelSave_011de134->GetConstant27());
+        buffer.SetSpeakerIdle(apForm);
         ref->SaveHavokData(&buffer);
         RenderCopyData(reinterpret_cast<BGSSaveFormBuffer*>(&buffer));
     }
     else
     {
-        LogWarning(DAT_01082228, apForm->GetName(), apForm->GetFormID());
+        LogWarning(str_SAVELOADFormPassedTo, apForm->GetName(), apForm->GetFormID());
     }
 }

@@ -56,7 +56,7 @@ struct Obj
     void FireMotionEvent(Body* b, Listener* l, int a, int c);
 };
 
-// Computes transforms from the body's shape motion, updates m40/m50 vectors, calls FUN_00de44c0/FUN_00de4530, then fires the listener with both vectors.
+// Computes transforms from the body's shape motion, updates m40/m50 vectors, calls drawPivots/drawBodyFrames, then fires the listener with both vectors.
 // @fnv 0x00de8090
 void Obj::FireMotionEvent(Body* apBody, Listener* apListener, int aiArg, int aiArg2)
 {
@@ -71,9 +71,9 @@ void Obj::FireMotionEvent(Body* apBody, Listener* apListener, int aiArg, int aiA
     hkVector4* pVec40;
     hkVector4* pVec50;
     pVec50 = &m50;
-    pVec50->setTransformedPos_00c7f640(t, pMotion->v20);   // 0x00c7f640 = hkVector4::_setTransformedPos
+    pVec50->SetTransformedPoint_00c7f640(t, pMotion->v20);   // 0x00c7f640 = hkVector4::_setTransformedPos
     pVec40 = &m40;
-    pVec40->setTransformedPos_00c7f640(r, pMotion->v10);
+    pVec40->SetTransformedPoint_00c7f640(r, pMotion->v10);
     hkpConstraintDrawer_drawPivots(aiArg, aiArg2);
     hkpConstraintDrawer_drawBodyFrames(aiArg, aiArg2);
     apListener->Fire(pVec40, pVec50, 0xffff0000, aiArg, aiArg2);

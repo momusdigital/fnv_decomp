@@ -8,7 +8,7 @@ struct TargetLocation
     float radius;
     TargetLocation();
     ~TargetLocation();
-    void FUN_0067f4d0(TargetLocation*, int);
+    void PackageLocation_Copy(TargetLocation*, int);
 };
 // The shared class does not declare this copy overload. Keep its implementation
 // in a fieldless derived helper so all data layout comes from the shared class.
@@ -17,6 +17,7 @@ struct DialoguePackageDataCopy : TESDialoguePackageData
     void Copy(TESPackageData*);
 };
 // @fnv 0x0067b310
+// src: XBOX_RETAIL_PDB 0x0067b310
 // pdb: TESDialoguePackageData::Copy | PackageDataDialogue.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -36,7 +37,7 @@ void DialoguePackageDataCopy::Copy(TESPackageData* apCopy)
         if (source->pTargetLocation)
         {
             pTargetLocation = new TargetLocation;
-            pTargetLocation->FUN_0067f4d0(source->pTargetLocation, 0);
+            pTargetLocation->PackageLocation_Copy(source->pTargetLocation, 0);
         }
         ptopic = source->ptopic;
         bDoNotControlTarget = source->bDoNotControlTarget;

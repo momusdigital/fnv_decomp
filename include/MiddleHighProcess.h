@@ -182,7 +182,7 @@ public:
     virtual void ResetCurrentPackage(); // RTTI slot 145
     void SetAnimation(Animation*);
     void RefreshActorPackage(Actor*);
-    void ProcessCombat_0091db40(Actor*);
+    void MiddleHighProcess_ProcessCombat(Actor*);
     void BGSTerrainManager_SetNeedsImmediateUpdate(unsigned char);
     bool BSCriticalSection_TryLock();
     void Revert(BGSLoadFormBuffer*);

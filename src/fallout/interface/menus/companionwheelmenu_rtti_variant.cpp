@@ -25,31 +25,31 @@ extern "C" float __cdecl LogFloat(float);
 float NiATan(float fValue);
 extern "C" void __cdecl CompanionWheelMenu_Close(int);
 void __fastcall CompanionWheelMenu_Do_Talk(int thisPtr);
-extern bool __cdecl _FUN_004b71d0();
-struct FUN_00755680_shell
+extern bool __cdecl InterfaceManager_Has360Controller_004b71d0();
+struct InterfaceManager_View
 {
     bool __thiscall InterfaceManager_GetMouseVisible();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_008a7760_holder
+struct Actor_holder
 {
     void __thiscall OpenDialogMenu();
 };
-MagicCaster* __cdecl _FUN_004b7210();
-extern int DAT_011d92b8;
+MagicCaster* __cdecl GetMaximumDepth();
+extern int g_pkMenu755_011d92b8;
 void __cdecl InterfaceManager_PlayMenuSound(int);
 unsigned int __cdecl gm_GetTickCount(void);
 float __cdecl NiATan(float fValue);
-int __cdecl _FUN_00ec7d40(int value);
+int __cdecl ConvertFloatToInt(int value);
 extern char $SG3295[];
-extern double _DAT_01012060;
-extern double DAT_01071e20;
-extern float DAT_01071e28;
-extern float DAT_01071e2c;
-extern double _DAT_0104eea0;
-extern short DAT_011d8a5c;
-extern short DAT_011d8a5e;
-extern short DAT_011d8a74;
+extern double _gModifierZero_01012060_2;
+extern double kDouble_3p14159;
+extern float kFloat_4p71238;
+extern float kFloat_1p57075;
+extern double kDouble_6p28318;
+extern short g_sPreviousThumbLX;
+extern short g_sPreviousThumbLY;
+extern short g_sCurrentThumbLX;
 struct MenuFactory
 {
     Menu* Tile_GetMenu();
@@ -61,7 +61,7 @@ extern "C" bool __cdecl Interface_IsTopMenuID(int);
 bool __cdecl Interface_IsTopMenuID(int);
 struct PackageNode
 {
-    PackageNode* FUN_00726070();
+    PackageNode* BSstrcat_00726070();
 };
 struct ActorLevelInfo
 {
@@ -88,7 +88,7 @@ struct ActorExtraData
 };
 struct ActorLock
 {
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
 };
 extern Actor* interactionPlayer;
 struct DialogueDisplay
@@ -99,13 +99,13 @@ extern DialogueDisplay dialogueDisplay;
 void Interface_QueueMenuCreate(int, Actor*, unsigned int, int, int, int);
 struct InputState
 {
-    void FUN_00ad8780();
+    void SetAudioState_00ad8780();
 };
 InputState* __stdcall BSAudio_QInstance(int);
 int Interface_GetMenuModeType();
 struct MessageSetting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
 extern MessageSetting lockedMessage;
 int sprintf(char*, const char*, ...);
@@ -138,36 +138,36 @@ struct TopicInfoQ
 {
     TESQuest* GetQuest();
 };
-struct CStringArg_757690
+struct ImageSpaceManager_CStringArg
 {
     unsigned data;
     unsigned length;
-    ~CStringArg_757690();
+    ~ImageSpaceManager_CStringArg();
     unsigned __thiscall BSStringT_char_Length();
     int __thiscall Modelloader_GetReferencedThis();
     int __thiscall Modelloader_GetReferencedThis(int);
 };
-struct CValueArg_757690
+struct SetItemTextAndValue_CValueArg
 {
     unsigned value;
     unsigned kind;
     unsigned other;
-    ~CValueArg_757690();
-    int __thiscall FUN_00ad8b30();
+    ~SetItemTextAndValue_CValueArg();
+    int __thiscall GetDuration();
 };
-struct CInterface_757690
+struct SetItemTextAndValue_CInterface
 {
-    unsigned char* __thiscall FUN_00408d60();
+    unsigned char* __thiscall Bool_00408d60();
 };
-struct CRandom_757690
+struct SetItemTextAndValue_CRandom
 {
-    float* __thiscall Setting_Float_00403e20();
+    float* __thiscall Float_00403e20();
 };
-extern CInterface_757690 DAT_011d8928;
-extern CRandom_757690 DAT_011d2178;
-extern double DAT_01012060;
-extern double DAT_01017b70;
-unsigned __cdecl FUN_00ec6130(int);
+extern SetItemTextAndValue_CInterface bGeneralSubtitles;
+extern SetItemTextAndValue_CRandom fNoticeTextTimePerCharacter;
+extern double _gModifierZero_01012060;
+extern double kDouble_1000;
+unsigned __cdecl _strlen_00ec6130(int);
 unsigned __cdecl Cmd_GetSessionTime_Execute();
 namespace ScriptAnimation {
 struct Reference;
@@ -178,15 +178,15 @@ struct ResultList
 {
     int head, tail, count;
     ~ResultList();
-    void FUN_00ad8e60(void (*)(unsigned int), unsigned int);
+    void SetCompletionCallback(void (*)(unsigned int), unsigned int);
 };
 void TESObjectREFR_SayToCallBack(unsigned int);
 struct Sequence
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    void FUN_0083c7b0();
-    int FUN_0083c820();
-    void FUN_0083c850(int);
+    unsigned int GetFormID_0084e3a0_2();
+    void FirstResponse();
+    int GetCurrentResponse();
+    void RunResult_Class(int);
     ~Sequence();
 };
 struct Idle
@@ -455,10 +455,10 @@ struct Reference
     virtual void v257();
     virtual ResultList PlayActor(Idle*, Actor*, bool, bool, int, int);
     void TESObjectREFR_SetSayToTopic(Idle*);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     void TESObjectREFR_SetSayToTopicInfo(unsigned int);
-    Reference* FUN_005e3fa0();
-    void FUN_00484490();
+    Reference* GetProgressValue_005e3fa0();
+    void TESForm_SetTemporary();
     void TESObjectREFR_SetObjectReference(void*);
     void TESObjectREFR_SetLocationOnReference(void*);
 };
@@ -878,13 +878,13 @@ struct Process
     virtual void v411();
     virtual void v412();
     virtual int GetState(int);
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 };
-extern Actor* DAT_011dea3c;
-extern Setting DAT_011cd378;
-extern const float DAT_01012054;
-extern const char DAT_011846d4, DAT_011841cc;
-Actor* FUN_00ec43fb(Reference*, int, const void*, const void*, int);
+extern Actor* g_thePlayer_011dea3c_2;
+extern Setting iSpeakSoundLipDistance;
+extern const float kFloat_m1_01012054;
+extern const char RTTI_Actor, _FNV_RTTI_TESObjectREFR;
+Actor* FNV_DynamicCast_00ec43fb(Reference*, int, const void*, const void*, int);
 // 0x004f8960: no arguments on the stack; ECX carries the Actor.
 int __fastcall GetActorAnimationAction(Actor*);
 void Script_SetActionFlag(Idle*, void*, int);
@@ -916,83 +916,83 @@ bool Cmd_Say_Execute(void* paramInfo, void* scriptData, Reference* source, void*
         forceFlag4 = true;
     if (_usePriority > 0)
         priorityFlag = true;
-    Actor* actor = FUN_00ec43fb(source, 0, &DAT_011841cc, &DAT_011846d4, 0);
-    int previous = *DAT_011cd378.Setting_Int();
-    DAT_011cd378.ProcessAndReturnValue_0045ce80(0x7fffffff);
+    Actor* actor = FNV_DynamicCast_00ec43fb(source, 0, &_FNV_RTTI_TESObjectREFR, &RTTI_Actor, 0);
+    int previous = *iSpeakSoundLipDistance.Setting_Int();
+    iSpeakSoundLipDistance.SetValue_0045ce80(0x7fffffff);
     if (idleVal)
     {
         if (actor)
         {
-            if (reinterpret_cast<Process*>(actor->FUN_008d8520()) && !reinterpret_cast<Reference*>(actor)->IsDead(1))
+            if (reinterpret_cast<Process*>(actor->BSShaderNoLightingProperty_GetBaseTexture()) && !reinterpret_cast<Reference*>(actor)->IsDead(1))
             {
-                actor->fSayToFailVoiceTimer = DAT_01012054;
-                reinterpret_cast<Process*>(actor->FUN_008d8520())->SetAlert(0);
-                reinterpret_cast<Process*>(actor->FUN_008d8520())->Reset();
-                if (!actor->FUN_00931850())
+                actor->fSayToFailVoiceTimer = kFloat_m1_01012054;
+                reinterpret_cast<Process*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->SetAlert(0);
+                reinterpret_cast<Process*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->Reset();
+                if (!actor->GetCurrentProcessLevel_00931850())
                 {
-                    int state = reinterpret_cast<Process*>(actor->FUN_008d8520())->GetState(2);
-                    reinterpret_cast<Process*>(actor->FUN_008d8520())->SetState(0);
-                    reinterpret_cast<Process*>(actor->FUN_008d8520())->RestoreState(state);
-                    reinterpret_cast<Process*>(actor->FUN_008d8520())->Update();
+                    int state = reinterpret_cast<Process*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->GetState(2);
+                    reinterpret_cast<Process*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->SetState(0);
+                    reinterpret_cast<Process*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->RestoreState(state);
+                    reinterpret_cast<Process*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->Update();
                 }
                 else if (immediateA)
                 {
                     reinterpret_cast<Reference*>(actor)->TESObjectREFR_SetSayToTopic(idleVal);
                     Sequence* chosen = idleVal->TESTopic_CreateDialogueItem(reinterpret_cast<Reference*>(actor), 0, 0, 0, 0);
                     if (chosen)
-                        source->TESObjectREFR_SetSayToTopicInfo(chosen->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                        source->TESObjectREFR_SetSayToTopicInfo(chosen->GetFormID_0084e3a0_2());
                     ResultList events = reinterpret_cast<Reference*>(actor)->PlayActor(idleVal, actor, immediateFlag4, priorityFlag, 0, 0);
-                    events.FUN_00ad8e60(TESObjectREFR_SayToCallBack, source->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                    events.SetCompletionCallback(TESObjectREFR_SayToCallBack, source->GetFormID_0084e3a0_2());
                     return true;
                 }
-                if (DAT_011dea3c->FUN_0094df60() || reinterpret_cast<Process*>(actor->FUN_008d8520())->FUN_0045cd60() != 0 ||
+                if (g_thePlayer_011dea3c_2->IsSleepingOrResting_0094df60() || reinterpret_cast<Process*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->GetNext_0045cd60() != 0 ||
                     (actor->GetEssential() && GetActorAnimationAction(actor) == 6))
                 {
                     Sequence* selected = idleVal->TESTopic_CreateDialogueItem(reinterpret_cast<Reference*>(actor), 0, 0, 0, 1);
                     if (selected)
                     {
-                        selected->FUN_0083c7b0();
-                        int unused = selected->FUN_0083c820();
-                        selected->FUN_0083c850(0);
-                        selected->FUN_0083c850(1);
+                        selected->FirstResponse();
+                        int unused = selected->GetCurrentResponse();
+                        selected->RunResult_Class(0);
+                        selected->RunResult_Class(1);
                         Script_SetActionFlag(idleVal, actor->BSFile_GetDevice(), 0x40000);
                         delete selected;
                     }
                 }
                 else
-                    reinterpret_cast<Process*>(actor->FUN_008d8520())->Play(actor, idleVal, forceFlag4, 0, 1, 1);
+                    reinterpret_cast<Process*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->Play(actor, idleVal, forceFlag4, 0, 1, 1);
             }
-            else if (reinterpret_cast<Process*>(actor->FUN_008d8520()))
+            else if (reinterpret_cast<Process*>(actor->BSShaderNoLightingProperty_GetBaseTexture()))
             {
                 Script_SetActionFlag(idleVal, actor->BSFile_GetDevice(), 0x40000);
-                reinterpret_cast<Process*>(actor->FUN_008d8520())->Clear(0);
+                reinterpret_cast<Process*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->Clear(0);
             }
         }
         else if (source && object4)
         {
             Reference* created = TESObjectREFR_CreateReference(59, 0);
-            created->FUN_00484490();
+            created->TESForm_SetTemporary();
             created->TESObjectREFR_SetObjectReference(object4);
             created->TESObjectREFR_SetLocationOnReference(source->GetParent());
             source->TESObjectREFR_SetSayToTopic(idleVal);
             Sequence* chosen2 = idleVal->TESTopic_CreateDialogueItem(created, 0, 0, 0, 0);
             if (chosen2)
-                source->TESObjectREFR_SetSayToTopicInfo(chosen2->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                source->TESObjectREFR_SetSayToTopicInfo(chosen2->GetFormID_0084e3a0_2());
             ResultList events7 = created->Play(idleVal, created, immediateFlag4, priorityFlag, 0, 0, forceFlag4);
-            events7.FUN_00ad8e60(TESObjectREFR_SayToCallBack, source->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            events7.SetCompletionCallback(TESObjectREFR_SayToCallBack, source->GetFormID_0084e3a0_2());
             delete created;
         }
-        else if (source->GetNode() || (source->IsSpecial() && source->FUN_005e3fa0()->GetNode()))
+        else if (source->GetNode() || (source->IsSpecial() && source->GetProgressValue_005e3fa0()->GetNode()))
         {
             source->TESObjectREFR_SetSayToTopic(idleVal);
             Sequence* chosen3 = idleVal->TESTopic_CreateDialogueItem(source, 0, 0, 0, 0);
             if (chosen3)
-                source->TESObjectREFR_SetSayToTopicInfo(chosen3->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                source->TESObjectREFR_SetSayToTopicInfo(chosen3->GetFormID_0084e3a0_2());
             ResultList events3 = source->Play(idleVal, 0, immediateFlag4, priorityFlag, 0, 0, forceFlag4);
-            events3.FUN_00ad8e60(TESObjectREFR_SayToCallBack, source->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            events3.SetCompletionCallback(TESObjectREFR_SayToCallBack, source->GetFormID_0084e3a0_2());
         }
     }
-    DAT_011cd378.ProcessAndReturnValue_0045ce80(previous);
+    iSpeakSoundLipDistance.SetValue_0045ce80(previous);
     return true;
 }
 }
@@ -1051,26 +1051,26 @@ struct HealingExtra
 };
 struct HealingExtraList
 {
-    HealingExtra*& FUN_006815c0();
+    HealingExtra*& GetItem_Class_006815c0();
 };
 struct HealingInventoryEntry
 {
     HealingExtraList* Modelloader_GetReferencedThis();
-    TESBoundObject* FUN_0044ddc0();
-    void* FUN_004459e0(unsigned int);
+    TESBoundObject* GetFlags_0044ddc0_2();
+    void* ItemChange_View(unsigned int);
 };
-extern Actor* DAT_011dea3c;
-extern char DAT_01183108, DAT_01183028, DAT_011830cc;
-extern double DAT_01012060, DAT_01012070;
-extern float DAT_01013974;
-TESForm* FUN_0058db10(int);
-void* FUN_00ec43fb(void*, int, void*, void*, int);
-float FUN_00646800(ActorValueOwner*, int, int);
+extern Actor* g_thePlayer_011dea3c_2;
+extern char RTTI_TESBoundObject, FNV_RTTI_TESForm, RTTI_AlchemyItem;
+extern double _gModifierZero_01012060, g_maxLen_01012070;
+extern float kFloat_1000_01013974;
+TESForm* GetDefaultObject(int);
+void* FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
+float GetBodyPartCondition(ActorValueOwner*, int, int);
 void* FollowerBarks_GetBarkTopicByType(int);
 
 
 // @fnv 0x00755c50
-// src: XBOX_PDB 0x00755c50
+// src: XBOX_RETAIL_PDB 0x00755c50
 // pdb: CompanionWheelMenu::SetButtonAsHighlighted | CompanionWheelMenu.obj | retail, object-file run extension, high
 // pdb params: aiID, bForceRefresh
 void CompanionWheelMenu::SetButtonAsHighlighted(float fInputStickAngle)

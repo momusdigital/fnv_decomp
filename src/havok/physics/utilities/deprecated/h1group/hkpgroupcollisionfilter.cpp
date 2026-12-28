@@ -111,6 +111,7 @@ hkBool hkpGroupCollisionFilter::isCollisionEnabled(int mask, int value) const
 
 
 // @fnv 0x00e45890
+// src: XBOX_RETAIL_PDB 0x00e45890
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | retail, vtable slot, high
 // pdb params: a, b
 hkBool hkpGroupCollisionFilter::IsCollisionEnabled(const hkpCollidable& a, const hkpCollidable& b) const
@@ -119,6 +120,7 @@ hkBool hkpGroupCollisionFilter::IsCollisionEnabled(const hkpCollidable& a, const
 }
 
 // @fnv 0x00e458c0
+// src: XBOX_RETAIL_PDB 0x00e458c0
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | retail, vtable slot, high
 // pdb params: a, b
 hkBool hkpGroupCollisionFilter::IsCollisionEnabled(const CollisionAgentContext& input, const hkpCdBody& a,
@@ -133,6 +135,7 @@ hkBool hkpGroupCollisionFilter::IsCollisionEnabled(const CollisionAgentContext& 
 }
 
 // @fnv 0x00e45910
+// src: XBOX_RETAIL_PDB 0x00e45910
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | retail, vtable slot, high
 // pdb params: a, b
 hkBool hkpGroupCollisionFilter::IsCollisionEnabled(const CollisionAgentContext& input, const hkpCdBody& collectionBodyA,
@@ -146,6 +149,7 @@ hkBool hkpGroupCollisionFilter::IsCollisionEnabled(const CollisionAgentContext& 
 }
 
 // @fnv 0x00e45950
+// src: XBOX_RETAIL_PDB 0x00e45950
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | retail, vtable slot, high
 // pdb params: a, b
 hkBoolRet hkpGroupCollisionFilter::IsCollisionEnabled(const ShapeRayCastQuery& aInput, const hkpShapeCollection& shape,
@@ -157,6 +161,7 @@ hkBoolRet hkpGroupCollisionFilter::IsCollisionEnabled(const ShapeRayCastQuery& a
 }
 
 // @fnv 0x00e45990
+// src: XBOX_RETAIL_PDB 0x00e45990
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | retail, vtable slot, high
 // pdb params: a, b
 hkBool hkpGroupCollisionFilter::IsCollisionEnabled(const WorldRayCastInput& aInput, const hkpCollidable& collidableB) const
@@ -169,7 +174,7 @@ hkBool hkpGroupCollisionFilter::IsCollisionEnabled(const WorldRayCastInput& aInp
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x10).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00cbfc00();
+    virtual void DeleteFilterViaRayShapeBase();
     int unk04;
     int unk08;
     int unk0C;
@@ -177,7 +182,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00cbfc00();
+    virtual void DeleteFilterViaRayShapeBase();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -185,7 +190,7 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00cbfc00
 // src: GUESS 0x00cbfc00 (confidence: low)
-    virtual void AdjustThisAndForward_00cbfc00();
+    virtual void DeleteFilterViaRayShapeBase();
 };
 
 Derived::Derived()

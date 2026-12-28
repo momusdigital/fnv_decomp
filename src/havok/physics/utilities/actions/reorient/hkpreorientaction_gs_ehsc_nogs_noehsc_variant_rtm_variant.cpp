@@ -14,8 +14,8 @@
 #include <xmmintrin.h>
 
 #include <math.h>
-extern const __m128 DAT_010c71e0;
-extern const __m128 DAT_01017d10;
+extern const __m128 g_rotationOffset_010c71e0;
+extern const __m128 absMask_01017d10;
 
 class ReorientApplyScalar
 {
@@ -150,7 +150,7 @@ class ReorientApplyVector
     }
     __forceinline void absolute(const ReorientApplyVector& a)
     {
-        bits = _mm_and_ps(a.bits, DAT_01017d10);
+        bits = _mm_and_ps(a.bits, absMask_01017d10);
     }
     __forceinline int major() const
     {
@@ -162,7 +162,7 @@ class ReorientApplyVector
     __forceinline void rotate(const ReorientApplyVector& rotation, const ReorientApplyVector& direction)
     {
         ReorientApplyVector bias;
-        bias.quad() = DAT_010c71e0;
+        bias.quad() = g_rotationOffset_010c71e0;
         ReorientApplyVector real;
         real.broadcastW(rotation);
         ReorientApplyVector factor;
@@ -317,7 +317,7 @@ class ReorientApplyBodyView
     unsigned int unk1b8;
     unsigned int unk1bc;
     ReorientApplyVector m_kAngularVelocity;
-    void activate_00c9c1d0();
+    void Update_00c9c1d0();
 };
 
 struct ReorientApplyStepInfo
@@ -341,7 +341,7 @@ struct ReorientApplyActionView : hkpReorientAction
     __declspec(noinline) void hkpReorientAction_applyAction(const ReorientApplyStepInfo& stepInfo);
 };
 // @fnv 0x00e445b0
-// src: HAVOK_SRC 0x00e445b0
+// src: XBOX_RETAIL_PDB 0x00e445b0
 // pdb: hkpReorientAction::applyAction | hkpReorientAction.obj | retail, upstream name already matches, high
 // pdb params: stepInfo
 // pdb locals: impulse, bodyRotationAxis, calculatedRotationAxis
@@ -368,6 +368,6 @@ __declspec(noinline) void ReorientApplyActionView::hkpReorientAction_applyAction
     ReorientApplyVector impulse;
     impulse.mul(m_strength * angle * stepInfo.inverse, axis);
     impulse.sub(drag);
-    body->activate_00c9c1d0();
+    body->Update_00c9c1d0();
     body->m_pMotionState.ApplyAngularImpulseToBodies(impulse);
 }

@@ -10,18 +10,18 @@ class Handler
     virtual void __stdcall v02();
 };
 
-class FUN_00c4ed40_cls
+class ReleaseOcclusionQuery_Class
 {
   public:
     Handler* m_00;
 
-    void ProcessState_00c4ed40();
+    void ReleaseOcclusionQuery();
 };
 
 // @fnv 0x00c4ed40
-// src: GUESS 0x00c4ed40 (confidence: low)
+// src: GUESS 0x00c4ed40 (confidence: medium)
 // pdb: BSOcclusionQuery::~BSOcclusionQuery | BSOcclusionQuery.obj | debug, object-file run extension, low
-void FUN_00c4ed40_cls::ProcessState_00c4ed40()
+void ReleaseOcclusionQuery_Class::ReleaseOcclusionQuery()
 {
     if (m_00 != 0)
     {

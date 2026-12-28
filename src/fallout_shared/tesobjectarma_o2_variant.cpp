@@ -11,7 +11,7 @@
 // the derived class defines only its constructor, so the compiler emits the this-adjusting thunk.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_005129c0();
+    virtual void ForwardArmorAddonValueVirtual6();
     int unk04;
     int unk08;
     int unk0C;
@@ -37,7 +37,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_005129c0();
+    virtual void ForwardArmorAddonValueVirtual6();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -45,13 +45,13 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x005129c0
 // src: GUESS 0x005129c0 (confidence: low)
-    virtual void AdjustThisAndForward_005129c0();
+    virtual void ForwardArmorAddonValueVirtual6();
 };
 
 Derived::Derived()
 {}
 
-// FUN_005129d0 : 8-byte MSVC this-adjusting (virtual) thunk.
+// ForwardArmorAddonValueVirtual5 : 8-byte MSVC this-adjusting (virtual) thunk.
 //     sub ecx, 0x58 ; jmp <final overrider>
 //
 // MSVC emits such a stub in the vtable of a class that inherits the same
@@ -66,7 +66,7 @@ Derived::Derived()
 // adjusting thunk.
 struct ArmaPrimaryBase
 {
-    virtual void FUN_005129d0();
+    virtual void ForwardArmorAddonValueVirtual5();
     int m_04;
     int m_08;
     int m_0c;
@@ -92,21 +92,22 @@ struct ArmaPrimaryBase
 
 struct ArmaSecondaryBase
 {
-    virtual void FUN_005129d0();
+    virtual void ForwardArmorAddonValueVirtual5();
 };
 
 struct ArmaDerived : ArmaPrimaryBase, ArmaSecondaryBase
 {
     ArmaDerived();
 // @fnv 0x005129d0
-    virtual void FUN_005129d0();
+// src: GUESS 0x005129d0 (confidence: low)
+    virtual void ForwardArmorAddonValueVirtual5();
 };
 
 ArmaDerived::ArmaDerived()
 {}
 
-namespace fnv_005129e0 {
-// FUN_005129e0 : 8-byte MSVC this-adjusting (virtual) thunk.
+namespace fnv_ForwardArmorAddonValueVirtual4 {
+// ForwardArmorAddonValueVirtual4 : 8-byte MSVC this-adjusting (virtual) thunk.
 //     sub ecx, 0x58 ; jmp <final overrider>
 //
 // MSVC emits such a thunk in the vtable of a class that inherits the same
@@ -121,7 +122,7 @@ namespace fnv_005129e0 {
 // the vtables and the adjusting thunk.
 struct ArmaPrimaryBase
 {
-    virtual void AdjustThisAndForward_005129e0();
+    virtual void ForwardArmorAddonValueVirtual4();
     int m_04;
     int m_08;
     int m_0c;
@@ -147,7 +148,7 @@ struct ArmaPrimaryBase
 
 struct ArmaSecondaryBase
 {
-    virtual void AdjustThisAndForward_005129e0();
+    virtual void ForwardArmorAddonValueVirtual4();
 };
 
 struct ArmaDerived : ArmaPrimaryBase, ArmaSecondaryBase
@@ -155,9 +156,9 @@ struct ArmaDerived : ArmaPrimaryBase, ArmaSecondaryBase
     ArmaDerived();
 // @fnv 0x005129e0
 // src: GUESS 0x005129e0 (confidence: low)
-    virtual void AdjustThisAndForward_005129e0();
+    virtual void ForwardArmorAddonValueVirtual4();
 };
 
 ArmaDerived::ArmaDerived()
 {}
-}  // namespace fnv_005129e0
+}  // namespace fnv_ForwardArmorAddonValueVirtual4

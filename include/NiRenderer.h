@@ -109,9 +109,9 @@ public:
     void NiXenonRenderer_LockRenderer();
     void NiXenonRenderer_UnlockRenderer();
     Direct3DDeviceInterface* NiXenonRenderer_GetD3DDevice();
-    int FUN_004e9530();
-    unsigned int FUN_004dee70();
-    unsigned int FUN_004dee10();
+    int GetRendererFrameState();
+    unsigned int GetBackbufferHeight();
+    unsigned int GetBackbufferWidth();
 
     static NiRenderer* ms_pRenderer;
 

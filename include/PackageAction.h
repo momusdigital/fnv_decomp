@@ -8,7 +8,7 @@ class PackageAction
 {
 public:
     void Finish();
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 
     TESIdleForm* idle;
     Script* script;

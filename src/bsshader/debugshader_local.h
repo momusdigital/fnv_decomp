@@ -121,7 +121,7 @@ class NiD3DVertexDeclaration : public NiD3DShaderDeclaration
   public:
     static NiD3DVertexDeclaration* Create(NiRenderer*, unsigned int, unsigned int);
 };
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* g_pkRenderer_011f9508;
 
 class BeamStage
 {

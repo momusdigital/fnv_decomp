@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define GetRTTI GetRTTI_fnv_00688590
+#define GetRTTI ScalarDeletingDestructor_00688590
 
 #include "../../../include/BSDismemberSkinInstance.h"
 #include "../../../include/BSTempEffectGeometryDecal.h"
@@ -38,27 +38,28 @@ inline bool NiPoint3::operator==(const NiPoint3& other) const
 // src/fallout_shared/tempeffects/bstempeffectgeometrydecal.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/tempeffects/bstempeffectgeometrydecal.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern const NiRTTI g_011d6b04;
+extern const NiRTTI BSTempEffectGeometryDecal_ms_RTTI;
 
 // @fnv 0x006838a0
-// src: COMMUNITY 0x006838a0
-const NiRTTI* __thiscall BSTempEffectGeometryDecal::GetRTTI_006838a0() const
+// src: EXE 0x006838a0
+const NiRTTI* __thiscall BSTempEffectGeometryDecal::NiObject_ScalarDeletingDestructor() const
 {
-    return &g_011d6b04;
+    return &BSTempEffectGeometryDecal_ms_RTTI;
 }
 
-extern unsigned char* DAT_011f5b04;
+extern unsigned char* g_pParallelUpdateTaskManager;
 
 // @fnv 0x00683a60
 // src: COMMUNITY 0x00683a60
 unsigned char* NiParallelUpdateTaskManager_Get()
 {
-    return DAT_011f5b04;
+    return g_pParallelUpdateTaskManager;
 }
 
 extern "C" void __cdecl PowFloat(float, int);
 
 // @fnv 0x00685d20
+// src: XBOX_DEBUG_PDB 0x00685d20
 // pdb: pow | BSTempEffectGeometryDecal.obj | debug, call graph (shared callers), medium
 // pdb params: _X, _Y
 void __cdecl ForwardFloatAndInt(float afValue, int aiValue)
@@ -66,85 +67,89 @@ void __cdecl ForwardFloatAndInt(float afValue, int aiValue)
     PowFloat(afValue, aiValue);
 }
 
-extern NiFixedString* DAT_011c6228;
+extern NiFixedString* g_pDecalNodeName;
 
 // @fnv 0x00688460
 // src: COMMUNITY 0x00688460
 NiFixedString* __cdecl FixedStrings_GetDecal()
 {
-    return DAT_011c6228;
+    return g_pDecalNodeName;
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     int dummy;
 };
-GlobalObjectO2_00a7b610 g_011f5b2c;
+ConstructRtti_GlobalObjectO2 globalName;
 
 // @fnv 0x00688590
+// src: EXE 0x00688590
 const NiRTTI* BSDismemberSkinInstance::GetRTTI() const
 {
-    return (const NiRTTI*)&g_011f5b2c;
+    return (const NiRTTI*)&globalName;
 }
 
-void* __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
+void* __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* p, unsigned int size);
 
-// Calls FUN_00688610, then if bit 0 of flags is set calls __Dummy_00b6fef0 with this and 0x40, and returns this.
+// Calls BSDismemberSkinInstance::~BSDismemberSkinInstance, then if bit 0 of flags is set calls BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2 with this and 0x40, and returns this.
 // @fnv 0x006885e0
+// src: EXE 0x006885e0
 // pdb: BSDismemberSkinInstance::`scalar deleting destructor' | BSTempEffectGeometryDecal.obj | retail, vtable slot, high
-void* __thiscall BSDismemberSkinInstance::FUN_006885e0(unsigned int flags)
+void* __thiscall BSDismemberSkinInstance::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVtableAndProcessState_00688610();
+    BSDismemberSkinInstance_Destruct();
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0x40);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0x40);
     return this;
 }
 
-struct FUN_00685e60_shell
+struct NiSkinPartition_View
 {
     void __thiscall NiSkinPartition_ReplacePartitions(unsigned int, unsigned int);
 };
 
 // @fnv 0x00685e60
-// src: COMMUNITY 0x00685e60
+// src: XBOX_DEBUG_PDB 0x00685e60
 // pdb: NiSkinPartition::ReplacePartitions | NiSkinPartition.obj | debug, upstream name already matches, high
 // pdb params: pkPartitions, uiPartitions
-void __thiscall FUN_00685e60_shell::NiSkinPartition_ReplacePartitions(unsigned int pkPartitions, unsigned int uiPartitions)
+void __thiscall NiSkinPartition_View::NiSkinPartition_ReplacePartitions(unsigned int pkPartitions, unsigned int uiPartitions)
 {
     *(unsigned int*)(this + 0x0C) = pkPartitions;
     *(unsigned int*)(this + 0x08) = uiPartitions;
 }
 
 extern "C" void __cdecl _delete(void* p, unsigned int size);
-// Calls FUN_00a85580, then frees this with _delete when flags has bit 0 set, and returns this.
+// Calls NiSkinInstance_Class, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x006885a0
+// src: EXE 0x006885a0
 // pdb: NiSkinInstance::`scalar deleting destructor' | BSTempEffectGeometryDecal.obj | debug, vtable slot, medium
-void* NiSkinInstance::FUN_006885a0(unsigned int flags)
+void* NiSkinInstance::NiRefObject_ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_00a85580();
+    this->NiSkinInstance_Class();
     if (flags & 1)
         _delete(this, 0x34);
     return this;
 }
 
-// Calls FUN_00688770 on this, then deletes this with size 100 when flags has bit 0 set, and returns this.
+// Calls BSTempEffectGeometryDecal_Destruct on this, then deletes this with size 100 when flags has bit 0 set, and returns this.
 // @fnv 0x006838d0
-void* __thiscall BSTempEffectGeometryDecal::FUN_006838d0(unsigned int flags)
+// src: EXE 0x006838d0
+void* __thiscall BSTempEffectGeometryDecal::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_00688770();
+    this->BSTempEffectGeometryDecal_Destruct();
     if (flags & 1)
         _delete(this, 100);
     return this;
 }
 
-struct FUN_00685d40_shell
+struct ResetToZero_Class
 {
     void* __thiscall ResetToZero();
 };
 
 // Sets the four floats at offsets 0x0, 0x4, 0x8 and 0xc of this object to 0.0f and returns this.
 // @fnv 0x00685d40
-void* __thiscall FUN_00685d40_shell::ResetToZero()
+void* __thiscall ResetToZero_Class::ResetToZero()
 {
     *(float*)((char*)this + 0xc) = 0.0f;
     *(float*)((char*)this + 0x8) = 0.0f;
@@ -162,7 +167,7 @@ struct Class87d40
     void __thiscall NiSkinInstance_Deform(void*, unsigned int, unsigned int, int, int, int, int, int);
     void __thiscall ForwardActorBaseData(void*, int, int, int, int, int);
 };
-// Calls FUN_00a855f0 with the object reference, thread ID and fatigue obtained from a1, plus a2 through a6.
+// Calls NiSkinInstance_Deform with the object reference, thread ID and fatigue obtained from a1, plus a2 through a6.
 // @fnv 0x00687d40
 void __thiscall Class87d40::ForwardActorBaseData(void* apObject, int aiArg2, int aiArg3, int aiArg4, int aiArg5,
                                                  int aiArg6)
@@ -182,7 +187,7 @@ struct NineDw
     int m_18;
     int m_1c;
     int m_20;
-    void FUN_004b45b0(void* p);
+    void Inverse(void* p);
 };
 
 // Copies the nine dwords from src into the data member at offset 0x68.
@@ -193,14 +198,14 @@ void __thiscall NiTriShape::NiAVObject_SetWorldRotate(NineDw* apSource)
     *reinterpret_cast<NineDw*>(&m_kWorld) = *apSource;
 }
 
-extern int DAT_01069a84;
+extern int BSDismemberSkinInstance_vtable;
 
-// Calls FUN_006884c0 with a, b, c, then sets the vtable, stores e at +0x34 and d at +0x38, sets the byte at +0x3c to 1, and returns this.
+// Calls NiSkinInstance_View with a, b, c, then sets the vtable, stores e at +0x34 and d at +0x38, sets the byte at +0x3c to 1, and returns this.
 // @fnv 0x00688470
 void* __thiscall BSDismemberSkinInstance::ConstructShell(int aiArg1, int aiArg2, int aiArg3, int aiValue38, int aiValue34)
 {
-    FUN_006884c0(aiArg1, aiArg2, aiArg3);
-    *(int*)this = (int)&DAT_01069a84;
+    NiSkinInstance_View(aiArg1, aiArg2, aiArg3);
+    *(int*)this = (int)&BSDismemberSkinInstance_vtable;
     uiPartitionDataArraySize = aiValue34;
     pPartitionDataArray = (Partition*)aiValue38;
     bVisiblePartitions = 1;
@@ -208,11 +213,11 @@ void* __thiscall BSDismemberSkinInstance::ConstructShell(int aiArg1, int aiArg2,
 }
 
 // @fnv 0x00688610
-// src: GUESS 0x00688610 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00688610
 // pdb: BSDismemberSkinInstance::~BSDismemberSkinInstance | BSTempEffectGeometryDecal.obj | debug, call graph, medium
-void __thiscall BSDismemberSkinInstance::SetVtableAndProcessState_00688610()
+void __thiscall BSDismemberSkinInstance::BSDismemberSkinInstance_Destruct()
 {
-    *reinterpret_cast<int**>(this) = &DAT_01069a84;
+    *reinterpret_cast<int**>(this) = &BSDismemberSkinInstance_vtable;
     if (pPartitionDataArray)
     {
         void* p = pPartitionDataArray;
@@ -220,7 +225,7 @@ void __thiscall BSDismemberSkinInstance::SetVtableAndProcessState_00688610()
         pPartitionDataArray = 0;
         uiPartitionDataArraySize = 0;
     }
-    NiSkinInstance::FUN_00a85580();
+    NiSkinInstance::NiSkinInstance_Class();
 }
 
 struct Flt
@@ -231,14 +236,15 @@ struct CtlV
 {
     CtlV* GetNext() const;
 };
-struct FUN_00688730_shell
+struct NiGeometry_View
 {
     CtlV* GetNextIfSet();
 };
 // Returns the result of GetNext on the CtlV stored at offset 0xb8 when that pointer is non-null, otherwise returns 0.
 // @fnv 0x00688730
+// src: XBOX_DEBUG_PDB 0x00688730
 // pdb: NiGeometry::GetAdditionalGeometryData | BSTempEffectGeometryDecal.obj | debug, object-file gap fill, medium
-CtlV* FUN_00688730_shell::GetNextIfSet()
+CtlV* NiGeometry_View::GetNextIfSet()
 {
     if ((unsigned int)(*(Flt*)((char*)this + 0xb8)))
         return ((CtlV*)(unsigned int)(*(Flt*)((char*)this + 0xb8)))->GetNext();
@@ -246,7 +252,7 @@ CtlV* FUN_00688730_shell::GetNextIfSet()
 }
 
 // @fnv 0x00683a70
-// src: COMMUNITY 0x00683a70
+// src: XBOX_RETAIL_PDB 0x00683a70
 // pdb: BSTempEffectGeometryDecal::ShouldAddTriangle | BSTempEffectGeometryDecal.obj | retail, upstream name already matches, high
 // pdb params: aiIndex, aiBaseVertex, abStrip, apIB, apTexCoords, apusVertexMap
 bool BSTempEffectGeometryDecal::ShouldAddTriangle(int aiIndex, int aiBaseVertex, bool abStrip, const unsigned short* apIB, const NiPoint3* apTexCoords,
@@ -295,28 +301,28 @@ bool BSTempEffectGeometryDecal::ShouldAddTriangle(int aiIndex, int aiBaseVertex,
     }
 }
 
-struct DtorOwner00685e80
+struct DestroyOrFree_DtorOwner
 {
-    void UpdateState_00a81bd0();
+    void DestroyPartition();
 };
-typedef void (__thiscall DtorOwner00685e80::*DtorMemberPointer)();
-extern void __stdcall FUN_0065ee50_Helper(void* object, unsigned int size, int count, DtorMemberPointer destructor);
+typedef void (__thiscall DestroyOrFree_DtorOwner::*DtorMemberPointer)();
+extern void __stdcall DestroyThreeVectorArray_Helper(void* object, unsigned int size, int count, DtorMemberPointer destructor);
 void __cdecl operator delete(void* p);
-struct FUN_00685e80_Class
+struct DestroyOrFree_Class
 {
     void* DestroyOrFree(unsigned int flags);
 };
 // @fnv 0x00685e80
-void* FUN_00685e80_Class::DestroyOrFree(unsigned int flags)
+void* DestroyOrFree_Class::DestroyOrFree(unsigned int flags)
 {
     if (flags & 2)
     {
-        FUN_0065ee50_Helper(this, 0x2c, *(int*)((char*)this - 4), &DtorOwner00685e80::UpdateState_00a81bd0);
+        DestroyThreeVectorArray_Helper(this, 0x2c, *(int*)((char*)this - 4), &DestroyOrFree_DtorOwner::DestroyPartition);
         if (flags & 1)
             operator delete((char*)this - 4);
         return (char*)this - 4;
     }
-    ((DtorOwner00685e80*)this)->UpdateState_00a81bd0();
+    ((DestroyOrFree_DtorOwner*)this)->DestroyPartition();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -365,7 +371,7 @@ struct Cell4
     unsigned int value;
 };
 
-struct FUN_00685e20_cls
+struct GetCellAt_Class
 {
     int m_base;
     int m_iElementIndex;
@@ -374,7 +380,7 @@ struct FUN_00685e20_cls
 };
 
 // @fnv 0x00685e20
-void __thiscall FUN_00685e20_cls::GetCellAt(int index, Cell4* out)
+void __thiscall GetCellAt_Class::GetCellAt(int index, Cell4* out)
 {
     Touch(index);
     Cell4* p = (Cell4*)(m_base + index * m_iElementIndex);
@@ -401,10 +407,10 @@ struct SpawnFieldB
     SpawnFieldB(int a1);
 };
 
-struct FUN_006884c0 : SpawnBase
+struct NiSkinInstance_View : SpawnBase
 {
     virtual void unk08();
-    virtual ~FUN_006884c0();
+    virtual ~NiSkinInstance_View();
 
     SpawnFieldA m_08;
     SpawnFieldB m_0c;
@@ -418,11 +424,12 @@ struct FUN_006884c0 : SpawnBase
     int m_2c;
     int m_30;
 
-    FUN_006884c0(int a1, int a2, int a3);
+    NiSkinInstance_View(int a1, int a2, int a3);
 };
 
 // @fnv 0x006884c0
-FUN_006884c0::FUN_006884c0(int aiFieldA, int aiFieldB, int aiFieldC) : m_08(aiFieldA), m_0c(0)
+// src: GUESS 0x006884c0 (confidence: medium)
+NiSkinInstance_View::NiSkinInstance_View(int aiFieldA, int aiFieldB, int aiFieldC) : m_08(aiFieldA), m_0c(0)
 {
     m_10 = aiFieldB;
     m_14 = aiFieldC;
@@ -484,6 +491,7 @@ struct A8660Solution
 };
 
 // @fnv 0x00688660
+// src: XBOX_DEBUG_PDB 0x00688660
 // pdb: BSTempEffectGeometryDecal::Initialize | BSTempEffectGeometryDecal.obj | debug, object-file gap fill, medium
 // pdb locals: spTargetGeomValid
 void BSTempEffectGeometryDecal::FinalizePath()
@@ -506,7 +514,7 @@ void BSTempEffectGeometryDecal::FinalizePath()
     spParent = 0;
 }
 
-extern int DAT_011c57f0;
+extern int g_uiSkinDecalCount;
 
 struct Stateful_cls
 {
@@ -582,16 +590,16 @@ struct Obj_cls
 
 struct Node_cls
 {
-    Stateful_cls* FUN_00a59d30(int n);
+    Stateful_cls* NiAVObject_GetProperty(int n);
 };
 
-// If m_28 is clear, runs FUN_006828a0(f), sets a node's 0xbc float to m_10/m_08, and when m_10 > m_08 links m_34/m_1c objects and sets m_28.
+// If m_28 is clear, runs Update_006828a0(f), sets a node's 0xbc float to m_10/m_08, and when m_10 > m_08 links m_34/m_1c objects and sets m_28.
 // @fnv 0x006888a0
-// src: COMMUNITY 0x006888a0
+// src: XBOX_RETAIL_PDB 0x006888a0
 // pdb: BSTempEffectGeometryDecal::Update | BSTempEffectGeometryDecal.obj | retail, object-file run extension, low
 // pdb params: afTimeDelta
 // pdb locals: ret, pkGDprop, pobj, pprop, pdecalnode
-bool BSTempEffectGeometryDecal::Update_006888a0(float afValue)
+bool BSTempEffectGeometryDecal::BSTempEffect_Update(float afValue)
 {
     Obj_cls* outTmp;
     bool ok5;
@@ -602,9 +610,9 @@ bool BSTempEffectGeometryDecal::Update_006888a0(float afValue)
     {
         return false;
     }
-    ok5 = FUN_006828a0(afValue);
+    ok5 = Update_006828a0(afValue);
     node7 = (Node_cls*)Get3D();
-    t_ = node7->FUN_00a59d30(3);
+    t_ = node7->NiAVObject_GetProperty(3);
     aSt = t_;
     *(float*)((char*)aSt + 0xbc) = fAge / m_fParticleParameter5;
     if (fAge > m_fParticleParameter5)
@@ -624,7 +632,7 @@ bool BSTempEffectGeometryDecal::Update_006888a0(float afValue)
             if (((Obj_cls*)spDecalParent.operator->())->NiNode_GetChildCount() == 0)
             {
                 ((Obj_cls*)spDecalParent.operator->())->NiAVObject_GetParent()->v58(((Obj_cls*)spDecalParent.operator->()));
-                DAT_011c57f0 = DAT_011c57f0 - 1;
+                g_uiSkinDecalCount = g_uiSkinDecalCount - 1;
             }
         }
         bFinished = 1;
@@ -635,26 +643,26 @@ bool BSTempEffectGeometryDecal::Update_006888a0(float afValue)
 struct GlobalRuntime
 {
     bool __thiscall TESSaveLoadGame_UseSaveGameBlocks();
-    char* __thiscall FUN_004fd3e0();
+    char* __thiscall GetHitSound_004fd3e0();
 };
 
 struct FeatureState
 {
-    unsigned char* __thiscall FUN_00408d60();
+    unsigned char* __thiscall Bool_00408d60();
 };
 
-extern GlobalRuntime* DAT_011de45c;
-extern FeatureState DAT_011de4e8;
-extern char str_01012c78;
-extern char str_01012cb0;
-extern char str_01069ba0;
+extern GlobalRuntime* g_TESSaveLoadGame_011de45c_2;
+extern FeatureState bDebugSaveBuffer_011de4e8;
+extern char str_GetSaveSizeEndingAtLineInFile;
+extern char str_GetSaveSizeForFormWithFlagsEndingAt;
+extern char str_DFallout3PlatformsCommonCodeFallout;
 
 void* __cdecl TESForm_GetFormByNumericID(void* object);
 void __cdecl ProgramFlow(const char* format, ...);
 
 typedef unsigned int(__fastcall* VirtualQuery)(void* object);
 
-// Builds a flags value from DAT_011de45c state and, when DAT_011de4e8 is set, logs details of the current object via FUN_0040fbe0.
+// Builds a flags value from g_TESSaveLoadGame_011de45c_2 state and, when bDebugSaveBuffer_011de4e8 is set, logs details of the current object via ProgramFlow.
 // @fnv 0x00688a10
 // pdb: BSTempEffectGeometryDecal::GetSaveSize | BSTempEffectGeometryDecal.obj | retail, object-file run extension, low
 // pdb locals: isize, itempStartSize, pheader, pform
@@ -663,25 +671,25 @@ unsigned short BSTempEffectGeometryDecal::GetRuntimeFlags()
     unsigned short usFlags = 0;
     unsigned short usInitialFlags = usFlags;
 
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         usFlags += 4;
         usFlags += 2;
     }
 
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
-        char* current = DAT_011de45c->FUN_004fd3e0();
+        char* current = g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
         if (current)
         {
             void* related = TESForm_GetFormByNumericID(*reinterpret_cast<void**>(current));
-            ProgramFlow(&str_01012cb0, usFlags - usInitialFlags, *reinterpret_cast<void**>(current),
+            ProgramFlow(&str_GetSaveSizeForFormWithFlagsEndingAt, usFlags - usInitialFlags, *reinterpret_cast<void**>(current),
                          reinterpret_cast<VirtualQuery>((*reinterpret_cast<void***>(related))[0x4c])(related),
-                         *reinterpret_cast<unsigned int*>(current + 5), 0x72f, &str_01069ba0);
+                         *reinterpret_cast<unsigned int*>(current + 5), 0x72f, &str_DFallout3PlatformsCommonCodeFallout);
         }
         else
         {
-            ProgramFlow(&str_01012c78, usFlags - usInitialFlags, 0x72f, &str_01069ba0);
+            ProgramFlow(&str_GetSaveSizeEndingAtLineInFile, usFlags - usInitialFlags, 0x72f, &str_DFallout3PlatformsCommonCodeFallout);
         }
     }
     return usFlags;
@@ -692,7 +700,7 @@ struct Pt3Obj
     float x;
     float y;
     float z;
-    void FUN_006815c0();
+    void GetItem_Class_006815c0();
     void ScaleComponents(float f);
 };
 struct ArrayPoint : Pt3Obj
@@ -706,12 +714,12 @@ struct Pt3Arr
     float z;
     Pt3Arr();
 };
-extern double DAT_01030f28;
-extern double DAT_01011588;
-extern double DAT_010231d8;
+extern double kDouble_0p0001;
+extern double kDouble_0p5_01011588;
+extern double xg_10231d8;
 void __cdecl NiMatrix3_TransformVertices(void* rot, void* trn, int uiVertexCount, void* pInVertex, void* pOutVertex);
-float __cdecl BSMAX_00404010(float a, float b);
-float __cdecl FUN_00408840(float a);
+float __cdecl PrjMax_00404010(float a, float b);
+float __cdecl FloatAbs_00408840(float a);
 struct Calc685
 {
     static float ForwardFloatAndInt(float f, int i);
@@ -774,7 +782,7 @@ struct BigObj2c
     BigObj2c();
     ~BigObj2c();
 };
-void* __cdecl _NiMalloc_00aa1070(unsigned int n);
+void* __cdecl NiMalloc_00aa1070(unsigned int n);
 void* __cdecl Object_DispatchCommandFour(unsigned int n);
 struct Obj18c
 {
@@ -787,12 +795,12 @@ struct Obj18c
     static void operator delete(void*, unsigned int);
     void NiSkinPartition_ReplacePartitions(void* pkPartitions, int uiPartitions);
 };
-void __cdecl FUN_00401460(void* dst, void* src, unsigned int n);
-void __cdecl FormHeapFreeAndLog_00401030(void* p);
-extern double DAT_01012060;
-extern void(__cdecl* DAT_00fdf0c8)();
-extern GlobalObjectO2_00a7b610 g_011f49d8;
-unsigned char __cdecl NiObject_IsExactKindOf(GlobalObjectO2_00a7b610* g, void* p);
+void __cdecl __memcpy_00401460(void* dst, void* src, unsigned int n);
+void __cdecl TESFile_FreeDecompressedBuffer(void* p);
+extern double _gModifierZero_01012060;
+extern void(__cdecl* g_pfnVoidCallback)();
+extern ConstructRtti_GlobalObjectO2 ms_kRTTI_011f49d8;
+unsigned char __cdecl NiObject_IsExactKindOf(ConstructRtti_GlobalObjectO2* g, void* p);
 void __cdecl ourMemset(void* p, int v, unsigned int n);
 struct GeomObj
 {
@@ -800,7 +808,7 @@ struct GeomObj
 };
 struct CtrlObj
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
 };
 struct SkinBase
 {
@@ -841,7 +849,7 @@ struct Obj1bc
     int m_18;
     int m_1c;
     int m_20;
-    NiPoint3 FUN_004b4500(NiPoint3* in);
+    NiPoint3 Transform_004b4500(NiPoint3* in);
 };
 struct SphB
 {
@@ -883,8 +891,8 @@ struct SphC
     int m_18;
     int m_1c;
     int m_20;
-    void FUN_004a0c90(float fAngle);
-    SphA FUN_0043f8d0(const RetC4& r);
+    void NiMatrix3_MakeZRotation(float fAngle);
+    SphA Multiply_0043f8d0(const RetC4& r);
 };
 struct Src38
 {
@@ -912,8 +920,8 @@ struct Small
 struct ChainObj
 {
     void* NiTimeController_GetNext();
-    unsigned short FUN_0047d370();
-    unsigned char FUN_00a67360(int bWriteAccess);
+    unsigned short GetLevel();
+    unsigned char LockPackedVertexData(int bWriteAccess);
     void NiGeometryData_GetVerticesIterator(Small* arIterator);
     void NiGeometryData_GetNormalsIterator(Small* arIterator);
     void NiGeometryData_GetTextureSetIterator(int usSet, Small* arIterator);
@@ -955,17 +963,17 @@ struct Ctrl150
 };
 struct CtrlHolder
 {
-    Ctrl150* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    Ctrl150* GetFormID_0084e3a0_2();
 };
 struct SkinMid
 {
-    void* FUN_005585e0();
+    void* GetMapName();
     void nullsub_2(Small* a, Small* b, Small* c, Small* d, int n, Pt3Arr* p1, Pt3Obj* p2, int m);
 };
 struct XD8Obj
 {
-    int FUN_008d6f30();
-    int FUN_008041a0();
+    int GetParentCell_008d6f30_2();
+    int GetState_008041a0();
 };
 struct BigEntry
 {
@@ -984,7 +992,7 @@ struct BigEntry
     unsigned short m_26;
     int t28;
 };
-extern NiPoint3 DAT_011f426c;
+extern NiPoint3 ZERO_011f426c;
 
 // Builds per-part skin partition data from the skin instance and control tables, then passes the assembled arrays to CreateDecalGeometry.
 // @fnv 0x00683c10
@@ -1041,24 +1049,24 @@ void BSTempEffectGeometryDecal::BuildSkinPartitions()
 
     skinInstLocalAA = ((GeomObj*)((const char*)spTargetGeom.operator->()))->NiGeometry_GetSkinInstance();
     savedLocalAB = 0;
-    if (NiObject_IsExactKindOf(&g_011f49d8, skinInstLocalAA))
+    if (NiObject_IsExactKindOf(&ms_kRTTI_011f49d8, skinInstLocalAA))
         savedLocalAB = skinInstLocalAA;
     else
         return;
-    flagsLocalBC = ((SkinBase*)skinInstLocalAA)->NiObjectNET_GetControllers()->FUN_0044ddc0();
+    flagsLocalBC = ((SkinBase*)skinInstLocalAA)->NiObjectNET_GetControllers()->GetFlags_0044ddc0_2();
 
-    sph1LocalAC.m_afExtents.FUN_006815c0();
+    sph1LocalAC.m_afExtents.GetItem_Class_006815c0();
 
     nineLocalBC = *((ConvObjA*)((const char*)spTargetGeom.operator->()))->NiAVObject_GetWorldRotate();
 
-    nineLocalBC.FUN_004b45b0(&obj1bcLocalAE);
+    nineLocalBC.Inverse(&obj1bcLocalAE);
 
-    sph2LocalAI.FUN_006815c0();
-    *(NiPoint3*)&sph2LocalAI = obj1bcLocalAE.FUN_004b4500(&pVector);
+    sph2LocalAI.GetItem_Class_006815c0();
+    *(NiPoint3*)&sph2LocalAI = obj1bcLocalAE.Transform_004b4500(&pVector);
 
-    sph3LocalCK.m_afExtents.FUN_006815c0();
-    sph3LocalCK.FUN_004a0c90(fRotation);
-    sph1LocalAC = sph3LocalCK.FUN_0043f8d0(BSUtilities_GetRotationZToVector(pVector));
+    sph3LocalCK.m_afExtents.GetItem_Class_006815c0();
+    sph3LocalCK.NiMatrix3_MakeZRotation(fRotation);
+    sph1LocalAC = sph3LocalCK.Multiply_0043f8d0(BSUtilities_GetRotationZToVector(pVector));
 
     thirteenLocalAI = *((ConvObjB*)((const char*)spTargetGeom.operator->()))->NiAVObject_GetWorldRotate();
     ((Obj160*)&thirteenLocalAI.m_24)->Subtract((Src38*)&pOrigin);
@@ -1076,11 +1084,11 @@ void BSTempEffectGeometryDecal::BuildSkinPartitions()
     ctrl150LocalAG = 0;
     (void)p144LocalEF;
     (void)z140LocalBM;
-    data38LocalAM = (void*)((XD8Obj*)((SkinMid*)skinInstLocalAA)->FUN_005585e0())->FUN_008d6f30();
+    data38LocalAM = (void*)((XD8Obj*)((SkinMid*)skinInstLocalAA)->GetMapName())->GetParentCell_008d6f30_2();
     if (data38LocalAM == 0)
         return;
-    cntFcLocalBB = (int)((ChainObj*)p144LocalEF)->FUN_0047d370();
-    byteE9LocalBH = ((MidObj*)((const char*)spTargetGeom.operator->()))->NiGeometry_GetModelData()->FUN_00a67360(0);
+    cntFcLocalBB = (int)((ChainObj*)p144LocalEF)->GetLevel();
+    byteE9LocalBH = ((MidObj*)((const char*)spTargetGeom.operator->()))->NiGeometry_GetModelData()->LockPackedVertexData(0);
     ((MidObj*)((const char*)spTargetGeom.operator->()))->NiGeometry_GetModelData()->NiGeometryData_GetVerticesIterator(&s1LocalBB);
     ((MidObj*)((const char*)spTargetGeom.operator->()))->NiGeometry_GetModelData()->NiGeometryData_GetNormalsIterator(&s2LocalAK);
     ((MidObj*)((const char*)spTargetGeom.operator->()))->NiGeometry_GetModelData()->NiGeometryData_GetTextureSetIterator(0, &s3LocalBN);
@@ -1089,7 +1097,7 @@ void BSTempEffectGeometryDecal::BuildSkinPartitions()
     word110LocalBC = 0;
     byte89LocalAD = 0;
     count194LocalBA = 0;
-    ctrl150LocalAG = ((CtrlHolder*)((SkinBase*)skinInstLocalAA)->NiObjectNET_GetControllers())->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    ctrl150LocalAG = ((CtrlHolder*)((SkinBase*)skinInstLocalAA)->NiObjectNET_GetControllers())->GetFormID_0084e3a0_2();
     flag13cLocalAL = ctrl150LocalAG->m_22 > 0;
     (void)flag13cLocalAL;
     for (int iValueDA = 0; iValueDA < (int)flagsLocalBC; iValueDA = iValueDA + 1)
@@ -1145,9 +1153,9 @@ void BSTempEffectGeometryDecal::BuildSkinPartitions()
     arrE8LocalFA = (Pt3Obj*)new ArrayPoint[cntFcLocalBB];
     ((SkinMid*)skinInstLocalAA)
         ->nullsub_2(&s1LocalBB, &s4LocalAA, &s5LocalAF, &s2LocalAK, cntFcLocalBB, arr10cLocalAB, arrE8LocalFA, 0xc);
-    xD8LocalDC = ((SkinMid*)skinInstLocalAA)->FUN_005585e0();
-    data38LocalAM = (void*)((XD8Obj*)xD8LocalDC)->FUN_008d6f30();
-    z140LocalBM = ((XD8Obj*)xD8LocalDC)->FUN_008041a0();
+    xD8LocalDC = ((SkinMid*)skinInstLocalAA)->GetMapName();
+    data38LocalAM = (void*)((XD8Obj*)xD8LocalDC)->GetParentCell_008d6f30_2();
+    z140LocalBM = ((XD8Obj*)xD8LocalDC)->GetState_008041a0();
     arr198LocalAB = new Obj4c[z140LocalBM];
     for (int jValueBA = 0; jValueBA < z140LocalBM; jValueBA = jValueBA + 1)
     {
@@ -1165,9 +1173,9 @@ void BSTempEffectGeometryDecal::BuildSkinPartitions()
 
     (*reinterpret_cast<NiPoint3*>(ptE4LocalAB)) = *(NiPoint3*)&sph2LocalAI;
 
-    pt50LocalAN.FUN_006815c0();
+    pt50LocalAN.GetItem_Class_006815c0();
 
-    ptCCLocalAD.FUN_006815c0();
+    ptCCLocalAD.GetItem_Class_006815c0();
     for (int kValueBC = 0; kValueBC < cntFcLocalBB; kValueBC = kValueBC + 1)
     {
         {
@@ -1176,23 +1184,23 @@ void BSTempEffectGeometryDecal::BuildSkinPartitions()
             float gPtBValueBI[3];
             float tmp1e4ValueAC;
 
-            (*reinterpret_cast<NiPoint3*>(gPtAValueAG)) = DAT_011f426c;
+            (*reinterpret_cast<NiPoint3*>(gPtAValueAG)) = ZERO_011f426c;
             *(NiPoint3*)&pt50LocalAN = *(NiPoint3*)&arr10cLocalAB[kValueBC];
             *(NiPoint3*)&ptCCLocalAD = *(NiPoint3*)&arrE8LocalFA[kValueBC];
             s4LocalAA.ReadWeights(kValueBC, &arr10LocalCD[kValueBC]);
             tmp200ValueAC = arr10LocalCD[kValueBC].x + arr10LocalCD[kValueBC].y + arr10LocalCD[kValueBC].z;
             arr10LocalCD[kValueBC].w = 1.0f - tmp200ValueAC;
-            if ((double)arr10LocalCD[kValueBC].w < DAT_01030f28)
+            if ((double)arr10LocalCD[kValueBC].w < kDouble_0p0001)
                 arr10LocalCD[kValueBC].w = 0.0f;
             pt50LocalAN.ScaleComponents(*(float*)&thirteenLocalAI.m_30);
-            (*reinterpret_cast<NiPoint3*>(gPtBValueBI)) = DAT_011f426c;
+            (*reinterpret_cast<NiPoint3*>(gPtBValueBI)) = ZERO_011f426c;
             NiMatrix3_TransformVertices(&thirteenLocalAI, &thirteenLocalAI.m_24, 1, &pt50LocalAN, &(*reinterpret_cast<NiPoint3*>(gPtBValueBI)));
-            NiMatrix3_TransformVertices(&sph1LocalAC, &DAT_011f426c, 1, &(*reinterpret_cast<NiPoint3*>(gPtBValueBI)), &(*reinterpret_cast<NiPoint3*>(gPtAValueAG)));
+            NiMatrix3_TransformVertices(&sph1LocalAC, &ZERO_011f426c, 1, &(*reinterpret_cast<NiPoint3*>(gPtBValueBI)), &(*reinterpret_cast<NiPoint3*>(gPtAValueAG)));
             arr34LocalCA[kValueBC].x = (*reinterpret_cast<NiPoint3*>(gPtAValueAG)).x / fScale + 0.5f;
             arr34LocalCA[kValueBC].y = (*reinterpret_cast<NiPoint3*>(gPtAValueAG)).y / fScale + 0.5f;
-            tmp1e4ValueAC = 1.0f - BSMAX_00404010(0.0f, (*reinterpret_cast<NiPoint3*>(ptE4LocalAB)).DotProduct((NiPoint3*)&ptCCLocalAD));
+            tmp1e4ValueAC = 1.0f - PrjMax_00404010(0.0f, (*reinterpret_cast<NiPoint3*>(ptE4LocalAB)).DotProduct((NiPoint3*)&ptCCLocalAD));
             arr34LocalCA[kValueBC].z =
-                Calc685::ForwardFloatAndInt(tmp1e4ValueAC, 10) * (1.0f - FUN_00408840((*reinterpret_cast<NiPoint3*>(gPtAValueAG)).z) / 256.0f);
+                Calc685::ForwardFloatAndInt(tmp1e4ValueAC, 10) * (1.0f - FloatAbs_00408840((*reinterpret_cast<NiPoint3*>(gPtAValueAG)).z) / 256.0f);
         }
     }
 
@@ -1298,7 +1306,7 @@ void BSTempEffectGeometryDecal::BuildSkinPartitions()
                                                 for (int uValueAA = 0; uValueAA < 4; uValueAA = uValueAA + 1)
                                                 {
                                                     if ((double)((float*)&arr10LocalCD[w244ValueBP])[uValueAA] !=
-                                                        DAT_01012060)
+                                                        _gModifierZero_01012060)
                                                     {
                                                         unsigned short w254ValueAM;
                                                         Obj4c* elemValueAK;
@@ -1331,7 +1339,7 @@ void BSTempEffectGeometryDecal::BuildSkinPartitions()
                                                 for (int u2ValueDD = 0; u2ValueDD < 4; u2ValueDD = u2ValueDD + 1)
                                                 {
                                                     if ((double)((float*)&arr10LocalCD[w244ValueBP])[u2ValueDD] !=
-                                                        DAT_01012060)
+                                                        _gModifierZero_01012060)
                                                     {
                                                         unsigned short w264ValueAE;
                                                         int idx260ValueAD;
@@ -1389,30 +1397,30 @@ void BSTempEffectGeometryDecal::BuildSkinPartitions()
                         int tmp278ValueAL;
 
                         arr54LocalAD[count194LocalBA].m_1e = (unsigned short)((int)word218ValueAB / 3);
-                        arr54LocalAD[count194LocalBA].m_14 = _NiMalloc_00aa1070((unsigned int)word218ValueAB << 1);
-                        FUN_00401460(arr54LocalAD[count194LocalBA].m_14, a1c4LocalAF,
+                        arr54LocalAD[count194LocalBA].m_14 = NiMalloc_00aa1070((unsigned int)word218ValueAB << 1);
+                        __memcpy_00401460(arr54LocalAD[count194LocalBA].m_14, a1c4LocalAF,
                                      (unsigned int)word218ValueAB << 1);
                         arr54LocalAD[count194LocalBA].m_1c = word224ValueAP;
-                        arr54LocalAD[count194LocalBA].m_0c = _NiMalloc_00aa1070((unsigned int)word224ValueAP << 1);
-                        FUN_00401460(arr54LocalAD[count194LocalBA].m_0c, aD0LocalBA, (unsigned int)word224ValueAP << 1);
+                        arr54LocalAD[count194LocalBA].m_0c = NiMalloc_00aa1070((unsigned int)word224ValueAP << 1);
+                        __memcpy_00401460(arr54LocalAD[count194LocalBA].m_0c, aD0LocalBA, (unsigned int)word224ValueAP << 1);
                         arr54LocalAD[count194LocalBA].m_20 = (unsigned short)((BigEntry*)ctrl150LocalAG)[mValueBC].t20;
                         arr54LocalAD[count194LocalBA].m_04 =
-                            _NiMalloc_00aa1070((unsigned int)(unsigned short)((BigEntry*)ctrl150LocalAG)[mValueBC].t20 << 1);
-                        FUN_00401460(arr54LocalAD[count194LocalBA].m_04,
+                            NiMalloc_00aa1070((unsigned int)(unsigned short)((BigEntry*)ctrl150LocalAG)[mValueBC].t20 << 1);
+                        __memcpy_00401460(arr54LocalAD[count194LocalBA].m_04,
                                      (void*)((BigEntry*)ctrl150LocalAG)[mValueBC].m_04,
                                      (unsigned int)(unsigned short)((BigEntry*)ctrl150LocalAG)[mValueBC].t20 << 1);
                         arr54LocalAD[count194LocalBA].m_24 = (unsigned short)((BigEntry*)ctrl150LocalAG)[mValueBC].t24;
                         tmp278ValueAL = (int)arr54LocalAD[count194LocalBA].m_24 * (int)word224ValueAP;
-                        arr54LocalAD[count194LocalBA].m_08 = _NiMalloc_00aa1070((unsigned int)tmp278ValueAL << 2);
-                        arr54LocalAD[count194LocalBA].m_10 = _NiMalloc_00aa1070((unsigned int)tmp278ValueAL);
-                        FUN_00401460(arr54LocalAD[count194LocalBA].m_08, a1c0LocalAN,
+                        arr54LocalAD[count194LocalBA].m_08 = NiMalloc_00aa1070((unsigned int)tmp278ValueAL << 2);
+                        arr54LocalAD[count194LocalBA].m_10 = NiMalloc_00aa1070((unsigned int)tmp278ValueAL);
+                        __memcpy_00401460(arr54LocalAD[count194LocalBA].m_08, a1c0LocalAN,
                                      (unsigned int)((int)arr54LocalAD[count194LocalBA].m_24 * 4 *
                                                     (int)arr54LocalAD[count194LocalBA].m_1c));
-                        FUN_00401460(arr54LocalAD[count194LocalBA].m_10, a114LocalBI,
+                        __memcpy_00401460(arr54LocalAD[count194LocalBA].m_10, a114LocalBI,
                                      (unsigned int)((int)arr54LocalAD[count194LocalBA].m_24 *
                                                     (int)arr54LocalAD[count194LocalBA].m_1c));
                         if ((unsigned int)count194LocalBA >= (unsigned int)cnt88LocalFB)
-                            DAT_00fdf0c8();
+                            g_pfnVoidCallback();
                         a148LocalAD[count194LocalBA] = (unsigned short)wordD4bValueBD;
                         count194LocalBA = count194LocalBA + 1;
                     }
@@ -1436,7 +1444,7 @@ void BSTempEffectGeometryDecal::BuildSkinPartitions()
         Pt3Obj* x27cValueBB;
 
         x284ValueBI = new unsigned short[wordF4LocalAD];
-        FUN_00401460(x284ValueBI, aF8LocalBB, (unsigned int)wordF4LocalAD << 1);
+        __memcpy_00401460(x284ValueBI, aF8LocalBB, (unsigned int)wordF4LocalAD << 1);
         x280ValueAD = (Pt3Obj*)new ArrayPoint[word14LocalBL];
         x27cValueBB = (Pt3Obj*)new ArrayPoint[word14LocalBL];
         for (int pValueFC = 0; pValueFC < cntFcLocalBB; pValueFC = pValueFC + 1)
@@ -1445,9 +1453,9 @@ void BSTempEffectGeometryDecal::BuildSkinPartitions()
                 Pt3Obj t2a0ValueAI;
                 Pt3Obj t294ValueAJ;
 
-                t294ValueAJ.FUN_006815c0();
+                t294ValueAJ.GetItem_Class_006815c0();
 
-                t2a0ValueAI.FUN_006815c0();
+                t2a0ValueAI.GetItem_Class_006815c0();
                 if (aD4LocalAA[pValueFC] != -1)
                 {
                     s1LocalBB.NiGeometryDataIteratorNiPoint3_Get(pValueFC, &t294ValueAJ);
@@ -1467,7 +1475,7 @@ void BSTempEffectGeometryDecal::BuildSkinPartitions()
                 eValueCC = &arr198LocalAB[qValueAC];
                 old44ValueHA = eValueCC->m_44;
                 arr198LocalAB[qValueAC].m_44 = new Pair8[eValueCC->m_48];
-                FUN_00401460(arr198LocalAB[qValueAC].m_44, old44ValueHA, (unsigned int)eValueCC->m_48 << 3);
+                __memcpy_00401460(arr198LocalAB[qValueAC].m_44, old44ValueHA, (unsigned int)eValueCC->m_48 << 3);
                 delete old44ValueHA;
             }
         }
@@ -1521,10 +1529,10 @@ struct DMatrix
 {
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
     DMatrix();
-    DMatrix FUN_004b45b0();
-    DPoint FUN_004b4500(const DPoint*);
-    void FUN_004a0c90(float);
-    DMatrix FUN_0043f8d0(const DMatrix*);
+    DMatrix Inverse();
+    DPoint Transform_004b4500(const DPoint*);
+    void NiMatrix3_MakeZRotation(float);
+    DMatrix Multiply_0043f8d0(const DMatrix*);
 };
 struct DTransform
 {
@@ -1562,25 +1570,25 @@ struct DBone
 };
 struct DPartitionData
 {
-    unsigned int FUN_0044ddc0();
-    DPartition* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFlags_0044ddc0_2();
+    DPartition* GetFormID_0084e3a0_2();
 };
 struct DSkinData
 {
-    DBone* FUN_008d6f30();
-    int FUN_008041a0();
+    DBone* GetParentCell_008d6f30_2();
+    int GetState_008041a0();
 };
 struct DSkin
 {
     DPartitionData* NiObjectNET_GetControllers();
-    DSkinData* FUN_005585e0();
+    DSkinData* GetMapName();
     void ForwardActorBaseData(void*, DPoint*, DPoint*, int, int, int);
 };
 struct DGeometryData
 {
-    unsigned short FUN_004a8ae0();
+    unsigned short GetFatigue();
     DPoint* BGSSaveFormBuffer_GetForm();
-    DPoint* FUN_0059bb30();
+    DPoint* GetThreadID_0059bb30();
 };
 struct DGeometry
 {
@@ -1596,12 +1604,12 @@ struct DNewPartition
     static void operator delete(void*, unsigned int);
     void NiSkinPartition_ReplacePartitions(DPartition*, int);
 };
-extern GlobalObjectO2_00a7b610 g_011f49d8;
+extern ConstructRtti_GlobalObjectO2 ms_kRTTI_011f49d8;
 extern DPoint NiPoint3_ZERO;
-bool __cdecl NiObject_IsExactKindOf(GlobalObjectO2_00a7b610*, DSkin*);
+bool __cdecl NiObject_IsExactKindOf(ConstructRtti_GlobalObjectO2*, DSkin*);
 DMatrix __cdecl BSUtilities_GetRotationZToVector(DPoint);
 void __cdecl NiMatrix3_TransformVertices(DMatrix*, DPoint*, int, DPoint*, DPoint*);
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl PrjMax_00404010(float, float);
 float __cdecl DecalPower(float, int);
 float __cdecl FloatAbs(float);
 void* __cdecl operator new[](unsigned int);
@@ -1652,22 +1660,22 @@ void BSTempEffectGeometryDecal::BuildDecalGeometry()
         return;
     skin_1 = ((DGeometry*)spTargetGeom.operator->())->NiGeometry_GetSkinInstance();
     dismember_9 = 0;
-    if (NiObject_IsExactKindOf(&g_011f49d8, skin_1))
+    if (NiObject_IsExactKindOf(&ms_kRTTI_011f49d8, skin_1))
         dismember_9 = skin_1;
     else
         return;
-    partitionCount_10 = skin_1->NiObjectNET_GetControllers()->FUN_0044ddc0();
+    partitionCount_10 = skin_1->NiObjectNET_GetControllers()->GetFlags_0044ddc0_2();
     DMatrix basis_6;
     DMatrix worldRotation_4 = ((DGeometry*)spTargetGeom.operator->())->NiAVObject_GetWorldRotate().rotation;
-    DMatrix inverse_11 = worldRotation_4.FUN_004b45b0();
+    DMatrix inverse_11 = worldRotation_4.Inverse();
     DPoint localDirection_29;
-    localDirection_29 = inverse_11.FUN_004b4500(&(*(DPoint*)&pVector));
+    localDirection_29 = inverse_11.Transform_004b4500(&(*(DPoint*)&pVector));
     DMatrix rotation_6;
-    rotation_6.FUN_004a0c90(fRotation);
-    basis_6 = rotation_6.FUN_0043f8d0(&BSUtilities_GetRotationZToVector((*(DPoint*)&pVector)));
+    rotation_6.NiMatrix3_MakeZRotation(fRotation);
+    basis_6 = rotation_6.Multiply_0043f8d0(&BSUtilities_GetRotationZToVector((*(DPoint*)&pVector)));
     DTransform transform_40 = ((DGeometry*)spTargetGeom.operator->())->NiAVObject_GetWorldRotate();
     transform_40.position.Subtract((*(DPoint*)&pOrigin));
-    boneData_4 = skin_1->FUN_005585e0()->FUN_008d6f30();
+    boneData_4 = skin_1->GetMapName()->GetParentCell_008d6f30_2();
     if (boneData_4 == 0 || boneData_4->weights == 0)
         return;
     boneCount_4 = 0;
@@ -1675,13 +1683,13 @@ void BSTempEffectGeometryDecal::BuildDecalGeometry()
     newBones_3 = 0;
     skinData_1 = 0;
     partitions_15 = 0;
-    sourceVertexCount_3 = ((DGeometry*)spTargetGeom.operator->())->NiGeometry_GetModelData()->FUN_004a8ae0();
+    sourceVertexCount_3 = ((DGeometry*)spTargetGeom.operator->())->NiGeometry_GetModelData()->GetFatigue();
     triangleCount_33 = 0;
     triangleData_17 = 0;
     vertexMap_22 = 0;
     selected_21 = false;
     selectedCount_12 = 0;
-    partitions_15 = skin_1->NiObjectNET_GetControllers()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    partitions_15 = skin_1->NiObjectNET_GetControllers()->GetFormID_0084e3a0_2();
     strips_17 = partitions_15->stripCount > 0;
     for (int scanPartitionIndex = 0; scanPartitionIndex < partitionCount_10; scanPartitionIndex++)
     {
@@ -1722,9 +1730,9 @@ void BSTempEffectGeometryDecal::BuildDecalGeometry()
     positions_6 = new DPoint[sourceVertexCount_3];
     normals_17 = new DPoint[sourceVertexCount_3];
     skin_1->ForwardActorBaseData(((DGeometry*)spTargetGeom.operator->())->NiGeometry_GetModelData(), positions_6, normals_17, 0, 0, 12);
-    skinData_1 = skin_1->FUN_005585e0();
-    bones_53 = skinData_1->FUN_008d6f30();
-    boneCount_4 = skinData_1->FUN_008041a0();
+    skinData_1 = skin_1->GetMapName();
+    bones_53 = skinData_1->GetParentCell_008d6f30_2();
+    boneCount_4 = skinData_1->GetState_008041a0();
     newBones_3 = new DBone[boneCount_4];
     for (int allocBoneIndex = 0; allocBoneIndex < boneCount_4; allocBoneIndex++)
     {
@@ -1749,7 +1757,7 @@ void BSTempEffectGeometryDecal::BuildDecalGeometry()
         NiMatrix3_TransformVertices(&basis_6, &NiPoint3_ZERO, 1, &world_20, &projected_8);
         texcoords_0[projectionVertex].x = projected_8.x / fScale + 0.5f;
         texcoords_0[projectionVertex].y = projected_8.y / fScale + 0.5f;
-        float opacity_6 = 1.0f - BSMAX_00404010(0.0f, normalDirection_1.DotProduct(normal_35));
+        float opacity_6 = 1.0f - PrjMax_00404010(0.0f, normalDirection_1.DotProduct(normal_35));
         texcoords_0[projectionVertex].z = DecalPower(opacity_6, 10) * (1.0f - FloatAbs(projected_8.z) / 256.0f);
     }
     indexCount_11 = 0;
@@ -1908,7 +1916,7 @@ void BSTempEffectGeometryDecal::BuildDecalGeometry()
         unsigned short* finalIndices_1 = new unsigned short[indexCount_11];
         memcpy(finalIndices_1, indices_3, indexCount_11 * 2);
         DPoint* sourcePositions_18 = ((DGeometry*)spTargetGeom.operator->())->NiGeometry_GetModelData()->BGSSaveFormBuffer_GetForm();
-        DPoint* sourceNormals_7 = ((DGeometry*)spTargetGeom.operator->())->NiGeometry_GetModelData()->FUN_0059bb30();
+        DPoint* sourceNormals_7 = ((DGeometry*)spTargetGeom.operator->())->NiGeometry_GetModelData()->GetThreadID_0059bb30();
         DPoint* finalPositions_26 = new DPoint[outputVertexCount_4];
         DPoint* finalTexcoords_13 = new DPoint[outputVertexCount_4];
         for (int iSourceVertexIndex = 0; iSourceVertexIndex < sourceVertexCount_3; iSourceVertexIndex++)
@@ -1974,12 +1982,12 @@ struct NiObj;
 struct ObjC;
 
 unsigned char __cdecl NiObject_IsKindOf(const NiRTTI* rtti, NiAVObject* obj);
-void __cdecl FUN_00b57e30(void* apObject, int abFaceGenModel, int abSkipPreCache);
-extern const NiRTTI DAT_011f444c;
+void __cdecl PrepareObject(void* apObject, int abFaceGenModel, int abSkipPreCache);
+extern const NiRTTI g_rttiA;
 
 struct PtrHolder
 {
-    void* FUN_0066b0d0(void* p);
+    void* Reset_Class_0066b0d0(void* p);
 };
 struct VSub
 {
@@ -2099,13 +2107,13 @@ struct ObjB
 };
 struct SkinDataX
 {
-    int FUN_008041a0();
+    int GetState_008041a0();
     int GetOffsetC(DPoint* p);
 };
 struct SkinX
 {
-    SkinDataX* FUN_005585e0();
-    int* FUN_00825c00();
+    SkinDataX* GetMapName();
+    int* GetSection_00825c00();
     int TESMain_GetThread();
 };
 struct ObjC
@@ -2146,8 +2154,8 @@ struct ObjE
 };
 struct GeomX
 {
-    int GetTranslate_0043c490();
-    int NiAVObject_GetRotate_006a9540();
+    int NiAVObject_GetTranslate();
+    int NiAVObject_GetLocalTransform();
     float GetFloatAt64();
     int NiAVObject_GetWorldTranslate();
     NineDw* NiAVObject_GetWorldRotate();
@@ -2171,16 +2179,16 @@ void BSTempEffectGeometryDecal::CreateDecalGeometry(DGeometry* geom, unsigned sh
     ((VSubOwner*)pTextureSet)->sub.v36(0, &strLocal);
     NiObj* partCount;
     partCount = strLocal;
-    if (NiObject_IsKindOf(&DAT_011f444c, (NiAVObject*)partCount))
-        entries->m_7c.FUN_0066b0d0(partCount);
+    if (NiObject_IsKindOf(&g_rttiA, (NiAVObject*)partCount))
+        entries->m_7c.Reset_Class_0066b0d0(partCount);
     SkinX* count;
     count = (SkinX*)geom->NiGeometry_GetSkinInstance();
     int objD;
-    objD = count->FUN_005585e0()->FUN_008041a0();
+    objD = count->GetMapName()->GetState_008041a0();
     ObjC* textObj;
-    textObj = new ObjC(objD, bone, count->FUN_005585e0()->GetOffsetC(apVertices));
+    textObj = new ObjC(objD, bone, count->GetMapName()->GetOffsetC(apVertices));
     int* s;
-    s = count->FUN_00825c00();
+    s = count->GetSection_00825c00();
     long objC;
     int* partList = new int[objD];
     for (objC = 0; objC < objD; objC++)
@@ -2190,7 +2198,7 @@ void BSTempEffectGeometryDecal::CreateDecalGeometry(DGeometry* geom, unsigned sh
     unsigned int vertexMap[15];
     if (apNewPartition)
     {
-        skin = (int)((DPartitionData*)apNewPartition)->FUN_0044ddc0();
+        skin = (int)((DPartitionData*)apNewPartition)->GetFlags_0044ddc0_2();
     }
     else
     {
@@ -2241,21 +2249,22 @@ void BSTempEffectGeometryDecal::CreateDecalGeometry(DGeometry* geom, unsigned sh
             delete arr1;
         }
     }
-    objA->NiAVObject_SetTranslate(((GeomX*)((DGeometry*)spTargetGeom.operator->()))->GetTranslate_0043c490());
-    objA->SetRotate_0043fa80(((GeomX*)((DGeometry*)spTargetGeom.operator->()))->NiAVObject_GetRotate_006a9540());
+    objA->NiAVObject_SetTranslate(((GeomX*)((DGeometry*)spTargetGeom.operator->()))->NiAVObject_GetTranslate());
+    objA->NiPointer_NiGeometryData_Destruct(((GeomX*)((DGeometry*)spTargetGeom.operator->()))->NiAVObject_GetLocalTransform());
     objA->NiAVObject_SetScale(((GeomX*)((DGeometry*)spTargetGeom.operator->()))->GetFloatAt64());
     objA->NiAVObject_SetWorldTranslate(((GeomX*)((DGeometry*)spTargetGeom.operator->()))->NiAVObject_GetWorldTranslate());
     objA->NiAVObject_SetWorldRotate(((GeomX*)((DGeometry*)spTargetGeom.operator->()))->NiAVObject_GetWorldRotate());
     objA->SetValue(((GeomX*)((DGeometry*)spTargetGeom.operator->()))->NiAVObject_GetWorldScale());
     objA->UpdateWorldBound();
     objA->UpdateProperties();
-    FUN_00b57e30(objA, 0, 0);
+    PrepareObject(objA, 0, 0);
     spDecalGeometry = objA;
     pGeometry = (int)((DGeometry*)spTargetGeom.operator->());
 }
 
 // Detaches m_spGeometry from its parent, deletes m_pData, and clears m_sp2C and m_sp30.
 // @fnv 0x00688770
+// src: XBOX_RETAIL_PDB 0x00688770
 // pdb: BSTempEffectGeometryDecal::~BSTempEffectGeometryDecal | BSTempEffectGeometryDecal.obj | retail, upstream name already matches, high
 BSTempEffectGeometryDecal::~BSTempEffectGeometryDecal()
 {
@@ -2273,7 +2282,7 @@ BSTempEffectGeometryDecal::~BSTempEffectGeometryDecal()
 
 struct SaveGameBuffer688
 {
-    char* FUN_00825c00();
+    char* GetSection_00825c00();
     void TESSaveLoadGame_SaveGameDataOLD(const void* apData, unsigned int aiSize);
 };
 struct SaveForm688
@@ -2360,28 +2369,28 @@ void __cdecl Warning_005b5e40(const char* pcMessage, const char* pcFile, int iLi
 
 // Writes a BLOK-tagged save block for the decal, logs the record size and form info, and back-patches the block size.
 // @fnv 0x00688b00
-// src: COMMUNITY 0x00688b00
+// src: GUESS 0x00688b00 (confidence: high)
 // pdb: BSTempEffectGeometryDecal::SaveGame | BSTempEffectGeometryDecal.obj | retail, object-file run extension, low
 // pdb locals: itempStartPosition, iblockSize, pblockSize, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void BSTempEffectGeometryDecal::SaveGameTES_00688b00()
+void BSTempEffectGeometryDecal::SaveGeometryDecal()
 {
     unsigned short usSize = 0;
     char* pcSizePos = 0;
-    char* pStart = ((SaveGameBuffer688*)DAT_011de45c)->FUN_00825c00();
-    if (*DAT_011de4e8.FUN_00408d60())
-        pStart = ((SaveGameBuffer688*)DAT_011de45c)->FUN_00825c00();
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    char* pStart = ((SaveGameBuffer688*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
+        pStart = ((SaveGameBuffer688*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int uiTag = 'BLOK';
-        ((SaveGameBuffer688*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&uiTag, 4);
-        pcSizePos = ((SaveGameBuffer688*)DAT_011de45c)->FUN_00825c00();
-        ((SaveGameBuffer688*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&usSize, 2);
+        ((SaveGameBuffer688*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&uiTag, 4);
+        pcSizePos = ((SaveGameBuffer688*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        ((SaveGameBuffer688*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&usSize, 2);
     }
 
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
-        char* pcEnd = ((SaveGameBuffer688*)DAT_011de45c)->FUN_00825c00();
-        char* pcRecord = DAT_011de45c->FUN_004fd3e0();
+        char* pcEnd = ((SaveGameBuffer688*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        char* pcRecord = g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
         if (pcRecord)
         {
             SaveForm688* pForm = (SaveForm688*)TESForm_GetFormByNumericID(*(void**)pcRecord);
@@ -2397,9 +2406,9 @@ void BSTempEffectGeometryDecal::SaveGameTES_00688b00()
                 "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TempEffects\\BSTempEffectGeometryDecal.cpp");
         }
     }
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        char* pCur = ((SaveGameBuffer688*)DAT_011de45c)->FUN_00825c00();
+        char* pCur = ((SaveGameBuffer688*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
         char* pBlock = pcSizePos;
         if (pCur > pBlock + 0xffff)
             Warning_005b5e40(
@@ -2431,6 +2440,7 @@ struct Aux30
 
 // Initializes BSTempEffect and members, copying a5, a6, and a3->m_30 into their corresponding fields.
 // @fnv 0x00683900
+// src: XBOX_RETAIL_PDB 0x00683900
 // pdb: BSTempEffectGeometryDecal::BSTempEffectGeometryDecal | BSTempEffectGeometryDecal.obj | retail, upstream name already matches, high
 BSTempEffectGeometryDecal::BSTempEffectGeometryDecal(int apCell, float afLifetime, const Aux30* apDecalData, Obj4* apGeometry, SubDef apOrigin, SubDef apVector, float afScale,
                                    float afRotation, unsigned int aiBodyParts)
@@ -2450,12 +2460,12 @@ BSTempEffectGeometryDecal::BSTempEffectGeometryDecal(int apCell, float afLifetim
     pTextureSet = apDecalData->m_30;
 }
 
-extern char str_01015718[];
-extern char str_010156a8[];
-extern char str_01015588[];
-extern char str_01015500[];
-extern char str_010154a0[];
-extern char str_01015440[];
+extern char str_SAVELOADLoadGameBufferErrorBlock_01015718[];
+extern char str_SAVELOADLoadGameBufferErrorBlock[];
+extern char str_SAVELOADLoadGameBufferOverrunOfBytes_01015588[];
+extern char str_SAVELOADLoadGameBufferUnderrunOf_01015500[];
+extern char str_SAVELOADLoadGameBufferOverrunOfBytes[];
+extern char str_SAVELOADLoadGameBufferUnderrunOf[];
 
 struct DecalLoad688Size
 {
@@ -2474,11 +2484,11 @@ struct DecalLoad688Reader
 };
 struct DecalLoad688Version
 {
-    unsigned char FUN_008df040();
+    unsigned char Version();
 };
 struct DecalLoad688Buffer
 {
-    unsigned int FUN_00825c00();
+    unsigned int GetSection_00825c00();
 };
 struct DecalLoad688Runtime
 {
@@ -2488,50 +2498,50 @@ void __cdecl Warning_005b5e40(const char* format, ...);
 
 // Reads a four-byte marker and two-byte value, then logs when the current buffer position differs from their sum.
 // @fnv 0x00688c90
-// src: COMMUNITY 0x00688c90
+// src: XBOX_RETAIL_PDB 0x00688c90
 // pdb: BSTempEffectGeometryDecal::LoadGame | BSTempEffectGeometryDecal.obj | retail, string-set bridge, high
 // pdb locals: bvalid, istartBufferPosition, iblockSize, iblockHeader, pheader, pform, icurrentBufferPosition
-bool BSTempEffectGeometryDecal::LoadGameTES_00688c90()
+bool BSTempEffectGeometryDecal::BSTempEffectGeometryDecal_LoadGame()
 {
     bool result5 = 1;
     unsigned short count = 0;
     unsigned int base = 0;
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int blok;
-        ((DecalLoad688Reader*)DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&blok, 4);
+        ((DecalLoad688Reader*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_LoadGameDataOLD(&blok, 4);
         if (blok != 0x424c4f4b)
         {
-            DecalLoad688Header* form7 = ((DecalLoad688Runtime*)DAT_011de45c)->BGSProjectile_GetExplosion();
+            DecalLoad688Header* form7 = ((DecalLoad688Runtime*)g_TESSaveLoadGame_011de45c_2)->BGSProjectile_GetExplosion();
             if (form7)
             {
                 SaveForm688* obj_2 = (SaveForm688*)TESForm_GetFormByNumericID((void*)(form7->formID));
-                Warning_005b5e40(str_01015718, &str_01069ba0, 1932, form7->formID, obj_2->GetName(), form7->version,
+                Warning_005b5e40(str_SAVELOADLoadGameBufferErrorBlock_01015718, &str_DFallout3PlatformsCommonCodeFallout, 1932, form7->formID, obj_2->GetName(), form7->version,
                              *(int*)&form7->dataSize);
             }
             else
             {
-                Warning_005b5e40(str_010156a8, &str_01069ba0, 1932, ((DecalLoad688Version*)DAT_011de45c)->FUN_008df040());
+                Warning_005b5e40(str_SAVELOADLoadGameBufferErrorBlock, &str_DFallout3PlatformsCommonCodeFallout, 1932, ((DecalLoad688Version*)g_TESSaveLoadGame_011de45c_2)->Version());
             }
         }
-        base = ((DecalLoad688Buffer*)DAT_011de45c)->FUN_00825c00();
-        ((DecalLoad688Reader*)DAT_011de45c)->TESSaveLoadGame_LoadGameDataOLD(&count, 2);
+        base = ((DecalLoad688Buffer*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        ((DecalLoad688Reader*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_LoadGameDataOLD(&count, 2);
     }
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned int cur4 = ((DecalLoad688Buffer*)DAT_011de45c)->FUN_00825c00();
-        DecalLoad688Header* form2 = ((DecalLoad688Runtime*)DAT_011de45c)->BGSProjectile_GetExplosion();
+        unsigned int cur4 = ((DecalLoad688Buffer*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        DecalLoad688Header* form2 = ((DecalLoad688Runtime*)g_TESSaveLoadGame_011de45c_2)->BGSProjectile_GetExplosion();
         if (form2)
         {
             SaveForm688* obj3 = (SaveForm688*)TESForm_GetFormByNumericID((void*)(form2->formID));
             if (cur4 > count + base)
             {
-                Warning_005b5e40(str_01015588, cur4 - (count + base), &str_01069ba0, 2104, form2->formID, obj3->GetName(),
+                Warning_005b5e40(str_SAVELOADLoadGameBufferOverrunOfBytes_01015588, cur4 - (count + base), &str_DFallout3PlatformsCommonCodeFallout, 2104, form2->formID, obj3->GetName(),
                              form2->version, *(int*)&form2->dataSize);
             }
             else if (cur4 < count + base)
             {
-                Warning_005b5e40(str_01015500, (count + base) - cur4, &str_01069ba0, 2104, form2->formID, obj3->GetName(),
+                Warning_005b5e40(str_SAVELOADLoadGameBufferUnderrunOf_01015500, (count + base) - cur4, &str_DFallout3PlatformsCommonCodeFallout, 2104, form2->formID, obj3->GetName(),
                              form2->version, *(int*)&form2->dataSize);
             }
         }
@@ -2539,13 +2549,13 @@ bool BSTempEffectGeometryDecal::LoadGameTES_00688c90()
         {
             if (cur4 > count + base)
             {
-                Warning_005b5e40(str_010154a0, cur4 - (count + base), &str_01069ba0, 2104,
-                             ((DecalLoad688Version*)DAT_011de45c)->FUN_008df040());
+                Warning_005b5e40(str_SAVELOADLoadGameBufferOverrunOfBytes, cur4 - (count + base), &str_DFallout3PlatformsCommonCodeFallout, 2104,
+                             ((DecalLoad688Version*)g_TESSaveLoadGame_011de45c_2)->Version());
             }
             else if (cur4 < count + base)
             {
-                Warning_005b5e40(str_01015440, (count + base) - cur4, &str_01069ba0, 2104,
-                             ((DecalLoad688Version*)DAT_011de45c)->FUN_008df040());
+                Warning_005b5e40(str_SAVELOADLoadGameBufferUnderrunOf, (count + base) - cur4, &str_DFallout3PlatformsCommonCodeFallout, 2104,
+                             ((DecalLoad688Version*)g_TESSaveLoadGame_011de45c_2)->Version());
             }
         }
     }

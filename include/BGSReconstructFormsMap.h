@@ -12,6 +12,6 @@ public:
 
     BGSReconstructFormsMap();
     virtual ~BGSReconstructFormsMap();
-    void FUN_008411f0();
-    void* FUN_008411c0(unsigned int flags);
+    void DestroyReconstructFormsMap();
+    void* NiTMapBase_DFALL_NiTMapItem_unsigned_int_ReconstructFormData_unsigned_int_ReconstructFormData_ScalarDeletingDestructor(unsigned int flags);
 };

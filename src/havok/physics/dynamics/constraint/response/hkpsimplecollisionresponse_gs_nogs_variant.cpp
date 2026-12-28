@@ -7,9 +7,9 @@
 
 #include <xmmintrin.h>
 #include <math.h>
-extern const float DAT_01011d78;
-extern const float DAT_01017718;
-extern float DAT_01016248;
+extern const float g_fZeroE36120_01011d78;
+extern const float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
 
 class D9Scalar
 {
@@ -98,9 +98,9 @@ struct __declspec(align(16)) D9Vector
     }
     __forceinline D9Scalar inverseLength() const
     {
-        const __m128 half = _mm_set_ss(DAT_01016248);
-        const __m128 three = _mm_set_ss(DAT_01017718);
-        const __m128 zero = _mm_set_ss(DAT_01011d78);
+        const __m128 half = _mm_set_ss(kFloat_0p5_01016248);
+        const __m128 three = _mm_set_ss(kFloat_3_01017718);
+        const __m128 zero = _mm_set_ss(g_fZeroE36120_01011d78);
         const __m128 square = dot(*this).quad();
         const __m128 empty = _mm_cmpeq_ss(square, zero);
         const __m128 approximation = _mm_rsqrt_ss(square);
@@ -142,7 +142,7 @@ struct D9Matrix
     {
         return (&unk00)[i];
     }
-    void FUN_00cd4b60();
+    void transpose_00cd4b60();
     void hkMatrix3_setMul(const D9Matrix&, const D9Matrix&);
 };
 struct __declspec(align(16)) D9Rotation : D9Matrix
@@ -492,7 +492,7 @@ struct Basis
     }
 };
 extern void __cdecl hkpCollision_BuildResponseMatrices(const D9Row&, const D9Row&, const Basis&, D9Equation&);
-extern float __cdecl Object_ProcessAndReturnValue_00df5f80(const D9Equation&, void*, D9Pair&, D9Pair&);
+extern float __cdecl SolveSimpleContactImpulse(const D9Equation&, void*, D9Pair&, D9Pair&);
 // @fnv 0x00d9ee50
 // src: XBOX_RETAIL_PDB 0x00d9ee50
 // pdb: hkpSimpleCollisionResponse::solveSingleContact2 | hkpSimpleCollisionResponse.obj | retail, call graph, high
@@ -518,7 +518,7 @@ void __cdecl hkpSimpleCollisionResponse_solveSingleContact2(D9Solver* constraint
             {
                 D9Rotation rotation(accumulator->rotation());
                 velocity.unk10.inverseRotate(rotation, accumulator->unk20);
-                rotation.FUN_00cd4b60();
+                rotation.transpose_00cd4b60();
                 D9Matrix scaled;
                 D9Vector sx, sy, sz;
                 sx.broadcast(inverseMasses, 0);
@@ -539,7 +539,7 @@ void __cdecl hkpSimpleCollisionResponse_solveSingleContact2(D9Solver* constraint
     basis.setNormalBasis(cp.normal());
     constraintData->f40(cp, inputs[0], velocities[0], inputs[1], velocities[1]);
     hkpCollision_BuildResponseMatrices(inputs[0], inputs[1], basis, equation);
-    output = Object_ProcessAndReturnValue_00df5f80(equation, params, velocities[0], velocities[1]);
+    output = SolveSimpleContactImpulse(equation, params, velocities[0], velocities[1]);
     constraintData->f44(cp, output, inputs[0], velocities[0], inputs[1], velocities[1]);
     bodyA->unk10 = velocities[0].unk00;
     if (rigidBodyA->unke8 != 5)

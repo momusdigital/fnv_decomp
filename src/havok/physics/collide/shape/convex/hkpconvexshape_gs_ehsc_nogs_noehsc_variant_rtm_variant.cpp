@@ -16,8 +16,8 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-extern const hkTransform DAT_01268370;
-extern float DAT_01016248;
+extern const hkTransform g_kIdentityTransformC8C;
+extern float kFloat_0p5_01016248;
 
 struct CenterVector
 {
@@ -54,14 +54,14 @@ class DummyClass
 };
 
 // @fnv 0x00c9e250
-// src: HAVOK_SRC 0x00c9e250
+// src: XBOX_RETAIL_PDB 0x00c9e250
 // pdb: hkpConvexShape::getCentreImpl | hkpConvexShape.obj | retail, vtable slot, high
 // pdb params: centreOut
 // pdb locals: aabb
 void DummyClass::hkpConvexTransformShapeBase_getCentreImpl(CenterVector* centreOut)
 {
     CenterAabb aabb;
-    getAabb(DAT_01268370, 0.0f, aabb);
+    getAabb(g_kIdentityTransformC8C, 0.0f, aabb);
     centreOut->SetAdd(aabb.m_kMaximumCorner, aabb.m_kMinimumCorner);
-    centreOut->Scale(DAT_01016248);
+    centreOut->Scale(kFloat_0p5_01016248);
 }

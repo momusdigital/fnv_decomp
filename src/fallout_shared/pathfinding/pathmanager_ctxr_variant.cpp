@@ -4,15 +4,15 @@
 #include "../../../include/NiUpdateData.h"
 #include "../../../include/PathingTaskData.h"
 
-class BSSpinLock_r006eae40
+class BSCriticalSection_BSSpinLock_r
 {
   public:
     void Lock(const char*);
     void Unlock();
 };
 
-namespace fnv_006eae40 {
-// Stand-in declarations for FUN_006eae40
+namespace fnv_Update {
+// Stand-in declarations for Update
 
 struct ObjA
 {
@@ -29,7 +29,7 @@ struct ObjA
 struct PathingTaskData_Ext : public PathingTaskData
 {
     int PathingTaskData_ComputeRayCasts();
-    void FUN_0060d4b0(int);
+    void SetIndex(int);
 };
 
 struct ObjC
@@ -37,16 +37,16 @@ struct ObjC
     void* vtable;
     int unk04;
     ObjC();
-    void FUN_006ecd40(PathingTaskData_Ext* p);
+    void Initialize_006ecd40(PathingTaskData_Ext* p);
     ~ObjC();
 };
 
-struct Item_006eae40
+struct PathManagerImpl_Item
 {
     int m_val;
     void* m_ptr;
-    Item_006eae40();
-    ~Item_006eae40();
+    PathManagerImpl_Item();
+    ~PathManagerImpl_Item();
 };
 
 struct SubC2C
@@ -91,11 +91,11 @@ struct TaskQueueInterface
     void TaskQueueInterface_QueueObjectUpdate(void* p);
 };
 
-extern NiPointer<NiNode> g_011d6e5c;
+extern NiPointer<NiNode> xspNavRoot_011d6e5c;
 
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 
-struct FUN_006eae40_shell
+struct BSTaskletGroup
 {
     int unk_0000;
     int unk_0004;
@@ -877,7 +877,7 @@ struct FUN_006eae40_shell
     int m_stateC24;
     int m_countC28;
     SubC2C m_subC2C;
-    BSSpinLock_r006eae40 m_lockC38;
+    BSCriticalSection_BSSpinLock_r m_lockC38;
     int unk_0c3c;
     int unk_0c40;
     int unk_0c44;
@@ -1413,10 +1413,10 @@ struct FUN_006eae40_shell
 };
 
 // @fnv 0x006eae40
-// src: EXE 0x006eae40
+// src: XBOX_RETAIL_PDB 0x006eae40
 // pdb: PathManagerImpl::Update | PathManager.obj | retail, upstream name already matches, high
 // pdb locals: spnode, itotalRayCasts, msg, bpathsChanged, it, prequest, ptaskData, task, updateData
-void FUN_006eae40_shell::PathManagerImpl_Update()
+void BSTaskletGroup::PathManagerImpl_Update()
 {
     m_lockC38.Lock("PathManagerImpl::Update");
     switch (m_stateC24)
@@ -1451,14 +1451,14 @@ void FUN_006eae40_shell::PathManagerImpl_Update()
                 break;
             if (pFound_vv->AllRayCastPathComputed())
             {
-                pFound_vv->FUN_0060d4b0(0);
+                pFound_vv->SetIndex(0);
                 ObjC objC_oqluk;
-                objC_oqluk.FUN_006ecd40(pFound_vv);
+                objC_oqluk.Initialize_006ecd40(pFound_vv);
                 BSTaskletGroup_AttachTask(&objC_oqluk, 0);
             }
         }
     }
-    Item_006eae40 item_omdso;
+    PathManagerImpl_Item item_omdso;
     while (m_collC10.ContainsItem(&item_omdso))
     {
         switch (item_omdso.m_val)
@@ -1480,7 +1480,7 @@ void FUN_006eae40_shell::PathManagerImpl_Update()
         }
         else
         {
-            g_011d6e5c->RemoveObject(spObj2);
+            xspNavRoot_011d6e5c->RemoveObject(spObj2);
         }
         bFlag_ad = true;
     }
@@ -1488,11 +1488,11 @@ void FUN_006eae40_shell::PathManagerImpl_Update()
     {
         if (AILinearTaskThreadManager_ShouldQueue3DTask())
         {
-            TaskQueueInterface::GetInstance()->QueueTaskWithTwoObjects(spObj2, g_011d6e5c, true, false);
+            TaskQueueInterface::GetInstance()->QueueTaskWithTwoObjects(spObj2, xspNavRoot_011d6e5c, true, false);
         }
         else
         {
-            g_011d6e5c->AttachChildInAvailableSlot((NiAVObject*)(NiNode*)spObj2, true);
+            xspNavRoot_011d6e5c->AttachChildInAvailableSlot((NiAVObject*)(NiNode*)spObj2, true);
         }
         bFlag_ad = true;
     }
@@ -1500,14 +1500,14 @@ void FUN_006eae40_shell::PathManagerImpl_Update()
     {
         if (AILinearTaskThreadManager_ShouldQueue3DTask())
         {
-            TaskQueueInterface::GetInstance()->TaskQueueInterface_QueueObjectUpdate(g_011d6e5c);
+            TaskQueueInterface::GetInstance()->TaskQueueInterface_QueueObjectUpdate(xspNavRoot_011d6e5c);
         }
         else
         {
             const NiUpdateData ud(0.0f, false, false);
-            ((NiNode*)g_011d6e5c)->Update(ud);
+            ((NiNode*)xspNavRoot_011d6e5c)->Update(ud);
         }
     }
     m_lockC38.Unlock();
 }
-}  // namespace fnv_006eae40
+}  // namespace fnv_Update

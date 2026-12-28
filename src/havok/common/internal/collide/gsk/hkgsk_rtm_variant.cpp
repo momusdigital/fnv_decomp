@@ -14,7 +14,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 // Keep the original intrinsic union: the CRT byte arrays change VC9 /GS instrumentation.
 #define _INCLUDED_MM2
-// Exe 0x00e4c730 FUN_00e4c730: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e4c730 getClosestPoint: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -73,10 +73,10 @@ __forceinline int hkVector4::lessZeroXYZ() const
     return _mm_movemask_ps(_mm_cmplt_ps(m_vComponents, _mm_setzero_ps())) & 7;
 }
 
-extern LocalM128 DAT_010c44d0;
+extern LocalM128 negateMask_010c44d0;
 __forceinline void hkVector4::setNeg4(const hkVector4& v)
 {
-    m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0);
 }
 static __forceinline int hkDot3LessZero(const hkVector4& a, const hkVector4& b)
 {
@@ -330,7 +330,7 @@ struct State
     V direction;
     int ComputeTriangleBarycentricTerms(Shape*, Shape*, V*);
     int GetTriangleEdgeSignMask(V*, Shape*, V*);
-    int ProcessAndReturnValue_00e4bbe0(Shape*, Shape*, int*, int*, unsigned char, int);
+    int ReduceEdgeTriangleSimplex(Shape*, Shape*, int*, int*, unsigned char, int);
 };
 
 extern "C"
@@ -489,8 +489,8 @@ class VComp
     friend class Vec4;
 };
 
-extern LocalM128 DAT_010c44d0;
-extern LocalM128 DAT_010ec7f0;
+extern LocalM128 negateMask_010c44d0;
+extern LocalM128 ones_010ec7f0;
 
 // hkMatrix3 (three Vec4 columns; Rot/Xform below mirror hkRotation/hkTransform) over this unit's Vec4 SIMD stand-in.
 class GskMatrix3
@@ -579,7 +579,7 @@ __forceinline void Vec4::setCross(const Vec4& v0, const Vec4& v1)
 __forceinline void Vec4::setInterpolate4(const Vec4& v0, const Vec4& v1, const SReal& _t)
 {
     LocalM128 t = _t.broadcast();
-    LocalM128 s = _mm_sub_ps(DAT_010ec7f0, t);
+    LocalM128 s = _mm_sub_ps(ones_010ec7f0, t);
     m_vComponents = _mm_add_ps(_mm_mul_ps(s, v0.m_vComponents), _mm_mul_ps(t, v1.m_vComponents));
 }
 __forceinline VComp Vec4::compareLessThan4(const Vec4& a) const
@@ -602,7 +602,7 @@ __forceinline VComp Vec4::compareGreaterThan4(const Vec4& a) const
 }
 __forceinline void Vec4::setNeg4(const Vec4& v)
 {
-    m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0);
 }
 __forceinline SReal Vec4::dot3(const Vec4& a) const
 {
@@ -757,7 +757,7 @@ class VUtil
 
 inline void __cdecl VUtil::mulSigns4(Vec4& inout, const Vec4& signs)
 {
-    inout.getQuad() = _mm_xor_ps(inout.getQuad(), _mm_and_ps(signs.getQuad(), DAT_010c44d0));
+    inout.getQuad() = _mm_xor_ps(inout.getQuad(), _mm_and_ps(signs.getQuad(), negateMask_010c44d0));
 }
 
 inline void __cdecl VUtil::TransformPointArray(const Xform& t, const Vec4* vectorsIn, int numVectors, Vec4* vectorsOut)
@@ -815,8 +815,8 @@ class SegUtil
     static int __cdecl hkLineSegmentUtil_closestLineSegLineSeg(const Vec4& A, const Vec4& dA, const Vec4& B, const Vec4& dB, Result& result);
 };
 
-extern const SChar DAT_010ececc[];
-extern const SChar DAT_010eced4[];
+extern const SChar g_acTriangleRegionIndexTable[];
+extern const SChar g_aiTriangleEdgeEndVertex[];
 
 struct GskOut
 {
@@ -849,10 +849,10 @@ enum GskStatus
     GSK_PD_UNSOLVABLE = 5
 };
 
-int __cdecl Runtime_ProcessEntries_00e4b810(const Vec4& point, const Vec4* vertices, Real sign);
+int __cdecl FindClosestTetraFace(const Vec4& point, const Vec4* vertices, Real sign);
 
-extern const VComp::Mask DAT_010ec600[];
-extern const VComp::Mask DAT_010ec5f0[];
+extern const VComp::Mask g_akIgnoreMaskBySimplexDimA[];
+extern const VComp::Mask g_akIgnoreMaskBySimplexDimB[];
 
 class PenUtil
 {
@@ -932,10 +932,10 @@ class Gsk
     int ComputeTriangleBarycentricTerms(const Vec4& support, Vec4* __restrict vertices, Vec4& normalOut);
     int checkTri0(const Vec4& support, Vec4* __restrict vertices, Vec4& normalOut);
     int isPointInTriangle(const Vec4& point, const Vec4* __restrict vertices);
-    NextCase ProcessAndReturnValue_00e4bbe0(Vec4* __restrict vertexA, Vec4* __restrict vertexB, Pad<int>& dimA, Pad<int>& dimB,
+    NextCase ReduceEdgeTriangleSimplex(Vec4* __restrict vertexA, Vec4* __restrict vertexB, Pad<int>& dimA, Pad<int>& dimB,
                           bool comingFromEdgeEdge, SupportTypes supportType);
     __forceinline ReduceDimensionResult reduceDimension(Pad<int>& dimA, Pad<int>& dimB, Vec4& support);
-    void ProcessEntries_00e4c230(const GskShape* shapeA, const GskShape* shapeB, const Xform& aTb, Pad<int>& dimA, Pad<int>& dimB,
+    void ResolvePenetration(const GskShape* shapeA, const GskShape* shapeB, const Xform& aTb, Pad<int>& dimA, Pad<int>& dimB,
                       GskOut& output);
 
   public:
@@ -1000,7 +1000,7 @@ static __forceinline int process_point_edge(Vec4* __restrict vertexA, Vec4* __re
 }
 
 // src: GUESS 0x00e4bbe0 (confidence: low)
-Gsk::NextCase Gsk::ProcessAndReturnValue_00e4bbe0(Vec4* __restrict vertexA, Vec4* __restrict vertexB, Pad<int>& dimA, Pad<int>& dimB,
+Gsk::NextCase Gsk::ReduceEdgeTriangleSimplex(Vec4* __restrict vertexA, Vec4* __restrict vertexB, Pad<int>& dimA, Pad<int>& dimB,
                                 bool comingFromEdgeEdge, SupportTypes supportType)
 {
     if (comingFromEdgeEdge)
@@ -1196,7 +1196,7 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
             {
                 break;
             }
-            int CI = DAT_010ececc[mask];
+            int CI = g_acTriangleRegionIndexTable[mask];
             dimB = 2;
             if (CI < 0)
             {
@@ -1206,8 +1206,8 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
                 m_akPackedVerticesB[CI] = m_akPackedVerticesB[2];
                 goto case_point_edge;
             }
-            int LI = DAT_010eced4[CI];
-            int UI = DAT_010eced4[CI + 2];
+            int LI = g_aiTriangleEdgeEndVertex[CI];
+            int UI = g_aiTriangleEdgeEndVertex[CI + 2];
 
             Vec4 diff;
             diff.setSub4(m_akPackedVerticesA[0], m_akCachedVectors[CI]);
@@ -1253,7 +1253,7 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
             {
                 break;
             }
-            int CI = DAT_010ececc[mask];
+            int CI = g_acTriangleRegionIndexTable[mask];
             dimA = 2;
             if (CI < 0)
             {
@@ -1262,8 +1262,8 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
                 m_akPackedVerticesA[CI] = m_akPackedVerticesA[2];
                 goto case_edge_point;
             }
-            int LI = DAT_010eced4[CI];
-            int UI = DAT_010eced4[CI + 2];
+            int LI = g_aiTriangleEdgeEndVertex[CI];
+            int UI = g_aiTriangleEdgeEndVertex[CI + 2];
 
             Vec4 diff;
             diff.setSub4(m_akCachedVectors[0], m_akPackedVerticesA[CI]);
@@ -1295,7 +1295,7 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
 
         case GSK_EDGE_TRIANGLE: {
             NextCase nextcase =
-                ProcessAndReturnValue_00e4bbe0(m_akPackedVerticesA, m_akCachedVectors, dimA, dimB, m_iCacheState == 2, BUILD_POS_SUPPORT);
+                ReduceEdgeTriangleSimplex(m_akPackedVerticesA, m_akCachedVectors, dimA, dimB, m_iCacheState == 2, BUILD_POS_SUPPORT);
             switch (nextcase)
             {
             case NEXT_IS_EDGE_EDGE:
@@ -1308,7 +1308,7 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
 
         case GSK_TRIANGLE_EDGE: {
             NextCase nextcase =
-                ProcessAndReturnValue_00e4bbe0(m_akCachedVectors, m_akPackedVerticesA, dimB, dimA, m_iCacheState == 2, BUILD_NEG_SUPPORT);
+                ReduceEdgeTriangleSimplex(m_akCachedVectors, m_akPackedVerticesA, dimB, dimA, m_iCacheState == 2, BUILD_NEG_SUPPORT);
             switch (nextcase)
             {
             case NEXT_IS_EDGE_EDGE:
@@ -1416,7 +1416,7 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
             continue;
 
         case GSK_POINT_TETRA: {
-            int maxIndex = Runtime_ProcessEntries_00e4b810(m_akPackedVerticesA[0], m_akCachedVectors, 1.0f);
+            int maxIndex = FindClosestTetraFace(m_akPackedVerticesA[0], m_akCachedVectors, 1.0f);
             if (maxIndex >= 0)
             {
                 dimB = dimB - 1;
@@ -1428,7 +1428,7 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
             goto penetration;
 
         case GSK_TETRA_POINT: {
-            int maxIndex = Runtime_ProcessEntries_00e4b810(m_akCachedVectors[0], m_akPackedVerticesA, -1.0f);
+            int maxIndex = FindClosestTetraFace(m_akCachedVectors[0], m_akPackedVerticesA, -1.0f);
             if (maxIndex >= 0)
             {
                 dimA = dimA - 1;
@@ -1451,7 +1451,7 @@ Gsk::ReduceDimensionResult Gsk::reduceDimension(Pad<int>& dimA, Pad<int>& dimB, 
 }
 
 // src: GUESS 0x00e4c230 (confidence: low)
-void Gsk::ProcessEntries_00e4c230(const GskShape* shapeA, const GskShape* shapeB, const Xform& aTb, Pad<int>& dimA, Pad<int>& dimB,
+void Gsk::ResolvePenetration(const GskShape* shapeA, const GskShape* shapeB, const Xform& aTb, Pad<int>& dimA, Pad<int>& dimB,
                        GskOut& output)
 {
     int simplexSize = 4;
@@ -1581,7 +1581,7 @@ void Gsk::ProcessEntries_00e4c230(const GskShape* shapeA, const GskShape* shapeB
 }
 
 // @fnv 0x00e4c730
-// src: XBOX_PDB 0x00e4c730
+// src: XBOX_RETAIL_PDB 0x00e4c730
 // pdb: hkGsk::getClosestPoint | hkGsk.obj | retail, upstream name already matches, high
 // pdb params: input, cache, output
 // pdb locals: loopCounter, result, dimA, terminationEps, shapeA, shapeB, dimB, dir, dirNeg, supportA, newVertexBinB, supportB, newVertexA, dots
@@ -1640,7 +1640,7 @@ GskStatus Gsk::hkGsk_getClosestPoint(const Input& input, GskCache* __restrict ca
 
                 if (!m_uiCacheFlags.val())
                 {
-                    ProcessEntries_00e4c230(shapeA, shapeB, input.m_kTransform, dimA, dimB, output);
+                    ResolvePenetration(shapeA, shapeB, input.m_kTransform, dimA, dimB, output);
                     result = GSK_OK;
                 }
                 else
@@ -1724,7 +1724,7 @@ GskStatus Gsk::hkGsk_getClosestPoint(const Input& input, GskCache* __restrict ca
                 }
 
             case VComp::MASK_Y: {
-                if (!shouldIgnore.anyIsSet(DAT_010ec600[dimA]))
+                if (!shouldIgnore.anyIsSet(g_akIgnoreMaskBySimplexDimA[dimA]))
                 {
                     m_akPackedVerticesA[dimA] = newVertexA;
                     dimA = dimA + 1;
@@ -1736,7 +1736,7 @@ GskStatus Gsk::hkGsk_getClosestPoint(const Input& input, GskCache* __restrict ca
 
             case VComp::MASK_Z:
             CASE_B: {
-                if (!shouldIgnore.anyIsSet(DAT_010ec5f0[dimB]))
+                if (!shouldIgnore.anyIsSet(g_akIgnoreMaskBySimplexDimB[dimB]))
                 {
                     m_akPackedVerticesB[dimB] = newVertexBinB;
                     dimB = dimB + 1;

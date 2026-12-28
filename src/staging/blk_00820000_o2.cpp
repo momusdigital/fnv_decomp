@@ -6,43 +6,44 @@
 
 struct PrimaryBase
 {
-    virtual void __cdecl FUN_00831ff0();
+    virtual void __cdecl DoNothingVirtual();
 };
 
 struct SecondaryBase
 {
-    virtual void __cdecl FUN_00831ff0();
+    virtual void __cdecl DoNothingVirtual();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00831ff0
-    virtual void __cdecl FUN_00831ff0();
+// src: GUESS 0x00831ff0 (confidence: low)
+    virtual void __cdecl DoNothingVirtual();
 };
 
 Derived::Derived()
 {}
 
-// FUN_00832000: __cdecl adjustor thunk (sub [esp+4],4; jmp target).
+// ForwardFromSecondBaseA: __cdecl adjustor thunk (sub [esp+4],4; jmp target).
 // Primary base is only the vptr (4 bytes); the secondary base sits at +4 inside Derived.
-struct PrimaryBase_00832000
+struct ForwardFromSecondBaseA_PrimaryBase
 {
-    virtual void __cdecl AdjustThisAndForward_00832000();
+    virtual void __cdecl ForwardFromSecondBaseA();
 };
 
-struct SecondaryBase_00832000
+struct ForwardFromSecondBaseA_SecondaryBase
 {
-    virtual void __cdecl AdjustThisAndForward_00832000();
+    virtual void __cdecl ForwardFromSecondBaseA();
 };
 
-struct Derived_00832000 : PrimaryBase_00832000, SecondaryBase_00832000
+struct ForwardFromSecondBaseA_Derived : ForwardFromSecondBaseA_PrimaryBase, ForwardFromSecondBaseA_SecondaryBase
 {
-    Derived_00832000();
+    ForwardFromSecondBaseA_Derived();
 // @fnv 0x00832000
 // src: GUESS 0x00832000 (confidence: low)
-    virtual void __cdecl AdjustThisAndForward_00832000();
+    virtual void __cdecl ForwardFromSecondBaseA();
 };
 
-Derived_00832000::Derived_00832000()
+ForwardFromSecondBaseA_Derived::ForwardFromSecondBaseA_Derived()
 {}

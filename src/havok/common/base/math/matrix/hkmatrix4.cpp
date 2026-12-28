@@ -151,7 +151,7 @@ void __fastcall hkTransform_Set4x4ColumnMajor_Thunk(hkMatrix4* matrix, void*, CB
     dst->hkTransform_set4x4ColumnMajor(matrix);
 }
 
-// Copies four columns from source, then calls FUN_00de8910 with value.
+// Copies four columns from source, then calls InvertMatrix4 with value.
 // @fnv 0x00de8c50
 // src: GUESS 0x00de8c50 (confidence: medium)
 void __fastcall hkMatrix4_CopyColumnsAndApplyValue(hkMatrix4* matrix, void*, const __m128* apRows, float value)
@@ -160,7 +160,7 @@ void __fastcall hkMatrix4_CopyColumnsAndApplyValue(hkMatrix4* matrix, void*, con
     matrix->m_col1.m_vComponents = apRows[1];
     matrix->m_col2.m_vComponents = apRows[2];
     matrix->m_col3.m_vComponents = apRows[3];
-    matrix->UpdateState_00de8910(value);
+    matrix->InvertMatrix4(value);
 }
 
 struct SourceBlockCDF
@@ -190,7 +190,7 @@ struct TargetBlockCDF
 {
     void hkMatrix3_setMul(SourceBlockCDF* aTb, int bTc);
 };
-struct FUN_00cdf230_cls
+struct hkpRagdollConstraintData_setTarget_Class
 {
     int unk00;
     int unk04;
@@ -222,7 +222,7 @@ struct FUN_00cdf230_cls
 };
 // @fnv 0x00cdf230
 // src: HAVOK_LIB 0x00cdf230
-void FUN_00cdf230_cls::hkpRagdollConstraintData_setTarget(int iArg)
+void hkpRagdollConstraintData_setTarget_Class::hkpRagdollConstraintData_setTarget(int iArg)
 {
     m_kRoomNode.hkMatrix3_setMul(&m_kSource, iArg);
 }
@@ -244,17 +244,17 @@ const hkMatrix4* __fastcall Add(hkMatrix4* matrix, void*, const hkMatrix4* other
     return other;
 }
 
-extern float DAT_0104da4c;
+extern float LC_EPS;
 
 // src: GUESS 0x00de8910 (confidence: low)
-__declspec(noinline) void __fastcall UpdateState_00de8910(hkMatrix4* matrix, float s)
+__declspec(noinline) void __fastcall InvertMatrix4(hkMatrix4* matrix, float s)
 {
     matrix->m_col0.x = s;
     unsigned u = (unsigned)(int)s;
     matrix->m_col0.y = (float)(int)(u / 10u);
 }
 
-// Copies the matrix into a local, calls FUN_00de8910, then multiplies dst by the local matrix.
+// Copies the matrix into a local, calls InvertMatrix4, then multiplies dst by the local matrix.
 // @fnv 0x00de9270
 // src: GUESS 0x00de9270 (confidence: medium)
 void __fastcall hkMatrix4_MultiplyByAdjustedMatrix(hkMatrix4* matrix, void*, hkMatrix4* dst, const hkMatrix4* src)
@@ -265,7 +265,7 @@ void __fastcall hkMatrix4_MultiplyByAdjustedMatrix(hkMatrix4* matrix, void*, hkM
     *(__m128*)&matTmp.m_col2 = *(const __m128*)&src->m_col2;
     *(__m128*)&matTmp.m_col3 = *(const __m128*)&src->m_col3;
 
-    UpdateState_00de8910(&matTmp, DAT_0104da4c);
+    InvertMatrix4(&matTmp, LC_EPS);
 
     matrix->hkMatrix4_setMul(*dst, matTmp);
 }
@@ -331,7 +331,7 @@ struct MatrixPointerQ
 
 // Stores the matrix product formed by dotting each row of right with each column of left.
 // @fnv 0x00de8da0
-// src: XBOX_PDB 0x00de8da0
+// src: XBOX_RETAIL_PDB 0x00de8da0
 // pdb: hkMatrix4::setMul | hkMatrix4.obj | retail, upstream name already matches, high
 // pdb params: scale, a
 void __fastcall hkMatrix4_setMul(hkMatrix4* matrix, void*, const hkMatrix4* left, MatrixPointerQ right)
@@ -351,21 +351,21 @@ void __fastcall hkMatrix4_setMul(hkMatrix4* matrix, void*, const hkMatrix4* left
     }
 }
 
-extern float DAT_01011d78;
-extern float DAT_01012068;
-extern __m128 DAT_01017d10;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_1;
+extern __m128 absMask_01017d10;
 
-// Compares four selected values with two constants, then returns whether the first three absolute differences are at most DAT_01011d78.
+// Compares four selected values with two constants, then returns whether the first three absolute differences are at most g_fZeroE36120_01011d78.
 // @fnv 0x00de8ea0
 // src: GUESS 0x00de8ea0 (confidence: medium)
 int __fastcall Object_CompareSelectedMatrixValues(hkMatrix4* matrix, void*)
 {
     float* m_data = reinterpret_cast<float*>(matrix);
     __m128 column = _mm_setr_ps(m_data[3], m_data[7], m_data[11], m_data[15]);
-    __m128 ref = _mm_setr_ps(DAT_01011d78, DAT_01011d78, DAT_01011d78, DAT_01012068);
+    __m128 ref = _mm_setr_ps(g_fZeroE36120_01011d78, g_fZeroE36120_01011d78, g_fZeroE36120_01011d78, kFloat_1);
     __m128 diff = _mm_sub_ps(column, ref);
-    __m128 absDiff = _mm_and_ps(diff, DAT_01017d10);
-    __m128 bound = _mm_set_ps1(DAT_01011d78);
+    __m128 absDiff = _mm_and_ps(diff, absMask_01017d10);
+    __m128 bound = _mm_set_ps1(g_fZeroE36120_01011d78);
     __m128 cmp = _mm_cmple_ps(absDiff, bound);
     int mask = _mm_movemask_ps(cmp) & 7;
     return mask == 7;

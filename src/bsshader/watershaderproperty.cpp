@@ -107,7 +107,7 @@ struct CmBase
     char pad5c[0x60 - 0x5c];
 };
 
-struct FUN_00b6abb0 : CmBase
+struct WaterShaderProperty_View : CmBase
 {
     bool m_b60, m_b61, m_b62, m_b63;
     int m_i64;
@@ -142,14 +142,15 @@ struct FUN_00b6abb0 : CmBase
     CmPointer<CmObject> m_sp148;
     int m_i14c;
 
-    FUN_00b6abb0();
-    virtual ~FUN_00b6abb0();
+    WaterShaderProperty_View();
+    virtual ~WaterShaderProperty_View();
 };
 
 // Initialises the object's fields to their default values: flags, floats, counters and the two integer fields set to 0x11 and 0xe.
 // @fnv 0x00b6abb0
+// src: XBOX_RETAIL_PDB 0x00b6abb0
 // pdb: WaterShaderProperty::WaterShaderProperty | WaterShaderProperty.obj | retail, call graph (shared callers), high
-FUN_00b6abb0::FUN_00b6abb0()
+WaterShaderProperty_View::WaterShaderProperty_View()
 {
     m_sp148 = 0;
     m_f6c = 1.0f;

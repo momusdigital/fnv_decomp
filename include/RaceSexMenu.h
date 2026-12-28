@@ -10,7 +10,7 @@ public:
 
     void SetTile(int aiID, Tile* apTile);
     void OnRaceSelected(void*);
-    int __thiscall GetMenuID_007ac4f0();
+    int __thiscall ScalarDeletingDestructor();
     void OnRaceSelected_Thunk(void* apList);
     void OnRaceSelected_Thunk(int aiIndex);
 

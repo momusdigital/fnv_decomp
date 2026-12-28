@@ -93,11 +93,11 @@ struct ContactBody
 };
 
 // @fnv 0x00d28560
-// src: GUESS 0x00d28560 (confidence: low)
+// src: GUESS 0x00d28560 (confidence: medium)
 // pdb: hkRigidMotionUtilCanDeactivateFinal | hkpRigidMotionUtil.obj | debug, object-file run extension, low
 // pdb params: info, motions, numMotions, motionOffset
 // pdb locals: assertBuf, ostr
-bool Object_ProcessEntries_00d28560(void* unused, char** items, int count, int offset)
+bool CanDeactivateRigidMotions_00d28560(void* unused, char** items, int count, int offset)
 {
     for (int i = count - 1; i >= 0; i--)
     {
@@ -124,9 +124,9 @@ bool Object_ProcessEntries_00d28560(void* unused, char** items, int count, int o
     return true;
 }
 
-namespace fnv_00d31610 {
+namespace fnv_processCollision {
 
-extern LocalM128 DAT_010c4c00;
+extern LocalM128 negateMask_010c4c00;
 
 
 struct LinearCastVertex
@@ -451,14 +451,14 @@ struct LinearCastState
 struct CastObj
 {
     void __thiscall hkpBvTreeAgent_processCollision(int a, int b, int c, LinearCastState& s);
-    void __thiscall ProcessEntries_00d31610(int bodyA, int bodyB, int input, LinearCastState& result);
+    void __thiscall processCollision(int bodyA, int bodyB, int input, LinearCastState& result);
 };
 
 // @fnv 0x00d31610
-// src: GUESS 0x00d31610 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d31610
 // pdb: hkpSymmetricAgentLinearCast<hkpMoppAgent>::processCollision | hkpMoppAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, result
-void __thiscall CastObj::ProcessEntries_00d31610(int bodyA, int bodyB, int input, LinearCastState& result)
+void __thiscall CastObj::processCollision(int bodyA, int bodyB, int input, LinearCastState& result)
 {
     LinearCastState* s = &result;
     float oldDistance = s->m_fClosestPointDistanceSquared;
@@ -469,18 +469,18 @@ void __thiscall CastObj::ProcessEntries_00d31610(int bodyA, int bodyB, int input
         hkVector4 w;
         w.setBroadcast3(v->m_direction);
         v->m_vContactPosition.addMul4(w, v->m_direction);
-        v->m_direction.m_vComponents = _mm_xor_ps(v->m_direction.m_vComponents, DAT_010c4c00);
+        v->m_direction.m_vComponents = _mm_xor_ps(v->m_direction.m_vComponents, negateMask_010c4c00);
     }
     if (oldDistance != s->m_fClosestPointDistanceSquared)
     {
-        s->m_vHitNormal.m_vComponents = _mm_xor_ps(DAT_010c4c00, s->m_vHitNormal.m_vComponents);
+        s->m_vHitNormal.m_vComponents = _mm_xor_ps(negateMask_010c4c00, s->m_vHitNormal.m_vComponents);
 
         s->m_pAccessManager.flip();
     }
 }
-}  // namespace fnv_00d31610
+}  // namespace fnv_processCollision
 
-namespace fnv_00d36d60 {
+namespace fnv_processCollision_00d36d60 {
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
     unsigned __int64 m128_u64[2];
@@ -503,7 +503,7 @@ extern "C"
 }
 #endif
 
-extern LocalM128 DAT_010c4c00;
+extern LocalM128 negateMask_010c4c00;
 
 struct SimplexVertex
 {
@@ -546,30 +546,30 @@ struct Simplex
 class SimplexProcessor
 {
   public:
-    void FUN_00d369a0(int a, int b, int c, Simplex* s);
-    void ProcessEntries_00d36d60(int bodyA, int bodyB, int input, Simplex* result);
+    void CollideEnabledListChildren(int a, int b, int c, Simplex* s);
+    void processCollision(int bodyA, int bodyB, int input, Simplex* result);
 };
 
 // @fnv 0x00d36d60
-// src: GUESS 0x00d36d60 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d36d60
 // pdb: hkpSymmetricAgentLinearCast<hkpListAgent>::processCollision | hkpListAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, result
-void SimplexProcessor::ProcessEntries_00d36d60(int bodyA, int bodyB, int input, Simplex* result)
+void SimplexProcessor::processCollision(int bodyA, int bodyB, int input, Simplex* result)
 {
     SimplexVertex* v = result->m_kRayEnd;
     float oldDistance = result->m_fClosestPointDistanceSquared;
-    FUN_00d369a0(bodyB, bodyA, input, result);
+    CollideEnabledListChildren(bodyB, bodyA, input, result);
     for (; v < result->m_kRayEnd; v++)
     {
         const LocalM128* pb = &v->m_kPointB;
         LocalM128 w = _mm_shuffle_ps(*pb, *pb, 0xff);
         v->m_kPointA = _mm_add_ps(_mm_mul_ps(w, v->m_kPointB), v->m_kPointA);
-        v->m_kPointB = _mm_xor_ps(v->m_kPointB, DAT_010c4c00);
+        v->m_kPointB = _mm_xor_ps(v->m_kPointB, negateMask_010c4c00);
     }
     if (oldDistance != result->m_fClosestPointDistanceSquared)
     {
         LocalM128* n = &result->m_vHitNormal;
-        *n = _mm_xor_ps(*n, DAT_010c4c00);
+        *n = _mm_xor_ps(*n, negateMask_010c4c00);
         {
             unsigned char t = result->m_dims.m_ucLowNibble;
             result->m_dims.m_ucLowNibble = result->m_dims.m_ucHighNibble;
@@ -592,9 +592,9 @@ void SimplexProcessor::ProcessEntries_00d36d60(int bodyA, int bodyB, int input, 
         }
     }
 }
-}  // namespace fnv_00d36d60
+}  // namespace fnv_processCollision_00d36d60
 
-namespace fnv_00d23380 {
+namespace fnv_SortContactsByPriority {
 
 
 struct SortObject
@@ -625,8 +625,8 @@ struct SortList
 };
 
 // @fnv 0x00d23380
-// src: GUESS 0x00d23380 (confidence: low)
-void Object_ProcessEntries_00d23380(SortList* list)
+// src: GUESS 0x00d23380 (confidence: medium)
+void SortContactsByPriority(SortList* list)
 {
     for (int i = 0; i < list->m_iNumberOfEntries - 1; i++)
     {
@@ -645,7 +645,7 @@ void Object_ProcessEntries_00d23380(SortList* list)
         }
     }
 }
-}  // namespace fnv_00d23380
+}  // namespace fnv_SortContactsByPriority
 
 inline void* operator new(unsigned int, void* p) throw()
 {
@@ -661,10 +661,10 @@ static inline FinishingFlag NotFinishing()
     return flag;
 }
 
-class S00d2c8a0_Base
+class getVtablehkLiquidAction_Base
 {
   public:
-    S00d2c8a0_Base(FinishingFlag flag);  // FUN_00d2c7e0
+    getVtablehkLiquidAction_Base(FinishingFlag flag);  // ConstructActionWithSubObject_Class
     virtual void vf00();
     int unk04;
     int unk08;
@@ -675,10 +675,10 @@ class S00d2c8a0_Base
     int unk1C;
 };
 
-class S00d2c8a0_Derived : public S00d2c8a0_Base
+class hkLiquidAction_Derived : public getVtablehkLiquidAction_Base
 {
   public:
-    S00d2c8a0_Derived(FinishingFlag flag) : S00d2c8a0_Base(flag)
+    hkLiquidAction_Derived(FinishingFlag flag) : getVtablehkLiquidAction_Base(flag)
     {}
     virtual void vf04();
     LocalM128 m_kScaleFactors;
@@ -686,18 +686,18 @@ class S00d2c8a0_Derived : public S00d2c8a0_Base
 
 // Havok getVtable helper: placement-construct into a local buffer with the finish-loading flag.
 // @fnv 0x00d2c8a0
-// src: GUESS 0x00d2c8a0 (confidence: medium)
+// src: HAVOK_SRC 0x00d2c8a0
 // pdb: finishLoadedObjecthkLiquidAction | hkLiquidAction.obj | retail, object-file run extension, low
 // pdb params: p, finishing
 // pdb locals: f
 const void* __cdecl Object_GetConstructedVirtualTable()
 {
-    __declspec(align(16)) char buffer[sizeof(S00d2c8a0_Derived)];
-    S00d2c8a0_Derived* pObject = new (buffer) S00d2c8a0_Derived(NotFinishing());
+    __declspec(align(16)) char buffer[sizeof(hkLiquidAction_Derived)];
+    hkLiquidAction_Derived* pObject = new (buffer) hkLiquidAction_Derived(NotFinishing());
     return *reinterpret_cast<const void**>(pObject);
 }
 
-namespace fnv_00d32850 {
+namespace fnv_processCollision_00d32850 {
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
     unsigned __int64 m128_u64[2];
@@ -720,7 +720,7 @@ extern "C"
 }
 #endif
 
-extern LocalM128 DAT_010c4c00;
+extern LocalM128 negateMask_010c4c00;
 
 struct SimplexVertex
 {
@@ -767,14 +767,14 @@ struct AgentBase
 
 struct Agent : AgentBase
 {
-    void ProcessEntries_00d32850(int bodyA, int bodyB, int input, Simplex* result);
+    void hkpSymmetricAgentLinearCast_hkpHeightFieldAgent_processCollision(int bodyA, int bodyB, int input, Simplex* result);
 };
 
 // @fnv 0x00d32850
-// src: GUESS 0x00d32850 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d32850
 // pdb: hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::processCollision | hkpHeightFieldAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, result
-void Agent::ProcessEntries_00d32850(int bodyA, int bodyB, int input, Simplex* result)
+void Agent::hkpSymmetricAgentLinearCast_hkpHeightFieldAgent_processCollision(int bodyA, int bodyB, int input, Simplex* result)
 {
     SimplexVertex* v = result->m_kRayEnd;
     float oldDistance = result->m_fClosestPointDistanceSquared;
@@ -784,12 +784,12 @@ void Agent::ProcessEntries_00d32850(int bodyA, int bodyB, int input, Simplex* re
         const LocalM128* pb = &v->m_kPointB;
         LocalM128 w = _mm_shuffle_ps(*pb, *pb, 0xff);
         v->m_kPointA = _mm_add_ps(_mm_mul_ps(w, v->m_kPointB), v->m_kPointA);
-        v->m_kPointB = _mm_xor_ps(v->m_kPointB, DAT_010c4c00);
+        v->m_kPointB = _mm_xor_ps(v->m_kPointB, negateMask_010c4c00);
     }
     if (oldDistance != result->m_fClosestPointDistanceSquared)
     {
         LocalM128* n = &result->m_vHitNormal;
-        *n = _mm_xor_ps(*n, DAT_010c4c00);
+        *n = _mm_xor_ps(*n, negateMask_010c4c00);
         {
             unsigned char t = result->m_dims.m_ucLowNibble;
             result->m_dims.m_ucLowNibble = result->m_dims.m_ucHighNibble;
@@ -812,7 +812,7 @@ void Agent::ProcessEntries_00d32850(int bodyA, int bodyB, int input, Simplex* re
         }
     }
 }
-}  // namespace fnv_00d32850
+}  // namespace fnv_processCollision_00d32850
 
 struct SortPair
 {
@@ -821,11 +821,11 @@ struct SortPair
 };
 
 // @fnv 0x00d36520
-// src: GUESS 0x00d36520 (confidence: low)
+// src: GUESS 0x00d36520 (confidence: high)
 // pdb: hkAlgorithm::quickSortRecursive<hkShapeKeyPair,hkAlgorithm::less<hkShapeKeyPair> > | hkpCollectionCollectionAgent3.obj | retail, object-file run extension, low
 // pdb params: pArr, d, h, cmpLess
 // pdb locals: str
-extern "C" void Object_ProcessEntries_00d36520(SortPair* arr, int lo, int hi, unsigned int extra)
+extern "C" void QuickSortShapeKeyPairs(SortPair* arr, int lo, int hi, unsigned int extra)
 {
     int i;
     int j;
@@ -862,7 +862,7 @@ extern "C" void Object_ProcessEntries_00d36520(SortPair* arr, int lo, int hi, un
         } while (i <= j);
         if (lo < j)
         {
-            Object_ProcessEntries_00d36520(arr, lo, j, extra);
+            QuickSortShapeKeyPairs(arr, lo, j, extra);
         }
         if (i >= hi)
         {
@@ -888,7 +888,7 @@ inline hkpCollisionDispatcher::Agent3FunctionTable::Agent3FunctionTable()
 void __cdecl hkpCollectionAgent3_initAgentFunc(hkpCollisionDispatcher::Agent3FunctionTable& f);
 
 // @fnv 0x00d367d0
-// src: HAVOK_LIB 0x00d367d0
+// src: XBOX_RETAIL_PDB 0x00d367d0
 // pdb: hkpCollectionAgent3::registerAgent3 | hkpCollectionAgent3.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: f
@@ -900,9 +900,9 @@ void __cdecl hkpCollectionAgent3_registerAgent3(hkpCollisionDispatcher* dispatch
 }
 
 class hkpCdBody;
-namespace fnv_00d36e80 {
+namespace fnv_linearCast {
 
-extern LocalM128 DAT_010c44d0;
+extern LocalM128 negateMask_010c44d0;
 
 
 
@@ -954,21 +954,21 @@ struct AgentBase
 
 struct Agent : AgentBase
 {
-    void CopyData_00d36e80(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const ShapeSweepParameters& input,
+    void linearCast(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const ShapeSweepParameters& input,
                       hkpCdPointCollector& collector, hkpCdPointCollector* startCollector);
 };
 
 // @fnv 0x00d36e80
-// src: GUESS 0x00d36e80 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d36e80
 // pdb: hkpSymmetricAgent<hkpListAgent>::linearCast | hkpListAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: flip, flippedInput, startFlip
-void Agent::CopyData_00d36e80(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const ShapeSweepParameters& input,
+void Agent::linearCast(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const ShapeSweepParameters& input,
                          hkpCdPointCollector& collector, hkpCdPointCollector* startCollector)
 {
     ShapeSweepParameters flippedInput;
     memcpy(&flippedInput, &input, sizeof(flippedInput));
-    flippedInput.m_path.m_vComponents = _mm_xor_ps(input.m_path.m_vComponents, DAT_010c44d0);
+    flippedInput.m_path.m_vComponents = _mm_xor_ps(input.m_path.m_vComponents, negateMask_010c44d0);
     hkpSymmetricAgentFlipCastCollector flippedCollector(input.m_path, collector);
     if (startCollector)
     {
@@ -980,9 +980,9 @@ void Agent::CopyData_00d36e80(const hkpCdBody& bodyA, const hkpCdBody& bodyB, co
         AgentBase::hkpListAgent_linearCast(bodyB, bodyA, flippedInput, flippedCollector, 0);
     }
 }
-}  // namespace fnv_00d36e80
+}  // namespace fnv_linearCast
 
-namespace fnv_00d37c10 {
+namespace fnv_processCollision_00d37c10 {
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
     unsigned __int64 m128_u64[2];
@@ -1005,7 +1005,7 @@ extern "C"
 }
 #endif
 
-extern LocalM128 DAT_010c4c00;
+extern LocalM128 negateMask_010c4c00;
 
 struct SimplexVertex
 {
@@ -1056,7 +1056,7 @@ struct Agent : AgentBase
 };
 
 // @fnv 0x00d37c10
-// src: XBOX_PDB 0x00d37c10
+// src: XBOX_RETAIL_PDB 0x00d37c10
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>::processCollision | hkpMultiRayConvexAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, result
 void Agent::hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_processCollision(int bodyA, int bodyB, int input, Simplex* result)
@@ -1069,12 +1069,12 @@ void Agent::hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_processCollision(
         const LocalM128* pb = &v->m_kPointB;
         LocalM128 w = _mm_shuffle_ps(*pb, *pb, 0xff);
         v->m_kPointA = _mm_add_ps(_mm_mul_ps(w, v->m_kPointB), v->m_kPointA);
-        v->m_kPointB = _mm_xor_ps(v->m_kPointB, DAT_010c4c00);
+        v->m_kPointB = _mm_xor_ps(v->m_kPointB, negateMask_010c4c00);
     }
     if (oldDistance != result->m_fClosestPointDistanceSquared)
     {
         LocalM128* n = &result->m_vHitNormal;
-        *n = _mm_xor_ps(*n, DAT_010c4c00);
+        *n = _mm_xor_ps(*n, negateMask_010c4c00);
         {
             unsigned char t = result->m_dims.m_ucLowNibble;
             result->m_dims.m_ucLowNibble = result->m_dims.m_ucHighNibble;
@@ -1097,7 +1097,7 @@ void Agent::hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgent_processCollision(
         }
     }
 }
-}  // namespace fnv_00d37c10
+}  // namespace fnv_processCollision_00d37c10
 
 hkpAgentData* __cdecl InitOutputDefaults(const AgentProcessingInput&, FourByteState*, hkpAgentData*);
 void __cdecl Runtime_ReleaseHandles_Thunk(FourByteState*, hkpAgentData*, hkpContactMgr*, hkpConstraintOwner&,
@@ -1106,12 +1106,12 @@ hkpAgentData* __cdecl ReleaseHandles(FourByteState*, hkpAgentData*, hkpContactMg
 void __cdecl RemoveKeyFromTable(FourByteState*, hkpAgentData*, hkContactPointId);
 void __cdecl InsertIntoSlotArray(FourByteState*, hkpAgentData*, hkContactPointId);
 void __cdecl nullsub_15(FourByteState*, hkpAgentData*, hkContactPointId);
-void __cdecl hkCollideCapsuleUtilCapsVsTri_ProcessEntries_00d39150(const AgentProcessingInput&, FourByteState*, hkpAgentData*, hkVector4&);
+void __cdecl GetCapsuleTriangleSeparatingNormal(const AgentProcessingInput&, FourByteState*, hkpAgentData*, hkVector4&);
 hkpAgentData* __cdecl hkCapsuleTriangleAgent3_process(const AgentSubtypeMarker&, FourByteState*, hkpAgentData*, hkVector4*,
                                  WorldOperationEntry&);
 
 // @fnv 0x00d39840
-// src: HAVOK_LIB 0x00d39840
+// src: XBOX_RETAIL_PDB 0x00d39840
 // pdb: hkCapsuleTriangleAgent3::registerAgent3 | hkpCapsuleTriangleAgent3.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: f
@@ -1129,7 +1129,7 @@ void __cdecl hkCapsuleTriangleAgent3_registerAgent3(hkpCollisionDispatcher* disp
     kFuncs.m_bIsPredictive = false;
     kFuncs.m_pCreateFunc = InitOutputDefaults;
     kFuncs.m_pAgentFunction8 = hkCapsuleTriangleAgent3_process;
-    kFuncs.m_pAgentFunction7 = hkCollideCapsuleUtilCapsVsTri_ProcessEntries_00d39150;
+    kFuncs.m_pAgentFunction7 = GetCapsuleTriangleSeparatingNormal;
     kFuncs.m_pAgentFunction3 = ReleaseHandles;
     kFuncs.m_pAgentFunction4 = RemoveKeyFromTable;
     kFuncs.m_pAgentFunction5 = InsertIntoSlotArray;
@@ -1138,7 +1138,7 @@ void __cdecl hkCapsuleTriangleAgent3_registerAgent3(hkpCollisionDispatcher* disp
     dispatcher->registerAgent3(&kFuncs, 5, 3);
 }
 
-namespace fnv_00d3f500 {
+namespace fnv_processCollision_00d3f500 {
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
     unsigned __int64 m128_u64[2];
@@ -1161,7 +1161,7 @@ extern "C"
 }
 #endif
 
-extern LocalM128 DAT_010c4c00;
+extern LocalM128 negateMask_010c4c00;
 
 struct SimplexVertex
 {
@@ -1203,7 +1203,7 @@ struct Simplex
 
 struct AgentBase
 {
-    void FUN_00d3f080(int a, int b, int c, Simplex* s);
+    void processCollision(int a, int b, int c, Simplex* s);
 };
 
 struct Agent : AgentBase
@@ -1212,25 +1212,25 @@ struct Agent : AgentBase
 };
 
 // @fnv 0x00d3f500
-// src: XBOX_PDB 0x00d3f500
+// src: XBOX_RETAIL_PDB 0x00d3f500
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereCapsuleAgent>::processCollision | hkpSphereCapsuleAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, result
 void Agent::hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_processCollision(int bodyA, int bodyB, int input, Simplex* result)
 {
     SimplexVertex* v = result->m_kRayEnd;
     float oldDistance = result->m_fClosestPointDistanceSquared;
-    AgentBase::FUN_00d3f080(bodyB, bodyA, input, result);
+    AgentBase::processCollision(bodyB, bodyA, input, result);
     for (; v < result->m_kRayEnd; v++)
     {
         const LocalM128* pb = &v->m_kPointB;
         LocalM128 w = _mm_shuffle_ps(*pb, *pb, 0xff);
         v->m_kPointA = _mm_add_ps(_mm_mul_ps(w, v->m_kPointB), v->m_kPointA);
-        v->m_kPointB = _mm_xor_ps(v->m_kPointB, DAT_010c4c00);
+        v->m_kPointB = _mm_xor_ps(v->m_kPointB, negateMask_010c4c00);
     }
     if (oldDistance != result->m_fClosestPointDistanceSquared)
     {
         LocalM128* n = &result->m_vHitNormal;
-        *n = _mm_xor_ps(*n, DAT_010c4c00);
+        *n = _mm_xor_ps(*n, negateMask_010c4c00);
         {
             unsigned char t = result->m_dims.m_ucLowNibble;
             result->m_dims.m_ucLowNibble = result->m_dims.m_ucHighNibble;
@@ -1253,9 +1253,9 @@ void Agent::hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_processCollision(i
         }
     }
 }
-}  // namespace fnv_00d3f500
+}  // namespace fnv_processCollision_00d3f500
 
-namespace fnv_00d3fe90 {
+namespace fnv_process {
 extern "C"
 {
     LocalM128 _mm_set_ps1(float);
@@ -1265,7 +1265,7 @@ extern "C"
     unsigned __int64 __rdtsc();
     void _ReadWriteBarrier();
 }
-extern unsigned int DAT_0126835c;
+extern unsigned int g_pMonitorStream_0126835c;
 struct ProfileSample
 {
     const char* name;
@@ -1363,13 +1363,13 @@ struct Processor
     void hkpBoxBoxCollisionDetection_calcManifold(unsigned char*);
 };
 // @fnv 0x00d3fe90
-// src: COMMUNITY 0x00d3fe90
+// src: XBOX_RETAIL_PDB 0x00d3fe90
 // pdb: hkBoxBoxAgent3::process | hkpBoxBoxAgent3.obj | retail, string-set bridge, high
 // pdb params: input, entry, agentData, separatingNormal, output
 // pdb locals: rB, detector, rA
 void* __cdecl hkBoxBoxAgent3_process(Params* p, unsigned char* entry, unsigned char* agentData, int separatingNormal, int output)
 {
-    ProfileBuffer* buf = (ProfileBuffer*)TlsGetValue(DAT_0126835c);
+    ProfileBuffer* buf = (ProfileBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
     if (buf->current < buf->end)
     {
         ProfileSample* rec = buf->current;
@@ -1395,7 +1395,7 @@ void* __cdecl hkBoxBoxAgent3_process(Params* p, unsigned char* entry, unsigned c
     Processor state(*a, *p->b, input, p->unk10, output, p->relative, *a->transform, halfA, *p->b->transform, halfB, tol);
     state.hkpBoxBoxCollisionDetection_calcManifold(agentData);
     entry[2] = agentData[0x21];
-    buf = (ProfileBuffer*)TlsGetValue(DAT_0126835c);
+    buf = (ProfileBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
     if (buf->current < buf->end)
     {
         ProfileSample* rec = buf->current;
@@ -1407,7 +1407,7 @@ void* __cdecl hkBoxBoxAgent3_process(Params* p, unsigned char* entry, unsigned c
     }
     return agentData + 0x40;
 }
-}  // namespace fnv_00d3fe90
+}  // namespace fnv_process
 
 extern "C"
 {
@@ -1490,9 +1490,9 @@ int hkLineSegmentUtil_closestPointInfLineInfLine(const LocalM128* pa, const Loca
 extern "C" void _mm_store_ps(float*, LocalM128);
 extern "C" LocalM128 _mm_xor_ps(LocalM128, LocalM128);
 
-extern float DAT_0104da48;
-extern LocalM128 DAT_010c44d0;
-extern char DAT_010ce80c;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern LocalM128 negateMask_010c44d0;
+extern char hkpSymmetricAgentFlipCastCollector_vtable;
 
 
 struct __declspec(align(16)) D2fInput
@@ -1528,7 +1528,7 @@ struct D2fRayHitCollector
 {
     virtual void CollectRayHit(const void* a, const void* b) = 0;
     float m_fHitDistance;
-    D2fRayHitCollector() throw() : m_fHitDistance(DAT_0104da48)
+    D2fRayHitCollector() throw() : m_fHitDistance(g_D2E9B0MaxDistance_0104da48)
     {}
 };
 
@@ -1545,16 +1545,16 @@ struct __declspec(align(16)) D2fCollector : D2fRayHitCollector
 struct D2fWorld
 {
     void hkpBvTreeAgent_linearCast(int a, int b, D2fInput* in, D2fCollector* c1, D2fCollector* c2);
-    void CopyData_00d2f460(int a1, int a2, const D2fInput* a3, int a4, void* a5);
+    void linearCast(int a1, int a2, const D2fInput* a3, int a4, void* a5);
 };
 
 // @fnv 0x00d2f460
-// src: GUESS 0x00d2f460 (confidence: medium)
-void D2fWorld::CopyData_00d2f460(int a1, int a2, const D2fInput* a3, int a4, void* a5)
+// src: XBOX_RETAIL_PDB 0x00d2f460
+void D2fWorld::linearCast(int a1, int a2, const D2fInput* a3, int a4, void* a5)
 {
     D2fInput tmp;
     memcpy(&tmp, a3, sizeof(tmp));
-    _mm_store_ps(tmp.m_vec.m_f, _mm_xor_ps(a3->m_vec.m_vComponents, DAT_010c44d0));
+    _mm_store_ps(tmp.m_vec.m_f, _mm_xor_ps(a3->m_vec.m_vComponents, negateMask_010c44d0));
     D2fCollector c1(a3->m_vec, (void*)a4);
     if (a5)
     {
@@ -1585,10 +1585,10 @@ extern "C"
 }
 }
 
-class S00d2c910_Base
+class hkLiquidAction_Base
 {
   public:
-    S00d2c910_Base(void* a, int b);  // FUN_00d2b260
+    hkLiquidAction_Base(void* a, int b);  // hkpUnaryAction_View
     virtual void vf00();
     int unk04;
     int unk08;
@@ -1599,18 +1599,19 @@ class S00d2c910_Base
     int unk1C;
 };
 
-class FUN_00d2c910 : public S00d2c910_Base
+class hkLiquidAction : public hkLiquidAction_Base
 {
   public:
-    FUN_00d2c910(void* entityA, int userData);
+    hkLiquidAction(void* entityA, int userData);
     virtual void vf00();
     N::LocalM128 m_kScaleFactors;
 };
 
 // @fnv 0x00d2c910
+// src: XBOX_RETAIL_PDB 0x00d2c910
 // pdb: hkLiquidAction::hkLiquidAction | hkLiquidAction.obj | retail, call graph (shared callers), high
 // pdb params: entityA, userData
-FUN_00d2c910::FUN_00d2c910(void* entityA, int userData) : S00d2c910_Base(entityA, userData)
+hkLiquidAction::hkLiquidAction(void* entityA, int userData) : hkLiquidAction_Base(entityA, userData)
 {
     m_kScaleFactors = N::_mm_setr_ps(0.0f, 0.0f, 0.0f, 0.0f);
 }

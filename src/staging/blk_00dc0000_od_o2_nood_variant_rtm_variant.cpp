@@ -11,7 +11,7 @@
 #include "../../include/FinishingFlag.h"
 // Keep the intrinsic storage view without CRT byte lanes, which change VC9 /GS code generation.
 #define _INCLUDED_MM2
-// Exe 0x00ddd2c0 FUN_00ddd2c0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00ddd2c0 TestWindingConsistency: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -59,11 +59,11 @@ static __forceinline float distanceSquared(LocalM128 a, LocalM128 b)
     _mm_store_ss(&r, _mm_add_ss(_mm_shuffle_ps(d, d, 0xaa), yx));
     return r;
 }
-void __cdecl hkMemoryRouter_getInstance_ProcessEntries_00dd68d0(float tol, VecArray* arr, int* outCount);
-class __declspec(align(16)) S00dced70_Object
+void __cdecl RemoveNearbyDuplicatePoints(float tol, VecArray* arr, int* outCount);
+class __declspec(align(16)) getVtablehkpBreakableConstraintData_Class
 {
   public:
-    S00dced70_Object(FinishingFlag flag);  // FUN_00d4dfc0
+    getVtablehkpBreakableConstraintData_Class(FinishingFlag flag);  // ConstructBreakableConstraintOnLoad
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -77,17 +77,17 @@ class __declspec(align(16)) S00dced70_Object
     int unk28;
     int unk2C;
 };
-const void* __cdecl Runtime_GetVtableFromTemporary_00dced70();
-struct __declspec(align(16)) FUN_00dd1f00
+const void* __cdecl getVtablehkpBreakableConstraintData();
+struct __declspec(align(16)) CopyConstructState_Class
 {
     LocalM128 unk00;
     int unk10;
     float unk14;
     int unk18;
     int unk1c;
-    FUN_00dd1f00(const FUN_00dd1f00& o);
+    CopyConstructState_Class(const CopyConstructState_Class& o);
 };
-struct Alloc_00dd6c10
+struct SearchPlanePairSeparation_Alloc
 {
     virtual void* v00();
     virtual void* v04();
@@ -95,24 +95,24 @@ struct Alloc_00dd6c10
     virtual void* v0c();
     virtual void freeBlock(void* data, int size);
 };
-struct Holder_00dd6c10
+struct SearchPlanePairSeparation_Holder
 {
     int unk00, unk04, unk08, unk0c;
-    Alloc_00dd6c10* allocator;
-    __forceinline Alloc_00dd6c10& heap()
+    SearchPlanePairSeparation_Alloc* allocator;
+    __forceinline SearchPlanePairSeparation_Alloc& heap()
     {
         return *allocator;
     }
 };
 void* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
-template <class T> struct Arr_00dd6c10
+template <class T> struct SearchPlanePairSeparation_Arr
 {
     T* data;
     int size;
     int capacity;
 };
-struct PairList_00dd6c10
+struct SearchPlanePairSeparation_PairList
 {
     Pair* data;
     int size;
@@ -136,7 +136,7 @@ struct PairList_00dd6c10
     }
     __forceinline void add(const Pair& item)
     {
-        Holder_00dd6c10* h = static_cast<Holder_00dd6c10*>(hkMemoryRouter_getInstance());
+        SearchPlanePairSeparation_Holder* h = static_cast<SearchPlanePairSeparation_Holder*>(hkMemoryRouter_getInstance());
         if (size == (capacity & 0x3fffffff))
             ResizeAudioStream(h->allocator, this, sizeof(Pair));
         Pair* p = &data[size];
@@ -147,7 +147,7 @@ struct PairList_00dd6c10
         }
         size++;
     }
-    __forceinline void _clearAndDeallocate(Alloc_00dd6c10& a)
+    __forceinline void _clearAndDeallocate(SearchPlanePairSeparation_Alloc& a)
     {
         size = 0;
         if ((capacity & 0x80000000) == 0)
@@ -155,11 +155,11 @@ struct PairList_00dd6c10
     }
     __forceinline void clearAndFree()
     {
-        _clearAndDeallocate(static_cast<Holder_00dd6c10*>(hkMemoryRouter_getInstance())->heap());
+        _clearAndDeallocate(static_cast<SearchPlanePairSeparation_Holder*>(hkMemoryRouter_getInstance())->heap());
     }
 };
-typedef Arr_00dd6c10<LocalM128> VecArr_00dd6c10;
-static __forceinline float dot3_00dd6c10(const LocalM128& a, const LocalM128& b)
+typedef SearchPlanePairSeparation_Arr<LocalM128> SearchPlanePairSeparation_VecArr;
+static __forceinline float SearchPlanePairSeparation_00dd6c10_2(const LocalM128& a, const LocalM128& b)
 {
     LocalM128 p = _mm_mul_ps(a, b);
     LocalM128 s = _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p);
@@ -167,32 +167,32 @@ static __forceinline float dot3_00dd6c10(const LocalM128& a, const LocalM128& b)
     _mm_store_ss(&r, _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), s));
     return r;
 }
-static __forceinline LocalM128 cross_00dd6c10(LocalM128 b, LocalM128 a)
+static __forceinline LocalM128 SearchPlanePairSeparation_00dd6c10_3(LocalM128 b, LocalM128 a)
 {
     return _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(b, b, 0xd2), _mm_shuffle_ps(a, a, 0xc9)),
                       _mm_mul_ps(_mm_shuffle_ps(b, b, 0xc9), _mm_shuffle_ps(a, a, 0xd2)));
 }
-static __forceinline LocalM128 cross2_00dd6c10(LocalM128 a, LocalM128 b)
+static __forceinline LocalM128 SearchPlanePairSeparation_00dd6c10_4(LocalM128 a, LocalM128 b)
 {
     LocalM128 t0 = _mm_mul_ps(_mm_shuffle_ps(b, b, 0xc9), _mm_shuffle_ps(a, a, 0xd2));
     LocalM128 t1 = _mm_mul_ps(_mm_shuffle_ps(b, b, 0xd2), _mm_shuffle_ps(a, a, 0xc9));
     return _mm_sub_ps(t1, t0);
 }
-static __forceinline bool lt_00dd6c10(const float& a, const float& b)
+static __forceinline bool SearchPlanePairSeparation_00dd6c10(const float& a, const float& b)
 {
     return a < b;
 }
-static __forceinline bool gt_00dd6c10(const float& a, const float& b)
+static __forceinline bool SearchPlanePairSeparation(const float& a, const float& b)
 {
     return a > b;
 }
-extern float DAT_0104e148;
-__declspec(selectany) extern const float DAT_010c8440 = -1.1920929e-07f;
+extern float emptyMaximum_0104e148;
+__declspec(selectany) extern const float kFloat_m1p19209em07 = -1.1920929e-07f;
 extern "C" LocalM128 _mm_load_ss(const float*);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_xor_ps(LocalM128, LocalM128);
-extern const float DAT_010b9be8;
-extern const LocalM128 DAT_010c44d0;
+extern const float kGreaterThanCompareScale;
+extern const LocalM128 negateMask_010c44d0;
 struct PlanePoint
 {
     LocalM128 position;
@@ -204,9 +204,9 @@ struct PlanePoint
         plane2 = other.plane2;
     }
 };
-int __cdecl Object_ProcessAndReturnValue_00dd6380(VecArr_00dd6c10* vectors, int first, int second, int third, PlanePoint* point);
+int __cdecl S_PointResult(SearchPlanePairSeparation_VecArr* vectors, int first, int second, int third, PlanePoint* point);
 // src: GUESS 0x00dd6510 (confidence: low)
-__declspec(noinline) int __cdecl hkVector4_ProcessEntries_00dd6510(const LocalM128* normal, VecArr_00dd6c10* vectors, int first, int second,
+__declspec(noinline) int __cdecl FindEdgeEndPlaneIntersections(const LocalM128* normal, SearchPlanePairSeparation_VecArr* vectors, int first, int second,
                                               PlanePoint* lower, PlanePoint* upper)
 {
     lower->plane0 = lower->plane1 = lower->plane2 = -1;
@@ -217,24 +217,24 @@ __declspec(noinline) int __cdecl hkVector4_ProcessEntries_00dd6510(const LocalM1
         if (i == first || i == second)
             continue;
         PlanePoint point;
-        if (Object_ProcessAndReturnValue_00dd6380(vectors, first, second, i, &point) != 0)
+        if (S_PointResult(vectors, first, second, i, &point) != 0)
             continue;
         if (!initialized)
         {
-            LocalM128 scale = _mm_load_ss(&DAT_010b9be8);
+            LocalM128 scale = _mm_load_ss(&kGreaterThanCompareScale);
             scale = _mm_shuffle_ps(scale, scale, 0);
             upper->position = _mm_add_ps(_mm_mul_ps(scale, *normal), point.position);
-            lower->position = _mm_xor_ps(upper->position, DAT_010c44d0);
+            lower->position = _mm_xor_ps(upper->position, negateMask_010c44d0);
             initialized = true;
         }
-        float topDistance = dot3_00dd6c10(_mm_sub_ps(upper->position, point.position), vectors->data[i]);
-        if (topDistance > DAT_010c8440)
+        float topDistance = SearchPlanePairSeparation_00dd6c10_2(_mm_sub_ps(upper->position, point.position), vectors->data[i]);
+        if (topDistance > kFloat_m1p19209em07)
         {
             upper->position = point.position;
             upper->copyPlanes(point);
         }
-        float bottomDistance = dot3_00dd6c10(_mm_sub_ps(lower->position, point.position), vectors->data[i]);
-        if (bottomDistance > DAT_010c8440)
+        float bottomDistance = SearchPlanePairSeparation_00dd6c10_2(_mm_sub_ps(lower->position, point.position), vectors->data[i]);
+        if (bottomDistance > kFloat_m1p19209em07)
         {
             lower->position = point.position;
             lower->copyPlanes(point);
@@ -254,7 +254,7 @@ __declspec(noinline) int __cdecl hkVector4_ProcessEntries_00dd6510(const LocalM1
     }
     return 0;
 }
-int __cdecl hkVector4q_ProcessEntries_00dd6c10(VecArr_00dd6c10* vectors, int* first, int* second, PlanePoint* q, PlanePoint* p);
+int __cdecl SearchPlanePairSeparation_00dd6c10_5(SearchPlanePairSeparation_VecArr* vectors, int* first, int* second, PlanePoint* q, PlanePoint* p);
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -264,7 +264,7 @@ inline float fabsf(float x)
 }
 extern "C" LocalM128 _mm_mul_ss(LocalM128, LocalM128);
 
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 
 struct TriangleProjectionData
 {
@@ -274,20 +274,20 @@ struct TriangleProjectionData
 };
 
 // @fnv 0x00ddd2c0
-// src: GUESS 0x00ddd2c0 (confidence: low)
+// src: GUESS 0x00ddd2c0 (confidence: medium)
 // pdb: hkpMeshWeldingUtility::testWindingConsistency | hkpMeshWeldingUtility.obj | debug, object-file run extension, low
 // pdb params: localVertex0, localEdgeOrtho, localNormal, adjacentTriangle, adjacentNormal
-int __cdecl Object_ProcessEntries_00ddd2c0(const LocalM128* origin, const LocalM128* firstAxis, const LocalM128* secondAxis,
+int __cdecl TestWindingConsistency(const LocalM128* origin, const LocalM128* firstAxis, const LocalM128* secondAxis,
                          const TriangleProjectionData* triangle, const LocalM128* direction)
 {
-    float maximum = DAT_0104e148;
+    float maximum = emptyMaximum_0104e148;
     const LocalM128* entry = origin;
     const LocalM128 center = *entry;
     entry = firstAxis;
     const LocalM128 axis = *entry;
     entry = triangle->vertices;
     const LocalM128* begin = entry;
-    float minimum = DAT_0104da48;
+    float minimum = g_D2E9B0MaxDistance_0104da48;
     const LocalM128* vertex = begin;
     int remaining = 3;
     do
@@ -326,8 +326,8 @@ int __cdecl Object_ProcessEntries_00ddd2c0(const LocalM128* origin, const LocalM
             return 1;
     }
 
-    float secondMaximum = DAT_0104e148;
-    float secondMinimum = DAT_0104da48;
+    float secondMaximum = emptyMaximum_0104e148;
+    float secondMinimum = g_D2E9B0MaxDistance_0104da48;
     vertex = begin;
     remaining = 3;
     do

@@ -4,7 +4,7 @@
 
 #include "../../../../../../../../../include/hkMemoryRouter.h"
 
-extern const double DAT_01097800;
+extern const double kDouble_m0p75;
 typedef struct __declspec(intrin_type) __declspec(align(16)) {
     float x, y, z, w;
 } __m128, LocalM128;
@@ -28,7 +28,7 @@ struct Matrix;
 struct __declspec(align(16)) HingeVectorStorageLocal_00de
 {
     __m128 value;
-    void setTransformedPos_00c7f640(const Matrix*, const HingeVectorStorageLocal_00de*);
+    void SetTransformedPoint_00c7f640(const Matrix*, const HingeVectorStorageLocal_00de*);
     void hkVector4_setRotatedDir(const void*, const HingeVectorStorageLocal_00de*);
 };
 struct AxisPair
@@ -41,7 +41,7 @@ struct Matrix
 };
 struct Shape
 {
-    void UpdateState_00de4950(float, float, float, int, const HingeVectorStorageLocal_00de*, const HingeVectorStorageLocal_00de*, const HingeVectorStorageLocal_00de*);
+    void SetAngularLimitDrawParameters(float, float, float, int, const HingeVectorStorageLocal_00de*, const HingeVectorStorageLocal_00de*, const HingeVectorStorageLocal_00de*);
 };
 struct Array
 {
@@ -138,8 +138,8 @@ void Viewer::DrawHingeConstraintGeometry(Input* input, Display* display, int id,
     context.hkpPrimitiveDrawer_setDisplayHandler(display);
     Matrix first, second;
     hkpConstraintDrawer_updateCommonParameters(input, &first, &second);
-    origin.setTransformedPos_00c7f640(&first, &data->v90);
-    pivot.setTransformedPos_00c7f640(&second, &data->v50);
+    origin.SetTransformedPoint_00c7f640(&first, &data->v90);
+    pivot.SetTransformedPoint_00c7f640(&second, &data->v50);
     hkpConstraintDrawer_drawBodyFrames(id, tag);
     hkpConstraintDrawer_drawPivots(id, tag);
     AxisPair axes;
@@ -152,7 +152,7 @@ void Viewer::DrawHingeConstraintGeometry(Input* input, Display* display, int id,
         scratch.line.axis.value =
             _mm_add_ps(origin.value, _mm_mul_ps(broadcastScalar(0.75 * distance), axes.axis.value));
         scratch.line.base.value =
-            _mm_add_ps(origin.value, _mm_mul_ps(broadcastScalar(DAT_01097800 * distance), axes.axis.value));
+            _mm_add_ps(origin.value, _mm_mul_ps(broadcastScalar(kDouble_m0p75 * distance), axes.axis.value));
         display->line(&scratch.line.base, &scratch.line.axis, PackColorBigEndian(0.0f, 0.5f, 1.0f, 1.0f), id, tag);
     }
     {
@@ -161,7 +161,7 @@ void Viewer::DrawHingeConstraintGeometry(Input* input, Display* display, int id,
         scratch.line.base.value =
             _mm_add_ps(pivot.value, _mm_mul_ps(broadcastScalar(0.75 * distance), scratch.line.axis.value));
         scratch.line.end.value =
-            _mm_add_ps(pivot.value, _mm_mul_ps(broadcastScalar(DAT_01097800 * distance), scratch.line.axis.value));
+            _mm_add_ps(pivot.value, _mm_mul_ps(broadcastScalar(kDouble_m0p75 * distance), scratch.line.axis.value));
         display->line(&scratch.line.end, &scratch.line.base, PackColorBigEndian(0.0f, 0.5f, 1.0f, 1.0f), id, tag);
     }
     if (data->enabled)
@@ -169,7 +169,7 @@ void Viewer::DrawHingeConstraintGeometry(Input* input, Display* display, int id,
         float high = data->maximum, low = data->minimum;
         if (high - low < 100000000376832.0)
         {
-            shape.UpdateState_00de4950(scale * multiplier, low, high, flags, &origin, &axes.axis, &axes.other);
+            shape.SetAngularLimitDrawParameters(scale * multiplier, low, high, flags, &origin, &axes.axis, &axes.other);
             scratch.shapes.data = 0;
             scratch.shapes.size = 0;
             scratch.shapes.capacity = 0x80000000;

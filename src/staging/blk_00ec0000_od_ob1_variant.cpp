@@ -10,38 +10,38 @@
 #include "../../include/BGSMoviePlayer.h"
 #include "../../include/MemoryManager.h"
 #include "../../include/AutoMemContext.h"
-extern BGSMoviePlayer* DAT_0126fac4;
+extern BGSMoviePlayer* reloadRuntime;
 int __stdcall MoviePlayer_PlaySequenceThread(int apString);
 extern MemoryManager g_memoryManager;
-struct FUN_00ec1a40_Class
+struct NiTMap_char_const_char_View
 {
     void* NiTMap_char_const_char_NewItem();
 };
 extern "C" int __cdecl _NiStricmp(const char*, const char*);
-struct FUN_00ec1c90_class
+struct AreStringsEqualIgnoreCase_Class
 {
     int __thiscall AreStringsEqualIgnoreCase(const char* a, const char* b);
 };
 extern int __cdecl __stricmp(const char*, const char*);
-struct FUN_00ec1dc0_Class
+struct BSTCaseInsensitiveStringMap_char_View
 {
     int __thiscall IsStringEqualIgnoreCase(const char* a, const char* b);
 };
-struct FUN_00ec1f20Class
+struct Movie_Class
 {
     void Movie_ClearData();
     void* Movie_Movie();
 };
-struct FUN_00ec1f40Class
+struct Movie_Class_00ec1f40
 {
     void __thiscall Movie_Stop();
     void __thiscall Movie_Stop_Thunk();
 };
-struct FUN_00ec29b0_class
+struct RequestInterruption_Class
 {
-    void FUN_00ec29b0();
+    void RequestInterruption_00ec29b0();
 };
-struct FUN_00ec2c10
+struct IncreaseSequenceThreadPriority_Class
 {
     int m_0000;
     int m_0004;
@@ -58,7 +58,7 @@ struct FUN_00ec2c10
     void __thiscall SetThreadPriorityLevel(int);
     void __thiscall IncreaseThreadPriorityUpToFive();
 };
-struct FUN_00ec1570_t
+struct Movie_ClearData_Class
 {
     int a;
     int b;
@@ -71,31 +71,31 @@ struct FUN_00ec1570_t
     int i;
     bool j;
 };
-void __fastcall Movie_ClearData(FUN_00ec1570_t* p);
-struct FUN_00ec15e0_shell
+void __fastcall Movie_ClearData(Movie_ClearData_Class* p);
+struct MoviePlayer_Class
 {
-    void __thiscall FUN_00ec15e0();
+    void __thiscall MoviePlayer_Destruct();
 };
-struct FUN_00ec19d0_class
+struct ScalarDeletingDestructor_Class
 {
-    void* __thiscall FUN_00ec19d0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00ec0cd0_Class
+struct LoadBink_Class
 {
     unsigned char __thiscall InitPlayback(int a, int b, unsigned char c, int d);
 };
-struct FUN_00ec1f60_Class
+struct PlayBackground_Class
 {
     int m_0020;
     unsigned char m_0024;
     unsigned char InitAndCheck(int a, unsigned char b);
 };
 void __cdecl FNV_Warning(const char*);
-struct FUN_00ec1fb0_class
+struct Pause_Class
 {
     void __thiscall DisableThreadPriorityBoost();
 };
-struct FUN_00ec2a10_class
+struct Pause_Class_00ec2a10
 {
     int m_0000;
     int m_0004;
@@ -104,7 +104,7 @@ struct FUN_00ec2a10_class
     int m_0010;
     void __thiscall MoviePlayer_Pause();
 };
-struct FUN_00ec2d40_class
+struct SetThreadLoadedMovie_Class
 {
     int m_0000;
     int m_0004;
@@ -117,7 +117,7 @@ struct FUN_00ec2d40_class
     int m_0020;
     void __thiscall SetValueAndReset(int a);
 };
-struct FUN_00ec2aa0_Class
+struct CalculateScale_Class
 {
     virtual void v0();
     virtual void v1();
@@ -134,11 +134,11 @@ struct FUN_00ec2aa0_Class
     float __thiscall ComputeRatio(unsigned int afWidth, unsigned int afHeight, bool abLetterBoxed);
 };
 extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void* hThread, int priority);
-struct FUN_00ec1fd0_shell
+struct Resume_Class
 {
     void __thiscall UnpauseBink();
 };
-struct FUN_00ec2a60_class
+struct MoviePlayer_Resume_Class
 {
     int m_0000;
     int m_0004;
@@ -147,7 +147,7 @@ struct FUN_00ec2a60_class
     int m_0010;
     void __thiscall MoviePlayer_Resume();
 };
-struct FUN_00ec2bb0_Class
+struct CalculateYOffset_Class
 {
     virtual void v0();
     virtual void v1();
@@ -164,37 +164,37 @@ struct FUN_00ec2bb0_Class
     float MoviePlayer_CalculateYOffset(float, unsigned int, bool);
 };
 extern "C" __declspec(dllimport) int __stdcall GetExitCodeThread(void* hThread, unsigned long* pExitCode);
-struct FUN_00ec17c0_Class
+struct GetPlayingSequence_Class
 {
     int m_0000;
     int m_0004;
     void* m_0008;
     bool MoviePlayer_GetPlayingSequence();
 };
-struct FUN_00ec19a0_Class
+struct WaitForStoredHandle_Class
 {
     int m_0000;
     void* m_0004;
     void __thiscall WaitForStoredHandle();
 };
-extern "C" __declspec(dllimport) void __stdcall FUN_00fdf1c8(void* a, int b);
-struct FUN_00ec1a60_t
+extern "C" __declspec(dllimport) void __stdcall g_pfnWaitForSingleObject(void* a, int b);
+struct NiTMap_char_const_char
 {
     int a;
     int b;
     int c;
 };
-struct FUN_00ec1a60_class
+struct DeleteItem_Class
 {
-    void __thiscall FreeStruct(FUN_00ec1a60_t* p);
+    void __thiscall FreeStruct(NiTMap_char_const_char* p);
 };
 extern "C" void __cdecl _NiFree(void*);
-extern int DAT_010f1ca4;
-struct FUN_00ec1b80_Map
+extern int _NiTMapBase_V_DFALL_V_NiTMapItem_PBDPAD_vtable;
+struct Initialize_Map
 {
     void __thiscall RemoveAll();
 };
-struct FUN_00ec1b80_Class
+struct Initialize_Class
 {
     int m_0000;
     int m_0004;
@@ -204,21 +204,21 @@ struct FUN_00ec1b80_Class
 void* __cdecl _NiMalloc(unsigned int size);
 unsigned int __cdecl _strlen(const char* s);
 int __cdecl _strcpy_s(char* dest, unsigned int size, const char* src);
-struct FUN_00ec1cc0_Class
+struct SetValue_Class
 {
     void __thiscall AssignString(void* a, const char* b, int c);
 };
-extern int DAT_010f1c20;
-struct FUN_00ec1a90_Class
+extern int BSTCaseInsensitiveStringMap_PAD_vtable;
+struct NiTStringTemplateMap_NiTMap_char_const_char_char_View
 {
     int m_ppVirtualMethodTable;
-    void __thiscall FUN_00ec1a90();
+    void __thiscall NiTStringTemplateMap_NiTMap_char_const_char_char_Destruct();
 };
-struct FUN_00ec1d30_Class : FUN_00ec1a90_Class
+struct ClearValue_Class : NiTStringTemplateMap_NiTMap_char_const_char_char_View
 {
-    void __thiscall UpdateState_00ec1d30();
+    void __thiscall ClearValue();
 };
-struct FUN_00ec0460_cls
+struct Setup_Renderstate_Class
 {
     virtual void __stdcall v00(void);
     virtual void __stdcall v01(void);
@@ -291,7 +291,7 @@ struct FUN_00ec0460_cls
     virtual void __stdcall v68(void);
     virtual void __stdcall v69(int a, int b, int c);
 };
-void __cdecl Setup_Renderstate(FUN_00ec0460_cls* p);
+void __cdecl Setup_Renderstate(Setup_Renderstate_Class* p);
 struct GridDesc
 {
     int unk00;
@@ -311,8 +311,8 @@ struct GridDesc
     int unk38;
     unsigned int cellSize;
 };
-void __cdecl Object_UpdateFields_00ec0720(int target, float x, float y, float sx, float sy, unsigned int w, unsigned int h);
-void __cdecl Runtime_ProcessEntries_00ec0550(GridDesc* grid, float startX, float startY, float scaleX, float scaleY);
+void __cdecl DrawCrossedRectangle(int target, float x, float y, float sx, float sy, unsigned int w, unsigned int h);
+void __cdecl DrawCrossedRectangleGrid(GridDesc* grid, float startX, float startY, float scaleX, float scaleY);
 struct NiPlaybackFrameSize
 {
     unsigned int uiWidth;
@@ -354,14 +354,14 @@ class NiPlaybackFile
 };
 extern "C" __declspec(dllimport) void __stdcall BinkClose(int handle);
 void __cdecl ReleaseInterfaceArray(int value);
-struct FUN_00ec1020_cls
+struct Movie_View
 {
     int m_00;
     int m_04;
     int m_08;
     void Movie_Stop();
 };
-struct FUN_00ec14d0_bink
+struct DecodeBinkFrame_bink
 {
     void* m_00;
     unsigned int m_04;
@@ -374,13 +374,13 @@ extern "C" __declspec(dllimport) int __stdcall BinkCopyToBufferRect(void* hBink,
                                                                     unsigned int destY, unsigned int srcX,
                                                                     unsigned int srcY, unsigned int srcWidth,
                                                                     unsigned int srcHeight, unsigned int flags);
-unsigned char __cdecl DecodeBinkFrame(FUN_00ec14d0_bink* a1, unsigned int a2, int a3);
+unsigned char __cdecl DecodeBinkFrame(DecodeBinkFrame_bink* a1, unsigned int a2, int a3);
 // EnableSoundSystem: enables the Bink direct-sound output path.
 // The Bink library is reached through the executable's import table; the
 // address of the direct-sound entry point is passed to BinkSetSoundSystem.
 extern "C" __declspec(dllimport) void __stdcall BinkOpenDirectSound(void* apDirectSound);
 extern "C" __declspec(dllimport) void __stdcall BinkSetSoundSystem(void* system, unsigned int flags);
-class FUN_00ec1680_cls
+class SetEnabled_Class
 {
   public:
     void EnableSoundSystem(bool bEnableSound);
@@ -391,7 +391,7 @@ extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* pvSecurity, 
 extern "C" __declspec(dllimport) unsigned long __stdcall ResumeThread(void* hThread);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle,
                                                                              unsigned long ulMilliseconds);
-void __cdecl FUN_00aa2740(unsigned long hThread, const char* nPriority);
+void __cdecl SetThreadPriority_00aa2740(unsigned long hThread, const char* nPriority);
 struct BEC16D0Setting
 {
     void* m_pvVtable;
@@ -426,10 +426,10 @@ class BEC16D0MoviePlayerThread
     void SetPriority(int aiPriority);
     void MoviePlayer_StartSequence(void* apString, bool abLetterBoxed, int aiSequencePriority, bool abMuteGameAudio, bool abPauseGameAudio, float afTimeBeforeMovieSkippable);
 };
-extern int DAT_010f1ca4;
-void __cdecl _NiFree_00aa10f0(int aValue);
-extern MemoryManager DAT_011f6238;
-struct FUN_00ec1df0_cls
+extern int _NiTMapBase_V_DFALL_V_NiTMapItem_PBDPAD_vtable;
+void __cdecl NiFree_00aa10f0(int aValue);
+extern MemoryManager g_memoryManager_011f6238_2;
+struct NiTMapBase_DFALL_NiTMapItem_char_const_char_char_const_char
 {
     int m_vptr;
     int m_04;
@@ -437,11 +437,11 @@ struct FUN_00ec1df0_cls
 
     void BaseCleanup();
 
-    FUN_00ec1df0_cls* FUN_00ec1df0(unsigned int acFlags);
+    NiTMapBase_DFALL_NiTMapItem_char_const_char_char_const_char* ScalarDeletingDestructor(unsigned int acFlags);
 };
 extern "C" __declspec(dllimport) int __stdcall SetThreadPriorityBoost(void* hThread, int fDisable);
 extern "C" __declspec(dllimport) void __stdcall _BinkPause_8(void*, int);
-struct S_00ec2b20
+struct MoviePlayer_View
 {
     virtual void v0();
     virtual void v1();
@@ -459,10 +459,10 @@ struct S_00ec2b20
     virtual unsigned int v13();
     float __thiscall ComputeAdjustedValue(float a, unsigned int afWidth, bool abLetterBoxed);
 };
-extern int DAT_0126fae0;
-extern int DAT_0126fae4;
-extern int DAT_01202800;
-struct FUN_00ec2c40_cls
+extern int iIntroSequencePriority;
+extern int g_iIntroSequenceThreadPriority;
+extern int g_bAD6F40DefaultEnabled;
+struct DecreaseSequenceThreadPriority_Class
 {
     int m_0000;
     int m_0004;
@@ -716,7 +716,7 @@ struct Movie
     static void operator delete(void*);
     unsigned char InitAndCheck(int, unsigned char);
 };
-struct FUN_00ec2490_Class
+struct PlayBackground_Class_00ec2490
 {
     int unk00, unk04, unk08;
     Movie* movie;
@@ -728,11 +728,11 @@ struct FUN_00ec2490_Class
     unsigned char BGSMoviePlayer_PlayBackground(int, unsigned char);
 };
 // @fnv 0x00ec2490
-// src: COMMUNITY 0x00ec2490
+// src: XBOX_DEBUG_PDB 0x00ec2490
 // pdb: MoviePlayer::PlayBackground | MoviePlayer.obj | debug, object-file gap fill, medium
 // pdb params: apFileName, abPreloadBink
 // pdb locals: bplaying, tempMemContext
-unsigned char FUN_00ec2490_Class::BGSMoviePlayer_PlayBackground(int value, unsigned char option)
+unsigned char PlayBackground_Class_00ec2490::BGSMoviePlayer_PlayBackground(int value, unsigned char option)
 {
     Scope2490 scope;
     MoviePlayer_Pause();
@@ -752,7 +752,7 @@ unsigned char FUN_00ec2490_Class::BGSMoviePlayer_PlayBackground(int value, unsig
     return result;
 }
 
-namespace fnv_00ec2ca0 {
+namespace fnv_MovieLoadingThread {
 
 struct SpawnedObject
 {
@@ -770,27 +770,27 @@ struct SpawnedObject
     SpawnedObject();
     static __forceinline void* operator new(unsigned int size) throw()
     {
-        return DAT_011f6238.Allocate(size);
+        return g_memoryManager_011f6238_2.Allocate(size);
     }
-    void FUN_00ec0ac0(int a, int b, int c, int d);
+    void OpenBink(int a, int b, int c, int d);
 };
 
 // @fnv 0x00ec2ca0
-// src: COMMUNITY 0x00ec2ca0
+// src: XBOX_DEBUG_PDB 0x00ec2ca0
 // pdb: MoviePlayer::MovieLoadingThread | MoviePlayer.obj | debug, upstream name already matches, high
 // pdb params: apFileName
 // pdb locals: pmovie
 int __stdcall MoviePlayer_MovieLoadingThread(int apFileName)
 {
     SpawnedObject* obj = new SpawnedObject();
-    obj->FUN_00ec0ac0(apFileName, 1, 1, 1);
-    reinterpret_cast<FUN_00ec2d40_class*>(DAT_0126fac4)->SetValueAndReset((int)obj);
+    obj->OpenBink(apFileName, 1, 1, 1);
+    reinterpret_cast<SetThreadLoadedMovie_Class*>(reloadRuntime)->SetValueAndReset((int)obj);
     return 0;
 }
-}  // namespace fnv_00ec2ca0
+}  // namespace fnv_MovieLoadingThread
 
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void*, long, long*);
-extern "C" __declspec(dllimport) void __stdcall FUN_00fdf1c0(void*);
+extern "C" __declspec(dllimport) void __stdcall g_pfnInterlockedIncrement(void*);
 struct MovieSemaphore
 {
     int unk00;
@@ -820,7 +820,7 @@ struct MovieBoolSetting
     int vtbl;
     bool value;
 };
-extern MovieBoolSetting g_0126fac8;
+extern MovieBoolSetting bPreloadIntroSequence;
 
 unsigned int __cdecl _strlen(const char* s);
 char* __cdecl _strcpy(char* dst, const char* src);
@@ -880,14 +880,14 @@ struct MoviePlayerA
     {
         MovieSemaphore* semaphore = &semaphore30;
         ReleaseSemaphore(semaphore->handle, 1, 0);
-        FUN_00fdf1c0(semaphore);
+        g_pfnInterlockedIncrement(semaphore);
         unk3c = true;
     }
     void MoviePlayer_PlaySequence(const char* apString);
 };
 
 // @fnv 0x00ec2760
-// src: XBOX_PDB 0x00ec2760
+// src: XBOX_RETAIL_PDB 0x00ec2760
 // pdb: MoviePlayer::PlaySequence | MoviePlayer.obj | retail, upstream name already matches, high
 // pdb params: apString
 // pdb locals: pstring, pfilename, tempMemContext, ballowBinkSkipping, pextension
@@ -912,7 +912,7 @@ void MoviePlayerA::MoviePlayer_PlaySequence(const char* apString)
             if (MovieStricmp(ext2, g_movieExt) == 0)
             {
                 bool* setting =
-                    &g_0126fac8 ? &g_0126fac8.value : (*(bool*)& DAT_01202800 = false, (bool*)&DAT_01202800);
+                    &bPreloadIntroSequence ? &bPreloadIntroSequence.value : (*(bool*)& g_bAD6F40DefaultEnabled = false, (bool*)&g_bAD6F40DefaultEnabled);
                 MoviePlayer_Play(tok_2, first, 1, 0, *setting, unk22, 0, unk23, unk24);
             }
             else
@@ -976,14 +976,15 @@ class MapBase1BB0
     NiTMapItem<const char*, void*>** m_ppkHashTable;
     unsigned int m_uiCount;
 };
-class FUN_00ec1bb0 : public MapBase1BB0
+class DestroyRemoveAllMap_Class : public MapBase1BB0
 {
   public:
-    virtual ~FUN_00ec1bb0();
+    virtual ~DestroyRemoveAllMap_Class();
 };
 
 // @fnv 0x00ec1bb0
-FUN_00ec1bb0::~FUN_00ec1bb0()
+// src: GUESS 0x00ec1bb0 (confidence: medium)
+DestroyRemoveAllMap_Class::~DestroyRemoveAllMap_Class()
 {
     RemoveAll();
 }
@@ -1192,14 +1193,14 @@ struct ScopedAllocContext
 };
 
 // @fnv 0x00ec1ff0
-// src: GUESS 0x00ec1ff0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00ec1ff0
 // pdb: BinkAlloc | MoviePlayer.obj | debug, object-file gap fill, medium
 // pdb params: num_bytes
 // pdb locals: tempMemContext
-void* __stdcall Runtime_AllocateStorage_00ec1ff0(unsigned int size)
+void* __stdcall BinkAlloc(unsigned int size)
 {
     ScopedAllocContext ctx(0x14);
-    return DAT_011f6238.Allocate(size);
+    return g_memoryManager_011f6238_2.Allocate(size);
 }
 
 extern __declspec(thread) unsigned int t_uiMemContextEC2200;
@@ -1257,7 +1258,7 @@ class PlaybackEC2200
 };
 
 // @fnv 0x00ec2200
-// src: COMMUNITY 0x00ec2200
+// src: XBOX_DEBUG_PDB 0x00ec2200
 // pdb: MoviePlayer::Open | MoviePlayer.obj | debug, object-file gap fill, medium
 // pdb params: apFileName, abSkipWarning, abPreloadBink, abForcePreload
 // pdb locals: tempMemContext, bresult
@@ -1325,7 +1326,7 @@ class BSMovieThread
 };
 
 // @fnv 0x00ec2320
-// src: COMMUNITY 0x00ec2320
+// src: XBOX_RETAIL_PDB 0x00ec2320
 // pdb: MoviePlayer::Play | MoviePlayer.obj | retail, upstream name already matches, high
 // pdb params: apFileName, abAllowInterruption, abSkipWarning, abLoop, abPreloadBink, abLetterBoxed, abAlreadyOpened, abMuteGameAudio, abPauseGameMusic
 // pdb locals: bfinishedPlaying, tempMemContext
@@ -1580,7 +1581,7 @@ struct EC2650Owner
 };
 
 // @fnv 0x00ec2650
-// src: COMMUNITY 0x00ec2650
+// src: XBOX_DEBUG_PDB 0x00ec2650
 // pdb: MoviePlayer::Update | MoviePlayer.obj | debug, upstream name already matches, high
 // pdb params: abAllowInterruption, abLoop
 // pdb locals: tempMemContext
@@ -1638,6 +1639,7 @@ class NiTStringMapCopy : public NiTStringMapMid
     virtual ~NiTStringMapCopy();
 };
 // @fnv 0x00ec1a90
+// src: XBOX_RETAIL_PDB 0x00ec1a90
 // pdb: NiTStringTemplateMap<NiTMap<char const *,char *>,char *>::~NiTStringTemplateMap<NiTMap<char const *,char *>,char *> | MoviePlayer_Xenon.obj | retail, call graph, medium
 // pdb locals: i, pkItem, pkSave
 NiTStringMapCopy::~NiTStringMapCopy()
@@ -1666,8 +1668,8 @@ struct BaseE40
     int m_uiCount;
     virtual ~BaseE40()
     {
-        FUN_00438af0();
-        _NiFree_00aa10f0((int)m_ppkHashTable);
+        RemoveAll_00438af0();
+        NiFree_00aa10f0((int)m_ppkHashTable);
     }
     virtual unsigned int KeyToHashIndex(int key) const;
     virtual bool IsKeysEqual(int a, int b) const;
@@ -1675,7 +1677,7 @@ struct BaseE40
     virtual void ClearValue(NiTMapItem<const char*, char*>* pkItem);
     virtual NiTMapItem<const char*, char*>* NewItem();
     virtual void DeleteItem(NiTMapItem<const char*, char*>* pkItem);
-    void FUN_00438af0()
+    void RemoveAll_00438af0()
     {
         for (unsigned int i = 0; i < m_uiHashSize; i++)
         {
@@ -1691,26 +1693,27 @@ struct BaseE40
     }
     static void operator delete(void* p)
     {
-        DAT_011f6238.Deallocate(p);
+        g_memoryManager_011f6238_2.Deallocate(p);
     }
 };
-struct FUN_00ec1e40 : BaseE40
+struct DestroyStringToStringMap_Class : BaseE40
 {
 // @fnv 0x00ec1e40
+// src: GUESS 0x00ec1e40 (confidence: high)
 // pdb: NiTMap<char const *,char *>::`scalar deleting destructor' | MoviePlayer_Xenon.obj | retail, vtable slot, high
-    virtual ~FUN_00ec1e40()
+    virtual ~DestroyStringToStringMap_Class()
     {
-        FUN_00438af0();
+        RemoveAll_00438af0();
     }
 };
 void MakeE40()
 {
-    new FUN_00ec1e40;
+    new DestroyStringToStringMap_Class;
 }
 
 template <class TKEY, class TVAL> class NiTMapItem;
 template <class T> class DFALL;
-namespace fnv_00ec15e0 {
+namespace fnv_MoviePlayer {
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void*, long, long, const char*);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 class MovieSemaphore
@@ -1731,11 +1734,11 @@ inline void NiFree(void* p)
     g_movieHeap.Deallocate(p);
 }
 typedef void* NiTMapIterator;
-// Unit-local view of NiTMapBase for 0x00ec15e0 (namespace fnv_00ec15e0): built on the shared NiTMapBase, that code does not compile or does not match.
-template <class A, class K, class V> class NiTMapBase_00ec15e0
+// Unit-local view of NiTMapBase for 0x00ec15e0 (namespace fnv_MoviePlayer): built on the shared NiTMapBase, that code does not compile or does not match.
+template <class A, class K, class V> class MoviePlayer_NiTMapBase
 {
   public:
-    virtual ~NiTMapBase_00ec15e0();
+    virtual ~MoviePlayer_NiTMapBase();
     unsigned int hashSize;
     NiTMapItem<K, V>** buckets;
     unsigned int count;
@@ -1751,20 +1754,20 @@ template <class A, class K, class V> class NiTMapBase_00ec15e0
     void GetNext(NiTMapIterator& pos, K& key, V& val) const;
     void RemoveAll();
 };
-// Unit-local view of NiTMap for 0x00ec15e0 (namespace fnv_00ec15e0): built on the shared NiTMap, that code does not compile or does not match.
-template <class K, class V> class NiTMap_00ec15e0 : public NiTMapBase_00ec15e0<DFALL<NiTMapItem<K, V> >, K, V>
+// Unit-local view of NiTMap for 0x00ec15e0 (namespace fnv_MoviePlayer): built on the shared NiTMap, that code does not compile or does not match.
+template <class K, class V> class MoviePlayer_NiTMap : public MoviePlayer_NiTMapBase<DFALL<NiTMapItem<K, V> >, K, V>
 {
   public:
-    virtual ~NiTMap_00ec15e0();
+    virtual ~MoviePlayer_NiTMap();
 };
-// Unit-local view of NiTStringTemplateMap for 0x00ec15e0 (namespace fnv_00ec15e0): built on the shared NiTStringTemplateMap, that code does not compile or does not match.
-template <class Base, class V> class NiTStringTemplateMap_00ec15e0 : public Base
+// Unit-local view of NiTStringTemplateMap for 0x00ec15e0 (namespace fnv_MoviePlayer): built on the shared NiTStringTemplateMap, that code does not compile or does not match.
+template <class Base, class V> class MoviePlayer_NiTStringTemplateMap : public Base
 {
   public:
     bool copyStrings;
-    virtual ~NiTStringTemplateMap_00ec15e0();
+    virtual ~MoviePlayer_NiTStringTemplateMap();
 };
-template <class V> class NiTStringMap : public NiTStringTemplateMap_00ec15e0<NiTMap_00ec15e0<const char*, V>, V>
+template <class V> class NiTStringMap : public MoviePlayer_NiTStringTemplateMap<MoviePlayer_NiTMap<const char*, V>, V>
 {
   public:
 };
@@ -1788,7 +1791,7 @@ class BSMoviePlayer
     BSTCaseInsensitiveStringMap<char*> strings;
     void MoviePlayer_Stop();
 // src: GUESS 0x00ec2e50 (confidence: low)
-    void ReleaseStorage_00ec2e50()
+    void DeleteBinkPaths()
     {
         NiTMapIterator pos = strings.GetFirstPos();
         while (pos)
@@ -1803,18 +1806,19 @@ class BSMoviePlayer
     virtual ~BSMoviePlayer();
 };
 // @fnv 0x00ec15e0
+// src: XBOX_RETAIL_PDB 0x00ec15e0
 // pdb: MoviePlayer::~MoviePlayer | MoviePlayer_Xenon.obj | retail, call graph, medium
 BSMoviePlayer::~BSMoviePlayer()
 {
     while (unk0c != 0)
         MoviePlayer_Stop();
-    ReleaseStorage_00ec2e50();
+    DeleteBinkPaths();
 }
-}  // namespace fnv_00ec15e0
+}  // namespace fnv_MoviePlayer
 
 template <class TKEY, class TVAL> class NiTMapItem;
 template <class T> class DFALL;
-namespace fnv_00ec20c0 {
+namespace fnv_MoviePlayer_00ec20c0 {
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void*, long, long, const char*);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 class MovieSemaphore
@@ -1842,15 +1846,15 @@ inline void NiZeroBytes(void* pvDest, unsigned int uiBytes)
 {
     memset(pvDest, 0, uiBytes);
 }
-// Unit-local view of NiTMapBase for 0x00ec20c0 (namespace fnv_00ec20c0): built on the shared NiTMapBase, that code does not compile or does not match.
-template <class A, class K, class V> class NiTMapBase_00ec20c0
+// Unit-local view of NiTMapBase for 0x00ec20c0 (namespace fnv_MoviePlayer_00ec20c0): built on the shared NiTMapBase, that code does not compile or does not match.
+template <class A, class K, class V> class MoviePlayer_NiTMapBase_00ec20c0
 {
   public:
-    virtual ~NiTMapBase_00ec20c0();
+    virtual ~MoviePlayer_NiTMapBase_00ec20c0();
     unsigned int hashSize;
     NiTMapItem<K, V>** buckets;
     unsigned int count;
-    NiTMapBase_00ec20c0(unsigned int uiHashSize)
+    MoviePlayer_NiTMapBase_00ec20c0(unsigned int uiHashSize)
     {
         hashSize = uiHashSize;
         count = 0;
@@ -1858,29 +1862,29 @@ template <class A, class K, class V> class NiTMapBase_00ec20c0
         NiZeroBytes(buckets, sizeof(NiTMapItem<K, V>*) * hashSize);
     }
 };
-// Unit-local view of NiTMap for 0x00ec20c0 (namespace fnv_00ec20c0): built on the shared NiTMap, that code does not compile or does not match.
-template <class K, class V> class NiTMap_00ec20c0 : public NiTMapBase_00ec20c0<DFALL<NiTMapItem<K, V> >, K, V>
+// Unit-local view of NiTMap for 0x00ec20c0 (namespace fnv_MoviePlayer_00ec20c0): built on the shared NiTMap, that code does not compile or does not match.
+template <class K, class V> class MoviePlayer_NiTMap_00ec20c0 : public MoviePlayer_NiTMapBase_00ec20c0<DFALL<NiTMapItem<K, V> >, K, V>
 {
   public:
-    NiTMap_00ec20c0(unsigned int size = 37) : NiTMapBase_00ec20c0<DFALL<NiTMapItem<K, V> >, K, V>(size)
+    MoviePlayer_NiTMap_00ec20c0(unsigned int size = 37) : MoviePlayer_NiTMapBase_00ec20c0<DFALL<NiTMapItem<K, V> >, K, V>(size)
     {}
-    virtual ~NiTMap_00ec20c0()
+    virtual ~MoviePlayer_NiTMap_00ec20c0()
     {}
 };
-// Unit-local view of NiTStringTemplateMap for 0x00ec20c0 (namespace fnv_00ec20c0): built on the shared NiTStringTemplateMap, that code does not compile or does not match.
-template <class Base, class V> class NiTStringTemplateMap_00ec20c0 : public Base
+// Unit-local view of NiTStringTemplateMap for 0x00ec20c0 (namespace fnv_MoviePlayer_00ec20c0): built on the shared NiTStringTemplateMap, that code does not compile or does not match.
+template <class Base, class V> class MoviePlayer_NiTStringTemplateMap_00ec20c0 : public Base
 {
   public:
     bool copyStrings;
-    NiTStringTemplateMap_00ec20c0(unsigned int size = 37, bool copy = true) : Base(size), copyStrings(copy)
+    MoviePlayer_NiTStringTemplateMap_00ec20c0(unsigned int size = 37, bool copy = true) : Base(size), copyStrings(copy)
     {}
-    virtual ~NiTStringTemplateMap_00ec20c0()
+    virtual ~MoviePlayer_NiTStringTemplateMap_00ec20c0()
     {}
 };
-template <class V> class NiTStringMap : public NiTStringTemplateMap_00ec20c0<NiTMap_00ec20c0<const char*, V>, V>
+template <class V> class NiTStringMap : public MoviePlayer_NiTStringTemplateMap_00ec20c0<MoviePlayer_NiTMap_00ec20c0<const char*, V>, V>
 {
   public:
-    NiTStringMap(unsigned int size = 37, bool copy = true) : NiTStringTemplateMap_00ec20c0<NiTMap_00ec20c0<const char*, V>, V>(size, copy)
+    NiTStringMap(unsigned int size = 37, bool copy = true) : MoviePlayer_NiTStringTemplateMap_00ec20c0<MoviePlayer_NiTMap_00ec20c0<const char*, V>, V>(size, copy)
     {}
     virtual ~NiTStringMap()
     {}
@@ -1908,24 +1912,25 @@ class BSMoviePlayer
     BSMoviePlayer();
 };
 // @fnv 0x00ec20c0
+// src: XBOX_DEBUG_PDB 0x00ec20c0
 // pdb: MoviePlayer::MoviePlayer | MoviePlayer.obj | debug, call graph, high
 BSMoviePlayer::BSMoviePlayer()
     : unk04(0), unk08(0), unk0c(0), unk10(0), unk14(0), unk18(0), unk19(0), unk1c(0), unk20(0), unk21(0), unk22(0),
       unk23(1), unk24(1), unk2c(0)
 {}
-}  // namespace fnv_00ec20c0
+}  // namespace fnv_MoviePlayer_00ec20c0
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
-extern double DAT_01012060;
+extern double _gModifierZero_01012060;
 
 struct S0ERTTI
 {
     const char* m_pcName;
     const S0ERTTI* m_pBaseRTTI;
 };
-extern S0ERTTI DAT_0126f59c;
+extern S0ERTTI NiDX92DBufferData_ms_RTTI_0126f59c;
 struct S0ERenderer;
-extern S0ERenderer* DAT_011f4748;
+extern S0ERenderer* ms_pRenderer_011f4748;
 
 struct S0EObject
 {
@@ -2074,7 +2079,7 @@ struct S0ERenderer
 
     static S0ERenderer* GetRenderer()
     {
-        return DAT_011f4748;
+        return ms_pRenderer_011f4748;
     }
 };
 
@@ -2152,11 +2157,11 @@ __forceinline S0EBufferData* DynamicCastBufferData(S0EObject* pkObject)
 {
     if (!pkObject)
         return 0;
-    return pkObject->IsKindOfType(&DAT_0126f59c) ? (S0EBufferData*)pkObject : 0;
+    return pkObject->IsKindOfType(&NiDX92DBufferData_ms_RTTI_0126f59c) ? (S0EBufferData*)pkObject : 0;
 }
 
 // @fnv 0x00ec0e00
-// src: COMMUNITY 0x00ec0e00
+// src: XBOX_RETAIL_PDB 0x00ec0e00
 // pdb: Movie::Play | MoviePlayer_Xenon.obj | retail, upstream name already matches, high
 // pdb params: apFileName, abAllowInterruption, abSkipWarning, abLoop, abPreloadBink, abLetterBoxed, abMuteGameAudio, abPauseGameMusic, afTimeBeforeMovieSkippable
 // pdb locals: tempAutoPause, uiStartTime, bfinishedPlaying, bAllowSkip, uiCurrentTime
@@ -2179,9 +2184,9 @@ unsigned char S0EPlaybackFile::Movie_Play(const char* apFileName, bool abAllowIn
     m_bBusy = false;
 
     if (abMuteGameAudio)
-        DAT_0126fac4->BeginMoviePlayback();
+        reloadRuntime->BeginMoviePlayback();
     if (abPauseGameMusic)
-        DAT_0126fac4->vf03();
+        reloadRuntime->vf03();
 
     pkCast2 =
         DynamicCastBufferData(S0ERenderer::GetRenderer()->GetDefaultRenderTargetGroup()->GetRenderTargetBuffer(0));
@@ -2189,12 +2194,12 @@ unsigned char S0EPlaybackFile::Movie_Play(const char* apFileName, bool abAllowIn
         m_pkDevice->SetRenderTarget(0, pkCast2->GetSurface());
 
     bWait = abAllowInterruption;
-    if (afTimeBeforeMovieSkippable != DAT_01012060)
+    if (afTimeBeforeMovieSkippable != _gModifierZero_01012060)
         bWait = false;
     uiStart = GetTickCount();
     while (Movie_Update(bWait, abLoop, abLetterBoxed))
     {
-        if (afTimeBeforeMovieSkippable != DAT_01012060)
+        if (afTimeBeforeMovieSkippable != _gModifierZero_01012060)
         {
             uiNow3 = GetTickCount();
             if (uiNow3 - uiStart > (unsigned int)(afTimeBeforeMovieSkippable * 1000.0))
@@ -2208,8 +2213,8 @@ unsigned char S0EPlaybackFile::Movie_Play(const char* apFileName, bool abAllowIn
     bRet = m_uiFrame >= m_pkBink->m_uiFrames;
     Movie_Stop();
     if (abMuteGameAudio)
-        DAT_0126fac4->EndMoviePlayback();
+        reloadRuntime->EndMoviePlayback();
     if (abPauseGameMusic)
-        DAT_0126fac4->vf04();
+        reloadRuntime->vf04();
     return bRet;
 }

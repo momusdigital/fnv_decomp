@@ -21,13 +21,13 @@ struct FormHelpers
     bool TESForm_CompareAllComponents(TESForm*);
     void Cleanup();
 };
-// Casts apCopy to TESLevSpell and, if the cast succeeds, calls FUN_004851b0 on apCopy.
+// Casts apCopy to TESLevSpell and, if the cast succeeds, calls CopyAllComponents on apCopy.
 // @fnv 0x0050bcd0
-// src: XBOX_PDB 0x0050bcd0
+// src: XBOX_RETAIL_PDB 0x0050bcd0
 // pdb: TESLevSpell::Copy | TESLevSpell.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pllcopy
-void TESLevSpell::Copy_0050bcd0(TESForm* apCopy)
+void TESLevSpell::Copy(TESForm* apCopy)
 {
     TESLevSpell* pllcopy = dynamic_cast<TESLevSpell*>(apCopy);
     if (!pllcopy)
@@ -62,8 +62,9 @@ struct TmpEndian
 {
     void LEVELED_OBJECT_FILE_Endian();
 };
-extern LeveledObject* DAT_011c8f98;
+extern LeveledObject* g_pLoadingLevSpellEntry;
 // @fnv 0x0050ba30
+// src: XBOX_RETAIL_PDB 0x0050ba30
 // pdb: TESLevSpell::Load | TESLevSpell.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: formid, pMessage, fileLevObj, pextra, cdata, itempint
@@ -72,7 +73,7 @@ bool TESLevSpell::LoadForm(TESFile* apFile)
     unsigned char formid = apFile->GetTESForm();
     if (formid != 0x4c)
         return false;
-    FUN_00485110(apFile);
+    TESForm_LoadForm(apFile);
     do
     {
         switch ((int)apFile->GetChunkID())
@@ -96,16 +97,16 @@ bool TESLevSpell::LoadForm(TESFile* apFile)
                 apFile->GetChunkData(&levObj, 0xc);
                 if (apFile->GetChunkData())
                     ((TmpEndian*)&levObj)->LEVELED_OBJECT_FILE_Endian();
-                DAT_011c8f98 = TESLeveledList::AddLeveledObject(levObj.sLevel, levObj.m_sCount, levObj.pForm, 0);
+                g_pLoadingLevSpellEntry = TESLeveledList::AddLeveledObject(levObj.sLevel, levObj.m_sCount, levObj.pForm, 0);
                 break;
             }
             case 'DEOC':
-                if (DAT_011c8f98)
+                if (g_pLoadingLevSpellEntry)
                 {
                     ContainerItemExtra* pextra = new ContainerItemExtra;
                     pextra->Load(apFile);
-                    DAT_011c8f98->pExtra = pextra;
-                    DAT_011c8f98 = 0;
+                    g_pLoadingLevSpellEntry->pExtra = pextra;
+                    g_pLoadingLevSpellEntry = 0;
                 }
                 break;
             }
@@ -133,18 +134,19 @@ bool TESLevSpell::LoadForm(TESFile* apFile)
 }
 
 // @fnv 0x0050b9b0
+// src: XBOX_DEBUG_PDB 0x0050b9b0
 // pdb: TESLevSpell::~TESLevSpell | TESLevSpell.obj | debug, upstream name already matches, high
 TESLevSpell::~TESLevSpell()
 {
     ((FormHelpers*)this)->Cleanup();
 }
 
-extern int DAT_01183060;
-extern int DAT_01183028;
-unsigned int __cdecl FUN_00ec43fb(unsigned int, int, void*, void*, int);
+extern int RTTI_SpellItem;
+extern int FNV_RTTI_TESForm;
+unsigned int __cdecl FNV_DynamicCast_00ec43fb(unsigned int, int, void*, void*, int);
 
 // @fnv 0x0050bf90
-// src: COMMUNITY 0x0050bf90
+// src: XBOX_RETAIL_PDB 0x0050bf90
 // pdb: TESLevSpell::GetLeveledSpell | TESLevSpell.obj | retail, upstream name already matches, high
 // pdb params: aeSchool, asLevel
 // pdb locals: presultForm, scount, pspell
@@ -156,7 +158,7 @@ SpellItem* TESLevSpell::GetLeveledSpell(void* aeSchool, unsigned short asLevel)
     this->SelectLeveledSpell(aeSchool, asLevel, &zz, &word, 1);
     if (zz != 0)
     {
-        aa = FUN_00ec43fb(zz, 0, &DAT_01183028, &DAT_01183060, 0);
+        aa = FNV_DynamicCast_00ec43fb(zz, 0, &FNV_RTTI_TESForm, &RTTI_SpellItem, 0);
     }
     return (SpellItem*)aa;
 }
@@ -167,49 +169,49 @@ struct SpellEntry
 };
 struct SpellEntryNode
 {
-    SpellEntry** FUN_006815c0();
-    SpellEntryNode* FUN_00726070();
+    SpellEntry** GetItem_Class_006815c0();
+    SpellEntryNode* BSstrcat_00726070();
 };
 struct SpellChoices
 {
-    SpellEntryNode* FUN_00717e50();
+    SpellEntryNode* GetPosition_00717e50();
 };
-struct FUN_0096a2d0
+struct BSSimpleList_VATS_COMMAND_View
 {
     void* unk00;
     void* unk04;
-    FUN_0096a2d0();
-    void FUN_005ae3d0(SpellItem*&);
+    BSSimpleList_VATS_COMMAND_View();
+    void AddHead_005ae3d0(SpellItem*&);
 };
 void* operator new(unsigned int);
 // Adapter for the list-building member missing from TESLevSpell.h.
 struct SpellListBuilder
 {
-    FUN_0096a2d0* TESLevSpell_GetLeveledSpells(void*, unsigned short);
+    BSSimpleList_VATS_COMMAND_View* TESLevSpell_GetLeveledSpells(void*, unsigned short);
 };
-// Builds a spell list from the selector's choices, resolving nested level spells via FUN_0050bf90, or falls back to a single spell; returns the new list or null.
+// Builds a spell list from the selector's choices, resolving nested level spells via GetLeveledSpell, or falls back to a single spell; returns the new list or null.
 // @fnv 0x0050c000
 // src: COMMUNITY 0x0050c000
 // pdb: TESLevSpell::GetLeveledSpells | TESLevSpell.obj | retail, object-file run extension, low
 // pdb params: aeSchool, asLevel
 // pdb locals: plist, pobjects, pobject, pspell, plevSpell
-FUN_0096a2d0* SpellListBuilder::TESLevSpell_GetLeveledSpells(void* actor, unsigned short level)
+BSSimpleList_VATS_COMMAND_View* SpellListBuilder::TESLevSpell_GetLeveledSpells(void* actor, unsigned short level)
 {
-    FUN_0096a2d0* result = 0;
-    if (((TESLevSpell*)this)->TESLeveledList::FUN_004878a0())
+    BSSimpleList_VATS_COMMAND_View* result = 0;
+    if (((TESLevSpell*)this)->TESLeveledList::GetUseAll_004878a0())
     {
-        SpellEntryNode* node = ((SpellChoices*)((char*)this + kLeveledListOffset))->FUN_00717e50();
+        SpellEntryNode* node = ((SpellChoices*)((char*)this + kLeveledListOffset))->GetPosition_00717e50();
         while (node)
         {
-            SpellEntry* entry = *node->FUN_006815c0();
+            SpellEntry* entry = *node->GetItem_Class_006815c0();
             if (entry)
             {
                 if (!result)
-                    result = new FUN_0096a2d0;
+                    result = new BSSimpleList_VATS_COMMAND_View;
                 SpellItem* spell = dynamic_cast<SpellItem*>(entry->form);
                 if (spell)
                 {
-                    result->FUN_005ae3d0(spell);
+                    result->AddHead_005ae3d0(spell);
                 }
                 else
                 {
@@ -218,11 +220,11 @@ FUN_0096a2d0* SpellListBuilder::TESLevSpell_GetLeveledSpells(void* actor, unsign
                     {
                         spell = nested->GetLeveledSpell(actor, level);
                         if (spell)
-                            result->FUN_005ae3d0(spell);
+                            result->AddHead_005ae3d0(spell);
                     }
                 }
             }
-            node = node->FUN_00726070();
+            node = node->BSstrcat_00726070();
         }
     }
     else
@@ -230,31 +232,31 @@ FUN_0096a2d0* SpellListBuilder::TESLevSpell_GetLeveledSpells(void* actor, unsign
         SpellItem* spell = ((TESLevSpell*)this)->GetLeveledSpell(actor, level);
         if (spell)
         {
-            result = new FUN_0096a2d0;
-            result->FUN_005ae3d0(spell);
+            result = new BSSimpleList_VATS_COMMAND_View;
+            result->AddHead_005ae3d0(spell);
         }
     }
     return result;
 }
 
 class BGSHeadPart;
-namespace fnv_0050c1d0 {
-struct List_009e03e0
+namespace fnv_CollectHeadParts {
+struct DetailedActorPathHandler_List
 {
     BGSHeadPart* m_item;
-    List_009e03e0* m_pkNext;
-    ~List_009e03e0();
-    BGSHeadPart*& FUN_006815c0();
-    List_009e03e0* FUN_00726070();
+    DetailedActorPathHandler_List* m_pkNext;
+    ~DetailedActorPathHandler_List();
+    BGSHeadPart*& GetItem_Class_006815c0();
+    DetailedActorPathHandler_List* BSstrcat_00726070();
     void RemoveAll();
 };
-struct FUN_0096a2d0
+struct BSSimpleList_VATS_COMMAND_View
 {
     BGSHeadPart* m_item;
-    FUN_0096a2d0* m_pkNext;
-    FUN_0096a2d0();
+    BSSimpleList_VATS_COMMAND_View* m_pkNext;
+    BSSimpleList_VATS_COMMAND_View();
     bool BSSimpleList_TESLevSpell_IsInList(BGSHeadPart*& pkItem);
-    void FUN_005ae3d0(BGSHeadPart*& pkItem);
+    void AddHead_005ae3d0(BGSHeadPart*& pkItem);
 };
 int GetMinusOne(int iIndex);
 struct SpellSource
@@ -270,35 +272,35 @@ struct SpellOwner
 };
 struct SpellCollectionBuilder
 {
-    List_009e03e0* TESLevSpell_GetLeveledSpells(int iIndex, void* pkEntry);
-    FUN_0096a2d0* CollectHeadParts(SpellOwner* pkOwner);
+    DetailedActorPathHandler_List* TESLevSpell_GetLeveledSpells(int iIndex, void* pkEntry);
+    BSSimpleList_VATS_COMMAND_View* CollectHeadParts(SpellOwner* pkOwner);
 };
-// Iterates six source entries, gathers non-null BGSHeadPart items into a deduplicated FUN_0096a2d0 list, frees each temporary list, and returns the result.
+// Iterates six source entries, gathers non-null BGSHeadPart items into a deduplicated BSSimpleList_VATS_COMMAND_View list, frees each temporary list, and returns the result.
 // @fnv 0x0050c1d0
 // pdb: TESLevSpell::GetLeveledSpells | TESLevSpell.obj | retail, object-file run extension, low
 // pdb params: aeSchool, asLevel
 // pdb locals: plist, pobjects, pobject, pspell, plevSpell
-FUN_0096a2d0* SpellCollectionBuilder::CollectHeadParts(SpellOwner* pkOwner)
+BSSimpleList_VATS_COMMAND_View* SpellCollectionBuilder::CollectHeadParts(SpellOwner* pkOwner)
 {
-    FUN_0096a2d0* pkResult = 0;
+    BSSimpleList_VATS_COMMAND_View* pkResult = 0;
     for (int i = 0; i < 6; i++)
     {
-        List_009e03e0* pkIter = TESLevSpell_GetLeveledSpells(i, pkOwner->m_kSource.GetEntry(GetMinusOne(i)));
-        List_009e03e0* pkListCur = pkIter;
+        DetailedActorPathHandler_List* pkIter = TESLevSpell_GetLeveledSpells(i, pkOwner->m_kSource.GetEntry(GetMinusOne(i)));
+        DetailedActorPathHandler_List* pkListCur = pkIter;
         while (pkIter)
         {
-            BGSHeadPart* pkItem = pkIter->FUN_006815c0();
+            BGSHeadPart* pkItem = pkIter->GetItem_Class_006815c0();
             if (pkItem)
             {
                 bool bAppend = true;
                 if (!pkResult)
-                    pkResult = new FUN_0096a2d0;
+                    pkResult = new BSSimpleList_VATS_COMMAND_View;
                 else
                     bAppend = !pkResult->BSSimpleList_TESLevSpell_IsInList(pkItem);
                 if (bAppend)
-                    pkResult->FUN_005ae3d0(pkItem);
+                    pkResult->AddHead_005ae3d0(pkItem);
             }
-            pkIter = pkIter->FUN_00726070();
+            pkIter = pkIter->BSstrcat_00726070();
         }
         if (pkListCur)
             pkListCur->RemoveAll();
@@ -306,13 +308,13 @@ FUN_0096a2d0* SpellCollectionBuilder::CollectHeadParts(SpellOwner* pkOwner)
     }
     return pkResult;
 }
-}  // namespace fnv_0050c1d0
+}  // namespace fnv_CollectHeadParts
 
-extern int DAT_01183028;
-extern int DAT_01183140;
-extern int DAT_01187818;
-unsigned int __cdecl FUN_00487f50();
-unsigned int __cdecl FUN_00ec43fb(unsigned int, int, void*, void*, int);
+extern int FNV_RTTI_TESForm;
+extern int RTTI_MagicItem;
+extern int RTTI_TESLevSpell;
+unsigned int __cdecl Random_00487f50();
+unsigned int __cdecl FNV_DynamicCast_00ec43fb(unsigned int, int, void*, void*, int);
 void* __cdecl GetSix(unsigned int);
 
 struct Entry
@@ -324,12 +326,12 @@ struct Entry
 // Exe 0x0050bd60: unit-local ListNode view; declarations and layout are preserved.
 struct TeslevspellListNodeView
 {
-    Entry** FUN_006815c0();
-    TeslevspellListNodeView* FUN_00726070();
+    Entry** GetItem_Class_006815c0();
+    TeslevspellListNodeView* BSstrcat_00726070();
 };
 struct ListData
 {
-    TeslevspellListNodeView* FUN_00717e50();
+    TeslevspellListNodeView* GetPosition_00717e50();
 };
 struct FormHandle
 {
@@ -351,7 +353,7 @@ void TESLevSpell::SelectLeveledSpell(void* desiredForm, unsigned short level, un
     unsigned char chanceNone = vfn_10();
     if (chanceNone > 0)
     {
-        int chanceRoll = (int)(FUN_00487f50() % 100);
+        int chanceRoll = (int)(Random_00487f50() % 100);
         if (chanceRoll < chanceNone)
             return;
     }
@@ -359,16 +361,16 @@ void TESLevSpell::SelectLeveledSpell(void* desiredForm, unsigned short level, un
     candidateCount = 1;
     maxLevel = 0;
     best = 0;
-    node = ((ListData*)((char*)this + kLeveledListOffset))->FUN_00717e50();
-    while (node != 0 && *node->FUN_006815c0() != 0)
+    node = ((ListData*)((char*)this + kLeveledListOffset))->GetPosition_00717e50();
+    while (node != 0 && *node->GetItem_Class_006815c0() != 0)
     {
-        Entry* entryLevel = *node->FUN_006815c0();
+        Entry* entryLevel = *node->GetItem_Class_006815c0();
         TESForm* mapped =
-            (TESForm*)FUN_00ec43fb(entryLevel->form, 0, &DAT_01183028, &DAT_01183140, 0);
+            (TESForm*)FNV_DynamicCast_00ec43fb(entryLevel->form, 0, &FNV_RTTI_TESForm, &RTTI_MagicItem, 0);
         int entry = entryLevel->level;
         if (entry > level || (mapped != 0 && GetSix(((FormHandle*)&mapped->iFormID)->EffectItemList_GetAssociatedSkill()) != desiredForm))
             break;
-        if (entry > maxLevel && (maxLevel == 0 || !TESLeveledList::FUN_004877e0()))
+        if (entry > maxLevel && (maxLevel == 0 || !TESLeveledList::GetAllBelow_004877e0()))
         {
             candidateCount = 1;
             best = node;
@@ -378,25 +380,25 @@ void TESLevSpell::SelectLeveledSpell(void* desiredForm, unsigned short level, un
         {
             ++candidateCount;
         }
-        node = node->FUN_00726070();
+        node = node->BSstrcat_00726070();
     }
     if (best != 0)
     {
-        unsigned int skip = FUN_00487f50() % candidateCount;
+        unsigned int skip = Random_00487f50() % candidateCount;
         node = best;
         while (skip != 0)
         {
-            node = node->FUN_00726070();
+            node = node->BSstrcat_00726070();
             --skip;
             if (node == 0)
                 return;
         }
         unsigned short nestedRecord;
-        Entry* chosen = *node->FUN_006815c0();
+        Entry* chosen = *node->GetItem_Class_006815c0();
         unsigned int foundForm = chosen->form;
         nestedRecord = chosen->count;
         TESLevSpell* selectedEntry =
-            (TESLevSpell*)FUN_00ec43fb(chosen->form, 0, &DAT_01183028, &DAT_01187818, 0);
+            (TESLevSpell*)FNV_DynamicCast_00ec43fb(chosen->form, 0, &FNV_RTTI_TESForm, &RTTI_TESLevSpell, 0);
         if (selectedEntry != 0 && recurse != 0)
         {
             unsigned short recursiveCount;
@@ -411,13 +413,13 @@ void TESLevSpell::SelectLeveledSpell(void* desiredForm, unsigned short level, un
     }
 }
 
-// Returns true if apCompare is not a TESLevSpell or if FUN_00485270(pcomp) is true, otherwise false.
+// Returns true if apCompare is not a TESLevSpell or if CompareAllComponents(pcomp) is true, otherwise false.
 // @fnv 0x0050bd10
-// src: XBOX_PDB 0x0050bd10
+// src: XBOX_RETAIL_PDB 0x0050bd10
 // pdb: TESLevSpell::Compare | TESLevSpell.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
-bool TESLevSpell::Compare_0050bd10(TESForm* apCompare)
+bool TESLevSpell::TESLevSpell_Compare(TESForm* apCompare)
 {
     TESLevSpell* pLevSpell = dynamic_cast<TESLevSpell*>(apCompare);
     if (!pLevSpell)

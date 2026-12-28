@@ -16,6 +16,7 @@ extern "C" float* randomSfx;
 extern "C" float randomSamples[128];
 
 // @fnv 0x00b43630
+// src: XBOX_DEBUG_PDB 0x00b43630
 // pdb: PosGen::PosGen | RobertDavies_Random.obj | debug, upstream name already matches, high
 PosGen::PosGen()
 {
@@ -27,6 +28,7 @@ PosGen::PosGen()
 
 // Returns the standard normal density of value, or 0 when |value| exceeds 8.
 // @fnv 0x00b43ce0
+// src: XBOX_RETAIL_PDB 0x00b43ce0
 // pdb: Normal::Density | RobertDavies_Random.obj | retail, upstream name already matches, high
 // pdb params: x
 float Normal::Density(volatile float x) const
@@ -49,6 +51,7 @@ float Random::Raw()
 }
 
 // @fnv 0x00b43ae0
+// src: XBOX_RETAIL_PDB 0x00b43ae0
 // pdb: Normal::Normal | RobertDavies_Random.obj | retail, upstream name already matches, high
 Normal::Normal()
 {
@@ -71,6 +74,7 @@ Normal::Normal()
 
 // Validates that value is in (0,1), stores it scaled by 2147483648 into RandomSeed, then refills 128 randomSamples via Raw().
 // @fnv 0x00b43510
+// src: XBOX_RETAIL_PDB 0x00b43510
 // pdb: Random::Set | RobertDavies_Random.obj | retail, string-set bridge, high
 // pdb params: s
 // pdb locals: i
@@ -83,9 +87,10 @@ void Random::Set(double s)
         randomSamples[i] = Raw();
 }
 
-extern const double runtimeInitializationDouble2;
+extern const double kDouble_2_01011590;
 
 // @fnv 0x00b43710
+// src: XBOX_RETAIL_PDB 0x00b43710
 // pdb: PosGen::Build | RobertDavies_Random.obj | retail, string-set bridge, high
 // pdb params: sym
 // pdb locals: sxi, inc, i, f1
@@ -111,7 +116,7 @@ void PosGen::Build(bool sym)
 complete:
     if (count < 50)
         throw std::runtime_error("Newran: area too small");
-    xi = sym ? count * runtimeInitializationDouble2 : count;
+    xi = sym ? count * kDouble_2_01011590 : count;
 }
 
 // @fnv 0x00b43390
@@ -122,6 +127,7 @@ float Random::Density(float) const
 
 // Stores value as RandomSeed, then fills randomSamples with 128 values from Random::Raw().
 // @fnv 0x00b435f0
+// src: XBOX_DEBUG_PDB 0x00b435f0
 // pdb: Random::SetLong | RobertDavies_Random.obj | debug, upstream name already matches, high
 // pdb params: s
 // pdb locals: i
@@ -137,6 +143,7 @@ void Random::SetLong(long s)
 
 // Sets the first float and the following int of the given buffer to zero and returns the buffer.
 // @fnv 0x00b43bc0
+// src: XBOX_DEBUG_PDB 0x00b43bc0
 // pdb: Normal::Mean | RobertDavies_Random.obj | debug, vtable slot, medium
 FloatIntPair* Normal::vf04(FloatIntPair* afBuffer)
 {
@@ -149,6 +156,7 @@ extern "C" void __cdecl Deallocate(void*);
 
 // Stores 0 in the int at p+1 and 1.0f at p[0], then returns p.
 // @fnv 0x00b43bf0
+// src: XBOX_DEBUG_PDB 0x00b43bf0
 // pdb: Normal::Variance | RobertDavies_Random.obj | debug, vtable slot, medium
 FloatIntPair* Normal::vf05(FloatIntPair* p)
 {
@@ -157,17 +165,17 @@ FloatIntPair* Normal::vf05(FloatIntPair* p)
     return p;
 }
 
-struct Dummy44a3a0
+struct DestroyIfFlagged_Dummy
 {
-    void __thiscall SetVtableAndProcessState_0044a3d0();
+    void __thiscall DestroyLogicError();
     void* __thiscall DestroyIfFlagged(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_0044a3d0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls DestroyLogicError, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0044a3a0
-void* __thiscall Dummy44a3a0::DestroyIfFlagged(unsigned int flags)
+void* __thiscall DestroyIfFlagged_Dummy::DestroyIfFlagged(unsigned int flags)
 {
-    this->SetVtableAndProcessState_0044a3d0();
+    this->DestroyLogicError();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -177,6 +185,7 @@ extern "C" void __cdecl DoNothing(int);
 
 // Throws if RandomSeed is zero, picks an index from Random::Raw()*128, refills that sample slot with a new raw value and returns the old sample.
 // @fnv 0x00b433a0
+// src: XBOX_RETAIL_PDB 0x00b433a0
 // pdb: Random::Next | RobertDavies_Random.obj | retail, string-set bridge, high
 // pdb locals: f, i
 float Random::Next()
@@ -193,6 +202,7 @@ float Random::Next()
 
 // Throws a std::logic_error with the message "Newran: illegal combination".
 // @fnv 0x00b43490
+// src: XBOX_RETAIL_PDB 0x00b43490
 // pdb: Random::load | RobertDavies_Random.obj | retail, string-set bridge, high
 // pdb params: __formal, __formal, __formal
 void Random::vf08(int a, int b, int c)
@@ -221,6 +231,7 @@ FloatIntPair* PosGen::vf04(FloatIntPair* pValue)
 class __declspec(novtable) SymGen;
 
 // @fnv 0x00b43c50
+// src: XBOX_DEBUG_PDB 0x00b43c50
 // pdb: SymGen::~SymGen | RobertDavies_Random.obj | debug, upstream name already matches, high
 inline SymGen::~SymGen()
 {}
@@ -228,6 +239,7 @@ inline SymGen::~SymGen()
 inline Random::~Random()
 {}
 // @fnv 0x00b436b0
+// src: XBOX_DEBUG_PDB 0x00b436b0
 // pdb: PosGen::~PosGen | RobertDavies_Random.obj | debug, upstream name already matches, high
 PosGen::~PosGen()
 {
@@ -241,6 +253,7 @@ PosGen::~PosGen()
 }
 
 // @fnv 0x00b43910
+// src: XBOX_RETAIL_PDB 0x00b43910
 // pdb: PosGen::Next | RobertDavies_Random.obj | retail, upstream name already matches, high
 // pdb locals: ak, y, ir, sxi, r1
 float PosGen::Next()
@@ -267,6 +280,7 @@ float PosGen::Next()
 }
 
 // @fnv 0x00b439e0
+// src: XBOX_RETAIL_PDB 0x00b439e0
 // pdb: SymGen::Next | RobertDavies_Random.obj | retail, upstream name already matches, high
 // pdb locals: ak, s, y, ir, sxi, r1
 float SymGen::Next()
@@ -300,6 +314,7 @@ float SymGen::Next()
 
 // Retains the shared sampling buffers while another Normal instance remains.
 // @fnv 0x00b43ca0
+// src: XBOX_RETAIL_PDB 0x00b43ca0
 // pdb: Normal::~Normal | RobertDavies_Random.obj | retail, upstream name already matches, high
 Normal::~Normal()
 {
@@ -309,8 +324,8 @@ Normal::~Normal()
     }
 }
 
-// Stand-in for the 8-byte element type copied by FUN_00b42f40 (float + int).
-struct S_00b42f40_Er
+// Stand-in for the 8-byte element type copied by FillElementRange (float + int).
+struct FillElementRange_Er
 {
     float f;
     int i;
@@ -319,16 +334,16 @@ struct S_00b42f40_Er
 // Copies n elements from src into the array at p, rethrowing on exception after walking local up to p.
 // @fnv 0x00b42f40
 // src: GUESS 0x00b42f40 (confidence: medium)
-void __cdecl Object_CopyElementRange_00b42f40(S_00b42f40_Er* pDest, unsigned int n, S_00b42f40_Er* pSource)
+void __cdecl FillElementRange(FillElementRange_Er* pDest, unsigned int n, FillElementRange_Er* pSource)
 {
-    S_00b42f40_Er* pStart = pDest;
+    FillElementRange_Er* pStart = pDest;
     try
     {
         for (; n > 0; n--, pDest++)
         {
-            S_00b42f40_Er* dst = pDest;
-            S_00b42f40_Er* cur = dst;
-            S_00b42f40_Er* pResult;
+            FillElementRange_Er* dst = pDest;
+            FillElementRange_Er* cur = dst;
+            FillElementRange_Er* pResult;
             if (cur != 0)
             {
                 *cur = *pSource;
@@ -372,7 +387,7 @@ struct TagUndefinedMove
 {
 };
 
-Elem8* __cdecl RobertdaviesRandom_ProcessEntries_00b43230(Elem8* _First, Elem8* _Last, Elem8* _Dest, Alloc8& _Al, TagNonscalar _Tag0,
+Elem8* __cdecl CopyConstructSpawnedPairs(Elem8* _First, Elem8* _Last, Elem8* _Dest, Alloc8& _Al, TagNonscalar _Tag0,
                             TagRangeChecked _Tag1);
 
 inline TagUndefinedMove MoveCat(Elem8* const& _Iter)
@@ -400,7 +415,7 @@ inline Elem8* CheckedBase(Elem8*& _It)
 
 inline Elem8* unchecked_uninitialized_copy(Elem8* _First, Elem8* _Last, Elem8* _Dest, Alloc8& _Al)
 {
-    return RobertdaviesRandom_ProcessEntries_00b43230(CheckedBase(_First), CheckedBase(_Last), _Dest, _Al, PtrCat(_First, _Dest), TagRangeChecked());
+    return CopyConstructSpawnedPairs(CheckedBase(_First), CheckedBase(_Last), _Dest, _Al, PtrCat(_First, _Dest), TagRangeChecked());
 }
 
 template <class _MoveCatTy>
@@ -522,16 +537,16 @@ struct CopyElement
     unsigned int second;
 };
 
-CopyElement* __cdecl RobertdaviesRandom_ProcessEntries_00b43230(CopyElement* first, CopyElement* last, CopyElement* destination,
+CopyElement* __cdecl CopyConstructSpawnedPairs(CopyElement* first, CopyElement* last, CopyElement* destination,
                                   std::allocator<CopyElement>& allocator, std::_Nonscalar_ptr_iterator_tag,
                                   std::_Range_checked_iterator_tag);
 
 // @fnv 0x00b431e0
-// src: GUESS 0x00b431e0 (confidence: low)
-CopyElement* __cdecl Object_ProcessAndReturnValue_00b431e0(CopyElement* _First, CopyElement* _Last, CopyElement* _Dest,
+// src: GUESS 0x00b431e0 (confidence: medium)
+CopyElement* __cdecl ForwardUninitializedCopy(CopyElement* _First, CopyElement* _Last, CopyElement* _Dest,
                                   std::allocator<CopyElement>& _Al)
 {
-    return RobertdaviesRandom_ProcessEntries_00b43230(std::_Checked_base(_First), std::_Checked_base(_Last), _Dest, _Al, std::_Ptr_cat(_First, _Dest),
+    return CopyConstructSpawnedPairs(std::_Checked_base(_First), std::_Checked_base(_Last), _Dest, _Al, std::_Ptr_cat(_First, _Dest),
                         std::_Range_checked_iterator_tag());
 }
 
@@ -553,8 +568,8 @@ inline void Destroy(SpawnedPair* p)
 }
 
 // @fnv 0x00b43230
-// src: GUESS 0x00b43230 (confidence: low)
-SpawnedPair* __cdecl RobertdaviesRandom_ProcessEntries_00b43230(const SpawnedPair* apSource, const SpawnedPair* apSourceEnd, SpawnedPair* apDest)
+// src: GUESS 0x00b43230 (confidence: high)
+SpawnedPair* __cdecl CopyConstructSpawnedPairs(const SpawnedPair* apSource, const SpawnedPair* apSourceEnd, SpawnedPair* apDest)
 {
     SpawnedPair* pConstructed = apDest;
     try
@@ -957,7 +972,7 @@ int* __cdecl std__Move(int* _First, int* _Last, int* _Dest)
                        _Ptr_catS(_First, _Dest), _Range_checked_iterator_tagS()));
 }
 
-namespace fnv_00b43090 {
+namespace fnv_MoveBackwardOpt {
 struct input_iterator_tagS
 {
 };
@@ -1448,39 +1463,39 @@ E3090* __cdecl MoveBackwardOpt(E3090* _First, E3090* _Last, E3090* _Dest, random
     return _Copy_backward_optS(_First, _Last, _Dest, _First_dest_cat, _Ptr_catS(_First, _Dest),
                                _Range_checked_iterator_tagS());
 }
-}  // namespace fnv_00b43090
+}  // namespace fnv_MoveBackwardOpt
 
-struct S_00b42ed0_Iter;
-struct S_00b42ed0_Ref
+struct RobertdaviesRandom_FillIteratorRange_Iter;
+struct RobertdaviesRandom_FillIteratorRange_Ref
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00b42ed0_Ref(const S_00b42ed0_Iter& it);
-    S_00b42ed0_Ref& operator=(bool v);
+    RobertdaviesRandom_FillIteratorRange_Ref(const RobertdaviesRandom_FillIteratorRange_Iter& it);
+    RobertdaviesRandom_FillIteratorRange_Ref& operator=(bool v);
 };
 
-struct S_00b42ed0_Iter
+struct RobertdaviesRandom_FillIteratorRange_Iter
 {
     int unk00;
     int unk04;
     int unk08;
     void Increment();
-    bool operator==(const S_00b42ed0_Iter& r) const
+    bool operator==(const RobertdaviesRandom_FillIteratorRange_Iter& r) const
     {
         return unk04 == r.unk04 && unk08 == r.unk08;
     }
-    bool operator!=(const S_00b42ed0_Iter& r) const
+    bool operator!=(const RobertdaviesRandom_FillIteratorRange_Iter& r) const
     {
         return !(*this == r);
     }
-    S_00b42ed0_Ref operator*() const
+    RobertdaviesRandom_FillIteratorRange_Ref operator*() const
     {
-        return S_00b42ed0_Ref(*this);
+        return RobertdaviesRandom_FillIteratorRange_Ref(*this);
     }
 };
 
-inline void S_00b42ed0_Pad()
+inline void RobertdaviesRandom_FillIteratorRange_Pad()
 {
     int u1;
     int u2;
@@ -1502,11 +1517,11 @@ inline void S_00b42ed0_Pad()
 // Assigns val through first for each position, advancing first until it equals last.
 // @fnv 0x00b42ed0
 // src: GUESS 0x00b42ed0 (confidence: medium)
-void __cdecl RobertdaviesRandom_FillIteratorRange(S_00b42ed0_Iter first, S_00b42ed0_Iter last, const bool& val)
+void __cdecl RobertdaviesRandom_FillIteratorRange(RobertdaviesRandom_FillIteratorRange_Iter first, RobertdaviesRandom_FillIteratorRange_Iter last, const bool& val)
 {
     for (; first != last; first.Increment())
     {
         *first = val;
-        S_00b42ed0_Pad();
+        RobertdaviesRandom_FillIteratorRange_Pad();
     }
 }

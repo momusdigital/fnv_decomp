@@ -64,13 +64,14 @@ bool MagicItemForm::LoadForm(TESFile* file)
 
     if (((BSSimpleList<EffectSetting*>*)((char*)this + 0x28))->ItemsInList() == 0)
     {
-        Warning(DAT_0101361c, GetFormID(), ((TESFullName*)((char*)this + 0x18))->GetFullName());
+        Warning(str_GAMEEFFECTSEffectItemHasNoEffects, GetFormID(), ((TESFullName*)((char*)this + 0x18))->GetFullName());
     }
 
     return true;
 }
 
 // @fnv 0x0040c5b0
+// src: XBOX_RETAIL_PDB 0x0040c5b0
 // pdb: MagicItemForm::InitItem | MagicItemForm.obj | retail, upstream name already matches, high
 void MagicItemForm::InitItem()
 {
@@ -80,7 +81,7 @@ void MagicItemForm::InitItem()
     SetInitializationState(true);
 }
 
-void __fastcall FUN_004056d0(void*);
+void __fastcall Save_004056d0(void*);
 
 // @fnv 0x0040c1d0
 // pdb: SettingT<GameSettingCollection>::~SettingT<GameSettingCollection> | EffectItem.obj | retail, object-file run extension, low
@@ -88,14 +89,15 @@ void __fastcall FUN_004056d0(void*);
 void MagicItemForm::SaveForm()
 {
     TESForm::BeginFormRecord();
-    ((TESFullName*)((char*)this + 0x18))->Save_00487010();
+    ((TESFullName*)((char*)this + 0x18))->SaveName_00487010();
     ((MagicItem*)((char*)this + 0x18))->ClearMagicItemData();
     ((MagicItem*)((char*)this + 0x18))->SaveMagicItemData();
-    FUN_004056d0((void*)((char*)this + 0x24));
+    Save_004056d0((void*)((char*)this + 0x24));
     TESForm::FinishFormRecord();
 }
 
 // @fnv 0x0040c450
+// src: XBOX_RETAIL_PDB 0x0040c450
 // pdb: MagicItemForm::Compare | MagicItemForm.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pmagicItem
@@ -122,18 +124,19 @@ bool MagicItemForm::Compare(TESForm* apCompare)
     return false;
 }
 
-extern const char DAT_01183028[];
-extern const char DAT_0118395c[];
+extern const char FNV_RTTI_TESForm[];
+extern const char RTTI_MagicItemForm[];
 
-MagicItemForm* __cdecl FUN_00ec43fb(const TESForm* form, int a2, const char* a3, const char* a4, int a5);
+MagicItemForm* __cdecl FNV_DynamicCast_00ec43fb(const TESForm* form, int a2, const char* a3, const char* a4, int a5);
 
 // @fnv 0x0040c510
+// src: XBOX_RETAIL_PDB 0x0040c510
 // pdb: MagicItemForm::Copy | MagicItemForm.obj | retail, object-file gap fill, high
 // pdb params: apCopy
 // pdb locals: pmagicItem
 void MagicItemForm::CopyFrom(const TESForm* apCopy)
 {
-    MagicItemForm* rec = FUN_00ec43fb(apCopy, 0, DAT_01183028, DAT_0118395c, 0);
+    MagicItemForm* rec = FNV_DynamicCast_00ec43fb(apCopy, 0, FNV_RTTI_TESForm, RTTI_MagicItemForm, 0);
     if (rec == 0)
     {
         return;

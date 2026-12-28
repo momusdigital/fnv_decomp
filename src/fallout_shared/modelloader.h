@@ -6,6 +6,7 @@ unsigned char QueuedFileLoad::GetFileIndex()
     return fileIndex;
 }
 // @fnv 0x0043fdf0
+// src: XBOX_DEBUG_PDB 0x0043fdf0
 // pdb: QueuedReference::PostProcess | ModelLoader.obj | debug, vtable slot, medium
 void QueuedReference::ProcessLoadedAnimIdle()
 {

@@ -2,27 +2,28 @@
 // src/bsshader/speedtreebillboardshaderproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/speedtreebillboardshaderproperty.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern int DAT_010b8330;
-void __fastcall FUN_00b67380(void*);
+extern int _NiTFixedStringMap_V_NiPointer_VNiGPUProgramDesc_NiGPUProgramCache_vtable;
+void __fastcall DestroyShaderPPLightingProperty_Class(void*);
 void __cdecl operator delete(void*, unsigned int);
 
-struct FUN_00ba8690
+struct DeleteGPUProgramDescMap_Class
 {
     void* m_p;
-    FUN_00ba8690(int flags);
+    DeleteGPUProgramDescMap_Class(int flags);
 };
 
 // @fnv 0x00ba8690
+// src: GUESS 0x00ba8690 (confidence: medium)
 // pdb: SpeedTreeBillboardShaderProperty::~SpeedTreeBillboardShaderProperty | SpeedTreeBillboardShaderProperty.obj | debug, object-file run extension, low
-FUN_00ba8690::FUN_00ba8690(int flags)
+DeleteGPUProgramDescMap_Class::DeleteGPUProgramDescMap_Class(int flags)
 {
-    m_p = (void*)&DAT_010b8330;
-    FUN_00b67380(this);
+    m_p = (void*)&_NiTFixedStringMap_V_NiPointer_VNiGPUProgramDesc_NiGPUProgramCache_vtable;
+    DestroyShaderPPLightingProperty_Class(this);
     if (flags & 1)
         operator delete((void*)this, 0x104);
 }
 
-struct S_00ba8630_Base
+struct SpeedTreeBillboardShaderProperty_Base
 {
     int unk4;
     int unk8;
@@ -45,21 +46,22 @@ struct S_00ba8630_Base
     int unk4C;
     int unk50;
     int unk54;
-    S_00ba8630_Base();
-    virtual ~S_00ba8630_Base();
+    SpeedTreeBillboardShaderProperty_Base();
+    virtual ~SpeedTreeBillboardShaderProperty_Base();
 };
 
-struct FUN_00ba8630 : S_00ba8630_Base
+struct BSShaderPPLightingProperty : SpeedTreeBillboardShaderProperty_Base
 {
     int unk58;
-    FUN_00ba8630();
-    virtual ~FUN_00ba8630();
+    BSShaderPPLightingProperty();
+    virtual ~BSShaderPPLightingProperty();
 };
 
 // Initializes the object: sets unk58 to 1 and unk1C to 0xb.
 // @fnv 0x00ba8630
+// src: XBOX_RETAIL_PDB 0x00ba8630
 // pdb: SpeedTreeBillboardShaderProperty::SpeedTreeBillboardShaderProperty | SpeedTreeBillboardShaderProperty.obj | retail, call graph, medium
-FUN_00ba8630::FUN_00ba8630() : unk58(1)
+BSShaderPPLightingProperty::BSShaderPPLightingProperty() : unk58(1)
 {
     unk1C = 0xb;
 }
@@ -76,7 +78,7 @@ int* __cdecl SpeedTreeBillboardShaderProperty_GetRTTI()
 void __stdcall BSShaderPPLightingProperty_IsEqual(void* pkObject);
 
 // @fnv 0x00ba8670
-// src: COMMUNITY 0x00ba8670
+// src: XBOX_RETAIL_PDB 0x00ba8670
 // pdb: SpeedTreeBillboardShaderProperty::IsEqual | SpeedTreeBillboardShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 bool __stdcall SpeedTreeBillboardShaderProperty_IsEqual(void* pkObject)
@@ -145,9 +147,9 @@ struct BA86C0Owner
     int SpeedTreeBillboardShaderProperty_ClarifyShader(A5A040Cls* apGeometry, int abForceShader, int abAllow30Shaders);
 };
 
-// Calls FUN_00a5a040 when pArg+0x9c is null and clears unk58 when *unkAC is zero, then returns 0.
+// Calls UpdateProperties when pArg+0x9c is null and clears unk58 when *unkAC is zero, then returns 0.
 // @fnv 0x00ba86c0
-// src: XBOX_PDB 0x00ba86c0
+// src: XBOX_RETAIL_PDB 0x00ba86c0
 // pdb: SpeedTreeBillboardShaderProperty::ClarifyShader | SpeedTreeBillboardShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: apGeometry, abForceShader, abAllow30Shaders
 // pdb locals: ppropstate
@@ -160,7 +162,7 @@ int BA86C0Owner::SpeedTreeBillboardShaderProperty_ClarifyShader(A5A040Cls* apGeo
     return 0;
 }
 
-extern int DAT_010b8330;
+extern int _NiTFixedStringMap_V_NiPointer_VNiGPUProgramDesc_NiGPUProgramCache_vtable;
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 void __cdecl operator delete(void*, unsigned int);
 
@@ -172,6 +174,7 @@ struct SpawnedBase
 
 struct SpawnedObject : SpawnedBase
 {
+    static void operator delete(void* memory, unsigned int size);
     int unk04;
     int unk08;
     int unk0C;
@@ -253,7 +256,7 @@ struct SpawnerHost
     int* SpeedTreeBillboardShaderProperty_CreateClone(int kCloning);
 };
 
-// Allocates a SpawnedObject, passes it with a1 to FUN_00b665d0, and returns the object as an int pointer.
+// Allocates a SpawnedObject, passes it with a1 to Lighting30ShaderProperty_CopyMembers, and returns the object as an int pointer.
 // @fnv 0x00ba86f0
 // src: XBOX_RETAIL_PDB 0x00ba86f0
 // pdb: SpeedTreeBillboardShaderProperty::CreateClone | SpeedTreeBillboardShaderProperty.obj | retail, object-file gap fill, high
@@ -278,12 +281,12 @@ struct ObjHdr
     unsigned short unkA;
     unsigned short unkC;
     unsigned short unkE;
-    void FUN_0096ad30(int v);
-    void FUN_0096ae90(unsigned int count, void** out);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(int v);
+    void SetAt_0096ae90(unsigned int count, void** out);
 };
 
 // @fnv 0x00ba8780
-// src: COMMUNITY 0x00ba8780
+// src: XBOX_RETAIL_PDB 0x00ba8780
 // pdb: SpeedTreeBillboardShaderProperty::GetViewerStrings | SpeedTreeBillboardShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: apStrings
 void __stdcall SpeedTreeBillboardShaderProperty_GetViewerStrings(ObjHdr* apStrings)
@@ -294,23 +297,23 @@ void __stdcall SpeedTreeBillboardShaderProperty_GetViewerStrings(ObjHdr* apStrin
     unsigned int count = pObj->unkA;
     if (count >= pObj->unk8)
     {
-        pObj->FUN_0096ad30((int)(pObj->unkE + count));
+        pObj->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize((int)(pObj->unkE + count));
     }
-    pObj->FUN_0096ae90(count, &pValue);
+    pObj->SetAt_0096ae90(count, &pValue);
 }
 
-struct S_00b68ed0_Stream;
-struct S_00b68ed0_Obj
+struct ReadFromStream_Stream;
+struct ReadFromStream_Class
 {
-    void ReadFromStream(S_00b68ed0_Stream*);
+    void ReadFromStream(ReadFromStream_Stream*);
 };
-struct FUN_00ba8660_S
+struct _BSShaderPPLightingProperty_SaveBinary_Class
 {
-    void _BSShaderPPLightingProperty_SaveBinary(S_00b68ed0_Stream*);
+    void _BSShaderPPLightingProperty_SaveBinary(ReadFromStream_Stream*);
 };
 // @fnv 0x00ba8660
 // src: COMMUNITY 0x00ba8660
-void FUN_00ba8660_S::_BSShaderPPLightingProperty_SaveBinary(S_00b68ed0_Stream* p)
+void _BSShaderPPLightingProperty_SaveBinary_Class::_BSShaderPPLightingProperty_SaveBinary(ReadFromStream_Stream* p)
 {
-    ((S_00b68ed0_Obj*)this)->ReadFromStream(p);
+    ((ReadFromStream_Class*)this)->ReadFromStream(p);
 }

@@ -12,11 +12,11 @@ struct PoolNode_b1698
     unsigned int m_04;
 };
 
-extern "C" int DAT_011c5f80;
-extern "C" PoolNode_b1698* DAT_011c5f58;
-extern "C" int DAT_011c5f84;
+extern "C" int ms_kPoolState;
+extern "C" PoolNode_b1698* ms_pFreeList_011c5f58;
+extern "C" int g_uiAlphaNodePoolUseCount;
 
-struct FUN_00b63e90_cls
+struct ResetPassList_Class
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -30,30 +30,30 @@ struct FUN_00b63e90_cls
 // pdb: BSTPersistentList<NiTPointerAllocator<unsigned int>,BSShaderProperty::RenderPass *>::CleanUnusedNodes | BSBatchRenderer.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to BSTPersistentList<NiTPointerAllocator<unsigned int>,BSShaderProperty::RenderPass *>::RemoveAll
 // pdb locals: pitem, ptemp
-void FUN_00b63e90_cls::ReleasePoolNodes()
+void ResetPassList_Class::ReleasePoolNodes()
 {
     PoolNode_b1698* cur = m_0c;
     if (cur != 0)
     {
-        ((PoolLock_b1698*)&DAT_011c5f80)->Lock(0);
+        ((PoolLock_b1698*)&ms_kPoolState)->Lock(0);
         do
         {
             PoolNode_b1698* node = cur;
             cur = cur->m_00;
-            ((PoolLock_b1698*)&DAT_011c5f80)->Lock(0);
+            ((PoolLock_b1698*)&ms_kPoolState)->Lock(0);
             node->m_04 = 0;
-            node->m_00 = DAT_011c5f58;
-            DAT_011c5f84 -= 1;
-            DAT_011c5f58 = node;
-            if (DAT_011c5f84 == 0)
+            node->m_00 = ms_pFreeList_011c5f58;
+            g_uiAlphaNodePoolUseCount -= 1;
+            ms_pFreeList_011c5f58 = node;
+            if (g_uiAlphaNodePoolUseCount == 0)
             {
-                DAT_011c5f80 = 0;
+                ms_kPoolState = 0;
             }
         } while (cur != 0);
-        DAT_011c5f84 -= 1;
-        if (DAT_011c5f84 == 0)
+        g_uiAlphaNodePoolUseCount -= 1;
+        if (g_uiAlphaNodePoolUseCount == 0)
         {
-            DAT_011c5f80 = 0;
+            ms_kPoolState = 0;
         }
     }
     unsigned int* p = m_08;
@@ -64,12 +64,12 @@ void FUN_00b63e90_cls::ReleasePoolNodes()
     }
 }
 
-struct FUN_00b63f10_Kind
+struct DispatchHandler_Kind
 {
     int m_type;
 };
 
-struct FUN_00b63f10_Target
+struct DispatchHandler_Target
 {
     virtual void vf00();
     virtual void vf04();
@@ -92,7 +92,7 @@ struct FUN_00b63f10_Target
 };
 
 // sub-struct living at +0x9c, size 0x28 so that +0xa8, +0xbc and +0xc0 are inside it
-struct FUN_00b63f10_Sub9C
+struct DispatchHandler_Sub9C
 {
     int m_00;
     int m_04;
@@ -102,11 +102,11 @@ struct FUN_00b63f10_Sub9C
     int m_14;
     int m_18;
     int m_1c;
-    FUN_00b63f10_Target* m_20;
+    DispatchHandler_Target* m_20;
     int m_24;
 };
 
-struct FUN_00b63f10_Arg
+struct DispatchHandler_Arg
 {
     int unk000;
     int unk004;
@@ -147,16 +147,16 @@ struct FUN_00b63f10_Arg
     int unk090;
     int unk094;
     int unk098;
-    FUN_00b63f10_Sub9C m_9c;
+    DispatchHandler_Sub9C m_9c;
 };
 
-typedef bool(__cdecl* FUN_00b63f10_Handler)(void* apThis, FUN_00b63f10_Arg* apArg, FUN_00b63f10_Sub9C* ap9c, int a8,
+typedef bool(__cdecl* DispatchHandler_Handler)(void* apThis, DispatchHandler_Arg* apArg, DispatchHandler_Sub9C* ap9c, int a8,
                                             int c0);
 
-extern FUN_00b63f10_Kind g_011f49d8;
-extern FUN_00b63f10_Handler g_011f9f80[];
+extern DispatchHandler_Kind ms_kRTTI_011f49d8;
+extern DispatchHandler_Handler g_apfnRenderModeCommandTable[];
 
-struct FUN_00b63f10_CH
+struct DispatchHandler_CH
 {
     int unk000;
     int unk004;
@@ -262,25 +262,25 @@ struct FUN_00b63f10_CH
     int unk194;
     int unk198;
     int m_19c;
-    bool DispatchHandler(FUN_00b63f10_Arg* apArg);
+    bool DispatchHandler(DispatchHandler_Arg* apArg);
 };
 
-// Checks the target object's kind and m_3c, then dispatches to the handler at g_011f9f80[m_19c] (or index 0) using the sub-object's m_24 and m_0c.
+// Checks the target object's kind and m_3c, then dispatches to the handler at g_apfnRenderModeCommandTable[m_19c] (or index 0) using the sub-object's m_24 and m_0c.
 // @fnv 0x00b63f10
-bool FUN_00b63f10_CH::DispatchHandler(FUN_00b63f10_Arg* apArg)
+bool DispatchHandler_CH::DispatchHandler(DispatchHandler_Arg* apArg)
 {
-    FUN_00b63f10_Target* p = apArg->m_9c.m_20;
-    if (p == 0 || p->GetKind() != &g_011f49d8 || p->m_3c != 0)
+    DispatchHandler_Target* p = apArg->m_9c.m_20;
+    if (p == 0 || p->GetKind() != &ms_kRTTI_011f49d8 || p->m_3c != 0)
     {
-        FUN_00b63f10_Sub9C* p9c = &apArg->m_9c;
+        DispatchHandler_Sub9C* p9c = &apArg->m_9c;
         int c0 = p9c->m_24;
         int a8 = p9c->m_0c;
         if (c0 == 0 || a8 == 0)
             return true;
-        FUN_00b63f10_Handler fn = g_011f9f80[m_19c];
+        DispatchHandler_Handler fn = g_apfnRenderModeCommandTable[m_19c];
         if (fn != 0)
             return fn(this, apArg, p9c, a8, c0);
-        return g_011f9f80[0](this, apArg, p9c, a8, c0);
+        return g_apfnRenderModeCommandTable[0](this, apArg, p9c, a8, c0);
     }
     return true;
 }

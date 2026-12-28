@@ -17,167 +17,170 @@
 // src/fallout_shared/havok/testraplistener.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/testraplistener.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_0062d2f0_shell
+struct GetOffset160_Class
 {
     void* GetOffset160();
 };
 
 // @fnv 0x0062d2f0
-void* FUN_0062d2f0_shell::GetOffset160()
+void* GetOffset160_Class::GetOffset160()
 {
     return reinterpret_cast<char*>(this) + 0x160;
 }
 
-int __fastcall _ref_0084e3a0(void* self);
+int __fastcall GetFormID_0084e3a0(void* self);
 
-extern int DAT_0104e328;
+extern int hkpCdBodyPairCollector_vtable;
 
 
 // @fnv 0x0062d420
-// src: GUESS 0x0062d420 (confidence: low)
-void hkpCdBodyPairCollector::SetVirtualTable_0062d420()
+// src: GUESS 0x0062d420 (confidence: medium)
+void hkpCdBodyPairCollector::ConstructCdBodyPairCollector()
 {
-    *(int*)this = (int)&DAT_0104e328;
+    *(int*)this = (int)&hkpCdBodyPairCollector_vtable;
 }
 
 void* __cdecl _Deallocate(void*);
 
-void bhkTrapListener::FUN_0062d760()
+void bhkTrapListener::DestroyTrapListener()
 {}
 
-// Calls FUN_0062d760, then deallocates this when flags has bit 0 set, and returns this.
+// Calls DestroyTrapListener, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0062d6c0
 // pdb: bhkTrapListener::`scalar deleting destructor' | TESTrapListener.obj | retail, vtable slot, high
 void* bhkTrapListener::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_0062d760();
+    DestroyTrapListener();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-extern int DAT_0104e3d0;
+extern int hkpPhantomListener_vtable;
 
-struct FUN_0062d740_shell
+struct ResetPhantomListenerVtable_Class
 {
     int m_field;
-    void UpdateFields_0062d740();
+    void ResetPhantomListenerVtable();
 };
 
 // @fnv 0x0062d740
-// src: GUESS 0x0062d740 (confidence: low)
-void FUN_0062d740_shell::UpdateFields_0062d740()
+// src: GUESS 0x0062d740 (confidence: medium)
+void ResetPhantomListenerVtable_Class::ResetPhantomListenerVtable()
 {
-    m_field = (int)&DAT_0104e3d0;
+    m_field = (int)&hkpPhantomListener_vtable;
 }
 
-struct FUN_0062dee0_shell
+struct ContainsEntryWithFormID_Class
 {
     CombatWorldStateListNode* m_kNode;
-    bool ProcessEntries_0062dee0(int arg);
+    bool ContainsEntryWithFormID(int arg);
 };
 
-// Walks the linked list at this+0x20 and returns true if any node's _ref_0084e3a0() equals arg.
+// Walks the linked list at this+0x20 and returns true if any node's GetFormID_0084e3a0() equals arg.
 // @fnv 0x0062dee0
-// src: GUESS 0x0062dee0 (confidence: low)
+// src: GUESS 0x0062dee0 (confidence: medium)
 // pdb: BSList<TriggerEntry::TriggerEvent *>::`scalar deleting destructor' | TESTrapListener.obj | retail, object-file run extension, low
 // pdb note: debug build links it to TESTrapListener::IsCurrentTrigger
 // pdb params: this
-bool __thiscall FUN_0062dee0_shell::ProcessEntries_0062dee0(int arg)
+bool __thiscall ContainsEntryWithFormID_Class::ContainsEntryWithFormID(int arg)
 {
     CombatWorldStateListNode* p = *(CombatWorldStateListNode**)((char*)this + 0x20);
     while (p)
     {
-        if (_ref_0084e3a0(p) == arg)
+        if (GetFormID_0084e3a0(p) == arg)
             return true;
         p = p->GetNext();
     }
     return false;
 }
 
-extern int DAT_0104e3f4;
+extern int BSListBase_PAUTriggerEvent_TriggerEntry_vtable;
 
-struct FUN_0062e040_shell
+struct ConstructTriggerEntryList_Class
 {
-    void SetVirtualTable_0062e040();
+    void ConstructTriggerEntryList();
 };
 
 // @fnv 0x0062e040
-// src: GUESS 0x0062e040 (confidence: low)
-void FUN_0062e040_shell::SetVirtualTable_0062e040()
+// src: GUESS 0x0062e040 (confidence: medium)
+void ConstructTriggerEntryList_Class::ConstructTriggerEntryList()
 {
-    *(int*)this = (int)&DAT_0104e3f4;
+    *(int*)this = (int)&BSListBase_PAUTriggerEvent_TriggerEntry_vtable;
 }
 
-struct FUN_0062c700_shell
+struct BSList_TriggerEntry_TriggerEvent
 {
-    void ForwardCall_0062c700();
+    void BSList_TriggerEntry_TriggerEvent_Destruct();
 };
 
-struct FUN_0062dfe0_shell
+struct BSPointerListBase_TriggerEntry_TriggerEvent_View
 {
-    void FUN_0062dfe0();
+    void BSPointerListBase_TriggerEntry_TriggerEvent();
 };
 
 // @fnv 0x0062c700
-// src: GUESS 0x0062c700 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x0062c700
 // pdb: BSList<TriggerEntry::TriggerEvent *>::~BSList<TriggerEntry::TriggerEvent *> | TESTrapListener.obj | debug, call graph, medium
-void FUN_0062c700_shell::ForwardCall_0062c700()
+void BSList_TriggerEntry_TriggerEvent::BSList_TriggerEntry_TriggerEvent_Destruct()
 {
-    ((FUN_0062dfe0_shell*)this)->FUN_0062dfe0();
+    ((BSPointerListBase_TriggerEntry_TriggerEvent_View*)this)->BSPointerListBase_TriggerEntry_TriggerEvent();
 }
 
-struct FUN_0062d710_shell : FUN_0062d740_shell
+struct hkpPhantomListener_View : ResetPhantomListenerVtable_Class
 {
-    void* FUN_0062d710(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_0062d740, deallocates this when flags has bit 0 set, and returns this.
+// Calls ResetPhantomListenerVtable, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0062d710
+// src: EXE 0x0062d710
 // pdb: hkpPhantomListener::`scalar deleting destructor' | TESTrapListener.obj | retail, vtable slot, high
-void* FUN_0062d710_shell::FUN_0062d710(unsigned int flags)
+void* hkpPhantomListener_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->UpdateFields_0062d740();
+    this->ResetPhantomListenerVtable();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-// Calls FUN_0062d8a0, frees this when flags has bit 0 set, and returns this.
+// Calls TESTrapListener_View, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x0062d870
+// src: EXE 0x0062d870
 // pdb: TESTrapListener::`scalar deleting destructor' | TESTrapListener.obj | retail, vtable slot, high
-void* TESTrapListener::FUN_0062d870(unsigned int flags)
+void* TESTrapListener::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0062d8a0();
+    TESTrapListener_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_0062e200_shell
+struct ScalarDeletingDestructor_Class
 {
-    void* FUN_0062e200(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
 
 // @fnv 0x0062e200
+// src: EXE 0x0062e200
 // pdb: BSListBase<TriggerEntry::TriggerEvent *>::`scalar deleting destructor' | TESTrapListener.obj | retail, vtable slot, high
-void* FUN_0062e200_shell::FUN_0062e200(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((FUN_0062e040_shell*)this)->SetVirtualTable_0062e040();
+    ((ConstructTriggerEntryList_Class*)this)->ConstructTriggerEntryList();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_0062e230_shell
+struct hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_Class
 {
     void* hkArrayBase_hkpWorldRayCastOutput_hkArrayBase_hkpWorldRayCastOutput(unsigned int a, unsigned int b, unsigned int c);
     void* hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator(unsigned int a, unsigned int b, unsigned int c);
 };
-// Calls FUN_004a4960 with the three arguments and returns this.
+// Calls hkArrayBase_hkpWorldRayCastOutput_hkArrayBase_hkpWorldRayCastOutput with the three arguments and returns this.
 // @fnv 0x0062e230
 // src: XBOX_PDB 0x0062e230
-void* __thiscall FUN_0062e230_shell::hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator(unsigned int a, unsigned int b, unsigned int c)
+void* __thiscall hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_Class::hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator(unsigned int a, unsigned int b, unsigned int c)
 {
     hkArrayBase_hkpWorldRayCastOutput_hkArrayBase_hkpWorldRayCastOutput(a, b, c);
     return this;
@@ -189,7 +192,7 @@ struct TrapEventList
     TrapEventList* bhkTTNode_RemoveFromList(TrapEventList* target);
 };
 // @fnv 0x006207a0
-// src: COMMUNITY 0x006207a0
+// src: XBOX_DEBUG_PDB 0x006207a0
 // pdb: bhkTTNode<TESObjectREFR>::RemoveFromList | BGSZoneTargetListener.obj | debug, call graph, medium
 // pdb params: apHead
 // pdb locals: pprev, pnext
@@ -214,48 +217,51 @@ TrapEventList* TrapEventList::bhkTTNode_RemoveFromList(TrapEventList* pHead)
     return pHead;
 }
 
-struct FUN_0062c720_shell : FUN_0062c700_shell
+struct BSListBase_TriggerEntry_TriggerEvent : BSList_TriggerEntry_TriggerEvent
 {
-    void* FUN_0062c720(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x0062c720
+// src: EXE 0x0062c720
 // pdb: BSList<TriggerEntry::TriggerEvent *>::`scalar deleting destructor' | TESTrapListener.obj | debug, vtable slot, medium
-void* FUN_0062c720_shell::FUN_0062c720(unsigned int flags)
+void* BSListBase_TriggerEntry_TriggerEvent::ScalarDeletingDestructor(unsigned int flags)
 {
-    ForwardCall_0062c700();
+    BSList_TriggerEntry_TriggerEvent_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-extern int DAT_0104e308;
-struct FUN_0062dfa0_shell
+extern int _BSPointerListBase_PAUTriggerEvent_TriggerEntry_vtable;
+struct BSListBase_TriggerEntry_TriggerEvent_BSListBase_TriggerEntry_TriggerEvent_Class
 {
     void BSListBase_TriggerEntry_TriggerEvent_BSListBase_TriggerEntry_TriggerEvent();
 };
-struct FUN_0062c750_shell : FUN_0062dfa0_shell
+struct ConstructTriggerEventListBase_Class : BSListBase_TriggerEntry_TriggerEvent_BSListBase_TriggerEntry_TriggerEvent_Class
 {
     void* vtbl;
-    FUN_0062c750_shell();
+    ConstructTriggerEventListBase_Class();
 };
 // @fnv 0x0062c750
+// src: GUESS 0x0062c750 (confidence: medium)
 // pdb: BSPointerListBase<TriggerEntry::TriggerEvent *>::BSPointerListBase<TriggerEntry::TriggerEvent *> | TESTrapListener.obj | debug, object-file run extension, low
-FUN_0062c750_shell::FUN_0062c750_shell()
+ConstructTriggerEventListBase_Class::ConstructTriggerEventListBase_Class()
 {
     BSListBase_TriggerEntry_TriggerEvent_BSListBase_TriggerEntry_TriggerEvent();
-    vtbl = (void*)&DAT_0104e308;
+    vtbl = (void*)&_BSPointerListBase_PAUTriggerEvent_TriggerEntry_vtable;
 }
 
-struct FUN_0062c770_shell : FUN_0062dfe0_shell
+struct BSListBase_TriggerEntry_TriggerEvent_View : BSPointerListBase_TriggerEntry_TriggerEvent_View
 {
-    void* FUN_0062c770(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_0062dfe0, then deallocates this when flags has bit 0 set, and returns this.
+// Calls BSPointerListBase_TriggerEntry_TriggerEvent, then deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x0062c770
+// src: EXE 0x0062c770
 // pdb: BSPointerListBase<TriggerEntry::TriggerEvent *>::`scalar deleting destructor' | TESTrapListener.obj | debug, vtable slot, medium
-void* FUN_0062c770_shell::FUN_0062c770(unsigned int flags)
+void* BSListBase_TriggerEntry_TriggerEvent_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0062dfe0();
+    BSPointerListBase_TriggerEntry_TriggerEvent();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -263,7 +269,7 @@ void* FUN_0062c770_shell::FUN_0062c770(unsigned int flags)
 
 // The 16-byte container cleared by 0x0062c980 and emptied by 0x0062e0a0: a polymorphic pointer list (vftable 0,
 // head 4, tail 8, count 0xc; vftable slot 2 frees a node), not a map.
-struct FUN_0062e0a0_List
+struct BSPointerListBase_TriggerEntry_TriggerEvent_List
 {
     void** vtbl;
     void* head;
@@ -278,11 +284,12 @@ struct Target062c980
     int field0;
     int field4;
     int field8;
-    FUN_0062e0a0_List map;
+    BSPointerListBase_TriggerEntry_TriggerEvent_List map;
     void ClearMap();
 };
 // Resets field4 to 0, then repeatedly takes an item from map and deallocates it until the map is empty.
 // @fnv 0x0062c980
+// src: XBOX_DEBUG_PDB 0x0062c980
 // pdb: TriggerEntry::RefList::Reset | TESTrapListener.obj | debug, object-file gap fill, medium
 // pdb locals: ptemp
 void Target062c980::ClearMap()
@@ -298,30 +305,30 @@ void Target062c980::ClearMap()
     }
 }
 
-namespace fnv_0062cb60 {
-struct FUN_0062cb60_shell
+namespace fnv_GetNewEvent {
+struct GetNewEvent_Class
 {
     int m_kPointA;
     int m_kPointB;
     int m_iThirdValue;
-    FUN_0062e0a0_List m_map;
+    BSPointerListBase_TriggerEntry_TriggerEvent_List m_map;
     void* TriggerEntry_RefList_GetNewEvent();
 };
 // Returns null if m_map is empty, otherwise returns the result of m_map.RemoveFirstNode().
 // @fnv 0x0062cb60
-// src: COMMUNITY 0x0062cb60
+// src: XBOX_DEBUG_PDB 0x0062cb60
 // pdb: TriggerEntry::RefList::GetNewEvent | TESTrapListener.obj | debug, upstream name already matches, high
-void* FUN_0062cb60_shell::TriggerEntry_RefList_GetNewEvent()
+void* GetNewEvent_Class::TriggerEntry_RefList_GetNewEvent()
 {
     if (m_map.IsEmpty())
         return 0;
     return m_map.RemoveFirstNode();
 }
-}  // namespace fnv_0062cb60
+}  // namespace fnv_GetNewEvent
 
 struct InnerMember
 {
-    void _ref_006815c0();
+    void GetItem_ref_006815c0();
 };
 struct MyCollector
 {
@@ -330,43 +337,45 @@ struct MyCollector
     void hkpCdBodyPairCollector_reset();
     void* hkpCdBodyPairCollector_hkpCdBodyPairCollector();
 };
-// Sets the vtable pointer, calls m_04._ref_006815c0(), then FUN_0062d330(), and returns this.
+// Sets the vtable pointer, calls m_04.GetItem_ref_006815c0(), then reset(), and returns this.
 // @fnv 0x0062d3c0
-// src: XBOX_PDB 0x0062d3c0
+// src: XBOX_DEBUG_PDB 0x0062d3c0
 // pdb: hkpCdBodyPairCollector::hkpCdBodyPairCollector | TESTrapListener.obj | debug, upstream name already matches, high
 void* MyCollector::hkpCdBodyPairCollector_hkpCdBodyPairCollector()
 {
-    __vftable = (void*)&DAT_0104e328;
-    m_04._ref_006815c0();
+    __vftable = (void*)&hkpCdBodyPairCollector_vtable;
+    m_04.GetItem_ref_006815c0();
     hkpCdBodyPairCollector_reset();
     return this;
 }
 
-void __cdecl Cameracaster_UpdateState_006210d0(void*);
-struct FUN_0062d3f0_Standin : hkpCdBodyPairCollector
+void __cdecl DeleteCdPointCollector(void*);
+struct hkpCdBodyPairCollector_View : hkpCdBodyPairCollector
 {
-    void* FUN_0062d3f0(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_0062d420, then if bit 0 of flags is set calls FUN_006210d0 on this, and returns this.
+// Calls ConstructCdBodyPairCollector, then if bit 0 of flags is set calls DeleteCdPointCollector on this, and returns this.
 // @fnv 0x0062d3f0
+// src: EXE 0x0062d3f0
 // pdb: hkpCdBodyPairCollector::`scalar deleting destructor' | TESTrapListener.obj | debug, vtable slot, medium
-void* FUN_0062d3f0_Standin::FUN_0062d3f0(unsigned int flags)
+void* hkpCdBodyPairCollector_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVirtualTable_0062d420();
+    ConstructCdBodyPairCollector();
     if (flags & 1)
-        Cameracaster_UpdateState_006210d0(this);
+        DeleteCdPointCollector(this);
     return this;
 }
 
-void __cdecl BSAudio_UpdateState_0062d470(void*);
-// Calls FUN_0062d4b0 on this, then FUN_0062d470(this) if bit 0 of flags is set, and returns this.
+void __cdecl DeleteAllCdBodyPairCollector(void*);
+// Calls hkpAllCdBodyPairCollector_Destruct on this, then DeleteAllCdBodyPairCollector(this) if bit 0 of flags is set, and returns this.
 // @fnv 0x0062d440
+// src: EXE 0x0062d440
 // pdb: hkpAllCdBodyPairCollector::`scalar deleting destructor' | TESTrapListener.obj | retail, vtable slot, high
-void* hkpAllCdBodyPairCollector::FUN_0062d440(unsigned int flags)
+void* hkpAllCdBodyPairCollector::hkpCdBodyPairCollector_ScalarDeletingDestructor(unsigned int flags)
 {
     this->hkpAllCdBodyPairCollector::~hkpAllCdBodyPairCollector();
     if (flags & 1)
-        BSAudio_UpdateState_0062d470(this);
+        DeleteAllCdBodyPairCollector(this);
     return this;
 }
 
@@ -383,13 +392,13 @@ struct TrapHolder
 };
 // Returns true if the trigger id from p matches any entry's a field in arr, otherwise false.
 // @fnv 0x0062d570
-// src: GUESS 0x0062d570 (confidence: high)
+// src: XBOX_DEBUG_PDB 0x0062d570
 // pdb: TriggerEntry::RefList::IsInList | TESTrapListener.obj | debug, object-file gap fill, medium
 // pdb params: apRef
 // pdb locals: nID, irefIdx
 bool TrapHolder::ContainsTriggerID(CombatWorldStateListNode* p)
 {
-    int ptriggers = _ref_0084e3a0(p);
+    int ptriggers = GetFormID_0084e3a0(p);
     {
         int i;
         for (i = 0; i < cnt; ++i)
@@ -401,81 +410,81 @@ bool TrapHolder::ContainsTriggerID(CombatWorldStateListNode* p)
     return false;
 }
 
-struct FUN_0062d6f0_shell
+struct hkpPhantomListener_hkpPhantomListener_Class
 {
     void* hkpPhantomListener_hkpPhantomListener();
 };
 
 // @fnv 0x0062d6f0
 // src: EXE 0x0062d6f0
-void* FUN_0062d6f0_shell::hkpPhantomListener_hkpPhantomListener()
+void* hkpPhantomListener_hkpPhantomListener_Class::hkpPhantomListener_hkpPhantomListener()
 {
-    *reinterpret_cast<void**>(this) = &DAT_0104e3d0;
+    *reinterpret_cast<void**>(this) = &hkpPhantomListener_vtable;
     return this;
 }
 
-struct FUN_0062d550_shell
+struct TriggerEntry_View
 {
     bool ForwardToMember(int);
 };
-struct FUN_0062df60_shell
+struct GetZoneEntry_Class
 {
-    FUN_0062d550_shell* BhkTTNode_TESObjectREFR_GetEntry_Thunk(int);
+    TriggerEntry_View* BhkTTNode_TESObjectREFR_GetEntry_Thunk(int);
 };
-struct FUN_0062df20_shell
+struct IsRefInTrigger_Class
 {
     char _pad[32];
-    FUN_0062df60_shell* m_32;
+    GetZoneEntry_Class* m_32;
     bool TESTrapListener_IsRefInTrigger(int apRef, int apTrigger);
 };
 // Looks up the entry for a2 via m_32 and returns whether it satisfies the check for a1, or false if not found.
 // @fnv 0x0062df20
-// src: COMMUNITY 0x0062df20
+// src: XBOX_DEBUG_PDB 0x0062df20
 // pdb: TESTrapListener::IsRefInTrigger | TESTrapListener.obj | debug, upstream name already matches, high
 // pdb params: apRef, apTrigger
 // pdb locals: pentry
-bool FUN_0062df20_shell::TESTrapListener_IsRefInTrigger(int apRef, int apTrigger)
+bool IsRefInTrigger_Class::TESTrapListener_IsRefInTrigger(int apRef, int apTrigger)
 {
-    FUN_0062d550_shell* t = m_32->BhkTTNode_TESObjectREFR_GetEntry_Thunk(apTrigger);
+    TriggerEntry_View* t = m_32->BhkTTNode_TESObjectREFR_GetEntry_Thunk(apTrigger);
     if (!t)
         return false;
     return t->ForwardToMember(apRef);
 }
 
-namespace fnv_0062df60 {
-struct FUN_0057c400_shell
+namespace fnv_GetZoneEntry {
+struct bhkTTNode_TESObjectREFR
 {
     void __thiscall bhkTTNode_TESObjectREFR_GetEntry(unsigned int);
 };
-struct FUN_0062df60_shell
+struct GetZoneEntry_Class
 {
     void __thiscall BhkTTNode_TESObjectREFR_GetEntry_Thunk(unsigned int a);
 };
 // @fnv 0x0062df60
-// src: GUESS 0x0062df60 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x0062df60
 // pdb: TriggerEntry::GetZoneEntry | TESTrapListener.obj | debug, call graph, medium
 // pdb params: apRef
-void __thiscall FUN_0062df60_shell::BhkTTNode_TESObjectREFR_GetEntry_Thunk(unsigned int a)
+void __thiscall GetZoneEntry_Class::BhkTTNode_TESObjectREFR_GetEntry_Thunk(unsigned int a)
 {
-    ((FUN_0057c400_shell*)this)->bhkTTNode_TESObjectREFR_GetEntry(a);
+    ((bhkTTNode_TESObjectREFR*)this)->bhkTTNode_TESObjectREFR_GetEntry(a);
 }
-}  // namespace fnv_0062df60
+}  // namespace fnv_GetZoneEntry
 
-struct FUN_0062df80_shell
+struct DestroyEmbeddedDateMember_Class
 {
-    void ForwardCall_0062df80();
+    void DestroyEmbeddedDateMember();
 };
 
-struct FUN_0062e170_shell
+struct DestroyDateRecord_Class_0062e170
 {
-    void FUN_0062e170();
+    void DestroyDateRecord_Class();
 };
 
 // @fnv 0x0062df80
 // src: GUESS 0x0062df80 (confidence: low)
-void FUN_0062df80_shell::ForwardCall_0062df80()
+void DestroyEmbeddedDateMember_Class::DestroyEmbeddedDateMember()
 {
-    reinterpret_cast<FUN_0062e170_shell*>(this)->FUN_0062e170();
+    reinterpret_cast<DestroyDateRecord_Class_0062e170*>(this)->DestroyDateRecord_Class();
 }
 
 struct Data62
@@ -491,7 +500,7 @@ struct C62
     void BSListBase_TriggerEntry_TriggerEvent_AddNodeTail(Data62* p);
     void SetC(int* p);
 };
-// Gets a Data62 via f1(), stores the int pointed to by p into its c field, then passes it to FUN_0062e2f0.
+// Gets a Data62 via f1(), stores the int pointed to by p into its c field, then passes it to BSListBase_TriggerEntry_TriggerEvent_AddNodeTail.
 // @fnv 0x0062e060
 // pdb: BSPointerListBase<TriggerEntry::TriggerEvent *>::AddTail | TESTrapListener.obj | debug, object-file run extension, low
 // pdb params: element
@@ -505,21 +514,21 @@ void C62::SetC(int* piValue)
 
 struct CalleeObj
 {
-    void UpdateState_00622570(bool);
+    void SetFlag(bool);
 };
-struct FUN_0062e120_shell
+struct hkArrayBase_hkpEntity_isEmpty_Class
 {
     int _pad;
     int _flag;
     void* hkArrayBase_hkpEntity_isEmpty(void*);
 };
-// Calls FUN_00622570 on the passed object with true when _flag is zero, then returns the object.
+// Calls SetFlag_Class on the passed object with true when _flag is zero, then returns the object.
 // @fnv 0x0062e120
 // src: COMMUNITY 0x0062e120
 // pdb: BSPointerListBase<TriggerEntry::TriggerEvent *>::NewItem | TESTrapListener.obj | debug, object-file run extension, low
-void* FUN_0062e120_shell::hkArrayBase_hkpEntity_isEmpty(void* pObject)
+void* hkArrayBase_hkpEntity_isEmpty_Class::hkArrayBase_hkpEntity_isEmpty(void* pObject)
 {
-    ((CalleeObj*)pObject)->UpdateState_00622570(_flag == 0);
+    ((CalleeObj*)pObject)->SetFlag(_flag == 0);
     return pObject;
 }
 
@@ -528,43 +537,44 @@ struct Date
 {
     ~Date();
 };
-struct FUN_0062e170 : Date
+struct DestroyDateRecord_Class : Date
 {
     void InitHelper();
-    ~FUN_0062e170();
+    ~DestroyDateRecord_Class();
 };
 // Destructor that calls InitHelper before the base Date destructor runs.
 // @fnv 0x0062e170
-FUN_0062e170::~FUN_0062e170()
+// src: GUESS 0x0062e170 (confidence: low)
+DestroyDateRecord_Class::~DestroyDateRecord_Class()
 {
     InitHelper();
 }
 
-struct FUN_0062e1d0_shell : FUN_0062e230_shell
+struct hkInplaceArray_hkpRootCdBodyPair_16_hkContainerHeapAllocator : hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_Class
 {
     void* hkInplaceArray_hkpRootCdBodyPair_16_hkContainerHeapAllocator_hkInplaceArray_hkpRootCdBodyPair_16_hkContainerHeapAllocator(unsigned int a);
 };
-// Calls FUN_0062e230 on the object at offset 0xc with the given value and size 0x10, then returns this.
+// Calls hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator on the object at offset 0xc with the given value and size 0x10, then returns this.
 // @fnv 0x0062e1d0
-// src: XBOX_PDB 0x0062e1d0
+// src: XBOX_DEBUG_PDB 0x0062e1d0
 // pdb: hkInplaceArray<hkpRootCdBodyPair,16,hkContainerHeapAllocator>::hkInplaceArray<hkpRootCdBodyPair,16,hkContainerHeapAllocator> | TESTrapListener.obj | debug, call graph, medium
 // pdb params: size
-void* FUN_0062e1d0_shell::hkInplaceArray_hkpRootCdBodyPair_16_hkContainerHeapAllocator_hkInplaceArray_hkpRootCdBodyPair_16_hkContainerHeapAllocator(unsigned int auiValue)
+void* hkInplaceArray_hkpRootCdBodyPair_16_hkContainerHeapAllocator::hkInplaceArray_hkpRootCdBodyPair_16_hkContainerHeapAllocator_hkInplaceArray_hkpRootCdBodyPair_16_hkContainerHeapAllocator(unsigned int auiValue)
 {
     hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator_hkArray_hkpWorldRayCastOutput_hkContainerHeapAllocator((unsigned int)(this + 0xc), auiValue, 0x10);
     return this;
 }
 
-struct FUN_0062e290_Node
+struct ClearList_Node
 {
-    FUN_0062e290_Node* m_next;
+    ClearList_Node* m_next;
 };
-struct FUN_0062e290_shell
+struct ClearList_Class
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(FUN_0062e290_Node* p);
-    FUN_0062e290_Node* m_iWordAt04;
+    virtual void vf2(ClearList_Node* p);
+    ClearList_Node* m_iWordAt04;
     int m_8;
     int m_12;
     void ClearList();
@@ -572,12 +582,12 @@ struct FUN_0062e290_shell
 // @fnv 0x0062e290
 // pdb: BSListBase<TriggerEntry::TriggerEvent *>::RemoveAll | TESTrapListener.obj | debug, object-file run extension, low
 // pdb locals: pkCurr, pkDel
-void FUN_0062e290_shell::ClearList()
+void ClearList_Class::ClearList()
 {
-    FUN_0062e290_Node* pNode = m_iWordAt04;
+    ClearList_Node* pNode = m_iWordAt04;
     while (pNode)
     {
-        FUN_0062e290_Node* tmp = pNode;
+        ClearList_Node* tmp = pNode;
         pNode = pNode->m_next;
         vf2(tmp);
     }
@@ -586,7 +596,7 @@ void FUN_0062e290_shell::ClearList()
     m_8 = 0;
 }
 
-struct FUN_0062e2f0_shell
+struct BSListBase_TriggerEntry_TriggerEvent_AddNodeTail_Class
 {
     int m_auiShapeKeys;
     void* m_pFirstNode;
@@ -597,7 +607,7 @@ struct FUN_0062e2f0_shell
 
 // @fnv 0x0062e2f0
 // src: COMMUNITY 0x0062e2f0
-void FUN_0062e2f0_shell::BSListBase_TriggerEntry_TriggerEvent_AddNodeTail(void* block)
+void BSListBase_TriggerEntry_TriggerEvent_AddNodeTail_Class::BSListBase_TriggerEntry_TriggerEvent_AddNodeTail(void* block)
 {
     ((int*)block)[0] = 0;
     ((int*)block)[1] = (int)m_pTail;
@@ -618,7 +628,7 @@ struct H_6db70
 {
     void hkMemoryAllocator_bufFree_hkpRootCdBodyPair(void*, void*);
 };
-struct S_0062e350
+struct hkArrayBase_hkpRootCdBodyPair_clearAndDeallocate_Class
 {
     void* f0;
     int f4;
@@ -629,7 +639,7 @@ struct S_0062e350
 // src: XBOX_PDB 0x0062e350
 // pdb: hkArrayBase<hkpRootCdBodyPair>::_clearAndDeallocate | TESTrapListener.obj | debug, call graph, low
 // pdb params: alloc
-void S_0062e350::hkArrayBase_hkpRootCdBodyPair_clearAndDeallocate(void* a)
+void hkArrayBase_hkpRootCdBodyPair_clearAndDeallocate_Class::hkArrayBase_hkpRootCdBodyPair_clearAndDeallocate(void* a)
 {
     hkArrayBase_hkpRootCdBodyPair_clear(this);
     if (!(f8 & 0x80000000))
@@ -745,104 +755,107 @@ struct TrapTargetDispatch
     virtual void v98();
     virtual void target(ZoneEntry* a, TrapTargetEntry* b);
 };
-// Calls target on the object returned by _ref_0084e3a0(reinterpret_cast<char*>(this) + 0x10), passing apTrap and this.
+// Calls target on the object returned by GetFormID_0084e3a0(reinterpret_cast<char*>(this) + 0x10), passing apTrap and this.
 // @fnv 0x0062c600
-// src: XBOX_PDB 0x0062c600
+// src: XBOX_DEBUG_PDB 0x0062c600
 // pdb: TrapTargetEntry::Run | TESTrapListener.obj | debug, vtable slot, medium
 // pdb params: apTrap
-void TrapTargetEntry::Run_0062c600(ZoneEntry* apTrap)
+void TrapTargetEntry::TrapTargetEntry_Run(ZoneEntry* apTrap)
 {
-    ((TrapTargetDispatch*)_ref_0084e3a0(reinterpret_cast<char*>(this) + 0x10))->target(apTrap, this);
+    ((TrapTargetDispatch*)GetFormID_0084e3a0(reinterpret_cast<char*>(this) + 0x10))->target(apTrap, this);
 }
 
-struct FUN_0062c6e0_shell
+struct ConstructTriggerEventList_Class
 {
-    FUN_0062c6e0_shell();
+    ConstructTriggerEventList_Class();
 };
 
 struct Base
 {
-    void FUN_0062c750();
+    void ConstructTriggerEventListBase();
 };
 
-extern void* DAT_0104e2f8;
+extern void* BSList_PAUTriggerEvent_TriggerEntry_vtable;
 
 // @fnv 0x0062c6e0
+// src: GUESS 0x0062c6e0 (confidence: medium)
 // pdb: BSList<TriggerEntry::TriggerEvent *>::BSList<TriggerEntry::TriggerEvent *> | TESTrapListener.obj | debug, object-file run extension, low
-FUN_0062c6e0_shell::FUN_0062c6e0_shell()
+ConstructTriggerEventList_Class::ConstructTriggerEventList_Class()
 {
-    ((Base*)this)->FUN_0062c750();
-    *(void**)this = &DAT_0104e2f8;
+    ((Base*)this)->ConstructTriggerEventListBase();
+    *(void**)this = &BSList_PAUTriggerEvent_TriggerEntry_vtable;
 }
 
 // @fnv 0x0062d330
-// src: XBOX_PDB 0x0062d330
+// src: XBOX_DEBUG_PDB 0x0062d330
 // pdb: hkpCdBodyPairCollector::reset | TESTrapListener.obj | debug, upstream name already matches, high
 void MyCollector::hkpCdBodyPairCollector_reset()
 {
-    ((CalleeObj*)((char*)this + 4))->UpdateState_00622570(false);
+    ((CalleeObj*)((char*)this + 4))->SetFlag(false);
 }
 
-namespace fnv_0062d550 {
-struct FUN_0062d570
+namespace fnv_IsInTrigger {
+struct TriggerEntry_RefList
 {
     void ProcessIntegerValue(int param);
 };
 
-struct FUN_0062d550_shell
+struct TriggerEntry_View
 {
     char pad1[0x10];
-    FUN_0062d570 m_0x10;
+    TriggerEntry_RefList m_0x10;
     void ForwardToMember(int param);
 };
 
 // @fnv 0x0062d550
+// src: XBOX_DEBUG_PDB 0x0062d550
 // pdb: TriggerEntry::IsInTrigger | TESTrapListener.obj | debug, object-file gap fill, medium
 // pdb params: apRef
-void FUN_0062d550_shell::ForwardToMember(int aiValue)
+void TriggerEntry_View::ForwardToMember(int aiValue)
 {
     m_0x10.ProcessIntegerValue(aiValue);
 }
-}  // namespace fnv_0062d550
+}  // namespace fnv_IsInTrigger
 
-struct FUN_0062c7a0_shell
+struct TriggerEntry_RefList_View
 {
-    void FUN_0062c7a0();
+    void TriggerEntry_RefList_RefList();
 };
 
-struct FUN_0062d9e0_shell
+struct TriggerEntry_Class
 {
     char pad[0x10];
-    FUN_0062c7a0_shell* p;
+    TriggerEntry_RefList_View* p;
     void CallMemberAtOffset();
 };
 
 // @fnv 0x0062d9e0
+// src: XBOX_DEBUG_PDB 0x0062d9e0
 // pdb: TriggerEntry::~TriggerEntry | TESTrapListener.obj | debug, object-file gap fill, medium
-void FUN_0062d9e0_shell::CallMemberAtOffset()
+void TriggerEntry_Class::CallMemberAtOffset()
 {
-    ((FUN_0062c7a0_shell*)((char*)this + 0x10))->FUN_0062c7a0();
+    ((TriggerEntry_RefList_View*)((char*)this + 0x10))->TriggerEntry_RefList_RefList();
 }
 
-struct FUN_00620810_shell
+struct bhkTTNode_TESObjectREFR_View
 {
     void bhkTTNode_TESObjectREFR_GetEntry(int apCol);
 };
-struct FUN_0062db40_shell
+struct GetTriggerEntry_Class
 {
     void TriggerEntry_GetTriggerEntry(int apCol);
 };
 // @fnv 0x0062db40
-// src: COMMUNITY 0x0062db40
+// src: XBOX_DEBUG_PDB 0x0062db40
 // pdb: TriggerEntry::GetTriggerEntry | TESTrapListener.obj | debug, upstream name already matches, high
 // pdb params: apCol
-void FUN_0062db40_shell::TriggerEntry_GetTriggerEntry(int apCol)
+void GetTriggerEntry_Class::TriggerEntry_GetTriggerEntry(int apCol)
 {
-    ((FUN_00620810_shell*)this)->bhkTTNode_TESObjectREFR_GetEntry(apCol);
+    ((bhkTTNode_TESObjectREFR_View*)this)->bhkTTNode_TESObjectREFR_GetEntry(apCol);
 }
 
-namespace fnv_0062dfa0 {
-struct FUN_0062dfa0_shell
+namespace fnv_BSListBase_TriggerEntry_TriggerEvent_BSListBase_TriggerEntry_TriggerEvent {
+struct BSListBase_TriggerEntry_TriggerEvent_BSListBase_TriggerEntry_TriggerEvent_Class
 {
     void* BSListBase_TriggerEntry_TriggerEvent_BSListBase_TriggerEntry_TriggerEvent();
 };
@@ -850,15 +863,15 @@ struct FUN_0062dfa0_shell
 // Sets the vtable pointer and clears the three pointer fields at offsets 4, 8 and 12, then returns this.
 // @fnv 0x0062dfa0
 // src: COMMUNITY 0x0062dfa0
-void* __thiscall FUN_0062dfa0_shell::BSListBase_TriggerEntry_TriggerEvent_BSListBase_TriggerEntry_TriggerEvent()
+void* __thiscall BSListBase_TriggerEntry_TriggerEvent_BSListBase_TriggerEntry_TriggerEvent_Class::BSListBase_TriggerEntry_TriggerEvent_BSListBase_TriggerEntry_TriggerEvent()
 {
-    *(void**)this = &DAT_0104e3f4;
+    *(void**)this = &BSListBase_PAUTriggerEvent_TriggerEntry_vtable;
     *(int**)((char*)this + 0xc) = 0;
     *(int**)((char*)this + 4) = 0;
     *(int**)((char*)this + 8) = 0;
     return this;
 }
-}  // namespace fnv_0062dfa0
+}  // namespace fnv_BSListBase_TriggerEntry_TriggerEvent_BSListBase_TriggerEntry_TriggerEvent
 
 struct bhkWorld;
 struct TESObjectCELL;
@@ -885,30 +898,30 @@ TESObject* __cdecl GetOcclusionPlaneObject(BSOcclusionPlane* pOcclusionPlane)
     return pResult;
 }
 
-struct FUN_0062d510_shell
+struct TriggerEntry
 {
     void TriggerEntry_ClearCurrentRefs();
 };
-struct FUN_0062de90_shell
+struct ClearCurrentRefs_Class
 {
     char _pad[0x20];
     CombatWorldStateListNode* m_20;
     void TESTrapListener_ClearCurrentRefs(CombatWorldStateListNode* apRef);
 };
-// Walks the linked list from m_20 and, when a node's _ref_0084e3a0() equals target, calls FUN_0062d510 on it and stops.
+// Walks the linked list from m_20 and, when a node's GetFormID_0084e3a0() equals target, calls ClearCurrentRefs on it and stops.
 // @fnv 0x0062de90
-// src: COMMUNITY 0x0062de90
+// src: XBOX_RETAIL_PDB 0x0062de90
 // pdb: TESTrapListener::ClearCurrentRefs | TESTrapListener.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: ptriggers
-void FUN_0062de90_shell::TESTrapListener_ClearCurrentRefs(CombatWorldStateListNode* apRef)
+void ClearCurrentRefs_Class::TESTrapListener_ClearCurrentRefs(CombatWorldStateListNode* apRef)
 {
     CombatWorldStateListNode* node = m_20;
     while (node)
     {
-        if (_ref_0084e3a0(node) == (int)apRef)
+        if (GetFormID_0084e3a0(node) == (int)apRef)
         {
-            ((FUN_0062d510_shell*)node)->TriggerEntry_ClearCurrentRefs();
+            ((TriggerEntry*)node)->TriggerEntry_ClearCurrentRefs();
             break;
         }
         else
@@ -918,40 +931,40 @@ void FUN_0062de90_shell::TESTrapListener_ClearCurrentRefs(CombatWorldStateListNo
     }
 }
 
-struct FUN_0062d840_shell
+struct TrapEntry
 {
     char _pad[24];
-    FUN_0062d840_shell(unsigned int, unsigned int);
+    TrapEntry(unsigned int, unsigned int);
 };
-struct FUN_0062d7c0_shell
+struct CreateZoneEntry_Class
 {
-    FUN_0062d840_shell* TESTrapListener_CreateZoneEntry(unsigned int apRef, unsigned int apCol);
+    TrapEntry* TESTrapListener_CreateZoneEntry(unsigned int apRef, unsigned int apCol);
 };
-// Allocates and constructs a FUN_0062d840_shell with the two given unsigned int arguments and returns the new object.
+// Allocates and constructs a TrapEntry with the two given unsigned int arguments and returns the new object.
 // @fnv 0x0062d7c0
-// src: XBOX_PDB 0x0062d7c0
+// src: XBOX_RETAIL_PDB 0x0062d7c0
 // pdb: TESTrapListener::CreateZoneEntry | TESTrapListener.obj | retail, upstream name already matches, high
 // pdb params: apRef, apCol
-FUN_0062d840_shell* FUN_0062d7c0_shell::TESTrapListener_CreateZoneEntry(unsigned int apRef, unsigned int apCol)
+TrapEntry* CreateZoneEntry_Class::TESTrapListener_CreateZoneEntry(unsigned int apRef, unsigned int apCol)
 {
-    return new FUN_0062d840_shell(apRef, apCol);
+    return new TrapEntry(apRef, apCol);
 }
 
 TESObjectREFR* __cdecl TESHavokUtilities_FindCollidableRef(void*);
-struct FUN_00620340_shell
+struct BGSZoneTargetListener_View
 {
     void* BGSZoneTargetListener_AddZoneTargetPair(RootContactPoint*, TESObjectREFR*, TESObjectREFR*, int, int);
 };
-struct FUN_0062dc80_shell
+struct contactPointAddedCallback_Class
 {
     bool TESTrapListener_contactPointAddedCallback(RootContactPoint* arPoint);
 };
 // @fnv 0x0062dc80
-// src: COMMUNITY 0x0062dc80
+// src: XBOX_RETAIL_PDB 0x0062dc80
 // pdb: TESTrapListener::contactPointAddedCallback | TESTrapListener.obj | retail, upstream name already matches, high
 // pdb params: arPoint
 // pdb locals: bres, ptrapRef, pTargetRef, ptrap
-bool FUN_0062dc80_shell::TESTrapListener_contactPointAddedCallback(RootContactPoint* arPoint)
+bool contactPointAddedCallback_Class::TESTrapListener_contactPointAddedCallback(RootContactPoint* arPoint)
 {
     bool bres = false;
     TESObjectREFR* ptrapRef = 0;
@@ -961,7 +974,7 @@ bool FUN_0062dc80_shell::TESTrapListener_contactPointAddedCallback(RootContactPo
     if (ptrapRef && m_pReference && m_pReference->IsActor())
     {
         ZoneEntry* ptrap =
-            (ZoneEntry*)((FUN_00620340_shell*)((char*)this - 8))->BGSZoneTargetListener_AddZoneTargetPair(arPoint, ptrapRef, m_pReference, 0, 1);
+            (ZoneEntry*)((BGSZoneTargetListener_View*)((char*)this - 8))->BGSZoneTargetListener_AddZoneTargetPair(arPoint, ptrapRef, m_pReference, 0, 1);
         bres = ptrap != 0;
     }
     return bres;
@@ -969,9 +982,10 @@ bool FUN_0062dc80_shell::TESTrapListener_contactPointAddedCallback(RootContactPo
 
 // This specialization uses the original list storage and node-deletion slot.
 // @fnv 0x0062e0a0
+// src: XBOX_DEBUG_PDB 0x0062e0a0
 // pdb: BSPointerListBase<TriggerEntry::TriggerEvent *>::RemoveHead | TESTrapListener.obj | debug, call graph (shared callers), high
 // pdb locals: pkNode, element
-void* FUN_0062e0a0_List::RemoveFirstNode()
+void* BSPointerListBase_TriggerEntry_TriggerEvent_List::RemoveFirstNode()
 {
     void* node = *(void**)((char*)this + 4);
     *(void**)((char*)this + 4) = **(void***)((char*)this + 4);
@@ -987,21 +1001,21 @@ void* FUN_0062e0a0_List::RemoveFirstNode()
 
 void* __cdecl operator new(unsigned int size);
 
-struct FUN_0062cb90_Entry
+struct TriggerEntry_RefList_Entry
 {
     int value;
     unsigned char flag;
 };
 
-struct FUN_0062cb90_Allocated
+struct TriggerEntry_RefList_Allocated
 {
     int value;
     int state;
 };
 
-struct FUN_0062cb90_shell
+struct UpdateExitList_Class
 {
-    FUN_0062cb90_Entry* entries;
+    TriggerEntry_RefList_Entry* entries;
     int count;
     int m_08;
     C62 m_c62;
@@ -1013,10 +1027,10 @@ struct FUN_0062cb90_shell
 // src: XBOX_DEBUG_PDB 0x0062cb90
 // pdb: TriggerEntry::RefList::UpdateExitList | TESTrapListener.obj | debug, call graph, high
 // pdb locals: irefIdx, pnewEvent, ishrinkIdx
-void FUN_0062cb90_shell::TriggerEntry_RefList_UpdateExitList()
+void UpdateExitList_Class::TriggerEntry_RefList_UpdateExitList()
 {
     int allocated = 0;
-    FUN_0062cb90_Allocated* index;
+    TriggerEntry_RefList_Allocated* index;
     void* j;
     int entry;
 
@@ -1025,7 +1039,7 @@ void FUN_0062cb90_shell::TriggerEntry_RefList_UpdateExitList()
         if (entries[allocated].flag == 0)
         {
             j = ::operator new(8);
-            index = static_cast<FUN_0062cb90_Allocated*>(j);
+            index = static_cast<TriggerEntry_RefList_Allocated*>(j);
             index->state = 2;
             index->value = entries[allocated].value;
 
@@ -1048,65 +1062,65 @@ void FUN_0062cb90_shell::TriggerEntry_RefList_UpdateExitList()
 }
 
 // @fnv 0x0062d310
-// src: HAVOK_SRC 0x0062d310
+// src: XBOX_DEBUG_PDB 0x0062d310
 // pdb: hkpAllCdBodyPairCollector::reset | TESTrapListener.obj | debug, vtable slot, medium
-void hkpAllCdBodyPairCollector::reset_0062d310()
+void hkpAllCdBodyPairCollector::reset()
 {
     hkArrayBase_hkpRootCdBodyPair_clear(&m_hits);
     hkpCdBodyPairCollector::hkpCdBodyPairCollector_reset();
 }
 
 MemoryManager* __cdecl _D1A0E0GetMemoryRouter();
-struct Vt62d470
+struct DeleteAllCdBodyPairCollector_Vt
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(void*, unsigned int);
 };
 // @fnv 0x0062d470
-// src: GUESS 0x0062d470 (confidence: low)
+// src: GUESS 0x0062d470 (confidence: medium)
 // pdb: hkpAllCdBodyPairCollector::operator delete | TESTrapListener.obj | debug, call graph, medium
 // pdb params: p
-void __cdecl BSAudio_UpdateState_0062d470(void* ap)
+void __cdecl DeleteAllCdBodyPairCollector(void* ap)
 {
     if (ap)
     {
-        Vt62d470* apTopic = (Vt62d470*)((BSAudio*)_D1A0E0GetMemoryRouter())->GetAudioBackendData();
+        DeleteAllCdBodyPairCollector_Vt* apTopic = (DeleteAllCdBodyPairCollector_Vt*)((BSAudio*)_D1A0E0GetMemoryRouter())->GetAudioBackendData();
         apTopic->vf2(ap, 0x114);
     }
 }
 
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
-struct FUN_0062c860_shell
+struct ForceLeaveTrigger_Class
 {
     void ApplyEntriesToRef(int arg);
 };
 
-// If the save/load game check fails, calls ApplyEntriesToRef with _ref_0084e3a0(this) on the object at offset 0x10, then calls ClearMap on it.
+// If the save/load game check fails, calls ApplyEntriesToRef with GetFormID_0084e3a0(this) on the object at offset 0x10, then calls ClearMap on it.
 // @fnv 0x0062d510
-// src: COMMUNITY 0x0062d510
+// src: XBOX_DEBUG_PDB 0x0062d510
 // pdb: TriggerEntry::ClearCurrentRefs | TESTrapListener.obj | debug, upstream name already matches, high
-void FUN_0062d510_shell::TriggerEntry_ClearCurrentRefs()
+void TriggerEntry::TriggerEntry_ClearCurrentRefs()
 {
     if (!g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading())
     {
-        reinterpret_cast<FUN_0062c860_shell*>(reinterpret_cast<char*>(this) + 0x10)
-            ->ApplyEntriesToRef(_ref_0084e3a0(this));
+        reinterpret_cast<ForceLeaveTrigger_Class*>(reinterpret_cast<char*>(this) + 0x10)
+            ->ApplyEntriesToRef(GetFormID_0084e3a0(this));
     }
 
     reinterpret_cast<Target062c980*>(reinterpret_cast<char*>(this) + 0x10)->ClearMap();
 }
 
-struct FUN_00620720_shell
+struct bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR_Class
 {
     void* bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR(unsigned int a, unsigned int b);
 };
-struct FUN_0062c640_shell
+struct FX_Member_Class_0062c640
 {
-    void FUN_0062c640();
+    void FX_Member_Class();
 };
-struct FUN_0062dc50_shell
+struct TriggerEntry_Class_0062dc50
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -1114,35 +1128,35 @@ struct FUN_0062dc50_shell
     void* m_iThirdValue;
     void* TriggerEntry_TriggerEntry(unsigned int apRef, unsigned int apCol);
 };
-// Calls FUN_00620720 with a and b, then FUN_0062c640 on the object at offset 0x10, and returns this.
+// Calls bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR with a and b, then FX_Member_Class on the object at offset 0x10, and returns this.
 // @fnv 0x0062dc50
-// src: COMMUNITY 0x0062dc50
+// src: XBOX_RETAIL_PDB 0x0062dc50
 // pdb: TriggerEntry::TriggerEntry | TESTrapListener.obj | retail, upstream name already matches, high
 // pdb params: apRef, apCol
-void* FUN_0062dc50_shell::TriggerEntry_TriggerEntry(unsigned int apRef, unsigned int apCol)
+void* TriggerEntry_Class_0062dc50::TriggerEntry_TriggerEntry(unsigned int apRef, unsigned int apCol)
 {
-    ((FUN_00620720_shell*)this)->bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR(apRef, apCol);
-    ((FUN_0062c640_shell*)((char*)this + 0x10))->FUN_0062c640();
+    ((bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR_Class*)this)->bhkTTNode_TESObjectREFR_bhkTTNode_TESObjectREFR(apRef, apCol);
+    ((FX_Member_Class_0062c640*)((char*)this + 0x10))->FX_Member_Class();
     return this;
 }
 
-struct FUN_00620680_Class
+struct RemoveTargetFromZone_Class
 {
     void* BGSZoneTargetListener_RemoveTargetFromZone(void*, void*);
 };
 
-struct FUN_0062dd20_shell
+struct contactPointRemovedCallback_Class
 {
     bool TESTrapListener_contactPointRemovedCallback(RootContactPoint& arPoint);
 };
 
-// Looks up two TESObjectREFRs from arPoint, and if both exist and the second passes a vtable check, resolves a ZoneEntry via FUN_00620680 and returns true.
+// Looks up two TESObjectREFRs from arPoint, and if both exist and the second passes a vtable check, resolves a ZoneEntry via RemoveTargetFromZone and returns true.
 // @fnv 0x0062dd20
-// src: COMMUNITY 0x0062dd20
+// src: XBOX_RETAIL_PDB 0x0062dd20
 // pdb: TESTrapListener::contactPointRemovedCallback | TESTrapListener.obj | retail, upstream name already matches, high
 // pdb params: arPoint
 // pdb locals: bres, ptrapRef, pTargetRef, ptrap
-bool FUN_0062dd20_shell::TESTrapListener_contactPointRemovedCallback(RootContactPoint& arPoint)
+bool contactPointRemovedCallback_Class::TESTrapListener_contactPointRemovedCallback(RootContactPoint& arPoint)
 {
     bool bres = false;
     TESObjectREFR* ptrapRef = 0;
@@ -1156,7 +1170,7 @@ bool FUN_0062dd20_shell::TESTrapListener_contactPointRemovedCallback(RootContact
         {
             ZoneEntry* ptrap;
             ptrap = reinterpret_cast<ZoneEntry*>(
-                reinterpret_cast<FUN_00620680_Class*>(reinterpret_cast<char*>(this) - 8)
+                reinterpret_cast<RemoveTargetFromZone_Class*>(reinterpret_cast<char*>(this) - 8)
                     ->BGSZoneTargetListener_RemoveTargetFromZone(*reinterpret_cast<void**>(reinterpret_cast<char*>(&arPoint) + 0x48), m_pReference));
         }
         bres = true;
@@ -1165,23 +1179,23 @@ bool FUN_0062dd20_shell::TESTrapListener_contactPointRemovedCallback(RootContact
     return bres;
 }
 
-struct FX62c640_Member : FUN_0062c6e0_shell
+struct FX_Member_FX_Member : ConstructTriggerEventList_Class
 {
-    ~FX62c640_Member();
+    ~FX_Member_FX_Member();
 };
 
-struct FUN_0062c640
+struct FX_Member_Class
 {
     TrigEntry* m_aiIndexedValues;
     int unk4;
     int m_uiItemCount;
-    FX62c640_Member m_kMemberDescriptor;
-    FUN_0062c640();
+    FX_Member_FX_Member m_kMemberDescriptor;
+    FX_Member_Class();
 };
 
 // @fnv 0x0062c640
 // pdb: TriggerEntry::RefList::RefList | TESTrapListener.obj | debug, object-file run extension, low
-FUN_0062c640::FUN_0062c640()
+FX_Member_Class::FX_Member_Class()
 {
     m_uiItemCount = 20;
     unk4 = 0;
@@ -1210,6 +1224,7 @@ struct Shell62C
     void ApplyEntriesToRef(TESObjectREFR*);
 };
 // @fnv 0x0062c860
+// src: XBOX_DEBUG_PDB 0x0062c860
 // pdb: TriggerEntry::RefList::ForceLeaveTrigger | TESTrapListener.obj | debug, object-file gap fill, medium
 // pdb params: apTriggerRef
 // pdb locals: pids, isize, pextralist, i, pform, pref
@@ -1259,12 +1274,13 @@ struct CollisionRegistry
     bool RegisterCollision(void* object);
 };
 // @fnv 0x0062c9d0
+// src: XBOX_DEBUG_PDB 0x0062c9d0
 // pdb: TriggerEntry::RefList::Add | TESTrapListener.obj | debug, object-file gap fill, medium
 // pdb params: apRef
 // pdb locals: pnewEvent, newID, irefIdx, pnewArray, inewArraySize, icopyIdx
 bool CollisionRegistry::RegisterCollision(void* object)
 {
-    int key = _ref_0084e3a0(object);
+    int key = GetFormID_0084e3a0(object);
     for (int i = 0; i < count; ++i)
     {
         if (key == entries[i].key)
@@ -1300,37 +1316,39 @@ bool CollisionRegistry::RegisterCollision(void* object)
     return false;
 }
 
-// Constructs the object: initializes member m8 with 0 and calls FUN_0062d310 on the base.
+// Constructs the object: initializes member m8 with 0 and calls reset on the base.
 // @fnv 0x0062d350
+// src: XBOX_DEBUG_PDB 0x0062d350
 // pdb: hkpAllCdBodyPairCollector::hkpAllCdBodyPairCollector | TESTrapListener.obj | debug, upstream name already matches, high
 hkpAllCdBodyPairCollector::hkpAllCdBodyPairCollector() : m_hits(0)
 {
-    reset_0062d310();
+    reset();
 }
 
-class FUN_0062e040_base
+class ConstructTriggerEntryList_base
 {
   public:
-    virtual ~FUN_0062e040_base();
+    virtual ~ConstructTriggerEntryList_base();
     int unk04;
 };
 
-class FUN_0062dfe0 : public FUN_0062e040_base
+class BSPointerListBase_TriggerEntry_TriggerEvent : public ConstructTriggerEntryList_base
 {
   public:
-    virtual ~FUN_0062dfe0();
+    virtual ~BSPointerListBase_TriggerEntry_TriggerEvent();
 };
 
 // Destructor that forwards to ClearList on this object.
 // @fnv 0x0062dfe0
+// src: XBOX_DEBUG_PDB 0x0062dfe0
 // pdb: BSPointerListBase<TriggerEntry::TriggerEvent *>::~BSPointerListBase<TriggerEntry::TriggerEvent *> | TESTrapListener.obj | debug, call graph (shared callers), medium
-FUN_0062dfe0::~FUN_0062dfe0()
+BSPointerListBase_TriggerEntry_TriggerEvent::~BSPointerListBase_TriggerEntry_TriggerEvent()
 {
-    ((FUN_0062e290_shell*)this)->ClearList();
+    ((ClearList_Class*)this)->ClearList();
 }
 
-// FUN_0062e150 : thiscall, one stack argument (index), returns a pointer.
-struct FUN_0062e150_cls
+// GetElementPointer16 : thiscall, one stack argument (index), returns a pointer.
+struct GetElementPointer16_Class
 {
     void* m_pBase;
     void* GetElementPointer16(int index);
@@ -1338,7 +1356,7 @@ struct FUN_0062e150_cls
 
 // @fnv 0x0062e150
 // src: GUESS 0x0062e150 (confidence: medium)
-void* FUN_0062e150_cls::GetElementPointer16(int index)
+void* GetElementPointer16_Class::GetElementPointer16(int index)
 {
     return (void*)((char*)m_pBase + index * 16);
 }
@@ -1346,15 +1364,15 @@ void* FUN_0062e150_cls::GetElementPointer16(int index)
 struct SmallHelper
 {
     bool m_flag;
-    void* Init(FUN_0062e170* owner);
+    void* Init(DestroyDateRecord_Class* owner);
 };
 
-// Creates a SmallHelper, initializes it with this as owner, and passes the result to FUN_0062e350 on this.
+// Creates a SmallHelper, initializes it with this as owner, and passes the result to hkArrayBase_hkpRootCdBodyPair_clearAndDeallocate on this.
 // @fnv 0x0062e260
 // pdb: hkArray<hkpRootCdBodyPair,hkContainerHeapAllocator>::clearAndDeallocate | TESTrapListener.obj | debug, object-file run extension, low
-void FUN_0062e170::InitHelper()
+void DestroyDateRecord_Class::InitHelper()
 {
-    reinterpret_cast<S_0062e350*>(this)->hkArrayBase_hkpRootCdBodyPair_clearAndDeallocate(SmallHelper().Init(this));
+    reinterpret_cast<hkArrayBase_hkpRootCdBodyPair_clearAndDeallocate_Class*>(this)->hkArrayBase_hkpRootCdBodyPair_clearAndDeallocate(SmallHelper().Init(this));
 }
 
 struct CacheEntry62C
@@ -1376,10 +1394,10 @@ class EntryList62C
     unsigned int m_uiCount;
 };
 
-class FUN_0062c7a0_Cache
+class TriggerEntry_RefList_Cache
 {
   public:
-    ~FUN_0062c7a0_Cache();
+    ~TriggerEntry_RefList_Cache();
 
     CacheEntry62C* m_pCacheEntry;
     int m_iBufferSize;
@@ -1389,9 +1407,10 @@ class FUN_0062c7a0_Cache
 
 // Resets the buffer size, deletes the stored entry, and removes and deletes every entry in the list until it is empty.
 // @fnv 0x0062c7a0
+// src: XBOX_DEBUG_PDB 0x0062c7a0
 // pdb: TriggerEntry::RefList::~RefList | TESTrapListener.obj | debug, object-file gap fill, medium
 // pdb locals: ptemp
-FUN_0062c7a0_Cache::~FUN_0062c7a0_Cache()
+TriggerEntry_RefList_Cache::~TriggerEntry_RefList_Cache()
 {
     m_iBufferSize = 0;
     if (m_pCacheEntry)
@@ -1406,7 +1425,7 @@ FUN_0062c7a0_Cache::~FUN_0062c7a0_Cache()
 
 struct Check62
 {
-    bool FUN_005609f0();
+    bool IsHit();
 };
 struct ArrayEntry62
 {
@@ -1421,13 +1440,13 @@ struct Array62
     int size;
     int capacity;
     Check62 hkArrayBase_hkpEntity_isEmpty();
-    int FUN_00726070();
+    int BSstrcat_00726070();
     ArrayEntry62* GetElementPointer16(int);
     ArrayEntry62* NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(int);
 };
 struct World62
 {
-    void FUN_00483710();
+    void DoIdle_Class();
 };
 struct CollisionObject62;
 struct Broad62
@@ -1454,7 +1473,7 @@ struct CollisionObject62
     virtual void v15();
     virtual void v16();
     virtual void Collect(void*, int);
-    World62* FUN_0044ddc0();
+    World62* GetFlags_0044ddc0_2();
     Array62* GetOffset160();
     Array62* hkpMotion_getLinearVelocity();
 };
@@ -1472,46 +1491,47 @@ struct Subject62
     int field8;
     int fieldC;
     Registry62 registry;
-    TESObjectREFR* _ref_0084e3a0();
-    Broad62* FUN_0044ddc0();
+    TESObjectREFR* GetFormID_0084e3a0();
+    Broad62* GetFlags_0044ddc0_2();
     bool ProcessCollisionPairs(int);
 };
 void* hkpGetRigidBody(void*);
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl TESFile_FreeDecompressedBuffer(void*);
 // @fnv 0x0062cc90
+// src: XBOX_DEBUG_PDB 0x0062cc90
 // pdb: TriggerEntry::Update | TESTrapListener.obj | debug, call graph, medium
 // pdb params: afDelta
 // pdb locals: pw, pcurrentEvent, ptriggerRef, pcol, btriggered, itype, pp, psp, collector, rcols, isize, I, ptriggeredRef, bactorLimb, bactorRagdollin, btriggerEvent, pextraList, pa, uflag, peventRef, refID
 bool Subject62::ProcessCollisionPairs(int arg)
 {
     bool world = false;
-    TESObjectREFR* owner = _ref_0084e3a0();
-    if (!owner || owner->FUN_00440da0() || owner->FUN_00440d80() || !owner->GetNiNode())
+    TESObjectREFR* owner = GetFormID_0084e3a0();
+    if (!owner || owner->GetDisabled_00440da0_2() || owner->IsDeleted_00440d80_2() || !owner->GetNiNode())
         return world;
-    Broad62* pending = FUN_0044ddc0();
+    Broad62* pending = GetFlags_0044ddc0_2();
     CollisionObject62* kind = pending->hkpCollidable_getOwner();
-    World62* broad = kind->FUN_0044ddc0();
+    World62* broad = kind->GetFlags_0044ddc0_2();
     if (broad)
-        broad->FUN_00483710();
+        broad->DoIdle_Class();
     int changed = kind->Kind();
     if (broad)
-        broad->FUN_00483710();
+        broad->DoIdle_Class();
     if (changed == 1)
     {
         CollisionObject62* shape = kind;
-        if (!shape->GetOffset160()->hkArrayBase_hkpEntity_isEmpty().FUN_005609f0())
+        if (!shape->GetOffset160()->hkArrayBase_hkpEntity_isEmpty().IsHit())
         {
             hkpAllCdBodyPairCollector collector;
-            collector.reset_0062d310();
+            collector.reset();
             if (broad)
-                broad->FUN_00483710();
+                broad->DoIdle_Class();
             shape->Collect(&collector, 0);
             if (broad)
-                broad->FUN_00483710();
+                broad->DoIdle_Class();
             Array62* array = GetCollectedBodyPairs(&collector);
-            if (!array->hkArrayBase_hkpEntity_isEmpty().FUN_005609f0())
+            if (!array->hkArrayBase_hkpEntity_isEmpty().IsHit())
             {
-                int count = array->FUN_00726070();
+                int count = array->BSstrcat_00726070();
                 for (int i = 0; i < count; i++)
                 {
                     void* body = array->GetElementPointer16(i)->bodyC;
@@ -1527,7 +1547,7 @@ bool Subject62::ProcessCollisionPairs(int arg)
                                 bool found = registry.RegisterCollision(ref);
                                 if (found)
                                 {
-                                    ExtraDataList* extra = _ref_0084e3a0()->BSFile_GetDevice();
+                                    ExtraDataList* extra = GetFormID_0084e3a0()->BSFile_GetDevice();
                                     world |= Script_SetActionFlag(ref, extra, 0x10000000);
                                 }
                             }
@@ -1541,9 +1561,9 @@ bool Subject62::ProcessCollisionPairs(int arg)
     {
         CollisionObject62* shape = kind;
         Array62* array = shape->hkpMotion_getLinearVelocity();
-        if (!array->hkArrayBase_hkpEntity_isEmpty().FUN_005609f0())
+        if (!array->hkArrayBase_hkpEntity_isEmpty().IsHit())
         {
-            int count = array->FUN_00726070();
+            int count = array->BSstrcat_00726070();
             for (int i = 0; i < count; i++)
             {
                 void* body = array->NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_GetAt(i)->bodyA;
@@ -1559,7 +1579,7 @@ bool Subject62::ProcessCollisionPairs(int arg)
                             bool found = registry.RegisterCollision(ref);
                             if (found)
                             {
-                                ExtraDataList* extra = _ref_0084e3a0()->BSFile_GetDevice();
+                                ExtraDataList* extra = GetFormID_0084e3a0()->BSFile_GetDevice();
                                 world |= Script_SetActionFlag(ref, extra, 0x10000000);
                             }
                         }
@@ -1582,9 +1602,9 @@ bool Subject62::ProcessCollisionPairs(int arg)
         delete object;
         if (flags)
         {
-            ExtraDataList* extra = _ref_0084e3a0()->BSFile_GetDevice();
+            ExtraDataList* extra = GetFormID_0084e3a0()->BSFile_GetDevice();
             world |= Script_SetActionFlag(flags, extra, ref);
-            static_cast<TrapReferenceNotification*>(_ref_0084e3a0())->TESObjectREFR_SetActionRef(flags);
+            static_cast<TrapReferenceNotification*>(GetFormID_0084e3a0())->TESObjectREFR_SetActionRef(flags);
         }
     }
     return world;
@@ -1602,7 +1622,7 @@ struct InputBody
 struct EventCode
 {
     int value;
-    void FUN_008c71b0(void* rawCode);
+    void ConstructChangeFlags_Class(void* rawCode);
     int CFilter_GetLayer();
 };
 struct TrapEventHandler
@@ -1610,20 +1630,21 @@ struct TrapEventHandler
     void BGSZoneTargetListener_RemoveZone(TESObjectREFR* apZone);
     void BGSZoneTargetListener_RemoveTarget(TESObjectREFR* apTarget);
 };
-struct FUN_0062da00_Class
+struct entityRemovedCallback_Class
 {
     void HandleTrapEvent(InputBody* apEntity);
 };
 // Resolves the event code from the input body and, for codes 14, 16 or 30, dispatches the referenced object to the trap handler.
 // @fnv 0x0062da00
+// src: XBOX_RETAIL_PDB 0x0062da00
 // pdb: TESTrapListener::entityRemovedCallback | TESTrapListener.obj | retail, vtable slot, high
 // pdb params: apEntity
 // pdb locals: ifilt, elayer, pcol, pref
-void FUN_0062da00_Class::HandleTrapEvent(InputBody* apEntity)
+void entityRemovedCallback_Class::HandleTrapEvent(InputBody* apEntity)
 {
     EventContext* resolvedBody = apEntity->TESDataHandler_GetWorldSpaceList();
     EventCode notification;
-    notification.FUN_008c71b0(resolvedBody->hkpCollidable_getCollisionFilterInfo());
+    notification.ConstructChangeFlags_Class(resolvedBody->hkpCollidable_getCollisionFilterInfo());
     int category = notification.CFilter_GetLayer();
     if (category == 14 || category == 16 || category == 30)
     {
@@ -1652,25 +1673,25 @@ struct ArgClass
     LocalClass* TESDataHandler_GetWorldSpaceList();
 };
 
-struct FUN_0043b4d0_shell
+struct CFilter_GetLayer_Class
 {
     int CFilter_GetLayer();
 };
 
-struct GlobalObject_008c71b0 : FUN_0043b4d0_shell
+struct ConstructChangeFlags_GlobalObject : CFilter_GetLayer_Class
 {
     int unk00;
-    GlobalObject_008c71b0(int);
+    ConstructChangeFlags_GlobalObject(int);
 };
 
-struct FUN_0062d9b0_Class : TrapEventList
+struct DeleteTriggerEntry_Class : TrapEventList
 {
-    ~FUN_0062d9b0_Class();
+    ~DeleteTriggerEntry_Class();
 };
 
 struct ListHead : TrapEventList
 {
-    FUN_0062d9b0_Class* TriggerEntry_GetTriggerEntry(int);
+    DeleteTriggerEntry_Class* TriggerEntry_GetTriggerEntry(int);
 };
 
 struct TargetClass
@@ -1683,20 +1704,21 @@ struct TargetClass
 
 // Gets a value from arg, and if unk04 is set and that value is 12, 22 or 24, finds and removes the matching entry from the unk04 list.
 // @fnv 0x0062da90
+// src: XBOX_RETAIL_PDB 0x0062da90
 // pdb: TESTrapListener::phantomRemovedCallback | TESTrapListener.obj | retail, vtable slot, high
 // pdb params: apPhantom
 // pdb locals: pcol, iflt, elayer, ptrigger
 void TargetClass::RemoveMatchingListEntry(ArgClass* apPhantom)
 {
     LocalClass* v8 = apPhantom->TESDataHandler_GetWorldSpaceList();
-    GlobalObject_008c71b0 v4(v8->hkpCollidable_getCollisionFilterInfo());
+    ConstructChangeFlags_GlobalObject v4(v8->hkpCollidable_getCollisionFilterInfo());
 
     if (unk04)
     {
         int vc = v4.CFilter_GetLayer();
         if (vc == 12 || vc == 22 || vc == 24)
         {
-            FUN_0062d9b0_Class* v10 = unk04->TriggerEntry_GetTriggerEntry((int)v8);
+            DeleteTriggerEntry_Class* v10 = unk04->TriggerEntry_GetTriggerEntry((int)v8);
             if (v10)
             {
                 unk04 = (ListHead*)v10->bhkTTNode_RemoveFromList(unk04);
@@ -1707,6 +1729,7 @@ void TargetClass::RemoveMatchingListEntry(ArgClass* apPhantom)
 }
 
 // @fnv 0x0062d4b0
+// src: XBOX_RETAIL_PDB 0x0062d4b0
 // pdb: hkpAllCdBodyPairCollector::~hkpAllCdBodyPairCollector | TESTrapListener.obj | retail, upstream name already matches, high
 hkpAllCdBodyPairCollector::~hkpAllCdBodyPairCollector()
 {}
@@ -1740,7 +1763,7 @@ struct ListenerNode
     unsigned int unk24;
     unsigned int unk28;
     ListenerNode(TESObjectREFR*, CollisionBody*);
-    void FUN_006ecd40(ListenerNode*);
+    void Initialize_006ecd40(ListenerNode*);
 };
 struct TrapListener
 {
@@ -1750,6 +1773,7 @@ struct TrapListener
 };
 // Adds a new ListenerNode to the head of the list when the collision body's filter layer is 12, 22, or 24 and a reference is found.
 // @fnv 0x0062db60
+// src: XBOX_RETAIL_PDB 0x0062db60
 // pdb: TESTrapListener::phantomAddedCallback | TESTrapListener.obj | retail, vtable slot, high
 // pdb params: apPhantom
 // pdb locals: elayer, pcol, iflt, pref, pentry
@@ -1764,7 +1788,7 @@ void TrapListener::AddListener(CollisionArgument* apPhantom)
         if (reference)
         {
             ListenerNode* node = new ListenerNode(reference, body);
-            node->FUN_006ecd40(head);
+            node->Initialize_006ecd40(head);
             head = node;
         }
     }
@@ -1782,7 +1806,7 @@ struct Item62DE
 struct Child62DE
 {
     bool ProcessCollisionPairs(float f);
-    Child62DE* FUN_0062d990();
+    Child62DE* QNextEntry();
 };
 
 struct Owner62DE
@@ -1800,7 +1824,7 @@ struct Updater62DE
 
 // Iterates m_children calling ProcessCollisionPairs, then iterates the owner's m_items list calling vfn_04 on each.
 // @fnv 0x0062de20
-// src: COMMUNITY 0x0062de20
+// src: XBOX_RETAIL_PDB 0x0062de20
 // pdb: TESTrapListener::Update | TESTrapListener.obj | retail, upstream name already matches, high
 // pdb params: afDelta
 // pdb locals: ptriggers, ptrap
@@ -1811,7 +1835,7 @@ void Updater62DE::TESTrapListener_Update(float afDelta)
         while (child)
         {
             child->ProcessCollisionPairs(afDelta);
-            child = child->FUN_0062d990();
+            child = child->QNextEntry();
         }
     }
     Item62DE* item = ((Owner62DE*)((char*)this - 4))->m_items;
@@ -1832,7 +1856,7 @@ struct SubObj_b4781
     ~SubObj_b4781();
 };
 
-struct FUN_0062d760_cls : EmptyBase_b4781
+struct DestroyTrapListener_Class : EmptyBase_b4781
 {
     int unk00;
     int unk04;
@@ -1840,17 +1864,18 @@ struct FUN_0062d760_cls : EmptyBase_b4781
     int unk0C;
     int unk10;
     SubObj_b4781 m_14;
-    ~FUN_0062d760_cls();
+    ~DestroyTrapListener_Class();
 };
 
 // The destructor body is empty.
 // @fnv 0x0062d760
+// src: GUESS 0x0062d760 (confidence: low)
 // pdb: TESTrapListener::TESTrapListener | TESTrapListener.obj | retail, object-file run extension, low
 // pdb note: debug build links it to bhkTrapListener::~bhkTrapListener
-FUN_0062d760_cls::~FUN_0062d760_cls()
+DestroyTrapListener_Class::~DestroyTrapListener_Class()
 {}
 
-struct EventCaller_62c5a0
+struct TrapEntry_EventCaller
 {
     virtual void Invoke(void* context);
     int unk04;
@@ -1858,32 +1883,32 @@ struct EventCaller_62c5a0
     int unk0c;
 };
 
-struct EventLink_62c5a0
+struct TrapEntry_EventLink
 {
-    EventLink_62c5a0* FUN_00726070();
+    TrapEntry_EventLink* BSstrcat_00726070();
 };
 
-struct EventNode_62c5a0 : EventCaller_62c5a0, EventLink_62c5a0
+struct TrapEntry_EventNode : TrapEntry_EventCaller, TrapEntry_EventLink
 {
 };
 
-struct EventCollection_62c5a0
+struct TrapEntry_EventCollection
 {
-    EventNode_62c5a0* FUN_00825c00();
+    TrapEntry_EventNode* GetSection_00825c00();
     void TrapEntry_Run();
 };
 
 // Iterates through the linked list of event nodes and invokes each one with the collection as context.
 // @fnv 0x0062c5a0
-// src: XBOX_PDB 0x0062c5a0
+// src: XBOX_RETAIL_PDB 0x0062c5a0
 // pdb: TrapEntry::Run | TESTrapListener.obj | retail, upstream name already matches, high
 // pdb locals: pentry
-void EventCollection_62c5a0::TrapEntry_Run()
+void TrapEntry_EventCollection::TrapEntry_Run()
 {
-    EventNode_62c5a0* node = FUN_00825c00();
+    TrapEntry_EventNode* node = GetSection_00825c00();
     while (node != 0)
     {
         node->Invoke(this);
-        node = static_cast<EventNode_62c5a0*>(node->FUN_00726070());
+        node = static_cast<TrapEntry_EventNode*>(node->BSstrcat_00726070());
     }
 }

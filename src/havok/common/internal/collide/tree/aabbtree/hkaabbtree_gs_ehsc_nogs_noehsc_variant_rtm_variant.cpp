@@ -19,10 +19,10 @@ __forceinline void Vec4::add4(const Vec4& value) { getQuad() = _mm_add_ps(getQua
 __forceinline void Vec4::sub4(const Vec4& value) { getQuad() = _mm_sub_ps(getQuad(), value.getQuad()); }
 __forceinline void Vec4::mul4(const Vec4& value) { getQuad() = _mm_mul_ps(getQuad(), value.getQuad()); }
 
-struct FUN_00d9be20_class {
-    void UpdateFields_00d9be20();
+struct ResetTreeFields_Class_00d9be20_2 {
+    void ResetTreeFields();
 };
-struct FUN_00d9be30_class {
+struct clear_Class {
     int m0;
     int m4;
     int m8;
@@ -31,21 +31,21 @@ struct FUN_00d9be30_class {
     int m14;
     int m18;
     int m1c;
-    void UpdateState_00d9be30();
+    void clear_00d9be30();
 };
-struct FUN_00d9be20_cls {
-    void __thiscall UpdateFields_00d9be20();
+struct ResetTreeFields_Class_00d9be20 {
+    void __thiscall ResetTreeFields();
 };
-struct FUN_00d9bed0_cls {
-    void __thiscall UpdateState_00d9bed0();
+struct BaseRelease_Class {
+    void __thiscall BaseRelease();
 };
-struct Obj_d9be20 {
+struct ResetTreeFields_Class {
     int m0;
     int m4;
     int m8;
     int mc;
     int m10;
-    void UpdateFields_00d9be20();
+    void ResetTreeFields();
 };
 // pdb: class Key, size 0x8, 2 members
 struct Key {
@@ -76,7 +76,7 @@ struct ElemPool {
     void Grow(int size, int rootNode, int rootIdx);
     int AllocElem(int a, int b, const Elem& e);
 };
-struct FUN_00d9ce00_Class
+struct hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__NodeManager
 {
     int base;
     int value;
@@ -98,11 +98,11 @@ struct Allocator {
 };
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 void __cdecl hkArrayUtil__reserve(Allocator* mem, void** array, unsigned int numElem, unsigned int sizeElem);
-struct S_d9bf30_Rec {
+struct AllocateRecords_Rec {
     int unk0; int unk4; int unk8; int unkc;
     unsigned short unk10; unsigned short unk12;
 };
-struct S_d9bf30_Words {
+struct AllocateRecords_Words {
     unsigned short* m_data;
     int m_uiItemCount;
     unsigned int m_capFlags;
@@ -129,13 +129,13 @@ struct S_d9bf30_Words {
         }
     }
 };
-struct FUN_00d9bf30_cls {
-    S_d9bf30_Rec* m_data;
+struct AllocateRecords_Class {
+    AllocateRecords_Rec* m_data;
     int m_uiItemCount;
     unsigned int m_capFlags;
-    S_d9bf30_Words m_free;
+    AllocateRecords_Words m_free;
 
-    void AllocateRecords(unsigned short newSize, S_d9bf30_Rec** out, unsigned short* idx);
+    void AllocateRecords(unsigned short newSize, AllocateRecords_Rec** out, unsigned short* idx);
 };
 struct Record20 { int field0,field4,field8,fieldC,field10; };
 struct RecordPool {
@@ -149,9 +149,9 @@ struct RecordPool {
     unsigned short __thiscall AddRecord(int first,int second,const Record20* item);
 };
 struct BoundsNode { unsigned short m00,m02,m04,m06,m08,m0A,m0C,m0E,m10,m12; };
-struct FUN_00d9a4d0_cls { BoundsNode* __thiscall GetEntryOffset(unsigned short key); };
-struct FUN_00d9b450_cls { int m00,m04,m08,m0C,m10,m14,m18; FUN_00d9a4d0_cls m1c; void __thiscall UpdateBoundsNode(BoundsNode* a1,unsigned short a2,unsigned short a3); };
-struct S_00d9d650_Heap
+struct GetEntryOffset_Class { BoundsNode* __thiscall GetEntryOffset(unsigned short key); };
+struct UpdateBoundsNode_Class { int m00,m04,m08,m0C,m10,m14,m18; GetEntryOffset_Class m1c; void __thiscall UpdateBoundsNode(BoundsNode* a1,unsigned short a2,unsigned short a3); };
+struct BuildTree_Heap
 {
     virtual void unkVfn0();
     virtual void unkVfn1();
@@ -159,21 +159,21 @@ struct S_00d9d650_Heap
     virtual void unkVfn3();
     virtual void ReturnMemory(void* p, int numBytes);
 };
-void __cdecl hkArrayUtil__reserve(S_00d9d650_Heap& mem, void* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil__reserve(BuildTree_Heap& mem, void* array, int numElem, int sizeElem);
 template <typename T>
-struct S_00d9d650_Array
+struct BuildTree_Array
 {
     T* m_data;
     int m_iElementCount;
     int m_iCapacityState;
 
-    S_00d9d650_Array() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000) {}
-    ~S_00d9d650_Array() throw() { _clearAndDeallocate(*reinterpret_cast<S_00d9d650_Heap*>(hkMemoryRouter_getInstance()->GetAllocator())); }
+    BuildTree_Array() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000) {}
+    ~BuildTree_Array() throw() { _clearAndDeallocate(*reinterpret_cast<BuildTree_Heap*>(hkMemoryRouter_getInstance()->GetAllocator())); }
 
     int getCapacity() const { return m_iCapacityState & 0x3fffffff; }
     T& operator[](int i) { return m_data[i]; }
 
-    void _clearAndDeallocate(S_00d9d650_Heap& alloc) throw()
+    void _clearAndDeallocate(BuildTree_Heap& alloc) throw()
     {
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
@@ -183,7 +183,7 @@ struct S_00d9d650_Array
         m_data = 0;
         m_iCapacityState = 0x80000000;
     }
-    __forceinline void GrowArrayCapacity(S_00d9d650_Heap& alloc, int n)
+    __forceinline void GrowArrayCapacity(BuildTree_Heap& alloc, int n)
     {
         const int capacity = getCapacity();
         if (capacity < n)
@@ -193,21 +193,21 @@ struct S_00d9d650_Array
             hkArrayUtil__reserve(alloc, this, newSize, sizeof(T));
         }
     }
-    __forceinline void _setSize(S_00d9d650_Heap& alloc, int n)
+    __forceinline void _setSize(BuildTree_Heap& alloc, int n)
     {
         GrowArrayCapacity(alloc, n);
         m_iElementCount = n;
     }
-    void SetSizeAndGrow(int n) { _setSize(*reinterpret_cast<S_00d9d650_Heap*>(hkMemoryRouter_getInstance()->GetAllocator()), n); }
+    void SetSizeAndGrow(int n) { _setSize(*reinterpret_cast<BuildTree_Heap*>(hkMemoryRouter_getInstance()->GetAllocator()), n); }
 };
-struct S_00d9d650_Aabb
+struct BuildTree_Aabb
 {
     Vec4::Aligned m_kMinimumCorner;
     Vec4::Aligned m_kMaximumCorner;
 };
-struct S_00d9d650_Node
+struct BuildTree_Node
 {
-    S_00d9d650_Aabb m_kBounds;
+    BuildTree_Aabb m_kBounds;
     int m_20;
     int m_24;
     int m_28;
@@ -218,28 +218,28 @@ struct S_00d9d650_Node
         m_28 |= 0x80000000;
     }
 };
-struct S_00d9d650_Pool
+struct hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__NodeManager_Pool
 {
-    void hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_NodeManager_reserve(int size, S_00d9d650_Node** rootNode, int* rootIdx);
-    S_00d9d650_Node* PopItem(S_00d9d650_Node** root, int* a, int* b);
+    void hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_NodeManager_reserve(int size, BuildTree_Node** rootNode, int* rootIdx);
+    BuildTree_Node* PopItem(BuildTree_Node** root, int* a, int* b);
 };
-struct S_00d9d650_Tree
+struct XGRAPHICS_VerNode_Tree
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S_00d9d650_Node* m_pTreeNode;
+    BuildTree_Node* m_pTreeNode;
     int m_14;
     int m_iNodeCount;
-    S_00d9d650_Pool m_kNodePool;
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__NodeManager_Pool m_kNodePool;
 
-    void ProcessEntries_00d9d1c0(S_00d9d650_Aabb* aabbs, const int* keys, int n, S_00d9d650_Node* root, S_00d9d650_Array<int>& out, int depth);
-    void MergeNode(S_00d9d650_Node* root, int a, int b);
-    void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_checkConsistency(S_00d9d650_Node* root, int skipNode);
-    void BuildTree(const S_00d9d650_Aabb* aabbs, const int* keys, int n, S_00d9d650_Array<int>& out) throw();
+    void BuildTreeFromAabbs(BuildTree_Aabb* aabbs, const int* keys, int n, BuildTree_Node* root, BuildTree_Array<int>& out, int depth);
+    void MergeNode(BuildTree_Node* root, int a, int b);
+    void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_checkConsistency(BuildTree_Node* root, int skipNode);
+    void BuildTree(const BuildTree_Aabb* aabbs, const int* keys, int n, BuildTree_Array<int>& out) throw();
 };
-struct Node_d9c520
+struct hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Node
 {
     int unk00;
     int unk04;
@@ -249,18 +249,18 @@ struct Node_d9c520
     unsigned short unk10;
     unsigned short unk12;
 };
-struct Resolver_d9c520
+struct hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Resolver
 {
-    Node_d9c520* GetEntryOffset(unsigned short index);
-    Node_d9c520* ResolveChild(unsigned short index);
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Node* GetEntryOffset(unsigned short index);
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Node* ResolveChild(unsigned short index);
 };
-struct TrackedArray_d9c520
+struct hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_TrackedArray
 {
-    Node_d9c520** elements;
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Node** elements;
     unsigned int count;
     int capacity;
 };
-struct Pool_d9c520
+struct hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Pool
 {
     int unk00;
     int unk04;
@@ -269,9 +269,9 @@ struct Pool_d9c520
     int unk10;
     int unk14;
     int unk18;
-    Resolver_d9c520 resolver;
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Resolver resolver;
 
-    void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_checkConsistency(Node_d9c520* root, int skipNode);
+    void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_checkConsistency(hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Node* root, int skipNode);
 };
 void __cdecl AppendElement();
 void __cdecl Hkaabbtree_AppendElement_Thunk(int param_1, unsigned short param_2);
@@ -284,7 +284,7 @@ class FreeListD9C7 {
 public:
     void Hkaabbtree_AppendElement_Thunk(NodeD9C7* pkNode);
 };
-class FUN_00d9c7d0_C {
+class hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short {
 public:
     char unk00[0x10];
     NodeD9C7* m_pkTreeNode;
@@ -319,7 +319,7 @@ struct TreeNode
 };
 struct TreeNodeArray
 {
-    TreeNode* ComputeValue_00d9a4c0(int index);
+    TreeNode* GetElementWithStride48(int index);
 };
 struct AabbTree
 {
@@ -332,27 +332,27 @@ struct AabbTree
     int unk18;
     TreeNodeArray m_kNodeCollection;
 
-    void ProcessEntries_00d9afe0(int root, int leaf, int branch);
+    void InsertLeafNode(int root, int leaf, int branch);
 };
-struct S00d9b240_Mask { __m128 mask; unsigned char allXYZ() const {unsigned int m=_mm_movemask_ps(_mm_and_ps(mask,mask))&7;return m==7;} };
-struct S00d9b240_Bounds {
+struct S_Bounds_Mask { __m128 mask; unsigned char allXYZ() const {unsigned int m=_mm_movemask_ps(_mm_and_ps(mask,mask))&7;return m==7;} };
+struct S_Bounds_Bounds {
  __m128 minimum,maximum;
- void setUnion(const S00d9b240_Bounds& a,const S00d9b240_Bounds& b) {minimum=_mm_min_ps(a.minimum,b.minimum);maximum=_mm_max_ps(a.maximum,b.maximum);}
+ void setUnion(const S_Bounds_Bounds& a,const S_Bounds_Bounds& b) {minimum=_mm_min_ps(a.minimum,b.minimum);maximum=_mm_max_ps(a.maximum,b.maximum);}
 };
-struct S00d9b240_Node : S00d9b240_Bounds {
+struct S_Bounds_Node : S_Bounds_Bounds {
  int children[2];
  unsigned int parentAndLeaf;
  int escape;
 };
-struct S00d9b240_Pool { S00d9b240_Node* ComputeValue_00d9a4c0(int); };
-struct S00d9b240_Tree {
+struct S_Bounds_Pool { S_Bounds_Node* GetElementWithStride48(int); };
+struct S_Bounds_Tree {
  int unk00,unk04,unk08,unk0c;
- S00d9b240_Node* root;
+ S_Bounds_Node* root;
  int rootIndex,numLeaves;
- S00d9b240_Pool pool;
- S00d9b240_Node* ProcessEntries_00d9b240(int leafIndex,int* removedParentIndex);
- S00d9b240_Node* getSibling(const S00d9b240_Node* p,const S00d9b240_Node* c) { S00d9b240_Node* a=pool.ComputeValue_00d9a4c0(p->children[0]); S00d9b240_Node* b=pool.ComputeValue_00d9a4c0(p->children[1]); return (S00d9b240_Node*)((unsigned int)a^(unsigned int)b^(unsigned int)c); }
- int getSiblingIndex(const S00d9b240_Node* p,int c) { return p->children[0]^p->children[1]^c; }
+ S_Bounds_Pool pool;
+ S_Bounds_Node* S_Bounds(int leafIndex,int* removedParentIndex);
+ S_Bounds_Node* getSibling(const S_Bounds_Node* p,const S_Bounds_Node* c) { S_Bounds_Node* a=pool.GetElementWithStride48(p->children[0]); S_Bounds_Node* b=pool.GetElementWithStride48(p->children[1]); return (S_Bounds_Node*)((unsigned int)a^(unsigned int)b^(unsigned int)c); }
+ int getSiblingIndex(const S_Bounds_Node* p,int c) { return p->children[0]^p->children[1]^c; }
 };
 struct Aabb {
     Vec4::Aligned lo;
@@ -385,13 +385,13 @@ struct Outer {
     int m_18;
     Sub m_1c;
     void fn(int a1, int a2, int a3);
-    int UpdateState_00d9d110(const Aabb* box, int arg2);
+    int InsertAabbLeaf(const Aabb* box, int arg2);
 };
-struct S00d9bb50_Aabb {
-    S00d9bb50_Aabb() {}
+struct hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_removeLeafInternal_Aabb {
+    hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_removeLeafInternal_Aabb() {}
     unsigned short min[3];
     unsigned short max[3];
-    bool equals(const S00d9bb50_Aabb& o) const {
+    bool equals(const hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_removeLeafInternal_Aabb& o) const {
         for (int i = 0; i < 3; ++i) {
             if (max[i] != o.max[i] || min[i] != o.min[i])
                 return false;
@@ -399,8 +399,8 @@ struct S00d9bb50_Aabb {
         return true;
     }
 };
-inline unsigned short s00d9bb50_min(const unsigned short& a, const unsigned short& b) { return b < a ? b : a; }
-inline unsigned short s00d9bb50_max(const unsigned short& a, const unsigned short& b) { return b > a ? b : a; }
+inline unsigned short hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_removeLeafInternal_min(const unsigned short& a, const unsigned short& b) { return b < a ? b : a; }
+inline unsigned short hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_removeLeafInternal_max(const unsigned short& a, const unsigned short& b) { return b > a ? b : a; }
 template<class B, class I> struct CurrentTree {
     struct Node {
         B aabb;
@@ -430,7 +430,7 @@ template<class B, class I> struct CurrentTree {
 };
 template<class B,class I> typename CurrentTree<B,I>::Node* CurrentTree<B,I>::Pool::GetEntryOffset(I i) { return &nodes[i]; }
 template<class B,class I> const typename CurrentTree<B,I>::Node* CurrentTree<B,I>::Pool::GetEntryOffset(I i) const { return &nodes[i]; }
-template CurrentTree<S00d9bb50_Aabb,unsigned short>::Node* CurrentTree<S00d9bb50_Aabb,unsigned short>::hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_removeLeafInternal(unsigned short,unsigned short*);
+template CurrentTree<hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_removeLeafInternal_Aabb,unsigned short>::Node* CurrentTree<hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_removeLeafInternal_Aabb,unsigned short>::hkAabbTree_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_removeLeafInternal(unsigned short,unsigned short*);
 extern __m128 g_aabbQuantMax;
 // 0x011b6d70: 2147352576.0f x4
 extern __m128 g_vectorZero;
@@ -554,7 +554,7 @@ struct AabbTree16 {
 
     void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_build(const TreeAabb* aabbs, const int* keys, int n, TreeArray<unsigned short>* out) throw();
 };
-extern float DAT_0104da48, DAT_0104e148, DAT_01016248;
+extern float g_D2E9B0MaxDistance_0104da48, emptyMaximum_0104e148, kFloat_0p5_01016248;
 extern "C" {
 void _ReadWriteBarrier();
 }
@@ -565,7 +565,7 @@ struct Source840 {
   Vec4::Aligned low(Vec4::Uninitialized);
   low.set((float)minimum[0],(float)minimum[1],(float)minimum[2]);
   result.set((float)maximum[0],(float)maximum[1],(float)maximum[2]);
-  result.getQuad()=_mm_mul_ps(_mm_add_ps(result.getQuad(),low.getQuad()),_mm_set_ps1(DAT_01016248));
+  result.getQuad()=_mm_mul_ps(_mm_add_ps(result.getQuad(),low.getQuad()),_mm_set_ps1(kFloat_0p5_01016248));
  }
 };
 struct Node840 { int unk00,unk04,unk08; union { int key; unsigned short children[2]; }; unsigned short flags,escape; };
@@ -765,12 +765,12 @@ struct Sd9_Tree
             const_cast<Node*>(m_kNodeManager.GetEntryOffset(node->m_usNodeValue & Node::s_leafMask)) : 0;
     }
 
-    void ProcessEntries_00d9b580(unsigned short insertPointIdx, unsigned short newLeafIdx, unsigned short scratchNodeIdx);
+    void InsertCompactLeafNode(unsigned short insertPointIdx, unsigned short newLeafIdx, unsigned short scratchNodeIdx);
 };
 
 // @fnv 0x00d9b580
-// src: GUESS 0x00d9b580 (confidence: low)
-void Sd9_Tree::ProcessEntries_00d9b580(unsigned short insertPointIdx, unsigned short newLeafIdx, unsigned short scratchNodeIdx)
+// src: GUESS 0x00d9b580 (confidence: medium)
+void Sd9_Tree::InsertCompactLeafNode(unsigned short insertPointIdx, unsigned short newLeafIdx, unsigned short scratchNodeIdx)
 {
     Node* insertPoint = m_kNodeManager.GetEntryOffset(insertPointIdx);
     Node* newLeaf = m_kNodeManager.GetEntryOffset(newLeafIdx);
@@ -878,7 +878,7 @@ struct BuildArrayLocalForm
 
     BuildArrayLocalForm() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000) {}
     BuildArrayLocalForm(T* data, int flags) : m_data(data), m_iCapacityState(flags) {}
-    __forceinline ~BuildArrayLocalForm() { _clearAndDeallocate(*reinterpret_cast<S_00d9d650_Heap*>((&hkMemoryRouter_getInstance()->heap()))); }
+    __forceinline ~BuildArrayLocalForm() { _clearAndDeallocate(*reinterpret_cast<BuildTree_Heap*>((&hkMemoryRouter_getInstance()->heap()))); }
 
     int GetLogicalSize() const { return m_iElementCount; }
     int getCapacity() const { return m_iCapacityState & 0x3fffffff; }
@@ -886,7 +886,7 @@ struct BuildArrayLocalForm
     T& back() { return m_data[m_iElementCount - 1]; }
     void popBack() { m_iElementCount--; }
 
-    __forceinline void _clearAndDeallocate(S_00d9d650_Heap& alloc)
+    __forceinline void _clearAndDeallocate(BuildTree_Heap& alloc)
     {
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
@@ -896,7 +896,7 @@ struct BuildArrayLocalForm
         m_data = 0;
         m_iCapacityState = 0x80000000;
     }
-    __forceinline void GrowArrayCapacity(S_00d9d650_Heap& alloc, int n)
+    __forceinline void GrowArrayCapacity(BuildTree_Heap& alloc, int n)
     {
         const int capacity = getCapacity();
         if (capacity < n)
@@ -908,7 +908,7 @@ struct BuildArrayLocalForm
     }
     __forceinline void SetSizeAndGrow(int n)
     {
-        GrowArrayCapacity(*reinterpret_cast<S_00d9d650_Heap*>((&hkMemoryRouter_getInstance()->heap())), n);
+        GrowArrayCapacity(*reinterpret_cast<BuildTree_Heap*>((&hkMemoryRouter_getInstance()->heap())), n);
         m_iElementCount = n;
     }
     __forceinline T& expandOneUnchecked()
@@ -917,7 +917,7 @@ struct BuildArrayLocalForm
     }
     __forceinline void AddBack(const T& t)
     {
-        S_00d9d650_Heap& alloc = *reinterpret_cast<S_00d9d650_Heap*>((&hkMemoryRouter_getInstance()->heap()));
+        BuildTree_Heap& alloc = *reinterpret_cast<BuildTree_Heap*>((&hkMemoryRouter_getInstance()->heap()));
         if (m_iElementCount == getCapacity())
         {
             ResizeAudioStream(&alloc, this, sizeof(T));
@@ -955,11 +955,11 @@ struct BuildInplaceArray : public BuildArrayLocalForm<T>
 
 struct BuildNodePool
 {
-    __declspec(noalias) BuildTreeNode* ComputeValue_00d9a4c0(int index);
+    __declspec(noalias) BuildTreeNode* GetElementWithStride48(int index);
     __declspec(noalias) BuildTreeNode* PopItem(BuildTreeNode** root, int* rootIndex, int* indexOut);
 };
 
-void __cdecl hkAabb_ProcessEntries_00d9a520(const BuildAabb* item, const BuildAabb* aabbs, BuildArrayLocalForm<int>* indices, int start, int count,
+void __cdecl PartitionAabbsAlongLongestAxis(const BuildAabb* item, const BuildAabb* aabbs, BuildArrayLocalForm<int>* indices, int start, int count,
                           BuildAabb* leftAabb, BuildAabb* rightAabb, int* numLeft, int* numRight);
 
 struct BuildTree
@@ -973,12 +973,12 @@ struct BuildTree
     int unk18;
     BuildNodePool m_kNodeCollection;
 
-    void ProcessEntries_00d9d1c0(const BuildAabb* aabbs, const int* keys, int numAabbs, BuildTreeNode* root, BuildArrayLocalForm<int>& nodeIndices, bool reuseNodes);
+    void BuildTreeFromAabbs(const BuildAabb* aabbs, const int* keys, int numAabbs, BuildTreeNode* root, BuildArrayLocalForm<int>& nodeIndices, bool reuseNodes);
 };
 
 static __forceinline __m128 centerOf(const BuildAabb& b)
 {
-    __m128 half = _mm_load_ss(&DAT_01016248);
+    __m128 half = _mm_load_ss(&kFloat_0p5_01016248);
     return _mm_mul_ps(_mm_add_ps(b.m_kMinimumCorner.getQuad(),b.m_kMaximumCorner.getQuad()), _mm_shuffle_ps(half,half,0));
 }
 static __forceinline void includeCenter(BuildAabb& b,__m128 p)
@@ -987,7 +987,7 @@ static __forceinline void includeCenter(BuildAabb& b,__m128 p)
     b.m_kMaximumCorner.getQuad() = _mm_max_ps(b.m_kMaximumCorner.getQuad(),p);
 }
 // src: GUESS 0x00d9a520 (confidence: low)
-__declspec(noinline) void __cdecl hkAabb_ProcessEntries_00d9a520(const BuildAabb* item, const BuildAabb* aabbs, BuildArrayLocalForm<int>* indices, int start, int count,
+__declspec(noinline) void __cdecl PartitionAabbsAlongLongestAxis(const BuildAabb* item, const BuildAabb* aabbs, BuildArrayLocalForm<int>* indices, int start, int count,
                           BuildAabb* leftAabb, BuildAabb* rightAabb, int* numLeft, int* numRight)
 {
     leftAabb->m_kMinimumCorner.getQuad() = rightAabb->m_kMinimumCorner.getQuad() = _mm_set_ps1(3.40282e+38f);
@@ -1033,8 +1033,8 @@ __declspec(noinline) void __cdecl hkAabb_ProcessEntries_00d9a520(const BuildAabb
 }
 
 // @fnv 0x00d9d1c0
-// src: GUESS 0x00d9d1c0 (confidence: low)
-void BuildTree::ProcessEntries_00d9d1c0(const BuildAabb* aabbs, const int* keys, int numAabbs, BuildTreeNode* root, BuildArrayLocalForm<int>& nodeIndices, bool reuseNodes)
+// src: GUESS 0x00d9d1c0 (confidence: high)
+void BuildTree::BuildTreeFromAabbs(const BuildAabb* aabbs, const int* keys, int numAabbs, BuildTreeNode* root, BuildArrayLocalForm<int>& nodeIndices, bool reuseNodes)
 {
     BuildArrayLocalForm<int> indices;
     indices.SetSizeAndGrow(numAabbs);
@@ -1049,7 +1049,7 @@ void BuildTree::ProcessEntries_00d9d1c0(const BuildAabb* aabbs, const int* keys,
     __m128 hi = _mm_set_ps1(-3.40282e+38f);
     for (int i = 0; i < numAabbs; i++)
     {
-        __m128 scalarHalf = _mm_load_ss(&DAT_01016248);
+        __m128 scalarHalf = _mm_load_ss(&kFloat_0p5_01016248);
         __m128 center = _mm_mul_ps(_mm_add_ps(aabbs[i].m_kMinimumCorner.getQuad(), aabbs[i].m_kMaximumCorner.getQuad()), _mm_shuffle_ps(scalarHalf,scalarHalf,0));
         lo = _mm_min_ps(lo, center);
         hi = _mm_max_ps(hi, center);
@@ -1082,7 +1082,7 @@ void BuildTree::ProcessEntries_00d9d1c0(const BuildAabb* aabbs, const int* keys,
                 if (reuseNodes)
                 {
                     nodeIndex = nodeIndices[idx];
-                    node = m_kNodeCollection.ComputeValue_00d9a4c0(nodeIndex);
+                    node = m_kNodeCollection.GetElementWithStride48(nodeIndex);
                 }
                 else
                 {
@@ -1099,7 +1099,7 @@ void BuildTree::ProcessEntries_00d9d1c0(const BuildAabb* aabbs, const int* keys,
             BuildAabb childAabbs[2];
             int counts[2];
             int start = item.m_kRayStart;
-            hkAabb_ProcessEntries_00d9a520(&item.m_kBounds, aabbs, &indices, start, item.m_uiItemCount, &childAabbs[0], &childAabbs[1], &counts[0], &counts[1]);
+            PartitionAabbsAlongLongestAxis(&item.m_kBounds, aabbs, &indices, start, item.m_uiItemCount, &childAabbs[0], &childAabbs[1], &counts[0], &counts[1]);
 
             BuildWorkItem children[2];
             
@@ -1123,7 +1123,7 @@ void BuildTree::ProcessEntries_00d9d1c0(const BuildAabb* aabbs, const int* keys,
                     if (reuseNodes)
                     {
                         nodeIndex = nodeIndices[idx];
-                        node = m_kNodeCollection.ComputeValue_00d9a4c0(nodeIndex);
+                        node = m_kNodeCollection.GetElementWithStride48(nodeIndex);
                     }
                     else
                     {

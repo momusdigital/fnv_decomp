@@ -17,7 +17,7 @@ public:
 
     virtual int GetShapeType();
     virtual float GetRadius() const;
-    virtual int BSMultiBoundOBB_CheckBound_00c369b0(BSMultiBound* p);
+    virtual int BSMultiBoundOBB_CheckBound(BSMultiBound* p);
     virtual int v98(SphereBound* b);
     virtual void vf39();
     virtual void vf40();

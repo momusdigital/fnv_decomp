@@ -58,13 +58,13 @@ struct S_Out
     int unk4;
     int unk8;
     int unkc;
-    S_Out* FUN_00dda690(S_Arr* a);
-    S_Out* FUN_00dda6e0(const char* name);
+    S_Out* ConstructDisplaySerializeOStream_Class(S_Arr* a);
+    S_Out* ConstructDisplaySerializeOStream_Class_00dda6e0(const char* name);
     void hkOArchive_write8u(unsigned v);
     void WriteInt(unsigned v);
     void WriteUInt16(unsigned v);
     void hkOArchive_writeRaw(const void* p, int n);
-    void ReleaseReference_00d60590();
+    void hkOArchive_Destruct();
 };
 struct S_Str : S_Arr
 {
@@ -103,8 +103,8 @@ struct S_Str : S_Arr
     int unk88;
 };
 int hkStringBuf_printf(S_Str* s, const char* fmt, ...);
-extern int DAT_011b5dc0;
-extern int DAT_011b5dbc;
+extern int g_iCompilerInfoSecondValue;
+extern int g_iCompilerInfoFirstValue;
 
 // Builds a string with the PC_32 value and "MSVC:1500", writes both into a stream, then writes the accumulated buffer to the named output and clears the buffers.
 // @fnv 0x00d61290
@@ -115,10 +115,10 @@ int WriteCompilerInfo(const char* name)
     buffer.size = 0;
     buffer.cap = 0x80000000;
     S_Out outStream;
-    outStream.FUN_00dda690(&buffer);
+    outStream.ConstructDisplaySerializeOStream_Class(&buffer);
     outStream.hkOArchive_write8u(0x90);
-    outStream.WriteInt(DAT_011b5dc0);
-    outStream.WriteInt(DAT_011b5dbc);
+    outStream.WriteInt(g_iCompilerInfoSecondValue);
+    outStream.WriteInt(g_iCompilerInfoFirstValue);
     int n = hkString_strLen("PC_32");
     if (n > 0xffff)
         n = 0xffff;
@@ -133,12 +133,12 @@ int WriteCompilerInfo(const char* name)
     outStream.WriteUInt16(iVersionLen);
     outStream.hkOArchive_writeRaw(versionStr.data, iVersionLen);
     S_Out f;
-    f.FUN_00dda6e0(name);
+    f.ConstructDisplaySerializeOStream_Class_00dda6e0(name);
     f.WriteInt(buffer.size);
     f.hkOArchive_writeRaw(buffer.data, buffer.size);
-    f.ReleaseReference_00d60590();
+    f.hkOArchive_Destruct();
     versionStr.clear(hkMemoryRouter_getInstance()->temp());
-    outStream.ReleaseReference_00d60590();
+    outStream.hkOArchive_Destruct();
     buffer.clear(hkMemoryRouter_getInstance()->heap());
     return 0;
 }

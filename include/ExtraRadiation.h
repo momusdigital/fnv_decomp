@@ -11,7 +11,7 @@ public:
 
     ExtraRadiation();
     ExtraRadiation(float afRadiation);
-    bool Compare_00436c40(BSExtraData* apCompare);
+    bool ExtraRadiation_Compare(BSExtraData* apCompare);
 
     float fRadiation; // src: XBOX_RETAIL_PDB +0xc (old: m_fRadiation)
 };

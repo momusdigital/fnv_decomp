@@ -256,18 +256,18 @@ struct Obj
     int Forward3(int oldJob, int jobOut, int waitStatus);
     int ForwardWithZero(int a, int b);
 };
-struct S_00d056a0_Elem
+struct S__Allocator_Elem
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     int unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c;
 };
-struct S_00d056a0
+struct S__Allocator_Class
 {
-    S_00d056a0_Elem* m_data;
+    S__Allocator_Elem* m_data;
     int m_iElementCount;
-    void UpdateFields_00d056a0();
+    void S__Allocator();
 };
 struct D057A0Element
 {
@@ -317,11 +317,11 @@ struct D057A0Queue
 };
 struct CallTarget
 {
-    int FUN_00d04390(int aiValue);
+    int wait_Class(int aiValue);
 };
 int __cdecl hkSemaphoreBusyWait_release(CallTarget* apTarget, int aiValue);
 void __cdecl hkSemaphoreBusyWait_release(int value, int flag);
-struct FUN_00d04450_cls
+struct hkJobQueue_View
 {
     int unk00;
 
@@ -338,7 +338,7 @@ struct FUN_00d04450_cls
 // over, cleared and the semaphore of that entry is released once for every
 // count that was pending.
 // ---------------------------------------------------------------------------
-// The semaphore object; only released through FUN_00d043c0.
+// The semaphore object; only released through hkSemaphoreBusyWait_release.
 struct FnvSemaphore;
 // Releases a semaphore count times.
 void hkSemaphoreBusyWait_release(FnvSemaphore* pSemaphore, int count);
@@ -405,7 +405,7 @@ struct SpawnedEntry
     unsigned char unk06;
     unsigned char unk07;
 };
-class FUN_00d04890_cls
+class hkQueue_hkJobQueue_JobQueueEntry
 {
   public:
     unsigned int unk00;
@@ -431,7 +431,7 @@ class FUN_00d04890_cls
     int LookupSpawnedEntry(const unsigned char* element);
 };
 void __cdecl hkSemaphoreBusyWait_release(int value, int flag);
-struct FUN_00d048e0_cls
+struct ProcessPendingEntries_Class
 {
     int unk00;
     int unk04;
@@ -637,7 +637,7 @@ struct D04B90World
     void AddObjectCopy(const D04B90Object* object, void* userData);
 };
 void __cdecl GetProcessorCount(unsigned int* out);
-class FUN_00d05450_cls
+class Init_Class
 {
   public:
     unsigned int m_00;
@@ -649,7 +649,7 @@ class FUN_00d05450_cls
     unsigned int m_10;
     unsigned int m_14;
 
-    FUN_00d05450_cls* Init();
+    Init_Class* Init();
 };
 // ---------------------------------------------------------------------------
 // InitHookTable
@@ -705,11 +705,11 @@ struct TargetObj
 };
 // The global handler array (17 entries) and the callbacks that go into it.
 extern HookFn g_hookTable[17];
-extern void __cdecl hookDefault_00d01e50(void*, void*);
-extern void __cdecl hookA_00d96600(void*, void*);
-extern void __cdecl hookB_00d969e0(void*, void*);
-extern void __cdecl hookC_00d967a0(void*, void*);
-extern void __cdecl hookD_00d968e0(void*, void*);
+extern void __cdecl DispatchNodeByKind(void*, void*);
+extern void __cdecl PopPart(void*, void*);
+extern void __cdecl finishIntegrateJob(void*, void*);
+extern void __cdecl SplitRecord(void*, void*);
+extern void __cdecl TryCreateSubtype14Job(void*, void*);
 // Two more registration helpers, both cdecl with one pointer argument.
 void __cdecl hkpCollisionQueryJobQueueUtils_registerWithJobQueue(TargetObj* queue);
 void __cdecl hkpRayCastQueryJobQueueUtils_registerWithJobQueue(TargetObj* queue);
@@ -864,7 +864,7 @@ struct SubObj
     int m_i10;
     int m_i14;
     SubObj() throw();
-    void UpdateState_00d05b50(SrcCfg* p) throw();
+    void AssignArrayRecord(SrcCfg* p) throw();
 };
 struct PoolEntry
 {
@@ -917,8 +917,8 @@ struct D05490Array
 void hkDefaultPopJobFunc();
 void hkDefaultFinishJobFunc();
 void defaultPopDispatchFunc();
-void Runtime_UpdateState_00d04570();
-struct FUN_00d05490 : D05490Base
+void DispatchBySubtype();
+struct hkJobQueue : D05490Base
 {
     void FinishInit() throw();
 
@@ -977,7 +977,7 @@ struct FUN_00d05490 : D05490Base
     Slot16 m_slots[11];
     D05490Array m_aiIndexedValues;
 
-    FUN_00d05490(SrcCfg* a1) throw();
+    hkJobQueue(SrcCfg* a1) throw();
 };
 typedef int(__cdecl* DispatchHandler)(void*, void*, void*);
 int __cdecl defaultPopDispatchFunc(void* context, void* argument, void* item);
@@ -991,7 +991,7 @@ template <typename T> inline void hkDeallocateChunk(T* p, int n)
 }
 struct hkQueue128
 {
-    S_00d056a0_Elem* m_data;
+    S__Allocator_Elem* m_data;
     int m_pRayCursor;
     int m_pFirstNode;
     int m_pTail;
@@ -1002,9 +1002,9 @@ struct hkQueue128
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" unsigned long _DAT_0126835c;
-extern "C" const char str_010ccd90[];
-extern "C" const char str_010c41f8[];
+extern "C" unsigned long g_pMonitorStream;
+extern "C" const char str_TtGetNextJob[];
+extern "C" const char g_CFFCF0TimerEnd_010c41f8_2[];
 static __forceinline short& Ref212(Registry* r, unsigned char sub)
 {
     return reinterpret_cast<short*>(r)[sub];
@@ -1030,7 +1030,7 @@ struct LunaCallbackItem
     int unk0C;
     Item payload;
 };
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 extern "C" void __cdecl hkString_memCpy(void* dst, const void* src, int nbytes);
 struct TimerEntry
 {
@@ -1044,7 +1044,7 @@ struct ArrayOfJobs
     int m_iElementCount;
     int m_iCapacityState;
 };
-struct FUN_00d04bd0_cls : Owner
+struct addJobBatch_Class : Owner
 {
     int LookupSpawnedEntry(void* element);
     void RemoveItemReference(int index, Registry* set);
@@ -1052,7 +1052,7 @@ struct FUN_00d04bd0_cls : Owner
 };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStreamTls;
-struct S_00d05020_Job
+struct hkJobQueue_Job
 {
     int unk00;
     int unk04;
@@ -1087,9 +1087,9 @@ struct S_00d05020_Job
     int unk78;
     int unk7C;
 };
-struct S_00d05020_Queue
+struct hkJobQueue_Queue
 {
-    S_00d05020_Job* m_data;
+    hkJobQueue_Job* m_data;
     int m_pRayCursor;
     int m_pFirstNode;
     int m_pTail;
@@ -1105,7 +1105,7 @@ struct S_00d05020_Queue
             hkQueue_struct_hkJobQueue_JobQueueEntry_setCapacity(m_pRayCursor * 2);
     }
 
-    void enqueueInFront(const S_00d05020_Job& element)
+    void enqueueInFront(const hkJobQueue_Job& element)
     {
         if (m_iNodeCount >= m_pRayCursor)
             increaseCapacity();
@@ -1116,7 +1116,7 @@ struct S_00d05020_Queue
         m_iNodeCount++;
     }
 
-    void enqueue(const S_00d05020_Job& element)
+    void enqueue(const hkJobQueue_Job& element)
     {
         if (m_iNodeCount >= m_pRayCursor)
             increaseCapacity();
@@ -1126,7 +1126,7 @@ struct S_00d05020_Queue
         m_iNodeCount++;
     }
 };
-struct S_00d05020_DynamicData
+struct hkJobQueue_DynamicData
 {
     short m_sQueueCounts[8];
     int unk10;
@@ -1136,14 +1136,14 @@ struct S_00d05020_DynamicData
     int unk20;
     int unk24;
     int unk28;
-    S_00d05020_Queue m_kQueues[8];
+    hkJobQueue_Queue m_kQueues[8];
 };
-struct S_00d05020_JobQueue
+struct hkJobQueue_JobQueue
 {
-    S_00d05020_DynamicData* hkJobQueue_lockQueue(char* dynamicDataStorage);
-    int LookupSpawnedEntry(const S_00d05020_Job& element);
-    int hkJobQueue_findJobInternal(int queueIndexOfNewJob, S_00d05020_DynamicData* data, int waitStatus, S_00d05020_Job& jobOut);
-    int hkJobQueue_finishAddAndGetNextJob(int oldJobType, int priority, S_00d05020_Job& jobInOut, int waitStatus);
+    hkJobQueue_DynamicData* hkJobQueue_lockQueue(char* dynamicDataStorage);
+    int LookupSpawnedEntry(const hkJobQueue_Job& element);
+    int hkJobQueue_findJobInternal(int queueIndexOfNewJob, hkJobQueue_DynamicData* data, int waitStatus, hkJobQueue_Job& jobOut);
+    int hkJobQueue_finishAddAndGetNextJob(int oldJobType, int priority, hkJobQueue_Job& jobInOut, int waitStatus);
 };
 
 // hkBase.lib debug info; byte-exact with the game under the Havok release flags.
@@ -1281,7 +1281,7 @@ class JobDispatcher
 };
 
 // @fnv 0x00d04590
-// src: HAVOK_LIB 0x00d04590
+// src: XBOX_RETAIL_PDB 0x00d04590
 // pdb: hkJobQueue::updateJobQueryRules | hkJobQueue.obj | retail, upstream name already matches, high
 // pdb locals: assertBuf, ostr
 void JobDispatcher::hkJobQueue_updateJobQueryRules()

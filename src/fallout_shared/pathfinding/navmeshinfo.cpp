@@ -10,7 +10,7 @@
 
 class NavMeshInfo;
 class TESObjectREFR;
-class NavMeshLookupView_00693d70;
+class NavMeshInfoMap_NavMeshLookupView;
 class TESObjectWEAP;
 class SandboxProcedureData;
 class InventoryStackRecord;
@@ -24,7 +24,7 @@ void __cdecl BSEndian(unsigned int* value, EndianSizeTag<4> tag);
 extern "C" void* __cdecl memcpy(void* destination, const void* source, size_t size);
 
 // 0x00693d70 is the NavMeshInfoMap lookup (map at +0x1c), not the static Pathing utility.
-class NavMeshLookupView_00693d70
+class NavMeshInfoMap_NavMeshLookupView
 {
   public:
     NavMeshInfo* FindReferenceByFormId();
@@ -44,6 +44,7 @@ void __cdecl operator delete(void* pointer);
 
 // The constructor and destructor store the BSSimpleArray<NavMeshInfo *,1024> vftable 0x0106b1a4.
 // @fnv 0x0069af10
+// src: XBOX_DEBUG_PDB 0x0069af10
 // pdb: BSSimpleArray<NavMeshInfo *,1024>::~BSSimpleArray<NavMeshInfo *,1024> | NavMesh_Util.obj | debug, call graph, high
 template <> BSSimpleArray<NavMeshInfo*, 1024>::~BSSimpleArray()
 {
@@ -96,7 +97,7 @@ void NavMeshInfo::SetFromPortalChunk(char* apChunkBuffer, TESFile* apFile, int a
         if (adjacentID)
         {
             ((BSSimpleArray<NavMeshInfo*, 1024>*)&AdjacentNavMeshes)->operator[](adjacentIndex) =
-                reinterpret_cast<NavMeshLookupView_00693d70*>(g_TES->GetActiveCell(adjacentID))->FindReferenceByFormId();
+                reinterpret_cast<NavMeshInfoMap_NavMeshLookupView*>(g_TES->GetActiveCell(adjacentID))->FindReferenceByFormId();
         }
         else
         {
@@ -122,7 +123,7 @@ void NavMeshInfo::SetFromPortalChunk(char* apChunkBuffer, TESFile* apFile, int a
             if (preferredID)
             {
                 ((BSSimpleArray<NavMeshInfo*, 1024>*)&PreferredAdjacentNavMeshes)->operator[](preferredIndex) =
-                    reinterpret_cast<NavMeshLookupView_00693d70*>(g_TES->GetActiveCell(preferredID))->FindReferenceByFormId();
+                    reinterpret_cast<NavMeshInfoMap_NavMeshLookupView*>(g_TES->GetActiveCell(preferredID))->FindReferenceByFormId();
             }
             else
             {
@@ -149,6 +150,7 @@ void NavMeshInfo::SetFromPortalChunk(char* apChunkBuffer, TESFile* apFile, int a
 }
 
 // @fnv 0x006b5ab0
+// src: XBOX_RETAIL_PDB 0x006b5ab0
 // pdb: NavMeshInfo::CopyTo | NavMeshInfo.obj | retail, upstream name already matches, high
 // pdb params: apDestInfo
 void NavMeshInfo::CopyTo(NavMeshInfo* apDestInfo)
@@ -182,9 +184,10 @@ void NavMeshInfo::CopyTo(NavMeshInfo* apDestInfo)
     }
 }
 
-// Initializes the array's vtable and calls FUN_006b3eb0 with 0 and false.
-// Default constructor for BSSimpleArray<NavMeshInfo*, 1024> that sets the vtable and calls FUN_006b3eb0 with 0 and false.
+// Initializes the array's vtable and calls BSSimpleArray_float_1024_InitialSetup with 0 and false.
+// Default constructor for BSSimpleArray<NavMeshInfo*, 1024> that sets the vtable and calls BSSimpleArray_float_1024_InitialSetup with 0 and false.
 // @fnv 0x0069aee0
+// src: XBOX_DEBUG_PDB 0x0069aee0
 // pdb: BSSimpleArray<NavMeshInfo *,1024>::BSSimpleArray<NavMeshInfo *,1024> | NavMesh_Util.obj | debug, call graph, high
 template <> BSSimpleArray<NavMeshInfo*, 1024>::BSSimpleArray()
 {
@@ -193,6 +196,7 @@ template <> BSSimpleArray<NavMeshInfo*, 1024>::BSSimpleArray()
 
 // Deletes this NavMeshInfo object by calling delete on itself.
 // @fnv 0x006b6390
+// src: GUESS 0x006b6390 (confidence: medium)
 // pdb: NavMeshInfo::~NavMeshInfo | NavMeshInfo.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to NavMeshInfo::`scalar deleting destructor'
 inline void NavMeshInfo::Delete()
@@ -209,17 +213,17 @@ struct NavmeshinfoOffset08View
     unsigned int GetFlags();
 };
 
-struct FUN_0069c460_shell
+struct GetBoundsChunkSize_Class
 {
     int NavMeshBounds_GetBoundsChunkSize();
 };
 
 // Computes a size by summing fixed offsets with flag counts from the ArrSI objects at offsets 0x28 and 0x18 scaled by 0xc and 6.
 // @fnv 0x0069c460
-// src: XBOX_PDB 0x0069c460
+// src: XBOX_DEBUG_PDB 0x0069c460
 // pdb: NavMeshBounds::GetBoundsChunkSize | NavMeshBounds.obj | debug, upstream name already matches, high
 // pdb locals: isize
-int FUN_0069c460_shell::NavMeshBounds_GetBoundsChunkSize()
+int GetBoundsChunkSize_Class::NavMeshBounds_GetBoundsChunkSize()
 {
     int result = 0;
     result += 0x18;
@@ -230,24 +234,24 @@ int FUN_0069c460_shell::NavMeshBounds_GetBoundsChunkSize()
     return result;
 }
 
-namespace fnv_006b4e10 {
+namespace fnv_GetPortalChunkSize {
 // Exe 0x006b4e10: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct NavmeshinfoOffset08View
 {
     unsigned int GetFlags();
 };
 
-class FUN_006b4e10_shell
+class GetPortalChunkSize_Class
 {
   public:
     unsigned int NavMeshInfo_GetMeshDataSize();
 };
 
 // @fnv 0x006b4e10
-// src: COMMUNITY 0x006b4e10
+// src: XBOX_DEBUG_PDB 0x006b4e10
 // pdb: NavMeshInfo::GetPortalChunkSize | NavMeshInfo.obj | debug, object-file gap fill, medium
 // pdb locals: isize
-unsigned int FUN_006b4e10_shell::NavMeshInfo_GetMeshDataSize()
+unsigned int GetPortalChunkSize_Class::NavMeshInfo_GetMeshDataSize()
 {
     unsigned int v = 0;
     v += 4;
@@ -258,42 +262,42 @@ unsigned int FUN_006b4e10_shell::NavMeshInfo_GetMeshDataSize()
     v += ((NavmeshinfoOffset08View*)((char*)this + 0x44))->GetFlags() * 4;
     return v;
 }
-}  // namespace fnv_006b4e10
+}  // namespace fnv_GetPortalChunkSize
 
-namespace fnv_006b5a90 {
+namespace fnv_NavMesh_GetNumDoorPortals {
 // Exe 0x006b5a90: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct NavmeshinfoOffset08View
 {
     unsigned int GetFlags();
 };
 
-struct FUN_006b5a90_shell
+struct NavMesh_GetNumDoorPortals_Class
 {
     unsigned int NavMesh_GetNumDoorPortals();
 };
 
 // @fnv 0x006b5a90
 // src: COMMUNITY 0x006b5a90
-unsigned int FUN_006b5a90_shell::NavMesh_GetNumDoorPortals()
+unsigned int NavMesh_GetNumDoorPortals_Class::NavMesh_GetNumDoorPortals()
 {
     return ((NavmeshinfoOffset08View*)((char*)this + 0x58))->GetFlags();
 }
-}  // namespace fnv_006b5a90
+}  // namespace fnv_NavMesh_GetNumDoorPortals
 
-struct FUN_006b4850_t : public NavMeshBounds
+struct NavMeshBounds_Destroy_Class : public NavMeshBounds
 {
-    void FUN_0069bda0();
+    void NavMeshBounds_Destruct();
     void* NavMeshBounds_Destroy(unsigned int flags);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_0069bda0, then deallocates this if flags has bit 1 set, and returns this.
+// Calls NavMeshBounds_Destruct, then deallocates this if flags has bit 1 set, and returns this.
 // @fnv 0x006b4850
 // src: COMMUNITY 0x006b4850
 // pdb: NavMeshBounds::~NavMeshBounds | NavMeshBounds.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to NavMeshBounds::`scalar deleting destructor'
-void* FUN_006b4850_t::NavMeshBounds_Destroy(unsigned int flags)
+void* NavMeshBounds_Destroy_Class::NavMeshBounds_Destroy(unsigned int flags)
 {
-    FUN_0069bda0();
+    NavMeshBounds_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -315,6 +319,7 @@ struct NavMeshInfoSaveShell : NavMeshInfo
 };
 
 // @fnv 0x006b4e80
+// src: XBOX_DEBUG_PDB 0x006b4e80
 // pdb: NavMeshInfo::FillPortalChunk | NavMeshInfo.obj | debug, object-file gap fill, medium
 // pdb params: apChunkBuffer
 // pdb locals: itempint, isize, pinfo, pdoor, i, spmesh
@@ -341,7 +346,7 @@ void NavMeshInfoSaveShell::SaveToBuffer(char* apData)
                     NavMeshPtr navMeshPtr;
                     if (((NavMeshInfoHelper*)pInfo)->AcquireNavMesh(navMeshPtr))
                     {
-                        uiTemp = ((TESForm*)(unsigned int)navMeshPtr)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                        uiTemp = ((TESForm*)(unsigned int)navMeshPtr)->GetFormID_0084e3a0_2();
                         if (TESForm_QEndianSwapOnSave())
                             BSEndian(&uiTemp, EndianSizeTag<4>());
                         *(unsigned int*)apData = uiTemp;
@@ -362,7 +367,7 @@ void NavMeshInfoSaveShell::SaveToBuffer(char* apData)
                     NavMeshPtr navMeshPtr;
                     if (((NavMeshInfoHelper*)pInfo)->AcquireNavMesh(navMeshPtr))
                     {
-                        uiTemp = ((TESForm*)(unsigned int)navMeshPtr)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                        uiTemp = ((TESForm*)(unsigned int)navMeshPtr)->GetFormID_0084e3a0_2();
                         if (TESForm_QEndianSwapOnSave())
                             BSEndian(&uiTemp, EndianSizeTag<4>());
                         *(unsigned int*)apData = uiTemp;
@@ -382,7 +387,7 @@ void NavMeshInfoSaveShell::SaveToBuffer(char* apData)
                     pRefr = (TESObjectREFR*)*((Arr*)&ConnectedDoors)->GetAt(k);
                     if (pRefr)
                     {
-                        uiTemp = ((TESForm*)pRefr)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                        uiTemp = ((TESForm*)pRefr)->GetFormID_0084e3a0_2();
                         if (TESForm_QEndianSwapOnSave())
                             BSEndian(&uiTemp, EndianSizeTag<4>());
                         *(unsigned int*)apData = uiTemp;
@@ -398,24 +403,25 @@ void NavMeshInfoSaveShell::SaveToBuffer(char* apData)
     }
 }
 
-struct FUN_0069c4c0_shell
+struct FillBoundsChunk_Class
 {
     void WriteToBuffer(char* buffer);
 };
 
 void* __cdecl __memcpy(void* destination, const void* source, unsigned int size);
 
-struct FUN_006b48f0_shell : public NavMeshInfo
+struct NavMeshInfo_View : public NavMeshInfo
 {
     void WriteToChunkBuffer(char* apChunkBuffer);
 };
 
-// Serializes uiFlags, form IDs, a NiPoint3, optional bounds data and a float into apChunkBuffer, byte-swapping each value when FUN_00401500 is true.
+// Serializes uiFlags, form IDs, a NiPoint3, optional bounds data and a float into apChunkBuffer, byte-swapping each value when TESForm_QEndianSwapOnSave is true.
 // @fnv 0x006b48f0
+// src: XBOX_DEBUG_PDB 0x006b48f0
 // pdb: NavMeshInfo::FillInfoChunk | NavMeshInfo.obj | debug, object-file gap fill, medium
 // pdb params: apChunkBuffer
 // pdb locals: itempint, ftempFloat, temppoint
-void FUN_006b48f0_shell::WriteToChunkBuffer(char* apChunkBuffer)
+void NavMeshInfo_View::WriteToChunkBuffer(char* apChunkBuffer)
 {
     unsigned int itempint;
     float ftempFloat;
@@ -430,8 +436,8 @@ void FUN_006b48f0_shell::WriteToChunkBuffer(char* apChunkBuffer)
 
     if (this->pNavMesh)
     {
-        if (reinterpret_cast<TESForm*>(this->pNavMesh)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() != this->NavMeshID)
-            this->NavMeshID = reinterpret_cast<TESForm*>(this->pNavMesh)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+        if (reinterpret_cast<TESForm*>(this->pNavMesh)->GetFormID_0084e3a0_2() != this->NavMeshID)
+            this->NavMeshID = reinterpret_cast<TESForm*>(this->pNavMesh)->GetFormID_0084e3a0_2();
     }
 
     itempint = this->NavMeshID;
@@ -440,7 +446,7 @@ void FUN_006b48f0_shell::WriteToChunkBuffer(char* apChunkBuffer)
     __memcpy(apChunkBuffer, &itempint, 4);
     apChunkBuffer += 4;
 
-    this->ParentSpaceID = this->pParentSpace->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    this->ParentSpaceID = this->pParentSpace->GetFormID_0084e3a0_2();
     itempint = this->ParentSpaceID;
     if (TESForm_QEndianSwapOnSave())
         BSEndian(&itempint, EndianSizeTag<4>());
@@ -465,8 +471,8 @@ void FUN_006b48f0_shell::WriteToChunkBuffer(char* apChunkBuffer)
 
     if (this->pBounds)
     {
-        reinterpret_cast<FUN_0069c4c0_shell*>(this->pBounds)->WriteToBuffer(apChunkBuffer);
-        apChunkBuffer += reinterpret_cast<FUN_0069c460_shell*>(this->pBounds)->NavMeshBounds_GetBoundsChunkSize();
+        reinterpret_cast<FillBoundsChunk_Class*>(this->pBounds)->WriteToBuffer(apChunkBuffer);
+        apChunkBuffer += reinterpret_cast<GetBoundsChunkSize_Class*>(this->pBounds)->NavMeshBounds_GetBoundsChunkSize();
     }
 
     ftempFloat = this->fPreferredPercent;
@@ -476,22 +482,23 @@ void FUN_006b48f0_shell::WriteToChunkBuffer(char* apChunkBuffer)
     apChunkBuffer += 4;
 }
 
-struct FUN_006b4b50_shell : public NavMeshInfo
+struct SetFromInfoChunk_Class : public NavMeshInfo
 {
     void LoadNavMeshInfo(char*, TESFile*, int);
 };
 
 void* __cdecl __memcpy(void* destination, const void* source, unsigned int size);
 
-struct FUN_0069c8f0_shell
+struct SetFromBoundsChunk_Class
 {
     void NavMeshBounds_SetFromBoundsChunk(char* apChunkBuffer, TESFile* file, int aiFileVersionNumber);
 };
 
 // @fnv 0x006b4b50
+// src: XBOX_DEBUG_PDB 0x006b4b50
 // pdb: NavMeshInfo::SetFromInfoChunk | NavMeshInfo.obj | debug, object-file gap fill, medium
 // pdb params: apChunkBuffer, apFile, aiFileVersionNumber
-void FUN_006b4b50_shell::LoadNavMeshInfo(char* apChunkBuffer, TESFile* apFile, int aiFileVersionNumber)
+void SetFromInfoChunk_Class::LoadNavMeshInfo(char* apChunkBuffer, TESFile* apFile, int aiFileVersionNumber)
 {
     __memcpy(&this->uiFlags, apChunkBuffer, 4);
     if (apFile->GetChunkData())
@@ -539,8 +546,8 @@ void FUN_006b4b50_shell::LoadNavMeshInfo(char* apChunkBuffer, TESFile* apFile, i
         if (!this->pBounds)
             this->pBounds = new NavMeshBounds;
 
-        ((FUN_0069c8f0_shell*)this->pBounds)->NavMeshBounds_SetFromBoundsChunk(apChunkBuffer, apFile, aiFileVersionNumber);
-        apChunkBuffer += ((FUN_0069c460_shell*)this->pBounds)->NavMeshBounds_GetBoundsChunkSize();
+        ((SetFromBoundsChunk_Class*)this->pBounds)->NavMeshBounds_SetFromBoundsChunk(apChunkBuffer, apFile, aiFileVersionNumber);
+        apChunkBuffer += ((GetBoundsChunkSize_Class*)this->pBounds)->NavMeshBounds_GetBoundsChunkSize();
     }
 
     if (aiFileVersionNumber >= 10)
@@ -554,64 +561,65 @@ void FUN_006b4b50_shell::LoadNavMeshInfo(char* apChunkBuffer, TESFile* apFile, i
     }
 }
 
-// FUN_0069bcf0 - default constructor of a non-polymorphic class.
+// NavMeshBounds_View - default constructor of a non-polymorphic class.
 // Disassembly facts:
 //   - __thiscall, no stack args, returns this (mov eax,[ebp-0x10] epilogue)
 //   - no vtable store -> non-polymorphic
 //   - ctor-call on this+0x00 and this+0x0C with 3 float args each
-//     (globals D_01015f5c x3 then D_01016970 x3)
+//     (globals D_g_fMaxFallDistance80F x3 then D_g_fPrjMaxDistance x3)
 //   - ctor-call on this+0x18 (0x69cd10), no args
 //   - EH scope state 0 set right after, covering only the call on
 //     this+0x28 (0x49f1c0) -> member at +0x18 has a non-trivial dtor
 //     (unwind funclet destroys it), member at +0x28 ctor is last.
 
-extern float D_01015f5c;
-extern float D_01016970;
+extern float D_g_fMaxFallDistance80F;
+extern float D_g_fPrjMaxDistance;
 
-struct FUN_0069cd10
+struct ConstructBoundsTriangleArray_Class
 {
     void* unk00;
     void* unk04;
     void* unk08;
     void* unk0C;
-    FUN_0069cd10();
-    ~FUN_0069cd10();
+    ConstructBoundsTriangleArray_Class();
+    ~ConstructBoundsTriangleArray_Class();
 };
 
-struct FUN_0049f1c0
+struct BSSimpleArray_NiPoint3_1024_View
 {
     void* unk00;
-    FUN_0049f1c0();
+    BSSimpleArray_NiPoint3_1024_View();
 };
 
-class FUN_0069bcf0
+class NavMeshBounds_View
 {
   public:
     NiPoint3 unk00;
     NiPoint3 unk0C;
-    FUN_0069cd10 unk18;
-    FUN_0049f1c0 unk28;
+    ConstructBoundsTriangleArray_Class unk18;
+    BSSimpleArray_NiPoint3_1024_View unk28;
 
-    FUN_0069bcf0();
+    NavMeshBounds_View();
 };
 
 // @fnv 0x0069bcf0
+// src: XBOX_DEBUG_PDB 0x0069bcf0
 // pdb: NavMeshBounds::NavMeshBounds | NavMeshBounds.obj | debug, call graph, medium
-FUN_0069bcf0::FUN_0069bcf0() : unk00(D_01015f5c, D_01015f5c, D_01015f5c), unk0C(D_01016970, D_01016970, D_01016970)
+NavMeshBounds_View::NavMeshBounds_View() : unk00(D_g_fMaxFallDistance80F, D_g_fMaxFallDistance80F, D_g_fMaxFallDistance80F), unk0C(D_g_fPrjMaxDistance, D_g_fPrjMaxDistance, D_g_fPrjMaxDistance)
 {}
 
 struct MeshCell
 {
-    int FUN_0054ddd0();
-    int FUN_00544c60();
-    int FUN_00544c30();
+    int GetParentWorldSpace_0054ddd0();
+    int GetDataY();
+    int GetDataX();
 };
 struct MeshTriangle
 {
     bool NavMeshTriangle_HasEdgeExtraInfo();
     bool HasFlag40();
     bool IsEdgeFlagSet(int);
-    unsigned short GetEdgeExtraInfo_0068f2c0(int);
+    unsigned short GetNeighbor(int);
 };
 struct NavInfo;
 struct NavInfoPointer
@@ -628,25 +636,25 @@ struct MeshSource
 {
     TESForm* GetDoorForm();
     unsigned int NavMesh_GetTriangleCount();
-    MeshTriangle* FUN_005582f0(unsigned short);
+    MeshTriangle* NavMesh_GetTriangle(unsigned short);
     MeshLink* GetEdge(unsigned short);
     unsigned int NavMesh_GetNumDoorPortals();
-    NavInfo* const& FUN_0068f6b0(unsigned short);
-    MeshCell* FUN_0059bb30();
+    NavInfo* const& GetEdge_0068f6b0(unsigned short);
+    MeshCell* GetThreadID_0059bb30();
     unsigned int GetArrFlags();
-    const NiPoint3& GetVertex_0068f0a0(unsigned short);
-    bool FUN_00440d80();
+    const NiPoint3& Vertex_0068f0a0(unsigned short);
+    bool IsDeleted_00440d80_2();
 };
 struct MeshArray
 {
     int unk00;
     NavInfo** buffer;
     unsigned int size, capacity;
-    void FUN_008454f0(bool);
-    unsigned int FUN_0044ddc0();
-    NavInfo*& FUN_00877a30(unsigned int);
+    void Clear_Class_008454f0(bool);
+    unsigned int GetFlags_0044ddc0_2();
+    NavInfo*& NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int);
     void BSSimpleArray_Actor_1024_RemoveFast(unsigned int, bool);
-    void FUN_007cb2e0(NavInfo* const&);
+    void AddUninitialized(NavInfo* const&);
 };
 struct NavInfo
 {
@@ -658,13 +666,13 @@ struct NavInfo
     MeshArray adjacent, preferredAdjacent, doors;
     void* mesh;
     NavMeshBounds* bounds;
-    bool FUN_00690860(NavMeshPtr&);
-    void FUN_00693ef0(bool);
+    bool AcquireNavMesh(NavMeshPtr&);
+    void SetCollisionDisabled_00693ef0(bool);
     void BaseProcess_SetLastTimeProcessed(float);
-    void FUN_004534f0(bool);
+    void Revert_004534f0(bool);
     void NavMeshInfo_CreateFromNavMesh(MeshSource*);
 };
-extern NiPoint3 DAT_011f426c;
+extern NiPoint3 ZERO_011f426c;
 int PackShortPair(int, int);
 // Resets this NavInfo and rebuilds its id, parent, adjacency, doors, cell key, point and preferred ratio from the given mesh source.
 // @fnv 0x006b5560
@@ -674,25 +682,25 @@ int PackShortPair(int, int);
 // pdb locals: isize, iverts, itrisize, i, btriPreferred, ptri, e, pextraInfo, spotherMesh, baddPortal, iotherSize, k, ipreferredTris
 void NavInfo::NavMeshInfo_CreateFromNavMesh(MeshSource* apNavMesh)
 {
-    id = reinterpret_cast<TESForm*>(apNavMesh)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    id = reinterpret_cast<TESForm*>(apNavMesh)->GetFormID_0084e3a0_2();
     parent = apNavMesh->GetDoorForm();
-    parentId = apNavMesh->GetDoorForm()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    adjacent.FUN_008454f0(true);
-    preferredAdjacent.FUN_008454f0(true);
-    doors.FUN_008454f0(true);
+    parentId = apNavMesh->GetDoorForm()->GetFormID_0084e3a0_2();
+    adjacent.Clear_Class_008454f0(true);
+    preferredAdjacent.Clear_Class_008454f0(true);
+    doors.Clear_Class_008454f0(true);
     flags = 0;
     if (bounds)
     {
         delete bounds;
         bounds = 0;
     }
-    if (reinterpret_cast<TESForm*>(apNavMesh)->FUN_00440da0())
-        FUN_00693ef0(true);
+    if (reinterpret_cast<TESForm*>(apNavMesh)->GetDisabled_00440da0_2())
+        SetCollisionDisabled_00693ef0(true);
     {
         unsigned int count = apNavMesh->NavMesh_GetTriangleCount();
         for (unsigned int i = 0; i < count; ++i)
         {
-            MeshTriangle* triangle = apNavMesh->FUN_005582f0((unsigned short)i);
+            MeshTriangle* triangle = apNavMesh->NavMesh_GetTriangle((unsigned short)i);
             if (!triangle->NavMeshTriangle_HasEdgeExtraInfo())
                 continue;
             bool isPreferred = triangle->HasFlag40();
@@ -700,27 +708,27 @@ void NavInfo::NavMeshInfo_CreateFromNavMesh(MeshSource* apNavMesh)
             {
                 if (!triangle->IsEdgeFlagSet(edge))
                     continue;
-                MeshLink* link = apNavMesh->GetEdge(triangle->GetEdgeExtraInfo_0068f2c0(edge));
+                MeshLink* link = apNavMesh->GetEdge(triangle->GetNeighbor(edge));
                 if (link->info.NavMeshTriangleEdgePortal_IsValid())
                 {
                     bool add3 = true;
                     NavMeshPtr reference;
-                    if (link->info.pointer->FUN_00690860(reference))
+                    if (link->info.pointer->AcquireNavMesh(reference))
                     {
-                        if (reinterpret_cast<MeshSource*>(reference.Modelloader_GetReferencedThis())->FUN_00440d80())
+                        if (reinterpret_cast<MeshSource*>(reference.Modelloader_GetReferencedThis())->IsDeleted_00440d80_2())
                             add3 = false;
                         else if (isPreferred)
                         {
-                            unsigned int size = adjacent.FUN_0044ddc0();
+                            unsigned int size = adjacent.GetFlags_0044ddc0_2();
                             for (unsigned int j = 0; j < size; ++j)
-                                if (adjacent.FUN_00877a30(j) == link->info.pointer)
+                                if (adjacent.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(j) == link->info.pointer)
                                 {
                                     adjacent.BSSimpleArray_Actor_1024_RemoveFast(j, true);
                                     break;
                                 }
-                            size = preferredAdjacent.FUN_0044ddc0();
+                            size = preferredAdjacent.GetFlags_0044ddc0_2();
                             for (unsigned int k = 0; k < size; ++k)
-                                if (preferredAdjacent.FUN_00877a30(k) == link->info.pointer)
+                                if (preferredAdjacent.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(k) == link->info.pointer)
                                 {
                                     add3 = false;
                                     break;
@@ -728,9 +736,9 @@ void NavInfo::NavMeshInfo_CreateFromNavMesh(MeshSource* apNavMesh)
                         }
                         else
                         {
-                            unsigned int sizeOther = adjacent.FUN_0044ddc0();
+                            unsigned int sizeOther = adjacent.GetFlags_0044ddc0_2();
                             for (unsigned int m = 0; m < sizeOther; ++m)
-                                if (adjacent.FUN_00877a30(m) == link->info.pointer)
+                                if (adjacent.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(m) == link->info.pointer)
                                 {
                                     add3 = false;
                                     break;
@@ -742,9 +750,9 @@ void NavInfo::NavMeshInfo_CreateFromNavMesh(MeshSource* apNavMesh)
                     if (add3)
                     {
                         if (isPreferred)
-                            preferredAdjacent.FUN_007cb2e0(link->info.pointer);
+                            preferredAdjacent.AddUninitialized(link->info.pointer);
                         else
-                            adjacent.FUN_007cb2e0(link->info.pointer);
+                            adjacent.AddUninitialized(link->info.pointer);
                     }
                 }
             }
@@ -755,18 +763,18 @@ void NavInfo::NavMeshInfo_CreateFromNavMesh(MeshSource* apNavMesh)
             flags &= ~8;
         count = apNavMesh->NavMesh_GetNumDoorPortals();
         for (unsigned int d = 0; d < count; ++d)
-            doors.FUN_007cb2e0(apNavMesh->FUN_0068f6b0((unsigned short)d));
+            doors.AddUninitialized(apNavMesh->GetEdge_0068f6b0((unsigned short)d));
     }
-    if (apNavMesh->FUN_0059bb30()->FUN_0054ddd0())
-        cellKey = PackShortPair(apNavMesh->FUN_0059bb30()->FUN_00544c30(), apNavMesh->FUN_0059bb30()->FUN_00544c60());
+    if (apNavMesh->GetThreadID_0059bb30()->GetParentWorldSpace_0054ddd0())
+        cellKey = PackShortPair(apNavMesh->GetThreadID_0059bb30()->GetDataX(), apNavMesh->GetThreadID_0059bb30()->GetDataY());
     else
         cellKey = 0;
-    point = DAT_011f426c;
+    point = ZERO_011f426c;
     unsigned int vertices = apNavMesh->GetArrFlags();
     if (vertices > 0)
     {
         for (unsigned int v = 0; v < vertices; ++v)
-            point.ComputeValue_0063c8a0(apNavMesh->GetVertex_0068f0a0((unsigned short)v));
+            point.AddTo_0063c8a0(apNavMesh->Vertex_0068f0a0((unsigned short)v));
         point.ScaleByInverse((float)vertices);
     }
     unsigned int triangles = apNavMesh->NavMesh_GetTriangleCount();
@@ -775,11 +783,11 @@ void NavInfo::NavMeshInfo_CreateFromNavMesh(MeshSource* apNavMesh)
         unsigned int preferredCount = 0;
         for (unsigned int t = 0; t < triangles; ++t)
         {
-            MeshTriangle* triangle2 = apNavMesh->FUN_005582f0((unsigned short)t);
+            MeshTriangle* triangle2 = apNavMesh->NavMesh_GetTriangle((unsigned short)t);
             if (triangle2->HasFlag40())
                 ++preferredCount;
         }
         BaseProcess_SetLastTimeProcessed((float)preferredCount / (float)triangles);
     }
-    FUN_004534f0(true);
+    Revert_004534f0(true);
 }

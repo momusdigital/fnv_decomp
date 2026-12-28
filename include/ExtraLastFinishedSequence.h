@@ -10,7 +10,7 @@ public:
     virtual bool Compare(BSExtraData* extra);
 
     ExtraLastFinishedSequence(const char* apName);
-    bool Compare_00435310(BSExtraData* arg);
+    bool ExtraLastFinishedSequence_Compare(BSExtraData* arg);
 
     char* name;
 };

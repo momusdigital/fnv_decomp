@@ -51,6 +51,7 @@ void TESSound::GenerateDefaultObjects()
 }
 
 // @fnv 0x005e2b70
+// src: XBOX_RETAIL_PDB 0x005e2b70
 // pdb: TESSound::TESSound | TESSound.obj | retail, upstream name already matches, high
 TESSound::TESSound()
 {
@@ -61,6 +62,7 @@ TESSound::TESSound()
 
 // Loads a SOUN record: reads the header, then handles EDID, OBND, FNAM, RNAM, SNDD, SNDX, ANAM, GNAM and HNAM chunks, converting endianness where required.
 // @fnv 0x005e3160
+// src: XBOX_RETAIL_PDB 0x005e3160
 // pdb: TESSound::Load | TESSound.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage, pmessage, tmpData

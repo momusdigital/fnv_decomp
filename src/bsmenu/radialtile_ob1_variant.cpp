@@ -72,32 +72,32 @@ inline bool BSString::Set(const char* apString, unsigned int aiMaxLen)
     return length != 0;
 }
 
-extern float FUN_00706e40();
-extern Tile* FUN_00706cd0();
+extern float GetRealScreenWidth();
+extern Tile* GetMenusRoot();
 extern int BSStringT_char_SPrintF(BSString*, const char*, ...);
 extern void Warning_005b5e40(const char*);
 
 // @fnv 0x00a216b0
-// src: XBOX_PDB 0x00a216b0
+// src: XBOX_RETAIL_PDB 0x00a216b0
 // pdb: RadialTile::SpecialBoundsCheck | RadialTile.obj | retail, string-set bridge, high
 // pdb params: fx, fy
 // pdb locals: fMinDegree, fMouseDegree, fMaxDegree, fMinMagnitude, pMenuRoot, fscalar, fFocusX, fFocusY, fMaxMagnitude, pValue, fMouseMagnitude, text
 bool Tile::RadialTile_SpecialBoundsCheck(float fx, float fy)
 {
-    float a = this->FUN_00a011b0(0x1004);
-    float h = this->FUN_00a011b0(0x1005);
-    float q = this->FUN_00a011b0(0x1006);
-    float a7 = this->FUN_00a011b0(0x1007);
-    float f = this->FUN_00a011b0(0x1008);
-    float p = this->FUN_00a011b0(0x1009);
+    float a = this->GetFloat_00a011b0(0x1004);
+    float h = this->GetFloat_00a011b0(0x1005);
+    float q = this->GetFloat_00a011b0(0x1006);
+    float a7 = this->GetFloat_00a011b0(0x1007);
+    float f = this->GetFloat_00a011b0(0x1008);
+    float p = this->GetFloat_00a011b0(0x1009);
 
-    float scale = FUN_00706e40();
+    float scale = GetRealScreenWidth();
     if (scale == 0.0f)
     {
         scale = 1.0f;
     }
 
-    Tile* s = FUN_00706cd0();
+    Tile* s = GetMenusRoot();
     if (s)
     {
         Tile::Value* t34 = (Tile::Value*)s->Tile_GetValue(0xfb1);

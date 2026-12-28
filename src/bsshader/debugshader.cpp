@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define CreateShader CreateShader_fnv_00bd23f0
+#define CreateShader DebugShader_CreateShader
 
 // bsshader/debugshader.cpp: BloodSplatterBeamShader, SpeedTreeFrondShaderX, DebugShaderLoader, DebugShaderInit and more (15 functions)
 #include "NiRefObject_inline.h"
@@ -97,6 +97,7 @@ inline const NiRTTI* NiRTTI::GetBaseRTTI() const
 }
 
 // @fnv 0x00bd1950
+// src: XBOX_RETAIL_PDB 0x00bd1950
 // pdb: DebugShader::DebugShader | DebugShader.obj | retail, call graph, high
 // pdb locals: i
 BloodSplatterBeamShader::BloodSplatterBeamShader()
@@ -136,11 +137,12 @@ bool BloodSplatterBeamShader::LoadStagesAndPasses()
 }
 
 // @fnv 0x00bd23f0
+// src: XBOX_RETAIL_PDB 0x00bd23f0
 // pdb: DebugShader::CreateShader | DebugShader.obj | retail, call graph, high
 // pdb locals: spShaderDecl, pshader
 BSShader* BloodSplatterBeamShader::CreateShader()
 {
-    NiD3DVertexDeclaration* decl = NiD3DVertexDeclaration::Create(DAT_011f9508, 2, 1);
+    NiD3DVertexDeclaration* decl = NiD3DVertexDeclaration::Create(g_pkRenderer_011f9508, 2, 1);
     decl->SetEntry(0, 0, NiShaderDeclaration::SHADERPARAM_NI_POSITION, NiShaderDeclaration::SPTYPE_FLOAT3, 0);
     decl->SetEntry(1, 7, NiShaderDeclaration::SHADERPARAM_NI_TEXCOORD0, NiShaderDeclaration::SPTYPE_FLOAT2, 0);
     decl->GetD3DDeclaration();
@@ -154,64 +156,65 @@ BSShader* BloodSplatterBeamShader::CreateShader()
 
 extern "C" void __cdecl _delete(void* ptr, int size);
 
-struct FUN_00bd23c0_shell
+struct DebugShader_View
 {
-    virtual ~FUN_00bd23c0_shell();
-    void FUN_00bd1ab0();
+    virtual ~DebugShader_View();
+    void DebugShader_Destruct();
     void* DebugShader_ScalarDtor(int);
 };
 
-// Calls FUN_00bd1ab0, then deletes this with size 0xc0 when arg has bit 0 set, and returns this.
+// Calls DebugShader_Destruct, then deletes this with size 0xc0 when arg has bit 0 set, and returns this.
 // @fnv 0x00bd23c0
 // src: XBOX_RETAIL_PDB 0x00bd23c0
 // pdb: DebugShader::`scalar deleting destructor' | DebugShader.obj | retail, object-file gap fill, high
-void* FUN_00bd23c0_shell::DebugShader_ScalarDtor(int arg)
+void* DebugShader_View::DebugShader_ScalarDtor(int arg)
 {
-    FUN_00bd1ab0();
+    DebugShader_Destruct();
     if (arg & 1)
         _delete(this, 0xc0);
     return this;
 }
 
-struct FUN_00bd2720_shell
+struct DistantLODShader
 {
     virtual void DistantLODShader_ReloadShaders();
 };
 
 // @fnv 0x00bd2720
-// src: XBOX_PDB 0x00bd2720
+// src: XBOX_DEBUG_PDB 0x00bd2720
 // pdb: DistantLODShader::ReloadShaders | DistantLODShader.obj | debug, upstream name already matches, high
-void FUN_00bd2720_shell::DistantLODShader_ReloadShaders()
+void DistantLODShader::DistantLODShader_ReloadShaders()
 {
     void** v = *(void***)this;
     ((void(__thiscall*)(void*))v[0x13c / 4])(this);
 }
 
-struct FUN_00bd3f80_shell
+struct SpeedTreeBranchShader
 {
     void SpeedTreeBranchShader_ReloadShaders();
 };
 extern int _fnv_particle_shader_renderer_level;
-typedef void(__thiscall* FUN_00bd3f80_Fn)(FUN_00bd3f80_shell*);
+typedef void(__thiscall* ReloadShaders_Fn)(SpeedTreeBranchShader*);
 // Calls virtual slots 81 and 87 on this, and slot 88 when _fnv_particle_shader_renderer_level is at least 2.
 // @fnv 0x00bd3f80
 // src: XBOX_RETAIL_PDB 0x00bd3f80
 // pdb: SpeedTreeBranchShader::ReloadShaders | SpeedTreeBranchShader.obj | retail, object-file gap fill, high
-void FUN_00bd3f80_shell::SpeedTreeBranchShader_ReloadShaders()
+void SpeedTreeBranchShader::SpeedTreeBranchShader_ReloadShaders()
 {
-    ((FUN_00bd3f80_Fn*)*(void***)this)[81](this);
-    ((FUN_00bd3f80_Fn*)*(void***)this)[87](this);
+    ((ReloadShaders_Fn*)*(void***)this)[81](this);
+    ((ReloadShaders_Fn*)*(void***)this)[87](this);
     if (_fnv_particle_shader_renderer_level >= 2)
-        ((FUN_00bd3f80_Fn*)*(void***)this)[88](this);
+        ((ReloadShaders_Fn*)*(void***)this)[88](this);
 }
 
-struct FUN_00bd2b40_class
+struct CallVirtualWithFieldAt84_Class
 {
     void CallVirtualWithMember();
 };
 
 // @fnv 0x00bd2b40
-void FUN_00bd2b40_class::CallVirtualWithMember()
+// src: GUESS 0x00bd2b40 (confidence: low)
+void CallVirtualWithFieldAt84_Class::CallVirtualWithMember()
 {
     void** vtbl = *(void***)this;
     void* arg = *(void**)((char*)this + 0x84);
@@ -221,6 +224,7 @@ void FUN_00bd2b40_class::CallVirtualWithMember()
 
 // Clears the vertex shader, both pixel shaders, the screen elements and all 16 texture pointers.
 // @fnv 0x00bd1ab0
+// src: XBOX_RETAIL_PDB 0x00bd1ab0
 // pdb: DebugShader::~DebugShader | DebugShader.obj | retail, object-file gap fill, high
 // pdb locals: i
 BloodSplatterBeamShader::~BloodSplatterBeamShader()
@@ -233,10 +237,10 @@ BloodSplatterBeamShader::~BloodSplatterBeamShader()
         m_pTextures[i] = 0;
 }
 
-extern unsigned int DAT_01202338;
-extern void* DAT_0126f74c;
+extern unsigned int g_uiDebugPixelShaderIndex;
+extern void* g_pCurrentShaderObject_0126f74c;
 
-class FUN_00bd1c50_cls
+class DebugShader
 {
   public:
     virtual void v00();
@@ -334,16 +338,16 @@ class FUN_00bd1c50_cls
 
 // Updates the first texture stage and pixel shader, then selects this render pass.
 // @fnv 0x00bd1c50
-// src: COMMUNITY 0x00bd1c50
+// src: XBOX_RETAIL_PDB 0x00bd1c50
 // pdb: DebugShader::UpdatePipeline | DebugShader.obj | retail, upstream name already matches, high
 // pdb params: apGeometry, apSkin, apBuffData, apState, apEffects, aWorld, aWorldBound
-int FUN_00bd1c50_cls::DebugShader_UpdatePipeline(int apGeometry, int apSkin, int apBuffData, int apState, int apEffects, int aWorld, int aWorldBound)
+int DebugShader::DebugShader_UpdatePipeline(int apGeometry, int apSkin, int apBuffData, int apState, int apEffects, int aWorld, int aWorldBound)
 {
     v59();
     m_5c->m_kStages.m_pBase[0].m_pObject->m_uiTextureStage = m_6c[m_bc];
-    NiD3DPixelShader* pObject = reinterpret_cast<NiD3DPixelShader*>(m_6c[18 + DAT_01202338]);
+    NiD3DPixelShader* pObject = reinterpret_cast<NiD3DPixelShader*>(m_6c[18 + g_uiDebugPixelShaderIndex]);
     m_5c->m_spPixelShader = pObject;
-    DAT_0126f74c = m_5c;
+    g_pCurrentShaderObject_0126f74c = m_5c;
     return 0;
 }
 
@@ -359,8 +363,8 @@ struct ShaderDescX
     ShaderMacroX kMacros[9];
 };
 
-void* FUN_00ec61c0(void* apDst, int aiValue, unsigned int auiSize);
-void FUN_00be0c00(const char* apFile, char* apPath);
+void* _fnv_zlib_memset_00ec61c0(void* apDst, int aiValue, unsigned int auiSize);
+void MakePath(const char* apFile, char* apPath);
 int sprintf_s(char* apBuffer, unsigned int auiSize, const char* apFormat, ...);
 
 class SpeedTreeFrondShaderX
@@ -370,8 +374,8 @@ class SpeedTreeFrondShaderX
     NiPointer<NiD3DVertexShader> m_pFrondVertexShaderVariants[4];
     NiPointer<NiD3DPixelShader> m_pFrondPixelShaderVariants[2];
 
-    NiD3DVertexShader* FUN_00be0fe0(char* apFilename, ShaderMacroX* apMacro, const char* apTarget, char* apCacheName);
-    NiD3DPixelShader* FUN_00be1750(char* apPath, ShaderMacroX* apMacros, const char* apProfile, char* apName);
+    NiD3DVertexShader* CompileVertexShaderHLSL(char* apFilename, ShaderMacroX* apMacro, const char* apTarget, char* apCacheName);
+    NiD3DPixelShader* CompilePixelShaderHLSL(char* apPath, ShaderMacroX* apMacros, const char* apProfile, char* apName);
     void SpeedTreeFrondShader_LoadShaders();
 };
 
@@ -386,19 +390,19 @@ void SpeedTreeFrondShaderX::SpeedTreeFrondShader_LoadShaders()
     kVertexShaders[0].pFile = "speedtree\\frond.v.hlsl";
     kVertexShaders[0].kMacros[0].Name = 0;
     kVertexShaders[0].kMacros[0].Definition = 0;
-    FUN_00ec61c0(&kVertexShaders[0].kMacros[1], 0, 0x40);
+    _fnv_zlib_memset_00ec61c0(&kVertexShaders[0].kMacros[1], 0, 0x40);
     kVertexShaders[1].pFile = "speedtree\\frond.v.hlsl";
     kVertexShaders[1].kMacros[0].Name = "FOG";
     kVertexShaders[1].kMacros[0].Definition = "";
     kVertexShaders[1].kMacros[1].Name = 0;
     kVertexShaders[1].kMacros[1].Definition = 0;
-    FUN_00ec61c0(&kVertexShaders[1].kMacros[2], 0, 0x38);
+    _fnv_zlib_memset_00ec61c0(&kVertexShaders[1].kMacros[2], 0, 0x38);
     kVertexShaders[2].pFile = "speedtree\\frond.v.hlsl";
     kVertexShaders[2].kMacros[0].Name = "PT";
     kVertexShaders[2].kMacros[0].Definition = "";
     kVertexShaders[2].kMacros[1].Name = 0;
     kVertexShaders[2].kMacros[1].Definition = 0;
-    FUN_00ec61c0(&kVertexShaders[2].kMacros[2], 0, 0x38);
+    _fnv_zlib_memset_00ec61c0(&kVertexShaders[2].kMacros[2], 0, 0x38);
     kVertexShaders[3].pFile = "speedtree\\frond.v.hlsl";
     kVertexShaders[3].kMacros[0].Name = "PT";
     kVertexShaders[3].kMacros[0].Definition = "";
@@ -406,17 +410,17 @@ void SpeedTreeFrondShaderX::SpeedTreeFrondShader_LoadShaders()
     kVertexShaders[3].kMacros[1].Definition = "";
     kVertexShaders[3].kMacros[2].Name = 0;
     kVertexShaders[3].kMacros[2].Definition = 0;
-    FUN_00ec61c0(&kVertexShaders[3].kMacros[3], 0, 0x30);
+    _fnv_zlib_memset_00ec61c0(&kVertexShaders[3].kMacros[3], 0, 0x30);
     kPixelShaders[0].pFile = "speedtree\\frond.p.hlsl";
     kPixelShaders[0].kMacros[0].Name = 0;
     kPixelShaders[0].kMacros[0].Definition = 0;
-    FUN_00ec61c0(&kPixelShaders[0].kMacros[1], 0, 0x40);
+    _fnv_zlib_memset_00ec61c0(&kPixelShaders[0].kMacros[1], 0, 0x40);
     kPixelShaders[1].pFile = "speedtree\\frond.p.hlsl";
     kPixelShaders[1].kMacros[0].Name = "FOG";
     kPixelShaders[1].kMacros[0].Definition = "";
     kPixelShaders[1].kMacros[1].Name = 0;
     kPixelShaders[1].kMacros[1].Definition = 0;
-    FUN_00ec61c0(&kPixelShaders[1].kMacros[2], 0, 0x38);
+    _fnv_zlib_memset_00ec61c0(&kPixelShaders[1].kMacros[2], 0, 0x38);
     char acPath[260];
     char acName[260];
 
@@ -424,9 +428,9 @@ void SpeedTreeFrondShaderX::SpeedTreeFrondShader_LoadShaders()
     {
         if (kVertexShaders[i].pFile)
         {
-            FUN_00be0c00(kVertexShaders[i].pFile, acPath);
+            MakePath(kVertexShaders[i].pFile, acPath);
             sprintf_s(acName, 0x104, "STFROND%03i.vso", i);
-            m_pFrondVertexShaderVariants[i] = FUN_00be0fe0(acPath, kVertexShaders[i].kMacros, "vs_1_1", acName);
+            m_pFrondVertexShaderVariants[i] = CompileVertexShaderHLSL(acPath, kVertexShaders[i].kMacros, "vs_1_1", acName);
         }
         else
         {
@@ -441,9 +445,9 @@ void SpeedTreeFrondShaderX::SpeedTreeFrondShader_LoadShaders()
         {
             if (kPixelShaders[i].pFile)
             {
-                FUN_00be0c00(kPixelShaders[i].pFile, acPath);
+                MakePath(kPixelShaders[i].pFile, acPath);
                 sprintf_s(acName, 0x104, "STFROND2%03i.pso", i);
-                m_pFrondPixelShaderVariants[i] = FUN_00be1750(acPath, kPixelShaders[i].kMacros, pPixelProfile, acName);
+                m_pFrondPixelShaderVariants[i] = CompilePixelShaderHLSL(acPath, kPixelShaders[i].kMacros, pPixelProfile, acName);
             }
             else
             {
@@ -457,9 +461,9 @@ void SpeedTreeFrondShaderX::SpeedTreeFrondShader_LoadShaders()
         {
             if (kPixelShaders[i].pFile)
             {
-                FUN_00be0c00(kPixelShaders[i].pFile, acPath);
+                MakePath(kPixelShaders[i].pFile, acPath);
                 sprintf_s(acName, 0x104, "STFROND%03i.pso", i);
-                m_pFrondPixelShaderVariants[i] = FUN_00be1750(acPath, kPixelShaders[i].kMacros, pPixelProfile, acName);
+                m_pFrondPixelShaderVariants[i] = CompilePixelShaderHLSL(acPath, kPixelShaders[i].kMacros, pPixelProfile, acName);
             }
             else
             {
@@ -471,12 +475,13 @@ void SpeedTreeFrondShaderX::SpeedTreeFrondShader_LoadShaders()
 
 struct DebugShaderLoader : BloodSplatterBeamShader
 {
-    NiD3DVertexShader* FUN_00be0fe0(char*, ShaderMacroX*, const char*, char*);
-    NiD3DPixelShader* FUN_00be1750(char*, ShaderMacroX*, const char*, char*);
+    NiD3DVertexShader* CompileVertexShaderHLSL(char*, ShaderMacroX*, const char*, char*);
+    NiD3DPixelShader* CompilePixelShaderHLSL(char*, ShaderMacroX*, const char*, char*);
     void LoadDebugShaders();
 };
 
 // @fnv 0x00bd16f0
+// src: XBOX_RETAIL_PDB 0x00bd16f0
 // pdb: DebugShader::LoadShaders | DebugShader.obj | retail, string-set bridge, high
 // pdb locals: pixelShaderParams, ptempFName, ptarget, vertexShaderParams, pixelShaderChannelMaskParams, pcacheFName
 void DebugShaderLoader::LoadDebugShaders()
@@ -488,29 +493,29 @@ void DebugShaderLoader::LoadDebugShaders()
     vertexDesc.pFile = "imagespace\\1x\\v\\base_old.v.hlsl";
     vertexDesc.kMacros[0].Name = 0;
     vertexDesc.kMacros[0].Definition = 0;
-    FUN_00ec61c0(&vertexDesc.kMacros[1], 0, 64);
-    FUN_00be0c00(vertexDesc.pFile, path);
+    _fnv_zlib_memset_00ec61c0(&vertexDesc.kMacros[1], 0, 64);
+    MakePath(vertexDesc.pFile, path);
     sprintf_s(name, 260, "DEBUG.vso");
-    m_spTreeVertexShader = FUN_00be0fe0(path, vertexDesc.kMacros, "vs_1_1", name);
+    m_spTreeVertexShader = CompileVertexShaderHLSL(path, vertexDesc.kMacros, "vs_1_1", name);
 
     ShaderDescX pixelDesc;
     pixelDesc.pFile = "imagespace\\1x\\p\\copy.p.hlsl";
     pixelDesc.kMacros[0].Name = 0;
     pixelDesc.kMacros[0].Definition = 0;
-    FUN_00ec61c0(&pixelDesc.kMacros[1], 0, 64);
-    FUN_00be0c00(pixelDesc.pFile, path);
+    _fnv_zlib_memset_00ec61c0(&pixelDesc.kMacros[1], 0, 64);
+    MakePath(pixelDesc.pFile, path);
     sprintf_s(name, 260, "DEBUG00.pso");
-    m_spPixelShaderVariants[0] = FUN_00be1750(path, pixelDesc.kMacros, profile, name);
+    m_spPixelShaderVariants[0] = CompilePixelShaderHLSL(path, pixelDesc.kMacros, profile, name);
 
     ShaderDescX maskedPixelDesc;
     maskedPixelDesc.pFile = "imagespace\\1x\\p\\copy.p.hlsl";
     maskedPixelDesc.kMacros[0].Name = "CHANNELMASK";
     maskedPixelDesc.kMacros[0].Definition = "";
     maskedPixelDesc.kMacros[1].Name = 0;
-    FUN_00ec61c0(&maskedPixelDesc.kMacros[1].Definition, 0, 60);
-    FUN_00be0c00(maskedPixelDesc.pFile, path);
+    _fnv_zlib_memset_00ec61c0(&maskedPixelDesc.kMacros[1].Definition, 0, 60);
+    MakePath(maskedPixelDesc.pFile, path);
     sprintf_s(name, 260, "DEBUG01.pso");
-    m_spPixelShaderVariants[1] = FUN_00be1750(path, maskedPixelDesc.kMacros, profile, name);
+    m_spPixelShaderVariants[1] = CompilePixelShaderHLSL(path, maskedPixelDesc.kMacros, profile, name);
 }
 
 struct QuadUpdate
@@ -539,7 +544,7 @@ inline bool SetScreenElementRectangle(NiScreenElements* geometry, int a, float b
 
 inline bool SetScreenElementTexture(NiScreenElements* geometry, int a, int b, float c, float d, float e, float f)
 {
-    return geometry->GetData()->FUN_00a88130(a, b, c, d, e, f);
+    return geometry->GetData()->SetTextures(a, b, c, d, e, f);
 }
 
 inline void FinishScreenElement(NiScreenElements* geometry)
@@ -553,17 +558,17 @@ struct DebugShaderInit : BloodSplatterBeamShader
     {
         return m_pMenuBackgroundScreenGeometry.m_pObject;
     }
-    bool FUN_00be0870();
+    bool BSShader_Initialize();
     bool DebugShader_Initialize();
 };
-extern const float DAT_011ae620;
+extern const float g_afChannelMask;
 // @fnv 0x00bd24c0
 // src: XBOX_RETAIL_PDB 0x00bd24c0
 // pdb: DebugShader::Initialize | DebugShader.obj | retail, string-set bridge, high
 // pdb locals: UpdateData, retval, uiConstantPoint4Flags
 bool DebugShaderInit::DebugShader_Initialize()
 {
-    bool result = FUN_00be0870();
+    bool result = BSShader_Initialize();
     QuadUpdate update;
     m_pMenuBackgroundScreenGeometry = new NiScreenElements(new NiScreenElementsData(false, false, 1, 1, 1, 4, 1, 2, 1));
     InsertScreenElement(m_pMenuBackgroundScreenGeometry.m_pObject, 4, 0, 0);
@@ -576,14 +581,14 @@ bool DebugShaderInit::DebugShader_Initialize()
     {
         m_spPixelConstantMap = new NiD3DShaderConstantMap(static_cast<void*>(m_pkD3DRenderer), 2);
         m_spPixelConstantMap.m_pObject
-            ->SetConstant("ChannelMask", 0x10000007, 0, 5, 1, "", 16, 4, &DAT_011ae620, 0);
+            ->SetConstant("ChannelMask", 0x10000007, 0, 5, 1, "", 16, 4, &g_afChannelMask, 0);
     }
     return result;
 }
 
 void LoadDebugShaders();
 // @fnv 0x00bd1940
-// src: COMMUNITY 0x00bd1940
+// src: XBOX_DEBUG_PDB 0x00bd1940
 // pdb: DebugShader::ReloadShaders | DebugShader.obj | debug, upstream name already matches, high
 void DebugShader_ReloadShaders()
 {
@@ -644,7 +649,7 @@ struct RenderRectangle
 
 struct RenderView
 {
-    void FUN_00a88020(int flags, float x, float y, float fWidth, float fHeight);
+    void SetRectangle(int flags, float x, float y, float fWidth, float fHeight);
     void NiScreenElementsData_UpdateBound();
 };
 
@@ -875,12 +880,12 @@ struct DisplayDevice
         reinterpret_cast<Function>(vtable[0x190 / 4])(this, bounds);
     }
 };
-extern "C" DisplayDevice* DAT_011f4748;
-extern "C" double DAT_01011588;
-extern "C" double DAT_01011598;
-extern "C" double DAT_0106b168;
-extern "C" double DAT_010760f0;
-extern "C" float DAT_010181bc;
+extern "C" DisplayDevice* ms_pRenderer_011f4748;
+extern "C" double kDouble_0p5_01011588;
+extern "C" double kDouble_m0p5;
+extern "C" double kDouble_0p49;
+extern "C" double kSlotSizeYScale;
+extern "C" float kFloat_0p05_010181bc;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
@@ -979,16 +984,16 @@ void RenderOwner::DrawSlots(void* destination)
     }
     else
     {
-        DisplayTarget* screen = DAT_011f4748->GetScreen();
+        DisplayTarget* screen = ms_pRenderer_011f4748->GetScreen();
         width = (float)screen->GetWidth();
-        height = DAT_011f4748->GetScreen()->GetHeight();
+        height = ms_pRenderer_011f4748->GetScreen()->GetHeight();
     }
 
     double ratio = height / width;
     float ratioClamped = Larger(1.0f, ratio);
     float horizontal = ratio / ratioClamped;
     float vertical = 1.0f / Second(1.0f, ratio);
-    RenderRectangle viewportRect = {DAT_010181bc, horizontal, vertical - 0.0500000007450580596923828125, 0.0f};
+    RenderRectangle viewportRect = {kFloat_0p05_010181bc, horizontal, vertical - 0.0500000007450580596923828125, 0.0f};
 
     NiPointer<RenderContext> context;
     context = this->context;
@@ -1006,19 +1011,19 @@ void RenderOwner::DrawSlots(void* destination)
 
             float fTileY = (float)(GetIndex() >> 2);
             float fTileX = (float)(GetIndex() & 3);
-            float bx = fTileX * DAT_01011588 - 1.0f;
-            float by = fTileY * DAT_01011598 + 1.0f;
-            float fSizeX = fScaleX * DAT_0106b168;
-            float fSizeY = fScaleY * DAT_010760f0;
-            context.m_pObject->GetView()->FUN_00a88020(0, bx, by, fSizeX, fSizeY);
+            float bx = fTileX * kDouble_0p5_01011588 - 1.0f;
+            float by = fTileY * kDouble_m0p5 + 1.0f;
+            float fSizeX = fScaleX * kDouble_0p49;
+            float fSizeY = fScaleY * kSlotSizeYScale;
+            context.m_pObject->GetView()->SetRectangle(0, bx, by, fSizeX, fSizeY);
             context.m_pObject->GetView()->NiScreenElementsData_UpdateBound();
             context.m_pObject->SetOwner(this);
             DrawFrame(context.m_pObject);
-            if ((DAT_011f4748->GetStatus() == 1 || DAT_011f4748->GetStatus() == 2) && DAT_011f4748->GetMode() == 1)
+            if ((ms_pRenderer_011f4748->GetStatus() == 1 || ms_pRenderer_011f4748->GetStatus() == 2) && ms_pRenderer_011f4748->GetMode() == 1)
             {
-                DAT_011f4748->PrepareFrame(&viewportRect);
+                ms_pRenderer_011f4748->PrepareFrame(&viewportRect);
             }
-            context.m_pObject->NiScreenElements_Draw(DAT_011f4748);
+            context.m_pObject->NiScreenElements_Draw(ms_pRenderer_011f4748);
             slots[GetIndex()] = 0;
             context.m_pObject->SetOwner(0);
         }

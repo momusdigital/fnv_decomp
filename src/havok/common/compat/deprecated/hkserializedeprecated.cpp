@@ -4,7 +4,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x00dba5f0
-// src: HAVOK_SRC 0x00dba5f0
+// src: XBOX_RETAIL_PDB 0x00dba5f0
 // pdb: hkSerializeDeprecated::loadOldPackfileOnHeap | hkSerializeDeprecated.obj | retail, upstream name already matches, high
 // pdb params: sr, details, errorOut
 int __stdcall hkSerializeDeprecated_loadOldPackfileOnHeap(int sr, int details, int errorOut)
@@ -21,6 +21,7 @@ int __stdcall hkSerializeDeprecated_loadOldPackfileOnHeap(int sr, int details, i
 
 // If c is non-null, writes error code 7 and a deprecation message string into it, then returns 0.
 // @fnv 0x00dba5d0
+// src: XBOX_RETAIL_PDB 0x00dba5d0
 // pdb: hkSerializeDeprecated::loadOldPackfile | hkSerializeDeprecated.obj | retail, vtable slot, high
 // pdb params: sr, details, errorOut
 int __stdcall ReportDeprecatedSerializeLoad(int sr, int details, int errorOut)
@@ -42,8 +43,8 @@ int __stdcall Hkserializedeprecated_ReturnOne(int a, int b, int c, int d, int e)
 }
 
 // @fnv 0x00dba5c0
-// src: GUESS 0x00dba5c0 (confidence: high)
-int __stdcall Object_ReturnZero_00dba5c0(int a)
+// src: GUESS 0x00dba5c0 (confidence: low)
+int __stdcall ReturnZeroWithOneArg(int a)
 {
     return 0;
 }

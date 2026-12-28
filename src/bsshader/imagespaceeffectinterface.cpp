@@ -8,7 +8,7 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
 
-extern MemoryManager g_memoryManager_011f6238;
+extern MemoryManager g_memoryManager_g_memoryManager;
 
 void __cdecl PipboyFree(void* pvMem);
 
@@ -19,13 +19,13 @@ inline void NiTexture::DecRefCount()
         DeleteThis();
 }
 
-extern NiTexture* g_pkScanlines_01200810;
+extern NiTexture* g_spPipboyScanlinesTexture;
 
-extern NiTexture* g_pkDistortMap_01200814;
+extern NiTexture* g_spPipboyDistortionMap;
 
-extern NiTexture* g_spPipboyTexture_01200818;
+extern NiTexture* g_spPipboyTexture_g_spBB8590Shared;
 
-void __cdecl FUN_00b55840(const char* apFilename, int abCheckHardDrive, NiTexture** aspTexture, int abCheckForMipMaps, int abCubeMap);
+void __cdecl BSShaderManager_GetTexture(const char* apFilename, int abCheckHardDrive, NiTexture** aspTexture, int abCheckForMipMaps, int abCubeMap);
 
 struct PipboyParamBase
 {
@@ -58,7 +58,7 @@ struct PipboyPass : PipboyParamBase
 
     static void* operator new(unsigned int uiSize)
     {
-        return g_memoryManager_011f6238.Allocate(uiSize);
+        return g_memoryManager_g_memoryManager.Allocate(uiSize);
     }
 
     static void operator delete(void* pvMem)
@@ -66,7 +66,7 @@ struct PipboyPass : PipboyParamBase
         PipboyFree(pvMem);
     }
 
-    void ImageSpaceTexture_SetTexture_00ba37f0(NiTexture* pkTexture);
+    void SetTexture(NiTexture* pkTexture);
 
     void NiShader_SetImplementation(int iValue);
 
@@ -126,7 +126,7 @@ struct PipboyConstants : PipboyConstantsBase
 
     static void* operator new(unsigned int uiSize)
     {
-        return g_memoryManager_011f6238.Allocate(uiSize);
+        return g_memoryManager_g_memoryManager.Allocate(uiSize);
     }
 
     static void operator delete(void* pvMem)
@@ -134,9 +134,9 @@ struct PipboyConstants : PipboyConstantsBase
         PipboyFree(pvMem);
     }
 
-    void FUN_00b8ab10(int aiVSize, int aiPSize);
+    void InitConstantMap(int aiVSize, int aiPSize);
 
-    void FUN_00b8a790(int iIndex, float f0, float f1, float f2, float f3);
+    void SetShaderConstantVector4(int iIndex, float f0, float f1, float f2, float f3);
 };
 
 template <class T> struct PipboyArray
@@ -150,9 +150,9 @@ template <class T> struct PipboyArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void FUN_00a90180(unsigned int uiSize);
+    void SetSize_00a90180(unsigned int uiSize);
 
-    __declspec(noinline) void FUN_00ba3aa0(unsigned int uiIndex, T const& kElem)
+    __declspec(noinline) void SetAt(unsigned int uiIndex, T const& kElem)
     {
         if (uiIndex >= m_usSize)
         {
@@ -172,7 +172,7 @@ template <class T> struct PipboyArray
 
     __forceinline void Assign(unsigned int index, T value)
     {
-        FUN_00ba3aa0(index, value);
+        SetAt(index, value);
     }
     T GetAt(unsigned int uiIndex) const
     {
@@ -180,25 +180,25 @@ template <class T> struct PipboyArray
     }
 };
 
-extern float g_f011ae5e8;
+extern float g_fScanlineTexelScale;
 
-extern float g_f011ae5ec;
+extern float g_fPipboyBlurIntensity;
 
-extern float g_f011ae5f0;
+extern float g_fScanlineScale;
 
-extern float g_f011ae5f4;
+extern float g_fPipboyMenuHeight;
 
-extern float g_f011ae5f8;
+extern float g_fDistortHorizontalScale;
 
-extern float g_f012007e8;
+extern float g_fScanlineShaderParamY;
 
-extern float g_f012007f0;
+extern float g_fDistortVerticalScale;
 
-extern float g_f012007f4;
+extern float g_fDistortPosition;
 
-extern float g_af01200800[4];
+extern float g_afScanlineConstants_0[4];
 
-extern bool g_b012007f8;
+extern bool g_bScanlineDistortEnabled;
 
 struct PipboyGeometryData
 {
@@ -319,7 +319,7 @@ struct PipboyShader
 
     void SetEntryRanges(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
 
-    void FUN_00ba3c70(int iIndex, void* pkData, PipboyConstants* pkConstants, int a4);
+    void SetEffect(int iIndex, void* pkData, PipboyConstants* pkConstants, int a4);
 
     void SetupScanlineDistortion(PipboyGeometry* pkGeometry, int iUnused);
 };
@@ -333,13 +333,13 @@ void PipboyShader::SetupScanlineDistortion(PipboyGeometry* pkGeometry, int iUnus
 
     SetTextureArraySize(2);
 
-    m_kPasses.FUN_00a90180(5);
+    m_kPasses.SetSize_00a90180(5);
 
-    FUN_00b55840(s_szScanlines, 1, &g_pkScanlines_01200810, 0, 0);
+    BSShaderManager_GetTexture(s_szScanlines, 1, &g_spPipboyScanlinesTexture, 0, 0);
 
-    NiTexture* pkScanlines = g_pkScanlines_01200810;
+    NiTexture* pkScanlines = g_spPipboyScanlinesTexture;
 
-    FUN_00b55840(s_szDistortMap, 1, &g_pkDistortMap_01200814, 0, 0);
+    BSShaderManager_GetTexture(s_szDistortMap, 1, &g_spPipboyDistortionMap, 0, 0);
 
     // The distortion snapshot is dead before the texel scale is computed.
     union DistortionTexel
@@ -347,42 +347,42 @@ void PipboyShader::SetupScanlineDistortion(PipboyGeometry* pkGeometry, int iUnus
         NiTexture* pointer;
         float texel;
     } distortion;
-    distortion.pointer = g_pkDistortMap_01200814;
+    distortion.pointer = g_spPipboyDistortionMap;
 
     {
         PipboyParamBase* pPass = new PipboyPass;
-        m_kPasses.FUN_00ba3aa0(3, pPass);
+        m_kPasses.SetAt(3, pPass);
     }
 
-    static_cast<PipboyPass*>(m_kPasses.GetAt(3))->ImageSpaceTexture_SetTexture_00ba37f0(pkScanlines);
+    static_cast<PipboyPass*>(m_kPasses.GetAt(3))->SetTexture(pkScanlines);
 
     static_cast<PipboyPass*>(m_kPasses.GetAt(3))->NiShader_SetImplementation(3);
 
     {
         PipboyParamBase* pPass = new PipboyPass;
-        m_kPasses.FUN_00ba3aa0(4, pPass);
+        m_kPasses.SetAt(4, pPass);
     }
 
     NiTexture* pkDistort = distortion.pointer;
-    static_cast<PipboyPass*>(m_kPasses.m_pBase[4])->ImageSpaceTexture_SetTexture_00ba37f0(pkDistort);
+    static_cast<PipboyPass*>(m_kPasses.m_pBase[4])->SetTexture(pkDistort);
 
     static_cast<PipboyPass*>(m_kPasses.GetAt(4))->NiShader_SetImplementation(0);
 
     {
         PipboyParamBase* pPass = new PipboyPass;
-        m_kPasses.FUN_00ba3aa0(2, pPass);
+        m_kPasses.SetAt(2, pPass);
     }
 
     static_cast<PipboyPass*>(m_kPasses.GetAt(2))->NiShader_SetImplementation(0);
 
-    static_cast<PipboyPass*>(m_kPasses.GetAt(2))->ImageSpaceTexture_SetTexture_00ba37f0(0);
+    static_cast<PipboyPass*>(m_kPasses.GetAt(2))->SetTexture(0);
 
-    if (g_spPipboyTexture_01200818)
+    if (g_spPipboyTexture_g_spBB8590Shared)
     {
 
-        g_spPipboyTexture_01200818->DecRefCount();
+        g_spPipboyTexture_g_spBB8590Shared->DecRefCount();
 
-        g_spPipboyTexture_01200818 = 0;
+        g_spPipboyTexture_g_spBB8590Shared = 0;
     }
 
     float fTexelX = 0.0f;
@@ -394,44 +394,44 @@ void PipboyShader::SetupScanlineDistortion(PipboyGeometry* pkGeometry, int iUnus
 
         NiTexture* pkSource = static_cast<PipboyPass*>(m_kPasses.m_pBase[0])->ImageSpaceTexture_GetTexture();
 
-        fTexelX = 1.0f / (float)pkSource->GetWidth() * g_f011ae5e8;
+        fTexelX = 1.0f / (float)pkSource->GetWidth() * g_fScanlineTexelScale;
 
-        fTexelY = 1.0f / (float)pkSource->GetHeight() * g_f011ae5e8;
+        fTexelY = 1.0f / (float)pkSource->GetHeight() * g_fScanlineTexelScale;
     }
 
     PipboyConstants* pkConst0 = new PipboyConstants;
 
-    pkConst0->FUN_00b8ab10(0, 4);
+    pkConst0->InitConstantMap(0, 4);
 
     pkConst0->unk55 = 1;
 
     pkConst0->unk56 = 1;
 
-    pkConst0->FUN_00b8a790(0, g_f011ae5ec, g_f012007e8, g_f011ae5f4, g_f011ae5f0);
+    pkConst0->SetShaderConstantVector4(0, g_fPipboyBlurIntensity, g_fScanlineShaderParamY, g_fPipboyMenuHeight, g_fScanlineScale);
 
-    pkConst0->FUN_00b8a790(1, g_f012007f0, g_f012007f4, g_f011ae5f8, g_b012007f8 ? 1.0f : 0.0f);
+    pkConst0->SetShaderConstantVector4(1, g_fDistortVerticalScale, g_fDistortPosition, g_fDistortHorizontalScale, g_bScanlineDistortEnabled ? 1.0f : 0.0f);
 
-    pkConst0->FUN_00b8a790(2, g_af01200800[0], g_af01200800[1], g_af01200800[2], g_af01200800[3]);
+    pkConst0->SetShaderConstantVector4(2, g_afScanlineConstants_0[0], g_afScanlineConstants_0[1], g_afScanlineConstants_0[2], g_afScanlineConstants_0[3]);
 
-    pkConst0->FUN_00b8a790(3, fTexelX, fTexelY, 0.0f, 0.0f);
+    pkConst0->SetShaderConstantVector4(3, fTexelX, fTexelY, 0.0f, 0.0f);
 
     PipboyConstants* pkConst1 = new PipboyConstants;
 
-    pkConst1->FUN_00b8ab10(0, 5);
+    pkConst1->InitConstantMap(0, 5);
 
     pkConst1->unk55 = 1;
 
     pkConst1->unk56 = 1;
 
-    pkConst1->FUN_00b8a790(0, g_f011ae5ec, g_f012007e8, g_f011ae5f4, g_f011ae5f0);
+    pkConst1->SetShaderConstantVector4(0, g_fPipboyBlurIntensity, g_fScanlineShaderParamY, g_fPipboyMenuHeight, g_fScanlineScale);
 
-    pkConst1->FUN_00b8a790(1, g_f012007f0, g_f012007f4, g_f011ae5f8, g_b012007f8 ? 1.0f : 0.0f);
+    pkConst1->SetShaderConstantVector4(1, g_fDistortVerticalScale, g_fDistortPosition, g_fDistortHorizontalScale, g_bScanlineDistortEnabled ? 1.0f : 0.0f);
 
-    pkConst1->FUN_00b8a790(2, g_af01200800[0], g_af01200800[1], g_af01200800[2], g_af01200800[3]);
+    pkConst1->SetShaderConstantVector4(2, g_afScanlineConstants_0[0], g_afScanlineConstants_0[1], g_afScanlineConstants_0[2], g_afScanlineConstants_0[3]);
 
-    pkConst1->FUN_00b8a790(3, fTexelX, fTexelY, 0.0f, 0.0f);
+    pkConst1->SetShaderConstantVector4(3, fTexelX, fTexelY, 0.0f, 0.0f);
 
-    pkConst1->FUN_00b8a790(4, 1.0f, 0.0f, 0.0f, 0.0f);
+    pkConst1->SetShaderConstantVector4(4, 1.0f, 0.0f, 0.0f, 0.0f);
 
     m_kConstants.Assign(0, pkConst0);
 
@@ -441,7 +441,7 @@ void PipboyShader::SetupScanlineDistortion(PipboyGeometry* pkGeometry, int iUnus
 
     SetEntryRanges(1, 2, 1, 3, 4, 0, 0, 0, 0);
 
-    FUN_00ba3c70(0, pkGeometry->unk08->unk120, pkConst0, 0);
+    SetEffect(0, pkGeometry->unk08->unk120, pkConst0, 0);
 
-    FUN_00ba3c70(1, pkGeometry->unk08->unk124, pkConst1, 0);
+    SetEffect(1, pkGeometry->unk08->unk124, pkConst1, 0);
 }

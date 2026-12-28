@@ -1,4 +1,4 @@
-extern int DAT_0109ec0c;
+extern int NiFloatsExtraData_vtable;
 
 #include "../../../../include/NiTArray.h"
 
@@ -19,7 +19,7 @@ void* __cdecl NiFloatsExtraData_GetRTTI()
 }
 
 // @fnv 0x00a89190
-// src: EXE 0x00a89190
+// src: XBOX_RETAIL_PDB 0x00a89190
 // pdb: NiFloatsExtraData::CreateObject | NiFloatsExtraData.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiFloatsExtraData_CreateObject()
@@ -28,8 +28,8 @@ void* __cdecl NiFloatsExtraData_CreateObject()
     if (p != 0)
     {
         NiExtraData* pExtraData = static_cast<NiExtraData*>(p);
-        pExtraData->FUN_00a7b2e0();
-        *static_cast<void**>(p) = (void*)&DAT_0109ec0c;
+        pExtraData->NiExtraData_Class();
+        *static_cast<void**>(p) = (void*)&NiFloatsExtraData_vtable;
         *(int*)(static_cast<char*>(p) + 0x10) = 0;
         *(int*)(static_cast<char*>(p) + 0x0c) = 0;
         return p;
@@ -74,7 +74,7 @@ void __thiscall NiFloatsExtraData::CopyFloatsExtraData(NiFloatsExtraData* pDest,
 }
 
 void __cdecl _NiFreeAlias(void*);
-extern int DAT_0109ec0c;
+extern int NiFloatsExtraData_vtable;
 void __cdecl operator delete(void*, unsigned int);
 // Releases the float array, resets the vtable, runs base cleanup, and optionally frees the object when flags has bit 0 set.
 // @fnv 0x00a891d0
@@ -84,10 +84,10 @@ void* __thiscall NiFloatsExtraData::DestroyNiFloatsExtraData(unsigned int flags)
 {
     NiFloatsExtraData* p = (NiFloatsExtraData*)this;
     float* v = p->m_pfValue;
-    *(void**)this = (void*)&DAT_0109ec0c;
+    *(void**)this = (void*)&NiFloatsExtraData_vtable;
     _NiFreeAlias(v);
     p->m_pfValue = 0;
-    NiExtraData::DestroyFields_00a7b300();
+    NiExtraData::NiExtraData_Destruct_00a7b300();
     if (flags & 1)
         ::operator delete(this, 0x14);
     return this;
@@ -104,8 +104,8 @@ float __thiscall NiFloatsExtraData::GetValueAt(unsigned int uiIndex)
 
 // Compares this NiFloatsExtraData with pOther: checks size, null-ness of the value array, and element-wise equality of the floats.
 // @fnv 0x00a890b0
-// src: XBOX_PDB 0x00a890b0
-bool __thiscall NiFloatsExtraData::IsEqual_00a890b0(const NiFloatsExtraData* pOther)
+// src: XBOX_RETAIL_PDB 0x00a890b0
+bool __thiscall NiFloatsExtraData::NiObject_IsEqual(const NiFloatsExtraData* pOther)
 {
     if (!pOther)
         return false;
@@ -326,10 +326,10 @@ template <class T> inline void A89210SaveBinary(A89210Stream& kStream, const T& 
 // SaveBinary
 // Saves the base extra data, then writes the float array size and values to the stream.
 // @fnv 0x00a89210
-// src: XBOX_PDB 0x00a89210
+// src: XBOX_RETAIL_PDB 0x00a89210
 // pdb: NiFloatsExtraData::SaveBinary | NiFloatsExtraData.obj | retail, vtable slot, high
 // pdb params: kStream
-void NiFloatsExtraData::SaveBinary_00a89210(NiStream& stream)
+void NiFloatsExtraData::NiFloatsExtraData_SaveBinary(NiStream& stream)
 {
     NiExtraData::SaveBinary(stream);
     A89210Stream& kStream = reinterpret_cast<A89210Stream&>(stream);
@@ -388,11 +388,11 @@ void __cdecl GetExtraDataViewerStrings();
 
 // Appends the base viewer strings, the m_uiSize entry and one entry per element of m_pfValue to pkStrings.
 // @fnv 0x00a89280
-// src: XBOX_PDB 0x00a89280
+// src: XBOX_RETAIL_PDB 0x00a89280
 // pdb: NiFloatsExtraData::GetViewerStrings | NiFloatsExtraData.obj | retail, string-set bridge, high
 // pdb params: pStrings
 // pdb locals: i
-void NiFloatsExtraData::GetViewerStrings_00a89280(NiFloatsViewerStringsArray* pStrings)
+void NiFloatsExtraData::NiFloatsExtraData_GetViewerStrings(NiFloatsViewerStringsArray* pStrings)
 {
     typedef void (__thiscall* GetViewerStringsFunction)(NiExtraData*, NiFloatsViewerStringsArray*);
     reinterpret_cast<GetViewerStringsFunction>(&GetExtraDataViewerStrings)(this, pStrings);
@@ -586,6 +586,7 @@ void* __cdecl NiMalloc(unsigned int uiSize);
 
 // Loads the base extra data, then allocates and reads the float array (or clears it when empty).
 // @fnv 0x00a99a90
+// src: XBOX_RETAIL_PDB 0x00a99a90
 // pdb: NiFloatsExtraData::LoadBinary | NiFloatsExtraData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiFloatsExtraData::LoadBinary(NiStream& stream)
@@ -615,7 +616,7 @@ NiFloatsExtraData* NiFloatsExtraData::CreateNiFloatsExtraData(CloningProcess* pC
     NiFloatsExtraData* pExtraData = (NiFloatsExtraData*)Object_DispatchCommandFour(0x14);
     NiFloatsExtraData* ret =
         pExtraData
-            ? (((NiExtraData*)pExtraData)->FUN_00a7b2e0(), *(void**)pExtraData = (void*)&DAT_0109ec0c,
+            ? (((NiExtraData*)pExtraData)->NiExtraData_Class(), *(void**)pExtraData = (void*)&NiFloatsExtraData_vtable,
                pExtraData->m_pfValue = 0, pExtraData->m_uiSize = 0, pExtraData)
             : 0;
     CopyFloatsExtraData(ret, pCloning);

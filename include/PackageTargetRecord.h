@@ -42,12 +42,12 @@ class PackageTargetRecord
     void SetTargetObjectReference(TESObjectREFR* apRef); // 0x00680110
     void SetTargObject(TESForm* form);                      // 0x00680140
     void SetTargObjectType(int type);                       // 0x00680170
-    void UpdateState_00680170(void* reference);
+    void SetTargObjectType_00680170(void* reference);
     void PackageTarget_Copy(PackageTargetRecord* other);           // 0x006801a0
     void PackageTarget_Save(int aeChunk);                           // 0x006802f0
     void InitItem(TESForm* apOwner);                          // 0x006803b0
     float GetTargAcquireRadius();                           // 0x0084d030
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
     bool GetIsValidTarget(TESForm* form);
     bool Compare(PackageTargetRecord* other);
     unsigned short GetSaveSize();

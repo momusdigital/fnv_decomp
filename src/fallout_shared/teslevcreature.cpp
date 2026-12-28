@@ -3,6 +3,7 @@
 #include "../../include/TESLevCreature.h"
 #include "teslevcreature_decls.h"
 // @fnv 0x0050af60
+// src: XBOX_RETAIL_PDB 0x0050af60
 // pdb: TESLevCreature::Load | TESLevCreature.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: formid, pMessage, fileLevObj, pextra, cdata, itempint, isize, pdata
@@ -35,17 +36,17 @@ bool TESLevCreature::Load(TESFile* apFile)
                 apFile->GetChunkData(&leveledEntry, 12);
                 if (apFile->IsEndianConversionRequired())
                     leveledEntry.LEVELED_OBJECT_FILE_Endian();
-                DAT_011c8eec =
+                g_pLoadingLevCreatureEntry =
                     (LeveledEntry*)AddLeveledObject(leveledEntry.level, leveledEntry.count, leveledEntry.form, 0);
                 break;
             }
             case 0x44454f43:
-                if (DAT_011c8eec)
+                if (g_pLoadingLevCreatureEntry)
                 {
                     ContainerItemExtra* extra = new ContainerItemExtra;
                     extra->Load(apFile);
-                    DAT_011c8eec->extra = extra;
-                    DAT_011c8eec = 0;
+                    g_pLoadingLevCreatureEntry->extra = extra;
+                    g_pLoadingLevCreatureEntry = 0;
                 }
                 break;
             }
@@ -90,6 +91,7 @@ bool TESLevCreature::Load(TESFile* apFile)
 }
 
 // @fnv 0x0050adf0
+// src: XBOX_RETAIL_PDB 0x0050adf0
 // pdb: TESLevCreature::TESLevCreature | TESLevCreature.obj | retail, upstream name already matches, high
 TESLevCreature::TESLevCreature()
 {
@@ -99,6 +101,7 @@ TESLevCreature::TESLevCreature()
 }
 
 // @fnv 0x0050aed0
+// src: XBOX_RETAIL_PDB 0x0050aed0
 // pdb: TESLevCreature::~TESLevCreature | TESLevCreature.obj | retail, upstream name already matches, high
 TESLevCreature::~TESLevCreature()
 {}
@@ -109,6 +112,7 @@ struct LevCreatureDeletion : public TESLevCreature
 };
 
 // @fnv 0x0050aea0
+// src: EXE 0x0050aea0
 // pdb: TESLevCreature::`scalar deleting destructor' | TESLevCreature.obj | retail, vtable slot, high
 void* LevCreatureDeletion::Destroy(unsigned int flags)
 {
@@ -130,6 +134,7 @@ struct LevCreatureSerialization : public TESLevCreature
 };
 
 // @fnv 0x0050a8e0
+// src: XBOX_RETAIL_PDB 0x0050a8e0
 // pdb: TESLevCreature::Save | TESLevCreature.obj | retail, vtable slot, high
 void LevCreatureSerialization::SaveForm()
 {
@@ -147,9 +152,9 @@ struct Entry : public TESLevCreature
     void TESLevCreature_Copy(TESForm*);
 };
 
-// Casts source to TESLevCreature and, if valid, calls FUN_004851b0 to copy data from it.
+// Casts source to TESLevCreature and, if valid, calls CopyAllComponents to copy data from it.
 // @fnv 0x0050b2e0
-// src: XBOX_PDB 0x0050b2e0
+// src: XBOX_RETAIL_PDB 0x0050b2e0
 // pdb: TESLevCreature::Copy | TESLevCreature.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pllcopy
@@ -171,9 +176,9 @@ struct Entry : public TESLevCreature
     bool TESLevCreature_Compare(TESForm*);
 };
 
-// Returns true if the other form is not a TESLevCreature or if FUN_00485270(creature) is true, otherwise false.
+// Returns true if the other form is not a TESLevCreature or if CompareAllComponents(creature) is true, otherwise false.
 // @fnv 0x0050b320
-// src: XBOX_PDB 0x0050b320
+// src: XBOX_RETAIL_PDB 0x0050b320
 // pdb: TESLevCreature::Compare | TESLevCreature.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp

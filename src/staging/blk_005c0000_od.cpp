@@ -1,6 +1,6 @@
 // Distinct original implementations share reconstructed identifiers.
 // Keep each matched body under its own address-qualified name.
-#define Reset3DMobIterator Reset3DMobIterator_fnv_005d8af0
+#define Reset3DMobIterator Reset3DMobIterator_fnv
 
 
 // src/staging/blk_005c0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
@@ -10,14 +10,14 @@
 #include "../../include/EffectSetting.h"
 #include "../../include/Reset3DMobIterator.h"
 
-struct FUN_005c1ae0_class
+struct CombatController_ForceStopCombat_Class
 {
     void CombatController_ForceStopCombat();
 };
 
 // @fnv 0x005c1ae0
 // src: XBOX_PDB 0x005c1ae0
-void FUN_005c1ae0_class::CombatController_ForceStopCombat()
+void CombatController_ForceStopCombat_Class::CombatController_ForceStopCombat()
 {
     *reinterpret_cast<char*>(this + 0x125) = 1;
 }
@@ -25,6 +25,7 @@ void FUN_005c1ae0_class::CombatController_ForceStopCombat()
 extern "C" void* __cdecl Script_GetScaleConditionFunction(void* a, void* b, void* c, void* d);
 
 // @fnv 0x005c1b60
+// src: GUESS 0x005c1b60 (confidence: medium)
 void* __cdecl CallWithZeroedArgs(void* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6,
                                  void* apArg7)
 {
@@ -32,7 +33,7 @@ void* __cdecl CallWithZeroedArgs(void* apArg1, void* apArg2, void* apArg3, void*
 }
 
 extern int g_TES;
-extern unsigned char DAT_011c7a64;
+extern unsigned char g_bWaterSoundActive;
 unsigned char __cdecl TESWaterSystem_GetWaterEnabled(void);
 // @fnv 0x005d2a50
 // src: EXE 0x005d2a50
@@ -40,7 +41,7 @@ unsigned char Cmd_ToggleWaterRadius_Execute()
 {
     ((EffectSetting*)g_TES)->GetEffectID();
     if (TESWaterSystem_GetWaterEnabled())
-        DAT_011c7a64 = 1;
+        g_bWaterSoundActive = 1;
     return 1;
 }
 
@@ -55,6 +56,7 @@ Reset3DMobIterator::Reset3DMobIterator()
 extern "C" float __cdecl _logf(float);
 
 // @fnv 0x005dc330
+// src: XBOX_DEBUG_PDB 0x005dc330
 // pdb: atan | TESScriptFunctions.obj | debug, call graph (shared callers), high
 // pdb params: _X
 float __cdecl LogFloat(float _X)
@@ -62,53 +64,53 @@ float __cdecl LogFloat(float _X)
     return _logf(_X);
 }
 
-float _logf_005dc460(float);
+float logf_005dc460(float);
 // @fnv 0x005dc440
-// src: COMMUNITY 0x005dc440
+// src: XBOX_DEBUG_PDB 0x005dc440
 // pdb: log | TESScriptFunctions.obj | debug, object-file gap fill, medium
 // pdb params: _X
 float log_005dc440(float value)
 {
-    return _logf_005dc460(value);
+    return logf_005dc460(value);
 }
 
-extern "C" double __cdecl FUN_00eca920(double);
+extern "C" double __cdecl ComputeNaturalLog(double);
 
 // @fnv 0x005dc460
-// src: COMMUNITY 0x005dc460
+// src: XBOX_DEBUG_PDB 0x005dc460
 // pdb: logf | TESScriptFunctions.obj | debug, object-file gap fill, medium
 // pdb params: _X
-float _logf_005dc460(float value)
+float logf_005dc460(float value)
 {
-    return static_cast<float>(FUN_00eca920(value));
+    return static_cast<float>(ComputeNaturalLog(value));
 }
 
-struct FUN_005dd520_class
+struct SetByteAtOffsetD4_Class
 {
     void SetByteAtOffsetD4(char v);
 };
 
 // @fnv 0x005dd520
-void FUN_005dd520_class::SetByteAtOffsetD4(char acValue)
+void SetByteAtOffsetD4_Class::SetByteAtOffsetD4(char acValue)
 {
     *(char*)((char*)this + 0xd4) = acValue;
 }
 
-struct FUN_005dd540_Class
+struct SetByteAtOffsetE3_Class
 {
     void SetByteAtOffsetE3(unsigned char value);
 };
 
 // @fnv 0x005dd540
-void FUN_005dd540_Class::SetByteAtOffsetE3(unsigned char value)
+void SetByteAtOffsetE3_Class::SetByteAtOffsetE3(unsigned char value)
 {
     *(unsigned char*)((char*)this + 0xe3) = value;
 }
 
 // @fnv 0x005de080
-// src: XBOX_PDB 0x005de080
+// src: XBOX_DEBUG_PDB 0x005de080
 // pdb: BGSProjectile::GetHasExplosionDetonates | TESScriptFunctions.obj | debug, call graph, high
-bool BGSProjectile::GetHasExplosionDetonates_005de080()
+bool BGSProjectile::BGSProjectile_GetHasExplosionDetonates()
 {
     return GetFlag(0x400);
 }

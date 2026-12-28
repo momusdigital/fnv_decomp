@@ -11,10 +11,10 @@
 #include "../../../../include/NiBillboardNode.h"
 
 // @fnv 0x0051d000
-// src: COMMUNITY 0x0051d000
+// src: XBOX_DEBUG_PDB 0x0051d000
 // pdb: NiBillboardNode::SetMode | TESObjectTREE.obj | debug, call graph, medium
 // pdb params: eMode
-void NiBillboardNode::SetMode_0051d000(int a)
+void NiBillboardNode::SetMode(int a)
 {
     reinterpret_cast<NiTriBasedGeom*>(this)->SetBitfield(static_cast<unsigned short>(a), 7, 0);
 }

@@ -36,7 +36,7 @@ template <class T, class TAlloc> class NiTArray
     unsigned int GetAllocatedSize() const;
     unsigned int GetGrowBy() const;
     void SetGrowBy(unsigned int uiGrowBy);
-    void FUN_00a90180(int); // exe: 0x00a90180
+    void SetSize_00a90180(int); // exe: 0x00a90180
     T* GetBase();
     T& GetAt(unsigned int uiIndex);
     const T& GetAt(unsigned int uiIndex) const;

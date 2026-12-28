@@ -33,7 +33,7 @@ class NiPoint3;
 
 #pragma pack(push, 4)
 
-class PacketCallLocal_00d6d450
+class hkRotation_ComputeTwistLimitInfo_PacketCallLocal
 {
 public:
 #if defined(FNV_FOURFLOATVECTOR_NO_SSE)
@@ -73,18 +73,18 @@ public:
         float m_fComponents[4];
     };
 
-    PacketCallLocal_00d6d450();
-    PacketCallLocal_00d6d450(float x, float y, float z, float w);
-    PacketCallLocal_00d6d450(const __m128& vector);
+    hkRotation_ComputeTwistLimitInfo_PacketCallLocal();
+    hkRotation_ComputeTwistLimitInfo_PacketCallLocal(float x, float y, float z, float w);
+    hkRotation_ComputeTwistLimitInfo_PacketCallLocal(const __m128& vector);
 
-    PacketCallLocal_00d6d450* hkVector4_hkVector4(float x, float y, float z, float w);
-    void SetValue(PacketCallLocal_00d6d450* vector);
-    void __thiscall SetQuaternionComponentsFromVector(const PacketCallLocal_00d6d450* vector);
-    PacketCallLocal_00d6d450& ComputeValue_00e531a0(int parameter);
-    PacketCallLocal_00d6d450 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    hkRotation_ComputeTwistLimitInfo_PacketCallLocal* hkVector4_hkVector4(float x, float y, float z, float w);
+    void SetValue(hkRotation_ComputeTwistLimitInfo_PacketCallLocal* vector);
+    void __thiscall SetQuaternionComponentsFromVector(const hkRotation_ComputeTwistLimitInfo_PacketCallLocal* vector);
+    hkRotation_ComputeTwistLimitInfo_PacketCallLocal& AddVector4_00e531a0(int parameter);
+    hkRotation_ComputeTwistLimitInfo_PacketCallLocal ComputeVectorSum_00e53260(int parameter);
+    void hkQuaternion_normalize();
 
-    void operator=(const PacketCallLocal_00d6d450& vector);
+    void operator=(const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& vector);
     float& operator()(int index);
     const float& operator()(int index) const;
     float& component(int index);
@@ -93,29 +93,29 @@ public:
 
     __m128 length3() const;
     float getW() const;
-    ScalarValue Dot(const PacketCallLocal_00d6d450& vector) const;
+    ScalarValue Dot(const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& vector) const;
     ScalarValue LengthSq() const;
     ScalarValue Length() const;
     ScalarValue InverseLength() const;
     void Normalize();
     bool NormalizeNonzero();
     void Mul(const ScalarValue& scalar);
-    void Add(const PacketCallLocal_00d6d450& vector);
-    void Sub(const PacketCallLocal_00d6d450& vector);
-    void Cross(const PacketCallLocal_00d6d450& a, const PacketCallLocal_00d6d450& b);
+    void Add(const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& vector);
+    void Sub(const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& vector);
+    void Cross(const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& a, const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& b);
 
-    void setAbs4(const PacketCallLocal_00d6d450& vector);
-    void setMul4(const SimdReal& scalar, const PacketCallLocal_00d6d450& vector);
-    void addMul4(const SimdReal& scalar, const PacketCallLocal_00d6d450& vector);
-    void setAddMul4(const PacketCallLocal_00d6d450& a, const PacketCallLocal_00d6d450& b, const SimdReal& scalar);
+    void setAbs4(const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& vector);
+    void setMul4(const SimdReal& scalar, const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& vector);
+    void addMul4(const SimdReal& scalar, const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& vector);
+    void setAddMul4(const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& a, const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& b, const SimdReal& scalar);
     SimdReal getSimdAt3() const;
     SimdReal lengthSquared3() const;
     void setXYZ_W(__m128 xyz, __m128 w);
-    void setSqrtInverse4(const PacketCallLocal_00d6d450& vector);
-    void setAddMul(const PacketCallLocal_00d6d450& a, const PacketCallLocal_00d6d450& b, const SimdScalar& scalar);
-    void addMul(const float& scalar, const PacketCallLocal_00d6d450& vector);
-    void transformed(const Transform& transform, const PacketCallLocal_00d6d450& vector);
-    void addScaled(const PacketCallLocal_00d6d450& base, const PacketCallLocal_00d6d450& direction, float amount);
+    void setSqrtInverse4(const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& vector);
+    void setAddMul(const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& a, const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& b, const SimdScalar& scalar);
+    void addMul(const float& scalar, const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& vector);
+    void transformed(const Transform& transform, const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& vector);
+    void addScaled(const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& base, const hkRotation_ComputeTwistLimitInfo_PacketCallLocal& direction, float amount);
     void* AddVector(void*, NiPoint3*, void*, float);
     void* AddVector(void*, void*);
     void* ScaleSwizzled();
@@ -129,17 +129,17 @@ public:
 #include "../../../../../../include/hkpTwistLimitConstraintAtom.h"
 
 __forceinline V4::V4() {}
-__forceinline PacketCallLocal_00d6d450::PacketCallLocal_00d6d450() {}
+__forceinline hkRotation_ComputeTwistLimitInfo_PacketCallLocal::hkRotation_ComputeTwistLimitInfo_PacketCallLocal() {}
 
 // src/havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // The .rdata double added to the first matrix element (0.25) lives in the
 // original image, so it is only declared here.
-extern const double DAT_010c9300;
+extern const double g_dD6C180Offset_010c9300;
 
 // arg1: the six float vector
-struct FUN_00d6ce70_Vector
+struct AppendJacobianSchemaType15_Vector
 {
     float f00;
     float f04;
@@ -150,7 +150,7 @@ struct FUN_00d6ce70_Vector
 };
 
 // arg2: the scale struct, the two floats at +4 and +8 are read
-struct FUN_00d6ce70_Scale
+struct AppendJacobianSchemaType15_Scale
 {
     float unk00;
     float f04;
@@ -158,7 +158,7 @@ struct FUN_00d6ce70_Scale
 };
 
 // arg3: the destination struct, the product is stored at +0x1c
-struct FUN_00d6ce70_Dest
+struct AppendJacobianSchemaType15_Dest
 {
     float unk00;
     float unk04;
@@ -171,7 +171,7 @@ struct FUN_00d6ce70_Dest
 };
 
 // the 0x40 byte matrix block the cursor walks over
-struct FUN_00d6ce70_Matrix
+struct AppendJacobianSchemaType15_Matrix
 {
     float m00;
     float m01;
@@ -192,19 +192,19 @@ struct FUN_00d6ce70_Matrix
 };
 
 // arg4: the cursor pointing at the next matrix block
-struct FUN_00d6ce70_Cursor
+struct AppendJacobianSchemaType15_Cursor
 {
-    FUN_00d6ce70_Matrix* matrix;
+    AppendJacobianSchemaType15_Matrix* matrix;
 };
 
 // @fnv 0x00d6ce70
 // src: GUESS 0x00d6ce70 (confidence: low)
-void Hkpbuildjacobianfromatoms_UpdateState_00d6ce70(FUN_00d6ce70_Vector* v, FUN_00d6ce70_Scale* s, FUN_00d6ce70_Dest* dest, FUN_00d6ce70_Cursor* cursor)
+void AppendJacobianSchemaType15(AppendJacobianSchemaType15_Vector* v, AppendJacobianSchemaType15_Scale* s, AppendJacobianSchemaType15_Dest* dest, AppendJacobianSchemaType15_Cursor* cursor)
 {
     dest->f1c = s->f08 * v->f00;
 
-    FUN_00d6ce70_Matrix* m = cursor->matrix;
-    m->m00 = (float)((double)m->m00 + DAT_010c9300);
+    AppendJacobianSchemaType15_Matrix* m = cursor->matrix;
+    m->m00 = (float)((double)m->m00 + g_dD6C180Offset_010c9300);
     *((unsigned char*)&m->m00) = 15;
 
     m = m + 1;
@@ -217,11 +217,11 @@ void Hkpbuildjacobianfromatoms_UpdateState_00d6ce70(FUN_00d6ce70_Vector* v, FUN_
     (m - 1)->m30 = v->f14;
 }
 
-namespace fnv_00d6f2b0 {
+namespace fnv_AppendEventRecord {
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" double DAT_010c9300 __asm__("_DAT_010c9300");
+extern "C++" double g_dD6C180Offset_010c9300 __asm__("_DAT_010c9300");
 #else
-extern "C" double DAT_010c9300;
+extern "C" double g_dD6C180Offset_010c9300;
 #endif
 struct EventRecord
 {
@@ -255,13 +255,13 @@ struct RecordSource
         return *reinterpret_cast<volatile int*>(reinterpret_cast<char*>(const_cast<RecordSource*>(this)) + 0x70);
     }
 };
-// Advances *dest past a new EventRecord filled from source fields, inputBits and option, with accumulator incremented by DAT_010c9300.
+// Advances *dest past a new EventRecord filled from source fields, inputBits and option, with accumulator incremented by g_dD6C180Offset_010c9300.
 // @fnv 0x00d6f2b0
 void __cdecl AppendEventRecord(const RecordSource* source, EventRecord** dest, volatile unsigned int inputBits,
                                volatile unsigned char option)
 {
     volatile EventRecord* record = *dest;
-    double next = record->accumulator + DAT_010c9300;
+    double next = record->accumulator + g_dD6C180Offset_010c9300;
     int n70 = source->f70();
     int iField6c = source->f6c();
     int n60 = source->f60();
@@ -276,7 +276,7 @@ void __cdecl AppendEventRecord(const RecordSource* source, EventRecord** dest, v
     record->option = ucOption;
     *dest = const_cast<EventRecord*>(record + 1);
 }
-}  // namespace fnv_00d6f2b0
+}  // namespace fnv_AppendEventRecord
 
 struct WriterContext
 {
@@ -325,7 +325,7 @@ struct WriterRecord
     unsigned int value;
     unsigned int whole;
 };
-extern double _DAT_010c9300;
+extern double g_dD6C180Offset;
 // Advances the cursor past a written record, filling its type, flag, value, whole, low and high fields and adding a constant to the float at the cursor.
 // @fnv 0x00d6f270
 static void __declspec(noinline) WriteFloatRecord(WriterContext* pContext, float** cursor, WriterArgs args)
@@ -333,7 +333,7 @@ static void __declspec(noinline) WriteFloatRecord(WriterContext* pContext, float
     float* record = *cursor;
     float old = *record;
     int high = pContext->unk70;
-    old += _DAT_010c9300;
+    old += g_dD6C180Offset;
     int low = pContext->unk6c;
     int whole = pContext->unk60;
     *record = old;
@@ -353,7 +353,7 @@ void RecordWrite_use(WriterContext* object, float** cursor, WriterArgs args)
     WriteFloatRecord(object, cursor, args);
 }
 
-struct S00d6d990_Src
+struct Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Src
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -366,7 +366,7 @@ struct S00d6d990_Src
     float m08;
 };
 
-struct S00d6d990_Tmp
+struct Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Tmp
 {
     int key;
     int ctx;
@@ -374,7 +374,7 @@ struct S00d6d990_Tmp
     unsigned int val;
 };
 
-struct S00d6d990_Rec
+struct Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Rec
 {
     unsigned char type;
     unsigned char unk01;
@@ -388,38 +388,38 @@ struct S00d6d990_Rec
     float unk0c;
 };
 
-void S00d6d990_Sink(S00d6d990_Tmp* info, WriterContext* obj, S00d6d990_Rec** cur);
+void Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Sink(Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Tmp* info, WriterContext* obj, Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Rec** cur);
 
-// Writes a float record to the writer context, either via S00d6d990_Sink when m02 and m08 are set, or by appending a record with type 3 and an adjusted value.
+// Writes a float record to the writer context, either via Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Sink when m02 and m08 are set, or by appending a record with type 3 and an adjusted value.
 // @fnv 0x00d6d990
 // src: GUESS 0x00d6d990 (confidence: medium)
-static __declspec(noinline) void Hkpbuildjacobianfromatoms_WriteFloatSolverRecord(S00d6d990_Src* src, S00d6d990_Rec** cur, WriterContext* obj, int a1)
+static __declspec(noinline) void Hkpbuildjacobianfromatoms_WriteFloatSolverRecord(Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Src* src, Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Rec** cur, WriterContext* obj, int a1)
 {
     if (src->m02 != 0 && src->m08 != 0.0f)
     {
-        S00d6d990_Tmp t;
+        Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Tmp t;
         t.key = (src->m03 << 4) + a1;
         t.f = src->m08;
         t.val = src->m04;
         t.ctx = obj->unk64;
-        S00d6d990_Sink(&t, obj, cur);
+        Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Sink(&t, obj, cur);
         return;
     }
-    S00d6d990_Rec* p = *cur;
+    Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Rec* p = *cur;
     float v = *(float*)p;
-    double r = v + DAT_010c9300;
+    double r = v + g_dD6C180Offset_010c9300;
     p->flag = src->m04;
     *(float*)p = (float)r;
     p->type = 3;
     *cur = p + 1;
 }
 
-void S00d6d990_Caller(S00d6d990_Src* s, S00d6d990_Rec** c, WriterContext* o, int a)
+void Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Caller(Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Src* s, Hkpbuildjacobianfromatoms_WriteFloatSolverRecord_Rec** c, WriterContext* o, int a)
 {
     Hkpbuildjacobianfromatoms_WriteFloatSolverRecord(s, c, o, a);
 }
 
-extern double _DAT_010c9300;
+extern double g_dD6C180Offset;
 // Writes a WriterRecord with type 1, storing whole, high, low, value, and flag fields, then advances the cursor past the record.
 // @fnv 0x00d6ea30
 // src: GUESS 0x00d6ea30 (confidence: medium)
@@ -428,7 +428,7 @@ static void __declspec(noinline) Hkpbuildjacobianfromatoms_WriteTypeOneRecordAnd
     float* record = *cursor;
     float old = *record;
     int high = apWriter->unk70;
-    old += _DAT_010c9300;
+    old += g_dD6C180Offset;
     int low = apWriter->unk6c;
     int whole = apWriter->unk60;
     *record = old;
@@ -526,8 +526,8 @@ static inline void Ea70Step(const float* x, float* y, const Ea70Obj* self, const
 }
 
 // @fnv 0x00d6ea70
-// src: GUESS 0x00d6ea70 (confidence: low)
-static __declspec(noinline) void hkSimpleContactConstraintDataBuildJacobian_ProcessEntries_00d6ea70(Ea70Src* src, Ea70Obj* self, int* alloc)
+// src: GUESS 0x00d6ea70 (confidence: medium)
+static __declspec(noinline) void BuildScaledContactJacobian(Ea70Src* src, Ea70Obj* self, int* alloc)
 {
     float a;
     *alloc -= 16;
@@ -567,7 +567,7 @@ static __declspec(noinline) void hkSimpleContactConstraintDataBuildJacobian_Proc
 
 void Ea70_caller(Ea70Src* s, Ea70Obj* o, int* a)
 {
-    hkSimpleContactConstraintDataBuildJacobian_ProcessEntries_00d6ea70(s, o, a);
+    BuildScaledContactJacobian(s, o, a);
 }
 
 extern "C" __m128 _mm_add_ps(__m128 a, __m128 b);
@@ -652,7 +652,7 @@ struct S6edf0_Ctx
     S6edf0_Vec m30;
 };
 
-extern const float DAT_01012054;
+extern const float kFloat_m1_01012054;
 
 struct S6edf0_Frames
 {
@@ -680,13 +680,13 @@ void WriteVector(hkMatrix3* a, hkMatrix3* b, unsigned int c);
 void hkSimpleContactConstraintDataBuildJacobian(unsigned short* p, S6edf0_Blob* b, S6edf0_Tag writeHeaderSchemas, unsigned int c);
 void hkSolverBuildJacobianFromAtomsNotContact(unsigned short* p, S6edf0_Tag t, S6edf0_Blob* tmpIn, unsigned int c);
 
-// Builds motion data from src and ctx, then calls FUN_00d72190 if *ctx->m14 is 0x16 or FUN_00d6f460 otherwise, bracketed by two WriteVector calls.
+// Builds motion data from src and ctx, then calls hkSimpleContactConstraintDataBuildJacobian if *ctx->m14 is 0x16 or hkSolverBuildJacobianFromAtomsNotContact otherwise, bracketed by two WriteVector calls.
 // @fnv 0x00d6edf0
-// src: GUESS 0x00d6edf0 (confidence: low)
-void hkMatrix3_UpdateState_00d6edf0(S6edf0_Ctx* ctx, S6edf0_Blob* src, unsigned int arg3)
+// src: GUESS 0x00d6edf0 (confidence: medium)
+void BuildShiftedCenterOfMassJacobian(S6edf0_Ctx* ctx, S6edf0_Blob* src, unsigned int arg3)
 {
     S6edf0_Tag tag;
-    __declspec(align(16)) PacketCallLocal_00d6d450 neg;
+    __declspec(align(16)) hkRotation_ComputeTwistLimitInfo_PacketCallLocal neg;
     S6edf0_Frames frames;
     hkMatrix3 tmp;
     S6edf0_Frames2 gr;
@@ -722,12 +722,12 @@ void hkMatrix3_UpdateState_00d6edf0(S6edf0_Ctx* ctx, S6edf0_Blob* src, unsigned 
     gr.ga.m_kColumn0.m_vComponents = frames.ra.m_kColumn0.m_vComponents;
     gr.ga.m_kColumn1.m_vComponents = frames.ra.m_kColumn1.m_vComponents;
     gr.ga.m_kColumn2.m_vComponents = frames.ra.m_kColumn2.m_vComponents;
-    _mm_store_ps(&neg.x, _mm_load_ss(&DAT_01012054));
+    _mm_store_ps(&neg.x, _mm_load_ss(&kFloat_m1_01012054));
     gr.ga.Multiply(reinterpret_cast<const hkSimdReal&>(neg));
     gr.gb.m_kColumn0.m_vComponents = frames.rb.m_kColumn0.m_vComponents;
     gr.gb.m_kColumn1.m_vComponents = frames.rb.m_kColumn1.m_vComponents;
     gr.gb.m_kColumn2.m_vComponents = frames.rb.m_kColumn2.m_vComponents;
-    _mm_store_ps(&neg.x, _mm_load_ss(&DAT_01012054));
+    _mm_store_ps(&neg.x, _mm_load_ss(&kFloat_m1_01012054));
     gr.gb.Multiply(reinterpret_cast<const hkSimdReal&>(neg));
 
     gr.ia.hkVector4_setMul3(&gr.ga, &ma.m20);
@@ -748,7 +748,7 @@ void hkMatrix3_UpdateState_00d6edf0(S6edf0_Ctx* ctx, S6edf0_Blob* src, unsigned 
     WriteVector(&frames.ra, &frames.rb, arg3);
 }
 
-__declspec(align(16)) struct FUN_00d71f90_cls
+__declspec(align(16)) struct CopySelectedFields_Class
 {
     unsigned char m_b00;
     unsigned char unk01;
@@ -777,15 +777,15 @@ __declspec(align(16)) struct FUN_00d71f90_cls
     __m128 m_v60;
     __m128 m_v70;
 
-    FUN_00d71f90_cls* CopySelectedFields(const FUN_00d71f90_cls* src);
+    CopySelectedFields_Class* CopySelectedFields(const CopySelectedFields_Class* src);
 };
 
 // Copies the named fields (not unk01 to unk03 or unk0C) from src into this and returns this.
 // @fnv 0x00d71f90
 // src: GUESS 0x00d71f90 (confidence: medium)
-FUN_00d71f90_cls* FUN_00d71f90_cls::CopySelectedFields(const FUN_00d71f90_cls* src)
+CopySelectedFields_Class* CopySelectedFields_Class::CopySelectedFields(const CopySelectedFields_Class* src)
 {
-    FUN_00d71f90_cls* dst = this;
+    CopySelectedFields_Class* dst = this;
     dst->m_b00 = src->m_b00;
     dst->m_i04 = src->m_i04;
     dst->m_f08 = src->m_f08;
@@ -811,11 +811,11 @@ FUN_00d71f90_cls* FUN_00d71f90_cls::CopySelectedFields(const FUN_00d71f90_cls* s
     return this;
 }
 
-namespace fnv_00dced90 {
+namespace fnv_Hkpbuildjacobianfromatoms_WriteVectorPairRecordAndAdvance {
 extern "C" void _ReadWriteBarrier(void);
-extern double DAT_010c9300;
+extern double g_dD6C180Offset_010c9300;
 
-// Copies *a and *b into two 16-byte slots at *out, adds DAT_010c9300 to the first float, sets the first byte to 0x19, and advances *out by 0x20.
+// Copies *a and *b into two 16-byte slots at *out, adds g_dD6C180Offset_010c9300 to the first float, sets the first byte to 0x19, and advances *out by 0x20.
 // @fnv 0x00dced90
 // src: GUESS 0x00dced90 (confidence: medium)
 void __cdecl Hkpbuildjacobianfromatoms_WriteVectorPairRecordAndAdvance(const __m128* a, const __m128* b, char** ppCursor)
@@ -826,25 +826,25 @@ void __cdecl Hkpbuildjacobianfromatoms_WriteVectorPairRecordAndAdvance(const __m
     double first = (double)*(float*)p;
     __m128 vb = *b;
     _ReadWriteBarrier();
-    double biased = first + DAT_010c9300;
+    double biased = first + g_dD6C180Offset_010c9300;
     *(__m128*)(p + 0x10) = vb;
     p += 0x20;
     *(float*)(p - 0x20) = (float)biased;
     (p - 0x20)[0] = 0x19;
     *ppCursor = p;
 }
-}  // namespace fnv_00dced90
+}  // namespace fnv_Hkpbuildjacobianfromatoms_WriteVectorPairRecordAndAdvance
 
-struct FUN_00dcedd0_Fields
+struct Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance_Fields
 {
     float x, y, z, w;
 };
-struct __declspec(align(16)) FUN_00dcedd0_Record
+struct __declspec(align(16)) Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance_Record
 {
     union
     {
         __m128 value;
-        FUN_00dcedd0_Fields fields;
+        Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance_Fields fields;
         unsigned char type;
     };
     void* object;
@@ -852,9 +852,9 @@ struct __declspec(align(16)) FUN_00dcedd0_Record
 // Stores value, object, and type 0x1a into the record at cursor, adds a small epsilon to x, and advances cursor.
 // @fnv 0x00dcedd0
 // src: GUESS 0x00dcedd0 (confidence: high)
-void __cdecl Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance(const __m128* value, void* object, FUN_00dcedd0_Record** cursor)
+void __cdecl Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance(const __m128* value, void* object, Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance_Record** cursor)
 {
-    FUN_00dcedd0_Record* record = *cursor;
+    Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance_Record* record = *cursor;
     record->value = *value;
     record->fields.x += 1.1920928955078125e-7;
     record->object = object;
@@ -895,8 +895,8 @@ extern "C" unsigned int stub_a3(void);
 
 // Stores p30->grid[3], self->grid[3], self->grid[aux->idx] and aux's two floats in a local buffer, then calls ComputeAngularJacobian with a1 and a3.
 // @fnv 0x00d6d220
-// src: GUESS 0x00d6d220 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00d6d220(Aux* aux, Self* self, unsigned int a1, const Self* p30, unsigned int a3)
+// src: GUESS 0x00d6d220 (confidence: medium)
+static __declspec(noinline) void BuildAngularJacobianFromFrames(Aux* aux, Self* self, unsigned int a1, const Self* p30, unsigned int a3)
 {
     __declspec(align(16)) Buf b;
     _mm_store_ps(b.g0, p30->grid[3]);
@@ -909,7 +909,7 @@ static __declspec(noinline) void Object_UpdateFields_00d6d220(Aux* aux, Self* se
 
 void stub_caller(void)
 {
-    Object_UpdateFields_00d6d220(stub_aux(), stub_self(), stub_a1(), stub_p30(), stub_a3());
+    BuildAngularJacobianFromFrames(stub_aux(), stub_self(), stub_a1(), stub_p30(), stub_a3());
 }
 
 extern "C" void __cdecl hk1dLinearLimitBuildJacobian(void* info, unsigned int a1, unsigned int a3);
@@ -919,10 +919,10 @@ struct F4
     float x, y, z, w;
 };
 
-// Builds a local buffer of three vectors and two floats from b, d and a2, then calls FUN_00dcfa30 with it, a1 and a3.
+// Builds a local buffer of three vectors and two floats from b, d and a2, then calls hk1dLinearLimitBuildJacobian with it, a1 and a3.
 // @fnv 0x00d6d280
 // src: GUESS 0x00d6d280 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00d6d280(char* b, char* d, unsigned int a1, char* a2, unsigned int a3)
+static __declspec(noinline) void S_Entry(char* b, char* d, unsigned int a1, char* a2, unsigned int a3)
 {
     __declspec(align(16)) struct Buf
     {
@@ -942,14 +942,14 @@ static __declspec(noinline) void Object_UpdateFields_00d6d280(char* b, char* d, 
     hk1dLinearLimitBuildJacobian((void*)&buf, a1, a3);
 }
 
-void S00d6d280_Entry(char* d, char* b, unsigned int a1, char* a2, unsigned int a3)
+void S_Entry_Entry(char* d, char* b, unsigned int a1, char* a2, unsigned int a3)
 {
-    Object_UpdateFields_00d6d280(b, d, a1, a2, a3);
+    S_Entry(b, d, a1, a2, a3);
 }
 
 extern "C" void _ReadWriteBarrier(void);
 
-// Copies six __m128 values from first and second into *output, adds DAT_010c9300 to the first float, sets the first byte to 0x1b, and advances *output by 6.
+// Copies six __m128 values from first and second into *output, adds g_dD6C180Offset_010c9300 to the first float, sets the first byte to 0x1b, and advances *output by 6.
 // @fnv 0x00dcee10
 void __cdecl WriteVector(__m128* first, __m128* second, __m128** output)
 {
@@ -961,7 +961,7 @@ void __cdecl WriteVector(__m128* first, __m128* second, __m128** output)
     destination[4] = second[1];
     destination[5] = second[2];
     _ReadWriteBarrier();
-    reinterpret_cast<float*>(destination)[0] += DAT_010c9300;
+    reinterpret_cast<float*>(destination)[0] += g_dD6C180Offset_010c9300;
     reinterpret_cast<unsigned char*>(destination)[0] = 0x1b;
     *output = destination + 6;
 }
@@ -975,7 +975,7 @@ extern "C" __m128 _mm_unpackhi_ps(__m128, __m128);
 extern "C" __m128 _mm_shuffle_ps(__m128, __m128, unsigned int);
 extern "C" void _mm_store_ss(float*, __m128);
 
-extern __m128 DAT_01268370[3];
+extern __m128 g_kIdentityTransformC8C[3];
 
 struct ConstraintMotion
 {
@@ -1075,9 +1075,9 @@ void __cdecl Hkpbuildjacobianfromatoms_BuildThreeConstraintRows(PivotPair pv, Se
 {
     ConstraintMotion* pMotionA = apSegCtx->m_p30;
     ConstraintMotion* pMotionB = apSegCtx->m_p34;
-    const __m128* tp = DAT_01268370;
+    const __m128* tp = g_kIdentityTransformC8C;
     __m128* pEntry = out + 1;
-    double K = DAT_010c9300;
+    double K = g_dD6C180Offset_010c9300;
     int n = 3;
     do
     {
@@ -1136,8 +1136,8 @@ extern "C" __m128 _mm_shuffle_ps(__m128, __m128, unsigned int);
 extern "C" __m128 _mm_add_ps(__m128, __m128);
 extern "C" __m128 _mm_add_ss(__m128, __m128);
 extern "C" void _mm_store_ss(float*, __m128);
-extern const __m128 DAT_010c44d0;
-extern const double DAT_010c9300;
+extern const __m128 negateMask_010c44d0;
+extern const double g_dD6C180Offset_010c9300;
 struct Body409
 {
     unsigned unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -1165,7 +1165,7 @@ struct Jacobian409
 void Hkpbuildjacobianfromatoms_ComputeJacobianInverseEffectiveMass(const __m128& in, const ConstraintBodyPairContext& xf, Jacobian409& out, float& outRecip)
 {
     const Body409* Q = xf.second;
-    __m128 vNeg = _mm_xor_ps(in, DAT_010c44d0);
+    __m128 vNeg = _mm_xor_ps(in, negateMask_010c44d0);
     __m128 v = in;
     const Body409* P = xf.first;
     __m128 vBasisX = P->basisX;
@@ -1190,7 +1190,7 @@ void Hkpbuildjacobianfromatoms_ComputeJacobianInverseEffectiveMass(const __m128&
     s = _mm_add_ss(_mm_shuffle_ps(d, d, 0xaa), s);
     float f;
     _mm_store_ss(&f, s);
-    f = (float)(f + DAT_010c9300);
+    f = (float)(f + g_dD6C180Offset_010c9300);
     float r = 1.0f / f;
     out.first.m128_f32[3] = r;
     outRecip = r;
@@ -1210,7 +1210,7 @@ extern "C"
     void _mm_store_ss(float* p, __m128 a);
 }
 
-extern const double DAT_010d33d0;
+extern const double kDouble_1em16;
 extern float Atan2(float y, float x);
 
 __forceinline hkSimdReal::hkSimdReal() {}
@@ -1313,7 +1313,7 @@ __forceinline void hkInternalConstraintUtils_inlineCalcRelativeAngle(
     hkVector4 twist_axis_ws;
     twist_axis_ws.setAdd4(twistAxisBinWorld, twistAxisAinWorld);
     const float twist_axis_ws_length3 = twist_axis_ws.length3();
-    if (twist_axis_ws_length3 > DAT_010d33d0)
+    if (twist_axis_ws_length3 > kDouble_1em16)
     {
         tauMaxOut = twist_axis_ws_length3 * 0.5f;
         twist_axis_ws.mul4(1.0f / twist_axis_ws_length3);
@@ -1380,8 +1380,8 @@ extern "C" __m128 _mm_xor_ps(__m128 a, __m128 b);
 extern "C" __m128 _mm_add_ss(__m128 a, __m128 b);
 extern "C" __m128 _mm_shuffle_ps(__m128 a, __m128 b, unsigned int imm);
 
-extern const __m128 DAT_010c4c00;
-extern const __m128 DAT_010c44d0;
+extern const __m128 negateMask_010c4c00;
+extern const __m128 negateMask_010c44d0;
 
 union S6f0c0_Arg
 {
@@ -1415,7 +1415,7 @@ struct S6f0c0_Bone
     __m128 unk10;
     __m128 unk20;
     __m128 data;
-    PacketCallLocal_00d6d450 axis;
+    hkRotation_ComputeTwistLimitInfo_PacketCallLocal axis;
 };
 
 struct S6f0c0_Link
@@ -1452,7 +1452,7 @@ struct S6f0c0_Link
     int unk74;
     int unk78;
     int unk7c;
-    void InitializeFields_00d72030(S6f0c0_Link* prev);
+    void CopyVelocityAccumulator(S6f0c0_Link* prev);
 };
 struct S6f0c0_Blob
 {
@@ -1500,7 +1500,7 @@ struct S6f0c0_Ctx
     S6f0c0_Bone* bone;
     int unk18;
     int unk1c;
-    PacketCallLocal_00d6d450 dir;
+    hkRotation_ComputeTwistLimitInfo_PacketCallLocal dir;
 };
 
 union S6f0c0_Tag
@@ -1546,11 +1546,11 @@ void __cdecl Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance(const __m128*
 
 // Writes a bone record to the cursor, computes a direction vector from the bone axis and context dir, and emits two vector records.
 // @fnv 0x00d6f0c0
-// src: GUESS 0x00d6f0c0 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00d6f0c0(S6f0c0_Ctx* ctx, S6f0c0_Blob* src, S6f0c0_Rec** cursor)
+// src: GUESS 0x00d6f0c0 (confidence: medium)
+static __declspec(noinline) void BuildContactFrictionJacobian(S6f0c0_Ctx* ctx, S6f0c0_Blob* src, S6f0c0_Rec** cursor)
 {
     __m128 v;
-    PacketCallLocal_00d6d450 dir = ctx->dir;
+    hkRotation_ComputeTwistLimitInfo_PacketCallLocal dir = ctx->dir;
     S6f0c0_Blob blobCopy = *src;
     S6f0c0_Bone* bone = ctx->bone;
     --*cursor;
@@ -1562,36 +1562,36 @@ static __declspec(noinline) void Object_UpdateFields_00d6f0c0(S6f0c0_Ctx* ctx, S
     const __m128& localDirection = *(__m128*)&dir;
     if (!neg)
     {
-        lp->InitializeFields_00d72030(src->link30);
+        lp->CopyVelocityAccumulator(src->link30);
         vDir = localDirection;
         src->link30 = lp;
     }
     else
     {
-        lp->InitializeFields_00d72030(src->link34);
+        lp->CopyVelocityAccumulator(src->link34);
         vDir = localDirection;
         src->link34 = lp;
-        vDir = _mm_xor_ps(vDir, DAT_010c4c00);
+        vDir = _mm_xor_ps(vDir, negateMask_010c4c00);
     }
-    PacketCallLocal_00d6d450 ax = bone->axis;
+    hkRotation_ComputeTwistLimitInfo_PacketCallLocal ax = bone->axis;
     __m128 axis = *(__m128*)&ax;
     __m128 d = _mm_mul_ps(axis, vDir);
     __m128 t = _mm_add_ss(_mm_shuffle_ps(d, d, 0x55), d);
     d = _mm_add_ss(_mm_shuffle_ps(d, d, 0xaa), t);
-    v = _mm_xor_ps(_mm_sub_ps(vDir, _mm_mul_ps(_mm_shuffle_ps(d, d, 0), axis)), DAT_010c44d0);
+    v = _mm_xor_ps(_mm_sub_ps(vDir, _mm_mul_ps(_mm_shuffle_ps(d, d, 0), axis)), negateMask_010c44d0);
     unsigned int flag = neg != 0;
     Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance(&v, flag, cursor);
     link.vel = _mm_add_ps(link.vel, v);
     S6f0c0_Tag tag;
     tag.b = 0;
     hkSimpleContactConstraintDataBuildJacobian(bone, &blobCopy, tag, cursor);
-    v = _mm_xor_ps(v, DAT_010c44d0);
+    v = _mm_xor_ps(v, negateMask_010c44d0);
     Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance(&v, flag, cursor);
 }
 
 void S6f0c0_Caller(S6f0c0_Ctx* ctx, S6f0c0_Blob* src, S6f0c0_Rec** cursor)
 {
-    Object_UpdateFields_00d6f0c0(ctx, src, cursor);
+    BuildContactFrictionJacobian(ctx, src, cursor);
 }
 
 #include <math.h>
@@ -1599,10 +1599,10 @@ extern "C" __m128 _mm_mul_ps(__m128, __m128);
 extern "C" __m128 _mm_sub_ps(__m128, __m128);
 extern "C" __m128 _mm_add_ss(__m128, __m128);
 extern "C" void _mm_store_ss(float*, __m128);
-extern float DAT_0104da4c;
-extern float DAT_010d33d8[];
-extern float DAT_010d33e0[];
-extern float DAT_010d33e4;
+extern float LC_EPS;
+extern float g_afAtanQuadrantOffsetTable[];
+extern float kFloat_1[];
+extern float kFloat_m1;
 float __cdecl Atan2(float a, float b);
 struct Ctx
 {
@@ -1643,7 +1643,7 @@ struct VecArg
 // src: GUESS 0x00d6d5d0 (confidence: medium)
 static __declspec(noinline) int __cdecl Hkpbuildjacobianfromatoms_ComputeAxisAngleOrReportParallel(float* a1, VecArg a2, VecArg a3, Ctx* self, Out* out)
 {
-    float threshold = DAT_0104da4c;
+    float threshold = LC_EPS;
     const __m128& A = a2.p[self->m03];
     const __m128& B = a3.p[self->m04];
     __m128 p1 = _mm_mul_ps(_mm_shuffle_ps(A, A, 0xd2), _mm_shuffle_ps(B, B, 0xc9));
@@ -1662,8 +1662,8 @@ static __declspec(noinline) int __cdecl Hkpbuildjacobianfromatoms_ComputeAxisAng
     d = _mm_add_ss(_mm_shuffle_ps(m, m, 0xaa), d);
     _mm_store_ss(&tmp.reciprocal, d);
     tmp.length = (float)sqrt((double)tmp.length);
-    tmp.angle = Atan2(tmp.length, tmp.reciprocal) * DAT_010d33e0[idx5] + DAT_010d33d8[idx5];
-    tmp.factor = *(&DAT_010d33e4 - self->m05);
+    tmp.angle = Atan2(tmp.length, tmp.reciprocal) * kFloat_1[idx5] + g_afAtanQuadrantOffsetTable[idx5];
+    tmp.factor = *(&kFloat_m1 - self->m05);
     out->m1c = a1[0x10] * self->m10;
     __m128 scale = _mm_load_ss(&tmp.factor);
     scale = _mm_shuffle_ps(scale, scale, 0);
@@ -1717,8 +1717,8 @@ extern "C" __m128 _mm_sqrt_ss(__m128);
 extern "C" __m128 _mm_xor_ps(__m128, __m128);
 extern "C" float _mm_cvtss_f32(__m128);
 extern "C" void _mm_store_ss(float*, __m128);
-extern const double DAT_010d33d0;
-extern const __m128 DAT_010c44d0;
+extern const double kDouble_1em16;
+extern const __m128 negateMask_010c44d0;
 
 struct PackedScalar
 {
@@ -2021,7 +2021,7 @@ static __declspec(noinline) void Object_WriteAxisRecordsAndCacheAngles(FnvPacket
                     initialized[i] = 1;
                 }
                 StreamRecord* out = *cursor;
-                __m128 neg = _mm_xor_ps(nextDirection.quad(), DAT_010c44d0);
+                __m128 neg = _mm_xor_ps(nextDirection.quad(), negateMask_010c44d0);
                 FnvSubObject* objectB = context->unk34;
                 FnvSubObject* objectA = context->unk30;
                 ((AlignedVector*)out)->vec = rotate(objectA, nextDirection.quad());
@@ -2039,7 +2039,7 @@ static __declspec(noinline) void Object_WriteAxisRecordsAndCacheAngles(FnvPacket
                 input.deltaOld = previous[i] - oldAngle;
                 EvalOutput result;
                 _hkCalcMotorData(current, &input, &result);
-                reinterpret_cast<PacketCallLocal_00d6d450&>(out->second.vec).w = context->scale2 * result.f00;
+                reinterpret_cast<hkRotation_ComputeTwistLimitInfo_PacketCallLocal&>(out->second.vec).w = context->scale2 * result.f00;
                 StreamRecord* __restrict emit = *cursor;
                 emit->stamp += 1.1920928955078125e-7;
                 emit->type = 15;
@@ -2084,7 +2084,7 @@ extern "C"
     __m128 _mm_unpackhi_ps(__m128 a, __m128 b);
     int _mm_movemask_ps(__m128 a);
 }
-extern long(__stdcall* DAT_00fdf1ec)(long volatile*, long);
+extern long(__stdcall* g_pfnInterlockedExchangeAdd)(long volatile*, long);
 struct Rot
 {
     V4 col0;
@@ -2162,8 +2162,8 @@ struct Record
     V4 angularA;
     V4 angularB;
 };
-extern float DAT_010c7948[];
-extern double DAT_0104e138;
+extern float g_afByteToFloatTable[];
+extern double kDouble_3p40282e38;
 static __forceinline __m128 Cross(const __m128& a, const __m128& b)
 {
     __m128 left = _mm_mul_ps(_mm_shuffle_ps(a, a, 0xc9), _mm_shuffle_ps(b, b, 0xd2));
@@ -2212,7 +2212,7 @@ static void __declspec(noinline)
     Body* bodyB = apConstraint->bodyB;
     Record* out = *cursor;
     float threshold = input->threshold;
-    float inverse = DAT_010c7948[input->index] * (1.0f / apConstraint->timestep);
+    float inverse = g_afByteToFloatTable[input->index] * (1.0f / apConstraint->timestep);
     V4 inverseV;
     inverseV.m = _mm_load_ss(&inverse);
     V4 pa;
@@ -2236,12 +2236,12 @@ static void __declspec(noinline)
         __m128 diff = _mm_sub_ss(apConstraint->speedLimit.m, Dot3V(velocity.m, velocity.m));
         if (_mm_movemask_ps(diff) & 1)
         {
-            unsigned int n = (unsigned int)DAT_00fdf1ec(apConstraint->notifications, 1);
+            unsigned int n = (unsigned int)g_pfnInterlockedExchangeAdd(apConstraint->notifications, 1);
             if (n < 128)
                 apConstraint->notifications[n + 1] = apConstraint->identifier;
         }
     }
-    const V4* pAxis = (const V4*)DAT_01268370;
+    const V4* pAxis = (const V4*)g_kIdentityTransformC8C;
     for (int i = 0; i < 3; ++i, ++pAxis)
     {
         float strength = apConstraint->strength;
@@ -2346,9 +2346,9 @@ struct AngularRow
     __m128 angularB;
     float p20, p24, p28, p2c, p30, p34, p38, p3c;
 };
-extern unsigned char DAT_010d33c1[];
-extern unsigned char DAT_010d33c2[];
-extern const __m128 DAT_010c44d0;
+extern unsigned char kFaceFirstAxisOffsetTable[];
+extern unsigned char kFaceSecondAxisOffsetTable[];
+extern const __m128 negateMask_010c44d0;
 
 static __forceinline void AngularSum(float* out, __m128 m)
 {
@@ -2415,8 +2415,8 @@ static __declspec(noinline) void Object_WriteAngularConstraintRow(WriterContext*
     if (solver && record->enabled)
     {
         unsigned axis = record->axis;
-        const __m128* pa = (const __m128*)((unsigned)aa.p + DAT_010d33c1[axis]);
-        const __m128* pb = (const __m128*)((unsigned)ab.p + DAT_010d33c2[axis]);
+        const __m128* pa = (const __m128*)((unsigned)aa.p + kFaceFirstAxisOffsetTable[axis]);
+        const __m128* pb = (const __m128*)((unsigned)ab.p + kFaceSecondAxisOffsetTable[axis]);
         const __m128* pc = (const __m128*)((unsigned)ab.p + (axis << 4));
         float dot;
         AngularDot(&dot, *pa, *pb);
@@ -2442,13 +2442,13 @@ static __declspec(noinline) void Object_WriteAngularConstraintRow(WriterContext*
         const __m128* directionPtr = (const __m128*)((unsigned)aa.p + (record->axis << 4));
         AngularMatrix* matrixB = (AngularMatrix*)apContext->unk34;
         AngularMatrix* matrixA = (AngularMatrix*)apContext->unk30;
-        __m128 neg = _mm_xor_ps(*directionPtr, DAT_010c44d0);
+        __m128 neg = _mm_xor_ps(*directionPtr, negateMask_010c44d0);
         row->angularA = AngularRotate(matrixA, *directionPtr);
         row->angularB = AngularRotate(matrixB, neg);
         __m128 va = row->angularA, vb = row->angularB;
         __m128 weightedB = _mm_mul_ps(_mm_mul_ps(vb, vb), matrixB->inertia);
         __m128 weightedA = _mm_mul_ps(_mm_mul_ps(va, va), matrixA->inertia);
-        float mass = 1.0f / (float)(ReduceFloat(_mm_add_ps(weightedB, weightedA)) + _DAT_010c9300);
+        float mass = 1.0f / (float)(ReduceFloat(_mm_add_ps(weightedB, weightedA)) + g_dD6C180Offset);
         row->angularA.m128_f32[3] = mass;
         input.mass = mass;
         input.context = apContext;
@@ -2460,7 +2460,7 @@ static __declspec(noinline) void Object_WriteAngularConstraintRow(WriterContext*
         AngularRow** cursor = CursorValue((&cur.row));
         row->angularB.m128_f32[3] = ((float&)apContext->unk08) * output.p0;
         AngularRow* current = *cursor + 1;
-        current[-1].angularA.m128_f32[0] += _DAT_010c9300;
+        current[-1].angularA.m128_f32[0] += g_dD6C180Offset;
         current[-1].header.type = 15;
         current[-1].p20 = ScalarValue(output.p2) * ((float&)apContext->unk04);
         double scaled = output.p3 * ((float&)apContext->unk04);
@@ -2480,7 +2480,7 @@ static __declspec(noinline) void Object_WriteAngularConstraintRow(WriterContext*
         AngularRow** cursor = CursorValue((&cur.row));
         AngularRow* current = *cursor;
         current->header.flag = 1;
-        current->angularA.m128_f32[0] += _DAT_010c9300;
+        current->angularA.m128_f32[0] += g_dD6C180Offset;
         current->header.type = 3;
         *cursor = (AngularRow*)((__m128*)current + 1);
     }
@@ -2497,9 +2497,9 @@ extern "C" __m128 _mm_set_ps1(float);
 extern "C" __m128 _mm_rsqrt_ss(__m128);
 extern "C" __m128 _mm_cmpeq_ss(__m128, __m128);
 extern "C" __m128 _mm_andnot_ps(__m128, __m128);
-extern const float DAT_01011d78;
-extern const float DAT_01017718;
-extern float DAT_01016248;
+extern const float g_fZeroE36120_01011d78;
+extern const float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
 
 struct SolverVector
 {
@@ -2523,9 +2523,9 @@ struct SolverVector
             __m128 s = _mm_add_ss(_mm_shuffle_ps(square, square, 0xaa),
                                   _mm_add_ss(_mm_shuffle_ps(square, square, 0x55), square));
             __m128 r = _mm_rsqrt_ss(s);
-            __m128 mask = _mm_cmpeq_ss(s, _mm_load_ss(&DAT_01011d78));
-            __m128 t = _mm_sub_ss(_mm_set_ss(DAT_01017718), _mm_mul_ss(_mm_mul_ss(s, r), r));
-            __m128 inv = _mm_andnot_ps(mask, _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248), r), t));
+            __m128 mask = _mm_cmpeq_ss(s, _mm_load_ss(&g_fZeroE36120_01011d78));
+            __m128 t = _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), _mm_mul_ss(_mm_mul_ss(s, r), r));
+            __m128 inv = _mm_andnot_ps(mask, _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248), r), t));
             v = _mm_mul_ps(_mm_shuffle_ps(inv, inv, 0), a.v);
         }
         else
@@ -2607,9 +2607,9 @@ static __declspec(noinline) void Hkpbuildjacobianfromatoms_BuildPulleySolverReco
     SolverRecord* error;
     error = *cursor;
     SolverVector unitA;
-    unitA.normalized(deltaA, DAT_01268370[0]);
+    unitA.normalized(deltaA, g_kIdentityTransformC8C[0]);
     SolverVector unitB;
-    unitB.normalized(deltaB, _mm_xor_ps(DAT_01268370[0], DAT_010c44d0));
+    unitB.normalized(deltaB, _mm_xor_ps(g_kIdentityTransformC8C[0], negateMask_010c44d0));
     z.ratio = kIter.ratio;
     const float* scale = &z.ratio;
     unitB.v = _mm_mul_ps(_mm_shuffle_ps(_mm_load_ss(scale), _mm_load_ss(scale), 0), unitB.v);
@@ -2673,11 +2673,11 @@ extern "C" __m128 _mm_sub_ps(__m128, __m128);
 extern "C" __m128 _mm_add_ss(__m128, __m128);
 extern "C" void _mm_store_ss(float*, __m128);
 extern "C" double sqrt(double);
-extern float DAT_0104da4c;
-extern float DAT_010d33e0[];
-extern float DAT_010d33d8[];
-extern float DAT_010d33e4;
-extern double DAT_0103c7c8;
+extern float LC_EPS;
+extern float kFloat_1[];
+extern float g_afAtanQuadrantOffsetTable[];
+extern float kFloat_m1;
+extern double kDouble_0p05;
 
 struct ConstraintSource
 {
@@ -2719,7 +2719,7 @@ static __declspec(noinline) int Object_ComputeLimitedAxisAngle(ConstraintSource*
                                              ConstraintContext* apContext, VectorInput a, VectorInput b)
 {
     unsigned long result;
-    float epsilon = DAT_0104da4c;
+    float epsilon = LC_EPS;
     const __m128& aAxis = a.p[apSource->indexA];
     const __m128& bAxis = b.p[apSource->indexB];
     __m128 crossAxis = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(bAxis, bAxis, 0xd2), _mm_shuffle_ps(aAxis, aAxis, 0xc9)),
@@ -2740,8 +2740,8 @@ static __declspec(noinline) int Object_ComputeLimitedAxisAngle(ConstraintSource*
 
         float length;
         length = (float)sqrt((double)len2);
-        float angle = Atan2(length, dot) * DAT_010d33e0[modeIndex] + DAT_010d33d8[modeIndex];
-        dot = (&DAT_010d33e4)[-apSource->mode];
+        float angle = Atan2(length, dot) * kFloat_1[modeIndex] + g_afAtanQuadrantOffsetTable[modeIndex];
+        dot = (&kFloat_m1)[-apSource->mode];
         out->scale = apContext->scale * apSource->scale;
         __m128 sign = _mm_load_ss(&dot);
         sign = _mm_shuffle_ps(sign, sign, 0);
@@ -2763,7 +2763,7 @@ static __declspec(noinline) int Object_ComputeLimitedAxisAngle(ConstraintSource*
             float delta = angle - current;
             float remaining = negativeBase - delta;
             float halfStep = (float)(apContext->timestep * 0.5);
-            float scaledCurrent = (float)(current * DAT_0103c7c8);
+            float scaledCurrent = (float)(current * kDouble_0p05);
             float half = scaledCurrent > halfStep ? scaledCurrent : halfStep;
             current -= half;
             float threshold = (float)((halfStep + 2.0 * half) * 0.5);
@@ -2881,8 +2881,8 @@ struct hkRot
     {
         return (&m_kColumn0)[i];
     }
-    void FUN_00cd4cc0(const hkVec4* v);
-    void FUN_00cd5610(const hkRot* a, const hkRot* b);
+    void SetDiagonalElements_00cd4cc0(const hkVec4* v);
+    void _setMul(const hkRot* a, const hkRot* b);
     void Multiply(const hkVec4* s);
 };
 template <class T> struct ValueCell
@@ -2925,7 +2925,7 @@ struct Accum
     hkVec4 m_kCenterPosition;
     hkVec4 m_rot[3];
     Accum* CopySelectedFields(const Accum* src);
-    Accum* InitializeFields_00d72030(const Accum* src);
+    Accum* CopyVelocityAccumulator(const Accum* src);
 };
 struct QueryIn
 {
@@ -3316,8 +3316,8 @@ struct MotorOutput
     ValueCell<float> m_f14;
 };
 
-extern const unsigned char DAT_010d33c0[];
-extern float DAT_01016248;
+extern const unsigned char g_aucCyclicAxisOffsetTable[];
+extern float kFloat_0p5_01016248;
 struct PulleyInfo
 {
     hkVec4 m_fixedPivotA;
@@ -3351,13 +3351,13 @@ void __cdecl _hkSimpleContactConstraintDataAddALittleSurfaceViscosity(void* p);
 void __cdecl hkSolverBuildJacobianFromAtomsNotContact(const Atom* atoms, int sizeOfAllAtoms, const QueryIn* tmpIn, QueryOut* out);
 
 extern "C" int __stdcall bs_index(int handle, int flag);
-extern float DAT_010c7948[];
+extern float g_afByteToFloatTable[];
 // src: GUESS 0x00d6ced0 (confidence: medium)
 static __declspec(noinline) void hkVector4_BuildConstraintRowsAndCheckSpeedLimit(const BallSocketAtom* atom, const QueryIn* in, const hkTrans* baseA,
                                               const hkTrans* baseB, QueryOut* out)
 {
     float maxImpulse = atom->m_usFlags;
-    float tau = DAT_010c7948[atom->m_ucBodiesToNotify] * (1.0f / in->unk20);
+    float tau = g_afByteToFloatTable[atom->m_ucBodiesToNotify] * (1.0f / in->unk20);
     char* schemas = out->m_pQueryResultSchema;
     const Accum* bodyB = in->m_pBodyB;
     const Accum* bodyA = in->m_pBodyA;
@@ -3439,9 +3439,9 @@ static __forceinline __m128 normalize3(__m128 v)
 {
     __m128 len2 = dot3(v, v);
     __m128 r = _mm_rsqrt_ss(len2);
-    __m128 mask = _mm_cmpeq_ss(len2, _mm_set_ss(DAT_01011d78));
-    __m128 inv = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248), r),
-                            _mm_sub_ss(_mm_set_ss(DAT_01017718), _mm_mul_ss(_mm_mul_ss(len2, r), r)));
+    __m128 mask = _mm_cmpeq_ss(len2, _mm_set_ss(g_fZeroE36120_01011d78));
+    __m128 inv = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(kFloat_0p5_01016248), r),
+                            _mm_sub_ss(_mm_set_ss(kFloat_3_01017718), _mm_mul_ss(_mm_mul_ss(len2, r), r)));
     __m128 sel = _mm_andnot_ps(mask, inv);
     return _mm_mul_ps(_mm_shuffle_ps(sel, sel, 0), v);
 }
@@ -3509,7 +3509,7 @@ static __forceinline void buildAngLimit(const AngLimitInfo& info, const QueryIn&
     const Accum* bodyA = in.m_pBodyA;
     const Accum* bodyB = in.m_pBodyB;
     SchemaAng* s = (SchemaAng*)out->m_pQueryResultSchema;
-    __m128 neg_axis = _mm_xor_ps(axis, DAT_010c44d0);
+    __m128 neg_axis = _mm_xor_ps(axis, negateMask_010c44d0);
     rotateToAngular(s->m_angA, axis, bodyA);
     rotateToAngular(s->m_angB, neg_axis, bodyB);
     __m128 ja = s->m_angA.q;
@@ -3534,7 +3534,7 @@ static __forceinline void buildMotorSchema(const hkVec4& axis, const QueryIn& in
 {
     SchemaMotor* s = (SchemaMotor*)out->m_pQueryResultSchema;
     __m128 a = axis.q;
-    __m128 neg_a = _mm_xor_ps(a, DAT_010c44d0);
+    __m128 neg_a = _mm_xor_ps(a, negateMask_010c44d0);
     rotateToAngular(s->m_angA, a, in.m_pBodyA);
     rotateToAngular(s->m_angB, neg_a, in.m_pBodyB);
     float m = angularInvMass(s->m_angA, s->m_angB, in);
@@ -3688,7 +3688,7 @@ static __forceinline void case6(const Atom*& atoms, QueryIn& in, hkTrans& baseA,
     float len = toFloat(_mm_sqrt_ss(dot3(d, d)));
     if (len <= 1.192092896e-07f)
     {
-        info.m_dir.q = DAT_01268370[0];
+        info.m_dir.q = g_kIdentityTransformC8C[0];
         len = 0.0f;
     }
     else
@@ -3806,15 +3806,15 @@ static __forceinline void case12(const Atom*& atoms, QueryIn& in, hkTrans& baseA
     const TwoDAngAtom* a = (const TwoDAngAtom*)atoms;
     int freeAxis = a->m_ucFreeRotationAxis;
     const char* bb = (const char*)&baseB;
-    int o1 = DAT_010d33c0[freeAxis + 1];
-    int o2 = DAT_010d33c0[freeAxis + 2];
+    int o1 = g_aucCyclicAxisOffsetTable[freeAxis + 1];
+    int o2 = g_aucCyclicAxisOffsetTable[freeAxis + 2];
     AngInfo info;
     info.m_kPointA.q = baseA.col(freeAxis).q;
     info.m_iThirdValue.q = ((const hkVec4*)(bb + o1))->q;
     info.m_kPointB.q = ((const hkVec4*)(bb + o2))->q;
     hk1dAngularBilateralConstraintBuildJacobian(&info, &in, out);
     info.m_iThirdValue.q = ((const hkVec4*)(bb + o2))->q;
-    __m128 mask = DAT_010c44d0;
+    __m128 mask = negateMask_010c44d0;
     info.m_kPointB.q = _mm_xor_ps(mask, ((const hkVec4*)(bb + o1))->q);
     hk1dAngularBilateralConstraintBuildJacobian(&info, &in, out);
     in.m_pByteBuffer += 2;
@@ -3827,9 +3827,9 @@ static __forceinline void case13(const Atom*& atoms, QueryIn& in, hkTrans& baseA
     for (int i = a->m_ucFirstConstrainedAxis; i < a->m_ucFirstConstrainedAxis + a->m_ucNumConstrainedAxes; i++)
     {
         AngInfo info;
-        info.m_kPointB.q = ((const hkVec4*)((const char*)&baseA + DAT_010d33c0[i]))->q;
-        info.m_kPointA.q = ((const hkVec4*)((const char*)&baseA + DAT_010d33c0[i + 1]))->q;
-        info.m_iThirdValue.q = ((const hkVec4*)((const char*)&baseB + DAT_010d33c0[i + 2]))->q;
+        info.m_kPointB.q = ((const hkVec4*)((const char*)&baseA + g_aucCyclicAxisOffsetTable[i]))->q;
+        info.m_kPointA.q = ((const hkVec4*)((const char*)&baseA + g_aucCyclicAxisOffsetTable[i + 1]))->q;
+        info.m_iThirdValue.q = ((const hkVec4*)((const char*)&baseB + g_aucCyclicAxisOffsetTable[i + 2]))->q;
         hk1dAngularBilateralConstraintBuildJacobian(&info, &in, out);
     }
     atoms = (const Atom*)((const char*)a + 4);
@@ -3844,8 +3844,8 @@ static __forceinline int case14(const Atom* atoms, const QueryIn& in, const hkTr
     if (a->m_bLimitEnabled)
     {
         int axis = a->m_ucLimitAxis;
-        const hkVec4& perpBv = *(const hkVec4*)((const char*)&baseB + DAT_010d33c0[axis + 2]);
-        const hkVec4& perpAv = *(const hkVec4*)((const char*)&baseA + DAT_010d33c0[axis + 1]);
+        const hkVec4& perpBv = *(const hkVec4*)((const char*)&baseB + g_aucCyclicAxisOffsetTable[axis + 2]);
+        const hkVec4& perpAv = *(const hkVec4*)((const char*)&baseA + g_aucCyclicAxisOffsetTable[axis + 1]);
         info.m_fTau = a->m_fAngularLimitsTauFactor * in.m_fTau;
         info.m_kMinimumCorner = a->m_fMinAngle;
         info.m_kMaximumCorner = a->m_fMaxAngle;
@@ -3907,8 +3907,8 @@ static __forceinline int case16(const Atom* atoms, const QueryIn& in, const hkTr
         int mode = a->m_ucMemOffsetToFirstConstrainedDof;
         float cosA = toFloat(dot3(twistA->q, refB->q));
         float sinA = (float)sqrt((double)len2);
-        float angle = Atan2(sinA, cosA) * DAT_010d33e0[mode] + DAT_010d33d8[mode];
-        float sign = DAT_010d33e0[1 - a->m_ucMemOffsetToFirstConstrainedDof];
+        float angle = Atan2(sinA, cosA) * kFloat_1[mode] + g_afAtanQuadrantOffsetTable[mode];
+        float sign = kFloat_1[1 - a->m_ucMemOffsetToFirstConstrainedDof];
         failed = 0;
         info.m_fTau = a->m_fAngularLimitsTauFactor * in.m_fTau;
         float invLen = 1.0f / sinA;
@@ -4012,7 +4012,7 @@ static __forceinline void rotateRef(hkVec4& dst, const Accum* body, const hkVec4
 static __forceinline float buildAngMotorJac(SchemaMotor* s, const hkVec4& axis, const Accum* bodyA, const Accum* bodyB)
 {
     hkVec4 neg_ax;
-    neg_ax.q = _mm_xor_ps(axis.q, DAT_010c44d0);
+    neg_ax.q = _mm_xor_ps(axis.q, negateMask_010c44d0);
     rotateRef(s->m_angA, bodyA, axis);
     rotateRef(s->m_angB, bodyB, neg_ax);
     __m128 ma = _mm_mul_ps(_mm_mul_ps(s->m_angA.q, s->m_angA.q), bodyA->m_vInverseInertiaAndMass.q);
@@ -4033,8 +4033,8 @@ static __forceinline void case18(const Atom*& atoms, QueryIn& in, hkTrans& baseA
     if (motor && a->m_bLimitEnabled)
     {
         int axis = a->m_ucMotorAxis;
-        const hkVec4* perpA = (const hkVec4*)((const char*)&baseA + DAT_010d33c0[axis + 1]);
-        const hkVec4* perpB = (const hkVec4*)((const char*)&baseB + DAT_010d33c0[axis + 2]);
+        const hkVec4* perpA = (const hkVec4*)((const char*)&baseA + g_aucCyclicAxisOffsetTable[axis + 1]);
+        const hkVec4* perpB = (const hkVec4*)((const char*)&baseB + g_aucCyclicAxisOffsetTable[axis + 2]);
         float cosA = toFloat(dot3(perpA->q, perpB->q));
         const hkVec4* axisB = &baseB.col(axis);
         float sinA = toFloat(dot3(crossRef(*perpB, *axisB), perpA->q));
@@ -4137,13 +4137,13 @@ static __forceinline __m128 commitFirstAngle(char* initialized, float* previous,
         previous[i] = angle;
         initialized[i] = 1;
         bA = q.m_pBodyA;
-        sign = DAT_010c44d0;
+        sign = negateMask_010c44d0;
         bB = q.m_pBodyB;
     }
     else
     {
         bA = q.m_pBodyA;
-        sign = DAT_010c44d0;
+        sign = negateMask_010c44d0;
         bB = q.m_pBodyB;
     }
     return sign;
@@ -4232,7 +4232,7 @@ static __forceinline __m128 normalize3_c20(__m128 v)
 {
     const __m128 half = _mm_set_ss(0.5f);
     const __m128 three = _mm_set_ss(3.0f);
-    const __m128 zero = _mm_load_ss(&DAT_01011d78);
+    const __m128 zero = _mm_load_ss(&g_fZeroE36120_01011d78);
     __m128 len2 = dot3(v, v);
     __m128 isZero = _mm_cmpeq_ss(len2, zero);
     __m128 r = _mm_rsqrt_ss(len2);
@@ -4279,7 +4279,7 @@ struct CableVector
     }
     __forceinline void neg(const CableVector& a)
     {
-        data = _mm_xor_ps(a.data, DAT_010c44d0);
+        data = _mm_xor_ps(a.data, negateMask_010c44d0);
     }
 };
 struct CableInput
@@ -4338,12 +4338,12 @@ static __forceinline void cablePrepare(const CableInput& setup, const QueryIn& i
     if (toFloat(dot3(dA, dA)) > 1.192092896e-07f)
         dirA = normalize3_c20(dA);
     else
-        dirA = DAT_01268370[0];
-    dirB = DAT_01268370[0];
+        dirA = g_kIdentityTransformC8C[0];
+    dirB = g_kIdentityTransformC8C[0];
     if (toFloat(dot3(dB, dB)) > 1.192092896e-07f)
         dirB = normalize3_c20(dB);
     else
-        dirB = _mm_xor_ps(dirB, DAT_010c44d0);
+        dirB = _mm_xor_ps(dirB, negateMask_010c44d0);
     rows.dirA = dirA;
     rows.dirB = dirB;
     rows.bodyA = bodyA;
@@ -4410,11 +4410,11 @@ struct ComMatrix
     }
     __forceinline void skew(const hkVec4& a)
     {
-        ((hkRot*)this)->FUN_00cd4cc0(&a);
+        ((hkRot*)this)->SetDiagonalElements_00cd4cc0(&a);
     }
     __forceinline void transform(const ComMatrix& a, const hkRot& b)
     {
-        ((hkRot*)this)->FUN_00cd5610((const hkRot*)&a, &b);
+        ((hkRot*)this)->_setMul((const hkRot*)&a, &b);
     }
     __forceinline void scale(const hkVec4& a)
     {
@@ -4449,11 +4449,11 @@ static __forceinline void case28(const Atom*& atoms, QueryIn& in, hkTrans& baseA
     skewB.transform(tmp, *(const hkRot*)&accB.m_rot[0]);
     ComMatrix negA(skewA);
     hkVec4 minusOne;
-    minusOne.q = _mm_load_ss(&DAT_01012054);
+    minusOne.q = _mm_load_ss(&kFloat_m1_01012054);
     negA.scale((const hkVec4&)minusOne);
     ComMatrix negB(skewB);
     hkVec4 minusOne2;
-    minusOne2.q = _mm_load_ss(&DAT_01012054);
+    minusOne2.q = _mm_load_ss(&kFloat_m1_01012054);
     negB.scale((const hkVec4&)minusOne2);
     hkVec4 dvA;
     dvA.hkVector4_setMul3((const hkRot*)&negA, &accA.m_vAngularVelocity);
@@ -4594,14 +4594,14 @@ static __forceinline void case26(const Atom*& atoms, QueryIn& in, hkTrans& baseA
     Accum acc;
     if (!isBodyB)
     {
-        acc.InitializeFields_00d72030(in.m_pBodyA);
+        acc.CopyVelocityAccumulator(in.m_pBodyA);
         in.m_pBodyA = &acc;
     }
     else
     {
-        acc.InitializeFields_00d72030(in.m_pBodyB);
+        acc.CopyVelocityAccumulator(in.m_pBodyB);
         in.m_pBodyB = &acc;
-        velocity.q = _mm_xor_ps(velocity.q, DAT_010c4c00);
+        velocity.q = _mm_xor_ps(velocity.q, negateMask_010c4c00);
     }
     hkVec4 normal;
     *(hkVec4F*)&normal = contact->m_kPoints[0].m_vSeparatingNormal;
@@ -4610,11 +4610,11 @@ static __forceinline void case26(const Atom*& atoms, QueryIn& in, hkTrans& baseA
     __m128 v = velocity.q;
     __m128 d = dot3(n, v);
     SurfaceAxis tangent;
-    tangent = _mm_xor_ps(_mm_sub_ps(v, _mm_mul_ps(_mm_shuffle_ps(d, d, 0), n)), DAT_010c44d0);
+    tangent = _mm_xor_ps(_mm_sub_ps(v, _mm_mul_ps(_mm_shuffle_ps(d, d, 0), n)), negateMask_010c44d0);
     Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance((const hkVec4*)&tangent, which, out);
     acc.m_vLinearVelocity.q = _mm_add_ps(acc.m_vLinearVelocity.q, tangent);
     hkSimpleContactConstraintDataBuildJacobian((const Atom*)contact, &in5, hkBool(false), out);
-    tangent = _mm_xor_ps(tangent, DAT_010c44d0);
+    tangent = _mm_xor_ps(tangent, negateMask_010c44d0);
     Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance((const hkVec4*)&tangent, which, out);
     atoms = (const Atom*)((const char*)a + 0x30);
 }
@@ -4623,7 +4623,7 @@ struct AngularStorage : AngLimitInfo
 };
 // Iterates through a sequence of physics atoms, dispatching each by type to update the query output and build angular limits.
 // @fnv 0x00d6f460
-// src: XBOX_PDB 0x00d6f460
+// src: XBOX_RETAIL_PDB 0x00d6f460
 // pdb: hkSolverBuildJacobianFromAtomsNotContact | hkpBuildJacobianFromAtoms.obj | retail, upstream name already matches, high
 // pdb params: atoms, sizeOfAllAtoms, tmpIn, out
 // pdb locals: in, atomsEnd, baseA, angularLimitInfoBuffer, baseB, assertBuf, ostr
@@ -4928,21 +4928,21 @@ __forceinline void makePulleyRow(const PulleyRowWork& work, PulleyRowSchema* out
     }
     float linearMass = work.leverage * work.leverage;
     linearMass =
-        (float)(linearMass * reinterpret_cast<const PacketCallLocal_00d6d450&>(bodyB->invInertia.vec).w + reinterpret_cast<const PacketCallLocal_00d6d450&>(bodyA->invInertia.vec).w + 1.1920928955078125e-7);
+        (float)(linearMass * reinterpret_cast<const hkRotation_ComputeTwistLimitInfo_PacketCallLocal&>(bodyB->invInertia.vec).w + reinterpret_cast<const hkRotation_ComputeTwistLimitInfo_PacketCallLocal&>(bodyA->invInertia.vec).w + 1.1920928955078125e-7);
     float invMass = linearMass + angMass;
     PulleyRowVector deltaA;
     deltaA.vec = _mm_sub_ps(work.r2.vec, work.r0.vec);
     PulleyRowVector deltaB;
     deltaB.vec = _mm_sub_ps(work.r1.vec, work.r3.vec);
-    reinterpret_cast<PacketCallLocal_00d6d450&>(out->angular0.vec).w = work.virtMass / invMass;
+    reinterpret_cast<hkRotation_ComputeTwistLimitInfo_PacketCallLocal&>(out->angular0.vec).w = work.virtMass / invMass;
     float error = float(deltaA.length()) + float(deltaB.length()) * work.leverage;
     error = error - work.restLen;
-    reinterpret_cast<PacketCallLocal_00d6d450&>(out->linear0.vec).w = error * work.tau;
+    reinterpret_cast<hkRotation_ComputeTwistLimitInfo_PacketCallLocal&>(out->linear0.vec).w = error * work.tau;
 }
 // Normalizes the two rope direction vectors, builds a pulley row from in and mat into *outCursor via makePulleyRow, and advances the cursor.
 // @fnv 0x00d6e300
-// src: GUESS 0x00d6e300 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00d6e300(PulleyRowQuery* apQuery, PulleyRowSchema** outCursor,
+// src: GUESS 0x00d6e300 (confidence: high)
+static __declspec(noinline) void BuildPulleyConstraintRow(PulleyRowQuery* apQuery, PulleyRowSchema** outCursor,
                                               PulleyRowGeometry* apGeometry)
 {
     PulleyRowWork work;
@@ -4958,7 +4958,7 @@ static __declspec(noinline) void Object_UpdateFields_00d6e300(PulleyRowQuery* ap
     work.bodyB = apQuery->bodyB;
     PulleyRowBody* bodyA = work.bodyA;
     PulleyRowBody* bodyB = work.bodyB;
-    const __m128& fallback = ((const PulleyRowVector*)DAT_01268370)->vec;
+    const __m128& fallback = ((const PulleyRowVector*)g_kIdentityTransformC8C)->vec;
     PulleyRowVector normalizedA;
     if (float(work.n1.dot(work.n1)) > 1.1920928955078125e-7f)
     {
@@ -4974,7 +4974,7 @@ static __declspec(noinline) void Object_UpdateFields_00d6e300(PulleyRowQuery* ap
         normalizedB.normalize();
     }
     else
-        normalizedB.vec = _mm_xor_ps(fallback, DAT_010c44d0);
+        normalizedB.vec = _mm_xor_ps(fallback, negateMask_010c44d0);
     work.n1 = normalizedA;
     work.n2 = normalizedB;
     work.r0.vec = anchorA;
@@ -4988,11 +4988,11 @@ static __declspec(noinline) void Object_UpdateFields_00d6e300(PulleyRowQuery* ap
 
     PulleyRowSchema* cur = *outCursor;
     *outCursor = cur + 1;
-    reinterpret_cast<PacketCallLocal_00d6d450&>(cur->linear0.vec).x = (float)(reinterpret_cast<PacketCallLocal_00d6d450&>(cur->linear0.vec).x + 1.1920928955078125e-7);
+    reinterpret_cast<hkRotation_ComputeTwistLimitInfo_PacketCallLocal&>(cur->linear0.vec).x = (float)(reinterpret_cast<hkRotation_ComputeTwistLimitInfo_PacketCallLocal&>(cur->linear0.vec).x + 1.1920928955078125e-7);
     *(unsigned char*)cur = 0xb;
 }
 void PulleyRow_use(PulleyRowQuery* in, PulleyRowSchema** cursor, PulleyRowGeometry* mat)
 {
-    Object_UpdateFields_00d6e300(in, cursor, mat);
+    BuildPulleyConstraintRow(in, cursor, mat);
 }
 }

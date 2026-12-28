@@ -12,7 +12,7 @@ struct LocalTag
 
 struct SlotObject
 {
-    void FUN_00c903a0();
+    void AddUnserializedReference();
 };
 
 struct SlotRef
@@ -85,13 +85,13 @@ void __cdecl RelinkSecondListFromHelper(SecondNode* pSecondList, FirstNode* pFir
             node->m_0c->m_00 = found->m_0c->m_00;
             if (node->m_0c->m_00 != 0)
             {
-                node->m_0c->m_00->FUN_00c903a0();
+                node->m_0c->m_00->AddUnserializedReference();
             }
         }
     }
 }
 
-namespace fnv_00cf6a90 {
+namespace fnv_ClearMatchingRefs {
 struct FirstNode;
 
 struct RefObj
@@ -122,7 +122,7 @@ struct StringMap
     unsigned int unk08;
     unsigned int unk0c;
 
-    void FUN_00d87790(NameFlag ops);
+    void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(NameFlag ops);
     void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(const char* key, int val);
     void* GetValue(const char* aKey, int aDefault);
     void FreeBuffer();
@@ -138,7 +138,7 @@ void ClearMatchingRefs(FirstNode* pNodesToClear, FirstNode* pKeyNodes)
     flag.m_bValue = 0;
 
     StringMap nodeMap;
-    nodeMap.FUN_00d87790(flag);
+    nodeMap.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator(flag);
 
     if (pKeyNodes != 0)
     {
@@ -170,4 +170,4 @@ void ClearMatchingRefs(FirstNode* pNodesToClear, FirstNode* pKeyNodes)
 
     nodeMap.FreeBuffer();
 }
-}  // namespace fnv_00cf6a90
+}  // namespace fnv_ClearMatchingRefs

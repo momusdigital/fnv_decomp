@@ -24,7 +24,7 @@ class PositionKeyInterpolator : public NiAnimationKey
 };
 
 typedef void(__cdecl* NiPosInterpFunction)(float, const NiAnimationKey*, const NiAnimationKey*, void*);
-extern "C" const double DAT_010241b0;
-extern NiPosInterpFunction DAT_011f3ca8[NiAnimationKey::NUMKEYTYPES];
+extern "C" const double kDouble_m3p40282e38_010241b0;
+extern NiPosInterpFunction g_apfnPosInterpTable[NiAnimationKey::NUMKEYTYPES];
 
 #endif

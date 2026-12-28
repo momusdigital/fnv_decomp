@@ -14,7 +14,7 @@ struct ExpiredRefPosition3
 {
     float x, y, z;
 };
-struct FUN_00546af0_shell : public TESObjectCELL
+struct TESObjectCELL_View : public TESObjectCELL
 {
     unsigned int GetDetachTime();
 };
@@ -24,7 +24,7 @@ struct RefNode;
 struct RefrShell;
 struct ZoneShell
 {
-    bool ShouldCellRecalc(FUN_00546af0_shell* apCell);
+    bool ShouldCellRecalc(TESObjectCELL_View* apCell);
 };
 struct Modelish
 {
@@ -32,10 +32,10 @@ struct Modelish
 };
 struct RefNode
 {
-    bool FUN_008256d0();
-    RefrShell** FUN_006815c0();
-    RefNode* FUN_00726070();
-    void FUN_0063f7b0();
+    bool IsEmpty_Class_008256d0();
+    RefrShell** GetItem_Class_006815c0();
+    RefNode* BSstrcat_00726070();
+    void RemoveHead();
 };
 // The shared EffectItemList::vf01 returns void; this call consumes its Boolean result.
 struct EffectItemListBoolQuery
@@ -59,8 +59,8 @@ class ExtraShell_tesobjectcell_iso_variant : public ExtraDataList
 public:
     ExtraShell_tesobjectcell_iso_variant();
 
-    int FUN_00418520();
-    bool FUN_00418750();
+    int ExtraDataList_GetContainerChanges();
+    bool HasLeveledItem();
     short ExtraDataList_GetCount();
     bool ExtraDataList_CompareList(ExtraShell_tesobjectcell_iso_variant*);
     void ExtraDataList_SetCount(int);
@@ -68,7 +68,7 @@ public:
     signed char GetExtraByteValue();
     void ExtraDataList_RemoveHotkey();
     OpacityFadeState* GetOffsetC();
-    void FUN_0041aeb0();
+    void RemoveContainerChanges();
     void ExtraDataList_RemoveScript();
     void* ExtraDataList_GetModelSwap();
     RefNode* ExtraDataList_GetDroppedItemList();
@@ -281,20 +281,20 @@ struct RefrShell
     virtual void v199();
     virtual void v200();
     virtual void V201(int a, int b, int c);
-    bool TESObjectREFR_GetRefPersists_005653d0();
+    bool GetRefPersists_005653d0();
     bool TESObjectREFR_GetRespawn();
     bool Actor_ShouldReset(unsigned int aiCurrentTime);
     bool TESObjectREFR_HasQuestObject();
     void TESObjectREFR_MarkAsDeleted();
-    ZoneShell* FUN_00567d20();
+    ZoneShell* TESObjectREFR_GetEncounterZone();
     bool TESForm_GetDestructible();
-    bool FUN_00440d80();
+    bool IsDeleted_00440d80_2();
     bool TESObjectREFR_GetPersistFlagValue();
     void TESObjectREFR_Lock();
     void TESForm_SetEmpty(bool abEmpty);
     void SetFlag2000(bool b);
     bool Actor_GetRespawn();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     TESBoundObject* BGSSaveFormBuffer_GetForm();
     void TESObjectREFR_SetLocationOnReference(ExpiredRefPosition3* p);
     void TESObjectREFR_SetAngleOnReference(ExpiredRefPosition3 p);
@@ -302,11 +302,11 @@ struct RefrShell
 // pdb: class Calendar, size 0x1c (here 0x1), 7 members
 struct Calendar
 {
-    unsigned int FUN_00867e30();
+    unsigned int GetHoursPassed();
 };
 struct DHShell : public TESDataHandler
 {
-    bool FUN_00469860(unsigned int id);
+    bool FormIDExists_00469860(unsigned int id);
 };
 extern Calendar g_calendar;
 unsigned int __cdecl TESObjectCELL_GetHoursToRespawnCell();
@@ -315,17 +315,17 @@ Obj34* __cdecl BGSDestructibleObjectForm_GetDestructionForm(void* apForm);
 void __cdecl Script_InitActionList(RefrShell* refr, ExtraShell_tesobjectcell_iso_variant* extra);
 bool __cdecl Script_SetActionFlag(RefrShell* refr, ExtraShell_tesobjectcell_iso_variant* extra, unsigned int a);
 ExtraShell_tesobjectcell_iso_variant* __fastcall BSFile_GetDevice(RefrShell* refr);
-struct CellShell : public FUN_00546af0_shell
+struct CellShell : public TESObjectCELL_View
 {
-    ZoneShell* FUN_00546c20();
-    RefNode* GetRefList_009604f0();
+    ZoneShell* TESObjectCELL_GetEncounterZone();
+    RefNode* GetRefs_009604f0();
     void SetDetachTime(unsigned int aiTime, bool abForce);
-    void* FUN_0054ddd0();
-    bool FUN_00550200(ExpiredRefPosition3* p);
+    void* GetParentWorldSpace_0054ddd0();
+    bool TESObjectCELL_00550200(ExpiredRefPosition3* p);
     bool TESObjectCELL_HandleExpiredReferences();
 };
 // @fnv 0x0054df30
-// src: XBOX_PDB 0x0054df30
+// src: XBOX_RETAIL_PDB 0x0054df30
 // pdb: TESObjectCELL::HandleExpiredReferences | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb locals: bforced, plist, icurrenttime, pcellzone, bcellresettime, breset, idetachtime, pref, pactor, prefzone, pdestruct, startpos, bmove, pdroplist, pdropref, pashpileref, pingr
 bool CellShell::TESObjectCELL_HandleExpiredReferences()
@@ -339,7 +339,7 @@ bool CellShell::TESObjectCELL_HandleExpiredReferences()
     unsigned int _oldState;
     RefNode* _item;
     bool _done;
-    _oldState = g_calendar.FUN_00867e30();
+    _oldState = g_calendar.GetHoursPassed();
     _changed = 0;
     _done = 0;
     _type = GetDetachTime();
@@ -347,23 +347,23 @@ bool CellShell::TESObjectCELL_HandleExpiredReferences()
     {
         CellRefLockEnter();
         RefNode* a;
-        a = GetRefList_009604f0();
-        for (; 0 != a && !a->FUN_008256d0();)
+        a = GetRefs_009604f0();
+        for (; 0 != a && !a->IsEmpty_Class_008256d0();)
         {
             RefrShell* flag6;
-            flag6 = *a->FUN_006815c0();
-            a = a->FUN_00726070();
-            switch (static_cast<int>(flag6->BGSSaveFormBuffer_GetForm()->FUN_00401170()))
+            flag6 = *a->GetItem_Class_006815c0();
+            a = a->BSstrcat_00726070();
+            switch (static_cast<int>(flag6->BGSSaveFormBuffer_GetForm()->GetFormType_00401170()))
             {
             case 0x1b:
-                if (flag6->TESObjectREFR_GetRefPersists_005653d0())
+                if (flag6->GetRefPersists_005653d0())
                 {
                     flag6->V130(!flag6->TESObjectREFR_GetRespawn());
                 }
                 break;
             case 0x2a:
             case 0x2b:
-                if (flag6->TESObjectREFR_GetRefPersists_005653d0())
+                if (flag6->GetRefPersists_005653d0())
                 {
                     RefrShell* c;
                     c = flag6;
@@ -379,7 +379,7 @@ bool CellShell::TESObjectCELL_HandleExpiredReferences()
         return true;
     }
     _allowed = 0;
-    _special = FUN_00546c20();
+    _special = TESObjectCELL_GetEncounterZone();
     if (_type == 0xffffffff)
     {
         _changed = 1;
@@ -404,13 +404,13 @@ bool CellShell::TESObjectCELL_HandleExpiredReferences()
     }
     CellRefLockEnter();
     {
-        _item = GetRefList_009604f0();
-        for (; 0 != _item && !_item->FUN_008256d0();)
+        _item = GetRefs_009604f0();
+        for (; 0 != _item && !_item->IsEmpty_Class_008256d0();)
         {
             RefrShell* refr2;
-            refr2 = *_item->FUN_006815c0();
-            _item = _item->FUN_00726070();
-            if (_done && ((DHShell*)g_dataHandler)->FUN_00469860(refr2->GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+            refr2 = *_item->GetItem_Class_006815c0();
+            _item = _item->BSstrcat_00726070();
+            if (_done && ((DHShell*)g_dataHandler)->FormIDExists_00469860(refr2->GetFormID_0084e3a0_2()))
             {
                 if (!refr2->V88() && !refr2->TESObjectREFR_HasQuestObject())
                     refr2->V49(1);
@@ -439,7 +439,7 @@ bool CellShell::TESObjectCELL_HandleExpiredReferences()
                     }
                 }
                 ZoneShell* q;
-                q = refr2->FUN_00567d20();
+                q = refr2->TESObjectREFR_GetEncounterZone();
                 if (q != _special)
                 {
                     if (q)
@@ -463,14 +463,14 @@ bool CellShell::TESObjectCELL_HandleExpiredReferences()
                     i = BSFile_GetDevice(cnt)->ExtraDataList_GetDroppedItemList();
                     if (0 != i)
                     {
-                        for (; 0 != i && !i->FUN_008256d0();)
+                        for (; 0 != i && !i->IsEmpty_Class_008256d0();)
                         {
                             RefrShell* tmp;
-                            tmp = *i->FUN_006815c0();
+                            tmp = *i->GetItem_Class_006815c0();
                             BSFile_GetDevice(tmp)->ExtraDataList_SetItemDropper(0);
                             if (!tmp->V88())
                                 tmp->TESObjectREFR_MarkAsDeleted();
-                            i->FUN_0063f7b0();
+                            i->RemoveHead();
                         }
                         BSFile_GetDevice(cnt)->ExtraDataList_RemoveDroppedItemList();
                     }
@@ -484,9 +484,9 @@ bool CellShell::TESObjectCELL_HandleExpiredReferences()
                     }
                     else
                     {
-                        if (cnt->V165() == FUN_0054ddd0())
+                        if (cnt->V165() == GetParentWorldSpace_0054ddd0())
                         {
-                            if (FUN_00550200(&b))
+                            if (TESObjectCELL_00550200(&b))
                                 s = 1;
                         }
                     }
@@ -512,14 +512,14 @@ bool CellShell::TESObjectCELL_HandleExpiredReferences()
                         p = BSFile_GetDevice(cnt)->ExtraDataList_GetDroppedItemList();
                         if (!!p)
                         {
-                            for (; p && !p->FUN_008256d0();)
+                            for (; p && !p->IsEmpty_Class_008256d0();)
                             {
                                 RefrShell* y;
-                                y = *p->FUN_006815c0();
+                                y = *p->GetItem_Class_006815c0();
                                 BSFile_GetDevice(y)->ExtraDataList_SetItemDropper(0);
                                 if (!y->V88())
                                     y->TESObjectREFR_MarkAsDeleted();
-                                p->FUN_0063f7b0();
+                                p->RemoveHead();
                             }
                             BSFile_GetDevice(cnt)->ExtraDataList_RemoveDroppedItemList();
                         }
@@ -528,15 +528,15 @@ bool CellShell::TESObjectCELL_HandleExpiredReferences()
             }
             else
             {
-                switch (static_cast<int>(refr2->BGSSaveFormBuffer_GetForm()->FUN_00401170()))
+                switch (static_cast<int>(refr2->BGSSaveFormBuffer_GetForm()->GetFormType_00401170()))
                 {
                 case 0x1b:
                     if (refr2->TESObjectREFR_GetRespawn())
                     {
                         refr2->V130(0);
-                        if (!!reinterpret_cast<Modelish*>(BSFile_GetDevice(refr2)->FUN_00418520()))
+                        if (!!reinterpret_cast<Modelish*>(BSFile_GetDevice(refr2)->ExtraDataList_GetContainerChanges()))
                         {
-                            if (!reinterpret_cast<Modelish*>(BSFile_GetDevice(refr2)->FUN_00418520())->InventoryChanges_IsEmpty())
+                            if (!reinterpret_cast<Modelish*>(BSFile_GetDevice(refr2)->ExtraDataList_GetContainerChanges())->InventoryChanges_IsEmpty())
                                 refr2->TESObjectREFR_Lock();
                         }
                     }
@@ -545,7 +545,7 @@ bool CellShell::TESObjectCELL_HandleExpiredReferences()
                     refr2->TESForm_SetEmpty(false);
                     break;
                 case 0x1d:
-                    if (refr2->FUN_00440d80() && !refr2->TESObjectREFR_GetPersistFlagValue() && !refr2->V88())
+                    if (refr2->IsDeleted_00440d80_2() && !refr2->TESObjectREFR_GetPersistFlagValue() && !refr2->V88())
                     {
                         IngredientItem* j;
                         j = dynamic_cast<IngredientItem*>(refr2->BGSSaveFormBuffer_GetForm());

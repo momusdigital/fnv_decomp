@@ -6,17 +6,17 @@
 #include "../../../../../../../include/hkpWorld.h"
 #include "../../../../../../../include/hkStepInfo.h"
 
-struct S_00d0b250_RefObj
+struct S__RefObj_RefObj
 {
-    virtual ~S_00d0b250_RefObj();
+    virtual ~S__RefObj_RefObj();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    S_00d0b250_RefObj() : m_sReferenceCount(1)
+    S__RefObj_RefObj() : m_sReferenceCount(1)
     {}
 };
 
 // pdb: class hkpDefaultWorldMaintenanceMgr, size 0x10, bases: hkpWorldMaintenanceMgr, 2 members
-struct hkpDefaultWorldMaintenanceMgr : S_00d0b250_RefObj // src: EXE 0x010cd34c (vtable; old: FUN_00d0b250)
+struct hkpDefaultWorldMaintenanceMgr : S__RefObj_RefObj // src: EXE 0x010cd34c (vtable; old: S__RefObj)
 {
     float m_minAllowedTimeValue; // src: XBOX_RETAIL_PDB +0x8 (old: m_kPointA)
     float m_maxAllowedTimeValue; // src: XBOX_RETAIL_PDB +0xc (old: m_kPointB)
@@ -29,30 +29,30 @@ struct hkpDefaultWorldMaintenanceMgr : S_00d0b250_RefObj // src: EXE 0x010cd34c 
 hkpDefaultWorldMaintenanceMgr::hkpDefaultWorldMaintenanceMgr() : m_minAllowedTimeValue(33.0f), m_maxAllowedTimeValue(63.0f)
 {}
 
-struct S_00d0b230_Dst
+struct SetDstFields_Dst
 {
     int unk00, unk04, unk08, unk0C, unk10;
     float unk14;
     float unk18;
 };
 
-struct S_00d0b230_Arg
+struct SetDstFields_Arg
 {
     int unk00, unk04;
-    S_00d0b230_Dst* unk08;
+    SetDstFields_Dst* unk08;
 };
 
-struct FUN_00d0b230_class
+struct SetDstFields_Class
 {
     int unk00, unk04;
     float unk08;
-    void SetDstFields(S_00d0b230_Arg* a);
+    void SetDstFields(SetDstFields_Arg* a);
 };
 
 // @fnv 0x00d0b230
-void FUN_00d0b230_class::SetDstFields(S_00d0b230_Arg* a)
+void SetDstFields_Class::SetDstFields(SetDstFields_Arg* a)
 {
-    S_00d0b230_Dst* pDst = a->unk08;
+    SetDstFields_Dst* pDst = a->unk08;
     pDst->unk14 = unk08;
     pDst->unk18 = unk08;
 }
@@ -62,11 +62,11 @@ extern "C" unsigned __int64 __rdtsc(void);
 #include <windows.h>
 #include "../../../../../../../include/hkpSimulation.h"
 #include "../../../../../../../include/hkpSimulationIsland.h"
-extern DWORD DAT_0126835c;
-extern const char str_010cd380[];
-extern const char str_010cd378[];
-extern const char str_010cd36c[];
-extern const char str_01076f38[];
+extern DWORD g_pMonitorStream_0126835c;
+extern const char str_LtMaintenance[];
+extern const char str_StSplit[];
+extern const char str_StResetTime[];
+extern const char str_Lt_01076f38[];
 extern void __cdecl hkpWorldOperationUtil_splitSimulationIslands(void*);
 struct TraceBuffer
 {
@@ -88,7 +88,7 @@ struct TraceEntry12
     volatile unsigned int timestamp;
     unsigned int unk08;
 };
-struct FUN_00d0b280_cls
+struct hkpDefaultWorldMaintenanceMgr_View
 {
     int unk00;
     int unk04;
@@ -97,20 +97,20 @@ struct FUN_00d0b280_cls
     void hkpDefaultWorldMaintenanceMgr_performMaintenance(float* world, float* stepInfo);
     void hkpDefaultWorldMaintenanceMgr_resetWorldTime(float* first, float* second);
 };
-// Writes trace entries, calls FUN_00cb6f30(first), and if *second >= unk0c calls FUN_00d0b3e0(first, second) between further trace entries.
+// Writes trace entries, calls splitSimulationIslands(first), and if *second >= unk0c calls resetWorldTime(first, second) between further trace entries.
 // @fnv 0x00d0b280
-// src: HAVOK_LIB 0x00d0b280
+// src: XBOX_RETAIL_PDB 0x00d0b280
 // pdb: hkpDefaultWorldMaintenanceMgr::performMaintenance | hkpDefaultWorldMaintenanceMgr.obj | retail, string-set bridge, high
 // pdb params: world, stepInfo
-void FUN_00d0b280_cls::hkpDefaultWorldMaintenanceMgr_performMaintenance(float* world, float* stepInfo)
+void hkpDefaultWorldMaintenanceMgr_View::hkpDefaultWorldMaintenanceMgr_performMaintenance(float* world, float* stepInfo)
 {
-    TraceBuffer* buffer = (TraceBuffer*)TlsGetValue(DAT_0126835c);
+    TraceBuffer* buffer = (TraceBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
     unsigned char* current = buffer->current;
     if (current < buffer->end)
     {
         volatile TraceEntry16* entry = (volatile TraceEntry16*)current;
-        entry->type = (unsigned int)str_010cd380;
-        entry->detail = (unsigned int)str_010cd378;
+        entry->type = (unsigned int)str_LtMaintenance;
+        entry->detail = (unsigned int)str_StSplit;
         _ReadWriteBarrier();
         volatile unsigned int timestamp = (unsigned int)__rdtsc();
         entry->timestamp = timestamp;
@@ -120,12 +120,12 @@ void FUN_00d0b280_cls::hkpDefaultWorldMaintenanceMgr_performMaintenance(float* w
     hkpWorldOperationUtil_splitSimulationIslands(world);
     if (*stepInfo >= unk0c)
     {
-        buffer = (TraceBuffer*)TlsGetValue(DAT_0126835c);
+        buffer = (TraceBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
         current = buffer->current;
         if (current < buffer->end)
         {
             volatile TraceEntry12* entry = (volatile TraceEntry12*)current;
-            entry->type = (unsigned int)str_010cd36c;
+            entry->type = (unsigned int)str_StResetTime;
             _ReadWriteBarrier();
             volatile unsigned int timestamp = (unsigned int)__rdtsc();
             entry->timestamp = timestamp;
@@ -134,12 +134,12 @@ void FUN_00d0b280_cls::hkpDefaultWorldMaintenanceMgr_performMaintenance(float* w
         }
         hkpDefaultWorldMaintenanceMgr_resetWorldTime(world, stepInfo);
     }
-    buffer = (TraceBuffer*)TlsGetValue(DAT_0126835c);
+    buffer = (TraceBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
     current = buffer->current;
     if (current < buffer->end)
     {
         volatile TraceEntry12* entry = (volatile TraceEntry12*)current;
-        entry->type = (unsigned int)str_01076f38;
+        entry->type = (unsigned int)str_Lt_01076f38;
         _ReadWriteBarrier();
         volatile unsigned int timestamp = (unsigned int)__rdtsc();
         entry->timestamp = timestamp;
@@ -148,12 +148,12 @@ void FUN_00d0b280_cls::hkpDefaultWorldMaintenanceMgr_performMaintenance(float* w
     }
 }
 
-extern DWORD DAT_0126835c;
-extern const char str_010cd380[];
-extern const char str_010cd36c[];
-extern const char str_01076f38[];
+extern DWORD g_pMonitorStream_0126835c;
+extern const char str_LtMaintenance[];
+extern const char str_StResetTime[];
+extern const char str_Lt_01076f38[];
 
-struct FUN_00d0b350_cls
+struct performMaintenanceNoSplit_Class
 {
     int unk00;
     int unk04;
@@ -162,19 +162,20 @@ struct FUN_00d0b350_cls
     void hkpDefaultWorldMaintenanceMgr_resetWorldTime(float* first, float* second);
     void TraceConditionalCall(float* world, float* stepInfo);
 };
-// Writes a trace entry, calls FUN_00d0b3e0(first, second) if *second >= unk0c, then writes a closing trace entry.
+// Writes a trace entry, calls resetWorldTime(first, second) if *second >= unk0c, then writes a closing trace entry.
 // @fnv 0x00d0b350
+// src: XBOX_RETAIL_PDB 0x00d0b350
 // pdb: hkpDefaultWorldMaintenanceMgr::performMaintenanceNoSplit | hkpDefaultWorldMaintenanceMgr.obj | retail, string-set bridge, high
 // pdb params: world, stepInfo
-void FUN_00d0b350_cls::TraceConditionalCall(float* world, float* stepInfo)
+void performMaintenanceNoSplit_Class::TraceConditionalCall(float* world, float* stepInfo)
 {
-    TraceBuffer* buffer = (TraceBuffer*)TlsGetValue(DAT_0126835c);
+    TraceBuffer* buffer = (TraceBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
     unsigned char* current = buffer->current;
     if (current < buffer->end)
     {
         volatile TraceEntry16* entry = (volatile TraceEntry16*)current;
-        entry->type = (unsigned int)str_010cd380;
-        entry->detail = (unsigned int)str_010cd36c;
+        entry->type = (unsigned int)str_LtMaintenance;
+        entry->detail = (unsigned int)str_StResetTime;
         _ReadWriteBarrier();
         volatile unsigned int timestamp = (unsigned int)__rdtsc();
         entry->timestamp = timestamp;
@@ -183,12 +184,12 @@ void FUN_00d0b350_cls::TraceConditionalCall(float* world, float* stepInfo)
     }
     if (*stepInfo >= unk0c)
         hkpDefaultWorldMaintenanceMgr_resetWorldTime(world, stepInfo);
-    buffer = (TraceBuffer*)TlsGetValue(DAT_0126835c);
+    buffer = (TraceBuffer*)TlsGetValue(g_pMonitorStream_0126835c);
     current = buffer->current;
     if (current < buffer->end)
     {
         volatile TraceEntry12* entry = (volatile TraceEntry12*)current;
-        entry->type = (unsigned int)str_01076f38;
+        entry->type = (unsigned int)str_Lt_01076f38;
         _ReadWriteBarrier();
         volatile unsigned int timestamp = (unsigned int)__rdtsc();
         entry->timestamp = timestamp;
@@ -239,7 +240,7 @@ struct TimeRebaser
 };
 
 // @fnv 0x00d0b3e0
-// src: HAVOK_LIB 0x00d0b3e0
+// src: XBOX_RETAIL_PDB 0x00d0b3e0
 // pdb: hkpDefaultWorldMaintenanceMgr::resetWorldTime | hkpDefaultWorldMaintenanceMgr.obj | retail, upstream name already matches, high
 // pdb params: world, stepInfo
 void TimeRebaser::hkpDefaultWorldMaintenanceMgr_resetWorldTime(hkpWorld* world, hkStepInfo& stepInfo)

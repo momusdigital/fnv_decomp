@@ -12,6 +12,6 @@ public:
 
     void Append(const BooleanFloatQuery* src);
     HitArray* TESDataHandler_GetWorldSpaceList();
-    int FUN_00726070();
+    int BSstrcat_00726070();
     HitInfo* GetEntryAt(int i);
 };

@@ -11,11 +11,11 @@ typedef NiTMapBase<NiTPointerAllocator<unsigned int>, const char*, NiShader*> Sh
 extern "C" void __cdecl _delete(void*, unsigned int);
 
 
-// Calls FUN_00e89840, then deletes this with size 0x2c when flags has bit 1 set, and returns this.
+// Calls NiD3DShaderProgram::~NiD3DShaderProgram, then deletes this with size 0x2c when flags has bit 1 set, and returns this.
 // @fnv 0x00e898a0
 void* NiD3DShaderProgram::DestroyIfFlagged(unsigned int flags)
 {
-    UpdateFields_00e89840();
+    NiD3DShaderProgram_Destruct();
     if (flags & 1)
         _delete(this, 0x2c);
     return this;
@@ -69,10 +69,10 @@ void RemoveDeviceFromMap(Direct3DDeviceInterface* pkD3DDevice)
 }
 
 void __cdecl _NiFreeAlias(void*);
-extern int DAT_010f119c;
+extern int NiD3DHLSLVertexShader_vtable;
 struct S
 {
-    void SetVtableAndProcessState_00e971d0();
+    void DestroyHLSLVertexShader();
     void RemoveDeviceAndClearShader();
 };
 struct ComObj
@@ -81,13 +81,13 @@ struct ComObj
     virtual void F1();
     virtual void __stdcall Release();
 };
-// Sets the vtable, frees the two pointers at offsets 0x3C and 0x40, releases and clears the ComObj at 0x44, then calls FUN_00e89b70.
+// Sets the vtable, frees the two pointers at offsets 0x3C and 0x40, releases and clears the ComObj at 0x44, then calls RemoveDeviceAndClearShader.
 // @fnv 0x00e971d0
-// src: GUESS 0x00e971d0 (confidence: low)
-void S::SetVtableAndProcessState_00e971d0()
+// src: GUESS 0x00e971d0 (confidence: high)
+void S::DestroyHLSLVertexShader()
 {
     void* v1 = *(void**)((char*)this + 0x3C);
-    *(void**)this = (void*)&DAT_010f119c;
+    *(void**)this = (void*)&NiD3DHLSLVertexShader_vtable;
     _NiFreeAlias(v1);
     _NiFreeAlias(*(void**)((char*)this + 0x40));
     ComObj* p = *(ComObj**)((char*)this + 0x44);
@@ -100,14 +100,14 @@ void S::SetVtableAndProcessState_00e971d0()
 }
 
 __declspec(noinline) void RemoveDeviceFromMap(Direct3DDeviceInterface*);
-extern int DAT_010ef87c;
+extern int NiD3DVertexShader_vtable;
 
-struct FUN_00e69970_class
+struct ClearShader_Class
 {
     void __thiscall ClearShader(void* a);
 };
 
-// Sets the vtable, removes this device from the map, calls FUN_00e69970 when offset 0x34 is nonzero using the pointer at 0x24, then calls FUN_00e89840.
+// Sets the vtable, removes this device from the map, calls ClearShader when offset 0x34 is nonzero using the pointer at 0x24, then calls NiD3DShaderProgram::~NiD3DShaderProgram.
 // @fnv 0x00e89b70
 // src: GUESS 0x00e89b70 (confidence: medium)
 // pdb: NiD3DPass::SetName | ShadowLightShader.obj | debug, object-file run extension, low
@@ -115,11 +115,11 @@ struct FUN_00e69970_class
 __declspec(noinline) void S::RemoveDeviceAndClearShader()
 {
     char* self = (char*)this;
-    *(void**)self = (void*)&DAT_010ef87c;
+    *(void**)self = (void*)&NiD3DVertexShader_vtable;
     RemoveDeviceFromMap((Direct3DDeviceInterface*)this);
     if (*(void**)(self + 0x34) != 0)
     {
-        ((FUN_00e69970_class*)*(void**)(self + 0x24))->ClearShader(this);
+        ((ClearShader_Class*)*(void**)(self + 0x24))->ClearShader(this);
     }
-    ((NiD3DShaderProgram*)this)->UpdateFields_00e89840();
+    ((NiD3DShaderProgram*)this)->NiD3DShaderProgram_Destruct();
 }

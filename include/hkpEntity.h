@@ -74,9 +74,9 @@ public:
     const ResizableArray<ConstraintRuntimeInfo>& getConstraintMastersImpl() const;
     hkpSimulationIsland* GetSimulationIsland() const;
     void __thiscall hkpRigidBody_getPointVelocity(const SpringVector* p, SpringVector* vecOut);
-    unsigned char* __thiscall isActive_00c9bff0(unsigned char* out);
-    void __thiscall activate_00c9c1d0();
-    void removeEntityListener_00c9c670(void* arg1);
+    unsigned char* __thiscall bhkRigidBody_IsActive(unsigned char* out);
+    void __thiscall Update_00c9c1d0();
+    void hkpEntity_removeEntityListener(void* arg1);
     void ApplyForceAtPoint(float dt, const hkVector4& force, const SpringVector& point);
     void __thiscall addContactListener(void* cl);
     void __thiscall RemoveContactListener(void* listener);
@@ -84,7 +84,7 @@ public:
     void __thiscall RemoveEntityListener(void* listener);
     // Havok 7.1 hkpEntity::addEntityListener (0x00c9c5b0) / removeEntityListener (0x00c9c670). The void*
     // declarations above predate them: AddEntityListener is bound to 0x00c9c670 (removeEntityListener),
-    // RemoveEntityListener to 0x00c9c0f0 (removeEntityActivationListener), FUN_00c9c670 = removeEntityListener.
+    // RemoveEntityListener to 0x00c9c0f0 (removeEntityActivationListener), removeEntityListener = removeEntityListener.
     void addEntityListener(hkpEntityListener* el);
     void removeEntityListener(hkpEntityListener* el);
     // Creates m_pExtendedListeners on first use; the body is in hkpEntityExtendedListeners.h (hkpEntity.inl).

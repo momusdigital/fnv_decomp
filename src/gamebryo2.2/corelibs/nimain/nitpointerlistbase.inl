@@ -92,6 +92,7 @@ inline void NiTPointerListBase<NiTPointerAllocator<unsigned int>, char*>::Delete
 
 #pragma optimize("", off)
 // @fnv 0x0057c730
+// src: XBOX_DEBUG_PDB 0x0057c730
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,Tile *>::Remove | Interface.obj | debug, call graph, medium
 // pdb params: element
 // pdb locals: kPos
@@ -106,6 +107,7 @@ Script* NiTPointerListBase<NiTPointerAllocator<unsigned int>,Script*>::Remove(Sc
 
 // Explicit instantiation selects the original optimized NiPointer consumer.
 // @fnv 0x00e74d40
+// src: XBOX_RETAIL_PDB 0x00e74d40
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiPointer<NiProperty> >::RemoveAll | BSTempEffectSimpleDecal.obj | retail, call graph, medium
 // pdb locals: pkCurr, pkDel
 template void NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiPointer<NiProperty> >::RemoveAll();
@@ -190,6 +192,7 @@ char* NiTPointerListBase<NiTPointerAllocator<unsigned int>, char*>::Remove(char*
 }
 #pragma optimize("", off)
 // @fnv 0x004edf00
+// src: XBOX_DEBUG_PDB 0x004edf00
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,Tile *>::RemoveTail | Interface.obj | debug, call graph, medium
 // pdb locals: pkNode, element
 template <>
@@ -207,6 +210,7 @@ Script* NiTPointerListBase<NiTPointerAllocator<unsigned int>,Script*>::RemoveTai
 #pragma optimize("", on)
 
 // @fnv 0x00a5a310
+// src: XBOX_RETAIL_PDB 0x00a5a310
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiPointer<BSTempEffectSimpleDecal> >::AddTail | BGSDecalManager.obj | retail, call graph, medium
 // pdb params: element
 // pdb locals: pkNode

@@ -14,6 +14,7 @@
 #undef IsFormInitialized
 
 // @fnv 0x00591c80
+// src: XBOX_DEBUG_PDB 0x00591c80
 // pdb: BGSRadiationStage::ClearData | BGSRadiation.obj | debug, upstream name already matches, high
 void BGSRadiationStage::ClearData()
 {
@@ -43,7 +44,7 @@ BGSRadiationStage* BGSRadiationStage::GetStageForLevel(float level)
     SearchState searchState;
     searchState.result = 0;
     searchState.index = 0;
-    for (; searchState.index < DAT_011ca87c && searchState.result == 0; ++searchState.index)
+    for (; searchState.index < g_uiRadiationStageCount && searchState.result == 0; ++searchState.index)
     {
         BGSRadiationStage* stage = BGSRadiationStage_GetStage(searchState.index);
         if (stage != 0)
@@ -85,22 +86,22 @@ struct InsertStageLocals
 void BGSRadiationStage_AddStage(BGSRadiationStage* apNewStage)
 {
     InsertStageLocals locals;
-    locals.newCount = DAT_011ca87c + 1;
+    locals.newCount = g_uiRadiationStageCount + 1;
     locals.m_ppNewArray =
         reinterpret_cast<BGSRadiationStage**>(BGSDehydrationStage::AllocateStageArray(locals.newCount));
     locals.newIndex = 0;
     locals.inserted = false;
-    for (locals.index = 0; locals.index < DAT_011ca87c; ++locals.index)
+    for (locals.index = 0; locals.index < g_uiRadiationStageCount; ++locals.index)
     {
         if (*(unsigned int*)reinterpret_cast<BGSCameraPath*>(apNewStage)->GetConditions() >
-                *(unsigned int*)reinterpret_cast<BGSCameraPath*>(DAT_011ca880[locals.index])->GetConditions() &&
+                *(unsigned int*)reinterpret_cast<BGSCameraPath*>(g_ppRadiationStages[locals.index])->GetConditions() &&
             !locals.inserted)
         {
             locals.m_ppNewArray[locals.newIndex] = apNewStage;
             ++locals.newIndex;
             locals.inserted = true;
         }
-        locals.m_ppNewArray[locals.newIndex] = DAT_011ca880[locals.index];
+        locals.m_ppNewArray[locals.newIndex] = g_ppRadiationStages[locals.index];
         ++locals.newIndex;
     }
     if (!locals.inserted)
@@ -108,13 +109,14 @@ void BGSRadiationStage_AddStage(BGSRadiationStage* apNewStage)
         locals.m_ppNewArray[locals.newIndex] = apNewStage;
         ++locals.newIndex;
     }
-    locals.oldArray = DAT_011ca880;
+    locals.oldArray = g_ppRadiationStages;
     ::operator delete(locals.oldArray);
-    DAT_011ca87c = locals.newCount;
-    DAT_011ca880 = locals.m_ppNewArray;
+    g_uiRadiationStageCount = locals.newCount;
+    g_ppRadiationStages = locals.m_ppNewArray;
 }
 
 // @fnv 0x00591ca0
+// src: XBOX_RETAIL_PDB 0x00591ca0
 // pdb: BGSRadiationStage::InitItem | BGSRadiation.obj | retail, upstream name already matches, high
 // pdb locals: itempInt
 void BGSRadiationStage::InitItem()
@@ -160,16 +162,16 @@ struct RemoveStageLocals
 void BGSRadiationStage::ClearStageData(BGSRadiationStage* stage)
 {
     RemoveStageLocals locals;
-    if (DAT_011ca87c == 0)
+    if (g_uiRadiationStageCount == 0)
     {
     }
     else
     {
         locals.found = 0;
         locals.index = 0;
-        for (; locals.found == 0 && locals.index < DAT_011ca87c; ++locals.index)
+        for (; locals.found == 0 && locals.index < g_uiRadiationStageCount; ++locals.index)
         {
-            if (DAT_011ca880[locals.index] == stage)
+            if (g_ppRadiationStages[locals.index] == stage)
                 locals.found = 1;
         }
         if (locals.found == 0)
@@ -177,26 +179,26 @@ void BGSRadiationStage::ClearStageData(BGSRadiationStage* stage)
         }
         else
         {
-            locals.newCount = DAT_011ca87c - 1;
+            locals.newCount = g_uiRadiationStageCount - 1;
             locals.replacement = BGSDehydrationStage::AllocateStageArray(locals.newCount);
             if (locals.replacement != 0)
             {
                 locals.newIndex = 0;
                 locals.oldIndex = 0;
-                for (; locals.oldIndex < DAT_011ca87c; ++locals.oldIndex)
+                for (; locals.oldIndex < g_uiRadiationStageCount; ++locals.oldIndex)
                 {
-                    if (DAT_011ca880[locals.oldIndex] != stage)
+                    if (g_ppRadiationStages[locals.oldIndex] != stage)
                     {
                         locals.replacement[locals.newIndex] =
-                            reinterpret_cast<BGSDehydrationStage*>(DAT_011ca880[locals.oldIndex]);
+                            reinterpret_cast<BGSDehydrationStage*>(g_ppRadiationStages[locals.oldIndex]);
                         ++locals.newIndex;
                     }
                 }
             }
-            locals.oldArray = DAT_011ca880;
+            locals.oldArray = g_ppRadiationStages;
             ::operator delete(locals.oldArray);
-            DAT_011ca87c = locals.newCount;
-            DAT_011ca880 = reinterpret_cast<BGSRadiationStage**>(locals.replacement);
+            g_uiRadiationStageCount = locals.newCount;
+            g_ppRadiationStages = reinterpret_cast<BGSRadiationStage**>(locals.replacement);
         }
     }
 }
@@ -204,6 +206,7 @@ void BGSRadiationStage::ClearStageData(BGSRadiationStage* stage)
 #include <malloc.h>
 // Reads a radiation stage record from the file: validates the 0x5a form type, clears data, loads the header, then handles EDID, OBND and DATA chunks.
 // @fnv 0x00591ec0
+// src: XBOX_RETAIL_PDB 0x00591ec0
 // pdb: BGSRadiationStage::Load | BGSRadiation.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: echunkid, formid, pMessage
@@ -245,6 +248,7 @@ bool BGSRadiationStage::Load(TESFile* apFile)
 void __cdecl _Deallocate(void*);
 // Destroys the stage and frees it when flags has bit 0 set, then returns this.
 // @fnv 0x00591bf0
+// src: EXE 0x00591bf0
 // pdb: BGSRadiationStage::`scalar deleting destructor' | BGSRadiation.obj | retail, vtable slot, high
 void* BGSRadiationStage::Destroy(unsigned int flags)
 {
@@ -256,6 +260,7 @@ void* BGSRadiationStage::Destroy(unsigned int flags)
 
 void* __cdecl __memcpy(void*, const void*, unsigned int);
 // @fnv 0x00591d30
+// src: XBOX_RETAIL_PDB 0x00591d30
 // pdb: BGSRadiationStage::Copy | BGSRadiation.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -270,6 +275,7 @@ void BGSRadiationStage::CopyFrom(const TESForm* apCopy)
 
 int __cdecl _memcmp(const void*, const void*, unsigned int);
 // @fnv 0x00591d90
+// src: XBOX_RETAIL_PDB 0x00591d90
 // pdb: BGSRadiationStage::Compare | BGSRadiation.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcompare
@@ -286,6 +292,7 @@ bool BGSRadiationStage::Compare(TESForm* apCompare)
 }
 
 // @fnv 0x00591c20
+// src: XBOX_DEBUG_PDB 0x00591c20
 // pdb: BGSRadiationStage::~BGSRadiationStage | BGSRadiation.obj | debug, upstream name already matches, high
 BGSRadiationStage::~BGSRadiationStage()
 {

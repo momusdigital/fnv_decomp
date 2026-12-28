@@ -123,7 +123,7 @@ public:
     bool HasFlag2();
     int UpdateCounter();
     void* TESDataHandler_GetRecipes();
-    TESEffectShader* GetEffectShader_00407820();
+    TESEffectShader* GetFormTwo_00407820();
     bool UsesAssociatedActorValue();
     bool HasNoAssociatedActorValue();
     bool IsAssociatedFormUsed();
@@ -152,10 +152,10 @@ public:
     int NormalizeEffectLoadedCount();
     void SaveAlt();
     int IncEffectLoadedCount();
-    bool FUN_007df1b0();
-    bool IsFlagSet_00403e60(unsigned int flags);
+    bool EffectSetting_IsScriptEffect();
+    bool EffectSetting_IsFlagSet(unsigned int flags);
     void BSShaderProperty_SetDepthBias(float value);
-    int FUN_004087e0();
-    int FUN_004089c0();
-    TESForm* FUN_005f5f80();
+    int NormalizeEffectCounter_004087e0();
+    int NormalizeEffectLoadedCount_004089c0();
+    TESForm* GetInterval_005f5f80();
 };

@@ -55,14 +55,14 @@ class FilterList
     int unk20;
     hkArray<SubFilter*> m_kFilters;
 
-    hkBoolRet hkpCollisionFilterList_isCollisionEnabled_00e49cf0(void* input, void* collectionBodyA, void* collectionBodyB, void* containerShapeA, void* containerShapeB, void* keyA, void* keyB);
+    hkBoolRet isCollisionEnabled(void* input, void* collectionBodyA, void* collectionBodyB, void* containerShapeA, void* containerShapeB, void* keyA, void* keyB);
 };
 
 // @fnv 0x00e49cf0
-// src: HAVOK_LIB 0x00e49cf0
+// src: XBOX_RETAIL_PDB 0x00e49cf0
 // pdb: hkpCollisionFilterList::isCollisionEnabled | hkpCollisionFilterList.obj | retail, vtable slot, high
 // pdb params: a, b
-hkBoolRet FilterList::hkpCollisionFilterList_isCollisionEnabled_00e49cf0(void* input, void* collectionBodyA, void* collectionBodyB, void* containerShapeA, void* containerShapeB, void* keyA, void* keyB)
+hkBoolRet FilterList::isCollisionEnabled(void* input, void* collectionBodyA, void* collectionBodyB, void* containerShapeA, void* containerShapeB, void* keyA, void* keyB)
 {
     for (int i = m_kFilters.m_iElementCount - 1; i >= 0; --i)
     {
@@ -114,6 +114,7 @@ struct FilterChain
 
 // Evaluates each filter predicate from last to first and returns false as soon as one is disabled, otherwise true.
 // @fnv 0x00e49d60
+// src: XBOX_RETAIL_PDB 0x00e49d60
 // pdb: hkpCollisionFilterList::isCollisionEnabled | hkpCollisionFilterList.obj | retail, vtable slot, high
 // pdb params: a, b
 CheckResult FilterChain::EvaluateAllFilters(int a, int collidableB)
@@ -172,7 +173,7 @@ class CollisionFilterList9BC0
 
 // Returns true if every filter in m_kFilters reports that collision between a and b is enabled, otherwise false.
 // @fnv 0x00e49bc0
-// src: HAVOK_LIB 0x00e49bc0
+// src: XBOX_RETAIL_PDB 0x00e49bc0
 // pdb: hkpCollisionFilterList::isCollisionEnabled | hkpCollisionFilterList.obj | retail, vtable slot, high
 // pdb params: a, b
 hkBool CollisionFilterList9BC0::hkpCollisionFilterList_isCollisionEnabled(const CollidableA9BC0& a, const CollidableB9BC0& b) const
@@ -210,7 +211,7 @@ class Filter9C20 : public ReferencedObject9C20, public IfacePad9C20_0, public If
 class FilterList9C20
 {
   public:
-    hkBool hkpCollisionFilterList_isCollisionEnabled_00e49c20(const void* input, const void* a, const void* b, const void* bContainer, const void* bKey) const;
+    hkBool isCollisionEnabled(const void* input, const void* a, const void* b, const void* bContainer, const void* bKey) const;
     int unk00;
     int unk04;
     int unk08;
@@ -224,10 +225,10 @@ class FilterList9C20
 };
 // Returns true only if every filter in m_kFilters reports IsCollisionEnabled true for the given arguments.
 // @fnv 0x00e49c20
-// src: HAVOK_LIB 0x00e49c20
+// src: XBOX_RETAIL_PDB 0x00e49c20
 // pdb: hkpCollisionFilterList::isCollisionEnabled | hkpCollisionFilterList.obj | retail, vtable slot, high
 // pdb params: a, b
-hkBool FilterList9C20::hkpCollisionFilterList_isCollisionEnabled_00e49c20(const void* input, const void* a, const void* b, const void* bContainer,
+hkBool FilterList9C20::isCollisionEnabled(const void* input, const void* a, const void* b, const void* bContainer,
                                         const void* bKey) const
 {
     for (int i = m_kFilters.GetLogicalSize() - 1; i >= 0; i--)
@@ -266,7 +267,7 @@ class Filter9C90 : public ReferencedObject9C90, public IfacePad9C90_0, public If
 class FilterList9C90
 {
   public:
-    hkBool hkpCollisionFilterList_isCollisionEnabled_00e49c90(const void* aInput, const void* bShape, const void* bContainer, const void* bKey) const;
+    hkBool isCollisionEnabled(const void* aInput, const void* bShape, const void* bContainer, const void* bKey) const;
     int unk00;
     int unk04;
     int unk08;
@@ -279,10 +280,10 @@ class FilterList9C90
 };
 // Returns true only if every filter in m_kFilters reports IsCollisionEnabled true for the given arguments.
 // @fnv 0x00e49c90
-// src: HAVOK_LIB 0x00e49c90
+// src: XBOX_RETAIL_PDB 0x00e49c90
 // pdb: hkpCollisionFilterList::isCollisionEnabled | hkpCollisionFilterList.obj | retail, vtable slot, high
 // pdb params: a, b
-hkBool FilterList9C90::hkpCollisionFilterList_isCollisionEnabled_00e49c90(const void* aInput, const void* bShape, const void* bContainer, const void* bKey) const
+hkBool FilterList9C90::isCollisionEnabled(const void* aInput, const void* bShape, const void* bContainer, const void* bKey) const
 {
     for (int i = m_kFilters.GetLogicalSize() - 1; i >= 0; i--)
     {
@@ -292,23 +293,23 @@ hkBool FilterList9C90::hkpCollisionFilterList_isCollisionEnabled_00e49c90(const 
     return true;
 }
 
-struct FUN_00e49dc0_FilterObject
+struct hkReferencedObject_FilterObject
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
-struct FUN_00e49dc0_List : public hkpCollisionFilterList
+struct hkpCollisionFilterList_List : public hkpCollisionFilterList
 {
     void hkpCollisionFilterList_removeCollisionFilter(hkpCollisionFilter* filter);
 };
 
-// Removes the given hkpCollisionFilter from m_kFilters by swapping it with the last element and calling FUN_00c905b0 on it.
+// Removes the given hkpCollisionFilter from m_kFilters by swapping it with the last element and calling hkReferencedObject_removeReference on it.
 // @fnv 0x00e49dc0
-// src: HAVOK_LIB 0x00e49dc0
+// src: XBOX_DEBUG_PDB 0x00e49dc0
 // pdb: hkpCollisionFilterList::removeCollisionFilter | hkpCollisionFilterList.obj | debug, upstream name already matches, high
 // pdb params: filter
 // pdb locals: assertBuf, ostr
-void FUN_00e49dc0_List::hkpCollisionFilterList_removeCollisionFilter(hkpCollisionFilter* filter)
+void hkpCollisionFilterList_List::hkpCollisionFilterList_removeCollisionFilter(hkpCollisionFilter* filter)
 {
     int count = m_kFilters.m_iElementCount;
     int index = 0;
@@ -339,7 +340,7 @@ found:
         data[index] = data[size];
     }
 
-    ((FUN_00e49dc0_FilterObject*)filter)->FUN_00c905b0();
+    ((hkReferencedObject_FilterObject*)filter)->hkReferencedObject_removeReference();
 }
 
 struct AllocatorE49
@@ -411,17 +412,18 @@ struct FilterArrayE49
         CopyItems(data, source.data, size);
     }
 };
-struct FUN_00e49e50 : FilterE49
+struct hkpCollisionFilterList_View : FilterE49
 {
     FilterArrayE49 filters;
-    FUN_00e49e50(const FilterArrayE49& source) throw();
-    virtual ~FUN_00e49e50() throw();
+    hkpCollisionFilterList_View(const FilterArrayE49& source) throw();
+    virtual ~hkpCollisionFilterList_View() throw();
 };
 // Initializes type to 3, copies the source filter array into filters, and adds a reference to each filter element.
 // @fnv 0x00e49e50
+// src: GUESS 0x00e49e50 (confidence: medium)
 // pdb: hkpCollisionFilterList::hkpCollisionFilterList | hkpCollisionFilterList.obj | retail, object-file run extension, low
 // pdb params: collisionFilters
-FUN_00e49e50::FUN_00e49e50(const FilterArrayE49& source) throw()
+hkpCollisionFilterList_View::hkpCollisionFilterList_View(const FilterArrayE49& source) throw()
 {
     type = 3;
     filters.Copy(source);
@@ -500,21 +502,22 @@ struct FilterArrayE4
         capacityAndFlags = 0x80000000;
     }
 };
-struct FUN_00e49f40 : CollisionFilterE4
+struct DestroyCollisionFilterList_Class : CollisionFilterE4
 {
     FilterArrayE4 filters;
-    virtual ~FUN_00e49f40() throw();
+    virtual ~DestroyCollisionFilterList_Class() throw();
 };
 // Releases references to all collision filters held in the filters array.
 // @fnv 0x00e49f40
+// src: GUESS 0x00e49f40 (confidence: medium)
 // pdb: hkpCollisionFilterList::~hkpCollisionFilterList | hkpCollisionFilterList.obj | retail, object-file run extension, low
-FUN_00e49f40::~FUN_00e49f40() throw()
+DestroyCollisionFilterList_Class::~DestroyCollisionFilterList_Class() throw()
 {
     for (int i = 0; i < filters.size; ++i)
         filters.data[i]->RemoveReference();
 }
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vtable;
 
 class FilterListAE90
 {
@@ -524,14 +527,14 @@ class FilterListAE90
     FilterRefE4** m_data;
     int m_iElementCount;
     int m_iCapacityState;
-    void ProcessEntries_00e4ae90();
+    void DestroyReferencedFilterArray();
 };
 
-// Releases each FilterRefE4 reference, deallocates m_data, empties the list and sets the vftable pointer to DAT_0102e388.
+// Releases each FilterRefE4 reference, deallocates m_data, empties the list and sets the vftable pointer to hkBaseObject_vtable.
 // @fnv 0x00e4ae90
-// src: GUESS 0x00e4ae90 (confidence: low)
+// src: GUESS 0x00e4ae90 (confidence: medium)
 // pdb: hkxMaterialShaderSet::~hkxMaterialShaderSet | hkxMaterialShaderSet.obj | retail, object-file run extension, low
-void FilterListAE90::ProcessEntries_00e4ae90()
+void FilterListAE90::DestroyReferencedFilterArray()
 {
     FilterRouterE4* router = GetFilterRouterE4();
     FilterRefE4** data = m_data;
@@ -551,5 +554,5 @@ void FilterListAE90::ProcessEntries_00e4ae90()
     }
     m_data = 0;
     m_iCapacityState = (int)0x80000000;
-    vftable = (int)&DAT_0102e388;
+    vftable = (int)&hkBaseObject_vtable;
 }
